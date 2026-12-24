@@ -29,6 +29,7 @@ import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { B, BEARD, BEARDED, OWN_SASH, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
 import { extentOf, hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
+import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
 export { hash11 };
 
@@ -365,26 +366,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   return true;
 }
 
-/* two bones from a joint h to reach a target t, in the leg's plane (y up, z back; a positive turn swings the limb forward):
-   the upper bone's turn from straight down, and the lower's from straight down; \`hock\` bends the joint backwards (a horse's
-   hind leg), else forwards (a man's knee, a horse's knee) */
-vec2 ik2(vec2 h, vec2 t, float L1, float L2, bool hock) {
-  vec2 d = t - h;
-  float D = clamp(length(d), abs(L1 - L2) + 1e-3, L1 + L2 - 1e-4);
-  /* never from an exact 0: some drivers turn atan(-0, x) half round, and the leg of a standing man went up beside his head */
-  float phi = atan(1e-5 - d.y, -d.x);
-  float b = PI - acos(clamp((L1 * L1 + L2 * L2 - D * D) / (2.0 * L1 * L2), -1.0, 1.0));
-  float psi = acos(clamp((L1 * L1 + D * D - L2 * L2) / (2.0 * L1 * D), -1.0, 1.0));
-  return hock ? vec2(phi - psi, phi - psi + b) : vec2(phi + psi, phi + psi - b);
-}
-/* a foot in its stride: s in 0..1 of the cycle, beta the share of the cycle on the ground, d the way the foot travels under
-   the body while it bears, lift its height in the swing: (z under the hip, height) — planted, it slides back exactly as fast as
-   the body goes forward */
-vec2 foot(float s, float beta, float d, float lift) {
-  if (s < beta) return vec2(-0.5 * d + (s / beta) * d, 0.0);
-  float u = (s - beta) / (1.0 - beta), e = u * u * (3.0 - 2.0 * u);
-  return vec2(0.5 * d - e * d, lift * sin(PI * u));
-}
+${LIMB_GLSL}
 `;
 
 /* the share of a figure in a change of detail: f rises from 0 to 1 across the band about the boundary; mode 1 keeps the pixels

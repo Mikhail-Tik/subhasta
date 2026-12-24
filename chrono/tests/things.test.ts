@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { lookDown, standBy, thingAt, thingCode, thingFrom } from '../src/field3d/things';
+import { attachment, keeperKind, keptAt, lookAtWorn, lookDown, standBefore, standBy, thingAt, thingCode, thingFrom } from '../src/field3d/things';
 import { controlsOf, meaning } from '../src/field3d/shared/keys';
 
 const src = (file: string): string => readFileSync(join(__dirname, '..', 'src', file), 'utf8');
@@ -62,10 +62,10 @@ describe('the field view and its things', () => {
     expect(things).toMatch(/mesh\.position\.set\(q\.x, y \+ 0\.012, q\.z\)/);
   });
   it('a thing far off costs no draw call; the one in the hand is always drawn', () => {
-    expect(things).toMatch(/p\.mesh\.visible = p\.mesh === held \|\| Math\.hypot\([^)]*\) < SEEN/);
+    expect(things).toMatch(/p\.mesh\.visible = p\.mesh === held \|\| \(!p\.worn && Math\.hypot\([^)]*\) < SEEN\)/);
   });
   it('the eye comes to a thing by the commanded view\'s curve, and the thing rises when the eye has come', () => {
-    expect(view).toMatch(/private goToThing\(p: Placed\): void \{[\s\S]{0,260}this\.lookFrom\(s\.x, s\.z, s\.bearing, lookDown\(/);
+    expect(view).toMatch(/private goToThing\(p: Placed\): void \{[\s\S]{0,900}this\.lookFrom\(s\.x, s\.z, s\.bearing, p\.worn \? lookAtWorn\([^;]+ : lookDown\(/);
     expect(view).toMatch(/else if \(this\.nearThing\(p\)\) \{ things\.take\(p\.thing\.id\); this\.handAsk = ''/);
     expect(view).toMatch(/this\.walker\?\.freeze\(busy\)/);
   });
@@ -76,7 +76,7 @@ describe('the field view and its things', () => {
   });
   it('the card keeps the first layer short and puts the editions one touch away', () => {
     expect(view).toMatch(/el\('p', 'cg-g-thing-cap', tie\(t\.caption\)\)/);
-    expect(view).toMatch(/sourceButton\(this\.o\.ix, \{ about: t\.name, provenance: \[\.\.\.t\.provenance, \.\.\.t\.placedBy\], evidence: t\.evidence, note: t\.placed \}\)/);
+    expect(view).toMatch(/sourceButton\(this\.o\.ix, \{ about: t\.name, provenance: \[\.\.\.t\.provenance, \.\.\.t\.placedBy, \.\.\.\(t\.kept\?\.provenance \?\? \[\]\)\], evidence: t\.evidence,\s+note: t\.kept \? `\$\{t\.kept\.basis\} \$\{t\.placed\}` : t\.placed \}\)/);
     expect(view).toMatch(/el\('summary', '', 'Подробнее'\)/);
   });
   it('E is the hand on a field as in a scene, and the table says so', () => {
@@ -109,5 +109,84 @@ describe('a thing\'s state for a lesson\'s stop and a link (F-25)', () => {
     expect(view).toMatch(/else if \(this\.stoodFor > 0\.7\) \{ this\.thingTries\+\+; this\.goToThing\(p\); \}/);
     expect(view).toMatch(/this\.thingTries >= 3\) this\.thingGo = '';/);
     expect(view).toMatch(/this\.thingGo = '';\s+\/\* the viewer's own hand on the picture/);
+  });
+});
+
+describe('a thing where it really was: on a man, at a gun (F-33)', () => {
+  const man = { x: 100, y: 12, z: 50, yaw: 0, mounted: false };          /* a man facing north (−z) */
+  it('a kiver is on his head, a musket at his chest before him, a knapsack on his back, a pouch at his right hip, a sidearm at his left', () => {
+    expect(keptAt(man, 'head')).toMatchObject({ x: 100, z: 50, y: 12, lift: 1.72, worn: true });
+    const hands = keptAt(man, 'hands');
+    expect(hands.z).toBeLessThan(50); expect(hands.lift).toBeCloseTo(1.25, 6);          /* before him: to the north */
+    const back = keptAt(man, 'back');
+    expect(back.z).toBeGreaterThan(50); expect(back.lift).toBeCloseTo(1.3, 6);          /* behind him */
+    expect(keptAt(man, 'belt').x).toBeGreaterThan(100);                                   /* his right is east when he faces north */
+    expect(keptAt(man, 'side').x).toBeLessThan(100);
+    for (const how of ['head', 'hands', 'back', 'belt', 'side', 'saddle'] as const) expect(attachment(how, false).worn, how).toBe(true);
+  });
+  it('turns with him: facing east, what is before him is to the east', () => {
+    const east = { ...man, yaw: Math.PI / 2 }, hands = keptAt(east, 'hands'), back = keptAt(east, 'back');
+    expect(hands.x).toBeGreaterThan(100); expect(Math.abs(hands.z - 50)).toBeLessThan(0.1);
+    expect(back.x).toBeLessThan(100);
+  });
+  it('a rider carries it half a man higher; his pistols are before the saddle; a dragoon on foot has his at the hip', () => {
+    const rider = { ...man, mounted: true };
+    expect(keptAt(rider, 'head').lift).toBeGreaterThan(2.3);
+    expect(keptAt(rider, 'hands').lift).toBeCloseTo(1.9, 6);
+    const saddle = keptAt(rider, 'saddle');
+    expect(saddle.lift).toBeCloseTo(1.35, 6); expect(saddle.z).toBeLessThan(50);
+    expect(keptAt(man, 'saddle').lift).toBeCloseTo(0.9, 6);
+  });
+  it('a shot lies on the ground by its gun, not on anyone; what lies on the ground has no keeper', () => {
+    const gun = { ...man, y: 3 }, shot = keptAt(gun, 'gun');
+    expect(shot.worn).toBe(false); expect(shot.lift).toBe(0);
+    expect(Math.hypot(shot.x - gun.x, shot.z - gun.z)).toBeGreaterThan(1.2); expect(Math.hypot(shot.x - gun.x, shot.z - gun.z)).toBeLessThan(1.6);
+    expect(keeperKind('gun')).toBe('gun'); expect(keeperKind('saddle')).toBe('horse'); expect(keeperKind('head')).toBe('foot'); expect(keeperKind('ground')).toBe('foot');
+    expect(attachment('ground', false)).toEqual({ forward: 0, right: 0, up: 0, worn: false });
+  });
+  it('the eye looks level at a kiver on a head and a little down at a pouch on a belt', () => {
+    expect(Math.abs(lookAtWorn(2, 0.02))).toBeLessThan(1);
+    expect(lookAtWorn(2, -0.75)).toBeLessThan(-15); expect(lookAtWorn(2, -0.75)).toBeGreaterThan(-30);
+    expect(lookAtWorn(2, 0.75)).toBeGreaterThan(15);          /* up at a rider's kiver */
+    expect(lookAtWorn(0.1, 5)).toBe(20); expect(lookAtWorn(0.1, -5)).toBe(-70);
+  });
+  it('a look falls on a thing a man wears at its own height, not at his feet', () => {
+    const worn = [{ x: 0, y: 10, z: 0, size: 0.2, lift: 1.72 }];
+    expect(thingAt(worn, { x: 0, y: 11.7, z: 3 }, unit(0, 0.02, -3))).toBe(0);      /* level, at his head */
+    expect(thingAt(worn, { x: 0, y: 11.7, z: 3 }, unit(0, -1.5, -3))).toBe(-1);     /* down at his feet: not the kiver */
+  });
+  it('the engines: the army gives the man nearest to the thing\'s place, the thing goes with him, and it comes back to where he is now', () => {
+    const army = src('field3d/army.ts'), things = src('field3d/things.ts'), view = src('field3d/view.ts'), hand = src('field3d/shared/hand.ts');
+    expect(army).toMatch(/keeper\(unitId: string, kind: 'foot' \| 'horse' \| 'gun', near\?: \{ x: number; z: number \}\): \{ x: number; y: number; z: number; yaw: number; mounted: boolean \} \| null \{/);
+    /* of a battalion — its flank man of the front rank; of a battery — every gun is looked at; the nearest to the thing's place */
+    expect(army).toMatch(/for \(let m = 0, n = want === 'gun' \? alive : 1; m < n; m\+\+\)/);
+    expect(army).toMatch(/const d: number = near \? Math\.hypot\(x - near\.x, z - near\.z\) : best \? Infinity : 0;/);
+    expect(things).toMatch(/const kept = p\.thing\.kept, k = kept\?\.by && this\.o\.keeper \? this\.o\.keeper\(kept\.by, keeperKind\(kept\.how\), p\.spot\) : null;/);
+    /* a unit that is not on the ground at this hour: the thing lies on its spot and the card says so */
+    expect(things).toMatch(/p\.away = !!kept\?\.by && !!this\.o\.keeper && !k;/);
+    expect(view).toMatch(/p\.away \? ' В этот час части здесь нет: вещь лежит на своём месте\.' : ''/);
+    expect(things).toMatch(/if \(p\.mesh === held\) this\.hand\.rehome\(this\.tmp\); else p\.mesh\.position\.copy\(this\.tmp\);/);
+    expect(hand).toMatch(/rehome\(position: THREE\.Vector3\): void \{ if \(held\) home\.copy\(position\); \}/);
+    expect(view).toMatch(/const k = this\.army\?\.keeper\(unit, kind, near\) \?\? null;/);
+    /* a unit that has marched off the ground keeps nothing on it */
+    expect(view).toMatch(/return k\.x > w0 \+ 20 && k\.x < e0 - 20 && k\.z > n0 \+ 20 && k\.z < s0 - 20 \? k : null;/);
+    expect(view).toMatch(/const s = project\(p\.x, p\.y \+ p\.lift, p\.z\);/);
+    /* the card says where it was; a thing on a man is taken from him and given back */
+    expect(view).toMatch(/if \(t\.kept\) nodes\.push\(el\('p', 'cg-g-thing-where', tie\(`Где: \$\{t\.kept\.where\}\.\$\{p\.away \?/);
+    expect(view).toMatch(/\(up \? \(p\.worn \? 'Вернуть' : 'Положить'\) : \(p\.worn \? 'Взять' : 'В руки'\)\)/);
+  });
+});
+
+describe('coming up to a man who wears a thing (F-33)', () => {
+  it('one stands face to face with him, two paces before him; behind him for what is on his back', () => {
+    const north = standBefore({ x: 10, z: 20 }, 0);            /* he faces north: one stands to the north of him, looking south */
+    expect(north.x).toBeCloseTo(10, 6); expect(north.z).toBeCloseTo(17.8, 6); expect(north.bearing).toBeCloseTo(180, 6);
+    const east = standBefore({ x: 10, z: 20 }, Math.PI / 2, 3);
+    expect(east.x).toBeCloseTo(13, 6); expect(east.z).toBeCloseTo(20, 6); expect(east.bearing).toBeCloseTo(270, 6);
+    const pack = standBefore({ x: 10, z: 20 }, 0, 2.2, true);
+    expect(pack.z).toBeCloseTo(22.2, 6); expect(pack.bearing).toBeCloseTo(0, 6);     /* behind him, looking the way he looks */
+  });
+  it('the field view does so: face to face for a kiver or a musket, behind for a knapsack', () => {
+    expect(src('field3d/view.ts')).toMatch(/p\.worn && p\.facing !== undefined \? standBefore\(p, p\.facing, back, p\.thing\.kept\?\.how === 'back'\) : standBy\(p, this\.camera\.position, back\)/);
   });
 });

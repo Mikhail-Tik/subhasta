@@ -12,6 +12,7 @@ import type { DayWeather } from './weather';
 import { inScene, MAX_FIGURES } from './people';
 import { habit, placeAt } from './gait';
 import { alive, muzzleAt, PAW, pawing, pawPhase, pawSide } from './horse';
+import { mouthOf, throngOf, type Peopled } from './throng';
 import { PUFF_GLSL, puffTile } from '../shared/puffs';
 import { wh } from './wind';
 
@@ -38,7 +39,7 @@ const indoors = (spaces: RoomScene['spaces'], x: number, y: number, z: number): 
   spaces.some((s) => s.kind === 'interior' && x > s.bounds[0] && x < s.bounds[1] && z > s.bounds[2] && z < s.bounds[3] && y > (s.floor ?? 0) - 0.6 && y < s.ceiling);
 
 /** Everyone who breathes under the open sky of the scene. A horse of bronze on an attic does not. */
-export function mouthsOf(data: Pick<RoomScene, 'id' | 'spaces' | 'people' | 'clutter'>): Mouth[] {
+export function mouthsOf(data: Peopled): Mouth[] {
   const out: Mouth[] = [], open = new Set(data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id));
   for (const f of inScene(data.id, (data.people ?? []).slice(0, MAX_FIGURES))) {
     if (!open.has(f.space)) continue;
@@ -48,15 +49,17 @@ export function mouthsOf(data: Pick<RoomScene, 'id' | 'spaces' | 'people' | 'clu
     out.push({ kind: 'figure', at, goes, period: (goes ? 3.1 : 3.9) + 1.1 * habit(f.id, 41), phase: habit(f.id, 42), size: 1 });
   }
   for (const c of data.clutter ?? []) {
-    if (c.kind !== 'stander' && c.kind !== 'sitter' && c.kind !== 'horse') continue;
+    if (c.kind !== 'horse') continue;
     for (const [x, z, turn = 0, y = 0] of c.at) {
       const s = c.scale ?? 1;
-      if (indoors(data.spaces, x, y + 1, z) || (c.kind === 'horse' && !alive(y))) continue;
-      const own = wh(x * 1.7 + 3, z * 2.3 + 1), period = c.kind === 'horse' ? 4.6 + 1.6 * own : 3.6 + 1.5 * own, phase = wh(z * 1.1 + 5, x * 3.7 + 2);
-      if (c.kind === 'horse') { out.push({ kind: 'horse', at: (t) => muzzleAt(x, z, turn, s, y, t), goes: true, period, phase, size: 1.7 * s }); continue; }
-      const dx = -Math.sin(turn * D2R), dz = -Math.cos(turn * D2R), up = c.kind === 'stander' ? 1.655 : 1.275, p = { x: x + dx * 0.13 * s, y: y + up * s, z: z + dz * 0.13 * s, dx, dz };
-      out.push({ kind: 'crowd', at: () => p, goes: false, period, phase, size: 1.05 });
+      if (indoors(data.spaces, x, y + 1, z) || !alive(y)) continue;
+      out.push({ kind: 'horse', at: (t) => muzzleAt(x, z, turn, s, y, t), goes: true, period: 4.6 + 1.6 * wh(x * 1.7 + 3, z * 2.3 + 1), phase: wh(z * 1.1 + 5, x * 3.7 + 2), size: 1.7 * s });
     }
+  }
+  for (const s of throngOf(data).souls) {
+    if (indoors(data.spaces, s.x, s.y + 1, s.z)) continue;
+    const dx = -Math.sin(s.turn), dz = -Math.cos(s.turn), p = { x: s.x + dx * 0.13 * s.tall, y: s.y + mouthOf(s), z: s.z + dz * 0.13 * s.tall, dx, dz };
+    out.push({ kind: 'crowd', at: () => p, goes: false, period: 3.6 + 1.5 * wh(s.x * 1.7 + 3, s.z * 2.3 + 1), phase: wh(s.z * 1.1 + 5, s.x * 3.7 + 2), size: 1.05 });
   }
   return out;
 }
@@ -109,7 +112,7 @@ export interface Breath {
 }
 
 /** The breath and the snow dust of a scene, or nothing where no snow lies or nobody stands in the open. */
-export function buildBreath(data: Pick<RoomScene, 'id' | 'spaces' | 'people' | 'clutter' | 'fabric'>, day: DayWeather): Breath | null {
+export function buildBreath(data: Peopled & Pick<RoomScene, 'fabric'>, day: DayWeather): Breath | null {
   if (!day.snow) return null;
   const mouths = mouthsOf(data), horses = (data.clutter ?? []).filter((c: Scatter) => c.kind === 'horse')
     .flatMap((c) => c.at.map(([x, z, turn = 0, y = 0]) => ({ x, z, turn, y, s: c.scale ?? 1 }))).filter((h) => alive(h.y) && !indoors(data.spaces, h.x, h.y + 1, h.z));

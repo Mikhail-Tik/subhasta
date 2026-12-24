@@ -475,6 +475,15 @@
   "host": "facsimile"
  },
  {
+  "id": "maitland-1826",
+  "sourceType": "memoir",
+  "authorOrInstitution": "F. L. Maitland",
+  "title": "Narrative of the Surrender of Buonaparte and of his Residence on board H.M.S. Bellerophon. London: H. Colburn, 1826",
+  "year": 1826,
+  "url": "https://archive.org/details/narrativeofsurre00mait",
+  "host": "facsimile"
+ },
+ {
   "id": "md-1841-finland",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. И. Михайловский-Данилевский",

@@ -380,7 +380,7 @@ export const sealedTrain1917: RoomScene = {
       action: { verb: 'Открыть письмо', done: '«Товарищи швейцарские рабочие!»', states: 2 },
     },
     {
-      id: 'gazeta', name: '«Пти Паризьен»', shape: 'newspaper', space: 'corridor', at: [-0.95, SILL + 0.01, -IW + 0.07], turn: 4, feel: 'paper', lenses: ['history', 'society'],
+      id: 'gazeta', name: '«Пти Паризьен»', shape: 'newspaper', space: 'corridor', at: [-0.95, SILL + 0.01, -IW + 0.11], turn: 4, feel: 'paper', lenses: ['history', 'society'],
       caption: yes('Парижская газета пишет: Временное правительство отдаст под суд всех, кто поедет в Россию через Германию.',
         at('lenin1932', 'с. 606')),
       detail: yes('«Мы потребуем народного суда над нынешним русским правительством», — ответили едущие в своём заявлении. Каждый подписал, что знает о заметке в «Petit Parisien».',
@@ -388,7 +388,7 @@ export const sealedTrain1917: RoomScene = {
       action: { verb: 'Развернуть газету', done: '«…под суд всех граждан, которые поедут через Германию»', states: 2 },
     },
     {
-      id: 'podpiska', name: 'Подписка едущих', shape: 'tol-letter', space: 'corridor', at: [4.7, SILL + 0.01, -IW + 0.07], turn: -6, feel: 'paper', lenses: ['society', 'history'],
+      id: 'podpiska', name: 'Подписка едущих', shape: 'tol-letter', space: 'corridor', at: [4.7, SILL + 0.01, -IW + 0.1], turn: -6, feel: 'paper', lenses: ['society', 'history'],
       caption: yes('Каждый едущий подписал: я знаю условия Платтена, слушаюсь его, беру на себя всю политическую ответственность.',
         at('platten1968', 'p. 91')),
       detail: yes('Пятый пункт: Платтен ручается за проезд «только до Стокгольма». Внизу — «Берн — Цюрих, 9 апреля 1917 г.». Перевод с английского издания — редакции.',

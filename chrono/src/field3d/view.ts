@@ -59,7 +59,7 @@ import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
-import { FieldThings, lookDown, standBy, type Placed, type ThingState } from './things';
+import { FieldThings, lookAtWorn, lookDown, standBefore, standBy, type Placed, type ThingState } from './things';
 import { settle, type Village } from './village';
 import { buildRoads, buildWorks, castleCut, roadMaterial, worksMaterial, type Work } from './works';
 import './view.css';
@@ -527,7 +527,16 @@ export class FieldView {
     const lying = (this.o.ix.pkg.fieldThings ?? []).filter((t) => t.battleId === this.o.battle.id);
     if (lying.length) {
       const things = new FieldThings({ things: lying, scene: this.scene, camera: this.camera, light: lightShared, toLocal: (la, ln) => g.toLocal(la, ln),
-        heightAt: (x, z) => g.heightAt(x, z), exposure: () => this.post.exposure * 1.22, frame: () => this.handFrame() });
+        heightAt: (x, z) => g.heightAt(x, z), exposure: () => this.post.exposure * 1.22, frame: () => this.handFrame(),
+        /* F-33: a thing a man keeps goes with that man — the army knows where he stands at this second */
+        keeper: (unit, kind, near) => {
+          const k = this.army?.keeper(unit, kind, near) ?? null;
+          if (!k) return null;
+          /* a unit that has marched off the ground's relief (the Guard on its way to the Petrovsky palace) keeps nothing here:
+             the thing lies on its spot until the men are back */
+          const [w0, n0, e0, s0] = g.bounds;
+          return k.x > w0 + 20 && k.x < e0 - 20 && k.z > n0 + 20 && k.z < s0 - 20 ? k : null;
+        } });
       this.things = things;
       this.owned.push(things);
       void things.build().then(() => { if (this.dead) return; this.fillThings(); const want = this.thingWant; this.thingWant = null; if (want) this.showThing(want); });
@@ -1539,7 +1548,8 @@ export class FieldView {
       if (this.things.holding === p.thing.id) continue;
       const d = Math.hypot(p.x - cam.position.x, p.y - cam.position.y, p.z - cam.position.z);
       if (!on && d > 700) continue;
-      const s = project(p.x, p.y + 0.12, p.z);
+      /* the ring stands where the thing is: on the grass, or on the man who wears it (his head, his hands, his back) */
+      const s = project(p.x, p.y + p.lift, p.z);
       if (!s) continue;
       const behind = hidden(p.x, p.y, p.z, 't:' + p.thing.id), r = d < 12 ? 11 : d < 60 ? 8 : 6;
       out.push(`<g class="cg-g-thing${behind ? ' cg-g-behind' : ''}${on ? ' cg-g-on' : ''}" data-k="thing:${esc(p.thing.id)}"><title>${esc(p.thing.name)}</title>`
@@ -2191,9 +2201,14 @@ export class FieldView {
     return this.walkerOn && !this.walker!.arriving && !this.walker!.flying && Math.hypot(p.x - c.x, p.z - c.z) < Math.max(5, p.size * 2 + 2.5);
   }
   private goToThing(p: Placed): void {
-    const back = Math.max(1.9, p.size * 1.2 + 1.3), s = standBy(p, this.camera.position, back), eye = 1.7;
+    /* to a thing on the ground one comes from where one is; to a thing on a man — face to face with him (behind him for what is
+       on his back), not into the ranks beside him */
+    const back = p.worn ? 2.2 : Math.max(1.9, p.size * 1.2 + 1.3);
+    const s = p.worn && p.facing !== undefined ? standBefore(p, p.facing, back, p.thing.kept?.how === 'back') : standBy(p, this.camera.position, back);
+    const eye = 1.7, stand = this.ground!.heightAt(s.x, s.z);
     this.stoodFor = 0;
-    this.lookFrom(s.x, s.z, s.bearing, lookDown(eye, back, this.ground!.heightAt(s.x, s.z) - p.y), eye, 55);
+    /* down at a thing on the ground; level at a kiver on a man's head, a little down at the pouch on his belt */
+    this.lookFrom(s.x, s.z, s.bearing, p.worn ? lookAtWorn(back, p.y + p.lift - (stand + eye)) : lookDown(eye, back, stand - p.y), eye, 55);
   }
   /** «Взять в руки» and back: by the eye when it stands by the thing; from afar the eye comes to it first */
   private toHand(): void {
@@ -2258,11 +2273,15 @@ export class FieldView {
     const x = el('button', 'cg-g-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Закрыть');
     x.addEventListener('click', () => this.closeThing());
     const acts = el('div', 'cg-g-views cg-g-thing-acts');
-    const hand = el('button', '', up ? (coarse ? 'Положить' : 'Положить · E') : (coarse ? 'В руки' : 'В руки · E'));
+    /* a thing on a man is taken from him and given back; one on the ground is taken up and put down */
+    const hand = el('button', '', (up ? (p.worn ? 'Вернуть' : 'Положить') : (p.worn ? 'Взять' : 'В руки')) + (coarse ? '' : ' · E'));
     hand.type = 'button'; hand.setAttribute('aria-pressed', String(up));
     hand.addEventListener('click', () => this.toHand());
     acts.append(hand);
-    const nodes: HTMLElement[] = [x, el('p', 'cg-g-kick', tie(`Вещь поля · ${t.near}`)), el('h4', '', t.name), el('p', 'cg-g-thing-cap', tie(t.caption)), acts];
+    const nodes: HTMLElement[] = [x, el('p', 'cg-g-kick', tie(`Вещь поля · ${t.near}`)), el('h4', '', t.name), el('p', 'cg-g-thing-cap', tie(t.caption))];
+    /* where it was (schema 2.8): on whose head, in whose hands — or on the ground, and then why */
+    if (t.kept) nodes.push(el('p', 'cg-g-thing-where', tie(`Где: ${t.kept.where}.${p.away ? ' В этот час части здесь нет: вещь лежит на своём месте.' : ''}`)));
+    nodes.push(acts);
     if (t.action) {
       const use = el('button', '', p.state ? t.action.undo : t.action.label);
       use.type = 'button'; use.setAttribute('aria-pressed', String(!!p.state));
@@ -2279,7 +2298,8 @@ export class FieldView {
     }
     /* the editions, pages and marks of what it is and of where it lies, and what of it is ours: one touch away */
     const src = el('p', 'cg-g-src');
-    src.append(sourceButton(this.o.ix, { about: t.name, provenance: [...t.provenance, ...t.placedBy], evidence: t.evidence, note: t.placed }));
+    src.append(sourceButton(this.o.ix, { about: t.name, provenance: [...t.provenance, ...t.placedBy, ...(t.kept?.provenance ?? [])], evidence: t.evidence,
+      note: t.kept ? `${t.kept.basis} ${t.placed}` : t.placed }));
     nodes.push(src);
     box.replaceChildren(...nodes);
   }

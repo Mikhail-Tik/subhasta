@@ -781,7 +781,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
-    const outdoorsLive = outdoors?.update(seconds) ?? false;
+    const outdoorsLive = outdoors?.update(seconds, camera.position) ?? false;
     if (!moving && !walking && !dirty && !pass && !adapt && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();

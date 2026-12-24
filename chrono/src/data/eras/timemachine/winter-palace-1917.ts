@@ -349,7 +349,7 @@ export const winterPalace1917: RoomScene = {
   },
   items: [
     {
-      id: 'protokol', name: 'Протокол ареста', shape: 'tar-verses', space: 'stolovaya', at: [SEATS.antonov[0] + 0.32, TOP, SEATS.antonov[1] + 0.34], turn: 160, feel: 'paper', lenses: ['history', 'society'],
+      id: 'protokol', name: 'Протокол ареста', shape: 'tar-verses', space: 'stolovaya', at: [SEATS.antonov[0] + 0.33, TOP, SEATS.antonov[1] + 0.41], turn: 160, feel: 'paper', lenses: ['history', 'society'],
       caption: yes('Антонов пишет протокол прямо за столом и опрашивает каждого. Обыскивать не велит: «Я вам верю на слово».',
         at('mal1918', 'с. 131')),
       detail: yes('Протокол читают вслух и просят отзываться: 15 членов правительства, Пальчинский, Рутенберг, генерал Борисов и офицер Чистяков. У Троцкого — 18 человек «включая и ближайших помощников».',
@@ -357,7 +357,7 @@ export const winterPalace1917: RoomScene = {
       action: { verb: 'Огласить протокол', done: '«Запишу вас последним — девятнадцатым»', states: 2 },
     },
     {
-      id: 'watch', name: 'Карманные часы', shape: 'pokl-watch', space: 'stolovaya', at: [SEATS.antonov[0] + 0.62, TOP, SEATS.antonov[1] + 0.1], turn: 40, feel: 'metal', lenses: ['science', 'history'],
+      id: 'watch', name: 'Карманные часы', shape: 'pokl-watch', space: 'stolovaya', at: [SEATS.antonov[0] + 0.56, TOP, SEATS.antonov[1] + 0.51], turn: 40, feel: 'metal', lenses: ['science', 'history'],
       caption: yes('«Часы показывали 2 ч. 10 минут ночи на 26-ое октября». То же время стоит в сообщении ВРК, прочитанном на съезде Советов.',
         at('trotsky1933', 'с. 293'), at('antonov1933', 'с. 321')),
       detail: ours('Ночь шла по часам: «Стрелка часов перешла за 8 часов», потом «переползла за девять», к полуночи «приближалась к 12 часам», — отмечает Малянтович.',

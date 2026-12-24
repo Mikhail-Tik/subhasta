@@ -37,7 +37,7 @@ type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha
   /* a likeness's own (likeness.ts): the forage cap without a peak */
   | 'forage';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
-interface DressSpec {
+export interface DressSpec {
   palette: [number, number, number];
   hem: Hem; flare: number;            // the skirt of a coat or a dress and how far it opens at its hem
   thigh: 'outer' | 'under' | 'accent' | 'skin' | 'dark';
@@ -204,7 +204,7 @@ export const DRESSES: Record<Dress, DressSpec> = {
 };
 
 /** the dresses cut for a woman: narrower shoulders, the bodice, a drawn waist */
-const WOMEN = new Set<Dress>(['roman-stola', 'gown-19c', 'dress-1917', 'rus-woman', 'gown-1820s']);
+export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19c', 'dress-1917', 'rus-woman', 'gown-1820s']);
 
 /* ———— the figure's geometry, in its own axes: feet at y = 0, facing −z ———— */
 
@@ -460,9 +460,10 @@ function stouten(g: THREE.BufferGeometry, k: number, s: number): void {
   }
 }
 
-function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null, year?: number): THREE.BufferGeometry {
+/** One figure at rest, its colours, bones and stuffs in attributes; `over` changes its dress a little (a winter hat: throng.ts). */
+export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null, year?: number, over?: Partial<DressSpec>): THREE.BufferGeometry {
   /* a historical person wears the dress of the scene as the record says (a frock coat without epaulettes); others the dress's own */
-  const like = likenessOf(fig.id), plain = like?.wear?.plain, base = DRESSES[fig.dress];
+  const like = likenessOf(fig.id), plain = like?.wear?.plain, base = over ? { ...DRESSES[fig.dress], ...over } : DRESSES[fig.dress];
   const d: DressSpec = like ? { ...base, beard: !!like.beard, extras: base.extras.filter((e) => !(plain && (e === 'bullion' || e === 'epaulettes')) && !(like.wear?.sashOver && e === 'scarf') && e !== 'moustache') } : base;
   const H = THREE.MathUtils.clamp(fig.height ?? 1.68, 1.5, 1.9), s = H / 1.7;
   const [outer, under, accent] = fig.palette ?? d.palette;
@@ -532,7 +533,7 @@ function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null,
     add(put(trunk(waist - 0.012, 1.465, seed)), coat, ROOT);
     add(put(band(waist, 0.02, 0.006, seed)), coat, ROOT);
   } else add(put(trunk(0.8, 1.465, seed, woman)), coat, ROOT);
-  add(put(limbOf([0, 1.512, 0.012], [0, 1.4, 0.004], (woman ? [[0, 0.043, 0.047, 0], [0.5, 0.042, 0.046, 0], [1, 0.056, 0.05, 0]] : [[0, 0.05, 0.053, 0], [0.5, 0.05, 0.053, 0], [1, 0.062, 0.056, 0]]), { rings: 5 })), new THREE.Color(skin).multiplyScalar(0.84).getHex(), HEAD, V(0, neck - 0.02, 0));
+  add(put(limbOf([0, 1.545, 0.018], [0, 1.4, 0.004], (woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]]), { rings: 5 })), new THREE.Color(skin).multiplyScalar(0.9).getHex(), HEAD, V(0, neck - 0.02, 0));
   if (has('apron')) add(put(panel(0.3, 1.2, 0.46, (y) => (y > 0.93 ? frontAt(y) + 0.012 : frontAt(0.93) + 0.012 + 0.05 * (0.93 - y)), seed, 0.25)), LIGHT, SKIRT, V(0, waist, 0), V(hipX, hip, 0));
   if (has('apron')) add(put(band(waist, 0.018, 0.0145, seed)), LIGHT, ROOT);
   /* the skirt of the coat or the dress: an open cone from the waist to its hem */
@@ -657,7 +658,8 @@ function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null,
       hat(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.012 * s, 18).translate(0, (headY + 0.07) * s, 0), DARK); break;
     case 'cap': peaked(0.052, 0.022, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : d.hem === 'calf' ? 0x4a3a2a : 0x2b2725)); break;
     case 'peakcap': peaked(0.056, 0.03, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : outer)); break;
-    case 'papakha': hat(new THREE.CylinderGeometry(0.12 * s, 0.11 * s, 0.14 * s, 14).translate(0, (headY + 0.1) * s, 0), 0x3a3028); break;
+    /* a low papakha of curled fur, its crown pressed in a little */
+    case 'papakha': hat(put(furCap(0.135, 0.108, 0.114, seed).translate(0, headY + 0.036, 0.004)), 0x3a3028); break;
     case 'helmet': {
       /* a tall cone drawn up to its point, with the rim about the brow; the Urartian one of bronze with its crest */
       const urartu = fig.dress === 'urartian-warrior', metal = urartu ? accent : 0x8d9196;

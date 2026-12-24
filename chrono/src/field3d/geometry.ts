@@ -327,14 +327,15 @@ export class Builder {
     return this;
   }
 
-  geometry(): THREE.InstancedBufferGeometry {
+  /** `layer`: the thing a vertex belongs to (1…30), when a model holds many and a figure carries only some; 0 for the figure itself (openness). */
+  geometry(layer?: (i: number) => number): THREE.InstancedBufferGeometry {
     const g = new THREE.InstancedBufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nrm, 3));
     g.setAttribute('bone', new THREE.Float32BufferAttribute(this.bone, 1));
     g.setAttribute('part', new THREE.Float32BufferAttribute(this.part, 1));
     /* how open the point is to the sky and the air about it, and its mark (HAIR, LEATHER, a dark leg) */
-    const open = openness(this), tint = new Float32Array(open.length * 2);
+    const open = openness(this, layer), tint = new Float32Array(open.length * 2);
     for (let i = 0; i < open.length; i++) { tint[i * 2] = open[i]!; tint[i * 2 + 1] = this.mark[i]!; }
     g.setAttribute('tint', new THREE.Float32BufferAttribute(tint, 2));
     g.setIndex(this.idx);
@@ -346,28 +347,30 @@ export class Builder {
 const LOOSE = new Set<number>([B.musket, B.rammer]);
 const CELL = 0.045;
 /** How open each vertex of a figure is, 0…1: the figure is laid into cells of 4.5 cm, and ten rays from the point count the cells they
- *  meet within 35 cm and the ground. An arm shades the side of the coat, a rider his saddle, the horse its own belly. */
-export function openness(b: Builder): Float32Array {
+ *  meet within 35 cm and the ground. An arm shades the side of the coat, a rider his saddle, the horse its own belly. A thing of a layer is
+ *  shaded by the figure and by itself, never by another thing. */
+export function openness(b: Builder, layer: (i: number) => number = () => 0): Float32Array {
   const n = b.pos.length / 3, out = new Float32Array(n).fill(1), lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], free = (i: number): boolean => LOOSE.has(b.bone[i]!) || b.part[i] === P.flash;
   for (let i = 0; i < n; i++) if (!free(i)) for (let k = 0; k < 3; k++) { const v = b.pos[i * 3 + k]!; lo[k] = Math.min(lo[k]!, v); hi[k] = Math.max(hi[k]!, v); }
   if (!Number.isFinite(lo[0]!)) return out;
-  const size = [0, 1, 2].map((k) => Math.ceil((hi[k]! - lo[k]!) / CELL) + 1) as V3, full = new Uint8Array(size[0] * size[1] * size[2]), [nx, ny, nz] = size;
+  const size = [0, 1, 2].map((k) => Math.ceil((hi[k]! - lo[k]!) / CELL) + 1) as V3, full = new Uint32Array(size[0] * size[1] * size[2]), [nx, ny, nz] = size;
   const cell = (x: number, y: number, z: number): number => { const i = Math.floor((x - lo[0]!) / CELL), j = Math.floor((y - lo[1]!) / CELL), k = Math.floor((z - lo[2]!) / CELL); return i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz ? -1 : i + nx * (j + ny * k); };
   for (let t = 0; t < b.idx.length; t += 3) {
     const [i, j, k] = [b.idx[t]! * 3, b.idx[t + 1]! * 3, b.idx[t + 2]! * 3]; if (free(i / 3)) continue;
+    const own = 1 << layer(i / 3);
     const P0 = b.pos, e = Math.max(Math.hypot(P0[j]! - P0[i]!, P0[j + 1]! - P0[i + 1]!, P0[j + 2]! - P0[i + 2]!), Math.hypot(P0[k]! - P0[i]!, P0[k + 1]! - P0[i + 1]!, P0[k + 2]! - P0[i + 2]!), Math.hypot(P0[k]! - P0[j]!, P0[k + 1]! - P0[j + 1]!, P0[k + 2]! - P0[j + 2]!)), m = Math.min(24, Math.ceil(e / (CELL * 0.8)));
-    for (let u = 0; u <= m; u++) for (let v = 0; v <= m - u; v++) { const a = u / m, c = v / m, w = 1 - a - c, at = cell(P0[i]! * w + P0[j]! * a + P0[k]! * c, P0[i + 1]! * w + P0[j + 1]! * a + P0[k + 1]! * c, P0[i + 2]! * w + P0[j + 2]! * a + P0[k + 2]! * c); if (at >= 0) full[at] = 1; }
+    for (let u = 0; u <= m; u++) for (let v = 0; v <= m - u; v++) { const a = u / m, c = v / m, w = 1 - a - c, at = cell(P0[i]! * w + P0[j]! * a + P0[k]! * c, P0[i + 1]! * w + P0[j + 1]! * a + P0[k + 1]! * c, P0[i + 2]! * w + P0[j + 2]! * a + P0[k + 2]! * c); if (at >= 0) full[at] = full[at]! | own; }
   }
   const N = new THREE.Vector3(), T = new THREE.Vector3(), S = new THREE.Vector3(), d = new THREE.Vector3();
   for (let i = 0; i < n; i++) {
     if (free(i)) continue;
     N.set(b.nrm[i * 3]!, b.nrm[i * 3 + 1]!, b.nrm[i * 3 + 2]!); T.set(0, 1, 0); if (Math.abs(N.y) > 0.9) T.set(1, 0, 0); T.cross(N).normalize(); S.crossVectors(N, T);
     const x = b.pos[i * 3]! + N.x * 0.055, y = b.pos[i * 3 + 1]! + N.y * 0.055, z = b.pos[i * 3 + 2]! + N.z * 0.055;
-    let shut = 0;
+    let shut = 0; const seen = 1 | (1 << layer(i));
     for (let r = 0; r < 10; r++) {
       const a = r * 2.399, up = r === 0 ? 1 : 0.92 - 0.058 * r, side = Math.sqrt(1 - up * up);
       d.copy(N).multiplyScalar(up).addScaledVector(T, side * Math.cos(a)).addScaledVector(S, side * Math.sin(a));
-      for (const far of [0.045, 0.1, 0.18, 0.3]) { const h = y + d.y * far, at = cell(x + d.x * far, h, z + d.z * far); if ((at >= 0 && full[at]) || h < 0) { shut += h < 0 ? 0.6 : 1 - far * 1.6; break; } }
+      for (const far of [0.045, 0.1, 0.18, 0.3]) { const h = y + d.y * far, at = cell(x + d.x * far, h, z + d.z * far); if ((at >= 0 && full[at]! & seen) || h < 0) { shut += h < 0 ? 0.6 : 1 - far * 1.6; break; } }
     }
     out[i] = 1 - shut / 10;
   }
@@ -754,7 +757,7 @@ const BIT: V3 = [0.052, 1.475, -1.335], REINS: V3 = [0.05, 1.575, -0.56];
  *  locks, the tail; the tack by `tack`: a cavalry saddle on its shabraque with the cloak rolled before it, the breast strap and the girth
  *  ('cavalry'), or a draught collar with the traces ('team' — the saddle of the driver who rides the near horse is on bone `seat`). The far
  *  horse keeps the silhouette: a head on a neck, the legs with their joints, never a slab. */
-export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' | 'team' } = {}): void {
+export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' | 'team' | 'none' } = {}): void {
   const H = HORSE, tack = opts.tack ?? 'cavalry', limbs = [[-1, B.legFL, B.legFLlow, B.hoofFL, true], [1, B.legFR, B.legFRlow, B.hoofFR, true], [-1, B.legHL, B.legHLlow, B.hoofHL, false], [1, B.legHR, B.legHRlow, B.hoofHR, false]] as const;
   if (detail === 'far') {
     b.loft([[-0.8, 0.1, 0.12, 1.16], [-0.6, 0.21, 0.27, 1.17], [0.05, 0.255, 0.29, 1.17], [0.6, 0.22, 0.26, 1.23], [0.84, 0.09, 0.13, 1.26]], B.body, P.hide, 6);
@@ -824,7 +827,7 @@ export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' |
       b.box(0.1, 0.014, 0.05, [s * 0.292, 1.02, -0.25], B.body, P.steel);                                             // the stirrups
       if (hero) for (const d of [-0.048, 0.048]) b.cap([s * 0.292 + d, 1.02, -0.25], [s * 0.292, 1.15, -0.22], 0.006, 0.006, B.body, P.steel, 4, 0);
     }
-  } else {
+  } else if (tack === 'team') {
     /* a draught horse's collar round the base of the neck, the hames on it, the traces back along both flanks; a pad and girth;
        the driver's saddle (bone `seat`: only the near horse of a pair carries one) */
     const N = hero ? 12 : 8, ring = loop(BODY, SPINE, 0.725, N, 0.5), at = (k: number): V3 => { const p = ring.at[k % N]!, o = ring.out[k % N]!; return [p[0] + o[0] * 0.016, p[1] + o[1] * 0.016, p[2] + o[2] * 0.016]; };

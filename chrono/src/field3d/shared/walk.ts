@@ -79,3 +79,27 @@ bool stepLeg(inout vec3 p, inout vec3 n, float b, float cycle, float stride, flo
   }
   return true;
 }`;
+
+/** Two bones from a joint to a target, and a foot in its stride: the legs of the field's men and horses (crowd.ts, life.ts). Wants `PI`. */
+export const LIMB_GLSL = /* glsl */ `
+/* two bones from a joint h to reach a target t, in the leg's plane (y up, z back; a positive turn swings the limb forward):
+   the upper bone's turn from straight down, and the lower's from straight down; 'hock' bends the joint backwards (a horse's
+   hind leg), else forwards (a man's knee, a horse's knee) */
+vec2 ik2(vec2 h, vec2 t, float L1, float L2, bool hock) {
+  vec2 d = t - h;
+  float D = clamp(length(d), abs(L1 - L2) + 1e-3, L1 + L2 - 1e-4);
+  /* never from an exact 0: some drivers turn atan(-0, x) half round, and the leg of a standing man went up beside his head */
+  float phi = atan(1e-5 - d.y, -d.x);
+  float b = PI - acos(clamp((L1 * L1 + L2 * L2 - D * D) / (2.0 * L1 * L2), -1.0, 1.0));
+  float psi = acos(clamp((L1 * L1 + D * D - L2 * L2) / (2.0 * L1 * D), -1.0, 1.0));
+  return hock ? vec2(phi - psi, phi - psi + b) : vec2(phi + psi, phi + psi - b);
+}
+/* a foot in its stride: s in 0..1 of the cycle, beta the share of the cycle on the ground, d the way the foot travels under
+   the body while it bears, lift its height in the swing: (z under the hip, height) — planted, it slides back exactly as fast as
+   the body goes forward */
+vec2 foot(float s, float beta, float d, float lift) {
+  if (s < beta) return vec2(-0.5 * d + (s / beta) * d, 0.0);
+  float u = (s - beta) / (1.0 - beta), e = u * u * (3.0 - 2.0 * u);
+  return vec2(0.5 * d - e * d, lift * sin(PI * u));
+}
+`;

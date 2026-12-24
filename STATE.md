@@ -18,6 +18,98 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v211 (24 Dec 2026): ChronoGlobe — «Тарутино» 11 → 12: Winzingerode taken in Moscow** (board N-67, lane «Ядро 1812 и параллели», Claude; code `4b4f4b74`,
+  docs `29057760`). 10 (22) Oct 1812: Winzingerode rides into Moscow by the Tverskaya with Captain Naryshkin, a Cossack with a white handkerchief
+  on his lance in front of them; a Young Guard post at the governor-general's house stops them and sends them to Mortier in the Kremlin
+  (Bogdanovich, 1812, t. 3, pp. 20–21, p. 20 checked on leaf n29). The hour is a placeholder before Mortier marches out at six. Full suite
+  2053 green on the branch, walk clean on its tip, scene tests green after the last rebase.
+- **v210 (24 Dec 2026): ChronoGlobe — L-53, the people of the streets of Moscow and Petersburg in 1812** (codex-opus; code up to `325d3a3c`, docs `43e68804`). One doll in one hat was every man, another
+  every woman; now each is dressed by the sheet of his type (Atkinson and Walker 1803–1804, `data/research/v59`): the cabman's numbered plate, the watchman's halberd and round box, the tray of kalachi, the
+  yard-keeper's broom, apron and pails, mittens, a whip or an axe in the sash, the kokoshnik, the merchant's wife's checked kerchief and brocade. New `field3d/shared/townsfolk.ts`: one model a sex with
+  every thing on it, folded away by a bit in the shader, so a hundred different people are one draw; faces with eyes and brows, own height, build, hair, beard and cloth. They stand and talk, buy, sweep, wait
+  with bundles. Carts, kibitka, droshky and carriage rebuilt, with harness, turning wheels, a load by the card; a horse's hoofs hold the ground. A shade under everyone. What the sheet does not name the
+  card calls a reconstruction. Near the old cost (+2 % of the frame's triangles; 590 thousand fewer at the entry of the French). Tests: `townsfolk.test.ts` (9). Frame time on a real GPU is not measured (D-11).
+
+### 24 Dec 2026 — R-13, R-14: the people and things of the revolution scenes (docs a45bce78)
+- `data/research/v90/doings/*.json` (format in FORMAT.md, for lane H's acts): 85 doings in 15 scenes, by the scenes' sources or marked reconstructed; 36 say where the person goes and why, 30 what is on their mind (the owner's ask of 24 Dec: passers-by, their trades, fates and feelings).
+- R-14: 31 things in 14 scenes moved to where they would have been (the owner's question «как было на самом деле?»); the 1914 square faces the balcony; the soldiers at supper sit on boxes.
+
+- **v209 (24 Dec 2026): ChronoGlobe — «Неман» 11 → 12: the ball at Zakret** (board N-66, lane «Ядро 1812 и параллели», Claude; code `a754e79f`,
+  docs `1064aa1a`). Night of 12–13 (24–25) June 1812: at the ball his adjutants-general give at Bennigsen's country house near Vilna, Balashov
+  quietly tells Alexander I the French have crossed; the tsar orders silence, stays about an hour more and works most of the night
+  (Bogdanovich, 1812, t. 1, p. 129, checked on leaf n150). Meno Haas's Bennigsen (no year: the record gives only the makers' span). The
+  lesson stops «Собрание в Слободском дворце» move to scene 11. Walk clean on the tip; scene tests green after the last rebase.
+- **v208 — 24 Dec 2026: smoothness, round 2** (claude-code; D-46; code a02fb18e, ca2371f9, cac3c807 and smooth.mjs; docs 8f82ebb4, 6d4bf93c). `tools/smooth.mjs --set 2` walks the places that came since: Austerlitz and Smolensk (plan, ground in, walked and flown), from a ground into a 1:1 scene, the ground of Moscow, the Paris pilot, and four 1:1 scenes with weather (the Winter Palace 1917, Petrograd 1917 in snow, the Finland Station, the Petrovsky Palace in rain); `--only` runs some paths. Fixed: (1) a town's streets around its first district (compact devices) were built a ring of 80 blocks in one frame — now a couple of blocks for some 6 ms of a frame, in exactly the order a whole ring was (blocks by number, quarters, then the lots' yards, the courts, the yard mask), one mesh a ring as before; Moscow counts the same 14 317 houses, 11 961 yards, 816 gardens and triangles as before (a first try in slices by distance lost 2 houses and was rebuilt); walking it the longest frame of our code 150 → 72 ms, p99 148 → 38 (1920, software); the house and yard cards are made once a town; (2) the line of chapters measured the width of every name by laying the page out again at each change of chapter — the widths are now kept by font and text (forgotten when a font comes in); the names stand exactly as before (every chapter compared); leaving Moscow 77–98 → 28–30 ms of code a frame, the flight down to Smolensk's plan 68 → 47 (1366). Walking every 1:1 scene with weather is even (code 2–14 ms a frame) at 1920, 1366 and on a phone. Left for a real computer: the shader waits on entering a ground or a 1:1 scene (1–3 s here, SwiftShader compiles on the page's thread; on a GPU `compileAsync` does it beforehand) and the Paris pilot's first frames (0.5–0.8 s of shader compiling here). Tests green, walk clean.
+- **v207 (24 Dec 2026): ChronoGlobe — the field's things are where they really were: on a man, in his hands, at a gun; taken from him and given back (schema 2.8)**
+  (board F-33, lane «Свобода действий и общий каркас мест», Claude; code `805fce64`…`f1fcebc5`, docs `765c6775`). The author's word of 24 Dec:
+  «Вещи поля должны лежать и быть на людях естественно, а не просто на полу… Главный вопрос к каждой вещи: как было на самом деле?» Schema 2.8
+  (approved by the author the same day) adds to a field thing `kept` — how it was kept (`head`, `hands`, `back`, `belt`, `side`, `saddle`, `gun`,
+  `ground`), by which unit of the same ground, the card's line and the ground of that answer (a page where a source says it, else named a
+  reconstruction). All 29 things have it: 23 are kept by a man or a gun of their unit, 6 stay on the ground with the reason on the card (the
+  Guard jägers' rifle, the Kremlin collection's sabre, the furs by the trading rows, the shot of three batteries whose units are not in the roll).
+  Engine: `Army.keeper(unit, kind, near)` — read-only — gives the flank man of the battalion (or the gun of the battery) nearest to the thing's
+  recorded place at this second; the thing goes with him (`field3d/things.ts`: `attachment`, `keptAt`), its ring stands on him, the eye comes
+  face to face (behind him for a knapsack), the buttons read «Взять» / «Вернуть», and it returns to where he stands now. A unit not on the
+  ground at this hour, or marched off its relief: the thing lies on its spot and the card says so. Nothing removed: 29 ids and cards as before.
+  Checks: tsc, vitest 2053, pack, walk clean on main (first screen 1448 KB of 1500). Browser, Borodino: kiver, musket, knapsack, pike, pistol,
+  shot (5 m from its place, by a gun on Raevsky's battery), kiver on a phone screen; other grounds — only which things are on men.
+  **Open (needs lanes L and H):** while the viewer holds a kiver or a musket, the crowd's figure is still drawn with it — one draw call per
+  class in `crowd.ts`; the attachment heights (head 1,72 m, hands 1,25 m, back 1,30 m, belt 0,95 m) are the frame's own numbers until the
+  figures give their own points. Request and numbers are on the board under F-33.
+- **v206 (24 Dec 2026): ChronoGlobe — «Аустерлиц» 10 → 11: Alexander I's first fire at Wischau; every one of the 16 chapters now holds 11 scenes or more**
+  (board N-65, lane «Ядро 1812 и параллели», Claude; code `88c4ba18`, docs `e5a16f0f`). 16 (28) Nov. 1805: Bagration's vanguard takes Wischau; Alexander,
+  first under fire and in sight of Napoleon, rides over the field at a walk with a lorgnette and orders help for any in whom he sees life,
+  eats nothing all day (Mikhailovsky-Danilevsky, 1805, pp. 160–161, OCR only; Bogdanovich, Alexander I, t. 2, p. 51, checked: 60 squadrons,
+  23 officers and 500 men taken). A «Вишау» label. The night council with Weyrother's disposition waits for an edition that names the village.
+- **v205 (24 Dec 2026): ChronoGlobe — the head close by, without sharp breaks (board P-8, lane «Портреты», Claude).** Code `3e2adebd`. After Mikhail's photographs of the Narva Gate on his phone («роботы с острыми углами»): the hairline no longer breaks into a V over the middle of the brow (the line's |c| is rounded there), the hair has more columns over the face than over the back and its rows close up at the line, it comes out of the skin over a wider band and is a little lighter at its very edge, the whisker before the ear comes down in a curve, a parting no longer cuts a notch into the hairline, a bald crown's fringe ends softly; the neck narrows and goes up into the skull, so no rim of it shows behind the jaw. The figure keeps under its 17 500 triangles. The faces of the crowd were remade at the same time by codex-opus (L-52, the crowd made by the tailor of the living), so the crowd's old head is gone and its people now have these heads too. Pictures: `shots/portraits/p8-heads-before.png`, `p8-heads-after.png`. Checks: tsc clean, 2038 tests, pack, walk clean.
+- **v204 (24 Dec 2026): ChronoGlobe — «Тильзит» 10 → 11 (Lazarev's cross); Bourgogne's Kremlin as a voice; records for lane F's field things**
+  (board N-63, N-64, lane «Ядро 1812 и параллели», Claude; code to `ce050003`, docs `b7616717`). N-64: on the day of ratification,
+  27 June (9 July) 1807, Napoleon takes off his own Legion of Honour cross and puts it on Lazarev, first by the line of the Preobrazhensky
+  battalion; the Russians have twelve place settings for a return dinner (Bogdanovich, Alexander I, t. 2, pp. 309–310, checked); Basset's
+  Russian Guard grenadier and «Russisches Piquet» 1806. N-63 for lane F (asked after F-31): (1) `data/research/v63/paris_1814_units.json`,
+  29 records of where the units of both sides stood before Paris on 18 (30) March 1814 by the hour (Bogdanovich, t. 4, pp. 488–499;
+  printed page = copy leaf − 10); (3) Bourgogne, Mémoires, 6th ed., Hachette 1910, pp. 26–27 (checked on the images; the copy's OCR is
+  unreadable): the 1st chasseurs on picket in the Kremlin, the monster guns at the Arsenal gate, «Un seul bataillon, le premier du 2e
+  régiment de chasseurs, resta au Kremlin» — in the library through the new voice `bourgogne-kremlin-fire-1812`; (2) Austerlitz: no
+  edition of the library names the Russian muskets and guns of 2 Dec. 1805; where it was looked for is in
+  `data/research/v82/sources_n63_austerlitz_kremlin.json`. Walk clean on the tip before the last rebase; scene tests green after it.
+
+### 24 Dec 2026 — S-1: the Morozovs, sources and the scenario of the first fate (865fd478; research only, no scenes, no code)
+`data/research/v92/`: 22 editions, 20 links with labels, 7 sums of money, 21 excerpts (20 read on the page), 14 things not confirmed;
+`scenario.md` walks nine places from the barrack at Nikolskoye (7/19 Jan 1885) to the Night Café at Yale, led by a rouble.
+Never mix the branches: the strike was at Timofey's mill (Orekhovo), Ivan's pictures were paid for from Tver. Building is S-2, waits for the owner and H-1/H-2.
+- **24 Dec 2026: ChronoGlobe — the chariot of Glory on the Narva Gate (board A-24, lane A, Claude; code `8921d9c0`, docs `de3f1ac3`).**
+  Glory is drawn in her own bronze (instanced sculptures were keyed by prototype only and took the warriors' stone); the chariot's wheels
+  stand on edge (fabric parts take an optional `roll`); the six horses stand 0.2 m inside the plinth. Tests 2056, walk clean.
+- **24 Dec 2026: ChronoGlobe — the Narva Gate of 1905 after Mikhail's shots (board A-23, lane A, Claude; code `f05826e1`, docs `2e0ce106`).**
+  Glory on the attic is a robed bronze figure in her chariot (was a post with a cone); bronze weathers in soft streaks (was camouflage islands);
+  far city blocks carry storeys of windows, a plinth and a cornice (were blind boxes). The crowd's mannequin look went to lane H (H-0). Tests 2038, walk clean.
+- **v203 (24 Dec 2026): ChronoGlobe — «Финляндия» and «Корни» 10 → 11: the Kvarken ice, the Neman bank at Kovno** (board N-61, N-62,
+  lane «Ядро 1812 и параллели», Claude; code `1ff58bec`…`70e63959` after rebase, docs `f1ac84e5`). N-61: 8 (20) March 1809, Barclay de
+  Tolly's column leaves Valsgorn at five in the morning over the Kvarken ice, blocks standing «подобно утесам», 40 versts in 12 hours,
+  a night on Gadden without fires (Mikhailovsky-Danilevsky, Описание Финляндской войны, 1841, pp. 400–401, checked); a «Кваркен» region
+  label; Ramberg and Hössel's Swedish army 1809, Torneå and Umeå from «Suecia antiqua» 1701. Sveaborg's surrender (pp. 106–107) left:
+  its flights from Madrid and on to Bailén break the camera's step. N-62: 6 (18) June 1802, the young Alexander I stops his carriage on
+  the Neman bank near Kovno to help a barge hauler struck by a snapped rope, holds him while he is bled (Bogdanovich, Alexander I, t. 1,
+  pp. 33–34, checked). Walk clean on the tip; scene tests green after the last rebase. Also on main: N-63 (1), records of where the
+  units stood before Paris on 18 (30) March 1814 for lane F (`data/research/v63/paris_1814_units.json`).
+- **v202 (24 Dec 2026): ChronoGlobe — four frame chapters 10 → 11: Breslau, Kaub, Plymouth Sound, the Tuileries** (board N-57…N-60,
+  lane «Ядро 1812 и параллели», Claude; code `dc4739c2`…`786e986f`, docs `4ccc85bd`). N-57 «Кампания 1813»: 3 (15) March 1813 Alexander I
+  and Frederick William III ride into Breslau at dusk past the troops, under bells and guns (Bogdanovich, Alexander I, t. 4, pp. 18–20; p. 19
+  checked on the page image). N-58 «Париж»: New Year's night 1814, Blücher crosses the Rhine at Kaub, prepared «въ глубочайшей тайнѣ»
+  (t. 4, p. 354, checked); the lesson stop «Русские в Париже» moves to scene 7. N-59 «Вена»: 30 July 1815, more than a thousand boats round
+  the «Bellerophon» in Plymouth Sound, Napoleon reading Ossian (Maitland, Narrative, 1826, pp. 138–139, checked); relief tiles by D-45.
+  N-60 «Канун»: 3 (15) Aug. 1811, Napoleon's birthday, he dresses down Prince Kurakin before the whole court at the Tuileries: «Легко начать
+  войну, но трудно определить, когда и чем она кончится» (Bogdanovich, t. 3, pp. 118–120, checked); «Записка Карамзина» holds 19 s
+  instead of 13 so that the 2,400 km flight to Paris keeps the camera's step (frame.test). Pictures: the Breslau Guard Landwehr (Wolf and
+  Jügel), Dighton's Blücher 1814, Eastlake's Napoleon at the gangway of the Bellerophon, Legrand's Grand Parade in the Tuileries courtyard
+  (dated 1804–1815 by its title; curator's word in wire_pics). Tests 2025 green, every budget holds; the walk was clean before the last
+  rebase onto main (one rerun of part 3/3 after a lesson-window timeout under load). Next on branches: N-61 Kvarken, N-62 Kovno bank 1802.
+- **v201 (24 Dec 2026): ChronoGlobe — L-52, the crowds of the 1:1 scenes are people** (codex-opus; code `6e5bed59`, docs `6b3647d6`). The scatters `stander` and `sitter` were boxes
+  without faces, drawn whole at any distance: up to 6 M triangles a frame. New `field3d/room/throng.ts`: 17–28 persons a scene made by the tailor of the living (`buildFigure`), each soul with its own
+  coat, scarf, height and features, dressed as the living figures nearest to it. Full near the eye, half the sides farther off, two plain forms beyond: four draws, at most 1.2 M triangles in any
+  scene (tested). Breath, weight, heads and hands are a function of the scene's second and of the eye. Same number of people in the same places. Removed from `streets.ts`: the old box people.
+  The notes of six scenes now say what the crowd wears and that it is our assumption. Tests: `throng.test.ts` (15). Frame time on a real GPU is not measured (D-11).
 - **U-15 (24 Dec 2026): the fifth ready 1812 lesson route (BOARD lane U; Claude, thread «Режим урока»).** Merge `0d456787`, docs `0148ac74`.
   The U-14 draft goes into `ROUTES_1812` on the author's word («Да, с новым названием») as `news-napoleon`, «Откуда узнавали о
   войне с Наполеоном — и можно ли этому верить?»: the title widened past 1812 because the Vienna concert (1813) and the news of

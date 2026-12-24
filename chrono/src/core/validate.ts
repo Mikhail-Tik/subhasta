@@ -266,10 +266,15 @@ const fieldThing = z.strictObject({
   at: geo, turn: z.number().min(-360).max(360).optional(), near: text, placed: z.string().min(1).max(400), placedBy: z.array(provenance).min(1), evidence,
   equipmentId: id.optional(), caption: z.string().min(1).max(140), detail: z.string().min(1).max(600).optional(), provenance: z.array(provenance).min(1),
   action: z.strictObject({ label: z.string().min(1).max(40), undo: z.string().min(1).max(40), text: z.string().min(1).max(140) }).optional(),
+  /* 2.8 — whose man keeps it and how: on his head, in his hands, on his back, at a gun, or truly on the ground */
+  kept: z.strictObject({
+    how: z.enum(['head', 'hands', 'back', 'belt', 'side', 'saddle', 'gun', 'ground']), by: id.optional(),
+    where: z.string().min(1).max(80), basis: z.string().min(1).max(320), provenance: z.array(provenance).min(1).optional(),
+  }).optional(),
 });
 
 export const eraSchema = z.strictObject({
-  schemaVersion: z.enum(['2.0', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7']), eraId: id, title: text, curriculumStandard: text,
+  schemaVersion: z.enum(['2.0', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8']), eraId: id, title: text, curriculumStandard: text,
   globalTimelineRange: z.strictObject({ startDate: isoDate, endDate: isoDate }),
   locale: z.literal('ru'), calendar: z.enum(['julian-gregorian', 'gregorian']),
   chapters: z.array(chapter).min(1), regions: z.array(region), synchrony: z.array(node), artworks: z.array(artwork),
@@ -551,7 +556,10 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     const half = b.extentKm / 2, north = (x.at.lat - b.centre.lat) * 111.32, east = (x.at.lng - b.centre.lng) * 111.32 * Math.cos((b.centre.lat * Math.PI) / 180);
     if (Math.abs(north) > half || Math.abs(east) > half) err(`${at}: лежит за краем земли «${x.battleId}»`);
     if (x.equipmentId && !kit.has(x.equipmentId)) err(`${at}: нет оружия «${x.equipmentId}»`);
-    cite(at, [...x.provenance, ...x.placedBy]);
+    /* 2.8 — the unit whose man keeps the thing stands on this very ground; what lies on the ground is kept by no one */
+    if (x.kept?.by && !b.units.some((u) => u.id === x.kept!.by)) err(`${at}: нет части «${x.kept.by}» на земле «${x.battleId}»`);
+    if (x.kept?.how === 'ground' && x.kept.by) err(`${at}: вещь на земле никем не держится`);
+    cite(at, [...x.provenance, ...x.placedBy, ...(x.kept?.provenance ?? [])]);
   }
   for (const x of pkg.uniforms ?? []) {
     const at = `мундир «${x.id}»`;

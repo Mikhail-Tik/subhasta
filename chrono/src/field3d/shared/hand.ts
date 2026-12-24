@@ -68,7 +68,9 @@ export function handMaterial(): THREE.ShaderMaterial {
         if (dot(n, v) < 0.0) n = -n;
         float key = max(dot(n, normalize(vec3(-0.45, 0.7, 0.55))), 0.0), fill = max(dot(n, normalize(vec3(0.6, 0.1, 0.5))), 0.0);
         float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0), spec = pow(max(dot(n, normalize(normalize(vec3(-0.45, 0.7, 0.55)) + v)), 0.0), 28.0);
-        vec3 c = vC * (0.36 + 1.0 * key + 0.24 * fill) + vec3(1.0, 0.93, 0.8) * (0.14 * spec + 0.09 * rim);
+        /* a dark thing (black felt, black leather) is drawn by its edge: the rim is the stronger the darker the thing */
+        float dark = 1.0 - smoothstep(0.02, 0.18, max(vC.r, max(vC.g, vC.b)));
+        vec3 c = vC * (0.36 + 1.0 * key + 0.24 * fill) + vec3(1.0, 0.93, 0.8) * (0.14 * spec + (0.09 + 0.22 * dark) * rim) + vec3(0.05, 0.048, 0.044) * dark * (0.4 + key);
         gl_FragColor = vec4(c * mix(0.7, 1.0, uK) * uGain, 1.0);
       }`,
   });
@@ -135,6 +137,8 @@ export function createHand(o: HandOptions) {
       want = 1; veil.visible = true;
     },
     put(): void { if (held) want = 0; },
+    /** the place the thing goes back to has moved (the man who keeps it has walked on): it returns to where he is now */
+    rehome(position: THREE.Vector3): void { if (held) home.copy(position); },
     /** back in its place at once (the place closes, another thing is taken up) */
     settle(): void { home_(); },
     /** a drag of `dx`, `dy` pixels turns the thing about the eye's up and right; the turn runs on and settles */

@@ -1,3 +1,5 @@
 node_modules/
+# a worktree that links node_modules from another clone has a symlink here, which the directory pattern above does not catch
+node_modules
 dist/
 dist-artifact/

@@ -17,6 +17,7 @@ import { LEAF_CUT_GLSL, leafSheet, onSheet, type Tile } from './leaves';
 import type { FabricPart, Grove, RoomScene, Tree, Water } from '../../types/sandbox';
 import { buildOpenFires, buildSmoke } from './smoke';
 import { buildClutter, buildRoads } from './streets';
+import { buildThrong } from './throng';
 import { moundAt } from './land';
 import { bendsOf } from './shore';
 import { buildWater, surfaced } from './water';
@@ -678,8 +679,8 @@ export interface Outdoors {
   /** the draws this adds by day (one a class), for the budget; a night sky takes up to three more, when the sun's shadows take none */
   draws: number;
   light(l: OutdoorLight): void;
-  /** the clock; true while a frame is needed (something moves, or a surface has just arrived) */
-  update(t: number): boolean;
+  /** the clock and the eye; true while a frame is needed (something moves, or a surface has just arrived) */
+  update(t: number, eye?: { x: number; y: number; z: number }): boolean;
   /** the roads' painted surfaces at a size (pixels a side) */
   paint(size: number): void;
   dispose(): void;
@@ -710,7 +711,7 @@ export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(d
   const { wind } = weather;
   const bends = bendsOf(data), water = buildWater(surfaced(data.water ?? [], data.fabric), wind, bends);
   const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat, wind }, ((bank, hill) => (p: Placed) => hill(bank(p)))(banked(data.water ?? [], bends), uphill(data.fabric?.parts ?? [])));
-  const clutter = buildClutter(data.clutter ?? []);
+  const clutter = buildClutter(data.clutter ?? []), throng = buildThrong(data);
   const roads = buildRoads(data.roads ?? [], weather.wet);
   const fires = buildOpenFires(data.clutter ?? [], clutter?.group ?? null);
   const smoke = buildSmoke(data.smoke ?? [], wind);
@@ -718,29 +719,30 @@ export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(d
   /* a gale lays the grass over, it does not press it flat */
   const force = Math.hypot(...wind), held = force > 1.3 ? 1.3 / force : 1;
   const turf = buildTurf(data, [wind[0] * held, wind[1] * held], season === 'leaf' ? 0 : season === 'bare' ? 1 : turned, GUST_GLSL);
-  if (!water && !groves && !clutter && !roads && !smoke && !turf) return null;
+  if (!water && !groves && !clutter && !throng && !roads && !smoke && !turf) return null;
   const night = buildNight(data, weather.cover);
   const group = new THREE.Group();
   group.name = 'Природа и улицы';
   if (water) group.add(water.mesh);
   if (groves) group.add(groves.group);
   if (clutter) group.add(clutter.group);
+  if (throng) group.add(throng.group);
   if (roads) group.add(roads.mesh);
   if (fires) group.add(fires.group);
   if (smoke) group.add(smoke.points);
   if (turf) group.add(turf.mesh);
   group.add(night.group);
-  const animated = !!(water || groves || smoke || turf || clutter?.animated);
+  const animated = !!(water || groves || smoke || turf || throng || clutter?.animated);
   return {
     group,
-    draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (roads ? 1 : 0) + (fires?.draws ?? 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
+    draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (throng?.draws ?? 0) + (roads ? 1 : 0) + (fires?.draws ?? 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
     light(l) { roads?.sky(l.horizon); water?.light(l); clutter?.light(l); smoke?.light(l); fires?.light(l); night.light(l); water?.moon(night.stars.moon, night.stars.light); },
-    update(t) {
-      roads?.update(t); water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); fires?.update(t); turf?.update(t);
+    update(t, eye) {
+      throng?.update(t, eye); roads?.update(t); water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); fires?.update(t); turf?.update(t);
       return animated || (roads?.fresh() ?? false);
     },
     /* the size stands for the tier: the banks are mirrored from the middle one up */
     paint(size) { roads?.paint(size); water?.mirror(size >= 512, [turf?.mesh, smoke?.points].flatMap((o) => o ?? [])); },
-    dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); roads?.dispose(); smoke?.dispose(); fires?.dispose(); turf?.dispose(); night.dispose(); group.removeFromParent(); },
+    dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); throng?.dispose(); roads?.dispose(); smoke?.dispose(); fires?.dispose(); turf?.dispose(); night.dispose(); group.removeFromParent(); },
   };
 }

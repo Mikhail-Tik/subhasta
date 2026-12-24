@@ -7150,5 +7150,244 @@
     "ru": "«Победа при Витории», цветная акватинта Г. Мозеса и Ф. К. Льюиса по рисунку Дж. М. Райта, 1 июня 1814"
    }
   }
+ },
+ {
+  "for": [
+   "frame-breslau-two-monarchs-1813"
+  ],
+  "pic": {
+   "key": "brown-247524-soldat-breslauer-garde-landwehr",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247524/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Wolf, Ludwig, 1776-1832 (artist); Jügel, Johann Friedrich, active 1787-1826, died 1833 (engraver); Weiss, N. (publisher)",
+   "year": 1813,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:247524/full/full/0/default.jpg",
+   "w": 1095,
+   "h": 1600,
+   "w0": 2054,
+   "h0": 3000,
+   "title": "Soldat vom Breslauer Garde Landwehr Bataillon",
+   "cap": {
+    "en": "Soldier of the Breslau Guard Landwehr battalion, hand-coloured aquatint by J. F. Jügel after Ludwig Wolf",
+    "ru": "Солдат Бреславльского гвардейского ландверного батальона, раскрашенная акватинта И. Ф. Югеля по рисунку Людвига Вольфа"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-bluecher-kaub-rhine-1814"
+  ],
+  "pic": {
+   "key": "brown-242091-bluecher-dighton-1814",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:242091/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:242091/full/full/0/default.jpg",
+   "w": 1195,
+   "h": 1600,
+   "w0": 2240,
+   "h0": 3000,
+   "date": "1814",
+   "title": "Blucher",
+   "cap": {
+    "en": "Blücher, hand-coloured etching by Denis Dighton, published by T. Palser, 31 August 1814",
+    "ru": "Блюхер, раскрашенный офорт Дениса Дайтона, издание Т. Палсера, 31 августа 1814"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-bellerophon-plymouth-boats-1815"
+  ],
+  "pic": {
+   "key": "brown-248595-napoleon-gangway-bellerophon-eastlake",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248595/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Eastlake, Charles Lock, 1793-1865 (artist); Turner, Charles, 1774-1857 (engraver)",
+   "year": 1816,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:248595/full/full/0/default.jpg",
+   "w": 954,
+   "h": 1600,
+   "w0": 1788,
+   "h0": 3000,
+   "date": "1816",
+   "title": "Napoleon Bonaparte As he presented himself at the gangway of His Majesty's ship Bellerophon, in Plymouth Sound, in the month of August 1815",
+   "cap": {
+    "en": "Napoleon as he presented himself at the gangway of HMS Bellerophon in Plymouth Sound, August 1815, mezzotint by Charles Turner after Eastlake, 1816",
+    "ru": "Наполеон у трапа «Беллерофона» на Плимутском рейде, август 1815, меццо-тинто Чарльза Тёрнера по картине Истлейка, 1816"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-napoleon-kurakin-tuileries-1811"
+  ],
+  "pic": {
+   "key": "rijks-200218770-grande-parade-tuileries",
+   "page": "https://id.rijksmuseum.nl/200218770",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "prentmaker: Auguste Claude Simon Legrand (vermeld op object), Frankrijk",
+   "year": 1775,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/oywHp/full/max/0/default.jpg",
+   "w": 1600,
+   "h": 1339,
+   "w0": 3000,
+   "h0": 2510,
+   "date": "1804–1815",
+   "title": "Gezicht op een parade voor het Palais des Tuileries",
+   "cap": {
+    "en": "Grand Parade by the Emperor in the courtyard of the Tuileries Palace, etching by A. C. S. Legrand after a design signed Nodet, published by Pierre Jean, Paris, 1804–1815",
+    "ru": "Большой парад императора во дворе Тюильрийского дворца, офорт О. К. С. Леграна по рисунку, подписанному «Нодé», изд. Пьера Жана, Париж, 1804–1815"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-barclay-kvarken-ice-1809"
+  ],
+  "pic": {
+   "key": "brown-226557-swedish-cavalry-infantry-ramberg-1809",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226557/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Ramberg, Johann Heinrich, 1763-1840 (artist); Hoessel, Johann Baptiste, died 1824 (engraver)",
+   "year": 1809,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:226557/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1219,
+   "w0": 3000,
+   "h0": 2285,
+   "date": "1809",
+   "title": "Swedish cavalry and infantry",
+   "cap": {
+    "en": "Swedish cavalry and infantry, hand-coloured etching by J. B. Hössel after J. H. Ramberg, 1809",
+    "ru": "Шведская кавалерия и пехота, раскрашенный офорт И. Б. Хёссельа по рисунку И. Г. Рамберга, 1809"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-barclay-kvarken-ice-1809"
+  ],
+  "pic": {
+   "key": "rijks-200667175-tornea-umea-suecia-antiqua",
+   "page": "https://id.rijksmuseum.nl/200667175",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "prentmaker: Johannes Jacobsz van den Aveele (vermeld op object), Stockholm",
+   "year": 1701,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/EuVkc/full/max/0/default.jpg",
+   "w": 1600,
+   "h": 1231,
+   "w0": 3000,
+   "h0": 2308,
+   "date": "1701",
+   "title": "Gezicht op Torneå en Umeå",
+   "cap": {
+    "en": "Torneå and Umeå, engraving by J. van den Aveele for «Suecia antiqua et hodierna», Stockholm, 1701",
+    "ru": "Торнео и Умео, гравюра Й. ван ден Авеле для «Suecia antiqua et hodierna», Стокгольм, 1701"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-lazarev-legion-cross-tilsit-1807"
+  ],
+  "pic": {
+   "key": "brown-264509-grenadier-garde-imperiale-russe-basset",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:264509/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Basset, Paul-André, active 1785-1819 (publisher)",
+   "year": 1812,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:264509/full/full/0/default.jpg",
+   "w": 1082,
+   "h": 1600,
+   "w0": 2028,
+   "h0": 3000,
+   "date": "1812",
+   "title": "Grenadier de la Garde Impériale Russe",
+   "cap": {
+    "en": "Grenadier of the Russian Imperial Guard, hand-coloured print, published by P.-A. Basset, Paris, about 1812",
+    "ru": "Гренадер русской императорской гвардии, раскрашенная гравюра, изд. П.-А. Бассе, Париж, около 1812"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-lazarev-legion-cross-tilsit-1807"
+  ],
+  "pic": {
+   "key": "brown-247127-russisches-piquet-1806",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247127/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "year": 1806,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:247127/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1303,
+   "w0": 3000,
+   "h0": 2444,
+   "date": "1806",
+   "title": "Russisches Piquet",
+   "cap": {
+    "en": "«Russisches Piquet», a Russian picket, hand-coloured etching, 1806",
+    "ru": "«Russisches Piquet», русский пикет, раскрашенный офорт, 1806"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-zakret-ball-news-1812"
+  ],
+  "pic": {
+   "key": "rijks-200199931-bennigsen-haas",
+   "page": "https://id.rijksmuseum.nl/200199931",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "publisher: Weiss & Co., Baptista en Gaspare (mentioned on object), Berlin",
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/mghLm/full/max/0/default.jpg",
+   "w": 1152,
+   "h": 1600,
+   "w0": 2160,
+   "h0": 3000,
+   "title": "Portret van Levin August Gottlieb Graf von Bennigsen",
+   "cap": {
+    "en": "Count Bennigsen, «Imperial Russian Lieutenant General», engraving by Meno Haas after a portrait by C. G. Schmeidler, published by Weiss & Co., Berlin",
+    "ru": "Граф Беннигсен, «императорский российский генерал-лейтенант», гравюра Мено Хааса по портрету К. Г. Шмейдлера, изд. Вейсса и Ко, Берлин"
+   }
+  }
  }
 ]

@@ -8,12 +8,12 @@ import type { SynchronyCartridge } from '../types/chronoglobe';
 import { type EraIndex, indexEra } from './era';
 import { type EraCore, type Shelf, type ShelfName, openLibrary } from './shelves';
 
-const VERSIONS = new Set(['2.0', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7']);
+const VERSIONS = new Set(['2.0', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8']);
 
 function checked(input: unknown): SynchronyCartridge {
   const pkg = input as SynchronyCartridge;
   if (!pkg || !VERSIONS.has(pkg.schemaVersion) || !Array.isArray(pkg.chapters) || !pkg.chapters.length || !Array.isArray(pkg.sources)) {
-    throw new Error('Картридж не прочитан: ожидается схема 2.0–2.7 с главами и библиотекой источников.');
+    throw new Error('Картридж не прочитан: ожидается схема 2.0–2.8 с главами и библиотекой источников.');
   }
   return pkg;
 }

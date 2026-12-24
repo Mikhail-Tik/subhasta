@@ -6539,6 +6539,44 @@
   }
  },
  {
+  "id": "bourgogne-kremlin-fire-1812",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-16",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Бургонь: завтрак у пушек Арсенала, когда загорелся Кремль",
+  "context": "16 сентября 1812 года. Сержант гвардии Адриен Бургонь завтракает в Кремле у друзей из 1-го полка егерей, стоящих в пикете, когда огонь доходит до двора с артиллерией гвардии. Наполеон уезжает в Петровский дворец; в Кремле остаётся один батальон.",
+  "excerpt": {
+   "text": "Il était près de midi que nous étions encore à table avec nos amis, le dos appuyé contre des grosses pièces de canon monstre, qui sont de chaque côté de la porte de l'arsenal qui est en face du palais, lorsqu'on cria : « Aux armes ! » Le feu était au Kremlin.",
+   "lang": "fr",
+   "speaker": "А. Бургонь",
+   "translation": {
+    "text": "Было около полудня, а мы всё ещё сидели за столом с друзьями, прислонясь спиной к огромным пушкам-чудовищам по обе стороны ворот арсенала напротив дворца, когда раздался крик: «К оружию!» Горел Кремль.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "bourgogne-memoires-1910",
+   "citationDetail": "гл. «L'incendie de Moscou», с. 26 (лист копии n40); о батальоне, оставшемся в Кремле, — с. 27 (n41)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Кремль, двор между дворцом и Арсеналом",
+   "coord": {
+    "lat": 55.7525,
+    "lng": 37.6175
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "kutuzov-report-moscow-1812-09-04",
   "chapterId": "moscow",
   "date": {

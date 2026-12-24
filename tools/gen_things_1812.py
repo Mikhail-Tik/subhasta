@@ -21,7 +21,11 @@ A thing adds no fact (the author's word of 23 Dec 2026: «Предметы бе�
                  and chrono/tests/schema-27.test.ts holds it to the cartridge (the same provenance, the thing within a few
                  hundred metres of that point);
   how sure       that the thing lay on this very spot no source says: `evidence` is «reconstruction» unless the record says
-                 otherwise, and `placed` tells the ground of the choice.
+                 otherwise, and `placed` tells the ground of the choice;
+  how it was     (schema 2.8, the author's word of 24 Dec 2026: «как было на самом деле?») `kept` — on a man of its unit (on his
+                 head, in his hands, on his back, on a belt, at his side, at the saddle), at a gun or on the ground: `by` names
+                 the unit whose man keeps it (a unit of this very ground), `where` is the card's line, `basis` says on what
+                 that stands — a source's words (then with `cite`) or «реконструкция».
 The generator stops on a thing whose record, anchor or source is not there, and on a caption longer than a first layer may be."""
 import glob, json, math, os, sys
 
@@ -112,6 +116,17 @@ for path in sorted(glob.glob(os.path.join(RESEARCH, 'field_things_*.json'))):
         if 'detail' in t: thing['detail'] = t['detail']
         thing['provenance'] = cites
         if 'action' in t: thing['action'] = {k: t['action'][k] for k in ('label', 'undo', 'text')}
+        if 'kept' in t:
+            k = t['kept']
+            if k['how'] not in ('head', 'hands', 'back', 'belt', 'side', 'saddle', 'gun', 'ground'): stop(f"{at}: `kept.how` «{k['how']}»")
+            if 'by' in k and rec['ground'] in battles and k['by'] not in units: stop(f"{at}: части «{k['by']}» нет на земле «{rec['ground']}»")
+            if k['how'] == 'ground' and 'by' in k: stop(f'{at}: вещь на земле никем не держится')
+            if len(k['where']) > 80 or len(k['basis']) > 320: stop(f'{at}: `kept` длиннее положенного')
+            kept = {'how': k['how']}
+            if 'by' in k: kept['by'] = k['by']
+            kept.update({'where': k['where'], 'basis': k['basis']})
+            if k.get('cite'): kept['provenance'] = [prov(p, at) for p in k['cite']]
+            thing['kept'] = kept
         out.append(thing)
 
 with open(os.path.join(ERA, 'things.generated.json'), 'w', encoding='utf-8') as f:

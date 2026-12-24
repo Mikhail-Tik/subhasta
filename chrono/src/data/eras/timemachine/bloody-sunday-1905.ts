@@ -102,7 +102,11 @@ function gate(): FabricPart[] {
   out.push(box(-3.6, 3.6, A + 0.35, A + 1.4, GN + 1.2, GS - 1.2, 'stone', { tint: 0x7a7468 }));
   /* the chariot of Glory: the car, its wheels, the figure standing in it (a reconstruction of masses, in dark metal) */
   out.push(box(-1.1, 1.1, A + 1.4, A + 2.9, GN + 2.4, GN + 4.4, 'bronze', { tint: 0x4a4636 }));
-  for (const s of [-1, 1]) out.push({ kind: 'cylinder', at: [s * 1.2, A + 1.4, GN + 3.2], size: [1.7, 0.18, 1.7], turn: 90, material: 'bronze', tint: 0x4a4636 });
+  /* its two wheels stand on edge beside the car, each with its hub (A-24: they lay flat on the plinth like two plates) */
+  for (const s of [-1, 1]) {
+    out.push({ kind: 'cylinder', at: [s * 1.22, A + 1.4 + 0.85 - 0.09, GN + 3.2], size: [1.7, 0.18, 1.7], roll: 90, material: 'bronze', tint: 0x4a4636 });
+    out.push({ kind: 'cylinder', at: [s * 1.36, A + 1.4 + 0.85 - 0.11, GN + 3.2], size: [0.34, 0.22, 0.34], roll: 90, material: 'bronze', tint: 0x3e3a2c });
+  }
   /* Glory herself stands in the car as a robed figure with her arm raised (the sculpture `glory` among the features, A-23): before, a
      post with a cone for a head and a bar for arms read as a rocket on the attic */
   return out;
@@ -180,7 +184,7 @@ const fabric: FabricPart[] = [
 ];
 
 /* the crowd: the procession's tail filling the highway behind the living figures, still, facing the gate; the onlookers along the
-   house fronts (one draw for all of them; their hair and headwear are the crowd's own: bare heads, caps, papakhas, headscarves) */
+   house fronts. They wear what the living figures nearest to them wear (throng.ts): the procession goes bareheaded, the women in scarfs */
 const hash = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const TAIL: [number, number, number][] = [];
 for (let row = 0; row < 26; row++) for (let i = 0; i < 16; i++) {
@@ -199,7 +203,7 @@ const TAIL_NOTE = 'Гапон: за первыми рядами шла толп�
 
 const clutter: Scatter[] = [
   { kind: 'stander', at: TAIL,
-    note: once('Хвост шествия до самого поворота шоссе.', TAIL_NOTE + ' По Гапону и Гуревич, шли без шапок; головные уборы дальней толпы — общие для всех толп каркаса, не по источнику.',
+    note: once('Хвост шествия до самого поворота шоссе.', TAIL_NOTE + ' По Гапону и Гуревич, шли без шапок — так идёт и дальняя толпа; платки на женщинах — наше.',
       at('gapon1918', 'с. 71'), at('krov1905', 'с. 17')) },
   { kind: 'stander', at: ALONG,
     note: once('Зеваки вдоль домов.', 'Витте видел в толпе «много из любопытных» (Воспоминания, т. 1, с. 281) — на Каменноостровском проспекте; кто стоял здесь, у Нарвских ворот, не записано.',
@@ -218,7 +222,7 @@ const clutter: Scatter[] = [
     note: ours('Скамья у ворот дома.', 'Мелочь улицы, наше допущение.') },
   { kind: 'woodpile', at: [[-21, -30, 90], [21.2, 2, -90]],
     note: ours('Дрова у домов.', 'Мелочь улицы, наше допущение: стоял мороз, дома топили печи.') },
-  { kind: 'horse', at: [-2.55, -1.53, -0.51, 0.51, 1.53, 2.55].map((x, i): [number, number, number, number] => [x, -60.15 - 0.1 * Math.abs(i - 2.5), 180, A_TOP()]), scale: 1.35,
+  { kind: 'horse', at: [-2.55, -1.53, -0.51, 0.51, 1.53, 2.55].map((x, i): [number, number, number, number] => [x, -60.35 - 0.1 * Math.abs(i - 2.5), 180, A_TOP()]), scale: 1.35,
     note: yes('Шестёрка коней колесницы Славы на аттике ворот.', at('baedeker1914', 'с. 129')) },
 ];
 /** the top of the chariot's plinth on the attic, for the six horses (kept beside gate(): A + 1.4) */
@@ -519,7 +523,7 @@ export const bloodySunday1905: RoomScene = {
     'Шло ли шествие с пением: да — по Гуревич и Гапону; «без песен, без знамён» — по Троцкому, которого в Петербурге не было.',
     'Погода: «сухое, морозное» утро и «сильный холод» у Гапона, «легкий морозец» у Кавторина, «светлое солнечное воскресенье» в брошюре. Температуры 9 января в прочитанном нет.',
     'О снегопаде 9 января источники не пишут: утро ясное и солнечное, снег в сцене только лежит. Блёстки инея в воздухе, пар от дыхания людей и лошадей, снежная пыль из-под копыта — наше допущение: так бывает в мороз, но в прочитанном этого нет.',
-    'Дальняя толпа — общие фигуры каркаса, и часть их в шапках, хотя по источникам шли с обнажёнными головами.',
+    'Дальняя толпа одета так же, как ближайшие к ней живые фигуры: мужчины с обнажёнными головами, как и пишут источники; платки на женщинах, лица, цвета одежды — наши.',
     'Кавалерии, что вылетела из-за ворот перед залпом (Гуревич, с. 62; Гапон, с. 72), в сцене нет.',
     'Рабочий номер Путиловского завода описан по правилам 1908 года; номера 1905 года мы не видели — в руки дана расчётная книжка.',
   ],

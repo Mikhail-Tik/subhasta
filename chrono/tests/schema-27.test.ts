@@ -19,8 +19,9 @@ const edit = (change: (t: Record<string, unknown>) => void): string => {
 };
 
 describe('схема 2.7: вещи поля', () => {
-  it('картридж 1812 года — схема 2.7 и проходит проверку', () => {
-    expect(era1812.schemaVersion).toBe('2.7');
+  it('картридж 1812 года — схема не ниже 2.7 и проходит проверку', () => {
+    /* 2.8 (F-33) только добавила вещи поля «у кого и как»: всё, что ввела 2.7, читается как было */
+    expect(['2.7', '2.8']).toContain(era1812.schemaVersion);
     expect(checkEra(era).errors).toEqual([]);
     expect(loadEra(era).pkg.fieldThings?.length).toBe(things.length);
   });

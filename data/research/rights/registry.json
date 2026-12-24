@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 332,
-  "open": 332,
+  "pictures": 341,
+  "open": 341,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 192
+  "original_at_least_2000px": 201
  },
  "pictures": [
   {
@@ -1350,6 +1350,27 @@
    "file": "data/research/v35/pictures/brown-226557-swedish-cavalry-infantry.jpg",
    "used": [
     "data/research/v70/harvest_1812.json → frame-savar-1809"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226557/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:226557/full/full/0/default.jpg",
+   "title": "Swedish cavalry and infantry",
+   "author": "Ramberg, Johann Heinrich, 1763-1840 (artist); Hoessel, Johann Baptiste, died 1824 (engraver)",
+   "year": 1809,
+   "w0": 3000,
+   "h0": 2285,
+   "use": "website",
+   "w": 1600,
+   "h": 1219,
+   "kb": 522,
+   "status": "open"
+  },
+  {
+   "key": "brown-226557-swedish-cavalry-infantry-ramberg-1809",
+   "file": "data/research/v35/pictures/brown-226557-swedish-cavalry-infantry-ramberg-1809.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-barclay-kvarken-ice-1809"
    ],
    "inst": "Anne S. K. Brown Military Collection, Brown University Library",
    "page": "https://repository.library.brown.edu/studio/item/bdr:226557/",
@@ -2891,6 +2912,27 @@
    "status": "open"
   },
   {
+   "key": "brown-242091-bluecher-dighton-1814",
+   "file": "data/research/v35/pictures/brown-242091-bluecher-dighton-1814.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-bluecher-kaub-rhine-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:242091/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:242091/full/full/0/default.jpg",
+   "title": "Blucher",
+   "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+   "year": 1814,
+   "w0": 2240,
+   "h0": 3000,
+   "use": "website",
+   "w": 1195,
+   "h": 1600,
+   "kb": 260,
+   "status": "open"
+  },
+  {
    "key": "brown-243947-drapeau-defendu-charlet",
    "file": "data/research/v35/pictures/brown-243947-drapeau-defendu-charlet.jpg",
    "used": [
@@ -3117,6 +3159,26 @@
    "status": "open"
   },
   {
+   "key": "brown-247127-russisches-piquet-1806",
+   "file": "data/research/v35/pictures/brown-247127-russisches-piquet-1806.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-lazarev-legion-cross-tilsit-1807"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247127/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:247127/full/full/0/default.jpg",
+   "title": "Russisches Piquet",
+   "year": 1806,
+   "w0": 3000,
+   "h0": 2444,
+   "use": "website",
+   "w": 1600,
+   "h": 1303,
+   "kb": 387,
+   "status": "open"
+  },
+  {
    "key": "brown-247130-general-swarrow-towing-the-french-directory",
    "file": "data/research/v35/pictures/brown-247130-general-swarrow-towing-the-french-directory.jpg",
    "used": [
@@ -3133,6 +3195,27 @@
    "w": 1600,
    "h": 1109,
    "kb": 450,
+   "status": "open"
+  },
+  {
+   "key": "brown-247524-soldat-breslauer-garde-landwehr",
+   "file": "data/research/v35/pictures/brown-247524-soldat-breslauer-garde-landwehr.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-breslau-two-monarchs-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247524/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:247524/full/full/0/default.jpg",
+   "title": "Soldat vom Breslauer Garde Landwehr Bataillon",
+   "author": "Wolf, Ludwig, 1776-1832 (artist); Jügel, Johann Friedrich, active 1787-1826, died 1833 (engraver); Weiss, N. (publisher)",
+   "year": 1813,
+   "w0": 2054,
+   "h0": 3000,
+   "use": "website",
+   "w": 1095,
+   "h": 1600,
+   "kb": 132,
    "status": "open"
   },
   {
@@ -3293,6 +3376,27 @@
    "status": "open"
   },
   {
+   "key": "brown-248595-napoleon-gangway-bellerophon-eastlake",
+   "file": "data/research/v35/pictures/brown-248595-napoleon-gangway-bellerophon-eastlake.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-bellerophon-plymouth-boats-1815"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248595/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:248595/full/full/0/default.jpg",
+   "title": "Napoleon Bonaparte As he presented himself at the gangway of His Majesty's ship Bellerophon, in Plymouth Sound, in the month of August 1815",
+   "author": "Eastlake, Charles Lock, 1793-1865 (artist); Turner, Charles, 1774-1857 (engraver)",
+   "year": 1816,
+   "w0": 1788,
+   "h0": 3000,
+   "use": "website",
+   "w": 954,
+   "h": 1600,
+   "kb": 233,
+   "status": "open"
+  },
+  {
    "key": "brown-248744-incendie-de-moscau",
    "file": "data/research/v35/pictures/brown-248744-incendie-de-moscau.jpg",
    "used": [
@@ -3350,6 +3454,27 @@
    "w": 1600,
    "h": 1075,
    "kb": 410,
+   "status": "open"
+  },
+  {
+   "key": "brown-264509-grenadier-garde-imperiale-russe-basset",
+   "file": "data/research/v35/pictures/brown-264509-grenadier-garde-imperiale-russe-basset.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-lazarev-legion-cross-tilsit-1807"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:264509/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:264509/full/full/0/default.jpg",
+   "title": "Grenadier de la Garde Impériale Russe",
+   "author": "Basset, Paul-André, active 1785-1819 (publisher)",
+   "year": 1812,
+   "w0": 2028,
+   "h0": 3000,
+   "use": "website",
+   "w": 1082,
+   "h": 1600,
+   "kb": 199,
    "status": "open"
   },
   {
@@ -5933,6 +6058,26 @@
    "status": "open"
   },
   {
+   "key": "rijks-200199931-bennigsen-haas",
+   "file": "data/research/v35/pictures/rijks-200199931-bennigsen-haas.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-zakret-ball-news-1812"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200199931",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/mghLm/full/max/0/default.jpg",
+   "title": "Portret van Levin August Gottlieb Graf von Bennigsen",
+   "author": "publisher: Weiss & Co., Baptista en Gaspare (mentioned on object), Berlin",
+   "w0": 2160,
+   "h0": 3000,
+   "use": "website",
+   "w": 1152,
+   "h": 1600,
+   "kb": 226,
+   "status": "open"
+  },
+  {
    "key": "rijks-200204995-gezicht-op-lissabon",
    "file": "data/research/v35/pictures/rijks-200204995-gezicht-op-lissabon.jpg",
    "used": [
@@ -5951,6 +6096,27 @@
    "w": 1600,
    "h": 1347,
    "kb": 622,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200218770-grande-parade-tuileries",
+   "file": "data/research/v35/pictures/rijks-200218770-grande-parade-tuileries.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-napoleon-kurakin-tuileries-1811"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200218770",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/oywHp/full/max/0/default.jpg",
+   "title": "Gezicht op een parade voor het Palais des Tuileries",
+   "author": "prentmaker: Auguste Claude Simon Legrand (vermeld op object), Frankrijk",
+   "year": 1775,
+   "w0": 3000,
+   "h0": 2510,
+   "use": "website",
+   "w": 1600,
+   "h": 1339,
+   "kb": 392,
    "status": "open"
   },
   {
@@ -6389,6 +6555,27 @@
    "w": 1555,
    "h": 2000,
    "kb": 429,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200667175-tornea-umea-suecia-antiqua",
+   "file": "data/research/v35/pictures/rijks-200667175-tornea-umea-suecia-antiqua.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-barclay-kvarken-ice-1809"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200667175",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/EuVkc/full/max/0/default.jpg",
+   "title": "Gezicht op Torneå en Umeå",
+   "author": "prentmaker: Johannes Jacobsz van den Aveele (vermeld op object), Stockholm",
+   "year": 1701,
+   "w0": 3000,
+   "h0": 2308,
+   "use": "website",
+   "w": 1600,
+   "h": 1231,
+   "kb": 426,
    "status": "open"
   },
   {
