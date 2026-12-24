@@ -41,6 +41,7 @@ import { seenAcross } from './sightline';
 import { openingWords } from '../../core/opening';
 import { buildFalls, frostShade, weatherOf } from './weather';
 import { buildBreath } from './breath';
+import { buildSearchlights } from './searchlight';
 import { FEEL } from './props';
 import { planArrival } from './arrival';
 import { borrow, placeBuildError } from '../shared/borrow';
@@ -231,6 +232,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   /* over snow: the breath of whoever stands in the open, the snow a waiting horse digs (breath.ts); one draw, none without snow */
   const breath = buildBreath(data, weather);
   if (breath) scene.add(breath.mesh);
+  const rays = buildSearchlights(data.searchlights);
+  if (rays) scene.add(rays.group);
 
   const eye = roomCamera(canvas, signal), camera = eye.camera;
   const software = softwareRenderer(renderer.getContext());
@@ -334,7 +337,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     sky.set(top, horizon, air.ground, dir, air.anti);
     fabric.setView(top, horizon, inside, dir, air.anti); disc?.setView(top, horizon, inside, dir, air.anti);
     const open = { top, horizon, sun: dir, sunK: altitude > -1 ? (l.sun / 2.2) * weather.sun : 0, day };
-    outdoors?.light(open); breath?.light(open, { centre: shadeCentre, reach, from: shade ? reach * 3 : 120 }); falls?.sun(dir);
+    outdoors?.light(open); breath?.light(open, { centre: shadeCentre, reach, from: shade ? reach * 3 : 120 }); falls?.sun(dir); rays?.light(1 - THREE.MathUtils.smoothstep(altitude, -9, -1), !inside);
     fog.color.copy(air.fog);
     /* the haze of distance: the far side of a wide river or the hills beyond it fade into the horizon's colour */
     fog.near = inside ? 60 : Math.max(40 * airScale, 40 + 0.1 * extent); fog.far = inside ? 600 : Math.max((300 + 300 * l.window) * airScale, 2.6 * extent);
@@ -368,7 +371,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       gas.forEach((g, i) => { const p = lamps?.at[i]; g.intensity = p ? 9 * lamps!.level * k : 0; if (p) { g.position.set(...p); g.color.set(lamps!.color); } });
     } else {
       sun.color.copy(air.sun); hemi.color.copy(frostShade(air.sky, top, weather.blue)); hemi.groundColor.copy(air.ground);
-      sun.intensity = hemi.intensity = 1; for (const g of gas) g.intensity = 0;
+      sun.intensity = hemi.intensity = 1;
+      /* 2.33: the lamps of an open space (a platform under its roof) burn after dark as those of a room do */
+      const own = spaceOf(state.space).lamps, k = own ? 1 - THREE.MathUtils.smoothstep(altitude, -9, 0) : 0;
+      gas.forEach((g, i) => { const p = own?.at[i]; g.intensity = p ? 9 * own!.level * k : 0; if (p) { g.position.set(...p); g.color.set(own!.color); } });
       scene.environmentIntensity = air.shine; opened = air.eye;
     }
     sun.shadow.camera.updateProjectionMatrix();
@@ -889,6 +895,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     ui.sung(sound && audible ? sound.heard : null);
     fabric.setLight(lightOf(sunLocal(data.date, state.hour ?? hourAt(data, state.space), data.lat).altitude).window * weather.window, f);
     falls?.update(camera.position, seconds, daylight);
+    rays?.update(seconds);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');
     if (resolution.sample(dt * 1000)) resize();
     if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds, halted });
@@ -976,7 +983,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     sound?.dispose();
     fabric.dispose(); disc?.dispose(); nooks.dispose();
     heedIn(null);
-    sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); outdoors?.dispose();
+    sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); rays?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
     if (focus) { focus.target.dispose(); focus.material.dispose(); (focus.scene.children[0] as THREE.Mesh).geometry.dispose(); focus = null; }
     envTarget.dispose();

@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Act, Dress, Figure, Holds, Pose, RoomScene, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
-import { bareAt, drawnAs, gaitAt, habit, LEG, beatAt } from './gait';
+import { bareAt, drawnAs, gaitAt, habit, LEG, beatAt, shownAt } from './gait';
 import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
 import { answer, bared, createGreetings, doffOf, TO_CAP } from './greetings';
 import { regards } from './regard';
@@ -1086,13 +1086,13 @@ vec3 clothed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 tur
 }`;
 const POSE_GLSL = /* glsl */ `
 uniform vec4 uPlace[${MAX_FIGURES}];   // x, z, heading, depth in water (m)
-uniform vec4 uMove[${MAX_FIGURES}];    // pose, phase, walking (0..1), shown (0 or 1)
+uniform vec4 uMove[${MAX_FIGURES}];    // pose, phase, walking (0..1), shown (0..1)
 attribute float aFig; attribute vec3 aSkin;
 ${BONES_GLSL}${CLOTHED_GLSL}
 vec3 deform(vec3 p, out vec4 turnQ){
   int f = int(aFig + .5);
   vec4 place = uPlace[f], mv = uMove[f], own = boneAt(f, ${3 * BONES}), sat = boneAt(f, ${3 * BONES + 1});
-  if (mv.w < .5) { turnQ = vec4(0., 0., 0., 1.); return vec3(place.x, -place.w, place.y); }
+  if (mv.w <= 0.) { turnQ = vec4(0., 0., 0., 1.); return vec3(place.x, -place.w, place.y); }
   /* a hat in the hand that took it off (H-20) */
   if (sat.w > 0. && (int(aSkin.x + .5) >> 8) == ${KIND.hat}) { turnQ = boneAt(f, ${3 * BONES + 2}); p = boneAt(f, ${3 * BONES + 3}).xyz + qTurn(turnQ, p); }
   else p = clothed(p, f, aSkin, own.y, vec4(own.x, boneAt(f, ${3 * BONES + 3}).w, own.zw), sat, turnQ);
@@ -1189,6 +1189,8 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
           vec4 turnQ = vec4(0., 0., 0., 1.); vec3 posed = vec3(0.);
           vCamNear = distance(cameraPosition.xz, (modelMatrix * vec4(uPlace[int(aFig + .5)].x, 0., uPlace[int(aFig + .5)].y, 1.)).xz);
           if (vCamNear ${near ? '<' : '>='} ${NEAR.toFixed(1)}) posed = deform(position, turnQ);
+          /* one who goes out of the door thins out as one too near the eye does (2.33) */
+          float shownK = uMove[int(aFig + .5)].w; if (shownK < 1.) vCamNear = min(vCamNear, ${CAM_CLEAR.toFixed(2)} * (.4 + .6 * shownK));
           objectNormal = qTurn(turnQ, objectNormal);`)
         .replace('#include <begin_vertex>', 'vec3 transformed = posed; ' + CLOTH_VERTEX.main);
       /* what each piece is made of (cloth.ts): the light figure far off has the shine of its stuff, not its folds */
@@ -1235,10 +1237,10 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
     mesh,
     update(t, space, visibleSpaces) {
       list.forEach((f, i) => {
-        const seen = f.space === space || visibleSpaces.has(f.space), me = (i * 7.31) % 11, s = tall[i]!, row = 4 * ROW * i, own = row + 12 * BONES;
+        const shown = f.space === space || visibleSpaces.has(f.space) ? shownAt(f, t) : 0, seen = shown > 0, me = (i * 7.31) % 11, s = tall[i]!, row = 4 * ROW * i, own = row + 12 * BONES;
         const p = gaitAt(f, t);
         place[i]!.set(p.x, p.z, p.heading, (f.depth ?? 0) - (o.field?.heightAt(p.x, p.z) ?? 0));
-        move[i]!.set(pose[i]!, me, p.walking, seen ? 1 : 0);
+        move[i]!.set(pose[i]!, me, p.walking, shown);
         ankle[2 * i]!.set(...p.ankles[0]); ankle[2 * i + 1]!.set(...p.ankles[1]);
         if (!seen) return;
         const knee = kneels(f), low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row', down = low ? (f.pose === 'row' ? THWART : SEAT) * s : 0;

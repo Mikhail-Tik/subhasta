@@ -325,7 +325,7 @@ export const LIKENESSES: readonly Likeness[] = [
     ],
   },
   {
-    id: 'lenin', name: 'В. И. Ленин', born: 1870, seen: 1917, died: 1924, height: 1.65, stout: 0.15,
+    id: 'lenin', name: 'В. И. Ленин', born: 1870, seen: 1917, died: 1924, aliases: ['lenin-tsar-room', 'lenin-perron'], aliasIn: ['finland-station-1917'], height: 1.65, stout: 0.15,
     /* a great bald dome over a broad forehead, high cheekbones, narrowed eyes; reddish hair left at the sides; a small pointed beard */
     face: { wide: 1.04, long: 0.98, jaw: 1, chin: 0.1, noseLen: 0.98, hook: -0.1, noseW: 1.1, bulb: 0.25, lips: 0.95, mouth: 1, eyeSize: 0.9, lid: 0.45, squint: [0.18, 0.18], browH: -0.2, browThick: 1, forehead: 1, cheek: 0.75 },
     hair: { colour: 0x7a4e30, grey: 0, crown: 1, burn: 0.5, burnW: 0.2 },

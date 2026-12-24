@@ -59,7 +59,7 @@ type Spot = [number, number];
 interface Sample { x: number; z: number; yaw: number; s: number }
 interface Span { t0: number; t1: number; at?: Sample; to?: number; line?: Sample[]; v?: number; ease?: number }
 interface Footfall { t0: number; t1: number; x0: number; z0: number; yaw0: number; x: number; z: number; yaw: number; lift: number; off: number; strike: number }
-interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]]; manner: Manner; marks?: Mark[]; late?: number; near?: { t: number; before: number; after: number; k: number } }
+interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]]; manner: Manner; marks?: Mark[]; late?: number; /** when they are out of the room (seconds of the round) */ outs?: Spot[]; near?: { t: number; before: number; after: number; k: number } }
 
 /** a run of the path as a line of samples with its corners rounded */
 function lineOf(pts: Spot[], bends: ([Spot, Spot] | null)[]): Sample[] {
@@ -168,7 +168,7 @@ function build(fig: Figure, k: number, homeward = 0): Plan {
   };
   /* H-25: a part in a small story: every beat sets off at its own second of the story, walks its way, turns to whom it concerns and waits */
   if (fig.part) {
-    const home = ((fig.turn ?? 0) * Math.PI) / 180, marks: Mark[] = [];
+    const home = ((fig.turn ?? 0) * Math.PI) / 180, marks: Mark[] = [], outs: Spot[] = [];
     let here: Sample = { x: fig.at[0], z: fig.at[1], yaw: home, s: 0 }, late = 0;
     at[0] = foot(here, -1); at[1] = foot(here, 1);
     const go = (way: Spot[]): void => {
@@ -190,6 +190,9 @@ function build(fig: Figure, k: number, homeward = 0): Plan {
       if (b.face) here = turn(here, bearing([here.x, here.z], b.face));
       if (marks.length && marks[marks.length - 1]!.to < 0) marks[marks.length - 1]!.to = set;
       marks.push({ beat: i, set, there: t, to: -1 });
+      /* 2.33: out of the door, and in again from where the next beat finds them: nobody sees the way between */
+      if (b.away) { outs.push([t, fig.part!.beats[i + 1]?.t ?? fig.part!.round]); rest(here, FADE); here = { ...here, x: b.away[0], z: b.away[1] };
+        if (i === fig.part!.beats.length - 1) here.yaw = home; for (const f of [0, 1]) fall(f, t, t, foot(here, side(f)), 0, 0, 0); }
     });
     /* the last doing lasts until it is time to go home: how long the way takes is known from the first reckoning */
     if (homeward) rest(here, Math.max(0, fig.part.round - homeward - t));
@@ -199,7 +202,7 @@ function build(fig: Figure, k: number, homeward = 0): Plan {
     if (!homeward && t < fig.part.round) return build(fig, k, t - off + 0.05);
     until(fig.part.round);
     marks[marks.length - 1]!.to = homeward ? off : marks[marks.length - 1]!.there;
-    return { period: Math.max(t, fig.part.round), spans, feet, manner, marks, late };
+    return { period: Math.max(t, fig.part.round), spans, feet, manner, marks, late, ...(outs.length ? { outs } : {}) };
   }
   if (all.length < 2) return { period: 1, spans: [{ t0: 0, t1: 1, at: { x: fig.at[0], z: fig.at[1], yaw: ((fig.turn ?? 0) * Math.PI) / 180, s: 0 } }], feet, manner };
   let here: Sample = { x: all[0]![0], z: all[0]![1], yaw: bearing(all[0]!, all[1]!), s: 0 };
@@ -341,7 +344,26 @@ export function seenAt(fig: Figure, t: number): { x: number; z: number; heading:
 
 /** The place, heading and walking (0 stands .. 1 at full pace) of a figure at `t` seconds: a walker goes round its loop and back,
  *  slowing before each end and turning there on the spot; the others stand where they are, turned as the scene says. */
+/** how long one who goes out of the door, or comes in by it, takes to be lost to sight or seen (s) */
+const FADE = 0.6, OUT = 1e5;
+/** 2.33: how much of a figure is seen, 0 … 1: one who has gone out of the room in a story is not in it */
+export function shownAt(fig: Figure, t: number): number {
+  if (!fig.part) return 1;
+  const plan = planOf(fig); if (!plan.outs) return 1;
+  const u = clockOf(fig, plan, t);
+  let k = 1;
+  /* the round closes on itself: one who is out at its end and at its beginning is out all along */
+  const first = plan.outs[0]![0] === 0, last = plan.outs[plan.outs.length - 1]![1] >= plan.period - 1e-6;
+  for (const [a, b] of plan.outs) { if (u >= a && u < b) k = Math.min(k, a === 0 && last ? 0 : 1 - (u - a) / FADE); else if (u >= b) k = Math.min(k, (u - b) / FADE); }
+  if (last && !first) k = Math.min(k, u / FADE);
+  return clamp(k);
+}
 export function placeAt(fig: Figure, t: number): { x: number; z: number; heading: number; walking: number } {
+  const p = placed(fig, t);
+  /* out of the room: out of everybody's reach, their eyes and their words too */
+  return fig.part && shownAt(fig, t) <= 0 ? { ...p, x: p.x + OUT } : p;
+}
+function placed(fig: Figure, t: number): { x: number; z: number; heading: number; walking: number } {
   const own = stands.get(fig);
   if (own) return own(t);
   const plan = planOf(fig), u = clockOf(fig, plan, t), span = plan.spans.find((s) => u < s.t1) ?? plan.spans[plan.spans.length - 1]!;

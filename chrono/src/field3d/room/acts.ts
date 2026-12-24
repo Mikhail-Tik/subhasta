@@ -57,6 +57,9 @@ const sip = (t: number, period: number, up: Arm, rest: Arm, left?: Arm, tip = 0.
 /** the fingers at the brim of a hat, as `TO_CAP` of the greetings (which reads this file's neighbour, so it is written out here) */
 const HAT_HELD = to([0.105, 1.7, -0.15], [-0.86, 0.42, 0.1], [-0.05, -0.75, 0.65], { onHead: true, curl: 0.3, elbow: [1, -0.5, -0.1] });
 
+/** 2.33: the hand at the peak, held: `TO_PEAK` of the greetings, written out for the same reason */
+const SALUTE = to([0.128, 1.6, -0.115], [-0.5, 0.8, -0.28], [-0.35, -0.25, -0.9], { elbow: [1, -0.35, 0.05] });
+
 /** The doings, each a way of moving; what is not here is done by standing and looking (the head turns to whom it concerns). */
 export const WAYS: Partial<Record<Act, Way>> = {
   listen: (t, p) => habit(p.id, 951) < 0.45 ? one({ right: HANDS.chin, left: HANDS.prop, body: { cock: 0.1, lean: 0.03 } }) : one({ right: HANDS.over, left: HANDS.under, body: { cock: 0.09 * Math.sin(t * 0.3), lean: 0.05 } }),
@@ -109,7 +112,8 @@ export const WAYS: Partial<Record<Act, Way>> = {
   /* `none` in the hands: it is the hat that is seen to: both the hand at its brim and the shoulders say it is held on */
   dress: (t, _p, c) => { if (c.prop === 'none') return one({ right: HAT_HELD, left: HANDS.under, body: { shrug: 0.02, stoop: 0.05, nod: -0.08 } }); const s = sway(t, 5); return one({ right: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, left: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, body: { nod: -0.22, shrug: 0.02 * (1 - s) } }); },
   vote: (t) => [{ gesture: { right: CHEST }, k: 1 }, { gesture: { right: to([0.08, 1.12, -0.43], [-0.15, -0.72, -0.68], [-0.85, 0, 0.5], { curl: 0.45 }), body: { lean: 0.1, nod: -0.25 } }, k: sway(t, 9) }],
-  signal: (t) => { const s = Math.sin(t * 2.4); return one({ right: { ...HAIL, at: [0.33 + 0.1 * s, 1.68, -0.25], curl: 0.9 }, body: { nod: 0.05 } }); },
+  /* `none` in the hand: a military salute, the hand at the brim and the other down the seam */
+  signal: (t, _p, c) => { if (c.prop === 'none') return one({ right: SALUTE, left: hang({ fore: 0.02 }), body: { lean: 0.01, nod: 0.04, shrug: 0.004 } }); const s = Math.sin(t * 2.4); return one({ right: { ...HAIL, at: [0.33 + 0.1 * s, 1.68, -0.25], curl: 0.9 }, body: { nod: 0.05 } }); },
   'stand-guard': (_t, _p, c) => c.prop === 'cap' ? one({ left: hang({ bend: 0.5, fore: 0.12, turn: 0.35, curl: 0.6 }) }) : [],
   wait: (t, _p, c) => c.prop === 'none' ? one({ right: HANDS.folded, left: HANDS.foldedUnder, body: { nod: -0.34 + 0.015 * Math.sin(t * 0.7), stoop: 0.12, shrug: 0.004 } }) : c.prop === 'cap' ? one({ left: to([0.1, 0.96, -0.2], [-0.62, -0.62, -0.4], [-0.5, 0.1, 0.86], { curl: 0.6 }), right: HANDS.over }) : [],
   phone: (t) => one({ right: to([0.115, 1.5, -0.055], [-0.15, 0.95, 0.25], [-0.98, 0.1, 0.1], { curl: 0.75, elbow: [0.8, -1, -0.1] }), left: HANDS.under, body: { cock: 0.12, nod: -0.05 + 0.03 * Math.sin(t * 1.4) } }),
@@ -121,6 +125,12 @@ const RAISED: Partial<Record<Act, true>> = { 'cross-self': true, bow: true, appl
 WAYS.pick = (t) => [{ gesture: { left: PALM_UP, right: CHEST, body: { nod: -0.25 } }, k: 1 }, { gesture: { right: to([0.12, 0.66, -0.5], [-0.1, -0.75, -0.65], [-0.75, -0.2, 0.62], { curl: 0.6 }), body: { lean: 0.5, stoop: 0.18, nod: -0.05 } }, k: sway(t, 6.5) }];
 /* arm in arm: each elbow hooked through the neighbour's */
 WAYS.link = (t) => { const a = to([-0.015, 1.13 + 0.006 * Math.sin(t * 1.1), -0.2], [-0.96, 0.12, 0.05], [0.05, 0.1, 1], { curl: 0.6, elbow: [1, -0.55, 0.1] }); return one({ right: a, left: { ...a, at: [0.01, 1.09, -0.17] }, body: { lean: -0.02, roll: 0.018 * Math.sin(t * 0.8) } }); };
+/* 2.33: flowers in the right hand, whatever else one is at; who only waits with them looks about, up to the ceiling, and sets them straight */
+const POSY = to([0.045, 1.085, -0.262], [-0.82, 0.16, -0.5], [-0.34, 0.06, 0.94], { curl: 0.86 }), FUSS = to([-0.055, 1.3, -0.345], [-0.62, 0.5, -0.6], [-0.7, -0.2, 0.68], { curl: 0.45 });
+const flowers = (t: number, act: Act): Laid[] => {
+  const s = act === 'wait' ? sway(t, 7.5) : 0, look = act === 'wait' ? 1 - s : 0;
+  return [{ gesture: { right: POSY }, k: 1 }, { gesture: { left: FUSS, body: { nod: -0.28 } }, k: s }, { gesture: { body: { nod: 0.34, yaw: 0.35 * Math.sin(t * 0.8) } }, k: look }];
+};
 /** What a figure is at, now: which of its doings, its gestures, what is in the hand, where it turns. */
 export interface Now { doing: Doing; n: number; k: number; laid: Laid[]; look: { yaw: number; pitch: number } | null }
 /** the seconds of a doing and of the rest after it */
@@ -151,6 +161,7 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
     const f = list[i]!, g = whom[i]?.[f.does!.indexOf(d)], o = d.at ? { x: d.at[0], z: d.at[1] } : g && placeAt(g, t);
     if (!o) return null;
     const me = placeAt(f, t), dx = o.x - me.x, dz = o.z - me.z;
+    if (Math.abs(dx) > 1e4) return null;                 // they have gone out of the room
     return { yaw: clamp(angle(me.heading, Math.atan2(-dx, -dz)), -1.2, 1.2), pitch: clamp(Math.atan2((g ? eye(g) : 0.35) - eye(f), Math.max(0.4, Math.hypot(dx, dz))), -0.5, 0.32) };
   };
   const at = (i: number, t: number): Now | null => {
@@ -161,7 +172,7 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
       const b = beatAt(f, t);
       if (!b) return null;
       const d = f.does![b.does]!, by = Math.min(lead(d.act), (b.since + b.left) / 2), k = smooth(b.since / by) * smooth(b.left / by), way = WAYS[d.act];
-      return { doing: d, n: b.does, k, laid: way ? way(b.since, q.p, { seated: q.seated, prop: d.holds, near: q.near[b.does]! }) : [], look: towards(i, d, t) };
+      return { doing: d, n: b.does, k, laid: [...(way ? way(b.since, q.p, { seated: q.seated, prop: d.holds, near: q.near[b.does]! }) : []), ...(d.holds === 'bouquet' ? flowers(b.since, d.act) : [])], look: towards(i, d, t) };
     }
     let u = (((t + q.off) % q.round) + q.round) % q.round, n = 0;
     while (u >= q.spans[n]!.last + q.spans[n]!.rest && n < q.spans.length - 1) { u -= q.spans[n]!.last + q.spans[n]!.rest; n++; }

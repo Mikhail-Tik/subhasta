@@ -79,6 +79,15 @@ export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c): HandThing[] 
     case 'sponge': { const Z = -0.185; put('chest', new THREE.CylinderGeometry(0.0165, 0.0165, 1.72, 10), [0, 0.95, Z], 0x7a6242); put('chest', new THREE.CylinderGeometry(0.044, 0.046, 0.13, 14), [0, 0.075, Z], 0x6a5234);
       put('chest', new THREE.CapsuleGeometry(0.05, 0.2, 5, 14), [0, 1.9, Z], 0x8d8474, STUFF.fur); put('chest', new THREE.CylinderGeometry(0.03, 0.022, 0.05, 12), [0, 1.74, Z], 0x9c7a3c, STUFF.metal); break; }
     case 'rammer': rod('right', 0.0165, [0.028, 0.088, 0.42], [0.028, 0.088, -1.4], 0x7a6242); put('right', new THREE.CapsuleGeometry(0.05, 0.2, 5, 14).rotateX(Math.PI / 2), at(1, 0.028, 0.088, -1.5), 0x8d8474, STUFF.fur); break;
+    /* 2.33: a bunch in white paper: the cone of the sheet, leaves over its edge, round heads close together */
+    case 'bouquet': { const O = [0.02, 1.16, -0.3] as const, lean = -0.42, own = (g: THREE.BufferGeometry, x: number, y: number, z: number): THREE.BufferGeometry => g.translate(x, y, z).rotateX(lean).rotateZ(-0.16);
+      put('chest', own(new THREE.CylinderGeometry(0.122, 0.026, 0.38, 18, 3, true), 0, 0.04, 0), [...O], 0xe6e2d6, STUFF.linen); put('chest', own(new THREE.CylinderGeometry(0.115, 0.022, 0.37, 18, 1, true).scale(-1, 1, 1), 0, 0.04, 0), [...O], 0xc9c5b6, STUFF.linen);
+      put('chest', own(new THREE.TorusGeometry(0.044, 0.006, 6, 18).rotateX(H), 0, -0.09, 0), [...O], 0x9a2420, STUFF.wool);
+      put('chest', own(new THREE.SphereGeometry(0.108, 16, 8).scale(1, 0.55, 1), 0, 0.2, 0), [...O], 0x2c4228, STUFF.wool);
+      for (let i = 0; i < 12; i++) { const a = i * 2.4 + 0.4, r = 0.075 + 0.035 * (i % 3); put('chest', own(new THREE.SphereGeometry(0.04, 7, 5).scale(0.55, 0.16, 1.25).rotateX(-0.7).rotateY(-a + H), r * Math.cos(a), 0.2, r * Math.sin(a)), [...O], [0x3c5a34, 0x4a6a3c, 0x2f4a2c][i % 3]!, STUFF.leather); }
+      for (let i = 0; i < 17; i++) { const a = i * 2.4, r = 0.026 * Math.sqrt(i), y = 0.255 - 1.9 * r * r - 0.006 * (i % 3), c = [0x9c2226, 0xcfc4b4, 0x861a24, 0xa94a50, 0x9c2226][i % 5]!, x = r * Math.cos(a) * 1.05, z = r * Math.sin(a) * 1.05;
+        put('chest', own(new THREE.SphereGeometry(0.027, 9, 7).scale(1, 0.82, 1), x, y, z), [...O], c, STUFF.wool); put('chest', own(new THREE.TorusGeometry(0.016, 0.0075, 5, 10).rotateX(H), x, y + 0.013, z), [...O], c, STUFF.wool); }
+      break; }
     case 'icon': put('chest', new THREE.BoxGeometry(0.31, 0.38, 0.028).rotateX(0.12), [0, 1.265, -0.345], 0xb89a4c, STUFF.metal); put('chest', new THREE.BoxGeometry(0.22, 0.28, 0.008).rotateX(0.12), [0, 1.267, -0.362], 0x6a3a1e);
       put('chest', new THREE.SphereGeometry(0.042, 14, 8).scale(1, 1.25, 0.14), [0, 1.315, -0.361], 0xb07a4c); put('chest', new THREE.TorusGeometry(0.058, 0.007, 6, 20), [0, 1.32, -0.359], 0xc9a24a, STUFF.metal); put('chest', new THREE.SphereGeometry(0.08, 12, 8).scale(1, 0.95, 0.09), [0, 1.2, -0.369], 0x5a1f22); break;
     case 'portrait': case 'portrait-lady': {

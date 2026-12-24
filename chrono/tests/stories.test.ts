@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { checkScene } from '../src/core/sandbox';
 import { ROOM_SCENES, TALES } from '../src/data/eras/timemachine';
 import { inScene } from '../src/field3d/room/people';
-import { beatAt, gaitAt, lateOf, placeAt } from '../src/field3d/room/gait';
+import { beatAt, gaitAt, lateOf, placeAt, shownAt } from '../src/field3d/room/gait';
 import { doingAt } from '../src/field3d/room/heed';
 
 const STORIES = Object.fromEntries(await Promise.all(Object.entries(TALES).map(async ([id, read]) => [id, (await read()).STORIES[id]!] as const)));
@@ -28,6 +28,8 @@ describe.each(scenes.map((s) => [s.id, s] as const))('the stories of %s', (id, s
     for (const f of played) {
       expect(lateOf(f), `${f.id} is late`).toBeLessThan(0.01);
       const R = f.part!.round, a = placeAt(f, 0), b = placeAt(f, R - 1e-4);
+      /* 2.33: the round of one who is out at its end is closed out of sight; the two seconds agree about it */
+      expect(shownAt(f, 0) > 0, f.id).toBe(shownAt(f, R - 1e-4) > 0);
       expect(Math.hypot(a.x - b.x, a.z - b.z), f.id).toBeLessThan(0.02);
       expect(Math.abs(Math.sin((a.heading - b.heading) / 2)), f.id).toBeLessThan(0.02);
       const did = new Set<number>();
@@ -38,6 +40,8 @@ describe.each(scenes.map((s) => [s.id, s] as const))('the stories of %s', (id, s
   it('a foot never slides or jumps, and a body turns no faster than a body does', () => {
     for (const f of played) for (let t = 0, was = gaitAt(f, 0, null); t < f.part!.round * 2; t += 1 / 30) {
       const now = gaitAt(f, t, null);
+      /* 2.33: one who has gone out of the door is not seen: the way is theirs again from where they come in, and they come in and go out little by little */
+      if (shownAt(f, t) <= 0 || shownAt(f, t - 1 / 30) <= 0) { expect(shownAt(f, t), `${f.id} pops ${t}`).toBeLessThan(0.12); expect(shownAt(f, t - 1 / 30), `${f.id} pops ${t}`).toBeLessThan(0.12); was = now; continue; }
       expect(Math.hypot(now.x - was.x, now.z - was.z), `${f.id} ${t}`).toBeLessThan(0.08);
       for (const k of [0, 1] as const) { expect(Math.hypot(now.feet[k].x - was.feet[k].x, now.feet[k].z - was.feet[k].z), `${f.id} foot ${t}`).toBeLessThan(0.2); if (was.feet[k].planted && now.feet[k].planted) expect(Math.hypot(now.feet[k].x - was.feet[k].x, now.feet[k].z - was.feet[k].z), `${f.id} slides ${t}`).toBeLessThan(0.02); }
       was = now;
