@@ -373,7 +373,9 @@ export type Dress =
 /** 2.8: the things a figure can carry. */
 export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' | 'firewood' | 'buckets'
   /* 2.17: a stack of books in both hands */
-  | 'books';
+  | 'books'
+  /* 2.35: a lacquered box of wood with a slot in its lid, for the ballots of an election */
+  | 'ballot-box';
 
 /** The most figures a scene may hold: the engine draws them in one call with their places in uniform arrays of this length
  *  (raised from 16 on 21 Dec 2026, from 48 on 24 Dec: 208 vectors of the shade's program, under the 256 that WebGL 2 grants everywhere). */
@@ -488,6 +490,8 @@ export interface Part {
   round: number;
   beats: Beat[];
 }
+/** 2.35: a whole hall rises or a square kneels, each a little before or after the next one: from the second `from` of the round to the second `to` */
+export interface Swell { space: string; round: number; from: number; to: number; low: 'up' | 'kneel'; act?: Act; note: Sourced }
 export interface Beat {
   /** the second of the story at which it begins; one who is still on the way sets off as soon as they are there */
   t: number;
@@ -953,6 +957,8 @@ export interface RoomScene {
   clutter?: Scatter[];
   /** 2.6: roads and streets */
   roads?: Road[];
+  /** 2.35: what the whole crowd of a space does together at a moment of a story: it rises from its seats, it goes down on its knees */
+  swells?: Swell[];
   /** 2.33: the rays of searchlights over an open space after dark */
   searchlights?: Searchlight[];
   /** 2.6: smoke rising from a hearth, a chimney, a fire: [x, y, z] of each mouth */

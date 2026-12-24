@@ -286,7 +286,7 @@ const clutter: Scatter[] = [
 ];
 
 export const winterPalace1914: RoomScene = {
-  schemaVersion: '2.34',
+  schemaVersion: '2.35',
   id: 'winter-palace-1914',
   place: 'Петербург',
   title: 'Зимний дворец: манифест о войне',

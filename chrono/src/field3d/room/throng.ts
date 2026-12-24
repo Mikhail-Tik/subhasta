@@ -34,7 +34,7 @@ export interface Soul { x: number; y: number; z: number; turn: number; tall: num
 /** a person of the crowd: dressed as one of the living, a hat of the season, boots for some; of `town`, whose every coat is of its own cloth */
 export interface Make { figure: Figure; over?: Partial<DressSpec>; town: boolean }
 
-export type Peopled = Pick<RoomScene, 'id' | 'spaces' | 'people' | 'clutter' | 'date' | 'lat' | 'lng'>;
+export type Peopled = Pick<RoomScene, 'id' | 'spaces' | 'people' | 'clutter' | 'date' | 'lat' | 'lng' | 'swells'>;
 /** the smallest space of the scene a point lies in */
 const spaceAt = (spaces: RoomScene['spaces'], x: number, y: number, z: number): string | null => {
   let best: string | null = null, size = Infinity;
