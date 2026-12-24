@@ -544,6 +544,7 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   'cupboard-low': F.cupboardLowGeometry, wardrobe: F.wardrobeGeometry, bookcase: F.bookcaseGeometry, etagere: F.etagereGeometry,
   'dressing-table': F.dressingTableGeometry, washstand: F.washstandGeometry, 'flower-stand': F.flowerStandGeometry, wheelchair: F.wheelchairGeometry,
   trumeau: F.trumeauGeometry, fireplace: F.fireplaceGeometry, 'piano-covered': F.pianoCoveredGeometry, 'plank-fence': F.plankFenceGeometry,
+  'painting-wood': F.paintingWoodGeometry, 'painting-wood-black': F.paintingWoodBlackGeometry, 'painting-varnish': F.paintingVarnishGeometry,
 };
 /** lamps whose light does not waver: electric bulbs, a flame behind its chimney */
 const steady = (k: Clutter) => k === 'chandelier' || k === 'wall-lamp' || k === 'floodlight' || k === 'hall-lamp';
@@ -585,8 +586,13 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   const uT = { value: 0 }, uNight = { value: 0 }, uRun = { value: 0 }, uHalt = { value: 0 };
   /* the hall's clock: the seconds the machines have run; it stands while the work stands */
   let halted = false, lastT = -1;
-  const meshes: THREE.InstancedMesh[] = [];
+  const meshes: (THREE.InstancedMesh | THREE.BatchedMesh)[] = [];
   let triangles = 0, animated = false;
+  /* 2.22: the furniture of a house in one batched draw (furniture.ts) */
+  const furniture = [...byKind].filter(([k]) => F.FURNITURE.has(k)).flatMap(([kind, list]) => list.map((e) => ({ kind, ...e })));
+  for (const k of F.FURNITURE) byKind.delete(k as Thing);
+  const batch = F.buildFurniture(furniture, (k) => CLUTTER[k as Thing](), (at) => 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3));
+  if (batch) { group.add(batch.mesh); meshes.push(batch.mesh); triangles += batch.triangles; }
   /* 2.21: the stalls near the eye with their goods, those over a street's width off in lumps (one draw a roof): a great market has a hundred */
   const stalls: { mesh: THREE.InstancedMesh; far: string; at: THREE.Matrix4[]; tint: THREE.Color[]; x: number[]; z: number[] }[] = [], lumps = new Map<string, THREE.InstancedMesh>();
   for (const [key, list] of byKind) {

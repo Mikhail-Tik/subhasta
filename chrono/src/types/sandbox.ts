@@ -482,7 +482,10 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'couch-cane' | 'divan-turkish' | 'bed-iron' | 'camp-bed' | 'table-dining' | 'table-oak' | 'table-small' | 'table-round' | 'table-round6'
   | 'table-octagon' | 'table-card' | 'table-cloth' | 'desk-pedestal' | 'desk-office' | 'desk-lady' | 'buffet' | 'cupboard-low' | 'wardrobe'
   | 'bookcase' | 'etagere' | 'dressing-table' | 'washstand' | 'flower-stand' | 'wheelchair' | 'trumeau' | 'fireplace' | 'piano-covered'
-  | 'plank-fence';
+  | 'plank-fence'
+  /* 2.21: pictures on a wall painted by us in a general way (furniture.ts): a forest landscape in a gilt frame or a black carved one, a canvas
+     of unnamed subject under dark varnish */
+  | 'painting-wood' | 'painting-wood-black' | 'painting-varnish';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */
