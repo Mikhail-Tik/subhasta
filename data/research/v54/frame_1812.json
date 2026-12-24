@@ -894,6 +894,14 @@
      "lng": 20.92,
      "kind": "region",
      "rank": 2
+    },
+    {
+     "id": "umea",
+     "name": "Умео",
+     "lat": 63.8258,
+     "lng": 20.263,
+     "kind": "city",
+     "rank": 3
     }
    ],
    "beats": [
