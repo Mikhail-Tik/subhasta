@@ -1,0 +1,218 @@
+{
+ "scene": "sealed-train-1917",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "sealed-train-1917-d1",
+   "what": "Пишет наброски тезисов",
+   "act": "write",
+   "who": [
+    "lenin"
+   ],
+   "holds": "карандаш",
+   "source": {
+    "sourceId": "platten1968",
+    "citationDetail": "p. 90—91",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "sealed-train-1917-d2",
+   "what": "Смотрит в окно на пустой перрон",
+   "act": "listen",
+   "who": [
+    "armand"
+   ],
+   "source": {
+    "sourceId": "krup1989",
+    "citationDetail": "с. 227",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d3",
+   "what": "Читает швейцарскую газету",
+   "act": "read",
+   "who": [
+    "zinoviev"
+   ],
+   "holds": "газета",
+   "source": {
+    "sourceId": "lenin1932",
+    "citationDetail": "с. 603",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d4",
+   "what": "Спорит в коридоре",
+   "act": "argue",
+   "who": [
+    "radek"
+   ],
+   "with": [
+    "usievich"
+   ],
+   "source": {
+    "sourceId": "krup1989",
+    "citationDetail": "с. 227",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d5",
+   "what": "Спорит в коридоре",
+   "act": "argue",
+   "who": [
+    "usievich"
+   ],
+   "with": [
+    "radek"
+   ],
+   "source": {
+    "sourceId": "krup1989",
+    "citationDetail": "с. 227—228",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d6",
+   "what": "Сговаривается с офицером у черты",
+   "act": "talk",
+   "who": [
+    "platten"
+   ],
+   "with": [
+    "officer-door"
+   ],
+   "goal": "Только он может говорить с германскими властями.",
+   "source": {
+    "sourceId": "lenin1932",
+    "citationDetail": "с. 605",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d7",
+   "what": "Слушает Платтена",
+   "act": "listen",
+   "who": [
+    "officer-door"
+   ],
+   "with": [
+    "platten"
+   ],
+   "source": {
+    "sourceId": "zweig1997",
+    "citationDetail": "с. 81",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d8",
+   "what": "Дремлет в купе",
+   "act": "doze",
+   "who": [
+    "safarov"
+   ],
+   "source": {
+    "sourceId": "krup1989",
+    "citationDetail": "с. 227",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d9",
+   "what": "Читает",
+   "act": "read",
+   "who": [
+    "m-kharitonov"
+   ],
+   "source": {
+    "sourceId": "krup1989",
+    "citationDetail": "с. 227",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d10",
+   "what": "Читает в купе за чертой",
+   "act": "read",
+   "who": [
+    "officer-seat"
+   ],
+   "source": {
+    "sourceId": "zweig1997",
+    "citationDetail": "с. 81",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d11",
+   "what": "Обходит и осматривает вагон",
+   "act": "sweep",
+   "who": [
+    "railwoman"
+   ],
+   "source": {
+    "sourceId": "krup1989",
+    "citationDetail": "с. 227",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d12",
+   "what": "Ждёт поезда",
+   "act": "wait",
+   "who": [
+    "woman-bench"
+   ],
+   "source": {
+    "sourceId": "krup1989",
+    "citationDetail": "с. 227",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "sealed-train-1917-d13",
+   "what": "Смотрит на вагон с закрытыми дверями",
+   "act": "look-out",
+   "who": [
+    "girl"
+   ],
+   "source": {
+    "sourceId": "krup1989",
+    "citationDetail": "с. 227",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

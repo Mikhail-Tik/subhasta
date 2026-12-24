@@ -1,0 +1,272 @@
+{
+ "scene": "tauride-duma-1906",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "tauride-duma-1906-d1",
+   "what": "Читает статьи закона о выборе председателя",
+   "act": "read",
+   "who": [
+    "ikskul"
+   ],
+   "holds": "paper",
+   "source": {
+    "sourceId": "propper1907",
+    "citationDetail": "с. 17, 19",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "tauride-duma-1906-d2",
+   "what": "Ждёт итога в первом ряду",
+   "act": "wait",
+   "who": [
+    "muromtsev"
+   ],
+   "goal": "Его прочат в председатели.",
+   "source": {
+    "sourceId": "propper1907",
+    "citationDetail": "с. 20",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d3",
+   "what": "Говорит с соседом",
+   "act": "talk",
+   "who": [
+    "petrunkevich"
+   ],
+   "goal": "Первым сказать слово об амнистии.",
+   "source": {
+    "sourceId": "propper1907",
+    "citationDetail": "с. 20",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d4",
+   "what": "Пишет на записке фамилию кандидата",
+   "act": "write",
+   "who": [
+    "peasant-a"
+   ],
+   "holds": "карандаш",
+   "source": {
+    "sourceId": "kokovtsov1933",
+    "citationDetail": "т. I, с. 173",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "tauride-duma-1906-d5",
+   "what": "Переговаривается с соседом",
+   "act": "talk",
+   "who": [
+    "peasant-c"
+   ],
+   "source": {
+    "sourceId": "kokovtsov1933",
+    "citationDetail": "т. I, с. 173",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d6",
+   "what": "Перечитывает тронную речь",
+   "act": "read",
+   "who": [
+    "priest-b"
+   ],
+   "holds": "газета",
+   "source": {
+    "sourceId": "kokovtsov1933",
+    "citationDetail": "т. I, с. 173—174",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d7",
+   "what": "Рассматривает депутатов из ложи министров",
+   "act": "listen",
+   "who": [
+    "kokovtsov"
+   ],
+   "source": {
+    "sourceId": "kokovtsov1933",
+    "citationDetail": "т. I, с. 176",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d8",
+   "what": "Шепчет соседу по ложе",
+   "act": "talk",
+   "who": [
+    "minister"
+   ],
+   "source": {
+    "sourceId": "mog1907",
+    "citationDetail": "с. 5",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d9",
+   "what": "Смотрит на зал из ложи Совета",
+   "act": "listen",
+   "who": [
+    "sovet"
+   ],
+   "source": {
+    "sourceId": "propper1907",
+    "citationDetail": "с. 18",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d10",
+   "what": "Записывает увиденное в книжку",
+   "act": "write",
+   "who": [
+    "korolenko"
+   ],
+   "holds": "карандаш",
+   "goal": "Рассказать читателям о первом дне Думы.",
+   "source": {
+    "sourceId": "mog1907",
+    "citationDetail": "с. 5",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d11",
+   "what": "Ищет глазами знакомых в рядах",
+   "act": "listen",
+   "who": [
+    "kursistka"
+   ],
+   "source": {
+    "sourceId": "propper1907",
+    "citationDetail": "с. 17",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d12",
+   "what": "Показывает вниз, кто где сидит",
+   "act": "point",
+   "who": [
+    "student"
+   ],
+   "source": {
+    "sourceId": "propper1907",
+    "citationDetail": "с. 17",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d13",
+   "what": "Стоит у книги, где депутаты подписывают обещание",
+   "act": "wait",
+   "who": [
+    "sluzhitel"
+   ],
+   "source": {
+    "sourceId": "propper1907",
+    "citationDetail": "с. 16, 19",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d14",
+   "what": "Просматривает бумаги, пока зовут в зал",
+   "act": "read",
+   "who": [
+    "kantselyar"
+   ],
+   "holds": "paper",
+   "source": {
+    "sourceId": "mog1907",
+    "citationDetail": "с. 6",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d15",
+   "what": "Спорит в кулуарах",
+   "act": "argue",
+   "who": [
+    "deputy-kuluar"
+   ],
+   "source": {
+    "sourceId": "kokovtsov1933",
+    "citationDetail": "т. I, с. 173",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d16",
+   "what": "Следит за входом",
+   "act": "stand-guard",
+   "who": [
+    "shveytsar",
+    "gorodovoy-dvor"
+   ],
+   "source": {
+    "sourceId": "propper1907",
+    "citationDetail": "с. 16",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "tauride-duma-1906-d17",
+   "what": "Теснит толпу от прохода",
+   "act": "signal",
+   "who": [
+    "gorodovoy-a"
+   ],
+   "source": {
+    "sourceId": "propper1907",
+    "citationDetail": "с. 16",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

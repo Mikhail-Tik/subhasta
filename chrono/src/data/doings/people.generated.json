@@ -1002,6 +1002,174 @@
    "with": [
     "lenin"
    ]
+  },
+  {
+   "act": "shout",
+   "source": {
+    "certainty": "S",
+    "citationDetail": "с. 331",
+    "sourceId": "trotsky1931"
+   },
+   "what": "Говорит с броневика",
+   "who": [
+    "lenin"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "stand-guard",
+   "ours": true,
+   "source": {
+    "certainty": "S",
+    "citationDetail": "с. 329",
+    "sourceId": "trotsky1931"
+   },
+   "what": "Стоит у броневика",
+   "who": [
+    "gunner"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "talk",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 55",
+    "sourceId": "raskolnikov1925"
+   },
+   "what": "Переспрашивает, что сказали с броневика",
+   "who": [
+    "soldier2"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "talk",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 228",
+    "sourceId": "krupskaya1989"
+   },
+   "what": "Обсуждает речь с подругой",
+   "who": [
+    "woman2"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте.",
+   "with": [
+    "woman3"
+   ]
+  },
+  {
+   "act": "listen",
+   "ours": true,
+   "source": {
+    "certainty": "S",
+    "citationDetail": "с. 331",
+    "sourceId": "trotsky1931"
+   },
+   "what": "Слушает подругу",
+   "who": [
+    "woman3"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте.",
+   "with": [
+    "woman2"
+   ]
+  },
+  {
+   "act": "read",
+   "holds": "paper",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 55",
+    "sourceId": "raskolnikov1925"
+   },
+   "what": "Разбирает листовку при фонаре",
+   "who": [
+    "student"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "wait",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 90",
+    "sourceId": "baedeker1914"
+   },
+   "what": "Ждёт седока у дрожек",
+   "who": [
+    "cabman"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "stand-guard",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 54",
+    "sourceId": "raskolnikov1925"
+   },
+   "what": "Стоит в почётном карауле",
+   "who": [
+    "guard-w1",
+    "guard-w2",
+    "guard-w3",
+    "guard-w4",
+    "guard-e1",
+    "guard-e2",
+    "guard-e3",
+    "guard-e4"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "talk",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 54",
+    "sourceId": "raskolnikov1925"
+   },
+   "what": "Читает приветствие Ленину",
+   "who": [
+    "maksimov"
+   ],
+   "why": "По источнику; поза и минута наши.",
+   "with": [
+    "kamenev"
+   ]
+  },
+  {
+   "act": "wait",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. xxi",
+    "sourceId": "baedeker1914"
+   },
+   "what": "Стоит у паровоза, пока не освободят путь",
+   "who": [
+    "railwayman"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "look-out",
+   "ours": true,
+   "source": {
+    "certainty": "S",
+    "citationDetail": "с. 329",
+    "sourceId": "trotsky1931"
+   },
+   "what": "Высматривает приезжих",
+   "who": [
+    "worker-platform"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
   }
  ],
  "ipatiev-1918": [
@@ -3286,6 +3454,270 @@
    "with": [
     "guest-lady"
    ]
+  },
+  {
+   "act": "write",
+   "holds": "перо",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 125",
+    "sourceId": "korostovetz1920"
+   },
+   "what": "Подписывает мирный договор",
+   "who": [
+    "witte"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "listen",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Следит за подписанием",
+   "who": [
+    "pokotilov"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "listen",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Стоит и смотрит, как подписывают мир",
+   "who": [
+    "korostovetz",
+    "rusin",
+    "mclane",
+    "mead"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "count",
+   "holds": "paper",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Подаёт листы договора",
+   "who": [
+    "plancon"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "make",
+   "holds": "none",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "LOT 2559, no. 26",
+    "sourceId": "locpostcard"
+   },
+   "what": "Прикладывает печати",
+   "who": [
+    "nabokov"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "listen",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Следит за подписанием",
+   "who": [
+    "denison",
+    "yamaza"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "count",
+   "holds": "paper",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 125",
+    "sourceId": "korostovetz1920"
+   },
+   "what": "Готовит листы японского экземпляра",
+   "who": [
+    "sato"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "talk",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Вполголоса отвечает губернатору",
+   "who": [
+    "peirce"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "write",
+   "goal": "Известие ждут в Петербурге и Токио.",
+   "holds": "none",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 44",
+    "sourceId": "korostovetz1920"
+   },
+   "what": "Передаёт депешу",
+   "who": [
+    "telegrafist"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "shout",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Командует: «На караул!»",
+   "who": [
+    "moses"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "stand-guard",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Стоит в строю",
+   "who": [
+    "marine-1",
+    "marine-2",
+    "marine-3"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "wait",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Ждёт знака играть марш",
+   "who": [
+    "bandsman"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "look-out",
+   "goal": "Дать залп, когда подпишут мир.",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Ждёт сигнала к салюту",
+   "who": [
+    "gunner"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "write",
+   "goal": "Первым передать новость в газету.",
+   "holds": "карандаш",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Пишет в блокнот",
+   "who": [
+    "reporter"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "wait",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 124",
+    "sourceId": "korostovetz1920"
+   },
+   "what": "Ждёт, когда выйдут делегаты",
+   "who": [
+    "photographer"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "talk",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Гадает с соседями, подписан ли мир",
+   "who": [
+    "sailor-white"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "look-out",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 1",
+    "sourceId": "sun1905"
+   },
+   "what": "Смотрит на двери",
+   "who": [
+    "lady"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "read",
+   "holds": "газета",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. 1, с. 352",
+    "sourceId": "witte1923"
+   },
+   "what": "Читает газету на веранде",
+   "who": [
+    "guest-lady"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
   }
  ],
  "pskov-1917": [
@@ -3899,6 +4331,202 @@
     "sentry-east"
    ],
    "why": "Гримлунд со слов Ленина: через Германию ехали «under a strong guard and without the right to leave their carriages»; Крупская: в Берлине поезд «поставили на запасный путь» (1989, с. 227). Часовые на этом перроне и их места — наши, как и в сцене. goal — там же (grimlund1968, p. 94)."
+  },
+  {
+   "act": "write",
+   "holds": "карандаш",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "p. 90—91",
+    "sourceId": "platten1968"
+   },
+   "what": "Пишет наброски тезисов",
+   "who": [
+    "lenin"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "listen",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 227",
+    "sourceId": "krup1989"
+   },
+   "what": "Смотрит в окно на пустой перрон",
+   "who": [
+    "armand"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "read",
+   "holds": "газета",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 603",
+    "sourceId": "lenin1932"
+   },
+   "what": "Читает швейцарскую газету",
+   "who": [
+    "zinoviev"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "argue",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 227",
+    "sourceId": "krup1989"
+   },
+   "what": "Спорит в коридоре",
+   "who": [
+    "radek"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте.",
+   "with": [
+    "usievich"
+   ]
+  },
+  {
+   "act": "argue",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 227—228",
+    "sourceId": "krup1989"
+   },
+   "what": "Спорит в коридоре",
+   "who": [
+    "usievich"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте.",
+   "with": [
+    "radek"
+   ]
+  },
+  {
+   "act": "talk",
+   "goal": "Только он может говорить с германскими властями.",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 605",
+    "sourceId": "lenin1932"
+   },
+   "what": "Сговаривается с офицером у черты",
+   "who": [
+    "platten"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте.",
+   "with": [
+    "officer-door"
+   ]
+  },
+  {
+   "act": "listen",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 81",
+    "sourceId": "zweig1997"
+   },
+   "what": "Слушает Платтена",
+   "who": [
+    "officer-door"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте.",
+   "with": [
+    "platten"
+   ]
+  },
+  {
+   "act": "doze",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 227",
+    "sourceId": "krup1989"
+   },
+   "what": "Дремлет в купе",
+   "who": [
+    "safarov"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "read",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 227",
+    "sourceId": "krup1989"
+   },
+   "what": "Читает",
+   "who": [
+    "m-kharitonov"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "read",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 81",
+    "sourceId": "zweig1997"
+   },
+   "what": "Читает в купе за чертой",
+   "who": [
+    "officer-seat"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "sweep",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 227",
+    "sourceId": "krup1989"
+   },
+   "what": "Обходит и осматривает вагон",
+   "who": [
+    "railwoman"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "wait",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 227",
+    "sourceId": "krup1989"
+   },
+   "what": "Ждёт поезда",
+   "who": [
+    "woman-bench"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "look-out",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 227",
+    "sourceId": "krup1989"
+   },
+   "what": "Смотрит на вагон с закрытыми дверями",
+   "who": [
+    "girl"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
   }
  ],
  "sukharevka-1922": [
@@ -4091,6 +4719,251 @@
    "with": [
     "gorodovoy-a"
    ]
+  },
+  {
+   "act": "read",
+   "holds": "paper",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 17, 19",
+    "sourceId": "propper1907"
+   },
+   "what": "Читает статьи закона о выборе председателя",
+   "who": [
+    "ikskul"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "wait",
+   "goal": "Его прочат в председатели.",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 20",
+    "sourceId": "propper1907"
+   },
+   "what": "Ждёт итога в первом ряду",
+   "who": [
+    "muromtsev"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "talk",
+   "goal": "Первым сказать слово об амнистии.",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 20",
+    "sourceId": "propper1907"
+   },
+   "what": "Говорит с соседом",
+   "who": [
+    "petrunkevich"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "write",
+   "holds": "карандаш",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. I, с. 173",
+    "sourceId": "kokovtsov1933"
+   },
+   "what": "Пишет на записке фамилию кандидата",
+   "who": [
+    "peasant-a"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "talk",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. I, с. 173",
+    "sourceId": "kokovtsov1933"
+   },
+   "what": "Переговаривается с соседом",
+   "who": [
+    "peasant-c"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "read",
+   "holds": "газета",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. I, с. 173—174",
+    "sourceId": "kokovtsov1933"
+   },
+   "what": "Перечитывает тронную речь",
+   "who": [
+    "priest-b"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "listen",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. I, с. 176",
+    "sourceId": "kokovtsov1933"
+   },
+   "what": "Рассматривает депутатов из ложи министров",
+   "who": [
+    "kokovtsov"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "talk",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 5",
+    "sourceId": "mog1907"
+   },
+   "what": "Шепчет соседу по ложе",
+   "who": [
+    "minister"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "listen",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 18",
+    "sourceId": "propper1907"
+   },
+   "what": "Смотрит на зал из ложи Совета",
+   "who": [
+    "sovet"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "write",
+   "goal": "Рассказать читателям о первом дне Думы.",
+   "holds": "карандаш",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 5",
+    "sourceId": "mog1907"
+   },
+   "what": "Записывает увиденное в книжку",
+   "who": [
+    "korolenko"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "listen",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 17",
+    "sourceId": "propper1907"
+   },
+   "what": "Ищет глазами знакомых в рядах",
+   "who": [
+    "kursistka"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "point",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 17",
+    "sourceId": "propper1907"
+   },
+   "what": "Показывает вниз, кто где сидит",
+   "who": [
+    "student"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "wait",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 16, 19",
+    "sourceId": "propper1907"
+   },
+   "what": "Стоит у книги, где депутаты подписывают обещание",
+   "who": [
+    "sluzhitel"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "read",
+   "holds": "paper",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 6",
+    "sourceId": "mog1907"
+   },
+   "what": "Просматривает бумаги, пока зовут в зал",
+   "who": [
+    "kantselyar"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "argue",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. I, с. 173",
+    "sourceId": "kokovtsov1933"
+   },
+   "what": "Спорит в кулуарах",
+   "who": [
+    "deputy-kuluar"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "stand-guard",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 16",
+    "sourceId": "propper1907"
+   },
+   "what": "Следит за входом",
+   "who": [
+    "shveytsar",
+    "gorodovoy-dvor"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "signal",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 16",
+    "sourceId": "propper1907"
+   },
+   "what": "Теснит толпу от прохода",
+   "who": [
+    "gorodovoy-a"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
   }
  ],
  "tauride-february-1917": [
@@ -4515,6 +5388,121 @@
     "nicholas-ii",
     "alexandra"
    ]
+  },
+  {
+   "act": "pray",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. 1, с. 51",
+    "sourceId": "paleo1925"
+   },
+   "what": "Стоит на молебне, глядя прямо перед собой",
+   "who": [
+    "alexandra"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "pray",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 12—13",
+    "sourceId": "slova1914"
+   },
+   "what": "Молится с семьёй",
+   "who": [
+    "olga",
+    "tatiana"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "bow",
+   "goal": "Царь поставил посла напротив: почтить верность Франции.",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. 1, с. 51",
+    "sourceId": "paleo1925"
+   },
+   "what": "Кланяется царю",
+   "who": [
+    "paleolog"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "read",
+   "holds": "none",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 13",
+    "sourceId": "slova1914"
+   },
+   "what": "Держит Евангелие перед царём",
+   "who": [
+    "vasiliev"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "pray",
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 13",
+    "sourceId": "slova1914"
+   },
+   "what": "Служит молебен о победе",
+   "who": [
+    "wp14-pop-a",
+    "wp14-pop-b"
+   ],
+   "why": "По источнику; поза и минута наши."
+  },
+  {
+   "act": "wait",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "с. 15",
+    "sourceId": "slova1914"
+   },
+   "what": "Ждёт знака открыть балкон",
+   "who": [
+    "wp14-lakey"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "pray",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. 1, с. 46",
+    "sourceId": "paleo1921"
+   },
+   "what": "Крестится на икону в толпе",
+   "who": [
+    "wp14-baba"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "act": "pray",
+   "ours": true,
+   "source": {
+    "certainty": "V",
+    "citationDetail": "т. 1, с. 46",
+    "sourceId": "paleo1921"
+   },
+   "what": "Молится, глядя на дворец",
+   "who": [
+    "wp14-starik"
+   ],
+   "why": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
   }
  ],
  "winter-palace-1917": [
