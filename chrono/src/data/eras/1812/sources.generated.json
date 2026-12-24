@@ -1827,6 +1827,16 @@
   "note": "На печатной с. 755 тома II отдельный заголовок главы CII и строка утверждения под её текстом. Постраничный скан того же закона на GovInfo: https://www.govinfo.gov/content/pkg/STATUTE-2/pdf/STATUTE-2-Pg755.pdf"
  },
  {
+  "id": "vigel-zapiski-1891-ch1",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Вигель, Филипп Филиппович (1786–1856)",
+  "title": "Записки Филипа Филиповича Вигеля. Часть первая. Издание «Русского архива» (дополненное с подлинной рукописи). М.: Университетская типография, 1891",
+  "year": 1891,
+  "url": "https://archive.org/details/russkiy-arhiv-prilojenie-zapisky-vigelya-1",
+  "host": "facsimile",
+  "note": "Воспоминания, написанные спустя десятилетия; путь посольства Головкина в Сибирь и обратно, 1805–1806. Постраничная копия в Internet Archive (скан библиотеки «Руниверс»)."
+ },
+ {
   "id": "vorontsov-archive-1876-kn8",
   "sourceType": "memoir",
   "authorOrInstitution": "Ф. В. Ростопчин; изд. П. И. Бартенев",

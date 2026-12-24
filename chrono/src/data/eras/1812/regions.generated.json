@@ -383,6 +383,7 @@
   },
   "activeIn": [
    "roots",
+   "austerlitz",
    "tilsit",
    "finland",
    "eve",
@@ -412,6 +413,16 @@
      "coord": {
       "lat": 55.07,
       "lng": 33.25
+     }
+    }
+   },
+   {
+    "chapterId": "austerlitz",
+    "place": {
+     "name": "Крымские соляные озёра",
+     "coord": {
+      "lat": 46.0,
+      "lng": 33.95
      }
     }
    },
