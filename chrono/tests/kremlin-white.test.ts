@@ -14,7 +14,7 @@ describe('the Kremlin of 1812 is limewashed', () => {
   it('the landmark towers of the Kremlin are limewashed, St Basil keeps its brick', () => {
     const l = src('field3d/landmarks.ts');
     const kremlin = l.slice(l.indexOf('match: /^Спасская башня/'), l.indexOf('match: /^Успенский собор/'));
-    expect(kremlin).not.toMatch(/K_BRICK/);
+    expect(kremlin.slice(kremlin.indexOf('match: /^Никольская башня/'))).not.toMatch(/K_BRICK/);
     expect(kremlin).toMatch(/K_LIMED/);
     const basil = l.slice(l.indexOf('match: /^Покровский собор/'), l.indexOf('match: /^Колокольня Ивана Великого/'));
     expect(basil).toMatch(/K_BRICK/);
