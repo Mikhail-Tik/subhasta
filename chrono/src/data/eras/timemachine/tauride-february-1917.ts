@@ -51,7 +51,7 @@ const WX0 = -52, WP = -40.5, WX1 = -30.6, WZ0 = -25, WZ1 = -11.6, WH = 6.4;   //
 const SX0 = 30.6, SX1 = 50, SH = 6.8;                                          // the left wing: the Soviet (the same z)
 const PX0 = -34, PX1 = -24, PZ0 = -5, PZ1 = 5, PH = 4.6, PAZ = -0.6;           // the ministers' pavilion and its passage's axis
 
-const WALL = 0xd6cab2, CREAM = 0xd2c6ae, OAKT = 0x5a3a24, GILT_T = 0xc9a24a, GREEN = 0x3e5a3a, FRONT = 0xe9e4d6, ROOMW = 0xcfc3a8;
+const WALL = 0xd6cab2, CREAM = 0xd2c6ae, OAKT = 0x5a3a24, GILT_T = 0xc9a24a, FRONT = 0xe9e4d6, ROOMW = 0xcfc3a8;
 const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], tint?: number, glow?: number, turn?: number): FabricPart =>
   ({ kind: 'box', at: [x, y, z], size: [w, h, d], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}), ...(turn ? { turn } : {}) });
 const hash1 = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
@@ -119,17 +119,9 @@ const SEATS: Seat[] = RADII.flatMap((r, row) => {
   }
   return out;
 });
-function rows(): FabricPart[] {
-  const out: FabricPart[] = [];
-  for (const s of SEATS) {
-    const a = (s.deg * Math.PI) / 180, dx = Math.sin(a), dz = Math.cos(a);
-    out.push(box(r2(s.x - dx * 0.55), 0, r2(s.z - dz * 0.55), 0.94, 0.74, 0.38, 'oak', OAKT, undefined, s.turn));
-    out.push(box(r2(s.x - dx * 0.55), 0.74, r2(s.z - dz * 0.55), 0.98, 0.03, 0.44, 'oak', 0x3e2616, undefined, s.turn));
-    out.push(box(r2(s.x + dx * 0.06), 0, r2(s.z + dz * 0.06), 0.56, 0.44, 0.5, 'cloth', 0x7a2a26, undefined, s.turn));
-    out.push(box(r2(s.x + dx * 0.32), 0.44, r2(s.z + dz * 0.32), 0.56, 0.52, 0.08, 'cloth', 0x7a2a26, undefined, s.turn));
-  }
-  return out;
-}
+/* 2.24: each seat's armchair and the desk before it are furniture of their own (halls.ts), on the places the boxes had */
+const SEAT_AT: [number, number, number][] = SEATS.map((s): [number, number, number] => { const a = (s.deg * Math.PI) / 180; return [r2(s.x + Math.sin(a) * 0.06), r2(s.z + Math.cos(a) * 0.06), s.turn]; });
+const DESK_AT: [number, number, number][] = SEATS.map((s): [number, number, number] => { const a = (s.deg * Math.PI) / 180; return [r2(s.x - Math.sin(a) * 0.55), r2(s.z - Math.cos(a) * 0.55), s.turn]; });
 const TRIB = { x0: -3, x1: 3, z0: Z0, z1: -7.3, h: 2.0 };
 const MBOX = { x0: -15.6, x1: -8.2, z0: Z0, z1: -6.6, h: 1.1 };
 const SBOX = { x0: 8.2, x1: 15.6, z0: Z0, z1: -6.6, h: 1.1 };
@@ -137,12 +129,11 @@ function presidium(): FabricPart[] {
   const out: FabricPart[] = [];
   out.push(box(0, 0, (TRIB.z0 + TRIB.z1) / 2, TRIB.x1 - TRIB.x0, TRIB.h, TRIB.z1 - TRIB.z0, 'oak', OAKT));
   out.push(box(0, 0, TRIB.z1 + 0.3, TRIB.x1 - TRIB.x0 - 0.6, TRIB.h * 0.5, 0.6, 'oak', 0x4a2e1c));
-  out.push(box(0, TRIB.h, -7.75, 3.4, 0.82, 0.7, 'oak', 0x3e2616), box(0, TRIB.h + 0.82, -7.75, 3.5, 0.03, 0.76, 'cloth', GREEN));
-  out.push(box(0, TRIB.h, -9.0, 0.8, 0.5, 0.7, 'cloth', 0x7a2a26), box(0, TRIB.h + 0.5, -9.4, 0.8, 1.3, 0.12, 'cloth', 0x7a2a26), box(0, TRIB.h + 1.8, -9.4, 0.9, 0.08, 0.16, 'gilt', GILT_T));
+  /* the dais's front in raised oak panels under a moulded edge (2.24; the chairman's desk and chair on it are furniture) */
+  for (let i = 0; i < 4; i++) out.push(box(-2.25 + i * 1.5, TRIB.h * 0.5 + 0.08, TRIB.z1 + 0.02, 1.2, TRIB.h * 0.5 - 0.22, 0.05, 'oak', 0x4a2e1c));
+  out.push(box(0, TRIB.h - 0.1, TRIB.z1 + 0.05, TRIB.x1 - TRIB.x0 + 0.1, 0.1, 0.12, 'oak', 0x3e2616));
   out.push(box(0, 0, Z0 - 0.15, 9, 7.6, 0.3, 'plaster', CREAM), box(0, 7.6, Z0 - 0.12, 9.4, 0.3, 0.36, 'gilt', GILT_T));
   out.push(box(0, 3.6, Z0 + 0.03, 3.2, 3.6, 0.04, 'cloth', 0x6a2a26), box(0, 7.2, Z0 + 0.05, 3.6, 0.2, 0.06, 'gilt', GILT_T));
-  out.push(box(0, 0, -6.55, 1.5, 1.2, 0.9, 'oak', OAKT), box(0, 1.2, -6.55, 1.6, 0.05, 1.0, 'oak', 0x3e2616));
-  out.push(box(0, 0, -5.35, 5.6, 0.75, 0.95, 'oak', OAKT), box(0, 0.75, -5.35, 5.7, 0.03, 1.0, 'cloth', GREEN));
   for (const b of [MBOX, SBOX]) {
     const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
     out.push(box(cx, 0, cz, b.x1 - b.x0, b.h, b.z1 - b.z0, 'oak', 0x4a2e1c));
@@ -159,11 +150,8 @@ function gallery(): FabricPart[] {
   out.push({ kind: 'colonnade', at: [0, -0.32, GZ + 0.35], size: [X1 - X0 - 1.2, GF - 0.03, 0.55], count: 10, order: 'ionic', material: 'plaster', tint: 0xe2d8c2 });
   out.push({ kind: 'colonnade', at: [0, GF, GZ + 0.1], size: [X1 - X0 - 0.4, 0.95, 0.07], count: 46, order: 'post', material: 'plaster', tint: 0xe2d8c2 });
   out.push(box(0, GF + 0.95, GZ + 0.1, X1 - X0 - 0.4, 0.08, 0.22, 'oak', OAKT));
-  for (let k = 0; k < 3; k++) {
-    const z = GZ + 1.0 + k * 1.05, y = GF + k * 0.3;
-    if (k) out.push(box(0, GF, z, X1 - X0 - 0.6, k * 0.3, 1.05, 'oak', 0x4a2e1c));
-    out.push(box(1.5, y, z + 0.1, 26, 0.44, 0.4, 'cloth', 0x6a2a26), box(1.5, y + 0.44, z + 0.34, 26, 0.45, 0.06, 'oak', OAKT));
-  }
+  /* the steps of the benches (the benches themselves are furniture: GALLERY_BENCHES) */
+  for (let k = 1; k < 3; k++) out.push(box(0, GF, GZ + 1.0 + k * 1.05, X1 - X0 - 0.6, k * 0.3, 1.05, 'oak', 0x4a2e1c));
   out.push({ kind: 'stair', at: [16.0, 0, GZ - 4.2], size: [1.6, GF, 4.0], count: 18, material: 'oak', tint: 0x4a2e1c, turn: 180 });
   return out;
 }
@@ -200,24 +188,6 @@ function rightWing(): FabricPart[] {
   for (const z of [WZ0 + 0.02, WZ1 - 0.02]) out.push(box(cx, 0, z, WX1 - WX0, 1.0, 0.04, 'oak', 0x6a4a30), box(cx, WH - 0.35, z, WX1 - WX0, 0.35, 0.12, 'plaster', 0xbfb298));
   /* the roof over the wing */
   out.push({ kind: 'gable', at: [cx, WH + 0.3, cz], size: [WX1 - WX0 + 1.4, 2.4, WZ1 - WZ0 + 1.4], material: 'iron', tint: 0x5a645e });
-  /* Rodzianko's desk with its green cloth and his armchair, back to the west windows */
-  out.push(box(RD.x, 0, RD.z, 1.0, 0.76, 2.4, 'oak', OAKT), box(RD.x, 0.76, RD.z, 1.08, 0.03, 2.5, 'cloth', GREEN));
-  out.push(box(RD.x - 1.0, 0, RD.z, 0.7, 0.48, 0.7, 'cloth', 0x5a2a28), box(RD.x - 1.35, 0.48, RD.z, 0.12, 0.8, 0.7, 'cloth', 0x5a2a28));
-  /* the committee's long table and its chairs */
-  out.push(box(KT.x, 0, KT.z, KT.l, 0.75, KT.d, 'oak', OAKT), box(KT.x, 0.75, KT.z, KT.l + 0.1, 0.03, KT.d + 0.1, 'cloth', GREEN));
-  for (const dx of [-1.4, 0, 1.4]) for (const s of [-1, 1]) {
-    const z = KT.z + s * (KT.d / 2 + 0.45);
-    out.push(box(KT.x + dx, 0, z, 0.5, 0.46, 0.48, 'cloth', 0x5a2a28), box(KT.x + dx, 0.46, z + s * 0.22, 0.5, 0.52, 0.06, 'oak', OAKT));
-  }
-  /* the comfortable armchairs near the entrance, a sofa on the north wall */
-  for (const [x, z, t] of [[-42.2, -13.2, 200], [-42.2, -23.4, -20], [-43.6, -23.6, 10]] as const)
-    out.push(box(x, 0, z, 0.8, 0.45, 0.8, 'cloth', 0x6a3a30, undefined, t), box(x, 0.45, z + (z > -18 ? 0.36 : -0.36), 0.8, 0.5, 0.12, 'cloth', 0x6a3a30, undefined, t));
-  out.push(box(-47.4, 0, WZ0 + 0.55, 2.6, 0.44, 0.8, 'cloth', 0x4a3a32), box(-47.4, 0.44, WZ0 + 0.2, 2.6, 0.55, 0.16, 'cloth', 0x4a3a32));
-  /* the vice-chairman's desk (the telephone stands on it), chairs round it for the literary commission */
-  out.push(box(WD.x, 0, WD.z, 2.0, 0.76, 1.0, 'oak', OAKT), box(WD.x, 0.76, WD.z, 2.1, 0.03, 1.06, 'cloth', GREEN));
-  for (const [x, z] of [[WD.x - 0.6, WD.z + 0.85], [WD.x + 0.6, WD.z + 0.85], [WD.x - 1.35, WD.z], [WD.x + 1.35, WD.z]] as const)
-    out.push(box(x, 0, z, 0.5, 0.46, 0.48, 'cloth', 0x5a2a28));
-  out.push(box(-38.0, 0, WZ0 + 0.45, 1.4, 1.9, 0.5, 'oak', 0x4a2e1c));       // a cupboard
   return out;
 }
 
@@ -236,26 +206,6 @@ function leftWing(): FabricPart[] {
   out.push(...windowWallZ(SX1 + 0.3, WZ0, WZ1, SH, 0.6, 3.4, 1.7, 0.8, 5.4, ROOMW));
   for (const z of [WZ0 + 0.02, WZ1 - 0.02]) out.push(box(cx, 0, z, SX1 - SX0, 1.0, 0.04, 'oak', 0x6a4a30), box(cx, SH - 0.35, z, SX1 - SX0, 0.35, 0.12, 'plaster', 0xbfb298));
   out.push({ kind: 'gable', at: [cx, SH + 0.3, cz], size: [SX1 - SX0 + 1.4, 2.4, WZ1 - WZ0 + 1.4], material: 'iron', tint: 0x5a645e });
-  /* the table «покоем» under green cloth: the head and the two legs */
-  out.push(box(PT.head, 0, (PT.zl + PT.zr) / 2, PT.d, 0.75, PT.zr - PT.zl + PT.d, 'oak', OAKT), box(PT.head, 0.75, (PT.zl + PT.zr) / 2, PT.d + 0.1, 0.03, PT.zr - PT.zl + PT.d + 0.1, 'cloth', GREEN));
-  for (const z of [PT.zl, PT.zr]) {
-    const l = PT.head - PT.d / 2 - PT.x0;
-    out.push(box(PT.x0 + l / 2, 0, z, l, 0.75, PT.d, 'oak', OAKT), box(PT.x0 + l / 2, 0.75, z, l + 0.05, 0.03, PT.d + 0.1, 'cloth', GREEN));
-  }
-  /* the armchairs before the table: outside both legs, and behind its head (the presidium) */
-  for (let x = PT.x0 + 0.6; x < PT.head - 0.8; x += 1.0) for (const [z, s] of [[PT.zl - 0.95, -1], [PT.zr + 0.95, 1], [PT.zl + 0.95, 1], [PT.zr - 0.95, -1]] as const) {
-    out.push(box(r2(x), 0, z, 0.56, 0.44, 0.52, 'cloth', 0x6a2a26), box(r2(x), 0.44, z + s * 0.24, 0.56, 0.5, 0.08, 'cloth', 0x6a2a26));
-  }
-  for (let z = PT.zl + 0.4; z < PT.zr; z += 1.1) out.push(box(PT.head + 0.95, 0, r2(z), 0.52, 0.44, 0.56, 'cloth', 0x6a2a26), box(PT.head + 1.2, 0.44, r2(z), 0.08, 0.5, 0.56, 'cloth', 0x6a2a26));
-  /* the boards laid on whatever there was along the long walls: on boxes and stools */
-  for (const z of [WZ0 + 0.55, WZ1 - 0.55]) {
-    out.push(box(41, 0.44, z, 15, 0.05, 0.34, 'board', 0x8a6a48));
-    for (let x = 34.2; x <= 48; x += 2.3) out.push(box(r2(x), 0, z, 0.5, 0.44, 0.4, 'board', 0x6a5034));
-  }
-  /* the stool in the middle of the «покой», where the soldiers' delegates stand to speak */
-  out.push(box(STOOL[0], 0, STOOL[1], 0.42, 0.45, 0.42, 'oak', 0x6a4a30));
-  /* the mandate table by the door (room 11's), and a coat-rack */
-  out.push(box(33.2, 0, -13.1, 1.8, 0.75, 0.8, 'oak', OAKT), box(33.2, 0.75, -13.1, 1.9, 0.03, 0.86, 'cloth', GREEN));
   return out;
 }
 
@@ -275,25 +225,11 @@ function pavilion(): FabricPart[] {
   for (const s of [-1, 1]) out.push(box(px, 0, PAZ + s * 1.3, pl, 0.8, 0.2, 'plaster', FRONT), box(px, 0.8, PAZ + s * 1.3, pl, 2.4, 0.05, 'glass', undefined, 0.15));
   out.push(box(px, 3.2, PAZ, pl, 0.04, 2.8, 'glass', undefined, 0.15));
   for (let i = 0; i <= 4; i++) out.push(box(PX1 + 0.5 + (pl * i) / 4, 0.8, PAZ, 0.08, 2.44, 2.8, 'iron', 0x2a2c2c));
-  /* the comfortable rooms: armchairs, a sofa, a table with a lamp */
-  out.push(box(-30.6, 0, 1.4, 1.4, 0.72, 0.9, 'oak', OAKT), box(-30.6, 0.72, 1.4, 1.5, 0.03, 1.0, 'cloth', 0x4a3a52));
-  for (const [x, z, t] of [[-29.2, 2.4, 160], [-32.0, 2.0, 120], [-28.4, -2.6, 20]] as const)
-    out.push(box(x, 0, z, 0.8, 0.45, 0.8, 'cloth', 0x5a4a62, undefined, t));
-  out.push(box(-33.2, 0, -2.2, 0.8, 0.44, 2.4, 'cloth', 0x4a3a52), box(-33.55, 0.44, -2.2, 0.16, 0.55, 2.4, 'cloth', 0x4a3a52));
   return out;
 }
 
 /* ———— the Catherine hall's night: soldiers' rifles stacked «в козла» (three upright, butts apart), crates and sacks of flour ———— */
 const STACKS: [number, number][] = [[-22.6, -18.9], [-13.4, -17.6], [-6.8, -19.0], [11.6, -17.4], [19.2, -19.1], [24.6, -17.6], [-16.4, -12.4], [16.0, -24.4]];
-function stacks(): FabricPart[] {
-  const out: FabricPart[] = [];
-  for (const [x, z] of STACKS) for (let i = 0; i < 3; i++) {
-    const a = (i / 3) * Math.PI * 2 + x;
-    const px = r2(x + Math.cos(a) * 0.09), pz = r2(z + Math.sin(a) * 0.09);
-    out.push(box(px, 0, pz, 0.05, 0.75, 0.07, 'timber', 0x4a3220), box(px, 0.75, pz, 0.035, 0.55, 0.035, 'iron', 0x2a2a2a), box(px, 1.3, pz, 0.016, 0.42, 0.016, 'iron', 0x8a8c8e));
-  }
-  return out;
-}
 
 const fabric: FabricPart[] = [
   /* the ground: snow trodden in the court; the street (snow and mud underfoot: Sukhanov, p. 103 — «грязь смешивалась со снегом») */
@@ -319,7 +255,7 @@ const fabric: FabricPart[] = [
   ...[-9, 0, 9].map((x) => box(x, GF + 1.4, Z1 - 0.02, 2.4, 4.6, 0.06, 'glass', undefined, 0.2)),
   ...[[-16.4, -4.6], [4.6, 16.4]].map(([a, b]) => ({ kind: 'colonnade', at: [(a! + b!) / 2, -0.44, Z0 - 0.3], size: [b! - a!, 10.04, 0.8], count: 4, order: 'ionic', material: 'plaster', tint: 0xe2d8c2 } as FabricPart)),
   box(0, 9.6, Z0 - 0.3, X1 - X0, H - 9.6, 0.9, 'plaster', WALL),
-  ...presidium(), ...rows(), ...gallery(),
+  ...presidium(), ...gallery(),
 
   /* the Catherine hall: two rows of columns along its length; its end walls open, each by one door, into the wings */
   box((EX0 + EX1) / 2, -0.06, (EZ0 + EZ1) / 2, EX1 - EX0, 0.06, EZ1 - EZ0, 'parquet'),
@@ -330,9 +266,6 @@ const fabric: FabricPart[] = [
   box(-17.5, 0, EZ0 - 0.3, 25, EH, 0.6, 'plaster', WALL), box(17.5, 0, EZ0 - 0.3, 25, EH, 0.6, 'plaster', WALL),
   box(0, 5.2, EZ0 - 0.3, 10, EH - 5.2, 0.6, 'plaster', WALL),
   box(-23.5, 0, Z0 - 0.3, 13, EH, 0.6, 'plaster', WALL), box(23.5, 0, Z0 - 0.3, 13, EH, 0.6, 'plaster', WALL),
-  /* the long table of the vestibule, left of the entrance, where Kerensky gave his orders at dusk (Sukhanov, p. 77) */
-  box(7.6, 0, -24.6, 4.6, 0.76, 1.0, 'oak', OAKT), box(7.6, 0.76, -24.6, 4.7, 0.03, 1.06, 'cloth', GREEN),
-  ...stacks(),
   /* the dome's block, the portico, the wings that close the court */
   { kind: 'box', at: [0, 0, (FZ + EZ0 - 0.6) / 2], size: [34, 16, EZ0 - 0.6 - FZ], material: 'plaster', tint: FRONT, dress: { style: 'classical', floors: 1, bays: 3, roof: 'flat', plinth: 0.9 } },
   { kind: 'dome', at: [0, 16, (FZ + EZ0) / 2], size: [16, 7, 16], material: 'iron', tint: 0x6a7a6e },
@@ -391,12 +324,13 @@ const MITING_STAND: [number, number, number][] = [
 const MITING_SIT: [number, number, number][] = SEATS.filter((s) => hash1(s.x * 1.3 + s.z * 2.1) > 0.45).map((s): [number, number, number] => [s.x, s.z, r2(s.turn + (hash1(s.x + s.z) - 0.5) * 30)]);
 /* the gallery: the arrested small fry — «Мелкоту… помещали на хорах большого „Белого“ зала» (Sukhanov, p. 102) */
 const HORY: [number, number, number, number][] = [0, 1, 2].flatMap((k) => Array.from({ length: 22 }, (_, i): [number, number, number, number] =>
-  [r2(-10.6 + i * 1.15 + (hash1(i * 2.1 + k) - 0.5) * 0.2), r2(GZ + 1.15 + k * 1.05), 180 + r2((hash1(i + k * 7) - 0.5) * 40), GF + k * 0.3]))
+  [r2(-10.6 + i * 1.15 + (hash1(i * 2.1 + k) - 0.5) * 0.2), r2(GZ + 1.15 + k * 1.05), r2((hash1(i + k * 7) - 0.5) * 40), GF + k * 0.3]))
   .filter((_, n) => hash1(n * 1.9 + 4) > 0.4);
 /* the Soviet: deputies in the armchairs and on the boards; a crowd at the west end — «Толпа посторонних уже не держалась у стен, а
    надвинулась на собрание вплотную» (p. 109, of two in the morning) */
 /* the committee's other members (twelve in all: Milyukov, p. 25; Gippius, p. 82) at the table and about the room; places ours */
-const KOMITET_SIT: [number, number, number][] = [[KT.x - 1.4, KT.z - KT.d / 2 - 0.45, 0], [KT.x + 1.4, KT.z - KT.d / 2 - 0.45, 0], [KT.x - 1.4, KT.z + KT.d / 2 + 0.45, 180], [KT.x, KT.z + KT.d / 2 + 0.45, 180]];
+/* (R-18: turned to the table — a figure's front is −z, so the north side looks south, 180, and the south side north, 0) */
+const KOMITET_SIT: [number, number, number][] = [[KT.x - 1.4, KT.z - KT.d / 2 - 0.45, 180], [KT.x + 1.4, KT.z - KT.d / 2 - 0.45, 180], [KT.x - 1.4, KT.z + KT.d / 2 + 0.45, 0], [KT.x, KT.z + KT.d / 2 + 0.45, 0]];
 const KOMITET_STAND: [number, number, number][] = [[-47.6, -22.6, 120], [-48.4, -21.8, 200], [-42.6, -14.2, 230], [-43.6, -13.4, 160], [-50.6, -13.8, 120]];
 /* in the vice-chairman's room: «В кабинет входили, громко разговаривали, на нас косились, нам мешали» (Sukhanov, p. 106) */
 const GOSTI: [number, number, number][] = [[-36.8, -17.6, 200], [-37.6, -16.8, 120], [-33.2, -18.4, 250], [-38.6, -22.4, 30]];
@@ -404,7 +338,7 @@ const SOV_LIVE: [number, number][] = [[PT.head + 0.95, -17.2], [PT.head + 0.95, 
 const freeS = (x: number, z: number) => SOV_LIVE.every(([a, b]) => Math.hypot(x - a, z - b) > 0.5);
 const SOV_SIT: [number, number, number][] = [
   ...Array.from({ length: 10 }, (_, i) => PT.x0 + 0.6 + i).filter((x) => x < PT.head - 0.8).flatMap((x) => [
-    [r2(x), PT.zl - 0.95, 0], [r2(x), PT.zr + 0.95, 180], [r2(x), PT.zl + 0.95, 180], [r2(x), PT.zr - 0.95, 0]] as [number, number, number][]),
+    [r2(x), PT.zl - 0.95, 180], [r2(x), PT.zr + 0.95, 0], [r2(x), PT.zl + 0.95, 0], [r2(x), PT.zr - 0.95, 180]] as [number, number, number][]),
   ...Array.from({ length: 6 }, (_, i): [number, number, number] => [PT.head + 0.95, r2(PT.zl + 0.4 + i * 1.1), 90]),
 ].filter(([x, z], n) => freeS(x, z) && hash1(n * 3.7) > 0.18);
 const SOV_BENCH: [number, number, number][] = [WZ0 + 0.55, WZ1 - 0.55].flatMap((z) => Array.from({ length: 22 }, (_, i): [number, number, number] =>
@@ -419,6 +353,41 @@ const COURT_STAND: [number, number, number][] = FIRES.flatMap(([x, z], k) => Arr
   return [px, pz, r2(facing([px, pz], [x, z]))];
 })).filter((_, n) => n % 7 !== 3);
 const GATE: [number, number, number][] = [[-6, -89.6, 0], [-7.2, -90.2, 30], [6.4, -89.8, 0], [7.5, -90.4, -20], [-2.6, -97, 180], [2.0, -98, 160], [-9, -100, 90], [12, -102, 270], [-20, -104, 0], [24, -101, 200]];
+
+
+/* ———— 2.24: the furniture of the halls and rooms (halls.ts and furniture.ts; one batched draw), on the places the boxes had ———— */
+const SOFA_TURN = -90;                                                     // a sofa against a west wall faces east
+/* the gallery's benches in their three steps, ten sections of 2.6 m each (the benches of 1906's scene) */
+const GALLERY_BENCHES: [number, number, number, number][] = [0, 1, 2].flatMap((k) => Array.from({ length: 10 }, (_, i): [number, number, number, number] =>
+  [r2(-10.2 + i * 2.6), r2(GZ + 1.12 + k * 1.05), 0, r2(GF + k * 0.3)]));
+/* the boxes of the ministers and of the State Council: two rows of six seats in each (Sukhanov, p. 118: «Кресла были совсем неудобны») */
+const BOX_SEATS: [number, number, number, number][] = [MBOX, SBOX].flatMap((b) => Array.from({ length: 12 }, (_, n): [number, number, number, number] =>
+  [r2(b.x0 + 0.9 + (n % 6) * 1.15), n < 6 ? -7.6 : -8.8, 180, b.h]));
+/* the Catherine hall's two half-round tables, one at each end, their straight side to the end wall, three armchairs round each
+   (Sukhanov, p. 116); where in the ends they stood is ours: in the south aisle, clear of the doors */
+const HALF: { x: number; z: number; t: number }[] = [{ x: EX0 + 0.2, z: -12.4, t: -90 }, { x: EX1 - 0.2, z: -12.4, t: 90 }];
+const HALF_CHAIRS: [number, number, number][] = HALF.flatMap((h) => [-70, -35, 0, 35, 70].map((d): [number, number, number] => {
+  const a = (d * Math.PI) / 180, sx = h.x < 0 ? 1 : -1, x = r2(h.x + sx * 1.5 * Math.cos(a)), z = r2(h.z + 1.5 * Math.sin(a));
+  return [x, z, r2(facing([x, z], [h.x, h.z]))];
+}).filter(([x, z]) => EKAT_STAND.every(([a, b]) => Math.hypot(x - a, z - b) > 0.75) && z < EZ1 - 0.42 && colOK(x, z)).slice(0, 3));
+/* soldiers asleep on the parquet under their greatcoats, in the aisles between the columns and the walls: «Третьи уже спят на
+   полу, „как спят на вокзалах“» (Sukhanov, p. 102—103). The places are ours, clear of everyone standing and sitting */
+const SLEEP_TRY: [number, number, number][] = Array.from({ length: 160 }, (_, i): [number, number, number] => {
+  const north = i % 2 === 0, x = r2(-27.5 + ((i * 7.31) % 55)), z = r2(north ? -24.6 + (hash1(i * 1.9) - 0.5) * 1.2 : -12.0 + (hash1(i * 2.7) - 0.5) * 1.2);
+  return [x, z, r2(north ? 90 + (hash1(i) - 0.5) * 50 : -90 + (hash1(i) - 0.5) * 50)];
+});
+const SLEEPERS: [number, number, number][] = SLEEP_TRY.filter(([x, z]) => colOK(x, z) && freeE(x, z)
+  && [...EKAT_STAND, ...SUPPER].every(([a, b]) => Math.hypot(x - a, z - b) > 0.85) && CRATES.every(([a, b]) => Math.hypot(x - a, z - b) > 1.2)
+  && SACKS.every(([a, b]) => Math.hypot(x - a, z - b) > 1.2) && HALF.every((h) => Math.hypot(x - h.x, z - h.z) > 3.2)
+  && Math.hypot(x + 21.2, z + 13.84) > 1.2 && Math.hypot(x - EYE_E[0], z - EYE_E[1]) > 2.5 && Math.abs(z + 12.4) > 0.6)
+  .filter((p, i, all) => all.slice(0, i).every(([a, b]) => Math.hypot(p[0] - a, p[1] - b) > 1.6)).slice(0, 16);
+/* the tables of the Soviet's room, end to end under cloth: the head along z, the two legs along x (Sukhanov, p. 93) */
+const PT_HEAD: [number, number, number][] = Array.from({ length: 5 }, (_, i): [number, number, number] => [PT.head, r2(PT.zl - 0.55 + 0.89 + i * 1.78), 90]);
+const PT_LEGS: [number, number, number, number][] = [PT.zl, PT.zr].flatMap((z) => Array.from({ length: 6 }, (_, i): [number, number, number, number] => [r2(PT.x0 + 0.9 + i * 1.6), z, 0, (i % 2) * 0.003]));
+const PT_CHAIRS: [number, number, number][] = [
+  ...Array.from({ length: 9 }, (_, i) => PT.x0 + 0.6 + i).flatMap((x): [number, number, number][] => [[r2(x), PT.zl - 0.95, 180], [r2(x), PT.zr + 0.95, 0], [r2(x), PT.zl + 0.95, 0], [r2(x), PT.zr - 0.95, 180]]),
+  ...Array.from({ length: 7 }, (_, i): [number, number, number] => [r2(PT.head + 1.05), r2(PT.zl + 0.4 + i * 1.1), 90]),
+];
 
 const clutter: Scatter[] = [
   { kind: 'stander', at: EKAT_STAND,
@@ -473,6 +442,82 @@ const clutter: Scatter[] = [
     note: ours('Свет в павильоне.', 'Керенский называет павильон «comfortable rooms» (p. 18); светильник наш.', at('kerensky1927', 'p. 18')) },
   { kind: 'lantern', at: [[-6, -44, 0], [6, -44, 0], [-6, -90, 0], [6, -90, 0]],
     note: ours('Фонари у портика и ворот.', 'Ночное освещение двора в прочитанных изданиях не описано; фонари наши.') },
+  /* ———— 2.24: the furniture ———— */
+  { kind: 'duma-seat', at: SEAT_AT,
+    note: once('Депутатские кресла амфитеатром.', 'Суханов в ночь на 28 февраля: «По амфитеатру кресел было рассыпано несколько одиночек и пар», сам он побрёл «в „белый зал“ заседаний, чтобы расположиться в депутатском кресле» (с. 116, 118; сверено по снимкам листов 121, 123). Шульгин: «Удобное кожаное кресло» (с. 44). Рисунок кресла, его малиновая кожа и дубовые щёки — наши; ровный пол вместо ступеней («На верхних ступенях зала», с. 119) — тоже.',
+      at('sukhanov1919', 'с. 116, 118, 119'), at('shulgin1925', 'с. 44')) },
+  { kind: 'duma-desk', at: DESK_AT,
+    note: ours('Пюпитры перед креслами.', 'Пюпитры Белого зала называет Мстиславский в рассказе о 5 января 1918 г. (сцена constituent-1918); их рисунок — две филёнки спереди, полка, наклонная крышка с бортиком — наш.') },
+  { kind: 'chairman-chair', at: [[0, -9.1, 180, TRIB.h]],
+    note: once('Председательское кресло на трибуне.', 'Тыркова-Вильямс о Думе 1906 г.: Муромцев «на председательском высоком кресле» (1990, с. 265, сцена tauride-duma-1906). Рисунок кресла наш.') },
+  { kind: 'chairman-desk', at: [[0, -7.75, 180, TRIB.h]],
+    note: ours('Стол председателя под зелёным сукном, звонок, чернильный прибор.', 'Звонок председателя называет Мстиславский в 1918 г. (сцена constituent-1918); стол, сукно и прибор — наши.') },
+  { kind: 'kafedra', at: [[0, -6.55, 180]],
+    note: once('Ораторская трибуна под председательской.', 'Тыркова-Вильямс: «внизу, ниже трибуны ораторов» (1990, с. 265, сцена tauride-duma-1906); Шульгин зовёт её «высокой кафедрой» (с. 44). Филёнки, пилястры и стакан воды — наши.', at('shulgin1925', 'с. 44')) },
+  { kind: 'table-baize', at: [[-1.87, -5.35, 0], [0, -5.35, 0, 0.003], [1.87, -5.35, 0]],
+    note: ours('Стол секретарей перед трибуной.', 'Место секретаря «ниже трибуны ораторов» (Тыркова-Вильямс, с. 265, сцена tauride-duma-1906); три стола под одним сукном — наши.') },
+  { kind: 'portrait-full', at: [[0, Z0 + 0.06, 180, 3.3]],
+    note: yes('Над председательским местом — репинский портрет Николая II. Утром 28 февраля два солдата штыками сорвут холст, и останется пустая рама.',
+      at('sukhanov1919', 'с. 119')) },
+  { kind: 'wall-clock', at: [[-5.8, Z0 + 0.16, 180, 9.7]],
+    note: once('«Большие часы над входными дверьми в зал».', 'Суханов, с. 120 (сверено по снимку листа 125): в половине восьмого утра 28 февраля он смотрит на них из ложи. Над какими дверьми, не сказано: над дверью из Екатерининского зала — наше место; часы нарисованы нами, стрелки — около полуночи.', at('sukhanov1919', 'с. 120')) },
+  { kind: 'duma-seat', at: BOX_SEATS,
+    note: once('Кресла в ложах министров и Государственного совета.', 'Суханов в угловой ложе Государственного совета: «Кресла были совсем неудобны» (с. 118). Сколько кресел в ложах и как стояли — наше.', at('sukhanov1919', 'с. 118')) },
+  { kind: 'gallery-bench', at: GALLERY_BENCHES,
+    note: ours('Скамьи хор в три ступени.', 'Хоры и места публики названы в сцене 1906 года (Проппер, с. 17); скамьи с малиновым сиденьем и низкой спинкой — наши.') },
+  { kind: 'rifle-stack', at: STACKS.map(([x, z]): [number, number, number] => [x, z, r2(hash1(x * 1.7 + z) * 120)]),
+    note: yes('Винтовки, составленные в козлы: «Другие сидели на полу, поставив ружья в козла».', at('sukhanov1919', 'с. 102')) },
+  { kind: 'greatcoat-sleeper', at: SLEEPERS,
+    note: yes('Солдаты спят на полу, укрывшись шинелями: «Третьи уже спят на полу, как спят на вокзалах».', at('sukhanov1919', 'с. 102—103')) },
+  { kind: 'table-halfround', at: HALF.map((h): [number, number, number] => [h.x, h.z, h.t]),
+    note: yes('«В Екатерининской зале, на концах ее, в эпоху Думы, стояли полукруглые столы с креслами».', at('sukhanov1919', 'с. 116')) },
+  { kind: 'armchair-leather', at: HALF_CHAIRS,
+    note: once('Кресла у полукруглых столов.', 'Суханов: «на этих креслах сидели, полулежали и спали уставшие солдаты и рабочие» (с. 116, около четырёх утра). Кожа кресел — наше допущение.', at('sukhanov1919', 'с. 116')) },
+  { kind: 'sitter', at: HALF_CHAIRS.filter((_, i) => i % 3 !== 1).map(([x, z, t]): [number, number, number, number] => [x, z, t, 0.05]),
+    note: once('Уставшие солдаты в креслах у полукруглых столов.', 'Суханов пишет так о четвёртом часе утра (с. 116); что они сидели здесь и в полночь, — наше.', at('sukhanov1919', 'с. 116')) },
+  { kind: 'table-baize', at: [[5.95, -24.6, 0], [7.6, -24.6, 0, 0.003], [9.25, -24.6, 0]],
+    note: once('Длинный стол у входа, где в сумерках Керенский отдавал распоряжения.', 'Суханов, с. 77; столы под сукном — наши.', at('sukhanov1919', 'с. 77')) },
+  { kind: 'paper-heap', at: [[7.0, -24.6, 10, 0.78], [47.2, -16.0, 90, 0.78], [KT.x + 1.2, KT.z + 0.1, 0, 0.78]],
+    note: ours('Кипы бумаг: приказы, мандаты, списки.', 'Бумаги на столах в эту ночь — наше: воззвания, мандаты и пропуска называет Суханов (с. 91—93, 106).', at('sukhanov1919', 'с. 91—93, 106')) },
+  /* the chairman's room */
+  { kind: 'desk-pedestal', at: [[RD.x, RD.z, -90]],
+    note: ours('Письменный стол Родзянко.', 'Стол, его место у окон и сукно — наши; кабинет — «огромная, слабо освещенная комната» (Суханов, с. 82).', at('sukhanov1919', 'с. 82')) },
+  { kind: 'armchair-leather', at: [[RD.x - 1.5, RD.z, -90], [-42.2, -13.2, 20], [-42.2, -23.4, 160], [-43.6, -23.6, 190]],
+    note: once('Кожаные кресла кабинета.', 'Суханов: «мы уселись в комфортабельных креслах, недалеко от входа» (с. 82); Шульгин — кресла кабинета, «уже сильно за эти дни потрепанные» (с. 127, о следующих днях). Кожа — наше допущение.', at('sukhanov1919', 'с. 82'), at('shulgin1925', 'с. 127')) },
+  { kind: 'table-committee', at: [[KT.x, KT.z, 0]],
+    note: ours('Стол Комитета под зелёным сукном.', 'Шульгин: в кабинете Родзянко «собирались мы — „комитет Государственной Думы“» (с. 111); стол и его место — наши.', at('shulgin1925', 'с. 111')) },
+  { kind: 'chair-leather', at: [-1.4, 0, 1.4].flatMap((dx): [number, number, number][] => [[KT.x + dx, r2(KT.z - KT.d / 2 - 0.45), 180], [KT.x + dx, r2(KT.z + KT.d / 2 + 0.45), 0]]),
+    note: ours('Стулья у стола Комитета.', 'Стулья — наши.') },
+  { kind: 'desk-set', at: [[KT.x - 1.3, KT.z + 0.25, 180, 0.78]],
+    note: once('Телефон на столе Комитета.', 'Родзянко у Шульгина: «Все телефоны обрывают» (с. 121); «беспрерывный звон телефона» (с. 131). Где стоял аппарат, — наше.', at('shulgin1925', 'с. 121, 131')) },
+  { kind: 'mirror-great', at: [[WP - 0.16, -23.05, 90]],
+    note: yes('«Того большого зеркала, что занимает почти всю стену»: в нём видна и соседняя комната, «кабинет Волконского».', at('shulgin1925', 'с. 127')) },
+  { kind: 'bench-silk', at: [[-46.5, WZ1 - 0.55, 0], [-48.5, WZ1 - 0.55, 0], [-44.2, WZ0 + 0.45, 0]],
+    note: yes('По стенам кабинета — «красные шелковые скамейки».', at('shulgin1925', 'с. 127')) },
+  { kind: 'sofa-leather', at: [[-47.4, WZ0 + 0.5, 180]],
+    note: ours('Диван у северной стены.', 'Диван наш; кабинет «огромный» (Суханов, с. 82).', at('sukhanov1919', 'с. 82')) },
+  { kind: 'desk-pedestal', at: [[WD.x, WD.z, 0]],
+    note: yes('Письменный стол товарища председателя: «на котором стоял телефон и были письменные принадлежности».', at('sukhanov1919', 'с. 103')) },
+  { kind: 'chair-leather', at: [[WD.x - 0.6, WD.z + 0.85, 0], [WD.x + 0.6, WD.z + 0.85, 0], [WD.x - 1.35, WD.z, 90], [WD.x + 1.35, WD.z, -90]],
+    note: ours('Стулья литературной комиссии у стола.', 'Стулья — наши.') },
+  { kind: 'bookcase', at: [[-38.0, WZ0 + 0.3, 180]],
+    note: ours('Шкаф в кабинете товарища председателя.', 'Шкаф наш.') },
+  /* the Soviet's room */
+  { kind: 'table-baize', at: [...PT_HEAD, ...PT_LEGS, [33.2, -13.1, 0]],
+    note: yes('Стол «покоем», «крытый сукном», почти во всю комнату; у двери — стол проверки мандатов.', at('sukhanov1919', 'с. 93')) },
+  { kind: 'armchair-leather', at: PT_CHAIRS, scale: 0.82,
+    note: once('Кресла перед столом.', 'Суханов: стол, «перед которым стояли кресла» (с. 93); ночью на них, «на диванах и креслах, на подоконниках» спали (с. 118). Кожа кресел — наше допущение.', at('sukhanov1919', 'с. 93, 118')) },
+  { kind: 'board-bench', at: [WZ0 + 0.55, WZ1 - 0.55].flatMap((z) => [35, 38, 41, 44, 47].map((x): [number, number, number] => [x, z, 0])),
+    note: yes('Сидят «на досках, положенных на что попало, вдоль стен».', at('sukhanov1919', 'с. 93')) },
+  { kind: 'stool', at: [[STOOL[0], STOOL[1], 15]],
+    note: yes('Табурет, на который встают солдатские делегаты.', at('sukhanov1919', 'с. 98')) },
+  /* the pavilion */
+  { kind: 'table-oak', at: [[-30.6, 1.4, 0]], scale: 0.9,
+    note: ours('Стол в павильоне.', 'Керенский называет павильон «comfortable rooms» (p. 18); мебель наша.', at('kerensky1927', 'p. 18')) },
+  { kind: 'armchair-leather', at: [[-29.2, 2.4, 160], [-32.0, 2.0, 120], [-28.4, -2.6, 20]],
+    note: ours('Кресла павильона.', 'Мебель павильона наша (Керенский, p. 18).', at('kerensky1927', 'p. 18')) },
+  { kind: 'sofa-leather', at: [[-33.2, -2.2, SOFA_TURN]],
+    note: ours('Диван павильона.', 'Мебель павильона наша (Керенский, p. 18).', at('kerensky1927', 'p. 18')) },
 ];
 
 const NAMED = 'Лицо не изображено: записи в полосе «Портреты» у него пока нет. ';
@@ -481,7 +526,7 @@ const SOLD = 'Шинель и фуражка — облик солдата 1917 
 const T = TRIB.h;
 
 export const tauride1917: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.24',
   id: 'tauride-february-1917',
   place: 'Петроград',
   title: 'Таврический дворец: два правительства',
@@ -498,7 +543,7 @@ export const tauride1917: RoomScene = {
     at('sukhanov1919', 'с. 81—82, 102, 107'), at('shulgin1925', 'с. 111')),
   spaces: [
     { id: 'ekat', name: 'Екатерининский зал', kind: 'interior', bounds: [EX0 + 0.6, EX1 - 0.6, EZ0 + 0.6, EZ1 - 0.3], ceiling: EH - 0.3,
-      blocks: [[5.2, 10.0, -25.2, -24.0], [-4.2, 4.8, -25.6, -24.0]],
+      blocks: [[5.2, 10.0, -25.2, -24.0], [-4.2, 4.8, -25.6, -24.0], [EX0, EX0 + 1.4, -13.5, -11.1], [EX1 - 1.4, EX1, -13.5, -11.1]],
       eye: [EYE_E[0], 1.7, EYE_E[1]], aim: [8.0, 1.6, -19.6], fov: 62,
       doors: [{ to: 'kabinet', at: [EX0 + 0.7, DZ], label: 'Направо — в правое крыло, к Комитету Думы' },
         { to: 'sovet', at: [EX1 - 0.7, DZ], label: 'Налево — в левое крыло, в Совет' },
@@ -717,34 +762,34 @@ export const tauride1917: RoomScene = {
   ],
   people: [
     /* the right wing: the committee in Rodzianko's room, the literary commission at the vice-chairman's desk */
-    { id: 'rodzianko', space: 'kabinet', dress: 'frockcoat-19c', pose: 'talk', at: [RD.x - 1.0, RD.z + 0.1], turn: 90, palette: [0x24262a, 0x2e2e32, 0xe8e4da], height: 1.85,
+    { id: 'rodzianko', space: 'kabinet', dress: 'frockcoat-19c', pose: 'talk', at: [RD.x - 1.0, RD.z + 0.1], turn: -90, palette: [0x24262a, 0x2e2e32, 0xe8e4da], height: 1.85,
       note: once('М. В. Родзянко, председатель Думы: «Я не желаю бунтоваться… Как же быть? Отойти в сторону? Умыть руки?» ' + NAMED,
         'Слова — Шульгин (с. 120—121); «могучая фигура Родзянки» — Суханов (с. 84). Что в этот час он у своего стола, — наше: Суханов пишет, что Родзянко «заперся в своем кабинете… просил несколько минут на размышление» (с. 106).',
         at('shulgin1925', 'с. 120—121'), at('sukhanov1919', 'с. 84, 106')) },
     { id: 'shulgin', space: 'kabinet', dress: 'suit-1917', pose: 'talk', at: [KT.x - 2.7, KT.z - 0.6], turn: facing([KT.x - 2.7, KT.z - 0.6], [RD.x - 1.0, RD.z]), palette: [0x2a2c30, 0x34343a, 0xe0dcd0],
       note: once('В. В. Шульгин: «Берите, Михаил Владимирович… Берите, как верноподданный». ' + LIKE,
         'Шульгин о себе (с. 121). Место у стола наше.', at('shulgin1925', 'с. 121')) },
-    { id: 'milyukov', space: 'kabinet', dress: 'suit-1917', pose: 'walk', at: [-43.6, -19.4], path: [[-43.6, -19.4], [-41.2, DZ], [-37.4, -19.6]], palette: [0x262830, 0x30323a, 0xeeeae0], height: 1.76,
+    { id: 'milyukov', space: 'kabinet', dress: 'suit-1917', pose: 'walk', at: [-42.6, -20.2], path: [[-42.6, -20.2], [-41.2, DZ], [-37.4, -19.6]], palette: [0x262830, 0x30323a, 0xeeeae0], height: 1.76,
       note: once('П. Н. Милюков идёт из кабинета Родзянко к литературной комиссии: «Состоялось решение, — мы берем власть...» ' + NAMED,
         'Суханов, с. 107 (сверено по снимку листа 112). Шульгин видел его днём «белый как лунь, но чисто выбритый» (с. 119): седины фигура пока не передаёт.',
         at('sukhanov1919', 'с. 107'), at('shulgin1925', 'с. 119')) },
-    { id: 'kerensky', space: 'kabinet', dress: 'suit-1917', pose: 'talk', at: [KT.x + 1.4, KT.z + 1.45], turn: facing([KT.x + 1.4, KT.z + 1.45], [KT.x - 2.7, KT.z - 0.6]), palette: [0x1e2026, 0x2a2c32, 0xe4e0d6], height: 1.76,
+    { id: 'kerensky', space: 'kabinet', dress: 'suit-1917', pose: 'talk', at: [KT.x + 1.4, KT.z + 1.95], turn: facing([KT.x + 1.4, KT.z + 1.95], [KT.x - 2.7, KT.z - 0.6]), palette: [0x1e2026, 0x2a2c32, 0xe4e0d6], height: 1.76,
       note: once('А. Ф. Керенский, член Комитета и товарищ председателя Совета: из Совета он «моментально исчез в правое крыло». ' + NAMED,
         'Суханов (с. 97); его условие подчиняться Комитету, «поскольку он не связан» должностью в Совете, — Родзянко (с. 63). Место у стола наше.',
         at('sukhanov1919', 'с. 97'), at('rodzianko1922', 'с. 63')) },
-    { id: 'konovalov', space: 'kabinet', dress: 'suit-1917', pose: 'sit', at: [KT.x, KT.z - KT.d / 2 - 0.45], turn: 0, palette: [0x2c2a28, 0x383430, 0xe0dcd0],
+    { id: 'konovalov', space: 'kabinet', dress: 'suit-1917', pose: 'sit', at: [KT.x, KT.z - KT.d / 2 - 0.45], turn: 180, palette: [0x2c2a28, 0x383430, 0xe0dcd0],
       note: once('А. И. Коновалов, товарищ председателя Думы, член Комитета. ' + LIKE,
         'Состав Комитета — Милюков (с. 25) и Гиппиус (с. 82); что Коновалов сидит здесь в полночь, — наше; Суханов говорил с ним в его кабинете вечером (с. 85).',
         at('milyukov1919', 'с. 25', 'S'), at('sukhanov1919', 'с. 85')) },
-    { id: 'sukhanov', space: 'kabinet', dress: 'suit-1917', pose: 'write', at: [WD.x - 0.6, WD.z + 0.85], turn: 180, palette: [0x30302c, 0x3a3a36, 0xe0dcd0],
+    { id: 'sukhanov', space: 'kabinet', dress: 'suit-1917', pose: 'write', at: [WD.x - 0.6, WD.z + 0.85], turn: 0, palette: [0x30302c, 0x3a3a36, 0xe0dcd0],
       note: yes('Н. Н. Суханов записывает воззвание Совета за чужим письменным столом. ' + LIKE, at('sukhanov1919', 'с. 103, 106')) },
     { id: 'steklov', space: 'kabinet', dress: 'suit-1917', pose: 'talk', at: [WD.x + 1.35, WD.z + 0.1], turn: 90, palette: [0x2a2622, 0x36322c, 0xd8d0c0], height: 1.84,
       note: once('Ю. М. Стеклов диктует фразу: «солидная фигура», похожая на «саженного среднерусского бородатого землероба».', 'Суханов, с. 95—96; что Стеклов дошёл до кабинета, сказано лишь в общем — «кого-то оттиснула толпа» (с. 103). ' + NAMED,
         at('sukhanov1919', 'с. 95—96, 103')) },
     /* the left wing: the Soviet */
-    { id: 'skobelev', space: 'sovet', dress: 'suit-1917', pose: 'talk', at: [PT.head + 0.95, -17.2], turn: -90, palette: [0x2c2e34, 0x383a40, 0xe4e0d6],
+    { id: 'skobelev', space: 'sovet', dress: 'suit-1917', pose: 'talk', at: [PT.head + 0.95, -17.2], turn: 90, palette: [0x2c2e34, 0x383a40, 0xe4e0d6],
       note: yes('М. И. Скобелев ведёт заседание: «Председательствовать остался Скобелев». ' + LIKE, at('sukhanov1919', 'с. 97')) },
-    { id: 'chkheidze', space: 'sovet', dress: 'suit-1917', pose: 'sit', at: [PT.head + 0.95, -19.4], turn: -90, palette: [0x26262a, 0x323236, 0xe0dcd0],
+    { id: 'chkheidze', space: 'sovet', dress: 'suit-1917', pose: 'sit', at: [PT.head + 0.95, -19.4], turn: 90, palette: [0x26262a, 0x323236, 0xe0dcd0],
       note: once('Н. С. Чхеидзе, избранный председателем Совета. Перед открытием он отвечал на вопросы: «Я не знаю, господа, я ничего не знаю...» ' + LIKE,
         'Суханов: где был Чхеидзе во время заседания, «не помню и не знаю» (с. 97); слова — с. 94. Место у головы стола — наше.', at('sukhanov1919', 'с. 94, 97')) },
     { id: 'gvozdev', space: 'sovet', dress: 'suit-1917', pose: 'stand', at: [44.0, -15.4], turn: 160, palette: [0x2e2a26, 0x3a3630, 0xb02a24],
@@ -754,9 +799,9 @@ export const tauride1917: RoomScene = {
       note: yes('Солдатский делегат на табурете: «Мы от Волынского… Нам велели сказать…» ' + SOLD, at('sukhanov1919', 'с. 98—99')) },
     { id: 'borodach', space: 'sovet', dress: 'greatcoat-1917', pose: 'sit', at: [39.2, -20.6], turn: 180, palette: [0x5f5e52, 0x4a4638, 0x30291f], height: 1.76,
       note: yes('«Бородачи с винтовками» молча сидят у стола, «жадно вслушиваясь и всматриваясь». ' + SOLD, at('sukhanov1919', 'с. 93')) },
-    { id: 'unter', space: 'sovet', dress: 'greatcoat-1917', pose: 'sit', at: [43.0, PT.zl - 0.95], turn: 0, palette: [0x6a685c, 0x4e4c42, 0x7a2a22], height: 1.7,
+    { id: 'unter', space: 'sovet', dress: 'greatcoat-1917', pose: 'sit', at: [43.0, PT.zl - 0.95], turn: 180, palette: [0x6a685c, 0x4e4c42, 0x7a2a22], height: 1.7,
       note: yes('Делегат «низшего командного состава, с нашивками». ' + SOLD, at('sukhanov1919', 'с. 93')) },
-    { id: 'rabochiy-a', space: 'sovet', dress: 'worker-1917', pose: 'talk', at: [41.0, PT.zr + 0.95], turn: 180, palette: [0x2a2622, 0x3a3530, 0xa82a22], height: 1.7,
+    { id: 'rabochiy-a', space: 'sovet', dress: 'worker-1917', pose: 'talk', at: [41.0, PT.zr + 0.95], turn: 0, palette: [0x2a2622, 0x3a3530, 0xa82a22], height: 1.7,
       note: yes('Рабочий депутат: «Рабочие делегаты оживленно разговаривали, собирались в группы». Лицо не изображено.', at('sukhanov1919', 'с. 93')) },
     { id: 'rabochiy-b', space: 'sovet', dress: 'worker-1917', pose: 'stand', at: [35.4, -17.0], turn: -90, palette: [0x3a3128, 0x4a4038, 0x8a2a22], height: 1.66,
       note: once('Рабочий у дверей слушает доклады полков.', 'Суханов, с. 93, 98; место наше. Лицо не изображено.', at('sukhanov1919', 'с. 93, 98')) },
