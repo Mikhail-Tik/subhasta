@@ -12,7 +12,11 @@ function basket(b: Builder, x: number, y: number, z: number, bone: number) {
   }
 }
 
-export function person(dress: boolean, load: boolean) {
+/** B-61 (24 Dec): what a person carries out of the burning town (reconstruction, U): a bundle of belongings tied in a shawl held
+ *  at the side, a sack on the shoulder, a household's chest on the shoulder, a bundle of loot on the back. `shako`: a soldier's
+ *  shako in place of the round hat (the looters of the occupied town are «солдаты разных частей», moscow_life.json). */
+export type Burden = 'bundle' | 'sack' | 'chest' | 'back';
+export function person(dress: boolean, load: boolean, o: { burden?: Burden; shako?: boolean } = {}) {
   const b = new Builder();
   if (dress) skirtShoes(b);
   else manLegs(b, 'near');
@@ -48,9 +52,18 @@ export function person(dress: boolean, load: boolean) {
   } else {
     b.lathe([[.46,.29,.244],[.83,.22,.178],[1.03,.17,.12]], 0, B.tails,P.coat,14);
     b.lathe([[.955,.198,.15],[1.028,.185,.132]], 0, B.torso,P.belts,14);
-    b.cyl(.175,.173,.022,[0,1.667,0],B.head,P.headgear,18);
-    b.cyl(.109,.097,.127,[0,1.73,0],B.head,P.headgear,14);
-    b.cyl(.11,.108,.019,[0,1.694,0],B.head,P.belts,14);
+    if (o.shako) {
+      /* a shako: a tall felt cylinder widening a little to the top, its peak, its plate and its pompon */
+      b.cyl(.118,.104,.205,[0,1.775,0],B.head,P.headgear,14);
+      b.cyl(.121,.121,.016,[0,1.874,0],B.head,P.belts,14);
+      b.box(.17,.012,.075,[0,1.684,-.12],B.head,P.belts,[1,1],-.32);
+      b.box(.07,.075,.008,[0,1.77,-.112],B.head,P.metal);
+      b.ell([0,1.905,-.02],[.03,.04,.03],B.head,P.plume,8,4);
+    } else {
+      b.cyl(.175,.173,.022,[0,1.667,0],B.head,P.headgear,18);
+      b.cyl(.109,.097,.127,[0,1.73,0],B.head,P.headgear,14);
+      b.cyl(.11,.108,.019,[0,1.694,0],B.head,P.belts,14);
+    }
     b.ell([0,1.594,.057],[.088,.089,.073],B.head,P.plume,12,7);
     for (const s of [-1,1]) b.ell([s*.071,1.62,-.019],[.02,.056,.044],B.head,P.plume,8,4);
     b.ell([0,1.484,-.048],[.067,.077,.051],B.head,P.plume);
@@ -60,6 +73,23 @@ export function person(dress: boolean, load: boolean) {
       b.box(.042,.22,.012,[.151+side*.019,.892,-.109],B.tails,P.belts,[1.26,1],.25,-.4,side*.17);
     }
     for (let k=0;k<5;k++) b.ell([.044,1.079+.069*k,-.122],[.01,.01,.012],B.torso,P.metal,6,4);
+  }
+  if (o.burden === 'bundle') {
+    /* a shawl's four corners knotted over what was snatched up, carried in the right hand */
+    b.ell([.44,.6,-.02],[.2,.17,.17],B.foreArmR,P.cloth,12,6);
+    b.ell([.42,.78,-.02],[.06,.05,.05],B.foreArmR,P.cloth,8,4);
+  } else if (o.burden === 'sack') {
+    b.ell([.13,1.47,.06],[.15,.14,.3],B.torso,P.pack,12,6);
+    b.ell([.13,1.47,-.26],[.07,.06,.07],B.torso,P.pack,8,4);
+  } else if (o.burden === 'chest') {
+    /* a small iron-bound chest on the right shoulder */
+    b.box(.5,.26,.32,[.1,1.62,.03],B.torso,P.wood);
+    for (const s of [-1,1]) b.box(.03,.27,.33,[.1+s*.17,1.62,.03],B.torso,P.steel);
+    b.box(.06,.05,.012,[.1,1.66,-.135],B.torso,P.metal);
+  } else if (o.burden === 'back') {
+    b.ell([0,1.18,.27],[.25,.29,.16],B.torso,P.cloth,12,6);
+    b.cap([-.14,1.42,-.06],[-.12,1.0,.2],.012,.012,B.torso,P.belts,5);
+    b.cap([.14,1.42,-.06],[.12,1.0,.2],.012,.012,B.torso,P.belts,5);
   }
   if (load) {
     basket(b,.47,.63,-.01,B.foreArmR);

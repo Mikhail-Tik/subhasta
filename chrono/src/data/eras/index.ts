@@ -69,11 +69,17 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'vienna-belvedere-1759', title: 'Вена', year: 1759, engine: 'room', place: 'Вена', at: [48.1915, 16.3809] },
     { id: 'bastille-1789', title: 'Париж', year: 1789, engine: 'paris', place: 'Париж', aliases: ['notre-dame-1789'] },
     { id: 'borodino', title: 'Бородино', year: 1812, engine: 'field', place: 'Бородино',
-      arrival: { date: '1812-09-07', time: '0600' }, eye: { x: 951, z: 1594, bearing: 205, tilt: 2 } },
+      /* B-62 (24 Dec): on foot at eight in the morning, when Razout's division bursts into the northern flèche (the field's phase of
+         08:00), on the Russian side of the Semyonovsky ravine looking west at the flèches: the lines and the powder smoke in view. It
+         was at 06:00 by Utitsa looking south, where a meadow and the trees showed at every hour. */
+      arrival: { date: '1812-09-07', time: '0800' }, eye: { x: 1000, z: 250, bearing: 265, tilt: 2 } },
     { id: 'smolensk', title: 'Смоленск', year: 1812, engine: 'field', place: 'Смоленск',
       arrival: { date: '1812-08-16', time: '0930' }, eye: { x: 23, z: -965, bearing: 184, tilt: 6 } },
     { id: 'moscow', title: 'Москва', year: 1812, engine: 'field', place: 'Москва',
-      arrival: { date: '1812-09-16', time: '1200' }, eye: { x: 177, z: -242, bearing: 166, tilt: 11 } },
+      /* B-61 (24 Dec): 4 (16) September, six in the evening — the day the wind carried the fire over the town (the field's phases
+         «Ветер» 05:30 and «Наполеон у Петровского дворца» 18:00, Labaume): smoke over half the sky, the glow under it, the rows still
+         standing as the square's card says. It was at noon of that day; the night of 2 (14) September before the fire stays on the line. */
+      arrival: { date: '1812-09-16', time: '1800' }, eye: { x: 177, z: -242, bearing: 166, tilt: 11 } },
     { id: 'petersburg', title: 'Петербург', year: 1812, engine: 'field', place: 'Петербург',
       arrival: { date: '1812-08-01', time: '1100' },
       eye: { x: 52, z: 110, bearing: 351, tilt: 14 },

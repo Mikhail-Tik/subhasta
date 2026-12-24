@@ -142,6 +142,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* 2.3 — the permanent link to a moment and its eyes on the ground: #ground-<battle>-<HHMM>-<eyes> (letters, digits and hyphens
      only, so it survives an artifact's link as well as the site's); a battle's plan: #plan-<battle> */
   let eyes = '', comparing = '';
+  /** the minute a battle's plan opened at (B-61): the ground opened from it untouched comes in at the place's own hour */
+  let planAt: { id: string; m: number } | null = null;
   const relink = (h: string): void => { if (location.hash !== h) { try { history.replaceState(null, '', h); } catch { /* a frame that refuses: the link stays as it was */ } } };
   /* the permanent link follows the minute at most twice a second: a film at a high pace turns the minute every frame, and a
      browser stops a page that rewrites its address too often */
@@ -277,6 +279,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
     /* no ground to open (or it is open): a haze closed for it thins over what is there */
     if (!b || !m || ground) { cloudOff(); return; }
+    /* B-61, B-62 (24 Dec): a ground opened from a plan whose clock no one has touched comes in at its place's own hour, the one the
+       switcher's address opens at (Borodino at the attacks on the flèches, Moscow on the evening the wind carried the fire); a clock
+       the viewer set, a battle's film or a person's eyes keep theirs. The night before the battle stays on the line of time. */
+    const own = !film && !eyes && planAt?.id === b.id && fieldBar.value === planAt.m ? routes.find((r) => r.id === b.id)?.arrival : undefined;
+    if (own) fieldBar.setMinutes((isoToJdn(own.date) - isoToJdn(b.date.start)) * 1440 + minutesOf(own.time));
     /* what the ground reads — its shelves and its own engine, a part of the page beside it — comes in first; the plan stays on the
        screen, with one line, until it is in */
     if (!fieldEngine || !ix.has(...GROUND_SHELVES)) {
@@ -541,7 +548,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       stage.setBattle(null);
       tactics?.set(null);
     }
-    stage.setBattle(b, fieldBar.show(b, minutes));
+    const opened = fieldBar.show(b, minutes);
+    planAt = { id: b.id, m: opened };
+    stage.setBattle(b, opened);
     findsMoment();
     /* «Связи» stay on a plan and on the ground — the list and its transitions, without the globe's arcs */
     pauses?.hide(); arcs.set(null, []);
