@@ -59,7 +59,7 @@ export function skin(dist: (x: number, y: number, z: number) => number, box: THR
 /** A standing woman, draped to the feet, for a corner of a hall: `pose` 0 — her hands gather the cloth at her sides, 1 — a garland
  *  held before her, 2 — an apple in each lowered hand, 3 — one hand raised to the shoulder. A type of the time's bronzes, 1.6 m;
  *  no particular statue is copied. */
-export function standingBronze(pose: 0 | 1 | 2 | 3, step = 0.027): THREE.BufferGeometry {
+export function standingBronze(pose: 0 | 1 | 2 | 3, step = 0.028): THREE.BufferGeometry {
   const L: Limb[] = [
     { a: [0, 1.5, -0.022], b: [0, 1.565, -0.004], ra: 0.054, rb: 0.07 }, { a: [0, 1.545, 0.05], b: [0, 1.6, 0.03], ra: 0.06, rb: 0.062 },      // the head, the knot of hair
     { a: [0, 1.32, 0.012], b: [0, 1.46, 0.004], ra: 0.05, rb: 0.042 }, { a: [-0.15, 1.27, 0], b: [0.15, 1.27, 0], ra: 0.06, rb: 0.06 },       // the neck, the shoulders

@@ -19,7 +19,7 @@ const hash = (n: number) => { const s = Math.sin(n * 61.7 + 0.9) * 43758.5453; r
 const words = (k: Kit, stand: boolean, x0: number, x1: number, a0: number, step: number, n: number, off: number, seed: number, h = 0.0018, color = INK) => {
   for (let i = 0; i < n; i++) for (let x = x0, j = 0; x < x1 - 0.003; j++) {
     const w = Math.min(0.005 + 0.014 * hash(seed + i * 13 + j), x1 - x), c = x + w / 2;
-    if (stand) k.box(w, h, 0.0008, color, [-c, a0 - i * step, off]); else k.flat(w, h, color, [c, off, a0 + i * step]);
+    if (stand) k.put(new THREE.PlaneGeometry(w, h).rotateY(Math.PI), color, [-c, a0 - i * step, off]); else k.flat(w, h, color, [c, off, a0 + i * step]);
     x += w + 0.004;
   }
 };
