@@ -4644,5 +4644,20 @@
   "date": "1805",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "A Russian sheet of 1805 printed from Kutuzov's report: its text names the battalions of the 6th Jäger and Pskov musketeer regiments under Prince Dolgorukov that took Wischau, the action Alexander I watched."
+ },
+ {
+  "key": "brown-264527-paysan-russe-paysan-de-riga-basset",
+  "src": "brown:bdr:264527",
+  "for": [
+   "frame-alexander-riga-friedenskaiser-1802"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "«Paysan russe en voyage. Paysan de Riga» (A Russian peasant on the road; a peasant of Riga), hand-coloured print, Paris: Basset",
+   "ru": "«Русский крестьянин в дороге. Крестьянин из Риги», раскрашенный лист, Париж, издание Бассе"
+  },
+  "date": "1812",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The people of Riga and the road: on 24 May (5 June) 1802 the townspeople unharnessed the horses at the gate and drew Alexander I's carriage themselves (Bogdanovich, Alexander, t. 1, p. 31)."
  }
 ]

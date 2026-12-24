@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 343,
-  "open": 343,
+  "pictures": 344,
+  "open": 344,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 203
+  "original_at_least_2000px": 204
  },
  "pictures": [
   {
@@ -3517,6 +3517,26 @@
    "w": 1081,
    "h": 1600,
    "kb": 230,
+   "status": "open"
+  },
+  {
+   "key": "brown-264527-paysan-russe-paysan-de-riga-basset",
+   "file": "data/research/v35/pictures/brown-264527-paysan-russe-paysan-de-riga-basset.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-alexander-riga-friedenskaiser-1802"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:264527/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:264527/full/full/0/default.jpg",
+   "title": "Paysan russe en voyage. Paysan de Riga",
+   "author": "Basset, Paul-André, active 1785-1819 (publisher)",
+   "w0": 2088,
+   "h0": 3000,
+   "use": "website",
+   "w": 1114,
+   "h": 1600,
+   "kb": 239,
    "status": "open"
   },
   {

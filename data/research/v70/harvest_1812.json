@@ -7443,5 +7443,31 @@
     "ru": "«Город Вишау. Из № 16 Московских ведомостей», лист 1805 года: дело при Вишау по донесению Кутузова"
    }
   }
+ },
+ {
+  "for": [
+   "frame-alexander-riga-friedenskaiser-1802"
+  ],
+  "pic": {
+   "key": "brown-264527-paysan-russe-paysan-de-riga-basset",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:264527/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Basset, Paul-André, active 1785-1819 (publisher)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:264527/full/full/0/default.jpg",
+   "w": 1114,
+   "h": 1600,
+   "w0": 2088,
+   "h0": 3000,
+   "date": "1812",
+   "title": "Paysan russe en voyage. Paysan de Riga",
+   "cap": {
+    "en": "«Paysan russe en voyage. Paysan de Riga» (A Russian peasant on the road; a peasant of Riga), hand-coloured print, Paris: Basset",
+    "ru": "«Русский крестьянин в дороге. Крестьянин из Риги», раскрашенный лист, Париж, издание Бассе"
+   }
+  }
  }
 ]
