@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 355,
-  "open": 355,
+  "pictures": 356,
+  "open": 356,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 206
+  "original_at_least_2000px": 207
  },
  "pictures": [
   {
@@ -1657,6 +1657,25 @@
    "w": 1066,
    "h": 1600,
    "kb": 403,
+   "status": "open"
+  },
+  {
+   "key": "brown-227722-bataille-de-lutzen",
+   "file": "data/research/v35/pictures/brown-227722-bataille-de-lutzen.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-alexander-starsiedel-lutzen-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227722/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:227722/full/full/0/default.jpg",
+   "title": "Bataille de Lutzen",
+   "w0": 3000,
+   "h0": 2020,
+   "use": "website",
+   "w": 1600,
+   "h": 1077,
+   "kb": 567,
    "status": "open"
   },
   {

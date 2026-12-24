@@ -7522,5 +7522,29 @@
     "ru": "«Луиза Августа Вильгельмина Амалия, королева Пруссии», гравюра Фридриха Вильгельма Боллингера, Берлин, 1810"
    }
   }
+ },
+ {
+  "for": [
+   "frame-alexander-starsiedel-lutzen-1813"
+  ],
+  "pic": {
+   "key": "brown-227722-bataille-de-lutzen",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227722/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:227722/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1077,
+   "w0": 3000,
+   "h0": 2020,
+   "title": "Bataille de Lutzen",
+   "cap": {
+    "en": "«Bataille de Lutzen»: a French hand-coloured print, Napoleon and his staff on a rise, the caption taken from the Moniteur of 9 May",
+    "ru": "«Битва при Лютцене», французский раскрашенный лист: Наполеон со свитой на холме, подпись — по «Монитёру» от 9 мая"
+   }
+  }
  }
 ]

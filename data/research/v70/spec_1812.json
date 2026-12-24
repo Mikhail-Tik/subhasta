@@ -4689,5 +4689,20 @@
   "date": "1810",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Queen Louise, who came to Tilsit on 24 June (6 July) 1807 to plead for Prussia; the Berlin print was made in the year of her death (Bogdanovich, Alexander, t. 2, pp. 299–300)."
+ },
+ {
+  "key": "brown-227722-bataille-de-lutzen",
+  "src": "brown:bdr:227722",
+  "for": [
+   "frame-alexander-starsiedel-lutzen-1813"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "«Bataille de Lutzen»: a French hand-coloured print, Napoleon and his staff on a rise, the caption taken from the Moniteur of 9 May",
+   "ru": "«Битва при Лютцене», французский раскрашенный лист: Наполеон со свитой на холме, подпись — по «Монитёру» от 9 мая"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The battle seen from the French side: the same afternoon of 20 April (2 May) 1813 Alexander I stayed under fire on the allied left by Starsiedel (Bogdanovich, Alexander, t. 4, p. 50)."
  }
 ]
