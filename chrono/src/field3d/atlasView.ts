@@ -32,6 +32,7 @@ export class FieldView extends BaseView {
         this.masonry = plan.masonry;
         plan.masonry = capitalFabric(plan.masonry);
         if (options.study) plan.blazes = [];
+        this.blazes = plan.blazes;
       },
     };
     cityVisits.set(manifest,this.visit);
@@ -47,7 +48,7 @@ export class FieldView extends BaseView {
     if (['moscow','petersburg','senate-1825','smolensk'].includes(id)) {
       this.decor = buildCapitals(scene,relief,id,this.visit.masonry,this.visit.manors,light);
     }
-    this.streets = buildRoutine(scene,relief,study && id === 'moscow' ? 'comparison' : id,light);
+    this.streets = buildRoutine(scene,relief,study && id === 'moscow' ? 'comparison' : id,light,this.visit.blazes ?? []);
     this.season();
     if (eye) this.returnToStreet();
   }
@@ -66,7 +67,7 @@ export class FieldView extends BaseView {
     this.elapsed += dt;
     const m = ((this.localMinute % 1440) + 1440) % 1440;
     if (this.decor?.update(this.elapsed, this.camera, m)) this.invalidateShadow();
-    this.streets?.update(this.elapsed, this.camera, m * 60, this.winter);
+    this.streets?.update(this.elapsed, this.camera, m * 60, this.winter, this.localMinute);
   }
 
   override setMinutes(m: number) {
