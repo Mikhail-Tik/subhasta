@@ -269,16 +269,18 @@
    "items": [
     "bearskin",
     "drum",
+    "gabion",
     "gun",
     "musket",
     "pack",
     "plan",
     "sketchbook",
+    "spade",
     "spyglass",
     "watch"
    ],
    "eggs": 3,
-   "people": 23,
+   "people": 25,
    "clutter": 4,
    "sametime": 4
   },
@@ -286,18 +288,21 @@
    "items": [
     "bearskin",
     "bundle",
+    "dish",
     "furs",
+    "halter",
     "letter",
     "musket",
     "plan",
     "plate",
+    "shawl",
     "spyglass",
     "tallcap",
     "watch"
    ],
    "eggs": 3,
-   "people": 22,
-   "clutter": 9,
+   "people": 24,
+   "clutter": 10,
    "sametime": 3
   },
   "tarutino-1812": {
@@ -317,7 +322,7 @@
    "eggs": 3,
    "people": 25,
    "clutter": 14,
-   "sametime": 3
+   "sametime": 6
   },
   "maloyaroslavets-1812": {
    "items": [
@@ -336,7 +341,7 @@
    "eggs": 3,
    "people": 27,
    "clutter": 13,
-   "sametime": 3
+   "sametime": 4
   }
  },
  "era1812": {

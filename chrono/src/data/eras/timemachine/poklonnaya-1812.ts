@@ -9,7 +9,12 @@
    Исследование — data/research/poklonnaya-1812/research.md (21 декабря 2026 года): все места прочитаны по сканам изданий на archive.org
    (отметка V). Плана горы 1812 года и места ставки нет: холм, стол, пушка и расстановка людей — реконструкция. Москва на горизонте
    поставлена по пеленгу и расстоянию с горы (наш расчёт по приблизительным координатам); Кремль и Новодевичий монастырь — схема,
-   прочие церкви и дома — тип, а не портрет: их число и места наши. */
+   прочие церкви и дома — тип, а не портрет: их число и места наши.
+
+   B-54: брошенный редут на западном краю вершины. Что утром 1 (13) сентября на горе начали строить укрепления, пишут Ермолов
+   (Записки, 1865, с. 208: Кутузов велел строить на Поклонной горе «обширный редут») и Михайловский-Данилевский (ч. 2, с. 284:
+   полевые укрепления начал Беннигсен ещё до приезда Кутузова; страница сверена по снимку листа 295 скана); что французы нашли
+   работы начатыми и брошенными — Сегюр (т. II, с. 31). Очертание редута, его место, высота бруствера, туры, фашины и колья — наши. */
 
 import type { FabricPart, RoomScene, Sourced, SkylineItem, V2 } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
@@ -98,9 +103,42 @@ const STOOL = { x: 2.4, z: 3.6, h: 0.44 };
 /* B-45: a drum of the Guard and a grenadier's knapsack by the left end of the ranks (their places: ours) */
 const GUARD_DRUM = { x: -2.7, z: -10.9 };
 const PACK = { x: -2.5, z: -12.5 };
+/* B-54: the unfinished redoubt on the west edge of the crown, its salient towards the Mozhaysk road (its outline and place: ours).
+   Two faces run back from the salient; the south face is thrown up to a man's waist, the north one only begun, the rest of its
+   line marked by stakes and a cord; the ditch before them is fresh earth. */
+const SALIENT: [number, number] = [-45, 0];
+const FACE_S: [number, number] = [0.5234, 0.8521], FACE_N: [number, number] = [0.5234, -0.8521];
+const FACE_LEN = 15.27, FACE_N_BUILT = 9;
+const onFace = ([ux, uz]: [number, number], t: number, inward = 0): [number, number] => {
+  /* inward: towards the redoubt's inside (east), across the face */
+  const n: [number, number] = uz > 0 ? [uz, -ux] : [-uz, ux];
+  return [SALIENT[0] + ux * t + n[0] * inward, SALIENT[1] + uz * t + n[1] * inward];
+};
+const faceTurn = ([ux, uz]: [number, number]) => (Math.atan2(ux, uz) * 180) / Math.PI;
+const at3 = ([x, z]: [number, number], y = 0): [number, number, number] => [x, y, z];
+const SPADE = onFace(FACE_N, 8.6, 2.6);
+const GABION = onFace(FACE_S, 13, 2.2);
+const RED_EARTH = 0x6a5238, DITCH = 0x4e3c2a;
+const redoubt: FabricPart[] = [
+  /* the south face, waist-high, and the begun north face, lower and shorter; a heap over the joint at the salient */
+  { kind: 'gable', at: at3(onFace(FACE_S, FACE_LEN / 2)), size: [3.4, 1.05, FACE_LEN], turn: faceTurn(FACE_S), material: 'earth', tint: RED_EARTH },
+  { kind: 'gable', at: at3(onFace(FACE_N, FACE_N_BUILT / 2)), size: [2.8, 0.7, FACE_N_BUILT], turn: faceTurn(FACE_N), material: 'earth', tint: RED_EARTH },
+  { kind: 'mound', at: [SALIENT[0] + 0.6, 0, SALIENT[1]], size: [3.6, 1.0, 3.2], material: 'earth', tint: RED_EARTH },
+  /* the ditch before the faces: the turf cut away, fresh earth */
+  { kind: 'box', at: at3(onFace(FACE_S, FACE_LEN / 2, -3.0), -0.02), size: [2.4, 0.03, FACE_LEN + 1.5], turn: faceTurn(FACE_S), material: 'earth', tint: DITCH },
+  { kind: 'box', at: at3(onFace(FACE_N, FACE_N_BUILT / 2, -2.7), -0.02), size: [2.2, 0.03, FACE_N_BUILT + 1.5], turn: faceTurn(FACE_N), material: 'earth', tint: DITCH },
+  /* where the north face stops: loose heaps of earth, the line marked on by stakes and a cord */
+  ...[10.0, 11.6, 13.1].map((t): FabricPart => ({ kind: 'mound', at: at3(onFace(FACE_N, t)), size: [1.9, 0.45, 1.5], material: 'earth', tint: RED_EARTH })),
+  ...[9.4, 10.9, 12.4, 13.9, 15.2].map((t): FabricPart => ({ kind: 'cylinder', at: at3(onFace(FACE_N, t, -1.4)), size: [0.05, 0.55, 0.05], material: 'timber' })),
+  { kind: 'box', at: at3(onFace(FACE_N, 12.3, -1.4), 0.44), size: [0.008, 0.008, 5.8], turn: faceTurn(FACE_N), material: 'cloth', tint: 0xd8d0b8 },
+  /* gabions ready at the inner foot of the south face, fascines of brushwood lying by the north one */
+  ...[3, 5, 7, 9, 11].map((t): FabricPart => ({ kind: 'cylinder', at: at3(onFace(FACE_S, t, 2.1)), size: [0.62, 0.86, 0.62], material: 'timber', tint: 0x8a6c44 })),
+  ...[[-35.6, -4.2, 22], [-35.0, -3.5, 18], [-34.6, -5.3, 26]].map(([x, z, turn]): FabricPart => ({ kind: 'box', at: [x!, 0, z!], size: [0.32, 0.3, 2.8], turn: turn!, material: 'timber', tint: 0x5c4a30 })),
+];
 const fabric: FabricPart[] = [
   { kind: 'mound', at: [0, GROUND, 0], size: [1300, 40, 1300], material: 'grass' },
-  { kind: 'box', at: [0, -2, 0], size: [58, 2, 58], material: 'grass' },
+  /* the crown, carried west (B-54) to hold the redoubt */
+  { kind: 'box', at: [-10.5, -2, 0], size: [79, 2, 58], material: 'grass' },
   { kind: 'box', at: [0, GROUND - 0.06, 0], size: [2000, 0.05, 2000], material: 'grass' },
   /* bare earth trodden by the staff about the table, in patches (ours) */
   { kind: 'box', at: [6.2, -0.03, -2.4], size: [6.5, 0.03, 4.2], turn: 18, material: 'earth' },
@@ -117,6 +155,7 @@ const fabric: FabricPart[] = [
   { kind: 'box', at: [STOOL.x, STOOL.h - 0.03, STOOL.z], size: [0.42, 0.03, 0.34], material: 'cloth', tint: 0x5a4632 },
   ...([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([sx, sz]): FabricPart =>
     ({ kind: 'box', at: [STOOL.x + sx * 0.17, 0, STOOL.z + sz * 0.13], size: [0.03, STOOL.h - 0.03, 0.03], material: 'timber' })),
+  ...redoubt,
 ];
 
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
@@ -152,7 +191,17 @@ export const poklonnaya1812: RoomScene = {
       blocks: [[TABLE.x - 0.5, TABLE.x + 0.5, TABLE.z - 0.7, TABLE.z + 0.7], [10.0, 13.2, 1.6, 3.4], [DRUM.x - 0.35, DRUM.x + 0.35, DRUM.z - 0.35, DRUM.z + 0.35],
         [GUARD_DRUM.x - 0.3, GUARD_DRUM.x + 0.3, GUARD_DRUM.z - 0.3, GUARD_DRUM.z + 0.3]],
       eye: [-11.2, 1.7, 1.6], aim: [30, 0.6, -11], fov: 48,
-      doors: [] },
+      doors: [{ to: 'redoubt', at: [-23.2, 2.4], label: 'К брошенному редуту' }] },
+    /* B-54: the unfinished redoubt on the west edge of the crown (its outline and place: ours) */
+    { id: 'redoubt', name: 'Брошенный редут', kind: 'yard', bounds: [-49, -22, -20, 20], ceiling: 14,
+      blocks: [
+        ...[1.6, 4.2, 6.8, 9.4, 12.0, 14.4].map((t): [number, number, number, number] => { const [x, z] = onFace(FACE_S, t); return [x - 1.2, x + 1.2, z - 1.2, z + 1.2]; }),
+        ...[1.6, 4.2, 6.8, 8.6].map((t): [number, number, number, number] => { const [x, z] = onFace(FACE_N, t); return [x - 1.0, x + 1.0, z - 1.0, z + 1.0]; }),
+        [SALIENT[0] - 1.2, SALIENT[0] + 2.2, SALIENT[1] - 1.6, SALIENT[1] + 1.6],
+        ...[3, 5, 7, 9, 11].map((t): [number, number, number, number] => { const [x, z] = onFace(FACE_S, t, 2.1); return [x - 0.35, x + 0.35, z - 0.35, z + 0.35]; }),
+      ],
+      eye: [-27.5, 1.7, 2.4], aim: [-44, 0.6, -1], fov: 54,
+      doors: [{ to: 'hill', at: [-23.8, 2.4], label: 'На вершину, к ставке' }] },
   ],
   fabric: {
     parts: fabric,
@@ -167,6 +216,7 @@ export const poklonnaya1812: RoomScene = {
       'Главы церквей — золочёные или свинцово-серые: так у Лабома («les coupoles dorées, ou couvertes en plomb et en ardoises»). Цвет крыш и стен домов наш.',
       'Москва-река и бульвары на таком удалении не показаны; Воробьёвы горы стоят условной лесистой грядой.',
       'Поля, перелески и холмы вокруг горы — наши: плана местности 1812 года у сцены нет; они нигде не заслоняют того, что показано по источникам.',
+      'Редут на западном краю вершины — наш: что на горе утром 1 (13) сентября начали строить укрепления, пишут Ермолов (с. 208) и Михайловский-Данилевский (ч. 2, с. 284), а что французы нашли работы брошенными — Сегюр (т. II, с. 31); очертание, место и высота бруствера, туры, фашины, колья и бечёвка — наши.',
     ],
   },
   items: [
@@ -260,6 +310,27 @@ export const poklonnaya1812: RoomScene = {
         'А. Бургонь, с. 13 («plus de douze cents lieues sans nous reposer»), перевод редакции; о пути «от Португалии до Москвы» — подпись к первой главе, с. 12. Пересчёт в километры наш (почтовое льё ≈ 3,9 км). Белые гетры и перчатки парадной формы — по тексту Музея армии о манекене гренадера; что лежало в ранце, Бургонь не пишет: это наше.',
         at('bourgogne-1910', 'p. 12–13'), at('musee-grenadier', 'текст о манекене', 'S')),
       action: { verb: 'Достать парадную форму', done: 'Белые гетры и перчатки', states: 2 },
+    },
+    /* B-54: the abandoned works of the redoubt */
+    {
+      id: 'spade', name: 'Брошенная лопата', shape: 'pokl-spade', space: 'redoubt', at: [SPADE[0], 0, SPADE[1]], turn: 120,
+      lenses: ['history', 'society'], feel: 'metal',
+      caption: yes('Утром 1 (13) сентября здесь начали насыпать редут: армия думала дать бой у Москвы. Назавтра французы нашли работы брошенными.',
+        at('ermolov-1865', 'с. 208'), at('md-1840', 'ч. 2, с. 284'), at('segur-1826', 't. II, p. 31')),
+      detail: once('Кто велел строить, источники расходятся: Ермолов пишет, что «обширный редут» на Поклонной горе приказал Кутузов, едва приехав; Михайловский-Данилевский — что полевые укрепления начал Беннигсен ещё до его приезда.',
+        'Записки А. П. Ермолова (1865), с. 208; Михайловский-Данилевский, ч. 2, с. 284 (сверено по снимку листа 295); орфография осовременена. У Сегюра: «des ouvrages étaient ébauchés, mais tout avait été abandonné» (т. II, с. 31). Лопата у бруствера — наша: каким инструментом копали, не записано.',
+        at('ermolov-1865', 'с. 208'), at('md-1840', 'ч. 2, с. 284'), at('segur-1826', 't. II, p. 31')),
+      action: { verb: 'Копнуть', done: 'Земля на бруствере', states: 2 },
+    },
+    {
+      id: 'gabion', name: 'Плетёный тур', shape: 'pokl-gabion', space: 'redoubt', at: [GABION[0], 0, GABION[1]], turn: 40,
+      lenses: ['history', 'science'], feel: 'wood',
+      caption: once('Пока строили редуты, генералы спорили, принять ли бой у Москвы. Кутузов молчал: пусть и «подушка» не знает его намерений.',
+        'Михайловский-Данилевский, ч. 2, с. 284: Кутузов «всегда держался правила одного древняго полководца, не хотевшаго, чтобы и подушка его знала о его намерениях»; орфография осовременена.',
+        at('md-1840', 'ч. 2, с. 284')),
+      detail: ours('Тур — плетёная корзина без дна: её ставили на бруствер и набивали землёй, чтобы держался откос. Как строили этот редут, не описано.',
+        'Облик тура и способ работы — наше допущение по обычной полевой фортификации эпохи: источники сцены о турах на Поклонной горе молчат.'),
+      action: { verb: 'Насыпать землю', done: 'Тур полон', states: 2 },
     },
   ],
   quest: {
@@ -433,6 +504,12 @@ export const poklonnaya1812: RoomScene = {
       note: ours('Второй часовой стоит лицом к Москве, ружьё у ноги.', GUARD + 'Караул у стола — наше допущение.', ...GUARD_AT()) },
     { id: 'patrol', space: 'hill', dress: 'fr-guard-grenadier', pose: 'walk', at: [-12, 7.6], path: [[-12, 7.6], [12, 7.2]], height: 1.75,
       note: ours('Гренадер идёт дозором вдоль вершины.', GUARD + 'Сцена наша.', ...GUARD_AT()) },
+    /* B-54: two grenadiers at the abandoned redoubt */
+    { id: 'redoubt-1', space: 'redoubt', dress: 'fr-guard-grenadier', pose: 'stand', at: [-40.4, 1.4], turn: facing([-40.4, 1.4], [-80, 0]) + 4, height: 1.77,
+      note: ours('Гренадер смотрит с недостроенного бруствера на запад, на Можайскую дорогу: по ней подходит армия.',
+        GUARD + 'Передовые занимали вершины, чтобы найти русскую армию (Сегюр, т. II, с. 31); кто стоял у редута, не записано.', ...GUARD_AT(), at('segur-1826', 't. II, p. 31')) },
+    { id: 'redoubt-2', space: 'redoubt', dress: 'fr-guard-grenadier', pose: 'walk', at: [-32.5, -8.5], path: [[-32.5, -8.5], [-31.5, 8.5]], height: 1.74,
+      note: ours('Гренадер обходит брошенные работы: туры, фашины, колья разбивки.', GUARD + 'Сцена наша.', ...GUARD_AT()) },
   ],
   weather: { cover: 0.1, wind: { k: 0.4 },
     note: { ...yes('Ясный солнечный день.', at('segur-1826', 't. II, p. 31'), at('labaume-1814', 'p. 178')), basis: 'солнце — Сегюр и Лабом; ровный ветер — наше допущение.' } },

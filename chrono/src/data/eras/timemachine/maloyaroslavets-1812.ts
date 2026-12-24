@@ -356,6 +356,10 @@ export const maloyaroslavets1812: RoomScene = {
     { id: 'gorodnya', date: '1812-10-24', place: 'Городня',
       line: once('Поздно вечером Наполеон вернулся в Городню, в 10 верстах. Ночью он молча смотрел в карту, взявшись руками за голову.',
         'Михайловский-Данилевский, ч. 3, с. 291, по истории Шамбре (сноска).', MD('291')) },
+    /* B-54: the morning after, on the road from Gorodnya, by two witnesses */
+    { id: 'hourra', date: '1812-10-25', place: 'Городня',
+      line: yes('Наутро казаки Платова чуть не захватили Наполеона на дороге к Малоярославцу: их «ура» сперва приняли за крики «Да здравствует император!»',
+        at('segur-1826', 't. II, p. 123'), at('bourgogne-1910', 'p. 59')) },
     { id: 'moscow', date: '1812-10-23', place: 'Москва',
       line: yes('Адъютант Милорадовича Киселёв с казаками вошёл в Москву вскоре после ухода Мортье: связь армии со столицей восстановлена после шести недель.', MD('274–275')) },
   ],
@@ -365,6 +369,10 @@ export const maloyaroslavets1812: RoomScene = {
     { id: 'wind', space: '*', gain: 0.12, note: ours('Слабый ветер.', '«Ночь была тёплая» (с. 292); ветер в источниках не записан; звук синтезирован.', MD('292')) },
   ],
   sources: [
+    { id: 'bourgogne-1910', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Adrien Bourgogne', year: 1910,
+      title: 'Mémoires du sergent Bourgogne (1812—1813), publiés d\'après le manuscrit original par Paul Cottin et Maurice Hénault. 6e éd. Paris: Hachette, 1910 (гл. III)',
+      url: 'https://archive.org/details/bub_gal_ark_12148_bpt6k292243',
+      note: 'А. Бургонь (1785—1867) — сержант императорской гвардии в походе 1812 года; воспоминания написаны после войны и изданы по рукописи. Скан экземпляра Национальной библиотеки Франции (Gallica, ark:/12148/bpt6k292243). С. 59 сверена по снимку листа 73 (лист = страница + 14). Цитаты — в переводе редакции.' },
     { id: 'glinka-1990', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Ф. Н. Глинка', year: 1990,
       title: 'Письма русского офицера / сост., вступ. ст. и примеч. Г. А. Галина. М.: Правда, 1990 (письма 1812 года)',
       url: 'https://archive.org/details/B-001-038-828-ALL',

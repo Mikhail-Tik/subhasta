@@ -19,7 +19,17 @@
      its brush over it, a dark sable stole at its foot; (1) the coat spread open, its fur lining up. Labaume saw soldiers
      throw «sur leurs épaules, sans choix ni discernement, les fourrures les plus estimées… des pelisses de femmes et d'enfans»
      (1814, p. 205); Bourgogne slept «sur de belles fourrures que nos soldats avaient rapportées en quantité» (Mémoires, 1910, p. 30).
-     Which furs and what cloth: ours. */
+     Which furs and what cloth: ours.
+   - petr-dish (B-54): a round silver dish with a beaded rim on the staff's table in the garden, a black flat cake baked under the
+     ashes on it and a piece of horse meat, charred outside; (1) the cake broken in two, its dark crumb. In the camps «des plats
+     d'argent dans lesquels ils n'avaient à manger qu'une pâte noire, cuite sous la cendre, et des chairs de cheval à demi grillées»
+     (Ségur, t. II, 1826, p. 59). The dish's make and pattern are ours.
+   - petr-shawl (B-54): a Kashmir shawl folded square, its deep red field, a border of pine-cone figures in gold, green and blue,
+     the fringe at its end; (1) spread open, the white centre and the border all round. «A leurs pieds étaient étendus ou amoncelés
+     les schalls de cachemire» (Ségur, p. 59). Its colours and pattern are ours.
+   - petr-halter (B-54): a horse's halter of rope lying at the foot of a lime, its lead rope tied round a stake driven into the
+     ground; (1) untied, the rope coiled loose. The staffs' horses were «attachés sous des acacias ou des tilleuls» (Labaume, 1814,
+     p. 222). The halter's make is ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -29,6 +39,8 @@ import { SHAPES_TARUTINO } from './tarutino';
 const PORCELAIN = 0xf1eee6, GILT = 0xc9a24a, COBALT = 0x2c4a8c, SILVER = 0xc9cbc8, BOARD = 0x8a6a45, DRUM = 0x6a4a2e;
 const LAMB = 0x1e1b19, CLOTH = 0x7a2a26, LINING = 0xa63a2e, KERCHIEF = 0xb8483a, KERCHIEF2 = 0x2f3a6a, IRON = 0x2c2a28, LEATHER = 0x3a2a1e;
 const FOX = 0xb0602a, FOX_LIGHT = 0xe8dcc8, SABLE = 0x3a2a20, MARTEN = 0x6a4a30, PLUM = 0x5a2a3a, SILK = 0xc8b89a;
+const CAKE = 0x2a2420, ASH = 0x77706a, CRUMB = 0x3e332a, MEAT = 0x6e2c22, CHAR = 0x2a1a14, SHAWL = 0x8e2420, SHAWL_CENTRE = 0xe6dcc4;
+const BOTEH = [0xc9a24a, 0x2e5a3a, 0x2c4a8c, 0xe6dcc4], ROPE = 0xb09a72, ROPE_DARK = 0x8a7452, STAKE = 0x6a5236;
 
 export const SHAPES_PETROVSKY: Record<string, Shape> = {
   /** B-24: a letter written by hand, open; (1) folded in three and sealed */
@@ -155,6 +167,115 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
     tube([[-0.78, 0.035, 0.42], [-0.62, 0.035, 0.5], [-0.46, 0.035, 0.44], [-0.32, 0.035, 0.52]], 0.035, SABLE);
     return k.done();
   },
+
+  /** B-54: a silver dish with a black cake of ashes and a piece of horse meat; (1) the cake broken in two */
+  'petr-dish': (s) => {
+    const k = new Kit();
+    let seed = 59;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    /* the dish: a shallow well and a broad rim, beads round its edge */
+    k.lathe([[0, 0], [0.11, 0], [0.12, 0.006], [0.13, 0.016], [0.19, 0.024], [0.196, 0.028], [0.188, 0.028], [0.128, 0.02], [0.118, 0.012], [0, 0.01]], SILVER, [0, 0, 0], 0, 40);
+    for (let i = 0; i < 36; i++) { const a = (i / 36) * Math.PI * 2; k.put(new THREE.SphereGeometry(0.0045, 6, 4), 0xdcdedb, [Math.cos(a) * 0.19, 0.029, Math.sin(a) * 0.19]); }
+    k.arc(0.124, 0.002, 0xa8aaa6, [0, 0.016, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 4, 36);
+    const top = 0.012;
+    /* the black cake: flat, cracked, ash on its crust */
+    const cake = (g: Kit, half: boolean) => {
+      if (!half) g.put(new THREE.SphereGeometry(1, 18, 8).scale(0.085, 0.022, 0.08), CAKE, [0, 0.014, 0]);
+      else {
+        g.put(new THREE.CylinderGeometry(0.084, 0.084, 0.03, 18, 1, false, 0, Math.PI), CAKE, [0, 0.015, 0]);
+        g.box(0.166, 0.028, 0.004, CRUMB, [0, 0.015, 0.0015]);
+      }
+      for (let i = 0; i < 12; i++) {
+        const a = rnd() * Math.PI * (half ? 1 : 2), d = rnd() * 0.07;
+        g.put(new THREE.CircleGeometry(0.006 + rnd() * 0.008, 6).rotateX(-Math.PI / 2), ASH, [Math.sin(a) * d, half ? 0.0305 : 0.035, Math.cos(a) * d]);
+      }
+    };
+    if (!s) k.group((g) => cake(g, false), [-0.04, top, 0.02]);
+    else {
+      k.group((g) => cake(g, true), [-0.07, top, 0.03], [0, 0.4, 0]);
+      k.group((g) => cake(g, true), [0.0, top, -0.02], [0, 0.4 + Math.PI, 0]);
+    }
+    /* the horse meat, half grilled: red at the cut, black where the fire took it */
+    k.put(new THREE.SphereGeometry(1, 12, 8).scale(0.05, 0.022, 0.034), MEAT, [0.085, top + 0.018, -0.045], [0, 0.6, 0]);
+    for (let i = 0; i < 6; i++) k.put(new THREE.SphereGeometry(1, 6, 4).scale(0.016, 0.006, 0.012), CHAR, [0.07 + rnd() * 0.035, top + 0.034, -0.06 + rnd() * 0.03]);
+    return k.done();
+  },
+
+  /** B-54: a Kashmir shawl folded square; (1) spread open, its border of pine-cone figures and its fringe */
+  'petr-shawl': (s) => {
+    const k = new Kit();
+    /* a pine-cone figure (boteh): a teardrop of colour with a curled tip, flat on the cloth */
+    const boteh = (x: number, y: number, z: number, turn: number, c: number, sc = 1) => {
+      k.put(new THREE.SphereGeometry(1, 8, 4).scale(0.022 * sc, 0.002, 0.012 * sc), c, [x, y, z], [0, turn, 0]);
+      k.put(new THREE.SphereGeometry(1, 6, 3).scale(0.009 * sc, 0.002, 0.007 * sc), c, [x + Math.cos(turn) * 0.022 * sc, y + 0.0005, z - Math.sin(turn) * 0.022 * sc], [0, turn + 0.9, 0]);
+    };
+    const fringe = (x0: number, x1: number, z: number, y: number, dir: number) => {
+      for (let i = 0; i <= 24; i++) { const x = x0 + ((x1 - x0) * i) / 24; k.box(0.003, 0.002, 0.05, i % 2 ? SHAWL : BOTEH[0]!, [x, y, z + dir * 0.025]); }
+    };
+    if (!s) {
+      /* folded: six layers, a little uneven, the border showing at the folded edges */
+      const W = 0.34, D = 0.3;
+      for (let i = 0; i < 6; i++) k.box(W - (i % 2) * 0.006, 0.006, D - (i % 3) * 0.004, SHAWL, [(i % 2) * 0.003, 0.003 + i * 0.006, (i % 3) * 0.002]);
+      k.box(W + 0.002, 0.036, 0.018, 0x6e1c18, [0, 0.018, -D / 2 + 0.008]);
+      const y = 0.0365;
+      for (let i = 0; i < 7; i++) boteh(-0.14 + i * 0.047, y, -0.115, 0.4, BOTEH[i % 3]!);
+      for (let i = 0; i < 6; i++) boteh(0.13, y, -0.07 + i * 0.04, -1.2, BOTEH[(i + 1) % 3]!);
+      k.box(W - 0.06, 0.0015, 0.004, BOTEH[0]!, [0, y, -0.09]);
+      fringe(-W / 2 + 0.01, W / 2 - 0.01, D / 2, 0.034, 1);
+      return k.done();
+    }
+    /* spread: the red field, the white centre, the border all round, the fringe at both ends */
+    const W = 1.2, D = 1.0, y = 0.004;
+    k.box(W, 0.004, D, SHAWL, [0, 0.002, 0]);
+    k.box(W * 0.42, 0.0015, D * 0.4, SHAWL_CENTRE, [0, y + 0.0008, 0]);
+    for (let i = 0; i < 5; i++) boteh(-0.16 + i * 0.08, y + 0.0016, 0, 0.3 + i * 1.3, BOTEH[i % 3]!, 1.4);
+    for (const [cx, cz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) boteh(cx * 0.4, y, cz * 0.32, 0.785 + cx * cz, BOTEH[0]!, 2.2);
+    for (let i = 0; i < 18; i++) {
+      const x = -0.54 + i * 0.0635;
+      boteh(x, y, -0.43, 0.3, BOTEH[i % 3]!); boteh(x, y, 0.43, Math.PI + 0.3, BOTEH[(i + 1) % 3]!);
+    }
+    for (let i = 0; i < 14; i++) {
+      const z = -0.36 + i * 0.055;
+      boteh(-0.55, y, z, -1.27, BOTEH[(i + 2) % 3]!); boteh(0.55, y, z, 1.87, BOTEH[i % 3]!);
+    }
+    for (const z of [-1, 1]) k.box(W - 0.04, 0.0012, 0.008, BOTEH[0]!, [0, y + 0.0005, z * 0.38]);
+    fringe(-W / 2 + 0.02, W / 2 - 0.02, D / 2, 0.003, 1);
+    fringe(-W / 2 + 0.02, W / 2 - 0.02, -D / 2, 0.003, -1);
+    return k.done();
+  },
+
+  /** B-54: a rope halter at the foot of a lime, its lead tied round a stake; (1) untied, the rope coiled loose */
+  'petr-halter': (s) => {
+    const k = new Kit();
+    const tube = (pts: [number, number, number][], r: number, color: number, segs = 40) =>
+      k.put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => new THREE.Vector3(x, y, z))), segs, r, 6, false), color, [0, 0, 0]);
+    /* the halter lying flat: the noseband loop, the cheek pieces, the crown loop over the poll, the iron ring under the jaw */
+    const R = 0.012;
+    const loop = (cx: number, cz: number, rx: number, rz: number, n = 14): [number, number, number][] =>
+      Array.from({ length: n + 1 }, (_, i) => { const a = (i / n) * Math.PI * 2; return [cx + Math.cos(a) * rx, R, cz + Math.sin(a) * rz]; });
+    tube(loop(-0.05, -0.32, 0.11, 0.07), R, ROPE, 36);
+    tube(loop(-0.05, -0.08, 0.17, 0.12), R, ROPE, 40);
+    for (const x of [-1, 1]) tube([[-0.05 + x * 0.1, R, -0.27], [-0.05 + x * 0.13, R, -0.19], [-0.05 + x * 0.16, R, -0.11]], R, ROPE_DARK, 12);
+    k.arc(0.026, 0.005, 0x3a3836, [-0.05, 0.005, -0.215], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 18);
+    if (!s) {
+      /* the stake driven in by the tree, the lead rope wound three times round its head and run back to the ring */
+      k.stick([0.34, 0, 0.18], [0.34, 0.42, 0.18], 0.022, 0.018, STAKE, 8);
+      k.cyl(0.02, 0.0, 0.03, STAKE, [0.34, 0.435, 0.18], undefined, 8);
+      for (let i = 0; i < 3; i++) k.arc(0.026, 0.009, i % 2 ? ROPE_DARK : ROPE, [0.34, 0.3 + i * 0.022, 0.18], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 16);
+      tube([[0.34, 0.3, 0.155], [0.3, 0.18, 0.06], [0.2, 0.03, -0.08], [0.06, R, -0.19], [-0.03, R, -0.215]], 0.01, ROPE, 24);
+      return k.done();
+    }
+    /* untied: the stake alone, the rope coiled loose on the grass beside the halter */
+    k.stick([0.34, 0, 0.18], [0.34, 0.42, 0.18], 0.022, 0.018, STAKE, 8);
+    k.cyl(0.02, 0.0, 0.03, STAKE, [0.34, 0.435, 0.18], undefined, 8);
+    const coil: [number, number, number][] = Array.from({ length: 40 }, (_, i) => {
+      const a = (i / 40) * Math.PI * 2 * 3, r = 0.13 + (i / 40) * 0.035;
+      return [0.32 + Math.cos(a) * r, 0.01 + (i % 13) * 0.0014, -0.18 + Math.sin(a) * r * 0.9];
+    });
+    tube([[-0.03, R, -0.215], [0.08, 0.01, -0.24], ...coil], 0.01, ROPE, 120);
+    return k.done();
+  },
 };
 
-export const FEEL_PETROVSKY: Record<string, Feel> = { 'petr-letter': 'paper', 'petr-plate': 'clay', 'petr-tallcap': 'cloth', 'petr-bundle': 'cloth', 'petr-furs': 'cloth' };
+export const FEEL_PETROVSKY: Record<string, Feel> = { 'petr-letter': 'paper', 'petr-plate': 'clay', 'petr-tallcap': 'cloth', 'petr-bundle': 'cloth', 'petr-furs': 'cloth',
+  'petr-dish': 'metal', 'petr-shawl': 'cloth', 'petr-halter': 'cloth' };

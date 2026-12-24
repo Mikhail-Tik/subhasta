@@ -467,7 +467,8 @@
  },
  "scene poklonnaya-1812": {
   "spaces": [
-   "hill"
+   "hill",
+   "redoubt"
   ],
   "items": [
    "spyglass",
@@ -478,14 +479,16 @@
    "sketchbook",
    "watch",
    "drum",
-   "pack"
+   "pack",
+   "spade",
+   "gabion"
   ],
   "eggs": [
    "pushkin",
    "murat",
    "tolstoy"
   ],
-  "people": 23,
+  "people": 25,
   "clutter": 9,
   "groves": 44,
   "water": 0,
@@ -496,7 +499,8 @@
  },
  "scene petrovsky-1812": {
   "spaces": [
-   "court"
+   "court",
+   "garden"
   ],
   "items": [
    "spyglass",
@@ -508,16 +512,19 @@
    "plate",
    "tallcap",
    "bundle",
-   "furs"
+   "furs",
+   "dish",
+   "shawl",
+   "halter"
   ],
   "eggs": [
    "pushkin",
    "scythes",
    "masquerade"
   ],
-  "people": 22,
-  "clutter": 39,
-  "groves": 120,
+  "people": 24,
+  "clutter": 42,
+  "groves": 125,
   "water": 0,
   "roads": 1,
   "smoke": 2,
@@ -553,7 +560,7 @@
   "water": 1,
   "roads": 1,
   "smoke": 16,
-  "sametime": 3,
+  "sametime": 6,
   "sound": 3
  },
  "scene maloyaroslavets-1812": {
@@ -585,7 +592,7 @@
   "water": 0,
   "roads": 1,
   "smoke": 13,
-  "sametime": 3,
+  "sametime": 4,
   "sound": 3
  },
  "globe finds": {

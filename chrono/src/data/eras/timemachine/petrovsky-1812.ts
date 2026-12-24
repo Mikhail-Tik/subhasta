@@ -11,7 +11,13 @@
    Исследование — data/research/petrovsky-1812/research.md (22 декабря 2026 года). Силуэт дворца — по акварели вюртембергского
    офицера Х. фон Мартенса, 7 октября 1812 года (Штутгарт, CC BY 3.0; просмотрена в миниатюре Europeana): широкий купол с фонарём над
    серединой, две башни с главами по сторонам, круглые зубчатые башни по краям, два столба ворот впереди. Размеры — наши. Какие кварталы горели в то утро, не установлено: очаги — тип, а не карта пожара; Кремль стоит, его сберёг
-   батальон гвардии (Сегюр, с. 58). Москва поставлена по пеленгу и расстоянию от дворца (наш расчёт по справочной точке пакета). */
+   батальон гвардии (Сегюр, с. 58). Москва поставлена по пеленгу и расстоянию от дворца (наш расчёт по справочной точке пакета).
+
+   B-54: английский сад у северо-восточного крыла. Штабы стояли «в английских садах» при загородных дворцах, жили в гротах,
+   китайских беседках, киосках и зелёных кабинетах, а лошадей привязывали под акациями и липами, разделяя их стрижеными изгородями
+   и клумбами (Лабом, с. 222). В лагерях между дворцом и городом солдаты ели из серебряных блюд чёрную лепёшку из золы и полусырую
+   конину, а у ног у них лежали кашемировые шали, сибирские меха и персидская парча (Сегюр, т. II, с. 59). Где был сад, его
+   беседка, грот и изгороди — наши. */
 
 import type { FabricPart, RoomScene, Sourced, SkylineItem, V2 } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
@@ -109,6 +115,53 @@ const MESS = { x: 7.6, z: 8.4 };
 const BUNDLE = ahead(-3.6, 1.9);
 /* B-45: furs brought from the burning town, thrown down by the soldiers' fire (the place: ours) */
 const FURS = { x: 5.3, z: 7.2 };
+/* B-54: the English garden by the north-east wing: a Chinese pavilion where a staff lodges, a grotto, hedges of hornbeam between
+   the horses tied under limes (Labaume, p. 222; the garden's plan and the places: ours) */
+const PAV = { x: 8, z: -42, h: 0.12 };
+const PAV_TABLE = { x: PAV.x, z: PAV.z + 0.9, h: PAV.h + 0.72 };
+const PAV_BED = { x: PAV.x + 1.25, z: PAV.z - 0.55 };
+const SHAWL = { x: PAV.x - 1.15, z: PAV.z - 0.3 };
+const GARDEN_LIMES: V2[] = [[21, -28], [21, -34], [21, -40], [21, -46], [21, -52]];
+const HALTER = { x: 19.7, z: -38.7 };
+const GROTTO = { x: -4, z: -54 };
+const LACQUER = 0x8c2c22, PAV_ROOF = 0x2f5a44, PAV_STONE = 0xd8d0bc;
+const pavilion: FabricPart[] = [
+  { kind: 'cylinder', at: [PAV.x, 0, PAV.z], size: [5.6, PAV.h, 5.6], material: 'stone', tint: PAV_STONE },
+  { kind: 'box', at: [PAV.x, 0, PAV.z + 3.0], size: [1.5, 0.06, 0.5], material: 'stone', tint: PAV_STONE },
+  /* eight posts lacquered red, the beam round their heads, a low green rail between them but at the entrance (south) */
+  ...Array.from({ length: 8 }, (_, i): FabricPart[] => {
+    const a = ((i + 0.5) / 8) * Math.PI * 2, b = ((i + 1.5) / 8) * Math.PI * 2, R = 2.4;
+    const x = PAV.x + Math.sin(a) * R, z = PAV.z + Math.cos(a) * R, mx = PAV.x + (Math.sin(a) + Math.sin(b)) * R / 2, mz = PAV.z + (Math.cos(a) + Math.cos(b)) * R / 2;
+    const turn = ((a + b) / 2) * (180 / Math.PI), span = 2 * R * Math.sin(Math.PI / 8);
+    const out: FabricPart[] = [
+      { kind: 'cylinder', at: [x, PAV.h, z], size: [0.2, 2.6, 0.2], material: 'timber', tint: LACQUER },
+      { kind: 'box', at: [mx, PAV.h + 2.56, mz], size: [span + 0.2, 0.18, 0.14], turn, material: 'timber', tint: LACQUER },
+    ];
+    if (i !== 7) out.push({ kind: 'box', at: [mx, PAV.h, mz], size: [span - 0.2, 0.5, 0.06], turn, material: 'timber', tint: 0x2e5a3a });
+    return out;
+  }).flat(),
+  /* the roof in two tiers, green, a gilt knob on its point */
+  { kind: 'cone', at: [PAV.x, PAV.h + 2.74, PAV.z], size: [7.0, 1.5, 7.0], material: 'roof', tint: PAV_ROOF },
+  { kind: 'cylinder', at: [PAV.x, PAV.h + 3.9, PAV.z], size: [1.5, 0.55, 1.5], material: 'timber', tint: LACQUER },
+  { kind: 'cone', at: [PAV.x, PAV.h + 4.42, PAV.z], size: [2.8, 1.2, 2.8], material: 'roof', tint: PAV_ROOF },
+  { kind: 'dome', at: [PAV.x, PAV.h + 5.5, PAV.z], size: [0.42, 0.3, 0.42], material: 'gilt' },
+  { kind: 'cone', at: [PAV.x, PAV.h + 5.75, PAV.z], size: [0.1, 0.8, 0.1], material: 'gilt' },
+  /* inside: the staff's table and a camp bed */
+  { kind: 'box', at: [PAV_TABLE.x, PAV_TABLE.h - 0.04, PAV_TABLE.z], size: [1.0, 0.04, 0.68], material: 'timber' },
+  ...([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([sx, sz]): FabricPart =>
+    ({ kind: 'box', at: [PAV_TABLE.x + sx * 0.44, PAV.h, PAV_TABLE.z + sz * 0.28], size: [0.04, 0.68, 0.04], material: 'timber' })),
+  { kind: 'box', at: [PAV_BED.x, PAV.h, PAV_BED.z], size: [0.8, 0.36, 1.9], material: 'timber', tint: 0x5a4a38 },
+  { kind: 'box', at: [PAV_BED.x, PAV.h + 0.36, PAV_BED.z], size: [0.76, 0.08, 1.86], material: 'cloth', tint: 0x6a5c48 },
+  /* the grotto: a heap of rock with an arched mouth towards the garden */
+  { kind: 'mound', at: [GROTTO.x, 0, GROTTO.z], size: [7.4, 3.4, 5.6], material: 'stone', tint: 0x8a8274 },
+  { kind: 'box', at: [GROTTO.x - 1.25, 0, GROTTO.z + 2.6], size: [0.9, 2.1, 1.0], material: 'stone', tint: 0x8a8274 },
+  { kind: 'box', at: [GROTTO.x + 1.25, 0, GROTTO.z + 2.6], size: [0.9, 2.1, 1.0], material: 'stone', tint: 0x8a8274 },
+  { kind: 'box', at: [GROTTO.x, 2.05, GROTTO.z + 2.6], size: [3.4, 0.75, 1.1], material: 'stone', tint: 0x7a7266 },
+  { kind: 'box', at: [GROTTO.x, 0, GROTTO.z + 2.12], size: [1.6, 2.05, 0.12], material: 'stone', tint: 0x141210 },
+  /* flowerbeds trodden by the horses */
+  { kind: 'box', at: [1.5, -0.02, -30.5], size: [5.2, 0.05, 1.4], material: 'earth', tint: 0x5a4632 },
+  { kind: 'box', at: [1.5, -0.02, -34.5], size: [5.2, 0.05, 1.4], material: 'earth', tint: 0x5a4632 },
+];
 /** a point of the palace in its own axes: u along its front (south-west to north-east), n out of its front towards the camp */
 const PAL = (u: number, n: number, y: number): [number, number, number] => [-38 + (u + n) * Math.SQRT1_2, y, -38 + (n - u) * Math.SQRT1_2];
 /** the domes are green on Martens's sheet */
@@ -169,6 +222,7 @@ const fabric: FabricPart[] = [
     const c = Math.cos(40 * D2R), s = Math.sin(40 * D2R), lx = sx * 0.5, lz = sz * 0.33;
     return { kind: 'box', at: [TABLE.x + lx * c + lz * s, 0, TABLE.z - lx * s + lz * c], size: [0.04, TABLE.h - 0.04, 0.04], material: 'timber' };
   }),
+  ...pavilion,
 ];
 
 const FIGURE = 'Фигура эпохи, не портрет: лицо своё, ни с кого не списано. ';
@@ -204,11 +258,27 @@ export const petrovsky1812: RoomScene = {
   spaces: [
     { id: 'court', name: 'Перед Петровским дворцом', kind: 'yard', bounds: [-30, 48, -24, 50], ceiling: 14,
       blocks: [[TABLE.x - 0.7, TABLE.x + 0.7, TABLE.z - 0.7, TABLE.z + 0.7], [FURS.x - 0.45, FURS.x + 0.45, FURS.z - 0.45, FURS.z + 0.45]],
-      eye: [-7.5, 1.7, -5.2], aim: [40, 3, 38], fov: 52, doors: [] },
+      eye: [-7.5, 1.7, -5.2], aim: [40, 3, 38], fov: 52, doors: [{ to: 'garden', at: [6, -23.4], label: 'В английский сад, к беседке штаба' }] },
+    /* B-54: the English garden by the north-east wing (its plan: ours) */
+    { id: 'garden', name: 'Английский сад у дворца', kind: 'yard', bounds: [-12, 27, -58, -22], ceiling: 14,
+      blocks: [
+        [PAV_TABLE.x - 0.55, PAV_TABLE.x + 0.55, PAV_TABLE.z - 0.38, PAV_TABLE.z + 0.38],
+        [PAV_BED.x - 0.45, PAV_BED.x + 0.45, PAV_BED.z - 1.0, PAV_BED.z + 1.0],
+        [GROTTO.x - 3.7, GROTTO.x + 3.7, GROTTO.z - 2.8, GROTTO.z + 2.0],
+        ...[-31, -37, -43, -49].map((z): [number, number, number, number] => [15.5, 24.5, z - 0.4, z + 0.4]),
+        [-8.4, -7.6, -56, -28],
+      ],
+      eye: [6.5, 1.7, -25.2], aim: [8, 1.8, -42], fov: 56,
+      doors: [{ to: 'court', at: [6, -22.6], label: 'Ко двору дворца' }] },
   ],
   fabric: {
     parts: fabric,
-    features: [{ kind: 'skyline', id: 'moscow-fire-1812', proxy: 720, visibility: 9000, items: MOSCOW }],
+    features: [
+      { kind: 'skyline', id: 'moscow-fire-1812', proxy: 720, visibility: 9000, items: MOSCOW },
+      /* B-54: the clipped hornbeam («charmilles») of the garden: a long hedge on its west side, short ones between the horses */
+      { kind: 'hedge', id: 'charmille-west', path: [[-8, 0, -28], [-8, 0, -56]], height: 1.6, width: 0.8 },
+      ...[-31, -37, -43, -49].map((z) => ({ kind: 'hedge' as const, id: `charmille-${-z}`, path: [[16, 0, z], [24, 0, z]] as [number, number, number][], height: 1.4, width: 0.7 })),
+    ],
     measure: yes('«Вот, окружён своей дубравой, / Петровский замок» — так Пушкин видит дворец, где Наполеон пережидал пожар.',
       at('pushkin-onegin-1874', 'гл. VII, строфа XXXVII, с. 197')),
     reconstructed: [
@@ -220,6 +290,7 @@ export const petrovsky1812: RoomScene = {
       'Дубрава вокруг дворца — по Пушкину; её деревья, их число и места наши.',
       'Петербургская дорога идёт мимо дворца к Москве (Сегюр, т. II, с. 53; Лабом, с. 190); её ход в сцене — наш.',
       'Лагерь — по Лабому (с. 190, 221—223): биваки в поле, лошади под деревьями, повозки. Число костров, лошадей и их места — наши.',
+      'Английский сад у северо-восточного крыла — наш: что штабы стояли в английских садах при дворцах, жили в гротах и китайских беседках, а лошадей привязывали под липами и акациями между стрижеными изгородями, пишет Лабом (с. 222); план сада, беседка, грот, изгороди и клумбы — наши.',
       'Поля, перелески и холмы за дубравой и лагерем — наши: плана местности 1812 года у сцены нет; они нигде не заслоняют того, что показано по источникам.',
     ],
   },
@@ -317,6 +388,40 @@ export const petrovsky1812: RoomScene = {
         'А. Бургонь, «Mémoires du sergent Bourgogne» (изд. 1910 г.), с. 30, перевод редакции: «Rostopchin avait fait emmener toutes les pompes. Il s\'en trouva encore quelques-unes, mais hors de service». Меха у костра — наша расстановка: Бургонь спал на них в городе, Лабом видел их на плечах грабителей (с. 205).',
         at('bourgogne-1910', 'p. 30')),
       action: { verb: 'Развернуть шубу', done: 'Шуба на меху', states: 2 },
+    },
+    /* B-54: the staff's garden */
+    {
+      id: 'dish', name: 'Серебряное блюдо', shape: 'petr-dish', space: 'garden', at: [PAV_TABLE.x - 0.1, PAV_TABLE.h + 0.004, PAV_TABLE.z], turn: 15,
+      lenses: ['society', 'history'], feel: 'metal',
+      caption: once('В серебряных блюдах у бивачных огней была лишь чёрная лепёшка, испечённая в золе, да полусырая конина.',
+        'Ф.-П. де Сегюр, т. II, с. 59, перевод редакции: «des plats d\'argent dans lesquels ils n\'avaient à manger qu\'une pâte noire, cuite sous la cendre, et des chairs de cheval à demi grillées et sanglantes»; о лагерях между дворцом и городом. Блюдо и его узор — наши.',
+        at('segur-1826', 't. II, p. 59')),
+      detail: once('Лабом, стоявший у этого же дворца, пишет иначе: изобилие и «хороший стол» утешали армию, хотя дождь лил на спину, а ноги стояли в грязи.',
+        'Э. Лабом, 1814, с. 222—223, перевод редакции («l\'abondance dont jouissait l\'armée lui faisait oublier ses fatigues… par la bonne chère»). Очевидцы расходятся: Сегюр видел голод посреди роскоши, Лабом — сытость.',
+        at('labaume-1814', 'p. 222–223')),
+      action: { verb: 'Разломить лепёшку', done: 'Чёрный мякиш', states: 2 },
+    },
+    {
+      id: 'shawl', name: 'Кашемировая шаль', shape: 'petr-shawl', space: 'garden', at: [SHAWL.x, PAV.h + 0.002, SHAWL.z], turn: -10,
+      lenses: ['art', 'society'], feel: 'cloth',
+      caption: once('У ног солдат лежали кашемировые шали, редчайшие сибирские меха и персидская парча — на мокрой соломе, в грязи.',
+        'Ф.-П. де Сегюр, т. II, с. 59, перевод редакции: «A leurs pieds étaient étendus ou amoncelés les schalls de cachemire, les plus rares fourrures de la Sibérie, des étoffes d\'or de la Perse». Цвет и узор этой шали — наши.',
+        at('segur-1826', 't. II, p. 59')),
+      detail: once('«Странное смешение изобилия и голода, богатства и грязи, роскоши и нищеты!» — подытожил Сегюр.',
+        'Ф.-П. де Сегюр, т. II, с. 59, перевод редакции: «Singulier assemblage d\'abondance et de disette, de richesse et de saleté, de luxe et de misère!»',
+        at('segur-1826', 't. II, p. 59')),
+      action: { verb: 'Развернуть шаль', done: 'Кайма с «огурцами»', states: 2 },
+    },
+    {
+      id: 'halter', name: 'Повод у липы', shape: 'petr-halter', space: 'garden', at: [HALTER.x, 0, HALTER.z], turn: 0,
+      lenses: ['history', 'society'], feel: 'cloth',
+      caption: once('Штабы жили в английских садах при дворцах, а лошадей привязывали под акациями и липами, отделяя их живой изгородью или клумбой.',
+        'Э. Лабом, 1814, с. 222, перевод редакции: «tous les chevaux, attachés sous des acacias ou des tilleuls, étaient séparés les uns des autres par des charmilles ou des plates-bandes». Повод и кол — наши.',
+        at('labaume-1814', 'p. 222')),
+      detail: once('Офицеры штабов ночевали «в гротах, китайских беседках, киосках или зелёных кабинетах»: четыре дня, с 17 по 20 сентября, лил дождь, а домов у дворца было мало.',
+        'Э. Лабом, с. 221—222, перевод редакции («sous des grottes, des pavillons chinois, des kiosques, ou des cabinets de verdure»).',
+        at('labaume-1814', 'p. 221–222')),
+      action: { verb: 'Отвязать повод', done: 'Повод в руке', states: 2 },
     },
   ],
   quest: {
@@ -440,6 +545,9 @@ export const petrovsky1812: RoomScene = {
     { tree: 'oak', area: { bounds: [-40, 120, -160, -60], count: 50, seed: 33 }, height: 19,
       note: ours('Дубы к северу и востоку от дворца.', 'По Пушкину — «дубрава»; места наши.') },
     { tree: 'birch', at: [[16, -18], [-18, 14], [21, -12]], height: 15, note: ours('Берёзы у двора.', 'Наше допущение.') },
+    { tree: 'lime', at: GARDEN_LIMES, height: 14,
+      note: once('Липы сада, под которыми стоят лошади штаба.', 'Лошадей у штабов привязывали «под акациями или липами» — Э. Лабом, с. 222, перевод редакции; эти липы и их места наши.',
+        at('labaume-1814', 'p. 222')) },
     { tree: 'lime', at: LIMES, height: 15,
       note: once('Липы, под которыми привязаны лошади.', 'У штабов вокруг загородных дворцов «все лошади были привязаны под акациями или липами» — Э. Лабом, с. 222, перевод редакции; эти липы и их места наши.',
         at('labaume-1814', 'p. 222')) },
@@ -468,6 +576,9 @@ export const petrovsky1812: RoomScene = {
       note: once('Повозки лагеря.', '«Люди, лошади и повозки стояли биваком посреди полей» — Э. Лабом, с. 221—222, перевод редакции; повозки и их места наши.',
         at('labaume-1814', 'p. 221–222')) },
     { kind: 'barrel', at: [[-8.5, 9.2, 0], [-7.9, 9.8, 0]], note: ours('Бочонки у караула.', 'Наше допущение.') },
+    { kind: 'horse', at: [[19.2, -34, -95], [19.4, -40, -82], [19.1, -46, -100]],
+      note: once('Лошади штаба под липами сада, разделённые изгородями.', '«Все лошади, привязанные под акациями или липами, были отделены друг от друга живыми изгородями или клумбами» — Э. Лабом, с. 222, перевод редакции; их масть, число и места наши.',
+        at('labaume-1814', 'p. 222')) },
   ],
   smoke: [[-28, 0.2, 30], [40, 0.2, -24]],
   people: [
@@ -509,6 +620,12 @@ export const petrovsky1812: RoomScene = {
         turn: facing([x, z], [MESS.x + 0.4, MESS.z + 2.4]), height: 1.72 + k * 0.03,
         note: ours(MESS_WHO[k]!, GUARD + 'Чем занят каждый — наше допущение. ' + 'Едят с фарфора и пьют из серебра, принесённых из города, — Э. Лабом, с. 223; эти люди и их костёр наши.', at('labaume-1814', 'p. 223'), ...GUARD_AT()) };
     }),
+    /* B-54: in the staff's garden: an officer reading at the pavilion's steps, a soldier with the horses under the limes */
+    { id: 'aide', space: 'garden', dress: 'fr-general', pose: 'read', at: [PAV.x + 0.7, PAV.z + 3.7], turn: facing([PAV.x + 0.7, PAV.z + 3.7], [PAV.x + 3, PAV.z + 12]), height: 1.73,
+      note: ours('Офицер штаба читает донесение у ступеней китайской беседки: здесь его штаб пережидает дождь.',
+        STAFF + 'Что штабы жили в китайских беседках и гротах садов, пишет Лабом (с. 222); кто жил в этой беседке, не записано.', at('musee-general', 'Inv. Ca 14; P 601.1'), at('labaume-1814', 'p. 222')) },
+    { id: 'groom', space: 'garden', dress: 'fr-guard-grenadier', pose: 'work', at: [17.6, -37.2], turn: facing([17.6, -37.2], [19.4, -40]), height: 1.71,
+      note: ours('Солдат задаёт корм лошади, привязанной под липой.', GUARD + 'Лошади под липами — Лабом, с. 222; кто за ними ходил, не записано.', ...GUARD_AT(), at('labaume-1814', 'p. 222')) },
   ],
   weather: { cover: 0.92, falls: { kind: 'rain', k: 0.7 }, haze: 0.08, wind: { k: 0.8 },
     note: once('Дождь «лил потоком», над горящей Москвой — ветер равноденствия.',

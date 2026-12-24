@@ -27,6 +27,13 @@
    - pokl-pack (B-45): a grenadier's knapsack of calfskin with the hair on, lying on its back, the greatcoat rolled and strapped on top;
      (1) the flap thrown back, the white gaiters and the white gloves of full dress laid out on it (their colour as the Musée de
      l'Armée records the grenadier's uniform). «L'ordre de se mettre en grande tenue arrive» (Bourgogne, p. 13); what lay in the pack is
+     ours.
+   - pokl-spade (B-54): an iron spade on a straight wooden handle, lying by a small heap of fresh earth at the foot of the unfinished
+     redoubt; (1) driven into the heap, more earth thrown on it. A redoubt was begun on the hill on the morning of 1 (13) September
+     (Ермолов, Записки, 1865, с. 208; Михайловский-Данилевский, ч. 2, с. 284), and the French found the works «ébauchés» and
+     abandoned (Ségur, t. II, p. 31). What the diggers used is not recorded: the spade is the type, ours.
+   - pokl-gabion (B-54): a gabion, a bottomless wicker basket on ten stakes, standing by the parapet, earth a third of the way up;
+     (1) filled to the brim. Whether this redoubt had gabions is not recorded: the basket is the field fortification of the time,
      ours. */
 
 import * as THREE from 'three';
@@ -38,6 +45,7 @@ const BRASS = 0xc2a052, BRASS_DARK = 0x8a6e34, LEATHER = 0x4a2c1a, GLASS = 0x1e2
 const WALNUT = 0x6a4428, BUFF = 0xe2dccc, BRONZE = 0xb08445, OLIVE = 0x56603e, IRON = 0x2c2a28, SMOKE = 0xd8d4cc, FLASH = 0xffc070;
 const FUR = 0x15120f, PLUME = 0xb3262a, BOARD = 0x5a4a3c, MARBLE = 0x7d6c58, GOLD = 0xd4af37, ENAMEL = 0xf1ede3;
 const HOOP = 0x2b3f78, CORD = 0xe8e2d2, HEAD = 0xe6dcc2, STICK = 0x3a2416, CALF = 0x7a5232, CALF_LIGHT = 0xc9b08a, COAT = 0x5c6470, WHITE = 0xf2efe6;
+const EARTH = 0x5e4a36, EARTH_DARK = 0x46372a, TURF = 0x5f6a3a, IRON_BLADE = 0x4c4a46, HANDLE = 0x9a7a52, STAKE = 0x6e5a3e, WICKER = 0x9a7c4e, WICKER_DARK = 0x6e5636;
 
 /** a line drawn on a sheet lying face up: short flat strips through the points [x, z]; every other strip left out when dashed */
 function line(k: Kit, pts: [number, number][], y: number, w: number, color: number, dashed = false) {
@@ -331,9 +339,77 @@ export const SHAPES_POKLONNAYA: Record<string, Shape> = {
     }
     return k.done();
   },
+
+  /** B-54: an iron spade by a heap of fresh earth; (1) driven into the heap, more earth on it */
+  'pokl-spade': (s) => {
+    const k = new Kit();
+    let seed = 13;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    /* the heap: a low mound of clods, the turned turf at its edge */
+    const heap = (cx: number, cz: number, r: number, h: number, n: number) => {
+      k.put(new THREE.SphereGeometry(1, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2).scale(r, h, r * 0.8), EARTH, [cx, 0, cz]);
+      for (let i = 0; i < n; i++) {
+        const a = rnd() * Math.PI * 2, d = r * (0.3 + rnd() * 0.85), q = 0.025 + rnd() * 0.035;
+        const y = Math.max(q * 0.7, h * Math.sqrt(Math.max(0, 1 - (d / r) * (d / r))) * 0.9);
+        k.put(new THREE.SphereGeometry(1, 6, 4).scale(q, q * 0.7, q * 0.9), rnd() < 0.6 ? EARTH_DARK : EARTH, [cx + Math.cos(a) * d, y, cz + Math.sin(a) * d * 0.8], [0, rnd() * 3, 0]);
+      }
+      for (let i = 0; i < 4; i++) {
+        const a = 0.6 + i * 1.5 + rnd() * 0.4;
+        k.box(0.12 + rnd() * 0.06, 0.04, 0.1, TURF, [cx + Math.cos(a) * r * 1.02, 0.04, cz + Math.sin(a) * r * 0.82], [0.2, a, 0.1]);
+      }
+    };
+    /* the spade: a dished iron blade, its socket and the straight handle */
+    const spade = (g: Kit) => {
+      g.box(0.2, 0.004, 0.26, IRON_BLADE, [0, 0, -0.13]);
+      for (const x of [-1, 1]) g.box(0.006, 0.02, 0.26, IRON_BLADE, [x * 0.098, 0.008, -0.13]);
+      g.box(0.2, 0.004, 0.012, 0x8a8478, [0, 0.0005, -0.262]);
+      g.cyl(0.022, 0.03, 0.12, IRON_BLADE, [0, 0.012, 0.05], [Math.PI / 2, 0, 0], 12);
+      g.cyl(0.018, 0.018, 1.1, HANDLE, [0, 0.012, 0.66], [Math.PI / 2, 0, 0], 12);
+      g.ball(0.022, HANDLE, [0, 0.012, 1.21], 0.9);
+    };
+    if (!s) {
+      heap(0.3, -0.05, 0.36, 0.2, 18);
+      k.group(spade, [-0.18, 0.02, -0.25], [0, 0.3, 0]);
+      return k.done();
+    }
+    /* driven into a bigger heap at a slant: the blade hidden in the earth, the handle up */
+    heap(0.3, -0.05, 0.48, 0.32, 30);
+    k.group(spade, [0.3, 0.25, -0.02], [-1.05, 0, 0]);
+    return k.done();
+  },
+
+  /** B-54: a gabion of wicker on its stakes, earth a third of the way up; (1) filled to the brim */
+  'pokl-gabion': (s) => {
+    const k = new Kit(), R = 0.3, H = 0.86;
+    /* the ten stakes, their sharpened ends through the bottom and their heads above the weave */
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2, x = Math.cos(a) * R, z = Math.sin(a) * R;
+      k.stick([x, 0.0, z], [x, H + 0.07, z], 0.013, 0.012, STAKE, 6);
+    }
+    /* the weave: bands of withies round the stakes, two tones in turn, a little in and out */
+    for (let j = 0; j < 13; j++) {
+      const y = 0.03 + j * 0.064, r = R + (j % 2 ? 0.006 : -0.002);
+      k.arc(r, 0.019, j % 2 ? WICKER : WICKER_DARK, [0, y, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 30);
+    }
+    /* the inside wall, so the basket reads as hollow from above */
+    k.cyl(R - 0.016, R - 0.016, H - 0.02, WICKER_DARK, [0, (H - 0.02) / 2, 0], undefined, 24);
+    /* the earth inside: a third of the way up, or heaped over the brim */
+    const fill = s ? H - 0.02 : 0.3;
+    k.cyl(R - 0.012, R - 0.012, 0.02, EARTH, [0, fill, 0], undefined, 24);
+    if (s) {
+      k.put(new THREE.SphereGeometry(1, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(R - 0.02, 0.09, R - 0.02), EARTH, [0, fill + 0.008, 0]);
+      for (let i = 0; i < 7; i++) {
+        const a = i * 0.9 + 0.3;
+        k.put(new THREE.SphereGeometry(1, 6, 4).scale(0.03, 0.02, 0.026), EARTH_DARK, [Math.cos(a) * 0.14, fill + 0.07, Math.sin(a) * 0.14]);
+      }
+    }
+    /* withies cut for the next band, lying at its foot */
+    for (let i = 0; i < 4; i++) k.stick([0.36, 0.008 + i * 0.012, -0.32 + i * 0.03], [-0.3, 0.008 + i * 0.012, -0.42 - i * 0.02], 0.006, 0.004, WICKER, 5);
+    return k.done();
+  },
 };
 
 export const FEEL_POKLONNAYA: Record<string, Feel> = {
   'pokl-spyglass': 'metal', 'pokl-plan': 'paper', 'pokl-gun': 'metal', 'pokl-musket': 'wood', 'pokl-bearskin': 'cloth',
-  'pokl-sketchbook': 'paper', 'pokl-watch': 'metal', 'pokl-drum': 'wood', 'pokl-pack': 'cloth',
+  'pokl-sketchbook': 'paper', 'pokl-watch': 'metal', 'pokl-drum': 'wood', 'pokl-pack': 'cloth', 'pokl-spade': 'metal', 'pokl-gabion': 'wood',
 };
