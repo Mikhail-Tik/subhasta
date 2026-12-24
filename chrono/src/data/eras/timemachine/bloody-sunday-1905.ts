@@ -109,21 +109,6 @@ function gate(): FabricPart[] {
   return out;
 }
 
-/** block letters on a cloth that looks to −z (to the soldiers): each five squares by seven, its rows as runs; `x` the middle, `y` the foot */
-const LETTERS: Record<string, string> = {
-  А: '01110 10001 10001 11111 10001 10001 10001', В: '11110 10001 10001 11110 10001 10001 11110', Д: '00110 01010 01010 01010 01010 11111 10001', Е: '11111 10000 10000 11110 10000 10000 11111',
-  Й: '01010 00100 10001 10011 10101 11001 10001', Л: '00111 01001 01001 01001 01001 01001 10001', Н: '10001 10001 10001 11111 10001 10001 10001', О: '01110 10001 10001 10001 10001 10001 01110',
-  Р: '11110 10001 10001 11110 10000 10000 10000', С: '01110 10001 10000 10000 10000 10001 01110', Т: '11111 00100 00100 00100 00100 00100 00100', Ы: '10001 10001 10001 11101 10011 10011 11101',
-  Я: '01111 10001 10001 01111 00101 01001 10001', '!': '00100 00100 00100 00100 00100 00000 00100',
-};
-function lettered(words: string, x: number, y: number, z: number, d: number): FabricPart[] {
-  const out: FabricPart[] = [], wide = words.length * 6 * d - d;
-  [...words].forEach((c, n) => LETTERS[c]?.split(' ').forEach((row, j) => {
-    for (const run of row.matchAll(/1+/g)) { const right = x + wide / 2 - (n * 6 + run.index) * d; out.push(box(right - run[0].length * d, right, y + (6 - j) * d, y + (7 - j) * d, z - 0.012, z + 0.004, 'cloth', { tint: 0x26262a })); }
-  }));
-  return out;
-}
-
 const fabric: FabricPart[] = [
   /* the ground: snow beyond the highway, cut by the frozen stream before the gate; the trodden snow of the roadway; the stream's
      ice down in its bed; the bridge's deck and its iron railings */
@@ -177,7 +162,9 @@ const fabric: FabricPart[] = [
   box(1.5, 1.55, 0.72, 3.6, 26.4, 26.45, 'timber', { tint: 0x4a3020 }),
   box(5.25, 5.3, 0.72, 3.6, 26.4, 26.45, 'timber', { tint: 0x4a3020 }),
   box(1.55, 5.25, 2.2, 3.45, 26.41, 26.44, 'cloth', { tint: 0xf2efe6 }),
-  ...lettered('СОЛДАТЫ!', 3.4, 2.99, 26.4, 0.047), ...lettered('НЕ СТРЕЛЯЙТЕ В НАРОД', 3.4, 2.46, 26.4, 0.029),
+  /* «…большой белый флаг, на котором написали крупными буквами: „Солдаты! Не стрѣляйте въ народъ“» (Гуревич, с. 60, в правописании книги);
+     the hand, the brush and the three lines are ours */
+  ...([['СОЛДАТЫ!', 3.04, 2.2, 0.38], ['НЕ СТРѢЛЯЙТЕ', 2.66, 3.3, 0.32], ['ВЪ НАРОДЪ', 2.28, 2.6, 0.32]] as const).map(([words, y, w, h]): FabricPart => ({ kind: 'lettering', words, at: [3.4, y, 26.404], size: [w, h, 0.01], material: 'cloth', tint: 0x1e1c1e })),
 ];
 
 /* the crowd: the procession's tail filling the highway behind the living figures, still, facing the gate; the onlookers along the

@@ -1,0 +1,135 @@
+{
+ "scene": "erebuni-782bc",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "erebuni-782bc-d1",
+   "what": "Стоит в карауле",
+   "act": "stand-guard",
+   "who": [
+    "guard-parapet",
+    "gate-guard-1",
+    "gate-guard-2"
+   ],
+   "source": {
+    "sourceId": "met-plaque",
+    "citationDetail": "фотография предмета 1976.5",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "erebuni-782bc-d2",
+   "what": "Читает надпись вслед за резцом мастера",
+   "act": "read",
+   "who": [
+    "scribe"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "badalyan2026",
+    "citationDetail": "аннотация, с. 276—290",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "erebuni-782bc-d3",
+   "what": "Подмазывает сырцовую стену",
+   "act": "make",
+   "who": [
+    "builder"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "badalyan2026",
+    "citationDetail": "аннотация, с. 276—290",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "erebuni-782bc-d4",
+   "what": "Кладёт кирпич",
+   "act": "mend",
+   "who": [
+    "mason-1",
+    "mason-2"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "badalyan2026",
+    "citationDetail": "аннотация, с. 276—290",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "erebuni-782bc-d5",
+   "what": "Расписывает стену под портиком",
+   "act": "make",
+   "who": [
+    "painter"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "badalyan2026",
+    "citationDetail": "аннотация, с. 276—290",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "erebuni-782bc-d6",
+   "what": "Показывает, где вести стену",
+   "act": "point",
+   "who": [
+    "overseer"
+   ],
+   "source": {
+    "sourceId": "badalyan2026",
+    "citationDetail": "аннотация, с. 276—290",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "erebuni-782bc-d7",
+   "what": "Торопит носильщиков",
+   "act": "shout",
+   "who": [
+    "overseer"
+   ],
+   "source": {
+    "sourceId": "badalyan2026",
+    "citationDetail": "аннотация, с. 276—290",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "erebuni-782bc-d8",
+   "what": "Молится у жертвенника Халди",
+   "act": "pray",
+   "who": [
+    "priest"
+   ],
+   "source": {
+    "sourceId": "badalyan2026",
+    "citationDetail": "аннотация, с. 276—290",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

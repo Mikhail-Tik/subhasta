@@ -6,6 +6,7 @@
 
 import type { Figure } from '../../types/sandbox';
 import { angle, habit } from './gait';
+import { heeded } from './heed';
 
 export interface Regard {
   /** the turn of the head from the heading of the body and its lift, radians */
@@ -47,7 +48,9 @@ export function regards(list: Figure[], low: number, deaf: (f: Figure) => boolea
     const P = (at.length > 1 ? 3.6 : 8) + 4 * habit(f.id, 11), off = P * habit(f.id, 12);
     return { at, P, off, id: f.id, speaks: f.pose === 'talk' };
   });
-  return (i, t) => {
+  /* and each of them may notice the one who walks among them (heed.ts): with no viewer the look is the figure's own */
+  return (i, t) => heeded(list[i]!, own(i, t), t);
+  function own(i: number, t: number): Regard {
     const p = plans[i];
     if (!p) return FREE;
     const x = (t + p.off) / p.P, k = Math.floor(x), u = (x - k) * p.P;
@@ -58,5 +61,5 @@ export function regards(list: Figure[], low: number, deaf: (f: Figure) => boolea
     const away = p.speaks ? (p.at.length > 1 ? 0 : 0.14) : 0.16 + 0.14 * habit(p.id, 300 + k), from = p.P * (1 - away);
     const hold = away ? smooth(u / TURNING) * (1 - smooth((u - from) / TURNING)) : 1;
     return { yaw, pitch, chest: Math.max(-0.2, Math.min(0.2, 0.28 * yaw)) * (p.speaks ? 1 : 0.8), hold };
-  };
+  }
 }

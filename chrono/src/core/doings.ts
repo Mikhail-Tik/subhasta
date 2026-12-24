@@ -13,12 +13,15 @@ export interface DoingRow { what: string; act: Act; who: string[]; with?: string
 const THINGS: [RegExp, Prop][] = [[/папирос|самокрут|сигар|papiros/i, 'cigarette'], [/трубк/i, 'pipe'], [/стакан|самовар|samovar/i, 'glass'], [/чашк/i, 'cup'], [/поднос/i, 'tray'], [/хлеб|chai|obed|булк/i, 'bread'], [/перо|pero|ручк|карандаш/i, 'pen'],
   [/гармон/i, 'accordion'], [/винтовк|ружь/i, 'rifle'], [/метл/i, 'broom'], [/кочерг/i, 'poker'], [/трубка телефон/i, 'receiver'], [/pyaltsy|пяльц|иголк|шить/i, 'needle'], [/marka|деньг|монет|рубл/i, 'coins'], [/башмак|сапог/i, 'hammer'], [/шапк|фуражк/i, 'cap'],
   [/книг|knigi|evangelie/i, 'book'], [/газет|extrablatt/i, 'newspaper'], [/листок|listok|бумаг|записк|zapiska|zayavlenie|protokol|\bakt\b/i, 'paper'], [/икон|ikona/i, 'icon'], [/флаг|flag/i, 'flag'], [/хоругв|khorugv/i, 'horugv']];
+/** a record may name the thing as the engine does; `none` leaves the hands of an act empty */
+const PLAIN: ReadonlySet<string> = new Set<Prop>(['none', 'charka', 'cap', 'paper', 'book', 'pipe', 'coins', 'cup', 'spoon', 'poker', 'watch']);
 /** the acts in which the hands need the thing: without one they would be empty in the air */
 const NEEDS = new Set<Act>(['hold', 'carry', 'carry-two']);
 const SPOKEN = new Set<Act>(['talk', 'shout', 'argue', 'read-aloud', 'sell', 'sing']);
 
 export function thingOf(row: Pick<DoingRow, 'act' | 'holds'>): Prop | undefined {
   if (!row.holds) return undefined;
+  if (PLAIN.has(row.holds)) return row.holds as Prop;
   const hit = THINGS.find(([re]) => re.test(row.holds!));
   return hit?.[1];
 }

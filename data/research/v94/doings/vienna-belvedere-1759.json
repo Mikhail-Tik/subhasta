@@ -1,0 +1,88 @@
+{
+ "scene": "vienna-belvedere-1759",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "vienna-belvedere-1759-d1",
+   "what": "Раскладывает утреннюю почту",
+   "act": "count",
+   "who": [
+    "lackey"
+   ],
+   "holds": "none",
+   "goal": "Успеть, пока господа не собрались в собор.",
+   "source": {
+    "sourceId": "metcoat1750",
+    "citationDetail": "11.51.2",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "vienna-belvedere-1759-d2",
+   "what": "Ровняет гравий дорожки",
+   "act": "sweep",
+   "who": [
+    "gardener-1"
+   ],
+   "goal": "Кончить до того, как сад проснётся.",
+   "source": {
+    "sourceId": "metcoat1750",
+    "citationDetail": "11.51.2",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "vienna-belvedere-1759-d3",
+   "what": "Подстригает бордюр",
+   "act": "make",
+   "who": [
+    "gardener-2"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "metcoat1750",
+    "citationDetail": "11.51.2",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "vienna-belvedere-1759-d4",
+   "what": "Чистит чашу каскада",
+   "act": "sweep",
+   "who": [
+    "gardener-4"
+   ],
+   "source": {
+    "sourceId": "metcoat1750",
+    "citationDetail": "11.51.2",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "vienna-belvedere-1759-d5",
+   "what": "Осматривает померанцы в кадках",
+   "act": "pick",
+   "who": [
+    "gardener-6"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "metcoat1750",
+    "citationDetail": "11.51.2",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

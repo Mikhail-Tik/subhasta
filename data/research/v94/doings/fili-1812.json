@@ -1,0 +1,372 @@
+{
+ "scene": "fili-1812",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-6)",
+ "note": "Страницы 283—292 ч. 2 Михайловского-Данилевского прочитаны по распознанному тексту скана archive.org opisanieotechestvennojvojny1812godapovy10; с. 285—286 ранее сверены по изображениям листов.",
+ "doings": [
+  {
+   "id": "fili-1812-d1",
+   "what": "Выслушивает всех по очереди и своего мнения не выдаёт",
+   "act": "listen",
+   "who": [
+    "kutuzov"
+   ],
+   "with": [
+    "bennigsen"
+   ],
+   "goal": "Последнее слово оставил за собой: отвечать за Москву ему.",
+   "mind": "«Знаю, что ответственность обрушится на меня, но жертвую собою для блага Отечества».",
+   "note": "Слова — его заключение (с. 290); что он думал это во время спора, — наше.",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 284–289",
+    "certainty": "V"
+   },
+   "reconstructed": false
+  },
+  {
+   "id": "fili-1812-d2",
+   "what": "Объясняет, чем дурна позиция под Москвой",
+   "act": "talk",
+   "who": [
+    "kutuzov"
+   ],
+   "with": [
+    "barclay"
+   ],
+   "says": "«Доколе будет существовать армия… до тех пор останется надежда счастливо довершить войну».",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 285–286",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "fili-1812-d3",
+   "what": "Спорит за бой: предлагает ночью собрать войска и ударить в центр Наполеона",
+   "act": "argue",
+   "who": [
+    "bennigsen"
+   ],
+   "with": [
+    "barclay"
+   ],
+   "says": "«Стыдно оставить столицу без выстрела!»",
+   "goal": "Дать сражение у стен Москвы. Сам приехал последним: его ждали долго.",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 286–288",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "fili-1812-d4",
+   "what": "Возражает: ночью в темноте войска не переставить, поздно",
+   "act": "talk",
+   "who": [
+    "barclay"
+   ],
+   "with": [
+    "bennigsen"
+   ],
+   "goal": "Отступить к Владимиру и Нижнему Новгороду.",
+   "mind": "«Горестно оставить столицу, но если мы не лишимся мужества… овладение Москвою приготовит гибель Наполеону».",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 286, 288",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "fili-1812-d5",
+   "what": "Стоит у стола и подаёт голос за бой, хотя утром сам назвал позицию невозможной",
+   "act": "argue",
+   "who": [
+    "ermolov"
+   ],
+   "with": [
+    "toll"
+   ],
+   "mind": "Утром Кутузов взял его за руку, пощупал пульс и спросил: «Здоров ли ты?»",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 285, 288",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "fili-1812-d6",
+   "what": "Слушает Барклая",
+   "act": "listen",
+   "who": [
+    "ermolov"
+   ],
+   "with": [
+    "barclay"
+   ],
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 288",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "fili-1812-d7",
+   "what": "Показывает по карте, как отвести армию к Калужской дороге",
+   "act": "point",
+   "who": [
+    "toll"
+   ],
+   "holds": "none",
+   "goal": "Правым крылом к Воробьёвой, левым к новой Калужской дороге.",
+   "note": "Предложение — по его запискам у Михайловского-Данилевского; карта и жест наши.",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 288–289",
+    "certainty": "V"
+   },
+   "reconstructed": true
+  },
+  {
+   "id": "fili-1812-d8",
+   "what": "Сверяется с бумагами на столе",
+   "act": "read",
+   "who": [
+    "toll"
+   ],
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 288–289",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "fili-1812-d9",
+   "what": "Слушает Беннигсена и согласен с ним: идти на неприятеля",
+   "act": "listen",
+   "who": [
+    "konovnitsyn"
+   ],
+   "with": [
+    "bennigsen"
+   ],
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 288",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "fili-1812-d10",
+   "what": "Приехал из арьергарда к концу спора; Ермолов объяснил ему, о чём шло дело",
+   "act": "talk",
+   "who": [
+    "raevsky"
+   ],
+   "with": [
+    "kutuzov"
+   ],
+   "says": "«Россия не в Москве, среди сынов она… Я говорю как солдат».",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 289",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "fili-1812-d11",
+   "what": "Слушает, что решит Кутузов",
+   "act": "listen",
+   "who": [
+    "raevsky"
+   ],
+   "with": [
+    "kutuzov"
+   ],
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 289",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "fili-1812-d12",
+   "what": "Говорит за Барклая: сберечь армию важнее столицы",
+   "act": "talk",
+   "who": [
+    "ostermann"
+   ],
+   "with": [
+    "dokhturov"
+   ],
+   "says": "«Москва не составляет России; наша цель не в одном защищении столицы, но всего Отечества».",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 289",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "fili-1812-d13",
+   "what": "Слушает Беннигсена",
+   "act": "listen",
+   "who": [
+    "ostermann"
+   ],
+   "with": [
+    "bennigsen"
+   ],
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 286–288",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "fili-1812-d14",
+   "what": "Молча слушает; его голос — за бой",
+   "act": "listen",
+   "who": [
+    "dokhturov"
+   ],
+   "with": [
+    "bennigsen"
+   ],
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 288",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "fili-1812-d15",
+   "what": "Согласен с Беннигсеном: принять бой",
+   "act": "listen",
+   "who": [
+    "uvarov"
+   ],
+   "with": [
+    "bennigsen"
+   ],
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 288",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "fili-1812-d16",
+   "what": "Стоит у крыльца: в избе решают судьбу Москвы",
+   "act": "stand-guard",
+   "who": [
+    "sentry"
+   ],
+   "mind": "«Неописанно было любопытство узнать» решение совета.",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 290",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "fili-1812-d17",
+   "what": "Спорит с товарищем: отдадут ли Москву без боя",
+   "act": "argue",
+   "who": [
+    "pair-1"
+   ],
+   "with": [
+    "pair-2"
+   ],
+   "mind": "В армии ждали битвы у стен Москвы, «часа кровавой расплаты».",
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 290–291",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "fili-1812-d18",
+   "what": "Поглядывает на окна избы",
+   "act": "look-out",
+   "who": [
+    "pair-2"
+   ],
+   "with": [
+    "sentry"
+   ],
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 290",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "fili-1812-d19",
+   "what": "Слушает товарища",
+   "act": "listen",
+   "who": [
+    "pair-2"
+   ],
+   "with": [
+    "pair-1"
+   ],
+   "source": {
+    "sourceId": "md-1840",
+    "citationDetail": "ч. 2, с. 290–291",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "fili-1812-d20",
+   "what": "Ждёт у ворот, пока генералы не выйдут из его избы",
+   "act": "look-out",
+   "who": [
+    "host"
+   ],
+   "holds": "cap",
+   "goal": "Дом занят под главную квартиру: вернётся, когда уйдёт фельдмаршал.",
+   "note": "Хозяин избы Михаил Фролов — по Безотосному; что он ждал у ворот, — наше.",
+   "source": {
+    "sourceId": "bezotosny",
+    "citationDetail": "с. 141",
+    "certainty": "S"
+   },
+   "reconstructed": true
+  }
+ ]
+}

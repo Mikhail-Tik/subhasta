@@ -1,0 +1,326 @@
+{
+ "scene": "rome-forum",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "rome-forum-d1",
+   "what": "Говорит у ростр, загибая пальцы",
+   "act": "argue",
+   "who": [
+    "orator"
+   ],
+   "with": [
+    "listener"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d2",
+   "what": "Слушает оратора",
+   "act": "listen",
+   "who": [
+    "listener"
+   ],
+   "with": [
+    "orator"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d3",
+   "what": "Предлагает товар",
+   "act": "sell",
+   "who": [
+    "vendor"
+   ],
+   "with": [
+    "buyer"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d4",
+   "what": "Торгуется",
+   "act": "argue",
+   "who": [
+    "buyer"
+   ],
+   "with": [
+    "vendor"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d5",
+   "what": "Беседует у ростр",
+   "act": "talk",
+   "who": [
+    "pair-1"
+   ],
+   "with": [
+    "pair-2"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d6",
+   "what": "Слушает, придерживая край тоги",
+   "act": "listen",
+   "who": [
+    "pair-2"
+   ],
+   "with": [
+    "pair-1"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d7",
+   "what": "Читает свиток у курии",
+   "act": "read",
+   "who": [
+    "reader"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d8",
+   "what": "Читает свиток у ступеней храма",
+   "act": "read",
+   "who": [
+    "reader-2"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d9",
+   "what": "Спорит посреди площади",
+   "act": "argue",
+   "who": [
+    "group-1"
+   ],
+   "with": [
+    "group-2"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d10",
+   "what": "Возражает",
+   "act": "argue",
+   "who": [
+    "group-2"
+   ],
+   "with": [
+    "group-1"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d11",
+   "what": "Слушает спор",
+   "act": "listen",
+   "who": [
+    "group-3"
+   ],
+   "with": [
+    "group-1"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d12",
+   "what": "Отдыхает на ящике",
+   "act": "sit-idle",
+   "who": [
+    "sitter"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d13",
+   "what": "Показывает товар",
+   "act": "sell",
+   "who": [
+    "seller-2"
+   ],
+   "with": [
+    "buyer-2"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d14",
+   "what": "Приценивается",
+   "act": "buy",
+   "who": [
+    "buyer-2"
+   ],
+   "with": [
+    "seller-2"
+   ],
+   "holds": "coins",
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d15",
+   "what": "Беседует у дороги",
+   "act": "talk",
+   "who": [
+    "pair-3"
+   ],
+   "with": [
+    "pair-4"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d16",
+   "what": "Слушает собеседника",
+   "act": "listen",
+   "who": [
+    "pair-4"
+   ],
+   "with": [
+    "pair-3"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d17",
+   "what": "Беседует поодаль от ростр",
+   "act": "talk",
+   "who": [
+    "near-1"
+   ],
+   "with": [
+    "near-2"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  },
+  {
+   "id": "rome-forum-d18",
+   "what": "Кивает собеседнику",
+   "act": "listen",
+   "who": [
+    "near-2"
+   ],
+   "with": [
+    "near-1"
+   ],
+   "source": {
+    "sourceId": "met-togatus",
+    "citationDetail": "04.15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: по музейной статуе сделана только одежда."
+  }
+ ]
+}

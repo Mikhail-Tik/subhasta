@@ -230,8 +230,11 @@ export interface FabricPart {
   /** 2.6 adds: a column (size: diameter, height, diameter; `order`); a colonnade (size: length along x, height, column diameter;
    *  `count` columns on a stylobate, with an entablature); an arcade (size: length, height, depth; `count` arches on piers); a stair
    *  (size: width, rise, run; `count` steps); a mound — a hill with a smooth crown (size: diameter x, height, diameter z); a wall of
-   *  logs or a palisade (size: length, height, thickness; kind 'palisade') */
-  kind: 'box' | 'gable' | 'cylinder' | 'cone' | 'dome' | 'pyramid' | 'column' | 'colonnade' | 'arcade' | 'stair' | 'mound' | 'palisade';
+   *  logs or a palisade (size: length, height, thickness; kind 'palisade'). 2.19 adds lettering: one line of `words` written by hand,
+   *  as tall as fits width by height, to be read from the part's own −z (field3d/room/brush.ts: Russian capitals, those before 1918 too) */
+  kind: 'box' | 'gable' | 'cylinder' | 'cone' | 'dome' | 'pyramid' | 'column' | 'colonnade' | 'arcade' | 'stair' | 'mound' | 'palisade' | 'lettering';
+  /** 2.19: a lettering's words, and its brush in heights of a letter (0.135 a broad brush, 0.09 a sign painter's) */
+  words?: string; bold?: number;
   at: [number, number, number];          // centre of the base
   size: [number, number, number];        // width (x), height (y), depth (z); a cylinder: diameter, height, diameter
   turn?: number;                         // degrees about y
@@ -323,12 +326,14 @@ export interface Wears {
   coat?: 'overcoat' | 'poddyovka' | 'tulup' | 'shuba' | 'salop';
   /** its colour, hex; the fur or lamb of its collar */
   color?: number; fur?: number;
-  hat?: 'bare' | 'cap' | 'peakcap' | 'lamb' | 'furcap' | 'bowler' | 'tophat' | 'shawl' | 'kerchief';
+  hat?: 'bare' | 'cap' | 'peakcap' | 'lamb' | 'furcap' | 'bowler' | 'tophat' | 'shawl' | 'kerchief' | 'forage';
   hatColor?: number;
   /** wadded mittens or gloves; felt boots */
   hands?: 'mittens' | 'gloves'; feet?: 'valenki';
   /** a sash over the coat, its colour */
   sash?: number;
+  /** `off`: a soldier off duty — his musket or pike, pack and belts are laid by (a stack of arms stands near); the coat stays */
+  kit?: 'off';
 }
 /** 2.19: the doings a figure knows how to move in (field3d/room/acts.ts); one it has no movement for is done by standing and looking on. */
 export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hold' | 'read' | 'read-aloud' | 'listen' | 'write' | 'type' | 'phone' | 'argue' | 'talk'
@@ -336,7 +341,7 @@ export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hol
   | 'look-out' | 'knock' | 'sweep' | 'stoke' | 'sit-idle' | 'dress' | 'weep' | 'hand' | 'rise' | 'vote' | 'embrace' | 'signal' | 'sew' | 'make' | 'play' | 'mend' | 'link' | 'pick';
 /** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
-  | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'none';
+  | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none';
 export interface Doing {
   act: Act;
   /** what is done, in a line, with its source; a guess from the surroundings says so (`evidence: 'reconstruction'`) */
@@ -405,7 +410,9 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'portal' | 'stage-curtain' | 'theatre-seat' | 'floodlight' | 'hall-lamp'
   /* 2.20: a collector's hall (field3d/room/gallery.ts): bronzes on their pedestals, a grand piano, a bent-wood chair */
   | 'bronze-garland' | 'bronze-apples' | 'bronze-still' | 'bronze-raised' | 'piano' | 'chair'
-  /* 2.20: the plaster women and the painted vases of Maurice Denis's hall */ | 'caryatid' | 'vase-denis';
+  /* 2.20: the plaster women and the painted vases of Maurice Denis's hall */ | 'caryatid' | 'vase-denis'
+  /* 2.19: soldiers' arms at a bivouac: muskets with their bayonets leant together, the packs laid about them */
+  | 'arms-stack';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */

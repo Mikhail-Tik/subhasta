@@ -1,0 +1,132 @@
+{
+ "scene": "winter-palace-1914",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "winter-palace-1914-d1",
+   "what": "Стоит на молебне, глядя прямо перед собой",
+   "act": "pray",
+   "who": [
+    "alexandra"
+   ],
+   "source": {
+    "sourceId": "paleo1925",
+    "citationDetail": "т. 1, с. 51",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "winter-palace-1914-d2",
+   "what": "Молится с семьёй",
+   "act": "pray",
+   "who": [
+    "olga",
+    "tatiana"
+   ],
+   "source": {
+    "sourceId": "slova1914",
+    "citationDetail": "с. 12—13",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "winter-palace-1914-d3",
+   "what": "Кланяется царю",
+   "act": "bow",
+   "who": [
+    "paleolog"
+   ],
+   "goal": "Царь поставил посла напротив: почтить верность Франции.",
+   "source": {
+    "sourceId": "paleo1925",
+    "citationDetail": "т. 1, с. 51",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "winter-palace-1914-d4",
+   "what": "Держит Евангелие перед царём",
+   "act": "read",
+   "who": [
+    "vasiliev"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "slova1914",
+    "citationDetail": "с. 13",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "winter-palace-1914-d5",
+   "what": "Служит молебен о победе",
+   "act": "pray",
+   "who": [
+    "wp14-pop-a",
+    "wp14-pop-b"
+   ],
+   "source": {
+    "sourceId": "slova1914",
+    "citationDetail": "с. 13",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "winter-palace-1914-d6",
+   "what": "Ждёт знака открыть балкон",
+   "act": "wait",
+   "who": [
+    "wp14-lakey"
+   ],
+   "source": {
+    "sourceId": "slova1914",
+    "citationDetail": "с. 15",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "winter-palace-1914-d7",
+   "what": "Крестится на икону в толпе",
+   "act": "pray",
+   "who": [
+    "wp14-baba"
+   ],
+   "source": {
+    "sourceId": "paleo1921",
+    "citationDetail": "т. 1, с. 46",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "winter-palace-1914-d8",
+   "what": "Молится, глядя на дворец",
+   "act": "pray",
+   "who": [
+    "wp14-starik"
+   ],
+   "source": {
+    "sourceId": "paleo1921",
+    "citationDetail": "т. 1, с. 46",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

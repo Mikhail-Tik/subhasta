@@ -1,0 +1,113 @@
+{
+ "scene": "kronstadt-1803",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "kronstadt-1803-d1",
+   "what": "Прощается с адмиралом",
+   "act": "talk",
+   "who": [
+    "krusenstern"
+   ],
+   "with": [
+    "khanykov"
+   ],
+   "goal": "Вокруг света: впервые под русским флагом.",
+   "mind": "На берегу осталась жена.",
+   "source": {
+    "sourceId": "kru1811",
+    "citationDetail": "Th. 1, S. 27—29",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "kronstadt-1803-d2",
+   "what": "Желает счастливого пути",
+   "act": "talk",
+   "who": [
+    "khanykov"
+   ],
+   "with": [
+    "krusenstern"
+   ],
+   "goal": "Проводит корабли до брандвахты, четыре мили.",
+   "source": {
+    "sourceId": "kru1811",
+    "citationDetail": "Th. 1, S. 29",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "kronstadt-1803-d3",
+   "what": "Командует у шпиля: выбирать канат",
+   "act": "shout",
+   "who": [
+    "ratmanov"
+   ],
+   "with": [
+    "capstan-1"
+   ],
+   "source": {
+    "sourceId": "kru1811",
+    "citationDetail": "Th. 1, S. 25",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "kronstadt-1803-d4",
+   "what": "Записывает показания инструментов",
+   "act": "write",
+   "who": [
+    "bellingshausen"
+   ],
+   "source": {
+    "sourceId": "kru1811",
+    "citationDetail": "Th. 1, S. 25",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "kronstadt-1803-d5",
+   "what": "Смотрит на берег: ему нет ещё шестнадцати",
+   "act": "look-out",
+   "who": [
+    "kotzebue"
+   ],
+   "with": [
+    "krusenstern"
+   ],
+   "source": {
+    "sourceId": "kru1811",
+    "citationDetail": "Th. 1, S. 17, 25",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "kronstadt-1803-d6",
+   "what": "Машет вслед кораблям",
+   "act": "signal",
+   "who": [
+    "farewell"
+   ],
+   "source": {
+    "sourceId": "kru1811",
+    "citationDetail": "Th. 1, S. 21, 27—28",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

@@ -500,13 +500,16 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     },
     /** A figure of the scene was touched: who it is in a line or two, and on what ground under «Источник +» (the document, the
      *  witness, the iconography its dress was checked against). The scene and its clock go on. */
-    showFigure(f: Figure) {
+    showFigure(f: Figure, heed?: string) {
       if (held) return;
       showing = 'figure';
       sheet.replaceChildren();
       sheet.hidden = false;
       sheet.dataset.figure = f.id;
-      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), ...dayOf(f), more(f.note, ...(f.does ?? []).map((d) => d.note)));
+      const src = more(f.note, ...(f.does ?? []).map((d) => d.note));
+      /* how the figure answers the viewer is ours, and is said so where the sources are (F-34) */
+      if (heed) src.append(el('p', 'rm-heed', heed));
+      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), ...dayOf(f), src);
       const like = likenessOf(f.id);
       if (like) sheet.append(lookOf(like));
     },

@@ -18,6 +18,49 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v222 — 24 Dec 2026: the relief round for Riga (N-71)** (claude-code; D-49; code 5082f56d, docs ). The places are in `data/globe/places-epoch.json`; `tools/globe_fine.py --levels 5,6 --missing` cut 0 tiles of level 5 and 7 of level 6 round them.
+- **v221 (24 Dec 2026): ChronoGlobe — Tarutino as the model scene of 1812, doings at Fili; hair of strands; words written by hand (schema 2.19, additions)**
+  (board H-4, H-6, H-7, H-10, lane «Дух времени», Claude; code `87d73481`, docs `3412e256`). **Tarutino, 23 Sept (5 Oct) 1812:** all 25 who stood there are at a
+  doing by Mikhailovsky-Danilevsky (part 3, pp. 74–80, 124–128) and Glinka (p. 84), 13 more came whom those pages name: a mother who has found her
+  son and a wife who has not her husband (p. 126), a merchant's clerk told to sell at the lowest price (pp. 125–126), a soldier selling a Frenchman's
+  watch, a storekeeper with felt boots, three singers, Zhukovsky at «The Bard in the Camp» (his note of 1835, p. 289; his face is not yet his own, H-9),
+  a boy who wants a pistol (p. 128). Off duty the muskets stand stacked by the fires (`arms-stack`), packs and kivers are off (`wears.kit`). The ruts of
+  dirt roads no longer let the grass under them through as two yellow lines.
+  **Hair (H-10):** locks, strands and single hairs from a whorl on the crown, a band of light across them, the edge fading into the skin of the nape.
+  **Lettering:** a part of `fabric` that writes a line with a brush (`room/brush.ts`, the letters before 1918 too): the flag at the Narva Gate reads
+  «Солдаты! Не стрѣляйте въ народъ» as Gurevich prints it (p. 60); the section's signboard has the society's name.
+  **Doings of four more scenes of 1812 (H-6):** the council at Fili by Mikhailovsky-Danilevsky (part 2, pp. 284–291): who argued, who listened, what each
+  wanted; Poklonnaya, Petrovsky, Maloyaroslavets — 73 rows in
+  `data/research/v94/doings/`, the scenes' files untouched.
+  **Nineteen scenes of other ages (H-7):** 361 rows in 33 scenes now — the market of Novgorod, Dostoevsky's Sennaya, Pushkin's nanny, Lomonosov's
+  laboratory, the Forum, Erebuni, the first Duma, Portsmouth, the sealed train, the Finland Station; most are our guess at the minute and say so.
+  B-55's orderly in Kutuzov's izba sweeps the floor before the envoy comes.
+  Nothing removed. Checks: tsc, vitest, pack; the walk was clean on this branch at v217 (first screen 1371 KB of 1500), then only rebased on F-34 and N-78 without a conflict and tested again.
+- **v220 (24 Dec 2026): ChronoGlobe — three voices of F. N. Glinka's «Письма русского офицера» in «В это же время»** (board N-78, lane «Ядро 1812
+  и параллели», Claude; code `ba29d2c2`, docs `793ed73a`). «Аустерлиц»: his midnight entry of 19 Nov. (1 Dec.) 1805 sees «тысячи костров» of the
+  French camp across the valley, the night the eve scene shows Napoleon's bivouacs; his Holíč letter of 23 Nov. (5 Dec.) tells what he saw himself in
+  Miloradovich's fourth column, written where Alexander answers Francis's envoy. «Париж»: at Châlons-sur-Marne in late May O.S. 1814 he closes his picture
+  of the war with Parisians who fought on 30 March, the old man of Belleville told him by an eyewitness, Rittmeister Porokhovnikov. Pages 42, 43, 342 of
+  the 1990 edition checked on page images. Voices only; no scene, chapter or region added. Full suite 2322 green after the last rebase; walk clean on the
+  packed build; every budget holds.
+- **v219 (24 Dec 2026): ChronoGlobe — the people of every 1:1 scene notice the viewer: they turn the head, look up, bow the head — each in their own way and time**
+  (board F-34, lane «Свобода действий и общий каркас мест», Claude; code `aa5ae7f1`…`7c31b407`, docs `d2902d8b`). The author's «Да» (24 Dec) to
+  «отклик людей на зрителя: человек оборачивается, когда подходишь, уступает дорогу, отвечает жестом»; this is its first step — the look.
+  `field3d/room/heed.ts`: how one answers goes by who one is and what one is at this minute — under arms (a sentry, a rank, a patrol, the act
+  `stand-guard`) the head stays and only the eyes go to the side; at prayer or asleep there is no turn; a named person of history, one busy
+  with the hands, one in a talk look up for a second or two and go back; a passer-by looks round; one who sits or stands at leisure turns the
+  head, the chest after it, some bow the head, and after 6–11 s they are used to the stranger and only glance now and then. Each figure has a
+  reach, a wait and a quickness of its own from its name, so a crowd never turns as one; from behind one is noticed only close by; a viewer in
+  flight, on the way in or with a thing before the eye is not looked at. The minute comes from lane H's doings (schema 2.19): the round of
+  `acts.ts` is followed and a test holds the two together on all 182 figures that have doings. The look goes out through `regard.ts`
+  (`regards()` → `heeded()`); with no viewer every look is what it was, bit for bit. All of it is a reconstruction and the card «Кто это» says
+  so under «Источник +» («Отклик на зрителя: … — реконструкция»). The scene's handle gained `attending(id?)`.
+  Checks: tsc, vitest 2322 (27 new: every one of the 792 figures of the 37 scenes with the viewer two paces before it), pack, walk clean on
+  main (first screen 1371 KB of 1500); `tools/smooth.mjs` on the 1:1 paths against the same build with the response off: code p95 8,1 → 8,2 ms
+  entering, 2,5 → 2,3 ms walking. Browser: Fili (host, sentry, the council, card, flight), Narva gates 1905 (a young lady turns, an old woman at
+  prayer does not, a soldier on guard keeps his head), Poklonnaya (Napoleon looks up from the map, a guardsman only glances); six more scenes
+  entered without errors. **Not done yet (board F-35):** stepping aside needs real steps in `gait.ts` (lane L), a gesture of the hand needs
+  the bodies' overlay (lane H) and sources for the gestures of each time.
 - **v218 (24 Dec 2026): ChronoGlobe — four more frame chapters 11 → 12: «Тильзит», «Кампания 1813», «Лейпциг», «Вена»** (board N-74…N-77, lane
   «Ядро 1812 и параллели», Claude; code `1468384c`, docs `67e7b788`). «Тильзит»: Queen Louise comes to plead for Prussia, 24 June (6 July) 1807
   (Bogdanovich, Alexander, t. 2, pp. 299–300; the book misprints «6-го іюня»). «Кампания 1813»: Alexander I under fire by Starsiedel, Lützen,

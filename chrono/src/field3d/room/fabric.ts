@@ -7,6 +7,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { brushed } from './brush';
 import type { Fabric, FabricPart, Material, RoomScene } from '../../types/sandbox';
 import { RELIEF, TILE } from './textures';
 import { expandArchitecture, LIT_GLOW, type Piece } from './architecture';
@@ -155,7 +156,7 @@ const shapes = new Map<string, { pos: Float32Array; nor: Float32Array }>();
 const isLand = (p: FabricPart): boolean => p.kind === 'box' && (p.material === 'grass' || p.material === 'earth') && p.size[1] > 8 && Math.min(p.size[0], p.size[2]) > 60;
 function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
   const pc = part as Piece, [w, h, d] = part.size;
-  const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}|${isLand(part) ? 'land' : ''}`;
+  const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}|${isLand(part) ? 'land' : ''}|${part.words ?? ''}|${part.bold ?? ''}`;
   const hit = shapes.get(key);
   if (hit) return hit;
   /* a broad thin disc (a turning stage) is looked at along its rim: it gets a round one */
@@ -167,6 +168,7 @@ function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
     case 'cone': g = new THREE.ConeGeometry(w / 2, h, seg, 1); break;
     case 'pyramid': g = new THREE.ConeGeometry(Math.SQRT1_2, h, 4, 1).rotateY(Math.PI / 4).scale(w, 1, d); break;
     case 'dome': g = new THREE.SphereGeometry(w / 2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, (2 * h) / w, d / w).translate(0, -h / 2, 0); break;
+    case 'lettering': { const { pos, nor } = brushed(part.words ?? '', w, h, part.bold, w + h); g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.translate(0, -h / 2, 0); break; }
     case 'mound': g = moundGeometry(w, h, d).translate(0, -h / 2, 0); break;
     default: g = isLand(part) ? plateauGeometry(w, h, d) : new THREE.BoxGeometry(w, h, d);
   }
