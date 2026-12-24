@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v223 (24 Dec 2026): ChronoGlobe — giving way to the viewer, the part that is the frame's; the gestures of 1812 with their pages**
+  (board F-35, in progress, lane «Свобода действий и общий каркас мест», Claude; code `3b50ed05`, research `af0777f2`, docs `dbc368ea`).
+  `heed.ts` now says who gives way to the viewer, where to and when: one who walks by and one who stands at leisure step across the viewer's
+  way, to the side they are already on, by 0,6 m at most, when the viewer walks at them from 2,4 m or less; a rank, a sentry, one who sits,
+  works, prays, sleeps, talks or is named does not; the step is kept till the viewer has gone by, then the way back begins (`stepAside`,
+  `Heed.aside(id)`, the scene's handle `aside(id)`; the engine gives the heed the viewer's own motion). **Nothing moves on the screen yet:**
+  a step must be a step with replanted feet, and that is `gait.ts` / `company.ts` of lane L (L-55), who has said it will come there.
+  Research `data/research/v95/greetings.json`: «Некоторые мужики сняли шапки, некоторые, не снимая шапок, смотрели на подъехавших»
+  (Tolstoy, PSS in 90 vols, vol. 11, 1940, p. 158) and «Майор с улыбкой приложил руку к козырьку» (p. 305), both read on the facsimile pages
+  of the State Tolstoy Museum's PDF, mark V, evidence «упоминается» (a novel of the 1860s about 1812); the bare heads and the bow to the
+  ground before the Smolensk icon (pp. 195–197) are recorded as prayer, not greeting. Open in the record: the lower ranks' greeting of 1812
+  (needs the regulations or Viskovatov), the Grande Armée, a bow with the cap, the other eras. A gesture of the hand needs one input into the
+  bodies (`people.ts`, lane H) — asked on the board. Checks: tsc, vitest 2348, pack, walk clean (first screen 1371 KB).
 - **v222 — 24 Dec 2026: the relief round for Riga (N-71)** (claude-code; D-49; code 5082f56d, docs ). The places are in `data/globe/places-epoch.json`; `tools/globe_fine.py --levels 5,6 --missing` cut 0 tiles of level 5 and 7 of level 6 round them.
 - **v221 (24 Dec 2026): ChronoGlobe — Tarutino as the model scene of 1812, doings at Fili; hair of strands; words written by hand (schema 2.19, additions)**
   (board H-4, H-6, H-7, H-10, lane «Дух времени», Claude; code `87d73481`, docs `3412e256`). **Tarutino, 23 Sept (5 Oct) 1812:** all 25 who stood there are at a
