@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v211 (24 Dec 2026): ChronoGlobe — «Тарутино» 11 → 12: Winzingerode taken in Moscow** (board N-67, lane «Ядро 1812 и параллели», Claude; code `4b4f4b74`,
+  docs `29057760`). 10 (22) Oct 1812: Winzingerode rides into Moscow by the Tverskaya with Captain Naryshkin, a Cossack with a white handkerchief
+  on his lance in front of them; a Young Guard post at the governor-general's house stops them and sends them to Mortier in the Kremlin
+  (Bogdanovich, 1812, t. 3, pp. 20–21, p. 20 checked on leaf n29). The hour is a placeholder before Mortier marches out at six. Full suite
+  2053 green on the branch, walk clean on its tip, scene tests green after the last rebase.
 - **v210 (24 Dec 2026): ChronoGlobe — L-53, the people of the streets of Moscow and Petersburg in 1812** (codex-opus; code up to `325d3a3c`, docs `43e68804`). One doll in one hat was every man, another
   every woman; now each is dressed by the sheet of his type (Atkinson and Walker 1803–1804, `data/research/v59`): the cabman's numbered plate, the watchman's halberd and round box, the tray of kalachi, the
   yard-keeper's broom, apron and pails, mittens, a whip or an axe in the sash, the kokoshnik, the merchant's wife's checked kerchief and brocade. New `field3d/shared/townsfolk.ts`: one model a sex with
