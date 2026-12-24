@@ -3263,12 +3263,12 @@
 - evidence: документ — Correspondance de Napoléon Ier, т. 11, № 9624, с. 508–509 (снимки n517, n518); свидетели и отклик — Pichler, Denkwürdigkeiten aus meinem Leben, Bd. 2 (1798–1813), Wien 1844, S. 75–76, 79, 78–79 (n80, n81, n83, n84; титул n2; новое издание pichler-denkwuerdigkeiten-1844-t2). Обед с Керубини и отклик о Брюсе — с точностью до месяца: день Пихлер не называет.
 
 ### N-116 P2 «Аустерлиц» × Европа: Мюнхен 1 января 1806 — курфюрст становится королём Баварии «durch die unerschütterliche Treue Unserer Unterthanen»; указ 16 января о бело-голубой кокарде на шляпе; неделя начальной школы по инструкции 1806 года (Бог четыре раза, Язык шесть, ни один предмет дольше получаса); Цельтер в Берлине: 250 певцов и чашка от королевы (14 декабря 1805), искусство в «zerstreuten Weltgewirr» (12 января 1806)
-- status: claimed · ветка `claude/N-116-europe-austerlitz` (поверх N-115)
+- status: done · v257 · код 09e45bc1 · сборка 4dccc5a2
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-24 UTC
 - evidence: документы — Königlich-Baierisches Regierungsblatt 1806 (новое издание bavaria-regierungsblatt-1806; титул n4), I. Stück, 1. Jänner (n6); IV. Stück, 22. Jänner: указ о кокардах от 16 января (n28) и Instruktion für die Elementar-Lehrer, § 23, S. 26 (n29); Lehrplan — II. Stück (n12). Свидетель и отклик — Briefwechsel zwischen Goethe und Zelter, Th. 1, № 77, S. 199 (n243) и № 79, S. 204–205 (n248, n249); в OCR дата № 79 — «19. Januar», на снимке 12.
 
 ### N-115 P2 «Аустерлиц» × Париж: Наполеон из Брюнна 11 декабря 1805 — 45 знамён в собор Парижской Богоматери и ежегодная служба по павшим; г-жа де Ремюза в вечер вести: от принцессы Луи по гостиным, «vingt fois on me fait recommencer»; через неделю: «les têtes sont montées… C'est un prédestiné !»
-- status: claimed · ветка `claude/N-115-paris-austerlitz` (поверх N-114)
+- status: done · v257 · код 981c1a0a · сборка 4dccc5a2
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-24 UTC
 - evidence: документ — Correspondance de Napoléon Ier, т. 11, № 9557, с. 469 (снимок n478); свидетель и отклик — Lettres de Madame de Rémusat, 1804–1814, т. I, 3-е изд., 1881, письма LXXX и LXXXI, с. 388–389 и 393–394 (n417, n418, n422, n423; титул n12; новое издание remusat-lettres-1881-t1). Номера страниц в page_numbers.json этого скана сдвинуты на две — сверено по колонтитулам на снимках.
 
