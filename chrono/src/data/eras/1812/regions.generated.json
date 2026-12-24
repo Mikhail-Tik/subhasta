@@ -495,6 +495,7 @@
    "austerlitz",
    "finland",
    "eve",
+   "neman",
    "smolensk",
    "borodino",
    "moscow",
@@ -506,6 +507,17 @@
    "vienna"
   ],
   "stands": [
+   {
+    "chapterId": "neman",
+    "place": {
+     "name": "Вилковишки",
+     "coord": {
+      "lat": 54.6517,
+      "lng": 23.0322
+     },
+     "modernName": "Вилкавишкис"
+    }
+   },
    {
     "chapterId": "berezina",
     "place": {

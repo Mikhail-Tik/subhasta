@@ -1410,6 +1410,15 @@
    "url": "https://archive.org/details/india.history.resource.18198",
    "host": "facsimile",
    "note": "английское издание самого Лисянского; страницы сверены по изображениям листов n197 и n314"
+  },
+  "prussia-gesetzsammlung-1812-13": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Королевство Пруссия",
+   "title": "Gesetz-Sammlung für die Königlichen Preußischen Staaten, 1812, No. 13 (ausgegeben zu Berlin den 2ten Juni 1812). Berlin, 1812",
+   "year": 1812,
+   "url": "https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026207_77377413",
+   "host": "facsimile",
+   "note": "Копия Ягеллонской цифровой библиотеки (Краков) в Internet Archive: выпуск № 13 официального собрания прусских законов за 1812 год, постранично."
   }
  },
  "beats": [
@@ -15565,6 +15574,107 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображению страницы (снимок n183, с. 166): выдержка совпала."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "prussia-property-income-tax-1812",
+   "chapter": "neman",
+   "region": "europe",
+   "lens": "everyday",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-05-24",
+   "date_precision": "day",
+   "headline": "Пруссия вводит налог на имущество и доходы: кормить идущие войска",
+   "context": "24 мая 1812 года, Потсдам. По февральскому договору с Францией через прусские провинции к русской границе идут французские и союзные войска. Король вводит налог с имущества и доходов всех подданных: прокорм этих войск засчитан в долг Франции.",
+   "excerpt": {
+    "text": "In Folge dieser Maaßregeln haben Wir Uns theils verpflichtet, die an Frankreich noch rückständige Kriegskontribution im Laufe dieses Jahres mittelst Herbeischaffung der Bedürfnisse zur Verpflegung der durch Unsere Provinzen marschierenden französischen und verbündeten Truppen zu berichtigen…",
+    "lang": "de",
+    "speaker": "король Фридрих Вильгельм III",
+    "translation": "Вследствие этих мер Мы обязались погасить ещё не выплаченную Франции военную контрибуцию в течение этого года, поставляя всё нужное для довольствия французских и союзных войск, идущих через Наши провинции…",
+    "translator": "перевод редакции"
+   },
+   "source": "prussia-gesetzsammlung-1812-13",
+   "citation_detail": "No. 98, S. 49–53: «Edikt wegen Erhebung einer Vermögens- und Einkommenssteuer. Vom 24sten Mai 1812»; выдержка — S. 49; «Gegeben Potsdam den 24sten Mai 1812», подписи Friedrich Wilhelm, Hardenberg, Kircheisen — S. 53; «Ausgegeben zu Berlin den 2ten Juni 1812» — S. 49",
+   "flag": "V",
+   "place": {
+    "name": "Потсдам",
+    "lat": 52.3906,
+    "lng": 13.0645
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n0 и n4, S. 49 и 53): номер, заголовок, дата, место подписания и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "zelter-clarinet-billet-1812",
+   "chapter": "neman",
+   "region": "europe",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-05-30",
+   "date_precision": "day",
+   "headline": "Цельтер о постое: прежний офицер дул в кларнет, нынешний свистит",
+   "context": "30 мая 1812 года, Берлин. Через Пруссию к русской границе идут войска, и у берлинцев стоят на постое офицеры. Цельтер, глава берлинской Певческой академии, пишет Гёте об опере, которую хочет сочинить, и между делом — о своём постояльце.",
+   "excerpt": {
+    "text": "Seit Ostern habe ich Einquartirung in meinen nächsten und besten Zimmern. Der vorige Officier blies Clarinette, und der jetzige pfeift und singt mich aus dem Hause. Ich kann schon etwas aushalten, aber das ist — insoffribel.",
+    "lang": "de",
+    "speaker": "К. Ф. Цельтер",
+    "addressee": "И. В. Гёте",
+    "translation": "С Пасхи у меня постой в ближних и лучших моих комнатах. Прежний офицер дул в кларнет, а нынешний насвистывает и распевает так, что выживает меня из дома. Я многое могу вытерпеть, но это — невыносимо.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 180, «Berlin, den 30. May 1812», S. 22–25; выдержка — S. 23",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n27–n28, S. 22–23): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "goethe-opera-text-cartoon-1812",
+   "chapter": "neman",
+   "region": "europe",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1812-05-19",
+   "date_precision": "day",
+   "headline": "Гёте из Карлсбада: оперный текст — «картон, а не готовая картина»",
+   "context": "19 мая 1812 года, Карлсбад. Гёте на водах. Цельтер похвалил его «Ринальдо», и поэт объясняет, какими должны быть слова для музыки: оставить композитору простор, как вышивальщице оставляют редкую канву.",
+   "excerpt": {
+    "text": "…denn ich halte dafür, der Dichter soll seine Umrisse auf ein weitläufig gewobenes Zeug aufreißen, damit der Musicus vollkommenen Raum habe seine Stickerey mit großer Freyheit und mit starken oder feinen Fäden, wie es ihm gut dünkt, auszuführen. Der Operntext soll ein Carton seyn, kein fertiges Bild.",
+    "lang": "de",
+    "speaker": "И. В. Гёте",
+    "addressee": "К. Ф. Цельтер",
+    "translation": "…ибо я держусь того, что поэт должен набросать свои контуры на редко сотканной ткани, чтобы музыкант имел полный простор выполнить свою вышивку с большой свободой, толстыми или тонкими нитями, как ему покажется лучше. Оперный текст должен быть картоном, а не готовой картиной.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 179, «Karlsbad, den 19. May 1812», S. 18–22; выдержка — S. 19",
+   "flag": "V",
+   "place": {
+    "name": "Карлсбад (Карловы Вары)",
+    "lat": 50.2319,
+    "lng": 12.872
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n24 и n27, S. 19 и 22): дата, место и выдержка совпали."
    },
    "evidence": "documented"
   }

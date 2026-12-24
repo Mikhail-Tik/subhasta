@@ -5787,6 +5787,113 @@
   }
  },
  {
+  "id": "goethe-opera-text-cartoon-1812",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-05-19",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Гёте из Карлсбада: оперный текст — «картон, а не готовая картина»",
+  "context": "19 мая 1812 года, Карлсбад. Гёте на водах. Цельтер похвалил его «Ринальдо», и поэт объясняет, какими должны быть слова для музыки: оставить композитору простор, как вышивальщице оставляют редкую канву.",
+  "excerpt": {
+   "text": "…denn ich halte dafür, der Dichter soll seine Umrisse auf ein weitläufig gewobenes Zeug aufreißen, damit der Musicus vollkommenen Raum habe seine Stickerey mit großer Freyheit und mit starken oder feinen Fäden, wie es ihm gut dünkt, auszuführen. Der Operntext soll ein Carton seyn, kein fertiges Bild.",
+   "lang": "de",
+   "speaker": "И. В. Гёте",
+   "addressee": "К. Ф. Цельтер",
+   "translation": {
+    "text": "…ибо я держусь того, что поэт должен набросать свои контуры на редко сотканной ткани, чтобы музыкант имел полный простор выполнить свою вышивку с большой свободой, толстыми или тонкими нитями, как ему покажется лучше. Оперный текст должен быть картоном, а не готовой картиной.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t2",
+   "citationDetail": "Th. 2, № 179, «Karlsbad, den 19. May 1812», S. 18–22; выдержка — S. 19",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Карлсбад (Карловы Вары)",
+   "coord": {
+    "lat": 50.2319,
+    "lng": 12.872
+   }
+  }
+ },
+ {
+  "id": "prussia-property-income-tax-1812",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-05-24",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Пруссия вводит налог на имущество и доходы: кормить идущие войска",
+  "context": "24 мая 1812 года, Потсдам. По февральскому договору с Францией через прусские провинции к русской границе идут французские и союзные войска. Король вводит налог с имущества и доходов всех подданных: прокорм этих войск засчитан в долг Франции.",
+  "excerpt": {
+   "text": "In Folge dieser Maaßregeln haben Wir Uns theils verpflichtet, die an Frankreich noch rückständige Kriegskontribution im Laufe dieses Jahres mittelst Herbeischaffung der Bedürfnisse zur Verpflegung der durch Unsere Provinzen marschierenden französischen und verbündeten Truppen zu berichtigen…",
+   "lang": "de",
+   "speaker": "король Фридрих Вильгельм III",
+   "translation": {
+    "text": "Вследствие этих мер Мы обязались погасить ещё не выплаченную Франции военную контрибуцию в течение этого года, поставляя всё нужное для довольствия французских и союзных войск, идущих через Наши провинции…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "prussia-gesetzsammlung-1812-13",
+   "citationDetail": "No. 98, S. 49–53: «Edikt wegen Erhebung einer Vermögens- und Einkommenssteuer. Vom 24sten Mai 1812»; выдержка — S. 49; «Gegeben Potsdam den 24sten Mai 1812», подписи Friedrich Wilhelm, Hardenberg, Kircheisen — S. 53; «Ausgegeben zu Berlin den 2ten Juni 1812» — S. 49",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Потсдам",
+   "coord": {
+    "lat": 52.3906,
+    "lng": 13.0645
+   }
+  }
+ },
+ {
+  "id": "zelter-clarinet-billet-1812",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-05-30",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Цельтер о постое: прежний офицер дул в кларнет, нынешний свистит",
+  "context": "30 мая 1812 года, Берлин. Через Пруссию к русской границе идут войска, и у берлинцев стоят на постое офицеры. Цельтер, глава берлинской Певческой академии, пишет Гёте об опере, которую хочет сочинить, и между делом — о своём постояльце.",
+  "excerpt": {
+   "text": "Seit Ostern habe ich Einquartirung in meinen nächsten und besten Zimmern. Der vorige Officier blies Clarinette, und der jetzige pfeift und singt mich aus dem Hause. Ich kann schon etwas aushalten, aber das ist — insoffribel.",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "С Пасхи у меня постой в ближних и лучших моих комнатах. Прежний офицер дул в кларнет, а нынешний насвистывает и распевает так, что выживает меня из дома. Я многое могу вытерпеть, но это — невыносимо.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t2",
+   "citationDetail": "Th. 2, № 180, «Berlin, den 30. May 1812», S. 22–25; выдержка — S. 23",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
+ },
+ {
   "id": "barclay-order-troops-june-1812",
   "chapterId": "neman",
   "date": {
