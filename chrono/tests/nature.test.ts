@@ -22,7 +22,8 @@ const KINDS: Thing[] = ['cart', 'barrel', 'amphora', 'stele', 'lantern', 'torch'
   /* 2.26 */ 'duma-seat', 'duma-desk', 'duma-desk-pad', 'chairman-chair', 'chairman-desk', 'kafedra', 'rail-oak', 'gallery-bench', 'wall-clock', 'portrait-full',
   'frame-empty', 'table-baize', 'table-committee', 'table-halfround', 'armchair-leather', 'sofa-leather', 'chair-leather', 'bench-silk', 'mirror-great',
   'board-bench', 'stool', 'desk-set', 'paper-heap', 'rifle-stack', 'greatcoat-sleeper',
-  /* 2.27 */ 'sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung', 'wash-set'];
+  /* 2.27 */ 'sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung', 'wash-set',
+  /* 2.30 */ 'armchair-empire', 'sofa-empire', 'door-gilt', 'shawl-heap', 'chair-sheeted'];
 const tris = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3;
 const finite = (g: THREE.BufferGeometry) => Array.from(g.getAttribute('position').array).every(Number.isFinite);
 

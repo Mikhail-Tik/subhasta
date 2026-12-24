@@ -29,7 +29,10 @@
      les schalls de cachemire» (Ségur, p. 59). Its colours and pattern are ours.
    - petr-halter (B-54): a horse's halter of rope lying at the foot of a lime, its lead rope tied round a stake driven into the
      ground; (1) untied, the rope coiled loose. The staffs' horses were «attachés sous des acacias ou des tilleuls» (Labaume, 1814,
-     p. 222). The halter's make is ours. */
+     p. 222). The halter's make is ours.
+   - pal-bed, pal-nook, pal-fuse, pal-lustre (H-26): the emperor's iron bed («son lit de fer, comme dans tous les châteaux où il couchait en campagne»,
+     Constant, t. V, 1830, p. 97), a door painted as the wall where a man may have hidden (p. 94: a man was found hidden in the room), an incendiary
+     fuse such as were brought to the emperor (Caulaincourt, p. 121), a lustre in its bag. The make of all four is ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -278,7 +281,85 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
     tube([[-0.03, R, -0.215], [0.08, 0.01, -0.24], ...coil], 0.01, ROPE, 120);
     return k.done();
   },
+  /* ———— H-26: the emperor's room (data/eras/timemachine/petrovsky-room-1812.ts) ———— */
+  'pal-bed': (s) => {
+    const k = new Kit(), L = 1.86, W = 0.84, Y = 0.44, STEEL = 0x34383c, BRASSY = 0xb08d45, SHEET = 0xe9e4d8, BLANKET = 0x51604c, TICK = 0xcfc4a8;
+    /* the frame folds: six legs, hinged in the middle, a brass ball on each post, the head higher than the foot */
+    for (const x of [-W / 2, W / 2]) {
+      for (const [z, h] of [[-L / 2, 0.72], [0, Y], [L / 2, 1.02]] as const) {
+        k.stick([x, 0.045, z], [x, h, z], 0.014, 0.014, STEEL, 8).put(new THREE.SphereGeometry(0.022, 10, 8), BRASSY, [x, 0.022, z]);
+        if (h > Y) k.put(new THREE.SphereGeometry(0.03, 12, 9), BRASSY, [x, h + 0.02, z]);
+      }
+      k.stick([x, Y - 0.06, -L / 2], [x, Y - 0.06, L / 2], 0.013, 0.013, STEEL, 8);
+      for (const z of [-L / 4, L / 4]) { k.stick([x, 0.06, z - L / 4 + 0.03], [x, Y - 0.08, z + L / 4 - 0.03], 0.007, 0.007, STEEL, 6); k.stick([x, Y - 0.08, z - L / 4 + 0.03], [x, 0.06, z + L / 4 - 0.03], 0.007, 0.007, STEEL, 6); }
+      k.cyl(0.022, 0.022, 0.04, BRASSY, [x, Y - 0.06, 0], [0, 0, Math.PI / 2], 12);
+    }
+    for (const [z, h] of [[-L / 2, 0.7], [L / 2, 1.0]] as const) { k.stick([-W / 2, h, z], [W / 2, h, z], 0.012, 0.012, STEEL, 8).stick([-W / 2, Y - 0.06, z], [W / 2, Y - 0.06, z], 0.012, 0.012, STEEL, 8);
+      for (const x of [-0.21, 0, 0.21]) k.stick([x, Y - 0.06, z], [x, h, z], 0.006, 0.006, STEEL, 6); }
+    /* two thin mattresses, the sheet, the bolster and the pillow, a green blanket: (1) turned back from the head */
+    const soft = (w: number, h: number, d: number, c: number, x: number, y: number, z: number, puff: number, rx = 0): void => { const g = new THREE.BoxGeometry(w, h, d, 14, 3, 18), p = g.getAttribute('position');
+      for (let i = 0; i < p.count; i++) { const u = p.getX(i) / (w / 2), v = p.getZ(i) / (d / 2), t = p.getY(i) / (h / 2), r = 1 - 0.06 * t * t; p.setXYZ(i, p.getX(i) * r, p.getY(i) + (t > 0 ? puff * (1 - u ** 4) * (1 - v ** 6) + 0.006 * Math.sin(u * 5 + v * 9) : 0), p.getZ(i) * (1 - 0.03 * t * t)); }
+      g.computeVertexNormals(); k.put(g, c, [x, y, z], [rx, 0, 0]); };
+    soft(W - 0.05, 0.09, L - 0.06, TICK, 0, Y, 0, 0.004); soft(W - 0.06, 0.1, L - 0.08, SHEET, 0, Y + 0.09, 0, 0.014);
+    k.put(new THREE.CapsuleGeometry(0.075, W - 0.24, 6, 16).rotateZ(Math.PI / 2), TICK, [0, Y + 0.19, L / 2 - 0.14]); soft(0.62, 0.13, 0.36, SHEET, 0, Y + 0.2, L / 2 - 0.3, 0.035, 0.32);
+    const z0 = -L / 2 + 0.03, z1 = s ? 0.02 : L / 2 - 0.56;
+    soft(W + 0.03, 0.035, z1 - z0, BLANKET, 0, Y + 0.155, (z0 + z1) / 2, 0.016); soft(W + 0.04, s ? 0.08 : 0.045, s ? 0.26 : 0.13, s ? BLANKET : SHEET, 0, Y + (s ? 0.2 : 0.172), z1 - (s ? 0.12 : 0.04), 0.014);
+    for (const x of [-1, 1]) for (let i = 0; i < 9; i++) { const z = z0 + ((z1 - z0) * (i + 0.5)) / 9; k.put(new THREE.BoxGeometry(0.014, 0.2 + 0.02 * Math.sin(i * 2.1), (z1 - z0) / 9 + 0.012), i % 2 ? BLANKET : 0x4b5a46, [x * (W / 2 + 0.016 + 0.004 * Math.sin(i * 1.7)), Y + 0.07, z], [0, 0, x * 0.05]); }
+    return k.done();
+  },
+  'pal-nook': (s) => {
+    /* a door cut into the wall and painted as the wall, so that one does not see it: (0) ajar by a finger, (1) open on a closet a man can stand in */
+    const k = new Kit(), W = 0.62, H = 1.86, BLUE = 0x8399a6, WHITE = 0xe9e4d8, DARK = 0x191613, a = s ? 1.95 : 0.13;
+    k.box(W, H, 0.012, DARK, [0, H / 2 + 0.17, 0.002]);
+    /* the hollow painted dark: a floor board, the cap, the crust and the candle end on it, a coat's nail */
+    k.box(W, 0.02, 0.1, 0x3a2c1e, [0, 0.18, -0.045]); k.box(W - 0.04, 0.5, 0.006, 0x2a241d, [0, 0.45, -0.006]);
+    k.lathe([[0, 0], [0.1, 0], [0.105, 0.02], [0.085, 0.07], [0.04, 0.095], [0, 0.1]], 0x4a3b2c, [-0.15, 0.19, -0.05], 0, 18); k.lathe([[0.001, 0], [0.022, 0], [0.02, 0.022], [0.014, 0.034], [0, 0.036]], 0xd9ceb0, [0.06, 0.19, -0.05], 0, 12).box(0.002, 0.012, 0.002, 0x1a1512, [0.06, 0.232, -0.05]);
+    k.put(new THREE.SphereGeometry(1, 12, 8).scale(0.055, 0.026, 0.036), 0x5a3d24, [0.19, 0.213, -0.055], [0, 0.6, 0.1]).put(new THREE.SphereGeometry(1, 10, 6).scale(0.012, 0.02, 0.03), 0xa98a5e, [0.235, 0.215, -0.075], [0, 0.6, 0]);
+    /* the leaf on its hinge at the left: the dado's white below, the wall's blue above, no handle but a small ring */
+    k.group((g) => { g.box(W, 0.63, 0.024, WHITE, [W / 2, 0.485, 0]).box(W, H - 0.71, 0.024, BLUE, [W / 2, 1.455, 0]).box(W, 0.08, 0.05, WHITE, [W / 2, 0.84, -0.008]).box(0.02, H, 0.026, 0x6a5a44, [W - 0.01, H / 2 + 0.17, 0.001]);
+      g.arc(0.018, 0.003, 0xb8954a, [W - 0.07, 1.05, -0.02], [0, 0, 0], Math.PI * 2, 5, 16); }, [-W / 2, 0, -0.03], [0, a, 0]);
+    return k.done();
+  },
+  'pal-fuse': (s) => {
+    /* tow and tarred canvas tied with cord, a match of sulphured cord hanging out of its end: (1) cut open */
+    const k = new Kit(), TAR = 0x2b231c, TOWC = 0x9a8258, CORD = 0x6d5838, SULPHUR = 0xc9b24a;
+    let seed = 71; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    if (!s) {
+      const g = new THREE.CapsuleGeometry(0.027, 0.11, 8, 20).rotateZ(Math.PI / 2), p = g.getAttribute('position');
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), w = 1 + 0.08 * Math.sin(x * 90) + 0.05 * Math.sin(Math.atan2(p.getZ(i), p.getY(i)) * 3 + x * 30) - 0.22 * Math.exp(-(((Math.abs(x) - 0.035) / 0.006) ** 2)); p.setY(i, p.getY(i) * w); p.setZ(i, p.getZ(i) * w); }
+      g.computeVertexNormals(); k.put(g, TAR, [0, 0.027, 0]);
+      for (const x of [-0.035, 0.035]) for (const d of [-0.003, 0.003]) k.arc(0.0235, 0.0021, CORD, [x + d, 0.027, 0], [0, Math.PI / 2, 0], Math.PI * 2, 6, 22);
+    } else {
+      k.box(0.17, 0.003, 0.12, TAR, [0, 0.0015, 0], [0, 0.1, 0]).box(0.05, 0.003, 0.118, 0x352b22, [-0.095, 0.011, 0.008], [0, 0.1, -0.4]);
+      for (let i = 0; i < 70; i++) { const x = (rnd() - 0.5) * 0.12, z = (rnd() - 0.5) * 0.06; k.stick([x, 0.006 + rnd() * 0.02, z], [x + (rnd() - 0.5) * 0.05, 0.004 + rnd() * 0.024, z + (rnd() - 0.5) * 0.04], 0.0011, 0.0011, i % 4 ? TOWC : 0xb59d70, 4); }
+      for (let i = 0; i < 9; i++) k.put(new THREE.DodecahedronGeometry(0.004 + rnd() * 0.005), i % 3 ? SULPHUR : 0x15110e, [(rnd() - 0.5) * 0.1, 0.02 + rnd() * 0.008, (rnd() - 0.5) * 0.05]);
+    }
+    const at = (v: number): [number, number, number] => [0.072 + 0.085 * v, 0.024 - 0.02 * Math.sin(v * 1.6), 0.02 * Math.sin(v * 5)];
+    for (let i = 0; i < 10; i++) k.stick(at(i / 10), at((i + 1) / 10), 0.0036, 0.0036, i > 7 ? SULPHUR : CORD, 7);
+    return k.done();
+  },
+  'pal-lustre': (s) => {
+    /* a lustre of bronze and crystal in its bag of muslin, tied at the bottom: (1) the bag drawn up its chain. The foot of the thing hangs at y = 0 */
+    const k = new Kit(), BR = 0xa8863e, ICE = 0xdfe8ec, MUSLIN = 0xd9d2c2, TOP = 1.72;
+    k.stick([0, 1.0, 0], [0, TOP, 0], 0.006, 0.006, 0x6a5630, 6);
+    k.lathe([[0, 0.12], [0.02, 0.13], [0.05, 0.17], [0.03, 0.24], [0.016, 0.3], [0.03, 0.42], [0.045, 0.5], [0.02, 0.58], [0.012, 0.86], [0.05, 0.94], [0.03, 0.99], [0, 1.0]], BR, [0, 0, 0], 0, 18);
+    if (s) {
+      k.arc(0.36, 0.012, BR, [0, 0.4, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 7, 40).arc(0.15, 0.008, BR, [0, 0.86, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 6, 28);
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, x = Math.cos(a), z = Math.sin(a);
+        k.stick([0.04 * x, 0.45, 0.04 * z], [0.36 * x, 0.4, 0.36 * z], 0.006, 0.006, BR, 5).cyl(0.024, 0.014, 0.02, BR, [0.36 * x, 0.42, 0.36 * z], undefined, 10).cyl(0.009, 0.009, 0.09, 0xe9e0c4, [0.36 * x, 0.475, 0.36 * z], undefined, 8);
+        for (let j = 1; j < 9; j++) { const v = j / 9; k.put(new THREE.OctahedronGeometry(0.0095), ICE, [x * (0.15 + 0.21 * v ** 1.4), 0.86 - 0.46 * v - 0.05 * Math.sin(v * Math.PI), z * (0.15 + 0.21 * v ** 1.4)]); }
+        k.put(new THREE.OctahedronGeometry(0.02).scale(0.6, 1.7, 0.6), ICE, [0.36 * x, 0.355, 0.36 * z]); for (let j = 1; j < 7; j++) { const v = j / 7; k.put(new THREE.OctahedronGeometry(0.009), ICE, [x * 0.36 * (1 - v), 0.38 - 0.27 * Math.sin(v * Math.PI / 2), z * 0.36 * (1 - v)]); } }
+      k.put(new THREE.OctahedronGeometry(0.034).scale(0.7, 1.4, 0.7), ICE, [0, 0.07, 0]);
+    }
+    /* the bag */
+    const bag = (rows: [number, number][], seed: number): void => { const g = new THREE.LatheGeometry(rows.map(([r, y]) => new THREE.Vector2(r, y)), 44), p = g.getAttribute('position');
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z), f = 1 + (r > 0.05 ? 0.045 : 0.12) * Math.sin(a * 11 + seed + p.getY(i) * 3) + 0.02 * Math.sin(a * 5 + seed); p.setX(i, x * f); p.setZ(i, z * f); }
+      g.computeVertexNormals(); k.put(g, MUSLIN, [0, 0, 0]); };
+    if (!s) { bag([[0.001, -0.02], [0.05, 0.0], [0.022, 0.035], [0.12, 0.08], [0.27, 0.19], [0.385, 0.34], [0.4, 0.44], [0.33, 0.62], [0.22, 0.82], [0.12, 0.98], [0.05, 1.05], [0.024, 1.09], [0.05, 1.14]], 1); k.arc(0.03, 0.005, 0x7a2a26, [0, 0.036, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 16).arc(0.03, 0.005, 0x7a2a26, [0, 1.088, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 16); }
+    else bag([[0.03, 1.08], [0.1, 1.1], [0.13, 1.18], [0.12, 1.28], [0.13, 1.38], [0.09, 1.48], [0.03, 1.54], [0.05, 1.6]], 4);
+    return k.done();
+  },
 };
 
 export const FEEL_PETROVSKY: Record<string, Feel> = { 'petr-letter': 'paper', 'petr-plate': 'clay', 'petr-tallcap': 'cloth', 'petr-bundle': 'cloth', 'petr-furs': 'cloth',
-  'petr-dish': 'metal', 'petr-shawl': 'cloth', 'petr-halter': 'cloth' };
+  'pal-bed': 'metal', 'pal-nook': 'wood', 'pal-fuse': 'cloth', 'pal-lustre': 'glass', 'petr-dish': 'metal', 'petr-shawl': 'cloth', 'petr-halter': 'cloth' };

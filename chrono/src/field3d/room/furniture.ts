@@ -880,8 +880,116 @@ export function chairViennaGeometry(): THREE.BufferGeometry {
   return k.done();
 }
 
+/* ———— 2.30: what the soldiers carried out of the houses of Moscow in 1812 (Ségur, 1826, t. II, p. 59: fires fed with mahogany furniture, windows and
+   gilded doors, men in armchairs or lying on sofas of silk). The forms: the common ones of a rich house of 1800–1812, no measured piece ———— */
+const GILT = 0xb08a3c, SILK_BLUE = 0x5a7490, SILK_RED = 0x8e3a34, CHAR = 0x17120f;
+/** a sabre leg of the Empire: bent out to its foot, square, a gilt sock at its end */
+function sabreLeg(k: Kit, x: number, z: number, h: number, out: number, color = MAHOGANY): void {
+  const N = 5, at = (i: number): V3 => { const v = i / N; return [x, h * (1 - v), z + out * v * v]; };
+  for (let i = 0; i < N; i++) {
+    const a = at(i), b = at(i + 1), l = Math.hypot(b[1] - a[1], b[2] - a[2]), w = 0.05 - 0.022 * (i / N);
+    k.put(new RoundedBoxGeometry(w, l + 0.008, w, 1, 0.007), i === N - 1 ? GILT : color, [x, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], [Math.atan2(b[2] - a[2], b[1] - a[1]) + Math.PI, 0, 0]);
+  }
+}
+/** a gilt rosette with its ring, flat on a face towards −z */
+const rosette = (k: Kit, r: number, at: V3, turn = 0): void => { k.cyl(r, r, 0.012, GILT, at, [H, 0, turn], 14).put(new THREE.SphereGeometry(r * 0.5, 8, 6), GILT, [at[0], at[1], at[2] - 0.008]); };
+/** a mahogany armchair of about 1805: sabre legs, a silk seat, arms on turned fronts, a back rolled over at the top; mud up its feet */
+export function armchairEmpireGeometry(): THREE.BufferGeometry {
+  const k = new Kit();
+  for (const x of [-0.27, 0.27]) { sabreLeg(k, x, -0.25, 0.36, -0.07); sabreLeg(k, x, 0.25, 0.36, 0.12); }
+  for (const z of [-0.26, 0.26]) plank(k, 0.6, 0.075, 0.045, MAHOGANY, [0, 0.375, z]);
+  for (const x of [-0.28, 0.28]) plank(k, 0.045, 0.075, 0.52, MAHOGANY, [x, 0.375, 0]);
+  soft(k, 0.53, 0.1, 0.52, 0.04, SILK_RED, [0, 0.44, -0.005], 0.022);
+  for (let i = -2; i <= 2; i++) soft(k, 0.022, 0.102, 0.5, 0.008, 0xc7a75a, [i * 0.1, 0.4425, -0.005], 0.022);
+  for (const x of [-0.27, 0.27]) {
+    plank(k, 0.045, 0.56, 0.05, MAHOGANY, [x, 0.66, 0.285], [0.16, 0, 0]);
+    k.lathe([[0.001, 0], [0.022, 0], [0.016, 0.03], [0.026, 0.08], [0.02, 0.16], [0.028, 0.2], [0.02, 0.23]], MAHOGANY, [x, 0.41, -0.23], 0, 10);
+    plank(k, 0.055, 0.035, 0.5, MAHOGANY, [x, 0.655, 0.01]);
+    k.put(new THREE.SphereGeometry(0.036, 12, 8), GILT, [x, 0.66, -0.25]);
+    rosette(k, 0.026, [x, 0.375, -0.288]);
+  }
+  soft(k, 0.47, 0.34, 0.07, 0.03, SILK_RED, [0, 0.71, 0.288], 0.01, [0.16, 0, 0]);
+  k.cyl(0.034, 0.034, 0.62, MAHOGANY, [0, 0.93, 0.345], [0, 0, H], 14);
+  for (const x of [-0.313, 0.313]) k.cyl(0.026, 0.026, 0.012, GILT, [x, 0.93, 0.345], [0, 0, H], 12);
+  return k.done();
+}
+/** a sofa of the same years, a «canapé» in silk: two scrolled ends, a low back with a gilt garland's rosettes, a bolster at each end, 1,95 m */
+export function sofaEmpireGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), W = 1.95;
+  for (const x of [-0.84, 0.84]) { sabreLeg(k, x, -0.27, 0.3, -0.08); sabreLeg(k, x, 0.27, 0.3, 0.09); }
+  plank(k, W - 0.14, 0.1, 0.05, MAHOGANY, [0, 0.33, -0.31]); plank(k, W - 0.14, 0.1, 0.05, MAHOGANY, [0, 0.33, 0.31]);
+  for (const x of [-0.7, 0, 0.7]) rosette(k, 0.032, [x, 0.33, -0.342]);
+  soft(k, W - 0.24, 0.13, 0.62, 0.05, SILK_BLUE, [0, 0.41, -0.005], 0.026);
+  soft(k, W - 0.26, 0.36, 0.09, 0.04, SILK_BLUE, [0, 0.66, 0.3], 0.012, [0.12, 0, 0]);
+  k.cyl(0.032, 0.032, W - 0.2, MAHOGANY, [0, 0.86, 0.335], [0, 0, H], 14);
+  for (const s of [-1, 1]) {
+    /* the end: a board that swings out and rolls over, upholstered within */
+    for (let i = 0; i < 6; i++) { const v = i / 5, x = s * (0.83 + 0.13 * v * v), y = 0.4 + 0.075 * i; plank(k, 0.05, 0.085, 0.62, i % 5 ? SILK_BLUE : MAHOGANY, [x, y, 0], [0, 0, -s * 0.5 * v]); }
+    k.cyl(0.055, 0.055, 0.64, MAHOGANY, [s * 0.985, 0.815, 0], [H, 0, 0], 18).cyl(0.034, 0.034, 0.652, GILT, [s * 0.985, 0.815, 0], [H, 0, 0], 14);
+    k.cyl(0.075, 0.075, 0.54, SILK_BLUE, [s * 0.74, 0.545, -0.01], [H, 0, 0], 16).cyl(0.02, 0.02, 0.56, GILT, [s * 0.74, 0.545, -0.01], [H, 0, 0], 8);
+  }
+  return k.done();
+}
+/** a leaf of a white door with gilded mouldings, torn off its hinges: it lies on the ground, its far end (−z) up in the fire and charred */
+export function doorGiltGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), L = 2.1, W = 0.78, tilt = 0.09, y = (z: number): number => 0.03 + Math.tan(tilt) * (L / 2 - z), WHITE = 0xcfc8b8;
+  const on = (w: number, h: number, d: number, c: number, x: number, z: number, up = 0): void => { plank(k, w, h, d, c, [x, y(z) + up, z], [tilt, 0, 0]); };
+  on(W, 0.045, L - 0.42, WHITE, 0, 0.21); on(W - 0.02, 0.043, 0.24, 0x4a3a2c, 0, -0.75); on(W - 0.12, 0.038, 0.22, CHAR, 0.02, -0.95);
+  /* two sunk panels, each in its gilt moulding */
+  for (const [z, l] of [[0.62, 0.62], [-0.2, 0.7]] as const) {
+    for (const x of [-0.25, 0.25]) on(0.022, 0.02, l, GILT, x, z, 0.028);
+    for (const d of [-l / 2, l / 2]) on(0.52, 0.02, 0.022, GILT, 0, z + d, 0.028);
+    on(0.42, 0.006, l - 0.1, 0xdcd5c4, 0, z, 0.026);
+    k.put(new THREE.TorusGeometry(0.06, 0.01, 6, 18).rotateX(H), GILT, [0, y(z) + 0.036, z], [tilt, 0, 0]);
+  }
+  k.put(new THREE.SphereGeometry(0.028, 10, 8), BRASS, [W / 2 - 0.06, y(0.2) + 0.05, 0.2]);
+  /* the splinters where the hinges were */
+  for (const z of [0.85, -0.45]) for (let i = 0; i < 3; i++) plank(k, 0.05 + 0.02 * i, 0.012, 0.014, BIRCH, [-W / 2 - 0.02, y(z) + 0.005 * i, z + 0.02 * i], [0, 0.3 * i - 0.2, 0.12]);
+  return k.done();
+}
+/** a chair of the 1780s under a cover of unbleached linen: the cover falls in folds to a hand's breadth over the floor, tapes tied behind; gilt feet show */
+export function chairSheetedGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), CLOTH = 0xd2c9b4, N = 44;
+  for (const x of [-0.2, 0.2]) for (const z of [-0.19, 0.2]) k.lathe([[0.001, 0], [0.013, 0], [0.018, 0.02], [0.014, 0.05], [0.024, 0.14]], GILT, [x, 0, z], 0, 9);
+  /* the skirt: a squarish ring from the seat's edge down, wider and more pleated at the hem */
+  const ring = (y0: number, y1: number, w: number, d: number, out: number, pleat: number, z: number, c: number): void => {
+    const M = 7, pos: number[] = [], idx: number[] = [];
+    for (let j = 0; j <= M; j++) for (let i = 0; i <= N; i++) {
+      const v = j / M, a = (i / N) * Math.PI * 2, cx = Math.cos(a), sx = Math.sin(a), sq = (q: number): number => Math.sign(q) * Math.abs(q) ** 0.42, f = 1 + out * v + pleat * v * Math.sin(a * 13) + 0.4 * pleat * v * Math.sin(a * 7 + 1);
+      pos.push(sq(cx) * w * f, y0 + (y1 - y0) * v + 0.006 * Math.sin(a * 13) * v, z + sq(sx) * d * f);
+    }
+    for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const p = j * (N + 1) + i; idx.push(p, p + 1, p + N + 1, p + 1, p + N + 2, p + N + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); k.put(g, c, [0, 0, 0]);
+  };
+  ring(0.47, 0.12, 0.245, 0.24, 0.07, 0.028, 0, CLOTH);
+  soft(k, 0.49, 0.07, 0.48, 0.03, CLOTH, [0, 0.47, 0], 0.022);
+  /* the back under its cover: an oval board, the cloth drawn over it and gathered at the sides */
+  const back = new THREE.SphereGeometry(1, 26, 18), p = back.getAttribute('position');
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, Math.sign(x) * Math.abs(x) ** 0.7 * 0.235, y * 0.27 * (y < 0 ? 1.12 : 1), Math.sign(z) * Math.abs(z) ** 0.8 * 0.045 + 0.008 * Math.sin(y * 9 + x * 4)); }
+  back.computeVertexNormals(); k.put(back, CLOTH, [0, 0.74, 0.225], [0.13, 0, 0]);
+  for (const s of [-1, 1]) for (const y of [0.56, 0.72]) k.put(new THREE.TorusGeometry(0.02, 0.004, 5, 12), 0xb9ae96, [s * 0.05, y, 0.275], [0, 0.3 * s, 0.6 * s]).stick([s * 0.02, y - 0.01, 0.276], [s * 0.05, y - 0.09, 0.285], 0.0045, 0.003, 0xb9ae96, 5);
+  return k.done();
+}
+/** a heap of cashmere shawls and Siberian furs thrown down on the wet straw: soft folded lengths one over another, a fringe, a striped border */
+export function shawlHeapGeometry(): THREE.BufferGeometry {
+  const k = new Kit();
+  const fold = (w: number, d: number, h: number, c: number, at: V3, turn: number, seed: number, fur = 0): void => {
+    const g = new THREE.SphereGeometry(1, 26, 12, 0, Math.PI * 2, 0, Math.PI / 2), p = g.getAttribute('position');
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = 1 + 0.1 * Math.sin(a * 3 + seed) + 0.05 * Math.sin(a * 7 + seed * 2), q = 1 + 0.16 * Math.sin(x * 7 + seed) * (1 - y) + 0.1 * Math.sin(z * 9 + x * 3 + seed) + fur * 0.12 * Math.sin(i * 12.9898);
+      p.setXYZ(i, Math.sign(x) * Math.abs(x) ** 0.8 * w * r, y ** 0.7 * h * q, Math.sign(z) * Math.abs(z) ** 0.8 * d * r);
+    }
+    g.computeVertexNormals(); k.put(g, c, at, [0, turn, 0]);
+  };
+  fold(0.52, 0.36, 0.13, 0x6b4a34, [0, 0, 0], 0.2, 1, 1); fold(0.4, 0.3, 0.12, 0x9a3a2e, [-0.12, 0.07, 0.03], 0.9, 3); fold(0.34, 0.22, 0.1, 0xd8ccb0, [0.2, 0.09, -0.06], -0.4, 5); fold(0.24, 0.2, 0.1, 0x2f4a5a, [-0.02, 0.16, 0.02], 0.3, 7);
+  /* the border of the light shawl, its palms in two colours, and the fringe on the ground */
+  for (let i = 0; i < 9; i++) { const a = -0.9 + i * 0.22; k.put(new THREE.SphereGeometry(1, 8, 6).scale(0.02, 0.008, 0.034), i % 2 ? 0x9a3a2e : 0x4a5a34, [0.2 + 0.34 * Math.cos(a - 0.4), 0.12 - 0.02 * Math.abs(i - 4) / 4, -0.06 - 0.2 * Math.sin(a + 0.4)], [0, -a, 0]); }
+  for (let i = 0; i < 16; i++) plank(k, 0.005, 0.004, 0.07, 0xd8ccb0, [0.34 + 0.014 * (i % 3) + 0.01 * i, 0.006, -0.3 + 0.012 * i], [0, 0.5 + 0.1 * Math.sin(i * 3), 0]);
+  return k.done();
+}
+
 /** the kinds of this file (schema 2.23) */
-export const FURNITURE = new Set<string>(['sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung', 'wash-set', 'armchair-silk', 'sofa-silk', 'armchair-modern', 'chair-cane', 'armchair-cane', 'chair-birch', 'chair-cretonne',
+export const FURNITURE = new Set<string>(['armchair-empire', 'sofa-empire', 'door-gilt', 'shawl-heap', 'chair-sheeted', 'sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung', 'wash-set', 'armchair-silk', 'sofa-silk', 'armchair-modern', 'chair-cane', 'armchair-cane', 'chair-birch', 'chair-cretonne',
   'armchair-cretonne', 'armchair-covered', 'couch-cane', 'divan-turkish', 'bed-iron', 'camp-bed', 'table-dining', 'table-oak', 'table-small', 'table-round',
   'table-round6', 'table-octagon', 'table-card', 'table-cloth', 'desk-pedestal', 'desk-office', 'desk-lady', 'buffet', 'cupboard-low', 'wardrobe',
   'bookcase', 'etagere', 'dressing-table', 'washstand', 'flower-stand', 'wheelchair', 'trumeau', 'fireplace', 'piano-covered', 'plank-fence',

@@ -815,6 +815,16 @@ export function peaked(h: number, out: number, seed: number, peak = true): THREE
   return [crown, surface(16, 4, (u, v) => { const a = -Math.PI / 2 + (u - 0.5) * 2.1, c = Math.cos(a), s = Math.sin(a), q = 1 + 0.42 * v * Math.cos((u - 0.5) * Math.PI) ** 0.6; return [c * 0.093 * q, 0.05 - 0.02 * v, 0.002 + s * 0.109 * q]; }, () => 0.7, { open: true })];
 }
 
+/** A strip of linen wound three times about the brow, each turn a little askew over the last, its end tucked in over the ear; the last piece is
+ *  the stain that came through (schema 2.30, `Wears.bound`). At the height of a cap's band, clear of the hair. */
+export function bandage(seed: number): THREE.BufferGeometry[] {
+  const lean = Math.sin(seed) > 0 ? 1 : -1, turn = (tilt: number, back: number, out: number, y0: number, from = 0, span = 1): THREE.BufferGeometry => surface(Math.max(8, Math.round(34 * span)), 5, (u, v) => {
+    const [c, s] = round(from + u * span), r = 1 + out + 0.035 * Math.sin(v * Math.PI) ** 0.5 + 0.006 * Math.sin(u * 40 + seed) * v;
+    return [c * 0.0935 * r, y0 + 0.034 * (v - 0.5) + tilt * lean * c * 0.09 + back * s * 0.1, 0.002 + s * 0.1095 * r];
+  }, (_u, v) => 0.8 + 0.2 * Math.sin(v * Math.PI), { open: true });
+  return [turn(0.1, 0.12, 0.03, 0.062), turn(-0.12, 0.05, 0.055, 0.076), turn(0.03, -0.05, 0.075, 0.048), turn(0.03, -0.05, 0.085, 0.05, lean > 0 ? 0.62 : 0.8, 0.07)];
+}
+
 /** The stiff top of a tall boot: high before the knee, cut low behind it so that the leg can bend. */
 export function bootTop(x: number, z: number, knee: number, bent = false): THREE.BufferGeometry {
   return surface(20, 7, (u, v) => {

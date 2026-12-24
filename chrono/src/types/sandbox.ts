@@ -48,7 +48,9 @@
    leave): the furniture of the Tauride palace's halls and rooms of 1906–1918 (`Clutter`, field3d/room/halls.ts); additive. Schema 2.27 (24 Dec 2026,
    H-21; the same leave): the worn furniture of a communal flat of 1922 (`Clutter` 'sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung',
    'wash-set'); additive. Schema 2.28 (24 Dec 2026, H-23; the same leave): a title and a line of its own for a house one goes into
-   (`RoomSpace.about`); additive. Schema 2.29 (24 Dec 2026, H-25; the same leave): small stories that go on by themselves (`Figure.part`); additive. A module
+   (`RoomSpace.about`); additive. Schema 2.29 (24 Dec 2026, H-25; the same leave): small stories that go on by themselves (`Figure.part`); additive. Schema 2.30
+   (24 Dec 2026, H-26; the same leave): furniture of a rich house of 1812 by a soldiers' fire (`Clutter` 'armchair-empire', 'sofa-empire', 'door-gilt', 'shawl-heap', 'chair-sheeted'), a bandage
+   (`Wears.bound`), a gun's charge in the hands (`Prop` 'charge'), what is seen from a room's windows (`RoomSpace.sees`); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -60,9 +62,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.29' as const;
-/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11), 2.25 (H-22), 2.26 (R-18), 2.27 (H-21), 2.28 (H-23) and 2.29 (H-25) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.30' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11), 2.25 (H-22), 2.26 (R-18), 2.27 (H-21), 2.28 (H-23), 2.29 (H-25) and 2.30 (H-26) only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', '2.29', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -113,6 +115,8 @@ export interface RoomSpace {
   /** 2.28: the title and the line one reads on entering, where this space is a place of its own (a house one goes into from a square): in place of the
    *  scene's title and lede while one is here; `place` where it is not the scene's */
   about?: { title: string; place?: string; lede: Sourced };
+  /** 2.30: the open spaces under the windows of an interior: from the room their people are seen too */
+  sees?: Id[];
   /** doors to other spaces: where one stands to pass, and which space it opens */
   doors: { to: Id; at: [number, number]; label: string }[];
 }
@@ -418,6 +422,8 @@ export interface Wears {
   kit?: 'off';
   /** 2.25: a sabre in its scabbard at the left hip, on a waist belt */
   sabre?: true;
+  /** 2.30: bandaged: a strip of linen wound round the head (under no hat) or round the left arm above the elbow */
+  bound?: ('head' | 'arm')[];
 }
 /** 2.19: the doings a figure knows how to move in (field3d/room/acts.ts); one it has no movement for is done by standing and looking on. */
 export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hold' | 'read' | 'read-aloud' | 'listen' | 'write' | 'type' | 'phone' | 'argue' | 'talk'
@@ -427,7 +433,9 @@ export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hol
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
   | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none'
   /* 2.24: nothing is drawn: a casket of the scene's own things lies in both hands, one under it, one at its side */
-  | 'casket';
+  | 'casket'
+  /* 2.30: a round of canister with its bag of powder, carried in both hands before the breast */
+  | 'charge';
 export interface Doing {
   act: Act;
   /** what is done, in a line, with its source; a guess from the surroundings says so (`evidence: 'reconstruction'`) */
@@ -541,6 +549,10 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'plank-fence'
   /* 2.27: an old sofa and an armchair in torn oilcloth, a bentwood chair, coats on nails, a basin and a jug (a communal flat of 1922) */
   | 'sofa-worn' | 'armchair-worn' | 'chair-vienna' | 'coats-hung' | 'wash-set'
+  /* 2.30: carried out of the houses of Moscow in 1812 to the soldiers' fires (Ségur, 1826, t. II, p. 59): a mahogany armchair, a silk sofa, a gilded door
+     with one end in the fire, a heap of shawls and furs */
+  | 'armchair-empire' | 'sofa-empire' | 'door-gilt' | 'shawl-heap'
+  /* 2.30: a chair of a palace under its linen cover */ | 'chair-sheeted'
   /* 2.21: pictures on a wall painted by us in a general way (furniture.ts): a forest landscape in a gilt frame or a black carved one, a canvas
      of unnamed subject under dark varnish */
   | 'painting-wood' | 'painting-wood-black' | 'painting-varnish'
