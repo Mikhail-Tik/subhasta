@@ -237,6 +237,10 @@ const fabric: FabricPart[] = [
    at its edges; a lane is left for the car to move off to the west (Krupskaya: «цепь из рабочих и работниц, охраняющих путь») */
 const hash1 = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const CAR: [number, number] = [0, -1];
+/* R-16: the sailor of the first row holds the banner: its staff stands before him, 0.19 m out, where the hands of `hold` close (acts.ts) */
+const SAILOR: [number, number] = [-2.6, 7.4], SAILOR_TURN = facing(SAILOR, CAR);
+const BEARER = (p: [number, number], turn: number, y = 0): [number, number, number] =>
+  [Math.round((p[0] - Math.sin((turn * Math.PI) / 180) * 0.19) * 1000) / 1000, y, Math.round((p[1] - Math.cos((turn * Math.PI) / 180) * 0.19) * 1000) / 1000];
 const CROWD: [number, number, number, number][] = Array.from({ length: 560 }, (_, i): [number, number, number, number] => {
   const r = 4.8 + Math.pow(hash1(i + 0.31), 0.7) * 36, a = (hash1(i + 7.7) - 0.5) * 2.9;
   const x = CAR[0] + Math.sin(a) * r * 1.15, z = CAR[1] + 3 + Math.cos(a) * r * 0.95;
@@ -331,7 +335,7 @@ export const finlandStation1917: RoomScene = {
   },
   items: [
     {
-      id: 'banner', name: 'Красное знамя', shape: 'banner', space: 'square', at: [-2.25, 0, 7.46], turn: -17, feel: 'cloth', lenses: ['art', 'history'],
+      id: 'banner', name: 'Красное знамя', shape: 'banner', space: 'square', at: BEARER(SAILOR, SAILOR_TURN), turn: Math.round(SAILOR_TURN + 45), feel: 'cloth', lenses: ['art', 'history'],
       caption: yes('«Красные знамена, почетный караул из кронштадтских моряков… броневики» — так Крупская запомнила эту ночь.', at('krupskaya1989', 'с. 228')),
       detail: yes('Ещё в Белоострове поезд ждали на перроне рабочие Сестрорецкого оружейного завода — «под сенью широкого красного знамени». Они пришли пешком за несколько вёрст и на руках пронесли Ленина в зал станции.',
         at('raskolnikov1925', 'с. 53')),
@@ -486,8 +490,10 @@ export const finlandStation1917: RoomScene = {
       note: ours('Работницы обсуждают речь.', 'На станции в Белоострове Ленина встречали и работницы (Крупская, 1989, с. 228); на площади — допущение.', at('krupskaya1989', 'с. 228')) },
     { id: 'woman3', space: 'square', dress: 'dress-1917', pose: 'stand', at: [17, 23.6], turn: facing([17, 23.6], [15.6, 21.6]), palette: [0x3a3c48, 0xe0d8c8, 0x8a5a2a], height: 1.58,
       note: ours('Работница в платке.', 'Допущение по облику толпы 1917 года.') },
-    { id: 'sailor1', space: 'square', dress: 'sailor-1917', pose: 'stand', at: [-2.6, 7.4], turn: facing([-2.6, 7.4], CAR), palette: [0x1c1f26, 0x1c1f26, 0xe8e4da], height: 1.8,
-      note: ours('Матрос у броневика.', 'Луч прожектора выхватывал «рабочих, солдат, матросов» (Троцкий, т. 1, с. 331); места фигур наши.', at('trotsky1931', 'с. 331', 'S')) },
+    { id: 'sailor1', space: 'square', dress: 'sailor-1917', pose: 'stand', at: SAILOR, turn: SAILOR_TURN, palette: [0x1c1f26, 0x1c1f26, 0xe8e4da], height: 1.8,
+      note: ours('Матрос у броневика.', 'Луч прожектора выхватывал «рабочих, солдат, матросов» (Троцкий, т. 1, с. 331); места фигур наши.', at('trotsky1931', 'с. 331', 'S')),
+      does: [{ act: 'hold', holds: 'banner', goal: 'Стоит со знаменем в первом ряду и слушает Ленина с броневика.',
+        note: once('Держит древко красного знамени.', 'Крупская: «Красные знамена, почетный караул из кронштадтских моряков» (с. 228). Кто держал знамя, она не пишет: матрос-знаменосец — наш.', at('krupskaya1989', 'с. 228')) }] },
     { id: 'student', space: 'square', dress: 'suit-1917', pose: 'read', at: [12.4, 26.8], turn: facing([12.4, 26.8], [0, 0]), palette: [0x3a3c40, 0x2c2e32, 0xe8e4da], height: 1.75,
       note: ours('Человек в пальто разбирает при свете фонаря листовку.', 'Допущение: среди рабочих и солдат были и люди в штатском (Суханов, Раскольников ехали с вокзала трамваем — Раскольников, 1925, с. 55).', at('raskolnikov1925', 'с. 55')) },
     { id: 'cabman', space: 'square', dress: 'peasant-19c', pose: 'stand', at: [-28.6, 33.8], turn: 20, palette: [0x2a2622, 0x3a3430, 0x6a4a2a], height: 1.7,
@@ -575,6 +581,6 @@ export const finlandStation1917: RoomScene = {
     'Факелов в прочитанных источниках нет — поэтому в сцене их нет. Военный оркестр (Троцкий, т. 1, с. 331) не показан: у фигур нет инструментов, а движок не играет музыки.',
     'Записки Суханова, кн. 3 (Финляндский вокзал), на archive.org не найдены: его слова даны по выдержке у Троцкого (отметка S). Сам текст «Апрельских тезисов» и речи с броневика здесь не воспроизводится.',
     'Шествие к дворцу Кшесинской и речь с его балкона не показаны: это другое место той же ночи (Раскольников, с. 55—56; Крупская, с. 228).',
-    'Красное знамя стоит на крестовине у правой руки матроса в первом ряду: кто держал знамёна на площади, очевидцы не пишут, а нести знамя фигуры не умеют.',
+    'Красное знамя держит матрос в первом ряду (R-16): древко упёрто крестовиной в мостовую, руки на древке. Кто держал знамёна на площади, очевидцы не пишут — знаменосец наш.',
   ],
 };
