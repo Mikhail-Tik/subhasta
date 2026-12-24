@@ -17,7 +17,8 @@ import { cameo, PersonCard } from './personcard';
 import { scenesRead, type SceneFile } from '../core/scenes';
 
 export interface FigurePick { kind: 'person' | 'unit' | 'event' | 'scene' | 'moment' | 'here'; id: string }
-interface Mark { key: string; pick: FigurePick; el: HTMLButtonElement; rank: number; w: number; h: number; shown: boolean; x: number; y: number; scale: number }
+/** `sized`: w and h are the mark's own, measured; until then they are a guess from its words (A-29) */
+interface Mark { key: string; pick: FigurePick; el: HTMLButtonElement; rank: number; w: number; h: number; sized: boolean; shown: boolean; x: number; y: number; scale: number }
 
 /* the leaders who are always marked, and those marked only from near */
 const FIRST = new Set(['napoleon', 'alexander-i', 'kutuzov']);
@@ -76,7 +77,9 @@ export class Figures {
       el.addEventListener('pointerdown', (e) => e.stopPropagation());
       this.root.append(el);
       const r = el.getBoundingClientRect();
-      m = { key, pick, el, rank, w: r.width || 80, h: r.height || 20, shown: false, x: 0, y: 0, scale: 1 };
+      /* A-29: a mark made while the globe's layer is not laid out measures 0 wide; it was taken as 80 px, so a long column's name
+         («3-й армейский корпус · Ней», ~190 px) lay over the fight next to it («Смоленск»). Until it is measured, guess from its words */
+      m = { key, pick, el, rank, w: r.width || 22 + label.length * 7.4, h: r.height || 20, sized: r.width > 0, shown: false, x: 0, y: 0, scale: 1 };
       this.marks.set(key, m);
     }
     return m;
@@ -167,6 +170,8 @@ export class Figures {
       const p = this.v.clone().project(camera);
       const x = (p.x + 1) / 2 * width, y = (1 - p.y) / 2 * height + (dy ?? 0);
       if (p.z > 1 || x < 8 || x > width - 8 || y < 8 || y > height - 8) continue;
+      /* A-29: a mark not yet measured is measured once it can be (its layer laid out), before it claims its room */
+      if (!m.sized) { const r = m.el.getBoundingClientRect(); if (r.width) { m.w = r.width; m.h = r.height; m.sized = true; } }
       const k = m.scale, box: Box = { x: x - 6, y: y - (m.h * k) / 2, w: m.w + 10 + (k - 1) * 26, h: m.h * k };
       /* where the scene's own place wants its room, whether or not it gets it: the flags of the next frame leave it free */
       if (m.key === whereKey) scenePlace.box = { x: box.x - 6, y: box.y - 6, w: box.w + 12, h: box.h + 12 };
@@ -183,6 +188,6 @@ export class Figures {
     return taken;
   }
 
-  measure(): void { for (const m of this.marks.values()) { const r = m.el.getBoundingClientRect(); if (r.width) { m.w = r.width; m.h = r.height; } } }
+  measure(): void { for (const m of this.marks.values()) { const r = m.el.getBoundingClientRect(); if (r.width) { m.w = r.width; m.h = r.height; m.sized = true; } } }
   dispose(): void { for (const m of this.marks.values()) m.el.remove(); this.marks.clear(); this.card.dispose(); removeEventListener('keydown', this.onKey); }
 }
