@@ -47,3 +47,12 @@ export function lowOver(lat: number, lng: number, like: Pose | null, towards = I
   const distance = Math.max(LOWEST_KM, Math.min(RISE_FROM_KM, towards * 0.3));
   return { lat, lng, distance, pitch: 64, bearing: like?.bearing ?? 0, fov: like?.fov ?? 35 };
 }
+
+/** How much of its time a dive spends on one frame, in seconds. A frame counts at most a tenth of a second, so that one late frame
+ *  (a file parsed, a shader made) never throws the camera forward. A computer that draws every frame later than a quarter of a second
+ *  (no graphics card) would then sit through some thirty of them, minutes in all: from the third slow frame in a row the dive goes by
+ *  the clock on the wall, half a second a frame at the most. `real` — since the frame before; `slow` — late frames in a row. */
+export const SLOW_FRAME = 0.25;
+export function diveStep(dt: number, real: number, slow: number): number {
+  return slow >= 3 ? Math.max(Math.min(0.1, dt), Math.min(0.5, real)) : Math.min(0.1, dt);
+}

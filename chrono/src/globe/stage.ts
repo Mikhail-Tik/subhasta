@@ -30,7 +30,7 @@ import { Spots, spotsOf, type Spot } from './spots';
 import { OPEN_ALL, Threads } from './threads';
 import { EARTH_RADIUS_KM, PALETTE } from './tokens';
 import { Pace, SizeLater } from '../field3d/shared/quality';
-import { diveAt, lowOver, springStep } from './flight';
+import { diveAt, diveStep, lowOver, SLOW_FRAME, springStep } from './flight';
 
 export interface StageOptions {
   textures: string; rivers: RiverData; labels: HTMLElement;
@@ -106,7 +106,7 @@ export class Stage {
   /* «Облёт»: the viewer's own pose (want) and the one drawn (now), brought together on a spring; `rise` for a flight to a place */
   private free: { want: Pose; now: Pose; tau: number; rise: boolean } | null = null;
   /** the dive to a 1:1 scene (`dive`): a scripted flight from the pose drawn to a few kilometres over the place */
-  private diving: { from: Pose; to: Pose; t: number; span: number; film: boolean; done: () => void } | null = null;
+  private diving: { from: Pose; to: Pose; t: number; last: number; slow: number; span: number; film: boolean; done: () => void } | null = null;
   /** the pose of the last frame before the screen's own allowances (a tall screen's wider lens): where free flight starts */
   private lastRaw: Pose | null = null;
   private readonly probe = new THREE.PerspectiveCamera(35, 1, 0.004, 400);
@@ -331,7 +331,7 @@ export class Stage {
     const from: Pose = { ...f.now }, to: Pose = { lat, lng, distance: FREE_MIN_KM, pitch: 64, bearing: from.bearing, fov: from.fov };
     this.diving?.done();
     Object.assign(f.want, to);
-    return new Promise((done) => { this.diving = { from, to, t: 0, span: ms, film, done }; });
+    return new Promise((done) => { this.diving = { from, to, t: 0, last: 0, slow: 0, span: ms, film, done }; });
   }
   /** A dive given up on its way (the place was not wanted after all): the camera goes back, on the spring every flight takes and
    *  from where it is, to where the dive began — the film's line if the film had the camera, the viewer's own pose if he did. */
@@ -385,7 +385,9 @@ export class Stage {
     const d = this.diving;
     if (d) {
       /* the dive, on its own clock: one curve from the pose it began at to the place (globe/flight.ts) */
-      d.t += Math.min(0.1, dt) * 1000;
+      const now = performance.now(), real = d.last ? (now - d.last) / 1000 : dt;
+      d.last = now; d.slow = real > SLOW_FRAME ? d.slow + 1 : 0;
+      d.t += diveStep(dt, real, d.slow) * 1000;
       const u = clamp(d.t / d.span);
       diveAt(d.from, d.to, u, c);
       if (u >= 1) { Object.assign(c, d.to); Object.assign(g, d.to); this.diving = null; d.done(); }
