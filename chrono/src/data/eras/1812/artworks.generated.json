@@ -355,6 +355,24 @@
   }
  },
  {
+  "id": "loc-corsican-bloodhound-1813",
+  "kind": "print",
+  "label": {
+   "maker": "Элмс (в записи «[Elmes]»)",
+   "title": "The Corsican bloodhound, beset by the bears of Russia",
+   "dateLabel": "7 марта 1813",
+   "medium": "Гравюра, раскрашенная («Price One Shilling Coloured»); изд. Томас Тегг, Чипсайд, 111",
+   "collection": "Библиотека Конгресса, отдел эстампов и фотографий (British Cartoon Prints Collection)",
+   "inventory": "PC 1 - 12024 (A size)",
+   "city": "Лондон"
+  },
+  "provenance": {
+   "sourceId": "loc-british-cartoons",
+   "citationDetail": "шифр PC 1 - 12024 (A size) [P&P]; каталог Джордж, т. 9, № 12024",
+   "certainty": "V"
+  }
+ },
+ {
   "id": "c10-faber-moskwa-25-sept",
   "kind": "drawing",
   "label": {

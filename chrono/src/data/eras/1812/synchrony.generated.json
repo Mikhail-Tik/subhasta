@@ -10252,6 +10252,33 @@
   ]
  },
  {
+  "id": "loc-corsican-bloodhound-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-03-07",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Лондонский лист: «Корсиканская ищейка» бежит от русских медведей",
+  "context": "7 марта 1813 года Томас Тегг выпускает в Чипсайде раскрашенный лист: пёс с головой Наполеона в треуголке бежит по снегу, к хвосту привязана битая кастрюля с надписью «Moskow Tin-Kettle», а за ним — медведи России.",
+  "provenance": {
+   "sourceId": "loc-british-cartoons",
+   "citationDetail": "шифр PC 1 - 12024 (A size) [P&P]; каталог Джордж, т. 9, № 12024",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Чипсайд",
+   "coord": {
+    "lat": 51.5139,
+    "lng": -0.0925
+   }
+  },
+  "artworkId": "loc-corsican-bloodhound-1813"
+ },
+ {
   "id": "napoleon-trianon-risees-1813",
   "chapterId": "campaign-1813",
   "date": {
@@ -10323,6 +10350,41 @@
   }
  },
  {
+  "id": "farington-hamburg-free-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-03-31",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Лондон за обедом: Гамбург «снова свободен»",
+  "context": "31 марта 1813 года, Лондон. Две недели назад в Гамбург вошли казаки Теттенборна. За обедом у художника Джозефа Фарингтона его гость Смёрк ликует, а другой гость, Оффли, как и зимой, не рад переменам.",
+  "excerpt": {
+   "text": "We had some conversation respecting the progress of the Russians in Germany, in which Smirke took the principal part, and expressed the strongest feeling of joy at Hamburgh having again become free. He afterwards noticed to me that C. Offley, as usual, expressed no satisfaction at the change which had taken place in the fortunes of Buonaparte.",
+   "lang": "en",
+   "speaker": "Дж. Фарингтон",
+   "translation": {
+    "text": "Поговорили об успехах русских в Германии; говорил больше всех Смёрк, он горячо радовался тому, что Гамбург снова свободен. Потом он заметил мне, что Ч. Оффли, как обычно, не выказал никакого удовольствия от перемены в судьбе Бонапарта.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v7",
+   "citationDetail": "т. 7, с. 162–163: запись «March 31.» (с. 162), выдержка — с. 163 под заголовком издателя «Russian Successes»; следующая запись — «April 1.», с. 164",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Шарлотт-стрит у Фицрой-сквер",
+   "coord": {
+    "lat": 51.5203,
+    "lng": -0.1365
+   }
+  }
+ },
+ {
   "id": "kutuzov-dresden-1813",
   "chapterId": "campaign-1813",
   "date": {
@@ -10357,6 +10419,41 @@
    "kutuzov",
    "alexander-i"
   ]
+ },
+ {
+  "id": "gazette-cathcart-hamburg-dresden-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-04-10",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "«Лондонская газета»: русские в Гамбурге и в Дрездене",
+  "context": "10 апреля 1813 года, Лондон. Министерство иностранных дел печатает в «Лондонской газете» донесения посла лорда Кэткарта из главной квартиры Александра I в Калише. Последнее, от 26 марта, сообщает: русские уже на Эльбе.",
+  "excerpt": {
+   "text": "…Hamburgh has been occupied by the Russian forces; Lubeck has opened its gates… Detachments of the Russian army have penetrated to Dresden, which capital they now occupy, Marshal Davoust having retreated across the Elbe, and having destroyed some of the arches of the magnificent bridge at that place.",
+   "lang": "en",
+   "speaker": "лорд Кэткарт, британский посол при русском дворе",
+   "translation": {
+    "text": "…Гамбург занят русскими войсками; Любек открыл ворота… Отряды русской армии проникли до Дрездена и ныне занимают эту столицу, а маршал Даву отступил за Эльбу, разрушив несколько арок великолепного тамошнего моста.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "gentlemans-magazine-1813-05",
+   "citationDetail": "с. 471–473: «Foreign-office, April 10. Dispatches from General Viscount Cathcart, K. T.…»; выдержка — из донесения «Imperial Head Quarters, Kalisch, March 26», с. 472",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  }
  },
  {
   "id": "glinka-dresden-magdalene-1813",
