@@ -278,8 +278,9 @@ await path('back to the globe again', async () => { await toGlobe(); await until
 } else if (set === 'halls') {
   /* R-19: the White hall of the Tauride palace, full of its furniture (R-18): entered at 1:1 in February 1917 and in January 1918,
      looked at from its corner, along its rows and up to the gallery, turned all round and flown over; the Duma of 1906 in it too. */
-  const arrived = (id) => page.waitForFunction((x) => window.__chrono.lesson.placeKey() === `scene:${x}`
-    && Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5 && !document.querySelector('.rm-host[data-arriving]'), id, { timeout: 900000, polling: 500 });
+  /* in: the scene's first frames; its flight down from the sky (seconds a frame here) is cut short by the first view */
+  const arrived = (id) => page.waitForFunction((x) => window.__chrono.lesson.placeKey() === `scene:${x}` && !!window.__chrono.standalone?.see
+    && Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5, id, { timeout: 900000, polling: 500 });
   const resting = async () => {
     let was = '';
     for (let k = 0; k < 90; k++) {
@@ -294,7 +295,7 @@ await path('back to the globe again', async () => { await toGlobe(); await until
     return window.__chrono.standalone.see({ mode: 'room', space, x: from[0], y: from[1], z: from[2], bearing: (Math.atan2(dx, -dz) * 180) / Math.PI, tilt: (Math.atan2(dy, Math.hypot(dx, dz)) * 180) / Math.PI, lens: 50 });
   }, [space, from, t]);
   const hall = async (id, name, views) => {
-    await path(`1:1 ${id}: in`, async () => { await page.evaluate((h) => { location.hash = '#ground-' + h; }, id); await arrived(id); await resting(); });
+    await path(`1:1 ${id}: in`, async () => { await page.evaluate((h) => { location.hash = '#ground-' + h; }, id); await arrived(id); await look(views[0][1], views[0][2], views[0][3]); await resting(); });
     for (const [label, space, from, t] of views) {
       await path(`${name}: ${label}`, async () => { await look(space, from, t); await resting(); await settle(6000); });
     }

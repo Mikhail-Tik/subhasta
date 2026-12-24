@@ -31,22 +31,16 @@ const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced
    the Catherine hall with its rows of columns; then the dome's block and the portico, the court, the railing, the street. Propper: the
    deputies signed the promise «в полуоткрытый зал, помещающийся позади трибуны и министерских лож и отделенный от зала заседаний
    рядом колонн» (p. 19) — the screen between the two halls is a colonnade. All measures are ours (fabric.reconstructed). */
-const X0 = -17, X1 = 17, Z0 = -10, Z1 = 16, H = 12.5;           // the hall of sittings
-const GZ = 11.6, GF = 5.2;                                       // the gallery (хоры) over the back of the hall: its front, its floor
-const EX0 = -30, EX1 = 30, EZ0 = -26, EZ1 = -10.6, EH = 12;      // the Catherine hall
-const FZ = -40;                                                  // the palace's front on the court
-const CZ0 = -91, CZ1 = FZ - 1.2;                                 // the court
-const RZ = -92.5;                                                // the railing on the street
-const SZ0 = -114, SZ1 = -94;                                     // the Shpalernaya
-const C: [number, number] = [0, -6.4];                           // the centre of the amphitheatre's rows
+/* the hall of sittings, its amphitheatre in steps, the boxes, the gallery and the balustrade: one model for the three scenes in this
+   hall (tauride-hall.ts) */
+import { X0, X1, Z0, Z1, H, GZ, GF, EX0, EX1, EZ0, EZ1, EH, FZ, CZ0, CZ1, RZ, SZ0, SZ1, C, TRIB, MBOX, SBOX, SEATS, SEAT_AT, DESK_AT, seatAt, facing,
+  whiteHall, onTheSteps, type HallLook } from './tauride-hall';
 
-const WALL = 0xeeeae0, CREAM = 0xe6dfcf, OAKT = 0x5a3a24, GILT_T = 0xc9a24a, GREEN = 0x3e5a3a, FRONT = 0xe9e4d6;
+const WALL = 0xeeeae0, CREAM = 0xe6dfcf, OAKT = 0x5a3a24, GREEN = 0x3e5a3a, FRONT = 0xe9e4d6;
 const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], tint?: number, glow?: number, turn?: number): FabricPart =>
   ({ kind: 'box', at: [x, y, z], size: [w, h, d], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}), ...(turn ? { turn } : {}) });
 const hash1 = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const r2 = (v: number) => Math.round(v * 100) / 100;
-/** the turn (degrees) that faces a thing standing at `from` towards `to`: its front is −z before the turn */
-const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 
 /** a wall along z at x, from z0 to z1, with tall windows «от пола до потолка» (Tyrkova, p. 263) every `bay` metres */
 function windowWallZ(x: number, z0: number, z1: number, height: number, thick: number, bay: number, ww: number, sill: number, top: number): FabricPart[] {
@@ -68,28 +62,12 @@ function windowWallZ(x: number, z0: number, z1: number, height: number, thick: n
   return out;
 }
 
-/* ———— the rows: arcs of desks round C, open to the south; three aisles (0°, ±42°); a desk and an armchair for each seat ———— */
-const RADII = [4.6, 6.05, 7.5, 8.95, 10.4, 11.85, 13.3, 14.75];
-const AISLES = [0, 42, -42];
-interface Seat { x: number; z: number; turn: number; row: number; deg: number }
-const SEATS: Seat[] = RADII.flatMap((r, row) => {
-  const out: Seat[] = [];
-  const step = (0.98 / r) * (180 / Math.PI);
-  for (let deg = -78; deg <= 78; deg += step) {
-    if (AISLES.some((a) => Math.abs(deg - a) < 2.6 * (6 / r) + 1.1)) continue;
-    const a = (deg * Math.PI) / 180, x = C[0] + Math.sin(a) * (r + 0.55), z = C[1] + Math.cos(a) * (r + 0.55);
-    if (Math.abs(x) > 16.1 || z > GZ - 0.6) continue;
-    out.push({ x: r2(x), z: r2(z), turn: r2(facing([x, z], C)), row, deg });
-  }
-  return out;
-});
-const seatAt = (row: number, deg: number): [number, number] => {
-  const s = SEATS.filter((q) => q.row === row).reduce((b, q) => (Math.abs(q.deg - deg) < Math.abs(b.deg - deg) ? q : b));
-  return [s.x, s.z];
-};
 /* the living figures who sit or stand at their places (people) keep their seats free of the still crowd */
 const MUROMTSEV = seatAt(0, -14), PETRUNKEVICH = seatAt(0, -24), PEASANT_A = seatAt(1, 20), PEASANT_B = seatAt(3, 55), PRIEST_A = seatAt(2, -60),
   PRIEST_B = seatAt(4, -56), WORKER_B = seatAt(3, 12), FROCK = seatAt(1, -8), SUIT = seatAt(2, 30), PEASANT_C = seatAt(5, 30);
+/* the floor before the first row, where the aides of the bailiff go along the rows with their boxes (R-19: the aisles are stairs now,
+   and a walker keeps one height: they walk the front of the rows) */
+const FRONT_ARC = (deg: number): [number, number] => { const a = (deg * Math.PI) / 180; return [r2(C[0] + Math.sin(a) * 3.95), r2(C[1] + Math.cos(a) * 3.95)]; };
 const LIVING: [number, number][] = [MUROMTSEV, PETRUNKEVICH, PEASANT_A, PEASANT_B, PRIEST_A, PRIEST_B, WORKER_B, FROCK, SUIT, PEASANT_C];
 /* the still deputies in the armchairs: Propper — of 436 present «только в амфитеатре для депутатов было свободно несколько десятков
    мест» (pp. 18, 24); a hash leaves about one seat in eight empty */
@@ -97,80 +75,13 @@ const DEPUTIES: [number, number, number][] = SEATS
   .filter((s) => !LIVING.some(([x, z]) => Math.hypot(x - s.x, z - s.z) < 0.4) && hash1(s.x * 1.7 + s.z * 2.9) > 0.13)
   .map((s): [number, number, number] => [s.x, s.z, r2(s.turn + (hash1(s.x + s.z * 3.3) - 0.5) * 24)]);
 
-function rows(): FabricPart[] {
-  const out: FabricPart[] = [];
-  for (const s of SEATS) {
-    const a = (s.deg * Math.PI) / 180, dx = Math.sin(a), dz = Math.cos(a);
-    /* the desk before the seat (towards C) and the armchair under the sitter, its back away from the tribune */
-    out.push(box(r2(s.x - dx * 0.55), 0, r2(s.z - dz * 0.55), 0.94, 0.74, 0.38, 'oak', OAKT, undefined, s.turn));
-    out.push(box(r2(s.x - dx * 0.55), 0.74, r2(s.z - dz * 0.55), 0.98, 0.03, 0.44, 'oak', 0x3e2616, undefined, s.turn));
-    out.push(box(r2(s.x + dx * 0.06), 0, r2(s.z + dz * 0.06), 0.56, 0.44, 0.5, 'cloth', 0x7a2a26, undefined, s.turn));
-    out.push(box(r2(s.x + dx * 0.32), 0.44, r2(s.z + dz * 0.32), 0.56, 0.52, 0.08, 'cloth', 0x7a2a26, undefined, s.turn));
-  }
-  return out;
-}
-
-/* ———— the presidium: the chairman's high tribune against the colonnade, the orator's tribune below it, the table of the secretaries;
-   the boxes left and right of the chairman's place: Mogilyansky — «В ложах слева и справа председательского места помещаются члены
-   Государственного Совета и министры с Горемыкиным во главе» (p. 5); which box was whose is ours ———— */
-const TRIB = { x0: -3, x1: 3, z0: Z0, z1: -7.3, h: 2.0 };
-const MBOX = { x0: -15.6, x1: -8.2, z0: Z0, z1: -6.6, h: 1.1 };   // the ministers' box (west)
-const SBOX = { x0: 8.2, x1: 15.6, z0: Z0, z1: -6.6, h: 1.1 };     // the State Council's box (east)
-function presidium(): FabricPart[] {
-  const out: FabricPart[] = [];
-  /* the chairman's tribune: a stepped oak dais, the high chair, the desk with its green cloth */
-  out.push(box(0, 0, (TRIB.z0 + TRIB.z1) / 2, TRIB.x1 - TRIB.x0, TRIB.h, TRIB.z1 - TRIB.z0, 'oak', OAKT));
-  out.push(box(0, 0, TRIB.z1 + 0.3, TRIB.x1 - TRIB.x0 - 0.6, TRIB.h * 0.5, 0.6, 'oak', 0x4a2e1c));
-  out.push(box(0, TRIB.h, -7.75, 3.4, 0.82, 0.7, 'oak', 0x3e2616), box(0, TRIB.h + 0.82, -7.75, 3.5, 0.03, 0.76, 'cloth', GREEN));
-  out.push(box(0, TRIB.h, -9.0, 0.8, 0.5, 0.7, 'cloth', 0x7a2a26), box(0, TRIB.h + 0.5, -9.4, 0.8, 1.3, 0.12, 'cloth', 0x7a2a26), box(0, TRIB.h + 1.8, -9.4, 0.9, 0.08, 0.16, 'gilt', GILT_T));
-  for (const s of [-1, 1]) out.push(box(s * 1.15, TRIB.h, -9.0, 0.6, 0.46, 0.6, 'cloth', 0x6a2a24), box(s * 1.15, TRIB.h + 0.46, -9.32, 0.6, 1.0, 0.1, 'cloth', 0x6a2a24));
-  out.push(box(0, TRIB.h + 0.85, -7.62, 0.5, 0.01, 0.34, 'paper', 0xe8e2d2));
-  /* the wall of panels behind the chairman (the rest of the north side is the colonnade) */
-  out.push(box(0, 0, Z0 - 0.15, 9, 7.6, 0.3, 'plaster', CREAM), box(0, 7.6, Z0 - 0.12, 9.4, 0.3, 0.36, 'gilt', GILT_T));
-  out.push(box(0, 3.6, Z0 + 0.03, 3.2, 3.6, 0.04, 'cloth', 0x6a2a26), box(0, 7.2, Z0 + 0.05, 3.6, 0.2, 0.06, 'gilt', GILT_T));
-  /* the orator's tribune and the secretaries' long table before it */
-  out.push(box(0, 0, -6.55, 1.5, 1.2, 0.9, 'oak', OAKT), box(0, 1.2, -6.55, 1.6, 0.05, 1.0, 'oak', 0x3e2616));
-  out.push(box(0, 0, -5.35, 5.6, 0.75, 0.95, 'oak', OAKT), box(0, 0.75, -5.35, 5.7, 0.03, 1.0, 'cloth', GREEN));
-  for (const x of [-2.2, -0.9, 0.9, 2.2]) out.push(box(x, 0, -4.55, 0.52, 0.46, 0.5, 'cloth', 0x6a2a24), box(x, 0.46, -4.3, 0.52, 0.5, 0.08, 'cloth', 0x6a2a24));
-  /* the two boxes: a raised floor, a gilt rail on balusters, armchairs */
-  for (const b of [MBOX, SBOX]) {
-    const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
-    out.push(box(cx, 0, cz, b.x1 - b.x0, b.h, b.z1 - b.z0, 'oak', 0x4a2e1c));
-    out.push({ kind: 'colonnade', at: [cx, b.h, b.z1 - 0.1], size: [b.x1 - b.x0, 0.85, 0.06], count: 18, order: 'post', material: 'oak', tint: 0xeee8da });
-    out.push(box(cx, b.h + 0.85, b.z1 - 0.1, b.x1 - b.x0, 0.07, 0.16, 'gilt', GILT_T));
-    out.push({ kind: 'colonnade', at: [b.x0 < 0 ? b.x1 - 0.1 : b.x0 + 0.1, b.h, cz], size: [b.z1 - b.z0, 0.85, 0.06], turn: 90, count: 8, order: 'post', material: 'oak', tint: 0xeee8da });
-    for (let i = 0; i < 6; i++) for (const zz of [-7.6, -8.8]) {
-      const x = b.x0 + 0.9 + i * 1.15;
-      out.push(box(x, b.h, zz, 0.54, 0.44, 0.5, 'cloth', 0x7a2a26), box(x, b.h + 0.44, zz - 0.25, 0.54, 0.6, 0.08, 'cloth', 0x7a2a26));
-    }
-    out.push({ kind: 'stair', at: [b.x0 < 0 ? b.x1 + 0.5 : b.x0 - 0.5, 0, -8.2], size: [0.9, b.h, 1.0], count: 4, material: 'oak', tint: 0x4a2e1c });
-  }
-  return out;
-}
-
-/* ———— the gallery (хоры) over the back of the hall: its floor on columns, the balustrade, benches for the public and for the press
-   Propper: «Для публики отведено на хорах всего несколько десятков мест» (p. 17); Mogilyansky: «В ложах второго яруса публика в
-   очень небольшом количестве» and two boxes for the press (p. 5). The press's place at the gallery's west end is ours ———— */
-function gallery(): FabricPart[] {
-  const out: FabricPart[] = [];
-  out.push(box(0, GF - 0.35, (GZ + Z1) / 2, X1 - X0, 0.35, Z1 - GZ, 'plaster', 0xf2eee4));
-  out.push(box(0, GF, (GZ + Z1) / 2 + 0.3, X1 - X0 - 0.4, 0.02, Z1 - GZ - 0.6, 'parquet'));
-  out.push({ kind: 'colonnade', at: [0, -0.32, GZ + 0.35], size: [X1 - X0 - 1.2, GF - 0.03, 0.55], count: 10, order: 'ionic', material: 'plaster', tint: 0xf4f1e8 });
-  out.push({ kind: 'colonnade', at: [0, GF, GZ + 0.1], size: [X1 - X0 - 0.4, 0.95, 0.07], count: 46, order: 'post', material: 'plaster', tint: 0xf4f1e8 });
-  out.push(box(0, GF + 0.95, GZ + 0.1, X1 - X0 - 0.4, 0.08, 0.22, 'oak', OAKT));
-  /* the benches in three steps (the back ones raised) */
-  for (let k = 0; k < 3; k++) {
-    const z = GZ + 1.0 + k * 1.05, y = GF + k * 0.3;
-    if (k) out.push(box(0, GF, z, X1 - X0 - 0.6, k * 0.3, 1.05, 'oak', 0x4a2e1c));
-    out.push(box(1.5, y, z + 0.1, 26, 0.44, 0.4, 'cloth', 0x6a2a26), box(1.5, y + 0.44, z + 0.34, 26, 0.45, 0.06, 'oak', OAKT));
-  }
-  /* the press: a partition and a long writing board at the west end */
-  out.push(box(-11.6, GF, GZ + 2.2, 0.08, 1.1, 3.4, 'oak', OAKT));
-  out.push(box(-14.2, GF, GZ + 0.75, 4.6, 0.78, 0.5, 'oak', OAKT), box(-14.2, GF + 0.78, GZ + 0.75, 4.7, 0.03, 0.56, 'cloth', GREEN));
-  /* the stair up to the gallery in the hall's south-east corner */
-  out.push({ kind: 'stair', at: [16.0, 0, GZ - 4.2], size: [1.6, GF, 4.0], count: 18, material: 'oak', tint: 0x4a2e1c, turn: 180 });
-  return out;
-}
+/* the hall's look on a spring evening: «весь белый снаружи и внутри» (Tyrkova, p. 263), its tall windows full of daylight; the hall
+   itself — floor, steps, dais, boxes, gallery, balustrade — is tauride-hall.ts's */
+const LOOK: HallLook = { wall: WALL, cream: CREAM, stucco: 0xf4f1e8, cornice: 0xe0d8c4, under: 0xf2eee4, sky: 0.5, windows: 0.85, south: 0.8, surround: 0xf6f3ea, posts: 0xf4f1e8 };
+/* the press's long writing board at the gallery's west end (Mogilyansky: two boxes for the press, p. 5; its place is ours) */
+const PRESS_BOARD: FabricPart[] = [box(-14.2, GF, GZ + 0.75, 4.6, 0.78, 0.5, 'oak', OAKT), box(-14.2, GF + 0.78, GZ + 0.75, 4.7, 0.03, 0.56, 'cloth', GREEN)];
+/* the paper on the chairman's desk (the desk itself is furniture: halls.ts) */
+const CHAIR_PAPER: FabricPart = box(0, TRIB.h + 0.86, -7.62, 0.5, 0.01, 0.34, 'paper', 0xe8e2d2);
 
 /* ———— the court and the street ———— */
 function railing(): FabricPart[] {
@@ -196,27 +107,8 @@ const fabric: FabricPart[] = [
   ...[-1, 1].flatMap((s) => [box(s * 21, 0, -66, 9, 0.12, 6, 'earth', 0x4a3424), box(s * 21, 0.12, -66, 7.6, 0.06, 4.6, 'foliage', 0x6a8a3a),
     ...[[-2.6, -1.2], [0, 1.1], [2.6, -0.8], [-1.2, 1.6], [1.4, -1.6]].map(([dx, dz]) => box(s * 21 + dx!, 0.16, -66 + dz!, 0.9, 0.08, 0.9, 'cloth', [0xc0303a, 0xe8d23a, 0xd8d0e8][(dx! > 0 ? 1 : 0) + (dz! > 0 ? 1 : 0)]))]),
   box(0, -0.06, (SZ0 + SZ1) / 2, 260, 0.06, SZ1 - SZ0, 'cobble', 0x6a665e),
-  /* the hall's floor, its parquet and the carpet of the aisles; the ceiling with its cornice and the skylight's frames */
-  box(0, -0.06, (Z0 + Z1) / 2, X1 - X0, 0.06, Z1 - Z0, 'parquet'),
-  box(0, -0.06, (EZ1 + Z0) / 2, EX1 - EX0, 0.06, Z0 - EZ1 + 0.6, 'parquet'),
-  ...AISLES.map((a) => {
-    const rad = (a * Math.PI) / 180, L = 15.5;
-    return box(r2(C[0] + Math.sin(rad) * (4.2 + L / 2)), 0.004, r2(C[1] + Math.cos(rad) * (4.2 + L / 2)), 1.3, 0.01, L, 'cloth', 0x6a2a26, undefined, a);
-  }),
-  box(0, H, (Z0 + Z1) / 2, X1 - X0 + 0.8, 0.4, Z1 - Z0 + 0.6, 'plaster', 0xf4f1e8),
-  box(0, H - 0.04, (Z0 + Z1) / 2, 16, 0.06, 14, 'glass', undefined, 0.5),
-  ...Array.from({ length: 7 }, (_, i) => box(-8 + i * (16 / 6), H - 0.12, (Z0 + Z1) / 2, 0.14, 0.14, 14, 'plaster', 0xe0d8c4)),
-  ...[Z0 + 0.15, Z1 - 0.15].map((z) => box(0, H - 0.55, z, X1 - X0, 0.55, 0.3, 'plaster', 0xe0d8c4)),
-  ...[X0 + 0.15, X1 - 0.15].map((x) => box(x, H - 0.55, (Z0 + Z1) / 2, 0.3, 0.55, Z1 - Z0, 'plaster', 0xe0d8c4)),
-  /* the long walls with their tall windows on the garden; the south wall behind the gallery with three more */
-  ...windowWallZ(X0 - 0.3, Z0, Z1, H, 0.6, 3.6, 2.2, 0.5, 10.6),
-  ...windowWallZ(X1 + 0.3, Z0, Z1, H, 0.6, 3.6, 2.2, 0.5, 10.6),
-  box(0, 0, Z1 + 0.3, X1 - X0 + 1.2, H, 0.6, 'plaster', WALL),
-  ...[-9, 0, 9].map((x) => box(x, GF + 1.4, Z1 - 0.02, 2.4, 4.6, 0.06, 'glass', undefined, 0.8)),
-  /* the north side: the colonnade between the hall and the Catherine hall, over the boxes and either side of the panelled wall */
-  ...[[-16.4, -4.6], [4.6, 16.4]].map(([a, b]) => ({ kind: 'colonnade', at: [(a! + b!) / 2, -0.44, Z0 - 0.3], size: [b! - a!, 10.04, 0.8], count: 4, order: 'ionic', material: 'plaster', tint: 0xf4f1e8 } as FabricPart)),
-  box(0, 9.6, Z0 - 0.3, X1 - X0, H - 9.6, 0.9, 'plaster', WALL),
-  ...presidium(), ...rows(), ...gallery(),
+  /* the hall of sittings with its amphitheatre in steps, the dais, the boxes, the gallery and the balustrade (tauride-hall.ts) */
+  ...whiteHall(LOOK), ...PRESS_BOARD, CHAIR_PAPER,
 
   /* the Catherine hall: two rows of columns along its length, the floor, the ceiling; its north wall is the dome's block */
   box((EX0 + EX1) / 2, -0.06, (EZ0 + EZ1) / 2, EX1 - EX0, 0.06, EZ1 - EZ0, 'parquet'),
@@ -229,7 +121,7 @@ const fabric: FabricPart[] = [
   /* where the Catherine hall meets the hall of sittings beyond the boxes, the plain wall's two short returns */
   box(-23.5, 0, Z0 - 0.3, 13, EH, 0.6, 'plaster', WALL), box(23.5, 0, Z0 - 0.3, 13, EH, 0.6, 'plaster', WALL),
   /* the table in the colonnade with the gilded book of the promise */
-  box(6.2, 0, -12.4, 2.4, 0.76, 1.0, 'oak', OAKT), box(6.2, 0.76, -12.4, 2.5, 0.03, 1.1, 'cloth', GREEN),
+  box(6.2, 0, -12.7, 2.4, 0.76, 1.0, 'oak', OAKT), box(6.2, 0.76, -12.7, 2.5, 0.03, 1.1, 'cloth', GREEN),
   /* the dome's block, the portico on the court, the wings that close the court */
   { kind: 'box', at: [0, 0, (FZ + EZ0 - 0.6) / 2], size: [34, 16, EZ0 - 0.6 - FZ], material: 'plaster', tint: FRONT, dress: { style: 'classical', floors: 1, bays: 3, roof: 'flat', plinth: 0.9 } },
   { kind: 'dome', at: [0, 16, (FZ + EZ0) / 2], size: [16, 7, 16], material: 'iron', tint: 0x6a7a6e },
@@ -265,9 +157,10 @@ const STREET_CROWD: [number, number, number][] = Array.from({ length: 260 }, (_,
 const PASSAGE_CROWD: [number, number, number][] = [-1, 1].flatMap((s) => Array.from({ length: 14 }, (_, i): [number, number, number] =>
   [r2(s * (2.6 + hash1(i + s) * 0.6)), r2(SZ1 - 1.2 - i * 1.05), s < 0 ? 90 : -90]));
 const PUBLIC: [number, number, number, number][] = [0, 1, 2].flatMap((k) => Array.from({ length: 26 }, (_, i): [number, number, number, number] =>
-  [r2(-10.6 + i * 1.0 + (hash1(i * 2.1 + k) - 0.5) * 0.2), r2(GZ + 1.15 + k * 1.05), 180 + r2((hash1(i + k * 7) - 0.5) * 30), GF + k * 0.3]))
+  [r2(-10.6 + i * 1.0 + (hash1(i * 2.1 + k) - 0.5) * 0.2), r2(GZ + 1.15 + k * 1.05), r2((hash1(i + k * 7) - 0.5) * 30), GF + k * 0.3]))
   .filter(([x, z], n) => hash1(n * 1.9) > 0.3 && !(Math.abs(x + 3.4) < 0.7 && z < GZ + 1.6) && !(Math.abs(x - 4.2) < 0.7 && z < GZ + 1.6));
-const PRESS: [number, number, number, number][] = [[-16.0, GZ + 1.25, 180, GF], [-15.1, GZ + 1.3, 175, GF], [-12.6, GZ + 1.25, 185, GF], [-14.6, GZ + 2.4, 180, GF + 0.3], [-12.9, GZ + 2.4, 170, GF + 0.3]];
+/* (R-19: facing the hall and their board — a figure's front is −z; they had sat with their backs to it) */
+const PRESS: [number, number, number, number][] = [[-16.0, GZ + 1.25, 0, GF], [-15.1, GZ + 1.3, 5, GF], [-12.6, GZ + 1.25, -5, GF], [-14.6, GZ + 2.4, 0, GF + 0.3], [-12.9, GZ + 2.4, 10, GF + 0.3]];
 const BOX_SITTERS: [number, number, number, number][] = [
   ...[-14.7, -13.55, -12.4, -10.1].map((x): [number, number, number, number] => [x, -7.6, 180, MBOX.h]),
   ...[-14.7, -12.4, -11.25].map((x): [number, number, number, number] => [x, -8.8, 180, MBOX.h]),
@@ -277,6 +170,16 @@ const BOX_SITTERS: [number, number, number, number][] = [
 /* in the court: coachmen by their carriages, policemen along the drive (Propper: «у входовъ служители въ мундирахъ и полиція», p. 16) */
 const COURT: [number, number, number][] = [[-11.6, -50.4, 270], [-15.4, -56.6, 260], [15.6, -52.4, 90], ...[-1, 1].flatMap((s) => [-52, -60, -68, -76, -84].map((z): [number, number, number] => [s * 4.6, z, s < 0 ? 90 : -90]))];
 const KULUAR: [number, number, number][] = [[-20, -18.2, 40], [-19, -17.4, 220], [-8, -24.4, 90], [-6.8, -24.6, 270], [14, -18.6, 160], [15, -19.4, 330], [22, -12.4, 180], [-24, -24.6, 0]];
+
+/* ———— R-19: the places of the furniture ———— */
+/* the ministers on their two benches in the west box, facing the hall (Tsitron, pp. 8, 10—11) */
+const MINISTERS_BENCHES: [number, number, number, number][] = [-7.6, -8.8].flatMap((z) => [-13.6, -11.0].map((x): [number, number, number, number] => [x, z, 180, MBOX.h]));
+/* the State Council's armchairs in two rows of six, but where its standing member stands */
+const COUNCIL_SEATS: [number, number, number, number][] = Array.from({ length: 12 }, (_, n): [number, number, number, number] =>
+  [r2(SBOX.x0 + 0.9 + (n % 6) * 1.15), n < 6 ? -7.6 : -8.8, 180, SBOX.h]).filter(([x, z]) => Math.hypot(x - 10.25, z + 8.8) > 0.4);
+/* the gallery's benches in their three steps, ten sections of 2.6 m each, under the public */
+const GALLERY_BENCHES: [number, number, number, number][] = [0, 1, 2].flatMap((k) => Array.from({ length: 10 }, (_, i): [number, number, number, number] =>
+  [r2(-10.2 + i * 2.6), r2(GZ + 1.12 + k * 1.05), 0, r2(GF + k * 0.3)]));
 
 const clutter: Scatter[] = [
   { kind: 'sitter', at: DEPUTIES,
@@ -315,11 +218,39 @@ const clutter: Scatter[] = [
     note: ours('Люстры Екатерининского зала.', 'Проппер называет зал «прекрасным, украшенным рядами колонн» (с. 17); люстры — допущение.', at('propper1907', 'с. 17')) },
   { kind: 'bench', at: [[-30, -60, 90], [30, -60, -90], [-30, -72, 90], [30, -72, -90]],
     note: ours('Скамьи во дворе.', 'Двор, «газон» и «цветники» — у Проппера (с. 16); скамьи — допущение.', at('propper1907', 'с. 16')) },
+  /* ———— R-19: the furniture of the hall (halls.ts), on the places the boxes had, each row on its step (tauride-hall.ts) ———— */
+  { kind: 'duma-seat', at: SEAT_AT,
+    note: once('Депутатские кресла амфитеатром, ряд над рядом.', 'Цитрон, журналист, 29 апреля 1906 г.: «Выше, выше поднимаются ступени амфитеатра и на нихъ фигуры крестьянскихъ депутатовъ въ простыхъ кафтанахъ, чекменяхъ, свиткахъ» (1906, с. 12, сверено по снимку листа 24); места крестьян «на верхнихъ креслахъ амфитеатра» зовут «горой» (с. 47). Проппер: «в проходах между креслами депутатов» (с. 19). Рисунок кресла, малиновая кожа и высота ступеней — наши.',
+      at('tsitron1906', 'с. 12, 47'), at('propper1907', 'с. 19')) },
+  { kind: 'duma-desk', at: DESK_AT,
+    note: once('Пюпитры перед креслами.', 'Цитрон, 29 апреля 1906 г.: «одинъ депутатъ положилъ голову на пюпитръ и зарыдалъ» (с. 13). Рисунок пюпитра — две филёнки спереди, полка, наклонная крышка — наш.', at('tsitron1906', 'с. 13')) },
+  { kind: 'chairman-chair', at: [[0, -9.1, 180, TRIB.h]],
+    note: once('Высокое председательское кресло на эстраде.', 'Тыркова-Вильямс: «Наверху, на председательском высоком кресле, Муромцев» (1990, с. 267, сверено по снимку листа); Цитрон: Муромцев «показывается на эстраде» (с. 12). Сегодня заседание открывает Фриш: председатель ещё не выбран (Проппер, с. 17). Рисунок кресла наш.',
+      at('tyrkova1990', 'с. 267'), at('tsitron1906', 'с. 12'), at('propper1907', 'с. 17')) },
+  { kind: 'chair-leather', at: [[-1.15, -9.0, 180, TRIB.h], [1.15, -9.0, 180, TRIB.h]],
+    note: ours('Кресла по сторонам председательского.', 'На трибуне в этот час двое — Фриш и государственный секретарь (Проппер, с. 17, 19); их кресла и рисунок — наши.', at('propper1907', 'с. 17, 19')) },
+  { kind: 'chairman-desk', at: [[0, -7.75, 180, TRIB.h]],
+    note: ours('Стол председателя под зелёным сукном, звонок, чернильный прибор.', 'Звонок председателя: «По залу проносится мягкий тембр звонка» (Цитрон, с. 10, 29 апреля); стол, сукно и прибор — наши.', at('tsitron1906', 'с. 10')) },
+  { kind: 'kafedra', at: [[0, -6.55, 180]],
+    note: once('Трибуна ораторов под председательской.', 'Тыркова-Вильямс: «внизу, ниже трибуны ораторов» (1990, с. 267); с этой трибуны Петрункевич скажет первое слово (Цитрон, с. 7). Рисунок наш.',
+      at('tyrkova1990', 'с. 267'), at('tsitron1906', 'с. 7')) },
+  { kind: 'table-baize', at: [[-1.87, -5.35, 0], [0, -5.35, 0, 0.003], [1.87, -5.35, 0]],
+    note: once('Стол секретарей ниже трибуны ораторов.', 'Тыркова-Вильямс: секретарь Думы Шаховской — «внизу, ниже трибуны ораторов» (с. 267; секретарём его выберут позже). Три стола под одним сукном — наши.', at('tyrkova1990', 'с. 267')) },
+  { kind: 'chair-leather', at: [-2.2, -0.9, 0.9, 2.2].map((x): [number, number, number] => [x, -4.55, 0]),
+    note: ours('Стулья секретарей.', 'Места у стола секретарей — наши.') },
+  { kind: 'gallery-bench', at: MINISTERS_BENCHES,
+    note: once('Министерская скамья в ложе слева от председательского места.', 'Цитрон о первом заседании: депутаты «грозно глядѣли на министерскую скамью. Тамъ, въ золотомъ расшитыхъ мундирахъ сидѣли министры» (с. 8, сверено по снимку листа 20); 29 апреля — «на скамьяхъ министровъ», Стишинский «на второй скамье» (с. 10), «на скамьѣ, лицомъ къ палатѣ» (с. 11). Ложа — у Могилянского (с. 5), у Тырковой-Вильямс «министерская ложа» (с. 264, 267). Рисунок скамей и их место в ложе — наши.',
+      at('tsitron1906', 'с. 8, 10, 11'), at('mog1907', 'с. 5'), at('tyrkova1990', 'с. 264, 267')) },
+  { kind: 'duma-seat', at: COUNCIL_SEATS,
+    note: once('Кресла в ложе Государственного совета.', 'Ложа Совета «переполнена» (Проппер, с. 18); что в ней стояли кресла, — по Суханову о той же ложе в 1917 г. («Кресла были совсем неудобны», 1919, с. 118, сцена tauride-february-1917). Число и ряды — наши.', at('propper1907', 'с. 18')) },
+  { kind: 'gallery-bench', at: GALLERY_BENCHES,
+    note: once('Скамьи хор в три ступени.', 'Проппер: «Для публики отведено на хорах всего несколько десятков мест» (с. 17); Тыркова-Вильямс: улыбки «наверх, на галерею, где среди публики бывало не мало хорошеньких женщин» (с. 270). Скамьи с малиновым сиденьем и низкой спинкой — наши.',
+      at('propper1907', 'с. 17'), at('tyrkova1990', 'с. 270')) },
 ];
 
 const DEP = 'Лицо не изображено; одежда — по описанию депутатов в тот же день: «в рабочих блузах, рубашках-косоворотках, а за ними толпа крестьян в самых разнообразных костюмах» (Коковцов, т. I, с. 173 — о Георгиевском зале утром). ';
 
-export const taurideDuma1906: RoomScene = {
+export const taurideDuma1906: RoomScene = onTheSteps({
   schemaVersion: '2.25',
   id: 'tauride-duma-1906',
   place: 'Петербург',
@@ -344,7 +275,7 @@ export const taurideDuma1906: RoomScene = {
       eye: [-9.6, GF + 1.7, GZ + 0.7], aim: [1.0, 1.6, -5.8], fov: 62,
       doors: [{ to: 'zal', at: [15.6, GZ + 1.2], label: 'Вниз, в зал' }] },
     { id: 'ekat', name: 'Екатерининский зал', kind: 'interior', bounds: [EX0 + 0.6, EX1 - 0.6, EZ0 + 0.6, EZ1 - 0.3], ceiling: EH - 0.3,
-      blocks: [[5.0, 7.4, -12.9, -11.9]],
+      blocks: [[5.0, 7.4, -13.2, -12.2], [-16.4, -7.1, EZ1 - 1.4, EZ1], [-4.5, 16.4, EZ1 - 1.4, EZ1]],
       eye: [-14, 1.7, -12.2], aim: [6.2, 1.6, -18.6], fov: 62,
       doors: [{ to: 'zal', at: [-5.8, EZ1 - 0.4], label: 'В зал заседаний' }, { to: 'dvor', at: [0, EZ0 + 0.7], label: 'Через вестибюль — на парадный двор' }] },
     { id: 'dvor', name: 'Парадный двор', kind: 'yard', bounds: [-38, 38, CZ0 + 0.6, CZ1], ceiling: 60,
@@ -362,9 +293,9 @@ export const taurideDuma1906: RoomScene = {
       at('propper1907', 'с. 17, 19'), at('tyrkova1990', 'с. 263—264')),
     reconstructed: [
       'Зал заседаний 34 × 26 м, высота 12,5 м; Екатерининский зал 60 × 15 м, высота 12 м; двор 76 × 50 м; Шпалерная шириной 20 м — наши меры: обмеров и плана 1906 года в прочитанных изданиях нет.',
-      'Восемь дуговых рядов кресел с пюпитрами вокруг трибуны, три прохода, ковровые дорожки — схема по словам «полуциркульный зал» (Тыркова-Вильямс, с. 264) и «в проходах между креслами депутатов» (Проппер, с. 19); пол ровный, ступеней амфитеатра мы не знаем.',
+      'Восемь дуговых рядов кресел с пюпитрами вокруг трибуны, три прохода, ковровые дорожки — схема по словам «полуциркульный зал» (Тыркова-Вильямс, с. 264) и «в проходах между креслами депутатов» (Проппер, с. 19); ряды поднимаются ступенями — «Выше, выше поднимаются ступени амфитеатра» (Цитрон, с. 12), верхние — «на уровне ложи» (Суханов о 1917 г.); восемь ступеней по 15 см и балюстрада со стороны Екатерининского зала — общая для трёх сцен модель (tauride-hall.ts), их меры наши.',
       'Высокая трибуна председателя с креслом и столом под зелёным сукном, трибуна оратора под ней, стол секретарей — наш рисунок; в источниках названы «председательская трибуна» (Проппер, с. 17, 20), «трибуна ораторов» (Тыркова-Вильямс, с. 267).',
-      'Ложи: министров — слева (на западе), Государственного совета — справа; обе на полу зала у трибуны. Могилянский пишет только, что ложи были «слева и справа председательского места» (с. 5).',
+      'Ложи: министров — слева (на западе), Государственного совета — справа; обе на полу зала у трибуны, на помосте в 1,1 м. Могилянский пишет только, что ложи были «слева и справа председательского места» (с. 5). В министерской ложе — две скамьи (Цитрон: «министерская скамья», «на второй скамье», с. 8, 10).',
       'Хоры — галерея на колоннах над задней частью зала, со скамьями в три ступени; ложи печати на её западном краю — допущение (Могилянский: «ложи второго яруса», две ложи для прессы, с. 5).',
       'Колоннада между залом заседаний и Екатерининским залом — по словам Проппера о зале для подписей «отделенном от зала заседаний рядом колонн» (с. 19); что это та же колоннада Екатерининского зала, — наше допущение.',
       'Белые стены, золочёные карнизы, малиновая обивка, верхний свет в потолке, люстры — наше убранство; Тыркова-Вильямс называет только белизну дворца и высокие окна в сад (с. 263).',
@@ -382,7 +313,7 @@ export const taurideDuma1906: RoomScene = {
       action: { verb: 'Опустить в ящик', done: '«С. А. Муромцев»', states: 2 },
     },
     {
-      id: 'kniga', name: 'Книга торжественного обещания', shape: 'fili-journal', space: 'ekat', at: [6.2, 0.79, -12.4], turn: 180, feel: 'paper', lenses: ['history', 'art'],
+      id: 'kniga', name: 'Книга торжественного обещания', shape: 'fili-journal', space: 'ekat', at: [6.2, 0.79, -12.7], turn: 180, feel: 'paper', lenses: ['history', 'art'],
       caption: yes('До выборов депутаты подписывают торжественное обещание: проходят за колонны позади трибуны и расписываются в большой золочёной книге.',
         at('propper1907', 'с. 19')),
       detail: yes('«Мы, нижепоименованные, обещаем перед Всемогущим Богом исполнять возложенные на нас обязанности членов Государственной Думы… в удостоверение чего своеручно подписуемся». Присяги не было: «только давали „торжественное обещание“», — пишет Маклаков.',
@@ -526,13 +457,11 @@ export const taurideDuma1906: RoomScene = {
     { id: 'petrunkevich', space: 'zal', dress: 'frockcoat-19c', pose: 'talk', at: PETRUNKEVICH, turn: facing(PETRUNKEVICH, MUROMTSEV), palette: [0x26282c, 0x303034, 0xe8e4da], height: 1.74,
       note: once('И. И. Петрункевич: как только председатель взойдёт на трибуну, он поднимется с места и скажет первое слово — об амнистии. Лицо не изображено.',
         'Проппер: «с места поднялся депутат И. И. Петрункевич» (с. 20); где было его место, не сказано: наше.', at('propper1907', 'с. 20'), at('mog1907', 'с. 5')) },
-    { id: 'pristav-a', space: 'zal', dress: 'suit-1917', pose: 'carry', holds: 'books', at: [r2(C[0] + Math.sin(0.733) * 5), r2(C[1] + Math.cos(0.733) * 5)],
-      path: [[r2(C[0] + Math.sin(0.733) * 5), r2(C[1] + Math.cos(0.733) * 5)], [r2(C[0] + Math.sin(0.733) * 15.4), r2(C[1] + Math.cos(0.733) * 15.4)]], palette: [0x1a1c22, 0x24262c, 0xc0c4c8], height: 1.8,
-      note: once('Помощник пристава несёт по проходу лакированный ящик для записок. Ящик передан стопкой — условность; лицо не изображено.',
+    { id: 'pristav-a', space: 'zal', dress: 'suit-1917', pose: 'carry', holds: 'books', at: FRONT_ARC(20), path: [20, 35, 50, 65, 76].map(FRONT_ARC), palette: [0x1a1c22, 0x24262c, 0xc0c4c8], height: 1.8,
+      note: once('Помощник пристава несёт вдоль первого ряда лакированный ящик для записок. Ящик передан стопкой — условность; лицо не изображено.',
         'Проппер: «появились помощники пристава с большими лакированными деревянными ящиками в руках» (с. 19). Тыркова-Вильямс: приставы — «великолепные молодые люди с серебряной цепью на шее» (с. 266); серебряной цепи фигура не передаёт. Путь наш.',
         at('propper1907', 'с. 19'), at('tyrkova1990', 'с. 266')) },
-    { id: 'pristav-b', space: 'zal', dress: 'suit-1917', pose: 'carry', holds: 'books', at: [r2(C[0] - Math.sin(0.733) * 15.4), r2(C[1] + Math.cos(0.733) * 15.4)],
-      path: [[r2(C[0] - Math.sin(0.733) * 15.4), r2(C[1] + Math.cos(0.733) * 15.4)], [r2(C[0] - Math.sin(0.733) * 5), r2(C[1] + Math.cos(0.733) * 5)]], palette: [0x1c1e24, 0x26282e, 0xc0c4c8], height: 1.76,
+    { id: 'pristav-b', space: 'zal', dress: 'suit-1917', pose: 'carry', holds: 'books', at: FRONT_ARC(-76), path: [-76, -65, -50, -35, -20].map(FRONT_ARC), palette: [0x1c1e24, 0x26282e, 0xc0c4c8], height: 1.76,
       note: once('Второй помощник пристава обходит ряды с другой стороны.', 'Проппер, с. 19 — «помощники» во множественном числе; сколько их было, не сказано. Путь наш.', at('propper1907', 'с. 19')) },
     { id: 'peasant-a', space: 'zal', dress: 'peasant-19c', pose: 'work', at: PEASANT_A, turn: facing(PEASANT_A, C) + 30, palette: [0x7a6e5a, 0x4e463c, 0x7a6e5a], height: 1.72,
       note: once('Депутат-крестьянин в армяке пишет на записке фамилию кандидата.', DEP + 'Крестьяне — 204 члена Думы, 45,5% (Бородин, 1906, с. 20). Что он пишет записку, — наше.', at('kokovtsov1933', 'т. I, с. 173'), at('borodin1906', 'с. 20')) },
@@ -566,14 +495,14 @@ export const taurideDuma1906: RoomScene = {
     { id: 'sovet', space: 'zal', dress: 'frockcoat-19c', pose: 'stand', at: [10.25, -8.8], turn: 160, depth: -SBOX.h, palette: [0x1a1d26, 0x2a2c34, 0xd8c8a0], height: 1.72,
       note: once('Член Государственного совета в ложе.', 'Ложа Совета «переполнена членами по выборам и по назначению» (Проппер, с. 18). Место наше; лицо не изображено.', at('propper1907', 'с. 18')) },
     /* the gallery */
-    { id: 'korolenko', space: 'hory', dress: 'suit-1917', pose: 'write', at: [-14.0, GZ + 1.3], turn: 180, depth: -GF, palette: [0x34302a, 0x26241f, 0xdcd8cc], height: 1.72,
+    { id: 'korolenko', space: 'hory', dress: 'suit-1917', pose: 'write', at: [-14.0, GZ + 1.3], turn: 0, depth: -GF, palette: [0x34302a, 0x26241f, 0xdcd8cc], height: 1.72,
       note: once('Писатель В. Г. Короленко среди репортёров. Лицо не изображено.', 'Могилянский: «В числе представителей прессы находится Владимир Галактионович Короленко» (с. 5). Что он писал, сидя у западного края хор, — наше.', at('mog1907', 'с. 5')) },
-    { id: 'kursistka', space: 'hory', dress: 'dress-1917', pose: 'stand', at: [-3.4, GZ + 0.55], turn: 190, depth: -GF, palette: [0x2a2c38, 0xe8e2d4, 0x6a3a3a], height: 1.62,
+    { id: 'kursistka', space: 'hory', dress: 'dress-1917', pose: 'stand', at: [-3.4, GZ + 0.55], turn: 10, depth: -GF, palette: [0x2a2c38, 0xe8e2d4, 0x6a3a3a], height: 1.62,
       note: once('Молодая женщина у балюстрады хор смотрит вниз, на ряды.', 'Публика на хорах (Проппер, с. 17); кто именно получил билеты, не сказано: фигура наша. Платок на голове — условность фигуры.', at('propper1907', 'с. 17')) },
     { id: 'student', space: 'hory', dress: 'suit-1917', pose: 'talk', at: [4.2, GZ + 0.55], turn: facing([4.2, GZ + 0.55], [-3.4, GZ + 0.55]) + 40, depth: -GF, palette: [0x1e2a3a, 0x2a3442, 0xe4e0d4], height: 1.76,
       note: once('Молодой человек на хорах.', 'Публика на хорах (Проппер, с. 17; Могилянский, с. 5). Фигура наша; лицо не изображено.', at('propper1907', 'с. 17'), at('mog1907', 'с. 5')) },
     /* the Catherine hall */
-    { id: 'sluzhitel', space: 'ekat', dress: 'suit-1917', pose: 'stand', at: [8.2, -12.6], turn: facing([8.2, -12.6], [6.2, -12.4]), palette: [0x1c2030, 0x2a2e3a, 0xc9a24a], height: 1.74,
+    { id: 'sluzhitel', space: 'ekat', dress: 'suit-1917', pose: 'stand', at: [8.2, -12.9], turn: facing([8.2, -12.9], [6.2, -12.7]), palette: [0x1c2030, 0x2a2e3a, 0xc9a24a], height: 1.74,
       note: once('Служитель в мундире у стола с книгой обещания.', 'Проппер: «у входов служители в мундирах» (с. 16); подписи — «в большой золоченой книге» (с. 19). Что служитель стоял у книги, — наше.', at('propper1907', 'с. 16, 19')) },
     { id: 'kantselyar', space: 'ekat', dress: 'frockcoat-19c', pose: 'read', at: [-2.4, -13.2], turn: 170, palette: [0x1a1d26, 0x2a2c34, 0xc9a24a], height: 1.7,
       note: once('Чиновник Государственной канцелярии.', 'Могилянский: Муромцев удалил из зала «стоявших у стены чиновников Государственной Канцелярии» (с. 6). Здесь он ждёт в кулуарах — наше.', at('mog1907', 'с. 6')) },
@@ -629,6 +558,10 @@ export const taurideDuma1906: RoomScene = {
   ],
   clutter,
   sources: [
+    { id: 'tsitron1906', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'А. Л. Цитрон',
+      title: '72 дня перваго русскаго парламента. СПб.: Книгоизд. Баум, 1906', year: 1906,
+      url: 'https://archive.org/details/dniapervagoruss00tsgoog',
+      note: 'Журналист, очевидец, из ложи печати. С. 7—13, 47, 105 прочитаны по распознанному тексту 24.12.2026 (R-19); с. 8 и 12 сверены по снимкам листов 20 и 24: номер страницы стоит над её текстом. Первое заседание — с. 7—8, второе (29 апреля) — с. 9—13.' },
     { id: 'propper1907', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'С. М. Проппер (издатель)',
       title: 'Первая Государственная Дума. СПб.: Издание и типография С. М. Проппера, 1907', year: 1907,
       url: 'https://archive.org/details/pervajagosudarstvennajaduma85',
@@ -686,4 +619,4 @@ export const taurideDuma1906: RoomScene = {
     'Депутаты в креслах и публика на хорах одеты так же, как ближайшие к ним живые фигуры; большинство сидит с непокрытой головой, у части крестьян и рабочих картузы — это наше допущение, а не источник.',
     'Кадетский клуб на Сергиевской, Нева с пароходами и «Кресты» — только в «В это же время»: в сцену не выстроены.',
   ],
-};
+});
