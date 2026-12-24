@@ -4270,8 +4270,10 @@
 - files: `chrono/vite.config.ts`
 
 ### D-55 P1 Полка `synchrony` 1050 КБ при пределе 1000 — `measure` красный на main
-- status: open
-- owner: — · полоса «Скорость и код» (заведено потоком «Ядро 1812 и параллели», Claude, 24 дек ~14:35 UTC)
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-24 UTC
+- branch: `claude/D-55-sync`
+- note: заведено потоком «Ядро 1812 и параллели», Claude, 24 дек ~14:35 UTC
 - evidence: `node tools/measure.mjs` на `5981db72`: «FAIL each part beside the page, heaviest 1050 KB (synchrony.3003d6ab9a.json) ≤ 1000 KB»; на `fbb5535c` уже 1067 КБ. После D-52 (v251) было 948 КБ. Внутри: голоса `synchrony` 719 КБ (433 записи; выдержки 281, их переводы 100, контекст 150), `chapterParts` (источники сцен, provenance) 162, `sources` 149, `epoch` 47, `artworks` 29. Каждая тройка голосов добавляет около 5 КБ, и поток N их добавляет дальше. Первый экран и прочие строки в бюджете.
 - plan: ничего не убирать; полку читать двумя файлами (например, `chapterParts` или голоса по главам — отдельным файлом, читаемым тем же `need('synchrony')`), чтобы ни один файл не был тяжелее 1000 КБ и был запас на рост.
 - accept: `measure` — «every budget holds»; тест полок (`shelves.test.ts`) зелёный; walk чистый.
