@@ -506,6 +506,8 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'table-octagon' | 'table-card' | 'table-cloth' | 'desk-pedestal' | 'desk-office' | 'desk-lady' | 'buffet' | 'cupboard-low' | 'wardrobe'
   | 'bookcase' | 'etagere' | 'dressing-table' | 'washstand' | 'flower-stand' | 'wheelchair' | 'trumeau' | 'fireplace' | 'piano-covered'
   | 'plank-fence'
+  /* 2.24: an old sofa and an armchair in torn oilcloth, a bentwood chair, coats on nails (a communal flat of 1922) */
+  | 'sofa-worn' | 'armchair-worn' | 'chair-vienna' | 'coats-hung'
   /* 2.21: pictures on a wall painted by us in a general way (furniture.ts): a forest landscape in a gilt frame or a black carved one, a canvas
      of unnamed subject under dark varnish */
   | 'painting-wood' | 'painting-wood-black' | 'painting-varnish'

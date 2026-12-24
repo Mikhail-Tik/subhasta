@@ -533,6 +533,7 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   'bronze-garland': bronzeGarland, 'bronze-apples': bronzeApples, 'bronze-still': bronzeStill, 'bronze-raised': bronzeRaised, piano: pianoGeometry, chair: chairGeometry, caryatid: caryatidGeometry, 'vase-denis': denisVaseGeometry,
   'orchard-paper': orchardPaperGeometry, 'ivy-column': ivyColumnGeometry, 'lace-chair': laceChairGeometry, 'candle-ring': candleRingGeometry, 'curtain-open': curtainOpenGeometry, 'nursery-window': nurseryWindowGeometry,
   /* 2.21: the furniture of a town house of 1900–1918 and a board fence (furniture.ts) */
+  'sofa-worn': F.sofaWornGeometry, 'armchair-worn': F.armchairWornGeometry, 'chair-vienna': F.chairViennaGeometry, 'coats-hung': F.coatsHungGeometry,
   'armchair-silk': F.armchairSilkGeometry, 'sofa-silk': F.sofaSilkGeometry, 'armchair-modern': F.armchairModernGeometry, 'chair-cane': F.chairCaneGeometry,
   'armchair-cane': F.armchairCaneGeometry, 'chair-birch': F.chairBirchGeometry, 'chair-cretonne': F.chairCretonneGeometry, 'armchair-cretonne': F.armchairCretonneGeometry, 'armchair-covered': F.armchairCoveredGeometry,
   'couch-cane': F.couchCaneGeometry, 'divan-turkish': F.divanTurkishGeometry, 'bed-iron': F.bedIronGeometry, 'camp-bed': F.campBedGeometry,

@@ -18,7 +18,7 @@
 
 import type { FabricPart, RoomScene, Scatter, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
-import { BUL_FABRIC, BUL_ITEMS, BUL_NOTE, BUL_PEOPLE, BUL_SOURCES, BUL_SPACE, bulDoor } from './bulgakov-1922';
+import { BUL_CLUTTER, BUL_FABRIC, BUL_ITEMS, BUL_NOTE, BUL_PEOPLE, BUL_SOURCES, BUL_SPACE, BUL_YARD, bulDoor } from './bulgakov-1922';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -324,7 +324,7 @@ export const sukharevka1922: RoomScene = {
     BUL_SPACE,
   ],
   fabric: {
-    parts: [...fabric, ...BUL_FABRIC],
+    parts: [...fabric, ...BUL_FABRIC, ...BUL_YARD],
     features: [{ kind: 'skyline', id: 'moscow-1922', items: [
       { type: 'blocks', bearing: [200, 340], distance: [190, 900], base: -0.1, count: 110, height: [8, 18], seed: 41 },
       { type: 'blocks', bearing: [20, 160], distance: [190, 900], base: -0.1, count: 110, height: [8, 18], seed: 43 },
@@ -570,7 +570,7 @@ export const sukharevka1922: RoomScene = {
       note: ours('Старуха торгует с рогожи.', 'Наше допущение.') },
   ],
   view: 'city',
-  clutter,
+  clutter: [...clutter, ...BUL_CLUTTER],
   groves: [
     { tree: 'lime', at: [[30, -70], [40, -70], [92, -70], [102, -70], [-150, 66], [150, -66]], height: 11,
       note: ours('Липы у больницы и вдоль домов.', 'Наше допущение: деревьев площади 1922 года мы не читали.') },

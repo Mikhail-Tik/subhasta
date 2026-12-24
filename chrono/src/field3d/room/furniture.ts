@@ -801,8 +801,77 @@ export function paintingPierrotGeometry(): THREE.BufferGeometry {
 
 /* ———— one draw for a whole house ———— */
 
+/* ———— H-21: what was left of such furniture in a communal flat of 1922, and the bentwood chair of every café and kitchen ———— */
+const HIDE = 0x3c291c, HIDE_LIT = 0x4a3424, HIDE_DARK = 0x231811, TOW = 0xb09a70, BENT = 0x4a2c1a;
+/** a tear in the cover: a dark slit with a tuft of tow out of it, lying on a face turned by `turn` */
+function tear(k: Kit, l: number, at: V3, turn: V3 = [0, 0, 0]): void {
+  k.put(new THREE.SphereGeometry(1, 10, 6).scale(l, 0.004, l * 0.32), HIDE_DARK, at, turn);
+  for (let i = 0; i < 5; i++) k.put(new THREE.SphereGeometry(1, 7, 5).scale(0.012 + 0.006 * (i % 3), 0.009, 0.012), TOW, [at[0] + l * (0.32 * i - 0.62), at[1] + 0.004 + 0.003 * (i % 2), at[2] + 0.006 * ((i * 7) % 3 - 1)], turn);
+}
+/** an old sofa in brown oilcloth, sat through: the seat sunk in two hollows, a low back, rolled arms, a slat of its frame bare, tears */
+export function sofaWornGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), W = 1.9;
+  soft(k, W, 0.22, 0.74, 0.05, HIDE_DARK, [0, 0.23, 0]);
+  soft(k, W - 0.2, 0.15, 0.62, 0.06, HIDE, [0, 0.38, -0.04], -0.025);
+  soft(k, W - 0.08, 0.46, 0.17, 0.075, HIDE, [0, 0.62, 0.28], 0.015, [-0.16, 0, 0]);
+  /* the buttons of the back, each in its dimple */
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) knob(k, 0.011, HIDE_DARK, [-0.72 + i * 0.29 + r * 0.02, 0.56 + r * 0.15, 0.185 + r * 0.026]);
+  for (const s of [-1, 1]) {
+    soft(k, 0.13, 0.26, 0.66, 0.05, HIDE, [s * (W / 2 - 0.065), 0.45, -0.01], 0.02);
+    k.cyl(0.075, 0.075, 0.67, HIDE_LIT, [s * (W / 2 - 0.055), 0.59, -0.01], [H, 0, 0], 18).cyl(0.03, 0.03, 0.682, HIDE_DARK, [s * (W / 2 - 0.055), 0.59, -0.01], [H, 0, 0], 12);
+    for (const z of [-0.3, 0.3]) turned(k, s * (W / 2 - 0.08), z, 0.13, 0.03, BENT);
+  }
+  plank(k, W - 0.02, 0.05, 0.03, BENT, [0, 0.145, -0.362]);
+  tear(k, 0.07, [0.3, 0.452, -0.2]); tear(k, 0.045, [-0.42, 0.45, -0.06], [0, 0.7, 0]); tear(k, 0.05, [W / 2 - 0.055, 0.664, -0.24], [0, 1.2, 0]);
+  return k.done();
+}
+/** an armchair of the same kind: a high back, the seat sunk, the arms rubbed to the tow */
+export function armchairWornGeometry(): THREE.BufferGeometry {
+  const k = new Kit();
+  soft(k, 0.68, 0.2, 0.66, 0.05, HIDE_DARK, [0, 0.24, 0]);
+  soft(k, 0.5, 0.14, 0.56, 0.06, HIDE, [0, 0.38, -0.04], -0.03);
+  soft(k, 0.64, 0.66, 0.15, 0.07, HIDE, [0, 0.72, 0.27], 0.02, [-0.15, 0, 0]);
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 3; i++) knob(k, 0.011, HIDE_DARK, [-0.18 + i * 0.18, 0.62 + r * 0.14, 0.187 + r * 0.021]);
+  for (const s of [-1, 1]) {
+    soft(k, 0.1, 0.24, 0.58, 0.045, HIDE, [s * 0.3, 0.46, -0.01], 0.02);
+    k.cyl(0.058, 0.058, 0.6, HIDE_LIT, [s * 0.305, 0.585, -0.01], [H, 0, 0], 16).cyl(0.024, 0.024, 0.612, HIDE_DARK, [s * 0.305, 0.585, -0.01], [H, 0, 0], 10);
+    for (const z of [-0.27, 0.27]) turned(k, s * 0.29, z, 0.14, 0.028, BENT);
+  }
+  tear(k, 0.05, [0.305, 0.642, -0.2], [0, 1.4, 0]); tear(k, 0.035, [-0.305, 0.642, -0.12], [0, 1.7, 0]);
+  return k.done();
+}
+/** three coats on their nails against a wall (the wall behind them, at +z): two of thin cloth and a sheepskin, hanging in folds from the collar, the sleeves down */
+export function coatsHungGeometry(): THREE.BufferGeometry {
+  const k = new Kit();
+  ([[-0.36, 0x34343c, 1.02, 0.2, 1], [0, 0x4a3c32, 0.96, 0.19, 5], [0.38, 0x94805e, 0.92, 0.235, 9]] as const).forEach(([x, color, long, half, seed], n) => {
+    const top = 1.74, N = 26, M = 16, pos: number[] = [], idx: number[] = [];
+    for (let j = 0; j <= M; j++) for (let i = 0; i <= N; i++) {
+      const v = j / M, a = Math.PI * (i / N), y = top - long * v, w = half * (0.32 + 0.68 * Math.min(1, v / 0.2) ** 0.55) * (1 + 0.1 * v), fold = 0.013 * Math.sin(a * 7 + seed + v * 1.5) * Math.min(1, v * 2.2);
+      pos.push(x + Math.cos(a) * w, y + 0.012 * Math.sin(a * 5 + seed) * v, 0.005 - Math.sin(a) ** 0.8 * (0.055 + 0.055 * v + (n === 2 ? 0.02 : 0) + fold));
+    }
+    for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const p = j * (N + 1) + i, q = p + N + 1; idx.push(p, p + 1, q, p + 1, q + 1, q); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); k.put(g, color, [0, 0, 0]);
+    for (const s of [-1, 1]) k.stick([x + s * half * 0.86, top - 0.1, -0.035], [x + s * (half * 1.04), top - 0.4, -0.06], 0.052, 0.046, color, 12).stick([x + s * (half * 1.04), top - 0.4, -0.06], [x + s * half * 0.98, top - 0.68, -0.075], 0.046, 0.038, color, 12);
+    /* the collar turned down (lamb on the sheepskin), the row of buttons, the nail */
+    k.arc(half * 0.36, n === 2 ? 0.034 : 0.02, n === 2 ? 0xb9a888 : color, [x, top - 0.012, -0.03], [H, 0, 0], Math.PI * 2, 8, 18);
+    for (let i = 0; i < 4; i++) knob(k, 0.009, 0x1a1512, [x + 0.03, top - 0.2 - i * 0.12, -0.088 - i * 0.006 - (n === 2 ? 0.02 : 0)]);
+    k.cyl(0.006, 0.006, 0.08, 0x2a2826, [x, top + 0.02, -0.02], [H, 0, 0], 8);
+  });
+  return k.done();
+}
+/** the bentwood chair, the «венский стул»: a round seat of ply in its hoop, the hind legs and the back one bent rod with a second hoop inside, a ring below */
+export function chairViennaGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), rod = (p: V3[], r: number, r1 = r): void => { for (let i = 1; i < p.length; i++) k.stick(p[i - 1]!, p[i]!, r + (r1 - r) * ((i - 1) / p.length), r + (r1 - r) * (i / p.length), BENT, 9); };
+  k.cyl(0.19, 0.19, 0.014, 0x6a4226, [0, 0.455, 0], undefined, 30).arc(0.195, 0.017, BENT, [0, 0.448, 0], [H, 0, 0], Math.PI * 2, 9, 34).arc(0.155, 0.008, BENT, [0, 0.235, 0], [H, 0, 0], Math.PI * 2, 7, 30);
+  const hoop = (w: number, top: number, low: number, n = 18): V3[] => Array.from({ length: n + 1 }, (_, i): V3 => { const a = Math.PI * (i / n), y = low + (top - low) * Math.sin(a) ** 0.62; return [-w * Math.cos(a) * (0.86 + 0.14 * Math.sin(a)), y, 0.175 + 0.1 * ((y - 0.45) / 0.45)]; });
+  rod([[-0.19, 0, 0.225], [-0.165, 0.22, 0.17], ...hoop(0.185, 0.89, 0.46), [0.165, 0.22, 0.17], [0.19, 0, 0.225]], 0.0145);
+  rod(hoop(0.105, 0.79, 0.45, 14), 0.0095);
+  for (const s of [-1, 1]) rod([[s * 0.13, 0.45, -0.135], [s * 0.15, 0.22, -0.155], [s * 0.18, 0, -0.195]], 0.016, 0.012);
+  return k.done();
+}
+
 /** the kinds of this file (schema 2.23) */
-export const FURNITURE = new Set<string>(['armchair-silk', 'sofa-silk', 'armchair-modern', 'chair-cane', 'armchair-cane', 'chair-birch', 'chair-cretonne',
+export const FURNITURE = new Set<string>(['sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung', 'armchair-silk', 'sofa-silk', 'armchair-modern', 'chair-cane', 'armchair-cane', 'chair-birch', 'chair-cretonne',
   'armchair-cretonne', 'armchair-covered', 'couch-cane', 'divan-turkish', 'bed-iron', 'camp-bed', 'table-dining', 'table-oak', 'table-small', 'table-round',
   'table-round6', 'table-octagon', 'table-card', 'table-cloth', 'desk-pedestal', 'desk-office', 'desk-lady', 'buffet', 'cupboard-low', 'wardrobe',
   'bookcase', 'etagere', 'dressing-table', 'washstand', 'flower-stand', 'wheelchair', 'trumeau', 'fireplace', 'piano-covered', 'plank-fence',
