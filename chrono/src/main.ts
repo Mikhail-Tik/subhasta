@@ -111,6 +111,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       textures: window.__CHRONO_TEX ?? 'tex/', rivers, labels: shell.labels,
       /* a pin of the time machine opens its 1:1 scene; a region's pin, the reading room */
       pick: (regionId) => (regionId.startsWith('tm:') ? void (location.hash = '#ground-' + regionId.slice(3)) : withRoom((r) => r.openAt(regionId))),
+      redraw: () => { dirty = true; },
       swipe: (dy) => scroll?.drag(dy),
       swipeEnd: (velocity) => scroll?.dragEnd(velocity),
       pickFigure: (p) => { if (p.kind === 'here') { hereGo(); return; } if (p.kind === 'scene') { openScene(p.id); return; } if (p.kind === 'moment') { const e = ix.chronicle.find((x) => x.id === p.id); if (e) seekDay(dayOfDate(e.date)); return; } withRoom((r) => r.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id })); },
@@ -1281,7 +1282,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   doorLayer.style.cssText = 'position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden';
   doorLayer.hidden = true;
   shell.element.append(doorLayer);
-  let doorsFor: FieldView | null = null, doorMarks: { door: Door; el: HTMLButtonElement; far: HTMLElement; on: boolean; said: string; at: string }[] = [];
+  let doorsFor: FieldView | null = null, doorMarks: { door: Door; el: HTMLButtonElement; far: HTMLElement; on: boolean; said: string; at: string; w: number; h: number; lift: number }[] = [];
   function clearDoors(): void { doorLayer.replaceChildren(); doorLayer.hidden = true; doorMarks = []; doorsFor = null; }
   /* the part of the picture a door's mark may stand in: clear of the page's strips on a wide screen; on a narrow one the strips
      are thinner and a mark may come nearer the edges (its name runs to the right of its point) */
@@ -1310,19 +1311,31 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         el.addEventListener('pointerdown', (e) => e.stopPropagation());
         el.addEventListener('click', (e) => { e.stopPropagation(); void switchTo(route); });
         doorLayer.append(el);
-        doorMarks.push({ door, el, far, on: false, said: '', at: '' });
+        doorMarks.push({ door, el, far, on: false, said: '', at: '', w: 0, h: 0, lift: 0 });
       }
     }
     const hide = hidden || !doorMarks.length || shell.element.classList.contains('cg-clean');
     if (doorLayer.hidden !== hide) doorLayer.hidden = hide;
     if (hide) return;
     const cam = g.projection.camera, w = doorLayer.clientWidth, h = doorLayer.clientHeight;
-    for (const m of doorMarks) {
+    /* A-32: two doors that stand in one line of sight (Poklonnaya and Fili from Red Square) never lie one over the other: the
+       nearer keeps its place, the farther stands a line higher, on a thin staff down to its point */
+    const taken: { x: number; y: number; w: number; h: number }[] = [];
+    const order = [...doorMarks].sort((a, b) => Math.hypot(cam.position.x - a.door.x, cam.position.z - a.door.z) - Math.hypot(cam.position.x - b.door.x, cam.position.z - b.door.z));
+    for (const m of order) {
       /* a little over the roofs, so the mark stands above its place and not in a wall */
       const p = doorAt(clipOf({ x: m.door.x, y: land.heightAt(m.door.x, m.door.z) + 14, z: m.door.z }, cam.matrixWorldInverse.elements, cam.projectionMatrix.elements),
         w, h, doorKeep(w, h));
       if (!!p !== m.on) { m.on = !!p; m.el.classList.toggle('cg-spot-on', m.on); }
       if (!p) continue;
+      if (!m.w && m.el.offsetWidth) { m.w = m.el.offsetWidth; m.h = m.el.offsetHeight; }
+      const bw = m.w || 22 + m.door.title.length * 8, bh = m.h || 26;
+      let lift = 0;
+      const box = (): { x: number; y: number; w: number; h: number } => ({ x: p.x - 8, y: p.y - bh / 2 - lift * (bh + 4), w: bw + 8, h: bh });
+      const hits = (k: { x: number; y: number; w: number; h: number }): boolean => { const b = box(); return b.x < k.x + k.w && b.x + b.w > k.x && b.y < k.y + k.h && b.y + b.h > k.y; };
+      while (lift < 3 && taken.some(hits)) lift++;
+      taken.push(box());
+      if (lift !== m.lift) { m.lift = lift; m.el.style.setProperty('--door-lift', `${lift * (bh + 4)}px`); m.el.classList.toggle('cg-spot-lifted', lift > 0); }
       const at = `translate3d(${p.x}px,${p.y}px,0)`, said = doorDistance(Math.hypot(cam.position.x - m.door.x, cam.position.z - m.door.z));
       if (at !== m.at) { m.at = at; m.el.style.transform = at; }
       if (said !== m.said) { m.said = said; m.far.textContent = said; }

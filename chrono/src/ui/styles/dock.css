@@ -132,7 +132,7 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
   border:1px solid var(--hair);opacity:0;pointer-events:none;transition:opacity .5s ease}
 .cg-free-hint.cg-on{opacity:1}
 /* a place with something to see: a gold mark and its name; pressed while its card is open */
-.cg-spot{position:absolute;left:0;top:0;translate:-.42rem -50%;appearance:none;margin:0;padding:.25rem .55rem .25rem 0;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
+.cg-spot{position:absolute;left:0;top:0;translate:-.42rem calc(-50% - var(--door-lift,0px));appearance:none;margin:0;padding:.25rem .55rem .25rem 0;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
   background:none;border:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;will-change:transform,opacity;
   font:600 italic max(.95rem,13px)/1 var(--serif);color:var(--parchment);text-shadow:0 0 .2rem rgba(7,9,13,.95),0 0 .6rem rgba(7,9,13,.85)}
 .cg-spot-on{opacity:1;pointer-events:auto}
@@ -390,3 +390,6 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 .cg-c-figs dt{font:500 max(2rem,24px)/1 var(--serif);color:var(--parchment)}
 .cg-c-figs dd{margin:.35rem 0 0;font:500 max(.6rem,9px)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(212,175,55,.85)}
 .cg-c-figs+.cg-c-sum{font-size:max(.82rem,12px);color:rgba(242,236,225,.62)}
+
+/* A-32: a door lifted over a nearer one keeps a thin staff down to its point */
+.cg-spot-lifted::before{content:"";position:absolute;left:.42rem;top:100%;width:1px;height:var(--door-lift,0px);background:rgba(242,236,225,.4)}

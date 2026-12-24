@@ -36,6 +36,8 @@ export interface StageOptions {
   textures: string; rivers: RiverData; labels: HTMLElement;
   /** A region's pin was touched. */
   pick(regionId: string): void;
+  /** asks for one more frame: a group of pins opened or shut (A-32) */
+  redraw?(): void;
   /** A finger drew up or down the picture (pixels), and then let go (pixels per millisecond). */
   swipe(dy: number): void;
   swipeEnd(velocity: number): void;
@@ -140,7 +142,7 @@ export class Stage {
     this.rivers = new Linework(opts.rivers, this.theatre);
     this.ribbons = new Ribbons(ix);
     this.labels = new Labels(opts.labels, ix.places, ix.placeChapter);
-    this.pins = new Pins(opts.labels, opts.pick);
+    this.pins = new Pins(opts.labels, opts.pick, () => opts.redraw?.());
     this.places = new Map(ix.places.map((p) => [p.name, p.id]));
     this.glow = new Glow();
     this.fieldSlot = opts.labels.appendChild(document.createComment('the plan of a battlefield'));

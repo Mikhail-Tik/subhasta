@@ -519,7 +519,8 @@ export class City {
     geo.ctx = [1e9, 0, 9, 0];
     const card = this.card({ kick: 'Ряды по плану', title: 'Торговые ряды Китай-города', lines: [
       { head: 'Где', text: `Поле, густо заштрихованное на плане ${this.c.planDate} г. внутри стены Китай-города: план так рисует ряды лавок.` },
-      { head: 'Облик', text: 'Линии двухэтажных лавок с аркадой — реконструкция: число линий, проходы и облик источником не даны.' }], evidence: 'reconstruction', evidenceText: 'место — по штриховке плана; облик — допущение' });
+      { head: 'Облик', text: 'Линии двухэтажных лавок с аркадой — реконструкция: число линий, проходы и облик источником не даны.' },
+      { head: 'Проходы', text: 'Между линиями — утоптанная земля торговых проходов, без травы: здесь шла главная торговля города. Чем были вымощены проходы, план не говорит: реконструкция.' }], evidence: 'reconstruction', evidenceText: 'место — по штриховке плана; облик — допущение' });
     for (const r of this.c.rows) {
       const P = r.p;
       let best = 0, ux = 1, uz = 0;
@@ -971,6 +972,31 @@ export class City {
         mask[o] = 0; mask[o + 1] = 0; mask[o + 2] = 0; mask[o + ch] = 255; mask[o + 3] = ang;
       }
     };
+    /* A-33: the field of the trading rows in Kitay-gorod is the town's busiest market, not a meadow: its lanes between the lines of
+       shops are trodden earth (r and g both set: the ground reads it as a lane of the rows, inside a quarter or not). How the lanes
+       were laid (earth, planks or stone) the plan does not say: reconstruction, named on the rows' card */
+    const lanes: XZ[][] = [...this.c.rows.map((r) => r.p),
+      ...(this.masonry?.buildings ?? []).filter((b) => b.arcade && b.poly?.length === 4 && !!rowLines(b.poly, b.h)).map((b) => b.poly!)];
+    if (mask && (!part || part.lots?.[0] === 0)) for (const Q of lanes) {
+      if (Q.length < 3) continue;
+      const xs = Q.map((v) => v.x), zs = Q.map((v) => v.z);
+      const i0 = Math.max(0, Math.floor((Math.min(...xs) - rc[0]!) * tx)), i1 = Math.min(N - 1, Math.ceil((Math.max(...xs) - rc[0]!) * tx));
+      const j0 = Math.max(0, Math.floor((Math.min(...zs) - rc[1]!) * tz)), j1 = Math.min(N - 1, Math.ceil((Math.max(...zs) - rc[1]!) * tz));
+      for (let j = j0; j <= j1; j++) {
+        const z = rc[1]! + (j + 0.5) / tz;
+        for (let i = i0; i <= i1; i++) {
+          const x = rc[0]! + (i + 0.5) / tx;
+          let inside = false;
+          for (let a = 0, b = Q.length - 1; a < Q.length; b = a++) {
+            const A = Q[a]!, B = Q[b]!;
+            if ((A.z > z) !== (B.z > z) && x < ((B.x - A.x) * (z - A.z)) / (B.z - A.z) + A.x) inside = !inside;
+          }
+          if (!inside) continue;
+          const o = (j * N + i) * 4;
+          mask[o] = 255; mask[o + 1] = 255; mask[o + 2] = 0; mask[o + 3] = 0;
+        }
+      }
+    }
     /* the open lots near Paris's frame: a kitchen garden's beds or an orchard from the street wall 22 m into the quarter */
     if (!part || part.lots?.[0] === 0) for (const G of this.gardens) paint({ A: G.A, ux: G.ux, uz: G.uz, nx: G.nx, nz: G.nz }, G.t0 + 0.3, G.t1 - 0.3, 0.6, 22, G.beds ? 1 : 2);
     for (const L of !part ? this.yardLots : part.lots ? this.yardLots.slice(part.lots[0], part.lots[1]) : []) {
