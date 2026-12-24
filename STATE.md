@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+- **R-15 (24 Dec 2026): the Ipatiev house can be entered whole.** `ipatiev-1918` now has 11 spaces after Sokolov's 1925 plan of the upper
+  floor (scale in sazhens) and the estate plan: from Voznesensky prospect through the wicket, the yard, the porch, the vestibule and the
+  nine steps to the landing, the hall, the commandant's room VI and Demidova's room XI. All ten doors are walked (F-32), none dissolves.
+  The ten existing things moved to their places in Nametkin's inventory (pages in captions); six new things, each with its page; 29 people
+  (two added, all ids kept). The old bedroom↔hall door was dropped: the plan has none (room XIII opens only into X). No cellar, no violence.
+  Commits 9ff2a045, c2bdca8b, docs 4a242041; tests 2339/2340 (heed.test times out on clean main too), walk clean.
 - **v225 (24 Dec 2026): ChronoGlobe — fifteen voices read again on their page images; six corrected to their editions, one returned** (board N-79,
   lane «Ядро 1812 и параллели», Claude; code `e2b4e974`, docs `6538d47a`). Kutuzov's report on Dresden is No. 220 (out. No. 566) of 23 March [4 April] 1813
   (Korobkov 1947, pp. 271–272), not No. 508 of 16 [28] March, which is the neighbouring order: date, citation and context corrected, the keys of the
