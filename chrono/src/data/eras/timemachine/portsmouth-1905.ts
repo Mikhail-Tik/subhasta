@@ -326,7 +326,7 @@ const fabric: FabricPart[] = [
   box(250, G, 270, 11.6, 1.0, 0.04, 'cloth', 0xeeeeee),
 ];
 
-const CROWD_HEADS = ' Головные уборы и причёски толпы — общая модель начала XX века (непокрытые головы, картузы, платки, папахи): американских соломенных шляп и котелков в наборе нет.';
+const CROWD_HEADS = ' Толпа одета так же, как ближайшие к ней живые фигуры сцены; головы непокрыты, потому что американских соломенных шляп и котелков в наборе нет.';
 /* the people opposite the south doorway (The Sun): employees, sailors off duty, some women, the correspondents */
 const SOUTH: [number, number, number, number][] = Array.from({ length: 34 }, (_, i): [number, number, number, number] => {
   const row = Math.floor(i / 12), k = i % 12;

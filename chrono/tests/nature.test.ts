@@ -1,17 +1,18 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
-import type { Clutter, Grove, Road, RoomScene, Tree, Water } from '../src/types/sandbox';
+import type { Grove, Road, RoomScene, Tree, Water } from '../src/types/sandbox';
 import {
   buildGroves, buildOutdoors, buildSmoke, buildWater, foamAt, placeGrove, seasonOf, seedOf, shoreDistance, treeGeometry, TREE_HEIGHT, windOf,
 } from '../src/field3d/room/nature';
 import { leafSheet, TILES } from '../src/field3d/room/leaves';
-import { buildClutter, buildRoads, CLUTTER, roadColumns, roadFrames, roadRibbon } from '../src/field3d/room/streets';
+import { buildClutter, buildRoads, CLUTTER, roadColumns, roadFrames, roadRibbon, type Thing } from '../src/field3d/room/streets';
 
 const note = { text: 'test', provenance: [], evidence: 'reconstruction' as const, basis: 'test' };
 const TREES: Tree[] = ['oak', 'birch', 'pine', 'spruce', 'lime', 'apple', 'willow', 'poplar', 'cypress', 'stone-pine', 'olive', 'shrub', 'reed'];
-const KINDS: Clutter[] = ['cart', 'barrel', 'amphora', 'stele', 'lantern', 'torch', 'crate', 'sack', 'haystack', 'woodpile', 'boat', 'longship',
+/* the people of a crowd, `sitter` and `stander`, are no things: tests/throng.test.ts */
+const KINDS: Thing[] = ['cart', 'barrel', 'amphora', 'stele', 'lantern', 'torch', 'crate', 'sack', 'haystack', 'woodpile', 'boat', 'longship',
   'cog', 'cross', 'bench', 'well', 'bollard', 'fence', 'tent', 'bell', 'ship', 'anchor', 'cannon', 'jetty', 'cartwheel', 'stall',
-  /* 2.11 */ 'campfire', 'shalash', /* 2.14 */ 'horse', /* 2.15 */ 'droshky', /* 2.16 */ 'sitter', 'stander', 'chandelier'];
+  /* 2.11 */ 'campfire', 'shalash', /* 2.14 */ 'horse', /* 2.15 */ 'droshky', /* 2.16 */ 'chandelier'];
 const tris = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3;
 const finite = (g: THREE.BufferGeometry) => Array.from(g.getAttribute('position').array).every(Number.isFinite);
 
@@ -179,19 +180,13 @@ describe('streets: clutter', () => {
   });
   it('only the lantern, the torch and the bivouac fire give light', () => {
     for (const kind of KINDS) {
-      /* a crowd's `glow` is the part of the person (B-35), not light */
-      if (kind === 'sitter' || kind === 'stander') continue;
       const g = CLUTTER[kind](), glow = Array.from(g.getAttribute('glow').array).some((v) => v > 0.5);
       expect(glow).toBe(kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier');
       g.dispose();
     }
   });
-  it('builds a person of a crowd of its parts: the coat, skin and boots, six cuts of hair, a cap, a papakha, a headscarf, a beard, a moustache', () => {
-    for (const kind of ['sitter', 'stander'] as const) {
-      const g = CLUTTER[kind](), parts = new Set(Array.from(g.getAttribute('glow').array).map((v) => Math.round(v)));
-      expect([...parts].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-      g.dispose();
-    }
+  it('leaves the people of a crowd to the tailor (throng.ts)', () => {
+    expect(buildClutter([{ kind: 'stander', at: [[0, 0]], note }, { kind: 'sitter', at: [[1, 1]], note }])).toBeNull();
   });
   it('one instanced draw a kind, `at` read as x, z, turn, y', () => {
     const c = buildClutter([
