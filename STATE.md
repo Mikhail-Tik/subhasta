@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v261 · 2026-12-24 ~15:25 UTC · N-117–N-120 (поток «Ядро 1812 и параллели»)** — «В это же время» растёт там, где было пусто. Вена при Аустерлице: Наполеон о нетронутом венском арсенале, Каролина Пихлер о первом постое французов, Керубини и Крешентини, голландский полковник; провинция при Аустерлице: Совет о провале крымской соли, Вигель — весть об Аустерлице в Тобольске и пермский губернатор Модерах; провинция в 1812-м: сибирский набор после уборки хлеба, Волынь и Подолия — рекрут или четыре строевые лошади, Державин о сундуках из Петербурга и о Барклае, студент Бередников в Тихвине, тридцать лошадей на станцию по Ярославскому тракту, Карамзин в Нижнем: «история цела: Камоэнс спас Лузиаду». Всё сверено по снимкам страниц. Тесты 2640 зелёные, обход чистый, бюджеты держатся. Код ab9eef7d, сборка 79beb08c.
 - **v260 (24 Dec 2026): ChronoGlobe — a shelf too heavy for one file is written in pieces (board D-55, lane «Скорость и код», Claude).** Code `de719fdf`, docs `0a4fb5dc`.
   1812's grid shelf (`synchrony`, with the epoch) had grown to 1066 KB, over the 1000 KB a part may weigh, and every new scene adds to it.
   `core/shelves.ts` `pieceShelf` cuts a shelf over `SHELF_FILE_BYTES` (900 KB) into pieces by its lists' records and its maps' keys, in order;
