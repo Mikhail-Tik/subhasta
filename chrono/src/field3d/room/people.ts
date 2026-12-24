@@ -1132,10 +1132,11 @@ export const inScene = (scene: string | undefined, figures: readonly Figure[]): 
   return l ? { ...f, height: l.height } : scene ? { ...f, id: `${scene}/${f.id}` } : f;
 });
 /** H-26: the people of a space whose floor is not the scene's zero (a palace's upper storey, a garden's lower parterre) stand on that floor: what
- *  follows a figure reads its `depth`, how far its feet are under the zero. The scene's own data are not changed. */
+ *  follows a figure reads its `depth`, how far its feet are under the zero. The scene's own data are not changed. H-41: a scene that gives a `depth` has given it from the zero, and it is kept (the floor taken
+ *  off it a second time had put the people of sixteen scenes a storey too high or too low). */
 export const onTheirFloors = (scene: RoomScene): RoomScene => {
   const floors = new Map(scene.spaces.map((s) => [s.id, s.floor ?? 0]));
-  return scene.people?.some((f) => floors.get(f.space)) ? { ...scene, people: scene.people.map((f) => (floors.get(f.space) ? { ...f, depth: (f.depth ?? 0) - floors.get(f.space)! } : f)) } : scene;
+  return scene.people?.some((f) => floors.get(f.space)) ? { ...scene, people: scene.people.map((f) => (f.depth === undefined && floors.get(f.space) ? { ...f, depth: -floors.get(f.space)! } : f)) } : scene;
 };
 /** H-38: the same people on a ground of the field engine (field3d/vignettes.ts): its light and air instead of the room's lamps, and the height of the
  *  land under each. `pars` is the GLSL of that light, `main` turns `base` (the stuff's colour, as shown), the normal and the point into the pixel. */
