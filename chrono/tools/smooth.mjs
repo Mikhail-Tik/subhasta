@@ -12,7 +12,7 @@
    page's own work on the main thread — and so does every comparison between two builds on the same machine. Read it that way.
 
    Usage, after `npm run pack`:
-     CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--set 1|2|3] [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
+     CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--set 1|2|3|halls] [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
    The WebGL calls that hold the page's thread on any GPU are timed one by one as well: sending pictures and buffers (upload,
    buffer) and waiting for shader programs (shader). These are the steadiest numbers here: the frames are few in software
    (seconds apart at 1920), so their p95 moves from run to run; --size 960x540 gives more of them.
@@ -275,6 +275,49 @@ await path('back to the globe again', async () => { await toGlobe(); await until
   }
   await into('prechistenka-1919-06', ' (June, the next day of the place)'); await shot('prechistenka-1919-06'); await walkScene('prechistenka-1919-06');
   await path('back to the globe from the house', async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+} else if (set === 'halls') {
+  /* R-19: the White hall of the Tauride palace, full of its furniture (R-18): entered at 1:1 in February 1917 and in January 1918,
+     looked at from its corner, along its rows and up to the gallery, turned all round and flown over; the Duma of 1906 in it too. */
+  const arrived = (id) => page.waitForFunction((x) => window.__chrono.lesson.placeKey() === `scene:${x}`
+    && Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5 && !document.querySelector('.rm-host[data-arriving]'), id, { timeout: 900000, polling: 500 });
+  const resting = async () => {
+    let was = '';
+    for (let k = 0; k < 90; k++) {
+      await settle(1000);
+      const now = await page.evaluate(() => JSON.stringify(window.__chrono.lesson.view()?.view ?? null));
+      if (now === was && now !== 'null') return; was = now;
+    }
+  };
+  /* a view: the eye at `from`, looking at `t` (the same views as the scene's pictures before and after) */
+  const look = (space, from, t) => page.evaluate(([space, from, t]) => {
+    const dx = t[0] - from[0], dy = t[1] - from[1], dz = t[2] - from[2];
+    return window.__chrono.standalone.see({ mode: 'room', space, x: from[0], y: from[1], z: from[2], bearing: (Math.atan2(dx, -dz) * 180) / Math.PI, tilt: (Math.atan2(dy, Math.hypot(dx, dz)) * 180) / Math.PI, lens: 50 });
+  }, [space, from, t]);
+  const hall = async (id, name, views) => {
+    await path(`1:1 ${id}: in`, async () => { await page.evaluate((h) => { location.hash = '#ground-' + h; }, id); await arrived(id); await resting(); });
+    for (const [label, space, from, t] of views) {
+      await path(`${name}: ${label}`, async () => { await look(space, from, t); await resting(); await settle(6000); });
+    }
+    await path(`${name}: turned all round`, async () => { await page.mouse.move(mid[0], mid[1]); await drag(size[0] * 1.1, 0, 40, 6000); await resting(); });
+    await path(`${name}: walked and flown`, async () => {
+      await page.keyboard.down('KeyW'); await settle(2500); await page.keyboard.up('KeyW');
+      await page.keyboard.press('KeyF'); await settle(2500); await page.keyboard.press('KeyF'); await settle(800); await resting();
+    });
+  };
+  await hall('tauride-february-1917', 'Таврический: Белый зал 1917', [
+    ['the full hall', 'zal', [9.4, 1.7, 9.6], [-1, 2.6, -6.4]],
+    ['along the rows', 'zal', [3.5, 1.5, -1.5], [8, 0.5, 4]],
+    ['to the gallery', 'zal', [0, 1.7, -4.3], [0, 4, 14]],
+  ]);
+  await hall('constituent-1918', 'Таврический: Белый зал 1918', [
+    ['the full hall', 'zal', [8.6, 1.7, 4.4], [-0.8, 2.7, -8.2]],
+    ['along the rows', 'zal', [-3.5, 1.5, -1.5], [-8, 0.5, 4]],
+    ['from the gallery', 'hory', [9.6, 6.9, 12.3], [-1, 1.6, -6.2]],
+  ]);
+  await hall('tauride-duma-1906', 'Таврический: Белый зал 1906', [
+    ['the full hall', 'zal', [9.4, 1.7, 9.6], [-1, 2.6, -6.4]],
+  ]);
+  await path('back to the globe from the hall', async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
 } else if (set === 'cherry') {
   /* the premiere of «Вишнёвый сад», 17 January 1904 (checked by U-16 for the scene's author): the full hall in, walked, turned
      and flown; the stage with its nursery, Kachalov's dressing room, the foyer; the choice with the armchair; the things up
