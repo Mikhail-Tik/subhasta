@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v218 (24 Dec 2026): ChronoGlobe — four more frame chapters 11 → 12: «Тильзит», «Кампания 1813», «Лейпциг», «Вена»** (board N-74…N-77, lane
+  «Ядро 1812 и параллели», Claude; code `1468384c`, docs `67e7b788`). «Тильзит»: Queen Louise comes to plead for Prussia, 24 June (6 July) 1807
+  (Bogdanovich, Alexander, t. 2, pp. 299–300; the book misprints «6-го іюня»). «Кампания 1813»: Alexander I under fire by Starsiedel, Lützen,
+  20 Apr (2 May) 1813 (t. 4, pp. 50–51). «Лейпциг»: Cossacks bring Vandamme to the monarchs by Tellnitz and Alexander has his sword returned,
+  18 (30) Aug 1813 (t. 4, p. 198); the lesson's «Победа Веллингтона» stops move to scene 11. «Вена»: Napoleon back from Waterloo at the Élysée,
+  morning of 21 June 1815, Caulaincourt sees France's rescue in an abdication, «Моё поприще кончено» (t. 5, pp. 65–66). Pages checked on page
+  images. Every chapter now has 12 scenes or more except «Корни» (11; Riga 1802 waits on D-49). Full suite 2295 green after the last rebase;
+  every budget holds; walk clean on the packed stack (`npm run pack`, then the walk). Correction to v213: its walk ran on the committed build,
+  not on the branch's own; this walk, on a build that holds N-68…N-77, is the check for those four scenes too.
 - **v217 (24 Dec 2026): ChronoGlobe — merchant Moscow through the Morozovs: five new 1:1 days (board S-1, S-2, lane «Судьбы», Claude; schema 2.20).** Nikolskoye, 7 (19) Jan 1885,
   ten minutes before the strike, and 11 (23) Jan, the governor before the crowd (`nikolskoe-1885`, `nikolskoe-1885-01-11`); the Art Theatre's stage, autumn 1902 (`mkht-1902`); Ivan Morozov's house on
   Prechistenka, the winter of 1918/19 and June 1919 with Kandinsky (`prechistenka-1919`, `prechistenka-1919-06`). Scenario and sources: `data/research/v92/`. New in the package, all additive:
