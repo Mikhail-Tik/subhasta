@@ -8,7 +8,10 @@ type P3 = [number, number, number];
 const TAU = Math.PI * 2;
 const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));
 const smooth = (a: number, b: number, x: number): number => { const k = clamp01((x - a) / (b - a)); return k * k * (3 - 2 * k); };
-const bell = (x: number, at: number, w: number): number => Math.exp(-(((x - at) / w) ** 2));
+/* past four widths a bell is nothing (under a millionth): most points of a head are past most of its bells */
+const bell = (x: number, at: number, w: number): number => { const d = (x - at) / w, q = d * d; return q > 14 ? 0 : Math.exp(-q); };
+/** two bells at once, over the height and across */
+const both = (x: number, at: number, w: number, y: number, to: number, v: number): number => { const d = (x - at) / w, e = (y - to) / v, q = d * d + e * e; return q > 14 ? 0 : Math.exp(-q); };
 const own = (n: number): number => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
 /** a table of rows [y, …values] read between its rows, eased so that no ring shows */
 export function read(rows: readonly (readonly number[])[], y: number, k: number): number {
@@ -36,38 +39,49 @@ export function atDetail<T>(share: number, make: () => T): T {
 export function surface(nu0: number, nv0: number, f: (u: number, v: number) => P3, tint: (u: number, v: number) => number | P3 = () => 1,
   o: { open?: boolean; keep?: (u: number, v: number) => boolean; least?: number } = {}): THREE.BufferGeometry {
   const nu = Math.min(nu0, Math.max(6, Math.round(nu0 * detail))), nv = Math.min(nv0, Math.max(o.least ?? 3, Math.round(nv0 * detail)));
-  const pos: number[] = [], col: number[] = [], idx: number[] = [], cols = o.open ? nu + 1 : nu;
-  for (let j = 0; j <= nv; j++) for (let i = 0; i < cols; i++) {
-    const u = i / nu, v = j / nv, t = tint(u, v);
-    pos.push(...f(u, v)); col.push(...(typeof t === 'number' ? [t, t, t] : t));
+  const cols = o.open ? nu + 1 : nu, n = cols * (nv + 1), pos = new Float32Array(3 * n), col = new Float32Array(3 * n), nm = new Float32Array(3 * n), idx = new (n > 65535 ? Uint32Array : Uint16Array)(6 * nu * nv);
+  for (let j = 0, k = 0; j <= nv; j++) for (let i = 0; i < cols; i++, k += 3) {
+    const u = i / nu, v = j / nv, t = tint(u, v), p = f(u, v);
+    pos[k] = p[0]; pos[k + 1] = p[1]; pos[k + 2] = p[2];
+    if (typeof t === 'number') col[k] = col[k + 1] = col[k + 2] = t; else { col[k] = t[0]; col[k + 1] = t[1]; col[k + 2] = t[2]; }
   }
+  let e = 0;
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
     if (o.keep && !o.keep((i + 0.5) / nu, (j + 0.5) / nv)) continue;
     const a = j * cols + i, b = j * cols + ((i + 1) % cols), c = a + cols, d = b + cols;
-    idx.push(a, c, b, b, c, d);
+    idx[e] = a; idx[e + 1] = idx[e + 4] = c; idx[e + 2] = idx[e + 3] = b; idx[e + 5] = d; e += 6;
   }
+  const index = e < idx.length ? idx.slice(0, e) : idx;
+  /* the normals, each the sum of its triangles by their area */
+  for (let i = 0; i < e; i += 3) {
+    const a = 3 * index[i]!, b = 3 * index[i + 1]!, c = 3 * index[i + 2]!;
+    const x1 = pos[c]! - pos[b]!, y1 = pos[c + 1]! - pos[b + 1]!, z1 = pos[c + 2]! - pos[b + 2]!, x2 = pos[a]! - pos[b]!, y2 = pos[a + 1]! - pos[b + 1]!, z2 = pos[a + 2]! - pos[b + 2]!;
+    const x = y1 * z2 - z1 * y2, y = z1 * x2 - x1 * z2, z = x1 * y2 - y1 * x2;
+    nm[a]! += x; nm[a + 1]! += y; nm[a + 2]! += z; nm[b]! += x; nm[b + 1]! += y; nm[b + 2]! += z; nm[c]! += x; nm[c + 1]! += y; nm[c + 2]! += z;
+  }
+  for (let k = 0; k < nm.length; k += 3) { const l = Math.sqrt(nm[k]! * nm[k]! + nm[k + 1]! * nm[k + 1]! + nm[k + 2]! * nm[k + 2]!) || 1; nm[k]! /= l; nm[k + 1]! /= l; nm[k + 2]! /= l; }
+  outward(pos, nm, index, cols, nv);
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('tint', new THREE.Float32BufferAttribute(col, 3));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  outward(g, cols, nv);
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nm, 3));
+  g.setAttribute('tint', new THREE.BufferAttribute(col, 3));
+  g.setIndex(new THREE.BufferAttribute(index, 1));
   return g;
 }
 /** A form drawn from its top down winds the other way: turned, so that every normal looks out of it (a shadow is asked for a little way
  *  along the normal, and one that looked in would shade its own cloth). */
-function outward(g: THREE.BufferGeometry, cols: number, nv: number): void {
-  const at = g.getAttribute('position') as THREE.BufferAttribute, nm = g.getAttribute('normal') as THREE.BufferAttribute;
+function outward(pos: Float32Array, nm: Float32Array, idx: Uint16Array | Uint32Array, cols: number, nv: number): void {
   let out = 0;
   for (let j = 0; j <= nv; j++) {
     let x = 0, y = 0, z = 0;
-    for (let i = 0; i < cols; i++) { const k = j * cols + i; x += at.getX(k) / cols; y += at.getY(k) / cols; z += at.getZ(k) / cols; }
-    for (let i = 0; i < cols; i++) { const k = j * cols + i; out += (at.getX(k) - x) * nm.getX(k) + (at.getY(k) - y) * nm.getY(k) + (at.getZ(k) - z) * nm.getZ(k); }
+    const from = 3 * j * cols, to = from + 3 * cols;
+    for (let k = from; k < to; k += 3) { x += pos[k]!; y += pos[k + 1]!; z += pos[k + 2]!; }
+    x /= cols; y /= cols; z /= cols;
+    for (let k = from; k < to; k += 3) out += (pos[k]! - x) * nm[k]! + (pos[k + 1]! - y) * nm[k + 1]! + (pos[k + 2]! - z) * nm[k + 2]!;
   }
   if (out >= 0) return;
-  const idx = g.index!;
-  for (let i = 0; i < idx.count; i += 3) { const b = idx.getX(i + 1); idx.setX(i + 1, idx.getX(i + 2)); idx.setX(i + 2, b); }
-  for (let i = 0; i < nm.count; i++) nm.setXYZ(i, -nm.getX(i), -nm.getY(i), -nm.getZ(i));
+  for (let i = 0; i < idx.length; i += 3) { const b = idx[i + 1]!; idx[i + 1] = idx[i + 2]!; idx[i + 2] = b; }
+  for (let k = 0; k < nm.length; k++) nm[k] = -nm[k]!;
 }
 /** the angle of u about the body: 0 at the figure's right (+x), a quarter turn on at the back (+z), so −z is the front */
 const round = (u: number): [number, number] => [Math.cos(u * TAU), Math.sin(u * TAU)];
@@ -309,29 +323,29 @@ function headAt(y: number, c: number, s: number, face: Face, off = 0): P3 {
     const ax = Math.abs(x), eg = face.eyeGap ?? 1, bh = 0.004 * (face.browH ?? 0), L = face.noseLen ?? 1, nw = face.noseW ?? 1, hook = face.hook ?? 0;
     const lp = face.lips ?? 1, mw = face.mouth ?? 1;
     /* the brow ridge and the root of the nose under it, the sockets, the cheekbones, the forehead's dome */
-    z -= 0.005 * face.brow * bell(y, 0.021 + bh, 0.008) * bell(ax, 0.027 * eg, 0.022) - 0.002 * bell(y, 0.011 + bh, 0.006) * bell(ax, 0, 0.01);
+    z -= 0.005 * face.brow * both(y, 0.021 + bh, 0.008, ax, 0.027 * eg, 0.022) - 0.002 * both(y, 0.011 + bh, 0.006, ax, 0, 0.01);
     /* the sockets: flat at the bottom, as wide as the eye, so that the whole almond shows between the lids */
     const sx = (ax - 0.031 * eg) / 0.0135, sy = (y - 0.003 - 0.4 * bh) / 0.0085;
-    z += 0.0085 / (1 + sx ** 4) / (1 + sy ** 4) + 0.003 * bell(y, 0.004 + 0.4 * bh, 0.013) * bell(ax, 0.031 * eg, 0.02);
-    z -= (0.002 + 0.0045 * (face.cheek ?? 0)) * bell(y, -0.011, 0.012) * bell(ax, 0.048, 0.013) + 0.003 * bell(y, -0.028, 0.016) * bell(ax, 0.043, 0.016);
-    z -= 0.0045 * (face.forehead ?? 0) * bell(y, 0.06, 0.024) * bell(ax, 0, 0.05);
+    z += 0.0085 / (1 + sx ** 4) / (1 + sy ** 4) + 0.003 * both(y, 0.004 + 0.4 * bh, 0.013, ax, 0.031 * eg, 0.02);
+    z -= (0.002 + 0.0045 * (face.cheek ?? 0)) * both(y, -0.011, 0.012, ax, 0.048, 0.013) + 0.003 * both(y, -0.028, 0.016, ax, 0.043, 0.016);
+    z -= 0.0045 * (face.forehead ?? 0) * both(y, 0.06, 0.024, ax, 0, 0.05);
     /* the muzzle: the mouth stands forward of the eyes */
-    z -= 0.006 * bell(y, -0.056, 0.02) * bell(ax, 0, 0.028);
+    z -= 0.006 * both(y, -0.056, 0.02, ax, 0, 0.028);
     /* the nose: its bridge from the brow down to the tip, longer or shorter; a hump on the bridge, the wings and a round tip */
     const top = 0.016, down = clamp01((top - y) / (0.046 * L));
     const ridge = (0.0045 + 0.0205 * down ** 1.25 + 0.0036 * hook * bell(down, 0.45, 0.17) * (hook > 0 ? 1 : 0.7)) * face.nose * smooth(0.026, 0.008, y) * smooth(top - 0.0535 * L, top - 0.047 * L, y);
     z -= ridge * bell(ax, 0, (0.0078 + 0.005 * down) * nw);
     const tip = top - 0.046 * L;
-    z -= 0.0045 * face.nose * bell(y, tip + 0.003, 0.0055) * bell(ax, 0.0135 * nw, 0.0046) + 0.0045 * (face.bulb ?? 0) * face.nose * bell(y, tip + 0.002, 0.0065) * bell(ax, 0, 0.009 * nw);
+    z -= 0.0045 * face.nose * both(y, tip + 0.003, 0.0055, ax, 0.0135 * nw, 0.0046) + 0.0045 * (face.bulb ?? 0) * face.nose * both(y, tip + 0.002, 0.0065, ax, 0, 0.009 * nw);
     /* the lips over the line of the mouth; the chin and the hollow above it */
-    z -= ((0.004 * bell(y, -0.0535, 0.0042) + 0.0036 * bell(y, -0.0635, 0.0046)) * lp * bell(ax, 0, 0.02 * mw) - 0.003 * bell(y, -0.0585, 0.0024) * bell(ax, 0, 0.023 * mw));
-    z -= (0.005 + 0.006 * (face.chin ?? 0)) * bell(y, -0.094, 0.011) * bell(ax, 0, 0.02);
-    z += 0.0035 * bell(y, -0.077, 0.006) * bell(ax, 0, 0.02);
-    z -= 0.007 * full * bell(y, -0.104, 0.012) * bell(ax, 0, 0.04) + 0.0055 * full * bell(y, -0.043, 0.022) * bell(ax, 0.04, 0.019);
+    z -= ((0.004 * bell(y, -0.0535, 0.0042) + 0.0036 * bell(y, -0.0635, 0.0046)) * lp * bell(ax, 0, 0.02 * mw) - 0.003 * both(y, -0.0585, 0.0024, ax, 0, 0.023 * mw));
+    z -= (0.005 + 0.006 * (face.chin ?? 0)) * both(y, -0.094, 0.011, ax, 0, 0.02);
+    z += 0.0035 * both(y, -0.077, 0.006, ax, 0, 0.02);
+    z -= 0.007 * full * both(y, -0.104, 0.012, ax, 0, 0.04) + 0.0055 * full * both(y, -0.043, 0.022, ax, 0.04, 0.019);
     /* jowls hang at the jaw's corners; a double chin fills the angle under the jaw */
-    z -= 0.0045 * jowl * bell(y, -0.082, 0.016) * bell(ax, 0.042, 0.016) + 0.013 * (face.chin2 ?? 0) * smooth(-0.094, -0.114, y) * bell(ax, 0, 0.05);
+    z -= 0.0045 * jowl * both(y, -0.082, 0.016, ax, 0.042, 0.016) + 0.013 * (face.chin2 ?? 0) * smooth(-0.094, -0.114, y) * bell(ax, 0, 0.05);
     /* the scar's dent: by the outer corner of the right eye (the side +x) */
-    z += 0.0016 * (face.scar ?? 0) * bell(y, 0.0, 0.006) * bell(x, 0.05 * eg, 0.006);
+    z += 0.0016 * (face.scar ?? 0) * both(y, 0.0, 0.006, x, 0.05 * eg, 0.006);
   }
   return [x, y * face.long - 0.006 * (face.chin2 ?? 0) * smooth(-0.098, -0.114, y) * smooth(0.2, -0.6, s), z];
 }
@@ -364,23 +378,23 @@ export function head(face: Face, skin: THREE.Color, hair: THREE.Color, fine = fa
   return surface(fine ? 50 : 38, fine ? 42 : 32, (u, v) => { const [c, s] = round(turn(u)); return headAt(headY(v), c, s, face); }, (u, v) => {
     const y = headY(v), [c, s] = round(turn(u)), [x] = headAt(y, c, s, face), ax = Math.abs(x), front = s < 0 ? 1 : 0;
     const r = new THREE.Color().copy(skin), mul = (m: P3, k: number): void => { r.r *= 1 + (m[0] - 1) * k; r.g *= 1 + (m[1] - 1) * k; r.b *= 1 + (m[2] - 1) * k; };
-    mul([1.03, 0.82, 0.78], front * 0.8 * bell(y, -0.03, 0.02) * bell(ax, 0.046, 0.02));
-    mul([1.02, 0.84, 0.8], front * 0.8 * bell(y, -0.03, 0.008) * bell(ax, 0, 0.013));
+    mul([1.03, 0.82, 0.78], front * 0.8 * both(y, -0.03, 0.02, ax, 0.046, 0.02));
+    mul([1.02, 0.84, 0.8], front * 0.8 * both(y, -0.03, 0.008, ax, 0, 0.013));
     mul([0.9, 0.62, 0.6], front * 0.85 * smooth(0.0225, 0.012, ax) * Math.max(bell(y, -0.0538, 0.0032), bell(y, -0.0628, 0.0036)));
     mul([0.5, 0.34, 0.33], front * smooth(0.0245, 0.019, ax) * bell(y, -0.0585, 0.0022));
-    mul([0.62, 0.52, 0.5], front * bell(y, 0.004, 0.0105) * bell(ax, 0.031, 0.0145));
-    mul([0.7, 0.62, 0.6], front * bell(y, -0.039, 0.0035) * bell(ax, 0.004, 0.012));
+    mul([0.62, 0.52, 0.5], front * both(y, 0.004, 0.0105, ax, 0.031, 0.0145));
+    mul([0.7, 0.62, 0.6], front * both(y, -0.039, 0.0035, ax, 0.004, 0.012));
     mul([0.72, 0.64, 0.62], smooth(-0.085, -0.108, y));
     if (face.old) {
       /* from the wings of the nose to the corners of the mouth; under the eyes; a paler skin */
       mul([0.74, 0.62, 0.58], front * 0.75 * face.old * bell(ax, 0.017 + Math.max(0, -0.034 - y) * 0.42, 0.004) * smooth(-0.03, -0.038, y) * smooth(-0.074, -0.062, y));
-      mul([0.78, 0.66, 0.66], front * 0.6 * face.old * bell(y, -0.0125, 0.004) * bell(ax, 0.031, 0.013));
+      mul([0.78, 0.66, 0.66], front * 0.6 * face.old * both(y, -0.0125, 0.004, ax, 0.031, 0.013));
       mul([0.98, 1.05, 1.08], 0.5 * face.old);
     }
     /* the scars of a bullet: by the right eye's outer corner and at the left temple */
     if (face.scar) {
-      mul([1.06, 0.82, 0.8], face.scar * front * bell(y, 0.001, 0.0045) * bell(x, 0.05 * (face.eyeGap ?? 1), 0.0055));
-      mul([1.05, 0.84, 0.82], face.scar * bell(y, 0.02, 0.006) * bell(x, -0.066, 0.006) * smooth(0.4, -0.2, s));
+      mul([1.06, 0.82, 0.8], face.scar * front * both(y, 0.001, 0.0045, x, 0.05 * (face.eyeGap ?? 1), 0.0055));
+      mul([1.05, 0.84, 0.82], face.scar * both(y, 0.02, 0.006, x, -0.066, 0.006) * smooth(0.4, -0.2, s));
     }
     const bt = face.browThick ?? 1, bh = 0.004 * (face.browH ?? 0), eg = face.eyeGap ?? 1;
     const b = Math.min(1, front * (0.25 + 0.15 * bt) * bell(y, 0.0205 + bh + 0.004 * bell(ax, 0.034 * eg, 0.012), 0.0026 + 0.0014 * bt) * smooth(0.012 * eg - 0.002, 0.018 * eg - 0.002, ax) * smooth(0.055 * eg, 0.043 * eg, ax));
