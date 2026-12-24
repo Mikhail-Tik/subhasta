@@ -413,10 +413,12 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   const thick = ((cut === 'wig' ? 0.017 : cut === 'short' ? 0.0105 : 0.013) + 0.014 * vol) * (1 - 0.45 * crown), nape = (cut === 'long' ? -0.105 : -0.062) - 0.06 * (o.nape ?? 0);
   /* the line of the hair by the direction about the head: high over the brow, down past the ears, low at the nape */
   const line = (c: number, s: number): number => {
-    const front = smooth(0.35, -0.9, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, bw = o.burnW ?? 0, ac = Math.abs(c);
-    const burn = cut === 'short' ? (0.03 + 0.05 * whisker) * Math.exp(-(((s + 0.14 + 0.1 * whisker + 0.08 * bw) / (0.13 + 0.07 * whisker + 0.09 * bw)) ** 4)) * smooth(0.6 - 0.15 * bw, 0.88 - 0.1 * bw, ac) : 0;
+    /* P-8: |c| rounded at the middle of the brow, so that no term of the line breaks there into a V */
+    const front = smooth(0.35, -0.9, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, bw = o.burnW ?? 0, ac = Math.sqrt(c * c + 0.006);
+    /* P-8: the hair comes down before the ear in a curve, not a square notch under the temple */
+    const burn = cut === 'short' ? (0.03 + 0.05 * whisker) * Math.exp(-(Math.abs((s + 0.14 + 0.1 * whisker + 0.08 * bw) / (0.14 + 0.07 * whisker + 0.09 * bw)) ** 2.4)) * smooth(0.5 - 0.15 * bw, 0.9 - 0.1 * bw, ac) : 0;
     /* a lock forward over the brow: its ends uneven */
-    const lock = fringe * (0.026 + 0.007 * Math.sin(c * 31 + seed * 3) + 0.005 * Math.sin(c * 57 + seed)) * Math.exp(-((c / 0.42) ** 4)) * front;
+    const lock = fringe * (0.026 + 0.0035 * Math.sin(c * 31 + seed * 3) + 0.002 * Math.sin(c * 57 + seed)) * Math.exp(-((c / 0.42) ** 2)) * front;
     const smoothLine = 1 - Math.min(1, o.centre ?? 0);
     return 0.012 + (0.05 + (0.012 * bell(ac, 0.62, 0.2) - 0.004 * Math.sin(c * 9 + seed)) * smoothLine + (1 - smoothLine) * (0.008 - 0.03 * ac ** 2)) * front + (nape - 0.012) * back - burn
       + (o.bald ?? 0) * (0.02 + 0.026 * bell(ac, 0.5, 0.3)) * front + 0.022 * (o.temple ?? 0) * (bell(ac, 0.45, 0.2) + 0.35 * bell(ac, 0, 0.3)) * front
@@ -431,17 +433,23 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   const strand = (a: number, y: number): number => Math.sin(a * 23 + seed * 5 + 2 * Math.sin(y * 40 + a * 3)) * 0.6 + Math.sin(a * 41 - y * 30 + seed) * 0.4;
   const curls = (a: number, y: number): number => Math.sin(a * 11 + seed * 3 + Math.sin(y * 70 + a * 5) * 2.2) * Math.sin(y * 95 + a * 4 + seed);
   /* a known face gets a finer line of hair, so that its brow and temples read without steps */
-  const out = [surface(fine ? 52 : 34, 14, (u, v) => {
-    const [c, s] = round(u), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * (1 - (1 - v) ** 1.6) : hi - 0.003 * (1 - v);
+  /* P-8: more columns round the head, and twice as many over the face as over the back (as the head's own skin has them), so that
+     the line at the brow, the temples and before the ears runs without steps */
+  const hairTurn = (u: number): number => { const a = u * 2; return a < 1 ? 0.5 + a * 0.5 + 0.052 * Math.sin(a * TAU) : (a - 1) * 0.5; };
+  const out = [surface(fine ? 60 : 40, fine ? 16 : 12, (u, v) => {
+    const t = hairTurn(u), [c, s] = round(t), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * v ** 1.45 : hi - 0.003 * (1 - v);
     /* thick on the crown, thinning to nothing at its lines; where there is no hair the surface lies under the skin */
-    const k = low < hi - 0.003 ? smooth(low - 0.001, low + 0.022 - 0.01 * fringe * bell(c, 0, 0.4), y) * (crown ? smooth(hi + 0.002, hi - 0.01, y) : 1) : 0;
-    const parted = (1 - 0.55 * Math.abs(o.part ?? 0) * bell(c, 0.32 * Math.sign(o.part ?? 1), 0.035) * smooth(0, 0.06, y) * smooth(0.3, -0.2, s))
+    /* P-8: the hair comes out of the skin over a wider band, so that its edge lies close to the skin and is not a cliff */
+    const k = low < hi - 0.003 ? smooth(low - 0.002, low + 0.03 - 0.012 * fringe * bell(c, 0, 0.4), y) ** 1.3 * (crown ? smooth(hi + 0.004, hi - 0.018, y) : 1) : 0;
+    /* the parting thins the hair along its line, but does not cut a notch into the hairline over the brow */
+    const parted = (1 - 0.55 * Math.abs(o.part ?? 0) * bell(c, 0.32 * Math.sign(o.part ?? 1), 0.035) * smooth(0, 0.06, y) * smooth(0.3, -0.2, s) * smooth(low + 0.01, low + 0.035, y))
       * (1 - 0.6 * (o.centre ?? 0) * bell(c, 0, 0.03) * smooth(0.02, 0.07, y) * smooth(0.3, -0.2, s));
-    const p = headAt(y, c, s, face, -0.002 + (thick * k * (1 + 0.14 * strand(u * TAU, y)) + 0.007 * curl * k * curls(u * TAU, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
+    const p = headAt(y, c, s, face, -0.002 + (thick * k * (1 + 0.14 * strand(t * TAU, y)) + 0.007 * curl * k * curls(t * TAU, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
     return [p[0], p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown), p[2] - fwd];
-  }, (u, v) => (0.86 + 0.24 * strand(u * TAU, v * 0.1) + 0.2 * curl * curls(u * TAU, v * 0.1)) * (0.8 + 0.2 * v))];
+  /* P-8: at its very line the hair is thinner and the skin shows through it: a little lighter there, not a dark rim */
+  }, (u, v) => (0.86 + 0.24 * strand(hairTurn(u) * TAU, v * 0.1) + 0.2 * curl * curls(hairTurn(u) * TAU, v * 0.1)) * (0.84 + 0.16 * v + 0.22 * (1 - smooth(0, 0.14, v))))];
   if (cut === 'bun') out.push(new THREE.SphereGeometry(0.042, 14, 10).scale(1.1, 0.9, 0.85).translate(0, 0.012, 0.118));
   return out;
 }

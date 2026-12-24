@@ -533,7 +533,7 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
     add(put(trunk(waist - 0.012, 1.465, seed)), coat, ROOT);
     add(put(band(waist, 0.02, 0.006, seed)), coat, ROOT);
   } else add(put(trunk(0.8, 1.465, seed, woman)), coat, ROOT);
-  add(put(limbOf([0, 1.512, 0.012], [0, 1.4, 0.004], (woman ? [[0, 0.043, 0.047, 0], [0.5, 0.042, 0.046, 0], [1, 0.056, 0.05, 0]] : [[0, 0.05, 0.053, 0], [0.5, 0.05, 0.053, 0], [1, 0.062, 0.056, 0]]), { rings: 5 })), new THREE.Color(skin).multiplyScalar(0.84).getHex(), HEAD, V(0, neck - 0.02, 0));
+  add(put(limbOf([0, 1.545, 0.018], [0, 1.4, 0.004], (woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]]), { rings: 5 })), new THREE.Color(skin).multiplyScalar(0.9).getHex(), HEAD, V(0, neck - 0.02, 0));
   if (has('apron')) add(put(panel(0.3, 1.2, 0.46, (y) => (y > 0.93 ? frontAt(y) + 0.012 : frontAt(0.93) + 0.012 + 0.05 * (0.93 - y)), seed, 0.25)), LIGHT, SKIRT, V(0, waist, 0), V(hipX, hip, 0));
   if (has('apron')) add(put(band(waist, 0.018, 0.0145, seed)), LIGHT, ROOT);
   /* the skirt of the coat or the dress: an open cone from the waist to its hem */
