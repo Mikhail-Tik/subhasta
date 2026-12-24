@@ -535,7 +535,7 @@ describe('the gestures of the time come with their pages (data/research/v95/gree
       expect(g.mark, g.id).toBe('V');
       expect(s!.checked, g.id).toMatch(/факсимиле/);
       /* a novel of the 1860s about 1812 is a mention, not a document of the time */
-      expect(g.evidence, g.id).toBe('mentioned');
+      expect(g.evidence, g.id).toBe(s!.id === 'zertsalo-1767' ? 'documented' : 'mentioned');
       expect(g.limits.length, g.id).toBeGreaterThan(20);
       for (const text of [g.quote, g.who, g.limits, g.use, s!.imprint]) expect(namesBannedSource(text), g.id).toBe(false);
     }
@@ -543,7 +543,7 @@ describe('the gestures of the time come with their pages (data/research/v95/gree
 
   it('a greeting is kept apart from a prayer, and what no source gives is said to be open', () => {
     const greetings = record.gestures.filter((g) => g.kind === 'greeting'), prayers = record.gestures.filter((g) => g.kind === 'prayer');
-    expect(greetings.map((g) => g.id).sort()).toEqual(['cap-off-peasants-1812', 'hand-to-peak-officer-1812']);
+    expect(greetings.map((g) => g.id).sort()).toEqual(['cap-off-bow-town-1879', 'cap-off-peasants-1812', 'hand-to-peak-officer-1812', 'hat-off-young-noble-1717', 'hat-raised-town-1879']);
     for (const g of prayers) expect(g.use, g.id).toMatch(/^Не для отклика на зрителя/);
     /* the soldier's greeting of 1812 has no source yet: the sentry only glances, and the record says why */
     expect(record.open.join(' ')).toMatch(/нижний чин 1812 г\./);

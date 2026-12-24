@@ -51,8 +51,8 @@ describe('the hand that answers', () => {
     held.t.forEach((x, i) => expect(x).toBeCloseTo(on.t[i]!, 2)); expect(Math.abs(held.q.reduce((n, x, i) => n + x * on.q[i]!, 0))).toBeGreaterThan(0.999);
   });
   it('is given only by the record: in its scenes, to no one under arms, to nobody where people mourn or are shot at', async () => {
-    const record = JSON.parse(readFileSync('../data/research/v95/greetings.json', 'utf8')) as { gestures: { id: string; kind: string; scenes?: string[] }[] };
-    const told = new Set(record.gestures.filter((g) => g.kind === 'greeting').flatMap((g) => g.scenes ?? [])), seen = new Map<Kind, number>();
+    const record = JSON.parse(readFileSync('../data/research/v95/greetings.json', 'utf8')) as { gestures: { id: string; kind: string; scenes?: string[] }[]; reconstructed: { scenes: string[] }[] };
+    const told = new Set([...record.gestures.filter((g) => g.kind === 'greeting'), ...record.reconstructed].flatMap((g) => g.scenes ?? [])), seen = new Map<Kind, number>();
     for (const [id, load] of Object.entries(ROOM_SCENES)) {
       const s = await load();
       for (const f of s.people ?? []) { const g = greetingOf(f, s.year, id); if (!g) continue; seen.set(g, (seen.get(g) ?? 0) + 1); expect(s.year === 1812 || told.has(id), id).toBe(true); expect(DRESSES[f.dress].extras.includes('musket')).toBe(false); }
