@@ -46,7 +46,7 @@ export class FieldView extends BaseView {
     const { battle: { id }, study, eye } = this.options;
     const light = shared ?? undefined;
     if (['moscow','petersburg','senate-1825','smolensk'].includes(id)) {
-      this.decor = buildCapitals(scene,relief,id,this.visit.masonry,this.visit.manors,light);
+      this.decor = buildCapitals(scene,relief,id,this.visit.masonry,this.visit.manors,light,this.visit.blazes ?? []);
     }
     this.streets = buildRoutine(scene,relief,study && id === 'moscow' ? 'comparison' : id,light,this.visit.blazes ?? []);
     this.season();
@@ -66,7 +66,7 @@ export class FieldView extends BaseView {
   protected override updateStreet(dt: number): void {
     this.elapsed += dt;
     const m = ((this.localMinute % 1440) + 1440) % 1440;
-    if (this.decor?.update(this.elapsed, this.camera, m)) this.invalidateShadow();
+    if (this.decor?.update(this.elapsed, this.camera, m, this.localMinute)) this.invalidateShadow();
     this.streets?.update(this.elapsed, this.camera, m * 60, this.winter, this.localMinute);
   }
 

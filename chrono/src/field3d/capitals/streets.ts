@@ -310,9 +310,16 @@ function shutters(k: Workshop, p: NonNullable<Masonry['buildings'][number]['poly
   }
 }
 
+/** B-61 (24 Dec): the shops along the Kremlin wall — their shutters, awnings, counters, wares and lanterns — in a kit of their own,
+ *  so that they go when the shops burn (Popov 1876, p. 32; Sytin 1972, pp. 325–326; capitals/index.ts) */
+export function moscowShops(k: Workshop, m: Masonry): { x: number; z: number }[] {
+  const at: { x: number; z: number }[] = [];
+  for (const b of m.buildings) if (b.arcade && b.poly && b.name.startsWith('Лавки вдоль')) { shutters(k, b.poly); at.push({ x: b.x, z: b.z }); }
+  return at;
+}
+
 export function moscow(k: Workshop, m: Masonry, manors: City['manors']): void {
   for (const t of m.towers) if (t.name === 'Спасская башня') spasskaya(k, t);
-  for (const b of m.buildings) if (b.arcade && b.poly && b.name.startsWith('Лавки вдоль')) shutters(k, b.poly);
   // Re-use generated courtyards. Gate urns, narrow iron bars and bollards
   // sit inside each original lot. No second set of speculative houses.
   for (const p of manors) {

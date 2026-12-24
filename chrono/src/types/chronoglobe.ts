@@ -829,6 +829,8 @@ export interface BattleUnit {
   commander?: string; commanderId?: Id;
   positions: { time: ClockTime; timeLabel?: string; date?: IsoDate; coord: GeoCoordinate; state: 'deployed' | 'attacking' | 'defending' | 'reserve' | 'withdrawing'; placed: string; evidence?: Evidence; provenance: Provenance }[];
   note?: string;
+  /** артиллерия: сколько орудий у части по записи (например, сколько вмещало укрепление); без него — схема движка, 12 */
+  guns?: number;
 }
 export interface BattleHq { personId?: Id; who: string; time: ClockTime; timeLabel?: string; date?: IsoDate; coord: GeoCoordinate; place: string; placed: string; evidence?: Evidence; provenance: Provenance }
 

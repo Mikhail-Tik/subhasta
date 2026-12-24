@@ -195,7 +195,8 @@ export class Army {
       if (u.arm === 'artillery') {
         /* a battery that stands in a work keeps its guns close behind the parapet (5.5 m a gun); in the open, 18 m */
         const inWork = u.positions.some((q) => q.state === 'defending' && this.works.some((w) => { const l = g.toLocal(q.coord.lat, q.coord.lng); return Math.hypot(w.x - l.x, w.z - l.z) < 600; }));
-        this.battery(a, 12, 0, -60, palette, head, inWork ? 5.5 : 18);
+        /* how many guns: the record's, where it gives them (B-67: the flèches' artillery by what each work held), else 12 */
+        this.battery(a, u.guns && u.guns > 0 ? Math.min(24, Math.round(u.guns)) : 12, 0, -60, palette, head, inWork ? 5.5 : 18);
       } else if (horse) {
         const per = u.arm === 'cossacks' ? 100 : 125;
         const n = source ? Math.max(2, Math.min(48, Math.round(source.men / per))) : SCHEME_SQUADRONS[u.level];
@@ -327,6 +328,12 @@ export class Army {
     });
     /* an attack over a step of a hundred metres or two (within the error of the records) does not turn the front */
     for (let i = 1; i < recs.length; i++) if (legs[i - 1]!.attack && legs[i - 1]!.D < 300) facing[i] = facing[i - 1]!;
+    /* B-67: a unit that stood where it stood and leaves straight from this record (no room to wheel in place first) keeps its
+       front until it moves: the turn is walked as the leg's departure, not jumped at the record (the flèche batteries at 9:45) */
+    for (let i = 1; i < recs.length; i++) {
+      const stood = legs[i - 1]!, goes = legs[i];
+      if (!(stood.D > 1) && goes && goes.D > 1 && goes.move0 - recs[i]!.m * 60 < 40) facing[i] = facing[i - 1]!;
+    }
     return { recs, facing, legs };
   }
 

@@ -671,6 +671,7 @@ for b in B.get('battles', []):
         if u.get('commander_ru'): rec['commander'] = cut(u['commander_ru'], 80)
         if u.get('unit_id') in unit_ids: rec['unitId'] = u['unit_id']
         if u.get('notes_ru'): rec['note'] = cut(u['notes_ru'], 240)
+        if isinstance(u.get('guns'), int) and u['guns'] > 0: rec['guns'] = u['guns']      # B-67: an artillery unit's guns by its record
         units.append(rec)
     hq = []
     for h in b.get('hq', []):

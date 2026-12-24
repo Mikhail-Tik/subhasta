@@ -3,10 +3,10 @@
  * sources, measurements and the city generator. */
 import * as THREE from 'three';
 import type { Ground } from '../ground';
-import type { Masonry } from '../plan1812';
+import type { BlazeSeat, Masonry } from '../plan1812';
 import type { City } from '../city';
 import { Workshop } from './workshop';
-import { petersburg, moscow, approach } from './streets';
+import { petersburg, moscow, moscowShops, approach } from './streets';
 import { winterSquare } from './winter';
 import { smolensk } from './smolensk';
 
@@ -36,21 +36,29 @@ export function capitalFabric(m: Masonry | null): Masonry | null {
 }
 
 export function buildCapitals(scene: THREE.Scene, g: Ground, id: string, m?: Masonry | null,
-  manors: City['manors'] = [], light?: Record<string, THREE.IUniform>) {
+  manors: City['manors'] = [], light?: Record<string, THREE.IUniform>, blazes: readonly BlazeSeat[] = []) {
   const winter = id === 'senate-1825';
   const kit = new Workshop(g);
   if (m && (winter || id === 'petersburg')) petersburg(kit, m, winter);
   if (m && id === 'moscow') moscow(kit, m, manors);
+  /* B-61: the shops along the Kremlin wall keep their awnings, wares and lanterns until the fire of the records reaches them (the
+     first seat within its radius of a shop's middle); from then on they are gone, burnt with the shops (the stone walls stay,
+     sooted, city.ts) */
+  const shopKit = new Workshop(g), shopsAt = m && id === 'moscow' ? moscowShops(shopKit, m) : [];
+  const shopsBurn = shopsAt.length ? Math.min(...shopsAt.map((s) => blazes.filter((q) => Math.hypot(q.x - s.x, q.z - s.z) < q.r).reduce((a, q) => Math.min(a, q.from), Infinity))) : Infinity;
   const unpave = id === 'petersburg' ? approach(scene) :
     id === 'smolensk' && m ? smolensk(scene, kit, m) : null;
   const frost = winter ? winterSquare(g, scene, light) : null;
-  const fabric = kit.addTo(scene, winter, light);
+  const fabric = kit.addTo(scene, winter, light), shops = shopKit.addTo(scene, winter, light);
   return {
     /** the place is built in its winter and stays in it */
     winter,
-    update(seconds: number, camera: THREE.Camera, minute?: number): boolean {
-      return frost?.update(seconds, camera, minute) ?? false;
+    /** `minute`: of the day; `fieldMinute`: of the field's clock (from its first day's midnight) */
+    update(seconds: number, camera: THREE.Camera, minute?: number, fieldMinute = Number.NaN): boolean {
+      /* a shadow redraw when the shops go or come back (the clock moved over their fire) */
+      const changed = shops.visible(!(fieldMinute >= shopsBurn));
+      return (frost?.update(seconds, camera, minute) ?? false) || changed;
     },
-    dispose(): void { frost?.dispose(); unpave?.(); fabric.dispose(); },
+    dispose(): void { frost?.dispose(); unpave?.(); fabric.dispose(); shops.dispose(); },
   };
 }

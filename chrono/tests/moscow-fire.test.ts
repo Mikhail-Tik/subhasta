@@ -1,4 +1,4 @@
-/* B-61 and B-62 (24 Dec 2026): the grounds of Moscow and Borodino open, on foot, at an hour that shows what their cards and their
+/* B-61, B-62 and B-67 (24 Dec 2026): the grounds of Moscow and Borodino open, on foot, at an hour that shows what their cards and their
    sources say. Moscow: 4 (16) September at six in the evening, the town burning about Red Square, the smoke going «с севера на юг»
    (Labaume, p. 210: the plan's drift), and the sparks over the square going with it; the quiet day before the fire still on the line.
    Borodino: eight in the morning, on a phase of the battle, the eye facing the flèches. */
@@ -54,6 +54,18 @@ describe('B-61: the fire of Moscow seen from Red Square', () => {
     sparks.dispose();
   });
 
+  it('burns the shops along the Kremlin wall and the Gostiny Dvor before the evening of the 16th, as the records say', async () => {
+    const all = await seats();
+    /* the two runs of shops along the wall (Popov 1876, p. 32): lit on the evening of the 14th, out before the arrival */
+    const wall = all.filter((q) => q.from >= 19 * 60 && q.from <= 21 * 60 && q.r <= 70 && Math.hypot(q.x - at.x, q.z - at.z) < 250);
+    expect(wall.length).toBe(2);
+    for (const q of wall) expect(q.to).toBeLessThan(arrive);
+    /* the great Gostiny Dvor «к утру весь объят был пламенем» on the 16th (p. 36), the north-east wind turning it on the Kremlin */
+    const dawn = all.find((q) => q.from === 2 * 1440 && q.drift[0] < 0 && q.drift[1] > 0);
+    expect(dawn).toBeDefined();
+    expect(seatAt(dawn!, (2 * 1440 + 300) * 60)).toBeGreaterThan(0.2);
+  });
+
   it('shows no sparks before the first seat near the square is lit', async () => {
     const all = await seats(), sparks = embers();
     sparks.update(10, fireFrom(all, at) - 30, all, at, 0);
@@ -62,21 +74,37 @@ describe('B-61: the fire of Moscow seen from Red Square', () => {
   });
 });
 
-describe('B-62: Borodino on foot in the battle’s hour', () => {
+describe('B-67: Borodino on foot among one’s own, in the northern lunette', () => {
   const r = route('borodino'), b = battle('borodino');
+  const grounds1812 = grounds.grounds as unknown as GroundManifest[];
+  const ground = async () => { const m = grounds1812.find((q) => q.battleId === 'borodino')!; const { heights, marks } = await groundOf(m); return new Ground(m, heights, marks); };
 
-  it('opens at eight in the morning, on a phase of the battle', () => {
-    expect(r.arrival).toEqual({ date: '1812-09-07', time: '0800' });
+  it('opens on the phase of half past seven, before Razout bursts into the northern lunette (the phase of 08:00)', () => {
+    expect(r.arrival).toEqual({ date: '1812-09-07', time: '0730' });
     const at = minuteOf(b, r.arrival!.date, r.arrival!.time);
     const clock = battleClock(b), phases = b.phases.map((p) => clock(p.time, p.date));
     expect(phases).toContain(at);
+    expect(phases.some((m) => m - at > 0 && m - at <= 30)).toBe(true);
   });
 
-  it('looks west from the Semyonovsky ravine towards the flèches', () => {
-    const e = r.eye!;
-    /* the flèches stand at about x 509–631, z 213–473 in the ground's metres (the plan's works) */
-    const toFleches = (Math.atan2(570 - e.x, -(340 - e.z)) * 180) / Math.PI;
-    const off = Math.abs(((e.bearing - (toFleches + 360)) % 360 + 540) % 360 - 180);
-    expect(off).toBeLessThan(25);
+  it('stands inside the lunette, behind its guns, facing the attack', async () => {
+    const g = await ground(), e = r.eye!;
+    const lunette = (b as unknown as { features: { id: string; line: { lat: number; lng: number }[] }[] }).features.find((f) => f.id === 'fleches')!;
+    const pts = lunette.line.map((q) => g.toLocal(q.lat, q.lng));
+    const minX = Math.min(...pts.map((p) => p.x)), maxX = Math.max(...pts.map((p) => p.x)), minZ = Math.min(...pts.map((p) => p.z)), maxZ = Math.max(...pts.map((p) => p.z));
+    expect(e.x).toBeGreaterThan(minX); expect(e.x).toBeLessThan(maxX + 2); expect(e.z).toBeGreaterThan(minZ); expect(e.z).toBeLessThan(maxZ);
+    /* the battery of the records is in it until the flèches are lost, with the guns the lunette held */
+    const art = b.units.find((u) => u.id === 'ru-art-fleche-north')!;
+    expect(art.arm).toBe('artillery'); expect(art.guns).toBe(7);
+    const clock = battleClock(b), hold = art.positions.filter((q) => q.state === 'defending').map((q) => clock(q.time, q.date));
+    expect(Math.max(...hold)).toBeGreaterThan(minuteOf(b, '1812-09-07', '0800'));
+    /* facing the French first corps' attack (its record at 07:00) within 25° */
+    const fr = b.units.find((u) => u.id === 'fr-1-corps')!.positions[0]!.coord, f = g.toLocal(fr.lat, fr.lng);
+    const to = (Math.atan2(f.x - e.x, -(f.z - e.z)) * 180) / Math.PI;
+    expect(Math.abs(((e.bearing - to) % 360 + 540) % 360 - 180)).toBeLessThan(25);
+  });
+
+  it('keeps the views it had before', () => {
+    expect((r.views ?? []).map((v) => v.title)).toEqual(['Перед флешами', 'У Утицы']);
   });
 });

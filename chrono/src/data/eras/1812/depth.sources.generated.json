@@ -948,6 +948,15 @@
   "host": "museum"
  },
  {
+  "id": "n-novitskii-5a5589",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Н. Новицкий",
+  "title": "Бородинское поле сражения. М., 1902",
+  "year": 1902,
+  "url": "https://archive.org/details/borodinskoepolesrazhenija62",
+  "host": "facsimile"
+ },
+ {
   "id": "n-v-aleksandrov-n-a-kosterev-876032",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Н. В. Александров, Н. А. Костерев; Музей-панорама «Бородинская битва» (PDF на сайте музея)",
