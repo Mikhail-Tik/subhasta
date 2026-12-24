@@ -1476,6 +1476,16 @@
   "note": "Постраничная копия Internet Archive; страница сверена по изображению, орфография осовременена."
  },
  {
+  "id": "psz-1830-t29",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Россия. Законы и постановления",
+  "title": "Полное собрание законов Российской империи, с 1649 года. Т. XXIX: 1806–1807. СПб.: Типография II Отделения Собственной Е. И. В. канцелярии, 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis25",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Акты даны по номерам и датам издания (старый стиль); орфография в выдержках обновлена."
+ },
+ {
   "id": "psz-1830-t31",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Россия. Законы и постановления",
@@ -1814,6 +1824,16 @@
   "url": "https://archive.org/details/arthuryoungstrav00youn",
   "host": "facsimile",
   "note": "Постраничная копия в Internet Archive. Путевой дневник: запись помечена числом, месяц и год — в колонтитуле страницы."
+ },
+ {
+  "id": "zhikharev-zapiski-1890",
+  "sourceType": "memoir",
+  "authorOrInstitution": "С. П. Жихарев",
+  "title": "Записки Степана Петровича Жихарева. Издание «Русского архива». М.: Университетская типография, 1890",
+  "year": 1890,
+  "url": "https://archive.org/details/zapiski00zhikgoog",
+  "host": "facsimile",
+  "note": "Дневник студента (Москва, 1805–1806) и дневник чиновника (Петербург, 1806–1807), записи по дням, даты по старому стилю. Скан в Internet Archive; орфография в выдержках обновлена."
  },
  {
   "id": "zhukovsky-ss4",
