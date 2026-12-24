@@ -438,7 +438,7 @@ export const brest1918: RoomScene = {
       action: { verb: 'Развернуть газету', done: 'Газета для военнопленных', states: 2 },
     },
     {
-      id: 'tablichka', name: 'Надпись на проволоке', shape: 'smolny-sign', space: 'yard', at: [-15.0, G + 1.45, FENCE_Z - 0.09], feel: 'paper', lenses: ['society', 'history'],
+      id: 'tablichka', name: 'Надпись на проволоке', shape: 'smolny-sign', space: 'yard', at: [-15.33, G + 1.45, FENCE_Z - 0.063], feel: 'paper', lenses: ['society', 'history'],
       caption: yes('На колючей изгороди вокруг штаба: «Застигнутый здесь русский будет застрелен». Это относилось к пленным.',
         at('trotsky1930', 'с. 94 (сверено по снимку л. 97)')),
       detail: yes('«Я спрашивал себя, относится ли надпись так же и ко мне — мы были наполовину в плену, — и поворачивал назад», — вспоминал Троцкий свои утренние прогулки в Бресте.',
