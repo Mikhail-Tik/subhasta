@@ -4,7 +4,7 @@
 
    - pokl-spyglass: a field spyglass lying on its side: a barrel covered in leather, brass draws, the eyepiece and the object glass;
      (0) closed, (1) drawn out to its length. Napoleon on the hill «въ зрительную трубу глядѣлъ на окрестности» (Михайловский-
-     Данилевский, ч. 2, с. 523); the make of his glass is not known: this one follows the type.
+     Данилевский, ч. 2, с. 323); the make of his glass is not known: this one follows the type.
    - pokl-plan: a plan of Moscow lying north up: the Moskva with its loops, the Kremlin, Kitay-gorod, the ring of the boulevards, the
      Earth Rampart, the Kamer-Kollezhsky rampart round the town with its gates, the Smolensk road from the west through Dorogomilovo,
      the hill marked by hachures; (1) the way from the hill through the Dorogomilovo gate to the Kremlin drawn in red. Napoleon
