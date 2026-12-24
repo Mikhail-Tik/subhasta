@@ -299,7 +299,7 @@ const clutter: Scatter[] = [
 const EYE: [number, number] = [-4.5, 43];
 
 export const sukharevka1922: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.24',
   id: 'sukharevka-1922',
   place: 'Москва',
   title: 'Сухаревка: рынок нэпа',
