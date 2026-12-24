@@ -51,9 +51,9 @@ const dressed = (b: Builder): THREE.InstancedBufferGeometry => b.geometry((i) =>
 /** the measures of detail of a model: how it is made, how far from the eye it is drawn (metres), how many of it at most */
 interface Cut { make: () => THREE.InstancedBufferGeometry; to: number; cap: number }
 const MODELS: Record<Model, Cut[]> = {
-  man: [{ make: () => dressed(townsman('hero')), to: 24, cap: 90 }, { make: () => dressed(townsman('near')), to: 85, cap: 240 }, { make: () => dressed(farTownsman()), to: Infinity, cap: 640 }],
-  woman: [{ make: () => dressed(townswoman('hero')), to: 24, cap: 90 }, { make: () => dressed(townswoman('near')), to: 85, cap: 200 }, { make: () => dressed(farTownswoman()), to: Infinity, cap: 420 }],
-  soldier: [{ make: () => soldier('hero'), to: 20, cap: 90 }, { make: () => soldier('near'), to: 90, cap: 300 }, { make: () => soldier('far'), to: Infinity, cap: 520 }],
+  man: [{ make: () => dressed(townsman('hero')), to: 17, cap: 90 }, { make: () => dressed(townsman('near')), to: 60, cap: 260 }, { make: () => dressed(farTownsman()), to: Infinity, cap: 640 }],
+  woman: [{ make: () => dressed(townswoman('hero')), to: 17, cap: 90 }, { make: () => dressed(townswoman('near')), to: 60, cap: 200 }, { make: () => dressed(farTownswoman()), to: Infinity, cap: 420 }],
+  soldier: [{ make: () => soldier('hero'), to: 17, cap: 90 }, { make: () => soldier('near'), to: 80, cap: 300 }, { make: () => soldier('far'), to: Infinity, cap: 520 }],
   horse: [{ make: () => shaftHorse('hero').geometry(), to: 30, cap: 60 }, { make: () => shaftHorse('near').geometry(), to: 100, cap: 120 }, { make: farHorse, to: Infinity, cap: 200 }],
   dog: [{ make: dog, to: Infinity, cap: 60 }],
   telega: [{ make: () => vehicle('telega'), to: Infinity, cap: 110 }], kibitka: [{ make: () => vehicle('kibitka'), to: Infinity, cap: 110 }],
@@ -105,10 +105,17 @@ function vehicle(kind: 'telega' | 'kibitka' | 'droshky' | 'carriage'): THREE.Ins
     b.box(1.2, 0.035, 0.26, [0, 1.06, -0.95], W, P.wood);
     loads(b);
   } else if (kind === 'kibitka') {
-    b.box(1.15, 0.12, 2.4, [0, 0.98, 0.1], W, P.wood).box(1.15, 0.5, 2.3, [0, 1.28, 0.15], W, P.wood, [1, 1]);
-    /* the hooped cover of bast or leather */
-    b.lathe([[0.15, 0.6, 0.62], [0.9, 0.62, 0.6], [1.5, 0.56, 0.48], [1.85, 0.32, 0.26], [1.95, 0.02, 0.02]], 0, W, P.cloth, 10, false, false);
-    b.box(0.9, 0.35, 0.35, [0, 1.3, -1.05], W, P.wood);
+    /* a deep body of boards, rounded below, on its two beams; over its hinder half a hood of bast on hoops, open to the front, tied down
+       with cords; within it the baggage and straw one lay on; a board across for the driver */
+    const deep = (z: number, off: number): Spot[] => Array.from({ length: 11 }, (_, i): Spot => { const a = -1.42 + (2.84 * i) / 10, k = 1 - 0.1 * (Math.abs(z - 0.1) / 1.25) ** 3; return { p: [Math.sin(a) * (0.62 + off) * k, 1.5 - Math.cos(a) ** 0.55 * (0.58 + off) * k, z], n: [Math.sin(a), -Math.cos(a), 0] }; });
+    b.sheet([1.32, 0.9, 0.1, -0.7, -1.12].map((z) => deep(z, 0)), W, P.wood, { closed: false }).sheet([-1.12, 0.1, 1.32].map((z) => deep(z, -0.03)), W, P.wood, { closed: false });
+    for (const z of [-1.12, 1.32]) b.sheet([deep(z, 0), deep(z, 0).map((q): Spot => ({ p: [q.p[0] * 0.5, 1.5 - (1.5 - q.p[1]) * 0.3, z], n: [0, 0, z < 0 ? -1 : 1] }))], W, P.wood, { closed: false }).box(1.12, 0.05, 0.05, [0, 1.42, z], W, P.wood);
+    for (const s of [-1, 1]) b.box(0.05, 0.06, 2.5, [s * 0.6, 1.46, 0.1], W, P.wood).box(0.08, 0.1, 2.7, [0.4 * s, 0.9, 0], W, P.wood);
+    const hoop = (z: number, off: number): Spot[] => Array.from({ length: 13 }, (_, i): Spot => { const a = -1.5 + (3 * i) / 12, lean = 0.12 * Math.cos(a) * (z < 0.6 ? -1 : 0.4); return { p: [Math.sin(a) * (0.63 + off), 1.46 + Math.cos(a) * (0.74 + off), z + lean], n: [Math.sin(a), Math.cos(a), 0] }; });
+    b.sheet([1.3, 0.95, 0.6, 0.25, -0.08].map((z, r) => hoop(z, r % 2 ? -0.012 : 0.004)), W, P.cloth, { closed: false });
+    b.sheet([hoop(1.3, 0), hoop(1.3, 0).map((q): Spot => ({ p: [q.p[0] * 0.1, 1.5 + (q.p[1] - 1.46) * 0.1, 1.32], n: [0, 0, 1] }))], W, P.cloth, { closed: false });
+    for (const z of [1.28, 0.6, -0.08]) { const q = hoop(z, 0.016); for (let i = 0; i < 12; i++) b.cap(q[i]!.p as [number, number, number], q[i + 1]!.p as [number, number, number], 0.018, 0.018, W, P.wood, 4, 0); }
+    b.ell([0, 1.38, 0.45], [0.5, 0.2, 0.75], W, P.pack, 11, 6).ell([-0.14, 1.52, 0.85], [0.34, 0.17, 0.3], W, P.epaulettes, 9, 6).box(1.24, 0.035, 0.28, [0, 1.49, -0.85], W, P.wood);
   } else if (kind === 'droshky') {
     /* the long low bench the fare sits astride, stuffed and covered, its tail turned up; the driver's end before it; a board for the feet
        along each side, and a leather wing over each wheel */
@@ -343,7 +350,7 @@ void main() {
     if (uFigure > 0.5 && abs(mark - ${F(HAIR)}) < 0.1) { col = aC1; m = 1.0; }
     if (folk && !woman && leg_(bone) && has(${KIT.bast})) { bool foot = bone == ${B.footL}. || bone == ${B.footR}.; col = foot ? vec3(0.52, 0.42, 0.26) : vec3(0.6, 0.56, 0.48); m = foot ? 7.0 : 10.0; }
   }
-  else if (k == ${P.wood}) { float h = fract(seed * 5.3 + aAt.w * 0.13); col = mix(vec3(0.4, 0.29, 0.19), vec3(0.45, 0.41, 0.36), h) * (0.85 + 0.3 * h11(h + 2.0)); m = 2.0; if (!folk && aFolk.z > 1.5) { m = 12.0; col *= 1.35; } }
+  else if (k == ${P.wood}) { float h = fract(seed * 5.3 + aAt.w * 0.13); col = mix(vec3(0.36, 0.26, 0.17), vec3(0.37, 0.33, 0.28), h) * (0.82 + 0.3 * h11(h + 2.0)); m = 2.0; if (!folk && aFolk.z > 1.5) { m = 12.0; col *= 1.35; } }
   else if (k == ${P.steel}) { col = vec3(0.24, 0.24, 0.25); m = 3.0; if (folk && bone == ${B.torso}.) col = vec3(0.42, 0.42, 0.43); }
   else if (k == ${P.metal}) { col = folk && !woman ? vec3(0.62, 0.62, 0.6) : folk ? vec3(0.66, 0.5, 0.2) : vec3(0.5, 0.42, 0.24); m = folk && !woman ? 3.0 : 4.0; }
   else if (k == ${P.armour}) { col = vec3(0.6, 0.33, 0.19); m = 4.0; }
@@ -454,8 +461,9 @@ uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uFog; uniform float uFo
 ${AIR_GLSL}
 varying vec2 vQ; varying vec3 vP; varying vec2 vL; varying vec3 vW;
 void main() {
-  float foot = 1.0 - smoothstep(0.35, 1.25, length(vQ / vP.xy)), thrown = 0.0;
-  for (int i = 0; i < 9; i++) { float t = float(i) / 8.0, r = 1.0 - 0.3 * t; thrown = max(thrown, (1.0 - smoothstep(0.62 - 0.3 * t, 1.05, length((vQ - vL * t) / (vP.xy * r)))) * (1.0 - 0.35 * t)); }
+  /* measured in the thing's own breadths: at its foot, and along the line its shadow falls, softer and narrower towards the head */
+  vec2 q = vQ / vP.xy, l = vL / vP.xy; float t = clamp(dot(q, l) / max(dot(l, l), 1e-5), 0.0, 1.0);
+  float foot = 1.0 - smoothstep(0.35, 1.25, length(q)), thrown = (1.0 - smoothstep(0.66 - 0.4 * t, 1.05, length(q - l * t) / (1.0 - 0.22 * t))) * (1.0 - 0.4 * t);
   float d = length(vW - uEye), sun = dot(uSunColour, vec3(0.33)), sky = dot(uSky, vec3(0.33)), k = sun / max(1e-3, sun + 1.3 * sky);
   float a = max(foot * 0.42, thrown * k * 0.78 * sunShadow(vW)) * (1.0 - smoothstep(110.0, 190.0, d));
   if (a < 0.01) discard;
@@ -535,8 +543,13 @@ const NOBODY = { seed: 0, kit: 0, pose: 0, hem: 1, tall: 1, stout: 1 };
 const LOADED: Record<string, number> = { 'мешки': LOAD.sacks, 'мешки с мукой': LOAD.sacks, 'сено': LOAD.hay, 'бочонки': LOAD.barrels, 'дрова': LOAD.logs, 'тюки товара': LOAD.bales, 'перины и поклажа': LOAD.beds };
 /** half the breadth and half the length of the shade under each, and its height */
 const SHADE: Record<Model, readonly [number, number, number]> = { man: [0.27, 0.24, 1.72], woman: [0.33, 0.31, 1.6], soldier: [0.27, 0.27, 1.75], horse: [0.34, 1.15, 1.7], dog: [0.16, 0.3, 0.7], telega: [0.8, 1.35, 1.4], kibitka: [0.78, 1.3, 1.9], droshky: [0.6, 1.15, 0.9], carriage: [0.85, 1.3, 2.3], booth: [0.86, 0.86, 2.5] };
-interface Drawn { geo: THREE.InstancedBufferGeometry; mesh: THREE.Mesh; at: THREE.InstancedBufferAttribute; doo: THREE.InstancedBufferAttribute; c0: THREE.InstancedBufferAttribute; c1: THREE.InstancedBufferAttribute; c2: THREE.InstancedBufferAttribute; folk: THREE.InstancedBufferAttribute; size: THREE.InstancedBufferAttribute; cap: number; to: number }
+interface Drawn { geo: THREE.InstancedBufferGeometry; mesh: THREE.Mesh; at: THREE.InstancedBufferAttribute; doo: THREE.InstancedBufferAttribute; c0: THREE.InstancedBufferAttribute; c1: THREE.InstancedBufferAttribute; c2: THREE.InstancedBufferAttribute; folk: THREE.InstancedBufferAttribute; size: THREE.InstancedBufferAttribute }
+/** one distance of a model: its geometry is made when somebody first stands at that distance (a dozen milliseconds each, not all at the door) */
+interface Level { cut: Cut; mat: THREE.ShaderMaterial; n: number; drawn: Drawn | null }
 interface Stand { x: number; z: number; yaw: number }
+/** a place beside a lane for those who stand: when it is taken (h), what is done there, their numbers, the way beside the walkers */
+interface Spare { h: number; what: number; a: number; b: number; r: number; x: number; z: number; fx: number; fz: number; yaw: number }
+const DOES = ['walks', 'stands', 'talks', 'sweeps', 'drives', 'buys'] as const;
 const h1 = (a: number, b = 0, c = 0): number => { const s = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453; return s - Math.floor(s); };
 /** how empty the hour makes a street, 0 by day … 1 at night: dawn at five to seven, dusk from half past six to half past eight */
 const nightly = (mm: number): number => { const hr = (((mm % 1440) + 1440) % 1440) / 60; return 1 - Math.min(1, Math.max(0, (hr - 5) / 2)) * (1 - Math.min(1, Math.max(0, (hr - 18.5) / 2))); };
@@ -564,7 +577,7 @@ const DRIVES: Partial<Record<Model, string>> = { droshky: 'izvozchik', carriage:
 
 export class Life {
   readonly group = new THREE.Group();
-  private readonly meshes = new Map<Model, Drawn[]>();
+  private readonly meshes = new Map<Model, Level[]>();
   private readonly shade: { geo: THREE.InstancedBufferGeometry; at: THREE.InstancedBufferAttribute; shape: THREE.InstancedBufferAttribute; cap: number };
   /** the watchmen's boxes, one at the corner of each named street where there is room */
   private readonly boxes = new Map<number, Stand>();
@@ -580,7 +593,10 @@ export class Life {
   private agents: Agent[] = [];
   /** each type's rows of colours, and the looks made from them (a look is a function of the type, the number and the days alone) */
   private readonly dyes: Map<string, number[][][]>;
-  private readonly looks = new Map<string, Look>();
+  private readonly looks = new Map<string, Map<number, Look>>();
+  /** where on a lane people may stand, and what they are about: worked out once for each lane */
+  private readonly stands = new Map<Lane, Spare[]>();
+  private taken: Map<string, { x: number; z: number; rank: number }[]> | null = null;
   private readonly sun: THREE.Vector3;
   private readonly day0: number;
   /** the phase of the street now, for the card «Вид и слои» */
@@ -601,12 +617,7 @@ export class Life {
       const wheel = m in WHEEL ? WHEEL[m as keyof typeof WHEEL] : 0;
       const mat = new THREE.ShaderMaterial({ uniforms: { ...shared, uFigure: { value: FOLK[m] ?? 0 }, uWheel: { value: new THREE.Vector2(wheel, wheel * FORE) } }, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide });
       this.materials.push(mat);
-      this.meshes.set(m, cuts.map(({ make, to, cap }): Drawn => {
-        const geo = make(), mk = (name: string, n: number): THREE.InstancedBufferAttribute => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * n), n); a.setUsage(THREE.DynamicDrawUsage); geo.setAttribute(name, a); return a; };
-        const at = mk('aAt', 4), doo = mk('aDo', 4), c0 = mk('aC0', 3), c1 = mk('aC1', 3), c2 = mk('aC2', 3), folk = mk('aFolk', 4), size = mk('aSize', 2), mesh = new THREE.Mesh(geo, mat);
-        geo.instanceCount = 0; mesh.frustumCulled = false; mesh.visible = false; this.group.add(mesh);
-        return { geo, mesh, at, doo, c0, c1, c2, folk, size, cap, to };
-      }));
+      this.meshes.set(m, cuts.map((cut): Level => ({ cut, mat, n: 0, drawn: null })));
     }
     {
       const geo = new THREE.InstancedBufferGeometry(), quad = new THREE.PlaneGeometry(2, 2), cap = 700, mk = (name: string): THREE.InstancedBufferAttribute => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4); a.setUsage(THREE.DynamicDrawUsage); geo.setAttribute(name, a); return a; };
@@ -711,14 +722,15 @@ export class Life {
     /* the watchman's round box beside the corner he keeps: off the walkers' way, out of the houses */
     for (const L of this.lanes) {
       if (!L.named || L.square) continue;
-      const w = along(L, 0), near = this.lanes.filter((o) => Math.hypot(o.cx - w.x, o.cz - w.z) < o.len / 2 + 6);
+      const w = along(L, 0);
+      if ([...this.boxes.values()].some((q) => Math.hypot(q.x - w.x, q.z - w.z) < 110)) continue;
+      const near = this.lanes.filter((o) => Math.hypot(o.cx - w.x, o.cz - w.z) < o.len / 2 + 6);
       const free = (x: number, z: number): boolean => {
         for (let k = 0; k < 8; k++) if (this.solid(x + Math.cos(k * 0.785) * 1.05, z + Math.sin(k * 0.785) * 1.05)) return false;
         for (const o of near) for (let k = 1; k < o.pts.length; k++) {
           const a = o.pts[k - 1]!, b = o.pts[k]!, dx = b.x - a.x, dz = b.z - a.z, u = Math.min(1, Math.max(0, ((x - a.x) * dx + (z - a.z) * dz) / Math.max(1e-6, dx * dx + dz * dz)));
           if (Math.hypot(a.x + dx * u - x, a.z + dz * u - z) < 1.45) return false;
         }
-        for (const q of this.boxes.values()) if (Math.hypot(q.x - x, q.z - z) < 14) return false;
         return true;
       };
       for (const [f, r] of [[0.5, 1.75], [-1.6, 0.6], [-1.4, 1.6], [1.4, 2.0], [-2.2, 0], [0.5, 2.4]] as const) {
@@ -941,17 +953,18 @@ export class Life {
     const hx = hp ? hp.x : x + fx * 2.9, hz = hp ? hp.z : z + fz * 2.9, coat = COATS[Math.floor(h1(seed, 3) * COATS.length)]!, light = 0.82 + 0.36 * h1(seed, 4);
     out.push({ model: 'horse', type, x: hx, z: hz, yaw: hp ? hp.yaw : yaw, ph: still ? 0 : dist / PACE, walk: still ? 0 : 1, sit: 0, col: [coat[0]!.map((c) => c * light), [...coat[1]!], [...coat[1]!]], carry, r: 1.3 });
     /* the driver on his seat (a cabman waits on his) */
-    const seat = model === 'carriage' ? [1.25, 1.35] : model === 'kibitka' ? [1.05, 0.95] : model === 'droshky' ? [0.75, 0.45] : [0.95, 0.62];
+    const seat = model === 'carriage' ? [1.25, 1.35] : model === 'kibitka' ? [0.85, 1.06] : model === 'droshky' ? [0.75, 0.45] : [0.95, 0.62];
     if (driver) this.person(out, model === 'droshky' ? 'izvozchik' : type, x + fx * seat[0]!, z + fz * seat[0]!, yaw, h1(seed, 6), { does: 'drives', phase, carry, lift: seat[1]! });
   }
 
   /** One of the townspeople: dressed by his type, his own number and the days (shared/townsfolk.ts). `gone` — the metres he has walked. */
-  private person(out: Agent[], type: string, x: number, z: number, yaw: number, seed: number, o: { does: 'walks' | 'stands' | 'talks' | 'sweeps' | 'drives' | 'buys'; phase: string; gone?: number; lift?: number; carry?: string; pair?: number }): void {
-    const cold = o.phase === 'winter', key = `${type}|${seed}|${o.does}|${o.phase}`;
-    let look = this.looks.get(key);
+  private person(out: Agent[], type: string, x: number, z: number, yaw: number, seed: number, o: { does: (typeof DOES)[number]; phase: string; gone?: number; lift?: number; carry?: string; pair?: number }): void {
+    const flees = o.phase === 'exodus' || o.phase === 'last-exodus', key = DOES.indexOf(o.does) * 8 + (o.phase === 'winter' ? 1 : flees ? 2 : 0) * 64 + seed;
+    let own = this.looks.get(type); if (!own) this.looks.set(type, (own = new Map()));
+    let look = own.get(key);
     if (!look) {
-      if (this.looks.size > 6000) this.looks.clear();
-      this.looks.set(key, (look = lookOf(type, seed, this.dyes.get(type) ?? [], { cold, flees: o.phase === 'exodus' || o.phase === 'last-exodus', does: o.does })));
+      if (own.size > 3000) own.clear();
+      own.set(key, (look = lookOf(type, seed, this.dyes.get(type) ?? [], { cold: o.phase === 'winter', flees, does: o.does })));
     }
     const model: Model = type === 'baba' || type === 'merchant-wife' ? 'woman' : 'man', stride = model === 'woman' || type === 'monk' ? SKIRT_STRIDE : STRIDE, walks = o.gone !== undefined, sits = o.lift !== undefined;
     out.push({ model, type, x, z, yaw, ph: walks ? o.gone! / (stride * look.tall) + seed : o.pair ?? 0, walk: walks ? stride / STRIDE : 0, sit: sits ? 1 : 0, col: [look.coat, look.under, look.hat], carry: o.carry ?? look.carry, r: 0.5, look, ...(sits ? { lift: o.lift } : {}) });
@@ -960,21 +973,16 @@ export class Life {
   /** Those who stand and are about something: two in talk, the seller of kalachi (in the frost of sbiten) and one who buys, the yard-keeper with
    *  his broom, in the exodus a household waiting with its bundles. Beside the walkers' way, on the houses' side; who and where is our reconstruction. */
   private scenes(out: Agent[], phase: string, eye: THREE.Vector3, dark: number): void {
-    const cold = phase === 'winter', flees = phase === 'exodus' || phase === 'last-exodus', share = phase === 'city' ? 0.46 : cold ? 0.36 : phase === 'exodus' ? 0.3 : phase === 'last-exodus' ? 0.16 : 0;
+    const cold = phase === 'winter', flees = phase === 'exodus' || phase === 'last-exodus', share = phase === 'city' ? 0.62 : cold ? 0.46 : phase === 'exodus' ? 0.36 : phase === 'last-exodus' ? 0.18 : 0;
     if (!share) return;
     const has = (type: string): boolean => !!this.data.types[type], face = (dx: number, dz: number): number => Math.atan2(dx, -dz);
     const mix = this.street[phase]?.mix ?? [], anyone = (k: number): string => mix[Math.floor(k * mix.length)] ?? 'peasant';
     for (const L of this.lanes) {
       if (Math.hypot(L.cx - eye.x, L.cz - eye.z) > REACH + L.len / 2) continue;
-      for (let s = 24; s < L.len - 12; s += 38) {
-        const h = h1(L.id, s, 101), at = share * dark * (L.named ? 1 : 0.45);
-        if (h >= at) continue;
-        const w = along(L, s), what = h1(L.id, s, 103), a = h1(L.id, s, 105), b = h1(L.id, s, 107);
-        if (Math.hypot(w.x - eye.x, w.z - eye.z) > REACH) continue;
-        /* the place: a step nearer the houses than the walkers' way, or two steps out from it */
-        const clear = (r: number, half: number): boolean => ![-half, 0, half].some((f) => this.solid(w.x + w.fx * f + w.fz * r, w.z + w.fz * f - w.fx * r));
-        const r = L.square ? 1.7 : clear(-0.95, 1.3) ? -0.72 : clear(1.5, 1.3) ? 1.5 : 0;
-        if (!r || [...this.boxes.values()].some((q) => Math.hypot(q.x - w.x, q.z - w.z) < 3)) continue;
+      const at = share * dark * (L.named ? 1 : 0.45);
+      for (const w of this.standsOf(L)) {
+        if (w.h >= at || Math.hypot(w.x - eye.x, w.z - eye.z) > REACH) continue;
+        const { what, a, b, r } = w;
         const spot = (f: number, out_: number): { x: number; z: number } => ({ x: w.x + w.fx * f + w.fz * (r + out_), z: w.z + w.fz * f - w.fx * (r + out_) });
         const pair = (one: string, two: string, doOne: 'talks' | 'stands', doTwo: 'talks' | 'buys', apart: number): void => {
           const p = spot(-apart / 2, 0), q = spot(apart / 2, 0.08);
@@ -988,14 +996,50 @@ export class Life {
     }
   }
 
+  /** The places beside a lane where people may stand. A place gives way to one of a lane before it within three metres, to a box and to a
+   *  watchman, whatever has been seen before; whether a wall stands there is asked when the lane first comes near. */
+  private standsOf(L: Lane): Spare[] {
+    let q = this.stands.get(L);
+    if (q) return q;
+    const cell = (x: number, z: number): string => `${Math.floor(x / 4)},${Math.floor(z / 4)}`;
+    if (!this.taken) {
+      this.taken = new Map();
+      const put = (x: number, z: number, rank: number): void => { const k = cell(x, z), c = this.taken!.get(k); if (c) c.push({ x, z, rank }); else this.taken!.set(k, [{ x, z, rank }]); };
+      for (const o of this.boxes.values()) put(o.x, o.z, -1);
+      for (const l of this.lanes) { if (l.named && !l.square) { const w = along(l, 0); put(w.x, w.z, -1); } for (let s = 24; s < l.len - 12; s += 26) if (h1(l.id, s, 101) < 0.62) { const w = along(l, s); put(w.x, w.z, l.id * 1000 + s); } }
+    }
+    q = [];
+    for (let s = 24; s < L.len - 12; s += 26) {
+      const h = h1(L.id, s, 101); if (h >= 0.62) continue;
+      const w = along(L, s), rank = L.id * 1000 + s; let free = true;
+      for (let i = -1; i <= 1 && free; i++) for (let j = -1; j <= 1 && free; j++) if (this.taken.get(cell(w.x + i * 4, w.z + j * 4))?.some((o) => o.rank < rank && Math.hypot(o.x - w.x, o.z - w.z) < 4)) free = false;
+      if (!free) continue;
+      /* the place: a step nearer the houses than the walkers' way, or two steps out from it */
+      const clear = (r: number, half: number): boolean => ![-half, 0, half].some((f) => this.solid(w.x + w.fx * f + w.fz * r, w.z + w.fz * f - w.fx * r));
+      const r = L.square ? 1.7 : clear(-0.95, 1.3) ? -0.72 : clear(1.5, 1.3) ? 1.5 : 0;
+      if (r) q.push({ h, what: h1(L.id, s, 103), a: h1(L.id, s, 105), b: h1(L.id, s, 107), r, x: w.x, z: w.z, fx: w.fx, fz: w.fz, yaw: w.yaw });
+    }
+    this.stands.set(L, q);
+    return q;
+  }
+
   /** the instances from the agents of this frame: each on the ground under it */
+  private drawn(l: Level): Drawn {
+    if (l.drawn) return l.drawn;
+    const { cap } = l.cut, geo = l.cut.make(), mk = (name: string, n: number): THREE.InstancedBufferAttribute => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * n), n); a.setUsage(THREE.DynamicDrawUsage); geo.setAttribute(name, a); return a; };
+    const at = mk('aAt', 4), doo = mk('aDo', 4), c0 = mk('aC0', 3), c1 = mk('aC1', 3), c2 = mk('aC2', 3), folk = mk('aFolk', 4), size = mk('aSize', 2), mesh = new THREE.Mesh(geo, l.mat);
+    geo.instanceCount = 0; mesh.frustumCulled = false; mesh.visible = false; this.group.add(mesh);
+    return (l.drawn = { geo, mesh, at, doo, c0, c1, c2, folk, size });
+  }
+
   private fill(anim: number, eye: THREE.Vector3): void {
-    for (const cuts of this.meshes.values()) for (const c of cuts) c.geo.instanceCount = 0;
+    for (const cuts of this.meshes.values()) for (const l of cuts) l.n = 0;
     const S = this.shade, sun = this.sun; let shades = 0;
     const away = Math.hypot(sun.x, sun.z) || 1, dx = -sun.x / away, dz = -sun.z / away;
     for (const a of this.agents) {
-      const cuts = this.meshes.get(a.model)!, y = this.g.heightAt(a.x, a.z), far = Math.hypot(a.x - eye.x, y - eye.y, a.z - eye.z), M = cuts.find((c) => far < c.to && c.geo.instanceCount < c.cap) ?? cuts[cuts.length - 1]!, i = M.geo.instanceCount;
-      if (i >= M.cap) continue;
+      const cuts = this.meshes.get(a.model)!, y = this.g.heightAt(a.x, a.z), far = Math.hypot(a.x - eye.x, y - eye.y, a.z - eye.z), l = cuts.find((c) => far < c.cut.to && c.n < c.cut.cap) ?? cuts[cuts.length - 1]!, i = l.n;
+      if (i >= l.cut.cap) continue;
+      const M = this.drawn(l); l.n++;
       const k = a.look ?? NOBODY, [c0, c1, c2] = a.col as [number[], number[], number[]];
       M.at.setXYZW(i, a.x, y + (a.lift ?? 0), a.z, a.yaw);
       M.doo.setXYZW(i, a.ph, a.sit, a.walk, anim + a.yaw + 41 * k.seed);
@@ -1003,15 +1047,15 @@ export class Life {
       /* a lacquered body is told by the third number; a soldier's booty by its bit */
       M.folk.setXYZW(i, k.seed, a.load ?? (a.model === 'soldier' && a.carry ? 2 ** KIT.bundle : k.kit), a.model === 'booth' ? 2 : a.model === 'carriage' || a.model === 'droshky' ? 1 : k.pose, k.hem);
       M.size.setXY(i, k.tall, k.stout);
-      M.geo.instanceCount = i + 1;
       if (far < 190 && !a.sit && shades < S.cap) {
         const [wide, long, high] = SHADE[a.model];
-        S.at.setXYZW(shades, a.x, y, a.z, a.yaw); S.shape.setXYZW(shades++, wide * k.stout, long * k.stout, high * k.tall, (this.g.heightAt(a.x + dx * 2.5, a.z + dz * 2.5) - y) / 2.5);
+        S.at.setXYZW(shades, a.x, y, a.z, a.yaw); S.shape.setXYZW(shades++, wide * k.stout, long * k.stout, high * k.tall, far < 90 ? (this.g.heightAt(a.x + dx * 2.5, a.z + dz * 2.5) - y) / 2.5 : 0);
       }
     }
-    for (const cuts of this.meshes.values()) for (const M of cuts) {
-      M.mesh.visible = M.geo.instanceCount > 0;
-      if (M.mesh.visible) for (const at of [M.at, M.doo, M.c0, M.c1, M.c2, M.folk, M.size]) { at.clearUpdateRanges(); at.addUpdateRange(0, M.geo.instanceCount * at.itemSize); at.needsUpdate = true; }
+    for (const cuts of this.meshes.values()) for (const { drawn: M, n } of cuts) {
+      if (!M) continue;
+      M.geo.instanceCount = n; M.mesh.visible = n > 0;
+      if (n) for (const at of [M.at, M.doo, M.c0, M.c1, M.c2, M.folk, M.size]) { at.clearUpdateRanges(); at.addUpdateRange(0, n * at.itemSize); at.needsUpdate = true; }
     }
     S.geo.instanceCount = shades; S.at.needsUpdate = S.shape.needsUpdate = true;
   }
@@ -1023,7 +1067,7 @@ export class Life {
       const y = this.g.heightAt(a.x, a.z), dx = a.x - o.x, dz = a.z - o.z, t = dx * d.x + dz * d.z, L2 = d.x * d.x + d.z * d.z;
       const tt = t / Math.max(1e-6, L2), px = o.x + d.x * tt, pz = o.z + d.z * tt, py = o.y + d.y * tt;
       if (tt <= 0 || tt * Math.sqrt(L2 + d.y * d.y) > tb) continue;
-      if (Math.hypot(px - a.x, pz - a.z) < a.r + 0.2 && py > y - 0.3 && py < y + (a.model === 'horse' || a.r > 1 ? 2.6 : 1.9)) { best = a; tb = tt * Math.sqrt(L2 + d.y * d.y); }
+      if (Math.hypot(px - a.x, pz - a.z) < a.r + 0.2 && py > y - 0.3 && py < y + (a.model === 'horse' || a.r >= 1 ? 2.6 : 1.9)) { best = a; tb = tt * Math.sqrt(L2 + d.y * d.y); }
     }
     if (!best) return null;
     const t = this.data.types[best.type];
@@ -1050,7 +1094,7 @@ export class Life {
   }
 
   dispose(): void {
-    for (const cuts of this.meshes.values()) for (const M of cuts) M.geo.dispose();
+    for (const cuts of this.meshes.values()) for (const l of cuts) l.drawn?.geo.dispose();
     this.shade.geo.dispose();
     this.posts?.geometry.dispose(); this.smoke.geometry.dispose(); this.lamps.geometry.dispose(); this.pools.geometry.dispose();
     for (const m of this.materials) m.dispose();
