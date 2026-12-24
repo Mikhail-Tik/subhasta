@@ -8,6 +8,7 @@
    mean light of a room stays what it was: the daylight is counted against the room's own mean, so it only moves from the depth to the
    windows, and at night (no light in the panes) it moves nothing. No random number: the same shade at every visit. */
 import * as THREE from 'three';
+import { LAMP_LIGHT, LAMP_PARS, type Lamplight } from './lamplight';
 
 export interface Box { lo: [number, number, number]; hi: [number, number, number] }
 export interface PaneAt { centre: THREE.Vector3; out: THREE.Vector3; along: THREE.Vector3; width: number; height: number }
@@ -248,7 +249,7 @@ export interface Nooks {
 }
 
 /** The soft shade of a scene: every standard material under `scene` reads it; what stands and shades is `solids`. */
-export function buildNooks(scene: THREE.Object3D, solids: readonly THREE.Object3D[], spaces: readonly (Space & { eye: readonly number[] })[], panes: readonly PaneAt[], people?: THREE.Object3D): Nooks {
+export function buildNooks(scene: THREE.Object3D, solids: readonly THREE.Object3D[], spaces: readonly (Space & { eye: readonly number[] })[], panes: readonly PaneAt[], people?: THREE.Object3D, lamps?: Lamplight): Nooks {
   const uniforms = { uNookOpen: { value: null as THREE.Data3DTexture | null }, uNookDay: { value: null as THREE.Data3DTexture | null }, uNookLo: { value: new THREE.Vector3() }, uNookSize: { value: new THREE.Vector3(1, 1, 1) },
     uNookCoarse: { value: new THREE.Vector3(1, 1, 1) }, uNook: { value: new THREE.Vector4(1, 0, 0, 1) } };
   const taught = new Set<THREE.Material>(), alive = new Set<THREE.Object3D>();
@@ -261,10 +262,10 @@ export function buildNooks(scene: THREE.Object3D, solids: readonly THREE.Object3
     const before = m.onBeforeCompile, key = m.customProgramCacheKey;
     m.onBeforeCompile = function (this: THREE.Material, shader, renderer) {
       before.call(this, shader, renderer);
-      Object.assign(shader.uniforms, uniforms);
-      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>${NOOK_PARS}`).replace('#include <aomap_fragment>', `#include <aomap_fragment>${shade}`);
+      Object.assign(shader.uniforms, uniforms, lamps?.uniforms);
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>${NOOK_PARS}${lamps ? LAMP_PARS : ''}`).replace('#include <aomap_fragment>', `#include <aomap_fragment>${lamps ? LAMP_LIGHT : ''}${shade}`);
     };
-    m.customProgramCacheKey = function (this: THREE.Material) { return `${key === THREE.Material.prototype.customProgramCacheKey ? before.toString() : key.call(this)}|nooks${alive.has(o) ? '-soft' : ''}`; };
+    m.customProgramCacheKey = function (this: THREE.Material) { return `${key === THREE.Material.prototype.customProgramCacheKey ? before.toString() : key.call(this)}|nooks${alive.has(o) ? '-soft' : ''}${lamps ? '-lamps' : ''}`; };
   });
   const three = (data: Uint8Array | Uint16Array, n: readonly number[], half: boolean): THREE.Data3DTexture => {
     const t = new THREE.Data3DTexture(data as Uint8Array<ArrayBuffer>, n[0], n[1], n[2]);
@@ -298,7 +299,7 @@ export function buildNooks(scene: THREE.Object3D, solids: readonly THREE.Object3
       const k = light ? Math.min(1, Math.max(0, day)) : 0;
       uniforms.uNook.value.set(v.cell, k, gain = s.kind === 'interior' ? gainOf(v, k) : 1, s.kind === 'interior' ? 1 : STREET);
     },
-    on(on) { uniforms.uNook.value.z = on ? gain : 0; },
+    on(on) { uniforms.uNook.value.z = on ? gain : 0; lamps?.on(on); },
     dispose() { for (const k of known.values()) { k.open.dispose(); k.day?.dispose(); } dark.dispose(); plain.dispose(); known.clear(); },
   };
 }

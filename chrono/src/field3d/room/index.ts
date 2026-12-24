@@ -35,6 +35,7 @@ import { aimOf, roomSight, type RoomSight } from '../shared/sight';
 import { adaptation, crossingOf, doorStepped } from '../shared/threshold';
 import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { buildNooks } from './nooks';
+import { buildLamplight, pixels, roomNight } from './lamplight';
 import { surfaceSize } from './surfaces';
 import { buildOutdoors, seasonOf } from './nature';
 import type { Ahead } from './throng';
@@ -79,6 +80,8 @@ export function lightOf(altitude: number) {
   /* a northern winter noon is mostly sky: the diffuse light carries the day, the low sun only rakes it */
   return { sky, sun: 2.2 * THREE.MathUtils.smoothstep(altitude, -1, 18), ambient: 0.22 + 1.25 * day, window: 0.06 + 0.94 * day };
 }
+
+const LAMPLIT = new THREE.Color(0xffc489);
 
 /** The fire's flicker: a function of time only, so a frame at a second is the same however it was reached. */
 export const flicker = (t: number): number => 0.82 + 0.1 * Math.sin(t * 9.1) * Math.sin(t * 3.7 + 1) + 0.08 * Math.sin(t * 23.3) * Math.sin(t * 5.9);
@@ -167,7 +170,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const shadeCentre = shade ? shade.getCenter(new THREE.Vector3()) : new THREE.Vector3();
   const airScale = THREE.MathUtils.clamp(reach / 80, 1, 2.2);
   /* the exposure of the hour (shared/daylight.ts eye) */
-  let groundNear = 0.05, opened = 1, halted = false, toned = 0;
+  let groundNear = 0.05, dusk = 0, opened = 1, halted = false, toned = 0;
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
@@ -225,7 +228,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   }
 
   /* the soft light: corners, the floor under a bench, a room's depth away from its windows (nooks.ts) */
-  const nooks = buildNooks(scene, [fabric.group, ...(outdoors ? [outdoors.group] : []), ...[...things.values()].filter((t) => t.size > 0.3).map((t) => t.mesh)], data.spaces, panes, people?.mesh);
+  /* after dark: what the lanterns, the wall lamps and the chandeliers light (lamplight.ts) */
+  const lamplight = buildLamplight(data);
+  if (lamplight.halo) scene.add(lamplight.halo);
+  const nooks = buildNooks(scene, [fabric.group, ...(outdoors ? [outdoors.group] : []), ...[...things.values()].filter((t) => t.size > 0.3).map((t) => t.mesh)], data.spaces, panes, people?.mesh, lamplight);
 
   /* what falls: rain, snow, the glitter of frost — a function of time (no simulation state); one draw, none on a dry day */
   const falls = buildFalls(weather, data.spaces);
@@ -364,6 +370,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       sun.intensity = altitude > -1 ? l.sun * weather.sun : 0;
       hemi.color.set(0xdde5ec); hemi.groundColor.copy(floorLight); hemi.intensity = l.ambient * weather.window;
       scene.environmentIntensity = 0.28; opened = 1;
+      const own = roomNight(l.window, lamplight.count(state.space)); dusk = own.night;
+      hemi.intensity *= own.ambient; hemi.color.lerp(LAMPLIT, own.warm); hemi.groundColor.lerp(LAMPLIT, 0.3 * own.warm); scene.environmentIntensity *= own.around;
       /* 2.20: after dark a room with lamps of its own takes their colour; put out, it keeps only what the night lets in */
       const at = spaceOf(state.space), tones = at.lamps?.tones, tone = tones?.list[state.acts[tones.item] ?? 0], lamps = at.lamps && { ...at.lamps, ...tone }, out = isHalted() && data.halt!.space === at.id, dim = at.gloom?.light ?? 1, k = lamps && !out ? Math.max(1 - dim, 1 - THREE.MathUtils.smoothstep(l.window, 0.2, 0.8)) : 0;
       /* 2.22: a cellar keeps a part of the day, and smoke hangs in it */
@@ -376,7 +384,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       /* 2.33: the lamps of an open space (a platform under its roof) burn after dark as those of a room do */
       const own = spaceOf(state.space).lamps, k = own ? 1 - THREE.MathUtils.smoothstep(altitude, -9, 0) : 0;
       gas.forEach((g, i) => { const p = own?.at[i]; g.intensity = p ? 9 * own!.level * k : 0; if (p) { g.position.set(...p); g.color.set(own!.color); } });
-      scene.environmentIntensity = air.shine; opened = air.eye;
+      scene.environmentIntensity = air.shine; opened = air.eye; dusk = 1 - THREE.MathUtils.smoothstep(day, 0.15, 0.6);
     }
     sun.shadow.camera.updateProjectionMatrix();
     fabric.setLight(l.window, 0); disc?.setLight(l.window, 0);
@@ -895,6 +903,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     }
     ui.sung(sound && audible ? sound.heard : null);
     fabric.setLight(lightOf(sunLocal(data.date, state.hour ?? hourAt(data, state.space), data.lat).altitude).window * weather.window, f);
+    lamplight.update(camera.position, spaceOf(state.space).kind === 'interior' ? state.space : null, dusk); pixels(lamplight, renderer.domElement.height, camera.fov);
     falls?.update(camera.position, seconds, daylight);
     rays?.update(seconds);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');
@@ -982,7 +991,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
-    fabric.dispose(); disc?.dispose(); nooks.dispose();
+    fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose();
     heedIn(null);
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); rays?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
