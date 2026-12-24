@@ -33,7 +33,11 @@
      and back in striped silk, a gilt bead along the frame, a foreleg broken and charred where it lay in the fire; (1) a leg torn off
      and burning in the embers before it. «На биваках у казаков сгорают диваны, вольтеровы кресла, шифоньерки, бонбоньерки, кушетки,
      козетки и проч.» (Ф. Н. Глинка, письмо 9 октября 1812 г., дача Кусовникова близ Тарутина; М.: Правда, 1990, с. 87). The chair's
-     make and silk: ours, after the common Voltaire chair of the day. */
+     make and silk: ours, after the common Voltaire chair of the day.
+   - tar-report (B-55): Kutuzov's report to the Emperor on the envoy's visit, being written: a sheet with its lines, a goose quill
+     laid across it, a pewter inkwell and a sand-box; (1) folded into a packet, the address in two lines, sealed red, the quill in the
+     inkwell. In the report: «народ почитает настоящую войну как бы за нашествие татар» (Михайловский-Данилевский, ч. 3, с. 78).
+     The hand, the sheet and the inkwell are ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -241,6 +245,40 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     return k.done();
   },
 
+  /** B-55: a report being written, the quill across it, the inkwell and the sand-box; (1) folded, addressed and sealed */
+  'tar-report': (s) => {
+    const k = new Kit();
+    /* the inkwell of pewter, black ink in its mouth; the sand-box with its pierced lid */
+    const PEWTER = 0x8e8f8a;
+    k.lathe([[0, 0], [0.032, 0], [0.034, 0.006], [0.03, 0.03], [0.018, 0.036], [0.016, 0.044], [0.012, 0.044], [0, 0.04]], PEWTER, [0.15, 0, -0.1], 0, 20);
+    k.cyl(0.011, 0.011, 0.002, 0x0e0c0a, [0.15, 0.043, -0.1], undefined, 12);
+    k.lathe([[0, 0], [0.024, 0], [0.026, 0.008], [0.02, 0.05], [0.026, 0.056], [0, 0.058]], PEWTER, [0.15, 0, -0.03], 0, 18);
+    for (let i = 0; i < 7; i++) { const a = i * 0.9; k.cyl(0.0025, 0.0025, 0.001, 0x2a2a28, [0.15 + Math.cos(a) * 0.012 * (i ? 1 : 0), 0.0585, -0.03 + Math.sin(a) * 0.012 * (i ? 1 : 0)], undefined, 6); }
+    /* the goose quill: the shaft cut to a nib, the vane on one side */
+    const quill = (g: Kit) => {
+      g.stick([0, 0, 0], [0, 0, 0.21], 0.0025, 0.0035, 0xe8e0cc, 6);
+      g.put(new THREE.SphereGeometry(1, 10, 4).scale(0.009, 0.0012, 0.075), 0xf2ece0, [0.008, 0, 0.13]);
+      g.put(new THREE.SphereGeometry(1, 8, 4).scale(0.004, 0.001, 0.055), 0xe0d8c4, [-0.004, 0, 0.15]);
+      g.put(new THREE.ConeGeometry(0.0025, 0.012, 6).rotateX(-Math.PI / 2), 0x2a2622, [0, 0, -0.005]);
+    };
+    if (!s) {
+      k.box(0.21, 0.0016, 0.29, PAPER, [-0.06, 0.0008, 0]);
+      /* the heading, the lines so far, the place left for the rest */
+      k.flat(0.08, 0.0022, INK, [-0.06, 0.0018, -0.12]);
+      writing(k, -0.15, -0.09, 0.17, 9, 0.012, 0.0018, 4.7);
+      k.group(quill, [0.0, 0.006, 0.03], [0, -0.5, 0]);
+      return k.done();
+    }
+    /* the packet: folded in three and across, the address in two lines, the red seal */
+    k.box(0.16, 0.007, 0.105, PAPER, [-0.06, 0.0035, 0.02]);
+    k.box(0.158, 0.0006, 0.002, 0xd4c8aa, [-0.06, 0.0073, -0.01]);
+    k.flat(0.1, 0.002, INK, [-0.06, 0.0074, 0.03]);
+    k.flat(0.07, 0.002, INK, [-0.05, 0.0074, 0.045]);
+    k.cyl(0.015, 0.016, 0.004, WAX, [-0.06, 0.0085, -0.005], undefined, 16);
+    k.group(quill, [0.15, 0.03, -0.1], [-1.15, 0.4, 0]);
+    return k.done();
+  },
+
   /** a sheet of verses folded once; (1) open */
   'tar-verses': (s) => {
     const k = new Kit(), top = 0.0026;
@@ -357,5 +395,5 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
 export const FEEL_TARUTINO: Record<string, Feel> = {
   'tar-market': 'wood', 'tar-chair': 'wood',
   'tar-campfire': 'metal', 'tar-nagaika': 'cloth', 'tar-dividers': 'metal', 'tar-polushubok': 'cloth', 'tar-cap': 'cloth',
-  'tar-plan': 'paper', 'tar-letter': 'paper', 'tar-verses': 'paper',
+  'tar-plan': 'paper', 'tar-letter': 'paper', 'tar-verses': 'paper', 'tar-report': 'paper',
 };
