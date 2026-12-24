@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v281 (24 Dec 2026): ChronoGlobe — living people on the field of Borodino** (board H-38; lane «Дух времени», Claude; code `727b4ec5`, docs `0f74c310`). The bodies, faces and small stories of the 1:1 scenes now stand among the ranks of a battlefield (`field3d/vignettes.ts`): Count Vorontsov with his grenadiers behind the northern flèche, militiamen carrying a wounded man on a greatcoat slung on two pikes, a gunner bringing charges; Lyubenkov's battery (1837, pp. 30—43): the bombardier Kulkov rams the charge, leans on the sponge and speaks of his bride, General Baggovut asks whether it is hot, a grave with a cross of a split stake, a soldier gives a French prisoner his last bread. Words are the sources' own, the placing is marked as ours. Said lines stand over the heads, a short tale at the foot, a card at a touch. Schema 2.32.
 
 - **v280 (24 Dec 2026, lane U): Borodino on foot among one's own; the rows on Red Square burn as recorded (board B-67, B-61).**
   Borodino on foot opens at 07:30 inside the northern lunette of the flèches, behind the 7 guns of Colonel Boguslavsky's artillery
