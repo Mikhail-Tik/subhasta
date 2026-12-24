@@ -194,6 +194,8 @@ export interface FabricPart {
   at: [number, number, number];          // centre of the base
   size: [number, number, number];        // width (x), height (y), depth (z); a cylinder: diameter, height, diameter
   turn?: number;                         // degrees about y
+  /** degrees about the part's own z before its turn: a cylinder rolled 90 stands on edge, a wheel or a drum on its side (A-24) */
+  roll?: number;
   material: Material;
   /** glass and fire give light: a window's pane by the sky, a furnace's mouth by its fire (0..1) */
   glow?: number;

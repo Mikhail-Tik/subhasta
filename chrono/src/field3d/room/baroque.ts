@@ -361,7 +361,8 @@ class Kit {
   /** a placement of an instanced prototype; `tone` varies its colour (foliage) */
   place(proto: string, material: Material, m: THREE.Matrix4, tone = 1) {
     const group = this.lod ? this.lod.group ?? this.id : '';
-    const key = `${proto}|${group}`;
+    /* one set of instances a prototype and a material: a bronze Glory is not drawn in the stone of the warriors beside her (A-24) */
+    const key = material === 'stone' ? `${proto}|${group}` : `${proto}|${group}|${material}`;
     let e = this.inst.get(key);
     if (!e) { e = { key, proto, material, far: this.lod?.far ?? Infinity, group, mats: [], tones: [] }; this.inst.set(key, e); }
     e.mats.push(m.clone());
@@ -1113,7 +1114,9 @@ function sculpture(k: Kit, f: SculptureFeature) {
       w.box(-pw / 2 - 0.08, pw / 2 + 0.08, ph - 0.16, ph, -pd / 2 - 0.08, pd / 2 + 0.08, 'b');
       y += ph;
     }
-    k.place(f.figure, f.material ?? 'stone', new THREE.Matrix4().compose(new THREE.Vector3(at[0], y, at[2]), new THREE.Quaternion().setFromAxisAngle(UP, (turn ?? 0) * D2R), new THREE.Vector3(s, s, s)));
+    /* old bronze out of doors is dark, not a new coin: the metal's tone down to the chariot's (A-24) */
+    const tone = f.material === 'bronze' || f.material === 'copper' ? 0.3 : 1;
+    k.place(f.figure, f.material ?? 'stone', new THREE.Matrix4().compose(new THREE.Vector3(at[0], y, at[2]), new THREE.Quaternion().setFromAxisAngle(UP, (turn ?? 0) * D2R), new THREE.Vector3(s, s, s)), tone);
     k.cast(new THREE.Box3(new THREE.Vector3(at[0] - 1.5 * s, at[1], at[2] - 1.5 * s), new THREE.Vector3(at[0] + 1.5 * s, y + 2.2 * s, at[2] + 1.5 * s)));
   }
 }

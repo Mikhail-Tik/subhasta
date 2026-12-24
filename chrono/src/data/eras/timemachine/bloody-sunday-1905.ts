@@ -102,7 +102,11 @@ function gate(): FabricPart[] {
   out.push(box(-3.6, 3.6, A + 0.35, A + 1.4, GN + 1.2, GS - 1.2, 'stone', { tint: 0x7a7468 }));
   /* the chariot of Glory: the car, its wheels, the figure standing in it (a reconstruction of masses, in dark metal) */
   out.push(box(-1.1, 1.1, A + 1.4, A + 2.9, GN + 2.4, GN + 4.4, 'bronze', { tint: 0x4a4636 }));
-  for (const s of [-1, 1]) out.push({ kind: 'cylinder', at: [s * 1.2, A + 1.4, GN + 3.2], size: [1.7, 0.18, 1.7], turn: 90, material: 'bronze', tint: 0x4a4636 });
+  /* its two wheels stand on edge beside the car, each with its hub (A-24: they lay flat on the plinth like two plates) */
+  for (const s of [-1, 1]) {
+    out.push({ kind: 'cylinder', at: [s * 1.22, A + 1.4 + 0.85 - 0.09, GN + 3.2], size: [1.7, 0.18, 1.7], roll: 90, material: 'bronze', tint: 0x4a4636 });
+    out.push({ kind: 'cylinder', at: [s * 1.36, A + 1.4 + 0.85 - 0.11, GN + 3.2], size: [0.34, 0.22, 0.34], roll: 90, material: 'bronze', tint: 0x3e3a2c });
+  }
   /* Glory herself stands in the car as a robed figure with her arm raised (the sculpture `glory` among the features, A-23): before, a
      post with a cone for a head and a bar for arms read as a rocket on the attic */
   return out;
@@ -218,7 +222,7 @@ const clutter: Scatter[] = [
     note: ours('Скамья у ворот дома.', 'Мелочь улицы, наше допущение.') },
   { kind: 'woodpile', at: [[-21, -30, 90], [21.2, 2, -90]],
     note: ours('Дрова у домов.', 'Мелочь улицы, наше допущение: стоял мороз, дома топили печи.') },
-  { kind: 'horse', at: [-2.55, -1.53, -0.51, 0.51, 1.53, 2.55].map((x, i): [number, number, number, number] => [x, -60.15 - 0.1 * Math.abs(i - 2.5), 180, A_TOP()]), scale: 1.35,
+  { kind: 'horse', at: [-2.55, -1.53, -0.51, 0.51, 1.53, 2.55].map((x, i): [number, number, number, number] => [x, -60.35 - 0.1 * Math.abs(i - 2.5), 180, A_TOP()]), scale: 1.35,
     note: yes('Шестёрка коней колесницы Славы на аттике ворот.', at('baedeker1914', 'с. 129')) },
 ];
 /** the top of the chariot's plinth on the attic, for the six horses (kept beside gate(): A + 1.4) */
