@@ -19,6 +19,13 @@ describe('a gold point across a wall (U-16)', () => {
     expect(seenAcross([0, 0], [3, -5], izba, seni)).toBe(false);
     expect(seenAcross([2, 0], [2, -5], izba, seni)).toBe(false);
   });
+  it('from the doorstep of a room is seen out through the doorway only, not behind the wall on either hand (F-41)', () => {
+    /* the eye on the room's own door mark (as Tarutino's izba opens), the door's other mark 0.6 m beyond it */
+    expect(seenAcross([0, -3], [0, -6], izba, seni)).toBe(true);
+    expect(seenAcross([0, -3], [0.6, -5.5], izba, seni)).toBe(true);
+    expect(seenAcross([0, -3], [4, -3.5], izba, seni)).toBe(false);
+    expect(seenAcross([0, -3], [-4, -2], izba, seni)).toBe(false);
+  });
   it('is not seen from a room with no door to that space', () => {
     expect(seenAcross([0, 0], [0, -5], izba, space('loft', 'interior', []))).toBe(false);
   });
