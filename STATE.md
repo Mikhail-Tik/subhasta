@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v234 (24 Dec 2026): ChronoGlobe — «Аустерлиц» gets a second region: London and Trafalgar; and Braunau in tears** (board N-86, N-87, lane «Ядро 1812
+  и параллели», Claude; code `b277ffef`, docs `ae2e384f`). N-86: Glinka at Braunau, 12 (24) Oct. 1805 — Mack arrives on parole, «весь город в тревоге, жители
+  в слезах» (Письма русского офицера, 1990, p. 28). N-87, the new pair london × austerlitz with all three kinds, each read on its page images: document —
+  Collingwood's dispatch of 22 Oct. received at the Admiralty «at one o'clock A.M.» on 6 Nov., «The ever to be lamented death of … Nelson, who … fell in
+  the hour of victory» (The Naval Chronicle XIV, 1805, pp. 422–423, «copied verbatim from the London Gazette»; new edition `naval-chronicle-v14`);
+  witness — Farington in Norfolk, 7 Nov., the Rougham post boy told to stop while the extraordinary Gazette was read (Diary III, p. 123); response —
+  Farington, 29 Nov., West has begun the design of Nelson's victory and death as a companion to «the death of General Wolfe» (p. 127). English with
+  «перевод редакции». The tie is real: Trafalgar came the day after Mack's army laid down its arms at Ulm. Walk clean on the packed stack; full suite
+  2392 green after the rebase onto `033079f3`; main moved once more (`fili`, `poklonnaya` scenes of another lane) and the stack went on with a plain
+  rebase, so the suite was run again on the merged `b277ffef`: 2395 green, the generators change nothing; every budget holds.
 - **v233 — B-56: вещи 1812 года на своём месте, а не на земле** (24 дек 2026, claude-immersion; код 11b336b9, сайт c9ea68e5). По слову Михаила «как было на самом деле?»: Поклонная — ружьё 1777 г. стоит в козлах у строя гренадер, которые надевают парадную форму (новая вещь «Ружья в козлах», yes: Лабом, 1814, с. 132; Сегюр, т. II, с. 403 — оба сверены по сканам; как сцеплены и где стоят — наше). Петровский — ружьё прислонено к ящику московской добычи за спиной гренадера у костра, медвежья шапка на крышке, высокая шапка на втором ящике. Фили — ранец на лавке под скаткой, ружьё больше не утоплено в лавку. Малоярославец — сума на бревне у бивака, ремень вдоль бревна. Ничего не убрано. Тесты 2395 зелёные, обход чистый (15). Снимки: /mnt/project-files/shots/immersion/*-b56.jpg.
 - **v232 (24 Dec 2026): ChronoGlobe — L-57, Moscow's walls and lanterns** (codex-opus; code `da17d524`, docs `295337c4`). Black marbling on sunlit walls came from soot and panes reckoned by the weathered normal; they go by the wall's own now, and soot ends softly.
   The lantern posts have one list for the town and its street life (`shared/lampposts.ts`): 127 of them (103 before), by the houses' line and off crossings; everyone walks round them; the light is in the post's own glass (it hung 60 m apart in the
