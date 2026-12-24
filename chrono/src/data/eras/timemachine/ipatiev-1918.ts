@@ -220,7 +220,8 @@ const stoveFlat = (xWall: number, z0: number, dx: 1 | -1, dz: 1 | -1, tint: numb
  *  above it on its twig (painted by us after no screen in particular). Its face to +x, at `x` by the wall, centred on `z`. */
 const screenX = (x: number, z: number): FabricPart[] => {
   const w = 0.7, y0 = 0.14, h = 1.0, G = 0xb8d0b0, F = 0x4a5048;
-  const dab = (dy: number, dz: number, s: number, c: number): FabricPart => box(x + 0.012, y0 + dy, z + dz, 0.004, s, s * 1.1, 'fresco', c);
+  /* a round dab of paint on the sheet: a disc stood on edge, facing the room */
+  const dab = (dy: number, dz: number, s: number, c: number): FabricPart => ({ kind: 'cylinder', at: [x + 0.009, y0 + dy + s / 2, z + dz], size: [s, 0.004, s * 1.1], roll: 90, material: 'paper', tint: c });
   return [
     box(x, y0, z, 0.012, h, w, 'paper', G), { kind: 'dome', at: [x, y0 + h - 0.001, z], size: [0.012, 0.16, w], material: 'paper', tint: G },
     box(x, y0 - 0.01, z, 0.02, 0.02, w + 0.02, 'iron', F), box(x + 0.008, y0 + h - 0.01, z - w / 2 + 0.06, 0.012, 0.02, 0.12, 'iron', F),
@@ -229,7 +230,7 @@ const screenX = (x: number, z: number): FabricPart[] => {
     /* the bouquet: roses and leaves in a low knot, the bird on a twig over it */
     dab(0.3, -0.05, 0.09, 0xc87a86), dab(0.36, 0.06, 0.08, 0xe0a0a8), dab(0.25, 0.08, 0.07, 0xd89098), dab(0.42, -0.02, 0.06, 0xf0d0c8),
     dab(0.22, -0.12, 0.07, 0x5a7a4a), dab(0.2, 0.15, 0.06, 0x4a6a3e), dab(0.45, 0.13, 0.05, 0x6a8a52), dab(0.14, 0.0, 0.05, 0x5a7a4a),
-    box(x + 0.011, y0 + 0.72, z - 0.02, 0.004, 0.012, 0.3, 'fresco', 0x5a4a38), dab(0.74, 0.04, 0.06, 0x7a5a3e), dab(0.79, 0.08, 0.035, 0x6a4a30),
+    box(x + 0.009, y0 + 0.72, z - 0.02, 0.004, 0.012, 0.3, 'paper', 0x5a4a38), dab(0.74, 0.04, 0.06, 0x7a5a3e), dab(0.79, 0.08, 0.035, 0x6a4a30),
   ];
 };
 /** a door leaf standing shut in its opening, on a wall along x or along z */
