@@ -30,9 +30,11 @@
 
 import * as THREE from 'three';
 import { Kit } from '../props';
+import { bicorne } from '../figure';
 import type { Shape, Feel } from '../props';
 
 const TIN = 0x9a9890, IRON = 0x2b2a28, IRON2 = 0x3a3834, WOOD = 0x7a5838, OAK = 0x5e4630, PAPER = 0xe8dfc6, LEAD = 0x6c6a66;
+type V3 = [number, number, number];
 const RIVER = 0x6a8494, INK = 0x2e2a24, RED = 0xa8302a, RU = 0x2f4a30, FR = 0x3a4e86, TOWN = 0x8a6a4a, FIELD = 0xd8cba6, HACH = 0x9a8a6a;
 const MATCH = 0x8a7a5a, EMBER = 0xff6a20;
 const COVER = 0x2f4a36, COVER_EDGE = 0x22362a, LEAF_PAPER = 0xefe6cf, PENCIL = 0x5e5a54, PENCIL_WOOD = 0x9a3a2a, PENCIL_TIP = 0xd8c090;
@@ -260,9 +262,118 @@ export const SHAPES_MALOYAROSLAVETS: Record<string, Shape> = {
     sumaBody(k, s, [[-W / 2, 0], [-0.142, 0.12], [-0.136, 0.32], [-0.09, 0.5], [0, 0.58], [0.09, 0.5], [0.136, 0.32], [0.142, 0.12], [W / 2, 0.02]]);
     return k.done();
   },
+
+  /** H-28: the map on the weaver's table, two tallow candles in bottles on its corners; (1) the road of the retreat in red */
+  'mal-karta': (s) => {
+    const k = new Kit(), W = 0.82, D = 0.5, top = 0.0056;
+    /* a worn sheet folded in eight: its creases a little up and down */
+    const sheet = new THREE.PlaneGeometry(W, D, 32, 20).rotateX(-Math.PI / 2), p = sheet.getAttribute('position');
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, 0.0028 + 0.0016 * Math.abs(Math.sin((x / W) * Math.PI * 4)) + 0.001 * Math.sin(z * 14 + x * 6)); }
+    sheet.computeVertexNormals(); k.put(sheet, PAPER, [0, 0, 0]);
+    /* the towns after their places on the globe: west to east 0.62 m for 6° of longitude, north up (−z) */
+    const at = (lat: number, lng: number): [number, number] => [(lng - 34.9) * 0.118, -(lat - 55.1) * 0.205];
+    const M = at(55.75, 37.62), MOZ = at(55.5, 36.03), VYA = at(55.21, 34.3), DOR = at(54.92, 33.3), SMO = at(54.78, 32.05), BOR = at(55.21, 36.48), MAL = at(55.01, 36.46), MED = at(54.97, 35.87), KAL = at(54.51, 36.26), VER = at(55.34, 36.18);
+    const y = top + 0.0014;
+    line(k, [M, at(55.61, 36.98), MOZ, at(55.55, 35.0), VYA, DOR, SMO], y, 0.0026, INK); line(k, [M, at(55.38, 36.73), BOR, MAL, KAL], y, 0.0026, INK); line(k, [MAL, MED, at(54.76, 34.99), at(54.6, 33.9), SMO], y, 0.0016, INK); line(k, [BOR, VER, MOZ], y, 0.0016, INK);
+    line(k, [at(55.62, 35.1), MOZ, at(55.68, 36.6), M, at(55.4, 37.9)], y - 0.0004, 0.004, RIVER); line(k, [at(54.0, 36.0), KAL, at(54.72, 37.1), at(54.82, 38.1)], y - 0.0004, 0.005, RIVER); line(k, [at(55.3, 33.0), DOR, SMO, at(54.7, 31.6)], y - 0.0004, 0.005, RIVER);
+    for (const [q, r] of [[M, 0.012], [MOZ, 0.006], [VYA, 0.007], [DOR, 0.005], [SMO, 0.01], [BOR, 0.005], [MAL, 0.006], [MED, 0.005], [KAL, 0.009], [VER, 0.004]] as const) { k.cyl(r, r, 0.0012, TOWN, [q[0], y, q[1]], undefined, 12).cyl(r * 0.4, r * 0.4, 0.0016, INK, [q[0], y, q[1]], undefined, 8); k.box(r * 3.4, 0.0005, 0.0022, INK, [q[0] + r * 3.2, y, q[1] - 0.007]); }
+    for (let i = 0; i < 5; i++) { k.box(0.016, 0.001, 0.0055, RU, [MAL[0] - 0.02 + i * 0.011, y + 0.0004, MAL[1] + 0.016 + 0.003 * (i % 2)], [0, 0.2, 0]); k.box(0.014, 0.001, 0.005, FR, [MAL[0] - 0.012 + i * 0.009, y + 0.0004, MAL[1] - 0.012 - 0.004 * (i % 3)], [0, -0.1, 0]); }
+    if (s) line(k, [MAL, BOR, VER, MOZ, at(55.55, 35.0), VYA, DOR, SMO], y + 0.0012, 0.0052, RED);
+    /* a pair of dividers left open, two bottles for candlesticks, the tallow run down their necks */
+    const [cx, cz] = [0.17, 0.13]; k.stick([cx, 0.012, cz], [cx + 0.05, 0.005, cz + 0.075], 0.0032, 0.0011, 0xb8954a, 7).stick([cx, 0.012, cz], [cx - 0.012, 0.005, cz + 0.092], 0.0032, 0.0011, 0xb8954a, 7).put(new THREE.SphereGeometry(0.0058, 10, 8), 0xb8954a, [cx, 0.013, cz]);
+    for (const [x, z, h] of [[-W / 2 + 0.05, -D / 2 + 0.05, 0.075], [W / 2 - 0.06, -D / 2 + 0.06, 0.05]] as const) {
+      k.lathe([[0, 0], [0.034, 0], [0.036, 0.012], [0.036, 0.1], [0.03, 0.125], [0.014, 0.145], [0.0125, 0.18], [0.016, 0.184], [0.016, 0.192], [0, 0.194]], 0x26331f, [x, 0.002, z], 0, 18);
+      k.cyl(0.0125, 0.011, h, 0xded0a8, [x, 0.192 + h / 2, z], undefined, 12); for (const a of [0.4, 2.3, 4.4]) k.put(new THREE.CapsuleGeometry(0.0034, 0.024 + 0.012 * Math.sin(a * 3), 4, 6), 0xd6c69a, [x + 0.0135 * Math.cos(a), 0.18, z + 0.0135 * Math.sin(a)]);
+      k.stick([x, 0.192 + h, z], [x + 0.001, 0.203 + h, z], 0.0011, 0.0009, 0x1a1512, 5).put(new THREE.SphereGeometry(0.0072, 10, 10).scale(0.8, 2.3, 0.8), 0xfff0c4, [x + 0.0008, 0.213 + h, z], undefined, 2.4);
+    }
+    return k.done();
+  },
+  /** H-28: a peasant's horizontal loom (кросна), its breast towards −z: (1) a treadle down, the shed open and the shuttle in it */
+  'mal-krosna': (s) => {
+    const k = new Kit(), OLDW = 0x6a5038, DARKW = 0x523c2a, LINEN = 0xcbbf9f, WARP = 0xd8cdb0, W = 1.12, L = 1.34, H = 1.52;
+    for (const x of [-W / 2, W / 2]) {
+      k.box(0.09, H, 0.1, OLDW, [x, H / 2, 0.1]).box(0.09, 0.86, 0.1, OLDW, [x, 0.43, -L / 2 + 0.06]).box(0.09, 0.92, 0.1, OLDW, [x, 0.46, L / 2 - 0.06]);
+      k.box(0.07, 0.1, L, DARKW, [x, 0.3, 0]).box(0.07, 0.09, L, OLDW, [x, 0.8, 0]).box(0.07, 0.08, 0.74, OLDW, [x, H - 0.05, 0.02]);
+      for (const z of [-L / 2 + 0.06, 0.1, L / 2 - 0.06]) k.cyl(0.014, 0.014, 0.12, DARKW, [x, 0.8, z], [0, 0, Math.PI / 2], 8);
+    }
+    for (const z of [-0.2, 0.3]) k.cyl(0.022, 0.022, W + 0.14, OLDW, [0, H + 0.005, z], [0, 0, Math.PI / 2], 10);
+    /* the cloth beam in front with a hand's breadth of linen wound on it, the warp beam behind with its cross handles */
+    k.cyl(0.05, 0.05, W + 0.16, DARKW, [0, 0.62, -L / 2 + 0.08], [0, 0, Math.PI / 2], 14).cyl(0.072, 0.072, 0.66, LINEN, [0, 0.62, -L / 2 + 0.08], [0, 0, Math.PI / 2], 20).cyl(0.034, 0.034, W + 0.1, OLDW, [0, 0.86, -L / 2 + 0.03], [0, 0, Math.PI / 2], 12);
+    k.cyl(0.055, 0.055, W + 0.2, DARKW, [0, 0.88, L / 2 - 0.02], [0, 0, Math.PI / 2], 14).cyl(0.085, 0.085, 0.68, WARP, [0, 0.88, L / 2 - 0.02], [0, 0, Math.PI / 2], 20); for (const a of [0.5, 2.07]) k.box(0.03, 0.42, 0.03, OLDW, [W / 2 + 0.13, 0.88, L / 2 - 0.02], [a, 0, 0]);
+    /* the woven cloth to the reed, then the warp through the reed and the two heddles to the beam: strips of a few threads */
+    const zr = -0.24, z1 = 0.02, z2 = 0.1, y0 = 0.895, up = s ? 0.05 : 0.008;
+    k.box(0.64, 0.003, zr + L / 2 - 0.03, LINEN, [0, y0, (zr - L / 2 + 0.03) / 2]).box(0.64, 0.26, 0.003, LINEN, [0, 0.76, -L / 2 - 0.001]);
+    for (let i = 0; i < 40; i++) { const x = -0.312 + i * 0.016, o = i % 2 ? 1 : -1, zh = o > 0 ? z1 : z2; k.rod([x, y0, zr], [x, y0 + o * up, zh], 0.0024, WARP).rod([x, y0 + o * up, zh], [x, 0.955, L / 2 - 0.05], 0.0024, WARP); }
+    /* the beater hung from the frame with its reed, the heddles on their pulleys, the treadles tied under them */
+    for (const x of [-0.42, 0.42]) k.rod([x, H, zr + 0.06], [x, 0.78, zr], 0.026, OLDW);
+    k.box(0.96, 0.07, 0.05, OLDW, [0, 0.8, zr]).box(0.96, 0.05, 0.05, OLDW, [0, 0.99, zr]); for (let i = 0; i < 44; i++) k.box(0.004, 0.14, 0.014, 0x9a7a4c, [-0.345 + i * 0.016, 0.9, zr]);
+    for (const [z, o] of [[z1, 1], [z2, -1]] as const) { const d = o * up; k.cyl(0.011, 0.011, 0.76, OLDW, [0, 1.04 + d, z], [0, 0, Math.PI / 2], 8).cyl(0.011, 0.011, 0.76, OLDW, [0, 0.74 + d, z], [0, 0, Math.PI / 2], 8); for (let i = 0; i < 40; i++) k.box(0.0016, 0.29, 0.0016, 0xb9ab88, [-0.312 + i * 0.016, 0.89 + d, z]);
+      for (const x of [-0.24, 0.24]) k.rod([x, 1.05 + d, z], [x, H - 0.06, 0.06], 0.005, 0x8a7452).rod([x * 0.4, 0.73 + d, z], [o * 0.07, 0.12 - (s && o < 0 ? 0.05 : 0), z], 0.005, 0x8a7452); }
+    for (const o of [1, -1]) k.box(0.075, 0.025, 0.82, DARKW, [o * 0.07, s && o < 0 ? 0.05 : 0.1, -0.1], [s && o < 0 ? 0.03 : -0.06, 0, 0]);
+    for (const x of [-0.22, 0.22]) k.cyl(0.032, 0.032, 0.03, DARKW, [x, H - 0.07, 0.06], [Math.PI / 2, 0, 0], 14);
+    /* the shuttle on the cloth, a basket of cops on the floor, the weaver's narrow bench */
+    k.put(new THREE.SphereGeometry(1, 16, 8).scale(0.13, 0.014, 0.022), 0x8a6a42, s ? [0.05, y0 + 0.01, zr + 0.06] : [0.12, y0 + 0.016, -0.42], [0, s ? 0 : 0.5, 0]).put(new THREE.CapsuleGeometry(0.009, 0.05, 4, 8).rotateZ(Math.PI / 2), WARP, s ? [0.05, y0 + 0.024, zr + 0.06] : [0.12, y0 + 0.03, -0.42], [0, s ? 0 : 0.5, 0]);
+    k.lathe([[0, 0], [0.11, 0], [0.14, 0.05], [0.15, 0.13], [0.156, 0.135], [0.156, 0.145], [0.142, 0.14], [0.12, 0.05], [0, 0.04]], 0x8a7046, [0.36, 0, 0.36], 0, 22); for (let i = 0; i < 7; i++) k.put(new THREE.CapsuleGeometry(0.02, 0.05, 5, 10), i % 3 ? WARP : 0x8f8468, [0.36 + 0.06 * Math.cos(i * 0.9), 0.1 + 0.012 * (i % 3), 0.36 + 0.06 * Math.sin(i * 0.9)], [1.2, i, 0.4]);
+    return k.done();
+  },
+  /** H-28: a sheet of homespun linen hung across the room on a rope, sewn of three widths; (1) drawn aside to its end */
+  'mal-holst': (s) => {
+    const k = new Kit(), L = 3.42, H = 1.96, TOP = 2.05, wide = s ? 0.86 : L, folds = s ? 15 : 9, g = new THREE.PlaneGeometry(1, 1, s ? 90 : 96, 14), p = g.getAttribute('position'), c = new Float32Array(p.count * 3);
+    for (let i = 0; i < p.count; i++) {
+      const u = p.getX(i) + 0.5, v = 0.5 - p.getY(i), deep = s ? 0.075 : 0.026, a = u * folds * Math.PI * 2 + 0.7 * Math.sin(u * 9), sag = 0.05 * Math.sin(((u * folds) % 1) * Math.PI) * (1 - v) * (s ? 0.4 : 1) * 0.6;
+      const x = -L / 2 + (s ? L - wide : 0) + u * wide, z = deep * Math.sin(a) * (0.5 + 0.7 * v) + 0.03 * Math.sin(u * 5 + v * 2) * v, y = TOP - 0.02 - sag - v * H * (1 - 0.012 * Math.sin(u * 23));
+      p.setXYZ(i, x, y, z);
+      /* grey with use, darker at the hem and where hands take it; the seams between the widths */
+      const w = (u * 3) % 1, seam = Math.min(w, 1 - w) < 0.012 && u > 0.02 && u < 0.98 ? 0.72 : 1, dirt = (0.86 + 0.14 * Math.sin(a + 1.2)) * (1 - 0.3 * Math.max(0, v - 0.75) * 2.4) * (0.94 + 0.06 * Math.sin(u * 61 + v * 37)) * seam;
+      c.set([0.56 * dirt, 0.5 * dirt, 0.39 * dirt], 3 * i);
+    }
+    g.deleteAttribute('uv'); g.computeVertexNormals(); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const back = g.clone(), ix = back.index!.array as Uint16Array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i]!; ix[i] = ix[i + 2]!; ix[i + 2] = t; } back.computeVertexNormals();
+    k.painted(g); k.painted(back); g.dispose(); back.dispose();
+    for (let i = 0; i < 12; i++) { const y = (q: number): number => TOP + 0.02 - 0.035 * Math.sin((q / 12) * Math.PI); k.stick([-L / 2 - 0.04 + (i * (L + 0.08)) / 12, y(i), 0], [-L / 2 - 0.04 + ((i + 1) * (L + 0.08)) / 12, y(i + 1), 0], 0.006, 0.006, 0x9a8258, 6); }
+    return k.done();
+  },
+  /** H-28: the emperor's black felt hat with its small cockade, on the bench; (1) turned over, its grey silk */
+  'mal-shlyapa': (s) => {
+    const k = new Kit(), FELT = 0x15130f;
+    k.group((g) => {
+      for (const q of bicorne(0)) { const cut = q.clone(); for (const n of Object.keys(cut.attributes)) if (n !== 'position' && n !== 'normal' && n !== 'uv') cut.deleteAttribute(n); g.put(cut, FELT, [0, 0, 0]); const inside = cut.index ? cut.toNonIndexed() : cut.clone(), a = inside.getAttribute('position'); for (let i = 0; i < a.count; i += 3) { const v = [a.getX(i), a.getY(i), a.getZ(i)] as const; a.setXYZ(i, a.getX(i + 2), a.getY(i + 2), a.getZ(i + 2)); a.setXYZ(i + 2, ...v); } inside.computeVertexNormals(); g.put(inside, 0x1d1a16, [0, 0, 0]); q.dispose(); }
+      /* the tricolour cockade and its black loop on the right side */
+      g.cyl(0.021, 0.021, 0.003, 0xb03028, [0.075, 0.105, -0.092], [Math.PI / 2 - 0.25, 0, 0], 20).cyl(0.015, 0.015, 0.0045, 0xe9e4d8, [0.075, 0.105, -0.0925], [Math.PI / 2 - 0.25, 0, 0], 18).cyl(0.008, 0.008, 0.006, 0x24407c, [0.075, 0.105, -0.093], [Math.PI / 2 - 0.25, 0, 0], 14).rod([0.075, 0.1, -0.096], [0.07, 0.03, -0.112], 0.006, 0x0c0b0a);
+      if (s) g.lathe([[0, 0.112], [0.05, 0.106], [0.078, 0.07], [0.086, 0.026], [0.088, 0.018]], 0x8f8d88, [0, 0, 0.002], 0, 24);
+    }, s ? [0, 0.185, 0] : [0, 0, 0], s ? [Math.PI, 0, 0] : [0, 0, 0]);
+    return k.done();
+  },
+  /** H-28: the crocks of the house on their shelf (1.48 m over the floor, the wall behind at +z), a tallow end on an upturned pot, the oven
+   *  forks and a birch broom leaning under it; (1) the lid lifted off the big pot: nothing in it */
+  'mal-gorshki': (s) => {
+    const k = new Kit(), Y = 1.482, SOOT = 0x2c241e, CLAYS = [0x7e5b42, 0x5a4334, 0x8f6b4c, 0x6d4f3c];
+    const pot = (x: number, z: number, r: number, h: number, c: number, open = true): void => { k.lathe([[0, 0], [r * 0.52, 0], [r * 0.6, h * 0.06], [r * 0.93, h * 0.46], [r, h * 0.66], [r * 0.9, h * 0.84], [r * 0.7, h * 0.92], [r * 0.78, h * 0.985], [r * 0.76, h], [r * 0.66, h * 0.95], ...(open ? [[r * 0.8, h * 0.7], [r * 0.5, h * 0.12], [0, h * 0.1]] as [number, number][] : [[0, h * 0.95]] as [number, number][])], c, [x, Y, z], 0, 26); k.lathe([[r * 0.53, 0.0005], [r * 0.615, h * 0.06], [r * 0.945, h * 0.4]], SOOT, [x, Y, z], 0, 26); };
+    pot(-0.56, 0.01, 0.1, 0.19, CLAYS[0]!); pot(-0.3, 0.02, 0.085, 0.15, CLAYS[2]!); pot(0.62, 0.01, 0.075, 0.13, CLAYS[3]!);
+    /* the lid of the big pot: on it, or lying beside it */
+    k.lathe([[0, 0.012], [0.07, 0.01], [0.082, 0], [0.084, 0.006], [0.07, 0.018], [0.02, 0.022], [0.016, 0.04], [0.02, 0.046], [0, 0.05]], CLAYS[1]!, s ? [-0.43, Y + 0.004, -0.06] : [-0.56, Y + 0.186, 0.01], 0, 24);
+    /* a tall milk jug, a turned bowl with its spoons, a salt box of bark */
+    k.lathe([[0, 0], [0.045, 0], [0.05, 0.01], [0.074, 0.08], [0.076, 0.12], [0.05, 0.18], [0.042, 0.21], [0.05, 0.245], [0.046, 0.245], [0.036, 0.21], [0.03, 0.15], [0, 0.14]], CLAYS[1]!, [-0.1, Y, 0.03], 0, 24);
+    k.lathe([[0, 0], [0.045, 0], [0.05, 0.012], [0.098, 0.05], [0.112, 0.075], [0.106, 0.076], [0.09, 0.052], [0, 0.02]], 0x8a6238, [0.1, Y, -0.01], 0, 28);
+    for (const [a, q] of [[0.5, 0.09], [1.5, 0.05], [2.6, 0.08]] as const) k.stick([0.1 + 0.02 * Math.cos(a), Y + 0.03, -0.01 + 0.02 * Math.sin(a)], [0.1 + 0.14 * Math.cos(a), Y + 0.06 + q, -0.01 + 0.09 * Math.sin(a)], 0.0045, 0.0055, 0x9a7444, 7).put(new THREE.SphereGeometry(0.02, 12, 8).scale(1, 0.4, 0.8), 0x9a7444, [0.1 + 0.03 * Math.cos(a), Y + 0.034, -0.01 + 0.03 * Math.sin(a)]);
+    /* the tallow end that lights this side of the room, on a pot turned upside down */
+    k.lathe([[0.074, 0], [0.078, 0.004], [0.086, 0.04], [0.07, 0.085], [0.045, 0.1], [0, 0.102]], CLAYS[3]!, [0.36, Y, -0.01], 0, 24).lathe([[0, 0], [0.03, 0.001], [0.026, 0.006], [0.013, 0.01], [0.0115, 0.05], [0, 0.052]], 0xd6c69a, [0.36, Y + 0.101, -0.01], 0, 16);
+    k.stick([0.36, Y + 0.15, -0.01], [0.361, Y + 0.163, -0.01], 0.0011, 0.0009, 0x1a1512, 5).put(new THREE.SphereGeometry(0.0085, 10, 10).scale(0.8, 2.4, 0.8), 0xfff0c4, [0.361, Y + 0.176, -0.01], undefined, 2.4);
+    /* two oven forks and a poker with a broom of birch twigs, leaning on the wall */
+    for (const [x, lean, kind] of [[-0.72, 0.05, 0], [-0.6, -0.03, 0], [-0.48, 0.04, 1]] as const) {
+      k.stick([x, 0.02, -0.14], [x + lean, 1.3, 0.1], 0.0135, 0.0125, 0x6e5238, 9);
+      const at = (y: number): V3 => [x + lean * (y / 1.3), y, -0.14 + 0.24 * (y / 1.3)];
+      if (!kind) for (const e of [-1, 1]) { const [cx, cy, cz] = at(1.31), P: V3[] = [[cx, cy, cz], [cx + e * 0.05, cy + 0.02, cz + 0.004], [cx + e * 0.07, cy + 0.08, cz + 0.012], [cx + e * 0.045, cy + 0.125, cz + 0.016]]; for (let i = 0; i < 3; i++) k.stick(P[i]!, P[i + 1]!, 0.0055, 0.005, 0x25211e, 7); }
+      else { const [cx, cy, cz] = at(1.3); k.stick([cx, cy, cz], [cx, cy + 0.05, cz + 0.006], 0.006, 0.006, 0x25211e, 7).stick([cx, cy + 0.05, cz + 0.006], [cx + 0.09, cy + 0.055, cz + 0.006], 0.006, 0.005, 0x25211e, 7); }
+    }
+    k.stick([0.5, 0.5, -0.02], [0.53, 1.15, 0.1], 0.0125, 0.0115, 0x6e5238, 9);
+    for (let i = 0; i < 40; i++) { const a = i * 2.4, r = 0.012 + 0.03 * Math.sqrt(i / 40); k.stick([0.5 + r * 0.45 * Math.cos(a), 0.56, -0.012 + r * 0.45 * Math.sin(a)], [0.485 + r * 2.7 * Math.cos(a), 0.02 + 0.05 * Math.abs(Math.sin(i * 7.1)), -0.1 + r * 1.3 * Math.sin(a)], 0.0032, 0.0014, i % 3 ? 0x5a4030 : 0x6f523a, 4); }
+    for (const y of [0.52, 0.46]) k.arc(0.024, 0.004, 0x9a8258, [0.498, y, -0.022], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 14);
+    return k.done();
+  },
 };
 
 export const FEEL_MALOYAROSLAVETS: Record<string, Feel> = {
+  'mal-karta': 'paper', 'mal-gorshki': 'clay', 'mal-krosna': 'wood', 'mal-holst': 'cloth', 'mal-shlyapa': 'cloth',
   'mal-suma': 'cloth',
   'mal-suma-log': 'cloth',
   'mal-notebook': 'paper',

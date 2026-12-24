@@ -7,6 +7,7 @@
 import type { Figure } from '../../types/sandbox';
 import type { Provenance } from '../../types/chronoglobe';
 import type { Tales } from '../../core/stories';
+import { hut } from '../eras/timemachine/gorodnya-1812';
 import { at, once, ours } from './tell';
 
 /* ———— Tarutino, the evening of 23 September (5 October) ———— */
@@ -362,6 +363,31 @@ const maloyaroslavets: Tales = { people: [konovnitsyn, wounded, comrade], storie
         { t: 0, does: 0 },
         { t: 44, by: [[-7.3, 26.1], [-6.6, 26.3]], face: LOG, does: { act: 'hand', holds: 'bread', with: 'wounded', note: ours('Делится хлебом.', 'Наше допущение.', MD3('292')) } },
         { t: 64, by: [[-7.3, 26.1], [-8.35, 26.56]], does: 0 }] },
+    } },
+  /* H-28: the same night over the river: the emperor in the weaver's hut */
+  { id: 'hut', round: 176,
+    tells: once('Ночь в избе ткача. Бессьер докладывает: русских не сбить. Наполеон молчит, ходит и говорит Коленкуру то, чего не скажет маршалам.', 'Доклад Бессьера в одиннадцать вечера — Сегюр, т. II, с. 120—121; разговор с Коленкуром за час до рассвета — его мемуары, p. 171—172. Ночь здесь сжата в три минуты; кто где стоял, — наше.', SEGUR('120–121'), CAUL('171–172')),
+    cast: {
+      napoleon: { steps: [
+        { t: 0, does: 0 },
+        { t: 15, face: hut(4.05, 3.2), does: { act: 'listen', with: 'bessieres', note: once('Слушает доклад.', 'Сегюр, т. II, с. 120—121.', SEGUR('120–121')) } },
+        { t: 30, does: { act: 'talk', with: 'bessieres', says: '«О небо! Хорошо ли вы видели? Правда ли это? Вы мне за это отвечаете?»', note: once('Всплёскивает руками.', '«O ciel!.. avez-vous bien vu? est-il bien vrai? m’en répondez-vous?» — Сегюр, т. II, с. 121, перевод редакции.', SEGUR('121')) } },
+        { t: 56, face: hut(4.7, 0), does: { act: 'wait', holds: 'none', mind: '«Кутузов, старик, скиф, его опередил!»', note: once('Скрестил руки, опустил голову и застыл.', 'Сегюр, т. II, с. 121, перевод редакции; мысли императора передаёт Сегюр.', SEGUR('121')) } },
+        { t: 84, by: [hut(3.6, 2.5), hut(3.35, 3.55)] },
+        { t: 96, by: [hut(4.5, 3.35), hut(5.45, 3.1)], face: hut(4.45, 3.75), does: { act: 'talk', with: 'caulaincourt', says: '«Плохо дело. Я каждый раз бью русских, но это ни к чему не ведёт».', note: once('Говорит Коленкуру наедине.', '«This is a bad business. I beat the Russians every time, but that doesn’t get me anywhere» — Коленкур, p. 171, перевод редакции с английского издания. У Коленкура они одни; часовой и маршалы рядом — наше.', CAUL('171')) } },
+        { t: 124, does: { act: 'argue', with: 'caulaincourt', says: '«Этот чёрт Кутузов боя не примет! Велите подать лошадей, едем!»', note: once('Хочет ехать к аванпостам, не дожидаясь рассвета.', '«That devil Kutusof will never make a fight of it! Fetch the horses» — Коленкур, p. 172, перевод редакции с английского издания.', CAUL('172')) } },
+        { t: 150, by: [hut(4.6, 2.75), hut(4.6, 1.94)], face: hut(4.6, 1.0) }] },
+      bessieres: { steps: [
+        { t: 0, does: { act: 'wait', with: 'napoleon', note: ours('Вошёл с темноты и ждёт, пока император поднимет голову.', 'Наше допущение; вошёл он в одиннадцать вечера — Сегюр, т. II, с. 120.', SEGUR('120')) } },
+        { t: 7, by: [hut(4.05, 3.2)], face: 'napoleon', does: { act: 'talk', with: 'napoleon', says: '«Она неприступна!»', note: once('Докладывает о русской позиции.', '«Elle est inattaquable!» — Сегюр, т. II, с. 121, перевод редакции.', SEGUR('121')) } },
+        { t: 30, does: { act: 'listen', with: 'napoleon', note: once('Слушает, как император не верит.', 'Сегюр, т. II, с. 121.', SEGUR('121')) } },
+        { t: 46, does: { act: 'talk', with: 'napoleon', says: '«Трёхсот гренадеров хватит там, чтобы остановить целую армию».', note: once('Повторяет и отвечает за свои слова.', '«Trois cents grenadiers suffiraient là pour arrêter une armée» — Сегюр, т. II, с. 121, перевод редакции.', SEGUR('121')) } },
+        { t: 68, by: [hut(4.62, 4.9)], face: 'napoleon', does: { act: 'wait', with: 'napoleon', note: once('Ждёт слова, которого так и не будет.', 'После долгого молчания Наполеон отпустил маршалов, «не объявив им своего мнения» — Михайловский-Данилевский, ч. 3, с. 291.', MD3('291')) } }] },
+      caulaincourt: { steps: [
+        { t: 0, does: { act: 'wait', holds: 'cap', note: ours('Стоит у холста: могут позвать в любую минуту.', 'За ним посылали несколько раз — Коленкур, p. 171; место наше.', CAUL('171')) } },
+        { t: 88, by: [hut(3.1, 4.4), hut(4.2, 3.95)], face: hut(5.45, 3.1), does: { act: 'listen', with: 'napoleon', note: once('Слушает то, чего император не говорит при всех.', 'Коленкур, p. 171.', CAUL('171')) } },
+        { t: 136, does: { act: 'talk', with: 'napoleon', goal: 'Уговорить его дождаться рассвета.', note: once('Просит подождать: темно, и никто не знает, где стоят корпуса.', 'Коленкур, p. 172, пересказ редакции.', CAUL('172')) } },
+        { t: 158, by: [hut(3.1, 4.4), hut(2.6, 4.35)], face: hut(4.6, 1.94) }] },
     } },
 ] };
 

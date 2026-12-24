@@ -692,7 +692,7 @@ export function kerchief(face: Face, seed: number, pad = 0): THREE.BufferGeometr
        It lies on the head as far as the jaw, then the two sides are drawn together */
     const q = side > 0 ? u : 1 - u, a = 0.8 + 0.42 * smooth(0, 0.5, q) - 0.3 * smooth(0.55, 0.8, q) + (1.15 - 0.2 * q) * v, y = 0.052 - 0.194 * q - (0.012 + 0.02 * q) * v, k = smooth(-0.05, -0.14, y);
     const lies = 0.0075 + 0.0115 * smooth(0.02, 0.2, q) + 0.005 * Math.sin(v * Math.PI) * q + 0.002 * ply(v * 12 + q * 5) * smooth(0.15, 0.5, q);
-    const on = headAt(Math.max(y, -0.062), side * Math.sin(a), -Math.cos(a), face, lies), to: P3 = [side * (0.013 + 0.046 * smooth(0, 1, v)), -0.141 - 0.012 * v, -0.083 + 0.13 * v];
+    const on = headAt(Math.max(y, -0.062), side * Math.sin(a), -Math.cos(a), face, lies), to: P3 = [side * (0.013 + 0.046 * smooth(0, 1, v)), -0.141 - 0.012 * v + 0.05 * (1 - q), -0.083 + 0.13 * v];
     const slack = 0.007 * Math.sin(v * Math.PI) * k;
     return [on[0] + (to[0] - on[0]) * k + side * slack, y + (to[1] - y) * k, on[2] + (to[2] - on[2]) * k];
   }, (u, v) => 0.84 + 0.12 * ply(v * 12 + (side > 0 ? u : 1 - u) * 5) + 0.06 * smooth(0, 0.2, v), { open: true }));

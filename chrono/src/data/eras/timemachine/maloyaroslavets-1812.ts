@@ -12,6 +12,7 @@
    не установлен: застава, дома, кладбище и церкви — допущение по типу уездного города; где стояли орудия Козена и где был Кутузов
    вечером, не записано. Час — 17 ч 30 мин (наш расчёт: солнце садится около 16 ч 35 мин); Луна взойдёт около 20 ч (наш расчёт). */
 
+import { HUT, HUT_CLUTTER, HUT_DOOR, HUT_FABRIC, HUT_ITEMS, HUT_NOTE, HUT_PEOPLE } from './gorodnya-1812';
 import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
 
@@ -194,7 +195,7 @@ const GUNNER = FIGURE + 'Мундир, кивер с белым султаном
 const GUNNER_AT = () => at('viskovatov-16', 'с. 19; рис. 2189 «Канонир Гвардейской Конной Артиллерии, 1812–1814»');
 
 export const maloyaroslavets1812: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.30',
   id: 'maloyaroslavets-1812',
   place: 'Малоярославец',
   title: 'Малоярославец: у Калужской заставы',
@@ -221,17 +222,20 @@ export const maloyaroslavets1812: RoomScene = {
         ...LOTS.filter((l) => l.z > -96).map((l): [number, number, number, number] => [l.x - 3.7, l.x + 3.7, l.z - 4.2, l.z + 4.2]),
         [-40, -18.5, -64.5, -63.5], [-40, -31.5, -30.5, -29.5], [-27.5, -18.5, -30.5, -29.5], [-19.5, -18.5, -64.5, -46.5], [-19.5, -18.5, -42.5, -29.5],
       ],
-      eye: [1.4, 1.7, 1.5], aim: [-1.2, 3.0, -110], fov: 58, doors: [{ to: 'bivouac', at: [-6, 21.5], label: 'К биваку у дороги' }] },
+      eye: [1.4, 1.7, 1.5], aim: [-1.2, 3.0, -110], fov: 58, doors: [{ to: 'bivouac', at: [-6, 21.5], label: 'К биваку у дороги' }, HUT_DOOR] },
     /* B-51: the bivouac by the road, the grenadiers about their fire (the bench and the note-book stay with the gate's things) */
     { id: 'bivouac', name: 'Бивак у дороги', kind: 'yard', bounds: [-20, 2, 18, 40], ceiling: 30,
       blocks: [[BIVOUAC.x - 0.9, BIVOUAC.x + 0.9, BIVOUAC.z - 0.9, BIVOUAC.z + 0.9], [BIVOUAC.x - 1.0, BIVOUAC.x + 1.0, BIVOUAC.z - 2.6, BIVOUAC.z - 2.0]],
       eye: [-4.5, 1.7, 33], aim: [-9.6, 0.8, 27.6], fov: 58, doors: [{ to: 'gate', at: [-6, 20.2], label: 'К Калужской заставе' }] },
+    /* H-28: the same night on the other side of the river */
+    HUT,
   ],
   fabric: {
-    parts: fabric,
+    parts: [...fabric, ...HUT_FABRIC],
     features: [{ kind: 'skyline', id: 'maloyaroslavets-1812', proxy: 720, visibility: 4500, items: SKY }],
     measure: yes('Малоярославец — небольшой уездный город Калужской губернии на правом берегу реки Лужи; Лужа обходит его с севера.', MD('279'), PLAN()),
     reconstructed: [
+      HUT_NOTE,
       TOWN,
       'Шлагбаум заставы в чёрно-белую полосу и его упор — наше допущение по типу казённых шлагбаумов; о шлагбауме Калужской заставы документа нет.',
       'Какие дома стоят, какие горят и от каких остались одни печи, — наше распределение: «перестрелка… длилась вокруг обгорелых труб, посреди пламени, пожиравшего уцелевшие домы» (с. 290).',
@@ -329,6 +333,7 @@ export const maloyaroslavets1812: RoomScene = {
         at('viskovatov-10', 'с. 211')),
       action: { verb: 'Открыть суму', done: 'Патроны на месте', states: 2 },
     },
+    ...HUT_ITEMS,
   ],
   quest: {
     title: 'Путь на Калугу',
@@ -421,6 +426,14 @@ export const maloyaroslavets1812: RoomScene = {
       title: 'Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 10. СПб., 1900', url: 'https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12' },
     { id: 'viskovatov-16', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. В. Висковатов', year: 1901,
       title: 'Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 16. СПб., 1901 (отд. XLII «Гвардейская Конная Артиллерия», с. 15–21)', url: 'https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij16' },
+    { id: 'bre-pech', sourceType: 'academic_monograph', host: 'academic_edition', authorOrInstitution: 'Большая российская энциклопедия',
+      title: 'Русская печь', url: 'https://bigenc.ru/c/russkaia-pech-bfcc41' },
+    { id: 'caulaincourt-1935', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Armand de Caulaincourt', year: 1935,
+      title: 'With Napoleon in Russia: The Memoirs of General de Caulaincourt, Duke of Vicenza. New York: William Morrow, 1935',
+      url: 'https://archive.org/details/in.ernet.dli.2015.58850', note: 'Коленкур — обер-шталмейстер Наполеона, до 1811 года посол в Петербурге. Пересказ редакции по английскому изданию.' },
+    { id: 'constant-1830', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Louis Constant Wairy', year: 1830,
+      title: 'Mémoires de Constant, premier valet de chambre de l\'empereur, sur la vie privée de Napoléon. T. V. Paris: Ladvocat, 1830',
+      url: 'https://archive.org/details/mmoiresdeconst05wairuoft', note: 'Констан Вери — первый камердинер Наполеона. Записки обработаны издателем: историки берут их с осторожностью. Цитаты — в переводе редакции.' },
   ],
   view: 'street',
   roads: [
@@ -460,6 +473,7 @@ export const maloyaroslavets1812: RoomScene = {
       note: ours('Кресты кладбища.', 'Стена кладбища у заставы — у Лабома (p. 249); само кладбище, кресты и их места наши.', LAB('249')) },
     { kind: 'fence', at: [[-12.5, -55.5, 90], [-12.5, -70.5, 90], [11, -55.5, 90], [11, -85.5, 90], [-17, -78, 0], [15, -100, 0]],
       note: ours('Плетни между дворами.', TOWN) },
+    ...HUT_CLUTTER,
   ],
   smoke: [
     ...BURNING.map((l): [number, number, number] => [l.x, 2.6, l.z]),
@@ -501,6 +515,7 @@ export const maloyaroslavets1812: RoomScene = {
       id: `carrier-${k + 1}`, space: 'gate', dress: 'guard-horse-gunner-1812' as const, pose: 'walk' as const, at: [x, z] as [number, number],
       path: [[x, z1]] as [number, number][], turn: 0, height: 1.72,
       note: ours(k ? 'Второй канонир спешит с зарядом к орудиям у заставы.' : 'Канонир несёт заряд от повозки к орудиям.', GUNNER + 'Наше допущение.', GUNNER_AT()) })),
+    ...HUT_PEOPLE,
   ],
   weather: { cover: 0.4, wind: { k: 0.2 },
     note: once('Тёплый вечер без мороза.', 'Михайловский-Данилевский, ч. 3, с. 292: «Ночь была теплая»; облака и слабый ветер — наше допущение.', MD('292')) },
