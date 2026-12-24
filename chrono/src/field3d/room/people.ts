@@ -23,7 +23,7 @@ import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { bareFoot, armOf, atDetail, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, surface, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { openCoat, bareFoot, armOf, atDetail, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -766,25 +766,23 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   if (like?.wear?.open) {
     /* P-10: the coat open on the breast over the white waistcoat, narrow under the collar and wider to the waist (Adam's lithograph; David,
        1812), the waistcoat's small buttons down it; Constant, vol. 2, p. 92: «les vestes et les culottes de l'empereur étaient toujours de casimir blanc» */
-    const y0 = waist - 0.01, y1 = neck - 0.075;
-    add(of(STUFF.wool, surface(9, 16, (u, v) => {
-      const y = y0 + (y1 - y0) * v, half = 0.105 - 0.068 * v ** 0.8, x = (u - 0.5) * 2 * half, k = Math.min(0.95, (x / 0.205) ** 2);
-      return [x * s, y * s, -(frontAt(y) + 0.0045) * Math.sqrt(1 - k) * s];
-    }, () => 1, { open: true, least: 16, around: 9 })), under, ROOT);
-    for (let i = 0; i < 7; i++) { const y = y0 + 0.03 + i * 0.05; add(ball(0.0055, V(0, y, -(frontAt(y) + 0.0075)), 1, 1, 0.55, 6), 0xd9d4c6, ROOT); }
+    /* H-31: the breast turned back in two lapels with their piping, the edges falling away to the hips (figure.ts openCoat) */
+    const c = openCoat(1);
+    made(STUFF.wool, () => { add(put(c.waistcoat), under, ROOT); for (const g of c.edges) add(put(g), outer, ROOT); for (const g of c.piping) add(put(g), 0xa3302a, ROOT); });
+    for (const b of c.buttons) if (!like.wear.orders || b[0] > -0.05 || Math.abs(b[1] - 1.25) > 0.05) add(ball(Math.abs(b[0]) < 0.05 ? 0.0055 : 0.0075, V(...b), 1, 1, 0.6, 6), Math.abs(b[0]) < 0.05 ? 0xd9d4c6 : accent, ROOT);
   }
   if (like?.wear?.orders) {
     /* P-10: the orders on the coat's left breast: a star, and the crosses each on its ribbon above it */
-    const o = like.wear.orders, at = (x: number, y: number, out = 0.009) => -(frontAt(y) + out) * Math.sqrt(1 - Math.min(0.9, (x / 0.205) ** 2));
+    const o = like.wear.orders, lapel = !!like.wear.open, at = (x: number, y: number, out = 0.009) => -(frontAt(y) + out) * Math.sqrt(1 - Math.min(0.9, (x / 0.205) ** 2));
     for (let i = 0; i < o.stars; i++) {
-      const x = -0.118, y = 1.19 - i * 0.075;
-      made(STUFF.metal, () => add(starOf(0.038, 8, 0.5).scale(s, s, s).rotateY(Math.PI + 0.42).translate(x * s, y * s, at(x, y) * s), SILVER, ROOT));
+      const x = lapel ? -0.12 : -0.118, y = 1.19 - i * 0.075;
+      made(STUFF.metal, () => add(starOf(0.038, 8, 0.5).scale(s, s, s).rotateY(Math.PI + 0.42).translate(x * s, y * s, at(x, y, lapel ? 0.017 : 0.009) * s), SILVER, ROOT));
     }
     o.crosses.forEach((c, i) => {
-      const x = -0.058 - 0.03 * i, y = 1.272;
-      add(new THREE.BoxGeometry(0.019 * s, 0.026 * s, 0.003 * s).rotateY(0.3).translate(x * s, (y + 0.016) * s, at(x, y + 0.016, 0.007) * s), c.ribbon[0]!, ROOT);
-      if (c.ribbon[1] !== undefined) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.004 * s, 0.026 * s, 0.0035 * s).rotateY(0.3).translate((x + side * 0.0075) * s, (y + 0.016) * s, at(x, y + 0.016, 0.0075) * s), c.ribbon[1], ROOT);
-      made(STUFF.metal, () => add(starOf(0.016, 5, 0.42).scale(s, s, s).rotateY(Math.PI + 0.3).translate(x * s, (y - 0.008) * s, at(x, y - 0.008, 0.009) * s), c.cross, ROOT));
+      const x = lapel ? -0.1 - 0.026 * i : -0.058 - 0.03 * i, y = lapel ? 1.262 : 1.272, up = lapel ? 0.012 : 0;
+      add(new THREE.BoxGeometry(0.019 * s, 0.026 * s, 0.003 * s).rotateY(0.3).translate(x * s, (y + 0.016) * s, at(x, y + 0.016, 0.007 + up) * s), c.ribbon[0]!, ROOT);
+      if (c.ribbon[1] !== undefined) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.004 * s, 0.026 * s, 0.0035 * s).rotateY(0.3).translate((x + side * 0.0075) * s, (y + 0.016) * s, at(x, y + 0.016, 0.0075 + up) * s), c.ribbon[1], ROOT);
+      made(STUFF.metal, () => add(starOf(0.016, 5, 0.42).scale(s, s, s).rotateY(Math.PI + 0.3).translate(x * s, (y - 0.008) * s, at(x, y - 0.008, 0.009 + up) * s), c.cross, ROOT));
     });
   }
   made(fig.holds && /sack|infant|bundle/.test(fig.holds) || !fig.holds ? STUFF.linen : STUFF.plain, () => carried(fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX }));
