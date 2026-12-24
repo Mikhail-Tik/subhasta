@@ -26,6 +26,9 @@ const PAPER = '#efe7d6', INK = '#2a241c', WATER = '#3f6f99', ROAD = '#8a6a4a', W
 const BLOCK: Record<BattleUnit['level'], [number, number]> = {
   army: [0.8, 0.28], corps: [0.6, 0.22], division: [0.46, 0.18], brigade: [0.36, 0.15], regiment: [0.28, 0.12], detachment: [0.32, 0.13], battery: [0.24, 0.11],
 };
+/* a place of the plan, named for its card (the same words as the 1:1 ground's card) */
+const FEATURE_RU: Record<FieldFeature['kind'], string> = { village: 'Деревня', river: 'Река', stream: 'Ручей', road: 'Дорога', wood: 'Лес', height: 'Высота', redoubt: 'Укрепление', fleche: 'Флеши', battery: 'Батарея', bridge: 'Мост', ravine: 'Овраг', town: 'Город' };
+const EVIDENCE_RU: Record<NonNullable<FieldFeature['evidence']>, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
 const RANK: Record<BattleUnit['level'], number> = { army: 0, corps: 1, division: 2, detachment: 3, brigade: 4, regiment: 5, battery: 6 };
 const FOOT = new Set(['infantry', 'light-infantry', 'grenadiers', 'guard', 'militia']);
 const HORSE = new Set(['cavalry', 'heavy-cavalry', 'light-cavalry', 'cossacks']);
@@ -45,6 +48,8 @@ export class Field {
   private tactics: Tactics | null = null;
   private facing: Pt = [-1, 0];
   private faceAngle = Math.PI;
+  /** the card of a place of the plan: what the source says it is and how it was put on the sheet */
+  private card: HTMLDivElement | null = null;
 
   /** `slot`: the place among the globe's titles the plan takes (the stage keeps it from the start, so the order of the layers holds). */
   constructor(slot: ChildNode, private readonly ix: EraIndex, private readonly pick: (u: BattleUnit, b: TacticalBattle) => void) {
@@ -52,8 +57,14 @@ export class Field {
     e.setAttribute('class', 'cg-field');
     e.setAttribute('aria-hidden', 'true');
     e.addEventListener('click', (ev) => {
-      const g = (ev.target as Element).closest('[data-unit]');
       const b = this.battle;
+      const place = (ev.target as Element).closest('[data-feature]');
+      if (place && b) {
+        const f = b.features.find((x) => x.id === place.getAttribute('data-feature'));
+        if (f) this.showCard(f, ev.clientX, ev.clientY);
+        return;
+      }
+      const g = (ev.target as Element).closest('[data-unit]');
       if (!g || !b) return;
       const u = b.units.find((x) => x.id === g.getAttribute('data-unit'));
       if (u) this.pick(u, b);
@@ -64,6 +75,7 @@ export class Field {
   /** Lays the plan of a battle over the globe (or takes it away). */
   set(battle: TacticalBattle | null): void {
     if (this.battle?.id === battle?.id) return;
+    this.hideCard();
     this.battle = battle;
     this.tactics = null;
     this.shown = '';
@@ -138,7 +150,7 @@ export class Field {
     const tac = planTactics.on ? tacticsSvg(this.tactics ??= readTactics(b, this.ix), { project: ll, colour: colourOf, minutes, focus: planTactics.focus }, taken) : null;
     if (tac) taken.push(...tac.boxes);
     const names: string[] = [];
-    for (const f of features) out.push(this.feature(f, ll, km));
+    for (const f of features) out.push(this.place(f, ll, km));
     for (const f of features) {
       const at = f.point ?? (f.line ? f.line[Math.floor(f.line.length / 2)] : undefined);
       const p = at ? ll(at.lat, at.lng) : null;
@@ -151,7 +163,7 @@ export class Field {
       const box = { x: left ? p[0] - dx - tw : p[0] + dx, y: p[1] - size * 0.6, w: tw, h: size * 1.2 };
       if (box.x < 4 || box.x + box.w > w - 4 || taken.some((r) => hits(r, box))) continue;
       taken.push(box);
-      names.push(`<text class="cg-f-name ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}"${left ? ' text-anchor="end"' : ''} x="${f1(left ? p[0] - dx : p[0] + dx)}" y="${f1(p[1])}" style="font-size:${size}px">${esc(f.name)}</text>`);
+      names.push(`<text class="cg-f-name cg-f-pick ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}" data-feature="${esc(f.id)}"${left ? ' text-anchor="end"' : ''} x="${f1(left ? p[0] - dx : p[0] + dx)}" y="${f1(p[1])}" style="font-size:${size}px">${esc(f.name)}</text>`);
     }
 
     /* the units at this hour: where the sources put them, the road they came by, an arrow to the next place */
@@ -253,6 +265,53 @@ export class Field {
     this.element.style.opacity = opacity.toFixed(3);
   }
 
+  /** A feature with the room a finger needs round it: a touch on it, or on its name, opens its card. */
+  private place(f: FieldFeature, ll: (lat: number, lng: number) => Pt | null, km: number): string {
+    const drawn = this.feature(f, ll, km);
+    if (!drawn) return '';
+    const at = f.point ? ll(f.point.lat, f.point.lng) : null;
+    const line = f.line ? f.line.map((c) => ll(c.lat, c.lng)).filter((p): p is Pt => !!p) : [];
+    const hit = line.length > 1 && f.kind !== 'wood'
+      ? `<path class="cg-f-hit" d="${line.map((p, i) => `${i ? 'L' : 'M'}${f1(p[0])} ${f1(p[1])}`).join('')}" fill="none" stroke-width="14"/>`
+      : at ? `<circle class="cg-f-hit" cx="${f1(at[0])}" cy="${f1(at[1])}" r="${f1(Math.max(12, km * (f.kind === 'town' ? 0.22 : 0.12)))}"/>` : '';
+    return `<g class="cg-f-feat" data-feature="${esc(f.id)}"><title>${esc(`${FEATURE_RU[f.kind]}: ${f.name}`)}</title>${drawn}${hit}</g>`;
+  }
+
+  /** The card of a place: its kind and name, how the plan put it there, the source and how firm it is. */
+  private showCard(f: FieldFeature, x: number, y: number): void {
+    const host = this.element.parentElement;
+    if (!host) return;
+    const c = this.card ?? (this.card = document.createElement('div'));
+    c.className = 'cg-f-card';
+    c.setAttribute('role', 'dialog');
+    c.setAttribute('aria-label', f.name);
+    const src = this.ix.provenance(f.provenance);
+    const t = (tag: string, cls: string, text: string): HTMLElement => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
+    const close = t('button', 'cg-f-card-x', '×');
+    close.setAttribute('type', 'button');
+    close.setAttribute('aria-label', 'Закрыть');
+    close.addEventListener('click', (ev) => { ev.stopPropagation(); this.hideCard(); });
+    const parts: HTMLElement[] = [close, t('p', 'cg-f-card-kind', FEATURE_RU[f.kind]), t('h3', 'cg-f-card-name', f.name)];
+    parts.push(t('p', 'cg-f-card-text', `Как поставлено: ${f.placed}`));
+    if (f.evidence) parts.push(t('p', `cg-f-card-ev cg-f-card-ev-${f.evidence}`, `Достоверность: ${EVIDENCE_RU[f.evidence]}`));
+    const from = t('p', 'cg-f-card-src', '');
+    from.append(document.createTextNode('Источник: '));
+    const title = `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}`;
+    if (src.url) { const a = document.createElement('a'); a.href = src.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = title; from.append(a); }
+    else from.append(document.createTextNode(title));
+    if (src.citation_detail) from.append(document.createTextNode(`, ${src.citation_detail}`));
+    parts.push(from);
+    c.replaceChildren(...parts);
+    if (c.parentElement !== host) host.append(c);
+    const r = host.getBoundingClientRect();
+    const w = Math.min(352, r.width - 24);
+    c.style.width = `${w}px`;
+    c.style.left = `${Math.max(12, Math.min(r.width - w - 12, x - r.left + 16))}px`;
+    c.style.top = `${Math.max(12, Math.min(r.height - 240, y - r.top - 24))}px`;
+  }
+
+  private hideCard(): void { this.card?.remove(); }
+
   /** A feature of the ground, drawn at its size on the ground. */
   private feature(f: FieldFeature, ll: (lat: number, lng: number) => Pt | null, km: number): string {
     const at = f.point ? ll(f.point.lat, f.point.lng) : null;
@@ -327,5 +386,5 @@ export class Field {
       + `<path d="M${f1(to[0])} ${f1(to[1])}L${f1(to[0] - Math.cos(a - 0.45) * head)} ${f1(to[1] - Math.sin(a - 0.45) * head)}L${f1(to[0] - Math.cos(a + 0.45) * head)} ${f1(to[1] - Math.sin(a + 0.45) * head)}Z" stroke="none"/></g>`;
   }
 
-  dispose(): void { this.set(null); this.element.remove(); }
+  dispose(): void { this.set(null); this.hideCard(); this.element.remove(); }
 }
