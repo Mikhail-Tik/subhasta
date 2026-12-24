@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v196 — 23 Dec 2026: the relief round round Plymouth Sound (N-59)** (claude-code; D-45; code cd1bcf99, docs edac967f). The places are in `data/globe/places-epoch.json`; `tools/globe_fine.py --levels 5,6 --missing` cut 21 tiles of level 5 and 9 of level 6 round them.
 - **24 Dec 2026: ChronoGlobe — the walk into a 1:1 scene goes round columns, not only people (board A-21, lane A, Claude; docs `ca6c0f44`).**
   `field3d/room/arrival.ts` `postsOf()`: columns and colonnades are obstacles for the walk in; a leg that crosses a row of columns on the
   slant goes through the best waypoint in its own room (Tauride 1917, Constituent Assembly 1918). Tests for every scene of both films:
