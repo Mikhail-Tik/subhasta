@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-15 (24 Dec 2026): the fifth ready 1812 lesson route (BOARD lane U; Claude, thread «Режим урока»).** Merge `0d456787`, docs `0148ac74`.
+  The U-14 draft goes into `ROUTES_1812` on the author's word («Да, с новым названием») as `news-napoleon`, «Откуда узнавали о
+  войне с Наполеоном — и можно ли этому верить?»: the title widened past 1812 because the Vienna concert (1813) and the news of
+  Elba (1815) lie beyond it; the about line says «1812–1815». Seven stops, no link asserted between them. The drafts folder stays
+  (README, now empty of drafts). 2003 tests, walk clean.
 
 ### 24 Dec 2026 — R-12: «В это же время» of the world in the revolution film (6a391695, 4f185780, docs 407ffcaa)
 - 29 voices (raw/K.json, raw/L.json), each excerpt checked on its leaf: the Titanic (Mersey report, Beesley, Hardy), the Fourteen Points (Evening Star, House, Billy Sunday), Compiègne (the armistice text, Erzberger, Foch), Tsushima from Togo's side, Einstein in Bern (Annalen der Physik 1905, Moszkowski), the Balfour letter (Weizmann, Cecil), Sarajevo (Potiorek's deposition, Benedict, the Tribune), the Spanish flu (Massachusetts report 1919, Murtaugh's diary 1918); Gorky and Bunin as the word of the age. Seven new regions; the rule of three holds in every cell (release check errors == []).
