@@ -1317,6 +1317,15 @@
    "url": "https://archive.org/details/zapiski00zhikgoog",
    "host": "facsimile",
    "note": "Дневник студента (Москва, 1805–1806) и дневник чиновника (Петербург, 1806–1807), записи по дням, даты по старому стилю. Скан в Internet Archive; орфография в выдержках обновлена."
+  },
+  "prussia-gesetzsammlung-1812-05": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Королевство Пруссия",
+   "title": "Gesetz-Sammlung für die Königlichen Preußischen Staaten, 1812, No. 5 (ausgegeben zu Berlin den 17ten März 1812), S. 17–22. Berlin, 1812",
+   "year": 1812,
+   "url": "https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026207_77377404",
+   "host": "facsimile",
+   "note": "Копия Ягеллонской цифровой библиотеки (Краков) в Internet Archive: выпуск № 5 официального собрания прусских законов за 1812 год, постранично."
   }
  },
  "beats": [
@@ -14088,6 +14097,107 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображениям страниц (снимки n211–n212, с. 208–209): дата записи и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "prussia-jewish-citizens-edict-1812",
+   "chapter": "eve",
+   "region": "europe",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-03-11",
+   "date_precision": "day",
+   "headline": "Пруссия: евреи страны объявлены «прусскими гражданами»",
+   "context": "11 марта 1812 года, Берлин. Король Фридрих Вильгельм III подписывает эдикт: евреи Пруссии становятся гражданами страны, но обязаны взять постоянные фамилии и вести дела по-немецки или на другом живом языке.",
+   "excerpt": {
+    "text": "§. 1. Die in Unsern Staaten jetzt wohnhaften, mit General-Privilegien, Naturalisations-Patenten, Schutzbriefen und Konzessionen versehenen Juden und deren Familien sind für Einländer und Preußische Staatsbürger zu achten. … §. 7. Die für Einländer zu achtende Juden hingegen sollen… gleiche bürgerliche Rechte und Freiheiten mit den Christen genießen.",
+    "lang": "de",
+    "speaker": "король Фридрих Вильгельм III",
+    "translation": "§ 1. Евреи, ныне живущие в Наших государствах и имеющие генеральные привилегии, патенты о натурализации, охранные грамоты и концессии, и их семьи считаются подданными и прусскими гражданами. … § 7. Евреи, признанные подданными, пользуются… равными с христианами гражданскими правами и свободами.",
+    "translator": "перевод редакции"
+   },
+   "source": "prussia-gesetzsammlung-1812-05",
+   "citation_detail": "No. 80, S. 17–18: «Edikt, betreffend die bürgerlichen Verhältnisse der Juden in dem Preußischen Staate. Vom 11ten März 1812», § 1 — S. 17, § 7 — S. 18; «Ausgegeben zu Berlin den 17ten März 1812», S. 17",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n0–n1, S. 17–18): номер, дата, заголовок и §§ 1, 7 совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "goethe-concentrated-romeo-1812",
+   "chapter": "eve",
+   "region": "europe",
+   "lens": "arts",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1812-04-08",
+   "date_precision": "day",
+   "headline": "Веймар: Гёте поставил «сжатого» «Ромео» и Кальдерона",
+   "context": "8 апреля 1812 года, Веймар. Гёте пишет Цельтеру в Берлин после долгого молчания: за зиму в веймарском театре сыграли его сокращённую обработку «Ромео и Джульетты» и «Жизнь есть сон» Кальдерона.",
+   "excerpt": {
+    "text": "Mit dem Theater habe ich mich viel beschäftiget und einen concentrirten Romeo auf die Bühne gebracht. … Einige Freunde, Herr von Einsiedel und Riemer, haben sich auch um das Theater verdient gemacht, indem sie ein Stück von Calderon, das Leben ein Traum, übersetzt und bearbeitet.",
+    "lang": "de",
+    "speaker": "И. В. Гёте",
+    "addressee": "К. Ф. Цельтер",
+    "translation": "Я много занимался театром и вывел на сцену сжатого «Ромео». … Некоторые друзья, господин фон Айнзидель и Ример, тоже потрудились для театра: перевели и обработали пьесу Кальдерона «Жизнь есть сон».",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 174, «Weimar, den 8. April 1812», S. 3–5; выдержка — S. 4",
+   "flag": "V",
+   "place": {
+    "name": "Веймар",
+    "lat": 50.9795,
+    "lng": 11.3235
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n8–n9, S. 3–4): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "zelter-claw-of-shakespeare-1812",
+   "chapter": "eve",
+   "region": "europe",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1812-04-14",
+   "date_precision": "day",
+   "headline": "Цельтер о «Ромео» Гёте: хватит и «одного когтя» Шекспира",
+   "context": "14 апреля 1812 года, Берлин. Сокращённого Гёте «Ромео» играют уже и в Берлине, и газета бранит поэта. Цельтер отвечает другу, что и сам не любит, когда у Шекспира отнимают слова, но конец Гёте выбрал верно.",
+   "excerpt": {
+    "text": "Ich gehöre so gut wie Einer zu denen die sich vom Shakspear nicht gern ein Wort nehmen lassen, wenn mir nicht manchmal das Genommene das Liebste ist; aber ich bin auch zufrieden mit einer Klaue von ihm. … nach meinem Gefühl also hätten Sie vollkommen recht das Stück zu schließen, wo es aus ist.",
+    "lang": "de",
+    "speaker": "К. Ф. Цельтер",
+    "addressee": "И. В. Гёте",
+    "translation": "Я не меньше других из тех, кто не даёт отнять у Шекспира ни слова, разве что отнятое мне порой всего дороже; но я доволен и одним его когтем. … по моему чувству, вы совершенно правы, что кончаете пьесу там, где она кончилась.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 176, «Berlin, den 14. April 1812», с припиской «Den 19. April», S. 10–13; выдержка — S. 11",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n15–n16, S. 10–11): дата и выдержка совпали."
    },
    "evidence": "documented"
   }

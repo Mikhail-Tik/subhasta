@@ -433,6 +433,7 @@
   },
   "activeIn": [
    "finland",
+   "eve",
    "smolensk",
    "borodino",
    "moscow",
@@ -461,6 +462,16 @@
      "coord": {
       "lat": 50.9795,
       "lng": 11.3235
+     }
+    }
+   },
+   {
+    "chapterId": "eve",
+    "place": {
+     "name": "Берлин",
+     "coord": {
+      "lat": 52.52,
+      "lng": 13.405
      }
     }
    },
