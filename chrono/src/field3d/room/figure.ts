@@ -470,7 +470,13 @@ export function mouth(face: Face): THREE.BufferGeometry[] {
     const y = -0.0589 + 0.0012 * (1 - k) - v * (0.0036 + 0.0016 * lp) * (0.3 + 0.7 * Math.sqrt(k));
     return on(x || 1e-5, y, 0.0008);
   }, () => 1, { open: true });
-  return [line, upper, lower];
+  /* V-8: an open mouth: the lower lip goes down, the more the nearer its middle, and the dark between the lips is drawn out after it */
+  const opens = (g: THREE.BufferGeometry, wide: number, share: (row: number) => number): THREE.BufferGeometry => {
+    const at = g.getAttribute('position'), cols = 1 + Array.from({ length: at.count }, (_, i) => i).findIndex((i) => i + 1 < at.count && at.getX(i + 1) < at.getX(i)), rows = at.count / cols;
+    g.userData.lip = Float32Array.from({ length: at.count }, (_, i) => share(Math.floor(i / cols) / (rows - 1)) * Math.sqrt(Math.max(0, 1 - (at.getX(i) / (half * wide)) ** 2)));
+    return g;
+  };
+  return [opens(line, 1.01, (v) => 1 - v), upper, opens(lower, 1.01, () => 1)];
 }
 /** The upper lids over the eyes: a skin laid on the eye's own almond from its top down to the lashes; how far it comes down is the
  *  face's (heavy lids, years, a narrowed eye). The lashes are the dark line at its edge. */

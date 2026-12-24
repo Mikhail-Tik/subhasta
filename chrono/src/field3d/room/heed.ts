@@ -77,7 +77,7 @@ function doingIn(r: Round | null, t: number): Doing | null {
 export function doingAt(f: Figure, t: number): Doing | null { return f.part ? inStory(f, t) : doingIn(roundOf(f), t); }
 /** H-25: one who has a part in a story is at the doing of its beat, or on the way */
 const ON_THE_WAY: Doing = { act: 'walk', note: { text: 'Идёт.', provenance: [], evidence: 'reconstruction' } };
-const inStory = (f: Figure, t: number): Doing | null => { const b = beatAt(f, t); return b ? f.does![b.does]! : placeAt(f, t).walking > 0.05 ? ON_THE_WAY : null; };
+const inStory = (f: Figure, t: number): Doing | null => { const b = beatAt(f, t); return b ? f.does![b.does]! : null; };
 
 /** How a figure answers the viewer, by who it is and what it is at — at this minute, when `doing` says what it is at now. */
 export function mannerOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>, doing: Doing | null = null): Manner {
@@ -87,11 +87,12 @@ export function mannerOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>, doing
   if (rules.armed(f) && (f.pose === 'stand' || f.pose === 'walk') && now !== 'ease') return 'ranks';
   if (rules.named(f)) return 'person';
   if (now) return now;
+  if (doing === ON_THE_WAY) return 'passer';
   switch (f.pose) {
     case 'work': case 'write': case 'read': case 'row': case 'carry': return 'busy';
     case 'talk': return 'ease';
     case 'sit': return 'seated';
-    case 'walk': return f.path?.length ? 'passer' : 'idle';
+    case 'walk': return f.path?.length || f.part ? 'passer' : 'idle';
     default: return 'idle';
   }
 }
@@ -228,7 +229,7 @@ export function createHeed(rules: Rules): Heed {
   };
   /* the way of this minute: by the doing the figure is at now (each doing's way is made once) */
   const wayAt = (f: Figure, m: Mind, t: number): Way => {
-    const d = f.part ? inStory(f, t) : doingIn(m.round, t);
+    const d = f.part ? inStory(f, t) ?? (placeAt(f, t).walking > 0.05 ? ON_THE_WAY : null) : doingIn(m.round, t);
     let w = m.ways.get(d);
     if (!w) m.ways.set(d, (w = wayOf(f, rules, d)));
     return w;

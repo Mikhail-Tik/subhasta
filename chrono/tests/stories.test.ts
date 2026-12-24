@@ -52,6 +52,11 @@ describe.each(scenes.map((s) => [s.id, s] as const))('the stories of %s', (id, s
         const p = at.get(f.id)!, walls = scene.spaces.find((q) => q.id === f.space)!.blocks ?? [];
         (tracks[f.id] ??= []).push([p.x, p.z]);
         if (p.walking > 0.02) for (const [x0, x1, z0, z1] of walls) if (p.x > x0 - 0.15 && p.x < x1 + 0.15 && p.z > z0 - 0.15 && p.z < z1 + 0.15) hits.push(`${f.id} in a wall at ${t.toFixed(1)} (${p.x.toFixed(2)}, ${p.z.toFixed(2)})`);
+        /* a fence is six metres of poles along its own way */
+        for (const c of scene.clutter ?? []) if (c.kind === 'fence') for (const [x, z, turn = 0] of c.at) {
+          const a = (turn * Math.PI) / 180, dx = p.x - x, dz = p.z - z, along = dx * Math.cos(a) - dz * Math.sin(a), off = dx * Math.sin(a) + dz * Math.cos(a);
+          if (Math.abs(along) < 3.2 && Math.abs(off) < 0.22) hits.push(`${f.id} in a fence at ${t.toFixed(1)}`);
+        }
         for (const g of all) if (g !== f && g.space === f.space && !goers.has(g.id) && (!g.part || g.part.story === s.id)) {
           const q = at.get(g.id)!, far = Math.hypot(p.x - q.x, p.z - q.z);
           if (p.walking > 0.02 && far < 0.48) hits.push(`${f.id} and ${g.id} ${far.toFixed(2)} at ${t.toFixed(1)}`);

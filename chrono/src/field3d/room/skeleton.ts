@@ -254,8 +254,9 @@ export function layOut(b: Bones, to: Float32Array, o: number): void {
 
 /* ———— the shader's side of it ———— */
 /** how a vertex follows the bones: `aSkin.x` = one bone + 16 · another + 256 · its kind, `y` the share of the other, `z` by the kind:
- *  the part of the twist down an arm, the middle of an eye. A hat goes with the head but in a hand (people.ts) */
-export const KIND = { flesh: 0, skirt: 1, lid: 2, finger: 3, thumb: 4, prop: 5, hat: 6 } as const;
+ *  the part of the twist down an arm, the middle of an eye. A hat goes with the head but in a hand (people.ts); the lower lip and the dark between the lips, `y` how
+ *  far a point goes down with an open mouth (V-8) */
+export const KIND = { flesh: 0, skirt: 1, lid: 2, finger: 3, thumb: 4, prop: 5, hat: 6, lip: 7 } as const;
 /** a hand as it is modelled is this far closed; the shader closes and opens it from there */
 export const CURL = 0.24;
 export const skinCode = (a: number, b: number, kind = 0): number => a + 16 * b + 256 * kind;

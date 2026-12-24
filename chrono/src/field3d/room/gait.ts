@@ -388,7 +388,7 @@ export function gaitAt(fig: Figure, t: number, aside: Aside | null = giveWay(fig
   }) as [Foot, Foot];
   const feet = !off ? own : (own.map((p, f) => { const s = off.feet[f]!; return { ...p, x: p.x + s.x, z: p.z + s.z, lift: Math.max(p.lift, s.lift), planted: p.planted && s.air < 1e-6, air: Math.max(p.air, s.air) }; }) as [Foot, Foot]);
   /* over the bearing foot: a walker by the feet, one who stands slowly from one to the other */
-  const slow = Math.sin(t * (0.24 + 0.16 * habit(fig.id, 11)) + 6.3 * habit(fig.id, 12)), lean = k * (0.02 * plan.manner.sway * (feet[0].air - feet[1].air) + (goes(fig) ? 0 : 0.013 * slow));
+  const slow = Math.sin(t * (0.24 + 0.16 * habit(fig.id, 11)) + 6.3 * habit(fig.id, 12)), lean = k * (0.02 * plan.manner.sway * (feet[0].air - feet[1].air) + (!goes(fig) ? 0.013 * slow : fig.part ? 0.013 * slow * (1 - nearWalk(fig, t)) : 0));
   const x = body.x + cos * lean, z = body.z - sin * lean;
   const ankles = feet.map((f): [number, number, number, number] => {
     /* the sole turns about the ball when the heel is up, about the heel when the toes are */
