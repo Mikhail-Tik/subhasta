@@ -18,6 +18,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v267 (24 Dec 2026): ChronoGlobe — entering a 1:1 scene no longer builds its shaders twice (board D-57, lane «Скорость и код», Claude).** Code `dc801cdb`, docs `8f5cbf80`.
+  The warm-up before the first frame (`compileAsync`, D-8) in `room/index.ts` and `pilot/index.ts` ran with the globe's tone curve, while the frame draws with ACES; three.js builds a separate program for each, so the first frame built every material again. The curve is now ACES during the warm-up's synchronous part. Khodynka 72 → 46 programs; longest frame of our code on entry (software rendering) Khodynka 3.33 → 0.46 s, Bloody Sunday 3.94 → 0.55 s, Winter Palace 1914 4.56 → 0.64 s.
 - **v266 (24 Dec 2026): ChronoGlobe — small stories from memoirs: January 1905, the Sukharevka of 1922** (board H-27; lane «Дух времени», Claude; code `bf30f466`, docs `dbe2f2f2`). At the Narva gate a mother crosses her son who holds an icon, a worker has the
   petition read to him in its own words, an old man puts a cross under it; under the Sukharev tower a seller of bootlaces tells that he sat in the last Duma and a cabman that he traded with Paris and London. Ten stories by Gapon, Gurevich, Mackenzie and
   Gilyarovsky. A kerchief lies along the cheeks and falls between the shoulders; felt boots where a scene gives them. The stories and fates of 1812 put right after the reading against the scans. Nothing removed. Checks: tsc, vitest, pack.
