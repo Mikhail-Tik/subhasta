@@ -25,4 +25,8 @@ describe('the eye up close to a thing', () => {
     const s = standoff({ x: 2, z: 0 }, centre, 0.7, 3.2, [-1, 0]);
     expect(s.to.x).toBeLessThan(-1);
   });
+  it('a thing with a side of its own (S-11): from that side and as far from above as it says', () => {
+    const s = standoff({ x: 0, z: 6 }, centre, 0.5, 4, [0, -1], 0.5);
+    expect(s.to.z).toBeLessThan(-0.5); expect(s.el).toBeCloseTo(0.5, 6); expect(s.to.y).toBeGreaterThan(centre.y + 0.3);
+  });
 });

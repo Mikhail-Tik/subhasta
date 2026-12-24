@@ -9,6 +9,8 @@ import { likenessOf } from '../src/field3d/room/likeness';
 import { atDetail, hairOf } from '../src/field3d/room/figure';
 import { buildFigure, faceFor } from '../src/field3d/room/people';
 import { portalGeometry } from '../src/field3d/room/theatre';
+import { WAYS } from '../src/field3d/room/acts';
+import { personOf } from '../src/field3d/room/poses';
 
 describe('the evening', () => {
   it('lets both sides speak about the armchair, and calls neither right', () => {
@@ -78,5 +80,21 @@ describe('the prompter\'s hood', () => {
     const p = portalGeometry().getAttribute('position'), front = (x: number): number => { let z = 0; for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i) - x) < 0.12 && p.getY(i) < 0.9) z = Math.max(z, p.getZ(i)); return z; }, high = (x: number): number => { let y = 0; for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i) - x) < 0.06 && p.getZ(i) > 0.12 && p.getY(i) < 2) y = Math.max(y, p.getY(i)); return y; };
     expect(front(0)).toBeGreaterThan(1.05); expect(front(3)).toBeLessThan(0.6); expect(front(1)).toBeLessThan(front(0)); expect(front(1)).toBeGreaterThan(front(3));
     expect(high(0)).toBeGreaterThan(1.45); expect(high(0)).toBeLessThan(1.65); expect(high(0.65)).toBeLessThan(high(0)); expect(high(0.65)).toBeGreaterThan(1.15);
+  });
+});
+
+describe('what a live eye found (S-11)', () => {
+  it('shows the telephone from the foyer and the old servant\'s stick from the seat\'s own side', () => {
+    const t = scene.items.find((i) => i.id === 'telefon')!, p = scene.items.find((i) => i.id === 'palka')!, side = (a: number): [number, number] => [-Math.sin(a * Math.PI / 180), -Math.cos(a * Math.PI / 180)];
+    expect(side(t.seen![0])[0]).toBeLessThan(-0.9); /* the wall stands at +x */
+    expect(side(p.seen![0])[1]).toBeLessThan(-0.9); expect(p.seen![1]).toBeGreaterThan(20); /* the back of the sofa stands at +z */
+  });
+  it('lays the casket in Luzhsky\'s hands: one under it, one at its side', () => {
+    const l = scene.people!.find((q) => q.id === 'luzhsky')!, laid = WAYS.hold!(3, personOf(l), { seated: false, prop: l.does![0]!.holds })[0]!.gesture;
+    expect(l.does![0]!.holds).toBe('casket');
+    const k = l.height! / 1.7, box = scene.items.find((i) => i.id === 'larets')!, base = box.at[1] + (l.depth ?? 0);
+    expect(laid.right!.at![1] * k).toBeLessThan(base); expect(laid.right!.at![1] * k).toBeGreaterThan(base - 0.05);
+    expect(laid.left!.at![1] * k).toBeGreaterThan(base); expect(laid.left!.at![1] * k).toBeLessThan(base + 0.13);
+    expect(laid.left!.at![0] * k).toBeGreaterThan(0.17); expect(laid.left!.at![0] * k).toBeLessThan(0.23);
   });
 });

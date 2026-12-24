@@ -412,8 +412,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (across) { commit({ ...state, space: item.space }, false); eye.setBounds(boundsOf(item.space)); }
     holding = id;
     /* a picture is looked at from in front of its face (its turn: the face looks along −z turned by it), wherever the eye was */
-    const face = item.picture ? (((item.turn ?? 0) * Math.PI) / 180) : null;
-    eye.inspect(t.centre, t.size, face === null ? undefined : [-Math.sin(face), -Math.cos(face)], across);
+    const face = item.seen ? (item.seen[0] * Math.PI) / 180 : item.picture ? (((item.turn ?? 0) * Math.PI) / 180) : null;
+    eye.inspect(t.centre, t.size, face === null ? undefined : [-Math.sin(face), -Math.cos(face)], across, ((item.seen?.[1] ?? 0) * Math.PI) / 180);
     commit(look(state, id), false);
   }
   /** «Взять в руки»: the thing comes up before the eye in its own light; the eye holds still and the drags turn the thing */

@@ -43,7 +43,7 @@ export function peopleOfTheNight(p: { SY: number; F: number; PROMPT: P2; LEVER: 
       note: yes('Владимир Иванович Немирович-Данченко. Будет говорить последним, от театра.', at('izmailov1916', 'с. 504–505'), at('vishnevsky1928', 'с. 92')),
       does: [{ act: 'wait', for: 13, goal: 'Сказать ему: «Это твой театр».', note: yes('Ждёт своей очереди. Он скажет: «По праву ты можешь сказать: это мой театр».', I505) }, { act: 'talk', for: 7, with: 'luzhsky', note: ours('Напоминает Лужскому, когда подносить ларец.', PLACE) }] }),
     S({ id: 'luzhsky', dress: 'frockcoat-19c', pose: 'stand', at: LUZHSKY, turn: facing(LUZHSKY, CHEKHOV), palette: [0x26262a, 0x2c2c30, 0xeeeae0], height: 1.76,
-      note: yes('Василий Васильевич Лужский, актёр. Держит подарок театра.', I504), does: [{ act: 'hold', for: 30, note: yes('Держит ларец с портретами всех артистов.', I504, at('vishnevsky1928', 'с. 92')) }] }),
+      note: yes('Василий Васильевич Лужский, актёр. Держит подарок театра.', I504), does: [{ act: 'hold', holds: 'casket', for: 30, note: yes('Держит ларец с портретами всех артистов.', I504, at('vishnevsky1928', 'с. 92')) }] }),
     S({ id: 'fedotova', dress: 'dress-1917', pose: 'stand', at: [-2.35, -1.55], turn: facing([-2.35, -1.55], CHEKHOV), palette: [0x2c2630, 0x2c2630, 0xe2dccc], height: 1.6, ...BARE,
       note: yes('Гликерия Николаевна Федотова, актриса Малого театра. Прочтёт адрес старшей сцены.', I504, at('vishnevsky1928', 'с. 92')),
       does: [{ act: 'listen', for: 17, with: 'veselovsky', goal: 'Поклониться ему от Малого театра.', note: once('Ждёт с адресом Малого театра.', 'Под адресом подписались Федотова, Ермолова, Южин, Садовские (Записки отдела рукописей, с. 87). Лицо и платье наши.', at('orgbl1941', 'с. 86–87')) }] }),

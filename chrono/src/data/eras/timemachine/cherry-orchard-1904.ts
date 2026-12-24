@@ -179,7 +179,7 @@ const clutter: Scatter[] = [
 ];
 
 export const cherryOrchard1904: RoomScene = {
-  schemaVersion: '2.21',
+  schemaVersion: '2.24',
   id: 'cherry-orchard-1904',
   place: 'Москва',
   title: 'Премьера «Вишнёвого сада»',
@@ -229,7 +229,7 @@ export const cherryOrchard1904: RoomScene = {
     reconstructed: ['цвет обоев, мебели и стен: оба снимка чёрно-белые', 'комнаты за дверями', 'что детская уже стояла на другой стороне круга', 'столик с подарками', 'уборная Качалова: известен только диван', 'место телефона', 'размеры в метрах'],
   },
   items: [
-    { id: 'telefon', name: 'Телефон', shape: 'vs-telephone', space: 'foyer', at: [PHONE[0], 1.12, PHONE[1]], turn: 90, lenses: ['history', 'society'],
+    { id: 'telefon', name: 'Телефон', shape: 'vs-telephone', space: 'foyer', at: [PHONE[0], 1.12, PHONE[1]], turn: 90, seen: [108, 8], lenses: ['history', 'society'],
       caption: once('Автора в театре нет. Он просил рассказывать, как идёт пьеса, по телефону.', 'О просьбе — Немирович-Данченко (с. 228); где висел аппарат, не сказано.', at('nemirovich1936', 'с. 228')),
       detail: yes('Ему телефонировали, он отказывался. Тогда за ним поехали: увезли из дому «чуть ли не насильно, уже после второго акта».', at('nemirovich1936', 'с. 228'), at('izmailov1916', 'с. 504')),
       action: { verb: 'Снять трубку', done: 'Трубка снята', states: 2 } },
@@ -266,7 +266,7 @@ export const cherryOrchard1904: RoomScene = {
     { id: 'krug', name: 'Рычаг круга', shape: 'mkht-lever', space: 'scena', at: [LEVER[0], SY, LEVER[1]], turn: 90, lenses: ['society', 'science'],
       caption: yes('Сцену с кругом Савва Морозов построил на свои деньги. С 1902 года он председатель правления театра.', at('stanislavsky1924', 'p. 387–388'), at('vishnevsky1928', 'с. 88–89')),
       detail: once('Был ли он в этот вечер в зале, мы не знаем: ни один прочитанный рассказ его не называет.', 'Поэтому его фигуры здесь нет.', at('vishnevsky1928', 'с. 89')) },
-    { id: 'palka', name: 'Палка и цилиндр Фирса', shape: 'vs-stick', space: 'scena', at: [FIRS[0] - 0.1, F + 0.46, FIRS[1] - 0.08], turn: 84, lenses: ['art'],
+    { id: 'palka', name: 'Палка и цилиндр Фирса', shape: 'vs-stick', space: 'scena', at: [FIRS[0] - 0.1, F + 0.46, FIRS[1] - 0.08], turn: 84, seen: [18, 32], lenses: ['art'],
       caption: once('Последний акт уже готов. Все уедут, а старика забудут в запертом доме, и он ляжет на этот диван.', 'По снимку финала: Фирс лежит, палка у руки. Цилиндр наш.', at('mhat1938', 'с. 175')),
       detail: yes('Звук далёкой лопнувшей струны никак не выходил. Чехов сам ходил за кулисы и советовал брать его голосом; пробовал Грибунин, «и тоже не выходило».', at('nemirovich1989', 'с. 392')) },
     { id: 'pepelnitsa', name: 'Пепельница Качалова', shape: 'vs-ashtray', space: 'ubornaya', at: [TOILET[0] - 0.1, SY + 0.77, TOILET[1] - 0.12], turn: 170, lenses: ['society', 'science'],

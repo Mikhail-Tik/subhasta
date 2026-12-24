@@ -41,7 +41,8 @@
    of a book says so (`fiction`: the book), and its card opens with it; leather boots under another dress (`Wears.feet`); a dim, smoky room
    (`RoomSpace.gloom`), its soiled walls (`FabricPart.soiled`); a stone church of old Rus (`dress.style: 'rus-early'`); additive. Schema 2.23 (24 Dec 2026, R-16; the
    author gave schema decisions of this kind over on 23 Dec): the furniture of a town house of 1900–1918 and a fence of upright boards
-   (`Clutter`, field3d/room/furniture.ts), four quiet wallpapers (`Material`); additive. A module
+   (`Clutter`, field3d/room/furniture.ts), four quiet wallpapers (`Material`); additive. Schema 2.24 (24 Dec 2026, S-11): the side a thing is looked
+   at from (`RoomItem.seen`), a thing of the scene that lies in somebody's hands (`Prop` 'casket'); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -53,9 +54,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.23' as const;
+export const ROOM_SCHEMA_VERSION = '2.24' as const;
 /** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8) and 2.23 (R-16) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -132,6 +133,9 @@ export interface RoomItem {
    *  far beyond the spaces) and its lens narrows to `fov` degrees, in a round mask; `label` names what the glass is laid on; `from` is
    *  where one steps to look (x, z on the space's floor), clear of the people about */
   sight?: { at: [number, number, number]; fov: number; label: string; from?: [number, number] };
+  /** 2.24: the side the eye takes when the thing is looked at up close, where the side it comes from would not do (a thing on a wall, on a seat with
+   *  a high back): degrees counted as `turn` (0 — from −z of the scene, 90 — from −x), and how far from above, degrees */
+  seen?: [number, number];
   /** 2.20: the thing is a picture in its frame */
   picture?: WallPicture;
 }
@@ -405,7 +409,9 @@ export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hol
   | 'look-out' | 'knock' | 'sweep' | 'stoke' | 'sit-idle' | 'dress' | 'weep' | 'hand' | 'rise' | 'vote' | 'embrace' | 'signal' | 'sew' | 'make' | 'play' | 'mend' | 'link' | 'pick';
 /** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
-  | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none';
+  | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none'
+  /* 2.24: nothing is drawn: a casket of the scene's own things lies in both hands, one under it, one at its side */
+  | 'casket';
 export interface Doing {
   act: Act;
   /** what is done, in a line, with its source; a guess from the surroundings says so (`evidence: 'reconstruction'`) */

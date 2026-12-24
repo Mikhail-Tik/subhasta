@@ -38,6 +38,8 @@ const NEEDLE = to([0.06, 1.17, -0.255], [-0.68, 0.1, -0.72], [-0.6, -0.35, 0.72]
 const ICON = to([0.155, 1.15, -0.27], [-0.55, 0.38, -0.74], [-0.78, 0.35, 0.52], { curl: 0.55 });
 /* a staff before one, a hand over the other: a banner, a cross, a flag */
 const STAFF = { high: to([0.075, 1.31, -0.185], [-0.88, 0.05, -0.47], [-0.35, 0, 0.94], { curl: 0.95 }), low: to([0.075, 1.04, -0.185], [-0.88, 0.0, -0.47], [-0.35, 0, 0.94], { curl: 0.95 }) };
+/* a casket before the breast: the right hand flat under it, the left at its side, the fingers along it; it is the scene's thing and stands still, and so do they */
+const CASKET = { right: to([0.12, 0.945, -0.15], [-0.22, 0.02, -0.97], [-0.05, 1, 0], { free: true, curl: 0.06, elbow: [0.7, -0.6, 0.8] }), left: to([0.196, 1.03, -0.17], [-0.1, -0.12, -0.98], [-1, 0.12, 0.1], { free: true, curl: 0.12, elbow: [0.8, -0.5, 0.7] }) };
 const CROSS: V3[] = [[0.0, 1.665, -0.195], [0.02, 1.13, -0.205], [0.185, 1.36, -0.185], [-0.075, 1.36, -0.195]];
 
 /** The sign of the cross of the Orthodox: the brow, the belly, the right shoulder, the left, and a bow. `u` seconds from its beginning. */
@@ -80,7 +82,7 @@ export const WAYS: Partial<Record<Act, Way>> = {
   buy: (t) => [{ gesture: { left: PALM_UP, right: NEEDLE, body: { nod: -0.3 } }, k: 1 }, { gesture: { right: GIVE, body: { nod: 0.05 } }, k: sway(t, 9) }],
   count: (t) => { const s = 0.018 * Math.sin(t * 4.1); return one({ left: PALM_UP, right: to([0.055 + s, 1.175 + Math.abs(s), -0.265], [-0.72, -0.25, -0.62], [-0.45, -0.7, 0.52], { curl: 0.5 }), body: { nod: -0.4, stoop: 0.08 } }); },
   point: (t, p) => [{ gesture: { right: POINT, body: { lean: 0.04, turn: 0.1 } as Gesture['body'] }, k: 0.12 + 0.88 * sway(t, 6 + 2 * habit(p.id, 954)) }],
-  hold: (t, _p, c) => c.prop === 'banner' || c.prop === 'cross' || c.prop === 'poles' || c.prop === 'horugv' || c.prop === 'fonar' ? one({ right: STAFF.high, left: STAFF.low, body: { lean: -0.02, nod: 0.03 } })
+  hold: (t, _p, c) => c.prop === 'casket' ? one({ ...CASKET, body: { lean: -0.04, nod: -0.05 } }) : c.prop === 'banner' || c.prop === 'cross' || c.prop === 'poles' || c.prop === 'horugv' || c.prop === 'fonar' ? one({ right: STAFF.high, left: STAFF.low, body: { lean: -0.02, nod: 0.03 } })
     : one({ right: ICON, left: ICON, body: { nod: 0.01 * Math.sin(t * 0.6), lean: -0.03 } }),
   hand: (t) => [{ gesture: { right: CHEST }, k: 1 }, { gesture: { right: GIVE, body: { lean: 0.1, nod: -0.05 } }, k: sway(t, 8) }],
   knock: (t) => { const k = Math.max(0, Math.sin(t * 7)) * sway(t, 4); return one({ right: to([0.1, 1.42, -0.36 - 0.03 * k], [-0.2, 0.55, -0.8], [-0.6, -0.55, -0.55], { curl: 0.85 }), body: { lean: 0.05 } }); },
