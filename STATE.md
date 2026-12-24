@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v222 — 24 Dec 2026: the relief round for Riga (N-71)** (claude-code; D-49; code 5082f56d, docs ). The places are in `data/globe/places-epoch.json`; `tools/globe_fine.py --levels 5,6 --missing` cut 0 tiles of level 5 and 7 of level 6 round them.
 - **v221 (24 Dec 2026): ChronoGlobe — Tarutino as the model scene of 1812, doings at Fili; hair of strands; words written by hand (schema 2.19, additions)**
   (board H-4, H-6, H-7, H-10, lane «Дух времени», Claude; code `87d73481`, docs `3412e256`). **Tarutino, 23 Sept (5 Oct) 1812:** all 25 who stood there are at a
   doing by Mikhailovsky-Danilevsky (part 3, pp. 74–80, 124–128) and Glinka (p. 84), 13 more came whom those pages name: a mother who has found her
