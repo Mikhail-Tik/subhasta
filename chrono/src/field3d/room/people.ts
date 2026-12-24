@@ -221,7 +221,7 @@ export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19
 const COAT_COLOR: Record<NonNullable<Wears['coat']>, number> = { overcoat: 0x2b2a2c, poddyovka: 0x23252c, tulup: 0x8c6b48, shuba: 0x2c2422, salop: 0x3a3036 };
 const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief' };
 /** A dress with a coat over it: the coat's skirt, sleeves and colour take the place of the dress's own; the trousers and the boots stay. */
-function overDress(d: DressSpec, w: Wears | undefined, woman: boolean): DressSpec {
+export function overDress(d: DressSpec, w: Wears | undefined, woman: boolean): DressSpec {
   if (!w) return d;
   const hat = w.hat ? HATS[w.hat] : d.hat;
   if (!w.coat) return { ...d, hat };
@@ -683,7 +683,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   fig.does?.forEach((doing, n) => {
     const what = propOf(doing.act, doing.holds);
     if (!what || fig.holds) return;
-    for (const h of handThing(what, [out + JOINT.wristOut, JOINT.wrist, JOINT.wristZ])) {
+    for (const h of handThing(what, [out + JOINT.wristOut, JOINT.wrist, JOINT.wristZ], trim)) {
       h.g.userData.slot = n + 1;
       add(of(h.stuff, put(h.g)), h.color, h.on === 'chest' ? ROOT : h.on === 'left' ? FORE_L : FORE_R, h.on === 'chest' ? 'chest' : 'hand');
     }
