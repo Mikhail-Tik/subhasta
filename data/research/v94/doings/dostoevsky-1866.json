@@ -1,0 +1,273 @@
+{
+ "scene": "dostoevsky-1866",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "dostoevsky-1866-d1",
+   "what": "Зовёт к кадке с сельдью",
+   "act": "sell",
+   "who": [
+    "herring-seller"
+   ],
+   "with": [
+    "buyer"
+   ],
+   "goal": "Распродать кадку до вечера.",
+   "source": {
+    "sourceId": "crime",
+    "citationDetail": "ч. I, гл. I",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d2",
+   "what": "Отдаёт калач с лотка",
+   "act": "sell",
+   "who": [
+    "bread-seller"
+   ],
+   "with": [
+    "buyer"
+   ],
+   "source": {
+    "sourceId": "metbread",
+    "citationDetail": "2018.349",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d3",
+   "what": "Отсчитывает медь за хлеб",
+   "act": "buy",
+   "who": [
+    "buyer"
+   ],
+   "with": [
+    "bread-seller"
+   ],
+   "holds": "coins",
+   "source": {
+    "sourceId": "metmother",
+    "citationDetail": "2018.309",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d4",
+   "what": "Несёт вязанку мётел на Сенную",
+   "act": "carry",
+   "who": [
+    "broom-seller"
+   ],
+   "goal": "Продать мётлы на площади.",
+   "source": {
+    "sourceId": "metbrooms",
+    "citationDetail": "2018.326",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d5",
+   "what": "Ведёт телегу по набережной",
+   "act": "walk",
+   "who": [
+    "carter"
+   ],
+   "source": {
+    "sourceId": "metfurniture",
+    "citationDetail": "2018.324",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d6",
+   "what": "Идёт переулком к набережной",
+   "act": "walk",
+   "who": [
+    "student"
+   ],
+   "source": {
+    "sourceId": "crime",
+    "citationDetail": "ч. I, гл. I",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d7",
+   "what": "Смотрит за порядком на углу",
+   "act": "stand-guard",
+   "who": [
+    "policeman"
+   ],
+   "source": {
+    "sourceId": "metpolice",
+    "citationDetail": "2018.318",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d8",
+   "what": "Пьёт чай с блюдца",
+   "act": "drink",
+   "who": [
+    "tea-drinker"
+   ],
+   "holds": "cup",
+   "source": {
+    "sourceId": "metsamovar",
+    "citationDetail": "2018.316",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d9",
+   "what": "Дремлет на козлах, пока нет седока",
+   "act": "doze",
+   "who": [
+    "coachman"
+   ],
+   "source": {
+    "sourceId": "metcoachman",
+    "citationDetail": "2018.321",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "dostoevsky-1866-d10",
+   "what": "Ждёт седока, шапка в руках",
+   "act": "wait",
+   "who": [
+    "izvozchik"
+   ],
+   "holds": "cap",
+   "source": {
+    "sourceId": "metcoachman",
+    "citationDetail": "2018.339",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d11",
+   "what": "Спорит с мастеровым у входа в переулок",
+   "act": "argue",
+   "who": [
+    "talker-1"
+   ],
+   "with": [
+    "talker-2"
+   ],
+   "source": {
+    "sourceId": "crime",
+    "citationDetail": "ч. I, гл. I",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d12",
+   "what": "Слушает и посмеивается",
+   "act": "listen",
+   "who": [
+    "talker-2"
+   ],
+   "with": [
+    "talker-1"
+   ],
+   "source": {
+    "sourceId": "metcart",
+    "citationDetail": "2018.308",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d13",
+   "what": "Курит трубку",
+   "act": "smoke",
+   "who": [
+    "talker-2"
+   ],
+   "holds": "pipe",
+   "source": {
+    "sourceId": "metcart",
+    "citationDetail": "2018.308",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d14",
+   "what": "Продаёт молоко из кувшина",
+   "act": "sell",
+   "who": [
+    "milkmaid"
+   ],
+   "with": [
+    "at-railing"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "metmilkmaid",
+    "citationDetail": "2018.299",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d15",
+   "what": "Смотрит на воду канала",
+   "act": "look-out",
+   "who": [
+    "at-railing"
+   ],
+   "source": {
+    "sourceId": "crime",
+    "citationDetail": "ч. I, гл. I",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "dostoevsky-1866-d16",
+   "what": "Ждёт во дворе, пока гуляют дети",
+   "act": "wait",
+   "who": [
+    "nurse"
+   ],
+   "source": {
+    "sourceId": "metnurse",
+    "citationDetail": "2018.328",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "scene": "pushkin-mikhailovskoe-1825",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "pushkin-mikhailovskoe-1825-d1",
+   "what": "Дописывает последнюю сцену «Бориса Годунова»",
+   "act": "write",
+   "who": [
+    "poet"
+   ],
+   "goal": "Поставить дату под последней сценой: 7 ноября 1825 года.",
+   "mind": "«Трагедия моя кончена; я перечёл её вслух, один, и бил в ладоши и кричал, ай-да Пушкин…»",
+   "source": {
+    "sourceId": "pss13",
+    "citationDetail": "т. 13, № 223, с. 239",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "Слова — письмо Вяземскому, около 7 ноября 1825 года."
+  },
+  {
+   "id": "pushkin-mikhailovskoe-1825-d2",
+   "what": "Перечитывает сцену вслух, один",
+   "act": "read-aloud",
+   "who": [
+    "poet"
+   ],
+   "holds": "paper",
+   "source": {
+    "sourceId": "pss13",
+    "citationDetail": "т. 13, № 223, с. 239",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "pushkin-mikhailovskoe-1825-d3",
+   "what": "Ходит среди швей с чулком в руках",
+   "act": "sew",
+   "who": [
+    "nanny"
+   ],
+   "holds": "needle",
+   "source": {
+    "sourceId": "pushchin",
+    "citationDetail": "с. 92, 95",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "pushkin-mikhailovskoe-1825-d4",
+   "what": "Шьёт за пяльцами",
+   "act": "sew",
+   "who": [
+    "seamstress-1"
+   ],
+   "holds": "needle",
+   "source": {
+    "sourceId": "pushchin",
+    "citationDetail": "с. 95",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "pushkin-mikhailovskoe-1825-d5",
+   "what": "Шьёт у окна, пока светло",
+   "act": "sew",
+   "who": [
+    "seamstress-2"
+   ],
+   "holds": "needle",
+   "source": {
+    "sourceId": "pushchin",
+    "citationDetail": "с. 95",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "pushkin-mikhailovskoe-1825-d6",
+   "what": "Обходит сквер",
+   "act": "walk",
+   "who": [
+    "coachman"
+   ],
+   "goal": "Барин ездит верхом: лошади должны быть готовы.",
+   "source": {
+    "sourceId": "pss13",
+    "citationDetail": "т. 13, № 115, с. 121",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "pushkin-mikhailovskoe-1825-d7",
+   "what": "Чинит дверь амбара",
+   "act": "mend",
+   "who": [
+    "barn-man"
+   ],
+   "source": {
+    "sourceId": "bozyrev",
+    "citationDetail": "с. 76",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "pushkin-mikhailovskoe-1825-d8",
+   "what": "Смотрит с обрыва на Сороть",
+   "act": "look-out",
+   "who": [
+    "herdsman"
+   ],
+   "source": {
+    "sourceId": "golubev",
+    "citationDetail": "с. 388",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "pushkin-mikhailovskoe-1825-d9",
+   "what": "Носит дрова: няня велела топить все печи",
+   "act": "carry",
+   "who": [
+    "stoker"
+   ],
+   "source": {
+    "sourceId": "pushchin",
+    "citationDetail": "с. 96",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

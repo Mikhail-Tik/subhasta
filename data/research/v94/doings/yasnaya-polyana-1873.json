@@ -1,0 +1,142 @@
+{
+ "scene": "yasnaya-polyana-1873",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "yasnaya-polyana-1873-d1",
+   "what": "Пишет роман",
+   "act": "write",
+   "who": [
+    "tolstoy"
+   ],
+   "goal": "Скорее кончить начатый роман.",
+   "source": {
+    "sourceId": "pss62",
+    "citationDetail": "т. 62, № 34, с. 48",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "yasnaya-polyana-1873-d2",
+   "what": "Отрывается от листа: Крамской просит посидеть так ещё минуту",
+   "act": "look-out",
+   "who": [
+    "tolstoy"
+   ],
+   "with": [
+    "kramskoy"
+   ],
+   "source": {
+    "sourceId": "pss62",
+    "citationDetail": "т. 62, № 35, с. 50",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "yasnaya-polyana-1873-d3",
+   "what": "Всматривается в лицо",
+   "act": "look-out",
+   "who": [
+    "kramskoy"
+   ],
+   "with": [
+    "tolstoy"
+   ],
+   "goal": "Кончить оба портрета сразу.",
+   "source": {
+    "sourceId": "pss62",
+    "citationDetail": "т. 62, № 35, с. 50",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "yasnaya-polyana-1873-d4",
+   "what": "Пишет портрет",
+   "act": "make",
+   "who": [
+    "kramskoy"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "pss62",
+    "citationDetail": "т. 62, № 35, с. 50",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "yasnaya-polyana-1873-d5",
+   "what": "Переписывает набело листы, испещрённые поправками",
+   "act": "write",
+   "who": [
+    "sofia"
+   ],
+   "mind": "«Хлопочет, учит и носит», — пишет о ней муж в тот же день.",
+   "source": {
+    "sourceId": "pss62",
+    "citationDetail": "т. 62, № 34, с. 48",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "yasnaya-polyana-1873-d6",
+   "what": "Снимает яблоки",
+   "act": "pick",
+   "who": [
+    "picker"
+   ],
+   "source": {
+    "sourceId": "gusev54",
+    "citationDetail": "с. 35",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "yasnaya-polyana-1873-d7",
+   "what": "Колет дрова у сарая",
+   "act": "mend",
+   "who": [
+    "woodcutter"
+   ],
+   "holds": "none",
+   "goal": "Дрова на зиму. В начале месяца Крамской застал здесь за этой работой самого хозяина.",
+   "source": {
+    "sourceId": "gusev63",
+    "citationDetail": "с. 148",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "yasnaya-polyana-1873-d8",
+   "what": "Ждёт Крамского у экипажа",
+   "act": "wait",
+   "who": [
+    "coachman"
+   ],
+   "holds": "cap",
+   "goal": "К вечеру назад, на Козлову Засеку.",
+   "source": {
+    "sourceId": "pss62",
+    "citationDetail": "т. 62, прим. 6 к № 34, с. 49",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

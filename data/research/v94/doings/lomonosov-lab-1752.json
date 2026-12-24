@@ -1,0 +1,122 @@
+{
+ "scene": "lomonosov-lab-1752",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "lomonosov-lab-1752-d1",
+   "what": "Подкладывает уголь и следит за жаром",
+   "act": "stoke",
+   "who": [
+    "stoker"
+   ],
+   "holds": "poker",
+   "goal": "Смальте нужен ровный жар: остынет печь — пропала проба.",
+   "source": {
+    "sourceId": "letopis",
+    "citationDetail": "с. 129",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Уголь и сторожа — по источнику; забота о пробе — наше допущение."
+  },
+  {
+   "id": "lomonosov-lab-1752-d2",
+   "what": "Записывает пробу под номером в химический журнал",
+   "act": "write",
+   "who": [
+    "scribe"
+   ],
+   "source": {
+    "sourceId": "pss9",
+    "citationDetail": "т. 9, с. 58—59",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "lomonosov-lab-1752-d3",
+   "what": "Разбирает записи к лекции",
+   "act": "read",
+   "who": [
+    "student"
+   ],
+   "holds": "paper",
+   "source": {
+    "sourceId": "kes",
+    "citationDetail": "с. 215",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "lomonosov-lab-1752-d4",
+   "what": "Спрашивает о пробе",
+   "act": "argue",
+   "who": [
+    "student-2"
+   ],
+   "with": [
+    "student-4"
+   ],
+   "source": {
+    "sourceId": "kes",
+    "citationDetail": "с. 215",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "lomonosov-lab-1752-d5",
+   "what": "Записывает за профессором",
+   "act": "write",
+   "who": [
+    "student-3"
+   ],
+   "source": {
+    "sourceId": "kes",
+    "citationDetail": "с. 215",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "lomonosov-lab-1752-d6",
+   "what": "Слушает товарища и разглядывает смальту",
+   "act": "listen",
+   "who": [
+    "student-4"
+   ],
+   "with": [
+    "student-2"
+   ],
+   "source": {
+    "sourceId": "kes",
+    "citationDetail": "с. 215",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "lomonosov-lab-1752-d7",
+   "what": "Стережёт двор лаборатории",
+   "act": "stand-guard",
+   "who": [
+    "watchman"
+   ],
+   "source": {
+    "sourceId": "letopis",
+    "citationDetail": "с. 129",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}
