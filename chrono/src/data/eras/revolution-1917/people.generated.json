@@ -400,6 +400,26 @@
   ]
  },
  {
+  "id": "benedict-clare",
+  "name": "Клэр Бенедикт",
+  "short": "Клэр Бенедикт",
+  "side": "civil",
+  "role": "Голос эпохи: «Американка в ратуше Сараева за двенадцать недель до выстрелов».",
+  "roleProvenance": {
+   "sourceId": "benedict-1914",
+   "citationDetail": "p. 16",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "benedict-1914",
+    "citationDetail": "p. 16",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Clare Benedict"
+ },
+ {
   "id": "blok",
   "name": "Александр Александрович Блок",
   "short": "Блок",
@@ -1074,6 +1094,25 @@
    }
   ],
   "nameOriginal": "Ferdinand Foch"
+ },
+ {
+  "id": "franz-ferdinand",
+  "name": "эрцгерцог Франц Фердинанд Австрийский",
+  "short": "Франц Фердинанд",
+  "side": "civil",
+  "role": "Голос эпохи: «Потиорек в машине эрцгерцога: «Их Высочества сидели спокойно»».",
+  "roleProvenance": {
+   "sourceId": "prozess-sarajewo-1918",
+   "citationDetail": "S. 157 («Aussage des Feldzeugmeisters Oskar Potiorek», с. 155–158)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "prozess-sarajewo-1918",
+    "citationDetail": "S. 157 («Aussage des Feldzeugmeisters Oskar Potiorek», с. 155–158)",
+    "certainty": "V"
+   }
+  ]
  },
  {
   "id": "fredericks",
@@ -3329,6 +3368,26 @@
    }
   ],
   "nameOriginal": "Raymond Poincaré"
+ },
+ {
+  "id": "potiorek",
+  "name": "Оскар Потиорек",
+  "short": "Оскар Потиорек",
+  "side": "civil",
+  "role": "Голос эпохи: «Потиорек в машине эрцгерцога: «Их Высочества сидели спокойно»».",
+  "roleProvenance": {
+   "sourceId": "prozess-sarajewo-1918",
+   "citationDetail": "S. 157 («Aussage des Feldzeugmeisters Oskar Potiorek», с. 155–158)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "prozess-sarajewo-1918",
+    "citationDetail": "S. 157 («Aussage des Feldzeugmeisters Oskar Potiorek», с. 155–158)",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Oskar Potiorek"
  },
  {
   "id": "pourtales",
