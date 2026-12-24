@@ -44,7 +44,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   ground before the Smolensk icon (pp. 195–197) are recorded as prayer, not greeting. Open in the record: the lower ranks' greeting of 1812
   (needs the regulations or Viskovatov), the Grande Armée, a bow with the cap, the other eras. A gesture of the hand needs one input into the
   bodies (`people.ts`, lane H) — asked on the board. Checks: tsc, vitest 2348, pack, walk clean (first screen 1371 KB).
-- **v222 — 24 Dec 2026: the relief round for Riga (N-71)** (claude-code; D-49; code 5082f56d, docs ). The places are in `data/globe/places-epoch.json`; `tools/globe_fine.py --levels 5,6 --missing` cut 0 tiles of level 5 and 7 of level 6 round them.
+- **v222 — 24 Dec 2026: the relief round for Riga (N-71)** (claude-code; D-49; code `d416f0b9`, docs `b03c9963`; the first push of this entry named a commit that never reached main, corrected). The places are in `data/globe/places-epoch.json`; `tools/globe_fine.py --levels 5,6 --missing` cut 7 tiles of level 6 (level 5 was there); `f960de21` gave the every-figure check of `tests/heed.test.ts` 180 s (a minute on four cores; its 30 s default had turned main red) round them.
 - **v221 (24 Dec 2026): ChronoGlobe — Tarutino as the model scene of 1812, doings at Fili; hair of strands; words written by hand (schema 2.19, additions)**
   (board H-4, H-6, H-7, H-10, lane «Дух времени», Claude; code `87d73481`, docs `3412e256`). **Tarutino, 23 Sept (5 Oct) 1812:** all 25 who stood there are at a
   doing by Mikhailovsky-Danilevsky (part 3, pp. 74–80, 124–128) and Glinka (p. 84), 13 more came whom those pages name: a mother who has found her
