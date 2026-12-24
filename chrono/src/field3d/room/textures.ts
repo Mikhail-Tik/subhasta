@@ -28,7 +28,7 @@ export const RELIEF: Partial<Record<Material, number>> = {
   oak: 1, timber: 0.8, board: 0.6, fresco: 0.5, cobble: 1.3, earth: 0.9, grass: 0.4, snow: 0.5, roof: 0.6, tile: 1.1,
   copper: 0.5, bronze: 0.6, iron: 0.6, gilt: 0.4, paper: 0.2, cloth: 0.6, foliage: 1.4, gravel: 1.2,
   log: 1.2, shingle: 1, thatch: 1.1, limestone: 0.7, sand: 0.6, books: 1.2,
-  'paper-stripe': 0.25, 'paper-emboss': 0.55, 'paper-sprig': 0.2, 'paper-vase': 0.5,
+  'paper-stripe': 0.25, 'paper-emboss': 0.4, 'paper-sprig': 0.2, 'paper-vase': 0.5,
 };
 export const PAINTED: readonly Material[] = Object.keys(TILE) as Material[];
 
@@ -261,7 +261,7 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     const T = Math.PI * 2, a = mod(u * 8 + v * 8, 1), b = mod(u * 8 - v * 8, 1), net = Math.min(a, 1 - a, b, 1 - b);
     const cx = mod(u * 8, 1) - 0.5, cy = mod(v * 8, 1) - 0.5, dot = smooth(0.13, 0.08, len(cx, cy)), rib = smooth(0.07, 0.02, net);
     const grain = 0.5 + 0.5 * Math.sin(u * T * 96 + 3 * fbm(u, v, 12, 2, 252)), n = fbm(u, v, 5, 3, 253);
-    set(o, 0.45 + 0.25 * rib + 0.2 * dot + 0.03 * grain, [176, 168, 144], 0.96 + 0.05 * rib + 0.04 * dot + 0.03 * (n - 0.5), mix(0.78, 0.5, Math.max(rib, dot)));
+    set(o, 0.45 + 0.14 * rib + 0.12 * dot + 0.03 * grain, [176, 168, 144], 0.975 + 0.025 * rib + 0.02 * dot + 0.03 * (n - 0.5), mix(0.78, 0.62, Math.max(rib, dot)));
   },
   'paper-sprig'(u, v, o) {
     /* «свѣтло-серебристыя съ розовато-зеленоватыми цвѣтами» (photograph No. 28): a pale ground with a fine moiré, and small sprigs strewn on a
