@@ -403,9 +403,12 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (!item || !t) return;
     if (inHand) putBack();
     if (handId && handId !== id) settle();
-    if (item.space !== state.space) commit({ ...state, space: item.space }, false);
+    const across = item.space !== state.space;
+    if (across) commit({ ...state, space: item.space }, false);
     holding = id;
-    eye.inspect(t.centre, t.size);
+    /* a picture is looked at from in front of its face (its turn: the face looks along −z turned by it), wherever the eye was */
+    const face = item.picture ? (((item.turn ?? 0) * Math.PI) / 180) : null;
+    eye.inspect(t.centre, t.size, face === null ? undefined : [-Math.sin(face), -Math.cos(face)], across);
     commit(look(state, id), false);
   }
   /** «Взять в руки»: the thing comes up before the eye in its own light; the eye holds still and the drags turn the thing */
