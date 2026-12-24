@@ -4,7 +4,7 @@
    such a garment is closed and hemmed, no more. Every form lies on the trunk or the skirt it is sewn to (figure.ts), in metres of a figure
    1.7 m tall. */
 import * as THREE from 'three';
-import type { Dress } from '../../types/sandbox';
+import type { Dress, Wears } from '../../types/sandbox';
 import { limbOf, MAN, read, surface, WOMAN } from './figure';
 
 type P2 = readonly [number, number];
@@ -12,7 +12,7 @@ type P2 = readonly [number, number];
 export interface Skirt { waist: number; hem: number; rTop: number; rBot: number; deep: number;
   /** open in front: what is under it shows there */
   open?: boolean }
-export interface Cloth { g: THREE.BufferGeometry; color: number; on: 'trunk' | 'skirt' | 'left' | 'right'; metal?: boolean;
+export interface Cloth { g: THREE.BufferGeometry; color: number; on: 'trunk' | 'skirt' | 'left' | 'right'; metal?: boolean; fur?: boolean;
   /** how far it stands off the skirt it lies on (m) */
   off?: number }
 const smooth = THREE.MathUtils.smoothstep, clamp = THREE.MathUtils.clamp;
@@ -41,6 +41,8 @@ interface Cut {
   cuff?: 'turned' | 'broad' | 'shirt'; pockets?: number;
   /** a drawn seam at the waist, high under the breast for the gowns of the 1820s */
   high?: boolean; stripes?: boolean;
+  /** a broad collar of fur or curled lamb, how far down it lies; the wool of a sheepskin along its edge, its hem and its cuffs */
+  broad?: number; fleece?: boolean;
 }
 const DARK = 0x1b1917, HORN = 0x2a221c, LINEN = 0xe6e2d8, GILT = 0xb89a4c;
 const CUTS: Partial<Record<Dress, Cut>> = {
@@ -71,11 +73,20 @@ const CUTS: Partial<Record<Dress, Cut>> = {
   'grenadier-1812': { edge: [-0.012, -0.014, -0.02] },
 };
 
+/** the cut of what is worn over a dress (types/sandbox.ts Wears) */
+export const COATS: Record<NonNullable<Wears['coat']>, Cut> = {
+  overcoat: { broad: 0.085, edge: [-0.01, -0.06, -0.06], buttons: { x: 0.062, y0: 1.0, y1: 1.24, n: 3, color: HORN, r: 0.011, spread: 0.012 }, cuff: 'turned', pockets: 0.9 },
+  poddyovka: { edge: [0.03, 0.075, 0.085], cuff: 'turned' },
+  tulup: { broad: 0.12, edge: [0.0, -0.075, -0.085], fleece: true },
+  shuba: { broad: 0.15, edge: [-0.01, -0.05, -0.055], cuff: 'broad', pockets: 0.9 },
+  salop: { broad: 0.07, edge: [0, 0, 0], buttons: { x: 0.0, y0: 1.0, y1: 1.32, n: 6, color: HORN, r: 0.009 }, cuff: 'turned' },
+};
+
 /** The parts of a dress's cut. `under`, `accent`, `coat` are its colours; `out` how far the wrists stand from the middle. */
-export function cutOf(dress: Dress, c: { coat: number; under: number; accent: number; woman: boolean; skirt: Skirt | null; wrist: readonly [number, number, number]; seed: number }): Cloth[] {
-  const cut = CUTS[dress], out: Cloth[] = [];
+export function cutOf(dress: Dress, c: { over?: NonNullable<Wears['coat']>; pad?: number; fur?: number; coat: number; under: number; accent: number; woman: boolean; skirt: Skirt | null; wrist: readonly [number, number, number]; seed: number }): Cloth[] {
+  const cut = c.over ? COATS[c.over] : CUTS[dress], out: Cloth[] = [], pad = c.pad ?? 0;
   if (!cut) return out;
-  const { coat, woman, skirt: sk } = c, z = (x: number, y: number, off: number): number => face(x, y, off, woman, sk), low = new THREE.Color(coat).multiplyScalar(0.94).getHex();
+  const { coat, woman, skirt: sk } = c, z = (x: number, y: number, off: number): number => face(x, y, off + (y < (sk?.waist ?? 0) ? 0 : pad), woman, sk), low = new THREE.Color(coat).multiplyScalar(0.94).getHex();
   /* a flat band sewn on: its middle down a line, w broad, its edges let into the cloth under it */
   const ribbon = (line: (v: number) => P2, w: number, off: number, color: number, on: Cloth['on'], n = 14): void => {
     out.push({ g: surface(8, n, (u, v) => {
@@ -121,7 +132,28 @@ export function cutOf(dress: Dress, c: { coat: number; under: number; accent: nu
       return [co * (r + 0.003 * up + wide), 1.437 + 0.042 * up - 0.004 * front - (0.03 + 0.022 * Math.abs(si)) * down ** 1.3, 0.004 + si * (r * 0.95 + 0.003 * up + wide * 0.75)];
     }, (_u, v) => (v < 0.3 ? 0.55 : 0.95 + 0.1 * v), { open: true }), color: dress === 'sailor-1917' ? 0x2c4468 : low, on: 'trunk' });
   }
-  if (cut.edge) {
+  if (cut.broad) {
+    /* fur turned back on the shoulders: thick, soft, meeting on the breast */
+    const w = cut.broad, r = woman ? 0.056 : 0.062;
+    out.push({ g: surface(34, 10, (u, v) => {
+      const a = -Math.PI / 2 + 0.16 + (Math.PI * 2 - 0.32) * u, co = Math.cos(a), si = Math.sin(a), up = Math.min(1, v / 0.35), down = clamp((v - 0.35) / 0.65, 0, 1), over = Math.sin(down * Math.PI) * 0.016, front = Math.max(0, -si) ** 2, curl = 0.0022 * Math.sin(u * 97 + v * 41 + c.seed);
+      const wide = w * (0.72 + 0.28 * Math.abs(co)) * down, rad = r + 0.012 * up + wide;
+      return [co * (rad + over * 0.4 + curl), 1.43 + 0.055 * up - (0.35 * w + 0.6 * w * front + 0.42 * w * Math.max(0, si) + 0.012) * down ** 1.25 + over, 0.004 + si * (r + 0.012 * up + wide * (0.5 + 0.14 * front) + over * 0.5 + curl) - 0.012 * front * down];
+    }, (u, v) => (v < 0.25 ? 0.5 : 0.86 + 0.2 * Math.abs(Math.sin(u * 97 + v * 41 + c.seed))), { open: true }), color: c.fur ?? 0x1d1a18, on: 'trunk', fur: true });
+  }
+  if (cut.fleece) {
+    const wool = 0xd9cdb2, [, b, d] = cut.edge ?? [0, 0, 0];
+    ribbon((v) => [b * (1 - v) ** 0.7, waist + (1.4 - waist) * v], 0.034, 0.011, wool, 'trunk', 12); out.at(-1)!.fur = true;
+    if (sk) {
+      ribbon((v) => [d + (b - d) * v, hem + (waist - hem) * v], 0.036, 0.013, wool, 'skirt', 10); out.at(-1)!.fur = true;
+      out.push({ g: surface(44, 4, (u, v) => {
+        const a = u * Math.PI * 2, y = hem - 0.012 + 0.045 * v, k = clamp((sk.waist - y) / (sk.waist - hem), 0, 1), q = sk.rTop + (sk.rBot - sk.rTop) * k ** 0.85 + 0.005 + 0.011 * Math.sin(Math.PI * v) + 0.05 * Math.max(0, sk.rBot - 0.13), f = Math.abs(Math.cos(a)), e = Math.abs(Math.sin(a));
+        return [q * Math.sign(Math.cos(a)) * f ** (2 / 2.12), y, q * sk.deep * Math.sign(Math.sin(a)) * e ** (2 / 2.12) + 0.005];
+      }), color: wool, on: 'skirt', off: 0.008, fur: true });
+    }
+    for (const side of [-1, 1]) out.push({ g: limbOf([side * c.wrist[0], c.wrist[1] + 0.045, c.wrist[2]], [side * c.wrist[0], c.wrist[1] - 0.004, c.wrist[2]], [[0, 0.05, 0.053, 0], [0.5, 0.056, 0.059, 0], [1, 0.049, 0.052, 0]], { rings: 6 }), color: wool, on: side < 0 ? 'left' : 'right', fur: true });
+  }
+  if (cut.edge && !cut.fleece) {
     /* the edge of the coat that laps over the other: a shadow line from the neck to the hem */
     const [a, b, d] = cut.edge, top = lapel ? lapel.to : 1.43;
     ribbon((v) => { const y = waist - 0.004 + (top - waist + 0.004) * v, k = clamp((y - waist) / (1.43 - waist), 0, 1); return [b + (a - b) * k ** 1.4, y]; }, 0.013, 0.0055, low, 'trunk');
