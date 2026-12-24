@@ -1191,6 +1191,15 @@
    "url": "https://archive.org/details/faringtondiary0007fari",
    "host": "facsimile",
    "note": "Постраничная копия в Internet Archive. В квадратных скобках — пояснения издателя; заголовки над записями — тоже его."
+  },
+  "gentlemans-magazine-1813-11": {
+   "source_type": "archival_doc",
+   "author_or_institution": "The Gentleman's Magazine (Лондон)",
+   "title": "The Gentleman's Magazine, November 1813 (vol. LXXXIII), раздел «Proceedings in the Second Session of the Fifth Parliament». London, 1813",
+   "year": 1813,
+   "url": "https://archive.org/details/sim_gentlemans-magazine_1813-11_83",
+   "host": "facsimile",
+   "note": "Постраничная копия номера в Internet Archive; тронная речь принца-регента напечатана целиком."
   }
  },
  "beats": [
@@ -12051,6 +12060,108 @@
     "status": "confirmed",
     "by": "museum record",
     "note": "Запись LoC 2006687750 (прочитана в JSON-версии той же страницы): title «The Corsican bloodhound, beset by the bears of Russia»; «London : Pubd. Marh. 7th, 1813 by Thos. Tegg, 111 Cheapside»; statement of responsibility «[Elmes].»; medium «engraving, color»; примечание «unverified data from George»; описание «…a battered saucepan, insribed Moskow Tin-Kettle…» (Source: George). Изображение в записи не оцифровано."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "regent-speech-saxony-1813",
+   "chapter": "leipzig",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1813-11-04",
+   "date_precision": "day",
+   "headline": "Тронная речь: «победы более блистательные» — в Саксонии",
+   "context": "4 ноября 1813 года, Лондон, палата лордов. В два часа пушки возвещают приезд принца-регента: он открывает сессию парламента. Лондон в эти дни читает первые донесения о битве под Лейпцигом.",
+   "excerpt": {
+    "text": "…the capture and destruction of the greater part of the Army under his immediate command.—The Annals of Europe afford no example of victories more splendid and decisive than those which have been recently achieved in Saxony.",
+    "lang": "en",
+    "speaker": "принц-регент Георг",
+    "translation": "…к пленению и истреблению большей части армии, находившейся под его личным начальством. Летописи Европы не знают побед более блистательных и решительных, чем те, что недавно одержаны в Саксонии.",
+    "translator": "перевод редакции"
+   },
+   "source": "gentlemans-magazine-1813-11",
+   "citation_detail": "с. 487–488: «House of Lords, Nov. 4», речь с трона; выдержка — с. 487",
+   "flag": "V",
+   "place": {
+    "name": "Палата лордов, Вестминстер",
+    "lat": 51.4986,
+    "lng": -0.1247
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (снимок n86, с. 487): заголовок «House of Lords, Nov. 4», «at two o'clock… the discharge of cannon» и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "farington-hastings-bells-1813",
+   "chapter": "leipzig",
+   "region": "london",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1813-11-04",
+   "date_precision": "day",
+   "headline": "Гастингс: весть о Лейпциге, колокола звонят весь день",
+   "context": "4 ноября 1813 года, Гастингс. Художнику Джозефу Фарингтону утренняя почта приносит от портретиста Лоуренса газеты и «Газету» с двумя письмами сэра Чарлза Стюарта о боях под Лейпцигом 16 и 18 октября.",
+   "excerpt": {
+    "text": "The Post this morning brought newspapers & a Gazette for me sent by Lawrence of the highest interest… This joyful news was recd. in Hastings with rapture and the Bells were rung throughout the day.—… I passed the morning chiefly in walking on the Sea Beach meditating upon the vast probable consequences which may be expected to follow this glorious victory.",
+    "lang": "en",
+    "speaker": "Дж. Фарингтон",
+    "translation": "Утренняя почта принесла мне газеты и «Газету», присланные Лоуренсом, — величайшего интереса… Эту радостную весть в Гастингсе встретили с восторгом, и колокола звонили весь день… Утро я провёл, гуляя больше всего по морскому берегу и размышляя о громадных последствиях, каких можно ждать от этой славной победы.",
+    "translator": "перевод редакции"
+   },
+   "source": "farington-diary-v7",
+   "citation_detail": "т. 7, с. 212, запись «November 4.» (глава LXIV)",
+   "flag": "V",
+   "place": {
+    "name": "Гастингс",
+    "lat": 50.8543,
+    "lng": 0.5735
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (снимок n265, с. 212): запись «November 4.», письма Стюарта, «recd. in Hastings with rapture» и прогулка по берегу совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "loc-two-kings-of-terror-1813",
+   "chapter": "leipzig",
+   "region": "london",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1813-11-15",
+   "date_precision": "month",
+   "headline": "Роулендсон: «Два короля ужаса» — Смерть и Наполеон",
+   "context": "Ноябрь 1813 года, через месяц после Лейпцига. Томас Роулендсон выпускает раскрашенную акватинту: скелет-Смерть сидит на пушке, напротив на барабане — Наполеон, нарисованный без карикатуры, в той же позе.",
+   "source": "loc-british-cartoons",
+   "citation_detail": "шифр PC 1 - 12093 (A size) [P&P]; каталог Джордж, т. 9, № 12093",
+   "flag": "V",
+   "place": {
+    "name": "Англия (место выпуска в записи не названо)",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "artwork": {
+    "maker": "Томас Роулендсон (подпись «T. Rowlandson, delt.»)",
+    "title": "The two kings of terror",
+    "date": "ноябрь 1813",
+    "medium": "Акватинта, раскрашенная; издатель не назван",
+    "collection": "Библиотека Конгресса, отдел эстампов и фотографий (British Cartoon Prints Collection)",
+    "inventory": "PC 1 - 12093 (A size)",
+    "city": "Англия",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "museum record",
+    "note": "Запись LoC 2006687907 (прочитана в JSON-версии той же страницы): title «The two kings of terror»; «[England : Publisher not named, 1813 Nov.]»; statement of responsibility «T. Rowlandson, delt.»; medium «aquatint, colour»; примечание «unverified data from George»; описание «A skeleton, Death (left), seated on a cannon… faces Napoleon, not caricatured, in a similar attitude on a drum…» (Source: George). Изображение в записи не оцифровано."
    },
    "evidence": "documented"
   }

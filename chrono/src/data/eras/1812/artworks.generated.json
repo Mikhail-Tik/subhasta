@@ -373,6 +373,24 @@
   }
  },
  {
+  "id": "loc-two-kings-of-terror-1813",
+  "kind": "print",
+  "label": {
+   "maker": "Томас Роулендсон (подпись «T. Rowlandson, delt.»)",
+   "title": "The two kings of terror",
+   "dateLabel": "ноябрь 1813",
+   "medium": "Акватинта, раскрашенная; издатель не назван",
+   "collection": "Библиотека Конгресса, отдел эстампов и фотографий (British Cartoon Prints Collection)",
+   "inventory": "PC 1 - 12093 (A size)",
+   "city": "Англия"
+  },
+  "provenance": {
+   "sourceId": "loc-british-cartoons",
+   "citationDetail": "шифр PC 1 - 12093 (A size) [P&P]; каталог Джордж, т. 9, № 12093",
+   "certainty": "V"
+  }
+ },
+ {
   "id": "c10-faber-moskwa-25-sept",
   "kind": "drawing",
   "label": {

@@ -11051,6 +11051,76 @@
   }
  },
  {
+  "id": "farington-hastings-bells-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-04",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Гастингс: весть о Лейпциге, колокола звонят весь день",
+  "context": "4 ноября 1813 года, Гастингс. Художнику Джозефу Фарингтону утренняя почта приносит от портретиста Лоуренса газеты и «Газету» с двумя письмами сэра Чарлза Стюарта о боях под Лейпцигом 16 и 18 октября.",
+  "excerpt": {
+   "text": "The Post this morning brought newspapers & a Gazette for me sent by Lawrence of the highest interest… This joyful news was recd. in Hastings with rapture and the Bells were rung throughout the day.—… I passed the morning chiefly in walking on the Sea Beach meditating upon the vast probable consequences which may be expected to follow this glorious victory.",
+   "lang": "en",
+   "speaker": "Дж. Фарингтон",
+   "translation": {
+    "text": "Утренняя почта принесла мне газеты и «Газету», присланные Лоуренсом, — величайшего интереса… Эту радостную весть в Гастингсе встретили с восторгом, и колокола звонили весь день… Утро я провёл, гуляя больше всего по морскому берегу и размышляя о громадных последствиях, каких можно ждать от этой славной победы.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v7",
+   "citationDetail": "т. 7, с. 212, запись «November 4.» (глава LXIV)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Гастингс",
+   "coord": {
+    "lat": 50.8543,
+    "lng": 0.5735
+   }
+  }
+ },
+ {
+  "id": "regent-speech-saxony-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-04",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Тронная речь: «победы более блистательные» — в Саксонии",
+  "context": "4 ноября 1813 года, Лондон, палата лордов. В два часа пушки возвещают приезд принца-регента: он открывает сессию парламента. Лондон в эти дни читает первые донесения о битве под Лейпцигом.",
+  "excerpt": {
+   "text": "…the capture and destruction of the greater part of the Army under his immediate command.—The Annals of Europe afford no example of victories more splendid and decisive than those which have been recently achieved in Saxony.",
+   "lang": "en",
+   "speaker": "принц-регент Георг",
+   "translation": {
+    "text": "…к пленению и истреблению большей части армии, находившейся под его личным начальством. Летописи Европы не знают побед более блистательных и решительных, чем те, что недавно одержаны в Саксонии.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "gentlemans-magazine-1813-11",
+   "citationDetail": "с. 487–488: «House of Lords, Nov. 4», речь с трона; выдержка — с. 487",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Палата лордов, Вестминстер",
+   "coord": {
+    "lat": 51.4986,
+    "lng": -0.1247
+   }
+  }
+ },
+ {
   "id": "c10-derzhavin-na-pobedu-pri-leiptsige",
   "chapterId": "leipzig",
   "date": {
@@ -11082,6 +11152,33 @@
    }
   },
   "later": true
+ },
+ {
+  "id": "loc-two-kings-of-terror-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-15",
+   "precision": "month"
+  },
+  "regionId": "london",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Роулендсон: «Два короля ужаса» — Смерть и Наполеон",
+  "context": "Ноябрь 1813 года, через месяц после Лейпцига. Томас Роулендсон выпускает раскрашенную акватинту: скелет-Смерть сидит на пушке, напротив на барабане — Наполеон, нарисованный без карикатуры, в той же позе.",
+  "provenance": {
+   "sourceId": "loc-british-cartoons",
+   "citationDetail": "шифр PC 1 - 12093 (A size) [P&P]; каталог Джордж, т. 9, № 12093",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Англия (место выпуска в записи не названо)",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "artworkId": "loc-two-kings-of-terror-1813"
  },
  {
   "id": "batyushkov-perekhod-cherez-rein",

@@ -803,6 +803,16 @@
   "note": "Постраничная копия номера в Internet Archive; журнал перепечатывает «Лондонскую газету» под её заголовками и датами."
  },
  {
+  "id": "gentlemans-magazine-1813-11",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Gentleman's Magazine (Лондон)",
+  "title": "The Gentleman's Magazine, November 1813 (vol. LXXXIII), раздел «Proceedings in the Second Session of the Fifth Parliament». London, 1813",
+  "year": 1813,
+  "url": "https://archive.org/details/sim_gentlemans-magazine_1813-11_83",
+  "host": "facsimile",
+  "note": "Постраничная копия номера в Internet Archive; тронная речь принца-регента напечатана целиком."
+ },
+ {
   "id": "gershenzon-batyushkov",
   "sourceType": "memoir",
   "authorOrInstitution": "К. Н. Батюшков",
