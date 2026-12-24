@@ -18,6 +18,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **24 Dec 2026: ChronoGlobe — the Narva Gate of 1905 after Mikhail's shots (board A-23, lane A, Claude; code `f05826e1`, docs `2e0ce106`).**
+  Glory on the attic is a robed bronze figure in her chariot (was a post with a cone); bronze weathers in soft streaks (was camouflage islands);
+  far city blocks carry storeys of windows, a plinth and a cornice (were blind boxes). The crowd's mannequin look went to lane H (H-0). Tests 2038, walk clean.
 - **v203 (24 Dec 2026): ChronoGlobe — «Финляндия» and «Корни» 10 → 11: the Kvarken ice, the Neman bank at Kovno** (board N-61, N-62,
   lane «Ядро 1812 и параллели», Claude; code `1ff58bec`…`70e63959` after rebase, docs `f1ac84e5`). N-61: 8 (20) March 1809, Barclay de
   Tolly's column leaves Valsgorn at five in the morning over the Kvarken ice, blocks standing «подобно утесам», 40 versts in 12 hours,
