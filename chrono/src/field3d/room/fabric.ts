@@ -158,7 +158,8 @@ function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
   const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}|${isLand(part) ? 'land' : ''}`;
   const hit = shapes.get(key);
   if (hit) return hit;
-  const seg = pc.seg ?? 20;
+  /* a broad thin disc (a turning stage) is looked at along its rim: it gets a round one */
+  const seg = pc.seg ?? (part.kind === 'cylinder' && h < 0.2 && w > 3 ? 96 : 20);
   let g: THREE.BufferGeometry;
   switch (part.kind) {
     case 'gable': g = (pc.hip ? hipGeometry(w, h, d) : gableGeometry(w, h, d)).translate(0, -h / 2, 0); break;

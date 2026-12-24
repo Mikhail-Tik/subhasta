@@ -17,6 +17,7 @@ import { TRODDEN_GLSL } from './land';
 import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
 import type { OutdoorLight } from './nature';
 import { bunkGeometry, gasJetGeometry, inHall, loomGeometry, loomMaterial, peatGeometry, wallLampGeometry } from './mill';
+import { curtainGeometry, floodlightGeometry, hallLampGeometry, portalGeometry, seatGeometry } from './theatre';
 
 type V3 = [number, number, number];
 const COATS = [0x7a4628, 0x4e2e1c, 0x8c4f2a, 0x2a221e, 0xa9a49b, 0x9c8158, 0x6a3c22];
@@ -513,7 +514,11 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   },
   /* 2.20: a mill's hall and its barrack (mill.ts) */
   loom: loomGeometry, 'gas-jet': gasJetGeometry, bunk: bunkGeometry, peat: peatGeometry, 'wall-lamp': wallLampGeometry,
+  /* 2.20: a theatre (theatre.ts) */
+  portal: portalGeometry, 'stage-curtain': curtainGeometry, 'theatre-seat': seatGeometry, floodlight: floodlightGeometry, 'hall-lamp': hallLampGeometry,
 };
+/** lamps whose light does not waver: electric bulbs, a flame behind its chimney */
+const steady = (k: Clutter) => k === 'chandelier' || k === 'wall-lamp' || k === 'floodlight' || k === 'hall-lamp';
 /** where a flame starts (its tongue wavers above), by kind; the lantern's pane and a bivouac fire's embers only glow */
 const FLAME_BASE: Partial<Record<Clutter, number>> = { torch: 2.16 };
 
@@ -550,12 +555,12 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   for (const [kind, list] of byKind) {
     if (!list.length) continue;
     const geometry = CLUTTER[kind]();
-    const glows = kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier' || kind === 'gas-jet' || kind === 'wall-lamp', horse = kind === 'horse', loom = kind === 'loom';
+    const glows = kind === 'torch' || kind === 'campfire' || steady(kind) || kind === 'lantern' || kind === 'gas-jet', horse = kind === 'horse', loom = kind === 'loom';
     animated ||= glows || horse || loom;
     const material = horse ? horseMaterial(uT) : loom ? loomMaterial(uRun) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
     if (glows) {
       /* a lantern's pane lights at dusk; a torch burns by day and night, its tongue wavering, each on its own beat */
-      const own = { uFlame: { value: FLAME_BASE[kind] ?? -1 }, uTorch: { value: kind === 'lantern' || kind === 'chandelier' || kind === 'gas-jet' || kind === 'wall-lamp' ? 0 : 1 }, uSteady: { value: kind === 'chandelier' || kind === 'wall-lamp' ? 1 : 0 } };
+      const own = { uFlame: { value: FLAME_BASE[kind] ?? -1 }, uTorch: { value: kind === 'torch' || kind === 'campfire' ? 1 : 0 }, uSteady: { value: steady(kind) ? 1 : 0 } };
       material.onBeforeCompile = (shader) => {
         Object.assign(shader.uniforms, own, { uT, uNight, uHalt });
         shader.vertexShader = shader.vertexShader

@@ -71,7 +71,7 @@ export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; 
     else if (l.id === 'rain') beds.set('rain', bed('highpass', 1700, 0.3));
     else if (l.id === 'looms') beds.set('looms', bed('bandpass', 260, 0.5));
   }
-  let lastTick = -1, lastStep = 0, lastQuill = 0, lastGlass = 0, lastBell = -1, lastPop = 0, lastFoot = -1, lastClack = -1, lastClap = -1, disposed = false;
+  let lastTick = -1, lastStep = 0, lastQuill = 0, lastGlass = 0, lastBell = -1, lastPop = 0, lastFoot = -1, lastClack = -1, lastClap = -1, lastBlow = -1, disposed = false;
   const level = (l: SoundLayer, space: string) => (l.space === '*' || l.space === space ? l.gain : l.gain * 0.18);
   return {
     async play() { if (!disposed && ctx.state !== 'running') await ctx.resume(); },
@@ -131,6 +131,14 @@ export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; 
         if (l.id === 'bells' && Math.floor(t / 4) !== lastBell) { lastBell = Math.floor(t / 4); blip(196, 3.5, g * 0.3, 'sine'); blip(392.5, 2.6, g * 0.12, 'sine'); }
         const snow = !!ground.snow && f.outside === true;
         if (l.id === 'steps' && f.walking && t - lastStep > 0.52) { lastStep = t; if (snow) creak(g * 1.1, footOf(Math.floor(t / 0.52))); else burst(180, 0.12, g * 0.6); }
+        /* joiners: two men, each with his own run of blows and rests; now and then a board set down */
+        if (l.id === 'hammers' && Math.floor(t * 6) !== lastBlow) {
+          lastBlow = Math.floor(t * 6);
+          const near = lastBlow % 47 < 21 && lastBlow % 3 === 0, far = lastBlow % 61 > 30 && lastBlow % 4 === 1;
+          if (near) { burst(520 + 90 * footOf(lastBlow), 0.05, g * 0.8, now, 4); blip(310, 0.06, g * 0.25, 'triangle', now); }
+          if (far) burst(820, 0.04, g * 0.28, now, 5);
+          if (lastBlow % 131 === 60) burst(170, 0.2, g * 0.9, now, 1.5);
+        }
         /* the watchman's clapper: a wooden ball on its thong against the board, a run of strokes and a pause while he walks on */
         if (l.id === 'clapper' && Math.floor(t * 5) !== lastClap) {
           lastClap = Math.floor(t * 5);

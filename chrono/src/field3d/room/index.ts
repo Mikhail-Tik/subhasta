@@ -144,6 +144,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const year = seasonOf(data.date, data.lat);
   const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
   scene.add(fabric.group);
+  /* 2.20: a turning stage: what is built on the disc is a fabric of its own that comes round (RoomScene.turntable) */
+  const disc = data.turntable ? buildFabric({ parts: data.turntable.parts, measure: data.turntable.note, reconstructed: [] }, true, data.view ?? 'city') : null;
+  if (disc) { disc.group.position.set(...data.turntable!.at); scene.add(disc.group); }
+  const turned = () => (disc && (state.acts[data.turntable!.item] ?? 0) === 1 ? Math.PI : 0);
+  let spin = 0, spinFrom = 0, spinTo = 0, spinAt = -1;
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
   const outdoors = buildOutdoors(data, weather);
   if (outdoors) scene.add(outdoors.group);
@@ -152,7 +157,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const shadeCentre = shade ? shade.getCenter(new THREE.Vector3()) : new THREE.Vector3();
   const airScale = THREE.MathUtils.clamp(reach / 80, 1, 2.2);
   /* the exposure of the hour (shared/daylight.ts eye) */
-  let groundNear = 0.05, opened = 1, halted = false;
+  let groundNear = 0.05, opened = 1, halted = false, toned = 0;
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
@@ -297,6 +302,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   let daylight = 1;
   function light() {
     if (isHalted() !== halted) { halted = !halted; outdoors?.halt(halted); }
+    toned = toneNow();
     const hour = state.hour ?? data.hour;
     const { dir, altitude } = sunLocal(data.date, hour, data.lat);
     /* the scene's axes turned from true north: a bearing β in the world is β − north in the scene */
@@ -308,7 +314,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /* the open air: one table of light with the fields (shared/daylight.ts) — the sun, the sky, the haze and the depth of a shadow */
     const day = THREE.MathUtils.smoothstep(altitude, -6, 14), air = openAir(dir, winter, weather.grey), top = air.top, horizon = air.horizon;
     sky.set(top, horizon, air.ground, dir, air.anti);
-    fabric.setView(top, horizon, inside, dir, air.anti);
+    fabric.setView(top, horizon, inside, dir, air.anti); disc?.setView(top, horizon, inside, dir, air.anti);
     const open = { top, horizon, sun: dir, sunK: altitude > -1 ? (l.sun / 2.2) * weather.sun : 0, day };
     outdoors?.light(open); breath?.light(open, { centre: shadeCentre, reach, from: shade ? reach * 3 : 120 }); falls?.sun(dir);
     fog.color.copy(air.fog);
@@ -337,7 +343,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       hemi.color.set(0xdde5ec); hemi.groundColor.copy(floorLight); hemi.intensity = l.ambient * weather.window;
       scene.environmentIntensity = 0.28; opened = 1;
       /* 2.20: after dark a room with lamps of its own takes their colour; put out, it keeps only what the night lets in */
-      const at = spaceOf(state.space), lamps = at.lamps, out = isHalted() && data.halt!.space === at.id, k = lamps && !out ? 1 - THREE.MathUtils.smoothstep(l.window, 0.2, 0.8) : 0;
+      const at = spaceOf(state.space), tones = at.lamps?.tones, tone = tones?.list[state.acts[tones.item] ?? 0], lamps = at.lamps && { ...at.lamps, ...tone }, out = isHalted() && data.halt!.space === at.id, k = lamps && !out ? 1 - THREE.MathUtils.smoothstep(l.window, 0.2, 0.8) : 0;
       if (lamps) { hemi.color.lerp(new THREE.Color(lamps.color), 0.75 * k); hemi.intensity = hemi.intensity * (out ? 0.7 : 1) + 0.55 * lamps.level * k; }
       gas.forEach((g, i) => { const p = lamps?.at[i]; g.intensity = p ? 9 * lamps!.level * k : 0; if (p) { g.position.set(...p); g.color.set(lamps!.color); } });
     } else {
@@ -346,7 +352,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       scene.environmentIntensity = air.shine; opened = air.eye;
     }
     sun.shadow.camera.updateProjectionMatrix();
-    fabric.setLight(l.window, 0);
+    fabric.setLight(l.window, 0); disc?.setLight(l.window, 0);
     nooks.enter(state.space, inside ? THREE.MathUtils.smoothstep(l.window, 0.05, 0.6) : 0);
     renderer.shadowMap.needsUpdate = true;
     dirty = true;
@@ -358,6 +364,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   }
   /** 2.20: whether the hall's work stands: the thing that stops it is in state 1 */
   const isHalted = () => !!data.halt && (state.acts[data.halt.item] ?? 0) === 1;
+  /** 2.20: the state of the thing that sets the tone of this space's lamps */
+  const toneNow = () => { const t = spaceOf(state.space).lamps?.tones; return t ? state.acts[t.item] ?? 0 : 0; };
   /** the first candle or lamp set alight, if any */
   const litLamp = () => data.items.find((i) => (i.shape === 'candle' || i.shape === 'lamp') && (state.acts[i.id] ?? 0) > 0);
   function applyThings() {
@@ -461,7 +469,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       if (holding) { holding = ''; putBack(); }
       eye.enter(boundsOf(s.id), v3(s.eye), v3(s.aim), s.fov);
     }
-    if (hourChanged || spaceChanged || isHalted() !== halted) light();
+    if (hourChanged || spaceChanged || isHalted() !== halted || toneNow() !== toned) light();
     applyThings();
     peer();
     ui.show(state, holding, inHand);
@@ -503,7 +511,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       audible = on;
       if (sound) void (on ? sound.play() : sound.pause());
     },
-    quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); },
+    quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); },
     /* on to a neighbour: the page's address changes, and the page makes the way there under its haze (main.ts) */
     go: (id) => { location.hash = '#ground-' + id; },
   }, stops, heavy, near);
@@ -528,7 +536,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   window.addEventListener('resize', resize, { signal });
   resize();
   /* the painted surfaces come after the first frame, one by one, at the tier's size */
-  const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
+  const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
   /* the arrival from the globe: out of the haze at a bird's height, down onto the place one stands on; a scene that opens in a room
      comes down before its door and walks in (field3d/room/arrival.ts). The address keeps the space the scene opens in. */
   const plan = planArrival(data, state.space, paused);
@@ -557,6 +565,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   host.dataset.arrival = plan ? (plan.then ? 'door' : 'sky') : 'room';
   light();
   applyThings();
+  if (disc) { spin = spinTo = turned(); disc.group.rotation.y = spin; }
   ui.show(state, holding, inHand);
   /* the haze takes the colour of the scene's own horizon at its hour: a day scene comes out of a white cloud, a night one out of the dark */
   {
@@ -791,6 +800,14 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds, halted });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
+    if (disc) {
+      disc.update(camera.position, seconds, fog.color);
+      /* the disc gathers way, runs and slows: half a turn in nine seconds */
+      if (turned() !== spinTo) { spinFrom = spin; spinTo = turned(); spinAt = seconds; }
+      const was = spin;
+      spin = spinAt < 0 ? spinTo : spinFrom + (spinTo - spinFrom) * THREE.MathUtils.smootherstep(seconds - spinAt, 0, 9);
+      if (spin !== was) { disc.group.rotation.y = spin; dirty = true; if (spin === spinTo) renderer.shadowMap.needsUpdate = true; }
+    }
     const outdoorsLive = outdoors?.update(seconds, camera.position) ?? false;
     if (!moving && !walking && !dirty && !pass && !adapt && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
@@ -863,7 +880,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
-    fabric.dispose(); nooks.dispose();
+    fabric.dispose(); disc?.dispose(); nooks.dispose();
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
     if (focus) { focus.target.dispose(); focus.material.dispose(); (focus.scene.children[0] as THREE.Mesh).geometry.dispose(); focus = null; }
