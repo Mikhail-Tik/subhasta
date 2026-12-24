@@ -7311,5 +7311,58 @@
     "ru": "Торнео и Умео, гравюра Й. ван ден Авеле для «Suecia antiqua et hodierna», Стокгольм, 1701"
    }
   }
+ },
+ {
+  "for": [
+   "frame-lazarev-legion-cross-tilsit-1807"
+  ],
+  "pic": {
+   "key": "brown-264509-grenadier-garde-imperiale-russe-basset",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:264509/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Basset, Paul-André, active 1785-1819 (publisher)",
+   "year": 1812,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:264509/full/full/0/default.jpg",
+   "w": 1082,
+   "h": 1600,
+   "w0": 2028,
+   "h0": 3000,
+   "date": "1812",
+   "title": "Grenadier de la Garde Impériale Russe",
+   "cap": {
+    "en": "Grenadier of the Russian Imperial Guard, hand-coloured print, published by P.-A. Basset, Paris, about 1812",
+    "ru": "Гренадер русской императорской гвардии, раскрашенная гравюра, изд. П.-А. Бассе, Париж, около 1812"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-lazarev-legion-cross-tilsit-1807"
+  ],
+  "pic": {
+   "key": "brown-247127-russisches-piquet-1806",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247127/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "year": 1806,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:247127/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1303,
+   "w0": 3000,
+   "h0": 2444,
+   "date": "1806",
+   "title": "Russisches Piquet",
+   "cap": {
+    "en": "«Russisches Piquet», a Russian picket, hand-coloured etching, 1806",
+    "ru": "«Russisches Piquet», русский пикет, раскрашенный офорт, 1806"
+   }
+  }
  }
 ]

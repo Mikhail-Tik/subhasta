@@ -4569,5 +4569,35 @@
   "date": "1701",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "The two towns on the Swedish shore of the Gulf of Bothnia the Russian columns marched on in March 1809, as they looked a century before."
+ },
+ {
+  "key": "brown-264509-grenadier-garde-imperiale-russe-basset",
+  "src": "brown:264509",
+  "for": [
+   "frame-lazarev-legion-cross-tilsit-1807"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Grenadier of the Russian Imperial Guard, hand-coloured print, published by P.-A. Basset, Paris, about 1812",
+   "ru": "Гренадер русской императорской гвардии, раскрашенная гравюра, изд. П.-А. Бассе, Париж, около 1812"
+  },
+  "date": "1812",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "A Russian Guard grenadier as a Paris print of those years showed him."
+ },
+ {
+  "key": "brown-247127-russisches-piquet-1806",
+  "src": "brown:247127",
+  "for": [
+   "frame-lazarev-legion-cross-tilsit-1807"
+  ],
+  "score": 0,
+  "cap": {
+   "en": "«Russisches Piquet», a Russian picket, hand-coloured etching, 1806",
+   "ru": "«Russisches Piquet», русский пикет, раскрашенный офорт, 1806"
+  },
+  "date": "1806",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Russian infantry on the march in a German print of 1806, the war that ended at Tilsit."
  }
 ]
