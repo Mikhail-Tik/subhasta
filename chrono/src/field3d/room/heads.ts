@@ -48,20 +48,24 @@ function reach(sk: { phi: Float32Array; rho: Float32Array }, y: number, f: numbe
   return row(r0) * (1 - k) + row(r0 + 1) * k;
 }
 const S = THREE.MathUtils.smoothstep;
+/** where the head's middle is on a figure of 1.7 m, and the top of a standing collar (people.ts) */
+const HEAD_Y = 1.585, COLLAR_TOP = 1.474;
 
 export interface DetailedHead {
-  /** the skin of the head, with its tint per point (the folds, the lips, the cheeks), the lower lip and the jaw marked to open in speech */
+  /** the skin of the head, with its tint per point (the folds, the lips, the cheeks) */
   skin: THREE.BufferGeometry;
-  /** the jaw's part: the points that go down with the lower lip, and how far (0..1), and back (m) */
-  lip: Float32Array; lipZ: Float32Array;
+  /** the lower lip, which goes down in speech: for each of its points how far (0..1) and back (m) */
+  jaw: THREE.BufferGeometry; lip: Float32Array; lipZ: Float32Array;
   /** the eyes: the whites and the irises in the head's own sockets; the height of their middle (for the blink) */
   white: THREE.BufferGeometry[]; iris: THREE.BufferGeometry[]; lidY: number;
+  /** the lids shut: skin just inside each eyeball, seen only while the eye closes over it (the whites and irises fold away, people.ts) */
+  shut: THREE.BufferGeometry[];
   /** puts a point laid on our skin's front (the brows) on the front of this head instead */
   onFace: (g: THREE.BufferGeometry) => THREE.BufferGeometry;
 }
 
 /** The detailed head of a person (about the head's middle, as figure.ts makes its own), or null for one who has none. */
-export function detailedHead(id: string, face: Face): DetailedHead | null {
+export function detailedHead(id: string, face: Face, drop = 0): DetailedHead | null {
   const b = on ? PEOPLE[id] : undefined;
   if (!b) return null;
   const pos = raw(b.pos), q16 = new Int16Array(pos.buffer, pos.byteOffset, pos.byteLength / 2), n = q16.length / 3, tintB = raw(b.tint);
@@ -87,10 +91,17 @@ export function detailedHead(id: string, face: Face): DetailedHead | null {
       const t = lo - 0.0004;
       x += (cx + ux * t - x) * cover; y += (cy + uy * t - y) * cover; z += (cz + uz * t - z) * cover;
     }
+    /* the neck goes into the collar: below the collar's top (after the head is let down into it, people.ts) inside its ring */
+    const abs = HEAD_Y + y, down = abs - drop * S(abs, 1.43, 1.51), dz = z - 0.012, rn = Math.hypot(x, dz / 0.92);
+    /* as thin there as our own neck is (people.ts), which keeps inside a collar when the figure stoops and the head bows: all round below
+       the collar's top, and at the sides and the back a little above it; in front the chin and its fold rest on the collar */
+    const ahead = S(-dz / Math.max(rn, 1e-4), 0.35, 0.75), tuck = Math.max(1 - S(down, COLLAR_TOP - 0.006, COLLAR_TOP + 0.004), (1 - S(down, COLLAR_TOP + 0.004, COLLAR_TOP + 0.02)) * (1 - ahead));
+    if (tuck > 0) { const most = 0.048; if (rn > most) { const k2 = 1 + (most / rn - 1) * tuck; x *= k2; z = 0.012 + dz * k2; } }
     P[3 * i] = x; P[3 * i + 1] = y; P[3 * i + 2] = z;
     /* the jaw's part goes down with the lower lip: most at the lip's middle, less to the chin, none at the corners of the jaw nor down the neck */
     const below = mouthY - my;
-    lip[i] = below > 0.0015 ? S(below, 0.0015, 0.004) * (1 - 0.3 * S(below, 0.008, 0.03)) * (1 - S(below, 0.036, 0.052)) * (1 - S(Math.abs(mx), 0.02, 0.046)) * (1 - S(mz, 0.02, 0.06)) : 0;
+    /* only the lower lip goes down (as on our own head): what lies lower is skinned with the neck, half to the chest, and must stay so */
+    lip[i] = below > 0.0015 ? S(below, 0.0015, 0.0035) * (1 - S(below, 0.0055, 0.0085)) * (1 - S(Math.abs(mx), 0.016, 0.03)) * (1 - S(mz, 0.02, 0.06)) : 0;
     lipZ[i] = 0.002 * lip[i]!;
     /* the skin's own colour: the baked folds and reds, and a person's own marks */
     let r = tintB[3 * i]! / 127.5, g = tintB[3 * i + 1]! / 127.5, bl = tintB[3 * i + 2]! / 127.5;
@@ -108,13 +119,30 @@ export function detailedHead(id: string, face: Face): DetailedHead | null {
     }
     tint[3 * i] = r; tint[3 * i + 1] = g; tint[3 * i + 2] = bl;
   }
-  const skin = new THREE.BufferGeometry();
-  skin.setAttribute('position', new THREE.BufferAttribute(P, 3));
-  skin.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
-  skin.setIndex(new THREE.BufferAttribute(Uint32Array.from(trisOf()), 1));
-  skin.computeVertexNormals();
+  const whole = new THREE.BufferGeometry();
+  whole.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  whole.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
+  whole.setIndex(new THREE.BufferAttribute(Uint32Array.from(trisOf()), 1));
+  whole.computeVertexNormals();
+  /* two pieces: the lower lip, which opens in speech (people.ts marks its points as a lip's), and the rest of the skin, skinned as our
+     own head is (its neck half to the chest, so that it stays in the collar when the head bows) */
+  const TT = trisOf(), lipTris: number[] = [], restTris: number[] = [];
+  for (let t = 0; t < TT.length; t += 3) (lip[TT[t]!]! > 0 || lip[TT[t + 1]!]! > 0 || lip[TT[t + 2]!]! > 0 ? lipTris : restTris).push(TT[t]!, TT[t + 1]!, TT[t + 2]!);
+  const pieceOf = (list: number[]): { g: THREE.BufferGeometry; at: number[] } => {
+    const map = new Map<number, number>(), at: number[] = [];
+    for (const v of list) if (!map.has(v)) { map.set(v, at.length); at.push(v); }
+    const g = new THREE.BufferGeometry(), N = whole.getAttribute('normal') as THREE.BufferAttribute;
+    g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(at.flatMap((v) => [P[3 * v]!, P[3 * v + 1]!, P[3 * v + 2]!])), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(at.flatMap((v) => [N.getX(v), N.getY(v), N.getZ(v)])), 3));
+    g.setAttribute('tint', new THREE.BufferAttribute(Float32Array.from(at.flatMap((v) => [tint[3 * v]!, tint[3 * v + 1]!, tint[3 * v + 2]!])), 3));
+    g.setIndex(list.map((v) => map.get(v)!));
+    return { g, at };
+  };
+  const rest = pieceOf(restTris), mouthPiece = pieceOf(lipTris), skin = rest.g, jaw = mouthPiece.g;
+  const lipOf = Float32Array.from(mouthPiece.at, (v) => lip[v]!), lipZOf = Float32Array.from(mouthPiece.at, (v) => lipZ[v]!);
+  whole.dispose();
   /* the eyes: a white ball in each socket, as large as the lids let it be, and the iris on its front with the pupil */
-  const white: THREE.BufferGeometry[] = [], iris: THREE.BufferGeometry[] = [], er = b.eyeR * k * 0.74;
+  const white: THREE.BufferGeometry[] = [], iris: THREE.BufferGeometry[] = [], shut: THREE.BufferGeometry[] = [], er = b.eyeR * k * 0.74;
   for (const e of b.eyes) {
     const c = new THREE.Vector3(mid.x + e[0]! * k * kx, mid.y + e[1]! * k, mid.z + e[2]! * k);
     white.push(new THREE.SphereGeometry(er, 18, 12).translate(c.x, c.y, c.z));
@@ -126,6 +154,24 @@ export function detailedHead(id: string, face: Face): DetailedHead | null {
     }
     g.setAttribute('tint', new THREE.BufferAttribute(t, 3));
     iris.push(g.translate(c.x, c.y, c.z));
+    /* the shut lid: the skin of the upper lid down to the lashes, a little darker, the lashes a dark line low on it */
+    const lid = new THREE.SphereGeometry(er * 0.955, 16, 10, 0, Math.PI * 2, 0, 1.05).rotateX(-Math.PI / 2), la = lid.getAttribute('position'), lt = new Float32Array(3 * la.count);
+    for (let j = 0; j < la.count; j++) { const yy = la.getY(j), lash = Math.exp(-(((yy + 0.0034) / 0.0008) ** 2)), m = 0.9 - 0.55 * lash; lt[3 * j] = m; lt[3 * j + 1] = m * 0.96; lt[3 * j + 2] = m * 0.95; }
+    lid.setAttribute('tint', new THREE.BufferAttribute(lt, 3));
+    shut.push(lid.translate(c.x, c.y, c.z));
+    /* a narrowed eye (face.squint: [right, left]): the upper lid hangs over it to below the middle, the lashes at its edge */
+    const sq = face.squint?.[e[0]! > 0 ? 0 : 1] ?? 0;
+    if (sq > 0.3) {
+      const R = er * 1.035, edge = Math.acos(THREE.MathUtils.clamp(0.55 - 0.75 * sq, -0.9, 0.9)), rows = 6, cols = 14, pos: number[] = [], tt: number[] = [], idx: number[] = [];
+      for (let r = 0; r <= rows; r++) for (let q = 0; q <= cols; q++) {
+        const th = 0.3 + (edge - 0.3) * (r / rows), ph = -1.35 + 2.7 * (q / cols);
+        pos.push(c.x + R * Math.sin(th) * Math.sin(ph), c.y + R * Math.cos(th), c.z - R * Math.sin(th) * Math.cos(ph));
+        const m = r === rows ? 0.35 : 0.86 - 0.08 * (r / rows); tt.push(m, m * 0.95, m * 0.94);
+      }
+      for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) { const a = r * (cols + 1) + q, b2 = a + cols + 1; idx.push(a, b2, a + 1, a + 1, b2, b2 + 1); }
+      const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g2.setAttribute('tint', new THREE.Float32BufferAttribute(tt, 3)); g2.setIndex(idx); g2.computeVertexNormals();
+      shut.push(g2);
+    }
   }
   /* the front of this head where the brows lie: straight back from the point along -z, the foremost triangle it meets */
   /* (a copy: the skin's own points are scaled and moved onto the figure once it is laid on) */
@@ -152,5 +198,5 @@ export function detailedHead(id: string, face: Face): DetailedHead | null {
     g.computeVertexNormals();
     return g;
   };
-  return { skin, lip, lipZ, white, iris, lidY: mid.y, onFace };
+  return { skin, jaw, lip: lipOf, lipZ: lipZOf, white, iris, lidY: mid.y, shut, onFace };
 }

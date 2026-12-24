@@ -21,9 +21,11 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = 
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x4a4540);
-scene.add(new THREE.HemisphereLight(0xdfe6ee, 0x5a4a3a, 1.3));
-const sun = new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(-2, 4, -3); scene.add(sun);
-const fill = new THREE.DirectionalLight(0xc8d4e8, 0.7); fill.position.set(3, 2, -2); scene.add(fill);
+/* light=evening: an autumn dusk with a fire to one side, as on the street of Tarutino at evening (P-11), not the even light of the stand */
+const evening = q.get('light') === 'evening';
+scene.add(evening ? new THREE.HemisphereLight(0x52608a, 0x2a2018, 0.9) : new THREE.HemisphereLight(0xdfe6ee, 0x5a4a3a, 1.3));
+const sun = evening ? new THREE.DirectionalLight(0xffa860, 2.4) : new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(evening ? -3 : -2, evening ? 1.2 : 4, -3); scene.add(sun);
+const fill = new THREE.DirectionalLight(evening ? 0x8090c0 : 0xc8d4e8, evening ? 0.45 : 0.7); fill.position.set(3, 2, -2); scene.add(fill);
 const GAP = 12;
 const figures: Figure[] = who.map((w, i) => ({ id: w.id, space, dress: w.dress, pose: 'stand', at: [i * GAP, 0], turn: 0, ...(w.height ? { height: w.height } : {}), note: { text: w.id } as never } as Figure));
 const people = buildPeople(figures, { year })!;

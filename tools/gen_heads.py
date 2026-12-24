@@ -136,7 +136,7 @@ def skin_tint(Q, tris):
             el = sum(math.dist(Q[j], q) for j in nb[i]) / len(nb[i]) or 1e-4
             concave = sum((m[k] - q[k]) * nn[k] for k in range(3)) / el
         else: concave = 0
-        shade = max(0.6, min(1.06, 1 - 1.2 * concave))
+        shade = max(0.55, min(1.06, 1 - 1.5 * concave))
         r = g = b = shade
         x, y, z = q
         if z < -0.02:
@@ -152,7 +152,11 @@ def skin_tint(Q, tris):
             k = min(1, (deep - 0.004) / 0.006); r *= 1 - 0.25 * k; g *= 1 - 0.32 * k; b *= 1 - 0.3 * k
         # the skin is never one colour: a faint mottle a few centimetres wide, warmer and paler by turns
         mot = math.sin(x * 97 + 1.3) * math.sin(y * 83 + 0.7) * math.sin(z * 71 + 2.1) + 0.5 * math.sin(x * 211 + y * 173 + z * 157)
-        r *= 1 + 0.025 * mot; g *= 1 - 0.015 * mot; b *= 1 - 0.02 * mot
+        r *= 1 + 0.04 * mot; g *= 1 - 0.03 * mot; b *= 1 - 0.035 * mot
+        # an old skin: brown spots a centimetre or so across on the brow, the temples and the bald crown, and small red veins on the cheeks
+        spot = max(0.0, math.sin(x * 173 + 0.4) * math.sin(y * 151 + 1.9) * math.sin(z * 137 + 0.8)) ** 3 * (1 if y > 0.02 or abs(x) > 0.05 else 0.3)
+        vein = max(0.0, math.sin(x * 420 + y * 90) * math.sin(y * 380 - x * 60)) ** 4 * math.exp(-(((abs(x) - 0.045) / 0.02) ** 2 + ((y + 0.025) / 0.02) ** 2))
+        r *= 1 - 0.1 * spot + 0.06 * vein; g *= 1 - 0.2 * spot - 0.05 * vein; b *= 1 - 0.28 * spot - 0.04 * vein
         out.append([r, g, b])
     return out, mouth_y, nose
 
