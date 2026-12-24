@@ -9,6 +9,7 @@
    else is a tab in one strip at the top and opens one sheet over the scene; the battle's time is one strip at the foot. «Облёт»
    hands the globe's camera to the viewer (globe/stage.ts): the places with something to see are marked, and a touch opens a
    small card there. */
+import { openingWords } from './core/opening';
 import './ui/styles/fonts.css';
 import './ui/styles/film.css';
 import './ui/styles/depth.css';
@@ -1207,13 +1208,13 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   /** The cloud is closed: the name of the place comes up in it after a breath (a quick place opens before it is read). A place
    *  that never draws must not keep the page under the haze: it thins by itself, and the page's own line is read. */
-  const closed = (c: HTMLDivElement): void => {
+  const closed = (c: HTMLDivElement, ms = 20000): void => {
     c.getAnimations().forEach((a) => a.cancel());
     c.style.opacity = '1';
     const card = c.firstElementChild as HTMLElement | null;
     if (card) card.style.opacity = '1';
     clearTimeout(cloudWatch);
-    cloudWatch = window.setTimeout(() => cloudOff(), 20000);
+    cloudWatch = window.setTimeout(() => cloudOff(), ms);
   };
   /** The haze closes over the picture; true when it is still this call's own once it has closed (no one took it or thinned it). */
   function cloudOn(ms = 340, label?: Caption): Promise<boolean> {
@@ -1271,7 +1272,33 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /** The way into a stop of the switcher; none between two views of the place that is open (it flies between them itself). */
   function diveInto(route: GroundRoute): Promise<void> {
     const same = !!paris && (route.engine === 'paris' ? paris.kind !== 'room' : route.engine === 'room' && standaloneId === route.id);
-    return same ? Promise.resolve() : descend(placeOf(route), { title: route.title, note: yearOf(route.year) });
+    if (same) return Promise.resolve();
+    const label = { title: route.title, note: yearOf(route.year) };
+    /* D-58: a page opened at a scene's own address has no globe to fly from. The scene's name stands on the haze at once, before
+       its scripts are read and its picture is built (seconds on a machine without a graphics card), and the haze stays until the
+       scene's first frame thins it (`shown`) */
+    if (route.engine === 'room' && !(stage.ready && firstFrame) && !document.hidden) {
+      const c = haze(label), card = c.firstElementChild as HTMLElement | null;
+      if (card) card.style.transition = 'none';   // read at once: there is no flight to wait for
+      closed(c, 60000);
+      return painted();
+    }
+    return descend(placeOf(route), label);
+  }
+  /** after the browser has painted what was put on the page: two frames, then the next task */
+  const painted = (): Promise<void> => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 0))));
+  /** D-58: the scene's opening words under its name on the haze, while its picture is still being built; and a slow breath of the
+   *  rule between them, drawn by the compositor, so the page shows it is alive when the page's own thread is busy */
+  function hazeLine(text: string): void {
+    const card = cloud?.firstElementChild as HTMLElement | null;
+    if (!card || card.querySelector('.cg-cloud-line')) return;
+    const line = document.createElement('span');
+    line.className = 'cg-cloud-line';
+    line.textContent = openingWords(text);
+    line.style.cssText = 'max-width:min(34rem,84vw);font:400 clamp(1.02rem,1.3vw,1.2rem)/1.5 var(--serif);color:rgba(7,9,13,.76);text-wrap:pretty';
+    card.append(line);
+    if (!still()) card.children[1]?.animate([{ transform: 'scaleX(.25)', opacity: 0.35 }, { transform: 'scaleX(1)', opacity: 1 }],
+      { duration: 1400, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
   }
   /* ───────── the doors of a ground (field3d/shared/doors.ts) ─────────
      The 1:1 scenes of the time machine that stand on the open ground in its own year, each marked on its place with the globe's
@@ -1497,9 +1524,15 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     wantPlay = false;
     try {
       if (route.engine === 'room') {
-        const scene = import.meta.env.DEV && id === '_sample' ? import('./data/eras/timemachine/_sample-baroque').then((m) => m.sampleBaroque) : ROOM_SCENES[id]!();
-        const [[{ mountRoom }, data]] = await Promise.all([Promise.all([import('./field3d/room'), scene]), diveInto(route)]);
+        /* D-58: with no globe to fly from, the name on the haze is painted before the scene's scripts are read */
+        const dive = diveInto(route);
+        if (!(stage.ready && firstFrame)) await dive;
         if (token !== generation) return;
+        const scene = import.meta.env.DEV && id === '_sample' ? import('./data/eras/timemachine/_sample-baroque').then((m) => m.sampleBaroque) : ROOM_SCENES[id]!();
+        const [[{ mountRoom }, data]] = await Promise.all([Promise.all([import('./field3d/room'), scene]), dive]);
+        if (token !== generation) return;
+        /* …and its opening words come under the name while the picture is built */
+        if (cloud && !(paris && standaloneId === id)) { hazeLine(data.lede.text); await painted(); if (token !== generation) return; }
         comparing = '';
         leaveOrCancel();
         closeScene();

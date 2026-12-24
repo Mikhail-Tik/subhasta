@@ -38,6 +38,7 @@ import { surfaceSize } from './surfaces';
 import { buildOutdoors, seasonOf } from './nature';
 import type { Ahead } from './throng';
 import { seenAcross } from './sightline';
+import { openingWords } from '../../core/opening';
 import { buildFalls, frostShade, weatherOf } from './weather';
 import { buildBreath } from './breath';
 import { FEEL } from './props';
@@ -611,6 +612,25 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   {
     const c = fog.color, lift = (k: number) => `rgb(${Math.round(255 * Math.min(1, c.r * k))},${Math.round(255 * Math.min(1, c.g * k))},${Math.round(255 * Math.min(1, c.b * k))})`;
     haze.style.background = `radial-gradient(ellipse at 50% 46%, ${lift(1.28)} 0%, ${lift(1.08)} 48%, ${lift(0.9)} 100%)`;
+    /* D-58: while the picture is still being built (seconds without a graphics card) the haze is not empty: the scene's name, its
+       year and its opening words stand on it, as on the page's own haze before it, and go with the haze as the eye comes down */
+    const dark = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b < 0.42, ink = dark ? '242,236,225' : '7,9,13';
+    const card = document.createElement('p');
+    card.className = 'rm-haze-card';
+    card.style.cssText = 'position:absolute;left:50%;top:46%;translate:-50% -50%;margin:0;display:grid;justify-items:center;gap:.9rem;'
+      + `width:max-content;max-width:88vw;text-align:center;text-wrap:balance;color:rgba(${ink},.8)`;
+    const name = document.createElement('span'), rule = document.createElement('span'), note = document.createElement('span'), line = document.createElement('span');
+    name.textContent = data.title;
+    name.style.cssText = 'font:500 clamp(1.7rem,3.4vw,3.2rem)/1.05 var(--serif);letter-spacing:.03em';
+    rule.style.cssText = `width:3.2rem;height:1px;background:rgba(${ink},.34)`;
+    note.textContent = yearLabel(data.year);
+    note.style.cssText = `font:500 max(.68rem,10px)/1 var(--mono);letter-spacing:.26em;color:rgba(${ink},.58)`;
+    line.textContent = openingWords(data.lede.text);
+    line.style.cssText = `max-width:min(34rem,84vw);font:400 clamp(1.02rem,1.3vw,1.2rem)/1.5 var(--serif);color:rgba(${ink},.8);text-wrap:pretty`;
+    card.append(name, rule, note, line);
+    haze.append(card);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      rule.animate([{ transform: 'scaleX(.25)', opacity: 0.35 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 1400, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
   }
   /** the haze clears as the eye comes down out of it; a scene without a sky clears it in under a second */
   function clearHaze(now: number) {
