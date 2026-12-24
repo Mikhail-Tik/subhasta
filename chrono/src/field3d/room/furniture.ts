@@ -44,7 +44,7 @@ function cushion(w: number, h: number, d: number, r: number, puff = 0): THREE.Bu
 const soft = (k: Kit, w: number, h: number, d: number, r: number, color: number, at: V3, puff = 0, turn?: V3) => k.put(cushion(w, h, d, r, puff), color, at, turn);
 
 /** a turned leg standing from y0 to y0 + h: a foot, a waist, a bead, a vase and a square block under the rail; r its thickest */
-function turned(k: Kit, x: number, z: number, h: number, r: number, color: number, y0 = 0, seg = 9) {
+function turned(k: Kit, x: number, z: number, h: number, r: number, color: number, y0 = 0, seg = 8) {
   const p: [number, number][] = [[0.001, 0], [r * 0.7, 0], [r * 0.8, 0.03], [r * 0.55, 0.08], [r * 0.6, 0.2], [r, 0.42], [r * 0.85, 0.55], [r * 0.5, 0.62],
     [r * 0.8, 0.66], [r * 0.5, 0.7], [r * 0.6, 0.86], [r * 0.6, 1]];
   k.lathe(p.map(([a, b]) => [a, b * h] as [number, number]), color, [x, y0, z], 0, seg);
@@ -58,8 +58,8 @@ const bun = (k: Kit, x: number, z: number, color: number, h = 0.1) => k.lathe([[
 const plank = (k: Kit, w: number, h: number, d: number, color: number, at: V3, turn?: V3) => k.put(new RoundedBoxGeometry(w, h, d, 1, Math.min(0.008, w / 3, h / 3, d / 3)), color, at, turn);
 /** a woven panel (cane or rush) in its frame: the weave a little lighter, standing proud of the frame by a hair */
 const woven = (k: Kit, w: number, h: number, at: V3, turn?: V3, color = CANE) => k.box(w, h, 0.012, color, at, turn);
-/** a ball finial or a knob */
-const knob = (k: Kit, r: number, color: number, at: V3) => k.put(new THREE.SphereGeometry(r, 8, 6), color, at);
+/** a ball finial or a knob (R-17: seven by five facets — a knob is a finger's width; 8 by 6 cost twice the triangles for nothing seen) */
+const knob = (k: Kit, r: number, color: number, at: V3) => k.put(new THREE.SphereGeometry(r, 7, 5), color, at);
 
 /* ———— seats ———— */
 
@@ -309,7 +309,9 @@ export function campBedGeometry(): THREE.BufferGeometry {
   k.put(sheet, 0x9a9070, [0, y + 0.005, 0]);
   soft(k, 0.5, 0.11, 0.32, 0.05, 0xeeeae0, [0, y + 0.03, L / 2 - 0.26], 0.03);
   soft(k, W + 0.04, 0.04, 1.3, 0.02, 0x8a8478, [0, y - 0.01, -0.25], 0.025);
-  for (const s of [-1, 1]) k.box(0.012, 0.16, 1.3, 0x8a8478, [s * (W / 2 + 0.02), y - 0.08, -0.25]);
+  /* R-17: the blanket is tucked under the rails, a hand's breadth hanging: below the frame the crossed legs stand clear (it hung 16 cm and
+     read from a step away as a solid side down to the floor) */
+  for (const s of [-1, 1]) k.box(0.012, 0.06, 1.3, 0x8a8478, [s * (W / 2 + 0.02), y - 0.03, -0.25]);
   return k.done();
 }
 
@@ -744,8 +746,8 @@ const SUBJECTS = {
 
 /** a framed picture: its canvas a grid painted by `subject`, a frame of four eased mouldings with a lighter lip inside, `f` wide; the
  *  origin the middle of the frame's lower edge on the wall, its face to −z */
-function painting(subject: (u: number, v: number) => RGB, w: number, h: number, f: number, frame: number, lip: number, carved = false): THREE.BufferGeometry {
-  const k = new Kit(), cols = 56, rows = Math.max(12, Math.round((56 * h) / w));
+function painting(subject: (u: number, v: number) => RGB, w: number, h: number, f: number, frame: number, lip: number, carved = false, cols = 56): THREE.BufferGeometry {
+  const k = new Kit(), rows = Math.max(12, Math.round((cols * h) / w));
   const g = new THREE.PlaneGeometry(w, h, cols, rows).rotateY(Math.PI).toNonIndexed(), p = g.getAttribute('position'), c = new Float32Array(p.count * 3);
   for (let i = 0; i < p.count; i++) {
     const u = 0.5 - p.getX(i) / w, v = p.getY(i) / h + 0.5, [r, gg, b] = subject(Math.min(1, Math.max(0, u)), Math.min(1, Math.max(0, v)));
@@ -774,7 +776,7 @@ export const paintingWoodGeometry = () => painting(SUBJECTS.wood, 1.5, 1.05, 0.0
 /** a forest landscape in a black carved frame (0.9 by 0.7 m) */
 export const paintingWoodBlackGeometry = () => painting(SUBJECTS.wood, 0.9, 0.7, 0.08, 0x1a1614, 0x3a3028, true);
 /** a picture of unnamed subject under dark varnish in a gilt frame (0.6 by 0.45 m at scale 1) */
-export const paintingVarnishGeometry = () => painting(SUBJECTS.varnish, 0.6, 0.45, 0.06, 0xc9a85a, 0xe0c47a);
+export const paintingVarnishGeometry = () => painting(SUBJECTS.varnish, 0.6, 0.45, 0.06, 0xc9a85a, 0xe0c47a, false, 24);   // R-17: a soft glow under varnish needs no fine grid
 
 /** a watercolour under glass in a thin dark frame: a Pierrot in white with a black cap, playing a mandolin («писаная акварельная
  *  картина, изображающая паяца, играющаго на мандолинѣ», p. 158). Drawn by us in a few flat shapes; 0.35 by 0.45 m */
