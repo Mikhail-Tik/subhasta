@@ -58,6 +58,8 @@ export const TALES: Readonly<Record<string, () => Promise<{ STORIES: Readonly<Re
   'khodynka-1896': () => import('../../stories/khodynka-1896'),
   'vyborg-bread-1917': () => import('../../stories/february-1917'),
   'dostoevsky-1866': () => import('../../stories/crime-1866'),
+  'pushkin-mikhailovskoe-1825': () => import('../../stories/pushkin-1825'),
+  'yasnaya-polyana-1873': () => import('../../stories/yasnaya-1873'),
   'tauride-february-1917': () => import('../../stories/february-1917'),
 };
 /** The scenes with their people at the doings the research records give them (BOARD R-13, H-2): read with the scene, once. */
