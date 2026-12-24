@@ -1365,6 +1365,15 @@
    "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis72",
    "host": "facsimile",
    "note": "Постраничная копия в Internet Archive. Акты даны по номерам и датам издания (старый стиль); орфография в выдержках обновлена."
+  },
+  "remusat-lettres-1881-t1": {
+   "source_type": "memoir",
+   "author_or_institution": "Ремюза, Клер Элизабет Жанна де (1780–1821)",
+   "title": "Lettres de Madame de Rémusat, 1804–1814, publiées par son petit-fils Paul de Rémusat. T. I. 3e éd. Paris: Calmann Lévy, 1881",
+   "year": 1881,
+   "url": "https://archive.org/details/lettresdemadamed01rmuoft",
+   "host": "facsimile",
+   "note": "Письма к мужу, первому камергеру Наполеона; даты — по республиканскому календарю и в скобках по григорианскому. Постраничная копия в Internet Archive."
   }
  },
  "beats": [
@@ -14758,6 +14767,111 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображению страницы (снимок n115, с. 112): дата записи и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "napoleon-flags-to-notre-dame-1805",
+   "chapter": "austerlitz",
+   "region": "paris",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "letter",
+   "date_ns": "1805-12-11",
+   "date_precision": "day",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Сорок пять знамён Аустерлица — в собор Парижской Богоматери",
+   "context": "11 декабря 1805 года, Брюнн. Наполеон пишет архиепископу Парижскому: знамёна, взятые в годовщину коронации, он отдаёт на хранение собору, где короновался, и велит каждый год в этот день служить там по павшим.",
+   "excerpt": {
+    "text": "Nous avons résolu de déposer lesdits drapeaux dans l’église de Notre-Dame, métropole de notre bonne ville de Paris. … Notre intention est que, tous les ans, audit jour, un office solennel soit chanté dans ladite métropole, en mémoire des braves morts pour la patrie dans cette grande journée",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "кардинал, архиепископ Парижский",
+    "translation": "Мы решили поместить названные знамёна в церкви Богоматери, митрополии нашего доброго города Парижа. … Наша воля такова, чтобы каждый год, в тот же день, в названной митрополии служили торжественную службу в память храбрых, павших за отечество в этот великий день",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t11",
+   "citation_detail": "№ 9557, «Au cardinal archevêque de Paris. Brünn, 20 frimaire an XIV (11 décembre 1805)», с. 469",
+   "flag": "V",
+   "place": {
+    "name": "Париж, собор Парижской Богоматери",
+    "lat": 48.853,
+    "lng": 2.3499
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (снимок n478, с. 469): номер, адресат, дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "remusat-austerlitz-news-salons-1805",
+   "chapter": "austerlitz",
+   "region": "paris",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1805-12-11",
+   "date_precision": "day",
+   "headline": "Париж узнаёт об Аустерлице: «вчера в семь вечера»",
+   "context": "11 декабря 1805 года, Париж. Накануне вечером Клер де Ремюза позвали к принцессе Луи, и та, плача и смеясь, рассказала о победе. Ремюза до полуночи разносит весть по гостиным, вплоть до гостиной г-жи д’Удето.",
+   "excerpt": {
+    "text": "« Il a commandé en personne, me dit-elle, il a battu complètement les deux empereurs ! » Et nous ne nous doutions de rien! … A peine ai-je prononcé quelques mots, qu’on m’entoure, on me questionne, vingt fois on me fait recommencer, et plus je dis, plus on s’étonne et plus on admire.",
+    "lang": "fr",
+    "speaker": "Клер де Ремюза",
+    "addressee": "муж, г-н де Ремюза, в Вене",
+    "translation": "«Он сам командовал, — говорит она, — он наголову разбил обоих императоров!» А мы ни о чём не подозревали! … Едва я скажу несколько слов, меня окружают, расспрашивают, двадцать раз заставляют начинать сначала, и чем больше я говорю, тем больше удивляются и восхищаются.",
+    "translator": "перевод редакции"
+   },
+   "source": "remusat-lettres-1881-t1",
+   "citation_detail": "Письмо LXXX, «Paris, mercredi, 20 frimaire, an XIV (11 décembre 1805)», с. 388–393; выдержка — с. 389",
+   "flag": "V",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n417, n418; с. 388–389): дата письма и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "remusat-a-predestined-man-1805",
+   "chapter": "austerlitz",
+   "region": "paris",
+   "lens": "geopolitics",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1805-12-18",
+   "date_precision": "day",
+   "headline": "«Головы разгорячены»: даже противники зовут его избранником судьбы",
+   "context": "18 декабря 1805 года, Париж. Наполеона ждут в столице. Ремюза пишет мужу, что недавние противники императора сдаются, и, по её словам, повторяют за русским царём одно слово.",
+   "excerpt": {
+    "text": "Vous ne pouvez vous figurer à quel point les têtes sont montées. Tout retentit de ses louanges, les personnes, que nous avons vues le plus opposées, sont obligées de lui rendre les armes, et disent avec l’empereur de Russie : « C’est un prédestiné ! »",
+    "lang": "fr",
+    "speaker": "Клер де Ремюза",
+    "addressee": "муж, г-н де Ремюза, в Вене",
+    "translation": "Вы не можете себе представить, до чего разгорячены головы. Всё звучит его хвалами; люди, которых мы видели самыми ярыми противниками, вынуждены сложить перед ним оружие и говорят вместе с русским императором: «Это избранник судьбы!»",
+    "translator": "перевод редакции"
+   },
+   "source": "remusat-lettres-1881-t1",
+   "citation_detail": "Письмо LXXXI, «Paris, lundi, 27 frimaire, an XIV (18 décembre 1805)», с. 393–397; выдержка — с. 394",
+   "flag": "V",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n422, n423; с. 393–394): дата письма и выдержка совпали."
    },
    "evidence": "documented"
   }
