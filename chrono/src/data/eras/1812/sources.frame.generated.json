@@ -437,6 +437,16 @@
   "host": "official_site"
  },
  {
+  "id": "korf-1861-t1",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. А. Корф",
+  "title": "Жизнь графа Сперанского. Т. 1 (ч. 1 и 2). СПб., 1861",
+  "year": 1861,
+  "url": "https://archive.org/details/zhizngrafasperanskogot1ch1i257",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive; выдержки сверены по изображению страницы."
+ },
+ {
   "id": "korobkov-kutuzov-1947",
   "sourceType": "archival_doc",
   "authorOrInstitution": "М. И. Кутузов; под ред. Н. М. Коробкова",
