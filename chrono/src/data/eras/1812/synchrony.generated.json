@@ -12731,6 +12731,42 @@
   "artworkId": "c10-lauer-congress-jeton-1814"
  },
  {
+  "id": "goethe-hafis-visits-1814",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1814-12-27",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Гёте в Веймаре: «Хафиз прилежно меня навещал»",
+  "context": "27 декабря 1814 года, Веймар. Пока в Вене делят Европу, Гёте читает персидского поэта Хафиза и пишет стихи, которые станут «Западно-восточным диваном». И разбирает старые свои вещи для нового собрания сочинений.",
+  "excerpt": {
+   "text": "Hafis hat mich fleißig besucht, und da ist denn manches entstanden, das Dir in der Zukunft liebliche Melodien ablocken soll. … Jetzt bin ich mit der neuen Ausgabe meiner Werke beschäftigt, die mich zu wunderlichen Betrachtungen veranlaßt, indem ich genöthigt bin über die abgeschiedenen und immer aufs neue spukenden Geister Revue zu halten.",
+   "lang": "de",
+   "speaker": "И. В. Гёте",
+   "addressee": "К. Ф. Цельтер",
+   "translation": {
+    "text": "Хафиз прилежно меня навещал, и кое-что от этого родилось, что потом выманит у тебя милые мелодии. … Сейчас я занят новым изданием своих сочинений, и оно наводит меня на странные мысли: приходится устраивать смотр отлетевшим и снова и снова являющимся духам.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t2",
+   "citationDetail": "Th. 2, № 218, «Weimar, den 27. December 1814», S. 143–144",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Веймар",
+   "coord": {
+    "lat": 50.9795,
+    "lng": 11.3235
+   }
+  }
+ },
+ {
   "id": "latour-new-orleans-1815",
   "chapterId": "vienna",
   "date": {
@@ -12843,6 +12879,41 @@
    "francis-i",
    "louis-xvi"
   ]
+ },
+ {
+  "id": "prussia-berlin-rents-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-01-26",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Берлин: квартиры всё дорожают — указ, подписанный в Вене",
+  "context": "26 января 1815 года. Король на Венском конгрессе, а подписывает указ о постое в столице: офицерам на квартирных деньгах город доплачивает треть «из-за непрерывного роста квартирной платы», а с жильцов берут новый налог в 8⅓ %.",
+  "excerpt": {
+   "text": "…den Staabs-Capitainen oder Staabs-Rittmeistern und den übrigen Militairpersonen gleicher oder unterer Grade, welche statt des Natural-Quartiers Servis zu empfangen haben, wegen des fortdauernden Steigens der Miethen, von der Stadtgemeinde ein Zuschuß gereicht werden…",
+   "lang": "de",
+   "speaker": "король Фридрих Вильгельм III",
+   "translation": {
+    "text": "…штабс-капитанам, штабс-ротмистрам и прочим военным равного или низшего чина, которые вместо квартиры натурой получают квартирные деньги, из-за непрерывного роста квартирной платы город должен давать прибавку…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "prussia-gesetzsammlung-1815-01",
+   "citationDetail": "No. 260, S. 3–5: «Verordnung über die Servis-Einrichtung der Haupt- und Residenzstadt Berlin. Vom 26sten Januar 1815», § II; налог «mit Acht und Ein Drittel Prozent des Miethsbetrages» — § IV, S. 4; «Gegeben Wien, den 26sten Januar 1815», S. 5",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
  },
  {
   "id": "niles-glory-new-orleans-1815",
@@ -13024,6 +13095,42 @@
    "napoleon",
    "metternich"
   ]
+ },
+ {
+  "id": "zelter-epimenides-premiere-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-03-31",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Берлин: «Эпименид» Гёте наконец сыгран — «как пророческое видение»",
+  "context": "31 марта 1815 года, Берлин. Пьесу Гёте о победе над тираном играют с опозданием, а Наполеон снова во Франции. Цельтер так волновался, что пробрался в оркестр, «между театром и публикой».",
+  "excerpt": {
+   "text": "Endlich und gestern ist der Epimenides glücklich vom Stapel gelaufen. Die Wirkung war bedeutend… hat es getroffen; ja es erschien wie eine prophetische Vision und zugleich wie eine Probe des Exempels. … ich selber war verlegen und hatte mich ins Orchester geschlichen, um zwischen dem Theater und dem Publicum im Freyen zu seyn.",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Наконец, и как раз вчера, «Эпименид» благополучно сошёл со стапеля. Впечатление было сильным… пьеса попала в цель; она явилась как пророческое видение и вместе как проба на деле. … Я и сам смущался и пробрался в оркестр, чтобы быть на воле, между театром и публикой.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t2",
+   "citationDetail": "Th. 2, № 220, «Berlin, den 31. März 1815», S. 150–151",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
  },
  {
   "id": "c10-martinet-champ-de-mai-1815",

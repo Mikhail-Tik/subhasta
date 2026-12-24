@@ -434,7 +434,8 @@
    "berezina",
    "campaign-1813",
    "leipzig",
-   "paris"
+   "paris",
+   "vienna"
   ],
   "stands": [
    {
@@ -515,6 +516,16 @@
      "coord": {
       "lat": 47.5596,
       "lng": 7.5886
+     }
+    }
+   },
+   {
+    "chapterId": "vienna",
+    "place": {
+     "name": "Веймар",
+     "coord": {
+      "lat": 50.9795,
+      "lng": 11.3235
      }
     }
    }

@@ -1272,6 +1272,15 @@
    "url": "https://archive.org/details/PolnoesobraniezakonovRossijskojimperiis88",
    "host": "facsimile",
    "note": "Постраничная копия в Internet Archive (экземпляр РГБ), №№ 25762–26588. Акты даны по номерам и датам издания (старый стиль); орфография в выдержках обновлена."
+  },
+  "prussia-gesetzsammlung-1815-01": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Королевство Пруссия",
+   "title": "Gesetz-Sammlung für die Königlichen Preußischen Staaten, 1815, No. 1 (ausgegeben zu Berlin den 16ten Februar 1815), S. 1–8. Berlin, 1815",
+   "year": 1815,
+   "url": "https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026207_77377455",
+   "host": "facsimile",
+   "note": "Копия Ягеллонской цифровой библиотеки (Краков) в Internet Archive: выпуск № 1 официального собрания прусских законов за 1815 год, постранично."
   }
  },
  "beats": [
@@ -13342,6 +13351,107 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображениям страниц (снимки n345–n347, с. 312–314): заголовок, дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "prussia-berlin-rents-1815",
+   "chapter": "vienna",
+   "region": "europe",
+   "lens": "everyday",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1815-01-26",
+   "date_precision": "day",
+   "headline": "Берлин: квартиры всё дорожают — указ, подписанный в Вене",
+   "context": "26 января 1815 года. Король на Венском конгрессе, а подписывает указ о постое в столице: офицерам на квартирных деньгах город доплачивает треть «из-за непрерывного роста квартирной платы», а с жильцов берут новый налог в 8⅓ %.",
+   "excerpt": {
+    "text": "…den Staabs-Capitainen oder Staabs-Rittmeistern und den übrigen Militairpersonen gleicher oder unterer Grade, welche statt des Natural-Quartiers Servis zu empfangen haben, wegen des fortdauernden Steigens der Miethen, von der Stadtgemeinde ein Zuschuß gereicht werden…",
+    "lang": "de",
+    "speaker": "король Фридрих Вильгельм III",
+    "translation": "…штабс-капитанам, штабс-ротмистрам и прочим военным равного или низшего чина, которые вместо квартиры натурой получают квартирные деньги, из-за непрерывного роста квартирной платы город должен давать прибавку…",
+    "translator": "перевод редакции"
+   },
+   "source": "prussia-gesetzsammlung-1815-01",
+   "citation_detail": "No. 260, S. 3–5: «Verordnung über die Servis-Einrichtung der Haupt- und Residenzstadt Berlin. Vom 26sten Januar 1815», § II; налог «mit Acht und Ein Drittel Prozent des Miethsbetrages» — § IV, S. 4; «Gegeben Wien, den 26sten Januar 1815», S. 5",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n2–n4, S. 3–5): номер, дата, место подписания и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "zelter-epimenides-premiere-1815",
+   "chapter": "vienna",
+   "region": "europe",
+   "lens": "arts",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1815-03-31",
+   "date_precision": "day",
+   "headline": "Берлин: «Эпименид» Гёте наконец сыгран — «как пророческое видение»",
+   "context": "31 марта 1815 года, Берлин. Пьесу Гёте о победе над тираном играют с опозданием, а Наполеон снова во Франции. Цельтер так волновался, что пробрался в оркестр, «между театром и публикой».",
+   "excerpt": {
+    "text": "Endlich und gestern ist der Epimenides glücklich vom Stapel gelaufen. Die Wirkung war bedeutend… hat es getroffen; ja es erschien wie eine prophetische Vision und zugleich wie eine Probe des Exempels. … ich selber war verlegen und hatte mich ins Orchester geschlichen, um zwischen dem Theater und dem Publicum im Freyen zu seyn.",
+    "lang": "de",
+    "speaker": "К. Ф. Цельтер",
+    "addressee": "И. В. Гёте",
+    "translation": "Наконец, и как раз вчера, «Эпименид» благополучно сошёл со стапеля. Впечатление было сильным… пьеса попала в цель; она явилась как пророческое видение и вместе как проба на деле. … Я и сам смущался и пробрался в оркестр, чтобы быть на воле, между театром и публикой.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 220, «Berlin, den 31. März 1815», S. 150–151",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n155–n156, S. 150–151): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "goethe-hafis-visits-1814",
+   "chapter": "vienna",
+   "region": "europe",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1814-12-27",
+   "date_precision": "day",
+   "headline": "Гёте в Веймаре: «Хафиз прилежно меня навещал»",
+   "context": "27 декабря 1814 года, Веймар. Пока в Вене делят Европу, Гёте читает персидского поэта Хафиза и пишет стихи, которые станут «Западно-восточным диваном». И разбирает старые свои вещи для нового собрания сочинений.",
+   "excerpt": {
+    "text": "Hafis hat mich fleißig besucht, und da ist denn manches entstanden, das Dir in der Zukunft liebliche Melodien ablocken soll. … Jetzt bin ich mit der neuen Ausgabe meiner Werke beschäftigt, die mich zu wunderlichen Betrachtungen veranlaßt, indem ich genöthigt bin über die abgeschiedenen und immer aufs neue spukenden Geister Revue zu halten.",
+    "lang": "de",
+    "speaker": "И. В. Гёте",
+    "addressee": "К. Ф. Цельтер",
+    "translation": "Хафиз прилежно меня навещал, и кое-что от этого родилось, что потом выманит у тебя милые мелодии. … Сейчас я занят новым изданием своих сочинений, и оно наводит меня на странные мысли: приходится устраивать смотр отлетевшим и снова и снова являющимся духам.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 218, «Weimar, den 27. December 1814», S. 143–144",
+   "flag": "V",
+   "place": {
+    "name": "Веймар",
+    "lat": 50.9795,
+    "lng": 11.3235
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n148–n149, S. 143–144): дата и выдержка совпали."
    },
    "evidence": "documented"
   }
