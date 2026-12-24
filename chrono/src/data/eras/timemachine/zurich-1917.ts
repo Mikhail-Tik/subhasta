@@ -493,7 +493,7 @@ export const zurich1917: RoomScene = {
     { id: 'lenin', space: 'room', dress: 'suit-1917', pose: 'stand', at: [200.95, -0.5], turn: facing([200.95, -0.5], [201.45, 0.4]), palette: [0x2c2a28, 0x262422, 0xe2ded4], height: 1.65,
       note: yes('Ленин уже собрался после обеда в библиотеку — и слышит новость от Бронского. Облик — по снимкам (см. «Облик +»); костюм упрощён.',
         at('krup1989', 'с. 220')) },
-    { id: 'krupskaya', space: 'room', dress: 'dress-1917', pose: 'stand', at: [199.35, 1.0], turn: facing([199.35, 1.0], [201.45, 0.4]), palette: [0x3a3a42, 0x2e2e34, 0xdcd6c8], height: 1.66,
+    { id: 'krupskaya', space: 'room', dress: 'dress-1917', pose: 'stand', at: [199.35, 1.0], turn: facing([199.35, 1.0], [201.45, 0.4]), palette: [0x3a3a42, 0x2e2e34, 0xdcd6c8], height: 1.66, wears: { hat: 'bare' },
       note: yes('Н. К. Крупская только что убрала посуду: «я кончила убирать посуду». ' + NAMELESS + 'Тёмное платье — облик 1910-х годов, не сверенный по снимку.',
         at('krup1989', 'с. 220')) },
     { id: 'bronsky', space: 'room', dress: 'suit-1917', pose: 'talk', at: [201.45, 0.4], turn: facing([201.45, 0.4], [200.95, -0.5]), palette: [0x4a4038, 0x3a3430, 0xe6e2d8], height: 1.74,
