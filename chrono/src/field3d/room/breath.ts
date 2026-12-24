@@ -44,7 +44,7 @@ export function mouthsOf(data: Peopled): Mouth[] {
   for (const f of inScene(data.id, (data.people ?? []).slice(0, MAX_FIGURES))) {
     if (!open.has(f.space)) continue;
     const h = f.height ?? 1.68, k = h / 1.7, low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row' ? 0.42 * k : 0;
-    const y = 0.916 * h - low - (f.depth ?? 0), goes = !!f.path?.length;
+    const y = 0.916 * h - low - (f.depth ?? 0), goes = !!f.path?.length || !!f.part;
     const at = (t: number): ReturnType<Mouth['at']> => { const p = seenAt(f, t), dx = -Math.sin(p.heading), dz = -Math.cos(p.heading); return { x: p.x + dx * 0.13 * k, y, z: p.z + dz * 0.13 * k, dx, dz }; };
     out.push({ kind: 'figure', at, goes, period: (goes ? 3.1 : 3.9) + 1.1 * habit(f.id, 41), phase: habit(f.id, 42), size: 1 });
   }

@@ -59,7 +59,7 @@ type Spot = [number, number];
 interface Sample { x: number; z: number; yaw: number; s: number }
 interface Span { t0: number; t1: number; at?: Sample; to?: number; line?: Sample[]; v?: number; ease?: number }
 interface Footfall { t0: number; t1: number; x0: number; z0: number; yaw0: number; x: number; z: number; yaw: number; lift: number; off: number; strike: number }
-interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]]; manner: Manner }
+interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]]; manner: Manner; marks?: Mark[]; late?: number }
 
 /** a run of the path as a line of samples with its corners rounded */
 function lineOf(pts: Spot[], bends: ([Spot, Spot] | null)[]): Sample[] {
@@ -118,10 +118,12 @@ function footAt(p: Sample, side: number, k: number, out = 0, toes = 0.1): [numbe
 /** how far the heel has risen when the body has gone `behind` metres past a planted foot */
 const heelUp = (behind: number, k: number): number => 0.62 * smooth((behind / k - 0.1) / 0.36);
 
-function build(fig: Figure, k: number): Plan {
+/** the second a beat begins, the second they are there, the second it gives way to the next */
+interface Mark { beat: number; set: number; there: number; to: number }
+function build(fig: Figure, k: number, homeward = 0): Plan {
   const manner = mannerOf(fig), pace = PACE * manner.pace, stride = STEP * manner.step * k, foot = (p: Sample, f: number): [number, number, number] => footAt(p, f, k, manner.wide * k, manner.out);
   const all: Spot[] = [];
-  for (const p of [fig.at, ...fig.path!] as Spot[]) { const q = all[all.length - 1]; if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.02) all.push([p[0], p[1]]); }
+  for (const p of [fig.at, ...(fig.path ?? [])] as Spot[]) { const q = all[all.length - 1]; if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.02) all.push([p[0], p[1]]); }
   const spans: Span[] = [], feet: [Footfall[], Footfall[]] = [[], []];
   let t = 0, lead = habit(fig.id, 2) < 0.5 ? 0 : 1;
   const side = (f: number) => (f ? 1 : -1);
@@ -164,6 +166,41 @@ function build(fig: Figure, k: number): Plan {
     t += T;
     return { ...along(line, D) };
   };
+  /* H-25: a part in a small story: every beat sets off at its own second of the story, walks its way, turns to whom it concerns and waits */
+  if (fig.part) {
+    const home = ((fig.turn ?? 0) * Math.PI) / 180, marks: Mark[] = [];
+    let here: Sample = { x: fig.at[0], z: fig.at[1], yaw: home, s: 0 }, late = 0;
+    at[0] = foot(here, -1); at[1] = foot(here, 1);
+    const go = (way: Spot[]): void => {
+      const bends = way.map((p, i) => (i && i < way.length - 1 ? bendOf(way[i - 1]!, p, way[i + 1]!, pace) : null));
+      let from = 0;
+      for (let i = 1; i < way.length; i++) if (i === way.length - 1 || !bends[i]) {
+        here = turn(here, bearing(way[from]!, way[from + 1]!));
+        const line = lineOf(way.slice(from, i + 1), bends.slice(from, i + 1)), turns = Math.round((here.yaw - line[0]!.yaw) / TAU) * TAU;
+        here = run(line.map((q) => ({ ...q, yaw: q.yaw + turns })));
+        rest(here, 0.12);
+        from = i;
+      }
+    };
+    const until = (when: number): void => { if (when > t) rest(here, when - t); else late = Math.max(late, t - when); };
+    fig.part.beats.forEach((b, i) => {
+      until(b.t);
+      const set = t;
+      if (b.by?.length) go([[here.x, here.z], ...b.by]);
+      if (b.face) here = turn(here, bearing([here.x, here.z], b.face));
+      if (marks.length && marks[marks.length - 1]!.to < 0) marks[marks.length - 1]!.to = set;
+      marks.push({ beat: i, set, there: t, to: -1 });
+    });
+    /* the last doing lasts until it is time to go home: how long the way takes is known from the first reckoning */
+    if (homeward) rest(here, Math.max(0, fig.part.round - homeward - t));
+    const off = t;
+    if (Math.hypot(here.x - fig.at[0], here.z - fig.at[1]) > 0.02) go([[here.x, here.z], fig.at]);
+    here = turn(here, home);
+    if (!homeward && t < fig.part.round) return build(fig, k, t - off + 0.05);
+    until(fig.part.round);
+    marks[marks.length - 1]!.to = homeward ? off : marks[marks.length - 1]!.there;
+    return { period: Math.max(t, fig.part.round), spans, feet, manner, marks, late };
+  }
   if (all.length < 2) return { period: 1, spans: [{ t0: 0, t1: 1, at: { x: fig.at[0], z: fig.at[1], yaw: ((fig.turn ?? 0) * Math.PI) / 180, s: 0 } }], feet, manner };
   let here: Sample = { x: all[0]![0], z: all[0]![1], yaw: bearing(all[0]!, all[1]!), s: 0 };
   at[0] = foot(here, -1); at[1] = foot(here, 1);
@@ -201,13 +238,27 @@ function standing(fig: Figure, k: number, strict: boolean): Plan {
 
 const plans = new WeakMap<Figure, Plan>();
 const scaleOf = (fig: Figure): number => clamp(fig.height ?? 1.68, 1.0, 1.9) / 1.7;
-const goes = (fig: Figure): boolean => !!fig.path?.length && (fig.pose === 'walk' || fig.pose === 'carry');
+const goes = (fig: Figure): boolean => !!fig.part || (!!fig.path?.length && (fig.pose === 'walk' || fig.pose === 'carry'));
 function planOf(fig: Figure): Plan {
   let p = plans.get(fig);
   if (!p) plans.set(fig, p = goes(fig) ? build(fig, scaleOf(fig)) : standing(fig, scaleOf(fig), /grenadier|soldier|guard|warrior|legion/.test(fig.dress)));
   return p;
 }
-const clockOf = (fig: Figure, plan: Plan, t: number): number => (((t + fig.id.length * 1.7) % plan.period) + plan.period) % plan.period;
+/* those of one story keep one clock */
+const clockOf = (fig: Figure, plan: Plan, t: number): number => (((t + (fig.part ? 0 : fig.id.length * 1.7)) % plan.period) + plan.period) % plan.period;
+/** H-25: which of their doings one who has a part in a story is at in the second `t`, how long it has gone on and how long it still has; null — on the
+ *  way or between two */
+export function beatAt(fig: Figure, t: number): { does: number; since: number; left: number } | null {
+  if (!fig.part) return null;
+  const plan = planOf(fig), u = clockOf(fig, plan, t), m = plan.marks!.find((q) => u >= q.set && u < q.to);
+  if (!m) return null;
+  const does = fig.part.beats[m.beat]!.does, act = does === undefined ? undefined : fig.does?.[does]?.act;
+  if (does === undefined || !act) return null;
+  const from = act === 'walk' || act === 'carry' || act === 'carry-two' ? m.set : m.there;
+  return u < from ? null : { does, since: u - from, left: m.to - u };
+}
+/** by how many seconds a part is behind its own story (0: everyone is in time) */
+export const lateOf = (fig: Figure): number => planOf(fig).late ?? 0;
 
 /** One of a crowd is no figure of the scene's record: where it stands and faces at a second is told by its company (company.ts). */
 export const stands = new WeakMap<Figure, (t: number) => { x: number; z: number; heading: number; walking: number }>();

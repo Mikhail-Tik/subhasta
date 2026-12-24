@@ -48,7 +48,7 @@
    leave): the furniture of the Tauride palace's halls and rooms of 1906–1918 (`Clutter`, field3d/room/halls.ts); additive. Schema 2.27 (24 Dec 2026,
    H-21; the same leave): the worn furniture of a communal flat of 1922 (`Clutter` 'sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung',
    'wash-set'); additive. Schema 2.28 (24 Dec 2026, H-23; the same leave): a title and a line of its own for a house one goes into
-   (`RoomSpace.about`); additive. A module
+   (`RoomSpace.about`); additive. Schema 2.29 (24 Dec 2026, H-25; the same leave): small stories that go on by themselves (`Figure.part`); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -60,9 +60,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.28' as const;
-/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11), 2.25 (H-22), 2.26 (R-18), 2.27 (H-21) and 2.28 (H-23) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.29' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11), 2.25 (H-22), 2.26 (R-18), 2.27 (H-21), 2.28 (H-23) and 2.29 (H-25) only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -394,6 +394,8 @@ export interface Figure {
   wears?: Wears;
   /** 2.19: what the person is busy with, one doing after another; who they are is `note` */
   does?: Doing[];
+  /** 2.29: the part the person has in a small story of the scene that goes on by itself: they meet, speak and part (gait.ts, acts.ts) */
+  part?: Part;
   /** 2.22: a person out of a book, who never lived: the book, in the genitive after «герой» or «из» («романа Ф. М. Достоевского…»). The card says so
    *  before anything else, so that invention and fact are told apart at once */
   fiction?: string;
@@ -439,6 +441,28 @@ export interface Doing {
   goal?: string; mind?: string;
   /** what is said, if a source has it */
   says?: string;
+}
+
+/** 2.29: a small story of the scene, played again and again by its own people on the scene's clock: each has a part, and all the parts of a story
+ *  have the same `story`, `tells` and `round`. A story is a reconstruction unless a source tells it; `tells` says which it is. */
+export interface Part {
+  story: Id;
+  /** who comes, from where, to whom and why, in a line or two, with its source */
+  tells: Sourced;
+  /** the seconds of the story, after which it begins anew; everyone is by then back at `Figure.at`, turned as there */
+  round: number;
+  beats: Beat[];
+}
+export interface Beat {
+  /** the second of the story at which it begins; one who is still on the way sets off as soon as they are there */
+  t: number;
+  /** the way on foot, point after point (m), from where the last one ended */
+  by?: [number, number][];
+  /** the point of the floor they turn to when they are there */
+  face?: [number, number];
+  /** which of the person's doings (`Figure.does`, from 0) goes on there until the next beat; a thing carried (`carry`, `carry-two`) or a walk is done
+   *  from the first step on */
+  does?: number;
 }
 
 /** 2.6: water — a river, a canal, a pond, a bay: a moving surface with ripples, the sky in it, foam at its shore. */

@@ -117,7 +117,7 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
         else if (k % 4 === 3) over.extras = [...extras, 'cravat'];
       }
       if (pale) legs.lerp(new THREE.Color(0x46444a), 0.85);
-      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, holds: undefined, does: undefined, ...(of.wears ? { wears: { ...of.wears, ...(town && of.wears.coat ? { color: GREY } : {}), ...(SCARFED.has(of.wears.hat ?? '') ? { hatColor: accent } : {}) } } : {}), palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), trim] }, town,
+      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, part: undefined, holds: undefined, does: undefined, ...(of.wears ? { wears: { ...of.wears, ...(town && of.wears.coat ? { color: GREY } : {}), ...(SCARFED.has(of.wears.hat ?? '') ? { hatColor: accent } : {}) } } : {}), palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), trim] }, town,
         ...(Object.keys(over).length ? { over } : {}) });
     }
     for (const i of list) {

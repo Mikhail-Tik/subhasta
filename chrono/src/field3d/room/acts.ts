@@ -5,7 +5,7 @@
    frame is the same however it was reached. The words, the aim and the source of a doing are the scene's (types/sandbox.ts Doing). */
 
 import type { Act, Doing, Figure, Prop } from '../../types/sandbox';
-import { angle, habit } from './gait';
+import { angle, beatAt, habit, placeAt } from './gait';
 import { HANDS, READY, rubbing, blowing, type Gesture, type Person } from './poses';
 import { hang, type Arm, type V3 } from './skeleton';
 import { singing } from './song';
@@ -130,9 +130,23 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
     });
     return { spans, round, off, looks, seated: f.pose === 'sit' || f.pose === 'write', p: people[i]!, single };
   });
+  const whom = list.map((f) => (f.part ? f.does?.map((d) => (d.with ? list.find((q) => q.id === d.with || q.id.endsWith(`/${d.with}`)) : undefined)) : undefined));
+  const towards = (i: number, d: Doing, t: number): Now['look'] => {
+    const f = list[i]!, g = whom[i]?.[f.does!.indexOf(d)], o = d.at ? { x: d.at[0], z: d.at[1] } : g && placeAt(g, t);
+    if (!o) return null;
+    const me = placeAt(f, t), dx = o.x - me.x, dz = o.z - me.z;
+    return { yaw: clamp(angle(me.heading, Math.atan2(-dx, -dz)), -1.2, 1.2), pitch: clamp(Math.atan2((g ? eye(g) : 0.35) - eye(f), Math.max(0.4, Math.hypot(dx, dz))), -0.5, 0.32) };
+  };
   const at = (i: number, t: number): Now | null => {
-    const q = plans[i];
+    const q = plans[i], f = list[i]!;
     if (!q) return null;
+    /* H-25: a part in a story: the doing of the beat, from the moment one is there; whom it is done with may be on the way themselves */
+    if (f.part) {
+      const b = beatAt(f, t);
+      if (!b) return null;
+      const d = f.does![b.does]!, by = Math.min(lead(d.act), (b.since + b.left) / 2), k = smooth(b.since / by) * smooth(b.left / by), way = WAYS[d.act];
+      return { doing: d, n: b.does, k, laid: way ? way(b.since, q.p, { seated: q.seated, prop: d.holds }) : [], look: towards(i, d, t) };
+    }
     let u = (((t + q.off) % q.round) + q.round) % q.round, n = 0;
     while (u >= q.spans[n]!.last + q.spans[n]!.rest && n < q.spans.length - 1) { u -= q.spans[n]!.last + q.spans[n]!.rest; n++; }
     const { d, last, rest } = q.spans[n]!;

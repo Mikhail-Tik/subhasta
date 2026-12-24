@@ -24,7 +24,7 @@
 
 import type { Act, Doing, Figure } from '../../types/sandbox';
 import type { Regard } from './regard';
-import { angle, habit, placeAt } from './gait';
+import { angle, beatAt, habit, placeAt } from './gait';
 
 export type Manner = 'ranks' | 'devout' | 'asleep' | 'person' | 'busy' | 'ease' | 'passer' | 'seated' | 'idle';
 
@@ -74,7 +74,10 @@ function doingIn(r: Round | null, t: number): Doing | null {
   return u > r.spans[n]!.last ? null : r.spans[n]!.d;
 }
 /** Which of its doings a figure is at, at the scene's second `t`; null — it has none, or rests between two. */
-export function doingAt(f: Pick<Figure, 'id' | 'does'>, t: number): Doing | null { return doingIn(roundOf(f), t); }
+export function doingAt(f: Figure, t: number): Doing | null { return f.part ? inStory(f, t) : doingIn(roundOf(f), t); }
+/** H-25: one who has a part in a story is at the doing of its beat, or on the way */
+const ON_THE_WAY: Doing = { act: 'walk', note: { text: 'Идёт.', provenance: [], evidence: 'reconstruction' } };
+const inStory = (f: Figure, t: number): Doing | null => { const b = beatAt(f, t); return b ? f.does![b.does]! : placeAt(f, t).walking > 0.05 ? ON_THE_WAY : null; };
 
 /** How a figure answers the viewer, by who it is and what it is at — at this minute, when `doing` says what it is at now. */
 export function mannerOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>, doing: Doing | null = null): Manner {
@@ -225,7 +228,7 @@ export function createHeed(rules: Rules): Heed {
   };
   /* the way of this minute: by the doing the figure is at now (each doing's way is made once) */
   const wayAt = (f: Figure, m: Mind, t: number): Way => {
-    const d = doingIn(m.round, t);
+    const d = f.part ? inStory(f, t) : doingIn(m.round, t);
     let w = m.ways.get(d);
     if (!w) m.ways.set(d, (w = wayOf(f, rules, d)));
     return w;
