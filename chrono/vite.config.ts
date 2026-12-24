@@ -169,7 +169,10 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
-    /* a test that builds a whole town (Moscow's 2000 houses, its film) takes seconds, more on a machine shared with others */
-    testTimeout: 30000,
+    /* a test that builds a whole town (Moscow's 2000 houses, its film) takes seconds, more on a machine shared with others; a test
+       that builds every crowd of every scene (tests/throng.test.ts: 25 s here on four cores) took over 30 s on GitHub's two-core
+       runner and turned chrono-check red on every push of 24 Dec 07:27–08:11 UTC (D-51): the time a test may take is the runner's,
+       and the scenes keep growing */
+    testTimeout: 120000,
   },
 });
