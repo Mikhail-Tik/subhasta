@@ -859,6 +859,16 @@ export function coatsHungGeometry(): THREE.BufferGeometry {
   });
   return k.done();
 }
+/** an enamelled basin with water in it and a jug beside it, chipped at their rims; they stand on whatever is under them */
+export function washSetGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), E = 0xc6c4b8, RIM = 0x2c3c5c, CHIP = 0x2a2420;
+  k.lathe([[0.001, 0.004], [0.085, 0.004], [0.1, 0.012], [0.148, 0.078], [0.166, 0.084], [0.166, 0.088], [0.146, 0.083], [0.098, 0.018], [0.001, 0.012]], E, [-0.12, 0, 0], 0, 36).arc(0.166, 0.0032, RIM, [-0.12, 0.086, 0], [H, 0, 0], Math.PI * 2, 7, 44);
+  k.cyl(0.128, 0.128, 0.001, 0x7f8c86, [-0.12, 0.056, 0], undefined, 32);
+  k.lathe([[0.001, 0.003], [0.058, 0.003], [0.064, 0.01], [0.074, 0.06], [0.07, 0.12], [0.05, 0.17], [0.044, 0.2], [0.052, 0.225], [0.049, 0.225], [0.041, 0.2], [0.046, 0.17]], E, [0.17, 0, 0.03], 0, 30).arc(0.052, 0.003, RIM, [0.17, 0.225, 0.03], [H, 0, 0], Math.PI * 2, 7, 30).cyl(0.043, 0.043, 0.001, CHIP, [0.17, 0.19, 0.03], undefined, 20);
+  k.arc(0.05, 0.0065, RIM, [0.225, 0.13, 0.03], [0, 0, -H], Math.PI, 8, 18).put(new THREE.ConeGeometry(0.02, 0.03, 10).rotateZ(1.2), E, [0.117, 0.214, 0.03]);
+  for (const [x, y, z] of [[0.045, 0.085, 0.02], [-0.2, 0.084, -0.145], [0.232, 0.05, 0.055]] as const) k.put(new THREE.SphereGeometry(0.007, 7, 5).scale(1, 0.5, 1), CHIP, [x, y, z]);
+  return k.done();
+}
 /** the bentwood chair, the «венский стул»: a round seat of ply in its hoop, the hind legs and the back one bent rod with a second hoop inside, a ring below */
 export function chairViennaGeometry(): THREE.BufferGeometry {
   const k = new Kit(), rod = (p: V3[], r: number, r1 = r): void => { for (let i = 1; i < p.length; i++) k.stick(p[i - 1]!, p[i]!, r + (r1 - r) * ((i - 1) / p.length), r + (r1 - r) * (i / p.length), BENT, 9); };
@@ -871,7 +881,7 @@ export function chairViennaGeometry(): THREE.BufferGeometry {
 }
 
 /** the kinds of this file (schema 2.23) */
-export const FURNITURE = new Set<string>(['sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung', 'armchair-silk', 'sofa-silk', 'armchair-modern', 'chair-cane', 'armchair-cane', 'chair-birch', 'chair-cretonne',
+export const FURNITURE = new Set<string>(['sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung', 'wash-set', 'armchair-silk', 'sofa-silk', 'armchair-modern', 'chair-cane', 'armchair-cane', 'chair-birch', 'chair-cretonne',
   'armchair-cretonne', 'armchair-covered', 'couch-cane', 'divan-turkish', 'bed-iron', 'camp-bed', 'table-dining', 'table-oak', 'table-small', 'table-round',
   'table-round6', 'table-octagon', 'table-card', 'table-cloth', 'desk-pedestal', 'desk-office', 'desk-lady', 'buffet', 'cupboard-low', 'wardrobe',
   'bookcase', 'etagere', 'dressing-table', 'washstand', 'flower-stand', 'wheelchair', 'trumeau', 'fireplace', 'piano-covered', 'plank-fence',
