@@ -1,7 +1,8 @@
 /* data/stories/war-1812.ts — small stories of 1812 that go on by themselves in the 1:1 scenes (BOARD H-25; core/stories.ts lays them on the figures).
 
    What was read, page by page: Михайловский-Данилевский, «Описание Отечественной войны 1812 года», ч. 2 (1840), с. 290–295 (the evening of the council)
-   and с. 553–556 (the wait at the gate of Moscow), ч. 3 (1840), с. 125–128 (the camp of Tarutino); Ségur, t. II (1826), p. 34–36 (the wait on the hill).
+   and с. 553–556 (the wait at the gate of Moscow), ч. 3 (1840), с. 125–128 (the camp of Tarutino); Ségur, t. II (1826), p. 34–36 (the wait on the hill), p. 55–57 (the morning at Petrovsky) and p. 59–60 (the fires of furniture, the merchants of Moscow by them);
+   Михайловский-Данилевский, ч. 3, с. 287–292 (the evening before Maloyaroslavets); Labaume (1814), p. 214 and 222.
    The sources tell that such things were; who met whom, at which spot and in what order is ours, and every story says so. */
 import type { Figure, Sourced } from '../../types/sandbox';
 import type { Provenance } from '../../types/chronoglobe';
@@ -197,4 +198,175 @@ const poklonnaya: Tales = { people: [scout], stories: [
     } },
 ] };
 
-export const STORIES: Readonly<Record<string, Tales>> = { 'tarutino-1812': tarutino, 'fili-1812': fili, 'poklonnaya-1812': poklonnaya };
+/* ———— The Petrovsky palace, the morning of 5 (17) September ———— */
+const LAB = (pages: string): Provenance => at('labaume-1814', `p. ${pages}`);
+const TOWN: [number, number] = [70, 75], BLAZE: [number, number] = [8, 10.8];
+const PALACE = 'Сегюр рассказывает об этом утре и ближайших днях у дворца; кто где стоял и что было за чем, — наше.';
+const CAMPS = 'Сегюр видел это в лагерях между дворцом и городом (т. II, с. 59—60); эти люди и этот костёр — наши.';
+const muscovite: Figure = { id: 'muscovite', space: 'court', dress: 'peasant-19c', pose: 'stand', at: [4.7, 14.9], turn: -60, height: 1.72, years: 51, palette: [0x3a3632, 0xd2c6ac, 0x2c2622],
+  wears: { coat: 'poddyovka', color: 0x3c3a3e, hat: 'cap', hatColor: 0x26262a, sash: 0x5a2c26, feet: 'boots' },
+  note: once('Московский купец, оставшийся без дома.', NOBODY + '«Quelques uns des Moscovites, hommes ou femmes, paraissaient bien vêtus; c’étaient des marchands. On les vit se réfugier, avec les débris de leurs biens, auprès de nos feux» («Иные москвичи казались хорошо одетыми; это были купцы. Они искали приюта с остатками своего добра у наших огней») — Сегюр, т. II, с. 60, перевод редакции. Этот человек — наш.', SEGUR('60')) };
+const sleeper: Figure = { id: 'mess-4', space: 'court', dress: 'fr-guard-grenadier', pose: 'sit', at: [9.62, 11.72], turn: 62, height: 1.77, wears: { hat: 'forage', kit: 'off' },
+  note: once('Гренадер дремлет на шёлковом диване посреди грязи.', NOBODY + '«…assis dans des fauteuils, ou couchés sur des canapés de soie» («сидели в креслах или лежали на шёлковых диванах») — Сегюр, т. II, с. 59, перевод редакции. Этот солдат — наш.', SEGUR('59')),
+  does: [{ act: 'doze', note: once('Дремлет в тепле.', CAMPS, SEGUR('59')) }] };
+
+/* the emperor's room stands in the palace's own axes: u along its front, n towards the camp (petrovsky-room-1812.ts palXZ) */
+const pal = (u: number, n: number): [number, number] => [-38 + (u + n) * Math.SQRT1_2, -38 + (n - u) * Math.SQRT1_2];
+const CAUL = (pages: string): Provenance => at('caulaincourt-1935', `p. ${pages}`), CONST = (pages: string): Provenance => at('constant-1830', `t. V, p. ${pages}`);
+
+const petrovsky: Tales = { people: [muscovite, sleeper], stories: [
+  { id: 'evidence', round: 92,
+    tells: ours('Офицер приносит секретарю поджигательный фитиль: его нашли в одном из домов. Секретарь записывает, где и когда.', '«Несколько таких фитилей принесли императору» — Коленкур, p. 121, пересказ редакции. Кто их принимал и записывал, не сказано: эти двое наши.', CAUL('121')),
+    cast: {
+      'pal-officer': { steps: [
+        { t: 0, does: 0 },
+        { t: 14, by: [pal(12.75, 5.3), pal(12.1, 4.75)], face: 'pal-secretary', does: { act: 'hand', holds: 'none', with: 'pal-secretary', note: ours('Кладёт на стол фитиль.', 'Фитили приносили императору — Коленкур, p. 121; этот офицер наш.', CAUL('121')) } },
+        { t: 34, does: { act: 'talk', with: 'pal-secretary', goal: 'Доложить императору, когда тот заговорит.', note: once('Говорит: такие же нашли в других домах, все на один лад.', 'Коленкур, p. 121, пересказ редакции.', CAUL('121')) } },
+        { t: 58, by: [pal(12.75, 5.3), pal(12.55, 6.25)], does: 0 }] },
+      'pal-secretary': { pose: 'write', steps: [
+        { t: 0, does: 0 },
+        { t: 20, does: { act: 'listen', with: 'pal-officer', note: ours('Поднимает голову и слушает.', 'Наше допущение.', CAUL('121')) } },
+        { t: 44, does: { act: 'write', holds: 'pen', note: ours('Записывает, где нашли.', 'Наше допущение.', CAUL('121')) } }] },
+    } },
+  { id: 'bed', round: 84,
+    tells: ours('Камердинер застилает походную постель. Потом подходит к окну: не тише ли пожар? Пока Кремль в опасности, возвращаться нельзя.', 'Император «ждал в смертельной тревоге, пока в Кремле не погаснет огонь, чтобы снова туда переехать» — Констан, t. V, p. 94, перевод редакции; кровать — p. 97. Минуты и жесты наши.', CONST('94, 97')),
+    cast: {
+      'pal-valet': { steps: [
+        { t: 0, does: { act: 'make', holds: 'none', note: ours('Поправляет одеяло.', 'Железная кровать — Констан, p. 97; его работа утром — наша.', CONST('97')) } },
+        { t: 24, by: [pal(9.35, 3.9), pal(9.5, 6.35), pal(10.1, 6.85)], face: pal(10.6, 9), does: { act: 'look-out', at: pal(10.5, 7.4), goal: 'Знать, когда укладываться: переезд обратно в Кремль в любую минуту.', note: ours('Смотрит, не тише ли пожар.', 'Тревога за Кремль — Констан, p. 94.', CONST('94')) } },
+        { t: 52, by: [pal(9.5, 6.35), pal(9.35, 3.9), pal(8.75, 2.98)] }] },
+    } },
+  { id: 'omen', round: 104,
+    tells: ours('Наполеон долго молчит, глядя на горящий город. Потом объявляет, что пойдёт на Петербург, а Бертье и другой маршал его отговаривают.', 'Молчание и слова о пожаре — Сегюр, т. II, с. 55; поход на Петербург и возражения Бертье и Бессьера — с. 56. ' + PALACE, SEGUR('55–56')),
+    cast: {
+      napoleon: { steps: [
+        { t: 0, does: 0 },
+        { t: 18, does: { act: 'talk', says: '«Ceci nous présage de grands malheurs !» («Это предвещает нам большие беды!»)', note: once('Нарушает долгое молчание.', '«Il ne sortit d’un morne et long silence que pour s’écrier» — Сегюр, т. II, с. 55, перевод редакции.', SEGUR('55')) } },
+        { t: 32, by: [[2.2, 2.1], [2.25, 2.6]], face: [3.4, 2.6], does: { act: 'point', at: [3.5, 2.5], mind: 'Сказанное вслух было, по Сегюру, скорее попыткой удержать достойный вид.', note: once('Показывает по карте: на Петербург.', '«Il déclare donc qu’il va marcher sur Pétersbourg… sa décision n’est qu’apparente» — Сегюр, т. II, с. 56, перевод редакции. Карта на столе — наша.', SEGUR('56')) } },
+        { t: 52, face: 'berthier', does: { act: 'listen', with: 'berthier', note: once('Слушает возражения.', 'Сегюр, т. II, с. 56.', SEGUR('56')) } },
+        { t: 72, by: [[2.2, 2.1], [2.3, 1.4]], face: TOWN, does: 0 }] },
+      berthier: { steps: [
+        { t: 0, does: { act: 'wait', with: 'napoleon', note: ours('Молчит рядом с императором.', PALACE, SEGUR('55')) } },
+        { t: 34, by: [[1.05, 3.3]], face: [2.25, 2.6], does: { act: 'listen', with: 'napoleon', note: ours('Слушает: на Петербург.', PALACE, SEGUR('56')) } },
+        { t: 50, does: { act: 'argue', with: 'napoleon', goal: 'Удержать его от похода на север.', note: once('Отговаривает: нет ни времени, ни припасов, ни дорог.', '«Le temps, les vivres, les routes, … tout lui manquait» — Сегюр, т. II, с. 56, перевод редакции: так убеждали Бертье и особенно Бессьер.', SEGUR('56')) } },
+        { t: 74, by: [[1.0, 2.9]], face: 'napoleon', does: 0 }] },
+      'general-2': { steps: [
+        { t: 0, does: 0 },
+        { t: 38, by: [[4.75, 1.6], [4.7, 2.7]], face: [2.25, 2.6], does: { act: 'listen', with: 'napoleon', note: ours('Подходит к столу.', PALACE, SEGUR('56')) } },
+        { t: 58, does: { act: 'talk', with: 'napoleon', note: ours('Поддерживает Бертье.', 'Возражал и Бессьер — Сегюр, т. II, с. 56; что этот генерал — он, мы не утверждаем.', SEGUR('56')) } },
+        { t: 76, by: [[4.75, 1.6], [4.6, 0.6]], face: TOWN, does: 0 }] },
+    } },
+  { id: 'fire', round: 96,
+    tells: ours('Гренадеры топят костёр московской мебелью. К огню подходит купец, чей дом сгорел, и его пускают погреться.', '«De vastes feux entretenus par des meubles d’acajou, par des fenêtres et des portes dorées» («огромные костры из мебели красного дерева, оконных рам и золочёных дверей») — Сегюр, т. II, с. 59; купцы у солдатских огней, «protégés par quelques uns» («иные солдаты их защищали»), — с. 60, перевод редакции. Встреча наша.', SEGUR('59–60')),
+    cast: {
+      'mess-2': { steps: [
+        { t: 0, does: 0 },
+        { t: 14, face: BLAZE, does: { act: 'stoke', goal: 'Дождь идёт третий час, а дров у дворца нет.', holds: 'poker', note: once('Подталкивает в огонь золочёную дверь.', 'Двери и мебель в кострах — Сегюр, т. II, с. 59; погода и час — наши.', SEGUR('59')) } },
+        { t: 34, face: 'muscovite', does: { act: 'hand', holds: 'charka', with: 'muscovite', note: ours('Наливает купцу и подаёт чарку.', CAMPS, SEGUR('60')) } },
+        { t: 54, face: BLAZE, does: 0 }] },
+      muscovite: { steps: [
+        { t: 0, face: BLAZE, does: { act: 'look-out', at: BLAZE, note: ours('Не решается подойти: у огня чужие солдаты.', CAMPS, SEGUR('60')) } },
+        { t: 14, bare: true, by: [[4.9, 12.6], [5.75, 11.2]], face: BLAZE, does: { act: 'bow', at: BLAZE, note: ours('Снимает шапку и кланяется.', 'Наше допущение: поклон при встрече — обычай времени.', SEGUR('60')) } },
+        { t: 30, face: 'mess-2', does: { act: 'wait', with: 'mess-2', note: ours('Берёт чарку: здесь пьют из его города.', CAMPS, SEGUR('60')) } },
+        { t: 44, face: BLAZE, does: { act: 'warm', at: BLAZE, note: once('Греется у чужого огня.', 'Сегюр, т. II, с. 60; этот человек наш.', SEGUR('60')) } },
+        { t: 74, by: [[4.9, 12.6], [4.7, 14.9]] }] },
+    } },
+  { id: 'loot', round: 84,
+    tells: ours('Солдат продаёт погорельцу вещь из его же дома. Тот идёт советоваться к своим и возвращается ни с чем.', '«Продавали у них на глазах вещи, взятые из их же домов» — Э. Лабом, p. 214, перевод редакции; торг и отказ — наши.', LAB('214')),
+    cast: {
+      seller: { steps: [
+        { t: 0, does: 0 },
+        { t: 22, does: { act: 'count', holds: 'coins', note: ours('Пересчитывает дневную выручку.', 'Наше допущение.', LAB('214')) } },
+        { t: 48, does: { act: 'talk', with: 'refugee-4', note: ours('Сбавляет цену.', 'Наше допущение.', LAB('214')) } },
+        { t: 66, does: 0 }] },
+      'refugee-4': { pose: 'carry', steps: [
+        { t: 0, does: 0 },
+        { t: 16, by: [[5.2, 39.2], [3.8, 38.4], [3.35, 38.35]], face: 'refugee-6', does: { act: 'talk', with: 'refugee-6', note: ours('Спрашивает жену: выкупить своё или беречь деньги на хлеб?', 'Наше допущение: погорельцы остались «без крова, без помощи» — p. 214.', LAB('214')) } },
+        { t: 42, by: [[3.8, 38.4], [5.2, 39.2], [6.29, 40.29]], face: 'seller', does: 0 }] },
+      'refugee-6': { pose: 'carry', steps: [
+        { t: 0, does: { act: 'look-out', at: [44, 46], note: ours('Оглядывается на город.', 'Наше допущение.', LAB('214')) } },
+        { t: 20, face: [3.35, 38.35], does: { act: 'listen', with: 'refugee-4', note: ours('Слушает мужа и качает головой.', 'Наше допущение.', LAB('214')) } },
+        { t: 46, face: 'refugee-4', does: 0 }] },
+    } },
+  { id: 'dispatch', round: 92,
+    tells: ours('В саду офицер штаба читает донесение: Кутузов повернул на юг. Он велит седлать лошадь.', '«Il apprend que Kutusof, après avoir fui vers l’orient, a tourné subitement vers le midi» — Сегюр, т. II, с. 56—57, перевод редакции; штабы в беседках сада — Э. Лабом, p. 222. Что донесение прошло через этого офицера, — наше.', SEGUR('56–57'), LAB('222')),
+    cast: {
+      aide: { steps: [
+        { t: 0, does: 0 },
+        { t: 20, face: [20.3, -39.05], does: { act: 'signal', at: [20.3, -39.05], note: ours('Зовёт солдата от лошадей.', 'Наше допущение.', LAB('222')) } },
+        { t: 34, face: 'groom', does: { act: 'talk', with: 'groom', goal: 'Отвезти донесение императору, во дворец.', note: ours('Велит седлать.', 'Наше допущение; сама весть — Сегюр, т. II, с. 56—57.', SEGUR('56–57')) } },
+        { t: 50, does: 0 }] },
+      groom: { steps: [
+        { t: 0, does: 0 },
+        { t: 24, by: [[19.9, -38.35], [15.0, -38.5], [10.1, -38.55]], face: 'aide', does: { act: 'listen', with: 'aide', note: ours('Слушает приказ.', 'Наше допущение.', LAB('222')) } },
+        { t: 50, by: [[15.0, -38.5], [19.9, -38.35], [20.3, -39.05]], does: { act: 'make', holds: 'none', note: ours('Поправляет сбрую.', 'Лошади под липами — p. 222; работа наша.', LAB('222')) } }] },
+    } },
+] };
+
+/* ———— Maloyaroslavets, the evening of 12 (24) October ———— */
+const EVENING = 'Час, место и порядок — наши.';
+const SOLDIER_1812 = NOBODY + 'Мундир — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314). ', SOLDIER_AT: Provenance = at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»');
+const konovnitsyn: Figure = { id: 'konovnitsyn', space: 'gate', dress: 'general-1812', pose: 'stand', at: [-5.1, 3.2], turn: -20, height: 1.76,
+  note: once('Коновницын: ему Кутузов поручил очистить город.', 'Лицо, рост и приметы — по портрету эпохи (см. «Облик +»). «Призвав Коновницына, фельдмаршал сказал ему…» — Михайловский-Данилевский, ч. 3, с. 290. Генеральский мундир — по листу Висковатова (ч. 10, рис. 1307). ' + EVENING, MD3('290'), at('viskovatov-10', 'рис. 1307 «Штаб-офицер и генерал гренадерских полков, 1807–1811»')) };
+const LOG: [number, number] = [-7.08, 27.45];
+const wounded: Figure = { id: 'wounded', space: 'gate', dress: 'grenadier-1812', pose: 'sit', at: LOG, turn: 99, height: 1.7, years: 24, wears: { hat: 'bare', kit: 'off', bound: ['head'] },
+  note: ours('Раненый: его вывели из города к огню.', SOLDIER_1812 + '«В нашей и неприятельской армии выбыло из строя тысяч по пяти» — Михайловский-Данилевский, ч. 3, с. 290. Этот человек и его рана — наши.', MD3('290'), SOLDIER_AT) };
+const comrade: Figure = { id: 'comrade', space: 'gate', dress: 'grenadier-1812', pose: 'stand', at: [-6.0, 26.75], turn: 57, height: 1.74, years: 33, wears: { hat: 'forage', kit: 'off', bound: ['arm'] },
+  note: ours('Солдат того же полка: он вывел раненого.', SOLDIER_1812 + 'Утомлённых сражением сменял к ночи 8-й корпус — Михайловский-Данилевский, ч. 3, с. 290. Этот человек наш.', MD3('290'), SOLDIER_AT) };
+
+const maloyaroslavets: Tales = { people: [konovnitsyn, wounded, comrade], stories: [
+  { id: 'order', round: 100,
+    tells: once('Кутузова упрашивают уйти из-под пуль, он не слушает. Он зовёт Коновницына и просит его очистить город.', '«Тщетно упрашивали его удалиться из-под выстрелов» — ч. 3, с. 288; приказ Коновницыну и слова — с. 290. По книге это было до того, как в город пошёл 8-й корпус; здесь минуты сжаты. ' + EVENING, MD3('288, 290')),
+    cast: {
+      'staff-1': { steps: [
+        { t: 0, does: 0 },
+        { t: 24, face: [-4.75, -4.85], does: { act: 'wait', with: 'konovnitsyn', note: ours('Замолкает: фельдмаршал отдаёт приказ.', EVENING, MD3('290')) } },
+        { t: 66, face: 'kutuzov', does: 0 }] },
+      kutuzov: { steps: [
+        { t: 0, does: 0 },
+        { t: 22, face: [-4.75, -4.85], does: { act: 'talk', with: 'konovnitsyn', says: '«Ты знаешь, как я тебя берегу и всегда упрашиваю не кидаться в огонь, но теперь прошу тебя очистить город».', note: once('Просит Коновницына взять город.', 'Михайловский-Данилевский, ч. 3, с. 290; орфография современная.', MD3('290')) } },
+        { t: 48, does: { act: 'look-out', with: 'konovnitsyn', note: ours('Смотрит ему вслед.', 'Наше допущение.', MD3('290')) } },
+        { t: 64, face: [-2, -60], does: 0 }] },
+      konovnitsyn: { steps: [
+        { t: 0, does: { act: 'look-out', at: [-2, -40], note: ours('Ждёт с войсками у дороги.', EVENING, MD3('290')) } },
+        { t: 8, by: [[-4.9, -1.2], [-4.75, -4.85]], face: 'kutuzov', does: { act: 'listen', with: 'kutuzov', goal: 'Повести пехотную дивизию в горящий город.', note: once('Слушает приказ.', 'С. 290.', MD3('290')) } },
+        { t: 48, by: [[-4.9, -1.2], [-4.2, 3.4]], face: [-1.4, -8], does: { act: 'signal', at: [-1.4, -8], note: ours('Подаёт знак: вперёд, в город.', 'Коновницын «повёл с собою» дивизию и «оттеснил французов» — с. 290; жест наш.', MD3('290')) } },
+        { t: 82, by: [[-5.1, 3.2]] }] },
+    } },
+  { id: 'charge', round: 88,
+    tells: ours('Канонир бегом несёт заряд от повозки к крайнему орудию. Его ждут: у заставы может показаться неприятель.', 'Козен велел зарядить четыре орудия картечью и «до конца сражения не дозволял неприятелю показываться из заставы» — ч. 3, с. 287. Кто подносил заряды и как, не записано.', MD3('287')),
+    cast: {
+      'carrier-1': { pose: 'walk', steps: [
+        { t: 0, face: [8.2, 11], does: { act: 'pick', note: ours('Берёт заряд с повозки.', 'Наше допущение.', MD3('287')) } },
+        { t: 13, by: [[7.6, 3.0], [7.9, -8.2], [8.5, -10.9]], face: 'gunner-4-1', does: { act: 'carry', holds: 'charge', with: 'gunner-4-1', note: ours('Несёт картечь к орудию и отдаёт канониру.', 'Картечь — с. 287; этот канонир наш.', MD3('287')) } },
+        { t: 42, does: { act: 'wait', with: 'gunner-4-1', note: ours('Переводит дух.', 'Наше допущение.', MD3('287')) } },
+        { t: 52, by: [[7.9, -8.2], [7.6, 3.0], [7.4, 8.4]] }] },
+      'gunner-4-1': { steps: [
+        { t: 0, does: 0 },
+        { t: 26, face: [8.5, -10.9], does: { act: 'wait', with: 'carrier-1', note: ours('Торопит: скорее!', 'Наше допущение.', MD3('287')) } },
+        { t: 42, face: [9.8, -13], does: { act: 'make', holds: 'charge', note: ours('Готовит заряд к стволу.', 'Наше допущение; картечь — с. 287.', MD3('287')) } },
+        { t: 62, face: [9.8, -54], does: { act: 'look-out', at: [0, -34], note: ours('Следит за заставой.', '«…не дозволял неприятелю показываться из заставы» — с. 287.', MD3('287')) } }] },
+    } },
+  { id: 'wounded', round: 108,
+    tells: ours('Раненого вывели из города к чужому огню. Товарищ поит его, а солдат у костра делится хлебом.', 'Потери — «тысяч по пяти» с каждой стороны, перестрелка «вокруг обгорелых труб» до одиннадцатого часа — ч. 3, с. 290; биваки у города — с. 292. Эти трое и их встреча — наши.', MD3('290, 292')),
+    cast: {
+      wounded: { pose: 'sit', steps: [
+        { t: 0, does: { act: 'doze', note: ours('Клонит в сон у тепла.', 'Наше допущение; ночь была тёплая — с. 292.', MD3('292')) } },
+        { t: 22, does: { act: 'drink', holds: 'charka', note: ours('Пьёт, что дал товарищ.', 'Наше допущение.', MD3('290')) } },
+        { t: 58, does: { act: 'eat', holds: 'bread', note: ours('Ест чужой хлеб.', 'Наше допущение.', MD3('292')) } },
+        { t: 88, does: { act: 'listen', with: 'comrade', note: ours('Слушает пальбу и товарища.', 'Перестрелка длилась до одиннадцатого часа — с. 290.', MD3('290')) } }] },
+      comrade: { steps: [
+        { t: 0, does: { act: 'look-out', with: 'wounded', note: ours('Смотрит, не хуже ли ему.', 'Наше допущение.', MD3('290')) } },
+        { t: 14, does: { act: 'hand', holds: 'charka', with: 'wounded', note: ours('Подаёт ему чарку.', 'Наше допущение.', MD3('290')) } },
+        { t: 30, by: [[-5.0, 24.0], [-4.6, 21.0]], face: [-2, -40], does: { act: 'look-out', at: [-2, -40], mind: 'Там его полк.', note: ours('Выходит к дороге посмотреть на город.', 'Перестрелка «посреди пламени» — с. 290; этот человек наш.', MD3('290')) } },
+        { t: 68, by: [[-5.0, 24.0], [-6.0, 26.75]], face: 'wounded', does: { act: 'talk', with: 'wounded', note: ours('Рассказывает: полки в городе сменяют.', '8-й корпус шёл «сменить утомлённые сражением войска» — с. 290.', MD3('290')) } },
+        { t: 96, does: 0 }] },
+      'bivouac-4': { steps: [
+        { t: 0, does: 0 },
+        { t: 44, by: [[-7.3, 26.1], [-6.6, 26.3]], face: LOG, does: { act: 'hand', holds: 'bread', with: 'wounded', note: ours('Делится хлебом.', 'Наше допущение.', MD3('292')) } },
+        { t: 64, by: [[-7.3, 26.1], [-8.35, 26.56]], does: 0 }] },
+    } },
+] };
+
+export const STORIES: Readonly<Record<string, Tales>> = { 'tarutino-1812': tarutino, 'fili-1812': fili, 'poklonnaya-1812': poklonnaya,
+  'petrovsky-1812': petrovsky, 'maloyaroslavets-1812': maloyaroslavets };

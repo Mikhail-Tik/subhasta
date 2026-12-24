@@ -24,7 +24,7 @@ import { pictureCanvas, pictureGeometry } from './pictures';
 import { EYE, roomCamera, spring, type Bounds } from './camera';
 import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
-import { buildPeople, DRESSES, inScene, SEAT } from './people';
+import { buildPeople, DRESSES, inScene, onTheirFloors, SEAT } from './people';
 import { createHeed, heedIn, heedLine, heeds } from './heed';
 import { createOverheard } from './overheard';
 import { likenessOf } from './likeness';
@@ -88,7 +88,8 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
   catch (e) { lifetime.abort(); loan.giveBack(); throw placeBuildError(e); }
 }
 
-function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController, near: Neighbour[] = []) {
+function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController, near: Neighbour[] = []) {
+  const data = onTheirFloors(given);
   const title = document.title;
   document.title = `${data.title} · ${yearLabel(data.year)} | ${PRODUCT_NAME}`;
   const host = document.createElement('section');
@@ -632,7 +633,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /* the people of the scene answer a touch too (who.ts): a click on a figure opens its card — who it is and on what ground — and
      the scene's clock runs on. A figure is seen as the scene draws it (its own space, or any outdoor space from outdoors) and
      not through a wall. */
-  const seenNow = (f: Figure): boolean => f.space === state.space || (spaceOf(state.space).kind !== 'interior' && spaceOf(f.space).kind !== 'interior');
+  const seenNow = (f: Figure): boolean => f.space === state.space || !!spaceOf(state.space).sees?.includes(f.space) || (spaceOf(state.space).kind !== 'interior' && spaceOf(f.space).kind !== 'interior');
   const whoAt = (e: PointerEvent, walls: boolean): Figure | null => {
     const all = data.people;
     if (!all?.length) return null;
@@ -794,7 +795,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
     shafts.tick(seconds);
     sky.follow(camera);
-    const drawn = new Set(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id));
+    const drawn = new Set(spaceOf(state.space).kind === 'interior' ? spaceOf(state.space).sees ?? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id));
     /* where the viewer stands, for those who may notice: on foot only — in flight, on the way in and with a thing before the eye
        no one is looked at */
     if (heed) {

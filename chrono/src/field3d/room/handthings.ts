@@ -8,6 +8,7 @@ import { STUFF, type Stuff } from './cloth';
 import { painted, TSAR, TSARINA } from './painted';
 
 export interface HandThing { g: THREE.BufferGeometry; color: number; on: 'left' | 'right' | 'chest'; stuff: Stuff }
+const H = Math.PI / 2;
 type P3 = readonly [number, number, number];
 
 /** what is in the hand where the scene does not say */
@@ -71,6 +72,9 @@ export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c): HandThing[] 
       break; }
     case 'paper': sheet(0.2, 0.28, 0.02, 0xe6dfca, [0, 1.24, -0.38], -0.75); break;
     case 'newspaper': sheet(0.56, 0.42, 0.07, 0xd9d2bf, [0, 1.27, -0.42], -0.42, 0.002); break;
+    /* 2.30: a round of canister: a tin of shot on its wooden foot, tied to a linen bag of powder; held across the breast */
+    case 'charge': put('chest', new THREE.CylinderGeometry(0.047, 0.047, 0.13, 16).rotateZ(H), [0.088, 1.155, -0.3], 0x8f9092, STUFF.metal); put('chest', new THREE.CylinderGeometry(0.0475, 0.0475, 0.018, 16).rotateZ(H), [0.014, 1.155, -0.3], 0x7a5a36);
+      put('chest', new THREE.CapsuleGeometry(0.044, 0.09, 5, 14).rotateZ(H), [-0.075, 1.153, -0.3], 0xd6cdb8, STUFF.linen); put('chest', new THREE.TorusGeometry(0.042, 0.005, 6, 16).rotateY(H), [-0.002, 1.155, -0.3], 0x5a4632); break;
     case 'icon': put('chest', new THREE.BoxGeometry(0.31, 0.38, 0.028).rotateX(0.12), [0, 1.265, -0.345], 0xb89a4c, STUFF.metal); put('chest', new THREE.BoxGeometry(0.22, 0.28, 0.008).rotateX(0.12), [0, 1.267, -0.362], 0x6a3a1e);
       put('chest', new THREE.SphereGeometry(0.042, 14, 8).scale(1, 1.25, 0.14), [0, 1.315, -0.361], 0xb07a4c); put('chest', new THREE.TorusGeometry(0.058, 0.007, 6, 20), [0, 1.32, -0.359], 0xc9a24a, STUFF.metal); put('chest', new THREE.SphereGeometry(0.08, 12, 8).scale(1, 0.95, 0.09), [0, 1.2, -0.369], 0x5a1f22); break;
     case 'portrait': case 'portrait-lady': {

@@ -19,6 +19,8 @@
    конину, а у ног у них лежали кашемировые шали, сибирские меха и персидская парча (Сегюр, т. II, с. 59). Где был сад, его
    беседка, грот и изгороди — наши. */
 
+import { FRONT_BLOCKS, PALACE_FRONT, PORCH } from './petrovsky-front-1812';
+import { GOST, PALACE_BODY, ROOM_CLUTTER, ROOM_FABRIC, ROOM_ITEMS, ROOM_NOTE, ROOM_PEOPLE } from './petrovsky-room-1812';
 import type { FabricPart, RoomScene, Sourced, SkylineItem, V2 } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
 
@@ -174,18 +176,33 @@ const pavilion: FabricPart[] = [
   { kind: 'box', at: [1.5, -0.02, -30.5], size: [5.2, 0.05, 1.4], material: 'earth', tint: 0x5a4632 },
   { kind: 'box', at: [1.5, -0.02, -34.5], size: [5.2, 0.05, 1.4], material: 'earth', tint: 0x5a4632 },
 ];
+/* H-26: the awning: two halves of canvas over a ridge pole along the table's long side, its hem turned down, four poles and two ridge posts, the ropes to
+   their pegs; turned with the table */
+const awning: FabricPart[] = (() => {
+  const T = 40, c = Math.cos(T * D2R), s = Math.sin(T * D2R), put = (lx: number, lz: number): [number, number] => [TABLE.x - 0.35 + lx * c + lz * s, TABLE.z - 0.35 - lx * s + lz * c];
+  const L = 4.6, D = 1.75, EAVE = 2.18, RIDGE = 2.72, out: FabricPart[] = [];
+  const box = (lx: number, lz: number, y: number, w: number, h: number, d: number, material: FabricPart['material'], tint: number): void => { const [x, z] = put(lx, lz); out.push({ kind: 'box', at: [x, y, z], size: [w, h, d], turn: T, material, tint }); };
+  /* each slope in seven steps no higher than the cloth is thick: it reads as one sagging sheet */
+  const N = 14, tone = [0xb9ae92, 0xb4a98d];
+  for (const side of [-1, 1]) for (let i = 0; i < N; i++) {
+    const u = (i + 0.5) / N, sag = 0.07 * Math.sin(u * Math.PI);
+    box(0, side * D * u, RIDGE - (RIDGE - EAVE) * u - sag, L, 0.045, D / N + 0.012, 'cloth', tone[i % 2 ? 1 : 0]!);
+  }
+  for (const side of [-1, 1]) box(0, side * (D + 0.01), EAVE - 0.13, L, 0.17, 0.018, 'cloth', 0xa99e82);
+  for (const x of [-L / 2 + 0.06, L / 2 - 0.06]) for (const z of [-D + 0.04, 0, D - 0.04]) { const [px, pz] = put(x, z); out.push({ kind: 'cylinder', at: [px, 0, pz], size: [0.05, z ? EAVE : RIDGE + 0.06, 0.05], material: 'timber', tint: 0x7a6040 }); }
+  return out;
+})();
 /** a point of the palace in its own axes: u along its front (south-west to north-east), n out of its front towards the camp */
 const PAL = (u: number, n: number, y: number): [number, number, number] => [-38 + (u + n) * Math.SQRT1_2, y, -38 + (n - u) * Math.SQRT1_2];
 /** the domes are green on Martens's sheet */
 const DOME = 0x6f8a6a;
-/** a window's dark panes */
-const WINDOW = 0x2c3034;
 const fabric: FabricPart[] = [
   { kind: 'box', at: [0, -0.06, 0], size: [500, 0.05, 500], material: 'grass' },
   /* the palace behind, north-west, its front to the camp: a long body; over its middle a drum and a broad dome with a lantern; at
      either side of it a square tower crowned by a drum and a small dome; at either end a round tower with corbels and merlons
      instead of a roof; two tall gate pillars before it. The outline is Martens's (7 October 1812), the measures are ours */
-  { kind: 'box', at: [-38, 0, -38], size: [44, 13, 16], turn: 45, material: 'brick' },
+  /* H-26: the body is cut where the emperor's room is, its three windows are open to the light */
+  ...PALACE_BODY, ...ROOM_FABRIC,
   { kind: 'box', at: [...PAL(0, 0, 13.1)], size: [44.4, 0.5, 16.4], turn: 45, material: 'stone', tint: 0xe8e1d2 },
   { kind: 'cylinder', at: [-38, 13, -38], size: [13, 6, 13], material: 'brick' },
   { kind: 'cylinder', at: [-38, 18.6, -38], size: [13.8, 0.5, 13.8], material: 'stone', tint: 0xe8e1d2 },
@@ -193,31 +210,28 @@ const fabric: FabricPart[] = [
   { kind: 'cylinder', at: [-38, 25.4, -38], size: [2.6, 2.6, 2.6], material: 'brick' },
   { kind: 'dome', at: [-38, 28, -38], size: [2.9, 1.5, 2.9], material: 'roof', tint: DOME },
   { kind: 'cone', at: [-38, 29.4, -38], size: [0.4, 2.6, 0.4], material: 'iron' },
-  /* the front's two rows of windows in white surrounds, the three tall arches of the entrance under the dome, the drum's windows
+  /* H-26: the front in its Gothic dress: pointed windows, bands of white stone, the porch on its jug pillars (petrovsky-front-1812.ts); the drum's windows
      (their number and size ours; Martens shows two storeys of arched openings) */
-  ...[-18, -15.5, -13, -10.5, -8, -5.5, 5.5, 8, 10.5, 13, 15.5, 18].flatMap((u) => [3.4, 8.6].flatMap((y): FabricPart[] => [
-    { kind: 'box', at: PAL(u, 8, y - 1.4), size: [1.7, 2.8, 0.1], turn: 45, material: 'stone', tint: 0xe8e1d2 },
-    { kind: 'box', at: PAL(u, 8.04, y - 1.2), size: [1.2, 2.4, 0.1], turn: 45, material: 'stone', tint: WINDOW },
-  ])),
-  ...[-2.7, 0, 2.7].flatMap((u): FabricPart[] => [
-    { kind: 'box', at: PAL(u, 8, 0), size: [2.3, 5.6, 0.1], turn: 45, material: 'stone', tint: 0xe8e1d2 },
-    { kind: 'box', at: PAL(u, 8.04, 0), size: [1.8, 5.2, 0.1], turn: 45, material: 'stone', tint: WINDOW },
-    { kind: 'box', at: PAL(u, 8, 7.2), size: [1.7, 2.8, 0.1], turn: 45, material: 'stone', tint: 0xe8e1d2 },
-    { kind: 'box', at: PAL(u, 8.04, 7.4), size: [1.2, 2.4, 0.1], turn: 45, material: 'stone', tint: WINDOW },
-  ]),
-  ...Array.from({ length: 10 }, (_, i): FabricPart => {
-    const a = (i / 10) * Math.PI * 2;
-    return { kind: 'box', at: [-38 + Math.sin(a) * 6.45, 14.3, -38 + Math.cos(a) * 6.45], size: [1.2, 3, 0.3], turn: (a * 180) / Math.PI, material: 'stone', tint: WINDOW };
-  }),
+  ...PALACE_FRONT,
+  ...Array.from({ length: 10 }, (_, i): FabricPart[] => {
+    const a = (i / 10) * Math.PI * 2, turn = (a * 180) / Math.PI, spot = (side: number, out: number, y: number): [number, number, number] => [-38 + Math.sin(a) * out + Math.cos(a) * side, y, -38 + Math.cos(a) * out - Math.sin(a) * side];
+    return [{ kind: 'box', at: spot(0, 6.45, 14.3), size: [1.2, 3, 0.3], turn, material: 'iron', tint: 0x39444c }, ...[-0.72, 0.72].map((d): FabricPart => ({ kind: 'box', at: spot(d, 6.5, 14.1), size: [0.24, 3.3, 0.42], turn, material: 'stone', tint: 0xe8e1d2 })),
+      ...[-0.3, 0, 0.3].map((d): FabricPart => ({ kind: 'box', at: spot(d, 6.6, 14.3), size: [0.05, 3, 0.05], turn, material: 'timber', tint: 0xcfc8b8 })), ...[15.05, 15.8, 16.55].map((y): FabricPart => ({ kind: 'box', at: spot(0, 6.6, y), size: [1.2, 0.05, 0.05], turn, material: 'timber', tint: 0xcfc8b8 })),
+      { kind: 'box', at: spot(0, 6.5, 14.0), size: [1.9, 0.18, 0.5], turn, material: 'stone', tint: 0xe8e1d2 }, { kind: 'cylinder', at: spot(0, 6.42, 17.1), size: [1.7, 0.5, 0.7], turn, material: 'stone', tint: 0xe8e1d2 }, { kind: 'cone', at: spot(0, 6.42, 17.6), size: [1.4, 0.75, 0.6], turn, material: 'stone', tint: 0xe8e1d2 }];
+  }).flat(),
   ...[-10, 10].flatMap((u): FabricPart[] => [
-    { kind: 'box', at: PAL(u, 5.6, 0), size: [4.4, 18, 4.4], turn: 45, material: 'brick' },
+    { kind: 'box', at: PAL(u, 5.6, u > 0 ? 13 : 0), size: [4.4, u > 0 ? 5 : 18, 4.4], turn: 45, material: 'brick' },
     { kind: 'cylinder', at: PAL(u, 5.6, 18), size: [3.7, 2.4, 3.7], material: 'brick' },
+    /* H-26: the towers' white bands, a pointed blind window on each face to the camp */
+    ...[13.35, 17.6].map((y): FabricPart => ({ kind: 'box', at: PAL(u, 5.6, y), size: [4.7, 0.3, 4.7], turn: 45, material: 'stone', tint: 0xe8e1d2 })), { kind: 'cylinder', at: PAL(u, 5.6, 20.1), size: [4.1, 0.3, 4.1], material: 'stone', tint: 0xe8e1d2 },
+    { kind: 'box', at: PAL(u, 7.8, 14.3), size: [1.5, 2.2, 0.12], turn: 45, material: 'stone', tint: 0xe8e1d2 }, { kind: 'box', at: PAL(u, 7.84, 14.45), size: [0.9, 1.9, 0.12], turn: 45, material: 'iron', tint: 0x39444c }, { kind: 'cone', at: PAL(u, 7.8, 16.5), size: [1.5, 0.8, 0.2], turn: 45, material: 'stone', tint: 0xe8e1d2 },
     { kind: 'dome', at: PAL(u, 5.6, 20.4), size: [3.9, 2.6, 3.9], material: 'roof', tint: DOME },
     { kind: 'cone', at: PAL(u, 5.6, 22.9), size: [0.5, 2.2, 0.5], material: 'iron' },
   ]),
   ...[-22, 22].flatMap((u): FabricPart[] => [
     { kind: 'cylinder', at: PAL(u, 0, 0), size: [7, 16.4, 7], material: 'brick' },
     { kind: 'cylinder', at: PAL(u, 0, 16.2), size: [8, 1.1, 8], material: 'brick' },
+    ...[0.75, 6.02, 6.62, 12.7, 15.9].map((y): FabricPart => ({ kind: 'cylinder', at: PAL(u, 0, y), size: [7.36, 0.2, 7.36], material: 'stone', tint: 0xe8e1d2 })),
     ...Array.from({ length: 12 }, (_, i): FabricPart => {
       const a = (i / 12) * Math.PI * 2, [x, , z] = PAL(u, 0, 0);
       return { kind: 'box', at: [x + Math.sin(a) * 3.65, 17.3, z + Math.cos(a) * 3.65], size: [1.05, 1.3, 0.6], turn: (a * 180) / Math.PI, material: 'brick' };
@@ -234,6 +248,8 @@ const fabric: FabricPart[] = [
     const c = Math.cos(40 * D2R), s = Math.sin(40 * D2R), lx = sx * 0.5, lz = sz * 0.33;
     return { kind: 'box', at: [TABLE.x + lx * c + lz * s, 0, TABLE.z - lx * s + lz * c], size: [0.04, TABLE.h - 0.04, 0.04], material: 'timber' };
   }),
+  /* H-26: a sheet of tent canvas on poles over the table, so that the map does not lie in the rain (ours) */
+  ...awning,
   ...pavilion,
 ];
 
@@ -268,10 +284,13 @@ export const petrovsky1812: RoomScene = {
     'Ф.-П. де Сегюр, т. II, с. 53—55; путь из Кремля — Михайловский-Данилевский, ч. 2, с. 543—544.',
     at('segur-1826', 't. II, p. 53–55'), at('md-1840', 'ч. 2, с. 543–544')),
   spaces: [
-    { id: 'court', name: 'Перед Петровским дворцом', kind: 'yard', bounds: [-30, 48, -24, 50], ceiling: 14,
-      blocks: [[TABLE.x - 0.7, TABLE.x + 0.7, TABLE.z - 0.7, TABLE.z + 0.7], [FURS.x - 0.45, FURS.x + 0.45, FURS.z - 0.45, FURS.z + 0.45],
+    { id: 'court', name: 'Перед Петровским дворцом', kind: 'yard', bounds: [-37, 48, -37, 50], ceiling: 14,
+      /* H-26: one may walk up to the palace; the garden beyond its wing is a place of its own */
+      blocks: [...FRONT_BLOCKS, [-12.5, 48, -37, -24], ...[-7, 7].map((u): [number, number, number, number] => { const [x, , z] = PAL(u, 36, 0); return [x - 1, x + 1, z - 1, z + 1]; }), [TABLE.x - 0.7, TABLE.x + 0.7, TABLE.z - 0.7, TABLE.z + 0.7], [FURS.x - 0.45, FURS.x + 0.45, FURS.z - 0.45, FURS.z + 0.45],
         [LOOT.x - 0.7, LOOT.x + 0.7, LOOT.z - 0.7, LOOT.z + 0.7], [LOOT_2.x - 0.5, LOOT_2.x + 0.5, LOOT_2.z - 0.5, LOOT_2.z + 0.5]],
-      eye: [-7.5, 1.7, -5.2], aim: [40, 3, 38], fov: 52, doors: [{ to: 'garden', at: [6, -23.4], label: 'В английский сад, к беседке штаба' }] },
+      eye: [-7.5, 1.7, -5.2], aim: [40, 3, 38], fov: 52, doors: [{ to: 'garden', at: [6, -23.4], label: 'В английский сад, к беседке штаба' }, { to: 'gostinaya', at: PORCH, label: 'Во дворец, в комнату Наполеона' }] },
+    /* H-26: the blue drawing room on the first floor over the ground, where he slept */
+    GOST,
     /* B-54: the English garden by the north-east wing (its plan: ours) */
     { id: 'garden', name: 'Английский сад у дворца', kind: 'yard', bounds: [-12, 27, -58, -22], ceiling: 14,
       blocks: [
@@ -295,6 +314,8 @@ export const petrovsky1812: RoomScene = {
     measure: yes('«Вот, окружён своей дубравой, / Петровский замок» — так Пушкин видит дворец, где Наполеон пережидал пожар.',
       at('pushkin-onegin-1874', 'гл. VII, строфа XXXVII, с. 197')),
     reconstructed: [
+      ROOM_NOTE,
+      'Фасад: красный кирпич, белый камень, стрельчатые окна и пузатые столбы крыльца — общий рисунок дворца М. Ф. Казакова, каким он дошёл до нас после восстановления; число окон, размеры и узор поясов — наши.',
       'Силуэт дворца — по акварели Х. фон Мартенса (7 октября 1812 года): купол с фонарём, две башни с главами, зубчатые круглые башни по краям, столбы ворот. Размеры, кирпичный цвет стен и белые карнизы — наши: на миниатюре цвета стен не различить, зелёные главы — по ней.',
       'Где стоял Наполеон, когда смотрел на город, не записано: Сегюр говорит лишь, что он «обратил первые взгляды на Москву». Стол, караул и место — наши.',
       'Москва поставлена по пеленгу и расстоянию от дворца: Кремль — в 6,7 км (137°); точка дворца — справочная, до километра.',
@@ -308,6 +329,7 @@ export const petrovsky1812: RoomScene = {
     ],
   },
   items: [
+    ...ROOM_ITEMS,
     {
       id: 'spyglass', name: 'Подзорная труба', shape: 'pokl-spyglass', space: 'court', at: [TABLE.x - 0.2, TABLE.h + 0.004, TABLE.z + 0.1], turn: 130,
       lenses: ['history', 'science'], feel: 'metal',
@@ -506,6 +528,14 @@ export const petrovsky1812: RoomScene = {
     { id: 'segur-1826', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Philippe-Paul de Ségur', year: 1826,
       title: 'Histoire de Napoléon et de la grande-armée pendant l\'année 1812. T. II. Paris: Baudouin frères, 1826 (кн. VIII, гл. VI—VII)',
       url: 'https://archive.org/details/histoiredenapo02sg', note: 'Сегюр — адъютант Наполеона в походе. Цитаты — в переводе редакции.' },
+    { id: 'constant-1830', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Louis Constant Wairy', year: 1830,
+      title: 'Mémoires de Constant, premier valet de chambre de l\'empereur, sur la vie privée de Napoléon. T. V. Paris: Ladvocat, 1830',
+      url: 'https://archive.org/details/mmoiresdeconst05wairuoft', note: 'Констан Вери — первый камердинер Наполеона. Записки обработаны издателем: историки берут их с осторожностью. Цитаты — в переводе редакции.' },
+    { id: 'caulaincourt-1935', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Armand de Caulaincourt', year: 1935,
+      title: 'With Napoleon in Russia: The Memoirs of General de Caulaincourt, Duke of Vicenza. New York: William Morrow, 1935',
+      url: 'https://archive.org/details/in.ernet.dli.2015.58850', note: 'Коленкур — обер-шталмейстер Наполеона, до 1811 года посол в Петербурге. Пересказ редакции по английскому изданию.' },
+    { id: 'mos-petrovsky', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'Официальный сайт мэра Москвы', year: 2025,
+      title: 'Рассказ об экскурсии по Петровскому путевому дворцу (mos.ru)', note: 'Прочитано 24 декабря 2026 года на mos.ru. О голубой гостиной и походной кровати рассказывает экскурсовод; документа он не называет.' },
     { id: 'md-1840', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'А. И. Михайловский-Данилевский', year: 1840,
       title: 'Описание Отечественной войны 1812 года, по высочайшему повелению сочиненное. Ч. 2. СПб., 1840 (гл. XVII)',
       url: 'https://archive.org/details/opisanieotechestvennojvojny1812godapovy10',
@@ -566,6 +596,7 @@ export const petrovsky1812: RoomScene = {
         at('labaume-1814', 'p. 222')) },
   ],
   clutter: [
+    ...ROOM_CLUTTER,
     { kind: 'tent', at: [[34, -30, 0], [44, -22, 15]], tent: 'army',
       note: ours('Палатки штаба.', 'Лабом пишет, что войска стояли биваком в поле (с. 221—222), а штабы — в садах при дворцах (с. 222); эти две палатки — наше допущение.',
         at('labaume-1814', 'p. 221–222')) },
@@ -585,6 +616,15 @@ export const petrovsky1812: RoomScene = {
         at('labaume-1814', 'p. 223')) },
     { kind: 'campfire', at: [[MESS.x + 0.4, MESS.z + 2.4, 0]],
       note: ours('Костёр у столика из барабана.', 'Наше допущение по описанию лагеря у Лабома (с. 221—223).', at('labaume-1814', 'p. 221–223')) },
+    /* H-26: the fire is fed with the furniture of Moscow */
+    { kind: 'armchair-empire', at: [[7.2, 11.9, 144]],
+      note: once('Кресло красного дерева у солдатского костра.', '«…assis dans des fauteuils» («сидели в креслах») — Сегюр, т. II, с. 59, перевод редакции, о лагерях у города; вид кресла — по общему типу 1800-х годов, место наше.', at('segur-1826', 't. II, p. 59')) },
+    { kind: 'sofa-empire', at: [[9.74, 11.78, 62]],
+      note: once('Шёлковый диван посреди поля.', '«…couchés sur des canapés de soie» («лежали на шёлковых диванах») — Сегюр, т. II, с. 59, перевод редакции; вид дивана — по общему типу 1800-х годов, место наше.', at('segur-1826', 't. II, p. 59')) },
+    { kind: 'door-gilt', at: [[8.15, 12.05, 4]],
+      note: once('Золочёная дверь в огне.', 'Костры «поддерживали мебелью красного дерева, оконными рамами и золочёными дверями» — Сегюр, т. II, с. 59, перевод редакции; эта дверь наша.', at('segur-1826', 't. II, p. 59')) },
+    { kind: 'shawl-heap', at: [[10.55, 10.75, 30]],
+      note: once('Шали и меха в грязи.', 'У ног солдат «были расстелены или свалены в кучу кашемировые шали, редчайшие сибирские меха, золотые ткани Персии» — Сегюр, т. II, с. 59, перевод редакции; эта куча наша.', at('segur-1826', 't. II, p. 59')) },
     { kind: 'cart', at: [[-22, 6, 60], [28, -26, 120], [56, 35, 10], [27, 57, 300], [80, 48, 200]],
       note: once('Повозки лагеря.', '«Люди, лошади и повозки стояли биваком посреди полей» — Э. Лабом, с. 221—222, перевод редакции; повозки и их места наши.',
         at('labaume-1814', 'p. 221–222')) },
@@ -607,7 +647,7 @@ export const petrovsky1812: RoomScene = {
       at: [-1.8 + i * 1.15, -6.6 - i * 1.0] as [number, number], turn: facing([-1.8 + i * 1.15, -6.6 - i * 1.0], TOWN) + ((i * 37) % 7) - 3,
       height: 1.74 + ((i * 13) % 5) * 0.02, note: ours(GUARD_WHO[i]!, GUARD + 'Чем занят каждый — наше допущение.', ...GUARD_AT()),
     })),
-    { id: 'sentry', space: 'court', dress: 'fr-guard-grenadier', pose: 'walk', at: [-12, 9], path: [[-12, 9], [10, 12]], height: 1.76,
+    { id: 'sentry', space: 'court', dress: 'fr-guard-grenadier', pose: 'walk', at: [-12, 9], path: [[-12, 9], [2.6, 11.4]], height: 1.76,
       note: ours('Часовой обходит двор дворца, где ночует император.', GUARD, ...GUARD_AT()) },
     /* the refugees on the road at daybreak: two men in the shafts, one pushing behind, one resting with his bundle (Labaume, p. 214) */
     ...([[2.7, -0.42], [2.7, 0.42], [-1.9, 0]] as [number, number][]).map(([d, side], i) => {
@@ -630,15 +670,16 @@ export const petrovsky1812: RoomScene = {
     ...[0, 1, 2].map((k) => {
       const a = 2.2 + k * 1.5, x = MESS.x + 0.4 + Math.cos(a) * 1.4, z = MESS.z + 2.4 + Math.sin(a) * 1.4;
       return { id: `mess-${k + 1}`, space: 'court', dress: 'fr-guard-grenadier' as const, pose: (k === 1 ? 'stand' : 'sit') as 'stand' | 'sit', at: [x, z] as [number, number],
-        turn: facing([x, z], [MESS.x + 0.4, MESS.z + 2.4]), height: 1.72 + k * 0.03,
+        turn: facing([x, z], [MESS.x + 0.4, MESS.z + 2.4]), height: 1.72 + k * 0.03, ...(k === 0 ? { wears: { kit: 'off' as const } } : {}),
         note: ours(MESS_WHO[k]!, GUARD + 'Чем занят каждый — наше допущение. ' + 'Едят с фарфора и пьют из серебра, принесённых из города, — Э. Лабом, с. 223; эти люди и их костёр наши.', at('labaume-1814', 'p. 223'), ...GUARD_AT()) };
     }),
     /* B-54: in the staff's garden: an officer reading at the pavilion's steps, a soldier with the horses under the limes */
     { id: 'aide', space: 'garden', dress: 'fr-general', pose: 'read', at: [PAV.x + 0.7, PAV.z + 3.7], turn: facing([PAV.x + 0.7, PAV.z + 3.7], [PAV.x + 3, PAV.z + 12]), height: 1.73,
       note: ours('Офицер штаба читает донесение у ступеней китайской беседки: здесь его штаб пережидает дождь.',
         STAFF + 'Что штабы жили в китайских беседках и гротах садов, пишет Лабом (с. 222); кто жил в этой беседке, не записано.', at('musee-general', 'Inv. Ca 14; P 601.1'), at('labaume-1814', 'p. 222')) },
-    { id: 'groom', space: 'garden', dress: 'fr-guard-grenadier', pose: 'work', at: [17.6, -37.2], turn: facing([17.6, -37.2], [19.4, -40]), height: 1.71,
+    { id: 'groom', space: 'garden', dress: 'fr-guard-grenadier', pose: 'work', at: [20.3, -39.05], turn: facing([20.3, -39.05], [20.45, -40.1]), height: 1.71,
       note: ours('Солдат задаёт корм лошади, привязанной под липой.', GUARD + 'Лошади под липами — Лабом, с. 222; кто за ними ходил, не записано.', ...GUARD_AT(), at('labaume-1814', 'p. 222')) },
+    ...ROOM_PEOPLE,
   ],
   weather: { cover: 0.92, falls: { kind: 'rain', k: 0.7 }, haze: 0.08, wind: { k: 0.8 },
     note: once('Дождь «лил потоком», над горящей Москвой — ветер равноденствия.',

@@ -11,7 +11,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Act, Dress, Figure, Holds, Pose, Wears } from '../../types/sandbox';
+import type { Act, Dress, Figure, Holds, Pose, RoomScene, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
 import { bareAt, drawnAs, gaitAt, habit, LEG, beatAt } from './gait';
 import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
@@ -23,7 +23,7 @@ import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { armOf, atDetail, band, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { armOf, atDetail, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -718,6 +718,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     /* two loops of braid on the outer side of each cuff */
     if (d.facing !== undefined && has('loops')) for (const dz of [-0.016, 0.016]) add(put(new THREE.BoxGeometry(0.006, 0.05, 0.009).translate(w[0] + side * 0.047, w[1] + 0.047, w[2] + dz)), accent, fo);
     if (L && has('armband')) add(put(limbOf([side * (out + 0.0245), 1.262, 0.003], [side * (out + 0.0295), 1.176, 0.006], [[0, 0.0565, 0.065, 0], [1, 0.0535, 0.06, 0]], { rings: 5 })), accent, up);
+    if (L && wears?.bound?.includes('arm')) for (const k of [0, 1]) add(of(STUFF.linen, put(limbOf([side * (out + 0.026), 1.245 - 0.034 * k, 0.003], [side * (out + 0.029), 1.2 - 0.034 * k, 0.005], [[0, 0.054 * girth, 0.061 * girth, 0], [0.5, 0.0585 * girth, 0.0655 * girth, 0], [1, 0.053 * girth, 0.0605 * girth, 0]], { rings: 6 }))), 0xddd6c6, up);
     if (L && has('shield')) {
       /* a round shield, a little domed, its rim and its boss */
       const boss = fig.dress === 'rus-warrior' ? STEEL : 0x8a6a34, on = (g: THREE.BufferGeometry, c: number): void => add(of(c === boss ? STUFF.metal : STUFF.plain, put(g.rotateZ(Math.PI / 2).translate(w[0] - 0.055, 1.005, 0.01))), c, fo, 'fore');
@@ -780,6 +781,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   now = d.hat === 'papakha' || d.hat === 'bearskin' || d.hat === 'furcap' ? STUFF.fur : d.hat === 'wig' ? STUFF.hair : d.hat === 'helmet' ? STUFF.metal : null;
   const hat = (g: THREE.BufferGeometry, c: number) => { g.userData.hat = true; add(g, c, HEAD); };
   const cap = like?.wear?.cap && !(like.wear.cap.except ?? []).includes(fig.space) ? like.wear.cap : null;
+  if (wears?.bound?.includes('head')) { const was = now; now = STUFF.linen; bandage(seed).forEach((g, i) => add(put(g.translate(0, headY, 0)), i === 3 ? 0x7a3a2e : 0xddd6c6, HEAD)); now = was; }
   switch (cap ? 'forage' : d.hat) {
     case 'forage': {
       /* the forage cap without a peak: a band about the brow and a soft crown a little wider than it */
@@ -1017,6 +1019,12 @@ export const inScene = (scene: string | undefined, figures: readonly Figure[]): 
   const l = likenessOf(f.id);
   return l ? { ...f, height: l.height } : scene ? { ...f, id: `${scene}/${f.id}` } : f;
 });
+/** H-26: the people of a space whose floor is not the scene's zero (a palace's upper storey, a garden's lower parterre) stand on that floor: what
+ *  follows a figure reads its `depth`, how far its feet are under the zero. The scene's own data are not changed. */
+export const onTheirFloors = (scene: RoomScene): RoomScene => {
+  const floors = new Map(scene.spaces.map((s) => [s.id, s.floor ?? 0]));
+  return scene.people?.some((f) => floors.get(f.space)) ? { ...scene, people: scene.people.map((f) => (floors.get(f.space) ? { ...f, depth: (f.depth ?? 0) - floors.get(f.space)! } : f)) } : scene;
+};
 export function buildPeople(figures: Figure[], o: { year?: number; scene?: string; cold?: boolean } = {}): BuiltPeople | null {
   /* a historical person stands at the height of the record (likeness.ts), the same in every scene */
   const list = inScene(o.scene, figures.slice(0, MAX_FIGURES));

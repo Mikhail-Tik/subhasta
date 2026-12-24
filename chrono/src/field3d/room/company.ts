@@ -214,7 +214,7 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
       person, wide: woman ? SHOULDER.woman : SHOULDER.man, clock: 900 * dice(i, 0, 6), tempo: 0.92 + 0.16 * dice(i, 0, 7), me: 11 * dice(i, 0, 8), group,
       seat: knees ? 'knees' : way ?? (chair ? 'chair' : 'floor'), sit: way ? ON_GROUND[way][dice(i, 0, 16) < 0.5 ? 0 : 1]! : long && dice(i, 0, 16) < 0.5 ? LEANT : sit, low: knees ? KNEEL : way ? LEG.hip - SAT : chair ? SEAT : 0,
       down: way ? undefined : knees ? { down: KNEEL, feet: [0, 0], apart: 0.05, kneel: true } : chair ? { down: SEAT, feet: long ? [1.32 - 0.25 * dice(i, 0, 12), 1.32 - 0.25 * dice(i, 0, 13)] : [step(12), step(13)], apart } : undefined,
-      front: seen ? { yaw: seen.yaw, pitch: clamp(Math.atan2(0.93 * (seen.q.height ?? 1.7) - 1.58 * s.tall + (seen.q.depth ? -seen.q.depth : 0), seen.far), -0.25, 0.3), k: grave || !trade ? 0.86 : 0.35 } : null,
+      front: seen ? { yaw: seen.yaw, pitch: clamp(Math.atan2(0.93 * (seen.q.height ?? 1.7) - 1.58 * s.tall + (seen.q.depth ? -seen.q.depth - floor : 0), seen.far), -0.25, 0.3), k: grave || !trade ? 0.86 : 0.35 } : null,
       behind: !s.sit && about(s, 1.4).some((j) => Math.abs(to(s, souls[j]!.x, souls[j]!.z)) < 0.55), cold, still: ranked[i] ? 0.3 : 1, quiet: grave ? 0.4 : seen ? 0.65 : 1, plans, space, late: 1.1 * dice(i, 0, 14),
     };
   });
