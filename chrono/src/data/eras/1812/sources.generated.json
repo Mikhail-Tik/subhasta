@@ -1276,6 +1276,16 @@
   "host": "facsimile"
  },
  {
+  "id": "naval-chronicle-v14",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Дж. Голд (издатель)",
+  "title": "The Naval Chronicle for 1805. Vol. XIV (from July to December). London: J. Gold, 1805",
+  "year": 1805,
+  "url": "https://archive.org/details/navalchronicleco14londiala",
+  "host": "facsimile",
+  "note": "Постраничная копия тома в Internet Archive. Донесения перепечатаны из «Лондонской газеты» («Copied verbatim from the London Gazette», с. 421)."
+ },
+ {
   "id": "niles-register-1815-02-11",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Х. Найлс (издатель)",

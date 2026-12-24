@@ -1329,6 +1329,77 @@
   ]
  },
  {
+  "id": "gazette-trafalgar-collingwood-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-11-06",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Экстренная «Лондонская газета»: Нельсон «пал в час победы»",
+  "context": "6 ноября 1805 года, Лондон. В час ночи в Адмиралтейство приходят донесения вице-адмирала Коллингвуда: 21 октября, на другой день после того, как армия Макка сложила оружие у Ульма, флот Нельсона разбил у Трафальгара франко-испанский флот, а сам Нельсон убит.",
+  "excerpt": {
+   "text": "The ever to be lamented death of Vice-Admiral Lord Viscount Nelson, who, in the late conflict with the enemy, fell in the hour of victory… his Lordship received a musket ball in his left breast, about the middle of the action, and sent an Officer to me immediately with his last farewell; and soon after expired.",
+   "lang": "en",
+   "speaker": "вице-адмирал К. Коллингвуд",
+   "addressee": "секретарь Адмиралтейства У. Марсден",
+   "translation": {
+    "text": "Достойная вечной скорби смерть вице-адмирала лорда виконта Нельсона, который в недавней схватке с неприятелем пал в час победы… его светлость получил мушкетную пулю в левую сторону груди около середины боя, тотчас прислал ко мне офицера с последним прощанием и вскоре скончался.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "naval-chronicle-v14",
+   "citationDetail": "с. 422–423: «Gazette Extraordinary. November 6» — донесения, полученные в Адмиралтействе «this day, at one o'clock A.M.»; письмо «Euryalus, off Cape Trafalgar, October 22, 1805», подписано «C. Collingwood»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Адмиралтейство, Лондон",
+   "coord": {
+    "lat": 51.5056,
+    "lng": -0.1273
+   }
+  }
+ },
+ {
+  "id": "farington-massingham-gazette-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-11-07",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Норфолк: весть о Трафальгаре и смерти Нельсона приходит с почтой",
+  "context": "7 ноября 1805 года, норфолкская деревня. Художник Джозеф Фарингтон, член Королевской академии, гостит у друзей; на следующий день после выхода экстренной «Газеты» её привозит почтальон из соседнего Рафема.",
+  "excerpt": {
+   "text": "At one oClock the Postmaster at Rougham sent His Post Boy [to Massingham] with orders to stop while an extraordinary Gazette was read. It announced an engagement off Cadiz… This agreeable news was attended with the painful information of the death of Lord Nelson who was killed by a musket-ball.",
+   "lang": "en",
+   "speaker": "Дж. Фарингтон",
+   "translation": {
+    "text": "В час дня почтмейстер в Рафеме послал своего почтальона [в Массингем] с приказом задержаться, пока читают экстренную «Газету». Она возвещала о сражении у Кадиса… Эту приятную новость сопровождало горестное известие о смерти лорда Нельсона, убитого мушкетной пулей.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v3",
+   "citationDetail": "с. 123, запись «November 7» 1805 года",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Грейт-Массингем, Норфолк",
+   "coord": {
+    "lat": 52.7735,
+    "lng": 0.6642
+   }
+  }
+ },
+ {
   "id": "kutuzov-krems-whole-1805",
   "chapterId": "austerlitz",
   "date": {
@@ -1364,6 +1435,41 @@
    "kutuzov",
    "alexander-i"
   ]
+ },
+ {
+  "id": "farington-west-nelson-design-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-11-29",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "diary",
+  "headline": "Уэст начинает «Смерть Нельсона» в пару к «Смерти генерала Вулфа»",
+  "context": "29 ноября 1805 года, Лондон. Вечером к Фарингтону приходит Бенджамин Уэст, президент Королевской академии. Среди прочего он рассказывает, что уже взялся за картину о смерти Нельсона, через три недели после вести о Трафальгаре.",
+  "excerpt": {
+   "text": "He told me that Heath, the engraver, called upon him sometime since and proposed to him to paint a picture of Lord Nelson's victory & death, and that He would engrave a plate from it… The picture to be considered as a companion to that of the death of General Wolfe.—Terms had been settled between them and He had begun the design.",
+   "lang": "en",
+   "speaker": "Дж. Фарингтон (со слов Б. Уэста)",
+   "translation": {
+    "text": "Он рассказал мне, что гравёр Хит некоторое время назад зашёл к нему и предложил написать картину победы и смерти лорда Нельсона, а он сам награвирует с неё доску… Картину надлежит считать парной к «Смерти генерала Вулфа». Об условиях они уже договорились, и он начал композицию.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v3",
+   "citationDetail": "с. 127, запись «November 29» 1805 года",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  }
  },
  {
   "id": "glinka-austerlitz-eve-fires-1805",
