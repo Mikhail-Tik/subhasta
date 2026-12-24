@@ -211,6 +211,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 `data/research/v92/`: 22 editions, 20 links with labels, 7 sums of money, 21 excerpts (20 read on the page), 14 things not confirmed;
 `scenario.md` walks nine places from the barrack at Nikolskoye (7/19 Jan 1885) to the Night Café at Yale, led by a rouble.
 Never mix the branches: the strike was at Timofey's mill (Orekhovo), Ivan's pictures were paid for from Tver. Building is S-2, waits for the owner and H-1/H-2.
+- **24 Dec 2026: ChronoGlobe — the Narva Gate's statues on the people's own soft bodies (board A-26, lane A, Claude; code `23745008`, docs `3c1862ed`).**
+  Glory and the genii have a woman's trunk, neck, head, bare arms with hands and a draped chiton; the four warriors a man's body in mail, boots,
+  cloak and pointed helmet, with garland and sword; all bronze. The attic horses shine in the chariot's copper; Glory's wings open in a V. Tests 2370, walk clean.
 - **24 Dec 2026: ChronoGlobe — the Narva Gate attic as Baedeker describes it (board A-25, lane A, Claude; code `c5aa8579`, docs `291e12b5`).**
   Glory and the eight genii are winged figures raising laurel wreaths, with palm branches (were a robed post and snowman-like balls); the
   chariot has a curved car, spoked wheels, a pole, a yoke and traces (was a box on discs); all in dark beaten copper. Tests 2106, walk clean.
