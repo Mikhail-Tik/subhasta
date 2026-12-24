@@ -69,10 +69,16 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'vienna-belvedere-1759', title: 'Вена', year: 1759, engine: 'room', place: 'Вена', at: [48.1915, 16.3809] },
     { id: 'bastille-1789', title: 'Париж', year: 1789, engine: 'paris', place: 'Париж', aliases: ['notre-dame-1789'] },
     { id: 'borodino', title: 'Бородино', year: 1812, engine: 'field', place: 'Бородино',
-      /* B-62 (24 Dec): on foot at eight in the morning, when Razout's division bursts into the northern flèche (the field's phase of
-         08:00), on the Russian side of the Semyonovsky ravine looking west at the flèches: the lines and the powder smoke in view. It
-         was at 06:00 by Utitsa looking south, where a meadow and the trees showed at every hour. */
-      arrival: { date: '1812-09-07', time: '0800' }, eye: { x: 1000, z: 250, bearing: 265, tilt: 2 } },
+      /* B-66 (24 Dec): on foot among one's own — inside the northern lunette of the flèches, behind the guns of Colonel Boguslavsky's
+         artillery («картечью артиллерии… занимавшей флеши», Bogdanovich t. 2, p. 178; the lunette held 7 guns, Novitsky 1902), at
+         ten to eight: the guns face the attack, Vorontsov's grenadiers about them, and at eight Razout's division bursts in (the
+         field's phase of 08:00, Zemtsov and Popov). The two views before it stay as views: before the flèches looking west at the
+         French lines (B-62, 08:00) and by Utitsa looking south (the first, 06:00); the night of the bivouac stays on the line. */
+      arrival: { date: '1812-09-07', time: '0750' }, eye: { x: 1140, z: -37, bearing: 236, tilt: 3 },
+      views: [
+        { title: 'Перед флешами', x: 1000, z: 250, bearing: 265, tilt: 2, fov: 45 },
+        { title: 'У Утицы', x: 951, z: 1594, bearing: 205, tilt: 2, fov: 45 },
+      ] },
     { id: 'smolensk', title: 'Смоленск', year: 1812, engine: 'field', place: 'Смоленск',
       arrival: { date: '1812-08-16', time: '0930' }, eye: { x: 23, z: -965, bearing: 184, tilt: 6 } },
     { id: 'moscow', title: 'Москва', year: 1812, engine: 'field', place: 'Москва',

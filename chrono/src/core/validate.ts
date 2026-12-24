@@ -220,6 +220,8 @@ const battle = z.strictObject({
   units: z.array(z.strictObject({
     id, side: id, name: text, unitId: id.optional(), level: z.enum(['army', 'corps', 'division', 'brigade', 'regiment', 'detachment', 'battery']), arm,
     commander: text.optional(), commanderId: id.optional(), note: text.optional(),
+    /* B-66: an artillery unit's guns by its record (what its work held) */
+    guns: z.number().int().min(1).max(24).optional(),
     positions: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), date: isoDate.optional(), coord: geo, state: z.enum(['deployed', 'attacking', 'defending', 'reserve', 'withdrawing']), placed: text, evidence: evidence.optional(), provenance })).min(1),
   })),
   hq: z.array(z.strictObject({ personId: id.optional(), who: text, time: clock, timeLabel: text.optional(), date: isoDate.optional(), coord: geo, place: text, placed: text, evidence: evidence.optional(), provenance })),

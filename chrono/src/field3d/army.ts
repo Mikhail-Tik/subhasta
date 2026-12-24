@@ -195,7 +195,8 @@ export class Army {
       if (u.arm === 'artillery') {
         /* a battery that stands in a work keeps its guns close behind the parapet (5.5 m a gun); in the open, 18 m */
         const inWork = u.positions.some((q) => q.state === 'defending' && this.works.some((w) => { const l = g.toLocal(q.coord.lat, q.coord.lng); return Math.hypot(w.x - l.x, w.z - l.z) < 600; }));
-        this.battery(a, 12, 0, -60, palette, head, inWork ? 5.5 : 18);
+        /* how many guns: the record's, where it gives them (B-66: the flèches' artillery by what each work held), else 12 */
+        this.battery(a, u.guns && u.guns > 0 ? Math.min(24, Math.round(u.guns)) : 12, 0, -60, palette, head, inWork ? 5.5 : 18);
       } else if (horse) {
         const per = u.arm === 'cossacks' ? 100 : 125;
         const n = source ? Math.max(2, Math.min(48, Math.round(source.men / per))) : SCHEME_SQUADRONS[u.level];
