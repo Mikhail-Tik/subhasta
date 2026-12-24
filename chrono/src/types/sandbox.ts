@@ -38,7 +38,9 @@
    (24 Dec 2026, under the same leave): a song of the scene (`song`: who begins, who joins, where each voice is heard from, the notes it is
    sung from) and old recordings (`recordings`: heard only when asked for, each with its place, year and rights);
    a stall's trade and roof, a tent's cut (`Clutter`, H-13); additive. Schema 2.22 (24 Dec 2026, H-8): a person or a thing out
-   of a book says so (`fiction`: the book), and its card opens with it; leather boots under another dress (`Wears.feet`); additive. A module
+   of a book says so (`fiction`: the book), and its card opens with it; leather boots under another dress (`Wears.feet`); additive. Schema 2.23 (24 Dec 2026, R-16; the
+   author gave schema decisions of this kind over on 23 Dec): the furniture of a town house of 1900–1918 and a fence of upright boards
+   (`Clutter`, field3d/room/furniture.ts), four quiet wallpapers (`Material`); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -50,9 +52,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.21' as const;
-/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.22' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1) and 2.22 (R-16) only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -249,7 +251,10 @@ export type Material = 'plaster' | 'brick' | 'timber' | 'board' | 'iron' | 'copp
   /* the Baroque garden (field3d/room/baroque.ts): clipped box and yew, the raked gravel of the walks */
   | 'foliage' | 'gravel'
   /* 2.17: the backs of books on their shelves (field3d/room/textures.ts) */
-  | 'books';
+  | 'books'
+  /* 2.22: the wallpapers of a town house of the 1910s, quiet, coloured by the part's tint (textures.ts): one-colour stripes, thick paper
+     embossed in a small net, a pale ground strewn with sprigs of flowers, an embossed urn on a half-drop */
+  | 'paper-stripe' | 'paper-emboss' | 'paper-sprig' | 'paper-vase';
 /** 2.6: how the engine dresses a box as a building (field3d/room/architecture.ts): the stepped plinth, the cornice, the windows with
  *  their surrounds, the roof with its ridge, merlons on a wall, pilasters, a porch. The box stays the building's mass (and its block
  *  for walking); the dressing is drawn around it, merged into the per-material meshes (no draw a building). */
@@ -465,7 +470,19 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'bronze-garland' | 'bronze-apples' | 'bronze-still' | 'bronze-raised' | 'piano' | 'chair'
   /* 2.20: the plaster women and the painted vases of Maurice Denis's hall */ | 'caryatid' | 'vase-denis'
   /* 2.19: soldiers' arms at a bivouac: muskets with their bayonets leant together, the packs laid about them */
-  | 'arms-stack';
+  | 'arms-stack'
+  /* 2.22: the furniture of a town house of 1900–1918 (field3d/room/furniture.ts; after the inventory of the Ipatiev house and the
+     photographs of its rooms, Sokolov 1925): soft armchairs and a sofa with a fringe, chairs and armchairs with woven seats, a birch chair,
+     chairs and armchairs in red cretonne on black carved frames (one with a linen cover over its back), a «modern» armchair, a cane garden couch, a Turkish divan, an iron
+     bedstead and a folding camp bed, tables (a long dining table on carved legs, a plain oak one, a small one, round ones on a pillar and on
+     six legs, an octagonal one, a card table, one under a cloth), desks on two pedestals, on four legs and a lady's, a buffet, a low cupboard,
+     a wardrobe, a glazed bookcase, an étagère, a dressing table, a washstand, a flower stand, an invalid chair, a pier glass, the surround of
+     a fireplace, a grand piano under its canvas cover, and a section of a fence of upright boards */
+  | 'armchair-silk' | 'sofa-silk' | 'armchair-modern' | 'chair-cane' | 'armchair-cane' | 'chair-birch' | 'chair-cretonne' | 'armchair-cretonne' | 'armchair-covered'
+  | 'couch-cane' | 'divan-turkish' | 'bed-iron' | 'camp-bed' | 'table-dining' | 'table-oak' | 'table-small' | 'table-round' | 'table-round6'
+  | 'table-octagon' | 'table-card' | 'table-cloth' | 'desk-pedestal' | 'desk-office' | 'desk-lady' | 'buffet' | 'cupboard-low' | 'wardrobe'
+  | 'bookcase' | 'etagere' | 'dressing-table' | 'washstand' | 'flower-stand' | 'wheelchair' | 'trumeau' | 'fireplace' | 'piano-covered'
+  | 'plank-fence';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */
