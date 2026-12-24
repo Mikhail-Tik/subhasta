@@ -18,6 +18,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v274 (24 Dec 2026): ChronoGlobe — small stories of the night camp on the Khodynka field** (board H-29, H-30, H-31, H-32, H-33, H-34, D-60; lane «Дух времени», Claude; code `f413c928`, docs `9cd583c9`). The rumour of live cows to be won, a boy cuffed by a fire, two barefoot men of the Khitrovka round a gentleman in a top hat, a mill girl
+  parted from her friends (the coronation album of 1896, p. 211; the brochure of 1917, p. 34); the crush is not shown. A child in arms is a swaddled child held in both arms in every scene; bare feet; a house's heading names its own hour and person (schema 2.31, additive). Six stories of the bread queue of 23 February 1917 on the Vyborg side (H-32) and four of the night of 27 February in the Tauride palace (H-33), three out of «Crime and Punishment» (H-34). Five houses (Gorodnya, the Petrovsky room, the Narva section, Bulgakov's room, the drinking-house) have an hour, a person and a question of their own (H-30). A dive to a place on a computer without a graphics card takes under ten frames, not thirty (D-60). Napoleon's coat worn open has turned lapels with red piping under P-10's orders (H-31). Nothing removed. Checks: tsc, vitest, pack.
 - **v273 2026-12-24 (B-61, B-62, поток «Режим урока»): Москва пешком — в пожаре 4 (16) сентября в 18:00; Бородино пешком — в 08:00 лицом к флешам.**
   Москва: вход на землю 16 сентября в 18:00 (фазы «Ветер» и «Наполеон у Петровского дворца», Лабом): дым на полнеба, зарево, горят
   кварталы за площадью — как на карточке «Красная площадь». С первого горящего очага у площади на ней люди пожара (реконструкция):
