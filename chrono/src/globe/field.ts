@@ -350,14 +350,34 @@ export class Field {
   private sideColour(side: string): string { return hex(PALETTE[this.ix.pkg.factions.find((x) => x.id === side)?.color ?? 'parchment']); }
   private sideName(side: string): string { return side === 'contested' ? 'бой в городе, обе стороны' : this.ix.pkg.factions.find((x) => x.id === side)?.label ?? side; }
 
-  /** Where the town's close view goes: the sheet's south-east corner, when the battle has a town drawn by its quarters. */
+  /** Where the town's close view goes: beside the sheet where the screen has room, else in the corner of the sheet that has the
+      least of the ground under it (when the battle has a town drawn by its quarters). */
   private insetBox(b: TacticalBattle, e: number, w: number, h: number): Rect | null {
     if (!b.features.some((f) => f.quarters?.length && f.held?.length)) return null;
-    const c = this.S(e - 0.15, -e + 0.15);
-    if (!c) return null;
-    const W = Math.min(300, w * 0.2), H = W * 0.78;
-    const box = { x: c[0] - W, y: c[1] - H, w: W, h: H };
-    return box.x < 4 || box.y < 4 || box.x + box.w > w - 4 || box.y + box.h > h - 4 ? null : box;
+    const corners = [this.S(-e, -e), this.S(e, -e), this.S(e, e), this.S(-e, e)].filter((p): p is Pt => !!p);
+    if (corners.length < 4) return null;
+    const W = Math.min(300, w * 0.2), H = W * 0.78, gap = 18;
+    const minX = Math.min(...corners.map((p) => p[0])), maxX = Math.max(...corners.map((p) => p[0]));
+    const maxY = Math.max(...corners.map((p) => p[1]));
+    const fits = (r: Rect): boolean => r.x >= 8 && r.y >= 60 && r.x + r.w <= w - 8 && r.y + r.h <= h - 110;
+    const y = Math.min(maxY - H, h - 110 - H);
+    for (const r of [{ x: maxX + gap, y, w: W, h: H }, { x: minX - gap - W, y, w: W, h: H }]) if (fits(r)) return r;
+    /* inside the sheet: the corner over the fewest drawn places */
+    const marks: Pt[] = [];
+    for (const f of b.features) {
+      const p = this.spot(f.point);
+      if (p) marks.push(p);
+      for (const q of this.pieces(f.line)) marks.push(...q);
+    }
+    const inside: Rect[] = [[e - 0.15, -e + 0.15, -1, -1], [-e + 0.15, -e + 0.15, 0, -1], [e - 0.15, e - 0.15, -1, 0], [-e + 0.15, e - 0.15, 0, 0]]
+      .map(([x, yy, sx, sy]) => { const c = this.S(x!, yy!); return c ? { x: c[0] + sx! * W, y: c[1] + sy! * H, w: W, h: H } : null; })
+      .filter((r): r is Rect => !!r && fits(r));
+    let best: Rect | null = null, least = Infinity;
+    for (const r of inside) {
+      const n = marks.filter((p) => p[0] >= r.x && p[0] <= r.x + r.w && p[1] >= r.y && p[1] <= r.y + r.h).length;
+      if (n < least) { least = n; best = r; }
+    }
+    return best;
   }
 
   /** The town close up, in the colour of the side that holds it at this hour, with the hours it changed hands under it. */
@@ -380,6 +400,24 @@ export class Field {
       `<text class="cg-f-inset-head" x="${f1(box.x + 10)}" y="${f1(box.y + 15)}">${esc(f.name)} крупно</text>`,
       `<text class="cg-f-inset-who" x="${f1(box.x + 10)}" y="${f1(box.y + 26)}">${esc(who ? `Город держит: ${this.sideName(who.side)}` : 'Город ещё не занят в источнике')}</text>`];
     for (const q of qs) out.push(`<path d="${pathOf(q.map(P), true)}" fill="${fill}" fill-opacity="${who ? 0.62 : 0.3}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`);
+    /* the houses, as the engraved plan draws them: small dark blocks along the quarters, kept off the streets */
+    const houses: string[] = [], streetPts = st.map((q) => q.map(P));
+    const nearStreet = (x: number, y: number): boolean => streetPts.some((ln) => ln.some((p, i) => {
+      const q = ln[i + 1]; if (!q) return false;
+      const dx = q[0] - p[0], dy = q[1] - p[1], L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / L2));
+      return Math.hypot(x - (p[0] + t * dx), y - (p[1] + t * dy)) < 4.5;
+    }));
+    let seed = 17;
+    const rnd = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (const q of qs) {
+      const ring = q.map(P), xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]);
+      for (let y = Math.min(...ys) + 4; y < Math.max(...ys) - 3; y += 8) for (let x = Math.min(...xs) + 4; x < Math.max(...xs) - 3; x += 9) {
+        const hx = x + (rnd() - 0.5) * 3, hy = y + (rnd() - 0.5) * 3;
+        if (!inPoly(hx, hy, ring) || nearStreet(hx, hy) || rnd() < 0.35) continue;
+        houses.push(`<rect x="${f1(hx - 2.2)}" y="${f1(hy - 1.6)}" width="4.4" height="3.2"/>`);
+      }
+    }
+    if (houses.length) out.push(`<g fill="${INK}" fill-opacity=".55">${houses.join('')}</g>`);
     if (st.length) out.push(`<path d="${st.map((q) => pathOf(q.map(P))).join('')}" fill="none" stroke="${PAPER}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`);
     for (const g of b.features) {
       if (g.id === f.id) continue;
