@@ -1016,7 +1016,7 @@ export function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
  *  no true multi-draw (ANGLE on Direct3D, Metal and Vulkan loops it; SwiftShader too) — 400 draws a frame in the hall. A kind of many
  *  pieces (`FAR_FROM` and more) has a far shape too (halls.ts `HALL_FAR`, else the Kit's coarse mode): the pieces farther from the eye
  *  than `FAR_AT` are drawn with it, the near ones whole; the line is far enough off that a moulding laid flat on its face, a rounded
- *  edge or a pencil is under a pixel or two's worth of difference. */
+ *  edge or a pencil is a pixel or two's worth of difference. */
 export interface BuiltFurniture {
   meshes: (THREE.InstancedMesh | THREE.BatchedMesh)[];
   /** the triangles of all the pieces drawn whole (what the scene costs at its nearest) */
@@ -1028,8 +1028,9 @@ export interface BuiltFurniture {
 }
 /** from how many pieces a kind has a coarse shape for the far ones */
 export const FAR_FROM = 6;
-/** how far (m) from the eye a piece of such a kind is drawn coarse */
-export const FAR_AT = 9;
+/** how far (m) from the eye a piece of such a kind is drawn in its far shape (measured, R-19: from 9 m the hall's full view kept
+ *  most of the cost, from 5 m almost none of it; a cushion's rounding and a panel's 6 mm of relief are a pixel or two there) */
+export const FAR_AT = 5;
 /** the side (m) of the squares of floor in which a kind's pieces are drawn together: a square out of sight is not drawn at all */
 export const CELL = 6;
 export function buildFurniture(list: { kind: string; at: [number, number, number?, number?]; scale: number }[], geometryOf: (kind: string) => THREE.BufferGeometry,
