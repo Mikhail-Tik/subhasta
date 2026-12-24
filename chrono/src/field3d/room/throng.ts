@@ -12,6 +12,7 @@ import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, clothColor, clothNormal, clothPar
 import { atDetail } from './figure';
 import { buildCompany, CELL, type Company } from './company';
 import { heeded } from './heed';
+import { farmOf, type Farm } from './farm';
 import { BONES_GLSL, jointsOf, KIND, SHOULDER, type V3 } from './skeleton';
 import { likenessOf } from './likeness';
 import { goesShaven, buildFigure, CAM_CLEAR, CLOTHED_GLSL, DRESSES, overDress, SEAT, skinOf, WOMEN, type DressSpec } from './people';
@@ -396,10 +397,11 @@ const QUICK = 0.1, SOON = 0.2, LATER = 0.75, SLOW = 2.4, A_SECOND = 420;
    until it comes into sight (its pose holds the second of them; it is drawn only into the sun's map meanwhile), at most PER_FRAME
    moments of the far and the plain are written in a frame, the rest in the next frames, oldest first, and at most NEW_NEAR of the
    people who have just come near get their close moments in a frame: the others are drawn from their far moments until their turn,
-   as they were drawn a frame before. All this only where the page says where the eye looks (`ahead`): asked without it (a seek, the
+   as they were drawn a frame before. With a worker (farm.ts, D-56) the far and the plain are written there, up to FARM_PER_FRAME
+   asked in a frame and FARM_WAITING waiting, and come back a frame or two later. All this only where the page says where the eye looks (`ahead`): asked without it (a seek, the
    tests), the book is written whole for the second, as before. Those near the eye are led at QUICK within NEAR metres and at SOON to AWAY metres as before;
    from AWAY to MID (24 m) at AWAY_PACE. How close moments are written and led, and everyone in the crowd stay. */
-const PER_FRAME = 24, NEW_NEAR = 12, ALWAYS = 9, AWAY = 14, AWAY_PACE = 0.35;
+const FARM_PER_FRAME = 240, FARM_WAITING = 720, PER_FRAME = 24, NEW_NEAR = 12, ALWAYS = 9, AWAY = 14, AWAY_PACE = 0.35;
 /** Where the eye looks along the ground: from `x, z` towards `fx, fz` (a unit vector), and the cosine of the half-angle it sees with
  *  a margin for the shadows thrown into the picture. Without it, everyone counts as seen. */
 export interface Ahead { x: number; z: number; fx: number; fz: number; cos: number }
@@ -428,7 +430,7 @@ export function between(a: Float32Array, b: Float32Array, k: number, to: Float32
   }
   for (let j = 120; j < 126; j++) to[o + j] = a[j]! + (b[j]! - a[j]!) * k;
 }
-export function bookOf(data: Peopled, slots: number): Book {
+export function bookOf(data: Peopled, slots: number, farm?: Farm | null): Book {
   const company = companyOf(data), souls = company.souls, count = souls.length, nearby = 2 * Math.ceil(slots / 2);
   const wide = 32 * WIDE, high = Math.ceil((nearby + 2 * count) / WIDE), leaf = new Float32Array(4 * wide * high), texture = new THREE.DataTexture(leaf, wide, high, THREE.RGBAFormat, THREE.FloatType);
   texture.minFilter = texture.magFilter = THREE.NearestFilter; texture.generateMipmaps = false; texture.needsUpdate = true;
@@ -438,6 +440,7 @@ export function bookOf(data: Peopled, slots: number): Book {
   const cell = (i: number): number => nearby + 2 * rank[i]!, slow = Math.max(SLOW, count / A_SECOND), phase = Array.from(rank, (n) => ((n >> 2) * 0.381966) % 1);
   const at = new Float64Array(count).fill(NaN), later = new Uint8Array(count), kept = new Map<number, { n: number; pace: number; a: Float32Array; b: Float32Array }>();
   let list: readonly { i: number; quick: boolean; away?: boolean }[] = [], start = 0;
+  const jobs: number[] = [];
   const T = 4 * 31 + 2, view = (o: number): Float32Array => leaf.subarray(o, o + CELL);
   const seen = (i: number, v: Ahead | undefined): boolean => {
     if (!v) return true;
@@ -451,16 +454,27 @@ export function bookOf(data: Peopled, slots: number): Book {
       const here = new Set(now.map((q) => q.i)); for (const i of kept.keys()) if (!here.has(i)) kept.delete(i);
     },
     update(t, ahead) {
+      /* the moments the worker has written since the last frame, into their places (farm.ts, D-56) */
+      if (farm && farm.take((o, moment) => { leaf.set(moment, o); texture.addUpdateRange(o, CELL); })) texture.needsUpdate = true;
+      const farmed = !!(ahead && farm?.ready), cap = farmed ? FARM_PER_FRAME : PER_FRAME;
       let written = 0, next = -1;
       for (let j = 0; j < count; j++) {
         const i = (start + j) % count, pace = later[i] ? LATER : slow, n = Math.floor(t / pace + phase[i]!), k = 2 * n + later[i]!;
         if (at[i] === k || !seen(i, ahead)) continue;
-        if (ahead && written >= PER_FRAME) { if (next < 0) next = i; continue; }
-        const o = CELL * cell(i), t0 = (n - phase[i]!) * pace;
-        if (at[i] === k - 2) leaf.copyWithin(o, o + CELL, o + 2 * CELL); else { company.write(i, t0, leaf, o); written++; }
-        company.write(i, t0 + pace, leaf, o + CELL); written++;
-        at[i] = k; texture.addUpdateRange(o, 2 * CELL); texture.needsUpdate = true;
+        if (ahead && (written >= cap || (farmed && farm!.waiting > FARM_WAITING))) { if (next < 0) next = i; continue; }
+        const o = CELL * cell(i), t0 = (n - phase[i]!) * pace, copied = at[i] === k - 2;
+        if (copied) { leaf.copyWithin(o, o + CELL, o + 2 * CELL); texture.addUpdateRange(o, CELL); texture.needsUpdate = true; }
+        if (farmed) {
+          if (!copied) { jobs.push(i, t0, o); written++; }
+          jobs.push(i, t0 + pace, o + CELL); written++;
+        } else {
+          if (!copied) { company.write(i, t0, leaf, o); written++; }
+          company.write(i, t0 + pace, leaf, o + CELL); written++;
+          texture.addUpdateRange(o, 2 * CELL); texture.needsUpdate = true;
+        }
+        at[i] = k;
       }
+      if (jobs.length) { farm!.ask(jobs); jobs.length = 0; }
       if (next >= 0) start = next;
       let fresh = 0;
       list.forEach(({ i, quick, away }, slot) => {
@@ -506,7 +520,7 @@ export interface Throng {
 export function buildThrong(data: Peopled): Throng | null {
   const { makes } = throngOf(data), { souls } = companyOf(data);
   if (!souls.length) return null;
-  const year = yearOf(data), people = makes.map((m) => made(m, year)), uT = { value: 0 }, count = souls.length, slots = Math.min(count, FULL + HALF), book = bookOf(data, slots);
+  const year = yearOf(data), people = makes.map((m) => made(m, year)), uT = { value: 0 }, count = souls.length, slots = Math.min(count, FULL + HALF), farm = farmOf(data), book = bookOf(data, slots, farm);
   const group = new THREE.Group(); group.name = 'Толпа';
 
   /* everyone's matrix and coat, once */
@@ -649,6 +663,7 @@ ${SCARF}`)(shader);
     triangles: () => shown + 2 * count,
     update(t, eye, ahead) { uT.value = t; place(eye); book.update(t, ahead); },
     dispose() {
+      farm?.dispose();
       group.removeFromParent();
       book.texture.dispose(); near.dispose(); mid.dispose(); far.dispose(); spots.dispose(); spotGeo.dispose(); cloth.dispose(); wool.dispose(); depth.dispose(); (spots.material as THREE.Material).dispose();
     },
