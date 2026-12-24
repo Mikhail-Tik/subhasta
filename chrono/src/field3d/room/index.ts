@@ -10,6 +10,7 @@
    map for metal and glass, the sky of the hour, shafts of sun with dust from the windows, the fire's and the candles' light,
    people of the time at work (people.ts), the far mountains (atmosphere.ts). Budget: ≤ 115 draws, DPR ≤ 1.5. */
 
+import { linked } from '../shared/linked';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { Figure, RoomScene } from '../../types/sandbox';
@@ -1019,7 +1020,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   let compiled: Promise<unknown>;
   try { compiled = renderer.compileAsync(scene, camera).catch(() => undefined); } finally { renderer.toneMapping = curve; }
-  void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => { warm = true; });   // never longer than 4 s
+  /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
+  void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; });   // made within 4 s
   return {
     kind: 'room' as const,
     draw, dispose,

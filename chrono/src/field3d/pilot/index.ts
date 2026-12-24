@@ -1,5 +1,6 @@
 import { FrameGate, softwareRenderer } from '../shared/frameGate';
 /** Lazy ground on the atlas renderer. Only one neighbourhood is resident at any time. */
+import { linked } from '../shared/linked';
 import * as THREE from 'three';
 import { buildCitizens } from '../shared/citizens';
 import { buildProcession } from '../shared/procession';
@@ -187,7 +188,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   let compiled: Promise<unknown>;
   try { compiled = renderer.compileAsync(scene, camera).catch(() => undefined); } finally { renderer.toneMapping = curve; }
-  void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => { warm = true; });   // never longer than 4 s
+  /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
+  void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; });   // made within 4 s
   function draw(now: number, covered: boolean) {
     if (signal.aborted || switching || document.hidden || !warm) return;
     if (reading !== (covered || sheet.open)) {
