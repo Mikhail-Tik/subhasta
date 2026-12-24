@@ -29,7 +29,8 @@ export function stuffOf(color: number, where: 'head' | 'low' | 'body', skin: num
 }
 
 /** roughness and metalness of each stuff, in the order of STUFF */
-const ROUGH = [0.6, 0.5, 0.94, 0.84, 0.34, 0.3, 0.46, 1, 0.74, 0.12], METALNESS = [0, 0, 0, 0, 0, 0.55, 0.5, 0, 0, 0];
+/* P-8: hair matt with a soft sheen, not the shine of a plastic helmet (was 0.5) */
+const ROUGH = [0.6, 0.74, 0.94, 0.84, 0.34, 0.3, 0.46, 1, 0.74, 0.12], METALNESS = [0, 0, 0, 0, 0, 0.55, 0.5, 0, 0, 0];
 const table = (name: string, of: readonly number[]): string =>
   `float ${name}(float s) { return ${of.map((v, i) => (i < of.length - 1 ? `s < ${i}.5 ? ${v.toFixed(2)} : ` : v.toFixed(2))).join('')}; }`;
 

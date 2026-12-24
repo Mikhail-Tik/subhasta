@@ -18,6 +18,25 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v215 (24 Dec 2026): ChronoGlobe — the first screen 1449 → 1361 KB: three.js read from its source modules (board D-47, lane «Скорость и код», Claude).** Code `9fd20a7c`, docs `8ba7730c`. A coverage
+  snapshot in the browser showed 339 KB of three.js in the first screen's script not running before the first frame: the build file `three.module.js` is one
+  module, so every class any later part draws with (the ground's and the 1:1 scenes' geometries, curves, the clips' tracks) sat in `index`. `vite.config.ts`
+  now resolves `three` to `three/src/Three.js`; a new group `three` holds the classes only later parts use (71 KB, read with the first of them, before the
+  first scene opens); the shader chunks are folded as three's own build folds them, then as D-18 did (all 145 strings compared, identical). Same code,
+  same version, nothing removed. measure: first screen 1361 of 1500 KB, with the relief 1626 of 1800; 137 files in the preview. Screenshots of the globe,
+  Fili, the Bastille, Borodino's plan and its ground match main (only the flight's moment and the film's clock differ); tests 2104 green; walk 3/3
+  clean, scene-after-a-painting and Paris pilot times as on main. Room on the first screen: 139 KB.
+- **v214 (24 Dec 2026): ChronoGlobe — the faces of the nameless as different as a street shows them (board P-8, second pass, lane «Портреты», Claude).** Code `53cc4944`. The traits of a face without a portrait are drawn wider (the breadth and length of the face, the jaw, the nose, the mouth, the eyes), the brows raised at their inner ends or drawn down and one a little higher than the other, a slight squint on some; old faces have lines across the brow and at the eyes' corners, women's faces are softer; the sideburns come down to a beard (no bare skin between beard and ear); the hair is matt (roughness 0.5 → 0.74) with finer strands, and its line is the hair surface's own smooth edge, flatter over the brow. Pictures from one point in the Narva Gate scene's own light: `shots/portraits/p8b-narva-before-after.png`. Smoothness (`tools/smooth.mjs`, 960×540, two runs against main): a 1:1 scene walked and flown unchanged (code p95 4.5 ms); the flags that came up moved between paths this change does not touch. Checks: tsc clean, tests, pack, walk clean.
+- **v213 (24 Dec 2026): ChronoGlobe — four frame chapters 11 → 12: «Канун», «Финляндия», «Аустерлиц», «Париж»** (board N-68, N-69, N-70,
+  N-73, lane «Ядро 1812 и параллели», Claude; code `307eac73`, docs `1be4214b`). «Канун»: after the Te Deum in the Kazan Cathedral Alexander I leaves
+  Petersburg for the army at Vilna, 9 (21) Apr 1812, 2 p.m. (Bogdanovich, 1812, t. 1, p. 85). «Финляндия»: Count Cronstedt rides to Barclay
+  outside Umeå and shows the printed proclamation, Gustav IV Adolf deposed, 10 (22) Mar 1809 (Mikhailovsky-Danilevsky, 1841, p. 403); Umeå
+  is a new place label. «Аустерлиц»: Napoleon walks the high road with Prince Dolgorukov, «Долго ли нам драться?», 17 (29) Nov 1805
+  (Mikhailovsky-Danilevsky, 1844, pp. 163–164; Bogdanovich, Alexander, t. 2, pp. 52–53); the Wischau scene gains the 1805 Russian sheet «Город
+  Вишау» from No. 16 of the Moscow Gazette. «Париж»: royalists rope Napoleon's statue on the Vendôme column and a Semyonovsky guard disperses
+  them, 19 (31) Mar 1814 (Bogdanovich, Alexander, t. 4, p. 510; Mikhailovsky-Danilevsky's Записки, p. 50). Pages checked on page images
+  except MD 1844 (OCR). Full suite 2104 green after the last rebase; walk clean on the stack; every budget holds. Still on branches: N-71
+  (Riga, waits for D-49), N-72 (Krusenstern voice, needs a document and a response for a region «Океан»), N-74…N-76.
 - **v212 (24 Dec 2026): ChronoGlobe — the people of the 1:1 scenes have bodies, winter clothes and something to do (schema 2.19); the Narva Gate as the model scene**
   (board H-0, H-1, H-2, H-3, lane «Дух времени», Claude; code `293afc1b`, docs `88d70abd`). The author's word of 24 Dec: «Мы не хотим видеть
   роботов с острыми углами… не хватает разнообразия, прописанных сценариев… Задавай всегда вопрос: как было на самом деле?»
