@@ -618,9 +618,9 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   /* P-11: near by, a known face's hair ends in locks, not in the edge of a cap: at the temples, before the ears and over the brow each
      lock lies on the hair and runs out past its edge by a few millimetres, the way the hair is combed (down, and forward where it is
      brought forward), and curls where the hair curls */
-  /* (off for now, P-13: laid over the hair a lock stood off it in a sliver and showed its dark underside; they come back drawn at the edge only) */
+  /* (off for now: laid over the hair a lock stood off it in a sliver and showed its dark underside; drawn at the edge only they still read as tufts) */
   if (LOCKS && fine && detail >= 1 && cut !== 'wig') {
-    const N = 170, fwd = 0.25 + 0.9 * crown + 0.6 * fringe, step = 0.0015;
+    const N = 130, fwd = 0.25 + 0.9 * crown + 0.6 * fringe, step = 0.0015;
     const inHair = (y: number, a: number): boolean => { const c = Math.cos(a), sn = Math.sin(a); return y > line(c, sn) && y < top(c, sn) - 0.002; };
     for (let i = 0; i < N; i++) {
       const r1 = own(seed * 3.1 + i * 1.37), r2 = own(seed * 1.7 + i * 2.91), r3 = own(seed * 0.7 + i * 4.13);
@@ -640,7 +640,10 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
         if (out_ < 0 && !inHair(y, a)) out_ = k;
       }
       if (out_ < 0 || path.length < 4) continue;
-      const keep = path.slice(Math.max(0, out_ - Math.round((0.012 + 0.012 * r2 + 0.008 * curl) / step))), n = keep.length - 1, half = 0.0034 + 0.0026 * r2;
+      /* only the end of the lock is drawn: from a few millimetres inside the hair's edge, where the hair is thin and lies on the skin, out
+         past it; laid over the full hair a lock stood off it in a sliver and showed its dark underside */
+      const keep = path.slice(Math.max(0, out_ - Math.round((0.003 + 0.004 * curl) / step))), n = keep.length - 1, half = 0.0026 + 0.002 * r2;
+      if (n < 2) continue;
       out.push(surface(1, 10, (u, v) => {
         const j = v * n, j0 = Math.min(n - 1, Math.floor(j)), f = j - j0, py = keep[j0]![0] + (keep[j0 + 1]![0] - keep[j0]![0]) * f, pa = keep[j0]![1] + (keep[j0 + 1]![1] - keep[j0]![1]) * f;
         /* as thick as the hair under it is there (thinner to the top of a fringe left about a bald crown), just over it */
@@ -648,7 +651,11 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
         /* a lock is a band of hair, not a spike: it narrows only a little to its rounded end */
         const w = (half * (1 - 0.35 * v ** 2) * Math.sqrt(Math.max(0, 1 - Math.max(0, (v - 0.85) / 0.15) ** 2)) * (u - 0.5) * 2) / 0.075;
         return headAt(py, Math.cos(pa + w), Math.sin(pa + w), face, 0.0009 + lift * kk + thick * kk * 1.06 + 0.0014 * curl * (1 - v));
-      }, (_u, v) => 0.86 + 0.16 * r2 + 0.06 * v, { open: true }));
+      /* coloured as the hair's own edge is: where a lock runs out past the line it thins and the skin shows through it */
+      }, (_u, v) => {
+        const w = 0.9 + 0.12 * r2, f = toSkin ? 0.5 * smooth(0.55, 1, v) : 0;
+        return f ? [w + (toSkin![0] - w) * f, w + (toSkin![1] - w) * f, w + (toSkin![2] - w) * f] : w;
+      }, { open: true }));
     }
   }
   return out;

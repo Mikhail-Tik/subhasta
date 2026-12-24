@@ -735,7 +735,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     add(put(band(waist, 0.02, 0.006, seed)), coat, ROOT);
   } else add(put(trunk(0.8, 1.465, seed, woman, pad)), coat, ROOT);
   /* P-11: a detailed head brings its own neck down into the collar */
-  if (!(like && detailNow() >= 1 && hasDetailedHead(fig.id))) add(of(STUFF.skin, put(limbOf([0, 1.545, 0.018], [0, 1.4, 0.004], (woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]]), { rings: 8 }))), new THREE.Color(skin).multiplyScalar(0.9).getHex(), HEAD);
+  if (!(like && detailNow() >= 1 && hasDetailedHead(fig.id, !like.beard && !like.moustache))) add(of(STUFF.skin, put(limbOf([0, 1.545, 0.018], [0, 1.4, 0.004], (woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]]), { rings: 8 }))), new THREE.Color(skin).multiplyScalar(0.9).getHex(), HEAD);
   if (has('apron')) add(put(panel(0.3, 1.2, 0.46, (y) => (y > 0.93 ? frontAt(y) + 0.012 : frontAt(0.93) + 0.012 + 0.05 * (0.93 - y)), seed, 0.25)), LIGHT, SKIRT);
   if (has('apron')) add(put(band(waist, 0.018, 0.0145, seed)), LIGHT, ROOT);
   /* the skirt of the coat or the dress: an open cone from the waist to its hem */
@@ -888,7 +888,10 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   const on = (g: THREE.BufferGeometry, color: number, lid = 0): void => { g.userData.lid = lid; add(put(g).translate(hc.x, hc.y, hc.z), color, HEAD); };
   const small = woman ? 0.95 : 1, top = (g: THREE.BufferGeometry): THREE.BufferGeometry => g.scale(small, small, small);
   /* P-11: near by, a key person has the detailed head of their own (heads.ts): its lids, sockets, nose, lips and folds; far off our own */
-  const fine = like && detailNow() >= 1 ? detailedHead(fig.id, face, drop) : null;
+  /* P-12: a known face without a head of its own baked has one mixed from its card's traits (faces.ts) */
+  /* (not yet for a beard or a moustache, which are laid on our own face: they would sink under the new one) */
+  const mixable = !!like && !like.beard && !like.moustache;
+  const fine = like && detailNow() >= 1 ? detailedHead(fig.id, face, drop, mixable ? { seed, old: looks?.old ?? face.old ?? 0, heavy: looks?.stout ?? 0 } : undefined) : null;
   const irisOf = like?.eyes ?? [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!;
   if (fine) {
     fine.jaw.userData.lip = fine.lip; fine.jaw.userData.lipZ = fine.lipZ;

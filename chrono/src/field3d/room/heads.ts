@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import data from './heads.generated.json';
 import { eyeAt, type Face, frontZ, headAt } from './figure';
+import { faceSource, type HeadSource } from './faces';
 
 interface Baked { pos: string; tint: string; eyes: number[][]; eyeR: number; mouth: number; nose: number[]; basis: string }
 const PEOPLE = data.people as Record<string, Baked>;
@@ -17,7 +18,7 @@ let on = true;
 /** the detailed heads in use (the stand turns them off to show the head of before beside them) */
 export const useDetailedHeads = (yes: boolean): void => { on = yes; };
 /** who has a detailed head */
-export const hasDetailedHead = (id: string | undefined): boolean => on && !!id && id in PEOPLE;
+export const hasDetailedHead = (id: string | undefined, mixed = false): boolean => on && !!id && (mixed || id in PEOPLE);
 /** where the detailed heads come from, for the card and the layer of knowledge */
 export const HEAD_SOURCE = data.source;
 
@@ -65,17 +66,27 @@ export interface DetailedHead {
 }
 
 /** The detailed head of a person (about the head's middle, as figure.ts makes its own), or null for one who has none. */
-export function detailedHead(id: string, face: Face, drop = 0): DetailedHead | null {
+export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number }): DetailedHead | null {
   const b = on ? PEOPLE[id] : undefined;
-  if (!b) return null;
-  const pos = raw(b.pos), q16 = new Int16Array(pos.buffer, pos.byteOffset, pos.byteLength / 2), n = q16.length / 3, tintB = raw(b.tint);
+  const src: HeadSource | null = b ? bakedOf(b) : on && mixed ? faceSource(face, mixed.seed, mixed.old, mixed.heavy) : null;
+  if (!src) return null;
+  return laid(src, face, drop);
+}
+/** a head baked for a key person (heads.generated.json) as a source */
+function bakedOf(b: Baked): HeadSource {
+  const pos = raw(b.pos), q16 = new Int16Array(pos.buffer, pos.byteOffset, pos.byteLength / 2), tintB = raw(b.tint);
+  return { q: Float32Array.from(q16, (v) => v / 20000), tint: Float32Array.from(tintB, (v) => v / 127.5), eyes: b.eyes, eyeR: b.eyeR, mouth: b.mouth };
+}
+/** a head (of a key person, or mixed from the traits) laid where our own head is, its vault on our skull, its neck in the collar */
+function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
+  const n = b.q.length / 3;
   /* its eyes on ours: the same middle between them; as broad as the face is broad */
   const L = eyeAt(face, -1), R = eyeAt(face, 1), mid = new THREE.Vector3().addVectors(L, R).multiplyScalar(0.5);
   const k = 1, kx = 1 + 0.3 * ((face.wide ?? 1) - 1), sk = skullOf(face), long = face.long;
   const P = new Float32Array(3 * n), tint = new Float32Array(3 * n), lip = new Float32Array(n), lipZ = new Float32Array(n);
   const mouthY = b.mouth, cx = 0, cy = 0.012, cz = 0.002;
   for (let i = 0; i < n; i++) {
-    const mx = q16[3 * i]! / 20000, my = q16[3 * i + 1]! / 20000, mz = q16[3 * i + 2]! / 20000;
+    const mx = b.q[3 * i]!, my = b.q[3 * i + 1]!, mz = b.q[3 * i + 2]!;
     let x = mid.x + mx * k * kx, y = mid.y + my * k, z = mid.z + mz * k;
     /* the vault under the hair and the cap: the crown, the temples behind the eyes, the back of the head; never the ears */
     const ear = S(Math.abs(mx), 0.066, 0.074) * (1 - S(Math.abs(my - 0.002), 0.03, 0.042)) * S(mz, 0.06, 0.07) * (1 - S(mz, 0.118, 0.128));
@@ -95,7 +106,8 @@ export function detailedHead(id: string, face: Face, drop = 0): DetailedHead | n
     const abs = HEAD_Y + y, down = abs - drop * S(abs, 1.43, 1.51), dz = z - 0.012, rn = Math.hypot(x, dz / 0.92);
     /* as thin there as our own neck is (people.ts), which keeps inside a collar when the figure stoops and the head bows: all round below
        the collar's top, and at the sides and the back a little above it; in front the chin and its fold rest on the collar */
-    const ahead = S(-dz / Math.max(rn, 1e-4), 0.35, 0.75), tuck = Math.max(1 - S(down, COLLAR_TOP - 0.006, COLLAR_TOP + 0.004), (1 - S(down, COLLAR_TOP + 0.004, COLLAR_TOP + 0.02)) * (1 - ahead));
+    /* (the chin alone rests: the throat under it goes in) */
+    const ahead = S(-dz / Math.max(rn, 1e-4), 0.72, 0.93) * S(my, mouthY - 0.062, mouthY - 0.045), tuck = Math.max(1 - S(down, COLLAR_TOP - 0.006, COLLAR_TOP + 0.004), (1 - S(down, COLLAR_TOP + 0.004, COLLAR_TOP + 0.02)) * (1 - ahead));
     if (tuck > 0) { const most = 0.048; if (rn > most) { const k2 = 1 + (most / rn - 1) * tuck; x *= k2; z = 0.012 + dz * k2; } }
     P[3 * i] = x; P[3 * i + 1] = y; P[3 * i + 2] = z;
     /* the jaw's part goes down with the lower lip: most at the lip's middle, less to the chin, none at the corners of the jaw nor down the neck */
@@ -104,7 +116,7 @@ export function detailedHead(id: string, face: Face, drop = 0): DetailedHead | n
     lip[i] = below > 0.0015 ? S(below, 0.0015, 0.0035) * (1 - S(below, 0.0055, 0.0085)) * (1 - S(Math.abs(mx), 0.016, 0.03)) * (1 - S(mz, 0.02, 0.06)) : 0;
     lipZ[i] = 0.002 * lip[i]!;
     /* the skin's own colour: the baked folds and reds, and a person's own marks */
-    let r = tintB[3 * i]! / 127.5, g = tintB[3 * i + 1]! / 127.5, bl = tintB[3 * i + 2]! / 127.5;
+    let r = b.tint[3 * i]!, g = b.tint[3 * i + 1]!, bl = b.tint[3 * i + 2]!;
     const ax = Math.abs(mx), front = S(-mz, -0.02, 0.01);
     if (face.old) {
       /* lines across the brow and at the eyes' outer corners; a paler, thinner skin */

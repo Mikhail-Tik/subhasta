@@ -45,9 +45,9 @@ def macro(age, weight):
 
 def main():
     spec = json.load(open(SPEC)); src = spec['source']
-    V, faces = load_base(src['base'])
-    body = faces['body']
-    eyes_of = {s: sorted(set(i for f in faces['helper-%s-eye' % s] for i in f)) for s in 'lr'}
+    V, faces_ = load_base(src['base'])
+    body = faces_['body']
+    eyes_of = {s: sorted(set(i for f in faces_['helper-%s-eye' % s] for i in f)) for s in 'lr'}
     people, topo = {}, None
     for pid, p in spec['people'].items():
         P = [v[:] for v in V]
@@ -82,6 +82,54 @@ def main():
            'tris': base64.b64encode(struct.pack('<%dH' % len(topo['tris']), *topo['tris'])).decode(), 'points': len(topo['used']), 'people': people}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('heads:', ', '.join(people), '·', len(topo['used']), 'points,', len(topo['tris']) // 3, 'triangles ·', os.path.getsize(OUT) // 1024, 'KB')
+    faces(spec, V, faces_, eyes_of, topo)
+
+def faces(spec, V, faces_, eyes_of, topo):
+    """the traits for every other face: one head at the middle of the ages and the weights, the change of age and of weight over all
+    its points, and each target of the face (nose, mouth, chin, cheeks, eyes, brows, the head's shape) as the few points it moves, so that
+    a face is a few dozen numbers (heads.ts mixes them)"""
+    src, used = spec['source'], topo['used']
+    def bake(weights):
+        P = [v[:] for v in V]
+        for name, w in weights.items():
+            if not w: continue
+            for i, (dx, dy, dz) in target(src['targets'], name).items(): P[i][0] += w * dx; P[i][1] += w * dy; P[i][2] += w * dz
+        return P
+    base = bake(macro(45, 0.3))
+    eye = {s: [sum(base[i][k] for i in eyes_of[s]) / len(eyes_of[s]) for k in range(3)] for s in 'lr'}
+    mid = [(eye['l'][k] + eye['r'][k]) / 2 for k in range(3)]
+    ours = lambda d: [-d[0] * 0.1, d[1] * 0.1, -d[2] * 0.1]
+    pos = [ours([base[i][k] - mid[k] for k in range(3)]) for i in used]
+    q16 = lambda xs: base64.b64encode(struct.pack('<%dh' % len(xs), *[int(round(x * 20000)) for x in xs])).decode()
+    where = {i: k for k, i in enumerate(used)}
+    def dense(a, b):
+        d = [ours([b[i][k] - a[i][k] for k in range(3)]) for i in used]
+        top = max(1e-6, max(abs(x) for q in d for x in q))
+        # how the eyes' middles move with it (the eyeballs follow their sockets)
+        eyes = []
+        for s_ in 'lr':
+            idx = eyes_of[s_]; eyes += [round(x, 5) for x in ours([sum(b[i][k] - a[i][k] for i in idx) / len(idx) for k in range(3)])]
+        return {'scale': top / 127, 'eyes': eyes, 'd': base64.b64encode(struct.pack('<%db' % (3 * len(d)), *[int(round(x / top * 127)) for q in d for x in q])).decode()}
+    age = dense(bake(macro(25, 0.3)), bake(macro(90, 0.3))); heavy = dense(bake(macro(45, 0)), bake(macro(45, 1)))
+    out = {}
+    for name in spec['traits']:
+        t = target(src['targets'], name)
+        pts = [(where[i], ours(d)) for i, d in t.items() if i in where and max(abs(x) for x in ours(d)) > 0.00025]
+        top = max(1e-6, max((abs(x) for _, d in pts for x in d), default=1e-6))
+        shift = []
+        for s_ in 'lr':
+            idx = eyes_of[s_]; m = [sum(t.get(i, (0, 0, 0))[k] for i in idx) / len(idx) for k in range(3)]; shift += [round(x, 5) for x in ours(m)]
+        out[name] = {'i': base64.b64encode(struct.pack('<%dH' % len(pts), *[k for k, _ in pts])).decode(),
+                     'd': base64.b64encode(struct.pack('<%db' % (3 * len(pts)), *[int(round(x / top * 127)) for _, d in pts for x in d])).decode(),
+                     'scale': top / 127, 'eyes': shift}
+    er = sum(math.dist(base[i], eye['l']) for i in eyes_of['l']) / len(eyes_of['l'])
+    doc = {'about': 'Сгенерировано tools/gen_heads.py из data/research/heads/spec.json; руками не править.', 'source': src,
+           'scale': 'pos: int16, metres × 20000, from the eyes\' middle, facing -z; d: int8 × scale (m)',
+           'pos': q16([x for q in pos for x in q]), 'eyes': [[round(x, 5) for x in ours([eye[s_][k] - mid[k] for k in range(3)])] for s_ in 'lr'],
+           'eyeR': round(er * 0.1, 5), 'age': age, 'heavy': heavy, 'traits': out}
+    path = os.path.join(os.path.dirname(OUT), 'faces.generated.json')
+    json.dump(doc, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('faces:', len(out), 'traits ·', os.path.getsize(path) // 1024, 'KB')
 
 def taubin(Q, tris, rounds):
     """Taubin's smoothing (λ, μ): the cage of MakeHuman is meant to be subdivided before it is seen, and its targets leave dents and
