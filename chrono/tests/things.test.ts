@@ -162,7 +162,9 @@ describe('a thing where it really was: on a man, at a gun (F-33)', () => {
     expect(things).toMatch(/const kept = p\.thing\.kept, k = kept\?\.by && this\.o\.keeper \? this\.o\.keeper\(kept\.by, keeperKind\(kept\.how\)\) : null;/);
     expect(things).toMatch(/if \(p\.mesh === held\) this\.hand\.rehome\(this\.tmp\); else p\.mesh\.position\.copy\(this\.tmp\);/);
     expect(hand).toMatch(/rehome\(position: THREE\.Vector3\): void \{ if \(held\) home\.copy\(position\); \}/);
-    expect(view).toMatch(/keeper: \(unit, kind\) => this\.army\?\.keeper\(unit, kind\) \?\? null/);
+    expect(view).toMatch(/const k = this\.army\?\.keeper\(unit, kind\) \?\? null;/);
+    /* a unit that has marched off the ground keeps nothing on it */
+    expect(view).toMatch(/return k\.x > w0 \+ 20 && k\.x < e0 - 20 && k\.z > n0 \+ 20 && k\.z < s0 - 20 \? k : null;/);
     expect(view).toMatch(/const s = project\(p\.x, p\.y \+ p\.lift, p\.z\);/);
     /* the card says where it was; a thing on a man is taken from him and given back */
     expect(view).toMatch(/if \(t\.kept\) nodes\.push\(el\('p', 'cg-g-thing-where', tie\(`Где: \$\{t\.kept\.where\}\.`\)\)\);/);
