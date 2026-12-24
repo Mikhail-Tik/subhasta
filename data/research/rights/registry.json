@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 356,
-  "open": 356,
+  "pictures": 357,
+  "open": 357,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 207
+  "original_at_least_2000px": 208
  },
  "pictures": [
   {
@@ -1694,6 +1694,26 @@
    "w": 1600,
    "h": 1129,
    "kb": 573,
+   "status": "open"
+  },
+  {
+   "key": "brown-227725-gefangennehmung-vandamme-culm-klein",
+   "file": "data/research/v35/pictures/brown-227725-gefangennehmung-vandamme-culm-klein.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-vandamme-brought-tellnitz-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227725/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:227725/full/full/0/default.jpg",
+   "title": "Gefangennehmung des Generals Vandamme, in der Schlacht bei Culm, den 30ten August 1813",
+   "author": "Klein, Johann Adam, 1792-1875 (artist); Begersche Buch- und Kunsthandlung Dresden, active 1785-1840 (publisher)",
+   "w0": 3000,
+   "h0": 2045,
+   "use": "website",
+   "w": 1600,
+   "h": 1091,
+   "kb": 388,
    "status": "open"
   },
   {

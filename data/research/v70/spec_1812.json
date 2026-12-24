@@ -4704,5 +4704,20 @@
   "date": "",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "The battle seen from the French side: the same afternoon of 20 April (2 May) 1813 Alexander I stayed under fire on the allied left by Starsiedel (Bogdanovich, Alexander, t. 4, p. 50)."
+ },
+ {
+  "key": "brown-227725-gefangennehmung-vandamme-culm-klein",
+  "src": "brown:bdr:227725",
+  "for": [
+   "frame-vandamme-brought-tellnitz-1813"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "«Gefangennehmung des Generals Vandamme, in der Schlacht bei Culm, den 30ten August 1813», hand-coloured print after Johann Adam Klein, Dresden: Beger",
+   "ru": "«Пленение генерала Вандамма в сражении при Кульме 30 августа 1813», раскрашенный лист по рисунку Иоганна Адама Клейна, Дрезден, издание Бегера"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Vandamme taken at Kulm on 18 (30) August 1813; Bogdanovich has him taken by the Russian 4th Jägers and brought to the monarchs by Cossacks (Alexander, t. 4, p. 198)."
  }
 ]

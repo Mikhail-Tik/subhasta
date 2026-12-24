@@ -7546,5 +7546,30 @@
     "ru": "«Битва при Лютцене», французский раскрашенный лист: Наполеон со свитой на холме, подпись — по «Монитёру» от 9 мая"
    }
   }
+ },
+ {
+  "for": [
+   "frame-vandamme-brought-tellnitz-1813"
+  ],
+  "pic": {
+   "key": "brown-227725-gefangennehmung-vandamme-culm-klein",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227725/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Klein, Johann Adam, 1792-1875 (artist); Begersche Buch- und Kunsthandlung Dresden, active 1785-1840 (publisher)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:227725/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1091,
+   "w0": 3000,
+   "h0": 2045,
+   "title": "Gefangennehmung des Generals Vandamme, in der Schlacht bei Culm, den 30ten August 1813",
+   "cap": {
+    "en": "«Gefangennehmung des Generals Vandamme, in der Schlacht bei Culm, den 30ten August 1813», hand-coloured print after Johann Adam Klein, Dresden: Beger",
+    "ru": "«Пленение генерала Вандамма в сражении при Кульме 30 августа 1813», раскрашенный лист по рисунку Иоганна Адама Клейна, Дрезден, издание Бегера"
+   }
+  }
  }
 ]
