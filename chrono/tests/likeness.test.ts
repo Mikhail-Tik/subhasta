@@ -6,6 +6,7 @@ import { buildPeople, DRESSES, inScene, signatureOf } from '../src/field3d/room/
 import { lookOf as fieldLook } from '../src/field3d/persons';
 import type { Figure } from '../src/types/sandbox';
 import battles1812 from '../src/data/eras/1812/battles.generated.json';
+import { austerlitz } from '../src/data/eras/europe/austerlitz';
 
 /* lane P (the owner's decision of 23 Dec 2026): the historical people of the 1:1 scenes are drawn to their portraits, one record a
    person read by every scene; the others are unlike each other */
@@ -187,7 +188,8 @@ describe('the commanders on the field (P-7)', () => {
     };
     const all = battles1812 as unknown as { battles?: { hq?: unknown }[] } | { hq?: unknown }[];
     for (const b of Array.isArray(all) ? all : Object.values(all.battles ?? all)) walk((b as { hq?: unknown }).hq);
-    expect(ids.size).toBeGreaterThanOrEqual(12);
+    walk(austerlitz.hq);
+    expect(ids.size).toBeGreaterThanOrEqual(13);
     for (const id of ids) expect(likenessOf(id), id).toBeDefined();
     expect(likenessOf('osterman')?.id).toBe('ostermann');
   });
