@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Figure, RoomScene } from '../src/types/sandbox';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
+import { judgeHost, namesBannedSource } from '../src/core/whitelist';
 import { placeAt } from '../src/field3d/room/gait';
 import { NECK, regards, type Regard } from '../src/field3d/room/regard';
 import { attending, blend, bowing, createHeed, doingAt, givesWay, heedIn, heedLine, heeds, mannerOf, stepAside, UNHEEDING, wayOf, type Viewer } from '../src/field3d/room/heed';
@@ -513,5 +514,37 @@ describe('giving way to the viewer (F-35): who, where and when — the steps are
     const index = src('field3d/room/index.ts');
     expect(index).toMatch(/went\.vx \+= \(\(x - went\.x\) \/ dt - went\.vx\) \* k; went\.vz \+= \(\(z - went\.z\) \/ dt - went\.vz\) \* k;/);
     expect(index).toMatch(/aside: \(id: string\) => \{ const f = \(data\.people \?\? \[\]\)\.find\(\(p\) => p\.id === id\); return heed && f \? heed\.aside\(inScene\(data\.id, \[f\]\)\[0\]!\.id\) : null; \},/);
+  });
+});
+
+describe('the gestures of the time come with their pages (data/research/v95/greetings.json)', () => {
+  interface Gesture { id: string; era: string; kind: 'greeting' | 'prayer'; who: string; gesture: string; quote: string; more?: string[]; source: string; at: string; mark: string; evidence: string; limits: string; use: string }
+  const record = JSON.parse(readFileSync(join(__dirname, '..', '..', 'data', 'research', 'v95', 'greetings.json'), 'utf8')) as { sources: { id: string; url: string; pdf: string; host: string; checked: string; imprint: string }[]; gestures: Gesture[]; open: string[] };
+
+  it('every gesture is a phrase of an edition with its page, checked, from a house on the white list', () => {
+    const sources = new Map(record.sources.map((s) => [s.id, s]));
+    expect(record.gestures.length).toBeGreaterThanOrEqual(4);
+    for (const g of record.gestures) {
+      const s = sources.get(g.source);
+      expect(s, g.id).toBeTruthy();
+      expect(judgeHost(s!.url), g.id).toBe('trusted'); expect(judgeHost(s!.pdf), g.id).toBe('trusted');
+      expect(g.quote.length, g.id).toBeGreaterThan(20);
+      expect(g.at, g.id).toMatch(/с\. \d+/);
+      expect(g.mark, g.id).toBe('V');
+      expect(s!.checked, g.id).toMatch(/факсимиле/);
+      /* a novel of the 1860s about 1812 is a mention, not a document of the time */
+      expect(g.evidence, g.id).toBe('mentioned');
+      expect(g.limits.length, g.id).toBeGreaterThan(20);
+      for (const text of [g.quote, g.who, g.limits, g.use, s!.imprint]) expect(namesBannedSource(text), g.id).toBe(false);
+    }
+  });
+
+  it('a greeting is kept apart from a prayer, and what no source gives is said to be open', () => {
+    const greetings = record.gestures.filter((g) => g.kind === 'greeting'), prayers = record.gestures.filter((g) => g.kind === 'prayer');
+    expect(greetings.map((g) => g.id).sort()).toEqual(['cap-off-peasants-1812', 'hand-to-peak-officer-1812']);
+    for (const g of prayers) expect(g.use, g.id).toMatch(/^Не для отклика на зрителя/);
+    /* the soldier's greeting of 1812 has no source yet: the sentry only glances, and the record says why */
+    expect(record.open.join(' ')).toMatch(/нижний чин 1812 г\./);
+    expect(record.open.join(' ')).toMatch(/кивок с пометкой «реконструкция»/);
   });
 });
