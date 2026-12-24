@@ -245,6 +245,7 @@
 .cg-g-things button:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
 .cg-g-inspect[data-kind="thing"] h4{margin:.3rem 0 .5rem;font:600 1.25rem/1.2 var(--serif);color:var(--parchment)}
 .cg-g-thing-cap{margin:0 0 .8rem;font:400 max(.92rem,14px)/1.5 var(--sans);color:rgba(242,236,225,.92)}
+.cg-g-thing-where{margin:-.35rem 0 .8rem;font:500 max(.74rem,11.5px)/1.4 var(--mono);letter-spacing:.04em;color:var(--gold)}
 .cg-g-thing-acts{margin:0 0 .7rem}
 .cg-g-thing-acts button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .cg-g-thing-done{margin:0 0 .6rem;font:400 max(.86rem,13px)/1.45 var(--sans);color:var(--gold)}

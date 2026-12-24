@@ -21,14 +21,50 @@ export interface Placed {
   size: number;
   /** 0 as it lies, 1 with its action done (a bayonet fixed, a canister opened) */
   state: number;
+  /** how high over the land (`y`) the thing is: a hand's breadth when it lies, a man's head when he wears it */
+  lift: number;
+  /** it is on a man now (F-33): he shows it himself, its own mesh is drawn only in the viewer's hand */
+  worn: boolean;
+  /** where it lies when no man keeps it: the record's spot */
+  spot: { x: number; y: number; z: number };
 }
+
+/** The man who keeps a thing, as the ground's army gives him (field3d/army.ts `keeper`). */
+export interface Keeper { x: number; y: number; z: number; yaw: number; mounted: boolean }
+
+/** Where on its keeper a thing is (F-33): metres forward, to the right and up from the spot the man stands on; `worn` — he wears
+ *  or holds it (a kiver, a musket), as against a shot lying by a gun. A man's measures: his head 1,72 m, a musket at his chest
+ *  1,25 m, a knapsack on his back 1,30 m, a pouch on its belt at the right hip, a sidearm at the left; a rider half a man higher,
+ *  holsters before the saddle. The numbers are the frame's own (proposed to lanes L and H on the board: a figure's own hand,
+ *  shoulder and head will replace them when the figures give them). */
+export function attachment(how: NonNullable<FieldThing['kept']>['how'], mounted: boolean): { forward: number; right: number; up: number; worn: boolean } {
+  const ride = mounted ? 0.75 : 0;
+  switch (how) {
+    case 'head': return { forward: 0, right: 0, up: 1.72 + ride, worn: true };
+    case 'hands': return mounted ? { forward: 0.1, right: 0.38, up: 1.9, worn: true } : { forward: 0.25, right: 0.05, up: 1.25, worn: true };
+    case 'back': return { forward: -0.22, right: 0, up: 1.3 + ride, worn: true };
+    case 'belt': return { forward: -0.05, right: 0.2, up: 0.95 + ride, worn: true };
+    case 'side': return { forward: 0, right: -0.22, up: 0.9 + ride, worn: true };
+    case 'saddle': return mounted ? { forward: 0.45, right: 0.25, up: 1.35, worn: true } : { forward: 0, right: -0.22, up: 0.9, worn: true };
+    case 'gun': return { forward: -0.6, right: 1.3, up: 0, worn: false };
+    default: return { forward: 0, right: 0, up: 0, worn: false };
+  }
+}
+/** The point of the world a kept thing is at: its keeper's spot moved by the attachment, in his own frame (he faces `yaw`,
+ *  radians clockwise from north: forward is (sin, −cos) on the ground's x east and z south). */
+export function keptAt(k: Keeper, how: NonNullable<FieldThing['kept']>['how']): { x: number; y: number; z: number; lift: number; worn: boolean } {
+  const a = attachment(how, k.mounted), fx = Math.sin(k.yaw), fz = -Math.cos(k.yaw), rx = Math.cos(k.yaw), rz = Math.sin(k.yaw);
+  return { x: k.x + fx * a.forward + rx * a.right, y: k.y, z: k.z + fz * a.forward + rz * a.right, lift: a.up, worn: a.worn };
+}
+/** Which of a unit's figures keeps a thing: its gun, a rider, a man on foot. */
+export const keeperKind = (how: NonNullable<FieldThing['kept']>['how']): 'foot' | 'horse' | 'gun' => (how === 'gun' ? 'gun' : how === 'saddle' ? 'horse' : 'foot');
 
 /** The thing a look falls on: the nearest of those whose middle the ray passes within a hand's breadth of — and a little more
  *  with distance, so that a thing some way off is found by a finger as one at the feet is. −1: none within `reach`. */
-export function thingAt(list: readonly Pick<Placed, 'x' | 'y' | 'z' | 'size'>[], origin: { x: number; y: number; z: number }, dir: { x: number; y: number; z: number }, reach = 45): number {
+export function thingAt(list: readonly (Pick<Placed, 'x' | 'y' | 'z' | 'size'> & { lift?: number })[], origin: { x: number; y: number; z: number }, dir: { x: number; y: number; z: number }, reach = 45): number {
   let best = -1, bestD = Infinity;
   for (let i = 0; i < list.length; i++) {
-    const t = list[i]!, cy = t.y + Math.min(0.25, t.size * 0.5);
+    const t = list[i]!, cy = t.y + Math.max(t.lift ?? 0, Math.min(0.25, t.size * 0.5));
     const ox = t.x - origin.x, oy = cy - origin.y, oz = t.z - origin.z;
     const along = ox * dir.x + oy * dir.y + oz * dir.z;
     if (along <= 0 || along > reach) continue;
@@ -52,6 +88,10 @@ export function standBy(thing: { x: number; z: number }, eye: { x: number; z: nu
 export function lookDown(eye: number, back: number, drop = 0): number {
   return -Math.min(70, Math.max(8, (Math.atan2(eye + drop, back) * 180) / Math.PI));
 }
+/** …and at a thing a man wears: `rise` metres over (or under) the eye — level at his kiver, a little down at his belt. */
+export function lookAtWorn(back: number, rise: number): number {
+  return Math.min(20, Math.max(-70, (Math.atan2(rise, back) * 180) / Math.PI));
+}
 
 /** A thing's state as a ground gives and takes it (a lesson's stop, a link): which thing's card is open, whether the thing is in
  *  the hand, whether its action is done. */
@@ -73,6 +113,8 @@ export interface ThingsOptions {
   toLocal(lat: number, lng: number): { x: number; z: number };
   heightAt(x: number, z: number): number;
   exposure(): number;
+  /** the man (or the gun) of a unit that keeps a thing now — the ground's army knows him; null: no one does */
+  keeper?(unitId: string, kind: 'foot' | 'horse' | 'gun'): Keeper | null;
   /** the part of the picture free of the thing's card (field3d/shared/hand.ts) */
   frame?(): { w: number; h: number; x: number; y: number };
 }
@@ -116,6 +158,7 @@ export class FieldThings {
   private readonly hand: Hand;
   private shapes: Record<string, (state: number) => THREE.BufferGeometry> | null = null;
   private dead = false;
+  private readonly tmp = new THREE.Vector3();
 
   constructor(private readonly o: ThingsOptions) {
     this.group.name = 'Вещи поля';
@@ -140,7 +183,7 @@ export class FieldThings {
       mesh.name = thing.id;
       mesh.visible = false;
       this.group.add(mesh);
-      this.list.push({ thing, mesh, x: q.x, y, z: q.z, size: measure(mesh.geometry).size, state: 0 });
+      this.list.push({ thing, mesh, x: q.x, y, z: q.z, size: measure(mesh.geometry).size, state: 0, lift: 0.12, worn: false, spot: { x: q.x, y, z: q.z } });
     }
   }
   /** a shape's geometry made fit for the ground's light: which of its faces are metal (they catch the sun) */
@@ -184,10 +227,27 @@ export class FieldThings {
     return p.state;
   }
 
-  /** Once a frame, after the camera stands. True while a thing is in the hand or on its way. */
+  /** Once a frame, after the camera stands. True while a thing is in the hand or on its way.
+   *  A thing a man keeps (F-33) goes with him: where he stands at this second of the battle's clock, there it is — on his head,
+   *  in his hands, on his back; he shows it himself, so its own mesh is drawn only when the viewer has taken it. A shot goes with
+   *  its gun and lies by it. Where no man of the unit stands (before it comes, after it has gone), the thing lies on its spot. */
   update(dt: number): boolean {
     const c = this.o.camera.position, held = this.hand.held;
-    for (const p of this.list) p.mesh.visible = p.mesh === held || Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z) < SEEN;
+    for (const p of this.list) {
+      const kept = p.thing.kept, k = kept?.by && this.o.keeper ? this.o.keeper(kept.by, keeperKind(kept.how)) : null;
+      if (k && kept) {
+        const at = keptAt(k, kept.how);
+        p.x = at.x; p.y = at.y; p.z = at.z; p.lift = Math.max(0.12, at.lift); p.worn = at.worn;
+        /* its place to come back to: on the man (the hand is told while it holds the thing), or on the ground by the gun */
+        this.tmp.set(at.x, at.y + at.lift + (at.worn ? 0 : 0.012), at.z);
+        if (p.mesh === held) this.hand.rehome(this.tmp); else p.mesh.position.copy(this.tmp);
+      } else if (p.worn || p.x !== p.spot.x || p.z !== p.spot.z) {
+        p.x = p.spot.x; p.y = p.spot.y; p.z = p.spot.z; p.lift = 0.12; p.worn = false;
+        this.tmp.set(p.x, p.y + 0.012, p.z);
+        if (p.mesh === held) this.hand.rehome(this.tmp); else p.mesh.position.copy(this.tmp);
+      }
+      p.mesh.visible = p.mesh === held || (!p.worn && Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z) < SEEN);
+    }
     return this.hand.update(dt);
   }
 

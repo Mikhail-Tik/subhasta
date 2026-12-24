@@ -713,6 +713,29 @@ export class Army {
 
   of(id: string): ArmyUnit | undefined { return this.byId.get(id); }
 
+  /** The man of a unit who keeps a thing (field3d/things.ts; task F-33, the author's word of 24 Dec 2026: a thing is on the man
+   *  it belonged to, not on the grass): man № 0 of the unit's first part of the kind asked for — the same man all day — where the
+   *  crowd draws him now, the ground under him and his facing. `gun`: the first gun of the unit's battery. A unit of horse asked
+   *  for a man on foot gives its rider, and the other way round. Null when the unit has no such part or none of its men stands
+   *  (before it comes, after it has gone). It reads what `inspect` reads and moves no one. */
+  keeper(unitId: string, kind: 'foot' | 'horse' | 'gun'): { x: number; y: number; z: number; yaw: number; mounted: boolean } | null {
+    const a = this.byId.get(unitId);
+    if (!a) return null;
+    const part = a.parts.find((p) => p.kind === kind)
+      ?? (kind === 'foot' ? a.parts.find((p) => p.kind === 'horse') : kind === 'horse' ? a.parts.find((p) => p.kind === 'foot') : undefined);
+    if (!part) return null;
+    const pose = this.crowd.pose(part.row), spec = part.spec;
+    if (!pose || !(pose.alive > 0)) return null;
+    const alive = Math.max(1, Math.round(pose.alive * part.men)), late = (pose.blend ?? 0) > 0.5 && !!pose.formTo;
+    const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
+    const ox = late ? pose.toX ?? 0 : 0, oz = late ? pose.toZ ?? 0 : 0, c = Math.cos(yaw), sn = Math.sin(yaw);
+    const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 };
+    const sl = form === 'line' && spec.kind === 'gun' ? { x: (0 - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, 0, seedOf(part.row, 0), alive, lines);
+    const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, 0, sl.x, lines) : sl.x;
+    const x = pose.x + ox + c * sx - sn * sl.z, z = pose.z + oz + sn * sx + c * sl.z;
+    return { x, y: this.g.heightAt(x, z), z, yaw, mounted: part.kind === 'horse' };
+  }
+
   /** The figure a ray from the eye meets first (men within 250 m of the eye), and what the paused field's card says of it: the
    *  unit, its strength and the source, the plate its dress is drawn from (a sample of its arm, not the unit's own) with the
    *  edition, the weapon's record, the men it has lost by this second (a reconstruction under the documented losses). */

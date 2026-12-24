@@ -135,6 +135,8 @@ export function createHand(o: HandOptions) {
       want = 1; veil.visible = true;
     },
     put(): void { if (held) want = 0; },
+    /** the place the thing goes back to has moved (the man who keeps it has walked on): it returns to where he is now */
+    rehome(position: THREE.Vector3): void { if (held) home.copy(position); },
     /** back in its place at once (the place closes, another thing is taken up) */
     settle(): void { home_(); },
     /** a drag of `dx`, `dy` pixels turns the thing about the eye's up and right; the turn runs on and settles */
