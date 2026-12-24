@@ -1469,6 +1469,76 @@
   ]
  },
  {
+  "id": "pichler-dutch-colonel-bruce-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-11-15",
+   "precision": "month"
+  },
+  "regionId": "vienna",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "memoir",
+  "headline": "Голландский полковник на постое: гнёт несёт чужим, а дома гнетут его",
+  "context": "Ноябрь 1805 года, Вена. После французов к Пихлерам ставят голландского полковника Брюса. Почти три недели он живёт в доме и, вспоминает Пихлер, открыто говорит о своём положении.",
+  "excerpt": {
+   "text": "Wie oft sprach der rechtliche theilnehmende Mann über die Zeitumstände offen mit uns, und über den Druck, den er willenlos über ein fremdes Land bringen helfen müsse, indeß daheim in Holland derselbe Druck auf ihm und den Seinigen laste!",
+   "lang": "de",
+   "speaker": "Каролина Пихлер",
+   "translation": {
+    "text": "Как часто этот честный, участливый человек открыто говорил с нами о времени и о гнёте, который он поневоле должен помогать нести в чужую страну, тогда как дома, в Голландии, тот же гнёт лежит на нём и на его близких!",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "pichler-denkwuerdigkeiten-1844-t2",
+   "citationDetail": "Bd. 2, S. 78–79",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  }
+ },
+ {
+  "id": "pichler-first-billeting-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-11-15",
+   "precision": "day"
+  },
+  "regionId": "vienna",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Вена: французские офицеры на постое, без белья и сапог",
+  "context": "15 ноября 1805 года, Вена, на другой день после вступления французов. К писательнице Каролине Пихлер ставят на постой капитана и майора. Она встречает их по-французски; за ужином выясняется, что они шли от Булони форсированным маршем.",
+  "excerpt": {
+   "text": "Es war Abend, der 15. November, eine heitere kalte Winternacht, als man uns… die erste französische Einquartirung meldete. … Beim Nachtessen erschienen die Offiziere, ein nicht unangenehmes recht lebhaftes Gespräch entspann sich. Sie kamen unmittelbar von Boulogne durch Deutschland in Eilmärschen und hatten kaum die nöthige Wäsche und Fußbekleidung",
+   "lang": "de",
+   "speaker": "Каролина Пихлер",
+   "translation": {
+    "text": "Был вечер 15 ноября, ясная холодная зимняя ночь, когда нам… доложили о первом французском постое. … За ужином появились офицеры, завязался не неприятный, весьма живой разговор. Они шли прямо от Булони через Германию форсированным маршем, и у них едва было нужное бельё и обувь",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "pichler-denkwuerdigkeiten-1844-t2",
+   "citationDetail": "Bd. 2, S. 75–76",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  }
+ },
+ {
   "id": "farington-west-nelson-design-1805",
   "chapterId": "austerlitz",
   "date": {
@@ -1957,6 +2027,41 @@
   }
  },
  {
+  "id": "pichler-cherubini-crescentini-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-12-15",
+   "precision": "month"
+  },
+  "regionId": "vienna",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "В день вести об Аустерлице — обед с Керубини и Крешентини",
+  "context": "Декабрь 1805 года, Вена. В тот день, когда в город пришла весть о проигранной битве, Пихлер обедает у подруги с композитором Луиджи Керубини и певцом Джироламо Крешентини, «нежным певцом Ромео».",
+  "excerpt": {
+   "text": "Es war an dem Tage, als die Nachricht von jener Unglücksschlacht (bei Austerlitz) in Wien bekannt wurde, daß ich zu einer Freundin… gebeten war, um mit zwei merkwürdigen Männern jener Zeit, mit dem Tonsetzer Cherubini und dem lieblichen Sänger des Romeo, Crescentini, bei ihr zu speisen.",
+   "lang": "de",
+   "speaker": "Каролина Пихлер",
+   "translation": {
+    "text": "В тот самый день, когда в Вене узнали о той несчастной битве (при Аустерлице), я была приглашена к подруге… обедать с двумя замечательными людьми того времени: композитором Керубини и нежным певцом Ромео, Крешентини.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "pichler-denkwuerdigkeiten-1844-t2",
+   "citationDetail": "Bd. 2, S. 79; день в книге не назван",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  }
+ },
+ {
   "id": "zhikharev-champagne-courage-1805",
   "chapterId": "austerlitz",
   "date": {
@@ -2022,6 +2127,45 @@
     "lng": 2.3522
    }
   }
+ },
+ {
+  "id": "napoleon-vienna-arsenal-intact-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-12-27",
+   "precision": "day"
+  },
+  "regionId": "vienna",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Шёнбрунн: Наполеон уходит из Вены и оставляет ей арсенал",
+  "context": "27 декабря 1805 года, Шёнбрунн. Мир подписан. Наполеон прощается с жителями Вены: их национальная гвардия всю оккупацию стояла с оружием у городских ворот, и захваченный по праву войны арсенал он возвращает городу.",
+  "excerpt": {
+   "text": "Je vous ai donné un exemple inouï jusqu’à présent dans l’histoire des nations : 10,000 hommes de votre garde nationale sont restés armés, ont gardé vos portes; votre arsenal tout entier est demeuré en votre pouvoir… En vous quittant, recevez, comme un présent qui vous prouve mon estime, votre arsenal intact",
+   "lang": "fr",
+   "speaker": "Наполеон",
+   "addressee": "жители Вены",
+   "translation": {
+    "text": "Я дал вам пример, доселе неслыханный в истории народов: десять тысяч человек вашей национальной гвардии остались при оружии и охраняли ваши ворота; весь ваш арсенал оставался в вашей власти… Покидая вас, примите в подарок, как доказательство моего уважения, ваш нетронутый арсенал",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t11",
+   "citationDetail": "№ 9624, «Proclamation aux habitants de Vienne. Schœnbrunn, 6 nivôse an XIV (27 décembre 1805)», с. 508–509",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена, Шёнбрунн",
+   "coord": {
+    "lat": 48.1845,
+    "lng": 16.3122
+   }
+  },
+  "people": [
+   "napoleon"
+  ]
  },
  {
   "id": "napoleon-munich-naples-1805",
