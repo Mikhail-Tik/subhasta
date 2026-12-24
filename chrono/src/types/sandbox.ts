@@ -34,7 +34,9 @@
    another — warming the hands, smoking, crossing oneself, counting money — with whom, for what, what is on their mind, each with its source
    or marked a reconstruction); additive — a figure without it stands, talks and walks as before. Schema 2.20
    (24 Dec 2026, S-2; 2.19 is lane H's): a mill's looms, gas, beds and peat (`Clutter`), a room's lamplight (`RoomSpace.lamps`), a hall whose
-   work stops by a thing's action (`RoomScene.halt`), the sounds of looms and of a clapper; additive. A module
+   work stops by a thing's action (`RoomScene.halt`), the sounds of looms and of a clapper; additive. Schema 2.21
+   (24 Dec 2026, under the same leave): a song of the scene (`song`: who begins, who joins, where each voice is heard from, the notes it is
+   sung from) and old recordings (`recordings`: heard only when asked for, each with its place, year and rights); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -46,9 +48,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.20' as const;
-/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes) and 2.20 only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.21' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1) only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -186,6 +188,50 @@ export interface SoundLayer {
   space: Id | '*';
   gain: number;
   note: Sourced;
+}
+
+/** 2.21: one voice or group of the song and the place it is heard from (field3d/room/song.ts). */
+export interface SongPlayer {
+  /** the part of the song's file: a garmon, the leader, the men… */
+  part: string;
+  /** the figure it comes from, or a point of the scene [x, height, z] */
+  who?: Id; at?: [number, number, number];
+  gain: number;
+  /** metres within which it is heard at its full strength */
+  reach?: number;
+  /** heard late, as sound comes from a neighbouring fire */
+  late?: true;
+  /** `always` — a bed that goes round without an end (the murmur); `rest` — only between the rounds of the song */
+  plays?: 'always' | 'rest';
+}
+/** 2.21: a song sung in the scene. It is a reconstruction made from printed notes, and says so; `note` says why this one. */
+export interface SceneSong {
+  title: string;
+  /** the folder of its files under docs/audio/ */
+  dir: string;
+  note: Sourced;
+  /** what is known of how it was sung, and what is ours */
+  how: Sourced;
+  players: SongPlayer[];
+  /** whose lines a figure of the scene sings (it is seen to sing them): the leader `tenor`, the chorus `choir` */
+  sings: Record<Id, string[]>;
+  /** seconds of rest before it is begun again */
+  rest?: number;
+}
+/** 2.21: an old recording: not a sound of the scene. It is heard only when the reader asks, with its place and year in view. */
+export interface Recording {
+  id: Id;
+  title: string;
+  /** «Нью-Йорк, 18 мая 1922 года» — always on the screen beside its button */
+  where: string;
+  /** who sings, plays or speaks */
+  who: string;
+  file: string;
+  seconds: number;
+  /** what it is to this scene, and what it is not */
+  note: Sourced;
+  /** the terms it is used on, and the credit the holder asks for */
+  rights: string;
 }
 
 /** The building and its ground, at 1:1: primitives in local metres, merged by material into a handful of draws. The measures rest on
@@ -712,6 +758,9 @@ export interface RoomScene {
   horizon: Horizon;
   sametime: SameTime[];
   sound: SoundLayer[];
+  /** 2.21: a song somebody begins and the neighbours take up; old recordings, heard only when asked for */
+  song?: SceneSong;
+  recordings?: Recording[];
   sources: SourceRecord[];
   /** 2.5: people of the time, at work in the scene */
   people?: Figure[];

@@ -30,6 +30,8 @@ export interface RoomUiOps {
   /** «Полёт» ↔ «Пешком» (F) */
   fly(): void;
   sound(on: boolean): void;
+  /** an old recording begins (its file under docs/audio/) or is put away (null); `over` is called when it ends by itself */
+  recording(file: string | null, over?: () => void): void;
   quality(q: string): void;
   /** on to a neighbour of the scene: a town's ground, another scene (the page makes the way there) */
   go?(id: string): void;
@@ -235,7 +237,13 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     nearLayer.append(b);
     return { b, at: '' };
   });
-  root.append(sight, head, marks, nearLayer, quest, sheet, toast, coach, bar);
+  /* V-1: the song of the scene while it is heard: its words, who sings, and that it is made from notes; a touch opens its card */
+  const sung = button('rm-song', '', '', () => open('song'));
+  sung.hidden = true;
+  const sungWho = el('b', ''), sungLine = el('span', ''), sungMark = el('em', '', 'реконструкция по нотам');
+  sung.append(sungWho, sungLine, sungMark);
+  let sungNow = '', playing = '';
+  root.append(sight, head, marks, nearLayer, quest, sheet, toast, coach, sung, bar);
   let shields: { l: number; t: number; r: number; b: number }[] = [], shieldAge = 0;
   /* the bar's height (one row or two) keeps the line of the first seconds just above it */
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
@@ -247,10 +255,34 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   host.append(root);
 
   let current: SandboxState = { space: scene.spaces[0]!.id, lens: '', horizon: 'then', hour: null, acts: {}, looked: [] };
-  let held = '', showing: '' | 'item' | 'same' | 'sources' | 'keys' | 'horizon' | 'figure' = '';
+  let held = '', showing: '' | 'item' | 'same' | 'sources' | 'keys' | 'horizon' | 'figure' | 'song' = '';
   const seenEggs = new Set<string>();
 
-  function close() { showing = ''; sheet.hidden = true; sheet.replaceChildren(); }
+  /** an old recording goes with the card it was asked for on */
+  function hush() { if (playing) { playing = ''; ops.recording(null); } }
+  function close() { hush(); showing = ''; sheet.hidden = true; sheet.replaceChildren(); }
+  /** the card of the song: what is heard and what it is made from; under it the old recordings, each with its place and year, silent
+   *  until asked for */
+  function songCard(): void {
+    const s = scene.song;
+    if (s) sheet.append(header(s.title, close), badge('Реконструкция по нотам', 'made'), el('p', 'rm-cap', s.note.text), el('p', 'rm-detail', s.how.text), more(s.note, s.how));
+    if (!scene.recordings?.length) return;
+    sheet.append(el('h3', '', 'Подлинные записи · не из этой сцены'));
+    for (const r of scene.recordings) {
+      const row = el('div', 'rm-record'), mm = `${Math.floor(r.seconds / 60)}:${String(Math.round(r.seconds % 60)).padStart(2, '0')}`;
+      const play = button('rm-act', '', '', () => {
+        const on = playing !== r.id;
+        hush();
+        if (on) { playing = r.id; ops.recording(r.file, () => { playing = ''; label(); }); }
+        label();
+      });
+      const label = (): void => { const on = playing === r.id; play.textContent = on ? 'Остановить' : `Слушать · ${mm}`; play.setAttribute('aria-label', `${on ? 'Остановить' : 'Слушать'}: ${r.title}`); play.setAttribute('aria-pressed', String(on)); };
+      label();
+      row.append(badge(`Подлинная запись · ${r.where}`, 'true'), el('p', 'rm-cap', r.title), el('p', 'rm-detail', `${r.who}. ${r.note.text}`), play, more(r.note), el('p', 'rm-src-basis', r.rights));
+      sheet.append(row);
+    }
+  }
+  const badge = (text: string, kind: 'made' | 'true'): HTMLElement => { const b = el('p', 'rm-badge', text); b.dataset.kind = kind; return b; };
   function header(text: string, onClose: () => void) {
     const h = el('div', 'rm-sheet-head');
     h.append(el('h2', '', text), button('rm-x', '×', 'Закрыть', onClose));
@@ -263,13 +295,15 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     for (const r of rest) d.append(el('p', 'rm-src-of', r.text), sourcesOf(scene, r));
     return d;
   }
-  function open(what: 'same' | 'sources' | 'keys') {
+  function open(what: 'same' | 'sources' | 'keys' | 'song') {
     if (showing === what) { close(); return; }
+    hush();
     if (held) ops.drop();
     showing = what;
     sheet.replaceChildren();
     sheet.hidden = false;
-    if (what === 'keys') {
+    if (what === 'song') songCard();
+    else if (what === 'keys') {
       sheet.append(header('Управление', close));
       for (const [what, how] of controlsOf('scene', coarse)) {
         const row = el('div', 'rm-same');
@@ -512,6 +546,21 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), ...dayOf(f), src);
       const like = likenessOf(f.id);
       if (like) sheet.append(lookOf(like));
+      /* V-1: one of those who sing or play leads on to the song itself */
+      if (scene.song && (scene.song.sings[f.id] || scene.song.players.some((p) => p.who === f.id))) sheet.append(button('rm-act', 'О песне', `О песне: ${scene.song.title}`, () => { delete sheet.dataset.figure; open('song'); }));
+    },
+    /** V-1: what is sung at this moment; null — nothing is heard */
+    sung(line: { who: string; text: string } | null) {
+      const next = line ? `${line.who}|${line.text}` : '';
+      if (next === sungNow) return;
+      sungNow = next;
+      sung.hidden = !line;
+      if (line) root.dataset.song = ''; else delete root.dataset.song;
+      if (!line) return;
+      sungWho.textContent = line.who === 'intro' ? 'Гармонь' : line.who === 'choir' ? 'Хор' : 'Запевала';
+      sungLine.textContent = tie(line.text || scene.song?.title || '');
+      sung.setAttribute('aria-label', `Поют: ${line.text || scene.song?.title}. О песне`);
+      if (typeof sungLine.animate === 'function') sungLine.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
     },
     /** where each neighbour stands in the picture this frame, in the order they were given; null — not in the picture */
     nearby(points: ({ x: number; y: number } | null)[]) {
