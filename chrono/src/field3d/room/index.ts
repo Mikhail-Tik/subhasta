@@ -894,7 +894,12 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /** take a thing up by its id, as a click on it does; then (`hand`) bring it before the eye, as the «В руки» button does */
     take: (id: string) => take(id),
     hand: () => { if (holding) toHand(); },
+    /** the eye walks to a point of its space's floor, as a tap on the floor there does (U-18: «Войти» walks it to a door, and the
+     *  door takes it through, F-32); a thing held is let go first */
+    walk(x: number, z: number): void { if (inHand) return; if (holding) { holding = ''; eye.release(); commit(state, false); } eye.goTo(x, z); dirty = true; },
     get eyeHeight() { return EYE; },
+    /** the eye still on its way in (from the sky to the door, and on in): what it sees is not yet the scene's own first view */
+    get arriving() { return host.dataset.arriving === 'true'; },
     /** the scene's clock held (the lesson's «Мир»), or let run; a scene opened with less motion asked for holds always */
     hold: (on: boolean) => { held = on; },
     get held() { return paused || held; },

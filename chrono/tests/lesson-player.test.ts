@@ -38,6 +38,9 @@ function fakeHost(over: Partial<LessonHost> = {}): { host: LessonHost; calls: st
     see: () => false,
     hand: () => null,
     showHand: () => false,
+    door: () => null,
+    arriving: () => false,
+    enter: () => false,
     ...over,
   };
   return { host, calls };

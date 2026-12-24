@@ -44,7 +44,8 @@ export async function lessonPaths({ page, path, settle, url, phone, arg }) {
   if (shots) mkdirSync(shots, { recursive: true });
   const notes = [];
   const routes = readyRoutes().filter((r) => !only.length || only.includes(r.id));
-  const ready = (timeout) => page.waitForFunction(() => document.querySelector('.cg-ls')?.dataset.ready === '1', null, { timeout });
+  /* the stop in full, and a scene's eye done with its way in from the sky (a machine with no graphics card draws it frame by frame) */
+  const ready = (timeout) => page.waitForFunction(() => document.querySelector('.cg-ls')?.dataset.ready === '1' && !window.__chrono.lesson.arriving(), null, { timeout, polling: 250 });
   const stopNo = () => page.evaluate(() => Number(document.querySelector('.cg-ls')?.dataset.stop ?? -1));
   /* the view read ten times a second, with the place it is in */
   const trace = {
@@ -78,7 +79,7 @@ export async function lessonPaths({ page, path, settle, url, phone, arg }) {
       await page.goto(address, { waitUntil: 'load' });
       await page.waitForFunction(() => !!document.querySelector('.cg-ls'), null, { timeout: 120000 });
       n = await page.evaluate(() => Number(/из (\d+)/.exec(document.querySelector('.cg-ls')?.textContent ?? '')?.[1] ?? 0));
-      await settle(1500); await ready(120000); await settle(2500);
+      await settle(1500); await ready(240000); await settle(2500);
     });
     await picture(r.id, 0);
     for (let i = 1; i < n; i++) {
@@ -91,7 +92,7 @@ export async function lessonPaths({ page, path, settle, url, phone, arg }) {
         const pressed = await page.evaluate(() => { const b = document.querySelector('.cg-ls button[title^="Следующая остановка"]'); if (!b || b.disabled) return false; b.click(); return true; });
         if (!pressed) throw new Error('no «Дальше» to press');
         await settle(1500);
-        await ready(120000).catch(() => { throw new Error(`stop ${i + 1} did not come in two minutes`); });
+        await ready(240000).catch(() => { throw new Error(`stop ${i + 1} did not come in four minutes`); });
         came = Math.round((Date.now() - t0) / 100) / 10;
         await settle(2500);
         log = await trace.stop();
