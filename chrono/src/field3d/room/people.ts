@@ -23,7 +23,7 @@ import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { armOf, atDetail, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { bareFoot, armOf, atDetail, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -303,9 +303,23 @@ function carried(fig: Figure, k: Tools): void {
   switch (what) {
     case 'sack': add(ball(0.2, c.clone().add(V(0, 0.04, 0)), 1.35, 1.1, 0.9, 12), 0xcbb88e, ROOT, 'chest');
       add(ball(0.06, c.clone().add(V(0.2, 0.22, 0.02)), 1, 0.7, 1, 8), 0xb8a47a, ROOT, 'chest'); break;
-    case 'infant': add(ball(0.11, c.clone().add(V(-0.04, 0.02, 0.05)), 2.1, 0.75, 0.8, 12), 0xece6d8, ROOT, 'chest');
-      add(ball(0.055, c.clone().add(V(0.21, 0.05, 0.05)), 1, 1, 1, 10), 0xd9ad8c, ROOT, 'chest');
-      add(ball(0.06, c.clone().add(V(0.22, 0.08, 0.055)), 1.05, 0.8, 1.05, 10), 0xe2dccc, ROOT, 'chest'); break;
+    case 'infant': {
+      /* H-29: a swaddled child of a few months held to the breast, the head in the crook of the left elbow (acts.ts lays both arms about it): the
+         linen wound tight, two bands crosswise, a cap, a face with closed eyes; it was two balls held out at arms' length */
+      const head = V(-0.185, 1.235, -0.165), feet = V(0.215, 1.1, -0.235), axis = head.clone().sub(feet), len = axis.length() / s, turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.clone().normalize());
+      const lay = (g: THREE.BufferGeometry, color: number): void => add(g.scale(s, s, s).applyQuaternion(turn).translate(feet.x, feet.y, feet.z), color, ROOT, 'chest');
+      const ring = (rows: number[][], seg = 18): THREE.BufferGeometry => new THREE.LatheGeometry(rows.map(([r, y]) => new THREE.Vector2(r!, y! * len)), seg);
+      lay(ring([[0.001, -0.02], [0.036, -0.01], [0.05, 0.05], [0.058, 0.2], [0.069, 0.45], [0.078, 0.66], [0.074, 0.8], [0.055, 0.88], [0.04, 0.9]]), 0xe6decb);
+      for (const [y, tilt] of [[0.16, 0.3], [0.33, -0.32], [0.5, 0.3], [0.66, -0.28]] as const) lay(new THREE.TorusGeometry(0.0555 + 0.027 * y, 0.0065, 5, 22).rotateX(Math.PI / 2 + tilt).translate(0, y * len, 0), 0xb9a988);
+      /* the head: the cap of linen about it, open at the face; the face looks up and a little outward */
+      const y = 1.0 * len;
+      lay(new THREE.SphereGeometry(0.0575, 18, 14).translate(0, y, 0), 0xf0c4a6);
+      lay(new THREE.SphereGeometry(0.0635, 18, 14, 0, Math.PI * 2, 0, 1.25).rotateX(0.62).translate(0, y + 0.002, 0.004), 0xf0eadc);
+      lay(new THREE.SphereGeometry(0.0085, 8, 6).translate(0, y - 0.006, -0.0585), 0xecb999);
+      for (const e of [-1, 1]) { lay(new THREE.SphereGeometry(0.019, 8, 6).translate(e * 0.026, y - 0.017, -0.041), 0xf2bfa2); lay(new THREE.SphereGeometry(0.0075, 8, 4).scale(1, 0.28, 0.6).translate(e * 0.02, y + 0.006, -0.053), 0x7a4a38); }
+      lay(new THREE.SphereGeometry(0.0085, 8, 4).scale(1, 0.35, 0.6).translate(0, y - 0.025, -0.051), 0xb8665a);
+      break;
+    }
     case 'bricks': for (let i = 0; i < 4; i++) box(0.36, 0.075, 0.2, c.clone().add(V(0, -0.06 + i * 0.078, 0)), [0xb07c52, 0xa87450, 0xb88660, 0xa06c48][i]!, (i % 2 ? 0.05 : -0.04)); break;
     case 'jar': add(new THREE.LatheGeometry([[0.001, 0], [0.09, 0.02], [0.15, 0.14], [0.14, 0.25], [0.07, 0.33], [0.06, 0.38], [0.075, 0.4], [0.001, 0.4]].map(([r, y]) => new THREE.Vector2(r! * s, y! * s)), 14).translate(c.x, c.y - 0.2 * s, c.z), 0xa8643e, ROOT, 'chest'); break;
     case 'books': {
@@ -325,8 +339,14 @@ function carried(fig: Figure, k: Tools): void {
       add(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.01 * s, 16).translate(c.x, c.y - 0.1 * s, c.z), 0x9a7442, ROOT, 'chest');
       add(new THREE.TorusGeometry(0.17 * s, 0.01 * s, 5, 16, Math.PI).translate(c.x, c.y + 0.1 * s, c.z), 0x8a6a3a, ROOT, 'chest'); break;
     case 'firewood': for (let i = 0; i < 5; i++) add(limb(0.045, 0.04, c.clone().add(V(-0.3, -0.05 + (i % 3) * 0.07, -0.05 + Math.floor(i / 3) * 0.08)), c.clone().add(V(0.3, -0.03 + (i % 3) * 0.07, -0.04 + Math.floor(i / 3) * 0.08)), 7), [0x7a5a3a, 0x8a6a44, 0x6a4e32][i % 3]!, ROOT, 'chest'); break;
-    default: add(ball(0.17, c, 1.4, 0.95, 0.9, 12), 0xd8ccb0, ROOT, 'chest');
-      add(ball(0.05, c.clone().add(V(0, 0.15, -0.04)), 1.3, 0.8, 1, 8), 0xc8bca0, ROOT, 'chest');
+    default: {
+      /* a bundle: a kerchief drawn together by its corners over the things in it, the knot and four ends */
+      const cloth = [0xd8ccb0, 0xb8a47c, 0x9a4a3a, 0x5a6a7c][Math.floor(h(fig, 46) * 4)]!, r = (q: number): number => 1 + 0.06 * Math.sin(q * 5 + 1) + 0.035 * Math.sin(q * 9);
+      const g = new THREE.LatheGeometry([[0.001, -0.125], [0.1, -0.115], [0.152, -0.06], [0.165, 0.0], [0.14, 0.06], [0.085, 0.105], [0.04, 0.132], [0.026, 0.146], [0.03, 0.156], [0.001, 0.164]].map(([x, y]) => new THREE.Vector2(x!, y!)), 28), at = g.getAttribute('position');
+      for (let i = 0; i < at.count; i++) { const x = at.getX(i), z = at.getZ(i), k = r(Math.atan2(z, x)); at.setXYZ(i, x * k * 1.12, at.getY(i), z * k * 0.92); }
+      g.computeVertexNormals(); add(g.scale(s, s, s).translate(c.x, c.y - 0.02 * s, c.z), cloth, ROOT, 'chest');
+      for (let i = 0; i < 4; i++) { const a = 0.5 + i * 1.57; add(limb(0.017, 0.004, c.clone().add(V(0, 0.135, 0)), c.clone().add(V(0.085 * Math.cos(a), 0.145 + 0.03 * (i % 2), 0.075 * Math.sin(a))), 6), cloth, ROOT, 'chest'); }
+    }
   }
 }
 
@@ -612,11 +632,18 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   for (const side of [-1, 1]) {
     const L = side < 0, th = L ? THIGH_L : THIGH_R, sh = L ? SHIN_L : SHIN_R, foot = L ? FOOT_L : FOOT_R, lower = seed + 2 * side;
     const bareUp = d.thigh === 'skin', legC = d.shin === 'skin' ? skin : tone(d.shin), upC = bareUp ? skin : tone(d.thigh);
-    if (d.bast && wears?.feet !== 'boots' && wears?.feet !== 'valenki') {
+    if (d.bast && !wears?.feet) {
       /* onuchi and lapti: the trousers go into the leg wraps, the cords of the bast shoes hold them */
       add(put(legOf(side, 'trousers', 0.935, 0.33, { k: 1.03, seed: lower })), upC, th);
       wraps(side, lower).forEach((g, i) => add(put(g), d.thongs ? d.thongs[i ? 1 : 0] : i ? 0x8a6f45 : 0xcfc4a8, sh));
       add(of(d.thongs ? STUFF.leather : STUFF.plain, put(shoe(side * LEG.ankleX, side))), d.thongs?.[1] ?? 0xa98a55, foot);
+      continue;
+    }
+    if (wears?.feet === 'bare') {
+      /* barefoot: the trousers end in rags at mid-shin, the leg and the foot bare */
+      add(put(legOf(side, 'trousers', 0.935, 0.2 + 0.05 * h(fig, 44 + side), { k: 1.03, seed: lower })), upC, th);
+      add(of(STUFF.skin, put(legOf(side, 'bare', 0.36, 0.055, { seed: lower }))), skin, sh);
+      for (const g of bareFoot(side * LEG.ankleX, side)) add(of(STUFF.skin, put(g)), skin, foot);
       continue;
     }
     if (wears?.feet === 'valenki') {
