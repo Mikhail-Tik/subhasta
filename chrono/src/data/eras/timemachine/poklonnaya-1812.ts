@@ -198,11 +198,12 @@ export const poklonnaya1812: RoomScene = {
       blocks: [[TABLE.x - 0.5, TABLE.x + 0.5, TABLE.z - 0.7, TABLE.z + 0.7], [10.0, 13.2, 1.6, 3.4], [DRUM.x - 0.35, DRUM.x + 0.35, DRUM.z - 0.35, DRUM.z + 0.35],
         [GUARD_DRUM.x - 0.3, GUARD_DRUM.x + 0.3, GUARD_DRUM.z - 0.3, GUARD_DRUM.z + 0.3],
         [STACKS.x - 1.5, STACKS.x + 1.5, STACKS.z - 0.55, STACKS.z + 0.55]],
-      /* B-59: the eye comes down among the staff, beside the gun that will give the signal (М.-Д., ч. 2, с. 523), and looks first at
-         the city: nothing stands between it and Moscow, the town lies below across the whole width, the Kremlin in the middle (bearing
-         73°, 7,2 km), the gun at the right. The angle of every house and church is still its true one; the lens is a man's look that
-         has found the city (28°, a normal lens); the emperor at the table and the guard are behind and to the left when he turns. */
-      eye: [6.0, 1.7, 2.0], aim: [63.68, 0.02, -14.54], fov: 28,
+      /* B-59: the eye comes down at the south side of the staff, behind the gun that will give the signal (М.-Д., ч. 2, с. 523), and
+         looks first at the city: nothing stands between it and Moscow, the town lies below across the whole width, the Kremlin a
+         little left of the middle (bearing 73°, 7,2 km), the gun in the right third, low, under the town. The angle of every house and
+         church is still its true one; the lens is a man's look that has found the city (28°, a normal lens); the emperor at the table,
+         the generals and the guard are to the left when he turns. */
+      eye: [3.6, 1.7, 3.0], aim: [61.8, 0.02, -11.5], fov: 28,
       doors: [{ to: 'redoubt', at: [-23.2, 2.4], label: 'К брошенному редуту' }] },
     /* B-54: the unfinished redoubt on the west edge of the crown (its outline and place: ours) */
     { id: 'redoubt', name: 'Брошенный редут', kind: 'yard', bounds: [-49, -22, -20, 20], ceiling: 14,

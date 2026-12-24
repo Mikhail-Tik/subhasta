@@ -74,14 +74,16 @@ function patch(pts: [number, number][]): THREE.BufferGeometry {
   return new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2);
 }
 /** a spoked wheel standing in the xy plane about its axle along z */
+/* B-59: the wood of the wheels is painted the same olive as the trail, as all the wood of a French field carriage (ours, by the type;
+   the iron of tyres, hubs and axle stays black) */
 function wheel(k: Kit, x: number, y: number, z: number, r: number) {
-  k.arc(r - 0.04, 0.035, WALNUT, [x, y, z], [0, 0, 0], Math.PI * 2, 6, 32);
+  k.arc(r - 0.04, 0.035, OLIVE, [x, y, z], [0, 0, 0], Math.PI * 2, 6, 32);
   k.arc(r - 0.004, 0.014, IRON, [x, y, z], [0, 0, 0], Math.PI * 2, 4, 32);
-  k.cyl(0.075, 0.075, 0.2, WALNUT, [x, y, z], [Math.PI / 2, 0, 0], 14);
+  k.cyl(0.075, 0.075, 0.2, OLIVE, [x, y, z], [Math.PI / 2, 0, 0], 14);
   k.cyl(0.08, 0.08, 0.03, IRON, [x, y, z - 0.09], [Math.PI / 2, 0, 0], 14);
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
-    k.rod([x + 0.07 * Math.cos(a), y + 0.07 * Math.sin(a), z], [x + (r - 0.07) * Math.cos(a), y + (r - 0.07) * Math.sin(a), z], 0.032, WALNUT);
+    k.rod([x + 0.07 * Math.cos(a), y + 0.07 * Math.sin(a), z], [x + (r - 0.07) * Math.cos(a), y + (r - 0.07) * Math.sin(a), z], 0.032, OLIVE);
   }
 }
 
