@@ -200,7 +200,7 @@ export interface Space { id: string; kind: string; bounds: readonly number[]; ce
 /** the box of a space: a room with its walls, floor and ceiling; of a street or a yard the part about the first eye */
 export function boxOf(s: Space, eye: readonly number[]): Box {
   const [x0, x1, z0, z1] = s.bounds as [number, number, number, number], floor = s.floor ?? 0;
-  if (s.kind === 'interior') return { lo: [x0 - 1.4, floor - 0.35, z0 - 1.4], hi: [x1 + 1.4, floor + s.ceiling + 0.6, z1 + 1.4] };
+  if (s.kind === 'interior') return { lo: [x0 - 1.4, floor - 0.35, z0 - 1.4], hi: [x1 + 1.4, (floor < 0 ? 0 : floor) + s.ceiling + 0.6, z1 + 1.4] };
   const far = 34, cut = (a: number, b: number, e: number): [number, number] => (b - a <= 2 * far ? [a - 2, b + 2] : [Math.max(a - 2, Math.min(b + 2 - 2 * far, e - far)), Math.min(b + 2, Math.max(a - 2 + 2 * far, e + far))]);
   const [xa, xb] = cut(x0, x1, eye[0]!), [za, zb] = cut(z0, z1, eye[2]!);
   return { lo: [xa, floor - 0.6, za], hi: [xb, floor + 9, zb] };

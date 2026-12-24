@@ -179,4 +179,4 @@ export function loomMaterial(uRun: { value: number }): THREE.MeshStandardMateria
 
 /** Whether a thing at [x, y, z] stands in the hall whose work stops: its rectangle, from its floor to its ceiling. */
 export const inHall = (space: { bounds: [number, number, number, number]; floor?: number; ceiling: number }, x: number, y: number, z: number): boolean =>
-  x >= space.bounds[0] - 1 && x <= space.bounds[1] + 1 && z >= space.bounds[2] - 1 && z <= space.bounds[3] + 1 && y >= (space.floor ?? 0) - 0.5 && y <= (space.floor ?? 0) + space.ceiling + 1;
+  x >= space.bounds[0] - 1 && x <= space.bounds[1] + 1 && z >= space.bounds[2] - 1 && z <= space.bounds[3] + 1 && y >= (space.floor ?? 0) - 0.5 && y <= space.ceiling + 1;

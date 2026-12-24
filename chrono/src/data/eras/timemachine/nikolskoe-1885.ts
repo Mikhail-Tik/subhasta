@@ -338,7 +338,7 @@ export const nikolskoe1885: RoomScene = {
       eye: [9.4, 1.7, 21.2], aim: [14, 1.0, 18.8], fov: 62,
       lamps: { color: 0xffb468, level: 0.6, at: [[LX0 + 0.35, 2.0, 18.4], [LX1 - 0.9, 2.45, 19.7]] },
       doors: [{ to: 'dvor', at: [LX0 + 0.45, LANE], label: 'На двор' }] },
-    { id: 'tkatskaya', name: 'Ткацкая', kind: 'interior', bounds: [-HX + 0.4, HX - 0.4, HZ0 + 0.4, HZ1 - 0.35], ceiling: CEIL - 0.2, floor: FL,
+    { id: 'tkatskaya', name: 'Ткацкая', kind: 'interior', bounds: [-HX + 0.4, HX - 0.4, HZ0 + 0.4, HZ1 - 0.35], ceiling: FL + CEIL - 0.2, floor: FL,
       blocks: [...loomBlocks, [-0.75, 0.75, HZ0, -23.0], [MEASURE[0] - 0.55, MEASURE[0] + 0.55, MEASURE[2] - 0.35, MEASURE[2] + 0.35]],
       eye: [0.9, FL + 1.7, -7.4], aim: [-3.2, FL + 1.35, -20], fov: 66,
       lamps: { color: 0xffc98a, level: 1, at: [[0, FL + 2.4, -9.5], [-8.8, FL + 2.4, -15.2], [8.8, FL + 2.4, -15.2]] },
