@@ -23,7 +23,7 @@ import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { openCoat, bareFoot, armOf, atDetail, detailNow, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { openCoat, bareFoot, armOf, atDetail, detailNow, band, bandage, bowler, wideHat, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { detailedHead, hasDetailedHead } from './heads';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
@@ -45,7 +45,7 @@ export type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | '
   /* a likeness's own (likeness.ts): the forage cap without a peak */
   | 'forage'
   /* 2.19: a low cap of curled lamb, a bowler; a woman's large shawl over the head and the shoulders */
-  | 'lamb' | 'bowler' | 'bigshawl';
+  | 'lamb' | 'bowler' | 'bigshawl' | 'wide';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
 export interface DressSpec {
   palette: [number, number, number];
@@ -253,7 +253,7 @@ export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19
 
 /* ———— 2.19: what is worn over a dress in the cold ———— */
 const COAT_COLOR: Record<NonNullable<Wears['coat']>, number> = { overcoat: 0x2b2a2c, poddyovka: 0x23252c, tulup: 0x8c6b48, shuba: 0x2c2422, salop: 0x3a3036 };
-const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief', forage: 'forage', bicorne: 'bicorne' };
+const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief', forage: 'forage', bicorne: 'bicorne', wide: 'wide' };
 /** H-22: a gentleman of the first half of the century, by his coat or the sabre at his side, goes shaven */
 export const goesShaven = (f: Pick<Figure, 'dress' | 'wears'>, year: number): boolean => year > 1700 && year < 1850 && (f.dress === 'frockcoat-19c' || !!f.wears?.sabre);
 /** the hat a figure has on, the one put on over its dress included */
@@ -905,6 +905,9 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     case 'tricorne': hat(new THREE.CylinderGeometry(0.2 * s, 0.2 * s, 0.07 * s, 3).translate(hc.x, (headY + 0.09) * s, hc.z), DARK); break;
     case 'lamb': now = STUFF.fur; hat(put(lambCap(0.095, seed).translate(0, headY + 0.028, 0)), wears?.hatColor ?? 0x1f1c1a); break;
     case 'bowler': { now = STUFF.wool; const c = wears?.hatColor ?? 0x1c1a1a; bowler().forEach((g, i) => hat(put(g.translate(0, headY + 0.042, 0)), i === 2 ? 0x0f0e0e : c)); break; }
+    /* H-41: a lady's wide hat of the 1900s: straw or felt, a band and a trimming of the dress's own tone */
+    case 'wide': { now = STUFF.wool; const c = wears?.hatColor ?? 0xe6ddc8, plume = h(fig, 48) < 0.5, dark = new THREE.Color(accent).lerp(new THREE.Color(c), 0.25).getHex(), leaf = [0xf0e8dc, 0xc9808a, 0xe2c27a, 0x9a4a56][Math.floor(h(fig, 49) * 4)]!;
+      wideHat(seed, plume).forEach((g, i) => { now = i > 2 ? STUFF.fur : STUFF.wool; hat(put(g.translate(0, headY + 0.05, 0.006)), i < 2 ? c : i === 2 ? dark : plume ? new THREE.Color(c).lerp(new THREE.Color(0xffffff), 0.35).getHex() : i % 3 ? leaf : 0x5a6a44); }); break; }
     case 'bigshawl': {
       /* a wadded or a knitted shawl over the head, crossed on the breast, its point down the back */
       const c = wears?.hatColor ?? [0x6a5a4a, 0x7a3a30, 0x4a4a55, 0x8a7a62, 0x3a4a44][Math.floor(h(fig, 42) * 5)]!;
@@ -1112,7 +1115,7 @@ export interface BuiltPeople {
  *  each by their own time. The words themselves are not shaped: no source gives their sound. */
 const SPEAKS: Partial<Record<Act, number>> = { talk: 0.75, argue: 0.85, shout: 1, laugh: 0.9, 'read-aloud': 0.8, sell: 0.8, sing: 0.95 };
 export function mouthAt(f: Figure, t: number, now: Now | null, me: number): number {
-  const s = singing(f.id), loud = Math.max(now ? (SPEAKS[now.doing.act] ?? 0) * now.k : f.pose === 'talk' && !f.part ? 0.75 : 0);
+  const s = singing(f.id), loud = Math.max(now ? (SPEAKS[now.doing.act] ?? (now.doing.says ? 0.7 : 0)) * now.k : f.pose === 'talk' && !f.part ? 0.75 : 0);
   if (s < 0.01 && !loud) return 0;
   /* a vowel is held longer in a song than in a talk */
   const syllable = (rate: number, salt: number): number => { const x = t * rate + me * salt, n = Math.floor(x), u = x - n; return (0.22 + 0.78 * Math.sin(Math.PI * u) ** 0.8) * (0.4 + 0.6 * own01(me + 0.37 * n + salt)); };

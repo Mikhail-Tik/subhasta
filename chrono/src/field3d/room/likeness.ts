@@ -311,7 +311,7 @@ export const LIKENESSES: readonly Likeness[] = [
     ],
   },
   {
-    id: 'nicholas-ii', name: 'Николай II', born: 1868, seen: 1917, died: 1918, aliases: ['nicholas'], aliasIn: ['pskov-1917', 'ipatiev-1918'], height: 1.7, stout: 0.1,
+    id: 'nicholas-ii', name: 'Николай II', born: 1868, seen: 1917, died: 1918, aliases: ['nicholas', 'nicholas-balkon'], aliasIn: ['pskov-1917', 'ipatiev-1918', 'winter-palace-1914'], height: 1.7, stout: 0.1,
     /* a narrow face, light eyes, a straight nose; short hair parted on the left; a short trimmed beard and moustache */
     face: { wide: 0.96, long: 1.02, jaw: 0.98, chin: 0, noseLen: 1.03, hook: 0.05, noseW: 0.98, lips: 0.9, mouth: 0.96, eyeSize: 1.04, lid: 0.35, browH: 0.15, browThick: 0.9, forehead: 0.5, cheek: 0.3 },
     hair: { colour: 0x6e5034, grey: 0.15, part: 0.9, temple: 0.4, bald: 0.2, burn: 0.7 },
@@ -425,7 +425,7 @@ export const LIKENESSES: readonly Likeness[] = [
   /* the family in the Ipatiev house, July 1918 (ipatiev-1918; lane R): the faces after the photographs of 1914, the year's hair and
      build after the witnesses in Sokolov */
   {
-    id: 'alexandra', name: 'Александра Фёдоровна', born: 1872, seen: 1918, died: 1918, height: 1.74, stout: 0,
+    id: 'alexandra', name: 'Александра Фёдоровна', born: 1872, seen: 1918, died: 1918, aliases: ['alexandra-balkon'], aliasIn: ['winter-palace-1914'], height: 1.74, stout: 0,
     /* a long face, high cheekbones, a long straight nose, thin lips held tight, heavy lids; the hair up, greying */
     face: { wide: 0.93, long: 1.06, jaw: 0.95, chin: 0.25, noseLen: 1.07, hook: 0.05, noseW: 0.94, lips: 0.78, mouth: 0.94, eyeSize: 1, lid: 0.5, browH: 0.1, browThick: 0.8, forehead: 0.6, cheek: 0.45 },
     hair: { colour: 0x80654a, grey: 0.3, cut: 'bun', volume: 0.6, ears: 1, centre: 1 },
