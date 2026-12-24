@@ -359,7 +359,13 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     set(o, h, col, shade * (0.9 + 0.15 * fbm(u, v, 20, 3, 182)), 0.8);
   },
   copper(u, v, o) { metal(u, v, o, [176, 104, 62], [72, 120, 98], 0.32, 191); },
-  bronze(u, v, o) { metal(u, v, o, [160, 120, 70], [70, 112, 92], 0.38, 201); },
+  /* old bronze and copper sheet out of doors: dark, with verdigris run down in soft streaks from the folds, not in islands — the islands
+     read as a camouflage over a big chariot (A-23) */
+  bronze(u, v, o) {
+    const skin = fbm(u, v, 3, 4, 202), run = fbm(u * 5, v, 3, 3, 203), fine = fbm(u, v, 48, 2, 204), [f1] = worley(u, v, 9, 201);
+    const p = 0.55 * smooth(0.42, 0.9, 0.62 * run + 0.38 * skin);
+    set(o, 0.5 + 0.04 * f1 * f1 + 0.02 * fine, lerp3([150, 116, 72], [86, 118, 98], p), 0.88 + 0.1 * fine, mix(0.4 + 0.1 * skin, 0.8, p));
+  },
   iron(u, v, o) { metal(u, v, o, [64, 62, 60], [110, 66, 44], 0.5, 211); },
   gilt(u, v, o) { metal(u, v, o, [212, 170, 80], [150, 112, 50], 0.25, 221); },
   paper(u, v, o) {

@@ -1113,7 +1113,7 @@ function sculpture(k: Kit, f: SculptureFeature) {
       w.box(-pw / 2 - 0.08, pw / 2 + 0.08, ph - 0.16, ph, -pd / 2 - 0.08, pd / 2 + 0.08, 'b');
       y += ph;
     }
-    k.place(f.figure, 'stone', new THREE.Matrix4().compose(new THREE.Vector3(at[0], y, at[2]), new THREE.Quaternion().setFromAxisAngle(UP, (turn ?? 0) * D2R), new THREE.Vector3(s, s, s)));
+    k.place(f.figure, f.material ?? 'stone', new THREE.Matrix4().compose(new THREE.Vector3(at[0], y, at[2]), new THREE.Quaternion().setFromAxisAngle(UP, (turn ?? 0) * D2R), new THREE.Vector3(s, s, s)));
     k.cast(new THREE.Box3(new THREE.Vector3(at[0] - 1.5 * s, at[1], at[2] - 1.5 * s), new THREE.Vector3(at[0] + 1.5 * s, y + 2.2 * s, at[2] + 1.5 * s)));
   }
 }
@@ -1344,6 +1344,26 @@ function skyline(k: Kit, f: SkylineFeature) {
 /** A bearing range clockwise from its first to its second bearing (through north when the second is smaller). */
 const arc = ([a, b]: V2): V2 => [a, b < a ? b + 360 : b];
 
+/** The fronts of a far block (A-23): on both long sides a row of windows a storey (3.4 m), a plinth and a cornice, laid a hand off the wall. */
+function blockFronts(w: Writer, len: number, dep: number, h: number, wall: number): void {
+  const floors = Math.max(1, Math.floor((h - 1.2) / 3.4)), bays = Math.max(2, Math.floor(len / 3.2)), step = len / bays;
+  const shade = (c: number, k: number) => { const r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255; return (Math.round(r * k) << 16) | (Math.round(g * k) << 8) | Math.round(b * k); };
+  for (const side of [1, -1] as const) {
+    const z = side * (dep / 2 + 0.06), n: V3 = [0, 0, side];
+    const quad = (x0: number, x1: number, y0: number, y1: number) => side > 0
+      ? w.quad([x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], n)
+      : w.quad([x1, y0, z], [x0, y0, z], [x0, y1, z], [x1, y1, z], n);
+    w.tint = shade(wall, 0.72); quad(-len / 2, len / 2, 0, 1.1);
+    w.tint = shade(wall, 0.86); quad(-len / 2, len / 2, h - 0.55, h - 0.1);
+    w.tint = 0x2f3640;
+    for (let f = 0; f < floors; f++) {
+      const y0 = 1.9 + f * 3.4;
+      if (y0 + 1.7 > h - 0.6) break;
+      for (let b = 0; b < bays; b++) { const cx = -len / 2 + (b + 0.5) * step; quad(cx - 0.55, cx + 0.55, y0, y0 + 1.7); }
+    }
+  }
+}
+
 function skylineItem(it: SkylineItem, place: (bearing: number, distance: number, base: number, turn: number, build: (w: Writer) => void) => void) {
   switch (it.type) {
     case 'gothic': place(it.bearing, it.distance, it.base ?? 0, it.turn ?? 0, (w) => gothicChurch(w, it.tower, it.nave, it.northTower)); break;
@@ -1361,6 +1381,8 @@ function skylineItem(it: SkylineItem, place: (bearing: number, distance: number,
           /* the block's yard and street under it: no plain shows between the houses */
           w.tint = 0x6a6358; w.quad([-len * 0.95, 0.2, -dep * 1.1], [len * 0.95, 0.2, -dep * 1.1], [len * 0.95, 0.2, dep * 1.1], [-len * 0.95, 0.2, dep * 1.1], [0, 1, 0]);
           w.tint = wallC; w.box(-len / 2, len / 2, -4, h, -dep / 2, dep / 2, 'b');
+          /* A-23: a city block is not a blind box — its long fronts carry storeys of windows, a darker plinth and a cornice band */
+          blockFronts(w, len, dep, h, wallC);
           w.tint = roofC; gableRoof(w, -len / 2 - 0.4, len / 2 + 0.4, -dep / 2 - 0.4, dep / 2 + 0.4, h, roofH, hip);
           w.tint = 0x8a8178;
           for (let c = 0; c < chim; c++) { const x = (cs[c]! - 0.5) * len * 0.7; w.box(x - 0.5, x + 0.5, h + roofH * 0.4, h + roofH + 1.4, -0.6, 0.6, 'b'); }

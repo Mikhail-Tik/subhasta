@@ -103,9 +103,8 @@ function gate(): FabricPart[] {
   /* the chariot of Glory: the car, its wheels, the figure standing in it (a reconstruction of masses, in dark metal) */
   out.push(box(-1.1, 1.1, A + 1.4, A + 2.9, GN + 2.4, GN + 4.4, 'bronze', { tint: 0x4a4636 }));
   for (const s of [-1, 1]) out.push({ kind: 'cylinder', at: [s * 1.2, A + 1.4, GN + 3.2], size: [1.7, 0.18, 1.7], turn: 90, material: 'bronze', tint: 0x4a4636 });
-  out.push({ kind: 'cylinder', at: [0, A + 2.9, GN + 3.3], size: [0.8, 2.6, 0.7], material: 'bronze', tint: 0x4a4636 });
-  out.push({ kind: 'cone', at: [0, A + 5.5, GN + 3.3], size: [0.7, 0.9, 0.6], material: 'bronze', tint: 0x4a4636 });
-  for (const s of [-1, 1]) out.push(box(s * 0.35, s * 1.9, A + 4.4, A + 4.6, GN + 3.25, GN + 3.35, 'bronze', { tint: 0x4a4636 }));
+  /* Glory herself stands in the car as a robed figure with her arm raised (the sculpture `glory` among the features, A-23): before, a
+     post with a cone for a head and a bar for arms read as a rocket on the attic */
   return out;
 }
 
@@ -253,6 +252,8 @@ export const bloodySunday1905: RoomScene = {
       /* the warriors in old Russian dress between the paired columns, the genii with wreaths on the attic (Baedeker, p. 129) */
       { kind: 'sculpture', id: 'warriors', figure: 'statue', scale: 1.9, plinth: [1.6, 1.2, 1.2],
         places: [{ at: [-PX - PW / 2, 4.6, GS + 1.0] }, { at: [PX + PW / 2, 4.6, GS + 1.0] }, { at: [-PX - PW / 2, 4.6, GN - 1.0], turn: 180 }, { at: [PX + PW / 2, 4.6, GN - 1.0], turn: 180 }] },
+      /* Glory with her wreath in the chariot (Baedeker, p. 129), in the chariot's dark metal */
+      { kind: 'sculpture', id: 'glory', figure: 'statue', material: 'bronze', scale: 1.75, places: [{ at: [0, A_TOP() + 1.5, GN + 3.3] }] },
       { kind: 'sculpture', id: 'genii', figure: 'putto', scale: 1.4,
         places: [-11.6, -9.6, -7.4, -5.2, 5.2, 7.4, 9.6, 11.6].map((x) => ({ at: [x, 23.55, GS - 0.6] as [number, number, number] })) },
       { kind: 'skyline', id: 'narva', items: [

@@ -531,6 +531,8 @@ export interface SculptureFeature {
   kind: 'sculpture';
   id?: string;
   figure: 'statue' | 'sphinx' | 'vase' | 'putto';
+  /** what it is cast or cut in (stone by default): a chariot's Glory is metal (A-23) */
+  material?: Material;
   places: { at: V3; turn?: number }[];
   scale?: number;
   plinth?: V3;
