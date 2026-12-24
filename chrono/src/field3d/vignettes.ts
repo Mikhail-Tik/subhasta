@@ -144,11 +144,11 @@ function litter(loaded: boolean): THREE.BufferGeometry {
     /* round the pike at each side, a bow between, folds drawn to the ends */
     q.setXYZ(i, u * half * (1 + 0.03 * Math.sin(z * 9)), 0.018 - sag * Math.cos(u * Math.PI / 2) ** 0.8 * (1 - 0.35 * end * end) + 0.012 * Math.sin(u * 14 + z * 5) * (0.4 + end), z + 0.03 * Math.sin(u * 5)); }
   cloth.computeVertexNormals();
-  const pole = (x: number): THREE.BufferGeometry => paint(new THREE.CylinderGeometry(0.0155, 0.0155, 2.9, 10).rotateX(Math.PI / 2).translate(x, 0.01, 0), 0x7d6748);
+  const pole = (x: number): THREE.BufferGeometry => paint(new THREE.CylinderGeometry(0.0155, 0.0155, 3.3, 10).rotateX(Math.PI / 2).translate(x, 0.01, 0), 0x7d6748);
   const parts = [paint(cloth, 0x76726a), pole(-0.27), pole(0.27)];
   if (loaded) { const over = new THREE.PlaneGeometry(1, 0.95, 20, 20).rotateX(-Math.PI / 2), o = over.getAttribute('position');
     /* a second coat over the legs */
-    for (let i = 0; i < o.count; i++) { const u = o.getX(i) * 2, z = o.getZ(i); o.setXYZ(i, u * 0.3, 0.155 - 0.2 * Math.abs(u) ** 2.4 + 0.02 * Math.sin(u * 9 + z * 6) + 0.03 * Math.cos(u * Math.PI * 2) * (0.5 + z), z - 0.42 + 0.02 * Math.sin(u * 8)); }
+    for (let i = 0; i < o.count; i++) { const u = o.getX(i) * 2, z = o.getZ(i); o.setXYZ(i, u * 0.32, 0.215 - 0.25 * Math.abs(u) ** 2.4 + 0.02 * Math.sin(u * 9 + z * 6) + 0.03 * Math.cos(u * Math.PI * 2) * (0.5 + z), z - 0.42 + 0.02 * Math.sin(u * 8)); }
     over.computeVertexNormals(); parts.push(paint(over, 0x6a665e)); }
   return mergeGeometries(parts)!;
 }
