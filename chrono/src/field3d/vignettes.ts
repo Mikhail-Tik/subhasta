@@ -216,7 +216,9 @@ export class Vignettes {
     if (this.dead) return;
     this.placeAt = placeAt;
     const people = withStories({ id: v.id, people: v.people } as Parameters<typeof withStories>[0], v.tales).people ?? [];
-    const pause = (): Promise<unknown> => new Promise((r) => setTimeout(r, 24)), bodies = await bodiesInTurn(people, { year: this.o.year, scene: v.id }, pause), other = v.borne ? await bodiesInTurn([v.borne.who], { year: this.o.year, scene: v.id }, pause) : undefined;
+    /* a breath between two bodies, so that the picture goes on; where a frame itself takes long the breaths would only keep them waiting */
+    let slow = false;
+    const pause = async (): Promise<void> => { if (slow) return; const t = performance.now(); await new Promise((r) => setTimeout(r, 24)); slow = performance.now() - t > 180; }, bodies = await bodiesInTurn(people, { year: this.o.year, scene: v.id }, pause), other = v.borne ? await bodiesInTurn([v.borne.who], { year: this.o.year, scene: v.id }, pause) : undefined;
     const shapes: THREE.BufferGeometry[] = []; for (const q of v.things ?? []) { shapes.push(thing(q.kind)); await pause(); }
     if (this.dead) { for (const g of shapes) g.dispose(); return; }
     const built = buildPeople(people, { bodies, year: this.o.year, scene: v.id, field: { uniforms: this.o.light, pars: PARS, main: MAIN, heightAt: (x, z) => this.o.heightAt(p.x + x, p.z + z) } });
@@ -253,7 +255,7 @@ export class Vignettes {
     };
     const none = new Set<string>();
     built.update(0, people[0]!.space, none); carry(0);
-    try { await this.o.warm(built.mesh); } catch { /* made at the first frame instead */ }
+    try { await Promise.race([this.o.warm(built.mesh), new Promise((r) => setTimeout(r, 5000))]); } catch { /* made at the first frame instead */ }
     if (this.dead) { built.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); return; }
     built.mesh.visible = false; this.group.add(built.mesh);
     this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, update: (t) => { built.update(t, people[0]!.space, none); people.forEach((f, k) => { const q = placeAt(f, t); under.put(k, q.x, q.z, f.pose === 'sit' ? 0.66 : 0.5, f.pose === 'sit' ? 0.66 : 0.5); }); under.done(); carry(t); }, dispose: () => { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); },
