@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { B, Builder, JOINT, P, PLAIN, infantryman, manArms, manLegs, manTrunk, officer, type Detail } from '../src/field3d/geometry';
 import { armTo, MAN } from '../src/field3d/shared/manform';
+import { LIMB_GLSL } from '../src/field3d/shared/walk';
 
 const crowd = readFileSync('src/field3d/crowd.ts', 'utf8');
 const built = (f: (b: Builder) => void): Builder => { const b = new Builder(); f(b); return b; };
@@ -60,5 +61,5 @@ describe('the foot soldier near the eye', () => {
     expect(crowd).toContain('const float U = 0.291, F = 0.286;');
   });
 
-  it('stands on both legs: no joint takes its angle from an exact nought', () => { expect(crowd).toContain('float phi = atan(1e-5 - d.y, -d.x);'); });
+  it('stands on both legs: no joint takes its angle from an exact nought', () => { expect(crowd).toContain('${LIMB_GLSL}'); expect(LIMB_GLSL).toContain('float phi = atan(1e-5 - d.y, -d.x);'); });
 });
