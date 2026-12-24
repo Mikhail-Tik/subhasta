@@ -153,7 +153,10 @@ export default defineConfig({
           { name: 'three', test: /node_modules[\\/]three[\\/]src[\\/]/ },
           /* the time machine's 1:1 scenes: the engine (field3d/room, with the scenes' shapes) in one part and every scene's data in
              another, both read when a scene opens; a new scene adds bytes, not a file (the preview artifact holds at most 185) */
-          { name: 'timemachine', test: /src[\\/]field3d[\\/]room(?![\\/]shapes[\\/])/ },
+          { name: 'timemachine', test: /src[\\/]field3d[\\/]room(?![\\/](shapes[\\/]|heads\.generated\.json))/ },
+          /* …the detailed heads of the key people (P-11, field3d/room/heads.generated.json) in a part of their own, read with the engine:
+             with four heads the engine was 1206 KB on 24 Dec */
+          { name: 'timeheads', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/]heads\.generated\.json$/ },
           /* …the scenes' own shapes (field3d/room/shapes, one file a scene, merged into the engine's SHAPES when it loads) beside it, in a
              part of their own: read together with the engine, so a scene opens with the same bytes, but neither part outgrows its
              1000 KB (the engine with them was 1014 KB on 24 Dec, D-52) */

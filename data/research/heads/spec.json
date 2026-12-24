@@ -33,6 +33,67 @@
         "eyes/r-eye-height3-decr": 0.7,
         "mouth/mouth-angles-up": 0.35
       }
+    },
+    "napoleon": {
+      "age": 43,
+      "weight": 0.55,
+      "basis": "Литография В. Адама в издании «Отечественная война и русское общество» (1912), ил. 2 к с. 8, и портрет Ж.-Л. Давида 1812 г.: широкое полное лицо, тяжёлый подбородок вперёд, тонкие сжатые губы, прямой крупный нос, глубоко посаженные глаза под низкими бровями; Констан, т. 2, с. 52–54: шея коротковата, «plus tard il engraissa beaucoup». Веса целей — наша подгонка по портрету (реконструкция).",
+      "targets": {
+        "head/head-fat-incr": 0.5,
+        "head/head-round": 0.3,
+        "head/head-square": 0.3,
+        "neck/neck-double-incr": 0.4,
+        "chin/chin-prominent-incr": 0.35,
+        "chin/chin-width-incr": 0.3,
+        "mouth/mouth-upperlip-volume-decr": 0.45,
+        "mouth/mouth-lowerlip-volume-decr": 0.2,
+        "nose/nose-scale-vert-incr": 0.15,
+        "nose/nose-hump-incr": 0.15,
+        "eyebrows/eyebrows-trans-down": 0.35,
+        "cheek/l-cheek-volume-incr": 0.3,
+        "cheek/r-cheek-volume-incr": 0.3,
+        "eyes/l-eye-push1-in": 0.3,
+        "eyes/r-eye-push1-in": 0.3,
+        "mouth/mouth-angles-up": 0.25
+      }
+    },
+    "bagration": {
+      "age": 43,
+      "weight": 0.15,
+      "basis": "Портрет Дж. Доу и мастерской из Военной галереи 1812 г. (Эрмитаж, ГЭ-7818) в издании 1912 г., ил. 5 к с. 80: длинное худощавое лицо, большой орлиный нос с горбиной и опущенным кончиком, выступающие скулы, тёмные глаза под густыми бровями. Веса целей — наша подгонка по портрету (реконструкция).",
+      "targets": {
+        "nose/nose-hump-incr": 1,
+        "nose/nose-scale-vert-incr": 0.6,
+        "nose/nose-scale-depth-incr": 0.5,
+        "nose/nose-point-down": 0.4,
+        "head/head-oval": 0.4,
+        "head/head-scale-vert-incr": 0.3,
+        "cheek/l-cheek-bones-incr": 0.4,
+        "cheek/r-cheek-bones-incr": 0.4,
+        "cheek/l-cheek-volume-decr": 0.3,
+        "cheek/r-cheek-volume-decr": 0.3,
+        "eyebrows/eyebrows-trans-down": 0.2,
+        "chin/chin-prominent-incr": 0.2,
+        "mouth/mouth-angles-up": 0.25
+      }
+    },
+    "barclay": {
+      "age": 51,
+      "weight": 0.0,
+      "basis": "Портрет Дж. Доу из Военной галереи 1812 г. (Эрмитаж, ГЭ-7809) в издании 1912 г., ил. 4 к с. 76: высокий худой человек с длинным узким лицом, высоким лысым лбом, длинным прямым носом, тонкими губами и впалыми щеками. Веса целей — наша подгонка по портрету (реконструкция).",
+      "targets": {
+        "head/head-scale-vert-incr": 0.4,
+        "head/head-fat-decr": 0.4,
+        "head/head-oval": 0.3,
+        "cheek/l-cheek-volume-decr": 0.4,
+        "cheek/r-cheek-volume-decr": 0.4,
+        "nose/nose-scale-vert-incr": 0.35,
+        "nose/nose-hump-incr": 0.25,
+        "mouth/mouth-upperlip-volume-decr": 0.4,
+        "chin/chin-prominent-incr": 0.2,
+        "forehead/forehead-scale-vert-incr": 0.4,
+        "mouth/mouth-angles-up": 0.25
+      }
     }
   }
 }
