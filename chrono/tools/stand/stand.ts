@@ -5,8 +5,11 @@ import * as THREE from 'three';
 import type { Dress, Figure } from '../../src/types/sandbox';
 import { buildPeople } from '../../src/field3d/room/people';
 import { likenessOf } from '../../src/field3d/room/likeness';
+import { useDetailedHeads } from '../../src/field3d/room/heads';
 
 const q = new URLSearchParams(location.search);
+/* fine=0: the head of before, without the detailed head near by (P-11) */
+if (q.get('fine') === '0') useDetailedHeads(false);
 const who = (q.get('who') ?? 'kutuzov:general-1812').split(',').filter(Boolean).map((w) => { const [id, dress, hgt] = w.split(':'); return { id: id!, dress: (dress ?? 'general-1812') as Dress, height: hgt ? Number(hgt) : undefined }; });
 const view = q.get('view') ?? 'face', yaws = (q.get('turn') ?? '0').split(',').map((t) => Number(t) * Math.PI / 180);
 const tiles = who.flatMap((w, i) => yaws.map((yaw) => ({ w, i, yaw })));

@@ -23,7 +23,8 @@ import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { openCoat, bareFoot, armOf, atDetail, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { openCoat, bareFoot, armOf, atDetail, detailNow, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { detailedHead } from './heads';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -842,28 +843,41 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   const hair = looks ? looks.hair : d.hat === 'wig' ? vary(d.hair, 7) : vary(hairTone(fig, d.hair), 7), hc = V(0, headY, -0.005), white = 0xffffff;
   const on = (g: THREE.BufferGeometry, color: number, lid = 0): void => { g.userData.lid = lid; add(put(g).translate(hc.x, hc.y, hc.z), color, HEAD); };
   const small = woman ? 0.95 : 1, top = (g: THREE.BufferGeometry): THREE.BufferGeometry => g.scale(small, small, small);
+  /* P-11: near by, a key person has the detailed head of their own (heads.ts): its lids, sockets, nose, lips and folds; far off our own */
+  const fine = like && detailNow() >= 1 ? detailedHead(fig.id, face) : null;
+  const irisOf = like?.eyes ?? [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!;
+  if (fine) {
+    fine.skin.userData.lip = fine.lip; fine.skin.userData.lipZ = fine.lipZ;
+    made(STUFF.skin, () => on(top(fine.skin), skin));
+    now = STUFF.eye;
+    const lid = (headY + fine.lidY * small) * s;
+    fine.white.forEach((g) => on(top(g), 0xc4b8aa, lid));
+    fine.iris.forEach((g) => on(top(g), irisOf, lid));
+    now = STUFF.skin;
+  } else {
   made(STUFF.skin, () => on(top(head(face, new THREE.Color(skin), new THREE.Color(hair).multiplyScalar(0.8), !!like)), white));
   const look = eyes(face);
   now = STUFF.eye;
   /* the lids close over the middle of the eye (deform) */
   const lid = (headY + 0.003 * face.long * small) * s;
   look.white.forEach((g) => on(top(g), 0xb9ada0, lid));
-  look.iris.forEach((g) => on(top(g), like?.eyes ?? [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!, lid));
+  look.iris.forEach((g) => on(top(g), irisOf, lid));
   /* the upper lids over them (they stay when the eyes close under them in a blink) */
   now = STUFF.skin;
   lids(face).forEach((g) => on(top(g), new THREE.Color(skin).multiplyScalar(0.9).getHex()));
   /* the mouth: the parting of the lips and their red, drawn over the painted skin (figure.ts) */
   const lipRed = new THREE.Color(skin).multiply(new THREE.Color(0.9, 0.6, 0.58)).getHex(), parting = new THREE.Color(skin).multiply(new THREE.Color(0.3, 0.2, 0.2)).getHex();
   mouth(face).forEach((g, i) => on(top(g), i === 0 ? parting : lipRed));
+  }
   if (like?.pinceNez) { now = STUFF.metal; pinceNez(face).forEach((g) => on(top(g), 0x8a8478)); }
   /* the brows: grey hair keeps its brows a little darker */
   now = STUFF.hair;
-  brows(face, seed).forEach((g) => on(top(g), like?.browColour ?? new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex()));
+  brows(face, seed).forEach((g) => on(top(fine ? fine.onFace(g) : g), like?.browColour ?? new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex()));
   now = STUFF.hair;
   if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet' && d.hat !== 'bigshawl') {
     /* a woman's hair is parted in the middle and laid smooth over the ears (P-3) */
     const style: HairStyle = like ? like.hair : woman && d.hat !== 'wig' ? putUp(fig, year, childOf(fig)) : { burn: looks?.burn, bald: looks?.bald, ...styleOf(fig, d.hat === 'wig'), ...(d.hat === 'wig' ? {} : oneOfMany(fig, looks)), ...(d.beard && !woman ? { burn: Math.max(looks?.burn ?? 0, 1), burnW: 0.5 } : {}) };
-    if ((style.ears ?? 0) < 0.5) for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
+    if ((style.ears ?? 0) < 0.5 && !fine) for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
     now = STUFF.hair;
     const cut = like?.hair.cut ?? (d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short');
     const hc3 = new THREE.Color(hair), sc = new THREE.Color(skin), over = (a: number, b: number): number => Math.min(30, a / Math.max(0.004, b));

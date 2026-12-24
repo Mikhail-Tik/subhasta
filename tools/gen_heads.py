@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""tools/gen_heads.py — the detailed heads of the key people for the near view (board P-11).
+
+The base mesh and the targets of MakeHuman (CC0 1.0) are read from its repository (cached in /tmp/mh-cache), the targets are
+weighted for each person as data/research/heads/spec.json says (age, weight, and the face's own), the head is cut off at the
+neck and written as chrono/src/field3d/room/heads.generated.json: one topology for all, each person's points in our head's
+frame (metres from the eyes' middle, facing -z), a tint for the skin at each point (the creases darker, the lips and the
+cheeks warmer, the bags under the eyes), the eyes' centres and radius and the line of the brows. Do not edit the output by hand.
+"""
+import base64, json, math, os, struct, sys, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SPEC = os.path.join(HERE, '..', 'data', 'research', 'heads', 'spec.json')
+OUT = os.path.join(HERE, '..', 'chrono', 'src', 'field3d', 'room', 'heads.generated.json')
+CACHE = '/tmp/mh-cache'
+
+def fetch(url, name):
+    os.makedirs(CACHE, exist_ok=True)
+    p = os.path.join(CACHE, name.replace('/', '_'))
+    if not os.path.exists(p):
+        with urllib.request.urlopen(url, timeout=60) as r, open(p, 'wb') as f: f.write(r.read())
+    return p
+
+def load_base(url):
+    V, faces, G = [], {}, None
+    for line in open(fetch(url, 'base.obj')):
+        if line.startswith('v '): V.append([float(x) for x in line.split()[1:4]])
+        elif line.startswith('g '): G = line.split()[1]
+        elif line.startswith('f '): faces.setdefault(G, []).append([int(t.split('/')[0]) - 1 for t in line.split()[1:]])
+    return V, faces
+
+def target(root, name):
+    out = {}
+    for line in open(fetch(root + name + '.target', name + '.target')):
+        if line.startswith('#') or not line.strip(): continue
+        a = line.split(); out[int(a[0])] = (float(a[1]), float(a[2]), float(a[3]))
+    return out
+
+def macro(age, weight):
+    """MakeHuman's own mixing of a male's age (25 young … 90 old) and weight (0 average … 1 the most)"""
+    a = min(1.0, max(0.0, (age - 25) / 65.0)); w = weight
+    return {'macrodetails/caucasian-male-young': 1 - a, 'macrodetails/caucasian-male-old': a,
+            'macrodetails/universal-male-young-averagemuscle-maxweight': (1 - a) * w, 'macrodetails/universal-male-old-averagemuscle-maxweight': a * w,
+            'macrodetails/universal-male-young-averagemuscle-averageweight': (1 - a) * (1 - w), 'macrodetails/universal-male-old-averagemuscle-averageweight': a * (1 - w)}
+
+def main():
+    spec = json.load(open(SPEC)); src = spec['source']
+    V, faces = load_base(src['base'])
+    body = faces['body']
+    eyes_of = {s: sorted(set(i for f in faces['helper-%s-eye' % s] for i in f)) for s in 'lr'}
+    people, topo = {}, None
+    for pid, p in spec['people'].items():
+        P = [v[:] for v in V]
+        weights = {**macro(p['age'], p['weight']), **p['targets']}
+        for name, w in weights.items():
+            if not w: continue
+            for i, (dx, dy, dz) in target(src['targets'], name).items(): P[i][0] += w * dx; P[i][1] += w * dy; P[i][2] += w * dz
+        eye = {s: [sum(P[i][k] for i in eyes_of[s]) / len(eyes_of[s]) for k in range(3)] for s in 'lr'}
+        er = sum(math.dist(P[i], eye['l']) for i in eyes_of['l']) / len(eyes_of['l'])
+        mid = [(eye['l'][k] + eye['r'][k]) / 2 for k in range(3)]
+        if topo is None:
+            cut = mid[1] - 1.22
+            keep = [f for f in body if all(P[i][1] > cut for i in f)]
+            used = sorted(set(i for f in keep for i in f)); m = {i: k for k, i in enumerate(used)}
+            tris = []
+            for f in keep: a, b, c, d = [m[i] for i in f]; tris += [a, b, c, a, c, d]
+            topo = {'used': used, 'tris': tris}
+        used, tris = topo['used'], topo['tris']
+        # our frame: metres from the eyes' middle; MakeHuman faces +z with its left at +x, we face -z with the left at -x
+        Q = [[-(P[i][0] - mid[0]) * 0.1, (P[i][1] - mid[1]) * 0.1, -(P[i][2] - mid[2]) * 0.1] for i in used]
+        Q = taubin(Q, tris, p.get('smooth', 4))
+        tint, mouth_y, nose = skin_tint(Q, tris)
+        enc = lambda xs: base64.b64encode(struct.pack('<%dh' % len(xs), *[int(round(x * 20000)) for x in xs])).decode()
+        people[pid] = {
+            'pos': enc([x for q in Q for x in q]),
+            'tint': base64.b64encode(bytes(int(max(0, min(255, round(t * 127.5)))) for q in tint for t in q)).decode(),
+            'eyes': [[round(-(eye[s][0] - mid[0]) * 0.1, 5), round((eye[s][1] - mid[1]) * 0.1, 5), round(-(eye[s][2] - mid[2]) * 0.1, 5)] for s in 'lr'],
+            'eyeR': round(er * 0.1, 5), 'mouth': round(mouth_y, 5), 'nose': [round(x, 5) for x in nose], 'basis': p['basis'],
+        }
+    out = {'about': 'Сгенерировано tools/gen_heads.py из data/research/heads/spec.json; руками не править.', 'source': src,
+           'scale': 'pos: int16, metres × 20000, from the eyes\' middle, facing -z; tint: 0…255 for 0…2 of the skin',
+           'tris': base64.b64encode(struct.pack('<%dH' % len(topo['tris']), *topo['tris'])).decode(), 'points': len(topo['used']), 'people': people}
+    json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('heads:', ', '.join(people), '·', len(topo['used']), 'points,', len(topo['tris']) // 3, 'triangles ·', os.path.getsize(OUT) // 1024, 'KB')
+
+def taubin(Q, tris, rounds):
+    """Taubin's smoothing (λ, μ): the cage of MakeHuman is meant to be subdivided before it is seen, and its targets leave dents and
+    lumps a few centimetres wide; this takes them out and keeps the head's size; the rim of the neck stays where it is"""
+    import collections
+    nb = [set() for _ in Q]; edges = collections.Counter()
+    for t in range(0, len(tris), 3):
+        a, b, c = tris[t:t + 3]
+        for x, y in ((a, b), (b, c), (c, a)): nb[x].add(y); nb[y].add(x); edges[(min(x, y), max(x, y))] += 1
+    rim = set(i for e, n in edges.items() if n == 1 for i in e)
+    Q = [q[:] for q in Q]
+    for _ in range(rounds):
+        for lam in (0.5, -0.53):
+            new = []
+            for i, q in enumerate(Q):
+                if i in rim or not nb[i]: new.append(q); continue
+                m = [sum(Q[j][k] for j in nb[i]) / len(nb[i]) for k in range(3)]
+                new.append([q[k] + lam * (m[k] - q[k]) for k in range(3)])
+            Q = new
+    return Q
+
+def skin_tint(Q, tris):
+    """what the skin's colour does at each point: creases and folds darker (the points about lie in front of it), the lips and the
+    cheeks warmer, the bags under the eyes a little dark and violet; 1 is the skin itself"""
+    n = len(Q); nb = [set() for _ in range(n)]; N = [[0.0, 0.0, 0.0] for _ in range(n)]
+    for t in range(0, len(tris), 3):
+        a, b, c = tris[t:t + 3]
+        for x, y in ((a, b), (b, c), (c, a)): nb[x].add(y); nb[y].add(x)
+        u = [Q[b][k] - Q[a][k] for k in range(3)]; v = [Q[c][k] - Q[a][k] for k in range(3)]
+        cr = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+        for i in (a, b, c):
+            for k in range(3): N[i][k] += cr[k]
+    out = []
+    # the mouth's line and the nose's tip on the face's middle
+    front = [q for q in Q if abs(q[0]) < 0.004 and q[2] < -0.03]
+    nose = min(front, key=lambda q: q[2])
+    lips = [q for q in front if nose[1] - 0.06 < q[1] < nose[1] - 0.015]
+    mouth_y = max(lips, key=lambda q: q[2])[1] if lips else nose[1] - 0.035
+    # the front of the face in bins of 2 mm: what lies well behind it there is inside a pocket (the mouth, the sockets behind the eyes)
+    bins = {}
+    for q in Q:
+        k = (round(q[0] / 0.002), round(q[1] / 0.002)); bins[k] = min(bins.get(k, 1), q[2])
+    def front_at(x, y):
+        best = 1
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1): best = min(best, bins.get((round(x / 0.002) + dx, round(y / 0.002) + dy), 1))
+        return best
+    for i, q in enumerate(Q):
+        nl = math.sqrt(sum(x * x for x in N[i])) or 1; nn = [x / nl for x in N[i]]
+        if nb[i]:
+            m = [sum(Q[j][k] for j in nb[i]) / len(nb[i]) for k in range(3)]
+            el = sum(math.dist(Q[j], q) for j in nb[i]) / len(nb[i]) or 1e-4
+            concave = sum((m[k] - q[k]) * nn[k] for k in range(3)) / el
+        else: concave = 0
+        shade = max(0.6, min(1.06, 1 - 1.2 * concave))
+        r = g = b = shade
+        x, y, z = q
+        if z < -0.02:
+            lip = math.exp(-((x / 0.026) ** 2 + ((y - mouth_y) / 0.009) ** 2))
+            cheek = math.exp(-(((abs(x) - 0.045) / 0.022) ** 2 + ((y + 0.03) / 0.02) ** 2))
+            nosey = math.exp(-((x / 0.012) ** 2 + ((y - nose[1]) / 0.012) ** 2))
+            bags = math.exp(-(((abs(x) - 0.032) / 0.014) ** 2 + ((y + 0.016) / 0.006) ** 2))
+            r *= 1 + 0.08 * cheek + 0.09 * nosey - 0.05 * bags; g *= 1 - 0.2 * lip - 0.1 * cheek - 0.08 * nosey - 0.12 * bags; b *= 1 - 0.14 * lip - 0.08 * cheek - 0.06 * nosey - 0.02 * bags
+        deep = q[2] - front_at(x, y)
+        if abs(x) < 0.03 and abs(y - mouth_y) < 0.014 and deep > 0.003:
+            k = min(1, (deep - 0.003) / 0.005); r *= 1 - 0.62 * k; g *= 1 - 0.74 * k; b *= 1 - 0.72 * k
+        elif abs(y) < 0.016 and 0.012 < abs(x) < 0.05 and deep > 0.004 and nn[2] > -0.2:
+            k = min(1, (deep - 0.004) / 0.006); r *= 1 - 0.25 * k; g *= 1 - 0.32 * k; b *= 1 - 0.3 * k
+        # the skin is never one colour: a faint mottle a few centimetres wide, warmer and paler by turns
+        mot = math.sin(x * 97 + 1.3) * math.sin(y * 83 + 0.7) * math.sin(z * 71 + 2.1) + 0.5 * math.sin(x * 211 + y * 173 + z * 157)
+        r *= 1 + 0.025 * mot; g *= 1 - 0.015 * mot; b *= 1 - 0.02 * mot
+        out.append([r, g, b])
+    return out, mouth_y, nose
+
+if __name__ == '__main__': main()

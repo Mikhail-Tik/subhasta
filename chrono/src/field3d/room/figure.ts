@@ -36,6 +36,8 @@ export function atDetail<T>(share: number, make: () => T): T {
   const was = detail; detail = was * share;
   try { return make(); } finally { detail = was; }
 }
+/** the share of the full detail that forms are made at now (1 near by, less far off and for the shadows) */
+export const detailNow = (): number => detail;
 export function surface(nu0: number, nv0: number, f: (u: number, v: number) => P3, tint: (u: number, v: number) => number | P3 = () => 1,
   o: { open?: boolean; keep?: (u: number, v: number) => boolean; least?: number; around?: number } = {}): THREE.BufferGeometry {
   const nu = Math.min(nu0, Math.max(o.around ?? 6, Math.round(nu0 * detail))), nv = Math.min(nv0, Math.max(o.least ?? 3, Math.round(nv0 * detail)));
@@ -332,7 +334,7 @@ export function traitsOf(seed: number, old = 0, full = 0): Face {
 }
 
 /** a point of the head (or `off` metres over it) at a height and a direction about it */
-function headAt(y: number, c: number, s: number, face: Face, off = 0): P3 {
+export function headAt(y: number, c: number, s: number, face: Face, off = 0): P3 {
   const full = face.full ?? 0, jowl = face.jowl ?? 0;
   const w = (read(SKULL, y, 1) * (y < 0 ? 1 + (face.jaw - 1) * smooth(0, -0.07, y) : 1)) * (face.wide ?? 1) + 0.0065 * full * bell(y, -0.058, 0.032)
     + 0.007 * jowl * bell(y, -0.08, 0.022) + 0.004 * (face.cheek ?? 0) * bell(y, -0.008, 0.016) * smooth(0.2, -0.4, s) + off;
@@ -427,7 +429,7 @@ export function head(face: Face, skin: THREE.Color, hair: THREE.Color, fine = fa
 }
 
 /** where an eye's middle is: in its socket, as deep as the face there lets it show */
-function eyeAt(face: Face, side: number): THREE.Vector3 {
+export function eyeAt(face: Face, side: number): THREE.Vector3 {
   const eg = face.eyeGap ?? 1, y = 0.003 + 0.0016 * (face.browH ?? 0), x = side * 0.031 * eg;
   /* the eye's front stands a little before the lower rim of its socket; the brow above overhangs it */
   return new THREE.Vector3(x, y * face.long, frontZ(face, x, y - 0.014) - 0.0015 + 0.00706 * (face.eyeSize ?? 1));
@@ -611,6 +613,36 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     return f ? [w + (toSkin![0] - w) * f, w + (toSkin![1] - w) * f, w + (toSkin![2] - w) * f] : w;
   }, { least: crown ? 11 : 7, around: crown ? 36 : 6 })];
   if (cut === 'bun') out.push(...knotOf(o));
+  /* P-11: near by, a known face's hair ends in locks, not in the edge of a cap: at the temples, before the ears and over the brow each
+     lock lies on the hair and runs out past its edge by a few millimetres, the way the hair is combed (down, and forward where it is
+     brought forward), and curls where the hair curls */
+  if (fine && detail >= 1 && cut !== 'wig') {
+    const N = 110, fwd = 0.25 + 0.9 * crown + 0.6 * fringe, step = 0.0015;
+    const inHair = (y: number, a: number): boolean => { const c = Math.cos(a), sn = Math.sin(a); return y > line(c, sn) && y < top(c, sn) - 0.002; };
+    for (let i = 0; i < N; i++) {
+      const r1 = own(seed * 3.1 + i * 1.37), r2 = own(seed * 1.7 + i * 2.91), r3 = own(seed * 0.7 + i * 4.13);
+      const t0 = (i + 0.5 + 0.8 * (r1 - 0.5)) / N, [c0, s0] = round(hairTurn(t0)), low = line(c0, s0), hi = top(c0, s0);
+      if (low >= hi - 0.006 || s0 > 0.3) continue;
+      /* the way the hair goes from here: down, and to the face as it is brought forward; a curl turns it about */
+      const a0 = Math.atan2(s0, c0), toFront = Math.sign(-Math.PI / 2 - a0 || 1) * (Math.abs(a0 + Math.PI / 2) > 0.15 ? 1 : 0), phase = r1 * TAU;
+      const path: [number, number][] = [];
+      let y = low + (hi - low) * (0.15 + 0.35 * r2), a = a0, out_ = -1;
+      for (let k = 0; k < 60 && (out_ < 0 || (k - out_) * step < 0.0018 + 0.0035 * r3 + 0.003 * fringe); k++) {
+        path.push([y, a]);
+        const turn = curl * 1.3 * Math.sin(k * 0.55 + phase), d = Math.hypot(1, fwd), dy = (Math.cos(turn) - fwd * toFront * Math.sin(turn) * 0) / d, da = (fwd * toFront * Math.cos(turn) + Math.sin(turn)) / d;
+        y -= step * dy * (0.75 + 0.5 * r3); a += (step * da) / 0.075;
+        if (out_ < 0 && !inHair(y, a)) out_ = k;
+      }
+      if (out_ < 0 || path.length < 4) continue;
+      const keep = path.slice(Math.max(0, out_ - Math.round((0.012 + 0.012 * r2 + 0.008 * curl) / step))), n = keep.length - 1, half = 0.0022 + 0.0018 * r2;
+      out.push(surface(1, 10, (u, v) => {
+        const j = v * n, j0 = Math.min(n - 1, Math.floor(j)), f = j - j0, py = keep[j0]![0] + (keep[j0 + 1]![0] - keep[j0]![0]) * f, pa = keep[j0]![1] + (keep[j0 + 1]![1] - keep[j0]![1]) * f;
+        const c = Math.cos(pa), sn = Math.sin(pa), lo = line(c, sn), kk = smooth(lo - 0.002, lo + 0.03, py) ** 1.3;
+        const w = (half * (1 - 0.7 * v ** 1.5) * (u - 0.5) * 2) / 0.075;
+        return headAt(py, Math.cos(pa + w), Math.sin(pa + w), face, 0.0012 + thick * kk * 1.04 + 0.0014 * curl * (1 - v));
+      }, (_u, v) => 0.86 + 0.16 * r2 + 0.06 * v, { open: true }));
+    }
+  }
   return out;
 }
 

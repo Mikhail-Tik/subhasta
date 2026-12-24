@@ -1,0 +1,37 @@
+{
+  "what": "Подробные головы вблизи (P-11): основа — базовая сетка и цели MakeHuman (CC0 1.0), веса целей подобраны по портретам и словам современников; сгенерированный файл — chrono/src/field3d/room/heads.generated.json (tools/gen_heads.py).",
+  "source": {
+    "name": "MakeHuman base mesh and targets",
+    "license": "CC0 1.0 Universal (LICENSE.md, раздел C: «These assets have been released under CC0 1.0 Universal»)",
+    "base": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj",
+    "targets": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/",
+    "licence_file": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/LICENSE.md"
+  },
+  "people": {
+    "kutuzov": {
+      "age": 65,
+      "weight": 0.85,
+      "basis": "Портрет из «Императора Александра I» Шильдера в издании 1912 г. (ил. 28): тяжёлые щёки над челюстью, второй подбородок, мешки под глазами, мясистый нос, небольшой рот с опущенными углами; Уилсон, 1860, с. 131: «so very corpulent and unwieldy»; правый глаз прищурен после ран (Русский биографический словарь). Веса целей — наша подгонка по портрету (реконструкция).",
+      "targets": {
+        "head/head-fat-incr": 0.75,
+        "neck/neck-double-incr": 1,
+        "head/head-age-incr": 0.8,
+        "nose/nose-width1-incr": 0.4,
+        "head/head-round": 0.1,
+        "mouth/mouth-lowerlip-volume-incr": 0.5,
+        "eyes/r-eye-height2-decr": 1,
+        "eyes/r-eye-bag-incr": 0.8,
+        "eyes/l-eye-bag-incr": 0.7,
+        "eyes/r-eye-eyefold-down": 0.6,
+        "eyes/l-eye-eyefold-down": 0.45,
+        "eyes/r-eye-height1-decr": 0.7,
+        "nose/nose-volume-incr": 0.5,
+        "nose/nose-point-width-incr": 0.5,
+        "mouth/mouth-angles-down": 0.6,
+        "mouth/mouth-scale-horiz-decr": 0.3,
+        "cheek/l-cheek-volume-incr": 0.35,
+        "cheek/r-cheek-volume-incr": 0.35
+      }
+    }
+  }
+}
