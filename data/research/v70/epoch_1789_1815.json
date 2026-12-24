@@ -1254,6 +1254,15 @@
    "url": "https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026207_77377449",
    "host": "facsimile",
    "note": "Копия Ягеллонской цифровой библиотеки (Краков) в Internet Archive: выпуск № 18 официального собрания прусских законов, постранично."
+  },
+  "prussia-gesetzsammlung-1814-01": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Королевство Пруссия",
+   "title": "Gesetz-Sammlung für die Königlichen Preußischen Staaten, 1814, No. 1 (ausgegeben zu Berlin den 3ten Februar 1814), S. 1–2. Berlin, 1814",
+   "year": 1814,
+   "url": "https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026207_77377644",
+   "host": "facsimile",
+   "note": "Копия Ягеллонской цифровой библиотеки (Краков) в Internet Archive: выпуск № 1 официального собрания прусских законов за 1814 год, постранично."
   }
  },
  "beats": [
@@ -12741,6 +12750,107 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображению страницы (снимок n87, S. 82): номер, место, дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "prussia-wolf-hunts-1814",
+   "chapter": "paris",
+   "region": "europe",
+   "lens": "everyday",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1814-01-15",
+   "date_precision": "day",
+   "headline": "Базель: король велит всем, у кого есть скот, выходить на волков",
+   "context": "15 января 1814 года, Базель. Прусский король со ставкой уже у границы Франции, а подписывает указ для дома: истреблять волков — общее дело, и на облавы обязан выходить каждый, у кого есть пашня, лошади, коровы или овцы.",
+   "excerpt": {
+    "text": "Da die Vertilgung der Wölfe eine allgemeine Landes- und Sicherheitsangelegenheit ist… Es sollen alle ackerbautreibende Einsaßen, sowohl in den Dörfern als in den Städten, desgleichen diejenigen, welche gar keinen Acker besitzen, jedoch Pferde, Rindvieh oder Schaafe halten, zu den Wolfsjagden Hülfe leisten",
+    "lang": "de",
+    "speaker": "король Фридрих Вильгельм III",
+    "translation": "Поскольку истребление волков есть общее дело страны и её безопасности… Все жители, занятые хлебопашеством, как в деревнях, так и в городах, а равно и те, кто вовсе не имеет пашни, но держит лошадей, рогатый скот или овец, должны помогать при волчьих облавах",
+    "translator": "перевод редакции"
+   },
+   "source": "prussia-gesetzsammlung-1814-01",
+   "citation_detail": "№ 205, S. 1–2: «Verordnung vom 15ten Januar 1814, wegen Gestellung der zu den Wolfsjagden nöthigen Mannschaften»; конец: «Gegeben Basel, den 15ten Januar 1814. Friedrich Wilhelm. Hardenberg. v. Schuckmann»; под первой страницей: «Ausgegeben zu Berlin den 3ten Februar 1814»",
+   "flag": "V",
+   "place": {
+    "name": "Базель",
+    "lat": 47.5596,
+    "lng": 7.5886
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n0–n1, S. 1–2): номер, заголовок, преамбула, § 1, место, дата и подписи совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "zelter-saxon-majesties-1814",
+   "chapter": "paris",
+   "region": "europe",
+   "lens": "arts",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1814-04-21",
+   "date_precision": "day",
+   "headline": "Берлин: пленный король Саксонии слушает хор Цельтера в 152 голоса",
+   "context": "21 апреля 1814 года, Берлин. Позавчера в Певческой академии Цельтера слушали король и королева Саксонии, взятые в плен после Лейпцига. Король хвалил не число певцов, а чистоту и слитность хора.",
+   "excerpt": {
+    "text": "Vorgestern habe ich die Sächsischen Majestäten auf der Singakademie nach unserer Art bewirthet… Der Chor bestand, ohne mich, an diesem Tage aus 152 Sängern… Was mir am Könige am meisten gefiel, war, daß er sich nicht über die Menge, sondern über die Reinigkeit und Einigkeit und den Eindruck des Ganzen ausließ.",
+    "lang": "de",
+    "speaker": "К. Ф. Цельтер",
+    "addressee": "И. В. Гёте",
+    "translation": "Позавчера я угостил саксонских величеств в Певческой академии по-нашему… Хор в тот день, без меня, состоял из 152 певцов… Больше всего мне понравилось в короле, что он говорил не о множестве, а о чистоте, слитности и впечатлении целого.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 207, S. 107–108: «Berlin, den 21. April 1814»",
+   "flag": "V",
+   "place": {
+    "name": "Берлин, Певческая академия",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n112–n113, S. 107–108): номер, место, дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "zelter-homeric-gods-1814",
+   "chapter": "paris",
+   "region": "europe",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1814-05-04",
+   "date_precision": "day",
+   "headline": "Цельтер после Парижа: «Вот они, эти боги Гомера, такими и останутся!»",
+   "context": "4 мая 1814 года, Берлин. Неделей раньше Цельтер шутил: не достанет обещанного всему городу нового тома Гёте — придётся связать узелок и, пожалуй, тоже на Эльбу. Теперь пишет, что гомеровские боги никогда не казались ему такими живыми, как в эти дни.",
+   "excerpt": {
+    "text": "Die Darstellung der Homerischen Götter ist mir niemals so wahr und lebhaft vor die Sinne getreten, als seit den letzten Zeiten. So sind sie, diese Götter; so bleiben sie!",
+    "lang": "de",
+    "speaker": "К. Ф. Цельтер",
+    "addressee": "И. В. Гёте",
+    "translation": "Гомеровские боги никогда ещё не вставали передо мной так правдиво и живо, как в последнее время. Вот они какие, эти боги; такими и останутся!",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 210 («Berlin, den 27. April 1814», S. 113: «…so kann ich nur meinen Bündel schnüren und vielleicht gar mit nach Elba wandern»), приписка «Den 4. May 1814», S. 114",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n118–n119, S. 113–114): дата приписки и выдержка совпали."
    },
    "evidence": "documented"
   }

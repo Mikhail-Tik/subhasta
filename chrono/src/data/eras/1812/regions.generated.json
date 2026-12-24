@@ -418,7 +418,8 @@
    "maloyaroslavets",
    "berezina",
    "campaign-1813",
-   "leipzig"
+   "leipzig",
+   "paris"
   ],
   "stands": [
    {
@@ -489,6 +490,16 @@
      "coord": {
       "lat": 50.6404,
       "lng": 13.8245
+     }
+    }
+   },
+   {
+    "chapterId": "paris",
+    "place": {
+     "name": "Базель",
+     "coord": {
+      "lat": 47.5596,
+      "lng": 7.5886
      }
     }
    }

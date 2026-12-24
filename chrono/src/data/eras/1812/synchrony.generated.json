@@ -11452,6 +11452,41 @@
   }
  },
  {
+  "id": "prussia-wolf-hunts-1814",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-01-15",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Базель: король велит всем, у кого есть скот, выходить на волков",
+  "context": "15 января 1814 года, Базель. Прусский король со ставкой уже у границы Франции, а подписывает указ для дома: истреблять волков — общее дело, и на облавы обязан выходить каждый, у кого есть пашня, лошади, коровы или овцы.",
+  "excerpt": {
+   "text": "Da die Vertilgung der Wölfe eine allgemeine Landes- und Sicherheitsangelegenheit ist… Es sollen alle ackerbautreibende Einsaßen, sowohl in den Dörfern als in den Städten, desgleichen diejenigen, welche gar keinen Acker besitzen, jedoch Pferde, Rindvieh oder Schaafe halten, zu den Wolfsjagden Hülfe leisten",
+   "lang": "de",
+   "speaker": "король Фридрих Вильгельм III",
+   "translation": {
+    "text": "Поскольку истребление волков есть общее дело страны и её безопасности… Все жители, занятые хлебопашеством, как в деревнях, так и в городах, а равно и те, кто вовсе не имеет пашни, но держит лошадей, рогатый скот или овец, должны помогать при волчьих облавах",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "prussia-gesetzsammlung-1814-01",
+   "citationDetail": "№ 205, S. 1–2: «Verordnung vom 15ten Januar 1814, wegen Gestellung der zu den Wolfsjagden nöthigen Mannschaften»; конец: «Gegeben Basel, den 15ten Januar 1814. Friedrich Wilhelm. Hardenberg. v. Schuckmann»; под первой страницей: «Ausgegeben zu Berlin den 3ten Februar 1814»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Базель",
+   "coord": {
+    "lat": 47.5596,
+    "lng": 7.5886
+   }
+  }
+ },
+ {
   "id": "napoleon-joseph-hunting-guns-1814",
   "chapterId": "paris",
   "date": {
@@ -11895,6 +11930,42 @@
   "artworkId": "london-allies-entering-paris-1814"
  },
  {
+  "id": "zelter-saxon-majesties-1814",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-04-21",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Берлин: пленный король Саксонии слушает хор Цельтера в 152 голоса",
+  "context": "21 апреля 1814 года, Берлин. Позавчера в Певческой академии Цельтера слушали король и королева Саксонии, взятые в плен после Лейпцига. Король хвалил не число певцов, а чистоту и слитность хора.",
+  "excerpt": {
+   "text": "Vorgestern habe ich die Sächsischen Majestäten auf der Singakademie nach unserer Art bewirthet… Der Chor bestand, ohne mich, an diesem Tage aus 152 Sängern… Was mir am Könige am meisten gefiel, war, daß er sich nicht über die Menge, sondern über die Reinigkeit und Einigkeit und den Eindruck des Ganzen ausließ.",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Позавчера я угостил саксонских величеств в Певческой академии по-нашему… Хор в тот день, без меня, состоял из 152 певцов… Больше всего мне понравилось в короле, что он говорил не о множестве, а о чистоте, слитности и впечатлении целого.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t2",
+   "citationDetail": "Th. 2, № 207, S. 107–108: «Berlin, den 21. April 1814»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин, Певческая академия",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
+ },
+ {
   "id": "c10-burney-grillons-1814-04-22",
   "chapterId": "paris",
   "date": {
@@ -11989,6 +12060,42 @@
    "coord": {
     "lat": 55.752,
     "lng": 37.6175
+   }
+  }
+ },
+ {
+  "id": "zelter-homeric-gods-1814",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-05-04",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Цельтер после Парижа: «Вот они, эти боги Гомера, такими и останутся!»",
+  "context": "4 мая 1814 года, Берлин. Неделей раньше Цельтер шутил: не достанет обещанного всему городу нового тома Гёте — придётся связать узелок и, пожалуй, тоже на Эльбу. Теперь пишет, что гомеровские боги никогда не казались ему такими живыми, как в эти дни.",
+  "excerpt": {
+   "text": "Die Darstellung der Homerischen Götter ist mir niemals so wahr und lebhaft vor die Sinne getreten, als seit den letzten Zeiten. So sind sie, diese Götter; so bleiben sie!",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Гомеровские боги никогда ещё не вставали передо мной так правдиво и живо, как в последнее время. Вот они какие, эти боги; такими и останутся!",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t2",
+   "citationDetail": "Th. 2, № 210 («Berlin, den 27. April 1814», S. 113: «…so kann ich nur meinen Bündel schnüren und vielleicht gar mit nach Elba wandern»), приписка «Den 4. May 1814», S. 114",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
    }
   }
  },
