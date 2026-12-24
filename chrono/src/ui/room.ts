@@ -10,6 +10,7 @@
    it takes the screen. Nothing is typed here that is not read from the cartridge. The room is a part of its own, with its styles:
    the first frame does not wait for it (main.ts reads it on first use or when the browser is idle; roomdoor.ts answers the
    address and the pins before it comes). */
+import { fate1812 } from '../core/fates-1812';
 import { formatDual, formatMonths, formatSpan, isoToJdn, jdnToIso } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import { type EpochRef, passagesOf, threadsOf } from '../core/epoch';
@@ -539,6 +540,16 @@ export class Room {
     }
     if (acts.childElementCount) this.body.append(acts);
     this.body.append(...this.lead(p.role), this.source(p.roleProvenance));
+    /* H-24: what became of him after the war, and the book it is read in */
+    const fate = fate1812(p.id);
+    if (fate) {
+      const box = el('div', 'cg-r-fate'), src = el('p', 'cg-card-src', fate.source + '. ');
+      box.dataset.fate = fate.id;
+      const a = el('a', 'cg-a cg-r-out', 'Где прочитано'); a.href = fate.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a);
+      const more = el('details', 'cg-r-more'); more.append(el('summary', '', 'Источник'), src);
+      box.append(el('p', 'cg-r-fate-k', 'Чем кончилось'), el('p', 'cg-r-text', fate.text), more);
+      this.body.append(box);
+    }
     if (p.posts?.length) {
       const s = this.section('Должности и командование');
       for (const q of p.posts) {

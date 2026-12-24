@@ -291,8 +291,9 @@ const clutter: Scatter[] = [
     note: ours('Люстры зала-коридора.', 'Днём зал освещался сверху, «тусклым» светом (Малянтович, с. 116); ночью, по Риду, свет шёл из всех окон дворца (с. 99). Сами люстры — наше допущение.', at('mal1918', 'с. 116'), at('reed1919', 'p. 99')) },
 ];
 
-const CIVIL = 'Пиджачная пара — облик штатского 1917 года; лицо не изображено. ';
-const UNIFORM = 'Форма упрощена: погон, орденов и знаков различия фигура не передаёт; лицо не изображено. ';
+/* H-24: the card opens with the person, not with the coat; since lane P the ministers have their own faces («Облик +») */
+const CIVIL = ' Пиджачная пара — облик штатского 1917 года.';
+const UNIFORM = ' Форма упрощена: погон, орденов и знаков различия фигура не передаёт.';
 
 export const winterPalace1917: RoomScene = {
   schemaVersion: '2.18',
@@ -500,34 +501,34 @@ export const winterPalace1917: RoomScene = {
       note: yes('Г. И. Чудновский: «высокий молодой человек в военной солдатской форме, цвета хаки». Его назначат комендантом дворца. Шинель вместо гимнастёрки — упрощение; лицо не изображено.',
         at('mal1918', 'с. 131, 133')) },
     { id: 'konovalov', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.konovalov, turn: facing(SEATS.konovalov, LOOK), palette: [0x2a2c30, 0x222428, 0xe4e0d6], height: 1.76,
-      note: yes(CIVIL + 'А. И. Коновалов, заместитель министра-председателя: «Временное правительство здесь… Что вам угодно?» — «Члены временного правительства подчиняются насилию и сдаются».',
+      note: yes('А. И. Коновалов, заместитель министра-председателя: «Временное правительство здесь… Что вам угодно?» — «Члены временного правительства подчиняются насилию и сдаются».' + CIVIL,
         at('mal1918', 'с. 131'), at('trotsky1933', 'с. 293')) },
     { id: 'malyantovich', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.malyantovich, turn: facing(SEATS.malyantovich, LOOK), palette: [0x34302c, 0x26241f, 0xdcd8cc], height: 1.72,
-      note: yes(CIVIL + 'П. Н. Малянтович, министр юстиции, автор воспоминаний, по которым поставлена сцена: «Сели. Я оказался рядом с Коноваловым».', at('mal1918', 'с. 130')) },
+      note: yes('П. Н. Малянтович, министр юстиции, автор воспоминаний, по которым поставлена сцена: «Сели. Я оказался рядом с Коноваловым».' + CIVIL, at('mal1918', 'с. 130')) },
     { id: 'kartashev', space: 'stolovaya', dress: 'suit-1917', pose: 'talk', at: SEATS.kartashev, turn: facing(SEATS.kartashev, [SEATS.kartashev[0] + 0.2, 3.1]), palette: [0x2c2a2e, 0x232126, 0xe0dcd2], height: 1.74,
-      note: yes(CIVIL + 'А. В. Карташев, министр исповеданий, беседует с двумя матросами: «Карташев сидит на стуле, откинувшись назад, смотрит глубокими и ласковыми глазами».', at('mal1918', 'с. 131—132')) },
+      note: yes('А. В. Карташев, министр исповеданий, беседует с двумя матросами: «Карташев сидит на стуле, откинувшись назад, смотрит глубокими и ласковыми глазами».' + CIVIL, at('mal1918', 'с. 131—132')) },
     { id: 'sailor-a', space: 'stolovaya', dress: 'sailor-1917', pose: 'talk', at: [-0.65, 3.15], turn: facing([-0.65, 3.15], SEATS.kartashev), palette: [0x1b1e26, 0xe8e6df, 0x2a2f3c], height: 1.78,
       note: yes('Матрос слушает Карташева: «оба матросы, опираясь на винтовки, нагнулись к нему и слушали внимательно. И лица у них человеческие». Лицо не изображено.', at('mal1918', 'с. 132')) },
     { id: 'sailor-b', space: 'stolovaya', dress: 'sailor-1917', pose: 'stand', at: [0.55, 3.2], turn: facing([0.55, 3.2], SEATS.kartashev), palette: [0x1d2029, 0xe4e2da, 0x262b36], height: 1.82,
       note: yes('Второй матрос у стула Карташева, опершись на винтовку. Винтовки фигура не держит. Лицо не изображено.', at('mal1918', 'с. 132')) },
     { id: 'kishkin', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.kishkin, turn: facing(SEATS.kishkin, LOOK), palette: [0x3a3a3c, 0x2c2c2e, 0xe6e2d8], height: 1.7,
-      note: yes(CIVIL + 'Н. М. Кишкин, уполномоченный правительства по охране Петрограда, врач по профессии. Когда пришли, сказал: «Скажите, что мы не хотим кровопролития… мы сдаемся».', at('mal1918', 'с. 118, 130'), at('trotsky1933', 'с. 289')) },
+      note: yes('Н. М. Кишкин, уполномоченный правительства по охране Петрограда, врач по профессии. Когда пришли, сказал: «Скажите, что мы не хотим кровопролития… мы сдаемся».' + CIVIL, at('mal1918', 'с. 118, 130'), at('trotsky1933', 'с. 289')) },
     { id: 'nikitin', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.nikitin, turn: facing(SEATS.nikitin, LOOK), palette: [0x30302c, 0x262620, 0xdedad0], height: 1.75,
-      note: yes(CIVIL + 'А. М. Никитин, министр внутренних дел, — весь вечер «больше всех» говорил по телефону.', at('mal1918', 'с. 116, 120')) },
+      note: yes('А. М. Никитин, министр внутренних дел, — весь вечер «больше всех» говорил по телефону.' + CIVIL, at('mal1918', 'с. 116, 120')) },
     { id: 'maslov', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.maslov, turn: facing(SEATS.maslov, LOOK), palette: [0x3c3830, 0x2a2822, 0xd8d4c8], height: 1.7,
-      note: yes(CIVIL + 'С. Л. Маслов, министр земледелия; вечером вместе с Коноваловым, Карташевым и Малянтовичем говорил с юнкерами.', at('mal1918', 'с. 116, 124')) },
+      note: yes('С. Л. Маслов, министр земледелия; вечером вместе с Коноваловым, Карташевым и Малянтовичем говорил с юнкерами.' + CIVIL, at('mal1918', 'с. 116, 124')) },
     { id: 'liverovsky', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.liverovsky, turn: facing(SEATS.liverovsky, LOOK), palette: [0x2e3034, 0x24262a, 0xe2ded4], height: 1.78,
-      note: yes(CIVIL + 'А. В. Ливеровский, министр путей сообщения.', at('mal1918', 'с. 116'), at('antonov1933', 'с. 321')) },
+      note: yes('А. В. Ливеровский, министр путей сообщения.' + CIVIL, at('mal1918', 'с. 116'), at('antonov1933', 'с. 321')) },
     { id: 'tretyakov', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.tretyakov, turn: facing(SEATS.tretyakov, LOOK), palette: [0x262422, 0x1e1c1a, 0xe8e4da], height: 1.74,
-      note: yes(CIVIL + 'С. Н. Третьяков, председатель Экономического совета.', at('mal1918', 'с. 116')) },
+      note: yes('С. Н. Третьяков, председатель Экономического совета.' + CIVIL, at('mal1918', 'с. 116')) },
     { id: 'bernatsky', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.bernatsky, turn: facing(SEATS.bernatsky, LOOK), palette: [0x383430, 0x2a2622, 0xdcd6ca], height: 1.72,
-      note: yes(CIVIL + 'М. В. Бернацкий, министр финансов.', at('mal1918', 'с. 116'), at('antonov1933', 'с. 321')) },
+      note: yes('М. В. Бернацкий, министр финансов.' + CIVIL, at('mal1918', 'с. 116'), at('antonov1933', 'с. 321')) },
     { id: 'manikovsky', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.manikovsky, turn: facing(SEATS.manikovsky, LOOK), palette: [0x5f5c48, 0x2a2822, 0x5f5c48], height: 1.74,
-      note: yes(UNIFORM + 'Генерал А. А. Маниковский, управляющий военным министерством; вечером лежал «в кресле, положив ноги на мягкий стул».', at('mal1918', 'с. 116, 126')) },
+      note: yes('Генерал А. А. Маниковский, управляющий военным министерством; вечером лежал «в кресле, положив ноги на мягкий стул».' + UNIFORM, at('mal1918', 'с. 116, 126')) },
     { id: 'verderevsky', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.verderevsky, turn: facing(SEATS.verderevsky, LOOK), palette: [0x1a2030, 0x141824, 0xc9a24a], height: 1.78,
-      note: yes(UNIFORM + 'Контр-адмирал Д. Н. Вердеревский, морской министр, весь вечер ходил по комнате, «засунув, как всегда, руки в карманы брюк».', at('mal1918', 'с. 120, 126')) },
+      note: yes('Контр-адмирал Д. Н. Вердеревский, морской министр, весь вечер ходил по комнате, «засунув, как всегда, руки в карманы брюк».' + UNIFORM, at('mal1918', 'с. 120, 126')) },
     { id: 'tereshchenko', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: [SOFA[0] - 0.55, SOFA[1]], turn: 90, palette: [0x24262c, 0x1c1e22, 0xeae6dc], height: 1.8,
-      note: yes(CIVIL + 'М. И. Терещенко, министр иностранных дел: «На диване сидит Терещенко и, по обыкновению, усиленно курит». Папиросы фигура не держит.', at('mal1918', 'с. 126, 132')) },
+      note: yes('М. И. Терещенко, министр иностранных дел: «На диване сидит Терещенко и, по обыкновению, усиленно курит». Папиросы фигура не держит.' + CIVIL, at('mal1918', 'с. 126, 132')) },
     { id: 'gvozdev', space: 'stolovaya', dress: 'worker-1917', pose: 'talk', at: [1.45, 2.4], turn: facing([1.45, 2.4], [2.3, 3.2]), palette: [0x2e2b28, 0x3e3a36, 0x2e2b28], height: 1.7,
       note: yes('К. А. Гвоздев, министр труда, «простой рабочий, от станка»: показывает свой билет. Одежда — рабочая куртка: как он был одет, Малянтович не пишет; лицо не изображено.', at('mal1918', 'с. 132, 135')) },
     { id: 'soldier', space: 'stolovaya', dress: 'greatcoat-1917', pose: 'stand', at: [2.3, 3.25], turn: facing([2.3, 3.25], [1.45, 2.4]), palette: [0x66645a, 0x4c4a40, 0x33291f], height: 1.74,
