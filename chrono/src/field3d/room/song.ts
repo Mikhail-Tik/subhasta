@@ -43,10 +43,12 @@ const RATE = 24000, SOUND = 343;
 interface Player { gain: GainNode; pan: PannerNode; air: BiquadFilterNode; delay: DelayNode | null; at: P3; far: number }
 
 export function createSong(ctx: AudioContext, song: SceneSong, base: string, placeOf: (who: string) => P3 | null, fine = true) {
-  const life = new AbortController(), out = ctx.createGain(), press = ctx.createDynamicsCompressor();
-  press.threshold.value = -16; press.ratio.value = 3; press.attack.value = 0.01; press.release.value = 0.3;
+  const life = new AbortController(), out = ctx.createGain(), press = ctx.createDynamicsCompressor(), level = ctx.createGain();
+  /* by the fire five voices and a garmon come together: held under the ceiling, and still heard from the edge of the field */
+  level.gain.value = 0.6;
+  press.threshold.value = -24; press.ratio.value = 4; press.attack.value = 0.01; press.release.value = 0.3;
   out.gain.value = 0.95;
-  out.connect(press).connect(ctx.destination);
+  out.connect(press).connect(level).connect(ctx.destination);
   const players = song.players.map((p): Player & { part: string } => {
     const spot = (p.who ? placeOf(p.who) : null) ?? { x: p.at?.[0] ?? 0, y: p.at?.[1] ?? 1.3, z: p.at?.[2] ?? 0 };
     const gain = ctx.createGain(), air = ctx.createBiquadFilter(), delay = p.late ? ctx.createDelay(0.4) : null;
@@ -150,7 +152,7 @@ export function createSong(ctx: AudioContext, song: SceneSong, base: string, pla
       for (const s of playing) { s.onended = null; try { s.stop(); } catch { /* not begun */ } s.disconnect(); }
       playing.clear(); buffers.clear();
       for (const p of players) { p.gain.disconnect(); p.delay?.disconnect(); p.air.disconnect(); p.pan.disconnect(); }
-      out.disconnect(); press.disconnect();
+      out.disconnect(); press.disconnect(); level.disconnect();
     },
   };
 }
