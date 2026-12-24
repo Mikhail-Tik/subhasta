@@ -85,8 +85,9 @@ export async function lessonPaths({ page, path, settle, url, phone, arg }) {
     let n = 0;
     await path(`lesson ${r.id}: opened`, async () => {
       await page.goto(address, { waitUntil: 'load' });
-      await page.waitForFunction(() => !!document.querySelector('.cg-ls'), null, { timeout: 120000 });
-      n = await page.evaluate(() => Number(/из (\d+)/.exec(document.querySelector('.cg-ls')?.textContent ?? '')?.[1] ?? 0));
+      /* this route's own band (a link opened over another lesson replaces it), and its length from its own counter */
+      await page.waitForFunction((id) => document.querySelector('.cg-ls')?.dataset.route === id, r.id, { timeout: 120000 });
+      n = await page.evaluate(() => Number(/из (\d+)/.exec(document.querySelector('.cg-ls-kick')?.textContent ?? '')?.[1] ?? 0));
       await settle(1500); await ready(420000); await settle(2500);
     });
     await picture(r.id, 0);

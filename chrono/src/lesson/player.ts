@@ -90,6 +90,7 @@ export class LessonPlayer {
     const r = route;
     this.element.setAttribute('role', 'region');
     this.element.setAttribute('aria-label', `Урок: ${r.title}`);
+    this.element.dataset.route = r.id;
     this.note.append(el('summary', '', 'Заметки учителя'), this.noteText);
     /* on a tablet or a phone the card folds to its title, so the class sees the place (U-6); the band measures itself again */
     this.foldB.addEventListener('click', () => {

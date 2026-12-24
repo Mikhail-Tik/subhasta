@@ -1736,7 +1736,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   /* a lesson's link, or a lesson this tab was in before a reload: its part comes in once the page has opened its own address */
   if (lessonWanted(initialHash)) void readyLessons().then((l) => l.fromAddress(initialHash).then((ok) => { if (!ok) l.resume(); }), (e: unknown) => console.error(e));
-  addEventListener('hashchange', () => { if (!lessons && location.hash.startsWith('#lesson-')) void readyLessons().then((l) => l.fromAddress(location.hash), () => {}); });
+  addEventListener('hashchange', (e) => { const h = (() => { try { return new URL(e.newURL).hash; } catch { return location.hash; } })(); if (!lessons && h.startsWith('#lesson-')) void readyLessons().then((l) => l.fromAddress(h), () => {}); });
 
   void document.fonts.ready.then(() => { stage.measureLabels(); remeasure(); dirty = true; });
   requestAnimationFrame(tick);
