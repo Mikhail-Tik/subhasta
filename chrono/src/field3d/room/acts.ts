@@ -101,7 +101,7 @@ export const WAYS: Partial<Record<Act, Way>> = {
   vote: (t) => [{ gesture: { right: CHEST }, k: 1 }, { gesture: { right: to([0.08, 1.12, -0.43], [-0.15, -0.72, -0.68], [-0.85, 0, 0.5], { curl: 0.45 }), body: { lean: 0.1, nod: -0.25 } }, k: sway(t, 9) }],
   signal: (t) => { const s = Math.sin(t * 2.4); return one({ right: { ...HAIL, at: [0.33 + 0.1 * s, 1.68, -0.25], curl: 0.9 }, body: { nod: 0.05 } }); },
   'stand-guard': (_t, _p, c) => c.prop === 'cap' ? one({ left: hang({ bend: 0.5, fore: 0.12, turn: 0.35, curl: 0.6 }) }) : [],
-  wait: (_t, _p, c) => c.prop === 'cap' ? one({ left: to([0.1, 0.96, -0.2], [-0.62, -0.62, -0.4], [-0.5, 0.1, 0.86], { curl: 0.6 }), right: HANDS.over }) : [],
+  wait: (t, _p, c) => c.prop === 'none' ? one({ right: HANDS.folded, left: HANDS.foldedUnder, body: { nod: -0.34 + 0.015 * Math.sin(t * 0.7), stoop: 0.12, shrug: 0.004 } }) : c.prop === 'cap' ? one({ left: to([0.1, 0.96, -0.2], [-0.62, -0.62, -0.4], [-0.5, 0.1, 0.86], { curl: 0.6 }), right: HANDS.over }) : [],
   phone: (t) => one({ right: to([0.115, 1.5, -0.055], [-0.15, 0.95, 0.25], [-0.98, 0.1, 0.1], { curl: 0.75, elbow: [0.8, -1, -0.1] }), left: HANDS.under, body: { cock: 0.12, nod: -0.05 + 0.03 * Math.sin(t * 1.4) } }),
   type: (t) => { const k = 0.012 * Math.sin(t * 13) * sway(t, 6), a = (s: number): Arm => to([0.095, 1.03 + s * k, -0.33], [-0.2, -0.2, -0.96], [-0.1, -0.97, 0.2], { curl: 0.35 }); return one({ right: a(1), left: a(-1), body: { nod: -0.34, stoop: 0.08 } }); },
 };
