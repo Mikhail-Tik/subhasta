@@ -4158,7 +4158,7 @@
 - files: `chrono/vite.config.ts`
 
 ### D-53 P0 main красный: «нет толпы с одним лицом» (throng.test.ts) с H-22
-- status: open — для полосы H (владелец правки), код D только нашёл
+- status: done · полоса H сама исправила раньше этой записи: `4578f5b1` (12:43 UTC, «shaven gentlemen shaven in the crowd too»); тест зелёный на `main` `54bb4f71`, запись D-53 опоздала
 - evidence: Claude, «Скорость и код», 24 дек 12:45 UTC: `tests/throng.test.ts` › «no crowd of one face» › «has hair of many colours,
   beards…» падает на `main` с `99dfee05` (H-22) и зелёный на его родителе: `tarutino-1812/throng-frockcoat-19c-17: expected false to
   be true` (строка 62: у кого в наряде борода, у того она есть в толпе). H-22 бреет господ во фраках 1700–1850 в `people.ts`
