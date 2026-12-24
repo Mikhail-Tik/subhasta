@@ -6,7 +6,7 @@
    the eye is near, and drawn only while it is: from farther off the ranks of the army are what one sees. Everything is a function of the
    seconds handed in, like the rest of the field. */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Doing, Figure, Sourced as Note } from '../types/sandbox';
 import type { Tales } from '../core/stories';
 import { AIR_GLSL } from './common';
@@ -131,7 +131,8 @@ function thing(kind: NonNullable<Vignette['things']>[number]['kind']): THREE.Buf
   if (kind === 'chest') return mergeGeometries([...[0, 1, 2].map((k) => box(0.92, 0.108, 0.5 - 0.006 * (k % 2), 0, 0.06 + k * 0.114, 0, k % 2 ? 0x374630 : 0x3b4a33)), box(0.97, 0.032, 0.55, 0, 0.362, 0, 0x33412d), box(0.9, 0.03, 0.42, 0, 0.392, 0, 0x3b4a33), ...[-0.32, 0.32].map((x) => box(0.045, 0.366, 0.53, x, 0.19, 0, 0x222327, IRON)),
     ...[-0.32, 0.32].map((x) => box(0.045, 0.012, 0.57, x, 0.383, 0, 0x222327, IRON)), ...[-1, 1].map((k) => paint(new THREE.TorusGeometry(0.075, 0.013, 8, 18, Math.PI).rotateZ(Math.PI).rotateY(Math.PI / 2).translate(k * 0.475, 0.26, 0), 0x8a7350))])!;
   /* a mound a man long, of clods, and a stake split at the top with a short stick laid into it */
-  const mound = new THREE.IcosahedronGeometry(1, 5), q = mound.getAttribute('position'), v = new THREE.Vector3();
+  const ball = new THREE.IcosahedronGeometry(1, 9); ball.deleteAttribute('normal'); ball.deleteAttribute('uv');
+  const mound = mergeVertices(ball), q = mound.getAttribute('position'), v = new THREE.Vector3();
   for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i); const n = 1 + 0.09 * Math.sin(v.x * 11 + v.z * 7) * Math.sin(v.y * 9 + v.x * 5) + 0.05 * Math.sin(v.z * 23 + v.x * 17); q.setXYZ(i, v.x * 0.42 * n, Math.max(-0.06, v.y * 0.2 * n), v.z * 0.98 * n); }
   mound.computeVertexNormals();
   return mergeGeometries([paint(mound, 0x4e3d2c), box(0.05, 0.95, 0.045, 0, 0.42, -0.98, 0x8a7350, WOOD, 0.05), box(0.4, 0.035, 0.03, -0.03, 0.74, -0.98, 0x9a835c, WOOD, -0.09)])!;
