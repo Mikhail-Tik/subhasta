@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **24 Dec 2026: ChronoGlobe — the walk into a 1:1 scene goes round columns, not only people (board A-21, lane A, Claude; docs `ca6c0f44`).**
+  `field3d/room/arrival.ts` `postsOf()`: columns and colonnades are obstacles for the walk in; a leg that crosses a row of columns on the
+  slant goes through the best waypoint in its own room (Tauride 1917, Constituent Assembly 1918). Tests for every scene of both films:
+  no leg inside a room within 0.3 m of a column, 0.5 m of a still person, or out through a wall. Tests 1987, walk clean.
 - **v195 (24 Dec 2026): ChronoGlobe — four more likeness cards for the revolution scenes (board P-5, lane «Портреты», Claude).** Code `3ed320a9`, `1e6d3f65`. Rodzianko, Milyukov and Kerensky for the Tauride Palace in February 1917, from their photographs in the fourth Duma's album «Члены Государственной думы» (1913, pp. 99, 290, 300; flag V); Zinoviev for the sealed carriage, Brest and the Constituent Assembly, from a Bain News Service photograph (about 1915–1920, Library of Congress, no known restrictions; flag S). 75 records, every pair apart. Still without a free photograph: Krupskaya, Armand, Radek, Chernov, Zheleznyakov, Joffe, Kühlmann, Hoffmann, Paléologue, Steklov. Checks: tsc clean, 1981 tests, pack, walk clean.
 
 ### 24 Dec 2026 — R-10/R-12: one style of dates from 1 (14) February 1918 (1f3a81a9, docs 047219ce)
