@@ -26,6 +26,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   the pictures are landscapes where the inventory says so, otherwise the card says the subject is not named. The nuns carry their milk
   and basket; the Finland Station banner and the Portsmouth signal flag are in their bearers' hands. Software-rendered frames ~15% longer,
   no new spikes. Commits 67f90972…852262ac, docs 04bb5114; tests 2472/2472, walk clean.
+- **v240 (24 Dec 2026): ChronoGlobe — the first night of «Вишнёвый сад», 17 (30) January 1904** (board S-6, S-7, lane S, Claude; scene `cherry-orchard-1904`). The Art Theatre's
+  house of 1902 on a night of play: a full stalls, Chekhov on the open stage after the third act, the company in their parts, the presents, the nursery of act IV behind the wall,
+  Kachalov's dressing-room. The setting follows a photograph (Sayler, 1922), the players' faces the theatre's book of 1938 (used as models only). The witnesses disagree whether he sat
+  down: the reader decides about the armchair and hears both. No Savva Morozov: no account names him. Sources: `data/research/v94/premiere-1904.md`. New clutter kinds in
+  `field3d/room/orchard.ts`. S-7: what a live eye found: pale tints on `brick` went turquoise, frames were wound the wrong way, 4 mm leaves were rounded to nothing (`tests/things-seen.test.ts`).
+  Not yet seen in a live browser.
 - **v239 2026-12-24 (Ядро 1812, N-89–N-91)** Лондон в трёх поздних главах, каждая тройка «документ — свидетель — отклик» по снимкам страниц: «Кампания 1813» (Gentleman's Magazine, май 1813: «Лондонская газета» 10 апреля с донесением Каткарта о Гамбурге и Дрездене; Фарингтон 31 марта, т. VII; лист Тегга «The Corsican bloodhound», LoC PC 1 - 12024), «Лейпциг» (тронная речь 4 ноября 1813, GM ноябрь 1813; колокола Гастингса у Фарингтона, т. VII; Роулендсон «The two kings of terror», LoC PC 1 - 12093), «Вена» (экстренная газета 22 июня 1815 с донесением Веллингтона, GM т. LXXXV ч. I; Фарингтон узнаёт о Ватерлоо за завтраком, т. VIII; Тегг «Flogging, a naughty boy», LoC PC 1 - 12560). Код 2a925077, сайт 6ae3dc7a; тесты 2428 зелёные, проверка в браузере чистая.
 - **v238 (24 Dec 2026): ChronoGlobe — «Лейпциг» hears the Silesian levy of the armistice** (board N-88, lane «Ядро 1812 и параллели», Claude; code
   `02c69539`, docs `ef67c98f`). Glinka, July 1813: a house flies ribboned banners because its son is taken for a recruit, «Из этого дома берут в рекруты»; at
