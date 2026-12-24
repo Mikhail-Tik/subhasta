@@ -38,7 +38,7 @@ const before: Vignette = {
   people: [
     gunner('kulkov', [-1.55, -1.15], 88, 1.73, 22, once('Бомбардир Кульков, «молодой храбрый солдат». Товарищи любили его «за храбрость и добрые качества».', NOBODY + 'Любенков, с. 36—37. ' + COAT, LYU('36—37'))),
     officer, loader, third,
-    { id: 'baggovut', space: 'field', dress: 'general-1812', pose: 'stand', at: [8.6, -5.2], turn: 80, height: 1.76, years: 51,
+    { id: 'baggovut', space: 'field', dress: 'general-1812', pose: 'stand', at: [8.6, -5.2], turn: 80, height: 1.76, years: 51, wears: { hat: 'bicorne' },
       note: once('Генерал Карл Фёдорович Багговут, командир корпуса. Под Тарутином через полтора месяца его убьёт одним из первых ядер.', NOBODY + 'Любенков, с. 31: «прискакал к нам». Лошади здесь нет: он спешился — это наше.', LYU('31')) },
   ],
   tales: { stories: [
@@ -92,7 +92,7 @@ const after: Vignette = {
   things: [...before.things!, { kind: 'grave', at: [6.4, -3.4], turn: 90 }],
   people: [officer, loader, third,
     gunner('kanonir-4', [5.3, -4.5], -60, 1.69, 25, ours('Канонир без кивера: он только что рыл землю тесаком.', NOBODY + 'Любенков, с. 37: могилу рыли тесаками; этот человек — наш. ' + COAT, LYU('37'))),
-    { id: 'pekhotinets', space: 'field', dress: 'grenadier-1812', pose: 'stand', at: [5.9, 3.9], turn: 60, height: 1.72, years: 31,
+    { id: 'pekhotinets', space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [5.9, 3.9], turn: 60, height: 1.72, years: 31,
       note: once('Солдат, который отдал врагу последний хлеб. За Бородино он получил Георгия.', NOBODY + 'Любенков, с. 42—43: полка и имени он не называет.', LYU('42—43')) },
     { id: 'plennyi', space: 'field', dress: 'fr-guard-grenadier', pose: 'sit', at: [3.62, 2.62], turn: -110, height: 1.7, years: 26, wears: { hat: 'bare', kit: 'off', bound: ['arm'] },
       note: once('Пленный француз, раненный в этом бою. Он просил хлеба.', NOBODY + 'Любенков, с. 42—43: ему оторвало ногу. Этого мы не показываем: у фигуры перевязана рука. Мундир — синий с белыми отворотами, полк не назван.', LYU('42—43')) },
@@ -133,22 +133,22 @@ const after: Vignette = {
 /* ———— behind the northern flèche, from the first cannonade to the hour when Ney's men broke in ———— the zero is at the gorge; the guns and the ranks are the field's own ———— */
 const WAY: [number, number] = [0.65, -0.76], far = (d: number): [number, number] => [3 + WAY[0] * d, -5 + WAY[1] * d];
 const grenadier = (id: string, spot: [number, number], height: number, years: number, text = 'Гренадер сводной дивизии Воронцова.'): Figure =>
-  ({ id, space: 'field', dress: 'grenadier-1812', pose: 'stand', at: spot, turn: 90, height, years, note: ours(text, NOBODY + 'Богданович, с. 183: гренадерские батальоны стояли во флешах; этот человек — наш.', BOG) });
+  ({ id, space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: spot, turn: 90, height, years, note: ours(text, NOBODY + 'Богданович, с. 183: гренадерские батальоны стояли во флешах; этот человек — наш.', BOG) });
 const bearer = (id: string, spot: [number, number], height: number, years: number): Figure =>
-  ({ id, space: 'field', dress: 'militia-1812', pose: 'stand', at: spot, turn: -40, height, years, note: ours('Ратник Московского ополчения. Он уносит раненых.', NOBODY + 'Ермолов, с. 79: ополчение с пиками раздали по корпусам «для принятия раненых»; этот человек — наш.', ERM) });
+  ({ id, space: 'field', dress: 'militia-1812', pose: 'stand', at: spot, turn: -40, height, years, wears: { kit: 'off' }, note: ours('Ратник Московского ополчения. Он уносит раненых.', NOBODY + 'Ермолов, с. 79: ополчение с пиками раздали по корпусам «для принятия раненых»; этот человек — наш.', ERM) });
 const LITTER = 'Ермолов, с. 79. Шинель на двух пиках вместо носилок — наше предположение. ' + HERE;
 
 const fleches: Vignette = {
   id: 'borodino-fleches', at: { lat: 55.50834, lng: 35.82633 }, from: 6 * 60, to: 8 * 60,
   things: [{ kind: 'chest', at: [5.2, 5.6], turn: 100 }],
   people: [
-    { id: 'vorontsov', space: 'field', dress: 'general-1812', pose: 'stand', at: [4.4, 0.6], turn: 90, height: 1.8, years: 30,
+    { id: 'vorontsov', space: 'field', dress: 'general-1812', pose: 'stand', at: [4.4, 0.6], turn: 90, height: 1.8, years: 30, wears: { hat: 'bicorne' },
       note: once('Граф Михаил Семёнович Воронцов, 30 лет. Его гренадеры держат флеши. К концу восьмого часа он будет тяжело ранен штыком.', 'Богданович, с. 183. Лицо — по портрету мастерской Дау. ' + HERE, BOG) },
     grenadier('gren-1', [1.4, 1.5], 1.79, 34), grenadier('gren-2', [1.5, 2.5], 1.75, 23), grenadier('gren-3', [1.4, 3.5], 1.81, 41, 'Старый гренадер. Он крестится перед атакой.'),
     bearer('ratnik-1', far(0), 1.72, 36), bearer('ratnik-2', far(-2.15), 1.7, 44),
     gunner('podnoschik', [4.3, 5.1], 60, 1.7, 21, ours('Подносчик зарядов.', NOBODY + 'Богданович, с. 178: пушки полковника Богуславского стояли во флешах; этот человек — наш. ' + COAT, at('bogdanovich1859', 'с. 178'))),
   ],
-  borne: { by: ['ratnik-1', 'ratnik-2'], when: [0], who: { id: 'ranenyi', space: 'field', dress: 'grenadier-1812', pose: 'stand', at: [0, 0], turn: 0, height: 1.74, years: 28, wears: { hat: 'bare', kit: 'off', bound: ['head'] },
+  borne: { by: ['ratnik-1', 'ratnik-2'], when: [0], who: { id: 'ranenyi', space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [0, 0], turn: 0, height: 1.74, years: 28, wears: { hat: 'bare', kit: 'off', bound: ['head'] },
     note: ours('Раненый гренадер.', NOBODY + LITTER, ERM) } },
   tales: { stories: [
     { id: 'count', round: 96,

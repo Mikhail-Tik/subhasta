@@ -7,7 +7,7 @@
    seconds handed in, like the rest of the field. */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Doing, Figure } from '../types/sandbox';
+import type { Doing, Figure, Sourced as Note } from '../types/sandbox';
 import type { Tales } from '../core/stories';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
@@ -28,7 +28,7 @@ export interface Vignette {
   things?: { kind: 'gun' | 'chest' | 'grave'; at: [number, number]; turn: number }[];
 }
 /** the grounds that have such people */
-const PLACES: Readonly<Record<string, () => Promise<{ VIGNETTES: readonly Vignette[] }>>> = { borodino: () => import('../data/stories/borodino-1812') };
+const PLACES: Readonly<Record<string, () => Promise<{ VIGNETTES: readonly Vignette[]; SOURCES: readonly { id: string; title: string; url: string }[] }>>> = { borodino: () => import('../data/stories/borodino-1812') };
 
 /** how near (m) they are read, built, and drawn */
 const READ = 400, SEEN = 160, HEARD = 16;
@@ -41,6 +41,9 @@ export interface VignettesOptions {
 }
 /** What is said now, and where over the ground. */
 export interface Said { who: string; text: string; x: number; y: number; z: number }
+
+/** One within reach of the eye. */
+export interface Near { id: string; note: Note; at: Doing | null; x: number; y: number; z: number; tall: number; d: number }
 
 const PARS = /* glsl */ `
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
@@ -71,7 +74,7 @@ const wornMaterial = (light: Record<string, THREE.IUniform>): THREE.ShaderMateri
       base *= .8 + .32 * worn + .1 * (streak - .5) * (1. - metal);
       base = mix(base, vec3(.42, .37, .29), (1. - metal) * smoothstep(.66, .8, worn) * .35);
       /* dust: thick at the ground, thin at the axle, and on whatever lies face up */
-      float dust = clamp(exp(-max(vP.y, 0.) * 2.4) * .75 + max(n.y, 0.) * .16, 0., 1.) * (.55 + .6 * worn);
+      float dust = clamp(exp(-max(vW.y - groundUnder(vW.xz), 0.) * 2.4) * .75 + max(n.y, 0.) * .16, 0., 1.) * (.55 + .6 * worn);
       base = mix(base, vec3(.37, .305, .225), dust * mix(1., .55, metal));
       float shine = metal * (1. - dust) * (.16 + .5 * pow(max(dot(n, normalize(uSun + e)), 0.), 24.) + .22 * max(reflect(-e, n).y, 0.));
       ${MAIN.replace('base * 1.08', 'base')}
@@ -111,7 +114,7 @@ function thing(kind: NonNullable<Vignette['things']>[number]['kind']): THREE.Buf
   if (kind === 'gun') {
     /* the iron hoop on the rim of a wheel */
     const tyre = (x: number, y: number, z: number): boolean => Math.abs(Math.abs(x) - 0.74) < 0.06 && (Math.hypot(y - 0.73, z) > 0.718 || Math.hypot(y - 0.62, z - 7.5) > 0.606 && z > 5);
-    const q = gun('light'), part = q.getAttribute('part'), idx = q.index!, pos: number[] = [], nrm: number[] = [], col: number[] = [], shine: number[] = [], a = q.getAttribute('position'), b = q.getAttribute('normal'), c = new THREE.Color();
+    const q = gun('light', false, true), part = q.getAttribute('part'), idx = q.index!, pos: number[] = [], nrm: number[] = [], col: number[] = [], shine: number[] = [], a = q.getAttribute('position'), b = q.getAttribute('normal'), c = new THREE.Color();
     for (let i = 0; i < idx.count; i += 3) {
       const three = [0, 1, 2].map((k) => idx.getX(i + k));
       if (three.some((v) => part.getX(v) === P.flash)) continue;
@@ -132,7 +135,7 @@ function thing(kind: NonNullable<Vignette['things']>[number]['kind']): THREE.Buf
   return mergeGeometries([paint(mound, 0x4e3d2c), box(0.05, 0.95, 0.045, 0, 0.42, -0.98, 0x8a7350, WOOD, 0.05), box(0.4, 0.035, 0.03, -0.03, 0.74, -0.98, 0x9a835c, WOOD, -0.09)])!;
 }
 
-/** the litter: two pikes and a grey greatcoat between them, sunk under a man's weight or slack without; a pike's length along z, the head end at −z */
+/** the litter: two pikes and a grey greatcoat between them, sunk under a man's weight or slack without; a pike's length along z, the head end at +z */
 function litter(loaded: boolean): THREE.BufferGeometry {
   const paint = (g: THREE.BufferGeometry, colour: number): THREE.BufferGeometry => { const n = g.getAttribute('position').count, c = new THREE.Color(colour).convertLinearToSRGB(), col = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aKind', new THREE.Float32BufferAttribute(new Float32Array(n).fill(WOOD), 1)); g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; };
@@ -145,7 +148,7 @@ function litter(loaded: boolean): THREE.BufferGeometry {
   const parts = [paint(cloth, 0x76726a), pole(-0.27), pole(0.27)];
   if (loaded) { const over = new THREE.PlaneGeometry(1, 0.95, 20, 20).rotateX(-Math.PI / 2), o = over.getAttribute('position');
     /* a second coat over the legs */
-    for (let i = 0; i < o.count; i++) { const u = o.getX(i) * 2, z = o.getZ(i); o.setXYZ(i, u * 0.3, 0.155 - 0.2 * Math.abs(u) ** 2.4 + 0.02 * Math.sin(u * 9 + z * 6) + 0.03 * Math.cos(u * Math.PI * 2) * (0.5 + z), z + 0.42 + 0.02 * Math.sin(u * 8)); }
+    for (let i = 0; i < o.count; i++) { const u = o.getX(i) * 2, z = o.getZ(i); o.setXYZ(i, u * 0.3, 0.155 - 0.2 * Math.abs(u) ** 2.4 + 0.02 * Math.sin(u * 9 + z * 6) + 0.03 * Math.cos(u * Math.PI * 2) * (0.5 + z), z - 0.42 + 0.02 * Math.sin(u * 8)); }
     over.computeVertexNormals(); parts.push(paint(over, 0x6a665e)); }
   return mergeGeometries(parts)!;
 }
@@ -157,18 +160,21 @@ export class Vignettes {
   private list: readonly Vignette[] | null = null;
   private readonly stands = new Map<string, Stand>();
   private asked = false; private dead = false;
+  /** the spot the ranks leave free for those who are near now (crowd.ts `uAway`) */
+  readonly room = new THREE.Vector3();
   constructor(private readonly o: VignettesOptions) { this.group.name = 'Люди рядом'; }
   static has(battle: string): boolean { return battle in PLACES; }
 
   /** `t`: the seconds their doings go by; `minute`: the hour of the battle. */
   update(t: number, minute: number, eye: THREE.Vector3): void {
-    if (!this.asked) { this.asked = true; void PLACES[this.o.battle]?.().then((m) => { if (!this.dead) this.list = m.VIGNETTES; }); }
+    if (!this.asked) { this.asked = true; void PLACES[this.o.battle]?.().then((m) => { if (!this.dead) { this.list = m.VIGNETTES; this.books = new Map(m.SOURCES.map((s) => [s.id, s])); } }); }
+    this.room.z = 0; let nearest = SEEN;
     for (const v of this.list ?? []) {
       const p = this.o.toLocal(v.at.lat, v.at.lng), far = Math.hypot(p.x - eye.x, p.z - eye.z, Math.max(0, eye.y - this.o.heightAt(p.x, p.z) - 40)), here = minute >= v.from && minute < v.to;
       const s = this.stands.get(v.id);
       if (!s) { if (here && far < READ) void this.build(v, p); continue; }
       s.mesh.visible = here && far < SEEN;
-      if (s.mesh.visible) s.update(t);
+      if (s.mesh.visible) { s.update(t); if (far < nearest) { nearest = far; this.room.set(p.x + 2, p.z + 1, 8.5); } }
     }
   }
   /** the words being said within hearing of the eye, the nearest first */
@@ -181,6 +187,24 @@ export class Vignettes {
     }
     return out.sort((a, b) => a.d - b.d);
   }
+  private books = new Map<string, { title: string; url: string }>();
+  /** those who stand near enough to be spoken of, with what each is at */
+  near(t: number, eye: THREE.Vector3): Near[] {
+    const out: Near[] = [];
+    for (const s of this.stands.values()) if (s.mesh.visible) for (const f of s.people) {
+      const q = this.placeAt!(f, t), x = s.x + q.x, z = s.z + q.z, d = Math.hypot(x - eye.x, z - eye.z);
+      if (d < HEARD) out.push({ id: f.id, note: f.note!, at: s.now(t).find((n) => n.f === f)?.d ?? null, x, y: this.o.heightAt(x, z), z, tall: f.height ?? 1.7, d });
+    }
+    return out;
+  }
+  /** what the small story about `id` tells */
+  tale(id: string): { id: string; tells: Note } | null {
+    for (const s of this.stands.values()) if (s.mesh.visible) { const q = s.v.tales.stories.find((k) => k.cast[id]); if (q) return { id: `${s.v.id}/${q.id}`, tells: q.tells }; }
+    return null;
+  }
+  /** where a note is read: the book and the page, with the book's address */
+  cites(n: Note): { text: string; url: string }[] { return n.provenance.flatMap((p) => { const b = this.books.get(p.sourceId); return b ? [{ text: `${b.title}. ${p.citationDetail ?? ''}`.trim(), url: b.url }] : []; }); }
+  private placeAt: ((f: Figure, t: number) => { x: number; z: number }) | null = null;
   private building = new Set<string>();
   private stuff: THREE.ShaderMaterial | null = null; private dark: THREE.ShaderMaterial | null = null;
   private async build(v: Vignette, p: { x: number; z: number }): Promise<void> {
@@ -188,6 +212,7 @@ export class Vignettes {
     this.building.add(v.id);
     const [{ buildPeople }, { withStories }, { beatAt, placeAt }] = await Promise.all([import('./room/people'), import('../core/stories'), import('./room/gait')]);
     if (this.dead) return;
+    this.placeAt = placeAt;
     const people = withStories({ id: v.id, people: v.people } as Parameters<typeof withStories>[0], v.tales).people ?? [];
     const built = buildPeople(people, { year: this.o.year, scene: v.id, field: { uniforms: this.o.light, pars: PARS, main: MAIN, heightAt: (x, z) => this.o.heightAt(p.x + x, p.z + z) } });
     if (!built) return;
@@ -212,8 +237,8 @@ export class Vignettes {
     const pair = load ? load.by.map((id) => people.find((f) => f.id === id)!) : [];
     if (load && lying) {
       /* laid along the litter: the head to the bearer behind, a man's length centred on it */
-      lying.mesh.rotation.x = -Math.PI / 2; lying.mesh.position.set(0, -0.06, -0.86); const turned = new THREE.Group(); turned.rotation.y = Math.PI; turned.add(lying.mesh); lying.update(3, load.who.space, new Set());
-      raft.add(turned, ...bed); built.mesh.add(raft); for (const m of bed) { made.push(m); m.frustumCulled = false; }
+      lying.mesh.rotation.x = Math.PI / 2; lying.mesh.position.set(0, -0.02, -0.88); lying.update(3, load.who.space, new Set());
+      raft.add(lying.mesh, ...bed); built.mesh.add(raft); for (const m of bed) { made.push(m); m.frustumCulled = false; }
     }
     const carry = (t: number): void => {
       if (!load || !lying) return;

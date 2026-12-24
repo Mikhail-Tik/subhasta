@@ -207,7 +207,7 @@ export const LIKENESSES: readonly Likeness[] = [
     /* a young long face with an even jaw and a rounded chin, a straight nose, a small mouth with a full lower lip, dark straight brows low over light eyes; wavy fair-brown hair
        combed forward from the crown, short whiskers */
     face: { wide: 0.98, long: 1.05, jaw: 0.98, chin: 0.35, noseLen: 1.05, hook: 0, noseW: 0.96, lips: 1, mouth: 0.9, eyeSize: 1.05, lid: 0.2, browH: -0.1, browThick: 1.1, forehead: 0.35, cheek: 0.35 },
-    hair: { colour: 0x7a6248, grey: 0, volume: 0.6, curl: 0.45, fringe: 0.35, burn: 0.4, burnW: 0.05 },
+    hair: { colour: 0x5c4a38, grey: 0, volume: 0.6, curl: 0.45, fringe: 0.35, burn: 0.4, burnW: 0.05 },
     eyes: 0x6a7680,
     basis: 'По портрету мастерской Дау из Военной галереи: длинное ровное лицо, прямой нос, волнистые русые волосы. Портрет позже 1812 года; рост и цвет глаз — оценка.',
     sources: [{ kind: 'portrait', text: `Светлейший князь М. С. Воронцов; ${GALLERY}, № 51, с. 13`, url: gallery(50), grade: 'V' }],

@@ -362,7 +362,9 @@ export type Dress =
   /* 2.12: a warrior of the Moscow militia of 1812 (Viskovatov, part 18; the Statute of 15 July 1812) */
   | 'militia-1812'
   /* 2.13: a gunner and an officer of the Guard horse artillery, 1812 (Viskovatov, part 16, p. 19; plates 2189, 2190) */
-  | 'guard-horse-gunner-1812' | 'guard-horse-officer-1812';
+  | 'guard-horse-gunner-1812' | 'guard-horse-officer-1812'
+  /* 2.32: the same grenadier in his coat, as he stood in battle (Viskovatov, part 10, pp. 196, 209) */
+  | 'grenadier-coat-1812';
 
 /** 2.8: the things a figure can carry. */
 export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' | 'firewood' | 'buckets'
@@ -417,7 +419,8 @@ export interface Wears {
   coat?: 'overcoat' | 'poddyovka' | 'tulup' | 'shuba' | 'salop';
   /** its colour, hex; the fur or lamb of its collar */
   color?: number; fur?: number;
-  hat?: 'bare' | 'cap' | 'peakcap' | 'lamb' | 'furcap' | 'bowler' | 'tophat' | 'shawl' | 'kerchief' | 'forage';
+  hat?: 'bare' | 'cap' | 'peakcap' | 'lamb' | 'furcap' | 'bowler' | 'tophat' | 'shawl' | 'kerchief' | 'forage'
+    /* 2.32: a two-cornered hat, on one whose dress is bareheaded in a room */ | 'bicorne';
   hatColor?: number;
   /** wadded mittens or gloves; felt boots; 2.22: leather boots in place of the shoes or the bast shoes of the dress; 2.31: barefoot */
   hands?: 'mittens' | 'gloves'; feet?: 'valenki' | 'boots' | 'bare';

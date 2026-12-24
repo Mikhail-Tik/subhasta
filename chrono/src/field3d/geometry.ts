@@ -984,7 +984,7 @@ export const TEAM = [LIMBER + 2.6, LIMBER + 5.5] as const;
  *  `ru-12pdr-medium-1805`: 4.76 in, 16½ calibres long; `ru-6pdr-1805`: 3.76 in, 17 calibres); the height and the length of the whole are
  *  the museum's for a Gribeauval 12-pounder on its carriage (1.50 × 2.30 m); the rest of the carriage and the limber are a scheme. `far`: the
  *  same silhouette in fewer faces, for the batteries beyond GUN_NEAR of field3d/crowd.ts. */
-export function gun(calibre: 'heavy' | 'light', far = false): THREE.InstancedBufferGeometry {
+export function gun(calibre: 'heavy' | 'light', far = false, close = false): THREE.InstancedBufferGeometry {
   const b = new Builder(), heavy = calibre === 'heavy', bore = heavy ? 4.76 * 0.0254 : 3.76 * 0.0254, long = bore * (heavy ? 16.5 : 17), y = GUN.axis;
   /* the barrel: the breech ring, two reinforces and the chase, each a step thinner, the swell of the muzzle and the bore */
   const back = 0.43 * long - 0.05, z = (t: number): number => back - long * t;
@@ -1014,12 +1014,12 @@ export function gun(calibre: 'heavy' | 'light', far = false): THREE.InstancedBuf
   b.cap([0, 0.2, 1.78], [0, 0.62, 2.5], 0.028, 0.02, B.carriage, P.wood, 6, 1);                                             // the handspike in the trail (правило)
   b.box(1.2, 0.12, 0.12, [0, GUN.wheel, 0], B.carriage, P.wood).box(1.72, 0.06, 0.06, [0, GUN.wheel, 0], B.carriage, P.steel);   // the axle tree and its iron
   if (!far) b.lathe([[0.4, 0.09, 0.09, 0.0], [0.62, 0.115, 0.115, 0.0]], half + thick + 0.16, B.carriage, P.wood, 8, false, true).lathe([[0.55, 0.114, 0.114], [0.58, 0.117, 0.117]], half + thick + 0.16, B.carriage, P.steel, 8, false, false);   // the bucket under it
-  for (const s of [-1, 1]) b.spoked(0.63, GUN.wheel, 0.075, 0.05, [GUN.track * s, GUN.wheel, 0], B.wheel, far ? 14 : 24, 12, far ? 4 : 8);
+  for (const s of [-1, 1]) b.spoked(0.63, GUN.wheel, 0.075, 0.05, [GUN.track * s, GUN.wheel, 0], B.wheel, far ? 14 : close ? 64 : 24, 12, far ? 4 : close ? 16 : 8);
   /* the limber behind it, turned away from the enemy: two lower wheels, the axle, the ammunition chest with its pitched lid, the pole (its
      team of four horses is drawn by the crowd as horses, field3d/crowd.ts 'team'; the limber and the team are a scheme: the package does
      not describe them) */
   const lz = LIMBER;
-  for (const s of [-1, 1]) b.spoked(0.53, GUN.low, 0.07, 0.045, [GUN.track * s, GUN.low, lz], B.lwheel, far ? 12 : 20, 10, far ? 4 : 8);
+  for (const s of [-1, 1]) b.spoked(0.53, GUN.low, 0.07, 0.045, [GUN.track * s, GUN.low, lz], B.lwheel, far ? 12 : close ? 56 : 20, 10, far ? 4 : close ? 16 : 8);
   b.box(1.2, 0.11, 0.11, [0, GUN.low, lz], B.carriage, P.wood).box(1.7, 0.055, 0.055, [0, GUN.low, lz], B.carriage, P.steel);
   for (const s of [-1, 1]) b.box(0.07, 0.09, 1.5, [s * 0.3, 0.76, lz + 0.25], B.carriage, P.wood);
   const chest = (q: number): [V3, V3, V3, V3] => [[-0.44, 0.81, lz + q], [0.44, 0.81, lz + q], [0.44, 1.2, lz + q], [-0.44, 1.2, lz + q]];

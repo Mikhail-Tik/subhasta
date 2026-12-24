@@ -84,7 +84,7 @@ export interface DressSpec {
 /** The years of those who wear a dress, a part of a life from … to … (0 — twenty, 1 — seventy): the hair greys and goes back from the
  *  brow with them, the face folds, some grow stout. A dress not named here is worn by people as they were: their hair is the dress's. */
 const YEARS: Partial<Record<Dress, readonly [number, number]>> = {
-  'general-1812': [0.14, 1], 'fr-general': [0.3, 0.95], 'guard-horse-officer-1812': [0.05, 0.4], 'grenadier-1812': [0, 0.3], 'guard-horse-gunner-1812': [0, 0.3],
+  'general-1812': [0.14, 1], 'fr-general': [0.3, 0.95], 'guard-horse-officer-1812': [0.05, 0.4], 'grenadier-1812': [0, 0.3], 'grenadier-coat-1812': [0, 0.3], 'guard-horse-gunner-1812': [0, 0.3],
   'fr-guard-grenadier': [0.2, 0.5], 'militia-1812': [0, 0.62], 'peasant-18c': [0, 0.8], 'peasant-19c': [0, 0.85], 'worker-19c': [0, 0.7], 'worker-1917': [0, 0.7],
   'greatcoat-1917': [0, 0.4], 'suit-1917': [0.05, 0.75], 'rus-man': [0, 0.8], 'novgorod-merchant': [0.15, 0.95], 'hanse-merchant': [0.15, 0.95],
   'roman-toga': [0.15, 0.95], 'roman-tunic': [0, 0.7], 'urartian-court': [0.15, 0.85], 'urartian-worker': [0, 0.6],
@@ -218,6 +218,9 @@ export const DRESSES: Record<Dress, DressSpec> = {
      with its bayonet (plate 1314, 1809; the decree of 1 Nov 1807 on the red collars, p. 209) */
   'general-1812': { palette: [0x1b2c23, 0xe9e5db, 0xc9a24a], facing: 0xa3302a, tailSpan: 0.5, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x4a3a2e, extras: ['tails', 'buttons', 'standcollar', 'epaulettes', 'bullion', 'scarf', 'sword', 'jackboots'] },
   'grenadier-1812': { palette: [0x8e897c, 0xe6e0d2, 0xb89a4c], facing: 0xa3302a, hem: 'calf', flare: 0.07, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'kiver', hair: 0x4a3626, extras: ['buttons', 'standcollar', 'straps', 'crossbelts', 'knapsack', 'musket', 'boots', 'moustache'] },
+  /* 2.32: the same man without the greatcoat (the 1812 cartridge's record ru-grenadier-1807: Viskovatov, part 10, pp. 196, 209): the dark-green double-breasted coat
+     with brass buttons, red collar, cuffs and straps, red turnbacks; white trousers of the summer */
+  'grenadier-coat-1812': { palette: [0x1f3a2a, 0xe6e0d2, 0xb89a4c], facing: 0xa3302a, strap: 0xa3302a, tailSpan: 0.24, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'kiver', hair: 0x4a3626, extras: ['tails', 'doublebreast', 'standcollar', 'straps', 'crossbelts', 'knapsack', 'musket', 'boots', 'moustache'] },
   /* 2.12: a warrior of the Moscow militia, 1812 (Viskovatov, part 18, «Временное внутреннее ополчение 1812 года»; the Statute of the
      Moscow military force of 15 July 1812; plates 2527–2528): the grey kaftan of peasant cloth to the knee, wide enough for a sheepskin
      under it, a sash, long trousers into Russian boots, the cloth cap with the brass cross «во знамение: „За Веру и Царя“», the sheepskin
@@ -249,7 +252,7 @@ export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19
 
 /* ———— 2.19: what is worn over a dress in the cold ———— */
 const COAT_COLOR: Record<NonNullable<Wears['coat']>, number> = { overcoat: 0x2b2a2c, poddyovka: 0x23252c, tulup: 0x8c6b48, shuba: 0x2c2422, salop: 0x3a3036 };
-const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief', forage: 'forage' };
+const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief', forage: 'forage', bicorne: 'bicorne' };
 /** H-22: a gentleman of the first half of the century, by his coat or the sabre at his side, goes shaven */
 export const goesShaven = (f: Pick<Figure, 'dress' | 'wears'>, year: number): boolean => year > 1700 && year < 1850 && (f.dress === 'frockcoat-19c' || !!f.wears?.sabre);
 /** the hat a figure has on, the one put on over its dress included */
