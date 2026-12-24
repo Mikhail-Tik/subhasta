@@ -29,8 +29,9 @@ import { angle, habit, placeAt } from './gait';
 export type Manner = 'ranks' | 'devout' | 'asleep' | 'person' | 'busy' | 'ease' | 'passer' | 'seated' | 'idle';
 
 /** Where the viewer stands: on the plan of the scene (x east, z south, metres), in which space, which spaces are drawn with it,
- *  and whether they are on their feet (in flight or on the way in no one sees them). */
-export interface Viewer { x: number; z: number; space: string; open: ReadonlySet<string>; afoot: boolean }
+ *  and whether they are on their feet (in flight or on the way in no one sees them); how they move, metres a second on the plan
+ *  (none given: they stand). */
+export interface Viewer { x: number; z: number; space: string; open: ReadonlySet<string>; afoot: boolean; vx?: number; vz?: number }
 
 /** What the scene knows of a figure that the figure's record does not say by itself. */
 export interface Rules {
@@ -174,7 +175,32 @@ export function blend(own: Regard, to: { yaw: number; pitch: number; chest: numb
   return { yaw: (keep * own.yaw + k * to.yaw) / hold, pitch: (keep * own.pitch + k * to.pitch) / hold, chest: (keep * own.chest + k * to.chest) / hold, hold };
 }
 
-interface Mind { round: Round | null; ways: Map<Doing | null, Way>; in: boolean; since: number; k: number; last: number; yaw: number; pitch: number }
+/** Who gives way to the viewer (F-35): one who walks by and one who stands at leisure. Not a rank or a sentry, not one who sits,
+ *  works, prays or sleeps, not one in a talk, not a named person at the act the document gives them. */
+export const givesWay = (m: Manner): boolean => m === 'passer' || m === 'idle';
+/** the viewer is on their way at this pace or more (m/s); one in the way is one within `CLEAR` of the line of that way (m) and
+ *  no farther ahead than `AHEAD`; one steps till `ROOM` from the line, by no more than `STEP` */
+const PACE = 0.25, CLEAR = 0.55, AHEAD = 2.4, ROOM = 0.75, STEP = 0.6;
+/** once aside, one stays there till the viewer is this far off (m) or has gone by; and is back in place this long after (s) */
+const LET_BY = AHEAD + 0.6, GONE_BY = 0.4, BACK = 1.2;
+/** Where one who stands at `p` steps to let the viewer by: across the viewer's way, to the side one is already on, far enough to
+ *  leave the way free. Null — the viewer stands, or goes another way, or is not near yet. Metres on the plan. */
+export function stepAside(p: { x: number; z: number }, v: Pick<Viewer, 'x' | 'z' | 'vx' | 'vz'>): { dx: number; dz: number } | null {
+  const vx = v.vx ?? 0, vz = v.vz ?? 0, pace = Math.hypot(vx, vz);
+  if (pace < PACE) return null;
+  const ux = vx / pace, uz = vz / pace, rx = p.x - v.x, rz = p.z - v.z, ahead = rx * ux + rz * uz;
+  if (ahead < 0.2 || ahead > AHEAD) return null;
+  /* across the way: its left-hand normal (−uz, ux) */
+  const side = -rx * uz + rz * ux;
+  if (Math.abs(side) > CLEAR) return null;
+  const by = clamp((side >= 0 ? ROOM : -ROOM) - side, -STEP, STEP);
+  return { dx: -uz * by, dz: ux * by };
+}
+/** A step aside as the scene keeps it: where to, the scene's second it was decided at, and the second the way back began (null —
+ *  still aside). The gait makes steps of it (gait.ts, lane L); heed.ts only says who, where and when. */
+export interface Aside { dx: number; dz: number; out: number; back: number | null }
+
+interface Mind { round: Round | null; ways: Map<Doing | null, Way>; in: boolean; since: number; k: number; last: number; yaw: number; pitch: number; aside: Aside | null }
 
 export interface Heed {
   /** where the viewer stands this frame; null — no one is there to notice */
@@ -185,6 +211,8 @@ export interface Heed {
   way(f: Figure, t?: number): Way;
   /** how far a figure attends to the viewer now, 0..1 */
   attention(id: string): number;
+  /** the step aside a figure has taken to let the viewer by, or is coming back from; null — it is at its place */
+  aside(id: string): Aside | null;
 }
 
 export function createHeed(rules: Rules): Heed {
@@ -192,7 +220,7 @@ export function createHeed(rules: Rules): Heed {
   let viewer: Viewer | null = null;
   const mind = (f: Figure): Mind => {
     let m = minds.get(f.id);
-    if (!m) minds.set(f.id, (m = { round: roundOf(f), ways: new Map(), in: false, since: 0, k: 0, last: NaN, yaw: 0, pitch: 0 }));
+    if (!m) minds.set(f.id, (m = { round: roundOf(f), ways: new Map(), in: false, since: 0, k: 0, last: NaN, yaw: 0, pitch: 0, aside: null }));
     return m;
   };
   /* the way of this minute: by the doing the figure is at now (each doing's way is made once) */
@@ -211,6 +239,7 @@ export function createHeed(rules: Rules): Heed {
     see(v) { viewer = v; },
     way: (f, t = 0) => wayAt(f, mind(f), t),
     attention: (id) => { const m = minds.get(id); return m ? smooth(m.k) * (shares.get(id) ?? 1) : 0; },
+    aside: (id) => minds.get(id)?.aside ?? null,
     look(f, own, t) {
       const m = mind(f), w = wayAt(f, m, t), v = viewer;
       shares.set(f.id, w.share);
@@ -219,8 +248,16 @@ export function createHeed(rules: Rules): Heed {
       m.last = t;
       if (!(dt > 0)) dt = 0; else if (dt > 0.25) dt = 0.25;
       let want = 0;
+      /* back at one's place a moment after the way back began: a new step may be taken then */
+      if (m.aside && m.aside.back !== null && (t - m.aside.back > BACK || t < m.aside.out)) m.aside = null;
       if (v && v.afoot && w.share > 0 && (f.space === v.space || v.open.has(f.space))) {
         const p = placeAt(f, t), dx = v.x - p.x, dz = v.z - p.z, far = Math.hypot(dx, dz);
+        /* in the viewer's way: a step to the side, kept till they have gone by or are well off */
+        if (!m.aside) { const s = givesWay(w.manner) ? stepAside(p, v) : null; if (s) m.aside = { ...s, out: t, back: null }; }
+        else if (m.aside.back === null) {
+          const pace = Math.hypot(v.vx ?? 0, v.vz ?? 0), ahead = pace < PACE ? 1 : (-dx * (v.vx ?? 0) - dz * (v.vz ?? 0)) / pace;
+          if (far > LET_BY || ahead < -GONE_BY) m.aside.back = t;
+        }
         const to = far > CLOSE ? angle(p.heading, Math.atan2(-dx, -dz)) : m.yaw;
         const reach = w.reach * (Math.abs(to) > BEHIND ? HEARD : 1) * (m.in ? KEPT : 1);
         if (far < reach) {
@@ -230,7 +267,7 @@ export function createHeed(rules: Rules): Heed {
           m.yaw = clamp(to, -w.neck, w.neck);
           m.pitch = clamp(Math.atan2(EYE - eyeOf(f), Math.max(far, CLOSE)), -LIFT, LIFT) + bowing(w, age);
         } else m.in = false;
-      } else m.in = false;
+      } else { m.in = false; if (m.aside && m.aside.back === null) m.aside.back = t; }
       m.k += clamp(want - m.k, -dt / w.fall, dt / w.rise);
       const k = smooth(m.k) * w.share;
       if (k < 1e-4) return own;

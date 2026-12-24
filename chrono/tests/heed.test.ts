@@ -7,7 +7,7 @@ import type { Figure, RoomScene } from '../src/types/sandbox';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { placeAt } from '../src/field3d/room/gait';
 import { NECK, regards, type Regard } from '../src/field3d/room/regard';
-import { attending, blend, bowing, createHeed, doingAt, heedIn, heedLine, heeds, mannerOf, UNHEEDING, wayOf, type Viewer } from '../src/field3d/room/heed';
+import { attending, blend, bowing, createHeed, doingAt, givesWay, heedIn, heedLine, heeds, mannerOf, stepAside, UNHEEDING, wayOf, type Viewer } from '../src/field3d/room/heed';
 import { DRESSES, SEAT } from '../src/field3d/room/people';
 import { likenessOf } from '../src/field3d/room/likeness';
 import { busy } from '../src/field3d/room/acts';
@@ -337,7 +337,8 @@ describe('through regard.ts and in the scenes', () => {
     /* under arms by the engine's own rule (people.ts): a musket in the dress, or a rifle in the first doing of one who does not sit */
     expect(src('field3d/room/people.ts')).toMatch(/const hasRifle = \(f: Figure\): boolean => f\.does\?\.\[0\]\?\.holds === 'rifle' && f\.pose !== 'sit';/);
     expect(src('field3d/room/people.ts')).toMatch(/const armed = \(f: Figure\): boolean => DRESSES\[f\.dress\]\.extras\.includes\('musket'\) \|\| hasRifle\(f\)/);
-    expect(index).toMatch(/heed\?\.see\(\{ x: camera\.position\.x, z: camera\.position\.z, space: state\.space, open: drawn, afoot: !eye\.flying && !eye\.arriving && !inHand \}\);\s+if \(people\) people\.update\(seconds, state\.space, drawn\);/);
+    expect(index).toMatch(/const x = camera\.position\.x, z = camera\.position\.z, afoot = !eye\.flying && !eye\.arriving && !inHand;/);
+    expect(index).toMatch(/heed\.see\(\{ x, z, space: state\.space, open: drawn, afoot, vx: went\.vx, vz: went\.vz \}\);\s+\}\s+if \(people\) people\.update\(seconds, state\.space, drawn\);/);
     expect(index).toMatch(/function dispose\(\) \{[\s\S]{0,400}heedIn\(null\);/);
     /* and anyone may ask the scene how far a figure attends — or the most attentive of them — without touching its people */
     expect(index).toMatch(/attending: \(id\?: string\) => \{\s+if \(!heed\) return 0;/);
@@ -435,5 +436,82 @@ describe('every figure of every scene, with the viewer two paces before it', () 
     for (const m of ['ranks', 'devout', 'person', 'busy', 'ease', 'passer', 'seated', 'idle']) expect(seen[m] ?? 0, m).toBeGreaterThan(0);
     expect(turned).toBeGreaterThan(350);
     expect(turned).toBeGreaterThan(kept * 4);
+  });
+});
+
+describe('giving way to the viewer (F-35): who, where and when — the steps are the gait\'s', () => {
+  it('one who walks by and one who stands at leisure give way; a rank, a sentry, one who sits, works, prays, talks or is named do not', () => {
+    expect(givesWay('passer')).toBe(true); expect(givesWay('idle')).toBe(true);
+    for (const m of ['ranks', 'devout', 'asleep', 'person', 'busy', 'ease', 'seated'] as const) expect(givesWay(m), m).toBe(false);
+  });
+
+  it('a step across the viewer\'s way, to the side one is already on, far enough to leave the way free and no farther than a step', () => {
+    /* the viewer walks north (−z) at a pace; one stands two metres before them, a hand to the right of their line */
+    const going = { x: 0, z: 0, vx: 0, vz: -1.2 };
+    const right = stepAside({ x: 0.15, z: -2 }, going)!;
+    expect(right.dz).toBeCloseTo(0, 9);          /* straight across the way */
+    expect(right.dx).toBeCloseTo(0.6, 9);          /* to the right, where he already is: the whole step, the line is 0,75 m off */
+    const left = stepAside({ x: -0.4, z: -2 }, going)!;
+    expect(left.dx).toBeCloseTo(-0.35, 9);          /* to the left, just to 0,75 m from the line */
+    /* whichever way the viewer goes: east at a pace, one before them a little to the north */
+    const east = stepAside({ x: 1.5, z: -0.2 }, { x: 0, z: 0, vx: 1, vz: 0 })!;
+    expect(east.dx).toBeCloseTo(0, 9); expect(east.dz).toBeCloseTo(-0.55, 9);
+    for (const s of [right, left, east]) expect(Math.hypot(s.dx, s.dz)).toBeLessThanOrEqual(0.6 + 1e-9);
+  });
+
+  it('no step when the viewer stands, goes another way, is not near yet or has passed, or when one is clear of the way already', () => {
+    expect(stepAside({ x: 0, z: -2 }, { x: 0, z: 0 })).toBeNull();
+    expect(stepAside({ x: 0, z: -2 }, { x: 0, z: 0, vx: 0, vz: -0.1 })).toBeNull();          /* barely moving */
+    expect(stepAside({ x: 0, z: -2 }, { x: 0, z: 0, vx: 0, vz: 1.2 })).toBeNull();           /* walking away */
+    expect(stepAside({ x: 0, z: -3 }, { x: 0, z: 0, vx: 0, vz: -1.2 })).toBeNull();          /* three metres off: not yet */
+    expect(stepAside({ x: 0.7, z: -2 }, { x: 0, z: 0, vx: 0, vz: -1.2 })).toBeNull();        /* beside the way, not in it */
+    expect(stepAside({ x: 0, z: 0.5 }, { x: 0, z: 0, vx: 0, vz: -1.2 })).toBeNull();         /* behind the viewer */
+  });
+
+  it('the host steps aside when walked at, stays there while the viewer passes, and the way back begins when they have gone by', () => {
+    const h = createHeed(rules), f = man('host', 0, -3);
+    expect(h.aside('host')).toBeNull();
+    /* the viewer walks north at 1,2 m/s, from three metres south of him, right at him */
+    let t = 0, z = 0;
+    const walk = (to: number): void => { for (; z > to; z -= 1.2 / 30, t += 1 / 30) { h.see(at(0.1, z, { vx: 0, vz: -1.2 })); h.look(f, FREE, t); } };
+    walk(-0.5);
+    expect(h.aside('host')).toBeNull();          /* two and a half metres off: not in the way yet */
+    walk(-1.2);
+    const a = h.aside('host')!;
+    expect(a).toBeTruthy(); expect(a.back).toBeNull();
+    expect(a.dx).toBeLessThan(-0.5); expect(a.dz).toBeCloseTo(0, 9);          /* to his side of the line (the viewer goes a hand to the east of him) */
+    expect(a.out).toBeGreaterThan(0.4); expect(a.out).toBeLessThan(1.1);
+    walk(-3.2);
+    expect(h.aside('host')).toBe(a); expect(a.back).toBeNull();          /* abreast of him: still aside, the same step */
+    walk(-3.6);
+    expect(a.back).not.toBeNull();          /* gone by: back to his place */
+    const back = a.back!;
+    walk(-3.6 - 1.2 * 1.3);
+    expect(back).toBeGreaterThan(a.out);
+    expect(h.aside('host')).toBeNull();          /* and there he is again */
+  });
+
+  it('a sentry and one who sits stay where they are; a viewer who stops before someone moves no one', () => {
+    for (const f of [man('sentry', 0, -3, { dress: 'grenadier-1812' }), man('sitter', 0, -3, { pose: 'sit' }), man('smith', 0, -3, { pose: 'work' })]) {
+      const h = createHeed(rules);
+      for (let t = 0, z = 0; z > -2.5; z -= 1.2 / 30, t += 1 / 30) { h.see(at(0, z, { vx: 0, vz: -1.2 })); h.look(f, FREE, t); }
+      expect(h.aside(f.id), f.id).toBeNull();
+    }
+    const h = createHeed(rules), f = man('host', 0, -3);
+    for (let t = 0; t < 5; t += 1 / 30) { h.see(at(0, -1.6)); h.look(f, FREE, t); }
+    expect(h.aside('host')).toBeNull();
+    /* and one who has stepped aside comes back when the viewer takes to the air */
+    const h2 = createHeed(rules);
+    let t = 0;
+    for (let z = 0; z > -1.5; z -= 1.2 / 30, t += 1 / 30) { h2.see(at(0, z, { vx: 0, vz: -1.2 })); h2.look(f, FREE, t); }
+    expect(h2.aside('host')?.back).toBeNull();
+    h2.see(at(0, -1.5, { afoot: false })); h2.look(f, FREE, t + 0.1);
+    expect(h2.aside('host')?.back).toBeCloseTo(t + 0.1, 6);
+  });
+
+  it('the engine gives the heed the viewer\'s own motion and tells anyone where a figure has stepped', () => {
+    const index = src('field3d/room/index.ts');
+    expect(index).toMatch(/went\.vx \+= \(\(x - went\.x\) \/ dt - went\.vx\) \* k; went\.vz \+= \(\(z - went\.z\) \/ dt - went\.vz\) \* k;/);
+    expect(index).toMatch(/aside: \(id: string\) => \{ const f = \(data\.people \?\? \[\]\)\.find\(\(p\) => p\.id === id\); return heed && f \? heed\.aside\(inScene\(data\.id, \[f\]\)\[0\]!\.id\) : null; \},/);
   });
 });
