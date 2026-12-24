@@ -1,0 +1,10 @@
+Sound of the scene «Ходынское поле, 18 (30) мая 1896 года» (ChronoGlobe).
+
+near.mp3, choir.mp3, field.mp3 — a reconstruction made by tools/sing.py; no recording of 1896 exists.
+  Notes and words: «Как по Каме, по реке» (No. 19) and «Камаринская» (No. 23) from E. E. Lineva, The Peasant Songs of Great Russia, St Petersburg,
+  Imperial Academy of Sciences, 1905 — public domain (https://archive.org/details/peasantsongsofgr00line).
+  Voices: RHVoice 1.8 by Olga Yakovleva, voices Aleksandr, Anna, Elena, Irina (LGPL-2.1+); singing through WORLD (pyworld, MIT).
+  The garmon and its part, the murmur of the crowd: synthesised, our own.
+denechek-1922.mp3 — «Последний нынешний денёчек», Moscow Male Quartet, S. Sashko, tenor, with accordion. Victor 73532, matrix B-26368/2, New York,
+  18 May 1922. Library of Congress, National Jukebox (https://www.loc.gov/item/jukebox-61953/). Public domain in the United States (published
+  more than a hundred years ago). Mono, 64 kbit/s, otherwise unaltered.
