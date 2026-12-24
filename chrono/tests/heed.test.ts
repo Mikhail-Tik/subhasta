@@ -437,7 +437,9 @@ describe('every figure of every scene, with the viewer two paces before it', () 
     for (const m of ['ranks', 'devout', 'person', 'busy', 'ease', 'passer', 'seated', 'idle']) expect(seen[m] ?? 0, m).toBeGreaterThan(0);
     expect(turned).toBeGreaterThan(350);
     expect(turned).toBeGreaterThan(kept * 4);
-  });
+    /* every figure of every scene, a minute and more of its round at fifteen steps a second: about a minute on a four-core machine
+       (D-49: over the 30 s that the config gives a test), more as the scenes fill; the same checks, the time it needs */
+  }, 180_000);
 });
 
 describe('giving way to the viewer (F-35): who, where and when — the steps are the gait\'s', () => {
