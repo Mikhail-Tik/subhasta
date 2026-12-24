@@ -59,10 +59,10 @@ export function skin(dist: (x: number, y: number, z: number) => number, box: THR
 /** A standing woman, draped to the feet, for a corner of a hall: `pose` 0 — her hands gather the cloth at her sides, 1 — a garland
  *  held before her, 2 — an apple in each lowered hand, 3 — one hand raised to the shoulder. A type of the time's bronzes, 1.6 m;
  *  no particular statue is copied. */
-export function standingBronze(pose: 0 | 1 | 2 | 3, step = 0.022): THREE.BufferGeometry {
+export function standingBronze(pose: 0 | 1 | 2 | 3, step = 0.027): THREE.BufferGeometry {
   const L: Limb[] = [
-    { a: [0, 1.47, -0.01], b: [0, 1.53, 0], ra: 0.072, rb: 0.078 }, { a: [0, 1.5, 0.045], b: [0, 1.56, 0.03], ra: 0.075, rb: 0.07 },      // the head, the knot of hair
-    { a: [0, 1.32, 0.005], b: [0, 1.42, 0], ra: 0.052, rb: 0.048 }, { a: [-0.15, 1.27, 0], b: [0.15, 1.27, 0], ra: 0.06, rb: 0.06 },       // the neck, the shoulders
+    { a: [0, 1.5, -0.022], b: [0, 1.565, -0.004], ra: 0.054, rb: 0.07 }, { a: [0, 1.545, 0.05], b: [0, 1.6, 0.03], ra: 0.06, rb: 0.062 },      // the head, the knot of hair
+    { a: [0, 1.32, 0.012], b: [0, 1.46, 0.004], ra: 0.05, rb: 0.042 }, { a: [-0.15, 1.27, 0], b: [0.15, 1.27, 0], ra: 0.06, rb: 0.06 },       // the neck, the shoulders
     { a: [0, 1.05, 0], b: [0, 1.22, 0], ra: 0.125, rb: 0.14, flat: 0.72 }, { a: [-0.06, 1.16, -0.075], b: [0.06, 1.16, -0.075], ra: 0.055, rb: 0.055 },
     { a: [-0.07, 0.84, 0.01], b: [0.07, 0.84, 0.01], ra: 0.135, rb: 0.135, flat: 0.86 },                                                 // the hips
     { a: [-0.075, 0.78, 0], b: [-0.08, 0.42, -0.02], ra: 0.105, rb: 0.075 }, { a: [0.075, 0.78, 0], b: [0.09, 0.42, -0.045], ra: 0.105, rb: 0.075 },
@@ -80,6 +80,6 @@ export function standingBronze(pose: 0 | 1 | 2 | 3, step = 0.022): THREE.BufferG
     for (const s of [-1, 1]) L.push({ a: [s * 0.24, 0.88, -0.2], b: [s * 0.24, 0.885, -0.2], ra: 0.043, rb: 0.043 });
   } else { arm(-1, [-0.25, 1.0, 0.03], [-0.2, 0.77, -0.04]); arm(1, [0.27, 1.12, -0.1], [0.14, 1.3, -0.12]); }
   /* the plinth cast with her */
-  const body = bodyDistance(L, 0.02), d = (x: number, y: number, z: number) => Math.min(body(x, y, z), Math.max(Math.hypot(x, z + 0.02) - 0.25, Math.abs(y - 0.02) - 0.025));
-  return skin(d, new THREE.Box3(new THREE.Vector3(-0.38, -0.05, -0.32), new THREE.Vector3(0.38, 1.7, 0.28)), step);
+  const body = bodyDistance(L, 0.02), d = (x: number, y: number, z: number) => Math.min(Math.max(body(x, y, z), -y), Math.max(Math.hypot(x, z + 0.02) - 0.25, Math.abs(y - 0.02) - 0.025));
+  return skin(d, new THREE.Box3(new THREE.Vector3(-0.38, -0.08, -0.32), new THREE.Vector3(0.38, 1.75, 0.28)), step);
 }
