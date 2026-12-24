@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v273 2026-12-24 (B-61, B-62, поток «Режим урока»): Москва пешком — в пожаре 4 (16) сентября в 18:00; Бородино пешком — в 08:00 лицом к флешам.**
+  Москва: вход на землю 16 сентября в 18:00 (фазы «Ветер» и «Наполеон у Петровского дворца», Лабом): дым на полнеба, зарево, горят
+  кварталы за площадью — как на карточке «Красная площадь». С первого горящего очага у площади на ней люди пожара (реконструкция):
+  бегут с узлами, с мешком, с сундучком; мародёры в киверах с добром; зеваки; гружёная подвода (`routine/figures.ts`: ноши и кивер).
+  Мирная сценка до пожара (14 сентября до 17:00) осталась. Головни (`routine/embers.ts`, новый) над ближними горящими очагами плана
+  летят с ветром своего очага, как его дым: «с севера на юг» с 16-го (Лабом, с. 210, `drift` плана). Бородино: 7 сентября 08:00
+  (дивизия Разу у северной флеши), глаз за Семёновским оврагом на запад. «Земля 1:1» с нетронутого плана открывается в час места
+  (`main.ts`), сдвинутые часы плана сохраняются. Новый тест `moscow-fire.test.ts`. Плавность (`tools/smooth.mjs`, «до» — main
+  a6b04c68): Москва — вход p95 17,7 → 19–23 мс, ходьба p95 31,5 → 28–34 мс; Бородино пешком — вход p95 26,6 → 15,1 мс, сборка
+  шейдеров на входе +0,4 с (войска и дым), ходьба: худший кадр 45 → 34 мс. 2705 тестов, обход (части 4, 5, 7) чистый. Ветер у
+  Петровского (WIND 290, «не записан») расходится с Лабомом — B-65 для полосы B. Снимки: `shots/investor-walk/b61/`.
 - **v272 (24 Dec 2026): ChronoGlobe — Kutuzov and Napoleon recognisable by their dress and faces** (board P-10, lane «Портреты»; the lead's decision: lane P settles these two, lane H told directly).
   Card fields, additive: `wear.surtout` (a frock coat to the knee, no tails), `wear.open` (the coat open on the white waistcoat),
   `wear.orders` (stars and crosses on their ribbons), `build.stoop` and `build.shoulders` (`poses.ts`: an optional `bearing` of a person).
