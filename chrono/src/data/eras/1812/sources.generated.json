@@ -1621,6 +1621,16 @@
   "note": "Номер и дата газеты в справочнике не указаны; дата узла — день события, названного в сообщении."
  },
  {
+  "id": "shishkov-zapiski-1870-t2",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. С. Шишков; изд. Н. Киселев, Ю. Самарин",
+  "title": "Записки, мнения и переписка адмирала А. С. Шишкова. Т. 2: Домашние записки (1808–1820), Записки (1824–1826), статьи, письма (1810–1840). Berlin: B. Behr’s Buchhandlung, 1870",
+  "year": 1870,
+  "url": "https://archive.org/details/shishkovaszapiskimnenijaiperepiskaadm65",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. Письма к Я. И. Бардовскому перепечатаны издателями из петербургской брошюры 1841 г.; даты по старому стилю; орфография в выдержках обновлена."
+ },
+ {
   "id": "stael-dix-annees",
   "sourceType": "memoir",
   "authorOrInstitution": "Жермена де Сталь",
