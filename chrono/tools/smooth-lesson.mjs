@@ -56,19 +56,27 @@ export async function lessonPaths({ page, path, settle, url, phone, arg }) {
     }),
     stop: () => page.evaluate(() => { clearInterval(window.__lessonTraceId); return window.__lessonTrace; }),
   };
-  /* a cut: in one place, the view moving in a tenth of a second farther than any of the page's flights does — 3 m for an eye in
-     a scene or a walker on a ground, 300 m for the eye over a plan, 1 500 km for the globe's camera — or its height changing
-     more than tenfold */
+  /* a cut: in one place, the view jumping farther in one change than any of the page's flights moves in one frame — 3 m for an
+     eye in a scene or a walker, 300 m for the eye over a plan, 1 500 km for the globe's camera, or its height tenfold — with
+     the view still before and after it. A flight moves on over several frames (here, with no graphics card, a frame can take
+     a second, so a flight of a few seconds is a few long steps); a cut is one step from rest to rest. */
   const cuts = (log) => {
-    const out = [];
+    const steps = [];
     for (let i = 1; i < log.length; i++) {
-      const [t0, k0, v0] = log[i - 1], [t1, k1, v1] = log[i];
-      if (!k0 || k0 !== k1) continue;
-      const m = moved(v0, v1); if (!m) continue;
-      const dt = Math.max(0.05, (t1 - t0) / 1000);
-      const limit = (m.unit === 'km' ? 1500 : v1.view.mode === 'orbit' ? 300 : 3) * dt * 10;
-      if (m.far > limit || m.zoom > Math.log(10)) out.push({ place: k1, far: Math.round(m.far * 10) / 10, unit: m.unit, at: Math.round((t1 - log[0][0]) / 100) / 10 });
+      const [, k0, v0] = log[i - 1], [t1, k1, v1] = log[i];
+      if (!k0 || k0 !== k1) { steps.push(null); continue; }
+      const m = moved(v0, v1);
+      if (!m || (m.far < 0.01 && m.zoom < 0.001)) continue;   // the same frame read twice
+      const limit = m.unit === 'km' ? 1500 : v1.view.mode === 'orbit' ? 300 : 3;
+      steps.push({ place: k1, far: m.far, zoom: m.zoom, unit: m.unit, big: m.far > limit || m.zoom > Math.log(10), at: Math.round((t1 - log[0][0]) / 100) / 10 });
     }
+    const out = [];
+    steps.forEach((s, i) => {
+      if (!s?.big) return;
+      const before = steps[i - 1], after = steps[i + 1];
+      const still = (x) => !x || x.place !== s.place || (x.far < s.far * 0.15 && x.zoom < Math.max(0.1, s.zoom * 0.15));
+      if (still(before) && still(after)) out.push({ place: s.place, far: Math.round(s.far * 10) / 10, unit: s.unit, at: s.at });
+    });
     return out;
   };
   const picture = async (id, i) => { if (shots) await page.screenshot({ path: join(shots, `${id}-${String(i + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 55 }); };
