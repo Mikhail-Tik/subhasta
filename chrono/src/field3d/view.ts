@@ -529,8 +529,8 @@ export class FieldView {
       const things = new FieldThings({ things: lying, scene: this.scene, camera: this.camera, light: lightShared, toLocal: (la, ln) => g.toLocal(la, ln),
         heightAt: (x, z) => g.heightAt(x, z), exposure: () => this.post.exposure * 1.22, frame: () => this.handFrame(),
         /* F-33: a thing a man keeps goes with that man — the army knows where he stands at this second */
-        keeper: (unit, kind) => {
-          const k = this.army?.keeper(unit, kind) ?? null;
+        keeper: (unit, kind, near) => {
+          const k = this.army?.keeper(unit, kind, near) ?? null;
           if (!k) return null;
           /* a unit that has marched off the ground's relief (the Guard on its way to the Petrovsky palace) keeps nothing here:
              the thing lies on its spot until the men are back */
@@ -2280,7 +2280,7 @@ export class FieldView {
     acts.append(hand);
     const nodes: HTMLElement[] = [x, el('p', 'cg-g-kick', tie(`Вещь поля · ${t.near}`)), el('h4', '', t.name), el('p', 'cg-g-thing-cap', tie(t.caption))];
     /* where it was (schema 2.8): on whose head, in whose hands — or on the ground, and then why */
-    if (t.kept) nodes.push(el('p', 'cg-g-thing-where', tie(`Где: ${t.kept.where}.`)));
+    if (t.kept) nodes.push(el('p', 'cg-g-thing-where', tie(`Где: ${t.kept.where}.${p.away ? ' В этот час части здесь нет: вещь лежит на своём месте.' : ''}`)));
     nodes.push(acts);
     if (t.action) {
       const use = el('button', '', p.state ? t.action.undo : t.action.label);

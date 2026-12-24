@@ -155,19 +155,24 @@ describe('a thing where it really was: on a man, at a gun (F-33)', () => {
     expect(thingAt(worn, { x: 0, y: 11.7, z: 3 }, unit(0, 0.02, -3))).toBe(0);      /* level, at his head */
     expect(thingAt(worn, { x: 0, y: 11.7, z: 3 }, unit(0, -1.5, -3))).toBe(-1);     /* down at his feet: not the kiver */
   });
-  it('the engines: the army gives the same man all day, the thing goes with him, and it comes back to where he is now', () => {
+  it('the engines: the army gives the man nearest to the thing\'s place, the thing goes with him, and it comes back to where he is now', () => {
     const army = src('field3d/army.ts'), things = src('field3d/things.ts'), view = src('field3d/view.ts'), hand = src('field3d/shared/hand.ts');
-    expect(army).toMatch(/keeper\(unitId: string, kind: 'foot' \| 'horse' \| 'gun'\): \{ x: number; y: number; z: number; yaw: number; mounted: boolean \} \| null \{/);
-    expect(army).toMatch(/slotOf\(form, 0, seedOf\(part\.row, 0\), alive, lines\)/);          /* man № 0: the same man at every second */
-    expect(things).toMatch(/const kept = p\.thing\.kept, k = kept\?\.by && this\.o\.keeper \? this\.o\.keeper\(kept\.by, keeperKind\(kept\.how\)\) : null;/);
+    expect(army).toMatch(/keeper\(unitId: string, kind: 'foot' \| 'horse' \| 'gun', near\?: \{ x: number; z: number \}\): \{ x: number; y: number; z: number; yaw: number; mounted: boolean \} \| null \{/);
+    /* of a battalion — its flank man of the front rank; of a battery — every gun is looked at; the nearest to the thing's place */
+    expect(army).toMatch(/for \(let m = 0, n = want === 'gun' \? alive : 1; m < n; m\+\+\)/);
+    expect(army).toMatch(/const d: number = near \? Math\.hypot\(x - near\.x, z - near\.z\) : best \? Infinity : 0;/);
+    expect(things).toMatch(/const kept = p\.thing\.kept, k = kept\?\.by && this\.o\.keeper \? this\.o\.keeper\(kept\.by, keeperKind\(kept\.how\), p\.spot\) : null;/);
+    /* a unit that is not on the ground at this hour: the thing lies on its spot and the card says so */
+    expect(things).toMatch(/p\.away = !!kept\?\.by && !!this\.o\.keeper && !k;/);
+    expect(view).toMatch(/p\.away \? ' В этот час части здесь нет: вещь лежит на своём месте\.' : ''/);
     expect(things).toMatch(/if \(p\.mesh === held\) this\.hand\.rehome\(this\.tmp\); else p\.mesh\.position\.copy\(this\.tmp\);/);
     expect(hand).toMatch(/rehome\(position: THREE\.Vector3\): void \{ if \(held\) home\.copy\(position\); \}/);
-    expect(view).toMatch(/const k = this\.army\?\.keeper\(unit, kind\) \?\? null;/);
+    expect(view).toMatch(/const k = this\.army\?\.keeper\(unit, kind, near\) \?\? null;/);
     /* a unit that has marched off the ground keeps nothing on it */
     expect(view).toMatch(/return k\.x > w0 \+ 20 && k\.x < e0 - 20 && k\.z > n0 \+ 20 && k\.z < s0 - 20 \? k : null;/);
     expect(view).toMatch(/const s = project\(p\.x, p\.y \+ p\.lift, p\.z\);/);
     /* the card says where it was; a thing on a man is taken from him and given back */
-    expect(view).toMatch(/if \(t\.kept\) nodes\.push\(el\('p', 'cg-g-thing-where', tie\(`Где: \$\{t\.kept\.where\}\.`\)\)\);/);
+    expect(view).toMatch(/if \(t\.kept\) nodes\.push\(el\('p', 'cg-g-thing-where', tie\(`Где: \$\{t\.kept\.where\}\.\$\{p\.away \?/);
     expect(view).toMatch(/\(up \? \(p\.worn \? 'Вернуть' : 'Положить'\) : \(p\.worn \? 'Взять' : 'В руки'\)\)/);
   });
 });

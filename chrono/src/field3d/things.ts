@@ -29,6 +29,8 @@ export interface Placed {
   spot: { x: number; y: number; z: number };
   /** the way its keeper faces (radians clockwise from north), while a man keeps it */
   facing?: number;
+  /** its record names a unit, and no man or gun of that unit stands on the ground at this hour: it lies on its spot meanwhile */
+  away: boolean;
 }
 
 /** The man who keeps a thing, as the ground's army gives him (field3d/army.ts `keeper`). */
@@ -122,8 +124,9 @@ export interface ThingsOptions {
   toLocal(lat: number, lng: number): { x: number; z: number };
   heightAt(x: number, z: number): number;
   exposure(): number;
-  /** the man (or the gun) of a unit that keeps a thing now — the ground's army knows him; null: no one does */
-  keeper?(unitId: string, kind: 'foot' | 'horse' | 'gun'): Keeper | null;
+  /** the man (or the gun) of a unit that keeps a thing now, the one nearest to the thing's recorded place — the ground's army
+   *  knows him; null: no one does */
+  keeper?(unitId: string, kind: 'foot' | 'horse' | 'gun', near: { x: number; z: number }): Keeper | null;
   /** the part of the picture free of the thing's card (field3d/shared/hand.ts) */
   frame?(): { w: number; h: number; x: number; y: number };
 }
@@ -192,7 +195,7 @@ export class FieldThings {
       mesh.name = thing.id;
       mesh.visible = false;
       this.group.add(mesh);
-      this.list.push({ thing, mesh, x: q.x, y, z: q.z, size: measure(mesh.geometry).size, state: 0, lift: 0.12, worn: false, spot: { x: q.x, y, z: q.z } });
+      this.list.push({ thing, mesh, x: q.x, y, z: q.z, size: measure(mesh.geometry).size, state: 0, lift: 0.12, worn: false, away: false, spot: { x: q.x, y, z: q.z } });
     }
   }
   /** a shape's geometry made fit for the ground's light: which of its faces are metal (they catch the sun) */
@@ -243,7 +246,8 @@ export class FieldThings {
   update(dt: number): boolean {
     const c = this.o.camera.position, held = this.hand.held;
     for (const p of this.list) {
-      const kept = p.thing.kept, k = kept?.by && this.o.keeper ? this.o.keeper(kept.by, keeperKind(kept.how)) : null;
+      const kept = p.thing.kept, k = kept?.by && this.o.keeper ? this.o.keeper(kept.by, keeperKind(kept.how), p.spot) : null;
+      p.away = !!kept?.by && !!this.o.keeper && !k;
       if (k && kept) {
         const at = keptAt(k, kept.how);
         p.x = at.x; p.y = at.y; p.z = at.z; p.lift = Math.max(0.12, at.lift); p.worn = at.worn; p.facing = k.yaw;

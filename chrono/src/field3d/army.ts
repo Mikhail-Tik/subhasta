@@ -714,26 +714,36 @@ export class Army {
   of(id: string): ArmyUnit | undefined { return this.byId.get(id); }
 
   /** The man of a unit who keeps a thing (field3d/things.ts; task F-33, the author's word of 24 Dec 2026: a thing is on the man
-   *  it belonged to, not on the grass): man № 0 of the unit's first part of the kind asked for — the same man all day — where the
-   *  crowd draws him now, the ground under him and his facing. `gun`: the first gun of the unit's battery. A unit of horse asked
-   *  for a man on foot gives its rider, and the other way round. Null when the unit has no such part or none of its men stands
-   *  (before it comes, after it has gone). It reads what `inspect` reads and moves no one. */
-  keeper(unitId: string, kind: 'foot' | 'horse' | 'gun'): { x: number; y: number; z: number; yaw: number; mounted: boolean } | null {
+   *  it belonged to, not on the grass): of the unit's parts of the kind asked for, the one that stands nearest to `near` — the
+   *  thing's recorded place — and in it the flank man of the front rank (man № 0), where the crowd draws him now, the ground
+   *  under him and his facing. `gun`: the gun of the unit's batteries nearest to that place. A unit of horse asked for a man on
+   *  foot gives its rider, and the other way round. Null when the unit has no such part or none of its men stands (before it
+   *  comes, after it has gone). A function of the battle's second alone; it reads what `inspect` reads and moves no one. */
+  keeper(unitId: string, kind: 'foot' | 'horse' | 'gun', near?: { x: number; z: number }): { x: number; y: number; z: number; yaw: number; mounted: boolean } | null {
     const a = this.byId.get(unitId);
     if (!a) return null;
-    const part = a.parts.find((p) => p.kind === kind)
-      ?? (kind === 'foot' ? a.parts.find((p) => p.kind === 'horse') : kind === 'horse' ? a.parts.find((p) => p.kind === 'foot') : undefined);
-    if (!part) return null;
-    const pose = this.crowd.pose(part.row), spec = part.spec;
-    if (!pose || !(pose.alive > 0)) return null;
-    const alive = Math.max(1, Math.round(pose.alive * part.men)), late = (pose.blend ?? 0) > 0.5 && !!pose.formTo;
-    const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
-    const ox = late ? pose.toX ?? 0 : 0, oz = late ? pose.toZ ?? 0 : 0, c = Math.cos(yaw), sn = Math.sin(yaw);
-    const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 };
-    const sl = form === 'line' && spec.kind === 'gun' ? { x: (0 - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, 0, seedOf(part.row, 0), alive, lines);
-    const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, 0, sl.x, lines) : sl.x;
-    const x = pose.x + ox + c * sx - sn * sl.z, z = pose.z + oz + sn * sx + c * sl.z;
-    return { x, y: this.g.heightAt(x, z), z, yaw, mounted: part.kind === 'horse' };
+    const has = (k: Kind): boolean => a.parts.some((p) => p.kind === k);
+    const want: Kind = has(kind) ? kind : kind === 'foot' && has('horse') ? 'horse' : kind === 'horse' && has('foot') ? 'foot' : kind;
+    let best: { d: number; x: number; z: number; yaw: number } | null = null;
+    for (const part of a.parts) {
+      if (part.kind !== want) continue;
+      const pose = this.crowd.pose(part.row), spec = part.spec;
+      if (!pose || !(pose.alive > 0)) continue;
+      const alive = Math.max(1, Math.round(pose.alive * part.men)), late = (pose.blend ?? 0) > 0.5 && !!pose.formTo;
+      const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
+      const ox = late ? pose.toX ?? 0 : 0, oz = late ? pose.toZ ?? 0 : 0, c = Math.cos(yaw), sn = Math.sin(yaw);
+      const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 };
+      /* every gun of a battery is looked at; of a battalion or a squadron — its flank man */
+      for (let m = 0, n = want === 'gun' ? alive : 1; m < n; m++) {
+        const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
+        const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x;
+        const x = pose.x + ox + c * sx - sn * sl.z, z = pose.z + oz + sn * sx + c * sl.z;
+        const d: number = near ? Math.hypot(x - near.x, z - near.z) : best ? Infinity : 0;
+        if (!best || d < best.d) best = { d, x, z, yaw };
+      }
+      if (!near && best) break;
+    }
+    return best ? { x: best.x, y: this.g.heightAt(best.x, best.z), z: best.z, yaw: best.yaw, mounted: want === 'horse' } : null;
   }
 
   /** The figure a ray from the eye meets first (men within 250 m of the eye), and what the paused field's card says of it: the
