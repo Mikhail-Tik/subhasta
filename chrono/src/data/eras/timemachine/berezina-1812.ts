@@ -110,6 +110,15 @@ const HUT_PARTS: FabricPart[] = HUTS.flatMap((h) => {
   return parts;
 });
 
+/** H-42: a peasant's sledge of poles with straw in it, headed for the bridge: the officer and the soldier of the story pull it (Ségur, p. 349–350); its make is ours */
+const SLEDGE: FabricPart[] = [
+  ...[-0.34, 0.34].flatMap((s) => [box(10.35, 0, 15.4 + s, 2.1, 0.07, 0.07, 'timber', { tint: 0x5e4c3a }), box(9.25, 0.04, 15.4 + s, 0.16, 0.2, 0.07, 'timber', { tint: 0x5e4c3a }),
+    ...[-0.6, 0.1, 0.8].map((x) => box(10.35 + x, 0.06, 15.4 + s, 0.06, 0.2, 0.06, 'timber', { tint: 0x5e4c3a }))]),
+  ...[-0.6, 0.1, 0.8].map((x) => box(10.35 + x, 0.25, 15.4, 0.08, 0.05, 0.84, 'timber', { tint: 0x6a5844 })),
+  ...[-0.28, 0, 0.28].map((s) => box(10.4, 0.3, 15.4 + s, 1.9, 0.03, 0.22, 'board', { tint: 0x7a6650, soiled: 0.5 })),
+  { kind: 'dome', at: [10.5, 0.32, 15.4], size: [1.5, 0.16, 0.8], material: 'thatch', tint: 0xb09a68 },
+];
+
 const fabric: FabricPart[] = [
   /* the left bank: the low meadow by the river, then the slope up to the heights; the right bank: the frozen marsh, the forest */
   box(600, -0.4, 100, 1200, 0.4, 3200, 'snow', { tint: SNOW }),
@@ -128,6 +137,7 @@ const fabric: FabricPart[] = [
   box(16, -0.02, NORTH, 30, 0.03, 30, 'snow', { tint: TRODDEN }),
   /* the wheels' ruts in the trodden snow, from the road and the fields to the deck (ours: where each wheel ran) */
   ...RUTS,
+  ...SLEDGE,
   ...SLUSH,
   ...bridge(SOUTH, 4.2, 7),
   ...bridge(NORTH, 3.4, 11),
@@ -203,6 +213,12 @@ const WAGONS: [number, number, number][] = Array.from({ length: 36 }, () => {
 }).filter(([x, z]) => !(x < 22 && Math.abs(z) < 6) && Math.hypot(x - EYE.x, z - EYE.z) > 6);
 const HORSES: [number, number, number][] = WAGONS.slice(0, 22).map(([x, z, t]) => [Math.round((x - Math.sin(t * D2R) * 3.2) * 10) / 10, Math.round((z - Math.cos(t * D2R) * 3.2) * 10) / 10, t]);
 
+/* H-42: round those of the small stories (data/stories/berezina-1812.ts) the throng stands back a step: everyone too near is moved out to the edge of the circle, none is left out */
+const ROOM_FOR: [number, number, number][] = [[8.6, 20.2, 2.6], [9.9, 15.2, 3.0], [9.1, 10.8, 2.7]];
+for (const p of THRONG) for (const [x, z, r] of ROOM_FOR) {
+  const d = Math.hypot(p[0] - x, p[1] - z) || 0.01;
+  if (d < r) { const k = (r + (d % 0.4)) / d; p[0] = Math.round(Math.max(1.6, x + (p[0] - x) * k) * 100) / 100; p[1] = Math.round((z + (p[1] - z) * k) * 100) / 100; }
+}
 /* the stragglers among the throng: «des spectres couverts de lambeaux, de pelisses de femmes, de morceaux de tapis, ou de sales manteaux
    roussis et troués par les feux» (Ségur, t. II, p. 316); the crowd about them is dressed like them (throng.ts) */
 type Straggler = [number, number, 'stand' | 'walk' | 'talk' | 'carry', Wears, string];
@@ -254,7 +270,7 @@ for (const [x0, z0, n] of [[200, 820, 40], [330, 800, 40], [440, 830, 36]] as [n
   for (let i = 0; i < n; i++) LINES_RU.push([x0 + (i % 20) * 1.1, z0 + Math.floor(i / 20) * 1.4 + R3() * 0.3, Math.round((R3() - 0.5) * 8)]);
 
 export const berezina1812: RoomScene = {
-  schemaVersion: '2.31',
+  schemaVersion: '2.35',
   id: 'berezina-1812',
   place: 'Студянка на Березине',
   title: 'Березина: у моста под Студянкой',
@@ -494,7 +510,7 @@ export const berezina1812: RoomScene = {
       note: once('Лошади у повозок.', '«Множество лошадей и повозок» — Богданович, т. 3, с. 270; места лошадей наши.', BGD('270')) },
     { kind: 'cartwheel', at: [[30, -8, 70], [44, 12, 20], [18, -26, 130], [56, -30, 100], [26, 24, 160]],
       note: ours('Брошенные колёса.', 'Наше допущение: шины с брошенных колёс Эбле пустил на скобы (Сегюр, t. II, p. 321).', SEG('321')) },
-    { kind: 'crate', at: [[5.2, SOUTH - 4.8, 70], [36, 6, 30], [48, -16, 80]],
+    { kind: 'crate', at: [[5.2, SOUTH - 4.8, 70], [9.0, 10.6, 24], [36, 6, 30], [48, -16, 80]],
       note: ours('Ящики с инструментом понтонёров и брошенная поклажа.', 'Ящики с гвоздями и инструментом — Сегюр, t. II, p. 321; их места наши.', SEG('321')) },
     { kind: 'crate', at: [[BOX_BANK.x, BOX_BANK.z, 8], [BOX.x, BOX.z, 4, BAT.y], [BOX.x - 6, BOX.z + 2, 30, BAT.y], [BOX.x + 9, BOX.z + 1.5, -20, BAT.y]],
       note: ours('Ящики: инструмент понтонёров у моста, заряды за русскими орудиями.', 'Наше допущение; ящики с инструментом и гвоздями — Сегюр, t. II, p. 321.', SEG('321')) },
