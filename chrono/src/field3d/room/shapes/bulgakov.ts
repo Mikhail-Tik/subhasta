@@ -38,7 +38,7 @@ function shoe(k: Kit, x: number, z: number, side: 1 | -1): void {
   const TAN = 0x8e6228, EDGE = 0x4a3018, SOLE = 0x8a7048, HOLE = 0x1e1712, smooth = (a: number, b: number, v: number): number => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
   /** where the slice at the height y begins (the toe's side) and ends (the heel), and half its breadth at v: 0 the toe, 1 the heel */
   const front = (y: number): number => (y < 0.042 ? -0.142 + 0.03 * (y / 0.042) ** 3 : -0.112 + 0.142 * smooth(0.03, 0.115, y) + 0.004 * smooth(0.115, 0.17, y)), back = (y: number): number => 0.138 - 0.01 * smooth(0.02, 0.07, y) + 0.008 * smooth(0.09, 0.17, y);
-  const broad = (v: number, y: number): number => { const foot = 0.043 * Math.sin(Math.PI * Math.min(0.5, v * 1.25 + 0.06)) - 0.013 * Math.exp(-(((v - 0.55) / 0.16) ** 2)) - 0.006 * smooth(0.6, 1, v); return foot * (1 - smooth(0.05, 0.115, y)) + (0.036 - 0.004 * smooth(0.08, 0.11, y) + 0.005 * smooth(0.12, 0.17, y)) * smooth(0.05, 0.115, y); };
+  const broad = (v: number, y: number): number => { const foot = 0.043 * (0.97 + 0.03 * smooth(0, 0.3, v)) - 0.013 * Math.exp(-(((v - 0.55) / 0.16) ** 2)) - 0.006 * smooth(0.6, 1, v); return foot * (1 - smooth(0.05, 0.115, y)) + (0.036 - 0.004 * smooth(0.08, 0.11, y) + 0.005 * smooth(0.12, 0.17, y)) * smooth(0.05, 0.115, y); };
   k.group((b) => {
     const N = 20, M = 34, pos: number[] = [], idx: number[] = [];
     for (let j = 0; j <= N; j++) for (let i = 0; i < M; i++) {
@@ -56,7 +56,9 @@ function shoe(k: Kit, x: number, z: number, side: 1 | -1): void {
     /* the seam of the toe-cap, the edges of the opening, hooks and laces over the tongue */
     for (let i = 0; i < 8; i++) { const y = 0.062 + i * 0.0135, zz = front(y) - 0.003, w = 0.011 + 0.0012 * i; b.stick([-w, y, zz + 0.004], [w, y + 0.0095, front(y + 0.0095) - 0.002], 0.0013, 0.0013, 0x33241a, 5).stick([w, y, zz + 0.004], [-w, y + 0.0095, front(y + 0.0095) - 0.002], 0.0013, 0.0013, 0x33241a, 5); for (const m of [-1, 1]) b.put(new THREE.SphereGeometry(0.0024, 6, 4), 0xb09a5a, [m * (w + 0.002), y, zz + 0.0055]); }
     for (const m of [-1, 1]) b.stick([m * 0.004, 0.168, front(0.168) - 0.002], [m * 0.022, 0.118, front(0.118) - 0.008], 0.0013, 0.0011, 0x33241a, 5);
-    for (let i = 0; i < 9; i++) { const c = (t: number): [number, number, number] => { const a = (t - 0.5) * 2.4, y = 0.02 + 0.022 * Math.cos(a); return [Math.sin(a) * 0.036 + side * 0.004, y + 0.004, -0.088 - 0.006 * Math.cos(a)]; }; b.stick(c(i / 9), c((i + 1) / 9), 0.0011, 0.0011, EDGE, 5); }
+    /* on the leather itself: where the slice at each height crosses the plane of the seam */
+    const c = (m: number, y: number): [number, number, number] => { const f = front(y), v = Math.max(0, (-0.093 - f) / (back(y) - f)), r = Math.abs(2 * Math.sqrt(v * (1 - v))) ** 0.75; return [m * (broad(v, y) * r + 0.0006), y + 0.0005, -0.093]; };
+    for (const m of [-1, 1]) for (let i = 0; i < 6; i++) { const y = (t: number): number => 0.012 + 0.0375 * Math.sin((t / 6) * 1.5708); b.stick(c(m, y(i)), c(m, y(i + 1)), 0.0008, 0.0008, 0x4a3018, 4); }
     /* the pressed card: its layers parting at the toe */
     b.put(new THREE.BoxGeometry(0.034, 0.0016, 0.03).rotateX(0.35), 0xb49a6a, [0.004, -0.004, -0.137]).put(new THREE.BoxGeometry(0.03, 0.0014, 0.026).rotateX(0.6), 0xc2aa7c, [-0.002, -0.008, -0.134]);
   }, [x, 0.0165, z]);
