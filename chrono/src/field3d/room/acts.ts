@@ -85,7 +85,9 @@ export const WAYS: Partial<Record<Act, Way>> = {
   hold: (t, _p, c) => c.prop === 'casket' ? one({ ...CASKET, body: { lean: -0.04, nod: -0.05 } }) : c.prop === 'banner' || c.prop === 'cross' || c.prop === 'poles' || c.prop === 'horugv' || c.prop === 'fonar' ? one({ right: STAFF.high, left: STAFF.low, body: { lean: -0.02, nod: 0.03 } })
     : one({ right: ICON, left: ICON, body: { nod: 0.01 * Math.sin(t * 0.6), lean: -0.03 } }),
   /* a thing carried in both hands before the breast while they walk; an ordinary load is the figure's own (`Figure.holds`) */
-  carry: (_t, _p, c) => c.prop === 'charge' ? one({ right: ICON, left: ICON, body: { lean: 0.02 } }) : [],
+  carry: (_t, _p, c) => c.prop === 'charge' ? one({ right: ICON, left: ICON, body: { lean: 0.02 } })
+    /* a full glass goes before the breast, the other hand under it, the eyes on the brim */
+    : c.prop === 'glass' || c.prop === 'cup' ? one({ right: CHEST, left: SAUCER, body: { nod: -0.14 } }) : [],
   hand: (t) => [{ gesture: { right: CHEST }, k: 1 }, { gesture: { right: GIVE, body: { lean: 0.1, nod: -0.05 } }, k: sway(t, 8) }],
   knock: (t) => { const k = Math.max(0, Math.sin(t * 7)) * sway(t, 4); return one({ right: to([0.1, 1.42, -0.36 - 0.03 * k], [-0.2, 0.55, -0.8], [-0.6, -0.55, -0.55], { curl: 0.85 }), body: { lean: 0.05 } }); },
   sweep: (t) => { const s = Math.sin(t * 2.1); return one({ right: to([0.11 + 0.1 * s, 1.2, -0.27], [-0.8, -0.15, -0.55], [-0.5, 0.1, 0.85], { curl: 0.95 }), left: to([0.06 - 0.12 * s, 0.98, -0.33], [-0.8, -0.25, -0.5], [-0.5, 0.1, 0.85], { curl: 0.95 }), body: { lean: 0.2, stoop: 0.12, nod: -0.26, yaw: 0.06 * s } }); },

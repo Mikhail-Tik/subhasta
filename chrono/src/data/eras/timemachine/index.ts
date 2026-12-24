@@ -50,9 +50,15 @@ const FILES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'prechistenka-1919-06': () => import('./prechistenka-1919').then((m) => m.prechistenka1919june),
   'maloyaroslavets-1812': () => import('./maloyaroslavets-1812').then((m) => m.maloyaroslavets1812),
 };
+/** The scenes whose people play small stories (H-25), and where these are written. */
+export const TALES: Readonly<Record<string, () => Promise<{ STORIES: Readonly<Record<string, Tales>> }>>> = {
+  ...Object.fromEntries(['tarutino-1812', 'fili-1812', 'poklonnaya-1812', 'petrovsky-1812', 'maloyaroslavets-1812'].map((id) => [id, () => import('../../stories/war-1812')])),
+  'bloody-sunday-1905': () => import('../../stories/january-1905'),
+  'sukharevka-1922': () => import('../../stories/sukharevka-1922'),
+};
 /** The scenes with their people at the doings the research records give them (BOARD R-13, H-2): read with the scene, once. */
 export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = Object.fromEntries(Object.entries(FILES).map(([id, load]) => [id, async () => {
-  const [scene, rows, tales] = await Promise.all([load(), import('../../doings/people.generated.json'), id.endsWith('-1812') ? import('../../stories/war-1812') : undefined]);
+  const [scene, rows, tales] = await Promise.all([load(), import('../../doings/people.generated.json'), TALES[id]?.()]);
   return busy(id, scene, (rows.default as unknown as Record<string, DoingRow[]>)[id], tales?.STORIES[id]);
 }]));
 const seen = new Map<string, RoomScene>();

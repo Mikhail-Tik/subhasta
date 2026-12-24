@@ -124,7 +124,11 @@ const fabric: FabricPart[] = [
     ...[SN, (SN + SS) / 2, SS].map((z) => box(s * RW - 0.12, s * RW + 0.12, 0.05, 1.15, z - 0.12, z + 0.12, 'stone', { tint: 0x77746e })),
   ]),
   /* the ruts of sledges in the roadway */
-  ...[-6.2, -5.1, 4.8, 5.9].map((x) => box(x - 0.09, x + 0.09, 0, 0.012, SS, 240, 'snow', { tint: 0xb4b0a6 })),
+  /* the two runners of a sledge keep their distance and never go quite straight; short lengths, for a sliver of a triangle 200 m long shows through the coats before it */
+  ...[-5.65, 5.35].flatMap((mid, k) => [-0.55, 0.55].flatMap((side) => Array.from({ length: Math.ceil((240 - SS) / 3) }, (_, i): FabricPart => {
+    const way = (z: number): number => mid + side + 0.16 * Math.sin(z / 9 + k * 2.1) + 0.07 * Math.sin(z / 3.7 + k), z0 = SS + i * 3, z1 = Math.min(240, z0 + 3), x0 = way(z0), x1 = way(z1);
+    return { kind: 'box', at: [(x0 + x1) / 2, 0, (z0 + z1) / 2], size: [0.18, 0.012, Math.hypot(x1 - x0, z1 - z0) + 0.02], turn: (Math.atan2(x1 - x0, z1 - z0) * 180) / Math.PI, material: 'snow', tint: 0xb4b0a6 };
+  }))),
 
   /* ———— the west side of the highway: wooden houses and a factory's wall with its chimney (the works stand: no smoke) ———— */
   house(-46, -FW, -36, -8, 8.4, 2, 0x8a6a48, 'rus-wood', 'log'),

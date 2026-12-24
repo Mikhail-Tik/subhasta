@@ -594,7 +594,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   for (const side of [-1, 1]) {
     const L = side < 0, th = L ? THIGH_L : THIGH_R, sh = L ? SHIN_L : SHIN_R, foot = L ? FOOT_L : FOOT_R, lower = seed + 2 * side;
     const bareUp = d.thigh === 'skin', legC = d.shin === 'skin' ? skin : tone(d.shin), upC = bareUp ? skin : tone(d.thigh);
-    if (d.bast && wears?.feet !== 'boots') {
+    if (d.bast && wears?.feet !== 'boots' && wears?.feet !== 'valenki') {
       /* onuchi and lapti: the trousers go into the leg wraps, the cords of the bast shoes hold them */
       add(put(legOf(side, 'trousers', 0.935, 0.33, { k: 1.03, seed: lower })), upC, th);
       wraps(side, lower).forEach((g, i) => add(put(g), d.thongs ? d.thongs[i ? 1 : 0] : i ? 0x8a6f45 : 0xcfc4a8, sh));

@@ -4,13 +4,10 @@
    and с. 553–556 (the wait at the gate of Moscow), ч. 3 (1840), с. 125–128 (the camp of Tarutino); Ségur, t. II (1826), p. 34–36 (the wait on the hill), p. 55–57 (the morning at Petrovsky) and p. 59–60 (the fires of furniture, the merchants of Moscow by them);
    Михайловский-Данилевский, ч. 3, с. 287–292 (the evening before Maloyaroslavets); Labaume (1814), p. 214 and 222.
    The sources tell that such things were; who met whom, at which spot and in what order is ours, and every story says so. */
-import type { Figure, Sourced } from '../../types/sandbox';
+import type { Figure } from '../../types/sandbox';
 import type { Provenance } from '../../types/chronoglobe';
 import type { Tales } from '../../core/stories';
-
-const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
-const once = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'mentioned', basis });
-const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'reconstruction', basis });
+import { at, once, ours } from './tell';
 
 /* ———— Tarutino, the evening of 23 September (5 October) ———— */
 const MD3 = (pages: string): Provenance => at('md-1840-3', `ч. 3, с. ${pages}`);
@@ -65,7 +62,7 @@ const tarutino: Tales = { stories: [
       kutuzov: { steps: [
         { t: 0, does: 0 },
         { t: 26, face: [4.2, 12.6], does: { act: 'listen', with: 'deputy-noble', note: once('Принимает нарочных «с обворожительною ласкою».', 'Михайловский-Данилевский, ч. 3, с. 127.', MD3('127')) } },
-        { t: 49, does: { act: 'talk', with: 'deputy-noble', says: '«Если встретится надобность, то уверен, что ваша преданность к Государю поставит врагу тысячи препон».', note: once('Отвечает: силы и средства уже готовы.', 'С. 127–128: так он «обыкновенно отвечал».', MD3('127–128')) } },
+        { t: 49, does: { act: 'talk', with: 'deputy-noble', says: '«Если встретится надобность, то уверен, что ваша преданность к Государю поставит врагу тысячи препон, которых он не в силах будет преодолеть».', note: once('Отвечает: силы и средства уже готовы.', 'С. 127–128: так он «обыкновенно отвечал».', MD3('127–128')) } },
         { t: 72, face: 'officer-1', does: 0 }] },
     } },
   { id: 'bread', round: 80,
@@ -93,7 +90,7 @@ const MD2 = (pages: string): Provenance => at('md-1840', `ч. 2, с. ${pages}`);
 const NOBODY = 'Фигура эпохи, не портрет: лицо ни с кого не списано. ';
 const FILI = 'Источник говорит о чувствах всей армии; эти люди, место и минута — наши.';
 const adjutant: Figure = { id: 'adjutant', space: 'street', dress: 'general-1812', pose: 'stand', at: [5.35, -9.75], turn: -90, height: 1.75, years: 27, palette: [0x2f4a34, 0xe6e0d2, 0x8a2a22],
-  note: ours('Офицер при Кутузове вышел на крыльцо из сеней.', NOBODY + 'При Кутузове были офицеры, «безотлучно» с ним состоявшие (Михайловский-Данилевский, ч. 2, с. 291—292); кто из них был в Филях у дверей, не записано. Мундир — по общему типу листа Висковатова.', MD2('291–292')) };
+  note: ours('Офицер при Кутузове вышел на крыльцо из сеней.', NOBODY + 'Михайловский-Данилевский говорит об одном офицере, который состоял при Кутузове «20 лет безотлучно» (ч. 2, с. 291—292); этот — не он, а ещё один из тех, кто мог стоять у дверей: его имени в источнике нет. Мундир — по общему типу листа Висковатова.', MD2('291–292')) };
 const driver: Figure = { id: 'driver', space: 'street', dress: 'peasant-19c', pose: 'stand', at: [15.6, 13.5], turn: -80, height: 1.7, years: 44, palette: [0x7a6a52, 0x5a5048, 0x6a3a26], wears: { feet: 'boots' },
   note: ours('Погонщик обозной телеги.', NOBODY + 'Первыми из-под Москвы той ночью пошли обозы: «Обозам тотчас идти на Рязанскую дорогу» — Михайловский-Данилевский, ч. 2, с. 292. Этот человек и его телега — наши.', MD2('292')) };
 
@@ -158,7 +155,7 @@ const poklonnaya: Tales = { people: [scout], stories: [
       napoleon: { steps: [
         { t: 0, does: 0 },
         { t: 16, by: [[5.35, -1.3], [6.2, 0.5], [9.0, 0.9]], face: EAST, does: 1 },
-        { t: 34, by: [[6.2, 0.7], [1.6, 0.6]], face: [1.4, 6], does: { act: 'dress', mind: 'Глаза его «выражали одно нетерпение».', note: once('Снимает перчатки и надевает снова.', 'Перчатки — Михайловский-Данилевский, ч. 2, с. 554, со слов Корбелецкого, о заставе; нетерпение на горе — Сегюр, т. II, с. 34, перевод редакции. Соединили мы.', MD2('554'), SEGUR('34')) } },
+        { t: 34, by: [[6.2, 0.7], [1.6, 0.6]], face: [1.4, 6], does: { act: 'dress', mind: 'Глаза его «выражали одно нетерпение».', note: ours('Снимает перчатки и надевает снова.', 'Перчатки — Михайловский-Данилевский, ч. 2, с. 554, со слов Корбелецкого, о заставе; нетерпение на горе — Сегюр, т. II, с. 34, перевод редакции. Соединили мы.', MD2('554'), SEGUR('34')) } },
         { t: 54, by: [[6.2, 0.7], [9.0, 0.9]], face: EAST, does: { act: 'look-out', at: [26, -7], note: once('«Когда же откроются ворота?»', 'Так передаёт его мысль Сегюр, т. II, с. 34, перевод редакции.', SEGUR('34')) } },
         { t: 78, by: [[6.2, 0.5], [5.35, -1.3], [5.55, -2.6]], does: 0 }] },
       'general-3': { steps: [
@@ -167,7 +164,7 @@ const poklonnaya: Tales = { people: [scout], stories: [
         { t: 40, face: EAST, does: 0 }] },
     } },
   { id: 'deserted', round: 88,
-    tells: ours('Из города возвращается офицер: Москва пуста. Генералы решают, кто скажет это императору.', '«Moscou est déserte!» — весть принесли офицеры, побывавшие в городе; Наполеон «отверг её с раздражением» (Сегюр, т. II, с. 36). ' + HILL, SEGUR('36')),
+    tells: ours('Из города возвращается офицер: Москва пуста. Генералы решают, кто скажет это императору.', '«Moscou est déserte!» — весть принесли офицеры, побывавшие в городе; Наполеон «отверг её с раздражением» и только тогда спустился с горы (Сегюр, т. II, с. 36). Сам он скажет «Moscou déserte!» («Москва пуста!») позже, у Дорогомиловской заставы (там же). ' + HILL, SEGUR('36')),
     cast: {
       scout: { steps: [
         { t: 0, by: [[14.4, -2.4], [10.2, -2.6], [8.75, -3.5]], face: 'general-1', does: { act: 'talk', with: 'general-1', says: '«Moscou est déserte!» («Москва пуста!»)', goal: 'Вернуться в город: император не верит и пошлёт снова.', note: once('Докладывает, что видел в городе.', 'Сегюр, т. II, с. 36, перевод редакции.', SEGUR('36')) } },
