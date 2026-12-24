@@ -151,7 +151,11 @@ export default defineConfig({
           { name: 'three', test: /node_modules[\\/]three[\\/]src[\\/]/ },
           /* the time machine's 1:1 scenes: the engine (field3d/room, with the scenes' shapes) in one part and every scene's data in
              another, both read when a scene opens; a new scene adds bytes, not a file (the preview artifact holds at most 185) */
-          { name: 'timemachine', test: /src[\\/]field3d[\\/]room/ },
+          { name: 'timemachine', test: /src[\\/]field3d[\\/]room(?![\\/]shapes[\\/])/ },
+          /* …the scenes' own shapes (field3d/room/shapes, one file a scene, merged into the engine's SHAPES when it loads) beside it, in a
+             part of their own: read together with the engine, so a scene opens with the same bytes, but neither part outgrows its
+             1000 KB (the engine with them was 1014 KB on 24 Dec, D-52) */
+          { name: 'timeshapes', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/]shapes[\\/]/ },
           /* …the scenes of the epoch on show (1789–1815, by the year in the file's name: Fili, Poklonnaya, the Petrovsky Palace,
              Kronstadt, and the next ones of 1812) in a part of their own, so opening one reads ≈ 120 KB, not every era's 480 */
           { name: 'timescenes-1812', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)[^\\/]*-(1789|179\d|180\d|181[0-5])\.ts$/ },
