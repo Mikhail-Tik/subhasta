@@ -42,6 +42,27 @@ function skin(k: Skin, list: readonly Volume[], about: readonly Volume[], line: 
   }
 }
 
+/* ———— what a horse does: the nod, the pawing of the snow ———— */
+
+/** A horse stands on the ground; one that stands higher than a house's first floor is a horse of bronze, on an arch or an attic: it neither
+ *  nods nor breathes. */
+export const alive = (y: number): boolean => y < 6;
+/** A horse kept waiting in the snow digs at it with its off fore: seconds from bout to bout, strokes in a bout, seconds to a stroke, and
+ *  where in the stroke the hoof meets the snow. */
+export const PAW = { cycle: 17, strokes: 3, beat: 1.15, strike: 0.66 } as const;
+/** where in its cycle a horse begins, by its place (the shader reads the same number) */
+export const pawPhase = (x: number, z: number): number => { const c = (x * 1.3 + z * 2.9) * 0.13; return c - Math.floor(c); };
+/** 1 where snow lies: the horses of the open scene paw. Set by whoever builds the scene's winter (breath.ts); one scene is open at a time. */
+export const pawing = { value: 0 };
+/** the nod about the withers at a second, radians (the shader's own) */
+const nod = (x: number, z: number, t: number): number => { const ph = x * 1.3 + z * 2.9; return 0.07 * Math.sin(t * 0.55 + ph) + 0.035 * Math.sin(t * 1.7 + ph * 1.9) - 0.03; };
+/** Between the nostrils of a horse that stands at (x, y, z) turned by `turn` degrees, and the way its breath goes. */
+export function muzzleAt(x: number, z: number, turn: number, scale: number, y: number, t: number): { x: number; y: number; z: number; dx: number; dz: number } {
+  const a = nod(x, z, t), c = Math.cos(a), s = Math.sin(a), h = 1.425 - 1.36, w = -1.47 + 0.58, r = (turn * Math.PI) / 180;
+  const up = 1.36 + h * c - w * s, on = -0.58 + h * s + w * c;
+  return { x: x + Math.sin(r) * on * scale, y: y + up * scale, z: z + Math.cos(r) * on * scale, dx: -Math.sin(r), dz: -Math.cos(r) };
+}
+
 let built: THREE.BufferGeometry | null = null;
 /** The horse's geometry (built once, copied for each scene): position, normal, colour and `aHorse` — the part and its two shares. */
 export function horseGeometry(): THREE.BufferGeometry {
@@ -134,9 +155,9 @@ export function horseGeometry(): THREE.BufferGeometry {
 export function horseMaterial(uT: { value: number }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.3 });
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, { uT });
+    Object.assign(shader.uniforms, { uT, uPaw: pawing });
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec3 aHorse; varying vec3 vHorse; varying vec3 vHide; varying float vOwn; uniform float uT;\nfloat hOwn(float s) { return fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898 + s, 78.233 - s))) * 43758.5453); }')
+      .replace('#include <common>', '#include <common>\nattribute vec3 aHorse; varying vec3 vHorse; varying vec3 vHide; varying float vOwn; uniform float uT, uPaw;\nfloat hOwn(float s) { return fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898 + s, 78.233 - s))) * 43758.5453); }')
       .replace('#include <color_vertex>', /* glsl */ `
         vHorse = aHorse; vHide = position; vOwn = hOwn(1.7);
         vColor = vec4(color, 1.);
@@ -152,7 +173,19 @@ export function horseMaterial(uT: { value: number }): THREE.MeshStandardMaterial
           vColor.rgb = mix(vColor.rgb, vec3(.62, .59, .55), aHorse.z * (position.y > 1. ? step(hOwn(5.3), .45) : step(hOwn(8.9), .28) * step(.3, fract(hOwn(8.9) * 9. + sign(position.x) * .31 + sign(position.z) * .17))));
         }`)
       .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
-        float ph = dot(instanceMatrix[3].xz, vec2(1.3, 2.9));
+        float ph = dot(instanceMatrix[3].xz, vec2(1.3, 2.9)), living = step(instanceMatrix[3].y, 6.), uT = uT * living;
+        if (uPaw * living > .5 && position.x > .05 && position.z < -.3 && position.y < .93 && aHorse.x < 2.5) {
+          /* the off fore digs the snow: drawn up and forward, struck down and back, three times over; then it stands */
+          float bout = fract(uT / ${PAW.cycle.toFixed(1)} + fract(ph * .13)) * ${PAW.cycle.toFixed(1)} / ${PAW.beat.toFixed(2)};
+          if (bout < ${PAW.strokes.toFixed(1)}) {
+            float s = fract(bout), swing = .56 * smoothstep(0., .46, s) - .72 * smoothstep(.5, .72, s) + .16 * smoothstep(.76, 1., s);
+            float bend = -1.15 * smoothstep(0., .3, s) * (1. - smoothstep(.36, .6, s)), low = smoothstep(.55, .45, position.y), high = smoothstep(.93, .72, position.y);
+            vec2 q = transformed.yz - vec2(.5, -.505); float b = bend * low;
+            transformed.yz = vec2(.5, -.505) + vec2(q.x * cos(b) - q.y * sin(b), q.x * sin(b) + q.y * cos(b));
+            q = transformed.yz - vec2(.95, -.48); b = swing * high;
+            transformed.yz = vec2(.95, -.48) + vec2(q.x * cos(b) - q.y * sin(b), q.x * sin(b) + q.y * cos(b));
+          }
+        }
         if (aHorse.x > 4.5) {
           /* an ear turns back for a moment and comes to the front again */
           float e = smoothstep(.72, .95, sin(uT * .83 + ph * 1.7 + step(0., position.x) * 2.1));
