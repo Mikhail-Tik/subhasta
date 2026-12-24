@@ -78,6 +78,8 @@ const DUMA4 = 'Члены Государственной думы (портре�
 const DUMA4_URL = 'https://archive.org/details/chlenygosudarstvennojdumy33';
 const CONSTANT = 'Констан (L. Constant Wairy). Mémoires. Paris, 1830; по картриджу 1812 г.';
 
+const BARR = 'На баррикадах революции. Орехово-Зуево, 1927';
+const barr = (leaf: number): string => `https://archive.org/details/nabarrikadahrevoljutsii61/page/n${leaf}/mode/1up`;
 export const LIKENESSES: readonly Likeness[] = [
   {
     id: 'kutuzov', name: 'М. И. Кутузов', born: 1747, seen: 1812, died: 1813, height: 1.68, stout: 1,
@@ -889,6 +891,42 @@ export const LIKENESSES: readonly Likeness[] = [
     moustache: { k: 1.1, thick: 1.15, droop: 0.3 },
     basis: 'По снимку Bain News Service (около 1910—1915, Библиотека Конгресса): высокий лоб, волосы назад, полные усы и короткая борода с проседью. В 1906 году седины меньше.',
     sources: [{ kind: 'photo', text: 'M. Kokovsoff, ок. 1910–1915; Bain News Service; Library of Congress, LC-B2- 2584-11 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014691689/', grade: 'S' }],
+  },
+  /* ———— the Morozovs and their weavers (S-2) ———— */
+  {
+    id: 'volkov', name: 'В. С. Волков', born: 1859, seen: 1885, height: 1.74, stout: 0,
+    /* a long lean young face, clean-shaven, straight brows low over deep-set eyes, a straight nose, a firm chin; a thick dark shock of hair thrown back and to the side */
+    face: { wide: 0.95, long: 1.05, jaw: 0.98, chin: 0.35, noseLen: 1.06, hook: 0.05, noseW: 0.95, lips: 0.9, mouth: 1, eyeGap: 0.99, eyeSize: 0.98, lid: 0.25, browH: -0.55, browThick: 1.15, forehead: 0.3, cheek: 0.45, full: 0, old: 0.05 },
+    hair: { colour: 0x2a1f18, grey: 0, volume: 0.75, curl: 0.45, fringe: 0.15, part: 0.4, burn: 0.15 },
+    eyes: 0x3a3028,
+    basis: 'По тюремной фотографии 1885 года: молодой, худощавый, бритый, густые тёмные волосы откинуты назад. Год рождения принят по виду: в прочитанных книгах его нет.',
+    sources: [{ kind: 'photo', text: `В. С. Волков в арестантском халате (1885 г.); ${BARR}, с. 10`, url: barr(13), grade: 'V' }],
+  },
+  {
+    id: 'moiseenko', name: 'П. А. Моисеенко', born: 1852, seen: 1885, died: 1923, height: 1.7, stout: 0.1,
+    /* a broad-browed face with light deep-set eyes; the hair combed straight back; a short beard along the jaw, the lip nearly bare */
+    face: { wide: 1.02, long: 1.02, jaw: 0.97, chin: 0.1, noseLen: 1.02, hook: -0.05, noseW: 1.08, bulb: 0.25, lips: 0.85, mouth: 0.98, eyeGap: 1.02, eyeSize: 1, lid: 0.2, browH: -0.3, browThick: 0.9, forehead: 0.55, cheek: 0.5, full: 0.05, old: 0.15 },
+    hair: { colour: 0x3a2c20, grey: 0, volume: 0.45, temple: 0.25, burn: 0.55, burnW: 0.3 },
+    beard: { len: 0.02, thick: 0.6 }, moustache: { k: 0.12 },
+    eyes: 0x66727a,
+    basis: 'По тюремной фотографии 1885 года: волосы зачёсаны назад, короткая борода по краю лица, усов почти нет, светлые глаза.',
+    sources: [
+      { kind: 'photo', text: `Пётр Анисимович Моисеенко в арестантском халате (1885 г.); ${BARR}, с. 12`, url: barr(15), grade: 'V' },
+      { kind: 'photo', text: `П. А. Моисеенко в центре группы, март 1923 г.; ${BARR}, с. 158`, url: barr(161), grade: 'V' },
+    ],
+  },
+  {
+    id: 'savva', name: 'С. Т. Морозов', born: 1862, seen: 1902, died: 1905, height: 1.68, stout: 0.75,
+    /* a round full face with high cheekbones, small quick narrowed eyes, a short broad nose; the hair cropped like a brush, a short dark moustache */
+    face: { wide: 1.1, long: 0.97, jaw: 1.06, chin: 0.1, full: 0.75, jowl: 0.3, chin2: 0.35, noseLen: 0.94, hook: -0.15, noseW: 1.15, bulb: 0.35, lips: 0.95, mouth: 0.95, eyeGap: 1.04, eyeSize: 0.88, lid: 0.5, squint: [0.2, 0.2], browH: 0.1, browThick: 0.9, forehead: 0.35, cheek: 0.75, old: 0.25 },
+    hair: { colour: 0x2a221c, grey: 0.05, bald: 0.12, volume: 0.12, burn: 0.1 },
+    moustache: { k: 0.55, thick: 0.9 },
+    eyes: 0x33291f,
+    basis: 'По фотографии и словам Горького: коренастый, круглое скуластое лицо, острый взгляд, волосы коротким ёжиком, небольшие усы.',
+    sources: [
+      { kind: 'photo', text: `Савва Тимофеевич Морозов; ${BARR}, с. 8`, url: barr(11), grade: 'V' },
+      { kind: 'words', text: '«коренастый человек с лицом татарина»; «острый взгляд проницательных глаз»: М. Горький. Литературные портреты. М., 1957, очерк «Савва Морозов» (по распознанному тексту)', grade: 'S' },
+    ],
   },
 ];
 

@@ -10,11 +10,12 @@
    по обследованию 1883 года). Закон 3 июня 1886 года — «100 главных документов» РВИО. Письмо Ван Гога 479 — издание Музея Ван Гога и
    Института Гюйгенса.
 
-   Люди: места приготовлены, сами фигуры придут с полосой H (мягкие тела, зимняя одежда, занятия). Кто стоял здесь по источникам —
-   рабочие-торфяники у дверей ткацкого корпуса, сторожа в казармах, ткачи и ткачихи, что «стали собираться группами» (Невский, с. 204). */
+   Люди обоих дней — nikolskoe/people.ts: сторожа с колотушками, торфяники у дверей, ткачи и ткачихи, что «стали собираться группами»
+   (Невский, с. 204), Волков, Шелухин и губернатор Судиенко (с. 205—206). */
 
 import type { FabricPart, RoomScene, Scatter, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
+import { CROWD11, peopleOf11January, peopleOf7January } from './nikolskoe/people';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -290,6 +291,12 @@ const clutter: Scatter[] = [
     note: ours('Забор двора.', 'Двор, где ткачи собирались начать стачку, назван (Невский, с. 204); ограда — наша.', at('nevsky1924', 'с. 204')) },
 ];
 
+/** the weavers farther down the hall, each between a pair of looms */
+const HANDS7: [number, number, number, number][] = ALLEYS.flatMap((a, k) => LOOMX.flatMap((x, i): [number, number, number, number][] => {
+  const near = Math.abs(x) < 6 && k >= 1; if (near || hash1(i * 7.7 + k * 3.1) < 0.3) return [];
+  const up = (i + k) % 2 ? 1 : -1; return [[r2(x + 0.5 * (hash1(i + k * 5) - 0.5)), r2(a + up * 0.36), up > 0 ? 180 : 0, FL]];
+}));
+
 const loomBlocks: [number, number, number, number][] = [
   ...ALLEYS.slice(0, 3).flatMap((a): [number, number, number, number][] => [[-19.3, -AISLE, a + 0.55, a + 4.05], [AISLE, 19.3, a + 0.55, a + 4.05]]),
   [-19.3, -AISLE, HZ0, ALLEYS[0]! - 0.55], [AISLE, 19.3, HZ0, ALLEYS[0]! - 0.55], [-19.3, -AISLE, ALLEYS[3]! + 0.55, ALLEYS[3]! + 2.05], [AISLE, 19.3, ALLEYS[3]! + 0.55, ALLEYS[3]! + 2.05],
@@ -456,8 +463,9 @@ export const nikolskoe1885: RoomScene = {
     { id: 'yale-nightcafe', sourceType: 'museum_catalog', host: 'museum', authorOrInstitution: 'Yale University Art Gallery',
       title: 'Vincent van Gogh, Le café de nuit (The Night Café), 1888, 1961.18.34', year: 1888, url: 'https://artgallery.yale.edu/collections/objects/12507' },
   ],
-  people: [],
-  clutter,
+  people: peopleOf7January(KD, KX0, LOOMX),
+  clutter: [...clutter, { kind: 'stander', at: HANDS7,
+    note: once('Ткачи и ткачихи у дальних станков.', 'Работали пара станков на человека; сколько людей было в этом зале утром 7 января, не сказано (Невский, с. 203–204).', at('nevsky1924', 'с. 203–204')) }],
   halt: { item: 'gaz', space: 'tkatskaya' },
   view: 'street',
   smoke: [[49, 41.5, -20], [-88, 38, -26], [-21, 10.2, 18.4], [-11, 10.2, 18.4]],
@@ -469,7 +477,7 @@ export const nikolskoe1885: RoomScene = {
     'Время расходится на минуты: «в исходе шестого часа» ткачи стали собираться, «в шесть часов» раздался крик (Невский, с. 204). Сцена стоит между ними.',
     'Харчевая марка напечатана с датой 1867 года; ходила ли она ещё в 1885-м, источник не говорит.',
     'В течение дня громили квартиры начальства, пекарню и лавку, был и погибший — приказчик Иван Захаров (Невский, с. 204–205). Сцена этого не показывает: она кончается вместе со станками.',
-    'Людей в сцене пока нет: их места приготовлены для новых фигур.',
+    'Лица есть только у тех, чьи снимки сохранились; остальные люди собирательные. Детей, которые жили и работали здесь, мы пока не показываем.',
   ],
 };
 
@@ -477,15 +485,12 @@ export const nikolskoe1885: RoomScene = {
    (Nevsky, p. 205–207). The same yard: the looms stand, the shop is boarded up, the snow is trodden by thousands; soldiers' fire, the
    Cossacks' horses. What the reader would do is asked, not told ———— */
 const n = (id: string): RoomScene['items'][number] => nikolskoe1885.items.find((i) => i.id === id)!;
-const SPEAK: [number, number] = [3.95, -0.6];
 const strikeFabric: FabricPart[] = [
   ...fabric,
   ...([[1, 4.4, 26, 13, 0x9a9b9c], [3, 1.9, 15, 8, 0x858584], [-9, 6.5, 17, 8, 0xa0a1a2], [13, 7.5, 18, 9, 0x9c9c9b], [2, 11, 11, 13, 0x969696]] as const).map(([x, z, w, d, t], i): FabricPart => ({ kind: 'mound', at: [x, -0.004 + i * 0.002, z], size: [w, 0.024, d], material: 'snow', tint: t })),
   /* boards nailed over the shop's windows and door */
   ...[17.05, 21.95].flatMap((z) => [0, 1, 2, 3].map((i) => box(LX0 - 0.5, 0.92 + i * 0.4, z + 0.04 * (i % 2), 0.03, 0.2, 1.75, 'board', i % 2 ? 0xb8955e : 0xc4a26a))),
   box(LX0 - 0.24, 0.1, LANE, 0.06, 2.05, 1.18, 'board', 0x4a5a4a), ...[0.6, 1.15, 1.7].map((y, i) => box(LX0 - 0.44, y, LANE, 0.03, 0.19, 1.7, 'board', i % 2 ? 0xc4a26a : 0xb8955e)),
-  /* the upturned box to speak from, by the stair tower */
-  box(SPEAK[0], 0, SPEAK[1], 0.7, 0.5, 0.5, 'board', 0x8a7050), box(SPEAK[0], 0.5, SPEAK[1], 0.74, 0.03, 0.54, 'board', 0x9a7e58),
 ];
 
 export const nikolskoe1885strike: RoomScene = {
@@ -499,11 +504,11 @@ export const nikolskoe1885strike: RoomScene = {
   lede: yes('Пятый день фабрика стоит. Во дворе войска. Губернатор зовёт на работу на старых условиях, и к нему из толпы сейчас выйдет ткач с тетрадью.', at('nevsky1924', 'с. 205–206')),
   spaces: nikolskoe1885.spaces.filter((s) => s.id !== 'lavka').sort((a, b) => Number(b.id === 'dvor') - Number(a.id === 'dvor')).map((s) => {
     const { lamps, ...rest } = s;
-    if (s.id === 'dvor') return { ...rest, eye: [-6.5, 1.7, 9.5], aim: [2.6, 2.6, -2.2], fov: 62, doors: s.doors.filter((d) => d.to !== 'lavka'), blocks: [...(s.blocks ?? []), [SPEAK[0] - 0.4, SPEAK[0] + 0.4, SPEAK[1] - 0.3, SPEAK[1] + 0.3]] };
+    if (s.id === 'dvor') return { ...rest, eye: [-5.2, 1.7, 5.7], aim: [1.6, 1.55, 4.7], fov: 60, doors: s.doors.filter((d) => d.to !== 'lavka') };
     if (s.id === 'kazarma') return { ...rest, ...(lamps ? { lamps } : {}), blocks: [...(s.blocks ?? []), [-13.5, -12.7, CZ1 - 0.55, CZ1]] };
     return rest;
   }),
-  fabric: { ...nikolskoe1885.fabric, parts: strikeFabric, reconstructed: [...nikolskoe1885.fabric.reconstructed, 'доски на окнах лавки', 'ящик у башни', 'места солдатского костра и коновязи'] },
+  fabric: { ...nikolskoe1885.fabric, parts: strikeFabric, reconstructed: [...nikolskoe1885.fabric.reconstructed, 'доски на окнах лавки', 'места солдатского костра и коновязи'] },
   items: [
     { id: 'listok', name: 'Листок рабочих', shape: 'nik-notice', space: 'dvor', at: [2.05, 1.34, -1.895], turn: 180, lenses: ['history', 'society'],
       caption: yes('«Ну, будь согласен на эту табель, а то, ежели не согласишься, то и фабрики вам не водить». Это они пишут хозяину.', at('nevsky1924', 'с. 205')),
@@ -511,14 +516,14 @@ export const nikolskoe1885strike: RoomScene = {
     { id: 'obyavlenie', name: 'Сорванное объявление', shape: 'nik-torn', space: 'dvor', at: [-2.0, 1.2, -1.895], turn: 180, lenses: ['history'],
       caption: yes('Здесь губернатор велел вывесить уступки Морозова: штрафы с 1 октября вернуть, а расценки оставить. Рабочие сорвали.', at('nevsky1924', 'с. 205')),
       detail: yes('Хозяин соглашался рассчитать всех и принять назад желающих, «предоставив себе при этом право не принимать обратно на службу рабочих по своему усмотрению».', at('nevsky1924', 'с. 205')) },
-    { id: 'trebovaniya', name: 'Тетрадь с требованиями', shape: 'nik-demands', space: 'dvor', at: [SPEAK[0] - 0.04, 0.53, SPEAK[1] + 0.03], turn: 186, lenses: ['society', 'history'],
-      caption: once('Штраф не больше 5 копеек с рубля. Расчёт — предупредив за 15 дней. Старосту артели выбираем сами.', 'Требования напечатаны у Невского полностью. Тетрадь была в руках у ткача Шелухина; ящик, где она лежит, — наш, пока в сцене нет людей.', at('nevsky1924', 'с. 205–206')),
+    { id: 'trebovaniya', name: 'Тетрадь с требованиями', shape: 'nik-demands', space: 'dvor', at: [-0.62, 1.16, 4.51], turn: -30, lenses: ['society', 'history'],
+      caption: once('Штраф не больше 5 копеек с рубля. Расчёт — предупредив за 15 дней. Старосту артели выбираем сами.', 'Требования напечатаны у Невского полностью. Тетрадь держал ткач Шелухин, у него её и взял Волков.', at('nevsky1924', 'с. 205–206')),
       detail: yes('Есть там и такое: «учредить Государственный контроль, который уравнял бы заработную плату». Рабочие просили, чтобы государство встало между ними и хозяином.', at('nevsky1924', 'с. 206')),
       action: { verb: 'Раскрыть', done: 'Раскрыта', states: 2 } },
     n('torf'),
     { ...n('gaz'), caption: yes('Рожок погашен пятый день: с него начали. Так же, гася газ, остановили четыре этажа прядильного корпуса.', at('nevsky1924', 'с. 204')), action: undefined },
     { ...n('chelnok'), caption: once('Челнок замер посреди хода. В зале, где нельзя было расслышать соседа, слышны шаги.', 'Станки остановились 7 января около шести утра (Невский, с. 204); где застыл этот челнок — наша догадка.', at('nevsky1924', 'с. 204')) },
-    n('shtrafy'),
+    { ...n('shtrafy'), detail: once('Губернатор, что вышел усмирять, потом напишет министру: «Из массы рассмотренных мною расчетных книжек не встретилось ни одной, где бы не значилось вычетов».', 'Секретная записка Судиенко, по Невскому.', at('nevsky1924', 'с. 201', 'S')) },
     { ...n('tetrad'), caption: yes('На каждом счёте клеймо: «деньги получены сполна». А декабрьский заработок хозяин ещё не отдал, говорят рабочие.', at('nevsky1924', 'с. 206')) },
     { ...n('samovar'), caption: once('Лавка закрыта, а есть надо. Одно из требований — выдавать харчи, пока спор не кончится, «без всякой расписки».', 'Требование — Невский, с. 206; что лавка заколочена, — наше допущение: 7 января громили и её.', at('nevsky1924', 'с. 204–206')) },
     { id: 'doski', name: 'Доски и молоток', shape: 'nik-boards', space: 'kazarma', at: [-13.1, 0, CZ1 - 0.03], turn: 0, lenses: ['history', 'society'],
@@ -570,7 +575,10 @@ export const nikolskoe1885strike: RoomScene = {
     { id: 'steps', space: '*', gain: 0.25, note: ours('Ваши шаги по снегу и половицам.', 'Звук наш.') },
   ],
   sources: [...nikolskoe1885.sources, { id: 'stanislavsky1924', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Constantin Stanislavsky', title: 'My Life in Art. Boston: Little, Brown, and Company, 1924', year: 1924, url: 'https://archive.org/details/mylifeinart00stanrich' }],
+  people: peopleOf11January(KD, KX0),
   clutter: [
+    { kind: 'stander', at: CROWD11,
+      note: once('Толпа рабочих заняла весь двор.', 'Накануне к губернатору пришли «около тысячи человек», 11-го толпа ответила Волкову: «Все, все, всех берите!» (Невский, с. 205–206). Число и места людей в сцене наши.', at('nevsky1924', 'с. 205–206')) },
     ...clutter.filter((k) => k.kind !== 'sack').map((k) => (k.kind === 'wall-lamp' ? { ...k, at: k.at.filter((a) => a[0] < 0) } : k.kind === 'barrel' ? { ...k, at: k.at.filter((a) => a[0] < 0) } : k)),
     { kind: 'horse', at: [[20.5, 24.6, 180], [22.3, 24.7, 172], [24.1, 24.5, 186], [26.0, 24.6, 178]], note: once('Казачьи лошади у забора.', 'Первый Донской казачий полк пришёл с губернатором (Невский, с. 205); где стояли лошади, не сказано.', at('nevsky1924', 'с. 205')) },
     { kind: 'campfire', at: [[21.0, 12.5, 0]], note: once('Костёр солдат.', 'Два батальона Великолуцкого полка названы (Невский, с. 205); костёр во дворе — наш.', at('nevsky1924', 'с. 205')) },
@@ -583,6 +591,6 @@ export const nikolskoe1885strike: RoomScene = {
     'Где именно губернатор говорил с толпой, источник не указывает: мы оставили тот же двор.',
     'Сколько человек арестовали, источники считают по-разному: «несколько сот» у Невского, 612 в сборнике 1927 года.',
     'Избиение толпы у казармы в сцене не показано: о нём сказано словами.',
-    'Людей в сцене пока нет: их места приготовлены для новых фигур. Без толпы этот двор пуст, и это главное, чего здесь не хватает.',
+    'Портретов губернатора Судиенко и Шелухина мы не нашли: их лица наши.',
   ],
 };
