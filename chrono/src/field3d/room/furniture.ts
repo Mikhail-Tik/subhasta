@@ -1032,7 +1032,7 @@ export const FAR_FROM = 6;
  *  most of the cost, from 5 m almost none of it; a cushion's rounding and a panel's 6 mm of relief are a pixel or two there) */
 export const FAR_AT = 5;
 /** the side (m) of the squares of floor in which a kind's pieces are drawn together: a square out of sight is not drawn at all */
-export const CELL = 6;
+export const CELL = 12;
 export function buildFurniture(list: { kind: string; at: [number, number, number?, number?]; scale: number }[], geometryOf: (kind: string) => THREE.BufferGeometry,
   shade: (at: [number, number, number?, number?]) => number, coarseOf?: (kind: string) => THREE.BufferGeometry): BuiltFurniture | null {
   if (!list.length) return null;

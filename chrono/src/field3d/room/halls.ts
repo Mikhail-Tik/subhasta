@@ -485,10 +485,10 @@ export function greatcoatSleeperGeometry(): THREE.BufferGeometry {
 
 /* ———— R-19: the same pieces as the far rows show them ————
    From the far rows of a hall (furniture.ts FAR_AT and more) a piece is drawn in these: the same outline, wood and leather, its faces
-   in their colours, the same blocks of wood and leather, but its rounded cushions square, its raised panels laid flat on its faces and
-   its pencil left to the near shape: fewer layers one over another and a half to a third of the triangles. Where the processor draws
-   the picture, the hall's four hundred seats and desks drawn whole were a fifth of its frame; drawn so from 5 m off, next to nothing
-   (BOARD R-19). */
+   in their colours, but in fewer blocks (a cheek and its arm one block, the seat and its frame one), its cushions square, its raised
+   panels laid flat on its faces, its pencil, shelf and ledge left to the near shape: a third of the triangles. Where the processor
+   draws the picture, a frame costs by the triangles and the draws sent, and the hall's four hundred seats and desks drawn whole were a
+   fifth of its full view (BOARD R-19). */
 /** a flat raised panel on a face at z0 facing −z: its frame and its field as two coloured quads, the field a hair proud */
 function flatPanel(k: Kit, w: number, h: number, at: V3, color: number, field: number) {
   const [x, y, z] = at, m = Math.min(0.04, w / 6, h / 6);
@@ -497,34 +497,26 @@ function flatPanel(k: Kit, w: number, h: number, at: V3, color: number, field: n
 }
 export function dumaSeatFarGeometry(): THREE.BufferGeometry {
   const k = new Kit(), W = 0.56, D = 0.5;
-  for (const s of [-1, 1]) {
-    k.box(0.04, 0.6, D - 0.04, OAK, [s * (W / 2 - 0.02), 0.3, 0.01]);
-    k.box(0.07, 0.035, D + 0.02, OAK_DARK, [s * (W / 2 - 0.02), 0.62, 0.0]);
-  }
-  k.box(W - 0.08, 0.06, D - 0.08, OAK_MID, [0, 0.34, 0.02]);
-  k.box(W - 0.1, 0.1, D - 0.1, CRIMSON, [0, 0.42, 0.0]);
+  /* each cheek with its arm in one block, the seat on its frame in one, the back's frame and leather */
+  for (const s of [-1, 1]) k.box(0.05, 0.64, D, OAK, [s * (W / 2 - 0.025), 0.32, 0.005]);
+  k.box(W - 0.1, 0.16, D - 0.1, CRIMSON, [0, 0.39, 0.0]);
   k.group((g) => {
-    g.box(W - 0.06, 0.58, 0.04, OAK, [0, 0.29, 0]);
-    g.box(W - 0.14, 0.46, 0.06, CRIMSON, [0, 0.3, -0.04]);
-    g.box(W - 0.02, 0.04, 0.06, OAK_DARK, [0, 0.6, 0]);
+    g.box(W - 0.06, 0.62, 0.05, OAK, [0, 0.31, 0]);
+    g.box(W - 0.14, 0.46, 0.04, CRIMSON, [0, 0.3, -0.045]);
   }, [0, 0.4, D / 2 - 0.02], [-0.12, 0, 0]);
   return k.done();
 }
 function deskFar(pad: boolean): THREE.BufferGeometry {
   const k = new Kit(), W = 0.98, D = 0.44, h = 0.74;
+  /* the front board with its dark plinth and its two panels laid on it, the two ends, the top; the shelf, the ledge and the top's
+     inlay are inside or under a pixel from here */
   k.box(W - 0.02, h - 0.02, 0.05, OAK, [0, (h - 0.02) / 2, -D / 2 + 0.025]);
   k.put(new THREE.PlaneGeometry(W - 0.02, 0.08).rotateY(Math.PI), OAK_DARK, [0, 0.04, -D / 2 - 0.002]);
   for (const s of [-1, 1]) flatPanel(k, W / 2 - 0.1, h - 0.26, [s * (W / 4 - 0.01), 0.42, -D / 2], OAK_MID, OAK);
   for (const s of [-1, 1]) k.box(0.03, h - 0.02, D - 0.04, OAK, [s * (W / 2 - 0.015), (h - 0.02) / 2, 0]);
-  k.box(W - 0.06, 0.018, D - 0.12, OAK_MID, [0, 0.58, -0.03]);
   k.group((g) => {
     g.box(W, 0.03, D, OAK_DARK, [0, 0, 0]);
-    g.put(new THREE.PlaneGeometry(W - 0.08, D - 0.1).rotateX(-H), 0x2e1c12, [0, 0.016, -0.01]);
-    g.box(W - 0.04, 0.025, 0.02, OAK_DARK, [0, 0.025, D / 2 - 0.012]);
-    if (pad) {
-      g.put(new THREE.PlaneGeometry(0.15, 0.21).rotateX(-H).rotateY(0.08), PAPER, [-0.18, 0.019, 0.0]);
-      g.put(new THREE.PlaneGeometry(0.15, 0.02).rotateX(-H).rotateY(0.08), 0x8a3a2a, [-0.18, 0.021, -0.095]);
-    }
+    if (pad) g.put(new THREE.PlaneGeometry(0.15, 0.21).rotateX(-H).rotateY(0.08), PAPER, [-0.18, 0.017, 0.0]);
   }, [0, h + 0.015, 0], [0.07, 0, 0]);
   return k.done();
 }
