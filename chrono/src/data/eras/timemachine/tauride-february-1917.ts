@@ -373,7 +373,8 @@ const SUPPER: [number, number, number, number][] = STACKS.flatMap(([x, z], k) =>
   const a = (j / 3) * Math.PI * 2 + k * 1.3, px = r2(x + Math.cos(a) * 1.1), pz = r2(z + Math.sin(a) * 1.1);
   return [px, pz, r2(facing([px, pz], [x, z])), 0.15];
 })).filter(([x, z]) => colOK(x, z) && LIVE_E.every(([a, b]) => Math.hypot(x - a, z - b) > 1.0));
-const SEAT_CRATES: [number, number, number][] = SUPPER.map(([x, z, t]) => [x, z, t]);
+/* the living soldiers who sit at supper in the hall (eda-a, spit) sit on boxes too, or they would sit on the air (R-14) */
+const SEAT_CRATES: [number, number, number][] = [...SUPPER.map(([x, z, t]): [number, number, number] => [x, z, t]), [-12.2, -18.8, 0], [-19.6, -18.9, 30]];
 /* the boxes carried in: «ящики со снарядами, с винтовками, с револьверами, а также ленты для пулеметов» and «куча мешков с мукой» two
    steps from the door (p. 103); their places are ours */
 const CRATES: [number, number, number][] = [[-3.4, -25.2, 0], [-2.5, -25.2, 6], [-3.0, -24.5, -4], [3.4, -25.3, 90], [4.2, -24.4, 80], [-26.6, -24.8, 10], [-27.4, -24.8, 0], [27.2, -12.0, 0]];
