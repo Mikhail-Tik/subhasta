@@ -11,8 +11,22 @@ type V3 = [number, number, number];
 const dist = (a: V3, b: V3) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
 /** the builder of a thing's geometry from primitives (exported for the scenes' own shapes, shapes/*.ts) */
 export class Kit {
+  /** R-19: while a thing is built for the far rows of a hall (`Kit.coarsely`), every part keeps its place, size and colour, but in fewer
+   *  facets: a rounded block becomes a plain box of the same bounds, a round part has half its sides (four at least). The near shape is
+   *  untouched; nothing of the thing is left out. */
+  static coarse = false;
+  /** build something in the coarse mode (a thing seen from the far rows of a hall: streets.ts, furniture.ts) */
+  static coarsely<T>(build: () => T): T { const was = Kit.coarse; Kit.coarse = true; try { return build(); } finally { Kit.coarse = was; } }
+  private static fewer(seg: number, least = 4): number { return Kit.coarse ? Math.max(least, Math.round(seg / 2)) : seg; }
   parts: THREE.BufferGeometry[] = [];
   private add(g: THREE.BufferGeometry, color: number, at: V3, turn: V3 = [0, 0, 0], glow = 0): this {
+    if (Kit.coarse && g.type === 'RoundedBoxGeometry') {
+      /* a rounded block (a cushion, an eased board) as a plain box over the same bounds, its swell included */
+      g.computeBoundingBox();
+      const b = g.boundingBox!, size = b.getSize(new THREE.Vector3()), mid = b.getCenter(new THREE.Vector3());
+      g.dispose();
+      g = new THREE.BoxGeometry(size.x, size.y, size.z).translate(mid.x, mid.y, mid.z);
+    }
     let geo = g.index ? g.toNonIndexed() : g;
     geo.rotateX(turn[0]); geo.rotateY(turn[1]); geo.rotateZ(turn[2]);
     geo.translate(at[0], at[1], at[2]);
@@ -26,12 +40,12 @@ export class Kit {
     return this;
   }
   box(w: number, h: number, d: number, color: number, at: V3, turn?: V3, glow = 0) { return this.add(new THREE.BoxGeometry(w, h, d), color, at, turn, glow); }
-  cyl(r0: number, r1: number, h: number, color: number, at: V3, turn?: V3, seg = 18, glow = 0) { return this.add(new THREE.CylinderGeometry(r1, r0, h, seg, 1), color, at, turn, glow); }
-  ball(r: number, color: number, at: V3, sy = 1, glow = 0) { return this.add(new THREE.SphereGeometry(r, 18, 12).scale(1, sy, 1), color, at, undefined, glow); }
-  ring(r: number, t: number, color: number, at: V3, turn?: V3) { return this.add(new THREE.TorusGeometry(r, t, 8, 24), color, at, turn); }
+  cyl(r0: number, r1: number, h: number, color: number, at: V3, turn?: V3, seg = 18, glow = 0) { return this.add(new THREE.CylinderGeometry(r1, r0, h, Kit.fewer(seg), 1), color, at, turn, glow); }
+  ball(r: number, color: number, at: V3, sy = 1, glow = 0) { return this.add(new THREE.SphereGeometry(r, Kit.fewer(18, 6), Kit.fewer(12, 4)).scale(1, sy, 1), color, at, undefined, glow); }
+  ring(r: number, t: number, color: number, at: V3, turn?: V3) { return this.add(new THREE.TorusGeometry(r, t, Kit.fewer(8), Kit.fewer(24, 8)), color, at, turn); }
   /** a lathe profile: [radius, height] from the foot up */
   lathe(profile: [number, number][], color: number, at: V3, glow = 0, seg = 24) {
-    return this.add(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), seg), color, at, undefined, glow);
+    return this.add(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), Kit.fewer(seg, 5)), color, at, undefined, glow);
   }
   /** any geometry made in place */
   put(g: THREE.BufferGeometry, color: number, at: V3, turn?: V3, glow = 0) { return this.add(g, color, at, turn, glow); }
@@ -43,7 +57,7 @@ export class Kit {
   }
   /** a torus or a part of one (a handle, a band, a rim), in the xy plane before its turn */
   arc(r: number, t: number, color: number, at: V3, turn?: V3, arc = Math.PI * 2, radial = 6, tubular = 24, glow = 0) {
-    return this.add(new THREE.TorusGeometry(r, t, radial, tubular, arc), color, at, turn, glow);
+    return this.add(new THREE.TorusGeometry(r, t, Kit.fewer(radial, 3), Kit.fewer(tubular, 6), arc), color, at, turn, glow);
   }
   /** a box with its edges eased: three boxes stacked crosswise, as a chamfer */
   bevel(w: number, h: number, d: number, e: number, color: number, at: V3, turn?: V3, glow = 0) {
@@ -63,7 +77,7 @@ export class Kit {
   rod(a: V3, b: V3, w: number, color: number, glow = 0) { return this.span(new THREE.BoxGeometry(w, dist(a, b), w), a, b, color, glow); }
   /** a round rod between two points, r0 at a and r1 at b */
   stick(a: V3, b: V3, r0: number, r1: number, color: number, seg = 10, glow = 0) {
-    return this.span(new THREE.CylinderGeometry(r1, r0, dist(a, b), seg, 1), a, b, color, glow);
+    return this.span(new THREE.CylinderGeometry(r1, r0, dist(a, b), Kit.fewer(seg), 1), a, b, color, glow);
   }
   /** a part built in its own frame, then turned and set in place */
   group(build: (k: Kit) => void, at: V3, turn: V3 = [0, 0, 0]): this {

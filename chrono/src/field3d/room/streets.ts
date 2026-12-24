@@ -606,14 +606,16 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   const inBatch = (k: string) => F.FURNITURE.has(k) || HL.HALLS.has(k);
   const furniture = [...byKind].filter(([k]) => inBatch(k)).flatMap(([kind, list]) => list.map((e) => ({ kind, ...e })));
   for (const k of [...F.FURNITURE, ...HL.HALLS]) byKind.delete(k as Thing);
-  const batch = F.buildFurniture(furniture, (k) => CLUTTER[k as Thing](), (at) => 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3));
-  if (batch) { group.add(batch.mesh); meshes.push(batch.mesh); triangles += batch.triangles; }
+  /* R-19: one instanced draw a kind of many pieces (the far pieces of the most numerous in their coarse shape), the single pieces batched */
+  const batch = F.buildFurniture(furniture, (k) => CLUTTER[k as Thing](), (at) => 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3), (k) => Kit.coarsely(() => CLUTTER[k as Thing]()));
+  if (batch) { for (const mesh of batch.meshes) { group.add(mesh); meshes.push(mesh); } triangles += batch.triangles; }
   /* 2.21: the stalls near the eye with their goods, those over a street's width off in lumps (one draw a roof): a great market has a hundred */
   const stalls: { mesh: THREE.InstancedMesh; far: string; at: THREE.Matrix4[]; tint: THREE.Color[]; x: number[]; z: number[] }[] = [], lumps = new Map<string, THREE.InstancedMesh>();
   for (const [key, list] of byKind) {
     if (!list.length) continue;
     const [first, goods, roof] = key.split('/'), kind = first as Thing;
-    const geometry = !goods ? CLUTTER[kind]() : kind === 'tent' ? tentGeometry(goods as TentCut) : stallGeometry(goods as Goods, roof as StallRoof);
+    /* R-19: each kind's corners shared (furniture.ts `shared`): the same picture with a third to a sixth of the corners to light */
+    const geometry = F.shared(!goods ? CLUTTER[kind]() : kind === 'tent' ? tentGeometry(goods as TentCut) : stallGeometry(goods as Goods, roof as StallRoof));
     const glows = kind === 'torch' || kind === 'campfire' || steady(kind) || kind === 'lantern' || kind === 'gas-jet', horse = kind === 'horse', loom = kind === 'loom';
     animated ||= glows || horse || loom;
     const material = horse ? horseMaterial(uT) : loom ? loomMaterial(uRun) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
@@ -668,7 +670,7 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
     triangles += ((geometry.index ?? geometry.getAttribute('position')).count / 3) * list.length;
   }
   for (const roof of lumps.keys()) {
-    const own = stalls.filter((s) => s.far === roof), mesh = new THREE.InstancedMesh(farStall(roof as StallRoof), own[0]!.mesh.material as THREE.Material, own.reduce((n, s) => n + s.at.length, 0));
+    const own = stalls.filter((s) => s.far === roof), mesh = new THREE.InstancedMesh(F.shared(farStall(roof as StallRoof)), own[0]!.mesh.material as THREE.Material, own.reduce((n, s) => n + s.at.length, 0));
     let k = 0;
     for (const s of own) s.at.forEach((a, i) => { mesh.setMatrixAt(k, a); mesh.setColorAt(k++, s.tint[i]!); });
     mesh.computeBoundingSphere(); mesh.count = 0; mesh.castShadow = mesh.receiveShadow = true; mesh.name = 'Улица: дальние лотки';
@@ -690,7 +692,7 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   return {
     group, draws: meshes.length, triangles, animated,
     light(l) { uNight.value = 1 - THREE.MathUtils.smoothstep(l.day, 0.15, 0.6); },
-    update(t, eye) { if (eye && stalls.length) sortOut(eye); uT.value = t; if (!halted && lastT >= 0) uRun.value += Math.max(0, Math.min(1, t - lastT)); lastT = t; },
+    update(t, eye) { if (eye && stalls.length) sortOut(eye); if (eye && batch) batch.near(eye); uT.value = t; if (!halted && lastT >= 0) uRun.value += Math.max(0, Math.min(1, t - lastT)); lastT = t; },
     halt(on) { halted = on; uHalt.value = on ? 1 : 0; },
     dispose() {
       group.removeFromParent();

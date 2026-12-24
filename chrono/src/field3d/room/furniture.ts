@@ -16,6 +16,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Kit } from './props';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { pianoGeometry } from './gallery';
 
 type V3 = [number, number, number];
@@ -995,27 +996,111 @@ export const FURNITURE = new Set<string>(['armchair-empire', 'sofa-empire', 'doo
   'bookcase', 'etagere', 'dressing-table', 'washstand', 'flower-stand', 'wheelchair', 'trumeau', 'fireplace', 'piano-covered', 'plank-fence',
   'painting-wood', 'painting-wood-black', 'painting-varnish']);
 
-/** All the furniture of a scene in one batched draw (THREE.BatchedMesh): each kind's geometry once, each piece an instance with its own place,
- *  turn, scale and shade, culled piece by piece. A house of thirty kinds of furniture costs one draw and one more in the shadow pass, where
- *  one instanced mesh a kind would cost thirty (BOARD R-16: the Ipatiev house went from 66 to 113 calls a frame that way). */
+/** A thing's geometry with its corners shared (R-19): the Kit builds every part as loose triangles, three corners each, so a box is 36
+ *  corners for its 8; the same geometry indexed, corners of equal place, normal and colour merged, draws the same picture with a third to
+ *  a sixth of the corners to light — where the drawing is done by the processor (a school's panel without a graphics card) the corners
+ *  are most of a hall's frame. Nothing is moved: a corner is merged only with its exact twin. */
+export function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  if (g.index) return g;
+  const out = mergeVertices(g);
+  out.computeBoundingSphere();
+  g.dispose();
+  return out;
+}
+
+/** How the furniture of a scene is drawn (R-19). Each kind of which a scene has two pieces or more is one instanced draw (its geometry
+ *  once, each piece an instance with its own place, turn, scale and shade); the kinds of one piece share one batched draw. Before R-19
+ *  all of it was one THREE.BatchedMesh: one call for three.js, but under it one draw a piece wherever the browser has no true multi-draw
+ *  (ANGLE on Direct3D, Metal and Vulkan loops it; SwiftShader too) — the White hall's 400 seats and desks were 400 draws a frame, and
+ *  its full view a third slower. A kind of many pieces (`FAR_FROM` and more) has a coarse shape too (`Kit.coarsely`: the same parts in
+ *  fewer facets): the pieces farther from the eye than `FAR_AT` are drawn with it, the near ones whole; the line is far enough off that
+ *  a rounded edge or a sixth side less is under a pixel's worth of difference. */
+export interface BuiltFurniture {
+  meshes: (THREE.InstancedMesh | THREE.BatchedMesh)[];
+  /** the triangles of all the pieces drawn whole (what the scene costs at its nearest) */
+  triangles: number;
+  /** the pieces near `eye` whole, the far ones coarse; again only when the eye has moved to another cell of a metre */
+  near(eye: { x: number; y?: number; z: number }): void;
+  /** the pieces each instanced draw holds now: for the tests */
+  readonly split: { kind: string; near: number; far: number }[];
+}
+/** from how many pieces a kind has a coarse shape for the far ones */
+export const FAR_FROM = 12;
+/** how far (m) from the eye a piece of such a kind is drawn coarse */
+export const FAR_AT = 11;
 export function buildFurniture(list: { kind: string; at: [number, number, number?, number?]; scale: number }[], geometryOf: (kind: string) => THREE.BufferGeometry,
-  shade: (at: [number, number, number?, number?]) => number): { mesh: THREE.BatchedMesh; triangles: number } | null {
+  shade: (at: [number, number, number?, number?]) => number, coarseOf?: (kind: string) => THREE.BufferGeometry): BuiltFurniture | null {
   if (!list.length) return null;
-  const kinds = [...new Set(list.map((e) => e.kind))], geos = new Map(kinds.map((k) => [k, geometryOf(k)]));
-  const vertices = [...geos.values()].reduce((n, g) => n + g.getAttribute('position').count, 0);
+  const whole = (k: string) => shared(geometryOf(k)), coarse = coarseOf && ((k: string) => shared(coarseOf(k)));
+  const byKind = new Map<string, typeof list>();
+  for (const e of list) { const l = byKind.get(e.kind) ?? []; l.push(e); byKind.set(e.kind, l); }
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
-  const mesh = new THREE.BatchedMesh(list.length, vertices, 0, material), ids = new Map<string, number>();
-  for (const [k, g] of geos) { ids.set(k, mesh.addGeometry(g)); g.dispose(); }
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(), up = new THREE.Vector3(0, 1, 0);
-  let triangles = 0;
-  for (const e of list) {
-    const id = mesh.addInstance(ids.get(e.kind)!);
+  const meshes: (THREE.InstancedMesh | THREE.BatchedMesh)[] = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(), up = new THREE.Vector3(0, 1, 0);
+  const place = (e: (typeof list)[number]) => {
     q.setFromAxisAngle(up, ((e.at[2] ?? 0) * Math.PI) / 180);
-    mesh.setMatrixAt(id, m.compose(new THREE.Vector3(e.at[0], e.at[3] ?? 0, e.at[1]), q, new THREE.Vector3(e.scale, e.scale, e.scale)));
-    mesh.setColorAt(id, c.setScalar(shade(e.at)));
-    triangles += mesh.getGeometryRangeAt(ids.get(e.kind)!)!.count / 3;
+    return m.compose(new THREE.Vector3(e.at[0], e.at[3] ?? 0, e.at[1]), q, new THREE.Vector3(e.scale, e.scale, e.scale));
+  };
+  const count = (g: THREE.BufferGeometry) => (g.index ?? g.getAttribute('position')).count / 3;
+  let triangles = 0;
+  /* the kinds of one piece: one batched draw (a piece a draw under it, as before) */
+  const single = [...byKind].filter(([, l]) => l.length === 1).map(([k, l]) => ({ kind: k, e: l[0]! }));
+  if (single.length) {
+    const geos = new Map(single.map(({ kind }) => [kind, whole(kind)]));
+    const vertices = [...geos.values()].reduce((n, g) => n + g.getAttribute('position').count, 0);
+    const indices = [...geos.values()].reduce((n, g) => n + (g.index?.count ?? 0), 0);
+    const batch = new THREE.BatchedMesh(single.length, vertices, indices, material), ids = new Map<string, number>();
+    for (const [k, g] of geos) { ids.set(k, batch.addGeometry(g)); triangles += count(g); g.dispose(); }
+    for (const { kind, e } of single) {
+      const id = batch.addInstance(ids.get(kind)!);
+      batch.setMatrixAt(id, place(e));
+      batch.setColorAt(id, c.setScalar(shade(e.at)));
+    }
+    batch.castShadow = batch.receiveShadow = true;
+    batch.name = 'Мебель';
+    meshes.push(batch);
   }
-  mesh.castShadow = mesh.receiveShadow = true;
-  mesh.name = 'Мебель';
-  return { mesh, triangles };
+  /* the kinds of many pieces: one instanced draw each, and a coarse one for the far pieces of the most numerous */
+  interface Lod { kind: string; near: THREE.InstancedMesh; far: THREE.InstancedMesh; at: THREE.Matrix4[]; tint: THREE.Color[]; p: [number, number, number][]; n: number; f: number }
+  const lods: Lod[] = [];
+  const instanced = (g: THREE.BufferGeometry, n: number, name: string) => {
+    const mesh = new THREE.InstancedMesh(g, material, n);
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.name = name;
+    meshes.push(mesh);
+    return mesh;
+  };
+  for (const [kind, l] of byKind) {
+    if (l.length < 2) continue;
+    const g = whole(kind), mesh = instanced(g, l.length, 'Мебель: ' + kind);
+    triangles += count(g) * l.length;
+    const at = l.map((e) => place(e).clone()), tint = l.map((e) => new THREE.Color().setScalar(shade(e.at)));
+    at.forEach((a, i) => { mesh.setMatrixAt(i, a); mesh.setColorAt(i, tint[i]!); });
+    mesh.computeBoundingSphere();
+    if (l.length < FAR_FROM || !coarse) continue;
+    const far = instanced(coarse(kind), l.length, 'Мебель вдали: ' + kind);
+    at.forEach((a, i) => { far.setMatrixAt(i, a); far.setColorAt(i, tint[i]!); });
+    far.computeBoundingSphere();
+    far.count = 0;
+    lods.push({ kind, near: mesh, far, at, tint, p: l.map((e) => [e.at[0], e.at[3] ?? 0, e.at[1]]), n: l.length, f: 0 });
+  }
+  let cell = '';
+  return {
+    meshes, triangles,
+    get split() { return [...byKind].filter(([, l]) => l.length > 1).map(([kind, l]) => { const o = lods.find((x) => x.kind === kind); return { kind, near: o ? o.n : l.length, far: o ? o.f : 0 }; }); },
+    near(eye) {
+      if (!lods.length) return;
+      const ex = Math.round(eye.x), ey = Math.round(eye.y ?? 1.6), ez = Math.round(eye.z), now = `${ex},${ey},${ez}`;
+      if (now === cell) return;
+      cell = now;
+      for (const o of lods) {
+        let n = 0, f = 0;
+        o.at.forEach((a, i) => {
+          const [x, y, z] = o.p[i]!, to = Math.hypot(x - ex, y + 0.5 - ey, z - ez) < FAR_AT ? o.near : o.far, k = to === o.near ? n++ : f++;
+          to.setMatrixAt(k, a); to.setColorAt(k, o.tint[i]!);
+        });
+        o.n = o.near.count = n; o.f = o.far.count = f;
+        for (const mesh of [o.near, o.far]) { mesh.visible = mesh.count > 0; mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor!.needsUpdate = true; }
+      }
+    },
+  };
 }
