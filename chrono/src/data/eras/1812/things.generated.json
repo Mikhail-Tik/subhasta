@@ -638,6 +638,73 @@
   }
  },
  {
+  "id": "moscow-bearskin-guard",
+  "battleId": "moscow",
+  "name": "Медвежья шапка гренадера Старой гвардии",
+  "shape": "pokl-bearskin",
+  "feel": "cloth",
+  "at": {
+   "lat": 55.749918,
+   "lng": 37.617299
+  },
+  "turn": 30,
+  "near": "Императорская гвардия",
+  "placed": "В шесть часов утра 3 (15) сентября гвардия с главной квартирой вошла в Кремль (Богданович, т. 2, с. 304; место части — по картриджу, в самом Кремле оно условно). Шапка на мостовой — место выбрано редакцией.",
+  "placedBy": [
+   {
+    "sourceId": "m-i-bogdanovich-3cb636",
+    "citationDetail": "с. 304",
+    "certainty": "S"
+   }
+  ],
+  "evidence": "reconstruction",
+  "caption": "Медвежья шапка пешего гренадера гвардии. К параду к ней добавляют шнур и султан: красный у гренадер, красно-зелёный у егерей.",
+  "detail": "По статье Ж.-Ф. Брюна (Фонд Наполеона): такую шапку гренадеры носили со времён Революции; положено из медвежьего меха, но к концу Империи её шили и из козьего; бывали варианты с налобной бляхой или без, с донцем, с козырьком. Шапка здесь — с красным султаном гренадер.",
+  "provenance": [
+   {
+    "sourceId": "jean-fran-ois-brun-fondation-75143c",
+    "citationDetail": "раздел о медвежьей шапке; «bonnet (= dit ourson)»; «Dit aussi « ourson » ou « bonnet d'oursin », il équipait à partir de la Révolution les grenadiers»; «Théoriquement en poil d'ourson, il est parfois confectionné en poils de chèvre à la fin de l'Empire»; «présence ou absence de plaque frontale, de calotte au sommet ou de visière»; раздел о медвежьей шапке; «y ajoutant seulement, pour la grande tenue, cordon et plumet»; раздел об униформе; «grenadiers (rouge)»",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "moscow-furs",
+  "battleId": "moscow",
+  "name": "Меха и шубы из московских лавок",
+  "shape": "petr-furs",
+  "feel": "cloth",
+  "at": {
+   "lat": 55.752866,
+   "lng": 37.624914
+  },
+  "turn": -25,
+  "near": "Торговые ряды («Биржа» у Лабома)",
+  "placed": "Торговые ряды Китай-города: «обширное здание, полное товаров», которое Лабом зовёт Биржей (с. 193; место — по картриджу). Откуда именно солдаты несли меха, источники не говорят — место выбрано редакцией.",
+  "placedBy": [
+   {
+    "sourceId": "labaume-1814",
+    "citationDetail": "с. 193: «un vaste bâtiment rempli de marchandises, appelé la Bourse»; также: М. И. Богданович, с. 304",
+    "certainty": "S"
+   }
+  ],
+  "evidence": "reconstruction",
+  "caption": "Меха из московских лавок. Капитан Лабом видел, как солдаты набрасывали на плечи самые дорогие меха, женские и детские шубы.",
+  "detail": "Э. Лабом, «Relation circonstanciée de la campagne de Russie» (1814), с. 205: «…d'autres mettaient sur leurs épaules, sans choix ni discernement, les fourrures les plus estimées: beaucoup se couvraient de pelisses de femmes et d'enfans» — перевод редакции. Какие именно меха, источник не называет: лисья шкура и соболья накидка в связке — схема.",
+  "provenance": [
+   {
+    "sourceId": "labaume-1814",
+    "citationDetail": "с. 205: «…d'autres mettaient sur leurs épaules, sans choix ni discernement, les fourrures les plus estimées: beaucoup se couvraient de pelisses de femmes et d'enfans…» — сверено по снимку страницы: data/research/v91/bourgogne_1812.json (запись B-45)",
+    "certainty": "V"
+   }
+  ],
+  "action": {
+   "label": "Развернуть шубу",
+   "undo": "Свернуть",
+   "text": "Шуба на меху: такие, женские и детские, солдаты надевали без разбора."
+  }
+ },
+ {
   "id": "paris-shot-12pdr",
   "battleId": "paris",
   "name": "Ядро 12-фунтовой пушки",

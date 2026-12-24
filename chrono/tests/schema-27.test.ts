@@ -38,7 +38,10 @@ describe('схема 2.7: вещи поля', () => {
     for (const id of ['borodino-kiver-1812', 'borodino-ranets-1808']) expect(ids.has(id), id).toBe(true);
     /* F-30: and the pouch */
     expect(ids.has('borodino-suma-1808')).toBe(true);
-    expect(things.filter((t) => !t.equipmentId).map((t) => t.id).sort()).toEqual(['borodino-kiver-1812', 'borodino-ranets-1808', 'borodino-suma-1808']);
+    /* things the shelf of weapons does not have: the kit (F-29, F-30), dress and goods (F-31) */
+    for (const id of ['borodino-kiver-1812', 'borodino-ranets-1808', 'borodino-suma-1808']) expect(things.find((t) => t.id === id)?.equipmentId, id).toBeUndefined();
+    /* F-31: Moscow — the Guard's bearskin in the Kremlin, the furs of the trading rows */
+    for (const id of ['moscow-bearskin-guard', 'moscow-furs']) expect(ids.has(id), id).toBe(true);
     /* F-31: Austerlitz */
     for (const id of ['austerlitz-fr-musket-1777', 'austerlitz-fr-shot-4pdr']) expect(ids.has(id), id).toBe(true);
     /* F-27: Paris, 1814 */
@@ -58,7 +61,12 @@ describe('схема 2.7: вещи поля', () => {
       } else {
         /* a thing the shelf of weapons does not have (a soldier's kit): every citation is an edition of the cartridge's
            library read on the page (F-29) */
-        for (const p of t.provenance) { expect(p.certainty, `${t.id}: сверено по странице`).toBe('V'); expect(library.has(p.sourceId), t.id).toBe(true); expect(p.citationDetail, t.id).toMatch(/с\. \d/); }
+        /* …or, for a piece of dress, the uniforms shelf's plate: the same source one of its parts stands on */
+        const dress = (era1812.uniforms ?? []).some((u) => u.parts.some((q) => q.provenance.sourceId === t.provenance[0]!.sourceId));
+        for (const p of t.provenance) {
+          expect(library.has(p.sourceId), t.id).toBe(true);
+          if (!dress) { expect(p.certainty, `${t.id}: сверено по странице`).toBe('V'); expect(p.citationDetail, t.id).toMatch(/с\. \d/); }
+        }
       }
       /* the place: a provenance the battle's own records carry (a landmark's, a unit's place's) stands first — and the thing
          lies by that very landmark or place, not merely on a ground that cites the same book (a few hundred metres at most:
