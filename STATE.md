@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v199 (24 Dec 2026): ChronoGlobe — likeness cards for the commanders of the smaller 1812 fields (board P-5, lane «Портреты», Claude).** Code `e8e4ad2e`, `ed711e80`. Wittgenstein (the Ushakov collection engraving, 1822), Oudinot, Davout, Murat and Ney (the Versailles portraits), Ney again and Eugène de Beauharnais (the sheet «Маршалы Наполеона»), all from «Отечественная война и русское общество» (1912, vol. 3: p. 106, sheets 20, 21; flag V); heights a guess, said so on each card. Osterman's field id `osterman` now finds the record `ostermann`, so he no longer stands at Ostrovno in a stranger's head. Guard test: every commander at a field's headquarters, Austerlitz included, has a record. 81 records. Checks: tsc clean, 2003 tests, pack, walk clean.
 - **F-31 (24 Dec 2026): things in the hand on the poorer grounds — Austerlitz, Moscow, Smolensk (BOARD F-31; codex-fable; on the
   author's word of 24 Dec: «продолжить предметы поля после Бородина… начиная с самой бедной. Каждая вещь лежит там, где её место
   по источнику, а то, о чём источник молчит, помечено. Ничего не убирать, только добавлять»).** `65c5cae6`…`b126ca8d`, docs `21913b87`.
