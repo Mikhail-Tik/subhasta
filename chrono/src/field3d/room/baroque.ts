@@ -19,6 +19,7 @@ import type {
   ParterreFeature, Risalit, RoofFeature, SculptureFeature, SkylineFeature, SkylineItem, StairFeature, TerraceFeature, TreeFeature, V2, V3,
 } from '../../types/sandbox';
 import { MATERIALS } from './fabric';
+import { armOf, band, faceOf, hairOf, hand, head, legOf, shoe, skirt, trunk } from './figure';
 import { isRussian, russianItem } from './russian';
 
 const D2R = Math.PI / 180;
@@ -108,6 +109,20 @@ export class Writer {
     _col.multiplyScalar(k);
     this.col.push(_col.r, _col.g, _col.b);
     this.glw.push(this.glowAt ? this.glowAt(p) : this.glow);
+  }
+  /** A shape built elsewhere (a figure's trunk, a limb, a head from figure.ts), written in the current frame triangle by triangle, its
+   *  own normals kept; its colours give way to the material's (A-26: a statue of the figures' own soft bodies) */
+  geom(g: THREE.BufferGeometry): this {
+    const p = g.getAttribute('position'), nr = g.getAttribute('normal'), ix = g.index;
+    const n = ix ? ix.count : p.count, P = new THREE.Vector3(), N = new THREE.Vector3();
+    for (let i = 0; i < n; i++) {
+      const k = ix ? ix.getX(i) : i;
+      this.local([p.getX(k), p.getY(k), p.getZ(k)], P);
+      if (nr) this.dir([nr.getX(k), nr.getY(k), nr.getZ(k)], N).normalize(); else N.set(0, 1, 0);
+      this.put(P, N);
+    }
+    g.dispose();
+    return this;
   }
   /** A flat triangle; `hint` (local) says which way its face looks, and the winding follows it. */
   tri(a: V3, b: V3, c: V3, hint?: V3): this {
@@ -1210,38 +1225,48 @@ export const PROTOS: Record<string, (w: Writer) => void> = {
    *  laurel wreath, the left holds a palm branch across the body, the wings rise from the shoulders back and out (A-25: Narva Gate's
    *  Glory, «Ника с пальмовой ветвью и лавровым венком», and its genii «with wreaths of laurel», Baedeker 1914, p. 129) */
   victory: (w) => {
-    /* the chiton: a flared hem on a small foot, the girdle high, the breast, the shoulders; a little deeper than wide in no way */
-    w.within(new THREE.Matrix4().makeScale(1, 1, 0.8), () => w.lathe([[0.001, 0], [0.3, 0], [0.33, 0.04], [0.3, 0.16], [0.25, 0.45], [0.21, 0.8],
-      [0.18, 1.02], [0.15, 1.12], [0.17, 1.16], [0.2, 1.27], [0.2, 1.36], [0.17, 1.44], [0.1, 1.5], [0.05, 1.55], [0.001, 1.57]], 14));
-    /* folds of the skirt: a few ridges run down from the girdle */
-    for (let i = 0; i < 7; i++) {
-      const a = (-0.5 + i / 6) * 2.2, x = Math.sin(a), z = Math.cos(a);
-      w.within(new THREE.Matrix4().makeRotationY(a), () => w.lathe([[0.02, 0.06], [0.03, 0.4], [0.02, 1.0]], 5, [0, 0, (0.26 * 0.8) / Math.hypot(0.8 * x, z / 0.8)]));
-    }
-    w.lathe([[0.04, 1.55], [0.045, 1.6], [0.001, 1.62]], 8);                 // the neck
-    w.ball(0.1, [0, 1.71, 0.01], 1.18, 2);                                     // the head
-    w.ball(0.065, [0, 1.75, -0.08], 0.9, 1);                                   // the hair gathered behind
-    /* the right arm raised high and a little forward; the wreath above the hand, in the plane of the face */
-    w.within(new THREE.Matrix4().makeRotationZ(-0.38).setPosition(0.17, 1.43, 0.02), () => w.lathe([[0.055, 0], [0.045, 0.32], [0.038, 0.6], [0.03, 0.66]], 7));
-    for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; w.ball(0.034, [0.43 + 0.13 * Math.cos(a), 2.18 + 0.13 * Math.sin(a), 0.06], 1, 0, 0.2, 30 + i); }
-    /* the left arm bent at the elbow across the body, the palm branch held up beside the shoulder */
-    w.within(new THREE.Matrix4().makeRotationZ(Math.PI - 0.25).setPosition(-0.18, 1.42, 0.02), () => w.lathe([[0.05, 0], [0.042, 0.3]], 7));
-    w.within(new THREE.Matrix4().makeRotationX(-1.2).setPosition(-0.26, 1.14, 0.04), () => w.lathe([[0.04, 0], [0.032, 0.26]], 7));
-    w.within(new THREE.Matrix4().makeRotationZ(0.32).setPosition(-0.25, 1.08, 0.28), () => {
-      w.lathe([[0.012, 0], [0.008, 1.05]], 4);
-      for (let i = 0; i < 9; i++) {
-        const y = 0.35 + i * 0.075, L = 0.18 * Math.sin(Math.PI * (i + 1) / 10) + 0.05;
-        for (const sd of [-1, 1]) w.within(new THREE.Matrix4().makeRotationZ(sd * 0.9).setPosition(0, y, 0), () => w.box(-0.012, 0.012, 0, L, -0.004, 0.004));
-      }
+    /* A-26: the body is a figure's own (figure.ts), a woman 1.7 m high, turned to face +z: the trunk with its shoulders and breast, the
+       chiton girded under the breast and falling to the feet in deep folds, with its overfold to the hips; bare arms, the right raised with
+       the wreath, the left bent with the palm; the head with its hair in a knot */
+    const seed = 4.2, SH = 0.168;
+    w.within(new THREE.Matrix4().makeRotationY(Math.PI), () => {
+      w.geom(trunk(1.0, 1.465, seed, true));
+      w.geom(skirt(1.2, 0.012, 0.15, 0.31, 0.78, 1, seed, 13));
+      w.geom(skirt(1.3, 0.9, 0.165, 0.235, 0.8, 1, seed + 1, 9));
+      w.geom(band(1.205, 0.035, 0.009, seed, true));
+      w.geom(new THREE.CylinderGeometry(0.047, 0.055, 0.13, 12).translate(0, 1.515, -0.003));
+      const face = faceOf(7.3), at = (g: THREE.BufferGeometry) => g.scale(0.95, 0.95, 0.95).translate(0, 1.585, -0.005);
+      w.geom(at(head(face, new THREE.Color(1, 1, 1), new THREE.Color(1, 1, 1))));
+      for (const g of hairOf('bun', face, seed)) w.geom(at(g));
+      /* an arm turned at its shoulder: raised (r about z) and brought forward (f about x), with its hand */
+      const arm = (side: number, r: number, f: number, curl: number): THREE.Matrix4 => {
+        const pv = new THREE.Vector3(side * (SH + 0.0025), 1.34, 0);
+        const m = new THREE.Matrix4().makeTranslation(pv.x, pv.y, pv.z).multiply(new THREE.Matrix4().makeRotationX(f)).multiply(new THREE.Matrix4().makeRotationZ(side * r)).multiply(new THREE.Matrix4().makeTranslation(-pv.x, -pv.y, -pv.z));
+        w.within(m, () => { w.geom(armOf(side, SH, { bare: true, seed })); for (const g of hand([side * (SH + 0.045), 0.83, -0.005], side, curl)) w.geom(g); });
+        return m;
+      };
+      /* the right raised high and a little forward, the wreath held up in its hand */
+      const right = arm(-1, 2.55, -0.25, 0.55), top = new THREE.Vector3(-(SH + 0.045), 0.73, -0.01).applyMatrix4(right);
+      for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; w.ball(0.03, [top.x + 0.13 * Math.cos(a), top.y + 0.13 + 0.13 * Math.sin(a), top.z], 1, 0, 0.2, 30 + i); }
+      /* the left forward from the shoulder, the palm branch rising from its hand beside the head */
+      const left = arm(1, 0.15, 0.85, 0.85), grip = new THREE.Vector3(SH + 0.045, 0.75, -0.01).applyMatrix4(left);
+      w.within(new THREE.Matrix4().makeRotationZ(-0.3).setPosition(grip.x, grip.y - 0.25, grip.z), () => {
+        w.lathe([[0.012, 0], [0.008, 1.05]], 4);
+        for (let i = 0; i < 9; i++) {
+          const y = 0.4 + i * 0.07, L = 0.17 * Math.sin(Math.PI * (i + 1) / 10) + 0.05;
+          for (const sd of [-1, 1]) w.within(new THREE.Matrix4().makeRotationZ(sd * 0.9).setPosition(0, y, 0), () => w.box(-0.012, 0.012, 0, L, -0.004, 0.004));
+        }
+      });
     });
     /* the wings: from each shoulder blade, raised back and out, of long feathers fanned from the root */
     for (const sd of [-1, 1]) {
-      w.within(new THREE.Matrix4().makeRotationY(sd * 0.62).setPosition(sd * 0.07, 1.34, -0.12), () => {
+      /* A-26: open behind her in a V, so the head stands clear between them seen from behind */
+      w.within(new THREE.Matrix4().makeRotationY(sd * 0.95).setPosition(sd * 0.08, 1.3, -0.14), () => {
         /* a closed wing, not a fan: the feathers' tips lie on one arc and a web fills the wing between them, so it reads as one form
            with a feathered edge; the coverts round over the shoulder of the wing */
         const tips: V2[] = [], N = 13;
         for (let i = 0; i < N; i++) {
-          const t = i / (N - 1), a = 1.52 - t * 0.8, L = 1.2 - 0.62 * t ** 0.8;   // the long primaries on top: the wing ends in a point, high
+          const t = i / (N - 1), a = 1.22 - t * 0.78, L = 1.2 - 0.62 * t ** 0.8;   // the long primaries on top: the wing ends in a point, high
           tips.push([sd * Math.cos(a) * L, 0.06 + Math.sin(a) * L]);
           w.within(new THREE.Matrix4().makeRotationZ(sd > 0 ? a - Math.PI / 2 : Math.PI / 2 - a).setPosition(0, 0.06, -0.004 * i), () =>
             w.prism([[-0.055, 0.25], [0.055, 0.25], [0.05, L - 0.06], [0.02, L + 0.03], [-0.03, L]], -0.011, 0.011));
@@ -1291,6 +1316,40 @@ export const PROTOS: Record<string, (w: Writer) => void> = {
     rod([0, 0.6, 0.85], [0, 1.95, 3.05], 0.07);
     w.box(-1.05, 1.05, 1.9, 2.02, 3.0, 3.12);
     for (const sd of [-1, 1]) for (const x of [1.53, 2.55]) rod([sd * 0.85, 0.9, 0.7], [sd * x, 1.6, 2.75], 0.02);
+  },
+  /** a warrior in old Russian dress, 2.05 m high, facing +z: the pointed helmet with its mail falling to the shoulders, a mail shirt to the
+   *  knees over the tunic, the cloak clasped on the right shoulder and falling behind, boots; the right hand holds up a laurel garland, the
+   *  left rests on the sword at the hip (A-26: Narva Gate's «two warriors in old Russian dress, holding garlands», Baedeker 1914, p. 129;
+   *  helmet, mail and sword are the dress of the figure as we reconstruct it) */
+  warrior: (w) => {
+    /* A-26: a man's own body (figure.ts) turned to face +z: the trunk, legs in boots below a mail shirt to the knees, arms in sleeves */
+    const seed = 2.6, SH = 0.185;
+    w.within(new THREE.Matrix4().makeRotationY(Math.PI), () => {
+      w.geom(trunk(0.98, 1.465, seed, false, 0.012));
+      w.geom(skirt(1.04, 0.5, 0.17, 0.25, 0.8, 1, seed, 15));                              // the mail shirt's skirt
+      w.geom(band(1.02, 0.05, 0.012, seed));                                                // the belt
+      for (const sd of [-1, 1]) { w.geom(legOf(sd, 'boots', 0.56, 0.07, { seed })); w.geom(shoe(sd * 0.0782, sd)); }
+      w.geom(new THREE.CylinderGeometry(0.058, 0.064, 0.13, 12).translate(0, 1.515, -0.003));
+      const face = faceOf(5.1), at = (g: THREE.BufferGeometry) => g.translate(0, 1.585, -0.005);
+      w.geom(at(head(face, new THREE.Color(1, 1, 1), new THREE.Color(1, 1, 1))));
+      const arm = (side: number, r: number, f: number, curl: number): THREE.Matrix4 => {
+        const pv = new THREE.Vector3(side * (SH + 0.0025), 1.34, 0);
+        const m = new THREE.Matrix4().makeTranslation(pv.x, pv.y, pv.z).multiply(new THREE.Matrix4().makeRotationX(f)).multiply(new THREE.Matrix4().makeRotationZ(side * r)).multiply(new THREE.Matrix4().makeTranslation(-pv.x, -pv.y, -pv.z));
+        w.within(m, () => { w.geom(armOf(side, SH, { seed, k: 1.08 })); for (const g of hand([side * (SH + 0.045), 0.83, -0.005], side, curl)) w.geom(g); });
+        return m;
+      };
+      /* the right forward and up with the garland hanging from the hand; the left down by the side on the sword's hilt */
+      const right = arm(-1, 0.35, 1.05, 0.7), grip = new THREE.Vector3(-(SH + 0.045), 0.75, -0.01).applyMatrix4(right);
+      for (let i = 0; i < 18; i++) { const a = (i / 17) * Math.PI; w.ball(0.028, [grip.x + 0.2 - 0.2 * Math.cos(a), grip.y - 0.24 * Math.sin(a), grip.z - 0.02], 1, 0, 0.25, 70 + i); }
+      const left = arm(1, 0.12, 0.15, 0.8), hilt = new THREE.Vector3(SH + 0.045, 0.75, -0.01).applyMatrix4(left);
+      w.within(new THREE.Matrix4().makeRotationZ(0.16).setPosition(hilt.x + 0.02, hilt.y, hilt.z), () => { w.lathe([[0.02, 0], [0.02, 0.1], [0.032, 0.12]], 6); w.box(-0.1, 0.1, -0.03, 0.0, -0.025, 0.025); w.box(-0.028, 0.028, -0.68, -0.03, -0.04, 0.04); });
+    });
+    /* the pointed helmet; its mail falls from the rim over the nape and the sides to the shoulders, open at the face (a skirt of the
+       figure's own, open in front, in the figure's frame) */
+    w.lathe([[0.112, 1.64], [0.118, 1.67], [0.115, 1.73], [0.085, 1.82], [0.03, 1.92], [0.008, 2.0]], 14);
+    w.within(new THREE.Matrix4().makeRotationY(Math.PI), () => w.geom(skirt(1.66, 1.46, 0.116, 0.16, 0.95, 0.62, 2.6, 10)));
+    /* the cloak: from the shoulders down the back nearly to the heels, open in front, in broad folds (the figure's own skirt, A-26) */
+    w.within(new THREE.Matrix4().makeRotationY(Math.PI), () => w.geom(skirt(1.42, 0.22, 0.215, 0.33, 0.85, 0.56, 3.1, 9)));
   },
   /** a putto: a small round child on a cloud */
   putto: (w) => {

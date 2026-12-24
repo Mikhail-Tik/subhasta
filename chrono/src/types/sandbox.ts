@@ -629,7 +629,7 @@ export interface SculptureFeature {
   kind: 'sculpture';
   id?: string;
   /** victory: a winged figure with a wreath and a palm branch; chariot: a triumphal car with its wheels, pole and yoke (A-25) */
-  figure: 'statue' | 'sphinx' | 'vase' | 'putto' | 'victory' | 'chariot';
+  figure: 'statue' | 'sphinx' | 'vase' | 'putto' | 'victory' | 'chariot' | 'warrior';
   /** what it is cast or cut in (stone by default): a chariot's Glory is metal (A-23) */
   material?: Material;
   places: { at: V3; turn?: number }[];

@@ -15,6 +15,10 @@ describe('the chariot of Glory', () => {
     /* the car's floor is 0.62 m over the plinth: Glory stands on it */
     expect(glory?.kind === 'sculpture' ? glory.places[0]!.at[1] : 0).toBeCloseTo(TOP + 0.62, 2);
   });
+  it('casts the four warriors in old Russian dress as men in the metal of the chariot (A-26)', () => {
+    const war = s.fabric.features?.find((x) => x.kind === 'sculpture' && x.id === 'warriors');
+    expect(war?.kind === 'sculpture' ? [war.figure, war.material, war.places.length] : undefined).toEqual(['warrior', 'bronze', 4]);
+  });
   it('keeps the six horses on the plinth, before the car', () => {
     const plinth = s.fabric.parts.find((p) => p.kind === 'box' && p.material === 'stone' && Math.abs(p.at[1] - 23.55) < 0.01)!;
     const z0 = plinth.at[2] - plinth.size[2] / 2, z1 = plinth.at[2] + plinth.size[2] / 2, x1 = plinth.size[0] / 2;

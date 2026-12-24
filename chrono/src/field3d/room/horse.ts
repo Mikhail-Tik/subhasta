@@ -159,9 +159,9 @@ export function horseMaterial(uT: { value: number }): THREE.MeshStandardMaterial
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, { uT, uPaw: pawing });
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec3 aHorse; varying vec3 vHorse; varying vec3 vHide; varying float vOwn; uniform float uT, uPaw;\nfloat hOwn(float s) { return fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898 + s, 78.233 - s))) * 43758.5453); }')
+      .replace('#include <common>', '#include <common>\nattribute vec3 aHorse; varying vec3 vHorse; varying vec3 vHide; varying float vOwn; varying float vCast; uniform float uT, uPaw;\nfloat hOwn(float s) { return fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898 + s, 78.233 - s))) * 43758.5453); }')
       .replace('#include <color_vertex>', /* glsl */ `
-        vHorse = aHorse; vHide = position; vOwn = hOwn(1.7);
+        vHorse = aHorse; vHide = position; vOwn = hOwn(1.7); vCast = step(6., instanceMatrix[3].y);
         vColor = vec4(color, 1.);
         #ifdef USE_INSTANCING_COLOR
           vColor.rgb *= instanceColor.rgb;
@@ -171,7 +171,7 @@ export function horseMaterial(uT: { value: number }): THREE.MeshStandardMaterial
           if (aHorse.x > .5 && aHorse.x < 1.5) vColor.rgb = mix(vColor.rgb, instanceColor.rgb * .55, smoothstep(.2, .3, dot(instanceColor.rgb, vec3(.333))) * step(.3, hOwn(4.7)));
         #endif
         /* a horse on an attic is of bronze, all of it (alive) */
-        if (instanceMatrix[3].y >= 6.) vColor.rgb = vec3(.05, .034, .02) * (.7 + .6 * color.g);   /* the beaten copper of the chariot (A-25) */
+        if (instanceMatrix[3].y >= 6.) vColor.rgb = vec3(.1, .055, .02) * (.8 + .4 * color.g);   /* the beaten copper of the chariot and Glory, a metal like theirs (A-26) */
         else if (aHorse.x < .5) {
           vColor.rgb = mix(vColor.rgb, vec3(.022, .018, .016), aHorse.y * (hOwn(3.1) < .62 ? .92 : .25));
           vColor.rgb = mix(vColor.rgb, vec3(.62, .59, .55), aHorse.z * (position.y > 1. ? step(hOwn(5.3), .45) : step(hOwn(8.9), .28) * step(.3, fract(hOwn(8.9) * 9. + sign(position.x) * .31 + sign(position.z) * .17))));
@@ -205,7 +205,7 @@ export function horseMaterial(uT: { value: number }): THREE.MeshStandardMaterial
         }`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', /* glsl */ `#include <common>
-        varying vec3 vHorse; varying vec3 vHide; varying float vOwn;
+        varying vec3 vHorse; varying vec3 vHide; varying float vOwn; varying float vCast;
         float hHash(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
         float hNoise(vec3 p) {
           vec3 i = floor(p), f = p - i; f *= f * (3. - 2. * f);
@@ -222,7 +222,9 @@ export function horseMaterial(uT: { value: number }): THREE.MeshStandardMaterial
           float s = sin(vHorse.y * 44. + 2.5 * sin(vHorse.z * 5. + vHorse.y * 3.)) * (1. - smoothstep(.15, .6, fwidth(vHorse.y) * 7.));
           diffuseColor.rgb *= 1. + .3 * s;
         }`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = vHorse.x < .5 ? .5 : vHorse.x < 1.5 ? .58 : vHorse.x < 2.5 ? .5 : vHorse.x < 3.5 ? .45 : vHorse.x < 4.5 ? .06 : .6;');
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = vHorse.x < .5 ? .5 : vHorse.x < 1.5 ? .58 : vHorse.x < 2.5 ? .5 : vHorse.x < 3.5 ? .45 : vHorse.x < 4.5 ? .06 : .6;\nroughnessFactor = mix(roughnessFactor, .42, vCast);')
+      /* a horse of metal on an attic shines as metal, as the chariot and Glory do (A-26): it was grey stone-like beside them */
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, .88, vCast);');
   };
   material.customProgramCacheKey = () => 'room-horse';
   return material;
