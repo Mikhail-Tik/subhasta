@@ -274,7 +274,8 @@ export function overDress(d: DressSpec, w: Wears | undefined, woman: boolean): D
   if (w.sabre && !d.extras.includes('sabre')) d = { ...d, extras: [...d.extras, 'sabre'] };
   const hat = w.hat ? HATS[w.hat] : d.hat;
   if (!w.coat) return { ...d, hat };
-  const drop = new Set(['collar', 'cravat', 'apron', 'tails', 'belt', 'shawl', 'epaulettes', 'armband', 'sash', 'buttons', 'doublebreast', 'fringe']);
+  /* H-42: what shows of a uniform — its epaulettes, lapels, lace, buttons and sash — is under the coat too */
+  const drop = new Set(['collar', 'cravat', 'apron', 'tails', 'belt', 'shawl', 'epaulettes', 'bullion', 'fringe-epaulettes', 'embroidery', 'lapels', 'loops', 'scarf', 'straps', 'armband', 'sash', 'buttons', 'doublebreast', 'fringe']);
   return { ...d, hat, open: false, hem: woman ? 'calf' : w.coat === 'poddyovka' || w.coat === 'overcoat' ? 'calf' : 'calf', flare: { overcoat: 0.07, poddyovka: 0.12, tulup: 0.13, shuba: 0.11, salop: 0.2 }[w.coat],
     sleeve: 'outer', forearm: 'outer', facing: undefined, extras: [...d.extras.filter((e) => !drop.has(e)), ...(w.sash !== undefined ? (['sash'] as const) : [])] };
 }

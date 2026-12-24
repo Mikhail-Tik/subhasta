@@ -46,7 +46,7 @@ const spaceAt = (spaces: RoomScene['spaces'], x: number, y: number, z: number): 
   return best;
 };
 /** whom a crowd may take after: the nameless, not a child, not a priest at the altar, not one under arms */
-const plain = (f: Figure): boolean => !likenessOf(f.id) && (f.height ?? 1.7) > 1.565 && !f.dress.endsWith('clergy') && !DRESSES[f.dress].extras.some((e) => e === 'musket' || e === 'spear');
+const plain = (f: Figure): boolean => !likenessOf(f.id) && (f.height ?? 1.7) > 1.565 && !f.dress.endsWith('clergy') && (f.depth ?? 0) < 0.3 && (f.wears?.kit === 'off' || !DRESSES[f.dress].extras.some((e) => e === 'musket' || e === 'spear'));
 /** the cloths of a town crowd (B-35): field grey, black, dark brown, navy, a worker's dark wool, brown, a bottle green */
 const CLOTHS = [0x6b6a5c, 0x2c2b2a, 0x4a3a2e, 0x2a3040, 0x55524a, 0x3e3a36, 0x5e4632, 0x36423a];
 /** and of the women's dresses out of doors: madder, indigo, grey, olive, drab, plum */
@@ -111,13 +111,14 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
       const extras: DressSpec['extras'] = [...plainer, ...(boots ? ['boots' as const] : []), ...(tash && !d.extras.includes('moustache') ? ['moustache' as const] : [])], over: Partial<DressSpec> = {
         ...(of.wears?.hat ? {} : cold && FURRED.has(dress) && k % 5 < 2 ? { hat: 'papakha' as const } : !open && town && d.hat !== 'none' && k % 4 < 3 ? { hat: 'none' as const } : {}), ...(boots ? { shin: 'dark' as const } : {}), ...(beard !== !!d.beard ? { beard } : {}), ...(extras.join() !== d.extras.join() ? { extras } : {}) };
       /* S-9: under a roof a town woman of 1880–1920 is bareheaded, and some lay a shawl or a lace scarf over the shoulders, some tie a bow at the neck */
-      let trim = accent;
+      /* H-42: the scarf of one in a coat is wool, whatever gold there was on the uniform under it */
+      let trim = of.wears?.coat && scarfed(of) ? 0x8f8676 : accent;
       if (!open && dress === 'dress-1917' && !of.wears?.coat) {
         if (k % 4 === 1) { over.extras = [...extras, 'shawl']; trim = [0xd9d0bd, 0x2c282c, 0x77706a, 0x6b4a44][(first + k) % 4]!; }
         else if (k % 4 === 3) over.extras = [...extras, 'cravat'];
       }
       if (pale) legs.lerp(new THREE.Color(0x46444a), 0.85);
-      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, part: undefined, holds: undefined, does: undefined, ...(of.wears ? { wears: { ...of.wears, ...(town && of.wears.coat ? { color: GREY } : {}), ...(SCARFED.has(of.wears.hat ?? '') ? { hatColor: accent } : {}) } } : {}), palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), trim] }, town,
+      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, part: undefined, holds: undefined, does: undefined, ...(of.wears ? { wears: { ...of.wears, ...(town && of.wears.coat ? { color: GREY } : {}), ...(SCARFED.has(of.wears.hat ?? '') ? { hatColor: trim } : {}) } } : {}), palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), trim] }, town,
         ...(Object.keys(over).length ? { over } : {}) });
     }
     for (const i of list) {
