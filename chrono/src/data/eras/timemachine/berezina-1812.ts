@@ -64,6 +64,12 @@ const RUTS: FabricPart[] = ([[1.3, SOUTH, 40, SOUTH], [14, SOUTH + 1, 40, SOUTH 
   return [-0.72, 0.72].map((o) => box((x0 + x1) / 2 - uz * o, -0.01, (z0 + z1) / 2 + ux * o, len, 0.035, 0.28, 'earth', { tint: DUNG, turn }));
 });
 
+/* slush and dung where the crowd and the horses have stood longest about the bridge's head (ours) */
+const SLUSH: FabricPart[] = Array.from({ length: 22 }, (_, i) => {
+  const R = stream(400 + i), x = 1.5 + R() * 34, z = (R() - 0.5) * 44, w = 2 + R() * 4.5;
+  return { kind: 'dome', at: [Math.round(x * 10) / 10, -0.03, Math.round(z * 10) / 10], size: [w, 0.05, w * (0.4 + R() * 0.5)], material: 'snow', tint: i % 3 ? 0xb7afa2 : 0xa39784, turn: Math.round(R() * 180) } as FabricPart;
+});
+
 /** a bridge on trestles from the left bank (x 0) to the right (x −W): legs from the bed to the deck, a cap, two braces, the deck of
  *  boards; `width` across, `z` its axis */
 function bridge(z: number, width: number, seed: number): FabricPart[] {
@@ -122,6 +128,7 @@ const fabric: FabricPart[] = [
   box(16, -0.02, NORTH, 30, 0.03, 30, 'snow', { tint: TRODDEN }),
   /* the wheels' ruts in the trodden snow, from the road and the fields to the deck (ours: where each wheel ran) */
   ...RUTS,
+  ...SLUSH,
   ...bridge(SOUTH, 4.2, 7),
   ...bridge(NORTH, 3.4, 11),
   /* B-66: the broken bays of the bridge for the wagons, mended in the night (Bogdanovich, p. 268–270): new boards lie paler */
@@ -162,12 +169,14 @@ for (let i = 0; i < 260; i++) {
 /* the jam on the bridge for the wagons: when Vlastov's balls fell on it, «в средину столпившихся обозов… нельзя было подаваться ни
    взадъ ни впередъ» (Mikhailovsky-Danilevsky, p. 174): people stand packed between the wagons stuck on the deck */
 const JAM_CARTS: [number, number, number][] = [[-14, SOUTH + 0.2, 90], [-31, SOUTH - 0.3, 92], [-52, SOUTH + 0.1, 88]];
+/* six of the stragglers stand in the jam on the deck: the crowd on the deck is dressed like them, not like the pontonniers below */
+const ON_DECK: [number, number][] = [[-5, SOUTH + 0.9], [-9.5, SOUTH - 0.8], [-21.5, SOUTH + 0.7], [-38.5, SOUTH - 0.9], [-44.5, SOUTH + 0.8], [-60, SOUTH - 0.6]];
 const JAM: [number, number, number][] = [];
 for (let x = -1.6; x > -64; x -= 0.62) {
   for (const side of [-1, 1]) {
     const z = SOUTH + side * (0.45 + R2() * 1.1);
     if (JAM_CARTS.some(([cx, cz]) => x > cx - 5 && x < cx + 3 && Math.abs(z - cz) < 1.0)) continue;   // the wagon and its horse
-    if (R2() < 0.18) continue;
+    if (R2() < 0.18 || ON_DECK.some(([dx, dz]) => Math.hypot(x - dx, z - dz) < 0.7)) continue;
     JAM.push([Math.round(x * 100) / 100, Math.round(z * 100) / 100, Math.round(90 + (R2() - 0.5) * 50)]);
   }
 }
@@ -532,6 +541,17 @@ export const berezina1812: RoomScene = {
       note: once(who, FIGURE + 'Отставшие шли к мостам «в лохмотьях, в женских шубах, в кусках ковров, в грязных прожжённых шинелях» — Сегюр, t. II, p. 316, перевод редакции; толпа у моста — Богданович, т. 3, с. 270. Кто во что одет и чем занят — наше.',
         SEG('316'), BGD('270')),
     })),
+    ...ON_DECK.map(([x, z], i) => {
+      const wears = STRAGGLERS[(i * 5 + 2) % STRAGGLERS.length]![3];
+      return {
+        id: `deck-${i + 1}`, space: 'bank', dress: (i % 2 ? 'fr-guard-chasseur' : 'fr-guard-grenadier') as 'fr-guard-chasseur' | 'fr-guard-grenadier',
+        pose: (i % 3 === 2 ? 'talk' : 'stand') as 'talk' | 'stand', at: [x, z] as [number, number], turn: facing([x, z], [-W, z]) + ((i % 3) - 1) * 14,
+        height: 1.64 + (i % 3) * 0.05, wears,
+        note: once(['Отставший зажат между повозками на мосту.', 'Отставший ждёт, когда тронутся передние.', 'Отставший оглядывается на высоты, откуда бьют пушки.'][i % 3]!,
+          FIGURE + 'На мосту для обозов «нельзя было подаваться ни взад ни вперед» — Михайловский-Данилевский, ч. 4, с. 174; одежда отставших — Сегюр, t. II, p. 316, перевод редакции. Кто где стоит — наше.',
+          MD('174'), SEG('316')),
+      };
+    }),
     /* the Russian battery: Vlastov with his glass, an officer, a gunner at each gun */
     { id: 'vlastov', space: 'battery', dress: 'general-1812', pose: 'stand', at: [BOX.x + 1.6, BOX.z - 1.2], turn: facing([BOX.x + 1.6, BOX.z - 1.2], [0, SOUTH]), height: 1.74,
       note: once('Генерал Властов смотрит, куда ложатся ядра.', FIGURE + 'Властов вёл авангард Витгенштейна и сам поставил орудия против правого фланга Виктора — Михайловский-Данилевский, ч. 4, с. 173–174; где он стоял, не записано. Генеральский мундир — по листу Висковатова (ч. 10, рис. 1307).',
