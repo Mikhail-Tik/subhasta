@@ -219,22 +219,7 @@ export class Field {
     const colourOf = (side: string): string => hex(PALETTE[this.ix.pkg.factions.find((s) => s.id === side)?.color ?? 'parchment']);
     const tac = planTactics.on ? tacticsSvg(this.tactics ??= readTactics(b, this.ix), { project: ll, colour: colourOf, minutes, focus: planTactics.focus }, taken) : null;
     if (tac) taken.push(...tac.boxes);
-    const names: string[] = [];
     for (const f of features) out.push(this.place(f, ll, km));
-    for (const f of features) {
-      const p = this.nameAt(f);
-      if (!p) continue;
-      const water = f.kind === 'river' || f.kind === 'stream', work = f.kind === 'redoubt' || f.kind === 'fleche' || f.kind === 'battery';
-      const size = f.kind === 'town' ? 16 : work ? 10 : 13.5;
-      const tw = f.name.length * size * (work ? 0.62 : 0.46), dx = work ? km * 0.13 + 4 : km * 0.2 + 5;
-      /* a name that would run off the right edge stands to the left of its place; one that fits neither way is not written */
-      const left = p[0] + dx + tw > w - 4;
-      const box = { x: left ? p[0] - dx - tw : p[0] + dx, y: p[1] - size * 0.6, w: tw, h: size * 1.2 };
-      if (box.x < 4 || box.x + box.w > w - 4 || taken.some((r) => hits(r, box))) continue;
-      taken.push(box);
-      names.push(`<text class="cg-f-name cg-f-pick ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}" data-feature="${esc(f.id)}"${left ? ' text-anchor="end"' : ''} x="${f1(left ? p[0] - dx : p[0] + dx)}" y="${f1(p[1])}" style="font-size:${size}px">${esc(f.name)}</text>`);
-    }
-
     /* the units at this hour: where the sources put them, the road they came by, an arrow to the next place */
     const at = battleClock(b);
     const units: { u: BattleUnit; p: Pt; trail: Pt[]; next: Pt | null; back: boolean; state: string; stale: boolean }[] = [];
@@ -301,21 +286,79 @@ export class Field {
         + `<text class="cg-f-who" x="${f1(p[0] + 18)}" y="${f1(p[1] - 18)}">${esc(person?.short ?? q.who)}</text></g>`);
       busy.push({ x: p[0] - 2, y: p[1] - 30, w: 22 + (person?.short ?? q.who).length * 7.4, h: 32 });
     }
+    /* A-34: the names of the ground, one rule for every sheet. A name keeps off the other names, the headquarters' flags, the units'
+       blocks and the marks of the other places (a bridge, a church, a village's houses, a work): it tries the right of its place, then
+       the left, under and over it; a name with no room anywhere is not written, and a touch on its place still names it */
+    const names: string[] = [];
+    const marksOf = new Map<string, Rect>();
+    for (const f of features) {
+      if (f.kind === 'wood' || f.kind === 'river' || f.kind === 'stream' || f.kind === 'road' || f.kind === 'height' || f.kind === 'ravine') continue;
+      const pts: Pt[] = [];
+      const at0 = this.spot(f.point);
+      if (at0) pts.push(at0);
+      for (const q of this.pieces(f.line)) pts.push(...q);
+      if (!pts.length) continue;
+      const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+      let r: Rect = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+      /* a big outline (a town by its quarters) is ground a name may lie on; a small one is a mark */
+      if (r.w > km * 0.8 || r.h > km * 0.8) continue;
+      const pad = Math.max(5, km * (f.kind === 'town' ? 0.22 : 0.1));
+      r = { x: r.x - pad, y: r.y - pad, w: r.w + 2 * pad, h: r.h + 2 * pad };
+      marksOf.set(f.id, r);
+    }
+    const others = (id: string): Rect[] => [...marksOf].filter(([k]) => k !== id).map(([, r]) => r);
+    /* a name stays on the paper: all four corners of its box inside the sheet's edge (on the globe past the edge it reads as a stray) */
+    const rim = edge(6);
+    const onPaper = (x: number, y: number): boolean => {
+      let on = false;
+      for (let i = 0, j = rim.length - 1; i < rim.length; j = i++) { const a = rim[i]!, c = rim[j]!; if ((a[1] > y) !== (c[1] > y) && x < ((c[0] - a[0]) * (y - a[1])) / (c[1] - a[1]) + a[0]) on = !on; }
+      return on;
+    };
+    const paper = (r: Rect): boolean => rim.length < 3 || (onPaper(r.x, r.y) && onPaper(r.x + r.w, r.y) && onPaper(r.x, r.y + r.h) && onPaper(r.x + r.w, r.y + r.h));
+    const keep = [...busy, ...blocks];
+    for (const f of features) {
+      const p = this.nameAt(f);
+      if (!p) continue;
+      const water = f.kind === 'river' || f.kind === 'stream', work = f.kind === 'redoubt' || f.kind === 'fleche' || f.kind === 'battery';
+      const size = f.kind === 'town' ? 16 : work ? 10 : 13.5;
+      const tw = f.name.length * size * (work ? 0.62 : 0.46), dx = work ? km * 0.13 + 4 : km * 0.2 + 5;
+      const own = marksOf.get(f.id), below = own ? own.y + own.h - p[1] : size * 0.6, above = own ? p[1] - own.y : size * 0.6;
+      const tries: [number, number, 'start' | 'end' | 'middle'][] = [
+        [p[0] + dx, p[1], 'start'], [p[0] - dx, p[1], 'end'], [p[0], p[1] + below + size * 0.9, 'middle'], [p[0], p[1] - above - size * 0.5, 'middle']];
+      const avoid = [...taken, ...keep, ...others(f.id)];
+      for (const [tx, ty, anchor] of tries) {
+        const box = { x: anchor === 'start' ? tx : anchor === 'end' ? tx - tw : tx - tw / 2, y: ty - size * 0.6, w: tw, h: size * 1.2 };
+        if (box.x < 4 || box.x + box.w > w - 4 || box.y < 4 || box.y + box.h > h - 4 || !paper(box) || avoid.some((r) => hits(r, box))) continue;
+        taken.push(box);
+        names.push(`<text class="cg-f-name cg-f-pick ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}" data-feature="${esc(f.id)}"${anchor === 'start' ? '' : ` text-anchor="${anchor}"`} x="${f1(tx)}" y="${f1(ty)}" style="font-size:${size}px">${esc(f.name)}</text>`);
+        break;
+      }
+    }
     /* the names of the units: beside the block where there is room, the biggest first; a name with no room is left to the touch */
     const labels: string[] = [];
-    const room = [...taken, ...busy, ...blocks];
+    /* the units' names keep off the places' marks too (A-34) */
+    const room = [...taken, ...busy, ...blocks, ...marksOf.values()];
     /* under «Тактика сверху» the names step back (a touch still names a block): the sheet says one thing at a time */
     for (const [i, x] of planTactics.on ? [] : units.entries()) {
-      const r = blocks[i]!, text = x.u.name.length > 42 ? `${x.u.name.slice(0, 41)}…` : x.u.name, tw = text.length * 6.45 + 6, th = 13;
+      const r = blocks[i]!, full = x.u.name.length > 42 ? `${x.u.name.slice(0, 41)}…` : x.u.name, th = 13;
+      /* A-34: a long name that finds no room whole tries its head (before the bracket or the colon), «Резервная кавалерия Мурата» */
+      const head = x.u.name.split(/\s[(:—]|:\s/)[0]!.trim();
+      const texts = head && head.length < full.length - 3 ? [full, head] : [full];
       const my = r.y + r.h / 2, mx = r.x + r.w / 2;
+      let placed = false;
+      for (const text of texts) {
+      if (placed) break;
+      const tw = text.length * 6.45 + 6;
       const tries: [number, number, 'start' | 'end' | 'middle'][] = [[r.x + r.w + 5, my, 'start'], [r.x - 5, my, 'end'], [mx, r.y + r.h + 9, 'middle'], [mx, r.y - 8, 'middle']];
       for (const [tx, ty, anchor] of tries) {
         const box = { x: anchor === 'start' ? tx : anchor === 'end' ? tx - tw : tx - tw / 2, y: ty - th / 2, w: tw, h: th };
         if (box.x < 4 || box.x + box.w > w - 4 || box.y < 4 || box.y + box.h > h - 4) continue;
-        if (room.some((q) => q !== r && hits(q, box))) continue;
+        if (!paper(box) || room.some((q) => q !== r && hits(q, box))) continue;
         room.push(box);
         labels.push(`<text class="cg-f-label${x.stale ? ' cg-f-stale' : ''}" x="${f1(tx)}" y="${f1(ty)}" text-anchor="${anchor}">${esc(text)}</text>`);
+        placed = true;
         break;
+      }
       }
     }
     /* the scale along the sheet's upper edge, and the north */
