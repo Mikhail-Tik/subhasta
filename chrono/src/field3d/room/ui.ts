@@ -573,10 +573,10 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sheet.hidden = false;
       sheet.dataset.figure = f.id;
       const src = more(f.note, ...(f.does ?? []).map((d) => d.note));
-      const like = likenessOf(f.id), fate = like && fateOf(like.id, scene.id);
-      if (fate) src.append(...fateSource(fate));
       /* how the figure answers the viewer is ours, and is said so where the sources are (F-34) */
       if (heed) src.append(el('p', 'rm-heed', heed));
+      const like = likenessOf(f.id), fate = like && fateOf(like.id, scene.id);
+      if (fate) src.append(...fateSource(fate));
       sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), ...(f.fiction ? [invented(`Герой ${f.fiction}. Такого человека не было.`)] : []), el('p', 'rm-cap', f.note.text), ...dayOf(f), ...(fate ? [fateLine(fate)] : []), src);
       if (like) sheet.append(lookOf(like));
       /* V-1: one of those who sing or play leads on to the song itself */
