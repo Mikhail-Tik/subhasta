@@ -18,6 +18,24 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v219 (24 Dec 2026): ChronoGlobe — the people of every 1:1 scene notice the viewer: they turn the head, look up, bow the head — each in their own way and time**
+  (board F-34, lane «Свобода действий и общий каркас мест», Claude; code `aa5ae7f1`…`7c31b407`, docs `d2902d8b`). The author's «Да» (24 Dec) to
+  «отклик людей на зрителя: человек оборачивается, когда подходишь, уступает дорогу, отвечает жестом»; this is its first step — the look.
+  `field3d/room/heed.ts`: how one answers goes by who one is and what one is at this minute — under arms (a sentry, a rank, a patrol, the act
+  `stand-guard`) the head stays and only the eyes go to the side; at prayer or asleep there is no turn; a named person of history, one busy
+  with the hands, one in a talk look up for a second or two and go back; a passer-by looks round; one who sits or stands at leisure turns the
+  head, the chest after it, some bow the head, and after 6–11 s they are used to the stranger and only glance now and then. Each figure has a
+  reach, a wait and a quickness of its own from its name, so a crowd never turns as one; from behind one is noticed only close by; a viewer in
+  flight, on the way in or with a thing before the eye is not looked at. The minute comes from lane H's doings (schema 2.19): the round of
+  `acts.ts` is followed and a test holds the two together on all 182 figures that have doings. The look goes out through `regard.ts`
+  (`regards()` → `heeded()`); with no viewer every look is what it was, bit for bit. All of it is a reconstruction and the card «Кто это» says
+  so under «Источник +» («Отклик на зрителя: … — реконструкция»). The scene's handle gained `attending(id?)`.
+  Checks: tsc, vitest 2322 (27 new: every one of the 792 figures of the 37 scenes with the viewer two paces before it), pack, walk clean on
+  main (first screen 1371 KB of 1500); `tools/smooth.mjs` on the 1:1 paths against the same build with the response off: code p95 8,1 → 8,2 ms
+  entering, 2,5 → 2,3 ms walking. Browser: Fili (host, sentry, the council, card, flight), Narva gates 1905 (a young lady turns, an old woman at
+  prayer does not, a soldier on guard keeps his head), Poklonnaya (Napoleon looks up from the map, a guardsman only glances); six more scenes
+  entered without errors. **Not done yet (board F-35):** stepping aside needs real steps in `gait.ts` (lane L), a gesture of the hand needs
+  the bodies' overlay (lane H) and sources for the gestures of each time.
 - **v218 (24 Dec 2026): ChronoGlobe — four more frame chapters 11 → 12: «Тильзит», «Кампания 1813», «Лейпциг», «Вена»** (board N-74…N-77, lane
   «Ядро 1812 и параллели», Claude; code `1468384c`, docs `67e7b788`). «Тильзит»: Queen Louise comes to plead for Prussia, 24 June (6 July) 1807
   (Bogdanovich, Alexander, t. 2, pp. 299–300; the book misprints «6-го іюня»). «Кампания 1813»: Alexander I under fire by Starsiedel, Lützen,
