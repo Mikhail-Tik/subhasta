@@ -555,7 +555,10 @@
    "army-order",
    "izba-icons",
    "izba-pech",
-   "surtuk"
+   "surtuk",
+   "postel",
+   "kursk-icon",
+   "crosses"
   ],
   "eggs": [
    "weather",

@@ -40,11 +40,24 @@
      The hand, the sheet and the inkwell are ours.
    - tar-surtuk (B-57): Kutuzov's frock coat of dark green cloth folded on the bench, the collar and gilt buttons showing; (1) laid
      out at its length. «Обыкновенно на немъ былъ сюртукъ… готовясь принять Наполеонова посла, онъ впервые надѣлъ мундиръ»
-     (Михайловский-Данилевский, ч. 3, с. 77); cut, cloth and buttons: the type, ours. */
+     (Михайловский-Данилевский, ч. 3, с. 77); cut, cloth and buttons: the type, ours.
+   - tar-pech (B-58): the face of the white stove in Kutuzov's izba as the orderly keeps it for the night: (0) the заслонка leant aside,
+     logs alight in the mouth, the горнило aglow; (1) the wood burnt down and the mouth shut. The stove, its fire and the hour of it:
+     ours, after the common Russian stove (БРЭ, «Русская печь»); the face is the Fili stove's (shapes/fili.ts pechFace).
+   - tar-postel (B-58): the field marshal's bed along the back wall: a plain frame on four legs, a striped mattress, a pillow, a dark
+     woollen blanket; (1) the blanket turned back for the night. «Фельдмаршал сидел на постели, в сюртуке, потому что на войне никогда
+     по ночам не раздевался» (Михайловский-Данилевский, ч. 3, с. 272, by Bolgovsky's notes). The bed and its bedding: ours.
+   - tar-znamenie (B-58): a copy of the Kursk icon of the Sign: a board with its raised margins, the gold ground, the Mother of God
+     half-length with her hands raised, the Child in a round medallion on her breast; the faces left as plain ochre ovals. «Граждане
+     города Курска… поднесли ему список с чудотворной иконы Знамения Божией Матери» (там же, с. 127). The painting: ours, after the type.
+   - tar-crosses (B-58): a small box open on the table with soldiers' crosses of the Military Order laid in it on their ribbons, one
+     lying before it; (1) the lid shut. «Часто приходили к нему воины-крестьяне, и были награждаемы им знаками отличия Военного ордена»
+     (там же, с. 128). The box and the crosses' make: ours, after the common look of the decoration of 1807. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
 import { hearth } from '../hearth';
+import { pechFace } from './fili';
 import type { Shape, Feel } from '../props';
 
 const PAPER = 0xebe2c8, INK = 0x2e2a24, RED = 0xa8302a, WAX = 0x9a1f1a, RIVER = 0x6a8494, WOOD_WASH = 0xb4b896;
@@ -369,6 +382,106 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
   },
 
   /** B-51: a Voltaire chair from a manor house at a bivouac fire; (1) a leg torn off and burning */
+  /** B-58: the field marshal's bed: frame, striped mattress, pillow, blanket; (1) the blanket turned back */
+  'tar-postel': (s) => {
+    const k = new Kit(), L = 1.95, W = 0.85, FRAME = 0x6e4e32, TICK = 0xd9d2c0, STRIPE = 0x5e6a7a, WOOL = 0x3a3430, WOOL_EDGE = 0x5a2a22, CASE = 0xeee8da;
+    /* the frame: four legs, two side rails and two end boards, a low headboard at +x */
+    for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) k.box(0.06, 0.34, 0.06, FRAME, [x * (L / 2 - 0.03), 0.17, z * (W / 2 - 0.03)]);
+    for (const z of [-1, 1]) k.box(L, 0.09, 0.035, FRAME, [0, 0.3, z * (W / 2 - 0.018)]);
+    for (const x of [-1, 1]) k.box(0.035, 0.09, W, FRAME, [x * (L / 2 - 0.018), 0.3, 0]);
+    k.box(0.035, 0.32, W, FRAME, [L / 2 - 0.018, 0.5, 0]);
+    k.box(L - 0.07, 0.02, W - 0.07, 0x5a3e26, [0, 0.335, 0]);                                         // the boards under the mattress
+    /* the mattress of striped ticking, its edges eased; the stripes run along it */
+    k.bevel(L - 0.1, 0.1, W - 0.1, 0.02, TICK, [0, 0.395, 0]);
+    for (let i = 0; i < 7; i++) k.box(L - 0.12, 0.002, 0.012, STRIPE, [0, 0.446, -0.33 + i * 0.11]);
+    /* the pillow at the head */
+    k.put(new THREE.SphereGeometry(0.2, 16, 8).scale(1.0, 0.28, 1.7), CASE, [L / 2 - 0.3, 0.49, 0]);
+    if (!s) {
+      /* the blanket laid over, its border showing at the foot and along the front */
+      k.bevel(L - 0.5, 0.035, W - 0.02, 0.012, WOOL, [-0.2, 0.465, 0]);
+      k.box(0.06, 0.036, W - 0.02, WOOL_EDGE, [-L / 2 + 0.08, 0.466, 0]);
+      k.box(L - 0.5, 0.012, 0.03, WOOL_EDGE, [-0.2, 0.44, -(W / 2 - 0.02)]);
+    } else {
+      /* turned back: the blanket folded double at the foot, the sheet bare to the pillow */
+      k.box(L - 0.62, 0.003, W - 0.12, 0xf2eee4, [0.05, 0.447, 0]);
+      k.bevel(0.5, 0.07, W - 0.02, 0.02, WOOL, [-L / 2 + 0.3, 0.48, 0]);
+      k.box(0.03, 0.07, W - 0.02, WOOL_EDGE, [-L / 2 + 0.56, 0.48, 0]);
+    }
+    return k.done();
+  },
+
+  /** B-58: a copy of the Kursk icon of the Sign: the board, the gold ground, the Mother of God orans, the Child in the medallion */
+  'tar-znamenie': () => {
+    const k = new Kit(), W = 0.31, H = 0.4, T = 0.024, BOARD = 0x8a6a42, MARGIN = 0x6a2a1e, GOLD = 0xc9a24a, NIMBUS = 0xe0bd62;
+    const MAPHORION = 0x6e2418, CHITON = 0x24384e, OCHRE = 0xcfa478, MEDALLION = 0x2e4a66, GOLD_LINE = 0xd8b45a;
+    k.box(W, H, T, BOARD, [0, H / 2, 0]);
+    k.box(W + 0.004, H + 0.004, 0.004, MARGIN, [0, H / 2, -T / 2 - 0.001]);                              // the margins (поля), dark red
+    const f = -T / 2 - 0.004;                                                                          // the painted face, a little proud
+    k.box(W - 0.05, H - 0.05, 0.003, GOLD, [0, H / 2, f]);                                              // the ковчег: the gold ground
+    /* the Mother of God, half-length: the maphorion's broad shape, her raised arms, the blue chiton at the sleeves, her head and nimbus */
+    const body = new THREE.Shape();
+    body.moveTo(-0.1, 0.03); body.lineTo(0.1, 0.03); body.lineTo(0.085, 0.2); body.quadraticCurveTo(0.06, 0.27, 0, 0.275);
+    body.quadraticCurveTo(-0.06, 0.27, -0.085, 0.2); body.lineTo(-0.1, 0.03);
+    k.put(new THREE.ShapeGeometry(body, 8).rotateY(Math.PI), MAPHORION, [0, 0, f - 0.0025]);
+    for (const x of [-1, 1]) {
+      k.box(0.028, 0.11, 0.003, MAPHORION, [x * 0.1, 0.235, f - 0.0035], [0, 0, x * -0.35]);          // the sleeves raised
+      k.box(0.02, 0.02, 0.003, CHITON, [x * 0.118, 0.288, f - 0.0045], [0, 0, x * -0.35]);              // the cuffs
+      k.box(0.016, 0.022, 0.003, OCHRE, [x * 0.125, 0.306, f - 0.0055]);                                // the open palms
+    }
+    k.put(new THREE.CircleGeometry(0.045, 20).rotateY(Math.PI), NIMBUS, [0, 0.31, f - 0.0018]);
+    k.put(new THREE.CircleGeometry(0.03, 16).scale(0.78, 1, 1).rotateY(Math.PI), MAPHORION, [0, 0.305, f - 0.0032]);
+    k.put(new THREE.CircleGeometry(0.019, 14).scale(0.78, 1, 1).rotateY(Math.PI), OCHRE, [0, 0.302, f - 0.0038]);
+    /* the medallion on her breast with the Child Emmanuel in it, his nimbus and his gold-hatched garment */
+    k.put(new THREE.CircleGeometry(0.052, 22).rotateY(Math.PI), GOLD_LINE, [0, 0.15, f - 0.0032]);
+    k.put(new THREE.CircleGeometry(0.047, 22).rotateY(Math.PI), MEDALLION, [0, 0.15, f - 0.0036]);
+    k.put(new THREE.CircleGeometry(0.016, 14).rotateY(Math.PI), NIMBUS, [0, 0.172, f - 0.004]);
+    k.put(new THREE.CircleGeometry(0.01, 12).scale(0.8, 1, 1).rotateY(Math.PI), OCHRE, [0, 0.17, f - 0.0044]);
+    k.box(0.036, 0.038, 0.002, GOLD, [0, 0.135, f - 0.0042]);
+    /* the hanger at the top of the back */
+    k.arc(0.012, 0.002, 0x4a4440, [0, H + 0.008, T / 2 - 0.004], undefined, Math.PI, 4, 10);
+    return k.done();
+  },
+
+  /** B-58: soldiers' crosses of the Military Order in a small open box on the table, one before it; (1) the lid shut */
+  'tar-crosses': (s) => {
+    const k = new Kit(), BOX = 0x5a3a24, BOX_DARK = 0x3e2818, VELVET = 0x3a1e22, SILVER = 0xc8ccd0, BLACK = 0x17161a, ORANGE = 0xd4782a;
+    const BW = 0.2, BD = 0.13, BH = 0.045;
+    /* one cross pattée, its arms widening outward, a round medallion in the middle; on a ribbon of five stripes, three black and two orange */
+    const cross = (g: Kit, scale = 1) => {
+      const arm = new THREE.Shape();
+      arm.moveTo(-0.0035, 0); arm.lineTo(0.0035, 0); arm.lineTo(0.0085, 0.0165); arm.lineTo(-0.0085, 0.0165); arm.lineTo(-0.0035, 0);
+      for (let i = 0; i < 4; i++) g.put(new THREE.ExtrudeGeometry(arm, { depth: 0.0016, bevelEnabled: false }).rotateX(-Math.PI / 2).rotateY((i * Math.PI) / 2).scale(scale, 1, scale), SILVER, [0, 0, 0]);
+      g.cyl(0.0058 * scale, 0.0058 * scale, 0.0024, SILVER, [0, 0.0012, 0], undefined, 14);
+      g.cyl(0.0042 * scale, 0.0042 * scale, 0.0006, 0xb0b4b8, [0, 0.0026, 0], undefined, 12);
+      const bands = [BLACK, ORANGE, BLACK, ORANGE, BLACK];
+      bands.forEach((c, i) => g.box(0.0048 * scale, 0.0008, 0.028 * scale, c, [(-0.0096 + i * 0.0048) * scale, 0.0004, -0.03 * scale]));
+    };
+    /* the box: its floor, sides and the velvet lining */
+    k.box(BW, 0.008, BD, BOX_DARK, [0, 0.004, 0]);
+    for (const z of [-1, 1]) k.box(BW, BH, 0.008, BOX, [0, BH / 2, z * (BD / 2 - 0.004)]);
+    for (const x of [-1, 1]) k.box(0.008, BH, BD - 0.016, BOX, [x * (BW / 2 - 0.004), BH / 2, 0]);
+    k.box(BW - 0.016, 0.004, BD - 0.016, VELVET, [0, 0.01, 0]);
+    if (!s) {
+      /* six crosses in two rows on the velvet, the ribbons towards the back */
+      for (let i = 0; i < 6; i++) k.group((g) => cross(g, 0.95), [-0.06 + (i % 3) * 0.06, 0.013, 0.012 - Math.floor(i / 3) * 0.05], [0, Math.PI, 0]);
+      /* the lid thrown back on its hinges at the back edge, leaning out */
+      k.group((g) => { g.box(BW, 0.008, BD, BOX, [0, 0.004, -BD / 2]); g.box(BW - 0.016, 0.002, BD - 0.016, VELVET, [0, -0.001, -BD / 2]); }, [0, BH, BD / 2], [1.92, 0, 0]);
+      /* one cross lying before the box on its ribbon, ready to be given */
+      k.group((g) => cross(g, 1), [0.03, 0, -0.12], [0, 2.7, 0]);
+    } else {
+      k.box(BW + 0.004, 0.01, BD + 0.004, BOX, [0, BH + 0.005, 0]);
+      k.box(0.03, 0.004, 0.006, 0xb8962a, [0, BH - 0.004, -BD / 2 - 0.004]);                            // the clasp
+    }
+    return k.done();
+  },
+
+  /** B-58: the stove's face in Kutuzov's izba: (0) burning, the заслонка aside; (1) burnt down, shut */
+  'tar-pech': (s) => {
+    const k = new Kit();
+    pechFace(k, s ? 'shut' : 'burning');
+    return k.done();
+  },
+
   'tar-chair': (s) => {
     const k = new Kit(), MAHOGANY = 0x5a2a1a, MAHOG_DARK = 0x3e1c12, GILT = 0xc9a24a, SILK = 0xc0ab78, STRIPE = 0xa0644e, CHAR = 0x1a1412;
     const W = 0.66, D = 0.62, SH = 0.42;
@@ -415,7 +528,7 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
 };
 
 export const FEEL_TARUTINO: Record<string, Feel> = {
-  'tar-market': 'wood', 'tar-chair': 'wood',
+  'tar-market': 'wood', 'tar-chair': 'wood', 'tar-pech': 'clay', 'tar-postel': 'cloth', 'tar-znamenie': 'wood', 'tar-crosses': 'metal',
   'tar-campfire': 'metal', 'tar-nagaika': 'cloth', 'tar-dividers': 'metal', 'tar-polushubok': 'cloth', 'tar-cap': 'cloth',
   'tar-plan': 'paper', 'tar-letter': 'paper', 'tar-verses': 'paper', 'tar-report': 'paper', 'tar-surtuk': 'cloth',
 };

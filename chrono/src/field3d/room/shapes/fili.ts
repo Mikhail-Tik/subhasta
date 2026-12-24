@@ -122,6 +122,56 @@ const MOSKVA: [number, number][] = [[-0.38, -0.04], [-0.32, -0.13], [-0.25, -0.1
 const SMOLENSK_ROAD: [number, number][] = [[-0.38, 0.055], [-0.3, 0.05], [-0.235, 0.042], [-0.16, 0.035], [-0.1, 0.028], [0.0, 0.012], KREMLIN];
 const EAST_ROAD: [number, number][] = [KREMLIN, [0.18, 0.004], [0.28, 0.03], [0.38, 0.058]];
 
+/** B-58: the face of a Russian stove, shared by the Fili izba and Kutuzov's izba at Tarutino: the шесток with the hollow under it
+ *  and its firewood, the arched mouth in the stove's face, a pot on the ledge and the oven fork (ухват) against the stove, its horns
+ *  on a socket at the top of the pole, opening upward as it stands; the mouth `shut` (the iron заслонка in it), `embers` (the заслонка
+ *  leant by the ledge, coals at the mouth) or `burning` (leant aside, a fire of logs inside, the glow of the горнило and tongues of
+ *  flame licking out under the arch's crown) */
+export function pechFace(k: Kit, mouth: 'shut' | 'embers' | 'burning'): void {
+  const ledge = 0.8;
+  k.box(1.14, 0.07, 0.46, PLASTER, [0, ledge - 0.035, -0.23]);                                      // the шесток
+  k.box(1.14, ledge - 0.07, 0.04, PLASTER, [0, (ledge - 0.07) / 2, -0.44]);                                          // its front under it
+  k.box(0.62, 0.4, 0.02, SOOT, [0, 0.24, -0.465]);                                                  // the hollow under the ledge (подпечье)
+  for (let i = 0; i < 6; i++) k.cyl(0.035, 0.035, 0.5, LOG, [-0.18 + (i % 3) * 0.13, 0.22 + Math.floor(i / 3) * 0.07, -0.43], [0, 0, Math.PI / 2], 7);
+  /* the arched mouth in the stove's face */
+  k.box(0.54, 0.3, 0.012, SOOT, [0, ledge + 0.15, -0.006]);
+  k.put(new THREE.CircleGeometry(0.27, 20, 0, Math.PI).rotateY(Math.PI), SOOT, [0, ledge + 0.3, -0.013]);
+  /* the pot on the ledge */
+  k.lathe([[0, 0], [0.05, 0.004], [0.085, 0.05], [0.09, 0.09], [0.075, 0.13], [0.078, 0.14]], IRON, [0.38, ledge, -0.2]);
+  /* the oven fork leant against the stove: the pole, and at its top the iron socket and the horns (рогач) opening upward, in the
+     line of the pole, so that the fork stands as one piece */
+  const foot: [number, number, number] = [-0.66, 0.01, -0.5], top: [number, number, number] = [-0.6, 1.5, -0.08];
+  k.stick(foot, top, 0.016, 0.014, 0x6a5038, 8);
+  const lean = Math.atan2(top[2] - foot[2], top[1] - foot[1]), side = -Math.atan2(top[0] - foot[0], top[1] - foot[1]);
+  k.group((g) => {
+    g.cyl(0.017, 0.014, 0.09, IRON, [0, 0.03, 0], undefined, 8);                                     // the socket over the pole's end
+    g.arc(0.11, 0.009, IRON, [0, 0.185, 0], [0, 0, Math.PI], Math.PI, 6, 14);                         // the horns: a U, its bottom on the socket
+  }, top, [lean, 0, side]);
+  if (mouth === 'shut') {
+    k.box(0.6, 0.46, 0.012, IRON, [0, ledge + 0.235, -0.028]);
+    k.box(0.12, 0.02, 0.03, IRON, [0, ledge + 0.25, -0.05]);
+    return;
+  }
+  k.box(0.6, 0.46, 0.012, IRON, [0.67, 0.25, -0.5], [0.12, 0, 0]);
+  if (mouth === 'embers') {
+    for (let i = 0; i < 14; i++) k.ball(0.022 + hash(i) * 0.016, i % 3 ? EMBER : FIRE, [(hash(i * 5) - 0.5) * 0.42, ledge + 0.015, -0.016 - hash(i * 9) * 0.012], 0.45, 0.9);
+    return;
+  }
+  /* burning: the горнило aglow behind the mouth (a dark red ground, brighter at the bottom), a bed of coals, three logs laid in
+     across one another, the tongues of flame rising from them and the tallest bending out under the crown of the arch */
+  k.box(0.46, 0.27, 0.006, 0x5a1a08, [0, ledge + 0.135, -0.017], undefined, 0.55);
+  k.put(new THREE.CircleGeometry(0.22, 20, 0, Math.PI).rotateY(Math.PI), 0x4a1406, [0, ledge + 0.27, -0.018], undefined, 0.4);
+  k.box(0.44, 0.07, 0.006, 0x9a3010, [0, ledge + 0.035, -0.02], undefined, 0.9);
+  for (let i = 0; i < 12; i++) k.ball(0.02 + hash(i + 40) * 0.016, i % 3 ? EMBER : FIRE, [(hash(i * 5 + 3) - 0.5) * 0.4, ledge + 0.012, -0.03 - hash(i * 9 + 2) * 0.02], 0.45, 0.95);
+  for (const [x, y, rz, c] of [[-0.06, 0.04, 0.35, 0x3a2416], [0.07, 0.045, -0.3, 0x2e1c12], [0, 0.085, 0.05, 0x34200f]] as const)
+    k.cyl(0.028, 0.03, 0.34, c, [x, ledge + y, -0.045], [0, 0, Math.PI / 2 + rz], 7, 0.25);
+  const tongues: [number, number, number, number, number][] = [   // x, height, radius, lean out (rad), colour 0 orange / 1 yellow
+    [-0.13, 0.17, 0.045, 0.1, 0], [-0.04, 0.24, 0.055, 0.22, 1], [0.05, 0.21, 0.05, 0.16, 0], [0.13, 0.15, 0.04, 0.08, 1], [0.0, 0.36, 0.04, 0.42, 1],
+  ];
+  for (const [x, h, r, out, c] of tongues)
+    k.group((g) => g.lathe([[0, 0], [r, h * 0.12], [r * 0.9, h * 0.38], [r * 0.5, h * 0.7], [0, h]], c ? FLAME : FIRE, [0, 0, 0], 1, 9), [x, ledge + 0.06, -0.05], [-out, 0, 0]);
+}
+
 export const SHAPES_FILI: Record<string, Shape> = {
   /** the environs of Moscow on a sheet, north up; (1) the way out through the town drawn in red */
   'fili-map': (s) => {
@@ -266,25 +316,8 @@ export const SHAPES_FILI: Record<string, Shape> = {
   /** the mouth of the stove: the hearth ledge, the arched opening, a pot, the oven fork, logs drying under the ledge; (0) the iron
    *  door shut, (1) set aside and the embers seen */
   'fili-pech': (s) => {
-    const k = new Kit(), ledge = 0.8;
-    k.box(1.14, 0.07, 0.46, PLASTER, [0, ledge - 0.035, -0.23]);                                      // the шесток
-    k.box(1.14, ledge - 0.07, 0.04, PLASTER, [0, (ledge - 0.07) / 2, -0.44]);                                          // its front under it
-    k.box(0.62, 0.4, 0.02, SOOT, [0, 0.24, -0.465]);                                                  // the hollow under the ledge (подпечье)
-    for (let i = 0; i < 6; i++) k.cyl(0.035, 0.035, 0.5, LOG, [-0.18 + (i % 3) * 0.13, 0.22 + Math.floor(i / 3) * 0.07, -0.43], [0, 0, Math.PI / 2], 7);
-    /* the arched mouth in the stove's face */
-    k.box(0.54, 0.3, 0.012, SOOT, [0, ledge + 0.15, -0.006]);
-    k.put(new THREE.CircleGeometry(0.27, 20, 0, Math.PI).rotateY(Math.PI), SOOT, [0, ledge + 0.3, -0.013]);
-    /* the pot on the ledge and the oven fork against the stove */
-    k.lathe([[0, 0], [0.05, 0.004], [0.085, 0.05], [0.09, 0.09], [0.075, 0.13], [0.078, 0.14]], IRON, [0.38, ledge, -0.2]);
-    k.stick([-0.66, 0.01, -0.5], [-0.6, 1.5, -0.08], 0.016, 0.014, 0x6a5038, 8);
-    k.arc(0.1, 0.009, IRON, [-0.6, 1.58, -0.08], [0, Math.PI / 2 + 0.1, 0], Math.PI, 6, 14);
-    if (!s) {
-      k.box(0.6, 0.46, 0.012, IRON, [0, ledge + 0.235, -0.028]);
-      k.box(0.12, 0.02, 0.03, IRON, [0, ledge + 0.25, -0.05]);
-    } else {
-      k.box(0.6, 0.46, 0.012, IRON, [0.67, 0.25, -0.5], [0.12, 0, 0]);
-      for (let i = 0; i < 14; i++) k.ball(0.022 + hash(i) * 0.016, i % 3 ? EMBER : FIRE, [(hash(i * 5) - 0.5) * 0.42, ledge + 0.015, -0.016 - hash(i * 9) * 0.012], 0.45, 0.9);
-    }
+    const k = new Kit();
+    pechFace(k, s ? 'embers' : 'shut');
     return k.done();
   },
 

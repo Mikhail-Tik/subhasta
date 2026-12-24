@@ -373,6 +373,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   function fireLevel(): number {
     let on = 0;
     for (const item of data.items) if ((item.shape === 'furnace' || item.shape === 'hearth' || item.shape === 'altar' || item.shape === 'tar-campfire') && (state.acts[item.id] ?? 0) > 0) on = 1;
+    /* B-58: a Russian stove that burns in its first state (Tarutino's 'tar-pech': the orderly keeps it alight; shut, it is out) */
+    for (const item of data.items) if (item.shape === 'tar-pech' && (state.acts[item.id] ?? 0) === 0) on = Math.max(on, STOVE_FIRE);
     return on;
   }
   /** 2.20: whether the hall's work stands: the thing that stops it is in state 1 */
@@ -382,6 +384,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /** the first candle or lamp set alight, if any */
   /* B-57: a pair of candlesticks ('fili-candles', whose action lights them) is a light too, not only 'candle' and 'lamp' */
   const lights = (shape: string) => shape === 'candle' || shape === 'lamp' || shape === 'fili-candles';
+  /** B-58: a stove's mouth is a smaller fire than a hearth or a forge: half the fire's light, its colour the same */
+  const STOVE_FIRE = 0.5;
   const litLamp = () => data.items.find((i) => lights(i.shape) && (state.acts[i.id] ?? 0) > 0);
   function applyThings() {
     for (const item of data.items) {
@@ -398,6 +402,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     }
     const furnace = data.items.find((i) => i.shape === 'furnace' || i.shape === 'hearth' || i.shape === 'altar' || i.shape === 'tar-campfire');
     if (furnace) { const c = things.get(furnace.id)!.centre; fire.position.set(c.x, (furnace.shape === 'hearth' ? 1.3 : c.y + 0.35), c.z + (furnace.shape === 'furnace' ? -0.9 : 0)); }
+    /* B-58: the stove's fire lights the room from its mouth: a little in front of the face, at the height of the шесток */
+    const stove = !furnace && data.items.find((i) => i.shape === 'tar-pech');
+    if (stove) { const m = things.get(stove.id)!.mesh; m.updateMatrixWorld(); fire.position.copy(m.localToWorld(new THREE.Vector3(0, 1.02, -0.42))); }
     const candle = litLamp();
     if (candle) { const c = things.get(candle.id)!.centre; lamp.position.set(c.x, c.y + 0.25, c.z); }
     dirty = true;
@@ -765,7 +772,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       /* 2.20: the lamp by which a hall's work stops burns until it is put out */
       const own = data.halt?.item && item.id === data.halt.item ? !halted : (state.acts[item.id] ?? 0) > 0;
       const flame = lights(item.shape) || item.shape === 'altar' || item.shape === 'samovar' || item.shape === 'tar-campfire';
-      glowOf.get(item.id)!.value = own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
+      /* B-58: the stove alight glows of its own, at its own flicker, however weak the light it throws */
+      glowOf.get(item.id)!.value = item.shape === 'tar-pech' ? ((state.acts[item.id] ?? 0) === 0 ? flicker(seconds * 1.1 + i * 1.7) : 0)
+        : own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
     });
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
     shafts.tick(seconds);

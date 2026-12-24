@@ -479,6 +479,9 @@ ${GROUND_NOISE}`);
           .replace('#include <emissivemap_fragment>', name === 'glass'
             /* inside: the view beyond the pane, by the sky's light; outside: the pane darkens and takes the sky's reflection */
             ? '#include <emissivemap_fragment>\n/* from the street the pane is a mirror: it shows what stands across the way */\nvec3 pane = inverseTransformDirection(normal, viewMatrix), way = normalize(vWorldDir);\nif (uInside < .5) way = reflect(way, dot(pane, way) > 0. ? -pane : pane);\nvec3 seen = uClear * uInside > .5 ? uSkyLow : viewOf(way);\nfloat graze = pow(1. - min(1., abs(dot(pane, normalize(vWorldDir)))), 4.);\ntotalEmissiveRadiance += vGlow * seen * mix(.16 + .6 * graze, mix(1.1, .5, uClear), uInside);\ndiffuseColor.rgb *= mix(.35, .0, uInside);\ndiffuseColor.a = mix(diffuseColor.a, mix(1., .06, uClear), uInside);' +
+              /* B-58: after dusk a clear pane seen from a lit room is dark, as a window at night is: the night behind it, little of the yard
+                 lit by the room's own light, a fire beyond it still showing (alpha .86 lets an eighth through) */
+              '\ndiffuseColor.a = mix(diffuseColor.a, .86, uInside * uClear * (1. - smoothstep(.1, .55, uSky)));' +
               /* a dressed window marked lit (architecture.ts LIT_GLOW) shows a candle behind it from the street at dusk and at night: amber,
                  weaker than an open fire, low in the pane, a little alive */
               '\nfloat lamp = step(.27, vGlow) * step(vGlow, .33) * (1. - uInside) * (1. - smoothstep(.12, .55, uSky)), low = clamp((vGlow - .275) / .05, 0., 1.);\ndiffuseColor.rgb *= 1. - .8 * lamp; totalEmissiveRadiance = totalEmissiveRadiance * (1. - .75 * lamp) + lamp * mix(vec3(.035, .012, .002), vec3(.15, .056, .009), low) * (1. + .05 * sin(uTime * 6.1) + .04 * sin(uTime * 9.7 + 1.));'
