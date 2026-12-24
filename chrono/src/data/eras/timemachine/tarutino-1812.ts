@@ -237,7 +237,7 @@ export const tarutino1812: RoomScene = {
         ...WEST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [-15.5, -7.5, z - 4.5, z + 4.5]),
         ...EAST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [7.5, 15.5, z - 4.5, z + 4.5]),
       ],
-      eye: [0.9, 1.7, 0.5], aim: [2.4, 1.25, 30], fov: 56, doors: [{ to: 'bivouac', at: [-28.6, 27], label: 'К биваку за деревней' }, { to: 'izba', at: [SQ.x - SQ.w / 2 - 1.0, DOOR_Z], label: 'В избу Кутузова' }] },
+      eye: [0.9, 1.7, 0.5], aim: [2.4, 1.25, 30], fov: 56, doors: [{ to: 'bivouac', at: [-28.6, 27], label: 'К биваку за деревней' }, { to: 'izba', at: [SQ.x - SQ.w / 2 - 2.2, DOOR_Z], label: 'В избу Кутузова' }] },
     /* B-51: the bivouac fire west of the village, with its shelters (the fire and the shelters as in `clutter`: the places ours) */
     { id: 'bivouac', name: 'Бивак за деревней', kind: 'yard', bounds: [-50, -28, 12, 42], ceiling: 30,
       blocks: [[-36.9, -35.1, 25.1, 26.9], [-42.6, -39.3, 30.1, 33.3], [-38.5, -35.3, 20.3, 23.5], [CHAIR.x - 0.4, CHAIR.x + 0.4, CHAIR.z - 0.4, CHAIR.z + 0.4]],
