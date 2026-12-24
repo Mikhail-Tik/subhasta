@@ -47,7 +47,7 @@ const url = `${origin}/chrono/index.html`;
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const phone = process.argv.includes('--phone');
 const size = (phone ? '390x844' : arg('--size', '1920x1080')).split('x').map(Number);
-const set = arg('--set', '1'), out = arg('--out', ''), against = arg('--against', ''), profile = arg('--profile', '');   // --profile <words|words>: a CPU profile of the paths whose name holds any of them
+const set = arg('--set', '1'), out = arg('--out', ''), against = arg('--against', ''), profile = arg('--profile', ''), only = arg('--only', '');   // --only <words|words>: run only the paths whose name holds them (each starts where the one before left the page)   // --profile <words|words>: a CPU profile of the paths whose name holds any of them
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const flags = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'];
@@ -95,6 +95,7 @@ const r1 = (x) => Math.round(x * 10) / 10;
 const results = {};
 /** One path: what `fn` does, timed from its start to its end. */
 const path = async (name, fn) => {
+  if (only && !only.split('|').some((w) => name.includes(w))) return;
   const cdp = profile && profile.split('|').some((w) => name.includes(w)) ? await page.context().newCDPSession(page) : null;
   if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start'); }
   const from = await page.evaluate(() => window.__smooth.mark());

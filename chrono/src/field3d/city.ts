@@ -156,6 +156,8 @@ export const FRINGE = 420;
 const FRINGE_RU = 200;
 /* the near detail: tiles of 120 m, shown within 150 m of the eye */
 const TILE = 120, NEAR = 150;
+/** the blocks of a ring of the streets around built together, and the milliseconds of a frame they may take (City.extend) */
+const SLICE = 2, BUDGET_MS = 6;
 
 /** the river's share a building may stand at: some eight metres from the water's edge */
 const DRY = 0.38;
@@ -169,15 +171,35 @@ export class City {
   private readonly rings: number[][] = [];
   private district: Set<number> | null = null;
   private firstDistrict = true;
+  /* a ring of the streets around is built a few blocks a frame (SLICE at a time, for BUDGET_MS of the frame), its blocks laid into
+     one geometry: a whole ring of 80 blocks in one frame stopped the walk for some 150 ms while the town filled in (D-46); the ring
+     is still one mesh, one draw call */
+  private ringGeo: Geo | null = null;
+  private quarterCards: Record<string, number> | undefined;
+  private yardCards: Record<string, number> | undefined;
+  private ringLeft = 0;
   extend(): THREE.Mesh | undefined {
-    const ring = this.rings.shift();
-    if (!ring) return;
-    this.district = new Set(ring);
-    const geo = new Geo();
-    this.yardLots.length = 0;
-    this.gardens.length = 0;
-    this.buildQuarters(geo, { x: 0, z: 0 });
-    this.buildYards(geo);
+    if (!this.ringGeo) {
+      const ring = this.rings.shift();
+      if (!ring) return;
+      this.ringGeo = new Geo();
+      this.ringLeft = ring.length;
+      this.rings.unshift(ring);
+    }
+    /* a few blocks at a time, until this frame's few milliseconds are spent */
+    const geo = this.ringGeo, t0 = performance.now();
+    do {
+      const ring = this.rings[0]!, slice = ring.splice(0, SLICE);
+      if (!ring.length) this.rings.shift();
+      this.ringLeft -= slice.length;
+      this.district = new Set(slice);
+      this.yardLots.length = 0;
+      this.gardens.length = 0;
+      this.buildQuarters(geo, { x: 0, z: 0 });
+      this.buildYards(geo);
+    } while (this.ringLeft > 0 && performance.now() - t0 < BUDGET_MS);
+    if (this.ringLeft > 0) return;
+    this.ringGeo = null;
     this.stats.tris += geo.tris;
     if (!geo.pos.length) return;
     const mesh = new THREE.Mesh(geo.build(), this.material);
@@ -647,7 +669,8 @@ export class City {
     const [stoneOut, stoneIn] = this.c.stone ?? [0.3, 0.65];
     const plan = this.c.planName ?? `плану ${this.c.planDate} г. (LOC 2018759395, привязка ±50 м)`;
     const why = `Квартал или улица и красная линия — по ${plan}; дом на ней — реконструкция: тип, этажность, ширина и облик не взяты из источника.`;
-    const cards = {
+    /* the cards once for the town, not again for each ring of its streets (D-46) */
+    const cards = (this.quarterCards ??= {
       stone: this.card({ kick: 'Дом — реконструкция', title: 'Каменный городской дом', lines: [{ head: 'Что это', text: 'Оштукатуренный каменный дом в два-три этажа: цоколь, лопатки по углам, тяги между этажами, наличники, карниз, железная кровля.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
       manor: this.card({ kick: 'Дом — реконструкция', title: 'Городская усадьба', lines: [{ head: 'Что это', text: 'Главный дом с колоннами в глубине парадного двора, два флигеля на красной линии, ограда с воротами.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
       wood: this.card({ kick: 'Дом — реконструкция', title: 'Деревянный дом', lines: [{ head: 'Что это', text: 'Рубленый дом на кирпичном цоколе, фронтоном на улицу, тесовая кровля, резные наличники; рядом ворота и забор.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
@@ -658,7 +681,7 @@ export class City {
         ? this.card({ kick: 'Стена — реконструкция', title: 'Каменная стена участка', lines: [{ head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'допущение' })
         : this.card({ kick: 'Забор — реконструкция', title: 'Забор и ворота', lines: [{ head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'допущение' }),
       paris: this.card({ kick: 'Дом — реконструкция', title: 'Парижский дом', lines: [{ head: 'Что это', text: 'Каменный дом в два–пять этажей стена к стене с соседями: лавки и ворота во двор внизу, высокие окна, мансарда под шифером или черепицей, трубы на общих стенах.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
-    };
+    });
     /* The 1776 print outlines the Admiralty itself as urban blocks. Keep
        their indices and paving, but don't generate speculative tenements
        along the three wings or across their entrances. */
@@ -887,14 +910,15 @@ export class City {
     const why = `Квартал и красная линия — по ${plan}; двор за домом — реконструкция: план показывает квартал, но не двор. Флигели, службы, сараи, заборы, огороды и сады — по обычному устройству городского участка; место, число, размер и облик — допущение.`;
     const card = (title: string, what: string): number => this.card({ kick: 'Двор — реконструкция', title, lines: [{ head: 'Что это', text: what }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'место, размер и облик — допущение' });
     const pa = this.paris;
-    const cards = {
+    /* the cards once for the town, not again for each ring of its streets (D-46) */
+    const cards = (this.yardCards ??= {
       wing: card(pa ? 'Дворовый корпус' : 'Дворовый флигель', pa ? 'Каменный корпус в глубине двора: жильё, мастерские, кухня.' : 'Каменный флигель в глубине двора: жильё, кухня, людская.'),
       services: card('Службы', pa ? 'Службы в глубине двора: конюшня, каретный сарай, мастерская.' : 'Одноэтажные службы в глубине двора: конюшня, каретный сарай, погреб.'),
       shed: card('Сарай', 'Рубленый сарай или хлев под тесовой кровлей.'),
       bath: card('Баня', 'Рубленая баня в углу огорода.'),
       store: card('Амбар', 'Каменный амбар за лавками.'),
       fence: card(pa ? 'Стена между участками' : 'Забор между участками', pa ? 'Каменная стена по границе участка.' : 'Тесовый забор по границе участка.'),
-    };
+    });
     /* the mask: on the paving's rectangle (the quarters' town), 1024 texels a side */
     const pv = this.c.paving, N = 1024;
     const mask = pv ? this.yardMask?.data ?? new Uint8Array(N * N * 4) : null;
