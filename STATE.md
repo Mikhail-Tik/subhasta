@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+### 24 Dec 2026 — R-10/R-12: one style of dates from 1 (14) February 1918 (1f3a81a9, docs 047219ce)
+- `core/calendar.ts`: `REFORM_1918`; a day from it is written in the new style alone, a run across it writes its old end in both styles and its new end in one; months after it are the new style's. The revolution generator matches (the check compares). Chapters: Brest «26 декабря 1917 г. (8 января 1918 г.) — 11 марта 1918 г.», Yekaterinburg «26 апреля — 2 августа 1918 г.», the epilogue «8 августа 1918 г. — 21 января 1924 г.». Guard: `tests/calendar-reform.test.ts`.
+- Proofread the 19 revolution scenes against the owner's principle on links: every mention of 1812 rests on its source; none forced.
+
 - **v194 (24 Dec 2026): ChronoGlobe — «Смоленск»: the icon leaves with the army; «Лейпциг»: «Wellington's Victory» in Vienna
   (board N-55, N-56, lane «Ядро 1812 и параллели», Claude).** Code `9a9c91b1`, `7a71ba5f`, docs `3920a268`. N-55: evening of 5 (17) Aug.
   1812, by Barclay's order the wonder-working icon of the Mother of God (of the Dnieper Gate, then in the Annunciation church) is taken

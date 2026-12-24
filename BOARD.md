@@ -3662,6 +3662,11 @@
 и вкладка «Урок»), `field3d/room/index.ts` (пауза мира в сцене 1:1), `globe/stage.ts` (поза облёта для остановки).
 
 - note: 23 дек: файл `field/scenes-revolution-1917.json` (сцены по картинам; пока пустой) пишет `tools/wire_pics_revolution.py` — запрос фильма больше не даёт 404 (cbda8021).
+
+### R-12 Даты после реформы 1918 г. в одном стиле; «В это же время» о мире
+- status: claimed · первая часть done: с 1 (14) февраля 1918 г. одна дата (`core/calendar.ts` REFORM_1918, генератор, `tests/calendar-reform.test.ts`) — 1f3a81a9, docs 047219ce; закрывает открытый вопрос двух стилей после 1918 г. (C-18). Вторая часть в работе: голоса мира (Эйнштейн в Берне 1905, «Титаник», Сараево, Бальфур, «Четырнадцать пунктов», испанка, Компьень, Того) и слово Горького и Бунина — `data/research/v90/raw/K.json`
+- owner: Claude · поток «Эпоха революции в России» · 2026-12-24 UTC
+- files: `core/calendar.ts` (только REFORM_1918), `tools/gen_chapters_revolution.py`, `data/research/v90/raw/K.json`
 ### U-0 Формат маршрута и режим урока
 - status: done · `439a9973`
 - owner: Claude · поток «Режим урока» · 2026-12-23 UTC
