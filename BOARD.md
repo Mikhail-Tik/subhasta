@@ -3195,6 +3195,11 @@
   leipzig» и «washington × vienna», новых открытых нет; подпись «Русских в Варшаве» — по Богдановичу и Кутузову 1947;
   tsc, vitest 1183, pack, measure, walk чистые. В прологе одни правители ещё в 26 сценах — N-37.
 
+### N-110 P2 «Финляндия» × Петербург: манифест о мире со Швецией «по глыбам льда» (1 (13) октября 1809), де Местр на молебне о мире («la pauvre impératrice régnante»), де Местр: «Faites ce que vous voudrez… la loi fondamentale de Pétersbourg» (10 (22) августа 1809)
+- status: claimed · ветка `claude/N-110-petersburg-finland` (поверх N-71-riga-r2, один обход на обе)
+- owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-24 UTC
+- evidence: документ — манифест 1 октября 1809 по выдержкам К. Ф. Ордина, «Покорение Финляндии», т. 2, 1889, с. 484–485 (снимки n497–n498; т. XXX ПСЗ в Internet Archive подписан неверно: под ним скан 2-го собрания); свидетель и отклик — J. de Maistre, Mémoires politiques et correspondance diplomatique, éd. A. Blanc, 2e éd., 1859, с. 330 (n335, n337) и с. 327 (n332–n334).
+
 ### N-109 P2 «Канун» × Европа: прусский эдикт «für Einländer und Preußische Staatsbürger zu achten» (11 марта 1812), Гёте о «сжатом» «Ромео» и Кальдероне в Веймаре, Цельтер: «zufrieden mit einer Klaue» Шекспира
 - status: done · v252 · код 9deccba0
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-24 UTC
