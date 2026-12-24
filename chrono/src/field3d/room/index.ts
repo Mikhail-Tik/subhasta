@@ -203,7 +203,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   };
   /* each thing's own glow: the fire's for the things by the hearth, its own for a lamp, a candle, an altar lit, gilt wedges shown */
   const glowOf = new Map<string, { value: number }>();
-  const things = new Map<string, { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; state: number; centre: THREE.Vector3; size: number; flat: boolean }>();
+  const things = new Map<string, { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; state: number; centre: THREE.Vector3; size: number; top: number; flat: boolean }>();
   const canvases: { dispose(): void }[] = [];
   for (const item of data.items) {
     const geometry = item.picture ? pictureGeometry(item.picture) : (SHAPES[item.shape] ?? SHAPES.desk!)(0);
@@ -219,7 +219,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     scene.add(mesh);
     const box = new THREE.Box3().setFromObject(mesh), centre = box.getCenter(new THREE.Vector3()), dims = box.getSize(new THREE.Vector3()), size = dims.length() / 2;
     /* a sheet, a map, a letter lying flat: taken into the hand it is turned to face the eye, and held larger, to be read */
-    things.set(item.id, { mesh, state: 0, centre, size, flat: dims.y < 0.12 * Math.max(dims.x, dims.z) });
+    things.set(item.id, { mesh, state: 0, centre, size, top: box.max.y, flat: dims.y < 0.12 * Math.max(dims.x, dims.z) });
   }
 
   /* the soft light: corners, the floor under a bench, a room's depth away from its windows (nooks.ts) */
@@ -718,7 +718,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     const w = host.clientWidth, h = host.clientHeight;
     for (const item of data.items) {
       const t = things.get(item.id)!;
-      p.copy(t.centre); p.y += t.size * 0.9;
+      /* B-64: the gold point stands over the thing, not over its size: a big thing (a gun on its wheels) put it a metre into the sky */
+      p.copy(t.centre); p.y = Math.min(p.y + t.size * 0.9, t.top + 0.3);
       const d = p.distanceTo(camera.position);
       p.project(camera);
       const onScreen = p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05;
