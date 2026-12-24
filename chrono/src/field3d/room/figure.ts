@@ -582,7 +582,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
       * (1 - 0.6 * (o.centre ?? 0) * bell(c, 0, 0.03) * smooth(0.02, 0.07, y) * smooth(0.3, -0.2, s));
     /* P-8: where hair grows its first row lies just over the skin, so the line of the hair is the surface's own smooth edge and not
        the jagged meeting of two meshes; where none grows the surface lies under the skin */
-    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k + (thick * k * (1 + 0.12 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.007 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
+    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k + (thick * k * (1 + 0.06 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.0045 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
     /* S-9: over a whole crown the last ring draws together into a point, else a coin of bare skin is seen from above */
@@ -592,7 +592,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   }, (u, v) => {
     /* H-10: locks are a little lighter or darker (the strands themselves are the stuff's, cloth.ts); at its line the hair thins and the skin comes
        through — a cropped nape fades upwards over two fingers, a brow in a few millimetres — so that no edge of a helmet is seen */
-    const a = hairTurn(u) * TAU, w = (0.93 + 0.09 * strand(a, v * 0.1) + 0.2 * curl * curls(a, v * 0.1)) * (0.88 + 0.12 * v), s = Math.sin(a), short = cut === 'short' ? smooth(-0.1, 0.5, s) : 0;
+    const a = hairTurn(u) * TAU, w = (0.93 + 0.07 * strand(a, v * 0.1) + 0.1 * curl * curls(a, v * 0.1)) * (0.88 + 0.12 * v), s = Math.sin(a), short = cut === 'short' ? smooth(-0.1, 0.5, s) : 0;
     const f = toSkin && cut !== 'wig' ? (0.8 + 0.2 * Math.sin(a * 37 + seed * 9)) * (1 - smooth(0, 0.07 + 0.13 * short, v)) : 0;
     return f ? [w + (toSkin![0] - w) * f, w + (toSkin![1] - w) * f, w + (toSkin![2] - w) * f] : w;
   }, { least: crown ? 11 : 7, around: crown ? 36 : 6 })];

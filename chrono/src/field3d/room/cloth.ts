@@ -89,8 +89,9 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
   else if (stuff < 1.5) {
     /* H-10: hair falls from a whorl on the crown: locks a finger wide, in them strands of a few millimetres and, near by, single hairs */
     float a = atan(p.z - .02, p.x) + 1.6 * smoothstep(1.655, 1.715, p.y) + .12 * sin(p.y * 42. + g); vec2 r = vec2(cos(a), sin(a));
-    float n = .0026 * clNoise(vec3(r * 9., p.y * 11. + g)) + .0013 * clNoise(vec3(r * 27., p.y * 17. + g)) + .0007 * mix(.5, clNoise(vec3(r * 74., p.y * 24. + g)), fine > 0. ? fine : .6);
-    h = mix(n, .0023, .75 * smoothstep(1.672, 1.705, p.y));
+    /* P-9: the locks lie shallower (they were cut like carving close by); the fine strands keep their depth, so it still reads as hair */
+    float n = .0015 * clNoise(vec3(r * 9., p.y * 11. + g)) + .0008 * clNoise(vec3(r * 27., p.y * 17. + g)) + .0007 * mix(.5, clNoise(vec3(r * 74., p.y * 24. + g)), fine > 0. ? fine : .6);
+    h = mix(n, .0015, .75 * smoothstep(1.672, 1.705, p.y));
   }
   else if (stuff < 4.5) h = .0022 * clBell(p.y, .13, .05) * clFold(p.y * 105. + 1.2 * sin(p.x * 40. + g) + 1.3 * sin(p.z * 30.)) + .0005 * clNoise(p * 60.);
   else if (stuff > 5.5 && stuff < 6.5) { float a = atan(p.z, abs(p.x) - .2); h = .0011 * abs(sin(a * 36.)); }
@@ -108,7 +109,7 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
     if (s > 1.5 && s < 3.5) clSoft = (s > 2.5 ? 1.15 : 1.) * (.3 + 1.1 * smoothstep(.25, .7, clNoise(vRest * vec3(11., 15., 11.) + vCloth.z * 2.4)));
     float h = clHeight(vRest, s, floor(vCloth.y + .5), vCloth.z, 0.);
     /* the hollow between two folds gives less light back; hair and fur are never of one tone */
-    float hollow = s < .5 ? 0. : s < 1.5 ? 1.5 * (h / .0046 - .5) : s < 3.5 ? min(0., h / .0036 - .3) * smoothstep(.0002, .0012, h + .0006) : s > 6.5 ? h / .005 - .5 : 0.;
+    float hollow = s < .5 ? 0. : s < 1.5 ? (h / .003 - .5) : s < 3.5 ? min(0., h / .0036 - .3) * smoothstep(.0002, .0012, h + .0006) : s > 6.5 ? h / .005 - .5 : 0.;
     float mottle = s > 1.5 && s < 3.5 ? clNoise(vRest * 34. + vCloth.z) - .5 : 0.;
     diffuseColor.rgb *= 1. + clNear * (.32 * hollow * (1. - smoothstep(.006, .02, px)) + .1 * mottle);
   }

@@ -209,3 +209,32 @@ describe('the commanders on the field (P-7)', () => {
     expect(pairs).toBeGreaterThan(1000);
   });
 });
+
+describe('the build of a person (P-9)', () => {
+  const stand = (id: string, dress: string): Figure => ({ id, space: 's', dress, pose: 'stand', at: [0, 0], turn: 0, note: { text: 'x', provenance: [] } } as unknown as Figure);
+  /* the farthest point forward over the belly and the highest point of the neck below the jaw (m, at the scene's scale) */
+  const measure = (id: string, dress: string): { belly: number; chest: number } => {
+    const p = buildPeople([stand(id, dress)], { year: 1812 })!, at = p.mesh.geometry.getAttribute('position');
+    let belly = 0, chest = 0;
+    for (let i = 0; i < at.count; i++) { const y = at.getY(i), z = at.getZ(i); if (y > 1 && y < 1.12) belly = Math.min(belly, z); if (y > 1.22 && y < 1.32) chest = Math.min(chest, z); }
+    p.dispose();
+    return { belly: -belly, chest: -chest };
+  };
+  it('the stout of 1812 stand out of their dress: Napoleon by Constant, Kutuzov by Wilson, Ermolov by Pushkin', () => {
+    const plain = measure('nobody-p9', 'fr-guard-chasseur'), napoleon = measure('napoleon', 'fr-guard-chasseur');
+    expect(napoleon.belly - plain.belly).toBeGreaterThan(0.05);
+    expect(napoleon.chest - plain.chest).toBeGreaterThan(0.01);
+    const general = measure('nobody-p9', 'general-1812'), kutuzov = measure('kutuzov', 'general-1812'), ermolov = measure('ermolov', 'general-1812');
+    expect(kutuzov.belly - general.belly).toBeGreaterThan(0.06);
+    expect(ermolov.chest - general.chest).toBeGreaterThan(0.015);
+  });
+  it('every build rests on a source of the card, and stays within reason', () => {
+    for (const l of LIKENESSES.filter((x) => x.build)) {
+      const b = l.build!;
+      expect(l.sources.some((s) => s.kind === 'words'), l.id).toBe(true);
+      expect(b.head ?? 1).toBeGreaterThan(0.94); expect(b.head ?? 1).toBeLessThan(1.08);
+      expect(b.neck ?? 0).toBeGreaterThanOrEqual(0); expect(b.neck ?? 0).toBeLessThan(0.035);
+      expect(b.chest ?? 0).toBeLessThanOrEqual(1); expect(b.belly ?? 0).toBeLessThanOrEqual(1);
+    }
+  });
+});

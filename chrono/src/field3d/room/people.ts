@@ -518,14 +518,30 @@ const boneOfPoint = (bone: number, y: number): number => bone === ARM_L || bone 
   : bone === THIGH_L || bone === SHIN_L ? (y < LEG.knee ? SHIN_L : THIGH_L) : bone === THIGH_R || bone === SHIN_R ? (y < LEG.knee ? SHIN_R : THIGH_R) : bone;
 
 /** a stout man: all that lies on the trunk — the cloth, its buttons, the sash — goes out over the waist, most in front */
-function stouten(g: THREE.BufferGeometry, k: number, s: number): void {
+function stouten(g: THREE.BufferGeometry, k: number, s: number, chest = 0, belly = 0): void {
   const at = g.getAttribute('position') as THREE.BufferAttribute, nm = g.getAttribute('normal') as THREE.BufferAttribute, n = new THREE.Vector3(), step = THREE.MathUtils.smoothstep;
   for (let i = 0; i < at.count; i++) {
     const x = at.getX(i) / s, y = at.getY(i) / s, z = at.getZ(i) / s, near = 1 - step(Math.abs(x), 0.17, 0.25);
     if (!near) continue;
-    const u = (y - 1.055) / 0.135, swell = 0.074 * k * Math.exp(-u * u) * near * (1 - step(z, -0.075, 0.03)), wide = 1 + 0.2 * k * Math.exp(-(((y - 1.03) / 0.17) ** 2)) * near;
-    n.fromBufferAttribute(nm, i); n.y -= swell * (2 * u / 0.135) * n.z; n.normalize();
-    at.setXYZ(i, x * wide * s, y * s, (z - swell) * s); nm.setXYZ(i, n.x, n.y, n.z);
+    const u = (y - 1.055) / 0.135, front = 1 - step(z, -0.075, 0.03), swell = (0.074 * k + 0.045 * belly) * Math.exp(-u * u) * near * front,
+      wide = 1 + (0.2 * k + 0.08 * belly) * Math.exp(-(((y - 1.03) / 0.17) ** 2)) * near;
+    /* a broad chest (P-9): the front over the breastbone stands out, and the trunk fills a little to the sides, not out to the shoulders */
+    const v = (y - 1.27) / 0.085, deep = 0.026 * chest * Math.exp(-v * v) * front * (1 - step(Math.abs(x), 0.1, 0.19)), side = 1 + 0.045 * chest * Math.exp(-v * v) * (1 - step(Math.abs(x), 0.14, 0.21));
+    n.fromBufferAttribute(nm, i); n.y -= swell * (2 * u / 0.135) * n.z + deep * (2 * v / 0.085) * n.z; n.normalize();
+    at.setXYZ(i, x * wide * side * s, y * s, (z - swell - deep) * s); nm.setXYZ(i, n.x, n.y, n.z);
+  }
+}
+
+/** P-9: a stout man's thighs are fuller too, from above the knee up into the hips; about the thigh's own middle, so the knee stays */
+function fuller(g: THREE.BufferGeometry, k: number, s: number): void {
+  const at = g.getAttribute('position') as THREE.BufferAttribute, step = THREE.MathUtils.smoothstep;
+  let cx = 0, cz = 0, n = 0;
+  for (let i = 0; i < at.count; i++) { const y = at.getY(i) / s; if (y > 0.6 && y < 0.85) { cx += at.getX(i); cz += at.getZ(i); n++; } }
+  if (!n) return;
+  cx /= n; cz /= n;
+  for (let i = 0; i < at.count; i++) {
+    const f = 1 + k * step(at.getY(i) / s, 0.56, 0.8);
+    at.setX(i, cx + (at.getX(i) - cx) * f); at.setZ(i, cz + (at.getZ(i) - cz) * f);
   }
 }
 
@@ -552,7 +568,9 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
 }
 function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, year: number | undefined, like: Likeness | undefined, own: DressSpec): THREE.BufferGeometry {
   const wears = fig.wears, d = overDress(own, wears, WOMEN.has(fig.dress)), coated = wears?.coat, pad = coated ? { overcoat: 0.011, poddyovka: 0.008, tulup: 0.021, shuba: 0.02, salop: 0.015 }[coated] : 0;
-  const H = THREE.MathUtils.clamp(fig.height ?? 1.68, SMALLEST, TALLEST), s = H / 1.7, bigger = 0.24 * (like ? 0 : childOf(fig));
+  const H = THREE.MathUtils.clamp(fig.height ?? 1.68, SMALLEST, TALLEST), s = H / 1.7, bigger = like ? (like.build?.head ?? 1) - 1 : 0.24 * childOf(fig);
+  /* P-9: a short neck — the head sits lower in the collar, the neck below it shorter; the shoulders stay where they are */
+  const drop = like?.build?.neck ?? 0;
   /* H-15: a child's head grows about the top of the neck */
   const grown = (y: number): number => 1 + bigger * THREE.MathUtils.smoothstep(y, 1.43, 1.51), NECK_TOP = 1.47;
   const [inner, under, trim] = fig.palette ?? d.palette, outer = coated ? wears.color ?? COAT_COLOR[coated] : inner, accent = coated && wears.sash !== undefined ? wears.sash : trim;
@@ -907,13 +925,14 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     for (let i = 0, k = 3 * o; i < n; i++, k += 3) {
       const y = at.getY(i) / s, back = !!g.userData.falls && y < 1.428, worn = hatted && !back, [code, w, z] = skinOf(back ? ROOT : p.bone, at.getX(i) / s, y, p.on);
       into.color[k] = tint ? c.r * tint.getX(i) : c.r; into.color[k + 1] = tint ? c.g * tint.getY(i) : c.g; into.color[k + 2] = tint ? c.b * tint.getZ(i) : c.b;
-      if (bigger && p.bone === HEAD && !p.on) { const g0 = grown(y); at.setXYZ(i, at.getX(i) * g0, (NECK_TOP + (y - NECK_TOP) * g0) * s, at.getZ(i) * g0); }
+      if ((bigger || drop) && p.bone === HEAD && !p.on) { const g0 = grown(y); at.setXYZ(i, at.getX(i) * g0, (NECK_TOP + (y - NECK_TOP) * g0 - drop * THREE.MathUtils.smoothstep(y, 1.43, 1.51)) * s, at.getZ(i) * g0); }
       into.aSkin[k] = lip ? skinCode(2, 0, KIND.lip) : worn ? skinCode(2, 0, KIND.hat) : lid ? skinCode(2, 0, KIND.lid) : slot ? code + 256 * KIND.prop : code + 256 * kind;
-      into.aSkin[k + 1] = lip ? lip[i]! : lid || slot || worn ? 0 : w; into.aSkin[k + 2] = lip ? (g.userData.lipZ as Float32Array)[i]! : lid && bigger ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger)) * s : lid || slot || z + off;
+      into.aSkin[k + 1] = lip ? lip[i]! : lid || slot || worn ? 0 : w; into.aSkin[k + 2] = lip ? (g.userData.lipZ as Float32Array)[i]! : lid && (bigger || drop) ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger) - drop) * s : lid || slot || z + off;
       into.aBone[o + i] = back ? ROOT : p.on ? p.bone : boneOfPoint(p.bone, y);
       into.aStuff[k] = p.stuff; into.aStuff[k + 1] = p.fold; into.aStuff[k + 2] = s;
     }
-    if (looks?.stout && (p.bone === ROOT || p.bone === SKIRT)) stouten(g, looks.stout, s);
+    if ((looks?.stout || like?.build?.chest || like?.build?.belly) && (p.bone === ROOT || p.bone === SKIRT)) stouten(g, looks?.stout ?? 0, s, like?.build?.chest ?? 0, like?.build?.belly ?? 0);
+    else if ((looks?.stout ?? 0) > 0.3 && (p.bone === THIGH_L || p.bone === THIGH_R) && !p.on) fuller(g, 0.13 * ((looks?.stout ?? 0) - 0.3) + 0.04 * (like?.build?.belly ?? 0), s);
     into.position.set(at.array as Float32Array, 3 * o); into.normal.set((g.getAttribute('normal') as THREE.BufferAttribute).array as Float32Array, 3 * o);
     if (g.index) { const from = g.index.array; for (let i = 0; i < from.length; i++) idx[e + i] = from[i]! + o; e += from.length; } else { for (let i = 0; i < n; i++) idx[e + i] = o + i; e += n; }
     o += n; g.dispose();

@@ -55,6 +55,10 @@ export interface Likeness {
   /** the skin, where it differs from the dress's (linear in sRGB hex) */
   skin?: number;
   pinceNez?: boolean;
+  /** the build beyond height and stoutness, where a portrait or a witness gives it (P-9): the head against the body (1 the usual;
+   *  Napoleon's «très-forte, ayant vingt-deux pouces de circonférence»), how much shorter the neck is (metres at 1.7 m: the head sits
+   *  lower in the collar), how much broader the chest (0 the usual), how much heavier the belly than `stout` alone gives (0 none) */
+  build?: { head?: number; neck?: number; chest?: number; belly?: number };
   wear?: Wear;
   /** one line for the card: what the likeness rests on */
   basis: string;
@@ -87,6 +91,8 @@ const mhat = (leaf: number): string => `https://archive.org/details/1898-1938-19
 export const LIKENESSES: readonly Likeness[] = [
   {
     id: 'kutuzov', name: 'М. И. Кутузов', born: 1747, seen: 1812, died: 1813, height: 1.68, stout: 1,
+    /* P-9: «so very corpulent and unwieldy» (Wilson); on the 1912 plate the head sits low on a heavy trunk, the neck hardly seen */
+    build: { neck: 0.02, chest: 0.35, belly: 0.75 },
     /* a broad fleshy face, heavy jowls and a double chin, a small mouth, a short round nose; the right eye narrowed since the wounds */
     face: { wide: 1.1, long: 0.97, full: 1, jowl: 0.9, chin2: 0.9, chin: -0.2, jaw: 1.08, noseLen: 0.94, hook: -0.1, noseW: 1.15, bulb: 0.6, lips: 0.9, mouth: 0.9,
       eyeGap: 1.02, eyeSize: 0.92, lid: 0.55, squint: [0.62, 0.08], browH: -0.2, browThick: 0.7, forehead: 0.6, scar: 1, cheek: 0.2 },
@@ -98,11 +104,14 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [
       { kind: 'portrait', text: `Фельдмаршал князь М. И. Кутузов-Смоленский, с портрета из «Императора Александра I» Н. К. Шильдера; ${VORONOVSKY}, ил. 28 к с. 168`, url: plate(245), grade: 'V' },
       { kind: 'words', text: `«в сюртуке без эполет, в белой фуражке без козырька, в шарфе через плечо и с нагайкой в руке»: ${TOLL}`, grade: 'S' },
+      { kind: 'words', text: '«so very corpulent and unwieldy that he was obliged to move about, even when in the field, in a little four-wheeled carriage with a head, called a droska» — «так тучен и неповоротлив, что даже в поле передвигался в маленьких четырёхколёсных дрожках с верхом» (перевод редакции; лет ему Уилсон даёт 74, на деле 67): Sir Robert Wilson. Narrative of Events during the Invasion of Russia by Napoleon Bonaparte. London, 1860, с. 131', url: 'https://archive.org/details/narrativeofevent00wils/page/n162/mode/1up', grade: 'V' },
       { kind: 'words', text: 'Рана 1774 г.: «пуля ударила его в левый висок и вылетела у правого глаза»; рана 1788 г. «не оставила других последствий, как только, что один глаз несколько искосило». Русский биографический словарь. Т. 9. СПб., 1903, с. 631–633 (по распознанному тексту, страница не сверена)', url: 'https://archive.org/details/russkijbiograficheskijslovart9knap39', grade: 'S' },
     ],
   },
   {
-    id: 'napoleon', name: 'Наполеон I', born: 1769, seen: 1812, died: 1821, height: 1.69, stout: 0.6,
+    id: 'napoleon', name: 'Наполеон I', born: 1769, seen: 1812, died: 1821, height: 1.69, stout: 0.8,
+    /* P-9, by Constant: a big head (22 pouces about), the neck a little short, the chest broad, «plus tard il engraissa beaucoup» */
+    build: { head: 1.045, neck: 0.024, chest: 0.6, belly: 0.6 },
     /* the face of 1812: full, a strong square chin, a straight nose, a thin wide mouth, deep-set blue-grey eyes, a high open forehead */
     face: { wide: 1.03, full: 0.55, jowl: 0.25, chin2: 0.2, chin: 0.55, jaw: 1.05, noseLen: 1.04, hook: 0.15, noseW: 0.95, bulb: 0, lips: 0.7, mouth: 1.04,
       eyeGap: 1.03, eyeSize: 1, lid: 0.2, browH: -0.35, browThick: 0.9, forehead: 0.9, cheek: 0.15 },
@@ -114,6 +123,7 @@ export const LIKENESSES: readonly Likeness[] = [
       { kind: 'portrait', text: 'Ж.-Л. Давид. Император Наполеон в своём кабинете в Тюильри, 1812. Национальная галерея искусства, Вашингтон, 1961.9.15 (общественное достояние)', url: 'https://www.nga.gov/artworks/46114-emperor-napoleon-his-study-tuileries', grade: 'V' },
       { kind: 'portrait', text: `Наполеон, с портрета художника Адама; ${VORONOVSKY}, ил. 2 к с. 8`, url: plate(21), grade: 'V' },
       { kind: 'words', text: `«il avait peu de cheveux, surtout sur les tempes… Il les avait châtains, et les yeux d'un beau bleu» (с. 52); «Sa taille était de cinq pieds deux pouces trois lignes… Plus tard il engraissa beaucoup» (с. 53): ${CONSTANT}`, grade: 'V' },
+      { kind: 'words', text: `«Sa tête était très-forte, ayant vingt-deux pouces de circonférence» (с. 52–53); «il avait le cou un peu court, les épaules effacées, la poitrine large… la cuisse et la jambe moulées» (с. 53); привычка «relever fréquemment et rapidement l'épaule droite» (с. 54): ${CONSTANT}, т. 2`, url: 'https://archive.org/details/mmoiresdeconst02wairuoft/page/n58/mode/1up', grade: 'V' },
     ],
   },
   {
@@ -136,12 +146,15 @@ export const LIKENESSES: readonly Likeness[] = [
   },
   {
     id: 'ermolov', name: 'А. П. Ермолов', born: 1777, seen: 1812, died: 1861, height: 1.88, stout: 0.25,
+    /* P-9: «Голова тигра на геркулесовом торсе» (Pushkin, 1829): a big head on a massive chest */
+    build: { head: 1.04, chest: 0.85 },
     /* a big head, broad face, heavy brows over deep-set eyes, a fleshy nose; a thick tousled mane and long side whiskers */
     face: { wide: 1.1, long: 1.03, jaw: 1.1, chin: 0.35, noseLen: 1.06, hook: 0.2, noseW: 1.25, bulb: 0.35, lips: 1, mouth: 1, eyeGap: 1.02, eyeSize: 0.92, lid: 0.3, browH: -0.6, browThick: 1.6, forehead: 0.2, cheek: 0.5 },
     hair: { colour: 0x2a2018, grey: 0, volume: 1, curl: 0.9, fringe: 0.25, burn: 1, burnW: 0.6, nape: 0.25 },
     eyes: 0x3a3028,
     basis: 'По портрету Дж. Доу из Военной галереи 1812 г. в издании 1912 г.: крупная голова, густые вьющиеся волосы, бакенбарды, тяжёлые брови.',
-    sources: [{ kind: 'portrait', text: `А. П. Ермолов, с портрета из «Военной галереи 1812 г.»; ${VORONOVSKY}, ил. 6 к с. 84`, url: plate(111), grade: 'V' }],
+    sources: [{ kind: 'portrait', text: `А. П. Ермолов, с портрета из «Военной галереи 1812 г.»; ${VORONOVSKY}, ил. 6 к с. 84`, url: plate(111), grade: 'V' },
+      { kind: 'words', text: 'Пушкин у Ермолова в Орле, май 1829 г. (через 17 лет после 1812-го): «Лицо круглое, огненное, серые глаза, седые волосы дыбом. Голова тигра на геркулесовом торсе»; рассказ из рукописи «Путешествия в Арзрум», выпущенный в печати (впервые: Библиографические записки, 1859). А. С. Пушкин. Путешествие в Арзрум во время похода 1829 года / под ред. и с примеч. М. Л. Гофмана. Париж: издание С. Лифаря, 1935 (факсимиле: Ardis, 1978), примечания, с. 66', url: 'https://archive.org/details/pushkin_puteshestvie_v_arzrum_1935_reprint_ardis_1978/page/n66/mode/1up', grade: 'S' }],
   },
   {
     id: 'raevsky', name: 'Н. Н. Раевский', born: 1771, seen: 1812, died: 1829, height: 1.74, stout: 0.15,
