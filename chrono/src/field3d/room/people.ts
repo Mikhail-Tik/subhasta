@@ -11,7 +11,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Dress, Figure, Holds, Pose } from '../../types/sandbox';
+import type { Dress, Figure, Holds, Pose, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
 import { gaitAt, habit, LEG } from './gait';
 import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
@@ -21,7 +21,7 @@ import { busy } from './acts';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, GROUND, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { armOf, atDetail, band, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, legOf, lids, limbOf, mantle, moustacheOf, mouth, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, wraps } from './figure';
+import { armOf, atDetail, band, bowler, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, wraps } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -29,7 +29,7 @@ export { placeAt } from './gait';
 
 /** bones: a vertex follows one of these; limbs turn about their joints */
 const ROOT = 0, HEAD = 1, ARM_L = 2, FORE_L = 3, ARM_R = 4, FORE_R = 5, THIGH_L = 6, SHIN_L = 7, THIGH_R = 8, SHIN_R = 9, SKIRT = 10, FOOT_L = 11, FOOT_R = 12;
-/** figures in one scene: one draw, their places, poses and feet in uniform arrays of this length (five vectors a figure: 160 of WebGL's 256) */
+/** figures in one scene: one draw, their places, poses and feet in uniform arrays of this length (four vectors a figure at the most: 160 of WebGL’s 256) */
 export const MAX_FIGURES = MAX_PEOPLE;
 export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6, pray: 7, row: 8, write: 9 };
 
@@ -40,7 +40,9 @@ type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha
   /* 2.13: the kiver of 1812, flaring to its top, with the eagle on crossed guns, cords and a tall plume */
   | 'kiver1812'
   /* a likeness's own (likeness.ts): the forage cap without a peak */
-  | 'forage';
+  | 'forage'
+  /* 2.19: a low cap of curled lamb, a bowler; a woman's large shawl over the head and the shoulders */
+  | 'lamb' | 'bowler' | 'bigshawl';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
 export interface DressSpec {
   palette: [number, number, number];
@@ -215,6 +217,19 @@ export const DRESSES: Record<Dress, DressSpec> = {
 /** the dresses cut for a woman: narrower shoulders, the bodice, a drawn waist */
 export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19c', 'dress-1917', 'rus-woman', 'gown-1820s']);
 
+/* ———— 2.19: what is worn over a dress in the cold ———— */
+const COAT_COLOR: Record<NonNullable<Wears['coat']>, number> = { overcoat: 0x2b2a2c, poddyovka: 0x23252c, tulup: 0x8c6b48, shuba: 0x2c2422, salop: 0x3a3036 };
+const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief' };
+/** A dress with a coat over it: the coat's skirt, sleeves and colour take the place of the dress's own; the trousers and the boots stay. */
+function overDress(d: DressSpec, w: Wears | undefined, woman: boolean): DressSpec {
+  if (!w) return d;
+  const hat = w.hat ? HATS[w.hat] : d.hat;
+  if (!w.coat) return { ...d, hat };
+  const drop = new Set(['collar', 'cravat', 'apron', 'tails', 'belt', 'shawl', 'epaulettes', 'armband', 'sash', 'buttons', 'doublebreast', 'fringe']);
+  return { ...d, hat, open: false, hem: woman ? 'calf' : w.coat === 'poddyovka' || w.coat === 'overcoat' ? 'calf' : 'calf', flare: { overcoat: 0.07, poddyovka: 0.12, tulup: 0.13, shuba: 0.11, salop: 0.2 }[w.coat],
+    sleeve: 'outer', forearm: 'outer', facing: undefined, extras: [...d.extras.filter((e) => !drop.has(e)), ...(w.sash !== undefined ? (['sash'] as const) : [])] };
+}
+
 /* ———— the figure's geometry, in its own axes: feet at y = 0, facing −z ———— */
 
 interface Tools {
@@ -388,8 +403,9 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
     add(new THREE.CylinderGeometry(0.048 * s, 0.048 * s, 0.34 * s, 12).rotateZ(Math.PI / 2).translate(0, 1.31 * s, (zb + 0.005) * s), 0x7a5c40, ROOT, 'chest');
     for (const side of [-1, 1]) add(new THREE.CylinderGeometry(0.041 * s, 0.041 * s, 0.01 * s, 12).rotateZ(Math.PI / 2).translate(side * 0.175 * s, 1.31 * s, (zb + 0.005) * s), 0xb8ab90, ROOT, 'chest');
   }
-  if (has('musket')) {
-    /* the infantry musket of 1808 with its bayonet: at the order beside the right foot, or on the left shoulder on the march */
+  if (has('musket') || hasRifle(fig)) {
+    const bolt = hasRifle(fig);
+    /* a rifle of the end of the century (its sling and its bolt), or the infantry musket of 1808 with its bayonet: at the order beside the right foot, or on the left shoulder on the march */
     const walk = fig.pose === 'walk' || !!fig.path?.length;
     const [b, m] = SHAFT[walk ? 'shouldered' : 'order'].map(([x, y, z]) => V(x, y, z)) as [THREE.Vector3, THREE.Vector3], on: On = walk ? 'chest' : 'ground';
     const dir = m.clone().sub(b).normalize(), along = (t: number) => b.clone().addScaledVector(dir, t * s);
@@ -397,7 +413,8 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
     add(new THREE.BoxGeometry(0.04 * s, 0.24 * s, 0.1 * s).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir)).translate(along(0.12).x, along(0.12).y, along(0.12).z), WALNUT, ROOT, on);
     add(limb(0.018, 0.014, at(0.22), at(1.32), 8), WALNUT, ROOT, on);
     add(limb(0.0095, 0.009, at(0.45), at(1.46), 8), STEEL, ROOT, on);
-    for (const t of [0.78, 1.04, 1.28]) add(limb(0.02, 0.02, at(t), at(t + 0.018), 8), BRASS, ROOT, on);
+    for (const t of [0.78, 1.04, 1.28]) add(limb(0.02, 0.02, at(t), at(t + 0.018), 8), bolt ? STEEL : BRASS, ROOT, on);
+    if (bolt) { add(limb(0.007, 0.007, at(0.36).add(V(0.01, 0, 0)), at(0.35).add(V(0.055, 0, 0.01)), 6), STEEL, ROOT, on); add(limb(0.004, 0.004, at(0.2).add(V(0, 0, 0.05)), at(1.0).add(V(0, 0, 0.028)), 5), 0x5a3a22, ROOT, on); }
     add(limb(0.006, 0.0015, at(1.44).add(V(0, 0, -0.018)), at(1.88).add(V(0, 0, -0.022)), 5), STEEL, ROOT, on);
   }
 }
@@ -474,9 +491,10 @@ function stouten(g: THREE.BufferGeometry, k: number, s: number): void {
 
 /** What a figure is under: a musket at the order beside its foot, or on the shoulder on the march; a pike standing, or borne. The militia
  *  lay their pikes down to sit, to talk or to work. */
+const hasRifle = (f: Figure): boolean => f.does?.[0]?.holds === 'rifle' && f.pose !== 'sit';
 function armsOf(f: Figure): Arms | null {
   const has = DRESSES[f.dress].extras, goes = f.pose === 'walk' || !!f.path?.length;
-  if (has.includes('musket')) return goes ? 'shouldered' : 'order';
+  if (has.includes('musket') || hasRifle(f)) return goes ? 'shouldered' : 'order';
   if (!has.includes('spear') || f.dress === 'militia-1812' && (f.pose !== 'stand' && f.pose !== 'walk' || !!f.holds)) return null;
   return goes ? 'borne' : 'pike';
 }
@@ -485,8 +503,12 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
   /* a historical person wears the dress of the scene as the record says (a frock coat without epaulettes); others the dress's own */
   const like = likenessOf(fig.id), plain = like?.wear?.plain, base = over ? { ...DRESSES[fig.dress], ...over } : DRESSES[fig.dress];
   const d: DressSpec = like ? { ...base, beard: !!like.beard, extras: base.extras.filter((e) => !(plain && (e === 'bullion' || e === 'epaulettes')) && !(like.wear?.sashOver && e === 'scarf') && e !== 'moustache') } : base;
+  return figureIn(fig, index, twin, sits, year, like, d);
+}
+function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, year: number | undefined, like: Likeness | undefined, own: DressSpec): THREE.BufferGeometry {
+  const wears = fig.wears, d = overDress(own, wears, WOMEN.has(fig.dress)), coated = wears?.coat, pad = coated ? { overcoat: 0.011, poddyovka: 0.008, tulup: 0.021, shuba: 0.02, salop: 0.015 }[coated] : 0;
   const H = THREE.MathUtils.clamp(fig.height ?? 1.68, 1.5, 1.9), s = H / 1.7;
-  const [outer, under, accent] = fig.palette ?? d.palette;
+  const [inner, under, trim] = fig.palette ?? d.palette, outer = coated ? wears.color ?? COAT_COLOR[coated] : inner, accent = coated && wears.sash !== undefined ? wears.sash : trim;
   const tone = (k: string) => k === 'outer' ? outer : k === 'under' ? under : k === 'accent' ? accent : k === 'skin' ? SKIN : k === 'light' ? LIGHT : DARK;
   /* a little variety between people of one dress: the skin, the hair, a lean */
   const looks = like ? looksOfPerson(like, year) : looksOf(fig), man = habit(fig.id, 21) * 60 + twin * 1.37;
@@ -532,6 +554,16 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
       add(of(STUFF.plain, put(shoe(side * LEG.ankleX, side))), 0xa98a55, foot);
       continue;
     }
+    if (wears?.feet === 'valenki') {
+      /* felt boots to under the knee, without a heel, the trousers in them */
+      const felt = [0x6f6a62, 0x4a4642, 0x8a8478][Math.floor(h(fig, 43) * 3)]!;
+      add(put(legOf(side, 'trousers', 0.935, 0.36, { k: 1.03, seed: lower })), upC, th);
+      add(of(STUFF.wool, put(legOf(side, 'boots', 0.42, 0.07, { k: 1.24, seed: lower, crease: 1 }))), felt, sh);
+      const g = shoe(side * LEG.ankleX, side), at = g.getAttribute('position') as THREE.BufferAttribute, nm = g.getAttribute('normal') as THREE.BufferAttribute;
+      for (let q = 0; q < at.count; q++) at.setXYZ(q, at.getX(q) + nm.getX(q) * 0.011, Math.max(0, at.getY(q) + nm.getY(q) * 0.011), at.getZ(q) + nm.getZ(q) * 0.008);
+      add(of(STUFF.wool, put(g)), felt, foot);
+      continue;
+    }
     /* one piece of cloth from the hip to the shoe where trousers are worn; breeches end below the knee over the stocking or in the boot */
     if (!boots && !close && legC === upC) add(put(legOf(side, 'trousers', 0.935, 0.07, { k: d.hem === 'none' ? 1.05 : 1, seed: lower })), upC, th);
     else {
@@ -554,13 +586,15 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
     add(put(trunk(0.8, waist + 0.005, seed)), under, ROOT);
     add(put(trunk(waist - 0.012, 1.465, seed)), coat, ROOT);
     add(put(band(waist, 0.02, 0.006, seed)), coat, ROOT);
-  } else add(put(trunk(0.8, 1.465, seed, woman)), coat, ROOT);
-  add(of(STUFF.skin, put(limbOf([0, 1.545, 0.018], [0, 1.4, 0.004], (woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]]), { rings: 5 }))), new THREE.Color(skin).multiplyScalar(0.9).getHex(), HEAD);
+  } else add(put(trunk(0.8, 1.465, seed, woman, pad)), coat, ROOT);
+  add(of(STUFF.skin, put(limbOf([0, 1.545, 0.018], [0, 1.4, 0.004], (woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]]), { rings: 8 }))), new THREE.Color(skin).multiplyScalar(0.9).getHex(), HEAD);
   if (has('apron')) add(put(panel(0.3, 1.2, 0.46, (y) => (y > 0.93 ? frontAt(y) + 0.012 : frontAt(0.93) + 0.012 + 0.05 * (0.93 - y)), seed, 0.25)), LIGHT, SKIRT);
   if (has('apron')) add(put(band(waist, 0.018, 0.0145, seed)), LIGHT, ROOT);
   /* the skirt of the coat or the dress: an open cone from the waist to its hem */
   const hemY = { hip: 0.78, knee: 0.5, calf: 0.34, ankle: 0.07, none: 0 }[d.hem], draped = has('toga'), deep = draped ? 0.68 : d.flare > 0.3 ? 0.9 : 0.78;
-  const rTop = woman ? 0.137 : 0.148, rBot = draped ? 0.185 : 0.15 + d.flare + (d.hem === 'ankle' ? 0.06 : 0.03);
+  const rTop = (woman ? 0.137 : 0.148) + pad * 0.9, rBot = draped ? 0.185 : 0.15 + d.flare + (d.hem === 'ankle' ? 0.06 : 0.03);
+  /* a woman's own skirt shows below her winter coat */
+  if (coated && woman && own.hem === 'ankle') add(put(skirt(0.62, 0.07, 0.17 + own.flare * 0.5, 0.21 + own.flare, 0.86, 1, seed + 2, 13)), inner, SKIRT);
   if (d.hem !== 'none') {
     /* a tailcoat's skirt is cut away in front: only its sides and tails hang (the breeches show between them) */
     const span = has('tails') ? d.tailSpan ?? 0.7 : d.open ? 0.86 : 1;
@@ -571,13 +605,14 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
   if (has('belt')) add(put(band(waist, 0.04, 0.011, seed, woman)), DARK, ROOT);
   if (has('sash')) {
     /* the kushak wound about the waist, its two ends at the left side */
-    add(put(band(waist, 0.085, 0.016, seed, woman, 1)), accent, ROOT);
+    add(put(band(waist, 0.085, 0.016 + pad, seed, woman, 1)), accent, ROOT);
     const face = (y: number): number => -(rTop + (rBot - rTop) * (THREE.MathUtils.clamp((waist - y) / (waist - (hemY || 0.5)), 0, 1)) ** 0.85) * 0.86 - 0.016;
     for (const k of [0, 1]) add(put(strip(-0.085 + 0.032 * k, waist - 0.02, waist - 0.27 + 0.06 * k, 0.044, d.hem === 'none' ? () => frontAt(0.93) - 0.12 : face, -0.012 + 0.03 * k, seed + k), 0.012), accent, SKIRT);
   }
   /* how it is cut: the collar, the lapels, the edge that laps over, the buttons, the cuffs (tailor.ts) */
-  for (const c of cutOf(fig.dress, { coat, under, accent, woman, skirt: d.hem === 'none' || has('tails') ? null : { waist: waist + 0.004, hem: hemY, rTop, rBot, deep, open: d.open }, wrist: [shoulderX + JOINT.wristOut, JOINT.wrist, JOINT.wristZ], seed })) {
+  for (const c of cutOf(fig.dress, { over: coated, pad, fur: wears?.fur, coat, under, accent, woman, skirt: d.hem === 'none' || has('tails') ? null : { waist: waist + 0.004, hem: hemY, rTop, rBot, deep, open: d.open }, wrist: [shoulderX + JOINT.wristOut, JOINT.wrist, JOINT.wristZ], seed })) {
     if (c.metal) c.g.userData.stuff = STUFF.metal;
+    if (c.fur) c.g.userData.stuff = STUFF.fur;
     c.g.userData.off = c.off;
     add(put(c.g), c.color, c.on === 'trunk' ? ROOT : c.on === 'skirt' ? SKIRT : c.on === 'left' ? FORE_L : FORE_R);
   }
@@ -606,7 +641,7 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
   }
   made(fig.holds && /sack|infant|bundle/.test(fig.holds) || !fig.holds ? STUFF.linen : STUFF.plain, () => carried(fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX }));
   /* arms: the sleeve in one piece from the shoulder to the wrist, or a short one over the bare arm; the hand */
-  const out = shoulderX, arms = armsOf(fig), pike = arms === 'pike' || arms === 'borne', girth = woman ? 0.87 : 1;
+  const out = shoulderX, arms = armsOf(fig), pike = arms === 'pike' || arms === 'borne', girth = (woman ? 0.87 : 1) * (coated ? { overcoat: 1.1, poddyovka: 1.05, tulup: 1.24, shuba: 1.2, salop: 1.18 }[coated] : 1), mitts = wears?.hands;
   for (const side of [-1, 1]) {
     const L = side < 0, up = L ? ARM_L : ARM_R, fo = L ? FORE_L : FORE_R;
     const w: [number, number, number] = [side * (out + JOINT.wristOut), JOINT.wrist, JOINT.wristZ], bareUp = d.sleeve === 'skin', bareFo = d.forearm === 'skin', at = { k: girth, seed: seed + 3 * side };
@@ -619,8 +654,10 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
     }
     hand([w[0], w[1] + 0.008, w[2]], side, CURL).forEach((g, i) => {
       if (woman) g.translate(-w[0], -w[1], -w[2]).scale(0.88, 0.94, 0.88).translate(w[0], w[1], w[2]);
+      /* a wadded mitten is thick and has one thumb; a glove fits */
+      if (mitts) { const at = g.getAttribute('position') as THREE.BufferAttribute, nm = g.getAttribute('normal') as THREE.BufferAttribute, by = mitts === 'mittens' ? 0.0085 : 0.0015; for (let q = 0; q < at.count; q++) at.setXYZ(q, at.getX(q) + nm.getX(q) * by, at.getY(q) + nm.getY(q) * by, at.getZ(q) + nm.getZ(q) * by); }
       g.userData.kind = i === 0 ? KIND.flesh : i === 5 ? KIND.thumb : KIND.finger;
-      add(put(g), skin, fo, 'hand');
+      add(mitts ? of(mitts === 'mittens' ? STUFF.wool : STUFF.leather, put(g)) : put(g), mitts ? (mitts === 'mittens' ? [0x5a4632, 0x3a3a3e, 0x7a2f28, 0x4a4a3a][Math.floor(h(fig, 41) * 4)]! : 0x2a2320) : skin, fo, 'hand');
     });
     if (d.forearm !== 'skin' && d.forearm !== 'outer' && d.hem !== 'none') add(put(new THREE.TorusGeometry(0.04, 0.01, 6, 14).rotateX(Math.PI / 2).translate(w[0], w[1] + 0.03, w[2])), accent, fo);
     if (d.facing !== undefined) add(put(limbOf([w[0] * 0.995, w[1] + 0.088, w[2] + 0.002], [w[0], w[1] - 0.002, w[2]], [[0, 0.0485, 0.051, 0], [0.12, 0.0495, 0.052, 0], [1, 0.0445, 0.0465, 0]], { rings: 5 })), d.facing, fo);
@@ -673,7 +710,7 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
   now = STUFF.hair;
   brows(face, seed).forEach((g) => on(top(g), new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex()));
   now = STUFF.hair;
-  if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet') {
+  if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet' && d.hat !== 'bigshawl') {
     /* a woman's hair is parted in the middle and laid smooth over the ears (P-3) */
     const style: HairStyle = like ? like.hair : woman && d.hat !== 'wig' ? { ears: 1, centre: 1, volume: 0.25 * h(fig, 5) } : { burn: looks?.burn, bald: looks?.bald, ...styleOf(fig, d.hat === 'wig') };
     if ((style.ears ?? 0) < 0.5) for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
@@ -698,6 +735,16 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
     case 'wig': for (const side of [-1, 1]) for (const k of [0, 1]) hat(new THREE.CapsuleGeometry(0.0135 * s, 0.045 * s, 4, 10).rotateX(Math.PI / 2).translate(side * 0.088 * s, (headY - 0.004 - 0.029 * k) * s, (0.02 + 0.006 * k) * s), hair);
       hat(put(softBox(0.062, 0.1, 0.026).translate(0, headY - 0.1, 0.103)), 0x1c1a18); hat(ball(0.018, V(0, headY - 0.05, 0.112), 2, 0.8, 0.7, 8), 0x1c1a18); break;
     case 'tricorne': hat(new THREE.CylinderGeometry(0.2 * s, 0.2 * s, 0.07 * s, 3).translate(hc.x, (headY + 0.09) * s, hc.z), DARK); break;
+    case 'lamb': now = STUFF.fur; hat(put(lambCap(0.095, seed).translate(0, headY + 0.028, 0)), wears?.hatColor ?? 0x1f1c1a); break;
+    case 'bowler': { now = STUFF.wool; const c = wears?.hatColor ?? 0x1c1a1a; bowler().forEach((g, i) => hat(put(g.translate(0, headY + 0.042, 0)), i === 2 ? 0x0f0e0e : c)); break; }
+    case 'bigshawl': {
+      /* a wadded or a knitted shawl over the head, crossed on the breast, its point down the back */
+      const c = wears?.hatColor ?? [0x6a5a4a, 0x7a3a30, 0x4a4a55, 0x8a7a62, 0x3a4a44][Math.floor(h(fig, 42) * 5)]!;
+      now = STUFF.wool;
+      hat(put(veilOf(face, 0.016, 0.06, -0.1, -0.135, seed).translate(0, headY, -0.004)), c);
+      add(of(STUFF.wool, put(mantle((a) => 1.16 - 0.2 * Math.max(0, Math.sin(a)) - 0.05 * Math.max(0, -Math.sin(a)), -Math.PI / 2 + 0.03, Math.PI * 1.5 - 0.03, 0.03 + pad, seed)), FOLD.cloak), c, ROOT, 'mantle');
+      break;
+    }
     case 'tophat': hat(new THREE.CylinderGeometry(0.095 * s, 0.1 * s, 0.17 * s, 16).translate(0, (headY + 0.15) * s, 0), DARK);
       hat(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.012 * s, 18).translate(0, (headY + 0.07) * s, 0), DARK); break;
     case 'cap': peaked(0.052, 0.022, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : d.hem === 'calf' ? 0x4a3a2a : 0x2b2725)); break;
@@ -910,7 +957,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   const at = busy(list, people, (f) => 0.93 * (f.height ?? 1.68) - (f.pose === 'sit' ? (SEAT * (f.height ?? 1.68)) / 1.7 : 0));
   list.forEach((_, i) => { jointsOf(wide[i]!).forEach((j, k) => rows.set(j.map((x) => x * tall[i]!), 4 * (ROW * i + 3 * k + 2))); rows[4 * (ROW * i + 3 * BONES) + 1] = tall[i]!; });
   const uniforms = { uPlace: { value: place }, uMove: { value: move }, uAnkle: { value: ankle }, uBones: { value: bones } };
-  const armed = (f: Figure): boolean => DRESSES[f.dress].extras.includes('musket'), regard = regards(list, SEAT, armed);
+  const armed = (f: Figure): boolean => DRESSES[f.dress].extras.includes('musket') || hasRifle(f), regard = regards(list, SEAT, armed);
   /* a pose is the figure's for the whole scene: one who carries holds on at a stop, so no limb ever jumps */
   const pose = list.map((f, i) => sits[i] ? sits[i]!.pose : f.pose === 'walk' || f.pose === 'stand' ? (armed(f) ? (f.pose === 'walk' ? SHOULDERED : AT_ORDER) : POSES.stand) : POSES[f.pose]);
   /* a man in breeches or trousers sits with the knees apart, one foot forward of the other; a skirt or a long coat hides the knees */

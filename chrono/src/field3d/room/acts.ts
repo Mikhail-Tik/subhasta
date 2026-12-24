@@ -37,8 +37,6 @@ const NEEDLE = to([0.06, 1.17, -0.255], [-0.68, 0.1, -0.72], [-0.6, -0.35, 0.72]
 const ICON = to([0.155, 1.15, -0.27], [-0.55, 0.38, -0.74], [-0.78, 0.35, 0.52], { curl: 0.55 });
 /* a staff before one, a hand over the other: a banner, a cross, a flag */
 const STAFF = { high: to([0.075, 1.31, -0.185], [-0.88, 0.05, -0.47], [-0.35, 0, 0.94], { curl: 0.95 }), low: to([0.075, 1.04, -0.185], [-0.88, 0.0, -0.47], [-0.35, 0, 0.94], { curl: 0.95 }) };
-/* a frame borne on two poles, one on each side */
-const POLES = to([0.255, 1.22, -0.225], [-0.35, 0.05, -0.93], [-0.92, 0.02, 0.38], { curl: 0.95, elbow: [0.9, -1, 0.3] });
 const CROSS: V3[] = [[0.0, 1.665, -0.195], [0.02, 1.13, -0.205], [0.185, 1.36, -0.185], [-0.075, 1.36, -0.195]];
 
 /** The sign of the cross of the Orthodox: the brow, the belly, the right shoulder, the left, and a bow. `u` seconds from its beginning. */
@@ -81,7 +79,7 @@ const WAYS: Partial<Record<Act, Way>> = {
   buy: (t) => [{ gesture: { left: PALM_UP, right: NEEDLE, body: { nod: -0.3 } }, k: 1 }, { gesture: { right: GIVE, body: { nod: 0.05 } }, k: sway(t, 9) }],
   count: (t) => { const s = 0.018 * Math.sin(t * 4.1); return one({ left: PALM_UP, right: to([0.055 + s, 1.175 + Math.abs(s), -0.265], [-0.72, -0.25, -0.62], [-0.45, -0.7, 0.52], { curl: 0.5 }), body: { nod: -0.4, stoop: 0.08 } }); },
   point: (t, p) => [{ gesture: { right: POINT, body: { lean: 0.04, turn: 0.1 } as Gesture['body'] }, k: 0.12 + 0.88 * sway(t, 6 + 2 * habit(p.id, 954)) }],
-  hold: (t, _p, c) => c.prop === 'banner' || c.prop === 'flag' || c.prop === 'cross' ? one({ right: STAFF.high, left: STAFF.low, body: { lean: -0.02, nod: 0.03 } }) : c.prop === 'poles' ? one({ right: POLES, left: POLES, body: { lean: -0.03 } })
+  hold: (t, _p, c) => c.prop === 'banner' || c.prop === 'cross' || c.prop === 'poles' ? one({ right: STAFF.high, left: STAFF.low, body: { lean: -0.02, nod: 0.03 } })
     : one({ right: ICON, left: ICON, body: { nod: 0.01 * Math.sin(t * 0.6), lean: -0.03 } }),
   hand: (t) => [{ gesture: { right: CHEST }, k: 1 }, { gesture: { right: GIVE, body: { lean: 0.1, nod: -0.05 } }, k: sway(t, 8) }],
   knock: (t) => { const k = Math.max(0, Math.sin(t * 7)) * sway(t, 4); return one({ right: to([0.1, 1.42, -0.36 - 0.03 * k], [-0.2, 0.55, -0.8], [-0.6, -0.55, -0.55], { curl: 0.85 }), body: { lean: 0.05 } }); },
@@ -95,11 +93,15 @@ const WAYS: Partial<Record<Act, Way>> = {
   dress: (t) => { const s = sway(t, 5); return one({ right: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, left: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, body: { nod: -0.22, shrug: 0.02 * (1 - s) } }); },
   vote: (t) => [{ gesture: { right: CHEST }, k: 1 }, { gesture: { right: to([0.08, 1.12, -0.43], [-0.15, -0.72, -0.68], [-0.85, 0, 0.5], { curl: 0.45 }), body: { lean: 0.1, nod: -0.25 } }, k: sway(t, 9) }],
   signal: (t) => { const s = Math.sin(t * 2.6); return one({ right: { ...HAIL, at: [0.27 + 0.12 * s, 1.76, -0.16], curl: 0.9 }, body: { nod: 0.05 } }); },
+  'stand-guard': (_t, _p, c) => c.prop === 'cap' ? one({ left: hang({ bend: 0.5, fore: 0.12, turn: 0.35, curl: 0.6 }) }) : [],
+  wait: (_t, _p, c) => c.prop === 'cap' ? one({ left: to([0.1, 0.96, -0.2], [-0.62, -0.62, -0.4], [-0.5, 0.1, 0.86], { curl: 0.6 }), right: HANDS.over }) : [],
   phone: (t) => one({ right: to([0.115, 1.5, -0.055], [-0.15, 0.95, 0.25], [-0.98, 0.1, 0.1], { curl: 0.75, elbow: [0.8, -1, -0.1] }), left: HANDS.under, body: { cock: 0.12, nod: -0.05 + 0.03 * Math.sin(t * 1.4) } }),
   type: (t) => { const k = 0.012 * Math.sin(t * 13) * sway(t, 6), a = (s: number): Arm => to([0.095, 1.03 + s * k, -0.33], [-0.2, -0.2, -0.96], [-0.1, -0.97, 0.2], { curl: 0.35 }); return one({ right: a(1), left: a(-1), body: { nod: -0.34, stoop: 0.08 } }); },
 };
 const RAISED: Partial<Record<Act, true>> = { 'cross-self': true, bow: true, applaud: true };
 
+/* arm in arm: each elbow hooked through the neighbour's */
+WAYS.link = (t) => { const a = to([-0.015, 1.13 + 0.006 * Math.sin(t * 1.1), -0.2], [-0.96, 0.12, 0.05], [0.05, 0.1, 1], { curl: 0.6, elbow: [1, -0.55, 0.1] }); return one({ right: a, left: { ...a, at: [0.01, 1.09, -0.17] }, body: { lean: -0.02, roll: 0.018 * Math.sin(t * 0.8) } }); };
 /** What a figure is at, now: which of its doings, its gestures, what is in the hand, where it turns. */
 export interface Now { doing: Doing; n: number; k: number; laid: Laid[]; look: { yaw: number; pitch: number } | null }
 /** the seconds of a doing and of the rest after it */
