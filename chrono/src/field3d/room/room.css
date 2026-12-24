@@ -64,6 +64,11 @@
 .rm-song em{justify-self:start;color:rgba(242,236,225,.72);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(242,236,225,.35)}
 .rm-song:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
 .rm[data-song] .rm-coach{translate:-50% calc(-4px - var(--song-h,74px))}
+/* H-25: what is said near by: the source's words upright, a line on what goes on there quieter */
+.rm-said[data-kind=story] span{font:400 clamp(15px,1.1vw,20px)/1.35 var(--sans,system-ui)}
+.rm-said[data-kind=words] span{font-style:normal}
+.rm[data-song] .rm-said{display:none}
+.rm[data-said]:not([data-song]) .rm-coach{opacity:0}
 .rm[data-sight] .rm-song{opacity:0;pointer-events:none}
 @media (min-width:960px){.rm:has(.rm-sheet:not([hidden])) :is(.rm-song,.rm-coach){left:calc((100% - min(380px,40vw) - 16px)/2);max-width:calc(100vw - min(380px,40vw) - 64px)}}
 .rm-badge{display:inline-block;margin:0 0 8px;padding:4px 8px;border:1px solid rgba(242,236,225,.34);font:500 11px/1.3 var(--mono,monospace);letter-spacing:.06em;color:rgba(242,236,225,.82)}

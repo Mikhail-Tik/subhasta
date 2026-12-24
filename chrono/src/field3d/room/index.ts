@@ -26,6 +26,7 @@ import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
 import { buildPeople, DRESSES, inScene, SEAT } from './people';
 import { createHeed, heedIn, heedLine, heeds } from './heed';
+import { createOverheard } from './overheard';
 import { likenessOf } from './likeness';
 import { figureAt } from './who';
 import type { Neighbour } from '../shared/doors';
@@ -170,6 +171,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const people = buildPeople(data.people ?? [], { scene: data.id, year: data.year, cold: weather.snow });
   if (people) scene.add(people.mesh);
   /* F-34: the people notice the one who walks among them — each in their own way (heed.ts); their look goes out through regard.ts */
+  const hears = createOverheard(inScene(data.id, data.people ?? []));
+  let heardAt = -1;
   const heed = people && heeds(data.id)
     ? createHeed({ armed: (f) => DRESSES[f.dress].extras.includes('musket') || (f.does?.[0]?.holds === 'rifle' && f.pose !== 'sit'), named: (f) => !!likenessOf(f.id), seat: SEAT }) : null;
   heedIn(heed);
@@ -518,6 +521,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   }
   const heavy = new Set([...things].filter(([, t]) => t.size > HAND_MAX).map(([id]) => id));
   const ui = roomUi(host, data, signal, {
+    figure: (who) => { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined); dirty = true; },
     lens: (l) => commit({ ...state, lens: l }),
     horizon: (h) => commit({ ...state, horizon: h }),
     hour: (h) => commit({ ...state, hour: h === data.hour ? null : h }),
@@ -800,6 +804,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       heed.see({ x, z, space: state.space, open: drawn, afoot, vx: went.vx, vz: went.vz });
     }
     if (people) people.update(seconds, state.space, drawn);
+    /* H-25: what is said near by, and what is going on there; quiet in flight, with a thing in hand and while a song is sung */
+    if (seconds - heardAt > 0.25 || seconds < heardAt) {
+      heardAt = seconds;
+      const way = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion), flat = Math.hypot(way.x, way.z) || 1;
+      const free = !eye.flying && !eye.arriving && !inHand && !(sound && audible && sound.heard);
+      ui.said(free ? hears({ x: camera.position.x, z: camera.position.z, fx: way.x / flat, fz: way.z / flat, space: state.space, open: drawn }, seconds) : null);
+    }
     /* the thing in hand: up from its place to before the eye on a spring, turned by the drag, lit by its own studio */
     handK = spring(handK, handVk, inHand ? 1 : 0, 7, dt);
     if (handId && (inHand || handK > 0.002)) {
