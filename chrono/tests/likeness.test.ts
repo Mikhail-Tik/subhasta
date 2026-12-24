@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { LIKENESSES, likenessOf, type Likeness } from '../src/field3d/room/likeness';
-import { buildPeople, DRESSES, inScene, signatureOf } from '../src/field3d/room/people';
+import { buildPeople, DRESSES, faceFor, inScene, signatureOf } from '../src/field3d/room/people';
 import { lookOf as fieldLook } from '../src/field3d/persons';
 import type { Figure } from '../src/types/sandbox';
 import battles1812 from '../src/data/eras/1812/battles.generated.json';
@@ -192,5 +192,20 @@ describe('the commanders on the field (P-7)', () => {
     expect(ids.size).toBeGreaterThanOrEqual(13);
     for (const id of ids) expect(likenessOf(id), id).toBeDefined();
     expect(likenessOf('osterman')?.id).toBe('ostermann');
+  });
+  it('no two nameless of one dress in a scene share a face: the face alone, without the hair, differs by more than a glance (P-8)', async () => {
+    const K: [string, number][] = [['wide', 0.17], ['jaw', 0.25], ['long', 0.13], ['noseLen', 0.32], ['hook', 1], ['noseW', 0.4], ['lips', 0.56], ['mouth', 0.28], ['chin', 1.5], ['browH', 1.7], ['browSlant', 1.8], ['eyeSize', 0.26], ['lid', 0.62]];
+    let pairs = 0;
+    for (const [id, load] of Object.entries(ROOM_SCENES)) {
+      const s = await load(), ppl = inScene(id, (s.people ?? []).filter((f) => !likenessOf(f.id)));
+      const v = ppl.map((f) => { const fc = faceFor(f, 0, s.year) as unknown as Record<string, number | undefined>; return K.map(([k, r]) => (fc[k] ?? 0) / r); });
+      for (let i = 0; i < ppl.length; i++) for (let j = i + 1; j < ppl.length; j++) {
+        if (ppl[i]!.dress !== ppl[j]!.dress) continue;
+        pairs++;
+        const d = Math.sqrt(v[i]!.reduce((a, x, k) => a + (x - v[j]![k]!) ** 2, 0) / K.length);
+        expect(d, `${ppl[i]!.id} ~ ${ppl[j]!.id}`).toBeGreaterThan(0.12);
+      }
+    }
+    expect(pairs).toBeGreaterThan(1000);
   });
 });
