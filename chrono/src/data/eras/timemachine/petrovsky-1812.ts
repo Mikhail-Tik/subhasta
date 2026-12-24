@@ -114,7 +114,8 @@ const FIRES: V2[] = [[24, 34], [36, 27], [49, 40], [31, 50], [62, 31], [45, 60],
 const MESS = { x: 7.6, z: 8.4 };
 /* B-56: the two crates of Moscow loot by the mess fire; a grenadier's musket leant against the one, his bearskin set on its lid, the
    Persian cap on the other's lid: not left in the mud under the rain (their places: ours) */
-const LOOT = { x: MESS.x + 1.6, z: MESS.z + 1.1, turn: 70 }, LOOT_2 = { x: MESS.x - 1.1, z: MESS.z + 0.6, turn: 20 }, LID = 0.607;
+/* (the first crate stands 1,1 m behind the grenadier sitting at the fire, mess-3, so that his musket leans on it and not on him) */
+const LOOT = { x: MESS.x + 2.0, z: MESS.z + 0.6, turn: 70 }, LOOT_2 = { x: MESS.x - 1.1, z: MESS.z + 0.6, turn: 20 }, LID = 0.607;
 /** a point on the first crate, given in its own frame (x along its 0,8 m side, z along its 0,6 m side) */
 const onLoot = (lx: number, lz: number): [number, number] => {
   const c = Math.cos(LOOT.turn * D2R), s = Math.sin(LOOT.turn * D2R);
