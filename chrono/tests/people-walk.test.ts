@@ -14,7 +14,7 @@ const HZ = 60, DEG = 180 / Math.PI;
 
 /** the worst of a figure's movement over `seconds`, frame by frame */
 function watch(f: Figure, seconds: number) {
-  const k = Math.min(1.9, Math.max(1.5, f.height ?? 1.68)) / 1.7, reach = (LEG.hip - LEG.ankle) * k;
+  const k = Math.min(1.9, Math.max(1.0, f.height ?? 1.68)) / 1.7, reach = (LEG.hip - LEG.ankle) * k;
   const w = { slide: 0, turn: 0, twist: 0, step: 0, change: 0, stretch: 0, sink: 0, foot: 0, both: 0 };
   let a: Gait = gaitAt(f, 0);
   const grounded = [a.feet[0], a.feet[1]];

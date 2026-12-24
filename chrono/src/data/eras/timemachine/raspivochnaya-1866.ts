@@ -17,6 +17,7 @@ const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, pro
 const once = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'mentioned', basis });
 const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'reconstruction', basis });
 const NOVEL = (chapter: string): Provenance => at('crimev', `ч. I, гл. ${chapter}`);
+const BOOK = 'романа Ф. М. Достоевского «Преступление и наказание» (1866)';
 const HERO = 'Литературный герой, а не историческое лицо; лицо своё, ни с кого не списано. ';
 
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, material: FabricPart['material'], tint?: number, extra: Partial<FabricPart> = {}): FabricPart =>
@@ -42,8 +43,8 @@ const stool = (x: number, z: number): FabricPart[] => [rod(x, 0.41, z, 0.32, 0.0
 /** a square shtof of green glass, a round bottle, a small thick glass, a beer glass */
 const shtof = (x: number, y: number, z: number, h = 0.24, turn = 0, tint = 0x3c5a40): FabricPart[] => [thing(x, z, 0.085, 0.085, y, y + h * 0.7, 'plaster', tint, turn), rod(x, y + h * 0.7, z, 0.036, h * 0.3, 'plaster', tint)];
 const bottle = (x: number, y: number, z: number, tint: number): FabricPart[] => [rod(x, y, z, 0.078, 0.19, 'plaster', tint), rod(x, y + 0.19, z, 0.03, 0.09, 'plaster', tint)];
-const charka = (x: number, y: number, z: number): FabricPart => rod(x, y, z, 0.042, 0.06, 'ice', 0xd8dcd6);
-const beer = (x: number, y: number, z: number, left = 0.05): FabricPart[] => [rod(x, y, z, 0.075, 0.14, 'ice', 0xd8dcd6), rod(x, y + 0.008, z, 0.066, left, 'plaster', 0x9a6a26)];
+const charka = (x: number, y: number, z: number): FabricPart => rod(x, y, z, 0.042, 0.06, 'ice', 0x8d9c92);
+const beer = (x: number, y: number, z: number, left = 0.05): FabricPart[] => [rod(x, y, z, 0.08, 0.014, 'ice', 0x8d9c92), rod(x, y + 0.014, z, 0.07, left + 0.03, 'plaster', 0x7a4a14), rod(x, y + left + 0.044, z, 0.072, 0.014, 'plaster', 0xd8c9a0)];
 /** a keg on its side, its bottom to the room (z) */
 const keg = (x: number, z: number, y: number, d: number, l: number): FabricPart[] => [{ kind: 'cylinder', at: [x, y + d / 2, z + l / 2], size: [d, l, d], material: 'timber', tint: 0x6a4c30, roll: 90, turn: -90 }];
 
@@ -65,14 +66,14 @@ const wallWithWindows = (): FabricPart[] => {
 
 export const RASP_FABRIC: FabricPart[] = [
   /* the shell */
-  box(X0 - W, X1 + W, -0.08, 0, Z0 - W, Z1 + W, 'board', 0x5c4c38), box(X0 - W, X1 + W, H, H + 0.3, Z0 - W, Z1 + W + 3, 'plaster', 0x8f8266),
+  box(X0 - W, X1 + W, -0.08, 0.025, Z0 - W, Z1 + W, 'board', 0x5c4c38), box(X0 - W, X1 + W, H, H + 0.3, Z0 - W, Z1 + W + 3, 'plaster', 0x8f8266),
   box(X0 - W, X0, 0, H, Z0 - W, Z1 + W, 'plaster', LIME), box(X1, X1 + W, 0, H, Z0 - W, Z1 + W, 'plaster', LIME),
   box(X0, BACK.x0, 0, H, Z0 - W, Z0, 'plaster', LIME), box(BACK.x1, X1, 0, H, Z0 - W, Z0, 'plaster', LIME), box(BACK.x0, BACK.x1, 2.3, H, Z0 - W, Z0, 'plaster', LIME),
   ...wallWithWindows(),
   /* the foot of the walls, dark and shiny with shoulders and damp */
   box(X0, X0 + 0.02, 0, 1.15, Z0, Z1, 'plaster', DIRT), box(X1 - 0.02, X1, 0, 1.15, Z0, Z1, 'plaster', DIRT), box(BACK.x1, X1, 0, 1.15, Z0, Z0 + 0.02, 'plaster', DIRT), box(X0, DOOR.x0, 0, 1.15, Z1 - 0.02, Z1, 'plaster', DIRT),
   /* two beams under the ceiling, a post of brick between the tables */
-  ...[187.0, 190.4].map((x) => box(x - 0.13, x + 0.13, H - 0.22, H, Z0, Z1, 'timber', SOOT)), box(190.2, 190.6, 0, H - 0.22, -33.4, -33.0, 'brick', 0x7a5040),
+  ...[187.0, 190.4].map((x) => box(x - 0.13, x + 0.13, H - 0.22, H, Z0, Z1, 'timber', SOOT)), box(190.22, 190.58, 0, H - 0.22, -33.38, -33.02, 'plaster', LIME), box(190.2, 190.6, 0, 1.2, -33.4, -33.0, 'plaster', DIRT), box(190.16, 190.64, H - 0.32, H - 0.22, -33.44, -32.96, 'timber', DARK),
   /* the stairs up to the pavement: six steps in a shaft, its door open to the day at the top */
   ...Array.from({ length: 6 }, (_, i) => box(DOOR.x0, DOOR.x1, 0, 0.19 * (i + 1), Z1 + 0.28 + i * 0.32, Z1 + 0.28 + (i + 1) * 0.32, 'stone', 0x8a8272)),
   box(DOOR.x0 - 0.3, DOOR.x0, 0, H + 1.2, Z1 + W, Z1 + 3.4, 'plaster', SOOT), box(DOOR.x1, DOOR.x1 + 0.3, 0, H + 1.2, Z1 + W, Z1 + 3.4, 'plaster', SOOT), box(DOOR.x0, DOOR.x1, 1.14, H, Z1 + 2.5, Z1 + 2.55, 'glass', undefined, { glow: 1 }),
@@ -110,28 +111,28 @@ export const RASP_FABRIC: FabricPart[] = [
   box(X0 + 0.03, X0 + 0.3, 1.86, 1.89, Z0 + 0.04, Z0 + 0.3, 'timber', DARK), box(X0 + 0.05, X0 + 0.27, 1.89, 2.17, Z0 + 0.05, Z0 + 0.08, 'gilt', 0x6a5228), box(X0 + 0.085, X0 + 0.235, 1.93, 2.13, Z0 + 0.08, Z0 + 0.085, 'plaster', 0x3a2a20),
 
   /* ———— outside, on the front of the corner house by the lane: the doorway down, its lintel and its board ———— */
-  box(-7.3, -4.7, 0, 2.5, 12.98, 13.12, 'stone', 0x8f8878), box(-6.7, -5.3, 0, 2.15, 13.1, 13.16, 'plaster', 0x16120e), ...[0, 1].map((i) => box(-6.7, -5.3, 0, 0.1 - i * 0.06, 13.16 + i * 0.3, 13.46 + i * 0.3, 'stone', 0x7a7466)),
-  box(-7.55, -4.45, 2.62, 3.12, 13.02, 13.1, 'board', 0x2c4a3a), { kind: 'lettering', words: 'РАСПИВОЧНО И НА ВЫНОСЪ', bold: 0.12, at: [-6, 2.75, 13.106], size: [2.85, 0.25, 0.01], turn: 180, material: 'plaster', tint: 0xe6dcc0 },
+  box(-7.85, -4.15, 0, 3.3, 12.98, 13.22, 'plaster', 0xa3946c), box(-7.85, -4.15, 0, 0.5, 13.2, 13.28, 'stone', 0x8f8878), box(-6.86, -5.14, 0.02, 2.3, 13.2, 13.29, 'stone', 0x8f8878), box(-6.7, -5.3, 0, 2.15, 13.27, 13.3, 'plaster', 0x16120e), box(-7.95, -4.05, 3.3, 3.4, 12.98, 13.34, 'stone', 0x8f8878), ...[0, 1].map((i) => box(-6.7, -5.3, 0, 0.1 - i * 0.06, 13.3 + i * 0.3, 13.6 + i * 0.3, 'stone', 0x7a7466)),
+  box(-7.55, -4.45, 2.62, 3.12, 13.2, 13.28, 'board', 0x2c4a3a), { kind: 'lettering', words: 'РАСПИВОЧНО И НА ВЫНОСЪ', bold: 0.12, at: [-6, 2.75, 13.286], size: [2.85, 0.25, 0.01], turn: 180, material: 'plaster', tint: 0xe6dcc0 },
 ];
 
 export const RASP_SPACE: RoomSpace = {
-  id: 'raspivochnaya', name: 'Распивочная в подвале', kind: 'interior', bounds: [X0 + 0.3, X1 - 0.3, Z0 + 0.3, Z1 - 0.25], ceiling: H - 0.05,
+  id: 'raspivochnaya', name: 'Распивочная из романа', kind: 'interior', bounds: [X0 + 0.3, X1 - 0.3, Z0 + 0.3, Z1 - 0.25], ceiling: H - 0.05,
   blocks: [[COUNTER.x0, X1, Z0, COUNTER.z1 + 0.05], [CORNER[0] - 0.65, CORNER[0] + 0.65, CORNER[1] - 0.4, Z1], [OFFICIAL[0] - 0.6, OFFICIAL[0] + 0.65, OFFICIAL[1] - 0.95, OFFICIAL[1] + 0.4], [TOWN[0] - 1.25, TOWN[0] + 1.25, TOWN[1] - 0.4, Z1],
     [LEFT[0] - 0.8, LEFT[0] + 0.8, LEFT[1] - 0.95, LEFT[1] + 0.42], [190.8, 191.4, -33.6, -33.0], [190.15, 190.65, -33.45, -32.95], [BACK.x0 - 0.1, BACK.x1 + 0.1, Z0, Z0 + 0.95]],
   eye: [184.75, 1.7, -32.1], aim: [189.6, 1.05, -33.0], fov: 66,
   doors: [{ to: 'street', at: [191.9, -29.95], label: 'Наверх, на улицу' }],
 };
-export const RASP_DOOR: RoomSpace['doors'][number] = { to: 'raspivochnaya', at: [-6, 13.9], label: 'Вниз, в распивочную' };
+export const RASP_DOOR: RoomSpace['doors'][number] = { to: 'raspivochnaya', at: [-6, 13.9], label: 'Вниз, в распивочную из романа' };
 
 export const RASP_ITEMS: RoomItem[] = [
-  { id: 'polushtof', name: 'Последний полуштоф', shape: 'rasp-polushtof', space: 'raspivochnaya', at: [OFFICIAL[0] - 0.05, 0.765, OFFICIAL[1] + 0.1], turn: 10, feel: 'metal', lenses: ['society', 'art'],
+  { id: 'polushtof', fiction: BOOK, name: 'Последний полуштоф', shape: 'rasp-polushtof', space: 'raspivochnaya', at: [OFFICIAL[0] - 0.05, 0.765, OFFICIAL[1] + 0.1], turn: 10, feel: 'metal', lenses: ['society', 'art'],
     caption: once('Полуштоф куплен на тридцать копеек. Их вынесла дочь, Соня.', HERO + '«Тридцать копеек вынесла, своими руками, последние», — говорит Мармеладов. Посуда и её вид — наши.', NOVEL('II')),
     detail: once('Первое жалованье, 23 рубля 40 копеек, он принёс домой целиком. Через неделю вынул из сундука остаток и пять ночей ночевал на сенных барках. Новый вицмундир остался в распивочной у Египетского моста.', 'Пересказ рассказа Мармеладова.', NOVEL('II')),
     action: { verb: 'Налить', done: 'Налито до края', states: 2 } },
-  { id: 'zakuska', name: 'Закуска на стойке', shape: 'rasp-zakuska', space: 'raspivochnaya', at: [189.75, COUNTER.h, -35.52], turn: 180, feel: 'wood', lenses: ['society'],
+  { id: 'zakuska', fiction: BOOK, name: 'Закуска на стойке', shape: 'rasp-zakuska', space: 'raspivochnaya', at: [189.75, COUNTER.h, -35.52], turn: 180, feel: 'wood', lenses: ['society'],
     caption: once('Крошеные огурцы, чёрные сухари и рыба, нарезанная кусочками.', 'Так в романе; тарелки — наши.', NOVEL('II')),
     detail: once('Пахнет дурно, и душно так, «что было даже нестерпимо сидеть».', 'Слова романа о комнате.', NOVEL('II')) },
-  { id: 'sharmanka', name: 'Нанятая шарманка', shape: 'rasp-sharmanka', space: 'raspivochnaya', at: [192.75, 0, -31.35], turn: 60, feel: 'wood', lenses: ['art', 'society'],
+  { id: 'sharmanka', fiction: BOOK, name: 'Нанятая шарманка', shape: 'rasp-sharmanka', space: 'raspivochnaya', at: [192.75, 0, -31.35], turn: 60, feel: 'wood', lenses: ['art', 'society'],
     caption: once('Шарманку нанимают на вечер. Под неё детский голос поёт «Хуторок».', 'В романе шарманка слышна у входа, когда приходит компания пьяных; здесь её уже внесли. Вид инструмента — наш.', NOVEL('II')),
     detail: once('Певице семь лет. Слушают её те же, кто смеётся над чужим рассказом.', '«…детский, надтреснутый семилетний голосок»; кто поёт — девочка или мальчик, роман не говорит.', NOVEL('II')),
     action: { verb: 'Повернуть ручку', done: 'Ручка повёрнута', states: 2 } },
@@ -141,25 +142,25 @@ export const RASP_ITEMS: RoomItem[] = [
 ];
 
 export const RASP_PEOPLE: Figure[] = [
-  { id: 'rasp-chinovnik', space: 'raspivochnaya', dress: 'frockcoat-19c', pose: 'sit', at: [OFFICIAL[0] + 0.08, OFFICIAL[1] - 0.62], turn: 172, palette: [0x1e1c1a, 0x3a362e, 0xb8ae94], height: 1.73,
-    note: once('Отставной чиновник за полуштофом. Это Мармеладов: сейчас он заговорит с вами.', HERO + 'В романе он один сидит за своей посудинкой, а потом рассказывает свою жизнь незнакомцу за липким столиком.', NOVEL('I—II')),
+  { id: 'rasp-chinovnik', space: 'raspivochnaya', fiction: BOOK, dress: 'frockcoat-19c', pose: 'sit', at: [OFFICIAL[0] + 0.08, OFFICIAL[1] - 0.62], turn: 172, palette: [0x1e1c1a, 0x3a362e, 0xb8ae94], height: 1.73,
+    note: once('Мармеладов, отставной чиновник. Сейчас он заговорит с вами.', HERO + 'По роману ему за пятьдесят, он плотный, с проседью и большой лысиной, лицо отёкшее, давно не бритое. ' + 'В романе он один сидит за своей посудинкой, а потом рассказывает свою жизнь незнакомцу за липким столиком.', NOVEL('I—II')),
     does: [{ act: 'drink', holds: 'glass', for: 14, note: once('Изредка отпивает.', 'Так в романе.', NOVEL('I')) },
       { act: 'talk', for: 18, goal: 'Рассказать кому-нибудь всю жизнь: дома его ждут пятый день.', mind: '«Понимаете ли вы, милостивый государь, что значит, когда уже некуда больше идти?»', says: '«Бедность не порок, это истина».', note: once('Говорит сам с собой и ищет глазами собеседника.', 'Слова — из его рассказа.', NOVEL('II')) }] },
-  { id: 'rasp-owner', space: 'raspivochnaya', dress: 'peasant-19c', pose: 'stand', at: [186.45, -35.75], turn: 215, palette: [0x24262c, 0x1e1c1c, 0x8a2a22], height: 1.78, wears: { coat: 'poddyovka', color: 0x24262c, hat: 'bare' },
-    note: once('Хозяин: поддёвка, засаленный чёрный жилет, лицо «как будто смазано маслом».', HERO + 'Сапоги с красными отворотами фигура не передаёт.', NOVEL('II')),
+  { id: 'rasp-owner', space: 'raspivochnaya', fiction: BOOK, dress: 'peasant-19c', pose: 'stand', at: [186.45, -35.75], turn: 215, palette: [0x24262c, 0x1e1c1c, 0x8a2a22], height: 1.78, wears: { coat: 'poddyovka', color: 0x24262c, hat: 'bare', feet: 'boots' },
+    note: once('Хозяин: поддёвка, засаленный чёрный жилет, лицо «как будто смазано маслом».', HERO + 'Красных отворотов на сапогах фигура не передаёт.', NOVEL('II')),
     does: [{ act: 'look-out', for: 16, goal: 'Спустился послушать «забавника».', says: '«Да чего тебя жалеть-то?»', note: once('Стоит у ступенек, зевает и слушает.', 'Так в романе.', NOVEL('II')) }] },
-  { id: 'rasp-boy', space: 'raspivochnaya', dress: 'worker-19c', pose: 'stand', at: [190.1, -36.25], turn: 180, palette: [0x5a4a3c, 0x4a4440, 0xb8ae98], height: 1.52, wears: { hat: 'bare' },
+  { id: 'rasp-boy', space: 'raspivochnaya', fiction: BOOK, dress: 'worker-19c', pose: 'stand', at: [190.1, -36.25], turn: 180, palette: [0x5a4a3c, 0x4a4440, 0xb8ae98], height: 1.46, wears: { hat: 'bare' },
     note: once('Мальчишка лет четырнадцати за стойкой.', HERO, NOVEL('II')),
     does: [{ act: 'make', holds: 'none', for: 16, goal: 'Стоять до ночи: заведение запирают поздно.', note: ours('Перетирает стаканчики.', 'В романе он просто стоит за стойкой; дело — наше.', NOVEL('II')) }, { act: 'listen', for: 9, note: ours('Слушает и ухмыляется.', 'В романе мальчишки за стойкой хихикают над рассказом.', NOVEL('II')) }] },
-  { id: 'rasp-boy-2', space: 'raspivochnaya', dress: 'peasant-19c', pose: 'stand', at: [188.9, -33.9], turn: 75, palette: [0xa8967a, 0x4a4038, 0x7a3a2a], height: 1.36, wears: { hat: 'bare' },
+  { id: 'rasp-boy-2', space: 'raspivochnaya', fiction: BOOK, dress: 'peasant-19c', pose: 'stand', at: [188.9, -33.9], turn: 75, palette: [0xa8967a, 0x4a4038, 0x7a3a2a], height: 1.36, wears: { hat: 'bare' },
     note: once('Второй мальчик, младше: подаёт, если что спросят.', HERO, NOVEL('II')), does: [{ act: 'wait', holds: 'tray', goal: 'Убрать со стола, где сидели пятеро.', note: once('Ждёт, что спросят.', 'Так в романе; поднос — наш.', NOVEL('II')) }] },
-  { id: 'rasp-meshchanin', space: 'raspivochnaya', dress: 'worker-19c', pose: 'sit', at: [TOWN[0] + 0.1, TOWN[1] - 0.62], turn: 180, palette: [0x3a3630, 0x3a332c, 0xb8ae98], height: 1.7, wears: { hat: 'cap' },
+  { id: 'rasp-meshchanin', space: 'raspivochnaya', fiction: BOOK, dress: 'worker-19c', pose: 'sit', at: [TOWN[0] + 0.1, TOWN[1] - 0.62], turn: 180, palette: [0x3a3630, 0x3a332c, 0xb8ae98], height: 1.7, wears: { hat: 'cap' },
     note: once('Мещанин за пивом: хмелен, но немного.', HERO, NOVEL('I')), does: [{ act: 'listen', with: 'rasp-sibirka', for: 15, note: once('Косится на приятеля молча и даже враждебно.', 'Так в романе.', NOVEL('I')) }, { act: 'drink', holds: 'glass', for: 10, note: once('Пьёт.', 'Так в романе.', NOVEL('I')) }] },
-  { id: 'rasp-sibirka', space: 'raspivochnaya', dress: 'peasant-19c', pose: 'sit', at: [TOWN[0] - 0.75, -29.85], turn: 0, palette: [0x4a4c54, 0x3a3630, 0x6a4a3a], height: 1.79, wears: { coat: 'poddyovka', color: 0x4a4c54, hat: 'cap' },
+  { id: 'rasp-sibirka', space: 'raspivochnaya', fiction: BOOK, dress: 'peasant-19c', pose: 'sit', at: [TOWN[0] - 0.75, -29.85], turn: 0, palette: [0x4a4c54, 0x3a3630, 0x6a4a3a], height: 1.79, wears: { coat: 'poddyovka', color: 0x4a4c54, hat: 'cap', feet: 'boots' },
     note: once('Его товарищ в сибирке, большой, с седой бородой, задремал на лавке.', HERO + 'Седину бороды фигура передаёт не точно.', NOVEL('I')), does: [{ act: 'doze', for: 22, note: once('Дремлет, а вдруг подхватывается и поёт обрывок куплета.', 'Так в романе.', NOVEL('I')) }, { act: 'sing', for: 6, note: once('Поёт, не просыпаясь до конца.', 'Так в романе.', NOVEL('I')) }] },
-  { id: 'rasp-sharmanshchik', space: 'raspivochnaya', dress: 'worker-19c', pose: 'stand', at: [193.05, -31.75], turn: 60, palette: [0x4a4a3c, 0x3a3630, 0xb0a68e], height: 1.69, wears: { hat: 'cap' },
+  { id: 'rasp-sharmanshchik', space: 'raspivochnaya', fiction: BOOK, dress: 'worker-19c', pose: 'stand', at: [193.05, -31.75], turn: 60, palette: [0x4a4a3c, 0x3a3630, 0xb0a68e], height: 1.69, wears: { coat: 'overcoat', color: 0x4a4438, hat: 'cap' },
     note: once('Шарманщик, нанятый на вечер.', HERO + 'Роман называет шарманку, но не человека при ней.', NOVEL('II')), does: [{ act: 'play', holds: 'none', goal: 'Обойдёт за вечер ещё три-четыре двора.', note: ours('Крутит ручку.', 'Шарманка — в романе; его путь — наше допущение.', NOVEL('II')) }] },
-  { id: 'rasp-devochka', space: 'raspivochnaya', dress: 'dress-1917', pose: 'stand', at: [192.05, -31.0], turn: 70, palette: [0x6a5a4c, 0xa89a80, 0x7a4a3a], height: 1.16, wears: { hat: 'kerchief' },
+  { id: 'rasp-devochka', space: 'raspivochnaya', fiction: BOOK, dress: 'dress-1917', pose: 'stand', at: [192.05, -31.0], turn: 70, palette: [0x6a5a4c, 0xa89a80, 0x7a4a3a], height: 1.16, wears: { hat: 'kerchief' },
     note: once('Ребёнок лет семи поёт под шарманку.', HERO + 'Роман говорит о голосе; что это девочка, — наше.', NOVEL('II')), does: [{ act: 'sing', goal: 'Споёт — и пойдёт по столам за копейками.', note: once('Поёт «Хуторок».', 'Песня названа в романе; кто собирает деньги, — наше.', NOVEL('II')) }] },
 ];
 export const RASP_NOTE = 'Распивочная построена отдельно от улицы, на уровне земли (движок не копает подвалов): комната 9,6 × 7,6 м, потолок 2,5 м, стойка, пять столов, шкалики и бочонки — наши. По роману: вход с тротуара вниз, ступеньки к хозяину, стойка с огурцами, сухарями и рыбой, тёмный угол с липким столиком. Место входа, слова вывески («Распивочно и на вынос» — обычная формула торговли, Горюшкина, с. 8) и её вид — наши.';

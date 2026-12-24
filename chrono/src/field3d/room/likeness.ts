@@ -984,7 +984,19 @@ export const LIKENESSES: readonly Likeness[] = [
 ];
 
 
-const BY_ID = new Map(LIKENESSES.flatMap((l) => [l.id, ...(l.aliases ?? [])].map((id) => [id, l] as const)));
+/** H-8: heroes of books: their looks as the author gives them, not from life. Kept apart from the list above, which is of people who lived. */
+export const HEROES: readonly Likeness[] = [
+  {
+    id: 'rasp-chinovnik', name: 'Мармеладов, герой романа', born: 1813, seen: 1866, height: 1.7, stout: 0.62,
+    /* past fifty, of middle height, thickset; grizzled, a great bald patch; a face swollen with drink, puffy lids, eyes like slits */
+    face: { wide: 1.07, long: 0.99, full: 0.8, jowl: 0.65, chin2: 0.45, jaw: 1.02, noseW: 1.18, bulb: 0.55, lips: 0.95, eyeSize: 0.8, lid: 0.7, squint: [0.3, 0.3], browH: 0.15, browThick: 0.8, forehead: 0.6, cheek: 0.1 },
+    hair: { colour: 0x6a5f52, grey: 0.45, crown: 0.92, burn: 0.3, burnW: 0.2, volume: 0.3 },
+    eyes: 0x5a4a38, skin: 0xc49c74,
+    basis: 'По описанию в романе (ч. I, гл. II): за пятьдесят, среднего роста, плотный, с проседью и большой лысиной, лицо отёкшее и желтоватое, веки припухли; выбрит «по-чиновничьи», но давно (щетину фигура не передаёт).',
+    sources: [{ kind: 'words', text: 'Ф. М. Достоевский. Преступление и наказание. Ч. I, гл. II: внешность Мармеладова в глазах Раскольникова. Это слова романа, а не свидетельство о живом человеке', grade: 'V' }],
+  },
+];
+const BY_ID = new Map([...LIKENESSES, ...HEROES].flatMap((l) => [l.id, ...(l.aliases ?? [])].map((id) => [id, l] as const)));
 /** The person whose figure this is, if any: a figure stands for a person when its id is the person's
  *  or one of the record's aliases. */
 export const likenessOf = (id: string): Likeness | undefined => BY_ID.get(id);

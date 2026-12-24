@@ -22,7 +22,7 @@ export const lot = (x: number, z: number, k: number): number => { const s = Math
 
 /** how many persons are made for a scene; how many of the crowd are drawn in full, how many at half the sides, how many in the plain form,
  *  and how near (m); everyone else in the plainer one */
-export const MAKES = 18, CLOSE = 12, FULL = 36, HALF = 110, PLAINLY = 460, NEAR = 7, MID = 24, DIM = 36;
+export const MAKES = 18, CLOSE = 12, FULL = 36, HALF = 104, PLAINLY = 460, NEAR = 7, MID = 24, DIM = 36;
 /** the grid of the eye's places (m): who is drawn how depends on its square alone */
 const SQUARE = 0.5;
 
