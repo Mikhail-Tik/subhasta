@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 340,
-  "open": 340,
+  "pictures": 341,
+  "open": 341,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 200
+  "original_at_least_2000px": 201
  },
  "pictures": [
   {
@@ -6055,6 +6055,26 @@
    "w": 961,
    "h": 1600,
    "kb": 287,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200199931-bennigsen-haas",
+   "file": "data/research/v35/pictures/rijks-200199931-bennigsen-haas.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-zakret-ball-news-1812"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200199931",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/mghLm/full/max/0/default.jpg",
+   "title": "Portret van Levin August Gottlieb Graf von Bennigsen",
+   "author": "publisher: Weiss & Co., Baptista en Gaspare (mentioned on object), Berlin",
+   "w0": 2160,
+   "h0": 3000,
+   "use": "website",
+   "w": 1152,
+   "h": 1600,
+   "kb": 226,
    "status": "open"
   },
   {

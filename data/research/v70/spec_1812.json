@@ -4599,5 +4599,20 @@
   "date": "1806",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Russian infantry on the march in a German print of 1806, the war that ended at Tilsit."
+ },
+ {
+  "key": "rijks-200199931-bennigsen-haas",
+  "src": "rijks:200199931",
+  "for": [
+   "frame-zakret-ball-news-1812"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Count Bennigsen, «Imperial Russian Lieutenant General», engraving by Meno Haas after a portrait by C. G. Schmeidler, published by Weiss & Co., Berlin",
+   "ru": "Граф Беннигсен, «императорский российский генерал-лейтенант», гравюра Мено Хааса по портрету К. Г. Шмейдлера, изд. Вейсса и Ко, Берлин"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The general whose country house at Zakret held the ball where Alexander learned of the crossing. The Rijksmuseum gives only the makers' span (1762–1826), so the print carries no year."
  }
 ]

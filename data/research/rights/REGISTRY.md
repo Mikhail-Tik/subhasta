@@ -2,7 +2,7 @@
 
 Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
 
-**340 pictures**: 340 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 200 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**341 pictures**: 341 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 201 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -307,6 +307,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 | [Gezicht op het Kasteel van Vincennes](https://id.rijksmuseum.nl/200177565) · prentmaker: François Louis Couché (verme | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1385×954, 387 KB | data/research/v70/harvest_1812.json → frame-enghien-1804 |
 | [Portret van Armand-Augustin-Louis de Caulaincourt](https://id.rijksmuseum.nl/200183636) · drukker: veuve Delpech (Naudet) (vermeld | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1115×1600, 190 KB | data/research/v70/harvest_1812.json → frame-plaswitz-1813 |
 | [Portret van Peter Friedrich Ludwig von Oldenburg](https://id.rijksmuseum.nl/200188931) · prentmaker: Tobias Falke (vermeld op obj | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 961×1600, 287 KB | data/research/v70/harvest_1812.json → frame-oldenburg-1811 |
+| [Portret van Levin August Gottlieb Graf von Bennigsen](https://id.rijksmuseum.nl/200199931) · publisher: Weiss & Co., Baptista en Gasp | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1152×1600, 226 KB | data/research/v70/harvest_1812.json → frame-zakret-ball-news-1812 |
 | [Gezicht op Lissabon](https://id.rijksmuseum.nl/200204995) · verlener van privilege: anoniem (vermeld | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1600×1347, 622 KB | data/research/v70/harvest_1812.json → frame-lisbon-senyavin-1807 |
 | [Gezicht op een parade voor het Palais des Tuileries](https://id.rijksmuseum.nl/200218770) · prentmaker: Auguste Claude Simon Legrand | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1600×1339, 392 KB | data/research/v70/harvest_1812.json → frame-napoleon-kurakin-tuileries-1811 |
 | [Portret van Adam Johann von Krusenstern](https://id.rijksmuseum.nl/200218953) · prentmaker: Friedrich Leonhard Lehmann ( | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1277×1600, 294 KB | data/research/v70/harvest_1812.json → frame-krusenstern-1803 |

@@ -7364,5 +7364,30 @@
     "ru": "«Russisches Piquet», русский пикет, раскрашенный офорт, 1806"
    }
   }
+ },
+ {
+  "for": [
+   "frame-zakret-ball-news-1812"
+  ],
+  "pic": {
+   "key": "rijks-200199931-bennigsen-haas",
+   "page": "https://id.rijksmuseum.nl/200199931",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "publisher: Weiss & Co., Baptista en Gaspare (mentioned on object), Berlin",
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/mghLm/full/max/0/default.jpg",
+   "w": 1152,
+   "h": 1600,
+   "w0": 2160,
+   "h0": 3000,
+   "title": "Portret van Levin August Gottlieb Graf von Bennigsen",
+   "cap": {
+    "en": "Count Bennigsen, «Imperial Russian Lieutenant General», engraving by Meno Haas after a portrait by C. G. Schmeidler, published by Weiss & Co., Berlin",
+    "ru": "Граф Беннигсен, «императорский российский генерал-лейтенант», гравюра Мено Хааса по портрету К. Г. Шмейдлера, изд. Вейсса и Ко, Берлин"
+   }
+  }
  }
 ]

@@ -20,7 +20,7 @@ const war: LessonRoute = {
       say: 'Сколько человек идёт в поход и кто их посчитал? Найдите число в подписи и откройте источник.',
       note: 'Число — по Минару (1869): так решено для всего фильма. «Источники» под подписью показывают издание и страницу.',
       look: [{ kind: 'page', label: 'Наполеон', ref: { kind: 'person', id: 'napoleon' } }, { kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
-    { id: 'sloboda', title: 'Собрание в Слободском дворце', at: { kind: 'film', chapter: 'neman', beat: 10, date: '1812-07-27' },
+    { id: 'sloboda', title: 'Собрание в Слободском дворце', at: { kind: 'film', chapter: 'neman', beat: 11, date: '1812-07-27' },
       say: 'Царь приезжает в Москву. Что дворянство и купечество обещают армии? Найдите в подписи сцены и в её источниках.',
       look: [{ kind: 'page', label: 'Александр I', ref: { kind: 'person', id: 'alexander-i' } }, { kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
     { id: 'smolensk', title: 'Армии соединяются у Смоленска', at: { kind: 'film', chapter: 'smolensk', beat: 3, date: '1812-08-03' },
@@ -97,7 +97,7 @@ const moscow: LessonRoute = {
   title: 'Москва 1812: оставить, чтобы сберечь армию',
   about: 'Слободской дворец в июле, изба в Филях, Поклонная гора без ключей, город в огне глазами трёх свидетелей, Петровский дворец и Тарутино.',
   stops: [
-    { id: 'sloboda', title: 'Собрание в Слободском дворце', at: { kind: 'film', chapter: 'neman', beat: 10, date: '1812-07-27' },
+    { id: 'sloboda', title: 'Собрание в Слободском дворце', at: { kind: 'film', chapter: 'neman', beat: 11, date: '1812-07-27' },
       say: 'С чего Москва начинает свою войну? Что решают дворяне и купцы в Слободском дворце?',
       look: [{ kind: 'page', label: 'Александр I', ref: { kind: 'person', id: 'alexander-i' } }, { kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
     { id: 'fili', title: 'Совет в Филях', at: { kind: 'address', hash: '#ground-fili-1812' },
