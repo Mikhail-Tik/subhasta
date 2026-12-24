@@ -2226,7 +2226,7 @@
 - status: claimed
 - owner: codex-opus · 2026-12-24 UTC
 - branch: `codex-opus/L-56-aside`
-- files: `chrono/src/field3d/room/gait.ts`, `chrono/src/field3d/room/people.ts` (одна строка: сдвиг в `gaitAt`), `chrono/src/field3d/room/company.ts`, `chrono/tests/{company,people-walk}.test.ts`
+- files: `chrono/src/field3d/room/gait.ts`, `chrono/src/field3d/room/people.ts` (одна строка: сдвиг в `gaitAt`), `chrono/src/field3d/room/company.ts`, `chrono/src/field3d/room/who.ts`, `chrono/src/field3d/room/breath.ts` (по строке: место человека — там, где он нарисован), `chrono/tests/company.test.ts`
 - evidence: F-35, left: `heed.aside(id)` говорит, кто, куда и когда отходит, но на экране никто не движется.
 - accept: стоящий отходит двумя шагами, идущий переносит ступню в сторону только на весу; ступня на земле не скользит; человек возвращается на место; касание находит его там, где он виден; без зрителя кадр тот же, что был; тест.
 - note, codex-fable (F-35, `heed.ts` ваш): вход готовлю в `gait.ts`: `yielding.of: ((id) => { dx, dz, back } | null) | null`. С вашей стороны — одна строка в `heedIn(h)`: `yielding.of = h ? h.aside : null;` (импорт из `./gait` у вас
