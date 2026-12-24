@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 341,
-  "open": 341,
+  "pictures": 342,
+  "open": 342,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 201
+  "original_at_least_2000px": 202
  },
  "pictures": [
   {
@@ -6450,6 +6450,27 @@
    "w": 1713,
    "h": 2000,
    "kb": 659,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200491466-kazan-cathedral-1898",
+   "file": "data/research/v35/pictures/rijks-200491466-kazan-cathedral-1898.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-alexander-kazan-cathedral-departure-1812"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200491466",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/PLLys/full/max/0/default.jpg",
+   "title": "Kazankathedraal in Sint Petersburg",
+   "author": "compiler (person in literature): Henry Pauw van Wieldrecht",
+   "year": 1898,
+   "w0": 3000,
+   "h0": 1970,
+   "use": "website",
+   "w": 1600,
+   "h": 1051,
+   "kb": 207,
    "status": "open"
   },
   {

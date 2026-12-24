@@ -4614,5 +4614,20 @@
   "date": "",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "The general whose country house at Zakret held the ball where Alexander learned of the crossing. The Rijksmuseum gives only the makers' span (1762–1826), so the print carries no year."
+ },
+ {
+  "key": "rijks-200491466-kazan-cathedral-1898",
+  "src": "rijks:200491466",
+  "for": [
+   "frame-alexander-kazan-cathedral-departure-1812"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Kazan Cathedral in St Petersburg, photograph, 1898",
+   "ru": "Казанский собор в Петербурге, фотография 1898 года"
+  },
+  "date": "1898",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The cathedral where the Te Deum was sung before Alexander I left Petersburg for the army on 9 (21) April 1812 (Bogdanovich, 1812, t. 1, p. 85); a later photograph, dated 1898 by the museum."
  }
 ]
