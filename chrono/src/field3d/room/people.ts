@@ -838,31 +838,33 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
 
   now = null;
   /* one geometry: the colour, the bone, the joints, the stuff and the figure's index as attributes */
-  const parts = pieces.map((p) => {
-    const g = p.g, tint = g.getAttribute('tint') as THREE.BufferAttribute | undefined;
-    const n = g.getAttribute('position').count, c = new THREE.Color(p.color);
-    if (!g.index) g.setIndex(Array.from({ length: n }, (_, i) => i));
-    const col = new Float32Array(n * 3), bone = new Float32Array(n).fill(p.bone), fi = new Float32Array(n).fill(index);
-    const at = g.getAttribute('position'), follow = new Float32Array(n * 3), stuff = new Float32Array(n * 3), kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
-    for (let i = 0; i < n; i++) {
-      col.set(tint ? [c.r * tint.getX(i), c.g * tint.getY(i), c.b * tint.getZ(i)] : [c.r, c.g, c.b], i * 3);
+  /* all of it into one form: the places of every point with the bones it follows, its colour and its cloth */
+  let points = 0, corners = 0;
+  for (const { g } of pieces) { const n = g.getAttribute('position').count; points += n; corners += g.index ? g.index.count : n; }
+  const into = { position: new Float32Array(3 * points), normal: new Float32Array(3 * points), color: new Float32Array(3 * points), aBone: new Float32Array(points), aFig: new Float32Array(points).fill(index), aSkin: new Float32Array(3 * points), aStuff: new Float32Array(3 * points) };
+  const idx = new Uint32Array(corners), c = new THREE.Color();
+  let o = 0, e = 0;
+  for (const p of pieces) {
+    const g = p.g, tint = g.getAttribute('tint') as THREE.BufferAttribute | undefined, at = g.getAttribute('position') as THREE.BufferAttribute, n = at.count;
+    const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
+    c.set(p.color);
+    for (let i = 0, k = 3 * o; i < n; i++, k += 3) {
       const y = at.getY(i) / s, [code, w, z] = skinOf(p.bone, at.getX(i) / s, y, p.on);
-      follow.set(lid ? [skinCode(2, 0, KIND.lid), 0, lid] : slot ? [code + 256 * KIND.prop, 0, slot] : [code + 256 * kind, w, z + off], i * 3);
-      if (!p.on) bone[i] = boneOfPoint(p.bone, y);
-      stuff.set([p.stuff, p.fold, s], i * 3);
+      into.color[k] = tint ? c.r * tint.getX(i) : c.r; into.color[k + 1] = tint ? c.g * tint.getY(i) : c.g; into.color[k + 2] = tint ? c.b * tint.getZ(i) : c.b;
+      into.aSkin[k] = lid ? skinCode(2, 0, KIND.lid) : slot ? code + 256 * KIND.prop : code + 256 * kind;
+      into.aSkin[k + 1] = lid || slot ? 0 : w; into.aSkin[k + 2] = lid || slot || z + off;
+      into.aBone[o + i] = p.on ? p.bone : boneOfPoint(p.bone, y);
+      into.aStuff[k] = p.stuff; into.aStuff[k + 1] = p.fold; into.aStuff[k + 2] = s;
     }
-    for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
     if (looks?.stout && (p.bone === ROOT || p.bone === SKIRT)) stouten(g, looks.stout, s);
-    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    g.setAttribute('aBone', new THREE.Float32BufferAttribute(bone, 1));
-    g.setAttribute('aFig', new THREE.Float32BufferAttribute(fi, 1));
-    g.setAttribute('aSkin', new THREE.Float32BufferAttribute(follow, 3));
-    g.setAttribute('aStuff', new THREE.Float32BufferAttribute(stuff, 3));
-    return g;
-  });
-  const merged = mergeGeometries(parts, false)!;
-  parts.forEach((g) => g.dispose());
-  return merged;
+    into.position.set(at.array as Float32Array, 3 * o); into.normal.set((g.getAttribute('normal') as THREE.BufferAttribute).array as Float32Array, 3 * o);
+    if (g.index) { const from = g.index.array; for (let i = 0; i < from.length; i++) idx[e + i] = from[i]! + o; e += from.length; } else { for (let i = 0; i < n; i++) idx[e + i] = o + i; e += n; }
+    o += n; g.dispose();
+  }
+  const whole = new THREE.BufferGeometry();
+  for (const [name, a] of Object.entries(into)) whole.setAttribute(name, new THREE.BufferAttribute(a, a.length / points));
+  whole.setIndex(new THREE.BufferAttribute(idx, 1));
+  return whole;
 }
 
 /* ———— the shader: the figure at rest laid over its bones ———— */
