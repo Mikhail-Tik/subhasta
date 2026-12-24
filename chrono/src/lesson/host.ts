@@ -73,6 +73,9 @@ export interface LessonHost {
   door(): StopDoor | null;
   /** the place's camera still on its way in (a scene's flight from the sky to its door and on in): not yet the stop's view */
   arriving(): boolean;
+  /** U-16: the parts a place at this address will need (a 1:1 scene's engine and its data, a ground's engine and shelves) read
+   *  ahead in the browser's rest, while the class is still on the stop before it: «Дальше» then waits for less */
+  prepare(place: Pick<AddressPlace, 'what' | 'id'>): void;
   /** U-18: the eye walks to that door and on through it, as a tap on the floor by it does (F-32); false where there is none */
   enter(): boolean;
 }

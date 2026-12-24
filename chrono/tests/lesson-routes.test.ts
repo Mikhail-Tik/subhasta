@@ -11,6 +11,9 @@ import { filmBeat, filmPlace, groundBookmark, placeOfAddress } from '../src/less
 import { ownAddress, packRoute, packedAddress, readLessonAddress, unpackRoute } from '../src/lesson/pack';
 import { LIMITS, SHEETS, isStopAddress, readRoute, type LessonRoute, type StopLook } from '../src/lesson/route';
 import { LESSON_ROUTES } from '../src/lesson/routes';
+import { readView } from '../src/lesson/view';
+import { readState } from '../src/core/sandbox';
+import { planArrival } from '../src/field3d/room/arrival';
 import { RELIEF, relief } from './relief';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -143,6 +146,28 @@ function suite(era: string, least: number): void {
         if (!room) continue;
         const named = (s.look ?? []).filter((l) => l.kind === 'thing').length;
         expect((await thingsOf(room)).size, `${r.id}/${s.id}`).toBeGreaterThan(named);
+      }
+    });
+
+    /* U-17: a scene flies the class in from the sky, comes down before its door and walks in to the space its address names
+       (F-32, field3d/room/arrival.ts). That space — or the stop's recorded view's — holds what the stop's question is about,
+       or has the door into the space that does: the class opens on the thing or one step from it, never across the scene. */
+    it('open each 1:1 scene in the space of the stop\'s things, or at the door into it', async () => {
+      for (const r of ours) for (const s of r.stops) {
+        const room = s.at.kind === 'address' ? roomOf(s.at.hash) : null;
+        if (!room) continue;
+        const data = await ROOM_SCENES[room]!();
+        const v = s.view ? readView(s.view) : null;
+        const opens = v?.on === 'room' ? v.view.space : readState(data, s.at.kind === 'address' ? s.at.hash : '').space;
+        const spaceOf = (id: string): string | undefined => data.items.find((i) => i.id === id)?.space;
+        const wanted = (s.look ?? []).flatMap((l) => (l.kind === 'thing' ? [spaceOf(l.id)] : [])).filter((x): x is string => !!x);
+        if (!wanted.length) continue;
+        const here = data.spaces.find((x) => x.id === opens)!;
+        const reached = wanted.includes(opens) || here.doors.some((d) => wanted.includes(d.to));
+        expect(reached, `${r.id}/${s.id}: opens in «${opens}», its things are in ${[...new Set(wanted)].join(', ')}`).toBe(true);
+        /* a room of a scene that has a street or a yard is walked into from it; a scene all of rooms opens in its room */
+        const outside = data.spaces.some((x) => x.kind !== 'interior');
+        expect(planArrival(data, opens) !== null || here.kind !== 'interior' || !outside, `${r.id}/${s.id}: no way in from out of doors to «${opens}»`).toBe(true);
       }
     });
 

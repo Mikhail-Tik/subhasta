@@ -1708,6 +1708,15 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     showHand: (s) => (ground && !pending && !filming ? ground.showThing(s) : false),
     /* U-18: the door by the eye in a scene, and the walk through it */
     arriving: () => !pending && paris?.kind === 'room' && paris.arriving,
+    prepare: (p) => {
+      const route = routes.find((r) => r.id === p.id);
+      const idle = (f: () => void): void => { if (window.requestIdleCallback) window.requestIdleCallback(f, { timeout: 4000 }); else window.setTimeout(f, 1500); };
+      idle(() => {
+        if (p.what === 'scene' && route?.engine === 'room' && ROOM_SCENES[p.id]) { import('./field3d/room').catch(() => {}); ROOM_SCENES[p.id]!().catch(() => {}); }
+        else if (p.what === 'scene' && route?.engine === 'paris') import('./field3d/pilot').catch(() => {});
+        else if (p.what === 'field' || p.what === 'plan' || p.what === 'film') { import('./field3d/atlasView').catch(() => {}); ix.need(...GROUND_SHELVES).catch(() => {}); }
+      });
+    },
     door: () => { const d = doorByEye(); return d ? { label: d.door.label, far: d.far, into: d.next?.name ?? '', inside: d.next?.kind === 'interior' && d.here.kind !== 'interior' } : null; },
     enter: () => { const d = doorByEye(); if (!d || paris?.kind !== 'room') return false; paris.walk(d.door.at[0], d.door.at[1]); return true; },
     see: (v) => {
