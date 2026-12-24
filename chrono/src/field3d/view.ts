@@ -62,7 +62,7 @@ import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
 import { FieldThings, lookAtWorn, lookDown, standBefore, standBy, type Placed, type ThingState } from './things';
 import { settle, type Village } from './village';
-import { buildRoads, buildWorks, castleCut, roadMaterial, worksMaterial, type Work } from './works';
+import { buildRoads, buildWorks, castleCut, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
 /** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
@@ -239,6 +239,8 @@ export class FieldView {
   /** the light of the hour (common.ts airOf), and the town's fire as one glow: its centre, radius and strength (0..1) */
   private lightNow: Air | null = null;
   private fireNow = { x: 0, z: 0, r: 1000, k: 0 };
+  /** B-67: the pits and furrows of the fire round each work, shown from the hour it was first under fire */
+  private readonly fireMarks: { mesh: THREE.Mesh; from: number }[] = [];
   /* the camera: what is wanted (rig), and where it is (pos, look), brought together on a damped spring */
   private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2, eye: 1.7 };
   /** 2.3 — the lesson on the ground, where the cartridge has one for this battle */
@@ -640,12 +642,32 @@ export class FieldView {
           this.trees?.setRadius(this.trees.radius);
         }
       }
+      /* B-67: the floors of the works trodden bare, and the pits and furrows of the fire round them from the hour each work was
+         first under fire: an hour before the first record of an attack that ends within 400 m of it (field3d/works.ts) */
+      const at = battleClock(this.o.battle), worn = works.map((w, k) => ({ w, on: workGround(w, k + 1) }));
+      for (const q of worn) if (q.on) ways.push(...q.on.trodden);
       if (ways.length) {
         const rg = buildRoads(g, ways), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
         const road = new THREE.Mesh(rg, rm);
         road.renderOrder = 1;
         this.scene.add(road);
         this.owned.push(rg, rm);
+        for (const { w, on } of worn) {
+          if (!on?.marks.length) continue;
+          let first = Infinity;
+          for (const u of this.o.battle.units) for (const p of u.positions) {
+            if (p.state !== 'attacking') continue;
+            const l = g.toLocal(p.coord.lat, p.coord.lng);
+            if (Math.hypot(l.x - w.x, l.z - w.z) < 400) first = Math.min(first, at(p.time, p.date) - 60);
+          }
+          if (!Number.isFinite(first)) continue;
+          const mg = buildRoads(g, on.marks as GroundStrip[]), mark = new THREE.Mesh(mg, rm);
+          mark.renderOrder = 1;
+          mark.visible = this.minutes >= first;
+          this.scene.add(mark);
+          this.owned.push(mg);
+          this.fireMarks.push({ mesh: mark, from: first });
+        }
       }
     }
     this.owned.push(this.trees, this.grass);
@@ -746,6 +768,7 @@ export class FieldView {
     /* a minute told from outside that is not the clock's own: the clock jumps to it */
     if (Math.floor(this.sec / 60) !== Math.floor(m)) this.sec = m * 60;
     this.minutes = m;
+    for (const q of this.fireMarks) q.mesh.visible = m >= q.from;
     const g = this.ground, crowd = this.crowd;
     if (!g || !crowd) return;
     const b = this.o.battle;

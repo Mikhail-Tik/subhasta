@@ -74,7 +74,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
          half past seven (a recorded phase of the field: a door lands on one): the guns face the attack, Vorontsov's grenadiers about
          them, and at eight Razout's division bursts in (the field's phase of 08:00, Zemtsov and Popov). The two views before it stay as views: before the flèches looking west at the
          French lines (B-62, 08:00) and by Utitsa looking south (the first, 06:00); the night of the bivouac stays on the line. */
-      arrival: { date: '1812-09-07', time: '0730' }, eye: { x: 1140, z: -37, bearing: 236, tilt: 3 },
+      arrival: { date: '1812-09-07', time: '0730' }, eye: { x: 1140.3, z: -36.6, bearing: 228, tilt: 4 },
       views: [
         { title: 'Перед флешами', x: 1000, z: 250, bearing: 265, tilt: 2, fov: 45 },
         { title: 'У Утицы', x: 951, z: 1594, bearing: 205, tilt: 2, fov: 45 },
