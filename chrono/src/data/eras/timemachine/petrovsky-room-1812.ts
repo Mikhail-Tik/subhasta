@@ -73,7 +73,7 @@ const doorN = (n: number, u: number, dir: 1 | -1): FabricPart[] => {
 const windowAt = (u: number): FabricPart[] => {
   const pane = 7.86, bar = (u0: number, u1: number, y0: number, y1: number): FabricPart => bx(u0, u1, y0, y1, pane - 0.03, pane + 0.03, 'timber', 0xdcd6c6);
   return [
-    bx(u - HALF, u + HALF, F - 0.25, SILL, N1, 8, 'brick'), bx(u - HALF, u + HALF, HEAD, C + 0.25, N1, 8, 'brick'), bx(u - HALF, u + HALF, F, SILL, N1 - 0.02, N1, 'plaster', BLUE), bx(u - HALF, u + HALF, HEAD, C, N1 - 0.02, N1, 'plaster', BLUE),
+    bx(u - HALF, u + HALF, F - 0.25, SILL - 0.04, N1, 8, 'brick'), bx(u - HALF, u + HALF, SILL - 0.04, SILL - 0.004, pane + 0.02, 8, 'limestone', STONE), bx(u - HALF, u + HALF, HEAD, C + 0.25, N1, 8, 'brick'), bx(u - HALF, u + HALF, F, SILL, N1 - 0.02, N1, 'plaster', BLUE), bx(u - HALF, u + HALF, HEAD, C, N1 - 0.02, N1, 'plaster', BLUE),
     bx(u - HALF - 0.12, u + HALF + 0.12, SILL - 0.05, SILL, N1 - 0.16, pane - 0.03, 'marble', 0xcfc9bd), bx(u - HALF, u + HALF, SILL, HEAD, pane - 0.006, pane + 0.006, 'glass', undefined, { glow: 0.9 }),
     ...[-HALF, -0.03, HALF - 0.06].map((d) => bar(u + d, u + d + 0.06, SILL, HEAD)), ...[-HALF / 2, HALF / 2].map((d) => bar(u + d - 0.014, u + d + 0.014, SILL, HEAD)), ...[SILL, SILL + 1.86, HEAD - 0.06].map((y) => bar(u - HALF, u + HALF, y, y + 0.06)),
     ...[0.62, 1.24, 2.35].map((d) => bar(u - HALF, u + HALF, SILL + d - 0.012, SILL + d + 0.012)),
@@ -91,12 +91,18 @@ const piers = (): FabricPart[] => { const cuts = [U0 - BACK, ...WINS.flatMap((u)
 const DESK = { u: 10.75, n: 5.35 }, BED = { u: 8.95, n: 1.95 }, STOVE = { u: 13.62, n: 1.8 }, SEAT = { u: 8.15, n: 6.2 }, NOOK = { u: 12.35, n: N0 }, DOOR = 3.6;
 const inRoom = (u: number, n: number, y: number): [number, number, number] => { const [x, z] = palXZ(u, n); return [x, F + y, z]; };
 
+/** a blue sprig painted on a tile: a flower of four petals, a leaf in each corner; `turn` the way its face lies */
+const sprig = (u: number, n: number, y: number, turn: number): FabricPart[] => {
+  const c = turn === 45, bit = (d: number, h: number, w: number, tall: number, roll: number, tint: number): FabricPart => { const [x, z] = palXZ(c ? u + d : u, c ? n : n - d); return { kind: 'box', at: [x, F + y + h, z], size: [w, tall, 0.007], turn, roll, material: 'tile', tint }; };
+  return [bit(0, 0, 0.034, 0.034, 45, 0x35588a), bit(0, -0.055, 0.018, 0.045, 0, 0x4a6a94), bit(0, 0.062, 0.018, 0.045, 0, 0x4a6a94), bit(-0.05, 0.012, 0.045, 0.018, 0, 0x4a6a94), bit(0.05, 0.012, 0.045, 0.018, 0, 0x4a6a94),
+    ...[-1, 1].flatMap((a) => [-0.1, 0.1].map((b) => bit(a * 0.105, b + 0.01, 0.026, 0.026, 45, 0x6a86a8)))];
+};
 /** a tall stove of white tiles with blue sprigs on a moulded foot, a crown of balusters (the common palace stove of the second half of the 18th century) */
 const stove: FabricPart[] = [
   thing(STOVE.u, STOVE.n, 1.12, 1.12, 0, 0.16, 'tile', 0xcfd2cf), ...[-1, 1].flatMap((a) => [-1, 1].map((b) => rod(STOVE.u + a * 0.45, STOVE.n + b * 0.45, 0.16, 0.13, 0.2, 'tile', 0xdfe0da))), thing(STOVE.u, STOVE.n, 1.06, 1.06, 0.36, 0.5, 'tile', 0xd8dad4),
   thing(STOVE.u, STOVE.n, 0.94, 0.94, 0.5, 1.72, 'tile', 0xe6e6de), thing(STOVE.u, STOVE.n, 1.04, 1.04, 1.72, 1.84, 'tile', 0xd8dad4), thing(STOVE.u, STOVE.n, 0.8, 0.8, 1.84, 3.0, 'tile', 0xe6e6de), thing(STOVE.u, STOVE.n, 0.94, 0.94, 3.0, 3.1, 'tile', 0xd8dad4), thing(STOVE.u, STOVE.n, 1.02, 1.02, 3.1, 3.17, 'tile', 0xe6e6de),
-  ...[-0.32, 0, 0.32].flatMap((a) => [0.64, 0.98, 1.32].map((y) => thing(STOVE.u - 0.474, STOVE.n + a, 0.008, 0.14, y, y + 0.17, 'tile', 0x4a6a94))), ...[-0.25, 0.08].flatMap((a) => [1.98, 2.3, 2.62].map((y) => thing(STOVE.u - 0.404, STOVE.n + a, 0.008, 0.13, y, y + 0.16, 'tile', 0x4a6a94))),
-  ...[-0.32, 0, 0.32].flatMap((a) => [0.98, 1.32].map((y) => thing(STOVE.u + a, STOVE.n + 0.474, 0.14, 0.008, y, y + 0.17, 'tile', 0x4a6a94))), ...[-0.26, 0, 0.26].flatMap((a) => [1.98, 2.3, 2.62].map((y) => thing(STOVE.u + a, STOVE.n + 0.404, 0.13, 0.008, y, y + 0.16, 'tile', 0x4a6a94))),
+  ...[-0.32, 0, 0.32].flatMap((a) => [0.72, 1.06, 1.4].flatMap((y) => sprig(STOVE.u - 0.474, STOVE.n + a, y, 135))), ...[-0.27, 0, 0.27].flatMap((a) => [2.06, 2.4, 2.74].flatMap((y) => sprig(STOVE.u - 0.404, STOVE.n + a, y, 135))),
+  ...[-0.32, 0, 0.32].flatMap((a) => [1.06, 1.4].flatMap((y) => sprig(STOVE.u + a, STOVE.n + 0.474, y, 45))), ...[-0.27, 0, 0.27].flatMap((a) => [2.06, 2.4, 2.74].flatMap((y) => sprig(STOVE.u + a, STOVE.n + 0.404, y, 45))),
   /* its little brass door, firewood laid before it: chair legs too */
   thing(STOVE.u, STOVE.n + 0.478, 0.36, 0.014, 0.56, 0.86, 'gilt', 0x9a7a3c), rod(STOVE.u + 0.12, STOVE.n + 0.5, 0.7, 0.03, 0.03, 'gilt', 0xb8954a), thing(STOVE.u, STOVE.n + 0.8, 0.8, 0.5, 0, 0.012, 'iron', 0x3a3a3c),
   ...[0, 1, 2, 3, 4].map((i) => thing(STOVE.u - 0.28 + i * 0.12, STOVE.n + 0.8 + 0.03 * (i % 2), 0.07, 0.42, 0.012 + (i % 2) * 0.05, 0.075 + (i % 2) * 0.05, 'timber', i % 2 ? 0x5a2e1c : 0x8a6a48, 8 * (i - 2))),
