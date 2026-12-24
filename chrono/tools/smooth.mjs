@@ -13,6 +13,8 @@
 
    Usage, after `npm run pack`:
      CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--set 1|2|3] [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
+     npm run showing   (= --set showing, D-63): the 1812 showcase before a showing — the first load, Borodino's plan and ground,
+                       Moscow's ground and the five 1812 scenes, each entered and walked, with errors; a table, green or red
    The WebGL calls that hold the page's thread on any GPU are timed one by one as well: sending pictures and buffers (upload,
    buffer) and waiting for shader programs (shader). These are the steadiest numbers here: the frames are few in software
    (seconds apart at 1920), so their p95 moves from run to run; --size 960x540 gives more of them.
@@ -87,6 +89,8 @@ await page.addInitScript(() => {
 });
 const problems = [];
 page.on('pageerror', (e) => problems.push(`page error: ${String(e).slice(0, 200)}`));
+/* D-63: the console's own errors too (a failed file, a shader that would not link), each kept with the path it came in */
+page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text().slice(0, 200)}`); });
 const until = (fn, a) => page.waitForFunction(fn, a ?? null);
 const settle = (ms = 1500) => page.waitForTimeout(ms);
 const toGlobe = async () => { await page.evaluate(() => { const c = window.__chrono; if (c.ground()) c.leaveField(); location.hash = '#' + c.ix.chapters[0].id; }); await settle(3000); };
@@ -94,6 +98,13 @@ const toGlobe = async () => { await page.evaluate(() => { const c = window.__chr
 const q = (xs, p) => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1) + 0.5))]; };
 const r1 = (x) => Math.round(x * 10) / 10;
 const results = {};
+/* D-62: what one frame of a place may draw, by the heaviest places of 24 Dec 2026 with room to grow (Sukharevka 1.4 M triangles in its
+   outdoors alone, Khodynka and the Winter Palace of 1914 some three thousand in their crowds): over it, a place is red in the table */
+const BUDGET = { triangles: 2_500_000, calls: 700, programs: 110 };
+const overBudget = (d) => d ? [d.triangles > BUDGET.triangles && `треугольников ${(d.triangles / 1e6).toFixed(2)} млн > ${BUDGET.triangles / 1e6}`,
+  d.calls > BUDGET.calls && `вызовов ${d.calls} > ${BUDGET.calls}`, d.programs > BUDGET.programs && `программ ${d.programs} > ${BUDGET.programs}`].filter(Boolean) : [];
+/** set showing: the places of the table, each its way in and its walk (the names of their paths) */
+const showing = [];
 /** One path: what `fn` does, timed from its start to its end. */
 const path = async (name, fn) => {
   if (lessonOnly && !name.startsWith('lesson ')) return;   // --lesson: the lesson's paths alone (tools/smooth-lesson.mjs)
@@ -101,11 +112,17 @@ const path = async (name, fn) => {
   const cdp = profile && profile.split('|').some((w) => name.includes(w)) ? await page.context().newCDPSession(page) : null;
   if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start'); }
   const from = await page.evaluate(() => window.__smooth.mark());
-  const t0 = Date.now();
+  const t0 = Date.now(), had = problems.length;
   let error = '';
   try { await fn(); } catch (e) { error = String(e).split('\n')[0].slice(0, 160); }
   if (cdp) printProfile((await cdp.send('Profiler.stop')).profile);
   const { frames, longs, calls } = await page.evaluate((f) => window.__smooth.read(f), from);
+  /* D-62: what the last frame drew — triangles, draws (the most in one frame, as the scene counts them), programs, textures */
+  const drawn = await page.evaluate(() => {
+    const r = window.__chrono?.stage?.renderer, c = document.querySelector('.rm-host canvas') ?? r?.domElement;
+    return r ? { triangles: r.info.render.triangles, calls: Number(c?.dataset.maxCalls || c?.dataset.calls || r.info.render.calls), programs: r.info.programs?.length ?? 0,
+      textures: r.info.memory.textures, geometries: r.info.memory.geometries } : null;
+  }).catch(() => null);
   const gl = {};
   for (const [, kind, d] of calls) { const k = (gl[kind] ??= { n: 0, ms: 0, max: 0 }); k.n++; k.ms += d; k.max = Math.max(k.max, d); }
   for (const k of Object.values(gl)) { k.ms = r1(k.ms); k.max = r1(k.max); }
@@ -115,7 +132,7 @@ const path = async (name, fn) => {
     seconds: r1((Date.now() - t0) / 1000), frames: frames.length,
     gap: { p50: r1(q(gaps, 0.5)), p95: r1(q(gaps, 0.95)), p99: r1(q(gaps, 0.99)), max: r1(Math.max(0, ...gaps)), over33: gaps.filter((g) => g > 33.4).length, over50: gaps.filter((g) => g > 50).length },
     code: { p50: r1(q(code, 0.5)), p95: r1(q(code, 0.95)), p99: r1(q(code, 0.99)), max: r1(Math.max(0, ...code)), over16: code.filter((c) => c > 16.7).length, over50: code.filter((c) => c > 50).length },
-    long: { n: longs.length, max: r1(Math.max(0, ...longs.map((l) => l[1]))) }, gl, worst, error,
+    long: { n: longs.length, max: r1(Math.max(0, ...longs.map((l) => l[1]))) }, gl, worst, error, problems: problems.slice(had), drawn,
   };
   results[name] = r;
   console.log(`${name.padEnd(34)} ${String(r.frames).padStart(5)} frames  gap p50 ${r.gap.p50} p95 ${r.gap.p95} p99 ${r.gap.p99} max ${r.gap.max} (>33: ${r.gap.over33}, >50: ${r.gap.over50})`);
@@ -156,8 +173,10 @@ const drag = async (dx, dy, steps, ms) => {
   await page.mouse.up();
 };
 
+const loadFrom = Date.now();
 await page.goto(url, { waitUntil: 'load' });
 await until(() => !!window.__chrono?.firstFrame);
+const loadedIn = (Date.now() - loadFrom) / 1000, loadProblems = problems.slice();
 await settle(8000);   // the first screen's parts and the globe's relief, read after the first frame, come in
 console.log(`smoothness (set ${set}) at ${size.join('×')}${phone ? ' (phone, 3× pixels, touch)' : ''}; the browser draws in software here`);
 if (lessonOnly) await (await import('./smooth-lesson.mjs')).lessonPaths({ page, path, settle, url, phone, arg });
@@ -333,6 +352,41 @@ await path('back to the globe again', async () => { await toGlobe(); await until
   await shot('nikolskoe-1885-dvor-fixed');
   await path('Nikolskoye’s yard: turned', async () => { await page.mouse.move(mid[0], mid[1]); await drag(size[0] * 0.55, 0, 24, 3000); await resting(); });
   await shot('nikolskoe-1885-dvor-fixed-2');
+} else if (set === 'showing') {
+  /* set showing (D-63): the 1812 showcase as it is shown — Borodino's plan and ground, Moscow's ground, the five 1812 scenes —
+     each entered and walked; the table at the end says green or red for each, and the run fails when one is red */
+  await battle('borodino');
+  showing.push({ place: 'Бородино: план', entry: 'globe to borodino’s plan' }, { place: 'Бородино: земля 1:1', entry: 'borodino’s ground at 1:1: in', walk: 'borodino’s ground: walked and flown' });
+  await path('back to the globe (Borodino)', () => toGlobe());
+  await path('the ground of Moscow: in', async () => {
+    await page.evaluate(() => { location.hash = '#ground-moscow'; });
+    await until(() => !!document.querySelector('.cg-g-ready') || !!document.querySelector('.eu-bar:not([hidden])')); await settle(4000);
+  });
+  await path('the ground of Moscow: walked', async () => {
+    await page.mouse.move(mid[0], mid[1]);
+    await page.keyboard.down('KeyW'); await settle(2500); await page.keyboard.up('KeyW');
+    await drag(size[0] * 0.15, 0, 20, 1500); await settle(800);
+  });
+  showing.push({ place: 'Москва 1812: земля', entry: 'the ground of Moscow: in', walk: 'the ground of Moscow: walked' });
+  await path('back to the globe (Moscow)', () => toGlobe());
+  for (const [id, place] of [['poklonnaya-1812', 'Поклонная гора'], ['petrovsky-1812', 'Петровский дворец'], ['fili-1812', 'Совет в Филях'], ['tarutino-1812', 'Тарутино'], ['maloyaroslavets-1812', 'Малоярославец']]) {
+    await inScene(id); await walkScene(id);
+    showing.push({ place, entry: `1:1 ${id}: in`, walk: `1:1 ${id}: walked and flown` });
+    await path(`back to the globe (${id})`, async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+  }
+} else if (set === 'budget') {
+  /* set budget (D-62): every 1:1 scene entered, and what one frame of it draws against BUDGET; the run fails when one is over */
+  const ids = [...(await import('node:fs')).readFileSync(new URL('../src/data/eras/timemachine/index.ts', import.meta.url), 'utf8').matchAll(/^\s*'([a-z0-9-]+)': \(\) => import\(/gm)].map((m) => m[1]);
+  const over = [];
+  for (const id of ids) {
+    await inScene(id);
+    const d = results[`1:1 ${id}: in`]?.drawn, why = overBudget(d);
+    console.log(`  ${id.padEnd(30)} ${d ? `${(d.triangles / 1e6).toFixed(2)} M triangles, ${d.calls} draws, ${d.programs} programs, ${d.textures} textures` : 'nothing drawn'}${why.length ? '  OVER: ' + why.join('; ') : ''}`);
+    if (!d || why.length) over.push(id);
+    await path(`back to the globe (${id})`, async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+  }
+  console.log(over.length ? `\nover the budget or not drawn: ${over.join(', ')}` : `\nall ${ids.length} scenes within the budget (${BUDGET.triangles / 1e6} M triangles, ${BUDGET.calls} draws, ${BUDGET.programs} programs a frame)`);
+  if (over.length) process.exitCode = 1;
 } else if (set === '3') {
   /* set 3 (D-50): the crowded places after the people got bones and the nameless their own faces (lanes H and P): the busiest 1:1
      scenes, each in and walked, the ground of Borodino and the ground of Moscow; run it against the build before those merges */
@@ -388,6 +442,46 @@ if (problems.length) console.log('page errors:\n  ' + problems.slice(0, 5).join(
 await browser.close(); server.close();
 
 const { writeFileSync, readFileSync } = await import('node:fs');
+if (set === 'showing') {
+  /* D-63: green or red. The browser here draws without a graphics card, so the bars are for what our own code does in a frame:
+     walking, a frame's code within a 60 Hz frame at the 95th percentile and no frame of it over 50 ms (a hitch one sees); a way in
+     with no frame of our code over 1.5 s (the shaders and the scene's build; on a graphics card a fraction of it); the first load
+     under 20 s; and no error on the page or in its console anywhere. */
+  const BAR = { walkP95: 16.7, walkMax: 50, entryMax: 1500, load: 20 };
+  const rows = [];
+  const red = (why) => why.length ? 'КРАСНОЕ: ' + why.join('; ') : 'зелёное';
+  {
+    const why = [];
+    if (loadedIn > BAR.load) why.push(`загрузка ${loadedIn.toFixed(1)} с > ${BAR.load}`);
+    if (loadProblems.length) why.push(`ошибки: ${loadProblems.length}`);
+    rows.push(['Первая загрузка (глобус)', `${loadedIn.toFixed(1)} с`, '—', '—', '—', String(loadProblems.length), red(why)]);
+  }
+  for (const { place, entry, walk } of showing) {
+    const e = results[entry], w = walk ? results[walk] : null, why = [];
+    if (!e) { rows.push([place, '—', '—', '—', '—', '—', 'КРАСНОЕ: не пройдено']); continue; }
+    const errs = [...e.problems, ...(w?.problems ?? [])];
+    if (e.error || w?.error) why.push('не дошли: ' + (e.error || w.error).slice(0, 60));
+    if (e.code.max > BAR.entryMax) why.push(`вход: кадр ${e.code.max} мс > ${BAR.entryMax}`);
+    if (w && w.code.p95 > BAR.walkP95) why.push(`ходьба p95 ${w.code.p95} мс > ${BAR.walkP95}`);
+    if (w && w.code.max > BAR.walkMax) why.push(`ходьба: кадр ${w.code.max} мс > ${BAR.walkMax}`);
+    if (errs.length) why.push(`ошибки: ${errs.length}`);
+    const d = (w ?? e).drawn;
+    why.push(...overBudget(d));
+    rows.push([place, `${e.seconds} с`, `${e.code.max} мс`, w ? `${w.code.p95} / ${w.code.max} мс` : '—', d ? `${(d.triangles / 1e6).toFixed(2)} млн / ${d.calls} / ${d.programs}` : '—', String(errs.length), red(why)]);
+  }
+  const head = ['Место', 'Вход', 'Самый долгий кадр входа', 'Ходьба: p95 / худший', 'Кадр: треугольники / вызовы / программы', 'Ошибки', 'Итог'];
+  const table = [head, head.map(() => '---'), ...rows].map((r) => '| ' + r.join(' | ') + ' |').join('\n');
+  const reds = rows.filter((r) => r.at(-1) !== 'зелёное').length;
+  const text = `Витрина 1812 перед показом, ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC, ${size.join('×')}, отрисовка без видеокарты\n\n${table}\n\n`
+    + (reds ? `Красных мест: ${reds} из ${rows.length}.` : `Все ${rows.length} мест зелёные.`)
+    + `\nПороги: ходьба — наш код за кадр p95 ≤ ${BAR.walkP95} мс и ни одного кадра > ${BAR.walkMax} мс; вход — ни одного кадра > ${BAR.entryMax} мс; первая загрузка ≤ ${BAR.load} с; ни одной ошибки; кадр не больше ${BUDGET.triangles / 1e6} млн треугольников, ${BUDGET.calls} вызовов отрисовки и ${BUDGET.programs} программ.\n`
+    + 'Время кадра здесь включает и ожидание программной отрисовки: на поле, которое рисуется в несколько проходов, оно выше, чем было бы с видеокартой.\n'
+    + (problems.length ? `\nОшибки:\n${[...new Set(problems)].slice(0, 12).map((x) => '- ' + x).join('\n')}\n` : '');
+  console.log('\n' + text);
+  const report = arg('--report', '');
+  if (report) writeFileSync(report, text);
+  if (reds) process.exitCode = 1;
+}
 if (out) writeFileSync(out, JSON.stringify({ size, phone, results }, null, 1));
 if (against) {
   const was = JSON.parse(readFileSync(against, 'utf8')).results, worse = [];
