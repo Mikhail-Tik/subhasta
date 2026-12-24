@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+### 24 Dec 2026 — R-13, R-14: the people and things of the revolution scenes (docs a45bce78)
+- `data/research/v90/doings/*.json` (format in FORMAT.md, for lane H's acts): 85 doings in 15 scenes, by the scenes' sources or marked reconstructed; 36 say where the person goes and why, 30 what is on their mind (the owner's ask of 24 Dec: passers-by, their trades, fates and feelings).
+- R-14: 31 things in 14 scenes moved to where they would have been (the owner's question «как было на самом деле?»); the 1914 square faces the balcony; the soldiers at supper sit on boxes.
+
 - **v209 (24 Dec 2026): ChronoGlobe — «Неман» 11 → 12: the ball at Zakret** (board N-66, lane «Ядро 1812 и параллели», Claude; code `a754e79f`,
   docs `1064aa1a`). Night of 12–13 (24–25) June 1812: at the ball his adjutants-general give at Bennigsen's country house near Vilna, Balashov
   quietly tells Alexander I the French have crossed; the tsar orders silence, stays about an hour more and works most of the night
