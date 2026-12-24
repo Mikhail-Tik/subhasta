@@ -315,6 +315,14 @@
      "lng": 16.3738,
      "kind": "city",
      "rank": 1
+    },
+    {
+     "id": "riga",
+     "name": "Рига",
+     "lat": 56.9496,
+     "lng": 24.1052,
+     "kind": "city",
+     "rank": 2
     }
    ],
    "beats": [
