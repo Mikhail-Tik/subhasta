@@ -12,6 +12,7 @@
 
 import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
+import { atWork } from './tarutino-people-1812';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -214,7 +215,7 @@ const MILITIA_WHO = ['Ополченец в сером кафтане греет
 const SOLDIER_WHO = ['Солдат варит кашу с мясом: так велено по всей армии.', 'Солдат сидит у огня: армии велено разложить множество огней.', 'Солдат стоит у костра с котелком в руке.', 'Солдат сушит у огня отсыревшую шинель.'];
 
 export const tarutino1812: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.19',
   id: 'tarutino-1812',
   place: 'Тарутино',
   title: 'Тарутино: огни для посла',
@@ -565,7 +566,8 @@ export const tarutino1812: RoomScene = {
   ],
   /* B-27: no smoke over the cold kettle — the first step of the quest is to lay its fire (the smoke by the item's state is lane L's) */
   smoke: [...NEAR.slice(0, 14).map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
-  people: [
+  /* H-4: what each is busy with, and those the sources add (mothers, a clerk, singers, the poet): tarutino-people-1812.ts */
+  people: atWork([
     /* B-55: an orderly makes the izba ready for the envoy (ours) */
     { id: 'orderly', space: 'izba', dress: 'grenadier-1812', pose: 'work', at: [ITABLE.x - 1.35, ITABLE.z + 0.85], turn: facing([ITABLE.x - 1.35, ITABLE.z + 0.85], [ITABLE.x, ITABLE.z]), height: 1.71,
       note: ours('Денщик готовит избу: посла примут здесь вечером.', FIGURE + 'Что Кутузов принял Лористона «в избе», — Михайловский-Данилевский, ч. 3, с. 77; денщик и его дело — наше допущение. Мундир — по листу Висковатова (ч. 10, рис. 1314).',
@@ -614,7 +616,7 @@ export const tarutino1812: RoomScene = {
         ...(g === 0 ? { palette: k === 2 ? TULUP : KAFTAN } : {}),
         note: ours(g ? SOLDIER_WHO[k]! : MILITIA_WHO[k]!, (g ? SOLDIER : MILITIA) + ' Чем занят каждый у огня — наше допущение; «Армии велено было разложить множество огней… варить кашу с мясом» — Михайловский-Данилевский, ч. 3, с. 76—77; «Людей снабдили сапогами, валенками, полушубками» — там же, с. 125.', (g ? SOLDIER_AT() : MILITIA_AT()), MD('76'), MD('125')) };
     })),
-  ],
+  ]),
   weather: { cover: 0.35, wind: { k: 0.22 },
     note: ours('Тихий осенний вечер, лёгкие облака.', 'Погоды вечера 23 сентября (5 октября) прочитанные источники не записали; Кутузов велел офицерам говорить с французами только о ней.') },
   gaps: [
