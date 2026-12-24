@@ -6,7 +6,7 @@ import type { Heard } from './overheard';
 import type { Figure, Lens, RoomItem, RoomScene, Sourced } from '../../types/sandbox';
 import { LENSES, LENS_NAMES } from '../../types/sandbox';
 import type { Horizon, SandboxState } from '../../core/sandbox';
-import { choiceOpen, eggsFound, questStep } from '../../core/sandbox';
+import { choiceOpen, eggsFound, hourAt, questOf, questStep } from '../../core/sandbox';
 import { controlsOf } from '../shared/keys';
 import { doorDistance, neighbourLine, type Neighbour } from '../shared/doors';
 import { tie } from '../../ui/format';
@@ -481,20 +481,20 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     setTimeout(() => { toast.hidden = true; }, 4200);
   }
   function renderQuest() {
-    const n = questStep(scene, current);
+    const n = questStep(scene, current), q = questOf(scene, current.space), steps = q.steps;
     quest.replaceChildren();
-    const steps = scene.quest.steps;
-    const kick = el('p', 'rm-kick', `${scene.quest.title} · ${Math.min(n + 1, 3)}/3`);
+    const kick = el('p', 'rm-kick', `${q.title} · ${Math.min(n + 1, 3)}/3`);
     if (n >= 3) {
-      lined(kick, `${scene.quest.title} · разгадано`);
-      quest.append(kick, el('p', 'rm-quest-line', scene.quest.finale.text));
+      lined(kick, `${q.title} · разгадано`);
+      quest.append(kick, el('p', 'rm-quest-line', q.finale.text));
     } else {
       quest.append(kick, el('p', 'rm-quest-line', steps[n]!.prompt));
       if (n > 0) quest.append(el('p', 'rm-quest-was', steps[n - 1]!.reveal.text));
     }
     quest.dataset.step = String(n);
     /* the question of the moment: what each did, and what came of it; a second touch takes the answer back */
-    const c = scene.choice;
+    /* the scene's question belongs to the scene: a house with an investigation of its own does not ask it */
+    const c = q === scene.quest ? scene.choice : undefined;
     quest.dataset.choice = String(!!c && choiceOpen(scene, current));
     if (c && choiceOpen(scene, current)) {
       const box = el('div', 'rm-choice'), mine = c.options.find((o) => o.id === current.choice);
@@ -512,7 +512,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       if (mine && n < 3) quest.replaceChildren(kick, box); else quest.append(box);
     }
   }
-  let lastStep = -1, lastChoice: string | undefined;
+  let lastStep = -1, lastQuest = scene.quest, lastChoice: string | undefined;
   return {
     /** the state changed: the bar, the marks, the quest, the sheet follow */
     show(state: SandboxState, holding: string, inHand = false) {
@@ -522,11 +522,12 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       for (const b of lensButtons) b.setAttribute('aria-pressed', String(b.dataset.lens === state.lens));
       for (const b of doorButtons) b.setAttribute('aria-pressed', String(b.dataset.space === state.space));
       headOf(state.space);
-      const h = state.hour ?? scene.hour;
+      const h = state.hour ?? hourAt(scene, state.space);
       clockText.textContent = fmtHour(h);
       if (Number(slider.value) !== h) slider.value = String(h);
       root.dataset.lens = state.lens;
       const n = questStep(scene, state);
+      if (questOf(scene, state.space) !== lastQuest) { lastQuest = questOf(scene, state.space); lastStep = -1; }
       if (n !== lastStep) { if (lastStep >= 0 && n > lastStep) flash(n >= 3 ? 'Расследование разгадано' : `Шаг ${n} из 3`); lastStep = n; renderQuest(); }
       if (state.choice !== lastChoice) { lastChoice = state.choice; renderQuest(); }
       for (const e of eggsFound(scene, state)) {

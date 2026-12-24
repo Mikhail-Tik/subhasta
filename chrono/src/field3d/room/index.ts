@@ -13,7 +13,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { Figure, RoomScene } from '../../types/sandbox';
-import { act, choose, look, readState, writeState, glow, type SandboxState } from '../../core/sandbox';
+import { hourAt, act, choose, look, readState, writeState, glow, type SandboxState } from '../../core/sandbox';
 import { declination } from '../../core/sun';
 import { openAir } from '../shared/daylight';
 import { FrameGate, softwareRenderer } from '../shared/frameGate';
@@ -319,7 +319,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   function light() {
     if (isHalted() !== halted) { halted = !halted; outdoors?.halt(halted); }
     toned = toneNow();
-    const hour = state.hour ?? data.hour;
+    const hour = state.hour ?? hourAt(data, state.space);
     const { dir, altitude } = sunLocal(data.date, hour, data.lat);
     /* the scene's axes turned from true north: a bearing β in the world is β − north in the scene */
     if (data.north) dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), (data.north * Math.PI) / 180);
@@ -527,7 +527,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     figure: (who) => { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined); dirty = true; },
     lens: (l) => commit({ ...state, lens: l }),
     horizon: (h) => commit({ ...state, horizon: h }),
-    hour: (h) => commit({ ...state, hour: h === data.hour ? null : h }),
+    hour: (h) => commit({ ...state, hour: h === hourAt(data, state.space) ? null : h }),
     space: (id) => commit({ ...state, space: id }),
     take: (id) => take(id),
     act: (id) => {
@@ -861,7 +861,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       sound.listen(camera.position, fwd, { fire: fire.position });
     }
     ui.sung(sound && audible ? sound.heard : null);
-    fabric.setLight(lightOf(sunLocal(data.date, state.hour ?? data.hour, data.lat).altitude).window * weather.window, f);
+    fabric.setLight(lightOf(sunLocal(data.date, state.hour ?? hourAt(data, state.space), data.lat).altitude).window * weather.window, f);
     falls?.update(camera.position, seconds, daylight);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');
     if (resolution.sample(dt * 1000)) resize();

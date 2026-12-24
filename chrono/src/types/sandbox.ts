@@ -50,7 +50,7 @@
    'wash-set'); additive. Schema 2.28 (24 Dec 2026, H-23; the same leave): a title and a line of its own for a house one goes into
    (`RoomSpace.about`); additive. Schema 2.29 (24 Dec 2026, H-25; the same leave): small stories that go on by themselves (`Figure.part`); additive. Schema 2.30
    (24 Dec 2026, H-26; the same leave): furniture of a rich house of 1812 by a soldiers' fire (`Clutter` 'armchair-empire', 'sofa-empire', 'door-gilt', 'shawl-heap', 'chair-sheeted'), a bandage
-   (`Wears.bound`), a gun's charge in the hands (`Prop` 'charge'), what is seen from a room's windows (`RoomSpace.sees`); additive. Schema 2.31 (24 Dec 2026, H-29; the same leave): bare feet (`Wears.feet` 'bare'), a house's own hour and master in its heading (`RoomSpace.about` when, person); additive. A module
+   (`Wears.bound`), a gun's charge in the hands (`Prop` 'charge'), what is seen from a room's windows (`RoomSpace.sees`); additive. Schema 2.31 (24 Dec 2026, H-29; the same leave): bare feet (`Wears.feet` 'bare'), a house's own hour, master and investigation (`RoomSpace.about` when, hour, person, quest); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -114,8 +114,9 @@ export interface RoomSpace {
   gloom?: { light: number; smoke: number; reach: number };
   /** 2.28: the title and the line one reads on entering, where this space is a place of its own (a house one goes into from a square): in place of the
    *  scene's title and lede while one is here; `place` where it is not the scene's;
-   *  2.31: `when` its own hour, `person` whose place it is */
-  about?: { title: string; place?: string; when?: string; person?: { name: string; life: string }; lede: Sourced };
+   *  2.31: `when` its own date and hour in words, `hour` the hour its light and its clock stand at, `person` whose place it is, `quest` the short
+   *  investigation of its own things: a house names nobody and asks nothing that belongs to the square before it */
+  about?: { title: string; place?: string; when?: string; hour?: number; person?: { name: string; life: string }; quest?: Quest; lede: Sourced };
   /** 2.30: the open spaces under the windows of an interior: from the room their people are seen too */
   sees?: Id[];
   /** doors to other spaces: where one stands to pass, and which space it opens */
@@ -170,6 +171,9 @@ export interface QuestStep {
   need: { item: Id; state?: number } | { looked: Id } | { lens: Lens };
   reveal: Sourced;
 }
+
+/** three steps and what they come to */
+export interface Quest { title: string; steps: [QuestStep, QuestStep, QuestStep]; finale: Sourced }
 
 /** 2.20: a moment when the people of the scene had to choose, put to the reader as a question. None of the answers is called right:
  *  each shows what became of those who did so, then `after` tells what came of it all. It is asked in the investigation's place when
@@ -880,7 +884,7 @@ export interface RoomScene {
   spaces: RoomSpace[];
   fabric: Fabric;
   items: RoomItem[];
-  quest: { title: string; steps: [QuestStep, QuestStep, QuestStep]; finale: Sourced };
+  quest: Quest;
   eggs: EasterEgg[];
   horizon: Horizon;
   sametime: SameTime[];
