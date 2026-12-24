@@ -299,6 +299,111 @@
   ]
  },
  {
+  "id": "r-27",
+  "name": "Шушенское",
+  "kind": "city",
+  "place": {
+   "name": "Шушенское",
+   "coord": {
+    "lat": 53.3271,
+    "lng": 91.937
+   }
+  },
+  "activeIn": [
+   "p1-empire"
+  ]
+ },
+ {
+  "id": "r-28",
+  "name": "Вход в Одесский залив",
+  "kind": "city",
+  "place": {
+   "name": "Вход в Одесский залив",
+   "coord": {
+    "lat": 46.5,
+    "lng": 30.8
+   }
+  },
+  "activeIn": [
+   "2-1905"
+  ]
+ },
+ {
+  "id": "r-29",
+  "name": "Мукден",
+  "kind": "city",
+  "place": {
+   "name": "Мукден",
+   "coord": {
+    "lat": 41.8,
+    "lng": 123.43
+   }
+  },
+  "activeIn": [
+   "2-1905"
+  ]
+ },
+ {
+  "id": "r-30",
+  "name": "Кострома",
+  "kind": "city",
+  "place": {
+   "name": "Кострома",
+   "coord": {
+    "lat": 57.7677,
+    "lng": 40.9264
+   }
+  },
+  "activeIn": [
+   "3-duma"
+  ]
+ },
+ {
+  "id": "r-31",
+  "name": "Луга",
+  "kind": "city",
+  "place": {
+   "name": "Луга",
+   "coord": {
+    "lat": 58.737,
+    "lng": 29.846
+   }
+  },
+  "activeIn": [
+   "6-train"
+  ]
+ },
+ {
+  "id": "r-32",
+  "name": "Алапаевск",
+  "kind": "city",
+  "place": {
+   "name": "Алапаевск, Напольная школа",
+   "coord": {
+    "lat": 57.849,
+    "lng": 61.695
+   }
+  },
+  "activeIn": [
+   "9-yekaterinburg"
+  ]
+ },
+ {
+  "id": "r-33",
+  "name": "Тифлис",
+  "kind": "city",
+  "place": {
+   "name": "Тифлис, вокзал",
+   "coord": {
+    "lat": 41.7215,
+    "lng": 44.799
+   }
+  },
+  "activeIn": [
+   "e1-after"
+  ]
+ },
+ {
   "id": "r-4",
   "name": "Брюссель",
   "kind": "abroad",

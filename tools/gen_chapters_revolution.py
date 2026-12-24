@@ -240,25 +240,71 @@ for v in voices:
     for p in v.get('people', []): appears.setdefault(p, [])
     nodes.append(n)
 # each scene's detail of daily life: a note of the lens «Быт» in the region the scene stands in (kind 'context': it counts for no rule)
+_LAT = dict(zip('абвгдеёжзийклмнопрстуфхцчшщъыьэюя', ['a','b','v','g','d','e','e','zh','z','i','i','k','l','m','n','o','p','r','s','t','u','f','h','c','ch','sh','sh','','y','','e','iu','ia']))
+_BODY = re.compile(r'институт|министерств|управлени|комитет|съезд|присутстви|т-во|товарищест|издательств|музей|department|museum|society|united states|ленские события|анонимн|congress', re.I)
+def _skel(w):
+    """A name's consonants in Latin letters, so that «Тыркова» meets «Tyrkova» and «Рид» meets «Reed»."""
+    w = ''.join(_LAT.get(c, c) for c in w.lower())
+    w = w.replace('w', 'v').replace('ph', 'f').replace('ck', 'k').replace('x', 'ks').replace('y', 'i').replace('j', 'i')
+    w = re.sub(r'[aeiou]', '', w)
+    return re.sub(r'(.)\1+', r'\1', w)
+def _surnames(author):
+    if _BODY.search(author): return set()
+    out = set()
+    for w in re.findall(r'[A-ZА-ЯЁ][a-zа-яё]{2,}', author):
+        out.add(_skel(w))
+    return {s for s in out if len(s) >= 2}
+def _pages(s):
+    out = set()
+    for a, b2 in re.findall(r'(\d+)(?:\s*[–—-]\s*(\d+))?', s):
+        a = int(a); b2 = int(b2) if b2 else a
+        if 0 <= b2 - a < 60: out.update(range(a, b2 + 1))
+    return out
+def _names(text):
+    return {_skel(w) for w in re.findall(r'[A-Za-zА-Яа-яЁё]{3,}', text)}
 def life_source(b):
-    m = re.search(r'\(([А-ЯЁA-Z][^,()]{1,40}),\s*(с\.|л\.|p\.)', b['life'])
-    if m:
-        who = m.group(1).split()[0].lower()
-        for s in b['sources']:
-            if who[:5] in (editions[s['edition']]['author_or_institution'] + ' ' + editions[s['edition']]['title']).lower(): return s
-    return b['sources'][0]
+    """The one source a note of daily life rests on, in this order: the book its first reference «(Кто, с. N)» names, by the author's
+    name in Russian or in the original's letters, by a word of the title or by the page; failing a reference, the author the note opens
+    with («Гиппиус, 24 октября: …»); failing that, an author it names in the nominative; failing that, the scene's first source."""
+    t = b['life']; S = b['sources']; ed = lambda s: editions[s['edition']]
+    ref = re.search(r'\(([^()]{0,60}?),?\s*(?:т\.\s*\d+,\s*)?(?<![A-Za-zА-Яа-яЁё])(?:с\.|л\.|p\.|п\.)\s*(\d[\d\s,–—-]*)', t)
+    if ref:
+        label, pages = ref.group(1), _pages(ref.group(2))
+        named = [s for s in S if _surnames(ed(s)['author_or_institution']) & _names(label)
+                 or any(w[:6] in ed(s)['title'].lower() for w in re.findall(r'[а-яё]{5,}', label.lower()))]
+        paged = [s for s in (named or S) if pages & _pages(s.get('cite', '') or '')]
+        if paged: return paged[0]
+        if named: return named[0]
+    head = re.match(r'\s*([А-ЯЁ][а-яё]+(?:-[А-ЯЁ][а-яё]+)?)\s*[:,]', t)
+    if head:
+        for s in S:
+            if _surnames(ed(s)['author_or_institution']) & _names(head.group(1)): return s
+    words = set(re.findall(r'[A-ZА-ЯЁ][a-zа-яё]+', t))
+    for s in S:
+        a = ed(s)['author_or_institution']
+        if _BODY.search(a): continue
+        own = set(re.findall(r'[А-ЯЁ][а-яё]{2,}', a)) & words                                   # «Троцкий», not «Троцкого»
+        latin = {_skel(w) for w in re.findall(r'[A-Z][a-z]{2,}', a)} & {_skel(w) for w in words if len(_skel(w)) >= 3}
+        if own or latin: return s
+    return S[0]
+def life_headline(what):
+    """«Быт: …» in at most 70 characters, cut at a word and marked with «…», never in the middle of a word."""
+    h = 'Быт: ' + what
+    if len(h) <= 70: return h
+    return h[:69].rsplit(' ', 1)[0].rstrip(' ,;:—–-') + '…'
 for cid in [c for c in ORDER if c in chapters]:
     for b in chapters[cid]['beats']:
         if not b.get('life'): continue
         text = b['life'].strip()
         if len(text) > 260: continue
         src = life_source(b)
-        if editions[src['edition']]['source_type'] not in CONTEXT: continue   # a memoir's detail stays in the chronicle's text
+        # a detail of daily life may rest on a memoir: the provenance then names the memoir, and the note still counts for no rule
+        if editions[src['edition']]['source_type'] not in CONTEXT | {'memoir'}: continue
         w = b['where']
         r = region_of({'id': b['id'], 'chapter': cid, 'region': 'city', 'place': {'name': w['name'], 'lat': w['coord']['lat'], 'lng': w['coord']['lng']}})
         if cid not in r['activeIn']: r['activeIn'].append(cid)
         nodes.append({'id': b['id'] + '-life', 'chapterId': cid, 'date': date_of(b), 'regionId': r['id'], 'lens': 'everyday', 'kind': 'context',
-                      'form': 'record', 'headline': ('Быт: ' + b['what'])[:70], 'context': text, 'provenance': prov(src),
+                      'form': 'record', 'headline': life_headline(b['what']), 'context': text, 'provenance': prov(src),
                       'place': w})
 nodes.sort(key=lambda n: (ORDER.index(n['chapterId']), jdn(n['date']['start'])))
 for r in regions.values(): r['activeIn'].sort(key=ORDER.index)
