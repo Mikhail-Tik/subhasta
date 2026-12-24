@@ -52,9 +52,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.22' as const;
-/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1) and 2.22 (R-16) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.23' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8) and 2.23 (R-16) only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -252,7 +252,7 @@ export type Material = 'plaster' | 'brick' | 'timber' | 'board' | 'iron' | 'copp
   | 'foliage' | 'gravel'
   /* 2.17: the backs of books on their shelves (field3d/room/textures.ts) */
   | 'books'
-  /* 2.22: the wallpapers of a town house of the 1910s, quiet, coloured by the part's tint (textures.ts): one-colour stripes, thick paper
+  /* 2.23: the wallpapers of a town house of the 1910s, quiet, coloured by the part's tint (textures.ts): one-colour stripes, thick paper
      embossed in a small net, a pale ground strewn with sprigs of flowers, an embossed urn on a half-drop */
   | 'paper-stripe' | 'paper-emboss' | 'paper-sprig' | 'paper-vase';
 /** 2.6: how the engine dresses a box as a building (field3d/room/architecture.ts): the stepped plinth, the cornice, the windows with
@@ -471,7 +471,7 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   /* 2.20: the plaster women and the painted vases of Maurice Denis's hall */ | 'caryatid' | 'vase-denis'
   /* 2.19: soldiers' arms at a bivouac: muskets with their bayonets leant together, the packs laid about them */
   | 'arms-stack'
-  /* 2.22: the furniture of a town house of 1900–1918 (field3d/room/furniture.ts; after the inventory of the Ipatiev house and the
+  /* 2.23: the furniture of a town house of 1900–1918 (field3d/room/furniture.ts; after the inventory of the Ipatiev house and the
      photographs of its rooms, Sokolov 1925): soft armchairs and a sofa with a fringe, chairs and armchairs with woven seats, a birch chair,
      chairs and armchairs in red cretonne on black carved frames (one with a linen cover over its back), a «modern» armchair, a cane garden couch, a Turkish divan, an iron
      bedstead and a folding camp bed, tables (a long dining table on carved legs, a plain oak one, a small one, round ones on a pillar and on

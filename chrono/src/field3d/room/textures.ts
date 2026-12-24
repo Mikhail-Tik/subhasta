@@ -249,7 +249,7 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     const weave = Math.sin(u * T * 128) * Math.sin(v * T * 128), worn = fbm(u, v, 3, 3, 191);
     set(o, 0.5 + 0.055 * m + 0.012 * weave, lerp3([100, 22, 32], [146, 46, 50], m), 0.95 + 0.05 * weave + 0.08 * (worn - 0.5), mix(0.86, 0.46, m));
   },
-  /* 2.22: the wallpapers of a town house of the 1910s (the Ipatiev house, Sokolov 1925, pp. 149—166; photographs Nos. 27—31): each
+  /* 2.23: the wallpapers of a town house of the 1910s (the Ipatiev house, Sokolov 1925, pp. 149—166; photographs Nos. 27—31): each
      drawn quiet, in a light neutral that the scene's tint carries to its colour, so the pattern does not shout */
   'paper-stripe'(u, v, o) {
     /* «полосатые одноцвѣтные»: stripes of one colour, a satin one and a matte one, a hairline between them */

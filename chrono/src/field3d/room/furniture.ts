@@ -1,4 +1,4 @@
-/* field3d/room/furniture.ts — the furniture of a town house of about 1900–1918 (schema 2.22): soft armchairs and a sofa on short turned
+/* field3d/room/furniture.ts — the furniture of a town house of about 1900–1918 (schema 2.23): soft armchairs and a sofa on short turned
    feet, chairs with woven seats and carved backs, an armchair of the «modern» style with straight slats, a garden couch of cane, a Turkish
    divan with its bolsters, an iron bedstead with bars at its head and foot and a folding camp bed, tables on turned legs (a long dining
    table on carved legs drawn together, an octagonal one, a round one on a pillar and one on six legs, a card table, one under a cloth),
@@ -799,7 +799,7 @@ export function paintingPierrotGeometry(): THREE.BufferGeometry {
 
 /* ———— one draw for a whole house ———— */
 
-/** the kinds of this file (schema 2.22) */
+/** the kinds of this file (schema 2.23) */
 export const FURNITURE = new Set<string>(['armchair-silk', 'sofa-silk', 'armchair-modern', 'chair-cane', 'armchair-cane', 'chair-birch', 'chair-cretonne',
   'armchair-cretonne', 'armchair-covered', 'couch-cane', 'divan-turkish', 'bed-iron', 'camp-bed', 'table-dining', 'table-oak', 'table-small', 'table-round',
   'table-round6', 'table-octagon', 'table-card', 'table-cloth', 'desk-pedestal', 'desk-office', 'desk-lady', 'buffet', 'cupboard-low', 'wardrobe',
