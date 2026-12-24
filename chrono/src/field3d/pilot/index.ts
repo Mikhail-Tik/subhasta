@@ -181,7 +181,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown
     host.addEventListener(event, () => { dirty = true; }, { signal });
   /* D-8: the shaders compiled before the first frame, off the page's thread where the GPU allows it */
   let warm = false;
-  void Promise.race([renderer.compileAsync(scene, camera).catch(() => undefined), new Promise((r) => setTimeout(r, 4000))]).then(() => { warm = true; });   // never longer than 4 s
+  /* D-57: the programs are made with the curve the frame draws with (ACES, set in draw): made with the globe's flat curve they
+     were all made twice, here and again on the first frame */
+  const curve = renderer.toneMapping;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  let compiled: Promise<unknown>;
+  try { compiled = renderer.compileAsync(scene, camera).catch(() => undefined); } finally { renderer.toneMapping = curve; }
+  void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => { warm = true; });   // never longer than 4 s
   function draw(now: number, covered: boolean) {
     if (signal.aborted || switching || document.hidden || !warm) return;
     if (reading !== (covered || sheet.open)) {
