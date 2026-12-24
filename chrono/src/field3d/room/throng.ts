@@ -53,6 +53,7 @@ const STUFFS = [0x6a3f38, 0x35445e, 0x6e6a62, 0x55543f, 0x7d6d57, 0x40353f, 0x2c
 const SCARFS = [0xcfc8b8, 0x8a3a30, 0xa07c42, 0x77736c, 0x343f58, 0x5e4736, 0x29272a];
 /** a town coat as the tailor makes it, before it is dyed */
 const GREY = 0x8a8a8a;
+const yearOf = (data: Pick<Peopled, 'date'>): number => +(/^[+-]?\d+/.exec(data.date)?.[0] ?? 1900);
 /** the frost of a Russian winter: a part of the men of the people and of the soldiers wear a papakha */
 const furry = (data: Peopled): boolean => { const m = +(/-(\d\d)-/.exec(data.date)?.[1] ?? 6); return (m > 10 || m < 4) && data.lat > 50 && data.lng > 20; };
 const SERVES = new Set<Dress>(['greatcoat-1917', 'sailor-1917', 'sailor-19c', 'navy-officer-19c']), GENTRY = new Set<Dress>(['gown-19c', 'frockcoat-19c']), FURRED = new Set<Dress>(['greatcoat-1917', 'peasant-19c', 'worker-1917']);
@@ -80,7 +81,7 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
   /* the persons are shared out among the dresses of each place by how many wear them, two of each at the least */
   const wear = new Map<string, number[]>();
   after.forEach((f, i) => { const k = `${f.space} ${f.dress}`, l = wear.get(k); if (l) l.push(i); else wear.set(k, [i]); });
-  const total = Math.min(MAKES, souls.length), roots = [...wear.values()].reduce((a, l) => a + Math.sqrt(l.length), 0), makes: Make[] = [], cold = furry(data);
+  const total = Math.min(MAKES, souls.length), roots = [...wear.values()].reduce((a, l) => a + Math.sqrt(l.length), 0), makes: Make[] = [], cold = furry(data), year = yearOf(data);
   const beside = new Map<string, Soul[]>(), cell = (x: number, z: number): string => `${Math.floor(x / 2)},${Math.floor(z / 2)}`;
   for (const list of [...wear.values()].sort((a, b) => b.length - a.length)) {
     const { dress, space } = after[list[0]!]!, woman = WOMEN.has(dress), open = data.spaces.find((s) => s.id === space)?.kind !== 'interior', town = !SERVES.has(dress) && (open || !woman);
@@ -93,8 +94,10 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
       const legs = new THREE.Color(under), pale = town && d.thigh === 'under' && d.sleeve !== 'under' && legs.g > 0.2 && (first + k) % 4 > 0, boots = d.shin === 'light' && town && k % 2 > 0;
       /* of the men of the last century of the empire some shave, some wear a moustache, some a beard, whatever they are dressed in */
       const chin = woman || !/19|1880/.test(dress) ? 1 : lot(first + k, 9, 5), beard = d.beard ? chin < 0.7 || chin === 1 : town && chin < 0.2, tash = !beard && chin < (d.beard ? 0.92 : 0.65);
-      const extras: DressSpec['extras'] = [...d.extras, ...(boots ? ['boots' as const] : []), ...(tash && !d.extras.includes('moustache') ? ['moustache' as const] : [])], over: Partial<DressSpec> = {
-        ...(cold && FURRED.has(dress) && k % 5 < 2 ? { hat: 'papakha' as const } : !open && town && d.hat !== 'none' && k % 4 < 3 ? { hat: 'none' as const } : {}), ...(boots ? { shin: 'dark' as const } : {}), ...(beard !== !!d.beard ? { beard } : {}), ...(extras.length > d.extras.length ? { extras } : {}) };
+      /* the red armband is the Red Guard's, of 1917 and after, and not every worker's */
+      const plainer = d.extras.filter((e) => e !== 'armband' || (year >= 1917 && k % 3 === 0));
+      const extras: DressSpec['extras'] = [...plainer, ...(boots ? ['boots' as const] : []), ...(tash && !d.extras.includes('moustache') ? ['moustache' as const] : [])], over: Partial<DressSpec> = {
+        ...(cold && FURRED.has(dress) && k % 5 < 2 ? { hat: 'papakha' as const } : !open && town && d.hat !== 'none' && k % 4 < 3 ? { hat: 'none' as const } : {}), ...(boots ? { shin: 'dark' as const } : {}), ...(beard !== !!d.beard ? { beard } : {}), ...(extras.join() !== d.extras.join() ? { extras } : {}) };
       if (pale) legs.lerp(new THREE.Color(0x46444a), 0.85);
       makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, holds: undefined, palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), accent] }, town,
         ...(Object.keys(over).length ? { over } : {}) });
@@ -386,7 +389,7 @@ export interface Throng {
 export function buildThrong(data: Peopled): Throng | null {
   const { souls, makes } = throngOf(data);
   if (!souls.length) return null;
-  const year = +(/^[+-]?\d+/.exec(data.date)?.[0] ?? 1900), people = makes.map((m) => made(m, year)), uT = { value: 0 }, count = souls.length;
+  const year = yearOf(data), people = makes.map((m) => made(m, year)), uT = { value: 0 }, count = souls.length;
   const group = new THREE.Group(); group.name = 'Толпа';
 
   /* everyone's matrix and coat, once */

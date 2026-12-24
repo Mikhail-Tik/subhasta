@@ -27,6 +27,8 @@ describe('who stands in a crowd', () => {
         expect(m.figure.dress.endsWith('clergy')).toBe(false);
         expect(DRESSES[m.figure.dress].extras.some((e) => e === 'musket' || e === 'spear')).toBe(false);
         expect(m.figure.holds).toBeUndefined();
+        /* the red armband belongs to 1917 */
+        if (+s.date.slice(0, 4) < 1917) expect((m.over?.extras ?? DRESSES[m.figure.dress].extras).includes('armband'), s.id).toBe(false);
       }
     }
   });
