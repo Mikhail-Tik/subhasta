@@ -38,7 +38,7 @@ const BLUE: [number, number, number] = [0.5, 0.65, 0.79], TILE: [number, number,
 
 class Mesh {
   readonly pos: number[] = []; readonly nor: number[] = []; readonly col: number[] = []; readonly kind: number[] = [];
-  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick */
+  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 6 brick under limewash (the Kremlin of 1812, A-33) */
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, rgb: [number, number, number], k: number): void {
     const n = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
     for (const p of [a, b, c]) { this.pos.push(p.x, p.y, p.z); this.nor.push(n.x, n.y, n.z); this.col.push(...rgb); this.kind.push(k); }
@@ -173,6 +173,10 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
      a tower is a round or a four-sided shaft with a plank tent roof. Heights and thickness are the file's. */
   if (masonry) {
     for (const w of masonry.walls) {
+      /* A-33: the Kremlin's walls were limewashed in 1812: «указал город Кремль выбелить известью» (1680), and again in 1782—1783
+         from the Spasskaya to the Beklemishevskaya tower, the Petrine bastions and the spans by the river (Bartenev, «Московский
+         Кремль в старину и теперь», ч. 1, 1912, pp. 57, 107—108, 112, 115); thirty years on, the brick shows where the wash came off */
+      const KW = w.id === 'kremlin' ? 6 : 5;
       const pts: { x: number; z: number }[] = [];
       for (let k = 0; k < w.pts.length - 1; k++) {
         const a = w.pts[k]!, b = w.pts[k + 1]!, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 12));
@@ -194,13 +198,13 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         const o0 = V(a.x + sa.ox * half, ya - 1, a.z + sa.oz * half), o1 = V(b.x + sb.ox * half, yb - 1, b.z + sb.oz * half);
         const i0 = V(a.x - sa.ox * half, ya - 1, a.z - sa.oz * half), i1 = V(b.x - sb.ox * half, yb - 1, b.z - sb.oz * half);
         const O0 = V(o0.x, top, o0.z), O1 = V(o1.x, top, o1.z), I0 = V(i0.x, top, i0.z), I1 = V(i1.x, top, i1.z);
-        m.quad(o1, o0, O0, O1, BRICK, 5); m.quad(i0, i1, I1, I0, BRICK, 5); m.quad(O0, I0, I1, O1, BRICK, 5);
+        m.quad(o1, o0, O0, O1, BRICK, KW); m.quad(i0, i1, I1, I0, BRICK, KW); m.quad(O0, I0, I1, O1, BRICK, KW);
         /* the teeth on the outer edge: every other stretch of the segment */
         if (k % 2 === 0) {
           const t0 = V(o0.x - sa.ox * 0.9, top, o0.z - sa.oz * 0.9), t1 = V(o1.x - sb.ox * 0.9, top, o1.z - sb.oz * 0.9);
           const up = (q: THREE.Vector3): THREE.Vector3 => V(q.x, q.y + tooth, q.z);
-          m.quad(O1, O0, up(O0), up(O1), BRICK, 5); m.quad(t0, t1, up(t1), up(t0), BRICK, 5); m.quad(up(O0), up(t0), up(t1), up(O1), BRICK, 5);
-          m.quad(O0, t0, up(t0), up(O0), BRICK, 5); m.quad(t1, O1, up(O1), up(t1), BRICK, 5);
+          m.quad(O1, O0, up(O0), up(O1), BRICK, KW); m.quad(t0, t1, up(t1), up(t0), BRICK, KW); m.quad(up(O0), up(t0), up(t1), up(O1), BRICK, KW);
+          m.quad(O0, t0, up(t0), up(O0), BRICK, KW); m.quad(t1, O1, up(O1), up(t1), BRICK, KW);
         }
       }
     }
@@ -554,14 +558,22 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         else both(V(br.a.x + px, street, br.a.z + pz), V(br.a.x - px, street, br.a.z - pz), V(br.b.x - px, street, br.b.z - pz), V(br.b.x + px, street, br.b.z + pz), PLANK, 1);
       }
     }
+    /* a tower standing on the Kremlin's wall is limewashed with it (A-33); the other walls' towers keep their brick */
+    const kremlin = masonry.walls.find((w) => w.id === 'kremlin')?.pts ?? [];
+    const onKremlin = (x: number, z: number): boolean => kremlin.some((a, k) => {
+      const b = kremlin[k + 1]; if (!b) return false;
+      const vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2));
+      return Math.hypot(a.x + vx * t - x, a.z + vz * t - z) < 30;
+    });
     for (const t of masonry.towers) {
       /* a landmark tower (field3d/landmarks.ts): drawn there */
       if (isLandmark(t.name)) continue;
+      const KT = onKremlin(t.x, t.z) ? 6 : 5;
       if (t.tent !== undefined) {
         /* a tower under its 17th-century top: the shaft, a narrower tier, a tiled tent; a tent of 0 — a low round barbican */
         const y0 = g.heightAt(t.x, t.z) - 1.5, n = t.shape === 'round' ? 16 : 4, turn = t.shape === 'round' ? 0 : Math.PI / 4, r = (t.gate ? 8.5 : 6) * (t.shape === 'round' ? 1 : 1.414);
         if (t.tent <= 0) { lathe(t.x, t.z, y0, [[r * 1.3, 0], [r * 1.3, t.height], [0, t.height]], 16, WHITE, 3); continue; }
-        lathe(t.x, t.z, y0, [[r, 0], [r, t.height], [r * 1.1, t.height], [r * 1.1, t.height + 2.2], [r * 0.62, t.height + 2.2], [r * 0.62, t.height + t.tent * 0.34]], n, BRICK, 5, turn);
+        lathe(t.x, t.z, y0, [[r, 0], [r, t.height], [r * 1.1, t.height], [r * 1.1, t.height + 2.2], [r * 0.62, t.height + 2.2], [r * 0.62, t.height + t.tent * 0.34]], n, BRICK, KT, turn);
         lathe(t.x, t.z, y0 + t.height + t.tent * 0.34, [[r * 0.7, 0], [r * 0.2, t.tent * 0.56], [0, t.tent * 0.66]], t.shape === 'round' ? 16 : 8, TILE, 4, turn);
         continue;
       }
@@ -571,7 +583,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       const apex = V(t.x, y0 + t.height + r * 1.25, t.z);
       for (let i = 0; i < n; i++) {
         const j = (i + 1) % n;
-        m.quad(R0[j]!, R0[i]!, R1[i]!, R1[j]!, BRICK, 5);
+        m.quad(R0[j]!, R0[i]!, R1[i]!, R1[j]!, BRICK, KT);
         m.tri(R2[j]!, R2[i]!, apex, PLANK, 1);
       }
     }
@@ -634,6 +646,17 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         else if (vK < 2.5) c *= 0.82 + 0.3 * n2(vec2(vW.x + vW.z, vW.y * 6.0) * 3.0) * near_;                /* thatch */
         else if (vK > 3.5 && vK < 4.5) c *= 0.9 + 0.35 * pow(max(dot(n, normalize(uSun + normalize(uEye - vW))), 0.0), 12.0);     /* metal and glaze catch the sun */
         else if (vK > 2.5 && vK < 3.5) c *= 0.93 + 0.1 * n2(vW.xz * 0.2 + vW.y * 0.3);                                         /* limewash */
+        else if (vK > 5.5) {                                                       /* A-33: brick under a limewash thirty years old */
+          vec3 brick = c * (0.8 + 0.25 * n2(vec2(vW.x + vW.z, vW.y) * 0.35)) * (1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5)));
+          vec3 lime = vec3(0.86, 0.84, 0.78) * (0.92 + 0.08 * n2(vec2(vW.x - vW.z, vW.y) * 0.8));
+          /* where the wash came off: soft-edged patches of a few metres, finer flaking at their rims (no block of one cell shows) */
+          vec2 q = vec2(vW.x + vW.z, vW.y * 1.4);
+          float off = n2(q * 0.07) * 0.5 + n2(q * 0.23 + 7.0) * 0.32 + n2(q * 0.71 + 3.0) * 0.18 * near_;
+          float bare = smoothstep(0.6, 0.76, off) * 0.75;
+          brick = mix(brick, lime * 0.78, 0.28);                                         /* the brick keeps a film of old lime */
+          c = mix(lime, brick, bare);
+          c *= 1.0 - 0.1 * smoothstep(0.5, 0.9, n2(vec2((vW.x + vW.z) * 0.4, vW.y * 0.06)));   /* grey runs of soot and rain */
+        }
         else if (vK > 4.5) {                                                                                 /* brick: courses, stains of three centuries */
           c *= 0.8 + 0.25 * n2(vec2(vW.x + vW.z, vW.y) * 0.35) + 0.12 * n2(vec2(vW.x - vW.z, vW.y * 3.0) * 2.0) * near_;
           c *= 1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5));

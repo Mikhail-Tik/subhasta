@@ -49,6 +49,8 @@ const FRONT = 7, TOWN = 8, PARTY = 9, LOGS = 10, BACK = 11, WING = 12, WING_P = 
 /** windows in a row 1..8, rows 1..4, the wall's colour 0..7 of its palette */
 const wallCode = (n: number, rows: number, wall: number): number => (Math.max(0, Math.min(8, n) - 1) + 8 * (Math.min(4, rows) - 1) + 32 * wall) / 255;
 /** a Paris house keeps shutters at its windows (reconstruction): the shader and the near detail say so alike */
+/* A-33: the Kremlin's colour in 1812, on the cards of its wall and towers */
+const LIMED = { head: 'Цвет', text: 'Белёная: в 1680 г. указано «город Кремль выбелить известью»; в 1782—1783 гг. выбелены прясла от Спасской до Беклемишевской башни, Петровские бастионы и стены у реки, в 1805 г. чинены западные прясла (С. П. Бартенев, «Московский Кремль в старину и теперь», ч. 1, 1912, с. 57, 107—108, 112, 115). Кирпич, проступивший там, где побелка за тридцать лет сошла, — реконструкция.' };
 const shuttered = (n: number, wall: number): boolean => (Math.min(8, n) + wall) % 2 === 0;
 /** a fixed hash in [0, 1): the same house on every load */
 const rnd = (a: number, b: number, c = 0): number => { const h = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return h - Math.floor(h); };
@@ -418,7 +420,7 @@ export class City {
       this.roofs.push({ x: b.x, z: b.z, y: g.heightAt(b.x, b.z), top: b.h + 0.6, rise: p && !(b.arcade && Math.min(w, d) > 30) ? b.h * 0.22 : 0, ux: e.x / w, uz: e.z / w, w: w * 0.92, d: d * 0.92, wood: false, burn: seat.from, seat, long: true, ...(p ? { quad: p } : {}) });
     }
     for (const w of m.walls) {
-      const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена: высота ${w.height} м, толщина ${w.thickness} м.` }, { head: 'Откуда', text: 'След стены — по плану; высота и толщина — по файлу плана, где назван их источник.' }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по файлу плана, там же сказано, откуда они' });
+      const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена: высота ${w.height} м, толщина ${w.thickness} м.` }, ...(w.id === 'kremlin' ? [LIMED] : []), { head: 'Откуда', text: 'След стены — по плану; высота и толщина — по файлу плана, где назван их источник.' }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по файлу плана, там же сказано, откуда они' });
       for (let k = 0; k < w.pts.length - 1; k++) {
         const a = w.pts[k]!, b = w.pts[k + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.ceil(L / 8));
         for (let i = 0; i < n; i++) {
@@ -435,6 +437,7 @@ export class City {
       const card = this.card({ kick: 'Башня по плану', title: t.name, lines: [
         { head: 'Где', text: t.placed ?? 'на трассе стены по плану' },
         { head: 'Облик', text: 'Высота, шатёр и форма — реконструкция: чисел в сверенных источниках пакета нет.' },
+        ...(this.onKremlin(t.x, t.z) ? [LIMED] : []),
         ...(t.sources?.length ? [{ head: 'Источник', text: t.sources.join('; ') }] : [])], evidence: ev(t.evidence), evidenceText: 'место на плане' });
       const top = g.heightAt(t.x, t.z) + t.height + (t.tent ?? 8);
       if (t.gate) {
@@ -502,6 +505,15 @@ export class City {
         this.add(P, cx, cz, 0, this.g.heightAt(cx, cz) + c.height + 14, card);
       }
     }
+  }
+  /** a tower on the Kremlin's wall (within 30 m of its trace): limewashed with it (A-33, works.ts) */
+  private onKremlin(x: number, z: number): boolean {
+    const P = this.masonry?.walls.find((w) => w.id === 'kremlin')?.pts ?? [];
+    return P.some((a, k) => {
+      const b = P[k + 1]; if (!b) return false;
+      const vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2));
+      return Math.hypot(a.x + vx * t - x, a.z + vz * t - z) < 30;
+    });
   }
   private nearestWall(x: number, z: number): { ux: number; uz: number } {
     let best = Infinity, ux = 1, uz = 0;
