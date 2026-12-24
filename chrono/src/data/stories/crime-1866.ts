@@ -14,8 +14,8 @@ const PSS = (pages: string) => at('pss1904', `т. 6, с. ${pages}`), HERE = 'М�
 const youth: Figure = { id: 'molodoy-chelovek', space: 'street', fiction: BOOK, dress: 'frockcoat-19c', pose: 'stand', at: [-21.6, 9.4], turn: 170, palette: [0x4a4234, 0x3c3a34, 0x9a917c], height: 1.78, years: 23,
   wears: { hat: 'tophat', hatColor: 0x6b4a2c },
   note: once('Молодой человек вышел из своей каморки. Второй день он почти ничего не ел.', HERO + 'По роману — «темнорус, ростом выше среднего, тонок и строен», одет в лохмотья; шляпа «вся уже изношенная, совсем рыжая… без полей». Поля фигура передаёт не точно.', PSS('6—7')) };
-const drunk: Figure = { id: 'pyanyi-v-telege', space: 'street', fiction: BOOK, dress: 'worker-19c', pose: 'stand', at: [-30.3, 23.4], depth: -0.86, turn: 40, palette: [0x5a4a3c, 0x3e3a36, 0x7a3a2c], height: 1.7, years: 39,
-  wears: { hat: 'bare', feet: 'boots' },
+const drunk: Figure = { id: 'pyanyi-v-telege', space: 'street', fiction: BOOK, dress: 'peasant-19c', pose: 'stand', at: [-30.3, 23.4], depth: -0.86, turn: 40, palette: [0x7a3a2c, 0x3e3a36, 0x8a7a5c], height: 1.7, years: 39,
+  wears: { coat: 'poddyovka', color: 0x4e4234, hat: 'bare', feet: 'boots' },
   note: once('Пьяный в огромной пустой телеге. Куда его везут, неизвестно.', HERO + '«Неизвестно почему и куда провозили в это время по улице». В романе телега едет, здесь стоит; возчика роман не называет.', PSS('7')) };
 
 const crime: Tales = { people: [youth, drunk], stories: [
@@ -25,7 +25,7 @@ const crime: Tales = { people: [youth, drunk], stories: [
       'molodoy-chelovek': { steps: [
         { t: 0, does: { act: 'look-out', at: [-20, 18], goal: 'Пройти незамеченным.', mind: '«На какое дело хочу покуситься и в то же время каких пустяков боюсь!»', note: once('Медлит в переулке, будто в нерешимости.', 'Роман, ч. I, гл. I.', PSS('5—6')) } },
         { t: 12, by: [[-22.4, 13.2], [-24.6, 16.6]], face: 'pyanyi-v-telege' },
-        { t: 22, does: { act: 'hold', holds: 'none', mind: '«Я так и знал! Я так и думал! Это уж всего сквернее!»', note: once('Остановился и судорожно схватился за шляпу.', 'Роман, ч. I, гл. I.', PSS('7')) } },
+        { t: 22, does: { act: 'dress', holds: 'none', mind: '«Я так и знал! Я так и думал! Это уж всего сквернее!»', note: once('Остановился и судорожно схватился за шляпу.', 'Роман, ч. I, гл. I.', PSS('7')) } },
         { t: 40, face: [-20, 24], does: { act: 'talk', at: [-20, 24], says: '«Слишком приметная шляпа... Смешная, потому и приметная...»', note: once('Бормочет про себя.', 'Роман, ч. I, гл. I.', PSS('7')) } },
         { t: 58, does: { act: 'wait', mind: '«Мелочи, мелочи главное!..»', note: once('Стоит и считает: до того дома ровно семьсот тридцать шагов.', 'Роман, ч. I, гл. I.', PSS('7')) } },
         { t: 74, by: [[-22.4, 13.2], [-21.6, 9.4]] }] },
