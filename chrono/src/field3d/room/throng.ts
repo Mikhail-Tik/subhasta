@@ -396,7 +396,8 @@ const QUICK = 0.1, SOON = 0.2, LATER = 0.75, SLOW = 2.4, A_SECOND = 420;
    until it comes into sight (its pose holds the second of them; it is drawn only into the sun's map meanwhile), at most PER_FRAME
    moments of the far and the plain are written in a frame, the rest in the next frames, oldest first, and at most NEW_NEAR of the
    people who have just come near get their close moments in a frame: the others are drawn from their far moments until their turn,
-   as they were drawn a frame before. Those near the eye are led at QUICK within NEAR metres and at SOON to AWAY metres as before;
+   as they were drawn a frame before. All this only where the page says where the eye looks (`ahead`): asked without it (a seek, the
+   tests), the book is written whole for the second, as before. Those near the eye are led at QUICK within NEAR metres and at SOON to AWAY metres as before;
    from AWAY to MID (24 m) at AWAY_PACE. How close moments are written and led, and everyone in the crowd stay. */
 const PER_FRAME = 24, NEW_NEAR = 12, ALWAYS = 9, AWAY = 14, AWAY_PACE = 0.35;
 /** Where the eye looks along the ground: from `x, z` towards `fx, fz` (a unit vector), and the cosine of the half-angle it sees with
@@ -454,7 +455,7 @@ export function bookOf(data: Peopled, slots: number): Book {
       for (let j = 0; j < count; j++) {
         const i = (start + j) % count, pace = later[i] ? LATER : slow, n = Math.floor(t / pace + phase[i]!), k = 2 * n + later[i]!;
         if (at[i] === k || !seen(i, ahead)) continue;
-        if (written >= PER_FRAME) { if (next < 0) next = i; continue; }
+        if (ahead && written >= PER_FRAME) { if (next < 0) next = i; continue; }
         const o = CELL * cell(i), t0 = (n - phase[i]!) * pace;
         if (at[i] === k - 2) leaf.copyWithin(o, o + CELL, o + 2 * CELL); else { company.write(i, t0, leaf, o); written++; }
         company.write(i, t0 + pace, leaf, o + CELL); written++;
@@ -469,7 +470,7 @@ export function bookOf(data: Peopled, slots: number): Book {
         let q = kept.get(i);
         if (!q) {
           /* just come near: its close moments wait for their turn, and meanwhile it is drawn from its far ones, as a frame before */
-          if (fresh >= NEW_NEAR && Number.isFinite(at[i])) {
+          if (ahead && fresh >= NEW_NEAR && Number.isFinite(at[i])) {
             const o = CELL * cell(i), a = leaf[o + T]!, b = leaf[o + CELL + T]!, u = b > a ? Math.min(1, Math.max(0, (t - a) / (b - a))) : 0;
             between(view(o), view(o + CELL), u * u * (3 - 2 * u), leaf, CELL * slot);
             return;
