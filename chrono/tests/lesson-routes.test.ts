@@ -12,13 +12,17 @@ import { ownAddress, packRoute, packedAddress, readLessonAddress, unpackRoute } 
 import { LIMITS, SHEETS, isStopAddress, readRoute, type LessonRoute, type StopLook } from '../src/lesson/route';
 import { LESSON_ROUTES } from '../src/lesson/routes';
 import { RELIEF, relief } from './relief';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 function suite(era: string, least: number): void {
   const ix = loadEra(CARTRIDGES[era] as Parameters<typeof loadEra>[0]);
   const routes = GROUND_ROUTES[era] ?? [];
-  const ours = LESSON_ROUTES[era] ?? [];
+  /* our ready routes, and the drafts beside them (chrono/lessons/drafts): held to the same checks before the author takes one in */
+  const drafts = readdirSync(join(__dirname, '..', 'lessons', 'drafts')).filter((f) => f.endsWith('.lesson.json'))
+    .map((f) => readRoute(JSON.parse(readFileSync(join(__dirname, '..', 'lessons', 'drafts', f), 'utf8'))).route)
+    .filter((r): r is LessonRoute => !!r && r.era === era);
+  const ours = [...(LESSON_ROUTES[era] ?? []), ...drafts];
   const pictureFile = `field/scenes-${era}.json`;
   const pictures = new Set(existsSync(join(RELIEF, pictureFile)) ? (relief(pictureFile) as SceneFile).scenes.map((s) => s.id) : []);
   type GroundLessonJson = { kind: string; battleId?: string; perspectives?: { id: string }[] };

@@ -12,17 +12,23 @@ const by = PRODUCT_NAME;
 
 /** The war of 1812 from the Neman to the Berezina: the film for the road, the 1:1 scenes for the decisions. */
 const war: LessonRoute = {
-  format: 1, id: 'war-1812', era: 'war-1812', author: by, grade: '8 класс', minutes: 45,
+  format: 1, id: 'war-1812', era: 'war-1812', author: by, grade: '8 класс', minutes: 55,
   title: 'Отечественная война 1812 года: от Немана до Березины',
-  about: 'Десять остановок: дорога войны по фильму, решения — в избе в Филях, у Петровского дворца, в Тарутине и у Малоярославца.',
+  about: 'Тринадцать остановок: дорога войны по фильму, решения — в избе в Филях, у Петровского дворца, в Тарутине и у Малоярославца.',
   stops: [
     { id: 'neman', title: 'Переправа через Неман', at: { kind: 'film', chapter: 'neman', beat: 0, date: '1812-06-24' },
       say: 'Сколько человек идёт в поход и кто их посчитал? Найдите число в подписи и откройте источник.',
       note: 'Число — по Минару (1869): так решено для всего фильма. «Источники» под подписью показывают издание и страницу.',
       look: [{ kind: 'page', label: 'Наполеон', ref: { kind: 'person', id: 'napoleon' } }, { kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
+    { id: 'sloboda', title: 'Собрание в Слободском дворце', at: { kind: 'film', chapter: 'neman', beat: 10, date: '1812-07-27' },
+      say: 'Царь приезжает в Москву. Что дворянство и купечество обещают армии? Найдите в подписи сцены и в её источниках.',
+      look: [{ kind: 'page', label: 'Александр I', ref: { kind: 'person', id: 'alexander-i' } }, { kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
     { id: 'smolensk', title: 'Армии соединяются у Смоленска', at: { kind: 'film', chapter: 'smolensk', beat: 3, date: '1812-08-03' },
       say: 'Почему русские армии отходят порознь и где они наконец соединяются? Проследите их линии на карте.',
       look: [{ kind: 'follow', label: 'За Барклаем де Толли', person: 'barclay' }, { kind: 'follow', label: 'За Багратионом', person: 'bagration' }] },
+    { id: 'icon', title: 'Икона уходит с армией', at: { kind: 'film', chapter: 'smolensk', beat: 8, date: '1812-08-17' },
+      say: 'Армия оставляет Смоленск и уносит с собой икону. Почему это важно солдатам и горожанам?',
+      look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
     { id: 'borodino', title: 'Бородинское сражение', at: { kind: 'film', chapter: 'borodino', beat: 4, date: '1812-09-07' },
       say: 'Что задумал Наполеон и почему этот план не удался?',
       note: 'Итог Бородина — по учебнику: нравственная и политическая победа русской армии, срыв плана Наполеона разгромить её в генеральном сражении.',
@@ -42,6 +48,9 @@ const war: LessonRoute = {
     { id: 'tarutino', title: 'Тарутинский лагерь', at: { kind: 'address', hash: '#ground-tarutino-1812' },
       say: 'Зачем лагерю велено жечь костры и петь, когда приезжает посол Наполеона?',
       look: [{ kind: 'thing', label: 'Письмо Наполеона', id: 'letter' }, { kind: 'thing', label: 'Костёр с котлом', id: 'kettle' }, { kind: 'thing', label: 'Шапка ополченца', id: 'cap' }] },
+    { id: 'tarutino-battle', title: 'Атака отложена на сутки', at: { kind: 'film', chapter: 'tarutino', beat: 5, date: '1812-10-17' },
+      say: 'Атаку на лагерь Мюрата откладывают на сутки. Почему? Ответ — в подписи сцены, итог — в следующей сцене фильма.',
+      look: [{ kind: 'page', label: 'Беннигсен', ref: { kind: 'person', id: 'bennigsen' } }] },
     { id: 'maloyaroslavets', title: 'Малоярославец', at: { kind: 'address', hash: '#ground-maloyaroslavets-1812' },
       say: 'Почему Наполеону так нужна Калужская дорога и что значит для него поворот на Смоленскую?',
       look: [{ kind: 'thing', label: 'Донесение Государю', id: 'report' }, { kind: 'thing', label: 'План сражения', id: 'plan' }] },
@@ -84,10 +93,13 @@ const borodino: LessonRoute = {
 
 /** Moscow, September 1812: the council, the hill without keys, the fire, the camp. */
 const moscow: LessonRoute = {
-  format: 1, id: 'moscow-1812', era: 'war-1812', author: by, grade: '8 класс', minutes: 25,
+  format: 1, id: 'moscow-1812', era: 'war-1812', author: by, grade: '8 класс', minutes: 30,
   title: 'Москва 1812: оставить, чтобы сберечь армию',
-  about: 'Изба в Филях, Поклонная гора без ключей, город в огне глазами трёх свидетелей, Петровский дворец и Тарутино.',
+  about: 'Слободской дворец в июле, изба в Филях, Поклонная гора без ключей, город в огне глазами трёх свидетелей, Петровский дворец и Тарутино.',
   stops: [
+    { id: 'sloboda', title: 'Собрание в Слободском дворце', at: { kind: 'film', chapter: 'neman', beat: 10, date: '1812-07-27' },
+      say: 'С чего Москва начинает свою войну? Что решают дворяне и купцы в Слободском дворце?',
+      look: [{ kind: 'page', label: 'Александр I', ref: { kind: 'person', id: 'alexander-i' } }, { kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
     { id: 'fili', title: 'Совет в Филях', at: { kind: 'address', hash: '#ground-fili-1812' },
       say: 'Возьмите в руки карту: почему позиция у стен Москвы плоха для сражения?',
       look: [{ kind: 'thing', label: 'Карта', id: 'map' }, { kind: 'thing', label: 'Журнал военных действий', id: 'journal' }] },
@@ -100,6 +112,9 @@ const moscow: LessonRoute = {
     { id: 'palace', title: 'Петровский дворец', at: { kind: 'address', hash: '#ground-petrovsky-1812' },
       say: 'Почему Наполеону пришлось уйти из Кремля и что он предлагает Александру I?',
       look: [{ kind: 'thing', label: 'Письмо к Александру I', id: 'letter' }, { kind: 'thing', label: 'Фарфор и серебро', id: 'plate' }] },
+    { id: 'yakovlev', title: 'Наполеон принимает Яковлева', at: { kind: 'film', chapter: 'moscow', beat: 7, date: '1812-09-21' },
+      say: 'Кто такой Яковлев и с каким поручением Наполеон отпускает его из Москвы? Сравните с письмом в Петровском дворце.',
+      look: [{ kind: 'sheet', label: 'Связи', sheet: 'links' }] },
     { id: 'after', title: 'Москва после пожара', at: { kind: 'address', hash: '#scene-moscow-after-fire' },
       say: 'Сравните картину с городом на земле: что уцелело, а что сгорело?' },
     { id: 'tarutino', title: 'Тарутино', at: { kind: 'address', hash: '#ground-tarutino-1812' },
@@ -110,9 +125,9 @@ const moscow: LessonRoute = {
 
 /** The same day elsewhere: the core of the platform — what Europe and the world did while the war went on. */
 const synchrony: LessonRoute = {
-  format: 1, id: 'same-time-1812', era: 'war-1812', author: by, grade: '8–9 класс', minutes: 20,
+  format: 1, id: 'same-time-1812', era: 'war-1812', author: by, grade: '8–9 класс', minutes: 25,
   title: 'В это же время: мир вокруг 1812 года',
-  about: 'Пять дней от Бухарестского мира до Парижа, и на каждом — что в тот же день писали и делали в других столицах.',
+  about: 'Шесть дней от Бухарестского мира до Парижа, с концертом в Вене, и на каждом — что в тот же день писали и делали в других столицах.',
   stops: [
     { id: 'eve', title: 'Бухарестский мир', at: { kind: 'film', chapter: 'eve', beat: 9, date: '1812-05-28' },
       say: 'Зачем России мир с Турцией за месяц до вторжения? Откройте «В это же время»: кто ещё готовится к войне?',
@@ -126,6 +141,9 @@ const synchrony: LessonRoute = {
     { id: 'moscow', title: 'Москва горит', at: { kind: 'film', chapter: 'moscow', beat: 2, date: '1812-09-14' },
       say: 'Как вести о пожаре доходят до Петербурга и до Европы? Сколько дней идёт письмо?',
       look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }, { kind: 'sheet', label: 'Связи', sheet: 'links' }] },
+    { id: 'wellington', title: '«Победа Веллингтона» в Вене', at: { kind: 'film', chapter: 'leipzig', beat: 10, date: '1813-12-08' },
+      say: 'Вена слушает новую музыку о победе. Чья это музыка и о какой победе она? Откройте «В это же время»: что ещё в эти дни?',
+      look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
     { id: 'paris', title: 'Русские в Париже', at: { kind: 'film', chapter: 'paris', beat: 6, date: '1814-03-31' },
       say: 'От Москвы до Парижа — за полтора года. Проследите по «Связям», что к этому привело.',
       look: [{ kind: 'sheet', label: 'Связи', sheet: 'links' }, { kind: 'page', label: 'Александр I', ref: { kind: 'person', id: 'alexander-i' } }] },
