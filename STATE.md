@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v241 (24 Dec 2026): ChronoGlobe — hats come off to the viewer; the cellar as the novel has it; Novgorod's Torg on a feast day; a fire's bed (schema 2.22, additions)**
+  (board H-18, H-19, H-20; lane «Дух времени», Claude; code `a84985d1`, docs `d0c33e0c`). **An answer by hand, by the page**: a yardman, a carter, a workman of the towns of
+  1866–1906 takes his cap off, holds it before him with a bow and puts it back on (Leikin, 1879, p. 91; 1908, pp. 97, 174), a man in a bowler or a top hat raises it (Leikin, 1879, p. 116), a
+  peasant of 1812 now really takes his off (Tolstoy, PSS vol. 11, p. 158), a Novgorod man bows (reconstruction); none at Khodynka, on 9 January, from March 1917. The hat is a thing
+  of its own in the hand. **The cellar by the Sennaya**: sooted and stained walls, wet rings and puddles, candles by day, smoke, the drunken company of part I, ch. II at a table.
+  **Novgorod 1270**: churches with narrow windows, pilaster strips and rounded gables of their century, people, carts and stalls across the Torg. **Fires** lie in ash, embers
+  and charred earth with no edge drawn; legs and posts have their grain along them; the militia's cap is soft (Viskovatov, plates 2527–2528). Nothing removed.
+  Checks: tsc, vitest, pack, walk clean.
 
 - **R-16 (24 Dec 2026): the Ipatiev house furnished as it stood.** 40 kinds of furniture of a town house of 1900–1918 (field3d/room/furniture.ts,
   schema 2.23, one batched draw, open to every scene): armchairs and sofas with turned legs and upholstery, iron and camp beds, buffet,
