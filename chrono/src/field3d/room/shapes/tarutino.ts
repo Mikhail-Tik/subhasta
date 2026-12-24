@@ -397,10 +397,15 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     /* the pillow at the head */
     k.put(new THREE.SphereGeometry(0.2, 16, 8).scale(1.0, 0.28, 1.7), CASE, [L / 2 - 0.3, 0.49, 0]);
     if (!s) {
-      /* the blanket laid over, its border showing at the foot and along the front */
-      k.bevel(L - 0.5, 0.035, W - 0.02, 0.012, WOOL, [-0.2, 0.465, 0]);
-      k.box(0.06, 0.036, W - 0.02, WOOL_EDGE, [-L / 2 + 0.08, 0.466, 0]);
-      k.box(L - 0.5, 0.012, 0.03, WOOL_EDGE, [-0.2, 0.44, -(W / 2 - 0.02)]);
+      /* the blanket laid over the mattress and hanging down its front and its foot as cloth does, a band of the sheet turned over
+         it under the pillow, a darker border woven across near the foot */
+      const top = 0.465, front = -(W / 2 + 0.006), foot = -L / 2 + 0.04, len = L - 0.5, mid = -0.2;
+      k.bevel(len, 0.03, W - 0.03, 0.01, WOOL, [mid, top, 0]);
+      k.box(len - 0.02, 0.17, 0.012, WOOL, [mid, top - 0.07, front], [-0.06, 0, 0]);                  // the front's fall over the rail
+      k.box(0.012, 0.15, W - 0.03, WOOL, [foot, top - 0.06, 0], [0, 0, 0.06]);                       // the foot's fall
+      k.box(0.08, 0.032, W - 0.025, WOOL_EDGE, [foot + 0.16, top + 0.001, 0]);                         // the border
+      k.box(0.11, 0.036, W - 0.04, 0xf2eee4, [mid + len / 2 - 0.05, top + 0.003, 0]);                 // the sheet turned over at the head
+      for (const z of [-0.18, 0.1]) k.box(len - 0.2, 0.006, 0.05, 0x332e2c, [mid - 0.05, top + 0.016, z], [0, 0.03, 0]);   // folds lying along it
     } else {
       /* turned back: the blanket folded double at the foot, the sheet bare to the pillow */
       k.box(L - 0.62, 0.003, W - 0.12, 0xf2eee4, [0.05, 0.447, 0]);

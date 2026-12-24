@@ -82,7 +82,8 @@ const izbaInside: FabricPart[] = [
   /* its top 1,2 cm over the stone plinth's top face (0,35 m), which would else show through it */
   { kind: 'box', at: [SQ.x, FLOOR - 0.028, SQ.z], size: [IN.x1 - IN.x0 - 2 * LT, 0.04, IN.z1 - IN.z0 - 2 * LT], material: 'board', tint: 0x9a7a58 },
   { kind: 'box', at: [SQ.x, ICEIL, SQ.z], size: [IN.x1 - IN.x0 - 0.02, 0.07, IN.z1 - IN.z0 - 0.02], material: 'board', tint: 0x8a6c50 },
-  ...[SQ.x - 2.2, SQ.x, SQ.x + 2.2].map((x): FabricPart => ({ kind: 'box', at: [x, ICEIL - 0.16, SQ.z], size: [0.18, 0.16, IN.z1 - IN.z0 - 2 * LT], material: 'timber', tint: 0x6e5440 })),
+  /* B-58: the first beam a little further from the stove, clear of its chimney */
+  ...[SQ.x - 2.6, SQ.x, SQ.x + 2.2].map((x): FabricPart => ({ kind: 'box', at: [x, ICEIL - 0.16, SQ.z], size: [0.18, 0.16, IN.z1 - IN.z0 - 2 * LT], material: 'timber', tint: 0x6e5440 })),
   /* the log walls inside: the street wall (west) with its door and two windows, three windows on each other wall */
   ...lining('z', IN.x0 + LT / 2, IN.z0, IN.z1, [[SQ.z - 2.333, 0.7, 'window'], [SQ.z, 0.7, 'window'], [DOOR_Z, 0.9, 'door'], [SQ.z + 2.333, 0.7, 'window']]),
   ...lining('z', IN.x1 - LT / 2, IN.z0, IN.z1, [[SQ.z - 2.333, 0.7, 'window'], [SQ.z, 0.7, 'window'], [SQ.z + 2.333, 0.7, 'window']]),
@@ -93,6 +94,8 @@ const izbaInside: FabricPart[] = [
   { kind: 'box', at: [(OVEN.x0 + OVEN.x1) / 2, FLOOR + 0.8, (OVEN.z0 + OVEN.z1) / 2], size: [OVEN.x1 - OVEN.x0 + 0.05, 0.07, OVEN.z1 - OVEN.z0 + 0.05], material: 'plaster', tint: 0xddd6c8 },
   { kind: 'box', at: [(OVEN.x0 + OVEN.x1) / 2, FLOOR + OVEN.h, (OVEN.z0 + OVEN.z1) / 2], size: [OVEN.x1 - OVEN.x0 + 0.06, 0.06, OVEN.z1 - OVEN.z0 + 0.06], material: 'plaster', tint: 0xddd6c8 },
   { kind: 'box', at: [OVEN.x0 + 0.5, FLOOR + OVEN.h, OVEN.z0 - 0.75], size: [1.0, 0.06, 1.5], material: 'board', tint: 0x8a6a4a },
+  /* B-58: «печь с трубой»: the chimney over the stove's front, whitewashed, from the stove's top up through the ceiling */
+  { kind: 'box', at: [OVEN.x1 - 0.25, FLOOR + OVEN.h + 0.06, (OVEN.z0 + OVEN.z1) / 2], size: [0.5, ICEIL + 0.03 - (FLOOR + OVEN.h + 0.06), 0.56], material: 'plaster', tint: 0xeee9df },
   /* the table in the red corner, benches (лавки) along the two walls that meet there and under the street windows */
   { kind: 'box', at: [ITABLE.x, FLOOR + ITABLE.h - 0.05, ITABLE.z], size: [ITABLE.w, 0.05, ITABLE.d], material: 'oak', tint: 0x7a5a3e },
   ...([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([sx, sz]): FabricPart => ({ kind: 'box', at: [ITABLE.x + sx * (ITABLE.w / 2 - 0.08), FLOOR, ITABLE.z + sz * (ITABLE.d / 2 - 0.08)], size: [0.07, ITABLE.h - 0.05, 0.07], material: 'oak', tint: 0x6a4a30 })),
