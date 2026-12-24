@@ -151,8 +151,9 @@ const fabric: FabricPart[] = [
   { kind: 'box', at: [-10.5, -2, 0], size: [79, 2, 58], material: 'grass' },
   { kind: 'box', at: [0, GROUND - 0.06, 0], size: [2000, 0.05, 2000], material: 'grass' },
   /* B-64: the great road over the crown, on which the Guard has come up out of the forest (Bourgogne, p. 13—14): where it ran over
-     the hill is not recorded, its line is ours */
-  { kind: 'box', at: [-10.5, -0.02, 20.4], size: [79, 0.03, 6.4], material: 'earth', tint: 0x8a7a5c },
+     the hill is not recorded, its line is ours; it runs on the crown's south edge, a little beyond the staff's ground, so that
+     the men on it are drawn as a crowd farther off and the frame stays light (B-65) */
+  { kind: 'box', at: [-10.5, -0.02, 25.6], size: [79, 0.03, 6.4], material: 'earth', tint: 0x8a7a5c },
   /* bare earth trodden by the staff about the table, in patches (ours) */
   { kind: 'box', at: [6.2, -0.03, -2.4], size: [6.5, 0.03, 4.2], turn: 18, material: 'earth' },
   { kind: 'box', at: [4.2, -0.03, -1.2], size: [3.8, 0.03, 2.6], turn: -24, material: 'earth' },
@@ -506,13 +507,13 @@ export const poklonnaya1812: RoomScene = {
     /* B-64: the Guard halted on the road over the crown, four files deep, their faces to the town: «Pendant que nous étions à contempler
        cette ville, l'ordre de se mettre en grande tenue arrive» (Bourgogne, p. 14); its guns and wagons behind it, on the road (ours) */
     { kind: 'stander', at: Array.from({ length: 52 }, (_, r) => [0, 1, 2, 3].map((f): [number, number, number] =>
-        [Math.round((-44 + r * 1.05 + (f % 2) * 0.18) * 100) / 100, Math.round((18.8 + f * 0.85) * 100) / 100, -90 + ((r * 7 + f * 13) % 9) - 4]))
+        [Math.round((-44 + r * 1.05 + (f % 2) * 0.18) * 100) / 100, Math.round((24.3 + f * 0.85) * 100) / 100, -90 + ((r * 7 + f * 13) % 9) - 4]))
         .flat().filter(([x, z]) => Math.hypot(x + 26, z - 21) > 1.3),
       note: once('Гвардия стоит на дороге колонной: велено переодеться в парадную форму.', 'Сержант гвардии А. Бургонь, с. 13—14, перевод редакции: гвардия поднялась на гору из «большого леса» около половины второго, первые кричали отставшим «Moscou! Moscou!», и пока смотрели на город, пришёл приказ «se mettre en grande tenue». Один очевидец. Колонна в четыре ряда и её место — наши.',
         at('bourgogne-1910', 'p. 13–14')) },
-    { kind: 'cannon', at: [[-47.5, 26.2, 90], [-43.5, 26.4, 90], [-39.5, 26.2, 90]],
+    { kind: 'cannon', at: [[-47.5, 28.0, 90], [-43.5, 28.2, 90], [-39.5, 28.0, 90]],
       note: ours('Пушки гвардии на дороге за колонной.', 'Наше допущение: при гвардии шла её артиллерия; сколько орудий и где они стояли, источники сцены не говорят.') },
-    { kind: 'cart', at: [[-34.5, 26.6, 90], [-29.5, 26.8, 92], [-24.8, 26.6, 88]],
+    { kind: 'cart', at: [[-34.5, 28.1, 90], [-29.5, 28.3, 92], [-24.8, 28.1, 88]],
       note: ours('Повозки на дороге.', 'Наше допущение: за войсками шли зарядные ящики и обоз; места наши.') },
     { kind: 'horse', at: [[1.0, -7.2, 20]],
       note: once('Лошадь Наполеона: он сошёл с неё.', 'Наполеон «сошёл с лошади, рассматривал карту, и в зрительную трубу глядел на окрестности» — Михайловский-Данилевский, ч. 2, с. 323; масть и место лошади наши.',
