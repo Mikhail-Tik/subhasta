@@ -848,7 +848,7 @@
 - accept: у Поклонной и Петровского по второму пространству и по 2—3 новые вещи в руки, каждая по сверенной странице; ничего не убрано; тесты и обход зелёные.
 
 ### B-55 P2 Интерьеры домов 1812 года: войти в комнату, вещи эпохи по источнику
-- status: in progress
+- status: done (v216)
 - owner: claude-immersion · branch claude/B-55-interiors · 2026-12-24 UTC
 - where: branch claude/B-55-interiors pushed: Kutuzov's izba at Tarutino — room inside the log house (floor of boards, ceiling, log walls with windows, white stove, red corner, table, benches, полати), 5 things by checked pages, an orderly; doors street ↔ izba under F-32, walked both ways in the browser. Two engine fixes on the way: `dress.open` (architecture.ts, additive in sandbox.ts) breaks a log house's courses at its windows so the panes look out of the room; `shared/eye.ts` (lane F's file, one line each in inspect and the orbit): the eye that looks at a thing stays 0,2 m under a room's ceiling. Shots of the windows and the merge next. H-4 (lane H) takes the room for its people.
 - files: `chrono/src/data/eras/timemachine/{tarutino,petrovsky,maloyaroslavets}-1812.ts`, `chrono/src/field3d/room/shapes/{tarutino,petrovsky,maloyaroslavets}.ts`, `chrono/tests/kept.json`, `chrono/tests/floor/floor.json` (только свои строки)
