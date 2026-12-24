@@ -249,6 +249,8 @@ export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19
 /* ———— 2.19: what is worn over a dress in the cold ———— */
 const COAT_COLOR: Record<NonNullable<Wears['coat']>, number> = { overcoat: 0x2b2a2c, poddyovka: 0x23252c, tulup: 0x8c6b48, shuba: 0x2c2422, salop: 0x3a3036 };
 const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief', forage: 'forage' };
+/** H-22: a gentleman of the first half of the century, by his coat or the sabre at his side, goes shaven */
+export const goesShaven = (f: Pick<Figure, 'dress' | 'wears'>, year: number): boolean => year > 1700 && year < 1850 && (f.dress === 'frockcoat-19c' || !!f.wears?.sabre);
 /** the hat a figure has on, the one put on over its dress included */
 export const hatWorn = (f: Pick<Figure, 'dress' | 'wears'>): Hat => (f.wears?.hat ? HATS[f.wears.hat] : DRESSES[f.dress].hat);
 /** what a soldier off duty has laid by */
@@ -543,7 +545,7 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
   /* a historical person wears the dress of the scene as the record says (a frock coat without epaulettes); others the dress's own */
   const like = likenessOf(fig.id), plain = like?.wear?.plain, own = over ? { ...DRESSES[fig.dress], ...over } : DRESSES[fig.dress];
   /* H-22: a gentleman of the first half of the century goes shaven, with whiskers at the most */
-  const base = own.beard && year !== undefined && year > 1700 && year < 1850 && (fig.dress === 'frockcoat-19c' || fig.wears?.sabre) ? { ...own, beard: false } : own;
+  const base = own.beard && year !== undefined && goesShaven(fig, year) ? { ...own, beard: false } : own;
   const d: DressSpec = like ? { ...base, beard: !!like.beard, extras: base.extras.filter((e) => !(plain && (e === 'bullion' || e === 'epaulettes')) && !(like.wear?.sashOver && e === 'scarf') && e !== 'moustache') } : base;
   return figureIn(fig, index, twin, sits, year, like, !like && childOf(fig) > 0.1 ? { ...d, beard: false, extras: d.extras.filter((e) => e !== 'moustache') } : d);
 }

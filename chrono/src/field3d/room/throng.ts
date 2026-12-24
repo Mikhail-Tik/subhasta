@@ -14,7 +14,7 @@ import { buildCompany, CELL, type Company } from './company';
 import { heeded } from './heed';
 import { BONES_GLSL, jointsOf, KIND, SHOULDER, type V3 } from './skeleton';
 import { likenessOf } from './likeness';
-import { buildFigure, CAM_CLEAR, CLOTHED_GLSL, DRESSES, overDress, SEAT, skinOf, WOMEN, type DressSpec } from './people';
+import { goesShaven, buildFigure, CAM_CLEAR, CLOTHED_GLSL, DRESSES, overDress, SEAT, skinOf, WOMEN, type DressSpec } from './people';
 
 const D2R = Math.PI / 180;
 /** a fixed scatter in [0, 1) over the ground */
@@ -74,7 +74,8 @@ const known = new WeakMap<object, { souls: Soul[]; makes: Make[] }>();
 export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
   const had = data.clutter && known.get(data.clutter);
   if (had) return had;
-  const living = (data.people ?? []).filter(plain), souls: Soul[] = [], after: Figure[] = [];
+  /* one whose years a source tells is that one person, not a type to make a crowd of (H-22) */
+  const living = (data.people ?? []).filter((f) => plain(f) && f.years === undefined), souls: Soul[] = [], after: Figure[] = [];
   for (const c of data.clutter ?? []) {
     if (c.kind !== 'stander' && c.kind !== 'sitter') continue;
     for (const [x, z, turn = 0, y = 0] of c.at) {
@@ -104,7 +105,7 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
          roof three townsmen of four have taken the hat off */
       const legs = new THREE.Color(under), pale = town && d.thigh === 'under' && d.sleeve !== 'under' && legs.g > 0.2 && (first + k) % 4 > 0, boots = d.shin === 'light' && town && k % 2 > 0;
       /* of the men of the last century of the empire some shave, some wear a moustache, some a beard, whatever they are dressed in */
-      const chin = woman || !/19|1880/.test(dress) ? 1 : lot(first + k, 9, 5), beard = d.beard ? chin < 0.7 || chin === 1 : town && chin < 0.2, tash = !beard && chin < (d.beard ? 0.92 : 0.65);
+      const chin = woman || !/19|1880/.test(dress) ? 1 : lot(first + k, 9, 5), beard = goesShaven(of, year) ? false : d.beard ? chin < 0.7 || chin === 1 : town && chin < 0.2, tash = !beard && chin < (d.beard ? 0.92 : 0.65);
       /* the red armband is the Red Guard's, of 1917 and after, and not every worker's */
       const plainer = d.extras.filter((e) => e !== 'armband' || (year >= 1917 && k % 3 === 0));
       const extras: DressSpec['extras'] = [...plainer, ...(boots ? ['boots' as const] : []), ...(tash && !d.extras.includes('moustache') ? ['moustache' as const] : [])], over: Partial<DressSpec> = {
