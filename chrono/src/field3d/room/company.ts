@@ -10,14 +10,14 @@
    Everything is a function of the second: the bones of a soul at `t` are the same however the second was reached. Which of the crowd does
    what is ours, a reconstruction: a source names the crowd and the doings, not the man. */
 
-import type { Act, Figure } from '../../types/sandbox';
+import type { Act, Figure, Swell } from '../../types/sandbox';
 import { WAYS } from './acts';
-import { giveWay, habit, LEG, shiftAt, sidesteps, stands, type Gait } from './gait';
+import { FORE, giveWay, habit, LEG, lift, LOWER, over as overFeet, shiftAt, sidesteps, stands, type Gait } from './gait';
 import { likenessOf } from './likeness';
 import { DRESSES, looksOf, SEAT, WOMEN } from './people';
 import { HANDS, personOf, SITS, stanceOf, type Gesture, type Held, type Person, type Sit } from './poses';
 import type { Regard } from './regard';
-import { BONES, bonesOf, hang, KNEEL, lay, layOut, led, ROW, SHOULDER, type Arm, type Q4, type Seat, type Stand, type Stance, type V3 } from './skeleton';
+import { BONES, bonesOf, hang, KNEEL, lay, layOut, leaning, led, ROW, SHOULDER, type Arm, type Q4, type Seat, type Stand, type Stance, type V3 } from './skeleton';
 import type { Make, Peopled, Soul } from './throng';
 
 type Four = [number, number, number, number];
@@ -300,9 +300,22 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
   };
   interface Doing { act: Act; k: number; u: number }
   /** all that a soul has taken up at a second, the nearest one's doing over the others */
+  /* 2.35: what they all do at once in a story: some are quicker, some old; how far they have risen or gone down, 0 … 1, how far over the feet, and how long the hands are at it */
+  const swells = lives.map((l, i) => { const list = (data.swells ?? []).filter((s) => s.space === l.space && (s.low === 'up' ? l.seat === 'chair' : l.seat === 'floor')); return list.length ? { list, at: 3.4 * dice(i, 0, 90) ** 1.4, back: 5 * dice(i, 0, 91) } : null; });
+  const risen = (i: number, t: number): { s: Swell; k: number; over: number; u: number } | null => {
+    const mine = swells[i];
+    if (!mine) return null;
+    for (const s of mine.list) {
+      const u = ((t % s.round) + s.round) % s.round, T = s.low === 'up' ? LOWER.sit : LOWER.kneel, w = Math.min((u - s.from - mine.at) / T, 1 - (u - s.to - mine.back) / T);
+      if (w > 0) return { s, k: w >= 1 ? 1 : s.low === 'up' ? lift(w) : w, over: overFeet(Math.min(1, w)), u: u - s.from - mine.at };
+    }
+    return null;
+  };
+  const lowNow = (i: number, t: number): number => { const r = risen(i, t), l = lives[i]!; return !r ? l.low : r.s.low === 'up' ? l.low * (1 - r.k) : KNEEL * r.k; };
   const taken = (i: number, t: number): Doing[] => {
-    const out: Doing[] = [];
+    const out: Doing[] = [], all = risen(i, t);
     let left = 1;
+    if (all) { const k = smooth(all.k * 1.4 - 0.4); if (k > 0) { if (all.s.act) out.push({ act: all.s.act, k, u: all.u % 9 }); left -= k; } if (left <= 0) return out; }
     for (const p of lives[i]!.plans) {
       const w = p.way, x = t + p.off - p.far / w.speed, n = Math.floor(x / w.every);
       /* not at every turn, but for what is done nearly all the time */
@@ -387,7 +400,7 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
       const s = souls[i]!, l = lives[i]!, foot = footing(i, t), { regard } = gaze(i, t, foot, busyOf(taken(i, t))), floor = l.seat === 'floor', c = Math.cos(s.turn), n = Math.sin(s.turn);
       /* the neck and the chest take the head there; past them the eyes go alone */
       const a = s.turn + (floor ? foot.yaw : 0) + clamp(regard.hold * (regard.yaw + regard.chest * 0.2), -1.4, 1.4), went = shiftAt(name(i), t, s.turn + foot.yaw), dx = -Math.sin(a), dz = -Math.cos(a), x = floor ? foot.x : 0, z = floor ? foot.z : 0;
-      return { x: s.x + went.x + (c * x + n * z + dx * 0.13) * s.tall, y: s.y + (1.557 - l.low) * s.tall, z: s.z + went.z + (c * z - n * x + dz * 0.13) * s.tall, dx, dz };
+      return { x: s.x + went.x + (c * x + n * z + dx * 0.13) * s.tall, y: s.y + (1.557 - lowNow(i, t)) * s.tall, z: s.z + went.z + (c * z - n * x + dz * 0.13) * s.tall, dx, dz };
     },
     notice(look) { watch = look; },
     talk(i, t) {
@@ -398,8 +411,10 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
     },
     write(i, t, out, o4, close) {
       const l = lives[i]!, clock = t * l.tempo + l.clock, still = footing(i, t), foot = close && l.seat === 'floor' ? making(i, t, still) : still, acts = taken(i, t), busy = busyOf(acts), turnedBy = l.seat === 'floor' ? foot.yaw : 0;
-      const { regard, talk, speaks, said } = gaze(i, t, foot, busy, close);
-      const moment = { t: clock, gait: STANDS, look: regard, me: l.me }, held: Held = stanceOf(l.sit ? PLAIN_FIGURE.sit : PLAIN_FIGURE.stand, l.person, moment, null, l.sit), st = held.stance;
+      const { regard, talk, speaks, said } = gaze(i, t, foot, busy, close), all = risen(i, t);
+      const moment = { t: clock, gait: STANDS, look: regard, me: l.me }, up = all?.s.low === 'up' ? all.k : 0, held: Held = up >= 1 ? stanceOf(PLAIN_FIGURE.stand, l.person, moment) : stanceOf(l.sit ? PLAIN_FIGURE.sit : PLAIN_FIGURE.stand, l.person, moment, null, l.sit);
+      const st = up > 0 && up < 1 ? leaning(held.stance, { ...stanceOf(PLAIN_FIGURE.stand, l.person, moment).stance }, up) : held.stance;
+      if (up > 0 && up < 1) st.lean += 1.5 * up * (1 - up);
       /* the hands at leisure give way to the talk, the talk to what is taken up */
       const laid: Held['over'] = [];
       const rest = (1 - speaks) * (1 - busy);
@@ -425,14 +440,18 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
       for (const q of laid) if (q.k > 0) bend(st, q.gesture, q.k);
       const ground = l.seat === 'up' || l.seat === 'tailor' ? l.seat : null;
       if (ground) { st.drop = LEG.hip - SAT; st.fore = 0; }
-      const b = bonesOf(st, ground ? GROUND_FEET[ground] : foot, 1, l.wide, l.down);
+      /* 2.35: getting up, the feet stay where they were and the body comes over them */
+      const fore = up > 0 ? FORE * (1 - all!.over) : 0, on: Stand = !up ? (ground ? GROUND_FEET[ground] : foot) : { yaws: foot.yaws, ankles: foot.ankles.map((a) => [a[0], a[1], a[2] - fore, a[3]]) as unknown as Stand['ankles'] };
+      const down: Seat | undefined = up >= 1 ? undefined : up > 0 ? { ...l.down!, k: 1 - up } : all?.s.low === 'kneel' ? { down: KNEEL, feet: [0, 0], apart: 0.05, kneel: true, ...(all.k < 1 ? { k: all.k } : {}) } : l.down;
+      const b = bonesOf(st, on, 1, l.wide, down);
+      if (up > 0) { const q = stanceOf(PLAIN_FIGURE.stand, l.person, moment).stance; laid.unshift({ gesture: { right: q.right, left: q.left }, k: up }); }
       if (ground === 'tailor') { b.q[11] = CROSSED[0]; b.q[14] = CROSSED[1]; }
       for (const { gesture: g, k } of laid) if (k > 0) { if (g.left) led(b, -1, g.left, k, 1, l.wide, st.shrug); if (g.right) led(b, 1, g.right, k, 1, l.wide, st.shrug); }
       layOut(b, row, 0);
       for (let j = 0; j < BONES; j++) for (let k = 0; k < 8; k++) out[o4 + 8 * j + k] = row[12 * j + k]!;
       const e = o4 + 8 * BONES, floor = l.seat === 'floor';
-      out[e] = b.curl[0]; out[e + 1] = b.curl[1]; out[e + 2] = l.seat === 'chair' ? SEAT : 0; out[e + 3] = turnedBy;
-      out[e + 4] = floor ? foot.x : 0; out[e + 5] = floor ? foot.z : 0; out[e + 6] = t; out[e + 7] = 0;
+      out[e] = b.curl[0]; out[e + 1] = b.curl[1]; out[e + 2] = l.seat === 'chair' ? SEAT * (1 - up) : 0; out[e + 3] = turnedBy;
+      out[e + 4] = floor ? foot.x : 0; out[e + 5] = floor ? foot.z : up > 0 ? -FORE * all!.over : 0; out[e + 6] = t; out[e + 7] = 0;
     },
   };
 }

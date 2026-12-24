@@ -123,9 +123,9 @@ type Low = 'up' | 'sit' | 'kneel';
 export const risesOf = (fig: Figure): boolean => !!fig.part?.beats.some((b) => b.low);
 const lowOf = (fig: Figure): Low => (fig.pose === 'sit' ? 'sit' : fig.does?.[0]?.act === 'kneel' ? 'kneel' : 'up');
 /** how long it takes to get up or down (s); how far before the seat the feet of one who sits stand (m of a figure 1.7 m tall) */
-const LOWER = { sit: 1.7, kneel: 2.3 }, FORE = 0.28;
+export const LOWER = { sit: 1.7, kneel: 2.3 }, FORE = 0.28;
 /** the share of the way over the feet and of the way down at a share `w` of getting up: the body leans over its feet first, then the legs lift it */
-const over = (w: number): number => smooth(w / 0.72), lift = (w: number): number => smooth((w - 0.22) / 0.78);
+export const over = (w: number): number => smooth(w / 0.72), lift = (w: number): number => smooth((w - 0.22) / 0.78);
 
 /** the second a beat begins, the second they are there, the second it gives way to the next */
 interface Mark { beat: number; set: number; there: number; to: number }

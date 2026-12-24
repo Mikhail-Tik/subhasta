@@ -346,6 +346,11 @@ function carried(fig: Figure, k: Tools): void {
       });
       break;
     }
+    case 'ballot-box': {
+      const at = (g: THREE.BufferGeometry, y: number): THREE.BufferGeometry => g.scale(s, s, s).translate(c.x, c.y + y * s, c.z);
+      add(at(softBox(0.34, 0.2, 0.24), 0), 0x4a2616, ROOT, 'chest'); add(at(softBox(0.37, 0.024, 0.27), 0.108), 0x5a3020, ROOT, 'chest'); add(at(softBox(0.36, 0.02, 0.26), -0.1), 0x3a1e12, ROOT, 'chest');
+      add(at(new THREE.BoxGeometry(0.15, 0.003, 0.014), 0.1205), 0x0c0806, ROOT, 'chest'); add(at(softBox(0.05, 0.036, 0.008).translate(0, 0, -0.122), 0.052), BRASS, ROOT, 'chest'); break;
+    }
     case 'basket': add(new THREE.CylinderGeometry(0.2 * s, 0.15 * s, 0.2 * s, 16, 1, true).translate(c.x, c.y, c.z), 0xb08a52, ROOT, 'chest');
       add(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.01 * s, 16).translate(c.x, c.y - 0.1 * s, c.z), 0x9a7442, ROOT, 'chest');
       add(new THREE.TorusGeometry(0.17 * s, 0.01 * s, 5, 16, Math.PI).translate(c.x, c.y + 0.1 * s, c.z), 0x8a6a3a, ROOT, 'chest'); break;
