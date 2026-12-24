@@ -80,6 +80,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии не совпадают с листами текста (вклейки): с. 115 — изображение n138."
  },
  {
+  "id": "benedict-1914",
+  "sourceType": "memoir",
+  "authorOrInstitution": "К. Бенедикт (Clare Benedict)",
+  "title": "Six Months, March — August, 1914. [Cooperstown, N.Y.: The Arthur H. Crist Co.], 1914",
+  "year": 1914,
+  "url": "https://archive.org/details/sixmonthsmarchau00bene",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive (экземпляр Библиотеки Конгресса, штамп «OCT 15 1914»); страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии отстают от листов текста на 1."
+ },
+ {
   "id": "bloc-trial-1938",
   "sourceType": "archival_doc",
   "authorOrInstitution": "People's Commissariat of Justice of the U.S.S.R.",
@@ -420,6 +430,16 @@
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), сверены по изображению листа. Дневник напечатан, по словам автора, «без малейших современных поправок» (с. 4). Даты записей — старый стиль; дореформенная орфография в выдержках осовременена, слова не менялись."
  },
  {
+  "id": "gorky-mat-1908",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "М. Горький",
+  "title": "Мать. Второе издание. Berlin: Buchverlag russischer Autoren J. Ladyschnikow, 1908",
+  "year": 1908,
+  "url": "https://archive.org/details/matka00gork",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа (на первой странице текста номер не напечатан и выведен по соседним: лист 20 — «17», лист 34 — «31»), лист копии — в check. Орфография в выдержке осовременена (ѣ, ъ, і)."
+ },
+ {
   "id": "gorky-na-dne-1903",
   "sourceType": "literary_work",
   "authorOrInstitution": "М. Горький",
@@ -720,6 +740,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Аннотация загрузчика и вклеенная им страница (оценки перевода) источником не служат; использованы только титул (л. 0) и текст издания."
  },
  {
+  "id": "mass-health-1919",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Департамент здравоохранения штата Массачусетс (комиссар Ю. Р. Келли)",
+  "title": "Fifth Annual Report of the State Department of Health of Massachusetts for the Fiscal Year Ending Nov. 30, 1919 (Public Document No. 34). Boston, 1920",
+  "year": 1920,
+  "url": "https://archive.org/details/annualreportofst19181919mass",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive (Бостонская публичная библиотека); страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии отстают от листов текста на 1 (с. 5 — изображение n12, лист текста 13)."
+ },
+ {
   "id": "meakin-1901",
   "sourceType": "memoir",
   "authorOrInstitution": "Аннетт Микин (Annette M. B. Meakin)",
@@ -748,6 +778,16 @@
   "url": "https://archive.org/details/einsteinsearcher00mosz",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Книга записанных бесед с Эйнштейном. Изображения page/nN опережают страницу на 1 (с. 229 — изображение n246)."
+ },
+ {
+  "id": "murtaugh-1918",
+  "sourceType": "memoir",
+  "authorOrInstitution": "М. Г. Мертох (Mary G. Murtaugh)",
+  "title": "Snatches from a Diary, 1917—1918. Boston: The Four Seas Company, 1918",
+  "year": 1918,
+  "url": "https://archive.org/details/snatchesfromdair00murt",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive (экземпляр Библиотеки Конгресса, штамп «JAN. 13 1919»); страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии отстают от листов текста на 1."
  },
  {
   "id": "nashe-1926",
@@ -788,6 +828,16 @@
   "url": "https://archive.org/details/truthaboutportar00nozh",
   "host": "facsimile",
   "note": "Военный корреспондент, всю осаду бывший в крепости; книга резко обличительная. Даты — по новому стилю (хроника на л. 28). Страницы по колонтитулу; с. 214 сверена по изображению n281. Перевод на русский — редакции."
+ },
+ {
+  "id": "nytribune-1914-06-29",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "New-York Tribune",
+  "title": "New-York Tribune, 29 June 1914, p. 8: передовая статья «That Tragedy at Sarayevo»",
+  "year": 1914,
+  "url": "https://www.loc.gov/resource/sn83030214/1914-06-29/ed-1/?sp=8",
+  "host": "facsimile",
+  "note": "Полоса Chronicling America (Библиотека Конгресса США); выдержка сверена по изображению полосы (фрагмент IIIF)."
  },
  {
   "id": "nytribune-1918-11-12",
@@ -908,6 +958,16 @@
   "url": "https://archive.org/details/vtorojsezdrsdrp68",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Поздний сборник документов с комментарием: отметка S."
+ },
+ {
+  "id": "prozess-sarajewo-1918",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "«Профессор Фарос» (Pharos), по официальной стенограмме суда в Сараеве; вступ. ст. Й. Колера (Josef Kohler)",
+  "title": "Der Prozess gegen die Attentäter von Sarajewo. Nach dem amtlichen Stenogramm der Gerichtsverhandlung aktenmäßig dargestellt von Professor Pharos und einer Einleitung von Josef Kohler. Berlin: R. v. Decker, 1918 (Sonderabdruck aus dem «Archiv für Strafrecht und Strafprozess»)",
+  "year": 1918,
+  "url": "https://archive.org/details/derprozessgegend01prin",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive (Университет Дьюка); страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии отстают от листов текста на 1 (с. 157 — изображение n172, лист текста 173). Шрифт — антиква; «ß» сохранено."
  },
  {
   "id": "purishkevich-1924",

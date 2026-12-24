@@ -2100,6 +2100,39 @@
   }
  },
  {
+  "id": "rev-voice-l-7",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1908-01-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Горький, «Мать»: «дрожал и ревел фабричный гудок»",
+  "context": "Роман Горького «Мать» открывается рабочей слободкой у фабрики: гудок, грязь, трубы. В 1908 г. берлинское издательство русских авторов Ладыжникова выпускает второе издание романа.",
+  "excerpt": {
+   "text": "Каждый день над рабочей слободкой, в дымном, масляном воздухе, дрожал и ревел фабричный гудок, и, послушные зову силы пара, из маленьких серых домов суетливо выбегали на улицу, точно испуганные тараканы, угрюмые люди, не успевшие освежить сном свои мускулы. … Угрюмо и строго маячили высокие черные трубы, поднимаясь над слободкой, точно толстые палки.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gorky-mat-1908",
+   "citationDetail": "с. 5 (часть первая, гл. I)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург (роман издан в Берлине, у Ладыжникова)",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "gorky"
+  ]
+ },
+ {
   "id": "rev-voice-c23-1",
   "chapterId": "3-duma",
   "date": {
@@ -2744,6 +2777,81 @@
   "later": true
  },
  {
+  "id": "rev-voice-l-1",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-06-28",
+   "precision": "day"
+  },
+  "regionId": "r-sarajevo",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Потиорек в машине эрцгерцога: «Их Высочества сидели спокойно»",
+  "context": "28 июня 1914 г., Сараево. Глава Боснии фельдцейхмейстер Оскар Потиорек едет в одном автомобиле с эрцгерцогом Францем Фердинандом и герцогиней Гогенберг. Его показание оглашено на суде над участниками покушения.",
+  "excerpt": {
+   "text": "Im selben Augenblicke hörte ich in meiner unmittelbaren Nähe zwei, vielleicht auch drei, vier schwere Schüsse. … Die Detonation der Schüsse war sehr schwach. Ich glaubte, die Schüsse hätten auch diesmal ihr Ziel verfehlt; denn die Hoheiten saßen ruhig aufrecht.",
+   "lang": "de",
+   "translation": {
+    "text": "В тот же миг я услышал совсем рядом два, может быть, три, четыре тяжёлых выстрела. … Звук выстрелов был очень слабым. Я думал, что выстрелы и на этот раз прошли мимо: ведь Их Высочества сидели спокойно и прямо",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "prozess-sarajewo-1918",
+   "citationDetail": "S. 157 («Aussage des Feldzeugmeisters Oskar Potiorek», с. 155–158)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Сараево, поворот с набережной Аппеля на улицу Франца Иосифа",
+   "coord": {
+    "lat": 43.8578,
+    "lng": 18.4289
+   }
+  },
+  "people": [
+   "potiorek",
+   "franz-ferdinand"
+  ]
+ },
+ {
+  "id": "rev-voice-l-3",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-06-29",
+   "precision": "day"
+  },
+  "regionId": "r-sarajevo",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Нью-Йорк о Сараеве: ещё одна «трагическая страница» Габсбургов",
+  "context": "Наутро после убийства передовица «Нью-Йорк трибюн» «Та трагедия в Сараеве» перебирает несчастья Франца Иосифа — Максимилиан в Мексике, Рудольф, императрица Елизавета — и гадает, удержится ли двуединая монархия.",
+  "excerpt": {
+   "text": "Yesterday's double assassination in Sarayevo writes another tragic page in the history of the unfortunate Hapsburg dynasty. … No country in Europe is to-day in such a condition of unstable equilibrium as Austria-Hungary is, and the sudden ending of Archduke Francis Ferdinand's career will make conditions more chaotic than ever.",
+   "lang": "en",
+   "translation": {
+    "text": "Вчерашнее двойное убийство в Сараеве вписывает ещё одну трагическую страницу в историю злосчастной династии Габсбургов. … Ни одна страна Европы не пребывает сегодня в столь шатком равновесии, как Австро-Венгрия, и внезапный конец пути эрцгерцога Франца Фердинанда сделает положение ещё хаотичнее",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "nytribune-1914-06-29",
+   "citationDetail": "p. 8, передовая «That Tragedy at Sarayevo»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Сараево (отклик из Нью-Йорка)",
+   "coord": {
+    "lat": 43.8578,
+    "lng": 18.4289
+   }
+  },
+  "people": [
+   "franz-ferdinand"
+  ]
+ },
+ {
   "id": "rev-voice-k-22",
   "chapterId": "4-war",
   "date": {
@@ -2817,6 +2925,44 @@
    "paleologue",
    "nicholas-ii"
   ]
+ },
+ {
+  "id": "rev-voice-l-2",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-10-01",
+   "precision": "month"
+  },
+  "regionId": "r-sarajevo",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Американка в ратуше Сараева за двенадцать недель до выстрелов",
+  "context": "В марте — апреле 1914 г. Клэр Бенедикт с матерью едет по Далмации, Черногории и Боснии. В Сараеве их вызывают в ратушу, в полицию. Книга «Шесть месяцев» вышла осенью того же года; голос датирован выходом книги.",
+  "excerpt": {
+   "text": "When we entered the fine new Town Hall, from which twelve weeks later the Archduke and his wife went forth to meet their death, we were civilly received by the authorities, several of whom proved to be from Vienna. … They replied that Sarajevo being a fortified town, they must be constantly on their guard against spies.",
+   "lang": "en",
+   "translation": {
+    "text": "Когда мы вошли в прекрасную новую ратушу — ту самую, откуда двенадцать недель спустя эрцгерцог и его жена выехали навстречу смерти, — власти приняли нас учтиво; несколько чиновников оказались из Вены. … Нам ответили, что Сараево — город-крепость и им приходится всё время остерегаться шпионов",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "benedict-1914",
+   "citationDetail": "p. 16",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Сараево, ратуша",
+   "coord": {
+    "lat": 43.859,
+    "lng": 18.4335
+   }
+  },
+  "people": [
+   "benedict-clare"
+  ],
+  "later": true
  },
  {
   "id": "rev-voice-g-19",
@@ -5674,6 +5820,40 @@
   ]
  },
  {
+  "id": "rev-voice-l-6",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-09-01",
+   "precision": "month"
+  },
+  "regionId": "r-boston",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Мертох: «Страна у нас одна — в горе»",
+  "context": "Между записями о похоронах подруги, умершей от «этой странной болезни» (27 сентября), и о страхе перед эпидемией (30 сентября) Мэри Мертох вписывает в дневник четверостишие.",
+  "excerpt": {
+   "text": "There is no north, no south, / No east, no west; / Our country's one, / Bowed down in grief.",
+   "lang": "en",
+   "translation": {
+    "text": "Нет ни севера, ни юга, ни востока, ни запада: страна у нас одна — и она склонилась в горе",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "murtaugh-1918",
+   "citationDetail": "p. 49",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бостон, издательство «Четыре моря» (город автора в дневнике не назван)",
+   "coord": {
+    "lat": 42.3601,
+    "lng": -71.0589
+   }
+  }
+ },
+ {
   "id": "rev-voice-g-17",
   "chapterId": "e1-after",
   "date": {
@@ -5705,6 +5885,40 @@
   "people": [
    "trotsky"
   ]
+ },
+ {
+  "id": "rev-voice-l-5",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-09-30",
+   "precision": "day"
+  },
+  "regionId": "r-boston",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Дневник Мэри Мертох: «смерть повсюду»",
+  "context": "Американка Мэри Мертох ведёт дневник, пока её жених, лейтенант Филип, — во Франции, куда он уплыл летом 1918 г. Осенью 1918 г. в дневнике — «испанская инфлюэнца». Книга вышла в Бостоне в том же году; город, где она жила, в ней не назван.",
+  "excerpt": {
+   "text": "September 30, 1918.—It is Sunday, little book, and I am writing to Lieutenant Philip. I'm most scared to death, afraid to breathe, in fear of this terrible epidemic, for death is everywhere. … That we are living in constant fear of death, not knowing what might happen from day to day?",
+   "lang": "en",
+   "translation": {
+    "text": "30 сентября 1918 г. — Сегодня воскресенье, книжечка, и я пишу лейтенанту Филипу. Я до смерти напугана, боюсь дышать — так страшна эта эпидемия: смерть повсюду. … Что мы живём в постоянном страхе смерти и не знаем, что случится завтра?",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "murtaugh-1918",
+   "citationDetail": "pp. 49–50",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бостон, издательство «Четыре моря» (город автора в дневнике не назван)",
+   "coord": {
+    "lat": 42.3601,
+    "lng": -71.0589
+   }
+  }
  },
  {
   "id": "rev-voice-k-9",
@@ -5904,6 +6118,40 @@
    "coord": {
     "lat": 55.76,
     "lng": 37.601
+   }
+  }
+ },
+ {
+  "id": "rev-voice-l-4",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1920-01-13",
+   "precision": "day"
+  },
+  "regionId": "r-boston",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Здравоохранение Массачусетса об испанке: «этот страшный гость»",
+  "context": "Годовой отчёт Департамента здравоохранения штата Массачусетс за 1919 г., одобренный 13 января 1920 г., оглядывается на «ужасную эпидемию инфлюэнцы» 1918 г.: штат встретил её одним из первых.",
+  "excerpt": {
+   "text": "Massachusetts suffered among the first of the States from the invasion, and with the possible exception of Pennsylvania was more severely afflicted at the beginning than other States. … We know no more about the etiology or means of prevention of this dreadful visitor than we did before its recent world-wide spread.",
+   "lang": "en",
+   "translation": {
+    "text": "Массачусетс одним из первых штатов подвергся нашествию и, кроме разве что Пенсильвании, вначале пострадал тяжелее других. … О причине этого страшного гостя и о средствах уберечься от него мы знаем не больше, чем до его недавнего всемирного распространения",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "mass-health-1919",
+   "citationDetail": "p. 5 (раздел «Disease Prevalence»)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бостон, Департамент здравоохранения штата Массачусетс",
+   "coord": {
+    "lat": 42.3588,
+    "lng": -71.0638
    }
   }
  },

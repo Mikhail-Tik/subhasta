@@ -1,0 +1,275 @@
+{
+ "group": "L",
+ "editions": {
+  "prozess-sarajewo-1918": {
+   "source_type": "archival_doc",
+   "author_or_institution": "«Профессор Фарос» (Pharos), по официальной стенограмме суда в Сараеве; вступ. ст. Й. Колера (Josef Kohler)",
+   "title": "Der Prozess gegen die Attentäter von Sarajewo. Nach dem amtlichen Stenogramm der Gerichtsverhandlung aktenmäßig dargestellt von Professor Pharos und einer Einleitung von Josef Kohler. Berlin: R. v. Decker, 1918 (Sonderabdruck aus dem «Archiv für Strafrecht und Strafprozess»)",
+   "year": 1918,
+   "url": "https://archive.org/details/derprozessgegend01prin",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive (Университет Дьюка); страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии отстают от листов текста на 1 (с. 157 — изображение n172, лист текста 173). Шрифт — антиква; «ß» сохранено."
+  },
+  "benedict-1914": {
+   "source_type": "memoir",
+   "author_or_institution": "К. Бенедикт (Clare Benedict)",
+   "title": "Six Months, March — August, 1914. [Cooperstown, N.Y.: The Arthur H. Crist Co.], 1914",
+   "year": 1914,
+   "url": "https://archive.org/details/sixmonthsmarchau00bene",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive (экземпляр Библиотеки Конгресса, штамп «OCT 15 1914»); страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии отстают от листов текста на 1."
+  },
+  "nytribune-1914-06-29": {
+   "source_type": "archival_doc",
+   "author_or_institution": "New-York Tribune",
+   "title": "New-York Tribune, 29 June 1914, p. 8: передовая статья «That Tragedy at Sarayevo»",
+   "year": 1914,
+   "url": "https://www.loc.gov/resource/sn83030214/1914-06-29/ed-1/?sp=8",
+   "host": "facsimile",
+   "note": "Полоса Chronicling America (Библиотека Конгресса США); выдержка сверена по изображению полосы (фрагмент IIIF)."
+  },
+  "mass-health-1919": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Департамент здравоохранения штата Массачусетс (комиссар Ю. Р. Келли)",
+   "title": "Fifth Annual Report of the State Department of Health of Massachusetts for the Fiscal Year Ending Nov. 30, 1919 (Public Document No. 34). Boston, 1920",
+   "year": 1920,
+   "url": "https://archive.org/details/annualreportofst19181919mass",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive (Бостонская публичная библиотека); страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии отстают от листов текста на 1 (с. 5 — изображение n12, лист текста 13)."
+  },
+  "murtaugh-1918": {
+   "source_type": "memoir",
+   "author_or_institution": "М. Г. Мертох (Mary G. Murtaugh)",
+   "title": "Snatches from a Diary, 1917—1918. Boston: The Four Seas Company, 1918",
+   "year": 1918,
+   "url": "https://archive.org/details/snatchesfromdair00murt",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive (экземпляр Библиотеки Конгресса, штамп «JAN. 13 1919»); страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии отстают от листов текста на 1."
+  },
+  "gorky-mat-1908": {
+   "source_type": "literary_work",
+   "author_or_institution": "М. Горький",
+   "title": "Мать. Второе издание. Berlin: Buchverlag russischer Autoren J. Ladyschnikow, 1908",
+   "year": 1908,
+   "url": "https://archive.org/details/matka00gork",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа (на первой странице текста номер не напечатан и выведен по соседним: лист 20 — «17», лист 34 — «31»), лист копии — в check. Орфография в выдержке осовременена (ѣ, ъ, і)."
+  }
+ },
+ "people": {
+  "potiorek": {
+   "name": "Оскар Потиорек",
+   "full": "Оскар Потиорек (Oskar Potiorek)",
+   "life": "1853–1933"
+  },
+  "franz-ferdinand": {
+   "name": "Франц Фердинанд",
+   "full": "эрцгерцог Франц Фердинанд Австрийский",
+   "life": "1863–1914"
+  },
+  "benedict-clare": {
+   "name": "Клэр Бенедикт",
+   "full": "Клэр Бенедикт (Clare Benedict)",
+   "life": "1870–1961"
+  }
+ },
+ "voices": [
+  {
+   "id": "rev-voice-l-1",
+   "chapter": "4-war",
+   "date_ns": "1914-06-28",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "official",
+   "headline": "Потиорек в машине эрцгерцога: «Их Высочества сидели спокойно»",
+   "context": "28 июня 1914 г., Сараево. Глава Боснии фельдцейхмейстер Оскар Потиорек едет в одном автомобиле с эрцгерцогом Францем Фердинандом и герцогиней Гогенберг. Его показание оглашено на суде над участниками покушения.",
+   "excerpt": {
+    "text": "Im selben Augenblicke hörte ich in meiner unmittelbaren Nähe zwei, vielleicht auch drei, vier schwere Schüsse. … Die Detonation der Schüsse war sehr schwach. Ich glaubte, die Schüsse hätten auch diesmal ihr Ziel verfehlt; denn die Hoheiten saßen ruhig aufrecht.",
+    "lang": "de",
+    "ru": "В тот же миг я услышал совсем рядом два, может быть, три, четыре тяжёлых выстрела. … Звук выстрелов был очень слабым. Я думал, что выстрелы и на этот раз прошли мимо: ведь Их Высочества сидели спокойно и прямо"
+   },
+   "source": "prozess-sarajewo-1918",
+   "citation_detail": "S. 157 («Aussage des Feldzeugmeisters Oskar Potiorek», с. 155–158)",
+   "flag": "V",
+   "people": [
+    "potiorek",
+    "franz-ferdinand"
+   ],
+   "place": {
+    "id": "sarajevo",
+    "name": "Сараево, поворот с набережной Аппеля на улицу Франца Иосифа",
+    "lat": 43.8578,
+    "lng": 18.4289
+   },
+   "check": "Изображение n172 (колонтитул «— 157 —») сверено: абзацы «Bei der Straßenbiegung…» и «Die Schüsse fielen…»; заголовок показания — с. 155 (лист текста 171), в автомобиле «mit Sr. k. u. k. Hoheit dem Erzherzog Thronfolger Franz Ferdinand und Ihrer Hoheit der Herzogin von Hohenberg» — с. 155–156. Пропуск в выдержке (сабли офицеров над стрелявшим) отмечен многоточием. «Schwere» и «sehr schwach» — оба слова Потиорека, как напечатано."
+  },
+  {
+   "id": "rev-voice-l-2",
+   "chapter": "4-war",
+   "date_ns": "1914-10-01",
+   "precision": "month",
+   "later": true,
+   "region": "abroad",
+   "lens": "life",
+   "kind": "witness",
+   "headline": "Американка в ратуше Сараева за двенадцать недель до выстрелов",
+   "context": "В марте — апреле 1914 г. Клэр Бенедикт с матерью едет по Далмации, Черногории и Боснии. В Сараеве их вызывают в ратушу, в полицию. Книга «Шесть месяцев» вышла осенью того же года; голос датирован выходом книги.",
+   "excerpt": {
+    "text": "When we entered the fine new Town Hall, from which twelve weeks later the Archduke and his wife went forth to meet their death, we were civilly received by the authorities, several of whom proved to be from Vienna. … They replied that Sarajevo being a fortified town, they must be constantly on their guard against spies.",
+    "lang": "en",
+    "ru": "Когда мы вошли в прекрасную новую ратушу — ту самую, откуда двенадцать недель спустя эрцгерцог и его жена выехали навстречу смерти, — власти приняли нас учтиво; несколько чиновников оказались из Вены. … Нам ответили, что Сараево — город-крепость и им приходится всё время остерегаться шпионов"
+   },
+   "source": "benedict-1914",
+   "citation_detail": "p. 16",
+   "flag": "V",
+   "people": [
+    "benedict-clare"
+   ],
+   "place": {
+    "id": "sarajevo",
+    "name": "Сараево, ратуша",
+    "lat": 43.859,
+    "lng": 18.4335
+   },
+   "check": "Изображение n17 (внизу «16») сверено от «When we entered the fine new Town Hall» до «…on their guard against spies.»; в тексте поиска это лист 18. Маршрут и месяцы — первая страница текста (лист 5, по распознанному тексту: «to visit Dalmatia, Montenegro and Bosnia during the months of March and April»), «twelve weeks later» повторено на с. 18–19 (набережная, ресторан гостиницы). Выход книги: титул «Copyright 1914», штамп Библиотеки Конгресса «OCT 15 1914» (лист 4) — отсюда дата голоса, месяц, later."
+  },
+  {
+   "id": "rev-voice-l-3",
+   "chapter": "4-war",
+   "date_ns": "1914-06-29",
+   "region": "abroad",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Нью-Йорк о Сараеве: ещё одна «трагическая страница» Габсбургов",
+   "context": "Наутро после убийства передовица «Нью-Йорк трибюн» «Та трагедия в Сараеве» перебирает несчастья Франца Иосифа — Максимилиан в Мексике, Рудольф, императрица Елизавета — и гадает, удержится ли двуединая монархия.",
+   "excerpt": {
+    "text": "Yesterday's double assassination in Sarayevo writes another tragic page in the history of the unfortunate Hapsburg dynasty. … No country in Europe is to-day in such a condition of unstable equilibrium as Austria-Hungary is, and the sudden ending of Archduke Francis Ferdinand's career will make conditions more chaotic than ever.",
+    "lang": "en",
+    "ru": "Вчерашнее двойное убийство в Сараеве вписывает ещё одну трагическую страницу в историю злосчастной династии Габсбургов. … Ни одна страна Европы не пребывает сегодня в столь шатком равновесии, как Австро-Венгрия, и внезапный конец пути эрцгерцога Франца Фердинанда сделает положение ещё хаотичнее"
+   },
+   "source": "nytribune-1914-06-29",
+   "citation_detail": "p. 8, передовая «That Tragedy at Sarayevo»",
+   "flag": "V",
+   "people": [
+    "franz-ferdinand"
+   ],
+   "place": {
+    "id": "sarajevo",
+    "name": "Сараево (отклик из Нью-Йорка)",
+    "lat": 43.8578,
+    "lng": 18.4289
+   },
+   "check": "Полоса 8, два фрагмента IIIF сверены: заголовок «That Tragedy at Sarayevo.» с первой фразой и фраза «No country in Europe is to-day … more chaotic than ever.». Максимилиан, Рудольф и Елизавета — в той же статье по распознанному тексту. Место голоса — Сараево, о котором статья (как стихи Гарди о «Титанике» в K.json); написана в Нью-Йорке."
+  },
+  {
+   "id": "rev-voice-l-4",
+   "chapter": "e1-after",
+   "date_ns": "1920-01-13",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "official",
+   "headline": "Здравоохранение Массачусетса об испанке: «этот страшный гость»",
+   "context": "Годовой отчёт Департамента здравоохранения штата Массачусетс за 1919 г., одобренный 13 января 1920 г., оглядывается на «ужасную эпидемию инфлюэнцы» 1918 г.: штат встретил её одним из первых.",
+   "excerpt": {
+    "text": "Massachusetts suffered among the first of the States from the invasion, and with the possible exception of Pennsylvania was more severely afflicted at the beginning than other States. … We know no more about the etiology or means of prevention of this dreadful visitor than we did before its recent world-wide spread.",
+    "lang": "en",
+    "ru": "Массачусетс одним из первых штатов подвергся нашествию и, кроме разве что Пенсильвании, вначале пострадал тяжелее других. … О причине этого страшного гостя и о средствах уберечься от него мы знаем не больше, чем до его недавнего всемирного распространения"
+   },
+   "source": "mass-health-1919",
+   "citation_detail": "p. 5 (раздел «Disease Prevalence»)",
+   "flag": "V",
+   "place": {
+    "id": "boston",
+    "name": "Бостон, Департамент здравоохранения штата Массачусетс",
+    "lat": 42.3588,
+    "lng": -71.0638
+   },
+   "check": "Изображение n12 (колонтитул «No. 34.] ANNUAL REPORT. 5») сверено от «Massachusetts suffered…» до «…world-wide spread.»; «terrible influenza epidemic» — там же, в первой фразе раздела. Дата: с. 3 (лист текста 11, по распознанному тексту) — «at a meeting of the Public Health Council on Jan. 13, 1920 … it was voted that this report be approved». Финансовый год — до 30 ноября 1919 г. (лист 9)."
+  },
+  {
+   "id": "rev-voice-l-5",
+   "chapter": "e1-after",
+   "date_ns": "1918-09-30",
+   "region": "abroad",
+   "lens": "life",
+   "kind": "witness",
+   "headline": "Дневник Мэри Мертох: «смерть повсюду»",
+   "context": "Американка Мэри Мертох ведёт дневник, пока её жених, лейтенант Филип, — во Франции, куда он уплыл летом 1918 г. Осенью 1918 г. в дневнике — «испанская инфлюэнца». Книга вышла в Бостоне в том же году; город, где она жила, в ней не назван.",
+   "excerpt": {
+    "text": "September 30, 1918.—It is Sunday, little book, and I am writing to Lieutenant Philip. I'm most scared to death, afraid to breathe, in fear of this terrible epidemic, for death is everywhere. … That we are living in constant fear of death, not knowing what might happen from day to day?",
+    "lang": "en",
+    "ru": "30 сентября 1918 г. — Сегодня воскресенье, книжечка, и я пишу лейтенанту Филипу. Я до смерти напугана, боюсь дышать — так страшна эта эпидемия: смерть повсюду. … Что мы живём в постоянном страхе смерти и не знаем, что случится завтра?"
+   },
+   "source": "murtaugh-1918",
+   "citation_detail": "pp. 49–50",
+   "flag": "V",
+   "place": {
+    "id": "boston",
+    "name": "Бостон, издательство «Четыре моря» (город автора в дневнике не назван)",
+    "lat": 42.3601,
+    "lng": -71.0589
+   },
+   "check": "Изображения n52 (колонтитул «49») и n53 («50») сверены: запись от «September 30, 1918.—It is Sunday» до «…from day to day?»; в тексте поиска это листы 53–54. Запись 18 сентября (с. 47–48): «Spanish Influenza», «brought by returning troops». Расхождение: 30 сентября 1918 г. — понедельник, в дневнике «Sunday»; дата голоса — по заголовку записи. Пропуск в выдержке (друзья Филипа, умершие от инфлюэнцы, его письмо) отмечен многоточием."
+  },
+  {
+   "id": "rev-voice-l-6",
+   "chapter": "e1-after",
+   "date_ns": "1918-09-01",
+   "precision": "month",
+   "region": "abroad",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Мертох: «Страна у нас одна — в горе»",
+   "context": "Между записями о похоронах подруги, умершей от «этой странной болезни» (27 сентября), и о страхе перед эпидемией (30 сентября) Мэри Мертох вписывает в дневник четверостишие.",
+   "excerpt": {
+    "text": "There is no north, no south, / No east, no west; / Our country's one, / Bowed down in grief.",
+    "lang": "en",
+    "ru": "Нет ни севера, ни юга, ни востока, ни запада: страна у нас одна — и она склонилась в горе"
+   },
+   "source": "murtaugh-1918",
+   "citation_detail": "p. 49",
+   "flag": "V",
+   "place": {
+    "id": "boston",
+    "name": "Бостон, издательство «Четыре моря» (город автора в дневнике не назван)",
+    "lat": 42.3601,
+    "lng": -71.0589
+   },
+   "check": "Изображение n52 (колонтитул «49») сверено: четверостишие стоит после стихов «Pink Roses» и перед записью 30 сентября. Записи 25 и 27 сентября (с. 48): смерть подруги «in this strange disease», похороны. Своей даты у стихов нет — голос датирован месяцем."
+  },
+  {
+   "id": "rev-voice-l-7",
+   "chapter": "3-duma",
+   "date_ns": "1908-01-01",
+   "precision": "year",
+   "region": "capital",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Горький, «Мать»: «дрожал и ревел фабричный гудок»",
+   "context": "Роман Горького «Мать» открывается рабочей слободкой у фабрики: гудок, грязь, трубы. В 1908 г. берлинское издательство русских авторов Ладыжникова выпускает второе издание романа.",
+   "excerpt": {
+    "text": "Каждый день над рабочей слободкой, в дымном, масляном воздухе, дрожал и ревел фабричный гудок, и, послушные зову силы пара, из маленьких серых домов суетливо выбегали на улицу, точно испуганные тараканы, угрюмые люди, не успевшие освежить сном свои мускулы. … Угрюмо и строго маячили высокие черные трубы, поднимаясь над слободкой, точно толстые палки.",
+    "lang": "ru"
+   },
+   "source": "gorky-mat-1908",
+   "citation_detail": "с. 5 (часть первая, гл. I)",
+   "flag": "V",
+   "people": [
+    "gorky"
+   ],
+   "place": {
+    "name": "Петербург (роман издан в Берлине, у Ладыжникова)",
+    "lat": 59.9343,
+    "lng": 30.3351
+   },
+   "check": "Изображение n8 сверено (номер на странице не напечатан; лист 20 — «— 17 —», лист 34 — «— 31 —», отсюда с. 5); титул (лист 4, по распознанному тексту): «Максимъ Горькій. Мать. Второе изданіе», «Berlin, Buchverlag russischer Autoren J. Ladyschnikow, 1908». Орфография осовременена, «черные» оставлено, как напечатано. У Берлина нет региона «В это же время»: голос поставлен в уже полную петербургскую ячейку главы «Думы и Столыпин» по году издания, как «На дне» (K.json)."
+  }
+ ],
+ "not_found": [
+  "Сараево, 28 июня 1914 г.: мемуаров очевидца самого дня на archive.org и loc.gov не нашлось. «Soldat im alten Österreich» К. Бардольфа (1938, goldatimaltendft0000carl) — только по библиотечной выдаче (HTTP 401), не прочитано; Б. Евтич в «Source Records of the Great War», т. 1 (1923) и «The Great Events of the Great War», т. 1 (1920) не найден; П. Никич-Буллес, А. Морзей — изданий нет. Поэтому свидетель в ячейке «Сараево» — К. Бенедикт, бывшая в городе весной 1914 г.; депеша New-York Tribune 29.06.1914 (с. 1) — газета, то есть документ, а не мемуары, и свидетелем по правилам генератора быть не может.",
+  "Протокол графа Гарраха (Der Prozess…, S. 158) прочитан, но не взят: в книге он лишь пересказан судьёй и повторяет показание Потиорека.",
+  "Испанка: отчёта Департамента здравоохранения Массачусетса за 1918 г. (год до 30 ноября 1918) на archive.org в читаемом виде нет (annualreportmas00unkngoog — HTTP 404 на текст); взят отчёт за 1919 г., который оглядывается на 1918 г.",
+  "Испанка: второго, независимого литературного отклика в Бостоне не нашлось; отклик в ячейке — стихи из того же дневника Мертох (rev-voice-l-6). Британские источники (Ministry of Health, «Report on the Pandemic of Influenza», 1920; «Punch», т. 155, 1918) найдены, но свидетеля-мемуариста в Лондоне осенью 1918 г. не нашлось, и регион «Лондон» в главе «После» не открыт.",
+  "Горький, «Мать»: прижизненное русское издание 1906–1907 гг. (сборники «Знания») на archive.org не найдено; взято второе берлинское издание Ладыжникова, 1908. Запись 20250507_20250507_1610 — издание «Детской литературы» 1985 г., не прижизненное, не взято; matvtoroeizdani00gorkgoog — текст недоступен (HTTP 404/500)."
+ ]
+}
