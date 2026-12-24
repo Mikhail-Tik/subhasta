@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v238 (24 Dec 2026): ChronoGlobe — «Лейпциг» hears the Silesian levy of the armistice** (board N-88, lane «Ядро 1812 и параллели», Claude; code
+  `02c69539`, docs `ef67c98f`). Glinka, July 1813: a house flies ribboned banners because its son is taken for a recruit, «Из этого дома берут в рекруты»; at
+  Neurode «целую седоглавую колонну — 900 инвалидов, служивших еще с Великим Фридрихом» (Письма русского офицера, 1990, p. 205, section «Рекрутский набор
+  в Силезии», between «2 Июля. Альт-Вассер», p. 200, and «8 Июля», p. 206, so the month only; read on page images n201, n206, n207). A voice only. Walk
+  clean on the packed branch; main moved with another lane's code before the push and the branch went on with a plain rebase, so the suite was run again on
+  the merged `02c69539`: 2416 green, the generators change nothing; every budget holds.
 - **U-16, U-17, U-18 (24 Dec 2026): the eight ready routes walked stop by stop; stops in scenes; the door and the way back
   (BOARD lane U; Claude, thread «Режим урока»).** Merge `32152fe1`, docs `5d97e4a8`. `node tools/smooth.mjs --lesson` walks every ready
   route as «Дальше» does (tools/smooth-lesson.mjs): frames, code per frame, long tasks, and a cut detector (one jump from rest
