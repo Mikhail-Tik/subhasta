@@ -69,7 +69,7 @@ export const HUT_FABRIC: FabricPart[] = [
   /* the low door stands open on the night: its leaf turned in, the high threshold */
   bx(DOOR.x0, DOOR.x1, F, F + 0.13, D - 0.02, D + T + 0.02, 'timber', 0x4d3c2d), bx(DOOR.x1 + 0.01, DOOR.x1 + 0.06, F + 0.14, F + DOOR.h, D - 0.86, D - 0.02, 'timber', 0x5a4633), bx(DOOR.x1, DOOR.x1 + 0.075, F + 0.4, F + 0.5, D - 0.84, D - 0.04, 'timber', 0x443426), bx(DOOR.x1, DOOR.x1 + 0.075, F + 1.3, F + 1.4, D - 0.84, D - 0.04, 'timber', 0x443426),
   /* a stove without a chimney's splendour: clay, whitewashed once, black over the mouth; the sleeping boards beside it under the ceiling */
-  bx(OVEN.x0, OVEN.x1, F, F + 0.5, OVEN.z0, OVEN.z1, 'timber', 0x4a3a2c), bx(OVEN.x0, OVEN.x1, F + 0.5, F + OVEN.h, OVEN.z0, OVEN.z1, 'plaster', 0xb3a48e), bx(OVEN.x0, OVEN.x1 + 0.05, F + 0.5, F + 0.56, OVEN.z0 - 0.05, OVEN.z1, 'plaster', 0x94866f), bx(OVEN.x0, OVEN.x1 + 0.04, F + OVEN.h, F + OVEN.h + 0.05, OVEN.z0 - 0.04, OVEN.z1, 'plaster', 0x9c8e78),
+  bx(OVEN.x0, OVEN.x1, F, F + 0.5, OVEN.z0, OVEN.z1, 'timber', 0x4a3a2c), bx(OVEN.x0, OVEN.x1, F + 0.5, F + OVEN.h, OVEN.z0, OVEN.z1, 'plaster', 0xd9cfbd), bx(OVEN.x0, OVEN.x1 + 0.05, F + 0.5, F + 0.56, OVEN.z0 - 0.05, OVEN.z1, 'plaster', 0xc4b8a2), bx(OVEN.x0, OVEN.x1 + 0.04, F + OVEN.h, F + OVEN.h + 0.05, OVEN.z0 - 0.04, OVEN.z1, 'plaster', 0x9c8e78),
   bx(0.35, 0.9, F + OVEN.h + 0.05, F + C, 4.5, 5.05, 'plaster', 0x7d6f5c),
   /* the table of the house under the windows, benches about the red corner */
   bx(TABLE.x - TABLE.w / 2, TABLE.x + TABLE.w / 2, F + TABLE.h - 0.05, F + TABLE.h, TABLE.z - TABLE.d / 2, TABLE.z + TABLE.d / 2, 'oak', 0x6b5039),
