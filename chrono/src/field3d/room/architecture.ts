@@ -104,6 +104,8 @@ const RULES: Record<Style, Rule> = {
   urartian: { plinth: 1.2, steps: 3, storey: 4, bay: 4.5, roof: 'flat', roofMaterial: 'earth', pitch: 0, overhang: 0, head: 'none', pilasters: 0, courses: false, win: [0.16, 0.32], order: 'urartian' },
   'rus-wood': { plinth: 0.35, steps: 1, storey: 3, bay: 2.6, roof: 'gable', roofMaterial: 'shingle', pitch: 0.55, overhang: 0.6, head: 'platband', pilasters: 0, courses: false, win: [0.3, 0.36], order: 'post' },
   'rus-stone': { plinth: 0.7, steps: 2, storey: 4, bay: 3.2, roof: 'hip', roofMaterial: 'shingle', pitch: 0.45, overhang: 0.4, head: 'arch', pilasters: 0, courses: true, win: [0.28, 0.42], order: 'post' },
+  /* 2.22: a stone church of the 11th–13th centuries: see earlyChurch */
+  'rus-early': { plinth: 0.7, steps: 2, storey: 4, bay: 3.2, roof: 'hip', roofMaterial: 'shingle', pitch: 0.45, overhang: 0.4, head: 'arch', pilasters: 0, courses: true, win: [0.28, 0.42], order: 'post' },
   baroque: { plinth: 0.8, steps: 2, storey: 4.6, bay: 3.4, roof: 'hip', roofMaterial: 'roof', pitch: 0.32, overhang: 0.4, head: 'pediment', pilasters: 1, courses: true, win: [0.38, 0.5], order: 'corinthian' },
   tenement: { plinth: 0.7, steps: 1, storey: 3.8, bay: 3, roof: 'hip', roofMaterial: 'roof', pitch: 0.14, overhang: 0.3, head: 'pediment', pilasters: 0, courses: true, win: [0.4, 0.5], order: 'tuscan' },
   manor: { plinth: 0.6, steps: 2, storey: 4, bay: 3.2, roof: 'hip', roofMaterial: 'roof', pitch: 0.3, overhang: 0.5, head: 'hood', pilasters: 2, courses: true, win: [0.38, 0.5], order: 'tuscan' },
@@ -131,6 +133,7 @@ function dressBox(part: FabricPart, kit: Kit): void {
   const d0 = part.dress!, style = d0.style, R = RULES[style];
   const [w, H, d] = part.size;
   const B = new Frame(part.at, part.turn ?? 0);
+  if (style === 'rus-early') return earlyChurch(part, kit, B);
   const wall = part.material, trim = trimOf(wall, style), tw = trimWashed(wall, trim);
   const wood = style === 'rus-wood';
   const skin = wood ? LOG / 2 : 0;                                 // the wall's face stands out of the box by half a log
@@ -245,6 +248,40 @@ function dressBox(part: FabricPart, kit: Kit): void {
 
   /* the porch on the +z face */
   if (d0.porch) porch(kit, B.sub(0, 0, d / 2 + skin), part, style, order, trim, tw, plinthMat, pb, porchFloor, H, roofMat, doorW, doorH);
+}
+
+/** H-18: a stone church of old Rus, before the 14th century: flat pilasters (лопатки) divide the wall, each bay ends in a rounded gable (закомара) and the
+ *  sheet roof lies straight on these vaults; narrow arched slits high in the wall, no surrounds, no panes in frames; a deep stepped portal in the west
+ *  front (+z) in place of a porch. `bays` — of the long side; the short one has three. */
+function earlyChurch(part: FabricPart, kit: Kit, B: Frame): void {
+  const d0 = part.dress!, [w, H, d] = part.size, wall = part.material, long = Math.max(w, d);
+  kit.box(B, 0, 0, 0, w + 0.4, 0.35, d + 0.4, wall);
+  faces(B, w, d, (F, L, i) => {
+    const deep = i % 2 ? w : d, n = L === long ? d0.bays ?? 4 : 3, s = L / n, pw = Math.min(0.9, 0.2 * s);
+    for (let k = 0; k <= n; k++) kit.box(F, clamp(-L / 2 + k * s, -L / 2 + pw / 2 - 0.12, L / 2 - pw / 2 + 0.12), 0, 0, pw, H + 0.05, 0.5, wall);
+    for (let b = 0; b < n; b++) {
+      const cx = -L / 2 + s * (b + 0.5);
+      /* the vault through the church and its gable: a stepped archivolt, the wall of the lunette sunk between, the roof's sheets set back from its edge */
+      if (i < 2) kit.lunette(F, cx, H, -deep / 2, s, deep + 0.5, wall, { seg: 20 });
+      if (i < 2) kit.lunette(F, cx, H + 0.02, -deep / 2, s + 0.22, deep - 0.1, d0.roofMaterial ?? 'roof', { seg: 20, wash: false });
+      kit.lunette(F, cx, H, 0.29, s * 0.78, 0.04, wall, { seg: 18 });
+      /* the slits: one high in every bay, one lower in the bays beside the door and on the long walls */
+      const slit = (y: number, ww: number, wh: number): void => {
+        kit.box(F, cx, y - 0.12, 0.02, ww + 0.5, wh + 0.12, 0.1, wall); kit.lunette(F, cx, y + wh, 0.02, ww + 0.5, 0.1, wall, { seg: 14 });
+        kit.box(F, cx, y, 0.05, ww, wh, 0.1, 'iron', { tint: 0x14120f, wash: false }); kit.lunette(F, cx, y + wh, 0.05, ww, 0.1, 'iron', { seg: 12, tint: 0x14120f, wash: false });
+      };
+      slit(H * 0.64, 0.42, Math.min(2.2, H * 0.17));
+      const mid = n % 2 ? b === (n - 1) / 2 : false;
+      if (!(i === 0 && mid) && H > 8) slit(H * 0.3, 0.38, Math.min(1.8, H * 0.14));
+      /* the portal: three steps inward, the leaf of oak on iron straps, a plain lunette over it */
+      if (i === 0 && mid) {
+        const dh = Math.min(3, H * 0.24), dw = dh * 0.56;
+        for (let k = 2; k >= 0; k--) { const e = dw + 0.35 + k * 0.42; kit.box(F, cx, 0, 0, e, dh, 0.62 - k * 0.13, wall); kit.lunette(F, cx, dh, 0, e, 0.62 - k * 0.13, wall, { seg: 18 }); }
+        kit.box(F, cx, 0.3, 0.3, dw, dh - 0.3, 0.05, 'oak', { wash: false }); for (const y of [0.32, 0.62]) kit.box(F, cx, 0.3 + (dh - 0.3) * y, 0.335, dw * 0.94, 0.07, 0.02, 'iron', { wash: false });
+        kit.box(F, cx, 0, 0.75, dw + 1.6, 0.16, 1.5, 'stone', { wash: false }); kit.box(F, cx, 0.16, 0.45, dw + 0.9, 0.14, 0.9, 'stone', { wash: false });
+      }
+    }
+  });
 }
 
 /** The four faces of a w × d box: front (+z), right (+x), back (−z), left (−x); each frame's z points out of its face. */

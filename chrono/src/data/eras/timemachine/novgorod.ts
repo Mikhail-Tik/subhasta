@@ -36,18 +36,35 @@ const house = (x: number, z: number, w: number, d: number, h: number, floors = 1
   return { kind: 'box', at: [x, 0, z], size: [w, h, d], turn, material: 'log',
     dress: { style: 'rus-wood', floors, bays: 2, roof: 'gable', roofMaterial: 'shingle' } };
 };
+const DARK_SLIT = 0x14120f;
+/** a round apse under its half dome, its narrow window to the east */
+const apse = (x: number, z: number, dia: number, h: number): FabricPart[] => [
+  { kind: 'cylinder', at: [x, 0, z], size: [dia, h, dia], material: 'plaster', tint: 0xe9e0d0 }, { kind: 'cylinder', at: [x, h - 0.25, z], size: [dia + 0.3, 0.25, dia + 0.3], material: 'plaster', tint: 0xe9e0d0 },
+  { kind: 'dome', at: [x, h, z], size: [dia + 0.24, dia * 0.36, dia + 0.24], material: 'roof' },
+  { kind: 'box', at: [x + dia / 2 - 0.02, h * 0.45, z], size: [0.1, h * 0.2, 0.36], material: 'iron', tint: DARK_SLIT },
+];
+/** a drum on the vaults: eight slits between thin half-columns, an arched eave, the helmet of the dome and its cross */
+const drumOf = (x: number, y: number, z: number, d: number, h: number): FabricPart[] => {
+  const round = (n: number, r: number, off: number): { x: number; z: number; turn: number }[] => Array.from({ length: n }, (_, i) => { const a = ((i + off) / n) * Math.PI * 2; return { x: x + Math.sin(a) * r, z: z + Math.cos(a) * r, turn: (a * 180) / Math.PI }; });
+  return [
+    { kind: 'cylinder', at: [x, y, z], size: [d, h, d], material: 'plaster', tint: 0xe9e0d0 }, { kind: 'cylinder', at: [x, y + h - 0.3, z], size: [d + 0.36, 0.3, d + 0.36], material: 'plaster', tint: 0xe9e0d0 },
+    ...round(8, d / 2 - 0.02, 0).map((p): FabricPart => ({ kind: 'box', at: [p.x, y + h - d * 0.85, p.z], size: [d * 0.085, d * 0.62, 0.08], turn: p.turn, material: 'iron', tint: DARK_SLIT })),
+    ...round(8, d / 2, 0.5).map((p): FabricPart => ({ kind: 'cylinder', at: [p.x, y + 1, p.z], size: [d * 0.05, h - 1.3, d * 0.05], material: 'plaster', tint: 0xe9e0d0 })),
+    ...round(16, d / 2 + 0.06, 0).map((p): FabricPart => ({ kind: 'box', at: [p.x, y + h - 0.62, p.z], size: [d * 0.07, 0.34, 0.14], turn: p.turn, material: 'plaster', tint: 0xe9e0d0 })),
+    { kind: 'dome', at: [x, y + h, z], size: [d * 1.12, d * 0.72, d * 1.12], material: 'roof' },
+    { kind: 'cylinder', at: [x, y + h + d * 0.68, z], size: [0.24, d * 0.12, 0.24], material: 'gilt' },
+    { kind: 'box', at: [x, y + h + d * 0.78, z], size: [0.11, d * 0.36, 0.11], material: 'gilt' }, { kind: 'box', at: [x, y + h + d * 0.98, z], size: [0.1, 0.1, d * 0.2], material: 'gilt' },
+  ];
+};
 /** a church of the Torg oriented east: the body (local +z — the west front with its porch), the apse to the east, a drum and a helmet
  *  dome. `l` — length east–west, `w` — width north–south */
 const church = (x: number, z: number, l: number, w: number, h: number, drum: number): FabricPart[] => {
   blocks.push(blockAt(x + 1, z, l + 4, w));
   return [
-    { kind: 'box', at: [x, 0, z], size: [w, h, l], turn: -90, material: 'plaster', tint: 0xefebe1,
-      dress: { style: 'rus-stone', floors: 2, bays: 3, roof: 'hip', roofMaterial: 'shingle', porch: true } },
-    { kind: 'cylinder', at: [x + l / 2 + drum * 0.2, 0, z], size: [drum * 1.1, h * 0.68, drum * 1.1], material: 'plaster', tint: 0xefebe1 },
-    { kind: 'cylinder', at: [x - l * 0.08, h, z], size: [drum, drum * 1.05, drum], material: 'plaster', tint: 0xefebe1 },
-    { kind: 'dome', at: [x - l * 0.08, h + drum * 1.05, z], size: [drum * 1.08, drum * 0.85, drum * 1.08], material: 'roof' },
-    { kind: 'box', at: [x - l * 0.08, h + drum * 1.9, z], size: [0.16, drum * 0.42, 0.16], material: 'gilt' },
-    { kind: 'box', at: [x - l * 0.08, h + drum * 2.18, z], size: [0.16, 0.16, drum * 0.2], material: 'gilt' },
+    { kind: 'box', at: [x, 0, z], size: [w, h, l], turn: -90, material: 'plaster', tint: 0xe9e0d0,
+      dress: { style: 'rus-early', bays: 4, roofMaterial: 'roof' } },
+    ...apse(x + l / 2 + drum * 0.2, z, drum * 1.1, h * 0.72),
+    ...drumOf(x - l * 0.08, h, z, drum, 2.2 + drum * 1.05),
   ];
 };
 /** a fence of pointed logs (частокол) from a to b, `h` high */
@@ -65,6 +82,31 @@ const ROW_TURN = (Math.atan2(LANE.nx, LANE.nz) * 180) / Math.PI;   // the north-
 const lane = (s: number, off: number): [number, number] => [EYE[0] + LANE.dx * s + LANE.nx * off, EYE[1] + LANE.dz * s + LANE.nz * off];
 const STALL_S = [8, 10.3, 12.6, 14.9, 17.2, 21.8, 24.1, 26.4, 28.7, 31];
 
+/* H-18: the outer rows turn their counters to the middle of the Torg; a feast-day crowd before them, in knots between the rows and by the churches (ours) */
+const OUTER: [number, number, number][] = [[-82, 10, 180], [-70, 10, 180], [-58, 10, 180], [-34, 8, 180], [-22, 8, 180], [-82, 44, 0], [-70, 44, 0], [-58, 44, 0], [-34, 46, 0], [-22, 46, 0], [-2, 46, 0], [-4, 8, 180]];
+const CARTS: [number, number, number][] = [[-47, 13, 100], [-74, 37, 265], [-13.5, 33, 20], [-93, 16, 200], [10, 30, 130], [-28, -14, 70]];
+const inShafts = ([x, z, t]: [number, number, number]): [number, number, number] => [x - Math.sin((t * Math.PI) / 180) * 2.05, z - Math.cos((t * Math.PI) / 180) * 2.05, t];
+const CROWD: [number, number, number][] = (() => {
+  const wh = (n: number): number => { const v = Math.sin(n * 91.7 + 2.3) * 43758.5453; return v - Math.floor(v); }, D = 180 / Math.PI, out: [number, number, number][] = [];
+  /* the ways of those who walk are kept clear */
+  const ways: [number, number][][] = [[[-100, 28], [-30, 28]], [[-40, -50], [-12, 20], [-14, 80]], [[-80, 126], [-70, 60], [-60, 4]], [lane(-1, 1.2), lane(40, 1.2)], [lane(-1, -1.6), lane(40, -1.6)]];
+  const off = (x: number, z: number): number => Math.min(...ways.flatMap((w) => w.slice(1).map((b, i) => { const [ax, az] = w[i]!, dx = b[0] - ax, dz = b[1] - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - ax - t * dx, z - az - t * dz); })));
+  const put = (x: number, z: number, tx: number, tz: number, k: number): void => { if (off(x, z) > 1.1 && !out.some(([a, b]) => Math.hypot(a - x, b - z) < 0.62)) out.push([Math.round(x * 100) / 100, Math.round(z * 100) / 100, Math.round(Math.atan2(-(tx - x), -(tz - z)) * D + (wh(k) - 0.5) * 36)]); };
+  const lived = new Set(['1:8', '1:12.6', '1:17.2', '1:26.4', '-1:10.3', '-1:14.9', '-1:21.8', '-1:28.7']);
+  const rows: [number, number, number, boolean][] = [...OUTER.map(([x, z, t]): [number, number, number, boolean] => [x, z, t, false]),
+    ...[1, -1].flatMap((side) => STALL_S.map((q): [number, number, number, boolean] => [...lane(q, side * 6), side > 0 ? ROW_TURN : ROW_TURN + 180, lived.has(`${side}:${q}`)]))];
+  rows.forEach(([x, z, t, own], i) => {
+    const c = Math.cos(t / D), n = Math.sin(t / D), to = (a: number, b: number): [number, number] => [x + a * c + b * n, z - a * n + b * c];
+    if (!own) put(...to((wh(i) - 0.5) * 0.7, 0.86), ...to(0, -3), i);
+    /* the buyers: one to three, elbow to elbow or a step behind (z < 0 is the counter's front) */
+    for (let k = 0, m = own ? 1 : 1 + Math.floor(wh(i + 40) * 2.99); k < m; k++) put(...to(-0.75 + k * 0.78 + 0.2 * wh(i * 3 + k), -1.12 - 0.5 * wh(i * 5 + k)), ...to(0, 0), i * 7 + k);
+  });
+  /* knots of two to five: news from the river, a bargain, kin met on the feast day */
+  for (const [x, z, m] of [[-50, 20, 4], [-38, 33, 3], [-27, 18, 3], [-20, 30, 5], [-66, 33, 3], [-78, 21, 2], [-88, 41, 4], [-6, 26, 3], [4, 16, 4], [-45, 40, 3], [8, 52, 3], [14, 53, 2], [-46, 62, 4], [-52, 74, 2], [18, -4, 4], [22, 2, 3], [20, -19, 2], [-36, -24, 5], [-44, -21, 3], [-30, -29, 3], [-96, -58, 3], [-80, 95, 2], [-9, 58, 3]] as const)
+    for (let k = 0; k < m; k++) { const a = (k / m) * Math.PI * 2 + wh(x + z) * 6, d = 0.55 + 0.13 * m; put(x + Math.sin(a) * d, z + Math.cos(a) * d, x, z, x * 3 + k); }
+  return out;
+})();
+
 const fabric: FabricPart[] = [
   /* the ground of the Trade Side, the far (Sofia) bank, the river's bed; sand along the water */
   { kind: 'box', at: [150, -3, 0], size: [510, 3, 1600], material: 'earth' },
@@ -74,15 +116,9 @@ const fabric: FabricPart[] = [
 
   /* St Nicholas Cathedral of Yaroslav's Court: the body, three apses to the east, one drum with its helmet (see gaps: the top of 1270
      is not established), a gilt cross */
-  { kind: 'box', at: [CATH.x, 0, CATH.z], size: [16, 16, 23], turn: -90, material: 'plaster', tint: 0xf0ede4,
-    dress: { style: 'rus-stone', floors: 2, bays: 4, roof: 'hip', roofMaterial: 'shingle', porch: true } },
-  { kind: 'cylinder', at: [CATH.x + 12, 0, CATH.z], size: [8, 11, 8], material: 'plaster', tint: 0xf0ede4 },
-  { kind: 'cylinder', at: [CATH.x + 12, 0, CATH.z - 5.6], size: [4.6, 8.6, 4.6], material: 'plaster', tint: 0xf0ede4 },
-  { kind: 'cylinder', at: [CATH.x + 12, 0, CATH.z + 5.6], size: [4.6, 8.6, 4.6], material: 'plaster', tint: 0xf0ede4 },
-  { kind: 'cylinder', at: [CATH.x - 2, 16, CATH.z], size: [7, 7, 7], material: 'plaster', tint: 0xf0ede4 },
-  { kind: 'dome', at: [CATH.x - 2, 23, CATH.z], size: [7.6, 5.6, 7.6], material: 'roof' },
-  { kind: 'box', at: [CATH.x - 2, 28.5, CATH.z], size: [0.2, 3.2, 0.2], material: 'gilt' },
-  { kind: 'box', at: [CATH.x - 2, 30.4, CATH.z], size: [0.2, 0.2, 1.5], material: 'gilt' },
+  { kind: 'box', at: [CATH.x, 0, CATH.z], size: [16, 15, 23], turn: -90, material: 'plaster', tint: 0xe9e0d0, dress: { style: 'rus-early', bays: 4, roofMaterial: 'roof' } },
+  ...apse(CATH.x + 12, CATH.z, 7.4, 12.4), ...apse(CATH.x + 11.6, CATH.z - 5.6, 4.4, 9.4), ...apse(CATH.x + 11.6, CATH.z + 5.6, 4.4, 9.4),
+  ...drumOf(CATH.x - 2, 15, CATH.z, 7, 9.6),
 
   /* the churches of the Torg: St John the Baptist on Opoki (the merchants' church, its scales) and St Paraskeva */
   ...church(20, 62, 14, 10, 12, 4.5),
@@ -200,7 +236,7 @@ export const novgorod: RoomScene = {
       at('ngb7', 'с. 7—8'), at('ngb1', 'с. 5, 64')),
     reconstructed: [
       'План Торга, места собора, церквей, веча, Петрова и Готского дворов и моста — приблизительные, по общему описанию (Лукин, 2024; НГБ VII, с. 8): обмерного плана при проверке не прочитали.',
-      'Никольский собор: размеры (23 × 16 м, высота стен 16 м), одна глава, побелка стен, тёсовая кровля — допущение. Роспись XII века на известковой штукатурке — по Е. Я. Зубавичус (2026) и Е. Ю. Терещенко и др. (2025).',
+      'Никольский собор: размеры (23 × 16 м, высота стен 15 м до закомар), одна глава, побелка; кровля прямо по закомарам, узкие окна-щели, лопатки и уступчатый портал взяты по общему типу каменных храмов домонгольского времени — допущение. Роспись XII века на известковой штукатурке — по Е. Я. Зубавичус (2026) и Е. Ю. Терещенко и др. (2025).',
       'Церкви Иоанна на Опоках и Параскевы Пятницы названы на Торгу у П. В. Лукина (2024); их облик, размеры и места — допущение.',
       'Ширина Волхова у Торга (200 м) и Великий мост на клетях-ряжах с перилами — допущение; мост у Торга существует с 970-х годов (А. Е. Мусин, 2020).',
       'Детинец показан валом со стеной из брёвен и башнями; Софийский собор с пятью главами — по общему облику, при проверке по изданию не сверен.',
@@ -414,19 +450,25 @@ export const novgorod: RoomScene = {
       note: ours('Кусты у заборов.', 'Допущение.') },
   ],
   clutter: [
-    { kind: 'stall', at: [[-82, 10, 0], [-70, 10, 0], [-58, 10, 0], [-34, 8, 0], [-22, 8, 0], [-82, 44, 180], [-70, 44, 180], [-58, 44, 180], [-34, 46, 180], [-22, 46, 180], [-2, 46, 180], [-4, 8, 0]],
+    { kind: 'stall', at: OUTER,
       stall: { goods: ['fish', 'crocks', 'greens', 'furs', 'bread', 'fish', 'cloth', 'greens', 'crocks', 'furs', 'bread'], roof: 'planks' },
       note: ours('Торговые ряды.', 'На Торгу — торговая инфраструктура, лавки (П. В. Лукин, 2024). Хлеб, мясо и рыбу «по търгу» летопись называет под 1228 годом (Е. М. Райчинец, 2026, с. 107), соль и рыбу — счёт на бересте № 349. Остальной товар, число и вид лавок — допущение.', at('lukin2024', 'аннотация', 'S'), at('raychinets2026', 'с. 107'), at('dnd2', 'В 19, с. 491')) },
     { kind: 'stall', at: [1, -1].flatMap((side) => STALL_S.map((s): [number, number, number] => [...lane(s, side * 6), side > 0 ? ROW_TURN : ROW_TURN + 180])),
       stall: { goods: ['bread', 'fish', 'greens', 'furs', 'crocks', 'cloth', 'fish'], roof: 'planks' },
       note: ours('Сомкнутый ряд лавок у входа на Торг.', 'Торговые ряды на Торгу — П. В. Лукин (2024); хлеб и рыба на торгу — летопись под 1228 годом (Е. М. Райчинец, 2026, с. 107). Число рядов, их вид, место и остальной товар — допущение.', at('lukin2024', 'аннотация', 'S'), at('raychinets2026', 'с. 107')) },
+    { kind: 'stander', at: CROWD,
+      note: ours('Горожане и приезжие на Торгу в Петров день.', 'На Торгу сходились новгородцы и иноземцы (П. В. Лукин, 2022, 2024). Сколько людей было на нём в праздник, кто где стоял и как был одет, источники не говорят: число, места и одежда — допущение по фигурам сцены.', at('lukin2022', 'аннотация', 'S'), at('lukin2024', 'аннотация', 'S')) },
+    { kind: 'cart', at: CARTS,
+      note: ours('Телеги с товаром.', 'Товар на Торг везли и рекой, и по улицам; телеги, их вид и места — допущение.') },
+    { kind: 'horse', at: CARTS.map(inShafts),
+      note: ours('Лошади в оглоблях.', 'Масти, упряжь и места — допущение.') },
     { kind: 'boat', at: [[-127, 20.6, 90, -0.95], [-125, 49.4, 90, -0.95], [-150, 8, 10, -0.95], [-140, 74, 170, -0.95], [-176, -40, 0, -0.95]],
       note: ours('Речные лодки у пристани.', 'Волхов — путь из Ильменя к Ладоге (ПВЛ; Е. Тянина, 2022); тип лодок — допущение. Морских коггов у пристани нет (см. «Чего нет»).', at('tianina2022', 'аннотация', 'S')) },
     { kind: 'jetty', at: [[-110, 74, 90], [-110, 112, 90]],
       note: ours('Мостки для лодок.', 'Допущение.') },
-    { kind: 'barrel', at: [[-104, 28], [-103, 31], [-106, 44], [-16, 36], [-79.6, 10.4], [92, -92], [-72, 134]],
+    { kind: 'barrel', at: [[-68, 11.2], [-32, 9.2], [-31.2, 9.6], [-56, 42.8], [-20, 44.8], [-19.3, 45.3], [0, 44.6], [-104, 28], [-103, 31], [-106, 44], [-16, 36], [-79.6, 10.4], [92, -92], [-72, 134]],
       note: ours('Бочки с солью и рыбой.', 'Соль и рыба в счёте на бересте № 349 (ДНД², В 19); бочки — допущение.', at('dnd2', 'В 19, с. 491')) },
-    { kind: 'sack', at: [[-108, 34], [-107, 35.5], [-101, 42], [-64, 40], [-52, 12]],
+    { kind: 'sack', at: [[-46.2, 15.2], [-45.4, 15.6], [-45.9, 16.3], [-73.4, 35], [-72.6, 34.8], [-12.2, 34.6], [-11.8, 35.4], [-91.8, 18], [-108, 34], [-107, 35.5], [-101, 42], [-64, 40], [-52, 12]],
       note: ours('Мешки с товаром.', 'Допущение.') },
     { kind: 'crate', at: [[-115, 38], [-116, 36.5], [-28, 42], [100, -96]],
       note: ours('Короба с товаром.', 'Допущение.') },
