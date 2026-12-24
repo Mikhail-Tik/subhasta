@@ -387,6 +387,7 @@
    "tilsit",
    "finland",
    "eve",
+   "neman",
    "smolensk",
    "borodino",
    "moscow",
@@ -455,6 +456,16 @@
      "coord": {
       "lat": 56.129,
       "lng": 40.4066
+     }
+    }
+   },
+   {
+    "chapterId": "neman",
+    "place": {
+     "name": "Херсон",
+     "coord": {
+      "lat": 46.6354,
+      "lng": 32.6169
      }
     }
    },
