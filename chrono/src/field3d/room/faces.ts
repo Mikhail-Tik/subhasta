@@ -9,7 +9,7 @@ import type { Face } from './figure';
 
 export interface HeadSource { q: Float32Array; tint: Float32Array; eyes: number[][]; eyeR: number; mouth: number }
 
-const bytes = (b64: string): Uint8Array => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+const bytes = (b64: string): Uint8Array => { const t = atob(b64), out = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) out[i] = t.charCodeAt(i); return out; };
 interface Trait { i: Uint16Array; d: Int8Array; scale: number; eyes: number[] }
 let made: { base: Float32Array; age: Float32Array; heavy: Float32Array; traits: Map<string, Trait>; tris: Uint16Array; nb: Int32Array[] } | null = null;
 function tables(): NonNullable<typeof made> {
@@ -22,14 +22,22 @@ function tables(): NonNullable<typeof made> {
     traits.set(name, { i: new Uint16Array(bi.buffer, bi.byteOffset, bi.byteLength / 2), d: new Int8Array(bd.buffer, bd.byteOffset, bd.byteLength), scale: t.scale, eyes: t.eyes });
   }
   const tb = bytes(heads.tris), tris = new Uint16Array(tb.buffer, tb.byteOffset, tb.byteLength / 2), n = base.length / 3;
-  const sets = Array.from({ length: n }, () => new Set<number>());
-  for (let t = 0; t < tris.length; t += 3) for (const [a, b] of [[tris[t]!, tris[t + 1]!], [tris[t + 1]!, tris[t + 2]!], [tris[t + 2]!, tris[t]!]] as const) { sets[a]!.add(b); sets[b]!.add(a); }
-  /* the rim of the neck (edges of one triangle only) is kept where it is when the head is smoothed */
-  const edges = new Map<number, number>();
-  for (let t = 0; t < tris.length; t += 3) for (const [a, b] of [[tris[t]!, tris[t + 1]!], [tris[t + 1]!, tris[t + 2]!], [tris[t + 2]!, tris[t]!]] as const) { const k = Math.min(a, b) * 65536 + Math.max(a, b); edges.set(k, (edges.get(k) ?? 0) + 1); }
-  const rim = new Set<number>();
-  for (const [k, c] of edges) if (c === 1) { rim.add(Math.floor(k / 65536)); rim.add(k % 65536); }
-  const nb = sets.map((s, i) => (rim.has(i) ? new Int32Array(0) : Int32Array.from(s)));
+  /* each point's neighbours, once each, from the edges sorted; the rim of the neck (edges of one triangle only) is kept where it is when
+     the head is smoothed (P-13: typed arrays, about ten times as quick as sets) */
+  const keys = new Uint32Array(tris.length);
+  for (let t = 0; t < tris.length; t += 3) for (let e = 0; e < 3; e++) { const a = tris[t + e]!, b = tris[t + ((e + 1) % 3)]!; keys[t + e] = a < b ? a * 65536 + b : b * 65536 + a; }
+  keys.sort();
+  const rim = new Uint8Array(n), deg = new Int32Array(n + 1), once: number[] = [];
+  for (let i = 0; i < keys.length; ) {
+    let j = i + 1; while (j < keys.length && keys[j] === keys[i]) j++;
+    const a = Math.floor(keys[i]! / 65536), b = keys[i]! % 65536;
+    if (j - i === 1) rim[a] = rim[b] = 1;
+    once.push(a, b); deg[a + 1]!++; deg[b + 1]!++; i = j;
+  }
+  for (let i = 0; i < n; i++) deg[i + 1]! += deg[i]!;
+  const flat = new Int32Array(deg[n]!), fill = deg.slice(0, n);
+  for (let e = 0; e < once.length; e += 2) { const a = once[e]!, b = once[e + 1]!; flat[fill[a]!++] = b; flat[fill[b]!++] = a; }
+  const none = new Int32Array(0), nb = Array.from({ length: n }, (_, i) => (rim[i] ? none : flat.subarray(deg[i]!, deg[i + 1]!)));
   made = { base, age: dense(data.age), heavy: dense(data.heavy), traits, tris, nb };
   return made;
 }
@@ -117,20 +125,23 @@ function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: nu
     const a = 3 * tris[t]!, b = 3 * tris[t + 1]!, c = 3 * tris[t + 2]!;
     const ux = q[b]! - q[a]!, uy = q[b + 1]! - q[a + 1]!, uz = q[b + 2]! - q[a + 2]!, vx = q[c]! - q[a]!, vy = q[c + 1]! - q[a + 1]!, vz = q[c + 2]! - q[a + 2]!;
     const cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
-    for (const o of [a, b, c]) { N[o] += cx; N[o + 1] += cy; N[o + 2] += cz; }
+    N[a] += cx; N[a + 1] += cy; N[a + 2] += cz; N[b] += cx; N[b + 1] += cy; N[b + 2] += cz; N[c] += cx; N[c + 1] += cy; N[c + 2] += cz;
   }
-  const front = new Map<number, number>(), key = (x: number, y: number): number => (Math.round(x / 0.002) + 500) * 1000 + Math.round(y / 0.002) + 500;
-  for (let i = 0; i < n; i++) { const k = key(q[3 * i]!, q[3 * i + 1]!); front.set(k, Math.min(front.get(k) ?? 1, q[3 * i + 2]!)); }
-  const frontAt = (x: number, y: number): number => { let b = 1; for (const dx of [-0.002, 0, 0.002]) for (const dy of [-0.002, 0, 0.002]) b = Math.min(b, front.get(key(x + dx, y + dy)) ?? 1); return b; };
+  /* the foremost point over each cell of 2 mm (a grid with a cell to spare round it) */
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (let i = 0; i < n; i++) { const ix = Math.round(q[3 * i]! / 0.002), iy = Math.round(q[3 * i + 1]! / 0.002); x0 = Math.min(x0, ix); x1 = Math.max(x1, ix); y0 = Math.min(y0, iy); y1 = Math.max(y1, iy); }
+  const W = x1 - x0 + 3, front = new Float32Array(W * (y1 - y0 + 3)).fill(1), cell = (x: number, y: number): number => (Math.round(x / 0.002) - x0 + 1) + W * (Math.round(y / 0.002) - y0 + 1);
+  for (let i = 0; i < n; i++) { const k = cell(q[3 * i]!, q[3 * i + 1]!); front[k] = Math.min(front[k]!, q[3 * i + 2]!); }
+  const frontAt = (x: number, y: number): number => { const k = cell(x, y); let b = 1; for (let dy = -W; dy <= W; dy += W) for (let dx = -1; dx <= 1; dx++) b = Math.min(b, front[k + dy + dx]!); return b; };
   let noseY = mouthY + 0.035;
   { let nz = 1; for (let i = 0; i < n; i++) if (Math.abs(q[3 * i]!) < 0.004 && q[3 * i + 2]! < nz) { nz = q[3 * i + 2]!; noseY = q[3 * i + 1]!; } }
   for (let i = 0; i < n; i++) {
-    const x = q[3 * i]!, y = q[3 * i + 1]!, z = q[3 * i + 2]!, nl = Math.hypot(N[3 * i]!, N[3 * i + 1]!, N[3 * i + 2]!) || 1, nz = N[3 * i + 2]! / nl;
+    const x = q[3 * i]!, y = q[3 * i + 1]!, z = q[3 * i + 2]!, nl = Math.sqrt(N[3 * i]! ** 2 + N[3 * i + 1]! ** 2 + N[3 * i + 2]! ** 2) || 1, nz = N[3 * i + 2]! / nl;
     let concave = 0;
     const list = nb[i]!;
     if (list.length) {
       let mx = 0, my = 0, mz = 0, el = 0;
-      for (const j of list) { mx += q[3 * j]!; my += q[3 * j + 1]!; mz += q[3 * j + 2]!; el += Math.hypot(q[3 * j]! - x, q[3 * j + 1]! - y, q[3 * j + 2]! - z); }
+      for (const j of list) { mx += q[3 * j]!; my += q[3 * j + 1]!; mz += q[3 * j + 2]!; const ex = q[3 * j]! - x, ey = q[3 * j + 1]! - y, ez = q[3 * j + 2]! - z; el += Math.sqrt(ex * ex + ey * ey + ez * ez); }
       const m = 1 / list.length;
       concave = ((mx * m - x) * N[3 * i]! + (my * m - y) * N[3 * i + 1]! + (mz * m - z) * N[3 * i + 2]!) / nl / Math.max(1e-4, el * m);
     }

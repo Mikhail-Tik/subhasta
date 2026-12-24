@@ -42,6 +42,9 @@ tiles.forEach(({ w, i, yaw }, k) => {
   cam.position.set(aim.x - Math.sin(yaw) * d, aim.y + (view === 'face' ? 0.02 : 0.08), aim.z - Math.cos(yaw) * d);
   cam.lookAt(aim);
   renderer.setViewport(c * tw, H - (r + 1) * th, tw, th); renderer.setScissor(c * tw, H - (r + 1) * th, tw, th);
+  /* P-13: the detailed heads are drawn for those nearest to the eye: the eye is read as the people are drawn, then chosen by */
+  if (k === 0) people.fineNow();
+  renderer.render(scene, cam); people.update(2.0, space, new Set());
   renderer.render(scene, cam);
 });
 document.body.dataset.ready = '1';

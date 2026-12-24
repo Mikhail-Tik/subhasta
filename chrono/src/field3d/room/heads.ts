@@ -10,8 +10,17 @@ import { faceSource, type HeadSource } from './faces';
 
 interface Baked { pos: string; tint: string; eyes: number[][]; eyeR: number; mouth: number; nose: number[]; basis: string }
 const PEOPLE = data.people as Record<string, Baked>;
-const raw = (b64: string): Uint8Array => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-let tris: Uint16Array | null = null;
+const raw = (b64: string): Uint8Array => { const t = atob(b64), out = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) out[i] = t.charCodeAt(i); return out; };
+let tris: Uint16Array | null = null, rimPoints: Int32Array | null = null;
+/** the points of the mesh's edges (of one triangle only): the neck's cut, and the rims of the sockets */
+const rimOf = (): Int32Array => {
+  if (rimPoints) return rimPoints;
+  const T = trisOf(), count = new Map<number, number>();
+  for (let t = 0; t < T.length; t += 3) for (let e = 0; e < 3; e++) { const a = T[t + e]!, c = T[t + ((e + 1) % 3)]!, key = Math.min(a, c) * 65536 + Math.max(a, c); count.set(key, (count.get(key) ?? 0) + 1); }
+  const out = new Set<number>();
+  for (const [key, c] of count) if (c === 1) { out.add(Math.floor(key / 65536)); out.add(key % 65536); }
+  return (rimPoints = Int32Array.from(out));
+};
 const trisOf = (): Uint16Array => { if (!tris) { const b = raw(data.tris); tris = new Uint16Array(b.buffer, b.byteOffset, b.byteLength / 2); } return tris; };
 
 let on = true;
@@ -85,6 +94,12 @@ function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
   const k = 1, kx = 1 + 0.3 * ((face.wide ?? 1) - 1), sk = skullOf(face), long = face.long;
   const P = new Float32Array(3 * n), tint = new Float32Array(3 * n), lip = new Float32Array(n), lipZ = new Float32Array(n);
   const mouthY = b.mouth, cx = 0, cy = 0.012, cz = 0.002;
+  /* P-13: the neck's cut edge: on one who stands straight it ends just above the collar's top, in teeth; the neck under the jaw is drawn
+     down so that its whole edge is inside the collar (the lowest 3 cm above the collar stretched) */
+  const rim = rimOf(), STRETCH_TOP = COLLAR_TOP + 0.03;
+  let rimTop = -Infinity;
+  for (const i of rim) if (b.q[3 * i + 1]! < -0.07) rimTop = Math.max(rimTop, HEAD_Y + mid.y + b.q[3 * i + 1]! * k);
+  const stretch = rimTop < STRETCH_TOP ? Math.max(1, (STRETCH_TOP - (COLLAR_TOP - 0.008)) / (STRETCH_TOP - rimTop)) : 1;
   for (let i = 0; i < n; i++) {
     const mx = b.q[3 * i]!, my = b.q[3 * i + 1]!, mz = b.q[3 * i + 2]!;
     let x = mid.x + mx * k * kx, y = mid.y + my * k, z = mid.z + mz * k;
@@ -93,15 +108,16 @@ function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
     const cover = Math.max(S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045)) * (1 - ear);
     if (cover > 0) {
       /* where the ray from the head's middle through the point leaves our skull */
-      const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.hypot(dx, dy, dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
+      const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
       let lo = 0, hi = 0.2;
-      for (let it = 0; it < 22; it++) {
+      for (let it = 0; it < 15; it++) {   // 0.2 m halved 15 times: 6 µm
         const t = (lo + hi) / 2, px = cx + ux * t, py = cy + uy * t, pz = cz + uz * t;
-        if (Math.hypot(px, pz) < reach(sk, py / long, Math.atan2(pz, px))) lo = t; else hi = t;
+        if (Math.sqrt(px * px + pz * pz) < reach(sk, py / long, Math.atan2(pz, px))) lo = t; else hi = t;
       }
       const t = lo - 0.0004;
       x += (cx + ux * t - x) * cover; y += (cy + uy * t - y) * cover; z += (cz + uz * t - z) * cover;
     }
+    if (stretch > 1 && HEAD_Y + y < STRETCH_TOP) y = STRETCH_TOP - HEAD_Y - (STRETCH_TOP - HEAD_Y - y) * stretch;
     /* the neck goes into the collar: below the collar's top (after the head is let down into it, people.ts) inside its ring */
     const abs = HEAD_Y + y, down = abs - drop * S(abs, 1.43, 1.51), dz = z - 0.012, rn = Math.hypot(x, dz / 0.92);
     /* as thin there as our own neck is (people.ts), which keeps inside a collar when the figure stoops and the head bows: all round below
@@ -141,13 +157,12 @@ function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
   const TT = trisOf(), lipTris: number[] = [], restTris: number[] = [];
   for (let t = 0; t < TT.length; t += 3) (lip[TT[t]!]! > 0 || lip[TT[t + 1]!]! > 0 || lip[TT[t + 2]!]! > 0 ? lipTris : restTris).push(TT[t]!, TT[t + 1]!, TT[t + 2]!);
   const pieceOf = (list: number[]): { g: THREE.BufferGeometry; at: number[] } => {
-    const map = new Map<number, number>(), at: number[] = [];
-    for (const v of list) if (!map.has(v)) { map.set(v, at.length); at.push(v); }
-    const g = new THREE.BufferGeometry(), N = whole.getAttribute('normal') as THREE.BufferAttribute;
-    g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(at.flatMap((v) => [P[3 * v]!, P[3 * v + 1]!, P[3 * v + 2]!])), 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(at.flatMap((v) => [N.getX(v), N.getY(v), N.getZ(v)])), 3));
-    g.setAttribute('tint', new THREE.BufferAttribute(Float32Array.from(at.flatMap((v) => [tint[3 * v]!, tint[3 * v + 1]!, tint[3 * v + 2]!])), 3));
-    g.setIndex(list.map((v) => map.get(v)!));
+    const map = new Int32Array(n).fill(-1), at: number[] = [];
+    for (const v of list) if (map[v]! < 0) { map[v] = at.length; at.push(v); }
+    const g = new THREE.BufferGeometry(), N = whole.getAttribute('normal').array as Float32Array, m = at.length, pos = new Float32Array(3 * m), nor = new Float32Array(3 * m), ti = new Float32Array(3 * m);
+    for (let j = 0; j < m; j++) for (let c = 0; c < 3; c++) { const o = 3 * at[j]! + c; pos[3 * j + c] = P[o]!; nor[3 * j + c] = N[o]!; ti[3 * j + c] = tint[o]!; }
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('tint', new THREE.BufferAttribute(ti, 3));
+    g.setIndex(new THREE.BufferAttribute(Uint32Array.from(list, (v) => map[v]!), 1));
     return { g, at };
   };
   const rest = pieceOf(restTris), mouthPiece = pieceOf(lipTris), skin = rest.g, jaw = mouthPiece.g;
@@ -189,9 +204,16 @@ function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
   /* (a copy: the skin's own points are scaled and moved onto the figure once it is laid on) */
   const T = trisOf(), near: number[] = [], Q = P.slice();
   for (let t = 0; t < T.length; t += 3) { const a = T[t]!, c = T[t + 1]!, d = T[t + 2]!; if (Q[3 * a + 2]! < mid.z + 0.02 && Q[3 * a + 1]! > mid.y - 0.015) near.push(a, c, d); }
+  /* the front triangles by cells of 4 mm, each in every cell its box touches */
+  const CELL = 0.004, bins = new Map<number, number[]>(), binOf = (ix: number, iy: number): number => (ix + 1000) * 2000 + iy + 1000;
+  for (let t = 0; t < near.length; t += 3) {
+    const a = 3 * near[t]!, c = 3 * near[t + 1]!, d = 3 * near[t + 2]!;
+    const ix0 = Math.floor(Math.min(Q[a]!, Q[c]!, Q[d]!) / CELL), ix1 = Math.floor(Math.max(Q[a]!, Q[c]!, Q[d]!) / CELL), iy0 = Math.floor(Math.min(Q[a + 1]!, Q[c + 1]!, Q[d + 1]!) / CELL), iy1 = Math.floor(Math.max(Q[a + 1]!, Q[c + 1]!, Q[d + 1]!) / CELL);
+    for (let ix = ix0; ix <= ix1; ix++) for (let iy = iy0; iy <= iy1; iy++) { const k = binOf(ix, iy); let l = bins.get(k); if (!l) bins.set(k, (l = [])); l.push(t); }
+  }
   const faceZ = (x: number, y: number): number => {
     let best = Infinity;
-    for (let t = 0; t < near.length; t += 3) {
+    for (const t of bins.get(binOf(Math.floor(x / CELL), Math.floor(y / CELL))) ?? []) {
       const a = 3 * near[t]!, c = 3 * near[t + 1]!, d = 3 * near[t + 2]!;
       const x1 = Q[a]!, y1 = Q[a + 1]!, x2 = Q[c]!, y2 = Q[c + 1]!, x3 = Q[d]!, y3 = Q[d + 1]!;
       const den = (y2 - y3) * (x1 - x3) + (x3 - x2) * (y1 - y3);
