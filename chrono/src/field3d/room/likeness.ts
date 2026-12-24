@@ -339,6 +339,21 @@ export const LIKENESSES: readonly Likeness[] = [
     ],
   },
   {
+    id: 'lenin-smolny', name: 'В. И. Ленин', born: 1870, seen: 1917, died: 1924, height: 1.65, stout: 0.15,
+    /* a great bald dome over a broad forehead, high cheekbones, narrowed eyes; reddish hair left at the sides */
+    face: { wide: 1.04, long: 0.98, jaw: 1, chin: 0.1, noseLen: 0.98, hook: -0.1, noseW: 1.1, bulb: 0.25, lips: 0.95, mouth: 1, eyeSize: 0.9, lid: 0.45, squint: [0.18, 0.18], browH: -0.2, browThick: 1, forehead: 1, cheek: 0.75 },
+    hair: { colour: 0x7a4e30, grey: 0, crown: 1, burn: 0.25, burnW: 0.2 },
+    /* shaved off in July 1917, just beginning to grow */
+    beard: { len: 0.0006, colour: 0xc99b7b, thick: 0.02, span: 0.86 },
+    moustache: { k: 0.9, droop: 0, thick: 0.03, colour: 0xc99b7b },
+    eyes: 0x4a3a2c,
+    basis: 'Лицо — по тем же снимкам Bain; в октябре 1917 года бороды не было: «чисто выбрит, но уже начинает пробиваться хорошо знакомая борода» (Дж. Рид, 1919, p. 125, перевод наш).',
+    sources: [
+      { kind: 'photo', text: 'Lenin, ок. 1915–1920; Bain News Service; Library of Congress, LC-B2- 5239-8 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014710954/', grade: 'V' },
+      { kind: 'photo', text: 'Lenin, ок. 1920–1925; Bain News Service; Library of Congress, LC-B2- 5834-15 [P&P]', url: 'https://www.loc.gov/item/2014715123/', grade: 'V' },
+    ],
+  },
+  {
     id: 'trotsky', name: 'Л. Д. Троцкий', born: 1879, seen: 1917, died: 1940, height: 1.74, stout: 0,
     /* a high forehead under a shock of dark hair brushed up; a small pointed beard and moustache; the pince-nez */
     face: { wide: 1, long: 1.04, jaw: 0.98, chin: 0.2, noseLen: 1.05, hook: 0.25, noseW: 1.02, lips: 1, mouth: 0.98, eyeSize: 1, lid: 0.2, browH: 0.1, browThick: 1.1, forehead: 0.8, cheek: 0.35 },
