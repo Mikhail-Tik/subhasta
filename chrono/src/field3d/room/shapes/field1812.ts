@@ -21,6 +21,8 @@
    - field-pistol: the cavalry pistol of 1809: the barrel 10 in 5½ lines (0,268 m: Фёдоров, с. 351); the rest a scheme.
    - field-dragoon-musket: the dragoon musket of 1809, shorter than the infantry's: the barrel 3 ft 1 in 1 line (0,942 m: Фёдоров,
      с. 350); the whole length a scheme. (1) its bayonet fixed, the same 14 in 8½ lines.
+   - field-palash: a dragoon's broadsword «прежней формы», of the time of Paul I (Висковатов, ч. 11, с. 26): the shelf's record gives
+     no measure of it — the blade's length, its two edges and the brass hilt with its bow are a scheme, and the card says so.
    - field-pouch: a grenadier's pouch by the regulation of 14 July 1808, lying on its back: black glossy leather, the lid 5¾ vershoks
      long at the top and 4¼ wide in the middle (25,6 × 18,9 cm), on it the brass grenade of three flames (Висковатов, ч. 10, с. 211).
      The box under the lid and the white belt are a scheme: the page says nothing of them.
@@ -108,6 +110,22 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
       strip(0.92, 0.042, 0.03, 0.014, SCABBARD, [0, y + 0.007, -0.003]);
       for (const u of [0.06, 0.34]) { const [x, z] = back(u, 0.92); k.ring(0.012, 0.0025, STEEL, [x, y + 0.006, z - 0.01], [Math.PI / 2, 0, 0]); }
     }
+    return k.done();
+  },
+
+  'field-palash': () => {
+    const k = new Kit(), y = 0.02, L = 0.9;
+    /* the blade, flat on the ground: straight, a fuller down its middle, the point cut in at both edges */
+    const blade = new THREE.Shape();
+    blade.moveTo(0, -0.017); blade.lineTo(L - 0.07, -0.015); blade.lineTo(L, 0); blade.lineTo(L - 0.07, 0.015); blade.lineTo(0, 0.017); blade.lineTo(0, -0.017);
+    k.put(new THREE.ExtrudeGeometry(blade, { depth: 0.005, bevelEnabled: false }).rotateX(Math.PI / 2), STEEL, [0, y + 0.0025, 0]);
+    k.flat(L * 0.7, 0.008, STEEL_DARK, [L * 0.38, y + 0.0028, 0]);
+    /* the hilt: a grip bound in leather, a brass cross with its shell, the bow up to the pommel */
+    k.cyl(0.013, 0.015, 0.11, LEATHER, [-0.065, y, 0], [0, 0, Math.PI / 2], 10);
+    k.ball(0.018, BRASS, [-0.128, y, 0], 0.9);
+    k.box(0.012, 0.024, 0.1, BRASS, [-0.006, y, 0]);
+    k.put(new THREE.CylinderGeometry(0.034, 0.034, 0.005, 14).rotateZ(Math.PI / 2).scale(1, 0.55, 1), BRASS_DARK, [-0.014, y, 0.03]);
+    k.arc(0.062, 0.0035, BRASS, [-0.068, y, 0.022], [Math.PI / 2, 0, 0], Math.PI, 6, 16);
     return k.done();
   },
 
@@ -228,5 +246,5 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
 
 export const FEEL_FIELD1812: Record<string, Feel> = {
   'field-musket': 'wood', 'field-bayonet': 'metal', 'field-rifle': 'wood', 'field-tesak': 'metal', 'field-shot-12': 'metal', 'field-shot-6': 'metal',
-  'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood', 'field-dragoon-musket': 'wood', 'field-sabre': 'metal', 'field-pouch': 'cloth', 'field-shot-4': 'metal',
+  'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood', 'field-dragoon-musket': 'wood', 'field-sabre': 'metal', 'field-pouch': 'cloth', 'field-shot-4': 'metal', 'field-palash': 'metal',
 };

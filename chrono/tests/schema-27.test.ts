@@ -42,6 +42,8 @@ describe('схема 2.7: вещи поля', () => {
     for (const id of ['borodino-kiver-1812', 'borodino-ranets-1808', 'borodino-suma-1808']) expect(things.find((t) => t.id === id)?.equipmentId, id).toBeUndefined();
     /* F-31: Moscow — the Guard's bearskin in the Kremlin, the furs of the trading rows */
     for (const id of ['moscow-bearskin-guard', 'moscow-furs']) expect(ids.has(id), id).toBe(true);
+    /* F-31: Smolensk — the jägers' bayonet, a grenadier's kiver, a Cossack pike, a dragoon's broadsword */
+    for (const id of ['smolensk-bayonet-1808', 'smolensk-kiver-1812', 'smolensk-cossack-pike', 'smolensk-palash']) expect(ids.has(id), id).toBe(true);
     /* F-31: Austerlitz */
     for (const id of ['austerlitz-fr-musket-1777', 'austerlitz-fr-shot-4pdr']) expect(ids.has(id), id).toBe(true);
     /* F-27: Paris, 1814 */
