@@ -1110,7 +1110,7 @@ export interface BuiltPeople {
 
 /** V-8: how far the mouth is open, 0 … 1: one who sings, by the song; one who speaks, by phrases with a rest between them, syllable after syllable;
  *  each by their own time. The words themselves are not shaped: no source gives their sound. */
-const SPEAKS: Partial<Record<Act, number>> = { talk: 0.75, argue: 0.85, shout: 1, 'read-aloud': 0.8, sell: 0.8, sing: 0.95 };
+const SPEAKS: Partial<Record<Act, number>> = { talk: 0.75, argue: 0.85, shout: 1, laugh: 0.9, 'read-aloud': 0.8, sell: 0.8, sing: 0.95 };
 export function mouthAt(f: Figure, t: number, now: Now | null, me: number): number {
   const s = singing(f.id), loud = Math.max(now ? (SPEAKS[now.doing.act] ?? 0) * now.k : f.pose === 'talk' && !f.part ? 0.75 : 0);
   if (s < 0.01 && !loud) return 0;

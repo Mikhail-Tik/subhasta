@@ -410,7 +410,7 @@ export interface Gait {
 
 /** Everything the shader needs of a figure's walk at a second. The body's place already leans over the bearing foot. `aside`: it makes way. */
 export function gaitAt(fig: Figure, t: number, aside: Aside | null = giveWay(fig.id, t, (from, to) => spare(fig, t, from, to))): Gait {
-  const plan = planOf(fig), k = scaleOf(fig), u = clockOf(fig, plan, t), way = placeAt(fig, t), off = aside && sidesteps(aside, way.heading, k), body = off ? { ...way, x: way.x + off.body.x, z: way.z + off.body.z } : way, cos = Math.cos(body.heading), sin = Math.sin(body.heading);
+  const plan = planOf(fig), k = scaleOf(fig), u = clockOf(fig, plan, t), way = placed(fig, t), off = aside && sidesteps(aside, way.heading, k), body = off ? { ...way, x: way.x + off.body.x, z: way.z + off.body.z } : way, cos = Math.cos(body.heading), sin = Math.sin(body.heading);
   const own = plan.feet.map((falls, f): Foot => {
     if (!falls.length) { const [x, z, yaw] = footAt({ x: way.x, z: way.z, yaw: way.heading, s: 0 }, f ? 1 : -1, k); return { x, z, yaw, lift: 0, pitch: 0, planted: true, air: 0 }; }
     let i = falls.length - 1;

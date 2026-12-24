@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
-import { angle, gaitAt, LEG, placeAt, type Gait } from '../src/field3d/room/gait';
+import { angle, gaitAt, LEG, placeAt, type Gait, shownAt } from '../src/field3d/room/gait';
 import type { Figure } from '../src/types/sandbox';
 
 const scenes = await Promise.all(Object.entries(ROOM_SCENES).map(async ([id, load]) => ({ id, people: (await load()).people ?? [] })));
@@ -56,7 +56,11 @@ describe('the walk of the people in the 1:1 scenes', () => {
     const w = watch(f, 40);
     expect(w.slide).toBeLessThan(0.02);
     expect(w.stretch).toBeLessThan(1.0005);
-    for (let t = 0; t < 40; t += 10) {
+    /* 2.33: one who is out of the room for a part of a story is watched while in it */
+    const seen = (t: number): boolean => { for (let u = 0; u <= 10; u += 0.5) if (shownAt(f, t + u) <= 0) return false; return true; };
+    const times = Array.from({ length: f.part && shownAt(f, 0) <= 0 ? Math.floor(f.part.round / 10) : 4 }, (_, i) => i * 10).filter(seen);
+    expect(times.length, 'in the room for a while').toBeGreaterThan(2);
+    for (const t of times) {
       let least = Infinity, most = -Infinity;
       for (let u = 0; u <= 10; u += 0.25) { const g = gaitAt(f, t + u), lean = Math.cos(g.heading) * (g.x - f.at[0]) - Math.sin(g.heading) * (g.z - f.at[1]); least = Math.min(least, lean); most = Math.max(most, lean); }
       expect(most - least, `still at ${t} s, m`).toBeGreaterThan(0.002);
