@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v226 (24 Dec 2026): ChronoGlobe — three more voices in «В это же время», each read on its page images** (board N-80, N-81, N-82, lane «Ядро 1812
+  и параллели», Claude; code `9023a4b6`, docs `09722e33`). «Корни»: Riga, 24 May (5 June) 1802, a Lübeck sailor whose fingers the wheel crushed — «Мои глаза
+  видели миролюбивого Государя! я щастлив!», from the pamphlet printed that year in St Petersburg («Император Александр в Риге…», tr. from the German by
+  Grigory Glinka, pp. 15–17). «Кампания 1813»: Davydov before Dresden, 8 (20) March 1813, the ruse of bivouac fires «костров до двадцати, а чем более,
+  тем лучше» (Сочинения, 1962, p. 432). «Лейпциг»: Marbot in the Gelnhausen defile, 29 Oct. 1813, Ott's hussars new from Vienna in white pelisses and
+  amaranth shakos «comme du bal», against his chasseurs worn by eighteen months of bivouacs (Mémoires, t. III, pp. 351–353; original and «перевод
+  редакции»). Voices only, no new region pair. Full suite 2372 green after the last rebase; walk clean on the packed stack; every budget holds.
 
 - **R-15 (24 Dec 2026): the Ipatiev house can be entered whole.** `ipatiev-1918` now has 11 spaces after Sokolov's 1925 plan of the upper
   floor (scale in sazhens) and the estate plan: from Voznesensky prospect through the wicket, the yard, the porch, the vestibule and the
