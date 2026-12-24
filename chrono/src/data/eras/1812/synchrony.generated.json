@@ -10620,6 +10620,41 @@
   ]
  },
  {
+  "id": "marbot-gelnhausen-ott-hussars-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-10-29",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Гельнхаузен: Марбо о гусарах Отта — «будто с бала или из театра»",
+  "context": "29 октября 1813 года, ущелье Кинцига у Гельнхаузена, вечер накануне боя при Ганау. Французская армия уходит от Лейпцига к Рейну. Марбо со своей бригадой конных егерей гонит австрийских гусар полка Отта.",
+  "excerpt": {
+   "text": "Ils arrivaient de Vienne, où on les avait complètement habillés de neuf. … pelisse, dolman blancs, pantalon et shako amarante; tout cela propre et luisant à plaisir. On aurait dit qu'ils venaient du bal ou de jouer la comédie !... Cette brillante tenue contrastait d'une étrange façon avec la toilette plus que modeste de nos chasseurs…",
+   "lang": "fr",
+   "speaker": "М. де Марбо",
+   "translation": {
+    "text": "Они прибыли из Вены, где их одели во всё новое. … белые ментик и доломан, панталоны и кивер цвета амаранта; всё чистое и блестит на загляденье. Казалось, они только что с бала или со спектакля!.. Этот блестящий наряд странно не вязался с более чем скромным видом наших егерей…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "marbot-memoires-t3",
+   "citationDetail": "т. 3, гл. XXXI «Le défilé de Gelnhausen», с. 351–352; «C'était le 29 octobre au soir» — с. 353",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Гельнхаузен, ущелье Кинцига",
+   "coord": {
+    "lat": 50.2035,
+    "lng": 9.1935
+   }
+  }
+ },
+ {
   "id": "jqa-leipzig-news-2-nov-1813",
   "chapterId": "leipzig",
   "date": {

@@ -1081,6 +1081,15 @@
   "host": "facsimile"
  },
  {
+  "id": "marbot-memoires-t3",
+  "sourceType": "memoir",
+  "authorOrInstitution": "М. де Марбо (M. de Marbot)",
+  "title": "Mémoires du général baron de Marbot. T. III. Paris: E. Plon, Nourrit et Cie, 1891",
+  "year": 1891,
+  "url": "https://archive.org/details/mmoiresdugnralba03marb",
+  "host": "facsimile"
+ },
+ {
   "id": "mesonero-memorias-1881-t1",
   "sourceType": "memoir",
   "authorOrInstitution": "Ramón de Mesonero Romanos",

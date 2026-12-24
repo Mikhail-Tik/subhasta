@@ -1147,6 +1147,14 @@
    "url": "https://archive.org/details/imperatoraleksandrvrige24go25goi26goma84",
    "host": "facsimile",
    "note": "Орфография выдержки осовременена (ѣ, ъ, окончания -аго), формы слов и знаки препинания — как в книге."
+  },
+  "marbot-memoires-t3": {
+   "source_type": "memoir",
+   "author_or_institution": "М. де Марбо (M. de Marbot)",
+   "title": "Mémoires du général baron de Marbot. T. III. Paris: E. Plon, Nourrit et Cie, 1891",
+   "year": 1891,
+   "url": "https://archive.org/details/mmoiresdugnralba03marb",
+   "host": "facsimile"
   }
  },
  "beats": [
@@ -11617,6 +11625,39 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображению страницы (снимок n482, номер страницы 432): записка Чеченского, рапорт «8 марта» и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "marbot-gelnhausen-ott-hussars-1813",
+   "chapter": "leipzig",
+   "region": "army",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1813-10-29",
+   "date_precision": "day",
+   "headline": "Гельнхаузен: Марбо о гусарах Отта — «будто с бала или из театра»",
+   "context": "29 октября 1813 года, ущелье Кинцига у Гельнхаузена, вечер накануне боя при Ганау. Французская армия уходит от Лейпцига к Рейну. Марбо со своей бригадой конных егерей гонит австрийских гусар полка Отта.",
+   "excerpt": {
+    "text": "Ils arrivaient de Vienne, où on les avait complètement habillés de neuf. … pelisse, dolman blancs, pantalon et shako amarante; tout cela propre et luisant à plaisir. On aurait dit qu'ils venaient du bal ou de jouer la comédie !... Cette brillante tenue contrastait d'une étrange façon avec la toilette plus que modeste de nos chasseurs…",
+    "lang": "fr",
+    "speaker": "М. де Марбо",
+    "translation": "Они прибыли из Вены, где их одели во всё новое. … белые ментик и доломан, панталоны и кивер цвета амаранта; всё чистое и блестит на загляденье. Казалось, они только что с бала или со спектакля!.. Этот блестящий наряд странно не вязался с более чем скромным видом наших егерей…",
+    "translator": "перевод редакции"
+   },
+   "source": "marbot-memoires-t3",
+   "citation_detail": "т. 3, гл. XXXI «Le défilé de Gelnhausen», с. 351–352; «C'était le 29 octobre au soir» — с. 353",
+   "flag": "V",
+   "place": {
+    "name": "Гельнхаузен, ущелье Кинцига",
+    "lat": 50.2035,
+    "lng": 9.1935
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n364–n366, колонтитулы «351», «352», «353»): выдержка и дата совпали."
    },
    "evidence": "documented"
   }
