@@ -307,6 +307,8 @@ float mirrored(float form, float n, float x, vec4 g, vec4 h) {
 
 /* The man's place on the ground and his facing, read from his unit; false when he has fallen out.
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
+/* H-38: where people of the field's small scenes stand, the men of the ranks leave them room (x, z, how wide; 0: nowhere) */
+uniform vec3 uAway;
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
   int row = int(aSlot.x + 0.5);
   vec4 u0 = U(0, row), u1 = U(1, row), u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u5 = U(5, row), u6 = U(6, row);
@@ -372,6 +374,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     }
   }
   vec2 xz = u0.xy + p;
+  if (uAway.z > 0.0 && slotKind(aSlot) < 0.5 && distance(xz, uAway.xy) < uAway.z) return false;
   at = vec3(xz.x, ground(xz), xz.y);
   yaw += (hash11(seed * 13.1) - 0.5) * 0.05;
   return true;
@@ -1190,7 +1193,7 @@ export class Crowd {
       uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
-      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
+      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uAway: { value: new THREE.Vector3() }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
       ...airUniforms(),
     };
     this.emptyAir = this.uniforms.uPool!.value;

@@ -84,7 +84,7 @@ export interface DressSpec {
 /** The years of those who wear a dress, a part of a life from … to … (0 — twenty, 1 — seventy): the hair greys and goes back from the
  *  brow with them, the face folds, some grow stout. A dress not named here is worn by people as they were: their hair is the dress's. */
 const YEARS: Partial<Record<Dress, readonly [number, number]>> = {
-  'general-1812': [0.14, 1], 'fr-general': [0.3, 0.95], 'guard-horse-officer-1812': [0.05, 0.4], 'grenadier-1812': [0, 0.3], 'guard-horse-gunner-1812': [0, 0.3],
+  'general-1812': [0.14, 1], 'fr-general': [0.3, 0.95], 'guard-horse-officer-1812': [0.05, 0.4], 'grenadier-1812': [0, 0.3], 'grenadier-coat-1812': [0, 0.3], 'guard-horse-gunner-1812': [0, 0.3],
   'fr-guard-grenadier': [0.2, 0.5], 'militia-1812': [0, 0.62], 'peasant-18c': [0, 0.8], 'peasant-19c': [0, 0.85], 'worker-19c': [0, 0.7], 'worker-1917': [0, 0.7],
   'greatcoat-1917': [0, 0.4], 'suit-1917': [0.05, 0.75], 'rus-man': [0, 0.8], 'novgorod-merchant': [0.15, 0.95], 'hanse-merchant': [0.15, 0.95],
   'roman-toga': [0.15, 0.95], 'roman-tunic': [0, 0.7], 'urartian-court': [0.15, 0.85], 'urartian-worker': [0, 0.6],
@@ -218,6 +218,9 @@ export const DRESSES: Record<Dress, DressSpec> = {
      with its bayonet (plate 1314, 1809; the decree of 1 Nov 1807 on the red collars, p. 209) */
   'general-1812': { palette: [0x1b2c23, 0xe9e5db, 0xc9a24a], facing: 0xa3302a, tailSpan: 0.5, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x4a3a2e, extras: ['tails', 'buttons', 'standcollar', 'epaulettes', 'bullion', 'scarf', 'sword', 'jackboots'] },
   'grenadier-1812': { palette: [0x8e897c, 0xe6e0d2, 0xb89a4c], facing: 0xa3302a, hem: 'calf', flare: 0.07, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'kiver', hair: 0x4a3626, extras: ['buttons', 'standcollar', 'straps', 'crossbelts', 'knapsack', 'musket', 'boots', 'moustache'] },
+  /* 2.32: the same man without the greatcoat (the 1812 cartridge's record ru-grenadier-1807: Viskovatov, part 10, pp. 196, 209): the dark-green double-breasted coat
+     with brass buttons, red collar, cuffs and straps, red turnbacks; white trousers of the summer */
+  'grenadier-coat-1812': { palette: [0x1f3a2a, 0xe6e0d2, 0xb89a4c], facing: 0xa3302a, strap: 0xa3302a, tailSpan: 0.24, hem: 'knee', flare: 0.03, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'kiver', hair: 0x4a3626, extras: ['tails', 'doublebreast', 'standcollar', 'straps', 'crossbelts', 'knapsack', 'musket', 'boots', 'moustache'] },
   /* 2.12: a warrior of the Moscow militia, 1812 (Viskovatov, part 18, «Временное внутреннее ополчение 1812 года»; the Statute of the
      Moscow military force of 15 July 1812; plates 2527–2528): the grey kaftan of peasant cloth to the knee, wide enough for a sheepskin
      under it, a sash, long trousers into Russian boots, the cloth cap with the brass cross «во знамение: „За Веру и Царя“», the sheepskin
@@ -249,7 +252,7 @@ export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19
 
 /* ———— 2.19: what is worn over a dress in the cold ———— */
 const COAT_COLOR: Record<NonNullable<Wears['coat']>, number> = { overcoat: 0x2b2a2c, poddyovka: 0x23252c, tulup: 0x8c6b48, shuba: 0x2c2422, salop: 0x3a3036 };
-const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief', forage: 'forage' };
+const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief', forage: 'forage', bicorne: 'bicorne' };
 /** H-22: a gentleman of the first half of the century, by his coat or the sabre at his side, goes shaven */
 export const goesShaven = (f: Pick<Figure, 'dress' | 'wears'>, year: number): boolean => year > 1700 && year < 1850 && (f.dress === 'frockcoat-19c' || !!f.wears?.sabre);
 /** the hat a figure has on, the one put on over its dress included */
@@ -1118,14 +1121,24 @@ export const onTheirFloors = (scene: RoomScene): RoomScene => {
   const floors = new Map(scene.spaces.map((s) => [s.id, s.floor ?? 0]));
   return scene.people?.some((f) => floors.get(f.space)) ? { ...scene, people: scene.people.map((f) => (floors.get(f.space) ? { ...f, depth: (f.depth ?? 0) - floors.get(f.space)! } : f)) } : scene;
 };
-export function buildPeople(figures: Figure[], o: { year?: number; scene?: string; cold?: boolean } = {}): BuiltPeople | null {
+/** H-38: the same people on a ground of the field engine (field3d/vignettes.ts): its light and air instead of the room's lamps, and the height of the
+ *  land under each. `pars` is the GLSL of that light, `main` turns `base` (the stuff's colour, as shown), the normal and the point into the pixel. */
+export interface OutOfDoors { uniforms: Record<string, THREE.IUniform>; pars: string; main: string; heightAt(x: number, z: number): number }
+/** H-38: the bodies made one by one with a pause between, so that people met on the way never stop the picture; `buildPeople` takes them ready. */
+export async function bodiesInTurn(figures: Figure[], o: { year?: number; scene?: string }, pause: () => Promise<unknown>): Promise<THREE.BufferGeometry[][]> {
+  const list = inScene(o.scene, figures.slice(0, MAX_FIGURES)), sits = sitsOf(list), out: THREE.BufferGeometry[][] = [];
+  for (const share of [1, 0.5]) { const row: THREE.BufferGeometry[] = []; out.push(row);
+    for (let i = 0; i < list.length; i++) { row.push(atDetail(share, () => buildFigure(list[i]!, i, list.slice(0, i).filter((g) => g.id === list[i]!.id).length, sits[i]!, o.year))); await pause(); } }
+  return out;
+}
+export function buildPeople(figures: Figure[], o: { year?: number; scene?: string; cold?: boolean; field?: OutOfDoors; bodies?: THREE.BufferGeometry[][] } = {}): BuiltPeople | null {
   /* a historical person stands at the height of the record (likeness.ts), the same in every scene */
   const list = inScene(o.scene, figures.slice(0, MAX_FIGURES));
   list.forEach((f, i) => drawnAs.set(figures[i]!, f));
   if (!list.length) return null;
   const sits = sitsOf(list), twins = list.map((f, i) => list.slice(0, i).filter((g) => g.id === f.id).length);
   /* two of each: the full figure near by, a light one farther off and for the shadows */
-  const [geometry, light] = [1, 0.5].map((share) => atDetail(share, () => mergeGeometries(list.map((f, i) => buildFigure(f, i, twins[i]!, sits[i]!, o.year)), false)!)) as [THREE.BufferGeometry, THREE.BufferGeometry];
+  const [geometry, light] = [1, 0.5].map((share, k) => atDetail(share, () => mergeGeometries(o.bodies?.[k] ?? list.map((f, i) => buildFigure(f, i, twins[i]!, sits[i]!, o.year)), false)!)) as [THREE.BufferGeometry, THREE.BufferGeometry];
   const place = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 0));
   const move = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 1));
   const ankle = Array.from({ length: 2 * MAX_FIGURES }, () => new THREE.Vector4());
@@ -1158,7 +1171,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         .replace('#include <common>', '#include <common>\n' + POSE_GLSL + CLOTH_VERTEX.pars + '\nvarying float vCamNear;')
         .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
           vec4 turnQ = vec4(0., 0., 0., 1.); vec3 posed = vec3(0.);
-          vCamNear = distance(cameraPosition.xz, uPlace[int(aFig + .5)].xy);
+          vCamNear = distance(cameraPosition.xz, (modelMatrix * vec4(uPlace[int(aFig + .5)].x, 0., uPlace[int(aFig + .5)].y, 1.)).xz);
           if (vCamNear ${near ? '<' : '>='} ${NEAR.toFixed(1)}) posed = deform(position, turnQ);
           objectNormal = qTurn(turnQ, objectNormal);`)
         .replace('#include <begin_vertex>', 'vec3 transformed = posed; ' + CLOTH_VERTEX.main);
@@ -1178,8 +1191,16 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + CLOTH_METAL)
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + clothNormal(near))
         .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + CLOTH_EDGE);
+      if (o.field) {
+        Object.assign(shader.uniforms, o.field.uniforms);
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOnField;').replace('#include <project_vertex>', '#include <project_vertex>\nvOnField = (modelMatrix * vec4(transformed, 1.)).xyz;');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOnField;\n' + o.field.pars)
+          .replace('#include <opaque_fragment>', `{ vec3 base = pow(clamp(diffuseColor.rgb, 0., 1.), vec3(1. / 2.2)), n = inverseTransformDirection(normal, viewMatrix), w = vOnField;
+            ${o.field.main} }`).replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '');
+      }
     };
-    material.customProgramCacheKey = () => `room-people-${near ? 'near' : 'far'}`;
+    material.customProgramCacheKey = () => `room-people-${near ? 'near' : 'far'}${o.field ? '-field' : ''}`;
+    if (o.field) material.fog = false;
     return material;
   };
   const mesh = new THREE.Mesh(geometry, dress(true)), far = new THREE.Mesh(light, dress(false));
@@ -1192,7 +1213,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   const shade = buildShade(light, uniforms, POSE_GLSL, list.length, MAX_FIGURES);
   mesh.add(shade.spots);
   mesh.renderOrder = -4;
-  mesh.onBeforeRender = (renderer, scene) => shade.cast(renderer, scene);
+  if (!o.field) mesh.onBeforeRender = (renderer, scene) => shade.cast(renderer, scene);
   const doffs = list.map((f) => (f.part ? doffOf(f, o.year ?? 0, o.scene) : null)), greet = createGreetings(o.year ?? 0, o.scene), grips = list.map((_, i) => gripOf(TO_CAP.right!, tall[i]!, wide[i]!));
   return {
     mesh,
@@ -1200,7 +1221,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
       list.forEach((f, i) => {
         const seen = f.space === space || visibleSpaces.has(f.space), me = (i * 7.31) % 11, s = tall[i]!, row = 4 * ROW * i, own = row + 12 * BONES;
         const p = gaitAt(f, t);
-        place[i]!.set(p.x, p.z, p.heading, f.depth ?? 0);
+        place[i]!.set(p.x, p.z, p.heading, (f.depth ?? 0) - (o.field?.heightAt(p.x, p.z) ?? 0));
         move[i]!.set(pose[i]!, me, p.walking, seen ? 1 : 0);
         ankle[2 * i]!.set(...p.ankles[0]); ankle[2 * i + 1]!.set(...p.ankles[1]);
         if (!seen) return;

@@ -76,6 +76,9 @@ export interface Likeness {
 /* ———— the editions where we saw the portraits ———— */
 const VORONOVSKY = 'В. М. Вороновский. Отечественная война 1812 г. в пределах Смоленской губернии. СПб., 1912';
 const plate = (frame: number): string => `https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96/page/n${frame - 1}/mode/1up`;
+/** the portraits of George Dawe's workshop in the Winter Palace, as the album of 1912 prints them, four to a plate */
+const GALLERY = 'Вел. кн. Николай Михайлович. Военная галерея 1812 года. СПб., 1912';
+const gallery = (leaf: number): string => `https://archive.org/details/nikolajmihajlovichvelknrosvoennaj53/page/n${leaf}/mode/1up`;
 const OVRO3 = 'Отечественная война и русское общество. 1812–1912. Т. 3. М.: Т-во И. Д. Сытина, 1912';
 const ovro3 = (leaf: number): string => `https://archive.org/details/otechestvennajavojnairusskoeobschestvo183/page/n${leaf}/mode/1up`;
 const TOLL = 'Из записок К. Ф. Толя // Русский инвалид. 1899. № 162; по: М. А. Булатов, Н. М. Коробков, с. 20';
@@ -198,6 +201,26 @@ export const LIKENESSES: readonly Likeness[] = [
     eyes: 0x56626a,
     basis: 'По портрету из Военной галереи 1812 г. в издании 1912 г.: светлые волнистые волосы с залысинами, высокие скулы.',
     sources: [{ kind: 'portrait', text: `Коновницын, с портрета из «Военной галереи 1812 г.»; ${VORONOVSKY}, ил. 13 к с. 120`, url: plate(165), grade: 'V' }],
+  },
+  {
+    id: 'vorontsov', name: 'М. С. Воронцов', born: 1782, seen: 1812, died: 1856, height: 1.8, stout: 0,
+    /* a young long face with an even jaw and a rounded chin, a straight nose, a small mouth with a full lower lip, dark straight brows low over light eyes; wavy fair-brown hair
+       combed forward from the crown, short whiskers */
+    face: { wide: 0.98, long: 1.05, jaw: 0.98, chin: 0.35, noseLen: 1.05, hook: 0, noseW: 0.96, lips: 1, mouth: 0.9, eyeSize: 1.05, lid: 0.2, browH: -0.1, browThick: 1.1, forehead: 0.35, cheek: 0.35 },
+    hair: { colour: 0x5c4a38, grey: 0, volume: 0.6, curl: 0.45, fringe: 0.35, burn: 0.4, burnW: 0.05 },
+    eyes: 0x6a7680,
+    basis: 'По портрету мастерской Дау из Военной галереи: длинное ровное лицо, прямой нос, волнистые русые волосы. Портрет позже 1812 года; рост и цвет глаз — оценка.',
+    sources: [{ kind: 'portrait', text: `Светлейший князь М. С. Воронцов; ${GALLERY}, № 51, с. 13`, url: gallery(50), grade: 'V' }],
+  },
+  {
+    id: 'baggovut', name: 'К. Ф. Багговут', born: 1761, seen: 1812, died: 1812, height: 1.76, stout: 0.4,
+    /* a full smooth face, the brow very high where the hair has gone back, dark curls left at the temples and behind, whiskers down to the jaw, a short straight nose, a small mouth that
+       all but smiles */
+    face: { wide: 1.02, long: 1.02, full: 0.55, jowl: 0.2, chin2: 0.15, chin: 0.2, noseLen: 0.98, hook: 0, noseW: 1, lips: 0.85, mouth: 0.92, eyeSize: 1, lid: 0.15, browH: 0.05, browThick: 0.9, forehead: 0.85, cheek: 0.15 },
+    hair: { colour: 0x3a2c22, grey: 0.15, bald: 0.75, temple: 0.4, volume: 0.35, curl: 0.55, burn: 0.75, burnW: 0.25 },
+    eyes: 0x5a5a56,
+    basis: 'По портрету мастерской Дау из Военной галереи: высокий лоб с большими залысинами, тёмные кудри у висков, бакенбарды. Портрет посмертный; рост — оценка.',
+    sources: [{ kind: 'portrait', text: `К. Ф. Багговут; ${GALLERY}, № 9, с. 3`, url: gallery(30), grade: 'V' }],
   },
   {
     id: 'ostermann', name: 'А. И. Остерман-Толстой', born: 1770, seen: 1812, died: 1857, aliases: ['osterman'], height: 1.78, stout: 0,

@@ -57,6 +57,7 @@ import { sightOf, type GroundSight } from './shared/sight';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
+import { Vignettes } from './vignettes';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
 import { FieldThings, lookAtWorn, lookDown, standBefore, standBy, type Placed, type ThingState } from './things';
@@ -66,6 +67,9 @@ import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
 /** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
 const breathe = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
+
+/** a line of speech in rows of about `n` letters */
+const wrapWords = (text: string, n: number): string[] => text.split(' ').reduce<string[]>((rows, w) => { const last = rows[rows.length - 1]; if (last !== undefined && last.length + w.length < n) rows[rows.length - 1] = `${last} ${w}`; else rows.push(w); return rows; }, []);
 
 export interface FieldViewOptions {
   renderer: THREE.WebGLRenderer;
@@ -126,7 +130,7 @@ function roughKm(placed: string): number {
 }
 
 interface Line { pts: THREE.Vector3[]; width: number; colour: THREE.Color; lift: number; dash?: boolean; sign?: boolean }
-type Pick = { kind: 'place'; f: FieldFeature } | { kind: 'unit'; x: UnitAt } | { kind: 'hq'; who: string; place: string; placed: string; prov: TacticalBattle['hq'][number]['provenance'] };
+type Pick = { kind: 'place'; f: FieldFeature } | { kind: 'unit'; x: UnitAt } | { kind: 'hq'; who: string; place: string; placed: string; prov: TacticalBattle['hq'][number]['provenance'] } | { kind: 'near'; id: string };
 
 export class FieldView {
   private readonly o: FieldViewOptions;
@@ -179,6 +183,8 @@ export class FieldView {
   /** the things lying on this ground (the cartridge's `fieldThings`); the one whose card is open; the one asked into the hand
    *  while the eye is still on its way to it; whether the walker is held still for the hand */
   private things: FieldThings | null = null;
+  /** H-38: people of the 1:1 scenes among the ranks, where the data have them; their own seconds, which never run faster than life */
+  private vignettes: Vignettes | null = null; private told = 0;
   private thingOn = '';
   private handAsk = '';
   private handHolds = false;
@@ -341,7 +347,8 @@ export class FieldView {
     this.setClean(false);
     (o.tools ?? this.layer).append(this.cleanButton);
     /* the card («Вид и слои») and a picked record are the page's sheets (ui/dock.ts): the page frames them; here they wait */
-    this.layer.append(loading, this.lessonBox, this.verse);
+    this.layer.append(loading, this.lessonBox, this.verse, this.taleBox);
+    this.taleBox.className = 'cg-g-tale'; this.taleBox.lang = 'ru';
     if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
     this.buildLive();
@@ -531,6 +538,12 @@ export class FieldView {
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
     this.scene.add(this.persons.group);
     this.owned.push(this.persons);
+    if (Vignettes.has(this.o.battle.id)) {
+      this.vignettes = new Vignettes({ battle: this.o.battle.id, year: Number(this.o.battle.date.start.slice(0, 4)), light: lightShared, toLocal: (la, ln) => g.toLocal(la, ln), heightAt: (x, z) => g.heightAt(x, z),
+        warm: (o) => this.post.warm(this.o.renderer, o, this.camera, this.scene) });
+      this.scene.add(this.vignettes.group);
+      this.owned.push(this.vignettes);
+    }
     /* F-4: what lies on this ground to be taken up (schema 2.7) — under the light of the hour, on the relief */
     const lying = (this.o.ix.pkg.fieldThings ?? []).filter((t) => t.battleId === this.o.battle.id);
     if (lying.length) {
@@ -874,6 +887,8 @@ export class FieldView {
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
     this.camera.updateProjectionMatrix();
     if (this.things) this.thingsFrame(dt);
+    this.told += dt * Math.min(1, this.rate);
+    if (this.vignettes) { this.vignettes.update(this.told, this.sec / 60, this.camera.position); (this.crowd?.uniforms.uAway?.value as THREE.Vector3 | undefined)?.copy(this.vignettes.room); }
     (crowd.uniforms.uEye!.value as THREE.Vector3).copy(this.camera.position);
     (crowd.uniforms.uView!.value as THREE.Vector4).x = h / (2 * Math.tan((this.camera.fov * D2R) / 2));
     {
@@ -1482,6 +1497,7 @@ export class FieldView {
     v.set(0, 0, 0, 0);
     const p = this.picked;
     if (!p) return;
+    if (p.kind === 'near') return;
     const ll = p.kind === 'place' ? p.f.point : p.kind === 'unit' ? { lat: p.x.lat, lng: p.x.lng } : null;
     const km = p.kind === 'place' ? roughKm(p.f.placed) : p.kind === 'unit' ? roughKm(p.x.u.positions[p.x.record]?.placed ?? '') : roughKm(p.placed);
     if (!ll || !km) return;
@@ -1524,6 +1540,15 @@ export class FieldView {
     };
     const out: string[] = [];
     const labels: string[] = [];
+    /* what is said within hearing: the words of the source over the head of the one who says them (field3d/vignettes.ts); they keep their room before any name */
+    const speech: string[] = [], size = Math.max(16, h * 0.021), line = size * 1.24;
+    if (this.vignettes) for (const q of this.vignettes.said(this.told, cam.position)) {
+      const s = project(q.x, q.y, q.z);
+      if (!s || speech.length > 1) continue;
+      const rows = wrapWords(q.text, 34), half = Math.max(...rows.map((row) => row.length)) * size * 0.23 + 8, x = Math.min(w - half - 6, Math.max(half + 6, s[0])), top = Math.max(96, s[1] - rows.length * line);
+      if (s[0] < -40 || s[0] > w + 40 || !free({ x: x - half, y: top - size * 0.2, w: half * 2, h: rows.length * line + size * 0.5 })) continue;
+      speech.push(`<text class="cg-g-said" text-anchor="middle" style="font-size:${size.toFixed(1)}px">${rows.map((row, i) => `<tspan x="${x.toFixed(1)}" y="${(top + size * 0.8 + i * line).toFixed(1)}">${esc(row)}</tspan>`).join('')}</text>`);
+    }
     /* a name stands to the right of its sign, or to the left where the right edge of the screen would cut it; one that fits on
        neither side is not written (unless its record is picked) */
     const flip = (x0: number, tw: number): boolean => x0 + tw > w - 6;
@@ -1549,7 +1574,9 @@ export class FieldView {
       out.push(`<g class="${cls}" data-k="place:${esc(f.id)}">${work ? `<rect x="${(s[0] - 4).toFixed(1)}" y="${(s[1] - 4).toFixed(1)}" width="8" height="8"/>` : `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="3.2"/>`}`);
       const name = short(f.name), tw = name.length * (work ? 6.6 : 7.4) + 6, left = flip(s[0] + 9, tw);
       const box = { x: left ? s[0] - 8 - tw : s[0] + 8, y: s[1] - 20, w: tw, h: 17 };
-      if (on || (!lesson && fits(left, s[0] + 9, s[0] - 9, tw) && free(box))) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 9 : s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
+      /* H-38: the work the viewer stands in is not signed over the heads of the men in it (its mark stays) */
+      const inside = above < 6 && Math.hypot(q.x - cam.position.x, q.z - cam.position.z) < 45;
+      if (on || (!lesson && !inside && fits(left, s[0] + 9, s[0] - 9, tw) && free(box))) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 9 : s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
       out.push('</g>');
     }
     /* things to take up (F-4): a gilt ring where one lies, from as far as one would walk to it; none in the lesson's clean field
@@ -1618,8 +1645,17 @@ export class FieldView {
       const s = project(a.x, a.y + a.tall + 0.25, a.z);
       if (s && free({ x: s[0] - a.name.length * 3.4, y: s[1] - 14, w: a.name.length * 6.8, h: 15 })) labels.push(`<text class="cg-g-uname cg-g-suite" text-anchor="middle" data-k="hq:${esc(a.who)}" x="${s[0].toFixed(1)}" y="${(s[1] - 3).toFixed(1)}">${esc(a.name)}</text>`);
     }
+    /* a dot over the head of each near by: who it is, at a touch */
+    const by = this.vignettes?.near(this.told, cam.position) ?? [];
+    if (this.vignettes) this.drawTale(lesson ? [] : by);
+    if (!lesson) for (const a of by) {
+      const s = project(a.x, a.y + a.tall * 0.62, a.z), top = project(a.x, a.y + a.tall + 0.62, a.z);
+      if (!s || !top) continue;
+      const r = Math.min(120, Math.max(16, (s[1] - top[1]) * 0.55)), on = this.picked?.kind === 'near' && this.picked.id === a.id;
+      out.push(`<g class="cg-g-thing cg-g-near${on ? ' cg-g-on' : ''}" data-k="near:${esc(a.id)}"><title>${esc(a.note.text)}</title><ellipse class="cg-g-thing-hit" cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" rx="${(r * 0.55).toFixed(1)}" ry="${r.toFixed(1)}"/></g>`);
+    }
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
-    const markup = out.join('') + labels.join('');
+    const markup = out.join('') + labels.join('') + speech.join('');
     if (this.markup !== markup) this.marks.innerHTML = this.markup = markup;
     if (lesson) this.drawLesson();
     this.drawVerse(lesson);
@@ -1699,9 +1735,58 @@ export class FieldView {
     if (el.style.opacity !== o) el.style.opacity = o;
   }
 
+  /** H-38: the card of one of the people near by: who it is, what they are at, the small story they are in; what it rests on under «Источник». */
+  private drawNear(id: string): void {
+    const el = this.pickCard, v = this.vignettes, a = v?.near(this.told, this.camera.position).find((q) => q.id === id);
+    if (!v || !a) { if (!el.hidden && el.dataset.key?.startsWith('n')) this.unpick(); return; }
+    const tale = v.tale(id), key = `n${id}:${a.at?.note.text ?? ''}`;
+    if (el.dataset.key === key && !el.hidden) return;
+    el.dataset.key = key;
+    const mk = (tag: string, cls: string, text: string): HTMLElement => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
+    /* the first sentence names the person; the rest is about them */
+    const cut = /^(.+?[.!])\s+(.*)$/s.exec(a.note.text), name = (cut?.[1] ?? a.note.text).replace(/\.$/, ''), box = document.createElement('section');
+    box.className = 'cg-person-card';
+    if (cut) box.append(mk('p', 'cg-g-men', cut[2]!));
+    if (a.at) box.append(mk('p', 'cg-g-men', a.at.says ?? a.at.note.text));
+    if (tale) box.append(mk('p', 'cg-g-men', tale.tells.text));
+    const fold = document.createElement('details'), sum = mk('summary', 'cg-src-btn', 'Источник'), seen = new Set<string>();
+    fold.className = 'cg-src-fold'; fold.append(sum);
+    for (const n of [a.note, a.at?.note, tale?.tells]) if (n && !seen.has(n.basis ?? '')) {
+      seen.add(n.basis ?? '');
+      const p = mk('p', 'cg-g-men', `${n.evidence === 'reconstruction' ? 'Реконструкция' : n.evidence === 'mentioned' ? 'Упоминается' : 'Подтверждено'}. ${n.basis ?? ''} `);
+      for (const c of v.cites(n)) if (!seen.has(c.text)) { seen.add(c.text); const link = document.createElement('a'); link.href = c.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = c.text; p.append(link, ' '); }
+      fold.append(p);
+    }
+    box.append(fold);
+    el.replaceChildren(mk('p', 'cg-g-kick', 'Рядом'), mk('h3', '', name), box);
+    el.setAttribute('aria-label', name);
+    el.hidden = false;
+    this.o.sheet?.(true);
+  }
+
+  /** H-38: what the small story before the eye tells, on the screen's foot while one stands by it */
+  private drawTale(people: readonly { id: string; x: number; z: number; d: number }[]): void {
+    const el = this.taleBox, v = this.vignettes; if (!v) return;
+    const look = this.look, eye = this.camera.position, dx = look.x - eye.x, dz = look.z - eye.z, l = Math.hypot(dx, dz) || 1;
+    let best: { id: string; tells: { text: string } } | null = null, least = 1e9;
+    for (const p of people) {
+      const ahead = ((p.x - eye.x) * dx + (p.z - eye.z) * dz) / (l * Math.max(0.3, p.d));
+      if (ahead < 0.75 || p.d > 12) continue;
+      const q = v.tale(p.id), far = p.d * (2 - ahead) - (q && q.id === this.taleNow ? 1.6 : 0);
+      if (q && far < least) { least = far; best = q; }
+    }
+    const id = best && !this.picked && !this.film ? best.id : '';
+    if (id === this.taleNow) return;
+    this.taleNow = id;
+    if (id) el.textContent = best!.tells.text;
+    el.classList.toggle('cg-on', !!id);
+  }
+  private readonly taleBox = document.createElement('p'); private taleNow = '';
+
   private drawPick(): void {
     const p = this.picked, el = this.pickCard;
     if (!p) { if (!el.hidden) { el.hidden = true; el.dataset.key = ''; this.o.sheet?.(false); } return; }
+    if (p.kind === 'near') { this.drawNear(p.id); return; }
     const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
     const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}${this.persons?.at(this.sec / 60).filter((a) => a.who === p.who).map((a) => a.from).join('.') ?? ''}`;
     if (el.dataset.key === key && !el.hidden) return;
@@ -2571,6 +2656,7 @@ export class FieldView {
       const q = [...b.hq].reverse().find((y) => y.who === id);
       if (q) this.picked = { kind: 'hq', who: q.who, place: q.place, placed: q.placed, prov: q.provenance };
     }
+    else if (kind === 'near') this.picked = { kind: 'near', id };
     else if (kind === 'thing') { this.openThing(id); return; }
     this.ring();
     this.drawPick();
