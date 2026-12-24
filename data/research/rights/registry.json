@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 333,
-  "open": 333,
+  "pictures": 334,
+  "open": 334,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 193
+  "original_at_least_2000px": 194
  },
  "pictures": [
   {
@@ -2888,6 +2888,27 @@
    "w": 1324,
    "h": 1600,
    "kb": 244,
+   "status": "open"
+  },
+  {
+   "key": "brown-242091-bluecher-dighton-1814",
+   "file": "data/research/v35/pictures/brown-242091-bluecher-dighton-1814.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-bluecher-kaub-rhine-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:242091/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:242091/full/full/0/default.jpg",
+   "title": "Blucher",
+   "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+   "year": 1814,
+   "w0": 2240,
+   "h0": 3000,
+   "use": "website",
+   "w": 1195,
+   "h": 1600,
+   "kb": 260,
    "status": "open"
   },
   {

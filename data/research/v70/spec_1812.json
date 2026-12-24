@@ -4494,5 +4494,20 @@
   "date": "",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "The Landwehr that Prussia raised in Breslau in the spring of 1813."
+ },
+ {
+  "key": "brown-242091-bluecher-dighton-1814",
+  "src": "brown:242091",
+  "for": [
+   "frame-bluecher-kaub-rhine-1814"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Blücher, hand-coloured etching by Denis Dighton, published by T. Palser, 31 August 1814",
+   "ru": "Блюхер, раскрашенный офорт Дениса Дайтона, издание Т. Палсера, 31 августа 1814"
+  },
+  "date": "1814",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Blücher in the year he crossed the Rhine."
  }
 ]

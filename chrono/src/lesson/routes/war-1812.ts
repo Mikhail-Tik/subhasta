@@ -144,7 +144,7 @@ const synchrony: LessonRoute = {
     { id: 'wellington', title: '«Победа Веллингтона» в Вене', at: { kind: 'film', chapter: 'leipzig', beat: 10, date: '1813-12-08' },
       say: 'Вена слушает новую музыку о победе. Чья это музыка и о какой победе она? Откройте «В это же время»: что ещё в эти дни?',
       look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
-    { id: 'paris', title: 'Русские в Париже', at: { kind: 'film', chapter: 'paris', beat: 6, date: '1814-03-31' },
+    { id: 'paris', title: 'Русские в Париже', at: { kind: 'film', chapter: 'paris', beat: 7, date: '1814-03-31' },
       say: 'От Москвы до Парижа — за полтора года. Проследите по «Связям», что к этому привело.',
       look: [{ kind: 'sheet', label: 'Связи', sheet: 'links' }, { kind: 'page', label: 'Александр I', ref: { kind: 'person', id: 'alexander-i' } }] },
   ],

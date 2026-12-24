@@ -7176,5 +7176,32 @@
     "ru": "Солдат Бреславльского гвардейского ландверного батальона, раскрашенная акватинта И. Ф. Югеля по рисунку Людвига Вольфа"
    }
   }
+ },
+ {
+  "for": [
+   "frame-bluecher-kaub-rhine-1814"
+  ],
+  "pic": {
+   "key": "brown-242091-bluecher-dighton-1814",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:242091/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Dighton, Denis, 1792-1827 (artist); Palser, Thomas, active 1803-1843 (publisher)",
+   "year": 1814,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:242091/full/full/0/default.jpg",
+   "w": 1195,
+   "h": 1600,
+   "w0": 2240,
+   "h0": 3000,
+   "date": "1814",
+   "title": "Blucher",
+   "cap": {
+    "en": "Blücher, hand-coloured etching by Denis Dighton, published by T. Palser, 31 August 1814",
+    "ru": "Блюхер, раскрашенный офорт Дениса Дайтона, издание Т. Палсера, 31 августа 1814"
+   }
+  }
  }
 ]
