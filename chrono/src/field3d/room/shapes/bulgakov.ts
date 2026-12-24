@@ -33,29 +33,33 @@ function sheet(k: Kit, w: number, d: number, at: [number, number, number], turn:
   for (let i = 0; i < p.count; i++) { const u = (2 * p.getX(i)) / w, v = (2 * p.getZ(i)) / d; p.setY(i, lift * u * u * v * v + 0.0006 * Math.sin(u * 5 + v * 4)); }
   g.computeVertexNormals(); k.put(g, color, at, [0, turn, 0]);
 }
+/** one laced boot, its toe towards −z: the leather in slices from the sole up — the whole foot, the instep drawing back, the shaft — and so in one piece */
 function shoe(k: Kit, x: number, z: number, side: 1 | -1): void {
-  const TAN = 0xa87832, EDGE = 0x5a3c1c, SOLE = 0x8a7048, HOLE = 0x2a2018;
+  const TAN = 0x8e6228, EDGE = 0x4a3018, SOLE = 0x8a7048, HOLE = 0x1e1712, smooth = (a: number, b: number, v: number): number => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  /** where the slice at the height y begins (the toe's side) and ends (the heel), and half its breadth at v: 0 the toe, 1 the heel */
+  const front = (y: number): number => (y < 0.042 ? -0.142 + 0.03 * (y / 0.042) ** 3 : -0.112 + 0.142 * smooth(0.03, 0.115, y) + 0.004 * smooth(0.115, 0.17, y)), back = (y: number): number => 0.138 - 0.01 * smooth(0.02, 0.07, y) + 0.008 * smooth(0.09, 0.17, y);
+  const broad = (v: number, y: number): number => { const foot = 0.043 * Math.sin(Math.PI * Math.min(0.5, v * 1.25 + 0.06)) - 0.013 * Math.exp(-(((v - 0.55) / 0.16) ** 2)) - 0.006 * smooth(0.6, 1, v); return foot * (1 - smooth(0.05, 0.115, y)) + (0.036 - 0.004 * smooth(0.08, 0.11, y) + 0.005 * smooth(0.12, 0.17, y)) * smooth(0.05, 0.115, y); };
   k.group((b) => {
-    /* the sole, the heel; the upper as a lofted shell: from the toe over the instep to the shaft */
-    const out = (v: number): number => (v < 0.35 ? 0.036 - 0.014 * (v / 0.35) : 0.022 + 0.026 * Math.sin(((v - 0.35) / 0.65) * Math.PI * 0.62));
-    const N = 22, M = 16, pos: number[] = [], idx: number[] = [];
+    const N = 20, M = 34, pos: number[] = [], idx: number[] = [];
     for (let j = 0; j <= N; j++) for (let i = 0; i < M; i++) {
-      const v = j / N, a = (i / M) * Math.PI * 2, z0 = 0.135 - 0.285 * v, close = Math.sqrt(Math.max(0, 1 - Math.max(0, (v - 0.86) / 0.14) ** 2)) * Math.sqrt(Math.max(0, 1 - Math.max(0, (0.07 - v) / 0.07) ** 2));
-      const high = v < 0.36 ? 0.082 : 0.082 - 0.044 * Math.min(1, (v - 0.36) / 0.4), w = out(v) * close, up = Math.max(0, Math.sin(a));
-      pos.push(Math.cos(a) * w + side * 0.006 * Math.sin(v * 3), 0.012 + (Math.sin(a) > 0 ? high * up ** 0.8 * (0.35 + 0.65 * close) : 0), z0);
+      const y = 0.006 + 0.164 * (j / N), a = (i / M) * Math.PI * 2, v = 0.5 - 0.5 * Math.cos(a), f = front(y), l = back(y) - f, w = broad(v, y) * Math.abs(Math.sin(a)) ** 0.75 * (j < 2 ? 0.94 + 0.03 * j : 1);
+      const crease = 0.0016 * Math.sin(v * 46) * smooth(0.18, 0.3, v) * (1 - smooth(0.34, 0.46, v)) * smooth(0.02, 0.05, y);
+      pos.push(Math.sign(Math.sin(a)) * w + side * 0.007 * Math.sin(v * 3) * (1 - smooth(0.05, 0.11, y)), y + crease, f + l * v);
     }
     for (let j = 0; j < N; j++) for (let i = 0; i < M; i++) { const p = j * M + i, q = j * M + ((i + 1) % M); idx.push(p, p + M, q, q, p + M, q + M); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); b.put(g, TAN, [0, 0, 0]);
-    /* the shaft, open at the top, its dark inside, the tongue, the laces */
-    b.lathe([[0.041, 0], [0.039, 0.03], [0.036, 0.062], [0.041, 0.098], [0.0385, 0.098], [0.034, 0.06]], TAN, [0, 0.066, 0.092], 0, 22); b.cyl(0.036, 0.036, 0.002, HOLE, [0, 0.13, 0.092], undefined, 20); b.arc(0.0398, 0.0018, EDGE, [0, 0.1635, 0.092], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 26);
-    b.put(new THREE.BoxGeometry(0.03, 0.09, 0.004).rotateX(-0.18), 0x96692a, [0, 0.128, 0.052]);
-    for (let i = 0; i < 7; i++) { const y = 0.09 + i * 0.012, zz = 0.035 + (i < 3 ? 0.007 * i : 0.014 + 0.0015 * i); b.stick([-0.014, y, zz], [0.014, y + 0.006, zz], 0.0014, 0.0014, 0x4a3218, 5).stick([0.014, y, zz], [-0.014, y + 0.006, zz], 0.0014, 0.0014, 0x4a3218, 5); }
-    b.arc(0.03, 0.0012, EDGE, [0, 0.036, -0.085], [Math.PI / 2 - 0.5, 0, Math.PI], Math.PI, 4, 16);
-    const plan = new THREE.Shape(); for (let i = 0; i <= 40; i++) { const v = i < 20 ? i / 20 : 2 - i / 20, s = i < 20 ? 1 : -1, x1 = s * (out(v) + 0.004) * Math.sqrt(Math.max(0.02, 1 - Math.max(0, (v - 0.88) / 0.12) ** 2)) + side * 0.006 * Math.sin(v * 3), y1 = 0.139 - 0.293 * v; if (i) plan.lineTo(x1, y1); else plan.moveTo(x1, y1); }
-    b.put(new THREE.ExtrudeGeometry(plan, { depth: 0.006, bevelEnabled: false, curveSegments: 4 }).rotateX(Math.PI / 2), SOLE, [0, 0.013, 0]).box(0.062, 0.016, 0.062, EDGE, [0, -0.0005, 0.1]);
+    /* the sole and the welt after the foot's own line, the heel of the same line cut short; the dark inside */
+    const plan = (grow: number, from: number): THREE.Shape => { const o = new THREE.Shape(); for (let i = 0; i <= 44; i++) { const a = (i / 44) * Math.PI * 2, v = Math.max(from, 0.5 - 0.5 * Math.cos(a)), X = Math.sign(Math.sin(a)) * (broad(v, 0.006) + grow) * Math.abs(Math.sin(a)) ** 0.6 + side * 0.007 * Math.sin(v * 3), Z = -0.142 - grow + (0.28 + 2 * grow) * v; if (i) o.lineTo(X, -Z); else o.moveTo(X, -Z); } return o; };
+    const slab = (o: THREE.Shape, d: number): THREE.BufferGeometry => new THREE.ExtrudeGeometry(o, { depth: d, bevelEnabled: false }).rotateX(-Math.PI / 2);
+    b.put(slab(plan(0.0035, 0), 0.006), SOLE, [0, 0, 0]).put(slab(plan(0.001, 0.72), 0.016), EDGE, [0, -0.0155, 0]);
+    b.put(new THREE.CircleGeometry(1, 24).rotateX(-Math.PI / 2).scale(0.033, 1, 0.05), HOLE, [0, 0.158, 0.09]);
+    /* the seam of the toe-cap, the edges of the opening, hooks and laces over the tongue */
+    for (let i = 0; i < 8; i++) { const y = 0.062 + i * 0.0135, zz = front(y) - 0.003, w = 0.011 + 0.0012 * i; b.stick([-w, y, zz + 0.004], [w, y + 0.0095, front(y + 0.0095) - 0.002], 0.0013, 0.0013, 0x33241a, 5).stick([w, y, zz + 0.004], [-w, y + 0.0095, front(y + 0.0095) - 0.002], 0.0013, 0.0013, 0x33241a, 5); for (const m of [-1, 1]) b.ball(0.0024, 0xb09a5a, [m * (w + 0.002), y, zz + 0.0055]); }
+    for (const m of [-1, 1]) b.stick([m * 0.004, 0.168, front(0.168) - 0.002], [m * 0.022, 0.118, front(0.118) - 0.008], 0.0013, 0.0011, 0x33241a, 5);
+    for (let i = 0; i < 9; i++) { const c = (t: number): [number, number, number] => { const a = (t - 0.5) * 2.4, y = 0.02 + 0.022 * Math.cos(a); return [Math.sin(a) * 0.036 + side * 0.004, y + 0.004, -0.088 - 0.006 * Math.cos(a)]; }; b.stick(c(i / 9), c((i + 1) / 9), 0.0011, 0.0011, EDGE, 5); }
     /* the pressed card: its layers parting at the toe */
-    b.put(new THREE.BoxGeometry(0.034, 0.0016, 0.03).rotateX(0.35), 0xb49a6a, [0.004, 0.002, -0.137]).put(new THREE.BoxGeometry(0.03, 0.0014, 0.026).rotateX(0.6), 0xc2aa7c, [-0.002, -0.002, -0.134]);
-  }, [x, 0.0085, z]);
+    b.put(new THREE.BoxGeometry(0.034, 0.0016, 0.03).rotateX(0.35), 0xb49a6a, [0.004, -0.004, -0.137]).put(new THREE.BoxGeometry(0.03, 0.0014, 0.026).rotateX(0.6), 0xc2aa7c, [-0.002, -0.008, -0.134]);
+  }, [x, 0.0165, z]);
 }
 
 export const SHAPES_BULGAKOV: Record<string, Shape> = {
@@ -139,8 +143,8 @@ export const SHAPES_BULGAKOV: Record<string, Shape> = {
     const k = new Kit(), D: Record<string, [number, number, number, number][]> = { 5: [[-0.004, 0.017, 0.017, 0.004], [-0.0105, 0.0095, 0.004, 0.017], [-0.002, 0.002, 0.014, 0.004]], 0: [] };
     k.put(new THREE.CylinderGeometry(1, 1, 0.003, 44).rotateX(Math.PI / 2).scale(0.062, 0.042, 1), 0x1f3a66, [0, 0.042, 0]).put(new THREE.CylinderGeometry(1, 1, 0.0034, 44).rotateX(Math.PI / 2).scale(0.057, 0.0375, 1), 0xe4e2d8, [0, 0.042, -0.0004]);
     for (const [x, y, w, h] of D[5]!) k.box(w, h, 0.0012, 0x1c2438, [-(x - 0.016), 0.042 + y, -0.0026]);
-    k.put(new THREE.TorusGeometry(0.0085, 0.0021, 8, 18, Math.PI * 1.35).rotateZ(-Math.PI * 0.72).scale(-1, 1, 0.4), 0x1c2438, [0.0155, 0.035, -0.0024]);
-    k.put(new THREE.TorusGeometry(0.0125, 0.0024, 8, 28).scale(0.78, 1.42, 0.35), 0x1c2438, [-0.0165, 0.042, -0.0024]);
+    k.put(new THREE.TorusGeometry(0.0085, 0.0021, 8, 18, Math.PI * 1.35).rotateZ(-Math.PI * 0.72).scale(-1, 1, 0.4), 0x1c2438, [0.0155, 0.035, -0.0036]);
+    k.put(new THREE.TorusGeometry(0.0125, 0.0024, 8, 28).scale(0.78, 1.42, 0.35), 0x1c2438, [-0.0165, 0.042, -0.0032]);
     for (const m of [-1, 1]) k.ball(0.0034, 0x9a9484, [m * 0.049, 0.042, -0.0026]);
     /* a chip in the enamel, rust under it */
     k.put(new THREE.CircleGeometry(0.0055, 7).rotateY(Math.PI), 0x4a2a1a, [0.034, 0.062, -0.0023]);

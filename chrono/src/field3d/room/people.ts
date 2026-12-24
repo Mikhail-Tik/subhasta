@@ -672,7 +672,13 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* the garment's own neck, where no collar covers it */
   if (!has('collar') && !has('cravat') && d.hat !== 'hood' && !fig.dress.includes('1812') && !fig.dress.startsWith('fr-') && !fig.dress.startsWith('roman')) add(put(neckband(1.436, fig.dress.startsWith('greatcoat') || fig.dress.startsWith('kaftan') ? 0.04 : 0.018, woman ? 0.052 : 0.0575, 0.004)), coat, ROOT);
   if (has('collar')) add(put(neckband(1.438, 0.032, 0.056)), woman || accent === LIGHT ? 0xeeeae2 : LIGHT, ROOT);
-  if (has('cravat')) {
+  if (has('cravat') && fig.dress === 'suit-1917') {
+    /* H-21: with the jacket of about 1900–1925 a white starched collar and a dark tie, long or a bow, not the white neckcloth of the grandfathers */
+    const tie = [0x1b1b22, 0x3a2024, 0x22303e, 0x2c2c2c, 0x46382a, 0x26382e][Math.floor(h(fig, 48) * 6)]!;
+    add(put(neckband(1.435, 0.04, 0.054, 0.006)), 0xeeeae2, ROOT);
+    if (!like && h(fig, 49) < 0.28) { for (const side of [-1, 1]) add(put(softBox(0.042, 0.03, 0.012).rotateZ(side * 0.12).translate(side * 0.027, 1.425, -0.081)), tie, ROOT); add(ball(0.01, V(0, 1.425, -0.086), 1, 1, 0.8, 8), tie, ROOT); }
+    else { add(put(softBox(0.026, 0.027, 0.018).translate(0, 1.424, -0.08)), tie, ROOT); add(put(softBox(0.036, 0.15, 0.008).rotateX(0.1).translate(0, 1.342, -0.098)), tie, ROOT); }
+  } else if (has('cravat')) {
     add(put(neckband(1.43, 0.052, 0.055, 0.01)), 0xeeeae2, ROOT);
     add(ball(0.022, V(0, 1.437, -0.072), 1.25, 0.9, 0.7, 10), 0xeeeae2, ROOT);
     for (const side of [-1, 1]) add(put(softBox(0.026, 0.075, 0.012).rotateZ(side * 0.18).translate(side * 0.012, 1.392, -0.092)), 0xe6e2d8, ROOT);
