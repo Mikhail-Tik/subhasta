@@ -19,6 +19,8 @@ import { skirtShoes } from './walk';
 export const KIT_MARK = 10;
 /** …and from here on: one of the digits on a cabman's plate — ten times its place (0…2) and the figure's number (0…3) */
 export const DIGIT_MARK = 60;
+/** the mark of a frock's straps over the shoulders: under a jacket they are not seen */
+export const STRAP = 5;
 /** the waist, from which the skirts hang */
 export const HANG = 0.98;
 /** what a man may have about him */
@@ -65,19 +67,20 @@ function cloth(rows: readonly Round[], n: number, o: { off?: number; arc?: reado
 const level = (rows: readonly Round[], y: number): number => { let i = 0; while (i < rows.length - 2 && y < rows[i + 1]![0]) i++; return i + (rows[i]![0] - y) / (rows[i]![0] - rows[i + 1]![0]); };
 /** a narrow band laid on a garment through the points (height, angle) */
 function band(rows: readonly Round[], line: readonly (readonly [y: number, a: number])[], wide: number, off: number): Spot[][] {
-  return [-1, 1].map((s) => line.map(([y, a]): Spot => { const r = level(rows, y), rx = on(rows, r, Math.PI / 2)[0], b = a + (s * wide) / 2 / rx; return { p: on(rows, r, b, off), n: [Math.sin(b), 0.1, -Math.cos(b)] }; }));
+  const fine = line.flatMap(([y, a], i): (readonly [number, number])[] => { const q = line[i + 1]; if (!q) return [[y, a]]; const m = Math.max(1, Math.round((y - q[0]) / 0.045)); return Array.from({ length: m }, (_, k) => [y + ((q[0] - y) * k) / m, a + ((q[1] - a) * k) / m] as const); });
+  return [-1, 1].map((s) => fine.map(([y, a]): Spot => { const r = level(rows, y), rx = on(rows, r, Math.PI / 2)[0], b = a + (s * wide) / 2 / rx; return { p: on(rows, r, b, off), n: [Math.sin(b), 0.1, -Math.cos(b)] }; }));
 }
 /** a thing of one bit */
 function kit(b: Builder, bit: number, lay: () => void): void { const from = b.bone.length; lay(); b.marked(from, KIT_MARK + bit); }
 
 /* a man's coat from the neck to the shin, gathered from the waist */
 const COAT: readonly Round[] = [
-  [1.472, 0.06, 0.058, 0.006], [1.453, 0.09, 0.07, 0.005], [1.43, 0.136, 0.084, 0.004], [1.388, 0.177, 0.105, 0.002], [1.31, 0.187, 0.127, -0.005], [1.2, 0.18, 0.134, -0.01], [1.08, 0.173, 0.134, -0.009], [HANG, 0.17, 0.13, -0.004, 0.006],
+  [1.472, 0.06, 0.058, 0.006], [1.458, 0.1, 0.07, 0.005], [1.441, 0.15, 0.084, 0.004], [1.402, 0.19, 0.103, 0.002], [1.31, 0.194, 0.127, -0.005], [1.2, 0.18, 0.134, -0.01], [1.08, 0.173, 0.134, -0.009], [HANG, 0.17, 0.13, -0.004, 0.006],
   [0.93, 0.186, 0.146, 0, 0.022], [0.82, 0.212, 0.176, 0.002, 0.034], [0.66, 0.238, 0.208, 0.004, 0.044], [0.5, 0.26, 0.234, 0.006, 0.05], [0.36, 0.276, 0.252, 0.008, 0.054],
 ];
 /* a woman's shift and frock: the frock hangs from above the breast */
 const FROCK: readonly Round[] = [
-  [1.466, 0.054, 0.054, 0.006], [1.448, 0.082, 0.066, 0.005], [1.424, 0.124, 0.08, 0.003], [1.384, 0.156, 0.1, 0], [1.34, 0.164, 0.124, -0.008],
+  [1.466, 0.054, 0.054, 0.006], [1.452, 0.092, 0.066, 0.005], [1.434, 0.134, 0.08, 0.003], [1.394, 0.165, 0.1, 0], [1.34, 0.169, 0.124, -0.008],
   [1.27, 0.166, 0.146, -0.016], [1.17, 0.159, 0.139, -0.01], [1.07, 0.163, 0.142, -0.005, 0.008], [HANG, 0.178, 0.156, -0.002, 0.018], [0.84, 0.212, 0.19, 0, 0.034], [0.62, 0.254, 0.234, 0.003, 0.046], [0.36, 0.292, 0.272, 0.006, 0.052], [0.09, 0.322, 0.3, 0.006, 0.056],
 ];
 const SHIFT = 4;
@@ -93,7 +96,7 @@ function head(b: Builder, d: Detail, bearded: boolean): void {
 /** a covering that follows the skull: from the crown down to `edge` degrees of height, which may differ round the head */
 function wrap(edge: (az: number) => number, n: number, rows: number, off: number, swell = 0.008): Spot[][] {
   return Array.from({ length: rows }, (_, r) => Array.from({ length: n }, (_q, i): Spot => {
-    const az = (i / n) * 360, side = az > 180 ? 360 - az : az, t = r / (rows - 1), el = 87 + (edge(side) - 87) * t, s = onHead(el, side, off + swell * Math.sin(Math.PI * Math.min(1, t * 1.1))), m = az > 180 ? -1 : 1;
+    const az = (i / n) * 360, side = az > 180 ? 360 - az : az, t = r / (rows - 1), el = 89.9 + (edge(side) - 89.9) * t, s = onHead(el, side, off + swell * Math.sin(Math.PI * Math.min(1, t * 1.1))), m = az > 180 ? -1 : 1;
     return { p: [m * s.p[0], s.p[1], s.p[2]], n: [m * s.n[0], s.n[1], s.n[2]] };
   }));
 }
@@ -142,8 +145,8 @@ export function townsman(detail: 'hero' | 'near'): Builder {
   b.sheet(cloth(rows, n, { to: waist }), B.torso, P.coat).sheet(cloth(rows, n, { from: waist }), B.root, P.coat);
   /* the neck stands open over the shirt; the left breast laps over the right, its edge down to the hem */
   b.lathe([[1.445, 0.067, 0.065, 0.004], [1.496, 0.06, 0.059, 0.004]], 0, B.torso, P.cloth, s, false, false);
-  b.sheet(band(COAT, [[1.44, 0.18], [1.38, 0.3], [1.25, 0.42], [1.1, 0.5], [HANG, 0.55]], 0.017, 0.006), B.torso, P.collar, { closed: false });
-  if (fine) b.sheet(band(COAT, [[HANG, 0.55], [0.82, 0.52], [0.66, 0.5], [0.5, 0.5], [0.36, 0.5]], 0.017, 0.006), B.root, P.collar, { closed: false });
+  b.sheet(band(COAT, [[1.44, 0.18], [1.38, 0.3], [1.25, 0.42], [1.1, 0.5], [HANG, 0.55]], 0.017, 0.009), B.torso, P.collar, { closed: false });
+  if (fine) b.sheet(band(COAT, [[HANG, 0.55], [0.82, 0.52], [0.66, 0.5], [0.5, 0.5], [0.36, 0.5]], 0.017, 0.01), B.root, P.collar, { closed: false });
   manArms(b, detail);
   head(b, detail, true);
 
@@ -173,7 +176,7 @@ export function townsman(detail: 'hero' | 'near'): Builder {
 
   /* the sash wound twice, its ends at the left; in it what the sheet of the peasant names: mittens, a whip or an axe */
   kit(b, KIT.sash, () => {
-    b.lathe([[0.965, 0.189, 0.149, -0.002], [0.985, 0.186, 0.146, -0.003], [1.01, 0.183, 0.144, -0.005], [1.055, 0.182, 0.143, -0.008]], 0, B.torso, P.sash, fine ? 18 : 10, false, false);
+    b.lathe([[0.962, 0.2, 0.161, -0.002], [0.985, 0.198, 0.159, -0.003], [1.01, 0.195, 0.156, -0.005], [1.055, 0.193, 0.154, -0.008]], 0, B.torso, P.sash, fine ? 18 : 10, false, false);
     for (const dx of [0, 0.034]) b.cap([-0.1 - dx, 0.985, -0.142 + dx * 0.5], [-0.118 - dx * 1.4, 0.73 - dx, -0.205 + dx * 0.5], 0.013, 0.022, B.root, P.sash, fine ? 6 : 4, 1, [1, 0.4]);
   });
   kit(b, KIT.mittens, () => { for (const e of [0, 1]) { b.ell([0.12 + e * 0.045, 1.0 - e * 0.02, -0.128 + e * 0.03], [0.034, 0.075, 0.017], B.torso, P.belts, fine ? 7 : 5, 4); if (fine) b.ell([0.152 + e * 0.045, 0.985, -0.13 + e * 0.03], [0.012, 0.03, 0.011], B.torso, P.belts, 5, 3); } });
@@ -191,7 +194,7 @@ export function townsman(detail: 'hero' | 'near'): Builder {
   });
   kit(b, KIT.apron, () => {
     const m = fine ? 11 : 6, arc = [-0.95, 0.95] as const;
-    b.sheet(cloth(rows, m, { arc, off: 0.012, from: waist - 2, to: waist }), B.torso, P.cloth, { closed: false }).sheet(cloth(rows, m, { arc, off: 0.013, from: waist, to: rows.length - 2 }), B.root, P.cloth, { closed: false });
+    b.sheet(cloth(rows, m, { arc, off: 0.009, from: waist - 2, to: waist }), B.torso, P.cloth, { closed: false }).sheet(cloth(rows, m, { arc, off: 0.013, from: waist, to: rows.length - 2 }), B.root, P.cloth, { closed: false });
   });
   kit(b, KIT.broom, () => {
     const at = (t: number): P3 => [-0.13 + 0.23 * t, 1.2 - 0.28 * t, -0.2 - 0.1 * t];
@@ -229,7 +232,9 @@ export function townswoman(detail: 'hero' | 'near'): Builder {
   skirtShoes(b);
   const rows = fine ? FROCK : FROCK.filter((_, i) => ![1, 6, 9, 11].includes(i)), top = rows.findIndex((r) => r[0] === FROCK[SHIFT]![0]), waist = rows.findIndex((r) => r[0] === HANG);
   b.sheet(cloth(rows, n, { to: top }), B.torso, P.lapels).sheet(cloth(rows, n, { from: top, to: waist }), B.torso, P.coat).sheet(cloth(rows, n, { from: waist }), B.root, P.coat);
+  const straps = b.bone.length;
   for (const e of [-1, 1]) for (const f of [-1, 1]) b.link([e * 0.082, 1.335, f < 0 ? -0.113 : 0.096], B.torso, [e * 0.106, 1.452, f < 0 ? -0.02 : 0.02], B.torso, 0.013, P.coat, 0, 4);
+  b.marked(straps, STRAP);
   b.sheet([1.349, 1.326].map((y) => Array.from({ length: n }, (_, i): Spot => { const a = (i / n) * Math.PI * 2; return { p: on(FROCK, level(FROCK, y), a, 0.005), n: [Math.sin(a), 0, -Math.cos(a)] }; })), B.torso, P.collar);
   /* the shift's sleeves, full above the wrist */
   const from = b.bone.length; manArms(b, detail);
@@ -256,9 +261,9 @@ export function townswoman(detail: 'hero' | 'near'): Builder {
   });
   /* a short jacket gathered behind; an apron; a shawl over the shoulders */
   kit(b, WARE.jacket, () => { const J: Round[] = FROCK.slice(0, 10).map(([y, rx, rz, z, f]) => (y > 1.2 ? [y, rx + 0.013, rz + 0.013, z, 0] : [y, rx + 0.02 + (1.2 - y) * 0.07, rz + 0.02 + (1.2 - y) * 0.09, z, (f ?? 0) + 0.02])); const at = J.findIndex((r) => r[0] === HANG); b.sheet(cloth(J, n, { from: 1, to: at }), B.torso, P.cuffs).sheet(cloth(J, n, { from: at }), B.root, P.cuffs); b.sheet(band(J, [[1.44, 0], [1.3, 0], [1.1, 0], [HANG, 0]], 0.016, 0.004), B.torso, P.metal, { closed: false }); });
-  kit(b, WARE.apron, () => { const m = fine ? 11 : 6, arc = [-0.85, 0.85] as const; b.sheet(cloth(rows, m, { arc, off: 0.013, from: waist - 1, to: waist }), B.torso, P.cloth, { closed: false }).sheet(cloth(rows, m, { arc, off: 0.014, from: waist, to: rows.length - 2 }), B.root, P.cloth, { closed: false }); b.lathe([[1.045, 0.18, 0.158, -0.004], [1.066, 0.178, 0.156, -0.004]], 0, B.torso, P.sash, s, false, false); });
+  kit(b, WARE.apron, () => { const m = fine ? 11 : 6, arc = [-0.74, 0.74] as const; b.sheet(cloth(rows, m, { arc, off: 0.013, from: waist - 1, to: waist }), B.torso, P.cloth, { closed: false }).sheet(cloth(rows, m, { arc, off: 0.014, from: waist, to: rows.length - 2 }), B.root, P.cloth, { closed: false }); b.lathe([[1.045, 0.18, 0.158, -0.004], [1.066, 0.178, 0.156, -0.004]], 0, B.torso, P.sash, s, false, false); });
   kit(b, WARE.shawl, () => { const m = fine ? 21 : 11, S: Round[] = [[1.462, 0.086, 0.078, 0.004], [1.43, 0.16, 0.112, 0.002], [1.36, 0.236, 0.15, 0], [1.24, 0.262, 0.178, 0, 0.012], [1.1, 0.268, 0.19, 0, 0.02]]; b.sheet(cloth(S, m, { arc: [0.35, Math.PI * 2 - 0.35] }), B.torso, P.epaulettes, { closed: false }); for (const e of [-1, 1]) b.cap([e * 0.085, 1.4, -0.12], [e * 0.1, 0.96, -0.185], 0.03, 0.045, B.torso, P.epaulettes, fine ? 7 : 4, 1, [1, 0.3]); });
-  kit(b, WARE.beads, () => { for (const [y, rx, rz] of [[1.444, 0.092, 0.075], [1.428, 0.112, 0.088]] as const) for (let i = 0; i < (fine ? 13 : 5); i++) { const a = -1.15 + (2.3 * i) / (fine ? 12 : 4); b.ell([Math.sin(a) * rx, y - 0.02 * Math.cos(a), 0.004 - Math.cos(a) * rz], [0.0075, 0.0075, 0.0075], B.torso, P.belts, 5, 3); } });
+  kit(b, WARE.beads, () => { for (const [y, rx, rz] of [[1.444, 0.092, 0.075], [1.428, 0.112, 0.088]] as const) for (let i = 0; i < (fine ? 13 : 5); i++) { const a = -1.15 + (2.3 * i) / (fine ? 12 : 4); b.ell([Math.sin(a) * rx, y - 0.02 * Math.cos(a), 0.004 - Math.cos(a) * rz], [0.0088, 0.0088, 0.0088], B.torso, P.belts, 6, 4); } });
   kit(b, WARE.galloon, () => { for (const e of [-0.09, 0.09]) b.sheet(band(FROCK, [[1.33, e], [1.17, e], [1.07, e], [HANG, e]], 0.014, 0.005), B.torso, P.metal, { closed: false }).sheet(band(FROCK, [[HANG, e], [0.84, e * 0.9], [0.62, e * 0.8], [0.36, e * 0.75], [0.1, e * 0.7]], 0.014, 0.006), B.root, P.metal, { closed: false }); });
   /* what she carries */
   kit(b, WARE.basket, () => {
@@ -292,8 +297,8 @@ export function shaftHorse(detail: 'hero' | 'near'): Builder {
   const from = b.bone.length, N = fine ? 12 : 8, ring = loop(BODY, SPINE, 0.7, N, 0.5), at = (k: number, off: number): P3 => { const p = ring.at[k % N]!, o = ring.out[k % N]!; return [p[0] + o[0] * off, p[1] + o[1] * off, p[2] + o[2] * off]; };
   for (let k = 0; k < N; k++) { b.cap(at(k, 0.022), at(k + 1, 0.022), 0.042, 0.042, B.body, P.boots, fine ? 6 : 4, 0); if (fine) b.cap(at(k, 0.062), at(k + 1, 0.062), 0.016, 0.016, B.body, P.wood, 4, 0); }
   const over = (z: number, a0: number, a1: number, m: number, off: number): Spot[] => Array.from({ length: m }, (_, i): Spot => { const a = a0 + ((a1 - a0) * i) / (m - 1), d = reach(WHOLE, [0, 1.2, z], Math.sin(a), Math.cos(a), 0, 0.5) + off; return { p: [Math.sin(a) * d, 1.2 + Math.cos(a) * d, z], n: [Math.sin(a), Math.cos(a), 0] }; });
-  b.sheet([over(-0.1, -0.75, 0.75, 7, 0.03), over(-0.28, -0.75, 0.75, 7, 0.03)], B.body, P.boots, { closed: false });
-  b.sheet([over(-0.16, 0, Math.PI * 2, fine ? 14 : 9, 0.016), over(-0.21, 0, Math.PI * 2, fine ? 14 : 9, 0.016)], B.body, P.belts, { closed: false });
+  b.sheet([over(-0.1, -0.7, 0.7, 7, 0.044), over(-0.19, -0.7, 0.7, 7, 0.05), over(-0.28, -0.7, 0.7, 7, 0.044)], B.body, P.boots, { closed: false });
+  b.sheet([over(-0.16, 0, Math.PI * 2, fine ? 22 : 11, 0.034), over(-0.22, 0, Math.PI * 2, fine ? 22 : 11, 0.034)], B.body, P.belts, { closed: false });
   b.marked(from, LEATHER);
   const bow = (t: number): P3 => { const a = Math.PI * t; return [0.4 * Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.75, 1.12 + 1.0 * Math.sin(a) ** 0.72, -0.7]; }, m = fine ? 14 : 8;
   for (let k = 0; k < m; k++) b.cap(bow(k / m), bow((k + 1) / m), 0.027, 0.027, B.body, P.wood, fine ? 6 : 4, 0, [1, 1.4]);
@@ -394,6 +399,7 @@ export function lookOf(type: string, seed: number, colours: readonly (readonly (
     case 'monk': on.push(KIT.klobuk); look.hem = 1.42; look.pose = does === 'talks' ? POSE.talk : r(19) < 0.6 ? POSE.folded : POSE.free; break;
     case 'budochnik': on.push(cold ? KIT.fur : KIT.round, KIT.sash, KIT.halberd, KIT.shaven); look.hem = 1.12; look.pose = POSE.halberd; break;
     case 'izvozchik': on.push(cold ? KIT.fur : KIT.coach, KIT.sash, KIT.plate, KIT.whip); look.hem = 1.15; look.pose = does === 'drives' ? POSE.reins : does === 'talks' ? POSE.talk : POSE.free; break;
+    case 'carriage': on.push(cold ? KIT.fur : KIT.coach, KIT.sash); look.hem = 1.15; look.pose = does === 'drives' ? POSE.reins : POSE.free; break;
     case 'dvornik':
       on.push(cold ? KIT.fur : r(10) < 0.6 ? KIT.felt : KIT.round, KIT.sash, KIT.apron);
       if (does === 'sweeps') { on.push(KIT.broom); look.pose = POSE.broom; } else if (does === 'walks' && r(19) < 0.55) { on.push(KIT.pails); look.pose = POSE.pails; look.carry = 'вода в вёдрах'; } else if (does === 'talks') look.pose = POSE.talk;

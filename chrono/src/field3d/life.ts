@@ -18,8 +18,10 @@
    the watchmen's boxes are instanced too; one draw lays a shade under all of them, one the chimneys' smoke; only the lanes within 350 m of
    the eye are walked. */
 import * as THREE from 'three';
-import { booth, DIGIT_MARK, farTownsman, farTownswoman, HANG, KIT, KIT_MARK, LOAD, loads, type Look, lookOf, POSE, shaftHorse, townsman, townswoman, WARE } from './shared/townsfolk';
-import { SKIRT_STRIDE, STRIDE, WALK_GLSL } from './shared/walk';
+import { booth, DIGIT_MARK, farTownsman, farTownswoman, HANG, KIT, KIT_MARK, LOAD, loads, type Look, lookOf, POSE, shaftHorse, STRAP, townsman, townswoman, WARE } from './shared/townsfolk';
+import type { Spot } from './shared/form';
+import { onHead } from './shared/manform';
+import { LIMB_GLSL, SKIRT_STRIDE, STRIDE, WALK_GLSL } from './shared/walk';
 import { CHARACTER_GLSL, NOISE_GLSL } from './shared/finish';
 import { PUFF_GLSL, puffTile } from './shared/puffs';
 import { AIR_GLSL } from './common';
@@ -44,11 +46,13 @@ export interface LifeCard { kick: string; title: string; line: string; lines: { 
 
 /* ───────── models ───────── */
 type Model = 'man' | 'woman' | 'soldier' | 'horse' | 'dog' | 'telega' | 'kibitka' | 'droshky' | 'carriage' | 'booth';
+/** the figure and its things: a thing is shaded by the figure and itself, not by what another carries */
+const dressed = (b: Builder): THREE.InstancedBufferGeometry => b.geometry((i) => { const m = b.mark[i]!; return m >= DIGIT_MARK ? KIT.plate + 1 : m >= KIT_MARK ? m - KIT_MARK + 1 : 0; });
 /** the measures of detail of a model: how it is made, how far from the eye it is drawn (metres), how many of it at most */
 interface Cut { make: () => THREE.InstancedBufferGeometry; to: number; cap: number }
 const MODELS: Record<Model, Cut[]> = {
-  man: [{ make: () => townsman('hero').geometry(), to: 24, cap: 90 }, { make: () => townsman('near').geometry(), to: 85, cap: 240 }, { make: () => farTownsman().geometry(), to: Infinity, cap: 640 }],
-  woman: [{ make: () => townswoman('hero').geometry(), to: 24, cap: 90 }, { make: () => townswoman('near').geometry(), to: 85, cap: 200 }, { make: () => farTownswoman().geometry(), to: Infinity, cap: 420 }],
+  man: [{ make: () => dressed(townsman('hero')), to: 24, cap: 90 }, { make: () => dressed(townsman('near')), to: 85, cap: 240 }, { make: () => dressed(farTownsman()), to: Infinity, cap: 640 }],
+  woman: [{ make: () => dressed(townswoman('hero')), to: 24, cap: 90 }, { make: () => dressed(townswoman('near')), to: 85, cap: 200 }, { make: () => dressed(farTownswoman()), to: Infinity, cap: 420 }],
   soldier: [{ make: () => soldier('hero'), to: 20, cap: 90 }, { make: () => soldier('near'), to: 90, cap: 300 }, { make: () => soldier('far'), to: Infinity, cap: 520 }],
   horse: [{ make: () => shaftHorse('hero').geometry(), to: 30, cap: 60 }, { make: () => shaftHorse('near').geometry(), to: 100, cap: 120 }, { make: farHorse, to: Infinity, cap: 200 }],
   dog: [{ make: dog, to: Infinity, cap: 60 }],
@@ -97,7 +101,7 @@ function vehicle(kind: 'telega' | 'kibitka' | 'droshky' | 'carriage'): THREE.Ins
       for (let k = 0; k < 3; k++) b.box(0.028, 0.105, 2.56, [(0.565 + 0.035 * k) * s, 1.05 + k * 0.125, 0], W, P.wood, [1, 1], 0, 0, 0.27 * s);
       for (const z of [-1.1, -0.4, 0.35, 1.1]) b.cap([0.57 * s, 0.93, z], [0.69 * s, 1.42, z], 0.022, 0.018, W, P.wood, 5, 0);
     }
-    for (const z of [-1.25, 1.25]) b.box(1.12, 0.24, 0.03, [0, 1.09, z], W, P.wood);
+    b.box(1.12, 0.24, 0.03, [0, 1.09, 1.25], W, P.wood).box(1.12, 0.06, 0.05, [0, 0.99, -1.25], W, P.wood);
     b.box(1.2, 0.035, 0.26, [0, 1.06, -0.95], W, P.wood);
     loads(b);
   } else if (kind === 'kibitka') {
@@ -106,16 +110,54 @@ function vehicle(kind: 'telega' | 'kibitka' | 'droshky' | 'carriage'): THREE.Ins
     b.lathe([[0.15, 0.6, 0.62], [0.9, 0.62, 0.6], [1.5, 0.56, 0.48], [1.85, 0.32, 0.26], [1.95, 0.02, 0.02]], 0, W, P.cloth, 10, false, false);
     b.box(0.9, 0.35, 0.35, [0, 1.3, -1.05], W, P.wood);
   } else if (kind === 'droshky') {
-    /* the long low bench the fare sits astride, the driver's seat before it */
-    b.box(0.34, 0.24, 1.7, [0, 0.82, 0.15], W, P.cloth).box(0.75, 0.05, 1.9, [0, 0.66, 0.1], W, P.wood);
-    for (const s of [-1, 1]) b.box(0.12, 0.05, 1.6, [0.42 * s, 0.6, 0.1], W, P.wood, [1, 1], 0, 0, 0.3 * s);
+    /* the long low bench the fare sits astride, stuffed and covered, its tail turned up; the driver's end before it; a board for the feet
+       along each side, and a leather wing over each wheel */
+    b.box(0.3, 0.12, 1.84, [0, 0.74, 0.08], W, P.wood, [1, 1]).box(0.1, 0.09, 2.0, [0, 0.64, 0], W, P.wood);
+    b.loft([[-0.86, 0.1, 0.03, 0.83], [-0.82, 0.17, 0.075, 0.84], [-0.4, 0.185, 0.09, 0.85], [0.35, 0.2, 0.095, 0.85], [0.8, 0.21, 0.1, 0.87], [0.98, 0.2, 0.09, 0.93], [1.06, 0.12, 0.04, 0.99]], W, P.cloth, 12);
+    for (const z of [-0.3, 0.12, 0.54]) b.box(0.4, 0.012, 0.02, [0, 0.945, z], W, P.steel);
+    for (const s of [-1, 1]) {
+      b.box(0.2, 0.03, 1.16, [0.43 * s, 0.46, 0], W, P.wood).box(0.34, 0.03, 0.05, [0.27 * s, 0.55, -0.4], W, P.steel, [1, 1], 0, 0, 0.55 * s).box(0.34, 0.03, 0.05, [0.27 * s, 0.55, 0.4], W, P.steel, [1, 1], 0, 0, 0.55 * s);
+      for (const [z, rr] of [[-0.95, r * FORE + 0.07], [0.95, r + 0.07]] as const) {
+        const arc = [-1, 1].map((e) => Array.from({ length: 9 }, (_, i): Spot => { const a = -1.15 + (2.3 * i) / 8; return { p: [track * s + e * 0.09, z < 0 ? r * FORE + Math.cos(a) * rr : r + Math.cos(a) * rr, z + Math.sin(a) * rr], n: [0, Math.cos(a), Math.sin(a)] }; }));
+        b.sheet(arc, W, P.cloth, { closed: false });
+      }
+    }
   } else {
-    /* a carriage body slung between its wheels, windows dark, the coachman's box in front */
-    b.box(1.35, 1.25, 1.9, [0, 1.65, 0.15], W, P.cloth, [0.92, 0.95]).box(1.4, 0.08, 1.95, [0, 2.3, 0.15], W, P.steel);
-    for (const s of [-1, 1]) b.box(0.02, 0.55, 0.7, [0.69 * s, 1.85, 0.15], W, P.steel);
-    b.box(0.9, 0.5, 0.6, [0, 1.6, -1.25], W, P.wood).box(1.6, 0.06, 0.08, [0, 0.95, -0.9], W, P.steel);
+    /* a carriage body slung between its wheels: rounded below, the roof a little arched, a door and three windows a side, mouldings, lamps;
+       the coachman's box under its cloth before it, a board for the footmen behind, the straps and springs that carry it */
+    const side: [number, number][] = [[-0.86, 2.3], [-0.9, 1.86], [-0.84, 1.5], [-0.66, 1.2], [-0.38, 1.06], [0, 1.02], [0.42, 1.04], [0.74, 1.16], [0.95, 1.42], [1.02, 1.8], [1.0, 2.3]], mid: [number, number] = [0.06, 1.72];
+    const wide = (y: number): number => 0.56 + 0.13 * Math.sin(Math.min(1, Math.max(0, (y - 1.02) / 1.28)) * 2.2), O = side.length;
+    for (const s of [-1, 1] as const) {
+      const ring = (k: number, off: number): Spot[] => side.map(([z, y]): Spot => { const zz = mid[0] + (z - mid[0]) * k, yy = mid[1] + (y - mid[1]) * k; return { p: [s * (wide(yy) + off), yy, zz], n: [s, 0.12, 0] }; });
+      b.sheet(s > 0 ? [ring(1, 0), ring(0.7, 0.012), ring(0.36, 0.018), ring(0.01, 0.02)] : [ring(0.01, 0.02), ring(0.36, 0.018), ring(0.7, 0.012), ring(1, 0)], W, P.cloth, { closed: true });
+      /* the windows: the door's and one before and behind it, dark glass in a moulding */
+      for (const [z, w0, h, y] of [[0.08, 0.5, 0.5, 1.95], [-0.52, 0.42, 0.46, 1.96], [0.68, 0.42, 0.46, 1.96]] as const) {
+        const x = wide(y) + 0.022; b.box(0.012, h, w0, [s * x, y, z], W, P.steel);
+        for (const e of [-1, 1]) b.box(0.02, 0.022, w0 + 0.04, [s * (x + 0.004), y + (e * h) / 2, z], W, P.metal).box(0.02, h + 0.02, 0.022, [s * (x + 0.004), y, z + (e * w0) / 2], W, P.metal);
+      }
+      for (const z of [-0.23, 0.39]) b.box(0.01, 0.62, 0.012, [s * (wide(1.4) + 0.024), 1.38, z], W, P.metal);
+      b.box(0.012, 0.016, 1.66, [s * (wide(1.64) + 0.021), 1.64, 0.06], W, P.metal).ell([s * (wide(1.55) + 0.045), 1.56, 0.31], [0.02, 0.014, 0.03], W, P.metal, 6, 4);
+      b.box(0.26, 0.02, 0.24, [s * 0.62, 0.86, 0.08], W, P.steel).link([s * 0.6, 0.87, 0.18], W, [s * 0.5, 1.06, 0.18], W, 0.014, P.steel, 0, 4).link([s * 0.6, 0.87, -0.02], W, [s * 0.5, 1.06, -0.02], W, 0.014, P.steel, 0, 4);
+      b.box(0.13, 0.2, 0.13, [s * 0.68, 1.95, -0.98], W, P.metal, [0.8, 0.8]).box(0.09, 0.12, 0.135, [s * 0.68, 1.95, -0.98], W, P.steel).cap([s * 0.68, 2.05, -0.98], [s * 0.68, 2.16, -0.98], 0.05, 0.012, W, P.metal, 6, 1);
+      /* the springs, bent up from the axles, and the straps from them to the body */
+      for (const [z0, z1, y0] of [[-1.02, -0.72, 0.62], [1.12, 0.84, 0.72]] as const) {
+        const bow = Array.from({ length: 7 }, (_, i): [number, number, number] => { const a = (i / 6) * 2.3; return [s * 0.46, y0 + 0.62 * Math.sin(a * 0.68), z0 + Math.sign(z0) * 0.2 * Math.sin(a) - (z0 - z1) * (i / 6) ** 2 * 0.3]; });
+        for (let i = 0; i < 6; i++) b.cap(bow[i]!, bow[i + 1]!, 0.02, 0.018, W, P.steel, 5, 0, [2, 0.7]);
+        b.link(bow[6]!, W, [s * 0.46, 1.1, z1 * 0.7], W, 0.018, P.boots, 0, 4);
+      }
+    }
+    /* the front, the bottom and the back between the two sides; the roof */
+    b.sheet([-1, 1].map((s) => side.map(([z, y], i): Spot => { const [za, ya] = side[Math.max(0, i - 1)]!, [zb, yb] = side[Math.min(O - 1, i + 1)]!, l = Math.hypot(zb - za, yb - ya); return { p: [s * wide(y), y, z], n: [0, -(zb - za) / l, (yb - ya) / l] }; })), W, P.cloth, { closed: false });
+    b.box(0.86, 0.46, 0.012, [0, 1.98, -0.905], W, P.steel);
+    b.sheet([-0.93, -0.5, 0.07, 0.64, 1.07].map((z, r) => Array.from({ length: 9 }, (_, i): Spot => { const u = -1 + i / 4, e = r === 0 || r === 4 ? 0 : 1; return { p: [u * 0.72, 2.31 + 0.085 * (1 - u * u) * (0.55 + 0.45 * e), z], n: [u * 0.25, 1, (z - 0.07) * 0.1] }; })), W, P.cloth, { closed: false });
+    for (const s of [-1, 1]) b.box(0.05, 0.05, 2.02, [s * 0.715, 2.3, 0.07], W, P.metal); for (const z of [-0.94, 1.08]) b.box(1.46, 0.05, 0.05, [0, 2.3, z], W, P.metal);
+    /* the pole that joins the axles, the box with its cloth, the board under the coachman's feet, the footmen's board */
+    b.box(0.1, 0.1, 2.3, [0, 0.72, 0], W, P.wood).box(0.7, 0.06, 0.5, [0, 1.62, -1.25], W, P.wood);
+    b.lathe([[1.24, 0.5, 0.36, -1.25], [1.3, 0.49, 0.35, -1.25], [1.64, 0.42, 0.29, -1.25], [1.69, 0.38, 0.25, -1.25], [1.7, 0.01, 0.01, -1.25]], 0, W, P.epaulettes, 18, false, false).lathe([[1.22, 0.505, 0.365, -1.25], [1.265, 0.5, 0.36, -1.25]], 0, W, P.metal, 18, false, false);
+    for (const s of [-1, 1]) b.cap([s * 0.3, r * 0.9, -0.98], [s * 0.3, 1.32, -1.5], 0.024, 0.02, W, P.steel, 5, 0).cap([s * 0.3, 1.3, -1.45], [s * 0.3, 1.3, -1.84], 0.018, 0.018, W, P.steel, 5, 0);
+    b.box(0.8, 0.03, 0.36, [0, 1.32, -1.72], W, P.wood, [1, 1], -0.25).box(0.9, 0.04, 0.34, [0, 0.98, 1.36], W, P.wood); for (const s of [-1, 1]) b.link([s * 0.3, 0.97, 1.3], W, [s * 0.3, r, 0.98], W, 0.02, P.steel, 0, 4);
   }
-  return b.geometry();
+  return dressed(b);
 }
 
 /** a street lantern: a post and a glazed box on it, as the town's own (city.ts, buildLanterns) */
@@ -127,7 +169,11 @@ function lampPost(): THREE.InstancedBufferGeometry {
 }
 
 /* ───────── the shaders: the bones of a walker, a sitter, a horse's walk; the light of the field ───────── */
+/** the middle of an eye and of a brow on the head (manHead) */
+const EYE = onHead(5.5, 19.5, -0.0012).p, BROW = onHead(14, 21, 0.001).p;
 const F = (n: number): string => (Number.isInteger(n) ? n.toFixed(1) : String(n));
+/** the length of a horse's walking stride */
+const PACE = 1.645;
 const VS = /* glsl */ `
 attribute float bone; attribute float part; attribute vec2 tint;   // tint: how open the point is, its mark (geometry.ts, townsfolk.ts)
 attribute vec4 aAt;     // x, y, z, yaw (clockwise from north)
@@ -137,8 +183,10 @@ attribute vec4 aFolk;   // x: the person's own number, y: what is on him (bits),
 attribute vec2 aSize;   // his height and breadth
 uniform float uFigure;  // −1 a man, −2 a woman, 1 a horse, 0 anything else
 uniform vec2 uWheel;    // the radii of the hind and the fore wheels
-varying vec3 vN; varying vec3 vW; varying vec3 vC; varying vec4 vO; varying float vM;
+varying vec3 vN; varying vec3 vW; varying vec3 vC; varying vec4 vO; varying float vM; varying vec3 vH;
 ${WALK_GLSL}
+const float PI = 3.14159265;
+${LIMB_GLSL}
 float h11(float n) { return fract(sin(n * 127.1 + 3.7) * 43758.5453); }
 bool has(int k) { return ((int(aFolk.y + 0.5) >> k) & 1) == 1; }
 vec3 rx(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }
@@ -174,6 +222,11 @@ void main() {
   /* what this one has not about him is folded away */
   if (mark > ${F(DIGIT_MARK - 0.5)}) { int d = int(mark - ${F(DIGIT_MARK - 0.5)}); if (!has(${KIT.plate}) || d % 10 != int(h11(seed * 37.0 + float(d / 10)) * 4.0)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; } }
   else if (mark > ${F(KIT_MARK - 0.5)}) { if (!has(int(mark - ${F(KIT_MARK - 0.5)}))) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; } }
+  if (folk) {
+    if (bone == ${B.head}. && part == ${P.hide}. && mark < 0.05 && p.z < -0.06) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // the brows are painted (the pixel stage)
+    if (woman && has(${WARE.jacket}) && bone == ${B.torso}. && (abs(mark - ${F(KIT_MARK + WARE.galloon)}) < 0.1 || abs(mark - ${F(STRAP)}) < 0.1)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // the frock's straps, under the jacket
+    if (bone == ${B.head}.) { float f = h11(seed * 53.9) - 0.5, j = h11(seed * 67.1) - 0.5; p.x *= 1.0 + 0.075 * f + (woman ? -0.05 : 0.0) * smoothstep(1.6, 1.5, p.y) + 0.12 * j * smoothstep(1.58, 1.5, p.y) * step(1.47, p.y); if (p.z < -0.07 && p.y < 1.62) p.z += (h11(seed * 71.3) - 0.5) * 0.012 * smoothstep(0.03, 0.0, abs(p.x)) * smoothstep(1.53, 1.56, p.y); }
+  }
   float ph = aDo.x, walk = aDo.z, sit = aDo.y;
   if (uFigure < 0.5) {
     float reach = cos(6.2831853 * ph), stride = walk * ${STRIDE};
@@ -182,10 +235,10 @@ void main() {
     bool thigh = bone == ${B.thighL}. || bone == ${B.thighR}., leg = thigh || bone == ${B.shinL}. || bone == ${B.shinR}. || bone == ${B.footL}. || bone == ${B.footR}.;
     if (folk) {
       if (abs(mark - ${F(BEARD)}) < 0.1 && (has(${KIT.shaven}) || h11(seed * 19.7) > 0.88)) p -= n * 0.05;
-      if (!woman && leg && abs(part - ${P.trousers}.0) < 0.5) { float side = sign(p.x) * 0.095; p.x = side + (p.x - side) * 1.16; p.z *= 1.16; }
+      if (!woman && leg && abs(part - ${P.trousers}.0) < 0.5) { float side = sign(p.x) * 0.095; float wide = 1.0 + 0.16 * smoothstep(0.86, 0.62, p.y); p.x = side + (p.x - side) * wide; p.z *= wide; }
       if (bone == ${B.root}. && p.y < ${F(HANG)}) {
         /* the skirts: as long as his own; the knees carry them before and behind; seated, they lie on the lap and fall from the knees */
-        float d = (${F(HANG)} - p.y) * aFolk.w; p.y = ${F(HANG)} - d;
+        bool hung = mark > ${F(KIT_MARK - 0.5)} && part != ${P.cloth}. && part != ${P.metal}. && part != ${P.coat}. && part != ${P.cuffs}.; float d = (${F(HANG)} - p.y) * (hung ? 1.0 : aFolk.w); p.y = ${F(HANG)} - d;
         float k = min(1.0, d / 0.62) * 0.235 * reach * stride / 1.16, side = smoothstep(-0.11, 0.11, p.x), at = mix(-k, k, side), edge = 1.0 - smoothstep(0.17, 0.3, abs(p.x));
         float push = p.z < 0.0 ? min(0.0, at - 0.1 - p.z) : max(0.0, at + 0.12 - p.z);
         p.z += push * edge * (1.0 - sit) + 0.02 * d * beat.y;
@@ -212,14 +265,20 @@ void main() {
       bool left = bone <= ${B.foreArmL}.;
       float side = left ? -1. : 1.; vec3 hold = left ? armL : armR; float swing = 1. - .88 * (left ? busy.x : busy.y);
       float arm = hold.x + swing * side * (.19*beat.x + .053*beat.y);
-      if (folk) p.x += side * (stout - 1.0) * 0.19;
+      if (folk) {
+        /* a woman's shoulders are narrower than a soldier's, her arm thinner; a civil coat has no padding */
+        float up = smoothstep(1.1, 1.38, p.y), axis = side * mix(0.213, 0.18, up);
+        p.x = axis + (p.x - axis) * (woman ? 0.88 : 0.96); p.z *= woman ? 0.9 : 0.97; p.x += side * ((stout - 1.0) * 0.19 - (woman ? 0.026 : 0.01) * up);
+      }
       vec3 elbow = vec3(${JOINT.elbowR}), shoulder = vec3(${JOINT.shoulderR}); elbow.x *= side; shoulder.x *= side;
       if (bone == ${B.foreArmL}. || bone == ${B.foreArmR}.) {
         float flex = hold.y + swing * side * (.056*beat.x+.09*beat.y);
         p = aboutX(p, elbow, flex); n = rx(n, flex);
       }
-      p = aboutX(p, shoulder, arm); n = rx(n, arm);
-      p = rz(p - shoulder, side * hold.z) + shoulder; n = rz(n, side * hold.z);
+      /* the shoulder itself turns only a little: the coat's sleeve goes over from the breast to the arm */
+      float flesh = folk && bone != ${B.foreArmL}. && bone != ${B.foreArmR}. ? mix(.35, 1., smoothstep(shoulder.y + .035, shoulder.y - .13, position.y)) : 1.;
+      p = aboutX(p, shoulder, arm * flesh); n = rx(n, arm * flesh);
+      p = rz(p - shoulder, side * hold.z * flesh) + shoulder; n = rz(n, side * hold.z * flesh);
     }
     if (folk) {
       float rest = sin(.63*aDo.w)*(1.-walk)*(1.-sit);
@@ -251,15 +310,15 @@ void main() {
     if (bone >= ${B.legFL}. && bone <= ${B.legHRlow}. || bone >= ${B.hoofFL}. && bone <= ${B.hoofHR}.) {
       int leg = bone >= ${B.hoofFL}. ? int(bone - ${B.hoofFL}. + 0.5) : int((bone - ${B.legFL}.) * 0.5 + 0.1);
       bool hoof = bone >= ${B.hoofFL}., low = !hoof && mod(bone - ${B.legFL}., 2.0) > 0.5, fore = leg < 2;
-      float s = fract(cycle - (leg == 0 ? 0.25 : leg == 1 ? 0.75 : leg == 2 ? 0.0 : 0.5)), u = max(0.0, (s - 0.62) / 0.38), e = u * u * (3.0 - 2.0 * u);
-      float z = (s < 0.62 ? s / 0.62 - 0.5 : 0.5 - e) * 1.02 * walk, top = fore ? ${F(HORSE.fore.top)} : ${F(HORSE.hind.top)}, up = sin(3.14159 * u) * walk, fold = up * (fore ? 1.0 : 0.8);
-      float a = -atan(z, top), upper = a + (fore ? 0.5 : -0.52) * fold, lower = fore ? -fold : fold;
-      vec3 joint = vec3(0.0, top, fore ? ${F(HORSE.fore.z)} : ${F(HORSE.hind.z)}), knee = vec3(0.0, fore ? ${F(HORSE.fore.knee)} : ${F(HORSE.hind.knee)}, joint.z + (fore ? ${F(HORSE.fore.kneeBack)} : ${F(HORSE.hind.hockBack)})), fet = vec3(0.0, ${F(HORSE.fore.fetlock)}, joint.z);
-      if (hoof) { float level = -(upper + lower) + (fore ? -0.8 : 0.5) * up; p = aboutX(p, fet, level); n = rx(n, level); }
-      if (low || hoof) { p = aboutX(p, knee, lower); n = rx(n, lower); }
-      float down = clamp((top - position.y) / top, 0.0, 1.0);
-      p = aboutX(p, joint, upper); n = rx(n, upper);
-      p.y -= top * (1.0 - cos(a)) * down * (1.0 - u);
+      float s = fract(cycle - (leg == 0 ? 0.25 : leg == 1 ? 0.75 : leg == 2 ? 0.0 : 0.5));
+      vec2 f = foot(s, 0.62, 0.62 * ${F(PACE)}, 0.12) * step(0.01, walk);
+      float zr = fore ? ${F(HORSE.fore.z)} : ${F(HORSE.hind.z)}, top = fore ? ${F(HORSE.fore.top)} : ${F(HORSE.hind.top)}, knee = fore ? ${F(HORSE.fore.knee)} : ${F(HORSE.hind.knee)}, kz = zr + (fore ? ${F(HORSE.fore.kneeBack)} : ${F(HORSE.hind.hockBack)});
+      vec3 P0 = vec3(0.0, top, zr), K0 = vec3(0.0, knee, kz), F0 = vec3(0.0, 0.0, zr - 0.02);
+      vec2 a = ik2(P0.yz, vec2(f.y, zr - 0.02 + f.x), length(K0.yz - P0.yz), length(F0.yz - K0.yz), !fore);
+      float tu = a.x - atan(-(K0.z - P0.z), -(K0.y - P0.y)), tl = a.y - atan(-(F0.z - K0.z), -(F0.y - K0.y));
+      if (hoof) { float r = -tl + (fore ? -1.0 : 0.6) * sin(3.14159 * max(0.0, (s - 0.62) / 0.38)) * 0.9 * walk; vec3 fet = vec3(0.0, ${F(HORSE.fore.fetlock)}, zr); p = aboutX(p, fet, r); n = rx(n, r); }
+      if (low || hoof) { p = aboutX(p, K0, tl - tu); n = rx(n, tl - tu); }
+      p = aboutX(p, P0, tu); n = rx(n, tu);
     }
     if (bone == ${B.neck}. || bone == ${B.hhead}.) { float a = 0.045 * sin(12.566 * cycle) * walk + 0.05 * sin(aDo.w * 0.4) * (1.0 - walk) - 0.03; p = aboutX(p, vec3(0.0, 1.36, -0.58), a); n = rx(n, a); }
     if (bone == ${B.tail}.) { float a = 0.07 * sin(aDo.w * 0.9) - 0.05; p = aboutX(p, vec3(0.0, 1.36, 0.86), a); p.x += 0.05 * sin(aDo.w * 1.1) * (1.36 - p.y); }
@@ -271,11 +330,11 @@ void main() {
   vN = vec3(n.x * c - n.z * s, n.y, n.x * s + n.z * c);
   vW = w; vO = vec4(position, tint.x);
   /* the colours and the stuff of each part (vM: 0 cloth, 1 hide and hair, 2 planed wood, 3 iron and tin, 4 copper and gold lace, 5 a checked or
-     striped weave, 6 leather, 7 bread and straw, 8 fur, 9 skin, 10 wound foot-cloths, 11 plain linen) */
+     striped weave, 6 leather, 7 bread and straw, 8 fur, 9 skin, 10 wound foot-cloths, 11 plain linen, 12 the staves of a round box, 13 an eye, 14 a mane, 15 brocade) */
   float pt = part + 0.5; int k = int(pt);
   vec3 col = aC0 * 0.8; float m = 0.0;
   if (k == ${P.skin}) {
-    float tan_ = h11(seed * 61.3); col = vec3(0.78, 0.62, 0.51) * mix(vec3(1.05, 1.03, 1.02), vec3(0.86, 0.79, 0.73), folk ? tan_ * tan_ : 0.3); m = 9.0;
+    float tan_ = h11(seed * 61.3); col = vec3(0.78, 0.62, 0.51) * mix(vec3(1.05, 1.03, 1.02), vec3(0.9, 0.83, 0.78), folk ? tan_ * tan_ : 0.3); m = 9.0;
     if (mark < 1.5) col = mix(col, vec3(0.64, 0.33, 0.28), mark * (woman ? 0.72 : 0.6));
     if (folk && has(${KIT.gloved}) && bone > ${B.head}.5) { col = vec3(0.33, 0.24, 0.16); m = 6.0; }
   }
@@ -284,15 +343,16 @@ void main() {
     if (uFigure > 0.5 && abs(mark - ${F(HAIR)}) < 0.1) { col = aC1; m = 1.0; }
     if (folk && !woman && leg_(bone) && has(${KIT.bast})) { bool foot = bone == ${B.footL}. || bone == ${B.footR}.; col = foot ? vec3(0.52, 0.42, 0.26) : vec3(0.6, 0.56, 0.48); m = foot ? 7.0 : 10.0; }
   }
-  else if (k == ${P.wood}) { float h = fract(seed * 5.3 + aAt.w * 0.13); col = mix(vec3(0.4, 0.29, 0.19), vec3(0.45, 0.41, 0.36), h) * (0.85 + 0.3 * h11(h + 2.0)); m = 2.0; }
+  else if (k == ${P.wood}) { float h = fract(seed * 5.3 + aAt.w * 0.13); col = mix(vec3(0.4, 0.29, 0.19), vec3(0.45, 0.41, 0.36), h) * (0.85 + 0.3 * h11(h + 2.0)); m = 2.0; if (!folk && aFolk.z > 1.5) { m = 12.0; col *= 1.35; } }
   else if (k == ${P.steel}) { col = vec3(0.24, 0.24, 0.25); m = 3.0; if (folk && bone == ${B.torso}.) col = vec3(0.42, 0.42, 0.43); }
   else if (k == ${P.metal}) { col = folk && !woman ? vec3(0.62, 0.62, 0.6) : folk ? vec3(0.66, 0.5, 0.2) : vec3(0.5, 0.42, 0.24); m = folk && !woman ? 3.0 : 4.0; }
   else if (k == ${P.armour}) { col = vec3(0.6, 0.33, 0.19); m = 4.0; }
   else if (folk) {
-    if (k == ${P.coat}) { col = aC0; if (has(${KIT.checked})) m = 5.0; }
+    bool rich = woman && has(${WARE.veil});
+    if (k == ${P.coat}) { col = aC0; m = has(${KIT.checked}) ? 5.0 : rich ? 15.0 : 0.0; }
     else if (k == ${P.collar}) col = woman ? mix(aC0, vec3(0.62, 0.48, 0.2), has(${WARE.galloon}) ? 0.85 : 0.0) * 0.95 : aC0 * 0.72;
-    else if (k == ${P.cuffs}) col = woman ? aC1 : aC0 * 0.82;
-    else if (k == ${P.lapels}) { bool sleeve = bone > ${B.head}.5 && has(${WARE.sleeved}); col = sleeve ? aC1 : vec3(0.84, 0.81, 0.74); m = sleeve ? 0.0 : 11.0; }
+    else if (k == ${P.cuffs}) { col = woman ? aC1 : aC0 * 0.82; if (rich) m = 15.0; }
+    else if (k == ${P.lapels}) { bool sleeve = bone > ${B.head}.5 && has(${WARE.sleeved}); col = sleeve ? aC1 : vec3(0.84, 0.81, 0.74); m = !sleeve ? 11.0 : rich ? 15.0 : 0.0; }
     else if (k == ${P.trousers}) { col = aC1; m = 11.0; }
     else if (k == ${P.headgear}) { col = aC2; if (woman && has(${WARE.kerchief}) && h11(seed * 4.7) > 0.5) m = 5.0; }
     else if (k == ${P.plume}) { col = mix(vec3(0.2, 0.15, 0.11), vec3(0.5, 0.44, 0.36), h11(seed * 8.9)); m = 8.0; }
@@ -307,12 +367,14 @@ void main() {
     else if (k == ${P.trousers}) col = aC1;
     else if (k == ${P.headgear} || k == ${P.plume}) col = aC2;
     else if (k == ${P.belts}) { col = uFigure > 0.5 ? vec3(0.17, 0.12, 0.09) : vec3(0.72, 0.68, 0.6); m = uFigure > 0.5 ? 6.0 : 0.0; if (bone == ${B.carriage}.) { col = vec3(0.46, 0.38, 0.26); m = 7.0; } }
-    else if (k == ${P.cloth}) { col = aC1; m = bone == ${B.carriage}. ? (aFolk.z > 0.5 ? 6.0 : 11.0) : 0.0; }
+    else if (k == ${P.cloth}) { col = aC1; m = bone == ${B.carriage}. ? (aFolk.z > 1.5 ? (aC1.x > 0.6 ? 0.0 : 12.0) : aFolk.z > 0.5 ? 6.0 : 11.0) : 0.0; }
     else if (k == ${P.pack}) { col = bone == ${B.carriage}. && has(${LOAD.hay}) ? vec3(0.56, 0.5, 0.27) : aC2; m = bone == ${B.carriage}. && has(${LOAD.hay}) ? 7.0 : 0.0; }
-    else if (k == ${P.epaulettes}) { col = vec3(0.5, 0.2, 0.15); m = 5.0; }
+    else if (k == ${P.epaulettes}) { col = aFolk.z > 0.5 ? aC1 * 1.5 + 0.03 : vec3(0.5, 0.2, 0.15); m = aFolk.z > 0.5 ? 0.0 : 5.0; }
     else if (k == ${P.hide}) { col = uFigure > 0.5 ? mix(aC0, aC1, min(1.0, mark) * 0.8) : bone == ${B.carriage}. ? mix(vec3(0.72, 0.69, 0.64), vec3(0.36, 0.27, 0.19), step(0.5, h11(floor(position.x * 5.9 + 9.0) + floor(position.y * 6.7) * 7.0))) : aC0; m = uFigure > 0.5 ? 1.0 : 0.0; }
   }
-  vC = col; vM = m;
+  vC = col; vM = m; vH = bone == ${B.head}. && uFigure < -0.5 ? hairOf(h11(seed * 73.7), 0.85 + 0.3 * h11(seed * 11.9)) + vec3(0.0, 0.0, 2.0 * step(uFigure, -1.5)) : vec3(-1.0);
+  if (folk && bone == ${B.head}. && k == ${P.boots}) { vM = 13.0; float g = h11(seed * 31.3); vC = g < 0.42 ? vec3(0.2, 0.12, 0.07) : g < 0.72 ? vec3(0.3, 0.38, 0.45) : vec3(0.28, 0.3, 0.2); }
+  if (part == ${P.boots}. && uFigure > 0.5 && abs(mark - ${F(HAIR)}) < 0.1) vM = 14.0;
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`.replace('void main() {', `bool leg_(float b) { return b >= ${B.thighL}. && b <= ${B.shinR}. || b == ${B.footL}. || b == ${B.footR}.; }\nvoid main() {`);
 const FS = /* glsl */ `
@@ -320,21 +382,41 @@ ${CHARACTER_GLSL}
 ${NOISE_GLSL}
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
 ${AIR_GLSL}
-varying vec3 vN; varying vec3 vW; varying vec3 vC; varying vec4 vO; varying float vM;
+varying vec3 vN; varying vec3 vW; varying vec3 vC; varying vec4 vO; varying float vM; varying vec3 vH;
 void main() {
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
   float d = length(vW - uEye), close = 1.0 - smoothstep(9.0, 26.0, d), open = 0.34 + 0.66 * vO.w;
-  int m = int(vM + 0.5); vec3 base = vC, v = (uEye - vW) / max(d, 1e-3); float shine = 0.0, tight = 30.0;
+  int m = int(vM + 0.5); vec3 base = vC, v = (uEye - vW) / max(d, 1e-3); float shine = 0.0;
   if (close > 0.0) {
     /* the stuff itself, close by: a weave, a check, the grain of a board, bast plaited, foot-cloths wound */
-    vec3 q = vO.xyz; float round_ = atan(q.x, -q.z);
-    if (m == 0 || m == 11) { float w = surfNoise(vec2(round_ * 26.0, q.y * 34.0)) - 0.5, t = surfNoise(vec2(round_ * 150.0, q.y * 170.0)) - 0.5; base *= 1.0 + close * (0.2 * w + 0.12 * t); }
+    vec3 q = vO.xyz; float round_ = atan(q.x, -q.z), arc = round_ * clamp(length(q.xz), 0.07, 0.34);
+    if (m == 0 || m == 11) { float w = surfNoise(vec2(arc * 34.0, q.y * 26.0)) - 0.5, t = surfNoise(vec2(arc * 210.0, q.y * 240.0)) - 0.5; base *= 1.0 + close * (0.07 * w + 0.17 * t); }
     else if (m == 2) { float g = surfNoise(vec2((q.x + q.y) * 46.0, q.z * 3.0)) - 0.5, r = surfNoise(vec2((q.x - q.y) * 130.0, q.z * 9.0)) - 0.5; base *= 1.0 + close * (0.36 * g + 0.2 * r); }
     else if (m == 7) base *= 1.0 + close * 0.42 * (surfNoise(vec2(q.x + q.z, q.y - q.z) * 95.0) - 0.45);
-    else if (m == 8) base *= 1.0 + close * 0.6 * (surfNoise(vec2(round_ * 24.0, q.y * 95.0)) - 0.5);
-    else if (m == 1) base *= 1.0 + close * 0.3 * (surfNoise(vec2(round_ * 40.0, q.y * 26.0)) - 0.5);
+    else if (m == 8) base *= 1.0 + close * 0.6 * (surfNoise(vec2(arc * 150.0, q.y * 70.0)) - 0.5);
+    else if (m == 1) base *= 1.0 + close * 0.2 * (surfNoise(vec2(q.z * 60.0 + arc * 60.0, q.y * 26.0)) - 0.5);
+    else if (m == 12) { float u = round_ * 6.05, k = fract(u), own = surfNoise(vec2(floor(u) * 7.3, 0.5)), g = surfNoise(vec2(u * 26.0, q.y * 2.6 + own * 9.0)) - 0.5; base *= (0.82 + 0.36 * own) * (1.0 + close * 0.5 * g) * (1.0 - 0.6 * (1.0 - smoothstep(0.0, 0.055, min(k, 1.0 - k)))); }
     else if (m == 10) base *= 1.0 - close * 0.42 * (1.0 - smoothstep(0.05, 0.14, abs(fract(q.y * 11.0 + abs(round_) * 0.7) - 0.5)));
   }
+  if (close > 0.0 && vH.x >= 0.0) {
+    /* the face: the brows, the lids, the white and the iris of an eye, the shade under the lip — by the place on the head, so every face keeps its own */
+    vec3 q = vO.xyz; float ax = abs(q.x), she = step(1.5, vH.z); vec3 hair = vH - vec3(0.0, 0.0, 2.0 * she); vec2 e = vec2(ax - ${F(EYE[0])}, q.y - ${F(EYE[1])});
+    if (m == 13) { float r = length(vec2(e.x + 0.0006, e.y * 1.05 - 0.0006)); vec3 iris = base; base = mix(vec3(0.62, 0.58, 0.54), iris * 0.35, smoothstep(0.0058, 0.005, r)); base = mix(base, iris, smoothstep(0.0048, 0.0038, r)); base = mix(base, vec3(0.02), smoothstep(0.0026, 0.0019, r)); base *= 1.0 - 0.6 * smoothstep(0.0016, 0.0046, e.y); shine = 0.8; }
+    else if (m == 9 && q.z < -0.05) {
+      float along = (ax - ${F(BROW[0])}) / 0.0175, arch = ${F(BROW[1])} + 0.0022 - 0.0034 * along * along - 0.0012 * along, thick = mix(0.0036, 0.0021, she) * (1.0 - 0.45 * max(0.0, along));
+      float brow = (1.0 - smoothstep(thick * 0.45, thick, abs(q.y - arch))) * (1.0 - smoothstep(0.75, 1.12, abs(along))) * (0.7 + 0.3 * surfNoise(vec2(q.x * 900.0, q.y * 300.0)));
+      float socket = 1.0 - smoothstep(0.5, 1.35, length(vec2(e.x / 0.0175, e.y / 0.0125))), lid = (1.0 - smoothstep(0.0006, 0.0017, abs(e.y - 0.0062 + 42.0 * e.x * e.x))) * (1.0 - smoothstep(0.009, 0.0135, abs(e.x)));
+      base *= 1.0 - close * (0.24 * socket + 0.5 * lid); base = mix(base, hair * 0.8, close * 0.88 * brow);
+      base *= 1.0 + close * 0.1 * (surfNoise(q.xy * 260.0) - 0.5);
+    }
+  }
+  if (m == 15) {
+    /* brocade: a lattice of ogees with a flower in each, a gold thread in the pattern */
+    float fade = 1.0 - smoothstep(8.0, 34.0, d); vec2 g = vec2(atan(vO.x, -vO.z) * 2.5465, vO.y * 7.5); float f = cos(6.2831853 * g.x) + cos(6.2831853 * g.y);
+    vec2 c = f > 0.0 ? g - floor(g + 0.5) : g - floor(g) - 0.5; float leaf = 0.15 + 0.06 * cos(6.0 * atan(c.x, c.y)), flower = 1.0 - smoothstep(leaf - 0.025, leaf + 0.025, length(c)), net = 1.0 - smoothstep(0.08, 0.2, abs(f)), gold = fade * max(flower * 0.85, net * 0.6);
+    base = mix(base, vec3(0.62, 0.46, 0.2), gold * 0.62); shine = 0.25 * gold;
+  }
+  if (m == 14) { base *= 1.0 + (0.25 + 0.75 * close) * 0.7 * (surfNoise(vec2(vO.z * 120.0 + vO.x * 90.0, vO.y * 7.0)) - 0.45); m = 1; }
   if (m == 5) {
     float a = atan(vO.x, -vO.z), fade = 1.0 - smoothstep(14.0, 60.0, d);
     float u = smoothstep(0.32, 0.36, abs(fract(a * 3.8) - 0.5)), w = smoothstep(0.32, 0.36, abs(fract(vO.y * 13.0) - 0.5)), line = (1.0 - smoothstep(0.03, 0.05, abs(fract(a * 3.8 + 0.5) - 0.5))) + (1.0 - smoothstep(0.03, 0.05, abs(fract(vO.y * 13.0 + 0.5) - 0.5)));
@@ -342,6 +424,7 @@ void main() {
   }
   float dn = dot(n, uSun), sun = clamp((dn + 0.12) / 1.12, 0.0, 1.0) * sunShadow(vW + n * 0.1);
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5), col = base * (amb * open + uSunColour * sun * 0.9 * (0.6 + 0.4 * vO.w) + edgeLight(n, vW) * 0.6 * open);
+  if (shine > 0.0) col += shine * (uSky * 0.1 + uSunColour * sun * 0.6 * pow(max(dot(n, normalize(v + uSun)), 0.0), 60.0));
   if (m == 9) { float wrap_ = clamp((dn + 0.45) / 1.45, 0.0, 1.0); col += base * vec3(0.5, 0.16, 0.1) * uSunColour * (wrap_ - max(dn, 0.0)) * 0.22 * sun; }
   float near = 1.0 - smoothstep(40.0, 85.0, d);
   if (near > 0.0) {
@@ -349,7 +432,7 @@ void main() {
     if (m == 3 || m == 4) { vec3 r = reflect(-v, n), sky = mix(uGround * 0.4, uSky * (0.85 + 0.6 * max(r.y, 0.0)), smoothstep(-0.12, 0.22, r.y)); col = mix(col, base * (0.3 * amb + 1.1 * sky) * open + uSunColour * sun * (pow(h, 50.0) * (0.35 + base) * 1.3 + 0.25 * base), 0.7 * near); }
     else if (m == 6 || m == 1) col += near * open * (uSunColour * sun * 0.12 * pow(h, m == 6 ? 30.0 : 18.0) + uSky * 0.1 * pow(1.0 - max(dot(n, v), 0.0), 4.0));
   }
-  if (m == 0 || m == 5 || m == 11 || m == 8) col = fibreFinish(col, n, uEye - vW, 0.0); else if (m == 1) col = fibreFinish(col, n, uEye - vW, 1.0);
+  if (m == 0 || m == 5 || m == 11 || m == 8 || m == 15) col = fibreFinish(col, n, uEye - vW, 0.0); else if (m == 1) col = fibreFinish(col, n, uEye - vW, 1.0);
   gl_FragColor = vec4(inAir(col, vW, d), 1.0);
 }`;
 
@@ -817,7 +900,7 @@ export class Life {
       if (Math.hypot(a.x - eye.x, a.z - eye.z) > REACH) continue;
       const w = along(L, 0), box = this.boxes.get(L.id);
       this.person(out, 'budochnik', a.x, a.z, Math.atan2(w.fz, w.fx) + (h1(L.id, 31) - 0.5) * 0.9, h1(L.id, 33), { does: 'stands', phase });
-      if (box) out.push({ model: 'booth', type: 'budochnik', x: box.x, z: box.z, yaw: box.yaw, ph: 0, walk: 0, sit: 0, col: [[0.4, 0.4, 0.4], [0.34, 0.33, 0.31], [0.3, 0.3, 0.3]], carry: '', r: 1 });
+      if (box) out.push({ model: 'booth', type: 'budochnik', x: box.x, z: box.z, yaw: box.yaw, ph: 0, walk: 0, sit: 0, col: [[0.4, 0.4, 0.4], phase === 'winter' ? [0.8, 0.83, 0.88] : [0.33, 0.27, 0.21], [0.3, 0.3, 0.3]], carry: '', r: 1 });
     }
     this.scenes(out, phase, eye, 1 - 0.96 * nightly(m));
     if (this.data.types.dog) for (let i = 0; i < this.manors.length; i++) {
@@ -856,7 +939,7 @@ export class Life {
     /* the horse in the shafts, its collar at the shafts' end */
     /* (a moving cart's horse walks the lane itself, ahead of the cart, and turns where it turns) */
     const hx = hp ? hp.x : x + fx * 2.9, hz = hp ? hp.z : z + fz * 2.9, coat = COATS[Math.floor(h1(seed, 3) * COATS.length)]!, light = 0.82 + 0.36 * h1(seed, 4);
-    out.push({ model: 'horse', type, x: hx, z: hz, yaw: hp ? hp.yaw : yaw, ph: still ? 0 : dist / 1.645, walk: still ? 0 : 1, sit: 0, col: [coat[0]!.map((c) => c * light), [...coat[1]!], [...coat[1]!]], carry, r: 1.3 });
+    out.push({ model: 'horse', type, x: hx, z: hz, yaw: hp ? hp.yaw : yaw, ph: still ? 0 : dist / PACE, walk: still ? 0 : 1, sit: 0, col: [coat[0]!.map((c) => c * light), [...coat[1]!], [...coat[1]!]], carry, r: 1.3 });
     /* the driver on his seat (a cabman waits on his) */
     const seat = model === 'carriage' ? [1.25, 1.35] : model === 'kibitka' ? [1.05, 0.95] : model === 'droshky' ? [0.75, 0.45] : [0.95, 0.62];
     if (driver) this.person(out, model === 'droshky' ? 'izvozchik' : type, x + fx * seat[0]!, z + fz * seat[0]!, yaw, h1(seed, 6), { does: 'drives', phase, carry, lift: seat[1]! });
@@ -918,7 +1001,7 @@ export class Life {
       M.doo.setXYZW(i, a.ph, a.sit, a.walk, anim + a.yaw + 41 * k.seed);
       M.c0.setXYZ(i, c0[0]!, c0[1]!, c0[2]!); M.c1.setXYZ(i, c1[0]!, c1[1]!, c1[2]!); M.c2.setXYZ(i, c2[0]!, c2[1]!, c2[2]!);
       /* a lacquered body is told by the third number; a soldier's booty by its bit */
-      M.folk.setXYZW(i, k.seed, a.load ?? (a.model === 'soldier' && a.carry ? 2 ** KIT.bundle : k.kit), a.model === 'carriage' || a.model === 'droshky' ? 1 : k.pose, k.hem);
+      M.folk.setXYZW(i, k.seed, a.load ?? (a.model === 'soldier' && a.carry ? 2 ** KIT.bundle : k.kit), a.model === 'booth' ? 2 : a.model === 'carriage' || a.model === 'droshky' ? 1 : k.pose, k.hem);
       M.size.setXY(i, k.tall, k.stout);
       M.geo.instanceCount = i + 1;
       if (far < 190 && !a.sit && shades < S.cap) {
