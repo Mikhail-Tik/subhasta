@@ -62,9 +62,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.34' as const;
+export const ROOM_SCHEMA_VERSION = '2.35' as const;
 /** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11), 2.25 (H-22), 2.26 (R-18), 2.27 (H-21), 2.28 (H-23), 2.29 (H-25), 2.30 (H-26) and 2.31 (H-29) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', '2.29', '2.30', '2.31', '2.32', '2.33', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', '2.29', '2.30', '2.31', '2.32', '2.33', '2.34', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -502,6 +502,9 @@ export interface Beat {
   bare?: true;
   /** 2.33: they go out of the space at the end of the way (`by`) and are not in it while it lasts; when the next beat calls they come in from this point */
   away?: [number, number];
+  /** 2.35: from this beat on, until another says otherwise, they sit, kneel or stand up: one who sits gets up before they go; one who comes sits down or kneels when they are
+   *  there, turned as they stand (a chair is behind them). Without it they are as their pose has them. The round ends as it began. */
+  low?: 'up' | 'sit' | 'kneel';
 }
 
 /** 2.33: a ray of a searchlight at night: from the lamp to where it falls (m), its half width at both, how bright (0..1); `sweep`: it turns to and fro about

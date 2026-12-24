@@ -57,9 +57,9 @@ export function mannerOf(fig: Pick<Figure, 'id' | 'dress' | 'pose'>): Manner {
 
 type Spot = [number, number];
 interface Sample { x: number; z: number; yaw: number; s: number }
-interface Span { t0: number; t1: number; at?: Sample; to?: number; line?: Sample[]; v?: number; ease?: number }
+interface Span { t0: number; t1: number; at?: Sample; to?: number; /** getting up from a chair or sitting down on it: the body goes over the feet or back from them to this place */ on?: Spot; up?: boolean; line?: Sample[]; v?: number; ease?: number }
 interface Footfall { t0: number; t1: number; x0: number; z0: number; yaw0: number; x: number; z: number; yaw: number; lift: number; off: number; strike: number }
-interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]]; manner: Manner; marks?: Mark[]; late?: number; /** when they are out of the room (seconds of the round) */ outs?: Spot[]; near?: { t: number; before: number; after: number; k: number } }
+interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]]; manner: Manner; marks?: Mark[]; late?: number; /** when they are out of the room (seconds of the round) */ outs?: Spot[]; /** how low they are, one change after another (schema 2.35) */ lows?: { first: Low; turns: { t0: number; t1: number; from: Low; to: Low }[] }; near?: { t: number; before: number; after: number; k: number } }
 
 /** a run of the path as a line of samples with its corners rounded */
 function lineOf(pts: Spot[], bends: ([Spot, Spot] | null)[]): Sample[] {
@@ -118,6 +118,15 @@ function footAt(p: Sample, side: number, k: number, out = 0, toes = 0.1): [numbe
 /** how far the heel has risen when the body has gone `behind` metres past a planted foot */
 const heelUp = (behind: number, k: number): number => 0.62 * smooth((behind / k - 0.1) / 0.36);
 
+type Low = 'up' | 'sit' | 'kneel';
+/** whether a story lets them down and up again */
+export const risesOf = (fig: Figure): boolean => !!fig.part?.beats.some((b) => b.low);
+const lowOf = (fig: Figure): Low => (fig.pose === 'sit' ? 'sit' : fig.does?.[0]?.act === 'kneel' ? 'kneel' : 'up');
+/** how long it takes to get up or down (s); how far before the seat the feet of one who sits stand (m of a figure 1.7 m tall) */
+const LOWER = { sit: 1.7, kneel: 2.3 }, FORE = 0.28;
+/** the share of the way over the feet and of the way down at a share `w` of getting up: the body leans over its feet first, then the legs lift it */
+const over = (w: number): number => smooth(w / 0.72), lift = (w: number): number => smooth((w - 0.22) / 0.78);
+
 /** the second a beat begins, the second they are there, the second it gives way to the next */
 interface Mark { beat: number; set: number; there: number; to: number }
 function build(fig: Figure, k: number, homeward = 0): Plan {
@@ -170,7 +179,17 @@ function build(fig: Figure, k: number, homeward = 0): Plan {
   if (fig.part) {
     const home = ((fig.turn ?? 0) * Math.PI) / 180, marks: Mark[] = [], outs: Spot[] = [];
     let here: Sample = { x: fig.at[0], z: fig.at[1], yaw: home, s: 0 }, late = 0;
-    at[0] = foot(here, -1); at[1] = foot(here, 1);
+    const rises = risesOf(fig), first = rises ? lowOf(fig) : 'up', turns: NonNullable<Plan['lows']>['turns'] = [];
+    let low: Low = first;
+    const before = (p: Sample, by: number): Sample => ({ ...p, x: p.x - Math.sin(p.yaw) * by * k, z: p.z - Math.cos(p.yaw) * by * k });
+    const lower = (to: Low): void => {
+      if (to === low) return;
+      if (to !== 'up' && low !== 'up') lower('up');
+      const by = low === 'sit' ? FORE : to === 'sit' ? -FORE : 0, next = before(here, by), T = LOWER[to === 'up' ? (low as 'sit' | 'kneel') : to];
+      spans.push({ t0: t, t1: t + T, at: here, ...(by ? { on: [next.x, next.z] as Spot, up: by > 0 } : {}) }); turns.push({ t0: t, t1: t + T, from: low, to });
+      t += T; here = next; low = to;
+    };
+    { const p = first === 'sit' ? before(here, FORE) : here; at[0] = foot(p, -1); at[1] = foot(p, 1); }
     const go = (way: Spot[]): void => {
       const bends = way.map((p, i) => (i && i < way.length - 1 ? bendOf(way[i - 1]!, p, way[i + 1]!, pace) : null));
       let from = 0;
@@ -186,8 +205,11 @@ function build(fig: Figure, k: number, homeward = 0): Plan {
     fig.part.beats.forEach((b, i) => {
       until(b.t);
       const set = t;
+      const want = b.low ?? low;
+      if (low !== 'up' && (b.by?.length || want !== low)) lower('up');
       if (b.by?.length) go([[here.x, here.z], ...b.by]);
-      if (b.face) here = turn(here, bearing([here.x, here.z], b.face));
+      if (b.face && low === 'up') here = turn(here, bearing([here.x, here.z], b.face));
+      lower(want);
       if (marks.length && marks[marks.length - 1]!.to < 0) marks[marks.length - 1]!.to = set;
       marks.push({ beat: i, set, there: t, to: -1 });
       /* 2.33: out of the door, and in again from where the next beat finds them: nobody sees the way between */
@@ -197,12 +219,15 @@ function build(fig: Figure, k: number, homeward = 0): Plan {
     /* the last doing lasts until it is time to go home: how long the way takes is known from the first reckoning */
     if (homeward) rest(here, Math.max(0, fig.part.round - homeward - t));
     const off = t;
-    if (Math.hypot(here.x - fig.at[0], here.z - fig.at[1]) > 0.02) go([[here.x, here.z], fig.at]);
-    here = turn(here, home);
+    const seat: Sample = { x: fig.at[0], z: fig.at[1], yaw: home, s: 0 }, away = Math.hypot(here.x - fig.at[0], here.z - fig.at[1]) > 0.02;
+    if (low !== 'up' && (away || low !== first)) lower('up');
+    const door = first === 'sit' && low === 'up' ? before(seat, FORE) : seat;
+    if (low === 'up') { if (Math.hypot(here.x - door.x, here.z - door.z) > 0.02) go([[here.x, here.z], [door.x, door.z]]); here = turn(here, home); }
+    lower(first);
     if (!homeward && t < fig.part.round) return build(fig, k, t - off + 0.05);
     until(fig.part.round);
     marks[marks.length - 1]!.to = homeward ? off : marks[marks.length - 1]!.there;
-    return { period: Math.max(t, fig.part.round), spans, feet, manner, marks, late, ...(outs.length ? { outs } : {}) };
+    return { period: Math.max(t, fig.part.round), spans, feet, manner, marks, late, ...(outs.length ? { outs } : {}), ...(rises ? { lows: { first, turns } } : {}) };
   }
   if (all.length < 2) return { period: 1, spans: [{ t0: 0, t1: 1, at: { x: fig.at[0], z: fig.at[1], yaw: ((fig.turn ?? 0) * Math.PI) / 180, s: 0 } }], feet, manner };
   let here: Sample = { x: all[0]![0], z: all[0]![1], yaw: bearing(all[0]!, all[1]!), s: 0 };
@@ -358,6 +383,19 @@ export function shownAt(fig: Figure, t: number): number {
   if (last && !first) k = Math.min(k, u / FADE);
   return clamp(k);
 }
+/** 2.35: how far down one is whom a story lets sit, kneel and get up: the share of sitting and of kneeling, 0 … 1 */
+export function lowAt(fig: Figure, t: number): { sit: number; kneel: number } {
+  const plan = planOf(fig), lows = plan.lows;
+  if (!lows) return { sit: 0, kneel: 0 };
+  const u = clockOf(fig, plan, t);
+  let now: Low = lows.first;
+  for (const m of lows.turns) {
+    if (u < m.t0) break;
+    if (u < m.t1) { const w = (u - m.t0) / (m.t1 - m.t0), down = m.to === 'up' ? m.from : m.to, k = m.to === 'up' ? 1 - lift(w) : 1 - lift(1 - w), kneel = m.to === 'up' ? 1 - w : w; return { sit: down === 'sit' ? k : 0, kneel: down === 'kneel' ? kneel : 0 }; }
+    now = m.to;
+  }
+  return { sit: now === 'sit' ? 1 : 0, kneel: now === 'kneel' ? 1 : 0 };
+}
 export function placeAt(fig: Figure, t: number): { x: number; z: number; heading: number; walking: number } {
   const p = placed(fig, t);
   /* out of the room: out of everybody's reach, their eyes and their words too */
@@ -372,6 +410,7 @@ function placed(fig: Figure, t: number): { x: number; z: number; heading: number
     return { x: p.x, z: p.z, heading: p.yaw, walking: speed(u - span.t0, T, span.ease!) };
   }
   const p = span.at!;
+  if (span.on) { const w = (u - span.t0) / (span.t1 - span.t0), e = span.up ? over(w) : 1 - over(1 - w); return { x: p.x + (span.on[0] - p.x) * e, z: p.z + (span.on[1] - p.z) * e, heading: p.yaw, walking: 0 }; }
   return { x: p.x, z: p.z, heading: span.to === undefined ? p.yaw : p.yaw + (span.to - p.yaw) * smooth((u - span.t0) / (span.t1 - span.t0)), walking: 0 };
 }
 

@@ -133,10 +133,24 @@ export interface Stand { ankles: readonly [readonly [number, number, number, num
 /** one who sits: how far the pelvis is let down (m of the figure), each foot forward (radians of the shin), the knees apart */
 export interface Seat { down: number; feet: readonly [number, number]; apart: number;
   /** on the knees: the thighs upright, the shins along the ground behind */
-  kneel?: boolean }
+  kneel?: boolean;
+  /** 2.35: how far down they are, 0 … 1, while they get up or sit down (absent: down) */
+  k?: number }
 
 /** The bones of a stance on its feet, or on its seat. `s` — the figure's height over 1.7 m, `out` — SHOULDER. */
 export function bonesOf(st: Stance, on: Stand, s: number, out: number, seat?: Seat): Bones {
+  if (seat?.k !== undefined && seat.k < 1) {
+    /* on the way: the feet on the ground, the pelvis let down between them, the knees bent as far as that asks; at the end it is the seat's own */
+    const k = Math.max(0, seat.k), ease = (x: number): number => { const e = clamp(x, 0, 1); return e * e * (3 - 2 * e); }, end = bonesOf(st, on, s, out, { ...seat, k: undefined });
+    if (seat.kneel) {
+      /* the right foot goes back and its knee to the ground, then the left */
+      const share = [ease((k - 0.42) / 0.5), ease(k / 0.5)] as const;
+      on = { yaws: on.yaws, ankles: on.ankles.map((a, i) => { const e = share[i]!, to = end.t[9 + 3 * i + 2]!; return [a[0] + (to[0] - a[0]) * e, a[1] + (to[1] - a[1]) * e + 0.07 * s * Math.sin(Math.PI * e), a[2] + (to[2] - a[2]) * e, a[3] + (2.25 - a[3]) * e]; }) as unknown as Stand['ankles'] };
+    }
+    const go = bonesOf({ ...st, drop: st.drop + (seat.down - st.drop) * (seat.kneel ? ease((k - 0.12) / 0.8) : k) }, on, s, out), m = ease((k - 0.72) / 0.28);
+    if (m <= 0) return go;
+    return { ...end, q: go.q.map((a, i) => between(a, end.q[i]!, m)), t: go.t.map((a, i) => a.map((x, j) => x + (end.t[i]![j]! - x) * m) as unknown as V3) };
+  }
   const q: Q4[] = [], t: V3[] = [], L = (LEG.hip - LEG.ankle) * s;
   const qp = qmul(qmul(turnY(st.hips), turnZ(st.tilt)), turnX(-0.35 * st.lean));
   const hipOf = (i: number): V3 => turned(qp, [(i ? 1 : -1) * LEG.hipX * s, 0, 0]);

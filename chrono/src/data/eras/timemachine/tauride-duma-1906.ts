@@ -251,7 +251,7 @@ const clutter: Scatter[] = [
 const DEP = 'Лицо не изображено; одежда — по описанию депутатов в тот же день: «в рабочих блузах, рубашках-косоворотках, а за ними толпа крестьян в самых разнообразных костюмах» (Коковцов, т. I, с. 173 — о Георгиевском зале утром). ';
 
 export const taurideDuma1906: RoomScene = onTheSteps({
-  schemaVersion: '2.25',
+  schemaVersion: '2.35',
   id: 'tauride-duma-1906',
   place: 'Петербург',
   title: 'Таврический дворец: первая Дума',
@@ -469,12 +469,12 @@ export const taurideDuma1906: RoomScene = onTheSteps({
       note: once('Крестьянин в поддёвке ждёт, пока подойдёт пристав.', DEP + 'Проппер: толпа на Шпалерной «особенно радушно встречала» крестьянских депутатов (с. 17).', at('kokovtsov1933', 'т. I, с. 173'), at('propper1907', 'с. 17')) },
     { id: 'peasant-c', space: 'zal', dress: 'peasant-19c', pose: 'talk', at: PEASANT_C, turn: facing(PEASANT_C, SUIT), palette: [0x8a7e66, 0x5a5048, 0x8a7e66], height: 1.74,
       note: once('Крестьянин переговаривается с соседом.', DEP + 'Разговор — наш.', at('kokovtsov1933', 'т. I, с. 173')) },
-    { id: 'onipko', space: 'zal', dress: 'worker-1917', pose: 'stand', at: [r2(C[0] + Math.sin(0.733) * 10.6), r2(C[1] + Math.cos(0.733) * 10.6 + 0.2)], turn: 200, palette: [0x2e3036, 0xd8d0c0, 0x2e3036], height: 1.86,
-      note: once('Депутат высокого роста в рабочей блузе и высоких сапогах стоит в проходе. Картуз — условность фигуры; лицо не изображено.',
+    { id: 'onipko', space: 'zal', dress: 'worker-1917', pose: 'stand', at: [r2(C[0] + Math.sin(0.733) * 10.6), r2(C[1] + Math.cos(0.733) * 10.6 + 0.2)], turn: 200, palette: [0x2e3036, 0xd8d0c0, 0x2e3036], height: 1.86, wears: { hat: 'bare' },
+      note: once('Депутат высокого роста в рабочей блузе и высоких сапогах стоит в проходе. Лицо не изображено.',
         'Коковцов так описал Ф. М. Онипко утром в Георгиевском зале: «человека высокого роста, в рабочей блузе, в высоких смазных сапогах» (т. I, с. 173). Что он стоял здесь, — наше.',
         at('kokovtsov1933', 'т. I, с. 173')) },
-    { id: 'worker-b', space: 'zal', dress: 'worker-1917', pose: 'sit', at: WORKER_B, turn: facing(WORKER_B, C), palette: [0x8a2a24, 0x3a3630, 0x8a2a24], height: 1.7,
-      note: once('Депутат-рабочий в косоворотке. Картуз в зале — условность фигуры; лицо не изображено.', DEP + 'Рабочих в Думе — 25 (Проппер, с. 25).', at('kokovtsov1933', 'т. I, с. 173'), at('propper1907', 'с. 25')) },
+    { id: 'worker-b', space: 'zal', dress: 'worker-1917', pose: 'sit', at: WORKER_B, turn: facing(WORKER_B, C), palette: [0x8a2a24, 0x3a3630, 0x8a2a24], height: 1.7, wears: { hat: 'bare' },
+      note: once('Депутат-рабочий в косоворотке. Лицо не изображено.', DEP + 'Рабочих в Думе — 25 (Проппер, с. 25).', at('kokovtsov1933', 'т. I, с. 173'), at('propper1907', 'с. 25')) },
     { id: 'priest-a', space: 'zal', dress: 'byzantine-clergy', pose: 'sit', at: PRIEST_A, turn: facing(PRIEST_A, C), palette: [0x2a2826, 0x3a3836, 0x2a2826], height: 1.72,
       note: once('Депутат-священник в рясе. Лицо не изображено; скуфья и покрой — условность фигуры.',
         'Коковцов: «масса членов Думы от духовенства» (т. I, с. 173); вдовствующую императрицу поразили «серые батюшки» (с. 174). Священников в Думе — 14 (Проппер, с. 25); духовного звания — 14 (Бородин, с. 20). Место наше.',
@@ -497,8 +497,8 @@ export const taurideDuma1906: RoomScene = onTheSteps({
     /* the gallery */
     { id: 'korolenko', space: 'hory', dress: 'suit-1917', pose: 'write', at: [-14.0, GZ + 1.3], turn: 0, depth: -GF, palette: [0x34302a, 0x26241f, 0xdcd8cc], height: 1.72,
       note: once('Писатель В. Г. Короленко среди репортёров. Лицо не изображено.', 'Могилянский: «В числе представителей прессы находится Владимир Галактионович Короленко» (с. 5). Что он писал, сидя у западного края хор, — наше.', at('mog1907', 'с. 5')) },
-    { id: 'kursistka', space: 'hory', dress: 'dress-1917', pose: 'stand', at: [-3.4, GZ + 0.55], turn: 10, depth: -GF, palette: [0x2a2c38, 0xe8e2d4, 0x6a3a3a], height: 1.62,
-      note: once('Молодая женщина у балюстрады хор смотрит вниз, на ряды.', 'Публика на хорах (Проппер, с. 17); кто именно получил билеты, не сказано: фигура наша. Платок на голове — условность фигуры.', at('propper1907', 'с. 17')) },
+    { id: 'kursistka', space: 'hory', dress: 'dress-1917', pose: 'stand', at: [-3.4, GZ + 0.55], turn: 10, depth: -GF, palette: [0x2a2c38, 0xe8e2d4, 0x6a3a3a], height: 1.62, wears: { hat: 'wide', hatColor: 0x3a3a44 },
+      note: once('Молодая женщина у балюстрады хор смотрит вниз, на ряды.', 'Публика на хорах (Проппер, с. 17); кто именно получил билеты, не сказано: фигура наша. Шляпа — наша, по моде тех лет.', at('propper1907', 'с. 17')) },
     { id: 'student', space: 'hory', dress: 'suit-1917', pose: 'talk', at: [4.2, GZ + 0.55], turn: facing([4.2, GZ + 0.55], [-3.4, GZ + 0.55]) + 40, depth: -GF, palette: [0x1e2a3a, 0x2a3442, 0xe4e0d4], height: 1.76,
       note: once('Молодой человек на хорах.', 'Публика на хорах (Проппер, с. 17; Могилянский, с. 5). Фигура наша; лицо не изображено.', at('propper1907', 'с. 17'), at('mog1907', 'с. 5')) },
     /* the Catherine hall */
@@ -522,7 +522,7 @@ export const taurideDuma1906: RoomScene = onTheSteps({
       note: yes('Конный городовой спешился у прохода и держит толпу.', at('propper1907', 'с. 16')) },
     { id: 'gorodovoy-b', space: 'street', dress: 'greatcoat-1917', pose: 'walk', at: [3.6, -95.6], path: [[3.6, -95.6], [3.6, -110]], palette: [0x1a1a1c, 0x2a2a2c, 0x8a8a8a], height: 1.78,
       note: yes('Пеший городовой ходит вдоль узкого прохода для депутатов.', at('propper1907', 'с. 16')) },
-    { id: 'baryshnya', space: 'street', dress: 'dress-1917', pose: 'talk', at: [-12, -100], turn: facing([-12, -100], [-13.6, -101]), palette: [0xd8d0e4, 0xf2ece0, 0x8a3a5a], height: 1.64,
+    { id: 'baryshnya', space: 'street', dress: 'dress-1917', pose: 'talk', at: [-12, -100], turn: facing([-12, -100], [-13.6, -101]), palette: [0xd8d0e4, 0xf2ece0, 0x8a3a5a], height: 1.64, wears: { hat: 'wide', hatColor: 0xf0e6d2 },
       note: once('Дама в толпе на Шпалерной.', 'Проппер: «студенты, молодежь, дамы, простонародье, интеллигенция толпились далеко вокруг» (с. 16). Платье и место наши.', at('propper1907', 'с. 16')) },
     /* H-22: the educated public of the crowd, in bowlers and a top hat (Propper, p. 16): each came for his own reason */
     { id: 'advokat', space: 'street', dress: 'suit-1917', pose: 'stand', at: [-9.4, -101.2], turn: facing([-9.4, -101.2], [-4, -96]), palette: [0x2e3036, 0x4a4c52, 0xeae4d8], height: 1.77, years: 41, wears: { coat: 'overcoat', color: 0x4a4438, hat: 'bowler' },

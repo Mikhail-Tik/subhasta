@@ -223,21 +223,21 @@ const overBelly = (a: Arm | undefined, stout: number): Arm | undefined => {
   const u = (a.at[1] - 1.055) / 0.17;
   return { ...a, at: [a.at[0], a.at[1], a.at[2] - 0.1 * stout * Math.exp(-u * u)] };
 };
-/** The stance of a figure at a moment, and what its hands are led to; `arms` what it is under, `sit` the way it sits. */
-export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = null, sit: Sit | null = null, now: Now | null = null): Held {
-  const { t, gait, look, me } = m, st = standing(p, m, f.pose), over: Held['over'] = [], mine = t * (0.9 + 0.2 * lot(me + 0.3)) + me, low = !!sit || f.pose === 'write' || f.pose === 'row' || kneels(f);
+/** The stance of a figure at a moment, and what its hands are led to; `arms` what it is under, `sit` the way it sits; `as`: in another pose than its own (one who has got up). */
+export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = null, sit: Sit | null = null, now: Now | null = null, as: Figure['pose'] = f.pose): Held {
+  const { t, gait, look, me } = m, st = standing(p, m, as), over: Held['over'] = [], mine = t * (0.9 + 0.2 * lot(me + 0.3)) + me, low = !!sit || as === 'write' || as === 'row' || (as === f.pose && kneels(f));
   /* whoever has a load holds it, standing or going */
-  posed(m, f.holds && f.holds !== 'buckets' && !low ? 'carry' : f.pose, st);
+  posed(m, f.holds && f.holds !== 'buckets' && !low ? 'carry' : as, st);
   if (low) { st.shift = 0; st.tilt = 0; st.hips = 0; st.roll *= 0.3; }
   if (sit) { st.lean = sit.lean + 0.012 * Math.sin(mine * 1.3); st.stoop = 0.04 + 0.5 * st.stoop; st.right = sit.right; st.left = sit.left; }
   if (f.holds === 'buckets') st[own(p, 83) < 0.5 ? 'left' : 'right'] = GRIP.yoke;
   if (arms) { if (arms === 'shouldered') st.left = GRIP.shouldered; else st.right = GRIP[arms]; st.shrug += arms === 'shouldered' ? 0.006 : 0; }
-  const doing = !!now?.laid.length && !f.holds, free = (f.pose === 'stand' || f.pose === 'walk') && !f.holds && !arms && !(doing && now!.k >= 1), armed = !!arms;
+  const doing = !!now?.laid.length && !f.holds, free = (as === 'stand' || as === 'walk') && !f.holds && !arms && !(doing && now!.k >= 1), armed = !!arms;
   /* the eyes wander, or are held by someone (regard.ts) */
-  const wander = (armed ? 0.3 : 0.5) * Math.sin(mine * 0.23 + 1.7) * Math.sin(mine * 0.11 + me) * (1 - gait.walking), level = f.pose === 'stand' || f.pose === 'walk' || f.pose === 'talk' || sit ? -0.03 + 0.04 * Math.sin(mine * 0.4) - 0.1 * p.old * st.stoop : st.nod;
+  const wander = (armed ? 0.3 : 0.5) * Math.sin(mine * 0.23 + 1.7) * Math.sin(mine * 0.11 + me) * (1 - gait.walking), level = as === 'stand' || as === 'walk' || as === 'talk' || sit ? -0.03 + 0.04 * Math.sin(mine * 0.4) - 0.1 * p.old * st.stoop : st.nod;
   st.yaw = mix(wander, look.yaw, look.hold); st.nod = mix(level, 0.4 * level + look.pitch, look.hold); st.turn += look.chest * look.hold;
   if (now?.look) { st.yaw = mix(st.yaw, now.look.yaw * 0.8, now.k); st.turn = mix(st.turn, now.look.yaw * 0.24, now.k); st.nod = mix(st.nod, now.look.pitch, now.k); }
-  if (f.pose === 'talk' && !doing) {
+  if (as === 'talk' && !doing) {
     /* one beat after another; between the thoughts the hand rests */
     const B = 2.1 + 1.1 * own(p, 81), x = mine / B, beat = Math.floor(x), u = x - beat, quiet = (b: number): number => (own(p, 700 + b) < 0.24 ? 0 : 1);
     st.nod += 0.045 * Math.sin(mine * 2.1) * Math.sin(mine * 0.7); st.lean += 0.025 * Math.sin(mine * 0.9);
