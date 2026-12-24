@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v204 (24 Dec 2026): ChronoGlobe — «Тильзит» 10 → 11 (Lazarev's cross); Bourgogne's Kremlin as a voice; records for lane F's field things**
+  (board N-63, N-64, lane «Ядро 1812 и параллели», Claude; code to `ce050003`, docs `b7616717`). N-64: on the day of ratification,
+  27 June (9 July) 1807, Napoleon takes off his own Legion of Honour cross and puts it on Lazarev, first by the line of the Preobrazhensky
+  battalion; the Russians have twelve place settings for a return dinner (Bogdanovich, Alexander I, t. 2, pp. 309–310, checked); Basset's
+  Russian Guard grenadier and «Russisches Piquet» 1806. N-63 for lane F (asked after F-31): (1) `data/research/v63/paris_1814_units.json`,
+  29 records of where the units of both sides stood before Paris on 18 (30) March 1814 by the hour (Bogdanovich, t. 4, pp. 488–499;
+  printed page = copy leaf − 10); (3) Bourgogne, Mémoires, 6th ed., Hachette 1910, pp. 26–27 (checked on the images; the copy's OCR is
+  unreadable): the 1st chasseurs on picket in the Kremlin, the monster guns at the Arsenal gate, «Un seul bataillon, le premier du 2e
+  régiment de chasseurs, resta au Kremlin» — in the library through the new voice `bourgogne-kremlin-fire-1812`; (2) Austerlitz: no
+  edition of the library names the Russian muskets and guns of 2 Dec. 1805; where it was looked for is in
+  `data/research/v82/sources_n63_austerlitz_kremlin.json`. Walk clean on the tip before the last rebase; scene tests green after it.
 
 ### 24 Dec 2026 — S-1: the Morozovs, sources and the scenario of the first fate (865fd478; research only, no scenes, no code)
 `data/research/v92/`: 22 editions, 20 links with labels, 7 sums of money, 21 excerpts (20 read on the page), 14 things not confirmed;
