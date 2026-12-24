@@ -25,6 +25,8 @@ export interface Lessons {
   resume(): boolean;
 }
 
+const hashOf = (u: string | undefined): string | null => { try { return u ? new URL(u).hash : null; } catch { return null; } };
+
 export function mountLessons(host: LessonHost): Lessons {
   const ours = LESSON_ROUTES[host.era] ?? [];
   let player: LessonPlayer | null = null, builder: RouteBuilder | null = null;
@@ -103,8 +105,9 @@ export function mountLessons(host: LessonHost): Lessons {
     }
   }
 
-  /* a lesson's link pasted into the address bar while the page is open */
-  addEventListener('hashchange', () => { void fromAddress(location.hash); });
+  /* a lesson's link pasted into the address bar while the page is open: read from the event, not from the address bar, for the
+     page's own answer to the change (leaving a scene for the globe) may already have written the globe's address there */
+  addEventListener('hashchange', (e) => { void fromAddress(hashOf(e.newURL) ?? location.hash); });
 
   return {
     panel: home.element,

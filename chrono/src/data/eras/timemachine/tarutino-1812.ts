@@ -12,7 +12,7 @@
 
 import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
-import { atWork } from './tarutino-people-1812';
+import { KIN_FIRE, MEN_FIRE, atWork } from './tarutino-people-1812';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -94,9 +94,17 @@ const izbaInside: FabricPart[] = [
   /* the table in the red corner, benches (лавки) along the two walls that meet there and under the street windows */
   { kind: 'box', at: [ITABLE.x, FLOOR + ITABLE.h - 0.05, ITABLE.z], size: [ITABLE.w, 0.05, ITABLE.d], material: 'oak', tint: 0x7a5a3e },
   ...([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([sx, sz]): FabricPart => ({ kind: 'box', at: [ITABLE.x + sx * (ITABLE.w / 2 - 0.08), FLOOR, ITABLE.z + sz * (ITABLE.d / 2 - 0.08)], size: [0.07, ITABLE.h - 0.05, 0.07], material: 'oak', tint: 0x6a4a30 })),
-  { kind: 'box', at: [SQ.x + 0.6, FLOOR, IN.z0 + LT + 0.2], size: [IN.x1 - IN.x0 - 2 * LT - 1.4, 0.45, 0.4], material: 'board', tint: 0x8a6a4a },
-  { kind: 'box', at: [IN.x1 - LT - 0.2, FLOOR, SQ.z + 0.4], size: [0.4, 0.45, IN.z1 - IN.z0 - 2 * LT - 0.8], material: 'board', tint: 0x8a6a4a },
-  { kind: 'box', at: [IN.x0 + LT + 0.2, FLOOR, IN.z0 + LT + 1.3], size: [0.4, 0.45, 2.4], material: 'board', tint: 0x8a6a4a },
+  /* B-57: each bench a thick board on its supports, not a solid block: [x, z, length, along x] */
+  ...([[SQ.x + 0.6, IN.z0 + LT + 0.2, IN.x1 - IN.x0 - 2 * LT - 1.4, true], [IN.x1 - LT - 0.2, SQ.z + 0.4, IN.z1 - IN.z0 - 2 * LT - 0.8, false],
+    [IN.x0 + LT + 0.2, IN.z0 + LT + 1.3, 2.4, false]] as const).flatMap(([x, z, len, alongX]): FabricPart[] => {
+    const n = Math.max(2, Math.round(len / 1.5) + 1), parts: FabricPart[] = [
+      { kind: 'box', at: [x, FLOOR + 0.39, z], size: alongX ? [len, 0.06, 0.4] : [0.4, 0.06, len], material: 'board', tint: 0x8a6a4a }];
+    for (let i = 0; i < n; i++) {
+      const u = -len / 2 + 0.12 + (i * (len - 0.24)) / (n - 1);
+      parts.push({ kind: 'box', at: alongX ? [x + u, FLOOR, z] : [x, FLOOR, z + u], size: alongX ? [0.07, 0.39, 0.34] : [0.34, 0.39, 0.07], material: 'board', tint: 0x6a4a30 });
+    }
+    return parts;
+  }),
 ];
 const MARKET = { x: 4.6, z: 31.4 };                       // B-46: a sutler's tray by the merchants' cart (the place: ours)                        // the fire with the kettle, on the street's west verge
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
@@ -179,6 +187,23 @@ const NEAR: [number, number][] = [];
   }
   for (const [x, z] of [[-30, -8], [-36, 26], [-46, -40], [32, -14], [40, 14], [48, -44], [-24, 40], [26, 46]] as const) NEAR.push([x, z]);
 }
+/* H-17: the bivouac on the meadow behind the headquarters' izba, by the first of its fires a mother has found her son */
+const MEADOW: [number, number][] = [[KIN_FIRE[0], KIN_FIRE[1]], [21.8, 13.4], [MEN_FIRE[0], MEN_FIRE[1]], [15.4, 32.4], [31.5, 21.5]];
+/** the men about the fires where no living figure sits: two on a log, two or three on their feet, their faces to the fire (ours) */
+const LOGS: [number, number, number][] = [], SEATED: [number, number, number][] = [], ROUND: [number, number, number][] = [];
+{
+  const R = stream(59), deg = 180 / Math.PI, tidy = (v: number): number => Math.round(v * 100) / 100;
+  const lived: readonly (readonly [number, number])[] = [[-24, 40], [26, 46], KIN_FIRE, MEN_FIRE];
+  for (const [x, z] of [...NEAR, ...MEADOW]) {
+    if (lived.some(([a, b]) => a === x && b === z)) continue;
+    /* the log lies away from the fire's shelter; those who stand are to the log's either side */
+    const a = R() * Math.PI * 2, on = (b: number, d: number): [number, number, number] => [tidy(x + Math.sin(b) * d), tidy(z + Math.cos(b) * d), Math.round(b * deg)];
+    const [lx, lz] = on(a, 2.0);
+    LOGS.push([lx, lz, Math.round(a * deg)]);
+    for (const s of R() < 0.3 ? [0.1] : [-0.42, 0.46]) SEATED.push([tidy(lx + Math.cos(a) * s), tidy(lz - Math.sin(a) * s), Math.round(a * deg + (R() - 0.5) * 30)]);
+    for (let i = 0, n = 1 + Math.floor(R() * 2.99); i < n; i++) ROUND.push(on(a + 1.5 + i * (3.4 / Math.max(1, n)) + R() * 0.5, 1.5 + 0.7 * R()));
+  }
+}
 /* the fires farther off in the fields, drawn larger so that they read at a distance (ours) */
 const MID: [number, number, number][] = [], FAR: [number, number, number][] = [];
 {
@@ -256,7 +281,7 @@ export const tarutino1812: RoomScene = {
       doors: [{ to: 'street', at: [IN.x0 + LT + 1.0, DOOR_Z - 0.55], label: 'На крыльцо, на улицу' }] },
   ],
   fabric: {
-    parts: fabric,
+    parts: [...fabric, ...LOGS.map(([x, z, turn]) => logBench(x, z, turn)), logBench(KIN_FIRE[0] + 2, KIN_FIRE[1] + 0.2, 90), logBench(MEN_FIRE[0], MEN_FIRE[1] + 2, 0)],
     features: [{ kind: 'skyline', id: 'tarutino-camp-1812', proxy: 720, visibility: 5200, items: CAMP }],
     measure: yes('Глубина Нары у Тарутина — один аршин, ширина — 20 сажен; крутые берега обороняют фронт армии.', MD('19')),
     reconstructed: [
@@ -411,6 +436,16 @@ export const tarutino1812: RoomScene = {
         at('bre-pech', 'статья'), MD('20–21')),
       action: { verb: 'Открыть заслонку', done: 'В устье — угли', states: 2 },
     },
+    {
+      /* B-57: the coat he took off to put on his uniform for the envoy, left folded on the bench under the street windows */
+      id: 'surtuk', name: 'Сюртук Кутузова', shape: 'tar-surtuk', space: 'izba', at: [IN.x0 + LT + 0.2, FLOOR + 0.452, IN.z0 + LT + 1.0], turn: 90,
+      lenses: ['history', 'society'], feel: 'cloth',
+      caption: once('Обычно Кутузов ходил в сюртуке, с нагайкой и портупеей через плечо. Готовясь принять посла Наполеона, он впервые надел мундир.',
+        'А. И. Михайловский-Данилевский, ч. 3, с. 77; сюртук на лавке, его покрой и сукно — наши.', MD('77')),
+      detail: once('Лористон приехал в половине одиннадцатого вечера, без единого француза. Кутузов пригласил его в избу и остался с ним вдвоём.',
+        'Михайловский-Данилевский, ч. 3, с. 77: «Въ 10½ часовъ вечера пріѣхалъ Лористонъ».', MD('77')),
+      action: { verb: 'Развернуть', done: 'Сюртук развёрнут', states: 2 },
+    },
   ],
   quest: {
     title: 'Посол Наполеона',
@@ -540,17 +575,21 @@ export const tarutino1812: RoomScene = {
     { tree: 'birch', at: [[-18, -12], [18, 20], [-19, 30], [20, -30], [-6, -48]], height: 15, note: ours('Берёзы у изб.', VILLAGE) },
   ],
   clutter: [
-    { kind: 'campfire', at: NEAR.map(([x, z], i) => [x, z, (i * 41) % 360]),
+    { kind: 'campfire', at: [...NEAR, ...MEADOW].map(([x, z], i) => [x, z, (i * 41) % 360]),
       note: once('Огни биваков.', '«Армии велено было разложить множество огней» (Михайловский-Данилевский, ч. 3, с. 76); «по вечерам… зажигались огни биваков» (с. 126). Места огней наши.', MD('76, 126')) },
     { kind: 'campfire', at: MID, scale: 2,
       note: once('Огни биваков в полях.', '«Армии велено было разложить множество огней» — Михайловский-Данилевский, ч. 3, с. 76. Места наши; дальние огни нарисованы крупнее, чтобы читались издали.', MD('76')) },
     { kind: 'campfire', at: FAR, scale: 3.4,
       note: once('Дальние огни лагеря.', '«Казалось, что в лагере стояло 200 или более тысяч человек» — Михайловский-Данилевский, ч. 3, с. 76. Места наши; огни нарисованы крупнее, чтобы читались издали.', MD('76')) },
-    { kind: 'shalash', at: SHELTERS,
+    { kind: 'shalash', at: [...SHELTERS, [14.6, 23.6, 215], [16.4, 16.6, 120], [24.6, 9.6, 200], [27.4, 27.4, 75], [21.6, 32.6, 290], [19.4, 36.4, 20], [36, 24.4, 250]],
       note: once('Шалаши.', '«Простые шалаши, сначала наметанные наскоро, становились обширнее» — Михайловский-Данилевский, ч. 3, с. 126; шалаш — и на листе 2528 у Висковатова (ч. 18). Места наши.',
         MD('126'), at('viskovatov-18', 'рис. 2528')) },
+    { kind: 'sitter', at: SEATED,
+      note: once('Солдаты и ополченцы у огней.', SOLDIER + 'Огней велено было разложить «множество», варить кашу с мясом, петь (Михайловский-Данилевский, ч. 3, с. 76—77). Сколько людей сидело у каждого огня и как, не записано: места и позы наши.', MD('76–77')) },
+    { kind: 'stander', at: ROUND,
+      note: once('Солдаты и ополченцы греются у огней.', SOLDIER + 'Огни и каша — Михайловский-Данилевский, ч. 3, с. 76—77; места и позы наши.', MD('76–77')) },
     { kind: 'cart', at: TAR_CARTS, note: ours('Обозные телеги.', 'Наше допущение; обозы купцов с вином, овощами, плодами — Михайловский-Данилевский, ч. 3, с. 125.', MD('125')) },
-    { kind: 'arms-stack', at: [[-6.9, 13.4, 20], [-7.0, 3.2, 140], [6.4, 28.6, 75], [-26.6, 42.4, 10], [-21.6, 42.8, 200], [28.4, 48.6, 80], [23.4, 47.6, 300], [-28.5, -10.5, 30], [30, -17, 120]],
+    { kind: 'arms-stack', at: [[-6.9, 13.4, 20], [-7.0, 3.2, 140], [6.4, 28.6, 75], [-26.6, 42.4, 10], [-21.6, 42.8, 200], [28.4, 48.6, 80], [23.4, 47.6, 300], [-28.5, -10.5, 30], [30, -17, 120], [12.4, 17.6, 60], [25.2, 24.2, 15], [19.6, 11.4, 100]],
       note: ours('Ружья составлены у огней.', 'Наше допущение: на отдыхе ружья составляли, прислонив одно к другому, ранцы клали рядом. Ружьё со штыком и ранец — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314); места наши.', at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»')) },
     { kind: 'haystack', at: [[-26, 20], [27, -6], [-34, -30]], note: ours('Стога.', VILLAGE) },
     { kind: 'woodpile', at: [[-8.2, 21, 90], [7.8, -13, 90], [-8.2, -14, 90]], note: ours('Поленницы у изб.', VILLAGE) },
@@ -567,12 +606,13 @@ export const tarutino1812: RoomScene = {
     { kind: 'barrel', at: [[TABLE.x - 1.2, TABLE.z - 1.6, 0], [-7.6, 16.4, 0]], note: ours('Бочонки.', 'Наше допущение; вино везли в лагерь обозами (Михайловский-Данилевский, ч. 3, с. 125).', MD('125')) },
   ],
   /* B-27: no smoke over the cold kettle — the first step of the quest is to lay its fire (the smoke by the item's state is lane L's) */
-  smoke: [...NEAR.slice(0, 14).map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
+  smoke: [...[...NEAR.slice(0, 14), ...MEADOW].map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
   /* H-4: what each is busy with, and those the sources add (mothers, a clerk, singers, the poet): tarutino-people-1812.ts */
   people: atWork([
     /* B-55: an orderly makes the izba ready for the envoy (ours) */
-    { id: 'orderly', space: 'izba', dress: 'grenadier-1812', pose: 'work', at: [ITABLE.x - 1.35, ITABLE.z + 0.85], turn: facing([ITABLE.x - 1.35, ITABLE.z + 0.85], [ITABLE.x, ITABLE.z]), height: 1.71,
-      note: ours('Денщик готовит избу: посла примут здесь вечером.', FIGURE + 'Что Кутузов принял Лористона «в избе», — Михайловский-Данилевский, ч. 3, с. 77; денщик и его дело — наше допущение. Мундир — по листу Висковатова (ч. 10, рис. 1314).',
+    /* B-57: not in the middle of the room but at the stove by the door, his back to the wall, feeding it for the night */
+    { id: 'orderly', space: 'izba', dress: 'grenadier-1812', pose: 'work', at: [OVEN.x1 + 0.7, OVEN.z0 + 0.25], turn: facing([OVEN.x1 + 0.7, OVEN.z0 + 0.25], [OVEN.x1, (OVEN.z0 + OVEN.z1) / 2]), height: 1.71,
+      note: ours('Денщик подкладывает дрова в печь: к ночи изба прогреется, посла примут здесь.', FIGURE + 'Что Кутузов принял Лористона «в избе», — Михайловский-Данилевский, ч. 3, с. 77; денщик и его дело — наше допущение. Мундир — по листу Висковатова (ч. 10, рис. 1314).',
         MD('77'), SOLDIER_AT()) },
     { id: 'kutuzov', space: 'street', dress: 'general-1812', pose: 'talk', at: [5.3, 11.6], turn: facing([5.3, 11.6], [3.2, 13.6]), height: 1.68,
       note: once('Кутузов в мундире на улице: «прошу вас ни о чём другом не говорить с ними, кроме о дожде и погоде».',

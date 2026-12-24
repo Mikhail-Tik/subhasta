@@ -16,7 +16,9 @@ describe('the doings of the records', () => {
       const scene = await ROOM_SCENES[id]!(), ids = new Set(scene.people!.map((f) => f.id)), known = new Set(scene.sources.map((s) => s.id));
       for (const r of list) { expect(known.has(r.source.sourceId), `${id}: ${r.source.sourceId}`).toBe(true); for (const w of r.who) expect(ids.has(w), `${id}: ${w}`).toBe(true); }
       const busy = scene.people!.filter((f) => f.does);
-      expect(new Set(busy.map((f) => f.id)), id).toEqual(new Set(list.flatMap((r) => r.who)));
+      /* those of the record are busy; a figure may have its doings in the scene's own file besides (H-8, the tavern on the Sennaya) */
+      const at = new Set(busy.map((f) => f.id));
+      expect(list.flatMap((r) => r.who).filter((w) => !at.has(w)), id).toEqual([]);
       expect(checkScene(scene, 'draft').filter((e) => JSON.stringify(e).includes('.does.')), id).toEqual([]);
       /* a guess says that it is one, and on what it stands */
       for (const f of busy) for (const d of f.does!) if (d.note.evidence !== 'confirmed') expect(d.note.basis, `${id} ${f.id}`).toBeTruthy();

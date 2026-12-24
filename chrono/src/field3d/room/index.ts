@@ -378,7 +378,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /** 2.20: the state of the thing that sets the tone of this space's lamps */
   const toneNow = () => { const t = spaceOf(state.space).lamps?.tones; return t ? state.acts[t.item] ?? 0 : 0; };
   /** the first candle or lamp set alight, if any */
-  const litLamp = () => data.items.find((i) => (i.shape === 'candle' || i.shape === 'lamp') && (state.acts[i.id] ?? 0) > 0);
+  /* B-57: a pair of candlesticks ('fili-candles', whose action lights them) is a light too, not only 'candle' and 'lamp' */
+  const lights = (shape: string) => shape === 'candle' || shape === 'lamp' || shape === 'fili-candles';
+  const litLamp = () => data.items.find((i) => lights(i.shape) && (state.acts[i.id] ?? 0) > 0);
   function applyThings() {
     for (const item of data.items) {
       const t = things.get(item.id)!, s = state.acts[item.id] ?? 0;
@@ -403,9 +405,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (!item || !t) return;
     if (inHand) putBack();
     if (handId && handId !== id) settle();
-    if (item.space !== state.space) commit({ ...state, space: item.space }, false);
+    const across = item.space !== state.space;
+    /* a thing of another space: the scene goes there, and the eye's walls and floor with it, so that it comes down there */
+    if (across) { commit({ ...state, space: item.space }, false); eye.setBounds(boundsOf(item.space)); }
     holding = id;
-    eye.inspect(t.centre, t.size);
+    /* a picture is looked at from in front of its face (its turn: the face looks along −z turned by it), wherever the eye was */
+    const face = item.picture ? (((item.turn ?? 0) * Math.PI) / 180) : null;
+    eye.inspect(t.centre, t.size, face === null ? undefined : [-Math.sin(face), -Math.cos(face)], across);
     commit(look(state, id), false);
   }
   /** «Взять в руки»: the thing comes up before the eye in its own light; the eye holds still and the drags turn the thing */
@@ -756,7 +762,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     data.items.forEach((item, i) => {
       /* 2.20: the lamp by which a hall's work stops burns until it is put out */
       const own = data.halt?.item && item.id === data.halt.item ? !halted : (state.acts[item.id] ?? 0) > 0;
-      const flame = item.shape === 'candle' || item.shape === 'lamp' || item.shape === 'altar' || item.shape === 'samovar' || item.shape === 'tar-campfire';
+      const flame = lights(item.shape) || item.shape === 'altar' || item.shape === 'samovar' || item.shape === 'tar-campfire';
       glowOf.get(item.id)!.value = own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
     });
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
@@ -949,7 +955,12 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /** take a thing up by its id, as a click on it does; then (`hand`) bring it before the eye, as the «В руки» button does */
     take: (id: string) => take(id),
     hand: () => { if (holding) toHand(); },
+    /** the eye walks to a point of its space's floor, as a tap on the floor there does (U-18: «Войти» walks it to a door, and the
+     *  door takes it through, F-32); a thing held is let go first */
+    walk(x: number, z: number): void { if (inHand) return; if (holding) { holding = ''; eye.release(); commit(state, false); } eye.goTo(x, z); dirty = true; },
     get eyeHeight() { return EYE; },
+    /** the eye still on its way in (from the sky to the door, and on in): what it sees is not yet the scene's own first view */
+    get arriving() { return host.dataset.arriving === 'true'; },
     /** the scene's clock held (the lesson's «Мир»), or let run; a scene opened with less motion asked for holds always */
     hold: (on: boolean) => { held = on; },
     get held() { return paused || held; },

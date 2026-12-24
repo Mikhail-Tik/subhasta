@@ -24,6 +24,9 @@ export interface PresenterControl {
   clock(): string;
   /** the teacher closed the window: the projector's band comes back */
   closed(): void;
+  /** U-18: the class's eye has left the stop's view (walked off, gone through a door); `back` brings it to the stop again */
+  away(): boolean;
+  back(): void;
 }
 
 const CSS = `
@@ -67,6 +70,7 @@ export class Presenter {
   private readonly note: HTMLElement; private readonly looks: HTMLElement; private readonly next: HTMLElement;
   private readonly list: HTMLOListElement; private readonly clockEl: HTMLElement;
   private readonly prevB: HTMLButtonElement; private readonly nextB: HTMLButtonElement; private readonly worldB: HTMLButtonElement;
+  private readonly backB: HTMLButtonElement;
   private readonly tools = new Map<'pointer' | 'spotlight' | 'blank', HTMLButtonElement>();
   private gone = false;
 
@@ -97,7 +101,9 @@ export class Presenter {
     this.prevB = btn('‹ Назад', 'Предыдущая остановка (PageUp)', () => this.ctl.act('prev'), 'pr-b pr-go');
     this.nextB = btn('Дальше ›', 'Следующая остановка (PageDown)', () => this.ctl.act('next'), 'pr-b pr-go');
     this.worldB = btn('Мир', 'Мир стоит или идёт (K)', () => this.ctl.act('world'));
-    foot.append(this.prevB, this.nextB, this.worldB);
+    this.backB = btn('↩ К остановке', 'Вернуть взгляд на экране класса туда, откуда остановка смотрит', () => this.ctl.back());
+    this.backB.hidden = true;
+    foot.append(this.prevB, this.nextB, this.worldB, this.backB);
     for (const [t, label, key] of [['pointer', 'Указка', 'P'], ['spotlight', 'Прожектор', 'O'], ['blank', 'Затемнить', 'B']] as const) {
       const b = btn(label, `${label} на экране класса (${key})`, () => this.ctl.act(t));
       b.setAttribute('aria-pressed', 'false');
@@ -157,6 +163,7 @@ export class Presenter {
     this.worldB.textContent = held === null ? 'Мир' : held ? '▶ Пустить мир' : '❚❚ Остановить мир';
     this.worldB.setAttribute('aria-pressed', String(held === true));
     for (const [t, b] of this.tools) b.setAttribute('aria-pressed', String(this.ctl.tool(t)));
+    this.backB.hidden = !this.ctl.away();
   }
   private lost(): void {
     if (this.gone) return;

@@ -18,6 +18,35 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v238 (24 Dec 2026): ChronoGlobe — «Лейпциг» hears the Silesian levy of the armistice** (board N-88, lane «Ядро 1812 и параллели», Claude; code
+  `02c69539`, docs `ef67c98f`). Glinka, July 1813: a house flies ribboned banners because its son is taken for a recruit, «Из этого дома берут в рекруты»; at
+  Neurode «целую седоглавую колонну — 900 инвалидов, служивших еще с Великим Фридрихом» (Письма русского офицера, 1990, p. 205, section «Рекрутский набор
+  в Силезии», between «2 Июля. Альт-Вассер», p. 200, and «8 Июля», p. 206, so the month only; read on page images n201, n206, n207). A voice only. Walk
+  clean on the packed branch; main moved with another lane's code before the push and the branch went on with a plain rebase, so the suite was run again on
+  the merged `02c69539`: 2416 green, the generators change nothing; every budget holds.
+- **U-16, U-17, U-18 (24 Dec 2026): the eight ready routes walked stop by stop; stops in scenes; the door and the way back
+  (BOARD lane U; Claude, thread «Режим урока»).** Merge `32152fe1`, docs `5d97e4a8`. `node tools/smooth.mjs --lesson` walks every ready
+  route as «Дальше» does (tools/smooth-lesson.mjs): frames, code per frame, long tasks, and a cut detector (one jump from rest
+  to rest inside one place). 84 steps: no cut and no lesson-side stutter; every entry into a field or a 1:1 scene has one frame
+  of 1.4–3.9 s of shader waits in software (noted for lane D). The band writes `data-route`, `data-stop`, `data-ready` (the
+  stop in full: place, hold, recorded view and thing, and the camera at rest after a scene's way in). The next stop's place is
+  read ahead (`LessonHost.prepare`). A lesson link is read from the hashchange event, so a scene leaving for the globe at that
+  moment no longer swallows it. U-17: a test holds that each of the 33 stops in 1:1 scenes opens where its things lie or at the
+  door into it. U-18: «↩ К остановке» on the band and in the teacher's window once the eye has left the stop's view
+  (`viewsApart`); a house's door within 25 m from out of doors gives «Рядом дверь — …» and «Войти» (the room's new `walk`).
+  For S-2: `--set morozov` walks the Morozovs' five days (shots in /mnt/project-files/morozovy/live/); a picture taken up is
+  now looked at square from in front of its face (`eye.ts` `standoff`; a Denis panel of the next hall was seen from behind its
+  wall), and put down the eye stays in the picture's room on its floor. 2410 tests, walk clean.
+- **v237 (24 Dec 2026): ChronoGlobe — the cellar from «Преступление и наказание»; children, kerchiefs, the shoes of old Rus; fires on the Tarutino meadow (schema 2.22, additions)**
+  (board H-8, H-15, H-16, H-17, F-35's hand; lane «Дух времени», Claude; code `c2d9d409`, docs `1c49dfff`). **The drinking cellar by the Sennaya** can be entered from
+  the corner house: the counter with its cucumbers, rusks and cut fish, the owner on his three steps, the townsman and his dozing friend, the hired barrel organ, and
+  Marmeladov at his half-shtof as part I, ch. II describes him. A card of a person or a thing out of a book opens with «Вымысел» and the book's name (`fiction`);
+  the licence of 1863 and its numbers are fact and say so. **Children** have a child's head, face and legs, no beard, heights from 1.0 m. **Old Rus**: leg wraps and leather
+  shoes instead of white stockings, a linen head-cloth on married women; a kerchief is tied under the chin with its point down the back in every scene. **Tarutino**: behind the
+  headquarters five fires with men, shelters and stacked arms, some hundred and seventy soldiers and militiamen about the camp's fires; birches with bent trunks, dark feet and marks.
+  **An answer by hand**: an officer of 1812 in his shako raises a hand to its peak, a peasant to his cap (Tolstoy, PSS vol. 11, pp. 305, 158). Nothing removed.
+  Checks: tsc, vitest, pack, walk clean.
+- **v236 — B-57: изба Кутузова вечером 23 сентября (5 октября)** (24 дек 2026, claude-immersion; код 0454a74a, сайт 0633b088). На лавке у окон — сюртук Кутузова: в ожидании посла он впервые сменил его на мундир (once: Михайловский-Данилевский, ч. 3, с. 77, сверено по скану; там же — Лористон приехал в 10½ вечера, без единого француза). Лавки — доски на опорах, а не сплошные бруски; денщик не стоит посреди комнаты, а топит печь у двери. Подсвечники ('fili-candles', здесь и в Филях) теперь светят, когда свечи зажжены (`room/index.ts`, `lights`): тёплое пятно на столе. Ночной свет интерьеров (environmentIntensity при любом часе) отдан полосе L заметкой на доске. Тесты 2401 зелёные, обход чистый (15). Снимки: /mnt/project-files/shots/immersion/izba-tarutino-lit-b57.jpg, tarutino-surtuk-b57.jpg.
 - **v235 (24 Dec 2026): ChronoGlobe — taking part, step 1: the thing in the viewer's hand is off the man it was taken from, and the man is one you can walk up to**
   (board F-36, lane «Свобода действий и общий каркас мест», Claude; code `dd956472`, docs `64975d15`). The author's word of 24 Dec: «…возможность
   реально участвовать и использовать окружающую среду для её понимания и осознания». While a kiver, a musket, a bayonet, a knapsack, a pouch or

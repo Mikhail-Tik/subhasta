@@ -14,6 +14,9 @@ import type { HandState, StopView } from './view';
 export interface Here { hash: string; beat: BeatKey | null; title: string }
 
 /** What the lesson asks of the page: each one the page's own act, as a click or a link makes it. */
+/** A door by the eye in a scene (U-18). */
+export interface StopDoor { label: string; far: number; into: string; inside: boolean }
+
 export interface LessonHost {
   /** the cartridge the page plays (a route of another one is not opened) */
   readonly era: string;
@@ -65,6 +68,16 @@ export interface LessonHost {
   hand(): HandState | null;
   /** a thing's recorded state on the field or town on the screen; false when that ground has no such thing or none is open */
   showHand(s: HandState): boolean;
+  /** U-18: in a 1:1 scene, the door nearest the eye in the space it stands in — its words, how far (m), the space beyond and
+   *  whether that space is a house's inside seen from out of doors; null on any other place, or a space with no door */
+  door(): StopDoor | null;
+  /** the place's camera still on its way in (a scene's flight from the sky to its door and on in): not yet the stop's view */
+  arriving(): boolean;
+  /** U-16: the parts a place at this address will need (a 1:1 scene's engine and its data, a ground's engine and shelves) read
+   *  ahead in the browser's rest, while the class is still on the stop before it: «Дальше» then waits for less */
+  prepare(place: Pick<AddressPlace, 'what' | 'id'>): void;
+  /** U-18: the eye walks to that door and on through it, as a tap on the floor by it does (F-32); false where there is none */
+  enter(): boolean;
 }
 
 /** A field's dated bookmark (core/groundAddress.ts): the battle, the minute from its first day's midnight, the eyes. */

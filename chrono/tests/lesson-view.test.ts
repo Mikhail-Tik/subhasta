@@ -1,9 +1,10 @@
 /* A stop's recorded view (lesson/view.ts, U-5): one short string for any of the places, read back as the same view, and a code
    from outside that is not a view is no view. */
 import { describe, expect, it } from 'vitest';
+import type { RoomSight } from '../src/field3d/shared/sight';
 import { readRoute } from '../src/lesson/route';
 import { thingCode, thingFrom } from '../src/field3d/things';
-import { describeView, globeViewCode, handCode, readHand, readView, viewCode, type StopView } from '../src/lesson/view';
+import { describeView, globeViewCode, handCode, readHand, readView, viewCode, type StopView, viewsApart } from '../src/lesson/view';
 
 const views: StopView[] = [
   { on: 'globe', view: { lat: 55.5212, lng: 35.8211, km: 420, pitch: 32.5, bearing: 271.3 } },
@@ -57,5 +58,40 @@ describe('a field\'s thing in hand on a stop (U-7)', () => {
     const bad = readRoute({ title: 'x', era: 'war-1812', stops: [{ at, hand: 'NOT A THING' }] });
     expect(bad.route?.stops[0]?.hand).toBeUndefined();
     expect(bad.dropped.join(' ')).toMatch(/вещь/);
+  });
+});
+
+describe('U-18: when the eye has left a stop\'s view, so the band offers the way back', () => {
+  const room = (over: Partial<RoomSight> = {}): StopView => ({ on: 'room', view: { mode: 'room', space: 'izba', x: 2, y: 1.7, z: -6, bearing: 90, tilt: -5, lens: 50, ...over } });
+  it('a few steps and a small turn are the class looking about', () => {
+    expect(viewsApart(room(), room({ x: 3, z: -5.5, bearing: 110 }))).toBe(false);
+    expect(viewsApart(room({ bearing: 350 }), room({ bearing: 15 }))).toBe(false);
+  });
+  it('another space, a walk across the room or a turn away has left it', () => {
+    expect(viewsApart(room(), room({ space: 'seni' }))).toBe(true);
+    expect(viewsApart(room(), room({ x: 5 }))).toBe(true);
+    expect(viewsApart(room(), room({ bearing: 140 }))).toBe(true);
+    expect(viewsApart(room({ bearing: 350 }), room({ bearing: 40 }))).toBe(true);
+  });
+  it('on a ground: the walker by metres, the eye over the plan by its distance; a change of the two hands is a leaving', () => {
+    const walk = (x: number, b = 0): StopView => ({ on: 'ground', view: { mode: 'walk', x, z: 0, bearing: b, tilt: 0, eye: 1.7, lens: 50 } });
+    const orbit = (x: number, dist: number): StopView => ({ on: 'ground', view: { mode: 'orbit', x, z: 0, dist, pitch: 40, bearing: 0, lens: 50 } });
+    expect(viewsApart(walk(0), walk(1.5))).toBe(false);
+    expect(viewsApart(walk(0), walk(4))).toBe(true);
+    expect(viewsApart(orbit(0, 800), orbit(120, 800))).toBe(false);
+    expect(viewsApart(orbit(0, 800), orbit(400, 800))).toBe(true);
+    expect(viewsApart(orbit(0, 800), orbit(0, 1600))).toBe(true);
+    expect(viewsApart(walk(0), orbit(0, 800))).toBe(true);
+  });
+  it('over the globe: by the ground under the camera, its height and its bearing', () => {
+    const g = (lat: number, lng: number, km: number, bearing = 0): StopView => ({ on: 'globe', view: { lat, lng, km, pitch: 30, bearing } });
+    expect(viewsApart(g(55, 37, 2000), g(55.5, 37.5, 2100))).toBe(false);
+    expect(viewsApart(g(55, 37, 2000), g(48, 2, 2000))).toBe(true);
+    expect(viewsApart(g(55, 37, 2000), g(55, 37, 5000))).toBe(true);
+    expect(viewsApart(g(55, 37, 2000), g(55, 37, 2000, 90))).toBe(true);
+  });
+  it('nothing to compare (a film still flying, a place with no view) is not a leaving', () => {
+    expect(viewsApart(null, room())).toBe(false);
+    expect(viewsApart(room(), null)).toBe(false);
   });
 });

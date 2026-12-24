@@ -97,6 +97,21 @@ function pageHost(): EyeHost {
   return { keys: window as unknown as EyeHost['keys'], reduced: () => less.matches, now: () => performance.now() };
 }
 
+/** Where the eye stands to look at a thing up close: `r` from it, on the side the eye comes from and a little above it under the
+ *  ceiling — or, for a picture on a wall (`facing`, the way its face looks, x and z), straight out of its face and level with
+ *  its middle, so that it is seen whole and square and never from the far side of its wall (U-16: a picture of the next room
+ *  taken up from the room before was looked at from behind its wall). */
+export function standoff(pos: { x: number; z: number }, centre: THREE.Vector3, size: number, ceilingY: number, facing?: readonly [number, number]): { az: number; el: number; r: number; to: THREE.Vector3 } {
+  const r = Math.max(0.35, size * 2.2);
+  const dir = facing ? new THREE.Vector3(facing[0], 0, facing[1]) : new THREE.Vector3(pos.x - centre.x, 0, pos.z - centre.z);
+  if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
+  dir.normalize();
+  /* B-55: looked down on from above, but under a room's ceiling (an icon shelf high in a corner sent the eye through it) */
+  const az = Math.atan2(dir.x, dir.z), el = facing ? 0 : Math.min(0.42, Math.asin(THREE.MathUtils.clamp((ceilingY - centre.y) / r, -0.3, 1)));
+  const to = new THREE.Vector3(centre.x + Math.sin(az) * Math.cos(el) * r, centre.y + Math.sin(el) * r, centre.z + Math.cos(az) * Math.cos(el) * r);
+  return { az, el, r, to };
+}
+
 export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: EyeHost = pageHost()) {
   const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 900);
   camera.rotation.order = 'YXZ';
@@ -382,17 +397,13 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
     /** Another place without a flight: the eye has walked into it on its own (the arrival's threshold). */
     setTerrain(t: Terrain) { land = t; },
     /** take a thing up: the eye comes to it along a raised curve and then orbits it */
-    inspect(centre: THREE.Vector3, size: number) {
+    inspect(centre: THREE.Vector3, size: number, facing?: readonly [number, number], across = false) {
       glides = [];
       flying = landing = false; goal = null;
-      if (!holdingSince) { before.copy(path ? path[3]! : pos); beforeAim.copy(centre); holdingSince = true; }
-      const r = Math.max(0.35, size * 2.2);
-      const dir = new THREE.Vector3().subVectors(pos, centre).setY(0);
-      if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
-      dir.normalize();
-      /* B-55: looked down on from above, but under a room's ceiling (an icon shelf high in a corner sent the eye through it) */
-      const az = Math.atan2(dir.x, dir.z), el = Math.min(0.42, Math.asin(THREE.MathUtils.clamp((underCeiling() - centre.y) / r, -0.3, 1)));
-      const to = new THREE.Vector3(centre.x + Math.sin(az) * Math.cos(el) * r, centre.y + Math.sin(el) * r, centre.z + Math.cos(az) * Math.cos(el) * r);
+      const { az, el, r, to } = standoff(pos, centre, size, underCeiling(), facing);
+      /* `across`: the thing is in another space of the place; put down, the eye steps back from it in that space, not into the
+         room it came from */
+      if (!holdingSince) { before.copy(across ? to : path ? path[3]! : pos); beforeAim.copy(centre); holdingSince = true; }
       fly(to, centre, 1100);
       pendingOrbit = { centre: centre.clone(), az, el, r, wantAz: az, wantEl: el, wantR: r, vAz: { v: 0 }, vEl: { v: 0 }, vR: { v: 0 } };
     },
