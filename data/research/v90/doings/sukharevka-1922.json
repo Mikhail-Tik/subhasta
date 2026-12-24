@@ -16,7 +16,8 @@
         "certainty": "V"
       },
       "reconstructed": false,
-      "note": "Маккензи о Москве лета—осени 1922 года: «The cabby was apt to demand between 10,000,000 and 15,000,000 for a short drive; usually after protracted argument he accepted 4,000,000 or 5,000,000» (p. 211, л. 240 копии). Это его общее наблюдение, не о сухаревском извозчике: седок — кто-то из толпы, фигуры для него нет; можно поставить к пролётке прохожего (например, «su-dama» на обратном пути)."
+      "mind": "«I am doing very well… It is a much easier life»",
+      "note": "Маккензи о Москве лета—осени 1922 года: «The cabby was apt to demand between 10,000,000 and 15,000,000 for a short drive; usually after protracted argument he accepted 4,000,000 or 5,000,000» (p. 211, л. 240 копии). Это его общее наблюдение, не о сухаревском извозчике: седок — кто-то из толпы, фигуры для него нет; можно поставить к пролётке прохожего (например, «su-dama» на обратном пути). mind — перенос, не запись о нём: это слова другого московского извозчика Маккензи — бывшего экспортёра «with branches in Paris and London»; когда дело его исчезло, он сперва ждал, «hoping that things would come back», потом купил пролётку (mackenzie1923, p. 38, л. 49 копии)."
     },
     {
       "id": "sukharevka-1922-d2",
@@ -54,7 +55,8 @@
         "certainty": "V"
       },
       "reconstructed": false,
-      "note": "Маккензи о московских рынках осени 1921 года: «commission agents offered fur coats, dresses and curios for sale, the possessions of the once well-to-do, sacrificed in order to buy food» (p. 18, л. 23 копии). Перекупщики, которые «окружат… чуть не силой вырвут — и тут же на глазах перепродадут втридорога», — Гиляровский о дореволюционной Сухаревке (giliarovsky1926, с. 33): для 1922 года это перенос, поэтому сбивание цены здесь — общая манера торга, не запись дня."
+      "goal": "Продать шубу, чтобы купить еды: вещи «once well-to-do» идут на рынок, «sacrificed in order to buy food»",
+      "note": "Маккензи о московских рынках осени 1921 года: «commission agents offered fur coats, dresses and curios for sale, the possessions of the once well-to-do, sacrificed in order to buy food» (p. 18, л. 23 копии). Перекупщики, которые «окружат… чуть не силой вырвут — и тут же на глазах перепродадут втридорога», — Гиляровский о дореволюционной Сухаревке (giliarovsky1926, с. 33): для 1922 года это перенос, поэтому сбивание цены здесь — общая манера торга, не запись дня. goal — там же (p. 18, л. 23 копии)."
     },
     {
       "id": "sukharevka-1922-d4",
@@ -71,7 +73,8 @@
         "certainty": "V"
       },
       "reconstructed": true,
-      "note": "Милюков приводит доклад медицинского директора ARA (ноябрь 1921 года): горожане продают на рынке всё, что есть дома, и «streets about the markets are crowded with persons offering for sale their household effects; ornaments, bonnets, toys, jewelry, overcoats, carpets, furs» (p. 198—199, примечание; л. 217—218 копии). Маккензи летом 1922 года: молодая служащая «often supplemented her allowance by selling old clothing and treasured jewels» (mackenzie1923, p. 211). Кто эта торговка и что на её столе — наше."
+      "goal": "Пополнить средства: горожане продают «anything saleable which they may have in their homes»",
+      "note": "Милюков приводит доклад медицинского директора ARA (ноябрь 1921 года): горожане продают на рынке всё, что есть дома, и «streets about the markets are crowded with persons offering for sale their household effects; ornaments, bonnets, toys, jewelry, overcoats, carpets, furs» (p. 198—199, примечание; л. 217—218 копии). Маккензи летом 1922 года: молодая служащая «often supplemented her allowance by selling old clothing and treasured jewels» (mackenzie1923, p. 211). Кто эта торговка и что на её столе — наше. goal — там же (доклад ARA у Милюкова, p. 198—199, примечание): при средней зарплате 600 000 рублей фунт муки стоил 16 000, мяса — 18 000, сахара — 50 000 (ноябрь 1921 года)."
     },
     {
       "id": "sukharevka-1922-d5",
@@ -89,7 +92,26 @@
         "certainty": "V"
       },
       "reconstructed": true,
-      "note": "Тот же доклад ARA в передаче Милюкова: продают «overcoats» и домашние вещи (p. 198—199, примечание). Что эти двое продают шинель и скарб — наше; в заметке фигуры сказано, что источник этого не пишет."
+      "goal": "Выручить хоть что-то на еду продажей одежды и домашнего скарба — так, по докладу ARA, жили горожане",
+      "note": "Тот же доклад ARA в передаче Милюкова: продают «overcoats» и домашние вещи (p. 198—199, примечание). Что эти двое продают шинель и скарб — наше; в заметке фигуры сказано, что источник этого не пишет. goal — там же (p. 198—199, примечание): «Persons in cities and towns increase their resources by selling in the market… anything saleable». О самих этих двоих источник не пишет."
+    },
+    {
+      "id": "sukharevka-1922-d6",
+      "what": "Рабочий с узлом проходит через рынок: после смены он берётся за любую подработку",
+      "act": "carry",
+      "who": [
+        "su-rabochiy"
+      ],
+      "holds": "узел",
+      "loop": false,
+      "source": {
+        "sourceId": "mackenzie1923",
+        "citationDetail": "p. 211",
+        "certainty": "V"
+      },
+      "reconstructed": true,
+      "goal": "Подработать на стороне: заводскому рабочему с 35 млн в месяц приходится «undertake many odd tasks in his leisure if he did not wish to go hungry»",
+      "note": "Маккензи о Москве 1922 года (p. 211, л. 240 копии): «The factory operative earning 35,000,000 a month had to undertake many odd tasks in his leisure if he did not wish to go hungry»; там же — обед в гостинице 10—20 млн, носильщик на вокзале смотрит на миллион чаевых и говорит «Mala! Mala!». Что этот рабочий несёт чужой узел за плату — наше."
     }
   ]
 }

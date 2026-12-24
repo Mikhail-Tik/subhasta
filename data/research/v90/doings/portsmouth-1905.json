@@ -20,7 +20,9 @@
         "certainty": "V"
       },
       "reconstructed": false,
-      "note": "Коростовец: Комура «took one of the pens lying on the table. He took a new pen every time he signed his name»; Сато подавал японские экземпляры. Каждый уполномоченный расписался двенадцать раз: по четыре раза на договоре, на дополнительных статьях и на протоколе, — отсюда loop. Время подписания — The Sun (3:47 P.M., в заглавии статьи)."
+      "goal": "Подписать и в тот же вечер уехать в Бостон: он выпускник Гарварда и хочет навестить свою alma mater, потом несколько дней побыть в Нью-Йорке",
+      "mind": "«I shall be blamed by many people in Japan… Our task was an ungrateful one. However, we have done our duty»",
+      "note": "Коростовец: Комура «took one of the pens lying on the table. He took a new pen every time he signed his name»; Сато подавал японские экземпляры. Каждый уполномоченный расписался двенадцать раз: по четыре раза на договоре, на дополнительных статьях и на протоколе, — отсюда loop. Время подписания — The Sun (3:47 P.M., в заглавии статьи). goal — его ответ Витте сразу после церемонии, впервые без переводчика, по-французски (с. 126, л. 141 копии); mind — его слова Коростовцу за холодным завтраком (с. 127, л. 142 копии). Витте записал, что люди свиты Комуры говорили русским: он подписал условия «вопреки своим убеждениям» (witte1923, т. 1, с. 351)."
     },
     {
       "id": "portsmouth-1905-d2",
@@ -58,7 +60,8 @@
         "certainty": "V"
       },
       "reconstructed": false,
-      "note": "Коростовец: «Then Baron Rosen got up…»; речь «in a firm, distinct voice; then he stretched out his hand across the table to Baron Komura and to Takahira… Komura smiled and bowed. His example was followed by Witte». Потом Комура встаёт и отвечает «in rather a dull voice». Для Комуры здесь — bow после рукопожатия; Витте повторяет жест Розена."
+      "mind": "«Our party was far more at ease and more expansive» — не то что в день приезда: «We were then morally depressed»",
+      "note": "Коростовец: «Then Baron Rosen got up…»; речь «in a firm, distinct voice; then he stretched out his hand across the table to Baron Komura and to Takahira… Komura smiled and bowed. His example was followed by Witte». Потом Комура встаёт и отвечает «in rather a dull voice». Для Комуры здесь — bow после рукопожатия; Витте повторяет жест Розена. mind — Коростовец о всей русской миссии, не о Розене лично (с. 127, л. 142 копии): японцы всё время держались «concentrated and bland»; по дороге в церковь — «how different from the day of our arrival… almost without hope for a favourable result»."
     },
     {
       "id": "portsmouth-1905-d4",
@@ -101,7 +104,30 @@
         "certainty": "V"
       },
       "reconstructed": true,
-      "note": "Коростовец: «The Russians and Japanese divided amongst themselves all the writing materials… in memory of the signing of the Treaty. One of the Japanese Attaches took the large inkstand, causing a general uproar of laughter». Какой атташе, не сказано: что это Такэсита (морской агент миссии), — наш домысел. Это через несколько минут после подписания, когда Витте и Комура ушли в соседнюю комнату; смеются все, кто стоит у стола."
+      "goal": "Унести что-нибудь со стола на память: всё разбирают «in memory of the signing of the Treaty»",
+      "note": "Коростовец: «The Russians and Japanese divided amongst themselves all the writing materials… in memory of the signing of the Treaty. One of the Japanese Attaches took the large inkstand, causing a general uproar of laughter». Какой атташе, не сказано: что это Такэсита (морской агент миссии), — наш домысел. Это через несколько минут после подписания, когда Витте и Комура ушли в соседнюю комнату; смеются все, кто стоит у стола. goal — там же (с. 126, л. 141 копии)."
+    },
+    {
+      "id": "portsmouth-1905-d6",
+      "what": "Официант-студент несёт по веранде «Вентворта» кувшин: летом он кельнер, а после обеда переоденется и пойдёт гулять с барышнями",
+      "act": "carry",
+      "who": [
+        "waiter-student"
+      ],
+      "with": [
+        "guest-lady"
+      ],
+      "holds": "кувшин",
+      "loop": true,
+      "source": {
+        "sourceId": "witte1923",
+        "citationDetail": "т. 1, с. 351",
+        "certainty": "V"
+      },
+      "reconstructed": true,
+      "goal": "Заработать за лето: кельнеру платят до 100 долларов, «т. е. около 200 рублей в месяц на всем готовом»",
+      "mind": "«И эти студенты нисколько такою обязанностью не шокировались»",
+      "note": "Витте: служители в гостиницах и ресторанах — «студенты высших учебных заведений и университетов, которые этим путем зарабатывают себе средства»; после обеда «надевали иногда корпоративные знаки, ухаживали за дамами и барышнями, жившими в гостинице». Его удивление: «наши бедные студенты голодают, живя иногда на 10—20 руб. в месяц; они тем не менее были бы шокированы» (т. 1, с. 351). Что этот студент идёт по веранде в час сцены — наше."
     }
   ]
 }
