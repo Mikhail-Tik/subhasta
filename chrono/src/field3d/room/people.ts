@@ -720,7 +720,8 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     if ((style.ears ?? 0) < 0.5) for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
     now = STUFF.hair;
     const cut = like?.hair.cut ?? (d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short');
-    hairOf(cut, face, seed, style, !!like).forEach((g) => on(top(g), hair));
+    const hc3 = new THREE.Color(hair), sc = new THREE.Color(skin), over = (a: number, b: number): number => Math.min(30, a / Math.max(0.004, b));
+    hairOf(cut, face, seed, style, !!like, [over(sc.r, hc3.r), over(sc.g, hc3.g), over(sc.b, hc3.b)]).forEach((g) => on(top(g), hair));
   }
   if (like?.beard) beardOf(face, like.beard.len, seed, like.beard, like.moustache).forEach((g) => on(g, like.beard!.colour ?? hair));
   else if (like?.moustache) on(moustacheOf(face, like.moustache.k ?? 1, seed, like.moustache), hair);

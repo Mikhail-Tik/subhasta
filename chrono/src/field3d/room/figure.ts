@@ -495,7 +495,7 @@ export interface HairStyle { burn?: number; burnW?: number; bald?: number; templ
   /** a woman's way: the hair laid smooth over the ears (0..1), parted in the middle (0..1) */
   ears?: number; centre?: number }
 /** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape. */
-export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}, fine = false): THREE.BufferGeometry[] {
+export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}, fine = false, toSkin?: P3): THREE.BufferGeometry[] {
   const vol = o.volume ?? 0, curl = o.curl ?? 0, crown = o.crown ?? 0, fringe = (o.fringe ?? 0) * (1 - 0.6 * (o.bald ?? 0));
   const thick = ((cut === 'wig' ? 0.017 : cut === 'short' ? 0.0105 : 0.013) + 0.014 * vol) * (1 - 0.45 * crown), nape = (cut === 'long' ? -0.105 : -0.062) - 0.06 * (o.nape ?? 0);
   /* the line of the hair by the direction about the head: high over the brow, down past the ears, low at the nape */
@@ -517,7 +517,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   };
   /* the top of the hair: the crown, or round a bald one the fringe left at the sides and the back, brought up over the temples */
   const top = (c: number, s: number): number => crown ? Math.min(0.114, 0.114 - crown * (0.114 - 0.026 - 0.03 * smooth(-0.2, 0.8, s)) + crown * 0.006 * smooth(0.1, -0.62, s) * smooth(0.55, 0.85, Math.abs(c))) : 0.114;
-  const strand = (a: number, y: number): number => Math.sin(a * 23 + seed * 5 + 2 * Math.sin(y * 40 + a * 3)) * 0.6 + Math.sin(a * 41 - y * 30 + seed) * 0.4;
+  const strand = (a: number, y: number): number => Math.sin(a * 7 + seed * 5 + 1.6 * Math.sin(y * 34 + a * 2)) * 0.6 + Math.sin(a * 13 - y * 26 + seed) * 0.4;
   const curls = (a: number, y: number): number => Math.sin(a * 11 + seed * 3 + Math.sin(y * 70 + a * 5) * 2.2) * Math.sin(y * 95 + a * 4 + seed);
   /* a known face gets a finer line of hair, so that its brow and temples read without steps */
   /* P-8: more columns round the head, and twice as many over the face as over the back (as the head's own skin has them), so that
@@ -531,12 +531,18 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     /* the parting thins the hair along its line, but does not cut a notch into the hairline over the brow */
     const parted = (1 - 0.55 * Math.abs(o.part ?? 0) * bell(c, 0.32 * Math.sign(o.part ?? 1), 0.035) * smooth(0, 0.06, y) * smooth(0.3, -0.2, s) * smooth(low + 0.01, low + 0.035, y))
       * (1 - 0.6 * (o.centre ?? 0) * bell(c, 0, 0.03) * smooth(0.02, 0.07, y) * smooth(0.3, -0.2, s));
-    const p = headAt(y, c, s, face, -0.002 + (thick * k * (1 + 0.14 * strand(t * TAU, y)) + 0.007 * curl * k * curls(t * TAU, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
+    const p = headAt(y, c, s, face, -0.002 + (thick * k * (1 + 0.12 * strand(t * TAU, y)) + 0.007 * curl * k * curls(t * TAU, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
     return [p[0], p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown), p[2] - fwd];
   /* P-8: at its very line the hair is thinner and the skin shows through it: a little lighter there, not a dark rim */
-  }, (u, v) => (0.86 + 0.24 * strand(hairTurn(u) * TAU, v * 0.1) + 0.2 * curl * curls(hairTurn(u) * TAU, v * 0.1)) * (0.84 + 0.16 * v + 0.22 * (1 - smooth(0, 0.14, v))))];
+  }, (u, v) => {
+    /* H-10: locks are a little lighter or darker (the strands themselves are the stuff's, cloth.ts); at its line the hair thins and the skin comes
+       through — a cropped nape fades upwards over two fingers, a brow in a few millimetres — so that no edge of a helmet is seen */
+    const a = hairTurn(u) * TAU, w = (0.93 + 0.09 * strand(a, v * 0.1) + 0.2 * curl * curls(a, v * 0.1)) * (0.88 + 0.12 * v), s = Math.sin(a), short = cut === 'short' ? smooth(-0.1, 0.5, s) : 0;
+    const f = toSkin && cut !== 'wig' ? (0.8 + 0.2 * Math.sin(a * 37 + seed * 9)) * (1 - smooth(0, 0.07 + 0.13 * short, v)) : 0;
+    return f ? [w + (toSkin![0] - w) * f, w + (toSkin![1] - w) * f, w + (toSkin![2] - w) * f] : w;
+  })];
   if (cut === 'bun') out.push(new THREE.SphereGeometry(0.042, 14, 10).scale(1.1, 0.9, 0.85).translate(0, 0.012, 0.118));
   return out;
 }
