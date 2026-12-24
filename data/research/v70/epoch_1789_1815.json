@@ -16182,6 +16182,109 @@
     "note": "Сверено по изображению страницы (снимок n68, с. 57): дата и выдержка совпали."
    },
    "evidence": "documented"
+  },
+  {
+   "id": "napoleon-letter-to-francis-1807",
+   "chapter": "tilsit",
+   "region": "vienna",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "letter",
+   "date_ns": "1807-01-20",
+   "date_precision": "day",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Наполеон пишет Францу: русская сила однажды сблизит Австрию и Францию",
+   "context": "20 января 1807 года, Варшава. Война с Россией идёт в Польше, Австрия держится в стороне. Наполеон отвечает императору Францу на письмо, привезённое бароном Винсентом: сила России не в войске, а в её влиянии на греков по вере.",
+   "excerpt": {
+    "text": "J’ai dit à M. le baron de Vincent que la puissance russe, non fondée sur une armée plus ou moins forte, mais sur une influence religieuse bien prononcée à l’égard des Grecs, devait un jour resserrer les liens entre l’Autriche et la France. Toutefois Votre Majesté peut être parfaitement certaine qu’aucun refroidissement avec elle ne viendra jamais de moi",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "император Франц I, в Вене",
+    "translation": "Я сказал барону Винсенту, что русская сила, которая держится не на войске, сильном или слабом, а на явном религиозном влиянии на греков, должна однажды теснее связать Австрию и Францию. Во всяком случае Ваше Величество может быть совершенно уверено, что охлаждение между нами никогда не начнётся с меня",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t14",
+   "citation_detail": "№ 11670, «A l’empereur d’Autriche. Varsovie, 20 janvier 1807», с. 219–220; выдержка — с. 220",
+   "flag": "V",
+   "place": {
+    "name": "Вена, Хофбург",
+    "lat": 48.2066,
+    "lng": 16.3655
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n228–n229, с. 219–220): номер, адресат, дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "pichler-michaelmas-storm-1807",
+   "chapter": "tilsit",
+   "region": "vienna",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1807-09-29",
+   "date_precision": "day",
+   "headline": "Буря над Веной: в ночь Михайлова дня падает башня Августинской церкви",
+   "context": "Осень 1807 года, Вена. Мир уже подписан в Тильзите. В ночь Михайлова дня над городом проходит ураган. Каролина Пихлер вспоминает сорванные крыши и Аугартен, через который наутро было не пробраться.",
+   "excerpt": {
+    "text": "Im Herbste des Jahres 1807, in der Nacht des Michaelistages, erhob sich jener denkwürdige Orkan, der in Wien Häuser abdeckte, den Thurm der Augustinerkirche herabwarf — glücklicher Weise ohne Jemand zu beschädigen — Fenster eindrückte und im Augarten und in der Brigittenau die größten Bäume entwurzelte…",
+    "lang": "de",
+    "speaker": "Каролина Пихлер",
+    "translation": "Осенью 1807 года, в ночь Михайлова дня, поднялся тот памятный ураган, который в Вене срывал крыши с домов, сбросил башню Августинской церкви (по счастью, никого не задев), выдавливал окна, а в Аугартене и в Бригиттенау вырывал с корнем самые большие деревья…",
+    "translator": "перевод редакции"
+   },
+   "source": "pichler-denkwuerdigkeiten-1844-t2",
+   "citation_detail": "Bd. 2, S. 110",
+   "flag": "V",
+   "place": {
+    "name": "Вена, Августинская церковь",
+    "lat": 48.2055,
+    "lng": 16.3681
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (снимок n115, с. 110): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "pichler-history-as-refuge-1807",
+   "chapter": "tilsit",
+   "region": "vienna",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "memoir",
+   "date_ns": "1807-07-01",
+   "date_precision": "year",
+   "headline": "Пихлер: от разорённого настоящего умы уходят в прошлое",
+   "context": "Вена около 1807 года. Священной Римской империи больше нет, германские земли собраны в Рейнский союз. Выходит «Австрийский Плутарх» Хормайра, и, вспоминает Пихлер, история вдруг увлекает всё её поколение.",
+   "excerpt": {
+    "text": "Die Gestaltung der damaligen Zeit, in welcher das deutsche Reich zusammengestürzt war, Napoleon durch den Rheinbund in’s Herz aller deutschen Staaten… mit eisernen Händen griff… dies Alles drängte die Geister aus der freudenlosen zerrütteten Gegenwart in die feststehende Vergangenheit zurück, an der wenigstens ein Eroberer… nichts mehr ändern konnte",
+    "lang": "de",
+    "speaker": "Каролина Пихлер",
+    "translation": "Само устройство тогдашнего времени, когда Германская империя рухнула, а Наполеон через Рейнский союз железной рукой схватил за сердце все германские государства… всё это гнало умы из безрадостного, разорённого настоящего назад, в прочное прошлое, в котором хотя бы завоеватель… ничего уже изменить не мог",
+    "translator": "перевод редакции"
+   },
+   "source": "pichler-denkwuerdigkeiten-1844-t2",
+   "citation_detail": "Bd. 2, S. 109–110; об «Österreichs Plutarch» Хормайра — S. 109",
+   "flag": "V",
+   "place": {
+    "name": "Вена",
+    "lat": 48.2082,
+    "lng": 16.3738
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n114–n115, с. 109–110): выдержка совпала."
+   },
+   "evidence": "documented"
   }
  ]
 }
