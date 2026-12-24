@@ -18,6 +18,23 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v221 (24 Dec 2026): ChronoGlobe — Tarutino as the model scene of 1812, doings at Fili; hair of strands; words written by hand (schema 2.19, additions)**
+  (board H-4, H-6, H-7, H-10, lane «Дух времени», Claude; code `87d73481`, docs `3412e256`). **Tarutino, 23 Sept (5 Oct) 1812:** all 25 who stood there are at a
+  doing by Mikhailovsky-Danilevsky (part 3, pp. 74–80, 124–128) and Glinka (p. 84), 13 more came whom those pages name: a mother who has found her
+  son and a wife who has not her husband (p. 126), a merchant's clerk told to sell at the lowest price (pp. 125–126), a soldier selling a Frenchman's
+  watch, a storekeeper with felt boots, three singers, Zhukovsky at «The Bard in the Camp» (his note of 1835, p. 289; his face is not yet his own, H-9),
+  a boy who wants a pistol (p. 128). Off duty the muskets stand stacked by the fires (`arms-stack`), packs and kivers are off (`wears.kit`). The ruts of
+  dirt roads no longer let the grass under them through as two yellow lines.
+  **Hair (H-10):** locks, strands and single hairs from a whorl on the crown, a band of light across them, the edge fading into the skin of the nape.
+  **Lettering:** a part of `fabric` that writes a line with a brush (`room/brush.ts`, the letters before 1918 too): the flag at the Narva Gate reads
+  «Солдаты! Не стрѣляйте въ народъ» as Gurevich prints it (p. 60); the section's signboard has the society's name.
+  **Doings of four more scenes of 1812 (H-6):** the council at Fili by Mikhailovsky-Danilevsky (part 2, pp. 284–291): who argued, who listened, what each
+  wanted; Poklonnaya, Petrovsky, Maloyaroslavets — 73 rows in
+  `data/research/v94/doings/`, the scenes' files untouched.
+  **Nineteen scenes of other ages (H-7):** 361 rows in 33 scenes now — the market of Novgorod, Dostoevsky's Sennaya, Pushkin's nanny, Lomonosov's
+  laboratory, the Forum, Erebuni, the first Duma, Portsmouth, the sealed train, the Finland Station; most are our guess at the minute and say so.
+  B-55's orderly in Kutuzov's izba sweeps the floor before the envoy comes.
+  Nothing removed. Checks: tsc, vitest, pack; the walk was clean on this branch at v217 (first screen 1371 KB of 1500), then only rebased on F-34 and N-78 without a conflict and tested again.
 - **v220 (24 Dec 2026): ChronoGlobe — three voices of F. N. Glinka's «Письма русского офицера» in «В это же время»** (board N-78, lane «Ядро 1812
   и параллели», Claude; code `ba29d2c2`, docs `793ed73a`). «Аустерлиц»: his midnight entry of 19 Nov. (1 Dec.) 1805 sees «тысячи костров» of the
   French camp across the valley, the night the eve scene shows Napoleon's bivouacs; his Holíč letter of 23 Nov. (5 Dec.) tells what he saw himself in
