@@ -89,6 +89,7 @@ export const TRUSTED_HOSTS: readonly string[] = [
   /* open collections (решение автора проекта 6 декабря 2026 г.): each image keeps its item card, call number and the terms of its copy */
   'vangoghletters.org',         // Письма Ван Гога: издание Музея Ван Гога и Института Гюйгенса (КНАВ)
   'artgallery.yale.edu',        // Yale University Art Gallery: записи собрания
+  'newestmuseum.ru',            // Виртуальный музей нового западного искусства: ГМИИ им. А. С. Пушкина и Эрмитаж
   'loc.gov',                    // Library of Congress (США): Prints and Photographs, Geography and Map Division
   'repository.library.brown.edu', // Brown University Library: Anne S. K. Brown Military Collection, записи предметов (Brown Digital Repository)
   'rijksmuseum.nl',             // Rijksmuseum (Амстердам): открытый доступ

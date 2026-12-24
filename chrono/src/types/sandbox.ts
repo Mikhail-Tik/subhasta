@@ -117,6 +117,18 @@ export interface RoomItem {
    *  far beyond the spaces) and its lens narrows to `fov` degrees, in a round mask; `label` names what the glass is laid on; `from` is
    *  where one steps to look (x, z on the space's floor), clear of the people about */
   sight?: { at: [number, number, number]; fov: number; label: string; from?: [number, number] };
+  /** 2.20: the thing is a picture in its frame */
+  picture?: WallPicture;
+}
+
+/** 2.20: a picture on a wall: the thing's shape is 'picture', its base the middle of the frame's lower edge, its face to −z. `src` is an
+ *  open photograph of that very work (a museum's, or a plate of an old edition), entered in the rights register; `tone` is the
+ *  photograph's mean colour, shown until it is in; `size` is the canvas in metres, width and height. */
+export interface WallPicture {
+  src: string;
+  size: [number, number];
+  frame: 'gilt' | 'plain' | 'panel';
+  tone: number;
 }
 
 /** A step of the scene's short investigation. `need` is met by a state of the sandbox (core/sandbox.ts questStep). */
@@ -335,7 +347,9 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'loom' | 'gas-jet' | 'bunk' | 'peat' | 'wall-lamp'
   /* 2.20: a theatre of the 1900s (field3d/room/theatre.ts): the portal with its round arch and the curtain drawn aside (one of each,
      at the portal's middle), a seat of the stalls, a floodlight on its rail, the hall's cube of milky glass */
-  | 'portal' | 'stage-curtain' | 'theatre-seat' | 'floodlight' | 'hall-lamp';
+  | 'portal' | 'stage-curtain' | 'theatre-seat' | 'floodlight' | 'hall-lamp'
+  /* 2.20: a collector's hall (field3d/room/gallery.ts): bronzes on their pedestals, a grand piano, a bent-wood chair */
+  | 'bronze-garland' | 'bronze-apples' | 'bronze-still' | 'bronze-raised' | 'piano' | 'chair';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */

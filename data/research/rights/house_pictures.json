@@ -1,0 +1,123 @@
+{
+ "asof": "2026-12-24",
+ "what": "Картины дома Ивана Морозова (сцены prechistenka-1919 и prechistenka-1919-06): снимки самих картин, которые висели в этом доме. Два цветных — открытые снимки музеев, семь — таблицы изданий 1908—1920 гг., обрезаны по полю картины, выровнены и переведены в серый.",
+ "items": [
+  {
+   "key": "cafe",
+   "file": "chrono/src/data/eras/timemachine/prechistenka/cafe.webp",
+   "title": "Le café de nuit (The Night Café)",
+   "author": "Vincent van Gogh",
+   "inst": "Yale University Art Gallery, 1961.18.34",
+   "page": "https://artgallery.yale.edu/collections/objects/12507",
+   "original": "https://images.collections.yale.edu/iiif/2/yuag:3b072179-2fc7-42bc-87cc-9ee4d782b270",
+   "year": "1888",
+   "rights": "Yale University Art Gallery, IIIF manifest: «Copyright Statement: Public domain»",
+   "used": "chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова)",
+   "read": "2026-12-24"
+  },
+  {
+   "key": "cezanne",
+   "file": "chrono/src/data/eras/timemachine/prechistenka/cezanne.webp",
+   "title": "Madame Cézanne (Hortense Fiquet, 1850–1922) in the Conservatory",
+   "author": "Paul Cézanne",
+   "inst": "The Metropolitan Museum of Art, 61.101.2",
+   "page": "https://www.metmuseum.org/art/collection/search/435875",
+   "original": "https://images.metmuseum.org/CRDImages/ep/original/DP317780.jpg",
+   "year": "1891",
+   "rights": "CC0 (The Met Open Access; API: isPublicDomain = true)",
+   "used": "chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова)",
+   "read": "2026-12-24"
+  },
+  {
+   "key": "denis-amour",
+   "file": "chrono/src/data/eras/timemachine/prechistenka/denis-amour.webp",
+   "title": "L’Amour s’éprend de la beauté de Psyché",
+   "author": "Maurice Denis",
+   "inst": "Gazette des Beaux-Arts, т. 40, 1908, табл. с. 403 (Internet Archive)",
+   "page": "https://archive.org/details/gazette-des-beaux-arts_1908_40",
+   "original": "https://archive.org/download/gazette-des-beaux-arts_1908_40/page/leaf441_w1600.jpg",
+   "year": "1908",
+   "rights": "archive.org: a plate printed in Paris in 1908 after a painting by Maurice Denis (1870–1943) — public domain by age (work and plate)",
+   "used": "chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова)",
+   "read": "2026-12-24"
+  },
+  {
+   "key": "denis-ile",
+   "file": "chrono/src/data/eras/timemachine/prechistenka/denis-ile.webp",
+   "title": "L’Amour transporte Psyché dans une île enchantée",
+   "author": "Maurice Denis",
+   "inst": "Art et Décoration, т. 24, 1908, с. 160 (Internet Archive)",
+   "page": "https://archive.org/details/art-et-decoration-23-and-24",
+   "original": "https://archive.org/download/art-et-decoration-23-and-24/page/leaf403_w1600.jpg",
+   "year": "1908",
+   "rights": "archive.org: a plate printed in Paris in 1908 after a painting by Maurice Denis (1870–1943) — public domain by age (work and plate)",
+   "used": "chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова)",
+   "read": "2026-12-24"
+  },
+  {
+   "key": "denis-epreuves",
+   "file": "chrono/src/data/eras/timemachine/prechistenka/denis-epreuves.webp",
+   "title": "Epreuves de Psyché",
+   "author": "Maurice Denis",
+   "inst": "Art et Décoration, т. 24, 1908, с. 161 (Internet Archive)",
+   "page": "https://archive.org/details/art-et-decoration-23-and-24",
+   "original": "https://archive.org/download/art-et-decoration-23-and-24/page/leaf404_w1600.jpg",
+   "year": "1908",
+   "rights": "archive.org: a plate printed in Paris in 1908 after a painting by Maurice Denis (1870–1943) — public domain by age (work and plate)",
+   "used": "chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова)",
+   "read": "2026-12-24"
+  },
+  {
+   "key": "samary",
+   "file": "chrono/src/data/eras/timemachine/prechistenka/samary.webp",
+   "title": "Mlle Samary. Collection Morosoff, Moscou",
+   "author": "Auguste Renoir",
+   "inst": "J. Meier-Graefe, Auguste Renoir, Paris, 1912 (Internet Archive)",
+   "page": "https://archive.org/details/augusterenoir00meie",
+   "original": "https://archive.org/download/augusterenoir00meie/page/leaf107_w1600.jpg",
+   "year": "1912",
+   "rights": "archive.org: a plate printed in Paris in 1912 after a painting by Auguste Renoir (1841–1919) — public domain by age (work and plate)",
+   "used": "chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова)",
+   "read": "2026-12-24"
+  },
+  {
+   "key": "prison",
+   "file": "chrono/src/data/eras/timemachine/prechistenka/prison.webp",
+   "title": "Gefängnishof. Sammlung Morosoff, Moskau",
+   "author": "Vincent van Gogh",
+   "inst": "J. Meier-Graefe, Entwicklungsgeschichte der modernen Kunst, т. 3, München, 1920, с. 512 (Internet Archive)",
+   "page": "https://archive.org/details/entwickl03meie",
+   "original": "https://archive.org/download/entwickl03meie/page/leaf420_w1600.jpg",
+   "year": "1920",
+   "rights": "archive.org: a plate printed in Munich in 1920 after a painting by Vincent van Gogh (1853–1890) — public domain by age (work and plate)",
+   "used": "chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова)",
+   "read": "2026-12-24"
+  },
+  {
+   "key": "victoire",
+   "file": "chrono/src/data/eras/timemachine/prechistenka/victoire.webp",
+   "title": "Ste Victoire bei Aix in der Provence. Sammlung Morosoff, Moskau",
+   "author": "Paul Cézanne",
+   "inst": "J. Meier-Graefe, Cézanne und sein Kreis, München, 1918, с. 141 (Internet Archive)",
+   "page": "https://archive.org/details/cezanneundseinkr00meie",
+   "original": "https://archive.org/download/cezanneundseinkr00meie/page/leaf177_w1600.jpg",
+   "year": "1918",
+   "rights": "archive.org: a plate printed in Munich in 1918 after a painting by Paul Cézanne (1839–1906) — public domain by age (work and plate)",
+   "used": "chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова)",
+   "read": "2026-12-24"
+  },
+  {
+   "key": "fumeur",
+   "file": "chrono/src/data/eras/timemachine/prechistenka/fumeur.webp",
+   "title": "Der Raucher. Sammlung Morosoff, Moskau",
+   "author": "Paul Cézanne",
+   "inst": "J. Meier-Graefe, Cézanne und sein Kreis, München, 1918, с. 197 (Internet Archive)",
+   "page": "https://archive.org/details/cezanneundseinkr00meie",
+   "original": "https://archive.org/download/cezanneundseinkr00meie/page/leaf261_w1600.jpg",
+   "year": "1918",
+   "rights": "archive.org: a plate printed in Munich in 1918 after a painting by Paul Cézanne (1839–1906) — public domain by age (work and plate)",
+   "used": "chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова)",
+   "read": "2026-12-24"
+  }
+ ]
+}

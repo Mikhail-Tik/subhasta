@@ -20,6 +20,7 @@ import { FrameGate, softwareRenderer } from '../shared/frameGate';
 import { preference, remember, Resolution, tiers, type Quality } from '../shared/quality';
 import { buildFabric } from './fabric';
 import { SHAPES, readingFace } from './props';
+import { pictureCanvas, pictureGeometry } from './pictures';
 import { EYE, roomCamera, spring, type Bounds } from './camera';
 import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
@@ -188,8 +189,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /* each thing's own glow: the fire's for the things by the hearth, its own for a lamp, a candle, an altar lit, gilt wedges shown */
   const glowOf = new Map<string, { value: number }>();
   const things = new Map<string, { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; state: number; centre: THREE.Vector3; size: number; flat: boolean }>();
+  const canvases: { dispose(): void }[] = [];
   for (const item of data.items) {
-    const geometry = (SHAPES[item.shape] ?? SHAPES.desk!)(0);
+    const geometry = item.picture ? pictureGeometry(item.picture) : (SHAPES[item.shape] ?? SHAPES.desk!)(0);
     const lit = { value: 0 };
     glowOf.set(item.id, lit);
     const mesh = new THREE.Mesh(geometry, propMaterial(lit));
@@ -198,6 +200,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.name = item.id;
     mesh.userData.item = item.id;
+    if (item.picture) { const c = pictureCanvas(item.picture, () => { dirty = true; }); mesh.add(c.mesh); canvases.push(c); }
     scene.add(mesh);
     const box = new THREE.Box3().setFromObject(mesh), centre = box.getCenter(new THREE.Vector3()), dims = box.getSize(new THREE.Vector3()), size = dims.length() / 2;
     /* a sheet, a map, a letter lying flat: taken into the hand it is turned to face the eye, and held larger, to be read */
@@ -888,6 +891,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     scene.environment = null;
     lamp.dispose(); handLight.dispose(); handRim.dispose();
     for (const t of things.values()) { t.mesh.geometry.dispose(); t.mesh.material.dispose(); }
+    for (const c of canvases) c.dispose();
     falls?.dispose();
     sun.shadow.dispose();
     fire.dispose();
