@@ -44,6 +44,7 @@ const FILES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'nikolskoe-1885': () => import('./nikolskoe-1885').then((m) => m.nikolskoe1885),
   'nikolskoe-1885-01-11': () => import('./nikolskoe-1885').then((m) => m.nikolskoe1885strike),
   'mkht-1902': () => import('./mkht-1902').then((m) => m.mkht1902),
+  'cherry-orchard-1904': () => import('./cherry-orchard-1904').then((m) => m.cherryOrchard1904),
   'prechistenka-1919': () => import('./prechistenka-1919').then((m) => m.prechistenka1919),
   'prechistenka-1919-06': () => import('./prechistenka-1919').then((m) => m.prechistenka1919june),
   'maloyaroslavets-1812': () => import('./maloyaroslavets-1812').then((m) => m.maloyaroslavets1812),

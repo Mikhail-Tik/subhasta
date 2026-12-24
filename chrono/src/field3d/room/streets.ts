@@ -19,6 +19,7 @@ import type { OutdoorLight } from './nature';
 import { bunkGeometry, gasJetGeometry, inHall, loomGeometry, loomMaterial, peatGeometry, wallLampGeometry } from './mill';
 import { curtainGeometry, floodlightGeometry, hallLampGeometry, portalGeometry, seatGeometry } from './theatre';
 import { farStall, stallGeometry, tentGeometry } from './trades';
+import { candleRingGeometry, curtainOpenGeometry, ivyColumnGeometry, laceChairGeometry, nurseryWindowGeometry, orchardPaperGeometry } from './orchard';
 import { bronzeApples, bronzeGarland, bronzeRaised, bronzeStill, caryatidGeometry, chairGeometry, denisVaseGeometry, pianoGeometry } from './gallery';
 
 type V3 = [number, number, number];
@@ -533,6 +534,7 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   portal: portalGeometry, 'stage-curtain': curtainGeometry, 'theatre-seat': seatGeometry, floodlight: floodlightGeometry, 'hall-lamp': hallLampGeometry,
   /* 2.20: a collector's hall (gallery.ts) */
   'bronze-garland': bronzeGarland, 'bronze-apples': bronzeApples, 'bronze-still': bronzeStill, 'bronze-raised': bronzeRaised, piano: pianoGeometry, chair: chairGeometry, caryatid: caryatidGeometry, 'vase-denis': denisVaseGeometry,
+  'orchard-paper': orchardPaperGeometry, 'ivy-column': ivyColumnGeometry, 'lace-chair': laceChairGeometry, 'candle-ring': candleRingGeometry, 'curtain-open': curtainOpenGeometry, 'nursery-window': nurseryWindowGeometry,
 };
 /** lamps whose light does not waver: electric bulbs, a flame behind its chimney */
 const steady = (k: Clutter) => k === 'chandelier' || k === 'wall-lamp' || k === 'floodlight' || k === 'hall-lamp';

@@ -464,6 +464,10 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   /* 2.20: a collector's hall (field3d/room/gallery.ts): bronzes on their pedestals, a grand piano, a bent-wood chair */
   | 'bronze-garland' | 'bronze-apples' | 'bronze-still' | 'bronze-raised' | 'piano' | 'chair'
   /* 2.20: the plaster women and the painted vases of Maurice Denis's hall */ | 'caryatid' | 'vase-denis'
+  /* S-6: the settings of «The Cherry Orchard» (field3d/room/orchard.ts): the drawing-room's paper of branches and leaves (one, at the wall's
+     middle), a twisted column with ivy, an armchair with lace on its back, a ring of candles, the portal's curtain drawn right back, a
+     window of the nursery with its shutters to */
+  | 'orchard-paper' | 'ivy-column' | 'lace-chair' | 'candle-ring' | 'curtain-open' | 'nursery-window'
   /* 2.19: soldiers' arms at a bivouac: muskets with their bayonets leant together, the packs laid about them */
   | 'arms-stack';
 export interface Scatter {

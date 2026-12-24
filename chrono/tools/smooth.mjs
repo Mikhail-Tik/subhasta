@@ -264,6 +264,7 @@ await path('back to the globe again', async () => { await toGlobe(); await until
   });
   await shot('nikolskoe-1885-01-11-chosen');
   await into('mkht-1902', ''); await shot('mkht-1902'); await walkScene('mkht-1902');
+  await into('cherry-orchard-1904', ''); await shot('cherry-orchard-1904'); await walkScene('cherry-orchard-1904');
   await into('prechistenka-1919', ''); await shot('prechistenka-1919'); await walkScene('prechistenka-1919');
   for (const [pic, where] of [['kafe', 'anfilada'], ['psyche-1', 'deni']]) {
     await path(`Prechistenka: a picture up close (${pic}, ${where})`, async () => {

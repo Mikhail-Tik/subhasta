@@ -61,7 +61,7 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
   ],
   /* lane R: the 1:1 scenes the film of the revolution opens on its globe (the scenes themselves belong to the immersion lane) */
   'revolution-1917': [
-    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'nikolskoe-1885', 'nikolskoe-1885-01-11', 'khodynka-1896', 'mkht-1902', 'bloody-sunday-1905', 'portsmouth-1905', 'tauride-duma-1906', 'winter-palace-1914', 'vyborg-bread-1917', 'tauride-february-1917', 'zurich-1917', 'pskov-1917', 'sealed-train-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'constituent-1918', 'brest-1918', 'ipatiev-1918', 'prechistenka-1919', 'prechistenka-1919-06', 'sukharevka-1922'] },
+    { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'nikolskoe-1885', 'nikolskoe-1885-01-11', 'khodynka-1896', 'mkht-1902', 'cherry-orchard-1904', 'bloody-sunday-1905', 'portsmouth-1905', 'tauride-duma-1906', 'winter-palace-1914', 'vyborg-bread-1917', 'tauride-february-1917', 'zurich-1917', 'pskov-1917', 'sealed-train-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'constituent-1918', 'brest-1918', 'ipatiev-1918', 'prechistenka-1919', 'prechistenka-1919-06', 'sukharevka-1922'] },
   ],
 };
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
@@ -103,6 +103,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'nikolskoe-1885-01-11', title: 'Никольская: пятый день стачки', year: 1885, engine: 'room', secondary: true, place: 'Орехово-Зуево', at: [55.803, 38.97] },
     { id: 'khodynka-1896', title: 'Ходынское поле', year: 1896, engine: 'room', secondary: true, place: 'Москва', at: [55.7895, 37.5340] },
     { id: 'mkht-1902', title: 'Художественный театр', year: 1902, engine: 'room', secondary: true, place: 'Москва', at: [55.7602, 37.6129] },
+    { id: 'cherry-orchard-1904', title: 'Премьера «Вишнёвого сада»', year: 1904, engine: 'room', secondary: true, place: 'Москва', at: [55.7602, 37.6129] },
     { id: 'petrograd-1917', title: 'Петроград', year: 1917, engine: 'room', secondary: true, place: 'Петербург', at: [59.9464, 30.3964] },
     { id: 'bloody-sunday-1905', title: 'Кровавое воскресенье', year: 1905, engine: 'room', secondary: true, place: 'Петербург', at: [59.9008, 30.2747] },
     { id: 'portsmouth-1905', title: 'Портсмут: мир с Японией', year: 1905, engine: 'room', secondary: true, place: 'Портсмут', at: [43.0806, -70.7441] },
@@ -146,6 +147,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'nikolskoe-1885-01-11', title: 'Никольская: пятый день стачки', year: 1885, engine: 'room', place: 'Орехово-Зуево', at: [55.803, 38.97] },
     { id: 'khodynka-1896', title: 'Ходынское поле', year: 1896, engine: 'room', place: 'Москва', at: [55.7895, 37.5340] },
     { id: 'mkht-1902', title: 'Художественный театр', year: 1902, engine: 'room', place: 'Москва', at: [55.7602, 37.6129] },
+    { id: 'cherry-orchard-1904', title: 'Премьера «Вишнёвого сада»', year: 1904, engine: 'room', place: 'Москва', at: [55.7602, 37.6129] },
     { id: 'bloody-sunday-1905', title: 'Кровавое воскресенье', year: 1905, engine: 'room', place: 'Петербург', at: [59.9008, 30.2747] },
     { id: 'portsmouth-1905', title: 'Портсмут: мир с Японией', year: 1905, engine: 'room', place: 'Портсмут', at: [43.0806, -70.7441] },
     { id: 'winter-palace-1914', title: 'Манифест о войне', year: 1914, engine: 'room', place: 'Петербург', at: [59.9399, 30.3146] },

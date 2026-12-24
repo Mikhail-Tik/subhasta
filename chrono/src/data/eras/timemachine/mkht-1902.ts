@@ -24,24 +24,25 @@ const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced
 /* ———— the plan: x east, z south, y up; the portal at z = 0, the stage north of it, the hall south ————
    The proportions of the portal and the hall are read off the photographs of 1938 (p. 23, 25); the measures in metres, the depth of
    the stage, the size of the disc and the rooms round it are ours */
-const SY = 1.0, SX = 14, SZ = -18.5, ST = 17;            // the stage: its level, half its width, its back wall, the grid's height
-const CZ = -9.6, DR = 8.0;                               // the turning floor: its middle, its radius
-const HX = 11, HZ = 24, HH = 12.4;                       // the hall
+export const SY = 1.0, SX = 14, SZ = -18.5, ST = 17;            // the stage: its level, half its width, its back wall, the grid's height
+export const CZ = -9.6, DR = 8.0;                               // the turning floor: its middle, its radius
+export const HX = 11, HZ = 24, HH = 12.4;                       // the hall
 const TY = -3.0, TX = 9.6, TZ0 = -17.6, TZ1 = -1.8;      // the trap room under the stage
-const FZ0 = 24.6, FZ1 = 31.4, FX = 12, FH = 4.4;         // the foyer
-const RX0 = 14.6, RX1 = 18.6, RZ0 = -8.2, RZ1 = -4.2, RH = 2.9;   // the small room by the office
+export const FZ0 = 24.6, FZ1 = 31.4, FX = 12, FH = 4.4;         // the foyer
+export const RX0 = 14.6, RX1 = 18.6, RZ0 = -8.2, RZ1 = -4.2, RH = 2.9;   // the small room by the office
 
-const LIME = 0xe7e1d2, EDGE = 0xa9a28e, OAK = 0x5e432c, OAKD = 0x44301f, BOARD = 0x8a6f4c, BRICK = 0x8a4630, IRON = 0x2c2f30, CANVAS = 0xb9ab8a, POLE = 0x8f7750;
+export const LIME = 0xe7e1d2, EDGE = 0xa9a28e, OAK = 0x5e432c, OAKD = 0x44301f, BOARD = 0x8a6f4c, BRICK = 0x8a4630, IRON = 0x2c2f30, CANVAS = 0xb9ab8a, POLE = 0x8f7750;
 const r2 = (v: number) => Math.round(v * 100) / 100;
 const hash1 = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
 /* to the millimetre: a leaf of 4 mm rounded to centimetres has no thickness, and flickers against the wall it lies on */
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
-const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], tint?: number, glow?: number, turn?: number): FabricPart =>
+export const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], tint?: number, glow?: number, turn?: number): FabricPart =>
   ({ kind: 'box', at: [r3(x), r3(y), r3(z)], size: [r3(w), h, r3(d)], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}), ...(turn ? { turn } : {}) });
 
 /* ———— the stage house ———— */
 const DROPS = [-3.6, -5.2, -13.8, -15.4, -16.6];          // the cloths and flats hung up in the flies, seen from below
-function stage(): FabricPart[] {
+/** the stage house; `ready` for a night when a play is given (cherry-orchard-1904.ts): without the builders' things */
+export function stage(ready = false): FabricPart[] {
   const out: FabricPart[] = [];
   /* the floor in four pieces round the disc's square, the boards run towards the hall; the disc is the turntable's own */
   const S = DR + 0.15;
@@ -81,6 +82,7 @@ function stage(): FabricPart[] {
     for (const d of [-1, 1]) out.push(box(x + (d * (w / 2 - 0.05)), SY, SZ + 0.6, 0.08, h, 0.04, 'timber', POLE, undefined, t));
     out.push(box(x, SY + h * 0.5, SZ + 0.61, w - 0.1, 0.08, 0.04, 'timber', POLE, undefined, t));
   }
+  if (!ready) {
   /* the electricians' bench by the west wall, their shelf of bulbs; the joiners' trestles by the east side with a frame laid across */
   out.push(box(BENCH[0], SY + 0.82, BENCH[1], 0.75, 0.06, 2.6, 'oak', 0x7a5a3a));
   for (const a of [-1.15, 1.15]) for (const b of [-0.3, 0.3]) out.push(box(BENCH[0] + b, SY, BENCH[1] + a, 0.09, 0.82, 0.09, 'timber', 0x6a4e34));
@@ -101,8 +103,11 @@ function stage(): FabricPart[] {
   out.push(box(FLAT[0], SY + 0.68, FLAT[1], 1.6, 0.05, 2.7, 'cloth', 0xbfb291), box(FLAT[0] - 0.1, SY + 0.728, FLAT[1] - 0.6, 1.2, 0.006, 1.2, 'paper', 0x7a8a76), box(FLAT[0] + 0.3, SY + 0.73, FLAT[1] - 0.3, 0.7, 0.008, 0.5, 'paper', 0x5f7466, undefined, 12));
   for (const [x, z, t] of [[FLAT[0] + 1.15, FLAT[1] - 0.7, 0x5f7466], [FLAT[0] + 1.3, FLAT[1] - 0.25, 0xd9d2c0], [FLAT[0] + 1.05, FLAT[1] + 0.2, 0x8a4a38]] as const)
     out.push({ kind: 'cylinder', at: [x, SY, z], size: [0.3, 0.3, 0.3], material: 'timber', tint: 0x7a6244 }, { kind: 'cylinder', at: [x, SY + 0.3, z], size: [0.25, 0.006, 0.25], material: 'plaster', tint: t });
+  }
   for (const [x, z] of [[12.6, -2.9], [12.9, -3.6], [-9.0, -17.3], [-13.2, -8.4]] as const) for (let k = 0; k < 4; k++) out.push({ kind: 'cylinder', at: [r2(x + 0.02 * (k % 2)), SY + k * 0.055, z], size: [0.56 - 0.03 * k, 0.055, 0.56 - 0.03 * k], material: 'cloth', tint: k % 2 ? 0xa89468 : 0x988458 });
+  if (!ready) {
   for (const [x, z, t] of [[-12.6, -2.9, 8], [-11.8, -2.6, -12], [12.7, -8.2, 5]] as const) out.push(box(x, SY, z, 0.8, 0.5, 0.55, 'board', 0x9a7a4e, undefined, t), box(x, SY + 0.5, z, 0.7, 0.1, 0.45, 'thatch', 0xb8a468, undefined, t));
+  }
   /* the prompter's desk is set at the side while the floor is laid */
   out.push(box(PROMPT[0], SY + 0.86, PROMPT[1], 0.7, 0.05, 0.5, 'oak', OAK), box(PROMPT[0], SY, PROMPT[1], 0.1, 0.86, 0.1, 'oak', OAKD), box(PROMPT[0], SY, PROMPT[1], 0.5, 0.05, 0.4, 'oak', OAKD));
   /* the stairs down to the trap room: a hatch in the floor's west corner with its rail */
@@ -111,8 +116,8 @@ function stage(): FabricPart[] {
   for (const [dx, dz] of [[-0.62, -1.02], [0.62, -1.02], [-0.62, 1.02], [0.62, 1.02], [-0.62, 0], [0.62, 0]] as const) out.push(box(HATCH[0] + dx, SY, HATCH[1] + dz, 0.05, 0.98, 0.05, 'iron', IRON));
   return out;
 }
-const RDZ = -6.2;                                         // the axis of the east door, to the small room
-const BENCH: [number, number] = [-12.9, -5.4], JOIN: [number, number] = [11.2, -10.6], PROMPT: [number, number] = [8.9, -1.6], HATCH: [number, number] = [-12.6, -14.2], LEVER: [number, number] = [9.2, -3.4], FLAT: [number, number] = [-11.6, -10.8];
+export const RDZ = -6.2;                                         // the axis of the east door, to the small room
+export const BENCH: [number, number] = [-12.9, -5.4], JOIN: [number, number] = [11.2, -10.6], PROMPT: [number, number] = [8.9, -1.6], HATCH: [number, number] = [-12.6, -14.2], LEVER: [number, number] = [9.2, -3.4], FLAT: [number, number] = [-11.6, -10.8];
 
 /* ———— the disc: two halves built alike underfoot. One is the Bessemenovs' room (Gorky's «Мещане», after the photograph on p. 126 of the
    1938 book: papered walls with sprigs, a black window with thin bars, a dark sofa under it); the other a peasant yard for Tolstoy's
@@ -183,9 +188,9 @@ function disc(): FabricPart[] {
 }
 
 /* ———— the hall ———— */
-const ROWZ = Array.from({ length: 19 }, (_, i) => r2(3.2 + i * 0.98));
-const SEATS: [number, number, number][] = ROWZ.flatMap((z) => Array.from({ length: 13 }, (_, i) => [-1, 1].map((s): [number, number, number] => [r2(s * (0.95 + i * 0.545)), z, 0])).flat()).filter(([, z], n) => z < 16 || hash1(n * 1.7) > 0.16);
-function hall(): FabricPart[] {
+export const ROWZ = Array.from({ length: 19 }, (_, i) => r2(3.2 + i * 0.98));
+export const SEATS: [number, number, number][] = ROWZ.flatMap((z) => Array.from({ length: 13 }, (_, i) => [-1, 1].map((s): [number, number, number] => [r2(s * (0.95 + i * 0.545)), z, 0])).flat()).filter(([, z], n) => z < 16 || hash1(n * 1.7) > 0.16);
+export function hall(ready = false): FabricPart[] {
   const out: FabricPart[] = [];
   out.push(box(0, -0.06, HZ / 2, 2 * HX, 0.06, HZ, 'parquet', 0x8a6c48), box(0, -0.002, HZ / 2 + 1, 1.3, 0.014, HZ - 3, 'cloth', 0x5a5a44));
   out.push(box(0, HH, HZ / 2, 2 * HX + 0.8, 0.4, HZ + 0.6, 'plaster', LIME));
@@ -220,10 +225,10 @@ function hall(): FabricPart[] {
   for (const x of [-6.6, 0, 6.6]) out.push(box(x, 9.6, 2.0, 0.03, HH - 9.6, 0.03, 'iron', 0x5a5a54));
   /* the steps by the west side door up to the stage; the joiners' boards still leaning by the wall, sheets over the last rows */
   out.push({ kind: 'stair', at: [-HX + 1.0, 0, SIDE], size: [1.1, 0.5, 0.9], count: 3, material: 'oak', tint: OAK, turn: 90 });
-  for (let i = 0; i < 5; i++) out.push(box(HX - 0.35 - i * 0.05, 0, 3.4 + i * 0.12, 0.03, 3.0 - i * 0.12, 0.2, 'board', 0xb89a68));
+  if (!ready) for (let i = 0; i < 5; i++) out.push(box(HX - 0.35 - i * 0.05, 0, 3.4 + i * 0.12, 0.03, 3.0 - i * 0.12, 0.2, 'board', 0xb89a68));
   return out;
 }
-const SIDE = 1.7;                                          // the axis of the side doors by the portal
+export const SIDE = 1.7;                                          // the axis of the side doors by the portal
 
 /* ———— the trap room: the under-works of the turning floor and the lights ———— */
 function trap(): FabricPart[] {
@@ -261,10 +266,17 @@ function trap(): FabricPart[] {
 }
 const KEYS: [number, number] = [3.6, TZ1 - 0.45], TRAP: [number, number] = [2.9, CZ - 1.6];
 
+/** a photograph in its frame seen from afar: shoulders, a head, the hair */
+const sitter = (x: number, n: number): FabricPart[] => {
+  const z = FZ0 - 0.084, tilt = (n % 3) * 0.006;
+  const disc = (y: number, w: number, h: number, t: number, o: number): FabricPart[] => Array.from({ length: 9 }, (_, i) => { const u = -0.89 + i * 0.2225; return box(x + tilt, y + (u - 0.111) * h / 2, z, w * Math.sqrt(1 - u * u), h / 8, 0.006 + o, 'plaster', t); });
+  return [box(x, 2.13, z, 0.4, 0.1, 0.006, 'cloth', 0x5a5044), box(x, 2.23, z, 0.34, 0.06, 0.006, 'cloth', 0x5a5044), box(x, 2.29, z, 0.2, 0.05, 0.006, 'cloth', 0x5e5448), ...disc(2.49, 0.17, 0.25, n % 2 ? 0x5a4c3e : 0x4a4036, 0.002), ...disc(2.455, 0.135, 0.2, 0xb5a78e, 0.005)];
+};
+
 /* ———— the foyer: «a high wooden panel with cloth in frames; above the panel portraits…; along the panel wooden benches with cushions,
    white walls with a slightly dark border» (Stanislavsky, p. 388) ———— */
 const SEW: [number, number] = [5.2, 27.4], MODEL: [number, number] = [-5.2, 27.6];
-function foyer(): FabricPart[] {
+export function foyer(ready = false): FabricPart[] {
   const out: FabricPart[] = [];
   const cz = (FZ0 + FZ1) / 2, d = FZ1 - FZ0;
   out.push(box(0, -0.06, cz - 0.25, 2 * FX, 0.06, d + 0.7, 'parquet', 0x9a7a52), box(0, FH, cz, 2 * FX + 0.6, 0.3, d + 0.8, 'plaster', LIME));
@@ -284,13 +296,19 @@ function foyer(): FabricPart[] {
   /* the wall between the hall and the foyer is the hall's back wall: its foyer face */
   face(-FX, -0.85, FZ0 - 0.17, 1); face(0.85, FX, FZ0 - 0.17, 1);
   out.push(box(0, 3.9, FZ0 - 0.17, 1.7, 0.14, 0.03, 'plaster', EDGE));
+  /* the same panel along the two end walls */
+  for (const s of [-1, 1]) {
+    out.push(box(s * (FX - 0.015), 0, cz, 0.05, 1.75, d, 'oak', OAK), box(s * (FX - 0.045), 1.75, cz, 0.12, 0.07, d, 'oak', OAKD), box(s * (FX - 0.01), 3.9, cz, 0.03, 0.14, d, 'plaster', EDGE));
+    for (let z = FZ0 + 0.7; z < FZ1 - 0.5; z += 1.15) if (Math.abs(z - 27.3) > 0.75) out.push(box(s * (FX - 0.045), 0.35, z, 0.02, 1.2, 0.9, 'cloth', 0x7a7a5c));
+  }
   for (const s of [-1, 1]) {
     out.push(box(s * (FX + HX + 0.4) / 2, 0, FZ0 - 0.4, FX - HX + 0.2, FH, 0.4, 'plaster', LIME));
     out.push(box(s * 5.6, 0.4, FZ0 + 0.22, 7.4, 0.06, 0.44, 'oak', OAK), box(s * 5.6, 0.46, FZ0 + 0.22, 7.3, 0.08, 0.42, 'cloth', 0x6a6a4e));
     for (let i = 0; i < 6; i++) out.push(box(s * (2.1 + i * 1.4), 0, FZ0 + 0.22, 0.08, 0.4, 0.38, 'oak', OAKD));
-    /* the portraits' frames are up, still in their paper */
-    for (let i = 0; i < 4; i++) out.push(box(s * (2.6 + i * 2.1), 2.05, FZ0 - 0.13, 0.72, 0.95, 0.05, 'oak', OAKD), box(s * (2.6 + i * 2.1), 2.13, FZ0 - 0.1, 0.56, 0.79, 0.03, 'paper', 0xb9a988), box(s * (2.6 + i * 2.1), 2.5, FZ0 - 0.08, 0.58, 0.015, 0.01, 'cloth', 0x8a7a5a));
+    /* the portraits' frames are up, still in their paper (in 1904 they are open: a grey photograph in each, whose is not told) */
+    for (let i = 0; i < 4; i++) out.push(box(s * (2.6 + i * 2.1), 2.05, FZ0 - 0.13, 0.72, 0.95, 0.05, 'oak', OAKD), box(s * (2.6 + i * 2.1), 2.13, FZ0 - 0.1, 0.56, 0.79, 0.03, ready ? 'plaster' : 'paper', ready ? 0x9a9080 : 0xb9a988), ...(ready ? sitter(s * (2.6 + i * 2.1), i + (s > 0 ? 4 : 0)) : [box(s * (2.6 + i * 2.1), 2.5, FZ0 - 0.08, 0.58, 0.015, 0.01, 'cloth', 0x8a7a5a)]));
   }
+  if (!ready) {
   /* the seamstress's table with the curtain's cloth over its end; the model-maker's table */
   for (const [x, z, w] of [[SEW[0], SEW[1], 2.4], [MODEL[0], MODEL[1], 1.4]] as const) {
     out.push(box(x, 0.72, z, w, 0.05, 0.95, 'oak', 0x7a5a3a));
@@ -298,18 +316,20 @@ function foyer(): FabricPart[] {
   }
   out.push(box(SEW[0] + 0.85, 0.77, SEW[1], 0.72, 0.06, 0.9, 'cloth', 0x8d8768), box(SEW[0] + 1.24, 0.12, SEW[1], 0.05, 0.7, 0.86, 'cloth', 0x8d8768), ...[0, 1, 2, 3].map((k) => box(SEW[0] + 1.6 + 0.03 * (k % 2), k * 0.05, SEW[1] + 0.05, 0.62 - 0.02 * k, 0.05, 0.8 - 0.03 * k, 'cloth', k % 2 ? 0x6b664c : 0x5f5a42, undefined, 10 + 3 * k)));
   for (const x of [SEW[0] - 0.4, MODEL[0]]) out.push(box(x, 0.42, SEW[1] + 0.85, 0.42, 0.05, 0.4, 'oak', OAK), box(x, 0.47, SEW[1] + 1.03, 0.42, 0.46, 0.04, 'oak', OAK), ...[-0.17, 0.17].flatMap((a) => [-0.16, 0.16].map((b) => box(x + a, 0, SEW[1] + 0.85 + b, 0.04, 0.42, 0.04, 'oak', OAK))));
+  }
   return out;
 }
 
 /* ———— the small room by the office where he lived that summer «in the midst of noise, dust, and cares» (Stanislavsky, p. 388) ———— */
 const RT: [number, number] = [17.5, -5.0];
-function room(): FabricPart[] {
+export function room(ready = false): FabricPart[] {
   const out: FabricPart[] = [];
   const cx = (RX0 + RX1) / 2, cz = (RZ0 + RZ1) / 2, w = RX1 - RX0, d = RZ1 - RZ0;
   out.push(box(cx, SY - 0.1, cz, w + 0.4, 0.1, d, 'board', 0x7a6248), box(cx, SY + RH, cz, w + 0.6, 0.2, d + 0.6, 'plaster', LIME));
   for (const z of [RZ0 - 0.15, RZ1 + 0.15]) out.push(box(cx, SY - 0.1, z, w + 0.6, RH + 0.1, 0.3, 'plaster', 0xcfc8b4));
   out.push(box(RX1 + 0.15, SY - 0.1, (RZ0 + cz - 0.55) / 2, 0.3, RH + 0.1, cz - 0.55 - RZ0, 'plaster', 0xcfc8b4), box(RX1 + 0.15, SY - 0.1, (cz + 0.55 + RZ1) / 2, 0.3, RH + 0.1, RZ1 - cz - 0.55, 'plaster', 0xcfc8b4), box(RX1 + 0.15, SY - 0.1, cz, 0.3, 1.05, 1.1, 'plaster', 0xcfc8b4), box(RX1 + 0.15, SY + 2.35, cz, 0.3, RH - 2.35, 1.1, 'plaster', 0xcfc8b4), box(RX1 + 0.15, SY + 0.95, cz, 0.05, 1.4, 1.1, 'glass', undefined, 0.2), box(RX1 + 0.13, SY + 0.95, cz, 0.08, 1.4, 0.06, 'timber', 0xcfc8b8), box(RX1 + 0.13, SY + 1.7, cz, 0.08, 0.05, 1.1, 'timber', 0xcfc8b8));
   for (const [a, b] of [[RZ0, RDZ - 0.5], [RDZ + 0.5, RZ1]] as const) out.push(box(RX0 + 0.02, SY, (a + b) / 2, 0.04, RH, b - a, 'plaster', 0xcfc8b4));
+  if (ready) return out;
   /* the iron bed with a grey blanket, his coat on the hook, a washstand, the trunk */
   out.push(box(17.4, SY + 0.42, RZ0 + 0.5, 1.9, 0.14, 0.8, 'cloth', 0xd6cfbe), box(17.2, SY + 0.55, RZ0 + 0.5, 1.4, 0.05, 0.84, 'cloth', 0x6a6a68), box(18.1, SY + 0.56, RZ0 + 0.5, 0.4, 0.11, 0.6, 'cloth', 0xe2dccc));
   for (const x of [16.42, 18.38]) { out.push(box(x, SY, RZ0 + 0.12, 0.035, 1.0, 0.035, 'iron', IRON), box(x, SY, RZ0 + 0.88, 0.035, 1.0, 0.035, 'iron', IRON), box(x, SY + 0.97, RZ0 + 0.5, 0.03, 0.03, 0.78, 'iron', IRON)); for (let i = 0; i < 4; i++) out.push(box(x, SY + 0.4, RZ0 + 0.28 + i * 0.15, 0.015, 0.58, 0.015, 'iron', IRON)); }
@@ -337,7 +357,7 @@ const fabric: FabricPart[] = [
   ...stage(), ...hall(), ...trap(), ...foyer(), ...room(),
 ];
 
-const RING: [number, number, number, number][] = Array.from({ length: 30 }, (_, i): [number, number, number, number] => { const a = Math.PI * (i + 0.5) / 30; return [r2(8.2 * Math.cos(a)), r2(9.2 + 7.4 * Math.sin(a)), 0, HH - 0.05]; });
+export const RING: [number, number, number, number][] = Array.from({ length: 30 }, (_, i): [number, number, number, number] => { const a = Math.PI * (i + 0.5) / 30; return [r2(8.2 * Math.cos(a)), r2(9.2 + 7.4 * Math.sin(a)), 0, HH - 0.05]; });
 const clutter: Scatter[] = [
   { kind: 'portal', at: [[0, 0, 0, 0]],
     note: yes('Портал сцены: арка на низких пилонах, с тремя ступенями обрамления.', at('mhat1938', 'с. 23, снимок'), at('mhat1938', 'с. 689')) },
@@ -431,7 +451,7 @@ export const mkht1902: RoomScene = {
       action: { verb: 'Повернуть', done: 'Повёрнут', states: 2 } },
     { id: 'chayka', name: 'Чайка для занавеса', shape: 'mkht-gull', space: 'foyer', at: [SEW[0] - 0.4, 0.77, SEW[1]], turn: 180, lenses: ['art'],
       caption: once('Чайка летит по краю занавеса: знак театра в честь пьесы Чехова. Рисовал архитектор Фёдор Шехтель.', 'Автор занавеса и эмблемы — по Большой российской энциклопедии; снимок занавеса — книга 1938 года, с. 23. Выкройка на столе швеи — наша.', at('bre-mhat', 'статья о театре', 'S'), at('mhat1938', 'с. 23, снимок')) },
-    { id: 'afisha', name: 'Афиша «Мещан»', shape: 'mkht-playbill', space: 'foyer', at: [FX - 0.02, 1.25, 27.2], turn: 90, lenses: ['art', 'society'],
+    { id: 'afisha', name: 'Афиша «Мещан»', shape: 'mkht-playbill', space: 'foyer', at: [FX - 0.05, 1.25, 27.2], turn: 90, lenses: ['art', 'society'],
       caption: yes('М. Горький, «Мещане», сцены в доме Бессеменова. Ставят Станиславский и Лужский, художник Симов. Этой пьесой откроют новое здание.', at('mhat1938', 'с. 126'), at('stanislavsky1924', 'p. 391')),
       detail: yes('Певчего Тетерева играл настоящий церковный бас, Баранов. После премьеры он купил цилиндр и перчатки, запил и пропал. «Мир его праху», — пишет Станиславский.', at('stanislavsky1924', 'p. 391—394')) },
     { id: 'chertezh', name: 'План сцены', shape: 'mkht-plan', space: 'komnata', at: [RT[0] + 0.3, SY + 0.77, RT[1] - 0.05], turn: 180, lenses: ['science', 'art'],

@@ -82,6 +82,8 @@ const CONSTANT = 'Констан (L. Constant Wairy). Mémoires. Paris, 1830; п
 
 const BARR = 'На баррикадах революции. Орехово-Зуево, 1927';
 const barr = (leaf: number): string => `https://archive.org/details/nabarrikadahrevoljutsii61/page/n${leaf}/mode/1up`;
+const MHAT = 'Московский Художественный театр в иллюстрациях и документах. 1898—1938. М., 1938';
+const mhat = (leaf: number): string => `https://archive.org/details/1898-1938-1938/page/n${leaf}/mode/1up`;
 export const LIKENESSES: readonly Likeness[] = [
   {
     id: 'kutuzov', name: 'М. И. Кутузов', born: 1747, seen: 1812, died: 1813, height: 1.68, stout: 1,
@@ -980,6 +982,98 @@ export const LIKENESSES: readonly Likeness[] = [
     eyes: 0x3a2c22,
     basis: 'По фотографии на фронтисписе книги его писем: круглое бритое лицо, высокий лоб, гладко зачёсанные волосы. Снимок поздний, лет убавили.',
     sources: [{ kind: 'photo', text: 'Фронтиспис: Б. Н. Терновец. Письма. Дневники. Статьи. М.: Советский художник, 1977', url: 'https://archive.org/details/1977_20220804/page/n2/mode/1up', grade: 'V' }],
+  },
+  /* S-6: the first night of «The Cherry Orchard», 17 (30) January 1904; the players as they stand in their parts, made up */
+  {
+    id: 'chekhov', name: 'А. П. Чехов', born: 1860, seen: 1904, died: 1904, height: 1.85, stout: 0,
+    /* a long worn face, hollow at the temples and the cheeks, tired eyes behind a pince-nez, one brow a little higher; the hair thrown up off the brow, a moustache and a small pointed beard going grey */
+    face: { wide: 0.97, long: 1.06, jaw: 0.96, chin: 0.05, full: 0, noseLen: 1.06, hook: 0.08, noseW: 1.05, bulb: 0.3, lips: 1.0, mouth: 0.98, eyeGap: 1.0, eyeSize: 0.96, lid: 0.45, squint: [0.12, 0.16], browH: 0.1, browAsym: 0.4, browSlant: 0.35, browThick: 0.95, forehead: 0.55, cheek: 0.55, ears: 1.05, old: 0.45 },
+    hair: { colour: 0x4a382a, grey: 0.22, temple: 0.4, volume: 0.55, part: 0.3, burn: 0.15 },
+    beard: { len: 0.035, thick: 0.7, span: 0.45, point: 0.6 }, moustache: { k: 0.95, thick: 1.0, droop: 0.25 },
+    eyes: 0x5a4c3c, skin: 0xd9c4ad, pinceNez: true,
+    basis: 'По фотографиям последних лет: худое усталое лицо, пенсне, волосы назад, усы и маленькая бородка. Бледность — по словам Станиславского и Качалова; рост наш.',
+    sources: [
+      { kind: 'photo', text: 'А. П. Чехов за столом, с подписью; Памяти А. П. Чехова. М.: Общество любителей российской словесности, 1906, фронтиспис', url: 'https://archive.org/details/pamjatiapchehova80/page/n13/mode/1up', grade: 'V' },
+      { kind: 'words', text: '«мертвенно-бледный и худой»: К. С. Станиславский; «изредка покашливая в платок»: В. И. Качалов. А. П. Чехов в воспоминаниях современников. М., 1986, с. 412, 423', url: 'https://archive.org/details/1986_20221007', grade: 'V' },
+    ],
+  },
+  {
+    id: 'knipper', name: 'О. Л. Книппер', born: 1868, seen: 1904, died: 1959, height: 1.66, stout: 0.35,
+    /* an open full face with a strong chin, dark brows, a straight nose; thick dark hair dressed high */
+    face: { wide: 1.02, long: 1.0, jaw: 1.0, chin: 0.2, full: 0.35, noseLen: 1.04, hook: 0.05, noseW: 1.02, bulb: 0.2, lips: 1.08, mouth: 1.05, eyeGap: 1.02, eyeSize: 1.02, lid: 0.4, browH: 0.05, browThick: 1.0, forehead: 0.35, cheek: 0.35, old: 0.12 },
+    hair: { colour: 0x2a201a, volume: 0.6, ears: 0.3 }, eyes: 0x3a2e24,
+    basis: 'По фотографии в роли Раневской: полное открытое лицо, тёмные волосы высоко убраны.',
+    sources: [{ kind: 'photo', text: `О. Л. Книппер — Раневская; ${MHAT}, с. 166`, url: mhat(201), grade: 'V' }],
+  },
+  {
+    id: 'lilina', name: 'М. П. Лилина', born: 1866, seen: 1904, died: 1943, height: 1.57, stout: 0.15,
+    /* a small girlish round face, a short nose, large eyes; dark hair, soft over the ears */
+    face: { wide: 1.02, long: 0.96, jaw: 0.94, chin: 0, full: 0.3, noseLen: 0.92, hook: -0.25, noseW: 0.95, bulb: 0.25, lips: 1.05, mouth: 0.95, eyeGap: 1.03, eyeSize: 1.1, lid: 0.15, browH: 0.3, browThick: 0.8, forehead: 0.3, cheek: 0.3, old: 0.05 },
+    hair: { colour: 0x33261e, volume: 0.45, ears: 0.5 }, eyes: 0x4a3c30,
+    basis: 'По фотографии в роли Ани: виден профиль, маленькая, тёмные волосы. Черты в фас наши.',
+    sources: [{ kind: 'photo', text: `М. П. Лилина — Аня, К. С. Станиславский — Гаев; ${MHAT}, с. 168`, url: mhat(203), grade: 'V' }],
+  },
+  {
+    id: 'kachalov', name: 'В. И. Качалов', born: 1875, seen: 1904, died: 1948, height: 1.85, stout: 0.05,
+    /* the eternal student: a long clean-shaven good-humoured face, a wide laughing mouth, spectacles; thin fair hair laid across the brow */
+    face: { wide: 0.99, long: 1.06, jaw: 1.02, chin: 0.25, full: 0.1, noseLen: 1.1, hook: 0, noseW: 1.05, bulb: 0.25, lips: 1.0, mouth: 1.16, eyeGap: 1.0, eyeSize: 0.92, lid: 0.3, squint: [0.15, 0.15], browH: 0.15, browThick: 0.8, forehead: 0.6, cheek: 0.4, ears: 1.05, old: 0.05 },
+    hair: { colour: 0x7a6242, temple: 0.45, volume: 0.2, part: 0.5, burn: 0.1 },
+    eyes: 0x6a7680, pinceNez: true,
+    basis: 'По фотографии в роли Трофимова: длинное бритое лицо, широкая улыбка, очки, жидкие волосы набок.',
+    sources: [{ kind: 'photo', text: `В. И. Качалов — Трофимов; ${MHAT}, с. 169`, url: mhat(204), grade: 'V' }],
+  },
+  {
+    id: 'leonidov', name: 'Л. М. Леонидов', born: 1873, seen: 1904, died: 1941, height: 1.8, stout: 0.45,
+    /* a broad heavy face, eyes that look from under the brows, a tuft of dark hair, a full dark beard cut round */
+    face: { wide: 1.07, long: 1.02, jaw: 1.08, chin: 0.1, full: 0.35, noseLen: 1.02, hook: 0.1, noseW: 1.18, bulb: 0.35, lips: 1.05, mouth: 1.02, eyeGap: 1.02, eyeSize: 0.98, lid: 0.35, browH: -0.35, browSlant: -0.4, browThick: 1.3, forehead: 0.5, cheek: 0.4, old: 0.15 },
+    hair: { colour: 0x2c211a, temple: 0.3, volume: 0.75, curl: 0.3, burn: 0.25 },
+    beard: { len: 0.03, thick: 0.95, span: 0.8 }, moustache: { k: 0.95, thick: 1.1 }, eyes: 0x33281f,
+    basis: 'По фотографии в роли Лопахина: широкое лицо, взгляд исподлобья, тёмная борода.',
+    sources: [{ kind: 'photo', text: `Л. М. Леонидов — Лопахин; ${MHAT}, с. 170`, url: mhat(205), grade: 'V' }],
+  },
+  {
+    id: 'gribunin', name: 'В. Ф. Грибунин', born: 1873, seen: 1904, died: 1933, height: 1.79, stout: 0.95,
+    /* made up as a stout old squire: a long white beard over the whole breast, puffy eyes, smooth white hair */
+    face: { wide: 1.1, long: 1.0, jaw: 1.1, chin: 0, full: 0.8, jowl: 0.4, noseLen: 1.0, noseW: 1.2, bulb: 0.55, lips: 1.0, mouth: 1.0, eyeGap: 1.0, eyeSize: 0.86, lid: 0.55, squint: [0.2, 0.2], browH: 0.1, browThick: 1.2, forehead: 0.6, cheek: 0.3, old: 0.7 },
+    hair: { colour: 0xcfcabc, grey: 0.9, temple: 0.4, volume: 0.25, burn: 0.4 },
+    beard: { len: 0.24, thick: 1.4, span: 1, spread: 0.35 }, moustache: { k: 1.1, thick: 1.3, droop: 0.4 }, eyes: 0x5a5048,
+    basis: 'По фотографии в роли Симеонова-Пищика, в гриме: тучный старик, борода во всю грудь. Самому актёру тридцать лет.',
+    sources: [{ kind: 'photo', text: `В. Ф. Грибунин — Симеонов-Пищик; ${MHAT}, с. 171`, url: mhat(206), grade: 'V' }],
+  },
+  {
+    id: 'moskvin', name: 'И. М. Москвин', born: 1874, seen: 1904, died: 1946, height: 1.67, stout: 0.2,
+    /* the unlucky clerk: a round astonished face, brows flown up, a small waxed moustache, a tuft of hair standing up */
+    face: { wide: 1.05, long: 0.97, jaw: 1.0, chin: -0.1, full: 0.35, noseLen: 0.96, hook: -0.2, noseW: 1.2, bulb: 0.5, lips: 1.05, mouth: 0.9, eyeGap: 1.04, eyeSize: 1.12, lid: 0.05, browH: 0.8, browSlant: 0.6, browThick: 0.9, forehead: 0.4, cheek: 0.3, ears: 1.15, old: 0.05 },
+    hair: { colour: 0x4a3626, volume: 0.8, curl: 0.4, part: -0.4, burn: 0.15 },
+    moustache: { k: 0.7, thick: 0.6, droop: -0.35 }, eyes: 0x5a5446,
+    basis: 'По фотографии в роли Епиходова, в гриме: удивлённое круглое лицо, вздёрнутые брови, усики, хохол.',
+    sources: [{ kind: 'photo', text: `И. М. Москвин — Епиходов; ${MHAT}, с. 172`, url: mhat(207), grade: 'V' }],
+  },
+  {
+    id: 'artem', name: 'А. Р. Артём', born: 1842, seen: 1904, died: 1914, height: 1.58, stout: 0.4,
+    /* a small bent old man: white hair, long white whiskers, a clean chin, heavy brows over sunken eyes */
+    face: { wide: 1.05, long: 0.98, jaw: 1.02, chin: -0.1, full: 0.35, jowl: 0.6, noseLen: 1.02, hook: 0.15, noseW: 1.22, bulb: 0.55, lips: 0.85, mouth: 1.0, eyeGap: 0.98, eyeSize: 0.84, lid: 0.7, browH: -0.2, browThick: 1.4, forehead: 0.5, cheek: 0.2, ears: 1.2, old: 1 },
+    hair: { colour: 0xe6e2d8, grey: 1, bald: 0.35, temple: 0.4, volume: 0.35, burn: 1, burnW: 0.7, nape: 0.3 },
+    eyes: 0x6a655a,
+    basis: 'По фотографии в роли Фирса: седая голова, длинные белые бакенбарды, бритый подбородок.',
+    sources: [{ kind: 'photo', text: `А. Р. Артём — Фирс; ${MHAT}, с. 173`, url: mhat(208), grade: 'V' }],
+  },
+  {
+    id: 'aleksandrov', name: 'Н. Г. Александров', born: 1870, seen: 1904, died: 1930, height: 1.72, stout: 0.1,
+    /* the insolent young footman: a clean-shaven face held back, a sharp nose, sleek hair */
+    face: { wide: 1.0, long: 1.0, jaw: 1.0, chin: 0.2, full: 0.15, noseLen: 1.08, hook: 0.1, noseW: 0.98, bulb: 0.15, lips: 1.1, mouth: 1.02, eyeGap: 0.98, eyeSize: 0.92, lid: 0.55, browH: 0.35, browThick: 0.85, forehead: 0.3, cheek: 0.35, old: 0 },
+    hair: { colour: 0x33271f, volume: 0.05, part: 0.4, burn: 0.2 }, eyes: 0x4a4238,
+    basis: 'По фотографии в роли Яши: бритое лицо, гладкие волосы, голова откинута. На снимке он в кепи и против света, черты отчасти наши.',
+    sources: [{ kind: 'photo', text: `Н. Г. Александров — Яша; ${MHAT}, с. 174`, url: mhat(209), grade: 'V' }],
+  },
+  {
+    id: 'nemirovich', name: 'Вл. И. Немирович-Данченко', born: 1858, seen: 1904, died: 1943, height: 1.68, stout: 0.5,
+    /* a square calm face with a high bare forehead, straight brows, a trimmed broad beard and a full moustache */
+    face: { wide: 1.06, long: 1.02, jaw: 1.08, chin: 0.05, full: 0.35, noseLen: 1.0, hook: 0, noseW: 1.05, bulb: 0.25, lips: 0.95, mouth: 1.0, eyeGap: 1.0, eyeSize: 0.94, lid: 0.45, browH: -0.1, browThick: 1.1, forehead: 0.95, cheek: 0.25, old: 0.3 },
+    hair: { colour: 0x33281f, grey: 0.12, bald: 0.4, temple: 0.55, volume: 0.15, burn: 0.3 },
+    beard: { len: 0.06, thick: 1.15, span: 0.9, spread: 0.2 }, moustache: { k: 1.05, thick: 1.25 }, eyes: 0x3e342a,
+    basis: 'По фотографии в американской книге Станиславского: высокий лоб, прямые брови, подстриженная борода. Снимок поздний, седины убавили.',
+    sources: [{ kind: 'photo', text: 'Vladimir Ivanovich Nemirovich-Danchenko; вклейка: K. Stanislavsky. My Life in Art. Boston, 1924', url: 'https://archive.org/details/mylifeinart00stanrich/page/n330/mode/1up', grade: 'V' }],
   },
 ];
 
