@@ -8,7 +8,7 @@
    Известно: окна комнат по эту сторону коридора — во двор; рядом с Булгаковыми пекарь; кухня — посредине другой стороны, у кухни вдова Горячева с сыном
    Мишкой; уборная испорчена, умывальник ночью течёт на пол, печка — маленькая, железная, на потолке копоть и трещины.
    План, размеры, мебель и её места — наши. Час сцены — летнее утро: печь не топят для тепла, на ней готовят. */
-import type { FabricPart, Figure, RoomItem, RoomSpace, Sourced } from '../../../types/sandbox';
+import type { FabricPart, Figure, RoomItem, RoomSpace, Scatter, Sourced } from '../../../types/sandbox';
 import type { Provenance, SourceRecord } from '../../../types/chronoglobe';
 
 const at = (sourceId: string, citationDetail: string, certainty: Provenance['certainty'] = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
@@ -32,7 +32,7 @@ const lot = (n: number): number => { const v = Math.sin(n * 78.233 + 11.3) * 437
 const U = 240, H = 3.15, W = 0.14, C0 = -0.8, C1 = 0.8, END = U + 11;
 const ROOM = { x0: U + 4.2, x1: U + 7.7, z0: -6.3, z1: C0 - W }, KITCHEN = { x0: U + 4, x1: U + 8, z0: C1 + W, z1: 4.7 }, HALL = { x1: U + 3, z1: 2.5 };
 const DOOR = { x0: U + 4.55, x1: U + 5.55 }, WAY = { x0: U + 5.4, x1: U + 6.5 }, WIN = { x: U + 5.95, half: 0.56, y0: 0.86, y1: 2.55 };
-const PAPERED = 0x9a8f74, WASH = 0x8f8b78, OIL = 0x4e5a4c, WHITE = 0xb9b19c, CEIL = 0x97907c, BROWN = 0x4a3626, OLD = 0x6a5138, DARK = 0x2c211a, IRON = 0x2a2826, FLOOR = 0x6e5638;
+const PAPERED = 0x9a8f74, WASH = 0x8f8b78, OIL = 0x4e5a4c, WHITE = 0xb9b19c, CEIL = 0x97907c, OLD = 0x6a5138, DARK = 0x2c211a, IRON = 0x2a2826, FLOOR = 0x6e5638;
 const S = { soiled: 0.7 }, SS = { soiled: 0.95 };
 
 const table = (x: number, z: number, w: number, d: number, h: number, top: number, turn = 0): FabricPart[] => {
@@ -40,16 +40,11 @@ const table = (x: number, z: number, w: number, d: number, h: number, top: numbe
   return [thing(x, z, w, d, h - 0.035, h, 'timber', top, turn), thing(x, z, w - 0.1, d - 0.1, h - 0.13, h - 0.035, 'timber', DARK, turn),
     ...[-1, 1].flatMap((a) => [-1, 1].map((b) => { const dx = a * (w / 2 - 0.06), dz = b * (d / 2 - 0.06); return thing(x + dx * c + dz * s, z - dx * s + dz * c, 0.05, 0.05, 0, h - 0.035, 'timber', DARK, turn); }))];
 };
-const chair = (x: number, z: number, turn: number, tint = BROWN): FabricPart[] => {
-  const a = (turn * Math.PI) / 180, on = (dx: number, dz: number): [number, number] => [x + dx * Math.cos(a) + dz * Math.sin(a), z - dx * Math.sin(a) + dz * Math.cos(a)];
-  const leg = (dx: number, dz: number, h: number): FabricPart => { const [X, Z] = on(dx, dz); return rod(X, 0, Z, 0.034, h, 'timber', tint); }, [bx, bz] = on(0, 0.18);
-  return [thing(x, z, 0.4, 0.38, 0.425, 0.46, 'timber', tint, turn), leg(-0.17, -0.16, 0.43), leg(0.17, -0.16, 0.43), leg(-0.17, 0.18, 0.92), leg(0.17, 0.18, 0.92), thing(bx, bz, 0.36, 0.022, 0.82, 0.9, 'timber', tint, turn), thing(bx, bz, 0.34, 0.02, 0.6, 0.66, 'timber', tint, turn)];
-};
 /** a panelled door in its frame, shut, across the corridor's wall; a scrap of paper pinned to it */
 const shut = (x: number, north: boolean, note = true): FabricPart[] => {
   const z = north ? C0 - 0.03 : C1 + 0.03, f = north ? 1 : -1, t = (d: number): [number, number] => (north ? [z, z + f * d] : [z + f * d, z]);
   const [a0, a1] = t(0.05), [b0, b1] = t(0.065);
-  return [box(x - 0.52, x + 0.52, 0, 2.28, a0, a1, 'timber', 0x6f6a58), box(x - 0.42, x + 0.42, 0.02, 2.18, b0, b1, 'timber', 0x5e594a), ...[[0.2, 0.85], [1.05, 1.95]].flatMap(([y0, y1]) => [-0.2, 0.2].map((d) => box(x + d - 0.14, x + d + 0.14, y0!, y1!, ...t(0.075), 'timber', 0x6a6555))),
+  return [box(x - 0.52, x + 0.52, 0, 2.28, a0, a1, 'plaster', 0x8a8470), box(x - 0.42, x + 0.42, 0.02, 2.18, b0, b1, 'plaster', 0x7a7462), ...[[0.2, 0.85], [1.05, 1.95]].flatMap(([y0, y1]) => [-0.2, 0.2].map((d) => box(x + d - 0.14, x + d + 0.14, y0!, y1!, ...t(0.075), 'plaster', 0x857f6c))),
     rod(x + 0.34, 1.0, z + f * 0.085, 0.045, 0.05, 'bronze', 0x8a7440), ...(note ? [box(x - 0.09, x + 0.05, 1.5, 1.68, ...t(0.08), 'plaster', 0xcfc4a4)] : [])];
 };
 /** a Primus: the brass tank on three legs, the burner, the rest; what stands on it */
@@ -70,14 +65,14 @@ export const BUL_FABRIC: FabricPart[] = [
   box(HALL.x1, WAY.x0, 0, H, C1, C1 + W, 'plaster', WASH, S), box(WAY.x1, END, 0, H, C1, C1 + W, 'plaster', WASH, S), box(WAY.x0, WAY.x1, 2.3, H, C1, C1 + W, 'plaster', WASH, S),
   ...[[U, DOOR.x0 - 0.08, C0, C0 + 0.012], [DOOR.x1 + 0.08, END, C0, C0 + 0.012], [HALL.x1, WAY.x0, C1 - 0.012, C1], [WAY.x1, END, C1 - 0.012, C1]].map(([a, b, c, d]) => box(a!, b!, 0, 1.5, c!, d!, 'plaster', OIL, S)),
   /* the room's own walls: paper gone brown, the window to the yard, the door standing open into the room */
-  box(ROOM.x0 - W, ROOM.x0, 0, H, ROOM.z0, ROOM.z1, 'plaster', PAPERED, S), box(ROOM.x1, ROOM.x1 + W, 0, H, ROOM.z0, ROOM.z1, 'plaster', PAPERED, SS),
-  box(ROOM.x0, DOOR.x0, 0, H, ROOM.z1 - 0.012, ROOM.z1, 'plaster', PAPERED, S), box(DOOR.x1, ROOM.x1, 0, H, ROOM.z1 - 0.012, ROOM.z1, 'plaster', PAPERED, SS), box(DOOR.x0, DOOR.x1, 2.2, H, ROOM.z1 - 0.012, ROOM.z1, 'plaster', PAPERED, S),
-  box(ROOM.x0 - W, WIN.x - WIN.half, 0, H, ROOM.z0 - 0.36, ROOM.z0, 'plaster', PAPERED, S), box(WIN.x + WIN.half, ROOM.x1 + W, 0, H, ROOM.z0 - 0.36, ROOM.z0, 'plaster', PAPERED, S),
-  box(WIN.x - WIN.half, WIN.x + WIN.half, 0, WIN.y0, ROOM.z0 - 0.36, ROOM.z0, 'plaster', PAPERED, S), box(WIN.x - WIN.half, WIN.x + WIN.half, WIN.y1, H, ROOM.z0 - 0.36, ROOM.z0, 'plaster', PAPERED, S),
-  box(WIN.x - WIN.half, WIN.x + WIN.half, WIN.y0, WIN.y1, ROOM.z0 - 0.3, ROOM.z0 - 0.29, 'glass', undefined, { glow: 0.95 }), ...[-WIN.half + 0.03, 0, WIN.half - 0.03].map((d) => box(WIN.x + d - 0.03, WIN.x + d + 0.03, WIN.y0, WIN.y1, ROOM.z0 - 0.3, ROOM.z0 - 0.24, 'timber', WHITE)),
-  ...[WIN.y0, 1.98, WIN.y1 - 0.06].map((y) => box(WIN.x - WIN.half, WIN.x + WIN.half, y, y + 0.06, ROOM.z0 - 0.3, ROOM.z0 - 0.24, 'timber', WHITE)), box(WIN.x - WIN.half - 0.06, WIN.x + WIN.half + 0.06, WIN.y0 - 0.045, WIN.y0, ROOM.z0 - 0.24, ROOM.z0 + 0.1, 'timber', WHITE),
-  ...[-1, 1].map((k) => box(Math.min(WIN.x + k * WIN.half, WIN.x + k * (WIN.half + 0.07)), Math.max(WIN.x + k * WIN.half, WIN.x + k * (WIN.half + 0.07)), WIN.y0, WIN.y1 + 0.07, ROOM.z0, ROOM.z0 + 0.03, 'timber', WHITE)),
-  thing(DOOR.x0 - 0.04, ROOM.z1 - 0.5, 0.045, 0.96, 0.02, 2.17, 'timber', 0x6a6555), ...[DOOR.x0 - 0.05, DOOR.x1].map((x) => box(x, x + 0.05, 0, 2.24, C0 - W - 0.02, C0 + 0.02, 'timber', 0x6f6a58)), box(DOOR.x0 - 0.05, DOOR.x1 + 0.05, 2.2, 2.27, C0 - W - 0.02, C0 + 0.02, 'timber', 0x6f6a58),
+  box(ROOM.x0 - W, ROOM.x0, 0, H, ROOM.z0, ROOM.z1, 'paper-stripe', PAPERED, S), box(ROOM.x1, ROOM.x1 + W, 0, H, ROOM.z0, ROOM.z1, 'paper-stripe', PAPERED, SS),
+  box(ROOM.x0, DOOR.x0, 0, H, ROOM.z1 - 0.012, ROOM.z1, 'paper-stripe', PAPERED, S), box(DOOR.x1, ROOM.x1, 0, H, ROOM.z1 - 0.012, ROOM.z1, 'paper-stripe', PAPERED, SS), box(DOOR.x0, DOOR.x1, 2.2, H, ROOM.z1 - 0.012, ROOM.z1, 'paper-stripe', PAPERED, S),
+  box(ROOM.x0 - W, WIN.x - WIN.half, 0, H, ROOM.z0 - 0.36, ROOM.z0, 'paper-stripe', PAPERED, S), box(WIN.x + WIN.half, ROOM.x1 + W, 0, H, ROOM.z0 - 0.36, ROOM.z0, 'paper-stripe', PAPERED, S),
+  box(WIN.x - WIN.half, WIN.x + WIN.half, 0, WIN.y0, ROOM.z0 - 0.36, ROOM.z0, 'paper-stripe', PAPERED, S), box(WIN.x - WIN.half, WIN.x + WIN.half, WIN.y1, H, ROOM.z0 - 0.36, ROOM.z0, 'paper-stripe', PAPERED, S),
+  box(WIN.x - WIN.half, WIN.x + WIN.half, WIN.y0, WIN.y1, ROOM.z0 - 0.3, ROOM.z0 - 0.29, 'glass', undefined, { glow: 0.95 }), ...[-WIN.half + 0.03, 0, WIN.half - 0.03].map((d) => box(WIN.x + d - 0.03, WIN.x + d + 0.03, WIN.y0, WIN.y1, ROOM.z0 - 0.3, ROOM.z0 - 0.24, 'plaster', WHITE)),
+  ...[WIN.y0, 1.98, WIN.y1 - 0.06].map((y) => box(WIN.x - WIN.half, WIN.x + WIN.half, y, y + 0.06, ROOM.z0 - 0.3, ROOM.z0 - 0.24, 'plaster', WHITE)), box(WIN.x - WIN.half - 0.06, WIN.x + WIN.half + 0.06, WIN.y0 - 0.045, WIN.y0, ROOM.z0 - 0.24, ROOM.z0 + 0.1, 'plaster', WHITE),
+  ...[-1, 1].map((k) => box(Math.min(WIN.x + k * WIN.half, WIN.x + k * (WIN.half + 0.07)), Math.max(WIN.x + k * WIN.half, WIN.x + k * (WIN.half + 0.07)), WIN.y0, WIN.y1 + 0.07, ROOM.z0, ROOM.z0 + 0.03, 'plaster', WHITE)),
+  thing(DOOR.x0 - 0.04, ROOM.z1 - 0.5, 0.045, 0.96, 0.02, 2.17, 'plaster', 0x857f6c), ...[DOOR.x0 - 0.05, DOOR.x1].map((x) => box(x, x + 0.05, 0, 2.24, C0 - W - 0.02, C0 + 0.02, 'plaster', 0x8a8470)), box(DOOR.x0 - 0.05, DOOR.x1 + 0.05, 2.2, 2.27, C0 - W - 0.02, C0 + 0.02, 'plaster', 0x8a8470),
   /* the ceiling as the story has it: low light, soot, a crack, black festoons of cobweb; the stain of the rain that fell from it at Christmas */
   ...[[0, 0], [0.5, 0.2], [0.9, 0.12], [1.35, 0.4], [1.8, 0.34], [2.3, 0.62]].slice(1).map(([a, b], i, all): FabricPart => { const [p, q] = i ? all[i - 1]! : [0, 0]; const dx = a! - p!, dz = b! - q!; return thing(ROOM.x0 + 0.5 + (a! + p!) / 2, -3.9 + (b! + q!) / 2, Math.hypot(dx, dz) + 0.01, 0.012, H - 0.006, H - 0.002, 'plaster', 0x1c1814, (-Math.atan2(dz, dx) * 180) / Math.PI); }),
   ...[0, 1, 2, 3, 4, 5, 6].map((i) => rod(U + 6.6 + 0.34 * Math.cos(i * 0.95) * (0.6 + 0.5 * lot(i)), H - 0.004 - i * 0.0004, -4.6 + 0.3 * Math.sin(i * 0.95), 0.62 - 0.05 * i, 0.0035, 'plaster', i % 2 ? 0x6e6248 : 0x7a6e54)),
@@ -85,20 +80,15 @@ export const BUL_FABRIC: FabricPart[] = [
 
   /* ———— the writing table at the window: cloth of ink stains, newspapers under the elbow, a glass, a saucer of ends ———— */
   ...table(...DESK, 1.2, 0.68, 0.76, OLD), thing(DESK[0] + 0.02, DESK[1] + 0.02, 0.72, 0.5, 0.761, 0.765, 'cloth', 0x2f4a3a, 1), thing(DESK[0] - 0.42, DESK[1] - 0.1, 0.27, 0.37, 0.762, 0.79, 'plaster', PAPER, 7), thing(DESK[0] - 0.41, DESK[1] - 0.09, 0.26, 0.36, 0.79, 0.806, 'plaster', 0xc6ba9a, -4),
-  rod(DESK[0] + 0.47, 0.76, DESK[1] + 0.12, 0.066, 0.1, 'ice', 0x8d9c92), rod(DESK[0] + 0.47, 0.765, DESK[1] + 0.12, 0.058, 0.05, 'plaster', 0x5a3216), rod(DESK[0] + 0.33, 0.76, DESK[1] + 0.24, 0.11, 0.014, 'plaster', 0xd8d0bc), ...[0, 1, 2, 3].map((i) => lying(DESK[0] + 0.32 + 0.02 * i, 0.781, DESK[1] + 0.22 + 0.014 * i, 0.008, 0.026, i % 2 ? 'x' : 'z', 'plaster', 0xd9cfb4)),
+  rod(DESK[0] + 0.47, 0.76, DESK[1] + 0.12, 0.064, 0.072, 'gilt', 0x5a2e12), rod(DESK[0] + 0.47, 0.832, DESK[1] + 0.12, 0.066, 0.026, 'ice', 0x9aa49a), rod(DESK[0] + 0.33, 0.76, DESK[1] + 0.24, 0.11, 0.014, 'plaster', 0xd8d0bc), ...[0, 1, 2, 3].map((i) => lying(DESK[0] + 0.32 + 0.02 * i, 0.781, DESK[1] + 0.22 + 0.014 * i, 0.008, 0.026, i % 2 ? 'x' : 'z', 'plaster', 0xd9cfb4)),
   rod(DESK[0] + 0.2, 0.765, DESK[1] - 0.22, 0.06, 0.045, 'plaster', 0x1a1c26), rod(DESK[0] + 0.2, 0.81, DESK[1] - 0.22, 0.036, 0.008, 'plaster', 0x08080c),
-  /* the torn armchair: its stuffing out at the arm */
-  thing(DESK[0], DESK[1] + 0.86, 0.6, 0.56, 0.12, 0.44, 'cloth', 0x4a3a34), thing(DESK[0], DESK[1] + 1.12, 0.6, 0.13, 0.2, 1.0, 'cloth', 0x443430), ...[-1, 1].map((k) => thing(DESK[0] + k * 0.315, DESK[1] + 0.86, 0.085, 0.54, 0.14, 0.64, 'cloth', 0x443430)),
-  ...[[-0.25, 0.62], [0.25, 0.62], [-0.25, 1.1], [0.25, 1.1]].map(([x, z]) => rod(DESK[0] + x!, 0, DESK[1] + z!, 0.045, 0.13, 'timber', DARK)), ...[0, 1, 2, 3, 4].map((i) => thing(DESK[0] + 0.32 + 0.012 * (i % 2), DESK[1] + 0.68 + 0.035 * i, 0.05, 0.03, 0.632 + 0.004 * (i % 3), 0.652, 'cloth', 0xa8987a, 20 * i)),
-  /* the sofa with its holes, a grey blanket, a flat pillow: where they sleep */
-  thing(...SOFA, 0.76, 1.9, 0.14, 0.42, 'cloth', 0x5a4a38), thing(SOFA[0] - 0.33, SOFA[1], 0.14, 1.9, 0.3, 0.92, 'cloth', 0x52432f), ...[-1, 1].map((k) => thing(SOFA[0], SOFA[1] + k * 0.95, 0.74, 0.12, 0.14, 0.62, 'cloth', 0x52432f)), ...[[-0.3, -0.9], [0.3, -0.9], [-0.3, 0.9], [0.3, 0.9]].map(([x, z]) => rod(SOFA[0] + x!, 0, SOFA[1] + z!, 0.05, 0.14, 'timber', DARK)),
-  thing(SOFA[0] + 0.06, SOFA[1] + 0.22, 0.66, 1.15, 0.42, 0.446, 'cloth', 0x6a6a64, 2), thing(SOFA[0] + 0.34, SOFA[1] + 0.25, 0.045, 1.05, 0.2, 0.44, 'cloth', 0x646460, 2), thing(SOFA[0] + 0.02, SOFA[1] - 0.64, 0.46, 0.36, 0.42, 0.52, 'cloth', 0xb8b09c, -6), ...[[0.2, -0.35], [0.26, -0.28], [0.17, -0.27]].map(([x, z]) => thing(SOFA[0] + x!, SOFA[1] + z!, 0.07, 0.05, 0.418, 0.43, 'cloth', 0xa8987a, 40)),
+  /* the armchair and the sofa are furniture of the scene (BUL_CLUTTER); here the grey blanket, the flat pillow: where they sleep */
+  { kind: 'dome', at: [SOFA[0] + 0.05, 0.455, SOFA[1] + 0.3], size: [0.52, 0.045, 0.9], material: 'cloth', tint: 0x6a6a64 }, thing(SOFA[0] + 0.06, SOFA[1] + 0.26, 0.6, 1.12, 0.44, 0.468, 'cloth', 0x6a6a64, 2), { kind: 'dome', at: [SOFA[0] + 0.06, 0.44, SOFA[1] - 0.66], size: [0.5, 0.17, 0.42], material: 'cloth', tint: 0xb8b09c },
   /* the shelf of books bought one by one, over the sofa's head; the small suitcase that was all their goods stands under the table */
   thing(ROOM.x0 + 0.13, -5.35, 0.24, 1.1, 1.4, 1.425, 'timber', OLD), ...[-0.4, 0.4].map((d) => thing(ROOM.x0 + 0.1, -5.35 + d, 0.18, 0.025, 1.22, 1.4, 'timber', OLD)),
   ...Array.from({ length: 15 }, (_, i): FabricPart => thing(ROOM.x0 + 0.115, -5.82 + i * 0.047, 0.15 + 0.02 * lot(i), 0.022 + 0.018 * lot(i + 30), 1.425, 1.6 + 0.07 * lot(i + 60), 'plaster', [0x4a2a22, 0x2f3a44, 0x6a5a3a, 0x3a4636, 0x7a6a50, 0x2a2624][Math.floor(lot(i + 90) * 6)]!)),
   thing(U + 4.55, -5.55, 0.34, 0.56, 0, 0.17, 'cloth', 0x5a4430), ...[-0.18, 0.18].map((d) => thing(U + 4.55, -5.55 + d, 0.35, 0.03, 0, 0.175, 'cloth', 0x3a2a1c)),
   /* the wall by the door: nails, two thin overcoats and the sheepskin; the dresser that is a crate; a washbasin and a jug, for the tap is dry by day */
-  ...[0, 1, 2].map((i) => lying(ROOM.x0 + 0.05, 1.75, -1.35 - i * 0.32, 0.012, 0.09, 'x', 'iron', IRON)), thing(ROOM.x0 + 0.1, -1.35, 0.13, 0.4, 0.75, 1.72, 'cloth', 0x3a3a40, 3), thing(ROOM.x0 + 0.1, -1.68, 0.12, 0.34, 0.85, 1.7, 'cloth', 0x4a3a34, -4), thing(ROOM.x0 + 0.12, -2.02, 0.17, 0.42, 0.7, 1.72, 'cloth', 0x9a8a6c, 2), thing(ROOM.x0 + 0.13, -2.02, 0.18, 0.43, 0.7, 0.78, 'cloth', 0xb8ac90, 2),
   thing(ROOM.x1 - 0.24, -3.55, 0.42, 0.62, 0, 0.72, 'board', 0x7a6242), ...[0.24, 0.48].map((y) => thing(ROOM.x1 - 0.455, -3.55, 0.012, 0.6, y, y + 0.02, 'timber', DARK)), rod(ROOM.x1 - 0.24, 0.72, -3.7, 0.3, 0.09, 'iron', 0xb9b7ac), rod(ROOM.x1 - 0.24, 0.775, -3.7, 0.27, 0.012, 'ice', 0x8d9c92), rod(ROOM.x1 - 0.26, 0.72, -3.38, 0.12, 0.2, 'iron', 0xa9a89e),
   /* the little iron stove on a sheet of iron, its elbowed pipe to the flue, the wood they saved log by log, the sack of potatoes */
   thing(...STOVE, 0.62, 0.62, 0.02, 0.026, 'iron', 0x4a4744), rod(STOVE[0], 0.13, STOVE[1], 0.36, 0.46, 'iron', 0x34302c), rod(STOVE[0], 0.59, STOVE[1], 0.4, 0.018, 'iron', 0x3e3a36), ...[0, 1, 2].map((i) => rod(STOVE[0] + 0.13 * Math.cos(i * 2.1 + 0.5), 0.026, STOVE[1] + 0.13 * Math.sin(i * 2.1 + 0.5), 0.028, 0.11, 'iron', IRON)),
@@ -111,22 +101,35 @@ export const BUL_FABRIC: FabricPart[] = [
   /* ———— the hall and the corridor: the entrance, the shut doors of the others, their trunks, tubs and coats; one bulb ———— */
   box(U, U + 0.05, 0, 2.3, -0.62, 0.38, 'timber', 0x4a3a2c), box(U + 0.05, U + 0.065, 0.1, 1.0, -0.5, 0.26, 'timber', 0x54422f), box(U + 0.05, U + 0.065, 1.15, 2.15, -0.5, 0.26, 'timber', 0x54422f), rod(U + 0.09, 1.02, 0.28, 0.05, 0.06, 'bronze', 0x9a8450), box(U + 0.065, U + 0.09, 1.3, 1.36, 0.16, 0.34, 'iron', 0x5a5650),
   ...shut(U + 2.2, true), ...shut(U + 8.7, true), ...shut(U + 10.2, true, false), ...shut(U + 3.75, false), ...shut(U + 9.1, false),
-  box(END - 0.05, END - 0.02, 0, 2.15, -0.42, 0.42, 'timber', 0x6a6555), box(END - 0.055, END - 0.05, 1.35, 1.6, -0.17, 0.17, 'plaster', PAPER),
+  box(END - 0.05, END - 0.02, 0, 2.15, -0.42, 0.42, 'plaster', 0x857f6c), box(END - 0.055, END - 0.05, 1.35, 1.6, -0.17, 0.17, 'plaster', PAPER),
   thing(U + 0.95, HALL.z1 - 0.32, 1.1, 0.52, 0, 0.5, 'board', 0x5a4632), ...[-0.4, 0, 0.4].map((d) => thing(U + 0.95 + d, HALL.z1 - 0.32, 0.05, 0.53, 0, 0.505, 'iron', IRON)), thing(U + 0.85, HALL.z1 - 0.32, 0.6, 0.38, 0.505, 0.74, 'cloth', 0x6a5a3e, 6), thing(U + 2.35, HALL.z1 - 0.26, 0.86, 0.42, 0, 1.75, 'timber', 0x3e2e20), box(U + 2.0, U + 2.72, 0.95, 1.7, HALL.z1 - 0.485, HALL.z1 - 0.475, 'ice', 0x8a9490),
-  ...[0, 1, 2, 3].map((i) => thing(HALL.x1 - 0.1, 1.05 + i * 0.32, 0.14, 0.34, 0.85, 1.75, 'cloth', [0x3a3430, 0x4a4a40, 0x5a4a3a, 0x2e3238][i]!, 3 * (i % 2 ? -1 : 1))),
   ...wood(U + 7.3, 0.55, 8, 40).map((p): FabricPart => ({ ...p, at: [p.at[0] + 0.05, p.at[1], 0.62] })), rod(U + 9.95, 0, 0.5, 0.52, 0.34, 'iron', 0x7a7a74), rod(U + 9.95, 0.335, 0.5, 0.47, 0.012, 'plaster', 0x3a3a38), thing(U + 1.2, C0 + 0.13, 0.5, 0.22, 0, 0.62, 'board', 0x7a6446),
   rod(U + 4.2, 2.62, 0, 0.008, 0.53, 'cloth', 0x1a1614), rod(U + 4.2, 2.54, 0, 0.045, 0.09, 'bronze', 0x6a5a34), rod(U + 4.2, 2.47, 0, 0.058, 0.07, 'glass', 0xffe0a0), ...[C0 + 0.02, C1 - 0.02].map((z) => box(U, END, 2.72, 2.726, z - 0.004, z + 0.004, 'cloth', 0x1a1614)),
 
   /* ———— the kitchen: the cold range under everybody's Primuses, a table to a family, the sink that drips at night, washing on a line ———— */
   box(KITCHEN.x0 - W, KITCHEN.x0, 0, H, KITCHEN.z0, KITCHEN.z1, 'plaster', WHITE, SS), box(KITCHEN.x1, KITCHEN.x1 + W, 0, H, KITCHEN.z0, KITCHEN.z1, 'plaster', WHITE, SS), box(KITCHEN.x0, WAY.x0, 0, H, KITCHEN.z0, KITCHEN.z0 + 0.012, 'plaster', WHITE, SS), box(WAY.x1, KITCHEN.x1, 0, H, KITCHEN.z0, KITCHEN.z0 + 0.012, 'plaster', WHITE, SS),
   box(KITCHEN.x0 - W, U + 5.45, 0, H, KITCHEN.z1, KITCHEN.z1 + 0.3, 'plaster', WHITE, S), box(U + 6.55, KITCHEN.x1 + W, 0, H, KITCHEN.z1, KITCHEN.z1 + 0.3, 'plaster', WHITE, S), box(U + 5.45, U + 6.55, 0, 0.95, KITCHEN.z1, KITCHEN.z1 + 0.3, 'plaster', WHITE, S), box(U + 5.45, U + 6.55, 2.5, H, KITCHEN.z1, KITCHEN.z1 + 0.3, 'plaster', WHITE, S),
-  box(U + 5.45, U + 6.55, 0.95, 2.5, KITCHEN.z1 + 0.24, KITCHEN.z1 + 0.25, 'glass', undefined, { glow: 0.85 }), ...[U + 5.48, U + 6, U + 6.52].map((x) => box(x - 0.03, x + 0.03, 0.95, 2.5, KITCHEN.z1 + 0.2, KITCHEN.z1 + 0.25, 'timber', WHITE)), box(U + 5.45, U + 6.55, 1.9, 1.95, KITCHEN.z1 + 0.2, KITCHEN.z1 + 0.25, 'timber', WHITE), box(U + 5.4, U + 6.6, 0.91, 0.95, KITCHEN.z1 - 0.12, KITCHEN.z1 + 0.24, 'timber', WHITE),
-  box(KITCHEN.x1 - 0.78, KITCHEN.x1, 0, 0.8, 2.0, 3.7, 'brick', 0xb0a48c, S), box(KITCHEN.x1 - 0.8, KITCHEN.x1, 0.8, 0.825, 1.98, 3.72, 'iron', 0x34302c), box(KITCHEN.x1 - 0.795, KITCHEN.x1 - 0.78, 0.35, 0.62, 2.3, 2.62, 'iron', IRON), box(KITCHEN.x1 - 0.795, KITCHEN.x1 - 0.78, 0.3, 0.62, 2.95, 3.42, 'iron', IRON), { kind: 'pyramid', at: [KITCHEN.x1 - 0.38, 2.1, 2.85], size: [0.95, 1.04, 1.9], material: 'iron', tint: 0x5a564e },
+  box(U + 5.45, U + 6.55, 0.95, 2.5, KITCHEN.z1 + 0.24, KITCHEN.z1 + 0.25, 'glass', undefined, { glow: 0.85 }), ...[U + 5.48, U + 6, U + 6.52].map((x) => box(x - 0.03, x + 0.03, 0.95, 2.5, KITCHEN.z1 + 0.2, KITCHEN.z1 + 0.25, 'plaster', WHITE)), box(U + 5.45, U + 6.55, 1.9, 1.95, KITCHEN.z1 + 0.2, KITCHEN.z1 + 0.25, 'plaster', WHITE), box(U + 5.4, U + 6.6, 0.91, 0.95, KITCHEN.z1 - 0.12, KITCHEN.z1 + 0.24, 'plaster', WHITE),
+  box(KITCHEN.x1 - 0.78, KITCHEN.x1, 0, 0.8, 2.0, 3.7, 'plaster', 0xa89c84, SS), box(KITCHEN.x1 - 0.8, KITCHEN.x1, 0.8, 0.825, 1.98, 3.72, 'iron', 0x34302c), box(KITCHEN.x1 - 0.795, KITCHEN.x1 - 0.78, 0.35, 0.62, 2.3, 2.62, 'iron', IRON), box(KITCHEN.x1 - 0.795, KITCHEN.x1 - 0.78, 0.3, 0.62, 2.95, 3.42, 'iron', IRON), { kind: 'pyramid', at: [KITCHEN.x1 - 0.38, 2.1, 2.85], size: [0.95, 1.04, 1.9], material: 'iron', tint: 0x5a564e },
   ...primus(KITCHEN.x1 - 0.52, 2.35, 0.825, 0x4a5a5a), ...primus(KITCHEN.x1 - 0.3, 2.72, 0.825), ...primus(KITCHEN.x1 - 0.55, 3.15, 0.825, 0x8a8a80),
-  ...table(KITCHEN.x0 + 0.38, 1.75, 0.62, 0.95, 0.78, 0x7a6a52), ...primus(KITCHEN.x0 + 0.36, 1.55, 0.78, 0x2f3a44), rod(KITCHEN.x0 + 0.4, 0.78, 1.98, 0.2, 0.05, 'plaster', 0xb8ae98), ...table(KITCHEN.x0 + 0.38, 2.95, 0.62, 0.95, 0.78, 0x6a5a44), ...primus(KITCHEN.x0 + 0.34, 3.2, 0.78), thing(KITCHEN.x0 + 0.36, 2.72, 0.24, 0.13, 0.78, 0.87, 'plaster', 0x3a2618, 12), rod(KITCHEN.x0 + 0.52, 0.78, 2.92, 0.06, 0.24, 'plaster', 0x5a6a5a), ...chair(KITCHEN.x0 + 1.05, 2.98, -90),
+  ...table(KITCHEN.x0 + 0.38, 1.75, 0.62, 0.95, 0.78, 0x7a6a52), ...primus(KITCHEN.x0 + 0.36, 1.55, 0.78, 0x2f3a44), rod(KITCHEN.x0 + 0.4, 0.78, 1.98, 0.2, 0.05, 'plaster', 0xb8ae98), ...table(KITCHEN.x0 + 0.38, 2.95, 0.62, 0.95, 0.78, 0x6a5a44), ...primus(KITCHEN.x0 + 0.34, 3.2, 0.78), thing(KITCHEN.x0 + 0.36, 2.72, 0.24, 0.13, 0.78, 0.87, 'plaster', 0x3a2618, 12), rod(KITCHEN.x0 + 0.52, 0.78, 2.92, 0.06, 0.24, 'plaster', 0x5a6a5a), 
   box(U + 6.95, U + 7.55, 0.72, 0.88, KITCHEN.z0 + 0.02, KITCHEN.z0 + 0.42, 'iron', 0xa8a698), box(U + 7.0, U + 7.5, 0.86, 0.885, KITCHEN.z0 + 0.05, KITCHEN.z0 + 0.37, 'plaster', 0x5a564a), rod(U + 7.25, 0, KITCHEN.z0 + 0.18, 0.06, 0.72, 'iron', 0x4a4640), rod(U + 7.25, 1.12, KITCHEN.z0 + 0.05, 0.03, 1.3, 'iron', 0x4a4640), lying(U + 7.25, 1.14, KITCHEN.z0 + 0.12, 0.03, 0.16, 'z', 'bronze', 0x9a7a3a), rod(U + 7.25, 0, KITCHEN.z0 + 0.62, 0.3, 0.24, 'iron', 0x6a6a64),
   ...[0, 1, 2, 3, 4, 5].map((i) => rod(U + 7.1 + 0.2 * Math.cos(i * 1.7), 0.019, KITCHEN.z0 + 0.75 + 0.16 * Math.sin(i * 1.7), 0.42 - 0.05 * i, 0.0025 + i * 0.0003, 'board', 0x33281c)),
   box(KITCHEN.x0, KITCHEN.x1, 2.28, 2.286, 4.05, 4.056, 'cloth', 0xb0a890), ...[[4.5, 0.42, 0.7, 0xc4bca8], [5.05, 0.5, 0.55, 0x8a94a0], [6.75, 0.34, 0.8, 0xb8b0a0], [7.2, 0.4, 0.5, 0x9a6a5a]].map(([x, w, h, c]) => thing(U + x!, 4.053, w!, 0.012, 2.285 - h!, 2.285, 'cloth', c!, 1)),
+];
+
+/** what is seen from the windows: the iron roof of the wing in the yard, the back of the next house (ours) */
+export const BUL_YARD: FabricPart[] = [
+  box(U - 14, U + 26, -0.1, 0.3, -16, ROOM.z0 - 0.42, 'roof', 0x6a4a3a), box(U + 1.5, U + 2.4, 0.3, 1.9, -12.6, -11.8, 'plaster', 0x7a5c48), box(U + 9, U + 9.7, 0.3, 2.1, -11, -10.3, 'plaster', 0x7a5c48),
+  { kind: 'box', at: [U + 6, 0, -21], size: [44, 11, 9], material: 'plaster', tint: 0xb0a482, dress: { style: 'tenement', floors: 3, bays: 13, roof: 'flat', roofMaterial: 'roof', plinth: 0 } },
+  box(U - 14, U + 26, -0.1, 0.25, KITCHEN.z1 + 0.42, 14, 'roof', 0x5e5148),
+  { kind: 'box', at: [U + 6, 0, 18.5], size: [44, 10, 9], material: 'plaster', tint: 0x9e8f76, dress: { style: 'tenement', floors: 3, bays: 12, roof: 'flat', roofMaterial: 'roof', plinth: 0 } },
+];
+export const BUL_CLUTTER: Scatter[] = [
+  { kind: 'sofa-worn', at: [[SOFA[0], SOFA[1], 270]], note: once('Дырявый диван: на нём они спят.', 'Диван с дырами — из рассказа «Воспоминание…»; что он того же старого гарнитура, что и кресло, и где стоял, — наше.', STORY('381')) },
+  { kind: 'armchair-worn', at: [[DESK[0], DESK[1] + 0.86, 0]], note: once('«Драное кресло» у стола.', 'В нём сидит рассказчик «Самогонного озера»; место у стола — наше.', STORY('320')) },
+  { kind: 'coats-hung', at: [[ROOM.x0 + 0.01, -1.72, 270], [HALL.x1 - 0.01, 1.62, 90]], note: once('Два пальтишка и овчина на гвоздях.', 'Зимних пальто у них не было: «в своих пальтишках» — письмо от 17 ноября 1921 года; овчина — полушубок рассказчика «Воспоминания…». Чужие пальто в прихожей наши.', LETTER('403—404'), STORY('380')) },
+  { kind: 'chair-vienna', at: [[KITCHEN.x0 + 1.05, 2.98, 90], [KITCHEN.x0 + 1.0, 1.55, 118], [U + 8.62, 0.52, 185]], note: ours('Венские стулья.', 'Самые ходовые стулья своего времени; что на кухне квартиры 50 стояли именно они, — наше допущение.') },
 ];
 
 export const BUL_SPACE: RoomSpace = {
