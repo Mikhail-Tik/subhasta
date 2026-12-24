@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 354,
-  "open": 354,
+  "pictures": 355,
+  "open": 355,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 205
+  "original_at_least_2000px": 206
  },
  "pictures": [
   {
@@ -6186,6 +6186,27 @@
    "w": 1149,
    "h": 1600,
    "kb": 288,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200162173-luise-koningin-pruisen-bollinger-1810",
+   "file": "data/research/v35/pictures/rijks-200162173-luise-koningin-pruisen-bollinger-1810.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-queen-louise-tilsit-1807"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200162173",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/hmcWe/full/max/0/default.jpg",
+   "title": "Portret van Luise von Mecklenburg-Strelitz, koningin van Pruisen",
+   "author": "prentmaker: Friedrich Wilhelm Bollinger (vermeld op object), Berlijn",
+   "year": 1810,
+   "w0": 2039,
+   "h0": 3000,
+   "use": "website",
+   "w": 1087,
+   "h": 1600,
+   "kb": 269,
    "status": "open"
   },
   {

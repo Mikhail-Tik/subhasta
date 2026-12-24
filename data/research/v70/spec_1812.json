@@ -4674,5 +4674,20 @@
   "date": "1808",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Swedish soldiers of the year before the scene: Count Cronstedt had barely 1,000 such men at Umeå when Barclay came over the ice (Mikhailovsky-Danilevsky, 1841, p. 402)."
+ },
+ {
+  "key": "rijks-200162173-luise-koningin-pruisen-bollinger-1810",
+  "src": "rijks:200162173",
+  "for": [
+   "frame-queen-louise-tilsit-1807"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "«Luise Auguste Wilhelmine Amalie, Königin von Preußen», stipple engraving by Friedrich Wilhelm Bollinger, Berlin, 1810",
+   "ru": "«Луиза Августа Вильгельмина Амалия, королева Пруссии», гравюра Фридриха Вильгельма Боллингера, Берлин, 1810"
+  },
+  "date": "1810",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Queen Louise, who came to Tilsit on 24 June (6 July) 1807 to plead for Prussia; the Berlin print was made in the year of her death (Bogdanovich, Alexander, t. 2, pp. 299–300)."
  }
 ]

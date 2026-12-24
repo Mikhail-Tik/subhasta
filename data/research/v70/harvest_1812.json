@@ -7495,5 +7495,32 @@
     "ru": "«Королевские шведские войска»: егерь, пехотинец и кавалерист, раскрашенный лист 1808 года"
    }
   }
+ },
+ {
+  "for": [
+   "frame-queen-louise-tilsit-1807"
+  ],
+  "pic": {
+   "key": "rijks-200162173-luise-koningin-pruisen-bollinger-1810",
+   "page": "https://id.rijksmuseum.nl/200162173",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "prentmaker: Friedrich Wilhelm Bollinger (vermeld op object), Berlijn",
+   "year": 1810,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/hmcWe/full/max/0/default.jpg",
+   "w": 1087,
+   "h": 1600,
+   "w0": 2039,
+   "h0": 3000,
+   "date": "1810",
+   "title": "Portret van Luise von Mecklenburg-Strelitz, koningin van Pruisen",
+   "cap": {
+    "en": "«Luise Auguste Wilhelmine Amalie, Königin von Preußen», stipple engraving by Friedrich Wilhelm Bollinger, Berlin, 1810",
+    "ru": "«Луиза Августа Вильгельмина Амалия, королева Пруссии», гравюра Фридриха Вильгельма Боллингера, Берлин, 1810"
+   }
+  }
  }
 ]

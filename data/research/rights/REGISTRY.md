@@ -2,7 +2,7 @@
 
 Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
 
-**354 pictures**: 354 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 205 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**355 pictures**: 355 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 206 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -314,6 +314,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 | [Eerste samenkomst der geallieerde Monarchen met hun ministers te Praag, 18 augus](https://id.rijksmuseum.nl/200115680) · draftsman (artist): Leo Wolf (mentioned  | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1600×1365, 409 KB | data/research/v70/harvest_1812.json → frame-prague-1813 |
 | [Retour de Russie](https://id.rijksmuseum.nl/200130639) · drukker: Charles Etienne Pierre Motte (v | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1633×2000, 706 KB | data/research/v36/stories_1812.json; data/research/v70/harvest_1812.json → home-front-1812 |
 | [Portret van Karel XIV Johan als kroonprins van Zweden](https://id.rijksmuseum.nl/200162160) · prentmaker: Friedrich Wilhelm Bollinger  | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1149×1600, 288 KB | data/research/v70/harvest_1812.json → ch:p4-eve |
+| [Portret van Luise von Mecklenburg-Strelitz, koningin van Pruisen](https://id.rijksmuseum.nl/200162173) · prentmaker: Friedrich Wilhelm Bollinger  | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1087×1600, 269 KB | data/research/v70/harvest_1812.json → frame-queen-louise-tilsit-1807 |
 | [Portret van keizer Alexander I van Rusland](https://id.rijksmuseum.nl/200168859) · prentmaker: Jean Dominique Etienne Canu  | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1028×1600, 481 KB | data/research/v70/harvest_1812.json → frame-holitsch-1805 |
 | [Slag bij Trafalgar met de dood van Horatio Nelson](https://id.rijksmuseum.nl/200176302) · opgedragen aan: Horatio Nelson (hertog v | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 2000×1661, 530 KB | data/research/v70/harvest_1812.json → frame-trafalgar-1805 |
 | [Gezicht op het Kasteel van Vincennes](https://id.rijksmuseum.nl/200177565) · prentmaker: François Louis Couché (verme | Rijksmuseum, Amsterdam | Public Domain (Rijksmuseum) | 1385×954, 387 KB | data/research/v70/harvest_1812.json → frame-enghien-1804 |
