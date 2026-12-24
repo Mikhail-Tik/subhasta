@@ -117,6 +117,8 @@ export class Field {
   private half = 1;
   private S: (x: number, y: number) => Pt | null = () => null;
   private minutes = 0;
+  /* the origin of the local kilometres: the battle's centre, or the place of a close view while it is drawn */
+  private shift: Pt = [0, 0];
 
   /** `slot`: the place among the globe's titles the plan takes (the stage keeps it from the start, so the order of the layers holds). */
   constructor(slot: ChildNode, private readonly ix: EraIndex, private readonly pick: (u: BattleUnit, b: TacticalBattle) => void) {
@@ -160,7 +162,7 @@ export class Field {
   /** Local kilometres on the field: east and north of its centre. */
   private local(lat: number, lng: number): Pt {
     const b = this.battle!, c = Math.cos((b.centre.lat * Math.PI) / 180);
-    return [(lng - b.centre.lng) * KM_LAT * c * 1.0068, (lat - b.centre.lat) * KM_LAT];
+    return [(lng - b.centre.lng) * KM_LAT * c * 1.0068 - this.shift[0], (lat - b.centre.lat) * KM_LAT - this.shift[1]];
   }
   /** A point of the field (local kilometres) on the screen; null behind the camera. */
   private screen(x: number, y: number, camera: THREE.Camera, w: number, h: number): Pt | null {
@@ -372,7 +374,7 @@ export class Field {
       out.push(`<path class="cg-f-north" d="M${f1(n0[0] - Math.sin(a) * 5)} ${f1(n0[1] + Math.cos(a) * 5)}L${f1(tip[0])} ${f1(tip[1])}L${f1(n0[0] + Math.sin(a) * 5)} ${f1(n0[1] - Math.cos(a) * 5)}Z"/>`
         + `<text class="cg-f-km" x="${f1(tip[0] + Math.cos(a) * 9)}" y="${f1(tip[1] + Math.sin(a) * 9 + 4)}" text-anchor="middle">С</text>`);
     }
-    const inset = insetAt ? this.inset(b, insetAt, colourOf) : '';
+    const inset = !insetAt ? '' : b.features.some((f) => f.quarters?.length && f.held?.length) ? this.inset(b, insetAt, colourOf) : this.closeView(b, insetAt, colourOf, minutes);
     const svg = this.defs(colourOf) + out.join('') + marks.join('') + (tac?.svg ?? '') + names.join('') + labels.join('') + flags.join('') + inset;
     if (svg !== this.shown) { this.element.innerHTML = svg; this.shown = svg; }
     this.element.style.opacity = opacity.toFixed(3);
@@ -396,10 +398,12 @@ export class Field {
   /** Where the town's close view goes: beside the sheet where the screen has room, else in the corner of the sheet that has the
       least of the ground under it (when the battle has a town drawn by its quarters). */
   private insetBox(b: TacticalBattle, e: number, w: number, h: number): Rect | null {
-    if (!b.features.some((f) => f.quarters?.length && f.held?.length)) return null;
+    const town = b.features.some((f) => f.quarters?.length && f.held?.length), close = !town && b.features.some((f) => f.closeKm && f.point);
+    if (!town && !close) return null;
     const corners = [this.S(-e, -e), this.S(e, -e), this.S(e, e), this.S(-e, e)].filter((p): p is Pt => !!p);
     if (corners.length < 4) return null;
-    const W = Math.min(300, w * 0.2), H = W * 0.78, gap = 18;
+    /* a place's close view is square under its two lines of heading; a town's is a little wider than tall */
+    const W = close ? Math.min(400, w * 0.24) : Math.min(300, w * 0.2), H = close ? W + 34 : W * 0.78, gap = 18;
     const minX = Math.min(...corners.map((p) => p[0])), maxX = Math.max(...corners.map((p) => p[0]));
     const maxY = Math.max(...corners.map((p) => p[1]));
     const fits = (r: Rect): boolean => r.x >= 8 && r.y >= 60 && r.x + r.w <= w - 8 && r.y + r.h <= h - 110;
@@ -421,6 +425,79 @@ export class Field {
       if (n < least) { least = n; best = r; }
     }
     return best;
+  }
+
+  /** A place's close view: the ground within `closeKm` of it, north up, at a scale the sheet cannot give it, with the units and
+      the headquarters there at this hour. The same drawing as the sheet's, with its own origin, scale and edge. */
+  private closeView(b: TacticalBattle, box: Rect, colourOf: (side: string) => string, minutes: number): string {
+    const f = b.features.find((x) => x.closeKm && x.point);
+    if (!f || !f.point) return '';
+    const r = f.closeKm!, pad = 10, top = 34;
+    const k = (box.w - pad * 2) / (2 * r), ox = box.x + pad, oy = box.y + top;
+    const S0 = this.S, half0 = this.half, shift0 = this.shift;
+    const c = this.local(f.point.lat, f.point.lng);
+    const out: string[] = [`<g class="cg-f-inset cg-f-close cg-f-pick" data-feature="${esc(f.id)}"><title>${esc(`${f.name}: крупный план`)}</title>`,
+      `<rect class="cg-f-inset-box" x="${f1(box.x)}" y="${f1(box.y)}" width="${f1(box.w)}" height="${f1(box.h)}" rx="3"/>`,
+      `<text class="cg-f-inset-head" x="${f1(box.x + 10)}" y="${f1(box.y + 15)}">${esc(f.name)} крупно</text>`,
+      `<text class="cg-f-inset-who" x="${f1(box.x + 10)}" y="${f1(box.y + 27)}">${esc(`${String(Math.round(r * 20) / 10).replace('.', ',')} км по стороне, север вверху`)}</text>`,
+      `<rect x="${f1(ox)}" y="${f1(oy)}" width="${f1(2 * r * k)}" height="${f1(2 * r * k)}" fill="#efe6d2" stroke="${INK}" stroke-opacity=".35" stroke-width=".8"/>`];
+    this.shift = c; this.half = r;
+    this.S = (x: number, y: number): Pt => [ox + (x + r) * k, oy + (r - y) * k];
+    try {
+      const order: FieldFeature['kind'][] = ['wood', 'height', 'ravine', 'river', 'stream', 'road', 'bridge', 'village', 'town', 'redoubt', 'fleche', 'battery'];
+      const feats = [...b.features].sort((x, y) => order.indexOf(x.kind) - order.indexOf(y.kind));
+      for (const g of feats) out.push(this.feature(g, () => null, k));
+      const taken: Rect[] = [], words: string[] = [];
+      /* a word to the right of its spot, else to the left, under or over it; one that finds no room is left to the touch */
+      const word = (x: number, y: number, text: string, cls: string): void => {
+        const tw = text.length * 5.1 + 4;
+        const tries: [number, number, 'start' | 'end' | 'middle'][] = [[x + 5, y, 'start'], [x - 5, y, 'end'], [x, y + 12, 'middle'], [x, y - 10, 'middle']];
+        for (const [tx, ty, anchor] of tries) {
+          const bx = { x: anchor === 'start' ? tx : anchor === 'end' ? tx - tw : tx - tw / 2, y: ty - 6, w: tw, h: 11 };
+          if (bx.x < box.x + 4 || bx.x + bx.w > box.x + box.w - 4 || bx.y < oy || bx.y + bx.h > oy + 2 * r * k || taken.some((q) => hits(q, bx))) continue;
+          taken.push(bx);
+          words.push(`<text class="${cls}" x="${f1(tx)}" y="${f1(ty + 3)}" text-anchor="${anchor}">${esc(text)}</text>`);
+          return;
+        }
+      };
+      /* the places' own words first, so the ground can be read; then the headquarters, then the units where room is left */
+      /* the place itself first, then the villages, the crossings and the guns, the water last: it has the most room to give */
+      const said: FieldFeature['kind'][] = ['town', 'village', 'bridge', 'battery', 'redoubt', 'fleche', 'river', 'stream'];
+      const byWord = feats.filter((g) => said.includes(g.kind)).sort((x, y) => (x.id === f.id ? -1 : y.id === f.id ? 1 : said.indexOf(x.kind) - said.indexOf(y.kind)));
+      for (const g of byWord) {
+        const p = this.nameAt(g);
+        if (p) word(p[0], p[1], g.what && g.kind !== 'village' ? `${g.what} ${g.name}` : g.name, 'cg-f-inset-mark cg-f-close-place');
+      }
+      const at = battleClock(b), last = new Map<string, (typeof b.hq)[number]>();
+      for (const q of [...b.hq].sort((p, z) => at(p.time, p.date) - at(z.time, z.date))) if (at(q.time, q.date) <= minutes) last.set(q.who, q);
+      for (const q of last.values()) {
+        const p = this.spot(q.coord);
+        if (!p) continue;
+        const person = q.personId ? this.ix.people.get(q.personId) : undefined, who = person?.short ?? q.who;
+        out.push(`<path d="M${f1(p[0])} ${f1(p[1])}V${f1(p[1] - 16)}" stroke="${INK}" stroke-width="1.3"/><path d="M${f1(p[0])} ${f1(p[1] - 16)}l10 3l-10 3.5z" fill="${colourOf(person?.side ?? 'russia')}" stroke="${INK}" stroke-width=".7"/>`);
+        taken.push({ x: p[0] - 2, y: p[1] - 18, w: 12, h: 18 });
+        word(p[0] + 7, p[1] - 11, who, 'cg-f-inset-mark');
+      }
+      for (const x of unitsAt(b, minutes)) {
+        const p = this.spot({ lat: x.lat, lng: x.lng });
+        if (!p) continue;
+        const W = 16, H = 10, bx = { x: p[0] - W / 2, y: p[1] - H / 2, w: W, h: H };
+        for (let i = 0; i < 8 && taken.some((q) => hits(q, bx)); i++) bx.y += H + 1;
+        taken.push(bx);
+        const arm = x.u.arm, sign: string[] = [];
+        if (FOOT.has(arm)) sign.push(`M${f1(bx.x)} ${f1(bx.y)}L${f1(bx.x + W)} ${f1(bx.y + H)}M${f1(bx.x + W)} ${f1(bx.y)}L${f1(bx.x)} ${f1(bx.y + H)}`);
+        if (HORSE.has(arm)) sign.push(`M${f1(bx.x)} ${f1(bx.y + H)}L${f1(bx.x + W)} ${f1(bx.y)}`);
+        out.push(`<g class="cg-f-unit${x.stale ? ' cg-f-stale' : ''}"><title>${esc(x.u.commander ? `${x.u.name} — ${x.u.commander}` : x.u.name)}</title><rect x="${f1(bx.x)}" y="${f1(bx.y)}" width="${W}" height="${H}" fill="${colourOf(x.u.side)}"/>`
+          + (sign.length ? `<path d="${sign.join('')}" class="cg-f-sign"/>` : '') + (GUNS.has(arm) ? `<circle cx="${f1(bx.x + W / 2)}" cy="${f1(bx.y + H / 2)}" r="2" fill="${INK}"/>` : '') + '</g>');
+        /* a unit by its commander's surname where it has one (Виктор, Эбле), else by its name cut short */
+        const sur = x.u.commander?.split(/[;,]/)[0]?.trim().split(/\s+/).pop();
+        const short = sur && sur.length > 2 ? sur : x.u.name.length > 20 ? `${x.u.name.slice(0, 19)}…` : x.u.name;
+        word(bx.x + W - 2, bx.y + H / 2, short, 'cg-f-inset-mark');
+      }
+      out.push(words.join(''));
+    } finally { this.S = S0; this.half = half0; this.shift = shift0; }
+    out.push('</g>');
+    return out.join('');
   }
 
   /** The town close up, in the colour of the side that holds it at this hour, with the hours it changed hands under it. */

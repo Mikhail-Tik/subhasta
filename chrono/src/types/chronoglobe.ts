@@ -816,6 +816,9 @@ export interface FieldFeature {
   streets?: GeoCoordinate[][];
   /** who holds the place from each recorded hour (`contested`: the source has both sides fighting in it) */
   held?: { time: ClockTime; timeLabel?: string; side: string; provenance: Provenance }[];
+  /** the sheet shows the ground within this many kilometres of the place in a close view beside the plan (a crossing too tight
+      to read at the sheet's scale) */
+  closeKm?: number;
 }
 /** `time` places a moment on the battle's clock; `timeLabel`, when given, is how the source says it («рано утром», «около 7 ч»). */
 export interface BattlePhase { time: ClockTime; timeLabel?: string; date?: IsoDate; title: string; text: string; evidence?: Evidence; provenance: Provenance }

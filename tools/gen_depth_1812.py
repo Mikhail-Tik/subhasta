@@ -818,6 +818,7 @@ def v52_battle(reg):
         if f.get('what'): r['what'] = cut(f['what'], 40)
         if f.get('story'): r['told'] = {'text': cut(f['story'], 320), 'provenance': prov(f.get('story_sources') or f['sources'])}
         if f.get('quarters_px'): r['quarters'] = [[ll(q) for q in poly] for poly in f['quarters_px']]
+        if f.get('close_km'): r['closeKm'] = f['close_km']
         if f.get('streets_px'): r['streets'] = [[ll(q) for q in ln] for ln in f['streets_px']]
         if f.get('held'):
             r['held'] = []

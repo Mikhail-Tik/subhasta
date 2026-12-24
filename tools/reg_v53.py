@@ -27,7 +27,7 @@ def unit(id_, side, name, level, arm, commander, positions, unit_id=None, note=N
     return r
 def phase(day, time, title, text, sources, label=None, evidence='mentioned'):
     return {'date_ns': day, 'time': time, 'time_label': label, 'title': title, 'text': text, 'evidence': evidence, 'sources': sources if isinstance(sources, list) else [sources]}
-def feat(id_, kind, name, sources, px=None, line=None, evidence='documented', extra=None, story=None, story_sources=None, what=None, quarters=None, streets=None, held=None):
+def feat(id_, kind, name, sources, px=None, line=None, evidence='documented', extra=None, story=None, story_sources=None, what=None, quarters=None, streets=None, held=None, close=None):
     r = {'id': id_, 'kind': kind, 'name': name, 'evidence': evidence, 'sources': sources if isinstance(sources, list) else [sources]}
     if px: r['px'] = list(px)
     if line: r['line_px'] = [list(q) for q in line]
@@ -39,6 +39,7 @@ def feat(id_, kind, name, sources, px=None, line=None, evidence='documented', ex
     if quarters: r['quarters_px'] = [[list(q) for q in poly] for poly in quarters]
     if streets: r['streets_px'] = [[list(q) for q in ln] for ln in streets]
     if held: r['held'] = held
+    if close: r['close_km'] = close          # the sheet's close view of the ground round the place, in km
     return r
 def held(time, side, sources, label=None):
     r = {'time': time, 'side': side, 'sources': sources if isinstance(sources, list) else [sources]}

@@ -29,7 +29,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: stri
 };
 
 /** a phase on the line: its minute, its hour as the source says it, and what the record knows of its time (field3d/when.ts) */
-interface Stamp { m: number; label: string; title: string; text: string; day: number; known: Known; month: string }
+interface Stamp { m: number; real: number; label: string; title: string; text: string; day: number; known: Known; month: string }
 
 export class FieldBar {
   /** the sheet «Часы боя» */
@@ -154,15 +154,21 @@ export class FieldBar {
     this.battle = b;
     const first = isoToJdn(b.date.start);
     const at = (time: string, date?: string): number => (date ? isoToJdn(date) - first : 0) * 1440 + Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
-    const times = [...b.phases.map((p) => at(p.time, p.date)), ...b.units.flatMap((u) => u.positions.map((p) => at(p.time, p.date)))];
-    const lo = Math.min(...times), hi = Math.max(...times);
+    const ph = b.phases.map((p) => at(p.time, p.date)), pos = b.units.flatMap((u) => u.positions.map((p) => at(p.time, p.date)));
+    const times = [...ph, ...pos];
+    let lo = Math.min(...times);
+    const hi = Math.max(...times);
+    /* a phase told days before anyone stands on the field (Chichagov takes Borisov five days before the crossing at Studyanka)
+       stands at the line's start and under its own date in the list: the line keeps the days of the fight itself. A fight on the
+       day before (Shevardino) has its units on the field and keeps its place on the line. */
+    if (pos.length) { const onField = Math.min(...pos); lo = Math.min(onField, ...ph.filter((m) => m >= onField - 720)); }
     this.range.min = String(lo); this.range.max = String(hi);
     const MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
     this.stamps = b.phases.map((p) => {
-      const m = at(p.time, p.date), iso = jdnToIso(first + Math.floor(m / 1440));
-      return { m, label: p.timeLabel ?? p.time, title: p.title, text: p.text, day: Math.floor(m / 1440), known: knownOf(p), month: monthText(p, `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)} г.`) };
+      const real = at(p.time, p.date), m = Math.max(lo, real), iso = jdnToIso(first + Math.floor(real / 1440));
+      return { m, real, label: p.timeLabel ?? p.time, title: p.title, text: p.text, day: Math.floor(real / 1440), known: knownOf(p), month: monthText(p, `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)} г.`) };
     })
-      .sort((x, y) => x.m - y.m);
+      .sort((x, y) => x.real - y.real);
     this.title.textContent = b.name;
     this.date.textContent = formatDual(b.date.start, b.date.end, ' г.', this.dual);
     this.ticks.replaceChildren();

@@ -215,7 +215,7 @@ const battle = z.strictObject({
   features: z.array(z.strictObject({ id, kind: fieldKind, name: text, point: geo.optional(), line: z.array(geo).min(2).optional(), placed: text, evidence: evidence.optional(), provenance,
     what: z.string().min(1).max(40).optional(), told: z.strictObject({ text: z.string().min(1).max(320), provenance }).optional(),
     quarters: z.array(z.array(geo).min(3)).optional(), streets: z.array(z.array(geo).min(2)).optional(),
-    held: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), side: id, provenance })).min(1).optional() })),
+    held: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), side: id, provenance })).min(1).optional(), closeKm: z.number().min(0.4).max(4).optional() })),
   phases: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), date: isoDate.optional(), title: z.string().min(1).max(90), text: z.string().min(1).max(320), evidence: evidence.optional(), provenance })),
   units: z.array(z.strictObject({
     id, side: id, name: text, unitId: id.optional(), level: z.enum(['army', 'corps', 'division', 'brigade', 'regiment', 'detachment', 'battery']), arm,
