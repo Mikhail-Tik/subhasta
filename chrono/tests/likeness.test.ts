@@ -141,6 +141,8 @@ describe('the historical people of all the scenes', () => {
   it('no two of them look alike: each record is its own face, wherever the two stand', () => {
     for (let i = 0; i < LIKENESSES.length; i++) for (let j = i + 1; j < LIKENESSES.length; j++) {
       const a = LIKENESSES[i]!, b = LIKENESSES[j]!, la = lookOf(a), lb = lookOf(b);
+      /* H-44: one man at two moments of his life (Lenin shaved in October 1917) is himself */
+      if (a.name === b.name && a.born === b.born) continue;
       expect(Math.hypot(...la.map((x, k) => x - lb[k]!)), `${a.id} and ${b.id}`).toBeGreaterThan(0.45);
     }
   });

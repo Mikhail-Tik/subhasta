@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { STUFF } from '../src/field3d/room/cloth';
 import { buildOutdoors } from '../src/field3d/room/nature';
-import { DRESSES, inScene, overDress, SEAT, WOMEN } from '../src/field3d/room/people';
+import { DRESSES, inScene, SEAT, WOMEN, overDress } from '../src/field3d/room/people';
 import { buildThrong, made, mouthOf, plainForm, throngOf } from '../src/field3d/room/throng';
 
 const scenes = (await Promise.all(Object.values(ROOM_SCENES).map((load) => load()))).filter((s) => s.clutter?.some((c) => c.kind === 'stander' || c.kind === 'sitter'));
@@ -25,7 +25,8 @@ describe('who stands in a crowd', () => {
       for (const m of makes) {
         if (worn.size) expect(worn.has(m.figure.dress), `${s.id} ${m.figure.dress}`).toBe(true);
         expect(m.figure.dress.endsWith('clergy')).toBe(false);
-        expect(DRESSES[m.figure.dress].extras.some((e) => e === 'musket' || e === 'spear')).toBe(false);
+        /* H-42: one who has laid his arms by (`kit: 'off'`) is not under them */
+        expect(overDress(DRESSES[m.figure.dress], m.figure.wears, false).extras.some((e) => e === 'musket' || e === 'spear')).toBe(false);
         expect(m.figure.holds).toBeUndefined();
         /* the red armband belongs to 1917 */
         if (+s.date.slice(0, 4) < 1917) expect((m.over?.extras ?? DRESSES[m.figure.dress].extras).includes('armband'), s.id).toBe(false);
