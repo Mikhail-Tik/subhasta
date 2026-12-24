@@ -822,7 +822,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
       break;
     }
     case 'bonnet': hat(put(veilOf(face, 0.022, 0.066, -0.05, -0.075, seed).translate(0, headY, 0)), accent); break;
-    case 'kerchief': for (const g of kerchief(face, seed)) hat(put(g.translate(0, headY, -0.005)), accent); break;
+    case 'kerchief': for (const g of kerchief(face, seed, pad + (woman ? 0.004 : 0.034))) hat(put(g.translate(0, headY, -0.005)), accent); break;
     case 'hood': hat(put(veilOf(face, 0.017, 0.058, -0.095, -0.13, seed).translate(0, headY, -0.003)), outer);
       add(of(STUFF.wool, put(mantle((a) => 1.24 - 0.05 * Math.sin(a), -Math.PI / 2 + 0.1, Math.PI * 1.5 - 0.1, 0.03, seed)), FOLD.cloak), outer, ROOT, 'mantle'); break;
     case 'bescozyrka':
@@ -902,15 +902,15 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   let o = 0, e = 0;
   for (const p of pieces) {
     const g = p.g, tint = g.getAttribute('tint') as THREE.BufferAttribute | undefined, at = g.getAttribute('position') as THREE.BufferAttribute, n = at.count;
-    const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, worn = !!g.userData.hat, lip = g.userData.lip as Float32Array | undefined, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
+    const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, hatted = !!g.userData.hat, lip = g.userData.lip as Float32Array | undefined, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
     c.set(p.color);
     for (let i = 0, k = 3 * o; i < n; i++, k += 3) {
-      const y = at.getY(i) / s, [code, w, z] = skinOf(p.bone, at.getX(i) / s, y, p.on);
+      const y = at.getY(i) / s, back = !!g.userData.falls && y < 1.428, worn = hatted && !back, [code, w, z] = skinOf(back ? ROOT : p.bone, at.getX(i) / s, y, p.on);
       into.color[k] = tint ? c.r * tint.getX(i) : c.r; into.color[k + 1] = tint ? c.g * tint.getY(i) : c.g; into.color[k + 2] = tint ? c.b * tint.getZ(i) : c.b;
       if (bigger && p.bone === HEAD && !p.on) { const g0 = grown(y); at.setXYZ(i, at.getX(i) * g0, (NECK_TOP + (y - NECK_TOP) * g0) * s, at.getZ(i) * g0); }
       into.aSkin[k] = lip ? skinCode(2, 0, KIND.lip) : worn ? skinCode(2, 0, KIND.hat) : lid ? skinCode(2, 0, KIND.lid) : slot ? code + 256 * KIND.prop : code + 256 * kind;
       into.aSkin[k + 1] = lip ? lip[i]! : lid || slot || worn ? 0 : w; into.aSkin[k + 2] = lip ? (g.userData.lipZ as Float32Array)[i]! : lid && bigger ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger)) * s : lid || slot || z + off;
-      into.aBone[o + i] = p.on ? p.bone : boneOfPoint(p.bone, y);
+      into.aBone[o + i] = back ? ROOT : p.on ? p.bone : boneOfPoint(p.bone, y);
       into.aStuff[k] = p.stuff; into.aStuff[k + 1] = p.fold; into.aStuff[k + 2] = s;
     }
     if (looks?.stout && (p.bone === ROOT || p.bone === SKIRT)) stouten(g, looks.stout, s);
