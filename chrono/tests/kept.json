@@ -1937,7 +1937,12 @@
    "knyazhny",
    "spalnya",
    "sad",
-   "prospekt"
+   "prospekt",
+   "paradnaya",
+   "lestnica",
+   "prihozhaya",
+   "komendantskaya",
+   "demidova"
   ],
   "items": [
    "icons",
@@ -1949,15 +1954,21 @@
    "books",
    "playbill",
    "averchenko",
-   "candles"
+   "candles",
+   "saucer",
+   "hair",
+   "telephone",
+   "cards",
+   "lamp",
+   "ink"
   ],
   "eggs": [
    "clock",
    "tatiana",
    "molitva"
   ],
-  "people": 27,
-  "clutter": 50,
+  "people": 29,
+  "clutter": 51,
   "groves": 19,
   "water": 0,
   "roads": 3,
