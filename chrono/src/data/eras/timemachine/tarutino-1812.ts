@@ -76,7 +76,8 @@ function lining(axis: 'x' | 'z', fixed: number, from: number, to: number, holes:
 }
 const izbaInside: FabricPart[] = [
   /* the floor of boards on its joists, the board ceiling under the roof */
-  { kind: 'box', at: [SQ.x, FLOOR - 0.04, SQ.z], size: [IN.x1 - IN.x0 - 2 * LT, 0.04, IN.z1 - IN.z0 - 2 * LT], material: 'board', tint: 0x9a7a58 },
+  /* its top 1,2 cm over the stone plinth's top face (0,35 m), which would else show through it */
+  { kind: 'box', at: [SQ.x, FLOOR - 0.028, SQ.z], size: [IN.x1 - IN.x0 - 2 * LT, 0.04, IN.z1 - IN.z0 - 2 * LT], material: 'board', tint: 0x9a7a58 },
   { kind: 'box', at: [SQ.x, ICEIL, SQ.z], size: [IN.x1 - IN.x0 - 0.02, 0.07, IN.z1 - IN.z0 - 0.02], material: 'board', tint: 0x8a6c50 },
   ...[SQ.x - 2.2, SQ.x, SQ.x + 2.2].map((x): FabricPart => ({ kind: 'box', at: [x, ICEIL - 0.16, SQ.z], size: [0.18, 0.16, IN.z1 - IN.z0 - 2 * LT], material: 'timber', tint: 0x6e5440 })),
   /* the log walls inside: the street wall (west) with its door and two windows, three windows on each other wall */
@@ -119,7 +120,8 @@ const fabric: FabricPart[] = [
   ...EAST.map((z, i) => izba(11.5, z, i % 2 ? 'thatch' : 'shingle')),
   /* the izba where Kutuzov waits for the envoy: a little larger, its steps to the street */
   { kind: 'box', at: [SQ.x, 0, SQ.z], size: [SQ.w, 2.9, SQ.d], material: 'log',
-    dress: { style: 'rus-wood', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'shingle', porch: false } },
+    /* B-55: open — its courses break at the windows, so from the room inside the panes look out on the camp */
+    dress: { style: 'rus-wood', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'shingle', porch: false, open: true } },
   { kind: 'box', at: [SQ.x - SQ.w / 2 - 0.6, 0, SQ.z + 1.6], size: [1.2, 0.22, 1.4], material: 'board', tint: 0x7a6248 },
   { kind: 'box', at: [SQ.x - SQ.w / 2 - 0.35, 0.22, SQ.z + 1.6], size: [0.7, 0.2, 1.3], material: 'board', tint: 0x7a6248 },
   /* B-55: the door at the head of the steps, and the room inside */

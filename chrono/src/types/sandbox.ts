@@ -183,6 +183,9 @@ export interface Dressing {
   plinth?: number;
   /** a porch or a portico on the side facing +z (after the part's turn): a stair and, for classical, columns with a pediment */
   porch?: boolean;
+  /** B-55 (additive, read as before): a log house one walks into: its log courses break at the windows, so from the room inside
+   *  one looks out through the panes, not at the logs. The room's own walls, floor and ceiling are the scene's fabric. */
+  open?: boolean;
 }
 
 /** 2.6: the classical orders and their kin, for columns drawn with a base, a shaft and a capital */
