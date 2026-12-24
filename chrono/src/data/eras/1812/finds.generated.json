@@ -2573,6 +2573,57 @@
    "record": "synchrony/davydov-lyakhovo"
   },
   {
+   "id": "p-krasnoe-merlino",
+   "kind": "place",
+   "label": "Место · Мерлино",
+   "text": "Мерлино — за правым краем листа № 73: место — по карте № 72, переведённой на лист № 73 по десяти общим деревням; точка — по продолжению привязки листа, погрешность до ~1,5 км",
+   "at": {
+    "lat": 54.58091,
+    "lng": 31.58219
+   },
+   "chapterId": "berezina",
+   "day": "1812-11-15",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "mikhailovsky-danilevsky-1840-4",
+    "citationDetail": "с. 5 (вклейка, карта № 72); по рисунку карты № 72 «Карта действий у Красного, 4 Ноября»; также: М. И. Богданович, с. 116",
+    "certainty": "S"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "krasnoe"
+   },
+   "record": "battles/krasnoe/features/merlino",
+   "dayEnd": "1812-11-18",
+   "battleId": "krasnoe"
+  },
+  {
+   "id": "h-krasnoe-0",
+   "kind": "post",
+   "label": "Кто здесь стоял · 20:00",
+   "text": "Наполеон: Красный.",
+   "at": {
+    "lat": 54.5606,
+    "lng": 31.4256
+   },
+   "chapterId": "berezina",
+   "day": "1812-11-15",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "bogdanovich-1859-t3",
+    "citationDetail": "с. 114",
+    "certainty": "S"
+   },
+   "about": {
+    "kind": "person",
+    "id": "napoleon"
+   },
+   "record": "battles/krasnoe/hq/0",
+   "battleId": "krasnoe",
+   "fromMin": 1170,
+   "toMin": 1290
+  },
+  {
    "id": "c-berezina",
    "kind": "weather",
    "label": "Погода дня",

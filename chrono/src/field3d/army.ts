@@ -333,6 +333,9 @@ export class Army {
     for (let i = 1; i < recs.length; i++) {
       const stood = legs[i - 1]!, goes = legs[i];
       if (!(stood.D > 1) && goes && goes.D > 1 && goes.move0 - recs[i]!.m * 60 < 40) facing[i] = facing[i - 1]!;
+      /* B-60: and one that stands to its last record keeps the front it stood with: the screen of skirmishers before Claparède's
+         division in Krasnoe would otherwise jump round with a front turned at the end of the day */
+      if (!(stood.D > 1) && !goes) facing[i] = facing[i - 1]!;
     }
     return { recs, facing, legs };
   }
