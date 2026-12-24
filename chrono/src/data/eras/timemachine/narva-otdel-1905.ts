@@ -35,7 +35,7 @@ const window = (z: number): FabricPart[] => {
   const h = 0.8, y0 = 1.05, y1 = 3.05, x = X1 - W / 2;
   return [
     box(X1 - W, X1, 0, y0, z - h, z + h, 'log', { tint: LOG }), box(X1 - W, X1, y1, TOP, z - h, z + h, 'log', { tint: LOG }),
-    box(x - 0.02, x + 0.02, y0, y1, z - h, z + h, 'glass', { glow: 0.34 }),
+    box(x - 0.02, x + 0.02, y0, y1, z - h, z + h, 'glass', { glow: 0.9 }),
     box(x - 0.05, x + 0.05, y0, y1, z - 0.035, z + 0.035, 'timber', { tint: 0xe6e0d0 }), box(x - 0.05, x + 0.05, 2.2, 2.27, z - h, z + h, 'timber', { tint: 0xe6e0d0 }),
     box(X1 - W - 0.14, X1 - W + 0.04, y0 - 0.05, y0, z - h - 0.08, z + h + 0.08, 'timber', { tint: 0xe0d8c4 }),
     ...[-1, 1].flatMap((s) => [box(X1, X1 + 0.05, y0 - 0.1, y1 + 0.1, z + s * (h + 0.09) - 0.09, z + s * (h + 0.09) + 0.09, 'timber', { tint: 0xd8cfb8 }), box(X1 - W - 0.03, X1 - W, y0 - 0.06, y1 + 0.06, z + s * (h + 0.07) - 0.07, z + s * (h + 0.07) + 0.07, 'timber', { tint: 0xe0d8c4 })]),
@@ -142,7 +142,7 @@ export const OTDEL_FABRIC: FabricPart[] = [
 export const OTDEL_HOUSE = { x0: X0, x1: X1, z0: Z0, z1: Z1, top: TOP, door: DOOR };
 
 export const OTDEL_SPACE: RoomSpace = {
-  id: 'otdel', name: 'Нарвский отдел: зал и чайная', kind: 'interior', bounds: [X0 + W + 0.3, X1 - W - 0.25, Z0 + W + 0.3, Z1 - W - 0.3], ceiling: CEIL - 0.3,
+  id: 'otdel', name: 'Нарвский отдел: зал и чайная', kind: 'interior', sees: ['shosse'], bounds: [X0 + W + 0.3, X1 - W - 0.25, Z0 + W + 0.3, Z1 - W - 0.3], ceiling: CEIL - 0.3,
   blocks: [[STAGE.x0, STAGE.x1 + 0.05, STAGE.z0, STAGE.z1], [COUNTER.x0, COUNTER.x1, 70, COUNTER.z1 + 0.05], [SIGN.x - 1.05, SIGN.x + 1.05, SIGN.z - 0.45, SIGN.z + 0.45], [AID.x - 0.95, AID.x + 0.95, AID.z - 0.45, AID.z + 0.45],
     [-34.8, -32.4, 89.6, 91], [-24.7, -23.5, 89.8, 91.2], ...BENCHES.map(([x, z, long]): [number, number, number, number] => [x - 0.2, x + 0.2, z - long / 2, z + long / 2])],
   eye: [-24.6, 1.7, 81.4], aim: [-43, 1.5, 80.4], fov: 64,

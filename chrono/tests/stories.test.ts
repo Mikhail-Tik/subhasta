@@ -2,12 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import { writeFileSync } from 'node:fs';
 import { checkScene } from '../src/core/sandbox';
-import { ROOM_SCENES } from '../src/data/eras/timemachine';
-import { STORIES } from '../src/data/stories/war-1812';
+import { ROOM_SCENES, TALES } from '../src/data/eras/timemachine';
 import { inScene } from '../src/field3d/room/people';
 import { beatAt, gaitAt, lateOf, placeAt } from '../src/field3d/room/gait';
 import { doingAt } from '../src/field3d/room/heed';
 
+const STORIES = Object.fromEntries(await Promise.all(Object.entries(TALES).map(async ([id, read]) => [id, (await read()).STORIES[id]!] as const)));
 const scenes = await Promise.all(Object.keys(STORIES).map(async (id) => (await ROOM_SCENES[id]!())));
 
 describe.each(scenes.map((s) => [s.id, s] as const))('the stories of %s', (id, scene) => {
