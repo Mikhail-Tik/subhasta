@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { indexEra } from '../src/core/era';
 import { loadEra, openEra } from '../src/core/load';
-import { type Shelf, type ShelfName, BEAT_SHELVES, CHAPTER_SHELVES, SHELF_NAMES, SHELVES, cutCartridge, openLibrary, packLibrary, putGrounds, putShelf, splitGrounds } from '../src/core/shelves';
+import { type Shelf, type ShelfName, BEAT_SHELVES, CHAPTER_SHELVES, SHELF_FILE_BYTES, SHELF_NAMES, SHELVES, cutCartridge, joinShelf, openLibrary, packLibrary, pieceShelf, putGrounds, putShelf, splitGrounds } from '../src/core/shelves';
 import { readGrounds } from '../src/field3d/manifest';
 import { CARTRIDGES, EPOCHS, GROUNDS } from '../src/data/eras';
 import type { SynchronyCartridge } from '../src/types/chronoglobe';
@@ -63,8 +63,30 @@ describe.each(Object.entries(CARTRIDGES))('the cut of %s', (_, raw) => {
   });
 
   it('leaves no file heavier than 1000 KB', () => {
+    const bytes = (x: unknown): number => new TextEncoder().encode(JSON.stringify(x)).length / 1024;
     expect(JSON.stringify(core).length / 1024).toBeLessThan(1000);
-    for (const name of SHELF_NAMES) expect(JSON.stringify(shelves[name]).length / 1024, name).toBeLessThan(1000);
+    expect(bytes(core)).toBeLessThan(1000);
+    /* a shelf as the page's build writes it (the grid's shelf with the epoch, vite.config.ts): one file, or its pieces (D-55) */
+    for (const name of SHELF_NAMES) {
+      const shelf = { ...shelves[name], ...(name === 'synchrony' && EPOCHS[_] !== undefined ? { epoch: EPOCHS[_] } : {}) } as Record<string, unknown>;
+      for (const [k, piece] of pieceShelf(shelf).entries()) expect(bytes(piece), `${name} ${k + 1}`).toBeLessThan(1000);
+    }
+  });
+
+  it('cuts a shelf too heavy for one file into pieces that put back into the shelf, field for field and in its own order (D-55)', () => {
+    for (const name of SHELF_NAMES) {
+      const shelf = copy(shelves[name]) as Record<string, unknown>;
+      for (const limit of [SHELF_FILE_BYTES, 64 * 1024, 4 * 1024]) {
+        const pieces = copy(pieceShelf(shelf, limit)), back = joinShelf(pieces);
+        expect(back, `${name} by ${limit}`).toEqual(shelf);
+        expect(JSON.stringify(back), `${name} by ${limit}: the order`).toBe(JSON.stringify(shelf));
+        const one = (x: unknown): number => new TextEncoder().encode(JSON.stringify(x)).length;
+        if (pieces.length > 1) for (const piece of pieces) {
+          /* a piece over the limit holds one record alone */
+          if (one(piece) > limit) expect(Object.values(piece).map((v) => (Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.keys(v).length : 1)).reduce((a, b) => a + b, 0)).toBe(1);
+        }
+      }
+    }
   });
 
   it('opened by its core, reads its shelves when asked and then answers as the whole cartridge', async () => {

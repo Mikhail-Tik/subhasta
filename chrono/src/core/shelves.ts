@@ -58,6 +58,48 @@ const restore = (x: Record<string, unknown>, part: Part): void => {
 };
 export const SHELF_NAMES = Object.keys(SHELVES) as ShelfName[];
 
+/** A shelf's file is at most this many bytes of JSON (tools/measure.mjs holds every part beside the page to 1000 KB): a shelf that
+ *  outgrows it is written as several files, read together and put back by `joinShelf` (D-55: the grid's shelf of 1812 was 1067 KB
+ *  on 24 Dec, and every new scene adds to it). */
+export const SHELF_FILE_BYTES = 900 * 1024;
+type Unit = { key: string; sub: string | number | null; value: unknown; bytes: number };
+const bytesOf = (x: unknown): number => new TextEncoder().encode(JSON.stringify(x) ?? 'null').length;
+/** A shelf cut into pieces of at most `limit` bytes each, in its own order: its lists by their records, its maps by their keys, every
+ *  other field whole; a single record heavier than `limit` stands alone in a piece. One piece when the shelf fits. */
+export function pieceShelf(shelf: Record<string, unknown>, limit = SHELF_FILE_BYTES): Record<string, unknown>[] {
+  if (bytesOf(shelf) <= limit) return [shelf];
+  const units: Unit[] = [];
+  for (const [key, v] of Object.entries(shelf)) {
+    if (Array.isArray(v) && v.length) v.forEach((value, sub) => units.push({ key, sub, value, bytes: bytesOf(value) + 1 }));
+    else if (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length) for (const [sub, value] of Object.entries(v)) units.push({ key, sub, value, bytes: bytesOf(value) + bytesOf(sub) + 2 });
+    else units.push({ key, sub: null, value: v, bytes: bytesOf(v) });
+  }
+  const pieces: Record<string, unknown>[] = [];
+  let piece: Record<string, unknown> = {}, size = 2;
+  for (const u of units) {
+    if (size + (u.key in piece ? 0 : bytesOf(u.key) + 3) + u.bytes > limit && Object.keys(piece).length) { pieces.push(piece); piece = {}; size = 2; }
+    const head = u.key in piece ? 0 : bytesOf(u.key) + 3, at = shelf[u.key];
+    if (u.sub === null) piece[u.key] = u.value;
+    else if (Array.isArray(at)) ((piece[u.key] ??= []) as unknown[]).push(u.value);
+    else ((piece[u.key] ??= {}) as Record<string, unknown>)[u.sub] = u.value;
+    size += head + u.bytes;
+  }
+  if (Object.keys(piece).length) pieces.push(piece);
+  return pieces;
+}
+/** The pieces of a shelf put back into the shelf, field for field and in its own order (`pieceShelf`). */
+export function joinShelf(pieces: readonly Record<string, unknown>[]): Record<string, unknown> {
+  if (pieces.length === 1) return pieces[0]!;
+  const out: Record<string, unknown> = {};
+  for (const piece of pieces) for (const [key, v] of Object.entries(piece)) {
+    const at = out[key];
+    if (Array.isArray(v) && Array.isArray(at)) at.push(...v);
+    else if (v && typeof v === 'object' && !Array.isArray(v) && at && typeof at === 'object' && !Array.isArray(at)) Object.assign(at, v);
+    else out[key] = Array.isArray(v) ? [...v] : v && typeof v === 'object' ? { ...(v as object) } : v;
+  }
+  return out;
+}
+
 type Place = Pick<PlaceRef, 'name' | 'coord'>;
 /** A stop of a person's road as the inventory has it; read from the shelf it also says what he did there, and on what record. */
 export type StopEntry = Pick<PersonStop, 'from' | 'to'> & { place: Place } & Partial<Pick<PersonStop, 'what' | 'provenance'>>;

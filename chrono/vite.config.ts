@@ -63,7 +63,7 @@ function eras(): Plugin {
       runnerImport<typeof import('./src/globe/riverpack')>(src('./src/globe/riverpack.ts'), quiet),
       runnerImport<{ default: { source: string; unit: number; rivers: { r: number; c: number[] }[] } }>(src('./src/data/geo/rivers.json'), quiet),
     ]);
-    const files = new Map<string, string>(), eras: Record<string, { core: string; shelves: Record<string, string> }> = {};
+    const files = new Map<string, string>(), eras: Record<string, { core: string; shelves: Record<string, string | string[]> }> = {};
     const named = (stem: string, text: string): string => {
       const path = `${stem}.${createHash('sha256').update(new TextEncoder().encode(text)).digest('hex').slice(0, 10)}.json`;
       files.set(path, text);
@@ -89,7 +89,9 @@ function eras(): Plugin {
       /* the library of sources as two lines, not 400-odd pairs (≈ 6 KB of the first screen; core/load.ts opens it) */
       (core as unknown as { library: unknown }).library = shelves.packLibrary(core.library);
       const put = (name: string, data: unknown): string => named(`era/${id}/${name}`, JSON.stringify(data));
-      eras[id] = { core: put('core', core), shelves: Object.fromEntries(Object.entries(parts).map(([n, s]) => [n, put(n, s)])) };
+      /* a shelf heavier than one file is written as its pieces, read together (core/shelves.ts pieceShelf, D-55) */
+      const filed = (n: string, s: Record<string, unknown>): string | string[] => { const ps = shelves.pieceShelf(s); return ps.length === 1 ? put(n, s) : ps.map((q, k) => put(`${n}-${k + 1}`, q)); };
+      eras[id] = { core: put('core', core), shelves: Object.fromEntries(Object.entries(parts).map(([n, s]) => [n, filed(n, s as Record<string, unknown>)])) };
     }
     return { files, manifest: JSON.stringify({ default: list.DEFAULT_CARTRIDGE, routes: list.GROUND_ROUTES, bundles: list.GROUND_BUNDLES, eras, world }) };
   };
