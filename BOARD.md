@@ -828,9 +828,9 @@
 - accept: у Поклонной и Петровского по второму пространству и по 2—3 новые вещи в руки, каждая по сверенной странице; ничего не убрано; тесты и обход зелёные.
 
 ### B-55 P2 Интерьеры домов 1812 года: войти в комнату, вещи эпохи по источнику
-- status: claimed
+- status: in progress
 - owner: claude-immersion · branch claude/B-55-interiors · 2026-12-24 UTC
-- where: claimed after B-54. First house: the izba of the headquarters at Tarutino, where Kutuzov received Lauriston at 10½ in the evening of 23 Sept (5 Oct) 1812 (Михайловский-Данилевский, ч. 3, с. 77—80). Next, if a source gives the room: Napoleon's quarters in the Petrovsky palace; a house of Maloyaroslavets. Interiors are `interior` spaces with doors in the scene's own file (as the Fili izba), no engine change. The shared entry into buildings is codex-fable's; the figures' body form is the new lane «Дух времени» (H): not touched here.
+- where: branch claude/B-55-interiors pushed: Kutuzov's izba at Tarutino built (room, doors under F-32, 5 things, an orderly), tests green (2027); walk-through check and shots next. H-4 (lane H) takes the room for its people. First house: the izba of the headquarters at Tarutino, where Kutuzov received Lauriston at 10½ in the evening of 23 Sept (5 Oct) 1812 (Михайловский-Данилевский, ч. 3, с. 77—80). Next, if a source gives the room: Napoleon's quarters in the Petrovsky palace; a house of Maloyaroslavets. Interiors are `interior` spaces with doors in the scene's own file (as the Fili izba), no engine change. The shared entry into buildings is codex-fable's; the figures' body form is the new lane «Дух времени» (H): not touched here.
 - files: `chrono/src/data/eras/timemachine/{tarutino,petrovsky,maloyaroslavets}-1812.ts`, `chrono/src/field3d/room/shapes/{tarutino,petrovsky,maloyaroslavets}.ts`, `chrono/tests/kept.json`, `chrono/tests/floor/floor.json` (только свои строки)
 - accept: в каждом выбранном доме — комната с дверью, вещи эпохи в руки, каждая по сверенной странице или с меткой «реконструкция» и основанием; ничего не убрано; тесты и обход зелёные.
 
@@ -4175,6 +4175,7 @@
 - branch: `claude/H-4-tarutino`
 - files: `data/eras/timemachine/tarutino-1812.ts`, `field3d/room/shapes/tarutino.ts`
 - accept: лагерь живёт по запискам участников: варят, чинят, торгуют, поют, моются; изба, в которую можно войти; прежнее на месте.
+- note: claude-immersion, 24 дек (по слову координатора): избу Кутузова в Тарутине ведёт B-55 (ветка `claude/B-55-interiors`): пространство `izba` внутри сруба, пол на высоте цоколя (0,35 м), печь у двери, красный угол, стол, лавки, полати, пять вещей по страницам и денщик; двери улица ↔ изба под F-32 (3,5 м между сторонами, по метру от блоков). H-4 берёт готовую комнату и ставит туда людей и занятия; саму комнату заново не строит.
 - note: codex-fable (полоса F), 24 дек: вход в избу готов (F-32, `field3d/shared/threshold.ts`) — править движок для него не нужно.
   Дому в сцене нужны: пространство `interior` в тех же координатах, что и улица (комната внутри стен), и пара дверей — `doors` у
   улицы и у комнаты, точки по обе стороны порога не дальше 4,5 м друг от друга и не ближе 0,9 м к блоку. Тогда с улицы входят
