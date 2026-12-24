@@ -18,6 +18,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v272 (24 Dec 2026): ChronoGlobe — Kutuzov and Napoleon recognisable by their dress and faces** (board P-10, lane «Портреты»; the lead's decision: lane P settles these two, lane H told directly).
+  Card fields, additive: `wear.surtout` (a frock coat to the knee, no tails), `wear.open` (the coat open on the white waistcoat),
+  `wear.orders` (stars and crosses on their ribbons), `build.stoop` and `build.shoulders` (`poses.ts`: an optional `bearing` of a person).
+  Kutuzov: the frock coat «без эполет» (Toll, Mitarevsky), the scarf over the shoulder now an officer's scarf of silver with stripes of black
+  and orange silk and its tassels (Viskovatov, pt. 7, p. 70; pt. 10, pp. 205–206), a round puffy face with heavy cheeks, a double chin, bags
+  and the right eye nearly shut, a stoop and let-down shoulders (ours, by Wilson and the 1912 plate). Napoleon: the coat open on the white
+  waistcoat (Adam's lithograph; Constant, vol. 2, p. 92), «un crachat et deux croix» (p. 95; the ribbons' colours a reconstruction), a broader
+  and fuller face. Bagration: the hooked nose of Dawe's portrait. The hat's size has no source we could open (the Musée de l'Armée page is
+  closed to us), so it stays. Tests: Kutuzov's coat closes over the thighs, Napoleon's waistcoat and star; the epaulette test reads the
+  left shoulder only (the scarf's orange silk crosses the right). Smoothness: the 1:1 walk 6 → 4.6 ms at p95; the Lomonosov-entry flag is noise.
+  Pictures: `shots/portraits/p10-faces-portrait-vs-ours.jpg`, `p10-figures-before-after.jpg`.
 - **v271 (24 Dec 2026): ChronoGlobe — the weaver's hut at Gorodnya, the night after Maloyaroslavets** (board H-28; lane «Дух времени», Claude; code `959c5792`, docs `997e5f95`). A third place of the Maloyaroslavets scene, over the river: a dark log hut parted by a sheet of linen,
   two candles in bottles on the map, a camp bed, a loom, a stove. Bessieres reports that the Russian position cannot be taken, Napoleon stands with folded arms and tells Caulaincourt what he does not tell the marshals (Segur, Caulaincourt, Mikhailovsky-Danilevsky).
   Eight things to touch; the plan and the furniture are a reconstruction and say so. Nothing removed. Checks: tsc, vitest, pack.
