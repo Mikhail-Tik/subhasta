@@ -620,7 +620,7 @@ export const constituent1918: RoomScene = {
     { id: 'kron-a', space: 'hory', dress: 'sailor-1917', pose: 'talk', at: [15.4, 13.4], turn: 220, depth: -(GF + 0.3), palette: [0x1d2029, 0x1d2029, 0xe4e2da], height: 1.8,
       note: once('Кронштадтцы в углу хор ворчат: «Скоро ли, пора кончать».', 'Соколов: «Кое-кто из них, зевая, ворчит» (с. 68). Место наше. ' + SAILOR, at('sokolov1924', 'с. 68')) },
     { id: 'kron-b', space: 'hory', dress: 'sailor-1917', pose: 'stand', at: [16.0, 14.6], turn: 260, depth: -(GF + 0.6), palette: [0x1b1e26, 0x1b1e26, 0xe8e6df], height: 1.76,
-      note: once('«Терпение, товарищи. Ждите распоряжений».', 'Ответ в разговоре на хорах (Соколов, с. 68); кто его сказал, не названо. ' + SAILOR, at('sokolov1924', 'с. 68')) },
+      note: once('Кронштадтец отвечает ворчащему: «Терпение, товарищи. Ждите распоряжений».', 'Ответ в разговоре на хорах (Соколов, с. 68); кто его сказал, не названо. ' + SAILOR, at('sokolov1924', 'с. 68')) },
     /* the Catherine hall */
     { id: 'door-a', space: 'ekat', dress: 'sailor-1917', pose: 'stand', at: [-7.4, -11.7], turn: 10, palette: [0x1c1f26, 0x1c1f26, 0xe8e4da], height: 1.8,
       note: yes('Вооружённый матрос у дверей зала заседаний. ' + SAILOR, at('sokolov1924', 'с. 66')) },
