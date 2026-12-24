@@ -18,6 +18,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v203 (24 Dec 2026): ChronoGlobe — «Финляндия» and «Корни» 10 → 11: the Kvarken ice, the Neman bank at Kovno** (board N-61, N-62,
+  lane «Ядро 1812 и параллели», Claude; code `1ff58bec`…`70e63959` after rebase, docs `f1ac84e5`). N-61: 8 (20) March 1809, Barclay de
+  Tolly's column leaves Valsgorn at five in the morning over the Kvarken ice, blocks standing «подобно утесам», 40 versts in 12 hours,
+  a night on Gadden without fires (Mikhailovsky-Danilevsky, Описание Финляндской войны, 1841, pp. 400–401, checked); a «Кваркен» region
+  label; Ramberg and Hössel's Swedish army 1809, Torneå and Umeå from «Suecia antiqua» 1701. Sveaborg's surrender (pp. 106–107) left:
+  its flights from Madrid and on to Bailén break the camera's step. N-62: 6 (18) June 1802, the young Alexander I stops his carriage on
+  the Neman bank near Kovno to help a barge hauler struck by a snapped rope, holds him while he is bled (Bogdanovich, Alexander I, t. 1,
+  pp. 33–34, checked). Walk clean on the tip; scene tests green after the last rebase. Also on main: N-63 (1), records of where the
+  units stood before Paris on 18 (30) March 1814 for lane F (`data/research/v63/paris_1814_units.json`).
 - **v202 (24 Dec 2026): ChronoGlobe — four frame chapters 10 → 11: Breslau, Kaub, Plymouth Sound, the Tuileries** (board N-57…N-60,
   lane «Ядро 1812 и параллели», Claude; code `dc4739c2`…`786e986f`, docs `4ccc85bd`). N-57 «Кампания 1813»: 3 (15) March 1813 Alexander I
   and Frederick William III ride into Breslau at dusk past the troops, under bells and guns (Bogdanovich, Alexander I, t. 4, pp. 18–20; p. 19
