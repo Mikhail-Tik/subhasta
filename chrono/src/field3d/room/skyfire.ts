@@ -182,7 +182,8 @@ export function buildSkyfire(stands: Stand[], shared: { uTime: THREE.IUniform; u
     sun.uSun.value.copy(light.position).sub(light.target.position).normalize();
     sun.uSunColor.value.copy(light.color).multiplyScalar(light.intensity);
     const dark = 1 - smooth(-0.1, 0.12, sun.uSun.value.y), t = Number(shared.uTime.value);
-    sun.uDark.value = dark;
+    /* B-59: by day too the fire lights the bellies of its smoke some way up the column (Ségur, t. II, p. 55: «le colorait fortement») */
+    sun.uDark.value = Math.max(dark, DAY_GLARE * 0.6);
     /* a city's fire does not flicker as a candle does: it breathes */
     const breath = 0.9 + 0.06 * Math.sin(t * 0.9) + 0.04 * Math.sin(t * 2.3 + 1.1);
     glow.intensity = 1.1 * g.k * dark * breath;
