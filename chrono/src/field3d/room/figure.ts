@@ -298,17 +298,23 @@ export interface Face { jaw: number; nose: number; brow: number; long: number;
   /** the brows higher (+) or lower (−) (−1..1) and their thickness (1); a high round forehead (0..1); the ears' size (1) */
   browH?: number; browThick?: number; forehead?: number; ears?: number;
   /** the scars of a bullet through the head (Kutuzov: the left temple and by the right eye), 0..1 */
-  scar?: number }
+  scar?: number;
+  /** P-8: the brows' inner ends raised (+, a worried look) or drawn down (−, a frown), −1..1; one brow higher than the other, −1..1 */
+  browSlant?: number; browAsym?: number }
 /** one face among many, by a figure's seed: millimetres, no one's likeness */
 export const faceOf = (seed: number, old = 0, full = 0): Face => ({ jaw: 0.92 + 0.16 * own(seed + 1.1), nose: 0.76 + 0.58 * own(seed + 2.3), brow: 0.6 + 0.9 * own(seed + 3.7), long: 0.955 + 0.09 * own(seed + 5.9), old, full });
 /** The traits of someone without a portrait: each its own draw from the figure's seed, wide enough that no two of a crowd are alike, and
  *  each within what one meets on a street (P-3). */
 export function traitsOf(seed: number, old = 0, full = 0): Face {
   const r = (k: number): number => own(seed * 1.618 + k * 7.13), sym = (k: number): number => 2 * r(k) - 1;
-  return { ...faceOf(seed, old, full), wide: 0.95 + 0.1 * r(11), cheek: r(12) ** 1.6 * 0.8, jowl: old * r(13) * 0.7, chin2: full * r(14) * 0.6, chin: 0.7 * sym(15),
-    noseLen: 0.9 + 0.2 * r(16), hook: r(17) < 0.7 ? 0.5 * sym(18) : 0.3 + 0.6 * r(18), noseW: 0.85 + 0.35 * r(19), bulb: r(20) ** 2 * 0.8, lips: 0.75 + 0.5 * r(21),
-    mouth: 0.9 + 0.2 * r(22), eyeGap: 0.95 + 0.1 * r(23), eyeSize: 0.9 + 0.2 * r(24), lid: r(25) ** 1.5 * 0.6 + 0.3 * old, browH: 0.8 * sym(26),
-    browThick: 0.7 + 0.7 * r(27), forehead: r(28) * 0.7, ears: 0.9 + 0.22 * r(29) };
+  /* P-8: the ranges as wide as a street shows them, so that two of a crowd differ at a glance: the breadth and the length of the face,
+     the jaw, the nose, the mouth, the eyes; the lids and the brows give each face its own look, and no face is quite the same on both sides */
+  return { ...faceOf(seed, old, full), long: 0.93 + 0.13 * r(32), jaw: 0.87 + 0.25 * r(33), wide: 0.91 + 0.17 * r(11), cheek: r(12) ** 1.6 * 0.8,
+    jowl: old * r(13) * 0.7, chin2: full * r(14) * 0.6, chin: 0.75 * sym(15),
+    noseLen: 0.85 + 0.32 * r(16), hook: r(17) < 0.7 ? 0.55 * sym(18) : 0.3 + 0.6 * r(18), noseW: 0.82 + 0.4 * r(19), bulb: r(20) ** 2 * 0.85, lips: 0.72 + 0.56 * r(21),
+    mouth: 0.86 + 0.28 * r(22), eyeGap: 0.93 + 0.15 * r(23), eyeSize: 0.86 + 0.26 * r(24), lid: Math.min(0.95, r(25) ** 1.5 * 0.62 + 0.3 * old), browH: 0.85 * sym(26),
+    browThick: 0.65 + 0.8 * r(27), forehead: r(28) * 0.75, ears: 0.88 + 0.26 * r(29), squint: [0.12 * r(30) ** 2, 0.12 * r(31) ** 2],
+    browSlant: 0.9 * sym(34), browAsym: 0.6 * sym(35) * r(36) };
 }
 
 /** a point of the head (or `off` metres over it) at a height and a direction about it */
@@ -390,6 +396,9 @@ export function head(face: Face, skin: THREE.Color, hair: THREE.Color, fine = fa
       mul([0.74, 0.62, 0.58], front * 0.75 * face.old * bell(ax, 0.017 + Math.max(0, -0.034 - y) * 0.42, 0.004) * smooth(-0.03, -0.038, y) * smooth(-0.074, -0.062, y));
       mul([0.78, 0.66, 0.66], front * 0.6 * face.old * both(y, -0.0125, 0.004, ax, 0.031, 0.013));
       mul([0.98, 1.05, 1.08], 0.5 * face.old);
+      /* P-8: the lines across the brow and at the outer corners of the eyes */
+      mul([0.8, 0.7, 0.67], front * 0.6 * face.old * (bell(y, 0.043, 0.003) + 0.8 * bell(y, 0.058, 0.003)) * smooth(0.054, 0.03, ax));
+      mul([0.82, 0.72, 0.7], front * 0.5 * face.old * bell(ax, 0.06 * (face.eyeGap ?? 1), 0.006) * bell(y, 0.002, 0.006));
     }
     /* the scars of a bullet: by the right eye's outer corner and at the left temple */
     if (face.scar) {
@@ -426,7 +435,8 @@ export function brows(face: Face, seed: number): THREE.BufferGeometry[] {
   for (const side of [-1, 1]) out.push(surface(10, 2, (u, v) => {
     /* from the nose's root out to the temple: higher in its middle third, thinning at the ends */
     const x = side * (0.013 + 0.039 * u) * eg, arch = 0.0035 * Math.sin(Math.PI * Math.min(1, u * 1.25)), w = (0.0016 + 0.0021 * bt) * (1 - 0.6 * u ** 2) * (0.6 + 0.4 * Math.sin(Math.PI * Math.min(1, u * 3)));
-    const y = 0.0205 + bh + arch - 0.002 * u + (v - 0.5) * 2 * w;
+    /* P-8: the inner end raised or drawn down; one brow a little higher than the other */
+    const y = 0.0205 + bh + arch - 0.002 * u + 0.0024 * (face.browSlant ?? 0) * (1 - u) ** 1.5 + side * 0.0011 * (face.browAsym ?? 0) + (v - 0.5) * 2 * w;
     let lo = -Math.PI / 2, hi = 0;
     for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; if (headAt(y, Math.cos(m), Math.sin(m), face)[0] < Math.abs(x)) lo = m; else hi = m; }
     const m = (lo + hi) / 2, p = headAt(y, side * Math.cos(m), Math.sin(m), face, 0.0006 + 0.0012 * bt * Math.sin(Math.PI * v));
@@ -503,12 +513,12 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     /* P-8: |c| rounded at the middle of the brow, so that no term of the line breaks there into a V */
     const front = smooth(0.35, -0.9, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, bw = o.burnW ?? 0, ac = Math.sqrt(c * c + 0.006);
     /* P-8: the hair comes down before the ear in a curve, not a square notch under the temple */
-    const burn = cut === 'short' ? (0.03 + 0.05 * whisker) * Math.exp(-(Math.abs((s + 0.14 + 0.1 * whisker + 0.08 * bw) / (0.14 + 0.07 * whisker + 0.09 * bw)) ** 2.4)) * smooth(0.5 - 0.15 * bw, 0.9 - 0.1 * bw, ac) : 0;
+    const burn = cut === 'short' || whisker > 0 ? ((cut === 'short' ? 0.03 : 0) + 0.05 * whisker) * Math.exp(-(Math.abs((s + 0.14 + 0.1 * whisker + 0.08 * bw) / (0.14 + 0.07 * whisker + 0.09 * bw)) ** 2.4)) * smooth(0.5 - 0.15 * bw, 0.9 - 0.1 * bw, ac) : 0;
     /* a lock forward over the brow: its ends uneven */
-    const lock = fringe * (0.026 + 0.0035 * Math.sin(c * 31 + seed * 3) + 0.002 * Math.sin(c * 57 + seed)) * Math.exp(-((c / 0.42) ** 2)) * front;
+    const lock = fringe * (0.015 + 0.0025 * Math.sin(c * 31 + seed * 3) + 0.0015 * Math.sin(c * 57 + seed)) * Math.exp(-((c / 0.6) ** 2)) * front;
     const smoothLine = 1 - Math.min(1, o.centre ?? 0);
-    return 0.012 + (0.05 + (0.012 * bell(ac, 0.62, 0.2) - 0.004 * Math.sin(c * 9 + seed)) * smoothLine + (1 - smoothLine) * (0.008 - 0.03 * ac ** 2)) * front + (nape - 0.012) * back - burn
-      + (o.bald ?? 0) * (0.02 + 0.026 * bell(ac, 0.5, 0.3)) * front + 0.022 * (o.temple ?? 0) * (bell(ac, 0.45, 0.2) + 0.35 * bell(ac, 0, 0.3)) * front
+    return 0.012 + (0.05 + (0.012 * bell(ac, 0.68, 0.15) - 0.003 * Math.sin(c * 9 + seed)) * smoothLine + (1 - smoothLine) * (0.008 - 0.03 * ac ** 2)) * front + (nape - 0.012) * back - burn
+      + (o.bald ?? 0) * (0.02 + 0.026 * bell(ac, 0.5, 0.3)) * front + 0.02 * (o.temple ?? 0) * (bell(ac, 0.6, 0.18) + 0.3 * bell(ac, 0, 0.35)) * front
       - lock - 0.03 * (o.nape ?? 0) * bell(s, 0.05, 0.4) * smooth(0.55, 0.85, ac)
       /* round a bald crown the hair is left low over the ears and brought forward over the temples */
       - crown * 0.042 * front * smooth(0.5, 0.8, ac)
@@ -523,7 +533,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   /* P-8: more columns round the head, and twice as many over the face as over the back (as the head's own skin has them), so that
      the line at the brow, the temples and before the ears runs without steps */
   const hairTurn = (u: number): number => { const a = u * 2; return a < 1 ? 0.5 + a * 0.5 + 0.052 * Math.sin(a * TAU) : (a - 1) * 0.5; };
-  const out = [surface(fine ? 60 : 40, fine ? 16 : 12, (u, v) => {
+  const out = [surface(fine ? 60 : 44, fine ? 16 : 11, (u, v) => {
     const t = hairTurn(u), [c, s] = round(t), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * v ** 1.45 : hi - 0.003 * (1 - v);
     /* thick on the crown, thinning to nothing at its lines; where there is no hair the surface lies under the skin */
     /* P-8: the hair comes out of the skin over a wider band, so that its edge lies close to the skin and is not a cliff */
@@ -531,12 +541,14 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     /* the parting thins the hair along its line, but does not cut a notch into the hairline over the brow */
     const parted = (1 - 0.55 * Math.abs(o.part ?? 0) * bell(c, 0.32 * Math.sign(o.part ?? 1), 0.035) * smooth(0, 0.06, y) * smooth(0.3, -0.2, s) * smooth(low + 0.01, low + 0.035, y))
       * (1 - 0.6 * (o.centre ?? 0) * bell(c, 0, 0.03) * smooth(0.02, 0.07, y) * smooth(0.3, -0.2, s));
-    const p = headAt(y, c, s, face, -0.002 + (thick * k * (1 + 0.14 * strand(t * TAU, y)) + 0.007 * curl * k * curls(t * TAU, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
+    /* P-8: where hair grows its first row lies just over the skin, so the line of the hair is the surface's own smooth edge and not
+       the jagged meeting of two meshes; where none grows the surface lies under the skin */
+    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + (thick * k * (1 + 0.14 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.007 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
     return [p[0], p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown), p[2] - fwd];
   /* P-8: at its very line the hair is thinner and the skin shows through it: a little lighter there, not a dark rim */
-  }, (u, v) => (0.86 + 0.24 * strand(hairTurn(u) * TAU, v * 0.1) + 0.2 * curl * curls(hairTurn(u) * TAU, v * 0.1)) * (0.84 + 0.16 * v + 0.22 * (1 - smooth(0, 0.14, v))))];
+  }, (u, v) => (0.84 + 0.3 * strand(hairTurn(u) * TAU, v * 0.1) + 0.06 * Math.sin(hairTurn(u) * TAU * 97 + seed * 3) + 0.2 * curl * curls(hairTurn(u) * TAU, v * 0.1)) * (0.84 + 0.16 * v + 0.22 * (1 - smooth(0, 0.14, v))))];
   if (cut === 'bun') out.push(new THREE.SphereGeometry(0.042, 14, 10).scale(1.1, 0.9, 0.85).translate(0, 0.012, 0.118));
   return out;
 }
