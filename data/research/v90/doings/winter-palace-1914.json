@@ -1,0 +1,126 @@
+{
+  "scene": "winter-palace-1914",
+  "doings": [
+    {
+      "id": "winter-palace-1914-d1",
+      "what": "При молитве о даровании победы все в зале — царь, императрица, великие княжны, свита, офицеры, дамы — опускаются на колени",
+      "act": "kneel",
+      "who": [
+        "maria",
+        "anastasia",
+        "fredericks",
+        "wp14-officer-a",
+        "wp14-officer-c",
+        "wp14-dama-a",
+        "wp14-dama-b",
+        "spalaykovich"
+      ],
+      "with": [
+        "wp14-pop-a",
+        "wp14-pop-b"
+      ],
+      "holds": "ikona",
+      "loop": false,
+      "source": {
+        "sourceId": "slova1914",
+        "citationDetail": "с. 13—14 (л. 18—19 копии)",
+        "certainty": "V"
+      },
+      "reconstructed": false,
+      "note": "Отчёт «Высочайший выход»: «При чтении положенной молитвы о ниспослании победы… Государь Император, Государыня Императрица, Высочайшие Особы и все присутствовавшие опустились на колени». После богослужения их величества «приложились ко кресту и чудотворным образам Спасителя и Казанской Божией Матери». Выбраны стоящие фигуры; молящиеся (olga, tatiana, wp14-officer-b) встают на колени вместе со всеми."
+    },
+    {
+      "id": "winter-palace-1914-d2",
+      "what": "Царь подходит к аналою, поднимает правую руку к поднесённому Евангелию и медленно, тихо говорит клятву",
+      "act": "talk",
+      "who": [
+        "nicholas-ii"
+      ],
+      "with": [
+        "vasiliev",
+        "wp14-officer-a",
+        "wp14-officer-c"
+      ],
+      "holds": "evangelie",
+      "loop": false,
+      "says": "«Я… не заключу мира до тех пор, пока последний неприятельский воин не уйдёт с земли Нашей»",
+      "source": {
+        "sourceId": "slova1914",
+        "citationDetail": "с. 14 (л. 19 копии)",
+        "certainty": "V"
+      },
+      "reconstructed": false,
+      "note": "Слова — по отчёту (с. 14). Жест — Палеолог: царь «raised his right hand toward the gospel held out to him… In a slow, low voice which dwelt on every word» (англ., т. 1, с. 51). Кто держал Евангелие, Палеолог не называет — в сцене это о. Васильев (её допущение). Порядок у источников расходится: по отчёту манифест прочитан до молебна, у Палеолога — после последней молитвы."
+    },
+    {
+      "id": "winter-palace-1914-d3",
+      "what": "Зал отвечает громовым «ура», которое не смолкает почти десять минут; его подхватывает толпа на набережной",
+      "act": "shout",
+      "who": [
+        "wp14-officer-a",
+        "wp14-officer-b",
+        "wp14-officer-c",
+        "wp14-dama-a",
+        "wp14-dama-b",
+        "spalaykovich"
+      ],
+      "loop": true,
+      "says": "«Ура!»",
+      "source": {
+        "sourceId": "slova1914",
+        "citationDetail": "с. 14 (л. 19 копии)",
+        "certainty": "V"
+      },
+      "reconstructed": false,
+      "note": "Отчёт: слова царя «были встречены громовым, единодушным, долго несмолкаемым „ура“ всех присутствовавших». Палеолог: «For nearly ten minutes there was a frantic tumult in the gallery and it was soon intensified by the cheers of the crowd massed along the Neva» (англ., т. 1, с. 51)."
+    },
+    {
+      "id": "winter-palace-1914-d4",
+      "what": "Великий князь Николай Николаевич стремительно бросается к Палеологу и обнимает его так, что едва не раздавил; зал кричит «Vive la France!»",
+      "act": "embrace",
+      "who": [
+        "nikolai-nikolaevich"
+      ],
+      "with": [
+        "paleolog"
+      ],
+      "loop": false,
+      "says": "«Vive la France!… Vive la France!…»",
+      "source": {
+        "sourceId": "paleo1925",
+        "citationDetail": "т. 1, с. 51",
+        "certainty": "V"
+      },
+      "reconstructed": false,
+      "note": "Палеолог: «Suddenly the Grand Duke Nicholas… hurled himself upon me with his usual impetuosity and embraced me till I was half crushed. At this the cheers redoubled…» Новое слово словаря act: embrace — обнять. После этого Палеолог с трудом пробирается к дверям за государями."
+    },
+    {
+      "id": "winter-palace-1914-d5",
+      "what": "Когда царь с императрицей выходят на балкон, вся площадь опускается на колени, флаги склоняются, звучит «Боже, Царя храни»",
+      "act": "kneel",
+      "who": [
+        "wp14-khorugv",
+        "wp14-rabochiy",
+        "wp14-kupchikha",
+        "wp14-zapasnoy",
+        "wp14-student",
+        "wp14-chitatel",
+        "wp14-portret"
+      ],
+      "with": [
+        "nicholas-ii",
+        "alexandra"
+      ],
+      "holds": "khorugv",
+      "loop": false,
+      "says": "«Боже, Царя храни…»",
+      "source": {
+        "sourceId": "slova1914",
+        "citationDetail": "с. 15 (л. 20 копии)",
+        "certainty": "V"
+      },
+      "reconstructed": false,
+      "note": "Отчёт: «Когда их Величества вышли на балкон, весь народ опустился на колени; национальные флаги склонились и пение гимна „Боже, Царя Храни“ и громовое „ура“ огласили площадь»; царь и царица отвечали «наклонением головы». Палеолог: «The entire crowd at once knelt and sang the Russian national anthem» (англ., т. 1, с. 52). Это позже часа сцены, после выхода из зала; холды: хоругвь склоняет хоругвеносец."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "scene": "portsmouth-1905",
+  "doings": [
+    {
+      "id": "portsmouth-1905-d1",
+      "what": "Комура подписывает японские экземпляры и для каждой подписи берёт со стола новое перо",
+      "act": "write",
+      "who": [
+        "komura"
+      ],
+      "with": [
+        "sato"
+      ],
+      "holds": "pero",
+      "at": "15:47",
+      "loop": true,
+      "source": {
+        "sourceId": "korostovetz1920",
+        "citationDetail": "с. 125 (л. 140 копии)",
+        "certainty": "V"
+      },
+      "reconstructed": false,
+      "note": "Коростовец: Комура «took one of the pens lying on the table. He took a new pen every time he signed his name»; Сато подавал японские экземпляры. Каждый уполномоченный расписался двенадцать раз: по четыре раза на договоре, на дополнительных статьях и на протоколе, — отсюда loop. Время подписания — The Sun (3:47 P.M., в заглавии статьи)."
+    },
+    {
+      "id": "portsmouth-1905-d2",
+      "what": "Такахира подписывает пером, которое достаёт из собственного кармана",
+      "act": "write",
+      "who": [
+        "takahira"
+      ],
+      "holds": "своё перо",
+      "loop": true,
+      "source": {
+        "sourceId": "korostovetz1920",
+        "citationDetail": "с. 125 (л. 140 копии)",
+        "certainty": "V"
+      },
+      "reconstructed": false,
+      "note": "Коростовец: «Takahira took a pen out of his own pocket». Двенадцать подписей, как у всех уполномоченных (там же)."
+    },
+    {
+      "id": "portsmouth-1905-d3",
+      "what": "Когда подписи кончены, Розен встаёт, твёрдым голосом говорит короткую речь и протягивает через стол руку Комуре и Такахире; Комура улыбается и кланяется",
+      "act": "talk",
+      "who": [
+        "rosen"
+      ],
+      "with": [
+        "komura",
+        "takahira"
+      ],
+      "loop": false,
+      "says": "«I shake the hand of an old friend»",
+      "source": {
+        "sourceId": "korostovetz1920",
+        "citationDetail": "с. 125—126 (л. 140—141 копии)",
+        "certainty": "V"
+      },
+      "reconstructed": false,
+      "note": "Коростовец: «Then Baron Rosen got up…»; речь «in a firm, distinct voice; then he stretched out his hand across the table to Baron Komura and to Takahira… Komura smiled and bowed. His example was followed by Witte». Потом Комура встаёт и отвечает «in rather a dull voice». Для Комуры здесь — bow после рукопожатия; Витте повторяет жест Розена."
+    },
+    {
+      "id": "portsmouth-1905-d4",
+      "what": "Матрос-сигнальщик при первых подписях взмахивает красным флагом батарее — гремит салют, гудят фабрики, звонят колокола",
+      "act": "hold",
+      "who": [
+        "signalman"
+      ],
+      "with": [
+        "gunner"
+      ],
+      "holds": "flag",
+      "at": "15:47",
+      "loop": false,
+      "source": {
+        "sourceId": "sun1905",
+        "citationDetail": "с. 1",
+        "certainty": "V"
+      },
+      "reconstructed": false,
+      "note": "The Sun: знак батарее подаёт матрос красным флагом (по подписи предмета flag в сцене, сверено по снимку полосы). Коростовец: «At the beginning of the signatures the guns boomed. At the same time the whistles went off at the factories, and the church bells were rung at Kitterey» (с. 125). Слово act: hold — держит и один раз взмахивает; можно завести отдельное слово signal."
+    },
+    {
+      "id": "portsmouth-1905-d5",
+      "what": "Пока уполномоченные в соседней комнате, гости толпятся у стола, где секретари прикладывают печати, и разбирают на память ручки, сургуч и карандаши; японский атташе уносит большую чернильницу — общий смех",
+      "act": "carry",
+      "who": [
+        "takeshita"
+      ],
+      "with": [
+        "korostovetz",
+        "rusin",
+        "nabokov"
+      ],
+      "holds": "pero",
+      "loop": false,
+      "source": {
+        "sourceId": "korostovetz1920",
+        "citationDetail": "с. 126 (л. 141 копии)",
+        "certainty": "V"
+      },
+      "reconstructed": true,
+      "note": "Коростовец: «The Russians and Japanese divided amongst themselves all the writing materials… in memory of the signing of the Treaty. One of the Japanese Attaches took the large inkstand, causing a general uproar of laughter». Какой атташе, не сказано: что это Такэсита (морской агент миссии), — наш домысел. Это через несколько минут после подписания, когда Витте и Комура ушли в соседнюю комнату; смеются все, кто стоит у стола."
+    }
+  ]
+}
