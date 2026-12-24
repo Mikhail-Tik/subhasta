@@ -54,6 +54,8 @@ REGIONS = [
      'stands': {'smolensk': P('Смоленская губерния', 55.07, 33.25), 'moscow': P('Тамбов', 52.7213, 41.4523), 'berezina': P('Смоленская губерния', 55.07, 33.25)}},
     {'id': 'europe', 'name': 'Европа', 'kind': 'abroad', 'place': P('Париж', 48.8566, 2.3522),
      'stands': {'neman': P('Вилковишки', 54.6517, 23.0322, 'Вилкавишкис'), 'berezina': P('Молодечно', 54.31, 26.85)}},
+    # the open sea (lane N, N-72: Krusenstern's Nadezhda at the equator, 1803): a voice from a ship stands where the ship was
+    {'id': 'ocean', 'name': 'Океан', 'kind': 'abroad', 'place': P('Атлантика, экватор', 0.0, -24.333), 'stands': {}},
     # Asia (asked by lane N for Raffles at Semarang, 1812): stays off the globe until it has a confirmed voice
     {'id': 'asia', 'name': 'Азия', 'kind': 'abroad', 'place': P('Калькутта', 22.5726, 88.3639), 'stands': {}},
 ]

@@ -465,5 +465,20 @@
     }
    }
   ]
+ },
+ {
+  "id": "ocean",
+  "name": "Океан",
+  "kind": "abroad",
+  "place": {
+   "name": "Атлантика, экватор",
+   "coord": {
+    "lat": 0.0,
+    "lng": -24.333
+   }
+  },
+  "activeIn": [
+   "roots"
+  ]
  }
 ]
