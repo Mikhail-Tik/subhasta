@@ -135,6 +135,18 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
   return all;
 }
 
+/** How the crowd of a scene lives (company.ts): one for the bones and for the breath. */
+const lived = new WeakMap<object, Company>();
+export function companyOf(data: Peopled): Company {
+  let c = data.clutter && lived.get(data.clutter);
+  if (!c) {
+    const { souls, makes } = throngOf(data);
+    c = buildCompany(data, souls, makes, { cold: furry(data), spaceOf: (s) => spaceAt(data.spaces, s.x, s.y + 1, s.z) });
+    if (data.clutter) lived.set(data.clutter, c);
+  }
+  return c;
+}
+
 /** where one of the crowd breathes out: the height of the mouth over the feet (m) */
 export const mouthOf = (s: Pick<Soul, 'tall' | 'sit'>): number => (1.557 - (s.sit ? SEAT : 0)) * s.tall;
 
@@ -392,8 +404,7 @@ export function between(a: Float32Array, b: Float32Array, k: number, to: Float32
   for (let j = 120; j < 126; j++) to[o + j] = a[j]! + (b[j]! - a[j]!) * k;
 }
 export function bookOf(data: Peopled, slots: number): Book {
-  const { souls, makes } = throngOf(data), count = souls.length, nearby = 2 * Math.ceil(slots / 2);
-  const company = buildCompany(data, souls, makes, { cold: furry(data), spaceOf: (s) => spaceAt(data.spaces, s.x, s.y + 1, s.z) });
+  const company = companyOf(data), souls = company.souls, count = souls.length, nearby = 2 * Math.ceil(slots / 2);
   const wide = 32 * WIDE, high = Math.ceil((nearby + 2 * count) / WIDE), leaf = new Float32Array(4 * wide * high), texture = new THREE.DataTexture(leaf, wide, high, THREE.RGBAFormat, THREE.FloatType);
   texture.minFilter = texture.magFilter = THREE.NearestFilter; texture.generateMipmaps = false; texture.needsUpdate = true;
   /* neighbours on the ground lie side by side in the book: what changes together is sent together */
@@ -449,7 +460,7 @@ export interface Throng {
 }
 
 export function buildThrong(data: Peopled): Throng | null {
-  const { souls, makes } = throngOf(data);
+  const { makes } = throngOf(data), { souls } = companyOf(data);
   if (!souls.length) return null;
   const year = yearOf(data), people = makes.map((m) => made(m, year)), uT = { value: 0 }, count = souls.length, slots = Math.min(count, FULL + HALF), book = bookOf(data, slots);
   const group = new THREE.Group(); group.name = 'Толпа';
@@ -583,7 +594,7 @@ ${SCARF}`)(shader);
     book.near(picked.map((p, k) => ({ i: p.i, quick: k < FULL && p.d < NEAR })), some);
     shown += some.length * mid.many + others.length * far.many;
   };
-  place(undefined);
+  place(undefined); book.update(0);
   const counted = near.onBeforeRender.bind(near) as (...a: unknown[]) => void;
   near.onBeforeRender = (...a: unknown[]) => { book.whole(a[0] as THREE.WebGLRenderer); counted(...a); };
   mid.mesh.onBeforeRender = far.mesh.onBeforeRender = (renderer) => book.whole(renderer);

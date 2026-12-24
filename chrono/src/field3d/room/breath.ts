@@ -12,7 +12,7 @@ import type { DayWeather } from './weather';
 import { inScene, MAX_FIGURES } from './people';
 import { habit, placeAt } from './gait';
 import { alive, muzzleAt, PAW, pawing, pawPhase, pawSide } from './horse';
-import { mouthOf, throngOf, type Peopled } from './throng';
+import { companyOf, type Peopled } from './throng';
 import { PUFF_GLSL, puffTile } from '../shared/puffs';
 import { wh } from './wind';
 
@@ -56,11 +56,11 @@ export function mouthsOf(data: Peopled): Mouth[] {
       out.push({ kind: 'horse', at: (t) => muzzleAt(x, z, turn, s, y, t), goes: true, period: 4.6 + 1.6 * wh(x * 1.7 + 3, z * 2.3 + 1), phase: wh(z * 1.1 + 5, x * 3.7 + 2), size: 1.7 * s });
     }
   }
-  for (const s of throngOf(data).souls) {
-    if (indoors(data.spaces, s.x, s.y + 1, s.z)) continue;
-    const dx = -Math.sin(s.turn), dz = -Math.cos(s.turn), p = { x: s.x + dx * 0.13 * s.tall, y: s.y + mouthOf(s), z: s.z + dz * 0.13 * s.tall, dx, dz };
-    out.push({ kind: 'crowd', at: () => p, goes: false, period: 3.6 + 1.5 * wh(s.x * 1.7 + 3, s.z * 2.3 + 1), phase: wh(s.z * 1.1 + 5, s.x * 3.7 + 2), size: 1.05 });
-  }
+  const company = companyOf(data);
+  company.souls.forEach((s, i) => {
+    if (indoors(data.spaces, s.x, s.y + 1, s.z)) return;
+    out.push({ kind: 'crowd', at: (t) => company.mouth(i, t), goes: false, period: 3.6 + 1.5 * wh(s.x * 1.7 + 3, s.z * 2.3 + 1), phase: wh(s.z * 1.1 + 5, s.x * 3.7 + 2), size: 1.05 });
+  });
   return out;
 }
 
@@ -214,7 +214,7 @@ export function buildBreath(data: Peopled & Pick<RoomScene, 'fabric'>, day: DayW
   pawing.value = 1;
   const mesh = new THREE.Mesh(g, material);
   mesh.name = 'Пар дыхания'; mesh.frustumCulled = false; mesh.renderOrder = 7;
-  const walls = wallsOf(data.fabric.parts), sun = new THREE.Vector3(0, 1, 0), moving = mouths.map((m, j) => ({ m, j })).filter(({ m }) => m.goes);
+  const walls = wallsOf(data.fabric.parts), sun = new THREE.Vector3(0, 1, 0), moving = mouths.map((m, j) => ({ m, j })).filter(({ m }) => m.goes), standing = mouths.map((m, j) => ({ m, j, drawn: NaN })).filter(({ m }) => m.kind === 'crowd');
   aAt.setUsage(THREE.DynamicDrawUsage); aWay.setUsage(THREE.DynamicDrawUsage);
   return {
     mesh,
@@ -239,7 +239,16 @@ export function buildBreath(data: Peopled & Pick<RoomScene, 'fabric'>, day: DayW
           way[(o + q) * 4] = p.dx - p.dz * side * 3; way[(o + q) * 4 + 1] = p.dz + p.dx * side * 3;
         }
       }
-      if (moving.length) { aAt.needsUpdate = true; aWay.needsUpdate = true; }
+      /* one of the crowd breathes out the way the head is turned: reckoned once for each breath */
+      let anew = moving.length > 0;
+      for (const s of standing) {
+        const { m, j } = s, drawn = Math.floor(t / m.period + m.phase);
+        if (drawn === s.drawn) continue;
+        s.drawn = drawn; anew = true;
+        const o = first[j]!, p = m.at((drawn - m.phase) * m.period + OUT / 2);
+        for (let q = o; q < o + PUFFS.crowd; q++) { at[q * 4] = p.x; at[q * 4 + 1] = p.y; at[q * 4 + 2] = p.z; way[q * 4] = p.dx; way[q * 4 + 1] = p.dz; }
+      }
+      if (anew) { aAt.needsUpdate = true; aWay.needsUpdate = true; }
     },
     dispose() { pawing.value = 0; mesh.removeFromParent(); g.dispose(); material.dispose(); puffTile().dispose(); },
   };
