@@ -20,7 +20,7 @@
 .rm-mark{position:absolute;left:0;top:0;min-height:30px;padding:4px 9px;border:var(--hair);border-radius:2px;background:var(--glass);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--parch);font:500 12px/1.2 var(--sans,system-ui);white-space:nowrap;
   cursor:pointer;translate:-50% -130%;transition:border-color .2s}
-.rm-mark:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:rgba(242,236,225,.5)}
+.rm-mark:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:calc(14px + var(--lift,0px));background:rgba(242,236,225,.5)}
 .rm-mark:hover,.rm-mark:focus-visible{border-color:var(--gold);outline:none}
 .rm[data-lens=history] .rm-mark{border-color:rgba(212,175,55,.55)}
 .rm[data-lens=science] .rm-mark{border-color:rgba(127,166,201,.6)}

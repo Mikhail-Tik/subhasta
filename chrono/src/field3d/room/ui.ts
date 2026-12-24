@@ -155,6 +155,8 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   /* the item's mark: a small caption over the thing, shown under its lens or when pointed at */
   const marks = el('div', 'rm-marks');
   const markOf = new Map<string, HTMLButtonElement>();
+  /** each caption's measured width and height, read while it is shown (U-16: the captions that would lie on each other) */
+  const size = new Map<string, [number, number]>();
   for (const item of scene.items) {
     const m = button('rm-mark', item.name, `${item.name}: взять в руки`, () => ops.take(item.id));
     m.dataset.item = item.id;
@@ -260,7 +262,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     b.dataset.near = n.id;
     b.hidden = true;
     nearLayer.append(b);
-    return { b, at: '' };
+    return { b, at: '', w: 0, h: 0 };
   });
   /* V-1: the song of the scene while it is heard: its words, who sings, and that it is made from notes; a touch opens its card */
   const sung = button('rm-song', '', '', () => open('song'));
@@ -534,6 +536,22 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
         shieldAge = 15;
       }
       const under = (x: number, y: number) => shields.some((r) => x >= r.l && x <= r.r && y >= r.t && y <= r.b);
+      /* U-16: two captions over things that lie side by side (the spyglass and the watch on Napoleon's table) printed one over the
+         other; the nearer to the bottom of the screen keeps its place, the next one stands a row above it on a longer stem */
+      const placed: { l: number; r: number; y: number }[] = [];
+      const lifted = new Map<string, number>();
+      const labels = [...markOf].filter(([id]) => { const p = points.get(id); return !!p?.visible && !held && (id === hover || (p?.glow ?? 0) >= 1); })
+        .sort(([a], [b]) => points.get(b)!.y - points.get(a)!.y);
+      for (const [id, m] of labels) {
+        const p = points.get(id)!;
+        if (!size.has(id) && !m.hidden && !m.dataset.dot && m.offsetWidth) size.set(id, [m.offsetWidth, m.offsetHeight]);
+        const [w, h] = size.get(id) ?? [m.textContent!.length * 7 + 20, 30];
+        const row = h + 4;
+        let lift = 0;
+        while (lift < row * 3 && placed.some((o) => p.x + w / 2 > o.l && p.x - w / 2 < o.r && Math.abs(p.y - lift - o.y) < row)) lift += row;
+        placed.push({ l: p.x - w / 2, r: p.x + w / 2, y: p.y - lift });
+        lifted.set(id, lift);
+      }
       for (const [id, m] of markOf) {
         const p = points.get(id);
         const label = !!p?.visible && !held && (id === hover || (p?.glow ?? 0) >= 1);
@@ -542,7 +560,9 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
         const dot = !label && !!(p?.seen ?? p?.visible) && !held && !current.looked.includes(id) && !under(p!.x, p!.y);
         m.hidden = !label && !dot;
         if (dot) m.dataset.dot = ''; else delete m.dataset.dot;
-        if (label || dot) m.style.transform = `translate(${p!.x.toFixed(1)}px,${p!.y.toFixed(1)}px)`;
+        const lift = label ? lifted.get(id) ?? 0 : 0;
+        if (label || dot) m.style.transform = `translate(${p!.x.toFixed(1)}px,${(p!.y - lift).toFixed(1)}px)`;
+        if (lift) m.style.setProperty('--lift', `${lift}px`); else m.style.removeProperty('--lift');
       }
     },
     /** 2.9: the glass raised (what it shows) or lowered (null) */
@@ -597,13 +617,22 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     },
     /** where each neighbour stands in the picture this frame, in the order they were given; null — not in the picture */
     nearby(points: ({ x: number; y: number } | null)[]) {
-      nearMarks.forEach((m, i) => {
-        const p = points[i] ?? null;
+      /* U-16: two neighbours in nearly the same direction (Fili and the Poklonnaya Gora from the Petrovsky palace) printed one over
+         the other; the nearer keeps its place on the horizon, the farther stands a row above it (both stay, both can be pressed) */
+      const placed: { l: number; r: number; y: number }[] = [];
+      const order = nearMarks.map((_, i) => i).sort((a, b) => near[a]!.km - near[b]!.km);
+      for (const i of order) {
+        const m = nearMarks[i]!, p = points[i] ?? null;
         if (m.b.hidden !== !p) { m.b.hidden = !p; m.b.classList.toggle('cg-spot-on', !!p); }
-        if (!p) return;
-        const at = `translate3d(${p.x}px,${p.y}px,0)`;
+        if (!p) continue;
+        if (!m.w) { m.w = m.b.offsetWidth; m.h = m.b.offsetHeight || 22; }
+        const row = m.h + 6;
+        let y = p.y;
+        for (let k = 0; k < 4 && placed.some((o) => p.x < o.r && p.x + m.w > o.l && Math.abs(y - o.y) < row); k++) y -= row;
+        placed.push({ l: p.x, r: p.x + m.w, y });
+        const at = `translate3d(${p.x}px,${y}px,0)`;
         if (at !== m.at) { m.at = at; m.b.style.transform = at; }
-      });
+      }
     },
     /** the touch fell on no one: a figure's card is put away (any other sheet stays) */
     hideFigure() { if (showing === 'figure') { delete sheet.dataset.figure; close(); } },

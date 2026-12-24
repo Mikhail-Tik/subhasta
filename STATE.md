@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+- **U-19 (24 Dec 2026, lesson thread): the 1812 showcase walked as an investor would.** New `chrono/tools/showcase-walk.mjs`: the first
+  sixty seconds, Borodino's plan and ground, and Fili, Tarutino (with Kutuzov's izba), Maloyaroslavets, Poklonnaya and Petrovsky space by
+  space, turned three times in each; a picture, a check for text over text and the frozen frames at every look (57 looks at 1920,
+  pictures in `/mnt/project-files/shots/investor-walk/`). Fixed here: neighbours on a scene's horizon that lie in one direction (Fili and
+  the Poklonnaya Gora from the Petrovsky palace) and things' captions that fell on each other stand a row apart (`room/ui.ts`, stem in
+  `room.css`). Ready for lane F: `room/sightline.ts` (`seenAcross`, tested) to keep a thing's gold point from showing through a wall.
+  Findings for the lanes: A-28, A-29, B-59, F-41, L-59, H-24.
 - **v253 (24 Dec 2026): ChronoGlobe — a house one can enter: Bulgakov's room at 10 Bolshaya Sadovaya, flat 50, in the summer of 1922 (schemas 2.27 and 2.28, additions)**
   (board H-21, H-23, H-12; lane «Дух времени», Claude; code `74ed22d3`, docs `b7c8591d`). From the Sukharev tower a tram along the Sadovaya leads to a new space of the scene: a hall, a long corridor, a
   kitchen of seven families under one cold range, and the room itself, with a torn sofa, a green-shaded lamp, the manuscript of the country doctor's notes, an iron stove and soot on the ceiling. Eight things
