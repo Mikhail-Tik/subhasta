@@ -5,6 +5,7 @@ import { LIKENESSES, likenessOf, type Likeness } from '../src/field3d/room/liken
 import { buildPeople, DRESSES, inScene, signatureOf } from '../src/field3d/room/people';
 import { lookOf as fieldLook } from '../src/field3d/persons';
 import type { Figure } from '../src/types/sandbox';
+import battles1812 from '../src/data/eras/1812/battles.generated.json';
 
 /* lane P (the owner's decision of 23 Dec 2026): the historical people of the 1:1 scenes are drawn to their portraits, one record a
    person read by every scene; the others are unlike each other */
@@ -177,5 +178,17 @@ describe('the commanders on the field (P-7)', () => {
     const look = fieldLook(undefined, 'someone-unknown');
     expect(look.height).toBe(1);
     expect(look.bald).toBe(0);
+  });
+  it('every commander who stands at a field\'s headquarters has a record: Wittgenstein, Oudinot, Osterman, Murat, Eugène, Davout, Ney among them', () => {
+    const ids = new Set<string>();
+    const walk = (o: unknown): void => {
+      if (Array.isArray(o)) { o.forEach(walk); return; }
+      if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'personId' && typeof v === 'string') ids.add(v); else walk(v); }
+    };
+    const all = battles1812 as unknown as { battles?: { hq?: unknown }[] } | { hq?: unknown }[];
+    for (const b of Array.isArray(all) ? all : Object.values(all.battles ?? all)) walk((b as { hq?: unknown }).hq);
+    expect(ids.size).toBeGreaterThanOrEqual(12);
+    for (const id of ids) expect(likenessOf(id), id).toBeDefined();
+    expect(likenessOf('osterman')?.id).toBe('ostermann');
   });
 });

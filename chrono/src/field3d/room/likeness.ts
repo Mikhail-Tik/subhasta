@@ -165,7 +165,7 @@ export const LIKENESSES: readonly Likeness[] = [
     sources: [{ kind: 'portrait', text: `Коновницын, с портрета из «Военной галереи 1812 г.»; ${VORONOVSKY}, ил. 13 к с. 120`, url: plate(165), grade: 'V' }],
   },
   {
-    id: 'ostermann', name: 'А. И. Остерман-Толстой', born: 1770, seen: 1812, died: 1857, height: 1.78, stout: 0,
+    id: 'ostermann', name: 'А. И. Остерман-Толстой', born: 1770, seen: 1812, died: 1857, aliases: ['osterman'], height: 1.78, stout: 0,
     /* a profile with a long straight nose and a strong chin; light hair brushed up and back */
     face: { wide: 0.96, long: 1.04, jaw: 1, chin: 0.5, noseLen: 1.12, hook: 0.05, noseW: 0.92, lips: 0.85, mouth: 0.98, eyeSize: 1.05, lid: 0.15, browH: 0.2, browThick: 0.8, forehead: 0.4, cheek: 0.4 },
     hair: { colour: 0xb3a58e, grey: 0.2, volume: 0.6, curl: 0.25, bald: 0.15, burn: 0.3 },
@@ -685,6 +685,61 @@ export const LIKENESSES: readonly Likeness[] = [
     hair: { colour: 0x2a221c, volume: 1, curl: 0.85, temple: 0.05, nape: 0.4 },
     basis: 'По снимку Bain News Service (около 1915—1920, Библиотека Конгресса): густые тёмные курчавые волосы шапкой, полное бритое лицо, тяжёлые веки.',
     sources: [{ kind: 'photo', text: 'G. Zinoviev, ок. 1915–1920; Bain News Service; Library of Congress, LC-B2- 4931-12 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014709060/', grade: 'S' }],
+  },
+  /* the marshals and generals of the smaller 1812 fields (Klyastitsy, Ostrovno, Saltanovka, Valutina Gora), from the sheets of
+     «Отечественная война и русское общество» (1912); their heights are not on record and are given as a guess */
+  {
+    id: 'wittgenstein', name: 'П. Х. Витгенштейн', born: 1769, seen: 1812, died: 1843, height: 1.8, stout: 0.2,
+    /* a long face with a big straight nose, dark hair cropped and brushed forward, the whiskers down the cheek, a small moustache */
+    face: { wide: 0.98, long: 1.07, jaw: 1.02, chin: 0.15, noseLen: 1.12, hook: 0.1, noseW: 1.02, lips: 0.9, mouth: 0.98, eyeSize: 1.02, lid: 0.25, browH: 0.15, browThick: 1.05, forehead: 0.55, cheek: 0.35 },
+    hair: { colour: 0x2e261e, temple: 0.35, fringe: 0.15, volume: 0.3, part: 0, burn: 0.8, burnW: 0.3 },
+    moustache: { k: 0.8, thick: 0.9, droop: 0.1 },
+    basis: 'По гравюре из собрания Ушакова (1822) в издании «Отечественная война и русское общество» (1912): длинное лицо, крупный прямой нос, тёмные волосы зачёсаны вперёд, бакенбарды и небольшие усы. Рост — оценка.',
+    sources: [{ kind: 'portrait', text: `Гр. П. Х. Витгенштейн (из собрания Ушакова, 1822); ${OVRO3}, с. 106`, url: ovro3(161), grade: 'V' }],
+  },
+  {
+    id: 'oudinot', name: 'Н.-Ш. Удино', born: 1767, seen: 1812, died: 1847, height: 1.76, stout: 0.15,
+    /* a long lean face, a long nose, the dark hair cut short and brushed forward to a point, long whiskers to the jaw, shaven lips */
+    face: { wide: 0.94, long: 1.08, jaw: 0.97, chin: 0.2, noseLen: 1.14, hook: 0.15, noseW: 0.96, lips: 0.85, mouth: 0.96, eyeSize: 1, lid: 0.3, squint: [0, 0], browH: 0.1, browThick: 0.95, forehead: 0.5, cheek: 0.45 },
+    hair: { colour: 0x352a20, grey: 0.1, temple: 0.4, fringe: 0.2, volume: 0.15, burn: 1, burnW: 0.25 },
+    basis: 'По портрету из собрания в Версале на листе 20 издания «Отечественная война и русское общество» (1912): длинное худое лицо, длинный нос, коротко стриженные тёмные волосы зачёсаны вперёд, бакенбарды до скулы, бритые губы. Рост — оценка.',
+    sources: [{ kind: 'portrait', text: `Удино (из собрания в Версале); ${OVRO3}, лист 20`, url: ovro3(222), grade: 'V' }],
+  },
+  {
+    id: 'davout', name: 'Л.-Н. Даву', born: 1770, seen: 1812, died: 1823, height: 1.7, stout: 0.45,
+    /* bald over a high domed brow, a fringe of hair over the ears, short whiskers, a broad full face, a strong nose */
+    face: { wide: 1.06, long: 1.02, jaw: 1.06, chin: 0.05, noseLen: 1.06, hook: 0.2, noseW: 1.06, lips: 0.92, mouth: 1, eyeSize: 0.96, lid: 0.35, browH: 0, browThick: 0.95, forehead: 0.95, cheek: 0.2, jowl: 0.3, chin2: 0.2 },
+    hair: { colour: 0x4a3c30, grey: 0.15, bald: 1, crown: 0.7, temple: 0.8, burn: 0.6, burnW: 0.25 },
+    basis: 'По портрету из собрания в Версале на листе 20 издания «Отечественная война и русское общество» (1912): лысый, высокий выпуклый лоб, волосы только над ушами, короткие бакенбарды, широкое полное лицо, крупный нос. Рост — оценка.',
+    sources: [{ kind: 'portrait', text: `Даву (из собрания в Версале); ${OVRO3}, лист 20`, url: ovro3(222), grade: 'V' }],
+  },
+  {
+    id: 'murat', name: 'И. Мюрат', born: 1767, seen: 1812, died: 1815, height: 1.8, stout: 0.15,
+    /* long black curls falling to the collar, a long face, a long straight nose, full lips, shaven */
+    face: { wide: 0.97, long: 1.08, jaw: 1.02, chin: 0.15, noseLen: 1.12, hook: 0.05, noseW: 1, lips: 1.1, mouth: 1.02, eyeSize: 1.02, lid: 0.4, browH: 0.1, browThick: 1, forehead: 0.35, cheek: 0.3 },
+    hair: { colour: 0x1e1814, volume: 1, curl: 1, nape: 1, temple: 0, fringe: 0.3, burn: 0.7, burnW: 0.3 },
+    basis: 'По портрету из собрания в Версале на листе 21 издания «Отечественная война и русское общество» (1912): длинные чёрные кудри до воротника, длинное лицо, длинный прямой нос, полные губы, бритое лицо. Рост — оценка.',
+    sources: [{ kind: 'portrait', text: `Мюрат (из собрания в Версале); ${OVRO3}, лист 21`, url: ovro3(232), grade: 'V' }],
+  },
+  {
+    id: 'ney', name: 'М. Ней', born: 1769, seen: 1812, died: 1815, height: 1.78, stout: 0.2,
+    /* light reddish hair curling over the brow and the temples, long whiskers, a broad brow, a straight nose, shaven lips */
+    face: { wide: 1.02, long: 1.03, jaw: 1.04, chin: 0.1, noseLen: 1.04, hook: 0, noseW: 1, lips: 0.9, mouth: 1, eyeSize: 0.98, lid: 0.3, browH: 0.05, browThick: 0.85, forehead: 0.6, cheek: 0.3 },
+    hair: { colour: 0x8a6a4c, volume: 0.55, curl: 0.6, temple: 0.3, fringe: 0.2, burn: 1, burnW: 0.35 },
+    basis: 'По портрету из собрания в Версале на листе 21 и по портрету работы Брюна на листе «Маршалы Наполеона» издания «Отечественная война и русское общество» (1912): светлые рыжеватые волосы вьются надо лбом и на висках, длинные бакенбарды, бритые губы (у Брюна — небольшие усы молодым). Волосы светлее, чем у Мюрата на соседнем портрете; цвета на гравюре нет, тон — реконструкция. Рост — оценка.',
+    sources: [
+      { kind: 'portrait', text: `Ней (из собрания в Версале); ${OVRO3}, лист 21`, url: ovro3(232), grade: 'V' },
+      { kind: 'portrait', text: `Марш. Ней (Брюн); ${OVRO3}, лист «Маршалы Наполеона»`, url: ovro3(297), grade: 'V' },
+    ],
+  },
+  {
+    id: 'eugene', name: 'Е. Богарне', born: 1781, seen: 1812, died: 1824, height: 1.74, stout: 0.15,
+    /* dark hair brushed up and back from a high brow, thick whiskers, a full dark moustache, a strong straight nose */
+    face: { wide: 1, long: 1.04, jaw: 1.03, chin: 0.15, noseLen: 1.08, hook: 0.1, noseW: 1.02, lips: 0.92, mouth: 1, eyeSize: 1.04, lid: 0.25, browH: -0.05, browThick: 1.15, forehead: 0.65, cheek: 0.3 },
+    hair: { colour: 0x2a2018, temple: 0.45, volume: 0.35, burn: 1, burnW: 0.45 },
+    moustache: { k: 1.05, thick: 1.15, droop: 0.15 },
+    basis: 'По портрету на листе «Маршалы Наполеона» издания «Отечественная война и русское общество» (1912): тёмные волосы назад и вверх от высокого лба, густые бакенбарды, тёмные усы, крупный прямой нос. Рост — оценка.',
+    sources: [{ kind: 'portrait', text: `Евг. Богарне, вице-король Итальянский; ${OVRO3}, лист «Маршалы Наполеона»`, url: ovro3(297), grade: 'V' }],
   },
   /* the Tauride Palace, February 1917 (lane R's scene): the Duma's men from the album of the fourth convocation (1913) */
   {
