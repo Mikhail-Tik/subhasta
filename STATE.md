@@ -18,6 +18,21 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v268 (24 Dec 2026): ChronoGlobe — the build of the key people of 1812 from witnesses, softer hair close by** (board P-9, lane «Портреты»).
+  A likeness card may carry a `build` (optional, additive): the head against the body, how much lower the head sits in the collar
+  (a shorter neck), a broader chest, a heavier belly. `people.ts`: `stouten()` takes the chest and the belly; a new `fuller()` makes a
+  stout person's thighs fuller (nameless too, above `stout` 0.3); the head moves and grows by the card the way a child's does (H-15).
+  Napoleon: `stout` 0.6 → 0.8, head 1.045, neck 2.4 cm shorter, chest, belly — Constant, *Mémoires*, Paris 1830, vol. 2, pp. 52–54
+  («il avait le cou un peu court, les épaules effacées, la poitrine large… Plus tard il engraissa beaucoup»; head of 22 pouces),
+  read on the page. Kutuzov: neck, belly, chest — Wilson, *Narrative*, London 1860, p. 131 («so very corpulent and unwieldy»).
+  Ermolov: head 1.04, chest — Pushkin's manuscript of 1829, «Голова тигра на геркулесовом торсе» (ed. Hofmann, Paris 1935, p. 66).
+  Barclay, Bagration, Raevsky, Murat, Ney, Davout unchanged: no description of their build found in what was read; Platov is in no
+  1:1 scene. Hair: the locks in `cloth.ts` half as deep and their shadow weaker, the strands' relief in `hairOf` 0.12 → 0.06, curls
+  0.007 → 0.0045 and half as banded. New test: the stout stand out of their dress, every build rests on a source. Smoothness
+  (`tools/smooth.mjs`, two runs against main and main measured again): the 1:1 walk unchanged; the Borodino-entry flag shows on
+  untouched main as well (noise). Pictures: `shots/portraits/p9-napoleon-portrait-before-after.jpg`, `p9-kutuzov-…`, `p9-build-after.png`.
+  Asks on the board: lane L (a heavier gait from `stout`; Napoleon's right-shoulder habit, Constant p. 54), lanes H and B (his coat open
+  over the white waistcoat on the 1812 portraits).
 - **v267 (24 Dec 2026): ChronoGlobe — entering a 1:1 scene no longer builds its shaders twice (board D-57, lane «Скорость и код», Claude).** Code `dc801cdb`, docs `8f5cbf80`.
   The warm-up before the first frame (`compileAsync`, D-8) in `room/index.ts` and `pilot/index.ts` ran with the globe's tone curve, while the frame draws with ACES; three.js builds a separate program for each, so the first frame built every material again. The curve is now ACES during the warm-up's synchronous part. Khodynka 72 → 46 programs; longest frame of our code on entry (software rendering) Khodynka 3.33 → 0.46 s, Bloody Sunday 3.94 → 0.55 s, Winter Palace 1914 4.56 → 0.64 s.
 - **v266 (24 Dec 2026): ChronoGlobe — small stories from memoirs: January 1905, the Sukharevka of 1922** (board H-27; lane «Дух времени», Claude; code `bf30f466`, docs `dbe2f2f2`). At the Narva gate a mother crosses her son who holds an icon, a worker has the
