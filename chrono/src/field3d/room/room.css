@@ -44,6 +44,21 @@
   border-left:1px solid var(--gold);background:linear-gradient(90deg,rgba(7,9,13,.62),rgba(7,9,13,.2));font:500 13px/1.3 var(--sans,system-ui);
   color:var(--parch);white-space:nowrap}
 .rm-coach[hidden]{display:none}
+/* V-1: the words of the song while it is sung, over the bar; the card of the song, its marks: made by us, or an old recording */
+.rm-song{position:absolute;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--bar-h,46px) + 12px);translate:-50% 0;display:grid;grid-template-columns:auto auto;gap:3px 12px;align-items:baseline;justify-content:center;
+  max-width:min(760px,calc(100vw - 48px));margin:0;padding:8px 18px 9px;border:0;color:var(--parch);background:radial-gradient(closest-side,rgba(7,9,13,.72),rgba(7,9,13,.42) 70%,transparent);cursor:pointer;text-align:center}
+.rm-song[hidden]{display:none}
+.rm-song span{grid-column:1/-1;grid-row:1;font:italic 500 clamp(19px,1.5vw,28px)/1.22 var(--serif,Georgia,serif);text-shadow:0 1px 10px rgba(7,9,13,.9);text-wrap:balance}
+.rm-song b,.rm-song em{font:500 11px/1.3 var(--mono,monospace);letter-spacing:.1em;font-style:normal;color:var(--gold)}
+.rm-song b{justify-self:end}
+.rm-song em{justify-self:start;color:rgba(242,236,225,.72);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(242,236,225,.35)}
+.rm-song:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+.rm[data-song] .rm-coach{translate:-50% -78px}
+.rm[data-sight] .rm-song{opacity:0;pointer-events:none}
+@media (min-width:960px){.rm:has(.rm-sheet:not([hidden])) .rm-song{left:calc((100% - min(380px,40vw) - 16px)/2);max-width:calc(100vw - min(380px,40vw) - 64px)}}
+.rm-badge{display:inline-block;margin:0 0 8px;padding:4px 8px;border:1px solid rgba(242,236,225,.34);font:500 11px/1.3 var(--mono,monospace);letter-spacing:.06em;color:rgba(242,236,225,.82)}
+.rm-badge[data-kind=true]{border-color:var(--gold);color:var(--gold)}
+.rm-record{margin-top:8px;padding-top:10px;border-top:var(--hair)}
 /* 2.9: the field of a spyglass: a round, sharp lens in a dark tube; the panels give way to it */
 .rm-sight{position:absolute;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(circle at 50% 47%,transparent 0,transparent calc(min(40vh,36vw) - 2px),rgba(212,175,55,.28) calc(min(40vh,36vw) - 1px),
@@ -118,7 +133,8 @@
   /* the sheet from below lies over the bar and the line of the first seconds: it hides them (nothing reads through its text),
      and the line goes while it is open */
   .rm-sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58vh;border-width:1px 0 0;z-index:2;background:#090c12}
-  .rm:has(.rm-sheet:not([hidden])) .rm-coach{opacity:0;pointer-events:none}
+  .rm:has(.rm-sheet:not([hidden])) .rm-coach,.rm:has(.rm-sheet:not([hidden])) .rm-song{opacity:0;pointer-events:none}
+  .rm-song{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px);width:calc(100vw - 24px)}
   .rm-bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:2px;width:calc(100vw - 16px);bottom:max(8px,env(safe-area-inset-bottom))}
   .rm-bar::-webkit-scrollbar{display:none}
   .rm-bar>*{flex:none}

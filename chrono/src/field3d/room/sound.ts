@@ -3,14 +3,18 @@
    follows the space the listener stands in, and the fire and bellows follow the furnace's state. The layers are reconstructions and
    the scene's data says so; this file only makes them audible. */
 
-import type { SoundLayer } from '../../types/sandbox';
+import type { RoomScene, SoundLayer } from '../../types/sandbox';
+import { createSong, type P3, type Song } from './song';
 
 export interface Listening { space: string; outside?: boolean; walking: boolean; fire: number; seconds: number }
 
 /** a number of its own for each step, 0..1 */
 const footOf = (i: number): number => { const s = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); };
 
-export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; crowd?: boolean } = {}) {
+/** where the scene's recorded parts are read from (the page names it: the website ../audio/, the preview audio/) */
+const audioBase = (): string => (typeof window !== 'undefined' && window.__CHRONO_AUDIO) || 'audio/';
+
+export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; crowd?: boolean } = {}, scene?: Pick<RoomScene, 'song' | 'people'>) {
   const ctx = new AudioContext();
   const main = ctx.createGain();
   main.gain.value = 0.5;
@@ -70,13 +74,24 @@ export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; 
     else if (l.id === 'crowd') beds.set('crowd', bed('bandpass', 700, 0.5));
     else if (l.id === 'rain') beds.set('rain', bed('highpass', 1700, 0.3));
   }
+  /* V-1: a song somebody of the scene begins (song.ts): each voice stands where its singer does — the mouth of one who sits, of one
+     who stands, the garmon on the knees */
+  const song: Song | null = scene?.song ? createSong(ctx, scene.song, audioBase(), (who): P3 | null => {
+    const f = scene.people?.find((p) => p.id === who);
+    if (!f) return null;
+    const plays = f.does?.some((d) => d.act === 'play');
+    return { x: f.at[0], y: (plays ? 0.55 : 0.93) * (f.height ?? 1.68) - (f.pose === 'sit' && !plays ? 0.42 : 0), z: f.at[1] };
+  }, typeof matchMedia !== 'function' || !matchMedia('(pointer: coarse)').matches) : null;
+  /* an old recording asked for by the reader: the scene steps back while it is heard */
+  let old: HTMLAudioElement | null = null;
   let lastTick = -1, lastStep = 0, lastQuill = 0, lastGlass = 0, lastBell = -1, lastPop = 0, lastFoot = -1, disposed = false;
   const level = (l: SoundLayer, space: string) => (l.space === '*' || l.space === space ? l.gain : l.gain * 0.18);
   return {
-    async play() { if (!disposed && ctx.state !== 'running') await ctx.resume(); },
+    async play() { if (disposed) return; song?.begin(); if (ctx.state !== 'running') await ctx.resume(); },
     /** where the listener stands and looks, and where the placed sources are (metres of the scene) */
     listen(at: { x: number; y: number; z: number }, forward: { x: number; y: number; z: number }, sources: Record<string, { x: number; y: number; z: number }>) {
       if (disposed) return;
+      song?.update(at);
       const l = ctx.listener, t = ctx.currentTime;
       if (l.positionX) {
         l.positionX.setTargetAtTime(at.x, t, 0.05); l.positionY.setTargetAtTime(at.y, t, 0.05); l.positionZ.setTargetAtTime(at.z, t, 0.05);
@@ -96,6 +111,18 @@ export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; 
       else if (feel === 'clay') { burst(600, 0.1, 0.35); blip(420, 0.12, 0.1, 'triangle'); }
       else { burst(420, 0.12, 0.4); blip(260, 0.15, 0.1, 'triangle'); }
     },
+    /** the line of the song heard now, for the screen */
+    get heard() { return ctx.state === 'running' ? song?.heard() ?? null : null; },
+    /** an old recording, by its file: heard from the reader's hand, not from the scene; null — put away. `over` — it has ended */
+    recording(file: string | null, over: () => void = () => {}) {
+      if (old) { old.onended = null; old.pause(); old = null; }
+      const on = !!file && !disposed;
+      song?.duck(on); main.gain.setTargetAtTime(on ? 0.04 : 0.5, ctx.currentTime, 0.25);
+      if (!on) return;
+      old = new Audio(audioBase() + file);
+      old.onended = () => { this.recording(null); over(); };
+      void old.play().catch(() => { this.recording(null); over(); });
+    },
     async pause() { if (!disposed && ctx.state === 'running') await ctx.suspend(); },
     update(f: Listening) {
       if (disposed || ctx.state !== 'running') return;
@@ -109,6 +136,8 @@ export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; 
           if (l.id === 'wind') { v = g * (0.55 + 0.45 * Math.sin(t * 0.21) * Math.sin(t * 0.07)); b.filter.frequency.setTargetAtTime(380 + 160 * Math.sin(t * 0.13), now, 0.4); }
           /* rain comes in sheets: thicker and thinner by the clock */
           if (l.id === 'rain') v = g * (0.75 + 0.18 * Math.sin(t * 0.31) + 0.07 * Math.sin(t * 1.7 + 0.8));
+          /* the song brings the murmur of people with it: the bed of noise stays under it, lower */
+          if (l.id === 'crowd' && song?.murmurs) v = g * 0.3;
           b.gain.gain.setTargetAtTime(v, now, 0.25);
           continue;
         }
@@ -134,6 +163,8 @@ export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; 
     dispose() {
       if (disposed) return;
       disposed = true;
+      if (old) { old.onended = null; old.pause(); old.removeAttribute('src'); old.load(); old = null; }
+      song?.dispose();
       for (const s of loops) { try { s.stop(); } catch { /* already stopped */ } s.disconnect(); }
       for (const b of beds.values()) { b.filter.disconnect(); b.gain.disconnect(); }
       for (const p of panners.values()) p.disconnect();
