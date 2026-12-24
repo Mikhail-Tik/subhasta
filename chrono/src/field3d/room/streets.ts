@@ -606,8 +606,8 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   const inBatch = (k: string) => F.FURNITURE.has(k) || HL.HALLS.has(k);
   const furniture = [...byKind].filter(([k]) => inBatch(k)).flatMap(([kind, list]) => list.map((e) => ({ kind, ...e })));
   for (const k of [...F.FURNITURE, ...HL.HALLS]) byKind.delete(k as Thing);
-  /* R-19: one instanced draw a kind of many pieces (the far pieces of the most numerous in their coarse shape), the single pieces batched */
-  const batch = F.buildFurniture(furniture, (k) => CLUTTER[k as Thing](), (at) => 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3), (k) => Kit.coarsely(() => CLUTTER[k as Thing]()));
+  /* R-19: one instanced draw a kind of many pieces in each square of floor (the far pieces in a coarse shape), the single pieces batched */
+  const batch = F.buildFurniture(furniture, (k) => CLUTTER[k as Thing](), (at) => 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3), (k) => HL.HALL_FAR[k]?.() ?? Kit.coarsely(() => CLUTTER[k as Thing]()));
   if (batch) { for (const mesh of batch.meshes) { group.add(mesh); meshes.push(mesh); } triangles += batch.triangles; }
   /* 2.21: the stalls near the eye with their goods, those over a street's width off in lumps (one draw a roof): a great market has a hundred */
   const stalls: { mesh: THREE.InstancedMesh; far: string; at: THREE.Matrix4[]; tint: THREE.Color[]; x: number[]; z: number[] }[] = [], lumps = new Map<string, THREE.InstancedMesh>();

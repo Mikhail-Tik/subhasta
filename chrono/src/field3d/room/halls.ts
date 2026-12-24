@@ -15,7 +15,8 @@
    each rests on and what is ours. The portrait is painted by us in a general way — a standing figure in a dark uniform on a dark ground —
    after no picture: the scene's card says whose portrait hung there. Same conventions as furniture.ts: metres, base at y = 0, the front
    towards −z (one who sits faces −z; a desk's sitter is on its +z side, its closed front towards −z; a picture's face is −z, its origin
-   the middle of its lower edge on the wall). All of it goes into furniture.ts's one batched draw (streets.ts). */
+   the middle of its lower edge on the wall). It is drawn as furniture.ts draws its own (R-19): one instanced draw a kind of many pieces, the
+   far pieces of the most numerous in a coarse shape, the single pieces batched (streets.ts). */
 
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -481,6 +482,53 @@ export function greatcoatSleeperGeometry(): THREE.BufferGeometry {
   k.box(0.28, 0.05, 0.12, WOOL_D, [-0.1, 0.27, -0.25], [0, 0.4, 0.3]);                   // the collar turned up
   return k.done();
 }
+
+/* ———— R-19: the same pieces as the far rows show them ————
+   From the far rows of a hall (furniture.ts FAR_AT and more) a piece is drawn in these: the same outline, wood and leather, its faces
+   in their colours, but its mouldings flat on its faces and its small parts (the pencil, the ledge, the plinth) under a pixel left to
+   the near shape. Six to a third of the triangles: the hall's four hundred seats and desks are most of its picture's cost where the
+   processor draws it (BOARD R-19). */
+/** a flat raised panel on a face at z0 facing −z: its frame and its field as two coloured quads, the field a hair proud */
+function flatPanel(k: Kit, w: number, h: number, at: V3, color: number, field: number) {
+  const [x, y, z] = at, m = Math.min(0.04, w / 6, h / 6);
+  k.put(new THREE.PlaneGeometry(w, h).rotateY(Math.PI), color, [x, y, z - 0.002]);
+  k.put(new THREE.PlaneGeometry(w - 2 * m, h - 2 * m).rotateY(Math.PI), field, [x, y, z - 0.004]);
+}
+export function dumaSeatFarGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), W = 0.56, D = 0.5;
+  for (const s of [-1, 1]) k.box(0.05, 0.64, D, OAK, [s * (W / 2 - 0.025), 0.32, 0.005]);
+  k.box(W - 0.1, 0.16, D - 0.1, CRIMSON, [0, 0.39, 0.0]);
+  k.group((g) => {
+    g.box(W - 0.06, 0.62, 0.05, OAK, [0, 0.31, 0]);
+    g.box(W - 0.14, 0.46, 0.04, CRIMSON, [0, 0.3, -0.045]);
+  }, [0, 0.4, D / 2 - 0.02], [-0.12, 0, 0]);
+  return k.done();
+}
+function deskFar(pad: boolean): THREE.BufferGeometry {
+  const k = new Kit(), W = 0.98, D = 0.44, h = 0.74;
+  k.box(W - 0.02, h - 0.02, 0.05, OAK, [0, (h - 0.02) / 2, -D / 2 + 0.025]);
+  for (const s of [-1, 1]) flatPanel(k, W / 2 - 0.1, h - 0.26, [s * (W / 4 - 0.01), 0.42, -D / 2], OAK_MID, OAK);
+  for (const s of [-1, 1]) k.box(0.03, h - 0.02, D - 0.04, OAK, [s * (W / 2 - 0.015), (h - 0.02) / 2, 0]);
+  k.group((g) => {
+    g.box(W, 0.03, D, OAK_DARK, [0, 0, 0]);
+    if (pad) g.put(new THREE.PlaneGeometry(0.15, 0.21).rotateX(-H).rotateY(0.08), PAPER, [-0.18, 0.017, 0.0]);
+  }, [0, h + 0.015, 0], [0.07, 0, 0]);
+  return k.done();
+}
+export const dumaDeskFarGeometry = () => deskFar(false);
+export const dumaDeskPadFarGeometry = () => deskFar(true);
+export function galleryBenchFarGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), L = 2.6, D = 0.42;
+  for (const x of [-L / 2 + 0.06, 0, L / 2 - 0.06]) k.box(0.05, 0.36, D - 0.04, OAK, [x, 0.18, 0]);
+  k.box(L, 0.12, D, CRIMSON_DARK, [0, 0.42, 0]);
+  k.group((g) => { g.box(L, 0.3, 0.035, OAK, [0, 0, 0]); g.box(L - 0.12, 0.24, 0.02, CRIMSON_DARK, [0, 0, -0.027]); }, [0, 0.72, D / 2 - 0.01], [-0.1, 0, 0]);
+  for (const x of [-L / 2 + 0.06, L / 2 - 0.06]) k.box(0.05, 0.5, 0.04, OAK, [x, 0.62, D / 2 - 0.02], [-0.1, 0, 0]);
+  return k.done();
+}
+/** the far shapes of this file's most numerous kinds; any other kind far off is its own shape in the Kit's coarse mode */
+export const HALL_FAR: Record<string, () => THREE.BufferGeometry> = {
+  'duma-seat': dumaSeatFarGeometry, 'duma-desk': dumaDeskFarGeometry, 'duma-desk-pad': dumaDeskPadFarGeometry, 'gallery-bench': galleryBenchFarGeometry,
+};
 
 /** the kinds of this file (schema 2.26) */
 export const HALLS = new Set<string>(['duma-seat', 'duma-desk', 'duma-desk-pad', 'chairman-chair', 'chairman-desk', 'kafedra', 'rail-oak', 'gallery-bench',
