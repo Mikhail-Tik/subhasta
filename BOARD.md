@@ -848,7 +848,7 @@
 - accept: у Поклонной и Петровского по второму пространству и по 2—3 новые вещи в руки, каждая по сверенной странице; ничего не убрано; тесты и обход зелёные.
 
 ### B-55 P2 Интерьеры домов 1812 года: войти в комнату, вещи эпохи по источнику
-- status: in progress
+- status: done (v216)
 - owner: claude-immersion · branch claude/B-55-interiors · 2026-12-24 UTC
 - where: branch claude/B-55-interiors pushed: Kutuzov's izba at Tarutino — room inside the log house (floor of boards, ceiling, log walls with windows, white stove, red corner, table, benches, полати), 5 things by checked pages, an orderly; doors street ↔ izba under F-32, walked both ways in the browser. Two engine fixes on the way: `dress.open` (architecture.ts, additive in sandbox.ts) breaks a log house's courses at its windows so the panes look out of the room; `shared/eye.ts` (lane F's file, one line each in inspect and the orbit): the eye that looks at a thing stays 0,2 m under a room's ceiling. Shots of the windows and the merge next. H-4 (lane H) takes the room for its people.
 - files: `chrono/src/data/eras/timemachine/{tarutino,petrovsky,maloyaroslavets}-1812.ts`, `chrono/src/field3d/room/shapes/{tarutino,petrovsky,maloyaroslavets}.ts`, `chrono/tests/kept.json`, `chrono/tests/floor/floor.json` (только свои строки)
@@ -3005,6 +3005,11 @@
   и о «кошачьем» розыгрыше в Честере (Священный союз, второй Парижский мир, Хартия); правило трёх: закрыты пары «washington ×
   leipzig» и «washington × vienna», новых открытых нет; подпись «Русских в Варшаве» — по Богдановичу и Кутузову 1947;
   tsc, vitest 1183, pack, measure, walk чистые. В прологе одни правители ещё в 26 сценах — N-37.
+
+### N-77 P2 «Вена»: Наполеон вернулся с поля Ватерлоо, утро 21 июня 1815, Елисейский дворец
+- status: claimed · ветка `claude/N-77-elysee` (поверх N-76)
+- owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-24 UTC
+- evidence: Богданович, т. 5, с. 65–66 (сверено по снимкам n75–n76): Коленкур видит спасение Франции в отречении; министрам — «Моё поприще кончено». Портрет Давида уже в эпохе (только в «Кануне»).
 
 ### N-76 P2 «Лейпциг»: у Тельница казаки приводят Вандамма, Александр I велит вернуть ему шпагу, 18 (30) августа 1813
 - status: claimed · ветка `claude/N-76-vandamme` (поверх N-75)
