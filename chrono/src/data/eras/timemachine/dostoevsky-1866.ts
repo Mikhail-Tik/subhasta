@@ -151,7 +151,7 @@ const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(t
 const CARRICK = 'Уильям Каррик, фотопортреты уличных торговцев и работников, около 1870 года (The Metropolitan Museum of Art)';
 
 export const dostoevsky1866: RoomScene = {
-  schemaVersion: '2.25',
+  schemaVersion: '2.28',
   id: 'dostoevsky-1866',
   place: 'Петербург',
   title: 'Петербург Достоевского: Сенная и Столярный переулок',
@@ -177,6 +177,9 @@ export const dostoevsky1866: RoomScene = {
     { id: 'garret', name: 'Каморка под крышей', kind: 'interior', bounds: [GA.x0 + 0.3, GA.x1 - 0.3, GA.z0 + 0.3, GA.z1 - 0.3], ceiling: GA.h,
       blocks: [[171.15, 172.25, -49.8, -49.1], [172.6, 173.4, -49.3, -47.1], [170.05, 170.7, -46.97, -46.03]],
       eye: [170.55, 1.7, -45.75], aim: [171.85, 0.85, -49.5], fov: 62,
+      about: { title: 'Каморка под крышей', place: 'Петербург, Столярный переулок',
+        lede: once('Такую каморку роман даёт Раскольникову. На столе журнал, где книга вышла впервые, и рабочая тетрадь её автора.',
+          'Комната под самой кровлей пятиэтажного дома — из романа; журнал и тетрадь сюда положили мы.', at('crimev', 'ч. I, гл. I')) },
       doors: [{ to: 'yard', at: [172.7, -45.75], label: 'Вниз, во двор' }] },
     RASP_SPACE,
   ],

@@ -199,6 +199,8 @@
    grey smudge; and the titles stand over the things' gold points, so no point sits on the words (Фили) */
 .rm-head{z-index:2}
 .rm-marks{z-index:1}
+/* H-23: a mark of a thing behind the open card does not lie over its words */
+.rm-sheet{z-index:2}
 .rm-head::before{top:-80px;bottom:-70px;left:-130px;right:-130px;-webkit-mask-image:none;mask-image:none;
   background:radial-gradient(farthest-side at 50% 50%,rgba(7,9,13,.6),rgba(7,9,13,.46) 40%,rgba(7,9,13,.16) 74%,rgba(7,9,13,0) 100%)}
 

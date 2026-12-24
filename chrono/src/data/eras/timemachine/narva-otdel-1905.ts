@@ -146,6 +146,8 @@ export const OTDEL_SPACE: RoomSpace = {
   blocks: [[STAGE.x0, STAGE.x1 + 0.05, STAGE.z0, STAGE.z1], [COUNTER.x0, COUNTER.x1, 70, COUNTER.z1 + 0.05], [SIGN.x - 1.05, SIGN.x + 1.05, SIGN.z - 0.45, SIGN.z + 0.45], [AID.x - 0.95, AID.x + 0.95, AID.z - 0.45, AID.z + 0.45],
     [-34.8, -32.4, 89.6, 91], [-24.7, -23.5, 89.8, 91.2], ...BENCHES.map(([x, z, long]): [number, number, number, number] => [x - 0.2, x + 0.2, z - long / 2, z + long / 2])],
   eye: [-24.6, 1.7, 81.4], aim: [-43, 1.5, 80.4], fov: 64,
+  about: { title: 'Нарвский отдел «Собрания»', place: 'Петербург, за Нарвской заставой',
+    lede: yes('Утром здесь раздавали пособия стачечникам и собирали последние подписи под петицией. Потом взяли отсюда портрет царя и пошли с ним к Зимнему дворцу.', at('gurevich1906', 'с. 60'), at('gapon1918', 'с. 71')) },
   doors: [{ to: 'shosse', at: [-23.3, DOOR], label: 'На шоссе' }],
 };
 export const OTDEL_DOOR: RoomSpace['doors'][number] = { to: 'otdel', at: [-20.9, DOOR], label: 'В отдел «Собрания»' };
