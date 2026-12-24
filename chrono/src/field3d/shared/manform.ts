@@ -110,6 +110,13 @@ export const hair = (detail: 'hero' | 'near', hat: boolean): Spot[][] => once(`h
   const rows = ([[86, 0], [62, 34], [38, 52], [22, 70], [6, 76], [-7, 74], [-18, 80], [-24, 104], [-38, 124]] as const).filter(([el], i) => (!hat || el < 40) && (detail === 'hero' || i % 2 === 0 || i === 7)), n = detail === 'hero' ? 9 : 6;
   return rows.map(([el, edge], r) => Array.from({ length: n }, (_, i) => { const az = edge + ((360 - 2 * edge) * i) / (n - 1), s = az > 180 ? onHead(el, 360 - az, r === rows.length - 1 || i === 0 || i === n - 1 ? 0.0025 : 0.008) : onHead(el, az, r === rows.length - 1 || i === 0 || i === n - 1 ? 0.0025 : 0.008); return az > 180 ? { p: [-s.p[0], s.p[1], s.p[2]] as V3, n: [-s.n[0], s.n[1], s.n[2]] as V3 } : s; }));
 });
+/** What a hat hides: the skin of the brow up from the last ring drawn under one, and the hair of the crown, its edge from the temples up to the middle of
+ *  the brow. Open sheets: the back of the head is under the hair. */
+export const crown = (detail: 'hero' | 'near'): { brow: Spot[][]; locks: Spot[][] } => {
+  const hero = detail === 'hero', side = hero ? [16, 28, 44, 70] : [12, 32, 62], round = [...side.map((a) => -a).reverse(), 0, ...side], n = hero ? 9 : 6;
+  const lock = (el: number, edge: number): Spot[] => Array.from({ length: n }, (_, i) => { const az = edge + ((360 - 2 * edge) * i) / (n - 1), s = onHead(el, az > 180 ? 360 - az : az, edge && (i === 0 || i === n - 1) ? 0.0025 : 0.008); return az > 180 ? { p: [-s.p[0], s.p[1], s.p[2]], n: [-s.n[0], s.n[1], s.n[2]] } : s; });
+  return { brow: (hero ? [64, 36] : [60, 18]).map((el) => round.map((az) => onHead(el, az))), locks: [lock(86, 0), lock(55, 9), hair(detail, true)[0]!] };
+};
 /** The chin scales: from under the hat before the ear down the cheek to the chin; every other one stands a little off. */
 export const scales = (y0: number, z0: number): Spot[][] => {
   const way = [[24, 86], [10, 85], [-4, 82], [-17, 76], [-29, 67], [-39, 53], [-46, 35], [-50, 16], [-52, 0]] as const;

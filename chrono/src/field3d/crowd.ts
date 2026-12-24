@@ -27,7 +27,7 @@
    not name is drawn as an uncoloured engraving, hatched, never guessed. */
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
-import { B, BEARD, BEARDED, OWN_SASH, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
+import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
 import { extentOf, hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
 import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
@@ -131,6 +131,14 @@ const GUN_NEAR = 90;
 const HERO_MAX = 26, NEAR_MAX = 95, BAND_H = 3, BAND_N = 8, SLACK = 2.5, SPLIT = NEAR_MAX + BAND_N + SLACK;
 /* the fallen are drawn near the eye only: in full to NEAR, simplified to FALLEN_FAR */
 const FALLEN_FAR = 300;
+
+const BARE = /* glsl */ `
+/* what a man is without while the viewer holds it (geometry.ts WORN): the unit's row, his number, the thing, 1 when anything is taken */
+attribute float worn;
+uniform vec4 uBare;
+bool isBare(vec4 s) { return uBare.w > 0.5 && abs(s.x - uBare.x) < 0.5 && abs(s.y - uBare.y) < 0.5; }
+bool goneFrom(bool bare) { return worn < -0.5 ? !(bare && uBare.z < 1.5) : bare && worn > 0.5 && (abs(worn - uBare.z) < 0.5 || (abs(uBare.z - ${WORN.hands.toFixed(1)}) < 0.5 && abs(worn - ${WORN.bayonet.toFixed(1)}) < 0.5)); }
+`;
 
 /* ───────── the shared GLSL: a unit's row, a man's place in it, the ground under him ───────── */
 const COMMON = /* glsl */ `
@@ -400,6 +408,7 @@ attribute vec2 tint;
 varying float vOpen;
 varying vec4 vOwn;
 attribute vec4 aSlot;
+${BARE}
 varying vec3 vN;
 varying vec3 vW;
 varying float vPart;
@@ -423,7 +432,8 @@ vec3 armTo(vec3 d, float side, bool low) {
 
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
-  if (!place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  bool bare = isBare(aSlot);
+  if (goneFrom(bare) || !place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int row = int(aSlot.x + 0.5);
   vec4 u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u6 = U(6, row);
   float gait = u2.x, seed = aSlot.z;
@@ -485,6 +495,8 @@ void main() {
   }
   /* a sergeant in the rank of file closers carries his musket in the right arm and does not fire (1791, p. 9) */
   if (slotKind(aSlot) > 3.5 && !run) { mp = 6.0; flash = 0.0; ram = 0.0; }
+  /* his musket is in the viewer's hand: his own hang free */
+  if (bare && abs(uBare.z - ${WORN.hands.toFixed(1)}) < 0.5) { mp = 8.0; flash = 0.0; ram = 0.0; }
   /* a gunner at work: arms forward, swinging with the loading */
   float work = gait > 4.5 && gait < 5.5 ? sin((uTime - u3.w) * 2.2 + seed * 6.0) : 0.0;
 
@@ -515,7 +527,7 @@ void main() {
   else if (mp < 3.5) { ma = -0.07; mt = vec3(0.0, 0.02, -0.26); gL = 1.02; }
   else if (mp < 4.5) { ma = 0.04 + (hash11(seed * 6.6) - 0.5) * 0.08; mt = vec3(0.275, 0.02, -0.06); gR = 0.92; }
   else if (mp < 6.5) { ma = 0.62; mt = vec3(0.21, 0.98, -0.22); mr = 0.1; gR = 0.05; }
-  else { ma = 0.08; mt = vec3(0.3, 0.5, 0.06); mr = -0.06; gR = 0.42; }
+  else { ma = 0.08; mt = vec3(0.3, 0.5, 0.06); mr = -0.06; gR = mp < 7.5 ? 0.42 : 0.0; }
   /* arms, by what the hands are doing: the swing, the bend, the turn aside */
   float swing = goes ? (fR.x - fL.x) / max(d, 0.1) : 0.0;
   vec3 aL = vec3(-swing * 0.4, 0.15, 0.0), aR = vec3(-swing * 0.45, 0.2 + abs(swing) * 0.2, 0.0);
@@ -615,6 +627,7 @@ attribute vec2 tint;
 varying float vOpen;
 varying vec4 vOwn;
 attribute vec4 aSlot;
+${BARE}
 varying vec3 vN;
 varying vec3 vW;
 varying float vPart;
@@ -624,7 +637,7 @@ varying float vTone;
 void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
-  if (!place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  if (goneFrom(isBare(aSlot)) || !place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int row = int(aSlot.x + 0.5);
   vec4 u2 = U(2, row);
   float gait = u2.x, seed = aSlot.z;
@@ -768,6 +781,7 @@ varying float vFadeMode;
 attribute float bone;
 attribute float part;
 attribute vec2 tint;
+attribute float worn;
 varying float vOpen;
 varying vec4 vOwn;
 attribute vec4 aBody;   // x, z, his facing as he fell, the second he fell
@@ -779,6 +793,7 @@ varying float vRow;
 varying float vFlash;
 varying float vTone;
 void main() {
+  if (worn < -0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // what the hat hides
   float age = uTime - aBody.w;
   if (age < 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int b = int(bone + 0.5);
@@ -1169,7 +1184,7 @@ export class Crowd {
     this.palTex.needsUpdate = true;
     this.uniforms = {
       uUnits: { value: this.tex }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
-      uShade: { value: null }, uShadeOn: { value: 0 },
+      uBare: { value: new THREE.Vector4() }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
       uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
@@ -1228,6 +1243,9 @@ export class Crowd {
 
   set(row: number, pose: UnitPose): void { this.poses[row] = pose; }
   pose(row: number): UnitPose { return this.poses[row]!; }
+  /** While the viewer has a man's thing in hand he is without it: the unit's row, his number in it, the thing (null — it is back on him). One
+   *  thing at a time, as the hand holds one; his neighbours keep theirs, nothing more is drawn for it. */
+  bare(row: number, man = 0, what: Worn | null = null): void { (this.uniforms.uBare!.value as THREE.Vector4).set(row, man, what ? WORN[what] : 0, what ? 1 : 0); }
 
   /** The fallen of the whole day, each where and when he fell: drawn near the eye, from his second on. */
   setFallen(list: Fallen[]): void {
