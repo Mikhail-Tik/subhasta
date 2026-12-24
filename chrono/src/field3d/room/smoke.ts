@@ -105,7 +105,7 @@ export interface OpenFires {
   dispose(): void;
 }
 /** tongues of a bivouac fire; how far its light reaches on the ground, metres; how many of the nearest fires light men and walls too */
-const TONGUES = 6, REACH = 7.5, LAMPS = 2;
+const TONGUES = 6, REACH = 9, LAMPS = 2;
 /** A house on fire is laid out as three or more fires within a few paces of one another: the middle of each. */
 export function housesAfire(fires: readonly { x: number; z: number; k: number }[]): { x: number; z: number }[] {
   const out: { x: number; z: number }[] = [], left = new Set(fires.filter((f) => f.k > 1.2 && f.k < 3));
@@ -185,7 +185,7 @@ export function buildOpenFires(clutter: readonly Scatter[], _street: THREE.Objec
     fragmentShader: /* glsl */ `
       uniform float uNight; varying vec2 vAt; varying float vBeat, vFar;
       void main(){ float r = length(vAt); if (r > 1.) discard;
-        gl_FragColor = vec4(vec3(1., .42, .12) * uNight * vBeat * vFar * .3 * (1. - r) * (1. - r) / (1. + 9. * r * r), 1.); }`,
+        gl_FragColor = vec4(vec3(1., .42, .12) * uNight * vBeat * vFar * .5 * (1. - r) * (1. - r) / (1. + 9. * r * r), 1.); }`,
   });
   const pools = new THREE.Mesh(disc, pool);
   pools.name = 'Свет костров'; pools.frustumCulled = false; pools.renderOrder = 1;

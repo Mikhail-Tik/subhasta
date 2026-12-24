@@ -12,7 +12,7 @@
 
 import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
-import { atWork } from './tarutino-people-1812';
+import { KIN_FIRE, MEN_FIRE, atWork } from './tarutino-people-1812';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -179,6 +179,23 @@ const NEAR: [number, number][] = [];
   }
   for (const [x, z] of [[-30, -8], [-36, 26], [-46, -40], [32, -14], [40, 14], [48, -44], [-24, 40], [26, 46]] as const) NEAR.push([x, z]);
 }
+/* H-17: the bivouac on the meadow behind the headquarters' izba, by the first of its fires a mother has found her son */
+const MEADOW: [number, number][] = [[KIN_FIRE[0], KIN_FIRE[1]], [21.8, 13.4], [MEN_FIRE[0], MEN_FIRE[1]], [15.4, 32.4], [31.5, 21.5]];
+/** the men about the fires where no living figure sits: two on a log, two or three on their feet, their faces to the fire (ours) */
+const LOGS: [number, number, number][] = [], SEATED: [number, number, number][] = [], ROUND: [number, number, number][] = [];
+{
+  const R = stream(59), deg = 180 / Math.PI, tidy = (v: number): number => Math.round(v * 100) / 100;
+  const lived: readonly (readonly [number, number])[] = [[-24, 40], [26, 46], KIN_FIRE, MEN_FIRE];
+  for (const [x, z] of [...NEAR, ...MEADOW]) {
+    if (lived.some(([a, b]) => a === x && b === z)) continue;
+    /* the log lies away from the fire's shelter; those who stand are to the log's either side */
+    const a = R() * Math.PI * 2, on = (b: number, d: number): [number, number, number] => [tidy(x + Math.sin(b) * d), tidy(z + Math.cos(b) * d), Math.round(b * deg)];
+    const [lx, lz] = on(a, 2.0);
+    LOGS.push([lx, lz, Math.round(a * deg)]);
+    for (const s of R() < 0.3 ? [0.1] : [-0.42, 0.46]) SEATED.push([tidy(lx + Math.cos(a) * s), tidy(lz - Math.sin(a) * s), Math.round(a * deg + (R() - 0.5) * 30)]);
+    for (let i = 0, n = 1 + Math.floor(R() * 2.99); i < n; i++) ROUND.push(on(a + 1.5 + i * (3.4 / Math.max(1, n)) + R() * 0.5, 1.5 + 0.7 * R()));
+  }
+}
 /* the fires farther off in the fields, drawn larger so that they read at a distance (ours) */
 const MID: [number, number, number][] = [], FAR: [number, number, number][] = [];
 {
@@ -256,7 +273,7 @@ export const tarutino1812: RoomScene = {
       doors: [{ to: 'street', at: [IN.x0 + LT + 1.0, DOOR_Z - 0.55], label: 'На крыльцо, на улицу' }] },
   ],
   fabric: {
-    parts: fabric,
+    parts: [...fabric, ...LOGS.map(([x, z, turn]) => logBench(x, z, turn)), logBench(KIN_FIRE[0] + 2, KIN_FIRE[1] + 0.2, 90), logBench(MEN_FIRE[0], MEN_FIRE[1] + 2, 0)],
     features: [{ kind: 'skyline', id: 'tarutino-camp-1812', proxy: 720, visibility: 5200, items: CAMP }],
     measure: yes('Глубина Нары у Тарутина — один аршин, ширина — 20 сажен; крутые берега обороняют фронт армии.', MD('19')),
     reconstructed: [
@@ -540,17 +557,21 @@ export const tarutino1812: RoomScene = {
     { tree: 'birch', at: [[-18, -12], [18, 20], [-19, 30], [20, -30], [-6, -48]], height: 15, note: ours('Берёзы у изб.', VILLAGE) },
   ],
   clutter: [
-    { kind: 'campfire', at: NEAR.map(([x, z], i) => [x, z, (i * 41) % 360]),
+    { kind: 'campfire', at: [...NEAR, ...MEADOW].map(([x, z], i) => [x, z, (i * 41) % 360]),
       note: once('Огни биваков.', '«Армии велено было разложить множество огней» (Михайловский-Данилевский, ч. 3, с. 76); «по вечерам… зажигались огни биваков» (с. 126). Места огней наши.', MD('76, 126')) },
     { kind: 'campfire', at: MID, scale: 2,
       note: once('Огни биваков в полях.', '«Армии велено было разложить множество огней» — Михайловский-Данилевский, ч. 3, с. 76. Места наши; дальние огни нарисованы крупнее, чтобы читались издали.', MD('76')) },
     { kind: 'campfire', at: FAR, scale: 3.4,
       note: once('Дальние огни лагеря.', '«Казалось, что в лагере стояло 200 или более тысяч человек» — Михайловский-Данилевский, ч. 3, с. 76. Места наши; огни нарисованы крупнее, чтобы читались издали.', MD('76')) },
-    { kind: 'shalash', at: SHELTERS,
+    { kind: 'shalash', at: [...SHELTERS, [14.6, 23.6, 215], [16.4, 16.6, 120], [24.6, 9.6, 200], [27.4, 27.4, 75], [21.6, 32.6, 290], [19.4, 36.4, 20], [36, 24.4, 250]],
       note: once('Шалаши.', '«Простые шалаши, сначала наметанные наскоро, становились обширнее» — Михайловский-Данилевский, ч. 3, с. 126; шалаш — и на листе 2528 у Висковатова (ч. 18). Места наши.',
         MD('126'), at('viskovatov-18', 'рис. 2528')) },
+    { kind: 'sitter', at: SEATED,
+      note: once('Солдаты и ополченцы у огней.', SOLDIER + 'Огней велено было разложить «множество», варить кашу с мясом, петь (Михайловский-Данилевский, ч. 3, с. 76—77). Сколько людей сидело у каждого огня и как, не записано: места и позы наши.', MD('76–77')) },
+    { kind: 'stander', at: ROUND,
+      note: once('Солдаты и ополченцы греются у огней.', SOLDIER + 'Огни и каша — Михайловский-Данилевский, ч. 3, с. 76—77; места и позы наши.', MD('76–77')) },
     { kind: 'cart', at: TAR_CARTS, note: ours('Обозные телеги.', 'Наше допущение; обозы купцов с вином, овощами, плодами — Михайловский-Данилевский, ч. 3, с. 125.', MD('125')) },
-    { kind: 'arms-stack', at: [[-6.9, 13.4, 20], [-7.0, 3.2, 140], [6.4, 28.6, 75], [-26.6, 42.4, 10], [-21.6, 42.8, 200], [28.4, 48.6, 80], [23.4, 47.6, 300], [-28.5, -10.5, 30], [30, -17, 120]],
+    { kind: 'arms-stack', at: [[-6.9, 13.4, 20], [-7.0, 3.2, 140], [6.4, 28.6, 75], [-26.6, 42.4, 10], [-21.6, 42.8, 200], [28.4, 48.6, 80], [23.4, 47.6, 300], [-28.5, -10.5, 30], [30, -17, 120], [12.4, 17.6, 60], [25.2, 24.2, 15], [19.6, 11.4, 100]],
       note: ours('Ружья составлены у огней.', 'Наше допущение: на отдыхе ружья составляли, прислонив одно к другому, ранцы клали рядом. Ружьё со штыком и ранец — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314); места наши.', at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»')) },
     { kind: 'haystack', at: [[-26, 20], [27, -6], [-34, -30]], note: ours('Стога.', VILLAGE) },
     { kind: 'woodpile', at: [[-8.2, 21, 90], [7.8, -13, 90], [-8.2, -14, 90]], note: ours('Поленницы у изб.', VILLAGE) },
@@ -567,7 +588,7 @@ export const tarutino1812: RoomScene = {
     { kind: 'barrel', at: [[TABLE.x - 1.2, TABLE.z - 1.6, 0], [-7.6, 16.4, 0]], note: ours('Бочонки.', 'Наше допущение; вино везли в лагерь обозами (Михайловский-Данилевский, ч. 3, с. 125).', MD('125')) },
   ],
   /* B-27: no smoke over the cold kettle — the first step of the quest is to lay its fire (the smoke by the item's state is lane L's) */
-  smoke: [...NEAR.slice(0, 14).map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
+  smoke: [...[...NEAR.slice(0, 14), ...MEADOW].map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
   /* H-4: what each is busy with, and those the sources add (mothers, a clerk, singers, the poet): tarutino-people-1812.ts */
   people: atWork([
     /* B-55: an orderly makes the izba ready for the envoy (ours) */
