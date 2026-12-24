@@ -98,9 +98,10 @@ const toGlobe = async () => { await page.evaluate(() => { const c = window.__chr
 const q = (xs, p) => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1) + 0.5))]; };
 const r1 = (x) => Math.round(x * 10) / 10;
 const results = {};
-/* D-62: what one frame of a place may draw, by the heaviest places of 24 Dec 2026 with room to grow (Sukharevka 1.4 M triangles in its
-   outdoors alone, Khodynka and the Winter Palace of 1914 some three thousand in their crowds): over it, a place is red in the table */
-const BUDGET = { triangles: 2_500_000, calls: 700, programs: 110 };
+/* D-62: what one frame of a place may draw, by the heaviest 1:1 scenes of 24 Dec 2026 (--set budget) with room to grow: Tarutino 2.31 M
+   triangles and 106 draws, Maloyaroslavets 1.68 M, the Winter Palace of 1914 1.66 M, the Ipatiev house 132 draws, 72 programs at most.
+   Over it a place is red: measure what grew before raising a bar, and never cut the picture to fit */
+const BUDGET = { triangles: 3_000_000, calls: 200, programs: 110 };
 const overBudget = (d) => d ? [d.triangles > BUDGET.triangles && `треугольников ${(d.triangles / 1e6).toFixed(2)} млн > ${BUDGET.triangles / 1e6}`,
   d.calls > BUDGET.calls && `вызовов ${d.calls} > ${BUDGET.calls}`, d.programs > BUDGET.programs && `программ ${d.programs} > ${BUDGET.programs}`].filter(Boolean) : [];
 /** set showing: the places of the table, each its way in and its walk (the names of their paths) */
@@ -420,7 +421,7 @@ await path('back to the globe again', async () => { await toGlobe(); await until
   }
 } else if (set === 'budget') {
   /* set budget (D-62): every 1:1 scene entered, and what one frame of it draws against BUDGET; the run fails when one is over */
-  const ids = [...(await import('node:fs')).readFileSync(new URL('../src/data/eras/timemachine/index.ts', import.meta.url), 'utf8').matchAll(/^\s*'([a-z0-9-]+)': \(\) => import\(/gm)].map((m) => m[1]);
+  const ids = [...(await import('node:fs')).readFileSync(new URL('../src/data/eras/timemachine/index.ts', import.meta.url), 'utf8').matchAll(/^\s*'([a-z0-9-]+)': \(\) => import\(/gm)].map((m) => m[1]).filter((x, i, all) => all.indexOf(x) === i);
   const over = [];
   for (const id of ids) {
     await inScene(id);
