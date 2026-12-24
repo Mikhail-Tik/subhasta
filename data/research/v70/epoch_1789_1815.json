@@ -1103,6 +1103,15 @@
    "url": "https://archive.org/details/zhizngrafasperanskogot1ch1i257",
    "host": "facsimile",
    "note": "Постраничная копия в Internet Archive; выдержки сверены по изображению страницы."
+  },
+  "czartoryski-memoires-1887-t1": {
+   "source_type": "memoir",
+   "author_or_institution": "Адам Чарторыйский, в 1804 г. управлявший Министерством иностранных дел России",
+   "title": "Mémoires du prince Adam Czartoryski et correspondance avec l’empereur Alexandre Ier. T. 1. Paris: E. Plon, Nourrit et Cie, 1887",
+   "year": 1887,
+   "url": "https://archive.org/details/mmoiresduprincea01czar",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive; выдержки сверены по изображению страницы."
   }
  },
  "beats": [
@@ -5096,6 +5105,11 @@
      "edition": "fn-third-coalition",
      "cite": "«la cour avait pris le deuil»; союзный договор «fut signé le 11 avril 1805»",
      "flag": "S"
+    },
+    {
+     "edition": "czartoryski-memoires-1887-t1",
+     "flag": "S",
+     "cite": "т. 1, с. 378: «La nouvelle de l’exécution du duc d’Enghien arriva par courrier un samedi. Dès le lendemain, la cour parut en deuil»; с. 380: «Les relations entre les deux cabinets ne pouvaient plus continuer». О союзе с Англией 11 апреля 1805 г. на этих страницах не сказано: здесь — траур и разрыв с Францией, с которых, по Чарторыйскому, началась подготовка войны"
     }
    ]
   },

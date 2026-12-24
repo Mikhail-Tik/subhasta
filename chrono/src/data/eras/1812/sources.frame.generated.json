@@ -138,6 +138,16 @@
   "host": "academic_edition"
  },
  {
+  "id": "czartoryski-memoires-1887-t1",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Адам Чарторыйский, в 1804 г. управлявший Министерством иностранных дел России",
+  "title": "Mémoires du prince Adam Czartoryski et correspondance avec l’empereur Alexandre Ier. T. 1. Paris: E. Plon, Nourrit et Cie, 1887",
+  "year": 1887,
+  "url": "https://archive.org/details/mmoiresduprincea01czar",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive; выдержки сверены по изображению страницы."
+ },
+ {
   "id": "ermolov-1991",
   "sourceType": "memoir",
   "authorOrInstitution": "А. П. Ермолов",
