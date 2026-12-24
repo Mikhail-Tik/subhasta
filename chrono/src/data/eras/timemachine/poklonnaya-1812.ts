@@ -88,8 +88,8 @@ const MOSCOW: SkylineItem[] = [
   { type: 'onion-church', bearing: beside(IVAN, -125, 30)[0], distance: beside(IVAN, -125, 30)[1], base: GROUND, height: 34, width: 22, heads: 5, gilt: true },
   { type: 'bell-tower', bearing: IVAN[0], distance: IVAN[1], base: GROUND, height: 81, width: 16 },
   /* B-64: the village of Fili, a kilometre north-north-east, between the hill and the river (bearing 29° from the hill, the same
-     unchecked points as the Fili scene's; its yards ours) */
-  { type: 'town', bearing: [25, 33], distance: [900, 1180], base: GROUND, count: 22, seed: 29, height: [4, 6] },
+     unchecked points as the Fili scene's; its yards ours), on its terrace a few metres over the plain by the river (ours) */
+  { type: 'town', bearing: [25, 33], distance: [900, 1180], base: GROUND + 6.5, count: 22, seed: 29, height: [4, 6] },
   /* the Novodevichy convent in the river's loop: its walls with corner towers, the cathedral, the tall bell tower by the east wall */
   { type: 'walls', bearing: NOVO[0], distance: NOVO[1], base: GROUND, height: 9,
     outline: [[-125, -175], [130, -170], [140, 170], [-130, 175]], towers: [[0, 24], [1, 24], [2, 24], [3, 24]] },
