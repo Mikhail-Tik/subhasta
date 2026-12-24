@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+### 24 Dec 2026 — R-12: «В это же время» of the world in the revolution film (6a391695, 4f185780, docs 407ffcaa)
+- 29 voices (raw/K.json, raw/L.json), each excerpt checked on its leaf: the Titanic (Mersey report, Beesley, Hardy), the Fourteen Points (Evening Star, House, Billy Sunday), Compiègne (the armistice text, Erzberger, Foch), Tsushima from Togo's side, Einstein in Bern (Annalen der Physik 1905, Moszkowski), the Balfour letter (Weizmann, Cecil), Sarajevo (Potiorek's deposition, Benedict, the Tribune), the Spanish flu (Massachusetts report 1919, Murtaugh's diary 1918); Gorky and Bunin as the word of the age. Seven new regions; the rule of three holds in every cell (release check errors == []).
+- Contexts say what happened there at the same time, no invented causality (the owner's principle of 23 Dec).
+
 - **F-32 (24 Dec 2026): the threshold — a door of a 1:1 scene is walked through (BOARD F-32; codex-fable; on the author's word of
   24 Dec: «нужно начать проработать возможность зайти внутрь»).** `67fb4b1a`, `ad78d18f`, docs `3a57efee`. Until now a step into a door flew
   the eye to the next space's first view: across the room, turned to that view's aim, the light changed at a stroke (in the
