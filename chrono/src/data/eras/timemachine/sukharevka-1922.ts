@@ -523,7 +523,7 @@ export const sukharevka1922: RoomScene = {
       note: ours('Сборщица на помощь голодающим.', 'Наше допущение: сбор на рынке не описан. Что сборы шли в пользу голодающих, видно у Маккензи (игорные дома Петрограда, p. 212).', at('mackenzie1923', 'p. 212')) },
     { id: 'su-bukinist', space: 'square', dress: 'blouse-1880s', pose: 'work', at: [-15, 32.1], turn: 180, palette: [0x5a4e40, 0x3a3430, 0x2a2420], height: 1.68,
       note: once('Старый букинист.', 'Гиляровский о сухаревских букинистах и об одном, «который ещё торгует и теперь» (с. 40—41) — в 1926 году; облик — наш.', at('giliarovsky1926', 'с. 40—41')) },
-    { id: 'su-student', space: 'square', dress: 'suit-1917', pose: 'read', at: [-14.7, 34.5], turn: facing([-14.7, 34.5], [-15, 33]), palette: [0x2a3040, 0x22262e, 0xd8d0c0], height: 1.8,
+    { id: 'su-student', space: 'square', dress: 'suit-1917', pose: 'read', at: [-14.7, 34.5], turn: facing([-14.7, 34.5], [-15, 33]), palette: [0x2a3040, 0x22262e, 0xd8d0c0], height: 1.8, years: 21,
       note: ours('Студент листает книгу.', 'Наше допущение.') },
     /* the «развал»: a lady of the old world with her furs, a buyer haggling */
     { id: 'su-byvshaya', space: 'square', dress: 'gown-19c', pose: 'stand', at: [-23.6, 36.0], turn: facing([-23.6, 36.0], [-21.9, 38.1]), palette: [0x2c2a34, 0x3e3438, 0x6a2a3a], height: 1.66,
@@ -541,7 +541,7 @@ export const sukharevka1922: RoomScene = {
       note: ours('Второй мальчишка смотрит на калачи.', 'Наше допущение.') },
     { id: 'su-militsioner', space: 'square', dress: 'worker-1917', pose: 'stand', at: [6.4, 41.2], turn: facing([6.4, 41.2], [6, 30]), palette: [0x1e2228, 0x1a1c20, 0xa82a22], height: 1.78,
       note: ours('Милиционер у трамвайной линии.', 'Наше допущение: формы московской милиции 1922 года мы не нашли; тёмная куртка, фуражка и красная повязка — по общему облику 1917—1922 годов.') },
-    { id: 'su-izvozchik', space: 'square', dress: 'peasant-19c', pose: 'stand', at: [22.4, 49.4], turn: facing([22.4, 49.4], [18, 44]), palette: [0x2a2a30, 0x3a3634, 0x6a5a40], height: 1.74,
+    { id: 'su-izvozchik', space: 'square', dress: 'peasant-19c', pose: 'stand', at: [22.4, 49.4], turn: facing([22.4, 49.4], [18, 44]), palette: [0x2a2a30, 0x3a3634, 0x6a5a40], height: 1.74, years: 52, wears: { coat: 'poddyovka', color: 0x232a3a, hat: 'peakcap', hatColor: 0x1e2026, sash: 0x6a2a24, feet: 'boots' },
       note: once('Извозчик ждёт седока.', 'Маккензи: его московский извозчик в прошлом был экспортным купцом с конторами в Париже и Лондоне, купил пролётку — «гораздо более лёгкая жизнь» (p. 38).', at('mackenzie1923', 'p. 38')) },
     /* the peasants with their carts, the porters and passers-by of the aisles */
     { id: 'su-krestyanin-1', space: 'square', dress: 'peasant-19c', pose: 'work', at: [-46.2, 37.6], turn: facing([-46.2, 37.6], [-47, 39.5]), palette: [0xd8ccb0, 0x5a5048, 0xa03a2a], height: 1.72,

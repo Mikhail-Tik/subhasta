@@ -684,16 +684,19 @@ export function veilOf(face: Face, thick: number, brow: number, cheek: number, n
 }
 
 /** A kerchief folded in a triangle and tied under the chin, about the middle of the head: the cloth over the crown, its two sides drawn in
- *  along the jaw to the knot, the point that lies between the shoulder blades, the knot and its two ends. */
-export function kerchief(face: Face, seed: number): THREE.BufferGeometry[] {
+ *  along the jaw to the knot, the point (`pad` further out over a thick coat) that lies between the shoulder blades, the knot and its two ends. */
+export function kerchief(face: Face, seed: number, pad = 0): THREE.BufferGeometry[] {
   const out = [veilOf(face, 0.012, 0.05, -0.085, -0.115, seed)], ply = (x: number): number => Math.sin(x + seed);
-  for (const side of [-1, 1]) out.push(surface(10, 6, (u, v) => {
-    /* u: from the temple down to the knot; v: from the face's edge back to the nape */
-    const q = side > 0 ? u : 1 - u, e0 = [0.079 - 0.062 * q ** 1.7, 0.0 - 0.142 * q, -0.058 - 0.016 * Math.sin(q * Math.PI) - 0.014 * q], e1 = [0.092 - 0.034 * q, -0.035 - 0.115 * q, 0.028 + 0.018 * q];
-    const m = 0.016 * Math.sin(v * Math.PI) * (1 - 0.3 * q) + 0.0022 * ply(v * 13 + q * 4) * smooth(0, 0.3, q);
-    return [side * (e0[0]! + (e1[0]! - e0[0]!) * v + m), e0[1]! + (e1[1]! - e0[1]!) * v - 0.008 * Math.sin(v * Math.PI) * q, e0[2]! + (e1[2]! - e0[2]!) * v];
-  }, (u, v) => 0.86 + 0.14 * ply(v * 13 + (side > 0 ? u : 1 - u) * 4), { open: true }));
-  const back = [[-0.01, 0.119], [-0.07, 0.109], [-0.13, 0.095], [-0.17, 0.096], [-0.2, 0.114], [-0.25, 0.142], [-0.32, 0.158], [-0.4, 0.162]];
+  for (const side of [-1, 1]) out.push(surface(16, 8, (u, v) => {
+    /* u: from the brow, where it comes out from under the cloth of the crown, down along the cheek to the knot; v: from the face's edge back to the nape.
+       It lies on the head as far as the jaw, then the two sides are drawn together */
+    const q = side > 0 ? u : 1 - u, a = 0.8 + 0.42 * smooth(0, 0.5, q) - 0.3 * smooth(0.55, 0.8, q) + (1.15 - 0.2 * q) * v, y = 0.052 - 0.194 * q - (0.012 + 0.02 * q) * v, k = smooth(-0.05, -0.14, y);
+    const lies = 0.0075 + 0.0115 * smooth(0.02, 0.2, q) + 0.005 * Math.sin(v * Math.PI) * q + 0.002 * ply(v * 12 + q * 5) * smooth(0.15, 0.5, q);
+    const on = headAt(Math.max(y, -0.062), side * Math.sin(a), -Math.cos(a), face, lies), to: P3 = [side * (0.013 + 0.046 * smooth(0, 1, v)), -0.141 - 0.012 * v, -0.083 + 0.13 * v];
+    const slack = 0.007 * Math.sin(v * Math.PI) * k;
+    return [on[0] + (to[0] - on[0]) * k + side * slack, y + (to[1] - y) * k, on[2] + (to[2] - on[2]) * k];
+  }, (u, v) => 0.84 + 0.12 * ply(v * 12 + (side > 0 ? u : 1 - u) * 5) + 0.06 * smooth(0, 0.2, v), { open: true }));
+  const back = [[-0.01, 0.119], [-0.07, 0.112], [-0.12, 0.105], [-0.155, 0.112 + 0.6 * pad], [-0.19, 0.134 + pad], [-0.25, 0.163 + pad], [-0.32, 0.179 + pad], [-0.4, 0.183 + pad]] as const;
   const lies = (y: number): number => { let i = 1; while (i < back.length - 1 && back[i]![0]! > y) i++; const [y0, z0] = back[i - 1]!, [y1, z1] = back[i]!; return z0! + (z1! - z0!) * smooth(0, 1, (y0! - y) / (y0! - y1!)); };
   out.push(surface(10, 10, (u, v) => {
     /* round the back of the head and the neck between the two sides, then flat on the back */
@@ -701,6 +704,8 @@ export function kerchief(face: Face, seed: number): THREE.BufferGeometry[] {
     const ring = 0.92 + 0.08 * smooth(0, 0.16, v), wide = (0.09 - 0.012 * smooth(0, 0.35, v)) * ring, ripple = 0.004 * ply(x * 7 + v * 3) * smooth(0.05, 0.4, v);
     return [wide * Math.sin(a) + (x * half - wide * Math.sin(a)) * flat, y, (0.012 + (z * ring - 0.012) * Math.cos(a)) * (1 - flat) + (z - 0.014 * x * x) * flat + ripple];
   }, (u, v) => 0.86 + 0.16 * ply((u * 2 - 1) * 7 + v * 3), { open: true }));
+  /* the corner on the back goes with the shoulders, not with the head */
+  out[out.length - 1]!.userData.falls = true;
   /* the knot and its ends */
   out.push(surface(8, 4, (u, v) => { const [c, s] = round(u), a = v * Math.PI, r = Math.sin(a); return [0.019 * c * r, -0.142 + 0.0125 * Math.cos(a), -0.083 + 0.0125 * s * r]; }));
   for (const side of [-1, 1]) out.push(surface(6, 4, (u, v) => {
