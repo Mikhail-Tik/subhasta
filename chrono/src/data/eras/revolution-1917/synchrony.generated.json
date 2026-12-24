@@ -824,32 +824,6 @@
   }
  },
  {
-  "id": "rev-p1-empire-g2-life",
-  "chapterId": "p1-empire",
-  "date": {
-   "start": "1898-05-20",
-   "precision": "month"
-  },
-  "regionId": "r-27",
-  "lens": "everyday",
-  "kind": "context",
-  "form": "record",
-  "headline": "Быт: Ссылка в Шушенском",
-  "context": "Ссыльному казна платит 8 руб. в месяц, и за них у Ульянова чистая комната, стол, стирка и починка белья — «и то считалось, что дорого платит» (Крупская, с. 32).",
-  "provenance": {
-   "sourceId": "krupskaya-1926",
-   "citationDetail": "с. 27–28, 32",
-   "certainty": "V"
-  },
-  "place": {
-   "name": "Шушенское",
-   "coord": {
-    "lat": 53.3271,
-    "lng": 91.937
-   }
-  }
- },
- {
   "id": "rev-voice-j-6",
   "chapterId": "p1-empire",
   "date": {
@@ -1641,32 +1615,6 @@
   }
  },
  {
-  "id": "rev-1-japan-5-life",
-  "chapterId": "2-1905",
-  "date": {
-   "start": "1905-03-10",
-   "precision": "day"
-  },
-  "regionId": "r-29",
-  "lens": "everyday",
-  "kind": "context",
-  "form": "record",
-  "headline": "Быт: Мукден: армия отходит к Телину",
-  "context": "«Вечером упаковывали подарки офицерам и солдатам санитарного поезда Аликс на Пасху» — запись царя в день мукденских известий (дневник, с. 215).",
-  "provenance": {
-   "sourceId": "nicholas-diary-1991",
-   "citationDetail": "с. 215 (записи 25 февраля — 2 марта ст. ст.)",
-   "certainty": "V"
-  },
-  "place": {
-   "name": "Мукден",
-   "coord": {
-    "lat": 41.8,
-    "lng": 123.43
-   }
-  }
- },
- {
   "id": "rev-voice-k-19",
   "chapterId": "2-1905",
   "date": {
@@ -1840,33 +1788,6 @@
   "people": [
    "togo"
   ]
- },
- {
-  "id": "rev-2-1905-2-life",
-  "chapterId": "2-1905",
-  "date": {
-   "start": "1905-06-27",
-   "precision": "day",
-   "time": "22:00"
-  },
-  "regionId": "r-28",
-  "lens": "everyday",
-  "kind": "context",
-  "form": "record",
-  "headline": "Быт: Восстание на броненосце «Князь Потёмкин-Таврический»",
-  "context": "Мясо «было полно червей», судовой врач признал его отличным, команда молча ела хлеб и пила воду; Фельдман сам видел остатки этого мяса на корабле (Фельдман, с. 33, сноска).",
-  "provenance": {
-   "sourceId": "feldman-potemkin-1908",
-   "citationDetail": "с. 32–35, 44",
-   "certainty": "V"
-  },
-  "place": {
-   "name": "Вход в Одесский залив",
-   "coord": {
-    "lat": 46.5,
-    "lng": 30.8
-   }
-  }
  },
  {
   "id": "rev-voice-k-21",
@@ -3157,32 +3078,6 @@
    "richardson-wright"
   ],
   "later": true
- },
- {
-  "id": "rev-3-duma-8-life",
-  "chapterId": "3-duma",
-  "date": {
-   "start": "1913-05-25",
-   "precision": "month"
-  },
-  "regionId": "r-30",
-  "lens": "everyday",
-  "kind": "context",
-  "form": "record",
-  "headline": "Быт: 300-летие дома Романовых: Волга и Кострома",
-  "context": "Погода: на Волге от Нижнего до Костромы «дул холодный резкий ветер»; у красиво убранных сходов к воде группы крестьян ждали царя «да так и не дождались» (Коковцов, с. 169).",
-  "provenance": {
-   "sourceId": "kokovtsov-1933-t2",
-   "citationDetail": "с. 164, 168–169",
-   "certainty": "V"
-  },
-  "place": {
-   "name": "Кострома",
-   "coord": {
-    "lat": 57.7677,
-    "lng": 40.9264
-   }
-  }
  },
  {
   "id": "rev-voice-life-11",
@@ -5024,32 +4919,6 @@
   }
  },
  {
-  "id": "rev-6-train-6-life",
-  "chapterId": "6-train",
-  "date": {
-   "start": "1917-09-10",
-   "precision": "day"
-  },
-  "regionId": "r-31",
-  "lens": "everyday",
-  "kind": "context",
-  "form": "record",
-  "headline": "Быт: Корниловское выступление",
-  "context": "На штабном вагоне «дикой дивизии» солдаты подняли красный флаг «Земля и воля»; «машинист, стрелочник, смазчик становились агитаторами» (Троцкий, т. 2, с. 268, 270).",
-  "provenance": {
-   "sourceId": "trotsky-history-2-1933",
-   "citationDetail": "с. 266–270",
-   "certainty": "S"
-  },
-  "place": {
-   "name": "Луга",
-   "coord": {
-    "lat": 58.737,
-    "lng": 29.846
-   }
-  }
- },
- {
   "id": "rev-voice-6-train-4",
   "chapterId": "6-train",
   "date": {
@@ -6751,33 +6620,6 @@
   }
  },
  {
-  "id": "rev-9-yekaterinburg-5-life",
-  "chapterId": "9-yekaterinburg",
-  "date": {
-   "start": "1918-07-18",
-   "precision": "day",
-   "time": "03:15"
-  },
-  "regionId": "r-32",
-  "lens": "everyday",
-  "kind": "context",
-  "form": "record",
-  "headline": "Быт: Убийство членов дома Романовых под Алапаевском",
-  "context": "Кухарка Кривова: «обед я подала в 6 часов и во время обеда большевики все торопили» — обещали ночью везти в Синячиху (Соколов, с. 259). В октябре на груди Елизаветы Фёдоровны нашли икону Спасителя с надписью «Вербная Суббота 13 апреля 1891 года» (с. 262).",
-  "provenance": {
-   "sourceId": "sokolov-1925",
-   "citationDetail": "с. 256–262",
-   "certainty": "V"
-  },
-  "place": {
-   "name": "Алапаевск, Напольная школа",
-   "coord": {
-    "lat": 57.849,
-    "lng": 61.695
-   }
-  }
- },
- {
   "id": "rev-voice-j-1",
   "chapterId": "9-yekaterinburg",
   "date": {
@@ -7451,32 +7293,6 @@
    "coord": {
     "lat": 55.7601,
     "lng": 37.6186
-   }
-  }
- },
- {
-  "id": "rev-e1-after-6-life",
-  "chapterId": "e1-after",
-  "date": {
-   "start": "1924-01-21",
-   "precision": "day"
-  },
-  "regionId": "r-33",
-  "lens": "everyday",
-  "kind": "context",
-  "form": "record",
-  "headline": "Быт: Судьбы: Ленин (1924), Бухарин (1938), Троцкий (1940)",
-  "context": "Седова о Сухуме, куда поезд пошёл дальше: «Цвели мимозы… Был январь, в Москве стояли лютые морозы»; в столовой дома отдыха рядом висели два портрета — Ленина в трауре и Троцкого (Троцкий, с. 250).",
-  "provenance": {
-   "sourceId": "trotsky-my-life-2-1930",
-   "citationDetail": "с. 249–250",
-   "certainty": "V"
-  },
-  "place": {
-   "name": "Тифлис, вокзал",
-   "coord": {
-    "lat": 41.7215,
-    "lng": 44.799
    }
   }
  }

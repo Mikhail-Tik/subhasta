@@ -300,8 +300,12 @@ for cid in [c for c in ORDER if c in chapters]:
         src = life_source(b)
         # a detail of daily life may rest on a memoir: the provenance then names the memoir, and the note still counts for no rule
         if editions[src['edition']]['source_type'] not in CONTEXT | {'memoir'}: continue
-        w = b['where']
+        w = b['where']; known = set(regions)
         r = region_of({'id': b['id'], 'chapter': cid, 'region': 'city', 'place': {'name': w['name'], 'lat': w['coord']['lat'], 'lng': w['coord']['lng']}})
+        # a memoir's detail joins a region the chapter's voices already hold: it opens no new region, which would owe the rule of three
+        if editions[src['edition']]['source_type'] == 'memoir' and (r['id'] not in known or cid not in r['activeIn']):
+            if r['id'] not in known: del regions[r['id']]
+            continue
         if cid not in r['activeIn']: r['activeIn'].append(cid)
         nodes.append({'id': b['id'] + '-life', 'chapterId': cid, 'date': date_of(b), 'regionId': r['id'], 'lens': 'everyday', 'kind': 'context',
                       'form': 'record', 'headline': life_headline(b['what']), 'context': text, 'provenance': prov(src),
