@@ -147,6 +147,9 @@ const fabric: FabricPart[] = [
   /* the crown, carried west (B-54) to hold the redoubt */
   { kind: 'box', at: [-10.5, -2, 0], size: [79, 2, 58], material: 'grass' },
   { kind: 'box', at: [0, GROUND - 0.06, 0], size: [2000, 0.05, 2000], material: 'grass' },
+  /* B-64: the way trodden from the west to the staff, by the aides, the orderlies and their horses: darker, flattened grass (ours) */
+  { kind: 'box', at: [-0.6, -0.02, 1.4], size: [2.6, 0.03, 10.5], turn: -58, material: 'grass', tint: 0x5c5e3e },
+  { kind: 'box', at: [-3.2, -0.02, 3.4], size: [3.4, 0.03, 3.0], turn: 20, material: 'grass', tint: 0x62623f },
   /* bare earth trodden by the staff about the table, in patches (ours) */
   { kind: 'box', at: [6.2, -0.03, -2.4], size: [6.5, 0.03, 4.2], turn: 18, material: 'earth' },
   { kind: 'box', at: [4.2, -0.03, -1.2], size: [3.8, 0.03, 2.6], turn: -24, material: 'earth' },
@@ -198,12 +201,12 @@ export const poklonnaya1812: RoomScene = {
       blocks: [[TABLE.x - 0.5, TABLE.x + 0.5, TABLE.z - 0.7, TABLE.z + 0.7], [10.0, 13.2, 1.6, 3.4], [DRUM.x - 0.35, DRUM.x + 0.35, DRUM.z - 0.35, DRUM.z + 0.35],
         [GUARD_DRUM.x - 0.3, GUARD_DRUM.x + 0.3, GUARD_DRUM.z - 0.3, GUARD_DRUM.z + 0.3],
         [STACKS.x - 1.5, STACKS.x + 1.5, STACKS.z - 0.55, STACKS.z + 0.55]],
-      /* B-59: the eye comes down at the south side of the staff, behind the gun that will give the signal (М.-Д., ч. 2, с. 323), and
-         looks first at the city: nothing stands between it and Moscow, the town lies below across the whole width, the Kremlin a
-         little left of the middle (bearing 73°, 7,2 km), the gun in the right third, low, under the town. The angle of every house and
-         church is still its true one; the lens is a man's look that has found the city (28°, a normal lens); the emperor at the table,
-         the generals and the guard are to the left when he turns. */
-      eye: [3.6, 1.7, 3.0], aim: [61.8, 0.02, -11.5], fov: 28,
+      /* B-64: who waits, and for what, in one look. The eye comes down a dozen paces behind the staff, west of it, and looks where
+         they look: the emperor at his table, his back to us, in the left third; the generals about him; past them, below, Moscow across
+         the whole width, the Kremlin a little right of the middle and in the clear between the figures (bearing 73°, 7,2 km), the gun
+         for the signal at the right. The figures are of a man's height and the city of its true angle: from the hill's own height a
+         standing man covers the town's lower edge, as on Vereshchagin's canvas of the same hour. The lens is a little long (26°). */
+      eye: [-5.0, 1.7, 4.0], aim: [52.06, 0.02, -14.54], fov: 26,
       doors: [{ to: 'redoubt', at: [-23.2, 2.4], label: 'К брошенному редуту' }] },
     /* B-54: the unfinished redoubt on the west edge of the crown (its outline and place: ours) */
     { id: 'redoubt', name: 'Брошенный редут', kind: 'yard', bounds: [-49, -22, -20, 20], ceiling: 14,

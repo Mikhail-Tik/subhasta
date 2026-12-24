@@ -704,8 +704,10 @@ ${GROUND_NOISE}`);
                gold, brighter than its light alone gives, and the haze takes less of it — «autant de globes lumineux» (Labaume, p. 178);
                under cloud, at dusk and at night it is metal again */
             'float sunK = uGilt, gold = vHaze >= 2.0 ? 1.0 : 0.0, gh = vHaze - 2.0;\n' +
-            'vec3 lit = mix(gl_FragColor.rgb, linearToOutputTexel(vec4(vColor.rgb * 1.6, 1.0)).rgb, 0.82 * sunK);\n' +
-            'gl_FragColor.rgb = vHaze < 0.0 ? mix(vColor.rgb * 1.7, air, clamp(-vHaze - 1.0, 0.0, 1.0) * 0.55) : gold > 0.5 ? mix(lit, air, gh * (1.0 - 0.5 * sunK)) : mix(gl_FragColor.rgb, air, vHaze);');
+            /* B-64: brighter still, and the air takes a third of what it takes of plaster: a gilt head in the sun is the brightest thing
+               on the horizon, the first the eye finds */
+            'vec3 lit = mix(gl_FragColor.rgb, linearToOutputTexel(vec4(vColor.rgb * 2.1, 1.0)).rgb, 0.9 * sunK);\n' +
+            'gl_FragColor.rgb = vHaze < 0.0 ? mix(vColor.rgb * 1.7, air, clamp(-vHaze - 1.0, 0.0, 1.0) * 0.55) : gold > 0.5 ? mix(lit, air, gh * (1.0 - 0.66 * sunK)) : mix(gl_FragColor.rgb, air, vHaze);');
     };
     sky.customProgramCacheKey = () => 'room-skyline';
     extra.push(sky);
