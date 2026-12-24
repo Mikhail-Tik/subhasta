@@ -9,6 +9,7 @@ import { City } from '../src/field3d/city';
 import { Ground, readGrounds } from '../src/field3d/ground';
 import { Life, type LifeFile } from '../src/field3d/life';
 import { readPlan } from '../src/field3d/plan1812';
+import { GLASS, lampPosts, postsOf, roundPosts, toSegment } from '../src/field3d/shared/lampposts';
 import { groundOf, planOf, relief } from './relief';
 
 const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'moscow')!;
@@ -54,6 +55,25 @@ describe('the street life of Moscow', () => {
         prev = now;
       }
     }
+  });
+  it('leads everyone round the lantern posts, and lights the posts themselves (L-57)', () => {
+    const posts = postsOf(plan.city!), lanes = (life as unknown as { lanes: { pts: { x: number; z: number }[] }[] }).lanes;
+    expect(posts.length).toBe(city.stats.lanterns); expect(posts.length).toBeGreaterThanOrEqual(103);   // as many as the town had before, or more
+    let near = Infinity;
+    for (const p of posts) for (const L of lanes) for (let k = 1; k < L.pts.length; k++) near = Math.min(near, toSegment(p, L.pts[k - 1]!, L.pts[k]!).d);
+    expect(near).toBeGreaterThan(0.85);
+    for (const [mm, anim] of [[DAY, 400], [-30 * 1440 + 720, 50], [16 * 60, 900], [NIGHT, 77]] as const) for (const q of at(mm, anim)) for (const p of posts) if (Math.hypot(p.x - q.x, p.z - q.z) < 0.4) throw new Error(`${q.type} in a post at ${q.x.toFixed(1)}, ${q.z.toFixed(1)}`);
+    const glow = (life as unknown as { lamps: THREE.Points }).lamps.geometry.getAttribute('position');
+    expect(glow.count).toBe(posts.length);
+    posts.forEach((p, i) => { expect(Math.hypot(glow.getX(i) - p.x, glow.getZ(i) - p.z)).toBeLessThan(0.01); expect(glow.getY(i) - g.heightAt(p.x, p.z)).toBeCloseTo(GLASS, 2); expect(city.solidAt(p.x, p.z)).toBe(false); });
+  });
+  it('a post keeps off the roadway of a crossing street; a way with a post on it bends round it and comes back', () => {
+    const streets = [{ id: 'a', width: 12, line: [{ x: 0, z: 0 }, { x: 200, z: 0 }] }, { id: 'b', width: 12, line: [{ x: 52, z: -80 }, { x: 52, z: 80 }] }], all = lampPosts(streets, () => false);
+    expect(all.length).toBe(9);
+    for (const p of all) for (const s of streets) expect(toSegment(p, s.line[0]!, s.line[1]!).d).toBeGreaterThan(4.6);
+    const way = roundPosts([{ x: 0, z: 0 }, { x: 8, z: 0 }, { x: 16, z: 0 }], [{ x: 8, z: 0.3, ux: 1, uz: 0 }], () => false), low = Math.min(...way.map((q) => q.z));
+    expect(low).toBeCloseTo(-0.7, 2); expect(way[0]).toEqual({ x: 0, z: 0 }); expect(way[way.length - 1]!.z).toBe(0);
+    for (let k = 1; k < way.length; k++) expect(Math.abs((way[k]!.z - way[k - 1]!.z) / (way[k]!.x - way[k - 1]!.x))).toBeLessThan(0.45);
   });
   it('keeps everyone out of the houses', () => {
     const inside = at(DAY, 400).filter((q) => city.solidAt(q.x, q.z));

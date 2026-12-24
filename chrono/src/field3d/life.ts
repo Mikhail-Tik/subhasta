@@ -24,6 +24,7 @@ import { onHead } from './shared/manform';
 import { LIMB_GLSL, SKIRT_STRIDE, STRIDE, WALK_GLSL } from './shared/walk';
 import { CHARACTER_GLSL, NOISE_GLSL } from './shared/finish';
 import { PUFF_GLSL, puffTile } from './shared/puffs';
+import { GLASS, type Post, postsOf, roundPosts } from './shared/lampposts';
 import { AIR_GLSL } from './common';
 import { B, BEARD, Builder, HAIR, headgear, HORSE, horseBody, JOINT, manArms, manHead, manLegs, manTrunk, P, PLAIN } from './geometry';
 import type { Ground } from './ground';
@@ -503,6 +504,7 @@ varying float vK;
 void main() {
   vec4 mv = viewMatrix * vec4(position, 1.0);
   float d = max(1.0, -mv.z);
+  mv.xyz *= 1.0 - min(0.5, 0.55 / d);   // the flame is seen through its glass: before the box, not in it
   vK = uLit * (0.88 + 0.12 * sin(uT * (5.0 + aSeed * 3.0) + aSeed * 40.0)) * (1.0 - smoothstep(250.0, 500.0, d));
   gl_Position = projectionMatrix * mv;
   gl_PointSize = vK <= 0.01 ? 0.0 : clamp(2.6 * uPx / d, 2.0, 90.0);
@@ -587,6 +589,8 @@ export class Life {
   private readonly smokeU: Record<string, THREE.IUniform>;
   private readonly lamps: THREE.Points;
   private readonly posts: THREE.Mesh | null = null;
+  /** the lantern posts the town itself has built (city.ts, buildLanterns), by squares of eight metres */
+  private readonly lit = new Map<string, Post[]>();
   private readonly pools: THREE.Mesh;
   private readonly lampU: Record<string, THREE.IUniform>;
   private readonly materials: THREE.ShaderMaterial[] = [];
@@ -626,6 +630,8 @@ export class Life {
       mesh.frustumCulled = false; mesh.renderOrder = 2; this.materials.push(mat); this.group.add(mesh);
       this.shade = { geo, at: mk('aAt'), shape: mk('aShape'), cap };
     }
+    const own = postsOf(city);
+    for (const p of own) { const k = `${Math.floor(p.x / 8)},${Math.floor(p.z / 8)}`, c = this.lit.get(k); if (c) c.push(p); else this.lit.set(k, [p]); }
     /* the lanes: both sides of every named street; outside each street-facing edge of a quarter, two metres off its red line */
     let id = 0;
     /* a plan that names no street (Petersburg, 1776) has its quarters' fronts for streets: each is walked and lit like a named one, its carts
@@ -643,7 +649,8 @@ export class Life {
       }
       if (pts.length > 1) lane1(pts, named, square);
     };
-    const lane1 = (pts: { x: number; z: number }[], named: boolean, square: boolean): void => {
+    const lane1 = (way: { x: number; z: number }[], named: boolean, square: boolean): void => {
+      const pts = own.length ? roundPosts(way, this.postsNear(way), solid) : way;
       const cum = [0];
       for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1]! + Math.hypot(pts[k]!.x - pts[k - 1]!.x, pts[k]!.z - pts[k - 1]!.z));
       const len = cum[cum.length - 1]!;
@@ -727,6 +734,7 @@ export class Life {
       const near = this.lanes.filter((o) => Math.hypot(o.cx - w.x, o.cz - w.z) < o.len / 2 + 6);
       const free = (x: number, z: number): boolean => {
         for (let k = 0; k < 8; k++) if (this.solid(x + Math.cos(k * 0.785) * 1.05, z + Math.sin(k * 0.785) * 1.05)) return false;
+        if (this.post(x, z, 1.3)) return false;
         for (const o of near) for (let k = 1; k < o.pts.length; k++) {
           const a = o.pts[k - 1]!, b = o.pts[k]!, dx = b.x - a.x, dz = b.z - a.z, u = Math.min(1, Math.max(0, ((x - a.x) * dx + (z - a.z) * dz) / Math.max(1e-6, dx * dx + dz * dz)));
           if (Math.hypot(a.x + dx * u - x, a.z + dz * u - z) < 1.45) return false;
@@ -738,12 +746,12 @@ export class Life {
         if (free(x, z)) { this.boxes.set(L.id, { x, z, yaw: Math.atan2(w.x + w.fx * 2.2 - x, -(w.z + w.fz * 2.2 - z)) }); break; }
       }
     }
-    /* the lanterns along the named streets, on the houses' side, every 60 m (lit by the dvorniks: Atkinson and Walker, Vol. III,
+    /* the lanterns: on the town's own posts, or, where it has none, along the lanes on the houses' side, every 60 m (lit by the dvorniks: Atkinson and Walker, Vol. III,
        «Dvornick» — so only while the dvorniks are in the town) */
-    const lamps: number[] = [];
+    const lamps: number[] = own.flatMap((p, i) => [p.x, this.g.heightAt(p.x, p.z) + GLASS, p.z, h1(i, 51)]);
     for (const L of this.lanes) {
-      if (!L.named || L.square || (fronts && Math.hypot(L.cx, L.cz) > 1500)) continue;
-      for (let s = 20 + (L.id % 2) * 30; s < L.len - 10; s += 60) { const q = along(L, s); lamps.push(q.x - q.fz * 1.1, this.g.heightAt(q.x, q.z) + 3.3, q.z + q.fx * 1.1, h1(L.id, s, 51)); if (fronts) posts.push(q.x - q.fz * 1.1, this.g.heightAt(q.x, q.z), q.z + q.fx * 1.1, q.yaw); }
+      if (own.length || !L.named || L.square || (fronts && Math.hypot(L.cx, L.cz) > 1500)) continue;
+      for (let s = 20 + (L.id % 2) * 30; s < L.len - 10; s += 60) { const q = along(L, s); lamps.push(q.x - q.fz * 1.1, this.g.heightAt(q.x, q.z) + GLASS, q.z + q.fx * 1.1, h1(L.id, s, 51)); if (fronts) posts.push(q.x - q.fz * 1.1, this.g.heightAt(q.x, q.z), q.z + q.fx * 1.1, q.yaw); }
     }
     /* the named streets have their posts from the town (city.ts, buildLanterns); the fronts get theirs here (reconstruction) */
     if (posts.length) {
@@ -771,7 +779,7 @@ export class Life {
     const pg = new THREE.InstancedBufferGeometry(), quad = new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2);
     pg.index = quad.index; pg.setAttribute('position', quad.getAttribute('position'));
     const pa = new Float32Array(lamps.length);
-    for (let i = 0; i < lamps.length / 4; i++) pa.set([lamps[i * 4]!, lamps[i * 4 + 1]! - 3.3 + 0.12, lamps[i * 4 + 2]!, lamps[i * 4 + 3]!], i * 4);
+    for (let i = 0; i < lamps.length / 4; i++) pa.set([lamps[i * 4]!, lamps[i * 4 + 1]! - GLASS + 0.12, lamps[i * 4 + 2]!, lamps[i * 4 + 3]!], i * 4);
     pg.setAttribute('aP', new THREE.InstancedBufferAttribute(pa, 4)); pg.instanceCount = lamps.length / 4;
     const pm = new THREE.ShaderMaterial({ uniforms: this.lampU, vertexShader: POOL_VS, fragmentShader: POOL_FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.materials.push(pm);
@@ -899,7 +907,7 @@ export class Life {
         if (h1(L.id, s, 21) > 0.45 * dark) continue;
         const w = along(L, s), x = w.x + w.fz * 1.4, z = w.z - w.fx * 1.4;
         if (Math.hypot(x - eye.x, z - eye.z) > REACH) continue;
-        if (this.solid(x + w.fx * 2.9, z + w.fz * 2.9) || this.solid(x + w.fz * 1.15, z - w.fx * 1.15) || this.solid(x, z)) continue;
+        if (this.solid(x + w.fx * 2.9, z + w.fz * 2.9) || this.solid(x + w.fz * 1.15, z - w.fx * 1.15) || this.solid(x, z) || this.post(x + w.fx * 1.4, z + w.fz * 1.4, 3)) continue;
         this.cart(out, 'telega', phase === 'exodus' ? 'telega' : 'cart-carrier', x, z, w.yaw, anim * 0.05 + s, phase, h1(L.id, s, 23), true, false);
         this.person(out, 'cart-carrier', x + w.fz * 1.15, z - w.fx * 1.15, w.yaw - Math.PI / 2, h1(L.id, s, 25), { does: 'stands', phase, carry: phase === 'exodus' ? 'перины и поклажа' : '' });
       }
@@ -940,6 +948,17 @@ export class Life {
     const lit = phase === 'city' || phase === 'exodus' || phase === 'winter' ? Math.min(1, Math.max(0, (night - 0.25) / 0.5)) : 0;
     this.lampU.uLit!.value = lit; this.lamps.visible = this.pools.visible = lit > 0.01;
     (this.smokeU.uWind!.value as THREE.Vector2).set(wind[0], wind[1]);
+  }
+
+  /** whether a lantern post stands within `r` metres of a place (r ≤ 8) */
+  private post(x: number, z: number, r: number): boolean {
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (this.lit.get(`${Math.floor(x / 8) + i},${Math.floor(z / 8) + j}`)?.some((p) => Math.hypot(p.x - x, p.z - z) < r)) return true;
+    return false;
+  }
+  private postsNear(way: readonly { x: number; z: number }[]): Post[] {
+    const seen = new Set<Post>();
+    for (const q of way) for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const p of this.lit.get(`${Math.floor(q.x / 8) + i},${Math.floor(q.z / 8) + j}`) ?? []) seen.add(p);
+    return [...seen];
   }
 
   private cart(out: Agent[], model: Model, type: string, x: number, z: number, yaw: number, dist: number, phase: string, seed: number, still = false, driver = !still, hp?: { x: number; z: number; yaw: number }): void {
@@ -1015,7 +1034,7 @@ export class Life {
       for (let i = -1; i <= 1 && free; i++) for (let j = -1; j <= 1 && free; j++) if (this.taken.get(cell(w.x + i * 4, w.z + j * 4))?.some((o) => o.rank < rank && Math.hypot(o.x - w.x, o.z - w.z) < 4)) free = false;
       if (!free) continue;
       /* the place: a step nearer the houses than the walkers' way, or two steps out from it */
-      const clear = (r: number, half: number): boolean => ![-half, 0, half].some((f) => this.solid(w.x + w.fx * f + w.fz * r, w.z + w.fz * f - w.fx * r));
+      const clear = (r: number, half: number): boolean => !this.post(w.x + w.fz * r, w.z - w.fx * r, half + 0.3) && ![-half, 0, half].some((f) => this.solid(w.x + w.fx * f + w.fz * r, w.z + w.fz * f - w.fx * r));
       const r = L.square ? 1.7 : clear(-0.95, 1.3) ? -0.72 : clear(1.5, 1.3) ? 1.5 : 0;
       if (r) q.push({ h, what: h1(L.id, s, 103), a: h1(L.id, s, 105), b: h1(L.id, s, 107), r, x: w.x, z: w.z, fx: w.fx, fz: w.fz, yaw: w.yaw });
     }

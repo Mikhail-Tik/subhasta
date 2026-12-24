@@ -20,6 +20,7 @@ import type { Roof } from './blaze';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { SURFACE_GLSL as PILOT_SURFACES } from './shared/surfaces';
+import { lampPosts, stand } from './shared/lampposts';
 import { cityVisits } from './cityVisit';
 import { landmarkFoot } from './landmarks';
 import type { Ground } from './ground';
@@ -1159,26 +1160,16 @@ export class City {
   /* ───────── the named streets' lanterns: a post and a glazed box every ≈ 40 m, the two sides in turn (reconstruction) ───────── */
   private buildLanterns(geo: Geo): void {
     geo.ctx = [1e9, 0, 4, 0];
-    for (const s of this.c.streets) {
-      if (s.id.includes('embankment')) continue;
-      let acc = 12, side = 1;
-      for (let k = 0; k < s.line.length - 1; k++) {
-        const a = s.line[k]!, b = s.line[k + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), ux = (b.x - a.x) / L, uz = (b.z - a.z) / L;
-        for (; acc < L; acc += 40) {
-          const off = (s.width / 2 - 1.6) * side;
-          const x = a.x + ux * acc - uz * off, z = a.z + uz * acc + ux * off;
-          side = -side;
-          if (this.hits(rect(x - 0.5, z - 0.5, 1, 0, 0, 1, 1, 1, 0), x, z)) continue;
-          const F = new Frame(x, z, ux, uz, -uz, ux, this.g.heightAt(x, z));
-          box(geo, F, -0.1, 0.1, -0.1, 0.1, -0.3, 3.3, IRON, 4);
-          box(geo, F, -0.26, 0.26, -0.26, 0.26, 3.3, 3.95, GLASS, 4);
-          box(geo, F, -0.3, 0.3, -0.3, 0.3, 3.95, 4.05, IRON, 4);
-          const c = F.P(0, 0, 3.9);
-          for (const [p, q] of [[[-0.3, -0.3], [0.3, -0.3]], [[0.3, -0.3], [0.3, 0.3]], [[0.3, 0.3], [-0.3, 0.3]], [[-0.3, 0.3], [-0.3, -0.3]]] as const) geo.face([F.P(p[0], p[1], 4.05), F.P(q[0], q[1], 4.05), F.P(0, 0, 4.4)], IRON, 4, c);
-          this.stats.lanterns++;
-        }
-        acc -= L;
-      }
+    const posts = lampPosts(this.c.streets, (x, z) => this.hits(rect(x - 0.5, z - 0.5, 1, 0, 0, 1, 1, 1, 0), x, z));
+    stand(this.c, posts);
+    for (const { x, z, ux, uz } of posts) {
+      const F = new Frame(x, z, ux, uz, -uz, ux, this.g.heightAt(x, z));
+      box(geo, F, -0.1, 0.1, -0.1, 0.1, -0.3, 3.3, IRON, 4);
+      box(geo, F, -0.26, 0.26, -0.26, 0.26, 3.3, 3.95, GLASS, 4);
+      box(geo, F, -0.3, 0.3, -0.3, 0.3, 3.95, 4.05, IRON, 4);
+      const c = F.P(0, 0, 3.9);
+      for (const [p, q] of [[[-0.3, -0.3], [0.3, -0.3]], [[0.3, -0.3], [0.3, 0.3]], [[0.3, 0.3], [-0.3, 0.3]], [[-0.3, 0.3], [-0.3, -0.3]]] as const) geo.face([F.P(p[0], p[1], 4.05), F.P(q[0], q[1], 4.05), F.P(0, 0, 4.4)], IRON, 4, c);
+      this.stats.lanterns++;
     }
   }
 
@@ -2176,14 +2167,16 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         bool drawn = vK > 6.5;
         if (drawn) c = wallTone(vK, vC.b, kind);
         c = aged(c, n, vW, kind, vWood, d, vUp);
+        /* the wall's own normal: soot, panes and what they mirror go by it, not by the relief the weather gives the light */
+        vec3 flat0 = n;
         c = weathered(c, n, vW, kind, d);
         if (drawn) c = windows(c, vC.xy, place, vK, vC.b, panes, cell);
         /* soot and char: the wood goes black, the stone sooted from the windows up */
         float charK = vWood > 0.5 ? smoothstep(0.08, 0.6, vB) : 0.7 * smoothstep(0.15, 0.8, vB) * (0.45 + 0.55 * smoothstep(0.2, 0.9, vUp));
         /* a burnt stone house: soot in plumes up the face from the windows the fire came out of */
         if (vWood < 0.5 && vB > 0.2) {
-          vec2 t3 = normalize(vec2(-n.z, n.x) + 1e-5); float u3 = dot(vW.xz, t3), up3 = vW.y - groundUnder(vW.xz), s3 = fract((up3 - 2.0) / 3.7) * 3.7;
-          float plume = smoothstep(0.5, 0.75, mn2(vec2(u3 * 0.75, floor((up3 - 2.0) / 3.7) * 3.1 + 1.0))) * smoothstep(1.5, 2.4, s3) * (0.55 + 0.45 * mn2(vec2(u3 * 4.0, up3 * 0.6)));
+          vec2 t3 = normalize(vec2(-flat0.z, flat0.x) + 1e-5); float u3 = dot(vW.xz, t3), up3 = vW.y - groundUnder(vW.xz), s3 = fract((up3 - 2.0) / 3.7) * 3.7;
+          float plume = smoothstep(0.5, 0.75, mn2(vec2(u3 * 0.75, floor((up3 - 2.0) / 3.7) * 3.1 + 1.0))) * smoothstep(1.5, 2.4, s3) * (1.0 - smoothstep(2.7, 3.7, s3)) * (0.55 + 0.45 * mn2(vec2(u3 * 4.0, up3 * 0.6)));
           charK = max(charK, plume * smoothstep(0.2, 0.6, vB) * 0.9);
         }
         c = mix(c, vec3(0.05, 0.045, 0.04) * (0.8 + 0.4 * mn2(vW.xz * 2.1 + vW.y)), charK);
@@ -2198,12 +2191,12 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         }
         // The panes pick up a narrow band of horizon even in the shade.
         // Keep the candle mask independent of the view and the glass response.
-        bool pane = vK > 3.5 && vK < 4.5 && abs(n.y) < .3 && vC.b > vC.r + .025 && dot(vC,vec3(1.)) < .45 && vB < .05;
+        bool pane = vK > 3.5 && vK < 4.5 && abs(flat0.y) < .3 && vC.b > vC.r + .025 && dot(vC,vec3(1.)) < .45 && vB < .05;
         if (pane) panes = 1.;
         if (panes > 0. && vB < .05 && d < 300.) {
-          vec3 ray = reflect((vW-uEye)/max(.001,d),n);
+          vec3 ray = reflect((vW-uEye)/max(.001,d),flat0);
           float reflected = smoothstep(-.12,.24,ray.y) * (1.-smoothstep(110.,300.,d));
-          vec2 face = vec2(dot(vW.xz,normalize(vec2(-n.z,n.x))), vW.y);
+          vec2 face = vec2(dot(vW.xz,normalize(vec2(-flat0.z,flat0.x))), vW.y);
           vec2 paneUV = abs(fract(face*vec2(2.25,1.72))-.5);
           float frame = smoothstep(.40,.49,max(paneUV.x,paneUV.y)) * (1.-smoothstep(24.,68.,d));
           float gleam = pow(max(dot(ray,uSun),0.),104.)*lit;
