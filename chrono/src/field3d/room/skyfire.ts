@@ -18,6 +18,8 @@ const D2R = Math.PI / 180;
 const smooth = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** puffs of a plume; tongues of flame of a quarter, and one glow */
 const PUFFS = 26, TONGUES = 7;
+/** B-59: the share of the night's glare that a burning city casts on its sky in daylight */
+const DAY_GLARE = 0.4;
 /** the same for a camp's fire or a single house, some thirty metres across at most: there are hundreds of them */
 const FEW = { puffs: 9, tongues: 3 };
 
@@ -184,7 +186,10 @@ export function buildSkyfire(stands: Stand[], shared: { uTime: THREE.IUniform; u
     /* a city's fire does not flicker as a candle does: it breathes */
     const breath = 0.9 + 0.06 * Math.sin(t * 0.9) + 0.04 * Math.sin(t * 2.3 + 1.1);
     glow.intensity = 1.1 * g.k * dark * breath;
-    burn.value.set(g.x, g.z, g.spread, g.k * dark * breath);
+    /* B-59: a city's fire colours its sky by day too, under its own smoke — «une vaste trombe de feu qui s'élevait en tourbillonnant
+       jusqu'au ciel, et le colorait fortement» (Ségur, t. II, p. 55: the morning of 17 September); weaker than at night, and the
+       land is not lit by it while the sun is up */
+    burn.value.set(g.x, g.z, g.spread, g.k * Math.max(dark, DAY_GLARE) * breath);
     (smoke.material as THREE.ShaderMaterial).uniformsNeedUpdate = true;
   };
   return { group, dispose() { burn.value.w = 0; glow.dispose(); puffTile().dispose(); group.removeFromParent(); own.forEach((o) => o.dispose()); } };

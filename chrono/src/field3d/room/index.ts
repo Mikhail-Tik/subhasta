@@ -371,6 +371,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     }
     sun.shadow.camera.updateProjectionMatrix();
     fabric.setLight(l.window, 0); disc?.setLight(l.window, 0);
+    /* B-59: the sun on the skyline's gilding: its strength through the day's weather */
+    fabric.setGilt?.(open.sunK); disc?.setGilt?.(open.sunK);
     nooks.enter(state.space, inside ? THREE.MathUtils.smoothstep(l.window, 0.05, 0.6) : 0);
     renderer.shadowMap.needsUpdate = true;
     dirty = true;
