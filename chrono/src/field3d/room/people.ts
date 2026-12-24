@@ -11,14 +11,15 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Dress, Figure, Holds, Pose, Wears } from '../../types/sandbox';
+import type { Act, Dress, Figure, Holds, Pose, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
-import { drawnAs, gaitAt, habit, LEG } from './gait';
+import { drawnAs, gaitAt, habit, LEG, beatAt } from './gait';
 import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
-import { createGreetings, TO_CAP } from './greetings';
+import { answer, createGreetings, greetingOf, TO_CAP } from './greetings';
 import { regards } from './regard';
 import { buildShade } from './shade';
-import { busy } from './acts';
+import { busy, type Now } from './acts';
+import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
@@ -899,14 +900,14 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   let o = 0, e = 0;
   for (const p of pieces) {
     const g = p.g, tint = g.getAttribute('tint') as THREE.BufferAttribute | undefined, at = g.getAttribute('position') as THREE.BufferAttribute, n = at.count;
-    const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, worn = !!g.userData.hat, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
+    const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, worn = !!g.userData.hat, lip = g.userData.lip as Float32Array | undefined, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
     c.set(p.color);
     for (let i = 0, k = 3 * o; i < n; i++, k += 3) {
       const y = at.getY(i) / s, [code, w, z] = skinOf(p.bone, at.getX(i) / s, y, p.on);
       into.color[k] = tint ? c.r * tint.getX(i) : c.r; into.color[k + 1] = tint ? c.g * tint.getY(i) : c.g; into.color[k + 2] = tint ? c.b * tint.getZ(i) : c.b;
       if (bigger && p.bone === HEAD && !p.on) { const g0 = grown(y); at.setXYZ(i, at.getX(i) * g0, (NECK_TOP + (y - NECK_TOP) * g0) * s, at.getZ(i) * g0); }
-      into.aSkin[k] = worn ? skinCode(2, 0, KIND.hat) : lid ? skinCode(2, 0, KIND.lid) : slot ? code + 256 * KIND.prop : code + 256 * kind;
-      into.aSkin[k + 1] = lid || slot || worn ? 0 : w; into.aSkin[k + 2] = lid && bigger ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger)) * s : lid || slot || z + off;
+      into.aSkin[k] = lip ? skinCode(2, 0, KIND.lip) : worn ? skinCode(2, 0, KIND.hat) : lid ? skinCode(2, 0, KIND.lid) : slot ? code + 256 * KIND.prop : code + 256 * kind;
+      into.aSkin[k + 1] = lip ? lip[i]! : lid || slot || worn ? 0 : w; into.aSkin[k + 2] = lid && bigger ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger)) * s : lid || slot || z + off;
       into.aBone[o + i] = p.on ? p.bone : boneOfPoint(p.bone, y);
       into.aStuff[k] = p.stuff; into.aStuff[k + 1] = p.fold; into.aStuff[k + 2] = s;
     }
@@ -939,6 +940,8 @@ float drape(vec3 p, float z, vec3 H, vec3 K, vec3 A, float s, float off){
 }
 vec3 clothed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 turnQ){
   int kind = int(skin.x + .5) >> 8;
+  /* V-8: the mouth of one who speaks or sings: own.y, from 0 to 1 */
+  if (kind == ${KIND.lip}) { p.y -= .0135 * s * own.y * skin.y; p.z += .0035 * s * own.y * skin.y; }
   /* the lids fall for a moment every few seconds, sometimes twice */
   if (kind == ${KIND.lid}) { p.y = mix(p.y, skin.z - .0045, own.x * .94); p.z += .0035 * own.x; }
   if (kind == ${KIND.skirt} && (int(skin.x + .5) & 15) == 0 && (skin.y <= 0. || sat.x > 0. && p.y < (${LEG.hip} + .092) * s)) {
@@ -964,7 +967,7 @@ vec3 clothed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 tur
       p.z = drape(p, z, boneAt(f, 28).xyz, boneAt(f, 31).xyz, boneAt(f, 34).xyz, s, skin.z);
       p.z = drape(p, z, boneAt(f, 37).xyz, boneAt(f, 40).xyz, boneAt(f, 43).xyz, s, skin.z);
     }
-  } else p = limbed(p, f, kind == ${KIND.lid} ? vec3(${skinCode(2, 0)}., 0., 0.) : vec3(kind == ${KIND.skirt} ? skin.x - ${256 * KIND.skirt}. : skin.x, skin.yz), s, own, sat, turnQ);
+  } else p = limbed(p, f, kind == ${KIND.lid} || kind == ${KIND.lip} ? vec3(${skinCode(2, 0)}., 0., 0.) : vec3(kind == ${KIND.skirt} ? skin.x - ${256 * KIND.skirt}. : skin.x, skin.yz), s, own, sat, turnQ);
   return p;
 }`;
 const POSE_GLSL = /* glsl */ `
@@ -978,7 +981,7 @@ vec3 deform(vec3 p, out vec4 turnQ){
   if (mv.w < .5) { turnQ = vec4(0., 0., 0., 1.); return vec3(place.x, -place.w, place.y); }
   /* a hat in the hand that took it off (H-20) */
   if (sat.w > 0. && (int(aSkin.x + .5) >> 8) == ${KIND.hat}) { turnQ = boneAt(f, ${3 * BONES + 2}); p = boneAt(f, ${3 * BONES + 3}).xyz + qTurn(turnQ, p); }
-  else p = clothed(p, f, aSkin, own.y, own, sat, turnQ);
+  else p = clothed(p, f, aSkin, own.y, vec4(own.x, boneAt(f, ${3 * BONES + 3}).w, own.zw), sat, turnQ);
   vec4 h = vec4(0., sin(place.z * .5), 0., cos(place.z * .5));
   turnQ = qMul(h, turnQ);
   return qTurn(h, vec3(p.x, p.y - place.w, p.z)) + vec3(place.x, 0., place.y);
@@ -991,6 +994,18 @@ export interface BuiltPeople {
   dispose(): void;
 }
 
+/** V-8: how far the mouth is open, 0 … 1: one who sings, by the song; one who speaks, by phrases with a rest between them, syllable after syllable;
+ *  each by their own time. The words themselves are not shaped: no source gives their sound. */
+const SPEAKS: Partial<Record<Act, number>> = { talk: 0.42, argue: 0.55, shout: 0.9, 'read-aloud': 0.5, sell: 0.5, sing: 0.75 };
+export function mouthAt(f: Figure, t: number, now: Now | null, me: number): number {
+  const s = singing(f.id), loud = Math.max(now ? (SPEAKS[now.doing.act] ?? 0) * now.k : f.pose === 'talk' && !f.part ? 0.42 : 0);
+  if (s < 0.01 && !loud) return 0;
+  /* a vowel is held longer in a song than in a talk */
+  const syllable = (rate: number, salt: number): number => { const x = t * rate + me * salt, n = Math.floor(x), u = x - n; return Math.sin(Math.PI * u) ** 0.8 * (0.4 + 0.6 * own01(me + 0.37 * n + salt)); };
+  const sung = s > 0.6 ? (s - 0.6) / 0.4 * (0.35 + 0.65 * syllable(1.9, 1.3)) : 0;
+  const phrase = ease(Math.sin(t * (0.8 + 0.3 * own01(me + 5.3)) + me * 2.1), -0.35, 0.1);
+  return Math.max(sung, loud * phrase * syllable(4.4 + 0.9 * own01(me + 7.7), 2.7));
+}
 /** how near a figure is drawn in full (m) */
 const NEAR = 9;
 /** within this of the eye (m, on the floor plan) a figure thins out, and at 40 % of it is gone from the eye's sight (A-22) */
@@ -1076,7 +1091,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   mesh.add(shade.spots);
   mesh.renderOrder = -4;
   mesh.onBeforeRender = (renderer, scene) => shade.cast(renderer, scene);
-  const greet = createGreetings(o.year ?? 0, o.scene), grips = list.map((_, i) => gripOf(TO_CAP.right!, tall[i]!, wide[i]!));
+  const doffs = list.map((f) => (f.part ? greetingOf(f, o.year ?? 0, o.scene) : null)), greet = createGreetings(o.year ?? 0, o.scene), grips = list.map((_, i) => gripOf(TO_CAP.right!, tall[i]!, wide[i]!));
   return {
     mesh,
     update(t, space, visibleSpaces) {
@@ -1088,17 +1103,20 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         ankle[2 * i]!.set(...p.ankles[0]); ankle[2 * i + 1]!.set(...p.ankles[1]);
         if (!seen) return;
         const knee = kneels(f), low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row', down = low ? (f.pose === 'row' ? THWART : SEAT) * s : 0;
-        const now = at(i, t), held = stanceOf(f, people[i]!, { t, gait: p, look: regard(i, t), me }, arms[i], sits[i], now);
+        /* H-25: whoever bows in a story takes the hat off for it, as the sources of the scene have it, and puts it on again */
+        const does = at(i, t), hat = f.part && does?.doing.act === 'bow' ? doffs[i]! : null, now = hat ? { ...does!, laid: [] } : does, held = stanceOf(f, people[i]!, { t, gait: p, look: regard(i, t), me }, arms[i], sits[i], now);
         /* F-35: the hand that answers the viewer, over whatever the hands were doing (greetings.ts) */
-        const greets = p.walking > 0.5 ? null : greet(f, t); if (greets) held.over.push(...greets.over);
+        const greets = hat ? answer(hat, beatAt(f, t)!.since) : p.walking > 0.5 ? null : greet(f, t); if (greets) held.over.push(...greets.over);
         let st = held.stance;
+        /* V-8: the breath drawn in before the line: the shoulders and the chest go up while the voice is coming */
+        const comes = singing(f.id); if (comes > 0 && comes < 1) st = { ...st, shrug: st.shrug + 0.05 * comes * (1 - comes), lean: st.lean - 0.12 * comes * (1 - comes) };
         for (const { gesture: g, k } of held.over) if (g.body) st = leaning(st, { ...st, ...Object.fromEntries(Object.entries(g.body).map(([key, v]) => [key, st[key as 'lean'] + v])) }, k);
         const seat: Seat | undefined = knee ? { down: KNEEL * s, feet: [0, 0], apart: 0.05, kneel: true } : low ? { down, feet: [knees[i]![0], knees[i]![1]], apart: knees[i]![2] } : undefined, b = bonesOf(st, p, s, wide[i]!, seat);
         for (const { gesture: g, k } of held.over) { if (g.left) led(b, -1, g.left, k, s, wide[i]!, st.shrug); if (g.right) led(b, 1, g.right, k, s, wide[i]!, st.shrug); }
         layOut(b, rows, row);
         const off = greets?.off ?? 0;
         if (off > 0) { const h = hatOf(b, grips[i]!, s, off); rows.set(h.q, own + 8); rows.set(h.t, own + 12); }
-        rows[own + 7] = off;
+        rows[own + 7] = off; rows[own + 15] = mouthAt(f, t, now, me);
         /* the lids fall for a moment every few seconds, sometimes twice */
         const c = t * (0.9 + 0.2 * own01(me + 0.3)) + me, r = ((c / (3.1 + 1.7 * own01(me + 0.9))) % 1) * 4, twice = own01(me + Math.floor(c / 9)) >= 0.6 ? 1 - Math.abs(r - 0.27) / 0.06 : 0;
         rows[own] = ease(Math.max(1 - Math.abs(r - 0.07) / 0.06, twice), 0, 0.6); rows[own + 4] = down; rows[own + 5] = now ? now.n + 1 : 0; rows[own + 6] = now ? ease(now.k, 0.45, 0.85) : 0;

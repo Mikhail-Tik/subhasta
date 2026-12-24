@@ -209,7 +209,7 @@ void throng(inout vec3 p, inout vec3 n, float head, float w, float cell, float m
   vec4 hands = thLed(30), place = thLed(31), turnQ;
   /* the lids fall for a moment every few seconds, sometimes twice */
   float c = uT * (.9 + .2 * thOwn(me + .3)) + me, r = fract(c / (3.1 + 1.7 * thOwn(me + .9))) * 4., twice = step(.6, thOwn(me + floor(c / 9.))) * (1. - abs(r - .27) / .06);
-  vec4 own = vec4(smoothstep(0., .6, max(1. - abs(r - .07) / .06, twice)), 1., hands.xy);
+  vec4 own = vec4(smoothstep(0., .6, max(1. - abs(r - .07) / .06, twice)), 0., hands.xy);
   p = clothed(p, 0, skin, 1., own, vec4(hands.z, 0., 0., 0.), turnQ);
   vec4 h = vec4(0., sin(hands.w * .5), 0., cos(hands.w * .5));
   p = qTurn(h, p) + vec3(place.x, 0., place.y);
