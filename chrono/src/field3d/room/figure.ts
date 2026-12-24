@@ -276,6 +276,19 @@ export function shoe(x: number, side: number): THREE.BufferGeometry {
   }, (u) => (Math.sin(u * TAU) < -0.75 ? 0.55 : 1));
 }
 
+/** A bare foot: heel, instep, ball, and the five toes on the ground; `x` its middle. */
+export function bareFoot(x: number, side: number): THREE.BufferGeometry[] {
+  const rows = [[-0.118, 0.026, 0.002, 0.02, 0.003], [-0.1, 0.04, 0, 0.031, 0.004], [-0.07, 0.043, 0, 0.044, 0.004], [-0.03, 0.036, 0.004, 0.066, 0.001], [0.01, 0.031, 0.005, 0.088, 0], [0.04, 0.03, 0, 0.082, 0], [0.058, 0.021, 0.004, 0.056, 0], [0.064, 0.005, 0.014, 0.034, 0]];
+  const out = [surface(14, 14, (u, v) => {
+    const z = -0.118 + 0.182 * (0.5 - 0.5 * Math.cos(v * Math.PI)), [c, s] = round(u), lo = read(rows, z, 2), hi = read(rows, z, 3), [a, b] = oval(c, s, read(rows, z, 1), (hi - lo) / 2, s < 0 ? 3 : 2.1);
+    return [x + side * read(rows, z, 4) + a, (lo + hi) / 2 + b, z];
+  }, (u, v) => (Math.sin(u * TAU) < -0.6 ? 0.55 : 0.9 + 0.1 * v))];
+  /* the great toe on the inner side, each next one shorter and drawn back */
+  for (const [a, z, r, l] of [[-0.027, -0.127, 0.0125, 0.026], [-0.006, -0.13, 0.0092, 0.023], [0.0105, -0.124, 0.0086, 0.021], [0.0255, -0.115, 0.008, 0.019], [0.038, -0.103, 0.0076, 0.017]] as const)
+    out.push(surface(8, 6, (u, v) => { const [c, s] = round(u), q = v * Math.PI, m = Math.sin(q) ** 0.7; return [x + side * (a + 0.003) + c * r * m, r * 0.92 + s * r * 0.9 * m, z - l * Math.cos(q)]; }, () => 0.94));
+  return out;
+}
+
 /* ———— the head ———— */
 
 /** height from the middle of the head, half breadth, the front, the back */
@@ -680,7 +693,9 @@ export function veilOf(face: Face, thick: number, brow: number, cheek: number, n
     const k = smooth(low - 0.004, low + 0.02, y), p = headAt(Math.max(y, -0.05), c, s, face, 0.004 + thick * k + 0.002 * Math.sin(u * 44 + v * 9 + seed) * (1 - v));
     /* below the jaw it hangs from the ears to the neck; at the crown it closes */
     const t = Math.min(1, v / 0.16), shut = Math.sin((t * Math.PI) / 2);
-    return [p[0] * shut, y + (0.006 + 0.4 * thick) * (1 - t) ** 2, p[2] * shut + 0.008 * (1 - shut)];
+    /* over the crown the cloth lies on the hair, a finger above the skull, and closes at the very top (seen when the head is bowed) */
+    const top = v > 0.999 ? 0 : 1, lift = (0.008 + thick) * smooth(0.06, 0.112, y);
+    return [p[0] * shut * top, y + lift + (0.006 + 0.4 * thick) * (1 - t) ** 2, p[2] * shut * top + 0.008 * (1 - shut)];
   }, (u, v) => (0.88 + 0.1 * Math.sin(u * 44 + v * 9 + seed)) * (0.8 + 0.2 * smooth(0, 0.3, v)));
 }
 

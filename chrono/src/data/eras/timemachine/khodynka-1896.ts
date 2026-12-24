@@ -247,7 +247,7 @@ const PLATE = 'Одежда — по цветной вклейке «Корон�
 const PLATE_AT = () => at('koronatsionny-sbornik-1899', 'т. 1, цветная вклейка после с. 324 (л. 478 копии)');
 
 export const khodynka1896: RoomScene = {
-  schemaVersion: '2.21',
+  schemaVersion: '2.31',
   id: 'khodynka-1896',
   place: 'Москва',
   title: 'Ходынское поле: перед гуляньем',
@@ -514,8 +514,8 @@ export const khodynka1896: RoomScene = {
     /* two from the Khitrovka, bareheaded and barefoot */
     ...([[-30, 50, 0x5a5048], [-28.8, 51.3, 0x6a5a48]] as const).map(([x, z, c], i) => ({
       id: `khitrovets-${i + 1}`, space: 'pole', dress: 'peasant-19c' as const, pose: 'walk' as const, at: [x, z] as [number, number],
-      path: [[x, z], [x + 14, z - 30], [x + 26, z - 52]] as [number, number][], palette: [c, 0x3a3430, 0x4a4038] as [number, number, number], height: [1.7, 1.66][i]!,
-      note: once('Хитровец идёт налегке.', '«Первый план заняла компания хитровцев. Они уже совсем налегке — без шапок и без сапог» (Дни…, с. 211). Фигура в картузе: шапки модель не снимает.', at('dni-1896', 'с. 211')) })),
+      path: [[x, z], [x + 14, z - 30], [x + 26, z - 52]] as [number, number][], palette: [c, 0x3a3430, 0x4a4038] as [number, number, number], height: [1.7, 1.66][i]!, wears: { hat: 'bare' as const, feet: 'bare' as const },
+      note: once('Хитровец идёт налегке.', '«Первый план заняла компания хитровцев. Они уже совсем налегке — без шапок и без сапог» (Дни…, с. 211). Лицо и рубаха — наши.', at('dni-1896', 'с. 211')) })),
     /* soldiers come to look how the people settle */
     { id: 'soldat-1', space: 'pole', dress: 'greatcoat-1917', pose: 'stand', at: [21, -1], turn: facing([21, -1], [6, -10]), palette: [0x5e5c50, 0x3a3a34, 0x2a2622], height: 1.78,
       note: once('Солдат забрёл посмотреть на лагерь.', '«В разных местах мелькают стройные фигуры солдат, забредших сюда посмотреть, как устраивается народ» (Дни…, с. 211). Шинель и фуражка — модель 1917 года, не форма 1896 г.', at('dni-1896', 'с. 211')) },
