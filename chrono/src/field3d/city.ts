@@ -593,18 +593,26 @@ export class City {
     let nx = p3.x - p0.x, nz = p3.z - p0.z;
     const D = Math.hypot(nx, nz); nx /= D; nz /= D;
     const town = rowLines(poly, h);
+    /* B-61 (24 Dec): the rows' own walls take the fire of the records as the town's stone houses do — sooted, the roof gone, from
+       the minute a seat reaches them (the shops along the Kremlin wall: Popov 1876, p. 32; «сгорели», Sytin 1972, pp. 325–326);
+       before, only the flames over their roofs (blaze.ts) told it */
+    const keep = geo.ctx;
     if (!town) {
       const H = Math.max(7, h);
       const f = new Frame(p0.x, p0.z, ux, uz, nx, nz, this.floor(p0.x + ux * L / 2 + nx * D / 2, p0.z + uz * L / 2 + nz * D / 2, Math.max(L, D) / 2));
+      geo.ctx = [this.burnAt(p0.x + ux * L / 2 + nx * D / 2, p0.z + uz * L / 2 + nz * D / 2), f.y0, H, 0];
       arcadeBlock(geo, f, L, D, H, WALLS[6]!, ROOFS[0]!, true);
+      geo.ctx = keep;
       return false;
     }
     for (const r of town.lines) {
       const f = new Frame(r.ox, r.oz, r.ux, r.uz, r.nx, r.nz, this.floor(r.ox + r.ux * r.len / 2 + r.nx * ROW_DEPTH / 2, r.oz + r.uz * r.len / 2 + r.nz * ROW_DEPTH / 2, Math.max(r.len, ROW_DEPTH) / 2));
+      geo.ctx = [this.burnAt(r.ox + r.ux * r.len / 2 + r.nx * ROW_DEPTH / 2, r.oz + r.uz * r.len / 2 + r.nz * ROW_DEPTH / 2), f.y0, town.H, 0];
       arcadeBlock(geo, f, r.len, ROW_DEPTH, town.H, r.outer ? WALLS[6]! : WALLS[r.tone % 3]!, ROOFS[r.outer ? 0 : 2]!, true);
       this.addBox(f, r.len, ROW_DEPTH, town.H + 2, card);
       this.stats.rows++;
     }
+    geo.ctx = keep;
     return true;
   }
 
