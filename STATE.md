@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v230 (24 Dec 2026): ChronoGlobe — L-54, a man of the field without the thing the viewer has in hand** (codex-opus; code `02525521`, docs `fb743c37`). Every vertex of a hat, musket or pike, bayonet, knapsack with its straps,
+  cartridge box with its belt and sidearm carries its mark (`WORN`, `geometry.ts`); `crowd.take({ row, man, what })` hides that one thing on that one man of the field, `take(null)` gives it back; `army.wearer` names him. Under a taken hat
+  there is a brow and hair, without the musket the arms hang. One uniform; draws and triangles as before (Borodino 35 draws). Seen on the screen once F-36 calls it. Tests: `bare.test.ts`. Picture `audit/2026-12-22/img/l54-taken.jpg`.
+- **v229 (24 Dec 2026): ChronoGlobe — L-56, making way is a real step** (codex-opus; code `6fce2d92`, docs `4947ac9d`). Who makes way for the viewer (`heed.aside`, F-35) now can step aside: one who stands — by two steps, one who walks — with the
+  feet already in the air; a foot on the ground never slides, nobody steps onto another, everyone comes back. The entry is `yielding.of` in `gait.ts`; seen on the screen once `heed.ts` gives it. A touch now finds a walking unnamed person where they
+  are drawn. Tests: `company.test.ts` (21).
 - **v228 (24 Dec 2026): ChronoGlobe — Khodynka 1896 sings** (board V-1, new lane V «Живой звук эпохи», Claude; code `42915009`, docs `c8aefb84`). Press «Звук»: a garmon
   begins at the fire, a tenor leads «Как по Каме, по реке», the neighbours take it up in three voices; at the far fires the «Камаринская»; each sound comes from the one who makes
   it and fades with distance. The song is a reconstruction from E. Lineva's printed notes (1905, No. 19), marked so on the screen; its card says that the witness names another song,
