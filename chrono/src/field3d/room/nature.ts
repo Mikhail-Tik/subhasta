@@ -17,7 +17,7 @@ import { LEAF_CUT_GLSL, leafSheet, onSheet, type Tile } from './leaves';
 import type { FabricPart, Grove, RoomScene, Tree, Water } from '../../types/sandbox';
 import { buildOpenFires, buildSmoke } from './smoke';
 import { buildClutter, buildRoads } from './streets';
-import { buildThrong } from './throng';
+import { buildThrong, type Ahead } from './throng';
 import { moundAt } from './land';
 import { bendsOf } from './shore';
 import { buildWater, surfaced } from './water';
@@ -708,7 +708,7 @@ export interface Outdoors {
   draws: number;
   light(l: OutdoorLight): void;
   /** the clock and the eye; true while a frame is needed (something moves, or a surface has just arrived) */
-  update(t: number, eye?: { x: number; y: number; z: number }): boolean;
+  update(t: number, eye?: { x: number; y: number; z: number }, ahead?: Ahead): boolean;
   /** 2.20: the work of the scene's hall stops or goes on (RoomScene.halt) */
   halt(on: boolean): void;
   /** the roads' painted surfaces at a size (pixels a side) */
@@ -767,8 +767,8 @@ export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(d
     group,
     draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (throng?.draws ?? 0) + (roads ? 1 : 0) + (fires?.draws ?? 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
     light(l) { roads?.sky(l.horizon); water?.light(l); clutter?.light(l); smoke?.light(l); fires?.light(l); night.light(l); water?.moon(night.stars.moon, night.stars.light); },
-    update(t, eye) {
-      throng?.update(t, eye); roads?.update(t); water?.update(t); groves?.update(t); clutter?.update(t, eye); smoke?.update(t); fires?.update(t); turf?.update(t);
+    update(t, eye, ahead) {
+      throng?.update(t, eye, ahead); roads?.update(t); water?.update(t); groves?.update(t); clutter?.update(t, eye); smoke?.update(t); fires?.update(t); turf?.update(t);
       return animated || (roads?.fresh() ?? false);
     },
     halt(on) { clutter?.halt(on); },
