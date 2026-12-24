@@ -379,6 +379,7 @@
   },
   "activeIn": [
    "roots",
+   "finland",
    "eve",
    "smolensk",
    "tarutino",
@@ -406,6 +407,16 @@
      "coord": {
       "lat": 55.07,
       "lng": 33.25
+     }
+    }
+   },
+   {
+    "chapterId": "finland",
+    "place": {
+     "name": "Владимирская губерния",
+     "coord": {
+      "lat": 56.129,
+      "lng": 40.4066
      }
     }
    },

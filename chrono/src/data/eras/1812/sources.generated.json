@@ -148,6 +148,16 @@
   "note": "Постраничная копия Internet Archive; строки сверены по изображению страницы, орфография осовременена."
  },
  {
+  "id": "batyushkov-sochineniya-1887",
+  "sourceType": "memoir",
+  "authorOrInstitution": "К. Н. Батюшков",
+  "title": "Сочинения К. Н. Батюшкова. Издание пятое, общедоступное, с портретом автора. СПб.: Типография В. С. Балашева, 1887",
+  "year": 1887,
+  "url": "https://archive.org/details/sochineniia00bati",
+  "host": "facsimile",
+  "note": "Экземпляр Торонтского университета в Internet Archive, постранично. Письма к Н. И. Гнедичу — с. 427 и далее; даты по старому стилю; орфография в выдержках обновлена. О деревне Хантоново — биографический очерк, с. XII."
+ },
+ {
   "id": "beethoven-briefe-kalischer-2",
   "sourceType": "memoir",
   "authorOrInstitution": "Л. ван Бетховен; изд. А. Х. Калишер",
