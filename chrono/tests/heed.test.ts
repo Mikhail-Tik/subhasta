@@ -7,7 +7,10 @@ import type { Figure, RoomScene } from '../src/types/sandbox';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { placeAt } from '../src/field3d/room/gait';
 import { NECK, regards, type Regard } from '../src/field3d/room/regard';
-import { attending, blend, bowing, createHeed, heedIn, heedLine, HEEDING, mannerOf, wayOf, type Viewer } from '../src/field3d/room/heed';
+import { attending, blend, bowing, createHeed, doingAt, heedIn, heedLine, HEEDING, mannerOf, wayOf, type Viewer } from '../src/field3d/room/heed';
+import { busy } from '../src/field3d/room/acts';
+import { personOf } from '../src/field3d/room/poses';
+import { inScene } from '../src/field3d/room/people';
 
 const src = (p: string): string => readFileSync(join(__dirname, '..', 'src', p), 'utf8');
 const note = { text: 'Кто-то.', provenance: [], evidence: 'reconstruction' as const, basis: 'проба' };
@@ -326,11 +329,67 @@ describe('through regard.ts and in the scenes', () => {
 
   it('the engine tells its people where the viewer stands — on foot only — and takes the heed away with the scene', () => {
     const index = src('field3d/room/index.ts'), ui = src('field3d/room/ui.ts');
-    expect(index).toMatch(/const heed = people && HEEDING\.has\(data\.id\)\s+\? createHeed\(\{ armed: \(f\) => DRESSES\[f\.dress\]\.extras\.includes\('musket'\), named: \(f\) => !!likenessOf\(f\.id\), seat: SEAT \}\) : null;\s+heedIn\(heed\);/);
+    expect(index).toMatch(/const heed = people && HEEDING\.has\(data\.id\)\s+\? createHeed\(\{ armed: \(f\) => DRESSES\[f\.dress\]\.extras\.includes\('musket'\) \|\| \(f\.does\?\.\[0\]\?\.holds === 'rifle' && f\.pose !== 'sit'\), named: \(f\) => !!likenessOf\(f\.id\), seat: SEAT \}\) : null;\s+heedIn\(heed\);/);
+    /* under arms by the engine's own rule (people.ts): a musket in the dress, or a rifle in the first doing of one who does not sit */
+    expect(src('field3d/room/people.ts')).toMatch(/const hasRifle = \(f: Figure\): boolean => f\.does\?\.\[0\]\?\.holds === 'rifle' && f\.pose !== 'sit';/);
+    expect(src('field3d/room/people.ts')).toMatch(/const armed = \(f: Figure\): boolean => DRESSES\[f\.dress\]\.extras\.includes\('musket'\) \|\| hasRifle\(f\)/);
     expect(index).toMatch(/heed\?\.see\(\{ x: camera\.position\.x, z: camera\.position\.z, space: state\.space, open: drawn, afoot: !eye\.flying && !eye\.arriving && !inHand \}\);\s+if \(people\) people\.update\(seconds, state\.space, drawn\);/);
     expect(index).toMatch(/function dispose\(\) \{[\s\S]{0,400}heedIn\(null\);/);
     /* the card: the answer is said to be ours where the sources are, by the figure's name in the scene (the name its habits come from) */
-    expect(index).toMatch(/ui\.showFigure\(who, heed \? heedLine\(heed\.way\(inScene\(data\.id, \[who\]\)\[0\]!\)\) : undefined\);/);
-    expect(ui).toMatch(/const src = more\(f\.note\);[\s\S]{0,160}if \(heed\) src\.append\(el\('p', 'rm-heed', heed\)\);/);
+    expect(index).toMatch(/ui\.showFigure\(who, heed \? heedLine\(heed\.way\(inScene\(data\.id, \[who\]\)\[0\]!, seconds\)\) : undefined\);/);
+    expect(ui).toMatch(/const src = more\(f\.note, [^;]+\);[\s\S]{0,160}if \(heed\) src\.append\(el\('p', 'rm-heed', heed\)\);/);
+  });
+});
+
+describe('on the minute: by what the figure is at now (the doings of schema 2.19)', () => {
+  const doing = (act: string, more: Record<string, unknown> = {}) => ({ act, note, ...more }) as unknown as NonNullable<Figure['does']>[number];
+
+  it('the round of a figure\'s doings is the one acts.ts keeps, on every scene that has doings', async () => {
+    let figures = 0, looked = 0;
+    for (const load of Object.values(ROOM_SCENES)) {
+      const scene: RoomScene = await load(), list = inScene(scene.id, scene.people ?? []);
+      if (!list.some((f) => f.does?.length)) continue;
+      const theirs = busy(list, list.map((f) => personOf(f)), () => 1.5);
+      list.forEach((f, i) => {
+        if (!f.does?.length) { expect(doingAt(f, 3)).toBeNull(); return; }
+        figures++;
+        for (let t = -40; t <= 400; t += 0.37) { looked++; expect(doingAt(f, t), `${f.id} at ${t.toFixed(2)}`).toBe(theirs(i, t)?.doing ?? null); }
+      });
+    }
+    expect(figures).toBeGreaterThan(20); expect(looked).toBeGreaterThan(20000);
+  });
+
+  it('on guard he keeps his head; crossing oneself, asleep — no turn; at the fire with nothing to do — as anyone', () => {
+    expect(mannerOf(man('a', 0, 0), rules, doing('stand-guard'))).toBe('ranks');
+    for (const act of ['pray', 'cross-self', 'bow', 'kneel']) expect(mannerOf(man('a', 0, 0), rules, doing(act)), act).toBe('devout');
+    for (const act of ['sleep', 'doze']) expect(mannerOf(man('a', 0, 0, { pose: 'sit' }), rules, doing(act)), act).toBe('asleep');
+    for (const act of ['wait', 'warm', 'look-out', 'smoke', 'listen', 'sit-idle']) {
+      expect(mannerOf(man('a', 0, 0), rules, doing(act)), act).toBe('idle');
+      expect(mannerOf(man('a', 0, 0, { pose: 'sit' }), rules, doing(act)), act).toBe('seated');
+    }
+    for (const act of ['hold', 'count', 'sweep', 'write', 'make']) expect(mannerOf(man('a', 0, 0), rules, doing(act)), act).toBe('busy');
+    for (const act of ['talk', 'argue', 'shout', 'sing']) expect(mannerOf(man('a', 0, 0), rules, doing(act)), act).toBe('ease');
+    /* a soldier under arms who talks is at ease; a named person stays a named person whatever the hands are at, but sleeps like anyone */
+    expect(mannerOf(man('s', 0, 0, { dress: 'grenadier-1812' }), rules, doing('talk'))).toBe('ease');
+    expect(mannerOf(man('s', 0, 0, { dress: 'grenadier-1812' }), rules, doing('wait'))).toBe('ranks');
+    expect(mannerOf(man('kutuzov', 0, 0, { pose: 'sit' }), rules, doing('read'))).toBe('person');
+    expect(mannerOf(man('kutuzov', 0, 0, { pose: 'sit' }), rules, doing('doze'))).toBe('asleep');
+    expect(heedLine(wayOf(man('a', 0, 0, { pose: 'sit' }), rules, doing('doze')))).toBe('Отклик на зрителя: спит и не оборачивается — реконструкция.');
+  });
+
+  it('the same man answers differently at different minutes of his round', () => {
+    /* sixteen seconds at the fire, a rest, a sign of the cross, a rest — and round again */
+    const f = man('pilgrim', 0, 0, { does: [doing('warm'), doing('cross-self')] });
+    const times = Array.from({ length: 400 }, (_, i) => i * 0.1);
+    const warm = times.find((t) => doingAt(f, t)?.act === 'warm' && doingAt(f, t + 6)?.act === 'warm')!, cross = times.find((t) => doingAt(f, t)?.act === 'cross-self' && doingAt(f, t + 5)?.act === 'cross-self')!;
+    expect(warm).toBeGreaterThanOrEqual(0); expect(cross).toBeGreaterThanOrEqual(0);
+    const h = createHeed(rules);
+    expect(h.way(f, warm).manner).toBe('idle'); expect(h.way(f, cross).manner).toBe('devout');
+    h.see(at(0.5, -2));
+    run(h, f, warm, warm + 4);
+    expect(h.attention('pilgrim')).toBeGreaterThan(0.9);
+    const h2 = createHeed(rules);
+    h2.see(at(0.5, -2));
+    expect(run(h2, f, cross, cross + 4)).toBe(FREE);
   });
 });

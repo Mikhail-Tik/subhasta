@@ -5,11 +5,13 @@
 
    How one answers depends on who one is and what one is at:
      · under arms (a sentry at his post, a rank, a patrol on its beat): the head stays where it is, the eyes go to the side;
-     · at prayer: not at all;
+     · at prayer, asleep: not at all;
      · a named person of history, one busy with the hands or a book, one in a talk: looks up for a second or two and goes back;
      · one who walks by: looks round on the way;
      · one who sits or stands at leisure: turns the head, the chest after it, some of them bow the head, and after a while
        they are used to the stranger and only glance now and then.
+   And on the minute: a figure with doings by the hour (schema 2.19, acts.ts) answers by what it is at now — on guard it keeps
+   its head, crossing itself it does not turn, at the fire with nothing to do it turns as anyone would.
    Each has a reach, a wait, a quickness of their own, from the name (gait.ts `habit`) — the same on every visit, and never a
    crowd turning as one. A viewer in flight is not there for them: what is over the roofs is not a guest.
 
@@ -20,11 +22,11 @@
    the figure's own look, bit for bit. What a figure remembers of the viewer is half a second of easing (when it noticed, how far
    its head has come): it follows the scene's clock, so a held scene holds it too. */
 
-import type { Figure } from '../../types/sandbox';
+import type { Act, Doing, Figure } from '../../types/sandbox';
 import type { Regard } from './regard';
 import { angle, habit, placeAt } from './gait';
 
-export type Manner = 'ranks' | 'devout' | 'person' | 'busy' | 'ease' | 'passer' | 'seated' | 'idle';
+export type Manner = 'ranks' | 'devout' | 'asleep' | 'person' | 'busy' | 'ease' | 'passer' | 'seated' | 'idle';
 
 /** Where the viewer stands: on the plan of the scene (x east, z south, metres), in which space, which spaces are drawn with it,
  *  and whether they are on their feet (in flight or on the way in no one sees them). */
@@ -40,11 +42,41 @@ export interface Rules {
   seat: number;
 }
 
-/** How a figure answers the viewer, by who it is and what it is at. */
-export function mannerOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>): Manner {
+/* what a doing makes of the one who does it; a doing not named here (waiting, warming at a fire, looking out, smoking, listening,
+   walking) leaves the figure to its pose */
+const AT: Partial<Record<Act, Manner>> = {
+  'stand-guard': 'ranks',
+  pray: 'devout', 'cross-self': 'devout', bow: 'devout', kneel: 'devout',
+  sleep: 'asleep', doze: 'asleep',
+  talk: 'ease', argue: 'ease', shout: 'ease', applaud: 'ease', embrace: 'ease', weep: 'ease', 'read-aloud': 'ease', sing: 'ease',
+  carry: 'busy', 'carry-two': 'busy', hold: 'busy', read: 'busy', write: 'busy', type: 'busy', phone: 'busy', drink: 'busy', eat: 'busy', sell: 'busy',
+  buy: 'busy', count: 'busy', point: 'busy', knock: 'busy', sweep: 'busy', stoke: 'busy', dress: 'busy', hand: 'busy', rise: 'busy', vote: 'busy',
+  signal: 'busy', sew: 'busy', make: 'busy', play: 'busy', mend: 'busy', link: 'busy', pick: 'busy',
+};
+
+/* the round of a figure's doings, as acts.ts `busy` keeps it: each lasts its `for` (16 s; 9,5 s for a hand raised — a sign of the
+   cross, a bow, applause), with a rest of 4,5 s after it; one doing alone goes on without a rest; the round starts at a moment
+   of the figure's own. tests/heed.test.ts holds the two together on every scene. */
+const LAST = 16, RAISED_LAST = 9.5, PAUSE = 4.5, RAISED: Partial<Record<Act, true>> = { 'cross-self': true, bow: true, applaud: true };
+/** Which of its doings a figure is at, at the scene's second `t`; null — it has none, or rests between two. */
+export function doingAt(f: Pick<Figure, 'id' | 'does'>, t: number): Doing | null {
+  const does = f.does;
+  if (!does?.length) return null;
+  const single = does.length === 1, spans = does.map((d) => ({ d, last: d.for ?? (RAISED[d.act] ? RAISED_LAST : LAST), rest: single && !RAISED[d.act] ? 0 : PAUSE }));
+  const round = spans.reduce((a, x) => a + x.last + x.rest, 0);
+  let u = (((t + habit(f.id, 950) * round) % round) + round) % round, n = 0;
+  while (u >= spans[n]!.last + spans[n]!.rest && n < spans.length - 1) { u -= spans[n]!.last + spans[n]!.rest; n++; }
+  return u > spans[n]!.last ? null : spans[n]!.d;
+}
+
+/** How a figure answers the viewer, by who it is and what it is at — at this minute, when `doing` says what it is at now. */
+export function mannerOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>, doing: Doing | null = null): Manner {
+  const now = doing ? AT[doing.act] : undefined;
+  if (now === 'asleep' || now === 'devout' || now === 'ranks') return now;
   if (f.pose === 'pray') return 'devout';
-  if (rules.armed(f) && (f.pose === 'stand' || f.pose === 'walk')) return 'ranks';
+  if (rules.armed(f) && (f.pose === 'stand' || f.pose === 'walk') && now !== 'ease') return 'ranks';
   if (rules.named(f)) return 'person';
+  if (now) return now;
   switch (f.pose) {
     case 'work': case 'write': case 'read': case 'row': case 'carry': return 'busy';
     case 'talk': return 'ease';
@@ -59,6 +91,7 @@ export function mannerOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>): Mann
 const BY: Record<Manner, { reach: number; first: [number, number]; neck: number; chest: number; share: number; nod: number }> = {
   ranks: { reach: 2.2, first: [0.9, 1.6], neck: 0.2, chest: 0, share: 0.9, nod: 0 },
   devout: { reach: 0, first: [0, 0], neck: 0, chest: 0, share: 0, nod: 0 },
+  asleep: { reach: 0, first: [0, 0], neck: 0, chest: 0, share: 0, nod: 0 },
   person: { reach: 2.8, first: [1.4, 2.6], neck: 0.9, chest: 0, share: 0.85, nod: 0 },
   busy: { reach: 2.6, first: [1.2, 2.4], neck: 0.95, chest: 0, share: 0.9, nod: 0 },
   ease: { reach: 3.0, first: [1.6, 3.0], neck: 1.1, chest: 0.5, share: 1, nod: 0.35 },
@@ -81,8 +114,8 @@ export interface Way {
   nods: boolean;
 }
 
-export function wayOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>): Way {
-  const manner = mannerOf(f, rules), b = BY[manner], h = (k: number): number => habit(f.id, k);
+export function wayOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>, doing: Doing | null = null): Way {
+  const manner = mannerOf(f, rules, doing), b = BY[manner], h = (k: number): number => habit(f.id, k);
   return {
     manner, reach: b.reach * (0.8 + 0.4 * h(41)), wait: 0.2 + 1.0 * h(42), rise: 0.45 + 0.5 * h(43), fall: 0.9 + 0.7 * h(44),
     first: b.first[0] + (b.first[1] - b.first[0]) * h(45), glance: 1.2 + 0.8 * h(46), again: 8 + 6 * h(47),
@@ -94,9 +127,10 @@ export function wayOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>): Way {
 export function heedLine(w: Way): string {
   const how = w.manner === 'ranks' ? 'под ружьём головы не поворачивает, только косится'
     : w.manner === 'devout' ? 'молится и не оборачивается'
-      : w.manner === 'passer' ? 'оглядывается на ходу'
-        : w.manner === 'seated' || w.manner === 'idle' ? `оборачивается${w.nods ? ' и кивает' : ''}`
-          : `поднимает взгляд${w.nods ? ', кивает' : ''} и возвращается к своему`;
+      : w.manner === 'asleep' ? 'спит и не оборачивается'
+        : w.manner === 'passer' ? 'оглядывается на ходу'
+          : w.manner === 'seated' || w.manner === 'idle' ? `оборачивается${w.nods ? ' и кивает' : ''}`
+            : `поднимает взгляд${w.nods ? ', кивает' : ''} и возвращается к своему`;
   return `Отклик на зрителя: ${how} — реконструкция.`;
 }
 
@@ -134,15 +168,15 @@ export function blend(own: Regard, to: { yaw: number; pitch: number; chest: numb
   return { yaw: (keep * own.yaw + k * to.yaw) / hold, pitch: (keep * own.pitch + k * to.pitch) / hold, chest: (keep * own.chest + k * to.chest) / hold, hold };
 }
 
-interface Mind { way: Way; in: boolean; since: number; k: number; last: number; yaw: number; pitch: number }
+interface Mind { ways: Map<Doing | null, Way>; in: boolean; since: number; k: number; last: number; yaw: number; pitch: number }
 
 export interface Heed {
   /** where the viewer stands this frame; null — no one is there to notice */
   see(v: Viewer | null): void;
   /** the look of a figure at the scene's second `t`, given the look it has by itself */
   look(f: Figure, own: Regard, t: number): Regard;
-  /** a figure's way of noticing (the card, the tests) */
-  way(f: Figure): Way;
+  /** a figure's way of noticing at the scene's second `t` (the card, the tests) */
+  way(f: Figure, t?: number): Way;
   /** how far a figure attends to the viewer now, 0..1 */
   attention(id: string): number;
 }
@@ -152,19 +186,28 @@ export function createHeed(rules: Rules): Heed {
   let viewer: Viewer | null = null;
   const mind = (f: Figure): Mind => {
     let m = minds.get(f.id);
-    if (!m) minds.set(f.id, (m = { way: wayOf(f, rules), in: false, since: 0, k: 0, last: NaN, yaw: 0, pitch: 0 }));
+    if (!m) minds.set(f.id, (m = { ways: new Map(), in: false, since: 0, k: 0, last: NaN, yaw: 0, pitch: 0 }));
     return m;
   };
+  /* the way of this minute: by the doing the figure is at now (each doing's way is made once) */
+  const wayAt = (f: Figure, m: Mind, t: number): Way => {
+    const d = doingAt(f, t);
+    let w = m.ways.get(d);
+    if (!w) m.ways.set(d, (w = wayOf(f, rules, d)));
+    return w;
+  };
+  const shares = new Map<string, number>();
   const eyeOf = (f: Figure): number => {
     const h = f.height ?? 1.68, low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row';
     return 0.93 * h - (low ? (rules.seat * h) / 1.7 : 0) - (f.depth ?? 0);
   };
   return {
     see(v) { viewer = v; },
-    way: (f) => mind(f).way,
-    attention: (id) => { const m = minds.get(id); return m ? smooth(m.k) * m.way.share : 0; },
+    way: (f, t = 0) => wayAt(f, mind(f), t),
+    attention: (id) => { const m = minds.get(id); return m ? smooth(m.k) * (shares.get(id) ?? 1) : 0; },
     look(f, own, t) {
-      const m = mind(f), w = m.way, v = viewer;
+      const m = mind(f), w = wayAt(f, m, t), v = viewer;
+      shares.set(f.id, w.share);
       /* the scene's clock: a held scene holds the head; a leap of the clock is one long step and no more */
       let dt = t - m.last;
       m.last = t;

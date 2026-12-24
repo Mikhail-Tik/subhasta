@@ -170,7 +170,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   if (people) scene.add(people.mesh);
   /* F-34: the people notice the one who walks among them — each in their own way (heed.ts); their look goes out through regard.ts */
   const heed = people && HEEDING.has(data.id)
-    ? createHeed({ armed: (f) => DRESSES[f.dress].extras.includes('musket'), named: (f) => !!likenessOf(f.id), seat: SEAT }) : null;
+    ? createHeed({ armed: (f) => DRESSES[f.dress].extras.includes('musket') || (f.does?.[0]?.holds === 'rifle' && f.pose !== 'sit'), named: (f) => !!likenessOf(f.id), seat: SEAT }) : null;
   heedIn(heed);
   /* the dimmed world behind the thing in hand: one plane before the eye, shown only while a thing is held */
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ color: 0x07090d, transparent: true, opacity: 0, depthWrite: false, fog: false }));
@@ -648,7 +648,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     else if (!id && !holding) {
       /* a figure under the touch: its card, and the eye stays where it is; the floor: the eye walks there */
       const who = whoAt(e, true);
-      if (who) { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!)) : undefined); dirty = true; }
+      if (who) { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined); dirty = true; }
       else { ui.hideFigure(); const p = floorHit(e); if (p) eye.goTo(p.x, p.z); }
     }
   }, { signal });
