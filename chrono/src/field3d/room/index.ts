@@ -378,7 +378,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /** 2.20: the state of the thing that sets the tone of this space's lamps */
   const toneNow = () => { const t = spaceOf(state.space).lamps?.tones; return t ? state.acts[t.item] ?? 0 : 0; };
   /** the first candle or lamp set alight, if any */
-  const litLamp = () => data.items.find((i) => (i.shape === 'candle' || i.shape === 'lamp') && (state.acts[i.id] ?? 0) > 0);
+  /* B-57: a pair of candlesticks ('fili-candles', whose action lights them) is a light too, not only 'candle' and 'lamp' */
+  const lights = (shape: string) => shape === 'candle' || shape === 'lamp' || shape === 'fili-candles';
+  const litLamp = () => data.items.find((i) => lights(i.shape) && (state.acts[i.id] ?? 0) > 0);
   function applyThings() {
     for (const item of data.items) {
       const t = things.get(item.id)!, s = state.acts[item.id] ?? 0;
@@ -756,7 +758,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     data.items.forEach((item, i) => {
       /* 2.20: the lamp by which a hall's work stops burns until it is put out */
       const own = data.halt?.item && item.id === data.halt.item ? !halted : (state.acts[item.id] ?? 0) > 0;
-      const flame = item.shape === 'candle' || item.shape === 'lamp' || item.shape === 'altar' || item.shape === 'samovar' || item.shape === 'tar-campfire';
+      const flame = lights(item.shape) || item.shape === 'altar' || item.shape === 'samovar' || item.shape === 'tar-campfire';
       glowOf.get(item.id)!.value = own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
     });
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;

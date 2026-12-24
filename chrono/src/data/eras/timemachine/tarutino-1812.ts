@@ -94,9 +94,17 @@ const izbaInside: FabricPart[] = [
   /* the table in the red corner, benches (лавки) along the two walls that meet there and under the street windows */
   { kind: 'box', at: [ITABLE.x, FLOOR + ITABLE.h - 0.05, ITABLE.z], size: [ITABLE.w, 0.05, ITABLE.d], material: 'oak', tint: 0x7a5a3e },
   ...([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([sx, sz]): FabricPart => ({ kind: 'box', at: [ITABLE.x + sx * (ITABLE.w / 2 - 0.08), FLOOR, ITABLE.z + sz * (ITABLE.d / 2 - 0.08)], size: [0.07, ITABLE.h - 0.05, 0.07], material: 'oak', tint: 0x6a4a30 })),
-  { kind: 'box', at: [SQ.x + 0.6, FLOOR, IN.z0 + LT + 0.2], size: [IN.x1 - IN.x0 - 2 * LT - 1.4, 0.45, 0.4], material: 'board', tint: 0x8a6a4a },
-  { kind: 'box', at: [IN.x1 - LT - 0.2, FLOOR, SQ.z + 0.4], size: [0.4, 0.45, IN.z1 - IN.z0 - 2 * LT - 0.8], material: 'board', tint: 0x8a6a4a },
-  { kind: 'box', at: [IN.x0 + LT + 0.2, FLOOR, IN.z0 + LT + 1.3], size: [0.4, 0.45, 2.4], material: 'board', tint: 0x8a6a4a },
+  /* B-57: each bench a thick board on its supports, not a solid block: [x, z, length, along x] */
+  ...([[SQ.x + 0.6, IN.z0 + LT + 0.2, IN.x1 - IN.x0 - 2 * LT - 1.4, true], [IN.x1 - LT - 0.2, SQ.z + 0.4, IN.z1 - IN.z0 - 2 * LT - 0.8, false],
+    [IN.x0 + LT + 0.2, IN.z0 + LT + 1.3, 2.4, false]] as const).flatMap(([x, z, len, alongX]): FabricPart[] => {
+    const n = Math.max(2, Math.round(len / 1.5) + 1), parts: FabricPart[] = [
+      { kind: 'box', at: [x, FLOOR + 0.39, z], size: alongX ? [len, 0.06, 0.4] : [0.4, 0.06, len], material: 'board', tint: 0x8a6a4a }];
+    for (let i = 0; i < n; i++) {
+      const u = -len / 2 + 0.12 + (i * (len - 0.24)) / (n - 1);
+      parts.push({ kind: 'box', at: alongX ? [x + u, FLOOR, z] : [x, FLOOR, z + u], size: alongX ? [0.07, 0.39, 0.34] : [0.34, 0.39, 0.07], material: 'board', tint: 0x6a4a30 });
+    }
+    return parts;
+  }),
 ];
 const MARKET = { x: 4.6, z: 31.4 };                       // B-46: a sutler's tray by the merchants' cart (the place: ours)                        // the fire with the kettle, on the street's west verge
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
@@ -411,6 +419,16 @@ export const tarutino1812: RoomScene = {
         at('bre-pech', 'статья'), MD('20–21')),
       action: { verb: 'Открыть заслонку', done: 'В устье — угли', states: 2 },
     },
+    {
+      /* B-57: the coat he took off to put on his uniform for the envoy, left folded on the bench under the street windows */
+      id: 'surtuk', name: 'Сюртук Кутузова', shape: 'tar-surtuk', space: 'izba', at: [IN.x0 + LT + 0.2, FLOOR + 0.452, IN.z0 + LT + 1.0], turn: 90,
+      lenses: ['history', 'society'], feel: 'cloth',
+      caption: once('Обычно Кутузов ходил в сюртуке, с нагайкой и портупеей через плечо. Готовясь принять посла Наполеона, он впервые надел мундир.',
+        'А. И. Михайловский-Данилевский, ч. 3, с. 77; сюртук на лавке, его покрой и сукно — наши.', MD('77')),
+      detail: once('Лористон приехал в половине одиннадцатого вечера, без единого француза. Кутузов пригласил его в избу и остался с ним вдвоём.',
+        'Михайловский-Данилевский, ч. 3, с. 77: «Въ 10½ часовъ вечера пріѣхалъ Лористонъ».', MD('77')),
+      action: { verb: 'Развернуть', done: 'Сюртук развёрнут', states: 2 },
+    },
   ],
   quest: {
     title: 'Посол Наполеона',
@@ -571,8 +589,9 @@ export const tarutino1812: RoomScene = {
   /* H-4: what each is busy with, and those the sources add (mothers, a clerk, singers, the poet): tarutino-people-1812.ts */
   people: atWork([
     /* B-55: an orderly makes the izba ready for the envoy (ours) */
-    { id: 'orderly', space: 'izba', dress: 'grenadier-1812', pose: 'work', at: [ITABLE.x - 1.35, ITABLE.z + 0.85], turn: facing([ITABLE.x - 1.35, ITABLE.z + 0.85], [ITABLE.x, ITABLE.z]), height: 1.71,
-      note: ours('Денщик готовит избу: посла примут здесь вечером.', FIGURE + 'Что Кутузов принял Лористона «в избе», — Михайловский-Данилевский, ч. 3, с. 77; денщик и его дело — наше допущение. Мундир — по листу Висковатова (ч. 10, рис. 1314).',
+    /* B-57: not in the middle of the room but at the stove by the door, his back to the wall, feeding it for the night */
+    { id: 'orderly', space: 'izba', dress: 'grenadier-1812', pose: 'work', at: [OVEN.x1 + 0.7, OVEN.z0 + 0.25], turn: facing([OVEN.x1 + 0.7, OVEN.z0 + 0.25], [OVEN.x1, (OVEN.z0 + OVEN.z1) / 2]), height: 1.71,
+      note: ours('Денщик подкладывает дрова в печь: к ночи изба прогреется, посла примут здесь.', FIGURE + 'Что Кутузов принял Лористона «в избе», — Михайловский-Данилевский, ч. 3, с. 77; денщик и его дело — наше допущение. Мундир — по листу Висковатова (ч. 10, рис. 1314).',
         MD('77'), SOLDIER_AT()) },
     { id: 'kutuzov', space: 'street', dress: 'general-1812', pose: 'talk', at: [5.3, 11.6], turn: facing([5.3, 11.6], [3.2, 13.6]), height: 1.68,
       note: once('Кутузов в мундире на улице: «прошу вас ни о чём другом не говорить с ними, кроме о дожде и погоде».',
