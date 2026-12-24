@@ -18,6 +18,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v276 2026-12-24 (B-60, поток «Ядро 1812 и параллели»): план Малоярославца — лист своего времени** (`68c0ddfb`, docs `f1ad81c0`)
+  по плану № 61 Михайловского-Данилевского (1840): кварталы города, улицы и кто держит город в каждый час (девять смен, Богданович т. 3, с. 30–37), Лужа с двумя берегами, скаты штрихами, леса, монастырь по Ассонову (1914, с. 15); крупный план города стоит рядом с листом, в кварталах дома; карточка места начинается с того, что здесь случилось, «откуда это известно» — вторым слоем. Схема: у места `what`, `told`, `quarters`, `streets`, `held` (необязательные). Проверки 2743, обход чистый. Снимки: `/mnt/project-files/shots/battle-plans/maloyaroslavets-sheet-*.jpg`.
 - **v275 2026-12-24 (A-32, A-33 шаг 1, полоса A): подписи не под панелями, близкие места 1:1 — одна рамка** (`7df88e22`, docs `8154e85c`)
   подписи земли не заходят под панели и кнопки (одно правило `ui/keepout.ts`), близкие двери 1:1 на глобусе — один флаг «N места 1:1» с раскрытием, двери земли не лежат одна на другой; проходы Торговых рядов Китай-города — утоптанная земля вместо газона. Обход Смоленск/Париж/Москва: 0 наложений.
 - **v274 (24 Dec 2026): ChronoGlobe — small stories of the night camp on the Khodynka field** (board H-29, H-30, H-31, H-32, H-33, H-34, D-60; lane «Дух времени», Claude; code `f413c928`, docs `9cd583c9`). The rumour of live cows to be won, a boy cuffed by a fire, two barefoot men of the Khitrovka round a gentleman in a top hat, a mill girl
