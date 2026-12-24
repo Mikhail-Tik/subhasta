@@ -10,10 +10,11 @@
    прошлого» (1936), с. 137—138; «Фабрики… Владимирской губернии» (1890), с. 19.
 
    День не назван ни одним из них: «театр спешно готовился открыть сезон в новом помещении» (Горький). Дата в календаре сцены условная.
-   Люди придут с полосой H: Савва с рулеткой, столяры, электрики, швея; Горький в дверях. */
+   Люди — mkht/people.ts: Савва с рулеткой, Горький, Станиславский, столяры, электрики, швея. */
 
 import type { FabricPart, RoomScene, Scatter, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
+import { peopleOfTheStage, SAVVA } from './mkht/people';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -361,7 +362,7 @@ export const mkht1902: RoomScene = {
     { id: 'scena', name: 'Сцена', kind: 'interior', bounds: [-SX + 0.4, SX - 0.35, SZ + 0.5, -0.9], ceiling: ST - 1.6, floor: SY,
       blocks: [[-6, 6, CZ - 0.45, CZ + 0.45], [-6.9, -5.4, CZ - 3, CZ + 3], [5.4, 6.9, CZ - 3, CZ + 3], [-2.3, 0, CZ + 0.45, CZ + 1.25], [0, 2.3, CZ - 1.25, CZ - 0.45], [1.2, 4, CZ + 1, CZ + 3.4], [-4, -1.2, CZ - 3.4, CZ - 1], [3.7, 5.4, CZ + 0.45, CZ + 1.15], [-5.4, -3.7, CZ - 1.15, CZ - 0.45],
         [BENCH[0] - 0.5, BENCH[0] + 0.45, BENCH[1] - 1.4, BENCH[1] + 1.4], [JOIN[0] - 0.6, JOIN[0] + 0.6, JOIN[1] - 1.4, JOIN[1] + 1.4], [-10.3, -9.5, -2.5, -1.4], [FLAT[0] - 0.9, FLAT[0] + 1.5, FLAT[1] - 1.4, FLAT[1] + 1.4], [10.7, 12.3, -16.8, -13.0], [12.2, SX, -4.0, -2.5], [-13.6, -11.2, -3.3, -2.2], [12.2, 13.2, -8.6, -7.8], [PROMPT[0] - 0.35, PROMPT[0] + 0.35, PROMPT[1] - 0.3, PROMPT[1] + 0.3], [LEVER[0] - 0.2, LEVER[0] + 0.2, LEVER[1] - 0.2, LEVER[1] + 0.2], [HATCH[0] - 0.7, HATCH[0] + 0.7, HATCH[1] - 1.1, HATCH[1] + 0.6]],
-      eye: [-4.4, SY + 1.7, -1.5], aim: [2.8, SY + 1.9, -9.5], fov: 68,
+      eye: [-1.7, SY + 1.7, -1.35], aim: [3.4, SY + 1.7, -3.9], fov: 66,
       lamps: { color: 0xffe0b0, level: 1, at: [[0, 8.2, 0.9], [-10.8, SY + 5.2, -6], [10.8, SY + 5.2, -6]],
         tones: { item: 'laki', list: [{ color: 0xffe0b0, level: 1 }, { color: 0xff9270, level: 0.85 }, { color: 0x5f86ff, level: 0.8 }, { color: 0xffa040, level: 0.4 }] } },
       doors: [{ to: 'zal', at: [-SX + 1.7, -1.7], label: 'По ступеням — в зрительный зал' }, { to: 'tryum', at: [HATCH[0], HATCH[1] + 1.7], label: 'По лестнице — в трюм, под круг' }, { to: 'komnata', at: [SX - 0.6, RDZ], label: 'В комнатку у конторы' }] },
@@ -396,7 +397,7 @@ export const mkht1902: RoomScene = {
   turntable: { item: 'krug', at: [0, SY, CZ], parts: disc(),
     note: once('На круге комната Бессеменовых из «Мещан», а за её стеной двор для «Власти тьмы».', 'Комната — по снимку первого действия (книга 1938 года, с. 126); двор — наша догадка: «Власть тьмы» театр покажет 5 (18) ноября. Стояли ли они на круге вместе, не известно.', at('mhat1938', 'с. 126, снимок; репертуар сезона 1902/03')) },
   items: [
-    { id: 'ruletka', name: 'Рулетка', shape: 'mkht-tape', space: 'scena', at: [JOIN[0] - 0.12, SY + 0.86, JOIN[1] + 0.5], turn: 70, lenses: ['history', 'society'],
+    { id: 'ruletka', name: 'Рулетка', shape: 'mkht-tape', space: 'scena', at: [SAVVA[0] - 0.26, SY + 1.13, SAVVA[1] - 0.14], turn: 60, lenses: ['history', 'society'],
       caption: yes('«Стоя на сцене с рулеткой в руках, в сюртуке, выпачканном известью, Морозов… досадно говорил столярам: — Разве это работа?»', at('gorky1957', 'с. 13')),
       detail: yes('Горький попросил у него ситцу на тысячу детей для ёлки в Нижнем. «Сделаем! Четыре тысячи аршин — довольно? А — сластей надо?» С утра Савва ничего не ел.', at('gorky1957', 'с. 13')) },
     { id: 'laki', name: 'Цветные лаки и лампа', shape: 'mkht-lacquers', space: 'scena', at: [BENCH[0] + 0.05, SY + 0.88, BENCH[1] - 0.2], turn: 270, lenses: ['science', 'art'],
@@ -489,7 +490,7 @@ export const mkht1902: RoomScene = {
     { id: 'barricades1927', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'Сборник (Орехово-Зуево)', title: 'На баррикадах революции. Из жизни орехово-зуевских рабочих. 1865–1927. Орехово-Зуево, 1927', year: 1927, url: 'https://archive.org/details/nabarrikadahrevoljutsii61' },
     { id: 'bre-mhat', sourceType: 'encyclopedia', host: 'official_site', authorOrInstitution: 'Большая российская энциклопедия', title: 'Московский Художественный академический театр // Большая российская энциклопедия, портал', year: 2022, url: 'https://bigenc.ru/c/moskovskii-khudozhestvennyi-akademicheskii-teatr-5c0c2c' },
   ],
-  people: [],
+  people: peopleOfTheStage({ SY, TY, BENCH, JOIN, LEVER, FLAT, KEYS, SEW, MODEL }),
   clutter,
   halt: { item: 'pult', space: 'zal' },
   view: 'street',
@@ -499,6 +500,6 @@ export const mkht1902: RoomScene = {
     'Что стояло на круге в эти дни, не известно: комната «Мещан» — по снимку спектакля, крестьянский двор — наша догадка.',
     'Диаметр круга, число софитов и вид пульта в источниках не названы.',
     'Портреты писателей в рамах фойе завёрнуты: чьи они были, книга Станиславского не перечисляет.',
-    'Людей в сцене пока нет: их места приготовлены для новых фигур.',
+    'По именам известны Морозов, Горький и Станиславский; столяры, электрики и швея собирательные.',
   ],
 };

@@ -708,7 +708,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   if (like?.pinceNez) { now = STUFF.metal; pinceNez(face).forEach((g) => on(top(g), 0x8a8478)); }
   /* the brows: grey hair keeps its brows a little darker */
   now = STUFF.hair;
-  brows(face, seed).forEach((g) => on(top(g), new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex()));
+  brows(face, seed).forEach((g) => on(top(g), like?.browColour ?? new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex()));
   now = STUFF.hair;
   if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet' && d.hat !== 'bigshawl') {
     /* a woman's hair is parted in the middle and laid smooth over the ears (P-3) */
@@ -719,7 +719,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     hairOf(cut, face, seed, style, !!like).forEach((g) => on(top(g), hair));
   }
   if (like?.beard) beardOf(face, like.beard.len, seed, like.beard, like.moustache).forEach((g) => on(g, like.beard!.colour ?? hair));
-  else if (like?.moustache) on(moustacheOf(face, like.moustache.k ?? 1, seed, like.moustache), hair);
+  else if (like?.moustache) on(moustacheOf(face, like.moustache.k ?? 1, seed, like.moustache), like.moustache.colour ?? hair);
   else if (!like && d.beard) beardOf(face, (fig.dress === 'frockcoat-19c' || fig.dress === 'worker-19c' ? 0.012 : 0.045) * (0.55 + 0.9 * h(fig, 18)), seed, beardStyleOf(fig), tashOf(fig)).forEach((g) => on(g, hair));
   else if (!like && has('moustache')) on(moustacheOf(face, 0.9 + 0.25 * habit(fig.id, 41), seed, tashOf(fig)), hair);
   now = d.hat === 'papakha' || d.hat === 'bearskin' || d.hat === 'furcap' ? STUFF.fur : d.hat === 'wig' ? STUFF.hair : d.hat === 'helmet' ? STUFF.metal : null;

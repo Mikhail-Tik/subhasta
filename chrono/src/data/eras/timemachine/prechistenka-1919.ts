@@ -11,10 +11,11 @@
 
    На стенах висят лишь те картины этого дома, для которых есть открытый снимок самой картины: две цветные фотографии музеев, куда их
    продали, и шесть чёрно-белых таблиц из изданий 1908—1920 годов. Остальных мы не рисуем: они названы в `gaps`.
-   Источники прочитаны 24 декабря 2026 года. Людей поставит следующий шаг, с полосой H. */
+   Источники прочитаны 24 декабря 2026 года. Люди — prechistenka/people.ts. */
 
 import type { FabricPart, RoomItem, RoomScene, Scatter, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
+import { peopleOfJune, peopleOfWinter } from './prechistenka/people';
 import cafe from './prechistenka/cafe.webp?url';
 import cezanne from './prechistenka/cezanne.webp?url';
 import denisAmour from './prechistenka/denis-amour.webp?url';
@@ -326,7 +327,7 @@ const GAPS = [
   'Третье и пятое панно Дени и три панно Боннара на лестнице обозначены цветным полем: открытых снимков мы не нашли.',
   'Какая картина в каком зале висела зимой 1918/19 года, известно лишь в общих чертах: порядок залов и имена художников.',
   'Сумму 3 000 рублей за «Ночное кафе» называет один источник.',
-  'Людей в сцене пока нет: их места приготовлены для новых фигур.',
+  'Лица есть у тех, чьи портреты мы видели: Морозов, Кандинский, Терновец. Посетители собирательные; об одежде и холоде в комнатах источник молчит.',
 ];
 const TODAY = { ...yes('Музей работал в этом доме до 1948 года. Собрание теперь в музеях Москвы и Петербурга, а две картины из этих залов — в Йеле и Нью-Йорке.', at('yale-nightcafe', 'запись 1961.18.34', 'S'), at('met-cezanne', 'запись 61.101.2', 'S'), at('newestmuseum', 'о проекте', 'S'), at('ternovets1977', 'с. 110')), asof: '2022' };
 
@@ -356,7 +357,7 @@ export const prechistenka1919: RoomScene = {
     { id: 'stupeni', date: '1918', place: 'Москва', line: yes('Выходит книга Кандинского «Ступени»: он вспоминает, как студентом увлёкся рабочим вопросом, а потом увидел «Стог сена» Моне.', at('kandinsky1918', 'с. 18—19')) },
   ],
   sound: [{ id: 'steps', space: '*', gain: 0.25, note: ours('Ваши шаги по паркету.', 'Звук наш.') }, { id: 'fire', space: 'obshchezhitie', gain: 0.35, note: ours('Железная печь.', 'Звук и печь наши.') }, { id: 'wind', space: 'ulitsa', gain: 0.25, note: ours('Зимняя улица без машин.', 'Звук наш.') }],
-  sources: SOURCES, people: [], clutter: clutter(), view: 'street',
+  sources: SOURCES, people: peopleOfWinter(TAB, STOVE), clutter: clutter(), view: 'street',
   weather: { cover: 0.55, falls: { kind: 'snow', k: 0.16 }, wind: { k: 0.1 }, snow: true, note: ours('Редкий снег, неяркое утро.', 'Источник говорит только о зиме и утренних часах по воскресеньям; день и погода условные.', at('ternovets1977', 'с. 122')) },
   gaps: GAPS,
 };
@@ -397,7 +398,7 @@ export const prechistenka1919june: RoomScene = {
     { id: 'stupeni', date: '1918', place: 'Москва', line: yes('Вышли «Ступени» Кандинского: книгу издал тот самый отдел, от имени которого он пришёл сюда.', at('kandinsky1918', 'титульный лист')) },
   ],
   sound: [{ id: 'steps', space: '*', gain: 0.25, note: ours('Ваши шаги по паркету.', 'Звук наш.') }],
-  sources: SOURCES, people: [], clutter: clutter(), view: 'street',
+  sources: SOURCES, people: peopleOfJune(TAB, STOVE), clutter: clutter(), view: 'street',
   weather: { cover: 0.25, wind: { k: 0.15 }, snow: false, note: ours('Светлое летнее утро.', 'День не назван: приход художников записан 13 июня 1919 года как случившийся за последний месяц. Дата и погода условные.', at('ternovets1977', 'с. 123')) },
   gaps: [...GAPS, 'Какие именно картины отобрали художники, дневник не говорит.'],
 };
