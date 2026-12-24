@@ -51,6 +51,9 @@ const plain = (f: Figure): boolean => !likenessOf(f.id) && (f.height ?? 1.7) > 1
 const CLOTHS = [0x6b6a5c, 0x2c2b2a, 0x4a3a2e, 0x2a3040, 0x55524a, 0x3e3a36, 0x5e4632, 0x36423a];
 /** and of the women's dresses out of doors: madder, indigo, grey, olive, drab, plum */
 const STUFFS = [0x6a3f38, 0x35445e, 0x6e6a62, 0x55543f, 0x7d6d57, 0x40353f, 0x2c2a2e, 0x4b5753];
+/** H-21: under a roof the gentlemen's frock coats and jackets are black, dark blue, brown and grey; the women's dresses go from black silk to pale wool */
+const FORMAL = [0x1d1d21, 0x26262b, 0x2c2a29, 0x222636, 0x37342f, 0x43434a, 0x2e2420, 0x1f1f20], GOWNS = [...STUFFS, 0xb3a58e, 0x7f8999, 0x84748a, 0x1f1d20];
+const GENTLE = new Set<Dress>(['frockcoat-19c', 'suit-1917']);
 /** sheepskins, tanned lighter and darker, and dyed black */
 const SHEEP = [0x8c6b48, 0x75573a, 0xa08058, 0x5c4532, 0x86694c, 0x3a3029];
 /** the scarfs: bleached linen, madder, ochre, grey wool, dark blue, brown, black */
@@ -106,8 +109,14 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
       const plainer = d.extras.filter((e) => e !== 'armband' || (year >= 1917 && k % 3 === 0));
       const extras: DressSpec['extras'] = [...plainer, ...(boots ? ['boots' as const] : []), ...(tash && !d.extras.includes('moustache') ? ['moustache' as const] : [])], over: Partial<DressSpec> = {
         ...(of.wears?.hat ? {} : cold && FURRED.has(dress) && k % 5 < 2 ? { hat: 'papakha' as const } : !open && town && d.hat !== 'none' && k % 4 < 3 ? { hat: 'none' as const } : {}), ...(boots ? { shin: 'dark' as const } : {}), ...(beard !== !!d.beard ? { beard } : {}), ...(extras.join() !== d.extras.join() ? { extras } : {}) };
+      /* H-21: under a roof a town woman of 1880–1920 is bareheaded, and some lay a shawl or a lace scarf over the shoulders, some tie a bow at the neck */
+      let trim = accent;
+      if (!open && dress === 'dress-1917' && !of.wears?.coat) {
+        if (k % 4 === 1) { over.extras = [...extras, 'shawl']; trim = [0xd9d0bd, 0x2c282c, 0x77706a, 0x6b4a44][(first + k) % 4]!; }
+        else if (k % 4 === 3) over.extras = [...extras, 'cravat'];
+      }
       if (pale) legs.lerp(new THREE.Color(0x46444a), 0.85);
-      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, holds: undefined, does: undefined, ...(of.wears ? { wears: { ...of.wears, ...(town && of.wears.coat ? { color: GREY } : {}), ...(SCARFED.has(of.wears.hat ?? '') ? { hatColor: accent } : {}) } } : {}), palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), accent] }, town,
+      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, holds: undefined, does: undefined, ...(of.wears ? { wears: { ...of.wears, ...(town && of.wears.coat ? { color: GREY } : {}), ...(SCARFED.has(of.wears.hat ?? '') ? { hatColor: accent } : {}) } } : {}), palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), trim] }, town,
         ...(Object.keys(over).length ? { over } : {}) });
     }
     for (const i of list) {
@@ -121,7 +130,7 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
       s.make = best;
       if (town) {
         /* one of three has the living one's cloth, the others some other; a footman's red is his alone */
-        const own = clothOf(after[i]!), of = after[i]!.wears?.coat === 'tulup' ? SHEEP : woman ? STUFFS : CLOTHS, hue = new THREE.Color(own).getHSL({ h: 0, s: 0, l: 0 }), livery = !woman && hue.s > 0.5 && hue.l > 0.12, pick = lot(s.x, s.z, 7) * (livery ? 1 : 1.5);
+        const own = clothOf(after[i]!), of = after[i]!.wears?.coat === 'tulup' ? SHEEP : woman ? (open ? STUFFS : GOWNS) : !open && GENTLE.has(dress) ? FORMAL : CLOTHS, hue = new THREE.Color(own).getHSL({ h: 0, s: 0, l: 0 }), livery = !woman && hue.s > 0.5 && hue.l > 0.12, pick = lot(s.x, s.z, 7) * (livery ? 1 : 1.5);
         const dyed = (n: number): number => (livery ? of[n % of.length]! : new THREE.Color(own).lerp(new THREE.Color(of[n % of.length]!), 0.75).getHex()), at = Math.floor(pick * of.length);
         s.coat = pick < 1 ? dyed(at) : own;
         /* and not the cloth of one's like close by */

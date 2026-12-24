@@ -37,8 +37,8 @@ export function atDetail<T>(share: number, make: () => T): T {
   try { return make(); } finally { detail = was; }
 }
 export function surface(nu0: number, nv0: number, f: (u: number, v: number) => P3, tint: (u: number, v: number) => number | P3 = () => 1,
-  o: { open?: boolean; keep?: (u: number, v: number) => boolean; least?: number } = {}): THREE.BufferGeometry {
-  const nu = Math.min(nu0, Math.max(6, Math.round(nu0 * detail))), nv = Math.min(nv0, Math.max(o.least ?? 3, Math.round(nv0 * detail)));
+  o: { open?: boolean; keep?: (u: number, v: number) => boolean; least?: number; around?: number } = {}): THREE.BufferGeometry {
+  const nu = Math.min(nu0, Math.max(o.around ?? 6, Math.round(nu0 * detail))), nv = Math.min(nv0, Math.max(o.least ?? 3, Math.round(nv0 * detail)));
   const cols = o.open ? nu + 1 : nu, n = cols * (nv + 1), pos = new Float32Array(3 * n), col = new Float32Array(3 * n), nm = new Float32Array(3 * n), idx = new (n > 65535 ? Uint32Array : Uint16Array)(6 * nu * nv);
   for (let j = 0, k = 0; j <= nv; j++) for (let i = 0; i < cols; i++, k += 3) {
     const u = i / nu, v = j / nv, t = tint(u, v), p = f(u, v);
@@ -503,7 +503,31 @@ export type HairCut = 'short' | 'long' | 'bun' | 'wig';
  *  the hair over the ears and down the nape to the collar (`nape`, 0..1); the parting on the left (+) or the right (−) (`part`). */
 export interface HairStyle { burn?: number; burnW?: number; bald?: number; temple?: number; crown?: number; fringe?: number; curl?: number; volume?: number; nape?: number; part?: number;
   /** a woman's way: the hair laid smooth over the ears (0..1), parted in the middle (0..1) */
-  ears?: number; centre?: number }
+  ears?: number; centre?: number;
+  /** H-21: how a woman's hair is put up: a knot at the nape (as before), brushed up into a knot on the crown, a coil at the back of the head,
+   *  a plait laid round it, or a girl's plait down the back; its size (1) */
+  knot?: 'nape' | 'high' | 'coil' | 'coronet' | 'plait'; knotK?: number }
+/** a rope of hair wound into a ring, two strands twisted: its radius and thickness, upright and facing back (+z) */
+function ringlet(r: number, t: number, turns: number): THREE.BufferGeometry {
+  const g = new THREE.TorusGeometry(r, t, Math.max(5, Math.round(8 * detail)), Math.max(10, Math.round(36 * detail))), p = g.getAttribute('position');
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), a = Math.atan2(y, x), q = Math.hypot(x, y) - r, b = Math.atan2(p.getZ(i), q), k = 1 + 0.16 * Math.sin(a * turns + 2 * b);
+    p.setXYZ(i, Math.cos(a) * (r + q * k), Math.sin(a) * (r + q * k), p.getZ(i) * k);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+/** the hair put up, or the plait, behind the head's own middle */
+function knotOf(o: HairStyle): THREE.BufferGeometry[] {
+  const k = o.knotK ?? 1, seg = (n: number): number => Math.max(6, Math.round(n * detail)), ball = (r: number): THREE.BufferGeometry => new THREE.SphereGeometry(r, seg(14), seg(10));
+  switch (o.knot) {
+    case 'high': return [ringlet(0.027 * k, 0.0165 * k, 9).rotateX(Math.PI / 2 - 0.5).translate(0, 0.116, 0.046), ball(0.022 * k).translate(0, 0.121, 0.049)];
+    case 'coil': return [ringlet(0.034 * k, 0.0145 * k, 11).rotateX(0.12).translate(0, 0.03, 0.113), ringlet(0.013 * k, 0.012 * k, 5).rotateX(0.12).translate(0, 0.03, 0.12)];
+    case 'coronet': return [ringlet(0.088, 0.0155 * k, 21).rotateX(Math.PI / 2 - 0.42).translate(0, 0.07, 0.012)];
+    case 'plait': return Array.from({ length: 11 }, (_, i) => { const u = i / 10, r = (0.0175 - 0.007 * u) * k; return ball(r).scale(1.15, 1.15, 0.85).rotateZ(i % 2 ? 0.5 : -0.5).translate((i % 2 ? 1 : -1) * 0.0055 * (1 - 0.4 * u), -0.045 - 0.3 * u, 0.098 + 0.036 * smooth(0, 0.45, u)); });
+    default: return [ball(0.042 * k).scale(1.1, 0.9, 0.85).translate(0, 0.012, 0.118)];
+  }
+}
 /** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape. */
 export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}, fine = false, toSkin?: P3): THREE.BufferGeometry[] {
   const vol = o.volume ?? 0, curl = o.curl ?? 0, crown = o.crown ?? 0, fringe = (o.fringe ?? 0) * (1 - 0.6 * (o.bald ?? 0));
@@ -527,6 +551,8 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   };
   /* the top of the hair: the crown, or round a bald one the fringe left at the sides and the back, brought up over the temples */
   const top = (c: number, s: number): number => crown ? Math.min(0.114, 0.114 - crown * (0.114 - 0.026 - 0.03 * smooth(-0.2, 0.8, s)) + crown * 0.006 * smooth(0.1, -0.62, s) * smooth(0.55, 0.85, Math.abs(c))) : 0.114;
+  /* with fewer sides the skull's flats would come through the hair's: there it stands a little farther off, with rows enough for the back of the head */
+  const lift = (crown ? 0.006 : 0.011) * (1 - detail);
   const strand = (a: number, y: number): number => Math.sin(a * 7 + seed * 5 + 1.6 * Math.sin(y * 34 + a * 2)) * 0.6 + Math.sin(a * 13 - y * 26 + seed) * 0.4;
   const curls = (a: number, y: number): number => Math.sin(a * 11 + seed * 3 + Math.sin(y * 70 + a * 5) * 2.2) * Math.sin(y * 95 + a * 4 + seed);
   /* a known face gets a finer line of hair, so that its brow and temples read without steps */
@@ -543,10 +569,12 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
       * (1 - 0.6 * (o.centre ?? 0) * bell(c, 0, 0.03) * smooth(0.02, 0.07, y) * smooth(0.3, -0.2, s));
     /* P-8: where hair grows its first row lies just over the skin, so the line of the hair is the surface's own smooth edge and not
        the jagged meeting of two meshes; where none grows the surface lies under the skin */
-    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + (thick * k * (1 + 0.12 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.007 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
+    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k + (thick * k * (1 + 0.12 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.007 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
-    return [p[0], p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown), p[2] - fwd];
+    /* H-21: over a whole crown the last ring draws together into a point, else a coin of bare skin is seen from above */
+    const shut = crown || low >= hi - 0.003 ? 0 : smooth(0.103, 0.1109, y) ** 3;
+    return [p[0] * (1 - 0.93 * shut), p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown) + 0.0015 * shut, p[2] - fwd + 0.93 * (0.006 - p[2]) * shut];
   /* P-8: at its very line the hair is thinner and the skin shows through it: a little lighter there, not a dark rim */
   }, (u, v) => {
     /* H-10: locks are a little lighter or darker (the strands themselves are the stuff's, cloth.ts); at its line the hair thins and the skin comes
@@ -554,8 +582,8 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     const a = hairTurn(u) * TAU, w = (0.93 + 0.09 * strand(a, v * 0.1) + 0.2 * curl * curls(a, v * 0.1)) * (0.88 + 0.12 * v), s = Math.sin(a), short = cut === 'short' ? smooth(-0.1, 0.5, s) : 0;
     const f = toSkin && cut !== 'wig' ? (0.8 + 0.2 * Math.sin(a * 37 + seed * 9)) * (1 - smooth(0, 0.07 + 0.13 * short, v)) : 0;
     return f ? [w + (toSkin![0] - w) * f, w + (toSkin![1] - w) * f, w + (toSkin![2] - w) * f] : w;
-  })];
-  if (cut === 'bun') out.push(new THREE.SphereGeometry(0.042, 14, 10).scale(1.1, 0.9, 0.85).translate(0, 0.012, 0.118));
+  }, { least: crown ? 11 : 7, around: crown ? 36 : 6 })];
+  if (cut === 'bun') out.push(...knotOf(o));
   return out;
 }
 

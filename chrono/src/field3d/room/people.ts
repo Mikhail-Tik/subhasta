@@ -88,15 +88,17 @@ const YEARS: Partial<Record<Dress, readonly [number, number]>> = {
   'greatcoat-1917': [0, 0.4], 'suit-1917': [0.05, 0.75], 'rus-man': [0, 0.8], 'novgorod-merchant': [0.15, 0.95], 'hanse-merchant': [0.15, 0.95],
   'roman-toga': [0.15, 0.95], 'roman-tunic': [0, 0.7], 'urartian-court': [0.15, 0.85], 'urartian-worker': [0, 0.6],
 };
+const MANY: Partial<Record<Dress, readonly [number, number]>> = { 'frockcoat-19c': [0.05, 0.75], 'dress-1917': [0, 0.6] };
 /** the salts of a person's own looks: such that in the council at Fili the elders are the grey ones (years, not likenesses; tested) */
 const SALT = { years: 5988023, stout: 211700, bald: 1340698, hair: 41, burn: 42 };
 export interface Looks { old: number; grey: number; bald: number; burn: number; stout: number; hair: number }
 /** what a person looks like beside others of the same dress: from the figure's name, so the same one is met in every scene */
 export function looksOf(fig: Pick<Figure, 'id' | 'dress' | 'height'>): Looks | null {
-  const y = childOf(fig) > 0.15 ? [0, 0] as const : YEARS[fig.dress], d = DRESSES[fig.dress];
+  /* the gentlemen and the women of a crowd have their years too; one with a name and no likeness keeps the hair of the dress */
+  const y = childOf(fig) > 0.15 ? [0, 0] as const : YEARS[fig.dress] ?? (fig.id.includes('/throng-') ? MANY[fig.dress] : undefined), d = DRESSES[fig.dress];
   if (!y) return null;
   const old = y[0] + (y[1] - y[0]) * habit(fig.id, SALT.years), grey = THREE.MathUtils.smoothstep(old, 0.4, 0.86), h = habit(fig.id, SALT.hair);
-  const hair = new THREE.Color(d.hair).lerp(new THREE.Color(h < 0.5 ? 0x1f1712 : 0x8a6a45), Math.abs(h - 0.5) * 1.1).lerp(new THREE.Color(0xb9b4ab), 0.9 * grey).getHex();
+  const hair = (YEARS[fig.dress] ? new THREE.Color(d.hair) : new THREE.Color(hairTone(fig, d.hair))).lerp(new THREE.Color(h < 0.5 ? 0x1f1712 : 0x8a6a45), YEARS[fig.dress] ? Math.abs(h - 0.5) * 1.1 : 0).lerp(new THREE.Color(0xb9b4ab), 0.9 * grey).getHex();
   return { old, grey, bald: THREE.MathUtils.smoothstep(old, 0.35, 0.9) * (0.3 + 0.7 * habit(fig.id, SALT.bald)), hair,
     burn: fig.dress.endsWith('1812') || fig.dress.startsWith('fr-') ? 0.25 + 0.75 * habit(fig.id, SALT.burn) : 0.35 * habit(fig.id, SALT.burn),
     stout: d.extras.includes('musket') ? 0 : habit(fig.id, SALT.stout) ** 1.4 * (0.3 + 0.7 * old) };
@@ -140,6 +142,21 @@ function styleOf(fig: Pick<Figure, 'id'>, plainHead: boolean): HairStyle {
   return { fringe: h(fig, 1) < 0.35 ? 0.15 + 0.55 * h(fig, 2) : 0, curl: h(fig, 3) < 0.3 ? 0.3 + 0.6 * h(fig, 4) : 0.12 * h(fig, 4), volume: 0.45 * h(fig, 5) ** 1.5,
     temple: 0.6 * h(fig, 6) ** 2, part: h(fig, 7) < 0.4 ? (h(fig, 8) < 0.5 ? 0.8 : -0.8) : 0, burnW: 0.45 * h(fig, 9) };
 }
+/** H-21: how a woman wears it: before, one way for all, parted in the middle with a knot at the nape. In the town dress of 1880–1920 there are
+ *  five, by the name: the knot low, a coil, a plait round the head, after 1895 the hair brushed up into a knot on the crown; a girl's plait */
+function putUp(fig: Pick<Figure, 'id' | 'dress'>, year: number | undefined, kid: number): HairStyle {
+  if (fig.dress !== 'dress-1917') return { ears: 1, centre: 1, volume: 0.25 * h(fig, 5) };
+  const k = h(fig, 25), full = 0.15 + 0.6 * h(fig, 5), knotK = 0.85 + 0.4 * h(fig, 26);
+  if (kid > 0.3) return { ears: 1, centre: 1, volume: 0.2 * h(fig, 5), knot: 'plait' };
+  if (k < 0.32 && (year ?? 1900) >= 1895) return { ears: 0.55, centre: 0, volume: 0.45 + 0.5 * full, curl: 0.25 * h(fig, 4), knot: 'high', knotK };
+  return { ears: 1, centre: h(fig, 27) < 0.6 ? 1 : 0.2, volume: full, curl: h(fig, 3) < 0.35 ? 0.4 : 0, knot: k < 0.52 ? 'nape' : k < 0.8 ? 'coil' : 'coronet', knotK };
+}
+/** H-21: in a crowd (throng.ts) some of the men are bald to the crown and some wear the hair to the collar, as students and painters did */
+const oneOfMany = (fig: Pick<Figure, 'id' | 'dress'>, looks: Looks | null): HairStyle => {
+  if (!/throng-(frockcoat-19c|suit-1917)/.test(fig.id)) return {};
+  const k = h(fig, 28), old = looks?.old ?? 0;
+  return old > 0.45 && k < 0.55 ? { crown: 0.45 + 0.5 * k, fringe: 0 } : old < 0.5 && k < 0.45 ? { nape: 0.45 + 1.2 * k, volume: 0.35 + k } : { nape: 0.3 * h(fig, 29) };
+};
 const beardStyleOf = (fig: Pick<Figure, 'id'>): BeardStyle => ({ span: 0.82 + 0.18 * h(fig, 11), thick: 0.65 + 0.8 * h(fig, 12), point: h(fig, 13) < 0.25 ? 0.6 : 0, spread: 0.5 * h(fig, 14) });
 const tashOf = (fig: Pick<Figure, 'id'>): TashStyle => ({ droop: h(fig, 15) < 0.3 ? 0.7 * h(fig, 16) : 0, thick: 0.75 + 0.55 * h(fig, 17) });
 /** hair of someone whose dress gives one colour to all: black, dark and light brown, chestnut, fair, now and then red, about the dress's */
@@ -733,7 +750,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   now = STUFF.hair;
   if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet' && d.hat !== 'bigshawl') {
     /* a woman's hair is parted in the middle and laid smooth over the ears (P-3) */
-    const style: HairStyle = like ? like.hair : woman && d.hat !== 'wig' ? { ears: 1, centre: 1, volume: 0.25 * h(fig, 5) } : { burn: looks?.burn, bald: looks?.bald, ...styleOf(fig, d.hat === 'wig'), ...(d.beard && !woman ? { burn: Math.max(looks?.burn ?? 0, 1), burnW: 0.5 } : {}) };
+    const style: HairStyle = like ? like.hair : woman && d.hat !== 'wig' ? putUp(fig, year, childOf(fig)) : { burn: looks?.burn, bald: looks?.bald, ...styleOf(fig, d.hat === 'wig'), ...(d.hat === 'wig' ? {} : oneOfMany(fig, looks)), ...(d.beard && !woman ? { burn: Math.max(looks?.burn ?? 0, 1), burnW: 0.5 } : {}) };
     if ((style.ears ?? 0) < 0.5) for (const side of [-1, 1]) made(STUFF.skin, () => on(top(ear(side, face)), skin));
     now = STUFF.hair;
     const cut = like?.hair.cut ?? (d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short');

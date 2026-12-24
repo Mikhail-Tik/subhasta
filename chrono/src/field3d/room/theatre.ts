@@ -14,6 +14,16 @@ const H = Math.PI / 2, LIME = 0xe9e3d3, OAK = 0x5e432c, OAKD = 0x3f2c1c, IRON = 
 /** the opening: half its width, the height of the arch's centre and of the stage over the stalls' floor */
 export const ARCH = { r: 6.4, y: 5.2, stage: 1.0, wall: 11, top: 12.4 };
 
+/** a soft hump: 1 in the middle, 0 with no edge at ±half */
+const swell = (x: number, half: number): number => (Math.abs(x) >= half ? 0 : Math.cos((x / half) * H) ** 2);
+/** a bent sheet: u to the right, v up, seen from +z */
+function sheet(nu: number, nv: number, at: (u: number, v: number) => readonly [number, number, number]): THREE.BufferGeometry {
+  const g = new THREE.PlaneGeometry(1, 1, nu, nv), p = g.getAttribute('position') as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, ...(at(p.getX(i) + 0.5, p.getY(i) + 0.5) as [number, number, number]));
+  g.computeVertexNormals();
+  return g;
+}
+
 /** The wall of the portal at z = 0, seen from the stalls (+z): its base on the stalls' floor. */
 export function portalGeometry(): THREE.BufferGeometry {
   const k = new Kit(), { r, y, stage, wall, top } = ARCH;
@@ -28,12 +38,23 @@ export function portalGeometry(): THREE.BufferGeometry {
     k.put(new THREE.TorusGeometry(r + d, t, 6, 48, Math.PI), c, [0, y, 0.03]);
     for (const m of [-1, 1]) k.cyl(t, t, y - stage, c, [m * (r + d), (y + stage) / 2, 0.03], undefined, 8);
   }
-  /* the stage's front, white, swelling in the middle round the prompter's box */
-  k.box(2 * r + 2.6, stage, 0.5, LIME, [0, stage / 2, 0.25]).cyl(1.5, 1.4, stage, LIME, [0, stage / 2, 0.45], undefined, 28);
-  k.box(2 * r + 2.6, 0.06, 0.62, 0xcfc5ae, [0, stage - 0.03, 0.25]);
-  k.put(new THREE.SphereGeometry(0.72, 20, 10, 0, Math.PI * 2, 0, H).scale(1, 0.62, 0.8), 0x7a6a50, [0, stage, 0.85]);
+  /* the stage's front, white, running out in one soft curve in the middle, and there the prompter's hood: a low shell whose sides
+     flow down into the edge, open towards the stage (the photograph on p. 23) */
+  const w = r + 1.3, edge = (x: number): number => 0.5 + 0.62 * swell(x, 1.95), lip = (y: number): number => (y > stage - 0.07 ? 0.06 : 0) + 0.03 * Math.max(0, 1 - y / 0.12);
+  k.put(sheet(72, 8, (u, v) => { const x = (2 * u - 1) * w, y = v < 0.7 ? v / 0.7 * (stage - 0.07) : v < 0.8 ? stage - 0.069 : stage; return [x, y, edge(x) + lip(y)]; }), LIME, [0, 0, 0]);
+  k.put(sheet(72, 2, (u, v) => { const x = (2 * u - 1) * w; return [x, stage, (edge(x) + 0.06) * (1 - v)]; }), 0xcfc5ae, [0, 0, 0]);
+  const hood = (u: number, v: number, off: number): [number, number, number] => {
+    const x = (2 * u - 1) * 1.3, t = v * H, front = edge(x) - 0.02 - off;
+    return [x * (1 - off * 0.2), stage + 0.004 + Math.max(0, 0.54 * swell(x, 1.3) - off) * Math.sin(t) ** 0.8, front + (0.14 - front) * (1 - Math.cos(t))];
+  };
+  k.put(sheet(44, 12, (u, v) => hood(u, v, 0)), 0x857a66, [0, 0, 0]);
+  /* the ribs its sheets are nailed to */
+  for (let i = -4; i <= 4; i++) k.put(sheet(1, 12, (u, v) => { const [x, y, z] = hood(0.5 + i * 0.075 + (u - 0.5) * 0.009, v, -0.006); return [x, y, z]; }), 0x5c5344, [0, 0, 0]);
+  k.put(sheet(44, 8, (u, v) => hood(1 - u, v, 0.025)), 0x2c261e, [0, 0, 0]);
+  /* the opening he stands in, his lamp's shaded glow on the shelf for the book */
+  k.box(1.0, 0.012, 0.5, 0x16120e, [0, stage + 0.004, 0.4]).box(0.62, 0.02, 0.26, OAK, [0, stage + 0.03, 0.3]);
   /* the footlights' trough along the edge */
-  for (const m of [-1, 1]) k.box(r - 1.1, 0.14, 0.2, 0x8a8472, [m * (r + 1.1) / 2, stage + 0.07, 0.3]);
+  for (const m of [-1, 1]) k.box(r - 1.6, 0.14, 0.2, 0x8a8472, [m * (r + 1.6) / 2, stage + 0.07, 0.3]);
   return k.done();
 }
 
