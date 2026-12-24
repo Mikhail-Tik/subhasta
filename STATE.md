@@ -18,6 +18,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v266 (24 Dec 2026): ChronoGlobe — small stories from memoirs: January 1905, the Sukharevka of 1922** (board H-27; lane «Дух времени», Claude; code `bf30f466`, docs `dbe2f2f2`). At the Narva gate a mother crosses her son who holds an icon, a worker has the
+  petition read to him in its own words, an old man puts a cross under it; under the Sukharev tower a seller of bootlaces tells that he sat in the last Duma and a cabman that he traded with Paris and London. Ten stories by Gapon, Gurevich, Mackenzie and
+  Gilyarovsky. A kerchief lies along the cheeks and falls between the shoulders; felt boots where a scene gives them. The stories and fates of 1812 put right after the reading against the scans. Nothing removed. Checks: tsc, vitest, pack.
 - **v265 · 2026-12-24** · «Финляндия» × Москва (N-123): Государственный совет 6 июля 1808 о грузинских царевичах Юлоне и Парнаозе, которые «не зная доселе российского языка» не могут обойтись без своих людей; совет 1 февраля 1809 о жалобе Грошева на пытку в Басманной части; Сергей Глинка: «Русский вестник» в Английском клубе и «живая летопись земли Русской» (Записки, 1895). Поправка к N-118: страницы Вигеля о Тобольске и Перми — во второй части записок (М., 1892). Код 6f58653d, сборка 11fb3ef6.
 - **v264 (24 Dec 2026): ChronoGlobe — a room of the Petrovsky palace while Moscow burns** (schema 2.30, additive; board H-26, H-8; lane «Дух времени», Claude; code `33c8fece`, docs `3727f3f2`). The visitor goes up the porch into the blue drawing room
   with three windows on the burning city; the palace has its red brick, white stone and jug pillars; the soldiers' fires eat the furniture of Moscow (Ségur). Nine more small stories at Petrovsky and Maloyaroslavets, a bandage for the
