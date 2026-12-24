@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v235 (24 Dec 2026): ChronoGlobe — taking part, step 1: the thing in the viewer's hand is off the man it was taken from, and the man is one you can walk up to**
+  (board F-36, lane «Свобода действий и общий каркас мест», Claude; code `dd956472`, docs `64975d15`). The author's word of 24 Dec: «…возможность
+  реально участвовать и использовать окружающую среду для её понимания и осознания». While a kiver, a musket, a bayonet, a knapsack, a pouch or
+  a sidearm taken from a man of the field is in the viewer's hand, that one man is drawn without it — and with it again when it is given back
+  or the ground is left: `things.ts` tells the crowd once on each change (`takenOf` → the crowd's `take`, lane L's L-54, done in parallel and
+  used as it stands: the first variant of the shader written here was dropped for theirs). Found on the way: the flank man of a battalion,
+  who kept the thing since F-33, stands among the loose skirmishers of the flank company and could not be reached — the keeper is now a man of
+  the front rank, of the file nearest to the thing's recorded place, six files or more from a line's end (`frontMen` in lane L's `wearer`).
+  Checks: tsc, vitest 2400, pack, walk clean on main (first screen 1371 KB); browser, Borodino: kiver, musket, pouch taken and given back
+  through the hand (the crowd told and cleared each time), the man seen bare-headed and empty-handed in clear view; `tools/smooth.mjs` on the
+  Borodino paths for the first variant: walked and flown p95 4,9 → 4,4 ms, no path worse. Next on the board: the spyglass (F-37), the map on
+  the land (F-38), the musket (F-39), a hit (F-40, with questions for the author).
 - **v234 (24 Dec 2026): ChronoGlobe — «Аустерлиц» gets a second region: London and Trafalgar; and Braunau in tears** (board N-86, N-87, lane «Ядро 1812
   и параллели», Claude; code `b277ffef`, docs `ae2e384f`). N-86: Glinka at Braunau, 12 (24) Oct. 1805 — Mack arrives on parole, «весь город в тревоге, жители
   в слезах» (Письма русского офицера, 1990, p. 28). N-87, the new pair london × austerlitz with all three kinds, each read on its page images: document —
