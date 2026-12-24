@@ -794,9 +794,10 @@ def v52_battle(reg):
         """the first source is the record's; the others are named in its citation"""
         first, rest = sources[0], sources[1:]
         e = eds[first['edition']]
-        detail = 'с. %s' % first['page'] + (': «%s»' % first['quote'] if first.get('quote') else '') + ('; %s' % first['note'] if first.get('note') else '')
+        head = 'с. %s' % first['page'] if first.get('page') else ''          # a web article has no page: its words stand alone
+        detail = head + (((': «%s»' if head else '«%s»') % first['quote']) if first.get('quote') else '') + ('; %s' % first['note'] if first.get('note') else '')
         if rest:
-            detail += '; также: ' + '; '.join('%s, с. %s' % (eds[r['edition']]['author_or_institution'], r['page']) for r in rest)
+            detail += '; также: ' + '; '.join(eds[r['edition']]['author_or_institution'] + (', с. %s' % r['page'] if r.get('page') else '') for r in rest)
         return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'],
                      'read_url': e.get('read_url', ''), 'citation_detail': cut(detail, 300), 'flag': first.get('flag', 'S')})
     plan_of = lambda key: reg['plans'][key]

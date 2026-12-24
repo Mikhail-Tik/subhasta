@@ -1099,6 +1099,54 @@
    "battleId": "borodino"
   },
   {
+   "id": "t-borodino-fleche-canister",
+   "kind": "thing",
+   "label": "Вещь поля · Картечь батарейного орудия",
+   "text": "Картечь с чугунными пулями: после кампании 1805 года ими заменили свинцовые, и дальность выросла вдвое — до 300 сажен у батарейных орудий.",
+   "at": {
+    "lat": 55.508349,
+    "lng": 35.825981
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-a-nilus-3f4082",
+    "citationDetail": "с. 20 (картечь с чугунными пулями, дальность); с. 16 (таблица орудий)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-fleche-canister",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-fleche-shot-6pdr",
+   "kind": "thing",
+   "label": "Вещь поля · Ядро 6-фунтовой пушки",
+   "text": "Снаряд лёгкой 6-фунтовой пушки — 7 фунтов, заряд — 2 фунта: вдвое легче батарейного. В лёгкой пешей роте таких пушек восемь.",
+   "at": {
+    "lat": 55.508277,
+    "lng": 35.826013
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-a-nilus-3f4082",
+    "citationDetail": "с. 16: «Таблица сравнительныхъ данныхъ Русской, Французской, Прусской, Австрійской и Англійской полевыхъ артиллерій»; с. 20 (состав лёгкой и конной рот)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-fleche-shot-6pdr",
+   "battleId": "borodino"
+  },
+  {
    "id": "t-borodino-fr-musket-1777",
    "kind": "thing",
    "label": "Вещь поля · Французское пехотное ружьё образца 1777 года",
@@ -2546,6 +2594,57 @@
     "id": "berezina"
    },
    "record": "chapters/berezina/sensorySummary/weatherRecord"
+  },
+  {
+   "id": "p-berezina-borisov",
+   "kind": "place",
+   "label": "Место · Борисов",
+   "text": "Борисов — за южным краем листа № 93: точка — справочная точка города в пакете (приблизительная), погрешность до ~1 км",
+   "at": {
+    "lat": 54.23,
+    "lng": 28.5
+   },
+   "chapterId": "berezina",
+   "day": "1812-11-26",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "bogdanovich-1859-t3",
+    "citationDetail": "с. 253; Студянка — в шестнадцати верстах выше Борисова, Стахов — в шести; также: М. И. Богданович, с. 272; М. И. Богданович, с. 273",
+    "certainty": "S"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "berezina"
+   },
+   "record": "battles/berezina/features/borisov",
+   "dayEnd": "1812-11-28",
+   "battleId": "berezina"
+  },
+  {
+   "id": "h-berezina-0",
+   "kind": "post",
+   "label": "Кто здесь стоял · 08:00",
+   "text": "Наполеон: у мостов, при рабочих.",
+   "at": {
+    "lat": 54.321998,
+    "lng": 28.347508
+   },
+   "chapterId": "berezina",
+   "day": "1812-11-26",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "bogdanovich-1859-t3",
+    "citationDetail": "с. 263; ещё до рассвета выезжает верхом из Старого Борисова к Студянке; также: М. И. Богданович, с. 265",
+    "certainty": "S"
+   },
+   "about": {
+    "kind": "person",
+    "id": "napoleon"
+   },
+   "record": "battles/berezina/hq/0",
+   "battleId": "berezina",
+   "fromMin": 450,
+   "toMin": 570
   },
   {
    "id": "w-batyushkov-neman-1813",
