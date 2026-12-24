@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v202 (24 Dec 2026): ChronoGlobe — four frame chapters 10 → 11: Breslau, Kaub, Plymouth Sound, the Tuileries** (board N-57…N-60,
+  lane «Ядро 1812 и параллели», Claude; code `dc4739c2`…`786e986f`, docs `4ccc85bd`). N-57 «Кампания 1813»: 3 (15) March 1813 Alexander I
+  and Frederick William III ride into Breslau at dusk past the troops, under bells and guns (Bogdanovich, Alexander I, t. 4, pp. 18–20; p. 19
+  checked on the page image). N-58 «Париж»: New Year's night 1814, Blücher crosses the Rhine at Kaub, prepared «въ глубочайшей тайнѣ»
+  (t. 4, p. 354, checked); the lesson stop «Русские в Париже» moves to scene 7. N-59 «Вена»: 30 July 1815, more than a thousand boats round
+  the «Bellerophon» in Plymouth Sound, Napoleon reading Ossian (Maitland, Narrative, 1826, pp. 138–139, checked); relief tiles by D-45.
+  N-60 «Канун»: 3 (15) Aug. 1811, Napoleon's birthday, he dresses down Prince Kurakin before the whole court at the Tuileries: «Легко начать
+  войну, но трудно определить, когда и чем она кончится» (Bogdanovich, t. 3, pp. 118–120, checked); «Записка Карамзина» holds 19 s
+  instead of 13 so that the 2,400 km flight to Paris keeps the camera's step (frame.test). Pictures: the Breslau Guard Landwehr (Wolf and
+  Jügel), Dighton's Blücher 1814, Eastlake's Napoleon at the gangway of the Bellerophon, Legrand's Grand Parade in the Tuileries courtyard
+  (dated 1804–1815 by its title; curator's word in wire_pics). Tests 2025 green, every budget holds; the walk was clean before the last
+  rebase onto main (one rerun of part 3/3 after a lesson-window timeout under load). Next on branches: N-61 Kvarken, N-62 Kovno bank 1802.
 - **v201 (24 Dec 2026): ChronoGlobe — L-52, the crowds of the 1:1 scenes are people** (codex-opus; code `6e5bed59`, docs `6b3647d6`). The scatters `stander` and `sitter` were boxes
   without faces, drawn whole at any distance: up to 6 M triangles a frame. New `field3d/room/throng.ts`: 17–28 persons a scene made by the tailor of the living (`buildFigure`), each soul with its own
   coat, scarf, height and features, dressed as the living figures nearest to it. Full near the eye, half the sides farther off, two plain forms beyond: four draws, at most 1.2 M triangles in any
