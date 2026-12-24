@@ -307,6 +307,23 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
       fly(eye, aim);
       hoverAtEnd = hover;
     },
+    /** Through a doorway on foot (field3d/shared/threshold.ts): the next space's limits are taken at once — the way lies through
+     *  the door — and the eye goes on in a straight walk to a point in it, in `ms`, and looks on ahead: no lift, no hop, the lens
+     *  as it was. */
+    cross(t: Terrain, to: THREE.Vector3, aim: THREE.Vector3, ms: number) {
+      glides = [];
+      land = t;
+      flying = landing = false; goal = null;
+      holdingSince = false;
+      orbit = null; pendingOrbit = null; hoverAtEnd = false;
+      const [y, p] = aimAt(to, aim);
+      path = [pos.clone(), pos.clone().lerp(to, 1 / 3), pos.clone().lerp(to, 2 / 3), to.clone()];
+      span = host.reduced() ? 380 : ms;
+      t0 = host.now();
+      startYaw = yaw; startPitch = pitch;
+      endYaw = unwrap(yaw, y); endPitch = p;
+      wantAlt = to.y;
+    },
     /** The flight under way is ended where it leads, at once: for a place that stops its picture (a pause, a reader who asked for
      *  no motion) and must stop it on the view, not half-way to it. Nothing is done when no flight is under way. */
     settle() {
