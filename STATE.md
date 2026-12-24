@@ -18,6 +18,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v254 (24 Dec 2026): ChronoGlobe — what became of the heroes of 1812** (board H-24; lane «Дух времени», Claude; code `bca1b31d`, docs `eb62d47b`). The line «Чем кончилось» of the 1:1 scenes now covers the people of
+  1812 and stands on their page in the library of the atlas too: one list for both (`core/fates-1812.ts`), each line with the volume and the page or article it was read in (Great Russian Encyclopedia, Great Soviet
+  Encyclopedia, Russian Biographical Dictionary); without a source there is no line. The cards of the ministers of 1917 open with the man and his office instead of his jacket. Nothing removed. Checks: tsc, vitest, pack.
 
 - **U-19 (24 Dec 2026, lesson thread): the 1812 showcase walked as an investor would.** New `chrono/tools/showcase-walk.mjs`: the first
   sixty seconds, Borodino's plan and ground, and Fili, Tarutino (with Kutuzov's izba), Maloyaroslavets, Poklonnaya and Petrovsky space by
