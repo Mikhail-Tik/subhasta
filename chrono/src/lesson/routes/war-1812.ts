@@ -150,4 +150,41 @@ const synchrony: LessonRoute = {
   ],
 };
 
-export const ROUTES_1812: readonly LessonRoute[] = [war, borodino, moscow, synchrony];
+/** Where the news of the war came from, and how far to trust it: seven documents and witnesses of 1812–1815, each standing in its
+    own place. The route asserts no link between its stops (the author, 23 Dec 2026): the class puts the answer together. Taken from
+    the draft of 24 Dec into the ready routes on the author's word, with the title widened past 1812. */
+const news: LessonRoute = {
+  format: 1, id: 'news-napoleon', era: 'war-1812', author: by, grade: '8–9 класс', minutes: 35,
+  title: 'Откуда узнавали о войне с Наполеоном — и можно ли этому верить?',
+  about: 'Семь документов и свидетельств 1812–1815 годов, каждый в своём месте: глаза командующего на поле, журнал и афиша в Филях, письмо Наполеона, два донесения, концерт в Вене, весть о бегстве с Эльбы.',
+  stops: [
+    { id: 'eyes', title: 'Бородино, 10 часов: что видно самому', at: { kind: 'address', hash: '#ground-borodino-d1812-09-07-1000-kutuzov' },
+      say: 'Что Кутузов видит отсюда сам, а о чём может узнать только из донесений? Покажите на поле.',
+      note: 'Каждая остановка этого урока — один документ или свидетельство в своём месте. Связей между остановками маршрут не утверждает: класс собирает ответ на вопрос урока сам.',
+      look: [
+        { kind: 'view', label: 'Глазами пехотинца у флешей', hash: '#ground-borodino-d1812-09-07-1000-soldier' },
+        { kind: 'sheet', label: 'Часы боя', sheet: 'hours' },
+      ] },
+    { id: 'fili', title: 'Совет в Филях: протокола нет', at: { kind: 'address', hash: '#ground-fili-1812' },
+      say: 'Протокола совета не вели. Откуда же мы знаем, что там говорили? Прочитайте журнал и афишу Ростопчина: кому и зачем написана афиша?',
+      note: 'Карточка журнала говорит, что протокола не вели; источники карточек названы. Хороший вопрос классу: чем воспоминание отличается от документа того же дня.',
+      look: [{ kind: 'thing', label: 'Журнал военных действий', id: 'journal' }, { kind: 'thing', label: 'Афиша Ростопчина', id: 'afisha' }] },
+    { id: 'letter', title: 'Письмо Наполеона к Александру I', at: { kind: 'address', hash: '#ground-petrovsky-1812' },
+      say: 'Что Наполеон пишет царю и чего он ждёт? Это документ одной стороны: что в нём может быть сказано ради цели?',
+      look: [{ kind: 'thing', label: 'Письмо к Александру I', id: 'letter' }] },
+    { id: 'report-tarutino', title: 'Кутузов о Тарутинском бое', at: { kind: 'film', chapter: 'tarutino', beat: 9, date: '1812-10-20' },
+      say: 'Как командующий описывает бой в донесении? Сравните с тем, что показывает сцена самого боя двумя днями раньше.',
+      look: [{ kind: 'page', label: 'Кутузов', ref: { kind: 'person', id: 'kutuzov' } }] },
+    { id: 'report-maloyaroslavets', title: 'Малоярославец: донесение Государю', at: { kind: 'address', hash: '#ground-maloyaroslavets-1812' },
+      say: 'Что сказано в донесении и чего в нём нет? Сравните донесение с планом сражения.',
+      look: [{ kind: 'thing', label: 'Донесение Государю', id: 'report' }, { kind: 'thing', label: 'План сражения', id: 'plan' }] },
+    { id: 'concert', title: '«Победа Веллингтона» в Вене', at: { kind: 'film', chapter: 'leipzig', beat: 10, date: '1813-12-08' },
+      say: 'Победа становится музыкой для публики. Что слушатели узнают о войне из концерта, а чего не узнают?',
+      look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
+    { id: 'elba', title: 'Вена узнаёт о бегстве с Эльбы', at: { kind: 'film', chapter: 'vienna', beat: 3, date: '1815-03-07' },
+      say: 'Как весть о бегстве Наполеона доходит до Вены и сколько дней она идёт? Кто узнаёт первым?',
+      look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }] },
+  ],
+};
+
+export const ROUTES_1812: readonly LessonRoute[] = [war, borodino, moscow, synchrony, news];
