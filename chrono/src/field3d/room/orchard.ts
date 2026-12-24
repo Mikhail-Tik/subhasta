@@ -45,7 +45,7 @@ export function orchardPaperGeometry(): THREE.BufferGeometry {
   for (const [x, a] of [[-2.35, 1.5], [-2.0, 1.75], [-1.45, 1.5], [0.68, 1.75], [0.95, 1.45], [1.22, 1.62], [3.1, 1.6]] as const) grow(x, 0.16, a, 0.024, 5.2, 0);
   for (const [x, y] of [[-6.1, 3.6], [-4.9, 3.6], [-3.7, 3.6], [-2.8, 3.6], [3.7, 3.9], [4.8, 3.9], [5.9, 3.9]] as const) grow(x, y, 1.2 + 0.7 * hash(x), 0.012, 2.0, 1);
   /* what the stems do not reach is sown thinly, thicker overhead */
-  for (let i = 0; i < 900; i++) { const x = -6.2 + 12.3 * rnd(), y = 0.4 + 5.3 * Math.sqrt(rnd()); if (rnd() < 0.12 + 0.88 * Math.min(1, Math.max(0, (y - 1.6) / 2.2))) leaf(x, y, Math.PI * 2 * rnd(), 0.115 + 0.07 * rnd()); }
+  for (let i = 0; i < 2900; i++) { const x = -6.2 + 12.3 * rnd(), y = 0.4 + 5.3 * Math.sqrt(rnd()); if (rnd() < 0.12 + 0.88 * Math.min(1, Math.max(0, (y - 1.6) / 2.2))) leaf(x, y, Math.PI * 2 * rnd(), 0.115 + 0.07 * rnd()); }
   const k = new Kit(), made = (p: number[]): THREE.BufferGeometry => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.map((_, i) => (i % 3 === 2 ? 1 : 0)), 3)); return g; };
   k.put(made(bark), BARK, [0, 0, 0]);
   tris.forEach((t, i) => k.put(made(t), LEAF[i]!, [0, 0, 0]));
