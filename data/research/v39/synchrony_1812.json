@@ -341,23 +341,23 @@
     "title": "Избранные произведения. Л., 1957 (Библиотека поэта. Большая серия)",
     "year": 1957,
     "host": "academic_edition",
-    "note": "Электронное издание РВБ воспроизводит книгу без её страниц.",
+    "note": "Электронное издание РВБ воспроизводит книгу без её страниц; страницы — по снимкам той же книги в Internet Archive (archive.org/details/1957_20220321).",
     "url": "https://rvb.ru/19vek/glinka/selected/02.html",
     "id": "glinka-fn-izbrannoe"
    },
-   "citation_detail": "первая строфа",
+   "citation_detail": "с. 118: первая строфа; впервые — сб. «Подарок русскому солдату», СПб., 1818, с. 65 (примечания издания, с. 455)",
    "read_url": "https://rvb.ru/19vek/glinka/selected/02.html",
-   "flag": "S",
+   "flag": "V",
    "place": {
     "name": "Смоленск",
     "lat": 54.7826,
     "lng": 32.0453
    },
    "check": {
-    "status": "unreadable",
-    "by": "second reading",
-    "note": "Five readings in five wordings: the fetch model refused every time to give the words of the stanza (it treats the text as song lyrics), so no verbatim comparison was possible. A yes/no comparison answered «yes, printed exactly so» for all four lines of the excerpt, but the same answer said line 1 ends with a comma, which the excerpt does not have — contradictory, not a reading. Seen on the page: full title «Солдатская песнь, сочиненная и петая во время соединения войск у города Смоленска в июле 1812 года», tune «Веселяся в чистом поле», source line «Воспроизводится по изданию: Ф. Н. Глинка. Избранные произведения. Л., 1957 (Библиотека поэта; Большая серия)», no page numbers (as the citation says). Placeholder date agrees with the title (July 1812).",
-    "found_text": ""
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы копии в Internet Archive (снимок n120, номер страницы 118): заглавие, «На голос: Веселяся в чистом поле» и четыре строки совпали; первая публикация — по примечаниям издания (снимок n461, с. 455). Прежде чтение по электронному изданию РВБ не удалось.",
+    "found_text": "Вспомним, братцы, россов славу / И пойдем врагов разить! / Защитим свою державу: / Лучше смерть — чем в рабстве жить."
    }
   },
   {

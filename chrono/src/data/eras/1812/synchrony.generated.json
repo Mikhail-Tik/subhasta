@@ -4705,6 +4705,37 @@
   }
  },
  {
+  "id": "glinka-soldatskaya-pesn",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-07-15",
+   "precision": "month"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "song",
+  "headline": "Фёдор Глинка: солдатская песнь под Смоленском",
+  "context": "Заглавие говорит само: «сочиненная и петая во время соединения войск у города Смоленска в июле 1812 года». Петь её полагалось на готовый голос — «Веселяся в чистом поле».",
+  "excerpt": {
+   "text": "Вспомним, братцы, россов славу\nИ пойдем врагов разить!\nЗащитим свою державу:\nЛучше смерть — чем в рабстве жить.",
+   "lang": "ru",
+   "speaker": "Ф. Н. Глинка"
+  },
+  "provenance": {
+   "sourceId": "glinka-fn-izbrannoe",
+   "citationDetail": "с. 118: первая строфа; впервые — сб. «Подарок русскому солдату», СПб., 1818, с. 65 (примечания издания, с. 455)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смоленск",
+   "coord": {
+    "lat": 54.7826,
+    "lng": 32.0453
+   }
+  }
+ },
+ {
   "id": "shishkov-manifest-opolchenie",
   "chapterId": "smolensk",
   "date": {

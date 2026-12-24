@@ -802,6 +802,16 @@
   "host": "academic_edition"
  },
  {
+  "id": "glinka-fn-izbrannoe",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Ф. Н. Глинка",
+  "title": "Избранные произведения. Л., 1957 (Библиотека поэта. Большая серия)",
+  "year": 1957,
+  "url": "https://rvb.ru/19vek/glinka/selected/02.html",
+  "host": "academic_edition",
+  "note": "Электронное издание РВБ воспроизводит книгу без её страниц; страницы — по снимкам той же книги в Internet Archive (archive.org/details/1957_20220321)."
+ },
+ {
   "id": "glinka-letters-1990",
   "sourceType": "memoir",
   "authorOrInstitution": "Ф. Н. Глинка",
