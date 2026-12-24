@@ -3,16 +3,17 @@
    score of persons, each with a face, hair and a hat of its own, is made by the same tailor as the living; a coat's shade, a height, the
    breadth of a face differ again from one to the next, and no two of one make stand side by side.
    Near the eye a person is drawn in full, a little farther with half the sides, beyond that as a plain form in the same colours: one draw
-   for the first two, two for the plain ones, one for the shade under the feet. They breathe, shift their weight, turn their heads, fold their
-   hands: everything is a function of the scene's second and of where the eye is. */
+   for the first two, two for the plain ones, one for the shade under the feet. They have the bones of the living figures and move as
+   company.ts tells: everything is a function of the scene's second and of where the eye is. */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Dress, Figure, RoomScene } from '../../types/sandbox';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, clothColor, clothNormal, clothPars, STUFF } from './cloth';
 import { atDetail } from './figure';
-import { LEG } from './gait';
+import { buildCompany, CELL, type Company } from './company';
+import { BONES_GLSL, jointsOf, KIND, SHOULDER, type V3 } from './skeleton';
 import { likenessOf } from './likeness';
-import { buildFigure, CAM_CLEAR, DRESSES, overDress, SEAT, WOMEN, type DressSpec } from './people';
+import { buildFigure, CAM_CLEAR, CLOTHED_GLSL, DRESSES, overDress, SEAT, skinOf, WOMEN, type DressSpec } from './people';
 
 const D2R = Math.PI / 180;
 /** a fixed scatter in [0, 1) over the ground */
@@ -140,79 +141,54 @@ export const mouthOf = (s: Pick<Soul, 'tall' | 'sit'>): number => (1.557 - (s.si
 /* ———— how they stand ———— */
 
 const f = (x: number): string => x.toFixed(4), vec = (hex: number): string => { const c = new THREE.Color(hex); return `vec3(${f(c.r)}, ${f(c.g)}, ${f(c.b)})`; };
-/** The pose: p and n of a figure 1.7 m tall at rest (its bones are people.ts's), `me` its own number, w 1 for a woman, sit 1 for one seated. */
+/** the moments of the crowd lie in one texture, sixty-four of thirty-two texels in a row: first those near the eye, then for everyone the last
+ *  moment and the next, between which the shader leads them */
+export const WIDE = 64;
+const rests = (out: number): string => jointsOf(out).map((v: V3) => `vec3(${v.map(f).join(', ')})`).join(', ');
+/** how a vertex follows the bones, in four bytes: the two bones, the kind, the share of the second, and what the kind asks for */
+const Z = { lid: [1.5, 0.001], skirt: [-0.02, 0.0004], flesh: [0, 1 / 255] } as const;
+const zOf = (kind: number): readonly [number, number] => (kind === KIND.lid ? Z.lid : kind === KIND.skirt ? Z.skirt : Z.flesh);
+const packSkin = (code: number, w: number, z: number): [number, number, number, number] => { const kind = code >> 8, [z0, dz] = zOf(kind), b = (x: number): number => Math.min(255, Math.max(0, Math.round(x))); return [code & 255, kind, b(w * 255), b((z - z0) / dz)]; };
+/** The pose: p and n of a figure 1.7 m tall at rest, `me` its own number, w 1 for a woman, `cell` where its moment lies, `skin` as packed. */
 const POSE = /* glsl */ `
 uniform float uT;
-mat3 thX(float a) { float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }
-mat3 thY(float a) { float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
-mat3 thZ(float a) { float c = cos(a), s = sin(a); return mat3(c, s, 0., -s, c, 0., 0., 0., 1.); }
+uniform int uNearby;
+attribute vec4 aHold;
+const vec3 REST[30] = vec3[30](${rests(SHOULDER.man)}, ${rests(SHOULDER.woman)});
+int thCell, thRest; float thK;
 float thOwn(float x) { return fract(sin(x * 12.9898) * 43758.5453); }
 float thMe(vec3 at) { return 11. * fract(sin(dot(at.xz, vec2(12.9898, 78.233))) * 43758.5453); }
-void throng(inout vec3 p, inout vec3 n, float bone, float w, float sit, float me) {
-  float t = uT * (.9 + .2 * thOwn(me + .3)) + me, breath = sin(t * 1.3), S = p.x < 0. ? -1. : 1.;
-  bool arm = bone > 1.5 && bone < 5.5, leg = bone > 5.5 && bone < 9.5 || bone > 10.5;
-  mat3 m = mat3(1.);
-  float way = floor(thOwn(me + 2.3) * 3.);
-  if (bone > .5 && bone < 1.5) {
-    /* a face a little broader or narrower, a longer chin, a larger nose; the head turned to this and that */
+${BONES_GLSL.replace('vec4 boneAt(int f, int i) { return texelFetch(uBones, ivec2(i, f), 0); }', `vec4 thAt4(int c, int i) { return texelFetch(uBones, ivec2((c % ${WIDE}) * 32 + i, c / ${WIDE}), 0); }
+vec4 thLed(int i) { vec4 a = thAt4(thCell, i); return thK > 0. ? mix(a, thAt4(thCell + 1, i), thK) : a; }
+vec4 boneAt(int f, int i) {
+  int b = i / 3, k = i - 3 * b;
+  if (k == 2) return vec4(REST[thRest + b], 0.);
+  vec4 a = thAt4(thCell, 2 * b + k);
+  if (thK <= 0.) return a;
+  vec4 c = thAt4(thCell + 1, 2 * b + k);
+  return k > 0 ? mix(a, c, thK) : normalize(mix(a, dot(a, c) < 0. ? -c : c, thK));
+}`)}${CLOTHED_GLSL}
+void throng(inout vec3 p, inout vec3 n, float head, float w, float cell, float me) {
+  thCell = int(cell + .5); thRest = w > .5 ? 15 : 0; thK = 0.;
+  if (thCell >= uNearby) { float a = thAt4(thCell, 31).z, b = thAt4(thCell + 1, 31).z; thK = b > a ? smoothstep(0., 1., (uT - a) / (b - a)) : 0.; }
+  float kind = aHold.y;
+  if (head > .5) {
+    /* a face a little broader or narrower, a longer chin, a larger nose */
     vec3 q = p - vec3(0., 1.585, 0.);
     q.x *= .96 + .09 * thOwn(me + 5.1);
     if (q.y < -.03) q.y = -.03 + (q.y + .03) * (.9 + .24 * thOwn(me + 6.7));
     if (q.z < -.096) q.z = -.096 + (q.z + .096) * (.7 + .7 * thOwn(me + 7.9));
     p = q + vec3(0., 1.585, 0.);
-    m = thY(.6 * sin(t * .23 + 1.7) * sin(t * .11 + me)) * thX(-.03 + .05 * sin(t * .4) - .1 * thOwn(me + 8.3) * sit);
-    p = m * (p - vec3(0., 1.45, 0.)) + vec3(0., 1.45, 0.);
-  } else if (arm) {
-    bool fore = bone > 2.5 && bone < 3.5 || bone > 4.5;
-    float x = mix(.185, .168, w), a1 = .04 * breath, a2 = .18, side = .07 + .015 * breath, turn = 0.;
-    /* at leisure the hands find something to do now and then: the thumb in the belt, the hands clasped before one, or behind the back */
-    float P = 9. + 8. * thOwn(me + .7), k = floor(t / P), u = fract(t / P), what = floor(thOwn(me + k * 3.1) * 4.), act = smoothstep(.06, .15, u) * (1. - smoothstep(.72, .82, u));
-    if (what > .5 && what < 1.5 && S < 0.) { a1 = mix(a1, -.12, act); a2 = mix(a2, 1.25, act); side = mix(side, .42, act); }
-    if (what > 1.5 && what < 2.5) { a1 = mix(a1, .3, act); a2 = mix(a2, .78, act); side = mix(side, -.16, act); }
-    if (what > 2.5) { a1 = mix(a1, -.42, act); a2 = mix(a2, .3, act); side = mix(side, -.12, act); }
-    if (sit > .5) {
-      /* the hands in the lap, on the thighs, or the forearms on them */
-      a1 = way < .5 ? 0. : way < 1.5 ? .3 : .37; a2 = way < .5 ? 1.2 : way < 1.5 ? .95 : .78; side = way < .5 ? .11 : way < 1.5 ? .09 : -.05; turn = way < .5 ? .84 : way < 1.5 ? .12 : .8;
-      a1 += .012 * breath;
-    }
-    vec3 js = vec3(S * x, 1.375, 0.), je = vec3(S * (x + .035), 1.085, .01);
-    mat3 m1 = thZ(S * side) * thX(a1) * thY(S * turn), m2 = thX(a2);
-    if (fore) p = m2 * (p - je) + je;
-    p = m1 * (p - js) + js;
-    m = fore ? m1 * m2 : m1;
-  } else if (leg && sit > .5) {
-    float fwd = .5 * (thOwn(me + S * 1.7) - .5), side = -S * (.05 + .05 * thOwn(me + 4.1) * (1. - w));
-    vec3 jh = vec3(S * ${f(LEG.hipX)}, ${f(LEG.hip)}, 0.), jk = vec3(S * ${f(LEG.hipX * 0.92)}, ${f(LEG.knee)}, .005), an = vec3(S * ${f(LEG.ankleX)}, ${f(LEG.ankle)}, .01);
-    mat3 m1 = thZ(-side) * thX(1.45), m2 = thX(-1.5 + fwd);
-    bool shin = bone > 6.5 && bone < 7.5 || bone > 8.5;
-    if (bone > 10.5) p = thZ(side) * thX(-fwd * (fwd > 0. ? .55 : 1.)) * (p - an) + an;
-    if (shin) p = m2 * (p - jk) + jk;
-    p = m1 * (p - jh) + jh;
-    m = shin ? m1 * m2 : m1;
-  } else if (bone > 9.5 && bone < 10.5 && sit > .5) {
-    /* the skirt of the coat lies over the thighs and hangs from the knees, its back hangs behind */
-    float d = ${f(LEG.hip + 0.092)} - p.y;
-    if (d > 0.) {
-      float k = smoothstep(-.1, .5, -p.z / max(length(p.xz), .001)), l = .385, a = min(d, l), h = d - a, low = ${f(SEAT + 0.015)};
-      vec3 lap = vec3(p.x, ${f(LEG.hip + 0.092)} - .17 * a - h, max(p.z, -.085) - a - .02 * smoothstep(0., .12, h));
-      p = mix(vec3(p.x, max(p.y, low), p.z), vec3(lap.x, max(lap.y, low), lap.z), k);
-      m = thX(1.4 * k * (1. - smoothstep(l - .05, l + .05, d)));
-    }
   }
-  if (!leg) {
-    /* the body over the hips: the breath, a turn to a neighbour now and then; one who leans on the knees */
-    float high = arm ? 1. : smoothstep(.95, 1.25, p.y), turn = .16 * sin(t * .17 + me) * sin(t * .071) * high, lean = sit * (way > 1.5 ? .2 : .04);
-    mat3 b = thZ(.014 * sin(t * .31)) * thX(.012 * breath - lean);
-    if (bone < .5 || bone > 1.5) { mat3 y = thY(turn); p = y * p; m = y * m; }
-    p = b * (p - vec3(0., .88, 0.)) + vec3(0., .88, 0.);
-    m = b * m;
-    p.y += .004 * breath;
-  }
-  /* the weight goes from one foot to the other: the soles stay, the hips give */
-  float P2 = 11. + 6. * thOwn(me + 9.1), g = t / P2, shift = mix(thOwn(floor(g) + me) - .5, thOwn(floor(g) + 1. + me) - .5, smoothstep(.78, 1., fract(g)));
-  p.x += (1. - sit) * .055 * shift * smoothstep(.05, .9, p.y);
-  p.y -= sit * ${f(SEAT)};
-  n = m * n;
+  vec3 skin = vec3(aHold.x + 256. * kind, aHold.z / 255., kind == ${KIND.lid}. ? ${Z.lid[0]} + ${Z.lid[1]} * aHold.w : kind == ${KIND.skirt}. ? ${Z.skirt[0]} + ${Z.skirt[1]} * aHold.w : aHold.w / 255.);
+  vec4 hands = thLed(30), place = thLed(31), turnQ;
+  /* the lids fall for a moment every few seconds, sometimes twice */
+  float c = uT * (.9 + .2 * thOwn(me + .3)) + me, r = fract(c / (3.1 + 1.7 * thOwn(me + .9))) * 4., twice = step(.6, thOwn(me + floor(c / 9.))) * (1. - abs(r - .27) / .06);
+  vec4 own = vec4(smoothstep(0., .6, max(1. - abs(r - .07) / .06, twice)), 1., hands.xy);
+  p = clothed(p, 0, skin, 1., own, vec4(hands.z, 0., 0., 0.), turnQ);
+  vec4 h = vec4(0., sin(hands.w * .5), 0., cos(hands.w * .5));
+  p = qTurn(h, p) + vec3(place.x, 0., place.y);
+  n = qTurn(qMul(h, turnQ), n);
 }`;
 /** the hollow of a tone's square: dark cloth keeps its shades in a byte */
 const PEAK = 1.6;
@@ -223,7 +199,7 @@ const PEAK = 1.6;
  *  2 a woman's, 4 the scarf's: that one is kept as shades of white). `small` leaves out the pieces smaller than this (m), but not the eyes: the fingers of someone farther off; `only` keeps
  *  the head, or all but the head. */
 function packed(g: THREE.BufferGeometry, outer: number, woman: boolean, scarf: number | null, small = 0, only?: 'head' | 'body'): THREE.BufferGeometry {
-  const pos = g.getAttribute('position'), nor = g.getAttribute('normal'), col = g.getAttribute('color'), bone = g.getAttribute('aBone'), stuff = g.getAttribute('aStuff'), idx = g.index!;
+  const pos = g.getAttribute('position'), nor = g.getAttribute('normal'), col = g.getAttribute('color'), bone = g.getAttribute('aBone'), stuff = g.getAttribute('aStuff'), skin = g.getAttribute('aSkin'), idx = g.index!;
   const n = pos.count, root = Int32Array.from({ length: n }, (_, i) => i), find = (i: number): number => { while (root[i] !== i) { root[i] = root[root[i]!]!; i = root[i]!; } return i; };
   let kept: number[] = [...idx.array];
   if (small > 0) {
@@ -236,10 +212,11 @@ function packed(g: THREE.BufferGeometry, outer: number, woman: boolean, scarf: n
   if (only) { const all = kept; kept = []; for (let i = 0; i < all.length; i += 3) if ((bone.getX(all[i]!) === 1) === (only === 'head')) kept.push(all[i]!, all[i + 1]!, all[i + 2]!); }
   const to = new Int32Array(n).fill(-1); let m = 0;
   for (const i of kept) if (to[i]! < 0) to[i] = m++;
-  const P = new Float32Array(m * 3), N = new Int8Array(m * 4), C = new Uint8Array(m * 4), K = new Uint8Array(m * 4), c = new THREE.Color(outer), e = scarf === null ? null : new THREE.Color(scarf), v = new THREE.Vector3();
+  const P = new Float32Array(m * 3), N = new Int8Array(m * 4), C = new Uint8Array(m * 4), K = new Uint8Array(m * 4), H = new Uint8Array(m * 4), c = new THREE.Color(outer), e = scarf === null ? null : new THREE.Color(scarf), v = new THREE.Vector3();
   for (let i = 0; i < n; i++) {
     const j = to[i]!; if (j < 0) continue;
     P.set([pos.getX(i), pos.getY(i), pos.getZ(i)], j * 3);
+    H.set(packSkin(skin.getX(i), skin.getY(i), skin.getZ(i)), j * 4);
     v.fromBufferAttribute(nor, i).normalize(); N.set([v.x * 127, v.y * 127, v.z * 127, 0], j * 4);
     const r = [col.getX(i), col.getY(i), col.getZ(i)] as const, k = r[1] / Math.max(c.g, 1e-4);
     const coat = stuff.getX(i) > 1.5 && Math.abs(r[0] - c.r * k) + Math.abs(r[2] - c.b * k) < 0.06 * (r[0] + r[1] + r[2]) && k > 0.35 && k < 1.9;
@@ -249,7 +226,7 @@ function packed(g: THREE.BufferGeometry, outer: number, woman: boolean, scarf: n
   }
   const out = new THREE.BufferGeometry();
   out.setAttribute('position', new THREE.BufferAttribute(P, 3)); out.setAttribute('normal', new THREE.BufferAttribute(N, 4, true));
-  out.setAttribute('aTint', new THREE.BufferAttribute(C, 4, true)); out.setAttribute('aKind', new THREE.BufferAttribute(K, 4));
+  out.setAttribute('aTint', new THREE.BufferAttribute(C, 4, true)); out.setAttribute('aKind', new THREE.BufferAttribute(K, 4)); out.setAttribute('aHold', new THREE.BufferAttribute(H, 4));
   out.setIndex(kept.map((i) => to[i]!));
   return out;
 }
@@ -324,15 +301,19 @@ export function plainForm(poor = false): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry(), n = pos.length / 3;
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute('aPart', new THREE.BufferAttribute(Uint8Array.from({ length: n * 2 }, (_, i) => part[i]!), 2)); g.setIndex(idx);
+  const hold = new Uint8Array(n * 4);
+  /* a hat is a drum of its own measure and goes with the head */
+  for (let i = 0; i < n; i++) hold.set(packSkin(...skinOf(part[2 * i + 1]!, pos[3 * i]!, part[2 * i]! >= PART.crown && part[2 * i]! <= PART.peak ? 1.6 : pos[3 * i + 1]!)), i * 4);
+  g.setAttribute('aHold', new THREE.BufferAttribute(hold, 4));
   return g;
 }
 /** the plain form dressed as its person: the skirt to its hem, the hat it wears, the colours */
 const PLAIN = /* glsl */ `
 attribute vec2 aPart; attribute vec4 aTone; attribute vec4 aWear;
 vec3 thColour(float v) { vec3 c = vec3(floor(v / 65536.), floor(mod(v, 65536.) / 256.), mod(v, 256.)) / 255.; return c * c * ${f(PEAK)}; }
-/* aWear: the hat, the skirt's hem (m), how far it opens (m), seated + 2 · a woman + 4 · a beard + 8 · boots + 16 · white stockings */
+/* aWear: the hat, the skirt's hem (m), how far it opens (m), seated + 2 · a woman + 4 · a beard + 8 · boots + 16 · white stockings + 32 · its moment's place */
 bool plainly(inout vec3 p, inout vec3 n, float me) {
-  float k = aPart.x, hat = aWear.x, bits = aWear.w, sit = mod(bits, 2.), w = mod(floor(bits / 2.), 2.), beard = mod(floor(bits / 4.), 2.);
+  float k = aPart.x, hat = aWear.x, bits = aWear.w, w = mod(floor(bits / 2.), 2.), beard = mod(floor(bits / 4.), 2.);
   if (k > .5 && k < 1.5) { if (aWear.y < .01) return false; float v = (1.005 - p.y) / 1.005; p.y = mix(1.005, aWear.y, v); p.xz *= mix(1., (.15 + aWear.z) / .25, v); }
   if (k > 7.5 && k < 8.5) {
     if (hat < .5) return false;
@@ -344,13 +325,13 @@ bool plainly(inout vec3 p, inout vec3 n, float me) {
   /* a scarf goes over the hair, down to the shoulders */
   if (k > 6.5 && k < 7.5 && hat > 2.5 && hat < 3.5) { p.xz = p.xz * 1.1; if (p.y < 1.56) p.y -= .06; }
   if (w > .5 && k < .5) p.x *= p.y > 1.2 ? .88 : .92;
-  throng(p, n, aPart.y, w, sit, me);
+  throng(p, n, aPart.y > .5 && aPart.y < 1.5 ? 1. : 0., w, floor(bits / 32.), me);
   return true;
 }
 vec3 plainTone(vec3 coat, float me) {
   float k = aPart.x, hat = aWear.x;
   vec3 skin = vec3(.52, .31, .19) * (.88 + .24 * thOwn(me + 3.7));
-  return k < 1.5 ? coat : k < 2.5 ? thColour(aTone.x) : k < 3.5 ? skin : k < 4.5 ? thColour(aTone.y) : k < 5.5 ? vec3(.017, .015, .013) : k < 6.5 ? skin : k < 7.5 ? (hat > 2.5 && hat < 3.5 ? thColour(aTone.z) : thColour(aTone.w)) : k < 8.5 ? thColour(aTone.z) : k < 9.5 ? vec3(.017, .015, .013) : k < 10.5 ? thColour(aTone.w) : aWear.w > 15.5 ? vec3(.62, .58, .5) : aWear.w > 7.5 ? vec3(.02, .017, .015) : thColour(aTone.y);
+  return k < 1.5 ? coat : k < 2.5 ? thColour(aTone.x) : k < 3.5 ? skin : k < 4.5 ? thColour(aTone.y) : k < 5.5 ? vec3(.017, .015, .013) : k < 6.5 ? skin : k < 7.5 ? (hat > 2.5 && hat < 3.5 ? thColour(aTone.z) : thColour(aTone.w)) : k < 8.5 ? thColour(aTone.z) : k < 9.5 ? vec3(.017, .015, .013) : k < 10.5 ? thColour(aTone.w) : mod(aWear.w, 32.) > 15.5 ? vec3(.62, .58, .5) : mod(aWear.w, 16.) > 7.5 ? vec3(.02, .017, .015) : thColour(aTone.y);
 }`;
 const SCARF = `vec3 thScarf(float i) { return ${SCARFS.slice(0, -1).map((h, i) => `i < ${i + 1}.5 ? ${vec(h)} : `).join('')}${vec(SCARFS.at(-1)!)}; }`;
 const packTone = (c: THREE.Color): number => { const q = (x: number): number => Math.min(255, Math.round(Math.sqrt(Math.max(0, x) / PEAK) * 255)); return q(c.r) * 65536 + q(c.g) * 256 + q(c.b); };
@@ -380,6 +361,79 @@ void main() {
   gl_FragColor = vec4(.035, .032, .03, vK * edge * (1. - (1. - feet) * (1. - body)));
 }`;
 
+/* ———— how they move: the book of moments ———— */
+
+/** the seconds between two moments of someone at a few steps, of those near, of those farther off; the farthest keep still longer, the more
+ *  the greater the crowd */
+const QUICK = 0.1, SOON = 0.2, LATER = 0.5, SLOW = 2.4, A_SECOND = 420;
+interface Book {
+  company: Company; texture: THREE.DataTexture;
+  /** the first place that holds two moments */
+  nearby: number;
+  /** where the two moments of a soul lie */
+  cell(i: number): number;
+  /** who is near the eye, in the order of the slots, and who a little farther */
+  near(list: readonly { i: number; quick: boolean }[], later: readonly number[]): void;
+  update(t: number): void;
+  /** the texture is sent whole to a renderer that does not have it (a page that has lost its context) */
+  whole(renderer?: THREE.WebGLRenderer): void;
+}
+/** Two moments led into one, `k` of the way. */
+export function between(a: Float32Array, b: Float32Array, k: number, to: Float32Array, o: number): void {
+  for (let j = 0; j < 120; j += 8) {
+    const s = a[j]! * b[j]! + a[j + 1]! * b[j + 1]! + a[j + 2]! * b[j + 2]! + a[j + 3]! * b[j + 3]! < 0 ? -k : k, r = 1 - k;
+    const x = a[j]! * r + b[j]! * s, y = a[j + 1]! * r + b[j + 1]! * s, z = a[j + 2]! * r + b[j + 2]! * s, w = a[j + 3]! * r + b[j + 3]! * s, l = 1 / (Math.sqrt(x * x + y * y + z * z + w * w) || 1);
+    to[o + j] = x * l; to[o + j + 1] = y * l; to[o + j + 2] = z * l; to[o + j + 3] = w * l;
+    for (let n = 4; n < 7; n++) to[o + j + n] = a[j + n]! * r + b[j + n]! * k;
+    /* the twist of an arm goes the short way round */
+    let d = b[j + 7]! - a[j + 7]!; if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI;
+    to[o + j + 7] = a[j + 7]! + d * k;
+  }
+  for (let j = 120; j < 126; j++) to[o + j] = a[j]! + (b[j]! - a[j]!) * k;
+}
+export function bookOf(data: Peopled, slots: number): Book {
+  const { souls, makes } = throngOf(data), count = souls.length, nearby = 2 * Math.ceil(slots / 2);
+  const company = buildCompany(data, souls, makes, { cold: furry(data), spaceOf: (s) => spaceAt(data.spaces, s.x, s.y + 1, s.z) });
+  const wide = 32 * WIDE, high = Math.ceil((nearby + 2 * count) / WIDE), leaf = new Float32Array(4 * wide * high), texture = new THREE.DataTexture(leaf, wide, high, THREE.RGBAFormat, THREE.FloatType);
+  texture.minFilter = texture.magFilter = THREE.NearestFilter; texture.generateMipmaps = false; texture.needsUpdate = true;
+  /* neighbours on the ground lie side by side in the book: what changes together is sent together */
+  const spread = (n: number): number => { let x = n & 0xffff, r = 0; for (let b = 0; b < 16; b++) r += ((x >> b) & 1) * 2 ** (2 * b); return r; }, key = souls.map((s) => spread(Math.floor(s.x / 3) + 32768) + 2 * spread(Math.floor(s.z / 3) + 32768));
+  const rank = new Int32Array(count); souls.map((_, i) => i).sort((a, b) => key[a]! - key[b]! || a - b).forEach((i, n) => { rank[i] = n; });
+  const cell = (i: number): number => nearby + 2 * rank[i]!, slow = Math.max(SLOW, count / A_SECOND), phase = Array.from(rank, (n) => ((n >> 2) * 0.381966) % 1);
+  const at = new Float64Array(count).fill(NaN), later = new Uint8Array(count), kept = new Map<number, { n: number; pace: number; a: Float32Array; b: Float32Array }>();
+  let list: readonly { i: number; quick: boolean }[] = [];
+  return {
+    company, texture, nearby, cell,
+    near(now, some) {
+      list = now; later.fill(0); for (const i of some) later[i] = 1;
+      const here = new Set(now.map((q) => q.i)); for (const i of kept.keys()) if (!here.has(i)) kept.delete(i);
+    },
+    update(t) {
+      for (let i = 0; i < count; i++) {
+        const pace = later[i] ? LATER : slow, n = Math.floor(t / pace + phase[i]!), k = 2 * n + later[i]!;
+        if (at[i] === k) continue;
+        const o = CELL * cell(i), t0 = (n - phase[i]!) * pace;
+        if (at[i] === k - 2) leaf.copyWithin(o, o + CELL, o + 2 * CELL); else company.write(i, t0, leaf, o);
+        company.write(i, t0 + pace, leaf, o + CELL);
+        at[i] = k; texture.addUpdateRange(o, 2 * CELL); texture.needsUpdate = true;
+      }
+      list.forEach(({ i, quick }, slot) => {
+        const pace = quick ? QUICK : SOON, x = t / pace + phase[i]!, n = Math.floor(x);
+        let q = kept.get(i);
+        if (!q) kept.set(i, (q = { n: NaN, pace, a: new Float32Array(CELL), b: new Float32Array(CELL) }));
+        if (q.n !== n || q.pace !== pace) {
+          if (q.n === n - 1 && q.pace === pace) { const a = q.a; q.a = q.b; q.b = a; } else company.write(i, (n - phase[i]!) * pace, q.a, 0);
+          company.write(i, (n + 1 - phase[i]!) * pace, q.b, 0); q.n = n; q.pace = pace;
+        }
+        between(q.a, q.b, x - n, leaf, CELL * slot);
+      });
+      for (let s = 0; s < list.length; s += WIDE) texture.addUpdateRange(CELL * s, CELL * Math.min(WIDE, list.length - s));
+      if (list.length) texture.needsUpdate = true;
+    },
+    whole(renderer) { if (renderer && !(renderer.properties.get(texture) as { __webglTexture?: unknown }).__webglTexture) texture.clearUpdateRanges(); },
+  };
+}
+
 /* ———— together ———— */
 
 export interface Throng {
@@ -389,13 +443,15 @@ export interface Throng {
   triangles(): number;
   /** the scene's second, and where the eye is (in the scene) */
   update(t: number, eye?: { x: number; y: number; z: number }): void;
+  /** how those near the eye answer one who comes up to them (heed.ts); null — they do not */
+  notice: Company['notice'];
   dispose(): void;
 }
 
 export function buildThrong(data: Peopled): Throng | null {
   const { souls, makes } = throngOf(data);
   if (!souls.length) return null;
-  const year = yearOf(data), people = makes.map((m) => made(m, year)), uT = { value: 0 }, count = souls.length;
+  const year = yearOf(data), people = makes.map((m) => made(m, year)), uT = { value: 0 }, count = souls.length, slots = Math.min(count, FULL + HALF), book = bookOf(data, slots);
   const group = new THREE.Group(); group.name = 'Толпа';
 
   /* everyone's matrix and coat, once */
@@ -416,10 +472,10 @@ export function buildThrong(data: Peopled): Throng | null {
   });
 
   /* near: the persons themselves, in one batch */
-  const slots = Math.min(count, FULL + HALF), sum = (g: (p: (typeof people)[number]) => number): number => people.reduce((a, p) => a + g(p), 0);
+  const sum = (g: (p: (typeof people)[number]) => number): number => people.reduce((a, p) => a + g(p), 0);
   const cloth = new THREE.MeshStandardMaterial({ roughness: 0.86, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.3 });
   const POSED = (body: string): ((s: THREE.WebGLProgramParametersWithUniforms) => void) => (shader) => {
-    shader.uniforms.uT = uT;
+    shader.uniforms.uT = uT; shader.uniforms.uBones = { value: book.texture }; shader.uniforms.uNearby = { value: book.nearby };
     shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\n${POSE}\n${body}`);
   };
   cloth.onBeforeCompile = (shader) => {
@@ -434,9 +490,9 @@ ${SCARF}`)(shader);
         vec3 thC = aTint.rgb * aTint.rgb * ${f(PEAK)};
         bool thCoat = mod(aKind.w, 2.) > .5;
         /* a coat of its own shade, a skin fairer or ruddier than the next */
-        vColor = vec4(thC * (thCoat ? thBolt.rgb : aKind.y < .5 ? vec3(.88, .86, .85) + vec3(.24, .22, .22) * thOwn(thI + 3.7) : aKind.w > 3.5 ? thScarf(floor(thBolt.w / 2.)) : vec3(1.)), 1.);
+        vColor = vec4(thC * (thCoat ? thBolt.rgb : aKind.y < .5 ? vec3(.88, .86, .85) + vec3(.24, .22, .22) * thOwn(thI + 3.7) : aKind.w > 3.5 ? thScarf(floor(mod(thBolt.w, 16.) / 2.)) : vec3(1.)), 1.);
         vRest = position; vCloth = vec4(aKind.y, aKind.z, thI, 1.); vCamNear = distance(cameraPosition.xz, batchingMatrix[3].xz);
-        throng(thAt, objectNormal, aKind.x, step(1.5, mod(aKind.w, 4.)), mod(thBolt.w, 2.), thI);`)
+        throng(thAt, objectNormal, aKind.x > .5 && aKind.x < 1.5 ? 1. : 0., step(1.5, mod(aKind.w, 4.)), floor(thBolt.w / 16.), thI);`)
       .replace('#include <begin_vertex>', 'vec3 transformed = thAt;');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + clothPars(true) + '\nvarying float vCamNear;')
@@ -480,10 +536,10 @@ ${SCARF}`)(shader);
     mesh.name = poor ? 'Толпа вдали' : 'Толпа поодаль'; mesh.receiveShadow = true; mesh.userData.soft = true; mesh.boundingSphere = all;
     return { mesh, form, many,
       /** those of `list` are drawn; `rest` come after them in the buffers, for the sun's map */
-      fill(list: readonly number[], rest: readonly number[] = []): void {
+      fill(list: readonly number[], rest: readonly number[] = [], where: (i: number) => number = book.cell): void {
         [...list, ...rest].forEach((i, j) => {
           mesh.instanceMatrix.array.set(at.subarray(i * 16, i * 16 + 16), j * 16); coat.array.set(coats.subarray(i * 3, i * 3 + 3), j * 3);
-          tone.array.set(tones.subarray(i * 4, i * 4 + 4), j * 4); wear.array.set(wears.subarray(i * 4, i * 4 + 4), j * 4);
+          tone.array.set(tones.subarray(i * 4, i * 4 + 4), j * 4); wear.array.set(wears.subarray(i * 4, i * 4 + 4), j * 4); wear.array[j * 4 + 3]! += 32 * where(i);
         });
         mesh.count = list.length; mesh.instanceMatrix.needsUpdate = coat.needsUpdate = tone.needsUpdate = wear.needsUpdate = true;
       },
@@ -492,7 +548,7 @@ ${SCARF}`)(shader);
   const mid = crowd(false), far = crowd(true);
   let distant = count;
   far.mesh.castShadow = true; far.mesh.customDepthMaterial = depth;
-  far.mesh.onBeforeShadow = () => { far.mesh.count = count; }; far.mesh.onAfterShadow = () => { far.mesh.count = distant; };
+  far.mesh.onBeforeShadow = (renderer) => { book.whole(renderer); far.mesh.count = count; }; far.mesh.onAfterShadow = () => { far.mesh.count = distant; };
 
   const spotGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); spotGeo.setAttribute('aLow', new THREE.InstancedBufferAttribute(Float32Array.from(souls, (s) => +s.sit), 1));
   const spots = new THREE.InstancedMesh(spotGeo, new THREE.ShaderMaterial({ vertexShader: SPOT_VS, fragmentShader: SPOT_FS, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), count);
@@ -516,25 +572,31 @@ ${SCARF}`)(shader);
       if (!p) continue;
       const s = souls[p.i]!, id = ids[s.make]!, full = k < FULL && p.d < NEAR, c = shades[p.i]!;
       taken[p.i] = 1; shown += id.many[full ? 0 : 1];
-      near.setGeometryIdAt(k, full ? id.full : id.half); near.setMatrixAt(k, M.fromArray(at, p.i * 16)); near.setColorAt(k, v.set(c.r, c.g, c.b, +s.sit + 2 * (s.scarf ?? 0)));
+      near.setGeometryIdAt(k, full ? id.full : id.half); near.setMatrixAt(k, M.fromArray(at, p.i * 16)); near.setColorAt(k, v.set(c.r, c.g, c.b, +s.sit + 2 * (s.scarf ?? 0) + 16 * k));
     }
     /* the rest in the plain forms */
     const some = close.slice(picked.length, picked.length + PLAINLY).map((c) => c.i), others: number[] = [];
     for (const i of some) taken[i] = 2;
     for (let i = 0; i < count; i++) if (!taken[i]) others.push(i);
-    mid.fill(some); far.fill(others, [...some, ...picked.map((p) => p.i)]); distant = others.length;
+    const slot = new Map(picked.map((p, k) => [p.i, k]));
+    mid.fill(some); far.fill(others, [...some, ...picked.map((p) => p.i)], (i) => slot.get(i) ?? book.cell(i)); distant = others.length;
+    book.near(picked.map((p, k) => ({ i: p.i, quick: k < FULL && p.d < NEAR })), some);
     shown += some.length * mid.many + others.length * far.many;
   };
   place(undefined);
+  const counted = near.onBeforeRender.bind(near) as (...a: unknown[]) => void;
+  near.onBeforeRender = (...a: unknown[]) => { book.whole(a[0] as THREE.WebGLRenderer); counted(...a); };
+  mid.mesh.onBeforeRender = far.mesh.onBeforeRender = (renderer) => book.whole(renderer);
   /* a browser without multi-draw gives every person of the batch a draw of its own: fewer of them then */
   near.onAfterRender = (renderer) => { if (most === slots && !renderer.extensions.has('WEBGL_multi_draw')) most = Math.min(slots, 40); };
   return {
     group, draws: 4,
     triangles: () => shown + 2 * count,
-    update(t, eye) { uT.value = t; place(eye); },
+    update(t, eye) { uT.value = t; place(eye); book.update(t); },
+    notice(look) { book.company.notice(look); },
     dispose() {
       group.removeFromParent();
-      near.dispose(); mid.dispose(); far.dispose(); spots.dispose(); spotGeo.dispose(); cloth.dispose(); wool.dispose(); depth.dispose(); (spots.material as THREE.Material).dispose();
+      book.texture.dispose(); near.dispose(); mid.dispose(); far.dispose(); spots.dispose(); spotGeo.dispose(); cloth.dispose(); wool.dispose(); depth.dispose(); (spots.material as THREE.Material).dispose();
     },
   };
 }

@@ -449,7 +449,7 @@ const ease = THREE.MathUtils.smoothstep;
 const own01 = (x: number): number => { const v = Math.sin(x * 12.9898) * 43758.5453; return v - Math.floor(v); };
 /** How a point of the figure at rest (m, 1.7 m tall) follows the bones (skeleton.ts): the code of its bones, the share of the second, and
  *  the part of the arm's twist it lets off. Cloth bends softly at every joint; a buckle, a sword, a knapsack keep their form. */
-function skinOf(bone: number, x: number, y: number, on?: On): [number, number, number] {
+export function skinOf(bone: number, x: number, y: number, on?: On): [number, number, number] {
   const L = x < 0, arm = L ? 3 : 6, leg = L ? 9 : 12;
   /* a shawl lies on the arms and is lifted by them */
   if (on === 'mantle') { const w = 0.66 * ease(Math.abs(x), 0.09, 0.235) * (1 - ease(1.06 - y, 0, 0.5)); return y > 0.98 || w > 0 ? [skinCode(1, arm), w, 1] : [skinCode(1, 0), 0, 0]; }
@@ -881,25 +881,20 @@ const AT_ORDER = 10, SHOULDERED = 11;
 /** how far one who sits is let down (m of a 1.7 m figure): the soles stand on the floor and the seat is 0.46 m high; a rower's thwart is lower */
 export const SEAT = 0.345;
 const THWART = 0.43;
-const POSE_GLSL = /* glsl */ `
-uniform vec4 uPlace[${MAX_FIGURES}];   // x, z, heading, depth in water (m)
-uniform vec4 uMove[${MAX_FIGURES}];    // pose, phase, walking (0..1), shown (0 or 1)
-attribute float aFig; attribute vec3 aSkin;
-${BONES_GLSL}
+/** GLSL over the bones (skeleton.ts): `clothed` — a point of a figure at rest carried by its bones, the lids and the hang of a skirt with it;
+ *  the crowd takes it too (throng.ts). `s` its height over 1.7 m, `own` and `sat` its two texels: the lids, the height, the hands; the seat. */
+export const CLOTHED_GLSL = /* glsl */ `
 /* the cloth of a skirt gives way to the leg inside it: where a leg comes through, the front is carried forward, the back drawn after */
 float drape(vec3 p, float z, vec3 H, vec3 K, vec3 A, float s, float off){
   vec3 c = p.y > K.y ? mix(H, K, clamp((H.y - p.y) / max(H.y - K.y, .01), 0., 1.)) : mix(K, A, clamp((K.y - p.y) / max(K.y - A.y, .01), 0., 1.));
   float r = mix(.075, .095, smoothstep(A.y, K.y, p.y)) * s + off, w = (p.x - c.x) / (.115 * s), g = exp(-w * w * w * w) * smoothstep(H.y + .12 * s, H.y - .06 * s, p.y);
   return z < 0. ? mix(p.z, min(p.z, c.z - r), g) : mix(p.z, max(p.z, c.z + r), g);
 }
-vec3 deform(vec3 p, out vec4 turnQ){
-  int f = int(aFig + .5), kind = int(aSkin.x + .5) >> 8;
-  vec4 place = uPlace[f], mv = uMove[f], own = boneAt(f, ${3 * BONES}), sat = boneAt(f, ${3 * BONES + 1});
-  float s = own.y;
-  if (mv.w < .5) { turnQ = vec4(0., 0., 0., 1.); return vec3(place.x, -place.w, place.y); }
+vec3 clothed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 turnQ){
+  int kind = int(skin.x + .5) >> 8;
   /* the lids fall for a moment every few seconds, sometimes twice */
-  if (kind == ${KIND.lid}) { p.y = mix(p.y, aSkin.z - .0045, own.x * .94); p.z += .0035 * own.x; }
-  if (kind == ${KIND.skirt} && (int(aSkin.x + .5) & 15) == 0 && (aSkin.y <= 0. || sat.x > 0. && p.y < (${LEG.hip} + .092) * s)) {
+  if (kind == ${KIND.lid}) { p.y = mix(p.y, skin.z - .0045, own.x * .94); p.z += .0035 * own.x; }
+  if (kind == ${KIND.skirt} && (int(skin.x + .5) & 15) == 0 && (skin.y <= 0. || sat.x > 0. && p.y < (${LEG.hip} + .092) * s)) {
     vec4 qp = boneAt(f, 0); vec3 P = boneAt(f, 1).xyz, J = boneAt(f, 2).xyz, q = p;
     float d = J.y + .092 * s - p.y;
     if (sat.x > 0.) {
@@ -907,7 +902,7 @@ vec3 deform(vec3 p, out vec4 turnQ){
       turnQ = vec4(0., 0., 0., 1.);
       if (d > 0.) {
         float w = smoothstep(-.1, .5, -p.z / max(length(p.xz), .001)), l = .385 * s, a = min(d, l), h = d - a, low0 = sat.x + .015;
-        vec3 lap = vec3(p.x, J.y + .092 * s - .17 * a - h + aSkin.z, max(p.z, -.085 * s) - a - .02 * s * smoothstep(0., .12, h));
+        vec3 lap = vec3(p.x, J.y + .092 * s - .17 * a - h + skin.z, max(p.z, -.085 * s) - a - .02 * s * smoothstep(0., .12, h));
         q = mix(vec3(p.x, max(p.y, low0), p.z), vec3(lap.x, max(lap.y, low0), lap.z), w);
         float m = .7 * w * (1. - smoothstep(l - .05 * s, l + .05 * s, d)); turnQ = vec4(sin(m), 0., 0., cos(m));
       }
@@ -919,10 +914,22 @@ vec3 deform(vec3 p, out vec4 turnQ){
       /* on the knees the hem lies on the ground about them */
       float under = .012 * s - p.y; if (under > 0.) { p.y = .012 * s + .02 * s * fract(p.x * 23.); p.xz *= 1. + .35 * under / s; }
       float z = p.z;
-      p.z = drape(p, z, boneAt(f, 28).xyz, boneAt(f, 31).xyz, boneAt(f, 34).xyz, s, aSkin.z);
-      p.z = drape(p, z, boneAt(f, 37).xyz, boneAt(f, 40).xyz, boneAt(f, 43).xyz, s, aSkin.z);
+      p.z = drape(p, z, boneAt(f, 28).xyz, boneAt(f, 31).xyz, boneAt(f, 34).xyz, s, skin.z);
+      p.z = drape(p, z, boneAt(f, 37).xyz, boneAt(f, 40).xyz, boneAt(f, 43).xyz, s, skin.z);
     }
-  } else p = limbed(p, f, kind == ${KIND.lid} ? vec3(${skinCode(2, 0)}., 0., 0.) : vec3(kind == ${KIND.skirt} ? aSkin.x - ${256 * KIND.skirt}. : aSkin.x, aSkin.yz), s, own, sat, turnQ);
+  } else p = limbed(p, f, kind == ${KIND.lid} ? vec3(${skinCode(2, 0)}., 0., 0.) : vec3(kind == ${KIND.skirt} ? skin.x - ${256 * KIND.skirt}. : skin.x, skin.yz), s, own, sat, turnQ);
+  return p;
+}`;
+const POSE_GLSL = /* glsl */ `
+uniform vec4 uPlace[${MAX_FIGURES}];   // x, z, heading, depth in water (m)
+uniform vec4 uMove[${MAX_FIGURES}];    // pose, phase, walking (0..1), shown (0 or 1)
+attribute float aFig; attribute vec3 aSkin;
+${BONES_GLSL}${CLOTHED_GLSL}
+vec3 deform(vec3 p, out vec4 turnQ){
+  int f = int(aFig + .5);
+  vec4 place = uPlace[f], mv = uMove[f], own = boneAt(f, ${3 * BONES}), sat = boneAt(f, ${3 * BONES + 1});
+  if (mv.w < .5) { turnQ = vec4(0., 0., 0., 1.); return vec3(place.x, -place.w, place.y); }
+  p = clothed(p, f, aSkin, own.y, own, sat, turnQ);
   vec4 h = vec4(0., sin(place.z * .5), 0., cos(place.z * .5));
   turnQ = qMul(h, turnQ);
   return qTurn(h, vec3(p.x, p.y - place.w, p.z)) + vec3(place.x, 0., place.y);
