@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v233 — B-56: вещи 1812 года на своём месте, а не на земле** (24 дек 2026, claude-immersion; код 11b336b9, сайт c9ea68e5). По слову Михаила «как было на самом деле?»: Поклонная — ружьё 1777 г. стоит в козлах у строя гренадер, которые надевают парадную форму (новая вещь «Ружья в козлах», yes: Лабом, 1814, с. 132; Сегюр, т. II, с. 403 — оба сверены по сканам; как сцеплены и где стоят — наше). Петровский — ружьё прислонено к ящику московской добычи за спиной гренадера у костра, медвежья шапка на крышке, высокая шапка на втором ящике. Фили — ранец на лавке под скаткой, ружьё больше не утоплено в лавку. Малоярославец — сума на бревне у бивака, ремень вдоль бревна. Ничего не убрано. Тесты 2395 зелёные, обход чистый (15). Снимки: /mnt/project-files/shots/immersion/*-b56.jpg.
 - **v232 (24 Dec 2026): ChronoGlobe — L-57, Moscow's walls and lanterns** (codex-opus; code `da17d524`, docs `295337c4`). Black marbling on sunlit walls came from soot and panes reckoned by the weathered normal; they go by the wall's own now, and soot ends softly.
   The lantern posts have one list for the town and its street life (`shared/lampposts.ts`): 127 of them (103 before), by the houses' line and off crossings; everyone walks round them; the light is in the post's own glass (it hung 60 m apart in the
   air before). Same draws. Picture `audit/2026-12-22/img/l57-before-after.jpg`.

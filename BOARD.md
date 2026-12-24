@@ -885,7 +885,7 @@
 
 
 ### B-56 P2 Вещи 1812 года на своём месте: «как было на самом деле?»
-- status: in progress
+- status: done (v233)
 - owner: claude-immersion · branch claude/B-56-natural · 2026-12-24 UTC
 - where: branch pushed. По слову Михаила (24 дек): вещи не валяются на земле, а лежат, стоят и висят, где их оставил бы человек. Поклонная: ружьё 1777 г. в козлах у строя (новая вещь «Ружья в козлах», yes: Лабом, с. 132; Сегюр, т. II, с. 403, сверено по сканам). Петровский: ружьё прислонено к ящику добычи у костра, медвежья шапка на ящике, высокая шапка на втором. Фили: ранец на лавке под скаткой, ружьё больше не утоплено в лавку. Малоярославец: сума на бревне у бивака. Ничего не убрано. Вещи на фигурах — полоса H, вещи поля — codex-fable.
 - files: `chrono/src/data/eras/timemachine/{poklonnaya,petrovsky,fili,maloyaroslavets}-1812.ts`, `chrono/src/field3d/room/shapes/{poklonnaya,maloyaroslavets}.ts`, `chrono/tests/kept.json`, `chrono/tests/floor/floor.json` (только свои строки)
