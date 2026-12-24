@@ -59,7 +59,7 @@ import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
-import { FieldThings, lookAtWorn, lookDown, standBy, type Placed, type ThingState } from './things';
+import { FieldThings, lookAtWorn, lookDown, standBefore, standBy, type Placed, type ThingState } from './things';
 import { settle, type Village } from './village';
 import { buildRoads, buildWorks, castleCut, roadMaterial, worksMaterial, type Work } from './works';
 import './view.css';
@@ -2194,7 +2194,11 @@ export class FieldView {
     return this.walkerOn && !this.walker!.arriving && !this.walker!.flying && Math.hypot(p.x - c.x, p.z - c.z) < Math.max(5, p.size * 2 + 2.5);
   }
   private goToThing(p: Placed): void {
-    const back = Math.max(1.9, p.size * 1.2 + 1.3), s = standBy(p, this.camera.position, back), eye = 1.7, stand = this.ground!.heightAt(s.x, s.z);
+    /* to a thing on the ground one comes from where one is; to a thing on a man — face to face with him (behind him for what is
+       on his back), not into the ranks beside him */
+    const back = p.worn ? 2.2 : Math.max(1.9, p.size * 1.2 + 1.3);
+    const s = p.worn && p.facing !== undefined ? standBefore(p, p.facing, back, p.thing.kept?.how === 'back') : standBy(p, this.camera.position, back);
+    const eye = 1.7, stand = this.ground!.heightAt(s.x, s.z);
     this.stoodFor = 0;
     /* down at a thing on the ground; level at a kiver on a man's head, a little down at the pouch on his belt */
     this.lookFrom(s.x, s.z, s.bearing, p.worn ? lookAtWorn(back, p.y + p.lift - (stand + eye)) : lookDown(eye, back, stand - p.y), eye, 55);

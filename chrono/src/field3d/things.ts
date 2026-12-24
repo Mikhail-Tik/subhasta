@@ -27,6 +27,8 @@ export interface Placed {
   worn: boolean;
   /** where it lies when no man keeps it: the record's spot */
   spot: { x: number; y: number; z: number };
+  /** the way its keeper faces (radians clockwise from north), while a man keeps it */
+  facing?: number;
 }
 
 /** The man who keeps a thing, as the ground's army gives him (field3d/army.ts `keeper`). */
@@ -81,6 +83,13 @@ export function standBy(thing: { x: number; z: number }, eye: { x: number; z: nu
   /* straight over it (or on it): he steps back to the south, as a map is read */
   if (d < 0.05) { dx = 0; dz = 1; } else { dx /= d; dz /= d; }
   const x = thing.x + dx * back, z = thing.z + dz * back;
+  return { x, z, bearing: ((Math.atan2(thing.x - x, -(thing.z - z)) * 180) / Math.PI + 360) % 360 };
+}
+
+/** Where a man stands to look at a thing another man wears: face to face with him, `back` metres before him — or behind him,
+ *  for what he carries on his back — turned to him. `facing`: the way the keeper faces, radians clockwise from north. */
+export function standBefore(thing: { x: number; z: number }, facing: number, back = 2.2, behind = false): { x: number; z: number; bearing: number } {
+  const f = behind ? -1 : 1, x = thing.x + Math.sin(facing) * back * f, z = thing.z - Math.cos(facing) * back * f;
   return { x, z, bearing: ((Math.atan2(thing.x - x, -(thing.z - z)) * 180) / Math.PI + 360) % 360 };
 }
 
@@ -237,12 +246,12 @@ export class FieldThings {
       const kept = p.thing.kept, k = kept?.by && this.o.keeper ? this.o.keeper(kept.by, keeperKind(kept.how)) : null;
       if (k && kept) {
         const at = keptAt(k, kept.how);
-        p.x = at.x; p.y = at.y; p.z = at.z; p.lift = Math.max(0.12, at.lift); p.worn = at.worn;
+        p.x = at.x; p.y = at.y; p.z = at.z; p.lift = Math.max(0.12, at.lift); p.worn = at.worn; p.facing = k.yaw;
         /* its place to come back to: on the man (the hand is told while it holds the thing), or on the ground by the gun */
         this.tmp.set(at.x, at.y + at.lift + (at.worn ? 0 : 0.012), at.z);
         if (p.mesh === held) this.hand.rehome(this.tmp); else p.mesh.position.copy(this.tmp);
       } else if (p.worn || p.x !== p.spot.x || p.z !== p.spot.z) {
-        p.x = p.spot.x; p.y = p.spot.y; p.z = p.spot.z; p.lift = 0.12; p.worn = false;
+        p.x = p.spot.x; p.y = p.spot.y; p.z = p.spot.z; p.lift = 0.12; p.worn = false; delete p.facing;
         this.tmp.set(p.x, p.y + 0.012, p.z);
         if (p.mesh === held) this.hand.rehome(this.tmp); else p.mesh.position.copy(this.tmp);
       }

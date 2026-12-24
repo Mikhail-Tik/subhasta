@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { attachment, keeperKind, keptAt, lookAtWorn, lookDown, standBy, thingAt, thingCode, thingFrom } from '../src/field3d/things';
+import { attachment, keeperKind, keptAt, lookAtWorn, lookDown, standBefore, standBy, thingAt, thingCode, thingFrom } from '../src/field3d/things';
 import { controlsOf, meaning } from '../src/field3d/shared/keys';
 
 const src = (file: string): string => readFileSync(join(__dirname, '..', 'src', file), 'utf8');
@@ -65,7 +65,7 @@ describe('the field view and its things', () => {
     expect(things).toMatch(/p\.mesh\.visible = p\.mesh === held \|\| \(!p\.worn && Math\.hypot\([^)]*\) < SEEN\)/);
   });
   it('the eye comes to a thing by the commanded view\'s curve, and the thing rises when the eye has come', () => {
-    expect(view).toMatch(/private goToThing\(p: Placed\): void \{[\s\S]{0,520}this\.lookFrom\(s\.x, s\.z, s\.bearing, p\.worn \? lookAtWorn\([^;]+ : lookDown\(/);
+    expect(view).toMatch(/private goToThing\(p: Placed\): void \{[\s\S]{0,900}this\.lookFrom\(s\.x, s\.z, s\.bearing, p\.worn \? lookAtWorn\([^;]+ : lookDown\(/);
     expect(view).toMatch(/else if \(this\.nearThing\(p\)\) \{ things\.take\(p\.thing\.id\); this\.handAsk = ''/);
     expect(view).toMatch(/this\.walker\?\.freeze\(busy\)/);
   });
@@ -167,5 +167,19 @@ describe('a thing where it really was: on a man, at a gun (F-33)', () => {
     /* the card says where it was; a thing on a man is taken from him and given back */
     expect(view).toMatch(/if \(t\.kept\) nodes\.push\(el\('p', 'cg-g-thing-where', tie\(`Где: \$\{t\.kept\.where\}\.`\)\)\);/);
     expect(view).toMatch(/\(up \? \(p\.worn \? 'Вернуть' : 'Положить'\) : \(p\.worn \? 'Взять' : 'В руки'\)\)/);
+  });
+});
+
+describe('coming up to a man who wears a thing (F-33)', () => {
+  it('one stands face to face with him, two paces before him; behind him for what is on his back', () => {
+    const north = standBefore({ x: 10, z: 20 }, 0);            /* he faces north: one stands to the north of him, looking south */
+    expect(north.x).toBeCloseTo(10, 6); expect(north.z).toBeCloseTo(17.8, 6); expect(north.bearing).toBeCloseTo(180, 6);
+    const east = standBefore({ x: 10, z: 20 }, Math.PI / 2, 3);
+    expect(east.x).toBeCloseTo(13, 6); expect(east.z).toBeCloseTo(20, 6); expect(east.bearing).toBeCloseTo(270, 6);
+    const pack = standBefore({ x: 10, z: 20 }, 0, 2.2, true);
+    expect(pack.z).toBeCloseTo(22.2, 6); expect(pack.bearing).toBeCloseTo(0, 6);     /* behind him, looking the way he looks */
+  });
+  it('the field view does so: face to face for a kiver or a musket, behind for a knapsack', () => {
+    expect(src('field3d/view.ts')).toMatch(/p\.worn && p\.facing !== undefined \? standBefore\(p, p\.facing, back, p\.thing\.kept\?\.how === 'back'\) : standBy\(p, this\.camera\.position, back\)/);
   });
 });
