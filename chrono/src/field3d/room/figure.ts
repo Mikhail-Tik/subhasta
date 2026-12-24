@@ -30,7 +30,7 @@ function read(rows: readonly (readonly number[])[], y: number, k: number): numbe
 let detail = 1;
 /** Makes forms at a share of their full detail (1): the same shapes with fewer sides, for a figure seen from afar and for shadows. */
 export function atDetail<T>(share: number, make: () => T): T {
-  const was = detail; detail = share;
+  const was = detail; detail = was * share;
   try { return make(); } finally { detail = was; }
 }
 export function surface(nu0: number, nv0: number, f: (u: number, v: number) => P3, tint: (u: number, v: number) => number | P3 = () => 1,

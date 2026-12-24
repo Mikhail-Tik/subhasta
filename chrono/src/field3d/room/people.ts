@@ -204,7 +204,7 @@ export const DRESSES: Record<Dress, DressSpec> = {
 };
 
 /** the dresses cut for a woman: narrower shoulders, the bodice, a drawn waist */
-const WOMEN = new Set<Dress>(['roman-stola', 'gown-19c', 'dress-1917', 'rus-woman', 'gown-1820s']);
+export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19c', 'dress-1917', 'rus-woman', 'gown-1820s']);
 
 /* ———— the figure's geometry, in its own axes: feet at y = 0, facing −z ———— */
 
@@ -460,9 +460,10 @@ function stouten(g: THREE.BufferGeometry, k: number, s: number): void {
   }
 }
 
-function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null, year?: number): THREE.BufferGeometry {
+/** One figure at rest, its colours, bones and stuffs in attributes; `over` changes its dress a little (a winter hat: throng.ts). */
+export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit | null, year?: number, over?: Partial<DressSpec>): THREE.BufferGeometry {
   /* a historical person wears the dress of the scene as the record says (a frock coat without epaulettes); others the dress's own */
-  const like = likenessOf(fig.id), plain = like?.wear?.plain, base = DRESSES[fig.dress];
+  const like = likenessOf(fig.id), plain = like?.wear?.plain, base = over ? { ...DRESSES[fig.dress], ...over } : DRESSES[fig.dress];
   const d: DressSpec = like ? { ...base, beard: !!like.beard, extras: base.extras.filter((e) => !(plain && (e === 'bullion' || e === 'epaulettes')) && !(like.wear?.sashOver && e === 'scarf') && e !== 'moustache') } : base;
   const H = THREE.MathUtils.clamp(fig.height ?? 1.68, 1.5, 1.9), s = H / 1.7;
   const [outer, under, accent] = fig.palette ?? d.palette;
