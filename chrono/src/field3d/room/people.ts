@@ -936,6 +936,8 @@ export interface BuiltPeople {
 
 /** how near a figure is drawn in full (m) */
 const NEAR = 9;
+/** within this of the eye (m, on the floor plan) a figure thins out, and at 40 % of it is gone from the eye's sight (A-22) */
+export const CAM_CLEAR = 0.55;
 /** The figures of a scene as the builder draws them: a historical person keeps the id of the record (the same man in every scene, at the
  *  record's height); anyone else is that scene's own, so the «soldier» of Pskov and the «soldier» of the Winter Palace are two men, not one
  *  face met twice (P-5). */
@@ -969,15 +971,24 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms);
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\n' + POSE_GLSL + CLOTH_VERTEX.pars)
+        .replace('#include <common>', '#include <common>\n' + POSE_GLSL + CLOTH_VERTEX.pars + '\nvarying float vCamNear;')
         .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
           mat3 turnN = mat3(1.); vec3 posed = vec3(0.);
-          if (distance(cameraPosition.xz, uPlace[int(aFig + .5)].xy) ${near ? '<' : '>='} ${NEAR.toFixed(1)}) posed = deform(position, turnN);
+          vCamNear = distance(cameraPosition.xz, uPlace[int(aFig + .5)].xy);
+          if (vCamNear ${near ? '<' : '>='} ${NEAR.toFixed(1)}) posed = deform(position, turnN);
           objectNormal = turnN * objectNormal;`)
         .replace('#include <begin_vertex>', 'vec3 transformed = posed; ' + CLOTH_VERTEX.main);
       /* what each piece is made of (cloth.ts): the light figure far off has the shine of its stuff, not its folds */
+      /* a figure the eye is about to pass through (a walker crossing the way in, board A-22) thins out in a fine stipple and comes back
+         as the eye moves on: nobody is taken out of the scene, the eye just never sees the inside of a head */
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\n' + clothPars(near))
+        .replace('#include <common>', '#include <common>\n' + clothPars(near) + '\nvarying float vCamNear;')
+        .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+          if (vCamNear < ${CAM_CLEAR.toFixed(2)}) {
+            float keep = smoothstep(${(CAM_CLEAR * 0.4).toFixed(2)}, ${CAM_CLEAR.toFixed(2)}, vCamNear);
+            float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+            if (n > keep) discard;
+          }`)
         .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR))
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH)
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + CLOTH_METAL)
