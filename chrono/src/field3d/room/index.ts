@@ -941,8 +941,15 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /** the scene's clock held (the lesson's «Мир»), or let run; a scene opened with less motion asked for holds always */
     hold: (on: boolean) => { held = on; },
     get held() { return paused || held; },
-    /** how far a figure of the scene attends to the viewer now, 0..1; 0 where the scene's people do not notice (F-34) */
-    attending: (id: string) => { const f = (data.people ?? []).find((p) => p.id === id); return heed && f ? heed.attention(inScene(data.id, [f])[0]!.id) : 0; },
+    /** how far a figure of the scene attends to the viewer now, 0..1 — with no name, the most attentive of them; 0 where the
+     *  scene's people do not notice (F-34) */
+    attending: (id?: string) => {
+      if (!heed) return 0;
+      const of = (f: Figure): number => heed.attention(inScene(data.id, [f])[0]!.id);
+      if (id === undefined) return (data.people ?? []).reduce((a, f) => Math.max(a, of(f)), 0);
+      const f = (data.people ?? []).find((p) => p.id === id);
+      return f ? of(f) : 0;
+    },
     /** The eye's view as a few plain numbers (field3d/shared/sight.ts): the space it stands in, where it is, which way it looks,
      *  the lens — what a lesson's stop records of a scene (the scene's state is in its address already). */
     get sight(): RoomSight { return roomSight(state.space, eye.position, eye.yaw, eye.pitch, eye.lens); },

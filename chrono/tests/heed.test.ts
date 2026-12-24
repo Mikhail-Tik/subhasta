@@ -339,6 +339,8 @@ describe('through regard.ts and in the scenes', () => {
     expect(src('field3d/room/people.ts')).toMatch(/const armed = \(f: Figure\): boolean => DRESSES\[f\.dress\]\.extras\.includes\('musket'\) \|\| hasRifle\(f\)/);
     expect(index).toMatch(/heed\?\.see\(\{ x: camera\.position\.x, z: camera\.position\.z, space: state\.space, open: drawn, afoot: !eye\.flying && !eye\.arriving && !inHand \}\);\s+if \(people\) people\.update\(seconds, state\.space, drawn\);/);
     expect(index).toMatch(/function dispose\(\) \{[\s\S]{0,400}heedIn\(null\);/);
+    /* and anyone may ask the scene how far a figure attends — or the most attentive of them — without touching its people */
+    expect(index).toMatch(/attending: \(id\?: string\) => \{\s+if \(!heed\) return 0;/);
     /* the card: the answer is said to be ours where the sources are, by the figure's name in the scene (the name its habits come from) */
     expect(index).toMatch(/ui\.showFigure\(who, heed \? heedLine\(heed\.way\(inScene\(data\.id, \[who\]\)\[0\]!, seconds\)\) : undefined\);/);
     expect(ui).toMatch(/const src = more\(f\.note, [^;]+\);[\s\S]{0,160}if \(heed\) src\.append\(el\('p', 'rm-heed', heed\)\);/);
