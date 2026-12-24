@@ -52,6 +52,13 @@ export function answer(kind: Kind, age: number): Answer | null {
   return { over: [{ gesture: TO_CAP, k: hand }, ...(away > 0 ? [{ gesture: HELD_AT[kind], k: away }] : [])], off: a >= REACH && a < t5 ? 1 : 0 };
 }
 
+/** H-25: the hat taken off with a bow and held down at the side for as long as one stands before a greater man, then put on again */
+const AT_SIDE: Gesture = { right: HAT_BOW.right!, body: { nod: 0.03 } };
+export function bared(since: number, left: number): Answer {
+  const c = 0.8, t1 = REACH + GRIP, in1 = ease(since / REACH), out = ease(left / DOWN), away = Math.min(ease((since - t1) / c), ease((left - DOWN - GRIP) / (1.1 * c))), bow = ease((since - t1) / c) * (1 - ease((since - t1 - c - 1.3) / 1.0));
+  return { over: [{ gesture: TO_CAP, k: Math.min(in1, out) }, ...(away > 0 ? [{ gesture: AT_SIDE, k: away }, ...(bow > 0 ? [{ gesture: { body: HAT_BOW.body! }, k: bow }] : [])] : [])], off: since >= REACH && left > DOWN ? 1 : 0 };
+}
+
 const draw = (id: string): number => { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return ((h >>> 0) % 1000) / 1000; };
 /** the scenes the record's words can be said of (greetings.json, `scenes`): Russian, and not of a disaster, a shooting, a prison */
 const NOBLE: ReadonlySet<string> = new Set(['lomonosov-lab-1752', 'moscow-university-1755']);
@@ -76,6 +83,8 @@ export function greetingOf(f: Pick<Figure, 'id' | 'dress' | 'pose' | 'holds' | '
   if (TOWN.has(scene)) return GENT.has(hat) ? 'hat-raised' : /^(peasant|worker)/.test(f.dress) && SOFT.has(hat) && draw(f.id) < 0.75 ? 'cap-off' : null;
   return null;
 }
+/** H-25: whose hat comes off before a greater man in a story: a gesture of the sources, or any cap or hat a man of the town or the village wears */
+export const doffOf = (f: Figure, year: number, scene = ''): Kind | null => greetingOf(f, year, scene) ?? (!WOMEN.has(f.dress) && (SOFT.has(hatWorn(f)) || GENT.has(hatWorn(f))) ? 'cap-off' : null);
 /** the manners in which a hand is free to answer (heed.ts): not in the ranks, at prayer, asleep, at a doing, nor a person of the record at theirs */
 const FREE: ReadonlySet<string> = new Set(['idle', 'passer', 'ease']);
 

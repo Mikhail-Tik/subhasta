@@ -13,9 +13,9 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Act, Dress, Figure, Holds, Pose, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
-import { drawnAs, gaitAt, habit, LEG, beatAt } from './gait';
+import { bareAt, drawnAs, gaitAt, habit, LEG, beatAt } from './gait';
 import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
-import { answer, createGreetings, greetingOf, TO_CAP } from './greetings';
+import { answer, bared, createGreetings, doffOf, TO_CAP } from './greetings';
 import { regards } from './regard';
 import { buildShade } from './shade';
 import { busy, type Now } from './acts';
@@ -23,7 +23,7 @@ import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { armOf, atDetail, band, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { armOf, atDetail, band, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -757,7 +757,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   now = STUFF.skin;
   lids(face).forEach((g) => on(top(g), new THREE.Color(skin).multiplyScalar(0.9).getHex()));
   /* the mouth: the parting of the lips and their red, drawn over the painted skin (figure.ts) */
-  const lipRed = new THREE.Color(skin).multiply(new THREE.Color(0.9, 0.6, 0.58)).getHex(), parting = new THREE.Color(skin).multiplyScalar(0.4).getHex();
+  const lipRed = new THREE.Color(skin).multiply(new THREE.Color(0.9, 0.6, 0.58)).getHex(), parting = new THREE.Color(skin).multiply(new THREE.Color(0.3, 0.2, 0.2)).getHex();
   mouth(face).forEach((g, i) => on(top(g), i === 0 ? parting : lipRed));
   if (like?.pinceNez) { now = STUFF.metal; pinceNez(face).forEach((g) => on(top(g), 0x8a8478)); }
   /* the brows: grey hair keeps its brows a little darker */
@@ -907,7 +907,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
       into.color[k] = tint ? c.r * tint.getX(i) : c.r; into.color[k + 1] = tint ? c.g * tint.getY(i) : c.g; into.color[k + 2] = tint ? c.b * tint.getZ(i) : c.b;
       if (bigger && p.bone === HEAD && !p.on) { const g0 = grown(y); at.setXYZ(i, at.getX(i) * g0, (NECK_TOP + (y - NECK_TOP) * g0) * s, at.getZ(i) * g0); }
       into.aSkin[k] = lip ? skinCode(2, 0, KIND.lip) : worn ? skinCode(2, 0, KIND.hat) : lid ? skinCode(2, 0, KIND.lid) : slot ? code + 256 * KIND.prop : code + 256 * kind;
-      into.aSkin[k + 1] = lip ? lip[i]! : lid || slot || worn ? 0 : w; into.aSkin[k + 2] = lid && bigger ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger)) * s : lid || slot || z + off;
+      into.aSkin[k + 1] = lip ? lip[i]! : lid || slot || worn ? 0 : w; into.aSkin[k + 2] = lip ? (g.userData.lipZ as Float32Array)[i]! : lid && bigger ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger)) * s : lid || slot || z + off;
       into.aBone[o + i] = p.on ? p.bone : boneOfPoint(p.bone, y);
       into.aStuff[k] = p.stuff; into.aStuff[k + 1] = p.fold; into.aStuff[k + 2] = s;
     }
@@ -941,7 +941,7 @@ float drape(vec3 p, float z, vec3 H, vec3 K, vec3 A, float s, float off){
 vec3 clothed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 turnQ){
   int kind = int(skin.x + .5) >> 8;
   /* V-8: the mouth of one who speaks or sings: own.y, from 0 to 1 */
-  if (kind == ${KIND.lip}) { p.y -= .0135 * s * own.y * skin.y; p.z += .0035 * s * own.y * skin.y; }
+  if (kind == ${KIND.lip}) { p.y -= ${LIP_DROP} * s * own.y * skin.y; p.z += s * own.y * skin.z; }
   /* the lids fall for a moment every few seconds, sometimes twice */
   if (kind == ${KIND.lid}) { p.y = mix(p.y, skin.z - .0045, own.x * .94); p.z += .0035 * own.x; }
   if (kind == ${KIND.skirt} && (int(skin.x + .5) & 15) == 0 && (skin.y <= 0. || sat.x > 0. && p.y < (${LEG.hip} + .092) * s)) {
@@ -996,15 +996,15 @@ export interface BuiltPeople {
 
 /** V-8: how far the mouth is open, 0 … 1: one who sings, by the song; one who speaks, by phrases with a rest between them, syllable after syllable;
  *  each by their own time. The words themselves are not shaped: no source gives their sound. */
-const SPEAKS: Partial<Record<Act, number>> = { talk: 0.42, argue: 0.55, shout: 0.9, 'read-aloud': 0.5, sell: 0.5, sing: 0.75 };
+const SPEAKS: Partial<Record<Act, number>> = { talk: 0.75, argue: 0.85, shout: 1, 'read-aloud': 0.8, sell: 0.8, sing: 0.95 };
 export function mouthAt(f: Figure, t: number, now: Now | null, me: number): number {
-  const s = singing(f.id), loud = Math.max(now ? (SPEAKS[now.doing.act] ?? 0) * now.k : f.pose === 'talk' && !f.part ? 0.42 : 0);
+  const s = singing(f.id), loud = Math.max(now ? (SPEAKS[now.doing.act] ?? 0) * now.k : f.pose === 'talk' && !f.part ? 0.75 : 0);
   if (s < 0.01 && !loud) return 0;
   /* a vowel is held longer in a song than in a talk */
-  const syllable = (rate: number, salt: number): number => { const x = t * rate + me * salt, n = Math.floor(x), u = x - n; return Math.sin(Math.PI * u) ** 0.8 * (0.4 + 0.6 * own01(me + 0.37 * n + salt)); };
+  const syllable = (rate: number, salt: number): number => { const x = t * rate + me * salt, n = Math.floor(x), u = x - n; return (0.22 + 0.78 * Math.sin(Math.PI * u) ** 0.8) * (0.4 + 0.6 * own01(me + 0.37 * n + salt)); };
   const sung = s > 0.6 ? (s - 0.6) / 0.4 * (0.35 + 0.65 * syllable(1.9, 1.3)) : 0;
-  const phrase = ease(Math.sin(t * (0.8 + 0.3 * own01(me + 5.3)) + me * 2.1), -0.35, 0.1);
-  return Math.max(sung, loud * phrase * syllable(4.4 + 0.9 * own01(me + 7.7), 2.7));
+  const phrase = ease(Math.sin(t * (0.8 + 0.3 * own01(me + 5.3)) + me * 2.1), -0.6, -0.15);
+  return Math.max(sung, loud * phrase * syllable(3.6 + 0.8 * own01(me + 7.7), 2.7));
 }
 /** how near a figure is drawn in full (m) */
 const NEAR = 9;
@@ -1091,7 +1091,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   mesh.add(shade.spots);
   mesh.renderOrder = -4;
   mesh.onBeforeRender = (renderer, scene) => shade.cast(renderer, scene);
-  const doffs = list.map((f) => (f.part ? greetingOf(f, o.year ?? 0, o.scene) : null)), greet = createGreetings(o.year ?? 0, o.scene), grips = list.map((_, i) => gripOf(TO_CAP.right!, tall[i]!, wide[i]!));
+  const doffs = list.map((f) => (f.part ? doffOf(f, o.year ?? 0, o.scene) : null)), greet = createGreetings(o.year ?? 0, o.scene), grips = list.map((_, i) => gripOf(TO_CAP.right!, tall[i]!, wide[i]!));
   return {
     mesh,
     update(t, space, visibleSpaces) {
@@ -1104,9 +1104,9 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         if (!seen) return;
         const knee = kneels(f), low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row', down = low ? (f.pose === 'row' ? THWART : SEAT) * s : 0;
         /* H-25: whoever bows in a story takes the hat off for it, as the sources of the scene have it, and puts it on again */
-        const does = at(i, t), hat = f.part && does?.doing.act === 'bow' ? doffs[i]! : null, now = hat ? { ...does!, laid: [] } : does, held = stanceOf(f, people[i]!, { t, gait: p, look: regard(i, t), me }, arms[i], sits[i], now);
+        const does = at(i, t), bare = doffs[i] && doffs[i] !== 'bow' ? bareAt(f, t) : null, hat = f.part && does?.doing.act === 'bow' ? doffs[i]! : null, now = hat || (bare && does?.doing.act === 'bow') ? { ...does!, laid: [] } : does, held = stanceOf(f, people[i]!, { t, gait: p, look: regard(i, t), me }, arms[i], sits[i], now);
         /* F-35: the hand that answers the viewer, over whatever the hands were doing (greetings.ts) */
-        const greets = hat ? answer(hat, beatAt(f, t)!.since) : p.walking > 0.5 ? null : greet(f, t); if (greets) held.over.push(...greets.over);
+        const greets = bare ? bared(bare.since, bare.left) : hat ? answer(hat, beatAt(f, t)!.since) : p.walking > 0.5 ? null : greet(f, t); if (greets) held.over.push(...greets.over);
         let st = held.stance;
         /* V-8: the breath drawn in before the line: the shoulders and the chest go up while the voice is coming */
         const comes = singing(f.id); if (comes > 0 && comes < 1) st = { ...st, shrug: st.shrug + 0.05 * comes * (1 - comes), lean: st.lean - 0.12 * comes * (1 - comes) };
