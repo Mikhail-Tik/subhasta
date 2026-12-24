@@ -123,6 +123,15 @@ export class Post {
     this.quadScene.add(this.quad);
   }
 
+  /** D-59: the scene's programs made before its first frame as the frame will use them: drawn into this pass's own target, so in
+   *  the working colour space and with no tone curve; made with the screen as the target they were all made again on the first
+   *  frame. The target is set only for the synchronous part of the call, where three.js chooses the programs. */
+  warm(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera): Promise<unknown> {
+    const was = r.getRenderTarget();
+    r.setRenderTarget(this.scene);
+    try { return r.compileAsync(scene, camera); } finally { r.setRenderTarget(was); }
+  }
+
   render(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, time: number): void {
     r.getDrawingBufferSize(this.size);
     const w = Math.max(2, Math.round(this.size.x * this.scale)), h = Math.max(2, Math.round(this.size.y * this.scale));
