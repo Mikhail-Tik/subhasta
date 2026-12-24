@@ -11,6 +11,7 @@ import { doorDistance, neighbourLine, type Neighbour } from '../shared/doors';
 import { tie } from '../../ui/format';
 import { WOMEN } from './people';
 import { likenessOf, type Likeness } from './likeness';
+import { fateOf, type Fate } from './fates';
 import { weatherLine } from './weather';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
 import css from './room.css?inline';
@@ -92,6 +93,21 @@ function dayOf(f: Figure): HTMLElement[] {
   for (const x of all('mind')) row('Что на душе', x);
   for (const x of all('says')) row('Говорит', x);
   return [box];
+}
+
+/** H-12: what became of a historical person after the scene's hour (room/fates.ts), and the book it is read in */
+function fateLine(fate: Fate): HTMLElement {
+  const box = el('div', 'rm-fate');
+  box.dataset.fate = fate.id;
+  box.append(el('p', 'rm-fate-k', 'Чем кончилось'), el('p', '', fate.text));
+  return box;
+}
+function fateSource(fate: Fate): HTMLElement[] {
+  const row = el('p', 'rm-src-row'), mark = el('b', 'rm-src-mark', fate.grade), a = el('a', '', '→');
+  mark.title = fate.grade === 'V' ? 'сверено по изданию первоисточника' : 'по надёжной вторичной литературе';
+  a.href = fate.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Открыть источник');
+  row.append(mark, el('span', '', fate.source), a);
+  return [el('p', 'rm-src-of', 'Чем кончилось'), row];
 }
 
 /** lane P: what a historical person's face, hair and build are drawn from — the portraits and photographs of the likeness record
@@ -557,10 +573,11 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sheet.hidden = false;
       sheet.dataset.figure = f.id;
       const src = more(f.note, ...(f.does ?? []).map((d) => d.note));
+      const like = likenessOf(f.id), fate = like && fateOf(like.id, scene.id);
+      if (fate) src.append(...fateSource(fate));
       /* how the figure answers the viewer is ours, and is said so where the sources are (F-34) */
       if (heed) src.append(el('p', 'rm-heed', heed));
-      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), ...(f.fiction ? [invented(`Герой ${f.fiction}. Такого человека не было.`)] : []), el('p', 'rm-cap', f.note.text), ...dayOf(f), src);
-      const like = likenessOf(f.id);
+      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), ...(f.fiction ? [invented(`Герой ${f.fiction}. Такого человека не было.`)] : []), el('p', 'rm-cap', f.note.text), ...dayOf(f), ...(fate ? [fateLine(fate)] : []), src);
       if (like) sheet.append(lookOf(like));
       /* V-1: one of those who sing or play leads on to the song itself */
       if (scene.song && (scene.song.sings[f.id] || scene.song.players.some((p) => p.who === f.id))) sheet.append(button('rm-act', 'О песне', `О песне: ${scene.song.title}`, () => { delete sheet.dataset.figure; open('song'); }));
