@@ -15,7 +15,7 @@ import { WAYS } from './acts';
 import { habit, LEG, type Gait } from './gait';
 import { likenessOf } from './likeness';
 import { DRESSES, looksOf, SEAT, WOMEN } from './people';
-import { personOf, SITS, stanceOf, type Gesture, type Held, type Person, type Sit } from './poses';
+import { HANDS, personOf, SITS, stanceOf, type Gesture, type Held, type Person, type Sit } from './poses';
 import type { Regard } from './regard';
 import { BONES, bonesOf, hang, KNEEL, lay, layOut, led, ROW, SHOULDER, type Arm, type Q4, type Seat, type Stand, type Stance, type V3 } from './skeleton';
 import type { Make, Peopled, Soul } from './throng';
@@ -48,8 +48,8 @@ export const TAKEN: Partial<Record<Act, Taken>> = {
   'look-out': { near: 12, share: 0.14, every: 29, lasts: 9, speed: 12, loose: 9 },
   warm: { near: 3.2, share: 0.85, every: 34, lasts: 26, speed: 9, loose: 8 },
   listen: { near: 8, share: 0.3, every: 36, lasts: 22, speed: 9, loose: 8 },
-  doze: { near: 12, share: 0.45, every: 61, lasts: 50, speed: 9, loose: 12 },
-  sleep: { near: 8, share: 0.3, every: 67, lasts: 58, speed: 9, loose: 12 },
+  doze: { near: 12, share: 0.45, every: 61, lasts: 46, speed: 9, loose: 12 },
+  sleep: { near: 8, share: 0.3, every: 67, lasts: 53, speed: 9, loose: 12 },
 };
 const SEATED = new Set<Act>(['doze', 'sleep', 'applaud', 'listen', 'shout']);
 /** what makes a crowd grave: there the talk is low and the hands are quiet */
@@ -142,11 +142,11 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
   };
 
   /* ———— who stands with whom ———— */
-  const cell = (x: number, z: number): string => `${Math.floor(x / REACH)},${Math.floor(z / REACH)}`, grid = new Map<string, number[]>();
+  const cell = (x: number, z: number, a = 0, b = 0): string => `${Math.floor(x / REACH) + a},${Math.floor(z / REACH) + b}`, grid = new Map<string, number[]>();
   souls.forEach((s, i) => { const k = cell(s.x, s.z), l = grid.get(k); if (l) l.push(i); else grid.set(k, [i]); });
   const about = (s: Soul, reach: number): number[] => {
     const out: number[] = [];
-    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const j of grid.get(cell(s.x + REACH * a, s.z + REACH * b)) ?? []) { const q = souls[j]!, d = Math.hypot(q.x - s.x, q.z - s.z); if (q !== s && d <= reach && Math.abs(q.y - s.y) < 0.4) out.push(j); }
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const j of grid.get(cell(s.x, s.z, a, b)) ?? []) { const q = souls[j]!, d = Math.hypot(q.x - s.x, q.z - s.z); if (q !== s && d <= reach && Math.abs(q.y - s.y) < 0.4) out.push(j); }
     return out.sort((a, b) => Math.hypot(souls[a]!.x - s.x, souls[a]!.z - s.z) - Math.hypot(souls[b]!.x - s.x, souls[b]!.z - s.z) || a - b);
   };
   const groupOf: (Group | undefined)[] = souls.map(() => undefined), groups: Group[] = [];
@@ -154,7 +154,7 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
   const drilled = souls.map((s) => personOf({ id: 'rank', dress: makes[s.make]!.figure.dress }).drilled);
   const ranked = souls.map((s, i) => drilled[i]! && !s.sit && about(s, 1.7).filter((j) => drilled[j] && Math.abs(turnTo(s.turn, souls[j]!.turn)) < 0.15).length > 1);
   const set = souls.map((s, i) => s.sit || ranked[i]! || !!before(round(s, spaces[i]!)));
-  const kneeling = living.filter((f) => f.does?.[0]?.act === 'kneel');
+  const kneel0 = souls.find((s) => s.sit) ?? { x: 0, z: 0 }, kneeling = living.filter((f) => f.does?.[0]?.act === 'kneel');
   souls.forEach((s, i) => {
     if (groupOf[i]) return;
     const of = [i], many = dice(i, 0, 1) < 0.24 ? 1 : 2 + Math.floor(dice(i, 0, 2) * 2.7);
@@ -203,9 +203,11 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
       if (dice(i, 11, a.act.length * 7 + a.act.charCodeAt(0)) > way.share * (1 - 0.45 * (a.far / way.near) ** 2)) continue;
       plans.push({ act: a.act, way, x: a.q.at[0], z: a.q.at[1], off: way.every * habit(a.q.id, 41), far: a.far });
     }
+    /* whoever kneels in the open crosses themselves now and then, those in front first */
+    if (knees && !plans.some((p) => p.act === 'cross-self')) { const way = { ...TAKEN['cross-self']!, share: 0.7 }; if (dice(i, 11, 5) < way.share) plans.push({ act: 'cross-self', way, x: s.x, z: s.z, off: 0, far: Math.hypot(s.x - kneel0.x, s.z - kneel0.z) }); }
     const chair = s.sit && !knees, ways = woman ? [0, 3, 0] : [0, 2, 3, 4, 0], sit = chair ? SITS[ways[Math.floor(dice(i, 0, 9) * ways.length)]!]! : null, apart = woman ? 0.02 : 0.03 + 0.08 * dice(i, 0, 10);
     /* who sits on the ground sat in the scenes on a seat sunk into it. A skirt and a long coat hide it; the legs of a man in a jacket do not */
-    const way = !chair || !sunk || woman || (d.hem !== 'none' && d.hem !== 'hip') ? null : dice(i, 0, 15) < 0.42 ? 'up' : dice(i, 0, 15) < 0.8 ? 'tailor' : null, long = sunk && chair && !way && !woman;
+    const way = !chair || !sunk || woman || (d.hem !== 'none' && d.hem !== 'hip') ? null : d.hem === 'none' && dice(i, 0, 15) < 0.45 ? 'up' : dice(i, 0, 15) < 0.8 ? 'tailor' : null, long = sunk && chair && !way && !woman;
     if (knees || way) s.y = floor;
     const step = (n: number): number => { const h = dice(i, 0, n); return h < 0.35 ? 0 : h < 0.7 ? 0.26 * h : -0.2 * h; };
     return {
@@ -296,17 +298,21 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
     let s = m.get(n); if (s === undefined) { if (m.size > 6) m.clear(); m.set(n, (s = stir(space, n))); }
     return s;
   };
-  const taken = (i: number, t: number): { act: Act; k: number; u: number } | null => {
-    let best: { act: Act; k: number; u: number } | null = null;
+  interface Doing { act: Act; k: number; u: number }
+  /** all that a soul has taken up at a second, the nearest one's doing over the others */
+  const taken = (i: number, t: number): Doing[] => {
+    const out: Doing[] = [];
+    let left = 1;
     for (const p of lives[i]!.plans) {
-      const w = p.way, x = t + p.off - p.far / w.speed, n = Math.floor((x - w.loose) / w.every), start = w.loose * dice(i, n, 60);
+      const w = p.way, x = t + p.off - p.far / w.speed, n = Math.floor(x / w.every);
       /* not at every turn, but for what is done nearly all the time */
       if (w.lasts < 0.5 * w.every && dice(i, n, 61) < 0.25) continue;
-      const u = x - n * w.every - start - 0, last = w.lasts, k = u < last ? over(u, last, p.act === 'cross-self' || p.act === 'bow' ? 0.35 : 1.1, 1.1) : 0;
-      if (k > (best?.k ?? 0)) best = { act: p.act, k, u };
+      const u = x - n * w.every - w.loose * dice(i, n, 60), k = u > 0 && u < w.lasts ? left * over(u, w.lasts, p.act === 'cross-self' || p.act === 'bow' ? 0.75 : 1.1, 1.1) : 0;
+      if (k > 0) { out.push({ act: p.act, k, u }); left -= k; }
     }
-    return best;
+    return out;
   };
+  const busyOf = (acts: readonly Doing[]): number => acts.reduce((a, d) => a + d.k, 0);
 
   /* ———— the look and the hands ———— */
   let watch: ((f: Figure, own: Regard, t: number) => Regard) | null = null;
@@ -316,36 +322,36 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
     if (!f) { const s = souls[i]!, m = makes[s.make]!.figure; figures.set(i, (f = { ...m, id: `${data.id}/soul-${i}`, space: spaces[i] ?? '', pose: s.sit ? 'sit' : 'stand', at: [s.x, s.z], turn: (s.turn * 180) / Math.PI, height: 1.7 * s.tall })); }
     return f;
   };
+  /** how far the head goes to what lies at `r` from the body's front: no farther than a neck lets it, and what is right behind is only listened to */
+  const aside = (r: number): number => clamp(r, -1.3, 1.3) * (1 - smooth((Math.abs(r) - 2.2) / 0.9));
   /** the share of a soul in a talk: how far it is in it, how far it speaks, and where it looks */
-  const share = (i: number, t: number): { k: number; speaks: number; yaw: number; pitch: number; beat: number } | null => {
+  const share = (i: number, t: number, turnedBy: number): { k: number; speaks: number; yaw: number; pitch: number; beat: number } | null => {
     const l = lives[i]!, g = l.group, { n, u } = at(g, t);
     if (!talks(g, n)) return null;
     const from = l.late * 0.8, k = over(u - from, g.round - from, 0.9);
     if (k <= 0) return null;
-    const b = Math.floor(u / g.beat), v = u - b * g.beat, w = smooth((v - 0.35 * dice(i, n * 64 + b, 23)) / 0.6), p = whom(g, i, n, Math.max(0, b - 1)), q = whom(g, i, n, b);
+    const b = Math.floor(u / g.beat), v = u - b * g.beat, p = whom(g, i, n, Math.max(0, b - 1)), q = whom(g, i, n, b), a0 = aside(turnTo(turnedBy, angleTo(i, p))), a1 = aside(turnTo(turnedBy, angleTo(i, q))), w = smooth((v - 0.35 * dice(i, n * 64 + b, 23)) / (0.4 + 0.5 * Math.abs(a1 - a0)));
     const lift = (j: number): number => { const o = souls[j]!, s = souls[i]!; return clamp(Math.atan2(1.58 * (o.tall - s.tall), Math.max(0.5, Math.hypot(o.x - s.x, o.z - s.z))), -0.3, 0.3); };
     const mine = speaker(g, n, b) === i, had = b > 0 && speaker(g, n, b - 1) === i, next = speaker(g, n, b + 1) === i;
-    return { k, speaks: k * (mine ? (had ? 1 : smooth(v / 0.5)) * (next ? 1 : 1 - smooth((v - g.beat + 0.5) / 0.5)) : 0), yaw: mix(angleTo(i, p), angleTo(i, q), w), pitch: mix(lift(p), lift(q), w), beat: b };
+    return { k, speaks: k * (mine ? (had ? 1 : smooth(v / 0.5)) * (next ? 1 : 1 - smooth((v - g.beat + 0.5) / 0.5)) : 0), yaw: mix(a0, a1, w), pitch: mix(lift(p), lift(q), w), beat: b };
   };
-  const gaze = (i: number, t: number, foot: Footing, act: { k: number } | null): { regard: Regard; talk: number; speaks: number; said: ReturnType<typeof share> } => {
-    const l = lives[i]!, clock = t * l.tempo + l.clock, busy = act?.k ?? 0, turnedBy = l.seat === 'floor' ? foot.yaw : 0;
+  const gaze = (i: number, t: number, foot: Footing, busy: number): { regard: Regard; talk: number; speaks: number; said: ReturnType<typeof share> } => {
+    const l = lives[i]!, clock = t * l.tempo + l.clock, turnedBy = l.seat === 'floor' ? foot.yaw : 0;
     /* where the eyes are: at what is before them, at whoever speaks, at a noise — each over the last by its share */
     let yaw = 0, pitch = 0, hold = 0;
     const look = (y: number, p: number, k: number): void => { if (k <= 0) return; const h = 1 - (1 - hold) * (1 - k); yaw = (yaw * hold * (1 - k) + y * k) / h; pitch = (pitch * hold * (1 - k) + p * k) / h; hold = h; };
-    const own = (y: number): number => clamp(y - turnedBy, -1.3, 1.3);
+    const own = (y: number): number => aside(turnTo(turnedBy, y));
     if (l.front) { const x = clock / (9 + 5 * dice(i, 0, 70)), n = Math.floor(x), v = x - n; look(own(l.front.yaw), l.front.pitch, l.front.k * (dice(i, n, 71) < 0.85 ? 1 - over(v - 0.72, 0.28, 0.07) : 1)); }
-    const said = busy < 1 ? share(i, t) : null, talk = said ? said.k * (1 - busy) : 0, speaks = said ? said.speaks * (1 - busy) : 0;
+    const said = busy < 1 ? share(i, t, turnedBy) : null, talk = said ? said.k * (1 - busy) : 0, speaks = said ? said.speaks * (1 - busy) : 0;
     /* a listener looks away for a moment, a speaker too */
-    if (said) look(own(said.yaw), said.pitch, talk * (0.9 - 0.6 * over(((clock / 6.1) % 1) - 0.8, 0.2, 0.05)));
+    if (said) look(said.yaw, said.pitch, talk * (0.9 - 0.55 * over(((clock / 6.1) % 1) - 0.7, 0.3, 0.12)));
     const m = Math.floor(t / STIR);
     for (const n of [m - 1, m]) {
       const s = noise(l.space, n);
       if (!s) continue;
       const q = souls[i]!, far = Math.hypot(s.x - q.x, s.z - q.z), u = t - s.at - far / 9 - 0.15 - 0.75 * dice(i, n, 53);
       if (u < 0 || u > 5 || far > HEARD || far < 0.3 || dice(i, n, 54) > (0.92 - 0.55 * far / HEARD) * (l.quiet < 1 ? 0.75 : 1) * (0.4 + 0.6 * l.still)) continue;
-      const y = to(q, s.x, s.z) - turnedBy;
-      /* what is right behind is only listened to */
-      if (Math.abs(y) < 2.5) look(clamp(y, -1.3, 1.3), 0.02, 0.95 * (1 - busy) * over(u, 1.7 + 2 * dice(i, n, 55), 0.5, 0.8));
+      look(own(to(q, s.x, s.z)), 0.02, 0.95 * (1 - busy) * over(u, 1.7 + 2 * dice(i, n, 55), 0.55, 0.8));
     }
     let regard: Regard = { yaw, pitch, chest: clamp(0.3 * yaw, -0.32, 0.32), hold };
     if (watch) regard = watch(figureOf(i), regard, t);
@@ -355,9 +361,10 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
   const bend = (st: Stance, g: Gesture, k: number): void => { if (g.body) for (const key of LEANS) { const v = (g.body as Partial<Stance>)[key]; if (v) st[key] += v * Math.min(1, k); } };
 
   return {
-    souls, groups: groups.map((g) => g.of), stir, act: taken, footing,
+    souls, groups: groups.map((g) => g.of), stir, footing,
+    act: (i, t) => taken(i, t).reduce<Doing | null>((a, d) => (d.k > (a?.k ?? 0) ? d : a), null),
     mouth(i, t) {
-      const s = souls[i]!, l = lives[i]!, foot = footing(i, t), { regard } = gaze(i, t, foot, taken(i, t)), floor = l.seat === 'floor', c = Math.cos(s.turn), n = Math.sin(s.turn);
+      const s = souls[i]!, l = lives[i]!, foot = footing(i, t), { regard } = gaze(i, t, foot, busyOf(taken(i, t))), floor = l.seat === 'floor', c = Math.cos(s.turn), n = Math.sin(s.turn);
       /* the neck and the chest take the head there; past them the eyes go alone */
       const a = s.turn + (floor ? foot.yaw : 0) + clamp(regard.hold * (regard.yaw + regard.chest * 0.2), -1.4, 1.4), dx = -Math.sin(a), dz = -Math.cos(a), x = floor ? foot.x : 0, z = floor ? foot.z : 0;
       return { x: s.x + (c * x + n * z + dx * 0.13) * s.tall, y: s.y + (1.557 - l.low) * s.tall, z: s.z + (c * z - n * x + dz * 0.13) * s.tall, dx, dz };
@@ -370,8 +377,8 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
       return { to: whom(g, i, n, b), speaks: speaker(g, n, b) === i };
     },
     write(i, t, out, o4) {
-      const l = lives[i]!, clock = t * l.tempo + l.clock, foot = footing(i, t), act = taken(i, t), busy = act?.k ?? 0, turnedBy = l.seat === 'floor' ? foot.yaw : 0;
-      const { regard, talk, speaks, said } = gaze(i, t, foot, act);
+      const l = lives[i]!, clock = t * l.tempo + l.clock, foot = footing(i, t), acts = taken(i, t), busy = busyOf(acts), turnedBy = l.seat === 'floor' ? foot.yaw : 0;
+      const { regard, talk, speaks, said } = gaze(i, t, foot, busy);
       const moment = { t: clock, gait: STANDS, look: regard, me: l.me }, held: Held = stanceOf(l.sit ? PLAIN_FIGURE.sit : PLAIN_FIGURE.stand, l.person, moment, null, l.sit), st = held.stance;
       /* the hands at leisure give way to the talk, the talk to what is taken up */
       const laid: Held['over'] = [];
@@ -383,8 +390,15 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
         const b = said!.beat, y = dice(i, b, 72), v = Math.sin(clock * (y < 0.4 ? 6.2 : 4.4)) * smooth(Math.sin(clock * 0.9) * 2);
         st.lean += 0.05 * talk; st.cock += talk * 0.07 * (dice(i, 0, 73) - 0.5); if (y < 0.4) st.nod += 0.055 * v * talk; else if (y > 0.9) st.yaw += 0.09 * v * talk;
       }
-      if (l.seat === 'knees') for (const q of WAYS.kneel!(clock, l.person, { seated: false })) laid.push({ gesture: q.gesture, k: q.k * (1 - (act?.act === 'cross-self' ? busy : 0)) });
-      if (act) for (const q of WAYS[act.act]?.(act.act === 'cross-self' || act.act === 'bow' ? Math.max(0, act.u) : clock, l.person, { seated: l.seat !== 'floor' && l.seat !== 'knees' }) ?? []) laid.push({ gesture: q.gesture, k: q.k * busy });
+      if (l.seat === 'knees') {
+        /* the palms together, or the hands laid one over the other, or one of them on the breast */
+        const h = dice(i, 0, 17), free = 1 - busy;
+        for (const q of WAYS.kneel!(clock, l.person, { seated: false })) laid.push({ gesture: h < 0.34 ? q.gesture : { body: q.gesture.body, left: HANDS.under, right: h < 0.74 ? HANDS.over : HANDS.breast }, k: q.k * free });
+      }
+      for (let n = acts.length - 1; n >= 0; n--) {
+        const d = acts[n]!;
+        for (const q of WAYS[d.act]?.(d.act === 'cross-self' || d.act === 'bow' ? d.u : clock, l.person, { seated: l.seat !== 'floor' && l.seat !== 'knees' }) ?? []) laid.push({ gesture: q.gesture, k: q.k * d.k });
+      }
       /* those who cannot see lean out past the shoulder before them */
       if (l.behind && l.front && !talk) { const x = clock / 13, n = Math.floor(x), k = dice(i, n, 74) < 0.4 ? over((x - n) * 13 - 2, 6, 1) * (dice(i, n, 75) < 0.5 ? -1 : 1) : 0; st.roll += 0.1 * k; st.shift += 0.03 * k; }
       if (l.seat !== 'floor') { st.shift = 0; st.tilt = 0; }
