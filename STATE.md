@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v195 (24 Dec 2026): ChronoGlobe — four more likeness cards for the revolution scenes (board P-5, lane «Портреты», Claude).** Code `3ed320a9`, `1e6d3f65`. Rodzianko, Milyukov and Kerensky for the Tauride Palace in February 1917, from their photographs in the fourth Duma's album «Члены Государственной думы» (1913, pp. 99, 290, 300; flag V); Zinoviev for the sealed carriage, Brest and the Constituent Assembly, from a Bain News Service photograph (about 1915–1920, Library of Congress, no known restrictions; flag S). 75 records, every pair apart. Still without a free photograph: Krupskaya, Armand, Radek, Chernov, Zheleznyakov, Joffe, Kühlmann, Hoffmann, Paléologue, Steklov. Checks: tsc clean, 1981 tests, pack, walk clean.
 
 ### 24 Dec 2026 — R-10/R-12: one style of dates from 1 (14) February 1918 (1f3a81a9, docs 047219ce)
 - `core/calendar.ts`: `REFORM_1918`; a day from it is written in the new style alone, a run across it writes its old end in both styles and its new end in one; months after it are the new style's. The revolution generator matches (the check compares). Chapters: Brest «26 декабря 1917 г. (8 января 1918 г.) — 11 марта 1918 г.», Yekaterinburg «26 апреля — 2 августа 1918 г.», the epilogue «8 августа 1918 г. — 21 января 1924 г.». Guard: `tests/calendar-reform.test.ts`.
