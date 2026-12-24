@@ -846,6 +846,43 @@ export function bandage(seed: number): THREE.BufferGeometry[] {
   return [turn(0.1, 0.12, 0.03, 0.062), turn(-0.12, 0.05, 0.055, 0.076), turn(0.03, -0.05, 0.075, 0.048), turn(0.03, -0.05, 0.085, 0.05, lean > 0 ? 0.62 : 0.8, 0.07)];
 }
 
+/** H-31: a coat worn open on a white waistcoat (the undress coat of the chasseurs of the Guard as Napoleon wore it): the breast turned back in two lapels
+ *  from the collar, below them the edges fall away to the hips, between them the waistcoat to under the waist with its two points and its row of buttons.
+ *  `waistcoat`, `edges` (the turned lapels and the rolled edges, of the coat's cloth), `piping` along the lapels, `buttons` on the waistcoat and the lapels (their
+ *  places and size). It lies on the trunk (`trunkAt`), so a stout body carries it too. */
+export function openCoat(seed: number): { waistcoat: THREE.BufferGeometry; edges: THREE.BufferGeometry[]; piping: THREE.BufferGeometry[]; buttons: P3[] } {
+  const TOP = 1.425, LOW = 0.905;
+  /* half the breadth of the opening, as an angle from the middle of the breast: hooked at the collar, a hand broad at the breast, two hands at the waist */
+  const half = (y: number): number => 0.1 + 0.3 * smooth(1.41, 1.3, y) + 0.34 * smooth(1.28, 1.02, y) + 0.24 * smooth(1.04, 0.92, y);
+  const on = (a: number, y: number, off: number): P3 => { const yy = Math.max(y, 0.93), [x, z] = trunkAt(yy, Math.sin(a), -Math.cos(a), off); return [x, y, z - 0.03 * Math.max(0, 0.93 - y)]; };
+  const wrinkle = (a: number, y: number): number => Math.sin(y * 46 + 5 * Math.abs(a) + seed) * bell(y, 1.03, 0.06) + 0.6 * Math.sin(a * 14 + y * 21 + seed * 3) * bell(y, 1.18, 0.1);
+  const waistcoat = surface(18, 22, (u, v) => {
+    const k = u * 2 - 1, foot = LOW - 0.028 * bell(Math.abs(k), 0.42, 0.3) + 0.03 * smooth(0.1, 0, Math.abs(k)), y = foot + (TOP - foot) * v, a = k * (half(y) + 0.09);
+    return on(a, y, 0.0045 + 0.0018 * wrinkle(a, y) + 0.004 * smooth(0.96, 0.91, y) + 0.007 * bell(y, 1.0, 0.045));
+  }, (u, v) => { const k = u * 2 - 1, y = LOW + (TOP - LOW) * v; return (0.93 + 0.08 * wrinkle(k, y)) * (1 - 0.26 * smooth(0.7, 1, Math.abs(k))) * (1 - 0.14 * bell(k, 0.05, 0.05)); }, { open: true });
+  const edges: THREE.BufferGeometry[] = [], piping: THREE.BufferGeometry[] = [], buttons: P3[] = [];
+  /* the lapel's outer edge: a point near the shoulder, drawn in to nothing at the waist */
+  const lap = (y: number): number => half(y) + 0.06 + 0.36 * smooth(1.05, 1.36, y) * (1 - smooth(1.385, 1.42, y) * 0.55);
+  for (const side of [-1, 1]) {
+    edges.push(surface(8, 20, (u, v) => {
+      const y = 1.03 + (1.418 - 1.03) * v, q = side > 0 ? u : 1 - u, a = half(y) + (lap(y) - half(y)) * q;
+      return on(side * a, y, 0.009 + 0.006 * Math.sin(Math.min(1, q * 1.15) * Math.PI) ** 0.5 + 0.0012 * wrinkle(a, y));
+    }, (u, _v) => { const q = side > 0 ? u : 1 - u; return 1.12 - 0.3 * smooth(0.16, 0, q) - 0.16 * smooth(0.9, 1, q); }, { open: true }));
+    /* the rolled edge of the coat from the breast to the hip */
+    edges.push(surface(7, 18, (u, v) => {
+      const y = 0.93 + (1.4 - 0.93) * v, [c, s] = round(side > 0 ? u : 1 - u), a = half(y), p = on(side * (a + 0.05 * c), y, 0.008 + 0.0065 * s);
+      return p;
+    }, (u) => 0.9 + 0.2 * Math.sin(u * TAU)));
+    piping.push(surface(5, 20, (u, v) => {
+      const y = 1.04 + (1.414 - 1.04) * v, [c, s] = round(side > 0 ? u : 1 - u);
+      return on(side * (lap(y) + 0.016 * c), y, 0.0105 + 0.0028 * s);
+    }));
+    for (let i = 0; i < 6; i++) { const y = 1.105 + i * 0.052; buttons.push(on(side * (lap(y) - 0.075), y, 0.0165)); }
+  }
+  for (let i = 0; i < 9; i++) buttons.push(on(0.035, 0.955 + i * 0.05, 0.0075));
+  return { waistcoat, edges, piping, buttons };
+}
+
 /** The stiff top of a tall boot: high before the knee, cut low behind it so that the leg can bend. */
 export function bootTop(x: number, z: number, knee: number, bent = false): THREE.BufferGeometry {
   return surface(20, 7, (u, v) => {
