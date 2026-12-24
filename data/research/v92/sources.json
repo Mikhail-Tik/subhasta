@@ -169,6 +169,54 @@
    "title": "Madame Cézanne in the Conservatory, 61.101.2",
    "year": 2026,
    "url": "https://www.metmuseum.org/art/collection/search/435875"
+  },
+  "guide1926": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Путеводитель",
+   "title": "Музеи и достопримечательности Москвы. М., 1926",
+   "year": 1926,
+   "url": "https://archive.org/details/muzei-i-dostoprimechatelnosti-moskvy",
+   "note": "С. 46–52: Второе (Морозовское) отделение по залам: что висело. По распознанному тексту."
+  },
+  "artdeco1908": {
+   "source_type": "archival_doc",
+   "author_or_institution": "François Monod",
+   "title": "«L’Histoire de Psyché» de M. Maurice Denis // Art et Décoration, т. 24, 1908, с. 159–162",
+   "year": 1908,
+   "url": "https://archive.org/details/art-et-decoration-23-and-24",
+   "note": "Описание пяти панно по цветам; таблицы с. 160 и 161. С. 159–161 сверены по изображениям."
+  },
+  "gazette1908": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Gazette des Beaux-Arts",
+   "title": "Gazette des Beaux-Arts, т. 40, 1908, с. 403",
+   "year": 1908,
+   "url": "https://archive.org/details/gazette-des-beaux-arts_1908_40",
+   "note": "Таблица первого панно Дени."
+  },
+  "meier1912": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Julius Meier-Graefe",
+   "title": "Auguste Renoir. Paris, 1912",
+   "year": 1912,
+   "url": "https://archive.org/details/augusterenoir00meie",
+   "note": "Таблица «Mlle Samary. Collection Morosoff, Moscou»."
+  },
+  "meier1918": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Julius Meier-Graefe",
+   "title": "Cézanne und sein Kreis. München, 1918",
+   "year": 1918,
+   "url": "https://archive.org/details/cezanneundseinkr00meie",
+   "note": "С. 141, 197: Sammlung Morosoff."
+  },
+  "meier1920": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Julius Meier-Graefe",
+   "title": "Entwicklungsgeschichte der modernen Kunst, т. 3. München, 1920",
+   "year": 1920,
+   "url": "https://archive.org/details/entwickl03meie",
+   "note": "С. 512: «Gefängnishof», Sammlung Morosoff."
   }
  },
  "links": [

@@ -11,6 +11,10 @@
    nik-tea       a bottle of tea wrapped in a rag, stopped with paper, a heel of black bread by it.
    nik-peat      a cut brick of peat.
    nik-scales    a shop's beam scales with two brass pans and weights.
+   nik-notice    the workers' own notice on a wall: a quarto sheet of a big uneven hand, upright, its face to −z.
+   nik-torn      what is left of a printed announcement: a corner under its nail and a strip hanging, upright, its face to −z.
+   nik-demands   the notebook of demands, sewn with thread; state 1: open, the points numbered.
+   nik-boards    three boards, a hammer and nails against a wall (its face to −z, the boards lean towards +z).
    nik-calico    a folded piece of grey calico with an arshin rod on it.
    Nothing here is drawn after a preserved thing of the mill: none was found. The token alone follows its picture. */
 
@@ -36,6 +40,35 @@ const hand = (k: Kit, x0: number, x1: number, z0: number, step: number, n: numbe
 };
 
 export const SHAPES_NIKOLSKOE: Record<string, Shape> = {
+  'nik-notice': () => {
+    const k = new Kit(), W = 0.24, D = 0.34;
+    k.box(W, D, 0.0014, PAPER, [0, D / 2, 0], [0, 0, 0.03]);
+    for (let i = 0; i < 11; i++) for (let x = -0.1, j = 0; x < 0.095; j++) { const w = Math.min(0.012 + 0.022 * hash(i * 17 + j), 0.1 - x); k.put(new THREE.PlaneGeometry(w, 0.0055 + 0.002 * hash(i + j)).rotateY(Math.PI), INK, [-(x + w / 2), 0.3 - i * 0.026 + 0.002 * Math.sin(j * 1.7 + i), -0.0014], [0, 0, 0.03]); x += w + 0.007; if (j > 3 && hash(i * 5 + j) > 0.85) break; }
+    for (const [x, y] of [[-0.1, 0.325], [0.1, 0.33], [0.09, 0.018]] as const) k.put(new THREE.OctahedronGeometry(0.006, 0), IRON, [x, y, -0.003]);
+    return k.done();
+  },
+  'nik-torn': () => {
+    const k = new Kit(), P = 0xd9d2bf;
+    const scrap = (pts: [number, number][], z: number) => k.put(new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)))).rotateY(Math.PI), P, [0, 0, z]);
+    scrap([[-0.2, 0.5], [0.03, 0.5], [0.0, 0.44], [-0.05, 0.42], [-0.07, 0.35], [-0.13, 0.33], [-0.15, 0.22], [-0.2, 0.18]], -0.001); scrap([[0.2, 0.5], [0.12, 0.5], [0.14, 0.4], [0.17, 0.36], [0.165, 0.27], [0.2, 0.24]], -0.001);
+    scrap([[-0.2, 0.0], [-0.08, 0.0], [-0.1, 0.05], [-0.16, 0.06], [-0.2, 0.1]], -0.001);
+    for (let i = 0; i < 5; i++) k.put(new THREE.PlaneGeometry(0.1 - i * 0.017, 0.007).rotateY(Math.PI), INK, [0.13 + i * 0.007, 0.465 - i * 0.03, -0.0018]);
+    for (const [x, y] of [[-0.19, 0.49], [0.19, 0.49], [0.19, 0.01]] as const) k.put(new THREE.OctahedronGeometry(0.006, 0), IRON, [x, y, -0.003]);
+    return k.done();
+  },
+  'nik-demands': (s) => {
+    const k = new Kit(), W = 0.17, D = 0.21;
+    if (!s) { k.box(W, 0.006, D, 0xc9b98e, [0, 0.003, 0]); hand(k, -0.05, 0.05, -0.05, 0.016, 2, 0.0066, 4); for (let i = 0; i < 4; i++) k.box(0.0015, 0.0066, 0.014, 0x6a5a48, [-W / 2 + 0.004, 0.0033, -0.075 + i * 0.05]); return k.done(); }
+    for (const m of [-1, 1]) { k.box(W, 0.004, D, PAPER, [m * W / 2, 0.003, 0], [0, 0, -m * 0.03]); for (let i = 0; i < 3; i++) { k.flat(0.007, 0.007, INK, [m * W / 2 - 0.073, 0.0078, -0.086 + i * 0.066]); hand(k, m * W / 2 - 0.062, m * W / 2 + 0.072, -0.086 + i * 0.066, 0.0125, 4, 0.0078, 31 + i * 9 + m); } }
+    return k.done();
+  },
+  'nik-boards': () => {
+    const k = new Kit();
+    [[-0.2, 1.7, 0.0], [0.02, 1.55, 0.05], [0.22, 1.8, -0.04]].forEach(([x, h, t], i) => k.box(0.19, h!, 0.026, i % 2 ? 0xb8955e : 0xc4a26a, [x!, h! / 2 * 0.985, -0.012 - h! * 0.055], [0.11, 0, t!]));
+    k.box(0.036, 0.034, 0.11, IRON, [-0.36, 0.02, -0.26], [0, 0.5, 0]).stick([-0.36, 0.02, -0.26], [-0.12, 0.012, -0.36], 0.012, 0.014, WOOD, 8);
+    for (let i = 0; i < 6; i++) k.stick([0.05 + 0.05 * hash(i), 0.004, -0.34 + 0.07 * hash(i + 4)], [0.1 + 0.06 * hash(i + 7), 0.004, -0.33 + 0.08 * hash(i + 9)], 0.0024, 0.0014, STEEL, 5);
+    return k.done();
+  },
   /** the token lies face up; state 1: turned over, its back blank and worn */
   'nik-token': (s) => {
     const k = new Kit(), R = 0.026;
@@ -179,5 +212,5 @@ export const SHAPES_NIKOLSKOE: Record<string, Shape> = {
 
 export const FEEL_NIKOLSKOE: Record<string, Feel> = {
   'nik-token': 'paper', 'nik-clapper': 'wood', 'nik-shuttle': 'wood', 'nik-wagebook': 'paper', 'nik-ledger': 'paper', 'nik-gas': 'metal',
-  'nik-tea': 'glass', 'nik-peat': 'clay', 'nik-scales': 'metal', 'nik-calico': 'cloth',
+  'nik-notice': 'paper', 'nik-torn': 'paper', 'nik-demands': 'paper', 'nik-boards': 'wood', 'nik-tea': 'glass', 'nik-peat': 'clay', 'nik-scales': 'metal', 'nik-calico': 'cloth',
 };

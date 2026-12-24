@@ -5,7 +5,7 @@
 import type { Figure, Lens, RoomItem, RoomScene, Sourced } from '../../types/sandbox';
 import { LENSES, LENS_NAMES } from '../../types/sandbox';
 import type { Horizon, SandboxState } from '../../core/sandbox';
-import { eggsFound, questStep } from '../../core/sandbox';
+import { choiceOpen, eggsFound, questStep } from '../../core/sandbox';
 import { controlsOf } from '../shared/keys';
 import { doorDistance, neighbourLine, type Neighbour } from '../shared/doors';
 import { tie } from '../../ui/format';
@@ -21,6 +21,8 @@ export interface RoomUiOps {
   space(id: string): void;
   take(id: string): void;
   act(id: string): void;
+  /** 2.20: an answer to the scene's question, or the same one again to take it back */
+  choose(id: string): void;
   drop(): void;
   /** «Взять в руки» ↔ back to looking at it in its place */
   hand(): void;
@@ -389,8 +391,26 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       if (n > 0) quest.append(el('p', 'rm-quest-was', steps[n - 1]!.reveal.text));
     }
     quest.dataset.step = String(n);
+    /* the question of the moment: what each did, and what came of it; a second touch takes the answer back */
+    const c = scene.choice;
+    quest.dataset.choice = String(!!c && choiceOpen(scene, current));
+    if (c && choiceOpen(scene, current)) {
+      const box = el('div', 'rm-choice'), mine = c.options.find((o) => o.id === current.choice);
+      const row = el('div', 'rm-choice-row');
+      row.setAttribute('role', 'group'); row.setAttribute('aria-label', c.prompt.text);
+      for (const o of c.options) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = tie(o.label); b.className = 'rm-choice-b';
+        b.setAttribute('aria-pressed', String(o === mine));
+        b.addEventListener('click', () => ops.choose(o.id), { signal });
+        row.append(b);
+      }
+      box.append(el('p', 'rm-choice-q', c.prompt.text), row);
+      if (mine) box.append(el('p', 'rm-choice-is', mine.reveal.text), el('p', 'rm-choice-after', c.after.text));
+      if (mine && n < 3) quest.replaceChildren(kick, box); else quest.append(box);
+    }
   }
-  let lastStep = -1;
+  let lastStep = -1, lastChoice: string | undefined;
   return {
     /** the state changed: the bar, the marks, the quest, the sheet follow */
     show(state: SandboxState, holding: string, inHand = false) {
@@ -405,6 +425,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       root.dataset.lens = state.lens;
       const n = questStep(scene, state);
       if (n !== lastStep) { if (lastStep >= 0 && n > lastStep) flash(n >= 3 ? 'Расследование разгадано' : `Шаг ${n} из 3`); lastStep = n; renderQuest(); }
+      if (state.choice !== lastChoice) { lastChoice = state.choice; renderQuest(); }
       for (const e of eggsFound(scene, state)) {
         if (!seenEggs.has(e.id)) { seenEggs.add(e.id); if (prevLooked.length < state.looked.length) flash(`Находка: ${e.title}`); }
       }

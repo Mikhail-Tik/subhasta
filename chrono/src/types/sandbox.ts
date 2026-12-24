@@ -138,6 +138,16 @@ export interface QuestStep {
   reveal: Sourced;
 }
 
+/** 2.20: a moment when the people of the scene had to choose, put to the reader as a question. None of the answers is called right:
+ *  each shows what became of those who did so, then `after` tells what came of it all. It is asked in the investigation's place when
+ *  `step` of its steps have been taken; the answer goes into the address and can be taken back. */
+export interface SceneChoice {
+  step: number;
+  prompt: Sourced;
+  options: { id: Id; label: string; reveal: Sourced }[];
+  after: Sourced;
+}
+
 /** A detail for the attentive: hidden until the reader looks at its item from close by. */
 export interface EasterEgg {
   id: Id;
@@ -662,8 +672,10 @@ export interface RoomScene {
   /** 2.5: distant mountains or a skyline at their true bearing */
   skyline?: Skyline[];
   /** 2.20: the thing by which the work of a hall stops (its action in state 1): the looms of that space stand, its lamps go out, it falls
-   *  silent; back in state 0 the work goes on */
-  halt?: { item: Id; space: Id };
+   *  silent; back in state 0 the work goes on. Without an item the hall stands from the beginning */
+  halt?: { item?: Id; space: Id };
+  /** 2.20: the moment of choice */
+  choice?: SceneChoice;
   /** 2.20: a turning stage: a disc whose middle is at [x, y, z], with what is built on it (its parts in metres from that middle). While
    *  the action of `item` stands in state 1 the disc has come round by half a turn. What one cannot walk through is written once in the
    *  space's `blocks`, so the two halves are built alike underfoot; people and loose things do not stand on it */

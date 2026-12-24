@@ -13,7 +13,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { Figure, RoomScene } from '../../types/sandbox';
-import { act, look, readState, writeState, glow, type SandboxState } from '../../core/sandbox';
+import { act, choose, look, readState, writeState, glow, type SandboxState } from '../../core/sandbox';
 import { declination } from '../../core/sun';
 import { openAir } from '../shared/daylight';
 import { FrameGate, softwareRenderer } from '../shared/frameGate';
@@ -366,7 +366,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     return on;
   }
   /** 2.20: whether the hall's work stands: the thing that stops it is in state 1 */
-  const isHalted = () => !!data.halt && (state.acts[data.halt.item] ?? 0) === 1;
+  const isHalted = () => !!data.halt && (!data.halt.item || (state.acts[data.halt.item] ?? 0) === 1);
   /** 2.20: the state of the thing that sets the tone of this space's lamps */
   const toneNow = () => { const t = spaceOf(state.space).lamps?.tones; return t ? state.acts[t.item] ?? 0 : 0; };
   /** the first candle or lamp set alight, if any */
@@ -506,6 +506,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       commit(act(data, state, id), false);
       if (wasHand) { const item = data.items.find((i) => i.id === id); if (item) sound?.touch(item.feel ?? FEEL[item.shape] ?? 'wood'); }
     },
+    choose: (id) => commit(choose(data, state, id), false),
     hand: () => (inHand ? putBack() : toHand(), ui.show(state, holding, inHand)),
     fly: () => { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; },
     drop() { holding = ''; putBack(); eye.release(); commit(state, false); },
@@ -742,7 +743,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     fire.intensity = 14 * f;
     data.items.forEach((item, i) => {
       /* 2.20: the lamp by which a hall's work stops burns until it is put out */
-      const own = item.id === data.halt?.item ? !halted : (state.acts[item.id] ?? 0) > 0;
+      const own = data.halt?.item && item.id === data.halt.item ? !halted : (state.acts[item.id] ?? 0) > 0;
       const flame = item.shape === 'candle' || item.shape === 'lamp' || item.shape === 'altar' || item.shape === 'samovar' || item.shape === 'tar-campfire';
       glowOf.get(item.id)!.value = own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
     });

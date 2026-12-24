@@ -20,6 +20,8 @@ export interface SandboxState {
   acts: Record<string, number>;
   /** items taken up and turned, in the order they were first looked at */
   looked: string[];
+  /** the answer given to the scene's question (RoomScene.choice), '' — none yet */
+  choice?: string;
 }
 
 export const emptyState = (scene: RoomScene): SandboxState =>
@@ -47,7 +49,8 @@ export function readState(scene: RoomScene, hash: string): SandboxState {
         const item = items.get(id), k = Number(n);
         if (item?.action && Number.isInteger(k) && k > 0 && k < item.action.states) state.acts[id] = k;
       }
-    } else if (key === 'k') {
+    } else if (key === 'c' && scene.choice?.options.some((o) => o.id === value)) state.choice = value;
+    else if (key === 'k') {
       for (const id of value.split(',')) if (items.has(id) && !state.looked.includes(id)) state.looked.push(id);
     }
   }
@@ -64,6 +67,7 @@ export function writeState(scene: RoomScene, state: SandboxState): string {
   const acts = scene.items.filter((i) => state.acts[i.id]).map((i) => `${i.id}.${state.acts[i.id]}`);
   if (acts.length) parts.push('a=' + acts.join(','));
   if (state.looked.length) parts.push('k=' + state.looked.join(','));
+  if (state.choice) parts.push('c=' + state.choice);
   return '#ground-' + scene.id + (parts.length ? '~' + parts.join('&') : '');
 }
 
@@ -93,6 +97,14 @@ export function questStep(scene: RoomScene, state: SandboxState): number {
     n++;
   }
   return n;
+}
+
+/** The scene's question stands when its step of the investigation is reached; an answer given earlier (a link) stands by itself. */
+export const choiceOpen = (scene: RoomScene, state: SandboxState): boolean => !!scene.choice && (!!state.choice || questStep(scene, state) >= scene.choice.step);
+/** The answer given, or taken back (the same one twice). */
+export function choose(scene: RoomScene, state: SandboxState, id: string): SandboxState {
+  const { choice, ...rest } = state;
+  return scene.choice?.options.some((o) => o.id === id) && choice !== id ? { ...rest, choice: id } : rest;
 }
 
 /** The eggs a reader has found: an egg shows once its item has been taken up and looked at. */
@@ -133,6 +145,7 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   for (const s of scene.sametime) lines.push([`sametime.${s.id}`, s.line]);
   for (const s of scene.sound) lines.push([`sound.${s.id}`, s.note]);
   for (const f of scene.people ?? []) lines.push([`people.${f.id}`, f.note]);
+  if (scene.choice) lines.push(['choice.prompt', scene.choice.prompt], ...scene.choice.options.map((o): [string, Sourced] => [`choice.${o.id}`, o.reveal]), ['choice.after', scene.choice.after]);
   if (scene.weather) lines.push(['weather', scene.weather.note]);
   for (const k of scene.skyline ?? []) lines.push([`skyline.${k.label}`, k.note]);
   for (const [where, line] of lines) {
@@ -165,6 +178,13 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   if (scene.items.length < 6 || scene.items.length > most) err('items', `предметов ${scene.items.length}: нужно от 6 до ${most}`);
   if (scene.eggs.length < 2 || scene.eggs.length > 3) err('eggs', `пасхалок ${scene.eggs.length}: нужно 2–3`);
   if (scene.quest.steps.length !== 3) err('quest', 'квест — ровно три шага');
+  if (scene.choice) {
+    const { step, options, prompt } = scene.choice;
+    if (options.length < 2 || options.length > 4 || new Set(options.map((o) => o.id)).size !== options.length) err('choice', 'выбор: от двух до четырёх разных ответов');
+    if (!(step >= 0 && step <= 3)) err('choice', 'выбор открывается после шага 0–3');
+    if (prompt.text.length > 140) err('choice.prompt', `вопрос ${prompt.text.length} знаков (> 140)`);
+    for (const o of options) { if (!ID.test(o.id)) err(`choice.${o.id}`, 'id ответа'); if (o.label.length > 40) err(`choice.${o.id}`, 'ответ длиннее 40 знаков'); }
+  }
   const spaces = new Set(scene.spaces.map((s) => s.id)), items = new Set(scene.items.map((i) => i.id));
   for (const i of scene.items) {
     if (!spaces.has(i.space)) err(i.id, `нет пространства ${i.space}`);
