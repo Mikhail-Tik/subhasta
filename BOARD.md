@@ -3195,10 +3195,10 @@
   leipzig» и «washington × vienna», новых открытых нет; подпись «Русских в Варшаве» — по Богдановичу и Кутузову 1947;
   tsc, vitest 1183, pack, measure, walk чистые. В прологе одни правители ещё в 26 сценах — N-37.
 
-### N-110 P2 «Финляндия» × Петербург: манифест о мире со Швецией «по глыбам льда» (1 (13) октября 1809), де Местр на молебне о мире («la pauvre impératrice régnante»), де Местр: «Faites ce que vous voudrez… la loi fondamentale de Pétersbourg» (10 (22) августа 1809)
-- status: claimed · ветка `claude/N-110-petersburg-finland` (поверх N-71-riga-r2, один обход на обе)
+### N-110 P2 «Финляндия» × Петербург: Совет 31 мая 1809 о крестьянах, которым «открывается путь к свободе», де Местр на молебне о Фридрихсгамском мире («la pauvre impératrice régnante»), де Местр: «Faites ce que vous voudrez… la loi fondamentale de Pétersbourg» (10 (22) августа 1809)
+- status: claimed · ветка `claude/N-110-petersburg-finland` (поверх N-71-riga-r2, один обход на обе; обход идёт)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-24 UTC
-- evidence: документ — манифест 1 октября 1809 по выдержкам К. Ф. Ордина, «Покорение Финляндии», т. 2, 1889, с. 484–485 (снимки n497–n498; т. XXX ПСЗ в Internet Archive подписан неверно: под ним скан 2-го собрания); свидетель и отклик — J. de Maistre, Mémoires politiques et correspondance diplomatique, éd. A. Blanc, 2e éd., 1859, с. 330 (n335, n337) и с. 327 (n332–n334).
+- evidence: документ — Архив Государственного совета, т. 3, ч. 2 (1878), стб. 505–506, «1809 года, мая 31» (снимок n260; новое издание gossovet-archive-1878-t3-2); свидетель и отклик — de Maistre, Mémoires politiques et correspondance diplomatique, éd. A. Blanc, с. 330 (n335, n337) и с. 327 (n332–n334), по записи C-10 `c10-maistre-memoires-1858-letters` (через same_as; gen_synchrony_1812 теперь понимает same_as у голосов эпохи). Для владельца записи C-10: на титуле этого скана «Deuxième édition revue et corrigée… 1859», в записи стоит 1858. Манифест о мире 1 октября 1809 есть только в выдержках Ордина (монография) — официальным голосом не годится; т. XXX ПСЗ в Internet Archive подписан неверно (под ним скан 2-го собрания, 1858).
 
 ### N-109 P2 «Канун» × Европа: прусский эдикт «für Einländer und Preußische Staatsbürger zu achten» (11 марта 1812), Гёте о «сжатом» «Ромео» и Кальдероне в Веймаре, Цельтер: «zufrieden mit einer Klaue» Шекспира
 - status: done · v252 · код 9deccba0
