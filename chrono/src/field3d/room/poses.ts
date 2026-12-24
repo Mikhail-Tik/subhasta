@@ -3,6 +3,7 @@
    square; the hands are in the belt, in the sleeves, behind the back, at the beard — each for a while and in an order of their own.
    Everything is a function of the clock and of the figure's name (skeleton.ts turns a stance into bones). */
 
+import type { Now } from './acts';
 import type { Dress, Figure } from '../../types/sandbox';
 import { habit, nearWalk, type Gait } from './gait';
 import type { Regard } from './regard';
@@ -73,7 +74,7 @@ export const HANDS = {
 export type Hand = keyof typeof HANDS;
 
 /** a thing done with the hands now and then: what each does, and what the body does with it */
-export interface Gesture { right?: Arm; left?: Arm; body?: Partial<Pick<Stance, 'lean' | 'stoop' | 'nod' | 'shrug' | 'cock' | 'roll' | 'yaw'>> }
+export interface Gesture { right?: Arm; left?: Arm; body?: Partial<Pick<Stance, 'lean' | 'stoop' | 'nod' | 'shrug' | 'cock' | 'roll' | 'yaw' | 'turn'>> }
 /** the hands rubbed together in the cold; `t` runs on */
 export const rubbing = (t: number): Gesture => {
   const k = Math.sin(t * 7.4), a = to([0.05, 1.13 + 0.012 * k, -0.265 - 0.022 * k], [-0.35, 0.4, -0.85], [-0.93, 0, 0.36], { curl: 0.12 }), b = to([0.05, 1.13 - 0.012 * k, -0.265 + 0.022 * k], [-0.35, 0.4, -0.85], [-0.93, 0, 0.36], { curl: 0.12 });
@@ -96,7 +97,7 @@ function leisure(p: Person): ((t: number) => Gesture)[] {
 }
 
 /** the hand raised before one, ready to speak */
-const READY = to([0.13, 1.09, -0.25], [-0.45, 0.1, -0.88], [-0.6, 0.55, 0.5], { curl: 0.3 });
+export const READY = to([0.13, 1.09, -0.25], [-0.45, 0.1, -0.88], [-0.6, 0.55, 0.5], { curl: 0.3 });
 /** The beats of a talk: where the right hand goes as one speaks, from the hand made ready; the left helps now and then. `t` runs on. */
 function spoken(p: Person, beat: number, t: number): Gesture {
   const what = Math.floor(own(p, 500 + beat) * 7), small = 0.02 * Math.sin(t * 5.3), OPEN: V3 = [-0.1, 0.35, -0.93], UP: V3 = [-0.25, 0.94, 0.2];
@@ -209,20 +210,23 @@ const GRIP = {
 /** under arms: a musket at the order or on the shoulder, a pike standing or borne on the march */
 export type Arms = 'order' | 'shouldered' | 'pike' | 'borne';
 
+/** one whose doing is to kneel is on the knees for the whole of the scene */
+export const kneels = (f: Figure): boolean => f.does?.[0]?.act === 'kneel' && f.pose !== 'sit' && !f.path?.length;
 /** The stance of a figure at a moment, and what its hands are led to; `arms` what it is under, `sit` the way it sits. */
-export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = null, sit: Sit | null = null): Held {
-  const { t, gait, look, me } = m, st = standing(p, m, f.pose), over: Held['over'] = [], mine = t * (0.9 + 0.2 * lot(me + 0.3)) + me, low = !!sit || f.pose === 'write' || f.pose === 'row';
+export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = null, sit: Sit | null = null, now: Now | null = null): Held {
+  const { t, gait, look, me } = m, st = standing(p, m, f.pose), over: Held['over'] = [], mine = t * (0.9 + 0.2 * lot(me + 0.3)) + me, low = !!sit || f.pose === 'write' || f.pose === 'row' || kneels(f);
   /* whoever has a load holds it, standing or going */
   posed(m, f.holds && f.holds !== 'buckets' && !low ? 'carry' : f.pose, st);
   if (low) { st.shift = 0; st.tilt = 0; st.hips = 0; st.roll *= 0.3; }
   if (sit) { st.lean = sit.lean + 0.012 * Math.sin(mine * 1.3); st.stoop = 0.04 + 0.5 * st.stoop; st.right = sit.right; st.left = sit.left; }
   if (f.holds === 'buckets') st[own(p, 83) < 0.5 ? 'left' : 'right'] = GRIP.yoke;
   if (arms) { if (arms === 'shouldered') st.left = GRIP.shouldered; else st.right = GRIP[arms]; st.shrug += arms === 'shouldered' ? 0.006 : 0; }
-  const free = (f.pose === 'stand' || f.pose === 'walk') && !f.holds && !arms, armed = !!arms;
+  const doing = !!now?.laid.length && !f.holds, free = (f.pose === 'stand' || f.pose === 'walk') && !f.holds && !arms && !(doing && now!.k >= 1), armed = !!arms;
   /* the eyes wander, or are held by someone (regard.ts) */
   const wander = (armed ? 0.3 : 0.5) * Math.sin(mine * 0.23 + 1.7) * Math.sin(mine * 0.11 + me) * (1 - gait.walking), level = f.pose === 'stand' || f.pose === 'walk' || f.pose === 'talk' || sit ? -0.03 + 0.04 * Math.sin(mine * 0.4) - 0.1 * p.old * st.stoop : st.nod;
   st.yaw = mix(wander, look.yaw, look.hold); st.nod = mix(level, 0.4 * level + look.pitch, look.hold); st.turn += look.chest * look.hold;
-  if (f.pose === 'talk') {
+  if (now?.look) { st.yaw = mix(st.yaw, now.look.yaw * 0.8, now.k); st.turn = mix(st.turn, now.look.yaw * 0.24, now.k); st.nod = mix(st.nod, now.look.pitch, now.k); }
+  if (f.pose === 'talk' && !doing) {
     /* one beat after another; between the thoughts the hand rests */
     const B = 2.1 + 1.1 * own(p, 81), x = mine / B, beat = Math.floor(x), u = x - beat, quiet = (b: number): number => (own(p, 700 + b) < 0.24 ? 0 : 1);
     st.nod += 0.045 * Math.sin(mine * 2.1) * Math.sin(mine * 0.7); st.lean += 0.025 * Math.sin(mine * 0.9);
@@ -234,5 +238,7 @@ export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = nu
     const g = pick(k), same = pick(k + 1) === g, had = pick(k - 1) === g, on = (had ? 1 : smooth((u * P) / 0.9)) * (same ? 1 : 1 - smooth((u * P - (P - 0.9)) / 0.9));
     over.push({ gesture: g(mine), k: on * (1 - nearWalk(f, t)) });
   }
+  /* what one is busy with comes over all of that; under arms the hand on the musket stays there */
+  if (doing) for (const { gesture: g, k } of now!.laid) over.push({ gesture: arms ? { body: g.body, ...(arms === 'shouldered' ? { right: g.right } : { left: g.left }) } : g, k: k * now!.k * (1 - nearWalk(f, t)) });
   return { stance: st, over };
 }
