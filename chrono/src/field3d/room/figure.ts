@@ -820,6 +820,19 @@ export function bowler(): THREE.BufferGeometry[] {
   return [crown, brim, ribbon];
 }
 
+/** A lady's wide hat of about 1905–1914 (H-41): a broad brim that dips and lifts as it goes round, a shallow soft crown, a gathered band, and at the left side
+ *  either a curled ostrich plume or a cluster of cloth flowers. Worn on hair put up, a little to one side. [the straw, the band, the trimming…] */
+export function wideHat(seed: number, plume: boolean): THREE.BufferGeometry[] {
+  const h = (k: number): number => { const x = Math.sin(seed * 3.17 + k * 12.9) * 43758.5; return x - Math.floor(x); }, wave = (a: number): number => 0.016 * Math.sin(a * 2 + 6 * h(1)) + 0.009 * Math.sin(a * 3 + 6 * h(2)), R = 0.115 + 0.03 * h(3);
+  const crown = surface(28, 9, (u, v) => { const [c, s] = round(u), side = v < 0.55, t = side ? v / 0.55 : (v - 0.55) / 0.45, r = side ? 1 + 0.06 * t : 1.06 * Math.cos(t * Math.PI / 2) ** 0.7 + 0.002, y = side ? 0.055 * t : 0.055 + 0.028 * Math.sin(t * Math.PI / 2) - 0.012 * (1 - Math.cos(t * Math.PI / 2)); return [c * 0.104 * r, y, 0.004 + s * 0.12 * r]; });
+  const brim = surface(44, 8, (u, v) => { const [c, s] = round(u), k = v <= 0.5 ? v * 2 : 2 - v * 2, out = R * k; return [c * (0.1 + out), 0.004 + k * k * wave(u * TAU) - 0.012 * k * k + (v > 0.5 ? -0.0035 : 0.0035), 0.004 + s * (0.116 + out)]; });
+  const band = surface(30, 4, (u, v) => { const [c, s] = round(u), fold = 0.0025 * Math.sin(u * TAU * 9 + v * 4); return [c * (0.107 + fold), 0.004 + 0.034 * v, 0.004 + s * (0.123 + fold)]; });
+  const trim: THREE.BufferGeometry[] = [];
+  if (plume) for (let k = 0; k < 13; k++) { const t = k / 12, a = 2.5 + 2.3 * t, r = 0.118 + 0.05 * Math.sin(t * Math.PI), size = 0.036 * (0.55 + 0.75 * Math.sin((0.12 + 0.8 * t) * Math.PI)); trim.push(new THREE.SphereGeometry(size, 9, 7).scale(0.62, 0.8, 1.35).rotateX(0.5 * Math.sin(k * 2.1)).rotateY(-a).translate(Math.cos(a) * r, 0.055 + 0.022 * Math.sin(t * Math.PI * 1.2) - 0.02 * t * t, 0.004 + Math.sin(a) * r)); }
+  else for (let k = 0; k < 9; k++) { const a = 2.2 + 0.34 * k + 0.2 * h(20 + k), r = 0.13 + 0.012 * (k % 2); trim.push(new THREE.SphereGeometry(0.019 + 0.007 * h(30 + k), 8, 6).scale(1, 0.75, 1).translate(Math.cos(a) * r, 0.026 + 0.012 * h(40 + k), 0.004 + Math.sin(a) * r)); }
+  return [crown, brim, band, ...trim].map((g) => g.rotateZ(-0.06).rotateX(-0.05));
+}
+
 /** A top hat (H-22): an oval crown drawn in at the waist and flaring to a flat top with a soft edge, a brim curled up at the sides and dipping in
  *  front and behind, a ribbon. `tall` the crown's height (m), `flare` how much broader the top is than the waist, `worn` dents of an old one. */
 export function topHat(tall: number, flare: number, worn: number, seed: number): THREE.BufferGeometry[] {
