@@ -37,6 +37,7 @@ import { buildNooks } from './nooks';
 import { surfaceSize } from './surfaces';
 import { buildOutdoors, seasonOf } from './nature';
 import type { Ahead } from './throng';
+import { seenAcross } from './sightline';
 import { buildFalls, frostShade, weatherOf } from './weather';
 import { buildBreath } from './breath';
 import { FEEL } from './props';
@@ -699,9 +700,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       const d = p.distanceTo(camera.position);
       p.project(camera);
       const onScreen = p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05;
-      const visible = onScreen && d < 14 && (item.space === state.space || d < 6);
+      /* a thing of another space shows its point only where the eye sees it: across an open street, or through a door of a room
+         (sightline.ts, F-41); behind a bare wall it waits, and comes back as soon as the door brings it into view */
+      const here = item.space === state.space;
+      const across = !here && d < 6 && seenAcross([camera.position.x, camera.position.z], [t.centre.x, t.centre.z], spaceOf(state.space), spaceOf(item.space));
+      const visible = onScreen && d < 14 && (here || across);
       /* the gold point of a thing still to find is seen from further: across a square, not only at arm's length */
-      const seen = onScreen && (item.space === state.space ? d < 48 : d < 6);
+      const seen = onScreen && (here ? d < 48 : across);
       points.set(item.id, { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, visible, seen, glow: glow(item, state.lens) });
     }
     ui.project(points, hover);
