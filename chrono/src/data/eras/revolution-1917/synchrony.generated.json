@@ -707,6 +707,33 @@
   ]
  },
  {
+  "id": "rev-p1-empire-5-life",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1897-01-14",
+   "precision": "day",
+   "time": "12:00"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Золотой рубль и перепись",
+  "context": "По переписи 28 января 1897 г. крестьяне — 77,12 % населения империи, мещане — 10,66, инородцы — 6,61, казаки — 2,33, потомственные дворяне — 0,97, личные дворяне и чиновники — 0,50, духовенство — 0,47, иностранцы — 0,48, почётные граждане — 0,27, купцы — 0,22.",
+  "provenance": {
+   "sourceId": "witte-1923",
+   "citationDetail": "с. 75, 77",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
   "id": "rev-voice-life-3",
   "chapterId": "p1-empire",
   "date": {
@@ -1065,6 +1092,60 @@
   ]
  },
  {
+  "id": "rev-p1-empire-6-life",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1903-07-30",
+   "precision": "day",
+   "time": "14:55"
+  },
+  "regionId": "r-4",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Съезд в мучном складе",
+  "context": "Хозяйка в Брюсселе подавала Ленину по утрам редиску и голландский сыр — он не ел; в Лондоне совсем перестал спать. На съезде — 43 делегата с решающим голосом и 14 с совещательным.",
+  "provenance": {
+   "sourceId": "krupskaya-1926",
+   "citationDetail": "с. 89–90, 97–98",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Брюссель",
+   "coord": {
+    "lat": 50.8503,
+    "lng": 4.3517
+   }
+  }
+ },
+ {
+  "id": "rev-1-japan-1-life",
+  "chapterId": "1-japan",
+  "date": {
+   "start": "1904-02-08",
+   "precision": "day",
+   "time": "23:00"
+  },
+  "regionId": "r-5",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Ночная атака японских миноносцев на эскадру в Порт-Артуре",
+  "context": "Офицеров тревога застала в постели, на балу, в театре и ресторанах; солдаты до следующего вечера сидели на позициях без патронов и горячей еды под ледяным ветром (Ножин, с. 4).",
+  "provenance": {
+   "sourceId": "nozhin-port-arthur-1908",
+   "citationDetail": "с. 3–4",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Порт-Артур, внешний рейд",
+   "coord": {
+    "lat": 38.79,
+    "lng": 121.26
+   }
+  }
+ },
+ {
   "id": "rev-voice-1-japan-1",
   "chapterId": "1-japan",
   "date": {
@@ -1168,6 +1249,33 @@
    "semenov-vladimir",
    "makarov"
   ]
+ },
+ {
+  "id": "rev-1-japan-3-life",
+  "chapterId": "1-japan",
+  "date": {
+   "start": "1904-04-13",
+   "precision": "day",
+   "time": "09:43"
+  },
+  "regionId": "r-5",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Гибель «Петропавловска» и адмирала Макарова",
+  "context": "В Петербурге в тот же день о гибели флагмана служат панихиду в Адмиралтейском соборе, а на Неве начинается ледоход — Дворцовый мост разведён (дневник, с. 149).",
+  "provenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 149 (записи 31 марта и 1 апреля ст. ст.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Внешний рейд Порт-Артура",
+   "coord": {
+    "lat": 38.77,
+    "lng": 121.28
+   }
+  }
  },
  {
   "id": "rev-voice-life-6",
@@ -1347,6 +1455,32 @@
   "people": [
    "nozhin"
   ]
+ },
+ {
+  "id": "rev-1-japan-4-life",
+  "chapterId": "1-japan",
+  "date": {
+   "start": "1905-01-02",
+   "precision": "day"
+  },
+  "regionId": "r-5",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Капитуляция Порт-Артура",
+  "context": "Цены осаждённой крепости по дневнику полковника Рашевского: курица 12 руб., гусь 20, яйцо 1 руб., фунт муки 1 руб., фунт конины ½ руб. (Ножин, с. 214; около 10 руб. — английский соверен, примечание там же).",
+  "provenance": {
+   "sourceId": "nozhin-port-arthur-1908",
+   "citationDetail": "с. 214, 331–333",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Порт-Артур",
+   "coord": {
+    "lat": 38.81,
+    "lng": 121.25
+   }
+  }
  },
  {
   "id": "rev-voice-k-20",
@@ -1592,6 +1726,33 @@
   ]
  },
  {
+  "id": "rev-1-japan-6-life",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-05-27",
+   "precision": "day",
+   "time": "13:49"
+  },
+  "regionId": "r-24",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Цусимское сражение",
+  "context": "Пока приходят «тяжёлые и противоречивые известия», в Царском Селе «погода была чудная, жаркая. Пили чай и обедали на балконе» (дневник, с. 216, 17 мая ст. ст.).",
+  "provenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 216 (записи 16–19 мая ст. ст.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Цусимский пролив",
+   "coord": {
+    "lat": 34.33,
+    "lng": 130.0
+   }
+  }
+ },
+ {
   "id": "rev-voice-k-12",
   "chapterId": "2-1905",
   "date": {
@@ -1767,6 +1928,32 @@
   ]
  },
  {
+  "id": "rev-1-japan-7-life",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-08-30",
+   "precision": "day"
+  },
+  "regionId": "r-6",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Витте в Портсмуте: мир с Японией",
+  "context": "Номер Витте в лучшей нью-йоркской гостинице стоил 380 руб. в день; официантами там служили студенты за 100 долларов («около 200 руб.») в месяц, а русские студенты, пишет Витте, живут на 10–20 руб. в месяц (с. 343–344, 351).",
+  "provenance": {
+   "sourceId": "witte-vosp-1923-t1",
+   "citationDetail": "с. 343–344, 348–351, 354",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Портсмут, Адмиралтейство",
+   "coord": {
+    "lat": 43.08,
+    "lng": -70.74
+   }
+  }
+ },
+ {
   "id": "rev-voice-g-11",
   "chapterId": "2-1905",
   "date": {
@@ -1839,6 +2026,58 @@
   ]
  },
  {
+  "id": "rev-2-1905-3-life",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-10-25",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Всероссийская стачка: встала Балтийская дорога",
+  "context": "«Для сообщения с Петербургом два раза в день начали ходить „Дозорный“ и „Разведчик“. Милые времена» — запись царя (дневник, с. 238).",
+  "provenance": {
+   "sourceId": "nicholas-diary-1991",
+   "citationDetail": "с. 238 (запись 12 октября ст. ст.)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петергоф",
+   "coord": {
+    "lat": 59.885,
+    "lng": 29.935
+   }
+  }
+ },
+ {
+  "id": "rev-2-1905-4-life",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-10-26",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Петербургский совет рабочих депутатов",
+  "context": "К концу ноября в Совете 562 депутата, из них 6 женщин; 351 — рабочие-металлисты, 57 — текстильщики, 32 — печатники (Троцкий, с. 225).",
+  "provenance": {
+   "sourceId": "trotsky-1905-1922",
+   "citationDetail": "с. 105, 225",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Технологический институт, Петербург",
+   "coord": {
+    "lat": 59.9165,
+    "lng": 30.3185
+   }
+  }
+ },
+ {
   "id": "rev-voice-2-1905-2",
   "chapterId": "2-1905",
   "date": {
@@ -1871,6 +2110,33 @@
    "nicholas-ii",
    "witte"
   ]
+ },
+ {
+  "id": "rev-2-1905-5-life",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-10-30",
+   "precision": "day",
+   "time": "17:00"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Манифест 17 октября",
+  "context": "18 октября на улицах Петербурга — трёхцветные флаги, с которых срывают синюю и белую полосы; над толпой у университета — синие студенческие фуражки и красные знамёна (Троцкий, с. 112).",
+  "provenance": {
+   "sourceId": "trotsky-1905-1922",
+   "citationDetail": "с. 111–112",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петергоф, Александрия",
+   "coord": {
+    "lat": 59.885,
+    "lng": 29.935
+   }
+  }
  },
  {
   "id": "rev-voice-2-1905-3",
@@ -1974,6 +2240,33 @@
   ]
  },
  {
+  "id": "rev-2-1905-6-life",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-12-30",
+   "precision": "day",
+   "time": "07:00"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Декабрьское вооружённое восстание: Пресня",
+  "context": "Баррикады строили всей Пресней: женщины выносили сани, дрова, ворота, рабочие рубили телеграфные и фонарные столбы — «стук топоров стоял во всей Пресне» (Троцкий, с. 220, со слов очевидцев).",
+  "provenance": {
+   "sourceId": "trotsky-1905-1922",
+   "citationDetail": "с. 220",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Пресня, Москва",
+   "coord": {
+    "lat": 55.757,
+    "lng": 37.556
+   }
+  }
+ },
+ {
   "id": "rev-voice-j-3",
   "chapterId": "2-1905",
   "date": {
@@ -2041,6 +2334,33 @@
   ]
  },
  {
+  "id": "rev-3-duma-1-life",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1906-05-10",
+   "precision": "day",
+   "time": "13:00"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Тронная речь в Зимнем и первый день I Думы",
+  "context": "Погода, по дневнику царя, «летняя и штиль»: семья идёт морем из Петергофа на пароходе «Петергоф» к крепости и Зимнему. Депутаты — «в рабочих блузах, рубашках-косоворотках», крестьяне «в самых разнообразных костюмах» (Коковцов, с. 173).",
+  "provenance": {
+   "sourceId": "kokovtsov-1933-t1",
+   "citationDetail": "с. 171–174",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург, Зимний дворец, Георгиевский зал",
+   "coord": {
+    "lat": 59.9399,
+    "lng": 30.3146
+   }
+  }
+ },
+ {
   "id": "rev-voice-3-duma-2",
   "chapterId": "3-duma",
   "date": {
@@ -2074,6 +2394,33 @@
   ]
  },
  {
+  "id": "rev-3-duma-2-life",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1906-07-22",
+   "precision": "day",
+   "time": "06:00"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Роспуск I Думы",
+  "context": "Деньги: заём апреля 1906 г., выпущенный по 88%, к роспуску Думы упал на Парижской бирже до 68% (Коковцов, с. 221).",
+  "provenance": {
+   "sourceId": "kokovtsov-1933-t1",
+   "citationDetail": "с. 218, 221",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург, Таврический дворец",
+   "coord": {
+    "lat": 59.9474,
+    "lng": 30.3768
+   }
+  }
+ },
+ {
   "id": "rev-3-duma-3-life",
   "chapterId": "3-duma",
   "date": {
@@ -2087,8 +2434,8 @@
   "headline": "Быт: Указ 9 ноября и путь за Урал",
   "context": "На переселенческих пунктах больших станций и пристаней порция скоромных или постных щей стоит 4 коп., детям до 3 лет молоко и белый хлеб — бесплатно; пароход от Омска до Павлодара — 3 р. 20 к. со взрослого (справочная книжка 1913 г., с. 17).",
   "provenance": {
-   "sourceId": "chernyshev-1911",
-   "citationDetail": "с. V; л. 9 копии",
+   "sourceId": "pereselenie-1913",
+   "citationDetail": "с. 17",
    "certainty": "V"
   },
   "place": {
@@ -2300,6 +2647,32 @@
    "bogrov",
    "stolypin"
   ]
+ },
+ {
+  "id": "rev-3-duma-5-life",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1911-09-14",
+   "precision": "day"
+  },
+  "regionId": "r-7",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Выстрел в Столыпина в Киевском городском театре",
+  "context": "Звук: после выстрелов занавес взвился, труппа запела «Народный гимн», зал ответил громовым «Ура» (Коковцов, с. 477).",
+  "provenance": {
+   "sourceId": "kokovtsov-1933-t1",
+   "citationDetail": "с. 475–477",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Киев, городской театр (опера)",
+   "coord": {
+    "lat": 50.4458,
+    "lng": 30.5133
+   }
+  }
  },
  {
   "id": "rev-voice-h-15",
@@ -2927,6 +3300,33 @@
   ]
  },
  {
+  "id": "rev-4-war-2-life",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-08-02",
+   "precision": "day",
+   "time": "15:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Манифест в Георгиевском зале и толпа на коленях",
+  "context": "В зале «пять или шесть тысяч» человек, двор в парадных мундирах, офицеры гарнизона — в походной форме; на площади — флаги, хоругви, иконы, портреты царя (Палеолог, с. 45–46).",
+  "provenance": {
+   "sourceId": "paleologue-1921-t1",
+   "citationDetail": "p. 45–46",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург, Зимний дворец и Дворцовая площадь",
+   "coord": {
+    "lat": 59.9399,
+    "lng": 30.3146
+   }
+  }
+ },
+ {
   "id": "rev-voice-l-2",
   "chapterId": "4-war",
   "date": {
@@ -3029,6 +3429,32 @@
   "people": [
    "bunin"
   ]
+ },
+ {
+  "id": "rev-4-war-5-life",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1915-09-05",
+   "precision": "day"
+  },
+  "regionId": "r-17",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Царь — Верховный главнокомандующий, Ставка в Могилёве",
+  "context": "Быт Ставки: офицера с вокзала везут на казённом автомобиле, вещи — на казённом грузовике; чины свиты живут в ближайших гостиницах (Лемке, с. 30).",
+  "provenance": {
+   "sourceId": "lemke-1920",
+   "citationDetail": "с. 30",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Могилёв, Ставка",
+   "coord": {
+    "lat": 53.8945,
+    "lng": 30.3326
+   }
+  }
  },
  {
   "id": "rev-voice-g-21",
@@ -3388,6 +3814,33 @@
   ]
  },
  {
+  "id": "rev-4-war-8-life",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1916-12-30",
+   "precision": "day",
+   "time": "00:45"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Ночь во дворце Юсупова на Мойке",
+  "context": "Погода: «Погода была мягкая, мороз не превышал 2°—3°, и порошил редкий мокроватый снег» (Пуришкевич, с. 62); шофёр, сняв, оставил внизу «доху, папаху и перчатки» (с. 69).",
+  "provenance": {
+   "sourceId": "purishkevich-1924",
+   "citationDetail": "с. 62, 69",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, дворец Юсуповых на Мойке",
+   "coord": {
+    "lat": 59.9295,
+    "lng": 30.299
+   }
+  }
+ },
+ {
   "id": "rev-voice-life-16",
   "chapterId": "5-february",
   "date": {
@@ -3456,6 +3909,32 @@
   "people": [
    "buchanan"
   ]
+ },
+ {
+  "id": "rev-5-february-1-life",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-08",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Женский день: бастуют текстильщицы Выборгской стороны",
+  "context": "Рабочие часами стояли в очередях у булочных и уходили ни с чем; вечером громили хлебные лавки, по Невскому впервые проскакал казачий разъезд (Бьюкенен, p. 58).",
+  "provenance": {
+   "sourceId": "buchanan-mission-2-1923",
+   "citationDetail": "p. 58",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Выборгская сторона",
+   "coord": {
+    "lat": 59.964,
+    "lng": 30.342
+   }
+  }
  },
  {
   "id": "rev-voice-life-17",
@@ -3559,6 +4038,60 @@
   ]
  },
  {
+  "id": "rev-5-february-2-life",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-12",
+   "precision": "day",
+   "time": "07:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Учебная команда Волынского полка отказывается выходить",
+  "context": "Накануне, 26 февраля: «Был морозный день, ясный… Ни одного трамвая… и ни одного извозчика»; «вот уже три дня в Петрограде не стало хлеба» (Шульгин, с. 98).",
+  "provenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 98",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, казармы Волынского полка",
+   "coord": {
+    "lat": 59.943,
+    "lng": 30.365
+   }
+  }
+ },
+ {
+  "id": "rev-5-february-3-life",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-12",
+   "precision": "day",
+   "time": "21:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Таврический дворец: Временный комитет Думы и Петроградский совет",
+  "context": "В кабинет Родзянко, «покрывая непрерывный рев человеческого моря», врываются медные звуки «Марсельезы» (Шульгин, с. 112).",
+  "provenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 112",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Таврический дворец",
+   "coord": {
+    "lat": 59.9481,
+    "lng": 30.3745
+   }
+  }
+ },
+ {
   "id": "rev-voice-5-february-4",
   "chapterId": "5-february",
   "date": {
@@ -3590,6 +4123,32 @@
   "people": [
    "sokolov-nd"
   ]
+ },
+ {
+  "id": "rev-5-february-4-life",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-14",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Приказ № 1",
+  "context": "Приказ отменял «вставание во фронт» и отдание чести вне службы, титулы «ваше превосходительство, благородие» и обращение к солдатам на «ты» (текст по № 3 «Известий Петроградского совета», Суханов, с. 199).",
+  "provenance": {
+   "sourceId": "sukhanov-zapiski-1-1919",
+   "citationDetail": "с. 198–199",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Таврический дворец",
+   "coord": {
+    "lat": 59.9481,
+    "lng": 30.3745
+   }
+  }
  },
  {
   "id": "rev-voice-5-february-3",
@@ -3693,6 +4252,60 @@
    "shulgin",
    "nicholas-ii"
   ]
+ },
+ {
+  "id": "rev-5-february-5-life",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-15",
+   "precision": "day",
+   "time": "22:00"
+  },
+  "regionId": "r-11",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Отречение Николая II в салон-вагоне во Пскове",
+  "context": "Шульгин мучился, что явился к государю «небритый, в смятом воротничке, в пиджаке»; Николай II вышел к ним «в серой черкесске» (Шульгин, с. 175).",
+  "provenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 175–182",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Псков, станция, императорский поезд",
+   "coord": {
+    "lat": 57.8128,
+    "lng": 28.3498
+   }
+  }
+ },
+ {
+  "id": "rev-5-february-6-life",
+  "chapterId": "5-february",
+  "date": {
+   "start": "1917-03-16",
+   "precision": "day",
+   "time": "12:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Михаил Александрович не принимает престол",
+  "context": "«День был морозный, солнечный»; трамваи стояли, открытым был один магазин — торговали цветами. Отказ дописывали в детской, «на школьных партах» (Шульгин, с. 193–194, 200).",
+  "provenance": {
+   "sourceId": "shulgin-dni-1925",
+   "citationDetail": "с. 193–200",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Миллионная ул., 12",
+   "coord": {
+    "lat": 59.9428,
+    "lng": 30.3217
+   }
+  }
  },
  {
   "id": "rev-voice-h-12",
@@ -4029,6 +4642,33 @@
   }
  },
  {
+  "id": "rev-6-train-2-life",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-04-16",
+   "precision": "day",
+   "time": "23:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Финляндский вокзал и броневик",
+  "context": "Ленин — «в круглой шляпе, с иззябшим лицом и — роскошным букетом в руках»; ночью у остальных броневиков погасили огни, улицу резал прожектор его машины (Суханов в передаче Троцкого, с. 329, 331).",
+  "provenance": {
+   "sourceId": "trotsky-history-1-1931",
+   "citationDetail": "с. 329–331",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Петроград, Финляндский вокзал",
+   "coord": {
+    "lat": 59.9558,
+    "lng": 30.3563
+   }
+  }
+ },
+ {
   "id": "rev-voice-6-train-2",
   "chapterId": "6-train",
   "date": {
@@ -4075,8 +4715,8 @@
   "headline": "Быт: Апрельские тезисы",
   "context": "Ленин занял дворец балерины Кшесинской; проезжая днём на острова, британский посол видел, как он или его сторонники говорят с балкона к толпе (Бьюкенен, p. 116).",
   "provenance": {
-   "sourceId": "lenin-works-2ed-t20-1932",
-   "citationDetail": "с. 87–89, 640, 718",
+   "sourceId": "buchanan-mission-2-1923",
+   "citationDetail": "p. 116",
    "certainty": "V"
   },
   "place": {
@@ -4161,6 +4801,59 @@
   "people": [
    "tyrkova-williams"
   ]
+ },
+ {
+  "id": "rev-6-train-4-life",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-07-16",
+   "precision": "day",
+   "time": "19:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Июльские дни",
+  "context": "Участник шествия заметил: нет больше «кокард чиновников, сияющих пуговиц студентов, шляп «сочувствующих дам»» — идут только рабочие и солдаты (Троцкий, т. 2, с. 33).",
+  "provenance": {
+   "sourceId": "trotsky-history-2-1933",
+   "citationDetail": "с. 32–33, 56–58, 87",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Сампсониевский проспект — Таврический дворец",
+   "coord": {
+    "lat": 59.9481,
+    "lng": 30.3745
+   }
+  }
+ },
+ {
+  "id": "rev-6-train-5-life",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-07-21",
+   "precision": "month"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Керенский во главе правительства",
+  "context": "Терещенко подвёл посла к окну: на площади у Зимнего стояли разоружённые солдаты Пулемётного полка — их отправляли на работы на Мурманскую дорогу (Бьюкенен, p. 158).",
+  "provenance": {
+   "sourceId": "buchanan-mission-2-1923",
+   "citationDetail": "p. 156–158",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Дворцовая площадь",
+   "coord": {
+    "lat": 59.9399,
+    "lng": 30.3146
+   }
+  }
  },
  {
   "id": "rev-voice-life-20",
@@ -4259,6 +4952,32 @@
    "kerensky",
    "chkheidze"
   ]
+ },
+ {
+  "id": "rev-6-train-7-life",
+  "chapterId": "6-train",
+  "date": {
+   "start": "1917-09-22",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Петроградский совет переходит к большевикам",
+  "context": "Новому большинству не досталось ничего: у Совета отняли газеты, кассу, автомобили, «включая пишущие машинки и чернильницы» — остались «голые стены» (Троцкий, т. 2, с. 338).",
+  "provenance": {
+   "sourceId": "trotsky-history-2-1933",
+   "citationDetail": "с. 328, 334–338, 383",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Смольный",
+   "coord": {
+    "lat": 59.949,
+    "lng": 30.396
+   }
+  }
  },
  {
   "id": "rev-voice-life-22",
@@ -4373,6 +5092,33 @@
   "later": true
  },
  {
+  "id": "rev-7-october-1-life",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-06",
+   "precision": "day",
+   "time": "12:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Военно-революционный комитет берёт гарнизон в свои руки",
+  "context": "Гиппиус, 24 октября: на улице «тишь и темь», электричество гаснет, а «ни свечей, ни керосина нет».",
+  "provenance": {
+   "sourceId": "gippius-1929",
+   "citationDetail": "с. 209, 210",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смольный, Петроград",
+   "coord": {
+    "lat": 59.9486,
+    "lng": 30.3955
+   }
+  }
+ },
+ {
   "id": "rev-voice-7-october-1",
   "chapterId": "7-october",
   "date": {
@@ -4420,15 +5166,69 @@
   "headline": "Быт: «Временное правительство низложено»",
   "context": "Троцкий: рабочий красной гвардии — винтовка, штык над кепкой, ремень поверх штатского пальто; от свежих листовок «пахло свежей краской».",
   "provenance": {
-   "sourceId": "decrees-1",
-   "citationDetail": "л. 21 копии (обращение «К гражданам России!»), с. 5–6 соседние",
-   "certainty": "S"
+   "sourceId": "trotsky-history-2-2",
+   "citationDetail": "с. 254, 258",
+   "certainty": "V"
   },
   "place": {
    "name": "Петроград",
    "coord": {
     "lat": 59.9343,
     "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "rev-7-october-3-life",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-07",
+   "precision": "day",
+   "time": "22:00"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: «Аврора» и пушки Петропавловки",
+  "context": "Гиппиус слышала орудия у себя на Сергиевской: «Была сильная стрельба из тяжёлых орудий, слышная здесь». В 10 вечера у неё «электричество только что зажглось».",
+  "provenance": {
+   "sourceId": "gippius-1929",
+   "citationDetail": "с. 214",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Нева у Николаевского моста",
+   "coord": {
+    "lat": 59.9348,
+    "lng": 30.2899
+   }
+  }
+ },
+ {
+  "id": "rev-7-october-4-life",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-07",
+   "precision": "day",
+   "time": "22:40"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Открывается II Всероссийский съезд Советов",
+  "context": "Рид: над залом облако папиросного дыма; с трибуны просят «Не курите, товарищи!» — и весь зал подхватывает и курит дальше. Обед в столовой Смольного — талон за 2 рубля, чай в жестяной кружке — 5 копеек.",
+  "provenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 33, 87",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смольный, актовый зал",
+   "coord": {
+    "lat": 59.9486,
+    "lng": 30.3955
    }
   }
  },
@@ -4646,6 +5446,60 @@
   "people": [
    "reed"
   ]
+ },
+ {
+  "id": "rev-7-october-5-life",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-08",
+   "precision": "day",
+   "time": "02:10"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Зимний взят, министры арестованы",
+  "context": "Рид: на длинном столе под зелёным сукном — перья, чернила и черновики воззваний; двое солдат срезают испанскую кожу с кресел — «на сапоги»; старые лакеи в синих с красным и золотом ливреях.",
+  "provenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 100–103",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Зимний дворец",
+   "coord": {
+    "lat": 59.9398,
+    "lng": 30.3146
+   }
+  }
+ },
+ {
+  "id": "rev-7-october-6-life",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-08",
+   "precision": "day",
+   "time": "22:35"
+  },
+  "regionId": "petrograd",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Декрет о мире, Декрет о земле, Совнарком",
+  "context": "Рид: Ленин в поношенном костюме, брюки ему слишком длинны; после голосования зал встаёт и поёт «Интернационал», старый седой солдат плачет как ребёнок.",
+  "provenance": {
+   "sourceId": "reed-1919",
+   "citationDetail": "с. 125–126, 132, 137",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смольный, актовый зал",
+   "coord": {
+    "lat": 59.9486,
+    "lng": 30.3955
+   }
+  }
  },
  {
   "id": "rev-voice-h-7",
@@ -5015,9 +5869,9 @@
   "headline": "Быт: Учредительное собрание: один день и одна ночь",
   "context": "Тыркова-Вильямс: солдаты и матросы ходят по дворцу и по залу заседаний в шапках, с винтовками и с папиросами в зубах, сидят на хорах и в проходах между скамьями.",
   "provenance": {
-   "sourceId": "decrees-1",
-   "citationDetail": "с. 323, 336",
-   "certainty": "S"
+   "sourceId": "tyrkova-1919",
+   "citationDetail": "с. 349–352, 360",
+   "certainty": "V"
   },
   "place": {
    "name": "Таврический дворец",
@@ -5199,9 +6053,9 @@
   "headline": "Быт: Бухарин и «левые коммунисты» против мира",
   "context": "Немецкий ультиматум давал 48 часов на ответ и трое суток на подписание; Троцкий в ЦК считал, что 48 часов истекают «до завтра 7 час. утра».",
   "provenance": {
-   "sourceId": "protocols-cc-1929",
-   "citationDetail": "с. 247–248, 255, 257–258",
-   "certainty": "S"
+   "sourceId": "trotsky-mylife-2",
+   "citationDetail": "с. 110, 115",
+   "certainty": "V"
   },
   "place": {
    "name": "Смольный, Петроград",
@@ -5260,8 +6114,8 @@
   "headline": "Быт: Брестский мир подписан",
   "context": "Сокольников: подписать хотели уже 2 марта, но немцы сослались на то, что оригиналы окончательного текста ещё не отлитографированы.",
   "provenance": {
-   "sourceId": "brest-texts-1918",
-   "citationDetail": "с. 13, 15–16, 21",
+   "sourceId": "sokolnikov-1920",
+   "citationDetail": "л. 21–23 копии",
    "certainty": "V"
   },
   "place": {
@@ -5287,9 +6141,9 @@
   "headline": "Быт: Правительство уезжает в Москву",
   "context": "Троцкий уезжал позже; железнодорожная администрация продержала его на вокзале «несколько лишних часов: саботаж свёртывался, но ещё был силён».",
   "provenance": {
-   "sourceId": "decrees-1",
-   "citationDetail": "с. 536, 578",
-   "certainty": "S"
+   "sourceId": "trotsky-mylife-2",
+   "citationDetail": "с. 73–74",
+   "certainty": "V"
   },
   "place": {
    "name": "Москва, Кремль",
@@ -5543,6 +6397,59 @@
   ]
  },
  {
+  "id": "rev-9-yekaterinburg-1-life",
+  "chapterId": "9-yekaterinburg",
+  "date": {
+   "start": "1918-04-26",
+   "precision": "day",
+   "time": "03:30"
+  },
+  "regionId": "r-14",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Комиссар Яковлев увозит Николая II, Александру Фёдоровну и…",
+  "context": "С весны 1918 г. семье разрешили тратить не больше 600 рублей в месяц на человека; со стола исчезли кофе, сливки, масло, не хватало сахара (Соколов, с. 38). Царь сел в кошеву в одной шинели — Яковлев велел положить под сиденье его плащ (с. 49–50).",
+  "provenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 38",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Тобольск, губернаторский дом",
+   "coord": {
+    "lat": 58.196,
+    "lng": 68.256
+   }
+  }
+ },
+ {
+  "id": "rev-9-yekaterinburg-2-life",
+  "chapterId": "9-yekaterinburg",
+  "date": {
+   "start": "1918-04-30",
+   "precision": "day"
+  },
+  "regionId": "r-15",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Узников принимают в Екатеринбурге; дом Ипатьева становится…",
+  "context": "Дом обнесли двумя дощатыми заборами, по углам будки часовых. В саду — тополя, берёзы, липы, одна ель, кусты жёлтой акации и сирени. Около полудня семья выходила гулять на 30–40 минут (Соколов, с. 117–120).",
+  "provenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 117–120",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Екатеринбург, дом Ипатьева",
+   "coord": {
+    "lat": 56.8443,
+    "lng": 60.6089
+   }
+  }
+ },
+ {
   "id": "rev-voice-life-28",
   "chapterId": "9-yekaterinburg",
   "date": {
@@ -5687,6 +6594,32 @@
   ]
  },
  {
+  "id": "rev-9-yekaterinburg-4-life",
+  "chapterId": "9-yekaterinburg",
+  "date": {
+   "start": "1918-07-17",
+   "precision": "day"
+  },
+  "regionId": "r-15",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Ночь на 17 июля 1918 г.: расстрел царской семьи и приближённых…",
+  "context": "Комната нижнего этажа — 7 аршин 8 вершков на 6 аршин 4 вершка (около 5,3 × 4,4 м), одно окно с двойными рамами и толстой железной решёткой снаружи — в Вознесенский переулок (Соколов, с. 118).",
+  "provenance": {
+   "sourceId": "sokolov-1925",
+   "citationDetail": "с. 118",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Екатеринбург, дом Ипатьева, нижний этаж",
+   "coord": {
+    "lat": 56.8443,
+    "lng": 60.6089
+   }
+  }
+ },
+ {
   "id": "rev-voice-j-1",
   "chapterId": "9-yekaterinburg",
   "date": {
@@ -5785,6 +6718,32 @@
   "people": [
    "trotsky"
   ]
+ },
+ {
+  "id": "rev-e1-after-1-life",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-08-08",
+   "precision": "day"
+  },
+  "regionId": "r-16",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "record",
+  "headline": "Быт: Поезд председателя Реввоенсовета уходит на Восточный фронт, под…",
+  "context": "«Все носили кожанное обмундирование»; на левом рукаве — крупный металлический знак, выделанный на Монетном дворе. Поезд был так тяжёл, что шёл с двумя паровозами (Троцкий, с. 143, 150).",
+  "provenance": {
+   "sourceId": "trotsky-my-life-2-1930",
+   "citationDetail": "с. 125, 143, 150",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Свияжск",
+   "coord": {
+    "lat": 55.7735,
+    "lng": 48.66
+   }
+  }
  },
  {
   "id": "rev-voice-g-16",
@@ -6046,12 +7005,12 @@
   "lens": "everyday",
   "kind": "context",
   "form": "record",
-  "headline": "Быт: Декрет о продразвёрстке: государство — единственный заготовитель ",
+  "headline": "Быт: Декрет о продразвёрстке: государство — единственный…",
   "context": "«Покупатель может получать хлеб лишь за какие-либо натуральные продукты, как одежда, материя, посуда, мебель»; растущее обесценивание денег «есть в сущности их стихийное аннулирование» («Азбука коммунизма», с. 266).",
   "provenance": {
-   "sourceId": "genkina-1969",
-   "citationDetail": "с. 21, 23–24",
-   "certainty": "S"
+   "sourceId": "abc-communism-1920",
+   "citationDetail": "с. 266",
+   "certainty": "V"
   },
   "place": {
    "name": "Москва",
@@ -6166,12 +7125,12 @@
   "lens": "everyday",
   "kind": "context",
   "form": "record",
-  "headline": "Быт: X съезд РКП(б): замена развёрстки натуральным налогом — начало НЭ",
+  "headline": "Быт: X съезд РКП(б): замена развёрстки натуральным налогом — начало…",
   "context": "Весной 1921 г. главное топливо — дрова — возили на крестьянских лошадях, и разорение деревни било по транспорту и промышленности (Ленин, англ. изд., p. 20).",
   "provenance": {
-   "sourceId": "genkina-1969",
-   "citationDetail": "с. 89, 95",
-   "certainty": "S"
+   "sourceId": "new-policies-1921",
+   "citationDetail": "p. 20, 22, 25, 54",
+   "certainty": "V"
   },
   "place": {
    "name": "Москва, Кремль",
@@ -6322,7 +7281,7 @@
   "lens": "everyday",
   "kind": "context",
   "form": "record",
-  "headline": "Быт: I съезд Советов СССР утверждает Декларацию и Договор об образован",
+  "headline": "Быт: I съезд Советов СССР утверждает Декларацию и Договор об…",
   "context": "Стенограмма съезда вышла в том же 1922 г. тиражом 2600 экземпляров; почётным председателем съезда избран Ленин, и съезд послал ему приветствие (с. 4; оборот титула).",
   "provenance": {
    "sourceId": "ussr-congress-1922",

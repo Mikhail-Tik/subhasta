@@ -473,7 +473,9 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     const kind = sources.get(n.provenance.sourceId)?.sourceType;
     /* a work of art or a building may be described by scholarship where the museum's own record could not be read; a text may not */
     const scholarlyRecordOfAThing = n.kind === 'reflection' && (kind === 'academic_monograph' || kind === 'encyclopedia') && !!n.artworkId && !n.excerpt;
-    if (kind && !FITS[n.kind]!.includes(kind) && !scholarlyRecordOfAThing) err(`${at}: роду свидетельства «${n.kind}» не отвечает род источника «${kind}»`);
+    /* a detail of daily life read in a memoir (who ate what, what it cost): background that counts for no rule, and its provenance says it is a memoir */
+    const everydayFromAMemoir = n.kind === 'context' && n.lens === 'everyday' && kind === 'memoir';
+    if (kind && !FITS[n.kind]!.includes(kind) && !scholarlyRecordOfAThing && !everydayFromAMemoir) err(`${at}: роду свидетельства «${n.kind}» не отвечает род источника «${kind}»`);
     /* a date is a span: a year or a month counts as a whole, so «1812 год» stands near every chapter of that year */
     const w = span.get(n.chapterId)!, y = n.date.start.slice(0, 4), m = n.date.start.slice(5, 7);
     const lastOfMonth = (iso: string): string => { const d = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7), 0)); return d.toISOString().slice(0, 10); };
