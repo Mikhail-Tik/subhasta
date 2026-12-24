@@ -126,7 +126,7 @@ const STIR = 21, HEARD = 15;
 const REACH = 2.2, CLOSE = 1.05, DRAWN = 0.42;
 
 export function buildCompany(data: Peopled, given: readonly Soul[], makes: readonly Make[], o: { cold: boolean; spaceOf(s: Soul): string | null }): Company {
-  const souls = given.map((s) => ({ ...s })), living = data.people ?? [], open = new Map(data.spaces.map((s) => [s.id, s.kind !== 'interior']));
+  const souls = given.map((s) => ({ ...s })), living = data.people ?? [], rooms = data.spaces ?? [], open = new Map(rooms.map((s) => [s.id, s.kind !== 'interior']));
   const spaces = souls.map(o.spaceOf), heard = new Map<string | null, number[]>();
   spaces.forEach((s, i) => { const l = heard.get(s); if (l) l.push(i); else heard.set(s, [i]); });
   const to = (s: Soul, x: number, z: number): number => turnTo(s.turn, Math.atan2(s.x - x, s.z - z));
@@ -191,7 +191,7 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
     const near = round(s, space);
     const acts = near.flatMap(({ q, far }) => (q.does ?? []).filter((w) => far < (TAKEN[w.act]?.near ?? 10)).map((w) => ({ act: w.act, q, at: w.at, far })));
     const seen = before(near);
-    const grave = acts.some((a) => GRAVE.has(a.act)), trade = acts.some((a) => TRADE.has(a.act)), floor = data.spaces.find((q) => q.id === space)?.floor ?? 0, deep = s.sit ? floor - s.y : 0, sunk = deep > 0.25 && deep < 0.6, knees = sunk && (deep > 0.39 || near.some(({ q, far }) => far < 16 && kneeling.includes(q)));
+    const grave = acts.some((a) => GRAVE.has(a.act)), trade = acts.some((a) => TRADE.has(a.act)), floor = rooms.find((q) => q.id === space)?.floor ?? 0, deep = s.sit ? floor - s.y : 0, sunk = deep > 0.25 && deep < 0.6, knees = sunk && (deep > 0.39 || near.some(({ q, far }) => far < 16 && kneeling.includes(q)));
     const group = groupOf[i]!;
     group.talk = Math.max(group.talk, knees ? 0 : (trade ? 0.8 : grave ? 0.3 : seen ? 0.42 : 0.68) * (ranked[i] ? 0.35 : 1));
     /* each act once, after the nearest who does it */
