@@ -559,7 +559,10 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   /* P-8: more columns round the head, and twice as many over the face as over the back (as the head's own skin has them), so that
      the line at the brow, the temples and before the ears runs without steps */
   const hairTurn = (u: number): number => { const a = u * 2; return a < 1 ? 0.5 + a * 0.5 + 0.052 * Math.sin(a * TAU) : (a - 1) * 0.5; };
+  /* H-22: the hair closes over the top of the head: seen from above once a hat is off */
+  const over = headAt(0.114, 0, 1, face, thick * 0.8), under = headAt(0.114, 0, -1, face, thick * 0.8), whorl: P3 = [0, over[1] + 0.7 * thick + 0.0015, (over[2] + under[2]) / 2];
   const out = [surface(fine ? 60 : 44, fine ? 16 : 11, (u, v) => {
+    if (v >= 1 && !crown) return whorl;
     const t = hairTurn(u), [c, s] = round(t), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * v ** 1.45 : hi - 0.003 * (1 - v);
     /* thick on the crown, thinning to nothing at its lines; where there is no hair the surface lies under the skin */
     /* P-8: the hair comes out of the skin over a wider band, so that its edge lies close to the skin and is not a cliff */
@@ -746,6 +749,21 @@ export function bowler(): THREE.BufferGeometry[] {
   const crown = surface(26, 9, (u, v) => { const [c, s] = round(u), a = clamp01((v - 0.25) / 0.75) * Math.PI / 2, r = v < 0.25 ? 1 : Math.cos(a) ** 0.62 + 0.002, y = v < 0.25 ? v * 0.16 : 0.04 + 0.085 * Math.sin(a); return [c * 0.096 * r, y, 0.004 + s * 0.114 * r]; });
   const brim = surface(30, 5, (u, v) => { const [c, s] = round(u), k = v <= 0.5 ? v * 2 : 2 - v * 2, out = 0.045 * k; return [c * (0.093 + out), 0.002 + 0.02 * k * k * Math.abs(c) - 0.006 * k * Math.abs(s) + (v > 0.5 ? -0.004 : 0.004), 0.004 + s * (0.11 + out)]; });
   const ribbon = surface(26, 2, (u, v) => { const [c, s] = round(u); return [c * 0.0985, 0.004 + 0.026 * v, 0.004 + s * 0.1165]; });
+  return [crown, brim, ribbon];
+}
+
+/** A top hat (H-22): an oval crown drawn in at the waist and flaring to a flat top with a soft edge, a brim curled up at the sides and dipping in
+ *  front and behind, a ribbon. `tall` the crown's height (m), `flare` how much broader the top is than the waist, `worn` dents of an old one. */
+export function topHat(tall: number, flare: number, worn: number, seed: number): THREE.BufferGeometry[] {
+  const dent = (u: number, y: number): number => 1 - 0.05 * worn * (0.5 + 0.5 * Math.sin(u * 13 + seed)) * Math.sin(y * 40 + seed * 2 + u * 9);
+  const crown = surface(30, 14, (u, v) => {
+    const [c, s] = round(u), side = v < 0.72, t = side ? v / 0.72 : 1, w = 1 - 0.05 * Math.sin(Math.min(1, t * 1.5) * Math.PI / 1.5) + flare * t * t, a = side ? 0 : (v - 0.72) / 0.28;
+    const edge = a < 0.3 ? 1 - 0.05 * (1 - Math.cos(a / 0.3 * Math.PI / 2)) : 0.95 * (1 - (a - 0.3) / 0.7) + 0.001, y = side ? tall * t * 0.965 : a < 0.3 ? tall * (0.965 + 0.035 * Math.sin(a / 0.3 * Math.PI / 2)) : tall * (1 - 0.012 * (a - 0.3));
+    const k = w * edge * dent(u * TAU, y);
+    return [c * 0.096 * k, y, 0.004 + s * 0.114 * k];
+  });
+  const brim = surface(34, 6, (u, v) => { const [c, s] = round(u), k = v <= 0.5 ? v * 2 : 2 - v * 2, out = 0.05 * k; return [c * (0.093 + out), 0.002 + 0.034 * k * k * c * c - 0.012 * k * s * s + (v > 0.5 ? -0.0035 : 0.0035), 0.004 + s * (0.11 + out)]; });
+  const ribbon = surface(28, 2, (u, v) => { const [c, s] = round(u); return [c * 0.0985, 0.004 + 0.03 * v, 0.004 + s * 0.1165]; });
   return [crown, brim, ribbon];
 }
 
