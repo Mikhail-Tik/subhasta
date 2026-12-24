@@ -588,7 +588,7 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   let halted = false, lastT = -1;
   const meshes: (THREE.InstancedMesh | THREE.BatchedMesh)[] = [];
   let triangles = 0, animated = false;
-  /* 2.22: the furniture of a house in one batched draw (furniture.ts) */
+  /* 2.23: the furniture of a house in one batched draw (furniture.ts) */
   const furniture = [...byKind].filter(([k]) => F.FURNITURE.has(k)).flatMap(([kind, list]) => list.map((e) => ({ kind, ...e })));
   for (const k of F.FURNITURE) byKind.delete(k as Thing);
   const batch = F.buildFurniture(furniture, (k) => CLUTTER[k as Thing](), (at) => 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3));
