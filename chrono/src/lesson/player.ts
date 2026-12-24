@@ -285,6 +285,10 @@ export class LessonPlayer {
     if (this.viewWant && key && !this.free) { const v = readView(this.viewWant); if (!v || this.host.see(v)) this.viewWant = ''; }
     /* the thing comes after the view: its card brings the eye to it, so a view given after it would take the eye away again */
     if (this.handWant && !this.viewWant && key && !this.free) { const h = readHand(this.handWant); if (!h || this.host.showHand(h)) this.handWant = ''; }
+    /* the stop come in full — its place, the world as the teacher wants it, the recorded view and thing: read by the page's walk
+       and by the smoothness check (tools/smooth.mjs --lesson); the teacher sees it as the place itself */
+    this.element.dataset.stop = String(this.index);
+    this.element.dataset.ready = key && !this.viewWant && !this.handWant && (this.applied || held === null || this.free) ? '1' : '';
     const now = held ?? null;
     this.worldB.disabled = now === null;
     this.worldB.textContent = now === null ? 'Мир' : now ? '▶ Пустить мир' : '❚❚ Остановить мир';

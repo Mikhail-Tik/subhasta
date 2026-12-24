@@ -47,6 +47,7 @@ const url = `${origin}/chrono/index.html`;
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const phone = process.argv.includes('--phone');
 const size = (phone ? '390x844' : arg('--size', '1920x1080')).split('x').map(Number);
+const lessonOnly = process.argv.includes('--lesson');
 const out = arg('--out', ''), against = arg('--against', ''), profile = arg('--profile', '');   // --profile <words|words>: a CPU profile of the paths whose name holds any of them
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -95,6 +96,7 @@ const r1 = (x) => Math.round(x * 10) / 10;
 const results = {};
 /** One path: what `fn` does, timed from its start to its end. */
 const path = async (name, fn) => {
+  if (lessonOnly && !name.startsWith('lesson ')) return;   // --lesson: the lesson's paths alone (tools/smooth-lesson.mjs)
   const cdp = profile && profile.split('|').some((w) => name.includes(w)) ? await page.context().newCDPSession(page) : null;
   if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start'); }
   const from = await page.evaluate(() => window.__smooth.mark());
@@ -157,6 +159,7 @@ await page.goto(url, { waitUntil: 'load' });
 await until(() => !!window.__chrono?.firstFrame);
 await settle(8000);   // the first screen's parts and the globe's relief, read after the first frame, come in
 console.log(`smoothness at ${size.join('×')}${phone ? ' (phone, 3× pixels, touch)' : ''}; the browser draws in software here`);
+if (lessonOnly) await (await import('./smooth-lesson.mjs')).lessonPaths({ page, path, settle, url, phone, arg });
 await path('globe, still', () => settle(4000));
 await path('globe, spun', async () => { await drag(size[0] * 0.3, 0, 30, 3000); await drag(-size[0] * 0.3, size[1] * 0.05, 30, 3000); await settle(800); });
 await path('globe, zoomed in and out', async () => {
