@@ -3,7 +3,7 @@
    score of persons, each with a face, hair and a hat of its own, is made by the same tailor as the living; a coat's shade, a height, the
    breadth of a face differ again from one to the next, and no two of one make stand side by side.
    Near the eye a person is drawn in full, a little farther with half the sides, beyond that as a plain form in the same colours: one draw
-   for the first two, one for the third, one for the shade under the feet. They breathe, shift their weight, turn their heads, fold their
+   for the first two, two for the plain ones, one for the shade under the feet. They breathe, shift their weight, turn their heads, fold their
    hands: everything is a function of the scene's second and of where the eye is. */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -12,7 +12,7 @@ import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, clothColor, clothNormal, clothPar
 import { atDetail } from './figure';
 import { LEG } from './gait';
 import { likenessOf } from './likeness';
-import { buildFigure, DRESSES, SEAT, WOMEN } from './people';
+import { buildFigure, CAM_CLEAR, DRESSES, SEAT, WOMEN, type DressSpec } from './people';
 
 const D2R = Math.PI / 180;
 /** a fixed scatter in [0, 1) over the ground */
@@ -25,10 +25,11 @@ const SQUARE = 0.5;
 
 /* ———— who stands there ———— */
 
-/** one of the crowd: feet, turn (rad), height over 1.7 m, whether seated, the person it is made as */
-export interface Soul { x: number; y: number; z: number; turn: number; tall: number; sit: boolean; make: number }
-/** a person of the crowd: dressed as one of the living, a hat of the season */
-export interface Make { figure: Figure; hat?: 'papakha' }
+/** one of the crowd: feet, turn (rad), height over 1.7 m, whether seated, the person it is made as; the cloth of its coat, where that is not
+ *  the person's own, and which of the scarfs it wears */
+export interface Soul { x: number; y: number; z: number; turn: number; tall: number; sit: boolean; make: number; coat?: number; scarf?: number }
+/** a person of the crowd: dressed as one of the living, a hat of the season, boots for some; of `town`, whose every coat is of its own cloth */
+export interface Make { figure: Figure; over?: Partial<DressSpec>; town: boolean }
 
 export type Peopled = Pick<RoomScene, 'id' | 'spaces' | 'people' | 'clutter' | 'date' | 'lat' | 'lng'>;
 /** the smallest space of the scene a point lies in */
@@ -41,13 +42,19 @@ const spaceAt = (spaces: RoomScene['spaces'], x: number, y: number, z: number): 
   }
   return best;
 };
-/** whom a crowd may take after: the nameless, not a priest at the altar, not one under arms */
-const plain = (f: Figure): boolean => !likenessOf(f.id) && !f.dress.endsWith('clergy') && !DRESSES[f.dress].extras.some((e) => e === 'musket' || e === 'spear');
+/** whom a crowd may take after: the nameless, not a child, not a priest at the altar, not one under arms */
+const plain = (f: Figure): boolean => !likenessOf(f.id) && (f.height ?? 1.7) > 1.565 && !f.dress.endsWith('clergy') && !DRESSES[f.dress].extras.some((e) => e === 'musket' || e === 'spear');
 /** the cloths of a town crowd (B-35): field grey, black, dark brown, navy, a worker's dark wool, brown, a bottle green */
 const CLOTHS = [0x6b6a5c, 0x2c2b2a, 0x4a3a2e, 0x2a3040, 0x55524a, 0x3e3a36, 0x5e4632, 0x36423a];
+/** and of the women's dresses out of doors: madder, indigo, grey, olive, drab, plum */
+const STUFFS = [0x6a3f38, 0x35445e, 0x6e6a62, 0x55543f, 0x7d6d57, 0x40353f, 0x2c2a2e, 0x4b5753];
+/** the scarfs: bleached linen, madder, ochre, grey wool, dark blue, brown, black */
+const SCARFS = [0xcfc8b8, 0x8a3a30, 0xa07c42, 0x77736c, 0x343f58, 0x5e4736, 0x29272a];
+/** a town coat as the tailor makes it, before it is dyed */
+const GREY = 0x8a8a8a;
 /** the frost of a Russian winter: a part of the men of the people and of the soldiers wear a papakha */
 const furry = (data: Peopled): boolean => { const m = +(/-(\d\d)-/.exec(data.date)?.[1] ?? 6); return (m > 10 || m < 4) && data.lat > 50 && data.lng > 20; };
-const SERVES = new Set<Dress>(['greatcoat-1917', 'sailor-1917', 'sailor-19c', 'navy-officer-19c']), FURRED = new Set<Dress>(['greatcoat-1917', 'peasant-19c', 'worker-1917']);
+const SERVES = new Set<Dress>(['greatcoat-1917', 'sailor-1917', 'sailor-19c', 'navy-officer-19c']), GENTRY = new Set<Dress>(['gown-19c', 'frockcoat-19c']), FURRED = new Set<Dress>(['greatcoat-1917', 'peasant-19c', 'worker-1917']);
 
 /** The crowd of a scene: everyone's place, and the persons they are made as. */
 const known = new WeakMap<object, { souls: Soul[]; makes: Make[] }>();
@@ -59,28 +66,33 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
     if (c.kind !== 'stander' && c.kind !== 'sitter') continue;
     for (const [x, z, turn = 0, y = 0] of c.at) {
       const here = spaceAt(data.spaces, x, y + 1, z), far = (f: Figure): number => Math.hypot(f.at[0] - x, f.at[1] - z) + (f.space === here ? 0 : 60);
-      /* one of the eight nearest, those of the same room first; a uniform among townsfolk is on duty there, not one of the crowd */
-      const near = living.map((f) => ({ f, d: far(f) })).sort((a, b) => a.d - b.d).slice(0, 8), arms = near.filter((q) => SERVES.has(q.f.dress)).length * 2 >= near.length ? 1 : 0.25;
-      let draw = lot(x, z, 1) * near.reduce((a, q) => a + (SERVES.has(q.f.dress) ? arms : 1), 0);
-      const like = near.find((q) => (draw -= SERVES.has(q.f.dress) ? arms : 1) <= 0)?.f;
+      /* one of the eight nearest, those of the same room first; a uniform or a gentleman among the people is there for a reason of his own
+         and seldom one of the crowd; nobody sits down in a crinoline */
+      const near = living.map((f) => ({ f, d: far(f) })).sort((a, b) => a.d - b.d).slice(0, 8), few = [SERVES, GENTRY].map((s) => (near.filter((q) => s.has(q.f.dress)).length * 2 >= near.length ? 1 : 0.25));
+      const part = (f: Figure): number => (c.kind === 'sitter' && f.dress === 'gown-19c' ? 0 : SERVES.has(f.dress) ? few[0]! : GENTRY.has(f.dress) ? few[1]! : 1);
+      let draw = lot(x, z, 1) * near.reduce((a, q) => a + part(q.f), 0);
+      const like = near.find((q) => part(q.f) > 0 && (draw -= part(q.f)) <= 0)?.f;
       after.push(like ?? { id: 'one', space: here ?? '', dress: 'suit-1917', pose: 'stand', at: [x, z], note: c.note });
       souls.push({ x, y, z, turn: turn * D2R, tall: (c.scale ?? 1) * (0.945 + 0.095 * lot(x, z, 2)) * (WOMEN.has(after.at(-1)!.dress) ? 0.95 : 1), sit: c.kind === 'sitter', make: 0 });
     }
   }
-  /* the persons are shared out among the dresses by how many wear them, two of each at the least */
-  const wear = new Map<Dress, number[]>();
-  after.forEach((f, i) => wear.set(f.dress, [...(wear.get(f.dress) ?? []), i]));
+  /* the persons are shared out among the dresses of each place by how many wear them, two of each at the least */
+  const wear = new Map<string, number[]>();
+  after.forEach((f, i) => { const k = `${f.space} ${f.dress}`, l = wear.get(k); if (l) l.push(i); else wear.set(k, [i]); });
   const total = Math.min(MAKES, souls.length), roots = [...wear.values()].reduce((a, l) => a + Math.sqrt(l.length), 0), makes: Make[] = [], cold = furry(data);
   const beside = new Map<string, Soul[]>(), cell = (x: number, z: number): string => `${Math.floor(x / 2)},${Math.floor(z / 2)}`;
-  for (const [dress, list] of [...wear].sort((a, b) => b[1].length - a[1].length)) {
+  for (const list of [...wear.values()].sort((a, b) => b.length - a.length)) {
+    const { dress, space } = after[list[0]!]!, woman = WOMEN.has(dress), open = data.spaces.find((s) => s.id === space)?.kind !== 'interior', town = !SERVES.has(dress) && (open || !woman);
     const n = Math.min(list.length, Math.max(2, Math.round((total * Math.sqrt(list.length)) / roots))), first = makes.length, models = [...new Set(list.map((i) => after[i]!))];
     for (let k = 0; k < n; k++) {
       const of = models[k % models.length]!, shade = 0.86 + 0.3 * lot(first + k, 3, 5), [outer, under, accent] = of.palette ?? DRESSES[dress].palette;
-      const tint = (c: number, m: number): number => new THREE.Color(c).multiplyScalar(m).getHex(), town = !SERVES.has(dress) && !WOMEN.has(dress) && k % 3 > 0;
-      /* two townsmen of three have a coat of some other cloth than the living man's */
-      const cloth = town ? new THREE.Color(outer).lerp(new THREE.Color(CLOTHS[Math.floor(lot(first + k, 7, 5) * CLOTHS.length)]!), 0.72).getHex() : outer;
-      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${k}`, pose: 'stand', height: 1.7, path: undefined, holds: undefined, palette: [tint(cloth, k < models.length ? 1 : shade), tint(under, 0.8 + 0.4 * lot(first + k, 4, 5)), accent] },
-        ...(cold && FURRED.has(dress) && k % 5 < 2 ? { hat: 'papakha' as const } : {}) });
+      const tint = (c: number, m: number): number => new THREE.Color(c).multiplyScalar(m).getHex(), d = DRESSES[dress];
+      /* white drawers are for the field: in a crowd three men of four wear dark trousers over them, and every other peasant boots */
+      const legs = new THREE.Color(under), pale = town && d.thigh === 'under' && d.sleeve !== 'under' && legs.g > 0.2 && (first + k) % 4 > 0, boots = d.shin === 'light' && town && k % 2 > 0, over: Partial<DressSpec> = {
+        ...(cold && FURRED.has(dress) && k % 5 < 2 ? { hat: 'papakha' as const } : {}), ...(boots ? { shin: 'dark' as const, extras: [...d.extras, 'boots' as const] } : {}) };
+      if (pale) legs.lerp(new THREE.Color(0x46444a), 0.85);
+      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, holds: undefined, palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), accent] }, town,
+        ...(Object.keys(over).length ? { over } : {}) });
     }
     for (const i of list) {
       /* of the persons in this dress, the one whose like stands farthest off */
@@ -91,6 +103,12 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
         if (d > room) { room = d; best = m; }
       }
       s.make = best;
+      if (town) {
+        /* one of three has the living one's cloth, the others some other */
+        const own = after[i]!.palette?.[0] ?? DRESSES[dress].palette[0], of = woman ? STUFFS : CLOTHS, pick = lot(s.x, s.z, 7) * 1.5;
+        s.coat = pick < 1 ? new THREE.Color(own).lerp(new THREE.Color(of[Math.floor(pick * of.length)]!), 0.75).getHex() : own;
+        if (DRESSES[dress].hat === 'kerchief') s.scarf = 1 + Math.floor(lot(s.x, s.z, 8) * SCARFS.length);
+      }
       const key = cell(s.x, s.z); beside.set(key, [...(beside.get(key) ?? []), s]);
     }
   }
@@ -104,7 +122,7 @@ export const mouthOf = (s: Pick<Soul, 'tall' | 'sit'>): number => (1.557 - (s.si
 
 /* ———— how they stand ———— */
 
-const f = (x: number): string => x.toFixed(4);
+const f = (x: number): string => x.toFixed(4), vec = (hex: number): string => { const c = new THREE.Color(hex); return `vec3(${f(c.r)}, ${f(c.g)}, ${f(c.b)})`; };
 /** The pose: p and n of a figure 1.7 m tall at rest (its bones are people.ts's), `me` its own number, w 1 for a woman, sit 1 for one seated. */
 const POSE = /* glsl */ `
 uniform float uT;
@@ -185,9 +203,9 @@ const PEAK = 1.6;
 /* ———— the persons near the eye ———— */
 
 /** A person's surface packed for the batch: colour as the root of its light, the bone, the stuff, how it lies, whose colour it is (1 the coat's,
- *  2 a woman's). `small` leaves out the pieces smaller than this (m), but not the eyes: the fingers of someone farther off; `only` keeps
+ *  2 a woman's, 4 the scarf's: that one is kept as shades of white). `small` leaves out the pieces smaller than this (m), but not the eyes: the fingers of someone farther off; `only` keeps
  *  the head, or all but the head. */
-function packed(g: THREE.BufferGeometry, outer: number, woman: boolean, small = 0, only?: 'head' | 'body'): THREE.BufferGeometry {
+function packed(g: THREE.BufferGeometry, outer: number, woman: boolean, scarf: number | null, small = 0, only?: 'head' | 'body'): THREE.BufferGeometry {
   const pos = g.getAttribute('position'), nor = g.getAttribute('normal'), col = g.getAttribute('color'), bone = g.getAttribute('aBone'), stuff = g.getAttribute('aStuff'), idx = g.index!;
   const n = pos.count, root = Int32Array.from({ length: n }, (_, i) => i), find = (i: number): number => { while (root[i] !== i) { root[i] = root[root[i]!]!; i = root[i]!; } return i; };
   let kept: number[] = [...idx.array];
@@ -201,15 +219,16 @@ function packed(g: THREE.BufferGeometry, outer: number, woman: boolean, small = 
   if (only) { const all = kept; kept = []; for (let i = 0; i < all.length; i += 3) if ((bone.getX(all[i]!) === 1) === (only === 'head')) kept.push(all[i]!, all[i + 1]!, all[i + 2]!); }
   const to = new Int32Array(n).fill(-1); let m = 0;
   for (const i of kept) if (to[i]! < 0) to[i] = m++;
-  const P = new Float32Array(m * 3), N = new Int8Array(m * 4), C = new Uint8Array(m * 4), K = new Uint8Array(m * 4), c = new THREE.Color(outer), v = new THREE.Vector3();
+  const P = new Float32Array(m * 3), N = new Int8Array(m * 4), C = new Uint8Array(m * 4), K = new Uint8Array(m * 4), c = new THREE.Color(outer), e = scarf === null ? null : new THREE.Color(scarf), v = new THREE.Vector3();
   for (let i = 0; i < n; i++) {
     const j = to[i]!; if (j < 0) continue;
     P.set([pos.getX(i), pos.getY(i), pos.getZ(i)], j * 3);
     v.fromBufferAttribute(nor, i).normalize(); N.set([v.x * 127, v.y * 127, v.z * 127, 0], j * 4);
     const r = [col.getX(i), col.getY(i), col.getZ(i)] as const, k = r[1] / Math.max(c.g, 1e-4);
     const coat = stuff.getX(i) > 1.5 && Math.abs(r[0] - c.r * k) + Math.abs(r[2] - c.b * k) < 0.06 * (r[0] + r[1] + r[2]) && k > 0.35 && k < 1.9;
-    C.set(r.map((x) => Math.min(255, Math.sqrt(Math.max(0, x) / PEAK) * 255)), j * 4);
-    K.set([bone.getX(i), stuff.getX(i), stuff.getY(i), (coat ? 1 : 0) + (woman ? 2 : 0)], j * 4);
+    const veil = e && !coat && bone.getX(i) === 1 && stuff.getX(i) > 1.5 && stuff.getX(i) !== STUFF.eye ? (r[0] + r[1] + r[2]) / (e.r + e.g + e.b) : 0;
+    C.set((veil ? [veil, veil, veil] : r).map((x) => Math.min(255, Math.sqrt(Math.max(0, x) / PEAK) * 255)), j * 4);
+    K.set([bone.getX(i), stuff.getX(i), stuff.getY(i), (coat ? 1 : 0) + (woman ? 2 : 0) + (veil ? 4 : 0)], j * 4);
   }
   const out = new THREE.BufferGeometry();
   out.setAttribute('position', new THREE.BufferAttribute(P, 3)); out.setAttribute('normal', new THREE.BufferAttribute(N, 4, true));
@@ -221,13 +240,13 @@ function packed(g: THREE.BufferGeometry, outer: number, woman: boolean, small = 
 const joined = (...parts: THREE.BufferGeometry[]): THREE.BufferGeometry => { const all = mergeGeometries(parts, false)!; parts.forEach((p) => p.dispose()); return all; };
 /** a person made in full and at fewer sides (the head keeps its own: a face is known by it), and the colour of the hair (it is the tailor's own choice) */
 function made(make: Make, year: number): { full: THREE.BufferGeometry; half: THREE.BufferGeometry; hair: THREE.Color; beard: boolean } {
-  const over = make.hat ? { hat: make.hat } : undefined, woman = WOMEN.has(make.figure.dress), outer = make.figure.palette![0];
+  const over = make.over, scarf = make.town && DRESSES[make.figure.dress].hat === 'kerchief' ? make.figure.palette![2] : null, woman = WOMEN.has(make.figure.dress), outer = make.figure.palette![0];
   const [a, b] = [0.6, 0.3].map((share) => atDetail(share, () => buildFigure(make.figure, 0, 0, null, year, over))) as [THREE.BufferGeometry, THREE.BufferGeometry];
   const hair = new THREE.Color(0, 0, 0), col = a.getAttribute('color'), stuff = a.getAttribute('aStuff'), pos = a.getAttribute('position');
   let n = 0, low = 0;
   for (let i = 0; i < col.count; i++) if (stuff.getX(i) === STUFF.hair) { hair.r += col.getX(i); hair.g += col.getY(i); hair.b += col.getZ(i); n++; if (pos.getY(i) < 1.5) low++; }
   if (n) hair.multiplyScalar(1 / n); else hair.setHex(0x3a2a20);
-  const out = { full: packed(a, outer, woman), half: joined(packed(b, outer, woman, 0.075, 'body'), packed(a, outer, woman, 0.075, 'head')), hair, beard: !woman && low > 12 };
+  const out = { full: packed(a, outer, woman, scarf), half: joined(packed(b, outer, woman, scarf, 0.075, 'body'), packed(a, outer, woman, scarf, 0.075, 'head')), hair, beard: !woman && low > 12 };
   a.dispose(); b.dispose();
   return out;
 }
@@ -235,7 +254,7 @@ function made(make: Make, year: number): { full: THREE.BufferGeometry; half: THR
 /* ———— the plain form of those far off ———— */
 
 /** what a vertex of the plain form belongs to; the hat and the skirt take their shape from the person */
-const PART = { coat: 0, skirt: 1, arm: 2, hand: 3, leg: 4, boot: 5, skin: 6, hair: 7, crown: 8, peak: 9, beard: 10 } as const;
+const PART = { coat: 0, skirt: 1, arm: 2, hand: 3, leg: 4, boot: 5, skin: 6, hair: 7, crown: 8, peak: 9, beard: 10, shin: 11 } as const;
 /** hats as the plain form tells them: bare, a cap, a tall fur hat, a scarf over the hair, a silk hat */
 const HATS: Record<string, number> = { none: 0, wig: 0, cap: 1, peakcap: 1, bescozyrka: 1, skufia: 1, bicorne: 1, papakha: 2, furcap: 2, bonnet: 3, kerchief: 3, hood: 3, tophat: 4 };
 /** One person in some four hundred triangles: the same bones, the coat, the arms, the head with its hair and its hat; `poor`, in a hundred
@@ -257,7 +276,7 @@ export function plainForm(poor = false): THREE.BufferGeometry {
     for (const s of [-1, 1]) {
       const L = s < 0;
       tube([[0.9, s * 0.09, 0, 0.08, 0.085], [0.485, s * 0.085, 0.005, 0.06, 0.064]], 4, PART.leg, L ? 6 : 8, 0);
-      tube([[0.5, s * 0.085, 0.005, 0.06, 0.064], [0, s * 0.08, -0.02, 0.05, 0.1]], 4, PART.boot, L ? 7 : 9, 0);
+      tube([[0.5, s * 0.085, 0.005, 0.06, 0.064], [0, s * 0.08, -0.02, 0.05, 0.1]], 4, PART.shin, L ? 7 : 9, 0);
       tube([[1.4, s * 0.185, 0, 0.055, 0.06], [1.08, s * 0.22, 0.01, 0.048, 0.05]], 4, PART.arm, L ? 2 : 4, 0);
       tube([[1.1, s * 0.22, 0.01, 0.047, 0.05], [0.74, s * 0.225, -0.008, 0.03, 0.038]], 4, PART.arm, L ? 3 : 5, 0);
     }
@@ -269,7 +288,7 @@ export function plainForm(poor = false): THREE.BufferGeometry {
   } else for (const s of [-1, 1]) {
     const L = s < 0;
     tube([[0.9, s * 0.09, 0, 0.08, 0.085], [0.485, s * 0.085, 0.005, 0.058, 0.062]], 5, PART.leg, L ? 6 : 8, 0);
-    tube([[0.5, s * 0.085, 0.005, 0.06, 0.064], [0.07, s * 0.078, 0.01, 0.05, 0.06]], 5, PART.leg, L ? 7 : 9, 0);
+    tube([[0.5, s * 0.085, 0.005, 0.06, 0.064], [0.07, s * 0.078, 0.01, 0.05, 0.06]], 5, PART.shin, L ? 7 : 9, 0);
     tube([[0.1, s * 0.078, -0.02, 0.045, 0.07], [0.0, s * 0.08, -0.045, 0.045, 0.125]], 6, PART.boot, L ? 11 : 12, 1);
     tube([[1.42, s * 0.17, 0, 0.045, 0.05], [1.35, s * 0.192, 0, 0.06, 0.064], [1.08, s * 0.22, 0.01, 0.048, 0.05]], 5, PART.arm, L ? 2 : 4, 1);
     tube([[1.1, s * 0.22, 0.01, 0.047, 0.05], [0.83, s * 0.23, -0.005, 0.04, 0.043]], 5, PART.arm, L ? 3 : 5, 0);
@@ -294,9 +313,9 @@ export function plainForm(poor = false): THREE.BufferGeometry {
 const PLAIN = /* glsl */ `
 attribute vec2 aPart; attribute vec4 aTone; attribute vec4 aWear;
 vec3 thColour(float v) { vec3 c = vec3(floor(v / 65536.), floor(mod(v, 65536.) / 256.), mod(v, 256.)) / 255.; return c * c * ${f(PEAK)}; }
-/* aWear: the hat, the skirt's hem (m), how far it opens (m), seated + 2 · a woman + 4 · a beard */
+/* aWear: the hat, the skirt's hem (m), how far it opens (m), seated + 2 · a woman + 4 · a beard + 8 · boots + 16 · white stockings */
 bool plainly(inout vec3 p, inout vec3 n, float me) {
-  float k = aPart.x, hat = aWear.x, bits = aWear.w, sit = mod(bits, 2.), w = mod(floor(bits / 2.), 2.), beard = floor(bits / 4.);
+  float k = aPart.x, hat = aWear.x, bits = aWear.w, sit = mod(bits, 2.), w = mod(floor(bits / 2.), 2.), beard = mod(floor(bits / 4.), 2.);
   if (k > .5 && k < 1.5) { if (aWear.y < .01) return false; float v = (1.005 - p.y) / 1.005; p.y = mix(1.005, aWear.y, v); p.xz *= mix(1., (.15 + aWear.z) / .25, v); }
   if (k > 7.5 && k < 8.5) {
     if (hat < .5) return false;
@@ -304,7 +323,7 @@ bool plainly(inout vec3 p, inout vec3 n, float me) {
     float v = p.y; p.xz = p.xz * r * (hat > 2.5 && hat < 3.5 ? sqrt(max(.05, 1. - .8 * v * v)) : 1.); p.y = y0 + h * v;
   }
   if (k > 8.5 && k < 9.5 && (hat < .5 || hat > 1.5)) return false;
-  if (k > 9.5 && beard < .5) return false;
+  if (k > 9.5 && k < 10.5 && beard < .5) return false;
   /* a scarf goes over the hair, down to the shoulders */
   if (k > 6.5 && k < 7.5 && hat > 2.5 && hat < 3.5) { p.xz = p.xz * 1.1; if (p.y < 1.56) p.y -= .06; }
   if (w > .5 && k < .5) p.x *= p.y > 1.2 ? .88 : .92;
@@ -314,8 +333,9 @@ bool plainly(inout vec3 p, inout vec3 n, float me) {
 vec3 plainTone(vec3 coat, float me) {
   float k = aPart.x, hat = aWear.x;
   vec3 skin = vec3(.52, .31, .19) * (.88 + .24 * thOwn(me + 3.7));
-  return k < 1.5 ? coat : k < 2.5 ? thColour(aTone.x) : k < 3.5 ? skin : k < 4.5 ? thColour(aTone.y) : k < 5.5 ? vec3(.017, .015, .013) : k < 6.5 ? skin : k < 7.5 ? (hat > 2.5 && hat < 3.5 ? thColour(aTone.z) : thColour(aTone.w)) : k < 8.5 ? thColour(aTone.z) : k < 9.5 ? vec3(.017, .015, .013) : thColour(aTone.w);
+  return k < 1.5 ? coat : k < 2.5 ? thColour(aTone.x) : k < 3.5 ? skin : k < 4.5 ? thColour(aTone.y) : k < 5.5 ? vec3(.017, .015, .013) : k < 6.5 ? skin : k < 7.5 ? (hat > 2.5 && hat < 3.5 ? thColour(aTone.z) : thColour(aTone.w)) : k < 8.5 ? thColour(aTone.z) : k < 9.5 ? vec3(.017, .015, .013) : k < 10.5 ? thColour(aTone.w) : aWear.w > 15.5 ? vec3(.62, .58, .5) : aWear.w > 7.5 ? vec3(.02, .017, .015) : thColour(aTone.y);
 }`;
+const SCARF = `vec3 thScarf(float i) { return ${SCARFS.slice(0, -1).map((h, i) => `i < ${i + 1}.5 ? ${vec(h)} : `).join('')}${vec(SCARFS.at(-1)!)}; }`;
 const packTone = (c: THREE.Color): number => { const q = (x: number): number => Math.min(255, Math.round(Math.sqrt(Math.max(0, x) / PEAK) * 255)); return q(c.r) * 65536 + q(c.g) * 256 + q(c.b); };
 
 /* ———— the shade under the feet ———— */
@@ -364,15 +384,17 @@ export function buildThrong(data: Peopled): Throng | null {
   /* everyone's matrix and coat, once */
   const at = new Float32Array(count * 16), coats = new Float32Array(count * 3), wears = new Float32Array(count * 4), tones = new Float32Array(count * 4), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0);
   const shades = souls.map((s, i) => {
-    const { figure, hat } = makes[s.make]!, d = DRESSES[figure.dress], [outer, under, accent] = figure.palette!, own = people[s.make]!;
+    const { figure, over } = makes[s.make]!, d = { ...DRESSES[figure.dress], ...over }, [base, under, accent] = figure.palette!, outer = s.coat ?? base, own = people[s.make]!;
     M.compose(new THREE.Vector3(s.x, s.y, s.z), Q.setFromAxisAngle(UP, s.turn), new THREE.Vector3(s.tall, s.tall, s.tall)).toArray(at, i * 16);
     /* the same cloth from another bolt: lighter or darker, warmer or colder */
     const l = 0.8 + 0.44 * lot(s.x, s.z, 11), w = 0.1 * (lot(s.x, s.z, 12) - 0.5), shade = new THREE.Color(l * (1 + w), l, l * (1 - w)), tone = (k: string): THREE.Color => new THREE.Color(k === 'outer' ? outer : k === 'under' ? under : k === 'accent' ? accent : k === 'light' ? 0xe6e0d2 : k === 'skin' ? 0xc99b7c : 0x24211f);
-    const coat = new THREE.Color(d.hem === 'none' ? under : outer), kind = HATS[hat ?? d.hat] ?? 0, hatTone = hat === 'papakha' ? new THREE.Color(0x3a3028) : new THREE.Color(kind === 3 ? accent : d.hat === 'peakcap' ? outer : d.hat === 'cap' ? 0x35302c : 0x24211f);
+    const coat = new THREE.Color(d.hem === 'none' ? under : outer), kind = HATS[d.hat] ?? 0, hatTone = d.hat === 'papakha' ? new THREE.Color(0x3a3028) : new THREE.Color(kind === 3 ? (s.scarf ? SCARFS[s.scarf - 1]! : accent) : d.hat === 'peakcap' ? outer : d.hat === 'cap' ? 0x35302c : 0x24211f);
     if (d.hem !== 'none') coat.multiply(shade);
     coat.toArray(coats, i * 3);
-    tones.set([packTone(d.sleeve === 'outer' ? tone('outer').multiply(shade) : tone(d.sleeve)), packTone(tone(d.thigh)), packTone(d.hat === 'peakcap' && !hat ? hatTone.multiply(shade) : hatTone), packTone(own.hair)], i * 4);
-    wears.set([kind, { hip: 0.78, knee: 0.5, calf: 0.34, ankle: 0.07, none: 0 }[d.hem], d.flare + (d.hem === 'ankle' ? 0.06 : 0.03), (s.sit ? 1 : 0) + (WOMEN.has(figure.dress) ? 2 : 0) + (own.beard ? 4 : 0)], i * 4);
+    tones.set([packTone(d.sleeve === 'outer' ? tone('outer').multiply(shade) : tone(d.sleeve)), packTone(tone(d.thigh)), packTone(d.hat === 'peakcap' ? hatTone.multiply(shade) : hatTone), packTone(own.hair)], i * 4);
+    wears.set([kind, { hip: 0.78, knee: 0.5, calf: 0.34, ankle: 0.07, none: 0 }[d.hem], d.flare + (d.hem === 'ankle' ? 0.06 : 0.03), (s.sit ? 1 : 0) + (WOMEN.has(figure.dress) ? 2 : 0) + (own.beard ? 4 : 0) + (d.shin === 'dark' ? 8 : d.shin === 'light' ? 16 : 0)], i * 4);
+    /* the tailor's grey is dyed */
+    if (s.coat !== undefined) { const g = new THREE.Color(base), c = new THREE.Color(outer); shade.setRGB((shade.r * c.r) / g.r, (shade.g * c.g) / g.g, (shade.b * c.b) / g.b); }
     return shade;
   });
 
@@ -384,7 +406,8 @@ export function buildThrong(data: Peopled): Throng | null {
     shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\n${POSE}\n${body}`);
   };
   cloth.onBeforeCompile = (shader) => {
-    POSED('attribute vec4 aTint, aKind; varying vec3 vRest; varying vec4 vCloth;')(shader);
+    POSED(`attribute vec4 aTint, aKind; varying vec3 vRest; varying vec4 vCloth; varying float vCamNear;
+${SCARF}`)(shader);
     shader.vertexShader = shader.vertexShader
       .replace('#include <color_vertex>', 'vColor = vec4(1.);')
       .replace('#include <beginnormal_vertex>', /* glsl */ `
@@ -394,12 +417,15 @@ export function buildThrong(data: Peopled): Throng | null {
         vec3 thC = aTint.rgb * aTint.rgb * ${f(PEAK)};
         bool thCoat = mod(aKind.w, 2.) > .5;
         /* a coat of its own shade, a skin fairer or ruddier than the next */
-        vColor = vec4(thC * (thCoat ? thBolt.rgb : aKind.y < .5 ? vec3(.88, .86, .85) + vec3(.24, .22, .22) * thOwn(thI + 3.7) : vec3(1.)), 1.);
-        vRest = position; vCloth = vec4(aKind.y, aKind.z, thI, 1.);
-        throng(thAt, objectNormal, aKind.x, step(1.5, aKind.w), thBolt.w, thI);`)
+        vColor = vec4(thC * (thCoat ? thBolt.rgb : aKind.y < .5 ? vec3(.88, .86, .85) + vec3(.24, .22, .22) * thOwn(thI + 3.7) : aKind.w > 3.5 ? thScarf(floor(thBolt.w / 2.)) : vec3(1.)), 1.);
+        vRest = position; vCloth = vec4(aKind.y, aKind.z, thI, 1.); vCamNear = distance(cameraPosition.xz, batchingMatrix[3].xz);
+        throng(thAt, objectNormal, aKind.x, step(1.5, mod(aKind.w, 4.)), mod(thBolt.w, 2.), thI);`)
       .replace('#include <begin_vertex>', 'vec3 transformed = thAt;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + clothPars(true))
+      .replace('#include <common>', '#include <common>\n' + clothPars(true) + '\nvarying float vCamNear;')
+      /* one the eye passes through thins out, as the living do (people.ts, board A-22) */
+      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+        if (vCamNear < ${f(CAM_CLEAR)} && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > smoothstep(${f(CAM_CLEAR * 0.4)}, ${f(CAM_CLEAR)}, vCamNear)) discard;`)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(true, NEAR))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH)
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + CLOTH_METAL)
@@ -473,7 +499,7 @@ export function buildThrong(data: Peopled): Throng | null {
       if (!p) continue;
       const s = souls[p.i]!, id = ids[s.make]!, full = k < FULL && p.d < NEAR, c = shades[p.i]!;
       taken[p.i] = 1; shown += id.many[full ? 0 : 1];
-      near.setGeometryIdAt(k, full ? id.full : id.half); near.setMatrixAt(k, M.fromArray(at, p.i * 16)); near.setColorAt(k, v.set(c.r, c.g, c.b, +s.sit));
+      near.setGeometryIdAt(k, full ? id.full : id.half); near.setMatrixAt(k, M.fromArray(at, p.i * 16)); near.setColorAt(k, v.set(c.r, c.g, c.b, +s.sit + 2 * (s.scarf ?? 0)));
     }
     /* the rest in the plain forms */
     const some: number[] = [], others: number[] = [], drawn: number[] = [];

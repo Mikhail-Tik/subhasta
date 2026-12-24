@@ -37,7 +37,7 @@ type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha
   /* a likeness's own (likeness.ts): the forage cap without a peak */
   | 'forage';
 type Hem = 'hip' | 'knee' | 'calf' | 'ankle' | 'none';
-interface DressSpec {
+export interface DressSpec {
   palette: [number, number, number];
   hem: Hem; flare: number;            // the skirt of a coat or a dress and how far it opens at its hem
   thigh: 'outer' | 'under' | 'accent' | 'skin' | 'dark';
@@ -658,7 +658,8 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
       hat(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.012 * s, 18).translate(0, (headY + 0.07) * s, 0), DARK); break;
     case 'cap': peaked(0.052, 0.022, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : d.hem === 'calf' ? 0x4a3a2a : 0x2b2725)); break;
     case 'peakcap': peaked(0.056, 0.03, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : outer)); break;
-    case 'papakha': hat(new THREE.CylinderGeometry(0.12 * s, 0.11 * s, 0.14 * s, 14).translate(0, (headY + 0.1) * s, 0), 0x3a3028); break;
+    /* a low papakha of curled fur, its crown pressed in a little */
+    case 'papakha': hat(put(furCap(0.135, 0.108, 0.114, seed).translate(0, headY + 0.036, 0.004)), 0x3a3028); break;
     case 'helmet': {
       /* a tall cone drawn up to its point, with the rim about the brow; the Urartian one of bronze with its crest */
       const urartu = fig.dress === 'urartian-warrior', metal = urartu ? accent : 0x8d9196;
