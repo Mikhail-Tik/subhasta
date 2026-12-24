@@ -391,6 +391,24 @@
   }
  },
  {
+  "id": "loc-flogging-naughty-boy-1815",
+  "kind": "print",
+  "label": {
+   "maker": "Уильям Хит? (в записи «[W. Heath?]»)",
+   "title": "Flogging, a naughty boy",
+   "dateLabel": "июнь 1815",
+   "medium": "Гравюра, раскрашенная; изд. Томас Тегг",
+   "collection": "Библиотека Конгресса, отдел эстампов и фотографий (British Cartoon Prints Collection)",
+   "inventory": "PC 1 - 12560 (A size)",
+   "city": "Англия"
+  },
+  "provenance": {
+   "sourceId": "loc-british-cartoons",
+   "citationDetail": "шифр PC 1 - 12560 (A size) [P&P]; каталог Джордж, т. 9, № 12560",
+   "certainty": "V"
+  }
+ },
+ {
   "id": "c10-faber-moskwa-25-sept",
   "kind": "drawing",
   "label": {

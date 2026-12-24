@@ -12233,6 +12233,103 @@
   ]
  },
  {
+  "id": "loc-flogging-naughty-boy-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-15",
+   "precision": "month"
+  },
+  "regionId": "london",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Лист Тегга: Веллингтон и Блюхер секут «непослушного мальчика»",
+  "context": "Июнь 1815 года, месяц Ватерлоо. Томас Тегг выпускает раскрашенный лист: Наполеон со связанными за спиной руками стоит между Веллингтоном и Блюхером, которые возвышаются над ним и заносят розги.",
+  "provenance": {
+   "sourceId": "loc-british-cartoons",
+   "citationDetail": "шифр PC 1 - 12560 (A size) [P&P]; каталог Джордж, т. 9, № 12560",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Англия (в записи: изд. Тегг)",
+   "coord": {
+    "lat": 51.5139,
+    "lng": -0.0925
+   }
+  },
+  "artworkId": "loc-flogging-naughty-boy-1815"
+ },
+ {
+  "id": "farington-waterloo-breakfast-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-22",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Лондон за завтраком: о Ватерлоо Фарингтону рассказывает гость",
+  "context": "22 июня 1815 года, Лондон. В десять часов уже стреляли пушки Тауэра и парка, а художник Джозеф Фарингтон узнаёт о Ватерлоо только от гостя, пришедшего к завтраку.",
+  "excerpt": {
+   "text": "Smirke called while I was at breakfast to speak of the glorious victory… He had been to the Park, and found the People every where rejoicing at the intelligence recd. The Tower and Park guns were fired at 10 oClock, but I did not hear them & knew not of the victory till Smirke arrived.",
+   "lang": "en",
+   "speaker": "Дж. Фарингтон",
+   "translation": {
+    "text": "Смёрк зашёл, пока я завтракал, рассказать о славной победе… Он был в парке и видел, что народ повсюду ликует при полученном известии. Пушки Тауэра и парка стреляли в 10 часов, но я их не слышал и не знал о победе, пока не пришёл Смёрк.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v8",
+   "citationDetail": "т. 8, с. 11–12, запись «June 22.» под заголовком издателя «Waterloo»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Шарлотт-стрит у Фицрой-сквер",
+   "coord": {
+    "lat": 51.5203,
+    "lng": -0.1365
+   }
+  }
+ },
+ {
+  "id": "gazette-waterloo-wellington-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-22",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Экстренная «Лондонская газета»: Ватерлоо, «наши потери огромны»",
+  "context": "22 июня 1815 года, Лондон. Поздно вечером накануне майор Генри Перси привёз в Даунинг-стрит донесение Веллингтона, помеченное «Ватерлоо, 19 июня». Экстренный выпуск «Лондонской газеты» печатает его целиком.",
+  "excerpt": {
+   "text": "Your Lordship will observe, that such a desperate action could not be fought, and such advantages could not be gained, without great loss; and I am sorry to add, that ours has been immense. In Lieut.-gen. Sir Thomas Picton, his Majesty has sustained the loss of an officer who has frequently distinguished himself in his service…",
+   "lang": "en",
+   "speaker": "фельдмаршал герцог Веллингтон",
+   "translation": {
+    "text": "Ваша светлость заметит, что столь отчаянный бой не мог быть дан и такие преимущества не могли быть добыты без больших потерь; с прискорбием прибавлю, что наши потери огромны. В генерал-лейтенанте сэре Томасе Пиктоне его величество лишился офицера, не раз отличавшегося на его службе…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "gentlemans-magazine-1815-06-suppl",
+   "citationDetail": "с. 627: «London Gazette Extraordinary, June 22. Downing-street, June 22.—Major the Hon. H. Percy arrived late last night…»; письмо «Waterloo, June 19»; выдержка — с. 629",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Даунинг-стрит, Лондон",
+   "coord": {
+    "lat": 51.5034,
+    "lng": -0.1276
+   }
+  }
+ },
+ {
   "id": "niles-napoleon-st-helena-1815",
   "chapterId": "vienna",
   "date": {

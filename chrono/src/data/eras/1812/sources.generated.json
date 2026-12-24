@@ -793,6 +793,16 @@
   "note": "Постраничная копия в Internet Archive. В квадратных скобках — пояснения издателя; заголовки над записями — тоже его."
  },
  {
+  "id": "farington-diary-v8",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Джозеф Фарингтон; изд. Джеймс Грейг",
+  "title": "The Farington Diary, by Joseph Farington, R.A. Edited by James Greig. Vol. VIII (May 19, 1815, to December 30, 1821). London: Hutchinson & Co., [1928]",
+  "year": 1928,
+  "url": "https://archive.org/details/faringtondiary0000fari",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive; предисловие издателя подписано 9 ноября 1928 г. В квадратных скобках — его пояснения."
+ },
+ {
   "id": "gentlemans-magazine-1813-05",
   "sourceType": "archival_doc",
   "authorOrInstitution": "The Gentleman's Magazine (Лондон)",
@@ -811,6 +821,16 @@
   "url": "https://archive.org/details/sim_gentlemans-magazine_1813-11_83",
   "host": "facsimile",
   "note": "Постраничная копия номера в Internet Archive; тронная речь принца-регента напечатана целиком."
+ },
+ {
+  "id": "gentlemans-magazine-1815-06-suppl",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Gentleman's Magazine (Лондон)",
+  "title": "The Gentleman's Magazine, vol. LXXXV, part I (1815), раздел «Interesting Intelligence from the London Gazettes», с. 627–630. London, 1815",
+  "year": 1815,
+  "url": "https://archive.org/details/sim_gentlemans-magazine_1815-06_85",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive (страницы 627–630 сшиты с июньским номером); журнал перепечатывает «Лондонскую газету» под её заголовками."
  },
  {
   "id": "gershenzon-batyushkov",

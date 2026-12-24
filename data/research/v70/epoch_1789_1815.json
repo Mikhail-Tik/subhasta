@@ -1200,6 +1200,24 @@
    "url": "https://archive.org/details/sim_gentlemans-magazine_1813-11_83",
    "host": "facsimile",
    "note": "Постраничная копия номера в Internet Archive; тронная речь принца-регента напечатана целиком."
+  },
+  "gentlemans-magazine-1815-06-suppl": {
+   "source_type": "archival_doc",
+   "author_or_institution": "The Gentleman's Magazine (Лондон)",
+   "title": "The Gentleman's Magazine, vol. LXXXV, part I (1815), раздел «Interesting Intelligence from the London Gazettes», с. 627–630. London, 1815",
+   "year": 1815,
+   "url": "https://archive.org/details/sim_gentlemans-magazine_1815-06_85",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive (страницы 627–630 сшиты с июньским номером); журнал перепечатывает «Лондонскую газету» под её заголовками."
+  },
+  "farington-diary-v8": {
+   "source_type": "memoir",
+   "author_or_institution": "Джозеф Фарингтон; изд. Джеймс Грейг",
+   "title": "The Farington Diary, by Joseph Farington, R.A. Edited by James Greig. Vol. VIII (May 19, 1815, to December 30, 1821). London: Hutchinson & Co., [1928]",
+   "year": 1928,
+   "url": "https://archive.org/details/faringtondiary0000fari",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive; предисловие издателя подписано 9 ноября 1928 г. В квадратных скобках — его пояснения."
   }
  },
  "beats": [
@@ -12162,6 +12180,108 @@
     "status": "confirmed",
     "by": "museum record",
     "note": "Запись LoC 2006687907 (прочитана в JSON-версии той же страницы): title «The two kings of terror»; «[England : Publisher not named, 1813 Nov.]»; statement of responsibility «T. Rowlandson, delt.»; medium «aquatint, colour»; примечание «unverified data from George»; описание «A skeleton, Death (left), seated on a cannon… faces Napoleon, not caricatured, in a similar attitude on a drum…» (Source: George). Изображение в записи не оцифровано."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "gazette-waterloo-wellington-1815",
+   "chapter": "vienna",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "report",
+   "date_ns": "1815-06-22",
+   "date_precision": "day",
+   "headline": "Экстренная «Лондонская газета»: Ватерлоо, «наши потери огромны»",
+   "context": "22 июня 1815 года, Лондон. Поздно вечером накануне майор Генри Перси привёз в Даунинг-стрит донесение Веллингтона, помеченное «Ватерлоо, 19 июня». Экстренный выпуск «Лондонской газеты» печатает его целиком.",
+   "excerpt": {
+    "text": "Your Lordship will observe, that such a desperate action could not be fought, and such advantages could not be gained, without great loss; and I am sorry to add, that ours has been immense. In Lieut.-gen. Sir Thomas Picton, his Majesty has sustained the loss of an officer who has frequently distinguished himself in his service…",
+    "lang": "en",
+    "speaker": "фельдмаршал герцог Веллингтон",
+    "translation": "Ваша светлость заметит, что столь отчаянный бой не мог быть дан и такие преимущества не могли быть добыты без больших потерь; с прискорбием прибавлю, что наши потери огромны. В генерал-лейтенанте сэре Томасе Пиктоне его величество лишился офицера, не раз отличавшегося на его службе…",
+    "translator": "перевод редакции"
+   },
+   "source": "gentlemans-magazine-1815-06-suppl",
+   "citation_detail": "с. 627: «London Gazette Extraordinary, June 22. Downing-street, June 22.—Major the Hon. H. Percy arrived late last night…»; письмо «Waterloo, June 19»; выдержка — с. 629",
+   "flag": "V",
+   "place": {
+    "name": "Даунинг-стрит, Лондон",
+    "lat": 51.5034,
+    "lng": -0.1276
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц: снимок n156 (с. 627) — заголовок и начало письма; снимок n158 (с. 629) — выдержка слово в слово."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "farington-waterloo-breakfast-1815",
+   "chapter": "vienna",
+   "region": "london",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1815-06-22",
+   "date_precision": "day",
+   "headline": "Лондон за завтраком: о Ватерлоо Фарингтону рассказывает гость",
+   "context": "22 июня 1815 года, Лондон. В десять часов уже стреляли пушки Тауэра и парка, а художник Джозеф Фарингтон узнаёт о Ватерлоо только от гостя, пришедшего к завтраку.",
+   "excerpt": {
+    "text": "Smirke called while I was at breakfast to speak of the glorious victory… He had been to the Park, and found the People every where rejoicing at the intelligence recd. The Tower and Park guns were fired at 10 oClock, but I did not hear them & knew not of the victory till Smirke arrived.",
+    "lang": "en",
+    "speaker": "Дж. Фарингтон",
+    "translation": "Смёрк зашёл, пока я завтракал, рассказать о славной победе… Он был в парке и видел, что народ повсюду ликует при полученном известии. Пушки Тауэра и парка стреляли в 10 часов, но я их не слышал и не знал о победе, пока не пришёл Смёрк.",
+    "translator": "перевод редакции"
+   },
+   "source": "farington-diary-v8",
+   "citation_detail": "т. 8, с. 11–12, запись «June 22.» под заголовком издателя «Waterloo»",
+   "flag": "V",
+   "place": {
+    "name": "Лондон, Шарлотт-стрит у Фицрой-сквер",
+    "lat": 51.5203,
+    "lng": -0.1365
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n42–n43, с. 11–12): запись «June 22.» и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "loc-flogging-naughty-boy-1815",
+   "chapter": "vienna",
+   "region": "london",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1815-06-15",
+   "date_precision": "month",
+   "headline": "Лист Тегга: Веллингтон и Блюхер секут «непослушного мальчика»",
+   "context": "Июнь 1815 года, месяц Ватерлоо. Томас Тегг выпускает раскрашенный лист: Наполеон со связанными за спиной руками стоит между Веллингтоном и Блюхером, которые возвышаются над ним и заносят розги.",
+   "source": "loc-british-cartoons",
+   "citation_detail": "шифр PC 1 - 12560 (A size) [P&P]; каталог Джордж, т. 9, № 12560",
+   "flag": "V",
+   "place": {
+    "name": "Англия (в записи: изд. Тегг)",
+    "lat": 51.5139,
+    "lng": -0.0925
+   },
+   "artwork": {
+    "maker": "Уильям Хит? (в записи «[W. Heath?]»)",
+    "title": "Flogging, a naughty boy",
+    "date": "июнь 1815",
+    "medium": "Гравюра, раскрашенная; изд. Томас Тегг",
+    "collection": "Библиотека Конгресса, отдел эстампов и фотографий (British Cartoon Prints Collection)",
+    "inventory": "PC 1 - 12560 (A size)",
+    "city": "Англия",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "museum record",
+    "note": "Запись LoC 2006688713 (прочитана в JSON-версии той же страницы): title «Flogging, a naughty boy»; «[England : Pub. Tegg, 1815 June]»; statement of responsibility «[W. Heath?].»; medium «engraving, coloured»; примечание «unverified data from George»; описание «Napoleon, with his hands tied behind him, stands between Wellington (left) and Blücher (right)… their birch-rods raised to strike…» (Source: George). Изображение в записи не оцифровано."
    },
    "evidence": "documented"
   }
