@@ -818,9 +818,9 @@
 - accept: у каждой сцены есть `weather` с источником или основанием; `schemaVersion: '2.18'`; строка `gaps` о погоде не спорит с картинкой.
 
 ### B-54 P2 Беднейшие сцены 1812 года подтянуть к богатым: Поклонная и Петровский
-- status: claimed
+- status: in progress
 - owner: claude-immersion · branch claude/B-54-poorest · 2026-12-24 UTC
-- where: claimed; census of 1812 1:1 scenes: Poklonnaya 9 items and 1 space, Petrovsky 10 items (cap for one space); Tarutino and Maloyaroslavets 3 «в это же время» each
+- where: branch claude/B-54-poorest pushed (22457fdf), tests green (1990): Poklonnaya gets a second space «Брошенный редут» with a spade and a gabion (Ermolov p.208, MD ч.2 p.284, Ségur II p.31); Petrovsky gets «Английский сад у дворца» with a silver dish, a Kashmir shawl and a halter (Ségur II p.59, Labaume p.222); Tarutino +3 and Maloyaroslavets +1 «в это же время» (Bourgogne pp.53, 59, Labaume p.234, Ségur pp.75, 123). Shots and walk next, then merge.
 - files: `chrono/src/data/eras/timemachine/{poklonnaya,petrovsky,tarutino,maloyaroslavets}-1812.ts`, `chrono/src/field3d/room/shapes/{poklonnaya,petrovsky}.ts`, `chrono/tests/kept.json`, `chrono/tests/floor/floor.json` (только свои строки)
 - accept: у Поклонной и Петровского по второму пространству и по 2—3 новые вещи в руки, каждая по сверенной странице; ничего не убрано; тесты и обход зелёные.
 
