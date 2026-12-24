@@ -25,7 +25,8 @@ export function pictureGeometry(p: WallPicture): THREE.BufferGeometry {
     for (let i = 0; i < section.length - 1; i++) {
       const [u0, z0] = section[i]!, [u1, z1] = section[i + 1]!;
       const g = new THREE.BufferGeometry(), y0 = out / 2 + u0, y1 = out / 2 + u1, x0 = along / 2 + u0, x1 = along / 2 + u1;
-      const q = [[-x0, y0, -z0], [x0, y0, -z0], [x1, y1, -z1], [-x0, y0, -z0], [x1, y1, -z1], [-x1, y1, -z1]].flat();
+      /* wound to be seen from the room (−z): the other way round the renderer drops the moulding, and the wall shows between frame and canvas */
+      const q = [[-x0, y0, -z0], [x1, y1, -z1], [x0, y0, -z0], [-x0, y0, -z0], [-x1, y1, -z1], [x1, y1, -z1]].flat();
       g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3));
       g.computeVertexNormals();
       k.put(g, tone(i), [0, cy, 0], [0, 0, a]);

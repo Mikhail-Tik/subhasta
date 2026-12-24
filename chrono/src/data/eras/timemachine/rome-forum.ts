@@ -140,7 +140,7 @@ const fabric: FabricPart[] = [
   /* the Temple of Concord at the foot of the Capitoline, its wide cella across */
   ...temple({ s: -214, t: -26, w: 40, d: 24, face: '+s', pod: 6, col: 13, dia: 1.3, order: 'corinthian', front: 6, roof: 4, stair: 4 }),
   /* the Curia: the senate house on the north side, its bronze door to the Comitium */
-  on('box', -165, 0, -50, [21, 20, 27], 'brick', '+s', { tint: 0xd8cdb8, dress: { style: 'classical', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'tile', plinth: 1 } }),
+  on('box', -165, 0, -50, [21, 20, 27], 'plaster', '+s', { tint: 0xd8cdb8, dress: { style: 'classical', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'tile', plinth: 1 } }),
   sbox(-165, 0, -36.4, 4, 7, 0.3, 'bronze'),
   /* the Basilica Aemilia (north): the hall and its two storeys of arcades to the Forum; the step before them */
   on('box', -100, 0, -60, [90, 18, 30], 'marble', '-t', { dress: { style: 'classical', floors: 0, roof: 'gable', roofMaterial: 'tile' } }),

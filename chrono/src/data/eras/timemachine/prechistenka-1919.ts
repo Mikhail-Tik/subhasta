@@ -42,8 +42,10 @@ const PORCH = -10.85;                                                           
 const WALL = 0xc9c5b6, CEIL = 0xe6e2d6, OCHRE = 0xc8b48c, TRIM = 0xded3b8, OAK = 0x5c4128, IRON = 0x34363a;
 const r2 = (v: number) => Math.round(v * 100) / 100;
 const hash1 = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
+/* to the millimetre: a leaf of 4 mm rounded to centimetres has no thickness, and flickers against the wall it lies on */
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
 const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], tint?: number, glow?: number, turn?: number): FabricPart =>
-  ({ kind: 'box', at: [r2(x), r2(y), r2(z)], size: [r2(w), r2(h), r2(d)], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}), ...(turn ? { turn } : {}) });
+  ({ kind: 'box', at: [r3(x), r3(y), r3(z)], size: [r3(w), r3(h), r3(d)], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}), ...(turn ? { turn } : {}) });
 type Hole = readonly [a: number, b: number, sill: number, head: number];
 /** a wall along x (or along z with `z`), from y0 to y1, with openings */
 function wall(a0: number, a1: number, c: number, t: number, y0: number, y1: number, holes: Hole[], material: FabricPart['material'], tint: number, alongZ = false): FabricPart[] {
@@ -64,7 +66,7 @@ function front(winter: boolean): FabricPart[] {
   const doorHole: Hole = [PORCH - 0.95, PORCH + 0.95, 0, 3.0];
   out.push(...wall(X0, X1, FW / 2, FW, 0, F2 - 0.45, [...lowHoles(X0, X1), doorHole], 'plaster', OCHRE), ...wall(X0, X1, FW / 2, FW, F2 - 0.45, F2 + H2 + 1.2, upHoles(X0, X1), 'plaster', OCHRE));
   /* panes and their bars; the arched pair at the west end, as on the photograph */
-  const pane = (x: number, y: number, w: number, h: number) => { out.push(box(x, y, 0.32, w, h, 0.03, 'glass', undefined, 0.02), box(x, y, 0.36, 0.06, h, 0.05, 'timber', 0xe2dccb), box(x, y + h * 0.66, 0.36, w, 0.06, 0.05, 'timber', 0xe2dccb)); for (const s of [-1, 1]) out.push(box(x + s * (w / 2 - 0.03), y, 0.36, 0.06, h, 0.05, 'timber', 0xe2dccb)); };
+  const pane = (x: number, y: number, w: number, h: number) => { out.push(box(x, y, 0.32, w, h, 0.03, 'glass', undefined, 0.02), box(x, y, 0.36, 0.06, h, 0.05, 'plaster', 0xe2dccb), box(x, y + h * 0.66, 0.36, w, 0.06, 0.05, 'plaster', 0xe2dccb)); for (const s of [-1, 1]) out.push(box(x + s * (w / 2 - 0.03), y, 0.36, 0.06, h, 0.05, 'plaster', 0xe2dccb)); };
   for (const x of UP) {
     pane(x, F2 + 0.75, 1.24, 2.4);
     for (const s of [-1, 1]) out.push(box(x + s * 0.74, F2 + 0.7, FW + 0.05, 0.2, 2.55, 0.1, 'plaster', TRIM));
@@ -153,7 +155,7 @@ function hall(): FabricPart[] {
     const s = along ? (z > cz ? -1 : 1) : x > cx ? -1 : 1;
     const half = (w: number, t: number, material: FabricPart['material'], tint?: number, glow?: number): FabricPart => ({ kind: 'dome', at: [r2(x), r2(F2 + y), r2(z)], size: along ? [w, w / 2, t] : [t, w / 2, w], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}) });
     out.push(half(2 * r + 0.4, 0.3, 'plaster', LT), half(2 * r + 0.12, 0.38, 'plaster', G), lit ? half(2 * r, 0.44, 'glass', undefined, 0.35) : half(2 * r, 0.44, 'plaster', CEIL));
-    if (lit) for (const i of [-1, 0, 1]) out.push(box(x + i * r * 0.5, F2 + y, z + s * 0.2, 0.05, r * (i ? 0.84 : 0.98), 0.05, 'timber', 0xe2dccb));
+    if (lit) for (const i of [-1, 0, 1]) out.push(box(x + i * r * 0.5, F2 + y, z + s * 0.2, 0.05, r * (i ? 0.84 : 0.98), 0.05, 'plaster', 0xe2dccb));
   };
   for (const x of LAMP_V) { arch(x, HV + 0.12, zs, 1.0, true, true); arch(x, HV + 0.12, DZ, 1.0, true, false); }
   for (const x of [DX0, DX1]) arch(x, HV + 0.38, cz, 1.28, false, false);
@@ -168,31 +170,31 @@ function hall(): FabricPart[] {
       for (const e of [1.22, 2.62]) out.push(box(x + k * 0.02, F2 + 1.05, zd + s * e, 0.04, 4.4, 0.05, 'plaster', LT));
     }
     out.push(box(x + k * 0.12, F2 + 3.35, zd, 0.24, 0.14, 3.1, 'plaster', LT), box(x + k * 0.07, F2 + 3.1, zd, 0.14, 0.25, 3.1, 'plaster', G));
-    out.push(box(x + k * 0.05, F2 + 3.62, zd, 0.1, 2.0, 2.86, 'plaster', LT), box(x + k * 0.06, F2 + 3.73, zd, 0.11, 1.78, 2.62, 'timber', 0x4a4038), box(x + k * 0.065, F2 + 3.78, zd, 0.115, 1.68, 2.52, 'paper', 0x979095));
+    out.push(box(x + k * 0.05, F2 + 3.62, zd, 0.1, 2.0, 2.86, 'plaster', LT), box(x + k * 0.06, F2 + 3.73, zd, 0.11, 1.78, 2.62, 'timber', 0x4a4038), box(x + k * 0.065, F2 + 3.78, zd, 0.115, 1.68, 2.52, 'cloth', 0x979095));
     /* white leaves, shut; the case */
-    for (const s of [-1, 1]) { out.push(box(x + k * 0.05, F2, zd + s * 0.86, 0.2, 2.9, 0.18, 'timber', 0xe6e1d3), box(x + k * 0.03, F2, zd + s * 0.385, 0.08, 2.8, 0.74, 'timber', 0xe2ddcf)); for (const [y, h] of [[0.18, 0.7], [1.0, 1.05], [2.15, 0.5]] as const) out.push(box(x + k * 0.075, F2 + y, zd + s * 0.385, 0.012, h, 0.5, 'timber', 0xd2ccbc)); }
-    out.push(box(x + k * 0.06, F2 + 2.82, zd, 0.24, 0.16, 1.96, 'timber', 0xe6e1d3), box(x + k * 0.1, F2 + 1.05, zd + 0.07, 0.05, 0.04, 0.1, 'iron', 0xb08a42));
+    for (const s of [-1, 1]) { out.push(box(x + k * 0.05, F2, zd + s * 0.86, 0.2, 2.9, 0.18, 'plaster', 0xe6e1d3), box(x + k * 0.03, F2, zd + s * 0.385, 0.08, 2.8, 0.74, 'plaster', 0xe2ddcf)); for (const [y, h] of [[0.18, 0.7], [1.0, 1.05], [2.15, 0.5]] as const) out.push(box(x + k * 0.075, F2 + y, zd + s * 0.385, 0.012, h, 0.5, 'plaster', 0xd6d0c0)); }
+    out.push(box(x + k * 0.06, F2 + 2.82, zd, 0.24, 0.16, 1.96, 'plaster', 0xe6e1d3), box(x + k * 0.1, F2 + 1.05, zd + 0.07, 0.05, 0.04, 0.1, 'iron', 0xb08a42));
     /* six chairs by the door, white, with dark seats */
     for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
       const z = zd + s * (1.3 + i * 0.56), X = (d: number) => x + k * (0.5 + d);
       if (i === 1) continue;                                                     // the column's foot stands here
-      out.push(box(X(0.1), F2 + 0.42, z, 0.42, 0.05, 0.44, 'cloth', 0x3a3a34), box(X(0.1), F2 + 0.37, z, 0.42, 0.05, 0.44, 'timber', 0xe4dfd0), box(X(-0.1), F2 + 0.86, z, 0.035, 0.08, 0.42, 'timber', 0xe4dfd0));
-      for (const c of [-0.19, 0.19]) out.push(box(X(-0.1), F2, z + c, 0.035, 0.94, 0.035, 'timber', 0xe4dfd0), box(X(0.29), F2, z + c, 0.035, 0.42, 0.035, 'timber', 0xe4dfd0));
-      for (const c of [-0.07, 0.07]) out.push(box(X(-0.1), F2 + 0.47, z + c, 0.02, 0.4, 0.05, 'timber', 0xe4dfd0));
+      out.push(box(X(0.1), F2 + 0.42, z, 0.42, 0.05, 0.44, 'cloth', 0x3a3a34), box(X(0.1), F2 + 0.37, z, 0.42, 0.05, 0.44, 'plaster', 0xe4dfd0), box(X(-0.1), F2 + 0.86, z, 0.035, 0.08, 0.42, 'plaster', 0xe4dfd0));
+      for (const c of [-0.19, 0.19]) out.push(box(X(-0.1), F2, z + c, 0.035, 0.94, 0.035, 'plaster', 0xe4dfd0), box(X(0.29), F2, z + c, 0.035, 0.42, 0.035, 'plaster', 0xe4dfd0));
+      for (const c of [-0.07, 0.07]) out.push(box(X(-0.1), F2 + 0.47, z + c, 0.02, 0.4, 0.05, 'plaster', 0xe4dfd0));
     }
   }
   /* the door to the enfilade: a white case on the hall's side */
-  for (const [a, w] of [[DD[0] - 0.12, 0.24], [DD[1] + 0.12, 0.24]] as const) out.push(box(a, F2, ZW - 0.23, w, 3.0, 0.1, 'timber', 0xe6e1d3));
-  out.push(box((DD[0] + DD[1]) / 2, F2 + 2.74, ZW - 0.23, DD[1] - DD[0] + 0.48, 0.28, 0.1, 'timber', 0xe6e1d3), box((DD[0] + DD[1]) / 2, F2 + 3.02, ZW - 0.26, DD[1] - DD[0] + 0.7, 0.08, 0.18, 'timber', 0xe6e1d3));
+  for (const [a, w] of [[DD[0] - 0.12, 0.24], [DD[1] + 0.12, 0.24]] as const) out.push(box(a, F2, ZW - 0.23, w, 3.0, 0.1, 'plaster', 0xe6e1d3));
+  out.push(box((DD[0] + DD[1]) / 2, F2 + 2.74, ZW - 0.23, DD[1] - DD[0] + 0.48, 0.28, 0.1, 'plaster', 0xe6e1d3), box((DD[0] + DD[1]) / 2, F2 + 3.02, ZW - 0.26, DD[1] - DD[0] + 0.7, 0.08, 0.18, 'plaster', 0xe6e1d3));
   /* the low cabinets along the long walls: white frames, dark insets with balusters, a dark shelf */
   for (const [x0, x1, z, s] of cabinets()) {
     const w = x1 - x0, n = Math.max(1, Math.round(w / 1.55)), step = w / n, face = z + s * 0.5;
-    out.push(box((x0 + x1) / 2, F2, z + s * 0.24, w, 0.98, 0.46, 'timber', 0x3a3630), box((x0 + x1) / 2, F2 + 0.98, z + s * 0.27, w + 0.08, 0.06, 0.6, 'marble', 0x4e4a46), box((x0 + x1) / 2, F2, face, w, 0.12, 0.06, 'timber', 0xe2ddcf), box((x0 + x1) / 2, F2 + 0.86, face, w, 0.12, 0.06, 'timber', 0xe2ddcf));
-    for (let i = 0; i <= n; i++) out.push(box(x0 + i * step, F2, face, 0.16, 0.98, 0.09, 'timber', 0xe2ddcf));
-    for (let i = 0; i < n; i++) for (let j = 1; j < 6; j++) out.push({ kind: 'cylinder', at: [r2(x0 + (i + j / 6) * step), F2 + 0.12, r2(face)], size: [j % 2 ? 0.05 : 0.1, 0.74, j % 2 ? 0.05 : 0.1], material: 'timber', tint: 0xe2ddcf });
+    out.push(box((x0 + x1) / 2, F2, z + s * 0.24, w, 0.98, 0.46, 'timber', 0x3a3630), box((x0 + x1) / 2, F2 + 0.98, z + s * 0.27, w + 0.08, 0.06, 0.6, 'marble', 0x4e4a46), box((x0 + x1) / 2, F2, face, w, 0.12, 0.06, 'plaster', 0xe2ddcf), box((x0 + x1) / 2, F2 + 0.86, face, w, 0.12, 0.06, 'plaster', 0xe2ddcf));
+    for (let i = 0; i <= n; i++) out.push(box(x0 + i * step, F2, face, 0.16, 0.98, 0.09, 'plaster', 0xe2ddcf));
+    for (let i = 0; i < n; i++) for (let j = 1; j < 6; j++) out.push({ kind: 'cylinder', at: [r2(x0 + (i + j / 6) * step), F2 + 0.12, r2(face)], size: [j % 2 ? 0.05 : 0.1, 0.74, j % 2 ? 0.05 : 0.1], material: 'plaster', tint: 0xe2ddcf });
   }
   /* the frames of the five panels; the two with no open photograph: a field in the tone the critics name, no figures drawn */
-  const field = (x: number, z: number, s: number, tint: number) => out.push(box(x, F2 + PY, z + s * 0.03, PW, PH, 0.05, 'paper', tint));
+  const field = (x: number, z: number, s: number, tint: number) => out.push(box(x, F2 + PY, z + s * 0.03, PW, PH, 0.05, 'cloth', tint));
   const frame = (x: number, z: number, s: number) => { for (const k of [-1, 1]) out.push(box(x + k * (PW / 2 + 0.11), F2 + PY - 0.14, z + s * 0.05, 0.2, PH + 0.26, 0.1, 'plaster', LT)); out.push(box(x, F2 + PY - 0.16, z + s * 0.07, PW + 0.5, 0.14, 0.14, 'plaster', LT), box(x, F2 + PY + PH + 0.01, z + s * 0.05, PW + 0.02, 0.1, 0.1, 'plaster', LT)); };
   for (const x of PAN) frame(x, DZ, 1);
   for (const x of [PAN[0]!, PAN[2]!]) frame(x, zs, -1);

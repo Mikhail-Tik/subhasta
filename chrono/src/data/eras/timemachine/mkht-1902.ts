@@ -31,11 +31,13 @@ const TY = -3.0, TX = 9.6, TZ0 = -17.6, TZ1 = -1.8;      // the trap room under 
 const FZ0 = 24.6, FZ1 = 31.4, FX = 12, FH = 4.4;         // the foyer
 const RX0 = 14.6, RX1 = 18.6, RZ0 = -8.2, RZ1 = -4.2, RH = 2.9;   // the small room by the office
 
-const LIME = 0xe7e1d2, EDGE = 0xa9a28e, OAK = 0x5e432c, OAKD = 0x44301f, BOARD = 0x8a6f4c, BRICK = 0x8a4e3a, IRON = 0x2c2f30, CANVAS = 0xb9ab8a, POLE = 0x8f7750;
+const LIME = 0xe7e1d2, EDGE = 0xa9a28e, OAK = 0x5e432c, OAKD = 0x44301f, BOARD = 0x8a6f4c, BRICK = 0x8a4630, IRON = 0x2c2f30, CANVAS = 0xb9ab8a, POLE = 0x8f7750;
 const r2 = (v: number) => Math.round(v * 100) / 100;
 const hash1 = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
+/* to the millimetre: a leaf of 4 mm rounded to centimetres has no thickness, and flickers against the wall it lies on */
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
 const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], tint?: number, glow?: number, turn?: number): FabricPart =>
-  ({ kind: 'box', at: [r2(x), r2(y), r2(z)], size: [r2(w), h, r2(d)], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}), ...(turn ? { turn } : {}) });
+  ({ kind: 'box', at: [r3(x), r3(y), r3(z)], size: [r3(w), h, r3(d)], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}), ...(turn ? { turn } : {}) });
 
 /* ———— the stage house ———— */
 const DROPS = [-3.6, -5.2, -13.8, -15.4, -16.6];          // the cloths and flats hung up in the flies, seen from below
@@ -120,22 +122,30 @@ function disc(): FabricPart[] {
   out.push({ kind: 'cylinder', at: [0, -0.02, 0], size: [2 * DR, 0.05, 2 * DR], material: 'board', tint: 0x9a7e56 }, { kind: 'cylinder', at: [0, -0.03, 0], size: [2 * DR + 0.12, 0.05, 2 * DR + 0.12], material: 'iron', tint: 0x4a4e4e });
   const y = 0.03, W = 5.6, h = 3.8;
   /* the wall between the halves: papered flats on the south side, their window; the side flats come forward at a slant */
-  const wall = (x0: number, x1: number, y0: number, y1: number) => out.push(box((x0 + x1) / 2, y + y0, 0.12, x1 - x0, y1 - y0, 0.06, 'wallpaper', 0xb9a58c));
+  const wall = (x0: number, x1: number, y0: number, y1: number) => out.push(box((x0 + x1) / 2, y + y0, 0.12, x1 - x0, y1 - y0, 0.06, 'plaster', 0xb9a58c));
   wall(-W, -2.4, 0, h); wall(0.6, W, 0, h); wall(-2.4, 0.6, 0, 1.15); wall(-2.4, 0.6, 2.95, h);
   out.push(box(-0.9, y + 1.15, 0.1, 3.0, 1.8, 0.03, 'glass', 0x1a2230, 0.05));
   for (let i = 0; i <= 4; i++) out.push(box(-2.4 + i * 0.75, y + 1.15, 0.15, 0.06, 1.8, 0.05, 'timber', 0xcabfa6));
   for (const yy of [1.13, 2.05, 2.93]) out.push(box(-0.9, y + yy, 0.15, 3.1, 0.06, 0.06, 'timber', 0xcabfa6));
   out.push(box(0, y, 0.17, 2 * W, 0.16, 0.04, 'timber', 0x5a4632));
-  /* sprigs of the paper */
-  for (let i = 0; i < 60; i++) { const x = -5.4 + (i % 20) * 0.56 + (Math.floor(i / 20) % 2) * 0.28, yy = 0.6 + Math.floor(i / 20) * 1.15; if (x < 5.5 && !(x > -2.6 && x < 0.8 && yy > 0.9 && yy < 3)) out.push(box(x, y + yy, 0.155, 0.1, 0.24, 0.006, 'paper', 0x8a4a42), box(x + 0.05, y + yy - 0.08, 0.155, 0.12, 0.05, 0.006, 'paper', 0x5a6a48)); }
+  /* sprigs of the paper: a stalk, two leaves, a small flower of three petals, the size of a palm */
+  const bit = (x: number, yy: number, z: number, w: number, hh: number, d: number, tint: number, turn?: number): FabricPart => ({ kind: 'box', at: [x, yy, z], size: [w, hh, d], material: 'plaster', tint, ...(turn ? { turn } : {}) });
+  const sprig = (put: (du: number, dy: number, w: number, hh: number, tint: number) => void) => {
+    put(0, 0, 0.007, 0.1, 0x5f6e4e); put(-0.018, 0.034, 0.03, 0.011, 0x6a7a56); put(0.018, 0.052, 0.03, 0.011, 0x6a7a56);
+    put(-0.017, 0.1, 0.02, 0.022, 0x9a5a50); put(0.017, 0.1, 0.02, 0.022, 0x9a5a50); put(0, 0.112, 0.022, 0.028, 0x8a463e);
+  };
+  for (let i = 0; i < 100; i++) {
+    const x = -5.4 + (i % 20) * 0.56 + (Math.floor(i / 20) % 2) * 0.28, yy = 0.42 + Math.floor(i / 20) * 0.7;
+    if (x < 5.5 && !(x > -2.6 && x < 0.8 && yy > 0.9 && yy < 3)) sprig((du, dy, w, hh, t) => out.push(bit(x + du, y + yy + dy, 0.153, w, hh, 0.006, t)));
+  }
   for (const s of [-1, 1]) {
-    out.push(box(s * 6.2, y, 1.45, 0.06, h, 3.0, 'wallpaper', 0xb9a58c, undefined, s * -24));
+    out.push(box(s * 6.2, y, 1.45, 0.06, h, 3.0, 'plaster', 0xb9a58c, undefined, s * -24));
     out.push(box(s * 5.95, y, 1.52, 0.05, 2.15, 0.95, 'board', 0x6a4a30, undefined, s * -24), box(s * 5.92, y + 1.02, 1.85, 0.05, 0.05, 0.05, 'copper', 0xb08a3f));
   }
-  for (const s of [-1, 1]) for (let i = 0; i < 12; i++) {
-    const u = -1.1 + (i % 4) * 0.62 + (Math.floor(i / 4) % 2) * 0.3, yy = 0.6 + Math.floor(i / 4) * 1.15, c = Math.cos(24 * Math.PI / 180), n = Math.sin(24 * Math.PI / 180);
+  for (const s of [-1, 1]) for (let i = 0; i < 20; i++) {
+    const u = -1.1 + (i % 4) * 0.62 + (Math.floor(i / 4) % 2) * 0.3, yy = 0.42 + Math.floor(i / 4) * 0.7, c = Math.cos(24 * Math.PI / 180), n = Math.sin(24 * Math.PI / 180);
     if (Math.abs(u - 0.1) < 0.62 && yy < 2.3) continue;
-    out.push(box(s * (6.2 - 0.036 * c - u * n), y + yy, 1.45 + u * c - 0.036 * n, 0.006, 0.24, 0.1, 'paper', 0x8a4a42, undefined, s * -24));
+    sprig((du, dy, w, hh, t) => out.push(bit(s * (6.2 - 0.034 * c - (u + du) * n), y + yy + dy, 1.45 + (u + du) * c - 0.034 * n, 0.006, hh, w, t, s * -24)));
   }
   /* the backs of the side flats: raw canvas on a frame of laths */
   for (const s of [-1, 1]) {
@@ -228,7 +238,7 @@ function trap(): FabricPart[] {
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2, x = Math.sin(a), z = Math.cos(a), deg = (a * 180) / Math.PI;
     out.push(box(x * 3.6, SY - 0.62, CZ + z * 3.6, 0.2, 0.3, 6.9, 'timber', 0x7a6040, undefined, deg));
-    out.push(box(x * 6.6, TY, CZ + z * 6.6, 0.5, h - 1.05, 0.4, 'brick', 0x7e4838, undefined, deg), { kind: 'cylinder', at: [r2(x * 6.6), SY - 0.82, r2(CZ + z * 6.6)], size: [0.34, 0.2, 0.34], material: 'iron', tint: 0x3a3e40 });
+    out.push(box(x * 6.6, TY, CZ + z * 6.6, 0.5, h - 1.05, 0.4, 'brick', 0x7e412c, undefined, deg), { kind: 'cylinder', at: [r2(x * 6.6), SY - 0.82, r2(CZ + z * 6.6)], size: [0.34, 0.2, 0.34], material: 'iron', tint: 0x3a3e40 });
     out.push(box(x * 6.6, TY + h - 1.05, CZ + z * 6.6, 3.5, 0.07, 0.12, 'iron', 0x5a5e60, undefined, deg));
   }
   /* «a complete revolving sub-stage»: under the disc a floor of its own hangs on iron rods and comes round with it; the frame of

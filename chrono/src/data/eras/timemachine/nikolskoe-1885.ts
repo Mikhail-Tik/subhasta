@@ -34,11 +34,13 @@ const ROOM = 4.7, STEP = 4.85, RX = -25.7;                            // a room 
 const KX0 = RX + 2 * STEP, KX1 = KX0 + ROOM, KD = KX0 + ROOM / 2, KZ0 = 20.45, KZ1 = 24.8;   // the family's room, its door's axis
 const LX0 = 8, LX1 = 17, LZ0 = 15.2, LZ1 = 23.4, LH = 3.3, LANE = 19.5;                      // the shop; the axis of the two doors on the lane
 
-const BRICKW = 0x8a4a38, LIME = 0xd9d2c2, DAMP = 0xb9b09c, LINTEL = 0xcfc6b4, DOOR = 0x5a4a36, FLOORB = 0x6e5a44;
+const BRICKW = 0x8e4931, LIME = 0xd9d2c2, DAMP = 0xb9b09c, LINTEL = 0xcfc6b4, DOOR = 0x5a4a36, FLOORB = 0x6e5a44;
 const r2 = (v: number) => Math.round(v * 100) / 100;
 const hash1 = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
+/* to the millimetre: a leaf of 4 mm rounded to centimetres has no thickness, and flickers against the wall it lies on */
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
 const box = (x: number, y: number, z: number, w: number, h: number, d: number, material: FabricPart['material'], tint?: number, glow?: number, turn?: number): FabricPart =>
-  ({ kind: 'box', at: [r2(x), r2(y), r2(z)], size: [r2(w), h, r2(d)], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}), ...(turn ? { turn } : {}) });
+  ({ kind: 'box', at: [r3(x), r3(y), r3(z)], size: [r3(w), h, r3(d)], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}), ...(turn ? { turn } : {}) });
 
 /** One long wall of several storeys along x at z: piers from the ground up, and at each storey the wall under and over its windows,
  *  a lit pane with its glazing bars, a pale lintel and sill outside (`out`: +1 the street is towards +z, −1 towards −z). */
@@ -79,7 +81,7 @@ function mill(): FabricPart[] {
   for (const s of [-1, 1]) out.push(box(s * (MX + 0.35), 0, (MZ0 + MZ1) / 2, 0.7, TOP, MZ1 - MZ0 + 0.2, 'brick', BRICKW));
   /* a course of brick teeth and a cornice under the roof, a string course at each floor */
   for (const [z, s] of [[MZ1 + 0.14, 1], [MZ0 - 0.14, -1]] as const) {
-    out.push(box(0, 4.35, z, 2 * MX + 1.4, 0.2, 0.12, 'brick', 0x7a4032), box(0, 8.95, z, 2 * MX + 1.4, 0.2, 0.12, 'brick', 0x7a4032), box(0, TOP - 0.3, z + s * 0.06, 2 * MX + 1.6, 0.4, 0.3, 'brick', 0x7a4032));
+    out.push(box(0, 4.35, z, 2 * MX + 1.4, 0.2, 0.12, 'brick', 0x7a3f2b), box(0, 8.95, z, 2 * MX + 1.4, 0.2, 0.12, 'brick', 0x7a3f2b), box(0, TOP - 0.3, z + s * 0.06, 2 * MX + 1.6, 0.4, 0.3, 'brick', 0x7a3f2b));
   }
   out.push({ kind: 'gable', at: [0, TOP + 0.1, (MZ0 + MZ1) / 2], size: [2 * MX + 1.8, 4.2, MZ1 - MZ0 + 1.6], material: 'snow', tint: 0xdfe4e8 });
   /* the hall: a floor of boards black with oil, the ceiling of planks on beams, limewashed partitions, iron columns */
@@ -108,15 +110,15 @@ function mill(): FabricPart[] {
   out.push(box(MEASURE[0], FL + 0.72, MEASURE[2], 1.0, 0.05, 0.6, 'board', 0x8a7050));
   for (const a of [-0.44, 0.44]) for (const b of [-0.24, 0.24]) out.push(box(MEASURE[0] + a, FL, MEASURE[2] + b, 0.07, 0.72, 0.07, 'timber', 0x7a6044));
   /* the stair tower on the yard, its door and iron canopy */
-  out.push(box(-1.9, 0, -3.4, 2.4, TOP + 2.4, 3.0, 'brick', 0x8f4e3b), box(1.9, 0, -3.4, 2.4, TOP + 2.4, 3.0, 'brick', 0x8f4e3b), box(0, 2.5, -3.4, 1.42, TOP - 0.1, 3.0, 'brick', 0x8f4e3b));
+  out.push(box(-1.9, 0, -3.4, 2.4, TOP + 2.4, 3.0, 'brick', 0x8f4932), box(1.9, 0, -3.4, 2.4, TOP + 2.4, 3.0, 'brick', 0x8f4932), box(0, 2.5, -3.4, 1.42, TOP - 0.1, 3.0, 'brick', 0x8f4932));
   out.push({ kind: 'pyramid', at: [0, TOP + 2.4, -3.4], size: [6.8, 2.2, 3.6], material: 'iron', tint: 0x4a544e });
   for (const y of [5.4, 9.6]) out.push(box(0, y, -1.88, 0.9, 1.9, 0.06, 'glass', undefined, 0.3), box(0, y + 1.9, -1.84, 1.3, 0.22, 0.12, 'plaster', LINTEL), box(0, y, -1.84, 0.05, 1.9, 0.06, 'timber', 0xcfc8b8));
   for (const s of [-1, 1]) out.push(box(s * 0.36, 0, -2.06, 0.68, 2.4, 0.07, 'board', DOOR), box(s * 0.36, 0.3, -2.01, 0.44, 0.7, 0.04, 'board', 0x6a583f), box(s * 0.36, 1.3, -2.01, 0.44, 0.7, 0.04, 'board', 0x6a583f));
   out.push(box(0, 2.6, -1.3, 2.4, 0.06, 1.3, 'iron', 0x3a4440), box(0, 0, -1.5, 1.8, 0.12, 0.7, 'stone', 0xa8a294));
   /* the engine house and the great stack, brick, to the east; the store of peat bricks lies by its wall */
-  out.push({ kind: 'box', at: [38, 0, -13], size: [13, 8.5, 18], material: 'brick', tint: 0x7e4434, dress: { style: 'plain', floors: 1, bays: 4, roof: 'gable', roofMaterial: 'iron', plinth: 0.5 } });
-  STACK.forEach(([d, y, h]) => out.push({ kind: 'cylinder', at: [49, y, -20], size: [d, h, d], material: 'brick', tint: 0x86493a }));
-  out.push(box(49, 0, -20, 6.4, 7, 6.4, 'brick', 0x7a4032));
+  out.push({ kind: 'box', at: [38, 0, -13], size: [13, 8.5, 18], material: 'brick', tint: 0x7e412c, dress: { style: 'plain', floors: 1, bays: 4, roof: 'gable', roofMaterial: 'iron', plinth: 0.5 } });
+  STACK.forEach(([d, y, h]) => out.push({ kind: 'cylinder', at: [49, y, -20], size: [d, h, d], material: 'brick', tint: 0x86452f }));
+  out.push(box(49, 0, -20, 6.4, 7, 6.4, 'brick', 0x7a3f2b));
   return out;
 }
 const DESK: [number, number, number] = [0, FL, -23.7], MEASURE: [number, number, number] = [-1.05, FL, -7.0];
@@ -130,19 +132,19 @@ function barrack(): FabricPart[] {
   /* a window of 1½ by 1 arshin (1890, p. 62) */
   const st: Storey[] = [{ y0: 0, y1: 3, sill: 1.0, top: 2.07 }, { y0: 3, y1: 6.2, sill: 4.1, top: 5.17 }];
   const lit = (i: number, k: number) => hash1(i * 1.9 + k * 7.7) > 0.25;
-  out.push(...front(BZ1 - 0.25, BX0, BX1, 0.5, BWIN, 0.71, st, 6.2, 'brick', 0xc9bba6, 1, lit), ...front(BZ0 + 0.25, BX0, BX1, 0.5, BWIN, 0.71, st, 6.2, 'brick', 0xc9bba6, -1, lit));
-  out.push(box(BX0 + 0.05, 0, 19.5, 0.5, 6.2, BZ1 - BZ0 - 1, 'brick', 0xc9bba6));
+  out.push(...front(BZ1 - 0.25, BX0, BX1, 0.5, BWIN, 0.71, st, 6.2, 'plaster', 0xcabfa8, 1, lit), ...front(BZ0 + 0.25, BX0, BX1, 0.5, BWIN, 0.71, st, 6.2, 'plaster', 0xcabfa8, -1, lit));
+  out.push(box(BX0 + 0.05, 0, 19.5, 0.5, 6.2, BZ1 - BZ0 - 1, 'plaster', 0xcabfa8));
   /* the east end with the door on the lane */
-  out.push(box(BX1 - 0.05, 0, (BZ0 + 0.5 + LANE - 0.55) / 2, 0.5, 6.2, LANE - 0.55 - BZ0 - 0.5, 'brick', 0xc9bba6), box(BX1 - 0.05, 0, (BZ1 - 0.5 + LANE + 0.55) / 2, 0.5, 6.2, BZ1 - 0.5 - LANE - 0.55, 'brick', 0xc9bba6), box(BX1 - 0.05, 2.1, LANE, 0.5, 4.1, 1.1, 'brick', 0xc9bba6));
+  out.push(box(BX1 - 0.05, 0, (BZ0 + 0.5 + LANE - 0.55) / 2, 0.5, 6.2, LANE - 0.55 - BZ0 - 0.5, 'plaster', 0xcabfa8), box(BX1 - 0.05, 0, (BZ1 - 0.5 + LANE + 0.55) / 2, 0.5, 6.2, BZ1 - 0.5 - LANE - 0.55, 'plaster', 0xcabfa8), box(BX1 - 0.05, 2.1, LANE, 0.5, 4.1, 1.1, 'plaster', 0xcabfa8));
   for (const s of [-1, 1]) out.push(box(BX1 - 0.05, 0, LANE + s * 0.51, 0.56, 2.1, 0.08, 'timber', 0x6a583f));
   out.push(box(BX1 - 0.05, 2.06, LANE, 0.56, 0.08, 1.1, 'timber', 0x6a583f), box(BX1 + 0.62, 0, LANE - 0.58, 1.0, 2.05, 0.06, 'board', DOOR, undefined, 12), box(BX1 + 0.5, 0, LANE, 0.9, 0.1, 1.5, 'stone', 0x9a9488), box(BX1 + 0.5, 2.5, LANE, 1.3, 0.06, 2.0, 'iron', 0x3a4440));
   /* the corridor's windows over the door and a blind pair to each side, their pale lintels; the wall's plinth */
   for (const [z, y, lit1] of [[LANE, 4.1, true], [16.2, 1.0, false], [22.8, 1.0, false], [16.2, 4.1, false], [22.8, 4.1, false]] as const) {
     out.push(box(BX1 + 0.2, y, z, 0.03, 1.07, 0.71, lit1 ? 'glass' : 'plaster', lit1 ? undefined : 0xb6a994, lit1 ? 0.3 : undefined), box(BX1 + 0.23, y + 1.07, z, 0.1, 0.2, 1.05, 'plaster', LINTEL), box(BX1 + 0.24, y - 0.1, z, 0.14, 0.1, 0.9, 'stone', 0xb8b2a4));
   }
-  out.push(box(BX1 + 0.24, 0, 16.3, 0.1, 0.5, 5.2, 'stone', 0x8e877a), box(BX1 + 0.24, 0, 22.7, 0.1, 0.5, 5.2, 'stone', 0x8e877a), box(BX1 + 0.22, 3.0, 19.5, 0.1, 0.16, BZ1 - BZ0, 'brick', 0xb3a48e));
+  out.push(box(BX1 + 0.24, 0, 16.3, 0.1, 0.5, 5.2, 'stone', 0x8e877a), box(BX1 + 0.24, 0, 22.7, 0.1, 0.5, 5.2, 'stone', 0x8e877a), box(BX1 + 0.22, 3.0, 19.5, 0.1, 0.16, BZ1 - BZ0, 'plaster', 0xb3a48e));
   out.push({ kind: 'gable', at: [(BX0 + BX1) / 2, 6.2, 19.5], size: [BX1 - BX0 + 1.2, 2.8, BZ1 - BZ0 + 1.2], material: 'snow', tint: 0xdfe4e8 });
-  for (const x of [-21, -11]) out.push(box(x, 7, 18.4, 0.9, 3, 0.7, 'brick', 0x8a4a38));
+  for (const x of [-21, -11]) out.push(box(x, 7, 18.4, 0.9, 3, 0.7, 'brick', 0x8a4730));
   /* floors, the ceiling */
   out.push(box((BX0 + BX1) / 2, -0.05, 19.5, BX1 - BX0, 0.07, BZ1 - BZ0 - 0.6, 'board', FLOORB), box((BX0 + BX1) / 2, BH, 19.5, BX1 - BX0 - 0.4, 0.2, BZ1 - BZ0 - 0.6, 'board', 0xb0a48c));
   /* the corridor's two walls: a door to every room; only the family's stands open */
@@ -178,7 +180,7 @@ function kamorka(): FabricPart[] {
   const out: FabricPart[] = [];
   const x0 = KX0, x1 = KX1;
   /* the corner of the tiled stove heated from the corridor, limewashed, its iron door */
-  out.push(box(x1 - 0.5, 0, KZ0 + 0.5, 1.0, BH, 1.0, 'plaster', 0xd6cfbf), box(x1 - 0.5, 0, KZ0 + 0.5, 1.08, 0.16, 1.08, 'brick', 0x7a4434), box(x1 - 0.5, 1.9, KZ0 + 0.5, 1.08, 0.08, 1.08, 'plaster', 0xc6beac), box(x1 - 1.02, 0.55, KZ0 + 0.55, 0.03, 0.24, 0.22, 'iron', 0x2c2a28));
+  out.push(box(x1 - 0.5, 0, KZ0 + 0.5, 1.0, BH, 1.0, 'plaster', 0xd6cfbf), box(x1 - 0.5, 0, KZ0 + 0.5, 1.08, 0.16, 1.08, 'brick', 0x7a3f2b), box(x1 - 0.5, 1.9, KZ0 + 0.5, 1.08, 0.08, 1.08, 'plaster', 0xc6beac), box(x1 - 1.02, 0.55, KZ0 + 0.55, 0.03, 0.24, 0.22, 'iron', 0x2c2a28));
   /* the table under the window pier, a bench before it, a stool */
   out.push(box(TABLE[0], 0.7, TABLE[1], 1.15, 0.045, 0.68, 'board', 0x9a7a54));
   for (const a of [-0.5, 0.5]) for (const b of [-0.27, 0.27]) out.push(box(TABLE[0] + a, 0, TABLE[1] + b, 0.07, 0.7, 0.07, 'timber', 0x7a5c40));
@@ -209,15 +211,15 @@ function shop(): FabricPart[] {
   const out: FabricPart[] = [];
   const cx = (LX0 + LX1) / 2, cz = (LZ0 + LZ1) / 2;
   out.push(box(cx, -0.05, cz, LX1 - LX0, 0.07, LZ1 - LZ0, 'board', 0x7a6248), box(cx, LH, cz, LX1 - LX0 + 0.6, 0.2, LZ1 - LZ0 + 0.6, 'board', 0xb0a48c));
-  for (const z of [LZ0 - 0.2, LZ1 + 0.2]) out.push(box(cx, 0, z, LX1 - LX0 + 0.8, LH, 0.4, 'brick', 0x9a5a44));
-  out.push(box(LX1 + 0.2, 0, cz, 0.4, LH, LZ1 - LZ0, 'brick', 0x9a5a44));
+  for (const z of [LZ0 - 0.2, LZ1 + 0.2]) out.push(box(cx, 0, z, LX1 - LX0 + 0.8, LH, 0.4, 'brick', 0x9a4f36));
+  out.push(box(LX1 + 0.2, 0, cz, 0.4, LH, LZ1 - LZ0, 'brick', 0x9a4f36));
   /* the front on the lane: the door in the middle, a window to each side */
-  for (const [a, b] of [[LZ0, 16.4], [17.7, LANE - 0.6], [LANE + 0.6, 21.3], [22.6, LZ1]] as const) out.push(box(LX0 - 0.2, 0, (a + b) / 2, 0.4, LH, b - a, 'brick', 0x9a5a44));
+  for (const [a, b] of [[LZ0, 16.4], [17.7, LANE - 0.6], [LANE + 0.6, 21.3], [22.6, LZ1]] as const) out.push(box(LX0 - 0.2, 0, (a + b) / 2, 0.4, LH, b - a, 'brick', 0x9a4f36));
   for (const z of [17.05, 21.95]) {
-    out.push(box(LX0 - 0.2, 0, z, 0.4, 0.95, 1.3, 'brick', 0x9a5a44), box(LX0 - 0.2, 2.45, z, 0.4, LH - 2.45, 1.3, 'brick', 0x9a5a44), box(LX0 - 0.2, 0.95, z, 0.05, 1.5, 1.3, 'glass', undefined, 0.3));
+    out.push(box(LX0 - 0.2, 0, z, 0.4, 0.95, 1.3, 'brick', 0x9a4f36), box(LX0 - 0.2, 2.45, z, 0.4, LH - 2.45, 1.3, 'brick', 0x9a4f36), box(LX0 - 0.2, 0.95, z, 0.05, 1.5, 1.3, 'glass', undefined, 0.3));
     out.push(box(LX0 - 0.2, 0.95, z, 0.09, 1.5, 0.05, 'timber', 0xcfc8b8), box(LX0 - 0.2, 1.9, z, 0.09, 0.05, 1.3, 'timber', 0xcfc8b8), box(LX0 - 0.42, 2.45, z, 0.1, 0.2, 1.6, 'plaster', LINTEL));
   }
-  out.push(box(LX0 - 0.2, 2.15, LANE, 0.4, LH - 2.15, 1.2, 'brick', 0x9a5a44), box(LX0 - 0.7, 0, LANE + 0.62, 1.0, 2.1, 0.06, 'board', 0x4a5a4a, undefined, -10), box(LX0 - 0.7, 0, LANE, 0.8, 0.1, 1.4, 'stone', 0x9a9488));
+  out.push(box(LX0 - 0.2, 2.15, LANE, 0.4, LH - 2.15, 1.2, 'brick', 0x9a4f36), box(LX0 - 0.7, 0, LANE + 0.62, 1.0, 2.1, 0.06, 'board', 0x4a5a4a, undefined, -10), box(LX0 - 0.7, 0, LANE, 0.8, 0.1, 1.4, 'stone', 0x9a9488));
   /* the walls inside: limewash over a band of oil paint */
   for (const [y, h, t] of [[0, 1.2, 0x6e7a68], [1.2, LH - 1.2, LIME]] as const) {
     for (const z of [LZ0 + 0.02, LZ1 - 0.02]) out.push(box(cx, y, z, LX1 - LX0, h, 0.04, 'plaster', t));
@@ -249,6 +251,30 @@ function shop(): FabricPart[] {
   return out;
 }
 
+/* the houses of the settlement stand in their snow: drifts along the walls, a trodden path to the door, a shed and a stack of logs behind.
+   No plan of these streets was found: the houses, their sheds and paths are ours */
+const HOUSES: readonly (readonly [x: number, z: number, w: number, floors: number, tint: number])[] = [[-46, 52, 38, 3, 0x93513a], [4, 54, 44, 3, 0x8a4630], [54, 52, 36, 2, 0x84432e], [60, 14, 26, 2, 0x8e4931], [-52, 26, 22, 2, 0x7e402c]];
+function settlement(): FabricPart[] {
+  const out: FabricPart[] = [], D = 13;
+  const drift = (x: number, z: number, w: number, h: number, d: number) => out.push({ kind: 'mound', at: [r2(x), -0.08, r2(z)], size: [r2(w), r2(h), r2(d)], material: 'snow', tint: 0xe2e7ec });
+  for (const [n, [x, z, w, f, tint]] of HOUSES.entries()) {
+    out.push({ kind: 'box', at: [x, 0, z], size: [w, f * 3.4 + 1, D], material: 'brick', tint, dress: { style: 'tenement', floors: f, bays: Math.round(w / 3.1), roof: 'hip', roofMaterial: 'snow', plinth: 0.5 } });
+    /* the drifts: long ones overlapping along the fronts, higher in the corners; none before the door in the middle of the north front */
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < Math.round(w / 4); i++) { const u = -w / 2 + 2 + i * 4 + 0.8 * (hash1(i * 3.7 + n) - 0.5); if (s < 0 && Math.abs(u) < 2.6) continue; drift(x + u, z + s * (D / 2 + 0.5), 7 + 2 * hash1(i + n * 9), 0.45 + 0.4 * hash1(i * 1.9 + n), 3.4 + hash1(i * 2.3)); }
+      for (let i = 0; i < 4; i++) drift(x + s * (w / 2 + 0.5), z - D / 2 + 1.6 + i * 3.3, 3.2 + hash1(i * 5.1 + n), 0.45 + 0.35 * hash1(i * 2.7 + n), 6.2);
+      for (const t of [-1, 1]) drift(x + s * (w / 2 + 0.4), z + t * (D / 2 + 0.4), 4.4, 0.95, 4.4);
+    }
+    /* the path to the door and along the front, the snow of the street trodden grey */
+    out.push(box(x, -0.03, z - D / 2 - 5.5, 2.2, 0.035, 11, 'snow', 0xaeb1b4), box(x, -0.034, z - D / 2 - 7.5, w + 14, 0.03, 5, 'snow', 0xb9bcbf), box(x, 0, z - D / 2 - 0.35, 1.9, 0.18, 0.9, 'stone', 0x9a9488), box(x, 0.18, z - D / 2 - 0.05, 1.2, 2.2, 0.12, 'board', DOOR), box(x, 2.55, z - D / 2 - 0.55, 2.0, 0.06, 1.2, 'iron', 0x3a4440));
+    /* a shed of boards beside it, snow on its roof */
+    const sx = x + (n % 2 ? -1 : 1) * (w / 2 + 6.5), sz = z + 1.5;
+    out.push(box(sx, 0, sz, 6.4, 2.6, 4.6, 'board', 0x6e5c46), box(sx - 1.2, 0, sz - 2.32, 1.5, 2.0, 0.06, 'board', 0x54452f), { kind: 'gable', at: [r2(sx), 2.6, r2(sz)], size: [7.2, 1.5, 5.4], material: 'snow', tint: 0xdfe4e8 });
+    drift(sx + 1.8, sz - 2.6, 4.6, 0.5, 2.4); drift(sx - 3.3, sz, 2.2, 0.55, 5.6); drift(sx + 3.3, sz, 2.2, 0.6, 5.6);
+  }
+  return out;
+}
+
 const fabric: FabricPart[] = [
   /* the ground: snow, greyer where it is trodden and strewn with peat dust and cinders; the paths from the barrack's door */
   box(0, -0.11, 0, 420, 0.08, 420, 'snow', 0xe2e7ec),
@@ -258,11 +284,11 @@ const fabric: FabricPart[] = [
   ...mill(), ...barrack(), ...kamorka(), ...shop(),
   /* beyond the yard: the spinning mill of four floors to the west (Nevsky, p. 204), barracks along the street to the south, the
      printed panorama's long many-windowed blocks and stacks farther off (1927, p. 65); their fronts and places are ours */
-  { kind: 'box', at: [-62, 0, -8], size: [46, 18.5, 18], material: 'brick', tint: 0x86493a, dress: { style: 'plain', floors: 4, bays: 15, roof: 'gable', roofMaterial: 'iron', plinth: 0.6 } },
-  { kind: 'cylinder', at: [-88, 0, -26], size: [4.4, 38, 4.4], material: 'brick', tint: 0x7e4434 },
-  ...[[-46, 52, 38, 3], [4, 54, 44, 3], [54, 52, 36, 2], [60, 14, 26, 2]].map(([x, z, w, f]): FabricPart => ({ kind: 'box', at: [x!, 0, z!], size: [w!, f! * 3.4 + 1, 13], material: 'brick', tint: f === 3 ? 0xc9bba6 : 0x8a4a38, dress: { style: 'tenement', floors: f!, bays: Math.round(w! / 3.1), roof: 'hip', roofMaterial: 'snow', plinth: 0.5 } })),
-  ...[[-30, -92, 90, 4], [70, -86, 70, 4], [10, -140, 110, 3]].map(([x, z, w, f]): FabricPart => ({ kind: 'box', at: [x!, 0, z!], size: [w!, f! * 4.4 + 1, 20], material: 'brick', tint: 0x7e4636, dress: { style: 'plain', floors: f!, bays: Math.round(w! / 3.2), roof: 'gable', roofMaterial: 'iron', plinth: 0.6 } })),
-  ...[[-70, -108], [30, -104], [96, -100]].map(([x, z]): FabricPart => ({ kind: 'cylinder', at: [x!, 0, z!], size: [4, 42, 4], material: 'brick', tint: 0x7a4234 })),
+  { kind: 'box', at: [-62, 0, -8], size: [46, 18.5, 18], material: 'brick', tint: 0x86452f, dress: { style: 'plain', floors: 4, bays: 15, roof: 'gable', roofMaterial: 'iron', plinth: 0.6 } },
+  { kind: 'cylinder', at: [-88, 0, -26], size: [4.4, 38, 4.4], material: 'brick', tint: 0x7e412c },
+  ...settlement(),
+  ...[[-30, -92, 90, 4], [70, -86, 70, 4], [10, -140, 110, 3]].map(([x, z, w, f]): FabricPart => ({ kind: 'box', at: [x!, 0, z!], size: [w!, f! * 4.4 + 1, 20], material: 'brick', tint: 0x7e412c, dress: { style: 'plain', floors: f!, bays: Math.round(w! / 3.2), roof: 'gable', roofMaterial: 'iron', plinth: 0.6 } })),
+  ...[[-70, -108], [30, -104], [96, -100]].map(([x, z]): FabricPart => ({ kind: 'cylinder', at: [x!, 0, z!], size: [4, 42, 4], material: 'brick', tint: 0x7a3f2b })),
   /* a crate by the peat, where the carriers have set down a load */
   box(11.4, 0, -2.7, 0.62, 0.52, 0.46, 'board', 0x7a6248), box(11.4, 0.52, -2.7, 0.66, 0.03, 0.5, 'board', 0x8a7050),
 ];
@@ -287,6 +313,8 @@ const clutter: Scatter[] = [
   { kind: 'sack', at: [[15.2, 16.0, 0], [15.3, 16.7, 40], [14.7, 22.7, 80], [15.5, 22.8, 10]],
     note: ours('Мешки с мукой и крупой за прилавком.', 'Наше допущение о товаре лавки.') },
   { kind: 'crate', at: [[-19.6, CZ0 + 0.3, 0]], scale: 0.45, note: ours('Ящик с дровами у печного устья.', 'Казармы топили голландскими и русскими печами (сборник 1890 года, с. 62); ящик наш.', at('borisov1890', 'с. 62')) },
+  { kind: 'woodpile', at: [[39, 11, 90], [-34, 24, 0], [-23, 47, 90], [31, 47.5, 90], [28.5, 51.5, 90]],
+    note: ours('Поленницы у сараев.', 'Дворы посёлка в прочитанных книгах не описаны; поленницы наши.') },
   { kind: 'fence', at: [-29, -26.6, -24.2, -21.8, -19.4, -17, -14.6, -12.2, -9.8, -7.4, -5, -2.6, -0.2, 2.2, 4.6, 7, 9.4, 11.8, 14.2, 16.6, 19, 21.4, 23.8, 26.2, 28.6].map((x): [number, number, number] => [x, 28, 0]),
     note: ours('Забор двора.', 'Двор, где ткачи собирались начать стачку, назван (Невский, с. 204); ограда — наша.', at('nevsky1924', 'с. 204')) },
 ];
@@ -349,7 +377,7 @@ export const nikolskoe1885: RoomScene = {
     measure: once('Каморка — «шестикубовая», около 58 кубометров на 11–12 человек; коридор шириной 1,6 метра; потолок 2,85 метра.',
       'Объём каморки — сборник 1927 года (с. 7). Ширина коридора (2 аршина 4 вершка), высота (4 аршина) и окна (1½ на 1 аршин) — из обследования соседней Ставровской мануфактуры 1883 года: автор пишет, что казармы «мало чѣмъ разнятся другъ отъ друга» (сборник 1890 года, с. 62).',
       at('barricades1927', 'с. 7'), at('borisov1890', 'с. 62')),
-    reconstructed: ['план двора и места зданий', 'число этажей и окна Ново-ткацкого корпуса (назван второй этаж)', 'лестничная башня', 'размеры зала и расстановка станков', 'обстановка каморки, коридора и лавки', 'вид соседних корпусов: по панораме в сборнике 1927 года, с. 65'],
+    reconstructed: ['план двора и места зданий', 'число этажей и окна Ново-ткацкого корпуса (назван второй этаж)', 'лестничная башня', 'размеры зала и расстановка станков', 'обстановка каморки, коридора и лавки', 'вид соседних корпусов: по панораме в сборнике 1927 года, с. 65', 'цвет стен: снимки того времени чёрно-белые, цвет в прочитанных книгах не назван; красный кирпич и побелка казармы внутри и снаружи наши', 'жилые дома посёлка, их сараи, тропы и сугробы'],
   },
   items: [
     { id: 'samovar', name: 'Самовар', shape: 'samovar', space: 'kamorka', at: [KD + 0.32, 0.745, 24.4], turn: 8, lenses: ['society', 'science'],
@@ -464,6 +492,12 @@ export const nikolskoe1885: RoomScene = {
       title: 'Vincent van Gogh, Le café de nuit (The Night Café), 1888, 1961.18.34', year: 1888, url: 'https://artgallery.yale.edu/collections/objects/12507' },
   ],
   people: peopleOf7January(KD, KX0, LOOMX),
+  groves: [
+    { tree: 'pine', area: { bounds: [-150, 96, 150, 128], count: 90, seed: 85 }, height: 15,
+      note: ours('Сосны за посёлком.', 'Книга называет среди хозяйства Морозовых лесные разработки (сборник 1927 года, с. 6); что лес стоял именно здесь, не найдено, это наше допущение.', at('barricades1927', 'с. 6')) },
+    { tree: 'spruce', area: { bounds: [96, -60, 130, 96], count: 60, seed: 86 }, height: 14, note: ours('Ели за дорогой.', 'Наше допущение.') },
+    { tree: 'birch', at: [[33, 40, 9], [44, 24.5, 10], [-38, 38, 9], [77, 40, 11], [-22, 58, 10]], note: ours('Голые берёзы у домов.', 'Наше допущение.') },
+  ],
   clutter: [...clutter, { kind: 'stander', at: HANDS7,
     note: once('Ткачи и ткачихи у дальних станков.', 'Работали пара станков на человека; сколько людей было в этом зале утром 7 января, не сказано (Невский, с. 203–204).', at('nevsky1924', 'с. 203–204')) }],
   halt: { item: 'gaz', space: 'tkatskaya' },
