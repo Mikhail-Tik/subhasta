@@ -86,9 +86,11 @@ class TreeKit {
   private sway: number[] = []; private leaf: number[] = []; private card: number[] = [];
   constructor(readonly height: number) {}
   private add(g: THREE.BufferGeometry, colour: number, fall: number, leaf: number, crown?: THREE.Vector3, fixedSway?: number, dark = 1) {
-    const geo = g.index ? g.toNonIndexed() : g;
+    /* bark is round: a limb keeps the normals of its cylinder, foliage takes those of its faces */
+    if (!leaf && g.index && !g.getAttribute('card')) g.computeVertexNormals();
+    const round = !leaf && !!g.index && !!g.getAttribute('normal'), geo = g.index ? g.toNonIndexed() : g;
     if (g !== geo) g.dispose();
-    geo.computeVertexNormals();
+    if (!round) geo.computeVertexNormals();
     const p = geo.getAttribute('position'), n = geo.getAttribute('normal'), sheet = geo.getAttribute('card') as THREE.BufferAttribute | undefined;
     const c = new THREE.Color(colour), f = new THREE.Color(fall), v = new THREE.Vector3(), m = new THREE.Vector3(), r = new THREE.Vector3();
     for (let i = 0; i < p.count; i++) {
@@ -116,6 +118,25 @@ class TreeKit {
     g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
     g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
     this.add(g, colour, colour, 0);
+  }
+  /** the bark of a bent trunk: rings about its axis, each vertex with its own radius and colour (`at` gives the axis at a height) */
+  bole(at: (y: number) => [number, number, number], rows: readonly number[], seg: number, tint: (a: number, y: number) => number, knot: (a: number, y: number) => number = () => 1) {
+    const ring = (y: number, i: number): THREE.Vector3 => { const a = ((i % seg) / seg) * TAU, [x, z, q] = at(y), d = q * knot(a, y); return new THREE.Vector3(x + Math.cos(a) * d, y, z + Math.sin(a) * d); };
+    const c = new THREE.Color(), out = new THREE.Vector3();
+    for (let j = 0; j + 1 < rows.length; j++) for (let i = 0; i < seg; i++) for (const [di, dj] of [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]] as const) {
+      const y = rows[j + dj]!, a = (((i + di) % seg) / seg) * TAU, v = ring(y, i + di), [x, z] = at(y);
+      c.setHex(tint(a, y)); out.set(v.x - x, 0, v.z - z).normalize();
+      this.pos.push(v.x, v.y, v.z); this.nor.push(out.x, 0.02, out.z);
+      this.col.push(c.r, c.g, c.b); this.fall.push(c.r, c.g, c.b);
+      this.sway.push(Math.pow(Math.max(0, Math.min(1, y / this.height)), 1.8)); this.leaf.push(0); this.card.push(-1, -1);
+    }
+  }
+  /** a mark on the bark: a patch that lies round the trunk from angle a, `wide` radians, `tall` metres, pointed at both ends */
+  mark(at: (y: number) => [number, number, number], a: number, y: number, wide: number, tall: number, colour: number) {
+    const n = Math.max(2, Math.ceil(wide / 0.55)), p: number[] = [], [x, z, q] = at(y), d = q + 0.004;
+    const on = (u: number, s: number): number[] => { const b = a + (u - 0.5) * wide, h = s * tall * 0.5 * Math.sqrt(Math.max(0, 1 - (2 * u - 1) ** 2)); return [x + Math.cos(b) * d, y + h, z + Math.sin(b) * d]; };
+    for (let i = 0; i < n; i++) { const u = i / n, w = (i + 1) / n; p.push(...on(u, -1), ...on(u, 1), ...on(w, 1), ...on(u, -1), ...on(w, 1), ...on(w, -1)); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); this.add(g, colour, colour, 0);
   }
   /** cards of leaves: each a square of the sheet's tile at its place, its up and its right given, the foliage's light from the crown */
   private cards(list: { at: THREE.Vector3; x: THREE.Vector3; y: THREE.Vector3 }[], tile: Tile, colour: number, fall: number, crown: THREE.Vector3, sway: number | undefined, tone: (i: number) => number, leaf = 1) {
@@ -372,25 +393,32 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
     }
     case 'birch': {
       /* a white trunk with its black marks, darker at the foot; a light crown hanging on drooping twigs */
-      k.limb([0, 0, 0], [0, 1.2, 0], 0.24, 0.21, 0x4a4540, 8);
-      k.limb([0, 1.2, 0], [0.15, 13, 0.05], 0.21, 0.08, 0xdcd8cc, 7);
-      for (let i = 0; i < 9; i++) {
-        const y = 1.6 + i * 1.25 + r() * 0.5, rr = 0.2 - (y / 13) * 0.11 + 0.008;
-        k.limb([0.15 * (y / 13), y, 0.05 * (y / 13)], [0.15 * (y / 13), y + 0.12, 0.05 * (y / 13)], rr, rr, 0x23211f, 7);
-      }
+      const axis = (y: number): [number, number, number] => { const u = y / 13; return [0.16 * Math.sin(u * 2.6) + 0.05 * Math.sin(u * 7), 0.12 * Math.sin(u * 3.4 + 0.6) - 0.068, 0.205 * (1 - u) ** 0.75 + 0.045 + 0.13 * Math.exp(-y * 3.2)]; };
+      /* the foot in dark furrowed bark that runs up into the white in tongues; above, white bark warmed and greyed by patches */
+      k.bole(axis, [0, 0.15, 0.5, 0.95, 1.4, 1.9, 2.8, 4.2, 6.2, 9, 13], 11, (a, y) => {
+        const edge = 1.05 + 0.4 * Math.sin(a * 2 + 0.7) + 0.25 * Math.sin(a * 5 + 2), n = wh(Math.round(a * 4), Math.round(y * 3));
+        if (y < edge) return n > 0.6 ? 0x57504a : 0x3f3a36;
+        if (y > 10.5) return 0xa89a8c;
+        return n > 0.78 ? 0xc9c2b2 : n > 0.4 ? 0xe2ded2 : 0xd8d3c6;
+      }, (a, y) => 1 + (y < 1.2 ? 0.1 * Math.sin(a * 3 + 1) * Math.exp(-y * 1.4) : 0) + 0.02 * Math.sin(a * 2 + y));
+      for (let i = 0; i < 18; i++) { const y = 1.7 + 0.42 * i + 0.25 * r(); k.mark(axis, i * 2.39996 + r(), y, 0.5 + 1.1 * r(), 0.02 + 0.03 * r(), 0x2b2826); }
+      /* the dark eyebrows where a bough once grew */
+      for (let i = 0; i < 5; i++) k.mark(axis, i * 2.1 + r(), 2.2 + i * 1.2 + 0.5 * r(), 1.1, 0.13 + 0.07 * r(), 0x2e2a28);
       if (s === 'bare') {
         k.limb([0.15, 13, 0.05], [0.2, 15.2, 0.05], 0.08, 0.03, 0x8d7f76, 5);
         bareTree(k, r, { from: [0.13, 4.6, 0.04], radius: 0.13, bark: 0x62544d, twig: 0x6b5c55, limbs: 12, first: 5.2, rise: 1.25, bend: -0.55, crown: [10.4, 2.9, 5.6], leader: false, hang: 2 });
         break;
       }
       const tips: V3[] = [];
-      for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * TAU + r(), y0 = 6.5 + i;
-        k.branch(r, [0.1, y0, 0], up(Math.cos(a), 0.9, Math.sin(a)), 1.35, 0.08, 1, 0x6a4f48, { spread: 0.5, up: -0.05 }, tips);
+      for (let i = 0; i < 9; i++) {
+        const a = i * 2.39996 + 0.5 * r(), y0 = 4.4 + i * 0.85, [x, z] = axis(y0);
+        k.branch(r, [x, y0, z], up(Math.cos(a), 1.1, Math.sin(a)), 1.5 - i * 0.05, 0.065, 1, 0x6a4f48, { spread: 0.45, up: -0.05 }, tips);
       }
-      dome(k, r, [10, 2.9, 5.2, 13], [0.15, 0], 1.15, summer, fall, 'small');
-      /* the hanging ends of the twigs */
-      for (let i = 0; i < 9; i++) { const a = i * 2.39996, d = 1.5 + 1.2 * r(), y = 8 + 2.6 * r(); k.strands([0.15 + Math.cos(a) * d, y, Math.sin(a) * d], 1.3, 2.6 + r(), a, summer, fall, [0.15, y - 0.5, 0], 0.5); }
+      /* an egg, broadest below its middle, open to the sky in places */
+      dome(k, r, [10.3, 2.7, 5, 12], [0.1, 0], 1.15, summer, fall, 'small');
+      for (let i = 0; i < 6; i++) { const a = i * 1.0472 + 0.6 * r(), d = 1.7 + 0.7 * r(); k.clump([Math.cos(a) * d, 5.6 + 1.5 * r(), Math.sin(a) * d], 0.95 + 0.3 * r(), summer, fall, { sy: 1.1, crown: [0, 8, 0], tile: 'small', heart: 0, fill: 0.7 }); }
+      /* the hanging ends of the twigs, the lowest a man can reach */
+      for (let i = 0; i < 14; i++) { const a = i * 2.39996, d = 1.4 + 1.5 * r(), y = 5.6 + 5 * ((i * 0.618) % 1); k.strands([0.1 + Math.cos(a) * d, y, Math.sin(a) * d], 1.2, 2.4 + 1.2 * r(), a, summer, fall, [0.1, y - 0.5, 0], 0.5); }
       break;
     }
     case 'willow': {
