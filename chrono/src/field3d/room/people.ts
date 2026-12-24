@@ -1096,7 +1096,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
           if (vCamNear < ${CAM_CLEAR.toFixed(2)}) {
             float keep = smoothstep(${(CAM_CLEAR * 0.4).toFixed(2)}, ${CAM_CLEAR.toFixed(2)}, vCamNear);
             float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-            if (n > keep) discard;
+            if (n > keep * 1.1 - 0.1) discard;
           }`)
         .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR))
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH)
