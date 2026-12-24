@@ -297,7 +297,7 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
     for (const [z, h] of [[-L / 2, 0.7], [L / 2, 1.0]] as const) { k.stick([-W / 2, h, z], [W / 2, h, z], 0.012, 0.012, STEEL, 8).stick([-W / 2, Y - 0.06, z], [W / 2, Y - 0.06, z], 0.012, 0.012, STEEL, 8);
       for (const x of [-0.21, 0, 0.21]) k.stick([x, Y - 0.06, z], [x, h, z], 0.006, 0.006, STEEL, 6); }
     /* two thin mattresses, the sheet, the bolster and the pillow, a green blanket: (1) turned back from the head */
-    const soft = (w: number, h: number, d: number, c: number, x: number, y: number, z: number, puff: number, rx = 0): void => { const g = new THREE.BoxGeometry(w, h, d, 14, 3, 18), p = g.getAttribute('position');
+    const soft = (w: number, h: number, d: number, c: number, x: number, y: number, z: number, puff: number, rx = 0): void => { const g = new THREE.BoxGeometry(w, h, d, 10, 2, 13), p = g.getAttribute('position');
       for (let i = 0; i < p.count; i++) { const u = p.getX(i) / (w / 2), v = p.getZ(i) / (d / 2), t = p.getY(i) / (h / 2), r = 1 - 0.06 * t * t; p.setXYZ(i, p.getX(i) * r, p.getY(i) + (t > 0 ? puff * (1 - u ** 4) * (1 - v ** 6) + 0.006 * Math.sin(u * 5 + v * 9) : 0), p.getZ(i) * (1 - 0.03 * t * t)); }
       g.computeVertexNormals(); k.put(g, c, [x, y, z], [rx, 0, 0]); };
     soft(W - 0.05, 0.09, L - 0.06, TICK, 0, Y, 0, 0.004); soft(W - 0.06, 0.1, L - 0.08, SHEET, 0, Y + 0.09, 0, 0.014);
@@ -312,9 +312,11 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
     const k = new Kit(), W = 0.62, H = 1.86, BLUE = 0x8399a6, WHITE = 0xe9e4d8, DARK = 0x191613, a = s ? 1.95 : 0.13;
     k.box(W, H, 0.012, DARK, [0, H / 2 + 0.17, 0.002]);
     /* the hollow painted dark: a floor board, the cap, the crust and the candle end on it, a coat's nail */
-    k.box(W, 0.02, 0.1, 0x3a2c1e, [0, 0.18, -0.045]); k.box(W - 0.04, 0.5, 0.006, 0x2a241d, [0, 0.45, -0.006]);
-    k.lathe([[0, 0], [0.1, 0], [0.105, 0.02], [0.085, 0.07], [0.04, 0.095], [0, 0.1]], 0x4a3b2c, [-0.15, 0.19, -0.05], 0, 18); k.lathe([[0.001, 0], [0.022, 0], [0.02, 0.022], [0.014, 0.034], [0, 0.036]], 0xd9ceb0, [0.06, 0.19, -0.05], 0, 12).box(0.002, 0.012, 0.002, 0x1a1512, [0.06, 0.232, -0.05]);
-    k.put(new THREE.SphereGeometry(1, 12, 8).scale(0.055, 0.026, 0.036), 0x5a3d24, [0.19, 0.213, -0.055], [0, 0.6, 0.1]).put(new THREE.SphereGeometry(1, 10, 6).scale(0.012, 0.02, 0.03), 0xa98a5e, [0.235, 0.215, -0.075], [0, 0.6, 0]);
+    if (s) k.box(W, 0.02, 0.1, 0x3a2c1e, [0, 0.18, -0.045]); k.box(W - 0.04, 0.5, 0.006, 0x2a241d, [0, 0.45, -0.006]);
+    if (s) {
+      k.lathe([[0, 0], [0.1, 0], [0.105, 0.02], [0.085, 0.07], [0.04, 0.095], [0, 0.1]], 0x4a3b2c, [-0.15, 0.19, -0.05], 0, 18); k.lathe([[0.001, 0], [0.022, 0], [0.02, 0.022], [0.014, 0.034], [0, 0.036]], 0xd9ceb0, [0.06, 0.19, -0.05], 0, 12).box(0.002, 0.012, 0.002, 0x1a1512, [0.06, 0.232, -0.05]);
+      k.put(new THREE.SphereGeometry(1, 12, 8).scale(0.055, 0.026, 0.036), 0x5a3d24, [0.19, 0.213, -0.055], [0, 0.6, 0.1]).put(new THREE.SphereGeometry(1, 10, 6).scale(0.012, 0.02, 0.03), 0xa98a5e, [0.235, 0.215, -0.075], [0, 0.6, 0]);
+    }
     /* the leaf on its hinge at the left: the dado's white below, the wall's blue above, no handle but a small ring */
     k.group((g) => { g.box(W, 0.63, 0.024, WHITE, [W / 2, 0.485, 0]).box(W, H - 0.71, 0.024, BLUE, [W / 2, 1.455, 0]).box(W, 0.08, 0.05, WHITE, [W / 2, 0.84, -0.008]).box(0.02, H, 0.026, 0x6a5a44, [W - 0.01, H / 2 + 0.17, 0.001]);
       g.arc(0.018, 0.003, 0xb8954a, [W - 0.07, 1.05, -0.02], [0, 0, 0], Math.PI * 2, 5, 16); }, [-W / 2, 0, -0.03], [0, a, 0]);
