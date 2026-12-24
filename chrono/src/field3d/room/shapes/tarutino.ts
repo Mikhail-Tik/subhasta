@@ -417,31 +417,75 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
 
   /** B-58: a copy of the Kursk icon of the Sign: the board, the gold ground, the Mother of God orans, the Child in the medallion */
   'tar-znamenie': () => {
-    const k = new Kit(), W = 0.31, H = 0.4, T = 0.024, BOARD = 0x8a6a42, MARGIN = 0x6a2a1e, GOLD = 0xc9a24a, NIMBUS = 0xe0bd62;
-    const MAPHORION = 0x6e2418, CHITON = 0x24384e, OCHRE = 0xcfa478, MEDALLION = 0x2e4a66, GOLD_LINE = 0xd8b45a;
+    /* B-59: drawn closer to the type of the Sign as its icons are painted: the board with raised margins and the recessed field
+       (ковчег) with its bevel; the gold ground; the Mother of God half-length, orans, in a cherry maphorion edged with gold and marked
+       with three stars (on the brow and the shoulders), the blue cap at her brow, the blue cuffs at her raised hands; on her breast the
+       round medallion, blue within a gold rim, with the Child Emmanuel in a gold-hatched garment, both hands raised in blessing, his
+       nimbus crossed; the red monograms of the Mother of God at the top. The faces are left as plain ochre ovals. What this copy looked
+       like is not recorded: ours, after the type */
+    const k = new Kit(), W = 0.31, H = 0.4, T = 0.026, BOARD = 0x7a5a36, MARGIN = 0x8a2a1c, BEVEL = 0x5a1a12, GOLD = 0xc9a24a, GOLD_LOW = 0xb88f3e;
+    const NIMBUS = 0xe2c066, MAPHORION = 0x6a1e16, MAPH_SHADE = 0x4e1610, EDGE = 0xd8b45a, CHITON = 0x22405e, OCHRE = 0xcfa478;
+    const MEDALLION = 0x2a4a6e, MED_DEEP = 0x1c3452, HIMATION = 0xc8973e, ASSIST = 0xf0d27a, RED = 0xa32818;
     k.box(W, H, T, BOARD, [0, H / 2, 0]);
-    k.box(W + 0.004, H + 0.004, 0.004, MARGIN, [0, H / 2, -T / 2 - 0.001]);                              // the margins (поля), dark red
-    const f = -T / 2 - 0.004;                                                                          // the painted face, a little proud
-    k.box(W - 0.05, H - 0.05, 0.003, GOLD, [0, H / 2, f]);                                              // the ковчег: the gold ground
-    /* the Mother of God, half-length: the maphorion's broad shape, her raised arms, the blue chiton at the sleeves, her head and nimbus */
+    const F = -T / 2;                                                                    // the painted face of the board
+    k.box(W + 0.004, H + 0.004, 0.004, MARGIN, [0, H / 2, F - 0.001]);                  // the margins (поля)
+    k.box(W - 0.044, H - 0.044, 0.004, BEVEL, [0, H / 2, F - 0.0025]);                  // the bevel (лузга) round the field
+    const f = F - 0.0055;                                                                 // the field, a little proud of the bevel's line
+    k.box(W - 0.052, H - 0.052, 0.003, GOLD, [0, H / 2, f]);                            // the gold ground
+    k.box(W - 0.052, 0.05, 0.003, GOLD_LOW, [0, 0.051, f - 0.0002]);                     // the ground warmer at the foot
+    const L = (dz: number) => f - 0.0015 - dz;                                            // layers towards the eye
+    /* the nimbus behind the head */
+    k.put(new THREE.CircleGeometry(0.047, 28).rotateY(Math.PI), NIMBUS, [0, 0.312, L(0.0004)]);
+    k.put(new THREE.RingGeometry(0.0445, 0.047, 28).rotateY(Math.PI), 0x9a7a30, [0, 0.312, L(0.0006)]);
+    /* the maphorion: the broad shape of the shoulders and the hood over the head, edged with gold */
     const body = new THREE.Shape();
-    body.moveTo(-0.1, 0.03); body.lineTo(0.1, 0.03); body.lineTo(0.085, 0.2); body.quadraticCurveTo(0.06, 0.27, 0, 0.275);
-    body.quadraticCurveTo(-0.06, 0.27, -0.085, 0.2); body.lineTo(-0.1, 0.03);
-    k.put(new THREE.ShapeGeometry(body, 8).rotateY(Math.PI), MAPHORION, [0, 0, f - 0.0025]);
+    body.moveTo(-0.112, 0.026); body.lineTo(0.112, 0.026); body.lineTo(0.104, 0.17); body.quadraticCurveTo(0.088, 0.24, 0.044, 0.268);
+    body.quadraticCurveTo(0.038, 0.33, 0, 0.342); body.quadraticCurveTo(-0.038, 0.33, -0.044, 0.268);
+    body.quadraticCurveTo(-0.088, 0.24, -0.104, 0.17); body.lineTo(-0.112, 0.026);
+    k.put(new THREE.ShapeGeometry(body, 10).scale(1.035, 1.012, 1).translate(0, -0.002, 0).rotateY(Math.PI), EDGE, [0, 0, L(0.0008)]);
+    k.put(new THREE.ShapeGeometry(body, 10).rotateY(Math.PI), MAPHORION, [0, 0, L(0.0012)]);
+    /* its folds falling from the shoulders, darker */
+    for (const [x, rz, len] of [[-0.06, 0.12, 0.12], [-0.03, 0.05, 0.13], [0.03, -0.05, 0.13], [0.06, -0.12, 0.12]] as const)
+      k.box(0.006, len, 0.0006, MAPH_SHADE, [x, 0.03 + len / 2, L(0.0016)], [0, 0, rz]);
+    /* the face in the hood's oval, the blue cap at the brow under it, the three stars */
+    k.put(new THREE.CircleGeometry(0.03, 20).scale(0.76, 1, 1).rotateY(Math.PI), CHITON, [0, 0.3, L(0.0016)]);
+    k.put(new THREE.CircleGeometry(0.024, 18).scale(0.74, 1, 1).rotateY(Math.PI), OCHRE, [0, 0.294, L(0.002)]);
+    const star = (x: number, y: number) => {
+      const st = new THREE.Shape();
+      for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, r = i % 2 ? 0.0034 : 0.0085; st[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); }
+      k.put(new THREE.ShapeGeometry(st).rotateY(Math.PI), EDGE, [x, y, L(0.0022)]);
+    };
+    star(0, 0.334); star(-0.072, 0.214); star(0.072, 0.214);
+    /* the arms raised in prayer: the wide sleeves of the maphorion, the blue cuffs edged with gold, the open palms */
     for (const x of [-1, 1]) {
-      k.box(0.028, 0.11, 0.003, MAPHORION, [x * 0.1, 0.235, f - 0.0035], [0, 0, x * -0.35]);          // the sleeves raised
-      k.box(0.02, 0.02, 0.003, CHITON, [x * 0.118, 0.288, f - 0.0045], [0, 0, x * -0.35]);              // the cuffs
-      k.box(0.016, 0.022, 0.003, OCHRE, [x * 0.125, 0.306, f - 0.0055]);                                // the open palms
+      k.group((g) => {
+        g.box(0.034, 0.11, 0.0008, MAPHORION, [0, 0.055, 0]);
+        g.box(0.036, 0.004, 0.0008, EDGE, [0, 0.11, -0.0002]);
+        g.box(0.026, 0.02, 0.0008, CHITON, [0, 0.12, -0.0002]);
+        g.box(0.027, 0.003, 0.0008, EDGE, [0, 0.131, -0.0004]);
+        g.put(new THREE.CircleGeometry(0.012, 12).scale(0.85, 1.25, 1).rotateY(Math.PI), OCHRE, [0, 0.146, -0.0006]);
+      }, [x * 0.097, 0.176, L(0.0014)], [0, 0, x * -0.3]);
     }
-    k.put(new THREE.CircleGeometry(0.045, 20).rotateY(Math.PI), NIMBUS, [0, 0.31, f - 0.0018]);
-    k.put(new THREE.CircleGeometry(0.03, 16).scale(0.78, 1, 1).rotateY(Math.PI), MAPHORION, [0, 0.305, f - 0.0032]);
-    k.put(new THREE.CircleGeometry(0.019, 14).scale(0.78, 1, 1).rotateY(Math.PI), OCHRE, [0, 0.302, f - 0.0038]);
-    /* the medallion on her breast with the Child Emmanuel in it, his nimbus and his gold-hatched garment */
-    k.put(new THREE.CircleGeometry(0.052, 22).rotateY(Math.PI), GOLD_LINE, [0, 0.15, f - 0.0032]);
-    k.put(new THREE.CircleGeometry(0.047, 22).rotateY(Math.PI), MEDALLION, [0, 0.15, f - 0.0036]);
-    k.put(new THREE.CircleGeometry(0.016, 14).rotateY(Math.PI), NIMBUS, [0, 0.172, f - 0.004]);
-    k.put(new THREE.CircleGeometry(0.01, 12).scale(0.8, 1, 1).rotateY(Math.PI), OCHRE, [0, 0.17, f - 0.0044]);
-    k.box(0.036, 0.038, 0.002, GOLD, [0, 0.135, f - 0.0042]);
+    /* the medallion on her breast: the gold rim, the blue deepening outward, and in it the Child Emmanuel, half-length */
+    k.put(new THREE.CircleGeometry(0.054, 32).rotateY(Math.PI), EDGE, [0, 0.148, L(0.0024)]);
+    k.put(new THREE.CircleGeometry(0.0495, 32).rotateY(Math.PI), MED_DEEP, [0, 0.148, L(0.0028)]);
+    k.put(new THREE.CircleGeometry(0.041, 32).rotateY(Math.PI), MEDALLION, [0, 0.148, L(0.0031)]);
+    k.put(new THREE.CircleGeometry(0.016, 18).rotateY(Math.PI), NIMBUS, [0, 0.172, L(0.0034)]);
+    for (const [dx, dy, w, h] of [[0, 0.007, 0.004, 0.012], [-0.009, 0, 0.007, 0.003], [0.009, 0, 0.007, 0.003]] as const)
+      k.box(w, h, 0.0005, RED, [dx, 0.172 + dy, L(0.0036)]);                              // the cross in his nimbus
+    k.put(new THREE.CircleGeometry(0.0098, 14).scale(0.82, 1, 1).rotateY(Math.PI), OCHRE, [0, 0.169, L(0.004)]);
+    const child = new THREE.Shape();
+    child.moveTo(-0.028, 0.112); child.lineTo(0.028, 0.112); child.quadraticCurveTo(0.03, 0.145, 0.012, 0.158); child.lineTo(-0.012, 0.158);
+    child.quadraticCurveTo(-0.03, 0.145, -0.028, 0.112);
+    k.put(new THREE.ShapeGeometry(child, 8).rotateY(Math.PI), HIMATION, [0, 0, L(0.0036)]);
+    for (let i = 0; i < 5; i++) k.box(0.0012, 0.03, 0.0004, ASSIST, [-0.016 + i * 0.008, 0.13, L(0.004)], [0, 0, (i - 2) * 0.12]);   // the gold hatching
+    for (const x of [-1, 1]) k.put(new THREE.CircleGeometry(0.0055, 10).scale(0.8, 1.2, 1).rotateY(Math.PI), OCHRE, [x * 0.026, 0.152, L(0.004)]);
+    /* the monograms ΜΡ ΘΥ in red at the top, each under its titlo: a hint of the letters, not a lettering */
+    for (const x of [-1, 1]) {
+      const cx = x * 0.098;
+      k.box(0.022, 0.0025, 0.0005, RED, [cx, 0.36, L(0.0008)]);
+      for (let i = 0; i < 3; i++) k.box(0.0026, 0.014, 0.0005, RED, [cx - 0.007 + i * 0.007, 0.346, L(0.0008)]);
+    }
     /* the hanger at the top of the back */
     k.arc(0.012, 0.002, 0x4a4440, [0, H + 0.008, T / 2 - 0.004], undefined, Math.PI, 4, 10);
     return k.done();

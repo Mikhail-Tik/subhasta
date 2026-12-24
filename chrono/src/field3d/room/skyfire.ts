@@ -19,7 +19,7 @@ const smooth = (a: number, b: number, x: number): number => { const t = Math.max
 /** puffs of a plume; tongues of flame of a quarter, and one glow */
 const PUFFS = 26, TONGUES = 7;
 /** B-59: the share of the night's glare that a burning city casts on its sky in daylight */
-const DAY_GLARE = 0.4;
+const DAY_GLARE = 0.75;
 /** the same for a camp's fire or a single house, some thirty metres across at most: there are hundreds of them */
 const FEW = { puffs: 9, tongues: 3 };
 
