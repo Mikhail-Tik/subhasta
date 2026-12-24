@@ -620,7 +620,8 @@ export interface ObeliskFeature { kind: 'obelisk'; id?: string; at: V3; height: 
 export interface SculptureFeature {
   kind: 'sculpture';
   id?: string;
-  figure: 'statue' | 'sphinx' | 'vase' | 'putto';
+  /** victory: a winged figure with a wreath and a palm branch; chariot: a triumphal car with its wheels, pole and yoke (A-25) */
+  figure: 'statue' | 'sphinx' | 'vase' | 'putto' | 'victory' | 'chariot';
   /** what it is cast or cut in (stone by default): a chariot's Glory is metal (A-23) */
   material?: Material;
   places: { at: V3; turn?: number }[];

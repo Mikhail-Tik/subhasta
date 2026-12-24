@@ -1206,6 +1206,92 @@ export const PROTOS: Record<string, (w: Writer) => void> = {
       [0.08, 0.84], [0.1, 0.92], [0.05, 1.04], [0.001, 1.1]], 10);
     for (const s of [-1, 1]) w.box(s * 0.25, s * 0.25 + s * 0.06, 0.5, 0.7, -0.025, 0.025);
   },
+  /** a Victory, a winged woman in a long chiton girded under the breast, 2.2 m high with her wreath, facing +z: the right hand raises a
+   *  laurel wreath, the left holds a palm branch across the body, the wings rise from the shoulders back and out (A-25: Narva Gate's
+   *  Glory, «Ника с пальмовой ветвью и лавровым венком», and its genii «with wreaths of laurel», Baedeker 1914, p. 129) */
+  victory: (w) => {
+    /* the chiton: a flared hem on a small foot, the girdle high, the breast, the shoulders; a little deeper than wide in no way */
+    w.within(new THREE.Matrix4().makeScale(1, 1, 0.8), () => w.lathe([[0.001, 0], [0.3, 0], [0.33, 0.04], [0.3, 0.16], [0.25, 0.45], [0.21, 0.8],
+      [0.18, 1.02], [0.15, 1.12], [0.17, 1.16], [0.2, 1.27], [0.2, 1.36], [0.17, 1.44], [0.1, 1.5], [0.05, 1.55], [0.001, 1.57]], 14));
+    /* folds of the skirt: a few ridges run down from the girdle */
+    for (let i = 0; i < 7; i++) {
+      const a = (-0.5 + i / 6) * 2.2, x = Math.sin(a), z = Math.cos(a);
+      w.within(new THREE.Matrix4().makeRotationY(a), () => w.lathe([[0.02, 0.06], [0.03, 0.4], [0.02, 1.0]], 5, [0, 0, (0.26 * 0.8) / Math.hypot(0.8 * x, z / 0.8)]));
+    }
+    w.lathe([[0.04, 1.55], [0.045, 1.6], [0.001, 1.62]], 8);                 // the neck
+    w.ball(0.1, [0, 1.71, 0.01], 1.18, 2);                                     // the head
+    w.ball(0.065, [0, 1.75, -0.08], 0.9, 1);                                   // the hair gathered behind
+    /* the right arm raised high and a little forward; the wreath above the hand, in the plane of the face */
+    w.within(new THREE.Matrix4().makeRotationZ(-0.38).setPosition(0.17, 1.43, 0.02), () => w.lathe([[0.055, 0], [0.045, 0.32], [0.038, 0.6], [0.03, 0.66]], 7));
+    for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; w.ball(0.034, [0.43 + 0.13 * Math.cos(a), 2.18 + 0.13 * Math.sin(a), 0.06], 1, 0, 0.2, 30 + i); }
+    /* the left arm bent at the elbow across the body, the palm branch held up beside the shoulder */
+    w.within(new THREE.Matrix4().makeRotationZ(Math.PI - 0.25).setPosition(-0.18, 1.42, 0.02), () => w.lathe([[0.05, 0], [0.042, 0.3]], 7));
+    w.within(new THREE.Matrix4().makeRotationX(-1.2).setPosition(-0.26, 1.14, 0.04), () => w.lathe([[0.04, 0], [0.032, 0.26]], 7));
+    w.within(new THREE.Matrix4().makeRotationZ(0.32).setPosition(-0.25, 1.08, 0.28), () => {
+      w.lathe([[0.012, 0], [0.008, 1.05]], 4);
+      for (let i = 0; i < 9; i++) {
+        const y = 0.35 + i * 0.075, L = 0.18 * Math.sin(Math.PI * (i + 1) / 10) + 0.05;
+        for (const sd of [-1, 1]) w.within(new THREE.Matrix4().makeRotationZ(sd * 0.9).setPosition(0, y, 0), () => w.box(-0.012, 0.012, 0, L, -0.004, 0.004));
+      }
+    });
+    /* the wings: from each shoulder blade, raised back and out, of long feathers fanned from the root */
+    for (const sd of [-1, 1]) {
+      w.within(new THREE.Matrix4().makeRotationY(sd * 0.62).setPosition(sd * 0.07, 1.34, -0.12), () => {
+        /* a closed wing, not a fan: the feathers' tips lie on one arc and a web fills the wing between them, so it reads as one form
+           with a feathered edge; the coverts round over the shoulder of the wing */
+        const tips: V2[] = [], N = 13;
+        for (let i = 0; i < N; i++) {
+          const t = i / (N - 1), a = 1.52 - t * 0.8, L = 1.2 - 0.62 * t ** 0.8;   // the long primaries on top: the wing ends in a point, high
+          tips.push([sd * Math.cos(a) * L, 0.06 + Math.sin(a) * L]);
+          w.within(new THREE.Matrix4().makeRotationZ(sd > 0 ? a - Math.PI / 2 : Math.PI / 2 - a).setPosition(0, 0.06, -0.004 * i), () =>
+            w.prism([[-0.055, 0.25], [0.055, 0.25], [0.05, L - 0.06], [0.02, L + 0.03], [-0.03, L]], -0.011, 0.011));
+        }
+        const web: V2[] = [[0, -0.02], ...tips.map(([x, y]): V2 => [x * 0.93, y * 0.93])];
+        if (sd < 0) web.reverse();
+        w.prism(web, -0.008, 0.008);
+        w.within(new THREE.Matrix4().makeScale(1, 1, 0.3), () => w.ball(0.2, [sd * 0.13, 0.34, 0], 1.6, 1));
+      });
+    }
+  },
+  /** a triumphal chariot of beaten copper, facing +z, its car on the axle at 0: the breastwork curved round the front and falling to the
+   *  open back, the floor, two spoked wheels 1.7 m high, the pole rising forward to the yoke over the two middle horses of six, and traces
+   *  out to the others (A-25: «колесница из кованой меди», Kommersant on Klodt's horses; the shape of the car is a reconstruction) */
+  chariot: (w) => {
+    const R = 0.85;
+    w.box(-0.95, 0.95, 0.52, 0.62, -0.85, 0.75);                               // the floor
+    /* the breastwork: a U in plan, 1.25 m over the floor in front, 0.55 m at the open back, with a rolled rim */
+    const path: [number, number, number][] = [];
+    for (let i = 0; i <= 4; i++) path.push([-0.95, -0.85 + (i / 4) * 1.0, 0.55 + 0.25 * (i / 4)]);
+    for (let i = 1; i < 12; i++) { const a = Math.PI - (i / 12) * Math.PI; path.push([0.95 * Math.cos(a), 0.15 + 0.7 * Math.sin(a), 0.8 + 0.45 * Math.sin(a)]); }
+    for (let i = 4; i >= 0; i--) path.push([0.95, -0.85 + (i / 4) * 1.0, 0.55 + 0.25 * (i / 4)]);
+    const T = 0.05, fl = 0.62;
+    for (let i = 0; i + 1 < path.length; i++) {
+      const [x0, z0, h0] = path[i]!, [x1, z1, h1] = path[i + 1]!;
+      const nx = z1 - z0, nz = -(x1 - x0), l = Math.hypot(nx, nz) || 1, ox = (nx / l) * T, oz = (nz / l) * T;
+      w.quad([x0, fl, z0], [x1, fl, z1], [x1, fl + h1, z1], [x0, fl + h0, z0], [-ox, 0, -oz]);
+      w.quad([x1 + ox, fl, z1 + oz], [x0 + ox, fl, z0 + oz], [x0 + ox, fl + h0, z0 + oz], [x1 + ox, fl + h1, z1 + oz], [ox, 0, oz]);
+      w.quad([x0, fl + h0, z0], [x1, fl + h1, z1], [x1 + ox, fl + h1, z1 + oz], [x0 + ox, fl + h0, z0 + oz], [0, 1, 0]);
+      const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, mh = (h0 + h1) / 2;
+      w.ball(0.045, [mx + ox / 2, fl + mh, mz + oz / 2], 1, 0);              // the rolled rim
+      if (i % 3 === 1) w.ball(0.07, [mx + ox * 1.4, fl + mh * 0.55, mz + oz * 1.4], 0.7, 1, 0.15, 60 + i); // a boss of the frieze
+    }
+    /* the axle and the two wheels: rim, eight spokes, the hub */
+    w.within(new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(1.32, R, 0), () => w.lathe([[0.05, 0], [0.05, 2.64]], 6));
+    for (const sd of [-1, 1]) {
+      const x = sd * 1.18;
+      for (let k = 0; k < 28; k++) w.within(new THREE.Matrix4().makeRotationX((k / 28) * Math.PI * 2).setPosition(x, R, 0), () => w.box(-0.05, 0.05, R - 0.08, R, -0.1, 0.1));
+      for (let k = 0; k < 8; k++) w.within(new THREE.Matrix4().makeRotationX((k / 8) * Math.PI * 2 + 0.2).setPosition(x, R, 0), () => w.box(-0.022, 0.022, 0.12, R - 0.06, -0.025, 0.025));
+      w.within(new THREE.Matrix4().makeRotationZ(-sd * Math.PI / 2).setPosition(x - sd * 0.12, R, 0), () => w.lathe([[0.1, 0], [0.13, 0.08], [0.13, 0.16], [0.07, 0.26]], 10));
+    }
+    /* the pole, from under the front of the car up to the yoke; the yoke over the two middle horses; the traces to the others */
+    const rod = (a: V3, b: V3, r: number) => {
+      const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L = d.length();
+      w.within(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.normalize())).setPosition(a[0], a[1], a[2]), () => w.lathe([[r, 0], [r * 0.85, L]], 6));
+    };
+    rod([0, 0.6, 0.85], [0, 1.95, 3.05], 0.07);
+    w.box(-1.05, 1.05, 1.9, 2.02, 3.0, 3.12);
+    for (const sd of [-1, 1]) for (const x of [1.53, 2.55]) rod([sd * 0.85, 0.9, 0.7], [sd * x, 1.6, 2.75], 0.02);
+  },
   /** a putto: a small round child on a cloud */
   putto: (w) => {
     w.ball(0.28, [0, 0.22, 0], 0.6, 1, 0.1, 4);
