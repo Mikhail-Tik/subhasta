@@ -12,7 +12,7 @@ import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, clothColor, clothNormal, clothPar
 import { atDetail } from './figure';
 import { LEG } from './gait';
 import { likenessOf } from './likeness';
-import { buildFigure, CAM_CLEAR, DRESSES, SEAT, WOMEN, type DressSpec } from './people';
+import { buildFigure, CAM_CLEAR, DRESSES, overDress, SEAT, WOMEN, type DressSpec } from './people';
 
 const D2R = Math.PI / 180;
 /** a fixed scatter in [0, 1) over the ground */
@@ -49,10 +49,16 @@ const plain = (f: Figure): boolean => !likenessOf(f.id) && (f.height ?? 1.7) > 1
 const CLOTHS = [0x6b6a5c, 0x2c2b2a, 0x4a3a2e, 0x2a3040, 0x55524a, 0x3e3a36, 0x5e4632, 0x36423a];
 /** and of the women's dresses out of doors: madder, indigo, grey, olive, drab, plum */
 const STUFFS = [0x6a3f38, 0x35445e, 0x6e6a62, 0x55543f, 0x7d6d57, 0x40353f, 0x2c2a2e, 0x4b5753];
+/** sheepskins, tanned lighter and darker, and dyed black */
+const SHEEP = [0x8c6b48, 0x75573a, 0xa08058, 0x5c4532, 0x86694c, 0x3a3029];
 /** the scarfs: bleached linen, madder, ochre, grey wool, dark blue, brown, black */
 const SCARFS = [0xcfc8b8, 0x8a3a30, 0xa07c42, 0x77736c, 0x343f58, 0x5e4736, 0x29272a];
 /** a town coat as the tailor makes it, before it is dyed */
 const GREY = 0x8a8a8a;
+const SCARFED = new Set(['shawl', 'kerchief']);
+/** whether a scarf or a shawl is on the head, by the dress or by what is worn over it for the winter; the cloth one goes in */
+const scarfed = (f: Figure): boolean => (f.wears?.hat ? SCARFED.has(f.wears.hat) : DRESSES[f.dress].hat === 'kerchief');
+const clothOf = (f: Figure): number => (f.wears?.coat && f.wears.color !== undefined ? f.wears.color : f.palette?.[0] ?? DRESSES[f.dress].palette[0]);
 const yearOf = (data: Pick<Peopled, 'date'>): number => +(/^[+-]?\d+/.exec(data.date)?.[0] ?? 1900);
 /** the frost of a Russian winter: a part of the men of the people and of the soldiers wear a papakha */
 const furry = (data: Peopled): boolean => { const m = +(/-(\d\d)-/.exec(data.date)?.[1] ?? 6); return (m > 10 || m < 4) && data.lat > 50 && data.lng > 20; };
@@ -99,7 +105,7 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
       const extras: DressSpec['extras'] = [...plainer, ...(boots ? ['boots' as const] : []), ...(tash && !d.extras.includes('moustache') ? ['moustache' as const] : [])], over: Partial<DressSpec> = {
         ...(cold && FURRED.has(dress) && k % 5 < 2 ? { hat: 'papakha' as const } : !open && town && d.hat !== 'none' && k % 4 < 3 ? { hat: 'none' as const } : {}), ...(boots ? { shin: 'dark' as const } : {}), ...(beard !== !!d.beard ? { beard } : {}), ...(extras.join() !== d.extras.join() ? { extras } : {}) };
       if (pale) legs.lerp(new THREE.Color(0x46444a), 0.85);
-      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, holds: undefined, does: undefined, palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), accent] }, town,
+      makes.push({ figure: { ...of, id: `${data.id}/throng-${dress}-${first + k}`, pose: 'stand', height: 1.7, path: undefined, holds: undefined, does: undefined, ...(of.wears ? { wears: { ...of.wears, ...(town && of.wears.coat ? { color: GREY } : {}), ...(SCARFED.has(of.wears.hat ?? '') ? { hatColor: accent } : {}) } } : {}), palette: [town ? GREY : tint(outer, k < models.length ? 1 : shade), tint(legs.getHex(), 0.8 + 0.4 * lot(first + k, 4, 5)), accent] }, town,
         ...(Object.keys(over).length ? { over } : {}) });
     }
     for (const i of list) {
@@ -113,12 +119,12 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
       s.make = best;
       if (town) {
         /* one of three has the living one's cloth, the others some other; a footman's red is his alone */
-        const own = after[i]!.palette?.[0] ?? DRESSES[dress].palette[0], of = woman ? STUFFS : CLOTHS, hue = new THREE.Color(own).getHSL({ h: 0, s: 0, l: 0 }), livery = !woman && hue.s > 0.5 && hue.l > 0.12, pick = lot(s.x, s.z, 7) * (livery ? 1 : 1.5);
+        const own = clothOf(after[i]!), of = after[i]!.wears?.coat === 'tulup' ? SHEEP : woman ? STUFFS : CLOTHS, hue = new THREE.Color(own).getHSL({ h: 0, s: 0, l: 0 }), livery = !woman && hue.s > 0.5 && hue.l > 0.12, pick = lot(s.x, s.z, 7) * (livery ? 1 : 1.5);
         const dyed = (n: number): number => (livery ? of[n % of.length]! : new THREE.Color(own).lerp(new THREE.Color(of[n % of.length]!), 0.75).getHex()), at = Math.floor(pick * of.length);
         s.coat = pick < 1 ? dyed(at) : own;
         /* and not the cloth of one's like close by */
         for (let n = 1; n < of.length && around.some((o) => o.make === best && o.coat === s.coat && Math.hypot(o.x - s.x, o.z - s.z) < 1.6); n++) s.coat = dyed(at + n);
-        if (DRESSES[dress].hat === 'kerchief') s.scarf = 1 + Math.floor(lot(s.x, s.z, 8) * SCARFS.length);
+        if (scarfed(makes[best]!.figure)) s.scarf = 1 + Math.floor(lot(s.x, s.z, 8) * SCARFS.length);
       }
       const key = cell(s.x, s.z); beside.set(key, [...(beside.get(key) ?? []), s]);
     }
@@ -251,7 +257,7 @@ function packed(g: THREE.BufferGeometry, outer: number, woman: boolean, scarf: n
 const joined = (...parts: THREE.BufferGeometry[]): THREE.BufferGeometry => { const all = mergeGeometries(parts, false)!; parts.forEach((p) => p.dispose()); return all; };
 /** a person made in full and at fewer sides (the head keeps its own: a face is known by it), and the colour of the hair (it is the tailor's own choice) */
 export function made(make: Make, year: number): { full: THREE.BufferGeometry; half: THREE.BufferGeometry; hair: THREE.Color; beard: boolean } {
-  const over = make.over, scarf = make.town && DRESSES[make.figure.dress].hat === 'kerchief' ? make.figure.palette![2] : null, woman = WOMEN.has(make.figure.dress), outer = make.figure.palette![0];
+  const over = make.over, scarf = make.town && scarfed(make.figure) ? make.figure.palette![2] : null, woman = WOMEN.has(make.figure.dress), outer = make.figure.palette![0];
   const [a, b] = [0.6, 0.3].map((share) => atDetail(share, () => buildFigure(make.figure, 0, 0, null, year, over))) as [THREE.BufferGeometry, THREE.BufferGeometry];
   const hair = new THREE.Color(0, 0, 0), col = a.getAttribute('color'), stuff = a.getAttribute('aStuff'), pos = a.getAttribute('position');
   let n = 0, low = 0;
@@ -267,7 +273,7 @@ export function made(make: Make, year: number): { full: THREE.BufferGeometry; ha
 /** what a vertex of the plain form belongs to; the hat and the skirt take their shape from the person */
 const PART = { coat: 0, skirt: 1, arm: 2, hand: 3, leg: 4, boot: 5, skin: 6, hair: 7, crown: 8, peak: 9, beard: 10, shin: 11 } as const;
 /** hats as the plain form tells them: bare, a cap, a tall fur hat, a scarf over the hair, a silk hat */
-const HATS: Record<string, number> = { none: 0, wig: 0, cap: 1, peakcap: 1, bescozyrka: 1, skufia: 1, bicorne: 1, papakha: 2, furcap: 2, bonnet: 3, kerchief: 3, hood: 3, tophat: 4 };
+const HATS: Record<string, number> = { none: 0, wig: 0, cap: 1, peakcap: 1, bescozyrka: 1, skufia: 1, bicorne: 1, papakha: 2, furcap: 2, bonnet: 3, kerchief: 3, bigshawl: 3, hood: 3, lamb: 2, bowler: 1, tophat: 4 };
 /** One person in some four hundred triangles: the same bones, the coat, the arms, the head with its hair and its hat; `poor`, in a hundred
  *  and fifty, for someone too far off to tell a hand. */
 export function plainForm(poor = false): THREE.BufferGeometry {
@@ -395,7 +401,7 @@ export function buildThrong(data: Peopled): Throng | null {
   /* everyone's matrix and coat, once */
   const at = new Float32Array(count * 16), coats = new Float32Array(count * 3), wears = new Float32Array(count * 4), tones = new Float32Array(count * 4), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0);
   const shades = souls.map((s, i) => {
-    const { figure, over } = makes[s.make]!, d = { ...DRESSES[figure.dress], ...over }, [base, under, accent] = figure.palette!, outer = s.coat ?? base, own = people[s.make]!;
+    const { figure, over } = makes[s.make]!, d = overDress({ ...DRESSES[figure.dress], ...over }, figure.wears, WOMEN.has(figure.dress)), [base, under, accent] = figure.palette!, outer = s.coat ?? base, own = people[s.make]!;
     M.compose(new THREE.Vector3(s.x, s.y, s.z), Q.setFromAxisAngle(UP, s.turn), new THREE.Vector3(s.tall, s.tall, s.tall)).toArray(at, i * 16);
     /* the same cloth from another bolt: lighter or darker, warmer or colder */
     const l = 0.8 + 0.44 * lot(s.x, s.z, 11), w = 0.1 * (lot(s.x, s.z, 12) - 0.5), shade = new THREE.Color(l * (1 + w), l, l * (1 - w)), tone = (k: string): THREE.Color => new THREE.Color(k === 'outer' ? outer : k === 'under' ? under : k === 'accent' ? accent : k === 'light' ? 0xe6e0d2 : k === 'skin' ? 0xc99b7c : 0x24211f);

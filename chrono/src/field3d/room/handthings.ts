@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import type { Act, Prop } from '../../types/sandbox';
 import { STUFF, type Stuff } from './cloth';
+import { painted, TSAR, TSARINA } from './painted';
 
 export interface HandThing { g: THREE.BufferGeometry; color: number; on: 'left' | 'right' | 'chest'; stuff: Stuff }
 type P3 = readonly [number, number, number];
@@ -15,7 +16,7 @@ export const propOf = (act: Act, holds?: Prop): Prop | undefined => holds ?? USU
 
 /** The thing, by its wrists at rest. In a hand: `p` out of the palm, `a` along the fingers, `z` towards the little finger (the thumb, and so
  *  «up» for a closed hand, is at −z). */
-export function handThing(what: Prop, wrist: P3): HandThing[] {
+export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c): HandThing[] {
   const out: HandThing[] = [], [wx, wy, wz] = wrist;
   const at = (side: 1 | -1, p: number, a: number, z: number): P3 => [side * (wx - p), wy - a, wz + z];
   const put = (on: 'left' | 'right' | 'chest', g: THREE.BufferGeometry, c: P3, color: number, stuff: Stuff = STUFF.plain): void => { out.push({ g: g.translate(c[0], c[1], c[2]), color, on, stuff }); };
@@ -67,11 +68,27 @@ export function handThing(what: Prop, wrist: P3): HandThing[] {
     case 'newspaper': sheet(0.56, 0.42, 0.07, 0xd9d2bf, [0, 1.27, -0.42], -0.42, 0.002); break;
     case 'icon': put('chest', new THREE.BoxGeometry(0.31, 0.38, 0.028).rotateX(0.12), [0, 1.265, -0.345], 0xb89a4c, STUFF.metal); put('chest', new THREE.BoxGeometry(0.22, 0.28, 0.008).rotateX(0.12), [0, 1.267, -0.362], 0x6a3a1e);
       put('chest', new THREE.SphereGeometry(0.042, 14, 8).scale(1, 1.25, 0.14), [0, 1.315, -0.361], 0xb07a4c); put('chest', new THREE.TorusGeometry(0.058, 0.007, 6, 20), [0, 1.32, -0.359], 0xc9a24a, STUFF.metal); put('chest', new THREE.SphereGeometry(0.08, 12, 8).scale(1, 0.95, 0.09), [0, 1.2, -0.369], 0x5a1f22); break;
-    case 'portrait': {
+    case 'portrait': case 'portrait-lady': {
+      const lady = what === 'portrait-lady';
       /* a framed portrait held before one: the frame, the canvas, a head and shoulders on it */
       put('chest', new THREE.BoxGeometry(0.46, 0.58, 0.022), [0, 1.36, -0.33], 0x9a7a34, STUFF.metal); put('chest', new THREE.BoxGeometry(0.37, 0.49, 0.008), [0, 1.36, -0.343], 0x3a3f44, STUFF.leather);
-      put('chest', new THREE.SphereGeometry(0.056, 14, 10).scale(0.86, 1.2, 0.12), [0, 1.44, -0.348], 0xc09a7c, STUFF.leather); put('chest', new THREE.SphereGeometry(0.15, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.95, 0.06), [0, 1.225, -0.348], 0xd8d2c4, STUFF.leather);
-      put('chest', new THREE.SphereGeometry(0.062, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.42).scale(1, 1.25, 0.14), [0, 1.452, -0.35], 0x4a3626, STUFF.leather); break; }
+      const bust = painted(lady ? TSARINA : TSAR, 1.2, 0.62, 0.5, 0.08); bust.setAttribute('tint', bust.getAttribute('color')); bust.deleteAttribute('color');
+      put('chest', bust, [0, 1.135, -0.348], 0xffffff, STUFF.leather);
+      break; }
+    case 'horugv': {
+      /* a church banner on its pole, a hand over the other on it: the crossbar with its cords, the cloth in three tails, a gilt border, the icon in the middle */
+      const Z = -0.185, F = Z - 0.03, W = 0.78, wave = (x: number, y: number): number => 0.016 * Math.sin(x * 9 + y * 3) + 0.01 * Math.sin(x * 21 - y * 5);
+      put('chest', new THREE.CylinderGeometry(0.0165, 0.0175, 2.62, 10), [0, 2.05, Z], 0x4a3020); put('chest', new THREE.CylinderGeometry(0.012, 0.012, 0.86, 8).rotateZ(Math.PI / 2), [0, 3.14, Z - 0.012], 0xb08a3c, STUFF.metal);
+      for (const m of [-1, 1]) put('chest', new THREE.SphereGeometry(0.024, 10, 8), [m * 0.44, 3.14, Z - 0.012], 0xc9a24a, STUFF.metal);
+      put('chest', new THREE.SphereGeometry(0.042, 12, 9), [0, 3.38, Z], 0xc9a24a, STUFF.metal); put('chest', new THREE.BoxGeometry(0.022, 0.2, 0.014), [0, 3.5, Z], 0xc9a24a, STUFF.metal); put('chest', new THREE.BoxGeometry(0.12, 0.02, 0.014), [0, 3.535, Z], 0xc9a24a, STUFF.metal);
+      const hung = (w: number, top: number, long: number, tails: number, z: number, color: number, stuff: Stuff): void => {
+        const g = new THREE.PlaneGeometry(1, 1, 24, 14), q = g.getAttribute('position') as THREE.BufferAttribute;
+        for (let i = 0; i < q.count; i++) { const u = q.getX(i), v = 0.5 - q.getY(i), low = long + tails * Math.abs(Math.cos(3 * Math.PI * (u + 0.5) - Math.PI / 2)); q.setXYZ(i, u * w, -v * low, wave(u * w, -v * low) * v); }
+        g.computeVertexNormals(); put('chest', g.rotateY(Math.PI), [0, top, z], color, stuff);
+      };
+      hung(W, 3.125, 1.05, 0.2, F, 0xb08a3c, STUFF.wool); hung(W - 0.07, 3.115, 1.0, 0.19, F - 0.006, cloth, STUFF.wool); hung(W - 0.07, 3.115, 1.0, 0.19, F + 0.005, cloth, STUFF.wool);
+      put('chest', new THREE.BoxGeometry(0.36, 0.5, 0.008), [0, 2.68, F - 0.02], 0xb89a4c, STUFF.metal); put('chest', new THREE.BoxGeometry(0.3, 0.44, 0.006), [0, 2.68, F - 0.026], 0xa88a50);
+      put('chest', new THREE.SphereGeometry(0.05, 14, 8).scale(0.9, 1.2, 0.14), [0, 2.76, F - 0.03], 0xa8764a); put('chest', new THREE.TorusGeometry(0.075, 0.007, 6, 22), [0, 2.765, F - 0.03], 0xd8b45a, STUFF.metal); put('chest', new THREE.SphereGeometry(0.12, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.6, 0.08), [0, 2.47, F - 0.03], 0x3a2a4a); break; }
     case 'accordion': for (const side of [1, -1] as const) put(side > 0 ? 'right' : 'left', new THREE.BoxGeometry(0.075, 0.17, 0.2), at(side, 0.066, 0.07, 0.0), 0x5a2a1a, STUFF.leather);
       { const g = new THREE.BoxGeometry(0.21, 0.175, 0.155, 14, 1, 1), q = g.getAttribute('position') as THREE.BufferAttribute; for (let i = 0; i < q.count; i++) { const f = Math.round((q.getX(i) / 0.21 + 0.5) * 14) % 2 ? 1 : 0.88; q.setY(i, q.getY(i) * f); q.setZ(i, q.getZ(i) * f); } g.computeVertexNormals(); put('chest', g, [0, 1.09, -0.32], 0x8a2a22); } break;
     case 'flag': rod('right', 0.009, [0.028, 0.088, 0.1], [0.028, 0.088, -0.62], 0x6a4a2e); { const g = new THREE.PlaneGeometry(0.4, 0.28, 8, 3), q = g.getAttribute('position') as THREE.BufferAttribute; for (let i = 0; i < q.count; i++) q.setZ(i, 0.02 * Math.sin(q.getX(i) * 16)); g.computeVertexNormals(); put('right', g.rotateX(Math.PI / 2).rotateZ(Math.PI / 2), at(1, 0.028, 0.3, -0.47), 0xa82a22, STUFF.linen); } break;

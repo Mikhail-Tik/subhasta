@@ -139,13 +139,13 @@ export function cutOf(dress: Dress, c: { over?: NonNullable<Wears['coat']>; pad?
       const a = -Math.PI / 2 + 0.16 + (Math.PI * 2 - 0.32) * u, co = Math.cos(a), si = Math.sin(a), up = Math.min(1, v / 0.35), down = clamp((v - 0.35) / 0.65, 0, 1), over = Math.sin(down * Math.PI) * 0.016, front = Math.max(0, -si) ** 2, curl = 0.0022 * Math.sin(u * 97 + v * 41 + c.seed);
       const wide = w * (0.72 + 0.28 * Math.abs(co)) * down, rad = r + 0.012 * up + wide;
       return [co * (rad + over * 0.4 + curl), 1.43 + 0.055 * up - (0.35 * w + 0.6 * w * front + 0.42 * w * Math.max(0, si) + 0.012) * down ** 1.25 + over, 0.004 + si * (r + 0.012 * up + wide * (0.5 + 0.14 * front) + over * 0.5 + curl) - 0.012 * front * down];
-    }, (u, v) => (v < 0.25 ? 0.5 : 0.86 + 0.2 * Math.abs(Math.sin(u * 97 + v * 41 + c.seed))), { open: true }), color: c.fur ?? 0x1d1a18, on: 'trunk', fur: true });
+    }, (u, v) => (v < 0.25 ? 0.5 : 0.86 + 0.2 * Math.abs(Math.sin(u * 97 + v * 41 + c.seed))), { open: true }), color: c.fur ?? (cut.fleece ? 0x5a4632 : 0x1d1a18), on: 'trunk', fur: true });
   }
   if (cut.fleece) {
-    const wool = 0xd9cdb2, [, b, d] = cut.edge ?? [0, 0, 0];
-    ribbon((v) => [b * (1 - v) ** 0.7, waist + (1.4 - waist) * v], 0.034, 0.011, wool, 'trunk', 12); out.at(-1)!.fur = true;
+    const wool = 0xbfb090, [, b, d] = cut.edge ?? [0, 0, 0];
+    ribbon((v) => [b * (1 - v) ** 0.7, waist + (1.4 - waist) * v], 0.022, 0.009, wool, 'trunk', 12); out.at(-1)!.fur = true;
     if (sk) {
-      ribbon((v) => [d + (b - d) * v, hem + (waist - hem) * v], 0.036, 0.013, wool, 'skirt', 10); out.at(-1)!.fur = true;
+      ribbon((v) => [d + (b - d) * v, hem + (waist - hem) * v], 0.026, 0.012, wool, 'skirt', 10); out.at(-1)!.fur = true;
       out.push({ g: surface(44, 4, (u, v) => {
         const a = u * Math.PI * 2, y = hem - 0.012 + 0.045 * v, k = clamp((sk.waist - y) / (sk.waist - hem), 0, 1), q = sk.rTop + (sk.rBot - sk.rTop) * k ** 0.85 + 0.005 + 0.011 * Math.sin(Math.PI * v) + 0.05 * Math.max(0, sk.rBot - 0.13), f = Math.abs(Math.cos(a)), e = Math.abs(Math.sin(a));
         return [q * Math.sign(Math.cos(a)) * f ** (2 / 2.12), y, q * sk.deep * Math.sign(Math.sin(a)) * e ** (2 / 2.12) + 0.005];
