@@ -1227,6 +1227,24 @@
    "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis40",
    "host": "facsimile",
    "note": "Постраничная копия в Internet Archive. Акты даны по номерам и датам издания (старый стиль); орфография в выдержках обновлена."
+  },
+  "karamzin-dmitriev-1866": {
+   "source_type": "memoir",
+   "author_or_institution": "Н. М. Карамзин; изд. Я. Грот и П. Пекарский",
+   "title": "Письма Н. М. Карамзина к И. И. Дмитриеву. По поручению Отделения русского языка и словесности Императорской Академии наук издали с примечаниями и указателем Я. Грот и П. Пекарский. СПб.: Тип. Имп. Академии наук, 1866",
+   "year": 1866,
+   "url": "https://archive.org/details/pismanmkaramzinakiidmitrievu83",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive. Письма даны по номерам и датам издания (старый стиль); орфография в выдержках обновлена."
+  },
+  "prussia-gesetzsammlung-1813-07": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Королевство Пруссия",
+   "title": "Gesetz-Sammlung für die Königlichen Preußischen Staaten, 1813, No. 7 (ausgegeben zu Berlin den 26sten März 1813), S. 31–33. Berlin, 1813",
+   "year": 1813,
+   "url": "https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026207_77377437",
+   "host": "facsimile",
+   "note": "Копия Ягеллонской цифровой библиотеки (Краков) в Internet Archive: выпуск № 7 официального собрания прусских законов, постранично."
   }
  },
  "beats": [
@@ -12417,6 +12435,202 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображениям страниц (снимки n311–n312, с. 278–279): заголовок письма, дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "psz-senate-back-in-moscow-1814",
+   "chapter": "paris",
+   "region": "moscow",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1814-04-28",
+   "date_precision": "day",
+   "headline": "Москва: Сенат вернулся из Казани и открыт 6 апреля",
+   "context": "16 (28) апреля 1814 года, Москва. Департаменты Сената, на время войны переведённые в Казань, снова заседают в Москве: их открыли 6 (18) апреля. Сенат велит разослать указы по губерниям и напечатать в ведомостях об открытии вместе с описанием церемонии.",
+   "excerpt": {
+    "text": "…о последовавшем… перемещении, находившихся в Казани Департаментов Правительствующего Сената и об открытии оных сего Апреля 6 дня в Москве, послать указы во все Губернские Правления… а для припечатания в ведомостях об оном открытии и в Правление Императорского Московского Университета, с приложением объявления о происходившей пред тем церемонии…",
+    "lang": "ru",
+    "speaker": "Сенат, Общее собрание московских департаментов"
+   },
+   "source": "psz-1830-t32",
+   "citation_detail": "№ 25570, с. 773–774: «Апреля 16. Сенатский. — Об открытии в Москве Департаментов Сената»; указ о переводе департаментов из Казани объявлен Сенату 27 января (№ 25531, с. 744–745)",
+   "flag": "V",
+   "place": {
+    "name": "Москва",
+    "lat": 55.752,
+    "lng": 37.6175
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n773–n774, с. 773–774): номер, дата, заголовок и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "karamzin-second-winter-1814",
+   "chapter": "paris",
+   "region": "moscow",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1814-05-02",
+   "date_precision": "day",
+   "headline": "Москва: «у нас вторая зима», а дом Дмитриева достраивается",
+   "context": "20 апреля (2 мая) 1814 года, Москва. Карамзин поздравляет друга, поэта и министра юстиции Ивана Дмитриева, с вестями из Парижа и пишет о московском: дом Дмитриева достраивается, зелень в его саду побило морозом, и шубы снова на плечах.",
+   "excerpt": {
+    "text": "Поздравляю тебя, любезнейший друг, с щастливыми и славными происшествиями. … Выдержи свой характер и будь спокоен: дом твой достроится и все будет, как надобно. В саду твоем показалась-было зелень, но все опять замерло от морозов и снега. У нас вторая зима и шубы возвратились на плеча.",
+    "lang": "ru",
+    "speaker": "Н. М. Карамзин",
+    "addressee": "И. И. Дмитриев"
+   },
+   "source": "karamzin-dmitriev-1866",
+   "citation_detail": "№ 168, с. 180: «Москва, 20 Апр. 1814»",
+   "flag": "V",
+   "place": {
+    "name": "Москва",
+    "lat": 55.752,
+    "lng": 37.6175
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (снимок n197, с. 180): место, дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "karamzin-glorious-and-wise-1814",
+   "chapter": "paris",
+   "region": "moscow",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1814-05-23",
+   "date_precision": "day",
+   "headline": "Карамзин: «Мы очень славны: авось будем и разумны»",
+   "context": "11 (23) мая 1814 года, Москва. Историограф Карамзин в лихорадке, но готов взяться за описание французского нашествия — только со сведениями, «без которых могу только врать». И о России после победы: слава есть, разум придёт в своё время.",
+   "excerpt": {
+    "text": "…если буду жив, то непременно предложу усердное перо мое на описание Французского нашествия; но мне нужны, любезный, сведения, без которых могу только врать… Мы очень славны: авось будем и разумны; всему есть свое время.",
+    "lang": "ru",
+    "speaker": "Н. М. Карамзин",
+    "addressee": "И. И. Дмитриев"
+   },
+   "source": "karamzin-dmitriev-1866",
+   "citation_detail": "№ 169, с. 181–182: «Москва, 11 Мая 1814»",
+   "flag": "V",
+   "place": {
+    "name": "Москва",
+    "lat": 55.752,
+    "lng": 37.6175
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n198–n199, с. 181–182): место, дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "prussia-iron-cross-1813",
+   "chapter": "campaign-1813",
+   "region": "europe",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1813-03-10",
+   "date_precision": "day",
+   "headline": "Бреслау: король учреждает Железный крест — один для всех чинов",
+   "context": "10 марта 1813 года, Бреслау. Фридрих Вильгельм III учреждает награду «только для этой войны»: чёрный чугунный крест в серебре. Носить его будут высшие и низшие одинаково. Указ отпечатан в Берлине 26 марта.",
+   "excerpt": {
+    "text": "In der jetzigen großen Katastrophe, von welcher für das Vaterland Alles abhängt, verdient der kräftige Sinn, der die Nation so hoch erhebt, durch ganz eigenthümliche Monumente geehrt und verewigt zu werden. … Das eiserne Kreuz… wird durchgängig von Höheren und Geringeren auf gleiche Weise in den angeordneten zwei Klassen getragen.",
+    "lang": "de",
+    "speaker": "король Фридрих Вильгельм III",
+    "translation": "В нынешней великой катастрофе, от которой для отечества зависит всё, крепкий дух, столь высоко поднимающий нацию, заслуживает быть почтён и увековечен совершенно особыми памятниками. … Железный крест… носится всеми, высшими и низшими, одинаково, в двух установленных классах.",
+    "translator": "перевод редакции"
+   },
+   "source": "prussia-gesetzsammlung-1813-07",
+   "citation_detail": "№ 161, S. 31–33: «Urkunde über die Stiftung des eisernen Kreuzes. Vom 10ten März 1813»; конец: «Gegeben Breslau, den 10ten März 1813. Friedrich Wilhelm»; под первой страницей: «Ausgegeben zu Berlin den 26sten März 1813»",
+   "flag": "V",
+   "place": {
+    "name": "Бреслау (Вроцлав)",
+    "lat": 51.1079,
+    "lng": 17.0385
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n0–n2, S. 31–33): заголовок, преамбула, пункт 3, место, дата и подпись совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "zelter-cossacks-berlin-1813",
+   "chapter": "campaign-1813",
+   "region": "europe",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1813-02-21",
+   "date_precision": "day",
+   "headline": "Берлин: казаки врываются в ворота, сын Цельтера уходит к королю",
+   "context": "21 февраля 1813 года, Берлин. Накануне около полутораста казаков ворвались в занятый французами город. Цельтер пишет Гёте: мосты перекрыты пушками, дома напротив пробиты пулями, а старший сын ушёл конным егерем к королю в Бреслау.",
+   "excerpt": {
+    "text": "Von einer Anzahl Kosacken… hatten sich gegen hundert und funfzig auf den Anhöhen vor der Stadt zusammengefunden, sprengten in die Thore herein und hieben und schossen eine Anzahl Franzosen nieder… Die mir gegenüber stehenden Häuser waren von Kugeln durchlöchert. … Mein ältester Sohn ist als reitender Jäger zum Könige nach Breslau abgegangen.",
+    "lang": "de",
+    "speaker": "К. Ф. Цельтер",
+    "addressee": "И. В. Гёте",
+    "translation": "Из казаков, которых насчитывают около трёхсот… около полутораста собрались на высотах перед городом, ворвались в ворота и рубили и стреляли французов, какие попадались на улицах… Дома напротив меня изрешечены пулями. … Мой старший сын ушёл конным егерем к королю в Бреслау.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 192 (начато «Berlin, den 12. Februar 1813», S. 69), приписка «Sonntag den 21. Februar», S. 73–74",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимок n74 — заголовок письма, S. 69; снимки n78–n79 — приписка, S. 73–74): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "goethe-poetry-inner-1813",
+   "chapter": "campaign-1813",
+   "region": "europe",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1813-05-03",
+   "date_precision": "day",
+   "headline": "Гёте из Теплица: стихи — дело внутреннее, не от обстоятельств",
+   "context": "3 мая 1813 года, Теплиц. Гёте уехал из Веймара 17 апреля, назавтра туда снова вошли французы. Он шлёт Цельтеру шуточную песенку: не будь поэзия делом внутренним, такие строфы в нынешнее время не родились бы.",
+   "excerpt": {
+    "text": "…man wußte kaum zuletzt mehr, mit wem man in der Welt noch zusammenhinge, oder nicht… Wäre das Dichten nicht eine innere und nothwendige Operation, die von keinen äußern Umständen abhängig ist, so hätten diese Strophen freylich nicht in der jetzigen Zeit entstehen können",
+    "lang": "de",
+    "speaker": "И. В. Гёте",
+    "addressee": "К. Ф. Цельтер",
+    "translation": "…под конец уже едва знали, с кем в мире ещё связаны, а с кем нет… Не будь сочинение стихов делом внутренним и необходимым, ни от каких внешних обстоятельств не зависящим, эти строфы, конечно, не могли бы возникнуть в нынешнее время",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t2",
+   "citation_detail": "Th. 2, № 193, S. 78–79: «An Zelter», «Töplitz, den 3. May 1813»",
+   "flag": "V",
+   "place": {
+    "name": "Теплиц (Теплице)",
+    "lat": 50.6404,
+    "lng": 13.8245
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n83–n84, S. 78–79): номер, место, дата и выдержка совпали."
    },
    "evidence": "documented"
   }
