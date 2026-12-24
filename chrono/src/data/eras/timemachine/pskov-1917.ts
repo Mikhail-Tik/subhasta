@@ -218,7 +218,7 @@ const clutter: Scatter[] = [
     note: ours('Бочки у стены вокзала.', 'Мелочь станционного двора, наше допущение.') },
 ];
 
-const UNIFORM = 'Китель защитного цвета и тёмные брюки — общий облик формы 1914—1917 годов, не сверенный по описанию: погоны, ордена и аксельбанты фигура не передаёт, а седины — тоже (цвет волос у всех фигур одного платья один). Лицо не изображено. ';
+const UNIFORM = 'Китель защитного цвета с погонами и сапоги — общий облик походной формы 1914—1917 годов, не сверенный по описанию: ордена и аксельбанты фигура не передаёт, а погоны без знаков чина. Лицо не изображено. ';
 
 export const pskov1917: RoomScene = {
   schemaVersion: '2.18',
@@ -391,8 +391,8 @@ export const pskov1917: RoomScene = {
     { id: 'wind', space: 'tracks', gain: 0.25, note: ours('Морозный ветер над станцией.', 'Мороз — по дневнику царя за 3 марта (1927, с. 32); ветра в ту ночь никто не описал; звук синтезирован.', at('otr1927', 'с. 32')) },
   ],
   people: [
-    { id: 'nicholas', space: 'salon', dress: 'frockcoat-19c', pose: 'stand', at: NICK, turn: facing(NICK, [GUCH[0], GUCH[1]]), palette: [0x86857a, 0x2c2a28, 0x86857a], height: 1.7,
-      note: yes('Николай II. «В дверях появился государь… Он был в серой черкесске». Лицо не изображено; черкеска упрощена — без газырей, пояса и кинжала.',
+    { id: 'nicholas', space: 'salon', dress: 'cherkeska-1917', pose: 'stand', at: NICK, turn: facing(NICK, [GUCH[0], GUCH[1]]), palette: [0x86857a, 0x2c2a28, 0x2c2a28], height: 1.7,
+      note: yes('Николай II. «В дверях появился государь… Он был в серой черкесске». Лицо не изображено; черкеска с газырями, поясом и кинжалом — общего вида, полк по ней не узнать.',
         at('shulgin1925', 'с. 175'), at('otr1927', 'с. 115 (Мордвинов: «в кавказской казачьей форме»), 178 (Шульгин, «Дни»)')) },
     { id: 'guchkov', space: 'salon', dress: 'suit-1917', pose: 'sit', at: GUCH, turn: facing(GUCH, LOOK), palette: [0x2a2826, 0x252321, 0xe4e0d6], height: 1.72,
       note: yes('Александр Гучков, член Государственного совета. Говорил, «положив правую руку на стол и опустив глаза». Лицо не изображено.',
@@ -400,16 +400,16 @@ export const pskov1917: RoomScene = {
     { id: 'shulgin', space: 'salon', dress: 'suit-1917', pose: 'sit', at: SHUL, turn: facing(SHUL, LOOK), palette: [0x33332f, 0x2a2a27, 0xdcd8cc], height: 1.8,
       note: yes('В. В. Шульгин, член Думы: «небритый, в смятом воротничке, в пиджаке». Сидит «рядом с Гучковым, наискось от государя».',
         at('shulgin1925', 'с. 175—176'), at('otr1927doc', 'с. 217')) },
-    { id: 'fredericks', space: 'salon', dress: 'suit-1917', pose: 'sit', at: FRED, turn: facing(FRED, LOOK), palette: [0x4f5040, 0x26241f, 0x4f5040], height: 1.8,
+    { id: 'fredericks', space: 'salon', dress: 'tunic-1914', pose: 'sit', at: FRED, turn: facing(FRED, LOOK), palette: [0x4f5040, 0x26241f, 0xb49a52], height: 1.8,
       note: yes(UNIFORM + 'Граф Фредерикс, министр двора: «Старый, худой, высокий, желтовато-седой генерал с аксельбантами».',
         at('shulgin1925', 'с. 175—176'), at('otr1927doc', 'с. 217')) },
-    { id: 'ruzsky', space: 'salon', dress: 'suit-1917', pose: 'sit', at: RUZ, turn: facing(RUZ, LOOK), palette: [0x6a6650, 0x2a2822, 0x6a6650], height: 1.7,
+    { id: 'ruzsky', space: 'salon', dress: 'tunic-1914', pose: 'sit', at: RUZ, turn: facing(RUZ, LOOK), palette: [0x6a6650, 0x2a2822, 0xb49a52], height: 1.7,
       note: yes(UNIFORM + 'Генерал Н. В. Рузский, главнокомандующий армиями Северного фронта. Опоздал и сел «между бароном Фредериксом и мною».',
         at('shulgin1925', 'с. 176'), at('otr1927', 'с. 115, 179'), at('otr1927doc', 'с. 217')) },
-    { id: 'danilov', space: 'salon', dress: 'suit-1917', pose: 'sit', at: DAN, turn: facing(DAN, [-3, 0]), palette: [0x625f4a, 0x24221d, 0x625f4a], height: 1.74,
+    { id: 'danilov', space: 'salon', dress: 'tunic-1914', pose: 'sit', at: DAN, turn: facing(DAN, [-3, 0]), palette: [0x625f4a, 0x24221d, 0xe0dccf], height: 1.74,
       note: yes(UNIFORM + 'Генерал Юрий Данилов, начальник штаба Северного фронта: «в углу комнаты сидит еще один генерал, волосами черный с белыми погонами».',
         at('shulgin1925', 'с. 177, 179'), at('otr1927doc', 'с. 219')) },
-    { id: 'naryshkin', space: 'salon', dress: 'suit-1917', pose: 'write', at: NAR, turn: facing(NAR, [T3.x, T3.z]), palette: [0x5e5b48, 0x26241f, 0x5e5b48], height: 1.7,
+    { id: 'naryshkin', space: 'salon', dress: 'tunic-1914', pose: 'write', at: NAR, turn: facing(NAR, [T3.x, T3.z]), palette: [0x5e5b48, 0x26241f, 0xb49a52], height: 1.7,
       note: yes(UNIFORM + 'Генерал К. А. Нарышкин, начальник военно-походной канцелярии: ему поручено «записывать все происходящее». Его запись — протокол отречения.',
         at('otr1927', 'с. 114, 168'), at('otr1927doc', 'с. 217')) },
     { id: 'footman', space: 'dining', dress: 'frockcoat-19c', pose: 'stand', at: [4.1, 0.15], turn: facing([4.1, 0.15], [8, 0]), palette: [0x1d1d22, 0x1a1a1c, 0xe6e2d8], height: 1.76,

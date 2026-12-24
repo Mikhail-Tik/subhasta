@@ -1178,8 +1178,8 @@ export const ipatiev1918: RoomScene = {
   ],
   people: [
     /* the drawing room, beyond the arch (where the family stood at the service, p. 144, 147) */
-    { id: 'nicholas', space: 'zal', dress: 'suit-1917', pose: 'read', at: [2.25, 4.0], turn: facing([2.25, 4.0], [3.6, 5.6]), palette: [0x6b6a4c, 0x5e5d44, 0x6b6a4c], height: 1.7,
-      note: yes('Николай II: «в гимнастерке защитного цвета, таких же брюках при высоких сапогах» (Сторожев). Днём он читал (охрана, со слов Медведева). Георгиевский крест и сапоги фигура не передаёт.',
+    { id: 'nicholas', space: 'zal', dress: 'tunic-1914', pose: 'read', at: [2.25, 4.0], turn: facing([2.25, 4.0], [3.6, 5.6]), palette: [0x6b6a4c, 0x5e5d44, 0x6b6a4c], height: 1.7, wears: { kit: 'off' },
+      note: yes('Николай II: «в гимнастерке защитного цвета, таких же брюках при высоких сапогах» (Сторожев). Днём он читал (охрана, со слов Медведева). Погон у него уже нет; Георгиевский крест фигура не передаёт.',
         at('sokolov1925', 'с. 131, 144, 147')) },
     { id: 'alexandra', space: 'zal', dress: 'gown-1820s', pose: 'sit', at: MAMA, turn: facing(MAMA, OCTA), palette: [0x5a4a6a, 0x4a3c58, 0x5a4a6a], height: 1.74,
       note: yes('Александра Фёдоровна в «свободном платье, помнится, темно-сиреневатого цвета»; высокого роста, «начинала седеть и была худощава». Покрой платья фигура упрощает.',
