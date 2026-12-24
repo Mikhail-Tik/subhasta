@@ -100,6 +100,8 @@ export const WAYS: Partial<Record<Act, Way>> = {
 };
 const RAISED: Partial<Record<Act, true>> = { 'cross-self': true, bow: true, applaud: true };
 
+/* picking, gathering: down to it with the right hand, up to the left, which keeps what is gathered */
+WAYS.pick = (t) => [{ gesture: { left: PALM_UP, right: CHEST, body: { nod: -0.25 } }, k: 1 }, { gesture: { right: to([0.12, 0.66, -0.5], [-0.1, -0.75, -0.65], [-0.75, -0.2, 0.62], { curl: 0.6 }), body: { lean: 0.5, stoop: 0.18, nod: -0.05 } }, k: sway(t, 6.5) }];
 /* arm in arm: each elbow hooked through the neighbour's */
 WAYS.link = (t) => { const a = to([-0.015, 1.13 + 0.006 * Math.sin(t * 1.1), -0.2], [-0.96, 0.12, 0.05], [0.05, 0.1, 1], { curl: 0.6, elbow: [1, -0.55, 0.1] }); return one({ right: a, left: { ...a, at: [0.01, 1.09, -0.17] }, body: { lean: -0.02, roll: 0.018 * Math.sin(t * 0.8) } }); };
 /** What a figure is at, now: which of its doings, its gestures, what is in the hand, where it turns. */

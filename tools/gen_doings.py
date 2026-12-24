@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'chrono' / 'src' / 'data' / 'doings' / 'people.generated.json'
 ACTS = set('wait stand-guard walk carry carry-two hold read read-aloud listen write type phone argue talk shout applaud sing pray cross-self bow '
            'kneel warm smoke drink eat sleep doze sell buy count point look-out knock sweep stoke sit-idle dress weep hand rise vote embrace '
-           'signal sew make play mend link'.split())
+           'signal sew make play mend link pick'.split())
 
 
 def main() -> int:
