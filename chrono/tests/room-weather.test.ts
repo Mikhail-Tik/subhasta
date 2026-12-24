@@ -64,7 +64,7 @@ describe('the scenes', () => {
     let own = 0;
     for (const s of await scenes()) {
       if (!s.weather) continue;
-      own++; expect(['2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28'], s.id).toContain(s.schemaVersion); expect(s.weather.note.text.length, s.id).toBeLessThan(110);
+      own++; expect(['2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', '2.29', '2.30', '2.31'], s.id).toContain(s.schemaVersion); expect(s.weather.note.text.length, s.id).toBeLessThan(110);
       expect(checkScene(s, 'draft').filter((i) => i.where === 'weather'), s.id).toEqual([]);
     }
     expect(own).toBeGreaterThanOrEqual(20);

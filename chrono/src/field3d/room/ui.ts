@@ -149,13 +149,15 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   const title = el('h1', 'rm-title', scene.title);
   const lede = lined(el('p', 'rm-lede'), scene.lede.text);
   head.append(kick, title, lede);
-  if (scene.person) head.append(lined(el('p', 'rm-person'), `${scene.person.name} · ${scene.person.life}`));
+  const whose = el('p', 'rm-person'), person = (p: RoomScene['person']): void => { whose.hidden = !p; if (p) lined(whose, `${p.name} · ${p.life}`); };
+  person(scene.person); head.append(whose);
   /* H-23: a house one goes into is a place of its own: while one is inside, the head says where one is (`RoomSpace.about`) */
   const headOf = (space: string): void => {
     const own = scene.spaces.find((s) => s.id === space)?.about;
     if (head.dataset.of === (own ? space : '')) return;
     head.dataset.of = own ? space : '';
-    lined(kick, tie(`${own?.place ?? scene.place} · ${scene.dateLine}`));
+    lined(kick, tie(`${own?.place ?? scene.place} · ${own?.when ?? scene.dateLine}`));
+    person(own?.person ?? scene.person);
     title.textContent = tie(own?.title ?? scene.title);
     lined(lede, tie(own?.lede.text ?? scene.lede.text));
   };

@@ -55,6 +55,7 @@ export const TALES: Readonly<Record<string, () => Promise<{ STORIES: Readonly<Re
   ...Object.fromEntries(['tarutino-1812', 'fili-1812', 'poklonnaya-1812', 'petrovsky-1812', 'maloyaroslavets-1812'].map((id) => [id, () => import('../../stories/war-1812')])),
   'bloody-sunday-1905': () => import('../../stories/january-1905'),
   'sukharevka-1922': () => import('../../stories/sukharevka-1922'),
+  'khodynka-1896': () => import('../../stories/khodynka-1896'),
 };
 /** The scenes with their people at the doings the research records give them (BOARD R-13, H-2): read with the scene, once. */
 export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = Object.fromEntries(Object.entries(FILES).map(([id, load]) => [id, async () => {

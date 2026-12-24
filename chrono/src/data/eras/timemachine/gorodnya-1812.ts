@@ -87,7 +87,7 @@ export const HUT: RoomSpace = {
   eye: [GX + 3.35, F + 1.7, GZ + 5.1], aim: [GX + 4.45, F + 1.12, GZ + 1.3], fov: 62,
   gloom: { light: 0.12, smoke: 0x2a221b, reach: 16 },
   lamps: { color: 0xffb46a, level: 0.62, at: [[GX + TABLE.x + 0.5, F + TABLE.h + 0.32, GZ + TABLE.z - 0.12], [GX + 3.62, F + 1.72, GZ + D - 0.2], [GX + 0.62, F + 1.55, GZ + 3.3]] },
-  about: { title: 'Изба, где решали судьбу похода', place: 'Городня под Малоярославцем · ночь на 13 (25) октября',
+  about: { title: 'Изба, где решали судьбу похода', place: 'Городня под Малоярославцем', when: 'ночь на 13 (25) октября 1812 года', person: { name: 'Наполеон', life: 'император французов, 43 года' },
     lede: once('Та же ночь за рекой. Ставка Наполеона — ветхая изба ткача, разгороженная холстом. Бой выигран, а дорога на Калугу закрыта: пробиваться или отступать?',
       'Изба — Сегюр, т. II, с. 120: «une cabane de tisserand… vieille, délabrée, infecte», комната «partagée en deux par une toile», где «le sort de l’armée et de l’Europe allait se décider»; перевод редакции. План избы и вещи — наша реконструкция.', SEG('120')) },
   doors: [{ to: 'gate', at: hut(5.55, 5.1), label: 'За реку, к русским у Калужской заставы' }],

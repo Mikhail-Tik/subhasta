@@ -50,7 +50,7 @@
    'wash-set'); additive. Schema 2.28 (24 Dec 2026, H-23; the same leave): a title and a line of its own for a house one goes into
    (`RoomSpace.about`); additive. Schema 2.29 (24 Dec 2026, H-25; the same leave): small stories that go on by themselves (`Figure.part`); additive. Schema 2.30
    (24 Dec 2026, H-26; the same leave): furniture of a rich house of 1812 by a soldiers' fire (`Clutter` 'armchair-empire', 'sofa-empire', 'door-gilt', 'shawl-heap', 'chair-sheeted'), a bandage
-   (`Wears.bound`), a gun's charge in the hands (`Prop` 'charge'), what is seen from a room's windows (`RoomSpace.sees`); additive. A module
+   (`Wears.bound`), a gun's charge in the hands (`Prop` 'charge'), what is seen from a room's windows (`RoomSpace.sees`); additive. Schema 2.31 (24 Dec 2026, H-29; the same leave): bare feet (`Wears.feet` 'bare'), a house's own hour and master in its heading (`RoomSpace.about` when, person); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -62,9 +62,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.30' as const;
-/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11), 2.25 (H-22), 2.26 (R-18), 2.27 (H-21), 2.28 (H-23), 2.29 (H-25) and 2.30 (H-26) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', '2.29', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.31' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11), 2.25 (H-22), 2.26 (R-18), 2.27 (H-21), 2.28 (H-23), 2.29 (H-25), 2.30 (H-26) and 2.31 (H-29) only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', '2.29', '2.30', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -113,8 +113,9 @@ export interface RoomSpace {
    *  hangs in it and how far one sees through it, metres */
   gloom?: { light: number; smoke: number; reach: number };
   /** 2.28: the title and the line one reads on entering, where this space is a place of its own (a house one goes into from a square): in place of the
-   *  scene's title and lede while one is here; `place` where it is not the scene's */
-  about?: { title: string; place?: string; lede: Sourced };
+   *  scene's title and lede while one is here; `place` where it is not the scene's;
+   *  2.31: `when` its own hour, `person` whose place it is */
+  about?: { title: string; place?: string; when?: string; person?: { name: string; life: string }; lede: Sourced };
   /** 2.30: the open spaces under the windows of an interior: from the room their people are seen too */
   sees?: Id[];
   /** doors to other spaces: where one stands to pass, and which space it opens */
@@ -414,8 +415,8 @@ export interface Wears {
   color?: number; fur?: number;
   hat?: 'bare' | 'cap' | 'peakcap' | 'lamb' | 'furcap' | 'bowler' | 'tophat' | 'shawl' | 'kerchief' | 'forage';
   hatColor?: number;
-  /** wadded mittens or gloves; felt boots; 2.22: leather boots in place of the shoes or the bast shoes of the dress */
-  hands?: 'mittens' | 'gloves'; feet?: 'valenki' | 'boots';
+  /** wadded mittens or gloves; felt boots; 2.22: leather boots in place of the shoes or the bast shoes of the dress; 2.31: barefoot */
+  hands?: 'mittens' | 'gloves'; feet?: 'valenki' | 'boots' | 'bare';
   /** a sash over the coat, its colour */
   sash?: number;
   /** `off`: a soldier off duty — his musket or pike, pack and belts are laid by (a stack of arms stands near); the coat stays */
