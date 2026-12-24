@@ -237,8 +237,66 @@ export const SHAPES_DOSTOEVSKY: Record<string, Shape> = {
     for (const m of [-1, 1]) k.arc(0.022, 0.004, HOOP, [m * (SPAN / 2 - 0.06), top + 0.005, 0], undefined, Math.PI * 1.4, 4, 14);
     return k.done();
   },
+
+  /** the last half-shtof: a square bottle of green glass, its label of paper gone brown, and a small thick glass; state 1 — poured to the brim */
+  'rasp-polushtof': (s) => {
+    const k = new Kit(), G = 0x3f6048, g = 0xd4dcd2;
+    k.bevel(0.082, 0.15, 0.082, 0.008, G, [0, 0.077, 0]); k.lathe([[0.034, 0], [0.026, 0.014], [0.0165, 0.026], [0.0155, 0.07], [0.0195, 0.072], [0.0195, 0.084], [0.012, 0.084]], G, [0, 0.15, 0], 0, 18);
+    k.box(0.056, 0.05, 0.002, 0xb9a676, [0, 0.085, -0.0418]); for (let i = 0; i < 3; i++) k.box(0.04 - 0.008 * (i % 2), 0.004, 0.0024, 0x5a4a34, [0, 0.1 - i * 0.012, -0.0424]);
+    k.cyl(0.009, 0.011, 0.03, 0xa8845a, s ? [0.09, 0.011, 0.02] : [0, 0.244, 0], s ? [0, 0.6, Math.PI / 2] : undefined, 10);
+    k.lathe([[0, 0], [0.021, 0], [0.0215, 0.014], [0.0205, 0.016], [0.0255, 0.058], [0.0235, 0.058], [0.0185, 0.018], [0, 0.018]], g, [0.1, 0, -0.06], 0, 18);
+    k.cyl(0.0185, s ? 0.0232 : 0.0195, s ? 0.036 : 0.007, 0xc8d4d2, [0.1, s ? 0.036 : 0.0215, -0.06], undefined, 18);
+    /* a wet ring where it stood before */
+    k.arc(0.022, 0.0012, 0x2e2016, [0.045, 0.001, -0.095], [Math.PI / 2, 0, 0], Math.PI * 1.7, 4, 22);
+    return k.done();
+  },
+
+  /** what lies on the counter: a clay dish of chopped cucumber, a heap of black rusks, a board with fish cut in pieces and its knife */
+  'rasp-zakuska': () => {
+    const k = new Kit(), dish = (x: number, z: number, r: number, c: number) => k.lathe([[0, 0], [r * 0.6, 0], [r, 0.03], [r * 0.95, 0.034], [r * 0.55, 0.01], [0, 0.009]], c, [x, 0, z], 0, 22);
+    dish(-0.24, 0, 0.115, 0x8a5a3a);
+    for (let i = 0; i < 26; i++) { const a = rnd(i) * Math.PI * 2, r = 0.075 * Math.sqrt(rnd(i + 40)); k.group((b) => b.cyl(0.0145, 0.0145, 0.007, i % 3 ? 0x8f9a5a : 0x6f7e42, [0, 0, 0], undefined, 10).cyl(0.0105, 0.0105, 0.0075, 0xb9bf86, [0, 0, 0], undefined, 8), [-0.24 + r * Math.cos(a), 0.018 + 0.016 * rnd(i + 80) * (1 - r / 0.09), r * Math.sin(a)], [0.7 * (rnd(i + 5) - 0.5), a, 0.8 * (rnd(i + 9) - 0.5)]); }
+    dish(0.01, 0.02, 0.105, 0x6a4a34);
+    for (let i = 0; i < 15; i++) { const a = rnd(i + 200) * Math.PI * 2, r = 0.062 * Math.sqrt(rnd(i + 240)); k.group((b) => b.bevel(0.036, 0.016, 0.028, 0.003, i % 2 ? 0x2e2018 : 0x3a281c, [0, 0, 0]), [0.01 + r * Math.cos(a), 0.022 + 0.026 * rnd(i + 280) * (1 - r / 0.08), 0.02 + r * Math.sin(a)], [0.5 * (rnd(i) - 0.5), a, 0.6 * (rnd(i + 3) - 0.5)]); }
+    k.bevel(0.26, 0.016, 0.16, 0.004, 0x7a5a38, [0.27, 0.008, 0]);
+    for (let i = 0; i < 9; i++) k.group((b) => { b.put(new THREE.SphereGeometry(1, 12, 8).scale(0.017, 0.011, 0.026), i % 2 ? 0x9a9486 : 0xb0a48e, [0, 0, 0]); b.put(new THREE.SphereGeometry(1, 10, 6).scale(0.015, 0.0035, 0.024), FISH_BACK, [0, 0.0095, 0]); }, [0.19 + (i % 5) * 0.036, 0.027, -0.03 + Math.floor(i / 5) * 0.058], [0, 0.4 * (rnd(i + 60) - 0.5), 0]);
+    k.stick([0.33, 0.021, 0.062], [0.4, 0.021, 0.075], 0.009, 0.0105, 0x3a281c, 8).box(0.13, 0.0022, 0.02, 0x9a9c9e, [0.265, 0.02, 0.052], [0, -0.18, 0]);
+    return k.done();
+  },
+
+  /** a hired barrel organ on its stick: a case with a pierced front over red cloth, brass pipes, the strap, the crank; state 1 — the crank turned */
+  'rasp-sharmanka': (s) => {
+    const k = new Kit(), Y = 0.62, W = 0.46, D = 0.28, H = 0.36;
+    k.stick([0, 0, 0.02], [0, Y, 0.02], 0.016, 0.02, OAK_DARK, 10);
+    k.bevel(W, H, D, 0.01, 0x5a3420, [0, Y + H / 2, 0]).bevel(W + 0.035, 0.022, D + 0.035, 0.006, 0x6e4428, [0, Y + H, 0]).bevel(W + 0.03, 0.024, D + 0.03, 0.006, 0x4a2a1a, [0, Y + 0.012, 0]);
+    k.box(W - 0.1, H - 0.12, 0.004, 0x7a2a26, [0, Y + H / 2 + 0.01, -D / 2 - 0.001]);
+    for (let i = 0; i < 9; i++) { const h = 0.12 + 0.09 * Math.sin((i / 8) * Math.PI); k.cyl(0.011, 0.011, h, 0xb08a42, [-0.14 + i * 0.035, Y + 0.075 + h / 2, -D / 2 - 0.013], undefined, 10).box(0.012, 0.006, 0.003, 0x1a1410, [-0.14 + i * 0.035, Y + 0.1, -D / 2 - 0.0245]); }
+    for (const x of [-1, 1]) k.arc(0.05, 0.006, 0x8a6434, [x * 0.12, Y + H - 0.075, -D / 2 - 0.004], [0, 0, x > 0 ? 0.4 : 1.2], Math.PI * 1.4, 5, 16);
+    /* the crank on its right side */
+    const a = s ? 2.2 : 0.4, cx = W / 2 + 0.03, cy = Y + H * 0.55, r = 0.075;
+    k.cyl(0.009, 0.009, 0.05, HOOP, [W / 2 + 0.02, cy, 0.02], [0, 0, Math.PI / 2], 8).rod([cx + 0.01, cy, 0.02], [cx + 0.01, cy + r * Math.cos(a), 0.02 + r * Math.sin(a)], 0.011, HOOP).cyl(0.011, 0.013, 0.055, 0x8a6a42, [cx + 0.04, cy + r * Math.cos(a), 0.02 + r * Math.sin(a)], [0, 0, Math.PI / 2], 10);
+    /* the strap, a painted card on the lid, a tin mug for the coins */
+    for (const x of [-1, 1]) k.stick([x * (W / 2 - 0.03), Y + H, D / 2], [x * 0.09, Y + H + 0.3, D / 2 + 0.16], 0.009, 0.008, 0x3a241a, 6);
+    k.stick([-0.09, Y + H + 0.3, D / 2 + 0.16], [0.09, Y + H + 0.3, D / 2 + 0.16], 0.009, 0.009, 0x3a241a, 6);
+    k.lathe([[0, 0], [0.032, 0], [0.034, 0.07], [0.03, 0.07], [0.028, 0.004], [0, 0.004]], 0x8c8e8c, [0.13, Y + H + 0.012, -0.02], 0, 16);
+    return k.done();
+  },
+
+  /** the licence of the house in its frame: a sheet with a stamped head, lines of print, a seal; hung on a nail */
+  'rasp-patent': () => {
+    const k = new Kit(), w = 0.27, h = 0.35;
+    k.box(w, h, 0.012, 0xcabd98, [0, h / 2, 0.006]);
+    for (const [x, y, bw, bh] of [[0, 0, w + 0.03, 0.022], [0, h, w + 0.03, 0.022], [-w / 2, h / 2, 0.022, h + 0.02], [w / 2, h / 2, 0.022, h + 0.02]] as const) k.bevel(bw, bh, 0.022, 0.004, 0x3a2618, [x, y, -0.002]);
+    /* the arms at the head, as a blot of black; the words are strokes */
+    k.put(new THREE.SphereGeometry(1, 12, 8).scale(0.022, 0.02, 0.0012), INK, [0, h - 0.055, -0.0005]); for (const m of [-1, 1]) k.put(new THREE.SphereGeometry(1, 10, 6).scale(0.02, 0.009, 0.001), INK, [m * 0.028, h - 0.05, -0.0005], [0, 0, m * 0.5]);
+    k.box(0.15, 0.013, 0.0014, INK, [0, h - 0.098, -0.0004]);
+    for (let i = 0; i < 9; i++) for (let j = 0, x = -0.1; j < 6; j++) { const l = 0.018 + 0.02 * rnd(i * 7 + j); if (x + l > 0.1) break; k.box(l, 0.0036, 0.0012, i === 4 ? BROWN_INK : INK, [x + l / 2, h - 0.13 - i * 0.0155, -0.0003]); x += l + 0.007; }
+    k.cyl(0.02, 0.02, 0.002, 0x6a2a2a, [-0.065, 0.045, -0.001], [Math.PI / 2, 0, 0], 20).box(0.06, 0.003, 0.0012, BROWN_INK, [0.05, 0.05, -0.0003], [0, 0, 0.12]);
+    return k.done();
+  },
 };
 
 export const FEEL_DOSTOEVSKY: Record<string, Feel> = {
   'dost-journal': 'paper', 'dost-notebook': 'paper', 'dost-hay': 'cloth', 'dost-tray': 'wood', 'dost-tub': 'wood', 'dost-yoke': 'wood',
+  'rasp-polushtof': 'metal', 'rasp-zakuska': 'wood', 'rasp-sharmanka': 'wood', 'rasp-patent': 'paper',
 };
