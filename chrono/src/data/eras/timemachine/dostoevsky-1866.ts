@@ -145,6 +145,8 @@ const fabric: FabricPart[] = [
 /* the Met's records of W. Carrick's photographs, ca. 1870 (dress and trades of Petersburg street people) */
 /* B-28: an izvozchik's droshky by the railing near the eye, facing east along the embankment; its horse in the shafts 2.05 m ahead */
 const IZV: [number, number, number] = [-3.0, 22.6, -90];
+/** H-34: the empty cart of the novel's drunken man, by the railing west of the lane */
+const TELEGA: [number, number, number] = [-30.5, 23.4, -90];
 const inShafts = ([x, z, t]: [number, number, number]): [number, number, number] =>
   [x - Math.sin((t * Math.PI) / 180) * 2.05, z - Math.cos((t * Math.PI) / 180) * 2.05, t];
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
@@ -391,6 +393,10 @@ export const dostoevsky1866: RoomScene = {
     /* B-28 */
     { kind: 'droshky', at: [IZV],
       note: ours('Извозчичьи дрожки ждут седока у набережной.', 'Извозчичьи дрожки — общий тип открытых дрожек, наше допущение; кучер — по снимку У. Каррика (The Met, 2018.339); место — допущение.', at('metcoachman', '2018.339')) },
+    { kind: 'cart', at: [TELEGA],
+      note: once('Огромная пустая телега из романа.', 'Роман, ч. I, гл. I: пьяного везут «в огромной пустой телеге, запряженной огромною ломовою лошадью»; там она едет, здесь стоит. Вид телеги — наш.', at('pss1904', 'т. 6, с. 7')) },
+    { kind: 'horse', at: [inShafts(TELEGA)],
+      note: once('Ломовая лошадь в оглоблях.', 'Роман, ч. I, гл. I; масть и место — наши.', at('pss1904', 'т. 6, с. 7')) },
     { kind: 'horse', at: [inShafts(IZV)],
       note: ours('Лошадь извозчика в оглоблях.', 'Масть и место — допущение; извозчик — по снимкам У. Каррика (The Met, 2018.339).', at('metcoachman', '2018.339')) },
     { kind: 'stall', at: [[22, -2, 0], [30, -2, 0], [38, -2, 0], [46, -2, 0], [22, -16, 180], [30, -16, 180], [38, -16, 180], [80, -6, 90], [80, 4, 90], [56, 8, 0]],
@@ -431,6 +437,10 @@ export const dostoevsky1866: RoomScene = {
     { id: 'crimev', sourceType: 'literary_work', authorOrInstitution: 'Ф. М. Достоевский; Интернет-библиотека Алексея Комарова',
       title: 'Преступление и наказание. Часть первая, главы I, II, V', year: 1866,
       note: 'Прочитано 24.12.2026 в интернет-библиотеке А. Комарова (ilibrary.ru, текст 69) и в библиотеке «Азбука веры» (azbyka.ru): распивочная и рассказ Мармеладова (гл. I—II), Сенная около девяти вечера (гл. V).' },
+    { id: 'pss1904', sourceType: 'literary_work', host: 'facsimile', authorOrInstitution: 'Ф. М. Достоевский',
+      title: 'Полное собрание сочинений. Издание шестое. Том шестой: Преступление и наказание. СПб., 1904', year: 1904,
+      url: 'https://archive.org/details/polnoesobraniesochinenijfmdostoevskogo16',
+      note: 'С. 5—7 и 12—15 прочитаны 24.12.2026 в тексте копии archive.org; правописание в сцене нынешнее.' },
     { id: 'stepanov2022', sourceType: 'academic_monograph', authorOrInstitution: 'В. Л. Степанов',
       title: 'Питейный вопрос в России на страницах изданий Михаила Каткова // Вестник Санкт-Петербургского университета. История. 2022. Т. 67. Вып. 4. С. 1101—1117', year: 2022,
       note: 'Прочитано 24.12.2026: с. 1101—1103; doi 10.21638/spbu02.2022.405.' },
