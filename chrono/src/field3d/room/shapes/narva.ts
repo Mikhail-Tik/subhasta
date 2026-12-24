@@ -108,7 +108,7 @@ export const SHAPES_NARVA: Record<string, Shape> = {
   /** a large notice, printed by hectograph, pinned at its corners to a board */
   'narva-afisha': () => {
     const k = new Kit(), W = 0.62, H = 0.86, at = (x: number, y: number, w: number, h: number): void => { k.box(w, h, 0.001, 0x3a2c4a, [x, y, -0.0065]); };
-    k.box(W + 0.05, H + 0.05, 0.01, 0x5e4a36, [0, H / 2, 0.004]).box(W, H, 0.003, 0xe3dac2, [0, H / 2, -0.004]);
+    k.box(W + 0.05, H + 0.05, 0.01, 0x5e4a36, [0, H / 2 + 0.026, 0.004]).box(W, H, 0.003, 0xe3dac2, [0, H / 2, -0.004]);
     for (const a of [-1, 1]) for (const b of [0.03, H - 0.03]) k.cyl(0.006, 0.006, 0.004, 0x2c2c2e, [a * (W / 2 - 0.03), b, -0.007], [Math.PI / 2, 0, 0], 8);
     for (const [y, w, h] of [[0.76, 0.46, 0.05], [0.68, 0.34, 0.036]] as const) for (let i = 0; i < 9; i++) at(-w / 2 + (w * (i + 0.5)) / 9, y, (w / 9) * 0.7, h);
     for (let r = 0; r < 13; r++) { let x = -0.25; const y = 0.6 - r * 0.036, end = r % 5 === 4 ? 0.05 : 0.25; for (let i = 0; x < end; i++) { const w = 0.022 + 0.045 * hash(r * 7.1 + i * 3.3); at(x + w / 2, y, Math.min(w, end - x + 0.01), 0.0095); x += w + 0.012; } }

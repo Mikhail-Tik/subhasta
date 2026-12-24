@@ -23,7 +23,8 @@ describe('the breath in frost', () => {
   });
   it('leaves the mouth of everyone under the open sky, and of nobody in a room', () => {
     const mouths = mouthsOf(narva), standers = narva.clutter!.filter((c) => c.kind === 'stander').reduce((n, c) => n + c.at.length, 0);
-    expect(mouths.filter((m) => m.kind === 'figure').length).toBe(narva.people!.length);
+    expect(mouths.filter((m) => m.kind === 'figure').length).toBe(narva.people!.filter((f) => narva.spaces.find((q) => q.id === f.space)!.kind !== 'interior').length);
+    expect(narva.people!.some((f) => f.space === 'otdel')).toBe(true);
     expect(mouths.filter((m) => m.kind === 'crowd').length).toBe(standers);
     for (const s of scenes) for (const m of mouthsOf(s)) {
       const p = m.at(3);
