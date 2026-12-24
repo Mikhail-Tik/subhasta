@@ -22,7 +22,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   begins at the fire, a tenor leads «Как по Каме, по реке», the neighbours take it up in three voices; at the far fires the «Камаринская»; each sound comes from the one who makes
   it and fades with distance. The song is a reconstruction from E. Lineva's printed notes (1905, No. 19), marked so on the screen; its card says that the witness names another song,
   whose tune was not found. A real disc of 1922 (New York, Library of Congress) plays only on a press, its place and year in view. Schema 2.21 (`RoomScene.song`, `recordings`),
-  additive. New: `field3d/room/song.ts`, `tools/sing.py`, `docs/audio/khodynka-1896/**`, `chrono/SOUND.md` (the bar for sound), `data/research/v93/**`. The audio (2.8 MB, the disc
+  additive. New: `field3d/room/song.ts`, `tools/sing.py`, `docs/audio/khodynka-1896/**`, `chrono/SOUND.md` (the bar for sound), `data/research/v93/**`. The audio (3.1 MB, the disc
   1.2 MB apart) loads only on the press; the first screen weighs as before. Full suite 2385 green, walk clean, smoothness as before. **Nobody has listened to it yet**: checked by files,
   spectra and loudness. Next: V-2…V-7 on the board.
 - **v227 (24 Dec 2026): ChronoGlobe — a market of its own age: thirteen trades, three tents; heads of the crowd close by (schema 2.21, additions)**
