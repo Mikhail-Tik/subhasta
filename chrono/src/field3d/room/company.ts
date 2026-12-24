@@ -12,7 +12,7 @@
 
 import type { Act, Figure } from '../../types/sandbox';
 import { WAYS } from './acts';
-import { habit, LEG, stands, type Gait } from './gait';
+import { giveWay, habit, LEG, shiftAt, sidesteps, stands, type Gait } from './gait';
 import { likenessOf } from './likeness';
 import { DRESSES, looksOf, SEAT, WOMEN } from './people';
 import { HANDS, personOf, SITS, stanceOf, type Gesture, type Held, type Person, type Sit } from './poses';
@@ -315,6 +315,17 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
   const busyOf = (acts: readonly Doing[]): number => acts.reduce((a, d) => a + d.k, 0);
 
   /* ———— the look and the hands ———— */
+  /** the feet of one who makes way for the viewer: the step laid over where they stand; it waits till both feet bear and will for a second,
+   *  and nobody steps where another stands */
+  const name = (i: number): string => `${data.id}/soul-${i}`;
+  const making = (i: number, t: number, foot: Footing): Footing => {
+    const s = souls[i]!, way = giveWay(name(i), t, (_, to) => (about(s, 1.2).some((j) => { const q = souls[j]!, d = Math.hypot(q.x - s.x - to.x, q.z - s.z - to.z); return d < 0.42 && d < Math.hypot(q.x - s.x, q.z - s.z); }) || [0, 0.25, 0.5, 0.75, 1].some((u) => footing(i, t + u).ankles.some((a) => a[1] > LEG.ankle + 0.003)) ? null : undefined));
+    if (!way) return foot;
+    const { body, feet } = sidesteps(way, s.turn + foot.yaw), c = Math.cos(s.turn), n = Math.sin(s.turn), cy = Math.cos(foot.yaw), sy = Math.sin(foot.yaw), own = (x: number, z: number): [number, number] => [(c * x - n * z) / s.tall, (n * x + c * z) / s.tall];
+    const [x, z] = own(body.x, body.z);
+    return { ...foot, x: foot.x + x, z: foot.z + z, ankles: foot.ankles.map((a, f): Four => { const p = feet[f]!, [dx, dz] = own(p.x - body.x, p.z - body.z); return [a[0] + cy * dx - sy * dz, a[1] + p.lift, a[2] + sy * dx + cy * dz, a[3]]; }) as [Four, Four] };
+  };
+
   let watch: ((f: Figure, own: Regard, t: number) => Regard) | null = null;
   const figures = new Map<number, Figure>();
   const figureOf = (i: number): Figure => {
@@ -322,7 +333,7 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
     if (!f) {
       const s = souls[i]!, l = lives[i]!;
       /* on the knees one is at prayer, in a rank on guard, in a company in a talk: each answers in its own manner */
-      f = { ...makes[s.make]!.figure, id: `${data.id}/soul-${i}`, space: spaces[i] ?? '', pose: l.seat === 'knees' ? 'pray' : s.sit ? 'sit' : l.group.of.length > 1 ? 'talk' : 'stand', at: [s.x, s.z], turn: (s.turn * 180) / Math.PI, height: 1.7 * s.tall, ...(ranked[i] ? { does: [{ act: 'stand-guard' }] } : {}) } as Figure;
+      f = { ...makes[s.make]!.figure, id: name(i), space: spaces[i] ?? '', pose: l.seat === 'knees' ? 'pray' : s.sit ? 'sit' : l.group.of.length > 1 ? 'talk' : 'stand', at: [s.x, s.z], turn: (s.turn * 180) / Math.PI, height: 1.7 * s.tall, ...(ranked[i] ? { does: [{ act: 'stand-guard' }] } : {}) } as Figure;
       figures.set(i, f);
       stands.set(f, (t) => { const p = footing(i, t), on = l.seat === 'floor', c = Math.cos(s.turn), n = Math.sin(s.turn); return { x: s.x + (on ? (c * p.x + n * p.z) * s.tall : 0), z: s.z + (on ? (c * p.z - n * p.x) * s.tall : 0), heading: s.turn + (on ? p.yaw : 0), walking: 0 }; });
     }
@@ -375,8 +386,8 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
     mouth(i, t) {
       const s = souls[i]!, l = lives[i]!, foot = footing(i, t), { regard } = gaze(i, t, foot, busyOf(taken(i, t))), floor = l.seat === 'floor', c = Math.cos(s.turn), n = Math.sin(s.turn);
       /* the neck and the chest take the head there; past them the eyes go alone */
-      const a = s.turn + (floor ? foot.yaw : 0) + clamp(regard.hold * (regard.yaw + regard.chest * 0.2), -1.4, 1.4), dx = -Math.sin(a), dz = -Math.cos(a), x = floor ? foot.x : 0, z = floor ? foot.z : 0;
-      return { x: s.x + (c * x + n * z + dx * 0.13) * s.tall, y: s.y + (1.557 - l.low) * s.tall, z: s.z + (c * z - n * x + dz * 0.13) * s.tall, dx, dz };
+      const a = s.turn + (floor ? foot.yaw : 0) + clamp(regard.hold * (regard.yaw + regard.chest * 0.2), -1.4, 1.4), went = shiftAt(name(i), t, s.turn + foot.yaw), dx = -Math.sin(a), dz = -Math.cos(a), x = floor ? foot.x : 0, z = floor ? foot.z : 0;
+      return { x: s.x + went.x + (c * x + n * z + dx * 0.13) * s.tall, y: s.y + (1.557 - l.low) * s.tall, z: s.z + went.z + (c * z - n * x + dz * 0.13) * s.tall, dx, dz };
     },
     notice(look) { watch = look; },
     talk(i, t) {
@@ -386,7 +397,7 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
       return { to: whom(g, i, n, b), speaks: speaker(g, n, b) === i };
     },
     write(i, t, out, o4, close) {
-      const l = lives[i]!, clock = t * l.tempo + l.clock, foot = footing(i, t), acts = taken(i, t), busy = busyOf(acts), turnedBy = l.seat === 'floor' ? foot.yaw : 0;
+      const l = lives[i]!, clock = t * l.tempo + l.clock, still = footing(i, t), foot = close && l.seat === 'floor' ? making(i, t, still) : still, acts = taken(i, t), busy = busyOf(acts), turnedBy = l.seat === 'floor' ? foot.yaw : 0;
       const { regard, talk, speaks, said } = gaze(i, t, foot, busy, close);
       const moment = { t: clock, gait: STANDS, look: regard, me: l.me }, held: Held = stanceOf(l.sit ? PLAIN_FIGURE.sit : PLAIN_FIGURE.stand, l.person, moment, null, l.sit), st = held.stance;
       /* the hands at leisure give way to the talk, the talk to what is taken up */

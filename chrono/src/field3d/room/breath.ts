@@ -10,7 +10,7 @@ import type { FabricPart, RoomScene, Scatter } from '../../types/sandbox';
 import type { OutdoorLight } from './nature';
 import type { DayWeather } from './weather';
 import { inScene, MAX_FIGURES } from './people';
-import { habit, placeAt } from './gait';
+import { habit, seenAt } from './gait';
 import { alive, muzzleAt, PAW, pawing, pawPhase, pawSide } from './horse';
 import { companyOf, type Peopled } from './throng';
 import { PUFF_GLSL, puffTile } from '../shared/puffs';
@@ -45,7 +45,7 @@ export function mouthsOf(data: Peopled): Mouth[] {
     if (!open.has(f.space)) continue;
     const h = f.height ?? 1.68, k = h / 1.7, low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row' ? 0.42 * k : 0;
     const y = 0.916 * h - low - (f.depth ?? 0), goes = !!f.path?.length;
-    const at = (t: number): ReturnType<Mouth['at']> => { const p = placeAt(f, t), dx = -Math.sin(p.heading), dz = -Math.cos(p.heading); return { x: p.x + dx * 0.13 * k, y, z: p.z + dz * 0.13 * k, dx, dz }; };
+    const at = (t: number): ReturnType<Mouth['at']> => { const p = seenAt(f, t), dx = -Math.sin(p.heading), dz = -Math.cos(p.heading); return { x: p.x + dx * 0.13 * k, y, z: p.z + dz * 0.13 * k, dx, dz }; };
     out.push({ kind: 'figure', at, goes, period: (goes ? 3.1 : 3.9) + 1.1 * habit(f.id, 41), phase: habit(f.id, 42), size: 1 });
   }
   for (const c of data.clutter ?? []) {

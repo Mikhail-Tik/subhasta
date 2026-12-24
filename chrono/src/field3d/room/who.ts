@@ -1,12 +1,12 @@
 /* field3d/room/who.ts — who stands under a touch: the figure of a 1:1 scene that a ray from the eye falls on first.
 
    The people of a scene are one mesh posed in its shader (people.ts), so a ray cannot be cast at them as at a thing. But where
-   each stands at a second is a function of the scene's time alone (gait.ts `placeAt`), and a standing or a sitting figure is, for
+   each stands at a second is a function of the scene's time alone (gait.ts `seenAt`), and a standing or a sitting figure is, for
    a touch, a post of its own height: the ray is met with that post. Pure functions, no renderer (tests/who.test.ts); the scene
    casts the ray and shows the figure's card (index.ts, ui.ts). The clock is not stopped: the figure walks on, the card stays. */
 
 import type { Figure } from '../../types/sandbox';
-import { placeAt } from './gait';
+import { seenAt } from './gait';
 
 interface V3 { x: number; y: number; z: number }
 
@@ -23,7 +23,7 @@ const HALF_ANGLE = 0.011;
 
 /** Where a figure stands at the scene's second `t`; `level` is the height of its space's floor over the scene's zero. */
 export function postOf(figure: Figure, t: number, level = 0): Post {
-  const p = placeAt(figure, t), y0 = level - (figure.depth ?? 0);
+  const p = seenAt(figure, t), y0 = level - (figure.depth ?? 0);
   return { figure, x: p.x, z: p.z, y0, y1: y0 + (figure.height ?? 1.68) * (SHARE[figure.pose] ?? 1), r: HALF_WIDTH };
 }
 

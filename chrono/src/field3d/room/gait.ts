@@ -212,15 +212,73 @@ const clockOf = (fig: Figure, plan: Plan, t: number): number => (((t + fig.id.le
 /** One of a crowd is no figure of the scene's record: where it stands and faces at a second is told by its company (company.ts). */
 export const stands = new WeakMap<Figure, (t: number) => { x: number; z: number; heading: number; walking: number }>();
 
-/** One who makes way: moved on the ground from one place to another (m in the scene, from the figure's own place), `u` seconds since the
- *  first step began. The foot on that side goes first, the other follows, the body over them: two steps, never a slide. */
+/** One who makes way (heed.ts says who, where to and when): moved on the ground from one place to another (m in the scene, from the figure's own
+ *  place), `u` seconds since it was decided. Each foot goes in strides of its own, one bears while the other goes, the body over them: a step, never a
+ *  slide. Without `spans` the foot on that side goes first and the other follows. */
 export interface Shift { x: number; z: number }
-export interface Aside { from: Shift; to: Shift; u: number }
+type Stride = readonly [number, number];
+type Strides = readonly [readonly Stride[], readonly Stride[]];
+export interface Aside { from: Shift; to: Shift; u: number; spans?: Strides }
 export const ASIDE_LASTS = 1.02;
-export function sidesteps({ from, to, u }: Aside, heading: number, k = 1): { body: Shift; feet: [Shift & { lift: number; air: number }, Shift & { lift: number; air: number }] } {
-  const dx = to.x - from.x, dz = to.z - from.z, far = Math.hypot(dx, dz), lead = Math.cos(heading) * dx - Math.sin(heading) * dz > 0 ? 1 : 0, at = (e: number): Shift => ({ x: from.x + dx * e, z: from.z + dz * e });
-  const foot = (f: number): Shift & { lift: number; air: number } => { const w = clamp((u - (f === lead ? 0.04 : 0.54)) / 0.44), up = far > 0.01 ? Math.sin(Math.PI * w) ** 2 : 0; return { ...at(smooth(w)), lift: Math.min(0.05, 0.016 + 0.1 * far) * k * up, air: up }; };
-  return { body: at(smooth(u / ASIDE_LASTS)), feet: [foot(0), foot(1)] };
+const LEADS: readonly Stride[] = [[0.04, 0.48]], FOLLOWS: readonly Stride[] = [[0.54, 0.98]], HOME: Shift = { x: 0, z: 0 };
+export function sidesteps({ from, to, u, spans }: Aside, heading: number, k = 1): { body: Shift; feet: [Shift & { lift: number; air: number }, Shift & { lift: number; air: number }] } {
+  const dx = to.x - from.x, dz = to.z - from.z, far = Math.hypot(dx, dz), right = Math.cos(heading) * dx - Math.sin(heading) * dz > 0, [l, r] = spans ?? (right ? [FOLLOWS, LEADS] : [LEADS, FOLLOWS]);
+  const at = (e: number): Shift => ({ x: from.x + dx * e, z: from.z + dz * e }), a = Math.min(l[0]![0], r[0]![0]) - 0.04, b = Math.max(l[l.length - 1]![1], r[r.length - 1]![1]) + 0.04;
+  const foot = (own: readonly Stride[]): Shift & { lift: number; air: number } => {
+    let e = 0, up = 0;
+    for (const s of own) { const w = clamp((u - s[0]) / (s[1] - s[0])); e += smooth(w) / own.length; if (far > 0.01) up += Math.sin(Math.PI * w) ** 2; }
+    return { ...at(e), lift: Math.min(0.05, 0.016 + 0.1 * far) * k * up, air: up };
+  };
+  return { body: at(smooth((u - a) / (b - a))), feet: [foot(l), foot(r)] };
+}
+/** Who asks the figures to make way: by a figure's id, where to (m on the plan) and since when it may go back; null — nobody walks there. */
+export const yielding: { of: ((id: string) => { dx: number; dz: number; back: number | null } | null) | null } = { of: null };
+const going = new Map<string, Aside & { at: number; end: number }>();
+/** The step a figure is in at the second `t`, or null when it is at its own place. A new one begins when the last is done and `when` finds the feet a
+ *  moment and a place for it (null — not yet). */
+export function giveWay(id: string, t: number, when: (from: Shift, to: Shift) => Strides | null | undefined): Aside | null {
+  if (!yielding.of) { if (going.size) going.clear(); return null; }
+  const asked = yielding.of(id);
+  let g = going.get(id);
+  if (!asked && !g) return null;
+  if (g && t < g.at - 1) { going.delete(id); g = undefined; }
+  if (!g || t >= g.end) {
+    const from = g ? g.to : HOME, to = asked && asked.back === null ? { x: asked.dx, z: asked.dz } : HOME;
+    if (Math.hypot(to.x - from.x, to.z - from.z) > 0.02) {
+      const spans = when(from, to);
+      if (spans !== null) going.set(id, (g = { from, to, at: t, u: 0, spans, end: t + (spans ? Math.max(...spans.flat().map((s) => s[1])) + 0.04 : ASIDE_LASTS) }));
+    } else if (g && to === HOME) { going.delete(id); return null; }
+  }
+  return g ? { ...g, u: t - g.at } : null;
+}
+/** how far a figure is from its own place at a second near the present one: read only */
+export function shiftAt(id: string, t: number, heading: number): Shift {
+  const g = going.get(id);
+  return g ? sidesteps({ ...g, u: t - g.at }, heading).body : HOME;
+}
+/** When the feet of a figure can step aside: one who stands — when both bear and will for a second; one who walks — as they leave the ground anyway,
+ *  each foot in its next swing, or in two or three if the way is along the walk (a stride is only so long); at a halt like one who stands. Seconds from `t`. */
+function spare(fig: Figure, t: number, from: Shift, to: Shift): Strides | null | undefined {
+  const plan = planOf(fig), T = plan.period, u = clockOf(fig, plan, t);
+  /* the next swing of a foot that begins `v` seconds from now or later */
+  const next = (f: number, v: number): Stride => { let a = Infinity, b = Infinity; for (const s of plan.feet[f]!) if (s.t1 > s.t0) { const x = v + ((((s.t0 - u - v) % T) + T) % T); if (x < a) { a = x; b = x + s.t1 - s.t0; } } return [a, b]; };
+  const first = next(0, 0)[0] < next(1, 0)[0] ? 0 : 1;
+  if (next(first, 0)[0] > ASIDE_LASTS) return plan.feet.some((falls) => falls.some((s) => s.t0 < u && u < s.t1)) ? null : undefined;
+  if (!goes(fig)) return null;
+  const h = placeAt(fig, t).heading, dx = to.x - from.x, dz = to.z - from.z, along = Math.abs(Math.sin(h) * dx + Math.cos(h) * dz), across = Math.abs(Math.cos(h) * dx - Math.sin(h) * dz);
+  const all: [Stride[], Stride[]] = [[], []];
+  for (let n = 2 * Math.min(3, Math.max(1, Math.ceil((along + 0.55 * across) / 0.24))), f = first, v = 0; n > 0; n--, f = 1 - f) {
+    const natural = next(f, v), own: Stride = [v + 0.05, v + 0.49], s = natural[0] > own[1] + 0.1 && next(1 - f, v)[0] > own[1] ? own : natural;
+    all[f]!.push(s); v = s[1];
+  }
+  return all;
+}
+/** The figure of the record → the figure drawn (its name in the scene, its height): the walk is reckoned from the name, so a touch must ask the same one. */
+export const drawnAs = new WeakMap<Figure, Figure>();
+/** Where a figure is seen at `t`: its place, and the step it has taken out of the viewer's way. */
+export function seenAt(fig: Figure, t: number): { x: number; z: number; heading: number; walking: number } {
+  const f = drawnAs.get(fig) ?? fig, p = placeAt(f, t), s = shiftAt(f.id, t, p.heading);
+  return { ...p, x: p.x + s.x, z: p.z + s.z };
 }
 
 /** The place, heading and walking (0 stands .. 1 at full pace) of a figure at `t` seconds: a walker goes round its loop and back,
@@ -261,7 +319,7 @@ export interface Gait {
 }
 
 /** Everything the shader needs of a figure's walk at a second. The body's place already leans over the bearing foot. `aside`: it makes way. */
-export function gaitAt(fig: Figure, t: number, aside: Aside | null = null): Gait {
+export function gaitAt(fig: Figure, t: number, aside: Aside | null = giveWay(fig.id, t, (from, to) => spare(fig, t, from, to))): Gait {
   const plan = planOf(fig), k = scaleOf(fig), u = clockOf(fig, plan, t), way = placeAt(fig, t), off = aside && sidesteps(aside, way.heading, k), body = off ? { ...way, x: way.x + off.body.x, z: way.z + off.body.z } : way, cos = Math.cos(body.heading), sin = Math.sin(body.heading);
   const own = plan.feet.map((falls, f): Foot => {
     if (!falls.length) { const [x, z, yaw] = footAt({ x: way.x, z: way.z, yaw: way.heading, s: 0 }, f ? 1 : -1, k); return { x, z, yaw, lift: 0, pitch: 0, planted: true, air: 0 }; }
@@ -277,7 +335,7 @@ export function gaitAt(fig: Figure, t: number, aside: Aside | null = null): Gait
     const behind = -(sin * (way.x - c.x) + cos * (way.z - c.z));
     return { x: c.x, z: c.z, yaw: c.yaw, lift: 0, pitch: heelUp(behind, k) - c.strike * (1 - smooth(since / 0.13)), planted: true, air: 0 };
   }) as [Foot, Foot];
-  const feet = !off ? own : (own.map((p, f) => { const s = off.feet[f]!; return { ...p, x: p.x + s.x, z: p.z + s.z, lift: p.lift + s.lift, planted: p.planted && s.air < 1e-6, air: Math.max(p.air, s.air) }; }) as [Foot, Foot]);
+  const feet = !off ? own : (own.map((p, f) => { const s = off.feet[f]!; return { ...p, x: p.x + s.x, z: p.z + s.z, lift: Math.max(p.lift, s.lift), planted: p.planted && s.air < 1e-6, air: Math.max(p.air, s.air) }; }) as [Foot, Foot]);
   /* over the bearing foot: a walker by the feet, one who stands slowly from one to the other */
   const slow = Math.sin(t * (0.24 + 0.16 * habit(fig.id, 11)) + 6.3 * habit(fig.id, 12)), lean = k * (0.02 * plan.manner.sway * (feet[0].air - feet[1].air) + (goes(fig) ? 0 : 0.013 * slow));
   const x = body.x + cos * lean, z = body.z - sin * lean;

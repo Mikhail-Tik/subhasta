@@ -5,7 +5,9 @@
 import { describe, expect, it } from 'vitest';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { buildCompany, CELL, type Company } from '../src/field3d/room/company';
-import { ASIDE_LASTS, gaitAt, LEG, mannerOf, sidesteps } from '../src/field3d/room/gait';
+import { ASIDE_LASTS, gaitAt, LEG, mannerOf, placeAt, shiftAt, sidesteps, yielding, type Gait, type Shift } from '../src/field3d/room/gait';
+import { buildPeople, inScene } from '../src/field3d/room/people';
+import { postOf } from '../src/field3d/room/who';
 import { createHeed, heeded, heedIn } from '../src/field3d/room/heed';
 import { BONES, BONES_GLSL, JOINT, SHOULDER } from '../src/field3d/room/skeleton';
 import { between, bookOf, buildThrong, companyOf, FULL, HALF, throngOf } from '../src/field3d/room/throng';
@@ -219,5 +221,40 @@ describe('the manner of a walk', () => {
     }
     const home = gaitAt(f, T); expect(was.x - home.x).toBeCloseTo(0.35, 6); expect(was.feet[1].z - home.feet[1].z).toBeCloseTo(-0.2, 6); expect(steps).toBeGreaterThan(30); expect(body).toBeLessThan(0.9);
     expect(gaitAt(f, T, { from, to: from, u: 0.4 })).toEqual(home); expect(sidesteps({ from: to, to: from, u: 9 }, 0).body).toEqual(from);
+  });
+
+  /** a figure asked to make way for a while: the marks of its feet at 60 frames a second */
+  const asked = (f: Figure, from: number, dx: number, dz: number, stay: number): { t: number; g: Gait; s: Shift }[] => {
+    const out: { t: number; g: Gait; s: Shift }[] = []; let ask: { dx: number; dz: number; back: number | null } | null = null; yielding.of = () => ask;
+    try { for (let t = from; t < from + stay + 6; t += 1 / 60) { ask = t < from + 0.5 || t > from + stay + 1.2 ? null : { dx, dz, back: t > from + stay ? from + stay : null }; const g = gaitAt(f, t); out.push({ t, g, s: shiftAt(f.id, t, g.heading) }); } }
+    finally { yielding.of = null; gaitAt(f, 0); }
+    return out;
+  };
+  it('whoever stands or walks makes way when asked and comes back; a foot on the ground does not slide', () => {
+    const some = all.flatMap((s) => inScene(s.id, s.people ?? [])).filter((f) => f.pose === 'stand' || (f.pose === 'walk' && f.path?.length)).filter((_, i) => i % 9 === 0); let went = 0, slid = 0, both = 0, n = 0, deep = 0;
+    for (const f of some) for (const T of [31, 44.3]) {
+      const film = asked(f, T, 0.42, -0.42, 3.4), plain = film.map((x) => gaitAt(f, x.t));
+      if (film.some((x) => Math.hypot(x.s.x - 0.42, x.s.z + 0.42) < 1e-6)) went++;
+      expect(film[0]!.g).toEqual(plain[0]); expect(film[film.length - 1]!.g, f.id).toEqual(plain[plain.length - 1]);
+      for (let i = 1; i < film.length; i++) { const a = film[i - 1]!.g, b = film[i]!.g; n++; deep = Math.max(deep, b.dip - plain[i]!.dip); if (!b.feet.some((p) => p.planted) && plain[i]!.feet.some((p) => p.planted)) both++; for (const k of [0, 1] as const) if (a.feet[k].planted && b.feet[k].planted) slid = Math.max(slid, Math.hypot(a.feet[k].x - b.feet[k].x, a.feet[k].z - b.feet[k].z)); }
+    }
+    expect(some.length).toBeGreaterThan(30); expect(went / some.length / 2).toBeGreaterThan(0.95); expect(slid).toBeLessThan(0.004); expect(both / n).toBeLessThan(0.001); expect(deep).toBeLessThan(0.2);
+  });
+  it('one of the crowd makes way too, never onto another; far from the eye nothing changes', () => {
+    const { s, c, q } = crowds.find((x) => x.s.key === 'bloody-sunday-1905')!, a = new Float32Array(CELL), b = new Float32Array(CELL); let went = 0, tried = 0;
+    for (let i = 0; i < q.length && tried < 30; i++) {
+      if (q[i]!.sit) continue;
+      tried++; let ask: { dx: number; dz: number; back: number | null } | null = null; yielding.of = (id) => (id === `${s.id}/soul-${i}` ? ask : null);
+      const home = (t: number): [number, number] => { const p = c.footing(i, t); return [p.x, p.z]; };
+      let far = 0;
+      for (let t = 40; t < 52; t += 0.1) { ask = t < 41 || t > 47.2 ? null : { dx: 0.5, dz: 0, back: t > 46 ? 46 : null }; c.write(i, t, a, 0, true); const [x, z] = home(t), d = Math.hypot(a[CELL - 4]! - x, a[CELL - 3]! - z) * q[i]!.tall; if (d > far) { far = d; if (d > 0.45) for (const j of q) if (j !== q[i]) expect(Math.hypot(j.x - q[i]!.x - 0.5, j.z - q[i]!.z)).toBeGreaterThan(0.2); } }
+      c.write(i, 45, b, 0); yielding.of = null; c.write(i, 51.95, a, 0, true); c.write(i, 51.95, b, 0); expect(a).toEqual(b);
+      if (Math.abs(far - 0.5) < 0.01) went++; else expect(far).toBeLessThan(0.01);
+    }
+    expect(went).toBeGreaterThan(15);
+  });
+  it('a touch finds one where one is seen: the walk of the figure drawn, and the step aside', () => {
+    const s = all.find((x) => (x.people ?? []).some((f) => f.path?.length && f.pose === 'walk'))!, i = s.people!.findIndex((f) => f.path?.length && f.pose === 'walk'), f = s.people![i]!; buildPeople(s.people!, { scene: s.id, year: s.year });
+    const seen = inScene(s.id, [f])[0]!; for (const t of [3, 17.5, 60]) { const p = postOf(f, t), q = placeAt(seen, t); expect([p.x, p.z]).toEqual([q.x, q.z]); }
   });
 });

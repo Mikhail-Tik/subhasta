@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Dress, Figure, Holds, Pose, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
-import { gaitAt, habit, LEG } from './gait';
+import { drawnAs, gaitAt, habit, LEG } from './gait';
 import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
 import { regards } from './regard';
 import { buildShade } from './shade';
@@ -956,6 +956,7 @@ export const inScene = (scene: string | undefined, figures: readonly Figure[]): 
 export function buildPeople(figures: Figure[], o: { year?: number; scene?: string; cold?: boolean } = {}): BuiltPeople | null {
   /* a historical person stands at the height of the record (likeness.ts), the same in every scene */
   const list = inScene(o.scene, figures.slice(0, MAX_FIGURES));
+  list.forEach((f, i) => drawnAs.set(figures[i]!, f));
   if (!list.length) return null;
   const sits = sitsOf(list), twins = list.map((f, i) => list.slice(0, i).filter((g) => g.id === f.id).length);
   /* two of each: the full figure near by, a light one farther off and for the shadows */
