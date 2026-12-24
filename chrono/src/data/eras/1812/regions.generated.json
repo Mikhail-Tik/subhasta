@@ -505,6 +505,7 @@
   },
   "activeIn": [
    "austerlitz",
+   "tilsit",
    "finland",
    "eve",
    "neman",
@@ -542,6 +543,16 @@
    },
    {
     "chapterId": "austerlitz",
+    "place": {
+     "name": "Берлин",
+     "coord": {
+      "lat": 52.52,
+      "lng": 13.405
+     }
+    }
+   },
+   {
+    "chapterId": "tilsit",
     "place": {
      "name": "Берлин",
      "coord": {

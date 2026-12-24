@@ -2716,6 +2716,41 @@
   }
  },
  {
+  "id": "napoleon-berlin-decree-letters-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-11-21",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Берлинский декрет: Британия в блокаде, письма по-английски изымать",
+  "context": "21 ноября 1806 года, Берлин, через месяц после Йены. Из занятой прусской столицы Наполеон объявляет Британские острова в блокаде: торговля и переписка с ними запрещены везде, где стоят его войска и войска союзников.",
+  "excerpt": {
+   "text": "Article 1er. — Les îles britanniques sont déclarées en état de blocus. Art. 2. — Tout commerce et toute correspondance avec les îles britanniques sont interdits. En conséquence, les lettres ou paquets adressés ou en Angleterre ou à un Anglais, ou écrits en langue anglaise, n’auront pas cours aux postes et seront saisis.",
+   "lang": "fr",
+   "speaker": "император Наполеон I",
+   "translation": {
+    "text": "Статья 1. Британские острова объявляются в состоянии блокады. Статья 2. Всякая торговля и всякая переписка с Британскими островами запрещаются. Вследствие того письма и пакеты, адресованные в Англию или англичанину либо написанные по-английски, не принимаются почтой и изымаются.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t13",
+   "citationDetail": "№ 11283, «Décret. Camp impérial de Berlin, 21 novembre 1806», с. 555–556; статьи 1–2 — с. 556",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
+ },
+ {
   "id": "napoleon-posen-warsaw-1806",
   "chapterId": "tilsit",
   "date": {
@@ -2784,6 +2819,78 @@
    "coord": {
     "lat": 59.939,
     "lng": 30.316
+   }
+  }
+ },
+ {
+  "id": "zelter-singakademie-suspended-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-12-17",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Цельтер: Певческая академия молчит с 14 октября, «гости в наших домах»",
+  "context": "17 декабря 1806 года, Берлин под французами. После Йены Цельтера, главу Певческой академии, взяли в городское управление, академия закрыта, в домах стоят чужие войска. Это первое его письмо Гёте после разгрома.",
+  "excerpt": {
+   "text": "Ich bin durch das Unglück des Landes Municipal worden und damit, anstatt dem Ufer näher zu kommen, in offne See verschlagen. … Meine Singakademie ist seit dem 14. October suspendirt. … Seit noch nicht zwey Monaten, da wir Gäste sind in unsern Häusern, sieht man schon, wie Kunst und Wissenschaft aneinander gehangen.",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Несчастье страны сделало меня членом городского управления, и вместо того чтобы подойти ближе к берегу, меня унесло в открытое море. … Моя Певческая академия с 14 октября не собирается. … Не прошло и двух месяцев, как мы гости в собственных домах, а уже видно, как тесно держались друг за друга искусство и наука.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 97, «Berlin, den 17. December 1806», S. 242–244; выдержки — S. 243",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
+ },
+ {
+  "id": "goethe-papers-to-print-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-12-26",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Гёте после разгрома Веймара: страшнее всего было потерять бумаги",
+  "context": "26 декабря 1806 года, Веймар. В октябре, после Йены, в город вошли французы. Гёте отвечает Цельтеру, что пережил те дни без большого урона, но с тех пор отсылает в печать всё, что можно, — «Учение о цвете» и работы о природе.",
+  "excerpt": {
+   "text": "In den schlimmsten Stunden wo wir um alles besorgt seyn mußten, war mir die Furcht meine Papiere zu verlieren die peinlichste, und von der Zeit an schick’ ich zum Drucke fort, was nur gehn will. … und so will ich von meinem geistigen Daseyn zu retten suchen was ich kann, da Niemand mehr weiß wie es mit dem Uebrigen werden wird.",
+   "lang": "de",
+   "speaker": "И. В. Гёте",
+   "addressee": "К. Ф. Цельтер",
+   "translation": {
+    "text": "В самые страшные часы, когда приходилось бояться за всё, мучительнее всего был страх потерять мои бумаги, и с тех пор я отсылаю в печать всё, что только можно. … и так я хочу спасти от моего духовного бытия что сумею, раз никто уже не знает, что станется с остальным.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 98, «Weimar, den 26. December 1806», S. 245–246",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Веймар",
+   "coord": {
+    "lat": 50.9795,
+    "lng": 11.3235
    }
   }
  },
@@ -3127,6 +3234,42 @@
    "coord": {
     "lat": 56.9496,
     "lng": 24.1052
+   }
+  }
+ },
+ {
+  "id": "zelter-easter-music-800-thaler-1807",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-04-04",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Цельтер: пять месяцев без заработка, и восемьсот талеров за Пасху",
+  "context": "4 апреля 1807 года, Берлин. Зиму Цельтер прожил без единого заказа и боялся потерять дом. На Пасху он исполнил свою новую музыку с хором, её приняли даже «наши гости», как он зовёт французов, и сбор покрыл долги.",
+  "excerpt": {
+   "text": "Seit fünf Monaten hatte ich nichts verdient und nichts Verdientes eingenommen; ich hatte gar keine Aussicht mein Haus zu erhalten… Am Auferstehungstage habe ich die Musik öffentlich aufgeführt; sie ist beyfällig, sogar von unsern Gästen, aufgenommen worden und ich habe damit gegen Achthundert Thaler verdient, mit denen ich jetzt meine Schulden bezahle…",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Пять месяцев я ничего не зарабатывал и ничего заработанного не получал; у меня не было никакой надежды сохранить дом… В день Воскресения я исполнил эту музыку публично; её приняли с одобрением, даже наши гости, и я заработал около восьмисот талеров, которыми теперь плачу долги…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 100, «Berlin, den 4. April 1807», S. 250–254; выдержки — S. 250–251",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
    }
   }
  },
