@@ -2,6 +2,7 @@
    source, edition, page and V/S/U is one touch away under «Источник +» (owner's rule of 8 Dec 2026). The bar is one thin line at
    the foot; the scene keeps the screen. Every control is a button a finger can hit (44 px). */
 
+import type { Heard } from './overheard';
 import type { Figure, Lens, RoomItem, RoomScene, Sourced } from '../../types/sandbox';
 import { LENSES, LENS_NAMES } from '../../types/sandbox';
 import type { Horizon, SandboxState } from '../../core/sandbox';
@@ -17,6 +18,8 @@ import { weatherLine } from './weather';
 import css from './room.css?inline';
 
 export interface RoomUiOps {
+  /** H-25: the card of a person of the scene is asked for */
+  figure(f: Figure): void;
   lens(l: Lens | ''): void;
   horizon(h: Horizon): void;
   hour(h: number): void;
@@ -87,6 +90,7 @@ function dayOf(f: Figure): HTMLElement[] {
     if (ours) dd.append(' ', el('span', 'rm-ours', 'реконструкция'));
     box.append(el('dt', '', k), dd);
   };
+  if (f.part) row('Что происходит', f.part.tells.text, f.part.tells.evidence === 'reconstruction');
   f.does.forEach((d, i) => row(i ? '' : WOMEN.has(f.dress) ? 'Чем занята' : 'Чем занят', d.note.text, d.note.evidence === 'reconstruction'));
   const all = (k: 'goal' | 'mind' | 'says'): string[] => [...new Set(f.does!.map((d) => d[k]).filter((x): x is string => !!x))];
   for (const x of all('goal')) row('Куда и зачем', x);
@@ -268,7 +272,13 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   const sungWho = el('b', ''), sungLine = el('span', ''), sungMark = el('em', '', 'реконструкция по нотам');
   sung.append(sungWho, sungLine, sungMark);
   let sungNow = '', playing = '';
-  root.append(sight, head, marks, nearLayer, quest, sheet, toast, coach, sung, bar);
+  /* H-25: what is said near by, in the source's words; a touch opens the card of the one who says it */
+  const said = button('rm-song rm-said', '', '', () => { const f = scene.people?.find((q) => q.id === saidBy || `${scene.id}/${q.id}` === saidBy); if (f) ops.figure(f); });
+  said.hidden = true;
+  const saidWho = el('b', ''), saidLine = el('span', ''), saidMark = el('em', '');
+  said.append(saidWho, saidLine, saidMark);
+  let saidNow = '', saidBy = '';
+  root.append(sight, head, marks, nearLayer, quest, sheet, toast, coach, sung, said, bar);
   let shields: { l: number; t: number; r: number; b: number }[] = [], shieldAge = 0;
   /* the bar's height (one row or two) keeps the line of the first seconds just above it */
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
@@ -572,7 +582,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sheet.replaceChildren();
       sheet.hidden = false;
       sheet.dataset.figure = f.id;
-      const src = more(f.note, ...(f.does ?? []).map((d) => d.note));
+      const src = more(f.note, ...(f.part ? [f.part.tells] : []), ...(f.does ?? []).map((d) => d.note));
       /* how the figure answers the viewer is ours, and is said so where the sources are (F-34) */
       if (heed) src.append(el('p', 'rm-heed', heed));
       const like = likenessOf(f.id), fate = like && fateOf(like.id, scene.id);
@@ -594,6 +604,19 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sungLine.textContent = tie(line.text || scene.song?.title || '');
       sung.setAttribute('aria-label', `Поют: ${line.text || scene.song?.title}. О песне`);
       if (typeof sungLine.animate === 'function') sungLine.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+    },
+    /** H-25: what is heard near by at this moment (overheard.ts); null — nothing */
+    said(line: Heard | null) {
+      const on = line && !held ? line : null, next = on ? `${on.who}|${on.text}` : '';
+      if (next === saidNow) return;
+      saidNow = next; said.hidden = !on;
+      if (on) root.dataset.said = ''; else delete root.dataset.said;
+      if (!on) return;
+      saidBy = on.figure;
+      said.dataset.kind = on.kind;
+      saidWho.textContent = on.who; saidLine.textContent = tie(on.text); saidMark.textContent = on.kind === 'words' ? 'слова по источнику' : on.ours ? 'реконструкция' : 'по источнику';
+      said.setAttribute('aria-label', `${on.who}: ${on.text} Кто это`);
+      if (typeof said.animate === 'function') said.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' });
     },
     /** where each neighbour stands in the picture this frame, in the order they were given; null — not in the picture */
     nearby(points: ({ x: number; y: number } | null)[]) {
