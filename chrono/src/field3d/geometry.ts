@@ -754,7 +754,7 @@ const BIT: V3 = [0.052, 1.475, -1.335], REINS: V3 = [0.05, 1.575, -0.56];
  *  locks, the tail; the tack by `tack`: a cavalry saddle on its shabraque with the cloak rolled before it, the breast strap and the girth
  *  ('cavalry'), or a draught collar with the traces ('team' — the saddle of the driver who rides the near horse is on bone `seat`). The far
  *  horse keeps the silhouette: a head on a neck, the legs with their joints, never a slab. */
-export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' | 'team' } = {}): void {
+export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' | 'team' | 'none' } = {}): void {
   const H = HORSE, tack = opts.tack ?? 'cavalry', limbs = [[-1, B.legFL, B.legFLlow, B.hoofFL, true], [1, B.legFR, B.legFRlow, B.hoofFR, true], [-1, B.legHL, B.legHLlow, B.hoofHL, false], [1, B.legHR, B.legHRlow, B.hoofHR, false]] as const;
   if (detail === 'far') {
     b.loft([[-0.8, 0.1, 0.12, 1.16], [-0.6, 0.21, 0.27, 1.17], [0.05, 0.255, 0.29, 1.17], [0.6, 0.22, 0.26, 1.23], [0.84, 0.09, 0.13, 1.26]], B.body, P.hide, 6);
@@ -824,7 +824,7 @@ export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' |
       b.box(0.1, 0.014, 0.05, [s * 0.292, 1.02, -0.25], B.body, P.steel);                                             // the stirrups
       if (hero) for (const d of [-0.048, 0.048]) b.cap([s * 0.292 + d, 1.02, -0.25], [s * 0.292, 1.15, -0.22], 0.006, 0.006, B.body, P.steel, 4, 0);
     }
-  } else {
+  } else if (tack === 'team') {
     /* a draught horse's collar round the base of the neck, the hames on it, the traces back along both flanks; a pad and girth;
        the driver's saddle (bone `seat`: only the near horse of a pair carries one) */
     const N = hero ? 12 : 8, ring = loop(BODY, SPINE, 0.725, N, 0.5), at = (k: number): V3 => { const p = ring.at[k % N]!, o = ring.out[k % N]!; return [p[0] + o[0] * 0.016, p[1] + o[1] * 0.016, p[2] + o[2] * 0.016]; };
