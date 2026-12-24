@@ -84,7 +84,7 @@ const bread: Tales = { people: [comrade], stories: [
       tokar: { steps: [
         { t: 0, does: { act: 'look-out', at: [30, 2.5], note: ours('Смотрит на колонну и хмурится.', HERE, KAY) } },
         { t: 22, by: [[14.0, 8.3]], face: 'delegatka', does: { act: 'listen', with: 'delegatka', note: ours('Подходит послушать.', HERE, KAY) } },
-        { t: 46, face: 'metallist', does: { act: 'argue', with: 'metallist', goal: 'Удержать завод от стачки до срока.', note: once('Возражает: не время.', 'Накануне партийный комитет призывал «воздерживаться от частичных выступлений» — Каюров, с. 157—158; этот спорщик — наш.', KAY) } },
+        { t: 46, face: 'metallist', does: { act: 'argue', with: 'metallist', goal: 'Удержать завод от стачки до срока.', note: once('Возражает: не время.', 'Накануне партийный комитет призывал «воздерживаться от частичных выступлений» — Каюров, с. 158; этот спорщик — наш.', KAY) } },
         { t: 74, face: [11.0, 12.0], does: { act: 'signal', at: [11.0, 12.0], note: ours('Машет во двор: выходите.', HERE, KAY) } },
         { t: 90, by: [[14.5, 7.9]], face: [30, 2.5], does: { act: 'look-out', at: [30, 2.5], note: ours('Теперь ждёт колонну.', HERE, KAY) } }] },
     } },
