@@ -18,6 +18,7 @@
 
 import type { FabricPart, RoomScene, Scatter, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
+import { BUL_FABRIC, BUL_ITEMS, BUL_NOTE, BUL_PEOPLE, BUL_SOURCES, BUL_SPACE, bulDoor } from './bulgakov-1922';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -319,10 +320,11 @@ export const sukharevka1922: RoomScene = {
         ...[-15, -10, 4, 9, 14, 19].map((x): [number, number, number, number] => [x - 0.75, x + 0.75, 32.5, 33.5]),
         ...CARTS.map(([x, z]): [number, number, number, number] => [x - 2, x + 2, z - 2, z + 2])],
       eye: [EYE[0], 1.7, EYE[1]], aim: [2.5, 18, TZ], fov: 58,
-      doors: [] },
+      doors: [bulDoor(44, T2 + 1.9)] },
+    BUL_SPACE,
   ],
   fabric: {
-    parts: fabric,
+    parts: [...fabric, ...BUL_FABRIC],
     features: [{ kind: 'skyline', id: 'moscow-1922', items: [
       { type: 'blocks', bearing: [200, 340], distance: [190, 900], base: -0.1, count: 110, height: [8, 18], seed: 41 },
       { type: 'blocks', bearing: [20, 160], distance: [190, 900], base: -0.1, count: 110, height: [8, 18], seed: 43 },
@@ -338,6 +340,7 @@ export const sukharevka1922: RoomScene = {
       'Путеводитель 1915 года: башня построена как крепостные ворота в 1692—1695 годах, второй этаж и «ратушная» башня с четырьмя шатровыми башенками — в 1698—1701 годах для навигационной школы (с. 342), названа в честь Сухарева стрелецкого полка (с. 90); справочник 1926 года: стоит над прежними Сретенскими воротами Земляного города (с. 81). Плана площади и мер башни в прочитанном нет: размеры, цвет и расстановка — наши.',
       at('moskva1915', 'с. 90, 342'), at('vsyamoskva1926', 'с. 81')),
     reconstructed: [
+      BUL_NOTE,
       'Башня построена по словесному описанию путеводителя 1915 года (с. 342), без плана и обмеров: длина корпуса 32 м, высота до креста около 64 м, проезд 6 м, цвет — красный кирпич с белокаменными поясами — наше допущение. Часы на восьмерике — по словам Гиляровского «с её огромными часами» (с. 32); где именно стоял циферблат, мы не читали.',
       'Большая лестница на гульбище с западной стороны — допущение; в прочитанном её нет.',
       'Шереметевская больница: полукруглый двор, колоннада и купол церкви — по общему облику здания; путеводитель 1926 года называет его «прекрасный „красный двор“, окруженный портиками и колоннадами» (с. 81), плана мы не видели. Стоит ли она точно на северо-востоке площади, по прочитанному не проверено.',
@@ -349,6 +352,7 @@ export const sukharevka1922: RoomScene = {
     ],
   },
   items: [
+    ...BUL_ITEMS,
     {
       id: 'sovznaki', name: 'Пачка совзнаков', shape: 'smolny-ticket', space: 'square', at: [-10.3, TOP, 33.15], turn: 172, feel: 'paper', lenses: ['society', 'history'],
       caption: yes('Десять тысяч рублей прежними знаками — один рубль образца 1922 года. Но сотню новых рублей всё равно зовут «миллионом».',
@@ -499,6 +503,7 @@ export const sukharevka1922: RoomScene = {
     { id: 'wind', space: 'square', gain: 0.1, note: ours('Летний ветер над площадью.', 'Погода дня не прочитана; звук синтезирован.') },
   ],
   people: [
+    ...BUL_PEOPLE,
     /* the front row of the traders, behind their tables, and their buyers */
     { id: 'su-menyala', space: 'square', dress: 'worker-1917', pose: 'work', at: [-10, 32.1], turn: 180, palette: [0x2e2b28, 0x3e3a36, 0x2e2b28], height: 1.72,
       note: ours('Меняла с пачкой совзнаков.', 'Наше допущение: кто менял деньги на Сухаревке, в прочитанном не сказано; что в 1922 году считали миллионами, — «Наше денежное обращение», с. 22—23.', at('nashe1926', 'с. 22—23', 'S')) },
@@ -572,6 +577,7 @@ export const sukharevka1922: RoomScene = {
   ],
   smoke: [[-60, 13.5, 74], [40, 16, -78], [-110, 13.5, -74], [100, 16, 74]],
   sources: [
+    ...BUL_SOURCES,
     { id: 'giliarovsky1926', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'В. А. Гиляровский',
       title: 'Москва и москвичи: воспоминания. М., 1926', year: 1926,
       url: 'https://archive.org/details/giljarovskijvamoskvaimoskvichivospomi34',
