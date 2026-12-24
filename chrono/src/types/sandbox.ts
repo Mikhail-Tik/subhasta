@@ -254,7 +254,8 @@ export type Material = 'plaster' | 'brick' | 'timber' | 'board' | 'iron' | 'copp
  *  their surrounds, the roof with its ridge, merlons on a wall, pilasters, a porch. The box stays the building's mass (and its block
  *  for walking); the dressing is drawn around it, merged into the per-material meshes (no draw a building). */
 export interface Dressing {
-  style: 'classical' | 'urartian' | 'rus-wood' | 'rus-stone' | 'baroque' | 'tenement' | 'manor' | 'hanseatic' | 'plain';
+  /** roman (A-28): a row of shops — wide openings on the ground storey, small windows without glass above */
+  style: 'classical' | 'urartian' | 'rus-wood' | 'rus-stone' | 'baroque' | 'tenement' | 'manor' | 'hanseatic' | 'plain' | 'roman';
   /** storeys (the windows' rows); 0 — a blank wall */
   floors?: number;
   /** windows on the long side per storey; the short side gets its share */

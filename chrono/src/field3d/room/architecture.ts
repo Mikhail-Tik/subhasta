@@ -109,12 +109,15 @@ const RULES: Record<Style, Rule> = {
   manor: { plinth: 0.6, steps: 2, storey: 4, bay: 3.2, roof: 'hip', roofMaterial: 'roof', pitch: 0.3, overhang: 0.5, head: 'hood', pilasters: 2, courses: true, win: [0.38, 0.5], order: 'tuscan' },
   hanseatic: { plinth: 0.4, steps: 1, storey: 3.4, bay: 2.4, roof: 'gable', roofMaterial: 'tile', pitch: 0.9, overhang: 0.1, head: 'arch', pilasters: 0, courses: true, win: [0.34, 0.5], order: 'tuscan' },
   plain: { plinth: 0.3, steps: 1, storey: 3.2, bay: 3, roof: 'gable', roofMaterial: 'roof', pitch: 0.35, overhang: 0.4, head: 'hood', pilasters: 0, courses: false, win: [0.32, 0.45], order: 'tuscan' },
+  /* A-28: a row of Roman shops (tabernae): a wide opening to each, a lintel over it, small windows without glass above */
+  roman: { plinth: 0.15, steps: 1, storey: 3.8, bay: 3.6, roof: 'flat', roofMaterial: 'tile', pitch: 0.2, overhang: 0.3, head: 'none', pilasters: 0, courses: true, win: [0.2, 0.22], order: 'tuscan' },
 };
 const STONY: ReadonlySet<Material> = new Set(['stone', 'tuff', 'marble', 'travertine', 'limestone']);
 const WOODY: ReadonlySet<Material> = new Set(['log', 'timber', 'board', 'oak']);
 /** the details' material: white plaster on a washed plaster wall, white stone on brick, boards on logs, else the wall's own */
 function trimOf(wall: Material, style: Style): Material {
   if (style === 'rus-wood' || WOODY.has(wall)) return 'board';
+  if (style === 'roman') return 'travertine';
   if (wall === 'brick') return style === 'plain' ? 'brick' : 'limestone';
   if (wall === 'mudbrick') return 'mudbrick';
   return wall;
@@ -165,6 +168,7 @@ function dressBox(part: FabricPart, kit: Kit): void {
     if (n && floors) for (let j = 0; j < floors; j++) for (let b = 0; b < n; b++) {
       const cx = -L / 2 + s * (b + 0.5);
       const shop = style === 'tenement' && j === 0;
+      if (style === 'roman' && j === 0) { out.push([cx, s * 0.68, pb, Math.min(3.1, fh * 0.8), j]); continue; }   // a shop's wide opening, from the threshold
       const ww = Math.min(R.win[0] * s * (shop ? 1.3 : 1), style === 'classical' ? 1.6 : 1.4);
       const wh = R.win[1] * fh * (shop ? 1.15 : 1);
       if (d0.porch && i === 0 && j === 0 && Math.abs(cx) < doorW / 2 + ww / 2 + 0.3) continue;
@@ -212,7 +216,8 @@ function dressBox(part: FabricPart, kit: Kit): void {
       const head = R.head === 'pediment' && style === 'classical' ? (j === 1 || floors === 1 ? 'pediment' : 'hood')
         : R.head === 'pediment' && style === 'tenement' ? (j === 1 ? 'pediment' : j === 0 ? 'none' : 'hood')
         : R.head === 'pediment' && style === 'baroque' && j === floors - 1 && floors > 1 ? 'hood' : R.head;
-      pane(kit, F, cx, sill, ww, wh, style, trim, tw, head);
+      if (style === 'roman') taberna(kit, F, cx, sill, ww, wh, j);
+      else pane(kit, F, cx, sill, ww, wh, style, trim, tw, head);
     }
     if (R.pilasters && n) {
       const pw = Math.min(0.62, 0.16 * s), top = H - (R.pilasters ? 0.75 : 0.3);
@@ -253,6 +258,31 @@ function faces(B: Frame, w: number, d: number, f: (F: Frame, L: number, i: numbe
   f(B.sub(w / 2, 0, 0, 90), d, 1);
   f(B.sub(0, 0, -d / 2, 180), w, 2);
   f(B.sub(-w / 2, 0, 0, 270), d, 3);
+}
+
+/** A-28: a Roman shop's front in face frame F (j 0) or a window of the rooms over the shops (j > 0). The shop: a dark opening with its
+ *  travertine jambs, lintel and threshold, the wooden boards that close it at night standing in the threshold's groove at one side, a
+ *  counter of masonry across part of it. A window above: a small dark opening, no glass and no frame of bars, a wooden shutter open
+ *  beside it. Ours, after the common form of tabernae; the rhythm along the Via Sacra is in the scene's notes. */
+function taberna(kit: Kit, F: Frame, cx: number, sill: number, ww: number, wh: number, j: number) {
+  const DARK = { wash: false, tint: 0x1e1814 }, WOOD = { wash: false, tint: 0x5a4430 }, STONE = { wash: false };
+  if (j > 0) {
+    kit.box(F, cx, sill, 0.02, ww, wh, 0.04, 'board', DARK);
+    kit.box(F, cx, sill - 0.08, 0.05, ww + 0.16, 0.08, 0.1, 'travertine', STONE);
+    kit.box(F, cx + ww / 2 + ww * 0.28 + 0.04, sill, 0.04, ww * 0.55, wh, 0.04, 'board', WOOD);
+    return;
+  }
+  kit.box(F, cx, sill + 0.03, 0.02, ww, wh - 0.03, 0.04, 'board', DARK);                         // the shop's dark depth
+  kit.box(F, cx - ww / 2 - 0.15, sill, 0.08, 0.3, wh, 0.16, 'travertine', STONE);                 // the jambs
+  kit.box(F, cx + ww / 2 + 0.15, sill, 0.08, 0.3, wh, 0.16, 'travertine', STONE);
+  kit.box(F, cx, sill + wh, 0.1, ww + 0.7, 0.36, 0.2, 'travertine', STONE);                       // the lintel
+  kit.box(F, cx, sill - 0.02, 0.2, ww + 0.6, 0.05, 0.4, 'travertine', STONE);                     // the threshold with its groove
+  kit.box(F, cx, sill + 0.025, 0.22, ww, 0.012, 0.03, 'board', DARK);
+  /* the boards that shut it, stacked in the groove at one side by day; the counter across the other part */
+  const k = 4, bw = 0.24;
+  for (let b = 0; b < k; b++) kit.box(F, cx - ww / 2 + 0.14 + b * (bw + 0.012), sill + 0.03, 0.08 + 0.025 * b, bw, wh - 0.1, 0.04, 'board', { wash: false, tint: b % 2 ? 0x5a4430 : 0x644c36 });
+  kit.box(F, cx + ww * 0.12, sill, 0.35, ww * 0.62, 0.95, 0.5, 'stone', { wash: false, tint: 0xb8a88a });
+  kit.box(F, cx + ww * 0.12, sill + 0.95, 0.36, ww * 0.66, 0.06, 0.56, 'marble', STONE);
 }
 
 /** A window in face frame F: the pane a little behind its surround, the sill, the head by style, the glazing bars. */
