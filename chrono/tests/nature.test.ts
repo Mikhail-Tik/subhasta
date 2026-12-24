@@ -17,7 +17,11 @@ const KINDS: Thing[] = ['cart', 'barrel', 'amphora', 'stele', 'lantern', 'torch'
   'couch-cane', 'divan-turkish', 'bed-iron', 'camp-bed', 'table-dining', 'table-oak', 'table-small', 'table-round', 'table-round6', 'table-octagon',
   'table-card', 'table-cloth', 'desk-pedestal', 'desk-office', 'desk-lady', 'buffet', 'cupboard-low', 'wardrobe', 'bookcase', 'etagere',
   'dressing-table', 'washstand', 'flower-stand', 'wheelchair', 'trumeau', 'fireplace', 'piano-covered', 'plank-fence', 'painting-wood', 'painting-wood-black', 'painting-varnish',
-  /* S-6 */ 'orchard-paper', 'ivy-column', 'lace-chair', 'candle-ring', 'curtain-open', 'nursery-window'];
+  /* S-6 */ 'orchard-paper', 'ivy-column', 'lace-chair', 'candle-ring', 'curtain-open', 'nursery-window',
+
+  /* 2.26 */ 'duma-seat', 'duma-desk', 'duma-desk-pad', 'chairman-chair', 'chairman-desk', 'kafedra', 'rail-oak', 'gallery-bench', 'wall-clock', 'portrait-full',
+  'frame-empty', 'table-baize', 'table-committee', 'table-halfround', 'armchair-leather', 'sofa-leather', 'chair-leather', 'bench-silk', 'mirror-great',
+  'board-bench', 'stool', 'desk-set', 'paper-heap', 'rifle-stack', 'greatcoat-sleeper'];
 const tris = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3;
 const finite = (g: THREE.BufferGeometry) => Array.from(g.getAttribute('position').array).every(Number.isFinite);
 
