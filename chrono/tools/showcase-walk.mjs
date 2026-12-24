@@ -29,6 +29,7 @@ const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.inde
 const size = arg('--size', '1920x1080').split('x').map(Number);
 const shots = arg('--shots', '');
 const only = arg('--only', '').split(',').filter(Boolean);
+const set = arg('--set', 'showcase');
 if (shots) mkdirSync(shots, { recursive: true });
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -60,9 +61,15 @@ const resting = async () => {
 };
 /* text laid over text: two visible pieces of the page's own words whose boxes cross, neither inside the other */
 const overlaps = () => page.evaluate(() => {
-  const seen = (e) => { for (let a = e; a; a = a.parentElement) { const s = getComputedStyle(a); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.08) return false; } return true; };
+  const seen = (e) => {
+    if (e.closest('[data-dot]')) return false;   /* a gold point carries its thing's name, unseen: two points side by side are not text */
+    const f = getComputedStyle(e); if (parseFloat(f.fontSize) < 4 || /rgba\(.*,\s*0\)$/.test(f.color)) return false;
+    for (let a = e; a; a = a.parentElement) { const s = getComputedStyle(a); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.08) return false; }
+    return true;
+  };
   const els = [...document.querySelectorAll('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1))
-    .map((e) => ({ e, r: e.getBoundingClientRect() }))
+    /* an inline line that wraps has one box per line: its bounding box would cover the words beside it (U-19, second walk) */
+    .flatMap((e) => [...e.getClientRects()].map((r) => ({ e, r })))
     .filter(({ e, r }) => r.width > 3 && r.height > 3 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth && seen(e));
   const out = [];
   for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
@@ -88,6 +95,41 @@ const look = async (name) => {
   console.log(`${name.padEnd(36)} ${where.padEnd(28)} ${o.length ? 'TEXT OVER TEXT: ' + o.join(' | ') : ''}${heavy.length ? ' FREEZES ms: ' + heavy.map(([, d]) => d).join(',') : ''}`);
 };
 
+/* set «rest» (U-19, second walk): the film's scenes one by one on the globe, then every battle of 1812 that has a plan, a film or a
+   ground: the plan, the film where there is one, the ground at 1:1 on foot (not the film's camera), turned and flown */
+const ground = async (id) => {
+  await page.evaluate(() => { const c = window.__chrono; if (c.ground()) c.closeGround?.(); if (c.stage.battle) c.leaveField(); });
+  await settle(2500);
+  await page.evaluate((b) => window.__chrono.field(b), id);
+  await page.waitForSelector('.cg-in-field'); await settle(15000); await look(`g-${id}-plan`);
+  const has = await page.evaluate((b) => !!window.__chrono.ix.fields.get(b) && [...document.querySelectorAll('button')].some((x) => x.textContent.trim() === 'Земля 1:1'), id);
+  if (!has) return;
+  await page.evaluate(() => window.__chrono.openGround(false));
+  await page.waitForSelector('.cg-g-ready'); await resting(); await look(`g-${id}-ground`);
+  await page.mouse.move(mid[0], mid[1]);
+  await page.keyboard.down('KeyW'); await settle(4000); await page.keyboard.up('KeyW'); await resting(); await look(`g-${id}-walked`);
+  for (let k = 1; k <= 3; k++) { await drag(size[0] * 0.3); await resting(); await look(`g-${id}-turn${k}`); }
+  await page.keyboard.press('KeyF'); await resting(); await look(`g-${id}-flown`);
+  await page.keyboard.press('KeyF'); await settle(2000);
+};
+if (set === 'rest') {
+  await page.goto(url, { waitUntil: 'load' });
+  await page.waitForFunction(() => !!window.__chrono?.firstFrame, null, { polling: 500 }); await settle(8000);
+  const beats = await page.evaluate(() => window.__chrono.ix.beats.map((b) => b.t));
+  console.log(`${beats.length} scenes in the film`);
+  if (!only.length || only.includes('film')) for (let i = 0; i < beats.length; i++) {
+    await page.evaluate((x) => window.__chrono.seek(x + 1e-4), beats[i]); await settle(2500);
+    const ch = await page.evaluate((x) => (window.__chrono.ix.chapters.find((c) => x >= c.timelineStart - 1e-9 && x <= c.timelineEnd + 1e-9)?.id ?? '').slice(0, 24), beats[i]);
+    await look(`f-${String(i).padStart(3, '0')}-${ch}`);
+  }
+  for (const id of ['smolensk', 'borodino', 'moscow', 'petersburg', 'paris', 'berezina', 'krasnoe', 'maloyaroslavets', 'valutina-gora', 'klyastitsy', 'ostrovno', 'saltanovka']) {
+    if (only.length && !only.includes(id)) continue;
+    try { await ground(id); } catch (e) { console.log(`${id}: ${String(e).slice(0, 160)}`); }
+  }
+  if (errors.length) console.log('page errors:\n  ' + errors.slice(0, 8).join('\n  '));
+  if (shots) writeFileSync(join(shots, 'walk-rest.json'), JSON.stringify({ size, log, errors }, null, 1));
+  await browser.close(); server.close(); process.exit(0);
+}
 /* 1. the first sixty seconds */
 const t0 = Date.now();
 await page.goto(url, { waitUntil: 'load' });
