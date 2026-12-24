@@ -290,10 +290,16 @@ function cutBox(part: FabricPart, faces: Rect[][]): { pos: Float32Array; nor: Fl
  *  colour and the glow. `faces`: what is left to draw of a plain box's faces where others hide them (hiddenFaces). */
 export function partGeometry(part: FabricPart, faces?: Rect[][]): THREE.BufferGeometry {
   const h = part.size[1], [ox, oy] = part.at;
-  let pos: Float32Array, nor: Float32Array;
-  if (faces) ({ pos, nor } = cutBox(part, faces));
-  else {
+  let pos: Float32Array, nor: Float32Array, local: { pos: ArrayLike<number>; nor: ArrayLike<number> };
+  if (faces) {
+    ({ pos, nor } = cutBox(part, faces));
+    /* a cut box is never turned: its own frame is the world's, moved to the part's foot */
+    const lp = new Float32Array(pos.length), oz = part.at[2];
+    for (let i = 0; i < pos.length; i += 3) { lp[i] = pos[i]! - ox; lp[i + 1] = pos[i + 1]! - oy; lp[i + 2] = pos[i + 2]! - oz; }
+    local = { pos: lp, nor };
+  } else {
     const shape = shapeOf(part), n0 = shape.pos.length / 3, oz = part.at[2];
+    local = shape;
     const a = ((part.turn ?? 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
     pos = new Float32Array(n0 * 3); nor = new Float32Array(n0 * 3);
     for (let i = 0; i < n0 * 3; i += 3) {
@@ -307,7 +313,7 @@ export function partGeometry(part: FabricPart, faces?: Rect[][]): THREE.BufferGe
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
   boxUv(g, TILE[part.material] ?? 1, (part as Piece).vOff ?? 0);
-  grainUv(g, part, shape.pos, shape.nor);
+  grainUv(g, part, local.pos, local.nor);
   /* the grain: lime and brick are never one flat colour; the wash of a painted wall; the foot of a wall that stands on the ground
      darker where the earth meets it (a contact shadow and the splash of the ground). The colour of the material itself is the
      material's (its plain colour or its painted texture): the vertex carries only this modulation. */

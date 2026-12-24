@@ -526,7 +526,7 @@ const SOLD = 'Шинель и фуражка — облик солдата 1917 
 const T = TRIB.h;
 
 export const tauride1917: RoomScene = {
-  schemaVersion: '2.24',
+  schemaVersion: '2.26',
   id: 'tauride-february-1917',
   place: 'Петроград',
   title: 'Таврический дворец: два правительства',

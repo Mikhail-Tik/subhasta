@@ -1,4 +1,4 @@
-/* field3d/room/halls.ts — the furniture of a parliament's house of the 1900s–1910s (schema 2.24): the Tauride palace as the State Duma
+/* field3d/room/halls.ts — the furniture of a parliament's house of the 1900s–1910s (schema 2.26): the Tauride palace as the State Duma
    furnished it and as the revolution found it in 1917–1918. A deputy's fixed armchair and the desk (пюпитр) before it, in arcs round
    the tribune; a desk with a clean notepad and a sharpened pencil on it (Mstislavsky, «Пять дней», 1922, p. 82: «за матовыми
    пюпитрами, на которых... насмешливо белели... чистые, непочатые блок-ноты и остро отточенные карандаши»); the chairman's high armchair
@@ -482,7 +482,7 @@ export function greatcoatSleeperGeometry(): THREE.BufferGeometry {
   return k.done();
 }
 
-/** the kinds of this file (schema 2.24) */
+/** the kinds of this file (schema 2.26) */
 export const HALLS = new Set<string>(['duma-seat', 'duma-desk', 'duma-desk-pad', 'chairman-chair', 'chairman-desk', 'kafedra', 'rail-oak', 'gallery-bench',
   'wall-clock', 'portrait-full', 'frame-empty', 'table-baize', 'table-committee', 'table-halfround', 'armchair-leather', 'sofa-leather', 'chair-leather',
   'bench-silk', 'mirror-great', 'board-bench', 'stool', 'desk-set', 'paper-heap', 'rifle-stack', 'greatcoat-sleeper']);

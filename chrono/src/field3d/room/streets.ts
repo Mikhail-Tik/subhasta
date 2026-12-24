@@ -543,7 +543,7 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   'dressing-table': F.dressingTableGeometry, washstand: F.washstandGeometry, 'flower-stand': F.flowerStandGeometry, wheelchair: F.wheelchairGeometry,
   trumeau: F.trumeauGeometry, fireplace: F.fireplaceGeometry, 'piano-covered': F.pianoCoveredGeometry, 'plank-fence': F.plankFenceGeometry,
   'painting-wood': F.paintingWoodGeometry, 'painting-wood-black': F.paintingWoodBlackGeometry, 'painting-varnish': F.paintingVarnishGeometry,
-  /* 2.24: the furniture of the Tauride palace's halls (halls.ts) */
+  /* 2.26: the furniture of the Tauride palace's halls (halls.ts) */
   'duma-seat': HL.dumaSeatGeometry, 'duma-desk': HL.dumaDeskGeometry, 'duma-desk-pad': HL.dumaDeskPadGeometry, 'chairman-chair': HL.chairmanChairGeometry,
   'chairman-desk': HL.chairmanDeskGeometry, kafedra: HL.kafedraGeometry, 'rail-oak': HL.railOakGeometry, 'gallery-bench': HL.galleryBenchGeometry,
   'wall-clock': HL.wallClockGeometry, 'portrait-full': HL.portraitGeometry, 'frame-empty': HL.frameEmptyGeometry, 'table-baize': HL.tableBaizeGeometry,
@@ -595,7 +595,7 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   const meshes: (THREE.InstancedMesh | THREE.BatchedMesh)[] = [];
   let triangles = 0, animated = false;
   /* 2.23: the furniture of a house in one batched draw (furniture.ts) */
-  /* 2.24: and the furniture of the Tauride palace's halls (halls.ts), in the same draw */
+  /* 2.26: and the furniture of the Tauride palace's halls (halls.ts), in the same draw */
   const inBatch = (k: string) => F.FURNITURE.has(k) || HL.HALLS.has(k);
   const furniture = [...byKind].filter(([k]) => inBatch(k)).flatMap(([kind, list]) => list.map((e) => ({ kind, ...e })));
   for (const k of [...F.FURNITURE, ...HL.HALLS]) byKind.delete(k as Thing);

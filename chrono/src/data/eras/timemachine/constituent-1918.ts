@@ -367,7 +367,7 @@ const DEP = 'Лицо не изображено; кто именно сидел 
 const T = TRIB.h;
 
 export const constituent1918: RoomScene = {
-  schemaVersion: '2.24',
+  schemaVersion: '2.26',
   id: 'constituent-1918',
   place: 'Петроград',
   title: 'Учредительное собрание: последняя ночь',
