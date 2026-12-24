@@ -45,8 +45,8 @@ describe.skipIf(!python)('the page of a scanned leaf', () => {
   afterAll(() => { if (cache) rmSync(cache, { recursive: true, force: true }); });
 
   it('reads the page from the run of the book, past the plate, and names the archive number it does not take', () => {
-    expect(run('leaf', '40')).toMatch(/^leaf 40 · printed 329 \(у архива 529\)/);
-    expect(run('leaf', '20')).toMatch(/^leaf 20 · printed 310 \(у архива 510\)/);
+    expect(run('leaf', '40')).toMatch(/^leaf 40 · printed 329 \(у архива 529;/);
+    expect(run('leaf', '20')).toMatch(/^leaf 20 · printed 310 \(у архива 510;/);
     expect(run('leaf', '5')).toMatch(/^leaf 5 · printed 295\n/);
   });
   it('gives a leaf whose header is unreadable its place in the run', () => {
@@ -59,7 +59,7 @@ describe.skipIf(!python)('the page of a scanned leaf', () => {
   });
   it('lists the leaves where the archive differs', () => {
     const out = run('check');
-    expect(out).toContain('leaf 40 · printed 329 (у архива 529)');
+    expect(out).toContain('leaf 40 · printed 329 (у архива 529;');
     expect(out).toMatch(/50 of 61 leaves differ from the archive/);
   });
 });

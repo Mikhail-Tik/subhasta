@@ -33,11 +33,16 @@ WINDOW, AGREE = 6, 2.5
 DRIFT = 3      # how far the offset between leaf and page may move from one numbered leaf to the next (plates, blank leaves)
 
 def head(text):
-    """a bare number on the first or the last line of a leaf: the page header as recognised, or None"""
+    """the page header as recognised: a bare number on the first or the last line of a leaf, else a number standing at the very
+    start or end of the first line (a running head «206  ДНИ СВЯЩЕННАГО КОРОНОВАНІЯ  XXVI»); or None"""
     lines = [x.strip() for x in text.split('\n') if x.strip()]
     for x in lines[:1] + lines[-1:]:
         m = re.fullmatch(r'[^\w]*(\d{1,4})[^\w]{0,3}', x)
         if m: return int(m.group(1))
+    if lines:
+        first = lines[0][:90]
+        m = re.match(r'[^\w]{0,3}(\d{1,4})(?!\d)(?![.,]\d)', first) or re.search(r'(?<![\d.,])(\d{1,4})[^\w]{0,3}$', first)
+        if m and not (len(m.group(1)) == 4 and m.group(1)[:2] in ('17', '18', '19')): return int(m.group(1))
     return None
 
 def variants(n):
@@ -100,7 +105,7 @@ def load(item):
     return pages, derive(pages), archive
 
 def label(l, printed, archive):
-    if l in printed: return str(printed[l]) + ('' if archive.get(l) in (None, printed[l]) else ' (у архива %s)' % archive[l])
+    if l in printed: return str(printed[l]) + ('' if archive.get(l) in (None, printed[l]) else ' (у архива %s; номер сверить на изображении листа)' % archive[l])
     return '— (у архива %s, не сверено)' % archive[l] if l in archive else '—'
 
 def main():
