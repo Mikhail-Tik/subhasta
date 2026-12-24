@@ -51,7 +51,23 @@ export function surface(nu0: number, nv0: number, f: (u: number, v: number) => P
   g.setAttribute('tint', new THREE.Float32BufferAttribute(col, 3));
   g.setIndex(idx);
   g.computeVertexNormals();
+  outward(g, cols, nv);
   return g;
+}
+/** A form drawn from its top down winds the other way: turned, so that every normal looks out of it (a shadow is asked for a little way
+ *  along the normal, and one that looked in would shade its own cloth). */
+function outward(g: THREE.BufferGeometry, cols: number, nv: number): void {
+  const at = g.getAttribute('position') as THREE.BufferAttribute, nm = g.getAttribute('normal') as THREE.BufferAttribute;
+  let out = 0;
+  for (let j = 0; j <= nv; j++) {
+    let x = 0, y = 0, z = 0;
+    for (let i = 0; i < cols; i++) { const k = j * cols + i; x += at.getX(k) / cols; y += at.getY(k) / cols; z += at.getZ(k) / cols; }
+    for (let i = 0; i < cols; i++) { const k = j * cols + i; out += (at.getX(k) - x) * nm.getX(k) + (at.getY(k) - y) * nm.getY(k) + (at.getZ(k) - z) * nm.getZ(k); }
+  }
+  if (out >= 0) return;
+  const idx = g.index!;
+  for (let i = 0; i < idx.count; i += 3) { const b = idx.getX(i + 1); idx.setX(i + 1, idx.getX(i + 2)); idx.setX(i + 2, b); }
+  for (let i = 0; i < nm.count; i++) nm.setXYZ(i, -nm.getX(i), -nm.getY(i), -nm.getZ(i));
 }
 /** the angle of u about the body: 0 at the figure's right (+x), a quarter turn on at the back (+z), so −z is the front */
 const round = (u: number): [number, number] => [Math.cos(u * TAU), Math.sin(u * TAU)];
@@ -64,8 +80,8 @@ const oval = (c: number, s: number, w: number, d: number, n: number): [number, n
 /** height, half the breadth, how deep the front and the back stand from the axis: a man's coat, a woman's dress */
 const MAN: readonly (readonly number[])[] = [
   [0.80, 0.125, 0.07, 0.078], [0.845, 0.15, 0.084, 0.094], [0.935, 0.153, 0.088, 0.097], [1.0, 0.141, 0.082, 0.084], [1.08, 0.149, 0.087, 0.088],
-  [1.17, 0.166, 0.094, 0.098], [1.27, 0.182, 0.101, 0.106], [1.33, 0.192, 0.099, 0.104], [1.37, 0.188, 0.09, 0.096], [1.4, 0.169, 0.079, 0.086],
-  [1.425, 0.127, 0.066, 0.074], [1.45, 0.076, 0.054, 0.062], [1.465, 0.055, 0.047, 0.053]];
+  [1.17, 0.166, 0.094, 0.098], [1.27, 0.182, 0.101, 0.106], [1.33, 0.192, 0.099, 0.104], [1.37, 0.189, 0.09, 0.096], [1.4, 0.172, 0.079, 0.087],
+  [1.425, 0.134, 0.066, 0.076], [1.45, 0.076, 0.054, 0.062], [1.465, 0.055, 0.047, 0.053]];
 const WOMAN: readonly (readonly number[])[] = [
   [0.80, 0.1, 0.06, 0.066], [0.845, 0.146, 0.084, 0.096], [0.935, 0.156, 0.09, 0.104], [1.0, 0.128, 0.077, 0.082], [1.05, 0.12, 0.073, 0.076],
   [1.15, 0.136, 0.089, 0.082], [1.235, 0.152, 0.113, 0.09], [1.3, 0.161, 0.1, 0.092], [1.35, 0.166, 0.084, 0.086], [1.385, 0.152, 0.073, 0.077],
@@ -130,6 +146,14 @@ export function skirt(top: number, hem: number, rTop: number, rBot: number, dept
   }, (u, v) => { const k = 1 - v; return (1 + 0.34 * fold(a0 + u * turn, k) * k ** 0.6) * (0.82 + 0.18 * smooth(0, 0.16, k)); }, { open: span < 1 });
 }
 
+/** A strip of cloth that hangs over a skirt (a sash's end, a ribbon): from y0 to y1 at `x`, w broad, its face where `z(y)` says. */
+export function strip(x: number, y0: number, y1: number, w: number, z: (y: number) => number, lean: number, seed: number): THREE.BufferGeometry {
+  return surface(8, 8, (u, v) => {
+    const [c, s] = round(u), y = y0 + (y1 - y0) * v, wave = 0.006 * Math.sin(v * 5 + seed) * v, half = (w / 2) * (0.62 + 0.38 * smooth(0, 0.35, v));
+    return [x + lean * v + c * half, y, z(y) + s * 0.005 + wave + 0.004 * Math.sin(c * 4 + seed)];
+  }, (u, v) => (0.8 + 0.2 * smooth(0, 0.2, v)) * (1 + 0.12 * Math.sin(u * 19 + seed)));
+}
+
 /* ———— limbs: the rest pose hangs them straight down, so their rings lie level ———— */
 
 /** the share of a limb's rings that round off an end */
@@ -152,7 +176,56 @@ export function limbOf(a: P3, b: P3, rows: readonly (readonly number[])[], o: { 
   }, { least: o.cap0 || o.cap1 ? 7 : 3 });
 }
 
-/** A hand at the wrist `w`, hanging, its palm to the thigh and the thumb in front; `curl` 0 open … 1 closed on a shaft. */
+/* the way of an arm at rest, from inside the shoulder over its round and down to the wrist: nodes 0 … 5, the elbow the fourth */
+const ARM_WAY = (side: number, out: number): THREE.CatmullRomCurve3 => new THREE.CatmullRomCurve3(([[-0.095, 1.372, 0.004], [-0.04, 1.374, 0.002], [0.0035, 1.342, 0], [0.0175, 1.262, 0.002], [0.035, 1.085, 0.01], [0.045, 0.83, -0.005]] as const)
+  .map(([x, y, z]) => new THREE.Vector3(side * (out + x), y, z)), false, 'catmullrom', 0.5);
+/** node, half breadth, half depth: an arm in its sleeve; a bare arm, the calf of the forearm and the narrow wrist */
+const SLEEVE: readonly (readonly number[])[] = [[0, 0.034, 0.046], [1, 0.0455, 0.061], [2, 0.0535, 0.0655], [3, 0.0515, 0.0605], [3.5, 0.0485, 0.0545], [4, 0.0465, 0.0495], [4.3, 0.047, 0.05], [4.7, 0.0415, 0.0435], [5, 0.0385, 0.0405]];
+const BARE: readonly (readonly number[])[] = [[0, 0.034, 0.044], [1, 0.043, 0.054], [2, 0.0475, 0.0565], [3, 0.0445, 0.052], [3.5, 0.0425, 0.0465], [4, 0.036, 0.039], [4.25, 0.0395, 0.042], [4.6, 0.033, 0.036], [5, 0.0235, 0.0295]];
+/** The arm as one piece of cloth, or bare, from node `from` to `to`: over the shoulder, gathered at the elbow, open at its end with the
+ *  edge turned in. `k` its fulness; `flare` how much wider it opens at the end. */
+export function armOf(side: number, out: number, o: { from?: number; to?: number; k?: number; bare?: boolean; seed?: number; crease?: number; flare?: number; end?: boolean } = {}): THREE.BufferGeometry {
+  const way = ARM_WAY(side, out), from = o.from ?? 0, to = o.to ?? 5, k = o.k ?? 1, rows = o.bare ? BARE : SLEEVE, seed = o.seed ?? 0, much = o.crease ?? (o.bare ? 0 : 1);
+  /* the rings crowd over the shoulder and at the elbow */
+  const marks = [0, 0.7, 1.3, 1.9, 2.5, 3.1, 3.5, 3.75, 3.9, 4.02, 4.14, 4.3, 4.65, 5].filter((t) => t > from + 0.05 && t < to - 0.05), at = [from, ...marks, to], n = at.length - 1, turnIn = o.end ?? !o.bare;
+  const crease = (u: number, t: number): number => much * (0.35 + 1.25 * bell(t, 4, 0.32) + 0.8 * bell(t, 3, 0.35) + 0.5 * bell(t, 4.95, 0.2)) * Math.sin(t * 17 + 1.7 * Math.sin(u * TAU + seed) + seed * 7);
+  const node = (v: number): number => { const x = v * n, i = Math.min(n - 1, Math.floor(x)); return at[i]! + (at[i + 1]! - at[i]!) * (x - i); };
+  const rings = n + (turnIn ? 1 : 0);
+  return surface(o.bare ? 12 : 14, rings, (u, v) => {
+    const over = turnIn && v > n / rings + 1e-6, t = turnIn ? node(Math.min(1, (v * rings) / n)) : node(v), c = way.getPoint(t / 5), d = way.getTangent(t / 5), [a, b] = round(u);
+    /* across the arm in the plane of the shoulders, and along the way the figure faces */
+    const nx = -d.y, ny = d.x, l = Math.hypot(nx, ny) || 1, e = 0.0032 * crease(u, t), wide = 1 + (o.flare ?? 0) * smooth(to - 0.9, to, t);
+    const r1 = (read(rows, t, 1) * k * wide + e) * (over ? 0.82 : 1), r2 = (read(rows, t, 2) * k * wide + e) * (over ? 0.82 : 1);
+    return [c.x + a * r1 * nx / l, c.y + a * r1 * ny / l + (over ? 0.006 : 0), c.z + b * r2];
+  }, (u, v) => {
+    const over = turnIn && v > n / rings + 1e-6, t = turnIn ? node(Math.min(1, (v * rings) / n)) : node(v), [a] = round(u);
+    return over ? 0.4 : (1 + 0.15 * crease(u, t)) * (1 - 0.26 * Math.max(0, -a * side) * smooth(1.6, 2.8, t));
+  });
+}
+
+/* a leg from the hip to the ankle, its rings level: height, half breadth, how deep the front and the back stand from the middle of the bone */
+const LEGS = {
+  trousers: [[0.07, 0.0545, 0.06, 0.062], [0.095, 0.0535, 0.062, 0.061], [0.14, 0.0515, 0.0545, 0.061], [0.24, 0.0535, 0.0525, 0.066], [0.34, 0.056, 0.0535, 0.0715], [0.42, 0.0555, 0.057, 0.065], [0.485, 0.0565, 0.063, 0.061], [0.56, 0.0605, 0.065, 0.067], [0.67, 0.0695, 0.074, 0.0785], [0.78, 0.0775, 0.081, 0.0885], [0.86, 0.0815, 0.082, 0.095], [0.935, 0.08, 0.074, 0.086]],
+  stockings: [[0.07, 0.034, 0.041, 0.041], [0.11, 0.0325, 0.035, 0.039], [0.17, 0.0365, 0.0365, 0.0475], [0.25, 0.0455, 0.0415, 0.06], [0.33, 0.0525, 0.0455, 0.0685], [0.4, 0.051, 0.0485, 0.0615], [0.45, 0.049, 0.053, 0.053], [0.485, 0.051, 0.056, 0.052], [0.53, 0.0525, 0.057, 0.055]],
+  boots: [[0.07, 0.042, 0.056, 0.05], [0.1, 0.0425, 0.05, 0.05], [0.17, 0.0455, 0.048, 0.054], [0.26, 0.0525, 0.0525, 0.066], [0.34, 0.0575, 0.0555, 0.072], [0.4, 0.056, 0.0565, 0.068], [0.45, 0.053, 0.0575, 0.058], [0.485, 0.0525, 0.058, 0.055], [0.53, 0.0525, 0.057, 0.055]],
+  bare: [[0.07, 0.034, 0.041, 0.041], [0.11, 0.0325, 0.035, 0.039], [0.17, 0.0365, 0.0365, 0.0475], [0.25, 0.0455, 0.0415, 0.06], [0.33, 0.0525, 0.0455, 0.0685], [0.4, 0.051, 0.0485, 0.0615], [0.45, 0.049, 0.054, 0.053], [0.49, 0.051, 0.058, 0.052], [0.56, 0.055, 0.06, 0.06], [0.67, 0.064, 0.069, 0.073], [0.78, 0.073, 0.077, 0.084], [0.86, 0.079, 0.08, 0.091], [0.935, 0.078, 0.072, 0.084]],
+} as const satisfies Record<string, readonly (readonly number[])[]>;
+export type LegIn = keyof typeof LEGS;
+/** where the middle of the leg stands at a height: the hip's, the knee's and the ankle's distance from the middle of the body */
+const legX = (y: number): number => (y > 0.485 ? 0.0846 + (0.092 - 0.0846) * Math.min(1, (y - 0.485) / 0.4) : 0.0782 + (0.0846 - 0.0782) * ((y - 0.075) / 0.41));
+export function legOf(side: number, what: LegIn, y1: number, y0: number, o: { k?: number; seed?: number; crease?: number } = {}): THREE.BufferGeometry {
+  const rows = LEGS[what], k = o.k ?? 1, seed = o.seed ?? 0, much = o.crease ?? (what === 'trousers' ? 1 : what === 'boots' ? 0.7 : 0);
+  const at = [y1, ...[0.9, 0.84, 0.76, 0.67, 0.59, 0.545, 0.515, 0.485, 0.455, 0.42, 0.37, 0.3, 0.22, 0.15, 0.105].filter((y) => y < y1 - 0.012 && y > y0 + 0.012), y0], n = at.length - 1;
+  const height = (v: number): number => { const x = v * n, i = Math.min(n - 1, Math.floor(x)); return at[i]! + (at[i + 1]! - at[i]!) * (x - i); };
+  const crease = (u: number, y: number): number => much * (0.25 + 0.9 * bell(y, 0.485, 0.08) + 0.9 * bell(y, 0.11, 0.07) + 0.5 * bell(y, 0.86, 0.06)) * Math.sin(y * 62 + 1.8 * Math.sin(u * TAU + seed) + seed * 7);
+  return surface(what === 'trousers' || what === 'bare' ? 14 : 12, n, (u, v) => {
+    const y = height(v), [c, s] = round(u), e = 0.0032 * crease(u, y);
+    return [side * legX(y) + c * (read(rows, y, 1) * k + e), y, 0.004 + s * (read(rows, y, s < 0 ? 2 : 3) * k + e)];
+  }, (u, v) => { const y = height(v), [c] = round(u); return (1 + 0.15 * crease(u, y)) * (1 - 0.3 * Math.max(0, -c * side) * (0.5 + 0.5 * smooth(0.4, 0.8, y))); });
+}
+
+/** A hand at the wrist `w`, hanging, its palm to the thigh and the thumb in front; `curl` 0 open … 1 closed on a shaft. The palm, the
+ *  four fingers, the thumb. */
 export function hand(w: P3, side: number, curl: number): THREE.BufferGeometry[] {
   const inn = -side, out: THREE.BufferGeometry[] = [];
   out.push(surface(10, 6, (u, v) => {
