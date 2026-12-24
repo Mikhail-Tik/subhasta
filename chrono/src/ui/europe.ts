@@ -7,6 +7,7 @@ import { knownOf } from '../field3d/when';
 import { judgeHost } from '../core/whitelist';
 import { streets } from '../data/eras/europe/streets';
 import { sourceDrawer, streetCard } from './street';
+import { panels } from './keepout';
 import './styles/europe.css';
 import './styles/street.css';
 
@@ -298,11 +299,15 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
     }
   }
   const taken: number[] = [];
+  /* a place button's size, read once it has one: a frame reads no layout for it (A-32) */
+  const sizes = new WeakMap<HTMLElement, [number, number]>();
+  const sizeOf = (b: HTMLElement): [number, number] => { let z = sizes.get(b); if (!z && !b.hidden && b.offsetWidth) { z = [b.offsetWidth, b.offsetHeight]; sizes.set(b, z); } return z ?? [Math.max(60, 26 + (b.textContent?.length ?? 6) * 7.2), 28]; };
   function project(world: FieldView['projection'] | undefined, hidden: boolean) {
     const hide = hidden || !world || !panel.hidden;
     if (marks.hidden !== hide) marks.hidden = hide;
     if (marks.hidden || !world?.relief) return;
     taken.length = 0;
+    const mb = marks.getBoundingClientRect(), shut = panels().map(r => ({ x: r.x - mb.left, y: r.y - mb.top, w: r.w, h: r.h }));
     const w = marks.clientWidth, h = marks.clientHeight;
     const right = host.classList.contains('eu-immersive') ? 34 : 140;
     for (const {pos:[,x,lift,z],b} of points) {
@@ -310,6 +315,8 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
       const a = (u.x+1)*w/2, t = (1-u.y)*h/2;
       let skip = Math.hypot(world.camera.position.x-x, world.camera.position.z-z)>1300 || Math.abs(u.z) > 1 || a < 34 || a > w - right || t < 138 || t > h - 95;
       for (let i = 0; !skip && i < taken.length; i += 2) skip = Math.abs(a-taken[i]) < 150 && Math.abs(t-taken[i+1]) < 55;
+      /* A-32: nor under a panel (the city's bar, the switch, the door to the links) */
+      if (!skip) { const [bw, bh] = sizeOf(b); skip = shut.some(r => a < r.x + r.w && a + bw > r.x && t < r.y + r.h && t + bh > r.y); }
       if (b.hidden !== skip) b.hidden = skip;
       if (!skip) { b.style.transform = `translate(${Math.round(a)}px,${Math.round(t)}px)`; taken.push(a,t); }
     }

@@ -12,14 +12,22 @@ export interface PinSpec { id: string; name: string; count: number; lat: number;
   badge?: string; kind?: 'time' }
 
 interface Pin { spec: PinSpec; el: HTMLButtonElement; v: THREE.Vector3; w: number; h: number; shown: boolean; lift: number }
+/** A-32: doors of the time machine that stand close on the screen gather under one flag with their count («5 мест 1:1»); a touch
+ *  opens the flag into the list of its doors, each a door as before, so every place is still there */
+interface Group { key: string; el: HTMLButtonElement; count: HTMLElement; shown: boolean; w: number; h: number }
+/** how close two doors' points may stand on the screen before they share a flag */
+const NEAR = { x: 120, y: 70 } as const;
 
 export class Pins {
   private pins: Pin[] = [];
   private readonly p = new THREE.Vector3();
   private readonly toCam = new THREE.Vector3();
   private key = '';
+  private readonly groups = new Map<string, Group>();
+  /** the group whose list is open, by its key */
+  private open = '';
 
-  constructor(private readonly root: HTMLElement, private readonly pick: (regionId: string) => void) {}
+  constructor(private readonly root: HTMLElement, private readonly pick: (regionId: string) => void, private readonly redraw: () => void = () => {}) {}
 
   /** The regions that speak in this chapter. Rebuilt only when the list changes. */
   set(specs: PinSpec[], active: string | null): void {
@@ -27,6 +35,8 @@ export class Pins {
     if (key !== this.key) {
       this.key = key;
       for (const pin of this.pins) pin.el.remove();
+      for (const g of this.groups.values()) g.el.remove();
+      this.groups.clear(); this.open = '';
       this.pins = specs.map((spec) => {
         const el = document.createElement('button');
         el.type = 'button'; el.className = spec.kind === 'time' ? 'cg-pin cg-pin-time' : 'cg-pin';
@@ -57,7 +67,71 @@ export class Pins {
     /* a door of the film's own years first (it is the way into the scene's place at 1:1), then the regions, then the far doors */
     const rank = (p: Pin): number => (p.spec.kind !== 'time' ? 1 : far(p) ? 2 : 0);
     const order = [...this.pins].sort((a, b) => rank(a) - rank(b));
+    /* A-32: where on the screen each door's point is; doors whose points stand close gather (three or more) */
+    const at = new Map<Pin, [number, number]>();
     for (const pin of order) {
+      this.toCam.copy(camera.position).sub(pin.v).normalize();
+      if (opacity <= 0.02 || this.toCam.dot(this.p.copy(pin.v).normalize()) <= 0.12) continue;
+      this.p.copy(pin.v).project(camera);
+      const x = (this.p.x + 1) / 2 * width, y = (1 - this.p.y) / 2 * height;
+      if (this.p.z < 1 && x > 8 && x < width - 8 && y > 8 && y < height - 8) at.set(pin, [x, y]);
+    }
+    const bunches: Pin[][] = [];
+    for (const pin of order) {
+      const q = at.get(pin);
+      if (!q || pin.spec.kind !== 'time' || far(pin)) continue;
+      const b = bunches.find((g) => { const [x, y] = at.get(g[0]!)!; return Math.abs(x - q[0]) < NEAR.x && Math.abs(y - q[1]) < NEAR.y; });
+      if (b) b.push(pin); else bunches.push([pin]);
+    }
+    const inGroup = new Map<Pin, string>(), used = new Set<string>();
+    for (const b of bunches) {
+      if (b.length < 3) continue;
+      const key = b.map((p) => p.spec.id).sort().join('|');
+      used.add(key);
+      for (const p of b) inGroup.set(p, key);
+      const g = this.group(key, b.length);
+      const [x0, y0] = at.get(b[0]!)!;
+      const cx = Math.min(width - 4 - g.w / 2, Math.max(4 + g.w / 2, x0));
+      const box: Box = { x: cx - g.w / 2, y: y0 - g.h - 14, w: g.w, h: g.h + 6 };
+      const hits = (k: Box): boolean => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y;
+      const show = !keep.some(hits);
+      if (show) {
+        taken.push(box);
+        g.el.style.transform = `translate3d(${cx.toFixed(1)}px, ${y0.toFixed(1)}px, 0)`;
+        g.el.style.setProperty('--staff', `${(g.w / 2 + x0 - cx).toFixed(1)}px`);
+      }
+      g.el.style.opacity = show ? opacity.toFixed(3) : '0';
+      g.el.setAttribute('aria-expanded', String(this.open === key));
+      if (show !== g.shown) { g.shown = show; g.el.classList.toggle('cg-pin-on', show); }
+      /* the open flag's doors hang under it in a column, each its own door */
+      /* the column hangs down from the flag, or stands up over it where it would reach the line of time */
+      const step = (b[0]!.h || 24) + 6;
+      /* the column goes the way where it covers least: never the page's panels, and as few other flags as can be */
+      const cost = (top: number, bot: number): number => {
+        const over = (k: Box): boolean => cx + 70 > k.x && cx - 70 < k.x + k.w && bot > k.y && top < k.y + k.h;
+        let c = keep.filter(over).length * 100;
+        for (const [q, [qx, qy]] of at) if (!b.includes(q) && over({ x: qx - q.w / 2, y: qy - q.h - 14, w: q.w, h: q.h + 6 })) c++;
+        return c;
+      };
+      const down = cost(y0, y0 + 12 + b.length * step) <= cost(box.y - b.length * step - 16, box.y);
+      if (show && this.open === key) b.forEach((p, i) => {
+        const y = down ? y0 + 12 + (i + 1) * step : box.y - 2 - i * step;
+        p.el.style.transform = `translate3d(${cx.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        p.el.style.setProperty('--lift', '0px'); p.lift = 0;
+        p.el.classList.add('cg-pin-listed'); p.el.classList.remove('cg-pin-quiet');
+        taken.push({ x: cx - p.w / 2, y: y - p.h - 14, w: p.w, h: p.h + 6 });
+        p.el.style.opacity = opacity.toFixed(3);
+        if (!p.shown) { p.shown = true; p.el.classList.add('cg-pin-on'); }
+      });
+    }
+    for (const [k, g] of this.groups) if (!used.has(k) && g.shown) { g.shown = false; g.el.classList.remove('cg-pin-on'); g.el.style.opacity = '0'; }
+    if (this.open && !used.has(this.open)) this.open = '';
+    for (const pin of order) {
+      if (inGroup.has(pin)) {
+        if (this.open !== inGroup.get(pin)) { pin.el.classList.remove('cg-pin-listed'); pin.el.style.opacity = '0'; if (pin.shown) { pin.shown = false; pin.el.classList.remove('cg-pin-on'); } }
+        continue;
+      }
+      pin.el.classList.remove('cg-pin-listed');
       const quiet = far(pin);
       pin.el.classList.toggle('cg-pin-quiet', quiet);
       this.toCam.copy(camera.position).sub(pin.v).normalize();
@@ -94,6 +168,30 @@ export class Pins {
     return taken;
   }
 
-  measure(): void { for (const pin of this.pins) { const r = pin.el.getBoundingClientRect(); if (r.width) { pin.w = r.width; pin.h = r.height; } } }
-  dispose(): void { for (const pin of this.pins) pin.el.remove(); this.pins = []; }
+  /** the flag of a group of doors, made once for its key */
+  private group(key: string, n: number): Group {
+    let g = this.groups.get(key);
+    if (!g) {
+      const el = document.createElement('button');
+      el.type = 'button'; el.className = 'cg-pin cg-pin-time cg-pin-group';
+      const name = document.createElement('span'), count = document.createElement('b');
+      el.append(document.createElement('i'), name, count);
+      el.addEventListener('click', (e) => { e.stopPropagation(); this.open = this.open === key ? '' : key; this.redraw(); });
+      el.addEventListener('pointerdown', (e) => e.stopPropagation());
+      this.root.append(el);
+      g = { key, el, count, shown: false, w: 0, h: 0 };
+      this.groups.set(key, g);
+    }
+    const label = `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'место' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'места' : 'мест'} 1:1`;
+    const span = g.el.querySelector('span')!;
+    if (span.textContent !== label) { span.textContent = label; g.count.textContent = '▾'; g.el.setAttribute('aria-label', `Машина времени: ${label} рядом — открыть список`); g.w = 0; }
+    if (!g.w) { const r = g.el.getBoundingClientRect(); g.w = r.width || 22 + label.length * 7.4; g.h = r.height || 24; }
+    return g;
+  }
+
+  measure(): void {
+    for (const pin of this.pins) { const r = pin.el.getBoundingClientRect(); if (r.width) { pin.w = r.width; pin.h = r.height; } }
+    for (const g of this.groups.values()) { const r = g.el.getBoundingClientRect(); if (r.width) { g.w = r.width; g.h = r.height; } }
+  }
+  dispose(): void { for (const pin of this.pins) pin.el.remove(); this.pins = []; for (const g of this.groups.values()) g.el.remove(); this.groups.clear(); }
 }

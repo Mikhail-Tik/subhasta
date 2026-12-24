@@ -62,6 +62,7 @@ import { tie } from '../ui/format';
 import { FieldThings, lookAtWorn, lookDown, standBefore, standBy, type Placed, type ThingState } from './things';
 import { settle, type Village } from './village';
 import { buildRoads, buildWorks, castleCut, roadMaterial, worksMaterial, type Work } from './works';
+import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
 /** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
 const breathe = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
@@ -130,6 +131,13 @@ type Pick = { kind: 'place'; f: FieldFeature } | { kind: 'unit'; x: UnitAt } | {
 export class FieldView {
   private readonly o: FieldViewOptions;
   private readonly layer = document.createElement('div');
+  /** where the layer stands on the page, read with the panels' boxes (A-32) */
+  private layerAt = { x: 0, y: 0, t: -Infinity };
+  private toLayer(r: KeepRect): KeepRect {
+    const now = performance.now();
+    if (now - this.layerAt.t > 400) { const b = this.layer.getBoundingClientRect(); this.layerAt = { x: b.left, y: b.top, t: now }; }
+    return { x: r.x - this.layerAt.x, y: r.y - this.layerAt.y, w: r.w, h: r.h };
+  }
   private readonly marks = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   private readonly card = document.createElement('section');
   private readonly pickCard = document.createElement('aside');
@@ -1507,7 +1515,8 @@ export class FieldView {
       this.behind.set(key, v);
       return v;
     };
-    const taken: { x: number; y: number; w: number; h: number }[] = [...keep];
+    /* A-32: the page's panels and the ground's place buttons keep their room too: a name never lies under them */
+    const taken: { x: number; y: number; w: number; h: number }[] = [...keep, ...keepout().map((r) => this.toLayer(r))];
     const free = (r: { x: number; y: number; w: number; h: number }): boolean => {
       if (taken.some((t) => r.x < t.x + t.w && t.x < r.x + r.w && r.y < t.y + t.h && t.y < r.y + r.h)) return false;
       taken.push(r);

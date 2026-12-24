@@ -454,21 +454,26 @@ void main() {
         /* inside a quarter: trodden yards and kitchen gardens, patchy — not the furrows of a field */
         vec3 yard = mix(earth * 1.04, grass * 0.95, smoothstep(0.35, 0.75, n2(p * 0.045) * 0.7 + n2(p * 0.21) * 0.3));
         base = mix(base, yard, 0.92 * smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq) * mix(0.35, 1.0, edgeK));
+        float lane = 0.0;
         if (uYardOn > 0.5) {
           vec4 y4 = texture(uYard, cuv);
           float inQ = smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq);
           /* a yard: trodden earth, a little straw and grass at its edges */
-          base = mix(base, earth * (0.97 + 0.08 * n2(p * 1.3)), y4.r * inQ * 0.9);
+          /* A-33: a lane of the trading rows (r and g both): trodden earth, darker in the ruts, wherever it lies, not under a street */
+          lane = y4.r * y4.g;
+          base = mix(base, earth * (0.86 + 0.12 * n2(p * 0.9) + 0.06 * n2(p * 6.0)) * vec3(0.98, 0.96, 0.93), lane * (1.0 - street) * (1.0 - sq) * 0.95);
+          base = mix(base, earth * (0.97 + 0.08 * n2(p * 1.3)), y4.r * (1.0 - y4.g) * inQ * 0.9);
           /* a kitchen garden: beds across the lot, soil and greens in turn, the rows melting into their average far off */
           float th = y4.a * 3.14159265, s = dot(p, vec2(cos(th), sin(th)));
           float rowK = 1.0 - smoothstep(60.0, 220.0, d);
           float bed = mix(0.5, smoothstep(0.3, 0.55, abs(fract(s / 1.8) - 0.5) * 2.0), rowK);
           vec3 soil = vec3(0.34, 0.28, 0.2) * (0.9 + 0.2 * n2(p * 0.8)), greens = mix(vec3(0.3, 0.4, 0.18), vec3(0.42, 0.46, 0.22), n2(p * 0.11 + 3.0));
-          base = mix(base, mix(soil, greens, bed), y4.g * inQ * 0.95);
+          base = mix(base, mix(soil, greens, bed), y4.g * (1.0 - y4.r) * inQ * 0.95);
           /* an orchard: mown grass under the trees */
           base = mix(base, grass * vec3(0.88, 0.98, 0.86), y4.b * inQ * 0.9);
         }
-        base = mix(base, grass, (1.0 - smoothstep(0.3, 0.7, m.b)) * (1.0 - street) * (1.0 - sq));
+        /* the town's open land is grass, but not a lane of the trading rows (A-33) */
+        base = mix(base, grass, (1.0 - smoothstep(0.3, 0.7, m.b)) * (1.0 - street) * (1.0 - sq) * (1.0 - lane));
       } else {
         /* beyond the plan's sheet the town's common runs out into the fields along a ragged line (materials.ts) */
         float green = townCommon(p, uCityRect) * (1.0 - woodK);
