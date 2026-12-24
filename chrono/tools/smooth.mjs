@@ -12,7 +12,7 @@
    page's own work on the main thread — and so does every comparison between two builds on the same machine. Read it that way.
 
    Usage, after `npm run pack`:
-     CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--set 1|2] [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
+     CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--set 1|2|3] [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
    The WebGL calls that hold the page's thread on any GPU are timed one by one as well: sending pictures and buffers (upload,
    buffer) and waiting for shader programs (shader). These are the steadiest numbers here: the frames are few in software
    (seconds apart at 1920), so their p95 moves from run to run; --size 960x540 gives more of them.
@@ -236,6 +236,24 @@ await path('the 1:1 scene: walked and flown', async () => {
   await page.keyboard.press('KeyF'); await settle(2500); await page.keyboard.press('KeyF'); await settle(800);
 });
 await path('back to the globe again', async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+} else if (set === '3') {
+  /* set 3 (D-50): the crowded places after the people got bones and the nameless their own faces (lanes H and P): the busiest 1:1
+     scenes, each in and walked, the ground of Borodino and the ground of Moscow; run it against the build before those merges */
+  for (const id of ['bloody-sunday-1905', 'khodynka-1896', 'winter-palace-1914', 'tauride-february-1917', 'sukharevka-1922', 'fili-1812', 'tarutino-1812']) {
+    await inScene(id); await walkScene(id);
+    await path(`back to the globe (${id})`, async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+  }
+  await battle('borodino');
+  await path('back to the globe (Borodino)', () => toGlobe());
+  await path('the ground of Moscow: in', async () => {
+    await page.evaluate(() => { location.hash = '#ground-moscow'; });
+    await until(() => !!document.querySelector('.cg-g-ready') || !!document.querySelector('.eu-bar:not([hidden])')); await settle(4000);
+  });
+  await path('the ground of Moscow: walked', async () => {
+    await page.mouse.move(mid[0], mid[1]);
+    await page.keyboard.down('KeyW'); await settle(2500); await page.keyboard.up('KeyW');
+    await drag(size[0] * 0.15, 0, 20, 1500); await settle(800);
+  });
 } else {
   /* set 2 (D-46): the places that came since — the revolution's 1:1 scenes, the fields of Austerlitz and Smolensk, the ground of
      Moscow and the Paris pilot, the weather (snow falling, rain), and one road through: globe → plan → ground → a 1:1 scene */
