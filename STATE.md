@@ -19,6 +19,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 
 ## Milestones (newest first)
 
+- **v280 (24 Dec 2026, lane U): Borodino on foot among one's own; the rows on Red Square burn as recorded (board B-67, B-61).**
+  Borodino on foot opens at 07:30 inside the northern lunette of the flèches, behind the 7 guns of Colonel Boguslavsky's artillery
+  («занимавшей флеши», Bogdanovich t. 2, p. 178; 7 and 11 guns by what the lunettes held, Novitsky 1902), facing the attack; at 08:00
+  Razout's division bursts in. Two new artillery records (held to 9:45, «за овраг у деревни Семеновской» by 10:00), canister and shot at
+  their guns, `BattleUnit.guns`; a standing unit keeps its front until it leaves. The earlier eyes stay as views. Moscow: the Chernyshov
+  rows along the Kremlin wall catch on the evening of the 14th and the Gostiny Dvor flares again in the night to the 16th with the
+  north-east wind (Popov 1876, pp. 32, 36; Sytin 1972, pp. 325–326); the rows' walls soot and lose their roofs, the shops' awnings and
+  wares go with their fire; the square's card speaks of the evening of 4 (16) September. Smoothness: Moscow in/walk p95 8.3→7.7 and
+  27.2→18.4 ms; Borodino on foot in p95 12.2→8.6 ms, walk 14.2→12.2–13.8 ms, longest 26→38–53 ms (shader built on first sight of the
+  guns, to check with a GPU). Tests 2787/2787, walk part 4/7 clean.
 - **R-19 (24 Dec 2026): the White hall fast again, one hall for three scenes, the Duma of 1906 furnished.** Furniture draws one instanced
   mesh per kind with a coarse far shape from 5 m, laid out by 12 m squares of floor that are skipped out of sight; nothing removed. Full
   hall views 5–17% faster than after R-18 (software renderer), 0–13% slower than before any furniture. `tauride-hall.ts` builds the hall
