@@ -380,6 +380,7 @@
   },
   "activeIn": [
    "roots",
+   "tilsit",
    "finland",
    "eve",
    "smolensk",
@@ -408,6 +409,16 @@
      "coord": {
       "lat": 55.07,
       "lng": 33.25
+     }
+    }
+   },
+   {
+    "chapterId": "tilsit",
+    "place": {
+     "name": "Рига",
+     "coord": {
+      "lat": 56.9496,
+      "lng": 24.1052
      }
     }
    },
