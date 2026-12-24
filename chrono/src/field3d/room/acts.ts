@@ -18,7 +18,7 @@ const to = (at: V3, fingers: V3, palm: V3, over: Partial<Arm> = {}): Arm => hang
 
 /** A moment of a doing: gestures laid one over the other, each led in by its share. */
 export interface Laid { gesture: Gesture; k: number }
-type Way = (t: number, p: Person, c: { seated: boolean; prop?: Prop }) => Laid[];
+type Way = (t: number, p: Person, c: { seated: boolean; prop?: Prop; near?: boolean }) => Laid[];
 const one = (gesture: Gesture, k = 1): Laid[] => [{ gesture, k }];
 
 /* ———— where the hands go; the right one's, metres on the body of a figure 1.7 m tall ———— */
@@ -57,7 +57,7 @@ const sip = (t: number, period: number, up: Arm, rest: Arm, left?: Arm, tip = 0.
 /** The doings, each a way of moving; what is not here is done by standing and looking (the head turns to whom it concerns). */
 export const WAYS: Partial<Record<Act, Way>> = {
   listen: (t, p) => habit(p.id, 951) < 0.45 ? one({ right: HANDS.chin, left: HANDS.prop, body: { cock: 0.1, lean: 0.03 } }) : one({ right: HANDS.over, left: HANDS.under, body: { cock: 0.09 * Math.sin(t * 0.3), lean: 0.05 } }),
-  'look-out': (t, p, c) => c.seated ? one({ body: { lean: 0.05 } }) : habit(p.id, 952) < 0.4 ? [{ gesture: { right: to([0.05, 1.63, -0.155], [-0.92, 0.3, -0.2], [0.05, -0.75, 0.65], { curl: 0.1, elbow: [1, -0.6, 0] }) }, k: sway(t, 11) }] : one({ right: HANDS.behind, left: HANDS.behindUnder, body: { lean: 0.02 } }),
+  'look-out': (t, p, c) => c.seated ? one({ body: { lean: 0.05 } }) : !c.near && habit(p.id, 952) < 0.4 ? [{ gesture: { right: to([0.05, 1.63, -0.155], [-0.92, 0.3, -0.2], [0.05, -0.75, 0.65], { curl: 0.1, elbow: [1, -0.6, 0] }) }, k: sway(t, 11) }] : one({ right: HANDS.behind, left: HANDS.behindUnder, body: { lean: 0.02 } }),
   read: (t) => one({ right: BOOK, left: BOOK, body: { nod: -0.36 + 0.02 * Math.sin(t * 0.8), stoop: 0.06 } }),
   'read-aloud': (t) => [{ gesture: { right: BOOK, left: BOOK, body: { nod: -0.2 + 0.08 * Math.sin(t * 0.9), shrug: 0.006 } }, k: 1 }, { gesture: { right: to([0.2, 1.34, -0.35], [-0.1, 0.9, -0.35], [-0.6, 0.1, 0.75], { curl: 0.3 }) }, k: sway(t, 7.3) }],
   write: (t) => one({ right: to([0.09 + 0.03 * Math.sin(t * 0.7), 1.06 + 0.004 * Math.sin(t * 9), -0.33], [-0.55, -0.42, -0.72], [-0.6, -0.55, 0.55], { curl: 0.62 }), left: PALM_UP, body: { nod: -0.42, stoop: 0.1 } }),
@@ -132,7 +132,9 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
       const dx = at[0] - f.at[0], dz = at[1] - f.at[1], far = Math.hypot(dx, dz);
       return { yaw: clamp(angle(h, Math.atan2(-dx, -dz)), -1.2, 1.2), pitch: clamp(Math.atan2((g ? eye(g) : 0.35) - eye(f), Math.max(0.4, far)), -0.5, 0.32) };
     });
-    return { spans, round, off, looks, seated: f.pose === 'sit' || f.pose === 'write', p: people[i]!, single };
+    /* a hand goes to the brow against the light and for what is far; across a room it would be a salute */
+    const near = does.map((d) => { const g = d.with ? list.find((q) => q.id === d.with || q.id.endsWith(`/${d.with}`)) : undefined, o = d.at ?? g?.at; return !!o && Math.hypot(o[0] - f.at[0], o[1] - f.at[1]) < 7; });
+    return { spans, round, off, looks, near, seated: f.pose === 'sit' || f.pose === 'write', p: people[i]!, single };
   });
   const whom = list.map((f) => (f.part ? f.does?.map((d) => (d.with ? list.find((q) => q.id === d.with || q.id.endsWith(`/${d.with}`)) : undefined)) : undefined));
   const towards = (i: number, d: Doing, t: number): Now['look'] => {
@@ -149,14 +151,14 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
       const b = beatAt(f, t);
       if (!b) return null;
       const d = f.does![b.does]!, by = Math.min(lead(d.act), (b.since + b.left) / 2), k = smooth(b.since / by) * smooth(b.left / by), way = WAYS[d.act];
-      return { doing: d, n: b.does, k, laid: way ? way(b.since, q.p, { seated: q.seated, prop: d.holds }) : [], look: towards(i, d, t) };
+      return { doing: d, n: b.does, k, laid: way ? way(b.since, q.p, { seated: q.seated, prop: d.holds, near: q.near[b.does]! }) : [], look: towards(i, d, t) };
     }
     let u = (((t + q.off) % q.round) + q.round) % q.round, n = 0;
     while (u >= q.spans[n]!.last + q.spans[n]!.rest && n < q.spans.length - 1) { u -= q.spans[n]!.last + q.spans[n]!.rest; n++; }
     const { d, last, rest } = q.spans[n]!;
     if (u > last) return null;
     const by = lead(d.act), k = rest ? smooth(u / by) * (1 - smooth((u - last + by) / by)) : 1, way = WAYS[d.act], clock = q.single && !rest ? t + q.off : u;
-    return { doing: d, n, k, laid: way ? way(clock, q.p, { seated: q.seated, prop: d.holds }) : [], look: q.looks[n]! };
+    return { doing: d, n, k, laid: way ? way(clock, q.p, { seated: q.seated, prop: d.holds, near: q.near[n]! }) : [], look: q.looks[n]! };
   };
   /* V-1: the scene's song is heard and this one is of its chorus: they take it up, whatever they were at, and go back to it after
      (one who plays goes on playing). The one movement gives way to the other, so no hand jumps. */

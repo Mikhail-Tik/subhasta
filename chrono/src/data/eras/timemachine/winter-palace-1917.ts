@@ -187,12 +187,14 @@ const fabric: FabricPart[] = [
   box((KX0 + KX1) / 2, H, (KZ0 + KZ1) / 2, KX1 - KX0, 0.3, KZ1 - KZ0, 'plaster', 0xe4ddcc),
   /* the dado and the gilt frames of the panels on the room's walls (ours) */
   ...[-3.2, -0.9, 1.4, 3.7].map((z) => box(SX0 + 0.02, 1.4, z * 0.9, 0.03, 3.6, 1.7, 'gilt', GILT_T)),
+  /* the field within each frame: the frame is a strip of gilt, not a sheet of it */
+  ...[-3.2, -0.9, 1.4, 3.7].map((z) => box(SX0 + 0.032, 1.46, z * 0.9, 0.03, 3.48, 1.58, 'plaster', 0xd9d0bc)),
   box(SX0 + 0.03, 0, 0, 0.04, 0.95, SZ1 - SZ0, 'oak', 0x5a3a24),
   box(SX1 - 0.03, 0, 1.5, 0.04, 0.95, 5.8, 'oak', 0x5a3a24),
   /* the fireplace in the south wall with a mirror over it */
-  box(2.6, 0, SZ1 - 0.28, 1.9, 1.15, 0.5, 'marble', 0xe9e2d6), box(2.6, 0.12, SZ1 - 0.5, 0.95, 0.75, 0.06, 'iron', 0x1a1918),
+  box(2.6, 0, SZ1 - 0.28, 1.9, 1.15, 0.5, 'marble', 0xe9e2d6), box(2.6, 0.12, SZ1 - 0.512, 0.95, 0.75, 0.06, 'iron', 0x1a1918),
   box(2.6, 1.15, SZ1 - 0.3, 2.1, 0.06, 0.6, 'marble', 0xdcd4c6),
-  box(2.6, 1.5, SZ1 - 0.03, 1.5, 2.2, 0.03, 'glass', undefined, 0.04), box(2.6, 1.42, SZ1 - 0.05, 1.7, 2.4, 0.02, 'gilt', GILT_T),
+  box(2.6, 1.5, SZ1 - 0.055, 1.5, 2.2, 0.03, 'glass', undefined, 0.04), box(2.6, 1.42, SZ1 - 0.04, 1.7, 2.4, 0.02, 'gilt', GILT_T),
   /* the round table on its pedestal */
   cyl(TC[0], 0, TC[1], 0.9, 0.08, 'oak', OAKT), cyl(TC[0], 0.08, TC[1], 0.32, 0.64, 'oak', OAKT),
   cyl(TC[0], 0.72, TC[1], 2 * TR, 0.05, 'oak', 0x3a2416),
