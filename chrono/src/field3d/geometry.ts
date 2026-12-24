@@ -72,9 +72,9 @@ export const BEARD = 3, BEARDED = 0.7;
 /** the mark of a militiaman's own sash: «кушакъ имѣть какой кто можетъ» (Viskovatov), so the shader gives each man one of the common dyes */
 export const OWN_SASH = 4;
 
-/** What a man wears or holds and can be without while the viewer has it in hand (crowd.ts `bare`): the mark of each vertex; CROWN — the top of the head and
+/** What a man wears or holds and can be without while the viewer has it in hand (crowd.ts `take`): the mark of each vertex; CROWN — the top of the head and
  *  the hair a hat hides, drawn only on one whose hat has been taken. */
-export const WORN = { head: 1, hands: 2, bayonet: 3, back: 4, belt: 5, side: 6 } as const;
+export const WORN = { headgear: 1, carried: 2, pack: 3, bayonet: 4, belt: 5, side: 6 } as const;
 export type Worn = keyof typeof WORN;
 export const CROWN = -1;
 
@@ -544,7 +544,7 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
     b.lathe([[0.84, 0.165, 0.115], [1.12, 0.165, 0.118], [1.38, 0.2, 0.112], [1.46, 0.1, 0.07]], 0, B.torso, P.coat, 5);
     if (cut.tails) b.box(0.26, 0.36, 0.03, [0, 0.8, 0.115], B.tails, P.coat, [1.2, 1], 0.12);
     if (cut.kaftan) b.lathe([[0.52, 0.235, 0.21, 0.0], [1.0, 0.165, 0.12, 0.0]], 0, B.root, P.coat, 6, false, false);
-    if (opts.pack !== false) b.as('back', () => b.box(0.3, 0.32, 0.12, [0, 1.2, 0.2], B.torso, P.pack, [0.98, 1]));
+    if (opts.pack !== false) b.as('pack', () => b.box(0.3, 0.32, 0.12, [0, 1.2, 0.2], B.torso, P.pack, [0.98, 1]));
     return;
   }
   b.lathe(SEAT, 0, B.root, P.trousers, hero ? 10 : 6, false, false);
@@ -596,7 +596,7 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
     b.ell([s * 0.165, 1.444, 0.002], [0.074, 0.015, 0.056], B.torso, part, hero ? 9 : 6, 3);
     if (hero) b.lathe([[1.378, 0.066, 0.069, 0.002], [1.44, 0.052, 0.054, 0.002]], s * 0.186, B.torso, part, 9, false, false);               // the fringe
   }
-  if (opts.pack !== false) b.as('back', () => {
+  if (opts.pack !== false) b.as('pack', () => {
     /* the knapsack: a hide box with rounded edges, on two straps; the greatcoat rolled on it — the greatcoat's cloth, not the pack's */
     const rows: Ring[] = hero ? [[1.388, 0, 0.198, 0.02, 0.01, 4], [1.38, 0, 0.198, 0.143, 0.05, 5], [1.35, 0, 0.198, 0.154, 0.06, 5], [1.075, 0, 0.2, 0.154, 0.064, 5], [1.045, 0, 0.198, 0.14, 0.05, 5], [1.043, 0, 0.198, 0.02, 0.01, 4]]
       : [[1.385, 0, 0.198, 0.14, 0.05, 5], [1.34, 0, 0.198, 0.154, 0.06, 5], [1.05, 0, 0.2, 0.15, 0.06, 5]];
@@ -732,9 +732,9 @@ export function infantryman(detail: Detail | 0 | 1, hat: Headgear, opts: { pack?
   manArms(b, d);
   manHead(b, d, 0, 0, hat !== 'none', cut.kaftan);
   b.takes = true;
-  b.as('head', () => headgear(b, hat, 1.695, d, B.head, 0, cut));
+  b.as('headgear', () => headgear(b, hat, 1.695, d, B.head, 0, cut));
   if (hat !== 'none') under(b, d);
-  b.as('hands', () => { if (opts.pike) pike(b, d); else musket(b, d); });
+  b.as('carried', () => { if (opts.pike) pike(b, d); else musket(b, d); });
   if (opts.crew && d !== 'far') rammer(b);
   return b.geometry();
 }
@@ -944,10 +944,10 @@ export function rider(b: Builder, detail: Detail, hat: Headgear, cut: Cut = PLAI
   }
   if (near) for (const s of [-1, 1]) b.link([s * REINS[0], REINS[1], REINS[2]], B.neck, [-0.22 + inner + s * 0.012, 1.6, 0.03], B.foreArmL, 0.0065, P.belts, LEATHER);
   manHead(b, detail, 0.05, 0.785, hat !== 'none', cut.kaftan);
-  if (hat !== 'none') { b.as('head', () => headgear(b, hat, 2.48, detail, B.head, 0.05, cut)); if (b.takes) under(b, detail, 0.05, 0.785); }
+  if (hat !== 'none') { b.as('headgear', () => headgear(b, hat, 2.48, detail, B.head, 0.05, cut)); if (b.takes) under(b, detail, 0.05, 0.785); }
   if (opts.unarmed) return;
   if (near) b.as('side', () => b.cap([-0.2, 1.7, 0.08], [-0.33, 0.98, 0.36], 0.02, 0.013, legs, P.steel, 5, hero ? 1 : 0, [0.6, 1.2]));                     // the scabbard
-  b.as(opts.lance ? 'hands' : 'side', () => {
+  b.as(opts.lance ? 'carried' : 'side', () => {
     if (opts.lance) b.cap([0, -0.75, 0], [0, 1.95, 0], 0.014, 0.012, B.musket, P.wood, near ? 5 : 3, 0).cap([0, 1.95, 0], [0, 2.17, 0], 0.017, 0.002, B.musket, P.steel, near ? 4 : 3, 0);
     else if (near) sword(b, detail);
     else b.box(0.028, 0.86, 0.012, [0, 0.47, 0], B.musket, P.steel, [0.5, 1]);

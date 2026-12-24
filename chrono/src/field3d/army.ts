@@ -17,7 +17,6 @@ import type { EraIndex } from '../core/era';
 import { isoToJdn } from '../core/calendar';
 import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing, UniformPlate } from '../types/chronoglobe';
 import { fromPlate, MATERIAL, type Palette } from './common';
-import type { Worn } from './geometry';
 import { type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { BATTALION_INTERVAL, depthOf, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
@@ -720,7 +719,12 @@ export class Army {
    *  under him and his facing. `gun`: the gun of the unit's batteries nearest to that place. A unit of horse asked for a man on
    *  foot gives its rider, and the other way round. Null when the unit has no such part or none of its men stands (before it
    *  comes, after it has gone). A function of the battle's second alone; it reads what `inspect` reads and moves no one. */
-  keeper(unitId: string, kind: 'foot' | 'horse' | 'gun', near?: { x: number; z: number }): { x: number; y: number; z: number; yaw: number; mounted: boolean; row: number; man: number } | null {
+  keeper(unitId: string, kind: 'foot' | 'horse' | 'gun', near?: { x: number; z: number }): { x: number; y: number; z: number; yaw: number; mounted: boolean } | null {
+    return this.wearer(unitId, kind, near);
+  }
+  /** The same man, and the crowd's own name for him — his unit's row and his number in it: the one drawn without the thing while the viewer has it
+   *  in hand (crowd.ts `take`). */
+  wearer(unitId: string, kind: 'foot' | 'horse' | 'gun', near?: { x: number; z: number }): { x: number; y: number; z: number; yaw: number; mounted: boolean; row: number; man: number } | null {
     const a = this.byId.get(unitId);
     if (!a) return null;
     const has = (k: Kind): boolean => a.parts.some((p) => p.kind === k);
@@ -746,9 +750,6 @@ export class Army {
     }
     return best ? { x: best.x, y: this.g.heightAt(best.x, best.z), z: best.z, yaw: best.yaw, mounted: want === 'horse', row: best.row, man: best.man } : null;
   }
-
-  /** The keeper of a thing the viewer has in hand is without it, his neighbours keep theirs; null — it is back, or was nobody's. */
-  bare(of: { row: number; man: number } | null, what: Worn | null = null): void { this.crowd.bare(of?.row ?? 0, of?.man ?? 0, of ? what : null); }
 
   /** The figure a ray from the eye meets first (men within 250 m of the eye), and what the paused field's card says of it: the
    *  unit, its strength and the source, the plate its dress is drawn from (a sample of its arm, not the unit's own) with the

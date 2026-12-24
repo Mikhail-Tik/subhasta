@@ -132,12 +132,15 @@ const HERO_MAX = 26, NEAR_MAX = 95, BAND_H = 3, BAND_N = 8, SLACK = 2.5, SPLIT =
 /* the fallen are drawn near the eye only: in full to NEAR, simplified to FALLEN_FAR */
 const FALLEN_FAR = 300;
 
+/** what of a man's the viewer may have in hand, as the shaders number it: the marks of the figures' own vertices (geometry.ts) */
+export const TAKEN = WORN;
+export type Taken = Worn;
 const BARE = /* glsl */ `
 /* what a man is without while the viewer holds it (geometry.ts WORN): the unit's row, his number, the thing, 1 when anything is taken */
 attribute float worn;
 uniform vec4 uBare;
 bool isBare(vec4 s) { return uBare.w > 0.5 && abs(s.x - uBare.x) < 0.5 && abs(s.y - uBare.y) < 0.5; }
-bool goneFrom(bool bare) { return worn < -0.5 ? !(bare && uBare.z < 1.5) : bare && worn > 0.5 && (abs(worn - uBare.z) < 0.5 || (abs(uBare.z - ${WORN.hands.toFixed(1)}) < 0.5 && abs(worn - ${WORN.bayonet.toFixed(1)}) < 0.5)); }
+bool goneFrom(bool bare) { return worn < -0.5 ? !(bare && uBare.z < 1.5) : bare && worn > 0.5 && (abs(worn - uBare.z) < 0.5 || (abs(uBare.z - ${WORN.carried.toFixed(1)}) < 0.5 && abs(worn - ${WORN.bayonet.toFixed(1)}) < 0.5)); }
 `;
 
 /* ───────── the shared GLSL: a unit's row, a man's place in it, the ground under him ───────── */
@@ -496,7 +499,7 @@ void main() {
   /* a sergeant in the rank of file closers carries his musket in the right arm and does not fire (1791, p. 9) */
   if (slotKind(aSlot) > 3.5 && !run) { mp = 6.0; flash = 0.0; ram = 0.0; }
   /* his musket is in the viewer's hand: his own hang free */
-  if (bare && abs(uBare.z - ${WORN.hands.toFixed(1)}) < 0.5) { mp = 8.0; flash = 0.0; ram = 0.0; }
+  if (bare && abs(uBare.z - ${WORN.carried.toFixed(1)}) < 0.5) { mp = 8.0; flash = 0.0; ram = 0.0; }
   /* a gunner at work: arms forward, swinging with the loading */
   float work = gait > 4.5 && gait < 5.5 ? sin((uTime - u3.w) * 2.2 + seed * 6.0) : 0.0;
 
@@ -1245,7 +1248,7 @@ export class Crowd {
   pose(row: number): UnitPose { return this.poses[row]!; }
   /** While the viewer has a man's thing in hand he is without it: the unit's row, his number in it, the thing (null — it is back on him). One
    *  thing at a time, as the hand holds one; his neighbours keep theirs, nothing more is drawn for it. */
-  bare(row: number, man = 0, what: Worn | null = null): void { (this.uniforms.uBare!.value as THREE.Vector4).set(row, man, what ? WORN[what] : 0, what ? 1 : 0); }
+take(from: { row: number; man: number; what: Taken } | null): void { (this.uniforms.uBare!.value as THREE.Vector4).set(from?.row ?? 0, from?.man ?? 0, from ? WORN[from.what] : 0, from ? 1 : 0); }
 
   /** The fallen of the whole day, each where and when he fell: drawn near the eye, from his second on. */
   setFallen(list: Fallen[]): void {
