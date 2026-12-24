@@ -127,6 +127,15 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   const lede = el('p', 'rm-lede', scene.lede.text);
   head.append(kick, title, lede);
   if (scene.person) head.append(el('p', 'rm-person', `${scene.person.name} · ${scene.person.life}`));
+  /* H-23: a house one goes into is a place of its own: while one is inside, the head says where one is (`RoomSpace.about`) */
+  const headOf = (space: string): void => {
+    const own = scene.spaces.find((s) => s.id === space)?.about;
+    if (head.dataset.of === (own ? space : '')) return;
+    head.dataset.of = own ? space : '';
+    kick.textContent = tie(`${own?.place ?? scene.place} · ${scene.dateLine}`);
+    title.textContent = tie(own?.title ?? scene.title);
+    lede.textContent = tie(own?.lede.text ?? scene.lede.text);
+  };
   /* the item's mark: a small caption over the thing, shown under its lens or when pointed at */
   const marks = el('div', 'rm-marks');
   const markOf = new Map<string, HTMLButtonElement>();
@@ -479,6 +488,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       for (const b of hzButtons) b.setAttribute('aria-pressed', String(b.dataset.h === state.horizon));
       for (const b of lensButtons) b.setAttribute('aria-pressed', String(b.dataset.lens === state.lens));
       for (const b of doorButtons) b.setAttribute('aria-pressed', String(b.dataset.space === state.space));
+      headOf(state.space);
       const h = state.hour ?? scene.hour;
       clockText.textContent = fmtHour(h);
       if (Number(slider.value) !== h) slider.value = String(h);

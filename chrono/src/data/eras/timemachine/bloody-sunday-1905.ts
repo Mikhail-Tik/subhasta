@@ -279,7 +279,7 @@ const BEARERS: Figure[] = [
 ];
 
 export const bloodySunday1905: RoomScene = {
-  schemaVersion: '2.19',
+  schemaVersion: '2.27',
   id: 'bloody-sunday-1905',
   place: 'Петербург',
   title: 'Кровавое воскресенье: у Нарвских ворот',

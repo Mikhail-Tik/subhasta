@@ -140,6 +140,7 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
     ['quest.finale', scene.quest.finale], ['fabric.measure', scene.fabric.measure]];
   if (scene.horizon.vector) lines.push(['horizon.vector.forecast', scene.horizon.vector.forecast], ['horizon.vector.outcome', scene.horizon.vector.outcome]);
   for (const i of scene.items) { lines.push([`${i.id}.caption`, i.caption]); if (i.detail) lines.push([`${i.id}.detail`, i.detail]); }
+  for (const s of scene.spaces) if (s.about) lines.push([`${s.id}.about`, s.about.lede]);
   scene.quest.steps.forEach((s, n) => lines.push([`quest.${n + 1}`, s.reveal]));
   for (const e of scene.eggs) lines.push([`egg.${e.id}`, e.reveal]);
   for (const s of scene.sametime) lines.push([`sametime.${s.id}`, s.line]);
@@ -187,6 +188,7 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   /* the screen: a caption read in five to eight seconds */
   for (const i of scene.items) if (i.caption.text.length > 140) err(`${i.id}.caption`, `подпись ${i.caption.text.length} знаков (> 140)`);
   if (scene.lede.text.length > 200) err('lede', `вступление ${scene.lede.text.length} знаков (> 200)`);
+  for (const s of scene.spaces) if (s.about && s.about.lede.text.length > 200) err(s.id, `вступление места ${s.about.lede.text.length} знаков (> 200)`);
   /* the sandbox's own shape */
   for (const i of scene.items) if (i.sight && (!i.action || i.sight.fov < 2 || i.sight.fov > 20)) err(i.id, 'подзорная труба без действия или с полем зрения вне 2–20°');
   /* B-43: six things at least, and up to ten for each space (owner's rule of 23 Dec 2026: things are only ever added) */
