@@ -7416,5 +7416,32 @@
     "ru": "Казанский собор в Петербурге, фотография 1898 года"
    }
   }
+ },
+ {
+  "for": [
+   "frame-alexander-wischau-first-fire-1805"
+  ],
+  "pic": {
+   "key": "brown-247128-gorod-vishau-moskovskie-vedomosti-1805",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247128/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Moscow Journal (publisher)",
+   "year": 1805,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:247128/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1276,
+   "w0": 3000,
+   "h0": 2393,
+   "date": "1805",
+   "title": "Gorod Vishau. Iz no. 16 Moskovskikh Viadomostyei",
+   "cap": {
+    "en": "«Gorod Vishau» (The town of Wischau), «from No. 16 of the Moscow Gazette», 1805: the action at Wischau told from Kutuzov's report",
+    "ru": "«Город Вишау. Из № 16 Московских ведомостей», лист 1805 года: дело при Вишау по донесению Кутузова"
+   }
+  }
  }
 ]

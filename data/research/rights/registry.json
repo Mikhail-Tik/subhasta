@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 342,
-  "open": 342,
+  "pictures": 343,
+  "open": 343,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 202
+  "original_at_least_2000px": 203
  },
  "pictures": [
   {
@@ -3176,6 +3176,27 @@
    "w": 1600,
    "h": 1303,
    "kb": 387,
+   "status": "open"
+  },
+  {
+   "key": "brown-247128-gorod-vishau-moskovskie-vedomosti-1805",
+   "file": "data/research/v35/pictures/brown-247128-gorod-vishau-moskovskie-vedomosti-1805.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-alexander-wischau-first-fire-1805"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247128/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:247128/full/full/0/default.jpg",
+   "title": "Gorod Vishau. Iz no. 16 Moskovskikh Viadomostyei",
+   "author": "Moscow Journal (publisher)",
+   "year": 1805,
+   "w0": 3000,
+   "h0": 2393,
+   "use": "website",
+   "w": 1600,
+   "h": 1276,
+   "kb": 437,
    "status": "open"
   },
   {
