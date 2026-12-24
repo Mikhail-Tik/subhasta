@@ -33,8 +33,17 @@
 `chrono/src/**`, `chrono/src/globe/labels.ts`, `chrono/src/globe/personcard.*`, `chrono/src/globe/pins.ts`,
 `chrono/index.html`, `chrono/src/brand.ts`.
 
+### A-30 P2 «Римский форум»: лавки Священной дороги — римские лавки, амфоры в подставках (с доски H-14)
+- status: done · dbc42a24 (docs b08632e2)
+- owner: Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-24 UTC
+- files: `chrono/src/field3d/room/architecture.ts` (стиль `roman`, `taberna`), `chrono/src/types/sandbox.ts`, `chrono/src/field3d/room/streets.ts` (`amphora`),
+  `chrono/src/data/eras/timemachine/rome-forum.ts`
+- done: у каждой лавки тёмный широкий проём меж травертиновых косяков под балкой, порог с пазом, ставни-доски сбоку, прилавок с мраморной доской;
+  наверху маленькие окна без стёкол и переплётов со ставней; каждая амфора в деревянной подставке-кольце на трёх ножках (наше). Кадр
+  `chronoglobe-look/realism/rome-via-sacra-tabernae-a28.png`. Тесты 2614, обход чистый. (На ветке называлась A-28; A-28 на доске — заголовок сцены.)
+
 ### A-28 P1 Заголовок сцены 1:1 над светлым небом читается бледно: Поклонная, Петровский, улица Филей
-- status: open
+- status: claimed · Claude · поток «Вид ChronoGlobe на большом экране» · 2026-12-24 UTC · branch `claude/A-28-1812-look`
 - evidence: U-19, 24 дек, обход витрины 1812 на 1920 (`/mnt/project-files/shots/investor-walk/`): `poklonnaya-1812-hill-0.jpg` (ясное небо: абзац под
   заголовком не прочесть), `petrovsky-1812-court-0.jpg` (пасмурное), `fili-1812-street-3.jpg` (вечернее небо и листва). После A-9 тень под
   словами почти прозрачна (альфа 0,3), и над светлым небом белые строки сливаются с ним.
@@ -5173,7 +5182,7 @@
 - files: `types/sandbox.ts`, `room/gait.ts`, `room/acts.ts`, `room/heed.ts`, `core/sandbox.ts`, данные трёх сцен
 
 ### H-14 P2 Рим: амфоры стоят на острие, лавки Священной дороги с современными рамами
-- status: open · видно с дороги у (36, 18)
+- status: done · полоса A, A-30 · dbc42a24 (docs b08632e2) · видно с дороги у (36, 18)
 - accept: амфоры прислонены к стене или лежат в песке; окна лавок по источнику, без стёкол в переплёте.
 
 ### H-9 P2 Облик В. А. Жуковского для Тарутина
