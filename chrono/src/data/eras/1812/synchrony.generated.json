@@ -10244,6 +10244,42 @@
   ]
  },
  {
+  "id": "rostopchin-not-a-sol-for-poor-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-02-07",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Ростопчин: «Что дают народу памятник из пушек, храм Спасителю?»",
+  "context": "26 января (7 февраля) 1813 года, Москва. Победу уже собираются увековечить. Ростопчин пишет графу М. С. Воронцову, что на бедных денег так и не прислали, и просит письмо сжечь. Он думает подать в отставку.",
+  "excerpt": {
+   "text": "Que font à la nation le monument de canons, le temple à Jésus Sauveur? Jusqu'à présent je n'ai pas eu un sol pour les pauvres, et sans les restes de la somme extraordinaire que j'avais, sans mon propre argent, certainement cinq mille personnes seraient déjà mortes de faim et de misère.",
+   "lang": "fr",
+   "speaker": "граф Ф. В. Ростопчин",
+   "addressee": "граф М. С. Воронцов",
+   "translation": {
+    "text": "Что дают народу памятник из пушек, храм Иисусу Спасителю? До сих пор я не получил на бедных ни гроша, и без остатков бывшей у меня чрезвычайной суммы, без моих собственных денег, пять тысяч человек наверняка уже умерли бы от голода и нищеты.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "vorontsov-archive-1876-kn8",
+   "citationDetail": "«Письма гр. Ф. В. Ростопчина к гр. М. С. Воронцову», № 1, с. 468–469: «Du 26 Janvier. Moscou», помета «Пол. 27 Февр. 1813»; приписка «Ayez la complaisance de livrer au supplice des flammes cette lettre»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  }
+ },
+ {
   "id": "zelter-cossacks-berlin-1813",
   "chapterId": "campaign-1813",
   "date": {
@@ -10819,6 +10855,42 @@
   }
  },
  {
+  "id": "rostopchin-burned-bodies-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-05-10",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Ростопчин: за зиму на Бородинском поле сожжено 58 630 тел",
+  "context": "28 апреля (10 мая) 1813 года, Москва. Главнокомандующий в Москве Ростопчин впервые за десять лет пишет графу С. Р. Воронцову в Лондон и подводит счёт зимы: что пришлось делать с мёртвыми у Бородина и в самом городе.",
+  "excerpt": {
+   "text": "J'ai fait brûler pendant l'hiver aux champs de Borodino 58.630 corps d'hommes et 32.765 corps de chevaux. Ici à Moscou il y a eu plus de 23 m. corps de brûlés de ceux qui étaient morts dans les hôpitaux et tués par les habitans.",
+   "lang": "fr",
+   "speaker": "граф Ф. В. Ростопчин",
+   "addressee": "граф С. Р. Воронцов",
+   "translation": {
+    "text": "Зимой я велел сжечь на Бородинском поле 58 630 тел людей и 32 765 тел лошадей. Здесь, в Москве, сожгли больше 23 тысяч тел тех, кто умер в госпиталях и кого убили жители.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "vorontsov-archive-1876-kn8",
+   "citationDetail": "№ 84, с. 312–316: «Du 28 Avril. Moscou (1813)»; выдержка — с. 314; цифры — по словам Ростопчина",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  }
+ },
+ {
   "id": "karamzin-punished-saved-1813",
   "chapterId": "campaign-1813",
   "date": {
@@ -10847,6 +10919,37 @@
    "coord": {
     "lat": 56.3269,
     "lng": 44.0059
+   }
+  }
+ },
+ {
+  "id": "psz-moscow-building-commission-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-05-17",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "record",
+  "headline": "Москву отстраивают: Комиссия для строений и три кирпичных завода",
+  "context": "5 (17) мая 1813 года. Для выгоревшей Москвы учреждена Комиссия для строений с чертёжной, землемерами и архитекторами. Казна заводит свои кирпичные заводы, чтобы цена кирпича не взлетела, а неимущим материал дают в ссуду.",
+  "excerpt": {
+   "text": "Коммиссия для строений учреждается под председательством Главнокомандующего в Москве. … Кирпичные заводы учреждаются в том единственно предположении, чтоб содержать в пределах умеренности цену вольных промышленников и доставить каждому способ добывать самый материал без излишнего для себя отягощения.",
+   "lang": "ru",
+   "speaker": "император Александр I"
+  },
+  "provenance": {
+   "sourceId": "psz-1830-t32",
+   "citationDetail": "№ 25377, с. 559–561: «Мая 5. Высочайше утвержденное образование Коммиссии для строений в Москве. С приложением штатов оной и трем кирпичным заводам», § 1 (с. 559) и о кирпичных заводах (с. 561)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва, Кремль",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
    }
   }
  },
