@@ -38,12 +38,12 @@ const winter: Tales = { people: room, stories: [
         { t: 98, does: 0 }] },
       strazhnik: { steps: [
         { t: 0, does: { act: 'stand-guard', note: once('Стережёт арестованных.', 'Малянтович, с. 131: «Стража уже окружила нас кольцом».', MAL('131')) } },
-        { t: 36, does: { act: 'look-out', with: 'soldat-ya', note: ours('Смотрит на крикуна.', HERE, MAL('133')) } },
+        { t: 36, does: { act: 'listen', with: 'soldat-ya', note: ours('Смотрит на крикуна.', HERE, MAL('133')) } },
         { t: 62, does: { act: 'argue', with: 'soldat-ya', says: '«Помолчи! Он — выборный! Надо, чтобы порядок был».', note: once('Осаживает солдата.', 'Малянтович, с. 133: это говорит стража; кто из неё, не сказано.', MAL('133')) } },
         { t: 86, does: 0 }] },
       chudnovsky: { steps: [
         { t: 0, does: 0 },
-        { t: 36, does: { act: 'look-out', with: 'soldat-ya', note: ours('Обернулся на крик.', HERE, MAL('131—132')) } },
+        { t: 36, does: { act: 'listen', with: 'soldat-ya', note: ours('Обернулся на крик.', HERE, MAL('131—132')) } },
         { t: 72, does: 0 }] },
     } },
   { id: 'ticket', round: 96,
@@ -70,7 +70,7 @@ const winter: Tales = { people: room, stories: [
         { t: 72, does: 0 }] },
       'sailor-b': { steps: [
         { t: 0, does: 0 },
-        { t: 44, does: { act: 'look-out', with: 'sailor-a', note: ours('Взглянул на товарища: слыхал?', HERE, MAL('132')) } },
+        { t: 44, does: { act: 'listen', with: 'sailor-a', note: ours('Взглянул на товарища: слыхал?', HERE, MAL('132')) } },
         { t: 58, does: 0 }] },
       kartashev: { pose: 'sit', steps: [
         { t: 0, does: { act: 'listen', with: 'sailor-a', note: once('Сидит, откинувшись назад.', 'Малянтович, с. 131.', MAL('131')) } },
@@ -126,7 +126,7 @@ const assembly: Tales = { stories: [
     tells: once('На хорах кронштадтцы зевают: «Скоро ли, пора кончать». Их одёргивают: ждите распоряжений.', 'Соколов, с. 68: он поднимался наверх и слышал это сам. Он враг большевиков, и это слышно.', SOK('68')),
     cast: {
       'kron-a': { steps: [
-        { t: 0, does: { act: 'look-out', at: [9, 12.2], note: ours('Глядит через перила: внизу всё читают.', HERE, SOK('68')) } },
+        { t: 0, does: { act: 'wait', at: [9, 12.2], note: ours('Глядит через перила: внизу всё читают.', HERE, SOK('68')) } },
         { t: 18, does: { act: 'talk', with: 'kron-b', says: '«Скоро ли, пора кончать. Надо разогнать этих буржуев».', note: once('Ворчит и зевает.', 'Соколов, с. 68.', SOK('68')) } },
         { t: 40, does: { act: 'listen', with: 'kron-b', note: ours('Слушает и вздыхает.', HERE, SOK('68')) } },
         { t: 58, does: { act: 'wait', note: once('Ждёт.', 'Соколов, с. 66: «зевая и скучая, ждут».', SOK('66')) } }] },
