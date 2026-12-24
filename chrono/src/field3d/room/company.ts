@@ -301,21 +301,21 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
   interface Doing { act: Act; k: number; u: number }
   /** all that a soul has taken up at a second, the nearest one's doing over the others */
   /* 2.35: what they all do at once in a story: some are quicker, some old; how far they have risen or gone down, 0 … 1, how far over the feet, and how long the hands are at it */
-  const swells = lives.map((l, i) => { const list = (data.swells ?? []).filter((s) => s.space === l.space && (s.low === 'up' ? l.seat === 'chair' : l.seat === 'floor')); return list.length ? { list, at: 3.4 * dice(i, 0, 90) ** 1.4, back: 5 * dice(i, 0, 91) } : null; });
+  const swells = lives.map((l, i) => { const list = (data.swells ?? []).filter((s) => s.space === l.space && (!s.low || (s.low === 'up' ? l.seat === 'chair' : l.seat === 'floor'))); return list.length ? { list, at: 3.4 * dice(i, 0, 90) ** 1.4, back: 5 * dice(i, 0, 91) } : null; });
   const risen = (i: number, t: number): { s: Swell; k: number; over: number; u: number } | null => {
     const mine = swells[i];
     if (!mine) return null;
     for (const s of mine.list) {
       const u = ((t % s.round) + s.round) % s.round, T = s.low === 'up' ? LOWER.sit : LOWER.kneel, w = Math.min((u - s.from - mine.at) / T, 1 - (u - s.to - mine.back) / T);
-      if (w > 0) return { s, k: w >= 1 ? 1 : s.low === 'up' ? lift(w) : w, over: overFeet(Math.min(1, w)), u: u - s.from - mine.at };
+      if (w > 0) return { s, k: w >= 1 ? 1 : s.low === 'kneel' ? w : lift(w), over: overFeet(Math.min(1, w)), u: u - s.from - mine.at };
     }
     return null;
   };
-  const lowNow = (i: number, t: number): number => { const r = risen(i, t), l = lives[i]!; return !r ? l.low : r.s.low === 'up' ? l.low * (1 - r.k) : KNEEL * r.k; };
+  const lowNow = (i: number, t: number): number => { const r = risen(i, t), l = lives[i]!; return !r || !r.s.low ? l.low : r.s.low === 'up' ? l.low * (1 - r.k) : KNEEL * r.k; };
   const taken = (i: number, t: number): Doing[] => {
     const out: Doing[] = [], all = risen(i, t);
     let left = 1;
-    if (all) { const k = smooth(all.k * 1.4 - 0.4); if (k > 0) { if (all.s.act) out.push({ act: all.s.act, k, u: all.u % 9 }); left -= k; } if (left <= 0) return out; }
+    if (all) { const k = smooth(all.k * 1.4 - 0.4); if (k > 0) { /* singing, one lays a hand on the breast and three let theirs hang */ if (all.s.act && !(all.s.act === 'sing' && dice(i, 0, 92) < 0.72)) out.push({ act: all.s.act, k, u: all.u % 9 }); left -= k; } if (left <= 0) return out; }
     for (const p of lives[i]!.plans) {
       const w = p.way, x = t + p.off - p.far / w.speed, n = Math.floor(x / w.every);
       /* not at every turn, but for what is done nearly all the time */

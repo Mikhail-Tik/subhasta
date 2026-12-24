@@ -99,13 +99,16 @@ const fabric: FabricPart[] = [
     box(13.3, 0.9, z, 0.6, 0.18, 0.6, 'bronze'),
     { kind: 'cylinder' as const, at: [13.3, 1.08, z] as [number, number, number], size: [0.16, 3.0, 0.16] as [number, number, number], material: 'bronze' as const },
   ]),
+  /* H-43: the reading stand at the stage's edge (Reed 1919, p. 126: «gripping the edge of the reading stand») and the presidium's chairs; their make and place are ours */
+  box(13.2, 0.9, -1.9, 0.34, 1.06, 0.5, 'oak'), box(13.22, 1.96, -1.9, 0.5, 0.04, 0.62, 'oak'), box(13.0, 1.98, -1.9, 0.04, 0.05, 0.62, 'oak'), box(13.2, 0.9, -1.9, 0.46, 0.08, 0.6, 'oak'),
+  ...[-1.35, 1.55].flatMap((z) => [box(15.5, 0.9, z, 0.44, 0.45, 0.44, 'oak'), box(15.72, 1.35, z, 0.05, 0.5, 0.44, 'oak')]),
   /* B-43: a long table of the parties' literature for sale (Reed 1919, p. 33), heaped with pamphlets */
   box(3.2, 0, CZ1 - 0.85, 4.4, 0.8, 0.8, 'oak'),
   ...[[1.4, 0.06], [3.6, 0.1], [4.6, 0.05], [5.0, 0.08]].map(([x, h]) => box(x!, 0.8, CZ1 - 0.85, 0.36, h!, 0.5, 'paper')),
 ];
 
 export const petrograd1917: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.35',
   id: 'petrograd-1917',
   /* the city's name from August 1914 to January 1924 (board A-16) */
   place: 'Петроград',
@@ -120,8 +123,9 @@ export const petrograd1917: RoomScene = {
   lede: yes('Великая российская революция. Петроград, Смольный: в белоколонном зале заседает II Всероссийский съезд Советов. Этой ночью он примет Декрет о земле.',
     at('bogdanova', 'заглавие', 'S'), at('amosova', 'аннотация', 'S'), at('lutsky', 'начало статьи', 'S')),
   spaces: [
-    { id: 'hall', name: 'Актовый зал', kind: 'interior', bounds: [-HX + 0.6, HX - 6.8, -HZ + 0.6, HZ - 0.6], ceiling: HH - 0.3,
-      blocks: [[-14.3, 10.3, -5.3, -0.5], [-14.3, 10.3, 0.5, 5.3]],
+    { id: 'hall', name: 'Актовый зал', kind: 'interior', bounds: [-HX + 0.6, HX - 0.6, -HZ + 0.6, HZ - 0.6], ceiling: HH - 0.3,
+      /* the benches, and the stage before which one stops */
+      blocks: [[HX - 6.7, HX, -HZ, HZ], [-14.3, 10.3, -5.3, -0.5], [-14.3, 10.3, 0.5, 5.3]],
       eye: [-17.4, 1.7, 0], aim: [8, 2.6, 0], fov: 60,
       doors: [{ to: 'corridor', at: [0, HZ - 0.7], label: 'В коридор' }] },
     { id: 'corridor', name: 'Коридор', kind: 'interior', bounds: [-CX + 0.6, CX - 0.6, CZ0 + 0.5, CZ1 - 0.5], ceiling: CH - 0.2,

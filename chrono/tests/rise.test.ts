@@ -49,10 +49,10 @@ describe('getting up and down', () => {
         c.souls.forEach((_, i) => {
           if (i % 7) return;
           const before = hip(i, s.from - 1), mid = hip(i, (s.from + s.to) / 2), after = hip(i, s.to + 9);
-          if (Math.abs(mid - before) > 0.2) { rose++; expect(s.low === 'up' ? mid > before : mid < before).toBe(true); expect(Math.abs(after - before)).toBeLessThan(0.06); }
+          if (s.low && Math.abs(mid - before) > 0.2) { rose++; expect(s.low === 'up' ? mid > before : mid < before).toBe(true); expect(Math.abs(after - before)).toBeLessThan(0.06); }
           for (let t = s.from - 0.5, last = before; rose < 6 && t < s.from + 7; t += 0.05) { const y = hip(i, t); expect(Math.abs(y - last)).toBeLessThan(0.06); last = y; }
         });
-        expect(rose, scene.id).toBeGreaterThan(20);
+        if (s.low) expect(rose, scene.id).toBeGreaterThan(20);
       }
     }
   }, 120000);

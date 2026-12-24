@@ -451,7 +451,9 @@ export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hol
   /* 2.33: laughs aloud: the head goes back, the shoulders shake */
   | 'laugh'
   /* 2.34: inclines the head, the body nearly upright: a sovereign's answer to a crowd */
-  | 'nod';
+  | 'nod'
+  /* 2.35: holds up a card, voting */
+  | 'raise-card';
 /** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
   | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none'
@@ -464,7 +466,9 @@ export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 
   /* 2.32: the same staff level in the hands, its head in the bore (for `ram`) */
   | 'rammer'
   /* 2.33: a bunch of flowers in paper, held before the breast */
-  | 'bouquet';
+  | 'bouquet'
+  /* 2.35: a delegate's card of pasteboard */
+  | 'card';
 export interface Doing {
   act: Act;
   /** what is done, in a line, with its source; a guess from the surroundings says so (`evidence: 'reconstruction'`) */
@@ -490,8 +494,9 @@ export interface Part {
   round: number;
   beats: Beat[];
 }
-/** 2.35: a whole hall rises or a square kneels, each a little before or after the next one: from the second `from` of the round to the second `to` */
-export interface Swell { space: string; round: number; from: number; to: number; low: 'up' | 'kneel'; act?: Act; note: Sourced }
+/** 2.35: a whole hall rises or a square kneels, each a little before or after the next one: from the second `from` of the round to the second `to`; without `low` they stay as
+ *  they are and only do it: raise their cards, clap */
+export interface Swell { space: string; round: number; from: number; to: number; low?: 'up' | 'kneel'; act?: Act; note: Sourced }
 export interface Beat {
   /** the second of the story at which it begins; one who is still on the way sets off as soon as they are there */
   t: number;

@@ -12,7 +12,7 @@ const H = Math.PI / 2;
 type P3 = readonly [number, number, number];
 
 /** what is in the hand where the scene does not say */
-const USUAL: Partial<Record<Act, Prop>> = { smoke: 'cigarette', drink: 'cup', eat: 'spoon', read: 'book', 'read-aloud': 'paper', write: 'pen', play: 'accordion', sweep: 'broom', sew: 'needle', mend: 'hammer', make: 'knife', count: 'coins', buy: 'coins', hand: 'paper', vote: 'paper', stoke: 'poker', ram: 'rammer', phone: 'receiver' };
+const USUAL: Partial<Record<Act, Prop>> = { 'raise-card': 'card', smoke: 'cigarette', drink: 'cup', eat: 'spoon', read: 'book', 'read-aloud': 'paper', write: 'pen', play: 'accordion', sweep: 'broom', sew: 'needle', mend: 'hammer', make: 'knife', count: 'coins', buy: 'coins', hand: 'paper', vote: 'paper', stoke: 'poker', ram: 'rammer', phone: 'receiver' };
 export const propOf = (act: Act, holds?: Prop): Prop | undefined => holds ?? USUAL[act];
 
 /** The thing, by its wrists at rest. In a hand: `p` out of the palm, `a` along the fingers, `z` towards the little finger (the thumb, and so
@@ -70,6 +70,7 @@ export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c): HandThing[] 
       for (const side of [-1, 1]) { put('chest', new THREE.BoxGeometry(0.115, 0.17, 0.014).rotateY(side * 0.24).rotateX(-0.82).translate(side * 0.058, 0, 0), [0, 1.2, -0.36], 0xe8dfc8, STUFF.linen);
         put('chest', new THREE.BoxGeometry(0.12, 0.178, 0.004).rotateY(side * 0.24).rotateX(-0.82).translate(side * 0.06, -0.008, -0.009), [0, 1.2, -0.36], 0x4a2a22, STUFF.leather); }
       break; }
+    case 'card': put('right', new THREE.BoxGeometry(0.004, 0.078, 0.112), at(1, 0.034, 0.128, -0.012), 0xd8c9a4, STUFF.plain); break;
     case 'paper': sheet(0.2, 0.28, 0.02, 0xe6dfca, [0, 1.24, -0.38], -0.75); break;
     case 'newspaper': sheet(0.56, 0.42, 0.07, 0xd9d2bf, [0, 1.27, -0.42], -0.42, 0.002); break;
     /* 2.30: a round of canister: a tin of shot on its wooden foot, tied to a linen bag of powder; held across the breast */
