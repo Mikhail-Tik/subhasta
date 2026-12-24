@@ -382,7 +382,16 @@ export class Field {
     for (const q of qs) out.push(`<path d="${pathOf(q.map(P), true)}" fill="${fill}" fill-opacity="${who ? 0.62 : 0.3}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`);
     if (st.length) out.push(`<path d="${st.map((q) => pathOf(q.map(P))).join('')}" fill="none" stroke="${PAPER}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`);
     for (const g of b.features) {
-      if (g.id === f.id || !g.point || !['bridge', 'redoubt', 'battery'].includes(g.kind) && !(g.kind === 'town' && g.line)) continue;
+      if (g.id === f.id) continue;
+      /* a walled place by the town (a monastery) by its wall; a bridge, a work, a battery by a dot and its word */
+      if (g.kind === 'town' && !g.quarters && g.line && g.line.length >= 3) {
+        const ring = g.line.map((c) => P(loc(c)));
+        if (ring.some((p) => p[0] < box.x + 2 || p[0] > box.x + box.w - 2 || p[1] < box.y + top - 6 || p[1] > box.y + box.h - strip)) continue;
+        const cx = ring.reduce((a, p) => a + p[0], 0) / ring.length, cy = ring.reduce((a, p) => a + p[1], 0) / ring.length;
+        out.push(`<path d="${pathOf(ring, true)}" fill="${PAPER}" fill-opacity=".7" stroke="${INK}" stroke-width="2" stroke-dasharray="2.5 1.5"/><text class="cg-f-inset-mark" x="${f1(cx + 9)}" y="${f1(cy + 3)}">${esc(g.what ?? FEATURE_RU[g.kind])}</text>`);
+        continue;
+      }
+      if (!g.point || !['bridge', 'redoubt', 'battery'].includes(g.kind)) continue;
       const p = P(loc(g.point));
       if (p[0] < box.x + 4 || p[0] > box.x + box.w - 4 || p[1] < box.y + top || p[1] > box.y + box.h - strip) continue;
       out.push(`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="2.6" fill="${INK}"/><text class="cg-f-inset-mark" x="${f1(p[0] + 5)}" y="${f1(p[1] + 3)}">${esc(g.what ?? FEATURE_RU[g.kind])}</text>`);
@@ -533,7 +542,7 @@ export class Field {
       case 'height': {
         if (parts.length) {
           /* a slope by its hachures: short strokes from its brow down the fall, on the left of the line's way */
-          const t: string[] = [], step = Math.max(4.5, km * 0.05), len = Math.max(5, km * 0.1);
+          const t: string[] = [], step = Math.max(4, km * 0.045), len = Math.max(6, km * 0.14);
           for (const q of parts) {
             for (let i = 0; i + 1 < q.length; i++) {
               const a = q[i]!, b = q[i + 1]!, L = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -545,7 +554,7 @@ export class Field {
               }
             }
           }
-          return `<path d="${t.join('')}" stroke="${INK}" stroke-opacity=".42" stroke-width="1"/>`;
+          return `<path d="${t.join('')}" stroke="${INK}" stroke-opacity=".5" stroke-width="1.05" stroke-linecap="round"/>`;
         }
         if (!at) return '';
         const t: string[] = [];
