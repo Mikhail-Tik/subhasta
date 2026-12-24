@@ -1,4 +1,4 @@
-/* B-61, B-62 and B-66 (24 Dec 2026): the grounds of Moscow and Borodino open, on foot, at an hour that shows what their cards and their
+/* B-61, B-62 and B-67 (24 Dec 2026): the grounds of Moscow and Borodino open, on foot, at an hour that shows what their cards and their
    sources say. Moscow: 4 (16) September at six in the evening, the town burning about Red Square, the smoke going «с севера на юг»
    (Labaume, p. 210: the plan's drift), and the sparks over the square going with it; the quiet day before the fire still on the line.
    Borodino: eight in the morning, on a phase of the battle, the eye facing the flèches. */
@@ -74,7 +74,7 @@ describe('B-61: the fire of Moscow seen from Red Square', () => {
   });
 });
 
-describe('B-66: Borodino on foot among one’s own, in the northern lunette', () => {
+describe('B-67: Borodino on foot among one’s own, in the northern lunette', () => {
   const r = route('borodino'), b = battle('borodino');
   const grounds1812 = grounds.grounds as unknown as GroundManifest[];
   const ground = async () => { const m = grounds1812.find((q) => q.battleId === 'borodino')!; const { heights, marks } = await groundOf(m); return new Ground(m, heights, marks); };

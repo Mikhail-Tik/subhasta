@@ -69,7 +69,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'vienna-belvedere-1759', title: 'Вена', year: 1759, engine: 'room', place: 'Вена', at: [48.1915, 16.3809] },
     { id: 'bastille-1789', title: 'Париж', year: 1789, engine: 'paris', place: 'Париж', aliases: ['notre-dame-1789'] },
     { id: 'borodino', title: 'Бородино', year: 1812, engine: 'field', place: 'Бородино',
-      /* B-66 (24 Dec): on foot among one's own — inside the northern lunette of the flèches, behind the guns of Colonel Boguslavsky's
+      /* B-67 (24 Dec): on foot among one's own — inside the northern lunette of the flèches, behind the guns of Colonel Boguslavsky's
          artillery («картечью артиллерии… занимавшей флеши», Bogdanovich t. 2, p. 178; the lunette held 7 guns, Novitsky 1902), at
          half past seven (a recorded phase of the field: a door lands on one): the guns face the attack, Vorontsov's grenadiers about
          them, and at eight Razout's division bursts in (the field's phase of 08:00, Zemtsov and Popov). The two views before it stay as views: before the flèches looking west at the
