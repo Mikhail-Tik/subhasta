@@ -62,9 +62,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.31' as const;
+export const ROOM_SCHEMA_VERSION = '2.32' as const;
 /** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11), 2.25 (H-22), 2.26 (R-18), 2.27 (H-21), 2.28 (H-23), 2.29 (H-25), 2.30 (H-26) and 2.31 (H-29) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', '2.29', '2.30', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', '2.26', '2.27', '2.28', '2.29', '2.30', '2.31', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -440,7 +440,9 @@ export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 
   /* 2.24: nothing is drawn: a casket of the scene's own things lies in both hands, one under it, one at its side */
   | 'casket'
   /* 2.30: a round of canister with its bag of powder, carried in both hands before the breast */
-  | 'charge';
+  | 'charge'
+  /* 2.32: a gunner's sponge staff (банник), its foot on the ground, both hands on it */
+  | 'sponge';
 export interface Doing {
   act: Act;
   /** what is done, in a line, with its source; a guess from the surroundings says so (`evidence: 'reconstruction'`) */

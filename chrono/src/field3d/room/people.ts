@@ -1118,7 +1118,10 @@ export const onTheirFloors = (scene: RoomScene): RoomScene => {
   const floors = new Map(scene.spaces.map((s) => [s.id, s.floor ?? 0]));
   return scene.people?.some((f) => floors.get(f.space)) ? { ...scene, people: scene.people.map((f) => (floors.get(f.space) ? { ...f, depth: (f.depth ?? 0) - floors.get(f.space)! } : f)) } : scene;
 };
-export function buildPeople(figures: Figure[], o: { year?: number; scene?: string; cold?: boolean } = {}): BuiltPeople | null {
+/** H-38: the same people on a ground of the field engine (field3d/vignettes.ts): its light and air instead of the room's lamps, and the height of the
+ *  land under each. `pars` is the GLSL of that light, `main` turns `base` (the stuff's colour, as shown), the normal and the point into the pixel. */
+export interface OutOfDoors { uniforms: Record<string, THREE.IUniform>; pars: string; main: string; heightAt(x: number, z: number): number }
+export function buildPeople(figures: Figure[], o: { year?: number; scene?: string; cold?: boolean; field?: OutOfDoors } = {}): BuiltPeople | null {
   /* a historical person stands at the height of the record (likeness.ts), the same in every scene */
   const list = inScene(o.scene, figures.slice(0, MAX_FIGURES));
   list.forEach((f, i) => drawnAs.set(figures[i]!, f));
@@ -1158,7 +1161,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         .replace('#include <common>', '#include <common>\n' + POSE_GLSL + CLOTH_VERTEX.pars + '\nvarying float vCamNear;')
         .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
           vec4 turnQ = vec4(0., 0., 0., 1.); vec3 posed = vec3(0.);
-          vCamNear = distance(cameraPosition.xz, uPlace[int(aFig + .5)].xy);
+          vCamNear = distance(cameraPosition.xz, (modelMatrix * vec4(uPlace[int(aFig + .5)].x, 0., uPlace[int(aFig + .5)].y, 1.)).xz);
           if (vCamNear ${near ? '<' : '>='} ${NEAR.toFixed(1)}) posed = deform(position, turnQ);
           objectNormal = qTurn(turnQ, objectNormal);`)
         .replace('#include <begin_vertex>', 'vec3 transformed = posed; ' + CLOTH_VERTEX.main);
@@ -1178,8 +1181,16 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + CLOTH_METAL)
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + clothNormal(near))
         .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + CLOTH_EDGE);
+      if (o.field) {
+        Object.assign(shader.uniforms, o.field.uniforms);
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOnField;').replace('#include <project_vertex>', '#include <project_vertex>\nvOnField = (modelMatrix * vec4(transformed, 1.)).xyz;');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOnField;\n' + o.field.pars)
+          .replace('#include <opaque_fragment>', `{ vec3 base = pow(clamp(diffuseColor.rgb, 0., 1.), vec3(1. / 2.2)), n = inverseTransformDirection(normal, viewMatrix), w = vOnField;
+            ${o.field.main} }`).replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '');
+      }
     };
-    material.customProgramCacheKey = () => `room-people-${near ? 'near' : 'far'}`;
+    material.customProgramCacheKey = () => `room-people-${near ? 'near' : 'far'}${o.field ? '-field' : ''}`;
+    if (o.field) material.fog = false;
     return material;
   };
   const mesh = new THREE.Mesh(geometry, dress(true)), far = new THREE.Mesh(light, dress(false));
@@ -1192,7 +1203,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   const shade = buildShade(light, uniforms, POSE_GLSL, list.length, MAX_FIGURES);
   mesh.add(shade.spots);
   mesh.renderOrder = -4;
-  mesh.onBeforeRender = (renderer, scene) => shade.cast(renderer, scene);
+  if (!o.field) mesh.onBeforeRender = (renderer, scene) => shade.cast(renderer, scene);
   const doffs = list.map((f) => (f.part ? doffOf(f, o.year ?? 0, o.scene) : null)), greet = createGreetings(o.year ?? 0, o.scene), grips = list.map((_, i) => gripOf(TO_CAP.right!, tall[i]!, wide[i]!));
   return {
     mesh,
@@ -1200,7 +1211,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
       list.forEach((f, i) => {
         const seen = f.space === space || visibleSpaces.has(f.space), me = (i * 7.31) % 11, s = tall[i]!, row = 4 * ROW * i, own = row + 12 * BONES;
         const p = gaitAt(f, t);
-        place[i]!.set(p.x, p.z, p.heading, f.depth ?? 0);
+        place[i]!.set(p.x, p.z, p.heading, (f.depth ?? 0) - (o.field?.heightAt(p.x, p.z) ?? 0));
         move[i]!.set(pose[i]!, me, p.walking, seen ? 1 : 0);
         ankle[2 * i]!.set(...p.ankles[0]); ankle[2 * i + 1]!.set(...p.ankles[1]);
         if (!seen) return;

@@ -57,6 +57,7 @@ import { sightOf, type GroundSight } from './shared/sight';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
+import { Vignettes } from './vignettes';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
 import { FieldThings, lookAtWorn, lookDown, standBefore, standBy, type Placed, type ThingState } from './things';
@@ -66,6 +67,9 @@ import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
 /** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
 const breathe = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
+
+/** a line of speech in rows of about `n` letters */
+const wrapWords = (text: string, n: number): string[] => text.split(' ').reduce<string[]>((rows, w) => { const last = rows[rows.length - 1]; if (last !== undefined && last.length + w.length < n) rows[rows.length - 1] = `${last} ${w}`; else rows.push(w); return rows; }, []);
 
 export interface FieldViewOptions {
   renderer: THREE.WebGLRenderer;
@@ -179,6 +183,8 @@ export class FieldView {
   /** the things lying on this ground (the cartridge's `fieldThings`); the one whose card is open; the one asked into the hand
    *  while the eye is still on its way to it; whether the walker is held still for the hand */
   private things: FieldThings | null = null;
+  /** H-38: people of the 1:1 scenes among the ranks, where the data have them; their own seconds, which never run faster than life */
+  private vignettes: Vignettes | null = null; private told = 0;
   private thingOn = '';
   private handAsk = '';
   private handHolds = false;
@@ -531,6 +537,11 @@ export class FieldView {
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
     this.scene.add(this.persons.group);
     this.owned.push(this.persons);
+    if (Vignettes.has(this.o.battle.id)) {
+      this.vignettes = new Vignettes({ battle: this.o.battle.id, year: Number(this.o.battle.date.start.slice(0, 4)), light: lightShared, toLocal: (la, ln) => g.toLocal(la, ln), heightAt: (x, z) => g.heightAt(x, z) });
+      this.scene.add(this.vignettes.group);
+      this.owned.push(this.vignettes);
+    }
     /* F-4: what lies on this ground to be taken up (schema 2.7) — under the light of the hour, on the relief */
     const lying = (this.o.ix.pkg.fieldThings ?? []).filter((t) => t.battleId === this.o.battle.id);
     if (lying.length) {
@@ -874,6 +885,8 @@ export class FieldView {
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
     this.camera.updateProjectionMatrix();
     if (this.things) this.thingsFrame(dt);
+    this.told += dt * Math.min(1, this.rate);
+    this.vignettes?.update(this.told, this.sec / 60, this.camera.position);
     (crowd.uniforms.uEye!.value as THREE.Vector3).copy(this.camera.position);
     (crowd.uniforms.uView!.value as THREE.Vector4).x = h / (2 * Math.tan((this.camera.fov * D2R) / 2));
     {
@@ -1617,6 +1630,13 @@ export class FieldView {
       if (a.chief || Math.hypot(a.x - cam.position.x, a.z - cam.position.z) > 120) continue;
       const s = project(a.x, a.y + a.tall + 0.25, a.z);
       if (s && free({ x: s[0] - a.name.length * 3.4, y: s[1] - 14, w: a.name.length * 6.8, h: 15 })) labels.push(`<text class="cg-g-uname cg-g-suite" text-anchor="middle" data-k="hq:${esc(a.who)}" x="${s[0].toFixed(1)}" y="${(s[1] - 3).toFixed(1)}">${esc(a.name)}</text>`);
+    }
+    /* what is said within hearing: the words of the source over the head of the one who says them (field3d/vignettes.ts) */
+    if (this.vignettes) for (const q of this.vignettes.said(this.told, cam.position).slice(0, 2)) {
+      const s = project(q.x, q.y, q.z);
+      if (!s) continue;
+      const rows = wrapWords(q.text, 34);
+      out.push(`<text class="cg-g-said" text-anchor="middle" x="${s[0].toFixed(1)}" y="${(s[1] - (rows.length - 1) * 19).toFixed(1)}">${rows.map((row, i) => `<tspan x="${s[0].toFixed(1)}"${i ? ' dy="19"' : ''}>${esc(row)}</tspan>`).join('')}</text>`);
     }
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
     const markup = out.join('') + labels.join('');

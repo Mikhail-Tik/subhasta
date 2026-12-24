@@ -85,7 +85,7 @@ export const WAYS: Partial<Record<Act, Way>> = {
   buy: (t) => [{ gesture: { left: PALM_UP, right: NEEDLE, body: { nod: -0.3 } }, k: 1 }, { gesture: { right: GIVE, body: { nod: 0.05 } }, k: sway(t, 9) }],
   count: (t) => { const s = 0.018 * Math.sin(t * 4.1); return one({ left: PALM_UP, right: to([0.055 + s, 1.175 + Math.abs(s), -0.265], [-0.72, -0.25, -0.62], [-0.45, -0.7, 0.52], { curl: 0.5 }), body: { nod: -0.4, stoop: 0.08 } }); },
   point: (t, p) => [{ gesture: { right: POINT, body: { lean: 0.04, turn: 0.1 } as Gesture['body'] }, k: 0.12 + 0.88 * sway(t, 6 + 2 * habit(p.id, 954)) }],
-  hold: (t, _p, c) => c.prop === 'casket' ? one({ ...CASKET, body: { lean: -0.04, nod: -0.05 } }) : c.prop === 'banner' || c.prop === 'cross' || c.prop === 'poles' || c.prop === 'horugv' || c.prop === 'fonar' ? one({ right: STAFF.high, left: STAFF.low, body: { lean: -0.02, nod: 0.03 } })
+  hold: (t, _p, c) => c.prop === 'casket' ? one({ ...CASKET, body: { lean: -0.04, nod: -0.05 } }) : c.prop === 'banner' || c.prop === 'cross' || c.prop === 'poles' || c.prop === 'horugv' || c.prop === 'fonar' || c.prop === 'sponge' ? one({ right: STAFF.high, left: STAFF.low, body: { lean: -0.02, nod: 0.03 } })
     : one({ right: ICON, left: ICON, body: { nod: 0.01 * Math.sin(t * 0.6), lean: -0.03 } }),
   /* a thing carried in both hands before the breast while they walk; an ordinary load is the figure's own (`Figure.holds`) */
   carry: (_t, _p, c) => c.prop === 'charge' ? one({ right: ICON, left: ICON, body: { lean: 0.02 } })
