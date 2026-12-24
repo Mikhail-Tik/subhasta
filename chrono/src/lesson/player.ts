@@ -339,7 +339,7 @@ export class LessonPlayer {
     const away = !!now && !!this.home && (key !== this.homeKey || viewsApart(this.home, now));
     const door = ready && !this.free ? this.host.door() : null;
     /* a house's door from out of doors: the class may go in on foot itself; a door between two rooms is the scene's own bar's */
-    const near = !!door && door.inside && door.far <= 12;
+    const near = !!door && door.inside && door.far <= 25;   // across a street or a yard: the bakery's door from the queue
     this.doorLine.textContent = near ? `Рядом дверь${door.into ? ` — ${door.into.toLowerCase()}` : ''}: «${door.label}». Можно войти самим, шагом.` : '';
     this.doorLine.hidden = !near;
     this.enterB.hidden = !near;
