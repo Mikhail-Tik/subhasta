@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v225 (24 Dec 2026): ChronoGlobe — fifteen voices read again on their page images; six corrected to their editions, one returned** (board N-79,
+  lane «Ядро 1812 и параллели», Claude; code `e2b4e974`, docs `6538d47a`). Kutuzov's report on Dresden is No. 220 (out. No. 566) of 23 March [4 April] 1813
+  (Korobkov 1947, pp. 271–272), not No. 508 of 16 [28] March, which is the neighbouring order: date, citation and context corrected, the keys of the
+  city named. Glinka at Zeitz writes under «В 6 часов пополудни», not the 2 p.m. entry. Words as printed: Karamzin «однакожь… ныне», Tolstoy «по нем»,
+  Batyushkov «И на брегу». The Declaration: articles 1–3, Mounier's, adopted together. Glinka's «Солдатская песнь» (Smolensk, July 1812), left out as
+  unreadable, is read on the scan of the 1957 edition (p. 118; first printed 1818) and is back in the grid. Several notes named leaves one off; the n-index
+  of each page image is now given. finds.generated.json regenerated (additive). Full suite 2368 green after the last rebase; walk clean; every budget holds.
 - **v224 (24 Dec 2026): ChronoGlobe — L-55, how the people of a crowd move** (codex-opus; code up to `09586209`, docs `45062ab3`). In all 16 scenes with a crowd (up to 3011 people) everyone stood
   in one stance on stiff hinges; now they have the bones and hands of the named people. New `field3d/room/company.ts`: neighbours draw together by two to four, one speaks and the others look at them, a
   body turns to a neighbour with real pairs of steps, heads go round at a noise in a wave, in frost they stamp; those on their knees kneel and those by the fires sit on the ground (both were chairs sunk
