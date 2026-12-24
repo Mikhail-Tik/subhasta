@@ -191,3 +191,23 @@
 .cg-r-para-pages{font:400 max(.7rem,10.5px)/1.6 var(--mono);letter-spacing:.04em;color:var(--gold);white-space:nowrap}
 .cg-r-para-ch{grid-column:1/-1;font:400 max(.74rem,11px)/1.45 var(--sans);color:rgba(242,236,225,.56)}
 .cg-r-note.cg-r-muted{color:rgba(242,236,225,.5);font-size:max(.76rem,11px)}
+/* «Рассказ дня» (C-32): the day's pictures from place to place, before the lists of the day */
+.cg-r-story{margin:0 0 1.6rem;padding:1.2rem 1.3rem 1.1rem;border:1px solid rgba(201,164,92,.38);background:rgba(201,164,92,.05);border-radius:8px}
+.cg-r-story>h2{margin:0 0 .5rem;font:500 max(.6rem,9px)/1.35 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.cg-r-story-lede{margin:0 0 .9rem;font:400 max(1.1rem,15px)/1.45 var(--serif);color:rgba(242,236,225,.92)}
+.cg-r-story-walk{margin:0 0 .9rem}
+.cg-r-stops{list-style:none;margin:0;padding:0;counter-reset:stop;display:flex;flex-direction:column;gap:.15rem}
+.cg-r-stop{position:relative;padding:.55rem .2rem .45rem 2.1rem;border-top:1px solid var(--hair);counter-increment:stop}
+.cg-r-stop::before{content:counter(stop);position:absolute;left:.15rem;top:.62rem;width:1.35rem;height:1.35rem;border:1px solid rgba(201,164,92,.6);border-radius:50%;font:500 max(.66rem,10px)/1.3rem var(--mono);text-align:center;color:var(--gold)}
+.cg-r-stop-on{background:rgba(201,164,92,.09)}
+.cg-r-stop-on::before{background:var(--gold);color:#1a1712}
+.cg-r-stop-go{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:.2rem;width:100%}
+.cg-r-stop-go:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.cg-r-stop-where{font:500 max(.62rem,9.5px)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(242,236,225,.55)}
+.cg-r-stop-line{font:500 max(1.02rem,14px)/1.38 var(--serif);color:rgba(242,236,225,.96)}
+.cg-r-stop-tie{font:400 max(.78rem,11.5px)/1.4 var(--sans);color:rgba(242,236,225,.6)}
+.cg-r-stop-link .cg-r-stop-tie{color:rgba(214,184,120,.9)}
+.cg-r-stop .cg-r-more{margin:.25rem 0 0}
+.cg-r-fold{margin:.8rem 0 0}
+.cg-r-fold>summary{cursor:pointer;font:500 max(.6rem,9px)/1.35 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,225,.6)}
+.cg-r-fold[open]>summary{margin-bottom:.6rem}

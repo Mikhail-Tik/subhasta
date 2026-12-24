@@ -1,0 +1,34 @@
+/* «Рассказ дня» (C-32): the day of Borodino told as pictures from place to place. Each picture names its source and page, is short
+   enough for the eye, and says honestly how it stands to the field: a link a source gives, the same day, or an echo later. */
+import { describe, expect, it } from 'vitest';
+import { DAY_STORIES, storyOf } from '../src/data/eras/1812/daystory';
+
+describe('рассказ дня', () => {
+  it('Бородино: семь картин и второй слой, у каждой источник, страница и место', () => {
+    const s = storyOf('borodino', '1812-09-07')!;
+    expect(s).toBeTruthy();
+    expect(s.stops.length).toBeGreaterThanOrEqual(5);
+    expect(s.stops.length).toBeLessThanOrEqual(7);
+    const ids = new Set(s.sources.map((x) => x.id));
+    for (const st of [...s.stops, ...s.more]) {
+      expect(ids.has(st.source), st.id).toBe(true);
+      expect(st.page.length, st.id).toBeGreaterThan(3);
+      expect(st.line.length, st.id).toBeLessThanOrEqual(170);
+      expect(Math.abs(st.lat) <= 90 && Math.abs(st.lng) <= 180, st.id).toBe(true);
+      expect(st.day, st.id).toMatch(/^\d{4}-\d\d-\d\d$/);
+      expect(['link', 'same-day', 'echo']).toContain(st.tie.kind);
+      /* quote marks around foreign words carry the editors' translation mark */
+      if (/[«“][^»”]*[A-Za-z]{4}/.test(st.words)) expect(st.words, st.id).toMatch(/перевод редакции/);
+    }
+    /* the pictures go in the order of the day; a picture of another day says so in its «when» */
+    const days = s.stops.map((x) => x.day);
+    expect([...days].sort()).toEqual(days);
+    for (const st of s.stops) if (st.day !== s.day) expect(st.when, st.id).toMatch(/накануне|через|на другой день|за /);
+  });
+  it('a story tells only a day it names, and every source has an archive address', () => {
+    for (const s of DAY_STORIES) {
+      for (const src of s.sources) expect(src.url, src.id).toMatch(/^https:\/\/archive\.org\/details\//);
+      expect(storyOf(s.chapterId, '1700-01-01')).toBeNull();
+    }
+  });
+});

@@ -27,6 +27,7 @@ export type { Route } from './roomdoor';
 import { leadOf } from './lead';
 import { lifeText } from './lifetext';
 import { sourceButton } from './source';
+import { type DayStory, type StoryStop, storyOf } from '../data/eras/1812/daystory';
 import './styles/room.css';
 
 
@@ -125,6 +126,8 @@ export class Room {
   private readonly strip = el('div', 'cg-r-tabs');
   private chapter = -1; private key = -1; private day = 0;
   private refs: Map<string, number> | null = null;
+  /** «Пройти по глобусу» of a day's story: the timer of its next picture, stopped by any other page or touch */
+  private walkTimer = 0;
   /** Told whenever the room opens, closes or turns to another page: the main window's strip marks its tab (ui/dock.ts). */
   onState: (open: boolean, route: Route) => void = () => {};
 
@@ -254,7 +257,11 @@ export class Room {
     this.saveTabs(); this.render();
   }
   /** From a pin on the globe: the day's page at that region. */
-  openAt(regionId: string): void { this.go({ kind: 'day', region: regionId }); }
+  openAt(regionId: string): void {
+    /* a pin of the day's story (C-32) turns to its picture on the page, not to a region */
+    if (regionId.startsWith('story-')) { this.body.querySelector<HTMLElement>(`[data-stop="${CSS.escape(regionId.slice(6))}"] .cg-r-stop-go`)?.click(); return; }
+    this.go({ kind: 'day', region: regionId });
+  }
   /** From the words on the main stage: their document. */
   openNode(nodeId: string): void { if (this.ix.nodes.has(nodeId)) this.go({ kind: 'doc', id: nodeId }); }
 
@@ -290,6 +297,7 @@ export class Room {
 
   /* ───────── drawing a page ───────── */
   private render(): void {
+    window.clearTimeout(this.walkTimer); this.walkTimer = 0;
     const r = this.route;
     /* the records of a page stand on the cartridge's shelves (core/shelves.ts): the shelves its page and its open tabs need are read
        first, with one line in the page meanwhile */
@@ -392,18 +400,25 @@ export class Room {
     const iso = jdnToIso(Math.floor(this.day)), beat = this.ix.beats[Math.max(0, this.key)];
     const weekday = WEEKDAY[new Date(`${iso}T12:00:00Z`).getUTCDay()]!;
     this.head('В это же время', formatDual(iso, undefined, ' г.', this.ix.dual), `${beat?.what ?? chapter.title} · ${weekday}`);
+    /* a day told as a story first, where one is told (data/eras/1812/daystory.ts): the pictures of the day from place to place; the
+       lists below stay whole, «Кто где» folded under its own title */
+    const story = storyOf(chapter.id, iso);
+    if (story) this.body.append(this.dayStory(story));
     /* who was where on this day, what was fought, and the field to go down onto */
     const here = el('section', 'cg-r-now');
     const people = [...this.ix.people.values()].map((p) => ({ p, fix: this.ix.personAt(p.id, this.day) })).filter((x) => x.fix);
     if (people.length) {
-      here.append(el('h2', '', 'Кто где'));
       const ul = el('ul', 'cg-r-where');
       for (const { p, fix } of people.slice(0, 14)) {
         const li = el('li', '');
         li.append(this.link(p.short, { kind: 'person', id: p.id }), el('span', '', fix!.moving ? `в пути: ${fix!.stop.place.name} → ${fix!.next?.place.name ?? '…'}` : `${fix!.stop.place.name} · ${fix!.stop.what}`));
         ul.append(li);
       }
-      here.append(ul);
+      if (story) {
+        const fold = el('details', 'cg-r-fold');
+        fold.append(el('summary', '', `Кто где · ${Math.min(14, people.length)}`), ul);
+        here.append(fold);
+      } else here.append(el('h2', '', 'Кто где'), ul);
     }
     const d = Math.floor(this.day);
     const fights = this.ix.chronicle.filter((e) => (e.kind === 'battle' || e.kind === 'combat' || e.kind === 'siege') && isoToJdn(e.date.start) <= d && isoToJdn(e.date.end ?? e.date.start) >= d - 1);
@@ -444,6 +459,63 @@ export class Room {
     foot.append(this.link('Экзамен по главе: даты, имена, понятия', { kind: 'exam' }));
     this.body.append(foot);
     if (focus) requestAnimationFrame(() => focus!.scrollIntoView({ block: 'start' }));
+  }
+  /** «Рассказ дня»: the day's pictures in order, each a touch away from its place on the globe; «Пройти по глобусу» turns the globe
+   *  from one to the next. A picture's tie says whether a source links it to the field or it is only the same day. */
+  private dayStory(story: DayStory): HTMLElement {
+    const box = el('section', 'cg-r-story');
+    box.append(el('h2', '', 'Рассказ дня'), el('p', 'cg-r-story-lede', story.lede));
+    const cards: HTMLElement[] = [];
+    /* the day's places stand on the globe beside the regions' pins while the page is open, numbered as the pictures are */
+    const storyPins = (): PinSpec[] => [...pinsOf(this.ix, this.chapter), ...story.stops.map((s, j): PinSpec =>
+      ({ id: `story-${s.id}`, name: s.place.split(',')[0]!, count: 0, badge: String(j + 1), lat: s.lat, lng: s.lng }))];
+    const show = (stop: StoryStop, i: number): void => {
+      cards.forEach((c, j) => c.classList.toggle('cg-r-stop-on', j === i));
+      cards[i]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      this.act.pins(storyPins(), `story-${stop.id}`);
+      this.act.glance(stop.lat, stop.lng);
+    };
+    const card = (stop: StoryStop, i: number, list: HTMLElement[]): HTMLElement => {
+      const li = el('li', `cg-r-stop cg-r-stop-${stop.tie.kind}`);
+      li.dataset.stop = stop.id;
+      const go = el('button', 'cg-r-stop-go');
+      go.type = 'button';
+      go.append(el('span', 'cg-r-stop-where', `${stop.place} · ${stop.when}`), el('b', 'cg-r-stop-line', stop.line), el('span', 'cg-r-stop-tie', stop.tie.text));
+      go.addEventListener('click', () => { window.clearTimeout(this.walkTimer); this.walkTimer = 0; if (list === cards) show(stop, i); else this.act.glance(stop.lat, stop.lng); this.act.touched(); });
+      const more = el('details', 'cg-r-more');
+      const src = story.sources.find((x) => x.id === stop.source);
+      const line = el('p', 'cg-card-src');
+      if (src) {
+        line.append(document.createTextNode(`${src.author}. ${src.title}. ${stop.page}`), this.mark(stop.certainty));
+        const a = el('a', 'cg-a cg-r-out', 'Где прочитано'); a.href = src.url; a.target = '_blank'; a.rel = 'noopener'; line.append(a);
+      }
+      more.append(el('summary', '', 'Подробнее'), el('p', 'cg-r-text', stop.words), line);
+      li.append(go, more);
+      list.push(li);
+      return li;
+    };
+    const walk = this.action('Пройти по глобусу', () => {
+      window.clearTimeout(this.walkTimer);
+      const step = (i: number): void => {
+        if (!this.open || i >= story.stops.length) { this.walkTimer = 0; return; }
+        show(story.stops[i]!, i);
+        this.walkTimer = window.setTimeout(() => step(i + 1), 4200);
+      };
+      step(0);
+    }, 'cg-r-cta cg-r-story-walk');
+    box.append(walk);
+    const ol = el('ol', 'cg-r-stops');
+    story.stops.forEach((stop, i) => ol.append(card(stop, i, cards)));
+    box.append(ol);
+    if (story.more.length) {
+      const fold = el('details', 'cg-r-fold');
+      const extra: HTMLElement[] = [];
+      const ul = el('ol', 'cg-r-stops cg-r-stops-more');
+      story.more.forEach((stop, i) => ul.append(card(stop, i, extra)));
+      fold.append(el('summary', '', `Ещё в эти дни · ${story.more.length}`), ul);
+      box.append(fold);
+    }
+    return box;
   }
   /** One line of the day's page: date, kind, headline, the first words, who to whom. Opens the document. */
   private item(n: SynchronyNode): HTMLElement {
