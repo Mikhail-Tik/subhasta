@@ -464,7 +464,7 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
         g.box(0.026, 0.02, 0.0008, CHITON, [0, 0.12, -0.0002]);
         g.box(0.027, 0.003, 0.0008, EDGE, [0, 0.131, -0.0004]);
         g.put(new THREE.CircleGeometry(0.012, 12).scale(0.85, 1.25, 1).rotateY(Math.PI), OCHRE, [0, 0.146, -0.0006]);
-      }, [x * 0.097, 0.176, L(0.0014)], [0, 0, x * -0.3]);
+      }, [x * 0.086, 0.176, L(0.0014)], [0, 0, x * -0.2]);
     }
     /* the medallion on her breast: the gold rim, the blue deepening outward, and in it the Child Emmanuel, half-length */
     k.put(new THREE.CircleGeometry(0.054, 32).rotateY(Math.PI), EDGE, [0, 0.148, L(0.0024)]);
