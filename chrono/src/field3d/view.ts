@@ -691,7 +691,7 @@ export class FieldView {
     }
     /* D-8: the shaders compiled before the first frame, off the page's thread where the GPU allows it (KHR_parallel_shader_compile):
        the first frame no longer stops the page while every program of the field is linked */
-    try { await this.o.renderer.compileAsync(this.scene, this.camera); } catch { /* compiled on the first frame instead */ }
+    try { await this.post.warm(this.o.renderer, this.scene, this.camera); } catch { /* compiled on the first frame instead */ }
     if (this.dead) return;
     this.layer.classList.add('cg-g-ready');
     this.projection.relief = g;
