@@ -72,7 +72,8 @@ const cyl = (x: number, y: number, z: number, d: number, h: number, material: Fa
    light on dark paper, dark on light, the wall behind showing through (the stripes over the doors and windows of the dining room and the
    Grand Duchesses' room in R-16's photographs). Now a wall is laid in courses instead: it is cut at the heights of its openings' sills and
    heads, and each course is one piece wherever it runs unbroken, so over the openings it runs whole from end to end and no seam rises
-   over a head. */
+   over a head. What made the hairline was the faces the pieces hide in each other, at the wall's own depth along the seam: the fabric
+   no longer draws them (field3d/room/fabric.ts, hiddenFaces), so the courses' seams stay closed too. */
 /** the pieces of a straight wall from s0 to s1 along its length, with openings cut in it: [centre along, length, y0, y1] */
 function wallPieces(s0: number, s1: number, ops: Op[], y0: number, y1: number): [number, number, number, number][] {
   const holes = ops.map((o) => ({ a: o.c - o.w / 2, b: o.c + o.w / 2, y0: o.y0, y1: o.y1 }));
@@ -958,7 +959,9 @@ export const ipatiev1918: RoomScene = {
       'Службы усадьбы — каменные двухэтажные вдоль двора, деревянные с погребом, беседка, навесы на столбах, баня с прачечной — по плану усадебного места; их высота, окна и кровли наши.',
       'Деревья сада — тополя, берёзы, липы, одна ель, кусты жёлтой акации и сирени — по протоколу Соколова 1919 года (с. 117); их места наши.',
       'Церковь Вознесения через проспект — по Бедекеру («a little back from the street», 1914, с. 260); окна комендантской выходили «на улицу к церкви Вознесения» (Соколов, с. 153). Её облик, высота и расстояние — наши. Дом Попова, где жила наружная охрана (с. 124), и остальные дома улицы — допущение.',
-      'Чучело медведя с медвежонком в прихожей и оленьи головы — по описи (с. 152, 155, 158); их облик упрощён.',
+      'Чучело медведя с медвежонком в прихожей и оленьи головы — по описи (с. 152, 155, 158); их облик упрощён, поза медведя наша.',
+      'Печи комнаты княжон стоят в углах у двери: опись ведёт счёт от входа («противъ двери окно», печи «въ заднихъ углахъ», с. 162), снимок № 28 показывает в углу у двери плоскую печь с филёнкой; окраска — «клеевой краской въ розовый цвѣтъ» (там же), изразцов нет. Размеры печей на глаз.',
+      'В прихожей у двери в зал — только устье второй печи: опись кладёт коробку с волосами «около устья герметически закрывающейся печки» налево от этой двери (с. 152); сама печь в описи не названа, где она топила — наше допущение.',
     ],
   },
   items: [
