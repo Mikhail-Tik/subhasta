@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v227 (24 Dec 2026): ChronoGlobe — a market of its own age: thirteen trades, three tents; heads of the crowd close by (schema 2.21, additions)**
+  (board H-13, H-10, lane «Дух времени», Claude; code `8f290778`, docs `260e3325`). One striped awning with apples served Rome, Novgorod and the Sukharevka,
+  one knight's pavilion the camp of 1812 and the market of 1922. Now a stall names its goods and its roof (`room/trades.ts`): fish and salt, crocks, furs and wax
+  at Novgorod under boards; thread, ribbon and cotton kerchiefs on the Sennaya as in «Преступление и наказание» (part I, ch. V); gingerbread, nuts and kvas on
+  the Khodynka; second-hand books, coats, boots and the things of a sold-off home on the Sukharevka after Gilyarovsky. Tents: a linen ridge tent of an army,
+  a market booth, a round camp tent of undyed cloth. Goods show within 24 m of the eye, beyond that a stall is a few hundred triangles.
+  **The crowd (H-10):** the dozen nearest heads have all their sides, so hair, ears and napes are no longer in facets.
+  Nothing removed. Checks: tsc, vitest, pack, walk clean.
 - **v226 (24 Dec 2026): ChronoGlobe — three more voices in «В это же время», each read on its page images** (board N-80, N-81, N-82, lane «Ядро 1812
   и параллели», Claude; code `9023a4b6`, docs `09722e33`). «Корни»: Riga, 24 May (5 June) 1802, a Lübeck sailor whose fingers the wheel crushed — «Мои глаза
   видели миролюбивого Государя! я щастлив!», from the pamphlet printed that year in St Petersburg («Император Александр в Риге…», tr. from the German by
