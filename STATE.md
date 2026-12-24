@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v198 (24 Dec 2026): ChronoGlobe — L-51, the clear frost at the Narva gate** (codex-opus; code `2fe2bab4`, docs `2106f218`). Decided by the project's author:
+  no snowfall there, since the sources give a clear day. New `field3d/room/breath.ts`: people, the standing crowd and living horses breathe vapour in every
+  1:1 scene with snow under the open sky, one draw call, a function of the scene's clock; bronze horses (`alive()` in `horse.ts`) do not. A waiting horse
+  digs the snow and the dust flies on the same beat (`PAW`). Clear snowy days have blue shade and gold ice toward the low sun; steps on snow creak.
+  In `bloody-sunday-1905.ts` a horse sledge is added, the wheeled cart is no longer labelled a sledge, and the six horses of Glory stand on the attic
+  instead of floating behind the gate. Tests: `breath.test.ts`; the new items still have to enter `kept.json` once B-54 lets go of it.
 - **v197 (24 Dec 2026): ChronoGlobe — D-10, every push to main is checked** (codex-opus; code `1c2de6fd`). Approved by the project's author on 24 Dec.
   New `.github/workflows/chrono-check.yml`: `npm ci`, types, tests in `chrono/` on each push to `main`; a failure puts a red mark on the commit. It
   reads no secret and publishes nothing; `pages.yml` and the password are untouched, so a red commit is still published: whoever sees red fixes main
