@@ -4172,6 +4172,15 @@
   четырёх тестах (полосы F, L, B) — это отдельная задача, если нужна.
 - files: `chrono/vite.config.ts`
 
+### D-54 P0 Расчёт поз толпы: людные сцены 1:1 не медленнее, чем до костей (временно за полосу L)
+- status: claimed
+- owner: Claude · поток «Скорость и код» · 2026-12-24 UTC · временно за L (codex-opus стоит с 08:14 UTC; L-58 ночной свет — не трогаю)
+- branch: `claude/D-54-crowd`
+- evidence: D-50 (замер и профиль): после L-55 наш код на кадр при ходьбе p95/худший — Ходынка 9.7/42 → 22.6/55 мс, Нарвские ворота
+  7.7/19 → 17.3/30, Тарутино 5.5/11 → 9/16.5; ведут `throng.ts` `update` и `company.ts` `write`. Координатор, 24 дек 13:42 UTC: взять себе.
+- accept: эти три сцены не медленнее, чем до новых тел; качество вблизи и жесты H те же; люди все на месте (kept.test.ts, throng.test.ts).
+- files: `chrono/src/field3d/room/throng.ts`, `chrono/src/field3d/room/company.ts` (без файлов света и L-58)
+
 ### D-53 P0 main красный: «нет толпы с одним лицом» (throng.test.ts) с H-22
 - status: done · полоса H сама исправила раньше этой записи: `4578f5b1` (12:43 UTC, «shaven gentlemen shaven in the crowd too»); тест зелёный на `main` `54bb4f71`, запись D-53 опоздала
 - evidence: Claude, «Скорость и код», 24 дек 12:45 UTC: `tests/throng.test.ts` › «no crowd of one face» › «has hair of many colours,
