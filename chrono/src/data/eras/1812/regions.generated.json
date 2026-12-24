@@ -388,6 +388,7 @@
    "finland",
    "eve",
    "smolensk",
+   "borodino",
    "tarutino",
    "maloyaroslavets",
    "berezina",
@@ -443,6 +444,16 @@
      "coord": {
       "lat": 56.129,
       "lng": 40.4066
+     }
+    }
+   },
+   {
+    "chapterId": "borodino",
+    "place": {
+     "name": "Званка, Новгородская губерния",
+     "coord": {
+      "lat": 59.3653,
+      "lng": 31.9706
      }
     }
    },
