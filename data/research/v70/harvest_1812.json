@@ -7150,5 +7150,31 @@
     "ru": "«Победа при Витории», цветная акватинта Г. Мозеса и Ф. К. Льюиса по рисунку Дж. М. Райта, 1 июня 1814"
    }
   }
+ },
+ {
+  "for": [
+   "frame-breslau-two-monarchs-1813"
+  ],
+  "pic": {
+   "key": "brown-247524-soldat-breslauer-garde-landwehr",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247524/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Wolf, Ludwig, 1776-1832 (artist); Jügel, Johann Friedrich, active 1787-1826, died 1833 (engraver); Weiss, N. (publisher)",
+   "year": 1813,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:247524/full/full/0/default.jpg",
+   "w": 1095,
+   "h": 1600,
+   "w0": 2054,
+   "h0": 3000,
+   "title": "Soldat vom Breslauer Garde Landwehr Bataillon",
+   "cap": {
+    "en": "Soldier of the Breslau Guard Landwehr battalion, hand-coloured aquatint by J. F. Jügel after Ludwig Wolf",
+    "ru": "Солдат Бреславльского гвардейского ландверного батальона, раскрашенная акватинта И. Ф. Югеля по рисунку Людвига Вольфа"
+   }
+  }
  }
 ]

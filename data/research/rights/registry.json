@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 332,
-  "open": 332,
+  "pictures": 333,
+  "open": 333,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 192
+  "original_at_least_2000px": 193
  },
  "pictures": [
   {
@@ -3133,6 +3133,27 @@
    "w": 1600,
    "h": 1109,
    "kb": 450,
+   "status": "open"
+  },
+  {
+   "key": "brown-247524-soldat-breslauer-garde-landwehr",
+   "file": "data/research/v35/pictures/brown-247524-soldat-breslauer-garde-landwehr.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-breslau-two-monarchs-1813"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247524/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:247524/full/full/0/default.jpg",
+   "title": "Soldat vom Breslauer Garde Landwehr Bataillon",
+   "author": "Wolf, Ludwig, 1776-1832 (artist); Jügel, Johann Friedrich, active 1787-1826, died 1833 (engraver); Weiss, N. (publisher)",
+   "year": 1813,
+   "w0": 2054,
+   "h0": 3000,
+   "use": "website",
+   "w": 1095,
+   "h": 1600,
+   "kb": 132,
    "status": "open"
   },
   {

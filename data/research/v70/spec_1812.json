@@ -4479,5 +4479,20 @@
   "date": "1814",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "The battle of 21 June 1813 that «Wellington's Victory» sets to music."
+ },
+ {
+  "key": "brown-247524-soldat-breslauer-garde-landwehr",
+  "src": "brown:247524",
+  "for": [
+   "frame-breslau-two-monarchs-1813"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Soldier of the Breslau Guard Landwehr battalion, hand-coloured aquatint by J. F. Jügel after Ludwig Wolf",
+   "ru": "Солдат Бреславльского гвардейского ландверного батальона, раскрашенная акватинта И. Ф. Югеля по рисунку Людвига Вольфа"
+  },
+  "date": "",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The Landwehr that Prussia raised in Breslau in the spring of 1813."
  }
 ]
