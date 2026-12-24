@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v242 2026-12-24 (Ядро 1812, N-92)** «Париж» получил Петербург — первая тройка России-дома в главах 1813–1815, по снимкам страниц: Комитет министров позволяет образцовый винокуренный завод по изобретению Адама и Берара, но не на хлеб и дрова столицы (ПСЗ I, т. XXXII, № 25526), Госсовет велит выдать привилегию Роберту Фултону (№ 25527); Капнист — Державину: «Не более часа как…» пришла весть о взятии Парижа (Соч. Державина, т. 6, № 1079); Державин — Капнисту о метрах и гении, «Беседа» отложена из-за морозов (№ 1072). Код afbb5a72, сайт c5278392; тесты 2539 зелёные, проверка в браузере чистая. Замечание: сборка показывает «1 row over budget» — чанк timemachine 1014 KB > 1000 KB; он такой же в сборке c85b9e5d (H-18–H-20), данные 1812 в него не входят.
 - **v241 (24 Dec 2026): ChronoGlobe — hats come off to the viewer; the cellar as the novel has it; Novgorod's Torg on a feast day; a fire's bed (schema 2.22, additions)**
   (board H-18, H-19, H-20; lane «Дух времени», Claude; code `a84985d1`, docs `d0c33e0c`). **An answer by hand, by the page**: a yardman, a carter, a workman of the towns of
   1866–1906 takes his cap off, holds it before him with a bow and puts it back on (Leikin, 1879, p. 91; 1908, pp. 97, 174), a man in a bowler or a top hat raises it (Leikin, 1879, p. 116), a
