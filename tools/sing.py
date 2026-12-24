@@ -171,7 +171,8 @@ def sing(syllables, clock, who, voice, shift=0, mouth=1.0, bright=1.0, late=0.0,
         keep = np.arange(n) - head; inside = (keep >= 0) & (keep < body)
         frames[inside] *= (ref / (level[inside] + 1e-12))[:, None] ** 0.8
         frames /= ref
-        sp[a0:a0 + n] = frames; ap[a0:a0 + n] = c['ap'][lo]
+        # a front vowel is bright by itself: it is lifted less, or a long «е» would ring like a wire
+        sp[a0:a0 + n] = frames * colour('hum' if hum else 'open', bright * (0.35 if re.search('[еэиыю]', s['syl']) else 1.0)); ap[a0:a0 + n] = c['ap'][lo]
         voiced = c['v'][lo] | inside
         # the pitch: the note, reached by a slide from below or from the note before; a slow, small shake on what is held
         tt = np.arange(a0, a0 + n) * HOP / 1000 - jit
@@ -192,7 +193,7 @@ def sing(syllables, clock, who, voice, shift=0, mouth=1.0, bright=1.0, late=0.0,
         shim = 1 + 0.9 * lfilter([0.05], [1, -0.93], r.normal(0, 1, n))
         gain[a0:a0 + n] = env * swell * long_env * np.clip(shim, 0.6, 1.4) * s.get('loud', 1.0)
         last = ends[-1][2]
-    sp = warp(sp, mouth) * colour('hum' if hum else 'open', bright)
+    sp = warp(sp, mouth)
     y = pw.synthesize(f0, np.ascontiguousarray(sp), np.ascontiguousarray(np.clip(ap, 1e-4, 1)), SR, HOP)
     g = np.interp(np.arange(len(y)) / SR * 1000 / HOP, np.arange(N), gain)
     y = y * g

@@ -475,9 +475,9 @@ export const khodynka1896: RoomScene = {
       { part: 'dance', at: [27, 1, 24], gain: 1.1, reach: 6, late: true, plays: 'rest' },
       { part: 'dance2', at: [-33, 1, 31], gain: 0.8, reach: 6, late: true, plays: 'rest' },
       /* the murmur: the wall of people at the buffets, the camp to either side */
-      { part: 'murmur', at: [0, 1.5, ZF + 9], gain: 0.75, reach: 11, plays: 'always' },
-      { part: 'murmur', at: [-34, 1.3, 16], gain: 0.5, reach: 10, plays: 'always' },
-      { part: 'murmur', at: [36, 1.3, 20], gain: 0.5, reach: 10, plays: 'always' },
+      { part: 'murmur', at: [0, 1.5, ZF + 9], gain: 0.5, reach: 11, plays: 'always' },
+      { part: 'murmur', at: [-34, 1.3, 16], gain: 0.32, reach: 10, plays: 'always' },
+      { part: 'murmur', at: [36, 1.3, 20], gain: 0.32, reach: 10, plays: 'always' },
     ],
   },
   recordings: [

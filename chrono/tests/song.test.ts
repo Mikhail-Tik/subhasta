@@ -47,7 +47,7 @@ describe('the songs of the scenes', () => {
     for (const s of sung) {
       const dir = join('docs', 'audio', s.song!.dir), f = read<SongFile>(dir, 'song.json');
       for (const p of s.song!.players) expect(f.parts[p.part], p.part).toBeTruthy();
-      const names = [...new Set(Object.values(f.parts).map((p) => p.file))], kb = names.reduce((a, n) => a + readFileSync(join(root, dir, n), 'latin1').length / 1024, 0);
+      const names = [...new Set(Object.values(f.parts).map((p) => p.file))], kb = names.reduce((a, n) => a + readFileSync(join(root, dir, n)).length / 1024, 0);
       expect(kb).toBeLessThan(3600);                      /* a song waits for «Звук», and still must come over a weak line */
       expect(f.lines.every((l) => l.when[1] > l.when[0] && l.when[1] <= f.seconds)).toBe(true);
       expect(s.sound.length).toBeGreaterThan(0);
