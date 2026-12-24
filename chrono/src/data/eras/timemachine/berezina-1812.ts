@@ -17,7 +17,7 @@
    Сдержанно: ни ран, ни тел вблизи; давка — плотная толпа и брошенные повозки, трагедия — словами очевидцев. Где именно стояли мосты,
    сколько было козел, как стояли повозки и люди — наше, с основанием в каждой записи. */
 
-import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
+import type { FabricPart, RoomScene, Sourced, SkylineItem, Wears } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
@@ -44,6 +44,8 @@ const DECK = 0.35;                        // the deck a little over the water (o
 const SPAN = 4.6;                         // between the trestles (ours: some two dozen trestles over fifty sazhens)
 /** the Russian battery's crown on the heights beyond the stream (plan № 93): its middle and the height of its ground */
 const BAT = { x: 520, z: 1090, y: 14.2 };
+/** where the eye comes down: behind the throng, a little south of the road to the bridge, so that the crowd stands between it and the deck */
+const EYE = { x: 40, z: 21 };
 const SNOW = 0xe9ecef, TRODDEN = 0xc9c4ba, DUNG = 0x8a7d6c;
 
 function stream(seed: number): () => number {
@@ -144,7 +146,7 @@ const THRONG: [number, number, number][] = [];
 for (let i = 0; i < 260; i++) {
   const x = 4 + Math.pow(R2(), 0.8) * 70, z = (R2() - 0.5) * (20 + x * 0.9);
   if (x < 14 && Math.abs(z - SOUTH) < 3.2) continue;          // the lane to the deck
-  if (Math.hypot(x - 9, z - 13) < 4.5) continue;                  // where the eye comes down
+  if (Math.hypot(x - EYE.x, z - EYE.z) < 3.5) continue;          // where the eye comes down
   THRONG.push([Math.round(x * 100) / 100, Math.round(z * 100) / 100, Math.round(facing([x, z], [0, SOUTH]) + (R2() - 0.5) * 50)]);
 }
 const SITTING: [number, number, number][] = [];
@@ -161,9 +163,26 @@ for (let i = 0; i < 14; i++) {
 const WAGONS: [number, number, number][] = Array.from({ length: 36 }, () => {
   const x = 16 + R2() * 90, z = -60 + R2() * 110;
   return [Math.round(x * 10) / 10, Math.round(z * 10) / 10, Math.round(facing([x, z], [0, SOUTH]) + (R2() - 0.5) * 60)] as [number, number, number];
-}).filter(([x, z]) => !(x < 22 && Math.abs(z) < 6) && Math.hypot(x - 9, z - 13) > 6);
+}).filter(([x, z]) => !(x < 22 && Math.abs(z) < 6) && Math.hypot(x - EYE.x, z - EYE.z) > 6);
 const HORSES: [number, number, number][] = WAGONS.slice(0, 22).map(([x, z, t]) => [Math.round((x - Math.sin(t * D2R) * 3.2) * 10) / 10, Math.round((z - Math.cos(t * D2R) * 3.2) * 10) / 10, t]);
 
+/* the stragglers among the throng: «des spectres couverts de lambeaux, de pelisses de femmes, de morceaux de tapis, ou de sales manteaux
+   roussis et troués par les feux» (Ségur, t. II, p. 316); the crowd about them is dressed like them (throng.ts) */
+type Straggler = [number, number, 'stand' | 'walk' | 'talk' | 'carry', Wears, string];
+const STRAGGLERS: Straggler[] = [
+  [12, -4, 'walk', { coat: 'salop', color: 0x6a4a5a, hat: 'shawl', hatColor: 0x8a6a4a, hands: 'mittens', kit: 'off' }, 'Солдат в женском салопе пробирается к мосту.'],
+  [16, 6, 'stand', { coat: 'shuba', color: 0x5a4632, fur: 0x3a2e24, hat: 'furcap', kit: 'off' }, 'Солдат в чужой шубе ждёт своей очереди.'],
+  [20, -10, 'carry', { coat: 'overcoat', color: 0x4a4440, hat: 'kerchief', hatColor: 0x7a6a5a, kit: 'off' }, 'Солдат несёт узел с добром из Москвы.'],
+  [24, 3, 'talk', { coat: 'overcoat', color: 0x3e3a36, hat: 'forage', kit: 'off', bound: ['head'] }, 'Раненый спрашивает, пропустят ли его на мост.'],
+  [27, 12, 'stand', { coat: 'tulup', color: 0x8a7458, hat: 'bare', hands: 'mittens', kit: 'off' }, 'Солдат в крестьянском тулупе греет руки дыханием.'],
+  [30, -2, 'walk', { coat: 'shuba', color: 0x4a3a2c, fur: 0x2e2620, hat: 'shawl', hatColor: 0x5a4a5a, kit: 'off' }, 'Солдат в шубе протискивается между повозками.'],
+  [33, 8, 'stand', { coat: 'overcoat', color: 0x5a5048, hat: 'furcap', hands: 'mittens', kit: 'off' }, 'Солдат смотрит на высоты, откуда летят ядра.'],
+  [18, 15, 'talk', { coat: 'salop', color: 0x4a5a6a, hat: 'kerchief', hatColor: 0xa08a6a, kit: 'off' }, 'Двое уговаривают третьего идти к мосту.'],
+  [36, -12, 'stand', { coat: 'overcoat', color: 0x46403a, hat: 'forage', kit: 'off', bound: ['arm'] }, 'Раненый с подвязанной рукой ждёт у повозки.'],
+  [44, 2, 'walk', { coat: 'tulup', color: 0x7a6650, hat: 'furcap', kit: 'off' }, 'Солдат идёт от костра к мосту.'],
+  [48, 14, 'stand', { coat: 'shuba', color: 0x5e4a36, fur: 0x3a3028, hat: 'shawl', hatColor: 0x6a5a4a, kit: 'off' }, 'Отставший стоит, закутавшись в чужую шубу.'],
+  [52, -6, 'carry', { coat: 'overcoat', color: 0x4e4842, hat: 'bare', hands: 'mittens', kit: 'off' }, 'Солдат несёт охапку досок от разобранной избы.'],
+];
 /* the pontonniers at the bridge for the wagons: in the water by the trestles of its first bays */
 const BOX_BANK = { x: 3.6, z: SOUTH - 3.4, h: 0.62 };    // a tool box of the pontonniers by the bridge's head: the things on its lid
 const PONTONNIERS: [number, number, number][] = [
@@ -216,11 +235,11 @@ export const berezina1812: RoomScene = {
   spaces: [
     { id: 'bank', name: 'У моста для обозов', kind: 'yard', bounds: [-70, 90, -70, 70], ceiling: 40,
       blocks: [[-70, 1.2, -70, SOUTH - 2.2], [-70, 1.2, SOUTH + 2.2, 70], [BOX_BANK.x - 0.5, BOX_BANK.x + 0.5, BOX_BANK.z - 0.4, BOX_BANK.z + 0.4]],
-      eye: [9, 1.7, 13], aim: [-60, 0.5, -150], fov: 58, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
+      eye: [EYE.x, 1.7, EYE.z], aim: [-50, 0.4, -46], fov: 56, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
     /* the Russian side: Vlastov's battery on the heights beyond the stream, its guns laid on the bridge */
     { id: 'battery', name: 'Батарея Властова', kind: 'yard', bounds: [BAT.x - 34, BAT.x + 34, BAT.z - 22, BAT.z + 22], ceiling: 40, floor: BAT.y,
       blocks: [[BOX.x - 0.55, BOX.x + 0.55, BOX.z - 0.4, BOX.z + 0.4]],
-      eye: [BAT.x + 6, BAT.y + 1.7, BAT.z + 7], aim: [BAT.x - 60, BAT.y - 4, BAT.z - 140], fov: 52, doors: [{ to: 'bank', at: [BAT.x + 30, BAT.z + 18], label: 'К мосту под Студянкой' }] },
+      eye: [BAT.x + 9, BAT.y + 1.7, BAT.z + 6], aim: [BAT.x - 61, BAT.y - 4, BAT.z - 150], fov: 50, doors: [{ to: 'bank', at: [BAT.x + 30, BAT.z + 18], label: 'К мосту под Студянкой' }] },
   ],
   fabric: {
     parts: fabric,
@@ -410,11 +429,11 @@ export const berezina1812: RoomScene = {
       note: yes('Березина у Студянки: шире пятидесяти сажен, по ней идёт лёд.', BGD('254, 264–265')) },
   ],
   groves: [
-    { tree: 'pine', area: { bounds: [-1400, -420, -1200, 1400], count: 170, seed: 61 }, height: 22,
+    { tree: 'pine', area: { bounds: [-1100, -380, -1200, 1400], count: 420, seed: 61 }, height: 22,
       note: once('Лес на правом берегу, через который идёт дорога на Зембин.', 'Лес показан на плане № 93; деревья и места наши.', PLAN()) },
     { tree: 'birch', area: { bounds: [-400, -200, -900, 900], count: 60, seed: 63 }, height: 14,
       note: ours('Берёзы на краю болота правого берега.', 'Наше допущение; берёза у переправы есть на акварели Х. фон Мартенса.', MARTENS()) },
-    { tree: 'spruce', area: { bounds: [420, 1400, -1400, 500], count: 140, seed: 67 }, height: 20,
+    { tree: 'spruce', area: { bounds: [420, 1400, -1400, 600], count: 260, seed: 67 }, height: 20,
       note: once('Лес за высотами левого берега.', 'Лес показан на плане № 93; деревья и места наши.', PLAN()) },
     { tree: 'birch', area: { bounds: [40, 70, 18, 60], count: 3, seed: 69 }, height: 12,
       note: ours('Берёзы у въезда на мост.', 'Берёза у переправы — на акварели Х. фон Мартенса (28 ноября 1812 года); её место наше.', MARTENS()) },
@@ -438,7 +457,7 @@ export const berezina1812: RoomScene = {
       note: ours('Ящики: инструмент понтонёров у моста, заряды за русскими орудиями.', 'Наше допущение; ящики с инструментом и гвоздями — Сегюр, t. II, p. 321.', SEG('321')) },
     { kind: 'cannon', at: GUNS.map(([x, z, t]): [number, number, number, number] => [x, z, t, BAT.y]),
       note: yes('Двенадцать орудий Властова.', MD('174')) },
-    { kind: 'horse', at: GUNS.filter((_, i) => i % 3 === 0).map(([x, z, t]): [number, number, number, number] => [x + 1.5, z + 9, t + 180, BAT.y]),
+    { kind: 'horse', at: GUNS.filter((_, i) => i % 3 === 0).map(([x, z, t]): [number, number, number, number] => [x + 1.5, z + 16, t + 180, BAT.y]),
       note: ours('Упряжки за орудиями.', 'Наше допущение: орудия подвезли (Михайловский-Данилевский, ч. 4, с. 174); лошади и их места наши.') },
     { kind: 'cannon', at: [[150, -10, 180, 8], [162, -4, 182, 8.5], [174, 2, 178, 9], [186, 8, 184, 9]],
       note: once('Батареи Виктора на высотах у Студянки.', 'Виктор отстреливался «из батарей» (Михайловский-Данилевский, ч. 4, с. 175); их места на высоте наши.', MD('175')) },
@@ -446,7 +465,7 @@ export const berezina1812: RoomScene = {
       note: once('Корпус Виктора перед Студянкой.', 'Виктор «отвел войска назад и поставил их в полукружие, имея мосты в своем тылу» — Михайловский-Данилевский, ч. 4, с. 175; строй и места по плану № 93, упрощённо.', MD('175'), PLAN()) },
     { kind: 'stander', at: LINES_RU.map(([x, z, t]): [number, number, number, number] => [x, z, t, 9]),
       note: once('Войска Властова и Берга за ручьём.', 'Михайловский-Данилевский, ч. 4, с. 174–175; строй и места по плану № 93, упрощённо.', MD('174–175'), PLAN()) },
-    { kind: 'woodpile', at: [[6.5, SOUTH - 9, 90], [8.2, SOUTH + 9.5, 0]],
+    { kind: 'woodpile', at: [[6.5, SOUTH - 9, 90], [6.8, SOUTH + 8.6, 90]],
       note: once('Брёвна и доски для починки моста.', 'Козлы строили из брёвен польских изб — Сегюр, t. II, p. 321; штабель и его место наши.', SEG('321')) },
   ],
   smoke: [
@@ -468,6 +487,13 @@ export const berezina1812: RoomScene = {
       note: once(i % 2 ? 'Караульный не пускает на мост мимо очереди.' : 'Караульный держит проход к настилу.',
         FIGURE + 'У входа на мосты толпу сдерживали караулы и понтонёры — Сегюр, t. II, p. 340, перевод редакции. Мундиров линейной пехоты у фигур пока нет: караул одет как гренадеры гвардии.', SEG('340')),
     })),
+    ...STRAGGLERS.map(([x, z, pose, wears, who], i) => ({
+      id: `straggler-${i + 1}`, space: 'bank', dress: (i % 3 === 1 ? 'fr-guard-chasseur' : 'fr-guard-grenadier') as 'fr-guard-chasseur' | 'fr-guard-grenadier', pose,
+      at: [x, z] as [number, number], ...(pose === 'walk' ? { path: [[Math.max(6, x - 14), z * 0.4]] as [number, number][] } : {}),
+      turn: facing([x, z], [0, SOUTH]), height: 1.66 + (i % 4) * 0.04, wears,
+      note: once(who, FIGURE + 'Отставшие шли к мостам «в лохмотьях, в женских шубах, в кусках ковров, в грязных прожжённых шинелях» — Сегюр, t. II, p. 316, перевод редакции; толпа у моста — Богданович, т. 3, с. 270. Кто во что одет и чем занят — наше.',
+        SEG('316'), BGD('270')),
+    })),
     /* the Russian battery: Vlastov with his glass, an officer, a gunner at each gun */
     { id: 'vlastov', space: 'battery', dress: 'general-1812', pose: 'stand', at: [BOX.x + 1.6, BOX.z - 1.2], turn: facing([BOX.x + 1.6, BOX.z - 1.2], [0, SOUTH]), height: 1.74,
       note: once('Генерал Властов смотрит, куда ложатся ядра.', FIGURE + 'Властов вёл авангард Витгенштейна и сам поставил орудия против правого фланга Виктора — Михайловский-Данилевский, ч. 4, с. 173–174; где он стоял, не записано. Генеральский мундир — по листу Висковатова (ч. 10, рис. 1307).',
@@ -483,7 +509,7 @@ export const berezina1812: RoomScene = {
           at('viskovatov-16', 'с. 19; рис. 2189 «Канонир Гвардейской Конной Артиллерии, 1812–1814»'), MD('174')) };
     }),
   ],
-  weather: { cover: 0.88, wind: { k: 0.45 }, snow: true,
+  weather: { cover: 0.97, haze: 0.18, wind: { k: 0.45 }, snow: true,
     note: once('Серый день, лежит снег, по реке идёт лёд.',
       'Снег и лёд — на акварели Х. фон Мартенса, датированной 28 ноября 1812 года; мороз с 12 (24) ноября — Богданович, т. 3, с. 254. Облачность и сила ветра — наши.',
       MARTENS(), BGD('254')) },
