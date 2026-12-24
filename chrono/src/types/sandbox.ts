@@ -29,7 +29,9 @@
    material (`books`) and a stack of books carried in both hands (`holds: 'books'`), for the Reading Room of the British Museum;
    additive. Schema 2.18 (23 Dec 2026, approved by the project's author the same day): the weather of the scene's day (`weather`: how much
    of the sky is clouded, what falls, mist, the wind, whether snow lies, and the line that says what it rests on) and the sound of rain
-   (`rain`); additive — a scene of 2.17 is read as before (ROOM_SCHEMA_READS) and has no weather of its own. A module
+   (`rain`); additive — a scene of 2.17 is read as before (ROOM_SCHEMA_READS) and has no weather of its own. Schema 2.20
+   (24 Dec 2026, S-2; 2.19 is lane H's): a mill's looms, gas, beds and peat (`Clutter`), a room's lamplight (`RoomSpace.lamps`), a hall whose
+   work stops by a thing's action (`RoomScene.halt`), the sounds of looms and of a clapper; additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -41,9 +43,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.18' as const;
-/** The versions the engine reads as they stand: 2.18 only adds to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.20' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes) and 2.20 only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -81,6 +83,9 @@ export interface RoomSpace {
   eye: [number, number, number];
   aim: [number, number, number];
   fov: number;
+  /** 2.20: the lamplight of an interior after dark (gas, kerosene, candles): its colour, how much it adds to the room's light (0..1), and
+   *  up to three places it comes from, metres of the scene */
+  lamps?: { color: number; level: number; at: [number, number, number][] };
   /** doors to other spaces: where one stands to pass, and which space it opens */
   doors: { to: Id; at: [number, number]; label: string }[];
 }
@@ -144,7 +149,9 @@ export interface SameTime {
 
 /** A layer of the scene's sound: procedural, labelled as a reconstruction unless a source describes it. */
 export interface SoundLayer {
-  id: 'fire' | 'quill' | 'wind' | 'clock' | 'glass' | 'bells' | 'steps' | 'crowd' | 'water' | 'bellows' | 'rain';
+  id: 'fire' | 'quill' | 'wind' | 'clock' | 'glass' | 'bells' | 'steps' | 'crowd' | 'water' | 'bellows' | 'rain'
+    /* 2.20: a weaving hall at work (it falls silent when the work stops), a watchman's wooden clapper */
+    | 'looms' | 'clapper';
   space: Id | '*';
   gain: number;
   note: Sourced;
@@ -316,7 +323,10 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   /* 2.16: a seated and a standing person of a crowd (still, no face; the coat's colour by its place), and an electric chandelier.
      Their hair and headwear (bare head, peaked cap, papakha, headscarf) are of the early 20th century: a crowd of another age needs
      its own kind */
-  | 'sitter' | 'stander' | 'chandelier';
+  | 'sitter' | 'stander' | 'chandelier'
+  /* 2.20: a cotton mill and its barrack (field3d/room/mill.ts): a power loom at work under its line shaft, a gas pendant with two flat
+     flames (lit after dark; its burners' level is the thing's y), a family's plank bed, a stack of peat under snow, a kerosene lamp on a wall */
+  | 'loom' | 'gas-jet' | 'bunk' | 'peat' | 'wall-lamp';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */
@@ -628,6 +638,9 @@ export interface RoomScene {
   people?: Figure[];
   /** 2.5: distant mountains or a skyline at their true bearing */
   skyline?: Skyline[];
+  /** 2.20: the thing by which the work of a hall stops (its action in state 1): the looms of that space stand, its lamps go out, it falls
+   *  silent; back in state 0 the work goes on */
+  halt?: { item: Id; space: Id };
   /** 2.5: what a window shows: the view painted on the panes' texture */
   view?: 'city' | 'steppe' | 'mountains' | 'garden' | 'river' | 'street';
   /** 2.6: rivers, canals, ponds */

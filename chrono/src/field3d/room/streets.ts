@@ -8,7 +8,7 @@
 
 import * as THREE from 'three';
 import { horseGeometry, horseMaterial } from './horse';
-import type { Clutter, Material, Road, Scatter } from '../../types/sandbox';
+import type { Clutter, Material, Road, RoomSpace, Scatter } from '../../types/sandbox';
 import { Kit } from './props';
 import { MATERIALS, boxUv } from './fabric';
 import { TILE, RELIEF } from './textures';
@@ -16,6 +16,7 @@ import { requestSurface, texturesOf } from './surfaces';
 import { TRODDEN_GLSL } from './land';
 import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
 import type { OutdoorLight } from './nature';
+import { bunkGeometry, gasJetGeometry, inHall, loomGeometry, loomMaterial, peatGeometry, wallLampGeometry } from './mill';
 
 type V3 = [number, number, number];
 const COATS = [0x7a4628, 0x4e2e1c, 0x8c4f2a, 0x2a221e, 0xa9a49b, 0x9c8158, 0x6a3c22];
@@ -510,6 +511,8 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
     k.flat(w * 1.6, L, 0xb19a5c, [0, 0.02, 0]);
     return k.done();
   },
+  /* 2.20: a mill's hall and its barrack (mill.ts) */
+  loom: loomGeometry, 'gas-jet': gasJetGeometry, bunk: bunkGeometry, peat: peatGeometry, 'wall-lamp': wallLampGeometry,
 };
 /** where a flame starts (its tongue wavers above), by kind; the lantern's pane and a bivouac fire's embers only glow */
 const FLAME_BASE: Partial<Record<Clutter, number>> = { torch: 2.16 };
@@ -522,11 +525,13 @@ export interface BuiltClutter {
   animated: boolean;
   light(l: OutdoorLight): void;
   update(t: number): void;
+  /** 2.20: the hall's work stops (or goes on): its machines stand, its lamps are out */
+  halt(on: boolean): void;
   dispose(): void;
 }
 
 /** One instanced draw a kind: each entry of `at` an instance ([x, z, turn°, y]), at its scale, its wood a shade lighter or darker. */
-export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
+export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter | null {
   const byKind = new Map<Thing, { at: [number, number, number?, number?]; scale: number }[]>();
   for (const s of scatter) {
     if (s.kind === 'sitter' || s.kind === 'stander') continue;
@@ -537,24 +542,26 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
   if (![...byKind.values()].some((l) => l.length)) return null;
   const group = new THREE.Group();
   group.name = 'Улица';
-  const uT = { value: 0 }, uNight = { value: 0 };
+  const uT = { value: 0 }, uNight = { value: 0 }, uRun = { value: 0 }, uHalt = { value: 0 };
+  /* the hall's clock: the seconds the machines have run; it stands while the work stands */
+  let halted = false, lastT = -1;
   const meshes: THREE.InstancedMesh[] = [];
   let triangles = 0, animated = false;
   for (const [kind, list] of byKind) {
     if (!list.length) continue;
     const geometry = CLUTTER[kind]();
-    const glows = kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier', horse = kind === 'horse';
-    animated ||= glows || horse;
-    const material = horse ? horseMaterial(uT) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
+    const glows = kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier' || kind === 'gas-jet' || kind === 'wall-lamp', horse = kind === 'horse', loom = kind === 'loom';
+    animated ||= glows || horse || loom;
+    const material = horse ? horseMaterial(uT) : loom ? loomMaterial(uRun) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.3 });
     if (glows) {
       /* a lantern's pane lights at dusk; a torch burns by day and night, its tongue wavering, each on its own beat */
-      const own = { uFlame: { value: FLAME_BASE[kind] ?? -1 }, uTorch: { value: kind === 'lantern' || kind === 'chandelier' ? 0 : 1 }, uSteady: { value: kind === 'chandelier' ? 1 : 0 } };
+      const own = { uFlame: { value: FLAME_BASE[kind] ?? -1 }, uTorch: { value: kind === 'lantern' || kind === 'chandelier' || kind === 'gas-jet' || kind === 'wall-lamp' ? 0 : 1 }, uSteady: { value: kind === 'chandelier' || kind === 'wall-lamp' ? 1 : 0 } };
       material.onBeforeCompile = (shader) => {
-        Object.assign(shader.uniforms, own, { uT, uNight });
+        Object.assign(shader.uniforms, own, { uT, uNight, uHalt });
         shader.vertexShader = shader.vertexShader
-          .replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vGlow;\nvarying float vFlick;\nuniform float uT, uFlame, uSteady;')
+          .replace('#include <common>', '#include <common>\nattribute float glow;\nattribute float inHall;\nvarying float vGlow;\nvarying float vFlick;\nuniform float uT, uFlame, uSteady, uHalt;')
           .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
-            vGlow = glow;
+            vGlow = glow * (1. - inHall * uHalt);
             float ph = dot(instanceMatrix[3].xz, vec2(1.7, 2.3));
             float ft = uT + ph;
             vFlick = mix(.82 + .1 * sin(ft * 9.1) * sin(ft * 3.7 + 1.) + .08 * sin(ft * 23.3) * sin(ft * 5.9), .95, uSteady);
@@ -572,6 +579,7 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
       };
       material.customProgramCacheKey = () => 'room-clutter-glow';
     }
+    if (glows) geometry.setAttribute('inHall', new THREE.InstancedBufferAttribute(new Float32Array(list.map(({ at }) => (hall && inHall(hall, at[0], at[3] ?? 0, at[1]) ? 1 : 0))), 1));
     const mesh = new THREE.InstancedMesh(geometry, material, list.length);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
     list.forEach(({ at, scale }, i) => {
@@ -594,7 +602,8 @@ export function buildClutter(scatter: Scatter[]): BuiltClutter | null {
   return {
     group, draws: meshes.length, triangles, animated,
     light(l) { uNight.value = 1 - THREE.MathUtils.smoothstep(l.day, 0.15, 0.6); },
-    update(t) { uT.value = t; },
+    update(t) { uT.value = t; if (!halted && lastT >= 0) uRun.value += Math.max(0, Math.min(1, t - lastT)); lastT = t; },
+    halt(on) { halted = on; uHalt.value = on ? 1 : 0; },
     dispose() {
       group.removeFromParent();
       for (const mesh of meshes) { mesh.geometry.dispose(); (mesh.material as THREE.Material).dispose(); mesh.dispose(); }

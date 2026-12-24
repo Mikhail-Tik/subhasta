@@ -133,11 +133,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const fire = new THREE.PointLight(0xff7a2e, 0, 9, 1.6);
   /* a candle or a lamp set alight lights its corner; the hand's light is the thing-in-hand's own studio */
   const lamp = new THREE.PointLight(0xffb066, 0, 5, 1.8);
+  /* 2.20: the lamps of an interior after dark (RoomSpace.lamps): up to three lights, only in a scene that has them */
+  const gas = data.spaces.some((s) => s.lamps) ? [0, 1, 2].map(() => new THREE.PointLight(0xffc070, 0, 13, 1.5)) : [];
   const handLight = new THREE.DirectionalLight(0xfff4e6, 0);
   const handRim = new THREE.DirectionalLight(0xbcd0ff, 0);
   /* the hand's studio also lights the second pass (layer 1), where only the thing in hand is drawn */
   handLight.layers.enable(1); handRim.layers.enable(1); hemi.layers.enable(1);
-  scene.add(hemi, sun, sun.target, fire, lamp, handLight, handLight.target, handRim, handRim.target);
+  scene.add(hemi, sun, sun.target, fire, lamp, ...gas, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
   const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
@@ -150,7 +152,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const shadeCentre = shade ? shade.getCenter(new THREE.Vector3()) : new THREE.Vector3();
   const airScale = THREE.MathUtils.clamp(reach / 80, 1, 2.2);
   /* the exposure of the hour (shared/daylight.ts eye) */
-  let groundNear = 0.05, opened = 1;
+  let groundNear = 0.05, opened = 1, halted = false;
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
@@ -294,6 +296,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /** how light the hour is on what falls, 0 night … 1 day */
   let daylight = 1;
   function light() {
+    if (isHalted() !== halted) { halted = !halted; outdoors?.halt(halted); }
     const hour = state.hour ?? data.hour;
     const { dir, altitude } = sunLocal(data.date, hour, data.lat);
     /* the scene's axes turned from true north: a bearing β in the world is β − north in the scene */
@@ -333,9 +336,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       sun.intensity = altitude > -1 ? l.sun * weather.sun : 0;
       hemi.color.set(0xdde5ec); hemi.groundColor.copy(floorLight); hemi.intensity = l.ambient * weather.window;
       scene.environmentIntensity = 0.28; opened = 1;
+      /* 2.20: after dark a room with lamps of its own takes their colour; put out, it keeps only what the night lets in */
+      const at = spaceOf(state.space), lamps = at.lamps, out = isHalted() && data.halt!.space === at.id, k = lamps && !out ? 1 - THREE.MathUtils.smoothstep(l.window, 0.2, 0.8) : 0;
+      if (lamps) { hemi.color.lerp(new THREE.Color(lamps.color), 0.75 * k); hemi.intensity = hemi.intensity * (out ? 0.7 : 1) + 0.55 * lamps.level * k; }
+      gas.forEach((g, i) => { const p = lamps?.at[i]; g.intensity = p ? 9 * lamps!.level * k : 0; if (p) { g.position.set(...p); g.color.set(lamps!.color); } });
     } else {
       sun.color.copy(air.sun); hemi.color.copy(frostShade(air.sky, top, weather.blue)); hemi.groundColor.copy(air.ground);
-      sun.intensity = hemi.intensity = 1;
+      sun.intensity = hemi.intensity = 1; for (const g of gas) g.intensity = 0;
       scene.environmentIntensity = air.shine; opened = air.eye;
     }
     sun.shadow.camera.updateProjectionMatrix();
@@ -349,6 +356,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     for (const item of data.items) if ((item.shape === 'furnace' || item.shape === 'hearth' || item.shape === 'altar' || item.shape === 'tar-campfire') && (state.acts[item.id] ?? 0) > 0) on = 1;
     return on;
   }
+  /** 2.20: whether the hall's work stands: the thing that stops it is in state 1 */
+  const isHalted = () => !!data.halt && (state.acts[data.halt.item] ?? 0) === 1;
   /** the first candle or lamp set alight, if any */
   const litLamp = () => data.items.find((i) => (i.shape === 'candle' || i.shape === 'lamp') && (state.acts[i.id] ?? 0) > 0);
   function applyThings() {
@@ -452,7 +461,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       if (holding) { holding = ''; putBack(); }
       eye.enter(boundsOf(s.id), v3(s.eye), v3(s.aim), s.fov);
     }
-    if (hourChanged || spaceChanged) light();
+    if (hourChanged || spaceChanged || isHalted() !== halted) light();
     applyThings();
     peer();
     ui.show(state, holding, inHand);
@@ -720,7 +729,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     const lit = fireLevel(), f = lit * flicker(seconds);
     fire.intensity = 14 * f;
     data.items.forEach((item, i) => {
-      const own = (state.acts[item.id] ?? 0) > 0;
+      /* 2.20: the lamp by which a hall's work stops burns until it is put out */
+      const own = item.id === data.halt?.item ? !halted : (state.acts[item.id] ?? 0) > 0;
       const flame = item.shape === 'candle' || item.shape === 'lamp' || item.shape === 'altar' || item.shape === 'samovar' || item.shape === 'tar-campfire';
       glowOf.get(item.id)!.value = own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
     });
@@ -778,7 +788,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     falls?.update(camera.position, seconds, daylight);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');
     if (resolution.sample(dt * 1000)) resize();
-    if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds });
+    if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds, halted });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
     const outdoorsLive = outdoors?.update(seconds, camera.position) ?? false;
