@@ -18,7 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
-- **v277 2026-12-24 (A-34, полоса A): одно правило подписей на листах планов сражений** (`4736c549`, docs `0aee86b1`)
+- **v278 2026-12-24 (A-34, полоса A): одно правило подписей на листах планов сражений** (`4736c549`, docs `0aee86b1`)
   подписи мест и частей не ложатся на подписи, флажки ставок, части и значки мест, не выходят за край листа; Малоярославец, Бородино, Смоленск проверены. Ров на Красной площади в 1812 г. не строится: засыпан с 1801 г. (Бартенев 1912, с. 81).
 - **v279 (24 Dec 2026): ChronoGlobe — no gold points through bare walls; a name on the haze while a scene is built; fields' shaders made once (board F-41, D-58, D-59, lane «Скорость и код», Claude).** Code `154b6652`, `ea917480`, `155bf3f4`; docs `321269d7`, `e9c74331`, `295f9699`.
   F-41: a thing of another space shows its point only when the line of sight passes the door's marks on both sides (`room/sightline.ts`, wired into `project()`); Fili's and Kutuzov's izbas no longer show points on bare logs. D-58: on a first load at a scene's address (up to ~30 s without a GPU) the page's haze and the scene's own haze carry the scene's name, year and opening words (`core/opening.ts`), the rule between them breathing. D-59: a field draws into the post pass's target, so its warm-up now compiles into that target (`Post.warm`); Borodino 56 → 39 programs, longest frame of our code on entry Borodino 1.99 → 0.88 s, Moscow 1812 2.13 → 1.68 s.
