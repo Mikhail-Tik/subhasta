@@ -466,6 +466,16 @@
   "host": "facsimile"
  },
  {
+  "id": "lisiansky-voyage-1814",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ю. Ф. Лисянский (Urey Lisiansky), командир шлюпа «Нева»",
+  "title": "A Voyage Round the World, in the Years 1803, 4, 5, & 6; Performed… in the Ship Neva. London: J. Booth; Longman, Hurst, Rees, Orme, & Brown, 1814",
+  "year": 1814,
+  "url": "https://archive.org/details/india.history.resource.18198",
+  "host": "facsimile",
+  "note": "английское издание самого Лисянского; страницы сверены по изображениям листов n197 и n314"
+ },
+ {
   "id": "londonderry-narrative-1830",
   "sourceType": "memoir",
   "authorOrInstitution": "Ч. Стюарт, маркиз Лондондерри (Charles William Vane), британский генерал",
