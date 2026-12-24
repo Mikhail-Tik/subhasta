@@ -228,6 +228,11 @@ describe('people and the air of a 1:1 scene (schema 2.5)', async () => {
         const asks = (step: (typeof q.steps)[number]): string => ('item' in step.need ? step.need.item : 'looked' in step.need ? step.need.looked : '');
         /* the scene's own investigation leads into this house (the garret over the Sennaya): it is asked here too */
         if (scene.quest.steps.some((step) => things.includes(asks(step)))) continue;
+        /* a room of one great house (the pavilion of the Tauride palace) may go on with the investigation that leads through its other rooms */
+        if (!s.about.quest) {
+          const inside = new Set(scene.quest.steps.map((step) => scene.spaces.find((x) => x.id === scene.items.find((i) => i.id === asks(step))?.space)).filter((x) => x?.kind === 'interior'));
+          expect(inside.size, s.id).toBeGreaterThanOrEqual(2); continue;
+        }
         expect(q, s.id).not.toBe(scene.quest);
         for (const step of q.steps) {
           const id = asks(step);

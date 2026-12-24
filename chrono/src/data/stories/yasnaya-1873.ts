@@ -1,4 +1,4 @@
-/* data/stories/yasnaya-1873.ts — a small story of the study at Yasnaya Polyana, 23 September (5 October) 1873: Kramskoy paints, Tolstoy sits (BOARD H-35; core/stories.ts lays it on the figures).
+/* data/stories/yasnaya-1873.ts — small stories of Yasnaya Polyana, 23 September (5 October) 1873: Kramskoy paints, Tolstoy sits; the talk by the woodshed (BOARD H-35; core/stories.ts lays them on the figures).
 
    What was read, in the text of the archive.org copy: Переписка И. Н. Крамского, т. 1 (М., 1953): № 53, 5 сентября 1873 года (с. 66–67, how he won the consent to a portrait), № 55, 15 сентября (с. 68–69, the two portraits at once).
    Both letters are older than the day of the scene: his own words stand here as what he remembers at work, and the story says so. In which room he painted is not known. */
@@ -21,6 +21,19 @@ const study: Tales = { stories: [
         { t: 24, does: { act: 'look-out', with: 'kramskoy', note: ours('Замер: его просят посидеть так ещё минуту.', HERE, PSS) } },
         { t: 50, does: 0 },
         { t: 74, does: { act: 'look-out', with: 'kramskoy', goal: 'Скорее кончить начатый роман.', note: ours('Снова поднял голову от листа.', 'Он «скорее кончает начатый роман» — ПСС, т. 62, с. 48; жест — наш.', PSS) } }] },
+    } },
+  { id: 'woodshed', round: 92,
+    tells: once('У этого сарая Крамской в первый день застал за колкой дров самого Толстого. Работник рассказывает об этом второй раз за утро.', 'Крамской и Толстой у сарая 5 сентября 1873 года — Гусев, 1963, с. 148; рассказ работника — наш.', at('gusev63', 'с. 148', 'S')),
+    cast: {
+      woodcutter: { steps: [
+        { t: 0, does: 0 },
+        { t: 24, face: 'carrier', does: { act: 'talk', with: 'carrier', goal: 'Рассказать, как граф колол дрова при госте.', note: ours('Опустил топор и рассказывает.', HERE, at('gusev63', 'с. 148', 'S')) } },
+        { t: 50, does: { act: 'point', at: [-46, -8], note: ours('Показывает: вот здесь и стоял.', HERE, at('gusev63', 'с. 148', 'S')) } },
+        { t: 66, does: 0 }] },
+      carrier: { at: [-42.4, -2.4], steps: [
+        { t: 0, face: 'woodcutter', does: { act: 'wait', with: 'woodcutter', note: ours('Ждёт, пока наколют на охапку.', HERE, at('gusev63', 'с. 148', 'S')) } },
+        { t: 20, by: [[-44.4, -3.2]], face: 'woodcutter', does: { act: 'listen', with: 'woodcutter', note: ours('Слушает и смеётся.', HERE, at('gusev63', 'с. 148', 'S')) } },
+        { t: 70, by: [[-42.4, -2.4]], face: [-25.5, 6.2], does: { act: 'look-out', at: [-25.5, 6.2], note: ours('Смотрит на окна кабинета: пишут.', HERE, at('gusev63', 'с. 148', 'S')) } }] },
     } },
 ] };
 

@@ -28,6 +28,20 @@ const house: Tales = { stories: [
         { t: 56, does: { act: 'look-out', with: 'nanny', note: ours('Подняла глаза на няню: что там?', HERE, PUSHCHIN('95')) } },
         { t: 74, does: 0 }] },
     } },
+  { id: 'firewood', round: 88,
+    tells: ours('Дворовый носит дрова к печам: так велела няня. Кучер подошёл поговорить, на дороге всё равно никого.', 'О печах, которые велела топить няня, — Пущин, с. 96, январь 1825 года; разговор и этот день — наши.', PUSHCHIN('96')),
+    cast: {
+      stoker: { at: [5.2, 8.4], steps: [
+        { t: 0, does: 0 },
+        { t: 14, by: [[4.6, 10.6]], face: 'coachman', does: { act: 'talk', with: 'coachman', goal: 'Натаскать дров до темноты.', note: ours('Жалуется: печей много, а он один.', HERE, PUSHCHIN('96')) } },
+        { t: 44, does: { act: 'listen', with: 'coachman', note: ours('Слушает и переминается: руки заняты.', HERE, PUSHCHIN('96')) } },
+        { t: 62, by: [[5.2, 8.4]], does: 0 }] },
+      coachman: { at: [-1.6, 15.2], steps: [
+        { t: 0, does: { act: 'look-out', at: [0, 39], note: ours('Смотрит на дорогу: не едет ли кто.', HERE, at('pss13', 'т. 13, № 115, с. 121')) } },
+        { t: 8, by: [[1.6, 13.4], [3.4, 11.8]], face: 'stoker', does: { act: 'listen', with: 'stoker', note: ours('Слушает и кивает.', HERE, PUSHCHIN('96')) } },
+        { t: 44, does: { act: 'talk', with: 'stoker', note: ours('Отвечает своё: по такой грязи и лошадей не запряжёшь.', HERE, at('pss13', 'т. 13, № 115, с. 121')) } },
+        { t: 64, by: [[1.6, 13.4], [-1.6, 15.2]], face: [0, 39], does: 0 }] },
+    } },
 ] };
 
 export const STORIES: Readonly<Record<string, Tales>> = { 'pushkin-mikhailovskoe-1825': house };
