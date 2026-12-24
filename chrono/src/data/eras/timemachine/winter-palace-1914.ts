@@ -46,6 +46,10 @@ const hash1 = (x: number): number => { const s = Math.sin(x * 12.9898) * 43758.5
 const r2 = (v: number) => Math.round(v * 100) / 100;
 /** the turn (degrees) that faces a thing standing at `from` towards `to`: its front is −z before the turn */
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
+/* R-20: the bearer on the square holds the church banner: its staff stands before him, 0.19 m out, where the hands of `hold` close (acts.ts) */
+const KHORUGV: [number, number] = [-6, 37.4], KHORUGV_TURN = -10;
+const BEARER = (p: [number, number], turn: number, y = 0): [number, number, number] =>
+  [Math.round((p[0] - Math.sin((turn * Math.PI) / 180) * 0.19) * 1000) / 1000, y, Math.round((p[1] - Math.cos((turn * Math.PI) / 180) * 0.19) * 1000) / 1000];
 
 /** a wall along x at z, from x0 to x1, its foot at y0, with tall windows and a row of small ones over them every `bay` metres */
 function windowWallX(z: number, x0: number, x1: number, y0: number, height: number, thick: number, bay: number, ww: number,
@@ -364,7 +368,7 @@ export const winterPalace1914: RoomScene = {
       action: { verb: 'Открыть крышку', done: 'Пятый час дня', states: 2 },
     },
     {
-      id: 'khorugv', name: 'Хоругвь', shape: 'banner', space: 'ploshchad', at: [-6.35, 0, 37.45], turn: 180, feel: 'cloth', lenses: ['art', 'society'],
+      id: 'khorugv', name: 'Хоругвь', shape: 'banner', space: 'ploshchad', at: BEARER(KHORUGV, KHORUGV_TURN), turn: KHORUGV_TURN + 45, feel: 'cloth', lenses: ['art', 'society'],
       caption: yes('Площадь пришла с флагами, хоругвями, иконами и портретами царя. Когда он выйдет на балкон, флаги склонятся.',
         at('paleo1921', 'т. 1, с. 46'), at('slova1914', 'с. 15')),
       detail: yes('«Когда ихъ Величества вышли на балконъ, весь народъ опустился на колѣни; національные флаги склонились и пѣніе гимна „Боже, Царя Храни“ и громовое „ура“ огласили площадь».',
@@ -497,7 +501,10 @@ export const winterPalace1914: RoomScene = {
       note: yes('Сербский посланник Сполайкович с чинами миссии. Лицо своё — записи в полосе «Портреты» нет.', at('slova1914', 'с. 11')) },
     { id: 'vasiliev', space: 'zal', dress: 'byzantine-clergy', pose: 'read', at: VAS, turn: facing(VAS, NICK), depth: -HF - 0.17, palette: [0xd8c890, 0xe8e0c8, 0xc9a24a], height: 1.74,
       note: once('Духовник их величеств о. Васильев: он прочитал манифест, теперь держит Евангелие перед царём.',
-        'Чтение манифеста — отчёт (с. 13). Кто поднёс царю Евангелие, Палеолог не называет (англ., с. 51): что это духовник, — наше. Облачение — условность фигуры; лицо своё.', at('slova1914', 'с. 13'), at('paleo1925', 'т. 1, с. 51')) },
+        'Чтение манифеста — отчёт (с. 13). Кто поднёс царю Евангелие, Палеолог не называет (англ., с. 51): что это духовник, — наше. Облачение — условность фигуры; лицо своё.', at('slova1914', 'с. 13'), at('paleo1925', 'т. 1, с. 51')),
+      does: [{ act: 'hold', holds: 'book', with: 'nicholas-ii', goal: 'Царь положит на Евангелие руку и скажет клятву.',
+        note: once('Держит раскрытое Евангелие перед царём.', 'Палеолог: царь «raised his right hand toward the gospel held out to him» (англ., т. 1, с. 51); отчёт: царь подошёл к аналою (с. 14). Кто держал Евангелие, не сказано: о. Васильев — наш; книга — общая для всех сцен.',
+          at('paleo1925', 'т. 1, с. 51'), at('slova1914', 'с. 14')) }] },
     { id: 'wp14-pop-a', space: 'zal', dress: 'byzantine-clergy', pose: 'pray', at: [HC[0] + 2.0, HC[1] - 1.1], turn: -90, depth: -HF, palette: [0xc8b880, 0xe0d8c0, 0xb8923e], height: 1.7,
       note: once('Придворное духовенство служит молебен о даровании победы.', 'Отчёт: «придворнымъ духовенствомъ… было совершено торжественное молебствіе» (с. 13). Сколько их было, не сказано; облачения наши.', at('slova1914', 'с. 13')) },
     { id: 'wp14-pop-b', space: 'zal', dress: 'byzantine-clergy', pose: 'pray', at: [HC[0] + 2.0, HC[1] + 1.2], turn: -90, depth: -HF, palette: [0xd0c088, 0xe4dcc6, 0xb8923e], height: 1.78,
@@ -518,8 +525,11 @@ export const winterPalace1914: RoomScene = {
     { id: 'wp14-lakey', space: 'balkon', dress: 'frockcoat-19c', pose: 'stand', at: [2.6, 1.6], turn: 180, depth: -HF, palette: [0x7a1c1c, 0x2a1e1a, 0xc9a24a], height: 1.82,
       note: ours('Дворцовый служитель у открытой двери балкона ждёт выхода.', 'Что их величества «изволили выйти на балконъ», — отчёт (с. 15); служитель, его ливрея и место — наши.', at('slova1914', 'с. 15')) },
     /* the square */
-    { id: 'wp14-khorugv', space: 'ploshchad', dress: 'peasant-19c', pose: 'stand', at: [-6, 37.4], turn: -10, palette: [0x6a5a46, 0xd8ccb0, 0x6a5a46], height: 1.76,
-      note: once('Хоругвеносец ждёт выхода царя.', 'Хоругви на площади — Палеолог (фр., с. 46); кто их нёс, не сказано: фигура наша.', at('paleo1921', 'т. 1, с. 46')) },
+    { id: 'wp14-khorugv', space: 'ploshchad', dress: 'peasant-19c', pose: 'stand', at: KHORUGV, turn: KHORUGV_TURN, palette: [0x6a5a46, 0xd8ccb0, 0x6a5a46], height: 1.76,
+      note: once('Хоругвеносец ждёт выхода царя.', 'Хоругви на площади — Палеолог (фр., с. 46); кто их нёс, не сказано: фигура наша.', at('paleo1921', 'т. 1, с. 46')),
+      does: [{ act: 'hold', holds: 'banner', goal: 'Ждёт выхода царя на балкон, чтобы склонить хоругвь.',
+        note: once('Держит древко хоругви обеими руками.', 'Площадь пришла «с флагами, хоругвями, иконами и портретами царя» (Палеолог, фр., т. 1, с. 46); когда царь вышел на балкон, «національные флаги склонились» (отчёт, с. 15). Кто держал эту хоругвь, не сказано: хоругвеносец наш.',
+          at('paleo1921', 'т. 1, с. 46'), at('slova1914', 'с. 15')) }] },
     { id: 'wp14-baba', space: 'ploshchad', dress: 'dress-1917', pose: 'pray', at: [-4.4, 36.6], turn: -7, palette: [0x3a3440, 0xd8cfc0, 0xa03030], height: 1.6,
       note: once('Женщина в платке крестится.', 'Иконы в толпе — Палеолог (фр., с. 46). Фигура наша.', at('paleo1921', 'т. 1, с. 46')) },
     { id: 'wp14-student', space: 'ploshchad', dress: 'suit-1917', pose: 'talk', at: [-9.2, 40.6], turn: facing([-9.2, 40.6], [-12.6, 41.4]), palette: [0x1e2a3a, 0x2a3442, 0xe4e0d4], height: 1.78, wears: { hat: 'peakcap', hatColor: 0x24405a },
@@ -528,8 +538,10 @@ export const winterPalace1914: RoomScene = {
       note: once('Рабочий в картузе.', 'Палеолог: подъём всеобщий, «в рабочих кварталах» тоже (англ., т. 1, с. 46). Фигура наша.', at('paleo1925', 'т. 1, с. 46')) },
     { id: 'wp14-zapasnoy', space: 'ploshchad', dress: 'tunic-1914', pose: 'stand', at: [3.8, 41.6], turn: 5, palette: [0x767056, 0x5a5644, 0x9a8f66], height: 1.74, years: 32, wears: { hat: 'peakcap' },
       note: ours('Солдат, призванный по мобилизации.', 'Мобилизация объявлена 18 (31) июля (Палеолог, англ., т. 1, с. 46); был ли на площади этот солдат, не сказано.', at('paleo1925', 'т. 1, с. 46')) },
-    { id: 'wp14-portret', space: 'ploshchad', dress: 'suit-1917', pose: 'carry', at: [10.4, 36.8], turn: 17, palette: [0x3a3830, 0x2c2a26, 0xe4e0d4], height: 1.7,
-      note: once('Человек несёт портрет царя.', 'Портреты царя в толпе — Палеолог (фр., с. 46). Портрет в руках передан свёртком — условность фигуры.', at('paleo1921', 'т. 1, с. 46')) },
+    { id: 'wp14-portret', space: 'ploshchad', dress: 'suit-1917', pose: 'stand', at: [10.4, 36.8], turn: 17, palette: [0x3a3830, 0x2c2a26, 0xe4e0d4], height: 1.7,
+      note: once('Человек принёс портрет царя.', 'Портреты царя в толпе — Палеолог (фр., с. 46). Рама и поясной портрет — общие для всех сцен (handthings.ts): какой портрет и в какой раме был у него, не сказано.', at('paleo1921', 'т. 1, с. 46')),
+      does: [{ act: 'hold', holds: 'portrait', goal: 'Поднять портрет, когда царь выйдет на балкон.',
+        note: once('Держит портрет царя перед собой обеими руками.', 'Палеолог: толпа на площади — «с флагами, хоругвями, иконами и портретами царя» (фр., т. 1, с. 46). Кто держал портрет и как, не сказано.', at('paleo1921', 'т. 1, с. 46')) }] },
     { id: 'wp14-chitatel', space: 'ploshchad', dress: 'suit-1917', pose: 'read', at: [-12.6, 41.4], turn: facing([-12.6, 41.4], [-9.2, 40.6]), palette: [0x4a4236, 0x2a2622, 0xd8d0c0], height: 1.68, wears: { hat: 'bowler' },
       note: ours('Читатель с газетой.', 'Фигура наша: какие газеты читали на площади, не сказано.') },
     { id: 'wp14-gorodovoy', space: 'ploshchad', dress: 'greatcoat-1917', pose: 'walk', at: [-14, 35.6], path: [[-14, 35.6], [-30, 34]], palette: [0x1a1a1c, 0x2a2a2c, 0x8a8a8a], height: 1.82,
@@ -537,7 +549,10 @@ export const winterPalace1914: RoomScene = {
     { id: 'wp14-kupchikha', space: 'ploshchad', dress: 'dress-1917', pose: 'stand', at: [1.6, 35.2], turn: 3, palette: [0x2a3a5a, 0xe8e2d4, 0x6a2a3a], height: 1.63,
       note: once('Горожанка смотрит на балкон.', 'Толпа ждёт выхода на балкон (отчёт, с. 15). Фигура наша.', at('slova1914', 'с. 15')) },
     { id: 'wp14-starik', space: 'ploshchad', dress: 'peasant-19c', pose: 'pray', at: [8.8, 44.2], turn: 12, palette: [0x8a7e66, 0x5a5048, 0x8a7e66], height: 1.68,
-      note: once('Старик молится, глядя на дворец.', 'Иконы и хоругви в толпе (Палеолог, фр., с. 46). Фигура наша.', at('paleo1921', 'т. 1, с. 46')) },
+      note: once('Старик молится, глядя на дворец.', 'Иконы и хоругви в толпе (Палеолог, фр., с. 46). Фигура наша.', at('paleo1921', 'т. 1, с. 46')),
+      does: [{ act: 'hold', holds: 'icon', for: 24, mind: 'Молится о победе, глядя на дворец.',
+        note: once('Держит образ перед грудью.', 'Иконы в толпе на площади — Палеолог (фр., т. 1, с. 46). Какой образ и чей, не сказано: образ общий для всех сцен (handthings.ts).', at('paleo1921', 'т. 1, с. 46')) },
+        { act: 'cross-self', for: 8, note: once('Крестится на дворец.', 'Иконы и хоругви в толпе (Палеолог, фр., т. 1, с. 46); когда он крестился, — наше.', at('paleo1921', 'т. 1, с. 46')) }] },
   ],
   view: 'river',
   water: [
@@ -601,6 +616,6 @@ export const winterPalace1914: RoomScene = {
     'Толпа одета так же, как ближайшие к ней живые фигуры, кто в чём стоял — наше допущение; коленопреклонённые на площади переданы сидящими фигурами, посаженными ниже. Фасон шляп императрицы, великих княжон и дам — наш, по моде тех лет.',
     'Лица Палеолога, великого князя Николая Николаевича, Сполайковича, о. Васильева и всех без имени свои, ни с кого не списаны: их записей в полосе «Портреты» пока нет. Облик царя, императрицы, великих княжон и Фредерикса — из записей likeness.ts. Великий князь был выше 1,85 м — предела фигуры.',
     'Воспоминаний Коковцова (т. II) о 20 июля 1914 года мы не нашли: в июле 1914 года он уже не был министром, и день в его книге не описан.',
-    'Хоругвь стоит на крестовине у правой руки хоругвеносца: поднять её на плечо или склонить, когда царь выйдет на балкон, фигура не умеет.',
+    'Хоругвь держит хоругвеносец (R-20): древко упёрто крестовиной в мостовую, руки на древке. Склонить её, когда царь выйдет на балкон, фигура не умеет. Портрет царя у человека на площади и образ у старика — общие для всех сцен вещи (handthings.ts): какие портреты и иконы несли, источники не пишут. Национальных флагов в руках нет: у каркаса только красный флажок.',
   ],
 };
