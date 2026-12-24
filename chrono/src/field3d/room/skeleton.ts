@@ -127,7 +127,9 @@ function armBones(a: Arm, side: number, chestQ: Q4, chestT: V3, s: number, out: 
 /** the feet a stance stands on: the ankles in the figure's axes with the pitch of the sole, and the way each foot points */
 export interface Stand { ankles: readonly [readonly [number, number, number, number], readonly [number, number, number, number]]; yaws: readonly [number, number] }
 /** one who sits: how far the pelvis is let down (m of the figure), each foot forward (radians of the shin), the knees apart */
-export interface Seat { down: number; feet: readonly [number, number]; apart: number }
+export interface Seat { down: number; feet: readonly [number, number]; apart: number;
+  /** on the knees: the thighs upright, the shins along the ground behind */
+  kneel?: boolean }
 
 /** The bones of a stance on its feet, or on its seat. `s` — the figure's height over 1.7 m, `out` — SHOULDER. */
 export function bonesOf(st: Stance, on: Stand, s: number, out: number, seat?: Seat): Bones {
@@ -160,6 +162,11 @@ export function bonesOf(st: Stance, on: Stand, s: number, out: number, seat?: Se
   for (const i of [0, 1]) {
     const side = i ? 1 : -1, H = add(P, hipOf(i)), k = 9 + 3 * i;
     const hip: V3 = [side * LEG.hipX, LEG.hip, 0], knee: V3 = [side * LEG.hipX * 0.92, LEG.knee, 0.005], ankle: V3 = [side * LEG.ankleX, LEG.ankle, 0.01], a = sub(knee, hip), b = sub(ankle, knee);
+    if (seat?.kneel) {
+      const q1 = qmul(turnZ(side * seat.apart), turnX(0.05 + 0.35 * st.lean)), q2 = turnX(-1.5), K = add(H, turned(q1, by(a, s)));
+      q[k] = q1; t[k] = H; q[k + 1] = q2; t[k + 1] = K; q[k + 2] = turnX(-2.25); t[k + 2] = add(K, turned(q2, by(b, s)));
+      continue;
+    }
     if (seat) {
       const q1 = qmul(turnZ(side * (0.02 + seat.apart)), turnX(1.45)), q2 = qmul(q1, turnX(-1.5 + seat.feet[i]!)), K = add(H, turned(q1, by(a, s))), f = seat.feet[i]!;
       q[k] = q1; t[k] = H; q[k + 1] = q2; t[k + 1] = K;
@@ -228,7 +235,7 @@ export function layOut(b: Bones, to: Float32Array, o: number): void {
 /* ———— the shader's side of it ———— */
 /** how a vertex follows the bones: `aSkin.x` = one bone + 16 · another + 256 · its kind, `y` the share of the other, `z` by the kind:
  *  the part of the twist down an arm, the middle of an eye */
-export const KIND = { flesh: 0, skirt: 1, lid: 2, finger: 3, thumb: 4 } as const;
+export const KIND = { flesh: 0, skirt: 1, lid: 2, finger: 3, thumb: 4, prop: 5 } as const;
 /** a hand as it is modelled is this far closed; the shader closes and opens it from there */
 export const CURL = 0.24;
 export const skinCode = (a: number, b: number, kind = 0): number => a + 16 * b + 256 * kind;
@@ -263,13 +270,15 @@ void closed(inout vec3 p, inout vec4 q, vec3 j, float inn, float by, float s, bo
   p.y = j.y - .083 * s - (R - m) * sin(h); p.x = x0 + inn * (R - (R - m) * cos(h));
   q = vec4(0., 0., sin(inn * h * .5), cos(inn * h * .5));
 }
-vec3 limbed(vec3 p, int f, vec3 skin, float s, vec4 own, out vec4 turnQ) {
+vec3 limbed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 turnQ) {
   int code = int(skin.x + .5), a = code & 15, b = (code >> 4) & 15, kind = code >> 8;
   turnQ = vec4(0., 0., 0., 1.);
   if (a == ${GROUND}) return p;
   vec4 qa, ta, first = turnQ; vec3 ja;
   boneOf(f, a, a == 3 || a == 4 || a == 6 || a == 7 ? skin.z : 0., qa, ta, ja);
-  if (kind >= ${KIND.finger}) closed(p, first, ja, a == 5 ? 1. : -1., (a == 5 ? own.z : own.w) - ${n4(CURL)}, s, kind == ${KIND.thumb});
+  /* what is in the hands is there while it is used: it comes out of the hand and goes back into it */
+  if (kind == ${KIND.prop}) { vec3 from = a == 1 ? vec3(0., 1.12, -.26) * s : ja - vec3(0., .06 * s, 0.); p = from + (p - from) * (abs(sat.y - skin.z) < .5 ? sat.z : 0.); }
+  else if (kind >= ${KIND.finger}) closed(p, first, ja, a == 5 ? 1. : -1., (a == 5 ? own.z : own.w) - ${n4(CURL)}, s, kind == ${KIND.thumb});
   if (skin.y <= 0.) { turnQ = qMul(qa, first); return ta.xyz + qTurn(qa, p - ja); }
   vec4 qb, tb; vec3 jb;
   boneOf(f, b, b == 3 || b == 6 ? 1. : 0., qb, tb, jb);
@@ -277,3 +286,5 @@ vec3 limbed(vec3 p, int f, vec3 skin, float s, vec4 own, out vec4 turnQ) {
   turnQ = qPart(qa, qb, skin.y);
   return mix(ta.xyz + qTurn(qa, jb - ja), tb.xyz, skin.y) + qTurn(turnQ, p - jb);
 }`;
+/** how far one who kneels is let down (m of a figure 1.7 m tall): the knees on the ground in their cloth */
+export const KNEEL = LEG.knee - 0.062;

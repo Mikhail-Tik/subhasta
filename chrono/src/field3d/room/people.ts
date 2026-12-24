@@ -14,10 +14,12 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Dress, Figure, Holds, Pose } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
 import { gaitAt, habit, LEG } from './gait';
-import { personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
+import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
 import { regards } from './regard';
 import { buildShade } from './shade';
-import { BONES, BONES_GLSL, bonesOf, CURL, GROUND, JOINT, jointsOf, KIND, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
+import { busy } from './acts';
+import { handThing, propOf } from './handthings';
+import { BONES, BONES_GLSL, bonesOf, CURL, GROUND, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
 import { armOf, atDetail, band, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, legOf, lids, limbOf, mantle, moustacheOf, mouth, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, wraps } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
@@ -640,6 +642,15 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
         fig.dress === 'rus-warrior' || fig.dress === 'militia-1812' ? STEEL : accent, fo, on);
     }
   }
+  /* what the hands have in them while something is done (acts.ts): each thing for its own doing */
+  fig.does?.forEach((doing, n) => {
+    const what = propOf(doing.act, doing.holds);
+    if (!what || fig.holds) return;
+    for (const h of handThing(what, [out + JOINT.wristOut, JOINT.wrist, JOINT.wristZ])) {
+      h.g.userData.slot = n + 1;
+      add(of(h.stuff, put(h.g)), h.color, h.on === 'chest' ? ROOT : h.on === 'left' ? FORE_L : FORE_R, h.on === 'chest' ? 'chest' : 'hand');
+    }
+  });
   /* the head: the skull and the face, the eyes, the ears; the hair; the hat */
   const hair = looks ? looks.hair : d.hat === 'wig' ? vary(d.hair, 7) : vary(hairTone(fig, d.hair), 7), hc = V(0, headY, -0.005), white = 0xffffff;
   const on = (g: THREE.BufferGeometry, color: number, lid = 0): void => { g.userData.lid = lid; add(put(g).translate(hc.x, hc.y, hc.z), color, HEAD); };
@@ -785,11 +796,11 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
     const n = g.getAttribute('position').count, c = new THREE.Color(p.color);
     if (!g.index) g.setIndex(Array.from({ length: n }, (_, i) => i));
     const col = new Float32Array(n * 3), bone = new Float32Array(n).fill(p.bone), fi = new Float32Array(n).fill(index);
-    const at = g.getAttribute('position'), follow = new Float32Array(n * 3), stuff = new Float32Array(n * 3), kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
+    const at = g.getAttribute('position'), follow = new Float32Array(n * 3), stuff = new Float32Array(n * 3), kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
     for (let i = 0; i < n; i++) {
       col.set(tint ? [c.r * tint.getX(i), c.g * tint.getY(i), c.b * tint.getZ(i)] : [c.r, c.g, c.b], i * 3);
       const y = at.getY(i) / s, [code, w, z] = skinOf(p.bone, at.getX(i) / s, y, p.on);
-      follow.set(lid ? [skinCode(2, 0, KIND.lid), 0, lid] : [code + 256 * kind, w, z + off], i * 3);
+      follow.set(lid ? [skinCode(2, 0, KIND.lid), 0, lid] : slot ? [code + 256 * KIND.prop, 0, slot] : [code + 256 * kind, w, z + off], i * 3);
       if (!p.on) bone[i] = boneOfPoint(p.bone, y);
       stuff.set([p.stuff, p.fold, s], i * 3);
     }
@@ -849,11 +860,13 @@ vec3 deform(vec3 p, out vec4 turnQ){
       /* below the hips the cloth hangs straight down, whichever hip bears */
       turnQ = qPart(qp, normalize(vec4(0., qp.y, 0., qp.w)), smoothstep(.95, .62, p.y / s));
       p = P + qTurn(turnQ, p - J);
+      /* on the knees the hem lies on the ground about them */
+      float under = .012 * s - p.y; if (under > 0.) { p.y = .012 * s + .02 * s * fract(p.x * 23.); p.xz *= 1. + .35 * under / s; }
       float z = p.z;
       p.z = drape(p, z, boneAt(f, 28).xyz, boneAt(f, 31).xyz, boneAt(f, 34).xyz, s, aSkin.z);
       p.z = drape(p, z, boneAt(f, 37).xyz, boneAt(f, 40).xyz, boneAt(f, 43).xyz, s, aSkin.z);
     }
-  } else p = limbed(p, f, kind == ${KIND.lid} ? vec3(${skinCode(2, 0)}., 0., 0.) : vec3(kind == ${KIND.skirt} ? aSkin.x - ${256 * KIND.skirt}. : aSkin.x, aSkin.yz), s, own, turnQ);
+  } else p = limbed(p, f, kind == ${KIND.lid} ? vec3(${skinCode(2, 0)}., 0., 0.) : vec3(kind == ${KIND.skirt} ? aSkin.x - ${256 * KIND.skirt}. : aSkin.x, aSkin.yz), s, own, sat, turnQ);
   vec4 h = vec4(0., sin(place.z * .5), 0., cos(place.z * .5));
   turnQ = qMul(h, turnQ);
   return qTurn(h, vec3(p.x, p.y - place.w, p.z)) + vec3(place.x, 0., place.y);
@@ -894,6 +907,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   const winter = !!o.cold, people: Person[] = list.map((f) => { const l = likenessOf(f.id), k = l ? looksOfPerson(l, o.year) : looksOf(f), e = DRESSES[f.dress].extras;
     return personOf(f, { old: k?.old, stout: k?.stout, woman: WOMEN.has(f.dress), belted: e.includes('belt') || e.includes('sash'), cold: winter }); });
   const arms = list.map(armsOf);
+  const at = busy(list, people, (f) => 0.93 * (f.height ?? 1.68) - (f.pose === 'sit' ? (SEAT * (f.height ?? 1.68)) / 1.7 : 0));
   list.forEach((_, i) => { jointsOf(wide[i]!).forEach((j, k) => rows.set(j.map((x) => x * tall[i]!), 4 * (ROW * i + 3 * k + 2))); rows[4 * (ROW * i + 3 * BONES) + 1] = tall[i]!; });
   const uniforms = { uPlace: { value: place }, uMove: { value: move }, uAnkle: { value: ankle }, uBones: { value: bones } };
   const armed = (f: Figure): boolean => DRESSES[f.dress].extras.includes('musket'), regard = regards(list, SEAT, armed);
@@ -959,16 +973,16 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         move[i]!.set(pose[i]!, me, p.walking, seen ? 1 : 0);
         ankle[2 * i]!.set(...p.ankles[0]); ankle[2 * i + 1]!.set(...p.ankles[1]);
         if (!seen) return;
-        const low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row', down = low ? (f.pose === 'row' ? THWART : SEAT) * s : 0;
-        const held = stanceOf(f, people[i]!, { t, gait: p, look: regard(i, t), me }, arms[i], sits[i]);
+        const knee = kneels(f), low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row', down = low ? (f.pose === 'row' ? THWART : SEAT) * s : 0;
+        const now = at(i, t), held = stanceOf(f, people[i]!, { t, gait: p, look: regard(i, t), me }, arms[i], sits[i], now);
         let st = held.stance;
         for (const { gesture: g, k } of held.over) if (g.body) st = leaning(st, { ...st, ...Object.fromEntries(Object.entries(g.body).map(([key, v]) => [key, st[key as 'lean'] + v])) }, k);
-        const seat: Seat | undefined = low ? { down, feet: [knees[i]![0], knees[i]![1]], apart: knees[i]![2] } : undefined, b = bonesOf(st, p, s, wide[i]!, seat);
+        const seat: Seat | undefined = knee ? { down: KNEEL * s, feet: [0, 0], apart: 0.05, kneel: true } : low ? { down, feet: [knees[i]![0], knees[i]![1]], apart: knees[i]![2] } : undefined, b = bonesOf(st, p, s, wide[i]!, seat);
         for (const { gesture: g, k } of held.over) { if (g.left) led(b, -1, g.left, k, s, wide[i]!, st.shrug); if (g.right) led(b, 1, g.right, k, s, wide[i]!, st.shrug); }
         layOut(b, rows, row);
         /* the lids fall for a moment every few seconds, sometimes twice */
         const c = t * (0.9 + 0.2 * own01(me + 0.3)) + me, r = ((c / (3.1 + 1.7 * own01(me + 0.9))) % 1) * 4, twice = own01(me + Math.floor(c / 9)) >= 0.6 ? 1 - Math.abs(r - 0.27) / 0.06 : 0;
-        rows[own] = ease(Math.max(1 - Math.abs(r - 0.07) / 0.06, twice), 0, 0.6); rows[own + 4] = down;
+        rows[own] = ease(Math.max(1 - Math.abs(r - 0.07) / 0.06, twice), 0, 0.6); rows[own + 4] = down; rows[own + 5] = now ? now.n + 1 : 0; rows[own + 6] = now ? ease(now.k, 0.45, 0.85) : 0;
       });
       bones.needsUpdate = true;
     },

@@ -29,7 +29,10 @@
    material (`books`) and a stack of books carried in both hands (`holds: 'books'`), for the Reading Room of the British Museum;
    additive. Schema 2.18 (23 Dec 2026, approved by the project's author the same day): the weather of the scene's day (`weather`: how much
    of the sky is clouded, what falls, mist, the wind, whether snow lies, and the line that says what it rests on) and the sound of rain
-   (`rain`); additive — a scene of 2.17 is read as before (ROOM_SCHEMA_READS) and has no weather of its own. A module
+   (`rain`); additive — a scene of 2.17 is read as before (ROOM_SCHEMA_READS) and has no weather of its own. Schema 2.19
+   (24 Dec 2026; the author gave schema decisions of this kind over on 23 Dec): what a person is busy with (`Figure.does`: one doing after
+   another — warming the hands, smoking, crossing oneself, counting money — with whom, for what, what is on their mind, each with its source
+   or marked a reconstruction); additive — a figure without it stands, talks and walks as before. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -41,9 +44,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.18' as const;
-/** The versions the engine reads as they stand: 2.18 only adds to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.19' as const;
+/** The versions the engine reads as they stand: 2.18 and 2.19 only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -269,7 +272,31 @@ export interface Figure {
   /** 2.8: what the figure carries: in its arms when it carries (pose `carry`; a cloth bundle if none is named), or the buckets on a
    *  yoke over its shoulders whatever its pose */
   holds?: Holds;
+  /** 2.19: what the person is busy with, one doing after another; who they are is `note` */
+  does?: Doing[];
   note: Sourced;
+}
+
+/** 2.19: the doings a figure knows how to move in (field3d/room/acts.ts); one it has no movement for is done by standing and looking on. */
+export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hold' | 'read' | 'read-aloud' | 'listen' | 'write' | 'type' | 'phone' | 'argue' | 'talk'
+  | 'shout' | 'applaud' | 'sing' | 'pray' | 'cross-self' | 'bow' | 'kneel' | 'warm' | 'smoke' | 'drink' | 'eat' | 'sleep' | 'doze' | 'sell' | 'buy' | 'count' | 'point'
+  | 'look-out' | 'knock' | 'sweep' | 'stoke' | 'sit-idle' | 'dress' | 'weep' | 'hand' | 'rise' | 'vote' | 'embrace' | 'signal' | 'sew' | 'make' | 'play' | 'mend';
+/** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them. */
+export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
+  | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'none';
+export interface Doing {
+  act: Act;
+  /** what is done, in a line, with its source; a guess from the surroundings says so (`evidence: 'reconstruction'`) */
+  note: Sourced;
+  /** how long it takes before the next one, seconds */
+  for?: number;
+  /** whom it is done with or turned to (a figure of the scene), or a point of the floor (a fire, a door) */
+  with?: Id; at?: [number, number];
+  holds?: Prop;
+  /** where they are going and why; what is on their mind: in the source's words or close to them, and only where the source shows it */
+  goal?: string; mind?: string;
+  /** what is said, if a source has it */
+  says?: string;
 }
 
 /** 2.6: water — a river, a canal, a pond, a bay: a moving surface with ripples, the sky in it, foam at its shore. */
