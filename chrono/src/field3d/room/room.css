@@ -104,6 +104,8 @@
   font:600 12px/1 var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .rm-act[aria-pressed=true]{background:var(--gold);color:#07090d}
 .rm-more{margin-top:8px;border-top:var(--hair);padding-top:6px}
+.rm-fiction{margin:0 0 10px;padding:7px 10px 8px;border-left:2px solid var(--gold);background:rgba(200,164,90,.1);font:400 13.5px/1.4 var(--sans,system-ui,sans-serif);color:rgba(242,236,225,.92)}
+.rm-fiction b{display:block;font:600 10.5px/1.7 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .rm-heed{margin:8px 0 0;font:400 12.5px/1.45 var(--sans,system-ui,sans-serif);color:rgba(242,236,225,.72)}
 .rm-more summary{cursor:pointer;font:500 11px/2.4 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.72)}
 /* H-2: a person's day on the card «Кто это» */

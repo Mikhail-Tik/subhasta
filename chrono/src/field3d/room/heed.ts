@@ -283,6 +283,9 @@ export function heedIn(h: Heed | null): void { present = h; }
 /** A figure's look through the scene's heed: its own look when no one is there. regard.ts calls it for every figure. */
 export function heeded(f: Figure, own: Regard, t: number): Regard { return present ? present.look(f, own, t) : own; }
 
+/** How far a figure attends to the viewer now, and in what manner: for the hand that answers (greetings.ts, lane H). */
+export function noticing(f: Figure, t: number): { k: number; manner: Manner } | null { return present ? { k: present.attention(f.id), manner: present.way(f, t).manner } : null; }
+
 /** The scenes whose people do not notice the viewer: none. The council at Fili was walked first (all the manners are there: the
  *  council, a sentry, a patrol, two grenadiers in talk, the host of the hut, a woman going by); the way is the same in every
  *  scene and asks nothing of a scene's record, so every scene has it — and a scene that should not is named here, in one line. */

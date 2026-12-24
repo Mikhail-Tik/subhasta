@@ -636,9 +636,46 @@ export function veilOf(face: Face, thick: number, brow: number, cheek: number, n
   return surface(34, 16, (u, v) => {
     const [c, s] = round(u), front = smooth(0.05, -0.6, s), back = smooth(-0.3, 0.5, s), low = cheek + (brow - cheek) * front + (nape - cheek) * back, y = low + (0.114 - low) * (1 - (1 - v) ** 1.5);
     const k = smooth(low - 0.004, low + 0.02, y), p = headAt(Math.max(y, -0.05), c, s, face, 0.004 + thick * k + 0.002 * Math.sin(u * 44 + v * 9 + seed) * (1 - v));
-    /* below the jaw it hangs from the ears to the neck */
-    return [p[0], y, p[2]];
+    /* below the jaw it hangs from the ears to the neck; at the crown it closes */
+    const t = Math.min(1, v / 0.16), shut = Math.sin((t * Math.PI) / 2);
+    return [p[0] * shut, y + (0.006 + 0.4 * thick) * (1 - t) ** 2, p[2] * shut + 0.008 * (1 - shut)];
   }, (u, v) => (0.88 + 0.1 * Math.sin(u * 44 + v * 9 + seed)) * (0.8 + 0.2 * smooth(0, 0.3, v)));
+}
+
+/** A kerchief folded in a triangle and tied under the chin, about the middle of the head: the cloth over the crown, its two sides drawn in
+ *  along the jaw to the knot, the point that lies between the shoulder blades, the knot and its two ends. */
+export function kerchief(face: Face, seed: number): THREE.BufferGeometry[] {
+  const out = [veilOf(face, 0.012, 0.05, -0.085, -0.115, seed)], ply = (x: number): number => Math.sin(x + seed);
+  for (const side of [-1, 1]) out.push(surface(10, 6, (u, v) => {
+    /* u: from the temple down to the knot; v: from the face's edge back to the nape */
+    const q = side > 0 ? u : 1 - u, e0 = [0.079 - 0.062 * q ** 1.7, 0.0 - 0.142 * q, -0.058 - 0.016 * Math.sin(q * Math.PI) - 0.014 * q], e1 = [0.092 - 0.034 * q, -0.035 - 0.115 * q, 0.028 + 0.018 * q];
+    const m = 0.016 * Math.sin(v * Math.PI) * (1 - 0.3 * q) + 0.0022 * ply(v * 13 + q * 4) * smooth(0, 0.3, q);
+    return [side * (e0[0]! + (e1[0]! - e0[0]!) * v + m), e0[1]! + (e1[1]! - e0[1]!) * v - 0.008 * Math.sin(v * Math.PI) * q, e0[2]! + (e1[2]! - e0[2]!) * v];
+  }, (u, v) => 0.86 + 0.14 * ply(v * 13 + (side > 0 ? u : 1 - u) * 4), { open: true }));
+  const back = [[-0.01, 0.119], [-0.07, 0.109], [-0.13, 0.095], [-0.17, 0.096], [-0.2, 0.114], [-0.25, 0.142], [-0.32, 0.158], [-0.4, 0.162]];
+  const lies = (y: number): number => { let i = 1; while (i < back.length - 1 && back[i]![0]! > y) i++; const [y0, z0] = back[i - 1]!, [y1, z1] = back[i]!; return z0! + (z1! - z0!) * smooth(0, 1, (y0! - y) / (y0! - y1!)); };
+  out.push(surface(10, 10, (u, v) => {
+    /* round the back of the head and the neck between the two sides, then flat on the back */
+    const x = u * 2 - 1, half = 0.15 * (1 - smooth(0.5, 1, v) ** 1.15) + 0.002, flat = smooth(0.34, 0.6, v), a = x * 1.42, y = -0.02 - 0.35 * v - 0.03 * x * x * (1 - v), z = lies(y);
+    const ring = 0.92 + 0.08 * smooth(0, 0.16, v), wide = (0.09 - 0.012 * smooth(0, 0.35, v)) * ring, ripple = 0.004 * ply(x * 7 + v * 3) * smooth(0.05, 0.4, v);
+    return [wide * Math.sin(a) + (x * half - wide * Math.sin(a)) * flat, y, (0.012 + (z * ring - 0.012) * Math.cos(a)) * (1 - flat) + (z - 0.014 * x * x) * flat + ripple];
+  }, (u, v) => 0.86 + 0.16 * ply((u * 2 - 1) * 7 + v * 3), { open: true }));
+  /* the knot and its ends */
+  out.push(surface(8, 4, (u, v) => { const [c, s] = round(u), a = v * Math.PI, r = Math.sin(a); return [0.019 * c * r, -0.142 + 0.0125 * Math.cos(a), -0.083 + 0.0125 * s * r]; }));
+  for (const side of [-1, 1]) out.push(surface(6, 4, (u, v) => {
+    const x = u * 2 - 1, w = 0.006 + 0.017 * smooth(0, 0.6, v);
+    return [side * (0.006 + 0.03 * v) + x * w, -0.146 - 0.078 * v + side * x * 0.012 * v, -0.086 - 0.026 * Math.sin(Math.min(1, v * 1.3) * 1.57) + 0.004 * x * x];
+  }, (u, v) => 0.84 + 0.2 * Math.abs(u - 0.5) + 0.05 * v, { open: true }));
+  return out;
+}
+
+/** The throat covered by the cloth of the head: from under the jaw down to the collar, in slack folds. About the middle of the head. */
+export function wimple(seed: number): THREE.BufferGeometry {
+  return surface(24, 6, (u, v) => {
+    const [c, s] = round(u), fore = smooth(0.2, -0.8, s), top = -0.06 - 0.056 * fore, y = top + (-0.165 - top) * v, slack = 0.0035 * Math.sin(v * 15 + 2.4 * Math.abs(c) + seed) * smooth(0, 0.25, v);
+    const w = 0.081 - 0.012 * fore + 0.026 * v * v + slack, d = 0.09 - 0.016 * fore + 0.012 * v * v + slack;
+    return [c * w, y, 0.012 + s * d];
+  }, (u, v) => 0.84 + 0.16 * Math.sin(v * 15 + 2.4 * Math.abs(Math.cos(u * TAU)) + seed));
 }
 
 /** A cloth on the shoulders, its lower edge at `low(a)` metres, open between the angles about the front: a shawl, a cloak. */

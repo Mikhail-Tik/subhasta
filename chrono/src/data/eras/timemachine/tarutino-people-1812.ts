@@ -99,6 +99,8 @@ const PLACE: Record<string, [number, number]> = { 'militia-4': [-4.7, 8.1] };
 
 /* ———— those whom the sources saw in the camp beside the soldiers ———— */
 const SON: [number, number] = [5.5, 22.3], MOTHER: [number, number] = [5.5, 21.72];
+/** H-17: the two fires of the meadow behind the headquarters' izba at which the living sit: one by the mother and her son, one farther off (ours) */
+export const KIN_FIRE = [10.2, 20.6] as const, MEN_FIRE = [22.4, 25.2] as const;
 const BUYER: [number, number] = [3.55, 31.9], CLERK: [number, number] = [5.45, 30.9];
 const SELLER: [number, number] = [-2.2, 35.2], TAKER: [number, number] = [-1.2, 35.9];
 const STORE: [number, number] = [-6.2, 32.9], SHOD: [number, number] = [-5.2, 32.4];
@@ -115,6 +117,30 @@ export const NEWCOMERS: Figure[] = [
   { id: 'son', space: 'street', dress: 'militia-1812', pose: 'talk', at: SON, turn: facing(SON, MOTHER), height: 1.73, palette: [0x7d786a, 0x6e695e, 0x8a3a2a], wears: { hat: 'bare' },
     note: once('Ополченец, которого нашла мать.', NOBODY + 'С. 126. ' + CAMP, MD('126'), MILITIA_AT()),
     does: [{ act: 'embrace', with: 'mother', note: once('Обнимает мать.', 'С. 126.', MD('126')) }] },
+  /* H-17: the fire by which she found him, and those who sit at it */
+  { id: 'kin-1', space: 'street', dress: 'militia-1812', pose: 'sit', at: [KIN_FIRE[0] + 2, KIN_FIRE[1] - 0.3], turn: 90, height: 1.7, palette: [0x9a8466, 0x6e695e, 0x6a4a2a],
+    note: ours('Ополченец из той же дружины.', NOBODY + CAMP, MILITIA_AT(), MD('126')),
+    does: [{ act: 'look-out', with: 'son', for: 14, note: ours('Смотрит, как мать обнимает его товарища.', 'Наше допущение при встречах, о которых пишет источник (с. 126).', MD('126')) },
+      { act: 'eat', holds: 'spoon', for: 12, note: once('Ест кашу.', 'Кашу с мясом велено варить — с. 77.', MD('77')) }] },
+  { id: 'kin-2', space: 'street', dress: 'grenadier-1812', pose: 'sit', at: [KIN_FIRE[0] + 2, KIN_FIRE[1] + 0.65], turn: 95, height: 1.74,
+    note: ours('Солдат чинит амуницию у огня.', SOLDIER + CAMP, SOLDIER_AT(), MD('125')),
+    does: [{ act: 'mend', goal: 'К смотру всё должно быть исправно.', note: once('Чинит ремень.', '«Амуничные вещи были исправлены» — с. 125; чей ремень и кто чинил, не записано.', MD('125')) }] },
+  { id: 'kin-3', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [KIN_FIRE[0] + 0.3, KIN_FIRE[1] - 1.45], turn: facing([KIN_FIRE[0] + 0.3, KIN_FIRE[1] - 1.45], [KIN_FIRE[0], KIN_FIRE[1]]), height: 1.67,
+    note: ours('Солдат смотрит за огнём.', SOLDIER + EVENING, SOLDIER_AT(), MD('76')),
+    does: [{ act: 'stoke', holds: 'poker', at: [KIN_FIRE[0], KIN_FIRE[1]], for: 14, goal: 'Огней велено зажечь «множество», и чтобы горели.', note: once('Подгребает угли.', EVENING, MD('76')) },
+      { act: 'warm', at: [KIN_FIRE[0], KIN_FIRE[1]], for: 10, note: ours('Греет руки.', 'Наше допущение.', MD('76')) }] },
+  { id: 'kin-4', space: 'street', dress: 'militia-1812', pose: 'stand', at: [KIN_FIRE[0] - 1.1, KIN_FIRE[1] + 1.25], turn: facing([KIN_FIRE[0] - 1.1, KIN_FIRE[1] + 1.25], [KIN_FIRE[0], KIN_FIRE[1]]), height: 1.76, palette: [0x7d786a, 0x5e5448, 0x7a3a2a],
+    note: ours('Ополченец, к которому никто не пришёл.', NOBODY + CAMP, MILITIA_AT(), MD('126')),
+    does: [{ act: 'warm', at: [KIN_FIRE[0], KIN_FIRE[1]], for: 16, note: ours('Стоит у огня.', 'Наше допущение.', MD('76, 126')) },
+      { act: 'look-out', with: 'mother', for: 10, note: ours('Оглядывается на чужую мать.', 'Встречи с родными — с. 126; этот человек и его взгляд — наше.', MD('126')) }] },
+  ...([['militia-1812', 'sit', -0.5, 2.0, 1.72, 'Ополченец.', { act: 'smoke', holds: 'pipe', note: ours('Курит трубку.', 'Наше допущение.', MD('126')) }],
+    ['militia-1812', 'sit', 0.45, 2.0, 1.66, 'Ополченец.', { act: 'listen', with: 'men-3', note: ours('Слушает рассказ.', 'Наше допущение.', MD('126–127')) }],
+    ['grenadier-1812', 'stand', -1.35, -0.6, 1.75, 'Солдат.', { act: 'talk', at: [MEN_FIRE[0], MEN_FIRE[1] + 1.8], note: once('Рассказывает: в Москве французам нечего есть.', 'Глинка записал 30 сентября, что солдаты продают на рынках Тарутина отнятое у французов, — с. 84; о чём говорили у этого огня, не записано.', GL()) }],
+  ] as const).map(([dress, pose, dx, dz, height, who, doing], i): Figure => ({
+    id: `men-${i + 1}`, space: 'street', dress, pose, at: [MEN_FIRE[0] + dx, MEN_FIRE[1] + dz], turn: facing([MEN_FIRE[0] + dx, MEN_FIRE[1] + dz], [MEN_FIRE[0], MEN_FIRE[1]]), height,
+    ...(dress === 'militia-1812' ? { palette: [[0x8a7a5e, 0x6e695e, 0x8a3a2a], [0x6f6a5c, 0x5e5448, 0x5a4630]][i] as [number, number, number] } : {}),
+    note: ours(who + ' У огня на лугу за избой главной квартиры.', (dress === 'militia-1812' ? NOBODY : SOLDIER) + CAMP, dress === 'militia-1812' ? MILITIA_AT() : SOLDIER_AT(), MD('126')),
+    does: [{ ...doing } as Doing] })),
   /* a wife has been told */
   { id: 'widow', space: 'street', dress: 'rus-woman', pose: 'stand', at: [6.3, 26.0], turn: 60, height: 1.6, palette: [0x4a4642, 0xcfc4ae, 0x3a3430], wears: { hat: 'kerchief', hatColor: 0x3e3a38 },
     note: once('Жена солдата. Она опоздала.', WOMAN + '«…или проливались слёзы о падших за родину» — Михайловский-Данилевский, ч. 3, с. 126. ' + CAMP, MD('126')),
@@ -123,7 +149,7 @@ export const NEWCOMERS: Figure[] = [
     note: ours('Солдат той же роты.', SOLDIER + CAMP, SOLDIER_AT(), MD('126')),
     does: [{ act: 'wait', holds: 'cap', with: 'widow', note: ours('Стоит рядом, сняв фуражку.', CAMP, MD('126')) }] },
   /* the merchant's clerk at his tray, and a soldier with money for Borodino */
-  { id: 'clerk', space: 'street', dress: 'peasant-19c', pose: 'talk', at: CLERK, turn: facing(CLERK, TRAY), height: 1.72, palette: [0x2e3440, 0xd8ccb0, 0x8a3a2a], wears: { coat: 'poddyovka', color: 0x2e3a4a, hat: 'cap', sash: 0x8a2e26 },
+  { id: 'clerk', space: 'street', dress: 'peasant-19c', pose: 'talk', at: CLERK, turn: facing(CLERK, TRAY), height: 1.72, palette: [0x2e3440, 0xd8ccb0, 0x8a3a2a], wears: { coat: 'poddyovka', color: 0x2e3a4a, hat: 'cap', sash: 0x8a2e26, feet: 'boots' },
     note: once('Приказчик купеческого общества.', NOBODY + '«Отправляя в Тарутино приказчиков с запасами, хозяева приказывали продавать товар за самую умеренную цену» — Михайловский-Данилевский, ч. 3, с. 125—126. Поддёвка — по общему типу. ' + CAMP, MD('125–126')),
     does: [{ act: 'sell', with: 'buyer', goal: 'Распродаст воз — и назад за новым.', mind: 'Хозяин велел не дорожиться.', note: once('Торгует вином, овощами и плодами.', 'С. 125—126; товар — с. 125 и Глинка, с. 84. Обратная дорога — наше.', MD('125–126'), GL()) }] },
   { id: 'buyer', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: BUYER, turn: facing(BUYER, TRAY), height: 1.7,

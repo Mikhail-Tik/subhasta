@@ -36,7 +36,9 @@
    (24 Dec 2026, S-2; 2.19 is lane H's): a mill's looms, gas, beds and peat (`Clutter`), a room's lamplight (`RoomSpace.lamps`), a hall whose
    work stops by a thing's action (`RoomScene.halt`), the sounds of looms and of a clapper; additive. Schema 2.21
    (24 Dec 2026, under the same leave): a song of the scene (`song`: who begins, who joins, where each voice is heard from, the notes it is
-   sung from) and old recordings (`recordings`: heard only when asked for, each with its place, year and rights); additive. A module
+   sung from) and old recordings (`recordings`: heard only when asked for, each with its place, year and rights);
+   a stall's trade and roof, a tent's cut (`Clutter`, H-13); additive. Schema 2.22 (24 Dec 2026, H-8): a person or a thing out
+   of a book says so (`fiction`: the book), and its card opens with it; leather boots under another dress (`Wears.feet`); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -114,6 +116,8 @@ export interface RoomItem {
   caption: Sourced;
   /** what the «Источник +» sheet adds: the longer reading, the edition, the evidence */
   detail?: Sourced;
+  /** 2.22: a thing out of a book (as Figure.fiction) */
+  fiction?: string;
   /** 2.5: what it is made of, for the sound of taking it up and the light of the hand view */
   feel?: 'wood' | 'metal' | 'glass' | 'paper' | 'stone' | 'cloth' | 'clay';
   /** a state the reader can set: off → on (a burner lit, a crucible on the fire, a card in its row) */
@@ -363,6 +367,9 @@ export interface Figure {
   wears?: Wears;
   /** 2.19: what the person is busy with, one doing after another; who they are is `note` */
   does?: Doing[];
+  /** 2.22: a person out of a book, who never lived: the book, in the genitive after «герой» or «из» («романа Ф. М. Достоевского…»). The card says so
+   *  before anything else, so that invention and fact are told apart at once */
+  fiction?: string;
   note: Sourced;
 }
 
@@ -374,8 +381,8 @@ export interface Wears {
   color?: number; fur?: number;
   hat?: 'bare' | 'cap' | 'peakcap' | 'lamb' | 'furcap' | 'bowler' | 'tophat' | 'shawl' | 'kerchief' | 'forage';
   hatColor?: number;
-  /** wadded mittens or gloves; felt boots */
-  hands?: 'mittens' | 'gloves'; feet?: 'valenki';
+  /** wadded mittens or gloves; felt boots; 2.22: leather boots in place of the shoes or the bast shoes of the dress */
+  hands?: 'mittens' | 'gloves'; feet?: 'valenki' | 'boots';
   /** a sash over the coat, its colour */
   sash?: number;
   /** `off`: a soldier off duty — his musket or pike, pack and belts are laid by (a stack of arms stands near); the coat stays */

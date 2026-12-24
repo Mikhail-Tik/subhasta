@@ -200,7 +200,7 @@ function standing(fig: Figure, k: number, strict: boolean): Plan {
 }
 
 const plans = new WeakMap<Figure, Plan>();
-const scaleOf = (fig: Figure): number => clamp(fig.height ?? 1.68, 1.5, 1.9) / 1.7;
+const scaleOf = (fig: Figure): number => clamp(fig.height ?? 1.68, 1.0, 1.9) / 1.7;
 const goes = (fig: Figure): boolean => !!fig.path?.length && (fig.pose === 'walk' || fig.pose === 'carry');
 function planOf(fig: Figure): Plan {
   let p = plans.get(fig);

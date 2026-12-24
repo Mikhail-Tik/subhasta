@@ -554,7 +554,8 @@
    "izba-candles",
    "army-order",
    "izba-icons",
-   "izba-pech"
+   "izba-pech",
+   "surtuk"
   ],
   "eggs": [
    "weather",

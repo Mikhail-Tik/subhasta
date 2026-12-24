@@ -37,7 +37,10 @@
    - tar-report (B-55): Kutuzov's report to the Emperor on the envoy's visit, being written: a sheet with its lines, a goose quill
      laid across it, a pewter inkwell and a sand-box; (1) folded into a packet, the address in two lines, sealed red, the quill in the
      inkwell. In the report: «народ почитает настоящую войну как бы за нашествие татар» (Михайловский-Данилевский, ч. 3, с. 78).
-     The hand, the sheet and the inkwell are ours. */
+     The hand, the sheet and the inkwell are ours.
+   - tar-surtuk (B-57): Kutuzov's frock coat of dark green cloth folded on the bench, the collar and gilt buttons showing; (1) laid
+     out at its length. «Обыкновенно на немъ былъ сюртукъ… готовясь принять Наполеонова посла, онъ впервые надѣлъ мундиръ»
+     (Михайловский-Данилевский, ч. 3, с. 77); cut, cloth and buttons: the type, ours. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -279,6 +282,29 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     return k.done();
   },
 
+  /** B-57: Kutuzov's frock coat (сюртук) of dark green cloth, laid on the bench folded in three, the collar and the top buttons
+   *  showing; (1) laid out at its length along the bench, the sleeves crossed over the breast. Cut, cloth and buttons: the type, ours */
+  'tar-surtuk': (s) => {
+    const k = new Kit(), GREEN = 0x1f2b1d, SHADE = 0x172015, LINING = 0x3c4a34, GILT = 0xc9a24a;
+    if (!s) {
+      /* the folded coat: three layers of cloth, the edges a little rounded and uneven; the collar standing at the top end */
+      for (let i = 0; i < 3; i++) k.bevel(0.46 - i * 0.012, 0.024, 0.34 - i * 0.01, 0.01, i === 1 ? SHADE : GREEN, [0.004 * i, 0.012 + i * 0.022, 0.003 * (i - 1)]);
+      k.bevel(0.08, 0.05, 0.3, 0.012, GREEN, [-0.2, 0.075, 0]);
+      k.box(0.006, 0.04, 0.24, LINING, [-0.163, 0.08, 0]);
+      /* the breast's edge with five gilt buttons down it, one of the sleeves' cuffs folded under */
+      for (let i = 0; i < 5; i++) k.put(new THREE.SphereGeometry(0.009, 8, 5).scale(1, 0.45, 1), GILT, [-0.14 + i * 0.07, 0.0745, 0.11]);
+      k.box(0.12, 0.02, 0.06, SHADE, [0.2, 0.06, -0.12]);
+      return k.done();
+    }
+    /* open: the back of the coat along the bench, the skirts parted at the bottom, the sleeves folded across the breast */
+    k.box(0.5, 0.02, 0.36, GREEN, [-0.15, 0.01, 0]);                         // the shoulders and the breast
+    for (const z of [-1, 1]) k.box(0.48, 0.016, 0.17, GREEN, [0.33, 0.008, z * 0.1], [0, z * 0.06, 0]);   // the two skirts
+    k.box(0.06, 0.04, 0.3, GREEN, [-0.42, 0.02, 0]);                         // the standing collar
+    for (const z of [-1, 1]) k.box(0.42, 0.03, 0.08, SHADE, [-0.12, 0.03, z * 0.04], [0, z * 0.5, 0]);   // the sleeves crossed
+    for (let i = 0; i < 6; i++) k.put(new THREE.SphereGeometry(0.009, 8, 5).scale(1, 0.45, 1), GILT, [-0.36 + i * 0.075, 0.022, 0.155]);
+    return k.done();
+  },
+
   /** a sheet of verses folded once; (1) open */
   'tar-verses': (s) => {
     const k = new Kit(), top = 0.0026;
@@ -395,5 +421,5 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
 export const FEEL_TARUTINO: Record<string, Feel> = {
   'tar-market': 'wood', 'tar-chair': 'wood',
   'tar-campfire': 'metal', 'tar-nagaika': 'cloth', 'tar-dividers': 'metal', 'tar-polushubok': 'cloth', 'tar-cap': 'cloth',
-  'tar-plan': 'paper', 'tar-letter': 'paper', 'tar-verses': 'paper', 'tar-report': 'paper',
+  'tar-plan': 'paper', 'tar-letter': 'paper', 'tar-verses': 'paper', 'tar-report': 'paper', 'tar-surtuk': 'cloth',
 };
