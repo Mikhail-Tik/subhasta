@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+- **R-19 (24 Dec 2026): the White hall fast again, one hall for three scenes, the Duma of 1906 furnished.** Furniture draws one instanced
+  mesh per kind with a coarse far shape from 5 m, laid out by 12 m squares of floor that are skipped out of sight; nothing removed. Full
+  hall views 5–17% faster than after R-18 (software renderer), 0–13% slower than before any furniture. `tauride-hall.ts` builds the hall
+  for 1906, 1917 and 1918: the amphitheatre in steps, the balustrade over the Catherine hall (Sukhanov pp. 119–120, 250). Docs 308837da;
+  tests 2783/2783, walk clean.
 - **v278 2026-12-24 (A-34, полоса A): одно правило подписей на листах планов сражений** (`4736c549`, docs `0aee86b1`)
   подписи мест и частей не ложатся на подписи, флажки ставок, части и значки мест, не выходят за край листа; Малоярославец, Бородино, Смоленск проверены. Ров на Красной площади в 1812 г. не строится: засыпан с 1801 г. (Бартенев 1912, с. 81).
 - **v279 (24 Dec 2026): ChronoGlobe — no gold points through bare walls; a name on the haze while a scene is built; fields' shaders made once (board F-41, D-58, D-59, lane «Скорость и код», Claude).** Code `154b6652`, `ea917480`, `155bf3f4`; docs `321269d7`, `e9c74331`, `295f9699`.
