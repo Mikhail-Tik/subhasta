@@ -156,7 +156,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const panes = panesOf(data.fabric.parts);
   const skyline = buildSkyline(data.skyline ?? []);
   if (skyline) scene.add(skyline.mesh);
-  const people = buildPeople(data.people ?? [], { scene: data.id, year: data.year });
+  const people = buildPeople(data.people ?? [], { scene: data.id, year: data.year, cold: weather.snow });
   if (people) scene.add(people.mesh);
   /* the dimmed world behind the thing in hand: one plane before the eye, shown only while a thing is held */
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ color: 0x07090d, transparent: true, opacity: 0, depthWrite: false, fog: false }));
