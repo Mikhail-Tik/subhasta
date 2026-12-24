@@ -28,6 +28,7 @@ KEEP = ('key', 'page', 'inst', 'author', 'year', 'date', 'lic', 'u', 'w', 'h', '
 CURATOR = {
     'loc-2021666651-admiral-nelson-s-victory-over-the-combin': {'author': None},   # Burns wrote one song in the chapbook, d. 1796
     'brown-239364-bivuac-of-cossacks-at-champs-elys-es-at': {'year': 1814},        # the bivouac of 31 March 1814, not 1813
+    'rijks-200218770-grande-parade-tuileries': {'year': 1804, 'date': '1804–1815'},  # «par l'Empereur» in its title: after May 1804; the record's 1775–1815 is wider
 }
 MONTHS = {'January': 'января', 'February': 'февраля', 'March': 'марта', 'April': 'апреля', 'May': 'мая', 'June': 'июня', 'July': 'июля',
           'August': 'августа', 'September': 'сентября', 'October': 'октября', 'November': 'ноября', 'December': 'декабря',

@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 335,
-  "open": 335,
+  "pictures": 336,
+  "open": 336,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 195
+  "original_at_least_2000px": 196
  },
  "pictures": [
   {
@@ -6014,6 +6014,27 @@
    "w": 1600,
    "h": 1347,
    "kb": 622,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200218770-grande-parade-tuileries",
+   "file": "data/research/v35/pictures/rijks-200218770-grande-parade-tuileries.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-napoleon-kurakin-tuileries-1811"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200218770",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/oywHp/full/max/0/default.jpg",
+   "title": "Gezicht op een parade voor het Palais des Tuileries",
+   "author": "prentmaker: Auguste Claude Simon Legrand (vermeld op object), Frankrijk",
+   "year": 1775,
+   "w0": 3000,
+   "h0": 2510,
+   "use": "website",
+   "w": 1600,
+   "h": 1339,
+   "kb": 392,
    "status": "open"
   },
   {

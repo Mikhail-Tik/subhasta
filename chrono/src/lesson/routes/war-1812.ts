@@ -129,7 +129,7 @@ const synchrony: LessonRoute = {
   title: 'В это же время: мир вокруг 1812 года',
   about: 'Шесть дней от Бухарестского мира до Парижа, с концертом в Вене, и на каждом — что в тот же день писали и делали в других столицах.',
   stops: [
-    { id: 'eve', title: 'Бухарестский мир', at: { kind: 'film', chapter: 'eve', beat: 9, date: '1812-05-28' },
+    { id: 'eve', title: 'Бухарестский мир', at: { kind: 'film', chapter: 'eve', beat: 10, date: '1812-05-28' },
       say: 'Зачем России мир с Турцией за месяц до вторжения? Откройте «В это же время»: кто ещё готовится к войне?',
       look: [{ kind: 'sheet', label: 'В это же время', sheet: 'sync' }, { kind: 'page', label: 'Кутузов', ref: { kind: 'person', id: 'kutuzov' } }] },
     { id: 'neman', title: 'Неман', at: { kind: 'film', chapter: 'neman', beat: 0, date: '1812-06-24' },
