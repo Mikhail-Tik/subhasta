@@ -27,7 +27,7 @@ import { buildPeople } from './people';
 import { figureAt } from './who';
 import type { Neighbour } from '../shared/doors';
 import { aimOf, roomSight, type RoomSight } from '../shared/sight';
-import { adaptation, crossingOf } from '../shared/threshold';
+import { adaptation, crossingOf, doorStepped } from '../shared/threshold';
 import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { buildNooks } from './nooks';
 import { surfaceSize } from './surfaces';
@@ -266,6 +266,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   let quiet: { space: string; at: [number, number] } | null = null;
   let adapt: { from: 'interior' | 'open'; to: 'interior' | 'open'; t0: number } | null = null;
   const airOf = (id: string): 'interior' | 'open' => (spaceOf(id).kind === 'interior' ? 'interior' : 'open');
+  /* how long the eye has been walking without getting on (a wall, a porch holds it): pressing at a door it faces is a step into it */
+  let pressed = 0;
+  const stoodAt = new THREE.Vector3();
   /** an obstacle's height: the tallest part of the fabric standing over it (a flight passes over a house, not through it) */
   const blockTop = (b: number[]) => {
     let top = 0;
@@ -705,13 +708,14 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       quiet = { space: p.space, at: p.far };
     }
     if (quiet && (quiet.space !== state.space || Math.hypot(camera.position.x - quiet.at[0], camera.position.z - quiet.at[1]) > 1.1)) quiet = null;
-    /* doors: walking up to one passes through it into its space — on foot, without a cut (shared/threshold.ts) */
+    /* doors: walking up to one — or pressing on at one that a wall or a porch keeps a pace away — passes through it into its
+       space, on foot, without a cut (shared/threshold.ts) */
+    pressed = walking && dt > 0 && camera.position.distanceToSquared(stoodAt) < (0.25 * dt) ** 2 ? pressed + dt : 0;
+    stoodAt.copy(camera.position);
     if (walking && !holding && !pass && now - doorAt > 1500) {
-      const here = spaceOf(state.space), c = camera.position;
-      for (const d of here.doors) {
-        if (quiet && quiet.at[0] === d.at[0] && quiet.at[1] === d.at[1]) continue;
-        if (Math.hypot(c.x - d.at[0], c.z - d.at[1]) < 0.8) { doorAt = now; through(here, d, now); break; }
-      }
+      const here = spaceOf(state.space);
+      const i = doorStepped(here.doors, camera.position, eye.yaw, pressed, quiet ? here.doors.findIndex((d) => d.at[0] === quiet!.at[0] && d.at[1] === quiet!.at[1]) : -1);
+      if (i >= 0) { doorAt = now; pressed = 0; through(here, here.doors[i]!, now); }
     }
     const lit = fireLevel(), f = lit * flicker(seconds);
     fire.intensity = 14 * f;

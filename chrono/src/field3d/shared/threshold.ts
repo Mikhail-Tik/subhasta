@@ -66,3 +66,24 @@ export function adaptation(from: 'interior' | 'open', to: 'interior' | 'open', s
   const k = Math.exp(-since / 650);
   return to === 'interior' ? 1 - 0.3 * k : 1 + 0.38 * k;
 }
+
+/** a door's own reach, m: the eye that walks this near its spot steps into it */
+export const REACH = 0.8;
+/** …and the reach of a door one presses towards: a wall, a porch or a bench beside a door may hold the eye a pace short of its
+ *  spot, and a man who keeps walking at a door he faces means to go in */
+export const PRESS_REACH = 1.9, PRESS_SECONDS = 0.3;
+
+/** The door the eye steps into: the nearest door within its reach; or, when the eye has been walking without getting on for
+ *  `pressed` seconds, the nearest door within the wider reach that lies ahead of it (within some sixty degrees of where it
+ *  looks: `heading` is the eye's yaw, 0 looks to −z). −1: none. `skip` — a door that keeps quiet (the one just come in by). */
+export function doorStepped(doors: readonly { at: readonly [number, number] }[], eye: { x: number; z: number }, heading: number, pressed: number, skip = -1): number {
+  let best = -1, bestD = Infinity;
+  const fx = -Math.sin(heading), fz = -Math.cos(heading);
+  for (let i = 0; i < doors.length; i++) {
+    if (i === skip) continue;
+    const dx = doors[i]!.at[0] - eye.x, dz = doors[i]!.at[1] - eye.z, d = Math.hypot(dx, dz);
+    const near = d < REACH, ahead = pressed >= PRESS_SECONDS && d < PRESS_REACH && (dx * fx + dz * fz) / (d || 1) > 0.5;
+    if ((near || ahead) && d < bestD) { best = i; bestD = d; }
+  }
+  return best;
+}

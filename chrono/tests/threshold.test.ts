@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BEYOND, STEP_GAP, STEP_RISE, adaptation, crossingOf } from '../src/field3d/shared/threshold';
+import { BEYOND, PRESS_REACH, REACH, STEP_GAP, STEP_RISE, adaptation, crossingOf, doorStepped } from '../src/field3d/shared/threshold';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 
 const src = (file: string): string => readFileSync(join(__dirname, '..', 'src', file), 'utf8');
@@ -92,7 +92,7 @@ describe('the doors of the scenes', async () => {
 describe('the scene engine walks through its doors', () => {
   const room = src('field3d/room/index.ts'), eye = src('field3d/shared/eye.ts');
   it('a step into a door is a crossing, not a flight to the next space\'s first view', () => {
-    expect(room).toMatch(/if \(Math\.hypot\(c\.x - d\.at\[0\], c\.z - d\.at\[1\]\) < 0\.8\) \{ doorAt = now; through\(here, d, now\); break; \}/);
+    expect(room).toMatch(/const i = doorStepped\(here\.doors, camera\.position, eye\.yaw, pressed, quiet \? [^;]+;\s+if \(i >= 0\) \{ doorAt = now; pressed = 0; through\(here, here\.doors\[i\]!, now\); \}/);
     expect(room).toMatch(/if \(c\.kind === 'step'\) \{\s+eye\.cross\(boundsOf\(next\.id\), to, aim, c\.ms\);/);
     /* the walk is straight and has the pace it was given: no lift, no hop */
     expect(eye).toMatch(/cross\(t: Terrain, to: THREE\.Vector3, aim: THREE\.Vector3, ms: number\) \{[\s\S]{0,420}path = \[pos\.clone\(\), pos\.clone\(\)\.lerp\(to, 1 \/ 3\), pos\.clone\(\)\.lerp\(to, 2 \/ 3\), to\.clone\(\)\];\s+span = host\.reduced\(\) \? 380 : ms;/);
@@ -100,7 +100,6 @@ describe('the scene engine walks through its doors', () => {
   it('the scene takes the next space in the doorway, and the door the eye came in by keeps quiet until it has left it', () => {
     expect(room).toMatch(/pass = \{ at: now \+ \(paused \? 0 : c\.ms \* 0\.5\), space: d\.to, far: c\.far \};/);
     expect(room).toMatch(/if \(pass && now >= pass\.at\) \{[\s\S]{0,260}commit\(\{ \.\.\.state, space: p\.space \}, false\);\s+quiet = \{ space: p\.space, at: p\.far \};/);
-    expect(room).toMatch(/if \(quiet && quiet\.at\[0\] === d\.at\[0\] && quiet\.at\[1\] === d\.at\[1\]\) continue;/);
     expect(room).toMatch(/if \(pass && next\.space !== state\.space\) pass = null;/);
   });
   it('a passage dissolves a little — never to black — and the light is met, not switched', () => {
@@ -108,5 +107,24 @@ describe('the scene engine walks through its doors', () => {
     expect(room).toMatch(/renderer\.toneMappingExposure = 1\.2 \* \(1 \+ \(opened - 1\) \* \(1 - handK\)\) \* meets;/);
     /* a door with no door back still shows the next space's own first view */
     expect(room).toMatch(/if \(!c\) \{ commit\(\{ \.\.\.state, space: d\.to \}\); return; \}/);
+  });
+});
+
+describe('stepping into a door', () => {
+  const doors = [{ at: [4.6, -9.7] as const }, { at: [-20, 3] as const }];
+  it('within its reach a door is stepped into, whichever way one looks', () => {
+    expect(doorStepped(doors, { x: 5.2, z: -9.5 }, 0, 0)).toBe(0);
+    expect(doorStepped(doors, { x: 4.6 + REACH + 0.05, z: -9.7 }, 0, 0)).toBe(-1);
+  });
+  it('a porch holds the walker a pace short: pressing on at the door he faces is a step into it', () => {
+    const eye = { x: 5.78, z: -9.7 }, west = Math.PI / 2;      /* looking to −x: the door is ahead, 1,18 m off */
+    expect(doorStepped(doors, eye, west, 0)).toBe(-1);         /* walking past, not held */
+    expect(doorStepped(doors, eye, west, 0.1)).toBe(-1);       /* held for an instant only */
+    expect(doorStepped(doors, eye, west, 0.35)).toBe(0);       /* held, and still walking at it */
+    expect(doorStepped(doors, eye, -Math.PI / 2, 0.5)).toBe(-1);   /* pressing at a wall with the door behind his back */
+    expect(doorStepped(doors, { x: 4.6 + PRESS_REACH + 0.1, z: -9.7 }, west, 1)).toBe(-1);   /* too far to be meant */
+  });
+  it('the door just come in by keeps quiet', () => {
+    expect(doorStepped(doors, { x: 5.0, z: -9.7 }, Math.PI / 2, 1, 0)).toBe(-1);
   });
 });
