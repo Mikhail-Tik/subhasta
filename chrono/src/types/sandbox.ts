@@ -438,7 +438,9 @@ export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hol
   | 'shout' | 'applaud' | 'sing' | 'pray' | 'cross-self' | 'bow' | 'kneel' | 'warm' | 'smoke' | 'drink' | 'eat' | 'sleep' | 'doze' | 'sell' | 'buy' | 'count' | 'point'
   | 'look-out' | 'knock' | 'sweep' | 'stoke' | 'sit-idle' | 'dress' | 'weep' | 'hand' | 'rise' | 'vote' | 'embrace' | 'signal' | 'sew' | 'make' | 'play' | 'mend' | 'link' | 'pick'
   /* 2.32: drives the charge home in a gun: stands before the muzzle to its left, half turned to it; the bore runs from the body forward and to the left */
-  | 'ram';
+  | 'ram'
+  /* 2.33: laughs aloud: the head goes back, the shoulders shake */
+  | 'laugh';
 /** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
   | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none'

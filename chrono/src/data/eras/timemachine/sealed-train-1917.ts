@@ -291,7 +291,7 @@ const GERMAN = 'Шинель защитного цвета и фуражка —
 const PLATFORM = 'Перрон и люди на нём — наши: Крупская пишет только, что на станциях были видны «одни женщины, подростки и дети» (с. 227). ';
 
 export const sealedTrain1917: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.33',
   id: 'sealed-train-1917',
   place: 'Германия',
   title: 'Пломбированный вагон: через Германию',
