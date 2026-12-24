@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v213 (24 Dec 2026): ChronoGlobe — four frame chapters 11 → 12: «Канун», «Финляндия», «Аустерлиц», «Париж»** (board N-68, N-69, N-70,
+  N-73, lane «Ядро 1812 и параллели», Claude; code `307eac73`, docs `1be4214b`). «Канун»: after the Te Deum in the Kazan Cathedral Alexander I leaves
+  Petersburg for the army at Vilna, 9 (21) Apr 1812, 2 p.m. (Bogdanovich, 1812, t. 1, p. 85). «Финляндия»: Count Cronstedt rides to Barclay
+  outside Umeå and shows the printed proclamation, Gustav IV Adolf deposed, 10 (22) Mar 1809 (Mikhailovsky-Danilevsky, 1841, p. 403); Umeå
+  is a new place label. «Аустерлиц»: Napoleon walks the high road with Prince Dolgorukov, «Долго ли нам драться?», 17 (29) Nov 1805
+  (Mikhailovsky-Danilevsky, 1844, pp. 163–164; Bogdanovich, Alexander, t. 2, pp. 52–53); the Wischau scene gains the 1805 Russian sheet «Город
+  Вишау» from No. 16 of the Moscow Gazette. «Париж»: royalists rope Napoleon's statue on the Vendôme column and a Semyonovsky guard disperses
+  them, 19 (31) Mar 1814 (Bogdanovich, Alexander, t. 4, p. 510; Mikhailovsky-Danilevsky's Записки, p. 50). Pages checked on page images
+  except MD 1844 (OCR). Full suite 2104 green after the last rebase; walk clean on the stack; every budget holds. Still on branches: N-71
+  (Riga, waits for D-49), N-72 (Krusenstern voice, needs a document and a response for a region «Океан»), N-74…N-76.
 - **v212 (24 Dec 2026): ChronoGlobe — the people of the 1:1 scenes have bodies, winter clothes and something to do (schema 2.19); the Narva Gate as the model scene**
   (board H-0, H-1, H-2, H-3, lane «Дух времени», Claude; code `293afc1b`, docs `88d70abd`). The author's word of 24 Dec: «Мы не хотим видеть
   роботов с острыми углами… не хватает разнообразия, прописанных сценариев… Задавай всегда вопрос: как было на самом деле?»
