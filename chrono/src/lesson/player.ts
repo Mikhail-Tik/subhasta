@@ -101,7 +101,7 @@ export class LessonPlayer {
     });
     this.foldB.setAttribute('aria-expanded', 'true');
     this.foldB.title = 'Свернуть карточку: больше места картине';
-    this.here.hidden = true;
+    this.here.hidden = true; this.backB.hidden = true; this.enterB.hidden = true; this.doorLine.hidden = true;
     this.enterB.addEventListener('click', () => { this.host.enter(); });
     this.backB.addEventListener('click', () => this.back());
     this.here.append(this.doorLine, this.enterB, this.backB);
@@ -273,6 +273,8 @@ export class LessonPlayer {
       tool: (t) => this.attention.is(t),
       clock: () => this.clock.textContent ?? '',
       closed: () => { this.presenter = null; this.presenting(false); },
+      away: () => !this.backB.hidden,
+      back: () => this.back(),
     };
     this.presenter = new Presenter(w, ctl);
     this.presenting(true);
