@@ -18,6 +18,24 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **F-31 (24 Dec 2026): things in the hand on the poorer grounds — Austerlitz, Moscow, Smolensk (BOARD F-31; codex-fable; on the
+  author's word of 24 Dec: «продолжить предметы поля после Бородина… начиная с самой бедной. Каждая вещь лежит там, где её место
+  по источнику, а то, о чём источник молчит, помечено. Ничего не убирать, только добавлять»).** `65c5cae6`…`b126ca8d`, docs `21913b87`.
+  Eight more things; the cartridge has 29 on five grounds (Borodino 13, Smolensk 8, Moscow 4, Austerlitz 2, Paris 2).
+  **Austerlitz (0 → 2):** the French musket of 1777 and a shot of Gribeauval's 4-pounder (four livres, about 84 mm: Musée de
+  l'Armée) where Soult's infantry climbed to Pratzen and stood after the fight for the heights (Stutterheim, as the units'
+  records cite him). **Moscow (2 → 4):** a Guard grenadier's bearskin in the Kremlin (the uniforms shelf: J.-F. Brun; the Guard
+  entered with headquarters at six on 3 (15) September) and the furs of the trading rows («Развернуть шубу»; Labaume, p. 205,
+  the French original and «перевод редакции» in «Подробнее»). **Smolensk (4 → 8):** the jägers' bayonet by the 6th Jäger
+  Regiment, a grenadier's kiver by the 2nd Grenadier Division, a Cossack pike on the left wing, a dragoon's broadsword where
+  Skalon's dragoons stood by the Dnieper. Every word cites the shelf's record or a page read; every spot is «реконструкция»
+  with its ground; what a source does not say is said in the card (which guns, which host, the measures of a broadsword).
+  **Paris stays at 2, the Russian side of Austerlitz at none:** the base has no record to stand on (BOARD F-31, left).
+  `tools/gen_things_1812.py`: a thing's words may stand on the weapons shelf, on the uniforms shelf (`uniform`) or on a page of
+  the cartridge's library marked V; a ground put together in the page's code gives its anchor in the record (`given`).
+  `tests/schema-27.test.ts` now holds every thing to its landmark: the same provenance and within 400 m. New shapes: a
+  4-pounder's shot, a dragoon's broadsword. tsc, vitest 2001, pack, walk clean (first screen 1424 KB); in a browser all eight
+  lie on open ground (relief, water, roads, houses probed).
 - **U-13, U-14 (24 Dec 2026): the 1812 film's new scenes in the lesson routes, and a draft route around one question (BOARD lane U;
   Claude, thread «Режим урока»).** Merge `8681c211`, docs `f64ebc93`. U-13: «Отечественная война 1812 года: от Немана до Березины» 13 stops,
   55 min (+ the Sloboda Palace assembly, the Smolensk icon leaves with the army, the attack put off a day before Tarutino);
