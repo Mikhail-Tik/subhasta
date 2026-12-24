@@ -367,7 +367,7 @@ const DEP = 'Лицо не изображено; кто именно сидел 
 const T = TRIB.h;
 
 export const constituent1918: RoomScene = {
-  schemaVersion: '2.26',
+  schemaVersion: '2.31',
   id: 'constituent-1918',
   place: 'Петроград',
   title: 'Учредительное собрание: последняя ночь',
@@ -617,9 +617,9 @@ export const constituent1918: RoomScene = {
       note: once('Солдат дремлет на хорах.', 'Соколов: «Большинство гостей спит или дремлет» (с. 68). Место наше; лицо не изображено.', at('sokolov1924', 'с. 68')) },
     { id: 'guest-c', space: 'hory', dress: 'worker-1917', pose: 'sit', at: [7.8, GZ + 3.25], turn: 5, depth: -(GF + 0.6), palette: [0x3a3128, 0x5a5048, 0x8a2a22], height: 1.7,
       note: once('Рабочий-красногвардеец на верхней скамье.', 'Среди гостей — рабочие, кронштадтцы, солдаты, красногвардейцы (Соколов, с. 66). Место наше; лицо не изображено.', at('sokolov1924', 'с. 66')) },
-    { id: 'kron-a', space: 'hory', dress: 'sailor-1917', pose: 'talk', at: [15.4, 13.4], turn: 220, depth: -GF, palette: [0x1d2029, 0x1d2029, 0xe4e2da], height: 1.8,
+    { id: 'kron-a', space: 'hory', dress: 'sailor-1917', pose: 'talk', at: [15.4, 13.4], turn: 220, depth: -(GF + 0.3), palette: [0x1d2029, 0x1d2029, 0xe4e2da], height: 1.8,
       note: once('Кронштадтцы в углу хор ворчат: «Скоро ли, пора кончать».', 'Соколов: «Кое-кто из них, зевая, ворчит» (с. 68). Место наше. ' + SAILOR, at('sokolov1924', 'с. 68')) },
-    { id: 'kron-b', space: 'hory', dress: 'sailor-1917', pose: 'stand', at: [16.0, 14.6], turn: 260, depth: -GF, palette: [0x1b1e26, 0x1b1e26, 0xe8e6df], height: 1.76,
+    { id: 'kron-b', space: 'hory', dress: 'sailor-1917', pose: 'stand', at: [16.0, 14.6], turn: 260, depth: -(GF + 0.6), palette: [0x1b1e26, 0x1b1e26, 0xe8e6df], height: 1.76,
       note: once('«Терпение, товарищи. Ждите распоряжений».', 'Ответ в разговоре на хорах (Соколов, с. 68); кто его сказал, не названо. ' + SAILOR, at('sokolov1924', 'с. 68')) },
     /* the Catherine hall */
     { id: 'door-a', space: 'ekat', dress: 'sailor-1917', pose: 'stand', at: [-7.4, -11.7], turn: 10, palette: [0x1c1f26, 0x1c1f26, 0xe8e4da], height: 1.8,
