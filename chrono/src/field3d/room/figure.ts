@@ -96,11 +96,11 @@ export function trunkAt(y: number, c: number, s: number, off = 0, woman = false)
 export const frontAt = (y: number, woman = false): number => read(woman ? WOMAN : MAN, y, 2);
 
 /** The trunk in its cloth from y0 to y1: the chest, the shoulders sloping to the neck, drawn in at the waist; creases at the waist. */
-export function trunk(y0: number, y1: number, seed: number, woman = false): THREE.BufferGeometry {
+export function trunk(y0: number, y1: number, seed: number, woman = false, pad = 0): THREE.BufferGeometry {
   const fold = (u: number, y: number): number => Math.sin(u * TAU * 7 + seed * 9 + y * 31) * bell(y, 1.03, 0.05) + 0.55 * Math.sin(u * TAU * 5 - y * 47 + seed * 5) * bell(y, 1.2, 0.09);
   return surface(26, y1 - y0 > 0.3 ? 20 : 8, (u, v) => {
     const y = y0 + (y1 - y0) * v, [c, s] = round(u), end = v === 0 || (v === 1 && y1 > 1.44) ? 0.001 : 1;
-    const [x, z] = trunkAt(y, c, s, 0.0022 * fold(u, y), woman);
+    const [x, z] = trunkAt(y, c, s, 0.0022 * fold(u, y) + pad * smooth(1.455, 1.39, y), woman);
     return [x * end, y, z * end];
   }, (u, v) => {
     const y = y0 + (y1 - y0) * v, [c, s] = round(u);
@@ -626,6 +626,20 @@ export function wraps(side: number, seed: number): THREE.BufferGeometry[] {
   const cloth = surface(14, 16, (u, v) => at(u * TAU, 0.4 - 0.34 * v, 0.0025 * Math.sin((0.4 - 0.34 * v) * 150 + u * TAU + seed)), (u, v) => 0.9 + 0.12 * Math.sin((0.4 - 0.34 * v) * 150 + u * TAU + seed));
   const cord = (turn: number): THREE.BufferGeometry => surface(5, 44, (u, v) => { const y = 0.09 + 0.29 * v, p = at(turn * (v * TAU * 2.5) + (turn > 0 ? 0 : Math.PI), y, 0.004 + 0.003 * Math.cos(u * TAU)); return [p[0], p[1] + 0.004 * Math.sin(u * TAU), p[2]]; });
   return [cloth, cord(1), cord(-1)];
+}
+
+/** A round hat on the crown: a low band of curled lamb rising to its flat top; a bowler with its curled brim. Its foot is at the brow. */
+export function lambCap(h: number, seed: number): THREE.BufferGeometry {
+  return surface(26, 9, (u, v) => {
+    const [c, s] = round(u), y = v < 0.7 ? (v / 0.7) * h : h + 0.006 * Math.sin(((v - 0.7) / 0.3) * Math.PI / 2), r = v < 0.7 ? 1.06 + 0.07 * Math.sin((v / 0.7) * Math.PI) : 1.06 * Math.cos(((v - 0.7) / 0.3) * Math.PI / 2) + 0.002, w = 0.0022 * Math.sin(u * 61 + v * 37 + seed);
+    return [c * (0.094 * r + w), y - 0.01 * Math.max(0, -s) * (v < 0.7 ? 1 - v / 0.7 : 0), 0.004 + s * (0.112 * r + w)];
+  }, (u, v) => 0.82 + 0.22 * Math.abs(Math.sin(u * 61 + v * 37 + seed)));
+}
+export function bowler(): THREE.BufferGeometry[] {
+  const crown = surface(26, 9, (u, v) => { const [c, s] = round(u), a = clamp01((v - 0.25) / 0.75) * Math.PI / 2, r = v < 0.25 ? 1 : Math.cos(a) ** 0.62 + 0.002, y = v < 0.25 ? v * 0.16 : 0.04 + 0.085 * Math.sin(a); return [c * 0.096 * r, y, 0.004 + s * 0.114 * r]; });
+  const brim = surface(30, 5, (u, v) => { const [c, s] = round(u), k = v <= 0.5 ? v * 2 : 2 - v * 2, out = 0.045 * k; return [c * (0.093 + out), 0.002 + 0.02 * k * k * Math.abs(c) - 0.006 * k * Math.abs(s) + (v > 0.5 ? -0.004 : 0.004), 0.004 + s * (0.11 + out)]; });
+  const ribbon = surface(26, 2, (u, v) => { const [c, s] = round(u); return [c * 0.0985, 0.004 + 0.026 * v, 0.004 + s * 0.1165]; });
+  return [crown, brim, ribbon];
 }
 
 /** The toga: wound from the left shoulder under the right arm and down to the shins, its folds running aslant. */

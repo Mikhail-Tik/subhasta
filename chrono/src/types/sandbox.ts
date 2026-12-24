@@ -246,7 +246,7 @@ export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' |
 
 /** The most figures a scene may hold: the engine draws them in one call with their places in uniform arrays of this length
  *  (raised from 16 on 21 Dec 2026, a limit of the engine, not of the schema). */
-export const MAX_PEOPLE = 32;
+export const MAX_PEOPLE = 40;
 
 /** What a figure does. Each pose is a loop of a few seconds, a function of the scene's clock only (no state). */
 export type Pose = 'stand' | 'walk' | 'talk' | 'work' | 'read' | 'sit' | 'carry'
@@ -272,18 +272,33 @@ export interface Figure {
   /** 2.8: what the figure carries: in its arms when it carries (pose `carry`; a cloth bundle if none is named), or the buckets on a
    *  yoke over its shoulders whatever its pose */
   holds?: Holds;
+  /** 2.19: what is worn over the dress or on the head for the weather and the walk of life (field3d/room/people.ts WINTER) */
+  wears?: Wears;
   /** 2.19: what the person is busy with, one doing after another; who they are is `note` */
   does?: Doing[];
   note: Sourced;
 }
 
+/** 2.19: outer clothes over a dress: `overcoat` a town coat with a curled-lamb collar, `poddyovka` the hooked, waisted long coat of merchants and
+ *  artisans, `tulup` a sheepskin with the wool inside, `shuba` a cloth coat on fur with a broad fur collar, `salop` a woman's wadded winter coat. */
+export interface Wears {
+  coat?: 'overcoat' | 'poddyovka' | 'tulup' | 'shuba' | 'salop';
+  /** its colour, hex; the fur or lamb of its collar */
+  color?: number; fur?: number;
+  hat?: 'bare' | 'cap' | 'peakcap' | 'lamb' | 'furcap' | 'bowler' | 'tophat' | 'shawl' | 'kerchief';
+  hatColor?: number;
+  /** wadded mittens or gloves; felt boots */
+  hands?: 'mittens' | 'gloves'; feet?: 'valenki';
+  /** a sash over the coat, its colour */
+  sash?: number;
+}
 /** 2.19: the doings a figure knows how to move in (field3d/room/acts.ts); one it has no movement for is done by standing and looking on. */
 export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hold' | 'read' | 'read-aloud' | 'listen' | 'write' | 'type' | 'phone' | 'argue' | 'talk'
   | 'shout' | 'applaud' | 'sing' | 'pray' | 'cross-self' | 'bow' | 'kneel' | 'warm' | 'smoke' | 'drink' | 'eat' | 'sleep' | 'doze' | 'sell' | 'buy' | 'count' | 'point'
-  | 'look-out' | 'knock' | 'sweep' | 'stoke' | 'sit-idle' | 'dress' | 'weep' | 'hand' | 'rise' | 'vote' | 'embrace' | 'signal' | 'sew' | 'make' | 'play' | 'mend';
+  | 'look-out' | 'knock' | 'sweep' | 'stoke' | 'sit-idle' | 'dress' | 'weep' | 'hand' | 'rise' | 'vote' | 'embrace' | 'signal' | 'sew' | 'make' | 'play' | 'mend' | 'link';
 /** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them. */
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
-  | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'none';
+  | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'rifle' | 'none';
 export interface Doing {
   act: Act;
   /** what is done, in a line, with its source; a guess from the surroundings says so (`evidence: 'reconstruction'`) */
