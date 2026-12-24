@@ -824,6 +824,13 @@
 - files: `chrono/src/data/eras/timemachine/{poklonnaya,petrovsky,tarutino,maloyaroslavets}-1812.ts`, `chrono/src/field3d/room/shapes/{poklonnaya,petrovsky}.ts`, `chrono/tests/kept.json`, `chrono/tests/floor/floor.json` (только свои строки)
 - accept: у Поклонной и Петровского по второму пространству и по 2—3 новые вещи в руки, каждая по сверенной странице; ничего не убрано; тесты и обход зелёные.
 
+### B-55 P2 Интерьеры домов 1812 года: войти в комнату, вещи эпохи по источнику
+- status: claimed
+- owner: claude-immersion · branch claude/B-55-interiors · 2026-12-24 UTC
+- where: claimed after B-54. First house: the izba of the headquarters at Tarutino, where Kutuzov received Lauriston at 10½ in the evening of 23 Sept (5 Oct) 1812 (Михайловский-Данилевский, ч. 3, с. 77—80). Next, if a source gives the room: Napoleon's quarters in the Petrovsky palace; a house of Maloyaroslavets. Interiors are `interior` spaces with doors in the scene's own file (as the Fili izba), no engine change. The shared entry into buildings is codex-fable's; the figures' body form is the new lane «Дух времени» (H): not touched here.
+- files: `chrono/src/data/eras/timemachine/{tarutino,petrovsky,maloyaroslavets}-1812.ts`, `chrono/src/field3d/room/shapes/{tarutino,petrovsky,maloyaroslavets}.ts`, `chrono/tests/kept.json`, `chrono/tests/floor/floor.json` (только свои строки)
+- accept: в каждом выбранном доме — комната с дверью, вещи эпохи в руки, каждая по сверенной странице или с меткой «реконструкция» и основанием; ничего не убрано; тесты и обход зелёные.
+
 ---
 
 ## Полоса L — Живой мир: свет, вода, огонь, дым, погода, день и ночь, движение людей и войск
