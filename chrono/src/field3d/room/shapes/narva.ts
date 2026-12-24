@@ -21,7 +21,7 @@ const GILT = 0xb08a3c, GILT_LIGHT = 0xcfae5c, WOOD = 0x4a3020, CRIMSON = 0x7c1f1
 
 /** a cloth hung from a bar: `tails` cut below its length, a soft wave; its two sides */
 function hung(k: Kit, w: number, top: number, long: number, tails: number, z: number, color: number): void {
-  const g = new THREE.PlaneGeometry(1, 1, 30, 18), q = g.getAttribute('position') as THREE.BufferAttribute;
+  const g = new THREE.PlaneGeometry(1, 1, 20, 11), q = g.getAttribute('position') as THREE.BufferAttribute;
   for (let i = 0; i < q.count; i++) {
     const u = q.getX(i), v = 0.5 - q.getY(i), x = u * w, y = v * (long + tails * Math.abs(Math.cos(3 * Math.PI * (u + 0.5) - Math.PI / 2)));
     q.setXYZ(i, x, -y, (0.016 * Math.sin(x * 9 - y * 3) + 0.01 * Math.sin(x * 21 + y * 5)) * v);
@@ -44,7 +44,7 @@ export const SHAPES_NARVA: Record<string, Shape> = {
     for (const a of [-1, 1]) for (const b of [-1, 1]) k.ball(0.05, GILT_LIGHT, [a * (W / 2 - 0.07), Y + H / 2 + b * (H / 2 - 0.07), -0.13], 1);
     /* a warmer light on the ground behind the head, as studio portraits have it */
     k.put(new THREE.CircleGeometry(0.46, 40).rotateY(Math.PI), 0x55463a, [0, Y + 1.16, -0.0735]);
-    const bust = painted(TSAR, 1.16, 2.25).translate(0, Y + M + 0.02, -0.0745);
+    const bust = painted(TSAR, 1.16, 2.25, 0.6).translate(0, Y + M + 0.02, -0.0745);
     bust.setAttribute('glow', new THREE.Float32BufferAttribute(new Float32Array(bust.getAttribute('position').count), 1)); k.parts.push(bust);
     const chest = (y: number): number => Y + M + 0.02 + (y - 1.16) * 2.25;
     for (const s of [-1, 1]) {
@@ -88,7 +88,7 @@ export const SHAPES_NARVA: Record<string, Shape> = {
     k.bevel(W - 0.006, H - 0.006, 0.008, 0.003, SILVER, [0, H / 2, -0.016]);
     /* the border's beads, the field sunk within it */
     k.box(W - 0.06, H - 0.07, 0.004, 0x8d763f, [0, H / 2, -0.0205]);
-    for (let i = 0; i < 40; i++) { const t = (i / 40) * 2 * (W + H - 0.05), w = W - 0.03, h = H - 0.03, [x, y] = t < w ? [t - w / 2, 0] : t < w + h ? [w / 2, t - w] : t < 2 * w + h ? [w / 2 - (t - w - h), h] : [-w / 2, h - (t - 2 * w - h)]; k.ball(0.0045, GILT_LIGHT, [x, 0.015 + Math.max(0, Math.min(h, y)), -0.0205]); }
+    for (let i = 0; i < 40; i++) { const t = (i / 40) * 2 * (W + H - 0.05), w = W - 0.03, h = H - 0.03, [x, y] = t < w ? [t - w / 2, 0] : t < w + h ? [w / 2, t - w] : t < 2 * w + h ? [w / 2 - (t - w - h), h] : [-w / 2, h - (t - 2 * w - h)]; k.box(0.0075, 0.0075, 0.0075, GILT_LIGHT, [x, 0.015 + Math.max(0, Math.min(h, y)), -0.0195], [0, 0, Math.PI / 4]); }
     /* the Mother: the veil as chased metal, the face in its opening; the Child on her arm; two halos */
     k.put(new THREE.SphereGeometry(0.105, 22, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.75, 0.12), SILVER, [0, 0.05, -0.022]);
     k.put(new THREE.SphereGeometry(0.05, 18, 12).scale(1, 1.15, 0.22), SILVER, [-0.012, 0.248, -0.024]).put(new THREE.SphereGeometry(0.031, 16, 12).scale(0.86, 1.2, 0.24), FACE, [-0.01, 0.242, -0.033], [0, 0, 0.18]);
