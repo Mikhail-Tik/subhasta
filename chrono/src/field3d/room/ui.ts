@@ -247,6 +247,9 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   let shields: { l: number; t: number; r: number; b: number }[] = [], shieldAge = 0;
   /* the bar's height (one row or two) keeps the line of the first seconds just above it */
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
+  /* on a narrow screen the words of the song stand over the question, whatever its height */
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--quest-h', `${quest.offsetHeight}px`)).observe(quest);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--song-h', `${sung.offsetHeight}px`)).observe(sung);
   /* a scene of many rooms (the Ipatiev house: six) would set its bar in two rows on a wide screen: the bar tightens its buttons
      first, and wraps only when even that does not fit (board A-18) */
   const fit = () => { delete bar.dataset.dense; if (bar.offsetHeight > 60) bar.dataset.dense = ''; };
@@ -560,7 +563,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       sungWho.textContent = line.who === 'intro' ? 'Гармонь' : line.who === 'choir' ? 'Хор' : 'Запевала';
       sungLine.textContent = tie(line.text || scene.song?.title || '');
       sung.setAttribute('aria-label', `Поют: ${line.text || scene.song?.title}. О песне`);
-      if (typeof sungLine.animate === 'function') sungLine.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+      if (typeof sungLine.animate === 'function') sungLine.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
     },
     /** where each neighbour stands in the picture this frame, in the order they were given; null — not in the picture */
     nearby(points: ({ x: number; y: number } | null)[]) {
