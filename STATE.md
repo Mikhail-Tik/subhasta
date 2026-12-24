@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v224 (24 Dec 2026): ChronoGlobe — L-55, how the people of a crowd move** (codex-opus; code up to `09586209`, docs `45062ab3`). In all 16 scenes with a crowd (up to 3011 people) everyone stood
+  in one stance on stiff hinges; now they have the bones and hands of the named people. New `field3d/room/company.ts`: neighbours draw together by two to four, one speaks and the others look at them, a
+  body turns to a neighbour with real pairs of steps, heads go round at a noise in a wave, in frost they stamp; those on their knees kneel and those by the fires sit on the ground (both were chairs sunk
+  into the earth); what a living person of the scene is at (crossing oneself, singing, warming hands, shouting) the ones beside take up. Those near notice whoever walks among them (`heed.ts`, F-34).
+  Everyone has a way of walking of their own (`mannerOf`, `gait.ts`): years, build, dress, load, habit. A function of the scene's second; ranks keep their front. Nobody was taken away; draws and triangles
+  as before. Cost on this CPU 0.14–0.96 ms a frame, 17–284 ms once at the entry; on a real GPU not measured (D-11). Tests: `company.test.ts` (18). Pictures `audit/2026-12-22/img/l55-{before,after}.jpg`.
 - **v223 (24 Dec 2026): ChronoGlobe — giving way to the viewer, the part that is the frame's; the gestures of 1812 with their pages**
   (board F-35, in progress, lane «Свобода действий и общий каркас мест», Claude; code `3b50ed05`, research `af0777f2`, docs `dbc368ea`).
   `heed.ts` now says who gives way to the viewer, where to and when: one who walks by and one who stands at leisure step across the viewer's
