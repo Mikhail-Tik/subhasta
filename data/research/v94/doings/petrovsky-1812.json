@@ -1,0 +1,285 @@
+{
+ "scene": "petrovsky-1812",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-6)",
+ "note": "Дела — по запискам сцены (карточки фигур) и их источникам; занятия рядовых гвардии — реконструкция.",
+ "doings": [
+  {
+   "id": "petrovsky-1812-d1",
+   "what": "Смотрит на горящую Москву",
+   "act": "look-out",
+   "who": [
+    "napoleon"
+   ],
+   "source": {
+    "sourceId": "segur-1826",
+    "citationDetail": "t. II, p. 55",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "petrovsky-1812-d2",
+   "what": "Обращается к императору",
+   "act": "talk",
+   "who": [
+    "berthier"
+   ],
+   "with": [
+    "napoleon"
+   ],
+   "source": {
+    "sourceId": "segur-1826",
+    "citationDetail": "t. II, p. 56",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d3",
+   "what": "Смотрит на город в огне",
+   "act": "look-out",
+   "who": [
+    "general-2"
+   ],
+   "source": {
+    "sourceId": "segur-1826",
+    "citationDetail": "t. II, p. 55",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d4",
+   "what": "Смотрит на зарево над Москвой",
+   "act": "look-out",
+   "who": [
+    "guard-1",
+    "guard-4"
+   ],
+   "source": {
+    "sourceId": "segur-1826",
+    "citationDetail": "t. II, p. 55",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d5",
+   "what": "Стоит в карауле у ставки",
+   "act": "stand-guard",
+   "who": [
+    "guard-2",
+    "guard-5",
+    "guard-8"
+   ],
+   "source": {
+    "sourceId": "musee-grenadier",
+    "citationDetail": "текст о манекене",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d6",
+   "what": "Провожает взглядом погорельцев",
+   "act": "look-out",
+   "who": [
+    "guard-3"
+   ],
+   "with": [
+    "refugee-4"
+   ],
+   "source": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "p. 214",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d7",
+   "what": "Устало стоит после бессонной ночи",
+   "act": "wait",
+   "who": [
+    "guard-6"
+   ],
+   "source": {
+    "sourceId": "musee-grenadier",
+    "citationDetail": "текст о манекене",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d8",
+   "what": "Оглядывается на дворец",
+   "act": "look-out",
+   "who": [
+    "guard-7"
+   ],
+   "source": {
+    "sourceId": "musee-grenadier",
+    "citationDetail": "текст о манекене",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d9",
+   "what": "Обходит двор дворца",
+   "act": "walk",
+   "who": [
+    "sentry"
+   ],
+   "source": {
+    "sourceId": "musee-grenadier",
+    "citationDetail": "текст о манекене",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d10",
+   "what": "Тянет телегу вместо лошади",
+   "act": "walk",
+   "who": [
+    "refugee-1",
+    "refugee-2"
+   ],
+   "goal": "Прочь от пожара, куда — сам не знает: «без крова, без помощи… бродили по полям».",
+   "mind": "Лошадей отняли солдаты.",
+   "source": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "p. 214",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "petrovsky-1812-d11",
+   "what": "Стоит с узлом и слушает, сколько солдат просит за его же вещи",
+   "act": "listen",
+   "who": [
+    "refugee-4"
+   ],
+   "with": [
+    "seller"
+   ],
+   "source": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "p. 214",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "petrovsky-1812-d12",
+   "what": "Продаёт погорельцу вещь из его же дома",
+   "act": "sell",
+   "who": [
+    "seller"
+   ],
+   "with": [
+    "refugee-4"
+   ],
+   "source": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "p. 214",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "petrovsky-1812-d13",
+   "what": "Ест с фарфоровой тарелки, принесённой из города",
+   "act": "eat",
+   "who": [
+    "mess-1"
+   ],
+   "source": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "p. 223",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d14",
+   "what": "Пьёт из серебряного кубка",
+   "act": "drink",
+   "who": [
+    "mess-2"
+   ],
+   "holds": "charka",
+   "source": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "p. 223",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d15",
+   "what": "Перебирает добычу на барабане",
+   "act": "count",
+   "who": [
+    "mess-3"
+   ],
+   "source": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "p. 223",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d16",
+   "what": "Читает донесение у ступеней беседки",
+   "act": "read",
+   "who": [
+    "aide"
+   ],
+   "holds": "paper",
+   "goal": "Штаб живёт в китайской беседке и пережидает здесь дождь.",
+   "source": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "p. 222",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "petrovsky-1812-d17",
+   "what": "Подаёт корм лошади, привязанной под липой",
+   "act": "pick",
+   "who": [
+    "groom"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "p. 222",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  }
+ ]
+}
