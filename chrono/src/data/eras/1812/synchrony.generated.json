@@ -1921,6 +1921,42 @@
   ]
  },
  {
+  "id": "zelter-birthday-queen-cup-1805",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1805-12-14",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Берлин: двести пятьдесят певцов и чашка от королевы",
+  "context": "14 декабря 1805 года, Берлин. Композитор Карл Фридрих Цельтер пишет Гёте: члены и друзья его Певческой академии справили его день рождения, королева сама подарила чашку. Музыка к шиллеровскому «Колоколу» всё не готова: почти три месяца ему нездоровится.",
+  "excerpt": {
+   "text": "Sie erhalten anbey eine Kiste mit kleinen Specialien in natura, welche ein Product meines Geburtstages sind, den mir die sämmtlichen Mitglieder und Freunde der Singakademie, zweyhundert und funfzig an Zahl, vorigen Mittwoch sehr liebevoll bereitet hatten. Meine schöne Königin hat mich dabey mit einer vortrefflich gearbeiteten Tasse eigenhändig beschenkt",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Получите при сём ящик с маленькими угощениями натурой: это плоды моего дня рождения, который все члены и друзья Певческой академии, двести пятьдесят человек, с большой любовью устроили мне в прошлую среду. Моя прекрасная королева собственноручно подарила мне при этом превосходно сделанную чашку",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 77, S. 199: «Berlin, den 14. December 1805»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
+ },
+ {
   "id": "zhikharev-champagne-courage-1805",
   "chapterId": "austerlitz",
   "date": {
@@ -2028,6 +2064,112 @@
   ]
  },
  {
+  "id": "bavaria-king-by-loyalty-1806",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1806-01-01",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Мюнхен: курфюрст Макс Иосиф принимает титул короля Баварии",
+  "context": "1 января 1806 года, Мюнхен. Первый выпуск нового правительственного листка открывается указом: курфюрст становится королём. Возвышение страны указ приписывает «непоколебимой верности» подданных; Наполеон в нём не назван.",
+  "excerpt": {
+   "text": "Durch die unerschütterliche Treue Unserer Unterthanen, und die vorzüglich bewiesene Anhänglichkeit der Baiern an Fürst und Vaterland, hat der baierische Staat sich zu seiner ursprünglichen Würde emporgehoben. Wir haben Uns daher entschlossen… den… Titel eines Königs von Baiern anzunehmen",
+   "lang": "de",
+   "speaker": "король Максимилиан I Иосиф; скрепил М. фон Монжела",
+   "translation": {
+    "text": "Непоколебимой верностью Наших подданных и особенно явленной преданностью баварцев государю и отечеству баварская держава поднялась к своему изначальному достоинству. Посему Мы решили… принять… титул короля Баварии",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "bavaria-regierungsblatt-1806",
+   "citationDetail": "I. Stück, «München, Mittwoch den 1. Jänner 1806», первая страница выпуска",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мюнхен",
+   "coord": {
+    "lat": 48.1374,
+    "lng": 11.5755
+   }
+  }
+ },
+ {
+  "id": "zelter-scattered-world-1806",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1806-01-12",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Цельтер: в «рассеянной мировой сумятице» искусству не хватает толчка",
+  "context": "12 января 1806 года, Берлин. Цельтер признаётся Гёте, что с лета почти не сочинял. Двор между тем блестит: в Берлине веймарский наследный принц и его жена, великая княгиня Мария Павловна, сестра Александра I.",
+  "excerpt": {
+   "text": "Es ist sehr schlimm wenn, in dem zerstreuten Weltgewirr, der Kunstproduction die Anregung von außen abgeht, ja es kommen Zeiten wo man unter solchen Umständen sein Capital vergißt, wenn kein Creditor erscheint und mahnt. … Unser Hof ist jetzt brillant durch die Anwesenheit Ihres Erbprinzen und der Großfürstin.",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Очень худо, когда в рассеянной мировой сумятице искусству недостаёт толчка извне; бывают даже времена, когда в таких обстоятельствах забываешь свой капитал, если не явится кредитор и не напомнит. … Наш двор теперь блестящ: здесь ваш наследный принц и великая княгиня.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t1",
+   "citationDetail": "Th. 1, № 79, S. 204–206: «Berlin, den 12. Januar 1806» (письмо продолжено 11 марта); выдержки — S. 204 и 205. В OCR дата прочитана как «19. Januar»; по изображению — 12.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
+ },
+ {
+  "id": "bavaria-blue-white-cockade-1806",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1806-01-16",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "order",
+  "headline": "Бело-голубая кокарда на шляпу — чиновнику обязательно, прочим можно",
+  "context": "16 января 1806 года, Мюнхен. Новый король хочет, чтобы баварцы «узнавали друг друга как братья». Чиновникам велено носить на шляпе бело-голубую кокарду, всем другим подданным любого сословия это разрешено.",
+  "excerpt": {
+   "text": "…verordnen Wir: daß alle Staatsdiener künftig mit ihren Uniformen eine blaue und weiße Kokarde auf dem Hute tragen, und daß es auch allen übrigen Unterthanen, wessen Standes sie sind, erlaubt seyn soll, die Nation, zu welcher sie gehören, durch die Nationalfarbe auf dem Hute zu bezeichnen.",
+   "lang": "de",
+   "speaker": "король Максимилиан I Иосиф; скрепил М. фон Монжела",
+   "translation": {
+    "text": "…повелеваем: всем государственным служащим впредь носить при мундире на шляпе синюю и белую кокарду; всем же прочим подданным, какого бы сословия они ни были, позволяется обозначать народ, к которому они принадлежат, национальным цветом на шляпе.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "bavaria-regierungsblatt-1806",
+   "citationDetail": "IV. Stück, «München, Mittwoch den 22. Jänner 1806», первая страница выпуска: «Königliche allerhöchste Verordnung (Die National-Kokarden betreffend)», München, den 16. Jänner 1806",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мюнхен",
+   "coord": {
+    "lat": 48.1374,
+    "lng": 11.5755
+   }
+  }
+ },
+ {
   "id": "council-russia-needs-peace-1806",
   "chapterId": "austerlitz",
   "date": {
@@ -2055,6 +2197,41 @@
    "coord": {
     "lat": 59.939,
     "lng": 30.316
+   }
+  }
+ },
+ {
+  "id": "bavaria-school-week-1806",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1806-01-22",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "official",
+  "form": "order",
+  "headline": "Баварская школа: шесть предметов, и ни один не дольше получаса",
+  "context": "22 января 1806 года, Мюнхен. Новое королевство печатает план и инструкцию для начальных школ в городах и деревнях. Шесть предметов: Бог, Человек, Природа, Ремесло, Язык и Число, у каждого своё число уроков в неделю.",
+  "excerpt": {
+   "text": "Jeder Lehrer handle über den ersten Artikel des neuen Lehrplanes: Gott… die Woche hindurch vier Mahl; — über den zweyten Artikel: Mensch… drey Mahl; … — über den fünften Artikel: Sprache… sechs Mahl… Nie dauere der Unterricht über einen Gegenstand (besonders für die kleineren Schüler)… über eine halbe Stunde.",
+   "lang": "de",
+   "speaker": "Инструкция учителям королевских городских и сельских начальных школ",
+   "translation": {
+    "text": "Каждый учитель пусть ведёт первый раздел нового плана, «Бог», четыре раза в неделю; второй, «Человек», три раза; … пятый, «Язык», шесть раз… Ни один предмет (особенно для младших учеников) пусть не длится дольше получаса.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "bavaria-regierungsblatt-1806",
+   "citationDetail": "IV. Stück, 22. Jänner 1806: «Instruktion für die Elementar-Lehrer in den königlichen Stadt- und Landschulen (Fortsetzung)», § 23, S. 26; сам «Lehrplan» — II. Stück, 8. Jänner 1806",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мюнхен",
+   "coord": {
+    "lat": 48.1374,
+    "lng": 11.5755
    }
   }
  },
