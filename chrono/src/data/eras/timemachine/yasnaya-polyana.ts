@@ -154,7 +154,7 @@ const PEOPLE_BASIS = 'Фигура эпохи, не портрет: лица н�
 const MAP_BASIS = 'Взаимное расположение — по описанию усадьбы у Гусева (1954, с. 34—35); расстояния и стороны света на нашей карте — схема.';
 
 export const yasnayaPolyana: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.31',
   id: 'yasnaya-polyana-1873',
   place: 'Ясная Поляна',
   title: 'Ясная Поляна: «скорее кончаю начатой роман»',
@@ -342,6 +342,9 @@ export const yasnayaPolyana: RoomScene = {
     { id: 'pss62', sourceType: 'archival_doc', host: 'academic_edition', authorOrInstitution: 'Л. Н. Толстой; коммент. Н. Н. Гусева и др.',
       title: 'Полное собрание сочинений. Т. 62: Письма 1873—1879. М.: ГИХЛ', year: 1953,
       url: 'https://tolstoy.ru/creativity/90-volume-collection-of-the-works/1027/' },
+    { id: 'kramskoy1953', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'И. Н. Крамской; П. М. Третьяков',
+      title: 'Переписка И. Н. Крамского: в 2 т. Т. 1: И. Н. Крамской и П. М. Третьяков. 1869—1887. М.: Искусство', year: 1953,
+      url: 'https://archive.org/details/1953-1954.-.-1', note: '№ 53 и 55 прочитаны 24.12.2026 в тексте копии archive.org.' },
     { id: 'pss83', sourceType: 'archival_doc', host: 'academic_edition', authorOrInstitution: 'Л. Н. Толстой',
       title: 'Полное собрание сочинений. Т. 83: Письма к С. А. Толстой, 1862—1886. М.: ГИХЛ', year: 1938,
       url: 'https://tolstoy.ru/creativity/90-volume-collection-of-the-works/1041/', note: 'Использовано прим. 4 на с. 511: переход в кабинет «под сводами», октябрь 1885 года.' },
