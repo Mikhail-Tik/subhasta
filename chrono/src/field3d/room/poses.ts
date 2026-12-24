@@ -212,6 +212,15 @@ export type Arms = 'order' | 'shouldered' | 'pike' | 'borne';
 
 /** one whose doing is to kneel is on the knees for the whole of the scene */
 export const kneels = (f: Figure): boolean => f.does?.[0]?.act === 'kneel' && f.pose !== 'sit' && !f.path?.length;
+/** H-29: a child in arms: the left forearm under it, its head in the crook of the elbow, the right hand about it from outside; rocked a little. It is held
+ *  whatever else is going on: only the head turns to whom they are with. */
+const nursing = (t: number): Gesture => { const w = Math.sin(t * 1.25), y = 0.006 * w; return { left: to([-0.09, 1.075 + y, -0.215], [-0.95, 0.12, -0.12], [0.1, 0.85, 0.5], { curl: 0.35, elbow: [0.95, -0.85, 0.1] }), right: to([0.045, 1.1 + y, -0.3], [-0.9, 0.2, 0.2], [0.1, 0.25, 0.96], { curl: 0.3, elbow: [0.9, -0.8, -0.1] }), body: { roll: 0.022 * w, lean: -0.03, nod: -0.16 + 0.02 * Math.sin(t * 0.4) } }; };
+/** H-31: a stout body: the hands folded, held or crossed before the breast lie on the belly, not in it (people.ts `stouten` swells the trunk by the same bell) */
+const overBelly = (a: Arm | undefined, stout: number): Arm | undefined => {
+  if (!a?.at || a.at[2] > -0.05) return a;
+  const u = (a.at[1] - 1.055) / 0.17;
+  return { ...a, at: [a.at[0], a.at[1], a.at[2] - 0.1 * stout * Math.exp(-u * u)] };
+};
 /** The stance of a figure at a moment, and what its hands are led to; `arms` what it is under, `sit` the way it sits. */
 export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = null, sit: Sit | null = null, now: Now | null = null): Held {
   const { t, gait, look, me } = m, st = standing(p, m, f.pose), over: Held['over'] = [], mine = t * (0.9 + 0.2 * lot(me + 0.3)) + me, low = !!sit || f.pose === 'write' || f.pose === 'row' || kneels(f);
@@ -221,7 +230,7 @@ export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = nu
   if (sit) { st.lean = sit.lean + 0.012 * Math.sin(mine * 1.3); st.stoop = 0.04 + 0.5 * st.stoop; st.right = sit.right; st.left = sit.left; }
   if (f.holds === 'buckets') st[own(p, 83) < 0.5 ? 'left' : 'right'] = GRIP.yoke;
   if (arms) { if (arms === 'shouldered') st.left = GRIP.shouldered; else st.right = GRIP[arms]; st.shrug += arms === 'shouldered' ? 0.006 : 0; }
-  const nurse = f.holds === 'infant', doing = !!now?.laid.length && (!f.holds || nurse), free = (f.pose === 'stand' || f.pose === 'walk') && !f.holds && !arms && !(doing && now!.k >= 1), armed = !!arms;
+  const doing = !!now?.laid.length && !f.holds, free = (f.pose === 'stand' || f.pose === 'walk') && !f.holds && !arms && !(doing && now!.k >= 1), armed = !!arms;
   /* the eyes wander, or are held by someone (regard.ts) */
   const wander = (armed ? 0.3 : 0.5) * Math.sin(mine * 0.23 + 1.7) * Math.sin(mine * 0.11 + me) * (1 - gait.walking), level = f.pose === 'stand' || f.pose === 'walk' || f.pose === 'talk' || sit ? -0.03 + 0.04 * Math.sin(mine * 0.4) - 0.1 * p.old * st.stoop : st.nod;
   st.yaw = mix(wander, look.yaw, look.hold); st.nod = mix(level, 0.4 * level + look.pitch, look.hold); st.turn += look.chest * look.hold;
@@ -239,6 +248,8 @@ export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = nu
     over.push({ gesture: g(mine), k: on * (1 - nearWalk(f, t)) });
   }
   /* what one is busy with comes over all of that; under arms the hand on the musket stays there */
-  if (doing) for (const { gesture: g, k } of now!.laid) over.push({ gesture: arms ? { body: g.body, ...(arms === 'shouldered' ? { right: g.right } : { left: g.left }) } : g, k: nurse ? k : k * now!.k * (1 - nearWalk(f, t)) });
+  if (doing) for (const { gesture: g, k } of now!.laid) over.push({ gesture: arms ? { body: g.body, ...(arms === 'shouldered' ? { right: g.right } : { left: g.left }) } : g, k: k * now!.k * (1 - nearWalk(f, t)) });
+  if (f.holds === 'infant') over.push({ gesture: nursing(t), k: 1 });
+  if (p.stout > 0.45) for (const o of over) if (o.gesture.right?.at || o.gesture.left?.at) o.gesture = { ...o.gesture, right: overBelly(o.gesture.right, p.stout), left: overBelly(o.gesture.left, p.stout) };
   return { stance: st, over };
 }

@@ -162,16 +162,11 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
      (one who plays goes on playing). The one movement gives way to the other, so no hand jumps. */
   return (i, t) => {
     const was = at(i, t), s = smooth(singing(list[i]!.id));
-    /* H-29: one with a child in arms goes on holding it, whatever else is going on: only the head turns to whom they are with */
-    if (list[i]!.holds === 'infant') return { doing: was?.doing ?? NURSE, n: was?.n ?? 0, k: 1, laid: nursing(t), look: was?.look ?? null };
     if (s < 0.004 || list[i]!.does?.some((d) => d.act === 'play')) return was;
     const k = s + (1 - s) * (was?.k ?? 0), old = was ? was.laid.map((l) => ({ ...l, k: (l.k * was.k * (1 - s)) / k })) : [];
     return { doing: was?.doing ?? SONG, n: was?.n ?? 0, k, laid: [...old, ...WAYS.sing!(t, people[i]!, { seated: !!plans[i]?.seated }).map((l) => ({ ...l, k: (l.k * s) / k }))], look: was?.look ?? null };
   };
 }
-const NURSE: Doing = { act: 'hold', note: { text: 'Держит ребёнка на руках.', provenance: [], evidence: 'reconstruction' } };
-/** a child in arms: the left forearm under it, its head in the crook of the elbow, the right hand about it from outside; rocked a little */
-const nursing = (t: number): Laid[] => { const w = Math.sin(t * 1.25), y = 0.006 * w; return one({ left: to([-0.09, 1.075 + y, -0.215], [-0.95, 0.12, -0.12], [0.1, 0.85, 0.5], { curl: 0.35, elbow: [0.95, -0.85, 0.1] }), right: to([0.045, 1.1 + y, -0.3], [-0.9, 0.2, 0.2], [0.1, 0.25, 0.96], { curl: 0.3, elbow: [0.9, -0.8, -0.1] }), body: { roll: 0.022 * w, lean: -0.03, nod: -0.16 + 0.02 * Math.sin(t * 0.4) } }); };
 const SONG: Doing = { act: 'sing', note: { text: 'Подхватывает песню.', provenance: [], evidence: 'reconstruction' } };
 /** blown on, rubbed: the hands of someone who only waits in the cold (poses.ts does it by itself for those without a doing) */
 export const COLD = { rubbing, blowing };
