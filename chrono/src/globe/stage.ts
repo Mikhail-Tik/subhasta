@@ -219,7 +219,7 @@ export class Stage {
   private director(frame: Frame): Pose | null {
     const film = frame.pose, b = this.battle;
     /* the battlefield is seen almost from above, like the plan on a table, a little tilted so that the ground keeps its depth */
-    if (b) return { lat: b.centre.lat - b.extentKm * 0.0006, lng: b.centre.lng, distance: b.extentKm * 2.15, pitch: 22, bearing: 0, fov: 35 };
+    if (b) return { lat: b.centre.lat - b.extentKm * 0.0005, lng: b.centre.lng, distance: b.extentKm * 1.8, pitch: 22, bearing: 0, fov: 35 };
     if (this.level === 'globe' && !this.followed) return null;
     const f = this.followedAt(frame.day);
     const at = f?.at ?? { lat: film.lat, lng: film.lng };

@@ -109,6 +109,17 @@
 .cg-f-card-src{color:rgba(42,36,28,.78)}
 .cg-f-card-src a{color:#2a4f73}
 .cg-f-card-ev-reconstruction{color:#8a4f1d}
+.cg-f-card-story{margin:.2rem 0 .35rem;font:500 max(.9rem,13px)/1.45 var(--serif)}
+.cg-f-card-now{margin:.2rem 0 .35rem;font:600 max(.72rem,11px)/1.3 var(--mono);color:rgba(42,36,28,.8)}
+.cg-f-card-more{margin-top:.4rem;border-top:1px solid rgba(42,36,28,.18);padding-top:.35rem}
+.cg-f-card-more summary{cursor:pointer;font:600 max(.7rem,10.5px)/1.3 var(--mono);letter-spacing:.04em;color:rgba(42,36,28,.7)}
+/* the town close up in the sheet's corner: who holds it at this hour, and the hours it changed hands */
+.cg-f-inset{pointer-events:auto;cursor:pointer}
+.cg-f-inset-box{fill:#f4eddd;stroke:rgba(42,36,28,.6);stroke-width:1.2;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.cg-f-inset-head{font:600 italic 13px var(--serif);fill:#2a241c}
+.cg-f-inset-who{font:600 9.5px var(--mono);fill:#2a241c}
+.cg-f-inset-mark{font:500 8.5px var(--mono);fill:#2a241c;paint-order:stroke;stroke:#f4eddd;stroke-width:2.5px}
+.cg-f-inset-hour{font:500 8.5px var(--mono);fill:rgba(42,36,28,.75)}
 .cg-f-unit rect{stroke:#2a241c;stroke-width:1.3}
 .cg-f-unit:hover rect:first-of-type{stroke-width:2.6}
 .cg-f-reserve rect:first-of-type{stroke-dasharray:3 2;fill-opacity:.55}

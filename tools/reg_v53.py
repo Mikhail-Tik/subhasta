@@ -27,11 +27,22 @@ def unit(id_, side, name, level, arm, commander, positions, unit_id=None, note=N
     return r
 def phase(day, time, title, text, sources, label=None, evidence='mentioned'):
     return {'date_ns': day, 'time': time, 'time_label': label, 'title': title, 'text': text, 'evidence': evidence, 'sources': sources if isinstance(sources, list) else [sources]}
-def feat(id_, kind, name, sources, px=None, line=None, evidence='documented', extra=None):
+def feat(id_, kind, name, sources, px=None, line=None, evidence='documented', extra=None, story=None, story_sources=None, what=None, quarters=None, streets=None, held=None):
     r = {'id': id_, 'kind': kind, 'name': name, 'evidence': evidence, 'sources': sources if isinstance(sources, list) else [sources]}
     if px: r['px'] = list(px)
     if line: r['line_px'] = [list(q) for q in line]
     if extra: r['placed_extra'] = extra
+    # the card's first line (what happened here), the kind's word where it would mislead, a town's quarters and streets, its holders
+    if story: r['story'] = story
+    if story_sources: r['story_sources'] = story_sources if isinstance(story_sources, list) else [story_sources]
+    if what: r['what'] = what
+    if quarters: r['quarters_px'] = [[list(q) for q in poly] for poly in quarters]
+    if streets: r['streets_px'] = [[list(q) for q in ln] for ln in streets]
+    if held: r['held'] = held
+    return r
+def held(time, side, sources, label=None):
+    r = {'time': time, 'side': side, 'sources': sources if isinstance(sources, list) else [sources]}
+    if label: r['time_label'] = label
     return r
 def hq(who, pid, day, time, px, place, sources, note=None, evidence='mentioned'):
     r = {'who': who, 'person_id': pid, 'date_ns': day, 'time': time, 'px': list(px), 'place': place, 'evidence': evidence, 'sources': sources if isinstance(sources, list) else [sources]}
@@ -39,7 +50,7 @@ def hq(who, pid, day, time, px, place, sources, note=None, evidence='mentioned')
     return r
 def fig(side, men, what, sources): return {'side': side, 'men': men, 'what': what, 'sources': sources if isinstance(sources, list) else [sources]}
 def save(name, reg):
-    used = {s['edition'] for part in ('features', 'units', 'phases', 'hq', 'strengths', 'losses') for x in reg['battle'].get(part, []) for s in (x.get('sources', []) + [q for p in x.get('positions', []) for q in p['sources']])} if 'battle' in reg else {s['edition'] for x in reg['phases'] for s in x['sources']}
+    used = {s['edition'] for part in ('features', 'units', 'phases', 'hq', 'strengths', 'losses') for x in reg['battle'].get(part, []) for s in (x.get('sources', []) + x.get('story_sources', []) + [q for h in x.get('held', []) for q in h['sources']] + [q for p in x.get('positions', []) for q in p['sources']])} if 'battle' in reg else {s['edition'] for x in reg['phases'] for s in x['sources']}
     used |= {p['edition'] for p in reg.get('plans', {}).values() if p.get('edition')}
     reg['editions'] = {k: EDITIONS[k] for k in sorted(used)}
     path = os.path.join(ROOT, 'data', 'research', 'v53', name)

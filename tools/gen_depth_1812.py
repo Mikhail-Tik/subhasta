@@ -812,6 +812,17 @@ def v52_battle(reg):
         if f.get('px') or f.get('ll'): r['point'] = pt(f)
         if f.get('line_px'): r['line'] = [ll(q) for q in f['line_px']]
         if f.get('evidence'): r['evidence'] = f['evidence']
+        # a town drawn as its plan draws it, who held it hour by hour, and what happened at the place (the card's first line)
+        if f.get('what'): r['what'] = cut(f['what'], 40)
+        if f.get('story'): r['told'] = {'text': cut(f['story'], 320), 'provenance': prov(f.get('story_sources') or f['sources'])}
+        if f.get('quarters_px'): r['quarters'] = [[ll(q) for q in poly] for poly in f['quarters_px']]
+        if f.get('streets_px'): r['streets'] = [[ll(q) for q in ln] for ln in f['streets_px']]
+        if f.get('held'):
+            r['held'] = []
+            for h in f['held']:
+                hr = {'time': h['time'], 'side': 'contested' if h['side'] == 'contested' else SIDE.get(h['side'], h['side']), 'provenance': prov(h['sources'])}
+                if h.get('time_label'): hr['timeLabel'] = cut(h['time_label'], 80)
+                r['held'].append(hr)
         feats.append(r)
     day0 = b['date_ns']
     phases = []

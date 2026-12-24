@@ -14,7 +14,7 @@ import type { EraIndex } from '../core/era';
 import { battleClock, unitsAt } from '../core/battle';
 import { llToVec } from '../core/math';
 import { readTactics, type Tactics } from '../core/tactics';
-import type { BattleUnit, FieldFeature, TacticalBattle } from '../types/chronoglobe';
+import type { BattleUnit, FieldFeature, GeoCoordinate, TacticalBattle } from '../types/chronoglobe';
 import { planTactics } from './plantactics';
 import { tacticsSvg } from './tactics';
 import { PALETTE } from './tokens';
@@ -39,6 +39,69 @@ const f1 = (n: number): string => n.toFixed(1);
 type Pt = [number, number];
 interface Rect { x: number; y: number; w: number; h: number }
 const hits = (a: Rect, b: Rect): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+/* the sheet keeps its drawing inside its edge: a line or an outline of the ground is cut where it leaves the sheet (local km) */
+const clipSeg = (a: Pt, b: Pt, e: number): [Pt, Pt] | null => {
+  let t0 = 0, t1 = 1;
+  const dx = b[0] - a[0], dy = b[1] - a[1], p = [-dx, dx, -dy, dy], q = [a[0] + e, e - a[0], a[1] + e, e - a[1]];
+  for (let i = 0; i < 4; i++) {
+    const pi = p[i]!, qi = q[i]!;
+    if (pi === 0) { if (qi < 0) return null; continue; }
+    const r = qi / pi;
+    if (pi < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+  }
+  return [[a[0] + t0 * dx, a[1] + t0 * dy], [a[0] + t1 * dx, a[1] + t1 * dy]];
+};
+const clipLine = (pts: Pt[], e: number): Pt[][] => {
+  const out: Pt[][] = [];
+  let cur: Pt[] = [];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const c = clipSeg(pts[i]!, pts[i + 1]!, e);
+    if (!c) { if (cur.length > 1) out.push(cur); cur = []; continue; }
+    const last = cur[cur.length - 1];
+    if (last && Math.hypot(last[0] - c[0][0], last[1] - c[0][1]) < 1e-9) cur.push(c[1]);
+    else { if (cur.length > 1) out.push(cur); cur = [c[0], c[1]]; }
+  }
+  if (cur.length > 1) out.push(cur);
+  return out;
+};
+const clipPoly = (pts: Pt[], e: number): Pt[] => {
+  let out = pts;
+  const sides: [(p: Pt) => boolean, (a: Pt, b: Pt) => Pt][] = [
+    [(p) => p[0] >= -e, (a, b) => [-e, a[1] + ((-e - a[0]) / (b[0] - a[0])) * (b[1] - a[1])]],
+    [(p) => p[0] <= e, (a, b) => [e, a[1] + ((e - a[0]) / (b[0] - a[0])) * (b[1] - a[1])]],
+    [(p) => p[1] >= -e, (a, b) => [a[0] + ((-e - a[1]) / (b[1] - a[1])) * (b[0] - a[0]), -e]],
+    [(p) => p[1] <= e, (a, b) => [a[0] + ((e - a[1]) / (b[1] - a[1])) * (b[0] - a[0]), e]],
+  ];
+  for (const [inside, cut] of sides) {
+    const inp = out;
+    out = [];
+    for (let i = 0; i < inp.length; i++) {
+      const cur = inp[i]!, prev = inp[(i + inp.length - 1) % inp.length]!;
+      if (inside(cur)) { if (!inside(prev)) out.push(cut(prev, cur)); out.push(cur); } else if (inside(prev)) out.push(cut(prev, cur));
+    }
+  }
+  return out;
+};
+/* a river is drawn as a hand on an engraved plan draws it: one smooth stroke through its points (Catmull-Rom as Béziers) */
+const smooth = (p: Pt[]): string => {
+  if (p.length < 3) return p.map((q, i) => `${i ? 'L' : 'M'}${f1(q[0])} ${f1(q[1])}`).join('');
+  let d = `M${f1(p[0]![0])} ${f1(p[0]![1])}`;
+  for (let i = 0; i + 1 < p.length; i++) {
+    const a = p[i - 1] ?? p[i]!, b = p[i]!, c = p[i + 1]!, n = p[i + 2] ?? c;
+    d += `C${f1(b[0] + (c[0] - a[0]) / 6)} ${f1(b[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (n[0] - b[0]) / 6)} ${f1(c[1] - (n[1] - b[1]) / 6)} ${f1(c[0])} ${f1(c[1])}`;
+  }
+  return d;
+};
+const inPoly = (x: number, y: number, poly: Pt[]): boolean => {
+  let on = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i]!, b = poly[j]!;
+    if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) on = !on;
+  }
+  return on;
+};
+const hhmm = (m: number): string => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
+const pathOf = (p: Pt[], close = false): string => p.map((q, i) => `${i ? 'L' : 'M'}${f1(q[0])} ${f1(q[1])}`).join('') + (close ? 'Z' : '');
 
 export class Field {
   readonly element = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -50,6 +113,10 @@ export class Field {
   private faceAngle = Math.PI;
   /** the card of a place of the plan: what the source says it is and how it was put on the sheet */
   private card: HTMLDivElement | null = null;
+  /* the frame being drawn: the sheet's half-side, the projection of a local point, the hour (set at the top of draw) */
+  private half = 1;
+  private S: (x: number, y: number) => Pt | null = () => null;
+  private minutes = 0;
 
   /** `slot`: the place among the globe's titles the plan takes (the stage keeps it from the start, so the order of the layers holds). */
   constructor(slot: ChildNode, private readonly ix: EraIndex, private readonly pick: (u: BattleUnit, b: TacticalBattle) => void) {
@@ -118,6 +185,7 @@ export class Field {
     this.faceAngle = fp ? Math.atan2(fp[1] - c0[1], fp[0] - c0[0]) : Math.PI;
     const km = (kmX + kmY) / 2;
     const e = b.extentKm / 2, out: string[] = [];
+    this.half = e; this.S = S; this.minutes = minutes;
     const path = (pts: (Pt | null)[]): string => { const ok = pts.filter((p): p is Pt => !!p); return ok.map((p, i) => `${i ? 'L' : 'M'}${f1(p[0])} ${f1(p[1])}`).join(''); };
     const edge = (n: number): Pt[] => {
       const pts: Pt[] = [];
@@ -145,6 +213,8 @@ export class Field {
     const taken: Rect[] = [];
     if (s0 && s2) taken.push({ x: Math.min(s0[0], s2[0]) - 6, y: Math.min(s0[1], s2[1]) - 20, w: Math.abs(s2[0] - s0[0]) + 40, h: 26 });
     if (n0) taken.push({ x: n0[0] - 16, y: n0[1] - 44, w: 32, h: 52 });
+    const insetAt = this.insetBox(b, e, w, h);
+    if (insetAt) taken.push(insetAt);
     /* «Тактика сверху» takes its room before the names of the ground: while it is on, its texts come first */
     const colourOf = (side: string): string => hex(PALETTE[this.ix.pkg.factions.find((s) => s.id === side)?.color ?? 'parchment']);
     const tac = planTactics.on ? tacticsSvg(this.tactics ??= readTactics(b, this.ix), { project: ll, colour: colourOf, minutes, focus: planTactics.focus }, taken) : null;
@@ -152,8 +222,7 @@ export class Field {
     const names: string[] = [];
     for (const f of features) out.push(this.place(f, ll, km));
     for (const f of features) {
-      const at = f.point ?? (f.line ? f.line[Math.floor(f.line.length / 2)] : undefined);
-      const p = at ? ll(at.lat, at.lng) : null;
+      const p = this.nameAt(f);
       if (!p) continue;
       const water = f.kind === 'river' || f.kind === 'stream', work = f.kind === 'redoubt' || f.kind === 'fleche' || f.kind === 'battery';
       const size = f.kind === 'town' ? 16 : work ? 10 : 13.5;
@@ -260,7 +329,8 @@ export class Field {
       out.push(`<path class="cg-f-north" d="M${f1(n0[0] - Math.sin(a) * 5)} ${f1(n0[1] + Math.cos(a) * 5)}L${f1(tip[0])} ${f1(tip[1])}L${f1(n0[0] + Math.sin(a) * 5)} ${f1(n0[1] - Math.cos(a) * 5)}Z"/>`
         + `<text class="cg-f-km" x="${f1(tip[0] + Math.cos(a) * 9)}" y="${f1(tip[1] + Math.sin(a) * 9 + 4)}" text-anchor="middle">С</text>`);
     }
-    const svg = out.join('') + marks.join('') + (tac?.svg ?? '') + names.join('') + labels.join('') + flags.join('');
+    const inset = insetAt ? this.inset(b, insetAt, colourOf) : '';
+    const svg = this.defs(colourOf) + out.join('') + marks.join('') + (tac?.svg ?? '') + names.join('') + labels.join('') + flags.join('') + inset;
     if (svg !== this.shown) { this.element.innerHTML = svg; this.shown = svg; }
     this.element.style.opacity = opacity.toFixed(3);
   }
@@ -269,12 +339,66 @@ export class Field {
   private place(f: FieldFeature, ll: (lat: number, lng: number) => Pt | null, km: number): string {
     const drawn = this.feature(f, ll, km);
     if (!drawn) return '';
-    const at = f.point ? ll(f.point.lat, f.point.lng) : null;
-    const line = f.line ? f.line.map((c) => ll(c.lat, c.lng)).filter((p): p is Pt => !!p) : [];
-    const hit = line.length > 1 && f.kind !== 'wood'
-      ? `<path class="cg-f-hit" d="${line.map((p, i) => `${i ? 'L' : 'M'}${f1(p[0])} ${f1(p[1])}`).join('')}" fill="none" stroke-width="14"/>`
+    const at = this.spot(f.point);
+    const parts = f.kind === 'wood' || (f.kind === 'town' && (f.quarters?.length || (f.line?.length ?? 0) >= 3)) ? [] : this.pieces(f.line);
+    const hit = parts.length
+      ? `<path class="cg-f-hit" d="${parts.map((q) => pathOf(q)).join('')}" fill="none" stroke-width="14"/>`
       : at ? `<circle class="cg-f-hit" cx="${f1(at[0])}" cy="${f1(at[1])}" r="${f1(Math.max(12, km * (f.kind === 'town' ? 0.22 : 0.12)))}"/>` : '';
-    return `<g class="cg-f-feat" data-feature="${esc(f.id)}"><title>${esc(`${FEATURE_RU[f.kind]}: ${f.name}`)}</title>${drawn}${hit}</g>`;
+    return `<g class="cg-f-feat" data-feature="${esc(f.id)}"><title>${esc(`${f.what ?? FEATURE_RU[f.kind]}: ${f.name}`)}</title>${drawn}${hit}</g>`;
+  }
+
+  private sideColour(side: string): string { return hex(PALETTE[this.ix.pkg.factions.find((x) => x.id === side)?.color ?? 'parchment']); }
+  private sideName(side: string): string { return side === 'contested' ? 'бой в городе, обе стороны' : this.ix.pkg.factions.find((x) => x.id === side)?.label ?? side; }
+
+  /** Where the town's close view goes: the sheet's south-east corner, when the battle has a town drawn by its quarters. */
+  private insetBox(b: TacticalBattle, e: number, w: number, h: number): Rect | null {
+    if (!b.features.some((f) => f.quarters?.length && f.held?.length)) return null;
+    const c = this.S(e - 0.15, -e + 0.15);
+    if (!c) return null;
+    const W = Math.min(300, w * 0.2), H = W * 0.78;
+    const box = { x: c[0] - W, y: c[1] - H, w: W, h: H };
+    return box.x < 4 || box.y < 4 || box.x + box.w > w - 4 || box.y + box.h > h - 4 ? null : box;
+  }
+
+  /** The town close up, in the colour of the side that holds it at this hour, with the hours it changed hands under it. */
+  private inset(b: TacticalBattle, box: Rect, colourOf: (side: string) => string): string {
+    const f = b.features.find((x) => x.quarters?.length && x.held?.length);
+    if (!f) return '';
+    const who = this.holder(f), at = battleClock(b);
+    const fill = !who ? INK : who.side === 'contested' ? 'url(#cg-f-both)' : colourOf(who.side);
+    /* the quarters and streets in local km, fitted to the box above its strip of hours */
+    const loc = (c: GeoCoordinate): Pt => this.local(c.lat, c.lng);
+    const qs = f.quarters!.map((q) => q.map(loc)), st = (f.streets ?? []).map((q) => q.map(loc));
+    const all = qs.flat();
+    const x0 = Math.min(...all.map((p) => p[0])), x1 = Math.max(...all.map((p) => p[0])), y0 = Math.min(...all.map((p) => p[1])), y1 = Math.max(...all.map((p) => p[1]));
+    const pad = 12, top = 30, strip = 34;
+    const k = Math.min((box.w - pad * 2) / Math.max(1e-6, x1 - x0), (box.h - top - strip - pad) / Math.max(1e-6, y1 - y0));
+    const ox = box.x + (box.w - (x1 - x0) * k) / 2, oy = box.y + top + (box.h - top - strip - pad - (y1 - y0) * k) / 2;
+    const P = (p: Pt): Pt => [ox + (p[0] - x0) * k, oy + (y1 - p[1]) * k];
+    const out: string[] = [`<g class="cg-f-inset cg-f-pick" data-feature="${esc(f.id)}"><title>${esc(`${f.name}: кто держит город`)}</title>`,
+      `<rect class="cg-f-inset-box" x="${f1(box.x)}" y="${f1(box.y)}" width="${f1(box.w)}" height="${f1(box.h)}" rx="3"/>`,
+      `<text class="cg-f-inset-head" x="${f1(box.x + 10)}" y="${f1(box.y + 15)}">${esc(f.name)} крупно</text>`,
+      `<text class="cg-f-inset-who" x="${f1(box.x + 10)}" y="${f1(box.y + 26)}">${esc(who ? `Город держит: ${this.sideName(who.side)}` : 'Город ещё не занят в источнике')}</text>`];
+    for (const q of qs) out.push(`<path d="${pathOf(q.map(P), true)}" fill="${fill}" fill-opacity="${who ? 0.62 : 0.3}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`);
+    if (st.length) out.push(`<path d="${st.map((q) => pathOf(q.map(P))).join('')}" fill="none" stroke="${PAPER}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`);
+    for (const g of b.features) {
+      if (g.id === f.id || !g.point || !['bridge', 'redoubt', 'battery'].includes(g.kind) && !(g.kind === 'town' && g.line)) continue;
+      const p = P(loc(g.point));
+      if (p[0] < box.x + 4 || p[0] > box.x + box.w - 4 || p[1] < box.y + top || p[1] > box.y + box.h - strip) continue;
+      out.push(`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="2.6" fill="${INK}"/><text class="cg-f-inset-mark" x="${f1(p[0] + 5)}" y="${f1(p[1] + 3)}">${esc(g.what ?? FEATURE_RU[g.kind])}</text>`);
+    }
+    /* the strip of hours: one band for each holder, from its hour to the next; the hour of the plan as a hair across it */
+    const h0 = at(f.held![0]!.time), h1 = Math.max(at(f.held![f.held!.length - 1]!.time) + 60, h0 + 60);
+    const sx = (m: number): number => box.x + 10 + ((m - h0) / (h1 - h0)) * (box.w - 20), sy = box.y + box.h - strip + 8;
+    f.held!.forEach((q, i) => {
+      const a = at(q.time), z = i + 1 < f.held!.length ? at(f.held![i + 1]!.time) : h1;
+      const c = q.side === 'contested' ? 'url(#cg-f-both)' : colourOf(q.side);
+      out.push(`<rect x="${f1(sx(a))}" y="${f1(sy)}" width="${f1(Math.max(1, sx(z) - sx(a)))}" height="9" fill="${c}" stroke="${INK}" stroke-width=".6"><title>${esc(`${q.timeLabel ?? q.time}: ${this.sideName(q.side)}`)}</title></rect>`);
+      if (i === 0 || i % 2 === 0) out.push(`<text class="cg-f-inset-hour" x="${f1(sx(a))}" y="${f1(sy + 20)}">${esc(q.time)}</text>`);
+    });
+    const now = Math.min(h1, Math.max(h0, this.minutes));
+    out.push(`<path d="M${f1(sx(now))} ${f1(sy - 3)}V${f1(sy + 12)}" stroke="${INK}" stroke-width="2"/></g>`);
+    return out.join('');
   }
 
   /** The card of a place: its kind and name, how the plan put it there, the source and how firm it is. */
@@ -285,22 +409,34 @@ export class Field {
     c.className = 'cg-f-card';
     c.setAttribute('role', 'dialog');
     c.setAttribute('aria-label', f.name);
-    const src = this.ix.provenance(f.provenance);
     const t = (tag: string, cls: string, text: string): HTMLElement => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
     const close = t('button', 'cg-f-card-x', '×');
     close.setAttribute('type', 'button');
     close.setAttribute('aria-label', 'Закрыть');
     close.addEventListener('click', (ev) => { ev.stopPropagation(); this.hideCard(); });
-    const parts: HTMLElement[] = [close, t('p', 'cg-f-card-kind', FEATURE_RU[f.kind]), t('h3', 'cg-f-card-name', f.name)];
-    parts.push(t('p', 'cg-f-card-text', `Как поставлено: ${f.placed}`));
-    if (f.evidence) parts.push(t('p', `cg-f-card-ev cg-f-card-ev-${f.evidence}`, `Достоверность: ${EVIDENCE_RU[f.evidence]}`));
-    const from = t('p', 'cg-f-card-src', '');
-    from.append(document.createTextNode('Источник: '));
-    const title = `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}`;
-    if (src.url) { const a = document.createElement('a'); a.href = src.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = title; from.append(a); }
-    else from.append(document.createTextNode(title));
-    if (src.citation_detail) from.append(document.createTextNode(`, ${src.citation_detail}`));
-    parts.push(from);
+    const parts: HTMLElement[] = [close, t('p', 'cg-f-card-kind', f.what ?? FEATURE_RU[f.kind]), t('h3', 'cg-f-card-name', f.name)];
+    if (f.told) parts.push(t('p', 'cg-f-card-story', f.told.text));
+    const who = this.holder(f);
+    if (who && this.battle) parts.push(t('p', 'cg-f-card-now', `${hhmm(this.minutes)}: город держит ${this.sideName(who.side).toLowerCase()}${who.label ? ` (${who.label})` : ''}`));
+    /* the second layer: how the plan put it there, how firm that is, the source of the place and of its story */
+    const more = document.createElement('details');
+    more.className = 'cg-f-card-more';
+    more.append(t('summary', '', 'Откуда это известно'));
+    more.append(t('p', 'cg-f-card-text', `Как поставлено: ${f.placed}`));
+    if (f.evidence) more.append(t('p', `cg-f-card-ev cg-f-card-ev-${f.evidence}`, `Достоверность: ${EVIDENCE_RU[f.evidence]}`));
+    const cite = (label: string, pr: typeof f.provenance): HTMLElement => {
+      const src = this.ix.provenance(pr), from = t('p', 'cg-f-card-src', '');
+      from.append(document.createTextNode(`${label}: `));
+      const title = `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}`;
+      if (src.url) { const a = document.createElement('a'); a.href = src.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = title; from.append(a); }
+      else from.append(document.createTextNode(title));
+      if (src.citation_detail) from.append(document.createTextNode(`, ${src.citation_detail}`));
+      return from;
+    };
+    more.append(cite('Источник места', f.provenance));
+    if (f.told) more.append(cite('Источник рассказа', f.told.provenance));
+    if (!f.told) more.open = true;
+    parts.push(more);
     c.replaceChildren(...parts);
     if (c.parentElement !== host) host.append(c);
     const r = host.getBoundingClientRect();
@@ -312,32 +448,105 @@ export class Field {
 
   private hideCard(): void { this.card?.remove(); }
 
-  /** A feature of the ground, drawn at its size on the ground. */
-  private feature(f: FieldFeature, ll: (lat: number, lng: number) => Pt | null, km: number): string {
-    const at = f.point ? ll(f.point.lat, f.point.lng) : null;
-    const line = f.line ? f.line.map((c) => ll(c.lat, c.lng)).filter((p): p is Pt => !!p) : [];
-    const d = line.map((p, i) => `${i ? 'L' : 'M'}${f1(p[0])} ${f1(p[1])}`).join('');
+  /** A line of the ground in local kilometres, cut at the sheet's edge, on the screen: one or more pieces. */
+  private pieces(line: GeoCoordinate[] | undefined): Pt[][] {
+    if (!line || line.length < 2) return [];
+    const loc = line.map((c) => this.local(c.lat, c.lng));
+    return clipLine(loc, this.half).map((q) => q.map((p) => this.S(p[0], p[1])).filter((p): p is Pt => !!p)).filter((q) => q.length > 1);
+  }
+  /** An outline of the ground (a wood, a quarter) cut at the sheet's edge, on the screen. */
+  private outline(poly: GeoCoordinate[]): Pt[] {
+    const loc = clipPoly(poly.map((c) => this.local(c.lat, c.lng)), this.half);
+    return loc.map((p) => this.S(p[0], p[1])).filter((p): p is Pt => !!p);
+  }
+  /** A point of the ground on the screen, or null when it lies off the sheet. */
+  private spot(c: GeoCoordinate | undefined): Pt | null {
+    if (!c) return null;
+    const [x, y] = this.local(c.lat, c.lng), e = this.half;
+    return Math.abs(x) > e || Math.abs(y) > e ? null : this.S(x, y);
+  }
+  /** Where a place's name goes: beside its point, or at the middle of the part of its line that is on the sheet. */
+  private nameAt(f: FieldFeature): Pt | null {
+    if (f.point) return this.spot(f.point);
+    const ps = this.pieces(f.line);
+    const longest = ps.sort((a, b) => b.length - a.length)[0];
+    return longest ? longest[Math.floor(longest.length / 2)]! : null;
+  }
+  /** Who holds a place at this hour: the last recorded holder up to it, or null before the first record. */
+  private holder(f: FieldFeature): { side: string; time: string; label?: string } | null {
+    if (!f.held?.length || !this.battle) return null;
+    const at = battleClock(this.battle);
+    let last: { side: string; time: string; label?: string } | null = null;
+    for (const q of f.held) if (at(q.time) <= this.minutes) last = { side: q.side, time: q.time, label: q.timeLabel };
+    return last;
+  }
+  /** The patterns the sheet needs: a town fought over is hatched in both sides' colours. */
+  private defs(colourOf: (side: string) => string): string {
+    return `<defs><pattern id="cg-f-both" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="3.5" height="7" fill="${colourOf('russia')}"/><rect x="3.5" width="3.5" height="7" fill="${colourOf('coalition')}"/></pattern></defs>`;
+  }
+
+  /** A feature of the ground, drawn at its size on the ground, in the manner of the engraved plans of the time. */
+  private feature(f: FieldFeature, _ll: (lat: number, lng: number) => Pt | null, km: number): string {
+    const at = this.spot(f.point);
+    const parts = this.pieces(f.line);
+    const d = parts.map((q) => pathOf(q)).join('');
     switch (f.kind) {
-      case 'river': case 'stream':
-        return d ? `<path d="${d}" fill="none" stroke="${WATER}" stroke-width="${f1(Math.max(1.4, km * (f.kind === 'river' ? 0.05 : 0.028)))}" stroke-linecap="round" stroke-linejoin="round"/>` : '';
+      case 'river': {
+        /* a river by its two banks: a dark edge and the paler water between */
+        const wd = Math.max(1.8, km * 0.05);
+        return parts.map((q) => { const sd = smooth(q); return `<path d="${sd}" fill="none" stroke="${WATER}" stroke-width="${f1(wd + 2.4)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${sd}" fill="none" stroke="#a9c7de" stroke-width="${f1(wd)}" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('');
+      }
+      case 'stream':
+        return parts.map((q) => `<path d="${smooth(q)}" fill="none" stroke="${WATER}" stroke-width="${f1(Math.max(1.4, km * 0.028))}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
       case 'road':
         return d ? `<path d="${d}" fill="none" stroke="${ROAD}" stroke-width="${f1(Math.max(2.4, km * 0.035))}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${PAPER}" stroke-width="${f1(Math.max(1, km * 0.016))}" stroke-linecap="round"/>` : '';
       case 'ravine':
         return d ? `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="5 3"/>` : '';
       case 'wood': {
         const out: string[] = [];
-        if (line.length > 2) out.push(`<path d="${d}Z" fill="${WOOD}" fill-opacity=".22" stroke="${WOOD}" stroke-opacity=".5"/>`);
-        const c = at ?? line[0];
-        if (!c) return out.join('');
+        const poly = f.line && f.line.length > 2 ? this.outline(f.line) : [];
+        if (poly.length > 2) out.push(`<path d="${pathOf(poly, true)}" fill="${WOOD}" fill-opacity=".2" stroke="${WOOD}" stroke-opacity=".45"/>`);
         let seed = 7;
         const rnd = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const r = Math.max(1.6, km * 0.032);
+        if (poly.length > 2) {
+          /* the trees stand inside the wood's outline, as the plan's little crowns do */
+          const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]);
+          const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+          const n = Math.min(90, Math.max(12, Math.round(((x1 - x0) * (y1 - y0)) / (r * r * 14))));
+          for (let i = 0, k = 0; i < n * 3 && k < n; i++) {
+            const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0);
+            if (!inPoly(x, y, poly)) continue;
+            k++;
+            out.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${WOOD}" fill-opacity=".55"/>`);
+          }
+          return out.join('');
+        }
+        const c = at;
+        if (!c) return out.join('');
         for (let i = 0; i < 40; i++) {
-          const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * km * 0.5;
-          out.push(`<circle cx="${f1(c[0] + Math.cos(a) * r)}" cy="${f1(c[1] + Math.sin(a) * r * 0.7)}" r="${f1(Math.max(1.6, km * 0.032))}" fill="${WOOD}" fill-opacity=".55"/>`);
+          const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * km * 0.5;
+          out.push(`<circle cx="${f1(c[0] + Math.cos(a) * rr)}" cy="${f1(c[1] + Math.sin(a) * rr * 0.7)}" r="${f1(r)}" fill="${WOOD}" fill-opacity=".55"/>`);
         }
         return out.join('');
       }
       case 'height': {
+        if (parts.length) {
+          /* a slope by its hachures: short strokes from its brow down the fall, on the left of the line's way */
+          const t: string[] = [], step = Math.max(4.5, km * 0.05), len = Math.max(5, km * 0.1);
+          for (const q of parts) {
+            for (let i = 0; i + 1 < q.length; i++) {
+              const a = q[i]!, b = q[i + 1]!, L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+              if (L < 0.5) continue;
+              const ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, nx = uy, ny = -ux;
+              for (let s = 0; s < L; s += step) {
+                const x = a[0] + ux * s, y = a[1] + uy * s, k = len * (0.7 + 0.3 * Math.sin(s * 0.9 + i));
+                t.push(`M${f1(x)} ${f1(y)}L${f1(x + nx * k)} ${f1(y + ny * k)}`);
+              }
+            }
+          }
+          return `<path d="${t.join('')}" stroke="${INK}" stroke-opacity=".42" stroke-width="1"/>`;
+        }
         if (!at) return '';
         const t: string[] = [];
         for (let i = 0; i < 24; i++) {
@@ -347,11 +556,25 @@ export class Field {
         return `<path d="${t.join('')}" stroke="${INK}" stroke-opacity=".45" stroke-width="1"/>`;
       }
       case 'village': case 'town': {
-        /* a town drawn by its outline is its wall (Smolensk, 1595–1602): a dark rampart line with the teeth of its crenellation */
-        if (f.kind === 'town' && line.length >= 3) {
+        /* a town drawn as its plan draws it: the quarters in the colour of the side that holds it at this hour, the streets between */
+        if (f.kind === 'town' && f.quarters?.length) {
+          const who = this.holder(f);
+          const fill = !who ? INK : who.side === 'contested' ? 'url(#cg-f-both)' : this.sideColour(who.side);
+          const op = !who ? 0.32 : who.side === 'contested' ? 0.7 : 0.55;
+          const qs = f.quarters.map((poly) => this.outline(poly)).filter((q) => q.length > 2);
+          const st = (f.streets ?? []).flatMap((ln) => this.pieces(ln));
+          const sw = Math.max(1.3, km * 0.022);
+          return qs.map((q) => `<path d="${pathOf(q, true)}" fill="${fill}" fill-opacity="${op}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`).join('')
+            + (st.length ? `<path d="${st.map((q) => pathOf(q)).join('')}" fill="none" stroke="${PAPER}" stroke-width="${f1(sw)}" stroke-linecap="round" stroke-linejoin="round"/>` : '');
+        }
+        /* a town drawn by its outline is its wall (Smolensk, 1595–1602; a monastery's fence): a dark rampart line with the teeth of its crenellation */
+        if (f.kind === 'town' && f.line && f.line.length >= 3) {
+          const ring = this.outline(f.line);
+          if (ring.length < 3) return '';
+          const rd = pathOf(ring, true);
           const wd = Math.max(2.2, km * 0.022);
-          return `<path d="${d}" fill="${INK}" fill-opacity=".06" stroke="${INK}" stroke-width="${f1(wd * 1.7)}" stroke-linejoin="round"/>`
-            + `<path d="${d}" fill="none" stroke="${PAPER}" stroke-width="${f1(wd * 0.6)}" stroke-dasharray="${f1(wd * 0.9)} ${f1(wd * 0.9)}" stroke-linejoin="round"/>`;
+          return `<path d="${rd}" fill="${INK}" fill-opacity=".06" stroke="${INK}" stroke-width="${f1(wd * 1.7)}" stroke-linejoin="round"/>`
+            + `<path d="${rd}" fill="none" stroke="${PAPER}" stroke-width="${f1(wd * 0.6)}" stroke-dasharray="${f1(wd * 0.9)} ${f1(wd * 0.9)}" stroke-linejoin="round"/>`;
         }
         if (!at) return '';
         let seed = [...f.name].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) % 2147483647, 11) || 3;

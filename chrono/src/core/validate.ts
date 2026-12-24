@@ -212,7 +212,10 @@ const fieldKind = z.enum(['village', 'river', 'stream', 'road', 'wood', 'height'
 const sideFigure = figure.extend({ side: id });
 const battle = z.strictObject({
   id, name: text, chapterId: id, date: hdate, centre: geo, extentKm: z.number().min(1).max(80),
-  features: z.array(z.strictObject({ id, kind: fieldKind, name: text, point: geo.optional(), line: z.array(geo).min(2).optional(), placed: text, evidence: evidence.optional(), provenance })),
+  features: z.array(z.strictObject({ id, kind: fieldKind, name: text, point: geo.optional(), line: z.array(geo).min(2).optional(), placed: text, evidence: evidence.optional(), provenance,
+    what: z.string().min(1).max(40).optional(), told: z.strictObject({ text: z.string().min(1).max(320), provenance }).optional(),
+    quarters: z.array(z.array(geo).min(3)).optional(), streets: z.array(z.array(geo).min(2)).optional(),
+    held: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), side: id, provenance })).min(1).optional() })),
   phases: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), date: isoDate.optional(), title: z.string().min(1).max(90), text: z.string().min(1).max(320), evidence: evidence.optional(), provenance })),
   units: z.array(z.strictObject({
     id, side: id, name: text, unitId: id.optional(), level: z.enum(['army', 'corps', 'division', 'brigade', 'regiment', 'detachment', 'battery']), arm,
@@ -582,7 +585,7 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
   for (const x of pkg.battles ?? []) {
     const at = `сражение «${x.id}»`;
     if (!chapterIds.has(x.chapterId)) err(`${at}: нет главы «${x.chapterId}»`);
-    cite(at, [...x.provenance, ...x.features.map((f) => f.provenance), ...x.phases.map((f) => f.provenance), ...x.hq.map((f) => f.provenance),
+    cite(at, [...x.provenance, ...x.features.flatMap((f) => [f.provenance, ...(f.told ? [f.told.provenance] : []), ...(f.held ?? []).map((h) => h.provenance)]), ...x.phases.map((f) => f.provenance), ...x.hq.map((f) => f.provenance),
       ...x.units.flatMap((u) => u.positions.map((q) => q.provenance)), ...x.strengths.map((f) => f.provenance), ...x.losses.map((f) => f.provenance),
       ...(x.atmosphere ?? []).flatMap((a) => a.provenance), ...(x.literature ?? []).map((l) => l.provenance)]);
     uniq(`${at}, воздух`, (x.atmosphere ?? []).map((a) => a.id));

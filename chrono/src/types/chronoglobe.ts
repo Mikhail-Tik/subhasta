@@ -807,6 +807,15 @@ export interface FieldFeature {
   placed: string;                // как получены координаты: «справочник», «по описанию: …»
   evidence?: Evidence;           // 2.2
   provenance: Provenance;
+  /** what the place is, where the kind's own word would mislead (a monastery drawn by its wall) */
+  what?: string;
+  /** what happened here and why it matters: the card's first line, with its own source */
+  told?: { text: string; provenance: Provenance };
+  /** a town drawn as the plan draws it: its quarters (closed outlines) and its streets */
+  quarters?: GeoCoordinate[][];
+  streets?: GeoCoordinate[][];
+  /** who holds the place from each recorded hour (`contested`: the source has both sides fighting in it) */
+  held?: { time: ClockTime; timeLabel?: string; side: string; provenance: Provenance }[];
 }
 /** `time` places a moment on the battle's clock; `timeLabel`, when given, is how the source says it («рано утром», «около 7 ч»). */
 export interface BattlePhase { time: ClockTime; timeLabel?: string; date?: IsoDate; title: string; text: string; evidence?: Evidence; provenance: Provenance }
