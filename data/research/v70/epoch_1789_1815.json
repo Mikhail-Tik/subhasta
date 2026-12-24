@@ -1326,6 +1326,18 @@
    "url": "https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026207_77377404",
    "host": "facsimile",
    "note": "Копия Ягеллонской цифровой библиотеки (Краков) в Internet Archive: выпуск № 5 официального собрания прусских законов за 1812 год, постранично."
+  },
+  "gossovet-archive-1878-t3-2": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Россия. Государственный совет. Архив",
+   "title": "Архив Государственного совета. Т. 3: Царствование императора Александра I (1801–1810), ч. 2: решения Совета с 28 марта 1801 до января 1810 года, по предметам. СПб., 1878",
+   "year": 1878,
+   "url": "https://archive.org/details/rossijagosudarstvennyjsovetarhivarhiv51",
+   "host": "facsimile",
+   "note": "Журналы Совета при императоре (до 1810 года — Непременный совет; в журналах он назван Государственным) по столбцам, даты по старому стилю. Постраничная копия в Internet Archive; орфография в выдержке обновлена."
+  },
+  "maistre-memoires-1859": {
+   "same_as": "c10-maistre-memoires-1858-letters"
   }
  },
  "beats": [
@@ -14238,6 +14250,104 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображениям страниц (снимки n15–n16, S. 10–11): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "council-serfs-path-to-freedom-1809",
+   "chapter": "finland",
+   "region": "petersburg",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1809-06-12",
+   "date_precision": "day",
+   "headline": "Совет: дай крестьянам надежду, и им почудится «путь к свободе»",
+   "context": "31 мая (12 июня) 1809 года, Петербург. Совет при императоре решает, могут ли казенные крестьяне, давно присвоенные помещиками, искать свободы и спустя десять лет. Ответ — нет: иначе пойдут бесконечные тяжбы и волнения.",
+   "excerpt": {
+    "text": "…могут и те произойти последствия, что крестьяне, спокойно теперь в помещичьем владении находящиеся и в сем состоянии давностию уже времени утвердившиеся, … возмечтав, что им открывается путь к свободе, могут выйти и из повиновения к нарушению общего спокойствия…",
+    "lang": "ru",
+    "speaker": "Государственный совет"
+   },
+   "source": "gossovet-archive-1878-t3-2",
+   "citation_detail": "Стб. 505–506: «1809 года, мая 31. — О десятилетней давности на людей, отыскивающих свободы из владения помещиков»; выдержка — стб. 506",
+   "flag": "V",
+   "place": {
+    "name": "Санкт-Петербург",
+    "lat": 59.939,
+    "lng": 30.316
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (снимок n260, стб. 505–506): дата, заголовок и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "maistre-te-deum-for-peace-1809",
+   "chapter": "finland",
+   "region": "petersburg",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1809-09-19",
+   "date_precision": "day",
+   "headline": "Петербург, молебен о мире: де Местр глядит на «бедную императрицу»",
+   "context": "Сентябрь 1809 года. Сардинский посланник Жозеф де Местр пишет в Кальяри: в Фридрихсгаме подписан мир со Швецией, наутро после известия — молебен и парад. Выше в том же письме он описывает праздник у фаворитки императора М. А. Нарышкиной.",
+   "excerpt": {
+    "text": "…la nouvelle en est arrivée le lundi soir 6 (19) et tout de suite on ordonna un Te Deum et une grande parade pour le lendemain matin. Il me serait difficile de vous peindre ce que j'ai éprouvé pendant cette cérémonie, où je n'ai pu ôter les yeux de dessus la pauvre impératrice régnante. Les conditions sont extrêmement dures pour la Suède.",
+    "lang": "fr",
+    "speaker": "Жозеф де Местр",
+    "addressee": "шевалье де Росси, Кальяри",
+    "translation": "…известие пришло в понедельник вечером, 6 (19), и тотчас велели назавтра утром молебен и большой парад. Трудно мне описать вам, что я испытал во время этой церемонии: я не мог отвести глаз от бедной царствующей императрицы. Условия для Швеции чрезвычайно тяжелы.",
+    "translator": "перевод редакции"
+   },
+   "source": "maistre-memoires-1859",
+   "citation_detail": "Гл. XV «Correspondance de 1809», письмо «A monsieur le chevalier de Rossi, à Cagliari. Septembre 1809», с. 328–331; выдержка — с. 330. В издании «lundi soir 6 (19)»; понедельником было 6 (18) сентября, мир подписан 5 (17) сентября, молебен — наутро, 7 (19) сентября.",
+   "flag": "V",
+   "place": {
+    "name": "Санкт-Петербург",
+    "lat": 59.9343,
+    "lng": 30.3351
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n335, n337; с. 328, 330): адресат, месяц письма и выдержка совпали. В той же фразе издание называет мир «entre la Russie et l'Autriche» — описка, выдержка начата после неё."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "maistre-do-as-you-please-1809",
+   "chapter": "finland",
+   "region": "petersburg",
+   "lens": "everyday",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1809-08-22",
+   "date_precision": "day",
+   "headline": "Де Местр: «Делайте что хотите» — основной закон Петербурга",
+   "context": "10 (22) августа 1809 года, Петербург. Де Местр рассказывает, как дворянин из Харьковской губернии шлет царю длинные письма с упреками и живет себе спокойно. Отсюда его вывод о стране, где рядом крайнее рабство и крайняя свобода.",
+   "excerpt": {
+    "text": "Il n'y a pas de pays où l'on rencontre plus de disparates. On y trouve l'extrême servitude et l'extrême liberté. … Le Russe, qui déteste les minuties et les petites observances, même les règles un peu strictes, traite les autres comme il aime être traité. … Faites ce que vous voudrez est la loi universelle, la loi fondamentale de Pétersbourg.",
+    "lang": "fr",
+    "speaker": "Жозеф де Местр",
+    "translation": "Нет страны, где встретишь больше несообразностей. Здесь находишь крайнее рабство и крайнюю свободу. … Русский, который терпеть не может мелочей и мелких обрядностей, даже чуть строгих правил, обходится с другими так, как любит, чтобы обходились с ним. … «Делайте что хотите» — всеобщий закон, основной закон Петербурга.",
+    "translator": "перевод редакции"
+   },
+   "source": "maistre-memoires-1859",
+   "citation_detail": "Гл. XV, письмо «10 (22 août) 1809», с. 325–327; выдержка — с. 327",
+   "flag": "V",
+   "place": {
+    "name": "Санкт-Петербург",
+    "lat": 59.9343,
+    "lng": 30.3351
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n332–n334, с. 325–327): дата письма и выдержка совпали."
    },
    "evidence": "documented"
   }
