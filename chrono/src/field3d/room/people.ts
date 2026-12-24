@@ -22,7 +22,7 @@ import { busy } from './acts';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { armOf, atDetail, band, bowler, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { armOf, atDetail, band, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -93,9 +93,10 @@ const MANY: Partial<Record<Dress, readonly [number, number]>> = { 'frockcoat-19c
 const SALT = { years: 5988023, stout: 211700, bald: 1340698, hair: 41, burn: 42 };
 export interface Looks { old: number; grey: number; bald: number; burn: number; stout: number; hair: number }
 /** what a person looks like beside others of the same dress: from the figure's name, so the same one is met in every scene */
-export function looksOf(fig: Pick<Figure, 'id' | 'dress' | 'height'>): Looks | null {
-  /* the gentlemen and the women of a crowd have their years too; one with a name and no likeness keeps the hair of the dress */
-  const y = childOf(fig) > 0.15 ? [0, 0] as const : YEARS[fig.dress] ?? (fig.id.includes('/throng-') ? MANY[fig.dress] : undefined), d = DRESSES[fig.dress];
+export function looksOf(fig: Pick<Figure, 'id' | 'dress' | 'height' | 'years'>): Looks | null {
+  /* the gentlemen and the women of a crowd have their years too; one with a name and no likeness keeps the hair of the dress, unless a source tells the years */
+  const told = fig.years ? (fig.years - 20) / 50 : undefined;
+  const y = childOf(fig) > 0.15 ? [0, 0] as const : told !== undefined ? [told, told] as const : YEARS[fig.dress] ?? (fig.id.includes('/throng-') ? MANY[fig.dress] : undefined), d = DRESSES[fig.dress];
   if (!y) return null;
   const old = y[0] + (y[1] - y[0]) * habit(fig.id, SALT.years), grey = THREE.MathUtils.smoothstep(old, 0.4, 0.86), h = habit(fig.id, SALT.hair);
   const hair = (YEARS[fig.dress] ? new THREE.Color(d.hair) : new THREE.Color(hairTone(fig, d.hair))).lerp(new THREE.Color(h < 0.5 ? 0x1f1712 : 0x8a6a45), YEARS[fig.dress] ? Math.abs(h - 0.5) * 1.1 : 0).lerp(new THREE.Color(0xb9b4ab), 0.9 * grey).getHex();
@@ -110,7 +111,7 @@ function looksOfPerson(l: Likeness, year?: number): Looks {
 }
 /** The face of a figure: a person's from the portraits over a neutral one (likeness.ts); anyone else's own traits from the name (P-3).
  *  The same figure has the same face in every scene and at every visit. */
-export function faceFor(fig: Pick<Figure, 'id' | 'dress' | 'height'>, twin = 0, year?: number): Face {
+export function faceFor(fig: Pick<Figure, 'id' | 'dress' | 'height' | 'years'>, twin = 0, year?: number): Face {
   const like = likenessOf(fig.id), kid = like ? 0 : childOf(fig), looks = like ? looksOfPerson(like, year) : looksOf(fig), seed = habit(fig.id, 21) * 60 + twin * 1.37 + 0.4;
   const f = like ? { ...traitsOf(seed, looks!.old, 0), jowl: 0, chin2: 0, cheek: 0, hook: 0, bulb: 0, chin: 0, browH: 0, squint: [0, 0] as const, browSlant: 0, browAsym: 0, full: like.stout * 0.6, ...like.face }
     : traitsOf(seed, kid > 0.15 ? 0 : looks?.old ?? 0.3 * habit(fig.id, 23), kid > 0.15 ? 0 : looks?.stout ?? 0);
@@ -537,7 +538,9 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
   /* H-16: before the 18th century a grown woman of Rus covers her head and shoulders with a long linen cloth (убрус), not with a printed kerchief */
   if (fig.dress === 'rus-woman' && year !== undefined && year < 1700 && !fig.wears?.hat && childOf(fig) < 0.1) fig = { ...fig, wears: { ...fig.wears, hat: 'shawl', hatColor: [0xd9d0ba, 0xcfc4a6, 0xe0d8c6, 0xc6b896][Math.floor(h(fig, 44) * 4)]! } };
   /* a historical person wears the dress of the scene as the record says (a frock coat without epaulettes); others the dress's own */
-  const like = likenessOf(fig.id), plain = like?.wear?.plain, base = over ? { ...DRESSES[fig.dress], ...over } : DRESSES[fig.dress];
+  const like = likenessOf(fig.id), plain = like?.wear?.plain, own = over ? { ...DRESSES[fig.dress], ...over } : DRESSES[fig.dress];
+  /* H-22: a gentleman of the first half of the century goes shaven, with whiskers at the most */
+  const base = own.beard && year !== undefined && year > 1700 && year < 1850 && (fig.dress === 'frockcoat-19c' || fig.wears?.sabre) ? { ...own, beard: false } : own;
   const d: DressSpec = like ? { ...base, beard: !!like.beard, extras: base.extras.filter((e) => !(plain && (e === 'bullion' || e === 'epaulettes')) && !(like.wear?.sashOver && e === 'scarf') && e !== 'moustache') } : base;
   return figureIn(fig, index, twin, sits, year, like, !like && childOf(fig) > 0.1 ? { ...d, beard: false, extras: d.extras.filter((e) => e !== 'moustache') } : d);
 }
@@ -576,7 +579,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   const ball = (r: number, at: THREE.Vector3, sx = 1, sy = 1, sz = 1, seg = 12) =>
     new THREE.SphereGeometry(r * s, seg, Math.max(6, seg * 0.6)).scale(sx, sy, sz).translate(at.x, at.y, at.z);
 
-  const has = (e: DressSpec['extras'][number]): boolean => d.extras.includes(e), seed = man + 0.4;
+  const has = (e: DressSpec['extras'][number]): boolean => d.extras.includes(e) || e === 'sabre' && !!fig.wears?.sabre, seed = man + 0.4;
   /* the face: a person's from the portraits over a neutral one; anyone else's own traits from the seed (P-3) */
   const face = faceFor(fig, twin, year);
   const put = (g: THREE.BufferGeometry, off = 0): THREE.BufferGeometry => { if (off) g.userData.off = off; return g.scale(s, s, s); };
@@ -785,10 +788,13 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
       add(of(STUFF.wool, put(mantle((a) => 1.16 - 0.2 * Math.max(0, Math.sin(a)) - 0.05 * Math.max(0, -Math.sin(a)), -Math.PI / 2 + 0.03, Math.PI * 1.5 - 0.03, 0.03 + pad, seed)), FOLD.cloak), c, ROOT, 'mantle');
       break;
     }
-    case 'tophat': hat(new THREE.CylinderGeometry(0.095 * s, 0.1 * s, 0.17 * s, 16).translate(0, (headY + 0.15) * s, 0), DARK);
-      hat(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.012 * s, 18).translate(0, (headY + 0.07) * s, 0), DARK); break;
+    /* H-22: broad at the top under Alexander I, a tall straight pipe in the 1860s, lower and drawn in at the waist by 1900; beaver felt, then silk plush */
+    case 'tophat': {
+      const y = year ?? 1860, c = wears?.hatColor ?? 0x1a1819, old = wears?.hatColor === undefined ? 0 : 0.35 * h(fig, 47); now = y < 1840 ? STUFF.wool : STUFF.leather;
+      topHat(y < 1840 ? 0.15 : y < 1880 ? 0.172 : 0.146, y < 1840 ? 0.16 : y < 1880 ? 0.03 : 0.08, old, seed).forEach((g, i) => hat(put(g.translate(0, headY + 0.042, 0)), i === 2 ? 0x0e0d0d : c)); break;
+    }
     case 'cap': peaked(0.052, 0.022, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : wears?.hatColor ?? (d.hem === 'calf' ? 0x4a3a2a : 0x2b2725))); break;
-    case 'peakcap': peaked(0.056, 0.03, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : outer)); break;
+    case 'peakcap': peaked(0.056, 0.03, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : wears?.hatColor ?? outer)); break;
     /* a low papakha of curled fur, its crown pressed in a little */
     case 'papakha': hat(put(furCap(0.135, 0.108, 0.114, seed).translate(0, headY + 0.036, 0.004)), 0x3a3028); break;
     case 'helmet': {

@@ -320,7 +320,7 @@ const clutter: Scatter[] = [
 const DEP = 'Лицо не изображено; одежда — по описанию депутатов в тот же день: «в рабочих блузах, рубашках-косоворотках, а за ними толпа крестьян в самых разнообразных костюмах» (Коковцов, т. I, с. 173 — о Георгиевском зале утром). ';
 
 export const taurideDuma1906: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.24',
   id: 'tauride-duma-1906',
   place: 'Петербург',
   title: 'Таврический дворец: первая Дума',
@@ -595,6 +595,16 @@ export const taurideDuma1906: RoomScene = {
       note: yes('Пеший городовой ходит вдоль узкого прохода для депутатов.', at('propper1907', 'с. 16')) },
     { id: 'baryshnya', space: 'street', dress: 'dress-1917', pose: 'talk', at: [-12, -100], turn: facing([-12, -100], [-13.6, -101]), palette: [0xd8d0e4, 0xf2ece0, 0x8a3a5a], height: 1.64,
       note: once('Дама в толпе на Шпалерной.', 'Проппер: «студенты, молодежь, дамы, простонародье, интеллигенция толпились далеко вокруг» (с. 16). Платье и место наши.', at('propper1907', 'с. 16')) },
+    /* H-22: the educated public of the crowd, in bowlers and a top hat (Propper, p. 16): each came for his own reason */
+    { id: 'advokat', space: 'street', dress: 'suit-1917', pose: 'stand', at: [-9.4, -101.2], turn: facing([-9.4, -101.2], [-4, -96]), palette: [0x2e3036, 0x4a4c52, 0xeae4d8], height: 1.77, years: 41, wears: { coat: 'overcoat', color: 0x4a4438, hat: 'bowler' },
+      note: once('Присяжный поверенный в котелке.', 'Проппер: в толпе «студенты, молодёжь, дамы, простонародье, интеллигенция» (с. 16). Фигура, ремесло и платье наши.', at('propper1907', 'с. 16')),
+      does: [{ act: 'look-out', at: [0, -100], for: 14, goal: 'Увидеть среди депутатов тех, за кого голосовал.', note: once('Высматривает депутатов в проходе.', 'Толпа ждала депутатов у ворот — с. 16.', at('propper1907', 'с. 16')) }, { act: 'talk', with: 'baryshnya', for: 10, note: ours('Называет даме проходящих.', 'Наше допущение.', at('propper1907', 'с. 16')) }] },
+    { id: 'zemets', space: 'street', dress: 'frockcoat-19c', pose: 'stand', at: [8.6, -101.4], turn: facing([8.6, -101.4], [1.5, -97]), palette: [0x23252a, 0x5a5650, 0xeee8dc], height: 1.8, years: 63, wears: { hat: 'tophat' },
+      note: once('Старик в цилиндре: дождался парламента.', 'Интеллигенция в толпе — Проппер, с. 16. Фигура, возраст и платье наши.', at('propper1907', 'с. 16')),
+      does: [{ act: 'wait', for: 15, goal: 'Постоять у ворот в первый день Думы, чтобы потом рассказать внукам.', note: ours('Ждёт у прохода.', 'Наше допущение.', at('propper1907', 'с. 16')) }, { act: 'talk', with: 'rabochiy', for: 10, note: ours('Говорит с рабочим в картузе.', 'Наше допущение; оба в одной толпе — с. 16.', at('propper1907', 'с. 16')) }] },
+    { id: 'khroniker', space: 'street', dress: 'suit-1917', pose: 'stand', at: [-3.6, -103.6], turn: facing([-3.6, -103.6], [0, -96]), palette: [0x5a4c38, 0x6a5a44, 0xe6e0d0], height: 1.7, years: 27, wears: { hat: 'bowler', hatColor: 0x4a3a2a },
+      note: ours('Газетный хроникёр в коричневом котелке.', 'Сам Проппер издавал газету и описал эту толпу (с. 16); репортёр на улице — наше допущение.', at('propper1907', 'с. 16')),
+      does: [{ act: 'write', holds: 'pen', for: 14, goal: 'Успеть с заметкой в вечерний выпуск.', note: ours('Записывает, кому и что кричат.', 'Крики «ура!» и «амнистия!» — с. 16; записная книжка наша.', at('propper1907', 'с. 16')) }, { act: 'look-out', at: [0, -110], for: 9, note: ours('Ждёт следующую карету.', 'Наше допущение.', at('propper1907', 'с. 16')) }] },
     { id: 'rabochiy', space: 'street', dress: 'worker-19c', pose: 'stand', at: [14, -99], turn: facing([14, -99], [0, RZ]), palette: [0x3a3330, 0x5a524a, 0xd8d0c0], height: 1.74,
       note: once('Рабочий в картузе ждёт депутатов.', 'Большинство заводов в тот день не работало (Тыркова-Вильямс, с. 264); толпа встречала депутатов криками «ура!», «амнистия!» (Проппер, с. 16). Фигура наша.',
         at('tyrkova1990', 'с. 264'), at('propper1907', 'с. 16')) },

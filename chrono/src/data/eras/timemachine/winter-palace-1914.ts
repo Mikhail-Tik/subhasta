@@ -286,7 +286,7 @@ const clutter: Scatter[] = [
 ];
 
 export const winterPalace1914: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.19',
   id: 'winter-palace-1914',
   place: 'Петербург',
   title: 'Зимний дворец: манифест о войне',
@@ -522,7 +522,7 @@ export const winterPalace1914: RoomScene = {
       note: once('Хоругвеносец ждёт выхода царя.', 'Хоругви на площади — Палеолог (фр., с. 46); кто их нёс, не сказано: фигура наша.', at('paleo1921', 'т. 1, с. 46')) },
     { id: 'wp14-baba', space: 'ploshchad', dress: 'dress-1917', pose: 'pray', at: [-4.4, 36.6], turn: -7, palette: [0x3a3440, 0xd8cfc0, 0xa03030], height: 1.6,
       note: once('Женщина в платке крестится.', 'Иконы в толпе — Палеолог (фр., с. 46). Фигура наша.', at('paleo1921', 'т. 1, с. 46')) },
-    { id: 'wp14-student', space: 'ploshchad', dress: 'suit-1917', pose: 'talk', at: [-9.2, 40.6], turn: facing([-9.2, 40.6], [-12.6, 41.4]), palette: [0x1e2a3a, 0x2a3442, 0xe4e0d4], height: 1.78,
+    { id: 'wp14-student', space: 'ploshchad', dress: 'suit-1917', pose: 'talk', at: [-9.2, 40.6], turn: facing([-9.2, 40.6], [-12.6, 41.4]), palette: [0x1e2a3a, 0x2a3442, 0xe4e0d4], height: 1.78, wears: { hat: 'peakcap', hatColor: 0x24405a },
       note: once('Студент рассказывает соседу о манифесте.', 'Палеолог за день до того: подъём «в рабочих кварталах так же, как в богатых» (англ., т. 1, с. 46). Фигура и разговор наши.', at('paleo1925', 'т. 1, с. 46')) },
     { id: 'wp14-rabochiy', space: 'ploshchad', dress: 'worker-1917', pose: 'stand', at: [6.2, 39.2], turn: 9, palette: [0x2e3036, 0xd8d0c0, 0x2e3036], height: 1.72,
       note: once('Рабочий в картузе.', 'Палеолог: подъём всеобщий, «в рабочих кварталах» тоже (англ., т. 1, с. 46). Фигура наша.', at('paleo1925', 'т. 1, с. 46')) },
@@ -530,7 +530,7 @@ export const winterPalace1914: RoomScene = {
       note: ours('Солдат, призванный по мобилизации.', 'Мобилизация объявлена 18 (31) июля (Палеолог, англ., т. 1, с. 46); был ли на площади этот солдат, не сказано. Шинель в августе — условность фигуры.', at('paleo1925', 'т. 1, с. 46')) },
     { id: 'wp14-portret', space: 'ploshchad', dress: 'suit-1917', pose: 'carry', at: [10.4, 36.8], turn: 17, palette: [0x3a3830, 0x2c2a26, 0xe4e0d4], height: 1.7,
       note: once('Человек несёт портрет царя.', 'Портреты царя в толпе — Палеолог (фр., с. 46). Портрет в руках передан свёртком — условность фигуры.', at('paleo1921', 'т. 1, с. 46')) },
-    { id: 'wp14-chitatel', space: 'ploshchad', dress: 'suit-1917', pose: 'read', at: [-12.6, 41.4], turn: facing([-12.6, 41.4], [-9.2, 40.6]), palette: [0x4a4236, 0x2a2622, 0xd8d0c0], height: 1.68,
+    { id: 'wp14-chitatel', space: 'ploshchad', dress: 'suit-1917', pose: 'read', at: [-12.6, 41.4], turn: facing([-12.6, 41.4], [-9.2, 40.6]), palette: [0x4a4236, 0x2a2622, 0xd8d0c0], height: 1.68, wears: { hat: 'bowler' },
       note: ours('Читатель с газетой.', 'Фигура наша: какие газеты читали на площади, не сказано.') },
     { id: 'wp14-gorodovoy', space: 'ploshchad', dress: 'greatcoat-1917', pose: 'walk', at: [-14, 35.6], path: [[-14, 35.6], [-30, 34]], palette: [0x1a1a1c, 0x2a2a2c, 0x8a8a8a], height: 1.82,
       note: ours('Городовой у края прохода.', 'Отчёт называет рапорт градоначальника и коменданта при встрече на набережной (с. 13); полиция на площади — наше допущение.', at('slova1914', 'с. 13')) },

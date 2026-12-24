@@ -151,7 +151,7 @@ const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(t
 const CARRICK = 'Уильям Каррик, фотопортреты уличных торговцев и работников, около 1870 года (The Metropolitan Museum of Art)';
 
 export const dostoevsky1866: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.24',
   id: 'dostoevsky-1866',
   place: 'Петербург',
   title: 'Петербург Достоевского: Сенная и Столярный переулок',
@@ -335,7 +335,7 @@ export const dostoevsky1866: RoomScene = {
       note: ours('Ломовой идёт рядом с телегой по набережной.', 'Работник с двухколёсной тележкой и грузчики с конной телегой — У. Каррик (The Met, 2018.308, 2018.324).', at('metcart', '2018.308'), at('metfurniture', '2018.324')) },
     { id: 'porter', space: 'street', dress: 'worker-19c', pose: 'carry', at: [52, -2], path: [[52, -2], [20, 6], [4, 18]], palette: [0x5a4e40, 0xcfc4ad, 0x3c342c], height: 1.7,
       note: ours('Носильщик с грузом.', 'Носильщики — У. Каррик (The Met, 2018.295).', at('metporters', '2018.295')) },
-    { id: 'student', space: 'street', dress: 'frockcoat-19c', pose: 'walk', at: [-20, -50], path: [[-20, -50], [-20, 10], [-20, 18], [20, 18]], palette: [0x2b2722, 0x3a332c, 0xdcd4c4], height: 1.76,
+    { id: 'student', space: 'street', dress: 'frockcoat-19c', pose: 'walk', at: [-20, -50], path: [[-20, -50], [-20, 10], [-20, 18], [20, 18]], palette: [0x2b2722, 0x3a332c, 0xdcd4c4], height: 1.76, wears: { hat: 'tophat', hatColor: 0x3d3226 },
       note: ours('Студент в поношенном сюртуке идёт переулком к набережной.', 'Не литературный герой, а фигура времени; покрой сюртука — по мужскому костюму 1867—1868 годов (The Met, C.I.51.114a–c; американский образец, для Петербурга — допущение).', at('metsuit', 'C.I.51.114a–c')) },
     { id: 'policeman', space: 'street', dress: 'frockcoat-19c', pose: 'stand', at: [-14.6, 15.2], turn: 160, palette: [0x2a3328, 0x23281f, 0x9a8a5a], height: 1.78,
       note: ours('Полицейский на углу переулка.', 'Фигура — по снимку У. Каррика, подписанному в каталоге с вопросом «Russian Policeman?» (The Met, 2018.318); форма 1866 года не сверена.', at('metpolice', '2018.318')) },
@@ -347,7 +347,7 @@ export const dostoevsky1866: RoomScene = {
        people going to and from Sennaya, a water-carrier, a porter, two men talking at the lane's mouth, a milkmaid, one at the railing */
     { id: 'izvozchik', space: 'street', dress: 'peasant-19c', pose: 'stand', at: [0.15, 21.7], turn: facing([0.15, 21.7], [-0.4, 22.6]), palette: [0x1f2a3a, 0x3a3a38, 0xb08a3a], height: 1.72,
       note: ours('Извозчик у лошади ждёт седока.', CARRICK + ': «Russian Coachman» (2018.339) — кафтан и шапка кучера; место — допущение.', at('metcoachman', '2018.339')) },
-    { id: 'clerk', space: 'street', dress: 'frockcoat-19c', pose: 'walk', at: [-9, 16.4], path: [[26, 14.2]], palette: [0x2a2c30, 0x4a4440, 0xd8d0c0], height: 1.74,
+    { id: 'clerk', space: 'street', dress: 'frockcoat-19c', pose: 'walk', at: [-9, 16.4], path: [[26, 14.2]], palette: [0x2a2c30, 0x4a4440, 0xd8d0c0], height: 1.74, wears: { hat: 'peakcap', hatColor: 0x23262e },
       note: ours('Чиновник идёт к Сенной.', 'На улице «духота, толкотня» — Ф. М. Достоевский, «Преступление и наказание», ч. I, гл. I; фигура и одежда — допущение.', at('crime', 'ч. I, гл. I', 'S')) },
     { id: 'lady', space: 'street', dress: 'gown-19c', pose: 'walk', at: [20, 18.6], path: [[-30, 19.2]], palette: [0x5a4a3a, 0xd9cfc0, 0x7a3a3a], height: 1.6,
       note: ours('Горожанка возвращается с рынка.', 'Роман, ч. I, гл. I («толкотня» у Сенной); фигура и одежда — допущение.', at('crime', 'ч. I, гл. I', 'S')) },
@@ -363,8 +363,15 @@ export const dostoevsky1866: RoomScene = {
       note: ours('Мастеровой у входа в переулок.', 'Фигура и одежда — допущение по снимкам У. Каррика (The Met).', at('metcart', '2018.308')) },
     { id: 'milkmaid', space: 'street', dress: 'rus-woman', pose: 'stand', holds: 'jar', at: [6.4, 24.6], turn: facing([6.4, 24.6], [2, 18]), palette: [0xe0d6c0, 0x8a3a2a, 0xd8cfb8], height: 1.6,
       note: ours('Молочница с кувшином у решётки.', CARRICK + ': «Russian Milkmaid» (2018.299); место — допущение.', at('metmilkmaid', '2018.299')) },
-    { id: 'at-railing', space: 'street', dress: 'frockcoat-19c', pose: 'stand', at: [12.5, 25.1], turn: 180, palette: [0x3a3632, 0x5a524a, 0xcfc8b8], height: 1.76,
+    { id: 'at-railing', space: 'street', dress: 'frockcoat-19c', pose: 'stand', at: [12.5, 25.1], turn: 180, palette: [0x3a3632, 0x5a524a, 0xcfc8b8], height: 1.76, wears: { hat: 'tophat' },
       note: ours('Прохожий смотрит на воду канала.', 'Фигура, одежда и место — допущение.') },
+    /* H-22: the clean public of the embankment, hats on their heads in the July noon: each with an errand of the quarter */
+    { id: 'landlord', space: 'street', dress: 'frockcoat-19c', pose: 'stand', at: [-6.6, 15.0], turn: facing([-6.6, 15.0], [-8.4, 17.5]), palette: [0x2c2a2e, 0x6a5e4c, 0xe2dccc], height: 1.72, years: 57, wears: { hat: 'tophat', hatColor: 0x1d1b1a },
+      note: ours('Домохозяин в цилиндре у своего дома.', 'Фигура наша. Дома у Сенной сдавали внаём по комнатам и углам: жильцы от жильцов — роман, ч. I, гл. I—II. Цилиндр — мужской костюм 1867—1868 годов (The Met, C.I.51.114a–c) и общий тип.', at('crime', 'ч. I, гл. I—II', 'S')),
+      does: [{ act: 'count', holds: 'coins', for: 13, goal: 'Обойдёт квартирантов: кто и за какой месяц не заплатил.', note: ours('Считает, сколько собрал.', 'Наше допущение.', at('crime', 'ч. I, гл. I', 'S')) }, { act: 'look-out', at: [-20, 5], for: 12, note: ours('Поглядывает в переулок: не идёт ли должник.', 'Наше допущение.', at('crime', 'ч. I, гл. I', 'S')) }] },
+    { id: 'doctor', space: 'street', dress: 'frockcoat-19c', pose: 'stand', at: [3.4, 20.7], turn: facing([3.4, 20.7], [0.15, 21.7]), palette: [0x34363c, 0x7a7264, 0xeae4d6], height: 1.79, years: 38, wears: { hat: 'tophat', hatColor: 0x242122, hands: 'gloves' },
+      note: ours('Частный доктор торгуется с извозчиком.', 'Фигура наша: врачи объезжали больных на извозчике; у Сенной и в июльскую духоту дела хватало (роман, ч. I, гл. I). Одежда — общий тип.', at('crime', 'ч. I, гл. I', 'S')),
+      does: [{ act: 'argue', with: 'izvozchik', for: 12, goal: 'Ему на Петербургскую сторону, к больному.', note: ours('Сбавляет цену.', 'Наше допущение.') }, { act: 'look-out', at: [40, 15], for: 9, note: ours('Высматривает другого извозчика.', 'Наше допущение.') }] },
     { id: 'mother', space: 'street', dress: 'gown-19c', pose: 'walk', at: [90, -10], path: [[90, -10], [60, 0], [36, 12], [0, 21.5], [-40, 22]], palette: [0x3e3a44, 0xcfc4ae, 0x5a2a2a], height: 1.62,
       note: ours('Мать идёт с базара.', 'По снимку У. Каррика «Мать с двумя детьми» (The Met, 2018.309).', at('metmother', '2018.309')) },
     { id: 'yard-man', space: 'yard', dress: 'worker-19c', pose: 'carry', at: [-38.6, 10.5], path: [[-38.6, 10.5], [-43, 4], [-43, -8], [-39.5, -12]], palette: [0x5b5144, 0xe0d7c4, 0x2e2a26], height: 1.72,

@@ -31,7 +31,7 @@ describe('the hand that answers', () => {
   });
   it('is led in and let go smoothly', () => { expect(course(0)).toBe(0); expect(course(1.2)).toBe(1); expect(course(9)).toBe(0); });
   it('takes the hat off and puts it back: no part jumps, and the hat is in the hand only while the hand is at it or carries it', () => {
-    for (const kind of ['cap-off', 'hat-raised', 'bow', 'peak'] as Kind[]) {
+    for (const kind of ['cap-off', 'hat-raised', 'hat-bow', 'cap-down', 'bow', 'peak'] as Kind[]) {
       let before = [0, 0], off = 0, turns = 0;
       for (let a = 0; a < 9; a += 1 / 60) {
         const g = answer(kind, a), k = [g?.over[0]?.k ?? 0, g?.over[1]?.k ?? 0];
@@ -40,7 +40,7 @@ describe('the hand that answers', () => {
         if (k[1]! > 0) expect(off).toBe(1);
         before = k;
       }
-      expect(turns).toBe(kind === 'cap-off' || kind === 'hat-raised' ? 2 : 0);
+      expect(turns).toBe(kind === 'bow' || kind === 'peak' ? 0 : 2);
       expect(answer(kind, 9)).toBeNull();
     }
   });
@@ -58,6 +58,14 @@ describe('the hand that answers', () => {
       for (const f of s.people ?? []) { const g = greetingOf(f, s.year, id); if (!g) continue; seen.set(g, (seen.get(g) ?? 0) + 1); expect(s.year === 1812 || told.has(id), id).toBe(true); expect(DRESSES[f.dress].extras.includes('musket')).toBe(false); }
       if (/khodynka|bloody-sunday|ipatiev|01-11|1917|1918/.test(id)) for (const f of s.people ?? []) expect(greetingOf(f, s.year, id)).toBeNull();
     }
+    for (const k of ['hat-raised', 'hat-bow', 'cap-down'] as Kind[]) expect(seen.get(k), k).toBeGreaterThan(1);
     expect(seen.get('cap-off')).toBeGreaterThan(15); expect(seen.get('bow')).toBeGreaterThan(4); expect(seen.get('peak')).toBeGreaterThan(0);
+  });
+  it('tells the estates of 1812 apart: a peasant, a warrior of the militia, a gentleman, an officer (H-22)', () => {
+    const one = (o: Partial<Figure>): Kind | null => greetingOf({ ...officer, ...o } as Figure, 1812, 'tarutino-1812');
+    expect(one({ id: 'coachman', dress: 'peasant-19c' })).toBe('cap-off');
+    expect(one({ dress: 'militia-1812', wears: { kit: 'off' } })).toBe('cap-down'); expect(one({ dress: 'militia-1812' })).toBeNull();
+    expect(one({ dress: 'frockcoat-19c', wears: { hat: 'tophat' } })).toBe('hat-bow'); expect(one({ dress: 'militia-1812', wears: { kit: 'off', sabre: true } })).toBe('hat-bow');
+    expect(one({})).toBe('peak');
   });
 });
