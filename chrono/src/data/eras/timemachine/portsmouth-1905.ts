@@ -152,6 +152,10 @@ const CARRIAGES: [number, number, number][] = [[-7.5, 41.5, 90], [6.0, 42.5, 95]
 const inShafts = ([x, z, t]: [number, number, number]): [number, number, number] =>
   [x - Math.sin((t * Math.PI) / 180) * 2.05, z - Math.cos((t * Math.PI) / 180) * 2.05, t];
 const GUNS: [number, number, number][] = [[-35.0, 27.0, 250], [-37.5, 31.0, 250]];
+/* R-16: the signalman holds the flag: its staff stands before him, 0.19 m out, where the hands of `hold` close (acts.ts) */
+const SIGNAL: [number, number] = [-7.2, 18.0], SIGNAL_TURN = facing(SIGNAL, [GUNS[0]![0], GUNS[0]![1]]);
+const BEARER = (p: [number, number], turn: number, y = 0): [number, number, number] =>
+  [Math.round((p[0] - Math.sin((turn * Math.PI) / 180) * 0.19) * 1000) / 1000, y, Math.round((p[1] - Math.cos((turn * Math.PI) / 180) * 0.19) * 1000) / 1000];
 
 /** a motor car of 1905 (the envoys came in automobiles: The Sun; Korostovetz, p. 124): its make and colour are ours */
 const motorCar = ([x, z, t]: [number, number, number]): FabricPart[] => {
@@ -447,8 +451,10 @@ const people: Figure[] = [
   /* the yard */
   { id: 'clerk', space: 'yard', dress: 'suit-1917', pose: 'walk', at: [0.6, 17.2], path: [[0.6, 17.2], [0.4, 27.6]], depth: -G, palette: [0x3a3a3c, 0x2e2e30, 0xe6e2d6], height: 1.72,
     note: yes('Служащий Государственного департамента выбегает из здания и объявляет новость ждущим корреспондентам. ' + SUIT, at('sun1905', 'с. 1')) },
-  { id: 'signalman', space: 'yard', dress: 'sailor-1917', pose: 'stand', at: [-7.2, 18.0], turn: facing([-7.2, 18.0], [GUNS[0]![0], GUNS[0]![1]]), depth: -G, palette: [0xe8e6de, 0xe2dfd4, 0x1c2a4a], height: 1.74,
-    note: yes('Матрос американского флота с красным флагом: его взмах — знак батарее. Белая форма и бескозырка — общий облик матроса из набора; лицо своё.', at('sun1905', 'с. 1')) },
+  { id: 'signalman', space: 'yard', dress: 'sailor-1917', pose: 'stand', at: SIGNAL, turn: SIGNAL_TURN, depth: -G, palette: [0xe8e6de, 0xe2dfd4, 0x1c2a4a], height: 1.74,
+    note: yes('Матрос американского флота с красным флагом: его взмах — знак батарее. Белая форма и бескозырка — общий облик матроса из набора; лицо своё.', at('sun1905', 'с. 1')) ,
+    does: [{ act: 'hold', holds: 'banner', with: 'gunner', goal: 'Ждёт первых подписей, чтобы дать знак батарее.',
+      note: yes('Держит красный флаг: при первых подписях он взмахнёт им батарее — грянет салют, загудят фабрики, зазвонят колокола.', at('sun1905', 'с. 1'), at('korostovetz1920', 'с. 125')) }] },
   { id: 'moses', space: 'yard', dress: 'navy-officer-19c', pose: 'stand', at: [-22.6, 4.0], turn: facing([-22.6, 4.0], [-19, 4.0]), depth: -G, palette: [0x1a2238, 0xe6e2d8, 0xc9a24a], height: 1.8,
     note: yes('Майор Франклин Дж. Мозес, командир морской пехоты: «Present arms!» — «На караул!» Мундир упрощён; лицо своё, ни с кого не списано.', at('sun1905', 'с. 1')) },
   ...([[-24.4, -8.0, 1.78], [-24.6, -3.4, 1.74], [-24.3, 1.2, 1.82]] as const).map(([x, z, h], i): Figure => ({
@@ -597,7 +603,7 @@ export const portsmouth1905: RoomScene = {
       action: { verb: 'Снять трубку', done: '«Peace!»', states: 2 },
     },
     {
-      id: 'flag', name: 'Красный флаг сигнальщика', shape: 'banner', space: 'yard', at: [-7.36, G, 17.68], turn: 108, feel: 'cloth', lenses: ['history', 'society'],
+      id: 'flag', name: 'Красный флаг сигнальщика', shape: 'banner', space: 'yard', at: BEARER(SIGNAL, SIGNAL_TURN, G), turn: Math.round(SIGNAL_TURN + 45), feel: 'cloth', lenses: ['history', 'society'],
       caption: yes('Матрос взмахнёт красным флагом батарее в пятидесяти ярдах — грянет пушка, и зазвонят колокола церквей Портсмута.',
         at('sun1905', 'с. 1 (сверено по снимку полосы)')),
       detail: yes('«При первых подписях загремели пушки. В то же время загудели фабричные гудки, и в Киттери зазвонили церковные колокола», — записал Коростовец. Витте коротко: «Мир состоялся, последовали пушечные выстрелы».',
@@ -775,6 +781,6 @@ export const portsmouth1905: RoomScene = {
     'Благодарственный молебен в Христовой церкви Портсмута после подписания (Коростовец, с. 127—128; Витте, с. 357—358) сцена не показывает: он был после пяти часов. Коростовец называет епископа Поттера католическим, Витте — «нью-иоркским епископом».',
     'Стояли ли 5 сентября у Портсмута «Мэйфлауэр», «Долфин» и броненосцы, с которых были катера, источники не говорят: корабли на рейде — допущение.',
     'Готическое здание тюрьмы на мысу, мимо которого шёл катер в день приезда (Коростовец, с. 43), сцена не показывает.',
-    'Красный флаг сигнальщика стоит древком у его правой руки, на крестовине: взять флаг в руку и взмахнуть им фигура не умеет, а сигнальный флаг на коротком древке движок рисует большим флагом на подставке.',
+    'Красный флаг сигнальщик держит в руках (R-16), древком на крестовине у ног: взмахнуть им фигура не умеет, а сигнальный флаг на коротком древке движок рисует большим флагом на подставке.',
   ],
 };

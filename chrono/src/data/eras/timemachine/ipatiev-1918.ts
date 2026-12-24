@@ -52,7 +52,11 @@ const P1A = -2.93, P1B = 2.59, P2 = 0.92, P3 = -2.26, P4B = 2.9, P5 = 0.38;   //
 const P4: [number, number] = [-2.37, -1.67];      // the kitchen | the hall: a main wall
 const SILL = 0.85, TOP = 2.85, WW = 1.2, TRANSOM = 2.35;
 const STAIR_FOOT = -1.3;                          // the vestibule's floor: a few stone steps up from the ground, then nine steps (p. 149)
-const PLASTER = 0xe4ddcc, FENCE = 0xa89a80, FENCE2 = 0x9c8e74;
+const PLASTER = 0xe4ddcc, FENCE2 = 0x9c8e74;
+/* R-16: the heights of the two fences of 1918, read off photographs No. 33 and 34 against the people and the booth by them (no measure is
+   given): the inner one comes up to the middle of the upper floor's windows on the prospekt (it closed «домъ съ окнами», p. 119), the
+   outer one up to their heads */
+const INNER_H = 3.8, OUTER_H = 4.6;
 
 type Op = { c: number; w: number; y0: number; y1: number };
 const win = (c: number): Op => ({ c, w: WW, y0: SILL, y1: TOP });
@@ -136,6 +140,8 @@ function windowZ(c: number, xFace: number, out: 1 | -1, half: number, grille = f
 function room(x0: number, x1: number, z0: number, z1: number, o: {
   paper: number; mat?: FabricPart['material']; floor: FabricPart['material']; floorTint?: number; ceil: FabricPart['material']; ceilTint?: number;
   n?: Op[]; s?: Op[]; w?: Op[]; e?: Op[]; frieze?: number; noFloor?: boolean; y0?: number;
+  /** R-16: what runs under the cornice, from the ceiling down: a plaster cornice, a gilt or silver baguette, a frieze of paper (material, tint, height) */
+  trim?: [FabricPart['material'], number, number][];
 }): FabricPart[] {
   const d = 0.015, y0 = o.y0 ?? 0;
   const out: FabricPart[] = [
@@ -146,74 +152,42 @@ function room(x0: number, x1: number, z0: number, z1: number, o: {
     ...wallZ(x0 + d, z0, z1, 0.02, o.w ?? [], o.mat ?? 'wallpaper', o.paper, y0, H - 0.04),
     ...wallZ(x1 - d, z0, z1, 0.02, o.e ?? [], o.mat ?? 'wallpaper', o.paper, y0, H - 0.04),
   ];
-  /* the skirting, and the frieze or the gilt baguette under the cornice */
+  /* the skirting, and under the cornice what the inventory names: the baguette the paper is framed in, a border, a frieze (R-16: no more one
+     damask band in every room; a room the inventory says nothing of has a plain plaster cornice) */
+  const trim = o.trim ?? [['plaster', o.frieze ?? 0xddd6c4, 0.14]];
   for (const [zz, a, b] of [[z0 + 0.03, x0, x1], [z1 - 0.03, x0, x1]] as const) {
     if (!o.noFloor) out.push(box((a + b) / 2, 0, zz, b - a, 0.12, 0.03, 'oak', 0x4a3020));
-    out.push(box((a + b) / 2, H - 0.32, zz, b - a, 0.3, 0.025, 'wallpaper', o.frieze ?? 0xb8a060));
+    let top = H - 0.02;
+    for (const [m, t, h] of trim) { out.push(box((a + b) / 2, top - h, zz, b - a, h, m === 'plaster' ? 0.06 : 0.025, m, t)); top -= h; }
   }
   for (const [xx, a, b] of [[x0 + 0.03, z0, z1], [x1 - 0.03, z0, z1]] as const) {
     if (!o.noFloor) out.push(box(xx, 0, (a + b) / 2, 0.03, 0.12, b - a, 'oak', 0x4a3020));
-    out.push(box(xx, H - 0.32, (a + b) / 2, 0.025, 0.3, b - a, 'wallpaper', o.frieze ?? 0xb8a060));
+    let top = H - 0.02;
+    for (const [m, t, h] of trim) { out.push(box(xx, top - h, (a + b) / 2, m === 'plaster' ? 0.06 : 0.025, h, b - a, m, t)); top -= h; }
   }
   return out;
 }
 
 /** the turn (degrees) that faces a thing standing at `from` towards `to`: its front is −z before the turn */
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
-/** a chair with a woven seat and back, its back away from where the sitter faces */
-const chair = (p: [number, number], turn: number, tint = 0x8a6a40, seat: FabricPart['material'] = 'thatch'): FabricPart[] => {
-  const a = (turn * Math.PI) / 180, bx = Math.sin(a) * 0.21, bz = Math.cos(a) * 0.21;
-  return [
-    box(p[0], 0, p[1], 0.44, 0.44, 0.44, 'oak', tint, undefined, turn),
-    box(p[0], 0.44, p[1], 0.42, 0.03, 0.42, seat, 0xc8a868, undefined, turn),
-    box(p[0] + bx, 0.47, p[1] + bz, 0.44, 0.5, 0.04, seat, 0xc8a868, undefined, turn),
-  ];
-};
-/** a soft armchair */
-const armchair = (p: [number, number], turn: number, tint: number): FabricPart[] => {
-  const a = (turn * Math.PI) / 180, bx = Math.sin(a) * 0.3, bz = Math.cos(a) * 0.3;
-  return [
-    box(p[0], 0, p[1], 0.7, 0.44, 0.66, 'cloth', tint, undefined, turn),
-    box(p[0] + bx, 0.44, p[1] + bz, 0.7, 0.5, 0.12, 'cloth', tint, undefined, turn),
-    ...[-1, 1].map((s) => box(p[0] + Math.cos(a) * s * 0.31, 0.44, p[1] - Math.sin(a) * s * 0.31, 0.1, 0.22, 0.6, 'cloth', tint, undefined, turn)),
-  ];
-};
-/** a table on four legs, its top at `h` */
-const table = (x: number, z: number, w: number, d: number, h: number, material: FabricPart['material'], tint: number, cloth?: number): FabricPart[] => [
-  box(x, h - 0.04, z, w, 0.04, d, material, tint),
-  ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => box(x + sx! * (w / 2 - 0.06), 0, z + sz! * (d / 2 - 0.06), 0.06, h - 0.04, 0.06, material, tint)),
-  ...(cloth !== undefined ? [box(x, h, z, w + 0.04, 0.005, d + 0.04, 'cloth', cloth)] : []),
-];
-/** a painting in its frame on a wall facing +z (sz = 1) or −z (sz = −1) */
-const pictureX = (x: number, y: number, z: number, w: number, h: number, sz: 1 | -1, frame: number, canvas: number): FabricPart[] => [
-  box(x, y - 0.08, z + sz * 0.03, w + 0.16, h + 0.16, 0.05, frame === 0x1a1614 ? 'board' : 'gilt', frame),
-  box(x, y, z + sz * 0.06, w, h, 0.01, 'fresco', canvas),
-];
+/** a picture in its frame on a wall facing +x (sx = 1) or −x (sx = −1): the commandant's railway photographs */
 const pictureZ = (x: number, y: number, z: number, w: number, h: number, sx: 1 | -1, frame: number, canvas: number): FabricPart[] => [
   box(x + sx * 0.03, y - 0.08, z, 0.05, h + 0.16, w + 0.16, frame === 0x1a1614 ? 'board' : 'gilt', frame),
   box(x + sx * 0.06, y, z, 0.01, h, w, 'fresco', canvas),
 ];
-/** a folding camp bed (a frame of wood, canvas, a pillow and a blanket); its head towards −z before the turn */
-const cot = (x: number, z: number, turn = 0, blanket = 0x8a8478): FabricPart[] => [
-  box(x, 0, z, 0.76, 0.42, 1.9, 'timber', 0x6a5640, undefined, turn),
-  box(x, 0.42, z, 0.74, 0.08, 1.88, 'cloth', blanket, undefined, turn),
-  box(x - Math.sin((turn * Math.PI) / 180) * 0.75, 0.5, z - Math.cos((turn * Math.PI) / 180) * 0.75, 0.5, 0.1, 0.3, 'cloth', 0xeeeae0, undefined, turn),
-];
-/** a three-wheeled invalid chair (кресло-каталка) */
-const wheelchair = (x: number, z: number, turn: number): FabricPart[] => {
-  const a = (turn * Math.PI) / 180, fx = -Math.sin(a), fz = -Math.cos(a);
+/** a round stove in a corner, its fire door shut «герметически» (two in the Grand Duchesses' room, painted pink — p. 162): R-16 gives it what
+ *  a round stove of the time has — a plinth, a band at the fire door's head, the cast iron door and its draught, a moulded crown under a
+ *  cap — so it is no plain pipe */
+const stove = (x: number, z: number, tint: number, dx: 1 | -1, dz: 1 | -1): FabricPart[] => {
   return [
-    box(x, 0.32, z, 0.6, 0.12, 0.6, 'cloth', 0x3a3a3c, undefined, turn),
-    box(x - fx * 0.28, 0.44, z - fz * 0.28, 0.6, 0.62, 0.08, 'cloth', 0x3a3a3c, undefined, turn),
-    /* the two big wheels at the sides (drawn as dark side plates: the engine turns a part only about the vertical), the push bar, the footrest, the small front wheel */
-    ...[-1, 1].map((s) => box(x + Math.cos(a) * s * 0.33, 0.02, z - Math.sin(a) * s * 0.33, 0.04, 0.6, 0.6, 'iron', 0x2a2a2c, undefined, turn)),
-    box(x - fx * 0.42, 0.8, z - fz * 0.42, 0.5, 0.04, 0.04, 'iron', 0x2a2a2c, undefined, turn),
-    box(x + fx * 0.38, 0.12, z + fz * 0.38, 0.4, 0.03, 0.22, 'iron', 0x2a2a2c, undefined, turn),
-    cyl(x + fx * 0.45, 0, z + fz * 0.45, 0.12, 0.12, 'iron', 0x222224),
+    cyl(x, 0, z, 0.76, 0.16, 'tile', tint), cyl(x, 0.16, z, 0.68, 2.62, 'tile', tint),
+    ...[0.92, 1.9].map((y) => cyl(x, y, z, 0.71, 0.06, 'tile', tint)),
+    cyl(x, 2.78, z, 0.74, 0.1, 'tile', tint), cyl(x, 2.88, z, 0.8, 0.08, 'tile', tint), cyl(x, 2.96, z, 0.7, 0.05, 'tile', tint),
+    /* the door and the draught below it, turned to the room */
+    box(x + dx * 0.24, 0.42, z + dz * 0.24, 0.22, 0.26, 0.22, 'iron', 0x2a2826, undefined, 45),
+    box(x + dx * 0.25, 0.22, z + dz * 0.25, 0.16, 0.09, 0.16, 'iron', 0x2a2826, undefined, 45),
   ];
 };
-/** a tiled stove in a corner, round, its fire door shut (two in the Grand Duchesses' room, painted pink — p. 162) */
-const stove = (x: number, z: number, tint: number): FabricPart[] => [cyl(x, 0, z, 0.68, 2.9, 'tile', tint), cyl(x, 2.9, z, 0.76, 0.12, 'tile', tint)];
 /** a door leaf standing shut in its opening, on a wall along x or along z */
 const leafX = (c: number, z: number, w: number, tint: number, h = 2.35): FabricPart => box(c, 0, z, w, h, 0.05, 'oak', tint);
 const leafZ = (x: number, c: number, w: number, tint: number, h = 2.35): FabricPart => box(x, 0, c, 0.05, h, w, 'oak', tint);
@@ -240,8 +214,54 @@ const PDESK: [number, number] = [5.6, 14.05];                 // the parents' of
 const CANDLES: [number, number] = [7.5, 12.7];                // the small oak table by the étagère with fifteen wax candles (p. 166)
 const C6TAB: [number, number] = [5.4, -7.0];                  // the commandant's oak dining table under its black oilcloth (p. 155)
 const C6CHAIRS: [number, number][] = [[5.0, -6.25], [5.8, -6.25], [5.0, -7.75], [6.55, -7.0]];
-const PIANO: [number, number] = [7.1, -5.6];                  // the cabinet piano by Schröder, pushed into the right corner (p. 153)
+const PIANO: [number, number] = [7.17, -5.97];                // the cabinet grand by Schröder, pushed into the right corner (p. 153): its keyboard to the room
 const DIVAN: [number, number] = [0.95, -14.55];               // the little Viennese sofa of the inner guard's post 1, in the right front corner (p. 119, 149)
+
+/* ———— R-16: the furniture, as kinds of field3d/room/furniture.ts on the places the cubes stood (each by the inventory's words, read
+   from the door the investigator came in by; the turn faces its front, −z of the kind, where the old piece faced) ———— */
+type At = [number, number, number?, number?];
+const at3 = (p: [number, number], turn: number): At => [p[0], p[1], Math.round(turn * 10) / 10];
+const FURN = {
+  hall: {
+    desk: [at3(DESK7, 90)], modern: [at3([5.75, 1.0], facing([5.75, 1.0], DESK7))], aquarium: [at3([6.3, 1.72], 90)],
+  },
+  drawing: {
+    desk: [at3([ARCH_C, 3.2], 180)], deskChair: [at3([ARCH_C, 3.95], facing([ARCH_C, 3.95], [ARCH_C, 3.2]))],
+    sofa: [at3([5.45, C12[0] - 0.4], 0)], armchairs: [at3(MAMA, facing(MAMA, OCTA)), at3([6.35, 6.4], facing([6.35, 6.4], OCTA))],
+    octagon: [at3(OCTA, 0)], couch: [at3([P2 + 0.42, 5.4], -90)], stand: [at3([P2 + 0.33, 8.15], 0)],
+    chairs: [at3([2.4, 6.2], facing([2.4, 6.2], OCTA)), at3([3.3, 6.9], facing([3.3, 6.9], SERVICE)), at3([2.0, 3.55], 160)],
+    service: [at3(SERVICE, 0)], wheelchair: [at3(ALEXEI, facing(ALEXEI, MAMA))],
+  },
+  dining: {
+    table: [at3([DTAB.x, DTAB.z], 0)], chairs: DCHAIRS.map((p) => at3(p, facing(p, [DTAB.x, DTAB.z]))),
+    armchairs: ([[-5.6, C23[1] + 0.45], [-1.5, C23[1] + 0.45]] as [number, number][]).map((p) => at3(p, facing(p, [DTAB.x, DTAB.z]))),
+    buffet: [at3([BUF.x, BUF.z], 90)], fireplace: [at3([HEARTH, C12[0] - 0.25], 0)], wheelchair: [at3([-5.0, 7.55], facing([-5.0, 7.55], [HEARTH, C12[0]]))],
+    cupboard: [at3([WI + 0.27, 3.25], -90)],
+  },
+  knyazhny: {
+    trumeau: [at3([P1A + 0.35, C12[1] + 0.35], -90)], chair: [at3([P1A + 0.35, 11.3], 90)], armchair: [at3([P1A + 0.45, 12.05], 90)],
+    covered: ([[-1.6, 10.05], [-1.05, 10.55]] as [number, number][]).map((p) => at3(p, facing(p, [P1A, C12[1] + 0.35]))),
+    cots: [at3([-2.05, 12.6], 180), at3([-1.25, 12.6], 180), at3([0.6, 10.9], 180), at3([1.4, 10.9], 180)],
+    table: [at3(KTAB, 90)], stand: [at3(STAND, 0)], round: [at3(KROUND, 0)], tumba: [at3(TUMBA, 0)],
+  },
+  spalnya: {
+    stand: [at3([P1B + 0.3, SI - 0.3], 0)], desk: [at3(PDESK, 0)], dressing: [at3([E1 - 0.3, SI - 0.45], 90)], etagere: [at3([E1 - 0.2, 12.05], 90)],
+    round: [at3([E1 - 0.45, 11.35], 0), at3([P1B + 0.45, C12[1] + 0.4], 0)], candles: [at3(CANDLES, 0)], armchair: [at3([6.85, 12.9], facing([6.85, 12.9], CANDLES))],
+    wardrobe: [at3([E1 - 0.31, C12[1] + 0.58], 90)], washstand: [at3([5.7, C12[1] + 0.28], 180)], night: [at3([4.85, C12[1] + 0.24], 180)],
+    beds: [at3([4.2, 11.3], 180), at3([5.25, 11.3], 180)], cot: [at3([6.35, 11.2], 180)],
+    chairs: [at3([PDESK[0], PDESK[1] - 0.7], facing([PDESK[0], PDESK[1] - 0.7], PDESK)), at3([3.1, 11.0], 60), at3([3.2, 10.3], 120), at3([6.4, 10.2], -150)],
+    cretonne: [at3([3.85, 13.45], 200)],
+  },
+  demidova: {
+    round6: [at3([-3.85, 13.5], 0)], round: [at3([-4.75, 13.95], 0)],
+    chairs: [at3([-3.85, 12.65], 0), at3([-4.65, 13.2], 60), at3([-3.2, 12.95], -50)], armchair: [at3([-3.4, 14.0], facing([-3.4, 14.0], [-3.85, 13.5]))],
+  },
+  komend: {
+    cupboard: [at3([4.25, C34[0] - 0.25], 0)], bed: [at3([5.45, C34[0] - 0.5], -90)], piano: [at3(PIANO, 0)], card: [at3([E1 - 0.5, -7.25], 0)],
+    divan: [at3([5.5, C45[1] + 0.45], 180)], bookcase: [at3([3.75, C45[1] + 0.25], 180)], table: [at3(C6TAB, 0)],
+    chairs: C6CHAIRS.map((p) => at3(p, facing(p, C6TAB))),
+  },
+};
 
 /* the stair of the vestibule: nine steps from the parade door up to the landing (p. 149), its flight between two balustrades
    (photograph No. 23), on the plan from the door westwards */
@@ -317,7 +337,7 @@ const fabric: FabricPart[] = [
   box(mid([FLIGHT_W, E5]), STAIR_FOOT, FLIGHT_Z[0] - 0.05, E5 - FLIGHT_W, -STAIR_FOOT - 0.04, 0.1, 'plaster', 0xddd6c4),
   box(mid([FLIGHT_W, E5]), STAIR_FOOT, FLIGHT_Z[1] + 0.05, E5 - FLIGHT_W, -STAIR_FOOT - 0.04, 0.1, 'plaster', 0xddd6c4),
   ...[FLIGHT_Z[0] - 0.05, FLIGHT_Z[1] + 0.05].map((z) => box(mid([FLIGHT_W, E5]), 0.9, z, E5 - FLIGHT_W, 0.06, 0.07, 'oak', 0x2a1a10)),
-  ...room(P5 + 0.07, E5, NI, C45[0], { paper: 0xd4c8a6, floor: 'board', ceil: 'plaster', ceilTint: 0xeeeae0, frieze: 0xa8a090, noFloor: true, y0: STAIR_FOOT,
+  ...room(P5 + 0.07, E5, NI, C45[0], { paper: 0xd8ceb0, mat: 'paper-emboss', floor: 'board', ceil: 'plaster', ceilTint: 0xeeeae0, trim: [['plaster', 0xe8e2d2, 0.14]], noFloor: true, y0: STAIR_FOOT,
     s: [door(D_I_V, 0.9)], n: N_WIN.filter((c) => c > P5).map(win), w: [door(-11.3, 0.7, 2.0)], e: [{ c: FRONT, w: 1.5, y0: STAIR_FOOT, y1: 1.35 }] }),
   /* the mirror in a black frame with its console straight before the stair, Avdeev's writing on the paper beside it; the Viennese
      sofa with its lattice seat in the right front corner, the guard's post, a spittoon by it; the oak letter box torn off the door
@@ -353,16 +373,13 @@ const fabric: FabricPart[] = [
      left of the door with tulle and portieres with pale yellow flowers and the big mirror between them; three big landscapes in
      wide gold frames (Lavrov, copies of Shishkin), the big palm by the back wall, the empty aquarium in the left front corner, the
      lady's writing desk by the second window with its green blotter and the mahogany armchair of the «modern» style */
-  ...room(P3 + 0.06, E2, C34[1], C23[0], { paper: 0xa8a478, floor: 'parquet', ceil: 'plaster', ceilTint: 0xf4f2ec, frieze: 0xc8c8c0,
+  ...room(P3 + 0.06, E2, C34[1], C23[0], { paper: 0xc8c4b0, mat: 'paper-emboss', floor: 'parquet', ceil: 'plaster', ceilTint: 0xf4f2ec, trim: [['plaster', 0xf0ece2, 0.16], ['gilt', 0xc4c4c0, 0.045]],
     n: [door(D_V_VII, 1.2, 2.6)], s: [door(D_IX_VII, 1.2, 2.6), { c: ARCH_C, w: ARCH_W, y0: 0, y1: ARCH_TOP }], e: E_WIN23.filter((c) => c < C23[0]).map(win) }),
-  ...pictureX(1.4, 1.45, C23[0] - 0.02, 1.6, 1.1, -1, 0xc9a85a, 0x5a6e4a), ...pictureZ(P3 + 0.08, 1.45, -0.9, 1.5, 1.05, 1, 0xc9a85a, 0x6a7a52),
-  ...pictureX(-0.4, 1.5, C34[1] + 0.02, 1.0, 0.8, 1, 0xc9a85a, 0x8a8a5a),
   cyl(-1.3, 0, -3.35, 0.55, 0.55, 'oak', 0x4a3020), { kind: 'cone', at: [-1.3, 0.55, -3.35], size: [1.5, 2.3, 1.5], material: 'foliage', tint: 0x3e6a32 },
   box(E2 - 0.22, 0, -0.8, 0.38, 0.82, 0.9, 'oak', 0x3a2618), box(E2 - 0.08, 0.82, -0.8, 0.05, 1.7, 0.8, 'gilt', 0xd8d8d8),
   box(E2 - 0.12, 0.9, -0.8, 0.01, 1.55, 0.68, 'glass', undefined, 0.15),
-  ...table(DESK7[0], DESK7[1], 0.55, 0.8, 0.74, 'oak', 0x5a2a1a), box(DESK7[0], 0.74, DESK7[1], 0.5, 0.006, 0.76, 'paper', 0x3a6a3a),
-  ...armchair([5.75, 1.0], facing([5.75, 1.0], DESK7), 0x5a2a1a),
-  ...table(6.3, 1.72, 0.55, 0.4, 0.8, 'oak', 0x3a2618), box(6.3, 0.8, 1.72, 0.5, 0.42, 0.36, 'glass', undefined, 0.06),
+  box(DESK7[0], 0.742, DESK7[1], 0.42, 0.006, 0.64, 'paper', 0x3a6a3a),
+  box(6.3, 0.73, 1.72, 0.5, 0.42, 0.36, 'glass', undefined, 0.06),
   ...E_WIN23.filter((c) => c < C23[0]).flatMap((c) => [-1, 1].map((s) => box(E2 - 0.1, 0.05, c + s * (WW / 2 + 0.12), 0.06, 3.1, 0.26, 'cloth', 0xd8c890))),
 
   /* the drawing room (VIII, p. 156; photograph No. 29): parquet, gold paper embossed as silk, the painted ceiling; two windows in the
@@ -372,30 +389,17 @@ const fabric: FabricPart[] = [
      kerosene lamp behind the sofa; the tiger-coloured stand and the flower stand on the right; the cane couch from Tsarskoe Selo by
      the right wall with a mirror over it; five paintings; three birch chairs; in the front corner the table laid for the service
      (p. 144) */
-  ...room(P2 + 0.07, E2, C23[1], C12[0], { paper: 0xc9a868, floor: 'parquet', ceil: 'plaster', ceilTint: 0xeee4cc, frieze: 0xa88a48,
+  ...room(P2 + 0.07, E2, C23[1], C12[0], { paper: 0xcfb070, mat: 'paper-emboss', floor: 'parquet', ceil: 'plaster', ceilTint: 0xeee4cc, trim: [['plaster', 0xeee6d2, 0.16], ['gilt', 0xc9a85a, 0.045]],
     n: [{ c: ARCH_C, w: ARCH_W, y0: 0, y1: ARCH_TOP }], e: E_WIN23.filter((c) => c > C23[1]).map(win) }),
   box(E2 - 0.22, 0, 5.7, 0.45, 0.85, 1.0, 'stone', 0x141414), box(E2 - 0.08, 0.85, 5.7, 0.06, 2.1, 1.0, 'gilt', 0xc9a85a),
   box(E2 - 0.12, 0.95, 5.7, 0.01, 1.9, 0.86, 'glass', undefined, 0.15),
   ...E_WIN23.filter((c) => c > C23[1]).map((c) => box(E2 - 0.12, TOP + 0.05, c, 0.08, 0.12, WW + 0.5, 'gilt', 0xc9a85a)),
-  ...table(ARCH_C, 3.2, 1.6, 0.85, 0.76, 'oak', 0x5a2a1a, 0x1e3a28), box(ARCH_C - 0.55, 0, 3.2, 0.45, 0.72, 0.8, 'oak', 0x5a2a1a), box(ARCH_C + 0.55, 0, 3.2, 0.45, 0.72, 0.8, 'oak', 0x5a2a1a),
-  ...chair([ARCH_C, 3.95], facing([ARCH_C, 3.95], [ARCH_C, 3.2]), 0xa07a4a),
   cyl(6.3, 0, 3.2, 0.5, 0.5, 'oak', 0x5a3a24), { kind: 'dome', at: [6.3, 0.5, 3.2], size: [1.0, 1.1, 1.0], material: 'foliage', tint: 0x3a5a2a },
   cyl(E2 - 0.3, SILL, 7.0, 0.22, 0.2, 'brick', 0x8a4a2a), { kind: 'dome', at: [E2 - 0.3, SILL + 0.2, 7.0], size: [0.45, 0.45, 0.45], material: 'foliage', tint: 0x3a5a2a },
-  box(5.45, 0, C12[0] - 0.36, 1.6, 0.42, 0.72, 'cloth', 0x8a8a4a), box(5.45, 0.42, C12[0] - 0.1, 1.6, 0.5, 0.14, 'cloth', 0x8a8a4a),
-  ...armchair(MAMA, facing(MAMA, OCTA), 0x8a8a4a), ...armchair([6.35, 6.4], facing([6.35, 6.4], OCTA), 0x8a8a4a),
-  { kind: 'cylinder', at: [OCTA[0], 0, OCTA[1]], size: [0.9, 0.72, 0.9], material: 'oak', tint: 0x4a2a18 },
   box(OCTA[0], 0.72, OCTA[1], 0.34, 0.26, 0.16, 'plaster', 0xe8e2d4),
   cyl(6.42, 0, 8.2, 0.3, 1.25, 'gilt', 0x8a6a3a),
-  box(P2 + 0.45, 0, 5.4, 0.7, 0.4, 1.7, 'thatch', 0xc8a868), box(P2 + 0.16, 0.4, 5.4, 0.08, 0.45, 1.7, 'thatch', 0xc8a868),
   box(P2 + 0.1, 1.35, 5.4, 0.04, 0.9, 0.9, 'gilt', 0xc9a85a), box(P2 + 0.13, 1.4, 5.4, 0.01, 0.78, 0.78, 'glass', undefined, 0.15),
   box(P2 + 0.3, 0, 7.4, 0.42, 0.75, 0.42, 'oak', 0x8a6a2a), box(P2 + 0.3, 0.75, 7.4, 0.46, 0.03, 0.46, 'marble', 0xeeeae2),
-  cyl(P2 + 0.33, 0, 8.15, 0.36, 0.9, 'oak', 0x5a2a1a),
-  ...pictureZ(P2 + 0.09, 1.75, 3.6, 0.8, 0.6, 1, 0xc9a85a, 0x6a7a5a), ...pictureZ(P2 + 0.09, 1.9, 7.4, 0.6, 0.5, 1, 0xc9a85a, 0x5a6a7a),
-  ...pictureX(1.85, 1.75, C12[0] - 0.02, 0.6, 0.5, -1, 0xc9a85a, 0x7a6a4a), ...pictureX(6.0, 2.1, C12[0] - 0.02, 0.5, 0.4, -1, 0xc9a85a, 0x6a5a4a),
-  ...pictureX(1.85, 1.75, C23[1] + 0.02, 0.6, 0.45, 1, 0xc9a85a, 0x5a6a5a),
-  ...chair([2.4, 6.2], facing([2.4, 6.2], OCTA), 0xa07a4a), ...chair([3.3, 6.9], facing([3.3, 6.9], SERVICE), 0xa07a4a), ...chair([2.0, 3.55], 160, 0xa07a4a),
-  ...table(SERVICE[0], SERVICE[1], 0.9, 0.7, 0.86, 'oak', 0x5a3a24, 0xf2eee4),
-  ...wheelchair(ALEXEI[0], ALEXEI[1], facing(ALEXEI, MAMA)),
 
   /* the dining room (IX, p. 156—158; photograph No. 30): parquet, thick embossed brown paper with a vase in the pattern, the ceiling
      painted as oak, the oak table with carved legs drawn together under the chandelier, a dozen chairs with woven backs and two
@@ -403,19 +407,12 @@ const fabric: FabricPart[] = [
      by Voronkov, the Empress's wheeled chair by it; in the right wall the balcony door under an iron shutter and the window to the
      garden; the clock between them, two wicker baskets by the sill, the small oak cabinet, the trunk; two deer heads and a
      watercolour of a Pierrot over the cabinet */
-  ...room(WI, P2 - 0.07, C23[1], C12[0], { paper: 0x6a4a32, floor: 'parquet', ceil: 'oak', ceilTint: 0x8a6a48, frieze: 0x4a3020,
+  ...room(WI, P2 - 0.07, C23[1], C12[0], { paper: 0x7a5a3e, mat: 'paper-vase', floor: 'parquet', ceil: 'oak', ceilTint: 0x8a6a48, trim: [['oak', 0x4a3020, 0.14], ['gilt', 0x8a6a3a, 0.04]],
     n: [door(D_IX_XII, 1.1), door(D_IX_VII, 1.2, 2.6)], s: [door(D_IX_XI, 0.9), door(D_IX_X, 0.9)], w: [win(W_WIN[0]!), door(W_BALCONY, 1.1, 2.7)] }),
-  ...table(DTAB.x, DTAB.z, 3.0, 1.3, 0.76, 'oak', 0xb08a5a, 0xece6d8),
-  ...DCHAIRS.flatMap((p) => chair(p, facing(p, [DTAB.x, DTAB.z]))),
-  ...armchair([-5.6, C23[1] + 0.45], facing([-5.6, C23[1] + 0.45], [DTAB.x, DTAB.z]), 0x6a5a3a), ...armchair([-1.5, C23[1] + 0.45], facing([-1.5, C23[1] + 0.45], [DTAB.x, DTAB.z]), 0x6a5a3a),
-  box(BUF.x, 0, BUF.z, 0.62, 0.95, 2.3, 'oak', 0xb08a5a), box(BUF.x + 0.06, 0.95, BUF.z, 0.5, 0.06, 2.3, 'oak', 0x9a7448),
-  box(BUF.x + 0.1, 1.25, BUF.z, 0.42, 1.25, 2.3, 'oak', 0xb08a5a), box(BUF.x + 0.08, 2.5, BUF.z, 0.48, 0.1, 2.45, 'oak', 0x9a7448),
+  box(DTAB.x, 0.76, DTAB.z, 3.04, 0.005, 1.34, 'cloth', 0xece6d8),
   ...[BUF.z - 0.75, BUF.z, BUF.z + 0.75].map((z) => box(BUF.x - 0.12, 1.3, z, 0.01, 1.15, 0.65, 'glass', undefined, 0.08)),
-  box(HEARTH, 0, C12[0] - 0.25, 1.7, 1.15, 0.5, 'stone', 0x6a5a4a), box(HEARTH, 0.15, C12[0] - 0.32, 0.9, 0.55, 0.38, 'iron', 0x1a1816),
   box(HEARTH, 0.18, C12[0] - 0.5, 0.7, 0.12, 0.05, 'glass', undefined, 0.6),
   box(HEARTH, 1.25, C12[0] - 0.06, 1.3, 1.35, 0.06, 'oak', 0x3a2618), box(HEARTH, 1.33, C12[0] - 0.1, 1.15, 1.2, 0.02, 'glass', undefined, 0.12),
-  ...pictureX(HEARTH - 1.55, 1.55, C12[0] - 0.02, 0.9, 0.7, -1, 0x1a1614, 0x3e5a3a), ...pictureX(HEARTH + 1.55, 1.55, C12[0] - 0.02, 0.9, 0.7, -1, 0x1a1614, 0x445e3c),
-  ...wheelchair(-5.0, 7.55, facing([-5.0, 7.55], [HEARTH, C12[0]])),
   box(WI + 0.04, 0, W_BALCONY, 0.05, 2.7, 1.1, 'iron', 0x5a6458), box(WI + 0.06, 1.3, W_BALCONY, 0.04, 0.18, 0.06, 'iron', 0x2a2a2c),
   ...[-1, 1].map((s) => box(WI + 0.1, 0.05, W_BALCONY + s * 0.68, 0.06, 2.9, 0.26, 'cloth', 0x3a3428)),
   ...[-1, 1].map((s) => box(WI + 0.1, 0.05, W_WIN[0]! + s * 0.74, 0.06, 3.0, 0.26, 'cloth', 0x3a3428)),
@@ -423,9 +420,8 @@ const fabric: FabricPart[] = [
   { kind: 'cone', at: [WI + 0.35, 0.4, 3.85], size: [0.9, 1.3, 0.9], material: 'foliage', tint: 0x7a6a3a },
   box(WI + 0.06, 1.55, 5.55, 0.1, 0.55, 0.32, 'oak', 0x3a2618), box(WI + 0.12, 1.83, 5.55, 0.01, 0.2, 0.2, 'plaster', 0xf2eee4),
   box(WI + 0.04, 1.0, 5.55, 0.03, 0.4, 0.5, 'fresco', 0x1a1a1e),
-  box(WI + 0.3, 0, 3.25, 0.45, 0.9, 1.0, 'oak', 0xb08a5a), box(WI + 0.3, 0.9, 3.25, 0.35, 0.12, 0.6, 'iron', 0xb8b8b0),
+  box(WI + 0.27, 0.98, 3.25, 0.35, 0.12, 0.6, 'iron', 0xb8b8b0),
   box(WI + 0.06, 1.7, 2.95, 0.3, 0.35, 0.25, 'timber', 0x6a5040), box(WI + 0.06, 1.7, 3.55, 0.3, 0.35, 0.25, 'timber', 0x6a5040),
-  box(WI + 0.03, 2.05, 3.25, 0.03, 0.45, 0.35, 'fresco', 0xd8d0b8),
   box(TRUNK[0], 0, TRUNK[1], 0.58, 0.27, 0.71, 'cloth', 0x1c1c1e), box(TRUNK[0], 0.27, TRUNK[1], 0.6, 0.02, 0.73, 'iron', 0x3a3a3a),
   box(TRUNK[0] + 0.05, 0, TRUNK[1] - 0.6, 0.3, 0.06, 0.4, 'oak', 0xb89a6a),
 
@@ -435,22 +431,14 @@ const fabric: FabricPart[] = [
      the trumeau in the right front corner; along the right wall the green screen with a bouquet and a bird, the chairs in red
      cretonne, two armchairs with linen covers embroidered in red thread facing the mirror; the flower stand in the front left
      corner; the table with the casket and the icon by the left wall; the high black stand with three books in the back left corner */
-  ...room(P1A + 0.07, P1B - 0.07, C12[1], SI, { paper: 0xc8c294, floor: 'tile', floorTint: 0x6a4a34, ceil: 'plaster', ceilTint: 0xe8c4c0, frieze: 0xc9a85a,
+  ...room(P1A + 0.07, P1B - 0.07, C12[1], SI, { paper: 0xd6d4ca, mat: 'paper-sprig', floor: 'tile', floorTint: 0x6a4a34, ceil: 'plaster', ceilTint: 0xe8c4c0, trim: [['plaster', 0xeee6e0, 0.18], ['board', 0x3a5a3a, 0.03], ['gilt', 0xc9a85a, 0.09]],
     n: [door(D_IX_X, 0.9)], s: [win(S_WIN[2]!)], e: [door(D_X_XIII, 0.9)] }),
-  ...stove(P1A + 0.42, SI - 0.42, 0xe0b4b0), ...stove(P1B - 0.42, SI - 0.42, 0xe0b4b0),
+  ...stove(P1A + 0.42, SI - 0.42, 0xe0b4b0, 1, -1), ...stove(P1B - 0.42, SI - 0.42, 0xe0b4b0, -1, -1),
   box(S_WIN[2]! + 0.52, 0.45, SI - 0.12, 0.34, 2.35, 0.05, 'cloth', 0xc8b48a), cyl(S_WIN[2]! - 0.2, SILL, SI - 0.25, 0.06, 0.05, 'cloth', 0xf2eee4),
-  box(P1A + 0.35, 0, C12[1] + 0.35, 0.6, 0.72, 0.45, 'oak', 0x5a3a24), box(P1A + 0.12, 0.72, C12[1] + 0.35, 0.05, 1.6, 0.55, 'oak', 0x5a3a24),
   box(P1A + 0.15, 0.8, C12[1] + 0.35, 0.01, 1.4, 0.45, 'glass', undefined, 0.15),
   box(P1A + 0.12, 0, 10.5, 0.03, 1.25, 1.0, 'board', 0xb8d0b0), box(P1A + 0.14, 0.55, 10.5, 0.01, 0.4, 0.45, 'fresco', 0x8a6a5a),
-  ...chair([P1A + 0.35, 11.3], 90, 0x1a1414, 'cloth'), ...armchair([P1A + 0.45, 12.05], 90, 0xa82a22),
-  ...armchair([-1.6, 10.05], facing([-1.6, 10.05], [P1A, C12[1] + 0.35]), 0xa82a22), ...armchair([-1.05, 10.55], facing([-1.05, 10.55], [P1A, C12[1] + 0.35]), 0xa82a22),
-  box(-1.6, 0.46, 10.05, 0.72, 0.02, 0.62, 'cloth', 0xece6d8), box(-1.05, 0.46, 10.55, 0.72, 0.02, 0.62, 'cloth', 0xece6d8),
-  ...cot(-2.05, 12.6, 0, 0x8a8478), ...cot(-1.25, 12.6, 0, 0x7a7a8a), ...cot(0.6, 10.9, 0, 0x8a8478), ...cot(1.4, 10.9, 0, 0x7a7a8a),
-  ...table(KTAB[0], KTAB[1], 0.6, 0.8, 0.74, 'oak', 0x6a4a30),
-  box(KTAB[0], 0.74, KTAB[1] + 0.25, 0.32, 0.08, 0.26, 'cloth', 0x2e5a3a),
-  ...table(STAND[0], STAND[1], 0.42, 0.42, 1.0, 'oak', 0x141414),
-  ...table(KROUND[0], KROUND[1], 0.7, 0.6, 0.72, 'oak', 0x6a4a30),
-  cyl(TUMBA[0], 0, TUMBA[1], 0.36, 0.9, 'oak', 0x5a3a24), cyl(TUMBA[0], 0.9, TUMBA[1], 0.04, 0.09, 'plaster', 0xf2eee4),
+  box(KTAB[0], 0.766, KTAB[1] + 0.25, 0.32, 0.08, 0.26, 'cloth', 0x2e5a3a),
+  cyl(TUMBA[0], 0.9, TUMBA[1], 0.04, 0.09, 'plaster', 0xf2eee4),
 
   /* the parents' and Alexei's room (XIII, p. 164—166; photograph No. 27): pale straw striped paper under a broad wavy frieze with
      flowers; two windows in the right outer wall (the lane) and two in the front wall (the prospekt), the one by the front left
@@ -460,48 +448,26 @@ const fabric: FabricPart[] = [
      étagère between the front windows with the round painted table and the small oak table beside it; the walnut wardrobe in the
      front left corner, the green screen with a flower, the marble washstand, the night table, a mat and a stool; the small round
      table in the left back corner; three oak chairs and one in red cretonne */
-  ...room(P1B + 0.07, E1, C12[1], SI, { paper: 0xd0c078, floor: 'parquet', ceil: 'plaster', ceilTint: 0xf2eee4, frieze: 0xb89a6a,
+  ...room(P1B + 0.07, E1, C12[1], SI, { paper: 0xd8c890, mat: 'paper-stripe', floor: 'parquet', ceil: 'plaster', ceilTint: 0xf2eee4, trim: [['plaster', 0xf2eee4, 0.14], ['paper-sprig', 0xd8c890, 0.34]],
     s: S_WIN.filter((c) => c > P1B).map(win), e: E_WIN13.map(win), w: [door(D_X_XIII, 0.9)] }),
   box(P1B + 0.12, 0, D_X_XIII + 0.85, 0.04, 0.92, 0.58, 'oak', 0x9a7448, undefined, 8),
-  box(P1B + 0.3, 0, SI - 0.3, 0.4, 1.0, 0.4, 'oak', 0x3a2618), cyl(P1B + 0.3, 1.0, SI - 0.3, 0.09, 0.11, 'glass', 0xc83030),
+  cyl(P1B + 0.3, 1.0, SI - 0.3, 0.09, 0.11, 'glass', 0xc83030),
   box(3.6, 0, SI - 0.08, 0.9, 0.78, 0.1, 'oak', 0x2e5a3a),
-  ...table(PDESK[0], PDESK[1], 1.3, 0.7, 0.76, 'oak', 0x4a3020), box(PDESK[0], 0.76, PDESK[1], 1.26, 0.006, 0.66, 'cloth', 0x2e5a3a),
+  box(PDESK[0], 0.763, PDESK[1], 1.2, 0.004, 0.6, 'cloth', 0x2e5a3a),
   cyl(PDESK[0] - 0.45, 0.77, PDESK[1] + 0.15, 0.12, 0.38, 'bronze', 0x8a6a3a), { kind: 'cone', at: [PDESK[0] - 0.45, 1.15, PDESK[1] + 0.15], size: [0.34, 0.22, 0.34], material: 'cloth', tint: 0x2a3a8a },
   box(PDESK[0] + 0.4, 0.77, PDESK[1], 0.32, 0.04, 0.32, 'oak', 0x3a2618),
-  ...chair([PDESK[0], PDESK[1] - 0.7], facing([PDESK[0], PDESK[1] - 0.7], PDESK), 0x6a4a30),
-  box(E1 - 0.3, 0, SI - 0.45, 0.5, 0.78, 0.9, 'oak', 0x8a6a40), box(E1 - 0.08, 0.78, SI - 0.45, 0.04, 0.9, 0.8, 'oak', 0x8a6a40),
   box(E1 - 0.11, 0.85, SI - 0.45, 0.01, 0.75, 0.66, 'glass', undefined, 0.15),
-  box(E1 - 0.2, 0, 12.05, 0.38, 1.7, 0.7, 'oak', 0x4a2e1c),
-  { kind: 'cylinder', at: [E1 - 0.45, 0, 11.35], size: [0.55, 0.7, 0.55], material: 'oak', tint: 0x8a5a3a },
-  ...table(CANDLES[0], CANDLES[1], 0.5, 0.6, 0.72, 'oak', 0x8a6a40),
-  ...armchair([6.85, 12.9], facing([6.85, 12.9], CANDLES), 0x8a8a4a), box(6.85, 0.46, 12.9, 0.72, 0.02, 0.62, 'cloth', 0xd8d0b8),
-  box(E1 - 0.42, 0, C12[1] + 0.4, 0.75, 2.1, 0.7, 'oak', 0x6a4a30),
+  box(6.85, 0.5, 12.9, 0.5, 0.02, 0.5, 'cloth', 0xd8d0b8, undefined, facing([6.85, 12.9], CANDLES)),
   box(6.6, 0, C12[1] + 0.12, 0.9, 1.5, 0.04, 'iron', 0x4a7a4a),
-  box(5.7, 0, C12[1] + 0.3, 0.9, 0.82, 0.5, 'marble', 0xe8e4dc), box(4.85, 0, C12[1] + 0.3, 0.5, 0.7, 0.45, 'oak', 0x5a3a24),
   box(5.7, 0, C12[1] + 0.85, 0.9, 0.01, 0.6, 'thatch', 0xb89a6a), box(5.7, 0, C12[1] + 0.85, 0.3, 0.35, 0.3, 'oak', 0x6a4a30),
-  { kind: 'cylinder', at: [P1B + 0.45, 0, C12[1] + 0.4], size: [0.6, 0.7, 0.6], material: 'oak', tint: 0x6a4a30 },
-  /* the beds: the parents' two and Alexei's (taken away before the inventory: their kind is not described) */
-  box(4.2, 0, 11.3, 1.0, 0.5, 2.0, 'iron', 0x1a1a1c), box(4.2, 0.5, 11.3, 0.96, 0.12, 1.96, 'cloth', 0xece6d8),
-  box(5.25, 0, 11.3, 1.0, 0.5, 2.0, 'iron', 0x1a1a1c), box(5.25, 0.5, 11.3, 0.96, 0.12, 1.96, 'cloth', 0xece6d8),
-  /* their iron heads: two posts, two rails and the bars between them */
-  ...[4.2, 5.25].flatMap((x): FabricPart[] => [
-    ...[-0.48, 0.48].map((dx) => box(x + dx, 0, 10.33, 0.05, 1.3, 0.05, 'iron', 0x1a1a1c)),
-    box(x, 1.22, 10.33, 1.0, 0.05, 0.05, 'iron', 0x1a1a1c), box(x, 0.66, 10.33, 1.0, 0.04, 0.04, 'iron', 0x1a1a1c),
-    ...[-0.3, -0.1, 0.1, 0.3].map((dx) => box(x + dx, 0.7, 10.33, 0.025, 0.52, 0.025, 'iron', 0x1a1a1c)),
-  ]),
-  ...cot(6.35, 11.2, 0, 0x6a7a8a),
-  ...chair([3.1, 11.0], 60, 0x6a4a30), ...chair([3.2, 10.3], 120, 0x6a4a30), ...chair([6.4, 10.2], -150, 0x6a4a30), ...chair([3.85, 13.45], 200, 0x8a2a22, 'cloth'),
+  /* the beds: the parents' two and Alexei's (taken away before the inventory: their kind is not described) — R-16: clutter of furniture.ts */
 
   /* Demidova's room (XI, p. 159): dark grey paper, the ceiling and the door yellowish white, a green chandelier with three lamps; two
      windows opposite the door with green half-curtains; in the left front corner the round dark brown table on six legs and a small
      round table, three oak chairs and a soft armchair of the drawing room's set; in the right corner Alexei's two hangers */
-  ...room(WI, P1A - 0.07, C12[1], SI, { paper: 0x5a5a56, floor: 'board', floorTint: 0x7a6248, ceil: 'plaster', ceilTint: 0xeae4d0, frieze: 0x4a4a46,
+  ...room(WI, P1A - 0.07, C12[1], SI, { paper: 0x5e5e5a, mat: 'paper-emboss', floor: 'board', floorTint: 0x7a6248, ceil: 'plaster', ceilTint: 0xeae4d0, trim: [['plaster', 0xeae4d0, 0.14]],
     s: S_WIN.filter((c) => c < P1A).map(win), n: [door(D_IX_XI, 0.9)] }),
   ...S_WIN.filter((c) => c < P1A).map((c) => box(c, 1.9, SI - 0.1, WW, 0.95, 0.04, 'cloth', 0x3a5a3a)),
-  { kind: 'cylinder', at: [-3.85, 0, 13.5], size: [1.0, 0.74, 1.0], material: 'oak', tint: 0x3a2418 },
-  { kind: 'cylinder', at: [-4.75, 0, 13.95], size: [0.5, 0.6, 0.5], material: 'oak', tint: 0x3a2418 },
-  ...chair([-3.85, 12.65], 0, 0x8a6a40), ...chair([-4.65, 13.2], 60, 0x8a6a40), ...chair([-3.2, 12.95], -50, 0x8a6a40),
-  ...armchair([-3.4, 14.0], facing([-3.4, 14.0], [-3.85, 13.5]), 0x8a8a4a),
   ...[-0.22, 0.22].map((dz) => box(WI + 0.3, 0, SI - 0.4 + dz, 0.06, 1.75, 0.06, 'oak', 0x4a3020)),
   box(WI + 0.3, 1.75, SI - 0.4, 0.3, 0.05, 0.5, 'bronze', 0x8a6a3a),
 
@@ -509,13 +475,13 @@ const fabric: FabricPart[] = [
      Saltykov-Shchedrin, the hanger with ten hooks by the wall and the stuffed brown bear with its cub before it, the stove in the
      right corner, the rolled half-silk portiere; the window into II in the back wall; the box of cut hair at the mouth of the stove
      left of the door to the hall */
-  ...room(P4[1], P4B - 0.07, C45[1], C34[0], { paper: 0x8a8a86, mat: 'plaster', floor: 'board', floorTint: 0x8a7a5a, ceil: 'plaster', ceilTint: 0xe8e4da, frieze: 0x7a7a76,
+  ...room(P4[1], P4B - 0.07, C45[1], C34[0], { paper: 0x8a8a86, mat: 'plaster', floor: 'board', floorTint: 0x8a7a5a, ceil: 'plaster', ceilTint: 0xe8e4da, frieze: 0xe0dcd2,
     n: [door(D_I_V, 0.9), { c: -0.7, w: 0.9, y0: 1.0, y1: 2.2 }], s: [door(D_V_VII, 1.2, 2.6)], e: [door(D_V_VI, 1.3, 2.6)] }),
   box(-0.93, 0, C45[1] + 0.38, 1.42, 2.13, 0.71, 'oak', 0xc8b070),
   box(P4[1] + 0.06, 1.75, -8.1, 0.08, 0.12, 1.45, 'oak', 0x3a2418), ...[-0.6, -0.2, 0.2, 0.6].map((dz) => box(P4[1] + 0.12, 1.6, -8.1 + dz, 0.12, 0.2, 0.03, 'iron', 0x2a2a2c)),
   { kind: 'dome', at: [-1.05, 0, -7.9], size: [0.7, 1.55, 0.55], material: 'cloth', tint: 0x4a3424 }, { kind: 'dome', at: [-1.05, 1.4, -7.78], size: [0.38, 0.4, 0.38], material: 'cloth', tint: 0x4a3424 },
   { kind: 'dome', at: [-0.55, 0, -7.55], size: [0.35, 0.7, 0.3], material: 'cloth', tint: 0x5a4430 },
-  cyl(P4[1] + 0.4, 0, C34[0] - 0.4, 0.7, 2.9, 'tile', 0xd8d4cc),
+  ...stove(P4[1] + 0.4, C34[0] - 0.4, 0xd8d4cc, 1, -1),
   box(P4[1] + 0.12, 0, -6.1, 0.12, 2.4, 0.25, 'cloth', 0x8a3a3a),
 
   /* the commandant's room (VI, p. 152—155; Storozhev, p. 143, 146): the floor painted as parquet, thick paper like embossed leather
@@ -524,30 +490,24 @@ const fabric: FabricPart[] = [
      the cabinet piano by Schröder under its canvas cover in the right corner; the card table with green cloth between the windows,
      the wall telephone; the triangular yellow table in the corner; the big Turkish divan by the left wall and the glazed bookcase
      beside it; railway photographs and a big deer head on the walls; the oak dining table under black oilcloth, four birch chairs */
-  ...room(P4B + 0.07, E1, C45[1], C34[0], { paper: 0x8a5a32, floor: 'parquet', floorTint: 0x8a6a48, ceil: 'plaster', ceilTint: 0xe0d4b8, frieze: 0xc9a85a,
+  ...room(P4B + 0.07, E1, C45[1], C34[0], { paper: 0x9a6a3a, mat: 'paper-emboss', floor: 'parquet', floorTint: 0x8a6a48, ceil: 'plaster', ceilTint: 0xe0d4b8, trim: [['plaster', 0xe4dac4, 0.14], ['gilt', 0xc9a85a, 0.045]],
     w: [door(D_V_VI, 1.3, 2.6)], e: E_WIN4.map(win) }),
-  cyl(P4B + 0.45, 0, C34[0] - 0.45, 0.7, 2.9, 'tile', 0xc8a878),
-  box(4.25, 0, C34[0] - 0.25, 0.8, 1.0, 0.45, 'oak', 0xc8a868),
-  box(5.6, 0, C34[0] - 0.42, 1.95, 0.45, 0.85, 'iron', 0x1a1a1c), box(5.6, 0.45, C34[0] - 0.42, 1.9, 0.08, 0.8, 'cloth', 0x6a6a5a),
-  ...[4.62, 6.58].map((x) => box(x, 0, C34[0] - 0.42, 0.05, 0.95, 0.85, 'iron', 0x1a1a1c)),
-  box(PIANO[0], 0, PIANO[1], 1.4, 1.0, 1.45, 'oak', 0x2a1a12), box(PIANO[0], 1.0, PIANO[1], 1.44, 0.02, 1.49, 'cloth', 0xc8bc9a),
-  ...table(E1 - 0.5, -7.25, 0.9, 0.9, 0.76, 'oak', 0x3a2418, 0x2e5a3a), cyl(E1 - 0.55, 0.77, -7.05, 0.12, 0.4, 'bronze', 0x8a6a3a),
+  ...stove(P4B + 0.45, C34[0] - 0.45, 0xc8a878, 1, -1),
+  cyl(E1 - 0.55, 0.77, -7.05, 0.12, 0.4, 'bronze', 0x8a6a3a),
   { kind: 'cone', at: [E1 - 0.55, 1.17, -7.05], size: [0.34, 0.22, 0.34], material: 'cloth', tint: 0xf0ece2 },
   box(E1 - 0.35, 0, C45[1] + 0.35, 0.5, 0.78, 0.5, 'oak', 0xd8b84a, undefined, 45),
-  box(5.5, 0, C45[1] + 0.42, 2.3, 0.45, 0.85, 'cloth', 0x6a6a3a), box(5.5, 0.45, C45[1] + 0.12, 2.3, 0.5, 0.2, 'cloth', 0x6a6a3a),
-  box(3.75, 0, C45[1] + 0.25, 1.1, 2.0, 0.45, 'oak', 0x4a2e1c), box(3.75, 0.9, C45[1] + 0.48, 1.0, 1.0, 0.01, 'glass', undefined, 0.1),
+  box(3.75, 0.9, C45[1] + 0.48, 1.0, 1.0, 0.01, 'glass', undefined, 0.1),
   box(3.75, 0.95, C45[1] + 0.3, 0.95, 0.9, 0.25, 'books'),
   ...pictureZ(P4B + 0.09, 1.8, -9.7, 0.5, 0.35, 1, 0x1a1614, 0x8a8a84), ...pictureZ(P4B + 0.09, 1.8, -6.4, 0.5, 0.35, 1, 0x1a1614, 0x8a8a84),
   box(P4B + 0.12, 2.75, -7.1, 0.25, 0.4, 0.3, 'cloth', 0x6a4a30), box(P4B + 0.3, 3.0, -7.1, 0.05, 0.5, 0.8, 'timber', 0x7a6a50),
-  ...table(C6TAB[0], C6TAB[1], 1.6, 0.9, 0.76, 'oak', 0x5a3a24, 0x141414),
-  ...C6CHAIRS.flatMap((p) => chair(p, facing(p, C6TAB), 0xc8a868)),
+  box(C6TAB[0], 0.76, C6TAB[1], 1.64, 0.005, 0.94, 'cloth', 0x141414),
   /* the rooms closed to the walk: the passage room (XII) with its way down «a huge cupboard» (p. 159), the kitchen (XIV), II with the
      bath and the lavatory (p. 150—151) */
-  ...room(WI, P3 - 0.06, C34[1], C23[0], { paper: 0x8a8a86, mat: 'plaster', floor: 'tile', floorTint: 0x6a4a34, ceil: 'plaster', ceilTint: 0xd8d4cc, frieze: 0x7a7a76,
+  ...room(WI, P3 - 0.06, C34[1], C23[0], { paper: 0x8a8a86, mat: 'plaster', floor: 'tile', floorTint: 0x6a4a34, ceil: 'plaster', ceilTint: 0xd8d4cc, frieze: 0xd8d4cc,
     s: [door(D_IX_XII, 1.1)], n: [door(-7.0, 0.9)], w: W_WIN.filter((c) => c > C34[1] && c < C23[0]).map(win) }),
-  ...room(WI, P4[0], C45[1], C34[0], { paper: 0xc8c4b8, mat: 'plaster', floor: 'board', floorTint: 0x7a6a50, ceil: 'plaster', ceilTint: 0xe0dcd0, frieze: 0xb8b4a8,
+  ...room(WI, P4[0], C45[1], C34[0], { paper: 0xc8c4b8, mat: 'plaster', floor: 'board', floorTint: 0x7a6a50, ceil: 'plaster', ceilTint: 0xe0dcd0, frieze: 0xe0dcd0,
     s: [door(-7.0, 0.9)], n: [door(-7.0, 0.9)], w: [win(W_WIN[3]!)] }),
-  ...room(WI, P5 - 0.07, NI, C45[0], { paper: 0x5a5a5c, floor: 'board', floorTint: 0x6a5a48, ceil: 'plaster', ceilTint: 0xd8d4cc, frieze: 0x4a4a4c,
+  ...room(WI, P5 - 0.07, NI, C45[0], { paper: 0x5a5a5c, mat: 'paper-stripe', floor: 'board', floorTint: 0x6a5a48, ceil: 'plaster', ceilTint: 0xd8d4cc, frieze: 0xd8d4cc,
     s: [door(-7.0, 0.9), { c: -0.7, w: 0.9, y0: 1.0, y1: 2.2 }], n: N_WIN.filter((c) => c < P5).map(win), e: [door(-11.3, 0.7, 2.0)] }),
   /* the bath (III) in its own wing towards the garden, two storeys like the house (the plan of the upper floor) */
   box(-10.0, G, -12.85, 2.6, H + 0.2 - G, 4.2, 'plaster', PLASTER), box(-11.32, 1.2, -12.85, 0.02, 1.0, 0.5, 'glass', undefined, 0.2),
@@ -567,15 +527,11 @@ const fabric: FabricPart[] = [
      lane, over the windows; the outer one round the house, the yard and the garden, with its gate and its wicket on the prospekt,
      the corner cut where the chapel stands; the guards' booths at its corners and the old booth between the house and the inner
      fence */
-  box(11.0, G, 3.0, 0.12, 5.3, 27.2, 'board', FENCE), box(-0.8, G, 16.6, 23.6, 5.3, 0.12, 'board', FENCE),
-  box(9.875, G, -10.6, 2.25, 5.3, 0.12, 'board', FENCE), box(-12.6, G, 15.95, 0.12, 5.3, 1.3, 'board', FENCE),
-  ...[-10.4, -4, 2.4, 8.8, 15.2].map((z) => box(11.1, G, z, 0.12, 5.4, 0.12, 'timber', 0x5a5040)),
-  box(15.1, G, -27.6, 0.14, 4.6, 6.8, 'board', FENCE2), box(15.1, G, -22.4, 0.12, 4.3, 3.6, 'board', 0x8a7c64),
-  box(15.1, G, -18.9, 0.14, 4.6, 3.4, 'board', FENCE2), box(15.1, G + 2.3, -17.0, 0.14, 2.3, 1.0, 'board', FENCE2),
-  box(15.1, G, -1.6, 0.14, 4.6, 30.0, 'board', FENCE2),
-  box(14.05, G, 13.4, 2.1, 4.6, 0.14, 'board', FENCE2), box(13.0, G, 15.5, 0.14, 4.6, 4.2, 'board', FENCE2),
-  box(-14.1, G, 17.6, 54.2, 4.6, 0.14, 'board', FENCE2), box(-41.2, G, -7.5, 0.14, 4.6, 50.2, 'board', FENCE2),
-  box(-13.0, G, -32.6, 56.4, 4.6, 0.14, 'board', FENCE2),
+  /* R-16: both fences are of upright boards (photographs No. 33 and 34; «двойнымъ дощатымъ заборомъ», p. 143), drawn as the clutter
+     `plank-fence` along the lines below (FENCES); here stand their posts, the outer fence's gate in its two leaves and the board over the
+     wicket */
+  ...[-10.4, -4, 2.4, 8.8, 15.2].map((z) => box(11.1, G, z, 0.12, INNER_H + 0.05, 0.12, 'timber', 0x5a5040)),
+  box(15.1, G + 2.3, -17.0, 0.14, 2.3, 1.0, 'board', FENCE2),
   box(16.4, G, -2.6, 1.2, 2.4, 1.2, 'board', 0x6a6050), { kind: 'gable', at: [16.4, G + 2.4, -2.6], size: [1.4, 0.5, 1.4], material: 'roof', tint: 0x4a4a46 },
   box(16.4, G, 11.6, 1.2, 2.4, 1.2, 'board', 0x6a6050), { kind: 'gable', at: [16.4, G + 2.4, 11.6], size: [1.4, 0.5, 1.4], material: 'roof', tint: 0x4a4a46 },
   box(9.9, G, 15.95, 0.9, 2.3, 0.9, 'board', 0x5a5244), { kind: 'gable', at: [9.9, G + 2.3, 15.95], size: [1.0, 0.4, 1.0], material: 'roof', tint: 0x4a4a46 },
@@ -633,6 +589,26 @@ const IZV: [number, number, number, number] = [22.5, -6.5, 180, G];
 const inShafts = ([x, z, t]: [number, number, number, number]): [number, number, number, number] =>
   [x - Math.sin((t * Math.PI) / 180) * 2.05, z - Math.cos((t * Math.PI) / 180) * 2.05, t, G];
 
+/** sections of the board fence (`plank-fence`, 2 m long and 4 m high at scale 1) set along a straight run from a to b, so that they meet
+ *  end to end and the last ends at b; the boards of a run stand across it */
+const run = (a: [number, number], b: [number, number], h: number): At[] => {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]), w = 2 * (h / 4), n = Math.max(1, Math.ceil(len / w)), turn = (Math.atan2(-(b[1] - a[1]), b[0] - a[0]) * 180) / Math.PI;
+  return Array.from({ length: n }, (_, i): At => {
+    const t = n === 1 ? 0.5 : (w / 2 + (i * (len - w)) / (n - 1)) / len;
+    return [Math.round((a[0] + (b[0] - a[0]) * t) * 100) / 100, Math.round((a[1] + (b[1] - a[1]) * t) * 100) / 100, Math.round(turn), G];
+  });
+};
+const FENCES = {
+  /* the inner fence close to the walls on the prospekt and the lane (the lines of R-15's boxes) */
+  inner: [...run([11.0, -10.6], [11.0, 16.6], INNER_H), ...run([-12.6, 16.6], [11.0, 16.6], INNER_H), ...run([8.75, -10.6], [11.0, -10.6], INNER_H), ...run([-12.6, 15.3], [-12.6, 16.6], INNER_H)],
+  /* the outer fence round the house, the yard and the garden, broken by the gate (z −24.2…−20.6) and the wicket (−17.2…−16.5) on the prospekt */
+  outer: [...run([15.1, -31.0], [15.1, -24.2], OUTER_H), ...run([15.1, -20.6], [15.1, -17.2], OUTER_H), ...run([15.1, -16.6], [15.1, 13.4], OUTER_H),
+    ...run([15.1, 13.4], [13.0, 13.4], OUTER_H), ...run([13.0, 13.4], [13.0, 17.6], OUTER_H), ...run([13.0, 17.6], [-41.2, 17.6], OUTER_H),
+    ...run([-41.2, 17.6], [-41.2, -32.6], OUTER_H), ...run([-41.2, -32.6], [15.2, -32.6], OUTER_H)],
+  /* its gate in two leaves of the same boards, shut, a little lower than the fence (R-15's leaf, z −24.2…−20.6) */
+  gate: run([15.1, -24.2], [15.1, -20.6], 4.3),
+};
+
 const clutter: Scatter[] = [
   { kind: 'chandelier', at: [[DTAB.x, DTAB.z, 0, H - 1.05], [mid([P2, E2]), mid([C23[1], C12[0]]), 0, H - 1.05], [mid([P3, E2]), mid([C34[1], C23[0]]), 0, H - 1.05]], scale: 0.3,
     note: yes('Электрические люстры столовой, гостиной и зала.', at('sokolov1925', 'с. 155—156 (опись Наметкина: «большая электрическая люстра», «люстра с девятью свечами»)')) },
@@ -651,13 +627,116 @@ const clutter: Scatter[] = [
   { kind: 'lantern', at: [[19.0, -20, 0, G], [19.0, 4, 0, G], [37.5, -10, 0, G], [37.5, 16, 0, G]],
     note: ours('Фонари на проспекте.', 'Уличное освещение Екатеринбурга 1918 года по источникам не сверено: фонари — наше допущение.') },
   { kind: 'chandelier', at: [[mid([WI, P1A]), mid([C12[1], SI]), 0, H - 0.85]], scale: 0.22,
-    note: yes('Зелёная люстра с тремя лампочками в комнате Демидовой.', at('sokolov1925', 'с. 159')) },
+    note: yes('Зелёная люстра с тремя лампочками в комнате Демидовой.', at('sokolov1925', 'с. 159')) },  /* ———— R-16: the furniture of the rooms (field3d/room/furniture.ts), by the inventory and the photographs of 1919 ———— */
+  { kind: 'desk-lady', at: FURN.hall.desk,
+    note: yes('Дамский письменный столик у второго окна зала, с двумя пустыми ящиками, под зелёной промокательной бумагой.', at('sokolov1925', 'с. 155')) },
+  { kind: 'armchair-modern', at: FURN.hall.modern,
+    note: yes('Кресло красного дерева «модерн»: мягкое сиденье, высокая спинка с прямыми планками.', at('sokolov1925', 'с. 156')) },
+  { kind: 'table-small', at: [...FURN.hall.aquarium, ...FURN.spalnya.candles],
+    note: once('Столик на точёных ножках: под пустым аквариумом в зале и у этажерки в комнате родителей.', 'У этажерки — «оклеенный дубомъ столикъ… съ четырьмя точеными ножками» (Соколов, с. 166). На чём стоял аквариум, опись не говорит (с. 155): столик под ним — наш.', at('sokolov1925', 'с. 155, 166')) },
+  { kind: 'table-small', at: FURN.knyazhny.table, scale: 1.05,
+    note: yes('«Гостиный столъ» коричневатого цвета на четырёх ножках у левой стены комнаты княжон, у печи: на нём шкатулка, Новый Завет и икона.', at('sokolov1925', 'с. 163')) },
+  { kind: 'desk-pedestal', at: FURN.drawing.desk,
+    note: yes('Под аркой — большой письменный стол на двух тумбах, дуб под красное дерево, с тёмно-зелёным сукном; ящики пусты.', at('sokolov1925', 'с. 156'), at('sokolov1925', 'снимок № 29 (л. 133 копии)')) },
+  { kind: 'sofa-silk', at: FURN.drawing.sofa,
+    note: yes('Мягкий диван «обитый шелкомъ съ зеленовато-золотистыми цвѣтами» в переднем левом углу гостиной.', at('sokolov1925', 'с. 156'), at('sokolov1925', 'снимок № 29 (л. 133 копии)')) },
+  { kind: 'armchair-silk', at: [...FURN.drawing.armchairs, ...FURN.demidova.armchair, ...FURN.spalnya.armchair],
+    note: yes('Мягкие кресла гостиного гарнитура: два у дивана, одно у Демидовой, одно у столика родителей «съ парусиновымъ чехломъ»; бахрома по низу — по снимку № 31.', at('sokolov1925', 'с. 156, 159, 166'), at('sokolov1925', 'снимок № 31 (л. 142 копии)')) },
+  { kind: 'table-octagon', at: FURN.drawing.octagon,
+    note: yes('Против дивана — лакированный коричневый восьмиугольный гостиный стол на четырёх ножках.', at('sokolov1925', 'с. 156')) },
+  { kind: 'couch-cane', at: FURN.drawing.couch,
+    note: yes('Садовая кушетка из камыша и тростника с двумя подлокотниками и откидной спинкой, взятая из Царского Села.', at('sokolov1925', 'с. 156'), at('sokolov1925', 'снимок № 29 (л. 133 копии)')) },
+  { kind: 'flower-stand', at: [...FURN.drawing.stand, ...FURN.knyazhny.tumba, ...FURN.spalnya.stand],
+    note: yes('Тумбы и подставки для цветов: в гостиной — под красное дерево, у княжон — с куском восковой свечи, у родителей — высокая полированная, с красной лампадкой.', at('sokolov1925', 'с. 156, 163, 164')) },
+  { kind: 'flower-stand', at: FURN.knyazhny.stand, scale: 1.11,
+    note: once('Высокая подставка для цветов у печки в комнате княжон — на ней три книги.', 'Опись: «окрашенная черной краской» (с. 163); подставка у нас общего вида, тёмная.', at('sokolov1925', 'с. 163')) },
+  { kind: 'chair-birch', at: [...FURN.drawing.chairs, ...FURN.drawing.deskChair, ...FURN.komend.chairs],
+    note: yes('Берёзовые стулья с плетёным сиденьем и резной спинкой: три в гостиной, четыре «съ вѣнскими сидѣньями» в комендантской.', at('sokolov1925', 'с. 155—156'), at('sokolov1925', 'снимок № 29 (л. 133 копии)')) },
+  { kind: 'table-cloth', at: FURN.drawing.service,
+    note: once('Стол, приготовленный для службы, под белой скатертью.', 'Сторожев: «ближе к переднему углу… приготовленный для богослужения стол» (Соколов, с. 144). Скатерть и её складки — наши.', at('sokolov1925', 'с. 144')) },
+  { kind: 'wheelchair', at: [...FURN.drawing.wheelchair, ...FURN.dining.wheelchair],
+    note: yes('Кресло-тележка на трёх колёсах с резиновыми пневматическими шинами: Алексея — в гостиной, царицы — у камина в столовой.', at('sokolov1925', 'с. 147, 157'), at('sokolov1925', 'снимок № 30 (л. 133 копии)')) },
+  { kind: 'table-dining', at: FURN.dining.table,
+    note: yes('Дубовый сдвинутый стол с резными ножками под люстрой столовой — «въ цвѣтъ» буфета и стульев.', at('sokolov1925', 'с. 156—157'), at('sokolov1925', 'снимок № 30 (л. 133 копии)')) },
+  { kind: 'chair-cane', at: [...FURN.dining.chairs, ...FURN.demidova.chairs, ...FURN.spalnya.chairs],
+    note: yes('Дубовые стулья с плетёными спинками и сиденьем: дюжина в столовой, три у Демидовой, три у родителей.', at('sokolov1925', 'с. 156, 159, 165'), at('sokolov1925', 'снимки № 30—31 (л. 133, 142 копии)')) },
+  { kind: 'armchair-cane', at: FURN.dining.armchairs,
+    note: yes('«Два такихъ же кресла» к стульям столовой.', at('sokolov1925', 'с. 156')) },
+  { kind: 'buffet', at: FURN.dining.buffet,
+    note: yes('Большой светлый дубовый буфет слева от входа: по три отделения вверху и внизу, три ящика и открытая площадка между ними.', at('sokolov1925', 'с. 157—158'), at('sokolov1925', 'снимок № 30 (л. 133 копии)')) },
+  { kind: 'fireplace', at: FURN.dining.fireplace,
+    note: once('Камин против входа из гостиной, с зеркалом в тёмной дубовой раме и искусственно горящими углями.', 'Опись: камин, зеркало, угли и испорченный вентилятор из медной сетки перед ним (Соколов, с. 157); арку и резной портал видно на снимке № 30. Материал портала опись не называет — у нас тёмный дуб.', at('sokolov1925', 'с. 157'), at('sokolov1925', 'снимок № 30 (л. 133 копии)')) },
+  { kind: 'cupboard-low', at: [...FURN.dining.cupboard, ...FURN.komend.cupboard],
+    note: yes('Небольшой дубовый буфетный шкафик у правой стены столовой и липовый шкафик с двумя створками у печи в комендантской.', at('sokolov1925', 'с. 153, 157')) },
+  { kind: 'cupboard-low', at: FURN.spalnya.night, scale: 0.72,
+    note: once('Ночной столик у умывальника в комнате родителей.', 'Опись: «ночной столикъ, отдѣланный подъ орѣхъ, съ мраморной верхней доской», полочка и нижний шкафик (Соколов, с. 166). Стоит малый шкафик общего вида — без мраморной доски.', at('sokolov1925', 'с. 166')) },
+  { kind: 'trumeau', at: FURN.knyazhny.trumeau,
+    note: yes('Трюмо в коричневой раме в комнате княжон.', at('sokolov1925', 'с. 162'), at('sokolov1925', 'снимок № 28 (л. 133 копии)')) },
+  { kind: 'chair-cretonne', at: [...FURN.knyazhny.chair, ...FURN.spalnya.cretonne],
+    note: yes('Мягкий стул, обитый красным кретоном, с чёрными резными спинкой и ножками — у княжон; такой же стул у родителей.', at('sokolov1925', 'с. 162, 165'), at('sokolov1925', 'снимок № 28 (л. 133 копии)')) },
+  { kind: 'armchair-cretonne', at: FURN.knyazhny.armchair,
+    note: yes('Кресло к этому стулу: сиденье красного кретона, спинка и ножки чёрные, резные.', at('sokolov1925', 'с. 162')) },
+  { kind: 'armchair-covered', at: FURN.knyazhny.covered,
+    note: yes('«Два кресла вышеописанной формы; на спинкахъ ихъ чехлы изъ полотна, вышитые красными нитками».', at('sokolov1925', 'с. 162')) },
+  { kind: 'camp-bed', at: [...FURN.knyazhny.cots, ...FURN.spalnya.cot],
+    note: once('Складные походные кровати княжон и Алексея.', 'Кроватей в описи нет: их увезли. В доме остались изголовье от походной кровати (на шкафу в прихожей, Соколов, с. 152) и чехол от спинки складной кровати (с. 160); женщины 15 июля помогали «переставлять постели» (с. 148). Вид и места коек — наши.', at('sokolov1925', 'с. 148, 152, 160')) },
+  { kind: 'table-round', at: [...FURN.knyazhny.round, ...FURN.spalnya.round],
+    note: once('Маленькие круглые столики на точёной стойке.', 'Опись: у этажерки родителей — «небольшой круглый столикъ съ расписной полированной круглой крышкой» (с. 165); форма стойки — по столику на снимке № 31. Столик у окна княжон и в левом заднем углу родителей — наши.', at('sokolov1925', 'с. 165'), at('sokolov1925', 'снимок № 31 (л. 142 копии)')) },
+  { kind: 'table-round', at: FURN.demidova.round, scale: 0.85,
+    note: yes('«Такого же цвѣта маленькій круглый столикъ» у круглого стола в комнате Демидовой.', at('sokolov1925', 'с. 159'), at('sokolov1925', 'снимок № 31 (л. 142 копии)')) },
+  { kind: 'table-round6', at: FURN.demidova.round6,
+    note: yes('Круглый стол, крашенный тёмно-коричневой краской, на шести ножках — в левом переднем углу комнаты Демидовой.', at('sokolov1925', 'с. 159')) },
+  { kind: 'desk-office', at: FURN.spalnya.desk,
+    note: yes('Письменный стол «конторскаго образца» на четырёх точёных ножках, с зелёным сукном — в простенке между окнами на переулок.', at('sokolov1925', 'с. 164')) },
+  { kind: 'dressing-table', at: FURN.spalnya.dressing,
+    note: yes('Туалетный стол на двух тумбах с зеркалом, по сторонам зеркала — электрические лампочки.', at('sokolov1925', 'с. 165')) },
+  { kind: 'etagere', at: FURN.spalnya.etagere,
+    note: yes('Коричневая этажерка с четырьмя полками и резными колонками — в простенке между окнами передней стены.', at('sokolov1925', 'с. 165')) },
+  { kind: 'wardrobe', at: FURN.spalnya.wardrobe,
+    note: once('Гардероб «съ двумя створчатыми дверками, отдѣланный подъ орѣховое дерево» в переднем левом углу комнаты родителей.', 'Опись, с. 166; филёнки, цоколь и карниз — наши.', at('sokolov1925', 'с. 166')) },
+  { kind: 'washstand', at: FURN.spalnya.washstand,
+    note: once('Мраморный умывальник «среднихъ размѣровъ» у стены, рядом с зелёным железным экраном.', 'Опись, с. 166: доска разбита, на верхней полочке графин с водой. Вид тумбы под ним — наш.', at('sokolov1925', 'с. 166')) },
+  { kind: 'bed-iron', at: FURN.komend.bed,
+    note: yes('«Варшавскаго типа кровать черная, желѣзная, съ никкелированными на стѣнкахъ верхушками и натянутой сѣткой» — у правой стены комендантской.', at('sokolov1925', 'с. 153')) },
+  { kind: 'bed-iron', at: FURN.spalnya.beds,
+    note: ours('Кровати царя и царицы.', 'Кроватей родителей и Алексея в описи нет — их увезли до осмотра (Соколов, с. 164). Поставлены железные кровати того же «варшавского» вида, что у коменданта (с. 153), — наше допущение.', at('sokolov1925', 'с. 153, 164')) },
+  { kind: 'piano-covered', at: FURN.komend.piano, scale: 0.9,
+    note: yes('«Въ правый уголъ вдвинутъ кабинетнаго типа рояль фабрики Шредера, покрытый парусиновымъ чехломъ».', at('sokolov1925', 'с. 153')) },
+  { kind: 'table-card', at: FURN.komend.card,
+    note: yes('Раздвинутый ломберный стол с зелёным сукном в простенке между окнами: на нём лампа с белым абажуром и промокашка с печатями.', at('sokolov1925', 'с. 154')) },
+  { kind: 'divan-turkish', at: FURN.komend.divan,
+    note: yes('Большой турецкий диван «съ двумя валиками и одной подушкой», обитый выцветшей пеньковой тканью оливкового цвета.', at('sokolov1925', 'с. 154')) },
+  { kind: 'bookcase', at: FURN.komend.bookcase,
+    note: yes('Деревянный двустворчатый книжный шкаф со стеклянными дверками и двумя ящиками — с книгами хозяина квартиры.', at('sokolov1925', 'с. 155')) },
+  { kind: 'table-oak', at: FURN.komend.table,
+    note: yes('Посреди комендантской — сдвинутый дубовый обеденный стол под грязной чёрной клеёнкой.', at('sokolov1925', 'с. 155')) },
+  /* R-16: the pictures (furniture.ts); one of each room is a thing with its card (items: shishkin, pictures5, voronkov, pierrot) */
+  { kind: 'painting-wood', at: [[P3 + 0.09, -0.9, -90, 1.365]],
+    note: once('Второй большой пейзаж зала в широкой золотой раме.', 'Опись: «три большихъ, писанныхъ масляными красками картины въ золотыхъ широкихъ рамахъ, кисти художника Лаврова и копіи Шишкина, изображающія пейзажи» (Соколов, с. 155). Лес на холсте нарисован нами в общем виде.', at('sokolov1925', 'с. 155')) },
+  { kind: 'painting-wood', at: [[-0.4, C34[1] + 0.03, 180, 1.44]], scale: 0.67,
+    note: once('Третий пейзаж зала.', 'Опись, с. 155; размер и место — наши, сюжет на холсте — общий лесной пейзаж нашей работы.', at('sokolov1925', 'с. 155')) },
+  { kind: 'painting-wood', at: [[1.85, C12[0] - 0.03, 0, 1.71]], scale: 0.42,
+    note: once('Пейзаж в гостиной.', 'Опись сюжетов пяти картин гостиной не называет (Соколов, с. 156); на снимке № 29 на этой стене видны пейзажи — так и написано, в общем виде.', at('sokolov1925', 'с. 156'), at('sokolov1925', 'снимок № 29 (л. 133 копии)')) },
+  { kind: 'painting-wood', at: [[6.0, C12[0] - 0.03, 0, 2.07]], scale: 0.36,
+    note: once('Пейзаж над диваном.', 'Как и рядом: снимок № 29, сюжет в описи не назван (Соколов, с. 156).', at('sokolov1925', 'с. 156'), at('sokolov1925', 'снимок № 29 (л. 133 копии)')) },
+  { kind: 'painting-varnish', at: [[P2 + 0.1, 3.6, -90, 1.67]], scale: 1.33,
+    note: once('Картина гостиной, сюжет в описи не назван.', 'Пять картин маслом в золочёных рамах (Соколов, с. 156); что на этом холсте, неизвестно — он оставлен под тёмным лаком.', at('sokolov1925', 'с. 156')) },
+  { kind: 'painting-varnish', at: [[P2 + 0.1, 7.4, -90, 1.84]],
+    note: once('Картина гостиной, сюжет в описи не назван.', 'Соколов, с. 156; холст под тёмным лаком.', at('sokolov1925', 'с. 156')) },
+  { kind: 'painting-wood-black', at: [[HEARTH + 1.55, C12[0] - 0.03, 0, 1.47]],
+    note: yes('Вторая картина Воронкова по другую сторону камина: лесной пейзаж в чёрной резной раме.', at('sokolov1925', 'с. 157')) },
+  { kind: 'plank-fence', at: FENCES.inner, scale: INNER_H / 4,
+    note: once('Внутренний, малый забор из стоячих досок у самых стен дома.', 'Соколов: первый забор шёл «почти у самыхъ стѣнъ дома, закрывая домъ съ окнами» (с. 119); снимок № 33 — доски стоймя, верх неровный. Высота — по снимку на глаз, до середины окон верхнего этажа.', at('sokolov1925', 'с. 119, 143'), at('sokolov1925', 'снимок № 33 (л. 142 копии)')) },
+  { kind: 'plank-fence', at: FENCES.gate, scale: 4.3 / 4,
+    note: once('Ворота в наружном заборе на проспекте.', 'Соколов: «въ наружномъ заборѣ были свои ворота и калитка» (с. 119); их вид не описан — створки из тех же досок, наши.', at('sokolov1925', 'с. 119')) },
+  { kind: 'plank-fence', at: FENCES.outer, scale: OUTER_H / 4,
+    note: once('Наружный, большой забор из стоячих досок вокруг дома, двора и сада.', 'Соколов: второй забор «совершенно закрывалъ весь домъ вмѣстѣ съ воротами» (с. 119), Сторожев — «двойнымъ дощатымъ заборомъ» (с. 143); снимок № 34 — сплошные доски стоймя, по углам будки. Высота — по снимку на глаз, без обмеров.', at('sokolov1925', 'с. 119, 143'), at('sokolov1925', 'снимок № 34 (л. 142 копии)')) },
 ];
 
 const GUARD = 'Охрана набиралась из рабочих Сысертского завода и Злоказовской фабрики; они «считались красноармейцами» (Соколов, с. 121, 124, 134). Одежда в показаниях не описана: косоворотка, картуз и сапоги — по облику рабочих 1917 года; винтовки фигура не держит.';
 
 export const ipatiev1918: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.23',
   id: 'ipatiev-1918',
   place: 'Екатеринбург',
   title: 'Екатеринбург: дом особого назначения',
@@ -697,7 +776,7 @@ export const ipatiev1918: RoomScene = {
       doors: [{ to: 'dining', at: [D_IX_X, C12[1] + 0.87], label: 'В столовую' }, { to: 'spalnya', at: [P1B - 0.9, D_X_XIII], label: 'В комнату родителей' }] },
     { id: 'spalnya', name: 'Комната родителей и Алексея', kind: 'interior', bounds: [P1B + 0.4, E1 - 0.35, C12[1] + 0.35, SI - 0.35], ceiling: H - 0.05,
       blocks: [[3.65, 5.8, 10.25, 12.35], [5.95, 6.75, 10.25, 12.15], [PDESK[0] - 0.7, PDESK[0] + 0.7, PDESK[1] - 0.4, SI], [E1 - 0.6, E1, 11.0, 13.0],
-        [E1 - 0.8, E1, 13.95, SI], [CANDLES[0] - 0.3, CANDLES[0] + 0.3, CANDLES[1] - 0.35, CANDLES[1] + 0.35], [E1 - 0.8, E1, C12[1], 10.0],
+        [E1 - 0.8, E1, 13.95, SI], [CANDLES[0] - 0.3, CANDLES[0] + 0.3, CANDLES[1] - 0.35, CANDLES[1] + 0.35], [E1 - 0.8, E1, C12[1], 10.35],
         [4.55, 7.1, C12[1], 9.85], [P1B, 3.4, C12[1], 10.6], [P1B, 3.0, SI - 0.55, SI], [3.1, 4.1, SI - 0.2, SI]],
       eye: [3.25, 1.7, 11.85], aim: [7.4, 1.25, 10.4], fov: 64,
       doors: [{ to: 'knyazhny', at: [P1B + 0.9, D_X_XIII], label: 'В комнату княжон' }] },
@@ -728,7 +807,7 @@ export const ipatiev1918: RoomScene = {
       doors: [{ to: 'lestnica', at: [D_I_V, C45[1] + 0.86], label: 'На лестницу' }, { to: 'zal', at: [D_V_VII, C34[0] - 0.88], label: 'В зал' },
         { to: 'komendantskaya', at: [P4B - 0.2, D_V_VI], label: 'В комендантскую' }] },
     { id: 'komendantskaya', name: 'Комендантская комната', kind: 'interior', bounds: [P4B + 0.45, E1 - 0.35, C45[1] + 0.35, C34[0] - 0.35], ceiling: H - 0.05,
-      blocks: [[P4B, 4.7, C34[0] - 0.85, C34[0]], [4.55, 6.65, C34[0] - 0.9, C34[0]], [PIANO[0] - 0.75, E1, PIANO[1] - 0.75, C34[0]],
+      blocks: [[P4B, 4.7, C34[0] - 0.85, C34[0]], [4.4, 6.45, C34[0] - 1.05, C34[0]], [6.4, E1, -6.95, C34[0]],
         [E1 - 0.95, E1, -7.75, -6.75], [E1 - 0.7, E1, C45[1], C45[1] + 0.7], [3.15, 6.7, C45[1], C45[1] + 0.9],
         [C6TAB[0] - 0.85, C6TAB[0] + 1.4, C6TAB[1] - 0.9, C6TAB[1] + 0.9]],
       eye: [3.7, 1.7, -6.3], aim: [7.6, 1.3, -8.6], fov: 64,
@@ -788,14 +867,14 @@ export const ipatiev1918: RoomScene = {
       action: { verb: 'Разжечь самовар', done: 'Самовар закипает', states: 2 },
     },
     {
-      id: 'pyaltsy', name: 'Вышивание и вязание', shape: 'pushkin-pyaltsy', space: 'knyazhny', at: [KROUND[0] + 0.05, 0.725, KROUND[1] - 0.05], turn: 15, feel: 'cloth', lenses: ['art', 'society'],
+      id: 'pyaltsy', name: 'Вышивание и вязание', shape: 'pushkin-pyaltsy', space: 'knyazhny', at: [KROUND[0] + 0.05, 0.715, KROUND[1] - 0.05], turn: 15, feel: 'cloth', lenses: ['art', 'society'],
       caption: yes('Днём царица читала или с дочерьми вышивала и вязала. Чехлы на креслах в этой комнате вышиты красными нитками.',
         at('sokolov1925', 'с. 131, 163'), at('bykov1926', 'с. 112')),
       detail: yes('Советская книга 1926 года пишет о другом: когда в угловой комнате совещались, Марию или Татьяну высылали в коридор — они сидели на сундуке, «занимаясь рукоделием». А в печах следователи нашли обгоревшие «принадлежности дамских рукоделий».',
         at('bykov1926', 'с. 112'), at('sokolov1925', 'с. 193')),
     },
     {
-      id: 'fedorovskaya', name: 'Фёдоровская икона', shape: 'kyiv-icon', space: 'knyazhny', at: [KTAB[0], 0.745, KTAB[1] - 0.12], turn: 90, feel: 'wood', lenses: ['art', 'history'],
+      id: 'fedorovskaya', name: 'Фёдоровская икона', shape: 'kyiv-icon', space: 'knyazhny', at: [KTAB[0], 0.768, KTAB[1] - 0.12], turn: 90, feel: 'wood', lenses: ['art', 'history'],
       caption: yes('Фёдоровская икона Богоматери в деревянном футляре. На ней две бумажные ленточки — рукой царицы: главы из Евангелия от Иоанна.',
         at('sokolov1925', 'с. 163')),
       detail: yes('Рядом лежали Новый Завет и Псалтирь. Венец с иконы сорван: на нём, по словам Чемодурова, была звезда с бриллиантами. Всего в доме нашли больше шестидесяти икон семьи.',
@@ -835,13 +914,40 @@ export const ipatiev1918: RoomScene = {
       action: { verb: 'Раскрыть книжку', done: '«Синее с золотом»', states: 2 },
     },
     {
-      id: 'candles', name: 'Восковые свечи', shape: 'candle', space: 'spalnya', at: [CANDLES[0], 0.725, CANDLES[1]], turn: 0, feel: 'metal', lenses: ['history', 'science'],
+      id: 'candles', name: 'Восковые свечи', shape: 'candle', space: 'spalnya', at: [CANDLES[0], 0.732, CANDLES[1]], turn: 0, feel: 'metal', lenses: ['history', 'science'],
       caption: once('На столике у этажерки — пятнадцать тонких белых восковых свечей, завёрнутых в бумагу; на подставке в углу — красная стеклянная лампадка.',
         'Опись комнаты родителей (Соколов, с. 164, 166). Медный подсвечник — наш: в описи свечи лежат завёрнутыми, без подсвечника.',
         at('sokolov1925', 'с. 164, 166')),
       detail: yes('У двери — полированная доска: её клали поперёк кровати больного Алексея, и на ней он «писал, читал, играл игрушками и кушал». Мальчик делал из проволоки цепочки для своих корабликов.',
         at('sokolov1925', 'с. 131, 164')),
       action: { verb: 'Зажечь свечу', done: 'Свеча горит', states: 2 },
+    },
+    /* R-16: the pictures, one with its card in each room where the inventory speaks of them */
+    {
+      id: 'shishkin', name: 'Пейзаж «Лес и волнующаяся нива»', shape: 'ipatiev-field', space: 'zal', at: [1.4, 1.36, C23[0] - 0.03], turn: 0, feel: 'wood', lenses: ['art', 'history'],
+      caption: yes('В зале — три больших пейзажа Лаврова, копии Шишкина, в широких золотых рамах. Этот опись называет: «Лес и волнующаяся нива».',
+        at('sokolov1925', 'с. 155—156')),
+      detail: once('За этой картиной у передней стены следователь нашёл открытку с изображением императрицы.',
+        'Опись Наметкина (Соколов, с. 156). Как выглядели копии Лаврова, опись не говорит: опушку леса, ниву и небо мы нарисовали в общем виде, ни с какой картины не копируя.',
+        at('sokolov1925', 'с. 155—156')),
+    },
+    {
+      id: 'pictures5', name: 'Картины гостиной', shape: 'ipatiev-varnish', space: 'zal', at: [1.85, 1.69, C23[1] + 0.03], turn: 180, feel: 'wood', lenses: ['art', 'history'],
+      caption: yes('По стенам гостиной — пять картин маслом в золочёных рамах. Сюжеты в описи не названы.', at('sokolov1925', 'с. 156')),
+      detail: once('На снимке № 29 у дивана видны пейзажи: эти два холста и написаны пейзажами. Остальные три оставлены под тёмным лаком — что на них, неизвестно.',
+        'Опись Наметкина (Соколов, с. 156) и снимок гостиной 1919 года; живопись на холстах — наша.', at('sokolov1925', 'с. 156'), at('sokolov1925', 'снимок № 29 (л. 133 копии)')),
+    },
+    {
+      id: 'voronkov', name: 'Лесной пейзаж Воронкова', shape: 'ipatiev-wood-black', space: 'dining', at: [HEARTH - 1.55, 1.47, C12[0] - 0.03], turn: 0, feel: 'wood', lenses: ['art', 'history'],
+      caption: yes('По обе стороны камина — две картины кисти Воронкова: лесной пейзаж в чёрных резных рамах.', at('sokolov1925', 'с. 157')),
+      detail: once('Над камином — зеркало в дубовой раме «темнаго тона въ цвѣтъ обоевъ и дверей», в камине — искусственно горящие угли.',
+        'Опись Наметкина (Соколов, с. 157). Лес на холсте нарисован нами в общем виде: сами картины не сохранились в описи иначе как словами.', at('sokolov1925', 'с. 157')),
+    },
+    {
+      id: 'pierrot', name: 'Акварель с паяцем', shape: 'ipatiev-pierrot', space: 'dining', at: [WI + 0.035, 2.03, 3.25], turn: -90, feel: 'paper', lenses: ['art', 'society'],
+      caption: yes('Над буфетным шкафиком, между двумя оленьими головами, — акварель: паяц, играющий на мандолине.', at('sokolov1925', 'с. 158')),
+      detail: once('Рядом, под стенными часами, — картина-поднос: цветы из металлических блёсток под стеклом на чёрном бархате.',
+        'Опись Наметкина (Соколов, с. 157—158). Как нарисован паяц, опись не говорит — фигура в белом с мандолиной наша.', at('sokolov1925', 'с. 157—158')),
     },
     /* R-15: things of the way in and of the rooms opened (each by its page) */
     {
@@ -866,7 +972,7 @@ export const ipatiev1918: RoomScene = {
         at('sokolov1925', 'с. 146')),
     },
     {
-      id: 'cards', name: 'Карты под чехлом рояля', shape: 'cards', space: 'komendantskaya', at: [PIANO[0] - 0.2, 1.02, PIANO[1] - 0.1], turn: 20, feel: 'paper', lenses: ['society', 'art'],
+      id: 'cards', name: 'Карты под чехлом рояля', shape: 'cards', space: 'komendantskaya', at: [7.0, 0.88, -6.2], turn: 20, feel: 'paper', lenses: ['society', 'art'],
       caption: yes('На рояле Шредера под парусиновым чехлом — 36 игральных карт. Рядом — игра Наследника: чёрные и белые треугольники в коробочке.',
         at('sokolov1925', 'с. 153')),
       detail: yes('На рояле же — флакон от духов царицы и засохшие ягоды земляники. Под турецким диваном нашли кипарисовые чётки Государыни, на столике — табличку «Война 1914—1915. К. Фаберже».',
@@ -881,7 +987,7 @@ export const ipatiev1918: RoomScene = {
       action: { verb: 'Зажечь лампу', done: 'Лампа горит', states: 2 },
     },
     {
-      id: 'ink', name: 'Чернила царицы', shape: 'inkwell', space: 'dining', at: [BUF.x + 0.05, 1.01, BUF.z - 0.75], turn: 90, feel: 'glass', lenses: ['art', 'society'],
+      id: 'ink', name: 'Чернила царицы', shape: 'inkwell', space: 'dining', at: [BUF.x + 0.02, 0.952, BUF.z - 0.75], turn: 90, feel: 'glass', lenses: ['art', 'society'],
       caption: yes('В левом отделении буфета — большой флакон чернил «Гюнтер Вагнер», завязанный тряпочкой. Этими чернилами писала императрица.',
         at('sokolov1925', 'с. 158')),
       detail: yes('На той же полке — чашки, маслёнка в виде курицы, блюдца и тарелки с гербом и вензелем «Н. II». В нижнем отделении — девятнадцать икон и образков.',
@@ -996,9 +1102,9 @@ export const ipatiev1918: RoomScene = {
     { id: 'burdock', space: 'sad', dress: 'worker-1917', pose: 'work', depth: -G, at: [-25.5, -7.5], turn: 200, palette: [0x5a5040, 0x4a463c, 0x5a5040], height: 1.73,
       note: once('Охранник рвёт в саду лопухи.', 'Медведев: царь «увидал, что он… рвет лопушки в саду и спросил его, на что он это рвет, он сказал ему для табаку» (Соколов, с. 130). Место и время — наши.', at('sokolov1925', 'с. 130')) },
     /* the prospekt */
-    { id: 'nun1', space: 'prospekt', dress: 'dress-1917', pose: 'walk', depth: -G, at: [17.6, -30], path: [[17.6, -30], [17.8, -18.2], [17.6, -30]], holds: 'basket', palette: [0x141416, 0x1c1c1e, 0x141416], height: 1.6,
+    { id: 'nun1', space: 'prospekt', dress: 'dress-1917', pose: 'carry', depth: -G, at: [17.6, -30], path: [[17.6, -30], [17.8, -18.2], [17.6, -30]], holds: 'basket', palette: [0x141416, 0x1c1c1e, 0x141416], height: 1.6,
       note: once('Послушница с корзиной идёт вдоль забора к калитке.', 'Провизию из Новотихвинского монастыря носили послушницы Антонина и Мария; их пропускали за забор, к крыльцу (Соколов, с. 139—140). Носили утром или вечером, не сказано: в этот вечер — наше допущение; чёрное платье и платок — облик послушницы.', at('sokolov1925', 'с. 139—140')) },
-    { id: 'nun2', space: 'prospekt', dress: 'dress-1917', pose: 'walk', depth: -G, at: [18.4, -31.2], path: [[18.4, -31.2], [18.5, -19.2], [18.4, -31.2]], holds: 'jar', palette: [0x18181a, 0x222224, 0x18181a], height: 1.57,
+    { id: 'nun2', space: 'prospekt', dress: 'dress-1917', pose: 'carry', depth: -G, at: [18.4, -31.2], path: [[18.4, -31.2], [18.5, -19.2], [18.4, -31.2]], holds: 'jar', palette: [0x18181a, 0x222224, 0x18181a], height: 1.57,
       note: once('Вторая послушница несёт четверть с молоком.', 'Первый раз они принесли в дом «четверть с молоком» (Соколов, с. 139). В этот вечер — наше допущение.', at('sokolov1925', 'с. 139')) },
     { id: 'izvozchik', space: 'prospekt', dress: 'peasant-19c', pose: 'stand', depth: -G, at: [23.6, -5.6], turn: 90, palette: [0x2a2a2e, 0x3a3632, 0x8a2a22], height: 1.72,
       note: ours('Извозчик ждёт седока.', 'Извозчики в Екатеринбурге — Бедекер, 1914, с. 260; кафтан и картуз — общий облик извозчика.', at('baedeker1914', 'с. 260')) },

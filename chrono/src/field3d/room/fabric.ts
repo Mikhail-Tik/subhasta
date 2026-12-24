@@ -47,6 +47,9 @@ export const MATERIALS: Record<Material, { color: number; rough: number; metal: 
   marble: { color: 0xe6e2da, rough: 0.35, metal: 0, grain: 0.03 },
   travertine: { color: 0xd6c6a4, rough: 0.82, metal: 0, grain: 0.06 },
   wallpaper: { color: 0x7a2228, rough: 0.7, metal: 0, grain: 0.02 },
+  /* 2.21: the quiet wallpapers of a town house (textures.ts): the colour is the scene's tint */
+  'paper-stripe': { color: 0xb0a890, rough: 0.7, metal: 0, grain: 0.01 }, 'paper-emboss': { color: 0xb0a890, rough: 0.7, metal: 0, grain: 0.01 },
+  'paper-sprig': { color: 0xd6d4ca, rough: 0.76, metal: 0, grain: 0.01 }, 'paper-vase': { color: 0x96826a, rough: 0.74, metal: 0, grain: 0.01 },
   parquet: { color: 0x9a6a3c, rough: 0.55, metal: 0, grain: 0.06 },
   oak: { color: 0x5e4029, rough: 0.6, metal: 0, grain: 0.08 },
   fresco: { color: 0xd8cbb0, rough: 0.88, metal: 0, grain: 0.04 },

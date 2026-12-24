@@ -21,6 +21,7 @@ import { curtainGeometry, floodlightGeometry, hallLampGeometry, portalGeometry, 
 import { farStall, stallGeometry, tentGeometry } from './trades';
 import { candleRingGeometry, curtainOpenGeometry, ivyColumnGeometry, laceChairGeometry, nurseryWindowGeometry, orchardPaperGeometry } from './orchard';
 import { bronzeApples, bronzeGarland, bronzeRaised, bronzeStill, caryatidGeometry, chairGeometry, denisVaseGeometry, pianoGeometry } from './gallery';
+import * as F from './furniture';
 
 type V3 = [number, number, number];
 const COATS = [0x7a4628, 0x4e2e1c, 0x8c4f2a, 0x2a221e, 0xa9a49b, 0x9c8158, 0x6a3c22];
@@ -534,7 +535,21 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   portal: portalGeometry, 'stage-curtain': curtainGeometry, 'theatre-seat': seatGeometry, floodlight: floodlightGeometry, 'hall-lamp': hallLampGeometry,
   /* 2.20: a collector's hall (gallery.ts) */
   'bronze-garland': bronzeGarland, 'bronze-apples': bronzeApples, 'bronze-still': bronzeStill, 'bronze-raised': bronzeRaised, piano: pianoGeometry, chair: chairGeometry, caryatid: caryatidGeometry, 'vase-denis': denisVaseGeometry,
+<<<<<<< HEAD
   'orchard-paper': orchardPaperGeometry, 'ivy-column': ivyColumnGeometry, 'lace-chair': laceChairGeometry, 'candle-ring': candleRingGeometry, 'curtain-open': curtainOpenGeometry, 'nursery-window': nurseryWindowGeometry,
+=======
+  /* 2.21: the furniture of a town house of 1900–1918 and a board fence (furniture.ts) */
+  'armchair-silk': F.armchairSilkGeometry, 'sofa-silk': F.sofaSilkGeometry, 'armchair-modern': F.armchairModernGeometry, 'chair-cane': F.chairCaneGeometry,
+  'armchair-cane': F.armchairCaneGeometry, 'chair-birch': F.chairBirchGeometry, 'chair-cretonne': F.chairCretonneGeometry, 'armchair-cretonne': F.armchairCretonneGeometry, 'armchair-covered': F.armchairCoveredGeometry,
+  'couch-cane': F.couchCaneGeometry, 'divan-turkish': F.divanTurkishGeometry, 'bed-iron': F.bedIronGeometry, 'camp-bed': F.campBedGeometry,
+  'table-dining': F.tableDiningGeometry, 'table-oak': F.tableOakGeometry, 'table-small': F.tableSmallGeometry, 'table-round': F.tableRoundGeometry,
+  'table-round6': F.tableRound6Geometry, 'table-octagon': F.tableOctagonGeometry, 'table-card': F.tableCardGeometry, 'table-cloth': F.tableClothGeometry,
+  'desk-pedestal': F.deskPedestalGeometry, 'desk-office': F.deskOfficeGeometry, 'desk-lady': F.deskLadyGeometry, buffet: F.buffetGeometry,
+  'cupboard-low': F.cupboardLowGeometry, wardrobe: F.wardrobeGeometry, bookcase: F.bookcaseGeometry, etagere: F.etagereGeometry,
+  'dressing-table': F.dressingTableGeometry, washstand: F.washstandGeometry, 'flower-stand': F.flowerStandGeometry, wheelchair: F.wheelchairGeometry,
+  trumeau: F.trumeauGeometry, fireplace: F.fireplaceGeometry, 'piano-covered': F.pianoCoveredGeometry, 'plank-fence': F.plankFenceGeometry,
+  'painting-wood': F.paintingWoodGeometry, 'painting-wood-black': F.paintingWoodBlackGeometry, 'painting-varnish': F.paintingVarnishGeometry,
+>>>>>>> origin/main
 };
 /** lamps whose light does not waver: electric bulbs, a flame behind its chimney */
 const steady = (k: Clutter) => k === 'chandelier' || k === 'wall-lamp' || k === 'floodlight' || k === 'hall-lamp';
@@ -576,8 +591,13 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   const uT = { value: 0 }, uNight = { value: 0 }, uRun = { value: 0 }, uHalt = { value: 0 };
   /* the hall's clock: the seconds the machines have run; it stands while the work stands */
   let halted = false, lastT = -1;
-  const meshes: THREE.InstancedMesh[] = [];
+  const meshes: (THREE.InstancedMesh | THREE.BatchedMesh)[] = [];
   let triangles = 0, animated = false;
+  /* 2.23: the furniture of a house in one batched draw (furniture.ts) */
+  const furniture = [...byKind].filter(([k]) => F.FURNITURE.has(k)).flatMap(([kind, list]) => list.map((e) => ({ kind, ...e })));
+  for (const k of F.FURNITURE) byKind.delete(k as Thing);
+  const batch = F.buildFurniture(furniture, (k) => CLUTTER[k as Thing](), (at) => 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3));
+  if (batch) { group.add(batch.mesh); meshes.push(batch.mesh); triangles += batch.triangles; }
   /* 2.21: the stalls near the eye with their goods, those over a street's width off in lumps (one draw a roof): a great market has a hundred */
   const stalls: { mesh: THREE.InstancedMesh; far: string; at: THREE.Matrix4[]; tint: THREE.Color[]; x: number[]; z: number[] }[] = [], lumps = new Map<string, THREE.InstancedMesh>();
   for (const [key, list] of byKind) {

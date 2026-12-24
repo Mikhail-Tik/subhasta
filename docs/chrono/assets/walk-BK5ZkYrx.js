@@ -1,4 +1,4 @@
-import{c as e,o as t,t as n}from"./geometry-BbLABkyU.js";var r=1.16,i=.9;function a(e,t){let n=Math.abs(t),r=Math.sin((.93+.069*n)*e+n*2.7)*Math.sign(t);return r*Math.abs(r)*(.66+.34*Math.cos(.57*e+n))}function o(t,r=!1){for(let i of[-1,1]){let a=i<0?n.footL:n.footR;t.ell([i*.095,.042,-.033],[.045,.041,.108],a,e.boots,r?5:7,3)}}var s=`
+import{c as e,o as t,t as n}from"./geometry-C2Qbi2kG.js";var r=1.16,i=.9;function a(e,t){let n=Math.abs(t),r=Math.sin((.93+.069*n)*e+n*2.7)*Math.sign(t);return r*Math.abs(r)*(.66+.34*Math.cos(.57*e+n))}function o(t,r=!1){for(let i of[-1,1]){let a=i<0?n.footL:n.footR;t.ell([i*.095,.042,-.033],[.045,.041,.108],a,e.boots,r?5:7,3)}}var s=`
 float pelvisDip(float stride, float reach) {
  return stride * (.007 + .045 * stride * reach * reach);
 }

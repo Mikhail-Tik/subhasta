@@ -10252,6 +10252,33 @@
   ]
  },
  {
+  "id": "loc-corsican-bloodhound-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-03-07",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Лондонский лист: «Корсиканская ищейка» бежит от русских медведей",
+  "context": "7 марта 1813 года Томас Тегг выпускает в Чипсайде раскрашенный лист: пёс с головой Наполеона в треуголке бежит по снегу, к хвосту привязана битая кастрюля с надписью «Moskow Tin-Kettle», а за ним — медведи России.",
+  "provenance": {
+   "sourceId": "loc-british-cartoons",
+   "citationDetail": "шифр PC 1 - 12024 (A size) [P&P]; каталог Джордж, т. 9, № 12024",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Чипсайд",
+   "coord": {
+    "lat": 51.5139,
+    "lng": -0.0925
+   }
+  },
+  "artworkId": "loc-corsican-bloodhound-1813"
+ },
+ {
   "id": "napoleon-trianon-risees-1813",
   "chapterId": "campaign-1813",
   "date": {
@@ -10323,6 +10350,41 @@
   }
  },
  {
+  "id": "farington-hamburg-free-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-03-31",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Лондон за обедом: Гамбург «снова свободен»",
+  "context": "31 марта 1813 года, Лондон. Две недели назад в Гамбург вошли казаки Теттенборна. За обедом у художника Джозефа Фарингтона его гость Смёрк ликует, а другой гость, Оффли, как и зимой, не рад переменам.",
+  "excerpt": {
+   "text": "We had some conversation respecting the progress of the Russians in Germany, in which Smirke took the principal part, and expressed the strongest feeling of joy at Hamburgh having again become free. He afterwards noticed to me that C. Offley, as usual, expressed no satisfaction at the change which had taken place in the fortunes of Buonaparte.",
+   "lang": "en",
+   "speaker": "Дж. Фарингтон",
+   "translation": {
+    "text": "Поговорили об успехах русских в Германии; говорил больше всех Смёрк, он горячо радовался тому, что Гамбург снова свободен. Потом он заметил мне, что Ч. Оффли, как обычно, не выказал никакого удовольствия от перемены в судьбе Бонапарта.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v7",
+   "citationDetail": "т. 7, с. 162–163: запись «March 31.» (с. 162), выдержка — с. 163 под заголовком издателя «Russian Successes»; следующая запись — «April 1.», с. 164",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Шарлотт-стрит у Фицрой-сквер",
+   "coord": {
+    "lat": 51.5203,
+    "lng": -0.1365
+   }
+  }
+ },
+ {
   "id": "kutuzov-dresden-1813",
   "chapterId": "campaign-1813",
   "date": {
@@ -10357,6 +10419,41 @@
    "kutuzov",
    "alexander-i"
   ]
+ },
+ {
+  "id": "gazette-cathcart-hamburg-dresden-1813",
+  "chapterId": "campaign-1813",
+  "date": {
+   "start": "1813-04-10",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "«Лондонская газета»: русские в Гамбурге и в Дрездене",
+  "context": "10 апреля 1813 года, Лондон. Министерство иностранных дел печатает в «Лондонской газете» донесения посла лорда Кэткарта из главной квартиры Александра I в Калише. Последнее, от 26 марта, сообщает: русские уже на Эльбе.",
+  "excerpt": {
+   "text": "…Hamburgh has been occupied by the Russian forces; Lubeck has opened its gates… Detachments of the Russian army have penetrated to Dresden, which capital they now occupy, Marshal Davoust having retreated across the Elbe, and having destroyed some of the arches of the magnificent bridge at that place.",
+   "lang": "en",
+   "speaker": "лорд Кэткарт, британский посол при русском дворе",
+   "translation": {
+    "text": "…Гамбург занят русскими войсками; Любек открыл ворота… Отряды русской армии проникли до Дрездена и ныне занимают эту столицу, а маршал Даву отступил за Эльбу, разрушив несколько арок великолепного тамошнего моста.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "gentlemans-magazine-1813-05",
+   "citationDetail": "с. 471–473: «Foreign-office, April 10. Dispatches from General Viscount Cathcart, K. T.…»; выдержка — из донесения «Imperial Head Quarters, Kalisch, March 26», с. 472",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  }
  },
  {
   "id": "glinka-dresden-magdalene-1813",
@@ -10954,6 +11051,76 @@
   }
  },
  {
+  "id": "farington-hastings-bells-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-04",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Гастингс: весть о Лейпциге, колокола звонят весь день",
+  "context": "4 ноября 1813 года, Гастингс. Художнику Джозефу Фарингтону утренняя почта приносит от портретиста Лоуренса газеты и «Газету» с двумя письмами сэра Чарлза Стюарта о боях под Лейпцигом 16 и 18 октября.",
+  "excerpt": {
+   "text": "The Post this morning brought newspapers & a Gazette for me sent by Lawrence of the highest interest… This joyful news was recd. in Hastings with rapture and the Bells were rung throughout the day.—… I passed the morning chiefly in walking on the Sea Beach meditating upon the vast probable consequences which may be expected to follow this glorious victory.",
+   "lang": "en",
+   "speaker": "Дж. Фарингтон",
+   "translation": {
+    "text": "Утренняя почта принесла мне газеты и «Газету», присланные Лоуренсом, — величайшего интереса… Эту радостную весть в Гастингсе встретили с восторгом, и колокола звонили весь день… Утро я провёл, гуляя больше всего по морскому берегу и размышляя о громадных последствиях, каких можно ждать от этой славной победы.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v7",
+   "citationDetail": "т. 7, с. 212, запись «November 4.» (глава LXIV)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Гастингс",
+   "coord": {
+    "lat": 50.8543,
+    "lng": 0.5735
+   }
+  }
+ },
+ {
+  "id": "regent-speech-saxony-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-04",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Тронная речь: «победы более блистательные» — в Саксонии",
+  "context": "4 ноября 1813 года, Лондон, палата лордов. В два часа пушки возвещают приезд принца-регента: он открывает сессию парламента. Лондон в эти дни читает первые донесения о битве под Лейпцигом.",
+  "excerpt": {
+   "text": "…the capture and destruction of the greater part of the Army under his immediate command.—The Annals of Europe afford no example of victories more splendid and decisive than those which have been recently achieved in Saxony.",
+   "lang": "en",
+   "speaker": "принц-регент Георг",
+   "translation": {
+    "text": "…к пленению и истреблению большей части армии, находившейся под его личным начальством. Летописи Европы не знают побед более блистательных и решительных, чем те, что недавно одержаны в Саксонии.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "gentlemans-magazine-1813-11",
+   "citationDetail": "с. 487–488: «House of Lords, Nov. 4», речь с трона; выдержка — с. 487",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Палата лордов, Вестминстер",
+   "coord": {
+    "lat": 51.4986,
+    "lng": -0.1247
+   }
+  }
+ },
+ {
   "id": "c10-derzhavin-na-pobedu-pri-leiptsige",
   "chapterId": "leipzig",
   "date": {
@@ -10985,6 +11152,33 @@
    }
   },
   "later": true
+ },
+ {
+  "id": "loc-two-kings-of-terror-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-15",
+   "precision": "month"
+  },
+  "regionId": "london",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Роулендсон: «Два короля ужаса» — Смерть и Наполеон",
+  "context": "Ноябрь 1813 года, через месяц после Лейпцига. Томас Роулендсон выпускает раскрашенную акватинту: скелет-Смерть сидит на пушке, напротив на барабане — Наполеон, нарисованный без карикатуры, в той же позе.",
+  "provenance": {
+   "sourceId": "loc-british-cartoons",
+   "citationDetail": "шифр PC 1 - 12093 (A size) [P&P]; каталог Джордж, т. 9, № 12093",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Англия (место выпуска в записи не названо)",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "artworkId": "loc-two-kings-of-terror-1813"
  },
  {
   "id": "batyushkov-perekhod-cherez-rein",
@@ -12037,6 +12231,103 @@
   "people": [
    "napoleon"
   ]
+ },
+ {
+  "id": "loc-flogging-naughty-boy-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-15",
+   "precision": "month"
+  },
+  "regionId": "london",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Лист Тегга: Веллингтон и Блюхер секут «непослушного мальчика»",
+  "context": "Июнь 1815 года, месяц Ватерлоо. Томас Тегг выпускает раскрашенный лист: Наполеон со связанными за спиной руками стоит между Веллингтоном и Блюхером, которые возвышаются над ним и заносят розги.",
+  "provenance": {
+   "sourceId": "loc-british-cartoons",
+   "citationDetail": "шифр PC 1 - 12560 (A size) [P&P]; каталог Джордж, т. 9, № 12560",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Англия (в записи: изд. Тегг)",
+   "coord": {
+    "lat": 51.5139,
+    "lng": -0.0925
+   }
+  },
+  "artworkId": "loc-flogging-naughty-boy-1815"
+ },
+ {
+  "id": "farington-waterloo-breakfast-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-22",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Лондон за завтраком: о Ватерлоо Фарингтону рассказывает гость",
+  "context": "22 июня 1815 года, Лондон. В десять часов уже стреляли пушки Тауэра и парка, а художник Джозеф Фарингтон узнаёт о Ватерлоо только от гостя, пришедшего к завтраку.",
+  "excerpt": {
+   "text": "Smirke called while I was at breakfast to speak of the glorious victory… He had been to the Park, and found the People every where rejoicing at the intelligence recd. The Tower and Park guns were fired at 10 oClock, but I did not hear them & knew not of the victory till Smirke arrived.",
+   "lang": "en",
+   "speaker": "Дж. Фарингтон",
+   "translation": {
+    "text": "Смёрк зашёл, пока я завтракал, рассказать о славной победе… Он был в парке и видел, что народ повсюду ликует при полученном известии. Пушки Тауэра и парка стреляли в 10 часов, но я их не слышал и не знал о победе, пока не пришёл Смёрк.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "farington-diary-v8",
+   "citationDetail": "т. 8, с. 11–12, запись «June 22.» под заголовком издателя «Waterloo»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Шарлотт-стрит у Фицрой-сквер",
+   "coord": {
+    "lat": 51.5203,
+    "lng": -0.1365
+   }
+  }
+ },
+ {
+  "id": "gazette-waterloo-wellington-1815",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-22",
+   "precision": "day"
+  },
+  "regionId": "london",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Экстренная «Лондонская газета»: Ватерлоо, «наши потери огромны»",
+  "context": "22 июня 1815 года, Лондон. Поздно вечером накануне майор Генри Перси привёз в Даунинг-стрит донесение Веллингтона, помеченное «Ватерлоо, 19 июня». Экстренный выпуск «Лондонской газеты» печатает его целиком.",
+  "excerpt": {
+   "text": "Your Lordship will observe, that such a desperate action could not be fought, and such advantages could not be gained, without great loss; and I am sorry to add, that ours has been immense. In Lieut.-gen. Sir Thomas Picton, his Majesty has sustained the loss of an officer who has frequently distinguished himself in his service…",
+   "lang": "en",
+   "speaker": "фельдмаршал герцог Веллингтон",
+   "translation": {
+    "text": "Ваша светлость заметит, что столь отчаянный бой не мог быть дан и такие преимущества не могли быть добыты без больших потерь; с прискорбием прибавлю, что наши потери огромны. В генерал-лейтенанте сэре Томасе Пиктоне его величество лишился офицера, не раз отличавшегося на его службе…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "gentlemans-magazine-1815-06-suppl",
+   "citationDetail": "с. 627: «London Gazette Extraordinary, June 22. Downing-street, June 22.—Major the Hon. H. Percy arrived late last night…»; письмо «Waterloo, June 19»; выдержка — с. 629",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Даунинг-стрит, Лондон",
+   "coord": {
+    "lat": 51.5034,
+    "lng": -0.1276
+   }
+  }
  },
  {
   "id": "niles-napoleon-st-helena-1815",

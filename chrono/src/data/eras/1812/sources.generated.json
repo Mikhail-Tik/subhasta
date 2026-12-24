@@ -783,6 +783,56 @@
   "note": "Постраничная копия в Internet Archive. В квадратных скобках — пояснения издателя."
  },
  {
+  "id": "farington-diary-v7",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Джозеф Фарингтон; изд. Джеймс Грейг",
+  "title": "The Farington Diary, by Joseph Farington, R.A. Edited by James Greig. Vol. VII (June 10, 1811, to December 18, 1814). London: Hutchinson & Co., [1923]",
+  "year": 1923,
+  "url": "https://archive.org/details/faringtondiary0007fari",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive. В квадратных скобках — пояснения издателя; заголовки над записями — тоже его."
+ },
+ {
+  "id": "farington-diary-v8",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Джозеф Фарингтон; изд. Джеймс Грейг",
+  "title": "The Farington Diary, by Joseph Farington, R.A. Edited by James Greig. Vol. VIII (May 19, 1815, to December 30, 1821). London: Hutchinson & Co., [1928]",
+  "year": 1928,
+  "url": "https://archive.org/details/faringtondiary0000fari",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive; предисловие издателя подписано 9 ноября 1928 г. В квадратных скобках — его пояснения."
+ },
+ {
+  "id": "gentlemans-magazine-1813-05",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Gentleman's Magazine (Лондон)",
+  "title": "The Gentleman's Magazine, May 1813 (vol. LXXXIII), раздел «Interesting Intelligence from the London Gazettes». London, 1813",
+  "year": 1813,
+  "url": "https://archive.org/details/sim_gentlemans-magazine_1813-05_83",
+  "host": "facsimile",
+  "note": "Постраничная копия номера в Internet Archive; журнал перепечатывает «Лондонскую газету» под её заголовками и датами."
+ },
+ {
+  "id": "gentlemans-magazine-1813-11",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Gentleman's Magazine (Лондон)",
+  "title": "The Gentleman's Magazine, November 1813 (vol. LXXXIII), раздел «Proceedings in the Second Session of the Fifth Parliament». London, 1813",
+  "year": 1813,
+  "url": "https://archive.org/details/sim_gentlemans-magazine_1813-11_83",
+  "host": "facsimile",
+  "note": "Постраничная копия номера в Internet Archive; тронная речь принца-регента напечатана целиком."
+ },
+ {
+  "id": "gentlemans-magazine-1815-06-suppl",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Gentleman's Magazine (Лондон)",
+  "title": "The Gentleman's Magazine, vol. LXXXV, part I (1815), раздел «Interesting Intelligence from the London Gazettes», с. 627–630. London, 1815",
+  "year": 1815,
+  "url": "https://archive.org/details/sim_gentlemans-magazine_1815-06_85",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive (страницы 627–630 сшиты с июньским номером); журнал перепечатывает «Лондонскую газету» под её заголовками."
+ },
+ {
   "id": "gershenzon-batyushkov",
   "sourceType": "memoir",
   "authorOrInstitution": "К. Н. Батюшков",
@@ -1032,6 +1082,16 @@
   "url": "https://www.loc.gov/pictures/item/2006689081/",
   "host": "museum",
   "note": "Запись библиотеки (JSON той же записи); в ней отмечено, что часть данных взята из каталога М. Д. Джордж, т. 9, № 13484."
+ },
+ {
+  "id": "loc-british-cartoons",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+  "title": "Каталожные записи собрания британских карикатур (British Cartoon Prints Collection), Библиотека Конгресса, Вашингтон",
+  "year": 2006,
+  "url": "https://www.loc.gov/pictures/collection/cpbr/",
+  "host": "museum",
+  "note": "Описания листов в записях взяты из каталога М. Д. Джордж (Британский музей), так и помечено: «unverified data from George»."
  },
  {
   "id": "madison-broadside-1812",

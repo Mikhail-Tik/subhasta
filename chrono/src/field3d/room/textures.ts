@@ -20,6 +20,7 @@ export const TILE: Partial<Record<Material, number>> = {
   oak: 1.2, timber: 1.5, board: 2, fresco: 3, cobble: 1.2, earth: 3, grass: 5, snow: 4, roof: 1.8, tile: 1.2,
   copper: 1, bronze: 1, iron: 1, gilt: 1, paper: 0.6, cloth: 0.5, foliage: 1.2, gravel: 1.6,
   log: 1.56, shingle: 1.4, thatch: 2, limestone: 2.4, sand: 3, books: 1.4,
+  'paper-stripe': 0.6, 'paper-emboss': 0.4, 'paper-sprig': 0.62, 'paper-vase': 0.62,
 };
 /** How deep the relief reads (normal map scale). */
 export const RELIEF: Partial<Record<Material, number>> = {
@@ -27,6 +28,7 @@ export const RELIEF: Partial<Record<Material, number>> = {
   oak: 1, timber: 0.8, board: 0.6, fresco: 0.5, cobble: 1.3, earth: 0.9, grass: 0.4, snow: 0.5, roof: 0.6, tile: 1.1,
   copper: 0.5, bronze: 0.6, iron: 0.6, gilt: 0.4, paper: 0.2, cloth: 0.6, foliage: 1.4, gravel: 1.2,
   log: 1.2, shingle: 1, thatch: 1.1, limestone: 0.7, sand: 0.6, books: 1.2,
+  'paper-stripe': 0.25, 'paper-emboss': 0.4, 'paper-sprig': 0.2, 'paper-vase': 0.5,
 };
 export const PAINTED: readonly Material[] = Object.keys(TILE) as Material[];
 
@@ -246,6 +248,46 @@ const PAINTERS: Partial<Record<Material, Painter>> = {
     m = Math.max(m, inside(Math.abs(cr - 0.018 - 0.03 * ca) - 0.0055) * smooth(0.02, 0.06, ca), inside(cr - 0.012));
     const weave = Math.sin(u * T * 128) * Math.sin(v * T * 128), worn = fbm(u, v, 3, 3, 191);
     set(o, 0.5 + 0.055 * m + 0.012 * weave, lerp3([100, 22, 32], [146, 46, 50], m), 0.95 + 0.05 * weave + 0.08 * (worn - 0.5), mix(0.86, 0.46, m));
+  },
+  /* 2.23: the wallpapers of a town house of the 1910s (the Ipatiev house, Sokolov 1925, pp. 149—166; photographs Nos. 27—31): each
+     drawn quiet, in a light neutral that the scene's tint carries to its colour, so the pattern does not shout */
+  'paper-stripe'(u, v, o) {
+    /* «полосатые одноцвѣтные»: stripes of one colour, a satin one and a matte one, a hairline between them */
+    const x = mod(u * 14, 1), satin = x < 0.5, edge = smooth(0, 0.04, Math.min(x, Math.abs(x - 0.5), 1 - x)), n = fbm(u, v, 6, 3, 251);
+    set(o, 0.5 + 0.04 * edge + (satin ? 0.02 : 0), [176, 168, 144], (satin ? 1.03 : 0.95) * (0.97 + 0.03 * edge) + 0.04 * (n - 0.5), satin ? 0.55 : 0.82);
+  },
+  'paper-emboss'(u, v, o) {
+    /* thick paper embossed under silk or leather: a small net of lozenges, a dot in each, in relief and in the gloss, barely in the colour */
+    const T = Math.PI * 2, a = mod(u * 8 + v * 8, 1), b = mod(u * 8 - v * 8, 1), net = Math.min(a, 1 - a, b, 1 - b);
+    const cx = mod(u * 8, 1) - 0.5, cy = mod(v * 8, 1) - 0.5, dot = smooth(0.13, 0.08, len(cx, cy)), rib = smooth(0.07, 0.02, net);
+    const grain = 0.5 + 0.5 * Math.sin(u * T * 96 + 3 * fbm(u, v, 12, 2, 252)), n = fbm(u, v, 5, 3, 253);
+    set(o, 0.45 + 0.14 * rib + 0.12 * dot + 0.03 * grain, [176, 168, 144], 0.975 + 0.025 * rib + 0.02 * dot + 0.03 * (n - 0.5), mix(0.78, 0.62, Math.max(rib, dot)));
+  },
+  'paper-sprig'(u, v, o) {
+    /* «свѣтло-серебристыя съ розовато-зеленоватыми цвѣтами» (photograph No. 28): a pale ground with a fine moiré, and small sprigs strewn on a
+       half-drop: a rose of three petals, a darker heart, two green leaves */
+    const rows = 4, cols = 3, y = v * rows, row = Math.floor(y), x = u * cols + (row % 2) * 0.5, col = Math.floor(x);
+    const fx = x - col - 0.5, fy = y - row - 0.5, id = hash(mod(col, cols), mod(row, rows), 254), turn = (id - 0.5) * 1.2;
+    const c = Math.cos(turn), sn = Math.sin(turn), px = (fx * c + fy * sn) * 1.3, py = (fy * c - fx * sn) * 1.3;
+    const r = len(px, py + 0.04), petals = 0.085 + 0.025 * Math.cos(Math.atan2(py + 0.04, px) * 3), rose = smooth(petals, petals - 0.02, r), heart = smooth(0.035, 0.02, r);
+    const leaf = (lx: number, ly: number, a: number) => { const q = Math.cos(a), w = Math.sin(a), ex = (px - lx) * q + (py - ly) * w, ey = (py - ly) * q - (px - lx) * w; return smooth(1, 0.8, len(ex / 0.075, ey / 0.03)); };
+    const green = Math.max(leaf(-0.09, -0.1, 0.7), leaf(0.08, -0.12, -0.6), smooth(0.012, 0.004, Math.abs(px + 0.4 * (py + 0.06))) * smooth(-0.2, -0.17, py) * smooth(-0.02, -0.05, py));
+    const moire = 0.5 + 0.5 * Math.sin(v * Math.PI * 2 * 70 + 2 * fbm(u, v, 4, 2, 255));
+    let col3: [number, number, number] = lerp3([214, 212, 202], [222, 220, 212], moire);
+    col3 = lerp3(col3, [150, 168, 128], 0.75 * green); col3 = lerp3(col3, [206, 150, 150], 0.8 * rose); col3 = lerp3(col3, [168, 104, 108], 0.7 * heart);
+    set(o, 0.5 + 0.03 * Math.max(rose, green) + 0.01 * moire, col3, 1, mix(0.8, 0.7, moire));
+  },
+  'paper-vase'(u, v, o) {
+    /* «тиснеными… съ рисункомъ, изображающимъ вазу» (photograph No. 30): an urn on a foot, its two handles and a spray over its mouth, on
+       a half-drop, embossed and a shade darker than the ground */
+    const rows = 2, cols = 2, y = v * rows, row = Math.floor(y), x = u * cols + (row % 2) * 0.5, col = Math.floor(x);
+    const fx = Math.abs(x - col - 0.5), fy = y - row - 0.5;
+    const body = smooth(0.01, -0.01, len(fx / 0.13, (fy + 0.02) / 0.15) - 1), neck = (fy > 0.1 && fy < 0.2 ? 1 : 0) * smooth(0.06, 0.05, fx);
+    const foot = (fy < -0.16 && fy > -0.26 ? 1 : 0) * smooth(0.04 + 0.4 * Math.max(0, -0.21 - fy), 0.03 + 0.4 * Math.max(0, -0.21 - fy), fx);
+    const handle = smooth(0.016, 0.006, Math.abs(len(fx - 0.15, fy - 0.05) - 0.045)) * (fx > 0.13 ? 1 : 0);
+    const spray = smooth(0.02, 0.008, Math.abs(len(fx - 0.06, fy - 0.3) - 0.07)) * (fy > 0.24 ? 1 : 0), dot = smooth(0.03, 0.02, len(fx, fy - 0.38));
+    const m = Math.max(body, neck, foot, handle, spray, dot), n = fbm(u, v, 6, 3, 256), weave = Math.sin(u * Math.PI * 2 * 90) * Math.sin(v * Math.PI * 2 * 90);
+    set(o, 0.45 + 0.18 * m + 0.01 * weave, lerp3([156, 138, 108], [140, 122, 94], m), 1 + 0.04 * (n - 0.5) + 0.02 * weave, mix(0.82, 0.66, m));
   },
   parquet(u, v, o) {
     /* squares of six oak staves, each square turned a quarter to its neighbours (набор «в шашку») */
