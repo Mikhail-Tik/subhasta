@@ -416,7 +416,8 @@
    "borodino",
    "moscow",
    "maloyaroslavets",
-   "berezina"
+   "berezina",
+   "campaign-1813"
   ],
   "stands": [
    {
@@ -467,6 +468,16 @@
      "coord": {
       "lat": 55.7558,
       "lng": 37.6173
+     }
+    }
+   },
+   {
+    "chapterId": "campaign-1813",
+    "place": {
+     "name": "Берлин",
+     "coord": {
+      "lat": 52.52,
+      "lng": 13.405
      }
     }
    }
