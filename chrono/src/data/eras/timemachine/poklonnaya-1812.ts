@@ -87,6 +87,9 @@ const MOSCOW: SkylineItem[] = [
   { type: 'onion-church', bearing: beside(IVAN, -60, 60)[0], distance: beside(IVAN, -60, 60)[1], base: GROUND, height: 44, width: 30, heads: 5, gilt: false },
   { type: 'onion-church', bearing: beside(IVAN, -125, 30)[0], distance: beside(IVAN, -125, 30)[1], base: GROUND, height: 34, width: 22, heads: 5, gilt: true },
   { type: 'bell-tower', bearing: IVAN[0], distance: IVAN[1], base: GROUND, height: 81, width: 16 },
+  /* B-64: the village of Fili, a kilometre north-north-east, between the hill and the river (bearing 29° from the hill, the same
+     unchecked points as the Fili scene's; its yards ours), on its terrace a few metres over the plain by the river (ours) */
+  { type: 'town', bearing: [25, 33], distance: [900, 1180], base: GROUND + 6.5, count: 22, seed: 29, height: [4, 6] },
   /* the Novodevichy convent in the river's loop: its walls with corner towers, the cathedral, the tall bell tower by the east wall */
   { type: 'walls', bearing: NOVO[0], distance: NOVO[1], base: GROUND, height: 9,
     outline: [[-125, -175], [130, -170], [140, 170], [-130, 175]], towers: [[0, 24], [1, 24], [2, 24], [3, 24]] },
@@ -147,6 +150,9 @@ const fabric: FabricPart[] = [
   /* the crown, carried west (B-54) to hold the redoubt */
   { kind: 'box', at: [-10.5, -2, 0], size: [79, 2, 58], material: 'grass' },
   { kind: 'box', at: [0, GROUND - 0.06, 0], size: [2000, 0.05, 2000], material: 'grass' },
+  /* B-64: the great road over the crown, on which the Guard has come up out of the forest (Bourgogne, p. 13—14): where it ran over
+     the hill is not recorded, its line is ours */
+  { kind: 'box', at: [-10.5, -0.02, 20.4], size: [79, 0.03, 6.4], material: 'earth', tint: 0x8a7a5c },
   /* bare earth trodden by the staff about the table, in patches (ours) */
   { kind: 'box', at: [6.2, -0.03, -2.4], size: [6.5, 0.03, 4.2], turn: 18, material: 'earth' },
   { kind: 'box', at: [4.2, -0.03, -1.2], size: [3.8, 0.03, 2.6], turn: -24, material: 'earth' },
@@ -198,12 +204,13 @@ export const poklonnaya1812: RoomScene = {
       blocks: [[TABLE.x - 0.5, TABLE.x + 0.5, TABLE.z - 0.7, TABLE.z + 0.7], [10.0, 13.2, 1.6, 3.4], [DRUM.x - 0.35, DRUM.x + 0.35, DRUM.z - 0.35, DRUM.z + 0.35],
         [GUARD_DRUM.x - 0.3, GUARD_DRUM.x + 0.3, GUARD_DRUM.z - 0.3, GUARD_DRUM.z + 0.3],
         [STACKS.x - 1.5, STACKS.x + 1.5, STACKS.z - 0.55, STACKS.z + 0.55]],
-      /* B-59: the eye comes down at the south side of the staff, behind the gun that will give the signal (М.-Д., ч. 2, с. 323), and
-         looks first at the city: nothing stands between it and Moscow, the town lies below across the whole width, the Kremlin a
-         little left of the middle (bearing 73°, 7,2 km), the gun in the right third, low, under the town. The angle of every house and
-         church is still its true one; the lens is a man's look that has found the city (28°, a normal lens); the emperor at the table,
-         the generals and the guard are to the left when he turns. */
-      eye: [3.6, 1.7, 3.0], aim: [61.8, 0.02, -11.5], fov: 28,
+      /* B-64: who waits, and for what, in one look. The eye comes down a dozen paces behind the staff, straight west of the emperor,
+         and looks where they look: Napoleon at his table, his back to us, right of the middle and in the clear; his generals about him,
+         the sentries of the Guard further on, the ranks of the Guard at the left; past them, below, Moscow across the whole width, the
+         Kremlin left of the middle and in the clear between the figures (bearing 73°, 7,2 km). The figures are of a man's height and
+         the city of its true angle: from the hill's own height a standing man covers the town's lower edge, as on Vereshchagin's canvas
+         of the same hour. The lens is a little long (26°). */
+      eye: [-6.0, 1.7, -2.0], aim: [53.09, 0.02, -12.42], fov: 26,
       doors: [{ to: 'redoubt', at: [-23.2, 2.4], label: 'К брошенному редуту' }] },
     /* B-54: the unfinished redoubt on the west edge of the crown (its outline and place: ours) */
     { id: 'redoubt', name: 'Брошенный редут', kind: 'yard', bounds: [-49, -22, -20, 20], ceiling: 14,
@@ -224,6 +231,7 @@ export const poklonnaya1812: RoomScene = {
     reconstructed: [
       'Холм — широкая гора с плоской вершиной, на 40 м выше равнины: обмеров горы 1812 года нет, высота дана приблизительно по рельефу.',
       'Где стоял Наполеон, где была ставка и где выстроилась гвардия, источники не говорят: стол, барабан, табурет, пушка и строй — наши.',
+      'Колонна гвардии на дороге и сама дорога через вершину — наши: что гвардия поднялась на гору из леса и стояла, переодеваясь в парадную форму, — у Бургоня (с. 13—14). Деревня Фили в километре к северо-северо-востоку — по тем же несверенным координатам, что Поклонная в сцене Филей; её дворы наши.',
       'Москва поставлена по пеленгу и расстоянию с горы: Кремль — в 7,2 км (73°), Новодевичий монастырь — в 3,2 км (101°); координаты приблизительные, план 1812 года не сверен.',
       'Кремль и Новодевичий монастырь — схема: очертание стен, число и высоты башен приблизительны. Прочие церкви и дома — тип, а не портрет; их число и места наши.',
       'Главы церквей — золочёные или свинцово-серые: так у Лабома («les coupoles dorées, ou couvertes en plomb et en ardoises»). Цвет крыш и стен домов наш.',
@@ -495,6 +503,17 @@ export const poklonnaya1812: RoomScene = {
   clutter: [
     { kind: 'tent', at: [[-17, -15, 20], [-18.5, -6, 10]], tent: 'army', note: ours('Палатки у западного края вершины.', 'Был ли лагерь на горе, источники не говорят; палатки — наше допущение.') },
     { kind: 'barrel', at: [[-1.4, -10.9, 0], [-0.9, -12.0, 0]], note: ours('Бочонки с водой у строя.', 'Наше допущение.') },
+    /* B-64: the Guard halted on the road over the crown, four files deep, their faces to the town: «Pendant que nous étions à contempler
+       cette ville, l'ordre de se mettre en grande tenue arrive» (Bourgogne, p. 14); its guns and wagons behind it, on the road (ours) */
+    { kind: 'stander', at: Array.from({ length: 52 }, (_, r) => [0, 1, 2, 3].map((f): [number, number, number] =>
+        [Math.round((-44 + r * 1.05 + (f % 2) * 0.18) * 100) / 100, Math.round((18.8 + f * 0.85) * 100) / 100, -90 + ((r * 7 + f * 13) % 9) - 4]))
+        .flat().filter(([x, z]) => Math.hypot(x + 26, z - 21) > 1.3),
+      note: once('Гвардия стоит на дороге колонной: велено переодеться в парадную форму.', 'Сержант гвардии А. Бургонь, с. 13—14, перевод редакции: гвардия поднялась на гору из «большого леса» около половины второго, первые кричали отставшим «Moscou! Moscou!», и пока смотрели на город, пришёл приказ «se mettre en grande tenue». Один очевидец. Колонна в четыре ряда и её место — наши.',
+        at('bourgogne-1910', 'p. 13–14')) },
+    { kind: 'cannon', at: [[-47.5, 26.2, 90], [-43.5, 26.4, 90], [-39.5, 26.2, 90]],
+      note: ours('Пушки гвардии на дороге за колонной.', 'Наше допущение: при гвардии шла её артиллерия; сколько орудий и где они стояли, источники сцены не говорят.') },
+    { kind: 'cart', at: [[-34.5, 26.6, 90], [-29.5, 26.8, 92], [-24.8, 26.6, 88]],
+      note: ours('Повозки на дороге.', 'Наше допущение: за войсками шли зарядные ящики и обоз; места наши.') },
     { kind: 'horse', at: [[1.0, -7.2, 20]],
       note: once('Лошадь Наполеона: он сошёл с неё.', 'Наполеон «сошёл с лошади, рассматривал карту, и в зрительную трубу глядел на окрестности» — Михайловский-Данилевский, ч. 2, с. 323; масть и место лошади наши.',
         at('md-1840', 'ч. 2, с. 323')) },

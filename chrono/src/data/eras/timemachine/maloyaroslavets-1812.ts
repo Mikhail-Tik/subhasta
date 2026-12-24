@@ -148,6 +148,15 @@ const SKY: SkylineItem[] = [
   { type: 'town', bearing: [345, 80], distance: [260, 1050], base: BASE, count: 150, seed: 5, height: [4, 8] },
   { type: 'onion-church', bearing: 22, distance: 560, base: BASE + 3, height: 24, width: 10, heads: 5, belfry: 30 },
   { type: 'onion-church', bearing: 58, distance: 900, base: BASE + 5, height: 20, width: 8, heads: 1 },
+  /* B-64: by plan № 61 as the core lane reads it (B-60): the church with two houses over the ravine where the road comes up from the
+     bridge into the town (Bogdanovich, vol. 3, p. 33; on the plan not marked, its place by the text), and by the bridge an enclosure with
+     a cross that the plan draws and does not name; four villages at their places on the sheet. Bearings and distances from the gate */
+  { type: 'onion-church', bearing: 31, distance: 1170, base: BASE - 4, height: 22, width: 9, heads: 1, belfry: 26 },
+  { type: 'onion-church', bearing: 33, distance: 1520, base: BASE - 10, height: 26, width: 11, heads: 5 },
+  { type: 'town', bearing: [136, 141], distance: [1900, 2000], base: BASE + 6, count: 14, seed: 61, height: [4, 6] },
+  { type: 'town', bearing: [218, 223], distance: [2060, 2160], base: BASE + 4, count: 14, seed: 62, height: [4, 6] },
+  { type: 'town', bearing: [267, 271], distance: [2300, 2400], base: BASE + 2, count: 12, seed: 63, height: [4, 6] },
+  { type: 'town', bearing: [11, 14], distance: [3680, 3780], base: BASE + 20, count: 12, seed: 64, height: [4, 6] },
   ...townFires,
   /* the high left bank of the Luzha over the town, where Napoleon stood his guard and Davout's divisions */
   { type: 'hills', bearing: [305, 95], distance: 2700, base: BASE, height: [30, 48], seed: 3 },
@@ -176,6 +185,24 @@ const NEAR: [number, number, number][] = [], MID: [number, number, number][] = [
   }
 }
 const BURNING = LOTS.filter((l) => l.lot === 'burning'), BURNT = LOTS.filter((l) => l.lot === 'burnt');
+/* B-64: the men about the near fires of the bivouacs, where the field stood empty: two on the ground or on their packs, one to three on
+   their feet, their faces to the fire, and their muskets stacked by it (the bivouacs «в ружейном выстреле» — с. 292; the men, their
+   number and places ours). Only the fires within reach of the eye get men: farther off a fire is all one sees */
+const SEATED: [number, number, number][] = [], ROUND: [number, number, number][] = [], STACKS: [number, number, number][] = [];
+/* B-64: and the fires of the bivouac itself round the place where the eye stands, off the road (ours) */
+const BIV: [number, number, number][] = [[-30, 24, 40], [-36, 40, 110], [-26, 52, 200], [-12, 58, 300], [14, 50, 20], [18, 34, 140], [-44, 30, 250],
+  [-50, 50, 330], [-20, 74, 70], [12, 86, 160], [28, 62, 210], [-60, 70, 280], [34, 40, 10], [-8, 96, 90]];
+{
+  const R = stream(97), deg = 180 / Math.PI, tidy = (v: number): number => Math.round(v * 100) / 100;
+  for (const [x, z] of [...NEAR.filter(([x, z]) => Math.hypot(x + 9, z - 28) < 150), ...BIV]) {
+    const a = R() * Math.PI * 2, on = (b: number, d: number): [number, number, number] => [tidy(x + Math.sin(b) * d), tidy(z + Math.cos(b) * d), Math.round(b * deg)];
+    for (let i = 0, n = 2 + Math.floor(R() * 1.99); i < n; i++) SEATED.push(on(a + i * 0.9, 1.6));
+    for (let i = 0, n = 1 + Math.floor(R() * 2.99); i < n; i++) ROUND.push(on(a + 2.4 + i * 0.8 + R() * 0.4, 1.8 + 0.6 * R()));
+    STACKS.push([tidy(x + Math.sin(a + 4.4) * 3.2), tidy(z + Math.cos(a + 4.4) * 3.2), Math.round(R() * 360)]);
+  }
+}
+/* B-64: the wagons of the army behind the bivouacs (ours: the army had come all night from Tarutino, с. 286) */
+const MAL_CARTS: [number, number, number][] = [[-48, 62, 30], [-56, 68, 20], [-64, 61, 40], [36, 74, 160], [44, 80, 150]];
 /* the spyglass looks at the heights of the left bank: true bearing 0°, about 2 km (the scene's −z is 30° true) */
 const HEIGHTS: [number, number, number] = [Math.sin(-30 * D2R) * 2100, 30, -Math.cos(-30 * D2R) * 2100];
 
@@ -237,6 +264,8 @@ export const maloyaroslavets1812: RoomScene = {
     reconstructed: [
       HUT_NOTE,
       TOWN,
+      'По плану № 61 в прочтении потока «Ядро 1812» (data/research/v53): от заставы церковь над оврагом у въезда с моста — в 1,2 км на пеленге 31° (Богданович, т. 3, с. 33; на плане не помечена), ограда с крестом у моста — в 1,5 км (на плане без подписи; Черноостровский монастырь источники сцены не называют), деревни Марьино, Немцово, Терентьево и Малечкино — по их точкам на листе; облик всех их наш, привязка плана — с погрешностью до 1 км.',
+      'Люди у ближних бивачных огней, ружья в козлах и обозные телеги за биваками — наши: бивак «в ружейном выстреле от Малоярославца» — Михайловский-Данилевский, ч. 3, с. 292.',
       'Шлагбаум заставы в чёрно-белую полосу и его упор — наше допущение по типу казённых шлагбаумов; о шлагбауме Калужской заставы документа нет.',
       'Какие дома стоят, какие горят и от каких остались одни печи, — наше распределение: «перестрелка… длилась вокруг обгорелых труб, посреди пламени, пожиравшего уцелевшие домы» (с. 290).',
       'Пожар города вдали, церкви, кладбище у заставы — наши: стена кладбища, из-за которой стреляли по генералу Дельзону, — у Лабома (p. 249), где она стояла, не сказано.',
@@ -297,8 +326,8 @@ export const maloyaroslavets1812: RoomScene = {
       id: 'plan', name: 'План сражения', shape: 'mal-plan', space: 'gate', at: [CRATE.x + 0.02, CRATE.h + 0.004, CRATE.z - 0.04], turn: -8,
       lenses: ['science', 'history'], feel: 'paper',
       caption: yes('Город стоит на правом берегу Лужи, на плато над рекой. Отсюда новая дорога ведёт в Калугу — туда и шёл Наполеон из Москвы.', MD('279, 288'), LAB('248'), PLAN()),
-      detail: ours('Лист — наша упрощённая схема по плану № 61 из атласа к «Описанию» Михайловского-Данилевского: Лужа, город, мост, дороги, две армии.',
-        'План № 61 «План сражения при Малоярославце» — вклейка в скане ч. 3; схема на ящике наша, не копия.', PLAN()),
+      detail: ours('Лист — наша схема по плану № 61: Лужа с мостом под городом, овраг и церковь над ним, четыре дороги, деревни, две армии.',
+        'План № 61 «План сражения при Малоярославце» — вклейка в скане ч. 3 (после с. 287). Линии листа поставлены по точкам скана, как их прочёл поток «Ядро 1812» (data/research/v53, 7,82 м на точку, север вверх — допущение); мост на козлах, овраг и церковь — по Богдановичу (т. 3, с. 33, 36), на плане их нет. Схема на ящике наша, не копия.', PLAN()),
       action: { verb: 'Провести путь', done: 'Назад, на Смоленскую дорогу', states: 2 },
     },
     {
@@ -463,8 +492,16 @@ export const maloyaroslavets1812: RoomScene = {
       note: once('Горящие дома.', '«…посреди пламени, пожиравшего уцелевшие домы» — Михайловский-Данилевский, ч. 3, с. 290; «среди разлившегося по всем улицам пламени» — с. 287. Какие дома горят, — наше.', MD('287, 290')) },
     { kind: 'campfire', at: BURNT.map((l, i) => [l.x - (l.x < 0 ? -0.8 : 0.8), l.z - 0.6, (i * 71) % 360]), scale: 1.4,
       note: once('Тлеющие пепелища.', '«…вокруг обгорелых труб» — Михайловский-Данилевский, ч. 3, с. 290. Какие дома сгорели, — наше.', MD('290')) },
-    { kind: 'campfire', at: [[BIVOUAC.x, BIVOUAC.z, 20], ...NEAR],
+    { kind: 'campfire', at: [[BIVOUAC.x, BIVOUAC.z, 20], ...NEAR, ...BIV],
       note: once('Огни биваков.', 'Кутузов «расположился на биваках в ружейном выстреле от Малоярославца» — Михайловский-Данилевский, ч. 3, с. 292. Места огней наши.', MD('292')) },
+    { kind: 'sitter', at: SEATED,
+      note: ours('Солдаты у бивачного огня.', SOLDIER + 'Армия стояла на биваках «в ружейном выстреле от Малоярославца» (Михайловский-Данилевский, ч. 3, с. 292), шла всю ночь из Тарутина (с. 286); люди у огней, их число и места наши.', MD('286, 292'), SOLDIER_AT()) },
+    { kind: 'stander', at: ROUND,
+      note: ours('Солдаты греются у огня.', SOLDIER + 'Бивак — Михайловский-Данилевский, ч. 3, с. 292; люди, их число и места наши.', MD('292'), SOLDIER_AT()) },
+    { kind: 'arms-stack', at: STACKS,
+      note: ours('Ружья составлены у огня.', 'Наше допущение: на биваке ружья составляли, прислонив одно к другому. Ружьё со штыком — по листу Висковатова «Гренадер, 1809».', SOLDIER_AT()) },
+    { kind: 'cart', at: MAL_CARTS,
+      note: ours('Обозные телеги за биваками.', 'Наше допущение: армия шла всю ночь из Тарутина (Михайловский-Данилевский, ч. 3, с. 286), с нею шли повозки; места наши.', MD('286')) },
     { kind: 'campfire', at: MID, scale: 2,
       note: ours('Огни биваков в полях.', 'Армия стояла на новой Калужской дороге (с. 288); места огней наши, дальние нарисованы крупнее, чтобы читались издали.', MD('288')) },
     { kind: 'campfire', at: FAR, scale: 3.4,

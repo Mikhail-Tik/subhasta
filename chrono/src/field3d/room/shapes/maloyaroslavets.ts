@@ -160,45 +160,67 @@ export const SHAPES_MALOYAROSLAVETS: Record<string, Shape> = {
     return k.done();
   },
 
-  /** the battle, north up (−z), after plan № 61; (1) the red arrow north */
+  /** the battle, north up (−z), after plan № 61 as the core lane reads it off the scan (B-60, data/research/v53/maloyaroslavets_1812.json:
+   *  the pixels of the sheet in the archive's copy, 7,82 m to a pixel). B-64: every line here is put by those pixels — the Luzha bending
+   *  down to the bridge under the town, the bridge and the French trestle bridge half a verst above it, the ravine the road climbs into the
+   *  town, the church over it, the roads to Borovsk, Kaluga, Tarutino and Serpukhov, the four villages, the town on its height, the Kaluga
+   *  gate and Kozen's four guns at it, the French on the heights of the left bank, the Russian army on the heights south of the town;
+   *  (1) the way that is left to Napoleon, and the Kaluga road shut */
   'mal-plan': (s) => {
-    const k = new Kit(), W = 0.42, D = 0.56, top = 0.0042;
+    const k = new Kit(), W = 0.42, D = 0.56, top = 0.0042, S = 0.00044;
+    /* a point of plan № 61 (its scan's pixels) on the sheet */
+    const P = (x: number, y: number): [number, number] => [(x - 565) * S, (y - 830) * S];
+    const L = (pts: [number, number][]): [number, number][] => pts.map(([x, y]) => P(x, y));
     k.box(W, 0.003, D, PAPER, [0, 0.0015, 0]);
     k.box(W - 0.02, 0.0005, 0.002, INK, [0, top, -D / 2 + 0.012]).box(W - 0.02, 0.0005, 0.002, INK, [0, top, D / 2 - 0.012]);
     k.box(0.002, 0.0005, D - 0.02, INK, [-W / 2 + 0.012, top, 0]).box(0.002, 0.0005, D - 0.02, INK, [W / 2 - 0.012, top, 0]);
-    /* the high ground south of the river, washed */
-    k.box(0.36, 0.0004, 0.24, FIELD, [-0.01, top, 0.12]);
-    /* the Luzha: from the east, round the town on the north, away west; the hachures of its high right bank */
-    const luzha: [number, number][] = [[0.19, -0.13], [0.12, -0.1], [0.07, -0.06], [0.03, -0.035], [-0.02, -0.04], [-0.07, -0.03], [-0.11, -0.05], [-0.19, -0.02]];
-    line(k, luzha, top + 0.0006, 0.006, RIVER);
-    for (let i = 0; i < 16; i++) { const x = -0.17 + i * 0.022, z = -0.03 + 0.008 * Math.sin(i * 1.3); line(k, [[x, z], [x + 0.003, z + 0.012]], top + 0.0005, 0.0012, HACH); }
-    /* the town: a block of streets on the height */
-    k.box(0.1, 0.0005, 0.07, TOWN, [-0.005, top + 0.0006, 0.02]);
-    for (let i = 0; i < 4; i++) k.box(0.1, 0.0004, 0.002, INK, [-0.005, top + 0.0008, -0.01 + i * 0.02]);
-    for (let i = 0; i < 4; i++) k.box(0.002, 0.0004, 0.07, INK, [-0.045 + i * 0.03, top + 0.0008, 0.02]);
-    /* the roads: from Borovsk (north) over the bridge into the town; out to Kaluga (south-west) and to Serpukhov (south-east) */
-    line(k, [[0.04, -0.27], [0.03, -0.16], [0.005, -0.06], [0.0, -0.02]], top + 0.0007, 0.0028, INK);
-    k.box(0.012, 0.0008, 0.004, INK, [0.005, top + 0.001, -0.036]);
-    line(k, [[-0.03, 0.05], [-0.09, 0.14], [-0.15, 0.27]], top + 0.0007, 0.0028, INK);
-    line(k, [[0.04, 0.04], [0.11, 0.1], [0.19, 0.16]], top + 0.0007, 0.0028, INK);
-    /* the Kaluga gate: a small square on the road where it leaves the town */
-    k.box(0.008, 0.0009, 0.008, RED, [-0.035, top + 0.0011, 0.058]);
-    /* the Russian army in lines across the Kaluga road; the French on the heights of the left bank */
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) k.box(0.034, 0.0006, 0.007, RU, [-0.17 + i * 0.045 + r * 0.01, top + 0.0009, 0.1 + r * 0.03], [0, 0.25, 0]);
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) k.box(0.03, 0.0006, 0.007, FR, [-0.1 + i * 0.04, top + 0.0009, -0.15 + r * 0.022]);
-    /* the pontoon bridge above the town, west */
-    k.box(0.016, 0.0008, 0.003, FR, [-0.09, top + 0.001, -0.04], [0, 0.6, 0]);
+    /* the high ground south of the river, where the Russian army stands, washed; the heights of the left bank, hachured */
+    { const [x, z] = P(420, 1130); k.box(0.24, 0.0004, 0.12, FIELD, [x, top, z]); }
+    for (let i = 0; i < 14; i++) { const [x, z] = P(330 + i * 20, 690 + 18 * Math.sin(i * 1.1)); line(k, [[x, z], [x + 0.003, z + 0.012]], top + 0.0005, 0.0012, HACH); }
+    for (let i = 0; i < 12; i++) { const [x, z] = P(600 + i * 32, 740 + 30 * Math.sin(i * 0.9)); line(k, [[x, z], [x + 0.003, z + 0.012]], top + 0.0005, 0.0012, HACH); }
+    /* the Luzha: from the east along the north, down to the bridge under the town, and away north-west */
+    line(k, L([[990, 638], [940, 614], [880, 598], [825, 595], [775, 612], [748, 652], [720, 688], [690, 668], [645, 672], [600, 700], [578, 745],
+      [585, 800], [565, 852], [535, 876], [500, 848], [455, 836], [400, 830], [330, 820], [300, 790], [300, 700]]), top + 0.0006, 0.005, RIVER);
+    /* the town on its height: a block of streets */
+    { const [x, z] = P(515, 975); k.box(0.084, 0.0005, 0.066, TOWN, [x, top + 0.0006, z]);
+      for (let i = 0; i < 4; i++) k.box(0.084, 0.0004, 0.0018, INK, [x, top + 0.0008, z - 0.025 + i * 0.017]);
+      for (let i = 0; i < 4; i++) k.box(0.0018, 0.0004, 0.066, INK, [x - 0.03 + i * 0.02, top + 0.0008, z]); }
+    /* the ravine the great road climbs from the bridge into the town, and the church with two houses over it */
+    line(k, L([[535, 880], [515, 902], [495, 928], [478, 955]]), top + 0.0007, 0.0016, HACH, true);
+    { const [x, z] = P(505, 915); k.box(0.007, 0.0009, 0.0018, INK, [x, top + 0.0011, z]).box(0.0018, 0.0009, 0.007, INK, [x, top + 0.0011, z]); }
+    /* the roads: to Borovsk over the bridge, to Kaluga out of the south-west, to Spasskoye and Tarutino and to Serpukhov out of the east */
+    line(k, L([[600, 400], [560, 500], [530, 580], [500, 640], [470, 700], [455, 770], [470, 815], [505, 850], [535, 876]]), top + 0.0007, 0.0026, INK);
+    line(k, L([[470, 990], [440, 1020], [380, 1080], [320, 1140], [285, 1200], [265, 1240], [240, 1300]]), top + 0.0007, 0.0026, INK);
+    line(k, L([[640, 985], [700, 950], [780, 880], [850, 820], [920, 770], [990, 705]]), top + 0.0007, 0.0026, INK);
+    line(k, L([[640, 1000], [760, 1060], [880, 1130], [990, 1190]]), top + 0.0007, 0.0026, INK);
+    /* the bridge, half pulled down by the townsfolk; the French trestle bridge half a verst above it */
+    { const [x, z] = P(535, 876); k.box(0.012, 0.0008, 0.004, INK, [x, top + 0.001, z], [0, 0.5, 0]); }
+    { const [x, z] = P(470, 838); k.box(0.012, 0.0008, 0.003, FR, [x, top + 0.001, z], [0, 0.2, 0]); }
+    /* the villages: Malechkino, Terentyevo, Nemtsovo, Marino */
+    for (const [vx, vy] of [[545, 570], [140, 1040], [265, 1240], [605, 1222]] as const) {
+      const [x, z] = P(vx, vy);
+      for (let i = 0; i < 3; i++) k.box(0.004, 0.0007, 0.003, INK, [x - 0.005 + i * 0.005, top + 0.0009, z + (i % 2) * 0.003]);
+    }
+    /* the Kaluga gate where the road leaves the town, Kozen's four guns at it */
+    { const [x, z] = P(440, 1035); k.box(0.008, 0.0009, 0.008, RED, [x, top + 0.0011, z]);
+      for (let i = 0; i < 4; i++) k.box(0.005, 0.0007, 0.0016, RU, [x - 0.008 + i * 0.0055, top + 0.0012, z + 0.008]); }
+    /* the Russian army in lines on the heights south and south-west of the town, its batteries south-east of it */
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 8; i++) { const [x, z] = P(200 + i * 52, 1100 + r * 38 + i * 2); k.box(0.016, 0.0006, 0.0055, RU, [x, top + 0.0009, z], [0, 0.04, 0]); }
+    for (let i = 0; i < 5; i++) { const [x, z] = P(615 + i * 24, 1085 - i * 34); k.box(0.012, 0.0006, 0.0045, RU, [x, top + 0.0009, z], [0, 0.9, 0]); }
+    /* the French: the Guard and Davout on the heights of the left bank; in the evening Gérard's division west of the town and Compans's
+       north-east of it */
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) { const [x, z] = P(380 + i * 40, 600 + r * 22); k.box(0.014, 0.0006, 0.005, FR, [x, top + 0.0009, z]); }
+    for (const [ux, uy] of [[355, 895], [600, 925]] as const) for (let i = 0; i < 2; i++) { const [x, z] = P(ux - 10 + i * 20, uy); k.box(0.007, 0.0006, 0.0045, FR, [x, top + 0.0009, z]); }
     /* the cartouche and the north arrow */
     k.box(0.16, 0.0005, 0.045, 0xd8ccb0, [0.1, top + 0.0002, 0.24]);
     for (let i = 0; i < 3; i++) k.box(0.12 - i * 0.02, 0.0004, 0.004, INK, [0.1, top + 0.0005, 0.228 + i * 0.011]);
     k.box(0.003, 0.0005, 0.04, INK, [-0.18, top + 0.0005, -0.23]);
     if (s) {
-      /* the way that is left to Napoleon: back north, to Mozhaisk and the old Smolensk road */
-      line(k, [[0.0, -0.17], [0.02, -0.21], [-0.02, -0.25], [-0.08, -0.265]], top + 0.0012, 0.006, RED, true);
-      line(k, [[-0.08, -0.265], [-0.065, -0.252]], top + 0.0013, 0.004, RED);
-      line(k, [[-0.08, -0.265], [-0.064, -0.274]], top + 0.0013, 0.004, RED);
-      /* the road to Kaluga, closed: a red bar across it */
-      line(k, [[-0.12, 0.17], [-0.07, 0.2]], top + 0.0013, 0.006, RED);
+      /* the way that is left to Napoleon: back north from the heights by the Borovsk road, towards Mozhaisk and the old Smolensk road */
+      line(k, L([[470, 705], [500, 640], [530, 580], [560, 500], [600, 400], [585, 340]]), top + 0.0012, 0.006, RED, true);
+      { const [x, z] = P(585, 340); line(k, [[x, z], [x + 0.012, z + 0.012]], top + 0.0013, 0.004, RED); line(k, [[x, z], [x - 0.004, z + 0.016]], top + 0.0013, 0.004, RED); }
+      /* the road to Kaluga, shut: a red bar across it */
+      { const [x, z] = P(300, 1170); line(k, [[x - 0.025, z - 0.02], [x + 0.025, z + 0.02]], top + 0.0013, 0.006, RED); }
     }
     return k.done();
   },

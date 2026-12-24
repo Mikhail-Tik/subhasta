@@ -225,6 +225,24 @@ const MID: [number, number, number][] = [], FAR: [number, number, number][] = []
   }
 }
 const SHELTERS = NEAR.map(([x, z], i): [number, number, number] => [x + 4.2 * Math.cos(i * 1.7), z + 4.2 * Math.sin(i * 1.7), (i * 67) % 360]);
+/* B-64: the lines of the camp go on west and north-west of the bivouac, where the field stood empty: fires, shelters and the men about
+   them (the camp in four lines of corps — Михайловский-Данилевский, ч. 3, с. 17—18; the places ours). Their men are drawn by the same
+   rule as the others', from a stream of their own, so the earlier fires keep their men where they were */
+const LINES_W: [number, number][] = [[-62, -12], [-74, 4], [-88, -20], [-96, 10], [-70, 22], [-110, -6], [-124, 16], [-58, -30], [-84, 34], [-102, -34], [-118, 40], [-66, 44]];
+const LINE_SHELTERS = LINES_W.map(([x, z], i): [number, number, number] => [Math.round((x + 4.2 * Math.cos(i * 1.3 + 0.5)) * 10) / 10, Math.round((z + 4.2 * Math.sin(i * 1.3 + 0.5)) * 10) / 10, (i * 53) % 360]);
+{
+  const R = stream(83), deg = 180 / Math.PI, tidy = (v: number): number => Math.round(v * 100) / 100;
+  for (const [x, z] of LINES_W) {
+    const a = R() * Math.PI * 2, on = (b: number, d: number): [number, number, number] => [tidy(x + Math.sin(b) * d), tidy(z + Math.cos(b) * d), Math.round(b * deg)];
+    const [lx, lz] = on(a, 2.0);
+    LOGS.push([lx, lz, Math.round(a * deg)]);
+    for (const s of R() < 0.3 ? [0.1] : [-0.42, 0.46]) SEATED.push([tidy(lx + Math.cos(a) * s), tidy(lz - Math.sin(a) * s), Math.round(a * deg + (R() - 0.5) * 30)]);
+    for (let i = 0, n = 1 + Math.floor(R() * 2.99); i < n; i++) ROUND.push(on(a + 1.5 + i * (3.4 / Math.max(1, n)) + R() * 0.5, 1.5 + 0.7 * R()));
+  }
+}
+/* B-64: the reserve artillery behind the last line of the camp: «…а за ними резервная артиллерия» (там же, с. 17—18); how many guns
+   and where their park stood is not said: two rows of guns, ours */
+const PARK: [number, number, number][] = [64, 72].flatMap((z) => Array.from({ length: 8 }, (_, i): [number, number, number] => [-70 - i * 7.5, z, 180]));
 
 const FIGURE = 'Фигура эпохи, не портрет: лицо своё, ни с кого не списано. ';
 const KNOWN = 'Лицо, рост и приметы — по портрету эпохи (см. «Облик +»). ';
@@ -616,19 +634,21 @@ export const tarutino1812: RoomScene = {
     { tree: 'birch', at: [[-18, -12], [18, 20], [-19, 30], [20, -30], [-6, -48]], height: 15, note: ours('Берёзы у изб.', VILLAGE) },
   ],
   clutter: [
-    { kind: 'campfire', at: [...NEAR, ...MEADOW].map(([x, z], i) => [x, z, (i * 41) % 360]),
+    { kind: 'campfire', at: [...NEAR, ...MEADOW, ...LINES_W].map(([x, z], i) => [x, z, (i * 41) % 360]),
       note: once('Огни биваков.', '«Армии велено было разложить множество огней» (Михайловский-Данилевский, ч. 3, с. 76); «по вечерам… зажигались огни биваков» (с. 126). Места огней наши.', MD('76, 126')) },
     { kind: 'campfire', at: MID, scale: 2,
       note: once('Огни биваков в полях.', '«Армии велено было разложить множество огней» — Михайловский-Данилевский, ч. 3, с. 76. Места наши; дальние огни нарисованы крупнее, чтобы читались издали.', MD('76')) },
     { kind: 'campfire', at: FAR, scale: 3.4,
       note: once('Дальние огни лагеря.', '«Казалось, что в лагере стояло 200 или более тысяч человек» — Михайловский-Данилевский, ч. 3, с. 76. Места наши; огни нарисованы крупнее, чтобы читались издали.', MD('76')) },
-    { kind: 'shalash', at: [...SHELTERS, [14.6, 23.6, 215], [16.4, 16.6, 120], [24.6, 9.6, 200], [27.4, 27.4, 75], [21.6, 32.6, 290], [19.4, 36.4, 20], [36, 24.4, 250]],
+    { kind: 'shalash', at: [...SHELTERS, ...LINE_SHELTERS, [14.6, 23.6, 215], [16.4, 16.6, 120], [24.6, 9.6, 200], [27.4, 27.4, 75], [21.6, 32.6, 290], [19.4, 36.4, 20], [36, 24.4, 250]],
       note: once('Шалаши.', '«Простые шалаши, сначала наметанные наскоро, становились обширнее» — Михайловский-Данилевский, ч. 3, с. 126; шалаш — и на листе 2528 у Висковатова (ч. 18). Места наши.',
         MD('126'), at('viskovatov-18', 'рис. 2528')) },
     { kind: 'sitter', at: SEATED,
       note: once('Солдаты и ополченцы у огней.', SOLDIER + 'Огней велено было разложить «множество», варить кашу с мясом, петь (Михайловский-Данилевский, ч. 3, с. 76—77). Сколько людей сидело у каждого огня и как, не записано: места и позы наши.', MD('76–77')) },
     { kind: 'stander', at: ROUND,
       note: once('Солдаты и ополченцы греются у огней.', SOLDIER + 'Огни и каша — Михайловский-Данилевский, ч. 3, с. 76—77; места и позы наши.', MD('76–77')) },
+    { kind: 'cannon', at: PARK,
+      note: once('Резервная артиллерия.', 'Корпуса стали в лагере в четыре линии, «а за ними резервная артиллерия» — Михайловский-Данилевский, ч. 3, с. 17—18; сколько было орудий и где стоял их парк, не сказано: два ряда орудий и их место наши.', MD('17–18')) },
     { kind: 'cart', at: TAR_CARTS, note: ours('Обозные телеги.', 'Наше допущение; обозы купцов с вином, овощами, плодами — Михайловский-Данилевский, ч. 3, с. 125.', MD('125')) },
     { kind: 'arms-stack', at: [[-6.9, 13.4, 20], [-7.0, 3.2, 140], [6.4, 28.6, 75], [-26.6, 42.4, 10], [-21.6, 42.8, 200], [28.4, 48.6, 80], [23.4, 47.6, 300], [-28.5, -10.5, 30], [30, -17, 120], [12.4, 17.6, 60], [25.2, 24.2, 15], [19.6, 11.4, 100]],
       note: ours('Ружья составлены у огней.', 'Наше допущение: на отдыхе ружья составляли, прислонив одно к другому, ранцы клали рядом. Ружьё со штыком и ранец — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314); места наши.', at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»')) },
