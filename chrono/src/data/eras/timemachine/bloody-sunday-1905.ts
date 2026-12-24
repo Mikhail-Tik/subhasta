@@ -103,13 +103,7 @@ function gate(): FabricPart[] {
   out.push(box(-PX - PW + 0.6, PX + PW - 0.6, E, A, GN + 0.4, GS - 0.4, 'plaster', { tint: GATE }));
   out.push(box(-PX - PW + 0.4, PX + PW - 0.4, A, A + 0.35, GN + 0.2, GS - 0.2, 'plaster', { tint: GATE_DARK }));
   out.push(box(-3.6, 3.6, A + 0.35, A + 1.4, GN + 1.2, GS - 1.2, 'stone', { tint: 0x7a7468 }));
-  /* the chariot of Glory: the car, its wheels, the figure standing in it (a reconstruction of masses, in dark metal) */
-  out.push(box(-1.1, 1.1, A + 1.4, A + 2.9, GN + 2.4, GN + 4.4, 'bronze', { tint: 0x4a4636 }));
-  /* its two wheels stand on edge beside the car, each with its hub (A-24: they lay flat on the plinth like two plates) */
-  for (const s of [-1, 1]) {
-    out.push({ kind: 'cylinder', at: [s * 1.22, A + 1.4 + 0.85 - 0.09, GN + 3.2], size: [1.7, 0.18, 1.7], roll: 90, material: 'bronze', tint: 0x4a4636 });
-    out.push({ kind: 'cylinder', at: [s * 1.36, A + 1.4 + 0.85 - 0.11, GN + 3.2], size: [0.34, 0.22, 0.34], roll: 90, material: 'bronze', tint: 0x3e3a2c });
-  }
+  /* the chariot of Glory, its car, wheels, pole and yoke, is the sculpture `chariot` among the features (A-25: it was a box on two discs) */
   /* Glory herself stands in the car as a robed figure with her arm raised (the sculpture `glory` among the features, A-23): before, a
      post with a cone for a head and a bar for arms read as a rocket on the attic */
   return out;
@@ -327,8 +321,11 @@ export const bloodySunday1905: RoomScene = {
       { kind: 'sculpture', id: 'warriors', figure: 'statue', scale: 1.9, plinth: [1.6, 1.2, 1.2],
         places: [{ at: [-PX - PW / 2, 4.6, GS + 1.0] }, { at: [PX + PW / 2, 4.6, GS + 1.0] }, { at: [-PX - PW / 2, 4.6, GN - 1.0], turn: 180 }, { at: [PX + PW / 2, 4.6, GN - 1.0], turn: 180 }] },
       /* Glory with her wreath in the chariot (Baedeker, p. 129), in the chariot's dark metal */
-      { kind: 'sculpture', id: 'glory', figure: 'statue', material: 'bronze', scale: 1.75, places: [{ at: [0, A_TOP() + 1.5, GN + 3.3] }] },
-      { kind: 'sculpture', id: 'genii', figure: 'putto', scale: 1.4,
+      { kind: 'sculpture', id: 'chariot', figure: 'chariot', material: 'bronze', places: [{ at: [0, A_TOP(), GN + 3.4] }] },
+      /* Glory, a winged Victory with a palm branch and a laurel wreath, standing on the car's floor (A-25) */
+      { kind: 'sculpture', id: 'glory', figure: 'victory', material: 'bronze', scale: 1.6, places: [{ at: [0, A_TOP() + 0.62, GN + 3.3] }] },
+      /* the eight winged genii with laurel wreaths, four on each side of the attic (Baedeker 1914, p. 129), in the chariot's metal (A-25) */
+      { kind: 'sculpture', id: 'genii', figure: 'victory', material: 'bronze', scale: 1.05,
         places: [-11.6, -9.6, -7.4, -5.2, 5.2, 7.4, 9.6, 11.6].map((x) => ({ at: [x, 23.55, GS - 0.6] as [number, number, number] })) },
       { kind: 'skyline', id: 'narva', items: [
         { type: 'blocks', bearing: [330, 70], distance: [180, 900], base: -0.1, count: 110, height: [12, 22], seed: 41 },
@@ -342,7 +339,7 @@ export const bloodySunday1905: RoomScene = {
       at('baedeker1914', 'с. 129, 183'), at('gurevich1906', 'с. 62', 'S')),
     reconstructed: [
       'Ворота наши по массам: два пилона, проезд около 9 м, по паре колонн перед и за каждым пилоном, аттик и колесница — по описанию Бедекера (с. 129), без чертежа; высота около 26 м и цвет — допущение. Бедекер называет ворота гранитными постройки Кваренги 1814 года, перестроенными Стасовым в 1834-м; из чего они были в 1905 году, мы не сверили.',
-      'Скульптура условная: воины и гении — общие фигуры каркаса, колесница и Слава — тёмные массы; кони — общие кони сцен, крупнее обычных; стоят в один ряд и смотрят на заставу, навстречу шествию — допущение.',
+      'Скульптура по массам, без обмеров: Бедекер называет Победу на колеснице шестёрки коней и по четыре гения с лавровыми венками с каждой стороны аттика (с. 129); крылья, пальмовая ветвь и венок в руках Славы, восемь крылатых гениев и кованая медь колесницы и коней — по современным описаниям ворот («Коммерсантъ» о конях Клодта, фотоочерк enlight.ru, peterburg2.ru), не по источнику 1905 года. Кузов колесницы, упряжь и тёмный цвет меди — допущение; воины — общие фигуры каркаса; кони — общие кони сцен, крупнее обычных, стоят в один ряд и смотрят на заставу, навстречу шествию — допущение.',
       'Шоссе шириной 24 м, укатанный санями снег и колеи — допущение. Стороны света приблизительные: ворота к северо-северо-востоку от шествия.',
       'Речка перед воротами подо льдом и каменный мостик с железными перилами — допущение: в источниках только «мостик» (Гуревич, с. 62) и «решётка за Нарвской заставой» (Гапон, с. 70); названия речки в прочитанном нет.',
       'Нарвский отдел: «большой дом у Нарвской заставы» с залом на две тысячи человек (Гапон, с. 49) стоит у начала шествия, в деревянном доме на западной стороне; место, облик и обстановка — наши, что в нём делали утром 9 января — по Гапону (с. 43—44, 66—67, 70—71) и Гуревич (с. 12, 60).',

@@ -171,7 +171,7 @@ export function horseMaterial(uT: { value: number }): THREE.MeshStandardMaterial
           if (aHorse.x > .5 && aHorse.x < 1.5) vColor.rgb = mix(vColor.rgb, instanceColor.rgb * .55, smoothstep(.2, .3, dot(instanceColor.rgb, vec3(.333))) * step(.3, hOwn(4.7)));
         #endif
         /* a horse on an attic is of bronze, all of it (alive) */
-        if (instanceMatrix[3].y >= 6.) vColor.rgb = vec3(.07, .062, .042) * (.7 + .6 * color.g);
+        if (instanceMatrix[3].y >= 6.) vColor.rgb = vec3(.05, .034, .02) * (.7 + .6 * color.g);   /* the beaten copper of the chariot (A-25) */
         else if (aHorse.x < .5) {
           vColor.rgb = mix(vColor.rgb, vec3(.022, .018, .016), aHorse.y * (hOwn(3.1) < .62 ? .92 : .25));
           vColor.rgb = mix(vColor.rgb, vec3(.62, .59, .55), aHorse.z * (position.y > 1. ? step(hOwn(5.3), .45) : step(hOwn(8.9), .28) * step(.3, fract(hOwn(8.9) * 9. + sign(position.x) * .31 + sign(position.z) * .17))));
