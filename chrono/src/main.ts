@@ -13,7 +13,8 @@ import { openingWords } from './core/opening';
 import './ui/styles/fonts.css';
 import './ui/styles/film.css';
 import './ui/styles/depth.css';
-import { formatDual, isoToJdn, jdnToGregorian } from './core/calendar';
+import { formatDual, isoToJdn, jdnToGregorian, jdnToIso } from './core/calendar';
+import { type DayStory, storyOf } from './data/eras/1812/daystory';
 import { Clock } from './core/clock';
 import { type Frame, sampleFrame } from './core/frame';
 import { dayOfDate, type EraIndex } from './core/era';
@@ -226,8 +227,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const globeRibbon = new SameTimeRibbon('globe', {
     go: (l) => { seekDay(l.day); if (l.at) { stage.glance(l.at.lat, l.at.lng); touched(); } else withRoom((r) => r.go(l.open as Route)); },
     all: () => dock.open('sync'),
+    story: () => { if (storyNow) playStory(storyNow, 0); },
   });
   shell.element.append(globeRibbon.element);
+  /* C-32: the day's story under the caption, on a day that has one */
+  let storyNow: DayStory | null = null;
   const filmRibbon = new SameTimeRibbon('film', {
     go: (l) => withRoom((r) => r.go(l.open as Route)),
     all: () => openSameTime(fieldBar.value),
@@ -239,6 +243,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       globeSameKey = key; shell.stale();
       /* two lines over the globe (it keeps its room: CLAUDE.md, раздел 3), up to three in a film's titles' corner */
       globeRibbon.set(sameTimeOf(ix, frame.day, frame.where.coord ?? frame.at, frame.chapterIndex, 2), key);
+      storyNow = storyOf(ix.chapters[frame.chapterIndex]?.id ?? '', jdnToIso(Math.floor(frame.day)));
+      globeRibbon.story(storyNow ? { lede: storyNow.lede, count: storyNow.stops.length } : null);
     }
     /* it comes up once the scene's own line is in, and leaves with it (a function of the frame, as the titles are) */
     const o = Math.max(0, Math.min(1, (frame.titles - 0.55) / 0.45)), op = (o * o * (3 - 2 * o)).toFixed(3);
@@ -828,6 +834,31 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { dock.open('sync'); e.preventDefault(); }
   });
   let storyFilm: import('./ui/storyfilm').StoryFilm | null = null;
+  /* C-32: a day's story as a film over the screen — from the room's «Пройти по глобусу» or the globe's ribbon «Рассказ дня» */
+  function playStory(story: DayStory, from: number): void {
+      dock.close();
+      void import('./ui/storyfilm').then(({ StoryFilm: F }) => {
+        storyFilm ??= new F(shell.element, {
+          glance: (lat, lng) => { stage.glance(lat, lng); dirty = true; },
+          pins: (specs, active) => {
+            stage.setPins([...(specs ?? pinsOf(ix, clock.frame.chapterIndex)), ...timePins()], specs ? active : null);
+            stage.measureLabels(); dirty = true;
+          },
+          arcs: (a, to) => { arcs.set(a, to.map((t) => ({ ...t, color: 'gold' as const }))); dirty = true; },
+          picture: (key) => loadPictures(tex, ix.pkg.eraId).then((file) => {
+            const pic = file ? [...Object.values(file.chapters), ...Object.values(file.beats)].flat().find((p) => p.key === key) : undefined;
+            return pic ? { pic, url: tex + pic.src } : null;
+          }),
+          enter: (e) => { if (e.kind === 'field') enterField(e.id, e.time, e.minute !== undefined ? { minute: e.minute } : undefined); else location.hash = '#ground-' + e.id; },
+          left: (id) => { shell.stale(); dock.open('sync'); if (id) withRoom((rr) => rr.showStop(id)); },
+        });
+        storyFilm.start(story, from);
+        shell.stale(); dirty = true;
+        /* the panel grows and shrinks from picture to picture: the room it keeps follows it */
+        const sf = shell.element.querySelector<HTMLElement>('.cg-sf');
+        if (sf && !sf.dataset.watched) { sf.dataset.watched = '1'; new ResizeObserver(() => { shell.stale(); dirty = true; }).observe(sf); }
+      });
+  }
   const makeRoom = (RoomClass: typeof Room): Room => {
   const r = new RoomClass(shell.element, dock.button('sync')!, ix, {
     glance: (lat, lng) => stage.glance(lat, lng),
@@ -847,26 +878,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     textures: window.__CHRONO_TEX ?? 'tex/',
     /* C-32: a day's story as a film over the screen — the sheet folds away, the film's titles step back, the globe goes place
        to place; on leaving, the sheet opens again on the picture it stood at */
-    storyFilm: (story, from) => {
-      dock.close();
-      void import('./ui/storyfilm').then(({ StoryFilm: F }) => {
-        storyFilm ??= new F(shell.element, {
-          glance: (lat, lng) => { stage.glance(lat, lng); dirty = true; },
-          pins: (specs, active) => {
-            stage.setPins([...(specs ?? pinsOf(ix, clock.frame.chapterIndex)), ...timePins()], specs ? active : null);
-            stage.measureLabels(); dirty = true;
-          },
-          arcs: (a, to) => { arcs.set(a, to.map((t) => ({ ...t, color: 'gold' as const }))); dirty = true; },
-          picture: (key) => loadPictures(tex, ix.pkg.eraId).then((file) => {
-            const pic = file ? [...Object.values(file.chapters), ...Object.values(file.beats)].flat().find((p) => p.key === key) : undefined;
-            return pic ? { pic, url: tex + pic.src } : null;
-          }),
-          enter: (e) => { if (e.kind === 'field') enterField(e.id, e.time, e.minute !== undefined ? { minute: e.minute } : undefined); else location.hash = '#ground-' + e.id; },
-          left: (id) => { dock.open('sync'); if (id) withRoom((rr) => rr.showStop(id)); },
-        });
-        storyFilm.start(story, from);
-      });
-    },
+    storyFilm: (story, from) => playStory(story, from),
   });
   /* the room opened by itself (a pin, a link, its key) or turned to another page: the strip marks the door it stands behind */
   r.onState = (open, route) => dock.mark(!open ? null : route.kind === 'day' ? 'sync' : 'library');
@@ -1070,7 +1082,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (r) boxes.push({ x: r.left, y: r.top, w: r.width, h: r.height });
     /* the door into the film and the folded camera's tab are words over the globe too: no name or mark under them */
     const door = shell.element.querySelector<HTMLElement>('.cg-entry'), camTab = shell.element.querySelector<HTMLElement>('.cg-chip-alt');
-    for (const el of [altimeter.element, fieldBar.strip, links?.element, pauses?.element, globeRibbon.shown ? globeRibbon.element : null, door, camTab]) {
+    /* C-32: the story's own panel over the globe: no flag or name under it */
+    const film = shell.element.querySelector<HTMLElement>('.cg-story-film .cg-sf');
+    for (const el of [film, altimeter.element, fieldBar.strip, links?.element, pauses?.element, globeRibbon.shown ? globeRibbon.element : null, door, camTab]) {
       if (!el || el.hidden) continue;
       const b = el.getBoundingClientRect();
       if (b.width) boxes.push({ x: b.left - 8, y: b.top - 6, w: b.width + 16, h: b.height + 12 });

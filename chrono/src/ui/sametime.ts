@@ -12,6 +12,8 @@ export interface RibbonActions {
   go(line: SameLine): void;
   /** «Весь день»: the sheet «В это же время» */
   all(): void;
+  /** C-32: «Рассказ дня» — the day told as a film, where the day has one */
+  story?(): void;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] => {
@@ -25,6 +27,8 @@ export class SameTimeRibbon {
   readonly element = el('aside', 'cg-st');
   private readonly list = el('ul', 'cg-st-list');
   private readonly all = el('button', 'cg-st-all', 'Весь день');
+  /** C-32: the door into the day's story, first under the caption on a day that has one */
+  private readonly tale = el('button', 'cg-st-story');
   private key = '';
   private lines: SameLine[] = [];
 
@@ -38,7 +42,9 @@ export class SameTimeRibbon {
     this.all.type = 'button'; this.all.hidden = true;
     this.all.title = 'Что ещё происходило в этот день: документы, свидетели, отклики со всех мест';
     this.all.addEventListener('click', (ev) => { ev.stopPropagation(); this.act.all(); });
-    e.append(head, this.list);
+    this.tale.type = 'button'; this.tale.hidden = true;
+    this.tale.addEventListener('click', (ev) => { ev.stopPropagation(); this.act.story?.(); });
+    e.append(head, this.tale, this.list);
     /* the hand over a film or the globe does not start a drag from the ribbon */
     for (const ev of ['pointerdown', 'wheel', 'dblclick'] as const) e.addEventListener(ev, (x) => x.stopPropagation());
   }
@@ -61,11 +67,19 @@ export class SameTimeRibbon {
       b.addEventListener('click', (ev) => { ev.stopPropagation(); this.act.go(l); });
       li.append(b); this.list.append(li);
     }
-    this.element.hidden = !lines.length;
+    this.element.hidden = !lines.length && this.tale.hidden;
     /* a new moment comes up after the scene's own line (the styles hold it back) */
     this.element.classList.remove('cg-st-on');
     void this.element.offsetWidth;
     this.element.classList.add('cg-st-on');
+  }
+  /** C-32: the day's story, as its first line and the count of its pictures; null: the day has none */
+  story(t: { lede: string; count: number } | null): void {
+    this.tale.hidden = !t;
+    if (!t) return;
+    this.tale.replaceChildren(el('b', '', `Рассказ дня · ${t.count} картин ▸`), el('span', '', t.lede));
+    this.tale.title = 'Пройти этот день по глобусу, от картины к картине';
+    this.element.hidden = false;
   }
   /** The film holds: the whole day is offered. */
   paused(on: boolean): void { this.all.hidden = !on || !this.lines.length; }

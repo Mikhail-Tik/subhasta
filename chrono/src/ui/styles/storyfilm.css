@@ -45,3 +45,7 @@
 .cg-sf>*{flex-shrink:0}
 .cg-sf .cg-sf-bar{position:sticky;bottom:-1.1rem;margin-bottom:-1.1rem;padding-bottom:1rem;background:rgba(12,12,14,.92);z-index:1}
 .cg-sf-pic img{max-height:22vh}
+/* C-32 look (lane A): while the film runs, the globe's other flags (regions, doors of the time machine) step back behind the
+   story's own: they stay where they are and answer a touch, quieter */
+.cg-story-film .cg-pin:not(.cg-pin-story):not(.cg-pin-path).cg-pin-on{opacity:.42!important}
+.cg-story-film .cg-pin:not(.cg-pin-story):not(.cg-pin-path).cg-pin-on:hover{opacity:1!important}
