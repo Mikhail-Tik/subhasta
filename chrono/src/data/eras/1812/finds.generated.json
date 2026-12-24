@@ -2476,6 +2476,32 @@
    "record": "chapters/maloyaroslavets/sensorySummary/weatherRecord"
   },
   {
+   "id": "h-maloyaroslavets-0",
+   "kind": "post",
+   "label": "Кто здесь стоял · 12:00",
+   "text": "Наполеон: на возвышении левого берега Лужи.",
+   "at": {
+    "lat": 55.029988,
+    "lng": 36.465
+   },
+   "chapterId": "maloyaroslavets",
+   "day": "1812-10-24",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "bogdanovich-1859-t3",
+    "citationDetail": "с. 36: «прибывъ еще около полудня на возвышеніе лѣваго берега Лужи»",
+    "certainty": "S"
+   },
+   "about": {
+    "kind": "person",
+    "id": "napoleon"
+   },
+   "record": "battles/maloyaroslavets/hq/0",
+   "battleId": "maloyaroslavets",
+   "fromMin": 690,
+   "toMin": 810
+  },
+  {
    "id": "w-davydov-lyakhovo",
    "kind": "words",
    "label": "Слово очевидца · записано позже",
