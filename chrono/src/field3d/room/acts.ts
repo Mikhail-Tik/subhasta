@@ -54,6 +54,9 @@ function crossing(u: number): Laid[] {
 /** a hand that goes to the mouth and comes back to the chest, every `period` seconds */
 const sip = (t: number, period: number, up: Arm, rest: Arm, left?: Arm, tip = 0.1): Laid[] => { const k = sway(t, period); return [{ gesture: { right: rest, ...(left ? { left } : {}) }, k: 1 }, { gesture: { right: up, body: { nod: tip } }, k }]; };
 
+/** the fingers at the brim of a hat, as `TO_CAP` of the greetings (which reads this file's neighbour, so it is written out here) */
+const HAT_HELD = to([0.105, 1.7, -0.15], [-0.86, 0.42, 0.1], [-0.05, -0.75, 0.65], { onHead: true, curl: 0.3, elbow: [1, -0.5, -0.1] });
+
 /** The doings, each a way of moving; what is not here is done by standing and looking (the head turns to whom it concerns). */
 export const WAYS: Partial<Record<Act, Way>> = {
   listen: (t, p) => habit(p.id, 951) < 0.45 ? one({ right: HANDS.chin, left: HANDS.prop, body: { cock: 0.1, lean: 0.03 } }) : one({ right: HANDS.over, left: HANDS.under, body: { cock: 0.09 * Math.sin(t * 0.3), lean: 0.05 } }),
@@ -97,7 +100,8 @@ export const WAYS: Partial<Record<Act, Way>> = {
   mend: (t) => { const s = Math.max(0, Math.sin(t * 5.2)) * sway(t, 5); return one({ left: to([0.05, 1.03, -0.27], [-0.8, -0.05, -0.6], [-0.4, 0.5, 0.75], { curl: 0.7 }), right: to([0.115, 1.13 - 0.05 * s, -0.27], [-0.55, -0.2, -0.8], [-0.8, -0.1, 0.55], { curl: 0.9 }), body: { nod: -0.42, stoop: 0.18, lean: 0.08 } }); },
   play: (t) => { const k = 0.5 + 0.5 * Math.sin(t * 2.3), a = to([0.15 + 0.07 * k, 1.12, -0.235], [-0.6, 0.35, -0.7], [-0.98, 0.05, 0.1], { curl: 0.4 }); return one({ right: a, left: a, body: { nod: -0.12 + 0.05 * Math.sin(t * 2.3), roll: 0.03 * Math.sin(t * 1.15) } }); },
   embrace: (t) => one({ right: to([0.02, 1.33, -0.44], [-0.93, 0.1, -0.1], [0.05, 0, 0.99], { curl: 0.2, elbow: [1, -0.4, 0] }), left: to([-0.02, 1.2, -0.44], [-0.93, 0.1, -0.1], [0.05, 0, 0.99], { curl: 0.2, elbow: [1, -0.5, 0] }), body: { lean: 0.1, cock: 0.14, nod: -0.1 + 0.02 * Math.sin(t * 1.2) } }),
-  dress: (t) => { const s = sway(t, 5); return one({ right: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, left: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, body: { nod: -0.22, shrug: 0.02 * (1 - s) } }); },
+  /* `none` in the hands: it is the hat that is seen to: both the hand at its brim and the shoulders say it is held on */
+  dress: (t, _p, c) => { if (c.prop === 'none') return one({ right: HAT_HELD, left: HANDS.under, body: { shrug: 0.02, stoop: 0.05, nod: -0.08 } }); const s = sway(t, 5); return one({ right: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, left: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, body: { nod: -0.22, shrug: 0.02 * (1 - s) } }); },
   vote: (t) => [{ gesture: { right: CHEST }, k: 1 }, { gesture: { right: to([0.08, 1.12, -0.43], [-0.15, -0.72, -0.68], [-0.85, 0, 0.5], { curl: 0.45 }), body: { lean: 0.1, nod: -0.25 } }, k: sway(t, 9) }],
   signal: (t) => { const s = Math.sin(t * 2.4); return one({ right: { ...HAIL, at: [0.33 + 0.1 * s, 1.68, -0.25], curl: 0.9 }, body: { nod: 0.05 } }); },
   'stand-guard': (_t, _p, c) => c.prop === 'cap' ? one({ left: hang({ bend: 0.5, fore: 0.12, turn: 0.35, curl: 0.6 }) }) : [],
