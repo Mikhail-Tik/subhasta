@@ -12,7 +12,7 @@ const POLICE = (pages: string) => at('police1917', `с. ${pages}`), SHL = (pages
 const HERE = 'Место, порядок и жест — наши.', NOBODY = 'Имени источник не даёт, облик наш. ';
 
 const comrade: Figure = { id: 'tokar', space: 'street', dress: 'worker-1917', pose: 'stand', at: [14.5, 7.9], turn: 110, palette: [0x33383c, 0x3a3632, 0x4a4640], height: 1.71, years: 41,
-  wears: { hat: 'cap', hatColor: 0x2a2826 },
+  wears: { coat: 'poddyovka', color: 0x2f3a44, hat: 'cap', hatColor: 0x2a2826, feet: 'boots' },
   note: once('Рабочий завода. Не уверен, что бастовать пора.', NOBODY + 'Каюров, рабочий завода «Эриксон», «был крайне возмущен поведением забастовавших», а потом решили поддержать (с. 158); этот человек — не он.', KAY) };
 
 const bread: Tales = { people: [comrade], stories: [
