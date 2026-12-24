@@ -34,8 +34,8 @@ export function atDetail<T>(share: number, make: () => T): T {
   try { return make(); } finally { detail = was; }
 }
 export function surface(nu0: number, nv0: number, f: (u: number, v: number) => P3, tint: (u: number, v: number) => number | P3 = () => 1,
-  o: { open?: boolean; keep?: (u: number, v: number) => boolean } = {}): THREE.BufferGeometry {
-  const nu = Math.min(nu0, Math.max(6, Math.round(nu0 * detail))), nv = Math.min(nv0, Math.max(3, Math.round(nv0 * detail)));
+  o: { open?: boolean; keep?: (u: number, v: number) => boolean; least?: number } = {}): THREE.BufferGeometry {
+  const nu = Math.min(nu0, Math.max(6, Math.round(nu0 * detail))), nv = Math.min(nv0, Math.max(o.least ?? 3, Math.round(nv0 * detail)));
   const pos: number[] = [], col: number[] = [], idx: number[] = [], cols = o.open ? nu + 1 : nu;
   for (let j = 0; j <= nv; j++) for (let i = 0; i < cols; i++) {
     const u = i / nu, v = j / nv, t = tint(u, v);
@@ -149,7 +149,7 @@ export function limbOf(a: P3, b: P3, rows: readonly (readonly number[])[], o: { 
   }, (u, v) => {
     const k = clamp01(at(v)), [c] = round(u);
     return (1 + 0.16 * crease(u, k)) * (1 - 0.26 * Math.max(0, -c * (o.inner ?? 0)));
-  });
+  }, { least: o.cap0 || o.cap1 ? 7 : 3 });
 }
 
 /** A hand at the wrist `w`, hanging, its palm to the thigh and the thumb in front; `curl` 0 open … 1 closed on a shaft. */
