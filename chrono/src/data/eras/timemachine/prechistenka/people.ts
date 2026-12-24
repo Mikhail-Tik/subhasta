@@ -55,10 +55,10 @@ export function peopleOfWinter(TAB: P2, STOVE: P2): Figure[] {
     up({ id: 'sluga', space: 'lestnitsa', dress: 'frockcoat-19c', pose: 'stand', at: [-9.55, -2.6], turn: facing([-9.55, -2.6], [-10.9, -5.6]), palette: [0x2a2a2c, 0x34343a, 0xe8e4da], height: 1.66, wears: { hat: 'bare' },
       note: once('Старый слуга.', 'Из прислуги остались немногие: «немногочисленной оставшейся прислуги» (Терновец, с. 122). Имени не знаем.', T122),
       does: [{ act: 'hold', holds: 'cap', for: 15, mind: 'Раньше по этой лестнице ходили по записке. Теперь все.', note: ours('Принимает у гостя шапку.', 'Мысль и жест наши.') }, { act: 'bow', for: 6, note: ours('Кланяется вошедшим.', 'Наше допущение.') }] }),
-    up({ id: 'gostya-deni', space: 'deni', dress: 'dress-1917', pose: 'stand', at: [0.35, -8.9], turn: 0, palette: [0x5a3a3a, 0xe0dcd2, 0x8a7a62], height: 1.6, wears: { coat: 'salop', color: 0x5a463a, hat: 'shawl', hatColor: 0x8a7a62 },
-      note: ours('Работница в первый раз в музее.', COLD, T122), does: [look([0.8, -12], 'Стоит перед островом Психеи.', { mind: 'Комната больше всей нашей квартиры, а в ней одна сказка.' })] }),
-    up({ id: 'gost-deni', space: 'deni', dress: 'worker-1917', pose: 'stand', at: [-0.55, -8.75], turn: facing([-0.55, -8.75], [-2.9, -12]), palette: [0x2e2b28, 0x34322f, 0x2e2b28], height: 1.74, wears: winter(0x2e2b28, { hat: 'cap' }),
-      note: ours('Её муж.', COLD, T122), does: [look([-2.9, -12], 'Рассматривает Амура.'), { act: 'talk', for: 9, with: 'gostya-deni', note: ours('Говорит жене вполголоса.', 'Наше допущение.') }] }),
+    up({ id: 'gostya-deni', space: 'deni', dress: 'dress-1917', pose: 'stand', at: [0.35, -8.9], turn: facing([0.35, -8.9], [-3.2, -12]), palette: [0x5a3a3a, 0xe0dcd2, 0x8a7a62], height: 1.6, wears: { coat: 'salop', color: 0x5a463a, hat: 'shawl', hatColor: 0x8a7a62 },
+      note: ours('Работница в первый раз в музее.', COLD, T122), does: [look([-3.2, -12], 'Стоит перед островом Психеи.', { mind: 'Комната больше всей нашей квартиры, а в ней одна сказка.' })] }),
+    up({ id: 'gost-deni', space: 'deni', dress: 'worker-1917', pose: 'stand', at: [-0.55, -8.75], turn: facing([-0.55, -8.75], [-3.2, -5.6]), palette: [0x2e2b28, 0x34322f, 0x2e2b28], height: 1.74, wears: winter(0x2e2b28, { hat: 'cap' }),
+      note: ours('Её муж.', COLD, T122), does: [look([-3.2, -5.6], 'Рассматривает Амура.'), { act: 'talk', for: 9, with: 'gostya-deni', note: ours('Говорит жене вполголоса.', 'Наше допущение.') }] }),
     ...dormitory(TAB, STOVE, false), ...street(false),
   ];
 }

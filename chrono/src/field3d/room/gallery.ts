@@ -1,5 +1,5 @@
 /* field3d/room/gallery.ts — what stands in a collector's house (schema 2.20): four draped bronzes for the corners of a hall
-   (sculpt.ts; a type of about 1910, no particular statue copied), a grand piano, a Viennese chair. Metres, base at y = 0, front −z. */
+   (sculpt.ts; a type of about 1910, no particular statue copied), a grand piano, a Viennese chair, plaster women and glazed vases. Metres, base at y = 0, front −z. */
 
 import * as THREE from 'three';
 import { Kit } from './props';
@@ -8,12 +8,32 @@ import { standingBronze } from './sculpt';
 const H = Math.PI / 2;
 
 const cast = (pose: 0 | 1 | 2 | 3) => () => {
-  const g = standingBronze(pose), k = new Kit().put(g.toNonIndexed(), 0x5a4630, [0, 0.62, 0]);
+  const g = standingBronze(pose), k = new Kit().put(g.toNonIndexed(), 0x5a4630, [0, 1.36, 0]);
   g.dispose();
-  /* the pedestal: a square block of grey stone with a base and a cap */
-  return k.box(0.62, 0.08, 0.62, 0x8f8a7f, [0, 0.04, 0]).box(0.54, 0.48, 0.54, 0xa29d91, [0, 0.32, 0]).box(0.6, 0.06, 0.6, 0x8f8a7f, [0, 0.59, 0]).done();
+  /* the pedestal: a tall white block, as high as the shelf beside it and more (the photograph of the hall, Ternovets, 1977, p. 113) */
+  return k.box(0.6, 0.1, 0.6, 0xcfc9ba, [0, 0.05, 0]).box(0.52, 1.18, 0.52, 0xdcd7c9, [0, 0.69, 0]).box(0.58, 0.08, 0.58, 0xe2ddd0, [0, 1.32, 0]).done();
 };
 export const bronzeGarland = cast(1), bronzeApples = cast(2), bronzeStill = cast(0), bronzeRaised = cast(3);
+
+/** a woman of plaster on a column, draped, her hands before her */
+export function caryatidGeometry(): THREE.BufferGeometry {
+  const g = standingBronze(2), k = new Kit().put(g.toNonIndexed(), 0xe4dfd1, [0, 0.06, 0]);
+  g.dispose();
+  return k.box(0.5, 0.06, 0.46, 0xdcd7c9, [0, 0.03, 0]).done();
+}
+/** a glazed vase painted in blue on white, two handles (Maurice Denis's ceramics in the hall; the drawing on them is ours) */
+export function denisVaseGeometry(): THREE.BufferGeometry {
+  const k = new Kit(), W = 0xe6e2d6, B = 0x3c5078;
+  k.lathe([[0.001, 0], [0.13, 0], [0.13, 0.03]], B, [0, 0, 0], 0, 28).lathe([[0.1, 0.03], [0.12, 0.06], [0.2, 0.17], [0.225, 0.27], [0.215, 0.35]], W, [0, 0, 0], 0, 28);
+  k.lathe([[0.217, 0.35], [0.2, 0.4], [0.17, 0.44]], B, [0, 0, 0], 0, 28).lathe([[0.17, 0.44], [0.12, 0.48], [0.1, 0.52], [0.105, 0.56], [0.14, 0.6], [0.13, 0.6], [0.09, 0.55]], W, [0, 0, 0], 0, 28);
+  /* a round of a garland on two sides, the handles from the neck to the shoulder */
+  for (const s of [-1, 1]) {
+    k.ring(0.085, 0.011, B, [0, 0.25, s * 0.217], [s * -0.12, 0, 0]);
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; k.put(new THREE.SphereGeometry(0.017, 6, 4), 0x6a7ea6, [0.085 * Math.cos(a), 0.25 + 0.085 * Math.sin(a), s * 0.22]); }
+    k.ring(0.065, 0.014, B, [s * 0.16, 0.5, 0], [0, 0, 0]);
+  }
+  return k.done();
+}
 
 export function pianoGeometry(): THREE.BufferGeometry {
   const k = new Kit(), B = 0x15120f, L = 2.1;

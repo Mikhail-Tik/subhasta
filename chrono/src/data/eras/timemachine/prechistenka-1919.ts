@@ -7,7 +7,8 @@
 
    План: набросок Терновца «План развески верхнего этажа», 1923 год (Терновец, 1977, с. 124): улица, анфилада, зал Дени за ней, лестница с
    четырьмя колоннами. Метры сняты с него в предположении, что шаг окон фасада около трёх метров; фасад — по фотографии конца 1920-х
-   (там же, с. 110). Развеска зимы 1918/19 известна только по порядку залов; места картин наши.
+   (там же, с. 110). Зал Дени — по фотографии 1920-х годов (с. 113): двери в торцах, два яруса колонн, свод, шкафы с балясинами, бронзы на
+   высоких тумбах; там же видно, что «Амур» и «Остров» висят друг против друга у одного торца. Развеска зимы 1918/19 известна только по порядку залов; места картин наши.
 
    На стенах висят лишь те картины этого дома, для которых есть открытый снимок самой картины: две цветные фотографии музеев, куда их
    продали, и шесть чёрно-белых таблиц из изданий 1908—1920 годов. Остальных мы не рисуем: они названы в `gaps`.
@@ -32,7 +33,7 @@ const once = (text: string, basis: string, ...provenance: Provenance[]): Sourced
 const ours = (text: string, basis: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'reconstruction', basis });
 
 /* ———— the house: x east along the street, z south towards it; the street front stands at z = 0…0.6 ———— */
-const F1 = 0.6, F2 = 5.0, H1 = 3.9, H2 = 4.5, HD = 5.6, FW = 0.6, X0 = -19.2, X1 = 18.9, ZB = -19.2;
+const F1 = 0.6, F2 = 5.0, H1 = 3.9, H2 = 4.5, HD = 9.3, FW = 0.6, X0 = -19.2, X1 = 18.9, ZB = -19.2;
 /** the walls between the rooms, their axes (Ternovets's plan) */
 const W1 = -8.4, W2 = -3.55, W3 = 5.5, W4 = 9.5, W5 = 14.3, ZW = -5.35, DX0 = -5.35, DX1 = 6.95, DZ = -12.05;
 const UP = [-17.65, -15.45, -12.2, -9.5, -6.0, -2.3, 0.95, 4.2, 7.5, 10.75, 13.2, 16.6];   // the windows of the upper storey
@@ -97,7 +98,7 @@ function front(winter: boolean): FabricPart[] {
 
 const DD: Hole = [0.3, 2.0, F2, F2 + 2.75];                 // the door from the enfilade to Denis's hall
 const EN: Hole = [-1.9, -0.75, F2, F2 + 2.65];               // the doors of the enfilade stand in one line along the windows
-const DH: Hole = [-9.05, -7.5, F2, F2 + 2.75];               // the hall's west door, to the passage
+const DH: Hole = [-9.48, -7.94, F2, F2 + 2.8];                // the hall's end doors, in the middle of the short walls
 function upper(): FabricPart[] {
   const out: FabricPart[] = [];
   /* floors and ceilings: the enfilade's parquet, coved white ceilings without the stucco taken down in 1905 */
@@ -119,31 +120,85 @@ function upper(): FabricPart[] {
   return out;
 }
 
-/* the concert hall with Maurice Denis's panels; the light from a lantern in the roof is ours: the plan shows no windows here */
-const PW = 2.73, PH = 3.96, PAN = [-2.95, 0.8, 4.55];
+/* The concert hall with Maurice Denis's panels, after a photograph of the 1920s (Ternovets, 1977, p. 113), looking at one end of the hall:
+   a door in the middle of the short wall between two orders of columns, a picture over it, a heavy entablature all round, plaster women
+   on the columns under a vault with lunettes, low cabinets with balusters along the long walls, glazed vases of Denis's on them, Maillol's
+   bronzes on tall white blocks, a chequered parquet, white chairs. Metres by the door leaf (2.85) and the hall's width on the plan. */
+const PW = 2.73, PH = 3.96, PAN = [-3.2, 0.8, 4.8], PY = 1.68;                   // the panels: their width, height, axes, foot
+const HK = 5.78, HV = 6.85;                                                       // the entablature's foot and top
+const LAMP_V = [-2.95, 0.8, 4.55];                                                // the lunette windows over the street side's cornice
+const cabinets = (): [x0: number, x1: number, z: number, s: number][] => [[DX0 + 1.25, DX1 - 1.25, DZ, 1], [DX0 + 1.25, DD[0] - 0.4, ZW - 0.19, -1], [DD[1] + 0.4, DX1 - 1.25, ZW - 0.19, -1]];
 function hall(): FabricPart[] {
   const out: FabricPart[] = [];
-  const cz = (ZW + DZ) / 2, cx = (DX0 + DX1) / 2, W = DX1 - DX0, D = ZW - DZ, y1 = F2 + HD, G = 0xb9b3a4;
+  const zs = ZW - 0.19, cz = (zs + DZ) / 2, cx = (DX0 + DX1) / 2, W = DX1 - DX0, D = zs - DZ, G = 0xd9d4c6, LT = 0xe9e5da, y1 = F2 + HD;
   out.push(...wall(DX0 - 0.3, DX1 + 0.3, DZ - 0.15, 0.3, F2, y1, [], 'plaster', G), ...wall(DZ, ZW - 0.15, DX0 - 0.15, 0.3, F2, y1, [DH], 'plaster', G, true), ...wall(DZ, ZW - 0.15, DX1 + 0.15, 0.3, F2, y1, [], 'plaster', G, true));
   out.push(...wall(DX0, DX1, ZW - 0.17, 0.04, F2, y1, [DD], 'plaster', G));
-  /* the ceiling round the lantern, its glass and bars */
-  const lx = 3.6, lz = 1.5;
-  for (const s of [-1, 1]) out.push(box(cx + s * (W / 2 + lx) / 2, y1, cz, W / 2 - lx, 0.3, D, 'plaster', CEIL), box(cx, y1, cz + s * (D / 2 + lz) / 2, 2 * lx, 0.3, D / 2 - lz, 'plaster', CEIL), box(cx + s * lx, y1 + 0.3, cz, 0.1, 0.6, 2 * lz, 'plaster', CEIL), box(cx, y1 + 0.3, cz + s * lz, 2 * lx, 0.6, 0.1, 'plaster', CEIL));
-  out.push(box(cx, y1 + 0.85, cz, 2 * lx, 0.04, 2 * lz, 'glass', undefined, 0.3));
-  for (let i = -3; i <= 3; i++) out.push(box(cx + i * 1.03, y1 + 0.8, cz, 0.06, 0.08, 2 * lz, 'iron', 0xd6d2c6));
-  /* a low panelling under the pictures, the pilaster strips between them, a rose-grey frieze */
-  const low = (x0: number, x1: number, z: number, s: number) => out.push(box((x0 + x1) / 2, F2, z + s * 0.03, x1 - x0, 0.82, 0.06, 'timber', 0xd8d2c2), box((x0 + x1) / 2, F2 + 0.82, z + s * 0.05, x1 - x0, 0.06, 0.12, 'timber', 0xe2dccb));
-  low(DX0, DX1, DZ, 1); low(DX0, DD[0] - 0.15, ZW - 0.19, -1); low(DD[1] + 0.15, DX1, ZW - 0.19, -1);
-  for (const [x, s] of [[DX0, 1], [DX1, -1]] as const) for (const [a, b] of x === DX0 ? [[DZ, DH[0] - 0.15], [DH[1] + 0.15, ZW - 0.19]] as const : [[DZ, ZW - 0.19]] as const) out.push(box(x + s * 0.03, F2, (a + b) / 2, 0.06, 0.82, b - a, 'timber', 0xd8d2c2), box(x + s * 0.05, F2 + 0.82, (a + b) / 2, 0.12, 0.06, b - a, 'timber', 0xe2dccb));
-  out.push(box(cx, F2 + HD - 0.34, DZ + 0.02, W, 0.34, 0.04, 'plaster', 0xcfb8ae), box(cx, F2 + HD - 0.34, ZW - 0.21, W, 0.34, 0.04, 'plaster', 0xcfb8ae));
-  for (const z of [DH[0] - 0.07, DH[1] + 0.07]) out.push(box(DX0 - 0.15, F2, z, 0.4, DH[3] - F2 + 0.12, 0.14, 'oak', OAK));
-  out.push(box(DX0 - 0.15, DH[3], (DH[0] + DH[1]) / 2, 0.42, 0.16, DH[1] - DH[0] + 0.32, 'oak', OAK), box(DX0 - 0.2, F2, (DH[0] + DH[1]) / 2, 0.06, DH[3] - F2, DH[1] - DH[0], 'oak', 0x6a4a30));
-  /* the two panels with no open photograph: their places on the end wall and by the door, in the tone the critics name, no figures drawn */
-  out.push(box(DX1 - 0.03, F2 + 0.95, cz, 0.05, PH, PW, 'paper', 0xc9a79c), box(DX1 - 0.02, F2 + 0.9, cz, 0.05, PH + 0.1, PW + 0.1, 'timber', 0xd9d3c2));
-  out.push(box(4.6, F2 + 0.95, ZW - 0.21, PW, PH, 0.05, 'paper', 0x8a7c92), box(4.6, F2 + 0.9, ZW - 0.2, PW + 0.1, PH + 0.1, 0.05, 'timber', 0xd9d3c2));
+  /* the parquet in lozenges, light on dark */
+  const q = 0.62;
+  for (let i = 0; (i + 0.5) * q < W - 0.1; i++) for (let j = 0; (j + 0.5) * q < D - 0.1; j++) out.push(box(DX0 + (i + 0.5) * q, F2, DZ + (j + 0.5) * q, q * 0.7, 0.004, q * 0.7, 'parquet', 0xb48a58, undefined, 45));
+  /* the entablature: architrave, frieze, cornice in three steps, round the four walls */
+  const round = (y: number, h: number, d: number, tint: number) => { for (const [z, k] of [[DZ, 1], [zs, -1]] as const) out.push(box(cx, F2 + y, z + (k * d) / 2, W, h, d, 'plaster', tint)); for (const [x, k] of [[DX0, 1], [DX1, -1]] as const) out.push(box(x + (k * d) / 2, F2 + y, cz, d, h, D - 2 * d, 'plaster', tint)); };
+  round(HK, 0.26, 0.1, LT); round(HK + 0.26, 0.4, 0.05, G); round(HK + 0.66, 0.1, 0.16, LT); round(HK + 0.76, 0.12, 0.28, LT); round(HK + 0.88, 0.19, 0.42, LT);
+  /* over it the vault: a flat crown with ribs, a cove on each long side in four planks */
+  const zc = 1.75, yc = HD - 0.02, foot = 8.05, half = D / 2;
+  out.push(box(cx, F2 + yc, cz, W, 0.2, 2 * zc + 0.1, 'plaster', CEIL));
+  for (const k of [-1, 1]) for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * (Math.PI / 2), b = ((i + 1) / 4) * (Math.PI / 2), z = (t: number) => zc + (half - zc) * Math.cos(t), y = (t: number) => foot + (yc - foot) * Math.sin(t);
+    const dz = z(a) - z(b), dy = y(b) - y(a), len = Math.hypot(dz, dy);
+    out.push({ kind: 'box', at: [r2(cx), r2(F2 + (y(a) + y(b)) / 2), r2(cz + (k * (z(a) + z(b))) / 2)], size: [r2(len + 0.04), 0.06, r2(W)], material: 'plaster', tint: CEIL, turn: 90, roll: r2(((k > 0 ? 1 : -1) * Math.atan2(dy, dz) * 180) / Math.PI) });
+  }
+  for (const x of [DX0 + 2.0, -1.1, 2.7, DX1 - 2.0]) out.push(box(x, F2 + yc - 0.07, cz, 0.34, 0.08, 2 * zc, 'plaster', LT));
+  /* lunettes: on the street side three windows over the enfilade's roof, blind ones opposite and at the ends */
+  const arch = (x: number, y: number, z: number, r: number, along: boolean, lit: boolean) => {
+    const s = along ? (z > cz ? -1 : 1) : x > cx ? -1 : 1;
+    const half = (w: number, t: number, material: FabricPart['material'], tint?: number, glow?: number): FabricPart => ({ kind: 'dome', at: [r2(x), r2(F2 + y), r2(z)], size: along ? [w, w / 2, t] : [t, w / 2, w], material, ...(tint !== undefined ? { tint } : {}), ...(glow ? { glow } : {}) });
+    out.push(half(2 * r + 0.4, 0.3, 'plaster', LT), half(2 * r + 0.12, 0.38, 'plaster', G), lit ? half(2 * r, 0.44, 'glass', undefined, 0.35) : half(2 * r, 0.44, 'plaster', CEIL));
+    if (lit) for (const i of [-1, 0, 1]) out.push(box(x + i * r * 0.5, F2 + y, z + s * 0.2, 0.05, r * (i ? 0.84 : 0.98), 0.05, 'timber', 0xe2dccb));
+  };
+  for (const x of LAMP_V) { arch(x, HV + 0.12, zs, 1.0, true, true); arch(x, HV + 0.12, DZ, 1.0, true, false); }
+  for (const x of [DX0, DX1]) arch(x, HV + 0.38, cz, 1.28, false, false);
+  /* the ends of the hall: the door, two orders of columns, a picture over the door in the tone of the panels (its drawing is not shown) */
+  for (const [x, k] of [[DX0, 1], [DX1, -1]] as const) {
+    const zd = (DH[0] + DH[1]) / 2;
+    for (const s of [-1, 1]) {
+      const z = zd + s * 1.84;
+      out.push(box(x + k * 0.16, F2, z, 0.32, 0.5, 0.56, 'plaster', G), box(x + k * 0.12, F2 + 0.5, z, 0.24, 2.85, 0.44, 'plaster', LT), box(x + k * 0.2, F2 + 3.35, z, 0.42, 0.24, 0.66, 'plaster', LT));
+      out.push({ kind: 'column', at: [r2(x + k * 0.24), F2 + 3.59, r2(z)], size: [0.34, HK - 3.59, 0.34], material: 'plaster', tint: LT, order: 'corinthian' });
+      out.push(box(x + k * 0.26, F2 + HK, z, 0.52, HV - HK + 0.1, 0.62, 'plaster', LT), box(x + k * 0.33, F2 + HV - 0.04, z, 0.68, 0.16, 0.86, 'plaster', LT), box(x + k * 0.26, F2 + HV + 0.12, z, 0.5, 0.42, 0.5, 'plaster', LT));
+      for (const e of [1.22, 2.62]) out.push(box(x + k * 0.02, F2 + 1.05, zd + s * e, 0.04, 4.4, 0.05, 'plaster', LT));
+    }
+    out.push(box(x + k * 0.12, F2 + 3.35, zd, 0.24, 0.14, 3.1, 'plaster', LT), box(x + k * 0.07, F2 + 3.1, zd, 0.14, 0.25, 3.1, 'plaster', G));
+    out.push(box(x + k * 0.05, F2 + 3.62, zd, 0.1, 2.0, 2.86, 'plaster', LT), box(x + k * 0.06, F2 + 3.73, zd, 0.11, 1.78, 2.62, 'timber', 0x4a4038), box(x + k * 0.065, F2 + 3.78, zd, 0.115, 1.68, 2.52, 'paper', 0x979095));
+    /* white leaves, shut; the case */
+    for (const s of [-1, 1]) { out.push(box(x + k * 0.05, F2, zd + s * 0.86, 0.2, 2.9, 0.18, 'timber', 0xe6e1d3), box(x + k * 0.03, F2, zd + s * 0.385, 0.08, 2.8, 0.74, 'timber', 0xe2ddcf)); for (const [y, h] of [[0.18, 0.7], [1.0, 1.05], [2.15, 0.5]] as const) out.push(box(x + k * 0.075, F2 + y, zd + s * 0.385, 0.012, h, 0.5, 'timber', 0xd2ccbc)); }
+    out.push(box(x + k * 0.06, F2 + 2.82, zd, 0.24, 0.16, 1.96, 'timber', 0xe6e1d3), box(x + k * 0.1, F2 + 1.05, zd + 0.07, 0.05, 0.04, 0.1, 'iron', 0xb08a42));
+    /* six chairs by the door, white, with dark seats */
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
+      const z = zd + s * (1.3 + i * 0.56), X = (d: number) => x + k * (0.5 + d);
+      if (i === 1) continue;                                                     // the column's foot stands here
+      out.push(box(X(0.1), F2 + 0.42, z, 0.42, 0.05, 0.44, 'cloth', 0x3a3a34), box(X(0.1), F2 + 0.37, z, 0.42, 0.05, 0.44, 'timber', 0xe4dfd0), box(X(-0.1), F2 + 0.86, z, 0.035, 0.08, 0.42, 'timber', 0xe4dfd0));
+      for (const c of [-0.19, 0.19]) out.push(box(X(-0.1), F2, z + c, 0.035, 0.94, 0.035, 'timber', 0xe4dfd0), box(X(0.29), F2, z + c, 0.035, 0.42, 0.035, 'timber', 0xe4dfd0));
+      for (const c of [-0.07, 0.07]) out.push(box(X(-0.1), F2 + 0.47, z + c, 0.02, 0.4, 0.05, 'timber', 0xe4dfd0));
+    }
+  }
+  /* the door to the enfilade: a white case on the hall's side */
+  for (const [a, w] of [[DD[0] - 0.12, 0.24], [DD[1] + 0.12, 0.24]] as const) out.push(box(a, F2, ZW - 0.23, w, 3.0, 0.1, 'timber', 0xe6e1d3));
+  out.push(box((DD[0] + DD[1]) / 2, F2 + 2.74, ZW - 0.23, DD[1] - DD[0] + 0.48, 0.28, 0.1, 'timber', 0xe6e1d3), box((DD[0] + DD[1]) / 2, F2 + 3.02, ZW - 0.26, DD[1] - DD[0] + 0.7, 0.08, 0.18, 'timber', 0xe6e1d3));
+  /* the low cabinets along the long walls: white frames, dark insets with balusters, a dark shelf */
+  for (const [x0, x1, z, s] of cabinets()) {
+    const w = x1 - x0, n = Math.max(1, Math.round(w / 1.55)), step = w / n, face = z + s * 0.5;
+    out.push(box((x0 + x1) / 2, F2, z + s * 0.24, w, 0.98, 0.46, 'timber', 0x3a3630), box((x0 + x1) / 2, F2 + 0.98, z + s * 0.27, w + 0.08, 0.06, 0.6, 'marble', 0x4e4a46), box((x0 + x1) / 2, F2, face, w, 0.12, 0.06, 'timber', 0xe2ddcf), box((x0 + x1) / 2, F2 + 0.86, face, w, 0.12, 0.06, 'timber', 0xe2ddcf));
+    for (let i = 0; i <= n; i++) out.push(box(x0 + i * step, F2, face, 0.16, 0.98, 0.09, 'timber', 0xe2ddcf));
+    for (let i = 0; i < n; i++) for (let j = 1; j < 6; j++) out.push({ kind: 'cylinder', at: [r2(x0 + (i + j / 6) * step), F2 + 0.12, r2(face)], size: [j % 2 ? 0.05 : 0.1, 0.74, j % 2 ? 0.05 : 0.1], material: 'timber', tint: 0xe2ddcf });
+  }
+  /* the frames of the five panels; the two with no open photograph: a field in the tone the critics name, no figures drawn */
+  const field = (x: number, z: number, s: number, tint: number) => out.push(box(x, F2 + PY, z + s * 0.03, PW, PH, 0.05, 'paper', tint));
+  const frame = (x: number, z: number, s: number) => { for (const k of [-1, 1]) out.push(box(x + k * (PW / 2 + 0.11), F2 + PY - 0.14, z + s * 0.05, 0.2, PH + 0.26, 0.1, 'plaster', LT)); out.push(box(x, F2 + PY - 0.16, z + s * 0.07, PW + 0.5, 0.14, 0.14, 'plaster', LT), box(x, F2 + PY + PH + 0.01, z + s * 0.05, PW + 0.02, 0.1, 0.1, 'plaster', LT)); };
+  for (const x of PAN) frame(x, DZ, 1);
+  for (const x of [PAN[0]!, PAN[2]!]) frame(x, zs, -1);
+  field(PAN[1]!, DZ, 1, 0x8f8b90); field(PAN[2]!, zs, -1, 0xa79c94);
   return out;
 }
-
 /* the landing of the grand stair: four columns, the flight going down away from the street, Bonnard's three panels over it */
 const SZ0 = -13.2, SZ1 = -6.6, SX0 = -13.6;
 function stairs(): FabricPart[] {
@@ -198,6 +253,18 @@ const backs = (): FabricPart[] => BACKS.flatMap(([x, w, h], i) => {
   return [box(x, F2 + 0.005, z, w, h, 0.012, 'cloth', 0xb3a585), ...[-1, 1].flatMap((s) => [box(x + s * (w / 2 - 0.03), F2, z + 0.02, 0.06, h, 0.025, 'timber', 0x9c7c52), box(x, s > 0 ? F2 + h - 0.06 : F2 + 0.001, z + 0.021, w, 0.06, 0.025, 'timber', 0x94744c)]), box(x, F2, z + 0.02, 0.05, h, 0.02, 'timber', 0x94744c), box(x + w * 0.2, F2 + h * 0.62, z + 0.034, 0.12, 0.08, 0.003, 'paper', 0xd8ccac)];
 });
 
+/* where other pictures hung: a square of the wall's cloth that has kept its colour, two bare cords from the rail (ours: the list of the five
+   hundred is known, their places that winter are not) */
+type Trace = readonly [w: number, h: number, mid: number];
+const NORTH: readonly (readonly [x: number, ...Trace])[] = [[-7.6, 0.8, 0.62, 1.66], [-4.5, 0.74, 0.92, 1.68], [-2.85, 0.92, 0.7, 1.62], [-0.55, 0.62, 0.8, 1.64], [6.2, 0.9, 0.72, 1.66], [7.5, 0.72, 0.94, 1.7], [8.75, 0.8, 0.64, 1.66], [10.4, 0.7, 0.9, 1.66], [13.2, 0.92, 0.74, 1.62]];
+const SIDES: readonly (readonly [x: number, z: number, s: 1 | -1, ...Trace])[] = [[W2, -3.6, -1, 0.8, 1.0, 1.7], [W2, -3.5, 1, 1.0, 0.8, 1.66], [W3, -3.55, -1, 0.92, 0.73, 1.64], [W3, -3.6, 1, 0.74, 0.92, 1.68], [W4, -3.6, -1, 1.0, 0.82, 1.66], [W4, -3.5, 1, 0.66, 0.82, 1.66], [W1, -3.4, 1, 0.9, 1.16, 1.74], [W5, -1.35, -1, 0.74, 0.92, 1.66]];
+const traces = (): FabricPart[] => {
+  const out: FabricPart[] = [], KEPT = 0xb4b09c, CORD = 0x6a6454, top = F2 + H2 - 0.55;
+  const cords = (x: number, y: number, z: number, d: number, along: boolean) => { for (const k of [-1, 1]) out.push(box(along ? x + k * d : x, y, along ? z : z + k * d, 0.006, top - y, 0.006, 'cloth', CORD)); };
+  for (const [x, w, h, mid] of NORTH) { const y = F2 + mid - h / 2; out.push(box(x, y, ZW + 0.153, w, h, 0.006, 'cloth', KEPT)); cords(x, y + h * 0.8, ZW + 0.165, w * 0.3, true); }
+  for (const [x, z, s, w, h, mid] of SIDES) { const y = F2 + mid - h / 2; out.push(box(x + s * 0.153, y, z, 0.006, h, w, 'cloth', KEPT)); cords(x + s * 0.165, y + h * 0.8, z, w * 0.3, false); }
+  return out;
+};
 const TBL: [number, number] = [7.5, -3.1];
 const furniture = (): FabricPart[] => [
   box(TBL[0], F2 + 0.74, TBL[1], 1.5, 0.05, 0.8, 'oak', 0x6a4a2e), box(TBL[0], F2 + 0.62, TBL[1], 1.36, 0.12, 0.66, 'oak', 0x5a3e26), ...[-0.66, 0.66].flatMap((a) => [-0.31, 0.31].map((b) => box(TBL[0] + a, F2, TBL[1] + b, 0.07, 0.74, 0.07, 'oak', 0x5a3e26))),
@@ -217,12 +284,16 @@ const street = (winter: boolean): FabricPart[] => [
 ];
 
 const clutter = (): Scatter[] => [
-  { kind: 'bronze-garland', at: [[DX0 + 0.75, DZ + 0.75, -135, F2]], note: once('По углам зала четыре большие бронзовые фигуры Аристида Майоля: «Помона», «Флора», «Женская фигура», «Женщина и цветы».', 'Имена и место — Терновец (с. 111); позы здесь условные, по типу его фигур, ни одна статуя не скопирована.', at('ternovets1977', 'с. 111')) },
-  { kind: 'bronze-apples', at: [[DX1 - 0.75, DZ + 0.75, 135, F2]], note: once('«Помона» с яблоками.', 'Поза условная.', at('ternovets1977', 'с. 111')) },
-  { kind: 'bronze-still', at: [[DX0 + 0.75, ZW - 0.95, -45, F2]], note: once('Третья фигура.', 'Поза условная.', at('ternovets1977', 'с. 111')) },
-  { kind: 'bronze-raised', at: [[DX1 - 0.75, ZW - 0.95, 45, F2]], note: once('Четвёртая фигура.', 'Поза условная.', at('ternovets1977', 'с. 111')) },
+  { kind: 'bronze-garland', at: [[DX0 + 0.72, DZ + 0.72, -135, F2]], note: once('По углам зала четыре большие бронзовые фигуры Аристида Майоля: «Помона», «Флора», «Женская фигура», «Женщина и цветы».', 'Имена и место — Терновец (с. 111); позы здесь условные, по типу его фигур, ни одна статуя не скопирована.', at('ternovets1977', 'с. 111')) },
+  { kind: 'bronze-apples', at: [[DX1 - 0.72, DZ + 0.72, 135, F2]], note: once('«Помона» с яблоками.', 'Поза условная.', at('ternovets1977', 'с. 111')) },
+  { kind: 'bronze-still', at: [[DX0 + 0.72, ZW - 0.91, -45, F2]], note: once('Третья фигура.', 'Поза условная.', at('ternovets1977', 'с. 111')) },
+  { kind: 'bronze-raised', at: [[DX1 - 0.72, ZW - 0.91, 45, F2]], note: once('Четвёртая фигура.', 'Поза условная.', at('ternovets1977', 'с. 111')) },
+  { kind: 'caryatid', at: [[DX0, 1], [DX1, -1]].flatMap(([x, k]) => [-1, 1].map((s): [number, number, number, number] => [r2(x! + k! * 0.27), r2((DH[0] + DH[1]) / 2 + s * 1.84), k! > 0 ? -90 : 90, r2(F2 + HV + 0.54)])), scale: 1.06,
+    note: yes('Гипсовые женские фигуры на колоннах у торцевых дверей.', at('ternovets1977', 'с. 113, фотография зала')) },
+  { kind: 'vase-denis', scale: 0.82, at: [[-1.2, DZ + 0.28, 20, F2 + 1.04], [2.8, DZ + 0.28, -30, F2 + 1.04], [2.85, ZW - 0.47, 160, F2 + 1.04], [-0.8, ZW - 0.47, 200, F2 + 1.04]],
+    note: once('Расписные вазы самого Дени стоят на низких шкафах вдоль стен.', 'На фотографии видны две; роспись условная.', at('ternovets1977', 'с. 113, фотография зала')) },
   { kind: 'piano', at: [[4.6, -9.6, 60, F2]], note: ours('Рояль: зал был концертным.', 'Инструмента источник не называет.', at('ternovets1977', 'с. 109')) },
-  { kind: 'chair', at: [[3.2, -10.42, -120, F2], ...[-3.6, -2.8, -2.0].map((x): [number, number, number, number] => [x, -8.4, 14 * hash1(x) - 7, F2]), [TBL[0], TBL[1] - 0.72, 180, F2], [-7.7, -4.2, 200, F2], [13.6, -0.9, 40, F2], [-9.3, -4.0, 90, F2]], note: ours('Венские стулья смотрителей.', 'Обстановка залов не описана.') },
+  { kind: 'chair', at: [[3.2, -10.42, -120, F2], [TBL[0], TBL[1] - 0.72, 180, F2], [-7.7, -4.2, 200, F2], [13.6, -0.9, 40, F2], [-9.3, -4.0, 90, F2]], note: ours('Венские стулья смотрителей.', 'Обстановка залов не описана.') },
   { kind: 'lantern', at: [[-15.5, 4.6, 0], [3, 4.6, 0], [18, 4.6, 0], [-6, 14.6, 180], [12, 14.6, 180]], note: ours('Фонари улицы.', 'Вид фонарей этого места в 1919 году не найден.') },
 ];
 
@@ -234,29 +305,29 @@ const back = ZW + 0.155;
 const PICTURES: RoomItem[] = [
   hang('samari', 'Ренуар. Актриса Жанна Самари', samary, [1.02, 1.73], 0x777777, 'anfilada', -6.05, back, 180, 1.75, 'gilt', ['art', 'society'],
     yes('Бальное платье и дерзкий для 1879 года портрет в рост. Картина долго ходила по рукам, пока её не купил Морозов, и дорого.', at('meier1912', 'табл. «Mlle Samary», подпись и сноска'), at('guide1926', 'с. 47')),
-    yes('Чёрно-белая: это таблица из книги Мейер-Грефе 1912 года с подписью «Collection Morosoff, Moscou». Открытого цветного снимка нет.', at('meier1912', 'табл. «Mlle Samary»'))),
+    yes('Чёрно-белая: это таблица из книги Мейер-Грефе 1912 года с подписью «Collection Morosoff, Moscou». Открытого цветного снимка мы не нашли.', at('meier1912', 'табл. «Mlle Samary»'))),
   hang('sezann', 'Сезанн. Мадам Сезанн в оранжерее', cezanne, [0.73, 0.921], 0x645e4b, 'anfilada', -1.7, back, 180, EYE, 'gilt', ['art', 'science'],
     yes('Лицо, руки, платье собраны из простых объёмов. Через четырнадцать лет картину продадут за границу, и она уедет из этого дома навсегда.', at('guide1926', 'с. 48'), at('met-cezanne', 'запись 61.101.2', 'S')),
     yes('В цвете здесь только две картины. Обе советское государство продало в 1933 году, и музеи США открыли их снимки для всех.', at('met-cezanne', 'запись 61.101.2, Open Access', 'S'), at('yale-nightcafe', 'запись 1961.18.34', 'S'))),
   hang('kurilshchik', 'Сезанн. Курильщик', fumeur, [0.72, 0.91], 0x575757, 'anfilada', 3.0, back, 180, EYE, 'gilt', ['art', 'society'],
     yes('Человек с трубкой подпёр голову рукой и никуда не спешит. Морозов купил холст у парижского торговца Воллара.', at('ternovets1977', 'с. 111'), at('meier1918', 'с. 197, табл.')),
-    yes('Терновец считал Сезанна любимым мастером хозяина дома. Чтобы изучить Сезанна, писал он, «неизбежным станет посещение Морозовской коллекции».', at('ternovets1977', 'с. 109, 111'))),
+    yes('Чтобы изучить Сезанна, писал Терновец, «неизбежным станет посещение Морозовской коллекции». Снимок чёрно-белый, из книги 1918 года.', at('ternovets1977', 'с. 109, 111'))),
   hang('viktoriya', 'Сезанн. Гора Святой Виктории', victoire, [0.73, 0.57], 0x909090, 'anfilada', 4.5, back, 180, EYE, 'gilt', ['art', 'science'],
     yes('Гора под Эксом, которую Сезанн писал снова и снова. Из окна анфилады в это утро видно совсем другое: снег Пречистенки.', at('meier1918', 'с. 141, табл.'), at('ternovets1977', 'с. 111')),
-    yes('Снимок из книги Юлиуса Мейер-Грефе «Сезанн и его круг», Мюнхен, 1918: подпись «Sammlung Morosoff, Moskau».', at('meier1918', 'с. 141'))),
+    yes('Чёрно-белый снимок из книги Мейер-Грефе «Сезанн и его круг», 1918: «Sammlung Morosoff, Moskau». Цветного открытого не нашли.', at('meier1918', 'с. 141'))),
   hang('kafe', 'Ван Гог. Ночное кафе', cafe, [0.921, 0.724], 0x7a6332, 'anfilada', 11.9, back, 180, EYE, 'gilt', ['art', 'society', 'history'],
     once('«Место, где можно совершить преступление», — объяснял Ван Гог эти цвета. Морозов купил холст в Москве в 1908 году за 3 000 рублей.', 'Мысль Ван Гога пересказывает путеводитель; сумму называет только хроника виртуального музея.', at('guide1926', 'с. 49'), at('newestmuseum', 'хроника 1908 г.', 'S')),
     once('3 000 рублей — это 22 года работы на прядильне: в среднем там получали 133 рубля в год.', 'Заработок — по сборнику 1890 года, деление наше; между цифрами восемнадцать лет.', at('borisov1890', 'с. 19'), at('newestmuseum', 'хроника 1908 г.', 'S'))),
   hang('krug-zaklyuchennyh', 'Ван Гог. Прогулка заключённых', prison, [0.64, 0.8], 0x696969, 'anfilada', r2(W5 - 0.155), -3.3, 90, EYE, 'gilt', ['art', 'society'],
     yes('Тюремный двор без неба: люди идут по кругу. Морозов выбрал картину в Париже вместе с художником Серовым.', at('ternovets1977', 'с. 111'), at('guide1926', 'с. 48')),
-    yes('Ван Гог писал её с гравюры Доре. Вспомните Волкова: ткача с фабрики Тимофея Морозова сняли в арестантском халате.', at('guide1926', 'с. 48'), at('barricades1927', 'с. 10'))),
-  hang('psyche-1', 'Дени. Амур видит Психею', denisAmour, [PW, 3.96], 0x9a9a9a, 'deni', PAN[0]!, DZ + 0.005, 180, 0.95 + PH / 2, 'panel', ['art', 'history'],
+    yes('Ван Гог писал её с гравюры Доре. Снимок чёрно-белый, из книги 1920 года: открытого цветного мы не нашли, а раскрашивать не стали.', at('guide1926', 'с. 48'), at('meier1920', 'с. 512, табл.'))),
+  hang('psyche-1', 'Дени. Амур видит Психею', denisAmour, [PW, 3.96], 0x9a9a9a, 'deni', PAN[0]!, ZW - 0.195, 0, PY + PH / 2, 'panel', ['art', 'history'],
     yes('Морозов заказал Морису Дени целый зал. Художник выбрал сказку Апулея и поставил одно условие: полная свобода.', at('ternovets1977', 'с. 109'), at('gazette1908', 'с. 403, табл.')),
     yes('Снимок чёрно-белый, но цвет описан: вода из кармина, лазури и шафрана, горы зелёные, вечер розовый.', at('artdeco1908', 'с. 159'))),
-  hang('psyche-2', 'Дени. Зефир уносит Психею на остров', denisIle, [PW, 3.96], 0xb1b1b1, 'deni', PAN[1]!, DZ + 0.005, 180, 0.95 + PH / 2, 'panel', ['art', 'history'],
+  hang('psyche-2', 'Дени. Зефир уносит Психею на остров', denisIle, [PW, 3.96], 0xb1b1b1, 'deni', PAN[0]!, DZ + 0.005, 180, PY + PH / 2, 'panel', ['art', 'history'],
     yes('Остров настоящий: Дени уехал на озеро Лаго-Маджоре, чтобы вписать сказку в итальянский пейзаж.', at('ternovets1977', 'с. 110'), at('artdeco1908', 'с. 159—160')),
     yes('В январе 1909 года Дени приехал в Москву, увидел свои панно на этих стенах и стал приглушать краски: в зале они кричали.', at('ternovets1977', 'с. 110—111'))),
-  hang('psyche-4', 'Дени. Испытания Психеи', denisEpreuves, [PW, 3.96], 0x9b9b9b, 'deni', PAN[2]!, DZ + 0.005, 180, 0.95 + PH / 2, 'panel', ['art'],
+  hang('psyche-4', 'Дени. Испытания Психеи', denisEpreuves, [PW, 3.96], 0x9b9b9b, 'deni', PAN[2]!, DZ + 0.005, 180, PY + PH / 2, 'panel', ['art'],
     yes('Аллея кипарисов — сад Джусти в Вероне. Психея открыла запретный ларец и уснула; Амур прилетел её разбудить.', at('artdeco1908', 'с. 161—162')),
     yes('В 1923 году перевесили весь музей, ни одна картина не осталась на старом месте, кроме крупных панно, «связанных со стенами».', at('ternovets1977', 'с. 124'))),
 ];
@@ -278,7 +349,7 @@ const BRONZA: RoomItem = { id: 'klyuch', name: 'Ключ от кладовой',
 
 const SOURCES: RoomScene['sources'] = [
   { id: 'ternovets1977', sourceType: 'archival_doc', host: 'facsimile', authorOrInstitution: 'Б. Н. Терновец', title: 'Письма. Дневники. Статьи. М.: Советский художник, 1977', year: 1977, url: 'https://archive.org/details/1977_20220804',
-    note: 'Хранитель музея в этом доме: дневник 1919 года и статьи 1920-х. С. 110 (фасад), 122—124 (зима 1918/19, июнь 1919, план верхнего этажа) сверены по изображениям страниц, с. 109—111 — по распознанному тексту.' },
+    note: 'Хранитель музея в этом доме: дневник 1919 года и статьи 1920-х. С. 110 (фасад), 113 (зал Дени), 122—124 (зима 1918/19, июнь 1919, план верхнего этажа) сверены по изображениям страниц, с. 109—111 — по распознанному тексту.' },
   { id: 'guide1926', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'Путеводитель', title: 'Музеи и достопримечательности Москвы. М., 1926', year: 1926, url: 'https://archive.org/details/muzei-i-dostoprimechatelnosti-moskvy', note: 'С. 46—52: Второе (Морозовское) отделение Музея нового западного искусства, по залам. Прочитано по распознанному тексту.' },
   { id: 'artdeco1908', sourceType: 'archival_doc', host: 'facsimile', authorOrInstitution: 'François Monod', title: '«L’Histoire de Psyché» de M. Maurice Denis // Art et Décoration, т. 24, Paris, 1908', year: 1908, url: 'https://archive.org/details/art-et-decoration-23-and-24', note: 'С. 159—162; две таблицы панно (с. 160, 161) показаны в сцене.' },
   { id: 'gazette1908', sourceType: 'archival_doc', host: 'facsimile', authorOrInstitution: 'Gazette des Beaux-Arts', title: 'Gazette des Beaux-Arts, т. 40, Paris, 1908', year: 1908, url: 'https://archive.org/details/gazette-des-beaux-arts_1908_40', note: 'С. 403: таблица первого панно, Осенний салон.' },
@@ -311,20 +382,21 @@ const house = (winter: boolean) => {
       blocks: [...wallSeg(W2), ...wallSeg(W3), ...wallSeg(W4), [TBL[0] - 0.8, TBL[0] + 0.8, TBL[1] - 1.0, TBL[1] + 0.45], ...[-1.9, 3.5].map((x): [number, number, number, number] => [x - 0.85, x + 0.85, -3.3, -2.6]), [-6.75, -5.25, -3.28, -2.62]],
       eye: [-0.9, F2 + 1.7, -1.2], aim: [2.6, F2 + 1.5, -5.2], fov: 64,
       doors: [{ to: 'lestnitsa', at: [W1 + 0.75, -1.32], label: 'На лестницу' }, { to: 'deni', at: [(DD[0] + DD[1]) / 2, ZW + 0.85], label: 'В зал Мориса Дени' }] },
-    { id: 'deni', name: 'Зал Мориса Дени', kind: 'interior', bounds: [DX0 + 0.4, DX1 - 0.4, DZ + 0.45, ZW - 0.6], ceiling: F2 + HD - 0.2, floor: F2,
-      blocks: [[DX0, DX0 + 1.15, DZ, DZ + 1.15], [DX1 - 1.15, DX1, DZ, DZ + 1.15], [DX0, DX0 + 1.15, ZW - 1.35, ZW], [DX1 - 1.15, DX1, ZW - 1.35, ZW], [2.9, 6.0, -10.75, -8.6], [-3.9, -1.7, -8.75, -8.05]],
-      eye: [-0.6, F2 + 1.7, -6.35], aim: [0.9, F2 + 2.35, -12], fov: 70,
+    { id: 'deni', name: 'Зал Мориса Дени', kind: 'interior', bounds: [DX0 + 0.95, DX1 - 0.95, DZ + 0.45, ZW - 0.6], ceiling: F2 + HD - 0.3, floor: F2,
+      blocks: [[DX0, DX0 + 1.15, DZ, DZ + 1.15], [DX1 - 1.15, DX1, DZ, DZ + 1.15], [DX0, DX0 + 1.15, ZW - 1.35, ZW], [DX1 - 1.15, DX1, ZW - 1.35, ZW], [2.9, 6.0, -10.75, -8.6], ...cabinets().map(([x0, x1, z, s]): [number, number, number, number] => [x0, x1, Math.min(z, z + s * 0.85), Math.max(z, z + s * 0.85)])],
+      eye: [2.35, F2 + 1.7, -7.5], aim: [-5.3, F2 + 3.2, -9.0], fov: 74,
       doors: [{ to: 'anfilada', at: [(DD[0] + DD[1]) / 2, ZW - 0.85], label: 'В анфиладу' }] },
   ];
-  const reconstructed = ['размеры в метрах: по плану без масштаба и шагу окон', 'место каждой картины', 'мебель, рояль, печь и койки', 'свет в зале Дени: фонарь в крыше', 'позы бронзовых фигур', 'дома напротив', 'лестница прямым маршем'];
-  return { spaces, fabric: { parts: [...street(winter), ...front(winter), ...upper(), ...hall(), ...stairs(), ...ground(), ...backs(), ...furniture()],
+  const reconstructed = ['размеры в метрах: по плану без масштаба и шагу окон', 'место каждой картины', 'мебель, рояль, печь и койки', 'окна под сводом зала Дени: их сторона', 'позы бронзовых фигур', 'дома напротив', 'пятна и шнуры на стенах там, где висели другие картины', 'лестница прямым маршем'];
+  return { spaces, fabric: { parts: [...street(winter), ...front(winter), ...upper(), ...hall(), ...stairs(), ...ground(), ...backs(), ...traces(), ...furniture()],
     measure: once('Комнаты стоят так, как их в 1923 году нарисовал хранитель музея Борис Терновец; фасад — по фотографии конца 1920-х годов.', 'На плане нет масштаба: метры взяты по шагу окон фасада, около трёх метров.', at('ternovets1977', 'с. 110, 124')), reconstructed } };
 };
 
 const GAPS = [
   'В доме было больше пятисот произведений. Мы повесили девять: только для них есть открытые снимки. Остальные (Моне, Гоген, Матисс, Боннар и другие) названы в путеводителе 1926 года, с. 46—52.',
   'Цветные здесь только две картины; остальные показаны по чёрно-белым таблицам 1908—1920 годов. Мы не раскрашиваем их.',
-  'Третье и пятое панно Дени и три панно Боннара на лестнице обозначены цветным полем: открытых снимков мы не нашли.',
+  'Третье и пятое панно Дени, картины над дверями зала и три панно Боннара на лестнице обозначены цветным полем: открытых снимков мы не нашли.',
+  'Зал Дени стоит по одной фотографии 1920-х годов. Она показывает один торец; второй мы повторили, высоту взяли по двери.',
   'Какая картина в каком зале висела зимой 1918/19 года, известно лишь в общих чертах: порядок залов и имена художников.',
   'Сумму 3 000 рублей за «Ночное кафе» называет один источник.',
   'Лица есть у тех, чьи портреты мы видели: Морозов, Кандинский, Терновец. Посетители собирательные; об одежде и холоде в комнатах источник молчит.',

@@ -18,7 +18,7 @@ import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
 import type { OutdoorLight } from './nature';
 import { bunkGeometry, gasJetGeometry, inHall, loomGeometry, loomMaterial, peatGeometry, wallLampGeometry } from './mill';
 import { curtainGeometry, floodlightGeometry, hallLampGeometry, portalGeometry, seatGeometry } from './theatre';
-import { bronzeApples, bronzeGarland, bronzeRaised, bronzeStill, chairGeometry, pianoGeometry } from './gallery';
+import { bronzeApples, bronzeGarland, bronzeRaised, bronzeStill, caryatidGeometry, chairGeometry, denisVaseGeometry, pianoGeometry } from './gallery';
 
 type V3 = [number, number, number];
 const COATS = [0x7a4628, 0x4e2e1c, 0x8c4f2a, 0x2a221e, 0xa9a49b, 0x9c8158, 0x6a3c22];
@@ -518,7 +518,7 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   /* 2.20: a theatre (theatre.ts) */
   portal: portalGeometry, 'stage-curtain': curtainGeometry, 'theatre-seat': seatGeometry, floodlight: floodlightGeometry, 'hall-lamp': hallLampGeometry,
   /* 2.20: a collector's hall (gallery.ts) */
-  'bronze-garland': bronzeGarland, 'bronze-apples': bronzeApples, 'bronze-still': bronzeStill, 'bronze-raised': bronzeRaised, piano: pianoGeometry, chair: chairGeometry,
+  'bronze-garland': bronzeGarland, 'bronze-apples': bronzeApples, 'bronze-still': bronzeStill, 'bronze-raised': bronzeRaised, piano: pianoGeometry, chair: chairGeometry, caryatid: caryatidGeometry, 'vase-denis': denisVaseGeometry,
 };
 /** lamps whose light does not waver: electric bulbs, a flame behind its chimney */
 const steady = (k: Clutter) => k === 'chandelier' || k === 'wall-lamp' || k === 'floodlight' || k === 'hall-lamp';
