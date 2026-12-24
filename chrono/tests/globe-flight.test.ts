@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Pose } from '../src/core/frame';
 import { EARTH_KM, angleBetween, llToVec } from '../src/core/math';
-import { RISE_FROM_KM, diveAt, lowOver, springStep } from '../src/globe/flight';
+import { RISE_FROM_KM, diveAt, lowOver, springStep, diveStep, SLOW_FRAME } from '../src/globe/flight';
 
 const km = (a: Pose, b: Pose): number => angleBetween(llToVec(a.lat, a.lng), llToVec(b.lat, b.lng)) * EARTH_KM;
 /* the film's camera over the theatre of 1812, and three places it dives to */
@@ -137,4 +137,19 @@ describe('the rise out of a place', () => {
     for (let i = 0; i < 60 * 4; i++) { springStep(d, close, k, true); high = Math.max(high, d.distance); }
     expect(high).toBeLessThan(from.distance * 1.01);
   });
+});
+
+describe('a dive on a computer without a graphics card', () => {
+  /* the frames a dive of 2.8 s takes when every frame takes `real` seconds, as globe/stage.ts counts them */
+  const frames = (real: number): number => {
+    let t = 0, slow = 0, n = 0;
+    while (t < 2.8 && n < 1000) { slow = real > SLOW_FRAME ? slow + 1 : 0; t += diveStep(Math.min(0.1, real), real, slow); n++; }
+    return n;
+  };
+  it('one late frame counts a tenth of a second, as before', () => {
+    expect(diveStep(0.1, 1.4, 1)).toBe(0.1);
+    expect(diveStep(0.016, 0.016, 0)).toBe(0.016);
+  });
+  it('smooth frames are counted as they come', () => { expect(frames(1 / 60)).toBeGreaterThan(160); expect(frames(0.05)).toBeGreaterThan(54); });
+  it('slow frames all the way: under ten of them, not thirty', () => { expect(frames(2)).toBeLessThan(10); expect(frames(0.4)).toBeLessThan(10); });
 });
