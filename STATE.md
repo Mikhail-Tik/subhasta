@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-16, U-17, U-18 (24 Dec 2026): the eight ready routes walked stop by stop; stops in scenes; the door and the way back
+  (BOARD lane U; Claude, thread «Режим урока»).** Merge `32152fe1`, docs `5d97e4a8`. `node tools/smooth.mjs --lesson` walks every ready
+  route as «Дальше» does (tools/smooth-lesson.mjs): frames, code per frame, long tasks, and a cut detector (one jump from rest
+  to rest inside one place). 84 steps: no cut and no lesson-side stutter; every entry into a field or a 1:1 scene has one frame
+  of 1.4–3.9 s of shader waits in software (noted for lane D). The band writes `data-route`, `data-stop`, `data-ready` (the
+  stop in full: place, hold, recorded view and thing, and the camera at rest after a scene's way in). The next stop's place is
+  read ahead (`LessonHost.prepare`). A lesson link is read from the hashchange event, so a scene leaving for the globe at that
+  moment no longer swallows it. U-17: a test holds that each of the 33 stops in 1:1 scenes opens where its things lie or at the
+  door into it. U-18: «↩ К остановке» on the band and in the teacher's window once the eye has left the stop's view
+  (`viewsApart`); a house's door within 25 m from out of doors gives «Рядом дверь — …» and «Войти» (the room's new `walk`).
+  For S-2: `--set morozov` walks the Morozovs' five days (shots in /mnt/project-files/morozovy/live/); a picture taken up is
+  now looked at square from in front of its face (`eye.ts` `standoff`; a Denis panel of the next hall was seen from behind its
+  wall), and put down the eye stays in the picture's room on its floor. 2410 tests, walk clean.
 - **v237 (24 Dec 2026): ChronoGlobe — the cellar from «Преступление и наказание»; children, kerchiefs, the shoes of old Rus; fires on the Tarutino meadow (schema 2.22, additions)**
   (board H-8, H-15, H-16, H-17, F-35's hand; lane «Дух времени», Claude; code `c2d9d409`, docs `1c49dfff`). **The drinking cellar by the Sennaya** can be entered from
   the corner house: the counter with its cucumbers, rusks and cut fish, the owner on his three steps, the townsman and his dozing friend, the hired barrel organ, and
