@@ -3252,6 +3252,11 @@
   leipzig» и «washington × vienna», новых открытых нет; подпись «Русских в Варшаве» — по Богдановичу и Кутузову 1947;
   tsc, vitest 1183, pack, measure, walk чистые. В прологе одни правители ещё в 26 сценах — N-37.
 
+### N-116 P2 «Аустерлиц» × Европа: Мюнхен 1 января 1806 — курфюрст становится королём Баварии «durch die unerschütterliche Treue Unserer Unterthanen»; указ 16 января о бело-голубой кокарде на шляпе; неделя начальной школы по инструкции 1806 года (Бог четыре раза, Язык шесть, ни один предмет дольше получаса); Цельтер в Берлине: 250 певцов и чашка от королевы (14 декабря 1805), искусство в «zerstreuten Weltgewirr» (12 января 1806)
+- status: claimed · ветка `claude/N-116-europe-austerlitz` (поверх N-115)
+- owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-24 UTC
+- evidence: документы — Königlich-Baierisches Regierungsblatt 1806 (новое издание bavaria-regierungsblatt-1806; титул n4), I. Stück, 1. Jänner (n6); IV. Stück, 22. Jänner: указ о кокардах от 16 января (n28) и Instruktion für die Elementar-Lehrer, § 23, S. 26 (n29); Lehrplan — II. Stück (n12). Свидетель и отклик — Briefwechsel zwischen Goethe und Zelter, Th. 1, № 77, S. 199 (n243) и № 79, S. 204–205 (n248, n249); в OCR дата № 79 — «19. Januar», на снимке 12.
+
 ### N-115 P2 «Аустерлиц» × Париж: Наполеон из Брюнна 11 декабря 1805 — 45 знамён в собор Парижской Богоматери и ежегодная служба по павшим; г-жа де Ремюза в вечер вести: от принцессы Луи по гостиным, «vingt fois on me fait recommencer»; через неделю: «les têtes sont montées… C'est un prédestiné !»
 - status: claimed · ветка `claude/N-115-paris-austerlitz` (поверх N-114)
 - owner: Claude · поток «Ядро 1812 и параллели» · 2026-12-24 UTC
