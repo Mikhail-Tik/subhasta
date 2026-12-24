@@ -20,6 +20,7 @@ import { bunkGeometry, gasJetGeometry, inHall, loomGeometry, loomMaterial, peatG
 import { curtainGeometry, floodlightGeometry, hallLampGeometry, portalGeometry, seatGeometry } from './theatre';
 import { farStall, stallGeometry, tentGeometry } from './trades';
 import { bronzeApples, bronzeGarland, bronzeRaised, bronzeStill, caryatidGeometry, chairGeometry, denisVaseGeometry, pianoGeometry } from './gallery';
+import * as F from './furniture';
 
 type V3 = [number, number, number];
 const COATS = [0x7a4628, 0x4e2e1c, 0x8c4f2a, 0x2a221e, 0xa9a49b, 0x9c8158, 0x6a3c22];
@@ -533,6 +534,16 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   portal: portalGeometry, 'stage-curtain': curtainGeometry, 'theatre-seat': seatGeometry, floodlight: floodlightGeometry, 'hall-lamp': hallLampGeometry,
   /* 2.20: a collector's hall (gallery.ts) */
   'bronze-garland': bronzeGarland, 'bronze-apples': bronzeApples, 'bronze-still': bronzeStill, 'bronze-raised': bronzeRaised, piano: pianoGeometry, chair: chairGeometry, caryatid: caryatidGeometry, 'vase-denis': denisVaseGeometry,
+  /* 2.21: the furniture of a town house of 1900–1918 and a board fence (furniture.ts) */
+  'armchair-silk': F.armchairSilkGeometry, 'sofa-silk': F.sofaSilkGeometry, 'armchair-modern': F.armchairModernGeometry, 'chair-cane': F.chairCaneGeometry,
+  'armchair-cane': F.armchairCaneGeometry, 'chair-birch': F.chairBirchGeometry, 'chair-cretonne': F.chairCretonneGeometry, 'armchair-cretonne': F.armchairCretonneGeometry, 'armchair-covered': F.armchairCoveredGeometry,
+  'couch-cane': F.couchCaneGeometry, 'divan-turkish': F.divanTurkishGeometry, 'bed-iron': F.bedIronGeometry, 'camp-bed': F.campBedGeometry,
+  'table-dining': F.tableDiningGeometry, 'table-oak': F.tableOakGeometry, 'table-small': F.tableSmallGeometry, 'table-round': F.tableRoundGeometry,
+  'table-round6': F.tableRound6Geometry, 'table-octagon': F.tableOctagonGeometry, 'table-card': F.tableCardGeometry, 'table-cloth': F.tableClothGeometry,
+  'desk-pedestal': F.deskPedestalGeometry, 'desk-office': F.deskOfficeGeometry, 'desk-lady': F.deskLadyGeometry, buffet: F.buffetGeometry,
+  'cupboard-low': F.cupboardLowGeometry, wardrobe: F.wardrobeGeometry, bookcase: F.bookcaseGeometry, etagere: F.etagereGeometry,
+  'dressing-table': F.dressingTableGeometry, washstand: F.washstandGeometry, 'flower-stand': F.flowerStandGeometry, wheelchair: F.wheelchairGeometry,
+  trumeau: F.trumeauGeometry, fireplace: F.fireplaceGeometry, 'piano-covered': F.pianoCoveredGeometry, 'plank-fence': F.plankFenceGeometry,
 };
 /** lamps whose light does not waver: electric bulbs, a flame behind its chimney */
 const steady = (k: Clutter) => k === 'chandelier' || k === 'wall-lamp' || k === 'floodlight' || k === 'hall-lamp';
