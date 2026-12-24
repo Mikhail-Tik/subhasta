@@ -318,7 +318,18 @@ export class Field {
     };
     const paper = (r: Rect): boolean => rim.length < 3 || (onPaper(r.x, r.y) && onPaper(r.x + r.w, r.y) && onPaper(r.x, r.y + r.h) && onPaper(r.x + r.w, r.y + r.h));
     const keep = [...busy, ...blocks];
-    for (const f of features) {
+    /* the battle's own places (the names its course is told by: in the phases' words, with a story, or held by a side) are written
+       always and first: Semyonovskoye and Utitsa stay on Borodino's sheet when its blocks crowd round them; the units' names give way */
+    const told = b.phases.map((q) => `${q.title} ${q.text}`).join(' ').toLowerCase().replace(/ё/g, 'е');
+    /* a name is the battle's own when one of its words (five letters and more, its ending cut) is in the phases' words */
+    const COMMON = new Set(['левого', 'правый', 'берег', 'берега', 'дорога', 'через', 'между', 'высот', 'южный', 'северный']);
+    const words = (n: string): string[] => n.toLowerCase().replace(/ё/g, 'е').split(/[^а-яa-z-]+/).filter((x) => x.length >= 5 && !COMMON.has(x));
+    const key = (f: FieldFeature): boolean => !!f.told || !!f.held?.length
+      || (f.kind !== 'wood' && f.kind !== 'road' && words(f.name).some((x) => told.includes(x.slice(0, Math.max(5, x.length - 3)))));
+    /* the places a battle is named by — a village, a town, a work — are written even with no room left: on their right */
+    const core = (f: FieldFeature): boolean => key(f) && (f.kind === 'village' || f.kind === 'town' || f.kind === 'redoubt' || f.kind === 'fleche' || f.kind === 'battery');
+    const byKey = [...features.filter(key), ...features.filter((f) => !key(f))];
+    for (const f of byKey) {
       const p = this.nameAt(f);
       if (!p) continue;
       const water = f.kind === 'river' || f.kind === 'stream', work = f.kind === 'redoubt' || f.kind === 'fleche' || f.kind === 'battery';
@@ -328,12 +339,21 @@ export class Field {
       const tries: [number, number, 'start' | 'end' | 'middle'][] = [
         [p[0] + dx, p[1], 'start'], [p[0] - dx, p[1], 'end'], [p[0], p[1] + below + size * 0.9, 'middle'], [p[0], p[1] - above - size * 0.5, 'middle']];
       const avoid = [...taken, ...keep, ...others(f.id)];
-      for (const [tx, ty, anchor] of tries) {
+      const main = key(f);
+      /* a battle's own place that finds no clear room may lie over a block (its name carries its paper halo), never over a name
+         or a flag; and with no room even so it is still written, on its right */
+      const passes: Rect[][] = core(f) ? [avoid, [...taken, ...busy], []] : main ? [avoid, [...taken, ...busy]] : [avoid];
+      let done = false;
+      /* past the first pass a name may also step a line or two up or down beside its place, on a hair's breadth of a staff */
+      const step = size * 1.25;
+      const wider: typeof tries = [...tries, ...[1, -1, 2, -2].flatMap((m): typeof tries => [[p[0] + dx, p[1] + m * step, 'start'], [p[0] - dx, p[1] + m * step, 'end']])];
+      for (const [k, against] of passes.entries()) for (const [tx, ty, anchor] of k === 2 ? tries.slice(0, 1) : k === 1 ? wider : tries) {
+        if (done) break;
         const box = { x: anchor === 'start' ? tx : anchor === 'end' ? tx - tw : tx - tw / 2, y: ty - size * 0.6, w: tw, h: size * 1.2 };
-        if (box.x < 4 || box.x + box.w > w - 4 || box.y < 4 || box.y + box.h > h - 4 || !paper(box) || avoid.some((r) => hits(r, box))) continue;
+        if (k < 2 && (box.x < 4 || box.x + box.w > w - 4 || box.y < 4 || box.y + box.h > h - 4 || !paper(box) || against.some((r) => hits(r, box)))) continue;
+        done = true;
         taken.push(box);
-        names.push(`<text class="cg-f-name cg-f-pick ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}" data-feature="${esc(f.id)}"${anchor === 'start' ? '' : ` text-anchor="${anchor}"`} x="${f1(tx)}" y="${f1(ty)}" style="font-size:${size}px">${esc(f.name)}</text>`);
-        break;
+        names.push(`<text class="cg-f-name cg-f-pick ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}${main ? ' cg-f-key' : ''}" data-feature="${esc(f.id)}"${anchor === 'start' ? '' : ` text-anchor="${anchor}"`} x="${f1(tx)}" y="${f1(ty)}" style="font-size:${size}px">${esc(f.name)}</text>`);
       }
     }
     /* the names of the units: beside the block where there is room, the biggest first; a name with no room is left to the touch */

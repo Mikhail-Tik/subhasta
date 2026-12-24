@@ -15,7 +15,11 @@ describe('the names on a battle sheet (A-34)', () => {
   });
   it('a name tries four sides and stays on the paper; a unit name keeps off the places', () => {
     expect(src).toMatch(/\[p\[0\] \+ dx, p\[1\], 'start'\], \[p\[0\] - dx, p\[1\], 'end'\]/);
-    expect(src).toContain('!paper(box) || avoid.some');
+    expect(src).toContain('!paper(box) || against.some');
     expect(src).toContain('...marksOf.values()');
+  });
+  it('the battle\'s own places (named in its phases, with a story or held) are written always, the villages and works even with no room', () => {
+    expect(src).toContain('const key = (f: FieldFeature): boolean =>');
+    expect(src).toContain("const passes: Rect[][] = core(f) ? [avoid, [...taken, ...busy], []]");
   });
 });
