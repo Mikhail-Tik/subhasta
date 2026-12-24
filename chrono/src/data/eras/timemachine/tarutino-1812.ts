@@ -246,7 +246,7 @@ export const tarutino1812: RoomScene = {
       eye: [-31, 1.7, 29.5], aim: [-37, 0.7, 26.2], fov: 58, doors: [{ to: 'street', at: [-29.4, 27], label: 'На улицу Тарутина' }] },
     /* B-55: inside Kutuzov's izba, where he will receive the envoy at 10½ in the evening (the room and its things: ours) */
     { id: 'izba', name: 'Изба Кутузова', kind: 'interior', floor: FLOOR,
-      bounds: [IN.x0 + LT + 0.2, IN.x1 - LT - 0.2, IN.z0 + LT + 0.2, IN.z1 - LT - 0.2], ceiling: ICEIL - FLOOR,
+      bounds: [IN.x0 + LT + 0.2, IN.x1 - LT - 0.2, IN.z0 + LT + 0.2, IN.z1 - LT - 0.2], ceiling: ICEIL,     // from the scene's zero, as the engine counts an interior's ceiling (winter-palace-1914: HF + HH)
       blocks: [
         [OVEN.x0, OVEN.x1 + 0.1, OVEN.z0 - 0.1, OVEN.z1],
         [ITABLE.x - ITABLE.w / 2 - 0.1, ITABLE.x + ITABLE.w / 2 + 0.1, ITABLE.z - ITABLE.d / 2 - 0.1, ITABLE.z + ITABLE.d / 2 + 0.1],
