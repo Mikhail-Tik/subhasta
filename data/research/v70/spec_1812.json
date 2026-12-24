@@ -4629,5 +4629,20 @@
   "date": "1898",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "The cathedral where the Te Deum was sung before Alexander I left Petersburg for the army on 9 (21) April 1812 (Bogdanovich, 1812, t. 1, p. 85); a later photograph, dated 1898 by the museum."
+ },
+ {
+  "key": "brown-247128-gorod-vishau-moskovskie-vedomosti-1805",
+  "src": "brown:bdr:247128",
+  "for": [
+   "frame-alexander-wischau-first-fire-1805"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "«Gorod Vishau» (The town of Wischau), «from No. 16 of the Moscow Gazette», 1805: the action at Wischau told from Kutuzov's report",
+   "ru": "«Город Вишау. Из № 16 Московских ведомостей», лист 1805 года: дело при Вишау по донесению Кутузова"
+  },
+  "date": "1805",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "A Russian sheet of 1805 printed from Kutuzov's report: its text names the battalions of the 6th Jäger and Pskov musketeer regiments under Prince Dolgorukov that took Wischau, the action Alexander I watched."
  }
 ]
