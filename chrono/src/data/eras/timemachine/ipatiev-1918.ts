@@ -317,7 +317,7 @@ const fabric: FabricPart[] = [
   box(mid([FLIGHT_W, E5]), STAIR_FOOT, FLIGHT_Z[0] - 0.05, E5 - FLIGHT_W, -STAIR_FOOT - 0.04, 0.1, 'plaster', 0xddd6c4),
   box(mid([FLIGHT_W, E5]), STAIR_FOOT, FLIGHT_Z[1] + 0.05, E5 - FLIGHT_W, -STAIR_FOOT - 0.04, 0.1, 'plaster', 0xddd6c4),
   ...[FLIGHT_Z[0] - 0.05, FLIGHT_Z[1] + 0.05].map((z) => box(mid([FLIGHT_W, E5]), 0.9, z, E5 - FLIGHT_W, 0.06, 0.07, 'oak', 0x2a1a10)),
-  ...room(P5 + 0.07, E5, NI, C45[0], { paper: 0xe2dcc8, floor: 'board', ceil: 'plaster', ceilTint: 0xeeeae0, frieze: 0xb8b0a0, noFloor: true, y0: STAIR_FOOT,
+  ...room(P5 + 0.07, E5, NI, C45[0], { paper: 0xd4c8a6, floor: 'board', ceil: 'plaster', ceilTint: 0xeeeae0, frieze: 0xa8a090, noFloor: true, y0: STAIR_FOOT,
     s: [door(D_I_V, 0.9)], n: N_WIN.filter((c) => c > P5).map(win), w: [door(-11.3, 0.7, 2.0)], e: [{ c: FRONT, w: 1.5, y0: STAIR_FOOT, y1: 1.35 }] }),
   /* the mirror in a black frame with its console straight before the stair, Avdeev's writing on the paper beside it; the Viennese
      sofa with its lattice seat in the right front corner, the guard's post, a spittoon by it; the oak letter box torn off the door
@@ -483,7 +483,12 @@ const fabric: FabricPart[] = [
   /* the beds: the parents' two and Alexei's (taken away before the inventory: their kind is not described) */
   box(4.2, 0, 11.3, 1.0, 0.5, 2.0, 'iron', 0x1a1a1c), box(4.2, 0.5, 11.3, 0.96, 0.12, 1.96, 'cloth', 0xece6d8),
   box(5.25, 0, 11.3, 1.0, 0.5, 2.0, 'iron', 0x1a1a1c), box(5.25, 0.5, 11.3, 0.96, 0.12, 1.96, 'cloth', 0xece6d8),
-  box(4.2, 0.5, 10.33, 1.0, 0.75, 0.05, 'iron', 0x1a1a1c), box(5.25, 0.5, 10.33, 1.0, 0.75, 0.05, 'iron', 0x1a1a1c),
+  /* their iron heads: two posts, two rails and the bars between them */
+  ...[4.2, 5.25].flatMap((x): FabricPart[] => [
+    ...[-0.48, 0.48].map((dx) => box(x + dx, 0, 10.33, 0.05, 1.3, 0.05, 'iron', 0x1a1a1c)),
+    box(x, 1.22, 10.33, 1.0, 0.05, 0.05, 'iron', 0x1a1a1c), box(x, 0.66, 10.33, 1.0, 0.04, 0.04, 'iron', 0x1a1a1c),
+    ...[-0.3, -0.1, 0.1, 0.3].map((dx) => box(x + dx, 0.7, 10.33, 0.025, 0.52, 0.025, 'iron', 0x1a1a1c)),
+  ]),
   ...cot(6.35, 11.2, 0, 0x6a7a8a),
   ...chair([3.1, 11.0], 60, 0x6a4a30), ...chair([3.2, 10.3], 120, 0x6a4a30), ...chair([6.4, 10.2], -150, 0x6a4a30), ...chair([3.85, 13.45], 200, 0x8a2a22, 'cloth'),
 
@@ -758,7 +763,7 @@ export const ipatiev1918: RoomScene = {
   },
   items: [
     {
-      id: 'icons', name: 'Стол с иконами', shape: 'fili-icons', space: 'zal', at: [SERVICE[0], 0.865, SERVICE[1] + 0.12], turn: 180, feel: 'wood', lenses: ['history', 'art'],
+      id: 'icons', name: 'Стол с иконами', shape: 'fili-icons', space: 'zal', at: [SERVICE[0], 0.865, SERVICE[1] + 0.12], turn: 0, feel: 'wood', lenses: ['history', 'art'],
       caption: yes('В углу гостиной — стол с иконами. Утром священник Сторожев служил здесь обедницу: семья стояла за его спиной, Алексей — в кресле-каталке.',
         at('sokolov1925', 'с. 144, 146—147')),
       detail: yes('«…едва мы запели, как я услышал, что стоявшие позади меня члены семьи Романовых опустились на колена». В тот день «впервые никто из семьи Романовых не пел вместе с нами».',
@@ -967,7 +972,7 @@ export const ipatiev1918: RoomScene = {
         at('sokolov1925', 'с. 157—158')) },
     { id: 'botkin', space: 'dining', dress: 'suit-1917', pose: 'sit', at: DCHAIRS[1]!, turn: facing(DCHAIRS[1]!, [DTAB.x - 1.05, DTAB.z]), palette: [0x1e1e22, 0x2a2a2e, 0xe8e4da], height: 1.84,
       note: yes('Лейб-медик Евгений Боткин — «высокий пожилой господин» (Сторожев). Жил он в зале и гостиной (Соколов, с. 118).', at('sokolov1925', 'с. 116, 118, 144')) },
-    { id: 'trupp', space: 'dining', dress: 'suit-1917', pose: 'carry', at: [-1.0, 3.5], path: [[-1.0, 3.5], [-1.2, 7.5], [-1.0, 3.5]], palette: [0x6a6a66, 0x4a4a48, 0xb8b0a0], height: 1.85,
+    { id: 'trupp', space: 'dining', dress: 'suit-1917', pose: 'carry', at: [-4.6, 3.9], path: [[-4.6, 3.9], [-2.3, 3.9], [-4.6, 3.9]], palette: [0x6a6a66, 0x4a4a48, 0xb8b0a0], height: 1.85,
       note: once('Лакей Трупп.', 'При семье оставались лакей Трупп, повар Харитонов и поварской ученик Седнев (Соколов, с. 116). Сторожев видел слугу «высокого роста, помнится, в сером с металлическими пуговицами костюме» (с. 144) и трёх слуг: «высокого роста, другой низенький полный и третий молодой мальчик» (с. 147). Что высокий — Трупп, наше чтение; что он несёт — тоже наше.', at('sokolov1925', 'с. 116, 144, 147')) },
     { id: 'demidova', space: 'dining', dress: 'dress-1917', pose: 'work', at: [BUF.x - 0.75, BUF.z + 0.4], turn: -90, palette: [0x4a4a56, 0xe8e4da, 0xd8d0c0], height: 1.66,
       note: ours('Комнатная девушка Демидова у буфета.', 'Демидова оставалась при семье до конца (Соколов, с. 116); на службе — «девушка» за аркой (с. 144). Платок и платье — по облику горничной 1910-х; как она была одета, не записано.', at('sokolov1925', 'с. 116, 144')) },
