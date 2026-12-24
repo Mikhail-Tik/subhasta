@@ -58,10 +58,10 @@ function baluster(k: Kit, x: number, z: number, h: number, r: number, color: num
 }
 /** a raised panel on a face lying in the plane z = z0, facing −z: a frame of four mouldings and a field a hair proud */
 function panel(k: Kit, w: number, h: number, at: V3, color: number, field: number, face = -1) {
+  /* (light: one moulding block and the field standing proud of it, for the hundreds of desks of a hall) */
   const [x, y, z] = at, t = 0.012, m = Math.min(0.04, w / 6, h / 6);
-  k.box(w, m, t, color, [x, y - h / 2 + m / 2, z + face * t / 2]).box(w, m, t, color, [x, y + h / 2 - m / 2, z + face * t / 2]);
-  k.box(m, h - 2 * m, t, color, [x - w / 2 + m / 2, y, z + face * t / 2]).box(m, h - 2 * m, t, color, [x + w / 2 - m / 2, y, z + face * t / 2]);
-  k.box(w - 2 * m - 0.02, h - 2 * m - 0.02, t * 0.6, field, [x, y, z + face * t * 0.3]);
+  k.box(w, h, t * 0.5, color, [x, y, z + face * t * 0.25]);
+  k.box(w - 2 * m, h - 2 * m, t, field, [x, y, z + face * t * 0.5]);
 }
 
 /* ———— the hall of sittings ———— */
@@ -198,11 +198,11 @@ export function railOakGeometry(): THREE.BufferGeometry {
 /** a bench of the gallery (хоры), 2.6 m long: a stuffed seat in crimson cloth on an oak frame and a low back */
 export function galleryBenchGeometry(): THREE.BufferGeometry {
   const k = new Kit(), L = 2.6, D = 0.42;
-  for (const x of [-L / 2 + 0.06, 0, L / 2 - 0.06]) { plank(k, 0.05, 0.36, D - 0.04, OAK, [x, 0.18, 0]); }
-  plank(k, L, 0.05, D, OAK_MID, [0, 0.36, 0]);
+  for (const x of [-L / 2 + 0.06, 0, L / 2 - 0.06]) { k.box( 0.05, 0.36, D - 0.04, OAK, [x, 0.18, 0]); }
+  k.box( L, 0.05, D, OAK_MID, [0, 0.36, 0]);
   soft(k, L - 0.04, 0.07, D - 0.04, 0.025, CRIMSON_DARK, [0, 0.42, -0.01], 0.012);
-  for (const x of [-L / 2 + 0.06, 0, L / 2 - 0.06]) plank(k, 0.05, 0.5, 0.04, OAK, [x, 0.62, D / 2 - 0.02], [-0.1, 0, 0]);
-  k.group((g) => { plank(g, L, 0.3, 0.035, OAK, [0, 0, 0]); soft(g, L - 0.12, 0.24, 0.04, 0.015, CRIMSON_DARK, [0, 0, -0.025]); }, [0, 0.72, D / 2 - 0.01], [-0.1, 0, 0]);
+  for (const x of [-L / 2 + 0.06, 0, L / 2 - 0.06]) k.box( 0.05, 0.5, 0.04, OAK, [x, 0.62, D / 2 - 0.02], [-0.1, 0, 0]);
+  k.group((g) => { g.box( L, 0.3, 0.035, OAK, [0, 0, 0]); soft(g, L - 0.12, 0.24, 0.04, 0.015, CRIMSON_DARK, [0, 0, -0.025]); }, [0, 0.72, D / 2 - 0.01], [-0.1, 0, 0]);
   return k.done();
 }
 
@@ -330,13 +330,13 @@ export function tableHalfRoundGeometry(): THREE.BufferGeometry {
  *  short turned feet (Shulgin, p. 44, 127; Sukhanov, p. 82: «в комфортабельных креслах») */
 export function armchairLeatherGeometry(): THREE.BufferGeometry {
   const k = new Kit(), W = 0.84, D = 0.84;
-  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) turned(k, x * (W / 2 - 0.07), z * (D / 2 - 0.07), 0.12, 0.03, OAK_DARK);
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) k.cyl(0.026, 0.032, 0.12, OAK_DARK, [x * (W / 2 - 0.07), 0.06, z * (D / 2 - 0.07)], undefined, 6);
   soft(k, W, 0.26, D, 0.05, LEATHER_D, [0, 0.25, 0]);
   soft(k, W - 0.24, 0.14, D - 0.2, 0.05, LEATHER, [0, 0.43, -0.06], 0.03);
   soft(k, W - 0.04, 0.5, 0.2, 0.07, LEATHER, [0, 0.62, D / 2 - 0.1], 0.02, [-0.1, 0, 0]);
   for (const s of [-1, 1]) {
     soft(k, 0.14, 0.26, D - 0.06, 0.05, LEATHER, [s * (W / 2 - 0.07), 0.5, 0.0], 0.02);
-    k.cyl(0.07, 0.07, D - 0.08, LEATHER, [s * (W / 2 - 0.07), 0.62, -0.01], [H, 0, 0], 10);
+    k.cyl(0.07, 0.07, D - 0.08, LEATHER, [s * (W / 2 - 0.07), 0.62, -0.01], [H, 0, 0], 8);
   }
   for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) k.put(new THREE.SphereGeometry(0.012, 5, 3).scale(1, 1, 0.6), LEATHER_D, [-0.21 + i * 0.14, 0.62 + r * 0.16, D / 2 - 0.205 - r * 0.016]);
   return k.done();
@@ -344,11 +344,11 @@ export function armchairLeatherGeometry(): THREE.BufferGeometry {
 /** a leather sofa of the same set, 2 m long (the soft sofas of the Duma's rooms: «на мягких диванах», Sokolov, 1924, p. 67) */
 export function sofaLeatherGeometry(): THREE.BufferGeometry {
   const k = new Kit(), W = 2.0, D = 0.86;
-  for (const x of [-W / 2 + 0.08, 0, W / 2 - 0.08]) for (const z of [-1, 1]) turned(k, x, z * (D / 2 - 0.07), 0.12, 0.03, OAK_DARK);
+  for (const x of [-W / 2 + 0.08, 0, W / 2 - 0.08]) for (const z of [-1, 1]) k.cyl(0.026, 0.032, 0.12, OAK_DARK, [x, 0.06, z * (D / 2 - 0.07)], undefined, 6);
   soft(k, W, 0.26, D, 0.05, LEATHER_D, [0, 0.25, 0]);
   for (const s of [-1, 1]) soft(k, W / 2 - 0.16, 0.13, D - 0.22, 0.05, LEATHER, [s * (W / 4 - 0.04), 0.43, -0.06], 0.03);
   soft(k, W - 0.06, 0.48, 0.2, 0.07, LEATHER, [0, 0.62, D / 2 - 0.1], 0.02, [-0.1, 0, 0]);
-  for (const s of [-1, 1]) { soft(k, 0.15, 0.28, D - 0.06, 0.05, LEATHER, [s * (W / 2 - 0.075), 0.5, 0], 0.02); k.cyl(0.075, 0.075, D - 0.08, LEATHER, [s * (W / 2 - 0.075), 0.63, -0.01], [H, 0, 0], 10); }
+  for (const s of [-1, 1]) { soft(k, 0.15, 0.28, D - 0.06, 0.05, LEATHER, [s * (W / 2 - 0.075), 0.5, 0], 0.02); k.cyl(0.075, 0.075, D - 0.08, LEATHER, [s * (W / 2 - 0.075), 0.63, -0.01], [H, 0, 0], 8); }
   for (let i = 0; i < 9; i++) k.put(new THREE.SphereGeometry(0.012, 5, 3).scale(1, 1, 0.6), LEATHER_D, [-0.8 + i * 0.2, 0.68, D / 2 - 0.205]);
   return k.done();
 }
