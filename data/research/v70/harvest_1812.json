@@ -7203,5 +7203,32 @@
     "ru": "Блюхер, раскрашенный офорт Дениса Дайтона, издание Т. Палсера, 31 августа 1814"
    }
   }
+ },
+ {
+  "for": [
+   "frame-bellerophon-plymouth-boats-1815"
+  ],
+  "pic": {
+   "key": "brown-248595-napoleon-gangway-bellerophon-eastlake",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:248595/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Eastlake, Charles Lock, 1793-1865 (artist); Turner, Charles, 1774-1857 (engraver)",
+   "year": 1816,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:248595/full/full/0/default.jpg",
+   "w": 954,
+   "h": 1600,
+   "w0": 1788,
+   "h0": 3000,
+   "date": "1816",
+   "title": "Napoleon Bonaparte As he presented himself at the gangway of His Majesty's ship Bellerophon, in Plymouth Sound, in the month of August 1815",
+   "cap": {
+    "en": "Napoleon as he presented himself at the gangway of HMS Bellerophon in Plymouth Sound, August 1815, mezzotint by Charles Turner after Eastlake, 1816",
+    "ru": "Наполеон у трапа «Беллерофона» на Плимутском рейде, август 1815, меццо-тинто Чарльза Тёрнера по картине Истлейка, 1816"
+   }
+  }
  }
 ]

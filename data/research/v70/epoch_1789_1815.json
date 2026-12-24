@@ -1121,6 +1121,14 @@
    "url": "https://archive.org/details/historiadellevan01toreuoft",
    "host": "facsimile",
    "note": "Постраничная копия в Internet Archive; выдержка сверена по изображению страницы."
+  },
+  "maitland-1826": {
+   "source_type": "memoir",
+   "author_or_institution": "F. L. Maitland",
+   "title": "Narrative of the Surrender of Buonaparte and of his Residence on board H.M.S. Bellerophon. London: H. Colburn, 1826",
+   "year": 1826,
+   "url": "https://archive.org/details/narrativeofsurre00mait",
+   "host": "facsimile"
   }
  },
  "beats": [
@@ -4709,6 +4717,46 @@
      "wellington"
     ],
     "kind": "diplomacy"
+   }
+  },
+  {
+   "chapter": "vienna",
+   "beat": {
+    "id": "frame-bellerophon-plymouth-boats-1815",
+    "caption": "30 июля 1815 года, Плимутский рейд. Вокруг «Беллерофона» больше тысячи лодок, в каждой человек по восемь: Англия приплыла посмотреть на Наполеона. Он читает в каюте Оссиана.",
+    "what": "Тысяча лодок вокруг «Беллерофона»",
+    "where": {
+     "name": "Плимутский рейд",
+     "coord": {
+      "lat": 50.345,
+      "lng": -4.15
+     },
+     "modernName": "Плимут, Англия"
+    },
+    "date": "1815-07-30",
+    "time": "15:00",
+    "camera": {
+     "target": {
+      "lat": 50.345,
+      "lng": -4.15
+     },
+     "distance": 420,
+     "pitch": 60,
+     "bearing": 200,
+     "transitionMs": 3500
+    },
+    "durationSec": 16,
+    "sources": [
+     {
+      "edition": "maitland-1826",
+      "cite": "p. 138: «On Sunday, the 30th of July, the crowd of boats was greater than I ever remember to have seen at one time. I am certain I speak within bounds when I state, that upwards of a thousand were collected round the ship, in each of which, on an average, there were not fewer than eight people»; p. 139: Buonaparte «seldom left the cabin earlier than five o'clock in the afternoon… reading a great deal»; footnote: «a Life of Washington, and a translation of Ossian's Poems»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "napoleon"
+    ],
+    "kind": "people"
    }
   },
   {

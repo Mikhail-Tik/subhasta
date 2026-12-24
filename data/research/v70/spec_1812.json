@@ -4509,5 +4509,20 @@
   "date": "1814",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "Blücher in the year he crossed the Rhine."
+ },
+ {
+  "key": "brown-248595-napoleon-gangway-bellerophon-eastlake",
+  "src": "brown:248595",
+  "for": [
+   "frame-bellerophon-plymouth-boats-1815"
+  ],
+  "score": 2,
+  "cap": {
+   "en": "Napoleon as he presented himself at the gangway of HMS Bellerophon in Plymouth Sound, August 1815, mezzotint by Charles Turner after Eastlake, 1816",
+   "ru": "Наполеон у трапа «Беллерофона» на Плимутском рейде, август 1815, меццо-тинто Чарльза Тёрнера по картине Истлейка, 1816"
+  },
+  "date": "1816",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Napoleon as the crowds in the boats saw him from the water."
  }
 ]
