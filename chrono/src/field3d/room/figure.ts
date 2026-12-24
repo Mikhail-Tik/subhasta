@@ -555,6 +555,8 @@ function knotOf(o: HairStyle): THREE.BufferGeometry[] {
   }
 }
 /** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape. */
+/** P-11: the locks at the line of a known face's hair (see the end of hairOf) */
+const LOCKS = false;
 export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}, fine = false, toSkin?: P3): THREE.BufferGeometry[] {
   const vol = o.volume ?? 0, curl = o.curl ?? 0, crown = o.crown ?? 0, fringe = (o.fringe ?? 0) * (1 - 0.6 * (o.bald ?? 0));
   const thick = ((cut === 'wig' ? 0.017 : cut === 'short' ? 0.0105 : 0.013) + 0.014 * vol) * (1 - 0.45 * crown), nape = (cut === 'long' ? -0.105 : -0.062) - 0.06 * (o.nape ?? 0);
@@ -616,7 +618,8 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   /* P-11: near by, a known face's hair ends in locks, not in the edge of a cap: at the temples, before the ears and over the brow each
      lock lies on the hair and runs out past its edge by a few millimetres, the way the hair is combed (down, and forward where it is
      brought forward), and curls where the hair curls */
-  if (fine && detail >= 1 && cut !== 'wig') {
+  /* (off for now, P-13: laid over the hair a lock stood off it in a sliver and showed its dark underside; they come back drawn at the edge only) */
+  if (LOCKS && fine && detail >= 1 && cut !== 'wig') {
     const N = 170, fwd = 0.25 + 0.9 * crown + 0.6 * fringe, step = 0.0015;
     const inHair = (y: number, a: number): boolean => { const c = Math.cos(a), sn = Math.sin(a); return y > line(c, sn) && y < top(c, sn) - 0.002; };
     for (let i = 0; i < N; i++) {
