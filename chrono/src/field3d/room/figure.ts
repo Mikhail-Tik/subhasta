@@ -504,7 +504,7 @@ export type HairCut = 'short' | 'long' | 'bun' | 'wig';
 export interface HairStyle { burn?: number; burnW?: number; bald?: number; temple?: number; crown?: number; fringe?: number; curl?: number; volume?: number; nape?: number; part?: number;
   /** a woman's way: the hair laid smooth over the ears (0..1), parted in the middle (0..1) */
   ears?: number; centre?: number;
-  /** H-21: how a woman's hair is put up: a knot at the nape (as before), brushed up into a knot on the crown, a coil at the back of the head,
+  /** S-9: how a woman's hair is put up: a knot at the nape (as before), brushed up into a knot on the crown, a coil at the back of the head,
    *  a plait laid round it, or a girl's plait down the back; its size (1) */
   knot?: 'nape' | 'high' | 'coil' | 'coronet' | 'plait'; knotK?: number }
 /** a rope of hair wound into a ring, two strands twisted: its radius and thickness, upright and facing back (+z) */
@@ -523,7 +523,7 @@ function knotOf(o: HairStyle): THREE.BufferGeometry[] {
   switch (o.knot) {
     case 'high': return [ringlet(0.027 * k, 0.0165 * k, 9).rotateX(Math.PI / 2 - 0.5).translate(0, 0.116, 0.046), ball(0.022 * k).translate(0, 0.121, 0.049)];
     case 'coil': return [ringlet(0.034 * k, 0.0145 * k, 11).rotateX(0.12).translate(0, 0.03, 0.113), ringlet(0.013 * k, 0.012 * k, 5).rotateX(0.12).translate(0, 0.03, 0.12)];
-    case 'coronet': return [ringlet(0.088, 0.0155 * k, 21).rotateX(Math.PI / 2 - 0.42).translate(0, 0.07, 0.012)];
+    case 'coronet': return [ringlet(0.074, 0.0155 * k, 19).rotateX(Math.PI / 2 - 0.3).translate(0, 0.093, 0.01)];
     case 'plait': return Array.from({ length: 11 }, (_, i) => { const u = i / 10, r = (0.0175 - 0.007 * u) * k; return ball(r).scale(1.15, 1.15, 0.85).rotateZ(i % 2 ? 0.5 : -0.5).translate((i % 2 ? 1 : -1) * 0.0055 * (1 - 0.4 * u), -0.045 - 0.3 * u, 0.098 + 0.036 * smooth(0, 0.45, u)); });
     default: return [ball(0.042 * k).scale(1.1, 0.9, 0.85).translate(0, 0.012, 0.118)];
   }
@@ -572,7 +572,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k + (thick * k * (1 + 0.12 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.007 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
-    /* H-21: over a whole crown the last ring draws together into a point, else a coin of bare skin is seen from above */
+    /* S-9: over a whole crown the last ring draws together into a point, else a coin of bare skin is seen from above */
     const shut = crown || low >= hi - 0.003 ? 0 : smooth(0.103, 0.1109, y) ** 3;
     return [p[0] * (1 - 0.93 * shut), p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown) + 0.0015 * shut, p[2] - fwd + 0.93 * (0.006 - p[2]) * shut];
   /* P-8: at its very line the hair is thinner and the skin shows through it: a little lighter there, not a dark rim */

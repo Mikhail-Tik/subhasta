@@ -47,7 +47,7 @@ describe('the stage', () => {
   });
 });
 
-describe('the hall seen from behind (H-21)', () => {
+describe('the hall seen from behind (S-9)', () => {
   const souls = throngOf(scene);
   it('has heads of many kinds: women with their hair put up in at least four ways, men bald, cropped and long-haired', () => {
     const nape = (i: number): string => {

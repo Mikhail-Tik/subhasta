@@ -35,6 +35,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   the pictures are landscapes where the inventory says so, otherwise the card says the subject is not named. The nuns carry their milk
   and basket; the Finland Station banner and the Portsmouth signal flag are in their bearers' hands. Software-rendered frames ~15% longer,
   no new spikes. Commits 67f90972…852262ac, docs 04bb5114; tests 2472/2472, walk clean.
+- **v241 (24 Dec 2026): ChronoGlobe — a crowd that differs from behind** (board S-9, S-10, lane S, Claude). Women in `dress-1917` wear their hair in five ways
+  (`HairStyle.knot`, `putUp`), men of a crowd go bald to the crown or wear it to the collar, coats under a roof are dark, some women have a shawl or a bow. Every head had a coin
+  of bare skin on its crown and far skulls showed through the hair: both closed. The prompter's hood follows the photograph (mhat1938 p. 23). Two of Chekhov's own census cards of 1890
+  found with their full text, thirteen lines: `data/research/v94/sakhalin-melikhovo.md`. Sakhalin and Melikhovo are not built: the owner chooses.
 - **v240 (24 Dec 2026): ChronoGlobe — the first night of «Вишнёвый сад», 17 (30) January 1904** (board S-6, S-7, lane S, Claude; scene `cherry-orchard-1904`). The Art Theatre's
   house of 1902 on a night of play: a full stalls, Chekhov on the open stage after the third act, the company in their parts, the presents, the nursery of act IV behind the wall,
   Kachalov's dressing-room. The setting follows a photograph (Sayler, 1922), the players' faces the theatre's book of 1938 (used as models only). The witnesses disagree whether he sat

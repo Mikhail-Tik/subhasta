@@ -142,7 +142,7 @@ function styleOf(fig: Pick<Figure, 'id'>, plainHead: boolean): HairStyle {
   return { fringe: h(fig, 1) < 0.35 ? 0.15 + 0.55 * h(fig, 2) : 0, curl: h(fig, 3) < 0.3 ? 0.3 + 0.6 * h(fig, 4) : 0.12 * h(fig, 4), volume: 0.45 * h(fig, 5) ** 1.5,
     temple: 0.6 * h(fig, 6) ** 2, part: h(fig, 7) < 0.4 ? (h(fig, 8) < 0.5 ? 0.8 : -0.8) : 0, burnW: 0.45 * h(fig, 9) };
 }
-/** H-21: how a woman wears it: before, one way for all, parted in the middle with a knot at the nape. In the town dress of 1880–1920 there are
+/** S-9: how a woman wears it: before, one way for all, parted in the middle with a knot at the nape. In the town dress of 1880–1920 there are
  *  five, by the name: the knot low, a coil, a plait round the head, after 1895 the hair brushed up into a knot on the crown; a girl's plait */
 function putUp(fig: Pick<Figure, 'id' | 'dress'>, year: number | undefined, kid: number): HairStyle {
   if (fig.dress !== 'dress-1917') return { ears: 1, centre: 1, volume: 0.25 * h(fig, 5) };
@@ -151,7 +151,7 @@ function putUp(fig: Pick<Figure, 'id' | 'dress'>, year: number | undefined, kid:
   if (k < 0.32 && (year ?? 1900) >= 1895) return { ears: 0.55, centre: 0, volume: 0.45 + 0.5 * full, curl: 0.25 * h(fig, 4), knot: 'high', knotK };
   return { ears: 1, centre: h(fig, 27) < 0.6 ? 1 : 0.2, volume: full, curl: h(fig, 3) < 0.35 ? 0.4 : 0, knot: k < 0.52 ? 'nape' : k < 0.8 ? 'coil' : 'coronet', knotK };
 }
-/** H-21: in a crowd (throng.ts) some of the men are bald to the crown and some wear the hair to the collar, as students and painters did */
+/** S-9: in a crowd (throng.ts) some of the men are bald to the crown and some wear the hair to the collar, as students and painters did */
 const oneOfMany = (fig: Pick<Figure, 'id' | 'dress'>, looks: Looks | null): HairStyle => {
   if (!/throng-(frockcoat-19c|suit-1917)/.test(fig.id)) return {};
   const k = h(fig, 28), old = looks?.old ?? 0;
