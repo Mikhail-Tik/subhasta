@@ -248,9 +248,10 @@ function balustrade(look: HallLook): FabricPart[] {
  *  under the gallery, the colonnade to the Catherine hall and the wall over it, the dais and the boxes, the gallery, the balustrade. */
 export function whiteHall(look: HallLook): FabricPart[] {
   return [
+    /* the steps before the floor under them: drawn first, they hide the floor beneath from being painted at all (one parquet draw) */
+    ...amphitheatre(),
     box(0, -0.06, (Z0 + Z1) / 2, X1 - X0, 0.06, Z1 - Z0, 'parquet'),
     box(0, -0.06, (EZ1 + Z0) / 2, EX1 - EX0, 0.06, Z0 - EZ1 + 0.6, 'parquet'),
-    ...amphitheatre(),
     box(0, H, (Z0 + Z1) / 2, X1 - X0 + 0.8, 0.4, Z1 - Z0 + 0.6, 'plaster', look.stucco),
     box(0, H - 0.04, (Z0 + Z1) / 2, 16, 0.06, 14, 'glass', undefined, look.sky),
     ...Array.from({ length: 7 }, (_, i) => box(-8 + i * (16 / 6), H - 0.12, (Z0 + Z1) / 2, 0.14, 0.14, 14, 'plaster', look.cornice)),
