@@ -201,8 +201,9 @@ export const poklonnaya1812: RoomScene = {
       /* B-59: the eye comes down on the east brow of the crown, where the hill falls to the plain, and looks first at the city: nothing
          stands between it and Moscow, the slope runs down before it, the town lies below across the whole width, the Kremlin a little
          left of the middle (bearing 73°, 7,2 km). The angle of every house and church is still its true one; the lens is a man's
-         look that has found the city (36°), and the staff, the guard and the table are behind and to the left when he turns. */
-      eye: [21.5, 1.7, 2.5], aim: [79.7, -0.92, -12.0], fov: 36,
+         look that has found the city (28°, a normal lens), and the staff, the guard and the table are behind and to the left when he
+         turns. */
+      eye: [21.5, 1.7, 2.5], aim: [79.18, 0.02, -14.04], fov: 28,
       doors: [{ to: 'redoubt', at: [-23.2, 2.4], label: 'К брошенному редуту' }] },
     /* B-54: the unfinished redoubt on the west edge of the crown (its outline and place: ours) */
     { id: 'redoubt', name: 'Брошенный редут', kind: 'yard', bounds: [-49, -22, -20, 20], ceiling: 14,

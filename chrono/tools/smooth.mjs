@@ -360,7 +360,8 @@ await path('back to the globe again', async () => { await toGlobe(); await until
     await drag(size[0] * 0.15, 0, 20, 1500); await settle(800);
   });
   await path('back to the globe (Paris)', async () => { await toGlobe(); await until(() => !document.querySelector('.pg')); });
-  for (const id of ['winter-palace-1917', 'petrograd-1917', 'finland-station-1917', 'petrovsky-1812', 'bloody-sunday-1905']) {
+  /* B-59: the Poklonnaya too, whose first view is the whole of Moscow on the skyline */
+  for (const id of ['winter-palace-1917', 'petrograd-1917', 'finland-station-1917', 'petrovsky-1812', 'bloody-sunday-1905', 'poklonnaya-1812']) {
     await inScene(id); await walkScene(id);
     await path(`back to the globe (${id})`, async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
   }
