@@ -49,6 +49,7 @@ const FILES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'prechistenka-1919': () => import('./prechistenka-1919').then((m) => m.prechistenka1919),
   'prechistenka-1919-06': () => import('./prechistenka-1919').then((m) => m.prechistenka1919june),
   'maloyaroslavets-1812': () => import('./maloyaroslavets-1812').then((m) => m.maloyaroslavets1812),
+  'berezina-1812': () => import('./berezina-1812').then((m) => m.berezina1812),
 };
 /** The scenes whose people play small stories (H-25), and where these are written. */
 export const TALES: Readonly<Record<string, () => Promise<{ STORIES: Readonly<Record<string, Tales>> }>>> = {
