@@ -47,11 +47,13 @@ function skin(k: Skin, list: readonly Volume[], about: readonly Volume[], line: 
 /** A horse stands on the ground; one that stands higher than a house's first floor is a horse of bronze, on an arch or an attic: it neither
  *  nods nor breathes. */
 export const alive = (y: number): boolean => y < 6;
-/** A horse kept waiting in the snow digs at it with its off fore: seconds from bout to bout, strokes in a bout, seconds to a stroke, and
+/** A horse kept waiting in the snow digs at it with a fore leg: seconds from bout to bout, strokes in a bout, seconds to a stroke, and
  *  where in the stroke the hoof meets the snow. */
 export const PAW = { cycle: 17, strokes: 3, beat: 1.15, strike: 0.66 } as const;
 /** where in its cycle a horse begins, by its place (the shader reads the same number) */
 export const pawPhase = (x: number, z: number): number => { const c = (x * 1.3 + z * 2.9) * 0.13; return c - Math.floor(c); };
+/** which fore leg it digs with, −1 or 1, by its place too */
+export const pawSide = (x: number, z: number): number => { const c = (x * 1.3 + z * 2.9) * 0.37; return c - Math.floor(c) < 0.5 ? -1 : 1; };
 /** 1 where snow lies: the horses of the open scene paw. Set by whoever builds the scene's winter (breath.ts); one scene is open at a time. */
 export const pawing = { value: 0 };
 /** the nod about the withers at a second, radians (the shader's own) */
@@ -168,14 +170,16 @@ export function horseMaterial(uT: { value: number }): THREE.MeshStandardMaterial
           /* a grey's mane and tail are often grey too */
           if (aHorse.x > .5 && aHorse.x < 1.5) vColor.rgb = mix(vColor.rgb, instanceColor.rgb * .55, smoothstep(.2, .3, dot(instanceColor.rgb, vec3(.333))) * step(.3, hOwn(4.7)));
         #endif
-        if (aHorse.x < .5) {
+        /* a horse on an attic is of bronze, all of it (alive) */
+        if (instanceMatrix[3].y >= 6.) vColor.rgb = vec3(.07, .062, .042) * (.7 + .6 * color.g);
+        else if (aHorse.x < .5) {
           vColor.rgb = mix(vColor.rgb, vec3(.022, .018, .016), aHorse.y * (hOwn(3.1) < .62 ? .92 : .25));
           vColor.rgb = mix(vColor.rgb, vec3(.62, .59, .55), aHorse.z * (position.y > 1. ? step(hOwn(5.3), .45) : step(hOwn(8.9), .28) * step(.3, fract(hOwn(8.9) * 9. + sign(position.x) * .31 + sign(position.z) * .17))));
         }`)
       .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
         float ph = dot(instanceMatrix[3].xz, vec2(1.3, 2.9)), living = step(instanceMatrix[3].y, 6.), uT = uT * living;
-        if (uPaw * living > .5 && position.x > .05 && position.z < -.3 && position.y < .93 && aHorse.x < 2.5) {
-          /* the off fore digs the snow: drawn up and forward, struck down and back, three times over; then it stands */
+        if (uPaw * living > .5 && position.x * (fract(ph * .37) < .5 ? -1. : 1.) > .05 && position.z < -.3 && position.y < .93 && aHorse.x < 2.5) {
+          /* a fore leg digs the snow: drawn up and forward, struck down and back, three times over; then it stands */
           float bout = fract(uT / ${PAW.cycle.toFixed(1)} + fract(ph * .13)) * ${PAW.cycle.toFixed(1)} / ${PAW.beat.toFixed(2)};
           if (bout < ${PAW.strokes.toFixed(1)}) {
             float s = fract(bout), swing = .56 * smoothstep(0., .46, s) - .72 * smoothstep(.5, .72, s) + .16 * smoothstep(.76, 1., s);

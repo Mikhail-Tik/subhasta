@@ -1,7 +1,7 @@
 /* field3d/room/breath.ts — what hard frost does to the living (board task L-51): the breath of the people, of the crowd and of the horses
    stands in the air of a scene where snow lies, and a horse that waits digs the snow with its hoof and throws up its dust.
 
-   A breath leaves the mouth as a small jet, slows within a pace, widens, rises a little and is gone in about two seconds; the wind of
+   A breath leaves the mouth as a small jet, slows within a pace, widens, rises a little and is gone in about three seconds; the wind of
    the scene carries it. It is grey-blue in the shade of a house and catches fire where the low sun reaches it, most of all against the
    light: whether a mouth stands in the sun is reckoned from the scene's own walls. Where a walker breathed out, there the breath stays,
    and he walks on. One draw for all of it; nothing is remembered: every puff is a function of the scene's second. */
@@ -11,17 +11,17 @@ import type { OutdoorLight } from './nature';
 import type { DayWeather } from './weather';
 import { inScene, MAX_FIGURES } from './people';
 import { habit, placeAt } from './gait';
-import { alive, muzzleAt, PAW, pawing, pawPhase } from './horse';
+import { alive, muzzleAt, PAW, pawing, pawPhase, pawSide } from './horse';
 import { PUFF_GLSL, puffTile } from '../shared/puffs';
 import { wh } from './wind';
 
 const D2R = Math.PI / 180;
 /** the part of a breath that is breathed out, seconds; how long its last wisp lives */
-const OUT = 1.25, LIFE = 2.3;
+const OUT = 1.5, LIFE = 3.2;
 /** puffs of one breath: a figure's, one of a crowd's (farther off, hundreds of them), a horse's (two nostrils) */
-export const PUFFS = { figure: 7, crowd: 4, horse: 12 } as const;
+export const PUFFS = { figure: 9, crowd: 6, horse: 14 } as const;
 /** the snow of one stroke of a hoof: powder that hangs, and grains that fly */
-const POWDER = 9, GRAINS = 13;
+const POWDER = 12, GRAINS = 26;
 
 export interface Mouth {
   kind: 'figure' | 'crowd' | 'horse';
@@ -72,9 +72,19 @@ interface Wall { x: number; z: number; y0: number; y1: number; hx: number; hz: n
 export const wallsOf = (parts: readonly FabricPart[]): Wall[] => parts
   .filter((p) => p.material !== 'glass' && p.size[1] > 1.9 && p.size[0] * p.size[2] > 1.2 && Math.max(p.size[0], p.size[2]) > 1.6)
   .map((p) => ({ x: p.at[0], z: p.at[2], y0: p.at[1], y1: p.at[1] + p.size[1], hx: p.size[0] / 2, hz: p.size[2] / 2, c: Math.cos((p.turn ?? 0) * D2R), s: Math.sin((p.turn ?? 0) * D2R) }));
+/** What the scene's shadow map covers: a box about `centre`, `reach` to each side across the sun's way, its light standing `from` metres off.
+ *  A wall behind the light throws no shadow in the picture, and what lies outside the box is drawn sunlit: the breath follows the picture. */
+export interface ShadowBox { centre: THREE.Vector3; reach: number; from: number }
 /** Whether the sun at `dir` (unit) reaches the point past the walls. */
-export function inSun(walls: readonly Wall[], x: number, y: number, z: number, dir: { x: number; y: number; z: number }): boolean {
+export function inSun(walls: readonly Wall[], x: number, y: number, z: number, dir: { x: number; y: number; z: number }, box?: ShadowBox): boolean {
   if (dir.y <= 0) return false;
+  let limit = Infinity;
+  if (box) {
+    const dx = x - box.centre.x, dy = y - box.centre.y, dz = z - box.centre.z, along = dx * dir.x + dy * dir.y + dz * dir.z, flat = Math.hypot(dir.x, dir.z) || 1;
+    const across = (dx * dir.z - dz * dir.x) / flat, up = (dy - along * dir.y) / flat;
+    if (Math.abs(across) > box.reach || Math.abs(up) > box.reach) return true;
+    limit = box.from - along;
+  }
   for (const w of walls) {
     /* into the wall's own axes: a turn about y */
     const px = x - w.x, pz = z - w.z, ax = w.c * px - w.s * pz, az = w.s * px + w.c * pz, bx = w.c * dir.x - w.s * dir.z, bz = w.s * dir.x + w.c * dir.z;
@@ -85,14 +95,14 @@ export function inSun(walls: readonly Wall[], x: number, y: number, z: number, d
       near = Math.max(near, Math.min(a, b)); far = Math.min(far, Math.max(a, b));
       if (near > far) { hit = false; break; }
     }
-    if (hit && far > 0.05) return false;
+    if (hit && far > 0.05 && near < limit) return false;
   }
   return true;
 }
 
 export interface Breath {
   readonly mesh: THREE.Mesh;
-  light(l: OutdoorLight): void;
+  light(l: OutdoorLight, box?: ShadowBox): void;
   /** the scene's second; `outside`: the eye is under the open sky */
   update(t: number, outside: boolean): void;
   dispose(): void;
@@ -120,7 +130,7 @@ export function buildBreath(data: Pick<RoomScene, 'id' | 'spaces' | 'people' | '
   });
   const dust = i;
   for (const h of horses) for (let s = 0; s < PAW.strokes; s++) {
-    const c = Math.cos(h.turn * D2R), d = Math.sin(h.turn * D2R), hx = 0.15 * h.s, hz = -0.62 * h.s;
+    const c = Math.cos(h.turn * D2R), d = Math.sin(h.turn * D2R), hx = 0.15 * h.s * pawSide(h.x, h.z), hz = -0.62 * h.s;
     for (let q = 0; q < POWDER + GRAINS; q++, i++) {
       const side = wh(q * 3.1 + s, h.x + 4) - 0.5, bx = side * 0.9, bz = 1, l = Math.hypot(bx, bz), r = wh(q + 11, s * 5 + h.z);
       at.set([h.x + c * (hx + side * 0.08) + d * hz, h.y + 0.03, h.z - d * (hx + side * 0.08) + c * hz, 1], i * 4);
@@ -156,18 +166,18 @@ export function buildBreath(data: Pick<RoomScene, 'id' | 'spaces' | 'people' | '
           p.y += .1 * age * (.6 + .8 * seed);
           p += .05 * k * vec3(sin(seed * 41. + age * 1.9), sin(seed * 23. + age * 1.3), cos(seed * 37. + age * 1.6));
           p.xz += blown;
-          size = (.03 + .19 * pow(k, .62)) * aWay.z;
-          a = smoothstep(0., .05, k) * pow(1. - k, 1.35) * .5;
+          size = (.035 + .27 * pow(k, .6)) * aWay.z;
+          a = smoothstep(0., .04, k) * pow(1. - k, 1.15) * .85;
         } else if (kind < 1.5) {
           /* the powder a hoof throws back: it spreads low and hangs */
           p += dir * (.25 + .75 * seed) * (1. - exp(-2.6 * age)) + vec3(0., (.12 + .42 * fract(seed * 7.7)) * (1. - exp(-2.2 * age)) - .05 * age, 0.);
           p.xz += blown;
-          size = .05 + .24 * pow(k, .6);
-          a = smoothstep(0., .04, k) * pow(1. - k, 1.5) * .75;
+          size = .06 + .3 * pow(k, .6);
+          a = smoothstep(0., .04, k) * pow(1. - k, 1.2) * .95;
         } else {
           /* the grains: up, back and down by their weight */
           p += dir * (.7 + 1.5 * seed) * age + vec3(0., (1.1 + 1.5 * fract(seed * 5.3)) * age - 4.9 * age * age, 0.);
-          size = .008 + .013 * fract(seed * 9.1);
+          size = .004 + .008 * fract(seed * 9.1) * fract(seed * 9.1);
           a = step(0., p.y - aAt.y + .03) * (1. - k * .3);
         }
         vec4 mvPosition = viewMatrix * vec4(p, 1.);
@@ -190,9 +200,9 @@ export function buildBreath(data: Pick<RoomScene, 'id' | 'spaces' | 'people' | '
         vec2 o = vec2(vSeed * 7.13, vSeed * 3.71 + uT * .02);
         float n = texture2D(uPuffs, vQ * .16 + o).r * .6 + texture2D(uPuffs, vQ * .41 - o.yx).r * .4;
         float a = vKind > 1.5 ? vA : vA * (1. - r) * (1. - r) * mix(1., smoothstep(.2 + .3 * vK, .75, n) * 1.5, .75);
-        vec3 sky = mix(uHorizon, uTop, .45), sun = mix(vec3(1., .66, .38), vec3(1., .95, .87), smoothstep(0., .35, uSun.y)) * uSunK * smoothstep(-.03, .06, uSun.y);
-        vec3 col = sky * .95 + sun * vLit * (.42 + 1.9 * vAgainst);
-        gl_FragColor = vec4(col, min(1., a * (1. + .8 * vLit * vAgainst)));
+        vec3 air = mix(uHorizon, uTop, .45), sky = mix(air, dot(air, vec3(.2126, .7152, .0722)) * (vKind < .5 ? vec3(.86, .98, 1.24) : vec3(.78, .98, 1.4)), .85), sun = mix(vec3(1., .66, .38), vec3(1., .95, .87), smoothstep(0., .35, uSun.y)) * uSunK * smoothstep(-.03, .06, uSun.y);
+        vec3 col = sky * .95 + sun * vLit * (.3 + 1.05 * vAgainst);
+        gl_FragColor = vec4(col, min(1., a * (1. + .25 * vLit * vAgainst)));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         #include <fog_fragment>
@@ -205,11 +215,11 @@ export function buildBreath(data: Pick<RoomScene, 'id' | 'spaces' | 'people' | '
   aAt.setUsage(THREE.DynamicDrawUsage); aWay.setUsage(THREE.DynamicDrawUsage);
   return {
     mesh,
-    light(l) {
+    light(l, box) {
       sun.copy(l.sun).normalize();
       (uniforms.uSun!.value as THREE.Vector3).copy(sun); uniforms.uSunK!.value = l.sunK; (uniforms.uTop!.value as THREE.Color).copy(l.top); (uniforms.uHorizon!.value as THREE.Color).copy(l.horizon);
-      mouths.forEach((m, j) => { const o = first[j]!, lit = inSun(walls, at[o * 4]!, at[o * 4 + 1]!, at[o * 4 + 2]!, sun) ? 1 : 0; for (let q = 0; q < PUFFS[m.kind]; q++) at[(o + q) * 4 + 3] = lit; });
-      for (let q = dust; q < n; q += POWDER + GRAINS) { const lit = inSun(walls, at[q * 4]!, at[q * 4 + 1]! + 0.3, at[q * 4 + 2]!, sun) ? 1 : 0; for (let e = 0; e < POWDER + GRAINS; e++) at[(q + e) * 4 + 3] = lit; }
+      mouths.forEach((m, j) => { const o = first[j]!, lit = inSun(walls, at[o * 4]!, at[o * 4 + 1]!, at[o * 4 + 2]!, sun, box) ? 1 : 0; for (let q = 0; q < PUFFS[m.kind]; q++) at[(o + q) * 4 + 3] = lit; });
+      for (let q = dust; q < n; q += POWDER + GRAINS) { const lit = inSun(walls, at[q * 4]!, at[q * 4 + 1]! + 0.3, at[q * 4 + 2]!, sun, box) ? 1 : 0; for (let e = 0; e < POWDER + GRAINS; e++) at[(q + e) * 4 + 3] = lit; }
       aAt.needsUpdate = true;
     },
     update(t, outside) {

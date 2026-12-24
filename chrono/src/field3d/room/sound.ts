@@ -5,9 +5,12 @@
 
 import type { SoundLayer } from '../../types/sandbox';
 
-export interface Listening { space: string; walking: boolean; fire: number; seconds: number }
+export interface Listening { space: string; outside?: boolean; walking: boolean; fire: number; seconds: number }
 
-export function createRoomSound(layers: SoundLayer[]) {
+/** a number of its own for each step, 0..1 */
+const footOf = (i: number): number => { const s = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); };
+
+export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; crowd?: boolean } = {}) {
   const ctx = new AudioContext();
   const main = ctx.createGain();
   main.gain.value = 0.5;
@@ -43,14 +46,20 @@ export function createRoomSound(layers: SoundLayer[]) {
     o.start(when); o.stop(when + dur + 0.02);
     o.onended = () => { o.disconnect(); g.disconnect(); };
   }
-  function burst(freq: number, dur: number, level: number, when = ctx.currentTime) {
+  function burst(freq: number, dur: number, level: number, when = ctx.currentTime, q = 3) {
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 3;
+    s.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
     g.gain.setValueAtTime(level, when);
     g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
     s.connect(f).connect(g).connect(main);
     s.start(when, (freq * 7) % 1.5, dur + 0.05);
     s.onended = () => { s.disconnect(); f.disconnect(); g.disconnect(); };
+  }
+  /** a foot on frozen snow: the crust gives way in a run of short dry squeaks that climb and close, over a dull press of the sole */
+  function creak(level: number, own: number, when = ctx.currentTime) {
+    const n = 7 + Math.floor(own * 4), base = 1500 + 900 * own;
+    burst(170, 0.14, level * 0.55, when);
+    for (let i = 0; i < n; i++) { const k = i / (n - 1); burst(base * (1 + 0.38 * k) * (1 + 0.05 * Math.sin(i * 2.4 + own * 9)), 0.026, level * (0.35 + 0.9 * Math.sin(Math.PI * (0.15 + 0.8 * k))), when + 0.02 + 0.17 * k * (0.85 + 0.3 * own), 11); }
   }
   const beds = new Map<SoundLayer['id'], { gain: GainNode; filter: BiquadFilterNode }>();
   for (const l of layers) {
@@ -61,7 +70,7 @@ export function createRoomSound(layers: SoundLayer[]) {
     else if (l.id === 'crowd') beds.set('crowd', bed('bandpass', 700, 0.5));
     else if (l.id === 'rain') beds.set('rain', bed('highpass', 1700, 0.3));
   }
-  let lastTick = -1, lastStep = 0, lastQuill = 0, lastGlass = 0, lastBell = -1, lastPop = 0, disposed = false;
+  let lastTick = -1, lastStep = 0, lastQuill = 0, lastGlass = 0, lastBell = -1, lastPop = 0, lastFoot = -1, disposed = false;
   const level = (l: SoundLayer, space: string) => (l.space === '*' || l.space === space ? l.gain : l.gain * 0.18);
   return {
     async play() { if (!disposed && ctx.state !== 'running') await ctx.resume(); },
@@ -110,7 +119,10 @@ export function createRoomSound(layers: SoundLayer[]) {
         }
         if (l.id === 'glass' && t - lastGlass > 9 + ((Math.floor(t) * 7) % 5)) { lastGlass = t; blip(2900, 0.9, g * 0.25, 'sine'); blip(4350, 0.6, g * 0.12, 'sine', now + 0.01); }
         if (l.id === 'bells' && Math.floor(t / 4) !== lastBell) { lastBell = Math.floor(t / 4); blip(196, 3.5, g * 0.3, 'sine'); blip(392.5, 2.6, g * 0.12, 'sine'); }
-        if (l.id === 'steps' && f.walking && t - lastStep > 0.52) { lastStep = t; burst(180, 0.12, g * 0.6); }
+        const snow = !!ground.snow && f.outside === true;
+        if (l.id === 'steps' && f.walking && t - lastStep > 0.52) { lastStep = t; if (snow) creak(g * 1.1, footOf(Math.floor(t / 0.52))); else burst(180, 0.12, g * 0.6); }
+        /* a crowd on the snow is never quite still: here and there a foot creaks, at moments set by the clock */
+        if (l.id === 'steps' && snow && ground.crowd && Math.floor(t / 0.24) !== lastFoot) { lastFoot = Math.floor(t / 0.24); const own = footOf(lastFoot + 77); if (own < 0.62) creak(g * (0.12 + 0.4 * own), own / 0.62); }
       }
       /* the fire's crackle: pops at irregular, deterministic moments, more of them as it burns */
       if (f.fire > 0 && t - lastPop > 0.25 + 1.2 * (1 - f.fire) + ((Math.floor(t * 10) * 17) % 11) / 22) {

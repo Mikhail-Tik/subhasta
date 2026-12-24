@@ -30,6 +30,8 @@ export interface DayWeather {
   wind: [number, number];
   /** snow lies on the ground, on the roofs beyond the panes, and throws the light back */
   snow: boolean;
+  /** a clear day over snow, 0..1: the shade is lit by the blue of the sky alone, and is blue */
+  blue: number;
 }
 
 /** a light wind in the record's measure (0 still … 1 storm): what a scene without a record has */
@@ -38,10 +40,19 @@ export const LIGHT_WIND = 0.4;
 /** The engine's own guess for a scene that says nothing: snow from November to March north of 45°. */
 export const northernWinter = (data: Pick<RoomScene, 'date' | 'lat'>): boolean => { const month = Number(/^[+-]?\d+-(\d\d)/.exec(data.date)?.[1] ?? 6); return (month <= 3 || month >= 11) && data.lat > 45; };
 
+const blueOf = (cover: number): number => Math.min(1, Math.max(0, (0.55 - cover) / 0.4));
+/** The light of the shade on such a day: as bright as it was, turned towards the sky overhead. */
+export function frostShade(sky: THREE.Color, top: THREE.Color, blue: number): THREE.Color {
+  if (blue <= 0) return sky;
+  const lum = (c: THREE.Color): number => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b, was = lum(sky), to = top.clone().multiplyScalar(was / Math.max(1e-6, lum(top)));
+  return sky.lerp(to, 0.42 * blue);
+}
+
 /** The weather of a scene: its record, or what the engine gives a scene without one. */
 export function weatherOf(data: Pick<RoomScene, 'id' | 'weather' | 'north' | 'date' | 'lat'>): DayWeather {
   const winter = northernWinter(data), w = data.weather, seeded = windOf(data.id);
-  if (!w) return { cover: FAIR, grey: 0, sun: 1, window: 1, haze: 0, falls: winter ? { kind: 'snow', k: 0.6 } : null, wet: 0, wind: seeded, snow: winter };
+  if (!w) return { cover: FAIR, grey: 0, sun: 1, window: 1, haze: 0, falls: winter ? { kind: 'snow', k: 0.6 } : null, wet: 0, wind: seeded, snow: winter, blue: winter ? blueOf(FAIR) : 0 };
+  const lies = w.snow ?? winter;
   const falls = w.falls && w.falls.k > 0 ? { ...w.falls } : null, rain = falls?.kind === 'rain' ? falls.k : 0;
   const grey = Math.min(0.6, Math.max(0, (w.cover - FAIR) / 1.4) + 0.12 * rain);
   const force = Math.min(2.2, Math.max(0.2, (w.wind?.k ?? LIGHT_WIND) / LIGHT_WIND));
@@ -50,7 +61,7 @@ export function weatherOf(data: Pick<RoomScene, 'id' | 'weather' | 'north' | 'da
   const way: [number, number] = to === null ? seeded : [Math.sin(to), -Math.cos(to)];
   return {
     cover: w.cover, grey, sun: Math.max(0.06, 1 - 1.7 * grey), window: 1 - 0.55 * grey, haze: Math.min(1, (w.haze ?? 0) + 0.3 * rain),
-    falls, wet: rain > 0 ? Math.min(1, 0.55 + 0.45 * rain) : 0, wind: [way[0] * force, way[1] * force], snow: w.snow ?? winter,
+    falls, wet: rain > 0 ? Math.min(1, 0.55 + 0.45 * rain) : 0, wind: [way[0] * force, way[1] * force], snow: lies, blue: lies && rain === 0 ? blueOf(w.cover) : 0,
   };
 }
 
@@ -76,6 +87,8 @@ export interface Falls {
   readonly mesh: THREE.Object3D;
   /** the eye, the scene's second, and how light the hour is (0 night … 1 day) */
   update(eye: THREE.Vector3, t: number, day: number): void;
+  /** the way to the sun (unit) */
+  sun(dir: THREE.Vector3): void;
   dispose(): void;
 }
 
@@ -92,16 +105,17 @@ export function buildFalls(day: DayWeather, spaces: RoomScene['spaces']): Falls 
   geometry.setAttribute('position', new THREE.BufferAttribute(place, 3));
   geometry.setAttribute('aOwn', new THREE.BufferAttribute(own, 2));
   const uniforms = {
-    uT: { value: 0 }, uEye: { value: new THREE.Vector3() }, uDay: { value: 1 }, uK: { value: k }, uRooms: { value: rooms }, uCeil: { value: ceilings },
+    uT: { value: 0 }, uEye: { value: new THREE.Vector3() }, uDay: { value: 1 }, uK: { value: k }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uRooms: { value: rooms }, uCeil: { value: ceilings },
     uDrift: { value: new THREE.Vector3(day.wind[0] * of.drift, -of.fall, day.wind[1] * of.drift) },
   };
   const material = new THREE.ShaderMaterial({
     uniforms, transparent: true, depthWrite: false, fog: false,
     defines: { [kind.toUpperCase()]: '' },
     vertexShader: /* glsl */ `
-      attribute vec2 aOwn; uniform float uT, uK, uDay; uniform vec3 uEye, uDrift; uniform vec4 uRooms[8]; uniform float uCeil[8];
-      varying float vA;
+      attribute vec2 aOwn; uniform float uT, uK, uDay; uniform vec3 uEye, uDrift, uSun; uniform vec4 uRooms[8]; uniform float uCeil[8];
+      varying float vA, vGold;
       void main() {
+        vGold = 0.;
         const vec3 B = vec3(${SIDE.toFixed(1)}, ${HIGH.toFixed(1)}, ${SIDE.toFixed(1)});
         vec3 low = uEye - vec3(B.x * .5, ${UNDER.toFixed(1)}, B.z * .5);
         /* each at its own pace; the box is tiled in the world, so nothing moves with the eye */
@@ -121,6 +135,9 @@ export function buildFalls(day: DayWeather, spaces: RoomScene['spaces']): Falls 
         #ifdef RIME
           /* needles of ice in hard frost: seen only as they turn to the light, and by day */
           vA *= pow(max(0., sin(uT * (1.4 + aOwn.x) + aOwn.x * 911.)), 9.) * uDay;
+          /* ice throws the light on ahead: against the low sun the air is full of gold sparks, away from it there are few */
+          float against = pow(max(dot(normalize(p - uEye), uSun), 0.), 5.) * smoothstep(-.02, .05, uSun.y);
+          vGold = against; vA *= .45 + 1.6 * against;
         #endif
         vec4 v = viewMatrix * vec4(p, 1.);
         gl_Position = roofed > .5 ? vec4(2., 2., 2., 1.) : projectionMatrix * v;
@@ -129,13 +146,13 @@ export function buildFalls(day: DayWeather, spaces: RoomScene['spaces']): Falls 
         #endif
       }`,
     fragmentShader: /* glsl */ `
-      uniform float uDay; varying float vA;
+      uniform float uDay; varying float vA, vGold;
       void main() {
         #ifdef RAIN
           gl_FragColor = vec4(mix(vec3(.2, .23, .29), vec3(.74, .78, .82), uDay), vA);
         #else
           vec2 c = gl_PointCoord - .5; float a = 1. - smoothstep(.12, .25, dot(c, c));
-          gl_FragColor = vec4(mix(vec3(.36, .4, .5), vec3(.95, .97, 1.), uDay), vA * a * .85);
+          gl_FragColor = vec4(mix(mix(vec3(.36, .4, .5), vec3(.95, .97, 1.), uDay), vec3(1., .86, .6), .8 * vGold), min(1., vA * a * .85));
         #endif
       }`,
   });
@@ -146,6 +163,7 @@ export function buildFalls(day: DayWeather, spaces: RoomScene['spaces']): Falls 
   return {
     mesh,
     update(eye, t, light) { uniforms.uEye.value.copy(eye); uniforms.uT.value = t; uniforms.uDay.value = light; },
+    sun(dir) { uniforms.uSun.value.copy(dir); },
     dispose() { mesh.removeFromParent(); geometry.dispose(); material.dispose(); },
   };
 }
