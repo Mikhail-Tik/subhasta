@@ -413,7 +413,7 @@ export const sukharevka1922: RoomScene = {
       action: { verb: 'Развернуть шубу', done: 'Шуба на меху', states: 2 },
     },
     {
-      id: 'kalach', name: 'Лоток с калачами и бубликами', shape: 'dost-tray', space: 'square', at: [-3.2, 0, 38.3], turn: 168, feel: 'wood', lenses: ['society', 'science'],
+      id: 'kalach', name: 'Лоток с калачами и бубликами', shape: 'dost-tray', space: 'square', at: [-3.48, 0, 37.95], turn: -8, feel: 'wood', lenses: ['society', 'science'],
       caption: once('Хлебом снова торгуют с лотка: летом 1922 года частная торговля законна, и продуктами тоже.',
         'Маккензи (p. 208; перевод редакции). Лоток, калачи и бублики — наше допущение по облику московской уличной торговли; описания лотков 1922 года в прочитанном нет.',
         at('mackenzie1923', 'p. 208')),

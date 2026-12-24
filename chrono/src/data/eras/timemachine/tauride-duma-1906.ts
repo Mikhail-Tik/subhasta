@@ -398,7 +398,7 @@ export const taurideDuma1906: RoomScene = {
       action: { verb: 'Открыть статью 86', done: '«Никакой новый закон…»', states: 2 },
     },
     {
-      id: 'spisok', name: 'Список членов Думы', shape: 'dost-journal', space: 'zal', at: [SUIT[0] + 0.42, 0.77, SUIT[1] - 0.6], turn: 30, feel: 'paper', lenses: ['society', 'science'],
+      id: 'spisok', name: 'Список членов Думы', shape: 'dost-journal', space: 'zal', at: [SUIT[0] + 0.41, 0.77, SUIT[1] - 0.76], turn: 30, feel: 'paper', lenses: ['society', 'science'],
       caption: yes('Книжка у Сытина, 1906: список и биографии депутатов. «Большинство их не знает друг друга или знает только по имени».',
         at('sytin1906', 'предисловие, л. 6 копии')),
       detail: yes('По сословиям: крестьян 204 (45,5%), дворян 164 (36,7%), мещан 20, казаков 12, купцов 11, духовного звания 14. Для сравнения, по переписи 1897 года крестьяне — 84,16% жителей империи, дворяне — 1,47%.',

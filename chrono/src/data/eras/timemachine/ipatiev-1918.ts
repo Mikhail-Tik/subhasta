@@ -562,7 +562,7 @@ export const ipatiev1918: RoomScene = {
         at('sokolov1925', 'с. 163, 192')),
     },
     {
-      id: 'monpansie', name: 'Баночка с монпансье', shape: 'snuffbox', space: 'knyazhny', at: [-2.65, SILL + 0.005, IZ - 0.2], turn: 0, feel: 'metal', lenses: ['society', 'science'],
+      id: 'monpansie', name: 'Баночка с монпансье', shape: 'snuffbox', space: 'knyazhny', at: [-2.65, SILL + 0.005, IZ - 0.17], turn: 0, feel: 'metal', lenses: ['society', 'science'],
       caption: yes('На подоконнике — небольшая баночка, в ней одна конфетка-монпансье. На окне висит мягкий песочный плед царя.',
         at('sokolov1925', 'с. 162')),
       detail: once('В ванной, на окне, заклеенном синей бумагой, Наметкин нашёл глиняный горшок с посеянным овсом и жестяную крышку от коробки печенья «Жорж Борман».',
@@ -579,7 +579,7 @@ export const ipatiev1918: RoomScene = {
       action: { verb: 'Раскрыть Библию', done: 'Засушенные полевые цветы', states: 2 },
     },
     {
-      id: 'playbill', name: 'Роли английской пьесы', shape: 'tar-letter', space: 'knyazhny', at: [-0.85, 0.005, 6.05], turn: -70, feel: 'paper', lenses: ['art', 'society'],
+      id: 'playbill', name: 'Роли английской пьесы', shape: 'tar-letter', space: 'knyazhny', at: [STAND[0] + 0.15, 0.005, STAND[1] + 0.22], turn: -20, feel: 'paper', lenses: ['art', 'society'],
       caption: yes('Под тумбой для цветов — листок с ролями английской пьесы: Анастасия, Мария, Алексей и учитель Гиббс. Дата: «4 февраля 1918 г. Тобольск».',
         at('sokolov1925', 'с. 163')),
       detail: yes('Там же — карточка Марии и визитная карточка доктора Боткина. Сидней Гиббс доехал с детьми до Екатеринбурга, но проститься с ними ему не дали: «не пустили».',
