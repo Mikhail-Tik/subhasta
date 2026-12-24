@@ -1823,6 +1823,109 @@
   ]
  },
  {
+  "id": "council-russia-needs-peace-1806",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1806-01-19",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Совет после Аустерлица: «нужен России мир»",
+  "context": "7 (19) января 1806 года, Петербург. Совет собирается вечером, в шестом часу, при императоре. Два дня назад ему прочли мир Австрии с Францией, теперь — депеши из Берлина. Члены подают мнения; Д. П. Трощинский говорит коротко.",
+  "excerpt": {
+   "text": "Действительный тайный советник Трощинский изъявил, что, не упражнявшись никогда в делах политических, он… находит только, что нужен России мир, в чем утверждается он и общим всех членов Совета мнением. Но как россиянин, любящий свое отечество, он желает, чтобы всемерно сохранена была целость границ Империи…",
+   "lang": "ru",
+   "speaker": "Государственный совет"
+  },
+  "provenance": {
+   "sourceId": "gossovet-archive-1878-t3-2",
+   "citationDetail": "Стб. 1146–1148: «1806 года, января 7. — Совет собрался в 6 часу пополудни…»; выдержка — стб. 1148. Заседание 5 января (мир Австрии с Францией) — стб. 1144.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.939,
+    "lng": 30.316
+   }
+  }
+ },
+ {
+  "id": "maistre-emperor-came-back-1806",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1806-01-31",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Де Местр: царь вернулся в Петербург, «не останавливаясь нигде»",
+  "context": "Конец декабря 1805 — 19 (31) января 1806 года, Петербург. Сардинский посланник пишет своему королю об Аустерлице: Александр I тотчас вернулся в столицу, и в городе об этом много говорят.",
+  "excerpt": {
+   "text": "L'empereur est revenu sur-le-champ à Pétersbourg sans s'arrêter nulle part. Que n'a-t-on pas dit, Sire, sur ce retour! Il est certain que par cette démarche l'empereur pouvait paraître convenir de sa défaite, abandonner la partie et dégoûter les troupes. Néanmoins… je n'aurai pas la force de le blâmer.",
+   "lang": "fr",
+   "speaker": "Жозеф де Местр",
+   "addressee": "король Сардинии Виктор Эммануил I",
+   "translation": {
+    "text": "Император тотчас вернулся в Петербург, нигде не останавливаясь. Чего только, государь, не говорили об этом возвращении! Несомненно, этим шагом император мог показаться признавшим свое поражение, бросившим игру и отбившим у войск охоту. И все же… у меня не хватит духу его осудить.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-maistre-memoires-1858-letters",
+   "citationDetail": "Гл. IX «Correspondance sur Austerlitz», донесение «Au Roi (Commencée à la fin de décembre 1805, achevée le 19 (31) janvier 1806)», с. 193–208; выдержка — с. 200",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  }
+ },
+ {
+  "id": "maistre-blow-on-a-robust-head-1806",
+  "chapterId": "austerlitz",
+  "date": {
+   "start": "1806-02-27",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Де Местр: Аустерлиц для России — удар по голове крепкого человека",
+  "context": "15 (27) февраля 1806 года, Петербург. Через три месяца после битвы де Местр подводит итог: Россия только оглушена, а сам император, по его словам, побежден сильнее своей армии.",
+  "excerpt": {
+   "text": "La bataille d'Austerlitz n'est pour la Russie qu'un coup frappé sur la tête d'un homme robuste, et dont il ne résulte qu'un étourdissement passager. … Hélas! il a été plus vaincu que son armée à Austerlitz.",
+   "lang": "fr",
+   "speaker": "Жозеф де Местр",
+   "translation": {
+    "text": "Битва при Аустерлице для России — лишь удар по голове крепкого человека, от которого бывает только мимолетное оглушение. … Увы! он побежден сильнее, чем его армия при Аустерлице.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "c10-maistre-memoires-1858-letters",
+   "citationDetail": "Гл. IX, записка «15 (27) février 1806» (в издании — «Note mal déchiffrée par la chancellerie sarde»), с. 208–210; выдержка — с. 210",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "later": true
+ },
+ {
   "id": "boulogne-rockets-1806",
   "chapterId": "tilsit",
   "date": {
