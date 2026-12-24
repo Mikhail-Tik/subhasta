@@ -47,9 +47,9 @@ const DAY: Record<string, Day> = {
     { act: 'look-out', at: [0.6, -20], for: 12, goal: 'Ждёт дрожек с аванпостов.', note: ours('Смотрит на дорогу: оттуда привезут Лористона.', 'Посол приехал на дрожках с князем Волконским мимо биваков — с. 76—77; что его высматривали, — наше.', MD('76–77')) },
     { act: 'listen', with: 'officer-2', for: 12, note: ours('Слушает соседа.', EVENING, MD('77')) },
   ] },
-  'sentry-1': { does: [{ act: 'stand-guard', holds: 'rifle', goal: 'Пропустить в избу посла, и никого больше.',
+  'sentry-1': { does: [{ act: 'stand-guard', goal: 'Пропустить в избу посла, и никого больше.',
     note: once('Стоит на часах у дверей фельдмаршала.', 'Часовые у дверей фельдмаршала — с. 127: им присылали деньги из Казанского женского монастыря. Лористона Кутузов принял одного (с. 77).', MD('77, 127')) }] },
-  'sentry-2': { does: [{ act: 'stand-guard', holds: 'rifle', note: once('Стоит на часах у избы.', 'Часовые у дверей фельдмаршала — с. 127.', MD('127')) }] },
+  'sentry-2': { does: [{ act: 'stand-guard', note: once('Стоит на часах у избы.', 'Часовые у дверей фельдмаршала — с. 127.', MD('127')) }] },
   cook: { does: [
     { act: 'stoke', holds: 'poker', at: FIRE, for: 16, goal: 'К приезду посла каша должна быть с мясом и песни — громкие.', note: once('Мешает кашу с мясом и подгребает угли.', 'Кашу с мясом велено варить всем (с. 77); этот кашевар — собирательный.', MD('77')) },
     { act: 'eat', holds: 'spoon', for: 7, note: ours('Пробует, посолена ли.', 'Наше допущение.', MD('77')) },
@@ -90,9 +90,12 @@ const DAY: Record<string, Day> = {
   'camp-1-4': { does: [{ act: 'doze', note: ours('Задремал у костра.', 'Наше допущение: за спиной у армии четыре месяца на биваках (с. 126).', MD('126')) }] },
   'camp-2-1': { does: [{ act: 'stoke', holds: 'poker', at: [26, 46], note: once('Варит кашу с мясом.', EVENING, MD('77')) }] },
   'camp-2-2': { does: [{ act: 'mend', note: ours('Чинит амуницию: приказано «пересмотреть оружие».', 'Приказ 22 сентября — с. 21; «амуничные вещи были исправлены» — с. 125.', MD('21, 125')) }] },
-  'camp-2-3': { does: [{ act: 'drink', holds: 'cup', note: once('Пьёт винную порцию.', 'Три раза в неделю, а в дурную погоду ежедневно, — с. 125; что сегодня её день, — наше.', MD('125')) }] },
+  'camp-2-3': { does: [{ act: 'drink', holds: 'charka', note: once('Пьёт винную порцию.', 'Три раза в неделю, а в дурную погоду ежедневно, — с. 125; что сегодня её день, — наше.', MD('125')) }] },
   'camp-2-4': { does: [{ act: 'count', holds: 'coins', mind: 'Пять рублей — за Бородино.', note: once('Пересчитывает наградные.', 'Нижним чинам роздали по 5 рублей на человека за Бородино — с. 125; день выдачи не назван.', MD('125')) }] },
 };
+
+/** who steps aside for the poet on the log */
+const PLACE: Record<string, [number, number]> = { 'militia-4': [-4.7, 8.1] };
 
 /* ———— those whom the sources saw in the camp beside the soldiers ———— */
 const SON: [number, number] = [5.5, 22.3], MOTHER: [number, number] = [5.5, 21.72];
@@ -113,7 +116,7 @@ export const NEWCOMERS: Figure[] = [
     note: once('Ополченец, которого нашла мать.', NOBODY + 'С. 126. ' + CAMP, MD('126'), MILITIA_AT()),
     does: [{ act: 'embrace', with: 'mother', note: once('Обнимает мать.', 'С. 126.', MD('126')) }] },
   /* a wife has been told */
-  { id: 'widow', space: 'street', dress: 'rus-woman', pose: 'stand', at: [6.3, 26.0], turn: 60, height: 1.6, palette: [0x4a4642, 0xcfc4ae, 0x3a3430], wears: { hat: 'shawl', hatColor: 0x3e3a38 },
+  { id: 'widow', space: 'street', dress: 'rus-woman', pose: 'stand', at: [6.3, 26.0], turn: 60, height: 1.6, palette: [0x4a4642, 0xcfc4ae, 0x3a3430], wears: { hat: 'kerchief', hatColor: 0x3e3a38 },
     note: once('Жена солдата. Она опоздала.', WOMAN + '«…или проливались слёзы о падших за родину» — Михайловский-Данилевский, ч. 3, с. 126. ' + CAMP, MD('126')),
     does: [{ act: 'weep', goal: 'Пришла с гостинцами отыскать мужа.', note: once('Плачет: ей сказали, что муж убит.', 'С. 126.', MD('126')) }] },
   { id: 'comrade', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [5.25, 26.4], turn: facing([5.25, 26.4], [6.3, 26.0]), height: 1.71, wears: { hat: 'bare' },
@@ -129,14 +132,14 @@ export const NEWCOMERS: Figure[] = [
   /* the camp's market: a watch out of a Frenchman's pocket */
   { id: 'seller', space: 'street', dress: 'grenadier-1812', pose: 'talk', at: SELLER, turn: facing(SELLER, TAKER), height: 1.75,
     note: once('Солдат продаёт отнятое у французов.', SOLDIER + '«На площадях и рынках тарутинских солдаты продают отнятые у французов вещи: серебро, платье, часы, перстни» — Ф. Н. Глинка, 30 сентября, через неделю после вечера сцены.', SOLDIER_AT(), GL()),
-    does: [{ act: 'hand', with: 'taker', note: once('Предлагает часы.', 'Глинка, с. 84.', GL()) }] },
+    does: [{ act: 'hand', holds: 'watch', with: 'taker', note: once('Предлагает часы.', 'Глинка, с. 84.', GL()) }] },
   { id: 'taker', space: 'street', dress: 'militia-1812', pose: 'stand', at: TAKER, turn: facing(TAKER, SELLER), height: 1.67, palette: [0x9a8466, 0x6e695e, 0x6a4a2a],
     note: ours('Ополченец торгуется.', NOBODY + 'Покупатель — собирательный. ', MILITIA_AT(), GL()),
     does: [{ act: 'argue', with: 'seller', for: 12, note: ours('Торгуется: больно дорого.', 'Наше допущение.', GL()) }, { act: 'listen', with: 'seller', for: 8, note: ours('Слушает, идут ли часы.', 'Наше допущение.', GL()) }] },
   /* winter is coming: felt boots from the cart */
   { id: 'store', space: 'street', dress: 'grenadier-1812', pose: 'talk', at: STORE, turn: facing(STORE, SHOD), height: 1.69, wears: { hat: 'bare' },
     note: once('Каптенармус раздаёт с воза валенки и полушубки.', SOLDIER + '«Людей снабдили сапогами, валенками, полушубками» — Михайловский-Данилевский, ч. 3, с. 125. Кто раздавал, не сказано. ' + CAMP, SOLDIER_AT(), MD('125')),
-    does: [{ act: 'write', holds: 'pen', for: 12, note: ours('Отмечает в списке, кому выдано.', 'Наше допущение.', MD('125')) }, { act: 'hand', with: 'shod', for: 10, goal: 'Раздать до темноты.', note: once('Выдаёт валенки.', 'С. 125.', MD('125')) }] },
+    does: [{ act: 'write', holds: 'pen', for: 12, note: ours('Отмечает в списке, кому выдано.', 'Наше допущение.', MD('125')) }, { act: 'hand', holds: 'valenki', with: 'shod', for: 10, goal: 'Раздать до темноты.', note: once('Выдаёт валенки.', 'С. 125.', MD('125')) }] },
   { id: 'shod', space: 'street', dress: 'militia-1812', pose: 'stand', at: SHOD, turn: facing(SHOD, STORE), height: 1.72, palette: [0x6a5a48, 0x5e5448, 0x7a3a2a], wears: { coat: 'tulup', hat: 'lamb', feet: 'valenki', sash: 0x7a3a2a },
     note: once('Получил полушубок и валенки.', NOBODY + 'Овчины заготовляли с августа в пяти губерниях — с. 125. ' + CAMP, MD('125'), MILITIA_AT()),
     does: [{ act: 'dress', note: once('Запахивает новый полушубок.', 'С. 125.', MD('125')) }] },
@@ -146,7 +149,7 @@ export const NEWCOMERS: Figure[] = [
     note: once(i === 1 ? 'Запевала роты.' : 'Ротный песенник.', SOLDIER + 'Людям велено «петь песни, сопровождаемые музыкою» — Михайловский-Данилевский, ч. 3, с. 77. Что пели, не записано.', SOLDIER_AT(), MD('77')),
     does: [{ act: 'sing', goal: 'Петь до приезда посла, чтобы слышал.', note: once(i === 1 ? 'Запевает.' : 'Подхватывает.', EVENING, MD('77')) }] })),
   /* the poet of the militia: the sheet on the log is his */
-  { id: 'zhukovsky', space: 'street', dress: 'tailcoat-1820s', pose: 'sit', at: [FIRE[0] - 2.2, FIRE[1] - 1.12], turn: -90, height: 1.78, palette: [0x6e695e, 0x4a4640, 0xe6e0d2], wears: { coat: 'overcoat', color: 0x77725f, hat: 'cap', hatColor: 0x6e695e },
+  { id: 'zhukovsky', space: 'street', dress: 'tailcoat-1820s', pose: 'sit', at: [FIRE[0] - 2.2, FIRE[1] - 1.12], turn: -90, height: 1.78, palette: [0x6e695e, 0x4a4640, 0xe6e0d2], wears: { coat: 'overcoat', color: 0x77725f, hat: 'forage', hatColor: 0x6e695e },
     note: once('В. А. Жуковский, поэт, в Московском ополчении. Ему 29 лет.', '«Автор писал эти стихи после отдачи Москвы, перед сражением при Тарутине, находясь в Московском Ополчении» — его примечание (т. 1, 1835, с. 289). У какого огня и в какой вечер он писал, неизвестно: место наше. Лицо пока собирательное.', at('zhukovsky-1835', 'т. 1, с. 221, 289')),
     does: [{ act: 'write', holds: 'pen', for: 20, goal: 'Вставит в стихи Кутузова, Ермолова, Раевского, Платова.', says: '«На поле бранном тишина; / Огни между шатрами…»', note: once('Пишет «Певца во стане русских воинов».', 'Т. 1, с. 221 и 289; что лист писался именно здесь, — наше.', at('zhukovsky-1835', 'т. 1, с. 221, 289')) },
       { act: 'look-out', at: [-2, 30], for: 9, note: ours('Смотрит на огни.', 'Огни — первая строка его стихов и строка источника о том же вечере (с. 76).', at('zhukovsky-1835', 'т. 1, с. 221'), MD('76')) }] },
@@ -156,5 +159,10 @@ export const NEWCOMERS: Figure[] = [
     does: [{ act: 'look-out', with: 'sentry-1', goal: 'Попросит у «дедушки» пистолет: ружья ему не поднять.', note: once('Не сводит глаз с ружья часового.', 'С. 128; часовой и этот вечер — наше.', MD('128')) }] },
 ];
 
+/** soldiers and militia off duty: their arms stand stacked by the fires, their packs are off, a forage cap in place of the kiver */
+const ON_DUTY: ReadonlySet<string> = new Set(['sentry-1', 'sentry-2']);
+const offDuty = (f: Figure): Figure => (f.dress === 'grenadier-1812' || f.dress === 'militia-1812') && !ON_DUTY.has(f.id)
+  ? { ...f, wears: { ...(f.dress === 'grenadier-1812' ? { hat: 'forage' as const } : {}), ...f.wears, kit: 'off' },
+    note: { ...f.note, ...('basis' in f.note ? { basis: `${f.note.basis} Вне строя: ружьё или пика, ранец и перевязи сняты${f.dress === 'grenadier-1812' ? ', вместо кивера фуражная шапка' : ''} — наше допущение.` } : {}) } } : f;
 /** The camp of the scene, each at a doing, and those whom the sources add to it. Nobody who stood there is left out. */
-export const atWork = (people: Figure[]): Figure[] => [...people.map((f) => (DAY[f.id] ? { ...f, ...DAY[f.id] } : f)), ...NEWCOMERS];
+export const atWork = (people: Figure[]): Figure[] => [...people.map((f) => (DAY[f.id] ? { ...f, ...DAY[f.id], ...(PLACE[f.id] ? { at: PLACE[f.id] } : {}) } : f)), ...NEWCOMERS].map(offDuty);

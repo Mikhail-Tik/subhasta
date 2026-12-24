@@ -91,8 +91,9 @@ export const OTDEL_FABRIC: FabricPart[] = [
   box(X1 - W - 0.82, X1 - W, 0.02, 2.46, DOOR - 0.9, DOOR - 0.84, 'timber', { tint: 0x4e5a48 }), box(X1 - W - 0.82, X1 - W, 0.02, 2.46, DOOR + 0.84, DOOR + 0.9, 'timber', { tint: 0x4e5a48 }),
   box(X1, X1 + 0.06, 0, 2.62, DOOR - 1.0, DOOR - 0.85, 'timber', { tint: 0xd8cfb8 }), box(X1, X1 + 0.06, 0, 2.62, DOOR + 0.85, DOOR + 1.0, 'timber', { tint: 0xd8cfb8 }),
   box(X1, X1 + 1.0, 2.86, 2.94, DOOR - 1.5, DOOR + 1.5, 'shingle', { tint: 0x5e5a50 }), box(X1, X1 + 1.02, 2.94, 3.02, DOOR - 1.52, DOOR + 1.52, 'snow', { tint: 0xe6eaef }),
-  /* the signboard: «Собрание русских фабрично-заводских рабочих», its letters too small to read from the road */
-  box(X1, X1 + 0.05, 3.36, 3.94, DOOR - 3.1, DOOR + 3.1, 'board', { tint: 0x23344a }), ...Array.from({ length: 27 }, (_, i) => box(X1 + 0.05, X1 + 0.065, 3.58 - (i % 5 === 0 ? 0.03 : 0), 3.74, DOOR - 2.86 + i * 0.213, DOOR - 2.74 + i * 0.213, 'gilt')),
+  /* the signboard with the society's own name in the spelling of its day; that a board hung here, and its hand, are ours */
+  box(X1, X1 + 0.05, 3.32, 3.98, DOOR - 3.1, DOOR + 3.1, 'board', { tint: 0x23344a }),
+  ...([['СОБРАНІЕ РУССКИХЪ', 3.67], ['ФАБРИЧНО-ЗАВОДСКИХЪ РАБОЧИХЪ', 3.38]] as const).map(([words, y]): FabricPart => ({ kind: 'lettering', words, bold: 0.12, at: [X1 + 0.056, y, DOOR], size: [5.8, 0.25, 0.01], turn: -90, material: 'gilt', tint: 0xd8b45a })),
 
   /* ———— the stage at the far wall: a low platform, the big table under a green cloth, chairs pushed back ———— */
   box(STAGE.x0, STAGE.x1, 0, STAGE.h, STAGE.z0, STAGE.z1, 'board', { tint: 0x8a6c48 }), box(STAGE.x1, STAGE.x1 + 0.3, 0, 0.21, 80.2, 81.8, 'board', { tint: 0x7a5e3e }),

@@ -42,6 +42,11 @@ export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c): HandThing[] 
       put('left', turned([[0, 0], [0.03, 0.001], [0.066, 0.012], [0.063, 0.014], [0.0, 0.005]], true, -1), at(-1, 0.03, 0.085, -0.004), 0xe9e4d8, STUFF.leather); break;
     case 'glass': put('right', turned([[0, 0], [0.028, 0], [0.032, 0.095], [0.03, 0.095], [0.026, 0.006], [0, 0.006]], false, 1), at(1, 0.043, 0.09, 0.045), 0x8a5a2a, STUFF.eye);
       put('right', turned([[0.0305, 0.004], [0.0345, 0.052], [0.0325, 0.052]], false, 1), at(1, 0.043, 0.09, 0.045), 0xb9b4a8, STUFF.metal); break;
+    /* a pewter dram cup; a gold watch on its open palm, the chain hanging; a pair of new felt boots held by their tops */
+    case 'charka': put('right', turned([[0, 0], [0.02, 0], [0.026, 0.05], [0.0245, 0.05], [0.018, 0.005], [0, 0.005]], false, 1), at(1, 0.036, 0.094, 0.02), 0x8c8c88, STUFF.metal); break;
+    case 'watch': put('right', new THREE.CylinderGeometry(0.025, 0.025, 0.009, 18).rotateZ(Math.PI / 2), at(1, 0.024, 0.105, -0.004), 0xc9a24a, STUFF.metal); put('right', new THREE.CylinderGeometry(0.0205, 0.0205, 0.0105, 18).rotateZ(Math.PI / 2), at(1, 0.0245, 0.105, -0.004), 0xf0ead8, STUFF.eye);
+      rod('right', 0.0022, [0.026, 0.131, -0.004], [0.034, 0.165, 0.012], 0xb8923c, STUFF.metal); rod('right', 0.0022, [0.034, 0.165, 0.012], [0.07, 0.172, 0.014], 0xb8923c, STUFF.metal); break;
+    case 'valenki': for (const k of [0, 1]) { const z = 0.05 - k * 0.1; rod('right', 0.052, [0.03, 0.06, z], [0.05, 0.36, z], 0x6e6a62, STUFF.wool, 0.046, 12); put('right', new THREE.SphereGeometry(0.052, 12, 8).scale(1.75, 0.85, 0.95), at(1, 0.09, 0.39, z), 0x6e6a62, STUFF.wool); } break;
     case 'spoon': rod('right', 0.0045, [0.018, 0.06, 0.0], [0.024, 0.19, -0.012], 0x9a6a3a); put('right', new THREE.SphereGeometry(0.021, 10, 6).scale(0.4, 1.2, 0.9), at(1, 0.026, 0.205, -0.014), 0x9a6a3a);
       put('left', turned([[0, 0], [0.04, 0.002], [0.075, 0.032], [0.08, 0.05], [0.076, 0.05], [0.066, 0.03], [0.0, 0.016]], true, -1), at(-1, 0.024, 0.085, -0.004), 0x7a4a28, STUFF.leather); break;
     case 'bread': put('right', new THREE.SphereGeometry(0.05, 10, 8).scale(0.7, 1.05, 0.55), at(1, 0.036, 0.115, -0.005), 0x6a4326); break;

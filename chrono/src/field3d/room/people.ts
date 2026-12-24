@@ -221,10 +221,13 @@ export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19
 
 /* ———— 2.19: what is worn over a dress in the cold ———— */
 const COAT_COLOR: Record<NonNullable<Wears['coat']>, number> = { overcoat: 0x2b2a2c, poddyovka: 0x23252c, tulup: 0x8c6b48, shuba: 0x2c2422, salop: 0x3a3036 };
-const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief' };
+const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief', forage: 'forage' };
+/** what a soldier off duty has laid by */
+const KIT: ReadonlySet<string> = new Set(['musket', 'spear', 'knapsack', 'crossbelts', 'pouchbelt', 'roll']);
 /** A dress with a coat over it: the coat's skirt, sleeves and colour take the place of the dress's own; the trousers and the boots stay. */
 export function overDress(d: DressSpec, w: Wears | undefined, woman: boolean): DressSpec {
   if (!w) return d;
+  if (w.kit === 'off') d = { ...d, extras: d.extras.filter((e) => !KIT.has(e)) };
   const hat = w.hat ? HATS[w.hat] : d.hat;
   if (!w.coat) return { ...d, hat };
   const drop = new Set(['collar', 'cravat', 'apron', 'tails', 'belt', 'shawl', 'epaulettes', 'armband', 'sash', 'buttons', 'doublebreast', 'fringe']);
@@ -406,7 +409,7 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
     for (const side of [-1, 1]) add(new THREE.CylinderGeometry(0.041 * s, 0.041 * s, 0.01 * s, 12).rotateZ(Math.PI / 2).translate(side * 0.175 * s, 1.31 * s, (zb + 0.005) * s), 0xb8ab90, ROOT, 'chest');
   }
   if (has('musket') || hasRifle(fig)) {
-    const bolt = hasRifle(fig);
+    const bolt = hasRifle(fig) && !has('musket');
     /* a rifle of the end of the century (its sling and its bolt), or the infantry musket of 1808 with its bayonet: at the order beside the right foot, or on the left shoulder on the march */
     const walk = fig.pose === 'walk' || !!fig.path?.length;
     const [b, m] = SHAFT[walk ? 'shouldered' : 'order'].map(([x, y, z]) => V(x, y, z)) as [THREE.Vector3, THREE.Vector3], on: On = walk ? 'chest' : 'ground';
@@ -495,6 +498,7 @@ function stouten(g: THREE.BufferGeometry, k: number, s: number): void {
  *  lay their pikes down to sit, to talk or to work. */
 const hasRifle = (f: Figure): boolean => f.does?.[0]?.holds === 'rifle' && f.pose !== 'sit';
 function armsOf(f: Figure): Arms | null {
+  if (f.wears?.kit === 'off') return null;
   const has = DRESSES[f.dress].extras, goes = f.pose === 'walk' || !!f.path?.length;
   if (has.includes('musket') || hasRifle(f)) return goes ? 'shouldered' : 'order';
   if (!has.includes('spear') || f.dress === 'militia-1812' && (f.pose !== 'stand' && f.pose !== 'walk' || !!f.holds)) return null;
@@ -731,7 +735,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     case 'forage': {
       /* the forage cap without a peak: a band about the brow and a soft crown a little wider than it */
       now = STUFF.wool;
-      peaked(0.045, 0.018, seed, false).forEach((g) => hat(put(g.translate(0, headY - 0.004, 0)), cap!.colour));
+      peaked(0.045, 0.018, seed, false).forEach((g) => hat(put(g.translate(0, headY - 0.004, 0)), cap?.colour ?? wears?.hatColor ?? 0x26352b));
       break;
     }
     case 'wig': for (const side of [-1, 1]) for (const k of [0, 1]) hat(new THREE.CapsuleGeometry(0.0135 * s, 0.045 * s, 4, 10).rotateX(Math.PI / 2).translate(side * 0.088 * s, (headY - 0.004 - 0.029 * k) * s, (0.02 + 0.006 * k) * s), hair);
@@ -749,7 +753,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     }
     case 'tophat': hat(new THREE.CylinderGeometry(0.095 * s, 0.1 * s, 0.17 * s, 16).translate(0, (headY + 0.15) * s, 0), DARK);
       hat(new THREE.CylinderGeometry(0.15 * s, 0.15 * s, 0.012 * s, 18).translate(0, (headY + 0.07) * s, 0), DARK); break;
-    case 'cap': peaked(0.052, 0.022, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : d.hem === 'calf' ? 0x4a3a2a : 0x2b2725)); break;
+    case 'cap': peaked(0.052, 0.022, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : wears?.hatColor ?? (d.hem === 'calf' ? 0x4a3a2a : 0x2b2725))); break;
     case 'peakcap': peaked(0.056, 0.03, seed).forEach((g, i) => hat(put(g.translate(0, headY, 0)), i ? DARK : outer)); break;
     /* a low papakha of curled fur, its crown pressed in a little */
     case 'papakha': hat(put(furCap(0.135, 0.108, 0.114, seed).translate(0, headY + 0.036, 0.004)), 0x3a3028); break;
@@ -819,12 +823,12 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
       /* the militia's cap of grey cloth (Viskovatov, part 18, plates 2527–2528), a little wider at its flat top, the brass cross in
          front with its arms widening at their ends */
       const y0 = headY + 0.02;
-      hat(new THREE.CylinderGeometry(0.112 * s, 0.104 * s, 0.13 * s, 18).scale(1, 1, 1.05).translate(0, (y0 + 0.065) * s, 0.006 * s), outer);
-      hat(new THREE.CylinderGeometry(0.114 * s, 0.114 * s, 0.012 * s, 18).scale(1, 1, 1.05).translate(0, (y0 + 0.128) * s, 0.006 * s), new THREE.Color(outer).multiplyScalar(0.82).getHex());
+      hat(new THREE.CylinderGeometry(0.11 * s, 0.104 * s, 0.112 * s, 18).scale(1, 1, 1.05).translate(0, (y0 + 0.056) * s, 0.006 * s), outer);
+      hat(new THREE.CylinderGeometry(0.112 * s, 0.112 * s, 0.012 * s, 18).scale(1, 1, 1.05).translate(0, (y0 + 0.11) * s, 0.006 * s), new THREE.Color(outer).multiplyScalar(0.82).getHex());
       hat(new THREE.TorusGeometry(0.106 * s, 0.006 * s, 5, 20).rotateX(Math.PI / 2).scale(1, 1, 1.05).translate(0, (y0 + 0.008) * s, 0.006 * s), new THREE.Color(outer).multiplyScalar(0.7).getHex());
       const fz = (-0.109 - 0.004) * s;
-      hat(new THREE.BoxGeometry(0.012 * s, 0.07 * s, 0.004 * s).translate(0, (y0 + 0.068) * s, fz), BRASS);
-      hat(new THREE.BoxGeometry(0.05 * s, 0.012 * s, 0.004 * s).translate(0, (y0 + 0.08) * s, fz), BRASS);
+      hat(new THREE.BoxGeometry(0.012 * s, 0.066 * s, 0.004 * s).translate(0, (y0 + 0.06) * s, fz), BRASS);
+      hat(new THREE.BoxGeometry(0.05 * s, 0.012 * s, 0.004 * s).translate(0, (y0 + 0.071) * s, fz), BRASS);
       break;
     }
     case 'bearskin': {

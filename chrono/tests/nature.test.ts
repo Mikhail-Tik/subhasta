@@ -12,7 +12,7 @@ const TREES: Tree[] = ['oak', 'birch', 'pine', 'spruce', 'lime', 'apple', 'willo
 /* the people of a crowd, `sitter` and `stander`, are no things: tests/throng.test.ts */
 const KINDS: Thing[] = ['cart', 'barrel', 'amphora', 'stele', 'lantern', 'torch', 'crate', 'sack', 'haystack', 'woodpile', 'boat', 'longship',
   'cog', 'cross', 'bench', 'well', 'bollard', 'fence', 'tent', 'bell', 'ship', 'anchor', 'cannon', 'jetty', 'cartwheel', 'stall',
-  /* 2.11 */ 'campfire', 'shalash', /* 2.14 */ 'horse', /* 2.15 */ 'droshky', /* 2.16 */ 'chandelier', /* 2.20 */ 'loom', 'gas-jet', 'bunk', 'peat', 'wall-lamp', 'portal', 'stage-curtain', 'theatre-seat', 'floodlight', 'hall-lamp', 'bronze-garland', 'bronze-apples', 'bronze-still', 'bronze-raised', 'piano', 'chair'];
+  /* 2.11 */ 'campfire', 'shalash', /* 2.14 */ 'horse', /* 2.15 */ 'droshky', /* 2.16 */ 'chandelier', /* 2.19 */ 'arms-stack', /* 2.20 */ 'loom', 'gas-jet', 'bunk', 'peat', 'wall-lamp', 'portal', 'stage-curtain', 'theatre-seat', 'floodlight', 'hall-lamp', 'bronze-garland', 'bronze-apples', 'bronze-still', 'bronze-raised', 'piano', 'chair'];
 const tris = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3;
 const finite = (g: THREE.BufferGeometry) => Array.from(g.getAttribute('position').array).every(Number.isFinite);
 

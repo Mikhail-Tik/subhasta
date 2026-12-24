@@ -476,6 +476,19 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
     }
     return k.done();
   },
+  'arms-stack'() {
+    /* 2.19: five muskets with their bayonets leant together at a bivouac, two of the packs and a kiver laid at their foot */
+    const k = new Kit();
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * TAU + 0.2, c = Math.cos(a), s = Math.sin(a), p = (t: number): [number, number, number] => [c * (0.44 - 0.37 * t), 1.42 * t, s * (0.44 - 0.37 * t)];
+      k.stick(p(0), p(0.17), 0.042, 0.03, 0x4a2c1c, 6); k.stick(p(0.17), p(0.9), 0.021, 0.016, 0x4a2c1c, 6); k.stick(p(0.34), p(1.02), 0.0105, 0.0095, 0x8a8d92, 6);
+      for (const t of [0.5, 0.7, 0.86]) k.stick(p(t), p(t + 0.013), 0.0225, 0.0225, 0xb08a3c, 6);
+      k.stick(p(1.0), [c * -0.03, 1.42 * 1.29, s * -0.03], 0.0075, 0.002, 0x9a9da2, 4);
+    }
+    for (const [x, z, t] of [[0.72, 0.1, 0.3], [-0.55, 0.5, 1.9]] as const) { k.box(0.31, 0.33, 0.13, 0x2b211b, [x, 0.165, z], [0.12, t, 0]); k.box(0.32, 0.15, 0.145, 0x32271f, [x, 0.27, z], [0.12, t, 0]); }
+    k.cyl(0.115, 0.095, 0.17, 0x17181a, [0.05, 0.085, 0.72], [0, 0, 0], 14); k.cyl(0.118, 0.118, 0.012, 0x222426, [0.05, 0.172, 0.72], [0, 0, 0], 14); k.ball(0.022, 0xc9a24a, [0.05, 0.1, 0.62]);
+    return k.done();
+  },
   campfire() {
     /* 2.11: a bivouac fire on the ground: a ring of earth and ash, logs laid like a star with their ends in the fire, the embers
        glowing among them. Its flames and the pool of its light are drawn by buildOpenFires (smoke.ts), one draw for all fires */
@@ -629,7 +642,7 @@ const RUT = 0.72;
 /** The columns across a road (metres from its middle): its edges, its crown, and three each for the two ruts when it has them. */
 export function roadColumns(road: Road): { x: number; dip: number; shade: number }[] {
   const w = road.width / 2, ruts = !!road.ruts && w > RUT + 0.3;
-  const rut = (s: number) => (ruts ? [-0.18, 0, 0.18].map((d) => ({ x: s * RUT + d, dip: d ? 0 : -0.035, shade: d ? 0.97 : 0.62 })) : []);
+  const rut = (s: number) => (ruts ? [-0.18, 0, 0.18].map((d) => ({ x: s * RUT + d, dip: d ? 0 : -0.02, shade: d ? 0.97 : 0.62 })) : []);
   return [{ x: -w, dip: 0, shade: 0.92 }, ...rut(-1), { x: 0, dip: 0.03, shade: 1 }, ...rut(1), { x: w, dip: 0, shade: 0.92 }];
 }
 
