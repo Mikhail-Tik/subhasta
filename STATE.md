@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v236 — B-57: изба Кутузова вечером 23 сентября (5 октября)** (24 дек 2026, claude-immersion; код 0454a74a, сайт 0633b088). На лавке у окон — сюртук Кутузова: в ожидании посла он впервые сменил его на мундир (once: Михайловский-Данилевский, ч. 3, с. 77, сверено по скану; там же — Лористон приехал в 10½ вечера, без единого француза). Лавки — доски на опорах, а не сплошные бруски; денщик не стоит посреди комнаты, а топит печь у двери. Подсвечники ('fili-candles', здесь и в Филях) теперь светят, когда свечи зажжены (`room/index.ts`, `lights`): тёплое пятно на столе. Ночной свет интерьеров (environmentIntensity при любом часе) отдан полосе L заметкой на доске. Тесты 2401 зелёные, обход чистый (15). Снимки: /mnt/project-files/shots/immersion/izba-tarutino-lit-b57.jpg, tarutino-surtuk-b57.jpg.
 - **v235 (24 Dec 2026): ChronoGlobe — taking part, step 1: the thing in the viewer's hand is off the man it was taken from, and the man is one you can walk up to**
   (board F-36, lane «Свобода действий и общий каркас мест», Claude; code `dd956472`, docs `64975d15`). The author's word of 24 Dec: «…возможность
   реально участвовать и использовать окружающую среду для её понимания и осознания». While a kiver, a musket, a bayonet, a knapsack, a pouch or
