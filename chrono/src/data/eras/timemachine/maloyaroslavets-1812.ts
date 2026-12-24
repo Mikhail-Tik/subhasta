@@ -81,6 +81,16 @@ const fabric: FabricPart[] = [
     { kind: 'box', at: [x, 0, GATE], size: [0.9, 3.4, 0.9], material: 'plaster', tint: 0xa8a294 },
     { kind: 'box', at: [x, 3.4, GATE], size: [1.1, 0.22, 1.1], material: 'plaster', tint: 0x98927f },
     { kind: 'box', at: [x, 3.62, GATE], size: [0.55, 0.5, 0.55], material: 'plaster', tint: 0x98927f },
+    /* A-27: a pillar of a town's gate, not a post: its plinth, a sunk panel on each face, a band under the cap, a rounded knob on the top
+       (ours, after the common whitewashed gate pillars of a district town) */
+    { kind: 'box', at: [x, 0, GATE], size: [1.06, 0.45, 1.06], material: 'plaster', tint: 0x9a9486 },
+    { kind: 'box', at: [x, 0.45, GATE], size: [0.98, 0.06, 0.98], material: 'plaster', tint: 0x948e80 },
+    { kind: 'box', at: [x, 3.22, GATE], size: [0.98, 0.1, 0.98], material: 'plaster', tint: 0x948e80 },
+    ...([[0, 0.456], [0, -0.456], [0.456, 0], [-0.456, 0]] as const).map(([dx, dz]): FabricPart => ({ kind: 'box', at: [x + dx, 0.85, GATE + dz], size: [dx ? 0.012 : 0.56, 2.05, dz ? 0.012 : 0.56], material: 'plaster', tint: 0x8c867a })),
+    { kind: 'box', at: [x, 4.12, GATE], size: [0.66, 0.08, 0.66], material: 'plaster', tint: 0x8c867a },
+    { kind: 'cylinder', at: [x, 4.2, GATE], size: [0.24, 0.08, 0.24], material: 'plaster', tint: 0x98927f },
+    { kind: 'cylinder', at: [x, 4.28, GATE], size: [0.44, 0.16, 0.44], material: 'plaster', tint: 0xa8a294 },
+    { kind: 'dome', at: [x, 4.44, GATE], size: [0.44, 0.22, 0.44], material: 'plaster', tint: 0xa8a294 },
   ]),
   /* the pole thrown down across the road, painted in black and white bands (ours, after the common state barrier), and the forked post
      it rested on when the road was shut */
@@ -98,7 +108,18 @@ const fabric: FabricPart[] = [
   /* the ammunition chest behind the guns, a crate by Kutuzov */
   { kind: 'box', at: [CHEST.x, 0, CHEST.z], size: [1.5, CHEST.h, 0.72], material: 'board', tint: 0x3f4b33 },
   { kind: 'box', at: [CHEST.x, CHEST.h - 0.03, CHEST.z], size: [1.56, 0.04, 0.78], material: 'board', tint: 0x36412c },
+  /* A-27: the chest is a thing of the artillery park, not a crate: iron bands across it and round its corners, iron handles at its ends,
+     the planks of its sides, two skids under it (ours, after the common ammunition chest) */
+  ...[-0.55, 0, 0.55].map((dx): FabricPart => ({ kind: 'box', at: [CHEST.x + dx, 0.06, CHEST.z], size: [0.06, CHEST.h - 0.06, 0.74], material: 'iron', tint: 0x2a2a28 })),
+  ...[-1, 1].flatMap((sx): FabricPart[] => [-1, 1].map((sz): FabricPart => ({ kind: 'box', at: [CHEST.x + sx * 0.73, 0.06, CHEST.z + sz * 0.34], size: [0.06, CHEST.h - 0.07, 0.06], material: 'iron', tint: 0x2a2a28 }))),
+  ...[-1, 1].map((sx): FabricPart => ({ kind: 'cylinder', at: [CHEST.x + sx * 0.77, CHEST.h * 0.62 - 0.09, CHEST.z], size: [0.18, 0.03, 0.18], roll: 90, material: 'iron', tint: 0x2a2a28 })),
+  ...[0.2, 0.4].map((y): FabricPart => ({ kind: 'box', at: [CHEST.x, y, CHEST.z + 0.362], size: [1.48, 0.012, 0.01], material: 'board', tint: 0x2c3524 })),
+  ...[-1, 1].map((sz): FabricPart => ({ kind: 'box', at: [CHEST.x, 0, CHEST.z + sz * 0.26], size: [1.62, 0.06, 0.1], material: 'board', tint: 0x4a3a28 })),
   { kind: 'box', at: [CRATE.x, 0, CRATE.z], size: [0.8, CRATE.h, 0.6], material: 'board', tint: 0x6a5a44 },
+  /* A-27: the crate's battens at its corners and across its lid, the seams of its planks */
+  ...[-1, 1].flatMap((sx): FabricPart[] => [-1, 1].map((sz): FabricPart => ({ kind: 'box', at: [CRATE.x + sx * 0.38, 0, CRATE.z + sz * 0.28], size: [0.06, CRATE.h + 0.01, 0.06], material: 'board', tint: 0x54462f }))),
+  ...[-0.25, 0.25].map((dx): FabricPart => ({ kind: 'box', at: [CRATE.x + dx, CRATE.h, CRATE.z], size: [0.07, 0.02, 0.62], material: 'board', tint: 0x54462f })),
+  ...[0.24, 0.47].map((y): FabricPart => ({ kind: 'box', at: [CRATE.x, y, CRATE.z + 0.302], size: [0.72, 0.01, 0.008], material: 'board', tint: 0x3e3426 })),
   /* logs about the bivouac fire */
   { kind: 'box', at: [BIVOUAC.x + 2.1, 0, BIVOUAC.z + 0.2], size: [0.34, 0.4, 2.0], material: 'log', tint: 0x6e5a42 },
 ];
