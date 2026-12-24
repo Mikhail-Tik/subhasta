@@ -307,7 +307,7 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
       const w = p.way, x = t + p.off - p.far / w.speed, n = Math.floor(x / w.every);
       /* not at every turn, but for what is done nearly all the time */
       if (w.lasts < 0.5 * w.every && dice(i, n, 61) < 0.25) continue;
-      const u = x - n * w.every - w.loose * dice(i, n, 60), k = u > 0 && u < w.lasts ? left * over(u, w.lasts, p.act === 'cross-self' || p.act === 'bow' ? 0.75 : 1.1, 1.1) : 0;
+      const u = x - n * w.every - w.loose * dice(i, n, 60), k = u > 0 && u < w.lasts ? left * over(u, w.lasts, p.act === 'cross-self' || p.act === 'bow' ? 0.75 : p.act === 'look-out' ? 1.5 : 1.1, p.act === 'look-out' ? 1.4 : 1.1) : 0;
       if (k > 0) { out.push({ act: p.act, k, u }); left -= k; }
     }
     return out;
