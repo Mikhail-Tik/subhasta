@@ -20,6 +20,9 @@
 .cg-r-title h1{margin:0;font:500 clamp(2rem,2.9vw,3.4rem)/1.04 var(--serif);letter-spacing:-.005em;text-wrap:balance;color:var(--parchment)}
 .cg-r-sub{margin:.7rem 0 0;font:400 max(1.02rem,13.5px)/1.4 var(--sans);color:rgba(242,236,225,.7)}
 .cg-r-life{margin:-.6rem 0 1.3rem;font:400 max(.84rem,12px)/1.5 var(--sans);color:rgba(242,236,225,.62)}
+.cg-r-fate{margin:1.1rem 0 1.4rem;padding:.55rem 0 .45rem 1rem;border-left:2px solid var(--gold)}
+.cg-r-fate .cg-r-text{margin:.1rem 0 .3rem}
+.cg-r-fate-k{margin:0;font:500 max(.68rem,11px)/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .cg-r-nowline{margin:0 0 1rem;padding-left:1rem;border-left:2px solid var(--gold);font:500 max(1.08rem,14px)/1.4 var(--serif);color:var(--parchment)}
 .cg-r-text{margin:0 0 .9rem;max-width:44rem;font:400 max(.98rem,13.5px)/1.6 var(--sans);color:rgba(242,236,225,.88)}
 .cg-r-more{margin:-.4rem 0 .9rem;max-width:44rem}.cg-r-more>summary{cursor:pointer;width:max-content;font:600 .78rem/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:rgba(212,175,55,.85);list-style:none}.cg-r-more>summary::-webkit-details-marker{display:none}.cg-r-more>summary::after{content:" +"}.cg-r-more[open]>summary::after{content:" −"}.cg-r-more>p{margin-top:.5rem}
