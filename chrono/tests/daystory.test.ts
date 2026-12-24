@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { DAY_STORIES, storyOf } from '../src/data/eras/1812/daystory';
 
 describe('рассказ дня', () => {
-  it.each([['borodino', '1812-09-07'], ['moscow', '1812-09-14'], ['berezina', '1812-11-28']])('%s: пять–семь картин и второй слой, у каждой источник, страница и место', (chapter, day) => {
+  it.each([['borodino', '1812-09-07'], ['moscow', '1812-09-14'], ['berezina', '1812-11-28'], ['austerlitz', '1805-12-02'], ['paris', '1814-03-31']])('%s: пять–семь картин и второй слой, у каждой источник, страница и место', (chapter, day) => {
     const s = storyOf(chapter, day)!;
     expect(s).toBeTruthy();
     expect(s.stops.length).toBeGreaterThanOrEqual(5);
