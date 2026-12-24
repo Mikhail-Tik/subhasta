@@ -417,7 +417,8 @@
    "moscow",
    "maloyaroslavets",
    "berezina",
-   "campaign-1813"
+   "campaign-1813",
+   "leipzig"
   ],
   "stands": [
    {
@@ -478,6 +479,16 @@
      "coord": {
       "lat": 52.52,
       "lng": 13.405
+     }
+    }
+   },
+   {
+    "chapterId": "leipzig",
+    "place": {
+     "name": "Теплиц (Теплице)",
+     "coord": {
+      "lat": 50.6404,
+      "lng": 13.8245
      }
     }
    }

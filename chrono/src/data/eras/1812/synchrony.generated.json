@@ -10878,6 +10878,41 @@
   }
  },
  {
+  "id": "prussia-austria-teplitz-alliance-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-09-09",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Теплиц: союз Пруссии и Австрии — «положить предел страданиям Европы»",
+  "context": "9 сентября 1813 года, Теплиц. Пруссия и Австрия подписывают союзный договор: воевать всеми силами, пока не восстановится «справедливое равновесие держав». За Пруссию подписывает канцлер Гарденберг, среди его орденов уже назван Железный крест.",
+  "excerpt": {
+   "text": "…von gleichem Wunsche beseelt, den Leiden Europ'as ein Ziel zu setzen und dessen künftige Ruhe durch die Wiederherstellung eines billigen Gleichgewichts der Mächte zu sichern, haben sich entschlossen, den Krieg… mit den gesammten Streitkräften, welche die Vorsehung ihrer Macht verliehen hat, fortzusetzen.",
+   "lang": "de",
+   "speaker": "король Пруссии и император Австрии",
+   "translation": {
+    "text": "…одушевлённые равным желанием положить предел страданиям Европы и обеспечить её будущий покой восстановлением справедливого равновесия держав, решились продолжать войну… всеми силами, какие Провидение даровало их державам.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "prussia-gesetzsammlung-1813-18",
+   "citationDetail": "№ 198, S. 121: «Freundschafts- und Defensiv-Allianz-Traktat zwischen den Höfen von Berlin und Wien. Geschlossen zu Töplitz, am 9ten September 1813»; среди орденов Гарденберга — «des eisernen Kreuzes»; под страницей: «Ausgegeben zu Berlin den 13ten November 1813»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Теплиц (Теплице)",
+   "coord": {
+    "lat": 50.6404,
+    "lng": 13.8245
+   }
+  }
+ },
+ {
   "id": "lake-erie-perry-1813",
   "chapterId": "leipzig",
   "date": {
@@ -11052,6 +11087,42 @@
    "frederick-william-iii",
    "karl-johan"
   ]
+ },
+ {
+  "id": "goethe-monstrous-passed-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-10-29",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Веймар: Гёте — «чудовищное» прошло мимо «вполне сносным шагом»",
+  "context": "29 октября 1813 года, Веймар. Через десять дней после Лейпцига Гёте пишет Цельтеру: война прошла мимо его дома, и своей судьбой ему впору хвалиться, а не жаловаться. Утешение одно — не быть отрезанным от близких.",
+  "excerpt": {
+   "text": "Er wird Dir sagen wie es bey uns aussieht, und wie das Ungeheure mit ganz leidlichem Schritt bey uns vorbeygegangen. Ich mit den Meinigen wir haben uns nicht zu beklagen, ja unser Schicksal gegen das so vieler andern zu loben. … In so vielem Unheil ist es schon großer Trost von seinen Lieben nicht ganz abgeschnitten zu seyn.",
+   "lang": "de",
+   "speaker": "И. В. Гёте",
+   "addressee": "К. Ф. Цельтер",
+   "translation": {
+    "text": "Он расскажет тебе, каково у нас и как чудовищное прошло мимо нас вполне сносным шагом. Мне с моими жаловаться не приходится, нашу судьбу против судьбы стольких других надо даже хвалить. … Среди стольких бед уже большое утешение — не быть совсем отрезанным от любимых.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t2",
+   "citationDetail": "Th. 2, № 196, S. 82: «An Zelter», «Weimar, den 29. October 1813»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Веймар",
+   "coord": {
+    "lat": 50.9795,
+    "lng": 11.3235
+   }
+  }
  },
  {
   "id": "marbot-gelnhausen-ott-hussars-1813",
@@ -11286,6 +11357,42 @@
    }
   },
   "artworkId": "loc-two-kings-of-terror-1813"
+ },
+ {
+  "id": "zelter-teltow-turnips-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-16",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Берлин: тельтовская репка «славна Гросбереном», сын Цельтера в плену",
+  "context": "16 ноября 1813 года, Берлин. Цельтер шлёт Гёте тельтовскую репку: в этом году она, может, и хуже, зато выросла на равнинах Гросберена, где в августе бились за Берлин. Его старший сын, ушедший весной добровольцем, в плену во Франции.",
+  "excerpt": {
+   "text": "Wenn die Teltower Rübchen, welche heute abgehen sollen und vom Froste mögen verschont bleiben, dieses Jahr weniger gut seyn sollten als sonst; so rühmen sie sich dagegen des Preises wodurch die Ebenen von Großbeeren in der Geschichte glänzen… Ich bin gesund und der Alte; aber mein ältester Sohn ist von den Franzosen gefangen nach Frankreich gebracht.",
+   "lang": "de",
+   "speaker": "К. Ф. Цельтер",
+   "addressee": "И. В. Гёте",
+   "translation": {
+    "text": "Если тельтовская репка, что уходит сегодня и, надеюсь, не померзнет, в этом году окажется хуже обычного, — зато она может похвалиться славой, которой равнины Гросберена сияют в истории… Я здоров и всё тот же; но мой старший сын взят французами в плен и увезён во Францию.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "goethe-zelter-1833-t2",
+   "citationDetail": "Th. 2, № 197, S. 82–83: «Berlin, den 16. November 1813»; о сыне-добровольце — приписка к № 192 (S. 74)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берлин",
+   "coord": {
+    "lat": 52.52,
+    "lng": 13.405
+   }
+  }
  },
  {
   "id": "batyushkov-perekhod-cherez-rein",
