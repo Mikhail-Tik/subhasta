@@ -30,7 +30,7 @@ export const turnX = (a: number): Q4 => [Math.sin(a / 2), 0, 0, Math.cos(a / 2)]
 export const turnY = (a: number): Q4 => [0, Math.sin(a / 2), 0, Math.cos(a / 2)];
 export const turnZ = (a: number): Q4 => [0, 0, Math.sin(a / 2), Math.cos(a / 2)];
 export function turned(q: Q4, v: V3): V3 {
-  const [x, y, z, w] = q, tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+  const x = q[0], y = q[1], z = q[2], w = q[3], tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
   return [v[0] + w * tx + y * tz - z * ty, v[1] + w * ty + z * tx - x * tz, v[2] + w * tz + x * ty - y * tx];
 }
 /** part of the way from one turn to another, the short way round */
@@ -38,7 +38,7 @@ export function between(a: Q4, b: Q4, k: number): Q4 {
   if (k <= 0) return a;
   if (k >= 1) return b;
   const s = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] < 0 ? -k : k, r = 1 - k;
-  const q: Q4 = [a[0] * r + b[0] * s, a[1] * r + b[1] * s, a[2] * r + b[2] * s, a[3] * r + b[3] * s], l = Math.hypot(...q) || 1;
+  const q: Q4 = [a[0] * r + b[0] * s, a[1] * r + b[1] * s, a[2] * r + b[2] * s, a[3] * r + b[3] * s], l = Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]) || 1;
   return [q[0] / l, q[1] / l, q[2] / l, q[3] / l];
 }
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -46,13 +46,14 @@ const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const by = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
 const dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: V3): V3 => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const long = (a: V3): number => Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
+const unit = (a: V3): V3 => { const l = Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const mix = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 const clamp = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
 
 /** the turn whose rows of axes are given: x → a, y → b, z → c (an orthonormal, right-handed three) */
 function axes(a: V3, b: V3, c: V3): Q4 {
-  const [m00, m10, m20] = a, [m01, m11, m21] = b, [m02, m12, m22] = c, tr = m00 + m11 + m22;
+  const m00 = a[0], m10 = a[1], m20 = a[2], m01 = b[0], m11 = b[1], m21 = b[2], m02 = c[0], m12 = c[1], m22 = c[2], tr = m00 + m11 + m22;
   if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); return [(m21 - m12) * s, (m02 - m20) * s, (m10 - m01) * s, 0.25 / s]; }
   if (m00 > m11 && m00 > m22) { const s = 2 * Math.sqrt(1 + m00 - m11 - m22); return [0.25 * s, (m01 + m10) / s, (m02 + m20) / s, (m21 - m12) / s]; }
   if (m11 > m22) { const s = 2 * Math.sqrt(1 + m11 - m00 - m22); return [(m01 + m10) / s, 0.25 * s, (m12 + m21) / s, (m02 - m20) / s]; }
@@ -117,7 +118,7 @@ function armBones(a: Arm, side: number, chestQ: Q4, chestT: V3, s: number, out: 
   const lift = clamp(((a.at[1] - JOINT.shoulder) / 0.45 + 0.35) / 1.35);
   const S = on([js[0] - side * 0.01 * clamp(-a.at[0] / 0.15), js[1] + shrug + 0.045 * lift, -0.012 * clamp(-a.at[2] / 0.4)]);
   const goal: V3 = a.free ? by(flip(a.at), s) : a.onHead ? add(headT, turned(headQ, by([side * a.at[0], a.at[1] - JOINT.neck, a.at[2]], s))) : on(flip(a.at));
-  const l1 = Math.hypot(...up) * s, l2 = Math.hypot(...low) * s, way = sub(goal, S), far = Math.hypot(...way), D = clamp(far, Math.abs(l1 - l2) + 0.02, 0.9985 * (l1 + l2)), u = unit(way);
+  const l1 = long(up) * s, l2 = long(low) * s, way = sub(goal, S), far = long(way), D = clamp(far, Math.abs(l1 - l2) + 0.02, 0.9985 * (l1 + l2)), u = unit(way);
   const pole = frame(a.elbow ?? [0.55, -1, 0.35]), side1 = unit(sub(pole, by(u, dot(pole, u))));
   const c = clamp((l1 * l1 + D * D - l2 * l2) / (2 * l1 * D), -1, 1), E = add(add(S, by(u, l1 * c)), by(side1, l1 * Math.sqrt(1 - c * c))), W = add(S, by(u, D));
   /* the elbow is a hinge: its axis stands across the plane of the arm */
@@ -177,7 +178,7 @@ export function bonesOf(st: Stance, on: Stand, s: number, out: number, seat?: Se
       continue;
     }
     /* the knee is found from the lengths of the thigh and the shin, bent the way the foot points */
-    const at = on.ankles[i]!, yaw = on.yaws[i]!, A: V3 = [at[0], at[1], at[2]], l1 = Math.hypot(...a) * s, l2 = Math.hypot(...b) * s, d = sub(A, H), D = clamp(Math.hypot(...d), Math.abs(l1 - l2) + 1e-3, 0.99995 * (l1 + l2)), u = unit(d);
+    const at = on.ankles[i]!, yaw = on.yaws[i]!, A: V3 = [at[0], at[1], at[2]], l1 = long(a) * s, l2 = long(b) * s, d = sub(A, H), D = clamp(long(d), Math.abs(l1 - l2) + 1e-3, 0.99995 * (l1 + l2)), u = unit(d);
     const c = clamp((l1 * l1 + D * D - l2 * l2) / (2 * l1 * D), -1, 1), f: V3 = [-Math.sin(yaw * 0.6), 0, -Math.cos(yaw * 0.6)], ahead = unit(sub(f, by(u, dot(f, u))));
     const K = add(add(H, by(u, l1 * c)), by(ahead, l1 * Math.sqrt(1 - c * c))), front: V3 = [0, 0, -1];
     q[k] = lay(a, front, sub(K, H), ahead); t[k] = H;

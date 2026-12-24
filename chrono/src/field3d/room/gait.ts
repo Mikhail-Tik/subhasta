@@ -59,7 +59,7 @@ type Spot = [number, number];
 interface Sample { x: number; z: number; yaw: number; s: number }
 interface Span { t0: number; t1: number; at?: Sample; to?: number; line?: Sample[]; v?: number; ease?: number }
 interface Footfall { t0: number; t1: number; x0: number; z0: number; yaw0: number; x: number; z: number; yaw: number; lift: number; off: number; strike: number }
-interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]]; manner: Manner; marks?: Mark[]; late?: number }
+interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]]; manner: Manner; marks?: Mark[]; late?: number; near?: { t: number; before: number; after: number; k: number } }
 
 /** a run of the path as a line of samples with its corners rounded */
 function lineOf(pts: Spot[], bends: ([Spot, Spot] | null)[]): Sample[] {
@@ -357,10 +357,20 @@ export function placeAt(fig: Figure, t: number): { x: number; z: number; heading
  *  that what the hands were at has time to end. */
 export function nearWalk(fig: Figure, t: number, before = 0.9, after = 0.7): number {
   if (!goes(fig)) return 0;
-  const plan = planOf(fig), u = clockOf(fig, plan, t);
+  const plan = planOf(fig), had = plan.near;
+  /* asked for several times in a frame: for each gesture of the hands */
+  if (had && had.t === t && had.before === before && had.after === after) return had.k;
+  const u = clockOf(fig, plan, t), T = plan.period;
   let near = 0;
-  for (const s of plan.spans) if (s.line) for (const v of [u, u - plan.period, u + plan.period]) near = Math.max(near, v < s.t0 ? 1 - (s.t0 - v) / before : v > s.t1 ? 1 - (v - s.t1) / after : 1);
-  return smooth(near);
+  for (const s of plan.spans) if (s.line) {
+    if (u >= s.t0 && u <= s.t1) { near = 1; break; }
+    /* the round closes on itself: the first run comes after the last one, too */
+    const to = u < s.t0 ? s.t0 - u : s.t0 + T - u, since = u > s.t1 ? u - s.t1 : u + T - s.t1;
+    near = Math.max(near, 1 - to / before, 1 - since / after);
+  }
+  const k = smooth(near);
+  plan.near = { t, before, after, k };
+  return k;
 }
 
 /** a foot at a moment: where its sole lies flat (x, z) and its heading, how high it is carried, its pitch (heel up > 0, toes up < 0),
