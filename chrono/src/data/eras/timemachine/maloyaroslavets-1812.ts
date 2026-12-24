@@ -189,9 +189,12 @@ const BURNING = LOTS.filter((l) => l.lot === 'burning'), BURNT = LOTS.filter((l)
    their feet, their faces to the fire, and their muskets stacked by it (the bivouacs «в ружейном выстреле» — с. 292; the men, their
    number and places ours). Only the fires within reach of the eye get men: farther off a fire is all one sees */
 const SEATED: [number, number, number][] = [], ROUND: [number, number, number][] = [], STACKS: [number, number, number][] = [];
+/* B-64: and the fires of the bivouac itself round the place where the eye stands, off the road (ours) */
+const BIV: [number, number, number][] = [[-30, 24, 40], [-36, 40, 110], [-26, 52, 200], [-12, 58, 300], [14, 50, 20], [18, 34, 140], [-44, 30, 250],
+  [-50, 50, 330], [-20, 74, 70], [12, 86, 160], [28, 62, 210], [-60, 70, 280], [34, 40, 10], [-8, 96, 90]];
 {
   const R = stream(97), deg = 180 / Math.PI, tidy = (v: number): number => Math.round(v * 100) / 100;
-  for (const [x, z] of NEAR.filter(([x, z]) => Math.hypot(x + 9, z - 28) < 150)) {
+  for (const [x, z] of [...NEAR.filter(([x, z]) => Math.hypot(x + 9, z - 28) < 150), ...BIV]) {
     const a = R() * Math.PI * 2, on = (b: number, d: number): [number, number, number] => [tidy(x + Math.sin(b) * d), tidy(z + Math.cos(b) * d), Math.round(b * deg)];
     for (let i = 0, n = 2 + Math.floor(R() * 1.99); i < n; i++) SEATED.push(on(a + i * 0.9, 1.6));
     for (let i = 0, n = 1 + Math.floor(R() * 2.99); i < n; i++) ROUND.push(on(a + 2.4 + i * 0.8 + R() * 0.4, 1.8 + 0.6 * R()));
@@ -489,7 +492,7 @@ export const maloyaroslavets1812: RoomScene = {
       note: once('Горящие дома.', '«…посреди пламени, пожиравшего уцелевшие домы» — Михайловский-Данилевский, ч. 3, с. 290; «среди разлившегося по всем улицам пламени» — с. 287. Какие дома горят, — наше.', MD('287, 290')) },
     { kind: 'campfire', at: BURNT.map((l, i) => [l.x - (l.x < 0 ? -0.8 : 0.8), l.z - 0.6, (i * 71) % 360]), scale: 1.4,
       note: once('Тлеющие пепелища.', '«…вокруг обгорелых труб» — Михайловский-Данилевский, ч. 3, с. 290. Какие дома сгорели, — наше.', MD('290')) },
-    { kind: 'campfire', at: [[BIVOUAC.x, BIVOUAC.z, 20], ...NEAR],
+    { kind: 'campfire', at: [[BIVOUAC.x, BIVOUAC.z, 20], ...NEAR, ...BIV],
       note: once('Огни биваков.', 'Кутузов «расположился на биваках в ружейном выстреле от Малоярославца» — Михайловский-Данилевский, ч. 3, с. 292. Места огней наши.', MD('292')) },
     { kind: 'sitter', at: SEATED,
       note: ours('Солдаты у бивачного огня.', SOLDIER + 'Армия стояла на биваках «в ружейном выстреле от Малоярославца» (Михайловский-Данилевский, ч. 3, с. 292), шла всю ночь из Тарутина (с. 286); люди у огней, их число и места наши.', MD('286, 292'), SOLDIER_AT()) },
