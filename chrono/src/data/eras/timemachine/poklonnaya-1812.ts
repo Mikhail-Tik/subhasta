@@ -103,6 +103,9 @@ const STOOL = { x: 2.4, z: 3.6, h: 0.44 };
 /* B-45: a drum of the Guard and a grenadier's knapsack by the left end of the ranks (their places: ours) */
 const GUARD_DRUM = { x: -2.7, z: -10.9 };
 const PACK = { x: -2.5, z: -12.5 };
+/* B-56: the grenadiers' muskets stood in a row of stacks beside the rank, while they change into full dress (the place: ours) */
+const STACKS = { x: -5.0, z: -11.9 };
+const STACK_FOOT = 0.38;                                  // the foot of a stacked musket from its stack's middle (shapes/poklonnaya.ts)
 /* B-54: the unfinished redoubt on the west edge of the crown, its salient towards the Mozhaysk road (its outline and place: ours).
    Two faces run back from the salient; the south face is thrown up to a man's waist, the north one only begun, the rest of its
    line marked by stakes and a cord; the ditch before them is fresh earth. */
@@ -193,7 +196,8 @@ export const poklonnaya1812: RoomScene = {
   spaces: [
     { id: 'hill', name: 'Вершина Поклонной горы', kind: 'yard', bounds: [-24, 24, -24, 24], ceiling: 14,
       blocks: [[TABLE.x - 0.5, TABLE.x + 0.5, TABLE.z - 0.7, TABLE.z + 0.7], [10.0, 13.2, 1.6, 3.4], [DRUM.x - 0.35, DRUM.x + 0.35, DRUM.z - 0.35, DRUM.z + 0.35],
-        [GUARD_DRUM.x - 0.3, GUARD_DRUM.x + 0.3, GUARD_DRUM.z - 0.3, GUARD_DRUM.z + 0.3]],
+        [GUARD_DRUM.x - 0.3, GUARD_DRUM.x + 0.3, GUARD_DRUM.z - 0.3, GUARD_DRUM.z + 0.3],
+        [STACKS.x - 1.5, STACKS.x + 1.5, STACKS.z - 0.55, STACKS.z + 0.55]],
       eye: [-11.2, 1.7, 1.6], aim: [30, 0.6, -11], fov: 48,
       doors: [{ to: 'redoubt', at: [-23.2, 2.4], label: 'К брошенному редуту' }] },
     /* B-54: the unfinished redoubt on the west edge of the crown (its outline and place: ours) */
@@ -257,13 +261,23 @@ export const poklonnaya1812: RoomScene = {
       action: { verb: 'Дать сигнальный выстрел', done: 'Авангарды тронулись', states: 2 },
     },
     {
-      id: 'musket', name: 'Ружьё образца 1777 года', shape: 'pokl-musket', space: 'hill', at: [-9.6, 0, 1.9], turn: 75,
+      /* B-56: no longer on the ground: the middle stack's third musket (it leans to the stack's middle, its foot 0,38 m out) */
+      id: 'musket', name: 'Ружьё образца 1777 года', shape: 'pokl-musket-stand', space: 'hill', at: [STACKS.x, 0, STACKS.z + STACK_FOOT], turn: 90,
       lenses: ['history', 'science'], feel: 'wood',
       caption: yes('Пехотное ружьё образца 1777 года: длина 1,52 м, вес 4,6 кг, а с примкнутым штыком — 1,92 м.',
         at('musee-fusil', 'Inv. M 459')),
       detail: yes('Точно бьёт до 150 м, действенно — до 200–250 м; кремнёвый замок в среднем даёт одну осечку на пятнадцать выстрелов.',
         at('musee-fusil', 'Inv. M 459')),
       action: { verb: 'Примкнуть штык', done: 'Штык примкнут', states: 2 },
+    },
+    {
+      /* B-56: the row of stacks the musket is taken from */
+      id: 'faisceaux', name: 'Ружья в козлах', shape: 'pokl-faisceaux', space: 'hill', at: [STACKS.x, 0, STACKS.z], turn: 90,
+      lenses: ['history', 'society'], feel: 'wood',
+      caption: yes('На привале ружья ставят в козлы: так их видели у бивачных огней и в ночь перед Бородином, и на отступлении.',
+        at('labaume-1814', 'p. 132'), at('segur-1826', 't. II, p. 403')),
+      detail: once('Ночью перед Бородином «почти угасшие огни уснувших солдат ещё бросали несколько лучей света на их ружья, составленные в козлы».',
+        'Э. Лабом, 1814, с. 132, перевод редакции; в подлиннике: «sur leurs armes rangées en faisceaux».', at('labaume-1814', 'p. 132')),
     },
     {
       id: 'bearskin', name: 'Медвежья шапка', shape: 'pokl-bearskin', space: 'hill', at: [DRUM.x, DRUM.h + 0.002, DRUM.z], turn: 30,
@@ -523,6 +537,7 @@ export const poklonnaya1812: RoomScene = {
     'Генералы одеты по мундиру дивизионного генерала 1800 года из Музея армии: кто был со штабом на горе и в чём, источники не перечисляют.',
     'Лошадь Наполеона стоит рядом: по Михайловскому-Данилевскому, на горе он спешился (ч. 2, с. 523); её масть и место наши. Коня, на котором он ехал в тот день, источники сцены не описывают.',
     'Где стояли ставка, пушка и гвардия, никто не записал: стол, барабан, табурет, пушка, строй и палатки — наша расстановка.',
+    'Ружья гренадер стоят в козлах у строя, пока те надевают парадную форму: так армия ставила ружья на привале (Лабом, с. 132; Сегюр, т. II, с. 403); сколько ружей в козлах, как они сцеплены (у верхнего кольца, штыки в ножнах на перевязях) и где стоят козлы — наше допущение.',
     'Москва на горизонте — по нашему расчёту пеленга и расстояния: Кремль и Новодевичий монастырь — схема, прочие церкви и дома — тип; число церквей Москвы 1812 года мы по источнику не сверили («тысяча колоколен» у Лабома — образ, не счёт).',
     'Москва-река, бульвары и сады на таком удалении не показаны; Воробьёвы горы стоят условной лесистой грядой.',
     'Холм поставлен приблизительно: координаты исследовательской базы не сверены с планом 1812 года.',

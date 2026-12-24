@@ -217,7 +217,7 @@ export const fili1812: RoomScene = {
       eye: EYE, aim: [-0.4, 1.05, -1.8], fov: 62,
       doors: [{ to: 'seni', at: [-0.95, -7.3], label: 'В сени' }] },
     { id: 'seni', name: 'Сени', kind: 'interior', bounds: [X0 + 0.4, X1 - 0.4, SZ + 0.4, Z0 - 0.35], ceiling: CEIL - 0.05,
-      blocks: [[-2.95, -0.25, SZ, -11.0], [2.55, 3.25, -11.35, -10.65], [-2.62, -2.18, -10.98, -10.58]],
+      blocks: [[-2.95, -0.25, SZ, -11.0], [2.55, 3.25, -11.35, -10.65]],
       eye: [2.8, 1.7, -9.7], aim: [-0.95, 1.3, -8.0], fov: 62,
       doors: [{ to: 'izba', at: [-0.95, -8.6], label: 'В избу' }, { to: 'street', at: [3.3, -9.7], label: 'На крыльцо, на улицу' }] },
     { id: 'street', name: 'Улица деревни Фили', kind: 'street', bounds: [-60, 60, -36, 40], ceiling: 60,
@@ -288,7 +288,7 @@ export const fili1812: RoomScene = {
       action: { verb: 'Открыть заслонку', done: 'В устье — угли', states: 2 },
     },
     {
-      id: 'musket', name: 'Ружьё образца 1808 года', shape: 'fili-musket', space: 'seni', at: [-1.65, 0.46, -11.22], lenses: ['history', 'science'], feel: 'metal',
+      id: 'musket', name: 'Ружьё образца 1808 года', shape: 'fili-musket', space: 'seni', at: [-1.65, 0.484, -11.22], lenses: ['history', 'science'], feel: 'metal',
       caption: yes('Пехотное ружьё образца 1808 года: калибр 17,78 мм, 4,4 кг без штыка, а со штыком — 189 см, выше человеческого роста.',
         at('pink', 'статья; по Федорову (1911)')),
       detail: yes('В 1812 году Тульский оружейный завод вместе с частными фабрикантами сделал около 127 000 ружей; переделывали и трофейные.',
@@ -304,7 +304,8 @@ export const fili1812: RoomScene = {
       action: { verb: 'Вставить султан', done: 'Чёрный волосяной султан, 9½ вершков', states: 2 },
     },
     {
-      id: 'ranets', name: 'Ранец солдата', shape: 'fili-ranets', space: 'seni', at: [-2.4, 0, -10.8], turn: -100, lenses: ['society', 'history'], feel: 'cloth',
+      /* B-56: off the floor, onto the bench under the greatcoat roll on its peg, its back to the wall */
+      id: 'ranets', name: 'Ранец солдата', shape: 'fili-ranets', space: 'seni', at: [-2.66, 0.481, -11.22], turn: 180, lenses: ['society', 'history'], feel: 'cloth',
       caption: yes('По положению 1808 года в ранце — две рубахи, портянки, фуражная шапка, 12 кремней, щётки, вакса и сухари на три дня.',
         at('viskovatov-10', 'с. 211', 'V')),
       detail: yes('С манеркой и летними панталонами ранец весил 25 фунтов, около 10 кг. Ранцы чёрные кожаные, на двух белых лосиных ремнях.',

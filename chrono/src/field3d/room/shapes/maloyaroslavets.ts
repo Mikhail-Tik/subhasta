@@ -50,6 +50,34 @@ function line(k: Kit, pts: [number, number][], y: number, w: number, color: numb
   }
 }
 
+/** B-51: the cartridge box of the 1808 regulation lying on its back, its white belt laid out in `loop` (points x, z on the surface it
+ *  lies on, buckle to buckle); (1) the lid thrown back, the cartridges in their wooden block. Shared by the box on the ground and on a log. */
+function sumaBody(k: Kit, s: number, loop: [number, number][]): void {
+  const BLACK = 0x121214, GLOSS = 0x1e1e22, INSIDE = 0x3a2a1e, BELT = 0xe6e0d0, BRASS = 0xc2a052, CART = 0xe2d8bc, WOOD_BLOCK = 0x7a5838;
+  const W = 0.256, L = 0.19, H = 0.06;   // the lid 5¾ × 4¼ вершка (Висковатов, ч. 10, с. 211); the box's depth ours
+  k.bevel(W - 0.016, H, L - 0.016, 0.008, BLACK, [0, H / 2, 0]);
+  /* the white belt, its ends buckled to the box's sides, lying in a loose loop on the ground */
+  for (let i = 0; i + 1 < loop.length; i++) {
+    const [x0, z0] = loop[i]!, [x1, z1] = loop[i + 1]!, len = Math.hypot(x1 - x0, z1 - z0) + 0.012;
+    k.box(len, 0.004, 0.05, BELT, [(x0 + x1) / 2, 0.003 + (i % 2) * 0.001, (z0 + z1) / 2], [0, -Math.atan2(z1 - z0, x1 - x0), 0]);
+  }
+  for (const x of [-W / 2 - 0.004, W / 2 + 0.004]) k.box(0.008, 0.03, 0.03, BRASS, [x, 0.02, 0.01]);
+  if (!s) {
+    /* the lid of black glossy leather over the top and down the front; the brass grenade of three flames on it */
+    k.box(W, 0.007, L + 0.006, GLOSS, [0, H + 0.0035, 0.003]).box(W, H * 0.75, 0.006, GLOSS, [0, H * 0.62, -L / 2 - 0.006]);
+    k.put(new THREE.SphereGeometry(0.017, 14, 8).scale(1, 0.45, 1), BRASS, [0, H + 0.009, -0.02]);
+    for (const a of [-0.45, 0, 0.45]) k.put(new THREE.ConeGeometry(0.007, 0.036, 6).rotateX(Math.PI / 2).rotateY(a), BRASS, [Math.sin(a) * 0.02, H + 0.01, -0.02 + 0.034 * Math.cos(a)]);
+    return;
+  }
+  /* open: the lid thrown back onto the ground behind, its inside up; the cartridges standing in the wooden block (ours) */
+  k.box(W, 0.006, L, INSIDE, [0, 0.003, L + 0.01]).box(W, 0.006, H * 0.75, GLOSS, [0, 0.003, L * 1.5 + 0.06]);
+  k.box(W - 0.03, 0.012, L - 0.03, WOOD_BLOCK, [0, H + 0.006, 0]);
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) {
+    const x = -0.1 + i * 0.025, z = -0.06 + j * 0.04;
+    k.cyl(0.0085, 0.0085, 0.022, CART, [x, H + 0.022, z], undefined, 6).cyl(0.003, 0.0085, 0.01, CART, [x, H + 0.038, z], undefined, 6);
+  }
+}
+
 export const SHAPES_MALOYAROSLAVETS: Record<string, Shape> = {
   /** a round of canister: the tin case on its sabot; (1) the lid off, the balls inside */
   'mal-canister': (s) => {
@@ -221,36 +249,22 @@ export const SHAPES_MALOYAROSLAVETS: Record<string, Shape> = {
 
   /** B-51: a grenadier's cartridge box of 1808 lying on its back by the fire, its white belt trailing; (1) the lid thrown back on the cartridges */
   'mal-suma': (s) => {
-    const k = new Kit(), BLACK = 0x121214, GLOSS = 0x1e1e22, INSIDE = 0x3a2a1e, BELT = 0xe6e0d0, BRASS = 0xc2a052, CART = 0xe2d8bc, WOOD_BLOCK = 0x7a5838;
-    const W = 0.256, L = 0.19, H = 0.06;   // the lid 5¾ × 4¼ вершка (Висковатов, ч. 10, с. 211); the box's depth ours
-    k.bevel(W - 0.016, H, L - 0.016, 0.008, BLACK, [0, H / 2, 0]);
-    /* the white belt, its ends buckled to the box's sides, lying in a loose loop on the ground */
-    const loop: [number, number][] = [[-W / 2, 0], [-0.24, 0.07], [-0.31, 0.2], [-0.24, 0.33], [-0.08, 0.37], [0.09, 0.32], [0.19, 0.2], [W / 2, 0.02]];
-    for (let i = 0; i + 1 < loop.length; i++) {
-      const [x0, z0] = loop[i]!, [x1, z1] = loop[i + 1]!, len = Math.hypot(x1 - x0, z1 - z0) + 0.012;
-      k.box(len, 0.004, 0.05, BELT, [(x0 + x1) / 2, 0.003 + (i % 2) * 0.001, (z0 + z1) / 2], [0, -Math.atan2(z1 - z0, x1 - x0), 0]);
-    }
-    for (const x of [-W / 2 - 0.004, W / 2 + 0.004]) k.box(0.008, 0.03, 0.03, BRASS, [x, 0.02, 0.01]);
-    if (!s) {
-      /* the lid of black glossy leather over the top and down the front; the brass grenade of three flames on it */
-      k.box(W, 0.007, L + 0.006, GLOSS, [0, H + 0.0035, 0.003]).box(W, H * 0.75, 0.006, GLOSS, [0, H * 0.62, -L / 2 - 0.006]);
-      k.put(new THREE.SphereGeometry(0.017, 14, 8).scale(1, 0.45, 1), BRASS, [0, H + 0.009, -0.02]);
-      for (const a of [-0.45, 0, 0.45]) k.put(new THREE.ConeGeometry(0.007, 0.036, 6).rotateX(Math.PI / 2).rotateY(a), BRASS, [Math.sin(a) * 0.02, H + 0.01, -0.02 + 0.034 * Math.cos(a)]);
-      return k.done();
-    }
-    /* open: the lid thrown back onto the ground behind, its inside up; the cartridges standing in the wooden block (ours) */
-    k.box(W, 0.006, L, INSIDE, [0, 0.003, L + 0.01]).box(W, 0.006, H * 0.75, GLOSS, [0, 0.003, L * 1.5 + 0.06]);
-    k.box(W - 0.03, 0.012, L - 0.03, WOOD_BLOCK, [0, H + 0.006, 0]);
-    for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) {
-      const x = -0.1 + i * 0.025, z = -0.06 + j * 0.04;
-      k.cyl(0.0085, 0.0085, 0.022, CART, [x, H + 0.022, z], undefined, 6).cyl(0.003, 0.0085, 0.01, CART, [x, H + 0.038, z], undefined, 6);
-    }
+    const k = new Kit(), W = 0.256;
+    sumaBody(k, s, [[-W / 2, 0], [-0.24, 0.07], [-0.31, 0.2], [-0.24, 0.33], [-0.08, 0.37], [0.09, 0.32], [0.19, 0.2], [W / 2, 0.02]]);
+    return k.done();
+  },
+
+  /** B-56: the same box laid on the bivouac log (0,34 m wide): its belt drawn out along the log in a narrow loop, not over its edges */
+  'mal-suma-log': (s) => {
+    const k = new Kit(), W = 0.256;
+    sumaBody(k, s, [[-W / 2, 0], [-0.142, 0.12], [-0.136, 0.32], [-0.09, 0.5], [0, 0.58], [0.09, 0.5], [0.136, 0.32], [0.142, 0.12], [W / 2, 0.02]]);
     return k.done();
   },
 };
 
 export const FEEL_MALOYAROSLAVETS: Record<string, Feel> = {
   'mal-suma': 'cloth',
+  'mal-suma-log': 'cloth',
   'mal-notebook': 'paper',
   'mal-canister': 'metal', 'mal-linstock': 'wood', 'mal-ball': 'metal', 'mal-bayonet': 'metal', 'mal-note': 'paper',
   'mal-plan': 'paper', 'mal-bench': 'wood',

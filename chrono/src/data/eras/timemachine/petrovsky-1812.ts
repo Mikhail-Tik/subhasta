@@ -112,6 +112,17 @@ const HORSES: [number, number, number][] = Array.from({ length: 9 }, (_, i) => {
 });
 const FIRES: V2[] = [[24, 34], [36, 27], [49, 40], [31, 50], [62, 31], [45, 60], [74, 54], [18, 63], [-4, 52], [58, 72], [86, 40], [30, 78]];
 const MESS = { x: 7.6, z: 8.4 };
+/* B-56: the two crates of Moscow loot by the mess fire; a grenadier's musket leant against the one, his bearskin set on its lid, the
+   Persian cap on the other's lid: not left in the mud under the rain (their places: ours) */
+const LOOT = { x: MESS.x + 1.6, z: MESS.z + 1.1, turn: 70 }, LOOT_2 = { x: MESS.x - 1.1, z: MESS.z + 0.6, turn: 20 }, LID = 0.607;
+/** a point on the first crate, given in its own frame (x along its 0,8 m side, z along its 0,6 m side) */
+const onLoot = (lx: number, lz: number): [number, number] => {
+  const c = Math.cos(LOOT.turn * D2R), s = Math.sin(LOOT.turn * D2R);
+  return [LOOT.x + lx * c + lz * s, LOOT.z - lx * s + lz * c];
+};
+/* the musket's foot 0,48 m out from the crate's −z side, so it leans on the lid's edge (shapes/poklonnaya.ts: its front face stands
+   0,17 m ahead of its foot at the lid's 0,6 m) */
+const LEANT = onLoot(0, -0.478), CAP_ON_LOOT = onLoot(-0.22, 0.05);
 const BUNDLE = ahead(-3.6, 1.9);
 /* B-45: furs brought from the burning town, thrown down by the soldiers' fire (the place: ours) */
 const FURS = { x: 5.3, z: 7.2 };
@@ -257,7 +268,8 @@ export const petrovsky1812: RoomScene = {
     at('segur-1826', 't. II, p. 53–55'), at('md-1840', 'ч. 2, с. 543–544')),
   spaces: [
     { id: 'court', name: 'Перед Петровским дворцом', kind: 'yard', bounds: [-30, 48, -24, 50], ceiling: 14,
-      blocks: [[TABLE.x - 0.7, TABLE.x + 0.7, TABLE.z - 0.7, TABLE.z + 0.7], [FURS.x - 0.45, FURS.x + 0.45, FURS.z - 0.45, FURS.z + 0.45]],
+      blocks: [[TABLE.x - 0.7, TABLE.x + 0.7, TABLE.z - 0.7, TABLE.z + 0.7], [FURS.x - 0.45, FURS.x + 0.45, FURS.z - 0.45, FURS.z + 0.45],
+        [LOOT.x - 0.7, LOOT.x + 0.7, LOOT.z - 0.7, LOOT.z + 0.7], [LOOT_2.x - 0.5, LOOT_2.x + 0.5, LOOT_2.z - 0.5, LOOT_2.z + 0.5]],
       eye: [-7.5, 1.7, -5.2], aim: [40, 3, 38], fov: 52, doors: [{ to: 'garden', at: [6, -23.4], label: 'В английский сад, к беседке штаба' }] },
     /* B-54: the English garden by the north-east wing (its plan: ours) */
     { id: 'garden', name: 'Английский сад у дворца', kind: 'yard', bounds: [-12, 27, -58, -22], ceiling: 14,
@@ -335,7 +347,7 @@ export const petrovsky1812: RoomScene = {
       action: { verb: 'Открыть крышку', done: 'Утро 17 сентября', states: 2 },
     },
     {
-      id: 'musket', name: 'Ружьё образца 1777 года', shape: 'pokl-musket', space: 'court', at: [-3.4, 0, 6.6], turn: 70,
+      id: 'musket', name: 'Ружьё образца 1777 года', shape: 'pokl-musket-stand', space: 'court', at: [LEANT[0], 0, LEANT[1]], turn: LOOT.turn - 90,
       lenses: ['history', 'science'], feel: 'wood',
       caption: yes('С этим ружьём гвардия охраняла и Кремль: батальон, оставленный там, сберёг его от огня.',
         at('md-1840', 'ч. 2, с. 543'), at('segur-1826', 't. II, p. 58'), at('musee-fusil', 'Inv. M 459')),
@@ -344,7 +356,7 @@ export const petrovsky1812: RoomScene = {
       action: { verb: 'Примкнуть штык', done: 'Штык примкнут', states: 2 },
     },
     {
-      id: 'bearskin', name: 'Медвежья шапка', shape: 'pokl-bearskin', space: 'court', at: [-2.2, 0, 7.4], turn: 20,
+      id: 'bearskin', name: 'Медвежья шапка', shape: 'pokl-bearskin', space: 'court', at: [CAP_ON_LOOT[0], LID, CAP_ON_LOOT[1]], turn: 20,
       lenses: ['art', 'history'], feel: 'cloth',
       caption: once('В Кремле, в ночь пожара, гренадеры Старой гвардии стояли под ружьём: бегство шло через потерну к Москве-реке.',
         'Ф.-П. де Сегюр, т. II, с. 49 и 53, перевод редакции.', at('segur-1826', 't. II, p. 49, 53')),
@@ -362,7 +374,7 @@ export const petrovsky1812: RoomScene = {
       action: { verb: 'Опрокинуть стакан', done: 'Серебро в тарелке', states: 2 },
     },
     {
-      id: 'tallcap', name: 'Высокая шапка', shape: 'petr-tallcap', space: 'court', at: [MESS.x + 0.9, 0, MESS.z - 0.5], turn: 30,
+      id: 'tallcap', name: 'Высокая шапка', shape: 'petr-tallcap', space: 'court', at: [LOOT_2.x, LID, LOOT_2.z], turn: 30,
       lenses: ['art', 'society'], feel: 'cloth',
       caption: once('Солдаты в лагере одеты по-татарски, по-казацки, по-китайски: кто в польской шапке, кто в высокой шапке персов, башкир или калмыков.',
         'Э. Лабом, с. 222, перевод редакции; эта шапка, её мех и сукно — наши.', at('labaume-1814', 'p. 222')),
@@ -567,7 +579,7 @@ export const petrovsky1812: RoomScene = {
     { kind: 'cart', at: [[CART[0], CART[1], CART_TURN]],
       note: once('Телега погорельцев на дороге.', '«Мужчины и даже женщины сами тащили телеги»: лошадей у них отняли солдаты — Э. Лабом, с. 214, перевод редакции; телега наша.',
         at('labaume-1814', 'p. 214')) },
-    { kind: 'crate', at: [[MESS.x - 1.1, MESS.z + 0.6, 20], [MESS.x + 1.6, MESS.z + 1.1, 70]],
+    { kind: 'crate', at: [[LOOT_2.x, LOOT_2.z, LOOT_2.turn], [LOOT.x, LOOT.z, LOOT.turn]],
       note: once('Ящики с московской добычей у костра.', 'Солдаты возвращались из города «нагруженные съестным и товарами» — Э. Лабом, с. 223, перевод редакции; ящики наши.',
         at('labaume-1814', 'p. 223')) },
     { kind: 'campfire', at: [[MESS.x + 0.4, MESS.z + 2.4, 0]],
@@ -632,6 +644,7 @@ export const petrovsky1812: RoomScene = {
       'дождь 17—20 сентября — Э. Лабом, с. 221 (часа он не называет); ветер — Сегюр, т. II, с. 51, о вечере накануне. Что дождь шёл именно в это утро, — наше допущение.',
       at('labaume-1814', 'p. 221'), at('segur-1826', 't. II, p. 51')) },
   gaps: [
+    'Ружьё гренадера прислонено к ящику с московской добычей, его медвежья шапка лежит на крышке, высокая шапка — на другом ящике: так их расставили мы, в грязь под дождём вещи не клали.',
     'Наполеон и Бертье — по портретам эпохи (см. «Облик +»). Другой генерал, гренадеры и горожане — фигуры эпохи, не портреты: лица у всех разные и ни с кого не списаны.',
     'Дворец поставлен по акварели Х. фон Мартенса (7 октября 1812 года), которую мы видели только в миниатюре 400 пикселей: силуэт по ней, размеры, окна и кладка — наши. Двора с полукруглой оградой и служб в сцене нет.',
     'Очаги пожара — тип, а не карта: какие кварталы горели утром 17 сентября, не установлено. Кремль цел: его сберёг батальон гвардии.',

@@ -31,7 +31,7 @@ const GATE = -34;                                         // the Kaluga gate, wh
 const CHEST = { x: 3.4, z: -5.4, h: 0.62 };                // an ammunition chest behind the guns: the things on its lid
 const CRATE = { x: -6.9, z: -9.0, h: 0.7 };               // a crate by the road where Kutuzov stands
 const BIVOUAC = { x: -9.2, z: 27.8 };
-const SUMA = { x: -11.5, z: 28.3 };                        // B-51: a cartridge box laid by the bivouac fire (the place: ours)                     // the fire of his bivouac
+const SUMA = { x: BIVOUAC.x + 2.1, z: BIVOUAC.z + 0.9 }; // B-51, B-56: a cartridge box laid on the log by the bivouac fire, off the ground (the place: ours)
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 
 function stream(seed: number): () => number {
@@ -224,8 +224,7 @@ export const maloyaroslavets1812: RoomScene = {
       eye: [1.4, 1.7, 1.5], aim: [-1.2, 3.0, -110], fov: 58, doors: [{ to: 'bivouac', at: [-6, 21.5], label: 'К биваку у дороги' }] },
     /* B-51: the bivouac by the road, the grenadiers about their fire (the bench and the note-book stay with the gate's things) */
     { id: 'bivouac', name: 'Бивак у дороги', kind: 'yard', bounds: [-20, 2, 18, 40], ceiling: 30,
-      blocks: [[BIVOUAC.x - 0.9, BIVOUAC.x + 0.9, BIVOUAC.z - 0.9, BIVOUAC.z + 0.9], [BIVOUAC.x - 1.0, BIVOUAC.x + 1.0, BIVOUAC.z - 2.6, BIVOUAC.z - 2.0],
-        [SUMA.x - 0.3, SUMA.x + 0.3, SUMA.z - 0.3, SUMA.z + 0.3]],
+      blocks: [[BIVOUAC.x - 0.9, BIVOUAC.x + 0.9, BIVOUAC.z - 0.9, BIVOUAC.z + 0.9], [BIVOUAC.x - 1.0, BIVOUAC.x + 1.0, BIVOUAC.z - 2.6, BIVOUAC.z - 2.0]],
       eye: [-4.5, 1.7, 33], aim: [-9.6, 0.8, 27.6], fov: 58, doors: [{ to: 'gate', at: [-6, 20.2], label: 'К Калужской заставе' }] },
   ],
   fabric: {
@@ -323,7 +322,7 @@ export const maloyaroslavets1812: RoomScene = {
       action: { verb: 'Раскрыть книжку', done: 'Набросок горящего города', states: 2 },
     },
     {
-      id: 'suma', name: 'Патронная сума', shape: 'mal-suma', space: 'bivouac', at: [SUMA.x, 0, SUMA.z], turn: -125, lenses: ['history', 'science'], feel: 'cloth',
+      id: 'suma', name: 'Патронная сума', shape: 'mal-suma-log', space: 'bivouac', at: [SUMA.x, 0.402, SUMA.z], turn: 180, lenses: ['history', 'science'], feel: 'cloth',
       caption: yes('Сума гренадера — из чёрной глянцевой кожи, на крышке медная граната «о трёх огнях»: так велено с 14 июля 1808 года.',
         at('viskovatov-10', 'с. 211')),
       detail: yes('Крышка — 5¾ вершка в длину и 4¼ в ширину, около 26 на 19 см. Такие же гранаты — на киверах гренадерских рот.',
