@@ -1112,6 +1112,15 @@
    "url": "https://archive.org/details/mmoiresduprincea01czar",
    "host": "facsimile",
    "note": "Постраничная копия в Internet Archive; выдержки сверены по изображению страницы."
+  },
+  "toreno-1835-t1": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "граф Торено (J. M. Queipo de Llano, conde de Toreno), участник событий 1808 г.",
+   "title": "Historia del levantamiento, guerra y revolución de España. T. 1. Madrid, 1835",
+   "year": 1835,
+   "url": "https://archive.org/details/historiadellevan01toreuoft",
+   "host": "facsimile",
+   "note": "Постраничная копия в Internet Archive; выдержка сверена по изображению страницы."
   }
  },
  "beats": [
@@ -5404,6 +5413,11 @@
      "edition": "fn-bayonne-baylen",
      "cite": "«la bataille de Madrid est surtout l’étincelle qui devait embraser la Péninsule»",
      "flag": "S"
+    },
+    {
+     "edition": "toreno-1835-t1",
+     "flag": "S",
+     "cite": "т. 1, кн. 3, с. 185–186: «El 2 de mayo había llevado consigo á todas partes el terror y el espanto, y al propagarse la nueva de las renuncias, de las perfidias y torpes hechos de Bayona, un grito de indignación y de guerra… se repitió y cundió resonando por caserías y aldeas, por villas y ciudades». Торено называет искрой не одно 2 мая, а его вместе с известием из Байонны"
     }
    ]
   },

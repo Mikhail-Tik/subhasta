@@ -638,6 +638,16 @@
   "host": "facsimile"
  },
  {
+  "id": "toreno-1835-t1",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "граф Торено (J. M. Queipo de Llano, conde de Toreno), участник событий 1808 г.",
+  "title": "Historia del levantamiento, guerra y revolución de España. T. 1. Madrid, 1835",
+  "year": 1835,
+  "url": "https://archive.org/details/historiadellevan01toreuoft",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive; выдержка сверена по изображению страницы."
+ },
+ {
   "id": "webster-congress-1919",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Ч. К. Вебстер (C. K. Webster)",
