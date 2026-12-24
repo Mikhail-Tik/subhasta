@@ -1124,14 +1124,21 @@ export const onTheirFloors = (scene: RoomScene): RoomScene => {
 /** H-38: the same people on a ground of the field engine (field3d/vignettes.ts): its light and air instead of the room's lamps, and the height of the
  *  land under each. `pars` is the GLSL of that light, `main` turns `base` (the stuff's colour, as shown), the normal and the point into the pixel. */
 export interface OutOfDoors { uniforms: Record<string, THREE.IUniform>; pars: string; main: string; heightAt(x: number, z: number): number }
-export function buildPeople(figures: Figure[], o: { year?: number; scene?: string; cold?: boolean; field?: OutOfDoors } = {}): BuiltPeople | null {
+/** H-38: the bodies made one by one with a pause between, so that people met on the way never stop the picture; `buildPeople` takes them ready. */
+export async function bodiesInTurn(figures: Figure[], o: { year?: number; scene?: string }, pause: () => Promise<unknown>): Promise<THREE.BufferGeometry[][]> {
+  const list = inScene(o.scene, figures.slice(0, MAX_FIGURES)), sits = sitsOf(list), out: THREE.BufferGeometry[][] = [];
+  for (const share of [1, 0.5]) { const row: THREE.BufferGeometry[] = []; out.push(row);
+    for (let i = 0; i < list.length; i++) { row.push(atDetail(share, () => buildFigure(list[i]!, i, list.slice(0, i).filter((g) => g.id === list[i]!.id).length, sits[i]!, o.year))); await pause(); } }
+  return out;
+}
+export function buildPeople(figures: Figure[], o: { year?: number; scene?: string; cold?: boolean; field?: OutOfDoors; bodies?: THREE.BufferGeometry[][] } = {}): BuiltPeople | null {
   /* a historical person stands at the height of the record (likeness.ts), the same in every scene */
   const list = inScene(o.scene, figures.slice(0, MAX_FIGURES));
   list.forEach((f, i) => drawnAs.set(figures[i]!, f));
   if (!list.length) return null;
   const sits = sitsOf(list), twins = list.map((f, i) => list.slice(0, i).filter((g) => g.id === f.id).length);
   /* two of each: the full figure near by, a light one farther off and for the shadows */
-  const [geometry, light] = [1, 0.5].map((share) => atDetail(share, () => mergeGeometries(list.map((f, i) => buildFigure(f, i, twins[i]!, sits[i]!, o.year)), false)!)) as [THREE.BufferGeometry, THREE.BufferGeometry];
+  const [geometry, light] = [1, 0.5].map((share, k) => atDetail(share, () => mergeGeometries(o.bodies?.[k] ?? list.map((f, i) => buildFigure(f, i, twins[i]!, sits[i]!, o.year)), false)!)) as [THREE.BufferGeometry, THREE.BufferGeometry];
   const place = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 0));
   const move = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 1));
   const ankle = Array.from({ length: 2 * MAX_FIGURES }, () => new THREE.Vector4());

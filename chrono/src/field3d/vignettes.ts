@@ -38,6 +38,8 @@ export interface VignettesOptions {
   light: Record<string, THREE.IUniform>;
   toLocal(lat: number, lng: number): { x: number; z: number };
   heightAt(x: number, z: number): number;
+  /** makes the shaders of what is about to be shown, off the page's thread where it can be */
+  warm(o: THREE.Object3D): Promise<unknown>;
 }
 /** What is said now, and where over the ground. */
 export interface Said { who: string; text: string; x: number; y: number; z: number }
@@ -210,30 +212,32 @@ export class Vignettes {
   private async build(v: Vignette, p: { x: number; z: number }): Promise<void> {
     if (this.building.has(v.id)) return;
     this.building.add(v.id);
-    const [{ buildPeople }, { withStories }, { beatAt, placeAt }] = await Promise.all([import('./room/people'), import('../core/stories'), import('./room/gait')]);
+    const [{ bodiesInTurn, buildPeople }, { withStories }, { beatAt, placeAt }] = await Promise.all([import('./room/people'), import('../core/stories'), import('./room/gait')]);
     if (this.dead) return;
     this.placeAt = placeAt;
     const people = withStories({ id: v.id, people: v.people } as Parameters<typeof withStories>[0], v.tales).people ?? [];
-    const built = buildPeople(people, { year: this.o.year, scene: v.id, field: { uniforms: this.o.light, pars: PARS, main: MAIN, heightAt: (x, z) => this.o.heightAt(p.x + x, p.z + z) } });
+    const pause = (): Promise<unknown> => new Promise((r) => setTimeout(r, 24)), bodies = await bodiesInTurn(people, { year: this.o.year, scene: v.id }, pause), other = v.borne ? await bodiesInTurn([v.borne.who], { year: this.o.year, scene: v.id }, pause) : undefined;
+    const shapes: THREE.BufferGeometry[] = []; for (const q of v.things ?? []) { shapes.push(thing(q.kind)); await pause(); }
+    if (this.dead) { for (const g of shapes) g.dispose(); return; }
+    const built = buildPeople(people, { bodies, year: this.o.year, scene: v.id, field: { uniforms: this.o.light, pars: PARS, main: MAIN, heightAt: (x, z) => this.o.heightAt(p.x + x, p.z + z) } });
     if (!built) return;
     const made: THREE.Mesh[] = [];
     built.mesh.position.set(p.x, 0, p.z);
     built.mesh.updateMatrixWorld(true);
-    this.group.add(built.mesh);
     this.stuff ??= wornMaterial(this.o.light); this.dark ??= shadeMaterial(this.o.light);
     const land = (x: number, z: number): number => this.o.heightAt(p.x + x, p.z + z), feet = (v.things ?? []).flatMap((q) => FEET[q.kind].map((f) => ({ q, f })));
     const under = shades(people.length + feet.length, land, this.dark);
     feet.forEach(({ q, f }, k) => { const a = (q.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); under.put(people.length + k, q.at[0] + f[0] * c + f[1] * s, q.at[1] - f[0] * s + f[1] * c, f[2], f[3], a); });
     built.mesh.add(under.mesh);
-    for (const q of v.things ?? []) {
-      const m = new THREE.Mesh(thing(q.kind), this.stuff), x = p.x + q.at[0], z = p.z + q.at[1];
+    for (const [k, q] of (v.things ?? []).entries()) {
+      const m = new THREE.Mesh(shapes[k]!, this.stuff), x = p.x + q.at[0], z = p.z + q.at[1];
       /* it stands on the slope as it is: the height of the land before and behind it gives its tilt */
       const a = (q.turn * Math.PI) / 180, fx = -Math.sin(a), fz = -Math.cos(a), front = this.o.heightAt(x + fx, z + fz), back = this.o.heightAt(x - fx, z - fz);
       m.rotation.set(Math.atan2(front - back, 2), a, 0, 'YXZ'); m.position.set(q.at[0], this.o.heightAt(x, z), q.at[1]);
       m.name = q.kind; m.layers.enable(CASTS); built.mesh.add(m); made.push(m);
     }
     /* the one who is carried: the same body laid on its back between the bearers, the litter under it */
-    const load = v.borne, bed = load ? [true, false].map((k) => new THREE.Mesh(litter(k), this.stuff!)) : [], raft = new THREE.Group(), lying = load ? buildPeople([load.who], { year: this.o.year, scene: v.id, field: { uniforms: this.o.light, pars: PARS, main: MAIN, heightAt: () => 0 } }) : null;
+    const load = v.borne, bed = load ? [true, false].map((k) => new THREE.Mesh(litter(k), this.stuff!)) : [], raft = new THREE.Group(), lying = load ? buildPeople([load.who], { ...(other ? { bodies: other } : {}), year: this.o.year, scene: v.id, field: { uniforms: this.o.light, pars: PARS, main: MAIN, heightAt: () => 0 } }) : null;
     const pair = load ? load.by.map((id) => people.find((f) => f.id === id)!) : [];
     if (load && lying) {
       /* laid along the litter: the head to the bearer behind, a man's length centred on it */
@@ -248,6 +252,10 @@ export class Vignettes {
       if (on) lying.update(t, load.who.space, none);
     };
     const none = new Set<string>();
+    built.update(0, people[0]!.space, none); carry(0);
+    try { await this.o.warm(built.mesh); } catch { /* made at the first frame instead */ }
+    if (this.dead) { built.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); return; }
+    built.mesh.visible = false; this.group.add(built.mesh);
     this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, update: (t) => { built.update(t, people[0]!.space, none); people.forEach((f, k) => { const q = placeAt(f, t); under.put(k, q.x, q.z, f.pose === 'sit' ? 0.66 : 0.5, f.pose === 'sit' ? 0.66 : 0.5); }); under.done(); carry(t); }, dispose: () => { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); },
       now: (t) => people.flatMap((f) => { const b = f.part ? beatAt(f, t) : null, d = b && b.since > 0.4 && b.left > 0.4 ? f.does![b.does] : undefined, q = placeAt(f, t); return d ? [{ f, d, x: p.x + q.x, z: p.z + q.z }] : []; }) });
   }

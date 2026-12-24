@@ -539,7 +539,8 @@ export class FieldView {
     this.scene.add(this.persons.group);
     this.owned.push(this.persons);
     if (Vignettes.has(this.o.battle.id)) {
-      this.vignettes = new Vignettes({ battle: this.o.battle.id, year: Number(this.o.battle.date.start.slice(0, 4)), light: lightShared, toLocal: (la, ln) => g.toLocal(la, ln), heightAt: (x, z) => g.heightAt(x, z) });
+      this.vignettes = new Vignettes({ battle: this.o.battle.id, year: Number(this.o.battle.date.start.slice(0, 4)), light: lightShared, toLocal: (la, ln) => g.toLocal(la, ln), heightAt: (x, z) => g.heightAt(x, z),
+        warm: (o) => this.post.warm(this.o.renderer, o, this.camera, this.scene) });
       this.scene.add(this.vignettes.group);
       this.owned.push(this.vignettes);
     }
