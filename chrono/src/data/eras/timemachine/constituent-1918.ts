@@ -601,7 +601,7 @@ export const constituent1918: RoomScene = {
     { id: 'soldier-sit', space: 'zal', dress: 'greatcoat-1917', pose: 'sit', at: SOLDIER_S, turn: facing(SOLDIER_S, C) + 20, palette: [0x5f5e52, 0x4a4638, 0x30291f], height: 1.72,
       note: once('Солдат дремлет в кресле.', 'Гости «большей частью матросы» спустились вниз и заняли депутатские места (Соколов, с. 67); солдат среди них — наше. Лицо не изображено.', at('sokolov1924', 'с. 67')) },
     { id: 'deputy-peasant', space: 'zal', dress: 'peasant-19c', pose: 'sit', at: PEASANT, turn: facing(PEASANT, C), palette: [0x6a5e4a, 0x4e463c, 0x6a5e4a], height: 1.72,
-      note: once('Депутат-крестьянин слушает закон о земле.', 'Депутат Сорокин обращался с трибуны к «товарищам крестьянам» (стенограмма, с. 64). ' + DEP, at('us1930', 'с. 64')) },
+      note: once('Депутат-крестьянин слушает закон о земле.', 'Депутат Сорокин обращался с трибуны к «товарищам крестьянам» (стенограмма, с. 63—64). ' + DEP, at('us1930', 'с. 63—64')) },
     { id: 'deputy-writer', space: 'zal', dress: 'suit-1917', pose: 'write', at: WRITER, turn: facing(WRITER, C), palette: [0x34302a, 0x26241f, 0xdcd8cc], height: 1.72,
       note: once('Депутат записывает постановления.', 'Голосуют «молча. Без возражений» (Соколов, с. 67). ' + DEP, at('sokolov1924', 'с. 67')) },
     { id: 'deputy-reader', space: 'zal', dress: 'frockcoat-19c', pose: 'read', at: READER, turn: facing(READER, C), palette: [0x2a2a2e, 0x1e1e22, 0xe8e4da], height: 1.76,
