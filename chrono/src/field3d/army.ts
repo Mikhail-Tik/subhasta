@@ -409,6 +409,17 @@ export class Army {
         const face = faceOf(w, seat);
         if (face) ({ x, z, yaw } = face);
         else { x = w.x + wr[0]! * (seat - 0.5) * 120 - wf[0]! * 6; z = w.z + wr[1]! * (seat - 0.5) * 120 - wf[1]! * 6; yaw = w.yaw; }
+        /* B-67: the limbers and their teams stand behind the work, out of its gorge, against their own guns: inside it they stood
+           among the gunners and filled the view of a man turning round in the lunette. The drill kept them back under cover; how
+           far is a scheme (25 m behind the work's rear edge) */
+        if (face && part.kind === 'team' && w.trace && w.trace.length >= 3) {
+          const T = w.trace, cx = T.reduce((q, p) => q + p.x, 0) / T.length, cz = T.reduce((q, p) => q + p.z, 0) / T.length;
+          const Fx = Math.sin(yaw), Fz = -Math.cos(yaw), Rx = Math.cos(yaw), Rz = Math.sin(yaw);
+          let back = 0;
+          for (const p of T) back = Math.max(back, -((p.x - cx) * Fx + (p.z - cz) * Fz));
+          const side = (x - cx) * Rx + (z - cz) * Rz;
+          x = cx + Rx * side - Fx * (back + 25); z = cz + Rz * side - Fz * (back + 25);
+        }
       }
       return { x, z, yaw };
     });
