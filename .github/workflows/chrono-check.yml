@@ -1,0 +1,36 @@
+# ChronoGlobe (chrono/): the types and the tests of every push to main. A failure puts a red mark on the commit. This workflow only
+# looks: it publishes nothing, reads no secret and does not hold back the website (pages.yml goes its own way).
+name: chrono-check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+# One run at a time and one waiting: when pushes come faster than the tests, the newest is checked and the ones between are skipped.
+concurrency:
+  group: chrono-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: chrono
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: chrono/package-lock.json
+      - run: npm ci
+      - name: Types
+        run: npm run typecheck
+      # the tests run even when the types fail, so that one push shows both
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: npm test
