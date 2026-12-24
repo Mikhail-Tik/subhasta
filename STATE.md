@@ -18,6 +18,22 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v207 (24 Dec 2026): ChronoGlobe — the field's things are where they really were: on a man, in his hands, at a gun; taken from him and given back (schema 2.8)**
+  (board F-33, lane «Свобода действий и общий каркас мест», Claude; code `805fce64`…`f1fcebc5`, docs `765c6775`). The author's word of 24 Dec:
+  «Вещи поля должны лежать и быть на людях естественно, а не просто на полу… Главный вопрос к каждой вещи: как было на самом деле?» Schema 2.8
+  (approved by the author the same day) adds to a field thing `kept` — how it was kept (`head`, `hands`, `back`, `belt`, `side`, `saddle`, `gun`,
+  `ground`), by which unit of the same ground, the card's line and the ground of that answer (a page where a source says it, else named a
+  reconstruction). All 29 things have it: 23 are kept by a man or a gun of their unit, 6 stay on the ground with the reason on the card (the
+  Guard jägers' rifle, the Kremlin collection's sabre, the furs by the trading rows, the shot of three batteries whose units are not in the roll).
+  Engine: `Army.keeper(unit, kind, near)` — read-only — gives the flank man of the battalion (or the gun of the battery) nearest to the thing's
+  recorded place at this second; the thing goes with him (`field3d/things.ts`: `attachment`, `keptAt`), its ring stands on him, the eye comes
+  face to face (behind him for a knapsack), the buttons read «Взять» / «Вернуть», and it returns to where he stands now. A unit not on the
+  ground at this hour, or marched off its relief: the thing lies on its spot and the card says so. Nothing removed: 29 ids and cards as before.
+  Checks: tsc, vitest 2053, pack, walk clean on main (first screen 1448 KB of 1500). Browser, Borodino: kiver, musket, knapsack, pike, pistol,
+  shot (5 m from its place, by a gun on Raevsky's battery), kiver on a phone screen; other grounds — only which things are on men.
+  **Open (needs lanes L and H):** while the viewer holds a kiver or a musket, the crowd's figure is still drawn with it — one draw call per
+  class in `crowd.ts`; the attachment heights (head 1,72 m, hands 1,25 m, back 1,30 m, belt 0,95 m) are the frame's own numbers until the
+  figures give their own points. Request and numbers are on the board under F-33.
 - **v206 (24 Dec 2026): ChronoGlobe — «Аустерлиц» 10 → 11: Alexander I's first fire at Wischau; every one of the 16 chapters now holds 11 scenes or more**
   (board N-65, lane «Ядро 1812 и параллели», Claude; code `88c4ba18`, docs `e5a16f0f`). 16 (28) Nov. 1805: Bagration's vanguard takes Wischau; Alexander,
   first under fire and in sight of Napoleon, rides over the field at a walk with a lorgnette and orders help for any in whom he sees life,
