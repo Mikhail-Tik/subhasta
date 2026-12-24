@@ -648,6 +648,85 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
   });
 }
 
+/* ───────── B-67: the ground a work's men trod and the fire ploughed ───────── */
+/** A strip of earth laid on the ground as the roads are (buildRoads, roadMaterial): soft at its sides, ruts down it. */
+export interface GroundStrip { pts: { x: number; z: number }[]; width: number }
+/** What a work held in battle leaves on the ground, a reconstruction (no source draws the floor of a work on the day):
+ *  - `trodden`: the floor inside the outline beaten bare by the gunners and the battalion behind them, the wheels of the guns
+ *    run in through the gorge, and the way in from the rear, where the ammunition came up and the wounded were carried out;
+ *  - `marks`, from the hour the work is first under fire: shell pits of turned earth inside and before the faces (a shell
+ *    bursts in the ground), and the furrows of roundshot, which grazes and ricochets in the line of the fire (field3d/fire.ts),
+ *    before the faces and, where it went over, behind the gorge. Placed by a fixed seed. */
+export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; marks: GroundStrip[] } | null {
+  if (!w.trace || w.trace.length < 3) return null;
+  let s = (seed * 2654435761) >>> 0;
+  const rnd = (): number => { s = (s + 0x6d2b79f5) >>> 0; let q = s; q = Math.imul(q ^ (q >>> 15), q | 1); q ^= q + Math.imul(q ^ (q >>> 7), q | 61); return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
+  const T = w.trace.map((p) => ({ x: p.x, z: p.z })), last = T[T.length - 1]!;
+  const closed = T.length > 3 && Math.hypot(last.x - T[0]!.x, last.z - T[0]!.z) < 0.5;
+  if (closed) T.pop();
+  const n = T.length, cx = T.reduce((q, p) => q + p.x, 0) / n, cz = T.reduce((q, p) => q + p.z, 0) / n;
+  const inside = (x: number, z: number): boolean => {
+    let c = false;
+    for (let i = 0, j = n - 1; i < n; j = i++) { const a = T[i]!, b = T[j]!; if ((a.z > z) !== (b.z > z) && x < ((b.x - a.x) * (z - a.z)) / (b.z - a.z) + a.x) c = !c; }
+    return c;
+  };
+  const faces = closed ? n : n - 1;
+  const fromFaces = (x: number, z: number): number => {
+    let d = Infinity;
+    for (let k = 0; k < faces; k++) {
+      const a = T[k]!, b = T[(k + 1) % n]!, ux = b.x - a.x, uz = b.z - a.z, L2 = ux * ux + uz * uz || 1;
+      const t = Math.max(0, Math.min(1, ((x - a.x) * ux + (z - a.z) * uz) / L2));
+      d = Math.min(d, Math.hypot(x - a.x - ux * t, z - a.z - uz * t));
+    }
+    return d;
+  };
+  /* the front: the way the work is turned (Work.yaw, to the enemy), x east and z south */
+  const fx = Math.sin(w.yaw), fz = -Math.cos(w.yaw);
+  const trodden: GroundStrip[] = [], marks: GroundStrip[] = [];
+  const strip = (x: number, z: number, dx: number, dz: number, len: number, width: number, into: GroundStrip[]): void => {
+    const l = Math.hypot(dx, dz) || 1;
+    into.push({ pts: [{ x: x - (dx / l) * len / 2, z: z - (dz / l) * len / 2 }, { x: x + (dx / l) * len / 2, z: z + (dz / l) * len / 2 }], width });
+  };
+  if (!closed) {
+    /* the gorge, its middle and the salient (the point of the outline farthest from it) */
+    const a = T[0]!, b = T[n - 1]!, gx = (a.x + b.x) / 2, gz = (a.z + b.z) / 2, gw = Math.hypot(b.x - a.x, b.z - a.z);
+    let sx = cx, sz = cz, far = -1;
+    for (const p of T) { const d = Math.hypot(p.x - gx, p.z - gz); if (d > far) { far = d; sx = p.x; sz = p.z; } }
+    const ax = sx - gx, az = sz - gz, aL = Math.hypot(ax, az) || 1, ux = ax / aL, uz = az / aL;
+    if (aL > 8) {
+      trodden.push({ pts: [{ x: gx - ux * 6, z: gz - uz * 6 }, { x: sx - ux * 6, z: sz - uz * 6 }], width: Math.max(6, Math.min(40, gw * 0.7)) });
+      trodden.push({ pts: [{ x: gx - ux * 40, z: gz - uz * 40 }, { x: gx - ux * 4, z: gz - uz * 4 }], width: 6 });
+    }
+  } else {
+    let r = Infinity;
+    for (let k = 0; k < 24; k++) { const q = (k / 24) * Math.PI * 2; let d = 1; while (d < 400 && inside(cx + Math.cos(q) * d, cz + Math.sin(q) * d)) d += 1; r = Math.min(r, d); }
+    if (r > 6 && r < 400) strip(cx, cz, fx, fz, r * 1.6, Math.min(60, r * 1.4), trodden);
+  }
+  /* the shell pits: two inside, clear of the rampart's inner slope, and six before the faces */
+  for (let k = 0, tries = 0; k < 2 && tries < 80; tries++) {
+    const x = cx + (rnd() - 0.5) * 60, z = cz + (rnd() - 0.5) * 60;
+    if (!inside(x, z) || fromFaces(x, z) < 5) continue;
+    strip(x, z, rnd() - 0.5, rnd() - 0.5, 1.4 + rnd() * 0.8, 1.6 + rnd() * 0.8, marks); k++;
+  }
+  for (let k = 0; k < 6; k++) {
+    const f = Math.floor(rnd() * faces), a = T[f]!, b = T[(f + 1) % n]!, t = 0.15 + rnd() * 0.7;
+    let ox = -(b.z - a.z), oz = b.x - a.x; const oL = Math.hypot(ox, oz) || 1; ox /= oL; oz /= oL;
+    const mx = a.x + (b.x - a.x) * t, mz = a.z + (b.z - a.z) * t;
+    if (inside(mx + ox * 2, mz + oz * 2)) { ox = -ox; oz = -oz; }
+    const out = 10 + rnd() * 45;
+    strip(mx + ox * out, mz + oz * out, rnd() - 0.5, rnd() - 0.5, 1.4 + rnd() * 0.9, 1.6 + rnd() * 0.9, marks);
+  }
+  /* the furrows of roundshot, in the line of the fire: before the work, and behind it where the ball went over */
+  for (let k = 0; k < 6; k++) {
+    const before = k < 4, d = before ? 15 + rnd() * 70 : 12 + rnd() * 50, side = (rnd() - 0.5) * 50;
+    const x = cx + fx * (before ? d : -d) - fz * side, z = cz + fz * (before ? d : -d) + fx * side;
+    if (inside(x, z) || fromFaces(x, z) < 6) continue;
+    const yaw = (rnd() - 0.5) * 0.25;
+    strip(x, z, fx * Math.cos(yaw) - fz * Math.sin(yaw), fz * Math.cos(yaw) + fx * Math.sin(yaw), 5 + rnd() * 9, 0.5 + rnd() * 0.3, marks);
+  }
+  return { trodden, marks };
+}
+
 /* ───────── roads: packed earth with the ruts of the carts, laid on the ground ───────── */
 export function buildRoads(g: Ground, roads: { pts: { x: number; z: number }[]; width: number }[]): THREE.BufferGeometry {
   const pos: number[] = [], side: number[] = [];

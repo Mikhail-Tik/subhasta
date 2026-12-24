@@ -128,8 +128,13 @@ export class Post {
    *  frame. The target is set only for the synchronous part of the call, where three.js chooses the programs. */
   warm(r: THREE.WebGLRenderer, scene: THREE.Object3D, camera: THREE.Camera, into: THREE.Scene | null = null): Promise<unknown> {
     const was = r.getRenderTarget();
+    let made: Promise<unknown>;
     r.setRenderTarget(this.scene);
-    try { return r.compileAsync(scene, camera, into); } finally { r.setRenderTarget(was); }
+    try { made = r.compileAsync(scene, camera, into); } finally { r.setRenderTarget(was); }
+    /* B-67: a program is linked in the background, but three.js asks for its link and its uniforms only when it first draws
+       something, and that wait falls on the frame where a gun or a man first comes into view (Borodino on foot: 4–5 ms in a
+       step's frame). Asked here, behind the haze, every program of the field is ready before the first frame. */
+    return made.then(() => { for (const q of r.info.programs ?? []) q.getUniforms(); });
   }
 
   render(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, time: number): void {
