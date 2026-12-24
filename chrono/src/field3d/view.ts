@@ -1537,6 +1537,15 @@ export class FieldView {
     };
     const out: string[] = [];
     const labels: string[] = [];
+    /* what is said within hearing: the words of the source over the head of the one who says them (field3d/vignettes.ts); they keep their room before any name */
+    const speech: string[] = [], size = Math.max(16, h * 0.021), line = size * 1.24;
+    if (this.vignettes) for (const q of this.vignettes.said(this.told, cam.position)) {
+      const s = project(q.x, q.y, q.z);
+      if (!s || speech.length > 1) continue;
+      const rows = wrapWords(q.text, 34), half = Math.max(...rows.map((row) => row.length)) * size * 0.23 + 8, x = Math.min(w - half - 6, Math.max(half + 6, s[0])), top = Math.max(96, s[1] - rows.length * line);
+      if (s[0] < -40 || s[0] > w + 40 || !free({ x: x - half, y: top - size * 0.2, w: half * 2, h: rows.length * line + size * 0.5 })) continue;
+      speech.push(`<text class="cg-g-said" text-anchor="middle" style="font-size:${size.toFixed(1)}px">${rows.map((row, i) => `<tspan x="${x.toFixed(1)}" y="${(top + size * 0.8 + i * line).toFixed(1)}">${esc(row)}</tspan>`).join('')}</text>`);
+    }
     /* a name stands to the right of its sign, or to the left where the right edge of the screen would cut it; one that fits on
        neither side is not written (unless its record is picked) */
     const flip = (x0: number, tw: number): boolean => x0 + tw > w - 6;
@@ -1631,15 +1640,8 @@ export class FieldView {
       const s = project(a.x, a.y + a.tall + 0.25, a.z);
       if (s && free({ x: s[0] - a.name.length * 3.4, y: s[1] - 14, w: a.name.length * 6.8, h: 15 })) labels.push(`<text class="cg-g-uname cg-g-suite" text-anchor="middle" data-k="hq:${esc(a.who)}" x="${s[0].toFixed(1)}" y="${(s[1] - 3).toFixed(1)}">${esc(a.name)}</text>`);
     }
-    /* what is said within hearing: the words of the source over the head of the one who says them (field3d/vignettes.ts) */
-    if (this.vignettes) for (const q of this.vignettes.said(this.told, cam.position).slice(0, 2)) {
-      const s = project(q.x, q.y, q.z);
-      if (!s) continue;
-      const rows = wrapWords(q.text, 34);
-      out.push(`<text class="cg-g-said" text-anchor="middle" x="${s[0].toFixed(1)}" y="${(s[1] - (rows.length - 1) * 19).toFixed(1)}">${rows.map((row, i) => `<tspan x="${s[0].toFixed(1)}"${i ? ' dy="19"' : ''}>${esc(row)}</tspan>`).join('')}</text>`);
-    }
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
-    const markup = out.join('') + labels.join('');
+    const markup = out.join('') + labels.join('') + speech.join('');
     if (this.markup !== markup) this.marks.innerHTML = this.markup = markup;
     if (lesson) this.drawLesson();
     this.drawVerse(lesson);

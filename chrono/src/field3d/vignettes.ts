@@ -12,7 +12,7 @@ import type { Tales } from '../core/stories';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { gun, P } from './geometry';
-import { thingMaterial } from './things';
+import { CASTS } from './sunshadow';
 
 /** One place of a field with its people. `at`: the point their metres are counted from (x to the east, z to the south). */
 export interface Vignette {
@@ -22,6 +22,9 @@ export interface Vignette {
   people: Figure[]; tales: Tales;
   /** what they are at work with: a light field gun with its limber, an empty ammunition chest, a fresh grave with a cross of a split stake; metres of the
    *  same frame, `turn` in degrees (0: to the north) */
+  /** one carried lying on a greatcoat slung on two pikes: `who`, by the two bearers `by` (the first goes ahead on the way there), in those of the first one's doings (`when`,
+   *  from 0) in which he lies on it; in the others the litter is empty */
+  borne?: { who: Figure; by: [string, string]; when: number[] };
   things?: { kind: 'gun' | 'chest' | 'grave'; at: [number, number]; turn: number }[];
 }
 /** the grounds that have such people */
@@ -50,8 +53,54 @@ const MAIN = /* glsl */ `
   gl_FragColor = vec4(inAir(matt(base * 1.08, n, w, lit), w, far), 1.);`;
 
 /** the paint of a Russian field gun of 1805: a green carriage bound with black iron, a barrel of gun metal */
-const PAINT: Partial<Record<number, number>> = { [P.wood]: 0x46573c, [P.steel]: 0x24262a, [P.metal]: 0x9c7a3c, [P.boots]: 0x141312 }, IRON = 4, WOOD = 3;
-/** a thing's geometry in the ground's light (things.ts `thingMaterial`: colour, and what catches the sun) */
+const PAINT: Partial<Record<number, number>> = { [P.wood]: 0x3b4a33, [P.steel]: 0x222327, [P.metal]: 0x9c7a3c, [P.boots]: 0x141312 }, IRON = 4, WOOD = 3;
+/** worn paint in the ground's light: rubbed bright on the edges of planks, dusted from below by the ploughland, dull where it is iron. `aKind` 4: metal;
+ *  `aFoot`: how high over the ground the point is */
+const wornMaterial = (light: Record<string, THREE.IUniform>): THREE.ShaderMaterial => new THREE.ShaderMaterial({
+  uniforms: light, side: THREE.DoubleSide,
+  vertexShader: /* glsl */ `attribute vec3 color; attribute float aKind; varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec3 vP; varying float vK;
+    void main() { vC = color; vP = position; vN = normalize(mat3(modelMatrix) * normal); vK = aKind; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: /* glsl */ `${PARS}
+    varying vec3 vC; varying vec3 vN; varying vec3 vW; varying vec3 vP; varying float vK;
+    float h31(vec3 p) { p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+    float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+      return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+    void main() {
+      vec3 n = normalize(vN), e = normalize(uEye - vW), w = vW, base = vC; if (dot(n, e) < 0.) n = -n;
+      float metal = step(3.5, vK), worn = n3(vP * 9.) * .6 + n3(vP * 31.) * .4, streak = n3(vP * vec3(60., 60., 5.));
+      base *= .8 + .32 * worn + .1 * (streak - .5) * (1. - metal);
+      base = mix(base, vec3(.42, .37, .29), (1. - metal) * smoothstep(.66, .8, worn) * .35);
+      /* dust: thick at the ground, thin at the axle, and on whatever lies face up */
+      float dust = clamp(exp(-max(vP.y, 0.) * 2.4) * .75 + max(n.y, 0.) * .16, 0., 1.) * (.55 + .6 * worn);
+      base = mix(base, vec3(.37, .305, .225), dust * mix(1., .55, metal));
+      float shine = metal * (1. - dust) * (.16 + .5 * pow(max(dot(n, normalize(uSun + e)), 0.), 24.) + .22 * max(reflect(-e, n).y, 0.));
+      ${MAIN.replace('base * 1.08', 'base')}
+      gl_FragColor.rgb += vC * shine * uSky;
+    }`,
+});
+/** the soft shade under what stands on the grass (as crowd.ts lays under its men) */
+const shadeMaterial = (light: Record<string, THREE.IUniform>): THREE.ShaderMaterial => new THREE.ShaderMaterial({
+  uniforms: light, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
+  vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: /* glsl */ `varying vec2 vUv; void main() { float r = length(vUv); gl_FragColor = vec4(.045, .042, .035, .78 * pow(max(1. - r, 0.), 1.1)); }`,
+});
+/** the shade's patches: `put` lays the k-th over the relief round (x, z), `rx` and `rz` half its size, turned by `a` */
+function shades(count: number, heightAt: (x: number, z: number) => number, material: THREE.Material): { mesh: THREE.Mesh; put(k: number, x: number, z: number, rx: number, rz: number, a?: number): void; done(): void } {
+  const N = 3, g = new THREE.BufferGeometry(), pos = new THREE.BufferAttribute(new Float32Array(count * N * N * 3), 3), uv = new Float32Array(count * N * N * 2), idx: number[] = [];
+  for (let k = 0; k < count; k++) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const v = (k * N + j) * N + i; uv[v * 2] = i / (N - 1); uv[v * 2 + 1] = j / (N - 1);
+    if (i < N - 1 && j < N - 1) idx.push(v, v + N, v + 1, v + 1, v + N, v + N + 1);
+  }
+  g.setAttribute('position', pos); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
+  const mesh = new THREE.Mesh(g, material); mesh.frustumCulled = false; mesh.renderOrder = -1;
+  return { mesh, done: () => { pos.needsUpdate = true; },
+    put: (k, x, z, rx, rz, a = 0) => { const c = Math.cos(a), s = Math.sin(a);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = (i / (N - 1) * 2 - 1) * rx, w = (j / (N - 1) * 2 - 1) * rz, X = x + u * c + w * s, Z = z - u * s + w * c; pos.setXYZ((k * N + j) * N + i, X, heightAt(X, Z) + 0.03, Z); } } };
+}
+/** where each thing touches the ground: x, z, half sizes, in its own frame */
+const FEET: Record<NonNullable<Vignette['things']>[number]['kind'], [number, number, number, number][]> = {
+  gun: [[-0.74, 0, 0.24, 0.62], [0.74, 0, 0.24, 0.62], [0, 1.0, 0.55, 1.35], [-0.74, 7.5, 0.22, 0.5], [0.74, 7.5, 0.22, 0.5], [0, 7.6, 0.75, 0.8]], chest: [[0, 0, 0.75, 0.5]], grave: [[0, 0, 0.66, 1.25]] };
+/** a thing's geometry (colour, and what catches the sun) */
 function thing(kind: NonNullable<Vignette['things']>[number]['kind']): THREE.BufferGeometry {
   const paint = (g: THREE.BufferGeometry, colour: number, shine = WOOD): THREE.BufferGeometry => {
     const n = g.getAttribute('position').count, c = new THREE.Color(colour).convertLinearToSRGB(), col = new Float32Array(n * 3);
@@ -60,11 +109,13 @@ function thing(kind: NonNullable<Vignette['things']>[number]['kind']): THREE.Buf
     return g.index ? g.toNonIndexed() : g;
   };
   if (kind === 'gun') {
+    /* the iron hoop on the rim of a wheel */
+    const tyre = (x: number, y: number, z: number): boolean => Math.abs(Math.abs(x) - 0.74) < 0.06 && (Math.hypot(y - 0.73, z) > 0.718 || Math.hypot(y - 0.62, z - 7.5) > 0.606 && z > 5);
     const q = gun('light'), part = q.getAttribute('part'), idx = q.index!, pos: number[] = [], nrm: number[] = [], col: number[] = [], shine: number[] = [], a = q.getAttribute('position'), b = q.getAttribute('normal'), c = new THREE.Color();
     for (let i = 0; i < idx.count; i += 3) {
       const three = [0, 1, 2].map((k) => idx.getX(i + k));
       if (three.some((v) => part.getX(v) === P.flash)) continue;
-      for (const v of three) { const k = part.getX(v); c.setHex(PAINT[k] ?? 0x5a4a36).convertLinearToSRGB(); pos.push(a.getX(v), a.getY(v), a.getZ(v)); nrm.push(b.getX(v), b.getY(v), b.getZ(v)); col.push(c.r, c.g, c.b); shine.push(k === P.metal || k === P.steel ? IRON : WOOD); }
+      for (const v of three) { const k = tyre(a.getX(v), a.getY(v), a.getZ(v)) ? P.steel : part.getX(v); c.setHex(PAINT[k] ?? 0x5a4a36).convertLinearToSRGB(); pos.push(a.getX(v), a.getY(v), a.getZ(v)); nrm.push(b.getX(v), b.getY(v), b.getZ(v)); col.push(c.r, c.g, c.b); shine.push(k === P.metal || k === P.steel ? IRON : WOOD); }
     }
     q.dispose();
     const g = new THREE.BufferGeometry();
@@ -72,12 +123,31 @@ function thing(kind: NonNullable<Vignette['things']>[number]['kind']): THREE.Buf
     return g;
   }
   const box = (w: number, h: number, d: number, x: number, y: number, z: number, colour: number, shine?: number, tilt = 0): THREE.BufferGeometry => paint(new THREE.BoxGeometry(w, h, d).rotateZ(tilt).translate(x, y, z), colour, shine);
-  if (kind === 'chest') return mergeGeometries([box(0.92, 0.36, 0.5, 0, 0.18, 0, 0x46573c), box(0.96, 0.05, 0.54, 0, 0.375, 0, 0x3d4d35), ...[-0.3, 0.3].map((x) => box(0.045, 0.38, 0.55, x, 0.2, 0, 0x24262a, IRON))])!;
+  if (kind === 'chest') return mergeGeometries([...[0, 1, 2].map((k) => box(0.92, 0.108, 0.5 - 0.006 * (k % 2), 0, 0.06 + k * 0.114, 0, k % 2 ? 0x374630 : 0x3b4a33)), box(0.97, 0.032, 0.55, 0, 0.362, 0, 0x33412d), box(0.9, 0.03, 0.42, 0, 0.392, 0, 0x3b4a33), ...[-0.32, 0.32].map((x) => box(0.045, 0.366, 0.53, x, 0.19, 0, 0x222327, IRON)),
+    ...[-0.32, 0.32].map((x) => box(0.045, 0.012, 0.57, x, 0.383, 0, 0x222327, IRON)), ...[-1, 1].map((k) => paint(new THREE.TorusGeometry(0.075, 0.013, 8, 18, Math.PI).rotateZ(Math.PI).rotateY(Math.PI / 2).translate(k * 0.475, 0.26, 0), 0x8a7350))])!;
   /* a mound a man long, of clods, and a stake split at the top with a short stick laid into it */
   const mound = new THREE.IcosahedronGeometry(1, 5), q = mound.getAttribute('position'), v = new THREE.Vector3();
   for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i); const n = 1 + 0.09 * Math.sin(v.x * 11 + v.z * 7) * Math.sin(v.y * 9 + v.x * 5) + 0.05 * Math.sin(v.z * 23 + v.x * 17); q.setXYZ(i, v.x * 0.42 * n, Math.max(-0.06, v.y * 0.2 * n), v.z * 0.98 * n); }
   mound.computeVertexNormals();
   return mergeGeometries([paint(mound, 0x4e3d2c), box(0.05, 0.95, 0.045, 0, 0.42, -0.98, 0x8a7350, WOOD, 0.05), box(0.4, 0.035, 0.03, -0.03, 0.74, -0.98, 0x9a835c, WOOD, -0.09)])!;
+}
+
+/** the litter: two pikes and a grey greatcoat between them, sunk under a man's weight or slack without; a pike's length along z, the head end at −z */
+function litter(loaded: boolean): THREE.BufferGeometry {
+  const paint = (g: THREE.BufferGeometry, colour: number): THREE.BufferGeometry => { const n = g.getAttribute('position').count, c = new THREE.Color(colour).convertLinearToSRGB(), col = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aKind', new THREE.Float32BufferAttribute(new Float32Array(n).fill(WOOD), 1)); g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; };
+  const cloth = new THREE.PlaneGeometry(1, 1.72, 18, 34).rotateX(-Math.PI / 2), q = cloth.getAttribute('position'), sag = loaded ? 0.15 : 0.26, half = loaded ? 0.27 : 0.2;
+  for (let i = 0; i < q.count; i++) { const u = q.getX(i) * 2, z = q.getZ(i), end = Math.abs(z) / 0.86;
+    /* round the pike at each side, a bow between, folds drawn to the ends */
+    q.setXYZ(i, u * half * (1 + 0.03 * Math.sin(z * 9)), 0.018 - sag * Math.cos(u * Math.PI / 2) ** 0.8 * (1 - 0.35 * end * end) + 0.012 * Math.sin(u * 14 + z * 5) * (0.4 + end), z + 0.03 * Math.sin(u * 5)); }
+  cloth.computeVertexNormals();
+  const pole = (x: number): THREE.BufferGeometry => paint(new THREE.CylinderGeometry(0.0155, 0.0155, 2.9, 10).rotateX(Math.PI / 2).translate(x, 0.01, 0), 0x7d6748);
+  const parts = [paint(cloth, 0x76726a), pole(-0.27), pole(0.27)];
+  if (loaded) { const over = new THREE.PlaneGeometry(1, 0.95, 20, 20).rotateX(-Math.PI / 2), o = over.getAttribute('position');
+    /* a second coat over the legs */
+    for (let i = 0; i < o.count; i++) { const u = o.getX(i) * 2, z = o.getZ(i); o.setXYZ(i, u * 0.3, 0.155 - 0.2 * Math.abs(u) ** 2.4 + 0.02 * Math.sin(u * 9 + z * 6) + 0.03 * Math.cos(u * Math.PI * 2) * (0.5 + z), z + 0.42 + 0.02 * Math.sin(u * 8)); }
+    over.computeVertexNormals(); parts.push(paint(over, 0x6a665e)); }
+  return mergeGeometries(parts)!;
 }
 
 interface Stand { v: Vignette; x: number; z: number; mesh: THREE.Object3D; people: Figure[]; update(t: number): void; now(t: number): { f: Figure; d: Doing; x: number; z: number }[]; dispose(): void }
@@ -107,12 +177,12 @@ export class Vignettes {
     for (const s of this.stands.values()) if (s.mesh.visible) for (const { f, d, x, z } of s.now(t)) {
       if (!d.says) continue;
       const far = Math.hypot(x - eye.x, z - eye.z);
-      if (far < HEARD) out.push({ who: f.id, text: d.says, x, y: this.o.heightAt(x, z) + (f.height ?? 1.7) + 0.22, z, d: far });
+      if (far < HEARD) out.push({ who: f.id, text: d.says, x, y: this.o.heightAt(x, z) + (f.height ?? 1.7) + (f.wears?.hat === 'bare' ? 0.12 : 0.36), z, d: far });
     }
     return out.sort((a, b) => a.d - b.d);
   }
   private building = new Set<string>();
-  private stuff: THREE.ShaderMaterial | null = null;
+  private stuff: THREE.ShaderMaterial | null = null; private dark: THREE.ShaderMaterial | null = null;
   private async build(v: Vignette, p: { x: number; z: number }): Promise<void> {
     if (this.building.has(v.id)) return;
     this.building.add(v.id);
@@ -125,17 +195,36 @@ export class Vignettes {
     built.mesh.position.set(p.x, 0, p.z);
     built.mesh.updateMatrixWorld(true);
     this.group.add(built.mesh);
-    this.stuff ??= thingMaterial(this.o.light);
+    this.stuff ??= wornMaterial(this.o.light); this.dark ??= shadeMaterial(this.o.light);
+    const land = (x: number, z: number): number => this.o.heightAt(p.x + x, p.z + z), feet = (v.things ?? []).flatMap((q) => FEET[q.kind].map((f) => ({ q, f })));
+    const under = shades(people.length + feet.length, land, this.dark);
+    feet.forEach(({ q, f }, k) => { const a = (q.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); under.put(people.length + k, q.at[0] + f[0] * c + f[1] * s, q.at[1] - f[0] * s + f[1] * c, f[2], f[3], a); });
+    built.mesh.add(under.mesh);
     for (const q of v.things ?? []) {
       const m = new THREE.Mesh(thing(q.kind), this.stuff), x = p.x + q.at[0], z = p.z + q.at[1];
       /* it stands on the slope as it is: the height of the land before and behind it gives its tilt */
       const a = (q.turn * Math.PI) / 180, fx = -Math.sin(a), fz = -Math.cos(a), front = this.o.heightAt(x + fx, z + fz), back = this.o.heightAt(x - fx, z - fz);
       m.rotation.set(Math.atan2(front - back, 2), a, 0, 'YXZ'); m.position.set(q.at[0], this.o.heightAt(x, z), q.at[1]);
-      m.name = q.kind; built.mesh.add(m); made.push(m);
+      m.name = q.kind; m.layers.enable(CASTS); built.mesh.add(m); made.push(m);
     }
+    /* the one who is carried: the same body laid on its back between the bearers, the litter under it */
+    const load = v.borne, bed = load ? [true, false].map((k) => new THREE.Mesh(litter(k), this.stuff!)) : [], raft = new THREE.Group(), lying = load ? buildPeople([load.who], { year: this.o.year, scene: v.id, field: { uniforms: this.o.light, pars: PARS, main: MAIN, heightAt: () => 0 } }) : null;
+    const pair = load ? load.by.map((id) => people.find((f) => f.id === id)!) : [];
+    if (load && lying) {
+      /* laid along the litter: the head to the bearer behind, a man's length centred on it */
+      lying.mesh.rotation.x = -Math.PI / 2; lying.mesh.position.set(0, -0.06, -0.86); const turned = new THREE.Group(); turned.rotation.y = Math.PI; turned.add(lying.mesh); lying.update(3, load.who.space, new Set());
+      raft.add(turned, ...bed); built.mesh.add(raft); for (const m of bed) { made.push(m); m.frustumCulled = false; }
+    }
+    const carry = (t: number): void => {
+      if (!load || !lying) return;
+      const a = placeAt(pair[0]!, t), b = placeAt(pair[1]!, t), d = beatAt(pair[0]!, t), n = d ? d.does : -1; if (n >= 0) raft.userData.on = load.when.includes(n);
+      const on = raft.userData.on !== false, ya = land(a.x, a.z), yb = land(b.x, b.z); lying.mesh.visible = bed[0]!.visible = on; bed[1]!.visible = !on;
+      raft.position.set((a.x + b.x) / 2, (ya + yb) / 2 + 0.75, (a.z + b.z) / 2); raft.rotation.set(-Math.atan2(yb - ya, Math.hypot(a.x - b.x, a.z - b.z)), Math.atan2(b.x - a.x, b.z - a.z), 0, 'YXZ');
+      if (on) lying.update(t, load.who.space, none);
+    };
     const none = new Set<string>();
-    this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, update: (t) => built.update(t, people[0]!.space, none), dispose: () => { built.dispose(); for (const m of made) m.geometry.dispose(); },
+    this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, update: (t) => { built.update(t, people[0]!.space, none); people.forEach((f, k) => { const q = placeAt(f, t); under.put(k, q.x, q.z, f.pose === 'sit' ? 0.66 : 0.5, f.pose === 'sit' ? 0.66 : 0.5); }); under.done(); carry(t); }, dispose: () => { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); },
       now: (t) => people.flatMap((f) => { const b = f.part ? beatAt(f, t) : null, d = b && b.since > 0.4 && b.left > 0.4 ? f.does![b.does] : undefined, q = placeAt(f, t); return d ? [{ f, d, x: p.x + q.x, z: p.z + q.z }] : []; }) });
   }
-  dispose(): void { this.dead = true; for (const s of this.stands.values()) { this.group.remove(s.mesh); s.dispose(); } this.stands.clear(); this.stuff?.dispose(); }
+  dispose(): void { this.dead = true; for (const s of this.stands.values()) { this.group.remove(s.mesh); s.dispose(); } this.stands.clear(); this.stuff?.dispose(); this.dark?.dispose(); }
 }
