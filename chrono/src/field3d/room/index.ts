@@ -404,7 +404,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (inHand) putBack();
     if (handId && handId !== id) settle();
     const across = item.space !== state.space;
-    if (across) commit({ ...state, space: item.space }, false);
+    /* a thing of another space: the scene goes there, and the eye's walls and floor with it, so that it comes down there */
+    if (across) { commit({ ...state, space: item.space }, false); eye.setBounds(boundsOf(item.space)); }
     holding = id;
     /* a picture is looked at from in front of its face (its turn: the face looks along −z turned by it), wherever the eye was */
     const face = item.picture ? (((item.turn ?? 0) * Math.PI) / 180) : null;
