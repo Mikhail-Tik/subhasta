@@ -44,30 +44,30 @@ export function loomGeometry(): THREE.BufferGeometry {
   }
   /* the top rail with its two rollers, the straps of the shafts */
   k.box(1.62, 0.06, 0.06, CAST, [0, 1.42, 0.12]);
-  for (const z of [0.07, 0.17]) k.cyl(0.022, 0.022, 1.5, STEEL, [0, 1.36, z], [0, 0, H], 8);
+  for (const z of [0.07, 0.17]) k.cyl(0.022, 0.022, 1.5, STEEL, [0, 1.36, z], [0, 0, H], 5);
   /* the breast beam and the woven cloth going down to its roll */
   k.box(1.66, 0.09, 0.07, WOOD, [0, 0.9, -0.52]);
-  k.cyl(0.085, 0.085, 1.34, CLOTH, [0, 0.5, -0.36], [0, 0, H], 14).cyl(0.03, 0.03, 1.66, STEEL, [0, 0.5, -0.36], [0, 0, H], 8);
+  k.cyl(0.085, 0.085, 1.34, CLOTH, [0, 0.5, -0.36], [0, 0, H], 9).cyl(0.03, 0.03, 1.66, STEEL, [0, 0.5, -0.36], [0, 0, H], 5);
   k.box(1.3, 0.005, 0.36, CLOTH, [0, 0.948, -0.38]);
   k.put(new THREE.PlaneGeometry(1.3, 0.42).rotateY(Math.PI).rotateX(-0.2), CLOTH, [0, 0.74, -0.505]);
   /* the warp: from the back rest through the shafts to the fell of the cloth; its beam with two flanges behind */
   k.put(new THREE.PlaneGeometry(1.28, 0.78).rotateX(-H), YARN, [0, 0.95, 0.19]);
   k.put(new THREE.PlaneGeometry(1.28, 0.46).rotateX(-0.12), YARN, [0, 0.74, 0.6]);
-  k.cyl(0.04, 0.04, 1.6, STEEL, [0, 0.94, 0.58], [0, 0, H], 8);
-  k.cyl(0.15, 0.15, 1.3, YARN, [0, 0.46, 0.62], [0, 0, H], 16).cyl(0.04, 0.04, 1.68, WOOD, [0, 0.46, 0.62], [0, 0, H], 8);
-  for (const s of [-1, 1]) k.cyl(0.25, 0.25, 0.025, CAST, [s * 0.67, 0.46, 0.62], [0, 0, H], 20);
+  k.cyl(0.04, 0.04, 1.6, STEEL, [0, 0.94, 0.58], [0, 0, H], 5);
+  k.cyl(0.15, 0.15, 1.3, YARN, [0, 0.46, 0.62], [0, 0, H], 10).cyl(0.04, 0.04, 1.68, WOOD, [0, 0.46, 0.62], [0, 0, H], 5);
+  for (const s of [-1, 1]) k.cyl(0.25, 0.25, 0.025, CAST, [s * 0.67, 0.46, 0.62], [0, 0, H], 12);
   /* the crank shaft and the tappet shaft, their gear at the left end */
-  k.cyl(0.025, 0.025, 1.9, STEEL, [0, 0.66, 0.32], [0, 0, H], 8).cyl(0.025, 0.025, 1.7, STEEL, [0, 0.3, 0.2], [0, 0, H], 8);
-  k.cyl(0.1, 0.1, 0.05, CAST, [-W - 0.07, 0.66, 0.32], [0, 0, H], 16).cyl(0.2, 0.2, 0.05, CAST, [-W - 0.07, 0.36, 0.2], [0, 0, H], 20);
+  k.cyl(0.025, 0.025, 1.9, STEEL, [0, 0.66, 0.32], [0, 0, H], 5).cyl(0.025, 0.025, 1.7, STEEL, [0, 0.3, 0.2], [0, 0, H], 5);
+  k.cyl(0.1, 0.1, 0.05, CAST, [-W - 0.07, 0.66, 0.32], [0, 0, H], 10).cyl(0.2, 0.2, 0.05, CAST, [-W - 0.07, 0.36, 0.2], [0, 0, H], 12);
   /* the driving pulleys, fast and loose; the belt's two runs to the shaft under the ceiling, and the shaft over this loom */
   moving(k, 5, (m) => {
     for (const x of [0.96, 1.03]) {
-      m.arc(0.15, 0.016, CAST, [x, 0.66, 0.32], [0, H, 0], Math.PI * 2, 5, 18).cyl(0.035, 0.035, 0.06, CAST, [x, 0.66, 0.32], [0, 0, H], 8);
+      m.arc(0.15, 0.016, CAST, [x, 0.66, 0.32], [0, H, 0], Math.PI * 2, 4, 12).cyl(0.035, 0.035, 0.06, CAST, [x, 0.66, 0.32], [0, 0, H], 5);
       for (let i = 0; i < 3; i++) m.box(0.02, 0.28, 0.025, CAST, [x, 0.66, 0.32], [(i * Math.PI) / 3, 0, 0]);
     }
   });
   for (const s of [-1, 1]) k.rod([0.96, 0.68, 0.32 + s * 0.15], [0.96, SHAFT_Y, 0.32 + s * 0.17], 0.012, BELT).box(0.055, SHAFT_Y - 0.68, 0.006, BELT, [0.96, (SHAFT_Y + 0.68) / 2, 0.32 + s * 0.16]);
-  k.cyl(0.03, 0.03, LOOM_PITCH, STEEL, [0, SHAFT_Y, 0.32], [0, 0, H], 8).cyl(0.17, 0.17, 0.12, CAST, [0.96, SHAFT_Y, 0.32], [0, 0, H], 18);
+  k.cyl(0.03, 0.03, LOOM_PITCH, STEEL, [0, SHAFT_Y, 0.32], [0, 0, H], 5).cyl(0.17, 0.17, 0.12, CAST, [0.96, SHAFT_Y, 0.32], [0, 0, H], 10);
   k.box(0.06, 0.7, 0.05, CAST, [-1.05, SHAFT_Y + 0.33, 0.32]).box(0.14, 0.1, 0.14, CAST, [-1.05, SHAFT_Y, 0.32]);
   /* the sley on its swords: the race, the reed in its cap, the shuttle boxes, the shuttle in the right one */
   moving(k, 2, (m) => {
@@ -75,7 +75,7 @@ export function loomGeometry(): THREE.BufferGeometry {
     m.box(1.86, 0.1, 0.09, WOOD, [0, 0.9, -0.1]).box(1.32, 0.035, 0.05, DARK, [0, 1.11, -0.06]);
     m.put(new THREE.PlaneGeometry(1.28, 0.14), STEEL, [0, 1.02, -0.062]);
     for (const s of [-1, 1]) m.box(0.3, 0.09, 0.02, WOOD, [s * 0.79, 0.99, -0.145]).box(0.3, 0.09, 0.02, WOOD, [s * 0.79, 0.99, -0.055]).box(0.3, 0.012, 0.04, STEEL, [s * 0.79, 1.04, -0.05]);
-    m.put(new THREE.SphereGeometry(0.022, 8, 6).scale(6, 1, 1), 0xb98a4a, [0.78, 0.975, -0.1]);
+    m.put(new THREE.OctahedronGeometry(0.022, 1).scale(6, 1, 1), 0xb98a4a, [0.78, 0.975, -0.1]);
   });
   /* the two heald shafts */
   ([[3, 0.07], [4, 0.17]] as const).forEach(([part, z]) => moving(k, part, (m) => {
@@ -85,21 +85,21 @@ export function loomGeometry(): THREE.BufferGeometry {
   }));
   /* the weaver's things on the loom: a tin of weft bobbins on the breast beam's arm, the lever of the starting handle */
   k.box(0.2, 0.09, 0.14, 0x7a7466, [-0.72, 0.99, -0.52]);
-  for (let i = 0; i < 4; i++) k.cyl(0.014, 0.01, 0.12, YARN, [-0.77 + i * 0.035, 1.045, -0.52], [H, 0, 0], 6);
-  k.rod([0.72, 0.62, -0.5], [0.76, 1.08, -0.56], 0.022, STEEL).ball(0.024, BRASS, [0.76, 1.09, -0.56]);
+  for (let i = 0; i < 4; i++) k.cyl(0.014, 0.01, 0.12, YARN, [-0.77 + i * 0.035, 1.045, -0.52], [H, 0, 0], 5);
+  k.rod([0.72, 0.62, -0.5], [0.76, 1.08, -0.56], 0.022, STEEL).put(new THREE.OctahedronGeometry(0.026, 0), BRASS, [0.76, 1.09, -0.56]);
   return k.done();
 }
 
 /** A gas pendant of a mill: an iron pipe from the ceiling, a cross arm, a flat batswing flame at each end. The burners' level is y = 0. */
 export function gasJetGeometry(): THREE.BufferGeometry {
   const k = new Kit(), PIPE = 0x33312c;
-  k.stick([0, 0.16, 0], [0, 2.4, 0], 0.013, 0.013, PIPE, 6).ball(0.03, BRASS, [0, 0.16, 0]);
+  k.stick([0, 0.16, 0], [0, 2.4, 0], 0.013, 0.013, PIPE, 6).put(new THREE.OctahedronGeometry(0.035, 1), BRASS, [0, 0.16, 0]);
   for (const s of [-1, 1]) {
     k.stick([0, 0.16, 0], [s * 0.3, 0.16, 0], 0.01, 0.01, PIPE, 6).stick([s * 0.3, 0.16, 0], [s * 0.3, -0.06, 0], 0.01, 0.01, PIPE, 6);
-    k.arc(0.05, 0.008, PIPE, [s * 0.35, -0.06, 0], [0, 0, Math.PI], Math.PI, 5, 8).cyl(0.012, 0.009, 0.04, BRASS, [s * 0.4, -0.04, 0], undefined, 6);
+    k.arc(0.05, 0.008, PIPE, [s * 0.35, -0.06, 0], [0, 0, Math.PI], Math.PI, 4, 6).cyl(0.012, 0.009, 0.04, BRASS, [s * 0.4, -0.04, 0], undefined, 6);
     k.box(0.03, 0.012, 0.012, BRASS, [s * 0.3, 0.05, 0.02]);
     /* the flame: a flat fan, blue and thin at the slit (left dark), yellow above */
-    const fan = new THREE.CircleGeometry(0.062, 10, 0.25, Math.PI - 0.5);
+    const fan = new THREE.CircleGeometry(0.062, 7, 0.25, Math.PI - 0.5);
     k.put(fan, 0xffe2a0, [s * 0.4, 0.0, 0], undefined, 1).put(fan.clone().rotateY(H).scale(1, 0.96, 0.5), 0xffe2a0, [s * 0.4, 0.0, 0], undefined, 1);
   }
   return k.done();
@@ -115,12 +115,12 @@ export function bunkGeometry(): THREE.BufferGeometry {
   for (const s of [-1, 1]) k.box(0.035, 0.14, 1.9, BOARD, [s * 0.58, 0.56, 0]);
   k.bevel(1.08, 0.14, 1.84, 0.03, 0xb7a883, [0, 0.58, 0]);
   /* the quilt of calico scraps: five by six patches, a little uneven, hanging over the edge */
-  const PATCH = [0x8a2f2a, 0x4a5a78, 0xb8a27a, 0x6a3a4a, 0x9a6a3a, 0x5a6a4e, 0xc7b9a0];
+  const PATCH = [0x7a4438, 0x56606e, 0xab9a7c, 0x6a4c50, 0x8c6c4a, 0x646c58, 0xb8ac96];
   for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) {
     const n = Math.sin(i * 12.9 + j * 78.2) * 43758.5, r = n - Math.floor(n);
     k.box(0.226, 0.03, 0.232, PATCH[Math.floor(r * PATCH.length)]!, [-0.45 + i * 0.225, 0.665 + 0.012 * r, -0.26 + j * 0.23]);
   }
-  for (const s of [-1, 1]) k.put(new THREE.SphereGeometry(0.25, 12, 8).scale(1, 0.32, 0.72), s < 0 ? 0xcfc2a6 : 0xb34a3a, [s * 0.27, 0.72, -0.68]);
+  for (const s of [-1, 1]) k.put(new THREE.SphereGeometry(0.25, 12, 8).scale(1, 0.32, 0.72), s < 0 ? 0xc4b8a0 : 0x9a5a48, [s * 0.27, 0.72, -0.68]);
   /* the trunk (укладка) under it, bound with tin */
   k.box(0.66, 0.32, 0.42, 0x3e5a4c, [0.12, 0.17, 0.42]);
   for (const s of [-1, 0, 1]) k.box(0.035, 0.33, 0.43, 0x8c8a80, [0.12 + s * 0.26, 0.17, 0.42]);

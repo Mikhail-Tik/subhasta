@@ -89,7 +89,7 @@ function mill(): FabricPart[] {
   for (const [z, s] of [[HZ1 + 0.02, -1], [HZ0 - 0.02, 1]] as const) for (let i = 0; i <= BAYS.length; i++) {
     const a = i ? BAYS[i - 1]! + 0.75 : -HX, b = i < BAYS.length ? BAYS[i]! - 0.75 : HX, x0 = Math.max(a, -HX), x1 = Math.min(b, HX);
     if (x1 - x0 > 0.05) out.push(box((x0 + x1) / 2, FL, z + s * 0.02, x1 - x0, CEIL, 0.05, 'plaster', LIME));
-    if (i < BAYS.length && Math.abs(BAYS[i]!) < HX) out.push(box(BAYS[i]!, FL, z + s * 0.02, 1.5, 0.95, 0.05, 'plaster', LIME), box(BAYS[i]!, FL + 3.45, z + s * 0.02, 1.5, CEIL - 3.45, 0.05, 'plaster', LIME));
+    if (i < BAYS.length && Math.abs(BAYS[i]!) < HX) out.push(...[-0.79, 0.79].map((d) => box(BAYS[i]! + d, FL + 0.95, z + s * 0.05, 0.14, 2.5, 0.06, 'timber', LINTEL)), box(BAYS[i]!, FL + 0.9, z + s * 0.1, 1.7, 0.05, 0.2, 'timber', LINTEL), box(BAYS[i]!, FL, z + s * 0.02, 1.5, 0.95, 0.05, 'plaster', LIME), box(BAYS[i]!, FL + 3.45, z + s * 0.02, 1.5, CEIL - 3.45, 0.05, 'plaster', LIME));
   }
   for (const x of COLS) {
     out.push(box(x, FL + CEIL - 0.34, (HZ0 + HZ1) / 2, 0.26, 0.34, HZ1 - HZ0, 'timber', 0x9a8c74));
@@ -135,6 +135,11 @@ function barrack(): FabricPart[] {
   out.push(box(BX1 - 0.05, 0, (BZ0 + 0.5 + LANE - 0.55) / 2, 0.5, 6.2, LANE - 0.55 - BZ0 - 0.5, 'brick', 0xc9bba6), box(BX1 - 0.05, 0, (BZ1 - 0.5 + LANE + 0.55) / 2, 0.5, 6.2, BZ1 - 0.5 - LANE - 0.55, 'brick', 0xc9bba6), box(BX1 - 0.05, 2.1, LANE, 0.5, 4.1, 1.1, 'brick', 0xc9bba6));
   for (const s of [-1, 1]) out.push(box(BX1 - 0.05, 0, LANE + s * 0.51, 0.56, 2.1, 0.08, 'timber', 0x6a583f));
   out.push(box(BX1 - 0.05, 2.06, LANE, 0.56, 0.08, 1.1, 'timber', 0x6a583f), box(BX1 + 0.62, 0, LANE - 0.58, 1.0, 2.05, 0.06, 'board', DOOR, undefined, 12), box(BX1 + 0.5, 0, LANE, 0.9, 0.1, 1.5, 'stone', 0x9a9488), box(BX1 + 0.5, 2.5, LANE, 1.3, 0.06, 2.0, 'iron', 0x3a4440));
+  /* the corridor's windows over the door and a blind pair to each side, their pale lintels; the wall's plinth */
+  for (const [z, y, lit1] of [[LANE, 4.1, true], [16.2, 1.0, false], [22.8, 1.0, false], [16.2, 4.1, false], [22.8, 4.1, false]] as const) {
+    out.push(box(BX1 + 0.2, y, z, 0.03, 1.07, 0.71, lit1 ? 'glass' : 'plaster', lit1 ? undefined : 0xb6a994, lit1 ? 0.3 : undefined), box(BX1 + 0.23, y + 1.07, z, 0.1, 0.2, 1.05, 'plaster', LINTEL), box(BX1 + 0.24, y - 0.1, z, 0.14, 0.1, 0.9, 'stone', 0xb8b2a4));
+  }
+  out.push(box(BX1 + 0.24, 0, 16.3, 0.1, 0.5, 5.2, 'stone', 0x8e877a), box(BX1 + 0.24, 0, 22.7, 0.1, 0.5, 5.2, 'stone', 0x8e877a), box(BX1 + 0.22, 3.0, 19.5, 0.1, 0.16, BZ1 - BZ0, 'brick', 0xb3a48e));
   out.push({ kind: 'gable', at: [(BX0 + BX1) / 2, 6.2, 19.5], size: [BX1 - BX0 + 1.2, 2.8, BZ1 - BZ0 + 1.2], material: 'snow', tint: 0xdfe4e8 });
   for (const x of [-21, -11]) out.push(box(x, 7, 18.4, 0.9, 3, 0.7, 'brick', 0x8a4a38));
   /* floors, the ceiling */
@@ -147,7 +152,7 @@ function barrack(): FabricPart[] {
       out.push(box((cursor + a) / 2, 0, z, a - cursor, BH, 0.15, 'plaster', DAMP), box(c, 2.0, z, 0.86, BH - 2.0, 0.15, 'plaster', DAMP));
       for (const m of [-1, 1]) out.push(box(c + m * 0.43, 0, z, 0.09, 2.0, 0.2, 'timber', 0x6a583f));
       out.push(box(c, 2.0, z, 0.95, 0.09, 0.2, 'timber', 0x6a583f));
-      if (!open) out.push(box(c, 0, z, 0.8, 2.0, 0.05, 'board', i % 2 ? 0x5e4c38 : 0x6a5640), box(c + 0.3, 0.98, z + s * 0.04, 0.03, 0.14, 0.04, 'iron', 0x2c2a28));
+      if (!open) out.push(box(c, 0, z, 0.8, 2.0, 0.05, 'board', i % 2 ? 0x7e684c : 0x8a7252), box(c + 0.3, 0.98, z + s * 0.04, 0.03, 0.14, 0.04, 'iron', 0x2c2a28));
       else out.push(box(c - 0.62, 0, z + 0.42, 0.05, 2.0, 0.8, 'board', 0x6a5640, undefined, -28));
       cursor = b;
     });
@@ -179,21 +184,21 @@ function kamorka(): FabricPart[] {
   out.push(box(TABLE[0] - 0.05, 0.42, 23.7, 1.0, 0.04, 0.26, 'board', 0x8a6a48), box(TABLE[0] - 0.45, 0, 23.7, 0.05, 0.42, 0.24, 'board', 0x7a5c40), box(TABLE[0] + 0.35, 0, 23.7, 0.05, 0.42, 0.24, 'board', 0x7a5c40));
   /* a calico curtain between the two beds of the west wall: a wire, the cloth in three folds */
   out.push(box(x0 + 0.62, 2.12, 22.62, 1.24, 0.02, 0.02, 'iron', 0x3a3a36));
-  for (let i = 0; i < 7; i++) out.push(box(x0 + 0.1 + i * 0.175, 0.72, 22.62 + (i % 2 ? 0.035 : -0.02), 0.19, 1.4, 0.025, 'cloth', i % 2 ? 0x8a3a30 : 0x963f34));
+  for (let i = 0; i < 7; i++) out.push(box(x0 + 0.1 + i * 0.17, 0.72, 22.62 + (i % 2 ? 0.02 : -0.02), 0.22, 1.4, 0.03, 'cloth', i % 2 ? 0x8a3a30 : 0x963f34));
   /* the icons in the corner to the right of the window, a shelf and a towel under them; two cheap prints over the beds (1890, p. 63) */
   out.push(box(x1 - 0.2, 1.78, KZ1 - 0.2, 0.4, 0.03, 0.4, 'board', 0x7a5c40), box(x1 - 0.13, 1.81, KZ1 - 0.12, 0.26, 0.34, 0.03, 'oak', 0x3e2a1c, undefined, 45), box(x1 - 0.147, 1.85, KZ1 - 0.137, 0.17, 0.24, 0.03, 'gilt', 0xa8863e, undefined, 45), box(x1 - 0.162, 1.9, KZ1 - 0.152, 0.08, 0.13, 0.03, 'fresco', 0x6a3a2a, undefined, 45));
   out.push(box(x1 - 0.02, 1.35, KZ1 - 0.42, 0.02, 0.42, 0.2, 'cloth', 0xe2dac6));
   for (const [z, t, u] of [[21.3, 0xcdbf9a, 0x9a4a38], [23.9, 0xd4c8a6, 0x4a6272]] as const) out.push(box(x0 + 0.02, 1.35, z, 0.015, 0.46, 0.36, 'paper', t), box(x0 + 0.03, 1.47, z, 0.008, 0.26, 0.24, 'paper', u), box(x0 + 0.034, 1.5, z, 0.008, 0.18, 0.1, 'paper', 0xd8c090));
   /* the shelf with the food, kept in the room itself (1927, p. 7): two loaves, a crock, a salt box */
-  out.push(box(x1 - 0.13, 1.45, 23.2, 0.26, 0.03, 1.1, 'board', 0x8a6a48), { kind: 'mound', at: [x1 - 0.14, 1.48, 22.95], size: [0.24, 0.13, 0.3], material: 'plaster', tint: 0x4e3220 }, { kind: 'mound', at: [x1 - 0.14, 1.48, 23.28], size: [0.22, 0.12, 0.28], material: 'plaster', tint: 0x5a3a24 },
+  out.push(box(x1 - 0.13, 1.45, 23.2, 0.26, 0.03, 1.1, 'board', 0x8a6a48), { kind: 'dome', at: [x1 - 0.14, 1.48, 22.95], size: [0.24, 0.13, 0.3], material: 'plaster', tint: 0x4e3220 }, { kind: 'dome', at: [x1 - 0.14, 1.48, 23.28], size: [0.22, 0.12, 0.28], material: 'plaster', tint: 0x5a3a24 },
     { kind: 'cylinder', at: [x1 - 0.13, 1.48, 23.56], size: [0.15, 0.2, 0.15], material: 'plaster', tint: 0x7a4a34 });
   /* the cradle hung from a hook in the ceiling, its coverlet */
   out.push(box(CRADLE[0], 0.95, CRADLE[1], 0.42, 0.03, 0.8, 'board', 0x9a7a54), box(CRADLE[0], 1.1, CRADLE[1], 0.32, 0.07, 0.68, 'cloth', 0xb8a68a), box(CRADLE[0], 1.15, CRADLE[1] + 0.1, 0.36, 0.05, 0.46, 'cloth', 0x9a4a40));
   for (const a of [-0.2, 0.2]) { out.push(box(CRADLE[0] + a, 0.95, CRADLE[1], 0.02, 0.24, 0.8, 'board', 0x8a6a48)); for (const b of [-0.38, 0.38]) out.push(box(CRADLE[0] + a, 1.19, CRADLE[1] + b, 0.012, BH - 1.19, 0.012, 'cloth', 0x8a7a5e)); }
   for (const b of [-0.39, 0.39]) out.push(box(CRADLE[0], 0.95, CRADLE[1] + b, 0.42, 0.24, 0.02, 'board', 0x8a6a48));
   /* linen drying on a line under the ceiling */
-  out.push(box((x0 + x1) / 2 - 0.4, 2.42, 21.9, 3.1, 0.012, 0.012, 'cloth', 0x9a8a6a));
-  for (const [x, w, h, t] of [[-15.1, 0.5, 0.62, 0xd8d0bc], [-14.5, 0.34, 0.5, 0xc8b8a0], [-13.1, 0.42, 0.44, 0xb8a8a0], [-12.6, 0.3, 0.3, 0xd8d0bc]] as const) out.push(box(x, 2.42 - h, 21.9, w, h, 0.012, 'cloth', t));
+  out.push(box((x0 + x1) / 2 - 0.4, 2.42, 22.95, 3.1, 0.012, 0.012, 'cloth', 0x9a8a6a));
+  for (const [x, w, h, t] of [[-15.2, 0.5, 0.52, 0xd8d0bc], [-14.65, 0.34, 0.4, 0xc8b8a0], [-13.0, 0.42, 0.4, 0xb8a8a0], [-12.5, 0.3, 0.28, 0xd8d0bc]] as const) out.push(box(x, 2.42 - h, 22.95, w, h, 0.012, 'cloth', t));
   return out;
 }
 
@@ -212,6 +217,14 @@ function shop(): FabricPart[] {
     out.push(box(LX0 - 0.2, 0.95, z, 0.09, 1.5, 0.05, 'timber', 0xcfc8b8), box(LX0 - 0.2, 1.9, z, 0.09, 0.05, 1.3, 'timber', 0xcfc8b8), box(LX0 - 0.42, 2.45, z, 0.1, 0.2, 1.6, 'plaster', LINTEL));
   }
   out.push(box(LX0 - 0.2, 2.15, LANE, 0.4, LH - 2.15, 1.2, 'brick', 0x9a5a44), box(LX0 - 0.7, 0, LANE + 0.62, 1.0, 2.1, 0.06, 'board', 0x4a5a4a, undefined, -10), box(LX0 - 0.7, 0, LANE, 0.8, 0.1, 1.4, 'stone', 0x9a9488));
+  /* the walls inside: limewash over a band of oil paint */
+  for (const [y, h, t] of [[0, 1.2, 0x6e7a68], [1.2, LH - 1.2, LIME]] as const) {
+    for (const z of [LZ0 + 0.02, LZ1 - 0.02]) out.push(box(cx, y, z, LX1 - LX0, h, 0.04, 'plaster', t));
+    out.push(box(LX1 - 0.02, y, cz, 0.04, h, LZ1 - LZ0, 'plaster', t));
+    for (const [a, b] of [[LZ0, 16.4], [17.7, LANE - 0.6], [LANE + 0.6, 21.3], [22.6, LZ1]] as const) out.push(box(LX0 + 0.02, y, (a + b) / 2, 0.04, h, b - a, 'plaster', t));
+  }
+  for (const z of [17.05, 21.95]) out.push(box(LX0 + 0.02, 0, z, 0.04, 0.95, 1.3, 'plaster', 0x6e7a68), box(LX0 + 0.02, 2.45, z, 0.04, LH - 2.45, 1.3, 'plaster', LIME), box(LX0 + 0.04, 0.92, z, 0.16, 0.04, 1.4, 'timber', 0xcfc8b8));
+  out.push(box(LX0 + 0.02, 2.15, LANE, 0.04, LH - 2.15, 1.2, 'plaster', LIME));
   /* the signboard over the door: a painted board without words we do not know */
   out.push(box(LX0 - 0.46, 2.6, LANE, 0.06, 0.5, 3.4, 'board', 0x3e4a44), box(LX0 - 0.5, 2.66, LANE, 0.02, 0.38, 3.2, 'board', 0x4e5e56));
   out.push({ kind: 'gable', at: [cx, LH + 0.2, cz], size: [LX1 - LX0 + 1.6, 1.9, LZ1 - LZ0 + 1.6], material: 'snow', tint: 0xdfe4e8 });
@@ -226,7 +239,7 @@ function shop(): FabricPart[] {
     for (let i = 0; i < 20; i++) {
       const z = r2(LZ0 + 0.72 + i * 0.36), h = hash1(i * 3.1 + k * 17.7);
       if (h < 0.12 || Math.abs(((z - LZ0 - 0.5) % 1.8) - 0.9) > 0.8) continue;
-      if (k < 2) out.push({ kind: 'mound', at: [LX1 - 0.25, y + 0.04, z], size: [0.3, r2(0.13 + 0.04 * h), 0.31], material: 'plaster', tint: h > 0.55 ? 0x4e3220 : 0x5e3e26 });
+      if (k < 2) out.push({ kind: 'dome', at: [LX1 - 0.25, y + 0.04, z], size: [0.3, r2(0.13 + 0.04 * h), 0.31], material: 'plaster', tint: h > 0.55 ? 0x4e3220 : 0x5e3e26 });
       else if (k === 2 && h > 0.55) out.push({ kind: 'cone', at: [LX1 - 0.25, y + 0.04, z], size: [0.17, 0.34, 0.17], material: 'paper', tint: 0x3e5272 });
       else if (h > 0.45) out.push(box(LX1 - 0.25, y + 0.04, z, 0.24, r2(0.16 + 0.12 * h), 0.24, 'paper', [0x8a3a30, 0xb8a06a, 0x4a5a48][Math.floor(h * 30) % 3]));
       else out.push({ kind: 'cylinder', at: [LX1 - 0.25, y + 0.04, z], size: [0.2, 0.26, 0.2], material: 'plaster', tint: 0x8a5a3e });
@@ -238,8 +251,8 @@ function shop(): FabricPart[] {
 const fabric: FabricPart[] = [
   /* the ground: snow, greyer where it is trodden and strewn with peat dust and cinders; the paths from the barrack's door */
   box(0, -0.11, 0, 420, 0.08, 420, 'snow', 0xe2e7ec),
-  box(0, -0.045, 5, 64, 0.045, 19, 'snow', 0xb7babd), box(1, -0.04, LANE, 13.4, 0.045, 13, 'snow', 0xaeb1b4),
-  box(0.4, -0.012, 8.4, 3.6, 0.02, 21, 'snow', 0x9a9b9c, undefined, 4), box(1, -0.011, LANE, 13, 0.02, 2.4, 'snow', 0x9a9b9c),
+  box(0, -0.045, 5, 64, 0.045, 19, 'snow', 0xb7babd), box(1, -0.034, LANE + 2, 13.4, 0.037, 9.2, 'snow', 0xaeb1b4),
+  box(0.4, -0.012, 8.4, 3.6, 0.02, 21, 'snow', 0x9a9b9c, undefined, 4), box(1, -0.014, LANE, 13, 0.02, 2.4, 'snow', 0x9a9b9c),
   box(18, -0.012, -2.4, 24, 0.02, 4.4, 'snow', 0x7c7874),
   ...mill(), ...barrack(), ...kamorka(), ...shop(),
   /* beyond the yard: the spinning mill of four floors to the west (Nevsky, p. 204), barracks along the street to the south, the
@@ -262,13 +275,13 @@ const clutter: Scatter[] = [
     note: once('Газовые рожки над проходами ткачей: «Зажегся газ, и фабрика, казалось, зажила своей обычной жизнью».', 'Газ на фабрике назван дважды (Невский, с. 204; сборник 1927 г., с. 7: газовый отдел). Вид и число рожков — реконструкция.', at('nevsky1924', 'с. 204'), at('barricades1927', 'с. 7')) },
   { kind: 'bunk', at: BEDS,
     note: once('Три кровати на три семьи.', 'Сборник 1927 года: в шестикубовую комнату помещали три семьи, «каждая семья занимала свою кровать», дети спали под кроватью или на полу (с. 7). Нары и лоскутное одеяло — по обследованию соседних фабрик 1883 года.', at('barricades1927', 'с. 7'), at('borisov1890', 'с. 62–63')) },
-  { kind: 'wall-lamp', at: [[-21.4, CZ0 + 0.01, 180, 1.95], [-10.9, CZ1 - 0.01, 0, 1.95], [KD, KZ1 - 0.02, 0, 1.6], [LX0 + 0.02, 18.4, 270, 2.0], [LX1 - 0.5, 19.7, 90, 2.45]],
+  { kind: 'wall-lamp', at: [[-21.4, CZ0 + 0.01, 180, 1.95], [-16.25, CZ0 + 0.01, 180, 1.95], [-10.9, CZ1 - 0.01, 0, 1.95], [KD, KZ1 - 0.02, 0, 1.6], [LX0 + 0.02, 18.4, 270, 2.0], [LX1 - 0.5, 19.7, 90, 2.45]],
     note: once('Керосиновые лампы.', '«Въ каждой почти каморкѣ есть лампа» — о казармах соседних фабрик (сборник 1890 года, с. 63); лампы в коридоре и в лавке — наше допущение.', at('borisov1890', 'с. 63')) },
   { kind: 'peat', at: PEAT,
     note: once('Штабеля торфа у стены: им топят котлы.', 'В 1881 году Никольская мануфактура сожгла 24 186 кубических саженей торфа (сборник 1890 года, с. 53–54). Место штабелей — наше.', at('borisov1890', 'с. 51–54')) },
   { kind: 'lantern', at: [[-9.5, 8.5, 0], [9.5, 6.5, 0], [-3.9, 25.6, 0], [-24, 3.5, 0], [25, 4.5, 0]],
     note: ours('Фонари двора.', 'Освещение двора в прочитанных книгах не описано.') },
-  { kind: 'barrel', at: [[9.0, 15.95, 0], [9.1, 22.75, 20], [9.85, 22.8, 0], [-5.0, 22.2, 0]], scale: 0.85,
+  { kind: 'barrel', at: [[9.0, 15.95, 0], [9.1, 22.75, 20], [9.85, 22.8, 0], [12.1, 15.85, 40], [-5.0, 22.2, 0]], scale: 0.85,
     note: ours('Бочки с капустой и сельдью у входа в лавку.', 'Товар лавки в прочитанных книгах не перечислен; назван хлеб.') },
   { kind: 'sack', at: [[15.2, 16.0, 0], [15.3, 16.7, 40], [14.7, 22.7, 80], [15.5, 22.8, 10]],
     note: ours('Мешки с мукой и крупой за прилавком.', 'Наше допущение о товаре лавки.') },
@@ -307,14 +320,14 @@ export const nikolskoe1885: RoomScene = {
     { id: 'kazarma', name: 'Казарма', kind: 'interior', bounds: [BX0 + 0.7, BX1 - 0.6, CZ0 + 0.25, CZ1 - 0.25], ceiling: BH - 0.1,
       blocks: [[-25.3, -24.6, 18.7, 19.3], [-7.2, -6.75, 19.9, 20.3]],
       eye: [-22.6, 1.7, 19.6], aim: [-8, 1.35, 19.5], fov: 62,
-      lamps: { color: 0xffb060, level: 0.42, at: [[-21.4, 1.95, 19.0], [-10.9, 1.95, 20.0]] },
+      lamps: { color: 0xffb060, level: 0.5, at: [[-21.4, 1.95, 19.05], [-16.25, 1.95, 19.05], [-10.9, 1.95, 19.95]] },
       doors: [{ to: 'kamorka', at: [KD, CZ1 - 0.45], label: 'В каморку: три семьи' }, { to: 'dvor', at: [BX1 - 0.75, LANE], label: 'На двор' }] },
     { id: 'dvor', name: 'Двор', kind: 'yard', bounds: [-29, 29, -4, 27], ceiling: 60,
       blocks: [[-3.3, 3.3, -5, -1.75], [BX0 - 0.4, BX1 + 0.2, BZ0 - 0.2, BZ1 + 0.2], [LX0 - 0.5, LX1 + 0.6, LZ0 - 0.5, LZ1 + 0.5], [11.0, 23.6, -4, -1.2]],
       eye: [-1.6, 1.7, 21.8], aim: [1.2, 4.6, -4], fov: 64,
       doors: [{ to: 'kazarma', at: [BX1 + 0.75, LANE], label: 'В казарму' }, { to: 'lavka', at: [LX0 - 1.0, LANE], label: 'В харчевую лавку' }, { to: 'tkatskaya', at: [0, -1.0], label: 'По лестнице — в ткацкую' }] },
     { id: 'lavka', name: 'Харчевая лавка', kind: 'interior', bounds: [LX0 + 0.3, LX1 - 0.7, LZ0 + 0.3, LZ1 - 0.3], ceiling: LH - 0.1,
-      blocks: [[COUNTER.x - 0.4, COUNTER.x + 0.4, COUNTER.z0, COUNTER.z1], [8.6, 9.4, 15.5, 16.4], [8.6, 10.3, 22.3, 23.1], [14.3, 15.8, 15.6, 17.1], [14.3, 15.9, 22.3, 23.1]],
+      blocks: [[COUNTER.x - 0.4, COUNTER.x + 0.4, COUNTER.z0, COUNTER.z1], [8.6, 9.4, 15.5, 16.4], [8.6, 10.3, 22.3, 23.1], [11.7, 12.5, 15.5, 16.2], [14.3, 15.8, 15.6, 17.1], [14.3, 15.9, 22.3, 23.1]],
       eye: [9.4, 1.7, 21.2], aim: [14, 1.0, 18.8], fov: 62,
       lamps: { color: 0xffb468, level: 0.6, at: [[LX0 + 0.35, 2.0, 18.4], [LX1 - 0.9, 2.45, 19.7]] },
       doors: [{ to: 'dvor', at: [LX0 + 0.45, LANE], label: 'На двор' }] },
@@ -359,7 +372,7 @@ export const nikolskoe1885: RoomScene = {
     { id: 'raspiski', name: 'Книга выданных харчей', shape: 'nik-ledger', space: 'lavka', at: [COUNTER.x + 0.06, COUNTER.h, 21.1], turn: 90, lenses: ['society'],
       caption: once('В счёт заработка: муку и хлеб берут сегодня, вычтут потом.', 'Продукты «в счет выработки» — сборник 1927 года (с. 7); книга как вещь — наше допущение: рабочие просили выдавать харчи «без всякой расписки».', at('barricades1927', 'с. 6–7'), at('nevsky1924', 'с. 206')),
       action: { verb: 'Раскрыть', done: 'Раскрыта', states: 2 } },
-    { id: 'gaz', name: 'Газовый рожок', shape: 'nik-gas', space: 'tkatskaya', at: [1.12, FL + 1.35, HZ1 - 0.06], lenses: ['history', 'science'],
+    { id: 'gaz', name: 'Газовый рожок', shape: 'nik-gas', space: 'tkatskaya', at: [1.265, FL + 1.35, -10.6], turn: 90, lenses: ['history', 'science'],
       caption: yes('«Бабы, выходите вон, гасите газ, все кончайте работу, сегодня праздник!» — крикнули здесь в шесть часов.', at('nevsky1924', 'с. 204')),
       detail: yes('Газ на фабриках губернии делали большей частью из нефти. Электрические лампочки у этой же фирмы уже горят: с 1883 года, на отбельной фабрике в Городищах.', at('borisov1890', 'с. 54')),
       action: { verb: 'Погасить газ', done: 'Станки встали', states: 2 } },
@@ -384,7 +397,7 @@ export const nikolskoe1885: RoomScene = {
         reveal: yes('Боны печатали на простой бумаге и выдавали вместо денег. Купить на них можно было только в лавке хозяина.', at('barricades1927', 'с. 7')) },
       { prompt: 'Что вычли ещё? Раскройте штрафную книгу на конторке в ткацкой.', need: { item: 'shtrafy', state: 1 },
         reveal: yes('Ткачи потребуют, чтобы штраф был не больше 5% и чтобы о плохой работе предупреждали.', at('nevsky1924', 'с. 205')) },
-      { prompt: 'Шесть часов. Погасите газ у двери зала.', need: { item: 'gaz', state: 1 },
+      { prompt: 'Шесть часов. Погасите газовый рожок на колонне у прохода.', need: { item: 'gaz', state: 1 },
         reveal: yes('«С криком „ура!“ ткачи бросили работу, и толпа в несколько сот человек вышла на улицу». К одиннадцати бастовали все восемь тысяч.', at('nevsky1924', 'с. 204')) },
     ],
     finale: yes('Через полтора года, 3 (15) июня 1886-го, закон запретил платить рабочим «купонами, условными знаками, хлебом, товаром», а штрафы велел тратить только на нужды самих рабочих. Рубль на прилавке стал незаконным.',

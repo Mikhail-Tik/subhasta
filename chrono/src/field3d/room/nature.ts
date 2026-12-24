@@ -713,7 +713,7 @@ export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(d
   const { wind } = weather;
   const bends = bendsOf(data), water = buildWater(surfaced(data.water ?? [], data.fabric), wind, bends);
   const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat, wind }, ((bank, hill) => (p: Placed) => hill(bank(p)))(banked(data.water ?? [], bends), uphill(data.fabric?.parts ?? [])));
-  const clutter = buildClutter(data.clutter ?? [], data.spaces.find((s) => s.id === data.halt?.space)), throng = buildThrong(data);
+  const clutter = buildClutter(data.clutter ?? [], data.halt && data.spaces.find((s) => s.id === data.halt!.space)), throng = buildThrong(data);
   const roads = buildRoads(data.roads ?? [], weather.wet);
   const fires = buildOpenFires(data.clutter ?? [], clutter?.group ?? null);
   const smoke = buildSmoke(data.smoke ?? [], wind);
