@@ -12,7 +12,7 @@
    page's own work on the main thread — and so does every comparison between two builds on the same machine. Read it that way.
 
    Usage, after `npm run pack`:
-     CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
+     CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--set 1|2] [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
    The WebGL calls that hold the page's thread on any GPU are timed one by one as well: sending pictures and buffers (upload,
    buffer) and waiting for shader programs (shader). These are the steadiest numbers here: the frames are few in software
    (seconds apart at 1920), so their p95 moves from run to run; --size 960x540 gives more of them.
@@ -47,7 +47,7 @@ const url = `${origin}/chrono/index.html`;
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const phone = process.argv.includes('--phone');
 const size = (phone ? '390x844' : arg('--size', '1920x1080')).split('x').map(Number);
-const out = arg('--out', ''), against = arg('--against', ''), profile = arg('--profile', '');   // --profile <words|words>: a CPU profile of the paths whose name holds any of them
+const set = arg('--set', '1'), out = arg('--out', ''), against = arg('--against', ''), profile = arg('--profile', '');   // --profile <words|words>: a CPU profile of the paths whose name holds any of them
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const flags = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'];
@@ -156,7 +156,38 @@ const drag = async (dx, dy, steps, ms) => {
 await page.goto(url, { waitUntil: 'load' });
 await until(() => !!window.__chrono?.firstFrame);
 await settle(8000);   // the first screen's parts and the globe's relief, read after the first frame, come in
-console.log(`smoothness at ${size.join('×')}${phone ? ' (phone, 3× pixels, touch)' : ''}; the browser draws in software here`);
+console.log(`smoothness (set ${set}) at ${size.join('×')}${phone ? ' (phone, 3× pixels, touch)' : ''}; the browser draws in software here`);
+/* a 1:1 scene by its address: in (its first frames), then walked, turned and flown */
+const inScene = (id) => path(`1:1 ${id}: in`, async () => {
+  await page.evaluate((h) => { location.hash = '#ground-' + h; }, id);
+  await until(() => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5); await settle(2000);
+});
+const walkScene = (id) => path(`1:1 ${id}: walked and flown`, async () => {
+  await page.mouse.move(mid[0], mid[1]);
+  await page.keyboard.down('KeyW'); await settle(2500); await page.keyboard.up('KeyW');
+  await drag(size[0] * 0.15, 0, 20, 1500);
+  await page.keyboard.press('KeyF'); await settle(2500); await page.keyboard.press('KeyF'); await settle(800);
+});
+/* a battle: the flight down to its plan, its ground at 1:1 in, then walked and flown */
+const battle = async (id) => {
+  await path(`globe to ${id}’s plan`, async () => {
+    await page.evaluate((b) => window.__chrono.field(b), id);
+    await until(() => !!document.querySelector('.cg-in-field')); await settle(3000);
+  });
+  await path(`${id}’s ground at 1:1: in`, async () => {
+    await page.evaluate(() => window.__chrono.openGround(true));
+    await until(() => !!document.querySelector('.cg-g-ready')); await settle(3000);
+  });
+  await path(`${id}’s ground: walked and flown`, async () => {
+    await page.mouse.move(mid[0], mid[1]);
+    await page.keyboard.down('KeyW'); await settle(2500); await page.keyboard.up('KeyW');
+    await drag(size[0] * 0.15, 0, 20, 1500);
+    await page.keyboard.press('KeyF'); await settle(1000);
+    await page.keyboard.down('KeyW'); await settle(2500); await page.keyboard.up('KeyW');
+    await page.keyboard.press('KeyF'); await settle(1000);
+  });
+};
+if (set === '1') {
 await path('globe, still', () => settle(4000));
 await path('globe, spun', async () => { await drag(size[0] * 0.3, 0, 30, 3000); await drag(-size[0] * 0.3, size[1] * 0.05, 30, 3000); await settle(800); });
 await path('globe, zoomed in and out', async () => {
@@ -204,6 +235,38 @@ await path('the 1:1 scene: walked and flown', async () => {
   await page.keyboard.press('KeyF'); await settle(2500); await page.keyboard.press('KeyF'); await settle(800);
 });
 await path('back to the globe again', async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+} else {
+  /* set 2 (D-46): the places that came since — the revolution's 1:1 scenes, the fields of Austerlitz and Smolensk, the ground of
+     Moscow and the Paris pilot, the weather (snow falling, rain), and one road through: globe → plan → ground → a 1:1 scene */
+  await battle('austerlitz');
+  await path('back to the globe', () => toGlobe());
+  await battle('smolensk');
+  await path('from the ground into a 1:1 scene (Fili)', async () => {
+    await page.evaluate(() => { location.hash = '#ground-fili-1812'; });
+    await until(() => Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5); await settle(2000);
+  });
+  await path('back to the globe from the scene', async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+  await path('the ground of Moscow: in', async () => {
+    await page.evaluate(() => { location.hash = '#ground-moscow'; });
+    await until(() => !!document.querySelector('.cg-g-ready') || !!document.querySelector('.eu-bar:not([hidden])')); await settle(4000);
+  });
+  await path('the ground of Moscow: walked', async () => {
+    await page.mouse.move(mid[0], mid[1]);
+    await page.keyboard.down('KeyW'); await settle(2500); await page.keyboard.up('KeyW');
+    await drag(size[0] * 0.15, 0, 20, 1500); await settle(800);
+  });
+  await path('back to the globe (Moscow)', () => toGlobe());
+  await path('the Paris pilot (1789): in and looked round', async () => {
+    await page.evaluate(() => { location.hash = '#ground-bastille-1789'; });
+    await until(() => !!document.querySelector('.pg canvas')); await settle(4000);
+    await drag(size[0] * 0.15, 0, 20, 1500); await settle(800);
+  });
+  await path('back to the globe (Paris)', async () => { await toGlobe(); await until(() => !document.querySelector('.pg')); });
+  for (const id of ['winter-palace-1917', 'petrograd-1917', 'finland-station-1917', 'petrovsky-1812']) {
+    await inScene(id); await walkScene(id);
+    await path(`back to the globe (${id})`, async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+  }
+}
 if (problems.length) console.log('page errors:\n  ' + problems.slice(0, 5).join('\n  '));
 await browser.close(); server.close();
 
