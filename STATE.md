@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v206 (24 Dec 2026): ChronoGlobe — «Аустерлиц» 10 → 11: Alexander I's first fire at Wischau; every one of the 16 chapters now holds 11 scenes or more**
+  (board N-65, lane «Ядро 1812 и параллели», Claude; code `88c4ba18`, docs `e5a16f0f`). 16 (28) Nov. 1805: Bagration's vanguard takes Wischau; Alexander,
+  first under fire and in sight of Napoleon, rides over the field at a walk with a lorgnette and orders help for any in whom he sees life,
+  eats nothing all day (Mikhailovsky-Danilevsky, 1805, pp. 160–161, OCR only; Bogdanovich, Alexander I, t. 2, p. 51, checked: 60 squadrons,
+  23 officers and 500 men taken). A «Вишау» label. The night council with Weyrother's disposition waits for an edition that names the village.
 - **v205 (24 Dec 2026): ChronoGlobe — the head close by, without sharp breaks (board P-8, lane «Портреты», Claude).** Code `3e2adebd`. After Mikhail's photographs of the Narva Gate on his phone («роботы с острыми углами»): the hairline no longer breaks into a V over the middle of the brow (the line's |c| is rounded there), the hair has more columns over the face than over the back and its rows close up at the line, it comes out of the skin over a wider band and is a little lighter at its very edge, the whisker before the ear comes down in a curve, a parting no longer cuts a notch into the hairline, a bald crown's fringe ends softly; the neck narrows and goes up into the skull, so no rim of it shows behind the jaw. The figure keeps under its 17 500 triangles. The faces of the crowd were remade at the same time by codex-opus (L-52, the crowd made by the tailor of the living), so the crowd's old head is gone and its people now have these heads too. Pictures: `shots/portraits/p8-heads-before.png`, `p8-heads-after.png`. Checks: tsc clean, 2038 tests, pack, walk clean.
 - **v204 (24 Dec 2026): ChronoGlobe — «Тильзит» 10 → 11 (Lazarev's cross); Bourgogne's Kremlin as a voice; records for lane F's field things**
   (board N-63, N-64, lane «Ядро 1812 и параллели», Claude; code to `ce050003`, docs `b7616717`). N-64: on the day of ratification,
