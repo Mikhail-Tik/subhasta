@@ -1476,6 +1476,16 @@
   "note": "Постраничная копия в Internet Archive. Акты даны по номерам и датам издания (старый стиль); орфография в выдержках обновлена."
  },
  {
+  "id": "psz-1830-t33",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Россия. Законы и постановления",
+  "title": "Полное собрание законов Российской империи, с 1649 года. Т. XXXIII: 1815–1816. СПб.: Типография II Отделения Собственной Е. И. В. канцелярии, 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/PolnoesobraniezakonovRossijskojimperiis88",
+  "host": "facsimile",
+  "note": "Постраничная копия в Internet Archive (экземпляр РГБ), №№ 25762–26588. Акты даны по номерам и датам издания (старый стиль); орфография в выдержках обновлена."
+ },
+ {
   "id": "pushchin-zapiski",
   "sourceType": "memoir",
   "authorOrInstitution": "И. И. Пущин",
