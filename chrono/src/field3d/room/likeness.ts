@@ -745,6 +745,23 @@ export const LIKENESSES: readonly Likeness[] = [
     basis: 'По снимку Bain News Service (около 1915—1920, Библиотека Конгресса): густые тёмные курчавые волосы шапкой, полное бритое лицо, тяжёлые веки.',
     sources: [{ kind: 'photo', text: 'G. Zinoviev, ок. 1915–1920; Bain News Service; Library of Congress, LC-B2- 4931-12 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014709060/', grade: 'S' }],
   },
+  {
+    id: 'krupskaya', name: 'Н. К. Крупская', born: 1869, seen: 1917, died: 1939, height: 1.66, stout: 0.4,
+    /* a broad face, wide cheekbones, heavy upper lids over large eyes, a short straight nose, full lips; the hair smoothed back from a parting into a knot */
+    face: { wide: 1.07, long: 0.98, jaw: 1.02, chin: -0.05, noseLen: 0.95, hook: -0.15, noseW: 1.06, bulb: 0.3, lips: 1.08, mouth: 1, eyeSize: 1.06, lid: 0.6, browH: -0.05, browThick: 0.95, forehead: 0.6, cheek: 0.6, jowl: 0.2 },
+    hair: { colour: 0x4a3a2c, grey: 0.25, cut: 'bun', ears: 1, centre: 1, volume: 0.25 },
+    eyes: 0x6a7068,
+    basis: 'По снимкам в альбоме «Надежда Константиновна Крупская» (1974): широкое лицо, скулы, крупные глаза под тяжёлыми веками, гладко убранные волосы. Седина и рост — наше допущение.',
+    sources: [{ kind: 'photo', text: 'Надежда Константиновна Крупская: Жизнь и деятельность в фотографиях и документах. М.: Политиздат, 1974, фронтиспис; с. 51 (Стокгольм, 31 марта 1917 г.); с. 57 (1917 г.)', url: 'https://archive.org/details/n_k_krupskaya_albom', grade: 'V' }],
+  },
+  {
+    id: 'armand', name: 'Инесса Арманд', born: 1874, seen: 1917, died: 1920, height: 1.67, stout: 0,
+    /* a narrow long face, a straight nose, large light eyes; a mass of wavy hair pinned up */
+    face: { wide: 0.95, long: 1.05, jaw: 0.95, chin: 0.1, noseLen: 1.05, hook: 0, noseW: 0.94, lips: 1, mouth: 1.02, eyeSize: 1.06, lid: 0.35, browH: 0.05, browThick: 0.9, forehead: 0.4, cheek: 0.4 },
+    hair: { colour: 0x6a4a30, grey: 0.08, cut: 'bun', ears: 1, volume: 0.75, curl: 0.35 },
+    basis: 'По портрету на обложке книги «Статьи, речи, письма» (1975): узкое лицо, прямой нос, пышные волосы. Цвет волос и глаз по чёрно-белому снимку не виден — наше допущение.',
+    sources: [{ kind: 'photo', text: 'Арманд И. Ф. Статьи, речи, письма. М.: Политиздат, 1975, обложка; год рождения — с. 9', url: 'https://archive.org/details/inessa_armand_statyi_rechi_pisma', grade: 'S' }],
+  },
   /* the marshals and generals of the smaller 1812 fields (Klyastitsy, Ostrovno, Saltanovka, Valutina Gora), from the sheets of
      «Отечественная война и русское общество» (1912); their heights are not on record and are given as a guess */
   {
