@@ -79,12 +79,16 @@ for r in frame['nodes']:
 # the epoch's own voices (v70): the prologue and the epilogue — Karamzin in Paris, Derzhavin on Suvorov, Talleyrand at Erfurt…
 EPOCH = os.path.join(ROOT, 'data', 'research', 'v70', 'epoch_1789_1815.json')
 epoch = json.load(open(EPOCH, encoding='utf-8')) if os.path.exists(EPOCH) else {'nodes': [], 'editions': {}}
-for r in epoch.get('nodes', []):
-    # an epoch voice may cite an edition the frame's register already holds (Wellington's dispatches, vol. IX): one record, one id
-    if isinstance(r['source'], str): r['source'] = dict(epoch['editions'].get(r['source']) or frame['editions'][r['source']], id=r['source'])
 # the rule of three (v76, board C-10): a document, a witness and a response where a region lacked one in a chapter
 THREE = os.path.join(ROOT, 'data', 'research', 'v76', 'rule_of_three_1812.json')
 three = json.load(open(THREE, encoding='utf-8')) if os.path.exists(THREE) else {'nodes': [], 'editions': {}}
+for r in epoch.get('nodes', []):
+    # an epoch voice may cite an edition the frame's register already holds (Wellington's dispatches, vol. IX): one record, one id
+    if isinstance(r['source'], str):
+        sid, ed = r['source'], epoch['editions'].get(r['source'])
+        # an alias (`same_as`) names a record the frame's register or the rule of three already holds (de Maistre's letters, N-110)
+        if ed and 'same_as' in ed: sid = ed['same_as']; ed = frame['editions'].get(sid) or three['editions'][sid]
+        r['source'] = dict(ed or frame['editions'][sid], id=sid)
 for r in three['nodes']:
     if isinstance(r['source'], str): r['source'] = dict(three['editions'][r['source']], id=r['source'])
 for r in data['records'] + frame['nodes'] + epoch.get('nodes', []) + three['nodes']:
