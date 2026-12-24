@@ -23,7 +23,7 @@ import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { armOf, atDetail, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { armOf, atDetail, band, bandage, bowler, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, surface, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -532,6 +532,20 @@ function stouten(g: THREE.BufferGeometry, k: number, s: number, chest = 0, belly
   }
 }
 
+/** P-10: the stripes of black and orange silk along a silver officer's scarf, across its width (v from edge to edge) */
+const scarfStripes = (v: number): number | [number, number, number] => {
+  const d = Math.min(v, 1 - v);
+  return d > 0.14 && d < 0.24 ? [0.2, 0.2, 0.2] : d > 0.26 && d < 0.36 ? [1.08, 0.6, 0.16] : 1;
+};
+/** P-10: a flat star of `n` rays, `r` across to its points and `inner` of that between them, a little thick, facing +z */
+function starOf(r: number, n: number, inner: number): THREE.BufferGeometry {
+  const shape = new THREE.Shape();
+  for (let i = 0; i <= 2 * n; i++) { const a = (i / (2 * n)) * Math.PI * 2 + Math.PI / 2, k = i % 2 ? r * inner : r; if (i) shape.lineTo(k * Math.cos(a), k * Math.sin(a)); else shape.moveTo(k * Math.cos(a), k * Math.sin(a)); }
+  const g = new THREE.ExtrudeGeometry(shape, { depth: 0.003, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.001, bevelSegments: 1, curveSegments: 1 });
+  g.deleteAttribute('uv');
+  return g.translate(0, 0, -0.0015);
+}
+
 /** P-9: a stout man's thighs are fuller too, from above the knee up into the hips; about the thigh's own middle, so the knee stays */
 function fuller(g: THREE.BufferGeometry, k: number, s: number): void {
   const at = g.getAttribute('position') as THREE.BufferAttribute, step = THREE.MathUtils.smoothstep;
@@ -563,7 +577,10 @@ export function buildFigure(fig: Figure, index: number, twin: number, sits: Sit 
   const like = likenessOf(fig.id), plain = like?.wear?.plain, own = over ? { ...DRESSES[fig.dress], ...over } : DRESSES[fig.dress];
   /* H-22: a gentleman of the first half of the century goes shaven, with whiskers at the most */
   const base = own.beard && year !== undefined && goesShaven(fig, year) ? { ...own, beard: false } : own;
-  const d: DressSpec = like ? { ...base, beard: !!like.beard, extras: base.extras.filter((e) => !(plain && (e === 'bullion' || e === 'epaulettes')) && !(like.wear?.sashOver && e === 'scarf') && e !== 'moustache') } : base;
+  const d0: DressSpec = like ? { ...base, beard: !!like.beard, extras: base.extras.filter((e) => !(plain && (e === 'bullion' || e === 'epaulettes')) && !(like.wear?.sashOver && e === 'scarf') && e !== 'moustache') } : base;
+  /* P-10: a frock coat closed to the knee has no tails and no epaulettes; a coat worn open shows the waistcoat, not its own buttons */
+  const d: DressSpec = like?.wear?.surtout ? { ...d0, flare: 0.06, extras: d0.extras.filter((e) => e !== 'tails' && e !== 'bullion' && e !== 'epaulettes') }
+    : like?.wear?.open ? { ...d0, extras: d0.extras.filter((e) => e !== 'buttons') } : d0;
   return figureIn(fig, index, twin, sits, year, like, !like && childOf(fig) > 0.1 ? { ...d, beard: false, extras: d.extras.filter((e) => e !== 'moustache') } : d);
 }
 function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, year: number | undefined, like: Likeness | undefined, own: DressSpec): THREE.BufferGeometry {
@@ -707,9 +724,41 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   }
   dress1812(d, fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
   if (like?.wear?.sashOver) {
-    /* the sash over the right shoulder to the left hip, its tassels hanging there (Toll on Kutuzov, 17 (29) Aug 1812) */
-    add(put(strapOn(1, 0.062)), SILVER, ROOT);
-    for (const dz of [-0.02, 0.02]) add(ball(0.017, V(-0.16, waist - 0.07, dz - 0.02), 1, 1.6, 1, 8), SILVER, ROOT);
+    /* the sash over the right shoulder to the left hip, its tassels hanging there (Toll on Kutuzov, 17 (29) Aug 1812). P-10: an officer's
+       scarf of silver with stripes of black and orange silk, and the same silk in its tassels (Viskovatov, pt. 7, p. 70; pt. 10, pp. 205–206) */
+    made(STUFF.braid, () => add(put(strapOn(1, 0.072, undefined, undefined, scarfStripes, 9)), SILVER, ROOT));
+    for (const dz of [-0.022, 0.018]) {
+      const top = V(-0.158, waist - 0.035, dz - 0.02), knot = V(-0.163, waist - 0.1, dz - 0.024);
+      add(limb(0.0055, 0.0055, top, knot, 5), SILVER, ROOT);
+      add(ball(0.014, knot, 1, 1.2, 1, 8), SILVER, ROOT);
+      /* the tassel's fringe, silver with the black and orange silk in it */
+      made(STUFF.braid, () => add(new THREE.CylinderGeometry(0.014 * s, 0.022 * s, 0.075 * s, 12, 1, true).translate(knot.x, knot.y - 0.045 * s, knot.z), SILVER, ROOT));
+      add(new THREE.CylinderGeometry(0.0145 * s, 0.0175 * s, 0.02 * s, 12, 1, true).translate(knot.x, knot.y - 0.022 * s, knot.z), 0x9a5a1e, ROOT);
+    }
+  }
+  if (like?.wear?.open) {
+    /* P-10: the coat open on the breast over the white waistcoat, narrow under the collar and wider to the waist (Adam's lithograph; David,
+       1812), the waistcoat's small buttons down it; Constant, vol. 2, p. 92: «les vestes et les culottes de l'empereur étaient toujours de casimir blanc» */
+    const y0 = waist - 0.01, y1 = neck - 0.075;
+    add(of(STUFF.wool, surface(9, 16, (u, v) => {
+      const y = y0 + (y1 - y0) * v, half = 0.105 - 0.068 * v ** 0.8, x = (u - 0.5) * 2 * half, k = Math.min(0.95, (x / 0.205) ** 2);
+      return [x * s, y * s, -(frontAt(y) + 0.0045) * Math.sqrt(1 - k) * s];
+    }, () => 1, { open: true, least: 16, around: 9 })), under, ROOT);
+    for (let i = 0; i < 7; i++) { const y = y0 + 0.03 + i * 0.05; add(ball(0.0055, V(0, y, -(frontAt(y) + 0.0075)), 1, 1, 0.55, 6), 0xd9d4c6, ROOT); }
+  }
+  if (like?.wear?.orders) {
+    /* P-10: the orders on the coat's left breast: a star, and the crosses each on its ribbon above it */
+    const o = like.wear.orders, at = (x: number, y: number, out = 0.009) => -(frontAt(y) + out) * Math.sqrt(1 - Math.min(0.9, (x / 0.205) ** 2));
+    for (let i = 0; i < o.stars; i++) {
+      const x = -0.118, y = 1.19 - i * 0.075;
+      made(STUFF.metal, () => add(starOf(0.038, 8, 0.5).scale(s, s, s).rotateY(Math.PI + 0.42).translate(x * s, y * s, at(x, y) * s), SILVER, ROOT));
+    }
+    o.crosses.forEach((c, i) => {
+      const x = -0.058 - 0.03 * i, y = 1.272;
+      add(new THREE.BoxGeometry(0.019 * s, 0.026 * s, 0.003 * s).rotateY(0.3).translate(x * s, (y + 0.016) * s, at(x, y + 0.016, 0.007) * s), c.ribbon[0]!, ROOT);
+      if (c.ribbon[1] !== undefined) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.004 * s, 0.026 * s, 0.0035 * s).rotateY(0.3).translate((x + side * 0.0075) * s, (y + 0.016) * s, at(x, y + 0.016, 0.0075) * s), c.ribbon[1], ROOT);
+      made(STUFF.metal, () => add(starOf(0.016, 5, 0.42).scale(s, s, s).rotateY(Math.PI + 0.3).translate(x * s, (y - 0.008) * s, at(x, y - 0.008, 0.009) * s), c.cross, ROOT));
+    });
   }
   made(fig.holds && /sack|infant|bundle/.test(fig.holds) || !fig.holds ? STUFF.linen : STUFF.plain, () => carried(fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX }));
   /* arms: the sleeve in one piece from the shoulder to the wrist, or a short one over the bare arm; the hand */
@@ -1060,7 +1109,8 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   bones.minFilter = bones.magFilter = THREE.NearestFilter; bones.generateMipmaps = false; bones.needsUpdate = true;
   const tall = list.map((f) => THREE.MathUtils.clamp(f.height ?? 1.68, SMALLEST, TALLEST) / 1.7), wide = list.map((f) => (WOMEN.has(f.dress) ? SHOULDER.woman : SHOULDER.man));
   const winter = !!o.cold, people: Person[] = list.map((f) => { const l = likenessOf(f.id), k = l ? looksOfPerson(l, o.year) : looksOf(f), e = DRESSES[f.dress].extras;
-    return personOf(f, { old: k?.old, stout: k?.stout, woman: WOMEN.has(f.dress), belted: e.includes('belt') || e.includes('sash'), cold: winter }); });
+    const bear = l?.build && (l.build.stoop || l.build.shoulders) ? { stoop: l.build.stoop, shoulders: l.build.shoulders } : undefined;
+    return personOf(f, { old: k?.old, stout: k?.stout, woman: WOMEN.has(f.dress), belted: e.includes('belt') || e.includes('sash'), cold: winter, bearing: bear }); });
   const arms = list.map(armsOf);
   const at = busy(list, people, (f) => 0.93 * (f.height ?? 1.68) - (f.pose === 'sit' ? (SEAT * (f.height ?? 1.68)) / 1.7 : 0));
   list.forEach((_, i) => { jointsOf(wide[i]!).forEach((j, k) => rows.set(j.map((x) => x * tall[i]!), 4 * (ROW * i + 3 * k + 2))); rows[4 * (ROW * i + 3 * BONES) + 1] = tall[i]!; });

@@ -25,6 +25,12 @@ export interface Wear {
   plain?: boolean;
   /** the sash over the right shoulder, not about the waist */
   sashOver?: boolean;
+  /** P-10: a frock coat to the knee, closed, with no tails, over the dress's own (Kutuzov «в сюртуке без эполет») */
+  surtout?: boolean;
+  /** P-10: the coat worn open on the breast over the white waistcoat (Napoleon on the portraits of 1812) */
+  open?: boolean;
+  /** P-10: the orders on the coat's left breast: stars and crosses, each cross on its ribbon (colours as on the ribbon) */
+  orders?: { stars: number; crosses: readonly { ribbon: readonly number[]; cross: number }[] };
 }
 export interface Likeness {
   id: string;
@@ -58,7 +64,9 @@ export interface Likeness {
   /** the build beyond height and stoutness, where a portrait or a witness gives it (P-9): the head against the body (1 the usual;
    *  Napoleon's «très-forte, ayant vingt-deux pouces de circonférence»), how much shorter the neck is (metres at 1.7 m: the head sits
    *  lower in the collar), how much broader the chest (0 the usual), how much heavier the belly than `stout` alone gives (0 none) */
-  build?: { head?: number; neck?: number; chest?: number; belly?: number };
+  build?: { head?: number; neck?: number; chest?: number; belly?: number;
+    /** P-10: the bearing at rest: a stoop of the back over the years (0 none … 0.3 bowed), the shoulders let down (metres, negative: lower) */
+    stoop?: number; shoulders?: number };
   wear?: Wear;
   /** one line for the card: what the likeness rests on */
   basis: string;
@@ -92,14 +100,17 @@ export const LIKENESSES: readonly Likeness[] = [
   {
     id: 'kutuzov', name: 'М. И. Кутузов', born: 1747, seen: 1812, died: 1813, height: 1.68, stout: 1,
     /* P-9: «so very corpulent and unwieldy» (Wilson); on the 1912 plate the head sits low on a heavy trunk, the neck hardly seen */
-    build: { neck: 0.02, chest: 0.35, belly: 0.75 },
+    build: { neck: 0.02, chest: 0.35, belly: 0.75, stoop: 0.16, shoulders: -0.018 },
+    /* the stoop and the let-down shoulders are ours (a reconstruction): a heavy man of 65 «unwieldy» (Wilson), bent forward on the 1912 plate */
     /* a broad fleshy face, heavy jowls and a double chin, a small mouth, a short round nose; the right eye narrowed since the wounds */
-    face: { wide: 1.1, long: 0.97, full: 1, jowl: 0.9, chin2: 0.9, chin: -0.2, jaw: 1.08, noseLen: 0.94, hook: -0.1, noseW: 1.15, bulb: 0.6, lips: 0.9, mouth: 0.9,
-      eyeGap: 1.02, eyeSize: 0.92, lid: 0.55, squint: [0.62, 0.08], browH: -0.2, browThick: 0.7, forehead: 0.6, scar: 1, cheek: 0.2 },
+    /* P-10: rounder and puffier, as on the 1912 plate — heavy cheeks hanging over the jaw, the double chin, bags under the eyes; a fleshy nose,
+       not a sharp one; the right eye nearly shut */
+    face: { wide: 1.12, long: 0.92, full: 2, jowl: 2.2, chin2: 1.4, chin: -0.35, jaw: 1.04, noseLen: 0.9, hook: -0.2, noseW: 1.18, bulb: 0.85, lips: 0.9, mouth: 0.9,
+      eyeGap: 1.02, eyeSize: 0.92, lid: 0.65, squint: [0.9, 0.06], browH: -0.2, browThick: 0.7, forehead: 0.6, scar: 1, cheek: 1, old: 1 },
     /* bald over the crown; the grey hair left at the sides is brushed forward over the temples */
     hair: { colour: 0xb5b0a6, grey: 1, crown: 0.95, burn: 0.35, burnW: 0.2, volume: 0.15 },
     eyes: 0x4a4a42,
-    wear: { plain: true, sashOver: true, cap: { kind: 'forage', colour: 0xeeebe3, except: ['izba'] } },
+    wear: { plain: true, sashOver: true, surtout: true, cap: { kind: 'forage', colour: 0xeeebe3, except: ['izba'] } },
     basis: 'По портрету в издании 1912 г. (с портрета у Н. К. Шильдера), запискам К. Ф. Толя и Русскому биографическому словарю: грузный, лысый, правый глаз прищурен после пули через висок.',
     sources: [
       { kind: 'portrait', text: `Фельдмаршал князь М. И. Кутузов-Смоленский, с портрета из «Императора Александра I» Н. К. Шильдера; ${VORONOVSKY}, ил. 28 к с. 168`, url: plate(245), grade: 'V' },
@@ -111,10 +122,14 @@ export const LIKENESSES: readonly Likeness[] = [
   {
     id: 'napoleon', name: 'Наполеон I', born: 1769, seen: 1812, died: 1821, height: 1.69, stout: 0.8,
     /* P-9, by Constant: a big head (22 pouces about), the neck a little short, the chest broad, «plus tard il engraissa beaucoup» */
-    build: { head: 1.045, neck: 0.024, chest: 0.6, belly: 0.6 },
+    build: { head: 1.045, neck: 0.024, chest: 0.6, belly: 0.35 },
+    /* P-10: the coat open on the white waistcoat; «un crachat et deux croix»: the Legion of Honour's cross on its red ribbon, the Iron Crown's
+       on its orange one edged in green (the ribbons' colours by the orders' statutes, which we have not read: a reconstruction) */
+    wear: { open: true, orders: { stars: 1, crosses: [{ ribbon: [0xb3202a], cross: 0xefece4 }, { ribbon: [0xd8781e, 0x2e6a3c], cross: 0xc9a24a }] } },
     /* the face of 1812: full, a strong square chin, a straight nose, a thin wide mouth, deep-set blue-grey eyes, a high open forehead */
-    face: { wide: 1.03, full: 0.55, jowl: 0.25, chin2: 0.2, chin: 0.55, jaw: 1.05, noseLen: 1.04, hook: 0.15, noseW: 0.95, bulb: 0, lips: 0.7, mouth: 1.04,
-      eyeGap: 1.03, eyeSize: 1, lid: 0.2, browH: -0.35, browThick: 0.9, forehead: 0.9, cheek: 0.15 },
+    /* P-10: broader and fuller than before, as on Adam's lithograph: full cheeks, flesh at the jaw, the beginning of a double chin */
+    face: { wide: 1.12, long: 0.95, full: 1.4, jowl: 0.9, chin2: 0.5, chin: 0.55, jaw: 1.1, noseLen: 1.04, hook: 0.15, noseW: 0.95, bulb: 0, lips: 0.7, mouth: 1.04,
+      eyeGap: 1.03, eyeSize: 1, lid: 0.2, browH: -0.35, browThick: 0.9, forehead: 0.9, cheek: 0.6 },
     /* chestnut, fine and thin, sparse at the temples; the short hair brushed forward to a lock on the brow */
     hair: { colour: 0x4a3828, grey: 0, bald: 0.35, temple: 0.9, fringe: 0.75, burn: 0.12, volume: 0 },
     eyes: 0x5d7387,
@@ -124,6 +139,7 @@ export const LIKENESSES: readonly Likeness[] = [
       { kind: 'portrait', text: `Наполеон, с портрета художника Адама; ${VORONOVSKY}, ил. 2 к с. 8`, url: plate(21), grade: 'V' },
       { kind: 'words', text: `«il avait peu de cheveux, surtout sur les tempes… Il les avait châtains, et les yeux d'un beau bleu» (с. 52); «Sa taille était de cinq pieds deux pouces trois lignes… Plus tard il engraissa beaucoup» (с. 53): ${CONSTANT}`, grade: 'V' },
       { kind: 'words', text: `«Sa tête était très-forte, ayant vingt-deux pouces de circonférence» (с. 52–53); «il avait le cou un peu court, les épaules effacées, la poitrine large… la cuisse et la jambe moulées» (с. 53); привычка «relever fréquemment et rapidement l'épaule droite» (с. 54): ${CONSTANT}, т. 2`, url: 'https://archive.org/details/mmoiresdeconst02wairuoft/page/n58/mode/1up', grade: 'V' },
+      { kind: 'words', text: `«Il ne portait à ses habits qu'un crachat et deux croix, celle de la Légion-d'Honneur et celle de la Couronne-de-Fer. Sous son uniforme et sur sa veste, il avait un cordon rouge dont les deux bouts ne se voyaient qu'à peine» (с. 95); «Les vestes et les culottes de l'empereur étaient toujours de casimir blanc» (с. 92): ${CONSTANT}, т. 2`, url: 'https://archive.org/details/mmoiresdeconst02wairuoft/page/n100/mode/1up', grade: 'V' },
     ],
   },
   {
@@ -238,8 +254,9 @@ export const LIKENESSES: readonly Likeness[] = [
   {
     id: 'bagration', name: 'П. И. Багратион', born: 1769, seen: 1812, died: 1812, height: 1.68, stout: 0,
     /* a long face with the long aquiline nose, dark eyes; black curling hair and long whiskers */
-    face: { wide: 0.97, long: 1.05, jaw: 1, chin: 0.25, noseLen: 1.2, hook: 1, noseW: 1.02, bulb: 0.1, lips: 0.9, mouth: 0.96, eyeSize: 1.04, lid: 0.3, browH: -0.1, browThick: 1.3, forehead: 0.4, cheek: 0.45 },
-    hair: { colour: 0x1c1612, grey: 0.05, volume: 0.55, curl: 0.85, fringe: 0.3, burn: 1, burnW: 0.4, nape: 0.1 },
+    /* P-10: the nose of Dawe's portrait, long, with a high hump on its bridge; the curls standing up off the brow and the temples */
+    face: { wide: 0.97, long: 1.05, jaw: 1, chin: 0.25, noseLen: 1.26, hook: 1.6, noseW: 1.02, bulb: 0.1, lips: 0.9, mouth: 0.96, eyeSize: 1.04, lid: 0.3, browH: -0.1, browThick: 1.3, forehead: 0.4, cheek: 0.45 },
+    hair: { colour: 0x1c1612, grey: 0.05, volume: 0.95, curl: 1, fringe: 0.55, burn: 1, burnW: 0.5, nape: 0.1 },
     eyes: 0x2e241c, skin: 0xbc8f6e,
     basis: 'По портрету Дж. Доу и мастерской из Военной галереи 1812 г. (Эрмитаж, ГЭ-7818) в издании 1912 г.: длинный орлиный нос, чёрные вьющиеся волосы, бакенбарды.',
     sources: [{ kind: 'portrait', text: `Багратион, с портрета из «Военной галереи 1812 г.» (Дж. Доу и мастерская; Эрмитаж, ГЭ-7818); ${VORONOVSKY}, ил. 5 к с. 80`, url: plate(103), grade: 'V' }],

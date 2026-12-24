@@ -20,11 +20,13 @@ export interface Person { id: string; woman: boolean;
   /** a soldier in the ranks: square, sparing of gestures; one under arms holds a musket or a pike */
   drilled: boolean; officer: boolean;
   /** a belt or a sash to put a thumb in; the season: hands go into the sleeves */
-  belted: boolean; cold: boolean }
+  belted: boolean; cold: boolean;
+  /** P-10: a historical person's own bearing from their card: more stoop, the shoulders let down */
+  bearing?: { stoop?: number; shoulders?: number } }
 
 const DRILLED = /grenadier|gunner|warrior|greatcoat|chasseur/, OFFICER = /general|officer/;
-export function personOf(f: Pick<Figure, 'id' | 'dress'>, o: { old?: number; stout?: number; woman?: boolean; belted?: boolean; cold?: boolean } = {}): Person {
-  return { id: f.id, woman: !!o.woman, old: o.old ?? 0.3 * habit(f.id, 23), stout: o.stout ?? 0, drilled: DRILLED.test(f.dress as Dress), officer: OFFICER.test(f.dress as Dress), belted: !!o.belted, cold: !!o.cold };
+export function personOf(f: Pick<Figure, 'id' | 'dress'>, o: { old?: number; stout?: number; woman?: boolean; belted?: boolean; cold?: boolean; bearing?: Person['bearing'] } = {}): Person {
+  return { id: f.id, woman: !!o.woman, old: o.old ?? 0.3 * habit(f.id, 23), stout: o.stout ?? 0, drilled: DRILLED.test(f.dress as Dress), officer: OFFICER.test(f.dress as Dress), belted: !!o.belted, cold: !!o.cold, ...(o.bearing ? { bearing: o.bearing } : {}) };
 }
 
 /** a habit of a person, 0 … 1 (gait.ts), kept once it is known: it is asked for in every frame */
@@ -133,11 +135,11 @@ function standing(p: Person, m: Moment, pose: Figure['pose']): Stance {
   /* the weight lies on one foot for a while, then goes over to the other */
   const P = 13 + 10 * h(61), W = idle * Math.tanh(2.6 * Math.sin((t / P) * Math.PI * 2 + 6.3 * h(62))) * (p.drilled ? 0.22 : 0.75 + 0.35 * h(63));
   const old = p.old, square = p.drilled || p.officer ? 0.25 : 1;
-  const stoop = square * (0.03 + 0.1 * h(64) + 0.3 * old * old), swayed = pose === 'work' ? 0 : 1;
+  const stoop = square * (0.03 + 0.1 * h(64) + 0.3 * old * old) + (p.bearing?.stoop ?? 0), swayed = pose === 'work' ? 0 : 1;
   const st = upright({
     lean: 0.035 * walk + 0.1 * old * old * square - 0.05 * p.stout, stoop, reach: square * (0.006 + 0.014 * h(65) + 0.03 * old),
     shift: 0.036 * W * swayed, tilt: 0.075 * W * swayed, roll: 0.05 * W * swayed + 0.014 * Math.sin(t * 0.31) + 0.02 * (h(66) - 0.5) * square,
-    hips: 0.09 * sw * walk, turn: -0.12 * sw * walk + idle * 0.13 * Math.sin(t * 0.17 + me) * Math.sin(t * 0.071), shrug: 0.004 * breath + (p.drilled ? 0.004 : -0.012 * old),
+    hips: 0.09 * sw * walk, turn: -0.12 * sw * walk + idle * 0.13 * Math.sin(t * 0.17 + me) * Math.sin(t * 0.071), shrug: 0.004 * breath + (p.drilled ? 0.004 : -0.012 * old) + (p.bearing?.shoulders ?? 0),
     fore: 0, cock: 0.05 * (h(67) - 0.5) - 0.04 * W * swayed,
   });
   /* the arms: at a walk against the legs; at rest a little bent, the hands turned in, never alike */

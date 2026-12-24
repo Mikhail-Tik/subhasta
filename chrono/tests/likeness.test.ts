@@ -72,19 +72,19 @@ describe('the likeness of a historical person', () => {
   });
 
   it('Kutuzov wears a frock coat without epaulettes, his sash over the shoulder, and a cap out of doors only', () => {
-    /* gold on the shoulders (the epaulettes' bullion); white over the crown (the forage cap) */
+    /* gold on the left shoulder (the epaulette's bullion: the scarf of black and orange silk crosses the right one, P-10); white over the crown (the forage cap) */
     const read = (f: Figure) => {
       const b = buildPeople([f])!, g = b.mesh.geometry, at = g.getAttribute('position'), c = g.getAttribute('color'), s = (f.height ?? likenessOf(f.id)?.height ?? 1.68) / 1.7;
       let gold = 0, cap = 0;
       for (let i = 0; i < at.count; i++) {
-        const y = at.getY(i) / s, x = Math.abs(at.getX(i) / s), r = c.getX(i), gg = c.getY(i), bl = c.getZ(i);
+        const y = at.getY(i) / s, x = -at.getX(i) / s, r = c.getX(i), gg = c.getY(i), bl = c.getZ(i);
         if (y > 1.33 && y < 1.46 && x > 0.15 && r > 0.25 && r > bl * 2.2 && gg > bl * 1.5) gold++;
         if (y > 1.67 && r > 0.6 && gg > 0.6 && bl > 0.55) cap++;
       }
       b.dispose();
       return { gold, cap };
     };
-    expect(read(man('general-a', { space: 'izba' })).gold).toBeGreaterThan(50);
+    expect(read(man('general-a', { space: 'izba' })).gold).toBeGreaterThan(25);
     expect(read(man('kutuzov', { space: 'izba' })).gold).toBe(0);
     expect(read(man('kutuzov', { space: 'izba' })).cap).toBe(0);
     expect(read(man('kutuzov', { space: 'street' })).cap).toBeGreaterThan(50);
@@ -236,5 +236,29 @@ describe('the build of a person (P-9)', () => {
       expect(b.neck ?? 0).toBeGreaterThanOrEqual(0); expect(b.neck ?? 0).toBeLessThan(0.035);
       expect(b.chest ?? 0).toBeLessThanOrEqual(1); expect(b.belly ?? 0).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe('Kutuzov and Napoleon by their dress (P-10)', () => {
+  const stand = (id: string, dress: string): Figure => ({ id, space: 'izba', dress, pose: 'stand', at: [0, 0], turn: 0, note: { text: 'x', provenance: [] } } as unknown as Figure);
+  const count = (f: Figure, keep: (x: number, y: number, z: number, r: number, g: number, b: number) => boolean): number => {
+    const p = buildPeople([f], { year: 1812 })!, at = p.mesh.geometry.getAttribute('position'), c = p.mesh.geometry.getAttribute('color');
+    let n = 0;
+    for (let i = 0; i < at.count; i++) if (keep(at.getX(i), at.getY(i), at.getZ(i), c.getX(i), c.getY(i), c.getZ(i))) n++;
+    p.dispose();
+    return n;
+  };
+  const dark = (r: number, g: number, b: number): boolean => r < 0.08 && g < 0.12 && b < 0.1, white = (r: number, g: number, b: number): boolean => r > 0.6 && g > 0.6 && b > 0.55;
+  it('Kutuzov\'s frock coat closes over his thighs in front, where a general\'s tailcoat shows the breeches', () => {
+    const front = (x: number, y: number, z: number, r: number, g: number, b: number): boolean => y > 0.62 && y < 0.85 && z < -0.12 && Math.abs(x) < 0.06 && dark(r, g, b);
+    expect(count(stand('kutuzov', 'general-1812'), front)).toBeGreaterThan(10);
+    expect(count(stand('nobody-p10', 'general-1812'), front)).toBe(0);
+  });
+  it('Napoleon\'s coat stands open on the white waistcoat, with a star on the left breast', () => {
+    const waistcoat = (x: number, y: number, z: number, r: number, g: number, b: number): boolean => y > 1.1 && y < 1.33 && Math.abs(x) < 0.04 && z < -0.11 && white(r, g, b);
+    expect(count(stand('napoleon', 'fr-guard-chasseur'), waistcoat)).toBeGreaterThan(20);
+    expect(count(stand('nobody-p10', 'fr-guard-chasseur'), waistcoat)).toBe(0);
+    const star = (x: number, y: number, z: number, r: number, g: number, b: number): boolean => x < -0.08 && x > -0.17 && y > 1.13 && y < 1.25 && z < -0.1 && white(r, g, b);
+    expect(count(stand('napoleon', 'fr-guard-chasseur'), star)).toBeGreaterThan(10);
   });
 });
