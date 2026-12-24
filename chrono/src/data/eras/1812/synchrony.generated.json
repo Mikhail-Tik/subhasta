@@ -2650,6 +2650,42 @@
   }
  },
  {
+  "id": "remusat-faithful-fortune-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-11-02",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "reflection",
+  "form": "letter",
+  "headline": "Ремюза о Наполеоне в Потсдаме: «эта чудесная удача»",
+  "context": "2 ноября 1806 года, Париж. Вечером пришла весть, что император в Берлине. Клер де Ремюза замечает, что он приехал в Потсдам день в день через год после русского царя и что оба ночевали во дворце Фридриха.",
+  "excerpt": {
+   "text": "Il y a quelque chose de bien remarquable dans cette merveilleuse fortune, si fidèle dans les grandes occasions et dans les petits détails. L’empereur est arrivé, dit-on, à Potsdam le même jour, à une année de différence, où l’empereur de Russie y était venu…",
+   "lang": "fr",
+   "speaker": "Клер де Ремюза",
+   "addressee": "муж, г-н де Ремюза, в Майнце",
+   "translation": {
+    "text": "Есть что-то очень примечательное в этой чудесной удаче, столь верной и в великих случаях, и в мелочах. Император, говорят, приехал в Потсдам в тот же день, только годом позже, что и русский император…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "remusat-lettres-1881-t2",
+   "citationDetail": "Письмо XCV, «Paris, 2 novembre 1806», с. 57–58; выдержка — с. 57",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  }
+ },
+ {
   "id": "eternal-war-coachmen-1806",
   "chapterId": "tilsit",
   "date": {
@@ -2790,6 +2826,41 @@
    "murat",
    "bennigsen"
   ]
+ },
+ {
+  "id": "napoleon-madeleine-temple-decree-1806",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1806-12-02",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "arts",
+  "kind": "official",
+  "form": "record",
+  "headline": "Декрет из Познани: на месте Мадлен строить храм Великой армии",
+  "context": "2 декабря 1806 года, Познань, в годовщину Аустерлица. Наполеон велит строить в Париже, на месте недостроенной церкви Мадлен, памятник своей армии. Имена погибших — на золоте, а в речах и одах на ежегодных празднествах упоминать императора запрещено.",
+  "excerpt": {
+   "text": "Art. 2. — Dans l’intérieur du monument seront inscrits, sur des tables de marbre, les noms de tous les hommes… qui ont assisté aux batailles d’Ulm, d’Austerlitz et d’Iena, et sur des tables d’or massif, les noms de tous ceux qui sont morts sur les champs de bataille. … Dans les discours et odes, il est expressément défendu de faire mention de l’Empereur.",
+   "lang": "fr",
+   "speaker": "император Наполеон I",
+   "translation": {
+    "text": "Ст. 2. Внутри памятника на мраморных досках будут написаны имена всех… кто был в сражениях при Ульме, Аустерлице и Йене, а на досках из чистого золота — имена всех, кто погиб на полях сражений. … В речах и одах прямо запрещается упоминать императора.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "napoleon-corr-t14",
+   "citationDetail": "№ 11353, «Décret. Quartier impérial, Posen, 2 décembre 1806», с. 14–15; статья 2 — с. 14, запрет упоминать императора — статья 5, с. 14; напечатан в «Moniteur» 28 декабря 1806, с. 15",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж, церковь Мадлен",
+   "coord": {
+    "lat": 48.87,
+    "lng": 2.3245
+   }
+  }
  },
  {
   "id": "psz-militia-manifesto-1806",
@@ -2998,6 +3069,42 @@
    "coord": {
     "lat": 55.7558,
     "lng": 37.6173
+   }
+  }
+ },
+ {
+  "id": "remusat-new-year-crush-1807",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1807-01-04",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Ремюза: Париж ждёт вестей из Польши, на Новый год — давка карет",
+  "context": "4 января 1807 года, Париж. «Монитёр» и частные письма говорят о новом деле в Польше, и все в тревоге. Клер де Ремюза, статс-дама императрицы, пишет мужу, как на Новый год двор поздравлял принцесс.",
+  "excerpt": {
+   "text": "Le 1er janvier, les princesses ont reçu. Il y avait un monde énorme, des files de voitures, des reculades, un train, une confusion dont je ne sais encore comment je me suis tirée. On arrivait chez la princesse, on lui faisait une révérence à laquelle elle répondait gracieusement, et puis on se hâtait de recourir après sa voiture…",
+   "lang": "fr",
+   "speaker": "Клер де Ремюза",
+   "addressee": "муж, г-н де Ремюза, в Майнце",
+   "translation": {
+    "text": "1 января принцессы принимали. Народу была тьма, вереницы карет, их пятили назад, шум, суматоха, и я до сих пор не знаю, как оттуда выбралась. Приезжали к принцессе, делали ей реверанс, она милостиво отвечала, а потом все спешили бегом догонять свою карету…",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "remusat-lettres-1881-t2",
+   "citationDetail": "Письмо CXIII, «Paris, dimanche, 4 janvier 1807», с. 131–133; выдержка — с. 132",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
    }
   }
  },
