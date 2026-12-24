@@ -47,6 +47,7 @@ const url = `${origin}/chrono/index.html`;
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const phone = process.argv.includes('--phone');
 const size = (phone ? '390x844' : arg('--size', '1920x1080')).split('x').map(Number);
+const lessonOnly = process.argv.includes('--lesson');
 const set = arg('--set', '1'), out = arg('--out', ''), against = arg('--against', ''), profile = arg('--profile', ''), only = arg('--only', '');   // --only <words|words>: run only the paths whose name holds them (each starts where the one before left the page)   // --profile <words|words>: a CPU profile of the paths whose name holds any of them
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -95,6 +96,7 @@ const r1 = (x) => Math.round(x * 10) / 10;
 const results = {};
 /** One path: what `fn` does, timed from its start to its end. */
 const path = async (name, fn) => {
+  if (lessonOnly && !name.startsWith('lesson ')) return;   // --lesson: the lesson's paths alone (tools/smooth-lesson.mjs)
   if (only && !only.split('|').some((w) => name.includes(w))) return;
   const cdp = profile && profile.split('|').some((w) => name.includes(w)) ? await page.context().newCDPSession(page) : null;
   if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start'); }
@@ -158,6 +160,7 @@ await page.goto(url, { waitUntil: 'load' });
 await until(() => !!window.__chrono?.firstFrame);
 await settle(8000);   // the first screen's parts and the globe's relief, read after the first frame, come in
 console.log(`smoothness (set ${set}) at ${size.join('×')}${phone ? ' (phone, 3× pixels, touch)' : ''}; the browser draws in software here`);
+if (lessonOnly) await (await import('./smooth-lesson.mjs')).lessonPaths({ page, path, settle, url, phone, arg });
 /* a 1:1 scene by its address: in (its first frames), then walked, turned and flown */
 const inScene = (id) => path(`1:1 ${id}: in`, async () => {
   await page.evaluate((h) => { location.hash = '#ground-' + h; }, id);
@@ -236,6 +239,41 @@ await path('the 1:1 scene: walked and flown', async () => {
   await page.keyboard.press('KeyF'); await settle(2500); await page.keyboard.press('KeyF'); await settle(800);
 });
 await path('back to the globe again', async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+} else if (set === 'morozov') {
+  /* the Morozovs' five days (S-2, checked by U-16 for the scenes' author): each scene in — its flight from the sky and the walk
+     in — then walked, turned and flown; the days of one place one after the other; the weaver Volkov's choice on the strike's
+     fifth day; two of Ivan Morozov's pictures up close. --shots <dir>: a picture of each place as it has come in. */
+  const { mkdirSync } = await import('node:fs');
+  const shots = arg('--shots', '');
+  /* this scene's own (not the one before it, still on the screen while the next one loads), drawn, and done with its way in */
+  const arrived = (id) => page.waitForFunction((x) => window.__chrono.lesson.placeKey() === `scene:${x}`
+    && Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5 && !document.querySelector('.rm-host[data-arriving]'), id, { timeout: 900000, polling: 500 });
+  const shot = async (name) => { if (!shots) return; mkdirSync(shots, { recursive: true }); await page.screenshot({ path: join(shots, `${name}.jpg`), type: 'jpeg', quality: 82 }); };
+  const into = (id, what) => path(`1:1 ${id}: in${what}`, async () => {
+    await page.evaluate((h) => { location.hash = '#ground-' + h; }, id);
+    await arrived(id); await settle(2500);
+  });
+  await into('nikolskoe-1885', ''); await shot('nikolskoe-1885'); await walkScene('nikolskoe-1885');
+  await into('nikolskoe-1885-01-11', ' (the next day of the place)'); await shot('nikolskoe-1885-01-11'); await walkScene('nikolskoe-1885-01-11');
+  await path('Nikolskoye: Volkov’s choice', async () => {
+    /* the three steps of its quest read, as the address keeps them: the leaflet, the notice, the notebook opened */
+    await page.evaluate(() => { location.hash = '#ground-nikolskoe-1885-01-11~a=trebovaniya.1&k=listok,obyavlenie'; });
+    await page.waitForSelector('.rm-choice-b', { timeout: 120000 }); await settle(1500);
+    await shot('nikolskoe-1885-01-11-choice');
+    await page.click('.rm-choice-b'); await settle(4000);
+  });
+  await shot('nikolskoe-1885-01-11-chosen');
+  await into('mkht-1902', ''); await shot('mkht-1902'); await walkScene('mkht-1902');
+  await into('prechistenka-1919', ''); await shot('prechistenka-1919'); await walkScene('prechistenka-1919');
+  for (const [pic, where] of [['kafe', 'anfilada'], ['psyche-1', 'deni']]) {
+    await path(`Prechistenka: a picture up close (${pic}, ${where})`, async () => {
+      await page.evaluate((id) => window.__chrono.standalone?.take?.(id), pic); await settle(5000);
+    });
+    await shot(`prechistenka-1919-${pic}`);
+    await page.keyboard.press('Escape'); await settle(1500);
+  }
+  await into('prechistenka-1919-06', ' (June, the next day of the place)'); await shot('prechistenka-1919-06'); await walkScene('prechistenka-1919-06');
+  await path('back to the globe from the house', async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
 } else {
   /* set 2 (D-46): the places that came since — the revolution's 1:1 scenes, the fields of Austerlitz and Smolensk, the ground of
      Moscow and the Paris pilot, the weather (snow falling, rain), and one road through: globe → plan → ground → a 1:1 scene */

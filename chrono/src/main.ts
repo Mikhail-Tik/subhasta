@@ -27,6 +27,7 @@ import type { europe as Europe } from './ui/europe';
 import { groundSwitcher } from './ui/groundSwitcher';
 import type { PinSpec } from './globe/pins';
 import type { GroundRoute } from './data/eras';
+import type { RoomScene } from './types/sandbox';
 import { ROOM_SCENES } from './data/eras/timemachine';
 import { Latest } from './field3d/shared/latest';
 import { clipOf, doorAt, doorDistance, doorsOf, neighboursOf, type Door } from './field3d/shared/doors';
@@ -133,6 +134,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   type Standalone = (ReturnType<typeof import('./field3d/pilot').mountParis> & { kind?: undefined; address?: undefined })
     | ReturnType<typeof import('./field3d/room').mountRoom>;
   let paris: Standalone | null = null, standaloneId = '';
+  /** the 1:1 scene on the screen as its data has it (its spaces and their doors): the lesson's door by the eye (U-18) */
+  let roomData: RoomScene | null = null;
   /* the film of a battle or a town plays on the ground: one strip, the film's own (the hours and the view wait) */
   let filming = false;
   const hasGround = (id: string): boolean => grounds.some((g) => g.battleId === id);
@@ -1400,7 +1403,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   function unmountParis() {
     if (!paris) return;
     paris.dispose();
-    paris = null;
+    paris = null; roomData = null;
     standaloneId = '';
     stage.resize();
     remeasure();
@@ -1488,7 +1491,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         else {
           const stops = routes.filter((r) => r.engine === 'room').map((r) => ({ id: r.id, title: r.title, year: r.year, place: r.place ?? '' }));
           /* where one can go on from the scene: the grounds and the scenes of its year near it (field3d/shared/doors.ts) */
-          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops, neighboursOf(route, routes, placeOf)); standaloneId = id;
+          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops, neighboursOf(route, routes, placeOf)); standaloneId = id; roomData = data;
         }
         /* the scene is under its own haze now: the globe's cloud thins away over it */
         cloudOff();
@@ -1627,6 +1630,15 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const hhmmOf = (m: number): string => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}${String(Math.floor(m) % 60).padStart(2, '0')}`;
   const leaveForGlobe = (): void => { dock.close(); closeSpot(); if (paris || ground || stage.battle || pending) showGlobe(); else closeScene(); };
   const quiet = (): void => { if (lesson) setLesson(false); };   /* the projector hides the sheets: a detail that opens one lifts it */
+  function doorByEye() {
+    if (pending || paris?.kind !== 'room' || !roomData) return null;
+    const s = paris.sight, here = roomData.spaces.find((x) => x.id === s.space);
+    if (!here) return null;
+    let best: { door: (typeof here.doors)[number]; far: number } | null = null;
+    for (const door of here.doors) { const far = Math.hypot(door.at[0] - s.x, door.at[1] - s.z); if (!best || far < best.far) best = { door, far }; }
+    if (!best) return null;
+    return { here, door: best.door, far: Math.round(best.far * 10) / 10, next: roomData.spaces.find((x) => x.id === best!.door.to) };
+  }
   const lessonHost: LessonHost = {
     era, ix, routes,
     film: (t) => { leaveForGlobe(); stage.leaveFree(); stage.release(); wantPlay = false; clock.flyTo(t); dirty = true; },
@@ -1694,6 +1706,19 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     },
     hand: () => (ground && !pending && !filming ? ground.thing : null),
     showHand: (s) => (ground && !pending && !filming ? ground.showThing(s) : false),
+    /* U-18: the door by the eye in a scene, and the walk through it */
+    arriving: () => !pending && paris?.kind === 'room' && paris.arriving,
+    prepare: (p) => {
+      const route = routes.find((r) => r.id === p.id);
+      const idle = (f: () => void): void => { if (window.requestIdleCallback) window.requestIdleCallback(f, { timeout: 4000 }); else window.setTimeout(f, 1500); };
+      idle(() => {
+        if (p.what === 'scene' && route?.engine === 'room' && ROOM_SCENES[p.id]) { import('./field3d/room').catch(() => {}); ROOM_SCENES[p.id]!().catch(() => {}); }
+        else if (p.what === 'scene' && route?.engine === 'paris') import('./field3d/pilot').catch(() => {});
+        else if (p.what === 'field' || p.what === 'plan' || p.what === 'film') { import('./field3d/atlasView').catch(() => {}); ix.need(...GROUND_SHELVES).catch(() => {}); }
+      });
+    },
+    door: () => { const d = doorByEye(); return d ? { label: d.door.label, far: d.far, into: d.next?.name ?? '', inside: d.next?.kind === 'interior' && d.here.kind !== 'interior' } : null; },
+    enter: () => { const d = doorByEye(); if (!d || paris?.kind !== 'room') return false; paris.walk(d.door.at[0], d.door.at[1]); return true; },
     see: (v) => {
       if (pending) return false;
       switch (v.on) {
@@ -1711,13 +1736,13 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   /* a lesson's link, or a lesson this tab was in before a reload: its part comes in once the page has opened its own address */
   if (lessonWanted(initialHash)) void readyLessons().then((l) => l.fromAddress(initialHash).then((ok) => { if (!ok) l.resume(); }), (e: unknown) => console.error(e));
-  addEventListener('hashchange', () => { if (!lessons && location.hash.startsWith('#lesson-')) void readyLessons().then((l) => l.fromAddress(location.hash), () => {}); });
+  addEventListener('hashchange', (e) => { const h = (() => { try { return new URL(e.newURL).hash; } catch { return location.hash; } })(); if (!lessons && h.startsWith('#lesson-')) void readyLessons().then((l) => l.fromAddress(h), () => {}); });
 
   void document.fonts.ready.then(() => { stage.measureLabels(); remeasure(); dirty = true; });
   requestAnimationFrame(tick);
 
   /* for the measuring tools and for a curious console */
-  window.__chrono = { ix, clock, stage, get room() { return room; }, get standalone() { return paris; }, readyRoom, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
+  window.__chrono = { ix, clock, stage, lesson: lessonHost, get room() { return room; }, get standalone() { return paris; }, readyRoom, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
     get links() { return links; }, get pauses() { return pauses; }, get tactics() { return tactics; }, get firstFrame() { return firstFrame; }, readyLinks, readyPauses, need: ix.need,
     arcs, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m), openScene, get scene() { return sceneNow; }, sceneAt: (u: number) => { if (shot) { shot.target = u; shotAt(u); } }, get shot() { return shot ? { u: shot.u, target: shot.target } : null; } };
 }

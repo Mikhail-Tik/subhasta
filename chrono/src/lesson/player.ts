@@ -9,12 +9,12 @@
    The player never draws a place and never moves a camera: it asks the host (lesson/host.ts) to go, to hold, to show. */
 import { Attention, type Tool } from './attention';
 import type { LessonHost } from './host';
-import { goStop, showLook, stopWhen } from './host';
+import { goStop, placeOfAddress, showLook, stopWhen } from './host';
 import { lessonAct, LESSON_KEYS, type LessonAct } from './keys';
 import { plannedMinutes, readRoute, stopsWord, type LessonRoute, type StopLook } from './route';
 
 import { NOW_KEY } from './wake';
-import { readHand, readView } from './view';
+import { readHand, readView, viewsApart, type StopView } from './view';
 import { Presenter, type PresenterControl } from './presenter';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
@@ -48,6 +48,16 @@ export class LessonPlayer {
   private readonly say = el('p', 'cg-ls-say');
   private readonly looks = el('div', 'cg-ls-looks');
   private readonly note = el('details', 'cg-ls-note');
+  /* U-18: by the eye — the door one can walk through, and the way back to the stop once the eye has left it */
+  private readonly here = el('div', 'cg-ls-here');
+  private readonly doorLine = el('span', 'cg-ls-door');
+  private readonly enterB = button('cg-ls-tool cg-ls-enter', 'Войти', 'Пройти в дверь шагом, как пешком; «К остановке» вернёт сюда');
+  private readonly backB = button('cg-ls-tool cg-ls-back', '↩ К остановке', 'Вернуться туда, откуда остановка смотрит');
+  private home: StopView | null = null;   // the stop's view as it came in and held still: where «К остановке» brings the eye
+  private homeKey = '';
+  private last: StopView | null = null;
+  private readySince = 0;
+  private prepared = false;
   private readonly noteText = el('p', 'cg-ls-note-text');
   private readonly strip = el('nav', 'cg-ls-strip');
   private readonly stops = el('ol', 'cg-ls-stops');
@@ -80,6 +90,7 @@ export class LessonPlayer {
     const r = route;
     this.element.setAttribute('role', 'region');
     this.element.setAttribute('aria-label', `Урок: ${r.title}`);
+    this.element.dataset.route = r.id;
     this.note.append(el('summary', '', 'Заметки учителя'), this.noteText);
     /* on a tablet or a phone the card folds to its title, so the class sees the place (U-6); the band measures itself again */
     this.foldB.addEventListener('click', () => {
@@ -91,7 +102,11 @@ export class LessonPlayer {
     });
     this.foldB.setAttribute('aria-expanded', 'true');
     this.foldB.title = 'Свернуть карточку: больше места картине';
-    this.card.append(this.foldB, this.kick, this.title, this.say, this.looks, this.note);
+    this.here.hidden = true; this.backB.hidden = true; this.enterB.hidden = true; this.doorLine.hidden = true;
+    this.enterB.addEventListener('click', () => { this.host.enter(); });
+    this.backB.addEventListener('click', () => this.back());
+    this.here.append(this.doorLine, this.enterB, this.backB);
+    this.card.append(this.foldB, this.kick, this.title, this.say, this.looks, this.here, this.note);
 
     this.routeB.append(el('b', '', 'Урок'), el('span', '', r.title));
     this.routeB.title = 'Все остановки маршрута';
@@ -177,6 +192,7 @@ export class LessonPlayer {
     this.applied = false; this.placeKey = '';
     this.viewWant = s.view ?? '';
     this.handWant = s.hand ?? '';
+    this.home = null; this.homeKey = ''; this.last = null; this.readySince = 0; this.prepared = false;
     this.showList(false);
     this.draw();
     this.save();
@@ -258,6 +274,8 @@ export class LessonPlayer {
       tool: (t) => this.attention.is(t),
       clock: () => this.clock.textContent ?? '',
       closed: () => { this.presenter = null; this.presenting(false); },
+      away: () => !this.backB.hidden,
+      back: () => this.back(),
     };
     this.presenter = new Presenter(w, ctl);
     this.presenting(true);
@@ -285,6 +303,22 @@ export class LessonPlayer {
     if (this.viewWant && key && !this.free) { const v = readView(this.viewWant); if (!v || this.host.see(v)) this.viewWant = ''; }
     /* the thing comes after the view: its card brings the eye to it, so a view given after it would take the eye away again */
     if (this.handWant && !this.viewWant && key && !this.free) { const h = readHand(this.handWant); if (!h || this.host.showHand(h)) this.handWant = ''; }
+    /* the stop come in full — its place, the world as the teacher wants it, the recorded view and thing: read by the page's walk
+       and by the smoothness check (tools/smooth.mjs --lesson); the teacher sees it as the place itself */
+    this.element.dataset.stop = String(this.index);
+    const ready = !!key && !this.viewWant && !this.handWant && (this.applied || held === null || this.free);
+    if (!ready) this.readySince = 0; else if (!this.readySince) this.readySince = Date.now();
+    const seen = this.nearby(ready, key);
+    /* in full once the camera has come to rest too (a scene's flight in from the sky, a ground's eye to its place), or a while
+       after the place came if its camera never rests; the film's camera is the film's, and has no view of its own to wait for */
+    const full = ready && (this.free || (!this.host.arriving() && (!!this.home || !seen || Date.now() - this.readySince > 12000)));
+    this.element.dataset.ready = full ? '1' : '';
+    /* the stop in full: the next stop's place read ahead while the class is here (U-16) */
+    if (full && !this.prepared) {
+      this.prepared = true;
+      const next = this.route.stops[this.index + 1]?.at;
+      if (next?.kind === 'address') this.host.prepare(placeOfAddress(next.hash, this.host.ix, this.host.routes));
+    }
     const now = held ?? null;
     this.worldB.disabled = now === null;
     this.worldB.textContent = now === null ? 'Мир' : now ? '▶ Пустить мир' : '❚❚ Остановить мир';
@@ -294,6 +328,32 @@ export class LessonPlayer {
     this.clock.textContent = planned ? `${mmss(spent)} · ${planned}\u00a0мин` : mmss(spent);
     this.clock.title = planned ? `Идёт урока ${mmss(spent)} из ${planned} минут по плану` : `Идёт урока ${mmss(spent)}`;
     this.presenter?.tick();
+  }
+
+  /** U-18: the stop's own view, once it has come in and held still for a moment; a door by the eye and the way in; the way back
+   *  once the eye has walked or flown off, gone through a door or turned away. A place with no view of its own (a film flying)
+   *  offers neither until it has one. */
+  private nearby(ready: boolean, key: string): StopView | null {
+    const now = ready && !this.free ? this.host.view() : null;
+    if (now && !this.home && this.last && !viewsApart(this.last, now) && !this.host.arriving()) { this.home = now; this.homeKey = key; }
+    this.last = now;
+    const away = !!now && !!this.home && (key !== this.homeKey || viewsApart(this.home, now));
+    const door = ready && !this.free ? this.host.door() : null;
+    /* a house's door from out of doors: the class may go in on foot itself; a door between two rooms is the scene's own bar's */
+    const near = !!door && door.inside && door.far <= 25;   // across a street or a yard: the bakery's door from the queue
+    this.doorLine.textContent = near ? `Рядом дверь${door.into ? ` — ${door.into.toLowerCase()}` : `: «${door.label}»`}` : '';
+    this.doorLine.hidden = !near;
+    this.enterB.hidden = !near;
+    this.enterB.title = near ? `Войти самим, шагом: «${door.label}»; «К остановке» вернёт сюда` : '';
+    this.backB.hidden = !away;
+    const show = near || away;
+    if (this.here.hidden === show) { this.here.hidden = !show; this.measure(); }
+    return now;
+  }
+  /** «К остановке»: in the same place the eye flies back to the stop's view; a place left for another opens the stop again */
+  private back(): void {
+    if (this.home && this.host.placeKey() === this.homeKey && this.host.see(this.home)) return;
+    this.go(this.index, true);
   }
 
   private syncTools(): void {

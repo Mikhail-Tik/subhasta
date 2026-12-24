@@ -54,6 +54,31 @@ export function describeView(v: StopView): string {
   }
 }
 
+/** U-18: whether the eye has left a stop's view — gone into another space, walked or flown off, turned away — so that the band
+ *  offers the way back to it. A few steps or a small turn are the class looking about, not leaving. */
+export function viewsApart(a: StopView | null, b: StopView | null): boolean {
+  if (!a || !b) return false;
+  if (a.on !== b.on) return true;
+  const turned = (x: number, y: number): boolean => Math.abs(((x - y + 540) % 360) - 180) > 30;
+  switch (a.on) {
+    case 'globe': {
+      const v = a.view, w = (b as typeof a).view, rad = Math.PI / 180;
+      const km = 2 * 6371 * Math.asin(Math.sqrt(Math.sin(((w.lat - v.lat) * rad) / 2) ** 2 + Math.cos(v.lat * rad) * Math.cos(w.lat * rad) * Math.sin(((w.lng - v.lng) * rad) / 2) ** 2));
+      return km > Math.max(150, v.km * 0.3) || Math.abs(Math.log(w.km / v.km)) > Math.log(1.6) || turned(v.bearing, w.bearing);
+    }
+    case 'ground': {
+      const v = a.view, w = (b as typeof a).view;
+      if (v.mode !== w.mode) return true;
+      if (v.mode === 'orbit' && w.mode === 'orbit') return Math.hypot(v.x - w.x, v.z - w.z) > Math.max(30, v.dist * 0.25) || Math.abs(Math.log(w.dist / v.dist)) > Math.log(1.5) || turned(v.bearing, w.bearing);
+      return Math.hypot(v.x - w.x, v.z - w.z) > 2 || turned(v.bearing, w.bearing);
+    }
+    case 'room': case 'pilot': {
+      const v = a.view, w = (b as typeof a).view;
+      return v.space !== w.space || Math.hypot(v.x - w.x, v.y - w.y, v.z - w.z) > 2 || turned(v.bearing, w.bearing);
+    }
+  }
+}
+
 /* ───────── a field's thing in hand (U-7, on F-25) ───────── */
 
 /** A thing of a field or a town as a stop keeps it: its id, whether it is in the hand, whether its action is done. The same short

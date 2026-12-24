@@ -40,6 +40,11 @@ body.cg-ls-free .cg-ls{display:none}
   background:rgba(9,12,18,.55);color:var(--parchment);font:500 max(.86rem,13px)/1.1 var(--sans);cursor:pointer;transition:border-color .2s,color .2s}
 .cg-ls-look i{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;border:1px solid rgba(212,175,55,.7);font:600 .78em/1 var(--mono);font-style:normal;color:var(--gold)}
 .cg-ls-look:hover,.cg-ls-look:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.cg-ls-here{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.45rem}
+.cg-ls-door{font:400 max(.92rem,13px)/1.3 var(--sans);color:rgba(242,236,225,.78)}
+.cg-ls-enter,.cg-ls-back{border-color:rgba(212,175,55,.55)}
+.cg-ls-back{color:var(--gold)}
+.cg-ls-folded .cg-ls-door{display:none}
 .cg-ls-note{margin-top:.35rem;max-width:62rem}
 .cg-ls-note summary{cursor:pointer;list-style:none;font:500 max(.62rem,9.5px)/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,225,.5)}
 .cg-ls-note summary::-webkit-details-marker{display:none}
