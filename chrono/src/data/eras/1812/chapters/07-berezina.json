@@ -222,6 +222,11 @@
       },
       "provenance": [
         {
+          "sourceId": "prlib-day",
+          "citationDetail": "страница к 16 (28) ноября 1812 г.: 12 (24) ноября Чичагов, «переоценив силы противника», отвёл из Борисова около 30 тыс. человек",
+          "certainty": "S"
+        },
+        {
           "sourceId": "fondation-napol-on-napoleon-1460af",
           "citationDetail": "запись 22 ноября",
           "certainty": "S"
