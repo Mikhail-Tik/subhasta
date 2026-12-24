@@ -383,6 +383,56 @@
    "battleId": "smolensk"
   },
   {
+   "id": "t-smolensk-bayonet-1808",
+   "kind": "thing",
+   "label": "Вещь поля · Трёхгранный штык пехотного ружья",
+   "text": "Трёхгранный штык. С 1808 года егерям велено иметь в строю ружья с примкнутыми штыками; от трубки он длиной около 38 см.",
+   "at": {
+    "lat": 54.7784,
+    "lng": 32.061278
+   },
+   "chapterId": "smolensk",
+   "day": "1812-08-16",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-v-viskovatov-e1832d",
+    "citationDetail": "с. 258–259",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "smolensk"
+   },
+   "record": "fieldThings/smolensk-bayonet-1808",
+   "dayEnd": "1812-08-18",
+   "battleId": "smolensk"
+  },
+  {
+   "id": "t-smolensk-cossack-pike",
+   "kind": "thing",
+   "label": "Вещь поля · Казачья пика",
+   "text": "Казачья пика. По положению 1801 года о форме Донского войска пики оставлены, как прежде, «съ красными древками».",
+   "at": {
+    "lat": 54.794624,
+    "lng": 32.071434
+   },
+   "chapterId": "smolensk",
+   "day": "1812-08-16",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-v-viskovatov-122be2",
+    "citationDetail": "с. 6",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "smolensk"
+   },
+   "record": "fieldThings/smolensk-cossack-pike",
+   "dayEnd": "1812-08-18",
+   "battleId": "smolensk"
+  },
+  {
    "id": "t-smolensk-dragoon-musket-1809",
    "kind": "thing",
    "label": "Вещь поля · Драгунское ружьё образца 1809 г.",
@@ -433,6 +483,31 @@
    "battleId": "smolensk"
   },
   {
+   "id": "t-smolensk-kiver-1812",
+   "kind": "thing",
+   "label": "Вещь поля · Кивер гренадера образца 1812 г.",
+   "text": "Кивер гренадера новой формы — с 1 января 1812 года: ниже прежних, с развалом кверху и вогнутыми боками, с медной гренадой о трёх огнях.",
+   "at": {
+    "lat": 54.788581,
+    "lng": 32.053383
+   },
+   "chapterId": "smolensk",
+   "day": "1812-08-16",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-v-viskovatov-e1832d",
+    "citationDetail": "с. 218 (кивера новой формы, 1 января 1812 г.); с. 211 (гренада о трёх огнях, 14 июля 1808 г.); с. 213–214 (этишкеты, 11 июня 1809 г.); с. 216 (султан, 4 февраля 1811 г.) — сверено по снимкам листов: data/research/v91/viskovatov_kit_1812.json",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "smolensk"
+   },
+   "record": "fieldThings/smolensk-kiver-1812",
+   "dayEnd": "1812-08-18",
+   "battleId": "smolensk"
+  },
+  {
    "id": "t-smolensk-musket-1808",
    "kind": "thing",
    "label": "Вещь поля · Пехотное ружьё образца 1808 г.",
@@ -454,6 +529,31 @@
     "id": "smolensk"
    },
    "record": "fieldThings/smolensk-musket-1808",
+   "dayEnd": "1812-08-18",
+   "battleId": "smolensk"
+  },
+  {
+   "id": "t-smolensk-palash",
+   "kind": "thing",
+   "label": "Вещь поля · Драгунский палаш",
+   "text": "Палаш драгуна «прежней формы», времени Павла I. С 1802 года саблю оставили только четырём полкам Кавказской инспекции.",
+   "at": {
+    "lat": 54.794052,
+    "lng": 32.069264
+   },
+   "chapterId": "smolensk",
+   "day": "1812-08-16",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-v-viskovatov-acaa41",
+    "citationDetail": "с. 26",
+    "certainty": "S"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "smolensk"
+   },
+   "record": "fieldThings/smolensk-palash",
    "dayEnd": "1812-08-18",
    "battleId": "smolensk"
   },
@@ -1047,6 +1147,30 @@
    "battleId": "borodino"
   },
   {
+   "id": "t-borodino-kiver-1812",
+   "kind": "thing",
+   "label": "Вещь поля · Кивер гренадера образца 1812 г.",
+   "text": "Кивер новой формы — с 1 января 1812 года: ниже прежних, с развалом кверху и вогнутыми боками. Спереди — медная гренада о трёх огнях.",
+   "at": {
+    "lat": 55.511582,
+    "lng": 35.83604
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-v-viskovatov-e1832d",
+    "citationDetail": "с. 218 (кивера новой формы, 1 января 1812 г.); с. 211 (гренада о трёх огнях, 14 июля 1808 г.); с. 213–214 (этишкеты, 11 июня 1809 г.); с. 216 (султан, 4 февраля 1811 г.) — сверено по снимкам листов: data/research/v91/viskovatov_kit_1812.json",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-kiver-1812",
+   "battleId": "borodino"
+  },
+  {
    "id": "t-borodino-musket-1808",
    "kind": "thing",
    "label": "Вещь поля · Пехотное ружьё образца 1808 г.",
@@ -1095,6 +1219,30 @@
    "battleId": "borodino"
   },
   {
+   "id": "t-borodino-ranets-1808",
+   "kind": "thing",
+   "label": "Вещь поля · Ранец с манеркой образца 1808 г.",
+   "text": "Чёрный кожаный ранец на двух белёных ремнях; сверху привязана манерка — фляга для воды. С поклажей и манеркой весит 25 фунтов.",
+   "at": {
+    "lat": 55.494258,
+    "lng": 35.822786
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-v-viskovatov-e1832d",
+    "citationDetail": "с. 210–211 (ранцы четвероугольные, чёрные, кожаные, на двух лосинных ремнях; манерка сверху ранца; что иметь в ранце и его вес; 14 июля 1808 г.) — сверено по снимкам листов: data/research/v91/viskovatov_kit_1812.json",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-ranets-1808",
+   "battleId": "borodino"
+  },
+  {
    "id": "t-borodino-shot-12pdr",
    "kind": "thing",
    "label": "Вещь поля · Ядро 12-фунтовой пушки",
@@ -1140,6 +1288,30 @@
     "id": "borodino"
    },
    "record": "fieldThings/borodino-shot-6pdr",
+   "battleId": "borodino"
+  },
+  {
+   "id": "t-borodino-suma-1808",
+   "kind": "thing",
+   "label": "Вещь поля · Сума гренадера образца 1808 г.",
+   "text": "Сума из чёрной глянцевой кожи, меньше прежних. На крышке — медная гренада: о трёх огнях у гренадер, об одном — у фузелеров.",
+   "at": {
+    "lat": 55.511573,
+    "lng": 35.830938
+   },
+   "chapterId": "borodino",
+   "day": "1812-09-07",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-v-viskovatov-e1832d",
+    "citationDetail": "с. 211 (гренады на киверах и на сумах; сумы из чёрной глянцевой кожи; мерки крышки; 14 июля 1808 г.) — сверено по снимкам листов: data/research/v91/viskovatov_kit_1812.json",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "borodino"
+   },
+   "record": "fieldThings/borodino-suma-1808",
    "battleId": "borodino"
   },
   {
@@ -1589,6 +1761,31 @@
    "battleId": "moscow"
   },
   {
+   "id": "t-moscow-bearskin-guard",
+   "kind": "thing",
+   "label": "Вещь поля · Медвежья шапка гренадера Старой гвардии",
+   "text": "Медвежья шапка пешего гренадера гвардии. К параду к ней добавляют шнур и султан: красный у гренадер, красно-зелёный у егерей.",
+   "at": {
+    "lat": 55.749918,
+    "lng": 37.617299
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "jean-fran-ois-brun-fondation-75143c",
+    "citationDetail": "раздел о медвежьей шапке; «bonnet (= dit ourson)»; «Dit aussi « ourson » ou « bonnet d'oursin », il équipait à partir de la Révolution les grenadiers»; «Théoriquement en poil d'ourson, il est parfois confectionné en poils de chèvre à la fin de l'Empire»; «présence ou absence de plaque frontale, de calotte au sommet ou de visière»; раздел о медвежьей шапке; «y ajoutant seulement, pour la grande tenue, cordon et plumet»; раздел об униформе; «grenadiers (rouge)»",
+    "certainty": "S"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "moscow"
+   },
+   "record": "fieldThings/moscow-bearskin-guard",
+   "dayEnd": "1812-09-20",
+   "battleId": "moscow"
+  },
+  {
    "id": "t-moscow-fr-musket-1777",
    "kind": "thing",
    "label": "Вещь поля · Французское пехотное ружьё образца 1777 года",
@@ -1610,6 +1807,31 @@
     "id": "moscow"
    },
    "record": "fieldThings/moscow-fr-musket-1777",
+   "dayEnd": "1812-09-20",
+   "battleId": "moscow"
+  },
+  {
+   "id": "t-moscow-furs",
+   "kind": "thing",
+   "label": "Вещь поля · Меха и шубы из московских лавок",
+   "text": "Меха из московских лавок. Капитан Лабом видел, как солдаты набрасывали на плечи самые дорогие меха, женские и детские шубы.",
+   "at": {
+    "lat": 55.752866,
+    "lng": 37.624914
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "labaume-1814",
+    "citationDetail": "с. 205: «…d'autres mettaient sur leurs épaules, sans choix ni discernement, les fourrures les plus estimées: beaucoup se couvraient de pelisses de femmes et d'enfans…» — сверено по снимку страницы: data/research/v91/bourgogne_1812.json (запись B-45)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "moscow"
+   },
+   "record": "fieldThings/moscow-furs",
    "dayEnd": "1812-09-20",
    "battleId": "moscow"
   },
@@ -2303,7 +2525,7 @@
    "id": "w-batyushkov-neman-1813",
    "kind": "words",
    "label": "Отклик",
-   "text": "«Снегами погребен, угрюмый Неман спал. Равнину льдистых вод, и берег опустелый, И на берегу покинутые села Туманный месяц озарял.»",
+   "text": "«Снегами погребен, угрюмый Неман спал. Равнину льдистых вод, и берег опустелый, И на брегу покинутые села Туманный месяц озарял.»",
    "at": {
     "lat": 54.9,
     "lng": 23.9
@@ -2313,7 +2535,7 @@
    "evidence": "mentioned",
    "provenance": {
     "sourceId": "batyushkov-1955",
-    "citationDetail": "с. 187 («Переход русских войск через Неман 1 января 1813 года»); примечание: «Впервые — в «Славянине», 1830»",
+    "citationDetail": "с. 187 («Переход русских войск через Неман 1 января 1813 года»); примечание: «Впервые — в «Славянине», 1830»; под стихотворением — «[1813]»",
     "certainty": "V"
    },
    "about": {
@@ -2390,6 +2612,56 @@
     "id": "napoleon-saint-dizier-partisans-1814"
    },
    "record": "synchrony/napoleon-saint-dizier-partisans-1814"
+  },
+  {
+   "id": "t-paris-shot-12pdr",
+   "kind": "thing",
+   "label": "Вещь поля · Ядро 12-фунтовой пушки",
+   "text": "Снаряд русской батарейной пушки: 14 фунтов, заряд пороха — 4 фунта. 18 (30) марта 1814 года Ланжерон поднял на Монмартр 84 орудия.",
+   "at": {
+    "lat": 48.886622,
+    "lng": 2.341471
+   },
+   "chapterId": "paris",
+   "day": "1814-03-30",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-a-nilus-3f4082",
+    "citationDetail": "с. 16: «Таблица сравнительныхъ данныхъ Русской, Французской, Прусской, Австрійской и Англійской полевыхъ артиллерій»; с. 20 (состав батарейной роты)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "paris"
+   },
+   "record": "fieldThings/paris-shot-12pdr",
+   "dayEnd": "1814-03-31",
+   "battleId": "paris"
+  },
+  {
+   "id": "t-paris-shot-6pdr",
+   "kind": "thing",
+   "label": "Вещь поля · Ядро 6-фунтовой пушки",
+   "text": "Снаряд лёгкой 6-фунтовой пушки — 7 фунтов, заряд — 2 фунта. На Бельвильской высоте Александр I сам поставил батарею в 24 орудия.",
+   "at": {
+    "lat": 48.873656,
+    "lng": 2.397696
+   },
+   "chapterId": "paris",
+   "day": "1814-03-30",
+   "evidence": "reconstruction",
+   "provenance": {
+    "sourceId": "a-a-nilus-3f4082",
+    "citationDetail": "с. 16: «Таблица сравнительныхъ данныхъ Русской, Французской, Прусской, Австрійской и Англійской полевыхъ артиллерій»; с. 20 (состав лёгкой и конной рот)",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "battle",
+    "id": "paris"
+   },
+   "record": "fieldThings/paris-shot-6pdr",
+   "dayEnd": "1814-03-31",
+   "battleId": "paris"
   },
   {
    "id": "w-md-paris-19-march-1814",
