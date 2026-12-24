@@ -24,7 +24,7 @@ export const NECK = 1.25;
 const BEHIND = 2, TURNING = 0.7;
 
 const smooth = (x: number): number => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
-const still = (f: Figure): boolean => !f.path?.length && (f.pose === 'stand' || f.pose === 'sit' || f.pose === 'talk');
+const still = (f: Figure): boolean => !f.path?.length && !f.part && (f.pose === 'stand' || f.pose === 'sit' || f.pose === 'talk');
 
 interface Sight { yaw: number; pitch: number; far: number }
 /** how `a` sees the face of `b`; `low` — how far one who sits is let down */

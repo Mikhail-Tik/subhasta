@@ -4,6 +4,7 @@
 
 import type { GroundRoute } from '../index';
 import type { RoomScene } from '../../../types/sandbox';
+import { withStories, type Tales } from '../../../core/stories';
 import { withDoings, type DoingRow } from '../../../core/doings';
 
 const FILES: Readonly<Record<string, () => Promise<RoomScene>>> = {
@@ -51,14 +52,15 @@ const FILES: Readonly<Record<string, () => Promise<RoomScene>>> = {
 };
 /** The scenes with their people at the doings the research records give them (BOARD R-13, H-2): read with the scene, once. */
 export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = Object.fromEntries(Object.entries(FILES).map(([id, load]) => [id, async () => {
-  const [scene, rows] = await Promise.all([load(), import('../../doings/people.generated.json')]);
-  return busy(id, scene, (rows.default as unknown as Record<string, DoingRow[]>)[id]);
+  const [scene, rows, tales] = await Promise.all([load(), import('../../doings/people.generated.json'), id.endsWith('-1812') ? import('../../stories/war-1812') : undefined]);
+  return busy(id, scene, (rows.default as unknown as Record<string, DoingRow[]>)[id], tales?.STORIES[id]);
 }]));
 const seen = new Map<string, RoomScene>();
-function busy(id: string, scene: RoomScene, rows: DoingRow[] | undefined): RoomScene {
+/* H-25: and the small stories that some of them play (core/stories.ts) */
+function busy(id: string, scene: RoomScene, rows: DoingRow[] | undefined, tales: Tales | undefined): RoomScene {
   const had = seen.get(id);
   if (had) return had;
-  const out = withDoings(scene, rows);
+  const out = withStories(withDoings(scene, rows), tales);
   seen.set(id, out);
   return out;
 }

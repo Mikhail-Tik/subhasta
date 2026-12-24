@@ -247,6 +247,19 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
       if (d.at && (d.at[0] < x0 - 4 || d.at[0] > x1 + 4 || d.at[1] < z0 - 4 || d.at[1] > z1 + 4)) err(where, 'занят тем, что вне пространства');
     });
   }
+  /* 2.29: the parts of the small stories: one story, one round and one telling for all its people; the beats in order, their doings and points there */
+  const told = new Map<string, { round: number; text: string }>();
+  for (const f of people) if (f.part) {
+    const where = `people.${f.id}.part`, p = f.part, b = scene.spaces.find((s) => s.id === f.space)?.bounds, had = told.get(p.story);
+    if (!had) told.set(p.story, { round: p.round, text: p.tells.text }); else if (had.round !== p.round || had.text !== p.tells.text) err(where, 'у сценки один круг и один рассказ на всех');
+    if (!p.tells.text.trim() || !p.tells.provenance.length) err(where, 'сценка без рассказа или источника');
+    if (!p.beats.length || p.beats[0]!.t !== 0) err(where, 'первый шаг начинается в ноль');
+    p.beats.forEach((q, n) => {
+      if (n && q.t <= p.beats[n - 1]!.t || q.t >= p.round) err(where, `шаг ${n + 1} не по порядку`);
+      if (q.does !== undefined && !f.does?.[q.does]) err(where, `у шага ${n + 1} нет занятия ${q.does}`);
+      if (b) for (const [x, z] of q.by ?? []) if (x < b[0] - 2 || x > b[1] + 2 || z < b[2] - 2 || z > b[3] + 2) err(where, `шаг ${n + 1} вне пространства`);
+    });
+  }
   for (const k of scene.skyline ?? []) {
     if (!(k.bearing >= 0 && k.bearing < 360) || k.distanceKm <= 0 || k.heightM <= 0 || k.spread <= 0) err(`skyline.${k.label}`, 'азимут 0–360°, расстояние, высота и ширина больше нуля');
   }
