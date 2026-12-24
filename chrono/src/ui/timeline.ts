@@ -23,8 +23,13 @@ export class Timeline {
   private names: HTMLElement | null = null;
   private readonly labels: { full: string; short: string; long: string; year: string }[] = [];
   private fitW = -1; private fitCh = -2; private oneYear = false;
+  /** the names' widths as laid out, by their font and text: measured once, not again at every change of chapter (each measure
+   *  lays the page out again, ≈ 45 ms a change on the plan's way down, D-46); forgotten when a font comes in or changes */
+  private readonly widths = new Map<string, number>(); private fontKey = '';
 
   constructor(host: HTMLElement, private readonly ix: EraIndex, private readonly act: TimelineActions) {
+    /* a font that comes in after a measure changes the names' widths: measured again, and laid out again at the next frame */
+    globalThis.document?.fonts?.addEventListener?.('loadingdone', () => { this.widths.clear(); this.fitW = -1; });
     this.play.type = 'button'; this.play.className = 'cg-play'; this.play.append(document.createElement('i'));
     this.play.addEventListener('click', () => { act.touched(); act.toggle(); });
 
@@ -146,9 +151,18 @@ export class Timeline {
     this.fitW = W; this.fitCh = this.chapter;
     const GAP = 14;
     const probe = document.createElement('b'); probe.className = 'cg-span-probe'; host.append(probe);
-    const width = (t: string): number => { probe.textContent = t; return probe.getBoundingClientRect().width; };
     const sprobe = document.createElement('small'); sprobe.className = 'cg-span-probe'; host.append(sprobe);
-    const swidth = (t: string): number => { sprobe.textContent = t; return sprobe.getBoundingClientRect().width; };
+    const fk = `${getComputedStyle(probe).font}|${getComputedStyle(sprobe).font}`;
+    if (fk !== this.fontKey) { this.widths.clear(); this.fontKey = fk; }
+    const measure = (el: HTMLElement, k: string, t: string): number => {
+      const key = k + t, have = this.widths.get(key);
+      if (have !== undefined) return have;
+      el.textContent = t;
+      const w = el.getBoundingClientRect().width;
+      this.widths.set(key, w);
+      return w;
+    };
+    const width = (t: string): number => measure(probe, 'b|', t), swidth = (t: string): number => measure(sprobe, 's|', t);
     const n = this.spans.length;
     const x = this.ix.chapters.map((c) => c.timelineStart * W);
     const pick: (string | null)[] = new Array(n).fill(null);
