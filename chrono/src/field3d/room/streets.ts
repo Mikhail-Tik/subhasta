@@ -535,9 +535,7 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   portal: portalGeometry, 'stage-curtain': curtainGeometry, 'theatre-seat': seatGeometry, floodlight: floodlightGeometry, 'hall-lamp': hallLampGeometry,
   /* 2.20: a collector's hall (gallery.ts) */
   'bronze-garland': bronzeGarland, 'bronze-apples': bronzeApples, 'bronze-still': bronzeStill, 'bronze-raised': bronzeRaised, piano: pianoGeometry, chair: chairGeometry, caryatid: caryatidGeometry, 'vase-denis': denisVaseGeometry,
-<<<<<<< HEAD
   'orchard-paper': orchardPaperGeometry, 'ivy-column': ivyColumnGeometry, 'lace-chair': laceChairGeometry, 'candle-ring': candleRingGeometry, 'curtain-open': curtainOpenGeometry, 'nursery-window': nurseryWindowGeometry,
-=======
   /* 2.21: the furniture of a town house of 1900–1918 and a board fence (furniture.ts) */
   'armchair-silk': F.armchairSilkGeometry, 'sofa-silk': F.sofaSilkGeometry, 'armchair-modern': F.armchairModernGeometry, 'chair-cane': F.chairCaneGeometry,
   'armchair-cane': F.armchairCaneGeometry, 'chair-birch': F.chairBirchGeometry, 'chair-cretonne': F.chairCretonneGeometry, 'armchair-cretonne': F.armchairCretonneGeometry, 'armchair-covered': F.armchairCoveredGeometry,
@@ -549,7 +547,6 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
   'dressing-table': F.dressingTableGeometry, washstand: F.washstandGeometry, 'flower-stand': F.flowerStandGeometry, wheelchair: F.wheelchairGeometry,
   trumeau: F.trumeauGeometry, fireplace: F.fireplaceGeometry, 'piano-covered': F.pianoCoveredGeometry, 'plank-fence': F.plankFenceGeometry,
   'painting-wood': F.paintingWoodGeometry, 'painting-wood-black': F.paintingWoodBlackGeometry, 'painting-varnish': F.paintingVarnishGeometry,
->>>>>>> origin/main
 };
 /** lamps whose light does not waver: electric bulbs, a flame behind its chimney */
 const steady = (k: Clutter) => k === 'chandelier' || k === 'wall-lamp' || k === 'floodlight' || k === 'hall-lamp';
