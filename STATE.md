@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v265 · 2026-12-24** · «Финляндия» × Москва (N-123): Государственный совет 6 июля 1808 о грузинских царевичах Юлоне и Парнаозе, которые «не зная доселе российского языка» не могут обойтись без своих людей; совет 1 февраля 1809 о жалобе Грошева на пытку в Басманной части; Сергей Глинка: «Русский вестник» в Английском клубе и «живая летопись земли Русской» (Записки, 1895). Поправка к N-118: страницы Вигеля о Тобольске и Перми — во второй части записок (М., 1892). Код 6f58653d, сборка 11fb3ef6.
 - **v264 (24 Dec 2026): ChronoGlobe — a room of the Petrovsky palace while Moscow burns** (schema 2.30, additive; board H-26, H-8; lane «Дух времени», Claude; code `33c8fece`, docs `3727f3f2`). The visitor goes up the porch into the blue drawing room
   with three windows on the burning city; the palace has its red brick, white stone and jug pillars; the soldiers' fires eat the furniture of Moscow (Ségur). Nine more small stories at Petrovsky and Maloyaroslavets, a bandage for the
   wounded, a gunner's charge. People now stand on the floor of the space they are in (`onTheirFloors`), which also puts the gardeners of the Belvedere on the ground. Nothing removed. Checks: tsc, vitest, pack, walk.
