@@ -13,6 +13,10 @@
      приказалъ сдѣлать сигнальный выстрѣлъ» (там же, с. 523). The measures of the gun and its carriage: the type, ours.
    - pokl-musket: the infantry musket of 1777 lying on its left side, lock up: 1,52 m, the barrel 1,14 m, iron bands, a white sling;
      (1) the socket bayonet fixed, 1,92 m in all (Musée de l'Armée, Inv. M 459, as the 1812 cartridge records it).
+   - pokl-musket-stand (B-56): the same musket stood on its butt, leant 16° into a stack of three; (1) the bayonet fixed.
+   - pokl-faisceaux (B-56): a row of three stacks of muskets, three to a stack, the middle one short of the musket one takes up. On
+     a halt the army stood its muskets «en faisceaux» (Labaume, 1814, p. 132; Ségur, t. II, p. 403); how they were locked (here: crossed
+     at the upper band, the bayonets in their scabbards), the spacing and the place on the hill are ours.
    - pokl-bearskin: the fur cap of a grenadier of the Imperial Guard standing on its rim, the red plume at its left side (J.-F. Brun,
      as recorded); no front plate (Brun: plate, crown patch and peak vary).
    - pokl-sketchbook: an officer's sketchbook bound in marbled boards; (1) open on a pencil sketch of the town's skyline from a hill:
@@ -79,6 +83,47 @@ function wheel(k: Kit, x: number, y: number, z: number, r: number) {
     const a = (i / 12) * Math.PI * 2;
     k.rod([x + 0.07 * Math.cos(a), y + 0.07 * Math.sin(a), z], [x + (r - 0.07) * Math.cos(a), y + (r - 0.07) * Math.sin(a), z], 0.032, WALNUT);
   }
+}
+
+/** B-56: the musket of 1777 lying along +x on its left side, lock up, its butt plate at x −0,76; with `bayonet` the socket bayonet
+ *  fixed (1,92 m in all), else (`scabbard`) the bayonet in its scabbard laid beside it. Shared by the lying and the standing musket. */
+function musketBody(k: Kit, bayonet: boolean, scabbard: boolean): void {
+  const T = 0.044, mid = T / 2;
+  const p = new THREE.Shape();
+  const prof: [number, number][] = [[-0.76, 0.0], [-0.46, 0.03], [-0.32, 0.012], [0.66, 0.01], [0.66, 0.032], [-0.19, 0.042], [-0.34, 0.062], [-0.46, 0.07], [-0.76, 0.14]];
+  p.moveTo(prof[0]![0], prof[0]![1]);
+  for (const [x, z] of prof.slice(1)) p.lineTo(x, z);
+  p.lineTo(prof[0]![0], prof[0]![1]);
+  k.put(new THREE.ExtrudeGeometry(p, { depth: T - 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }).rotateX(Math.PI / 2), WALNUT, [0, T - 0.004, 0]);
+  /* the barrel, 1,14 m; three iron bands; the ramrod; the butt plate */
+  k.stick([-0.38, mid, 0.004], [0.76, mid, 0.004], 0.0158, 0.0125, STEEL, 14);
+  for (const x of [0.06, 0.36, 0.64]) k.box(0.018, T + 0.008, 0.046, STEEL_DARK, [x, mid, 0.016]);
+  k.stick([-0.22, mid, 0.026], [0.75, mid, 0.02], 0.0042, 0.0042, STEEL_DARK, 6);
+  k.box(0.006, T + 0.004, 0.142, STEEL_DARK, [-0.763, mid, 0.069]);
+  /* the lock facing up: plate, cock, frizzen; the guard and trigger; the white sling */
+  k.box(0.16, 0.005, 0.032, STEEL_DARK, [-0.38, T + 0.002, 0.022]);
+  k.box(0.014, 0.034, 0.012, STEEL_DARK, [-0.43, T + 0.018, 0.012], [0, 0, 0.5]);
+  k.box(0.022, 0.028, 0.008, STEEL, [-0.355, T + 0.016, 0.004]);
+  k.arc(0.036, 0.0032, STEEL_DARK, [-0.31, mid, 0.06], [Math.PI / 2, 0, 0], Math.PI, 5, 14);
+  k.rod([0.36, mid, 0.04], [-0.1, mid, 0.108], 0.009, BUFF).rod([-0.1, mid, 0.108], [-0.58, mid, 0.1], 0.009, BUFF);
+  if (bayonet) {
+    /* the socket bayonet: 1,92 m with it */
+    k.cyl(0.0175, 0.0175, 0.075, STEEL, [0.745, mid, 0.004], [0, 0, Math.PI / 2], 12);
+    k.rod([0.78, mid, 0.004], [0.8, mid, -0.03], 0.008, STEEL);
+    k.stick([0.8, mid, -0.03], [1.16, mid, -0.03], 0.0125, 0.0008, STEEL, 3);
+  } else if (scabbard) {
+    k.stick([0.05, 0.012, 0.19], [0.47, 0.012, 0.19], 0.014, 0.008, LEATHER, 6);
+    k.cyl(0.0175, 0.0175, 0.07, STEEL, [0.015, 0.018, 0.19], [0, 0, Math.PI / 2], 12);
+  }
+
+}
+
+/* B-56: a musket stood on its butt and leant 16° from the upright towards +x (the butt's lowest point at the origin): it
+   crosses the axis 0,38 m on at 1,32 m, where the three of a stack meet; its muzzle stands 1,48 m high, its bayonet's point 1,86 m */
+const LEAN = (16 * Math.PI) / 180, STACK_R = 0.38;
+function standingMusket(k: Kit, at: [number, number, number], yaw: number, bayonet: boolean): void {
+  const up = Math.PI / 2 - LEAN, lift = 0.77 * Math.sin(up) + 0.004 * Math.cos(up), back = 0.77 * Math.cos(up) - 0.004 * Math.sin(up);
+  k.group((o) => o.group((m) => musketBody(m, bayonet, false), [back, lift, 0], [0, 0, up]), at, [0, yaw, 0]);
 }
 
 export const SHAPES_POKLONNAYA: Record<string, Shape> = {
@@ -180,32 +225,28 @@ export const SHAPES_POKLONNAYA: Record<string, Shape> = {
 
   /** the musket of 1777 lying on its left side, lock up; (1) the bayonet fixed */
   'pokl-musket': (s) => {
-    const k = new Kit(), T = 0.044, mid = T / 2;
-    const p = new THREE.Shape();
-    const prof: [number, number][] = [[-0.76, 0.0], [-0.46, 0.03], [-0.32, 0.012], [0.66, 0.01], [0.66, 0.032], [-0.19, 0.042], [-0.34, 0.062], [-0.46, 0.07], [-0.76, 0.14]];
-    p.moveTo(prof[0]![0], prof[0]![1]);
-    for (const [x, z] of prof.slice(1)) p.lineTo(x, z);
-    p.lineTo(prof[0]![0], prof[0]![1]);
-    k.put(new THREE.ExtrudeGeometry(p, { depth: T - 0.008, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }).rotateX(Math.PI / 2), WALNUT, [0, T - 0.004, 0]);
-    /* the barrel, 1,14 m; three iron bands; the ramrod; the butt plate */
-    k.stick([-0.38, mid, 0.004], [0.76, mid, 0.004], 0.0158, 0.0125, STEEL, 14);
-    for (const x of [0.06, 0.36, 0.64]) k.box(0.018, T + 0.008, 0.046, STEEL_DARK, [x, mid, 0.016]);
-    k.stick([-0.22, mid, 0.026], [0.75, mid, 0.02], 0.0042, 0.0042, STEEL_DARK, 6);
-    k.box(0.006, T + 0.004, 0.142, STEEL_DARK, [-0.763, mid, 0.069]);
-    /* the lock facing up: plate, cock, frizzen; the guard and trigger; the white sling */
-    k.box(0.16, 0.005, 0.032, STEEL_DARK, [-0.38, T + 0.002, 0.022]);
-    k.box(0.014, 0.034, 0.012, STEEL_DARK, [-0.43, T + 0.018, 0.012], [0, 0, 0.5]);
-    k.box(0.022, 0.028, 0.008, STEEL, [-0.355, T + 0.016, 0.004]);
-    k.arc(0.036, 0.0032, STEEL_DARK, [-0.31, mid, 0.06], [Math.PI / 2, 0, 0], Math.PI, 5, 14);
-    k.rod([0.36, mid, 0.04], [-0.1, mid, 0.108], 0.009, BUFF).rod([-0.1, mid, 0.108], [-0.58, mid, 0.1], 0.009, BUFF);
-    if (s) {
-      /* the socket bayonet: 1,92 m with it */
-      k.cyl(0.0175, 0.0175, 0.075, STEEL, [0.745, mid, 0.004], [0, 0, Math.PI / 2], 12);
-      k.rod([0.78, mid, 0.004], [0.8, mid, -0.03], 0.008, STEEL);
-      k.stick([0.8, mid, -0.03], [1.16, mid, -0.03], 0.0125, 0.0008, STEEL, 3);
-    } else {
-      k.stick([0.05, 0.012, 0.19], [0.47, 0.012, 0.19], 0.014, 0.008, LEATHER, 6);
-      k.cyl(0.0175, 0.0175, 0.07, STEEL, [0.015, 0.018, 0.19], [0, 0, Math.PI / 2], 12);
+    const k = new Kit();
+    musketBody(k, !!s, !s);
+    return k.done();
+  },
+
+  /** B-56: the same musket stood in a stack, leant towards the stack's middle (−x of its foot… its own +x); (1) the bayonet fixed */
+  'pokl-musket-stand': (s) => {
+    const k = new Kit();
+    standingMusket(k, [0, 0, 0], 0, !!s);
+    return k.done();
+  },
+
+  /** B-56: a row of muskets stacked in threes along z: the middle stack (at the origin) lacks the one that stands at −x of it (the
+   *  musket one takes up, 'pokl-musket-stand'), the stacks 1 m on either side are whole; the bayonets in their scabbards */
+  'pokl-faisceaux': () => {
+    const k = new Kit();
+    for (const [cz, slots] of [[-1.0, [0, 1, 2]], [0, [1, 2]], [1.0, [0, 1, 2]]] as const) {
+      for (const i of slots) {
+        const a = (i * 2 * Math.PI) / 3 + (cz === 0 ? 0 : 0.35 * Math.sign(cz));
+        /* the foot STACK_R out from the stack's middle, opposite the way it leans: a turn a about y sends +x to (cos a, −sin a) */
+        standingMusket(k, [-STACK_R * Math.cos(a), 0, cz + STACK_R * Math.sin(a)], a, false);
+      }
     }
     return k.done();
   },
@@ -411,6 +452,6 @@ export const SHAPES_POKLONNAYA: Record<string, Shape> = {
 };
 
 export const FEEL_POKLONNAYA: Record<string, Feel> = {
-  'pokl-spyglass': 'metal', 'pokl-plan': 'paper', 'pokl-gun': 'metal', 'pokl-musket': 'wood', 'pokl-bearskin': 'cloth',
+  'pokl-spyglass': 'metal', 'pokl-plan': 'paper', 'pokl-gun': 'metal', 'pokl-musket': 'wood', 'pokl-musket-stand': 'wood', 'pokl-faisceaux': 'wood', 'pokl-bearskin': 'cloth',
   'pokl-sketchbook': 'paper', 'pokl-watch': 'metal', 'pokl-drum': 'wood', 'pokl-pack': 'cloth', 'pokl-spade': 'metal', 'pokl-gabion': 'wood',
 };
