@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 343,
-  "open": 343,
+  "pictures": 345,
+  "open": 345,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 203
+  "original_at_least_2000px": 205
  },
  "pictures": [
   {
@@ -1208,6 +1208,26 @@
    "status": "open"
   },
   {
+   "key": "brown-224498-colonne-grande-armee-vendome-1810",
+   "file": "data/research/v35/pictures/brown-224498-colonne-grande-armee-vendome-1810.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-vendome-statue-ropes-1814"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:224498/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:224498/full/full/0/default.jpg",
+   "title": "Colonne de la Gde. Armée, Coté de la Rüe St. Honoré",
+   "author": "Toussaint, Claude-Jacques, active 1810-1840 (artist); Le Beau, Pierre Adrien, 1748-1804 (engraver); Jean, Auguste, 1797-1832 (publisher)",
+   "w0": 1935,
+   "h0": 3000,
+   "use": "website",
+   "w": 1032,
+   "h": 1600,
+   "kb": 291,
+   "status": "open"
+  },
+  {
    "key": "brown-224698-napoleon-return-elba-vernet",
    "file": "data/research/v35/pictures/brown-224698-napoleon-return-elba-vernet.jpg",
    "used": [
@@ -1343,6 +1363,26 @@
    "w": 2000,
    "h": 1662,
    "kb": 819,
+   "status": "open"
+  },
+  {
+   "key": "brown-226549-konigl-schwedisches-militar-1808",
+   "file": "data/research/v35/pictures/brown-226549-konigl-schwedisches-militar-1808.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-kronstedt-barclay-umea-1809"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226549/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:226549/full/full/0/default.jpg",
+   "title": "Königl. Schwedisches Militär",
+   "year": 1808,
+   "w0": 3000,
+   "h0": 2272,
+   "use": "website",
+   "w": 1600,
+   "h": 1212,
+   "kb": 406,
    "status": "open"
   },
   {

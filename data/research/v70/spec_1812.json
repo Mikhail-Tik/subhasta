@@ -4644,5 +4644,35 @@
   "date": "1805",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "A Russian sheet of 1805 printed from Kutuzov's report: its text names the battalions of the 6th Jäger and Pskov musketeer regiments under Prince Dolgorukov that took Wischau, the action Alexander I watched."
+ },
+ {
+  "key": "brown-224498-colonne-grande-armee-vendome-1810",
+  "src": "brown:bdr:224498",
+  "for": [
+   "frame-vendome-statue-ropes-1814"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "«Colonne de la Gde. Armée, côté de la rue St. Honoré»: the Vendôme column with Napoleon's statue on top, hand-coloured print after a drawing by C.-J. Toussaint",
+   "ru": "«Колонна Великой армии со стороны улицы Сент-Оноре»: Вандомская колонна со статуей Наполеона наверху, раскрашенная гравюра по рисунку К.-Ж. Туссена"
+  },
+  "date": "1810",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The column and the statue as they stood when, on 31 March 1814, royalists tied ropes to the statue's neck and a Semyonovsky guard sent by Alexander I made the crowd disperse (Bogdanovich, Alexander, t. 4, p. 510)."
+ },
+ {
+  "key": "brown-226549-konigl-schwedisches-militar-1808",
+  "src": "brown:bdr:226549",
+  "for": [
+   "frame-kronstedt-barclay-umea-1809"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "«Königl. Schwedisches Militär»: a Swedish jäger, infantryman and cavalryman, hand-coloured print, 1808",
+   "ru": "«Королевские шведские войска»: егерь, пехотинец и кавалерист, раскрашенный лист 1808 года"
+  },
+  "date": "1808",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "Swedish soldiers of the year before the scene: Count Cronstedt had barely 1,000 such men at Umeå when Barclay came over the ice (Mikhailovsky-Danilevsky, 1841, p. 402)."
  }
 ]
