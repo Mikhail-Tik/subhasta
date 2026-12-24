@@ -673,7 +673,8 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   if (has('shawl')) add(of(STUFF.wool, put(mantle((a) => 1.1 - 0.17 * Math.max(0, Math.sin(a)) - 0.05 * Math.max(0, -Math.sin(a)), -Math.PI / 2 + 0.1, Math.PI * 1.5 - 0.1, 0.05, seed)), FOLD.cloak), accent, ROOT, 'mantle');
   /* the garment's own neck, where no collar covers it */
   if (!has('collar') && !has('cravat') && d.hat !== 'hood' && !fig.dress.includes('1812') && !fig.dress.startsWith('fr-') && !fig.dress.startsWith('roman')) add(put(neckband(1.436, fig.dress.startsWith('greatcoat') || fig.dress.startsWith('kaftan') ? 0.04 : 0.018, woman ? 0.052 : 0.0575, 0.004)), coat, ROOT);
-  if (has('collar')) add(put(neckband(1.438, 0.032, 0.056)), woman || accent === LIGHT ? 0xeeeae2 : LIGHT, ROOT);
+  /* under a kerchief the white edge lies low and close, or it would come through the cloth as the head turns */
+  if (has('collar')) add(put(d.hat === 'kerchief' ? neckband(1.424, 0.022, 0.05) : neckband(1.438, 0.032, 0.056)), woman || accent === LIGHT ? 0xeeeae2 : LIGHT, ROOT);
   if (has('cravat') && fig.dress === 'suit-1917') {
     /* H-21: with the jacket of about 1900–1925 a white starched collar and a dark tie, long or a bow, not the white neckcloth of the grandfathers */
     const tie = [0x1b1b22, 0x3a2024, 0x22303e, 0x2c2c2c, 0x46382a, 0x26382e][Math.floor(h(fig, 48) * 6)]!;
