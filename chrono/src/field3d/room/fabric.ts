@@ -187,17 +187,113 @@ function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
   return shape;
 }
 
-/** The geometry of one primitive in the scene: its shape turned about y and moved to its place, with UVs in metres, the vertex
- *  colour and the glow. */
-export function partGeometry(part: FabricPart): THREE.BufferGeometry {
-  const shape = shapeOf(part), n = shape.pos.length / 3, h = part.size[1];
-  const a = ((part.turn ?? 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), [ox, oy, oz] = part.at;
-  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3);
-  for (let i = 0; i < n * 3; i += 3) {
-    const x = shape.pos[i]!, z = shape.pos[i + 2]!, nx = shape.nor[i]!, nz = shape.nor[i + 2]!;
-    pos[i] = ox + c * x + s * z; pos[i + 1] = oy + shape.pos[i + 1]!; pos[i + 2] = oz - s * x + c * z;
-    nor[i] = c * nx + s * nz; nor[i + 1] = shape.nor[i + 1]!; nor[i + 2] = -s * nx + c * nz;
+/* R-17: hidden faces. Two boxes laid against each other — the courses of a wall, a wall run up to the face of another, a lintel on its
+   jambs — each keep the face they touch with. Those faces lie at the very depth of the wall's own face along the seam, and the depth
+   test cannot tell them apart there: some of their pixels come out in front, a dotted hairline in their own light down every seam
+   (the stripes over the doors of the Ipatiev house, R-16). A face of a plain, unturned, opaque box that another such box covers face
+   to face is not drawn; where it is covered only in part, only the rest of it is drawn, cut in rectangles. Nothing that can be seen
+   is taken away: only what lies inside the masonry. */
+type Rect = [number, number, number, number];
+/** a face of an axis-aligned box: the axis of its normal (0 x, 1 y, 2 z), its side, the plane's coordinate, and its rectangle in
+ *  the other two axes (in the order of the axes: x faces are (y, z), y faces (x, z), z faces (x, y)) */
+interface Face { axis: 0 | 1 | 2; side: 1 | -1; at: number; rect: Rect; part: number }
+const SEE_THROUGH: ReadonlySet<Material> = new Set(['glass', 'water', 'ice']);
+const plainBox = (p: FabricPart): boolean => {
+  const pc = p as Piece;
+  return p.kind === 'box' && !p.dress && !((p.turn ?? 0) % 360) && !pc.roll && !pc.pitch && !SEE_THROUGH.has(p.material) && !isLand(p) && p.size.every((v) => v > 0);
+};
+const facesOf = (p: FabricPart, i: number): Face[] => {
+  const [w, h, d] = p.size, [x, y, z] = p.at, X: [number, number] = [x - w / 2, x + w / 2], Y: [number, number] = [y, y + h], Z: [number, number] = [z - d / 2, z + d / 2];
+  return [
+    { axis: 0, side: -1, at: X[0], rect: [Y[0], Y[1], Z[0], Z[1]], part: i }, { axis: 0, side: 1, at: X[1], rect: [Y[0], Y[1], Z[0], Z[1]], part: i },
+    { axis: 1, side: -1, at: Y[0], rect: [X[0], X[1], Z[0], Z[1]], part: i }, { axis: 1, side: 1, at: Y[1], rect: [X[0], X[1], Z[0], Z[1]], part: i },
+    { axis: 2, side: -1, at: Z[0], rect: [X[0], X[1], Y[0], Y[1]], part: i }, { axis: 2, side: 1, at: Z[1], rect: [X[0], X[1], Y[0], Y[1]], part: i },
+  ];
+};
+const EPS = 1e-4;
+/** what is left of a rectangle when the rectangles over it are taken out, as rectangles (a grid on their edges, merged along rows) */
+function uncovered(r: Rect, over: Rect[]): Rect[] {
+  const us = [...new Set([r[0], r[1], ...over.flatMap((o) => [o[0], o[1]]).filter((u) => u > r[0] + EPS && u < r[1] - EPS)])].sort((a, b) => a - b);
+  const vs = [...new Set([r[2], r[3], ...over.flatMap((o) => [o[2], o[3]]).filter((v) => v > r[2] + EPS && v < r[3] - EPS)])].sort((a, b) => a - b);
+  const out: Rect[] = [];
+  for (let j = 0; j + 1 < vs.length; j++) {
+    const vm = (vs[j]! + vs[j + 1]!) / 2;
+    let run: Rect | null = null;
+    for (let i = 0; i + 1 < us.length; i++) {
+      const um = (us[i]! + us[i + 1]!) / 2, hid = over.some((o) => um > o[0] && um < o[1] && vm > o[2] && vm < o[3]);
+      if (hid) { if (run) { out.push(run); run = null; } continue; }
+      if (run) run[1] = us[i + 1]!; else run = [us[i]!, us[i + 1]!, vs[j]!, vs[j + 1]!];
+    }
+    if (run) out.push(run);
   }
+  return out;
+}
+/** For each plain box with a face hidden in whole or in part: the rectangles of its faces left to draw, face by face (six lists). */
+export function hiddenFaces(parts: readonly FabricPart[]): Map<number, Rect[][]> {
+  const planes = new Map<string, Face[]>();
+  parts.forEach((p, i) => {
+    if (!plainBox(p)) return;
+    for (const f of facesOf(p, i)) { const key = `${f.axis}|${Math.round(f.at / EPS)}`; const l = planes.get(key) ?? []; l.push(f); planes.set(key, l); }
+  });
+  const out = new Map<number, Rect[][]>();
+  for (const list of planes.values()) {
+    if (list.length < 2) continue;
+    for (const f of list) {
+      const over: Rect[] = [];
+      for (const g of list) {
+        if (g.side === f.side || g.part === f.part || Math.abs(g.at - f.at) > EPS) continue;
+        const o: Rect = [Math.max(f.rect[0], g.rect[0]), Math.min(f.rect[1], g.rect[1]), Math.max(f.rect[2], g.rect[2]), Math.min(f.rect[3], g.rect[3])];
+        if (o[1] - o[0] > EPS && o[3] - o[2] > EPS) over.push(o);
+      }
+      if (!over.length) continue;
+      const faces = out.get(f.part) ?? facesOf(parts[f.part]!, f.part).map((e) => [e.rect]);
+      faces[f.axis * 2 + (f.side > 0 ? 1 : 0)] = uncovered(f.rect, over);
+      out.set(f.part, faces);
+    }
+  }
+  return out;
+}
+/** the triangles of a box's faces cut to the rectangles left of them (world positions, outward normals, counter-clockwise outside) */
+function cutBox(part: FabricPart, faces: Rect[][]): { pos: Float32Array; nor: Float32Array } {
+  const pos: number[] = [], nor: number[] = [];
+  const [w, , d] = part.size, [x, y, z] = part.at, h = part.size[1];
+  const at = [[x - w / 2, x + w / 2], [y, y + h], [z - d / 2, z + d / 2]] as const;
+  faces.forEach((rects, k) => {
+    const axis = Math.floor(k / 2) as 0 | 1 | 2, side = k % 2 ? 1 : -1, c = at[axis][side > 0 ? 1 : 0];
+    /* the face's two other axes, in the order the rectangle gives them */
+    const [ua, va] = axis === 0 ? [1, 2] : axis === 1 ? [0, 2] : [0, 1];
+    const n = [0, 0, 0]; n[axis] = side;
+    for (const [u0, u1, v0, v1] of rects) {
+      const corner = (u: number, v: number) => { const q = [0, 0, 0]; q[axis] = c; q[ua] = u; q[va] = v; return q; };
+      let quad = [corner(u0, v0), corner(u1, v0), corner(u1, v1), corner(u0, v1)];
+      /* wind it to face its normal: (b − a) × (c − a) · n > 0 */
+      const [a0, b0, c0] = quad as [number[], number[], number[]];
+      const e1 = [b0[0]! - a0[0]!, b0[1]! - a0[1]!, b0[2]! - a0[2]!], e2 = [c0[0]! - a0[0]!, c0[1]! - a0[1]!, c0[2]! - a0[2]!];
+      const cr = [e1[1]! * e2[2]! - e1[2]! * e2[1]!, e1[2]! * e2[0]! - e1[0]! * e2[2]!, e1[0]! * e2[1]! - e1[1]! * e2[0]!];
+      if (cr[0]! * n[0]! + cr[1]! * n[1]! + cr[2]! * n[2]! < 0) quad = [quad[0]!, quad[3]!, quad[2]!, quad[1]!];
+      for (const q of [quad[0]!, quad[1]!, quad[2]!, quad[0]!, quad[2]!, quad[3]!]) { pos.push(...q); nor.push(...n); }
+    }
+  });
+  return { pos: new Float32Array(pos), nor: new Float32Array(nor) };
+}
+
+/** The geometry of one primitive in the scene: its shape turned about y and moved to its place, with UVs in metres, the vertex
+ *  colour and the glow. `faces`: what is left to draw of a plain box's faces where others hide them (hiddenFaces). */
+export function partGeometry(part: FabricPart, faces?: Rect[][]): THREE.BufferGeometry {
+  const h = part.size[1], [ox, oy] = part.at;
+  let pos: Float32Array, nor: Float32Array;
+  if (faces) ({ pos, nor } = cutBox(part, faces));
+  else {
+    const shape = shapeOf(part), n0 = shape.pos.length / 3, oz = part.at[2];
+    const a = ((part.turn ?? 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+    pos = new Float32Array(n0 * 3); nor = new Float32Array(n0 * 3);
+    for (let i = 0; i < n0 * 3; i += 3) {
+      const x = shape.pos[i]!, z = shape.pos[i + 2]!, nx = shape.nor[i]!, nz = shape.nor[i + 2]!;
+      pos[i] = ox + c * x + s * z; pos[i + 1] = oy + shape.pos[i + 1]!; pos[i + 2] = oz - s * x + c * z;
+      nor[i] = c * nx + s * nz; nor[i + 1] = shape.nor[i + 1]!; nor[i + 2] = -s * nx + c * nz;
+    }
+  }
+  const n = pos.length / 3;
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
@@ -382,11 +478,15 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
   const group = new THREE.Group();
   group.name = 'Здание';
   const byMaterial = new Map<Material, THREE.BufferGeometry[]>();
-  for (const part of expandArchitecture(separateTops(undercut(fabric.parts, isLand)))) {
+  const parts = expandArchitecture(separateTops(undercut(fabric.parts, isLand))), hidden = hiddenFaces(parts);
+  parts.forEach((part, i) => {
     const list = byMaterial.get(part.material) ?? [];
-    list.push(partGeometry(part));
     byMaterial.set(part.material, list);
-  }
+    const faces = hidden.get(i);
+    /* a box hidden whole (inside the masonry) draws nothing */
+    if (faces && faces.every((f) => !f.length)) return;
+    list.push(partGeometry(part, faces));
+  });
   /* the parametric features (a palace, its garden, the skyline): always-drawn geometry joins the parts of its material */
   /* the far ground of an open scene is laid by country.ts, behind all that the scene shows on it (its fires too) */
   const { features: open, lands } = takeLand(fabric.features);
@@ -534,6 +634,7 @@ ${GROUND_NOISE}`);
   };
   const plan = new Map<Material, THREE.BufferGeometry>();
   for (const [name, list] of byMaterial) {
+    if (!list.length) continue;
     const geometry = mergeGeometries(list, false)!;
     list.forEach((g) => g.dispose());
     meshOf(name, geometry, name);
