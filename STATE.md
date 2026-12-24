@@ -18,6 +18,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v253 (24 Dec 2026): ChronoGlobe — a house one can enter: Bulgakov's room at 10 Bolshaya Sadovaya, flat 50, in the summer of 1922 (schemas 2.27 and 2.28, additions)**
+  (board H-21, H-23, H-12; lane «Дух времени», Claude; code `74ed22d3`, docs `b7c8591d`). From the Sukharev tower a tram along the Sadovaya leads to a new space of the scene: a hall, a long corridor, a
+  kitchen of seven families under one cold range, and the room itself, with a torn sofa, a green-shaded lamp, the manuscript of the country doctor's notes, an iron stove and soot on the ceiling. Eight things
+  to take in hand, six people with their doings. Facts from his letters of 1921–1922 (Collected Works, vol. 5, pp. 399–413); what comes from his stories is called a story, the plan and the furniture
+  are marked as ours; one short quotation to a card, with its page. Five new kinds of poor furniture serve any room of the time. The jacket of 1917 wears a white collar and a dark tie.
+  A house one goes into now names itself (schema 2.28, `RoomSpace.about`, board H-23): the head shows its own title and line while one is inside — this flat, the tavern
+  and the garret of 1866, the hall of the Narva section in 1905. Also (H-22, D-53): a crowd is no longer made after the one named gentleman of a camp. The card of a historical person ends with a line «Чем кончилось» (board H-12, `room/fates.ts`): what the next years did with sixty-odd ministers,
+  marshals and actors, from reference books read on archive.org, with the volume and the page. Nothing removed. Checks: tsc, vitest, pack, walk clean.
 - **v252 · 24 дек ~13:50 UTC · N-107..N-109 (ядро 1812, «В это же время»)**: Петербург × Тильзит — манифест о милиции 1806 (ПСЗ т. 29 № 22374), Жихарев на премьере «Димитрия Донского» и во французском театре при вести об Эйлау; Москва × Тильзит — откуп от постоя (ПСЗ т. 29 № 22399), Жихарев о театре и политике и о стариках, желающих войны; Европа × канун 1812 — прусский эдикт о гражданстве евреев (GS 1812 No. 80), Гёте о «сжатом Ромео», Цельтер о «когте» Шекспира. Все выдержки сверены по изображениям страниц. Тесты 2588 зелёные, обход чистый. Код 9deccba0.
 - **v251 (24 Dec 2026): ChronoGlobe — the 1:1 engine back under its 1000 KB: the scenes' own shapes in a part of their own (board D-52, lane «Скорость и код», Claude).** Code `432cf49a`, docs `fcacfe7a`.
   Since H-18…H-20 `timemachine` was 1014–1038 KB. `vite.config.ts`: a group `timeshapes` (priority 1, `includeDependenciesRecursively: false`) takes
