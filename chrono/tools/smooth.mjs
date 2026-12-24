@@ -275,6 +275,64 @@ await path('back to the globe again', async () => { await toGlobe(); await until
   }
   await into('prechistenka-1919-06', ' (June, the next day of the place)'); await shot('prechistenka-1919-06'); await walkScene('prechistenka-1919-06');
   await path('back to the globe from the house', async () => { await toGlobe(); await until(() => !document.querySelector('.rm-host')); });
+} else if (set === 'cherry') {
+  /* the premiere of «Вишнёвый сад», 17 January 1904 (checked by U-16 for the scene's author): the full hall in, walked, turned
+     and flown; the stage with its nursery, Kachalov's dressing room, the foyer; the choice with the armchair; the things up
+     close, to see that each stands on something; then Nikolskoye's yard after its fixes. --shots <dir>: the pictures. */
+  const { mkdirSync } = await import('node:fs');
+  const shots = arg('--shots', '');
+  const arrived = (id) => page.waitForFunction((x) => window.__chrono.lesson.placeKey() === `scene:${x}`
+    && Number(document.querySelector('.rm-host canvas')?.dataset.frame || 0) > 5 && !document.querySelector('.rm-host[data-arriving]'), id, { timeout: 900000, polling: 500 });
+  const shot = async (name) => { if (!shots) return; mkdirSync(shots, { recursive: true }); await page.screenshot({ path: join(shots, `${name}.jpg`), type: 'jpeg', quality: 82 }); };
+  /* the eye at rest: two readings of its view a second apart the same (a frame here can take seconds) */
+  const resting = async () => {
+    let was = '';
+    for (let k = 0; k < 90; k++) {
+      await settle(1000);
+      const now = await page.evaluate(() => JSON.stringify(window.__chrono.lesson.view()?.view ?? null));
+      if (now === was && now !== 'null') return; was = now;
+    }
+  };
+  const go = (space) => page.evaluate((s) => document.querySelector(`.rm-doors button[data-space="${s}"]`)?.click(), space);
+  await path('1:1 cherry-orchard-1904: in', async () => {
+    await page.evaluate(() => { location.hash = '#ground-cherry-orchard-1904'; });
+    await arrived('cherry-orchard-1904'); await resting();
+  });
+  await shot('cherry-zal');
+  await walkScene('cherry-orchard-1904');
+  await path('the full hall: turned all round', async () => { await page.mouse.move(mid[0], mid[1]); await drag(size[0] * 1.1, 0, 40, 6000); await resting(); });
+  await shot('cherry-zal-turned');
+  for (const [space, name] of [['scena', 'the stage'], ['ubornaya', 'Kachalov’s dressing room'], ['foyer', 'the foyer']]) {
+    await path(`to ${name}`, async () => { await go(space); await resting(); });
+    await shot(`cherry-${space}`);
+    await path(`${name}: walked and turned`, async () => {
+      await page.mouse.move(mid[0], mid[1]);
+      await page.keyboard.down('KeyW'); await settle(2000); await page.keyboard.up('KeyW');
+      await drag(size[0] * 0.5, 0, 24, 3000); await resting();
+    });
+    await shot(`cherry-${space}-turned`);
+  }
+  await path('the armchair’s choice', async () => {
+    /* its three steps read, as the address keeps them: the telephone, the address read out, the casket opened */
+    await page.evaluate(() => { location.hash = '#ground-cherry-orchard-1904~a=adres.1,larets.1&k=telefon'; });
+    await page.waitForSelector('.rm-choice-b', { timeout: 120000 }); await resting();
+    await shot('cherry-choice');
+    await page.evaluate(() => [...document.querySelectorAll('.rm-choice-b')].find((b) => /кресло/i.test(b.textContent ?? ''))?.click()); await settle(4000); await resting();
+  });
+  await shot('cherry-choice-chosen');
+  for (const id of ['kreslo', 'adres', 'chernilnitsa', 'kartochka', 'venok', 'larets', 'pyesa', 'krug', 'palka', 'shkaf', 'pepelnitsa', 'telefon', 'afisha']) {
+    await path(`a thing up close: ${id}`, async () => { await page.evaluate((x) => window.__chrono.standalone?.take?.(x), id); await resting(); });
+    await shot(`cherry-thing-${id}`);
+    await page.keyboard.press('Escape'); await settle(1500);
+  }
+  await path('1:1 nikolskoe-1885: in (after its fixes)', async () => {
+    await page.evaluate(() => { location.hash = '#ground-nikolskoe-1885'; });
+    await arrived('nikolskoe-1885'); await resting();
+  });
+  await path('Nikolskoye: to the yard', async () => { await go('dvor'); await resting(); });
+  await shot('nikolskoe-1885-dvor-fixed');
+  await path('Nikolskoye’s yard: turned', async () => { await page.mouse.move(mid[0], mid[1]); await drag(size[0] * 0.55, 0, 24, 3000); await resting(); });
+  await shot('nikolskoe-1885-dvor-fixed-2');
 } else {
   /* set 2 (D-46): the places that came since — the revolution's 1:1 scenes, the fields of Austerlitz and Smolensk, the ground of
      Moscow and the Paris pilot, the weather (snow falling, rain), and one road through: globe → plan → ground → a 1:1 scene */
