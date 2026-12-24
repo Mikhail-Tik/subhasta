@@ -7,10 +7,13 @@ import type { Figure, RoomScene } from '../src/types/sandbox';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { placeAt } from '../src/field3d/room/gait';
 import { NECK, regards, type Regard } from '../src/field3d/room/regard';
-import { attending, blend, bowing, createHeed, doingAt, heedIn, heedLine, HEEDING, mannerOf, wayOf, type Viewer } from '../src/field3d/room/heed';
+import { attending, blend, bowing, createHeed, doingAt, heedIn, heedLine, heeds, mannerOf, UNHEEDING, wayOf, type Viewer } from '../src/field3d/room/heed';
+import { DRESSES, SEAT } from '../src/field3d/room/people';
+import { likenessOf } from '../src/field3d/room/likeness';
 import { busy } from '../src/field3d/room/acts';
 import { personOf } from '../src/field3d/room/poses';
-import { inScene } from '../src/field3d/room/people';
+import { inScene as inSceneOf } from '../src/field3d/room/people';
+const inScene = inSceneOf;
 
 const src = (p: string): string => readFileSync(join(__dirname, '..', 'src', p), 'utf8');
 const note = { text: 'Кто-то.', provenance: [], evidence: 'reconstruction' as const, basis: 'проба' };
@@ -313,8 +316,9 @@ describe('through regard.ts and in the scenes', () => {
     expect(heedLine(wayOf(man('kutuzov', 0, 0, { pose: 'sit' }), rules))).toBe('Отклик на зрителя: поднимает взгляд и возвращается к своему — реконструкция.');
   });
 
-  it('the council at Fili came first: all the manners are there', async () => {
-    expect(HEEDING.has('fili-1812')).toBe(true);
+  it('the council at Fili was walked first: all the manners are there; and every scene has its people notice', async () => {
+    expect(heeds('fili-1812')).toBe(true);
+    for (const id of Object.keys(ROOM_SCENES)) expect(heeds(id), id).toBe(true);
     const fili: RoomScene = await ROOM_SCENES['fili-1812']!();
     const named = new Set(['kutuzov', 'bennigsen', 'barclay', 'ermolov', 'toll', 'konovnitsyn', 'raevsky', 'ostermann', 'dokhturov', 'uvarov']);
     const real = { armed: (f: Figure): boolean => f.dress === 'grenadier-1812', named: (f: Figure): boolean => named.has(f.id) };
@@ -324,12 +328,12 @@ describe('through regard.ts and in the scenes', () => {
     expect(by.get('pair-1')).toBe('ease');
     expect(by.get('host')).toBe('idle');
     expect(by.get('woman')).toBe('passer');
-    for (const id of HEEDING) expect(ROOM_SCENES[id], id).toBeTruthy();
+    for (const id of UNHEEDING) expect(ROOM_SCENES[id], id).toBeTruthy();
   });
 
   it('the engine tells its people where the viewer stands — on foot only — and takes the heed away with the scene', () => {
     const index = src('field3d/room/index.ts'), ui = src('field3d/room/ui.ts');
-    expect(index).toMatch(/const heed = people && HEEDING\.has\(data\.id\)\s+\? createHeed\(\{ armed: \(f\) => DRESSES\[f\.dress\]\.extras\.includes\('musket'\) \|\| \(f\.does\?\.\[0\]\?\.holds === 'rifle' && f\.pose !== 'sit'\), named: \(f\) => !!likenessOf\(f\.id\), seat: SEAT \}\) : null;\s+heedIn\(heed\);/);
+    expect(index).toMatch(/const heed = people && heeds\(data\.id\)\s+\? createHeed\(\{ armed: \(f\) => DRESSES\[f\.dress\]\.extras\.includes\('musket'\) \|\| \(f\.does\?\.\[0\]\?\.holds === 'rifle' && f\.pose !== 'sit'\), named: \(f\) => !!likenessOf\(f\.id\), seat: SEAT \}\) : null;\s+heedIn\(heed\);/);
     /* under arms by the engine's own rule (people.ts): a musket in the dress, or a rifle in the first doing of one who does not sit */
     expect(src('field3d/room/people.ts')).toMatch(/const hasRifle = \(f: Figure\): boolean => f\.does\?\.\[0\]\?\.holds === 'rifle' && f\.pose !== 'sit';/);
     expect(src('field3d/room/people.ts')).toMatch(/const armed = \(f: Figure\): boolean => DRESSES\[f\.dress\]\.extras\.includes\('musket'\) \|\| hasRifle\(f\)/);
@@ -391,5 +395,43 @@ describe('on the minute: by what the figure is at now (the doings of schema 2.19
     const h2 = createHeed(rules);
     h2.see(at(0.5, -2));
     expect(run(h2, f, cross, cross + 4)).toBe(FREE);
+  });
+});
+
+describe('every figure of every scene, with the viewer two paces before it', () => {
+  it('answers within what a neck does, by its manner, and never with a look that is not a number', async () => {
+    const real = { armed: (f: Figure): boolean => DRESSES[f.dress].extras.includes('musket') || (f.does?.[0]?.holds === 'rifle' && f.pose !== 'sit'), named: (f: Figure): boolean => !!likenessOf(f.id), seat: SEAT };
+    const seen: Record<string, number> = {};
+    let turned = 0, kept = 0;
+    for (const load of Object.values(ROOM_SCENES)) {
+      const scene: RoomScene = await load(), list = inScene(scene.id, (scene.people ?? []).slice(0, 32)), own = regards(list, SEAT, real.armed);
+      heedIn(null);
+      list.forEach((f, i) => {
+        const h = createHeed(real), open = new Set(scene.spaces.map((s) => s.id));
+        let top = 0, most = 0;
+        /* a whole round of doings for those who have them: one who kneels now will stand at the fire in a minute */
+        for (let t = 0, end = f.does?.length ? 70 : 14; t <= end; t += 1 / 15) {
+          /* two paces before the figure and a little to its right, wherever it is and however it is turned at this second */
+          const p = placeAt(f, t), fx = -Math.sin(p.heading), fz = -Math.cos(p.heading);
+          h.see({ x: p.x + fx * 1.2 + fz * -0.3, z: p.z + fz * 1.2 + fx * 0.3, space: f.space, open, afoot: true });
+          const w = h.way(f, t), r = h.look(f, own(i, t), t), a = h.attention(f.id);
+          for (const v of [r.yaw, r.pitch, r.chest, r.hold]) expect(Number.isFinite(v), `${f.id} at ${t.toFixed(1)}`).toBe(true);
+          expect(Math.abs(r.yaw), `${f.id}: the neck`).toBeLessThanOrEqual(NECK + 1e-6);
+          expect(r.hold).toBeGreaterThanOrEqual(0); expect(r.hold).toBeLessThanOrEqual(1 + 1e-9);
+          expect(Math.abs(r.pitch), `${f.id}: the lift`).toBeLessThanOrEqual(0.53);
+          expect(a, `${f.id}: no more than its manner gives`).toBeLessThanOrEqual(1);
+          if (w.manner === 'devout' || w.manner === 'asleep') expect(r, `${f.id}: ${w.manner} at ${t.toFixed(1)}`).toEqual(own(i, t));
+          top = Math.max(top, a); most = Math.max(most, w.share);
+        }
+        seen[h.way(f, 0).manner] = (seen[h.way(f, 0).manner] ?? 0) + 1;
+        if (top > 0.5) turned++; else kept++;
+        /* whoever may answer at all does so in that time, the viewer standing right before them */
+        if (most > 0 && list.length) expect(top, `${f.id} (${h.way(f, 0).manner}) answers`).toBeGreaterThan(0.5);
+      });
+    }
+    /* all the manners are met in the scenes, and most people answer */
+    for (const m of ['ranks', 'devout', 'person', 'busy', 'ease', 'passer', 'seated', 'idle']) expect(seen[m] ?? 0, m).toBeGreaterThan(0);
+    expect(turned).toBeGreaterThan(350);
+    expect(turned).toBeGreaterThan(kept * 4);
   });
 });

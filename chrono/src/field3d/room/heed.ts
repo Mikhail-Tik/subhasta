@@ -58,16 +58,22 @@ const AT: Partial<Record<Act, Manner>> = {
    cross, a bow, applause), with a rest of 4,5 s after it; one doing alone goes on without a rest; the round starts at a moment
    of the figure's own. tests/heed.test.ts holds the two together on every scene. */
 const LAST = 16, RAISED_LAST = 9.5, PAUSE = 4.5, RAISED: Partial<Record<Act, true>> = { 'cross-self': true, bow: true, applaud: true };
-/** Which of its doings a figure is at, at the scene's second `t`; null — it has none, or rests between two. */
-export function doingAt(f: Pick<Figure, 'id' | 'does'>, t: number): Doing | null {
+interface Round { spans: { d: Doing; last: number; rest: number }[]; round: number; off: number }
+function roundOf(f: Pick<Figure, 'id' | 'does'>): Round | null {
   const does = f.does;
   if (!does?.length) return null;
   const single = does.length === 1, spans = does.map((d) => ({ d, last: d.for ?? (RAISED[d.act] ? RAISED_LAST : LAST), rest: single && !RAISED[d.act] ? 0 : PAUSE }));
   const round = spans.reduce((a, x) => a + x.last + x.rest, 0);
-  let u = (((t + habit(f.id, 950) * round) % round) + round) % round, n = 0;
-  while (u >= spans[n]!.last + spans[n]!.rest && n < spans.length - 1) { u -= spans[n]!.last + spans[n]!.rest; n++; }
-  return u > spans[n]!.last ? null : spans[n]!.d;
+  return { spans, round, off: habit(f.id, 950) * round };
 }
+function doingIn(r: Round | null, t: number): Doing | null {
+  if (!r) return null;
+  let u = (((t + r.off) % r.round) + r.round) % r.round, n = 0;
+  while (u >= r.spans[n]!.last + r.spans[n]!.rest && n < r.spans.length - 1) { u -= r.spans[n]!.last + r.spans[n]!.rest; n++; }
+  return u > r.spans[n]!.last ? null : r.spans[n]!.d;
+}
+/** Which of its doings a figure is at, at the scene's second `t`; null — it has none, or rests between two. */
+export function doingAt(f: Pick<Figure, 'id' | 'does'>, t: number): Doing | null { return doingIn(roundOf(f), t); }
 
 /** How a figure answers the viewer, by who it is and what it is at — at this minute, when `doing` says what it is at now. */
 export function mannerOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>, doing: Doing | null = null): Manner {
@@ -168,7 +174,7 @@ export function blend(own: Regard, to: { yaw: number; pitch: number; chest: numb
   return { yaw: (keep * own.yaw + k * to.yaw) / hold, pitch: (keep * own.pitch + k * to.pitch) / hold, chest: (keep * own.chest + k * to.chest) / hold, hold };
 }
 
-interface Mind { ways: Map<Doing | null, Way>; in: boolean; since: number; k: number; last: number; yaw: number; pitch: number }
+interface Mind { round: Round | null; ways: Map<Doing | null, Way>; in: boolean; since: number; k: number; last: number; yaw: number; pitch: number }
 
 export interface Heed {
   /** where the viewer stands this frame; null — no one is there to notice */
@@ -186,12 +192,12 @@ export function createHeed(rules: Rules): Heed {
   let viewer: Viewer | null = null;
   const mind = (f: Figure): Mind => {
     let m = minds.get(f.id);
-    if (!m) minds.set(f.id, (m = { ways: new Map(), in: false, since: 0, k: 0, last: NaN, yaw: 0, pitch: 0 }));
+    if (!m) minds.set(f.id, (m = { round: roundOf(f), ways: new Map(), in: false, since: 0, k: 0, last: NaN, yaw: 0, pitch: 0 }));
     return m;
   };
   /* the way of this minute: by the doing the figure is at now (each doing's way is made once) */
   const wayAt = (f: Figure, m: Mind, t: number): Way => {
-    const d = doingAt(f, t);
+    const d = doingIn(m.round, t);
     let w = m.ways.get(d);
     if (!w) m.ways.set(d, (w = wayOf(f, rules, d)));
     return w;
@@ -240,6 +246,9 @@ export function heedIn(h: Heed | null): void { present = h; }
 /** A figure's look through the scene's heed: its own look when no one is there. regard.ts calls it for every figure. */
 export function heeded(f: Figure, own: Regard, t: number): Regard { return present ? present.look(f, own, t) : own; }
 
-/** The scenes whose people notice the viewer. The council at Fili came first (all the manners are there: the council, a sentry,
- *  a patrol, two grenadiers in talk, the host of the hut, a woman going by); a scene is added when it has been walked. */
-export const HEEDING: ReadonlySet<string> = new Set(['fili-1812']);
+/** The scenes whose people do not notice the viewer: none. The council at Fili was walked first (all the manners are there: the
+ *  council, a sentry, a patrol, two grenadiers in talk, the host of the hut, a woman going by); the way is the same in every
+ *  scene and asks nothing of a scene's record, so every scene has it — and a scene that should not is named here, in one line. */
+export const UNHEEDING: ReadonlySet<string> = new Set<string>();
+/** Do the people of this scene notice the viewer? */
+export const heeds = (scene: string): boolean => !UNHEEDING.has(scene);

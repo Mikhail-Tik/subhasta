@@ -25,7 +25,7 @@ import { EYE, roomCamera, spring, type Bounds } from './camera';
 import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
 import { buildPeople, DRESSES, inScene, SEAT } from './people';
-import { createHeed, heedIn, heedLine, HEEDING } from './heed';
+import { createHeed, heedIn, heedLine, heeds } from './heed';
 import { likenessOf } from './likeness';
 import { figureAt } from './who';
 import type { Neighbour } from '../shared/doors';
@@ -169,7 +169,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const people = buildPeople(data.people ?? [], { scene: data.id, year: data.year, cold: weather.snow });
   if (people) scene.add(people.mesh);
   /* F-34: the people notice the one who walks among them — each in their own way (heed.ts); their look goes out through regard.ts */
-  const heed = people && HEEDING.has(data.id)
+  const heed = people && heeds(data.id)
     ? createHeed({ armed: (f) => DRESSES[f.dress].extras.includes('musket') || (f.does?.[0]?.holds === 'rifle' && f.pose !== 'sit'), named: (f) => !!likenessOf(f.id), seat: SEAT }) : null;
   heedIn(heed);
   /* the dimmed world behind the thing in hand: one plane before the eye, shown only while a thing is held */
@@ -941,6 +941,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /** the scene's clock held (the lesson's «Мир»), or let run; a scene opened with less motion asked for holds always */
     hold: (on: boolean) => { held = on; },
     get held() { return paused || held; },
+    /** how far a figure of the scene attends to the viewer now, 0..1; 0 where the scene's people do not notice (F-34) */
+    attending: (id: string) => { const f = (data.people ?? []).find((p) => p.id === id); return heed && f ? heed.attention(inScene(data.id, [f])[0]!.id) : 0; },
     /** The eye's view as a few plain numbers (field3d/shared/sight.ts): the space it stands in, where it is, which way it looks,
      *  the lens — what a lesson's stop records of a scene (the scene's state is in its address already). */
     get sight(): RoomSight { return roomSight(state.space, eye.position, eye.yaw, eye.pitch, eye.lens); },
