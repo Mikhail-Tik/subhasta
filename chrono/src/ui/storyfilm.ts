@@ -158,6 +158,8 @@ export class StoryFilm {
     }
     bar.append(out);
     const hint = el('p', 'cg-sf-hint', 'Пробел, стрелки или колесо — дальше и назад · Esc — выйти');
-    this.box.replaceChildren(...body, bar, hint);
+    hint.style.flexBasis = '100%';
+    bar.append(hint);
+    this.box.replaceChildren(...body, bar);
   }
 }

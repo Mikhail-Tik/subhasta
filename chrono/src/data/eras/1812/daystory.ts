@@ -36,7 +36,9 @@ export interface StoryStop {
   /** a picture of the epoch from «Картины» (its key there) that honestly shows this place or this day, with what it is */
   picture?: { key: string; caption: string };
   /** a way in: the battle's ground, or a 1:1 scene (an id of the time machine), with an honest label of its own day */
-  enter?: { kind: 'field' | 'scene'; id: string; time?: string; label: string };
+  enter?: { kind: 'field' | 'scene'; id: string; time?: string; label: string;
+    /** for a battle of several days: minutes from the plan's first day, which a bare hour cannot say */
+    minute?: number };
 }
 export interface DayStory {
   /** the day it tells, new style */
@@ -51,7 +53,7 @@ export interface DayStory {
   sources: readonly StorySource[];
 }
 
-const MD2 = 'md-1840-2', MD3 = 'md-1840-3', BGD2 = 'bogdanovich-1859-2';
+const MD2 = 'md-1840-2', MD3 = 'md-1840-3', MD4 = 'md-1840-4', BGD2 = 'bogdanovich-1859-2', BGD3 = 'bogdanovich-1860-3';
 
 export const DAY_STORIES: readonly DayStory[] = [{
   day: '1812-09-07',
@@ -293,6 +295,134 @@ export const DAY_STORIES: readonly DayStory[] = [{
     { id: 'segur-1825-en-2', author: 'Ф.-П. де Сегюр', title: 'History of the Expedition to Russia, undertaken by the Emperor Napoleon, in the year 1812. Vol. 2. London, 1825', url: 'https://archive.org/details/historyofexpedit02sguoft' },
     { id: 'wellington-1838-9', author: 'А. Уэлсли, граф Веллингтон; сост. Дж. Гарвуд', title: 'The Dispatches of Field Marshal the Duke of Wellington. Vol. 9. London, 1838', url: 'https://archive.org/details/dispatchesoffie09welluoft' },
     { id: 'niles-1812-3', author: 'Х. Найлс (издатель)', title: 'The Weekly Register. Vol. 3. Baltimore, 1812', url: 'https://archive.org/details/nilesweeklyregis03balt' },
+  ],
+}, {
+  day: '1812-11-28',
+  chapterId: 'berezina',
+  title: 'Один день: 16 (28) ноября 1812 года',
+  lede: 'На Березине бьются на обоих берегах, и русские ядра ложатся на мост. В Португалии Веллингтон пишет, что его армия распустилась, на Ниагаре американцы так и не переправляются.',
+  stops: [
+    {
+      id: 'dawn-bridge', place: 'Мосты у Студянки', lat: 54.334, lng: 28.362, day: '1812-11-28',
+      when: '16 (28) ноября, около семи утра',
+      line: 'Бургонь в лихорадке один переходит пустой мост. На обоих берегах ночуют понтонёры, чтобы чинить мосты. Его будит стрельба.',
+      words: 'Бургонь: «Звук стрельбы разбудил меня около семи часов… Я пошёл к мосту и перешёл его один. Я не встретил никого, кроме понтонёров, что стояли лагерем на обоих берегах, чтобы чинить мост» (перевод редакции; «The sound of firing woke me at about seven o’clock… I went up to the bridge and crossed it alone. I met no one but the pontonniers, who camped on the two banks to repair the bridge»).',
+      tie: { kind: 'same-day', text: 'Начало дня. Стрельба, которая его будит, — это бой, начавшийся на обоих берегах.' },
+      source: 'bourgogne-1899', page: 'p. 199 (лист 234)', certainty: 'S',
+      picture: { key: 'loc-2018680082-the-berezina-at-studenka', caption: 'Березина у деревни Студенки — снимок С. М. Прокудина-Горского, 1912 год: место, не день' },
+    },
+    {
+      id: 'stakhovo', place: 'Лес у Стахова, правый берег', lat: 54.3, lng: 28.37, day: '1812-11-28',
+      when: '16 (28) ноября, с девяти утра',
+      line: 'Чичагов бьёт от Стахова по выходу с мостов. Ней собирает в колонну всех, у кого есть лошадь, от генерала до солдата, и бросает её через лес.',
+      words: '«Чичагов прибыл в 9 часов утра к Стахову… Ней… сформировал колонну кавалерии из всех, у кого были лошади, начиная от генерала до солдата»; «до 11-го часа вечера продолжался в лесу между Брилем и Стаховым кровопролитный бой» (Михайловский-Данилевский).',
+      tie: { kind: 'link', text: 'Настоящая связь: удержат французы этот лес — переправа продолжится; не удержат — мостам конец.' },
+      source: MD4, page: 'ч. 4, с. 171 (лист 194); с. 173 (лист 196)', certainty: 'V',
+      paths: [{ from: { name: 'Стахово', lat: 54.285, lng: 28.385 }, label: 'Чичагов идёт на выход с мостов' }],
+    },
+    {
+      id: 'vlastov', place: 'Высоты у Студянки, левый берег', lat: 54.322, lng: 28.37, day: '1812-11-28',
+      when: '16 (28) ноября, утро и полдень',
+      line: 'Власов выкатывает двенадцать орудий против правого фланга Виктора. Ядра ложатся прямо на мост, в гущу обозов.',
+      words: 'Власов «против правого фланга Виктора подвёз 12 орудий и открыл из них огонь по мосту на Березине… наши ядра ложились на мост, в средину столпившихся обозов» (Михайловский-Данилевский). Час расходится: у Сегюра первая атака Витгенштейна «не раньше десяти», первые ядра в толпе «около середины дня» (перевод редакции; «about the middle of the day»).',
+      tie: { kind: 'link', text: 'Настоящая связь: от этого огня толпа бросается к мостам, и мост для пушек не выдерживает.' },
+      source: MD4, page: 'ч. 4, с. 174 (лист 197); Сегюр, англ. пер., т. 2, с. 314–315', certainty: 'V',
+      paths: [{ from: { name: 'Позиция Власова', lat: 54.315, lng: 28.38 }, label: 'ядра на мост, через реку' }],
+      enter: { kind: 'field', id: 'berezina', minute: 2 * 1440 + 570, label: 'На план боя: огонь по мостам, 16 (28) ноября' },
+    },
+    {
+      id: 'bridge-breaks', place: 'Мост для артиллерии, левый берег', lat: 54.333, lng: 28.36, day: '1812-11-28',
+      when: '16 (28) ноября, около десяти',
+      line: 'Мост для артиллерии рушится под пушками. Капрал Гро-Жан, искавший брата, падает в Березину, хватается за козлы, и сапёры вытягивают его верёвкой.',
+      words: 'Бургонь: «Было, может быть, десять часов, и второй мост… только что рухнул под тяжестью артиллерии… маршала Лефевра унесло вместе с другими»; о капрале: «ухватился за одну из опор моста… сапёры бросили ему верёвку, он изловчился поймать её и обвязаться» (перевод редакции; «seized one of the supports of the bridge… some engineers threw him a rope»).',
+      tie: { kind: 'link', text: 'Настоящая связь: толпу к мостам гонят русские ядра с высот.' },
+      source: 'bourgogne-1899', page: 'pp. 200–203 (листы 235–238)', certainty: 'S',
+      picture: { key: 'nypl-510d47df-835b-a3d9-e040-e00a18064a99-razbitie-napoleona-pri-pereprave-cherez', caption: '«Разбитие Наполеона при переправе через Березину», русский лист 1883 года: через семьдесят лет, не с натуры' },
+    },
+    {
+      id: 'freneda', place: 'Португалия, Френеда', lat: 40.62, lng: -6.88, day: '1812-11-28',
+      when: 'тот же день, 28 ноября',
+      line: 'Другая армия после другого отступления. Веллингтон из зимней квартиры пишет генералам: дисциплина пала сильнее, чем в любой армии, о какой он читал.',
+      words: 'Веллингтон, циркуляр командирам дивизий и бригад: «вверенная мне армия пала в этом отношении в последнюю кампанию сильнее, чем любая армия, в которой я служил или о какой я когда-либо читал» (перевод редакции; «the army under my command has fallen off in this respect in the late campaign to a greater degree than any army with which I have ever served, or of which I have ever read»).',
+      tie: { kind: 'same-day', text: 'В тот же день. Связи нет: так же отступала другая армия после Бургоса.' },
+      source: 'wellington-1838-9', page: 'vol. 9, p. 574 (лист 581)', certainty: 'V',
+    },
+    {
+      id: 'niagara', place: 'Ниагара, Блэк-Рок у Буффало', lat: 42.93, lng: -78.9, day: '1812-11-28',
+      when: 'тот же день, 28 ноября, вечер',
+      line: 'Американцы до вечера сидят в лодках, полузалитых водой и льдом, и переправа через Ниагару так и не начинается. Ополченцы ломают мушкеты: боя не было.',
+      words: 'Генерал Смит: «Несколько из них вечером 28-го сломали свои мушкеты, потому что так и не увидели сражения». Генерал Портер: «Несколько [лодок] стояли в ручье, наполовину залитые водой и льдом» (перевод редакции; «Several of them had on the evening of the 28th broken their muskets because they had not seen a battle»; «Several were in the creek half filled with water and ice»).',
+      tie: { kind: 'same-day', text: 'В тот же вечер другая переправа, которой не случилось.' },
+      source: 'niles-1812-3', page: 'vol. 3, pp. 283–284 (листы 292–293)', certainty: 'V',
+    },
+    {
+      id: 'victor-night', place: 'Спуск с высот Студянки к мостам', lat: 54.336, lng: 28.366, day: '1812-11-28',
+      when: '16 (28) ноября, с десяти вечера до часу ночи',
+      line: 'Бурный холодный вечер. Колонны Виктора спускаются к переправе и пробивают себе путь прикладами и штыками через завал из людей и лошадей.',
+      words: '«Часу в 10-м бурного холодного вечера… колонны очищали себе дорогу прикладами и штыками»; «в час пополуночи кончилась переправа Виктора» (Михайловский-Данилевский). Час расходится: у Бургоня «между восемью и девятью… по настоящей горе трупов», у Сегюра «около девяти вечера» (перевод редакции; «over a perfect mountain of corpses»).',
+      tie: { kind: 'link', text: 'Настоящая связь: Виктор уходит, левый берег открыт, и утром Эбле сожжёт мосты вместе с теми, кто не успел.' },
+      source: MD4, page: 'ч. 4, с. 176–177 (листы 199–200)', certainty: 'V',
+      picture: { key: 'loc-2018680081-der-studenka-v-20-v-ot-g-borisova-miesto', caption: 'Деревня Студенка, место переправы — снимок С. М. Прокудина-Горского, 1912 год: место, не день' },
+      enter: { kind: 'field', id: 'berezina', minute: 2 * 1440 + 1290, label: 'На план боя: Виктор уходит за реку' },
+    },
+  ],
+  more: [
+    {
+      id: 'pontoniers', place: 'Брод у Студянки', lat: 54.334, lng: 28.362, day: '1812-11-26',
+      when: 'за два дня, 14 (26) ноября, ночь и утро',
+      line: 'Понтонёры Эбле стоят в ледяной воде по грудь, а то и по горло, и ставят козлы двух мостов. Многие умирают от холода.',
+      words: 'Сегюр: «погружались в воду по самые губы… многие из них погибли от холода» (перевод редакции; «plunged in the water up to their mouths… Many of them perished from the cold»). Бургонь: «по плечи в ледяной воде». Богданович: «бросались между льдин в воду по грудь».',
+      tie: { kind: 'link', text: 'Без этих мостов не было бы дня 28 ноября.' },
+      source: 'segur-1825-en-2', page: 'vol. 2, p. 293 (лист 306); Бургонь p. 195; Богданович т. 3, с. 265', certainty: 'V',
+    },
+    {
+      id: 'first-across', place: 'Правый берег у Студянки', lat: 54.336, lng: 28.355, day: '1812-11-26',
+      when: 'за два дня, 14 (26) ноября, около часа дня',
+      line: 'Первые всадники переходят реку вплавь: льдины режут груди коням. Около часа дня готов первый мост, по нему идёт корпус Удино.',
+      words: 'Сегюр: льдины «резали и кровавили груди… их коней»; первый мост готов «около часа» (перевод редакции; «pieces of ice, which cut and bled the chests… of their horses»). Богданович называет первым эскадрон Корбино в 8 утра; у Бургоня мост готов к двум.',
+      tie: { kind: 'link', text: 'Начало переправы.' },
+      source: 'segur-1825-en-2', page: 'vol. 2, p. 298 (лист 311); Богданович т. 3, с. 264 (лист 284)', certainty: 'V',
+    },
+    {
+      id: 'boat', place: 'Выше первого моста', lat: 54.336, lng: 28.36, day: '1812-11-28',
+      when: '16 (28) ноября, днём',
+      line: 'Лодку с матерью и двумя детьми опрокидывает под лёд. Артиллерист бросается в реку, вытаскивает младшего и обещает быть ему отцом.',
+      words: 'Сегюр: малыш звал мать, а «храбрый артиллерист говорил ему, чтобы он не плакал… что он будет ему отцом и семьёй» (перевод редакции; «not to cry… that he would be its father, and its family»).',
+      tie: { kind: 'same-day', text: 'Та же давка у мостов.' },
+      source: 'segur-1825-en-2', page: 'vol. 2, p. 319 (лист 334)', certainty: 'S',
+    },
+    {
+      id: 'bridges-burned', place: 'Мосты у Студянки', lat: 54.334, lng: 28.362, day: '1812-11-29',
+      when: 'на другой день, 17 (29) ноября, половина девятого утра',
+      line: 'Казачьи пики показываются на высотах, и Эбле наконец поджигает мосты. По мосту ещё идёт маркитантка с ребёнком на голове.',
+      words: 'Сегюр: «в половине девятого утра Эбле, видя приближение русских, наконец поджёг его» (перевод редакции; «half-past eight in the morning, when Eblé, seeing the Russians approaching, at last set fire to it»). Михайловский-Данилевский: «в половине 9-го показались на возвышенности у Студянки… донские пики». Бургонь: «маркитантка несла ребёнка на голове».',
+      tie: { kind: 'link', text: 'Конец переправы. У Богдановича мосты горят в половине десятого.' },
+      source: 'segur-1825-en-2', page: 'vol. 2, p. 320 (лист 335); М.-Д. ч. 4, с. 178 (лист 201)', certainty: 'V',
+    },
+    {
+      id: 'maret', place: 'Вильна', lat: 54.687, lng: 25.28, day: '1812-12-04',
+      when: 'через шесть дней, 22 ноября (4 декабря)',
+      line: 'Из Вильны, где шли молебны о выдуманных победах, Маре пишет Шварценбергу: император разбил Чичагова и Витгенштейна и взял шесть тысяч пленных.',
+      words: 'Письмо Маре к Шварценбергу, «тотчас после переправы через Березину», от «22 ноября / 4 декабря»: полная победа над Чичаговым и Витгенштейном, 6000 пленных; Шварценберг «12 дней» не имел вестей о главной армии. В Вильне победы служили поводом «к беспрестанным молебствиям и праздникам» (Михайловский-Данилевский).',
+      tie: { kind: 'echo', text: 'Так рассказали о Березине через шесть дней.' },
+      source: MD4, page: 'ч. 4, с. 203 (лист 227); с. 206 (лист 230)', certainty: 'V',
+    },
+    {
+      id: 'baltimore', place: 'Балтимор', lat: 39.29, lng: -76.61, day: '1813-01-30',
+      when: 'через два месяца, 30 января 1813',
+      line: 'Найлс пишет, что последнее известие о Наполеоне — бюллетень из Смоленска от 11 ноября. О Березине в Америке ещё не знают.',
+      words: '«Бюллетень датирован Смоленском, 11 ноября, — это самые поздние известия о нём, какие у нас есть» (перевод редакции; «is dated at Smolensk, the 11th November, which is as late as any other accounts we have of him»). Номер бюллетеня у Найлса и у Михайловского-Данилевского расходится.',
+      tie: { kind: 'echo', text: 'Через два месяца новость ещё не дошла.' },
+      source: 'niles-1812-3', page: 'vol. 3, p. 350 (лист 359)', certainty: 'V',
+    },
+  ],
+  sources: [
+    { id: MD4, author: 'А. И. Михайловский-Данилевский', title: 'Описание Отечественной войны 1812 года. Ч. 4. СПб., 1840', url: 'https://archive.org/details/opisanieotechestvennojvojny1812godapovy46' },
+    { id: BGD3, author: 'М. И. Богданович', title: 'История Отечественной войны 1812 года, по достоверным источникам. Т. 3. СПб., 1860', url: 'https://archive.org/details/istorijaotechestvennojvojny1812godapodo58' },
+    { id: 'segur-1825-en-2', author: 'Ф.-П. де Сегюр', title: 'History of the Expedition to Russia, undertaken by the Emperor Napoleon, in the year 1812. Vol. 2. London, 1825', url: 'https://archive.org/details/historyofexpedit02sguoft' },
+    { id: 'bourgogne-1899', author: 'А.-Ж.-Б.-Ф. Бургонь, сержант гвардии', title: 'Memoirs of Sergeant Bourgogne, 1812–1813. London, 1899', url: 'https://archive.org/details/memoirsofsergean00bour' },
+    { id: 'wellington-1838-9', author: 'А. Уэлсли, граф Веллингтон; сост. Дж. Гарвуд', title: 'The Dispatches of Field Marshal the Duke of Wellington. Vol. 9. London, 1838', url: 'https://archive.org/details/dispatchesoffie09welluoft' },
+    { id: 'niles-1812-3', author: 'Х. Найлс (издатель)', title: 'The Weekly Register. Vol. 3. Baltimore, 1812–1813', url: 'https://archive.org/details/nilesweeklyregis03balt' },
   ],
 }];
 

@@ -861,7 +861,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
             const pic = file ? [...Object.values(file.chapters), ...Object.values(file.beats)].flat().find((p) => p.key === key) : undefined;
             return pic ? { pic, url: tex + pic.src } : null;
           }),
-          enter: (e) => { if (e.kind === 'field') enterField(e.id, e.time); else location.hash = '#ground-' + e.id; },
+          enter: (e) => { if (e.kind === 'field') enterField(e.id, e.time, e.minute !== undefined ? { minute: e.minute } : undefined); else location.hash = '#ground-' + e.id; },
           left: (id) => { dock.open('sync'); if (id) withRoom((rr) => rr.showStop(id)); },
         });
         storyFilm.start(story, from);
