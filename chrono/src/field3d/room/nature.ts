@@ -740,7 +740,7 @@ export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(d
     draws: (water ? 1 : 0) + (groves?.draws ?? 0) + (clutter?.draws ?? 0) + (throng?.draws ?? 0) + (roads ? 1 : 0) + (fires?.draws ?? 0) + (smoke ? 1 : 0) + (turf ? 1 : 0),
     light(l) { roads?.sky(l.horizon); water?.light(l); clutter?.light(l); smoke?.light(l); fires?.light(l); night.light(l); water?.moon(night.stars.moon, night.stars.light); },
     update(t, eye) {
-      throng?.update(t, eye); roads?.update(t); water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); fires?.update(t); turf?.update(t);
+      throng?.update(t, eye); roads?.update(t); water?.update(t); groves?.update(t); clutter?.update(t, eye); smoke?.update(t); fires?.update(t); turf?.update(t);
       return animated || (roads?.fresh() ?? false);
     },
     halt(on) { clutter?.halt(on); },

@@ -220,6 +220,17 @@ const GOODS: Record<Goods, (k: Kit, roof: StallRoof) => void> = {
   },
 };
 
+/** the same stall for someone more than a street's width off: its roof, its table and a row of goods in lumps, in a few hundred triangles */
+export const farStall = (roof: StallRoof): THREE.BufferGeometry => {
+  const k = new Kit();
+  if (roof === 'planks') { k.box(2.06, 0.88, 0.94, WOOD, [0, 0.45, 0]); k.box(2.4, 0.035, 1.55, 0x6a5742, [0, 2.31, -0.02], [-0.35, 0, 0]); }
+  else for (const x of [-0.78, 0.78]) for (const z of [-0.36, 0.36]) k.rod([x, 0, z], [x, 0.89, z * 0.7], 0.05, POLE);
+  if (roof === 'canvas') k.box(2.2, 0.02, 1.16, LINEN, [0, 2.23, 0.03], [-0.335, 0, 0]).box(2.2, 0.2, 0.02, LINEN, [0, 1.96, -0.6]);
+  if (roof !== 'open') for (const [x, z, h] of [[-1, -0.52, 2.08], [1, -0.52, 2.08], [-1, 0.52, 2.46], [1, 0.52, 2.46]] as const) k.rod([x, 0, z], [x, h, z], 0.075, POLE);
+  k.box(2.1, 0.045, 1.0, 0x86694a, [0, 0.92, 0]);
+  [CLAY, WICKER, 0x6e332c, 0x8a7a5c, 0x3a4757, 0x5a3c22, WICKER, 0x86673a].forEach((c, i) => k.put(new THREE.IcosahedronGeometry(0.11 + 0.03 * h01(i), 0), c, [-0.88 + i * 0.25, TOP + 0.08, 0.16 * (h01(i + 3) - 0.5)]));
+  return k.done();
+};
 export const stallGeometry = (goods: Goods, roof: StallRoof): THREE.BufferGeometry => {
   const k = new Kit();
   counter(k, roof); cover(k, roof); GOODS[goods](k, roof);

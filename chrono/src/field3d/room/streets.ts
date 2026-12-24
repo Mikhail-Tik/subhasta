@@ -18,7 +18,7 @@ import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
 import type { OutdoorLight } from './nature';
 import { bunkGeometry, gasJetGeometry, inHall, loomGeometry, loomMaterial, peatGeometry, wallLampGeometry } from './mill';
 import { curtainGeometry, floodlightGeometry, hallLampGeometry, portalGeometry, seatGeometry } from './theatre';
-import { stallGeometry, tentGeometry } from './trades';
+import { farStall, stallGeometry, tentGeometry } from './trades';
 import { bronzeApples, bronzeGarland, bronzeRaised, bronzeStill, caryatidGeometry, chairGeometry, denisVaseGeometry, pianoGeometry } from './gallery';
 
 type V3 = [number, number, number];
@@ -546,13 +546,16 @@ export interface BuiltClutter {
   /** a flame wavers: frames are needed */
   animated: boolean;
   light(l: OutdoorLight): void;
-  update(t: number): void;
+  /** `eye`: the stalls near it show their goods, the others stand in lumps (2.21) */
+  update(t: number, eye?: { x: number; z: number }): void;
   /** 2.20: the hall's work stops (or goes on): its machines stand, its lamps are out */
   halt(on: boolean): void;
   dispose(): void;
 }
 
 /** One instanced draw a kind: each entry of `at` an instance ([x, z, turn°, y]), at its scale, its wood a shade lighter or darker. */
+/** how near (m) a stall shows its goods one by one */
+const STALL_NEAR = 24;
 export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter | null {
   const byKind = new Map<string, { at: [number, number, number?, number?]; scale: number }[]>();
   for (const s of scatter) {
@@ -573,6 +576,8 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   let halted = false, lastT = -1;
   const meshes: THREE.InstancedMesh[] = [];
   let triangles = 0, animated = false;
+  /* 2.21: the stalls near the eye with their goods, those over a street's width off in lumps (one draw a roof): a great market has a hundred */
+  const stalls: { mesh: THREE.InstancedMesh; far: string; at: THREE.Matrix4[]; tint: THREE.Color[]; x: number[]; z: number[] }[] = [], lumps = new Map<string, THREE.InstancedMesh>();
   for (const [key, list] of byKind) {
     if (!list.length) continue;
     const [first, goods, roof] = key.split('/'), kind = first as Thing;
@@ -624,12 +629,36 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
     mesh.name = 'Улица: ' + kind;
     group.add(mesh);
     meshes.push(mesh);
+    if (kind === 'stall' && roof) {
+      stalls.push({ mesh, far: roof, x: list.map((l) => l.at[0]), z: list.map((l) => l.at[1]), at: list.map((_, i) => { const a = new THREE.Matrix4(); mesh.getMatrixAt(i, a); return a; }), tint: list.map((_, i) => { const a = new THREE.Color(); mesh.getColorAt(i, a); return a; }) });
+      lumps.set(roof, undefined as unknown as THREE.InstancedMesh);
+    }
     triangles += ((geometry.index ?? geometry.getAttribute('position')).count / 3) * list.length;
   }
+  for (const roof of lumps.keys()) {
+    const own = stalls.filter((s) => s.far === roof), mesh = new THREE.InstancedMesh(farStall(roof as StallRoof), own[0]!.mesh.material as THREE.Material, own.reduce((n, s) => n + s.at.length, 0));
+    let k = 0;
+    for (const s of own) s.at.forEach((a, i) => { mesh.setMatrixAt(k, a); mesh.setColorAt(k++, s.tint[i]!); });
+    mesh.computeBoundingSphere(); mesh.count = 0; mesh.castShadow = mesh.receiveShadow = true; mesh.name = 'Улица: дальние лотки';
+    lumps.set(roof, mesh); group.add(mesh); meshes.push(mesh);
+  }
+  let cell = '';
+  const sortOut = (eye: { x: number; z: number }): void => {
+    const ex = Math.round(eye.x / 2) * 2, ez = Math.round(eye.z / 2) * 2, now = `${ex},${ez}`;
+    if (now === cell) return;
+    cell = now;
+    for (const far of lumps.values()) far.count = 0;
+    for (const s of stalls) {
+      const far = lumps.get(s.far)!;
+      s.mesh.count = 0;
+      s.at.forEach((a, i) => { const m = Math.hypot(s.x[i]! - ex, s.z[i]! - ez) < STALL_NEAR ? s.mesh : far; m.setMatrixAt(m.count, a); m.setColorAt(m.count++, s.tint[i]!); });
+    }
+    for (const m of [...lumps.values(), ...stalls.map((s) => s.mesh)]) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; m.instanceColor!.needsUpdate = true; }
+  };
   return {
     group, draws: meshes.length, triangles, animated,
     light(l) { uNight.value = 1 - THREE.MathUtils.smoothstep(l.day, 0.15, 0.6); },
-    update(t) { uT.value = t; if (!halted && lastT >= 0) uRun.value += Math.max(0, Math.min(1, t - lastT)); lastT = t; },
+    update(t, eye) { if (eye && stalls.length) sortOut(eye); uT.value = t; if (!halted && lastT >= 0) uRun.value += Math.max(0, Math.min(1, t - lastT)); lastT = t; },
     halt(on) { halted = on; uHalt.value = on ? 1 : 0; },
     dispose() {
       group.removeFromParent();
