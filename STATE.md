@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v210 (24 Dec 2026): ChronoGlobe — L-53, the people of the streets of Moscow and Petersburg in 1812** (codex-opus; code up to `325d3a3c`, docs `43e68804`). One doll in one hat was every man, another
+  every woman; now each is dressed by the sheet of his type (Atkinson and Walker 1803–1804, `data/research/v59`): the cabman's numbered plate, the watchman's halberd and round box, the tray of kalachi, the
+  yard-keeper's broom, apron and pails, mittens, a whip or an axe in the sash, the kokoshnik, the merchant's wife's checked kerchief and brocade. New `field3d/shared/townsfolk.ts`: one model a sex with
+  every thing on it, folded away by a bit in the shader, so a hundred different people are one draw; faces with eyes and brows, own height, build, hair, beard and cloth. They stand and talk, buy, sweep, wait
+  with bundles. Carts, kibitka, droshky and carriage rebuilt, with harness, turning wheels, a load by the card; a horse's hoofs hold the ground. A shade under everyone. What the sheet does not name the
+  card calls a reconstruction. Near the old cost (+2 % of the frame's triangles; 590 thousand fewer at the entry of the French). Tests: `townsfolk.test.ts` (9). Frame time on a real GPU is not measured (D-11).
 
 ### 24 Dec 2026 — R-13, R-14: the people and things of the revolution scenes (docs a45bce78)
 - `data/research/v90/doings/*.json` (format in FORMAT.md, for lane H's acts): 85 doings in 15 scenes, by the scenes' sources or marked reconstructed; 36 say where the person goes and why, 30 what is on their mind (the owner's ask of 24 Dec: passers-by, their trades, fates and feelings).
