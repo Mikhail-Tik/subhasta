@@ -60,7 +60,7 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
     float k;
     if (lies > .5 && lies < 1.5) {
       /* a sleeve: gathered at the elbow, most on its inner side, and under the arm */
-      k = .22 + clBell(p.y, 1.085, .075) * (1. - 9. * clamp(p.z, -.05, .05)) + .5 * clBell(p.y, 1.31, .05);
+      k = .12 + clBell(p.y, 1.085, .075) * (1. - 9. * clamp(p.z, -.05, .05)) + .5 * clBell(p.y, 1.31, .05);
       h = .0058 * k * clFold(p.y * 58. + 2.1 * sin(p.x * 27. + p.y * 9. + g) + 1.7 * sin(p.z * 31. - p.y * 13. + g * 1.7));
     } else if (lies > 1.5 && lies < 2.5) {
       k = .16 + clBell(p.y, .5, .07) + .8 * clBell(p.y, .13, .08) + .55 * clBell(p.y, .86, .06);
@@ -79,8 +79,8 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
     } else if (lies > 2.5) {
       /* the body: drawn in at the waist, pulled aslant from under the arms */
       float side = abs(p.x);
-      k = .24 + .75 * clBell(p.y, 1.05, .045) + .9 * clBell(p.y, 1.27, .08) * smoothstep(.07, .15, side);
-      h = .0046 * k * clFold(p.y * 52. - side * 40. + 1.8 * sin(p.x * 15. + p.y * 8. + g) + 1.4 * sin(p.z * 21. + g));
+      k = .1 + .7 * clBell(p.y, 1.05, .045) + .85 * clBell(p.y, 1.27, .08) * smoothstep(.07, .15, side);
+      h = .0046 * k * clFold(p.y * 46. - side * 40. + 1.8 * sin(p.x * 15. + p.y * 8. + g) + 1.4 * sin(p.z * 21. + g));
     } else h = .0014 * clFold(p.y * 48. + 2. * sin(p.x * 25. + g) + 1.5 * sin(p.z * 29.));
     h *= clSoft;
     if (fine > 0.) h += .00034 * fine * clNoise(p * vec3(210., 260., 210.) + fig);
