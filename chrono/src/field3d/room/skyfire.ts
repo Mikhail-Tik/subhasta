@@ -18,7 +18,9 @@ const D2R = Math.PI / 180;
 const smooth = (a: number, b: number, x: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** puffs of a plume; tongues of flame of a quarter, and one glow */
 const PUFFS = 26, TONGUES = 7;
-/** B-59: the share of the night's glare that a burning city casts on its sky in daylight */
+/** B-59: by day the fire still lights the bellies of its smoke this far (a share of the night's): «une vaste trombe de feu qui
+ *  s'élevait en tourbillonnant jusqu'au ciel, et le colorait fortement» (Ségur, t. II, p. 55, the morning of 17 September). The
+ *  sky's own glare and the light on the land stay the night's (L-23) */
 const DAY_GLARE = 0.75;
 /** the same for a camp's fire or a single house, some thirty metres across at most: there are hundreds of them */
 const FEW = { puffs: 9, tongues: 3 };
@@ -182,15 +184,12 @@ export function buildSkyfire(stands: Stand[], shared: { uTime: THREE.IUniform; u
     sun.uSun.value.copy(light.position).sub(light.target.position).normalize();
     sun.uSunColor.value.copy(light.color).multiplyScalar(light.intensity);
     const dark = 1 - smooth(-0.1, 0.12, sun.uSun.value.y), t = Number(shared.uTime.value);
-    /* B-59: by day too the fire lights the bellies of its smoke some way up the column (Ségur, t. II, p. 55: «le colorait fortement») */
+    /* B-59: by day too the fire lights the bellies of its smoke some way up the column */
     sun.uDark.value = Math.max(dark, DAY_GLARE * 0.6);
     /* a city's fire does not flicker as a candle does: it breathes */
     const breath = 0.9 + 0.06 * Math.sin(t * 0.9) + 0.04 * Math.sin(t * 2.3 + 1.1);
     glow.intensity = 1.1 * g.k * dark * breath;
-    /* B-59: a city's fire colours its sky by day too, under its own smoke — «une vaste trombe de feu qui s'élevait en tourbillonnant
-       jusqu'au ciel, et le colorait fortement» (Ségur, t. II, p. 55: the morning of 17 September); weaker than at night, and the
-       land is not lit by it while the sun is up */
-    burn.value.set(g.x, g.z, g.spread, g.k * Math.max(dark, DAY_GLARE) * breath);
+    burn.value.set(g.x, g.z, g.spread, g.k * dark * breath);
     (smoke.material as THREE.ShaderMaterial).uniformsNeedUpdate = true;
   };
   return { group, dispose() { burn.value.w = 0; glow.dispose(); puffTile().dispose(); group.removeFromParent(); own.forEach((o) => o.dispose()); } };
