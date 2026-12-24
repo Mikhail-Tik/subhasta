@@ -8,6 +8,7 @@
    seen of a thing is a function of the record and of two states the viewer sets: taken up or not, used or not. */
 import * as THREE from 'three';
 import type { FieldThing } from '../types/chronoglobe';
+import type { Worn } from './geometry';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { createHand, measure, type Hand } from './shared/hand';
@@ -29,12 +30,29 @@ export interface Placed {
   spot: { x: number; y: number; z: number };
   /** the way its keeper faces (radians clockwise from north), while a man keeps it */
   facing?: number;
+  /** the crowd's name for the man who keeps it now */
+  on?: { row: number; man: number };
   /** its record names a unit, and no man or gun of that unit stands on the ground at this hour: it lies on its spot meanwhile */
   away: boolean;
 }
 
-/** The man who keeps a thing, as the ground's army gives him (field3d/army.ts `keeper`). */
-export interface Keeper { x: number; y: number; z: number; yaw: number; mounted: boolean }
+/** The man who keeps a thing, as the ground's army gives him (field3d/army.ts `keeper`); `row` and `man` — the crowd's own name
+ *  for him. */
+export interface Keeper { x: number; y: number; z: number; yaw: number; mounted: boolean; row?: number; man?: number }
+
+/** What the figure of the keeper is drawn without while the viewer holds his thing (F-36; the crowd's `take`, lane L's L-54): his
+ *  headgear, what his hand carries, the bayonet alone, his knapsack, the pouch on its belt, the sidearm at his side. Null — the
+ *  figure does not show the thing (pistols and a musket at the saddle are not drawn on a rider), so nothing of his changes. */
+export function takenOf(thing: Pick<FieldThing, 'shape' | 'kept'>): Worn | null {
+  switch (thing.kept?.how) {
+    case 'head': return 'headgear';
+    case 'back': return 'pack';
+    case 'hands': return thing.shape === 'field-bayonet' ? 'bayonet' : 'carried';
+    case 'belt': return 'belt';
+    case 'side': return 'side';
+    default: return null;
+  }
+}
 
 /** Where on its keeper a thing is (F-33): metres forward, to the right and up from the spot the man stands on; `worn` — he wears
  *  or holds it (a kiver, a musket), as against a shot lying by a gun. A man's measures: his head 1,72 m, a musket at his chest
@@ -127,6 +145,8 @@ export interface ThingsOptions {
   /** the man (or the gun) of a unit that keeps a thing now, the one nearest to the thing's recorded place — the ground's army
    *  knows him; null: no one does */
   keeper?(unitId: string, kind: 'foot' | 'horse' | 'gun', near: { x: number; z: number }): Keeper | null;
+  /** the viewer has a man's thing in the hand: the crowd draws that one man without it; null — it is his again */
+  taken?(from: { row: number; man: number; what: Worn } | null): void;
   /** the part of the picture free of the thing's card (field3d/shared/hand.ts) */
   frame?(): { w: number; h: number; x: number; y: number };
 }
@@ -171,6 +191,7 @@ export class FieldThings {
   private shapes: Record<string, (state: number) => THREE.BufferGeometry> | null = null;
   private dead = false;
   private readonly tmp = new THREE.Vector3();
+  private takenKey = '';
 
   constructor(private readonly o: ThingsOptions) {
     this.group.name = 'Вещи поля';
@@ -251,21 +272,27 @@ export class FieldThings {
       if (k && kept) {
         const at = keptAt(k, kept.how);
         p.x = at.x; p.y = at.y; p.z = at.z; p.lift = Math.max(0.12, at.lift); p.worn = at.worn; p.facing = k.yaw;
+        if (k.row !== undefined && k.man !== undefined) p.on = { row: k.row, man: k.man }; else delete p.on;
         /* its place to come back to: on the man (the hand is told while it holds the thing), or on the ground by the gun */
         this.tmp.set(at.x, at.y + at.lift + (at.worn ? 0 : 0.012), at.z);
         if (p.mesh === held) this.hand.rehome(this.tmp); else p.mesh.position.copy(this.tmp);
       } else if (p.worn || p.x !== p.spot.x || p.z !== p.spot.z) {
-        p.x = p.spot.x; p.y = p.spot.y; p.z = p.spot.z; p.lift = 0.12; p.worn = false; delete p.facing;
+        p.x = p.spot.x; p.y = p.spot.y; p.z = p.spot.z; p.lift = 0.12; p.worn = false; delete p.facing; delete p.on;
         this.tmp.set(p.x, p.y + 0.012, p.z);
         if (p.mesh === held) this.hand.rehome(this.tmp); else p.mesh.position.copy(this.tmp);
       }
       p.mesh.visible = p.mesh === held || (!p.worn && Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z) < SEEN);
     }
+    /* the thing in the hand was on a man: he is drawn without it till it is back on him (one hand, one thing, one man) */
+    const mine = held ? this.list.find((p) => p.mesh === held) : undefined, what = mine?.worn && mine.on ? takenOf(mine.thing) : null;
+    const from = what ? { row: mine!.on!.row, man: mine!.on!.man, what } : null, key = from ? `${from.row}:${from.man}:${from.what}` : '';
+    if (key !== this.takenKey) { this.takenKey = key; this.o.taken?.(from); }
     return this.hand.update(dt);
   }
 
   dispose(): void {
     this.dead = true;
+    if (this.takenKey) this.o.taken?.(null);
     this.hand.dispose();
     this.o.scene.remove(this.group);
     for (const p of this.list) p.mesh.geometry.dispose();

@@ -128,6 +128,18 @@ const MOVING: ReadonlySet<Stage> = new Set(['route', 'approach', 'run', 'even'])
 /* the state a unit stands in: the record it has reached (come there before its minute, the record it went to) */
 const standingAt = (x: UnitAt): State => ((x.stage === 'halt' || x.stage === 'deploy') && x.to && x.legLength >= 1 ? x.toState! : x.state);
 
+/** The men of a formation's front rank a viewer can walk up to, nearest to a place `lx` metres along its front from its centre
+ *  (and to its mirror, for a formation counted from the other flank): not within six files of a line's end or two of a column's,
+ *  where they can be spared. Other formations: their first man. */
+export function frontMen(form: Formation, alive: number, g: { ranks: number; fileSpacing: number; columnFiles: number }, lx: number): number[] {
+  const R = Math.max(g.ranks, 1), wide = form === 'line' ? Math.ceil(alive / R) : form === 'column' ? Math.min(Math.max(g.columnFiles, 1), alive) : 0;
+  if (!wide) return [0];
+  const keep = Math.min(form === 'line' ? 6 : 2, Math.floor((wide - 1) / 2));
+  const file = (x: number): number => Math.min(wide - 1 - keep, Math.max(keep, Math.round(x / g.fileSpacing + (wide - 1) / 2)));
+  const men = [...new Set([file(lx), file(-lx)])].map((f) => (form === 'line' ? f * R : f)).filter((n) => n < alive);
+  return men.length ? men : [0];
+}
+
 export class Army {
   readonly units: ArmyUnit[] = [];
   /** the guns' shots of the last update still followed in the air (field3d/fire.ts) */
@@ -738,8 +750,11 @@ export class Army {
       const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
       const ox = late ? pose.toX ?? 0 : 0, oz = late ? pose.toZ ?? 0 : 0, c = Math.cos(yaw), sn = Math.sin(yaw);
       const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 };
-      /* every gun of a battery is looked at; of a battalion or a squadron — its flank man */
-      for (let m = 0, n = want === 'gun' ? alive : 1; m < n; m++) {
+      /* every gun of a battery is looked at; of a battalion or a squadron — the men of its front rank who stand by the place, not
+         its flank man: the flank company's skirmishers stand loose about him, and one must be able to walk up to the man (F-36) */
+      const lx = near ? c * (near.x - pose.x - ox) + sn * (near.z - pose.z - oz) : 0;
+      const men = want === 'gun' ? Array.from({ length: alive }, (_, k) => k) : near ? frontMen(form, alive, lines, lx) : [0];
+      for (const m of men) {
         const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
         const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x;
         const x = pose.x + ox + c * sx - sn * sl.z, z = pose.z + oz + sn * sx + c * sl.z;

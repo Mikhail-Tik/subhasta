@@ -3,7 +3,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { attachment, keeperKind, keptAt, lookAtWorn, lookDown, standBefore, standBy, thingAt, thingCode, thingFrom } from '../src/field3d/things';
+import { attachment, keeperKind, keptAt, lookAtWorn, lookDown, standBefore, standBy, takenOf, thingAt, thingCode, thingFrom } from '../src/field3d/things';
+import { TAKEN } from '../src/field3d/crowd';
+import { frontMen } from '../src/field3d/army';
+import { slotOf } from '../src/field3d/drill';
+import { era1812 } from '../src/data/eras/1812';
+import type { SynchronyCartridge } from '../src/types/chronoglobe';
 import { controlsOf, meaning } from '../src/field3d/shared/keys';
 
 const src = (file: string): string => readFileSync(join(__dirname, '..', 'src', file), 'utf8');
@@ -157,9 +162,9 @@ describe('a thing where it really was: on a man, at a gun (F-33)', () => {
   });
   it('the engines: the army gives the man nearest to the thing\'s place, the thing goes with him, and it comes back to where he is now', () => {
     const army = src('field3d/army.ts'), things = src('field3d/things.ts'), view = src('field3d/view.ts'), hand = src('field3d/shared/hand.ts');
-    expect(army).toMatch(/keeper\(unitId: string, kind: 'foot' \| 'horse' \| 'gun', near\?: \{ x: number; z: number \}\): \{ x: number; y: number; z: number; yaw: number; mounted: boolean \} \| null \{/);
-    /* of a battalion — its flank man of the front rank; of a battery — every gun is looked at; the nearest to the thing's place */
-    expect(army).toMatch(/for \(let m = 0, n = want === 'gun' \? alive : 1; m < n; m\+\+\)/);
+    expect(army).toMatch(/wearer\(unitId: string, kind: 'foot' \| 'horse' \| 'gun', near\?: \{ x: number; z: number \}\): \{ x: number; y: number; z: number; yaw: number; mounted: boolean; row: number; man: number \} \| null \{/);
+    /* of a battalion — men of its front rank by the place; of a battery — every gun is looked at; the nearest to the thing's place */
+    expect(army).toMatch(/const men = want === 'gun' \? Array\.from\(\{ length: alive \}, \(_, k\) => k\) : near \? frontMen\(form, alive, lines, lx\) : \[0\];/);
     expect(army).toMatch(/const d: number = near \? Math\.hypot\(x - near\.x, z - near\.z\) : best \? Infinity : 0;/);
     expect(things).toMatch(/const kept = p\.thing\.kept, k = kept\?\.by && this\.o\.keeper \? this\.o\.keeper\(kept\.by, keeperKind\(kept\.how\), p\.spot\) : null;/);
     /* a unit that is not on the ground at this hour: the thing lies on its spot and the card says so */
@@ -167,7 +172,7 @@ describe('a thing where it really was: on a man, at a gun (F-33)', () => {
     expect(view).toMatch(/p\.away \? ' В этот час части здесь нет: вещь лежит на своём месте\.' : ''/);
     expect(things).toMatch(/if \(p\.mesh === held\) this\.hand\.rehome\(this\.tmp\); else p\.mesh\.position\.copy\(this\.tmp\);/);
     expect(hand).toMatch(/rehome\(position: THREE\.Vector3\): void \{ if \(held\) home\.copy\(position\); \}/);
-    expect(view).toMatch(/const k = this\.army\?\.keeper\(unit, kind, near\) \?\? null;/);
+    expect(view).toMatch(/const k = this\.army\?\.wearer\(unit, kind, near\) \?\? null;/);
     /* a unit that has marched off the ground keeps nothing on it */
     expect(view).toMatch(/return k\.x > w0 \+ 20 && k\.x < e0 - 20 && k\.z > n0 \+ 20 && k\.z < s0 - 20 \? k : null;/);
     expect(view).toMatch(/const s = project\(p\.x, p\.y \+ p\.lift, p\.z\);/);
@@ -188,5 +193,73 @@ describe('coming up to a man who wears a thing (F-33)', () => {
   });
   it('the field view does so: face to face for a kiver or a musket, behind for a knapsack', () => {
     expect(src('field3d/view.ts')).toMatch(/p\.worn && p\.facing !== undefined \? standBefore\(p, p\.facing, back, p\.thing\.kept\?\.how === 'back'\) : standBy\(p, this\.camera\.position, back\)/);
+  });
+});
+
+describe('a thing taken from a man is not on him while the viewer holds it (F-36)', () => {
+  const kept = (how: string, shape = 'field-musket') => ({ shape, kept: { how, where: 'x', basis: 'y' } }) as never;
+  it('his headgear, what his hand carries, his knapsack, the bayonet alone; what the figure does not show changes nothing of his', () => {
+    expect(takenOf(kept('head', 'field-kiver'))).toBe('headgear');
+    expect(takenOf(kept('hands', 'field-musket'))).toBe('carried');
+    expect(takenOf(kept('hands', 'field-pike'))).toBe('carried');
+    expect(takenOf(kept('hands', 'field-bayonet'))).toBe('bayonet');
+    expect(takenOf(kept('back', 'field-ranets'))).toBe('pack');
+    expect(takenOf(kept('belt', 'field-pouch'))).toBe('belt'); expect(takenOf(kept('side', 'field-tesak'))).toBe('side');
+    for (const how of ['saddle', 'gun', 'ground']) expect(takenOf(kept(how)), how).toBeNull();
+    expect(takenOf({ shape: 'field-kiver' } as never)).toBeNull();
+  });
+
+  it('the things of the cartridge: every kiver, bearskin, musket, pike and knapsack that a man keeps is taken from his figure', () => {
+    const things = (era1812 as unknown as SynchronyCartridge).fieldThings ?? [], by = new Map(things.map((x) => [x.id, takenOf(x)]));
+    expect(by.get('borodino-kiver-1812')).toBe('headgear'); expect(by.get('moscow-bearskin-guard')).toBe('headgear'); expect(by.get('smolensk-kiver-1812')).toBe('headgear');
+    expect(by.get('borodino-musket-1808')).toBe('carried'); expect(by.get('borodino-fr-musket-1777')).toBe('carried'); expect(by.get('borodino-cossack-pike')).toBe('carried');
+    expect(by.get('borodino-bayonet-1808')).toBe('bayonet'); expect(by.get('smolensk-bayonet-1808')).toBe('bayonet');
+    expect(by.get('borodino-ranets-1808')).toBe('pack');
+    expect(by.get('borodino-suma-1808')).toBe('belt'); expect(by.get('borodino-tesak-1807')).toBe('side'); expect(by.get('smolensk-palash')).toBe('side');
+    /* pistols and a musket at the saddle are not drawn on a rider; a shot lies by its gun; what is on the ground is no one's */
+    for (const id of ['borodino-pistol-1809', 'smolensk-dragoon-musket-1809', 'borodino-shot-12pdr', 'moscow-furs']) expect(by.get(id), id).toBeNull();
+    expect(things.filter((x) => takenOf(x)).length).toBeGreaterThanOrEqual(17);
+  });
+
+  it('the crowd is told once when it changes, and the thing is the man\'s again when it is back on him or the ground is left', () => {
+    const crowd = src('field3d/crowd.ts'), army = src('field3d/army.ts'), things = src('field3d/things.ts'), view = src('field3d/view.ts');
+    /* the crowd's entry and its names are lane L's (L-54, tests/bare.test.ts): the same names here */
+    expect(TAKEN).toEqual({ headgear: 1, carried: 2, pack: 3, bayonet: 4, belt: 5, side: 6 });
+    expect(crowd).toMatch(/take\(from: \{ row: number; man: number; what: Taken \} \| null\): void/);
+    expect(army).toMatch(/mounted: want === 'horse', row: best\.row, man: best\.man \}/);
+    expect(things).toMatch(/const mine = held \? this\.list\.find\(\(p\) => p\.mesh === held\) : undefined, what = mine\?\.worn && mine\.on \? takenOf\(mine\.thing\) : null;/);
+    expect(things).toMatch(/if \(key !== this\.takenKey\) \{ this\.takenKey = key; this\.o\.taken\?\.\(from\); \}/);
+    expect(things).toMatch(/if \(this\.takenKey\) this\.o\.taken\?\.\(null\);/);
+    expect(view).toMatch(/const k = this\.army\?\.wearer\(unit, kind, near\) \?\? null;/);
+    expect(view).toMatch(/taken: \(from\) => this\.crowd\?\.take\(from\) \}\);/);
+  });
+});
+
+describe('the man one can walk up to: of the front rank, by the thing\'s place, not at the flanks (F-36)', () => {
+  const g = { ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 24, men: 417, files: 139, crewPerGun: 8 };
+  it('in a line: the front-rank man of the file nearest to the place, six files and more from either end', () => {
+    const F = Math.ceil(417 / 3);
+    /* the middle of the line */
+    expect(frontMen('line', 417, g, 0)).toEqual([69 * 3]);
+    /* twelve metres to one side of the centre: that file, and its mirror for a line counted from the other flank */
+    const [a, b] = frontMen('line', 417, g, 12);
+    expect(a! % 3).toBe(0); expect(b! % 3).toBe(0);
+    expect(slotOf('line', a!, 0.5, 417, g as never).x).toBeGreaterThan(11.5); expect(slotOf('line', a!, 0.5, 417, g as never).x).toBeLessThan(12.5);
+    expect(slotOf('line', b!, 0.5, 417, g as never).x).toBeLessThan(-11.5);
+    for (const n of [a!, b!]) expect(slotOf('line', n, 0.5, 417, g as never).rank).toBe(0);
+    /* a place beyond the flank: not the flank man — the sixth file from the end */
+    const far = frontMen('line', 417, g, 500);
+    expect(far).toEqual([(F - 1 - 6) * 3, 6 * 3]);
+    expect(far).not.toContain(0);
+    /* a thin line keeps what it can */
+    expect(frontMen('line', 9, g, 0)).toEqual([3]);
+    expect(frontMen('line', 2, g, 0)).toEqual([0]);
+  });
+  it('in a column: a man of its first rank, two files from its edge; other formations: their first man', () => {
+    const men = frontMen('column', 417, g, 0);
+    expect(men.length).toBeGreaterThan(0);
+    for (const n of men) { expect(n).toBeGreaterThanOrEqual(2); expect(n).toBeLessThan(22); expect(slotOf('column', n, 0.5, 417, g as never).rank).toBe(0); expect(slotOf('column', n, 0.5, 417, g as never).z).toBeLessThan(0.2); }
+    expect(frontMen('column', 417, g, 99)).toEqual([21, 2]);
+    for (const form of ['open', 'march', 'team', 'crew', 'escort'] as const) expect(frontMen(form, 60, g, 3), form).toEqual([0]);
   });
 });

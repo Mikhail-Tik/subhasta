@@ -530,13 +530,15 @@ export class FieldView {
         heightAt: (x, z) => g.heightAt(x, z), exposure: () => this.post.exposure * 1.22, frame: () => this.handFrame(),
         /* F-33: a thing a man keeps goes with that man — the army knows where he stands at this second */
         keeper: (unit, kind, near) => {
-          const k = this.army?.keeper(unit, kind, near) ?? null;
+          const k = this.army?.wearer(unit, kind, near) ?? null;
           if (!k) return null;
           /* a unit that has marched off the ground's relief (the Guard on its way to the Petrovsky palace) keeps nothing here:
              the thing lies on its spot until the men are back */
           const [w0, n0, e0, s0] = g.bounds;
           return k.x > w0 + 20 && k.x < e0 - 20 && k.z > n0 + 20 && k.z < s0 - 20 ? k : null;
-        } });
+        },
+        /* F-36: what the viewer has taken from a man, that man is drawn without — and with it again when it is given back */
+        taken: (from) => this.crowd?.take(from) });
       this.things = things;
       this.owned.push(things);
       void things.build().then(() => { if (this.dead) return; this.fillThings(); const want = this.thingWant; this.thingWant = null; if (want) this.showThing(want); });
