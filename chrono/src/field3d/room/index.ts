@@ -519,9 +519,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     fly: () => { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; },
     drop() { holding = ''; putBack(); eye.release(); commit(state, false); },
     sound(on) {
-      if (on) sound ??= createRoomSound(data.sound, { snow: weather.snow, crowd: !!data.clutter?.some((c) => c.kind === 'stander') });
+      if (on) sound ??= createRoomSound(data.sound, { snow: weather.snow, crowd: !!data.clutter?.some((c) => c.kind === 'stander') }, data);
       audible = on;
       if (sound) void (on ? sound.play() : sound.pause());
+    },
+    recording(file, over) {
+      sound ??= createRoomSound(data.sound, { snow: weather.snow, crowd: !!data.clutter?.some((c) => c.kind === 'stander') }, data);
+      sound.recording(file, over);
     },
     quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); },
     /* on to a neighbour: the page's address changes, and the page makes the way there under its haze (main.ts) */
@@ -814,6 +818,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
       sound.listen(camera.position, fwd, { fire: fire.position });
     }
+    ui.sung(sound && audible ? sound.heard : null);
     fabric.setLight(lightOf(sunLocal(data.date, state.hour ?? data.hour, data.lat).altitude).window * weather.window, f);
     falls?.update(camera.position, seconds, daylight);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');

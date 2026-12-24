@@ -8,6 +8,7 @@ import type { Act, Doing, Figure, Prop } from '../../types/sandbox';
 import { angle, habit } from './gait';
 import { HANDS, READY, rubbing, blowing, type Gesture, type Person } from './poses';
 import { hang, type Arm, type V3 } from './skeleton';
+import { singing } from './song';
 
 const clamp = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
 const smooth = (x: number): number => { const t = clamp(x); return t * t * (3 - 2 * t); };
@@ -127,7 +128,7 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
     });
     return { spans, round, off, looks, seated: f.pose === 'sit' || f.pose === 'write', p: people[i]!, single };
   });
-  return (i, t) => {
+  const at = (i: number, t: number): Now | null => {
     const q = plans[i];
     if (!q) return null;
     let u = (((t + q.off) % q.round) + q.round) % q.round, n = 0;
@@ -137,6 +138,15 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
     const by = lead(d.act), k = rest ? smooth(u / by) * (1 - smooth((u - last + by) / by)) : 1, way = WAYS[d.act], clock = q.single && !rest ? t + q.off : u;
     return { doing: d, n, k, laid: way ? way(clock, q.p, { seated: q.seated, prop: d.holds }) : [], look: q.looks[n]! };
   };
+  /* V-1: the scene's song is heard and this one is of its chorus: they take it up, whatever they were at, and go back to it after
+     (one who plays goes on playing). The one movement gives way to the other, so no hand jumps. */
+  return (i, t) => {
+    const was = at(i, t), s = smooth(singing(list[i]!.id));
+    if (s < 0.004 || list[i]!.does?.some((d) => d.act === 'play')) return was;
+    const k = s + (1 - s) * (was?.k ?? 0), old = was ? was.laid.map((l) => ({ ...l, k: (l.k * was.k * (1 - s)) / k })) : [];
+    return { doing: was?.doing ?? SONG, n: was?.n ?? 0, k, laid: [...old, ...WAYS.sing!(t, people[i]!, { seated: !!plans[i]?.seated }).map((l) => ({ ...l, k: (l.k * s) / k }))], look: was?.look ?? null };
+  };
 }
+const SONG: Doing = { act: 'sing', note: { text: 'Подхватывает песню.', provenance: [], evidence: 'reconstruction' } };
 /** blown on, rubbed: the hands of someone who only waits in the cold (poses.ts does it by itself for those without a doing) */
 export const COLD = { rubbing, blowing };

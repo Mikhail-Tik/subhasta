@@ -146,6 +146,8 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
   for (const s of scene.sound) lines.push([`sound.${s.id}`, s.note]);
   for (const f of scene.people ?? []) lines.push([`people.${f.id}`, f.note]);
   if (scene.choice) lines.push(['choice.prompt', scene.choice.prompt], ...scene.choice.options.map((o): [string, Sourced] => [`choice.${o.id}`, o.reveal]), ['choice.after', scene.choice.after]);
+  if (scene.song) lines.push(['song.note', scene.song.note], ['song.how', scene.song.how]);
+  for (const r of scene.recordings ?? []) lines.push([`recording.${r.id}`, r.note]);
   if (scene.weather) lines.push(['weather', scene.weather.note]);
   for (const k of scene.skyline ?? []) lines.push([`skyline.${k.label}`, k.note]);
   for (const [where, line] of lines) {
@@ -159,6 +161,20 @@ export function checkScene(scene: RoomScene, mode: 'draft' | 'release'): Issue[]
       if (p.certainty === 'U') warn(where, `отметка U: не сверено (${p.sourceId})`);
     }
     if (/без объявления войны|коренн\w+ перелом/i.test(line.text)) err(where, 'формула, отклонённая автором проекта (§8)');
+  }
+  /* the song (2.21): made by us from notes, so it never passes for a sound of its day; its voices belong to people of the scene. An old
+     recording names its place, its year and its terms */
+  if (scene.song) {
+    const folk = new Set((scene.people ?? []).map((f) => f.id));
+    if (scene.song.how.evidence !== 'reconstruction') err('song.how', 'песня собрана нами: пометка «реконструкция»');
+    if (!scene.song.note.provenance.length) err('song.note', 'песня без источника');
+    for (const p of scene.song.players) if (p.who ? !folk.has(p.who) : !p.at) err('song.players', `${p.part}: нет ни человека, ни места`);
+    for (const id of Object.keys(scene.song.sings)) if (!folk.has(id)) err('song.sings', `нет человека ${id}`);
+  }
+  for (const r of scene.recordings ?? []) {
+    if (!/\d{4}/.test(r.where)) err(`recording.${r.id}`, 'подлинная запись без года');
+    if (!r.rights.trim()) err(`recording.${r.id}`, 'подлинная запись без условий использования');
+    if (!r.note.provenance.length) err(`recording.${r.id}`, 'подлинная запись без источника');
   }
   /* the weather (2.18): its measures within their scales; what falls comes out of a cloud, and snow does not lie under a summer rain */
   const w = scene.weather;

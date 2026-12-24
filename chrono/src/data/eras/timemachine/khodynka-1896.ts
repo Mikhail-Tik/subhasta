@@ -247,7 +247,7 @@ const PLATE = 'Одежда — по цветной вклейке «Корон�
 const PLATE_AT = () => at('koronatsionny-sbornik-1899', 'т. 1, цветная вклейка после с. 324 (л. 478 копии)');
 
 export const khodynka1896: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.21',
   id: 'khodynka-1896',
   place: 'Москва',
   title: 'Ходынское поле: перед гуляньем',
@@ -444,15 +444,53 @@ export const khodynka1896: RoomScene = {
         at('krupskaya-1926', 'с. 25')) },
   ],
   sound: [
-    { id: 'crowd', space: 'pole', gain: 0.3, note: once('Гул лагеря и гармоники.', '«Обычный лагерный шум, в котором заметно преобладает дребезжание гармоник» (Дни…, с. 211); звук синтезирован.', at('dni-1896', 'с. 211')) },
+    { id: 'crowd', space: 'pole', gain: 0.3, note: once('Гул лагеря и гармоники.', '«Обычный лагерный шум, в котором заметно преобладает дребезжание гармоник» (Дни…, с. 211); звук синтезирован: гул множества голосов, из которого слов не разобрать.', at('dni-1896', 'с. 211')) },
     { id: 'fire', space: 'pole', gain: 0.2, note: once('Треск догорающих костров.', 'Костры по всему полю (Дни…, с. 211); звук синтезирован.', at('dni-1896', 'с. 211')) },
     { id: 'steps', space: 'pole', gain: 0.16, note: once('Шаги новых толп.', '«Со всех сторон прибывали новые и новые толпы» (Дни…, с. 214); звук синтезирован.', at('dni-1896', 'с. 213–214')) },
     { id: 'wind', space: 'pole', gain: 0.12, note: ours('Утренний ветер над полем.', 'Погоды утра 18 мая в прочитанном нет; звук синтезирован.') },
   ],
+  /* V-1: the song at the fire. The witness names one song and its first line only; no page we could open has its tune, and we do not
+     make one up. What is sung is a soldiers' song «занесена из Москвы», taken down by phonograph with its leader and its chorus in
+     three voices; the notes are in data/research/v93/kama.json, the singing is made by tools/sing.py */
+  song: {
+    title: '«Как по Каме, по реке»', dir: 'khodynka-1896',
+    note: once('Очевидец слышал здесь другую песню, «За речкой, за рекою, барышня гуляла». От неё осталась одна строка: напева мы не нашли и сочинять не стали. Поэтому поют солдатскую «Как по Каме»: к ней есть ноты, и её пели солдаты в Москве.',
+      'Линёва записала эту песню на фонограф от братьев Захаровых, ножевщиков из села Дьякова Муромского уезда: «Типичная солдатская песня… занесена из Москвы Иваном Захаровым» (рус. текст, с. XXXV), который «служил в солдатах в Москве» (с. XXXII). Что её пели на Ходынке, источника нет.',
+      at('dni-1896', 'с. 211'), at('lineva-1905', '№ 19, с. 67–70; рус. текст, с. XXXII, XXXV')),
+    how: ours('Запевала начинает «полным голосом», хор подхватывает на три голоса: так в нотах. Гармонь тульская, с дребезжанием, которое отметил очевидец; у дальних костров играют «Камаринскую».',
+      'Ноты и слова — по изданию Линёвой. Голоса синтезированы (никому из людей того времени не подражают), партия гармони, строй и вид её — наши: в нотах только голоса. Тульские гармонисты названы в программе гулянья (с. 14); «дребезжание гармоник» — «Дни…», с. 211. «Камаринская» — по записи от владимирских рожечников (Линёва, № 23, с. 78), на гармонь переложена нами. Дальше солдаты в песне бранят Аракчеева (куплеты 8–20): здесь звучат первые четыре куплета.',
+      at('lineva-1905', '№ 19, с. 67–70; № 23, с. 78'), at('narodny-prazdnik-1896', 'с. 14'), at('dni-1896', 'с. 211')),
+    rest: 26,
+    sings: { tenor: ['tenor', 'choir'], slushatelnitsa: ['choir'], starik: ['choir'] },
+    players: [
+      { part: 'garmon', who: 'garmonist', gain: 1.15, reach: 4 },
+      { part: 'tenor', who: 'tenor', gain: 1.5, reach: 5 },
+      { part: 'men', who: 'starik', gain: 1.0, reach: 4.5 },
+      { part: 'women', who: 'slushatelnitsa', gain: 0.75, reach: 4.5 },
+      /* «у всех ближайших костров сразу оживляются»: the same song from the two fires near by, as the sound comes over the field */
+      { part: 'men', at: [FIRES[0]![0], 1.2, FIRES[0]![1]], gain: 0.7, reach: 4.5, late: true },
+      { part: 'women', at: [FIRES[1]![0], 1.2, FIRES[1]![1]], gain: 0.8, reach: 5, late: true },
+      { part: 'men', at: [FIRES[1]![0] - 1.5, 1.2, FIRES[1]![1] + 1], gain: 0.7, reach: 5, late: true },
+      /* other garmons over the camp, between the rounds of the song */
+      { part: 'dance', at: [27, 1, 24], gain: 1.1, reach: 6, late: true, plays: 'rest' },
+      { part: 'dance2', at: [-33, 1, 31], gain: 0.8, reach: 6, late: true, plays: 'rest' },
+      /* the murmur: the wall of people at the buffets, the camp to either side */
+      { part: 'murmur', at: [0, 1.5, ZF + 9], gain: 0.75, reach: 11, plays: 'always' },
+      { part: 'murmur', at: [-34, 1.3, 16], gain: 0.5, reach: 10, plays: 'always' },
+      { part: 'murmur', at: [36, 1.3, 20], gain: 0.5, reach: 10, plays: 'always' },
+    ],
+  },
+  recordings: [
+    { id: 'denechek-1922', title: '«Последний нынешний денёчек»', where: 'Нью-Йорк, 18 мая 1922 года', who: 'Московский мужской квартет, тенор С. Сашко, с гармоникой',
+      file: 'khodynka-1896/denechek-1922.mp3', seconds: 151,
+      note: once('Это не Ходынка: студия, спустя 26 лет, за океаном. Но это настоящие голоса, поющие по-русски под гармонику.',
+        'Карточка Библиотеки Конгресса: «Male vocal quartet, with accordion», Victor 73532, матрица B-26368/2. Какая гармоника, в карточке не сказано.', at('loc-jukebox-61953', 'item 61953')),
+      rights: 'Library of Congress, National Jukebox. Запись издана более ста лет назад и в США находится в общественном достоянии.' },
+  ],
   people: [
     /* the fire by which the things lie: a harmonist and his listeners */
     { id: 'garmonist', space: 'pole', dress: 'peasant-19c', pose: 'sit', at: [FIRE[0] + 1.75, FIRE[1] + 0.95], turn: facing([FIRE[0] + 1.75, FIRE[1] + 0.95], FIRE), palette: [0xc8b89a, 0x4a4038, 0xa83a2a], height: 1.72,
-      note: once('Гармонист у костра.', PLATE + '«Кто играет на гармони и мурлычет песню» (Дни…, с. 211). Гармоники в руках фигура не держит.', at('dni-1896', 'с. 211'), PLATE_AT()) },
+      note: once('Гармонист у костра.', PLATE + '«Кто играет на гармони и мурлычет песню» (Дни…, с. 211). Гармонь считаем тульской: «Тульские гармонисты (10 человек)» названы в программе этого гулянья (с. 14).', at('dni-1896', 'с. 211'), at('narodny-prazdnik-1896', 'с. 14'), PLATE_AT()) },
     { id: 'slushatelnitsa', space: 'pole', dress: 'rus-woman', pose: 'sit', at: [FIRE[0] - 0.6, FIRE[1] - 2.0], turn: facing([FIRE[0] - 0.6, FIRE[1] - 2.0], FIRE), palette: [0xe0d6c0, 0xb83a2e, 0xc8a23a], height: 1.6,
       note: once('Крестьянка в красном платке слушает песню.', PLATE + 'Сарафан и платок — облик модели.', PLATE_AT()) },
     { id: 'starik', space: 'pole', dress: 'peasant-18c', pose: 'sit', at: [FIRE[0] - 2.2, FIRE[1] + 1.2], turn: facing([FIRE[0] - 2.2, FIRE[1] + 1.2], FIRE), palette: [0x6a5a48, 0x8b7f6a, 0x6a4a2a], height: 1.7,
@@ -523,6 +561,13 @@ export const khodynka1896: RoomScene = {
   clutter,
   smoke: [[FIRE[0], 0.6, FIRE[1]], ...FIRES.slice(0, 14).map(([x, z]): [number, number, number] => [x, 0.5, z])],
   sources: [
+    { id: 'lineva-1905', sourceType: 'academic_monograph', host: 'facsimile', authorOrInstitution: 'Е. Э. Линёва',
+      title: 'Великорусские песни в народной гармонизации (The Peasant Songs of Great Russia). Записаны Е. Линёвой. СПб.: Имп. Академия наук, 1905', year: 1905,
+      url: 'https://archive.org/details/peasantsongsofgr00line',
+      note: 'Песни записаны на фонограф и переложены на ноты со всеми голосами. № 19 (изобр. n194–n197) и № 23 (n205) прочитаны и переписаны по снимкам страниц; рус. текст, с. XXXII и XXXV (n109, n112), — по распознанному тексту. Прочитано 24.12.2026.' },
+    { id: 'loc-jukebox-61953', sourceType: 'museum_catalog', host: 'library', authorOrInstitution: 'Library of Congress, National Jukebox',
+      title: 'Posledny nyneschny denechek. Moscow Male Quartet; S. Sashko, tenor. Victor 73532 (New York, 18 May 1922)', year: 1922,
+      url: 'https://www.loc.gov/item/jukebox-61953/', note: 'Карточка записи и сама запись. Прочитано 24.12.2026.' },
     { id: 'koronatsionny-sbornik-1899', sourceType: 'archival_doc', host: 'facsimile', authorOrInstitution: 'Министерство императорского двора (ред. В. С. Кривенко)',
       title: 'Коронационный сборник. Т. 1. СПб.: Экспедиция заготовления государственных бумаг, 1899', year: 1899,
       url: 'https://archive.org/details/koronatsionnyjsbornikt19',
@@ -567,6 +612,8 @@ export const khodynka1896: RoomScene = {
   weather: { cover: 0.18, haze: 0.1, wind: { k: 0.15 },
     note: once('Рассвет, солнце встаёт над полем.', '«Дни…», с. 213—214: лагерь «постепенно освещался лучами восходящего солнца»; утренняя дымка и слабый ветер — наше допущение.', at('dni-1896', 'с. 213–214')) },
   gaps: [
+    'Напева песни «За речкой, за рекою, барышня гуляла», которую очевидец слышал у костров (Дни…, с. 211), мы не нашли: её нет ни у Соболевского, ни у Шейна, ни у Линёвой в открытых копиях. В сцене звучит другая песня, и карточка песни говорит об этом прямо.',
+    'Звукозаписи Ходынского поля 1896 года нет. Всё, что слышно в сцене, — реконструкция; старая запись 1922 года звучит только по нажатию и подписана местом и годом.',
     'Сколько людей погибло, источники говорят по-разному: Витте — «убито и искалечено около двух тысяч» (с. 53, 58); редакция издания дневника 1923/1991 г. — «по официальным данным, 2000 человек» погибло (с. 129); брошюра 1917 г. — «до восьми тысяч» (вклейка, л. 42). Официального отчёта о числе жертв мы не нашли; на экране — только слова Витте.',
     'Давка не изображается: сцена кончается на рассвете, до раздачи. Что было дальше, сказано только в финале квеста, словами источников.',
     'Почему толпа ринулась к буфетам, источники объясняют по-разному: «Коронационный сборник» — народ «неудержимо теснился вперёд» задолго до раздачи (с. 324); брошюра 1917 г. — слухи о подарках, провалившиеся колодцы, узкие проходы и раздатчики, бросавшие узелки в толпу (с. 31, 34–35). Мы не выбираем одно объяснение.',
