@@ -4539,5 +4539,35 @@
   "date": "1804–1815",
   "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
   "why": "The palace where Napoleon held court on his birthday in August 1811. The Rijksmuseum dates the sheet 1775–1815; its title names the Emperor, so it is after May 1804."
+ },
+ {
+  "key": "brown-226557-swedish-cavalry-infantry-ramberg-1809",
+  "src": "brown:226557",
+  "for": [
+   "frame-barclay-kvarken-ice-1809"
+  ],
+  "score": 1,
+  "cap": {
+   "en": "Swedish cavalry and infantry, hand-coloured etching by J. B. Hössel after J. H. Ramberg, 1809",
+   "ru": "Шведская кавалерия и пехота, раскрашенный офорт И. Б. Хёссельа по рисунку И. Г. Рамберга, 1809"
+  },
+  "date": "1809",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The Swedish army as a print of 1809 showed it: the troops Barclay's men came over the ice to meet."
+ },
+ {
+  "key": "rijks-200667175-tornea-umea-suecia-antiqua",
+  "src": "rijks:200667175",
+  "for": [
+   "frame-barclay-kvarken-ice-1809"
+  ],
+  "score": 0,
+  "cap": {
+   "en": "Torneå and Umeå, engraving by J. van den Aveele for «Suecia antiqua et hodierna», Stockholm, 1701",
+   "ru": "Торнео и Умео, гравюра Й. ван ден Авеле для «Suecia antiqua et hodierna», Стокгольм, 1701"
+  },
+  "date": "1701",
+  "rights_read": "read again by tools/harvest_pics.py from the institution's own record before the picture is kept",
+  "why": "The two towns on the Swedish shore of the Gulf of Bothnia the Russian columns marched on in March 1809, as they looked a century before."
  }
 ]

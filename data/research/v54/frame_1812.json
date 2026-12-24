@@ -877,6 +877,14 @@
      "kind": "city",
      "rank": 2,
      "modern": "Хамина"
+    },
+    {
+     "id": "kvarken",
+     "name": "Кваркен",
+     "lat": 63.51,
+     "lng": 20.92,
+     "kind": "region",
+     "rank": 2
     }
    ],
    "beats": [

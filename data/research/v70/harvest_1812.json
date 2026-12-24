@@ -7257,5 +7257,59 @@
     "ru": "Большой парад императора во дворе Тюильрийского дворца, офорт О. К. С. Леграна по рисунку, подписанному «Нодé», изд. Пьера Жана, Париж, 1804–1815"
    }
   }
+ },
+ {
+  "for": [
+   "frame-barclay-kvarken-ice-1809"
+  ],
+  "pic": {
+   "key": "brown-226557-swedish-cavalry-infantry-ramberg-1809",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226557/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Ramberg, Johann Heinrich, 1763-1840 (artist); Hoessel, Johann Baptiste, died 1824 (engraver)",
+   "year": 1809,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:226557/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1219,
+   "w0": 3000,
+   "h0": 2285,
+   "date": "1809",
+   "title": "Swedish cavalry and infantry",
+   "cap": {
+    "en": "Swedish cavalry and infantry, hand-coloured etching by J. B. Hössel after J. H. Ramberg, 1809",
+    "ru": "Шведская кавалерия и пехота, раскрашенный офорт И. Б. Хёссельа по рисунку И. Г. Рамберга, 1809"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-barclay-kvarken-ice-1809"
+  ],
+  "pic": {
+   "key": "rijks-200667175-tornea-umea-suecia-antiqua",
+   "page": "https://id.rijksmuseum.nl/200667175",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "prentmaker: Johannes Jacobsz van den Aveele (vermeld op object), Stockholm",
+   "year": 1701,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/EuVkc/full/max/0/default.jpg",
+   "w": 1600,
+   "h": 1231,
+   "w0": 3000,
+   "h0": 2308,
+   "date": "1701",
+   "title": "Gezicht op Torneå en Umeå",
+   "cap": {
+    "en": "Torneå and Umeå, engraving by J. van den Aveele for «Suecia antiqua et hodierna», Stockholm, 1701",
+    "ru": "Торнео и Умео, гравюра Й. ван ден Авеле для «Suecia antiqua et hodierna», Стокгольм, 1701"
+   }
+  }
  }
 ]

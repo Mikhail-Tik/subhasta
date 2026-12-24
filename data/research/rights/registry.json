@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 336,
-  "open": 336,
+  "pictures": 338,
+  "open": 338,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
   "at_least_2000px": 131,
-  "original_at_least_2000px": 196
+  "original_at_least_2000px": 198
  },
  "pictures": [
   {
@@ -1350,6 +1350,27 @@
    "file": "data/research/v35/pictures/brown-226557-swedish-cavalry-infantry.jpg",
    "used": [
     "data/research/v70/harvest_1812.json → frame-savar-1809"
+   ],
+   "inst": "Anne S. K. Brown Military Collection, Brown University Library",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226557/",
+   "rights": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "original": "https://repository.library.brown.edu/iiif/image/bdr:226557/full/full/0/default.jpg",
+   "title": "Swedish cavalry and infantry",
+   "author": "Ramberg, Johann Heinrich, 1763-1840 (artist); Hoessel, Johann Baptiste, died 1824 (engraver)",
+   "year": 1809,
+   "w0": 3000,
+   "h0": 2285,
+   "use": "website",
+   "w": 1600,
+   "h": 1219,
+   "kb": 522,
+   "status": "open"
+  },
+  {
+   "key": "brown-226557-swedish-cavalry-infantry-ramberg-1809",
+   "file": "data/research/v35/pictures/brown-226557-swedish-cavalry-infantry-ramberg-1809.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-barclay-kvarken-ice-1809"
    ],
    "inst": "Anne S. K. Brown Military Collection, Brown University Library",
    "page": "https://repository.library.brown.edu/studio/item/bdr:226557/",
@@ -6473,6 +6494,27 @@
    "w": 1555,
    "h": 2000,
    "kb": 429,
+   "status": "open"
+  },
+  {
+   "key": "rijks-200667175-tornea-umea-suecia-antiqua",
+   "file": "data/research/v35/pictures/rijks-200667175-tornea-umea-suecia-antiqua.jpg",
+   "used": [
+    "data/research/v70/harvest_1812.json → frame-barclay-kvarken-ice-1809"
+   ],
+   "inst": "Rijksmuseum, Amsterdam",
+   "page": "https://id.rijksmuseum.nl/200667175",
+   "rights": "Public Domain (Rijksmuseum)",
+   "original": "https://iiif.micr.io/EuVkc/full/max/0/default.jpg",
+   "title": "Gezicht op Torneå en Umeå",
+   "author": "prentmaker: Johannes Jacobsz van den Aveele (vermeld op object), Stockholm",
+   "year": 1701,
+   "w0": 3000,
+   "h0": 2308,
+   "use": "website",
+   "w": 1600,
+   "h": 1231,
+   "kb": 426,
    "status": "open"
   },
   {
