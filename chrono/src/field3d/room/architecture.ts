@@ -154,15 +154,42 @@ function dressBox(part: FabricPart, kit: Kit): void {
     kit.box(B, 0, 0, 0, W + 2 * e, pb * (k + 1) / R.steps, D + 2 * e, plinthMat, { wash: false });
   }
 
-  /* a log house: courses of logs on each wall, the ends standing out past the corners, the cross walls half a log higher */
+  /* the door when there is a porch: on the +z face, at the porch's floor */
+  const porchFloor = !d0.porch ? pb : wood ? Math.max(pb, 0.9) : style === 'rus-stone' ? Math.max(pb, 0.6) : pb;
+  const doorW = wood ? 1.0 : style === 'classical' || style === 'manor' || style === 'baroque' ? 1.8 : 1.4;
+  const doorH = wood ? 1.9 : Math.min(3.6, Math.max(2.2, (fh || 3.4) * 0.78));
+  /** the windows of face i (length L): [centre along the face, width, sill, height, storey] */
+  const windowsOf = (L: number, i: number): [number, number, number, number, number][] => {
+    const n = L === long ? bays : Math.max(L > 3.5 ? 1 : 0, Math.round((bays * L) / long));
+    const s = n ? L / n : L, out: [number, number, number, number, number][] = [];
+    if (n && floors) for (let j = 0; j < floors; j++) for (let b = 0; b < n; b++) {
+      const cx = -L / 2 + s * (b + 0.5);
+      const shop = style === 'tenement' && j === 0;
+      const ww = Math.min(R.win[0] * s * (shop ? 1.3 : 1), style === 'classical' ? 1.6 : 1.4);
+      const wh = R.win[1] * fh * (shop ? 1.15 : 1);
+      if (d0.porch && i === 0 && j === 0 && Math.abs(cx) < doorW / 2 + ww / 2 + 0.3) continue;
+      out.push([cx, ww, pb + j * fh + (fh - wh) * 0.42, wh, j]);
+    }
+    return out;
+  };
+
+  /* a log house: courses of logs on each wall, the ends standing out past the corners, the cross walls half a log higher. B-55: a
+     house one walks into (`open`) has its courses broken at the windows, so the panes look out of the room and not on to the logs
+     (a course is broken where its middle falls within the window's height) */
   if (wood) {
     const run = H - pb, dl = run / LOG > 40 ? run / 40 : LOG, n = Math.floor(run / dl);
     const logMat: Material = wall === 'timber' || wall === 'oak' ? wall : 'log';
     faces(B, w, d, (F, L, i) => {
-      const lift = i % 2 ? dl / 2 : 0;
+      const lift = i % 2 ? dl / 2 : 0, end = (L + 0.7) / 2;
+      const holes = d0.open ? windowsOf(L, i) : [];
       for (let c = 0; c < n - (lift ? 1 : 0); c++) {
         const y = pb + lift + (c + 0.5) * dl;
-        kit.log(F, 0, y, 0, dl * 0.98, L + 0.7, logMat, 'x', { seg: 8, vOff: -(part.at[1] + pb + lift) });
+        const cuts = holes.filter(([, , sill, wh]) => y > sill && y < sill + wh).map(([cx, ww]): [number, number] => [cx - ww / 2, cx + ww / 2]).sort((a, b) => a[0] - b[0]);
+        let from = -end;
+        for (const [a, b] of [...cuts, [end, end] as [number, number]]) {
+          if (a - from > 0.02) kit.log(F, (from + a) / 2, y, 0, dl * 0.98, a - from, logMat, 'x', { seg: 8, vOff: -(part.at[1] + pb + lift) });
+          from = Math.max(from, b);
+        }
       }
     });
   }
@@ -175,23 +202,13 @@ function dressBox(part: FabricPart, kit: Kit): void {
     kit.box(B, 0, H - 0.12, 0, W + 0.52, 0.18, D + 0.52, trim, { wash: tw });
   } else if (wood) kit.box(B, 0, H - 0.3, 0, W + 0.12, 0.3, D + 0.12, 'board', { wash: false });
 
-  /* the door when there is a porch: on the +z face, at the porch's floor */
-  const porchFloor = !d0.porch ? pb : wood ? Math.max(pb, 0.9) : style === 'rus-stone' ? Math.max(pb, 0.6) : pb;
-  const doorW = wood ? 1.0 : style === 'classical' || style === 'manor' || style === 'baroque' ? 1.8 : 1.4;
-  const doorH = wood ? 1.9 : Math.min(3.6, Math.max(2.2, (fh || 3.4) * 0.78));
 
   /* the windows, the pilasters and the merlons on each face */
   faces(B, w, d, (F0, L, i) => {
     const F = F0.sub(0, 0, skin);
     const n = L === long ? bays : Math.max(L > 3.5 ? 1 : 0, Math.round((bays * L) / long));
     const s = n ? L / n : L;
-    if (n && floors) for (let j = 0; j < floors; j++) for (let b = 0; b < n; b++) {
-      const cx = -L / 2 + s * (b + 0.5);
-      const shop = style === 'tenement' && j === 0;
-      const ww = Math.min(R.win[0] * s * (shop ? 1.3 : 1), style === 'classical' ? 1.6 : 1.4);
-      const wh = R.win[1] * fh * (shop ? 1.15 : 1);
-      if (d0.porch && i === 0 && j === 0 && Math.abs(cx) < doorW / 2 + ww / 2 + 0.3) continue;
-      const sill = pb + j * fh + (fh - wh) * 0.42;
+    for (const [cx, ww, sill, wh, j] of windowsOf(L, i)) {
       const head = R.head === 'pediment' && style === 'classical' ? (j === 1 || floors === 1 ? 'pediment' : 'hood')
         : R.head === 'pediment' && style === 'tenement' ? (j === 1 ? 'pediment' : j === 0 ? 'none' : 'hood')
         : R.head === 'pediment' && style === 'baroque' && j === floors - 1 && floors > 1 ? 'hood' : R.head;

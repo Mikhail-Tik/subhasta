@@ -5,10 +5,11 @@
 import type { Figure, Lens, RoomItem, RoomScene, Sourced } from '../../types/sandbox';
 import { LENSES, LENS_NAMES } from '../../types/sandbox';
 import type { Horizon, SandboxState } from '../../core/sandbox';
-import { eggsFound, questStep } from '../../core/sandbox';
+import { choiceOpen, eggsFound, questStep } from '../../core/sandbox';
 import { controlsOf } from '../shared/keys';
 import { doorDistance, neighbourLine, type Neighbour } from '../shared/doors';
 import { tie } from '../../ui/format';
+import { WOMEN } from './people';
 import { likenessOf, type Likeness } from './likeness';
 import { weatherLine } from './weather';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
@@ -21,6 +22,8 @@ export interface RoomUiOps {
   space(id: string): void;
   take(id: string): void;
   act(id: string): void;
+  /** 2.20: an answer to the scene's question, or the same one again to take it back */
+  choose(id: string): void;
   drop(): void;
   /** «Взять в руки» ↔ back to looking at it in its place */
   hand(): void;
@@ -70,6 +73,23 @@ function sourcesOf(scene: RoomScene, line: Sourced): HTMLElement {
     box.append(row);
   }
   return box;
+}
+
+/** H-2: what a figure of the scene is busy with, where it is going and why, what is on its mind, what it says — as the sources have it;
+ *  a doing that is our guess says so beside it. */
+function dayOf(f: Figure): HTMLElement[] {
+  if (!f.does?.length) return [];
+  const box = el('dl', 'rm-day'), row = (k: string, v: string, ours = false): void => {
+    const dd = el('dd', '', v);
+    if (ours) dd.append(' ', el('span', 'rm-ours', 'реконструкция'));
+    box.append(el('dt', '', k), dd);
+  };
+  f.does.forEach((d, i) => row(i ? '' : WOMEN.has(f.dress) ? 'Чем занята' : 'Чем занят', d.note.text, d.note.evidence === 'reconstruction'));
+  const all = (k: 'goal' | 'mind' | 'says'): string[] => [...new Set(f.does!.map((d) => d[k]).filter((x): x is string => !!x))];
+  for (const x of all('goal')) row('Куда и зачем', x);
+  for (const x of all('mind')) row('Что на душе', x);
+  for (const x of all('says')) row('Говорит', x);
+  return [box];
 }
 
 /** lane P: what a historical person's face, hair and build are drawn from — the portraits and photographs of the likeness record
@@ -236,9 +256,11 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     h.append(el('h2', '', text), button('rm-x', '×', 'Закрыть', onClose));
     return h;
   }
-  function more(line: Sourced): HTMLElement {
+  function more(line: Sourced, ...rest: Sourced[]): HTMLElement {
     const d = el('details', 'rm-more');
     d.append(el('summary', '', 'Источник +'), sourcesOf(scene, line));
+    /* a person's doings are vouched for one by one, under their own words */
+    for (const r of rest) d.append(el('p', 'rm-src-of', r.text), sourcesOf(scene, r));
     return d;
   }
   function open(what: 'same' | 'sources' | 'keys') {
@@ -389,8 +411,26 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       if (n > 0) quest.append(el('p', 'rm-quest-was', steps[n - 1]!.reveal.text));
     }
     quest.dataset.step = String(n);
+    /* the question of the moment: what each did, and what came of it; a second touch takes the answer back */
+    const c = scene.choice;
+    quest.dataset.choice = String(!!c && choiceOpen(scene, current));
+    if (c && choiceOpen(scene, current)) {
+      const box = el('div', 'rm-choice'), mine = c.options.find((o) => o.id === current.choice);
+      const row = el('div', 'rm-choice-row');
+      row.setAttribute('role', 'group'); row.setAttribute('aria-label', c.prompt.text);
+      for (const o of c.options) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = tie(o.label); b.className = 'rm-choice-b';
+        b.setAttribute('aria-pressed', String(o === mine));
+        b.addEventListener('click', () => ops.choose(o.id), { signal });
+        row.append(b);
+      }
+      box.append(el('p', 'rm-choice-q', c.prompt.text), row);
+      if (mine) box.append(el('p', 'rm-choice-is', mine.reveal.text), el('p', 'rm-choice-after', c.after.text));
+      if (mine && n < 3) quest.replaceChildren(kick, box); else quest.append(box);
+    }
   }
-  let lastStep = -1;
+  let lastStep = -1, lastChoice: string | undefined;
   return {
     /** the state changed: the bar, the marks, the quest, the sheet follow */
     show(state: SandboxState, holding: string, inHand = false) {
@@ -405,6 +445,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       root.dataset.lens = state.lens;
       const n = questStep(scene, state);
       if (n !== lastStep) { if (lastStep >= 0 && n > lastStep) flash(n >= 3 ? 'Расследование разгадано' : `Шаг ${n} из 3`); lastStep = n; renderQuest(); }
+      if (state.choice !== lastChoice) { lastChoice = state.choice; renderQuest(); }
       for (const e of eggsFound(scene, state)) {
         if (!seenEggs.has(e.id)) { seenEggs.add(e.id); if (prevLooked.length < state.looked.length) flash(`Находка: ${e.title}`); }
       }
@@ -459,13 +500,16 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     },
     /** A figure of the scene was touched: who it is in a line or two, and on what ground under «Источник +» (the document, the
      *  witness, the iconography its dress was checked against). The scene and its clock go on. */
-    showFigure(f: Figure) {
+    showFigure(f: Figure, heed?: string) {
       if (held) return;
       showing = 'figure';
       sheet.replaceChildren();
       sheet.hidden = false;
       sheet.dataset.figure = f.id;
-      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), more(f.note));
+      const src = more(f.note, ...(f.does ?? []).map((d) => d.note));
+      /* how the figure answers the viewer is ours, and is said so where the sources are (F-34) */
+      if (heed) src.append(el('p', 'rm-heed', heed));
+      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), ...dayOf(f), src);
       const like = likenessOf(f.id);
       if (like) sheet.append(lookOf(like));
     },

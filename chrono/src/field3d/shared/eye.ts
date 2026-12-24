@@ -127,6 +127,8 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
   const eyeY = () => land.ground(pos.x, pos.z) + (land.eye ?? EYE);
   /** what a flight's heights are counted from: the ground under the eye over open country, the place's zero in a room */
   const base = () => (land.aboveGround ? land.ground(pos.x, pos.z) : 0);
+  /** B-55: the highest the eye goes when it looks at a thing: 0,2 m under the place's ceiling */
+  const underCeiling = () => base() + land.ceiling - 0.2;
   /* over open country a flight keeps its height over the land: the ground under the eye a frame ago */
   let groundWas = 0;
   /** a point of the walkable ground nearest to (x, z): its limits only */
@@ -388,7 +390,8 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
       const dir = new THREE.Vector3().subVectors(pos, centre).setY(0);
       if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
       dir.normalize();
-      const az = Math.atan2(dir.x, dir.z), el = 0.42;
+      /* B-55: looked down on from above, but under a room's ceiling (an icon shelf high in a corner sent the eye through it) */
+      const az = Math.atan2(dir.x, dir.z), el = Math.min(0.42, Math.asin(THREE.MathUtils.clamp((underCeiling() - centre.y) / r, -0.3, 1)));
       const to = new THREE.Vector3(centre.x + Math.sin(az) * Math.cos(el) * r, centre.y + Math.sin(el) * r, centre.z + Math.cos(az) * Math.cos(el) * r);
       fly(to, centre, 1100);
       pendingOrbit = { centre: centre.clone(), az, el, r, wantAz: az, wantEl: el, wantR: r, vAz: { v: 0 }, vEl: { v: 0 }, vR: { v: 0 } };
@@ -444,6 +447,7 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
         o.el = spring(o.el, o.vEl, o.wantEl, 9, dt);
         o.r = spring(o.r, o.vR, o.wantR, 9, dt);
         pos.set(o.centre.x + Math.sin(o.az) * Math.cos(o.el) * o.r, o.centre.y + Math.sin(o.el) * o.r, o.centre.z + Math.cos(o.az) * Math.cos(o.el) * o.r);
+        pos.y = Math.min(pos.y, underCeiling());
         [wantYaw, wantPitch] = aimAt(pos, o.centre);
         wantYaw = unwrap(yaw, wantYaw);
         yaw = spring(yaw, vYaw, wantYaw, 14, dt);

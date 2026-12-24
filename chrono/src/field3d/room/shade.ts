@@ -52,7 +52,7 @@ export function buildShade(geometry: THREE.BufferGeometry, uniforms: Record<stri
   const depth = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, fog: false });
   depth.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\n' + pose).replace('#include <begin_vertex>', 'mat3 turnN; vec3 transformed = deform(position, turnN);');
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\n' + pose).replace('#include <begin_vertex>', 'vec4 turnQ; vec3 transformed = deform(position, turnQ);');
   };
   depth.customProgramCacheKey = () => 'room-people-shade';
   const caster = new THREE.Mesh(geometry, depth);

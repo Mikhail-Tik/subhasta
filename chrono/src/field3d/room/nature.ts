@@ -681,6 +681,8 @@ export interface Outdoors {
   light(l: OutdoorLight): void;
   /** the clock and the eye; true while a frame is needed (something moves, or a surface has just arrived) */
   update(t: number, eye?: { x: number; y: number; z: number }): boolean;
+  /** 2.20: the work of the scene's hall stops or goes on (RoomScene.halt) */
+  halt(on: boolean): void;
   /** the roads' painted surfaces at a size (pixels a side) */
   paint(size: number): void;
   dispose(): void;
@@ -711,7 +713,7 @@ export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(d
   const { wind } = weather;
   const bends = bendsOf(data), water = buildWater(surfaced(data.water ?? [], data.fabric), wind, bends);
   const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat, wind }, ((bank, hill) => (p: Placed) => hill(bank(p)))(banked(data.water ?? [], bends), uphill(data.fabric?.parts ?? [])));
-  const clutter = buildClutter(data.clutter ?? []), throng = buildThrong(data);
+  const clutter = buildClutter(data.clutter ?? [], data.halt && data.spaces.find((s) => s.id === data.halt!.space)), throng = buildThrong(data);
   const roads = buildRoads(data.roads ?? [], weather.wet);
   const fires = buildOpenFires(data.clutter ?? [], clutter?.group ?? null);
   const smoke = buildSmoke(data.smoke ?? [], wind);
@@ -741,6 +743,7 @@ export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(d
       throng?.update(t, eye); roads?.update(t); water?.update(t); groves?.update(t); clutter?.update(t); smoke?.update(t); fires?.update(t); turf?.update(t);
       return animated || (roads?.fresh() ?? false);
     },
+    halt(on) { clutter?.halt(on); },
     /* the size stands for the tier: the banks are mirrored from the middle one up */
     paint(size) { roads?.paint(size); water?.mirror(size >= 512, [turf?.mesh, smoke?.points].flatMap((o) => o ?? [])); },
     dispose() { water?.dispose(); groves?.dispose(); clutter?.dispose(); throng?.dispose(); roads?.dispose(); smoke?.dispose(); fires?.dispose(); turf?.dispose(); night.dispose(); group.removeFromParent(); },

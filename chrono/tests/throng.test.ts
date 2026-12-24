@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { STUFF } from '../src/field3d/room/cloth';
 import { buildOutdoors } from '../src/field3d/room/nature';
-import { DRESSES, inScene, SEAT, WOMEN } from '../src/field3d/room/people';
+import { DRESSES, inScene, overDress, SEAT, WOMEN } from '../src/field3d/room/people';
 import { buildThrong, made, mouthOf, plainForm, throngOf } from '../src/field3d/room/throng';
 
 const scenes = (await Promise.all(Object.values(ROOM_SCENES).map((load) => load()))).filter((s) => s.clutter?.some((c) => c.kind === 'stander' || c.kind === 'sitter'));
@@ -34,7 +34,7 @@ describe('who stands in a crowd', () => {
   });
   it('goes bareheaded where the procession went bareheaded: only a headscarf or a cap far aside at the Narva Gate', () => {
     const { souls, makes } = throngOf(of('bloody-sunday-1905'));
-    for (const p of souls.filter((q) => q.z > 28 && Math.abs(q.x) < 12)) { const m = makes[p.make]!; expect(['none', 'kerchief']).toContain(m.over?.hat ?? DRESSES[m.figure.dress].hat); }
+    for (const p of souls.filter((q) => q.z > 28 && Math.abs(q.x) < 12)) { const m = makes[p.make]!; expect(['none', 'kerchief', 'bigshawl']).toContain(overDress({ ...DRESSES[m.figure.dress], ...m.over }, m.figure.wears, WOMEN.has(m.figure.dress)).hat); }
   });
   it('never sets two of one make side by side', () => {
     let near = 0, all = 0;

@@ -12,6 +12,7 @@
 
 import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
+import { atWork } from './tarutino-people-1812';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -38,6 +39,65 @@ const SQ = { x: 11, z: 6, w: 8, d: 7 };                 // Kutuzov's izba, its f
 const TABLE = { x: 6.2, z: 8.6, h: 0.74 };
 const FIRE = { x: -4.2, z: 10.2 };
 const CHAIR = { x: -38.4, z: 26.6 };                       // B-51: a Voltaire chair at the bivouac fire west of the village (the place: ours)
+/* B-55: inside Kutuzov's izba: the room within its log walls, its floor at the plinth's height, the stove in the corner by the door,
+   the table in the red corner opposite (the room's plan and everything in it: ours, after the common izba; that Kutuzov received
+   the envoy «в избе» — Михайловский-Данилевский, ч. 3, с. 77) */
+const IN = { x0: SQ.x - SQ.w / 2 + 0.05, x1: SQ.x + SQ.w / 2 - 0.05, z0: SQ.z - SQ.d / 2 + 0.05, z1: SQ.z + SQ.d / 2 - 0.05 };
+const LT = 0.22, FLOOR = 0.35, ICEIL = 2.62;
+const DOOR_Z = SQ.z + 1.16;                                 // the door in the street wall, between its windows
+const OVEN = { x0: IN.x0 + LT, x1: IN.x0 + LT + 1.98, z0: IN.z1 - LT - 1.48, z1: IN.z1 - LT, h: 1.9 };
+const ITABLE = { x: IN.x1 - LT - 1.37, z: IN.z0 + LT + 1.05, w: 1.9, d: 1.2, h: 0.78 };
+/** the room's log lining: pieces round its openings, [centre, width, kind] along the wall; a window sits where the house's own
+ *  window is drawn outside (three on each face), so its pane shows through */
+type Hole = [number, number, 'window' | 'door'];
+function lining(axis: 'x' | 'z', fixed: number, from: number, to: number, holes: Hole[]): FabricPart[] {
+  const out: FabricPart[] = [];
+  const SILL = 0.995, WIN = 0.864, DOOR_H = 1.82;
+  const piece = (a: number, b: number, y0: number, y1: number, m: FabricPart['material'], th = LT, tint?: number) => {
+    if (b - a < 0.01 || y1 - y0 < 0.01) return;
+    const c = (a + b) / 2, len = b - a, extra = tint ? { tint } : {};
+    out.push(axis === 'x' ? { kind: 'box', at: [c, y0, fixed], size: [len, y1 - y0, th], material: m, ...extra }
+      : { kind: 'box', at: [fixed, y0, c], size: [th, y1 - y0, len], material: m, ...extra });
+  };
+  let cur = from;
+  for (const [c, w, kind] of [...holes].sort((a, b) => a[0] - b[0])) {
+    const a = c - w / 2, b = c + w / 2;
+    piece(cur, a, FLOOR, ICEIL, 'log');
+    if (kind === 'window') {
+      piece(a, b, FLOOR, SILL, 'log'); piece(a, b, SILL + WIN, ICEIL, 'log');
+      piece(a - 0.06, b + 0.06, SILL - 0.05, SILL, 'timber', LT + 0.08, 0xa88a66);
+    } else {
+      piece(a, b, FLOOR + DOOR_H, ICEIL, 'log');
+      piece(a, b, FLOOR, FLOOR + 0.12, 'timber', LT + 0.04);
+    }
+    cur = b;
+  }
+  piece(cur, to, FLOOR, ICEIL, 'log');
+  return out;
+}
+const izbaInside: FabricPart[] = [
+  /* the floor of boards on its joists, the board ceiling under the roof */
+  /* its top 1,2 cm over the stone plinth's top face (0,35 m), which would else show through it */
+  { kind: 'box', at: [SQ.x, FLOOR - 0.028, SQ.z], size: [IN.x1 - IN.x0 - 2 * LT, 0.04, IN.z1 - IN.z0 - 2 * LT], material: 'board', tint: 0x9a7a58 },
+  { kind: 'box', at: [SQ.x, ICEIL, SQ.z], size: [IN.x1 - IN.x0 - 0.02, 0.07, IN.z1 - IN.z0 - 0.02], material: 'board', tint: 0x8a6c50 },
+  ...[SQ.x - 2.2, SQ.x, SQ.x + 2.2].map((x): FabricPart => ({ kind: 'box', at: [x, ICEIL - 0.16, SQ.z], size: [0.18, 0.16, IN.z1 - IN.z0 - 2 * LT], material: 'timber', tint: 0x6e5440 })),
+  /* the log walls inside: the street wall (west) with its door and two windows, three windows on each other wall */
+  ...lining('z', IN.x0 + LT / 2, IN.z0, IN.z1, [[SQ.z - 2.333, 0.7, 'window'], [SQ.z, 0.7, 'window'], [DOOR_Z, 0.9, 'door'], [SQ.z + 2.333, 0.7, 'window']]),
+  ...lining('z', IN.x1 - LT / 2, IN.z0, IN.z1, [[SQ.z - 2.333, 0.7, 'window'], [SQ.z, 0.7, 'window'], [SQ.z + 2.333, 0.7, 'window']]),
+  ...lining('x', IN.z0 + LT / 2, IN.x0 + LT, IN.x1 - LT, [[SQ.x - 2.667, 0.8, 'window'], [SQ.x, 0.8, 'window'], [SQ.x + 2.667, 0.8, 'window']]),
+  ...lining('x', IN.z1 - LT / 2, IN.x0 + LT, IN.x1 - LT, [[SQ.x - 2.667, 0.8, 'window'], [SQ.x, 0.8, 'window'], [SQ.x + 2.667, 0.8, 'window']]),
+  /* the white stove in the corner by the door, its moulded band and the sleeping shelf (полати) over the door */
+  { kind: 'box', at: [(OVEN.x0 + OVEN.x1) / 2, FLOOR, (OVEN.z0 + OVEN.z1) / 2], size: [OVEN.x1 - OVEN.x0, OVEN.h, OVEN.z1 - OVEN.z0], material: 'plaster', tint: 0xeee9df },
+  { kind: 'box', at: [(OVEN.x0 + OVEN.x1) / 2, FLOOR + 0.8, (OVEN.z0 + OVEN.z1) / 2], size: [OVEN.x1 - OVEN.x0 + 0.05, 0.07, OVEN.z1 - OVEN.z0 + 0.05], material: 'plaster', tint: 0xddd6c8 },
+  { kind: 'box', at: [(OVEN.x0 + OVEN.x1) / 2, FLOOR + OVEN.h, (OVEN.z0 + OVEN.z1) / 2], size: [OVEN.x1 - OVEN.x0 + 0.06, 0.06, OVEN.z1 - OVEN.z0 + 0.06], material: 'plaster', tint: 0xddd6c8 },
+  { kind: 'box', at: [OVEN.x0 + 0.5, FLOOR + OVEN.h, OVEN.z0 - 0.75], size: [1.0, 0.06, 1.5], material: 'board', tint: 0x8a6a4a },
+  /* the table in the red corner, benches (лавки) along the two walls that meet there and under the street windows */
+  { kind: 'box', at: [ITABLE.x, FLOOR + ITABLE.h - 0.05, ITABLE.z], size: [ITABLE.w, 0.05, ITABLE.d], material: 'oak', tint: 0x7a5a3e },
+  ...([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([sx, sz]): FabricPart => ({ kind: 'box', at: [ITABLE.x + sx * (ITABLE.w / 2 - 0.08), FLOOR, ITABLE.z + sz * (ITABLE.d / 2 - 0.08)], size: [0.07, ITABLE.h - 0.05, 0.07], material: 'oak', tint: 0x6a4a30 })),
+  { kind: 'box', at: [SQ.x + 0.6, FLOOR, IN.z0 + LT + 0.2], size: [IN.x1 - IN.x0 - 2 * LT - 1.4, 0.45, 0.4], material: 'board', tint: 0x8a6a4a },
+  { kind: 'box', at: [IN.x1 - LT - 0.2, FLOOR, SQ.z + 0.4], size: [0.4, 0.45, IN.z1 - IN.z0 - 2 * LT - 0.8], material: 'board', tint: 0x8a6a4a },
+  { kind: 'box', at: [IN.x0 + LT + 0.2, FLOOR, IN.z0 + LT + 1.3], size: [0.4, 0.45, 2.4], material: 'board', tint: 0x8a6a4a },
+];
 const MARKET = { x: 4.6, z: 31.4 };                       // B-46: a sutler's tray by the merchants' cart (the place: ours)                        // the fire with the kettle, on the street's west verge
 const facing = (from: [number, number], to: [number, number]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
 
@@ -61,9 +121,14 @@ const fabric: FabricPart[] = [
   ...EAST.map((z, i) => izba(11.5, z, i % 2 ? 'thatch' : 'shingle')),
   /* the izba where Kutuzov waits for the envoy: a little larger, its steps to the street */
   { kind: 'box', at: [SQ.x, 0, SQ.z], size: [SQ.w, 2.9, SQ.d], material: 'log',
-    dress: { style: 'rus-wood', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'shingle', porch: false } },
+    /* B-55: open — its courses break at the windows, so from the room inside the panes look out on the camp */
+    dress: { style: 'rus-wood', floors: 1, bays: 3, roof: 'gable', roofMaterial: 'shingle', porch: false, open: true } },
   { kind: 'box', at: [SQ.x - SQ.w / 2 - 0.6, 0, SQ.z + 1.6], size: [1.2, 0.22, 1.4], material: 'board', tint: 0x7a6248 },
   { kind: 'box', at: [SQ.x - SQ.w / 2 - 0.35, 0.22, SQ.z + 1.6], size: [0.7, 0.2, 1.3], material: 'board', tint: 0x7a6248 },
+  /* B-55: the door at the head of the steps, and the room inside */
+  { kind: 'box', at: [SQ.x - SQ.w / 2 - 0.15, FLOOR, DOOR_Z], size: [0.07, 1.82, 0.92], material: 'timber', tint: 0x5a4632 },
+  { kind: 'box', at: [SQ.x - SQ.w / 2 - 0.17, FLOOR + 1.82, DOOR_Z], size: [0.1, 0.12, 1.12], material: 'timber', tint: 0xa88a66 },
+  ...izbaInside,
   /* a table brought out to the street, and a bench */
   { kind: 'box', at: [TABLE.x, TABLE.h - 0.04, TABLE.z], size: [1.2, 0.04, 0.75], turn: 8, material: 'timber' },
   ...([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([sx, sz]): FabricPart => {
@@ -150,7 +215,7 @@ const MILITIA_WHO = ['Ополченец в сером кафтане греет
 const SOLDIER_WHO = ['Солдат варит кашу с мясом: так велено по всей армии.', 'Солдат сидит у огня: армии велено разложить множество огней.', 'Солдат стоит у костра с котелком в руке.', 'Солдат сушит у огня отсыревшую шинель.'];
 
 export const tarutino1812: RoomScene = {
-  schemaVersion: '2.18',
+  schemaVersion: '2.19',
   id: 'tarutino-1812',
   place: 'Тарутино',
   title: 'Тарутино: огни для посла',
@@ -175,11 +240,20 @@ export const tarutino1812: RoomScene = {
         ...WEST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [-15.5, -7.5, z - 4.5, z + 4.5]),
         ...EAST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [7.5, 15.5, z - 4.5, z + 4.5]),
       ],
-      eye: [0.9, 1.7, 0.5], aim: [2.4, 1.25, 30], fov: 56, doors: [{ to: 'bivouac', at: [-28.6, 27], label: 'К биваку за деревней' }] },
+      eye: [0.9, 1.7, 0.5], aim: [2.4, 1.25, 30], fov: 56, doors: [{ to: 'bivouac', at: [-28.6, 27], label: 'К биваку за деревней' }, { to: 'izba', at: [SQ.x - SQ.w / 2 - 2.2, DOOR_Z], label: 'В избу Кутузова' }] },
     /* B-51: the bivouac fire west of the village, with its shelters (the fire and the shelters as in `clutter`: the places ours) */
     { id: 'bivouac', name: 'Бивак за деревней', kind: 'yard', bounds: [-50, -28, 12, 42], ceiling: 30,
       blocks: [[-36.9, -35.1, 25.1, 26.9], [-42.6, -39.3, 30.1, 33.3], [-38.5, -35.3, 20.3, 23.5], [CHAIR.x - 0.4, CHAIR.x + 0.4, CHAIR.z - 0.4, CHAIR.z + 0.4]],
       eye: [-31, 1.7, 29.5], aim: [-37, 0.7, 26.2], fov: 58, doors: [{ to: 'street', at: [-29.4, 27], label: 'На улицу Тарутина' }] },
+    /* B-55: inside Kutuzov's izba, where he will receive the envoy at 10½ in the evening (the room and its things: ours) */
+    { id: 'izba', name: 'Изба Кутузова', kind: 'interior', floor: FLOOR,
+      bounds: [IN.x0 + LT + 0.2, IN.x1 - LT - 0.2, IN.z0 + LT + 0.2, IN.z1 - LT - 0.2], ceiling: ICEIL,     // from the scene's zero, as the engine counts an interior's ceiling (winter-palace-1914: HF + HH)
+      blocks: [
+        [OVEN.x0, OVEN.x1 + 0.1, OVEN.z0 - 0.1, OVEN.z1],
+        [ITABLE.x - ITABLE.w / 2 - 0.1, ITABLE.x + ITABLE.w / 2 + 0.1, ITABLE.z - ITABLE.d / 2 - 0.1, ITABLE.z + ITABLE.d / 2 + 0.1],
+      ],
+      eye: [IN.x0 + LT + 1.0, FLOOR + 1.7, DOOR_Z - 0.55], aim: [ITABLE.x + 0.6, FLOOR + 1.1, ITABLE.z - 0.4], fov: 62,
+      doors: [{ to: 'street', at: [IN.x0 + LT + 1.0, DOOR_Z - 0.55], label: 'На крыльцо, на улицу' }] },
   ],
   fabric: {
     parts: fabric,
@@ -187,6 +261,7 @@ export const tarutino1812: RoomScene = {
     measure: yes('Глубина Нары у Тарутина — один аршин, ширина — 20 сажен; крутые берега обороняют фронт армии.', MD('19')),
     reconstructed: [
       VILLAGE,
+      'Изба Кутузова изнутри — наша: что он принял Лористона «в избе», сказано у Михайловского-Данилевского (ч. 3, с. 77); бревенчатые стены, печь у двери, красный угол, стол, лавки и полати — по общему устройству избы (БРЭ, «Русская печь»), их места и размеры наши.',
       'Стол на улице, скамьи и бревна у огня — наши. Кутузов «вышел на улицу» к окружавшим его — так у Михайловского-Данилевского (с. 77); где он стоял, не записано.',
       'Огни биваков расставлены нами: источник говорит «множество огней» и что «казалось, в лагере стояло 200 или более тысяч человек» (с. 76); число и места огней не записаны.',
       'Час — 18 ч 20 мин, «когда совсем смерклось» (с. 76): наш расчёт по солнцу 5 октября на широте Тарутина. Ночь безлунная — новолуние, по нашему расчёту.',
@@ -291,6 +366,51 @@ export const tarutino1812: RoomScene = {
         'Ф. Н. Глинка, письмо 9 октября 1812 г.', at('glinka-1990', 'с. 87')),
       action: { verb: 'Отломать ножку', done: 'Красное дерево в огне', states: 2 },
     },
+    /* B-55: inside Kutuzov's izba */
+    {
+      id: 'report', name: 'Донесение государю', shape: 'tar-report', space: 'izba', at: [ITABLE.x - 0.15, FLOOR + ITABLE.h + 0.004, ITABLE.z + 0.12], turn: 90,
+      lenses: ['history', 'society'], feel: 'paper',
+      caption: yes('«Народ почитает настоящую войну как бы за нашествие татар», — напишет Кутузов государю после разговора с Лористоном.', MD('78')),
+      detail: once('Донесение помечено: из Тарутина, 23 сентября, и «писано рукою князя Волконского». Послу Кутузов обещал одно: донести о желании Наполеона государю.',
+        'Михайловский-Данилевский, ч. 3, с. 78 и 80 с подстрочным примечанием (сверено по снимкам листов 85 и 87); орфография осовременена. Лист, перо и чернильница — наши.',
+        MD('78'), MD('80')),
+      action: { verb: 'Запечатать', done: 'Пакет государю', states: 2 },
+    },
+    {
+      id: 'izba-candles', name: 'Свечи', shape: 'fili-candles', space: 'izba', at: [ITABLE.x + 0.62, FLOOR + ITABLE.h + 0.004, ITABLE.z - 0.38], turn: 0,
+      lenses: ['history', 'science'], feel: 'metal',
+      caption: once('Здесь Кутузов проговорит с Лористоном ровно 50 минут, а потом позовёт князя Волконского и при после повторит ему всё сказанное.',
+        VOLKONSKY + ' Ч. 3, с. 80 (сверено по снимку листа 87). Свечи — наши: какой свет был в избе, не сказано.', MD('80')),
+      detail: once('«Вы спрашиваете, зачем народ нападает на ваши войска? Народом я не начальствую и не могу воспрепятствовать вооружению его».',
+        'Слова Кутузова Лористону — Михайловский-Данилевский, ч. 3, с. 80; орфография осовременена.', MD('80')),
+      action: { verb: 'Зажечь свечи', done: 'Свечи горят', states: 2 },
+    },
+    {
+      id: 'army-order', name: 'Приказ по армиям', shape: 'fili-order', space: 'izba', at: [SQ.x - 0.6, FLOOR + 0.454, IN.z0 + LT + 0.2], turn: 8,
+      lenses: ['history', 'society'], feel: 'paper',
+      caption: once('«Приготовиться к делу, пересмотреть оружие, помнить, что вся Европа и любезное Отечество на нас взирают». Приказ 22 сентября.',
+        'Михайловский-Данилевский, ч. 3, с. 21, приказ № 31 (сверено по снимку листа 28); орфография осовременена. Этот лист на лавке — наш.', MD('21')),
+      detail: once('В Тарутине Кутузова встретили калужские граждане с хлебом и солью. Он ответил им: «город Калуга есть и будет в совершенной безопасности».',
+        'Михайловский-Данилевский, ч. 3, с. 21, по письму Кутузова градскому главе; орфография осовременена.', MD('21')),
+      action: { verb: 'Сложить приказ', done: 'Приказ сложен', states: 2 },
+    },
+    {
+      id: 'izba-icons', name: 'Красный угол', shape: 'fili-icons', space: 'izba', at: [IN.x1 - LT - 0.22, FLOOR + 1.72, IN.z0 + LT + 0.22], turn: 135,
+      lenses: ['art', 'society'], feel: 'wood',
+      caption: ours('Красный угол напротив печи: иконы, рушник, лампада и стол. Почётное место избы — здесь сядет гость.',
+        'Устройство избы — по статье БРЭ «Русская печь»; эта изба в Тарутине не описана, её иконы и убранство наши.', at('bre-pech', 'статья')),
+      detail: once('22 сентября Кутузов велел отслужить в лагере молебствие; приказ того дня начинался словами: «Да всесильная десница Божия… поможет нам преодолеть врага нашего».',
+        'Михайловский-Данилевский, ч. 3, с. 21; орфография осовременена.', MD('21')),
+      action: { verb: 'Затеплить лампаду', done: 'Лампада теплится', states: 2 },
+    },
+    {
+      id: 'izba-pech', name: 'Русская печь', shape: 'fili-pech', space: 'izba', at: [OVEN.x1 + 0.01, FLOOR, (OVEN.z0 + OVEN.z1) / 2], turn: -90,
+      lenses: ['society', 'science'], feel: 'clay',
+      caption: ours('Белая печь с трубой — в углу у двери; на ней и на полатях спят. В этот вечер крестьянская изба — главная квартира армии.',
+        'По статье БРЭ «Русская печь»; печь этой избы не описана, она наша. Главная квартира стояла сперва в самом Тарутине, а через три дня перешла в Леташевку (Михайловский-Данилевский, ч. 3, с. 20—21).',
+        at('bre-pech', 'статья'), MD('20–21')),
+      action: { verb: 'Открыть заслонку', done: 'В устье — угли', states: 2 },
+    },
   ],
   quest: {
     title: 'Посол Наполеона',
@@ -364,6 +484,8 @@ export const tarutino1812: RoomScene = {
     { id: 'wind', space: '*', gain: 0.2, note: ours('Слабый ветер.', 'Погода вечера 23 сентября в прочитанных источниках не записана; звук синтезирован.') },
   ],
   sources: [
+    { id: 'bre-pech', sourceType: 'academic_monograph', host: 'academic_edition', authorOrInstitution: 'Большая российская энциклопедия',
+      title: 'Русская печь', url: 'https://bigenc.ru/c/russkaia-pech-bfcc41' },
     { id: 'segur-1826', sourceType: 'memoir', host: 'facsimile', authorOrInstitution: 'Philippe-Paul de Ségur', year: 1826,
       title: 'Histoire de Napoléon et de la grande-armée pendant l\'année 1812. T. II. Paris: Baudouin frères, 1826 (кн. VIII, гл. IX)',
       url: 'https://archive.org/details/histoiredenapo02sg',
@@ -428,6 +550,8 @@ export const tarutino1812: RoomScene = {
       note: once('Шалаши.', '«Простые шалаши, сначала наметанные наскоро, становились обширнее» — Михайловский-Данилевский, ч. 3, с. 126; шалаш — и на листе 2528 у Висковатова (ч. 18). Места наши.',
         MD('126'), at('viskovatov-18', 'рис. 2528')) },
     { kind: 'cart', at: TAR_CARTS, note: ours('Обозные телеги.', 'Наше допущение; обозы купцов с вином, овощами, плодами — Михайловский-Данилевский, ч. 3, с. 125.', MD('125')) },
+    { kind: 'arms-stack', at: [[-6.9, 13.4, 20], [-7.0, 3.2, 140], [6.4, 28.6, 75], [-26.6, 42.4, 10], [-21.6, 42.8, 200], [28.4, 48.6, 80], [23.4, 47.6, 300], [-28.5, -10.5, 30], [30, -17, 120]],
+      note: ours('Ружья составлены у огней.', 'Наше допущение: на отдыхе ружья составляли, прислонив одно к другому, ранцы клали рядом. Ружьё со штыком и ранец — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314); места наши.', at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»')) },
     { kind: 'haystack', at: [[-26, 20], [27, -6], [-34, -30]], note: ours('Стога.', VILLAGE) },
     { kind: 'woodpile', at: [[-8.2, 21, 90], [7.8, -13, 90], [-8.2, -14, 90]], note: ours('Поленницы у изб.', VILLAGE) },
     { kind: 'fence', at: [[-15.2, 6, 90], [-15.2, 9, 90], [-15.2, 12, 90], [15.2, -10, 90], [15.2, -7, 90], [-15.2, -26, 90], [15.2, -26, 90]], note: ours('Плетни.', VILLAGE) },
@@ -444,7 +568,12 @@ export const tarutino1812: RoomScene = {
   ],
   /* B-27: no smoke over the cold kettle — the first step of the quest is to lay its fire (the smoke by the item's state is lane L's) */
   smoke: [...NEAR.slice(0, 14).map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
-  people: [
+  /* H-4: what each is busy with, and those the sources add (mothers, a clerk, singers, the poet): tarutino-people-1812.ts */
+  people: atWork([
+    /* B-55: an orderly makes the izba ready for the envoy (ours) */
+    { id: 'orderly', space: 'izba', dress: 'grenadier-1812', pose: 'work', at: [ITABLE.x - 1.35, ITABLE.z + 0.85], turn: facing([ITABLE.x - 1.35, ITABLE.z + 0.85], [ITABLE.x, ITABLE.z]), height: 1.71,
+      note: ours('Денщик готовит избу: посла примут здесь вечером.', FIGURE + 'Что Кутузов принял Лористона «в избе», — Михайловский-Данилевский, ч. 3, с. 77; денщик и его дело — наше допущение. Мундир — по листу Висковатова (ч. 10, рис. 1314).',
+        MD('77'), SOLDIER_AT()) },
     { id: 'kutuzov', space: 'street', dress: 'general-1812', pose: 'talk', at: [5.3, 11.6], turn: facing([5.3, 11.6], [3.2, 13.6]), height: 1.68,
       note: once('Кутузов в мундире на улице: «прошу вас ни о чём другом не говорить с ними, кроме о дожде и погоде».',
         KNOWN + 'Генеральский мундир — по листу Висковатова (ч. 10, рис. 1307). Что он «впервые надел мундир» и «вышел на улицу», — Михайловский-Данилевский, ч. 3, с. 77, со слов князя Волконского; где он стоял, не записано.', GENERAL_AT(), MD('77')) },
@@ -489,7 +618,7 @@ export const tarutino1812: RoomScene = {
         ...(g === 0 ? { palette: k === 2 ? TULUP : KAFTAN } : {}),
         note: ours(g ? SOLDIER_WHO[k]! : MILITIA_WHO[k]!, (g ? SOLDIER : MILITIA) + ' Чем занят каждый у огня — наше допущение; «Армии велено было разложить множество огней… варить кашу с мясом» — Михайловский-Данилевский, ч. 3, с. 76—77; «Людей снабдили сапогами, валенками, полушубками» — там же, с. 125.', (g ? SOLDIER_AT() : MILITIA_AT()), MD('76'), MD('125')) };
     })),
-  ],
+  ]),
   weather: { cover: 0.35, wind: { k: 0.22 },
     note: ours('Тихий осенний вечер, лёгкие облака.', 'Погоды вечера 23 сентября (5 октября) прочитанные источники не записали; Кутузов велел офицерам говорить с французами только о ней.') },
   gaps: [

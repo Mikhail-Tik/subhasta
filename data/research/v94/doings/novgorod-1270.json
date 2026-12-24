@@ -1,0 +1,329 @@
+{
+ "scene": "novgorod-1270",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "novgorod-1270-d1",
+   "what": "Торгуется с немцем",
+   "act": "argue",
+   "who": [
+    "merchant-talk"
+   ],
+   "with": [
+    "hanse-talk"
+   ],
+   "goal": "Продать меха и воск, взять сукно и серебро.",
+   "source": {
+    "sourceId": "lukin2022",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Меха, воск, сукно и серебро — обычный обмен Новгорода с немцами; эта сделка — наше допущение."
+  },
+  {
+   "id": "novgorod-1270-d2",
+   "what": "Считает серебро",
+   "act": "count",
+   "who": [
+    "hanse-talk"
+   ],
+   "with": [
+    "merchant-talk"
+   ],
+   "holds": "coins",
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d3",
+   "what": "Слушает цену",
+   "act": "listen",
+   "who": [
+    "hanse-talk"
+   ],
+   "with": [
+    "merchant-talk"
+   ],
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d4",
+   "what": "Следит за весами у Иоанна на Опоках",
+   "act": "look-out",
+   "who": [
+    "merchant-scales"
+   ],
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d5",
+   "what": "Выбирает товар у ряда",
+   "act": "buy",
+   "who": [
+    "woman-stall"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d6",
+   "what": "Торгуется с покупательницей",
+   "act": "sell",
+   "who": [
+    "seller-1"
+   ],
+   "with": [
+    "buyer-1"
+   ],
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d7",
+   "what": "Приценивается к яблокам",
+   "act": "buy",
+   "who": [
+    "buyer-1"
+   ],
+   "with": [
+    "seller-1"
+   ],
+   "holds": "coins",
+   "source": {
+    "sourceId": "lukin2022",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d8",
+   "what": "Перебирает яблоки в корзине",
+   "act": "pick",
+   "who": [
+    "seller-2"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d9",
+   "what": "Ждёт покупателя у своей лавки",
+   "act": "wait",
+   "who": [
+    "seller-3"
+   ],
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d10",
+   "what": "Выкладывает кочаны на прилавок",
+   "act": "pick",
+   "who": [
+    "seller-4"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d11",
+   "what": "Пересыпает лук из мешка",
+   "act": "pick",
+   "who": [
+    "seller-5"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d12",
+   "what": "Зазывает прохожих к своему ряду",
+   "act": "shout",
+   "who": [
+    "seller-6"
+   ],
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d13",
+   "what": "Взвешивает и считает",
+   "act": "count",
+   "who": [
+    "seller-7"
+   ],
+   "with": [
+    "buyer-2"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d14",
+   "what": "Стоит без дела в конце ряда",
+   "act": "sit-idle",
+   "who": [
+    "seller-8"
+   ],
+   "source": {
+    "sourceId": "lukin2024",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d15",
+   "what": "Приценивается в ряду",
+   "act": "buy",
+   "who": [
+    "buyer-2"
+   ],
+   "with": [
+    "seller-7"
+   ],
+   "holds": "coins",
+   "source": {
+    "sourceId": "lukin2022",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d16",
+   "what": "Спорит о цене",
+   "act": "argue",
+   "who": [
+    "buyer-3"
+   ],
+   "with": [
+    "seller-6"
+   ],
+   "source": {
+    "sourceId": "lukin2022",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "novgorod-1270-d17",
+   "what": "Чинит бревенчатый настил улицы",
+   "act": "mend",
+   "who": [
+    "paver"
+   ],
+   "goal": "Улицу мостят заново каждые десять—тридцать лет: грязь поднимается, бревно ложится на бревно.",
+   "source": {
+    "sourceId": "ngb7",
+    "citationDetail": "с. 7—8",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "novgorod-1270-d18",
+   "what": "Выдавливает письмо на бересте",
+   "act": "write",
+   "who": [
+    "scribe"
+   ],
+   "holds": "none",
+   "goal": "Послать весточку: пишут здесь не только попы и князья.",
+   "source": {
+    "sourceId": "dnd2",
+    "citationDetail": "В 20, В 23",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "novgorod-1270-d19",
+   "what": "Молится у западных дверей собора",
+   "act": "pray",
+   "who": [
+    "priest"
+   ],
+   "source": {
+    "sourceId": "zubavichus2026",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

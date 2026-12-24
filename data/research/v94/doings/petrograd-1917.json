@@ -1,0 +1,182 @@
+{
+ "scene": "petrograd-1917",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "petrograd-1917-d1",
+   "what": "Спорит у колонны",
+   "act": "argue",
+   "who": [
+    "soldier"
+   ],
+   "with": [
+    "sailor2"
+   ],
+   "source": {
+    "sourceId": "mayak8",
+    "citationDetail": "т. 8, с. 261",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d2",
+   "what": "Ждёт у телефона звонка",
+   "act": "wait",
+   "who": [
+    "worker"
+   ],
+   "source": {
+    "sourceId": "mayak8n",
+    "citationDetail": "т. 8, с. 443",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d3",
+   "what": "Перечитывает декрет о земле",
+   "act": "read",
+   "who": [
+    "delegate"
+   ],
+   "holds": "paper",
+   "goal": "В два часа ночи его поставят на голосование.",
+   "source": {
+    "sourceId": "panin2",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d4",
+   "what": "Слушает оратора",
+   "act": "listen",
+   "who": [
+    "delegate2"
+   ],
+   "source": {
+    "sourceId": "mayak8",
+    "citationDetail": "т. 8, с. 261",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d5",
+   "what": "Курит самокрутку",
+   "act": "smoke",
+   "who": [
+    "delegate2"
+   ],
+   "holds": "самокрутка",
+   "source": {
+    "sourceId": "mayak8",
+    "citationDetail": "т. 8, с. 261",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d6",
+   "what": "Слушает, что скажут о мире",
+   "act": "listen",
+   "who": [
+    "bench-1"
+   ],
+   "source": {
+    "sourceId": "mayak8",
+    "citationDetail": "т. 8, с. 261",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d7",
+   "what": "Слушает, подавшись вперёд",
+   "act": "listen",
+   "who": [
+    "bench-2"
+   ],
+   "goal": "Решают, кто войдёт в новое правительство.",
+   "source": {
+    "sourceId": "mayak8",
+    "citationDetail": "т. 8, с. 261",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d8",
+   "what": "Читает свежую газету",
+   "act": "read",
+   "who": [
+    "bench-3"
+   ],
+   "holds": "газета",
+   "source": {
+    "sourceId": "mayak8",
+    "citationDetail": "т. 8, с. 261",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d9",
+   "what": "Клюёт носом: заседание идёт к полуночи",
+   "act": "doze",
+   "who": [
+    "bench-4"
+   ],
+   "source": {
+    "sourceId": "mayak8",
+    "citationDetail": "т. 8, с. 261",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d10",
+   "what": "Записывает решения съезда",
+   "act": "write",
+   "who": [
+    "bench-5"
+   ],
+   "goal": "Рассказать о них на заводе.",
+   "source": {
+    "sourceId": "mayak8",
+    "citationDetail": "т. 8, с. 261",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "petrograd-1917-d11",
+   "what": "Слушает стоя: мест не хватает",
+   "act": "listen",
+   "who": [
+    "sailor2"
+   ],
+   "source": {
+    "sourceId": "mayak8",
+    "citationDetail": "т. 8, с. 261",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

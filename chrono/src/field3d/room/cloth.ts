@@ -29,7 +29,8 @@ export function stuffOf(color: number, where: 'head' | 'low' | 'body', skin: num
 }
 
 /** roughness and metalness of each stuff, in the order of STUFF */
-const ROUGH = [0.6, 0.5, 0.94, 0.84, 0.34, 0.3, 0.46, 1, 0.74, 0.12], METALNESS = [0, 0, 0, 0, 0, 0.55, 0.5, 0, 0, 0];
+/* P-8, H-10: hair matt, its sheen a band across the strands (CLOTH_EDGE), not the shine of a plastic helmet (was 0.5) */
+const ROUGH = [0.6, 0.8, 0.94, 0.84, 0.34, 0.3, 0.46, 1, 0.74, 0.12], METALNESS = [0, 0, 0, 0, 0, 0.55, 0.5, 0, 0, 0];
 const table = (name: string, of: readonly number[]): string =>
   `float ${name}(float s) { return ${of.map((v, i) => (i < of.length - 1 ? `s < ${i}.5 ? ${v.toFixed(2)} : ` : v.toFixed(2))).join('')}; }`;
 
@@ -60,7 +61,7 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
     float k;
     if (lies > .5 && lies < 1.5) {
       /* a sleeve: gathered at the elbow, most on its inner side, and under the arm */
-      k = .22 + clBell(p.y, 1.085, .075) * (1. - 9. * clamp(p.z, -.05, .05)) + .5 * clBell(p.y, 1.31, .05);
+      k = .12 + clBell(p.y, 1.085, .075) * (1. - 9. * clamp(p.z, -.05, .05)) + .5 * clBell(p.y, 1.31, .05);
       h = .0058 * k * clFold(p.y * 58. + 2.1 * sin(p.x * 27. + p.y * 9. + g) + 1.7 * sin(p.z * 31. - p.y * 13. + g * 1.7));
     } else if (lies > 1.5 && lies < 2.5) {
       k = .16 + clBell(p.y, .5, .07) + .8 * clBell(p.y, .13, .08) + .55 * clBell(p.y, .86, .06);
@@ -79,13 +80,18 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
     } else if (lies > 2.5) {
       /* the body: drawn in at the waist, pulled aslant from under the arms */
       float side = abs(p.x);
-      k = .24 + .75 * clBell(p.y, 1.05, .045) + .9 * clBell(p.y, 1.27, .08) * smoothstep(.07, .15, side);
-      h = .0046 * k * clFold(p.y * 52. - side * 40. + 1.8 * sin(p.x * 15. + p.y * 8. + g) + 1.4 * sin(p.z * 21. + g));
+      k = .1 + .7 * clBell(p.y, 1.05, .045) + .85 * clBell(p.y, 1.27, .08) * smoothstep(.07, .15, side);
+      h = .0046 * k * clFold(p.y * 46. - side * 40. + 1.8 * sin(p.x * 15. + p.y * 8. + g) + 1.4 * sin(p.z * 21. + g));
     } else h = .0014 * clFold(p.y * 48. + 2. * sin(p.x * 25. + g) + 1.5 * sin(p.z * 29.));
     h *= clSoft;
     if (fine > 0.) h += .00034 * fine * clNoise(p * vec3(210., 260., 210.) + fig);
   } else if (stuff < .5) { if (fine > 0.) h = .00014 * fine * clNoise(p * 330.); }
-  else if (stuff < 1.5) { float a = atan(p.z, p.x); h = .0009 * clFold(a * 34. + 3. * sin(p.y * 26. + g) + 1.3 * sin(a * 9. + g)); }
+  else if (stuff < 1.5) {
+    /* H-10: hair falls from a whorl on the crown: locks a finger wide, in them strands of a few millimetres and, near by, single hairs */
+    float a = atan(p.z - .02, p.x) + 1.6 * smoothstep(1.655, 1.715, p.y) + .12 * sin(p.y * 42. + g); vec2 r = vec2(cos(a), sin(a));
+    float n = .0026 * clNoise(vec3(r * 9., p.y * 11. + g)) + .0013 * clNoise(vec3(r * 27., p.y * 17. + g)) + .0007 * mix(.5, clNoise(vec3(r * 74., p.y * 24. + g)), fine > 0. ? fine : .6);
+    h = mix(n, .0023, .75 * smoothstep(1.672, 1.705, p.y));
+  }
   else if (stuff < 4.5) h = .0022 * clBell(p.y, .13, .05) * clFold(p.y * 105. + 1.2 * sin(p.x * 40. + g) + 1.3 * sin(p.z * 30.)) + .0005 * clNoise(p * 60.);
   else if (stuff > 5.5 && stuff < 6.5) { float a = atan(p.z, abs(p.x) - .2); h = .0011 * abs(sin(a * 36.)); }
   else if (stuff > 6.5 && stuff < 7.5) h = .005 * clNoise(p * vec3(120., 46., 120.) + fig);
@@ -102,7 +108,7 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
     if (s > 1.5 && s < 3.5) clSoft = (s > 2.5 ? 1.15 : 1.) * (.3 + 1.1 * smoothstep(.25, .7, clNoise(vRest * vec3(11., 15., 11.) + vCloth.z * 2.4)));
     float h = clHeight(vRest, s, floor(vCloth.y + .5), vCloth.z, 0.);
     /* the hollow between two folds gives less light back; hair and fur are never of one tone */
-    float hollow = s < .5 ? 0. : s < 1.5 ? h / .0009 - .7 : s < 3.5 ? min(0., h / .0036 - .3) * smoothstep(.0002, .0012, h + .0006) : s > 6.5 ? h / .005 - .5 : 0.;
+    float hollow = s < .5 ? 0. : s < 1.5 ? 1.5 * (h / .0046 - .5) : s < 3.5 ? min(0., h / .0036 - .3) * smoothstep(.0002, .0012, h + .0006) : s > 6.5 ? h / .005 - .5 : 0.;
     float mottle = s > 1.5 && s < 3.5 ? clNoise(vRest * 34. + vCloth.z) - .5 : 0.;
     diffuseColor.rgb *= 1. + clNear * (.32 * hollow * (1. - smoothstep(.006, .02, px)) + .1 * mottle);
   }
@@ -125,8 +131,16 @@ export const clothNormal = (near: boolean): string => near ? /* glsl */ `
 }` : '';
 
 export const CLOTH_ROUGH = 'roughnessFactor = clRough(floor(vCloth.x + .5));', CLOTH_METAL = 'metalnessFactor = clMetal(floor(vCloth.x + .5));';
-/** after `<lights_fragment_end>`: the nap of wool stands up at the edge of a sleeve and catches the light there */
+/** after `<lights_fragment_end>`: the nap of wool stands up at the edge of a sleeve and catches the light there; hair shines in a soft band
+ *  across its fall, not in a spot as a helmet does (H-10; Kajiya and Kay's light on a strand, the strand taken to hang) */
 export const CLOTH_EDGE = /* glsl */ `
+#if NUM_DIR_LIGHTS > 0
+if (vCloth.x > .5 && vCloth.x < 1.5) {
+  vec3 hang = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz); hang = normalize(hang - normal * dot(hang, normal) + vec3(1e-4));
+  vec3 mid = normalize(directionalLights[0].direction + geometryViewDir); float along = dot(hang, mid), lit = clamp(dot(normal, directionalLights[0].direction) * 1.4 + .15, 0., 1.);
+  reflectedLight.directSpecular += .11 * pow(max(0., 1. - along * along), 24.) * lit * directionalLights[0].color * (.25 + diffuseColor.rgb);
+}
+#endif
 if (vCloth.x > 1.5 && vCloth.x < 3.5) {
   float edge = 1. - clamp(dot(normal, geometryViewDir), 0., 1.); edge *= edge * edge;
   reflectedLight.indirectDiffuse += (vCloth.x < 2.5 ? .05 : .025) * edge * irradiance * RECIPROCAL_PI * (.4 + diffuseColor.rgb);

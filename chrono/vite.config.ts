@@ -24,8 +24,16 @@ const threeShaderIndent = {
   name: 'three-shader-indent',
   enforce: 'pre' as const,
   transform(code: string, id: string) {
-    if (!/[\\/]three[\\/]build[\\/]three\.module\.js$/.test(id.split('?')[0]!)) return null;
-    return code.replace(/\\n(?:\\t|[ ])+/g, '\\n').replace(/(?:\\n){2,}/g, '\\n');
+    const file = id.split('?')[0]!;
+    if (/[\\/]three[\\/]build[\\/]three\.module\.js$/.test(file)) return code.replace(/\\n(?:\\t|[ ])+/g, '\\n').replace(/(?:\\n){2,}/g, '\\n');
+    /* …and in its source modules, which the page reads (resolve.alias below, D-47): each chunk there is a template string with its
+       comments in; it is folded as three's own build folds it (the comments cut, the empty lines dropped) and then as above, so the
+       page gets the very strings the build file holds (all 145 compared, D-47) */
+    if (/[\\/]three[\\/]src[\\/]renderers[\\/]shaders[\\/].*\.glsl\.js$/.test(file)) {
+      return code.replace(/\/\* glsl \*\/`([\s\S]*?)`/g, (_m, body: string) => JSON.stringify(body.trim().replace(/\r/g, '').replace(/[ \t]*\/\/.*\n/g, '')
+        .replace(/[ \t]*\/\*[\s\S]*?\*\//g, '').replace(/\n{2,}/g, '\n').replace(/\n(?:\t|[ ])+/g, '\n').replace(/\n{2,}/g, '\n')));
+    }
+    return null;
   },
 };
 
@@ -120,6 +128,10 @@ function eras(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [glslTrim, threeShaderIndent, eras()],
+  /* three.js read from its source modules, one class to a module, and not from its build file, which is one module: a part read
+     later (the ground, the 1:1 scenes) then brings the classes only it uses (its geometries, curves, the clips' tracks…) and the
+     first screen's script keeps only what the first screen draws with (D-47). The same code, the same version. */
+  resolve: { alias: [{ find: /^three$/, replacement: 'three/src/Three.js' }] },
   build: {
     target: 'es2022',
     outDir: 'dist',
@@ -135,6 +147,8 @@ export default defineConfig({
         /* everything the first screen runs in one script; a part read later (the ground, «Связи», the questions…) imports from it
            and brings its own styles (cssCodeSplit) */
         codeSplitting: { groups: [{ name: 'index', tags: ['$initial'] },
+          /* the classes of three.js that only later parts draw with (resolve.alias above): one part, read with the first of them */
+          { name: 'three', test: /node_modules[\\/]three[\\/]src[\\/]/ },
           /* the time machine's 1:1 scenes: the engine (field3d/room, with the scenes' shapes) in one part and every scene's data in
              another, both read when a scene opens; a new scene adds bytes, not a file (the preview artifact holds at most 185) */
           { name: 'timemachine', test: /src[\\/]field3d[\\/]room/ },

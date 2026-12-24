@@ -1,0 +1,190 @@
+{
+ "scene": "finland-station-1917",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "finland-station-1917-d1",
+   "what": "Говорит с броневика",
+   "act": "shout",
+   "who": [
+    "lenin"
+   ],
+   "source": {
+    "sourceId": "trotsky1931",
+    "citationDetail": "с. 331",
+    "certainty": "S"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "finland-station-1917-d2",
+   "what": "Стоит у броневика",
+   "act": "stand-guard",
+   "who": [
+    "gunner"
+   ],
+   "source": {
+    "sourceId": "trotsky1931",
+    "citationDetail": "с. 329",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "finland-station-1917-d3",
+   "what": "Переспрашивает, что сказали с броневика",
+   "act": "talk",
+   "who": [
+    "soldier2"
+   ],
+   "source": {
+    "sourceId": "raskolnikov1925",
+    "citationDetail": "с. 55",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "finland-station-1917-d4",
+   "what": "Обсуждает речь с подругой",
+   "act": "talk",
+   "who": [
+    "woman2"
+   ],
+   "with": [
+    "woman3"
+   ],
+   "source": {
+    "sourceId": "krupskaya1989",
+    "citationDetail": "с. 228",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "finland-station-1917-d5",
+   "what": "Слушает подругу",
+   "act": "listen",
+   "who": [
+    "woman3"
+   ],
+   "with": [
+    "woman2"
+   ],
+   "source": {
+    "sourceId": "trotsky1931",
+    "citationDetail": "с. 331",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "finland-station-1917-d6",
+   "what": "Разбирает листовку при фонаре",
+   "act": "read",
+   "who": [
+    "student"
+   ],
+   "holds": "paper",
+   "source": {
+    "sourceId": "raskolnikov1925",
+    "citationDetail": "с. 55",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "finland-station-1917-d7",
+   "what": "Ждёт седока у дрожек",
+   "act": "wait",
+   "who": [
+    "cabman"
+   ],
+   "source": {
+    "sourceId": "baedeker1914",
+    "citationDetail": "с. 90",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "finland-station-1917-d8",
+   "what": "Стоит в почётном карауле",
+   "act": "stand-guard",
+   "who": [
+    "guard-w1",
+    "guard-w2",
+    "guard-w3",
+    "guard-w4",
+    "guard-e1",
+    "guard-e2",
+    "guard-e3",
+    "guard-e4"
+   ],
+   "source": {
+    "sourceId": "raskolnikov1925",
+    "citationDetail": "с. 54",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "finland-station-1917-d9",
+   "what": "Читает приветствие Ленину",
+   "act": "talk",
+   "who": [
+    "maksimov"
+   ],
+   "with": [
+    "kamenev"
+   ],
+   "source": {
+    "sourceId": "raskolnikov1925",
+    "citationDetail": "с. 54",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "finland-station-1917-d10",
+   "what": "Стоит у паровоза, пока не освободят путь",
+   "act": "wait",
+   "who": [
+    "railwayman"
+   ],
+   "source": {
+    "sourceId": "baedeker1914",
+    "citationDetail": "с. xxi",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "finland-station-1917-d11",
+   "what": "Высматривает приезжих",
+   "act": "look-out",
+   "who": [
+    "worker-platform"
+   ],
+   "source": {
+    "sourceId": "trotsky1931",
+    "citationDetail": "с. 329",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

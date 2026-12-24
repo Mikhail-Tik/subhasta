@@ -534,7 +534,8 @@
  "scene tarutino-1812": {
   "spaces": [
    "street",
-   "bivouac"
+   "bivouac",
+   "izba"
   ],
   "items": [
    "watch",
@@ -547,14 +548,19 @@
    "cap",
    "verses",
    "market",
-   "chair"
+   "chair",
+   "report",
+   "izba-candles",
+   "army-order",
+   "izba-icons",
+   "izba-pech"
   ],
   "eggs": [
    "weather",
    "climate",
    "moon"
   ],
-  "people": 25,
+  "people": 26,
   "clutter": 319,
   "groves": 425,
   "water": 1,

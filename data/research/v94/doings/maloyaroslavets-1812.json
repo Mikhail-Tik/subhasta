@@ -1,0 +1,322 @@
+{
+ "scene": "maloyaroslavets-1812",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-6)",
+ "note": "Страницы 284—292 ч. 3 Михайловского-Данилевского прочитаны 24 дек. по распознанному тексту скана archive.org opisanieotechestvennojvojny1812godapovy97.",
+ "doings": [
+  {
+   "id": "maloyaroslavets-1812-d1",
+   "what": "Смотрит на город под пулями и не уходит, хотя его упрашивают",
+   "act": "look-out",
+   "who": [
+    "kutuzov"
+   ],
+   "goal": "Своими глазами понять, куда пойдёт Наполеон: «дело шло об обороте всего похода».",
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 288",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "maloyaroslavets-1812-d2",
+   "what": "Упрашивает Кутузова уйти из-под выстрелов",
+   "act": "talk",
+   "who": [
+    "staff-1"
+   ],
+   "with": [
+    "kutuzov"
+   ],
+   "note": "«Тщетно упрашивали его»; кто именно, не сказано.",
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 288",
+    "certainty": "V"
+   },
+   "reconstructed": false
+  },
+  {
+   "id": "maloyaroslavets-1812-d3",
+   "what": "Смотрит на горящий город",
+   "act": "look-out",
+   "who": [
+    "staff-2"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 290",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d4",
+   "what": "Ждёт приказа, чтобы скакать к войскам",
+   "act": "wait",
+   "who": [
+    "staff-3"
+   ],
+   "goal": "Приказы идут к Бороздину: его корпус остаётся в городе на ночь.",
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 290",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d5",
+   "what": "Командует своими четырьмя орудиями у заставы",
+   "act": "shout",
+   "who": [
+    "kozen"
+   ],
+   "with": [
+    "gunner-2-1"
+   ],
+   "goal": "Не дать французам показаться из города: пушки заряжены картечью.",
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "maloyaroslavets-1812-d6",
+   "what": "Смотрит на заставу: не покажется ли неприятель",
+   "act": "look-out",
+   "who": [
+    "gunner-1-1"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d7",
+   "what": "Прочищает ствол после выстрела",
+   "act": "mend",
+   "who": [
+    "gunner-1-2"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d8",
+   "what": "Следит, куда легла картечь",
+   "act": "look-out",
+   "who": [
+    "gunner-2-1"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d9",
+   "what": "Готовит заряд",
+   "act": "make",
+   "who": [
+    "gunner-2-2"
+   ],
+   "holds": "none",
+   "goal": "Козен велел зарядить ещё до выезда к заставе, чтобы не терять ни минуты.",
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d10",
+   "what": "Ждёт команды полковника",
+   "act": "listen",
+   "who": [
+    "gunner-3-1"
+   ],
+   "with": [
+    "kozen"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d11",
+   "what": "Наводит орудие, подправляет клин",
+   "act": "make",
+   "who": [
+    "gunner-3-2"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d12",
+   "what": "Переводит дух у орудия",
+   "act": "wait",
+   "who": [
+    "gunner-4-1"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d13",
+   "what": "Стоит у запала и смотрит на полковника",
+   "act": "look-out",
+   "who": [
+    "gunner-4-2"
+   ],
+   "with": [
+    "kozen"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d14",
+   "what": "Идёт в город сменить уставших и остаться там на ночь",
+   "act": "walk",
+   "who": [
+    "column-1",
+    "column-2",
+    "column-3",
+    "column-4",
+    "column-5",
+    "column-6",
+    "column-7",
+    "column-8"
+   ],
+   "goal": "В Малоярославец: перестрелка там кончится только часу в одиннадцатом.",
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 290",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "maloyaroslavets-1812-d15",
+   "what": "Греет руки у огня",
+   "act": "warm",
+   "who": [
+    "bivouac-1"
+   ],
+   "mind": "Ночь тёплая: «воздух был самый благорастворенный».",
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 292",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d16",
+   "what": "Мешает кашу в котелке",
+   "act": "stoke",
+   "who": [
+    "bivouac-2"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 292",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d17",
+   "what": "Сидит у огня и сушит портянки",
+   "act": "sit-idle",
+   "who": [
+    "bivouac-3"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 292",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d18",
+   "what": "Стоит у огня и слушает пальбу у города",
+   "act": "listen",
+   "who": [
+    "bivouac-4"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 290, 292",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  },
+  {
+   "id": "maloyaroslavets-1812-d19",
+   "what": "Бежит с зарядом к орудиям у заставы",
+   "act": "carry",
+   "who": [
+    "carrier-1",
+    "carrier-2"
+   ],
+   "source": {
+    "sourceId": "md-1840-3",
+    "citationDetail": "ч. 3, с. 287",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии, а не об этом человеке."
+  }
+ ]
+}

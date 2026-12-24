@@ -12,7 +12,7 @@ const TREES: Tree[] = ['oak', 'birch', 'pine', 'spruce', 'lime', 'apple', 'willo
 /* the people of a crowd, `sitter` and `stander`, are no things: tests/throng.test.ts */
 const KINDS: Thing[] = ['cart', 'barrel', 'amphora', 'stele', 'lantern', 'torch', 'crate', 'sack', 'haystack', 'woodpile', 'boat', 'longship',
   'cog', 'cross', 'bench', 'well', 'bollard', 'fence', 'tent', 'bell', 'ship', 'anchor', 'cannon', 'jetty', 'cartwheel', 'stall',
-  /* 2.11 */ 'campfire', 'shalash', /* 2.14 */ 'horse', /* 2.15 */ 'droshky', /* 2.16 */ 'chandelier'];
+  /* 2.11 */ 'campfire', 'shalash', /* 2.14 */ 'horse', /* 2.15 */ 'droshky', /* 2.16 */ 'chandelier', /* 2.19 */ 'arms-stack', /* 2.20 */ 'loom', 'gas-jet', 'bunk', 'peat', 'wall-lamp', 'portal', 'stage-curtain', 'theatre-seat', 'floodlight', 'hall-lamp', 'bronze-garland', 'bronze-apples', 'bronze-still', 'bronze-raised', 'piano', 'chair', 'caryatid', 'vase-denis'];
 const tris = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute('position').count) / 3;
 const finite = (g: THREE.BufferGeometry) => Array.from(g.getAttribute('position').array).every(Number.isFinite);
 
@@ -172,16 +172,17 @@ describe('streets: clutter', () => {
     expect(g.getAttribute('glow').count).toBe(g.getAttribute('position').count);
     g.computeBoundingBox();
     const size = g.boundingBox!.getSize(new THREE.Vector3());
-    const big = kind === 'ship' || kind === 'cog' || kind === 'longship';
+    const big = kind === 'ship' || kind === 'cog' || kind === 'longship' || kind === 'portal' || kind === 'stage-curtain';
     expect(Math.max(size.x, size.y, size.z)).toBeLessThan(big ? 45 : 7);
     expect(Math.max(size.x, size.y, size.z)).toBeGreaterThan(0.3);
     expect(tris(g)).toBeLessThan(8000);
     g.dispose();
   });
-  it('only the lantern, the torch and the bivouac fire give light', () => {
-    for (const kind of KINDS) {
+  it('only the lantern, the torch, the bivouac fire and the lamps give light', () => {
+    /* a loom marks in `glow` what moves (mill.ts), it does not shine */
+    for (const kind of KINDS.filter((k) => k !== 'loom')) {
       const g = CLUTTER[kind](), glow = Array.from(g.getAttribute('glow').array).some((v) => v > 0.5);
-      expect(glow).toBe(kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier');
+      expect(glow).toBe(kind === 'lantern' || kind === 'torch' || kind === 'campfire' || kind === 'chandelier' || kind === 'gas-jet' || kind === 'wall-lamp' || kind === 'floodlight' || kind === 'hall-lamp');
       g.dispose();
     }
   });

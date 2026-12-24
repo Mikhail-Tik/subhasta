@@ -1063,6 +1063,8 @@ export const SHAPES: Record<string, Shape> = {
 };
 
 Object.assign(SHAPES, SCENE_SHAPES);
+/* a bare stretcher in a frame: what a picture (Item.picture) is without its own measures (pictures.ts builds the real one) */
+SHAPES.picture = () => new Kit().box(0.9, 0.7, 0.03, 0xa8894e, [0, 0.35, -0.02]).box(0.78, 0.58, 0.004, 0xb7a988, [0, 0.35, -0.037]).done();
 
 export const hasShape = (shape: string): boolean => shape in SHAPES;
 

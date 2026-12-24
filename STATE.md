@@ -18,6 +18,132 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v225 (24 Dec 2026): ChronoGlobe — fifteen voices read again on their page images; six corrected to their editions, one returned** (board N-79,
+  lane «Ядро 1812 и параллели», Claude; code `e2b4e974`, docs `6538d47a`). Kutuzov's report on Dresden is No. 220 (out. No. 566) of 23 March [4 April] 1813
+  (Korobkov 1947, pp. 271–272), not No. 508 of 16 [28] March, which is the neighbouring order: date, citation and context corrected, the keys of the
+  city named. Glinka at Zeitz writes under «В 6 часов пополудни», not the 2 p.m. entry. Words as printed: Karamzin «однакожь… ныне», Tolstoy «по нем»,
+  Batyushkov «И на брегу». The Declaration: articles 1–3, Mounier's, adopted together. Glinka's «Солдатская песнь» (Smolensk, July 1812), left out as
+  unreadable, is read on the scan of the 1957 edition (p. 118; first printed 1818) and is back in the grid. Several notes named leaves one off; the n-index
+  of each page image is now given. finds.generated.json regenerated (additive). Full suite 2368 green after the last rebase; walk clean; every budget holds.
+- **v224 (24 Dec 2026): ChronoGlobe — L-55, how the people of a crowd move** (codex-opus; code up to `09586209`, docs `45062ab3`). In all 16 scenes with a crowd (up to 3011 people) everyone stood
+  in one stance on stiff hinges; now they have the bones and hands of the named people. New `field3d/room/company.ts`: neighbours draw together by two to four, one speaks and the others look at them, a
+  body turns to a neighbour with real pairs of steps, heads go round at a noise in a wave, in frost they stamp; those on their knees kneel and those by the fires sit on the ground (both were chairs sunk
+  into the earth); what a living person of the scene is at (crossing oneself, singing, warming hands, shouting) the ones beside take up. Those near notice whoever walks among them (`heed.ts`, F-34).
+  Everyone has a way of walking of their own (`mannerOf`, `gait.ts`): years, build, dress, load, habit. A function of the scene's second; ranks keep their front. Nobody was taken away; draws and triangles
+  as before. Cost on this CPU 0.14–0.96 ms a frame, 17–284 ms once at the entry; on a real GPU not measured (D-11). Tests: `company.test.ts` (18). Pictures `audit/2026-12-22/img/l55-{before,after}.jpg`.
+- **v223 (24 Dec 2026): ChronoGlobe — giving way to the viewer, the part that is the frame's; the gestures of 1812 with their pages**
+  (board F-35, in progress, lane «Свобода действий и общий каркас мест», Claude; code `3b50ed05`, research `af0777f2`, docs `dbc368ea`).
+  `heed.ts` now says who gives way to the viewer, where to and when: one who walks by and one who stands at leisure step across the viewer's
+  way, to the side they are already on, by 0,6 m at most, when the viewer walks at them from 2,4 m or less; a rank, a sentry, one who sits,
+  works, prays, sleeps, talks or is named does not; the step is kept till the viewer has gone by, then the way back begins (`stepAside`,
+  `Heed.aside(id)`, the scene's handle `aside(id)`; the engine gives the heed the viewer's own motion). **Nothing moves on the screen yet:**
+  a step must be a step with replanted feet, and that is `gait.ts` / `company.ts` of lane L (L-55), who has said it will come there.
+  Research `data/research/v95/greetings.json`: «Некоторые мужики сняли шапки, некоторые, не снимая шапок, смотрели на подъехавших»
+  (Tolstoy, PSS in 90 vols, vol. 11, 1940, p. 158) and «Майор с улыбкой приложил руку к козырьку» (p. 305), both read on the facsimile pages
+  of the State Tolstoy Museum's PDF, mark V, evidence «упоминается» (a novel of the 1860s about 1812); the bare heads and the bow to the
+  ground before the Smolensk icon (pp. 195–197) are recorded as prayer, not greeting. Open in the record: the lower ranks' greeting of 1812
+  (needs the regulations or Viskovatov), the Grande Armée, a bow with the cap, the other eras. A gesture of the hand needs one input into the
+  bodies (`people.ts`, lane H) — asked on the board. Checks: tsc, vitest 2348, pack, walk clean (first screen 1371 KB).
+- **v222 — 24 Dec 2026: the relief round for Riga (N-71)** (claude-code; D-49; code `d416f0b9`, docs `b03c9963`; the first push of this entry named a commit that never reached main, corrected). The places are in `data/globe/places-epoch.json`; `tools/globe_fine.py --levels 5,6 --missing` cut 7 tiles of level 6 (level 5 was there); `f960de21` gave the every-figure check of `tests/heed.test.ts` 180 s (a minute on four cores; its 30 s default had turned main red) round them.
+- **v221 (24 Dec 2026): ChronoGlobe — Tarutino as the model scene of 1812, doings at Fili; hair of strands; words written by hand (schema 2.19, additions)**
+  (board H-4, H-6, H-7, H-10, lane «Дух времени», Claude; code `87d73481`, docs `3412e256`). **Tarutino, 23 Sept (5 Oct) 1812:** all 25 who stood there are at a
+  doing by Mikhailovsky-Danilevsky (part 3, pp. 74–80, 124–128) and Glinka (p. 84), 13 more came whom those pages name: a mother who has found her
+  son and a wife who has not her husband (p. 126), a merchant's clerk told to sell at the lowest price (pp. 125–126), a soldier selling a Frenchman's
+  watch, a storekeeper with felt boots, three singers, Zhukovsky at «The Bard in the Camp» (his note of 1835, p. 289; his face is not yet his own, H-9),
+  a boy who wants a pistol (p. 128). Off duty the muskets stand stacked by the fires (`arms-stack`), packs and kivers are off (`wears.kit`). The ruts of
+  dirt roads no longer let the grass under them through as two yellow lines.
+  **Hair (H-10):** locks, strands and single hairs from a whorl on the crown, a band of light across them, the edge fading into the skin of the nape.
+  **Lettering:** a part of `fabric` that writes a line with a brush (`room/brush.ts`, the letters before 1918 too): the flag at the Narva Gate reads
+  «Солдаты! Не стрѣляйте въ народъ» as Gurevich prints it (p. 60); the section's signboard has the society's name.
+  **Doings of four more scenes of 1812 (H-6):** the council at Fili by Mikhailovsky-Danilevsky (part 2, pp. 284–291): who argued, who listened, what each
+  wanted; Poklonnaya, Petrovsky, Maloyaroslavets — 73 rows in
+  `data/research/v94/doings/`, the scenes' files untouched.
+  **Nineteen scenes of other ages (H-7):** 361 rows in 33 scenes now — the market of Novgorod, Dostoevsky's Sennaya, Pushkin's nanny, Lomonosov's
+  laboratory, the Forum, Erebuni, the first Duma, Portsmouth, the sealed train, the Finland Station; most are our guess at the minute and say so.
+  B-55's orderly in Kutuzov's izba sweeps the floor before the envoy comes.
+  Nothing removed. Checks: tsc, vitest, pack; the walk was clean on this branch at v217 (first screen 1371 KB of 1500), then only rebased on F-34 and N-78 without a conflict and tested again.
+- **v220 (24 Dec 2026): ChronoGlobe — three voices of F. N. Glinka's «Письма русского офицера» in «В это же время»** (board N-78, lane «Ядро 1812
+  и параллели», Claude; code `ba29d2c2`, docs `793ed73a`). «Аустерлиц»: his midnight entry of 19 Nov. (1 Dec.) 1805 sees «тысячи костров» of the
+  French camp across the valley, the night the eve scene shows Napoleon's bivouacs; his Holíč letter of 23 Nov. (5 Dec.) tells what he saw himself in
+  Miloradovich's fourth column, written where Alexander answers Francis's envoy. «Париж»: at Châlons-sur-Marne in late May O.S. 1814 he closes his picture
+  of the war with Parisians who fought on 30 March, the old man of Belleville told him by an eyewitness, Rittmeister Porokhovnikov. Pages 42, 43, 342 of
+  the 1990 edition checked on page images. Voices only; no scene, chapter or region added. Full suite 2322 green after the last rebase; walk clean on the
+  packed build; every budget holds.
+- **v219 (24 Dec 2026): ChronoGlobe — the people of every 1:1 scene notice the viewer: they turn the head, look up, bow the head — each in their own way and time**
+  (board F-34, lane «Свобода действий и общий каркас мест», Claude; code `aa5ae7f1`…`7c31b407`, docs `d2902d8b`). The author's «Да» (24 Dec) to
+  «отклик людей на зрителя: человек оборачивается, когда подходишь, уступает дорогу, отвечает жестом»; this is its first step — the look.
+  `field3d/room/heed.ts`: how one answers goes by who one is and what one is at this minute — under arms (a sentry, a rank, a patrol, the act
+  `stand-guard`) the head stays and only the eyes go to the side; at prayer or asleep there is no turn; a named person of history, one busy
+  with the hands, one in a talk look up for a second or two and go back; a passer-by looks round; one who sits or stands at leisure turns the
+  head, the chest after it, some bow the head, and after 6–11 s they are used to the stranger and only glance now and then. Each figure has a
+  reach, a wait and a quickness of its own from its name, so a crowd never turns as one; from behind one is noticed only close by; a viewer in
+  flight, on the way in or with a thing before the eye is not looked at. The minute comes from lane H's doings (schema 2.19): the round of
+  `acts.ts` is followed and a test holds the two together on all 182 figures that have doings. The look goes out through `regard.ts`
+  (`regards()` → `heeded()`); with no viewer every look is what it was, bit for bit. All of it is a reconstruction and the card «Кто это» says
+  so under «Источник +» («Отклик на зрителя: … — реконструкция»). The scene's handle gained `attending(id?)`.
+  Checks: tsc, vitest 2322 (27 new: every one of the 792 figures of the 37 scenes with the viewer two paces before it), pack, walk clean on
+  main (first screen 1371 KB of 1500); `tools/smooth.mjs` on the 1:1 paths against the same build with the response off: code p95 8,1 → 8,2 ms
+  entering, 2,5 → 2,3 ms walking. Browser: Fili (host, sentry, the council, card, flight), Narva gates 1905 (a young lady turns, an old woman at
+  prayer does not, a soldier on guard keeps his head), Poklonnaya (Napoleon looks up from the map, a guardsman only glances); six more scenes
+  entered without errors. **Not done yet (board F-35):** stepping aside needs real steps in `gait.ts` (lane L), a gesture of the hand needs
+  the bodies' overlay (lane H) and sources for the gestures of each time.
+- **v218 (24 Dec 2026): ChronoGlobe — four more frame chapters 11 → 12: «Тильзит», «Кампания 1813», «Лейпциг», «Вена»** (board N-74…N-77, lane
+  «Ядро 1812 и параллели», Claude; code `1468384c`, docs `67e7b788`). «Тильзит»: Queen Louise comes to plead for Prussia, 24 June (6 July) 1807
+  (Bogdanovich, Alexander, t. 2, pp. 299–300; the book misprints «6-го іюня»). «Кампания 1813»: Alexander I under fire by Starsiedel, Lützen,
+  20 Apr (2 May) 1813 (t. 4, pp. 50–51). «Лейпциг»: Cossacks bring Vandamme to the monarchs by Tellnitz and Alexander has his sword returned,
+  18 (30) Aug 1813 (t. 4, p. 198); the lesson's «Победа Веллингтона» stops move to scene 11. «Вена»: Napoleon back from Waterloo at the Élysée,
+  morning of 21 June 1815, Caulaincourt sees France's rescue in an abdication, «Моё поприще кончено» (t. 5, pp. 65–66). Pages checked on page
+  images. Every chapter now has 12 scenes or more except «Корни» (11; Riga 1802 waits on D-49). Full suite 2295 green after the last rebase;
+  every budget holds; walk clean on the packed stack (`npm run pack`, then the walk). Correction to v213: its walk ran on the committed build,
+  not on the branch's own; this walk, on a build that holds N-68…N-77, is the check for those four scenes too.
+- **v217 (24 Dec 2026): ChronoGlobe — merchant Moscow through the Morozovs: five new 1:1 days (board S-1, S-2, lane «Судьбы», Claude; schema 2.20).** Nikolskoye, 7 (19) Jan 1885,
+  ten minutes before the strike, and 11 (23) Jan, the governor before the crowd (`nikolskoe-1885`, `nikolskoe-1885-01-11`); the Art Theatre's stage, autumn 1902 (`mkht-1902`); Ivan Morozov's house on
+  Prechistenka, the winter of 1918/19 and June 1919 with Kandinsky (`prechistenka-1919`, `prechistenka-1919-06`). Scenario and sources: `data/research/v92/`. New in the package, all additive:
+  looms, gas, bunks, peat (`mill.ts`), a hall whose work stops (`halt`), a revolving stage (`turntable`), lamplight of a room and its tones (`RoomSpace.lamps`), real paintings on the walls from open
+  photographs (`RoomItem.picture`, rights in `data/research/rights/house_pictures.json`), smooth statues (`sculpt.ts`), and a question put to the reader with no right answer (`RoomScene.choice`, address
+  key `c=`). People stand on lane H's figures; eight likenesses by portraits of the time. A room's ceiling is counted from the scene's zero (`tests/room-ceilings.test.ts`). Not seen in a browser before
+  the merge (none in this container): judged by an offline path-traced render of the exported geometry; frame time to be measured. Named gaps: no plan of the mill of 1885; no portraits of the governor, Shelukhin, Falk, Altman, Kuznetsov.
+- **v216 — B-55: изба Кутузова в Тарутине, в которую входят** (24 дек 2026, claude-immersion; код edb451ca, сайт a862a1b7). С улицы лагеря шагом входят в избу главной квартиры и выходят обратно (двери под F-32, проверено в браузере в обе стороны). Внутри: дощатый пол, потолок на матицах, бревенчатые стены с окнами, белая печь у двери и полати, красный угол, дубовый стол, лавки; денщик. Пять вещей в руки по сверенным страницам: донесение государю («писано рукою князя Волконского», МД ч. 3, с. 78, 80), свечи (разговор с Лористоном «ровно 50 минут», с. 80), приказ по армиям 22 сентября № 31 (с. 21), красный угол и печь (наше по БРЭ, молебен — МД с. 21). Движок: бревенчатый дом с `dress.open` прерывает венцы у окон, и из комнаты виден лагерь (architecture.ts, поле схемы добавлено, чтение прежнее); глаз, рассматривающий вещь, держится под потолком комнаты (shared/eye.ts). Потолок интерьера считается от нуля сцены. Тесты 2106 зелёные, обход чистый (15). Снимки: /mnt/project-files/shots/immersion/izba-tarutino-b55.jpg. Полоса H (H-4) ставит в комнату людей и занятия.
+- **v215 (24 Dec 2026): ChronoGlobe — the first screen 1449 → 1361 KB: three.js read from its source modules (board D-47, lane «Скорость и код», Claude).** Code `9fd20a7c`, docs `8ba7730c`. A coverage
+  snapshot in the browser showed 339 KB of three.js in the first screen's script not running before the first frame: the build file `three.module.js` is one
+  module, so every class any later part draws with (the ground's and the 1:1 scenes' geometries, curves, the clips' tracks) sat in `index`. `vite.config.ts`
+  now resolves `three` to `three/src/Three.js`; a new group `three` holds the classes only later parts use (71 KB, read with the first of them, before the
+  first scene opens); the shader chunks are folded as three's own build folds them, then as D-18 did (all 145 strings compared, identical). Same code,
+  same version, nothing removed. measure: first screen 1361 of 1500 KB, with the relief 1626 of 1800; 137 files in the preview. Screenshots of the globe,
+  Fili, the Bastille, Borodino's plan and its ground match main (only the flight's moment and the film's clock differ); tests 2104 green; walk 3/3
+  clean, scene-after-a-painting and Paris pilot times as on main. Room on the first screen: 139 KB.
+- **v214 (24 Dec 2026): ChronoGlobe — the faces of the nameless as different as a street shows them (board P-8, second pass, lane «Портреты», Claude).** Code `53cc4944`. The traits of a face without a portrait are drawn wider (the breadth and length of the face, the jaw, the nose, the mouth, the eyes), the brows raised at their inner ends or drawn down and one a little higher than the other, a slight squint on some; old faces have lines across the brow and at the eyes' corners, women's faces are softer; the sideburns come down to a beard (no bare skin between beard and ear); the hair is matt (roughness 0.5 → 0.74) with finer strands, and its line is the hair surface's own smooth edge, flatter over the brow. Pictures from one point in the Narva Gate scene's own light: `shots/portraits/p8b-narva-before-after.png`. Smoothness (`tools/smooth.mjs`, 960×540, two runs against main): a 1:1 scene walked and flown unchanged (code p95 4.5 ms); the flags that came up moved between paths this change does not touch. Checks: tsc clean, tests, pack, walk clean.
+- **v213 (24 Dec 2026): ChronoGlobe — four frame chapters 11 → 12: «Канун», «Финляндия», «Аустерлиц», «Париж»** (board N-68, N-69, N-70,
+  N-73, lane «Ядро 1812 и параллели», Claude; code `307eac73`, docs `1be4214b`). «Канун»: after the Te Deum in the Kazan Cathedral Alexander I leaves
+  Petersburg for the army at Vilna, 9 (21) Apr 1812, 2 p.m. (Bogdanovich, 1812, t. 1, p. 85). «Финляндия»: Count Cronstedt rides to Barclay
+  outside Umeå and shows the printed proclamation, Gustav IV Adolf deposed, 10 (22) Mar 1809 (Mikhailovsky-Danilevsky, 1841, p. 403); Umeå
+  is a new place label. «Аустерлиц»: Napoleon walks the high road with Prince Dolgorukov, «Долго ли нам драться?», 17 (29) Nov 1805
+  (Mikhailovsky-Danilevsky, 1844, pp. 163–164; Bogdanovich, Alexander, t. 2, pp. 52–53); the Wischau scene gains the 1805 Russian sheet «Город
+  Вишау» from No. 16 of the Moscow Gazette. «Париж»: royalists rope Napoleon's statue on the Vendôme column and a Semyonovsky guard disperses
+  them, 19 (31) Mar 1814 (Bogdanovich, Alexander, t. 4, p. 510; Mikhailovsky-Danilevsky's Записки, p. 50). Pages checked on page images
+  except MD 1844 (OCR). Full suite 2104 green after the last rebase; walk clean on the stack; every budget holds. Still on branches: N-71
+  (Riga, waits for D-49), N-72 (Krusenstern voice, needs a document and a response for a region «Океан»), N-74…N-76.
+- **v212 (24 Dec 2026): ChronoGlobe — the people of the 1:1 scenes have bodies, winter clothes and something to do (schema 2.19); the Narva Gate as the model scene**
+  (board H-0, H-1, H-2, H-3, lane «Дух времени», Claude; code `293afc1b`, docs `88d70abd`). The author's word of 24 Dec: «Мы не хотим видеть
+  роботов с острыми углами… не хватает разнообразия, прописанных сценариев… Задавай всегда вопрос: как было на самом деле?»
+  **Bodies (H-1):** fifteen bones a figure, solved once a frame on the page's thread and read by the shader from a small float texture
+  (`room/skeleton.ts`, `poses.ts`); sleeves and trousers of one cloth, hands with fingers that find what they hold, a stance and habits of each
+  person's own, lapels, collars, buttons, slits, bast shoes (`tailor.ts`, `figure.ts`). Heads, faces and hair are P-8's, the crowd is L-52's:
+  both kept; the crowd is sewn of the same bodies.
+  **Doings (H-2):** `Figure.does` — an act, its source, with whom, what is in the hand, where to and why, what is on the mind, what is said;
+  forty movements (`acts.ts`), some thirty things for the hand (`handthings.ts`); `Figure.wears` — overcoats, poddyovkas, sheepskins, salops, shawls,
+  felt boots. The research records of lane R (R-13) reach the figures by `tools/gen_doings.py` and `core/doings.ts` without a change to the
+  scenes' files: 15 scenes, 85 rows. The card «Кто это» says what one is busy with, where to and why, what is on the mind; a guess says so.
+  **Narva Gate, 9 (22) Jan 1905 (H-3):** the portrait on its poles (a painted likeness from the same record as the living tsar, `painted.ts`), the banners,
+  the icons and the flag «Солдаты! Не стреляйте в народ» are in people's hands; everybody in winter clothes, the men bareheaded with their caps in
+  their hands; the cordon with its rifles; 47 people, each with a doing by Gapon, Gurevich or the 1905 brochure. Nothing removed. The section's house on the
+  highway is open (`narva-otdel-1905.ts`): one walks into the hall the procession left — the pale place where the portrait hung, the last signatures, the
+  strikers' relief, the tea counter, the pail of paint of the white flag; five people, eight things.
+  `chrono/SPIRIT.md` — the bar for every lane: seven questions to a scene, how to use the above.
+  Speed: building a scene's people is faster than before (Narva 850 → 700 ms here), a frame of theirs costs 0.35–0.46 ms (was 0.03); `tools/smooth.mjs`
+  on the Narva Gate before and after: p95 of the code 16.4 → 16.1 ms on entering, 6.4 → 8.4 walking, the longest frame there 13 → 11 ms.
+  Checks: tsc, vitest 2104, pack, walk clean (first screen 1452 KB of 1500). `measure.mjs`: weights within the budgets; its film section did not end within
+  five minutes on this machine and was not read; the Narva Gate draws in at most 73 calls (stand).
 - **v211 (24 Dec 2026): ChronoGlobe — «Тарутино» 11 → 12: Winzingerode taken in Moscow** (board N-67, lane «Ядро 1812 и параллели», Claude; code `4b4f4b74`,
   docs `29057760`). 10 (22) Oct 1812: Winzingerode rides into Moscow by the Tverskaya with Captain Naryshkin, a Cossack with a white handkerchief
   on his lance in front of them; a Young Guard post at the governor-general's house stops them and sends them to Mortier in the Kremlin
@@ -78,6 +204,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 `data/research/v92/`: 22 editions, 20 links with labels, 7 sums of money, 21 excerpts (20 read on the page), 14 things not confirmed;
 `scenario.md` walks nine places from the barrack at Nikolskoye (7/19 Jan 1885) to the Night Café at Yale, led by a rouble.
 Never mix the branches: the strike was at Timofey's mill (Orekhovo), Ivan's pictures were paid for from Tver. Building is S-2, waits for the owner and H-1/H-2.
+- **24 Dec 2026: ChronoGlobe — the Narva Gate attic as Baedeker describes it (board A-25, lane A, Claude; code `c5aa8579`, docs `291e12b5`).**
+  Glory and the eight genii are winged figures raising laurel wreaths, with palm branches (were a robed post and snowman-like balls); the
+  chariot has a curved car, spoked wheels, a pole, a yoke and traces (was a box on discs); all in dark beaten copper. Tests 2106, walk clean.
 - **24 Dec 2026: ChronoGlobe — the chariot of Glory on the Narva Gate (board A-24, lane A, Claude; code `8921d9c0`, docs `de3f1ac3`).**
   Glory is drawn in her own bronze (instanced sculptures were keyed by prototype only and took the warriors' stone); the chariot's wheels
   stand on edge (fabric parts take an optional `roll`); the six horses stand 0.2 m inside the plinth. Tests 2056, walk clean.

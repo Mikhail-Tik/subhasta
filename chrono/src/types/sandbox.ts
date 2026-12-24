@@ -29,7 +29,12 @@
    material (`books`) and a stack of books carried in both hands (`holds: 'books'`), for the Reading Room of the British Museum;
    additive. Schema 2.18 (23 Dec 2026, approved by the project's author the same day): the weather of the scene's day (`weather`: how much
    of the sky is clouded, what falls, mist, the wind, whether snow lies, and the line that says what it rests on) and the sound of rain
-   (`rain`); additive — a scene of 2.17 is read as before (ROOM_SCHEMA_READS) and has no weather of its own. A module
+   (`rain`); additive — a scene of 2.17 is read as before (ROOM_SCHEMA_READS) and has no weather of its own. Schema 2.19
+   (24 Dec 2026; the author gave schema decisions of this kind over on 23 Dec): what a person is busy with (`Figure.does`: one doing after
+   another — warming the hands, smoking, crossing oneself, counting money — with whom, for what, what is on their mind, each with its source
+   or marked a reconstruction); additive — a figure without it stands, talks and walks as before. Schema 2.20
+   (24 Dec 2026, S-2; 2.19 is lane H's): a mill's looms, gas, beds and peat (`Clutter`), a room's lamplight (`RoomSpace.lamps`), a hall whose
+   work stops by a thing's action (`RoomScene.halt`), the sounds of looms and of a clapper; additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -41,9 +46,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.18' as const;
-/** The versions the engine reads as they stand: 2.18 only adds to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.20' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes) and 2.20 only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -81,6 +86,13 @@ export interface RoomSpace {
   eye: [number, number, number];
   aim: [number, number, number];
   fov: number;
+  /** 2.20: the lamplight of an interior after dark (gas, kerosene, candles): its colour, how much it adds to the room's light (0..1), and
+   *  up to three places it comes from, metres of the scene */
+  lamps?: {
+    color: number; level: number; at: [number, number, number][];
+    /** the lamps' tones by the state of a thing (a stage's coloured light): the colour and the level for each of its states */
+    tones?: { item: Id; list: { color: number; level: number }[] };
+  };
   /** doors to other spaces: where one stands to pass, and which space it opens */
   doors: { to: Id; at: [number, number]; label: string }[];
 }
@@ -108,6 +120,18 @@ export interface RoomItem {
    *  far beyond the spaces) and its lens narrows to `fov` degrees, in a round mask; `label` names what the glass is laid on; `from` is
    *  where one steps to look (x, z on the space's floor), clear of the people about */
   sight?: { at: [number, number, number]; fov: number; label: string; from?: [number, number] };
+  /** 2.20: the thing is a picture in its frame */
+  picture?: WallPicture;
+}
+
+/** 2.20: a picture on a wall: the thing's shape is 'picture', its base the middle of the frame's lower edge, its face to −z. `src` is an
+ *  open photograph of that very work (a museum's, or a plate of an old edition), entered in the rights register; `tone` is the
+ *  photograph's mean colour, shown until it is in; `size` is the canvas in metres, width and height. */
+export interface WallPicture {
+  src: string;
+  size: [number, number];
+  frame: 'gilt' | 'plain' | 'panel';
+  tone: number;
 }
 
 /** A step of the scene's short investigation. `need` is met by a state of the sandbox (core/sandbox.ts questStep). */
@@ -115,6 +139,16 @@ export interface QuestStep {
   prompt: string;
   need: { item: Id; state?: number } | { looked: Id } | { lens: Lens };
   reveal: Sourced;
+}
+
+/** 2.20: a moment when the people of the scene had to choose, put to the reader as a question. None of the answers is called right:
+ *  each shows what became of those who did so, then `after` tells what came of it all. It is asked in the investigation's place when
+ *  `step` of its steps have been taken; the answer goes into the address and can be taken back. */
+export interface SceneChoice {
+  step: number;
+  prompt: Sourced;
+  options: { id: Id; label: string; reveal: Sourced }[];
+  after: Sourced;
 }
 
 /** A detail for the attentive: hidden until the reader looks at its item from close by. */
@@ -144,7 +178,11 @@ export interface SameTime {
 
 /** A layer of the scene's sound: procedural, labelled as a reconstruction unless a source describes it. */
 export interface SoundLayer {
-  id: 'fire' | 'quill' | 'wind' | 'clock' | 'glass' | 'bells' | 'steps' | 'crowd' | 'water' | 'bellows' | 'rain';
+  id: 'fire' | 'quill' | 'wind' | 'clock' | 'glass' | 'bells' | 'steps' | 'crowd' | 'water' | 'bellows' | 'rain'
+    /* 2.20: a weaving hall at work (it falls silent when the work stops), a watchman's wooden clapper */
+    | 'looms' | 'clapper'
+    /* 2.20: joiners at work: axes and hammers, near and far */
+    | 'hammers';
   space: Id | '*';
   gain: number;
   note: Sourced;
@@ -180,6 +218,9 @@ export interface Dressing {
   plinth?: number;
   /** a porch or a portico on the side facing +z (after the part's turn): a stair and, for classical, columns with a pediment */
   porch?: boolean;
+  /** B-55 (additive, read as before): a log house one walks into: its log courses break at the windows, so from the room inside
+   *  one looks out through the panes, not at the logs. The room's own walls, floor and ceiling are the scene's fabric. */
+  open?: boolean;
 }
 
 /** 2.6: the classical orders and their kin, for columns drawn with a base, a shaft and a capital */
@@ -189,8 +230,11 @@ export interface FabricPart {
   /** 2.6 adds: a column (size: diameter, height, diameter; `order`); a colonnade (size: length along x, height, column diameter;
    *  `count` columns on a stylobate, with an entablature); an arcade (size: length, height, depth; `count` arches on piers); a stair
    *  (size: width, rise, run; `count` steps); a mound — a hill with a smooth crown (size: diameter x, height, diameter z); a wall of
-   *  logs or a palisade (size: length, height, thickness; kind 'palisade') */
-  kind: 'box' | 'gable' | 'cylinder' | 'cone' | 'dome' | 'pyramid' | 'column' | 'colonnade' | 'arcade' | 'stair' | 'mound' | 'palisade';
+   *  logs or a palisade (size: length, height, thickness; kind 'palisade'). 2.19 adds lettering: one line of `words` written by hand,
+   *  as tall as fits width by height, to be read from the part's own −z (field3d/room/brush.ts: Russian capitals, those before 1918 too) */
+  kind: 'box' | 'gable' | 'cylinder' | 'cone' | 'dome' | 'pyramid' | 'column' | 'colonnade' | 'arcade' | 'stair' | 'mound' | 'palisade' | 'lettering';
+  /** 2.19: a lettering's words, and its brush in heights of a letter (0.135 a broad brush, 0.09 a sign painter's) */
+  words?: string; bold?: number;
   at: [number, number, number];          // centre of the base
   size: [number, number, number];        // width (x), height (y), depth (z); a cylinder: diameter, height, diameter
   turn?: number;                         // degrees about y
@@ -243,7 +287,7 @@ export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' |
 
 /** The most figures a scene may hold: the engine draws them in one call with their places in uniform arrays of this length
  *  (raised from 16 on 21 Dec 2026, a limit of the engine, not of the schema). */
-export const MAX_PEOPLE = 32;
+export const MAX_PEOPLE = 48;
 
 /** What a figure does. Each pose is a loop of a few seconds, a function of the scene's clock only (no state). */
 export type Pose = 'stand' | 'walk' | 'talk' | 'work' | 'read' | 'sit' | 'carry'
@@ -269,7 +313,48 @@ export interface Figure {
   /** 2.8: what the figure carries: in its arms when it carries (pose `carry`; a cloth bundle if none is named), or the buckets on a
    *  yoke over its shoulders whatever its pose */
   holds?: Holds;
+  /** 2.19: what is worn over the dress or on the head for the weather and the walk of life (field3d/room/people.ts WINTER) */
+  wears?: Wears;
+  /** 2.19: what the person is busy with, one doing after another; who they are is `note` */
+  does?: Doing[];
   note: Sourced;
+}
+
+/** 2.19: outer clothes over a dress: `overcoat` a town coat with a curled-lamb collar, `poddyovka` the hooked, waisted long coat of merchants and
+ *  artisans, `tulup` a sheepskin with the wool inside, `shuba` a cloth coat on fur with a broad fur collar, `salop` a woman's wadded winter coat. */
+export interface Wears {
+  coat?: 'overcoat' | 'poddyovka' | 'tulup' | 'shuba' | 'salop';
+  /** its colour, hex; the fur or lamb of its collar */
+  color?: number; fur?: number;
+  hat?: 'bare' | 'cap' | 'peakcap' | 'lamb' | 'furcap' | 'bowler' | 'tophat' | 'shawl' | 'kerchief' | 'forage';
+  hatColor?: number;
+  /** wadded mittens or gloves; felt boots */
+  hands?: 'mittens' | 'gloves'; feet?: 'valenki';
+  /** a sash over the coat, its colour */
+  sash?: number;
+  /** `off`: a soldier off duty — his musket or pike, pack and belts are laid by (a stack of arms stands near); the coat stays */
+  kit?: 'off';
+}
+/** 2.19: the doings a figure knows how to move in (field3d/room/acts.ts); one it has no movement for is done by standing and looking on. */
+export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hold' | 'read' | 'read-aloud' | 'listen' | 'write' | 'type' | 'phone' | 'argue' | 'talk'
+  | 'shout' | 'applaud' | 'sing' | 'pray' | 'cross-self' | 'bow' | 'kneel' | 'warm' | 'smoke' | 'drink' | 'eat' | 'sleep' | 'doze' | 'sell' | 'buy' | 'count' | 'point'
+  | 'look-out' | 'knock' | 'sweep' | 'stoke' | 'sit-idle' | 'dress' | 'weep' | 'hand' | 'rise' | 'vote' | 'embrace' | 'signal' | 'sew' | 'make' | 'play' | 'mend' | 'link' | 'pick';
+/** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
+export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
+  | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none';
+export interface Doing {
+  act: Act;
+  /** what is done, in a line, with its source; a guess from the surroundings says so (`evidence: 'reconstruction'`) */
+  note: Sourced;
+  /** how long it takes before the next one, seconds */
+  for?: number;
+  /** whom it is done with or turned to (a figure of the scene), or a point of the floor (a fire, a door) */
+  with?: Id; at?: [number, number];
+  holds?: Prop;
+  /** where they are going and why; what is on their mind: in the source's words or close to them, and only where the source shows it */
+  goal?: string; mind?: string;
+  /** what is said, if a source has it */
+  says?: string;
 }
 
 /** 2.6: water — a river, a canal, a pond, a bay: a moving surface with ripples, the sky in it, foam at its shore. */
@@ -316,7 +401,18 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   /* 2.16: a seated and a standing person of a crowd (still, no face; the coat's colour by its place), and an electric chandelier.
      Their hair and headwear (bare head, peaked cap, papakha, headscarf) are of the early 20th century: a crowd of another age needs
      its own kind */
-  | 'sitter' | 'stander' | 'chandelier';
+  | 'sitter' | 'stander' | 'chandelier'
+  /* 2.20: a cotton mill and its barrack (field3d/room/mill.ts): a power loom at work under its line shaft, a gas pendant with two flat
+     flames (lit after dark; its burners' level is the thing's y), a family's plank bed, a stack of peat under snow, a kerosene lamp on a wall */
+  | 'loom' | 'gas-jet' | 'bunk' | 'peat' | 'wall-lamp'
+  /* 2.20: a theatre of the 1900s (field3d/room/theatre.ts): the portal with its round arch and the curtain drawn aside (one of each,
+     at the portal's middle), a seat of the stalls, a floodlight on its rail, the hall's cube of milky glass */
+  | 'portal' | 'stage-curtain' | 'theatre-seat' | 'floodlight' | 'hall-lamp'
+  /* 2.20: a collector's hall (field3d/room/gallery.ts): bronzes on their pedestals, a grand piano, a bent-wood chair */
+  | 'bronze-garland' | 'bronze-apples' | 'bronze-still' | 'bronze-raised' | 'piano' | 'chair'
+  /* 2.20: the plaster women and the painted vases of Maurice Denis's hall */ | 'caryatid' | 'vase-denis'
+  /* 2.19: soldiers' arms at a bivouac: muskets with their bayonets leant together, the packs laid about them */
+  | 'arms-stack';
 export interface Scatter {
   kind: Clutter;
   /** [x, z] or [x, z, turn°] or [x, z, turn°, y] (a thing on a terrace or afloat) */
@@ -532,7 +628,8 @@ export interface ObeliskFeature { kind: 'obelisk'; id?: string; at: V3; height: 
 export interface SculptureFeature {
   kind: 'sculpture';
   id?: string;
-  figure: 'statue' | 'sphinx' | 'vase' | 'putto';
+  /** victory: a winged figure with a wreath and a palm branch; chariot: a triumphal car with its wheels, pole and yoke (A-25) */
+  figure: 'statue' | 'sphinx' | 'vase' | 'putto' | 'victory' | 'chariot';
   /** what it is cast or cut in (stone by default): a chariot's Glory is metal (A-23) */
   material?: Material;
   places: { at: V3; turn?: number }[];
@@ -628,6 +725,15 @@ export interface RoomScene {
   people?: Figure[];
   /** 2.5: distant mountains or a skyline at their true bearing */
   skyline?: Skyline[];
+  /** 2.20: the thing by which the work of a hall stops (its action in state 1): the looms of that space stand, its lamps go out, it falls
+   *  silent; back in state 0 the work goes on. Without an item the hall stands from the beginning */
+  halt?: { item?: Id; space: Id };
+  /** 2.20: the moment of choice */
+  choice?: SceneChoice;
+  /** 2.20: a turning stage: a disc whose middle is at [x, y, z], with what is built on it (its parts in metres from that middle). While
+   *  the action of `item` stands in state 1 the disc has come round by half a turn. What one cannot walk through is written once in the
+   *  space's `blocks`, so the two halves are built alike underfoot; people and loose things do not stand on it */
+  turntable?: { item: Id; at: [number, number, number]; parts: FabricPart[]; note: Sourced };
   /** 2.5: what a window shows: the view painted on the panes' texture */
   view?: 'city' | 'steppe' | 'mountains' | 'garden' | 'river' | 'street';
   /** 2.6: rivers, canals, ponds */

@@ -1,0 +1,294 @@
+{
+ "scene": "portsmouth-1905",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "portsmouth-1905-d1",
+   "what": "Подписывает мирный договор",
+   "act": "write",
+   "who": [
+    "witte"
+   ],
+   "holds": "перо",
+   "source": {
+    "sourceId": "korostovetz1920",
+    "citationDetail": "с. 125",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "portsmouth-1905-d2",
+   "what": "Следит за подписанием",
+   "act": "listen",
+   "who": [
+    "pokotilov"
+   ],
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d3",
+   "what": "Стоит и смотрит, как подписывают мир",
+   "act": "listen",
+   "who": [
+    "korostovetz",
+    "rusin",
+    "mclane",
+    "mead"
+   ],
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d4",
+   "what": "Подаёт листы договора",
+   "act": "count",
+   "who": [
+    "plancon"
+   ],
+   "holds": "paper",
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "portsmouth-1905-d5",
+   "what": "Прикладывает печати",
+   "act": "make",
+   "who": [
+    "nabokov"
+   ],
+   "holds": "none",
+   "source": {
+    "sourceId": "locpostcard",
+    "citationDetail": "LOT 2559, no. 26",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "portsmouth-1905-d6",
+   "what": "Следит за подписанием",
+   "act": "listen",
+   "who": [
+    "denison",
+    "yamaza"
+   ],
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d7",
+   "what": "Готовит листы японского экземпляра",
+   "act": "count",
+   "who": [
+    "sato"
+   ],
+   "holds": "paper",
+   "source": {
+    "sourceId": "korostovetz1920",
+    "citationDetail": "с. 125",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d8",
+   "what": "Вполголоса отвечает губернатору",
+   "act": "talk",
+   "who": [
+    "peirce"
+   ],
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d9",
+   "what": "Передаёт депешу",
+   "act": "write",
+   "who": [
+    "telegrafist"
+   ],
+   "holds": "none",
+   "goal": "Известие ждут в Петербурге и Токио.",
+   "source": {
+    "sourceId": "korostovetz1920",
+    "citationDetail": "с. 44",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d10",
+   "what": "Командует: «На караул!»",
+   "act": "shout",
+   "who": [
+    "moses"
+   ],
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": false,
+   "note": "По источнику; поза и минута наши."
+  },
+  {
+   "id": "portsmouth-1905-d11",
+   "what": "Стоит в строю",
+   "act": "stand-guard",
+   "who": [
+    "marine-1",
+    "marine-2",
+    "marine-3"
+   ],
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d12",
+   "what": "Ждёт знака играть марш",
+   "act": "wait",
+   "who": [
+    "bandsman"
+   ],
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d13",
+   "what": "Ждёт сигнала к салюту",
+   "act": "look-out",
+   "who": [
+    "gunner"
+   ],
+   "goal": "Дать залп, когда подпишут мир.",
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d14",
+   "what": "Пишет в блокнот",
+   "act": "write",
+   "who": [
+    "reporter"
+   ],
+   "holds": "карандаш",
+   "goal": "Первым передать новость в газету.",
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d15",
+   "what": "Ждёт, когда выйдут делегаты",
+   "act": "wait",
+   "who": [
+    "photographer"
+   ],
+   "source": {
+    "sourceId": "korostovetz1920",
+    "citationDetail": "с. 124",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d16",
+   "what": "Гадает с соседями, подписан ли мир",
+   "act": "talk",
+   "who": [
+    "sailor-white"
+   ],
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d17",
+   "what": "Смотрит на двери",
+   "act": "look-out",
+   "who": [
+    "lady"
+   ],
+   "source": {
+    "sourceId": "sun1905",
+    "citationDetail": "с. 1",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "portsmouth-1905-d18",
+   "what": "Читает газету на веранде",
+   "act": "read",
+   "who": [
+    "guest-lady"
+   ],
+   "holds": "газета",
+   "source": {
+    "sourceId": "witte1923",
+    "citationDetail": "т. 1, с. 352",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

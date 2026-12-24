@@ -1,0 +1,173 @@
+{
+ "scene": "marx-london",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "marx-london-d1",
+   "what": "Читает и отмечает место пальцем",
+   "act": "read",
+   "who": [
+    "reader"
+   ],
+   "source": {
+    "sourceId": "metsuit",
+    "citationDetail": "C.I.51.114a–c",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d2",
+   "what": "Делает выписку",
+   "act": "write",
+   "who": [
+    "reader"
+   ],
+   "source": {
+    "sourceId": "metsuit",
+    "citationDetail": "C.I.51.114a–c",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d3",
+   "what": "Читает за дальним рядом",
+   "act": "read",
+   "who": [
+    "reader2"
+   ],
+   "source": {
+    "sourceId": "metsuit",
+    "citationDetail": "C.I.51.114a–c",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d4",
+   "what": "Читает: билет в зал дают и женщинам",
+   "act": "read",
+   "who": [
+    "lady"
+   ],
+   "source": {
+    "sourceId": "date1994",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d5",
+   "what": "Следит за тишиной с кафедры в центре зала",
+   "act": "look-out",
+   "who": [
+    "superintendent"
+   ],
+   "source": {
+    "sourceId": "metsuit",
+    "citationDetail": "C.I.51.114a–c",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d6",
+   "what": "Пишет выписки",
+   "act": "write",
+   "who": [
+    "reader3"
+   ],
+   "source": {
+    "sourceId": "metsuit",
+    "citationDetail": "C.I.51.114a–c",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d7",
+   "what": "Читает",
+   "act": "read",
+   "who": [
+    "reader4"
+   ],
+   "source": {
+    "sourceId": "metsuit",
+    "citationDetail": "C.I.51.114a–c",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d8",
+   "what": "Клюёт носом над книгой",
+   "act": "doze",
+   "who": [
+    "reader4"
+   ],
+   "source": {
+    "sourceId": "metsuit",
+    "citationDetail": "C.I.51.114a–c",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d9",
+   "what": "Пишет",
+   "act": "write",
+   "who": [
+    "reader5"
+   ],
+   "source": {
+    "sourceId": "metsuit",
+    "citationDetail": "C.I.51.114a–c",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d10",
+   "what": "Листает том",
+   "act": "read",
+   "who": [
+    "reader6"
+   ],
+   "source": {
+    "sourceId": "metsuit",
+    "citationDetail": "C.I.51.114a–c",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "marx-london-d11",
+   "what": "Делает выписки",
+   "act": "write",
+   "who": [
+    "lady2"
+   ],
+   "source": {
+    "sourceId": "date1994",
+    "citationDetail": "аннотация",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

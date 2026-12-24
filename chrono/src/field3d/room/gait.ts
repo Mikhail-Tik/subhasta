@@ -7,6 +7,7 @@
    from foot to foot at a tempo of their own and now and then sets a foot anew. */
 
 import type { Figure } from '../../types/sandbox';
+import { ageOf, likenessOf } from './likeness';
 
 /** the leg of a figure 1.7 m tall, metres: the height of the hip joint, the knee, the ankle; the ankle's distance from the middle */
 export const LEG = { hip: 0.885, knee: 0.485, ankle: 0.075, hipX: 0.092, ankleX: 0.0782 } as const;
@@ -32,11 +33,33 @@ export function habit(id: string, k = 0): number {
 /** the heading of someone who goes from a to b (they face −z at 0, as the figures are built) */
 const bearing = (a: Spot, b: Spot): number => Math.atan2(-(b[0] - a[0]), -(b[1] - a[1]));
 
+/** How one walks: the pace and the step against the common ones, how far the toes turn out (rad), how much wider the feet are set (m), how
+ *  high they are lifted, how far the arms swing, how much the body goes over from foot to foot. By the years, the build, the dress, what is
+ *  carried — and by a habit of one's own; a reconstruction, the same at every visit (BOARD L-55). */
+export interface Manner { pace: number; step: number; out: number; wide: number; lift: number; arms: number; sway: number }
+const SKIRTED = /gown|dress-|woman|stola|court/, ROBED = /clergy|toga|kaftan/, MARCHED = /grenadier|soldier|guard|warrior|legion|chasseur|gunner|greatcoat|militia/;
+/** the salt of the years in people.ts: whose hair is greyer steps slower */
+const YEARS_SALT = 5988023;
+export function mannerOf(fig: Pick<Figure, 'id' | 'dress' | 'pose'>): Manner {
+  const h = (k: number): number => habit(fig.id, k) * 2 - 1, like = likenessOf(fig.id), dress = fig.dress as string;
+  const old = like ? clamp((ageOf(like) - 30) / 45) : MARCHED.test(dress) ? 0 : clamp((habit(fig.id, YEARS_SALT) - 0.45) / 0.55) * 0.75, stout = like ? like.stout : 0.25 + 0.25 * h(71), skirt = SKIRTED.test(dress), march = MARCHED.test(dress), load = fig.pose === 'carry';
+  const free = march ? 0.5 : 1;
+  return {
+    pace: clamp((1 + 0.08 * free * h(1)) * (1 - 0.26 * old) * (skirt ? 0.95 : 1) * (load ? 0.88 : 1) * (march ? 1.03 : 1), 0.62, 1.12),
+    step: clamp((1 + 0.08 * free * h(72)) * (1 - 0.2 * old) * (skirt ? 0.89 : ROBED.test(dress) ? 0.94 : 1) * (load ? 0.93 : 1) * (march ? 1.04 : 1), 0.7, 1.12),
+    out: clamp(0.1 + 0.06 * free * h(73) + 0.07 * stout + 0.05 * old - (skirt ? 0.04 : 0), 0.02, 0.28),
+    wide: 0.004 + 0.012 * stout + 0.012 * old + (load ? 0.008 : 0) - (skirt ? 0.008 : 0),
+    lift: clamp((1 + 0.22 * h(74)) * (1 - 0.35 * old), 0.6, 1.25),
+    arms: clamp((0.92 + 0.2 * free * h(75)) * (1 - 0.3 * old) * (skirt ? 0.85 : 1), 0.45, 1.1),
+    sway: 1 + 0.5 * stout + 0.35 * old + 0.25 * h(76),
+  };
+}
+
 type Spot = [number, number];
 interface Sample { x: number; z: number; yaw: number; s: number }
 interface Span { t0: number; t1: number; at?: Sample; to?: number; line?: Sample[]; v?: number; ease?: number }
 interface Footfall { t0: number; t1: number; x0: number; z0: number; yaw0: number; x: number; z: number; yaw: number; lift: number; off: number; strike: number }
-interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]] }
+interface Plan { period: number; spans: Span[]; feet: [Footfall[], Footfall[]]; manner: Manner }
 
 /** a run of the path as a line of samples with its corners rounded */
 function lineOf(pts: Spot[], bends: ([Spot, Spot] | null)[]): Sample[] {
@@ -88,15 +111,15 @@ function gone(u: number, T: number, v: number, ease: number): number {
 const speed = (u: number, T: number, ease: number): number => smooth(Math.min(u, T - u) / ease);
 
 /** the place of a foot's ankle on the ground for a body at a sample: `side` −1 left, 1 right; the toes a little outward */
-function footAt(p: Sample, side: number, k: number, out = 0): [number, number, number] {
+function footAt(p: Sample, side: number, k: number, out = 0, toes = 0.1): [number, number, number] {
   const w = side * (LEG.ankleX * k + out);
-  return [p.x + Math.cos(p.yaw) * w, p.z - Math.sin(p.yaw) * w, p.yaw - side * 0.1];
+  return [p.x + Math.cos(p.yaw) * w, p.z - Math.sin(p.yaw) * w, p.yaw - side * toes];
 }
 /** how far the heel has risen when the body has gone `behind` metres past a planted foot */
 const heelUp = (behind: number, k: number): number => 0.62 * smooth((behind / k - 0.1) / 0.36);
 
 function build(fig: Figure, k: number): Plan {
-  const pace = PACE * (0.93 + 0.14 * habit(fig.id, 1)) * (fig.pose === 'carry' ? 0.88 : 1);
+  const manner = mannerOf(fig), pace = PACE * manner.pace, stride = STEP * manner.step * k, foot = (p: Sample, f: number): [number, number, number] => footAt(p, f, k, manner.wide * k, manner.out);
   const all: Spot[] = [];
   for (const p of [fig.at, ...fig.path!] as Spot[]) { const q = all[all.length - 1]; if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.02) all.push([p[0], p[1]]); }
   const spans: Span[] = [], feet: [Footfall[], Footfall[]] = [[], []];
@@ -118,7 +141,7 @@ function build(fig: Figure, k: number): Plan {
     let f = d > 0 ? 0 : 1;
     for (let i = 1; i <= n + 1; i++) {
       const q = { ...p, yaw: p.yaw + d * Math.min(1, i / n) };
-      fall(f, t + (i - 1) * one + (i > 1 ? 0.06 * one : 0), t + i * one, footAt(q, side(f), k), 0.035 * k, 0, 0);
+      fall(f, t + (i - 1) * one + (i > 1 ? 0.06 * one : 0), t + i * one, foot(q, side(f)), 0.035 * k, 0, 0);
       f = 1 - f;
     }
     spans.push({ t0: t, t1: t + T, at: p, to: p.yaw + d });
@@ -128,22 +151,22 @@ function build(fig: Figure, k: number): Plan {
   const run = (line: Sample[]): Sample => {
     const D = line[line.length - 1]!.s, v = Math.min(pace, D / (EASE * 1.2)), T = D / v + EASE, t0 = t;
     const when = (s: number) => { let a = 0, b = T; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (gone(m, T, v, EASE) < s) a = m; else b = m; } return (a + b) / 2; };
-    const n = Math.max(1, Math.ceil(D / (STEP * k) - 0.2)), one = D / n;
+    const n = Math.max(1, Math.ceil(D / stride - 0.2)), one = D / n;
     let before = 0;
     for (let i = 1; i <= n + 1; i++) {
       /* a foot lands when the body is midway between it and the other; the last one closes up beside it */
       const land = i <= n ? when((i - 0.5) * one) : T, up = i === 1 ? 0 : before + 0.2 * (land - before);
       const long = i === 1 || i === n + 1 ? 0.5 : 1, back = i === 1 ? 0 : gone(up, T, v, EASE) - Math.max(0, i - 2) * one;
-      fall(lead, t0 + up, t0 + land, footAt(along(line, Math.min(D, i * one)), side(lead), k), (0.03 + 0.03 * long) * k, i > n ? 0 : 0.24 * long * Math.min(1, one / (STEP * k)), heelUp(back, k));
+      fall(lead, t0 + up, t0 + land, foot(along(line, Math.min(D, i * one)), side(lead)), (0.03 + 0.03 * long) * manner.lift * k, i > n ? 0 : 0.24 * long * Math.min(1, one / stride), heelUp(back, k));
       before = land; lead = 1 - lead;
     }
     spans.push({ t0, t1: t0 + T, line, v, ease: EASE });
     t += T;
     return { ...along(line, D) };
   };
-  if (all.length < 2) return { period: 1, spans: [{ t0: 0, t1: 1, at: { x: fig.at[0], z: fig.at[1], yaw: ((fig.turn ?? 0) * Math.PI) / 180, s: 0 } }], feet };
+  if (all.length < 2) return { period: 1, spans: [{ t0: 0, t1: 1, at: { x: fig.at[0], z: fig.at[1], yaw: ((fig.turn ?? 0) * Math.PI) / 180, s: 0 } }], feet, manner };
   let here: Sample = { x: all[0]![0], z: all[0]![1], yaw: bearing(all[0]!, all[1]!), s: 0 };
-  at[0] = footAt(here, -1, k); at[1] = footAt(here, 1, k);
+  at[0] = foot(here, -1); at[1] = foot(here, 1);
   for (const way of [all, [...all].reverse()]) {
     let from = 0;
     const bends = way.map((p, i) => (i && i < way.length - 1 ? bendOf(way[i - 1]!, p, way[i + 1]!, pace) : null));
@@ -160,7 +183,7 @@ function build(fig: Figure, k: number): Plan {
   /* back at the start: turned to set off again, so the round closes on itself */
   here = turn(here, bearing(all[0]!, all[1]!));
   rest(here, 0.1);
-  return { period: t, spans, feet };
+  return { period: t, spans, feet, manner };
 }
 
 /** someone who stands: now and then a foot is set a little aside, and later set back; a sentry less than a man at leisure */
@@ -173,7 +196,7 @@ function standing(fig: Figure, k: number, strict: boolean): Plan {
   const go = (a: number[], b: number[], at: number): Footfall => ({ t0: at, t1: at + 0.42, x0: a[0]!, z0: a[1]!, yaw0: a[2]!, x: b[0]!, z: b[1]!, yaw: b[2]!, lift: 0.03 * k, off: 0, strike: 0 });
   feet[f] = [go(home, away, t0), go(away, home, t1)];
   feet[1 - f] = [{ ...go(other, other, 0), t1: 0, lift: 0 }];
-  return { period: T, spans: [{ t0: 0, t1: T, at: p }], feet };
+  return { period: T, spans: [{ t0: 0, t1: T, at: p }], feet, manner: mannerOf(fig) };
 }
 
 const plans = new WeakMap<Figure, Plan>();
@@ -186,9 +209,25 @@ function planOf(fig: Figure): Plan {
 }
 const clockOf = (fig: Figure, plan: Plan, t: number): number => (((t + fig.id.length * 1.7) % plan.period) + plan.period) % plan.period;
 
+/** One of a crowd is no figure of the scene's record: where it stands and faces at a second is told by its company (company.ts). */
+export const stands = new WeakMap<Figure, (t: number) => { x: number; z: number; heading: number; walking: number }>();
+
+/** One who makes way: moved on the ground from one place to another (m in the scene, from the figure's own place), `u` seconds since the
+ *  first step began. The foot on that side goes first, the other follows, the body over them: two steps, never a slide. */
+export interface Shift { x: number; z: number }
+export interface Aside { from: Shift; to: Shift; u: number }
+export const ASIDE_LASTS = 1.02;
+export function sidesteps({ from, to, u }: Aside, heading: number, k = 1): { body: Shift; feet: [Shift & { lift: number; air: number }, Shift & { lift: number; air: number }] } {
+  const dx = to.x - from.x, dz = to.z - from.z, far = Math.hypot(dx, dz), lead = Math.cos(heading) * dx - Math.sin(heading) * dz > 0 ? 1 : 0, at = (e: number): Shift => ({ x: from.x + dx * e, z: from.z + dz * e });
+  const foot = (f: number): Shift & { lift: number; air: number } => { const w = clamp((u - (f === lead ? 0.04 : 0.54)) / 0.44), up = far > 0.01 ? Math.sin(Math.PI * w) ** 2 : 0; return { ...at(smooth(w)), lift: Math.min(0.05, 0.016 + 0.1 * far) * k * up, air: up }; };
+  return { body: at(smooth(u / ASIDE_LASTS)), feet: [foot(0), foot(1)] };
+}
+
 /** The place, heading and walking (0 stands .. 1 at full pace) of a figure at `t` seconds: a walker goes round its loop and back,
  *  slowing before each end and turning there on the spot; the others stand where they are, turned as the scene says. */
 export function placeAt(fig: Figure, t: number): { x: number; z: number; heading: number; walking: number } {
+  const own = stands.get(fig);
+  if (own) return own(t);
   const plan = planOf(fig), u = clockOf(fig, plan, t), span = plan.spans.find((s) => u < s.t1) ?? plan.spans[plan.spans.length - 1]!;
   if (span.line) {
     const T = span.t1 - span.t0, p = along(span.line, gone(u - span.t0, T, span.v!, span.ease!));
@@ -196,6 +235,16 @@ export function placeAt(fig: Figure, t: number): { x: number; z: number; heading
   }
   const p = span.at!;
   return { x: p.x, z: p.z, heading: span.to === undefined ? p.yaw : p.yaw + (span.to - p.yaw) * smooth((u - span.t0) / (span.t1 - span.t0)), walking: 0 };
+}
+
+/** How near a figure is to walking, 0 … 1: it grows within `before` seconds of a first step and is gone `after` seconds after the last, so
+ *  that what the hands were at has time to end. */
+export function nearWalk(fig: Figure, t: number, before = 0.9, after = 0.7): number {
+  if (!goes(fig)) return 0;
+  const plan = planOf(fig), u = clockOf(fig, plan, t);
+  let near = 0;
+  for (const s of plan.spans) if (s.line) for (const v of [u, u - plan.period, u + plan.period]) near = Math.max(near, v < s.t0 ? 1 - (s.t0 - v) / before : v > s.t1 ? 1 - (v - s.t1) / after : 1);
+  return smooth(near);
 }
 
 /** a foot at a moment: where its sole lies flat (x, z) and its heading, how high it is carried, its pitch (heel up > 0, toes up < 0),
@@ -211,11 +260,11 @@ export interface Gait {
   dip: number; swing: number;
 }
 
-/** Everything the shader needs of a figure's walk at a second. The body's place already leans over the bearing foot. */
-export function gaitAt(fig: Figure, t: number): Gait {
-  const plan = planOf(fig), k = scaleOf(fig), u = clockOf(fig, plan, t), body = placeAt(fig, t), cos = Math.cos(body.heading), sin = Math.sin(body.heading);
-  const feet = plan.feet.map((falls, f): Foot => {
-    if (!falls.length) { const [x, z, yaw] = footAt({ x: body.x, z: body.z, yaw: body.heading, s: 0 }, f ? 1 : -1, k); return { x, z, yaw, lift: 0, pitch: 0, planted: true, air: 0 }; }
+/** Everything the shader needs of a figure's walk at a second. The body's place already leans over the bearing foot. `aside`: it makes way. */
+export function gaitAt(fig: Figure, t: number, aside: Aside | null = null): Gait {
+  const plan = planOf(fig), k = scaleOf(fig), u = clockOf(fig, plan, t), way = placeAt(fig, t), off = aside && sidesteps(aside, way.heading, k), body = off ? { ...way, x: way.x + off.body.x, z: way.z + off.body.z } : way, cos = Math.cos(body.heading), sin = Math.sin(body.heading);
+  const own = plan.feet.map((falls, f): Foot => {
+    if (!falls.length) { const [x, z, yaw] = footAt({ x: way.x, z: way.z, yaw: way.heading, s: 0 }, f ? 1 : -1, k); return { x, z, yaw, lift: 0, pitch: 0, planted: true, air: 0 }; }
     let i = falls.length - 1;
     while (i >= 0 && falls[i]!.t0 > u) i--;
     const c = falls[i < 0 ? falls.length - 1 : i]!, since = i < 0 ? u + plan.period - c.t1 : u - c.t1;
@@ -225,11 +274,12 @@ export function gaitAt(fig: Figure, t: number): Gait {
         pitch: c.off * (1 - smooth(w / 0.5)) - c.strike * smooth((w - 0.55) / 0.45), planted: false, air: up * up };
     }
     /* planted: the toes come down after the heel; the heel rises as the body leaves the foot behind (forward is −sin, −cos) */
-    const behind = -(sin * (body.x - c.x) + cos * (body.z - c.z));
+    const behind = -(sin * (way.x - c.x) + cos * (way.z - c.z));
     return { x: c.x, z: c.z, yaw: c.yaw, lift: 0, pitch: heelUp(behind, k) - c.strike * (1 - smooth(since / 0.13)), planted: true, air: 0 };
   }) as [Foot, Foot];
+  const feet = !off ? own : (own.map((p, f) => { const s = off.feet[f]!; return { ...p, x: p.x + s.x, z: p.z + s.z, lift: p.lift + s.lift, planted: p.planted && s.air < 1e-6, air: Math.max(p.air, s.air) }; }) as [Foot, Foot]);
   /* over the bearing foot: a walker by the feet, one who stands slowly from one to the other */
-  const slow = Math.sin(t * (0.24 + 0.16 * habit(fig.id, 11)) + 6.3 * habit(fig.id, 12)), lean = k * (0.02 * (feet[0].air - feet[1].air) + (goes(fig) ? 0 : 0.013 * slow));
+  const slow = Math.sin(t * (0.24 + 0.16 * habit(fig.id, 11)) + 6.3 * habit(fig.id, 12)), lean = k * (0.02 * plan.manner.sway * (feet[0].air - feet[1].air) + (goes(fig) ? 0 : 0.013 * slow));
   const x = body.x + cos * lean, z = body.z - sin * lean;
   const ankles = feet.map((f): [number, number, number, number] => {
     /* the sole turns about the ball when the heel is up, about the heel when the toes are */
@@ -246,5 +296,5 @@ export function gaitAt(fig: Figure, t: number): Gait {
     sum += Math.exp((LEG.hip * k - a[1] - Math.sqrt(L * L - flat)) / soft);
   }
   return { x, z, heading: body.heading, walking: body.walking, feet, ankles, yaws: [angle(body.heading, feet[0].yaw), angle(body.heading, feet[1].yaw)],
-    dip: soft * Math.log(sum), swing: clamp((ankles[0][2] - ankles[1][2]) / (STEP * k), -1, 1) };
+    dip: soft * Math.log(sum), swing: plan.manner.arms * clamp((ankles[0][2] - ankles[1][2]) / (STEP * plan.manner.step * k), -1, 1) };
 }

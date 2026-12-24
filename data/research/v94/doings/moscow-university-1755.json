@@ -1,0 +1,146 @@
+{
+ "scene": "moscow-university-1755",
+ "checked": "2026-12-24",
+ "by": "поток «Оживить людей и здания» (H-7)",
+ "note": "Составлено по источникам, уже сверенным для сцены (карточки фигур); новых страниц не открывали, кроме названных в строках.",
+ "doings": [
+  {
+   "id": "moscow-university-1755-d1",
+   "what": "Читает речь у стола акта",
+   "act": "read-aloud",
+   "who": [
+    "professor"
+   ],
+   "holds": "paper",
+   "goal": "Открыть обе гимназии: из них выйдут первые студенты.",
+   "source": {
+    "sourceId": "pss9",
+    "citationDetail": "т. 9, примечания, с. 853—854",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "moscow-university-1755-d2",
+   "what": "Слушает речь",
+   "act": "listen",
+   "who": [
+    "curator"
+   ],
+   "with": [
+    "professor"
+   ],
+   "source": {
+    "sourceId": "metcoat1750",
+    "citationDetail": "11.51.2",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "moscow-university-1755-d3",
+   "what": "Слушает, раскрыв тетрадь",
+   "act": "listen",
+   "who": [
+    "student-a"
+   ],
+   "with": [
+    "professor"
+   ],
+   "source": {
+    "sourceId": "metcoat1750",
+    "citationDetail": "11.51.2",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "moscow-university-1755-d4",
+   "what": "Слушает стоя",
+   "act": "listen",
+   "who": [
+    "student-b"
+   ],
+   "with": [
+    "professor"
+   ],
+   "source": {
+    "sourceId": "metcoat1750",
+    "citationDetail": "11.51.2",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "moscow-university-1755-d5",
+   "what": "Сидит смирно и слушает: гимназию открывают для него",
+   "act": "listen",
+   "who": [
+    "pupil",
+    "pupil-b"
+   ],
+   "with": [
+    "professor"
+   ],
+   "source": {
+    "sourceId": "pss9",
+    "citationDetail": "т. 9, примечания, с. 853—854",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "moscow-university-1755-d6",
+   "what": "Слушает речь",
+   "act": "listen",
+   "who": [
+    "student-c"
+   ],
+   "with": [
+    "professor"
+   ],
+   "source": {
+    "sourceId": "metcoat1750",
+    "citationDetail": "11.51.2",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "moscow-university-1755-d7",
+   "what": "Стоит у дверей",
+   "act": "stand-guard",
+   "who": [
+    "watchman"
+   ],
+   "source": {
+    "sourceId": "pss9",
+    "citationDetail": "т. 9, с. 447",
+    "certainty": "V"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  },
+  {
+   "id": "moscow-university-1755-d8",
+   "what": "Хлопает речи",
+   "act": "applaud",
+   "who": [
+    "guest-b"
+   ],
+   "source": {
+    "sourceId": "metsuit1760",
+    "citationDetail": "1996.117a–c",
+    "certainty": "S"
+   },
+   "reconstructed": true,
+   "note": "Наше допущение: источник говорит о событии и людях, а не об этой минуте."
+  }
+ ]
+}

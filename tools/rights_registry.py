@@ -7,6 +7,7 @@ It reads the records the harvesters and editors already keep, and checks each fi
   - museum and library pictures (`pic` objects with a `key`) in data/research/v35 and v36 stories and in the v70 harvests;
   - the archive sheets of ChronoGlobe (data/research/v56/archive_cities.json, data/research/v60/scenes_1812.json, v51/archive_loc.json);
   - the portraits of ChronoGlobe's reading shelf (data/research/rights/reading_portraits.json);
+  - the pictures hanging in ChronoGlobe's house of Ivan Morozov (data/research/rights/house_pictures.json);
   - the 1812 reference pack (data/research/refs/1812/manifest.json; never shown on the website).
 For each picture: where it is used, the file, its size in pixels and kilobytes, the institution, the object's page, the rights line
 as the institution gives it, the full-resolution original, the year, and the day it was read. A picture whose rights line is not
@@ -65,8 +66,9 @@ def main():
                 inst=s.get('institution'), page=s.get('itemUrl'), rights=s.get('rights'), original=s.get('src') or s.get('itemUrl'),
                 title=s.get('titleOriginal') or s.get('title'), author=s.get('creator'), year=s.get('date'), use='chronoglobe')
     # 2b. the portraits of ChronoGlobe's reading shelf (files beside chrono/src/data/eras/europe/reading.ts)
-    rp = OUT / 'reading_portraits.json'
-    if rp.exists():
+    #     and the pictures that hang in a scene's house (files beside chrono/src/data/eras/timemachine/prechistenka-1919.ts)
+    for rp in (OUT / 'reading_portraits.json', OUT / 'house_pictures.json'):
+        if not rp.exists(): continue
         for q in json.load(open(rp, encoding='utf-8')).get('items', []):
             img = ROOT / q['file']
             add(q['key'], img if img.exists() else None, q['used'], inst=q.get('inst'), page=q.get('page'), rights=q.get('rights'),

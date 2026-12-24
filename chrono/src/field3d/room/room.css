@@ -31,6 +31,16 @@
 .rm-quest p{margin:0}
 .rm-quest-line{margin-top:4px!important;font:500 16px/1.3 var(--serif,Georgia,serif)}
 .rm-quest-was{margin-top:6px!important;font-size:12.5px;color:rgba(242,236,225,.7)}
+/* 2.20: the moment of choice, in the investigation's place */
+.rm-quest[data-choice="true"]{max-height:calc(100vh - 190px);overflow:auto;pointer-events:auto}
+.rm-choice{margin-top:10px;padding-top:10px;border-top:1px solid rgba(242,236,225,.18)}
+.rm-choice-q{font:500 17px/1.3 var(--serif,Georgia,serif)}
+.rm-choice-row{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.rm-choice-b{min-height:44px;padding:8px 12px;border:1px solid rgba(242,236,225,.28);border-radius:3px;background:rgba(242,236,225,.05);color:inherit;font:500 14px/1.25 var(--sans,system-ui,sans-serif);text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.rm-choice-b:hover,.rm-choice-b:focus-visible{background:rgba(242,236,225,.12);border-color:rgba(242,236,225,.6)}
+.rm-choice-b[aria-pressed="true"]{border-color:#d9b36a;background:rgba(217,179,106,.14)}
+.rm-choice-is{margin-top:10px!important;font-size:14px;line-height:1.4}
+.rm-choice-after{margin-top:8px!important;font-size:12.5px;line-height:1.4;color:rgba(242,236,225,.72)}
 /* the bar: centred in the free width (left of the open sheet on a wide screen), as wide as its buttons, wrapping only when it must */
 .rm-bar{position:absolute;left:12px;right:12px;margin-inline:auto;width:fit-content;bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;
   align-items:center;gap:4px;padding:4px;border:var(--hair);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -79,7 +89,14 @@
   font:600 12px/1 var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .rm-act[aria-pressed=true]{background:var(--gold);color:#07090d}
 .rm-more{margin-top:8px;border-top:var(--hair);padding-top:6px}
+.rm-heed{margin:8px 0 0;font:400 12.5px/1.45 var(--sans,system-ui,sans-serif);color:rgba(242,236,225,.72)}
 .rm-more summary{cursor:pointer;font:500 11px/2.4 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.72)}
+/* H-2: a person's day on the card «Кто это» */
+.rm-day{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 6px;font-size:13.5px;line-height:1.4}
+.rm-day dt{font:500 10.5px/1.8 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);max-width:92px}
+.rm-day dd{margin:0;color:rgba(242,236,225,.9)}
+.rm-ours{font:500 10px/1 var(--mono,monospace);letter-spacing:.06em;color:rgba(242,236,225,.55)}
+.rm-src-of{margin:12px 0 2px;font-size:13px;color:var(--parch)}
 .rm-src{font-size:12.5px;color:rgba(242,236,225,.82)}
 .rm-src p{margin:4px 0}
 .rm-src-tag{display:inline-block;padding:1px 6px;border:var(--hair);font:500 10.5px/1.5 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}

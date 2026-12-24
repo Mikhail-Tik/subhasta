@@ -13,17 +13,20 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { Figure, RoomScene } from '../../types/sandbox';
-import { act, look, readState, writeState, glow, type SandboxState } from '../../core/sandbox';
+import { act, choose, look, readState, writeState, glow, type SandboxState } from '../../core/sandbox';
 import { declination } from '../../core/sun';
 import { openAir } from '../shared/daylight';
 import { FrameGate, softwareRenderer } from '../shared/frameGate';
 import { preference, remember, Resolution, tiers, type Quality } from '../shared/quality';
 import { buildFabric } from './fabric';
 import { SHAPES, readingFace } from './props';
+import { pictureCanvas, pictureGeometry } from './pictures';
 import { EYE, roomCamera, spring, type Bounds } from './camera';
 import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
-import { buildPeople } from './people';
+import { buildPeople, DRESSES, inScene, SEAT } from './people';
+import { createHeed, heedIn, heedLine, heeds } from './heed';
+import { likenessOf } from './likeness';
 import { figureAt } from './who';
 import type { Neighbour } from '../shared/doors';
 import { aimOf, roomSight, type RoomSight } from '../shared/sight';
@@ -133,15 +136,22 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const fire = new THREE.PointLight(0xff7a2e, 0, 9, 1.6);
   /* a candle or a lamp set alight lights its corner; the hand's light is the thing-in-hand's own studio */
   const lamp = new THREE.PointLight(0xffb066, 0, 5, 1.8);
+  /* 2.20: the lamps of an interior after dark (RoomSpace.lamps): up to three lights, only in a scene that has them */
+  const gas = data.spaces.some((s) => s.lamps) ? [0, 1, 2].map(() => new THREE.PointLight(0xffc070, 0, 13, 1.5)) : [];
   const handLight = new THREE.DirectionalLight(0xfff4e6, 0);
   const handRim = new THREE.DirectionalLight(0xbcd0ff, 0);
   /* the hand's studio also lights the second pass (layer 1), where only the thing in hand is drawn */
   handLight.layers.enable(1); handRim.layers.enable(1); hemi.layers.enable(1);
-  scene.add(hemi, sun, sun.target, fire, lamp, handLight, handLight.target, handRim, handRim.target);
+  scene.add(hemi, sun, sun.target, fire, lamp, ...gas, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
   const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
   scene.add(fabric.group);
+  /* 2.20: a turning stage: what is built on the disc is a fabric of its own that comes round (RoomScene.turntable) */
+  const disc = data.turntable ? buildFabric({ parts: data.turntable.parts, measure: data.turntable.note, reconstructed: [] }, true, data.view ?? 'city') : null;
+  if (disc) { disc.group.position.set(...data.turntable!.at); scene.add(disc.group); }
+  const turned = () => (disc && (state.acts[data.turntable!.item] ?? 0) === 1 ? Math.PI : 0);
+  let spin = 0, spinFrom = 0, spinTo = 0, spinAt = -1;
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
   const outdoors = buildOutdoors(data, weather);
   if (outdoors) scene.add(outdoors.group);
@@ -150,14 +160,20 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   const shadeCentre = shade ? shade.getCenter(new THREE.Vector3()) : new THREE.Vector3();
   const airScale = THREE.MathUtils.clamp(reach / 80, 1, 2.2);
   /* the exposure of the hour (shared/daylight.ts eye) */
-  let groundNear = 0.05, opened = 1;
+  let groundNear = 0.05, opened = 1, halted = false, toned = 0;
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
   const skyline = buildSkyline(data.skyline ?? []);
   if (skyline) scene.add(skyline.mesh);
-  const people = buildPeople(data.people ?? [], { scene: data.id, year: data.year });
+  const people = buildPeople(data.people ?? [], { scene: data.id, year: data.year, cold: weather.snow });
   if (people) scene.add(people.mesh);
+  /* F-34: the people notice the one who walks among them — each in their own way (heed.ts); their look goes out through regard.ts */
+  const heed = people && heeds(data.id)
+    ? createHeed({ armed: (f) => DRESSES[f.dress].extras.includes('musket') || (f.does?.[0]?.holds === 'rifle' && f.pose !== 'sit'), named: (f) => !!likenessOf(f.id), seat: SEAT }) : null;
+  heedIn(heed);
+  /* how the viewer moves over the plan, metres a second, eased over a few frames: whoever is in their way steps aside (F-35) */
+  const went = { x: NaN, z: NaN, vx: 0, vz: 0 };
   /* the dimmed world behind the thing in hand: one plane before the eye, shown only while a thing is held */
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ color: 0x07090d, transparent: true, opacity: 0, depthWrite: false, fog: false }));
   veil.name = 'Вуаль';
@@ -181,8 +197,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /* each thing's own glow: the fire's for the things by the hearth, its own for a lamp, a candle, an altar lit, gilt wedges shown */
   const glowOf = new Map<string, { value: number }>();
   const things = new Map<string, { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; state: number; centre: THREE.Vector3; size: number; flat: boolean }>();
+  const canvases: { dispose(): void }[] = [];
   for (const item of data.items) {
-    const geometry = (SHAPES[item.shape] ?? SHAPES.desk!)(0);
+    const geometry = item.picture ? pictureGeometry(item.picture) : (SHAPES[item.shape] ?? SHAPES.desk!)(0);
     const lit = { value: 0 };
     glowOf.set(item.id, lit);
     const mesh = new THREE.Mesh(geometry, propMaterial(lit));
@@ -191,6 +208,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.name = item.id;
     mesh.userData.item = item.id;
+    if (item.picture) { const c = pictureCanvas(item.picture, () => { dirty = true; }); mesh.add(c.mesh); canvases.push(c); }
     scene.add(mesh);
     const box = new THREE.Box3().setFromObject(mesh), centre = box.getCenter(new THREE.Vector3()), dims = box.getSize(new THREE.Vector3()), size = dims.length() / 2;
     /* a sheet, a map, a letter lying flat: taken into the hand it is turned to face the eye, and held larger, to be read */
@@ -294,6 +312,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   /** how light the hour is on what falls, 0 night … 1 day */
   let daylight = 1;
   function light() {
+    if (isHalted() !== halted) { halted = !halted; outdoors?.halt(halted); }
+    toned = toneNow();
     const hour = state.hour ?? data.hour;
     const { dir, altitude } = sunLocal(data.date, hour, data.lat);
     /* the scene's axes turned from true north: a bearing β in the world is β − north in the scene */
@@ -305,7 +325,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /* the open air: one table of light with the fields (shared/daylight.ts) — the sun, the sky, the haze and the depth of a shadow */
     const day = THREE.MathUtils.smoothstep(altitude, -6, 14), air = openAir(dir, winter, weather.grey), top = air.top, horizon = air.horizon;
     sky.set(top, horizon, air.ground, dir, air.anti);
-    fabric.setView(top, horizon, inside, dir, air.anti);
+    fabric.setView(top, horizon, inside, dir, air.anti); disc?.setView(top, horizon, inside, dir, air.anti);
     const open = { top, horizon, sun: dir, sunK: altitude > -1 ? (l.sun / 2.2) * weather.sun : 0, day };
     outdoors?.light(open); breath?.light(open, { centre: shadeCentre, reach, from: shade ? reach * 3 : 120 }); falls?.sun(dir);
     fog.color.copy(air.fog);
@@ -333,13 +353,17 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       sun.intensity = altitude > -1 ? l.sun * weather.sun : 0;
       hemi.color.set(0xdde5ec); hemi.groundColor.copy(floorLight); hemi.intensity = l.ambient * weather.window;
       scene.environmentIntensity = 0.28; opened = 1;
+      /* 2.20: after dark a room with lamps of its own takes their colour; put out, it keeps only what the night lets in */
+      const at = spaceOf(state.space), tones = at.lamps?.tones, tone = tones?.list[state.acts[tones.item] ?? 0], lamps = at.lamps && { ...at.lamps, ...tone }, out = isHalted() && data.halt!.space === at.id, k = lamps && !out ? 1 - THREE.MathUtils.smoothstep(l.window, 0.2, 0.8) : 0;
+      if (lamps) { hemi.color.lerp(new THREE.Color(lamps.color), 0.75 * k); hemi.intensity = hemi.intensity * (out ? 0.7 : 1) + 0.55 * lamps.level * k; }
+      gas.forEach((g, i) => { const p = lamps?.at[i]; g.intensity = p ? 9 * lamps!.level * k : 0; if (p) { g.position.set(...p); g.color.set(lamps!.color); } });
     } else {
       sun.color.copy(air.sun); hemi.color.copy(frostShade(air.sky, top, weather.blue)); hemi.groundColor.copy(air.ground);
-      sun.intensity = hemi.intensity = 1;
+      sun.intensity = hemi.intensity = 1; for (const g of gas) g.intensity = 0;
       scene.environmentIntensity = air.shine; opened = air.eye;
     }
     sun.shadow.camera.updateProjectionMatrix();
-    fabric.setLight(l.window, 0);
+    fabric.setLight(l.window, 0); disc?.setLight(l.window, 0);
     nooks.enter(state.space, inside ? THREE.MathUtils.smoothstep(l.window, 0.05, 0.6) : 0);
     renderer.shadowMap.needsUpdate = true;
     dirty = true;
@@ -349,6 +373,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     for (const item of data.items) if ((item.shape === 'furnace' || item.shape === 'hearth' || item.shape === 'altar' || item.shape === 'tar-campfire') && (state.acts[item.id] ?? 0) > 0) on = 1;
     return on;
   }
+  /** 2.20: whether the hall's work stands: the thing that stops it is in state 1 */
+  const isHalted = () => !!data.halt && (!data.halt.item || (state.acts[data.halt.item] ?? 0) === 1);
+  /** 2.20: the state of the thing that sets the tone of this space's lamps */
+  const toneNow = () => { const t = spaceOf(state.space).lamps?.tones; return t ? state.acts[t.item] ?? 0 : 0; };
   /** the first candle or lamp set alight, if any */
   const litLamp = () => data.items.find((i) => (i.shape === 'candle' || i.shape === 'lamp') && (state.acts[i.id] ?? 0) > 0);
   function applyThings() {
@@ -452,7 +480,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       if (holding) { holding = ''; putBack(); }
       eye.enter(boundsOf(s.id), v3(s.eye), v3(s.aim), s.fov);
     }
-    if (hourChanged || spaceChanged) light();
+    if (hourChanged || spaceChanged || isHalted() !== halted || toneNow() !== toned) light();
     applyThings();
     peer();
     ui.show(state, holding, inHand);
@@ -486,6 +514,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       commit(act(data, state, id), false);
       if (wasHand) { const item = data.items.find((i) => i.id === id); if (item) sound?.touch(item.feel ?? FEEL[item.shape] ?? 'wood'); }
     },
+    choose: (id) => commit(choose(data, state, id), false),
     hand: () => (inHand ? putBack() : toHand(), ui.show(state, holding, inHand)),
     fly: () => { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; },
     drop() { holding = ''; putBack(); eye.release(); commit(state, false); },
@@ -494,7 +523,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       audible = on;
       if (sound) void (on ? sound.play() : sound.pause());
     },
-    quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); },
+    quality(q) { remember(q as Quality); resolution = new Resolution(q as Quality, software, touch); setShadow(); resize(); fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); },
     /* on to a neighbour: the page's address changes, and the page makes the way there under its haze (main.ts) */
     go: (id) => { location.hash = '#ground-' + id; },
   }, stops, heavy, near);
@@ -519,7 +548,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   window.addEventListener('resize', resize, { signal });
   resize();
   /* the painted surfaces come after the first frame, one by one, at the tier's size */
-  const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
+  const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
   /* the arrival from the globe: out of the haze at a bird's height, down onto the place one stands on; a scene that opens in a room
      comes down before its door and walks in (field3d/room/arrival.ts). The address keeps the space the scene opens in. */
   const plan = planArrival(data, state.space, paused);
@@ -548,6 +577,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   host.dataset.arrival = plan ? (plan.then ? 'door' : 'sky') : 'room';
   light();
   applyThings();
+  if (disc) { spin = spinTo = turned(); disc.group.rotation.y = spin; }
   ui.show(state, holding, inHand);
   /* the haze takes the colour of the scene's own horizon at its hour: a day scene comes out of a white cloud, a night one out of the dark */
   {
@@ -620,7 +650,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     else if (!id && !holding) {
       /* a figure under the touch: its card, and the eye stays where it is; the floor: the eye walks there */
       const who = whoAt(e, true);
-      if (who) { ui.showFigure(who); dirty = true; }
+      if (who) { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined); dirty = true; }
       else { ui.hideFigure(); const p = floorHit(e); if (p) eye.goTo(p.x, p.z); }
     }
   }, { signal });
@@ -720,14 +750,24 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     const lit = fireLevel(), f = lit * flicker(seconds);
     fire.intensity = 14 * f;
     data.items.forEach((item, i) => {
-      const own = (state.acts[item.id] ?? 0) > 0;
+      /* 2.20: the lamp by which a hall's work stops burns until it is put out */
+      const own = data.halt?.item && item.id === data.halt.item ? !halted : (state.acts[item.id] ?? 0) > 0;
       const flame = item.shape === 'candle' || item.shape === 'lamp' || item.shape === 'altar' || item.shape === 'samovar' || item.shape === 'tar-campfire';
       glowOf.get(item.id)!.value = own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
     });
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
     shafts.tick(seconds);
     sky.follow(camera);
-    if (people) people.update(seconds, state.space, new Set(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id)));
+    const drawn = new Set(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id));
+    /* where the viewer stands, for those who may notice: on foot only — in flight, on the way in and with a thing before the eye
+       no one is looked at */
+    if (heed) {
+      const x = camera.position.x, z = camera.position.z, afoot = !eye.flying && !eye.arriving && !inHand;
+      if (dt > 0 && Number.isFinite(went.x)) { const k = Math.min(1, dt * 8); went.vx += ((x - went.x) / dt - went.vx) * k; went.vz += ((z - went.z) / dt - went.vz) * k; }
+      went.x = x; went.z = z;
+      heed.see({ x, z, space: state.space, open: drawn, afoot, vx: went.vx, vz: went.vz });
+    }
+    if (people) people.update(seconds, state.space, drawn);
     /* the thing in hand: up from its place to before the eye on a spring, turned by the drag, lit by its own studio */
     handK = spring(handK, handVk, inHand ? 1 : 0, 7, dt);
     if (handId && (inHand || handK > 0.002)) {
@@ -778,9 +818,17 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     falls?.update(camera.position, seconds, daylight);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');
     if (resolution.sample(dt * 1000)) resize();
-    if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds });
+    if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds, halted });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
+    if (disc) {
+      disc.update(camera.position, seconds, fog.color);
+      /* the disc gathers way, runs and slows: half a turn in nine seconds */
+      if (turned() !== spinTo) { spinFrom = spin; spinTo = turned(); spinAt = seconds; }
+      const was = spin;
+      spin = spinAt < 0 ? spinTo : spinFrom + (spinTo - spinFrom) * THREE.MathUtils.smootherstep(seconds - spinAt, 0, 9);
+      if (spin !== was) { disc.group.rotation.y = spin; dirty = true; if (spin === spinTo) renderer.shadowMap.needsUpdate = true; }
+    }
     const outdoorsLive = outdoors?.update(seconds, camera.position) ?? false;
     if (!moving && !walking && !dirty && !pass && !adapt && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
@@ -853,7 +901,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
-    fabric.dispose(); nooks.dispose();
+    fabric.dispose(); disc?.dispose(); nooks.dispose();
+    heedIn(null);
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
     if (focus) { focus.target.dispose(); focus.material.dispose(); (focus.scene.children[0] as THREE.Mesh).geometry.dispose(); focus = null; }
@@ -861,6 +910,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     scene.environment = null;
     lamp.dispose(); handLight.dispose(); handRim.dispose();
     for (const t of things.values()) { t.mesh.geometry.dispose(); t.mesh.material.dispose(); }
+    for (const c of canvases) c.dispose();
     falls?.dispose();
     sun.shadow.dispose();
     fire.dispose();
@@ -903,6 +953,17 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /** the scene's clock held (the lesson's «Мир»), or let run; a scene opened with less motion asked for holds always */
     hold: (on: boolean) => { held = on; },
     get held() { return paused || held; },
+    /** how far a figure of the scene attends to the viewer now, 0..1 — with no name, the most attentive of them; 0 where the
+     *  scene's people do not notice (F-34) */
+    /** the step aside a figure has taken to let the viewer by (F-35): where to and since when; null — it is at its place */
+    aside: (id: string) => { const f = (data.people ?? []).find((p) => p.id === id); return heed && f ? heed.aside(inScene(data.id, [f])[0]!.id) : null; },
+    attending: (id?: string) => {
+      if (!heed) return 0;
+      const of = (f: Figure): number => heed.attention(inScene(data.id, [f])[0]!.id);
+      if (id === undefined) return (data.people ?? []).reduce((a, f) => Math.max(a, of(f)), 0);
+      const f = (data.people ?? []).find((p) => p.id === id);
+      return f ? of(f) : 0;
+    },
     /** The eye's view as a few plain numbers (field3d/shared/sight.ts): the space it stands in, where it is, which way it looks,
      *  the lens — what a lesson's stop records of a scene (the scene's state is in its address already). */
     get sight(): RoomSight { return roomSight(state.space, eye.position, eye.yaw, eye.pitch, eye.lens); },

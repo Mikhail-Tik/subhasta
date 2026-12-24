@@ -47,7 +47,9 @@ export interface Likeness {
   face: Partial<Face>;
   hair: { colour: number; grey?: number; cut?: HairCut } & HairStyle;
   beard?: { len: number; colour?: number } & BeardStyle;
-  moustache?: TashStyle;
+  /** its own colour, where it is not the hair's (Stanislavsky: white hair, a black moustache and black brows) */
+  moustache?: TashStyle & { colour?: number };
+  browColour?: number;
   /** the iris */
   eyes?: number;
   /** the skin, where it differs from the dress's (linear in sRGB hex) */
@@ -78,6 +80,8 @@ const DUMA4 = 'Члены Государственной думы (портре�
 const DUMA4_URL = 'https://archive.org/details/chlenygosudarstvennojdumy33';
 const CONSTANT = 'Констан (L. Constant Wairy). Mémoires. Paris, 1830; по картриджу 1812 г.';
 
+const BARR = 'На баррикадах революции. Орехово-Зуево, 1927';
+const barr = (leaf: number): string => `https://archive.org/details/nabarrikadahrevoljutsii61/page/n${leaf}/mode/1up`;
 export const LIKENESSES: readonly Likeness[] = [
   {
     id: 'kutuzov', name: 'М. И. Кутузов', born: 1747, seen: 1812, died: 1813, height: 1.68, stout: 1,
@@ -889,6 +893,93 @@ export const LIKENESSES: readonly Likeness[] = [
     moustache: { k: 1.1, thick: 1.15, droop: 0.3 },
     basis: 'По снимку Bain News Service (около 1910—1915, Библиотека Конгресса): высокий лоб, волосы назад, полные усы и короткая борода с проседью. В 1906 году седины меньше.',
     sources: [{ kind: 'photo', text: 'M. Kokovsoff, ок. 1910–1915; Bain News Service; Library of Congress, LC-B2- 2584-11 [P&P] (no known restrictions)', url: 'https://www.loc.gov/item/2014691689/', grade: 'S' }],
+  },
+  /* ———— the Morozovs and their weavers (S-2) ———— */
+  {
+    id: 'volkov', name: 'В. С. Волков', born: 1859, seen: 1885, height: 1.74, stout: 0,
+    /* a long lean young face, clean-shaven, straight brows low over deep-set eyes, a straight nose, a firm chin; a thick dark shock of hair thrown back and to the side */
+    face: { wide: 0.95, long: 1.05, jaw: 0.98, chin: 0.35, noseLen: 1.06, hook: 0.05, noseW: 0.95, lips: 0.9, mouth: 1, eyeGap: 0.99, eyeSize: 0.98, lid: 0.25, browH: -0.55, browThick: 1.15, forehead: 0.3, cheek: 0.45, full: 0, old: 0.05 },
+    hair: { colour: 0x2a1f18, grey: 0, volume: 0.75, curl: 0.45, fringe: 0.15, part: 0.4, burn: 0.15 },
+    eyes: 0x3a3028,
+    basis: 'По тюремной фотографии 1885 года: молодой, худощавый, бритый, густые тёмные волосы откинуты назад. Год рождения принят по виду: в прочитанных книгах его нет.',
+    sources: [{ kind: 'photo', text: `В. С. Волков в арестантском халате (1885 г.); ${BARR}, с. 10`, url: barr(13), grade: 'V' }],
+  },
+  {
+    id: 'moiseenko', name: 'П. А. Моисеенко', born: 1852, seen: 1885, died: 1923, height: 1.7, stout: 0.1,
+    /* a broad-browed face with light deep-set eyes; the hair combed straight back; a short beard along the jaw, the lip nearly bare */
+    face: { wide: 1.02, long: 1.02, jaw: 0.97, chin: 0.1, noseLen: 1.02, hook: -0.05, noseW: 1.08, bulb: 0.25, lips: 0.85, mouth: 0.98, eyeGap: 1.02, eyeSize: 1, lid: 0.2, browH: -0.3, browThick: 0.9, forehead: 0.55, cheek: 0.5, full: 0.05, old: 0.15 },
+    hair: { colour: 0x3a2c20, grey: 0, volume: 0.45, temple: 0.25, burn: 0.55, burnW: 0.3 },
+    beard: { len: 0.02, thick: 0.6 }, moustache: { k: 0.6, thick: 0.35 },
+    eyes: 0x66727a,
+    basis: 'По тюремной фотографии 1885 года: волосы зачёсаны назад, короткая борода по краю лица, усов почти нет, светлые глаза.',
+    sources: [
+      { kind: 'photo', text: `Пётр Анисимович Моисеенко в арестантском халате (1885 г.); ${BARR}, с. 12`, url: barr(15), grade: 'V' },
+      { kind: 'photo', text: `П. А. Моисеенко в центре группы, март 1923 г.; ${BARR}, с. 158`, url: barr(161), grade: 'V' },
+    ],
+  },
+  {
+    id: 'savva', name: 'С. Т. Морозов', born: 1862, seen: 1902, died: 1905, height: 1.68, stout: 0.75,
+    /* a round full face with high cheekbones, small quick narrowed eyes, a short broad nose; the hair cropped like a brush, a short dark moustache */
+    face: { wide: 1.1, long: 0.97, jaw: 1.06, chin: 0.1, full: 0.75, jowl: 0.3, chin2: 0.35, noseLen: 0.94, hook: -0.15, noseW: 1.15, bulb: 0.35, lips: 0.95, mouth: 0.95, eyeGap: 1.04, eyeSize: 0.88, lid: 0.5, squint: [0.2, 0.2], browH: 0.1, browThick: 0.9, forehead: 0.35, cheek: 0.75, old: 0.25 },
+    hair: { colour: 0x2a221c, grey: 0.05, bald: 0.12, volume: 0.12, burn: 0.1 },
+    moustache: { k: 0.55, thick: 0.9 },
+    eyes: 0x33291f,
+    basis: 'По фотографии и словам Горького: коренастый, круглое скуластое лицо, острый взгляд, волосы коротким ёжиком, небольшие усы.',
+    sources: [
+      { kind: 'photo', text: `Савва Тимофеевич Морозов; ${BARR}, с. 8`, url: barr(11), grade: 'V' },
+      { kind: 'words', text: '«коренастый человек с лицом татарина»; «острый взгляд проницательных глаз»: М. Горький. Литературные портреты. М., 1957, очерк «Савва Морозов» (по распознанному тексту)', grade: 'S' },
+    ],
+  },
+  {
+    id: 'ivan-morozov', name: 'И. А. Морозов', born: 1871, seen: 1919, died: 1921, height: 1.78, stout: 0.95,
+    /* a heavy square face on a short neck, full cheeks, light tired eyes; the brown hair parted, a lock over the brow; a curled moustache and a small pointed beard */
+    face: { wide: 1.1, long: 1.0, jaw: 1.12, chin: 0.05, full: 0.9, jowl: 0.6, chin2: 0.6, noseLen: 1.0, hook: 0, noseW: 1.12, bulb: 0.35, lips: 0.95, mouth: 0.95, eyeGap: 1.0, eyeSize: 0.92, lid: 0.45, browH: -0.1, browThick: 0.9, forehead: 0.6, cheek: 0.2, old: 0.4 },
+    hair: { colour: 0x4a3626, grey: 0.15, temple: 0.35, fringe: 0.2, curl: 0.35, volume: 0.2, nape: 0, part: -0.5, burn: 0.1 },
+    beard: { len: 0.03, thick: 0.6, span: 0.35, point: 0.5 }, moustache: { k: 0.9, thick: 1.1, droop: -0.2 },
+    eyes: 0x6a7a82,
+    basis: 'По портрету В. А. Серова 1910 года: грузный, полное лицо, светлые глаза, закрученные усы и маленькая бородка. К 1919 году прибавили лет.',
+    sources: [{ kind: 'portrait', text: 'В. А. Серов. Портрет И. А. Морозова, 1910; по цветной вклейке: И. Грабарь. Валентин Александрович Серов. М.: Кнебель, 1914, между с. 216 и 217', url: 'https://archive.org/details/valentinaleksandrovichserov16/page/n248/mode/1up', grade: 'V' }],
+  },
+  {
+    id: 'stanislavsky', name: 'К. С. Станиславский', born: 1863, seen: 1902, died: 1938, height: 1.88, stout: 0.1,
+    /* very tall and well made; white hair already at thirty-three over thick black brows and a thick black moustache; a large nose, a wide mouth */
+    face: { wide: 1.0, long: 1.05, jaw: 1.0, chin: 0.15, full: 0.1, noseLen: 1.12, hook: 0.1, noseW: 1.15, bulb: 0.35, lips: 1.1, mouth: 1.12, eyeGap: 1.0, eyeSize: 1, lid: 0.3, browH: 0.1, browThick: 1.7, forehead: 0.7, cheek: 0.5, ears: 1.1, old: 0.2 },
+    hair: { colour: 0xd9d6cf, grey: 1, temple: 0.3, volume: 0.55, burn: 0.2 },
+    moustache: { k: 0.95, thick: 1.4, colour: 0x1c1816 }, browColour: 0x1c1816,
+    eyes: 0x3a3430,
+    basis: 'По словам Немировича-Данченко: очень высокий, в 33 года «совершенно седая голова, но толстые черные усы и густые черные брови»; черты лица — по фотографии 1924 года.',
+    sources: [
+      { kind: 'words', text: '«Очень высокого роста, отличного сложения… В тридцать три года у него была совершенно седая голова, но толстые черные усы и густые черные брови»: Вл. И. Немирович-Данченко. Из прошлого. М.: Academia, 1936, с. 83 (по распознанному тексту)', grade: 'S' },
+      { kind: 'photo', text: 'Constantin Stanislavsky in 1924; фронтиспис: My Life in Art. Boston, 1924 (печать 1938 г.)', url: 'https://archive.org/details/mylifeinart00stanrich/page/n7/mode/1up', grade: 'V' },
+    ],
+  },
+  {
+    id: 'gorky', name: 'Максим Горький', born: 1868, seen: 1902, died: 1936, height: 1.84, stout: 0,
+    /* long and stooping; a bony face with high cheekbones, a short upturned broad nose, hollow cheeks; long straight hair thrown back, a moustache over the lip */
+    face: { wide: 0.98, long: 1.06, jaw: 1.02, chin: 0.3, full: 0, noseLen: 0.98, hook: -0.35, noseW: 1.25, bulb: 0.4, lips: 0.9, mouth: 1, eyeGap: 1.02, eyeSize: 0.92, lid: 0.35, browH: -0.35, browThick: 1.05, forehead: 0.35, cheek: 0.95, old: 0.15 },
+    hair: { colour: 0x4a3828, grey: 0, volume: 0.7, nape: 0.55, fringe: 0.2, part: 0.2, burn: 0.2 },
+    moustache: { k: 0.7, thick: 0.8, droop: 0.4 },
+    eyes: 0x5a6a78,
+    basis: 'По портрету В. А. Серова 1904 года: худое скуластое лицо, длинные волосы откинуты назад, усы, тёмная блуза.',
+    sources: [{ kind: 'portrait', text: 'В. А. Серов. Максим Горький, 1904; И. Грабарь. Валентин Александрович Серов. М.: Кнебель, 1914, с. 171', url: 'https://archive.org/details/valentinaleksandrovichserov16/page/n196/mode/1up', grade: 'V' }],
+  },
+  {
+    id: 'kandinsky', name: 'В. В. Кандинский', born: 1866, seen: 1919, died: 1944, height: 1.8, stout: 0.05,
+    /* a long narrow clean-shaven face, heavy lids and a slightly eastern cut of the eyes behind a rimless pince-nez, a long straight nose, full lips; dark wavy hair brushed up and back */
+    face: { wide: 0.98, long: 1.07, jaw: 1.0, chin: 0.2, full: 0.05, noseLen: 1.14, hook: 0.1, noseW: 1.05, bulb: 0.15, lips: 1.12, mouth: 1.02, eyeGap: 1.0, eyeSize: 0.94, lid: 0.55, squint: [0.12, 0.12], browH: 0.15, browThick: 0.8, forehead: 0.55, cheek: 0.65, ears: 1.08, old: 0.35 },
+    hair: { colour: 0x2e241c, grey: 0.12, temple: 0.35, volume: 0.6, curl: 0.45, part: 0.35, burn: 0.05 },
+    eyes: 0x4a5058, pinceNez: true,
+    basis: 'По фотографии в альбоме «Kandinsky 1901–1913»: длинное бритое лицо, пенсне, тёмные волнистые волосы. К 1919 году прибавили шесть лет.',
+    sources: [{ kind: 'photo', text: 'Фотография с подписью художника; Kandinsky, 1901–1913. Berlin: Der Sturm, 1913, фронтиспис', url: 'https://archive.org/details/kandinsky190119102kand/page/n8/mode/1up', grade: 'V' }],
+  },
+  {
+    id: 'ternovets', name: 'Б. Н. Терновец', born: 1884, seen: 1919, died: 1941, height: 1.73, stout: 0.35,
+    /* a round full clean-shaven face, a high open forehead, a short broad nose, full lips, dark eyes; the hair smooth, receding, brushed back from the side */
+    face: { wide: 1.06, long: 1.0, jaw: 1.03, chin: -0.05, full: 0.45, jowl: 0.1, noseLen: 0.96, hook: -0.2, noseW: 1.18, bulb: 0.4, lips: 1.15, mouth: 0.95, eyeGap: 1.02, eyeSize: 1.02, lid: 0.35, browH: 0.05, browThick: 0.85, forehead: 0.95, cheek: 0.3, ears: 1.08, old: 0.12 },
+    hair: { colour: 0x3a2c22, grey: 0, bald: 0.3, temple: 0.5, volume: 0.12, part: 0.6, burn: 0.05 },
+    eyes: 0x3a2c22,
+    basis: 'По фотографии на фронтисписе книги его писем: круглое бритое лицо, высокий лоб, гладко зачёсанные волосы. Снимок поздний, лет убавили.',
+    sources: [{ kind: 'photo', text: 'Фронтиспис: Б. Н. Терновец. Письма. Дневники. Статьи. М.: Советский художник, 1977', url: 'https://archive.org/details/1977_20220804/page/n2/mode/1up', grade: 'V' }],
   },
 ];
 

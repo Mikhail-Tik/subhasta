@@ -7389,5 +7389,187 @@
     "ru": "Граф Беннигсен, «императорский российский генерал-лейтенант», гравюра Мено Хааса по портрету К. Г. Шмейдлера, изд. Вейсса и Ко, Берлин"
    }
   }
+ },
+ {
+  "for": [
+   "frame-alexander-kazan-cathedral-departure-1812"
+  ],
+  "pic": {
+   "key": "rijks-200491466-kazan-cathedral-1898",
+   "page": "https://id.rijksmuseum.nl/200491466",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "compiler (person in literature): Henry Pauw van Wieldrecht",
+   "year": 1898,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/PLLys/full/max/0/default.jpg",
+   "w": 1600,
+   "h": 1051,
+   "w0": 3000,
+   "h0": 1970,
+   "date": "1898",
+   "title": "Kazankathedraal in Sint Petersburg",
+   "cap": {
+    "en": "Kazan Cathedral in St Petersburg, photograph, 1898",
+    "ru": "Казанский собор в Петербурге, фотография 1898 года"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-alexander-wischau-first-fire-1805"
+  ],
+  "pic": {
+   "key": "brown-247128-gorod-vishau-moskovskie-vedomosti-1805",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:247128/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Moscow Journal (publisher)",
+   "year": 1805,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:247128/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1276,
+   "w0": 3000,
+   "h0": 2393,
+   "date": "1805",
+   "title": "Gorod Vishau. Iz no. 16 Moskovskikh Viadomostyei",
+   "cap": {
+    "en": "«Gorod Vishau» (The town of Wischau), «from No. 16 of the Moscow Gazette», 1805: the action at Wischau told from Kutuzov's report",
+    "ru": "«Город Вишау. Из № 16 Московских ведомостей», лист 1805 года: дело при Вишау по донесению Кутузова"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-vendome-statue-ropes-1814"
+  ],
+  "pic": {
+   "key": "brown-224498-colonne-grande-armee-vendome-1810",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:224498/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Toussaint, Claude-Jacques, active 1810-1840 (artist); Le Beau, Pierre Adrien, 1748-1804 (engraver); Jean, Auguste, 1797-1832 (publisher)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:224498/full/full/0/default.jpg",
+   "w": 1032,
+   "h": 1600,
+   "w0": 1935,
+   "h0": 3000,
+   "date": "1810",
+   "title": "Colonne de la Gde. Armée, Coté de la Rüe St. Honoré",
+   "cap": {
+    "en": "«Colonne de la Gde. Armée, côté de la rue St. Honoré»: the Vendôme column with Napoleon's statue on top, hand-coloured print after a drawing by C.-J. Toussaint",
+    "ru": "«Колонна Великой армии со стороны улицы Сент-Оноре»: Вандомская колонна со статуей Наполеона наверху, раскрашенная гравюра по рисунку К.-Ж. Туссена"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-kronstedt-barclay-umea-1809"
+  ],
+  "pic": {
+   "key": "brown-226549-konigl-schwedisches-militar-1808",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:226549/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "year": 1808,
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:226549/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1212,
+   "w0": 3000,
+   "h0": 2272,
+   "date": "1808",
+   "title": "Königl. Schwedisches Militär",
+   "cap": {
+    "en": "«Königl. Schwedisches Militär»: a Swedish jäger, infantryman and cavalryman, hand-coloured print, 1808",
+    "ru": "«Королевские шведские войска»: егерь, пехотинец и кавалерист, раскрашенный лист 1808 года"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-queen-louise-tilsit-1807"
+  ],
+  "pic": {
+   "key": "rijks-200162173-luise-koningin-pruisen-bollinger-1810",
+   "page": "https://id.rijksmuseum.nl/200162173",
+   "inst": {
+    "en": "Rijksmuseum, Amsterdam",
+    "ru": "Рейксмузеум, Амстердам"
+   },
+   "author": "prentmaker: Friedrich Wilhelm Bollinger (vermeld op object), Berlijn",
+   "year": 1810,
+   "lic": "Public Domain (Rijksmuseum)",
+   "u": "https://iiif.micr.io/hmcWe/full/max/0/default.jpg",
+   "w": 1087,
+   "h": 1600,
+   "w0": 2039,
+   "h0": 3000,
+   "date": "1810",
+   "title": "Portret van Luise von Mecklenburg-Strelitz, koningin van Pruisen",
+   "cap": {
+    "en": "«Luise Auguste Wilhelmine Amalie, Königin von Preußen», stipple engraving by Friedrich Wilhelm Bollinger, Berlin, 1810",
+    "ru": "«Луиза Августа Вильгельмина Амалия, королева Пруссии», гравюра Фридриха Вильгельма Боллингера, Берлин, 1810"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-alexander-starsiedel-lutzen-1813"
+  ],
+  "pic": {
+   "key": "brown-227722-bataille-de-lutzen",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227722/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:227722/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1077,
+   "w0": 3000,
+   "h0": 2020,
+   "title": "Bataille de Lutzen",
+   "cap": {
+    "en": "«Bataille de Lutzen»: a French hand-coloured print, Napoleon and his staff on a rise, the caption taken from the Moniteur of 9 May",
+    "ru": "«Битва при Лютцене», французский раскрашенный лист: Наполеон со свитой на холме, подпись — по «Монитёру» от 9 мая"
+   }
+  }
+ },
+ {
+  "for": [
+   "frame-vandamme-brought-tellnitz-1813"
+  ],
+  "pic": {
+   "key": "brown-227725-gefangennehmung-vandamme-culm-klein",
+   "page": "https://repository.library.brown.edu/studio/item/bdr:227725/",
+   "inst": {
+    "en": "Anne S. K. Brown Military Collection, Brown University Library",
+    "ru": "Военное собрание Энн Браун, библиотека Брауновского университета"
+   },
+   "author": "Klein, Johann Adam, 1792-1875 (artist); Begersche Buch- und Kunsthandlung Dresden, active 1785-1840 (publisher)",
+   "lic": "No Copyright - United States http://rightsstatements.org/vocab/NoC-US/1.0/ (Brown University Library)",
+   "u": "https://repository.library.brown.edu/iiif/image/bdr:227725/full/full/0/default.jpg",
+   "w": 1600,
+   "h": 1091,
+   "w0": 3000,
+   "h0": 2045,
+   "title": "Gefangennehmung des Generals Vandamme, in der Schlacht bei Culm, den 30ten August 1813",
+   "cap": {
+    "en": "«Gefangennehmung des Generals Vandamme, in der Schlacht bei Culm, den 30ten August 1813», hand-coloured print after Johann Adam Klein, Dresden: Beger",
+    "ru": "«Пленение генерала Вандамма в сражении при Кульме 30 августа 1813», раскрашенный лист по рисунку Иоганна Адама Клейна, Дрезден, издание Бегера"
+   }
+  }
  }
 ]

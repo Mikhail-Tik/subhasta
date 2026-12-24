@@ -5,7 +5,7 @@
 
 import type { SoundLayer } from '../../types/sandbox';
 
-export interface Listening { space: string; outside?: boolean; walking: boolean; fire: number; seconds: number }
+export interface Listening { space: string; outside?: boolean; walking: boolean; fire: number; seconds: number; /** 2.20: the hall's machines stand */ halted?: boolean }
 
 /** a number of its own for each step, 0..1 */
 const footOf = (i: number): number => { const s = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); };
@@ -69,8 +69,9 @@ export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; 
     else if (l.id === 'water') beds.set('water', bed('lowpass', 520, 0.4));
     else if (l.id === 'crowd') beds.set('crowd', bed('bandpass', 700, 0.5));
     else if (l.id === 'rain') beds.set('rain', bed('highpass', 1700, 0.3));
+    else if (l.id === 'looms') beds.set('looms', bed('bandpass', 260, 0.5));
   }
-  let lastTick = -1, lastStep = 0, lastQuill = 0, lastGlass = 0, lastBell = -1, lastPop = 0, lastFoot = -1, disposed = false;
+  let lastTick = -1, lastStep = 0, lastQuill = 0, lastGlass = 0, lastBell = -1, lastPop = 0, lastFoot = -1, lastClack = -1, lastClap = -1, lastBlow = -1, disposed = false;
   const level = (l: SoundLayer, space: string) => (l.space === '*' || l.space === space ? l.gain : l.gain * 0.18);
   return {
     async play() { if (!disposed && ctx.state !== 'running') await ctx.resume(); },
@@ -109,7 +110,16 @@ export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; 
           if (l.id === 'wind') { v = g * (0.55 + 0.45 * Math.sin(t * 0.21) * Math.sin(t * 0.07)); b.filter.frequency.setTargetAtTime(380 + 160 * Math.sin(t * 0.13), now, 0.4); }
           /* rain comes in sheets: thicker and thinner by the clock */
           if (l.id === 'rain') v = g * (0.75 + 0.18 * Math.sin(t * 0.31) + 0.07 * Math.sin(t * 1.7 + 0.8));
-          b.gain.gain.setTargetAtTime(v, now, 0.25);
+          /* a weaving hall: a dull roar, and over it the clack of the shuttles nearest by, each on its own beat; stopped, it dies away */
+          if (l.id === 'looms') {
+            v = f.halted ? 0 : g;
+            if (!f.halted && l.space === f.space && Math.floor(t * 11) !== lastClack) {
+              lastClack = Math.floor(t * 11);
+              const own = footOf(lastClack);
+              if (own < 0.8) { burst(900 + 1500 * own, 0.035, g * (0.25 + 0.5 * footOf(lastClack + 31)), now, 5); burst(190, 0.05, g * 0.35, now + 0.01); }
+            }
+          }
+          b.gain.gain.setTargetAtTime(v, now, l.id === 'looms' ? 0.6 : 0.25);
           continue;
         }
         if (l.id === 'clock' && Math.floor(t) !== lastTick) { lastTick = Math.floor(t); blip(lastTick % 2 ? 2600 : 2100, 0.03, g * 0.5, 'square'); }
@@ -121,6 +131,20 @@ export function createRoomSound(layers: SoundLayer[], ground: { snow?: boolean; 
         if (l.id === 'bells' && Math.floor(t / 4) !== lastBell) { lastBell = Math.floor(t / 4); blip(196, 3.5, g * 0.3, 'sine'); blip(392.5, 2.6, g * 0.12, 'sine'); }
         const snow = !!ground.snow && f.outside === true;
         if (l.id === 'steps' && f.walking && t - lastStep > 0.52) { lastStep = t; if (snow) creak(g * 1.1, footOf(Math.floor(t / 0.52))); else burst(180, 0.12, g * 0.6); }
+        /* joiners: two men, each with his own run of blows and rests; now and then a board set down */
+        if (l.id === 'hammers' && Math.floor(t * 6) !== lastBlow) {
+          lastBlow = Math.floor(t * 6);
+          const near = lastBlow % 47 < 21 && lastBlow % 3 === 0, far = lastBlow % 61 > 30 && lastBlow % 4 === 1;
+          if (near) { burst(520 + 90 * footOf(lastBlow), 0.05, g * 0.8, now, 4); blip(310, 0.06, g * 0.25, 'triangle', now); }
+          if (far) burst(820, 0.04, g * 0.28, now, 5);
+          if (lastBlow % 131 === 60) burst(170, 0.2, g * 0.9, now, 1.5);
+        }
+        /* the watchman's clapper: a wooden ball on its thong against the board, a run of strokes and a pause while he walks on */
+        if (l.id === 'clapper' && Math.floor(t * 5) !== lastClap) {
+          lastClap = Math.floor(t * 5);
+          const beat = lastClap % 40;
+          if (beat < 14 && beat % 7 !== 6) { burst(1150, 0.045, g * 0.9, now, 7); blip(720, 0.05, g * 0.3, 'triangle', now); }
+        }
         /* a crowd on the snow is never quite still: here and there a foot creaks, at moments set by the clock */
         if (l.id === 'steps' && snow && ground.crowd && Math.floor(t / 0.24) !== lastFoot) { lastFoot = Math.floor(t / 0.24); const own = footOf(lastFoot + 77); if (own < 0.62) creak(g * (0.12 + 0.4 * own), own / 0.62); }
       }

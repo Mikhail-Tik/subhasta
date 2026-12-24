@@ -1,5 +1,5 @@
 {
- "about": "Картина эпохи у каждой сцены глав 1812 года (BOARD N-6), пролога и эпилога (N-39; без картины пока «Штурм Корфу» и «Записка Карамзина»): для сцены главы — картины из уже собранных и проверенных по правам (data/research/v70/harvest_1812.json), первая — главная; why — почему эта картина к этой сцене. Сцена названа главой, днём, часом (если есть) и своим «what». Читает tools/wire_pics_1812.py. N-40 (23 дек 2026): ещё шесть сцен эпилога — смерть Кутузова, перемирие в Плесвице, Кацбах, Госса, переход Рейна, Фер-Шампенуаз — каждая со своей картиной. N-41: три новые сцены «Аустерлица» (Потсдам, Дюрнштейн, канун битвы) — со своими картинами. N-42: «Штурм Корфу» открывается фотографией Старой крепости Корфу (около 1860 г.); без своей картины остаётся только «Записка Карамзина». И «Записка Карамзина» — с портретом Карамзина из Библиотеки Конгресса: теперь своя картина у каждой сцены пролога и эпилога. N-43: две новые сцены «Тильзита» (Пултуск, Сенявин в Лиссабоне) — со своими картинами. Позже в N-43: «Бомбардировка Копенгагена» — с листом Эккерсберга и Ладе «Пожар башни Богоматери» (ночь с 4 на 5 сентября 1807 г.). N-44: две новые сцены «Финляндии» (Кульнев у Гриссельгама, Боргоский сейм) — со своими картинами. N-45: две новые сцены «Корней» (смерть Екатерины II, коронация Александра I) — со своими картинами. N-46: три новые сцены 1813 года (Тетенборн в Гамбурге, костры Давыдова у Дрездена, Чернышёв в Касселе) — со своими картинами. N-47: две новые сцены «Парижа» (снег у Ла-Ротьера, каре Воронцова под Краоном) — со своими картинами. N-48: сцены «Александр во Франкфурте» («Лейпциг») и «Смотр при Вертю» («Вена») — со своими картинами. N-49: сцены «Крузенштерн уходит вокруг света» («Корни»), «Голич: армия уходит домой» («Аустерлиц») и «Бой при Севаре» («Финляндия») — со своими картинами. N-50: сцены «Арьергард уходит за Эльбу» («1813»), «Бой при Ганау» («Лейпциг»), «Олсуфьев при Шампобере» («Париж») и «Вена узнаёт о бегстве с Эльбы» («Вена») — со своими картинами. N-51: сцена «Ней переходит Днепр по льду» («Березина») — со своей картиной. N-52 (23 Dec 2026): two scenes of «Неман» — Moscow meets Alexander I in the Kremlin, 12 (24) July 1812, and the assembly in the Slobodsky palace, 15 (27) July (Bogdanovich, t. 1, pp. 180–184): Courvoisier's view from the Kremlin palace balcony and Desnoyers's Alexander I; Rostopchin and Basset's Russian merchant. N-53 (23 Dec 2026): two scenes of «Тарутино» — Dorokhov takes Vereya before dawn, 28 Sept. (10 Oct.) 1812, and the dawn of 5 (17) Oct. when Kutuzov found the army asleep and put the attack off (Bogdanovich, t. 2, pp. 386–387, 474–476): Westphalian officers about 1808; Sauerweid's Russian bivouac and Rados's Kutuzov. N-54 (23 Dec 2026): «Москва» — Napoleon receives Yakovlev in the Kremlin's throne hall, 9 (21) Sept. 1812 (Bogdanovich, t. 2, pp. 320–323): a mezzotint of Napoleon dated 8 March 1812. N-55 (23 Dec 2026): «Смоленск» — the icon of the Mother of God taken from the burning city with the army, 5 (17) Aug. 1812 (Bogdanovich, t. 1, pp. 530–531): Faber du Faur's tower of the Smolensk wall above the smoke, drawn on 18 August. N-56 (24 Dec 2026): «Лейпциг» — the first performance of Beethoven's Seventh Symphony and «Wellington's Victory» in Vienna for the wounded of Hanau, 8 Dec. 1813 (Thayer, ed. Krehbiel, v. II, pp. 256–258): Wright's «Victory of Vittoria», 1814. N-57 (24 Dec 2026): «Кампания 1813» — Alexander I and Frederick William III ride into Breslau at dusk, March 1813 (Bogdanovich, Alexander I, t. 4, pp. 18–20): Wolf and Jügel's soldier of the Breslau Guard Landwehr. N-58 (24 Dec 2026): «Париж» — Blücher crosses the Rhine at Kaub on New Year's night 1814 (Bogdanovich, Alexander I, t. 4, p. 354): Dighton's Blücher, 1814. N-59 (24 Dec 2026): «Вена» — a thousand boats round the Bellerophon in Plymouth Sound, 30 July 1815 (Maitland 1826, pp. 138–139): Turner's mezzotint after Eastlake, 1816. N-60 (24 Dec 2026): «Канун» — Napoleon dresses down Prince Kurakin before the whole court at the Tuileries on his birthday, 15 Aug. 1811 (Bogdanovich, Alexander I, t. 3, pp. 118–120): Legrand's Grand Parade in the Tuileries courtyard. N-61 (24 Dec 2026): «Финляндия» — Barclay de Tolly's column marches over the ice of the Kvarken, 8 (20) March 1809 (Mikhailovsky-Danilevsky, Finnish War, 1841, pp. 400–401): Ramberg and Hössel's Swedish cavalry and infantry, 1809; Torneå and Umeå from «Suecia antiqua», 1701. N-62 (24 Dec 2026): «Корни» — Alexander I stops his carriage on the bank of the Neman near Kovno to help a peasant hurt by a snapped tow rope, 6 (18) June 1802 (Bogdanovich, Alexander I, t. 1, pp. 33–34): Canu's young Alexander and the Kovno bank, 1912. N-64 (24 Dec 2026): «Тильзит» — on the day of ratification, 27 June (9 July) 1807, Napoleon pins his own Legion of Honour cross on Lazarev of the Preobrazhensky (Bogdanovich, Alexander I, t. 2, pp. 309–310): Basset's Russian Guard grenadier and a Russian picket of 1806. N-65 (24 Dec 2026): «Аустерлиц» — Alexander I under fire for the first time at Wischau, 16 (28) Nov. 1805, rides over the field with a lorgnette and orders help for the living (Mikhailovsky-Danilevsky, 1805, pp. 160–161; Bogdanovich, Alexander I, t. 2, p. 51): an Alexander I of 1807. N-66 (24 Dec 2026): «Неман» — the ball at Zakret, where Balashov tells Alexander I of the crossing, night of 12–13 (24–25) June 1812 (Bogdanovich, 1812, t. 1, p. 129): Meno Haas's Bennigsen and an Alexander I of 1807. N-67 (24 Dec 2026): «Тарутино» — Winzingerode and Captain Naryshkin ride into Moscow under a white handkerchief on a Cossack's lance and are seized by a Young Guard post, 10 (22) Oct. 1812 (Bogdanovich, 1812, t. 3, pp. 20–21).",
+ "about": "Картина эпохи у каждой сцены глав 1812 года (BOARD N-6), пролога и эпилога (N-39; без картины пока «Штурм Корфу» и «Записка Карамзина»): для сцены главы — картины из уже собранных и проверенных по правам (data/research/v70/harvest_1812.json), первая — главная; why — почему эта картина к этой сцене. Сцена названа главой, днём, часом (если есть) и своим «what». Читает tools/wire_pics_1812.py. N-40 (23 дек 2026): ещё шесть сцен эпилога — смерть Кутузова, перемирие в Плесвице, Кацбах, Госса, переход Рейна, Фер-Шампенуаз — каждая со своей картиной. N-41: три новые сцены «Аустерлица» (Потсдам, Дюрнштейн, канун битвы) — со своими картинами. N-42: «Штурм Корфу» открывается фотографией Старой крепости Корфу (около 1860 г.); без своей картины остаётся только «Записка Карамзина». И «Записка Карамзина» — с портретом Карамзина из Библиотеки Конгресса: теперь своя картина у каждой сцены пролога и эпилога. N-43: две новые сцены «Тильзита» (Пултуск, Сенявин в Лиссабоне) — со своими картинами. Позже в N-43: «Бомбардировка Копенгагена» — с листом Эккерсберга и Ладе «Пожар башни Богоматери» (ночь с 4 на 5 сентября 1807 г.). N-44: две новые сцены «Финляндии» (Кульнев у Гриссельгама, Боргоский сейм) — со своими картинами. N-45: две новые сцены «Корней» (смерть Екатерины II, коронация Александра I) — со своими картинами. N-46: три новые сцены 1813 года (Тетенборн в Гамбурге, костры Давыдова у Дрездена, Чернышёв в Касселе) — со своими картинами. N-47: две новые сцены «Парижа» (снег у Ла-Ротьера, каре Воронцова под Краоном) — со своими картинами. N-48: сцены «Александр во Франкфурте» («Лейпциг») и «Смотр при Вертю» («Вена») — со своими картинами. N-49: сцены «Крузенштерн уходит вокруг света» («Корни»), «Голич: армия уходит домой» («Аустерлиц») и «Бой при Севаре» («Финляндия») — со своими картинами. N-50: сцены «Арьергард уходит за Эльбу» («1813»), «Бой при Ганау» («Лейпциг»), «Олсуфьев при Шампобере» («Париж») и «Вена узнаёт о бегстве с Эльбы» («Вена») — со своими картинами. N-51: сцена «Ней переходит Днепр по льду» («Березина») — со своей картиной. N-52 (23 Dec 2026): two scenes of «Неман» — Moscow meets Alexander I in the Kremlin, 12 (24) July 1812, and the assembly in the Slobodsky palace, 15 (27) July (Bogdanovich, t. 1, pp. 180–184): Courvoisier's view from the Kremlin palace balcony and Desnoyers's Alexander I; Rostopchin and Basset's Russian merchant. N-53 (23 Dec 2026): two scenes of «Тарутино» — Dorokhov takes Vereya before dawn, 28 Sept. (10 Oct.) 1812, and the dawn of 5 (17) Oct. when Kutuzov found the army asleep and put the attack off (Bogdanovich, t. 2, pp. 386–387, 474–476): Westphalian officers about 1808; Sauerweid's Russian bivouac and Rados's Kutuzov. N-54 (23 Dec 2026): «Москва» — Napoleon receives Yakovlev in the Kremlin's throne hall, 9 (21) Sept. 1812 (Bogdanovich, t. 2, pp. 320–323): a mezzotint of Napoleon dated 8 March 1812. N-55 (23 Dec 2026): «Смоленск» — the icon of the Mother of God taken from the burning city with the army, 5 (17) Aug. 1812 (Bogdanovich, t. 1, pp. 530–531): Faber du Faur's tower of the Smolensk wall above the smoke, drawn on 18 August. N-56 (24 Dec 2026): «Лейпциг» — the first performance of Beethoven's Seventh Symphony and «Wellington's Victory» in Vienna for the wounded of Hanau, 8 Dec. 1813 (Thayer, ed. Krehbiel, v. II, pp. 256–258): Wright's «Victory of Vittoria», 1814. N-57 (24 Dec 2026): «Кампания 1813» — Alexander I and Frederick William III ride into Breslau at dusk, March 1813 (Bogdanovich, Alexander I, t. 4, pp. 18–20): Wolf and Jügel's soldier of the Breslau Guard Landwehr. N-58 (24 Dec 2026): «Париж» — Blücher crosses the Rhine at Kaub on New Year's night 1814 (Bogdanovich, Alexander I, t. 4, p. 354): Dighton's Blücher, 1814. N-59 (24 Dec 2026): «Вена» — a thousand boats round the Bellerophon in Plymouth Sound, 30 July 1815 (Maitland 1826, pp. 138–139): Turner's mezzotint after Eastlake, 1816. N-60 (24 Dec 2026): «Канун» — Napoleon dresses down Prince Kurakin before the whole court at the Tuileries on his birthday, 15 Aug. 1811 (Bogdanovich, Alexander I, t. 3, pp. 118–120): Legrand's Grand Parade in the Tuileries courtyard. N-61 (24 Dec 2026): «Финляндия» — Barclay de Tolly's column marches over the ice of the Kvarken, 8 (20) March 1809 (Mikhailovsky-Danilevsky, Finnish War, 1841, pp. 400–401): Ramberg and Hössel's Swedish cavalry and infantry, 1809; Torneå and Umeå from «Suecia antiqua», 1701. N-62 (24 Dec 2026): «Корни» — Alexander I stops his carriage on the bank of the Neman near Kovno to help a peasant hurt by a snapped tow rope, 6 (18) June 1802 (Bogdanovich, Alexander I, t. 1, pp. 33–34): Canu's young Alexander and the Kovno bank, 1912. N-64 (24 Dec 2026): «Тильзит» — on the day of ratification, 27 June (9 July) 1807, Napoleon pins his own Legion of Honour cross on Lazarev of the Preobrazhensky (Bogdanovich, Alexander I, t. 2, pp. 309–310): Basset's Russian Guard grenadier and a Russian picket of 1806. N-65 (24 Dec 2026): «Аустерлиц» — Alexander I under fire for the first time at Wischau, 16 (28) Nov. 1805, rides over the field with a lorgnette and orders help for the living (Mikhailovsky-Danilevsky, 1805, pp. 160–161; Bogdanovich, Alexander I, t. 2, p. 51): an Alexander I of 1807. N-66 (24 Dec 2026): «Неман» — the ball at Zakret, where Balashov tells Alexander I of the crossing, night of 12–13 (24–25) June 1812 (Bogdanovich, 1812, t. 1, p. 129): Meno Haas's Bennigsen and an Alexander I of 1807. N-67 (24 Dec 2026): «Тарутино» — Winzingerode and Captain Naryshkin ride into Moscow under a white handkerchief on a Cossack's lance and are seized by a Young Guard post, 10 (22) Oct. 1812 (Bogdanovich, 1812, t. 3, pp. 20–21). N-68 (24 Dec 2026): «Канун» — after the Te Deum in the Kazan Cathedral Alexander I leaves Petersburg for the army at Vilna, 9 (21) April 1812, 2 p.m. (Bogdanovich, 1812, t. 1, p. 85): the 1812 Bourgeois de la Richardière stipple of Alexander and a Rijksmuseum album photograph of the cathedral, 1898. N-69 (24 Dec 2026): «Финляндия» — Count Cronstedt rides to Barclay outside Umeå and shows him the printed proclamation: Gustav IV Adolf has been deposed, 10 (22) March 1809 (Mikhailovsky-Danilevsky, 1841, p. 403): the 1808 print «Königl. Schwedisches Militär» (both earlier picks already stand in the chapter). N-70 (24 Dec 2026): «Аустерлиц» — Napoleon dismounts and walks the high road with Prince Dolgorukov, «Долго ли нам драться?», 17 (29) Nov. 1805 (Mikhailovsky-Danilevsky, 1844, pp. 163–164; Bogdanovich, Alexander, t. 2, pp. 52–53): the 1806 map of the 1805 theatre; the Wischau scene gains the 1805 Russian sheet «Город Вишау» from No. 16 of the Moscow Gazette. N-73 (24 Dec 2026): «Париж» — royalists tie ropes to the neck of Napoleon's statue on the Vendôme column and a Semyonovsky guard sent by Alexander I disperses them, 31 March 1814 (Bogdanovich, Alexander, t. 4, p. 510; Mikhailovsky-Danilevsky, Записки 1814 и 1815, p. 50): the 1810 print of the column after Toussaint. N-74 (24 Dec 2026): «Тильзит» — Queen Louise comes to plead for Prussia and Napoleon, whip in hand, asks «Как могли вы начать со мною войну?», 24 June (6 July) 1807 (Bogdanovich, Alexander, t. 2, pp. 299–300; the book misprints «6-го іюня»): Bollinger's Berlin portrait of 1810. N-75 (24 Dec 2026): «Кампания 1813» — at Lützen Alexander I has forty horse guns brought forward by Starsiedel and stays on the left under fire though his suite begs him to leave, 20 April (2 May) 1813 (Bogdanovich, Alexander, t. 4, pp. 50–51): the French print «Bataille de Lutzen». N-76 (24 Dec 2026): «Лейпциг» — by Tellnitz the monarchs watch the columns of prisoners after Kulm; Cossacks bring Vandamme, and Alexander I, cold to him, has his sword returned, 18 (30) Aug. 1813 (Bogdanovich, Alexander, t. 4, p. 198): Klein's Dresden print of the capture. N-77 (24 Dec 2026): «Вена» — Napoleon back from Waterloo at the Élysée on the morning of 21 June 1815, Caulaincourt telling him France sees its salvation in his abdication, «мое поприще кончено» (Bogdanovich, Alexander, t. 5, pp. 65–66): David's Napoleon in his study, 1812.",
  "asof": "2026-12-23",
  "scenes": [
   {
@@ -1031,9 +1031,20 @@
    "time": "12:00",
    "what": "Первый бой Александра",
    "pics": [
+    "brown-247128-gorod-vishau-moskovskie-vedomosti-1805",
     "brown-231437-alexander-i-kaiser-von-russland"
    ],
-   "why": "Александр I на немецкой гравюре 1807 года — тот, кто за два года до неё впервые увидел поле боя у Вишау."
+   "why": "Русский лист 1805 года «Город Вишау. Из № 16 Московских ведомостей», по донесению Кутузова: город берут батальоны 6-го егерского и Псковского мушкетёрского полков под командой князя Долгорукова. Второй — Александр I на немецкой гравюре 1807 года: за два года до неё он впервые увидел поле боя у Вишау."
+  },
+  {
+   "chapter": "austerlitz",
+   "date": "1805-11-29",
+   "time": "11:00",
+   "what": "Долгоруков у Наполеона",
+   "pics": [
+    "rijks-200437414-kaart-van-oorlogs-tooneel-in-1805-kaart"
+   ],
+   "why": "Карта театра войны 1805 года, изданная в 1806-м: на большой дороге от Вишау к Брюнну 17 (29) ноября Наполеон шёл пешком рядом с князем Долгоруковым, а через три дня здесь же, у Аустерлица, началась битва."
   },
   {
    "chapter": "austerlitz",
@@ -1161,6 +1172,16 @@
   },
   {
    "chapter": "tilsit",
+   "date": "1807-07-06",
+   "time": "15:00",
+   "what": "Королева Луиза в Тильзите",
+   "pics": [
+    "rijks-200162173-luise-koningin-pruisen-bollinger-1810"
+   ],
+   "why": "Королева Луиза на берлинской гравюре Ф. В. Боллингера 1810 года, года её смерти. В Тильзите на прощание Наполеон подал ей розу; «По крайней мере — с Магдебургом», — сказала она, и он отказал."
+  },
+  {
+   "chapter": "tilsit",
    "date": "1807-07-07",
    "time": "12:00",
    "what": "Тильзитский мир",
@@ -1262,6 +1283,16 @@
     "rijks-200667175-tornea-umea-suecia-antiqua"
    ],
    "why": "Шведская кавалерия и пехота на раскрашенном офорте 1809 года по рисунку И. Г. Рамберга — армия, к которой русские шли по льду. Второй лист — Торнео и Умео на гравюре 1701 года: оба города на шведском берегу, куда в марте 1809 года двинулись колонны Шувалова и Барклая."
+  },
+  {
+   "chapter": "finland",
+   "date": "1809-03-22",
+   "time": "09:00",
+   "what": "Швеция без короля",
+   "pics": [
+    "brown-226549-konigl-schwedisches-militar-1808"
+   ],
+   "why": "Шведские егерь, пехотинец и кавалерист на листе 1808 года: таких солдат у графа Кронштедта в Умео было не больше тысячи, когда 10 (22) марта 1809 года Барклай вышел к городу по льду Кваркена."
   },
   {
    "chapter": "finland",
@@ -1418,6 +1449,17 @@
   },
   {
    "chapter": "eve",
+   "date": "1812-04-21",
+   "time": "14:00",
+   "what": "Царь уезжает к армии",
+   "pics": [
+    "brown-232833-alexandre-ier-desnoyers",
+    "rijks-200491466-kazan-cathedral-1898"
+   ],
+   "why": "Александр I на гравюре 1812 года и Казанский собор на снимке 1898 года: здесь 9 (21) апреля 1812 года отслужили молебен перед его отъездом к армии в Вильну."
+  },
+  {
+   "chapter": "eve",
    "date": "1812-05-28",
    "time": "12:00",
    "what": "Бухарестский мир",
@@ -1511,6 +1553,16 @@
   },
   {
    "chapter": "campaign-1813",
+   "date": "1813-05-02",
+   "time": "15:00",
+   "what": "Царь под огнём у Люцена",
+   "pics": [
+    "brown-227722-bataille-de-lutzen"
+   ],
+   "why": "«Битва при Лютцене» на французском листе: Наполеон со свитой смотрит на поле. По другую сторону, у Старзиделя, в тот же день под выстрелами стоял Александр I."
+  },
+  {
+   "chapter": "campaign-1813",
    "date": "1813-05-07",
    "time": "18:00",
    "what": "Арьергард уходит за Эльбу",
@@ -1593,6 +1645,16 @@
     "brown-225635-kuriers-einzug-in-wien-4-september-1813-kulm"
    ],
    "why": "Назавтра, 30 августа, Вандам взят в плен — лист 1815 года. Второй: курьер с вестью о Кульме въезжает в Вену 4 сентября 1813 года."
+  },
+  {
+   "chapter": "leipzig",
+   "date": "1813-08-30",
+   "time": "14:00",
+   "what": "Шпага Вандамма",
+   "pics": [
+    "brown-227725-gefangennehmung-vandamme-culm-klein"
+   ],
+   "why": "Дрезденский лист по рисунку Иоганна Адама Клейна: Вандамма берут в плен при Кульме 30 августа 1813 года. На листе его окружают казаки; по Богдановичу, взяли его русские егеря 4-го полка, а к монархам привели казаки."
   },
   {
    "chapter": "leipzig",
@@ -1743,6 +1805,16 @@
   },
   {
    "chapter": "paris",
+   "date": "1814-03-31",
+   "time": "15:00",
+   "what": "Верёвки на шее статуи",
+   "pics": [
+    "brown-224498-colonne-grande-armee-vendome-1810"
+   ],
+   "why": "Вандомская колонна со статуей Наполеона наверху на листе 1810 года — такой её увидели 31 марта 1814 года роялисты с верёвками и Александр I, проезжая мимо: «Если бы я стоял так высоко, боялся бы, что у меня закружится голова»."
+  },
+  {
+   "chapter": "paris",
    "date": "1814-04-06",
    "time": "12:00",
    "what": "Отречение Наполеона",
@@ -1834,6 +1906,16 @@
     "nga-10160-retreat-at-waterloo"
    ],
    "why": "Сражение при Ватерлоо 18 июня 1815 года; второй лист — отступление."
+  },
+  {
+   "chapter": "vienna",
+   "date": "1815-06-21",
+   "time": "08:00",
+   "what": "Наполеон в Елисейском дворце",
+   "pics": [
+    "nga-46114-the-emperor-napoleon-in-his-study-at-the"
+   ],
+   "why": "Наполеон в кабинете на портрете Жака-Луи Давида 1812 года — каким его ещё знала Франция за три года до утра 21 июня 1815-го, когда он вернулся с Ватерлоо и сказал министрам: «Моё поприще кончено»."
   },
   {
    "chapter": "vienna",

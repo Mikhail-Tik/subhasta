@@ -5,14 +5,15 @@ import { bloodySunday1905 as s } from '../src/data/eras/timemachine/bloody-sunda
 
 const TOP = 23.2 + 1.4;
 describe('the chariot of Glory', () => {
-  it('stands its two wheels on edge, resting on the plinth', () => {
-    const wheels = s.fabric.parts.filter((p) => p.kind === 'cylinder' && p.material === 'bronze' && p.size[0] > 1.5);
-    expect(wheels).toHaveLength(2);
-    for (const w of wheels) {
-      expect(w.roll).toBe(90);
-      /* a cylinder rolled on edge reaches half its diameter below its centre, which is set at its base plus half its thickness */
-      expect(w.at[1] + w.size[1] / 2 - w.size[0] / 2).toBeCloseTo(TOP, 2);
-    }
+  it('is a chariot with its wheels, pole and yoke, and Glory a winged Victory on its floor', () => {
+    const f = (id: string) => s.fabric.features?.find((x) => x.kind === 'sculpture' && x.id === id);
+    const car = f('chariot'), glory = f('glory'), genii = f('genii');
+    expect(car && 'figure' in car ? car.figure : undefined).toBe('chariot');
+    expect(glory && 'figure' in glory ? glory.figure : undefined).toBe('victory');
+    /* Baedeker: four genii with laurel wreaths on each side of the attic */
+    expect(genii && 'figure' in genii ? [genii.figure, genii.places.length] : undefined).toEqual(['victory', 8]);
+    /* the car's floor is 0.62 m over the plinth: Glory stands on it */
+    expect(glory?.kind === 'sculpture' ? glory.places[0]!.at[1] : 0).toBeCloseTo(TOP + 0.62, 2);
   });
   it('keeps the six horses on the plinth, before the car', () => {
     const plinth = s.fabric.parts.find((p) => p.kind === 'box' && p.material === 'stone' && Math.abs(p.at[1] - 23.55) < 0.01)!;
