@@ -376,7 +376,8 @@
    "tarutino",
    "maloyaroslavets",
    "berezina",
-   "campaign-1813"
+   "campaign-1813",
+   "leipzig"
   ],
   "stands": [
    {
@@ -396,6 +397,16 @@
      "coord": {
       "lat": 55.07,
       "lng": 33.25
+     }
+    }
+   },
+   {
+    "chapterId": "leipzig",
+    "place": {
+     "name": "Обуховка (Великая Обуховка), имение Капнистов",
+     "coord": {
+      "lat": 50.1472,
+      "lng": 33.9337
      }
     }
    }
