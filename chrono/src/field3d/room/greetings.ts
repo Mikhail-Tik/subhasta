@@ -1,50 +1,86 @@
-/* field3d/room/greetings.ts — F-35, the lane of bodies (H): how a hand answers the viewer who comes up. heed.ts says who notices, when and how
-   much; the record data/research/v95/greetings.json says which gesture a source gives to whom. For 1812 there are two:
-   an officer in a kiver with its peak and no arms in his hands puts his hand to it (Tolstoy, PSS vol. 11, p. 305), and some of the peasants take their
-   caps off, others look on with their caps on (p. 158). A cap is one piece with its wearer here, so a peasant's hand only goes to it:
-   that much is ours. Everybody else answers with the head alone, as heed.ts has it. One gesture each time the viewer comes up. */
+/* field3d/room/greetings.ts — F-35, H-20, the lane of bodies (H): how a hand answers the viewer who comes up. heed.ts says who notices, when and
+   how much; the record data/research/v95/greetings.json says which gesture a source gives to whom, and where:
+   · 1812: an officer in a kiver with its peak and no arms in his hands puts his hand to it (Tolstoy, PSS vol. 11, p. 305); some of the peasants
+     take their caps off, others look on with their caps on (p. 158);
+   · Russia of 1752 and 1755: a young nobleman takes his hat off before he has come up («Юности честное зерцало», § 22, p. 37–38 of the edition of 1767);
+   · Russian towns from the 1860s to 1914: a yardman, a carter, a shop's young man takes the cap off and bows; a man of the clean public raises
+     his hat (Leikin, 1879, 1908);
+   · Novgorod of 1270: «поклон» is the word a letter on birchbark greets with; the bow of the body by it is ours;
+   · from 1 March 1917 there is none: Order No. 1 did away with the saluting of soldiers off duty, and for the rest there is no source yet.
+   Not where people mourn or are shot at. Everybody else answers with the head alone, as heed.ts has it. One gesture each time the viewer comes up. */
 
 import type { Figure } from '../../types/sandbox';
 import { hang, type Arm } from './skeleton';
 import type { Gesture } from './poses';
 import { noticing } from './heed';
-import { DRESSES } from './people';
+import { DRESSES, hatWorn, WOMEN } from './people';
 
-const to = (at: [number, number, number], fingers: [number, number, number], palm: [number, number, number], elbow: [number, number, number]): Arm => hang({ at, fingers, palm, curl: 0.14, elbow });
+const to = (at: [number, number, number], fingers: [number, number, number], palm: [number, number, number], elbow: [number, number, number], over: Partial<Arm> = {}): Arm => hang({ at, fingers, palm, curl: 0.14, elbow, ...over });
 /** the fingers at the right end of the peak, the palm half forward, the elbow out */
 const TO_PEAK: Gesture = { right: to([0.128, 1.6, -0.115], [-0.5, 0.8, -0.28], [-0.35, -0.25, -0.9], [1, -0.35, 0.05]), body: { lean: 0.03 } };
-/** the hand on the cap, about to take it off; a slight stoop */
-const TO_CAP: Gesture = { right: to([0.085, 1.665, -0.145], [-0.86, 0.42, 0.1], [-0.05, -0.75, 0.65], [1, -0.5, -0.1]), body: { lean: 0.08, nod: 0.1 } };
-/** the gesture's way (s): the wait after the eyes have met, up, held, down */
-const WAIT = 0.35, UP = 0.55, HELD = 1.1, DOWN = 0.7;
+/** the hand on the hat, about to take it off, wherever the head is turned */
+export const TO_CAP: Gesture = { right: to([0.1, 1.675, -0.155], [-0.86, 0.42, 0.1], [-0.05, -0.75, 0.65], [1, -0.5, -0.1], { onHead: true, curl: 0.3 }) };
+/** the cap taken off and held before the chest, its crown away from one, with a bow */
+const CAP_OFF: Gesture = { right: to([0.14, 1.05, -0.35], [-0.93, -0.1, -0.3], [-0.18, 0.12, 0.98], [0.9, -0.8, 0.2], { curl: 0.34 }), body: { lean: 0.3, stoop: 0.1, nod: -0.34 } };
+/** the hat raised a hand's breadth over the head and a little forward */
+const RAISED: Gesture = { right: to([0.17, 1.785, -0.235], [-0.84, 0.52, -0.02], [-0.02, -0.82, 0.55], [1, -0.45, -0.1], { onHead: true, curl: 0.3 }), body: { lean: 0.07, nod: -0.1 } };
+/** a bow from the waist, the hands as they were */
+const BOW: Gesture = { body: { lean: 0.42, stoop: 0.16, nod: -0.46 } };
+
+export type Kind = 'peak' | 'cap-off' | 'hat-raised' | 'bow';
+/** what is done at an age of the gesture: the parts led over the body in their turn, and whether the hat is in the hand (0 or 1) */
+export interface Answer { over: { gesture: Gesture; k: number }[]; off: number }
+
 const ease = (x: number): number => { const v = x < 0 ? 0 : x > 1 ? 1 : x; return v * v * (3 - 2 * v); };
+/** the way (s) of a gesture of one part: the wait after the eyes have met, up, held, down */
+const WAIT = 0.35, UP = 0.55, HELD = 1.1, DOWN = 0.7;
 export const course = (age: number): number => (age < WAIT ? 0 : age < WAIT + UP ? ease((age - WAIT) / UP) : age < WAIT + UP + HELD ? 1 : ease(1 - (age - WAIT - UP - HELD) / DOWN));
+/** a hat taken off: the hand goes to it; it is carried to its place, held, put back; the hand comes down. */
+const REACH = 0.6, CARRY = { 'cap-off': 0.75, 'hat-raised': 0.34 } as const, STAY = { 'cap-off': 1.5, 'hat-raised': 0.45 } as const, GRIP = 0.12;
+export function answer(kind: Kind, age: number): Answer | null {
+  if (kind === 'peak' || kind === 'bow') { const k = course(age); return k > 0 ? { over: [{ gesture: kind === 'peak' ? TO_PEAK : BOW, k }], off: 0 } : null; }
+  const c = CARRY[kind], a = age - WAIT, t1 = REACH + GRIP, t2 = t1 + c, t3 = t2 + STAY[kind], t4 = t3 + 1.1 * c, t5 = t4 + GRIP, t6 = t5 + DOWN;
+  if (a <= 0 || a >= t6) return null;
+  const hand = a < REACH ? ease(a / REACH) : a < t5 ? 1 : ease(1 - (a - t5) / DOWN), away = a < t1 || a > t4 ? 0 : a < t2 ? ease((a - t1) / c) : a < t3 ? 1 : ease(1 - (a - t3) / (1.1 * c));
+  return { over: [{ gesture: TO_CAP, k: hand }, ...(away > 0 ? [{ gesture: kind === 'cap-off' ? CAP_OFF : RAISED, k: away }] : [])], off: a >= REACH && a < t5 ? 1 : 0 };
+}
 
 const draw = (id: string): number => { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return ((h >>> 0) % 1000) / 1000; };
-/** which gesture the sources of the scene's year give to this figure; null — none, the head answers alone */
-export function greetingOf(f: Pick<Figure, 'id' | 'dress' | 'pose' | 'holds' | 'wears'>, year: number): Gesture | null {
-  if (year !== 1812 || f.holds || f.wears?.hat === 'bare') return null;
-  const d = DRESSES[f.dress], seated = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row';
-  if (seated || d.extras.includes('musket')) return null;
-  if (/officer/.test(f.dress) && d.hat === 'kiver1812' && !f.wears?.hat) return TO_PEAK;
-  if (/^peasant/.test(f.dress) && d.hat !== 'none' && draw(f.id) < 0.55) return TO_CAP;
+/** the scenes the record's words can be said of (greetings.json, `scenes`): Russian, and not of a disaster, a shooting, a prison */
+const NOBLE: ReadonlySet<string> = new Set(['lomonosov-lab-1752', 'moscow-university-1755']);
+const TOWN: ReadonlySet<string> = new Set(['dostoevsky-1866', 'mendeleev-1869', 'nikolskoe-1885', 'mkht-1902', 'tauride-duma-1906', 'winter-palace-1914']);
+const SOFT: ReadonlySet<string> = new Set(['cap', 'peakcap', 'lamb', 'furcap', 'papakha', 'militiacap']), GENT: ReadonlySet<string> = new Set(['bowler', 'tophat', 'tricorne']);
+/** which gesture the sources give to this figure in this scene; null — none, the head answers alone */
+export function greetingOf(f: Pick<Figure, 'id' | 'dress' | 'pose' | 'holds' | 'wears'>, year: number, scene = ''): Kind | null {
+  if (f.holds || f.pose === 'sit' || f.pose === 'write' || f.pose === 'row') return null;
+  const hat = hatWorn(f), d = DRESSES[f.dress];
+  if (d.extras.includes('musket') || WOMEN.has(f.dress)) return null;
+  if (scene === 'novgorod-1270') return f.dress !== 'hanse-merchant' && draw(f.id) < 0.7 ? 'bow' : null;
+  if (year === 1812) {
+    if (/officer/.test(f.dress) && d.hat === 'kiver1812' && !f.wears?.hat) return 'peak';
+    return /^peasant/.test(f.dress) && SOFT.has(hat) && draw(f.id) < 0.55 ? 'cap-off' : null;
+  }
+  if (NOBLE.has(scene)) return GENT.has(hat) ? 'cap-off' : null;
+  if (TOWN.has(scene)) return GENT.has(hat) ? 'hat-raised' : /^(peasant|worker)/.test(f.dress) && SOFT.has(hat) && draw(f.id) < 0.75 ? 'cap-off' : null;
   return null;
 }
 /** the manners in which a hand is free to answer (heed.ts): not in the ranks, at prayer, asleep, at a doing, nor a person of the record at theirs */
 const FREE: ReadonlySet<string> = new Set(['idle', 'passer', 'ease']);
 
 /** Of one scene's people: when each began to answer. */
-export function createGreetings(year: number): (f: Figure, t: number) => { gesture: Gesture; k: number } | null {
-  const began = new Map<string, number>(), own = new Map<string, Gesture | null>();
+export function createGreetings(year: number, scene = ''): (f: Figure, t: number) => Answer | null {
+  const began = new Map<string, number>(), own = new Map<string, Kind | null>();
   return (f, t) => {
     let g = own.get(f.id);
-    if (g === undefined) own.set(f.id, (g = greetingOf(f, year)));
+    if (g === undefined) own.set(f.id, (g = greetingOf(f, year, scene)));
     if (!g) return null;
     const n = noticing(f, t);
+    /* the hat goes back on, whoever has walked away meanwhile */
+    const at0 = began.get(f.id), doing = at0 !== undefined && t >= at0 ? answer(g, t - at0) : null;
+    if (doing?.off) return doing;
     if (!n || n.k < 0.02) { began.delete(f.id); return null; }
-    let at = began.get(f.id);
+    let at = at0;
     if (at === undefined) { if (n.k < 0.45 || !FREE.has(n.manner)) return null; began.set(f.id, (at = t)); }
-    const k = t < at ? 0 : course(t - at);
-    return k > 0 ? { gesture: g, k } : null;
+    return t < at ? null : answer(g, t - at);
   };
 }

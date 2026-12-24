@@ -354,7 +354,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
       hemi.color.set(0xdde5ec); hemi.groundColor.copy(floorLight); hemi.intensity = l.ambient * weather.window;
       scene.environmentIntensity = 0.28; opened = 1;
       /* 2.20: after dark a room with lamps of its own takes their colour; put out, it keeps only what the night lets in */
-      const at = spaceOf(state.space), tones = at.lamps?.tones, tone = tones?.list[state.acts[tones.item] ?? 0], lamps = at.lamps && { ...at.lamps, ...tone }, out = isHalted() && data.halt!.space === at.id, k = lamps && !out ? 1 - THREE.MathUtils.smoothstep(l.window, 0.2, 0.8) : 0;
+      const at = spaceOf(state.space), tones = at.lamps?.tones, tone = tones?.list[state.acts[tones.item] ?? 0], lamps = at.lamps && { ...at.lamps, ...tone }, out = isHalted() && data.halt!.space === at.id, dim = at.gloom?.light ?? 1, k = lamps && !out ? Math.max(1 - dim, 1 - THREE.MathUtils.smoothstep(l.window, 0.2, 0.8)) : 0;
+      /* 2.22: a cellar keeps a part of the day, and smoke hangs in it */
+      if (at.gloom) { hemi.intensity *= dim; scene.environmentIntensity *= dim; fog.color.set(at.gloom.smoke).multiplyScalar(0.25 + 0.75 * Math.max(0.25, l.window * dim + 0.35 * k)); fog.near = 0.4; fog.far = at.gloom.reach; }
       if (lamps) { hemi.color.lerp(new THREE.Color(lamps.color), 0.75 * k); hemi.intensity = hemi.intensity * (out ? 0.7 : 1) + 0.55 * lamps.level * k; }
       gas.forEach((g, i) => { const p = lamps?.at[i]; g.intensity = p ? 9 * lamps!.level * k : 0; if (p) { g.position.set(...p); g.color.set(lamps!.color); } });
     } else {

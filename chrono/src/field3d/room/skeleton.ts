@@ -14,8 +14,9 @@ export type Q4 = [number, number, number, number];
 export const BONE = { pelvis: 0, chest: 1, head: 2, armL: 3, foreL: 4, handL: 5, armR: 6, foreR: 7, handR: 8, thighL: 9, shinL: 10, footL: 11, thighR: 12, shinR: 13, footR: 14 } as const;
 export const BONES = 15;
 /** a figure's row in the texture of bones: three texels a bone (the turn; where its joint is and the twist down it; the joint at rest),
- *  then two of the figure's own: the lids, its height over 1.7 m, how far each hand is closed; how far it is let down to a seat */
-export const ROW = 3 * BONES + 2;
+ *  then two of the figure's own: the lids, its height over 1.7 m, how far each hand is closed; how far it is let down to a seat; and two of
+ *  its hat while a hand has it off the head: its turn and its place (H-20) */
+export const ROW = 3 * BONES + 4;
 
 /** The joints of a figure 1.7 m tall at rest. */
 export const JOINT = { waist: 1.02, neck: 1.45, shoulder: 1.375, elbow: 1.085, wrist: 0.83, elbowOut: 0.035, wristOut: 0.045, elbowZ: 0.01, wristZ: -0.005 } as const;
@@ -76,6 +77,8 @@ export interface Arm {
   curl: number;
   /** the point the wrist is brought to: on the body at rest (it goes with the chest), or in the figure's own axes when `free` */
   at?: V3; free?: boolean;
+  /** `at`, `fingers` and `palm` are on the head at rest and go with it, turned as it is (a hand at the brim) */
+  onHead?: boolean;
   /** where the fingers point and the palm looks, in the same axes; where the elbow is let hang (outward, up, back) */
   fingers?: V3; palm?: V3; elbow?: V3;
 }
@@ -98,7 +101,7 @@ export const upright = (over: Partial<Stance> = {}): Stance => ({ lean: 0, stoop
 export interface Bones { q: Q4[]; t: V3[]; curl: [number, number] }
 
 /** an arm: its three turns and where its shoulder is, in the figure's axes */
-function armBones(a: Arm, side: number, chestQ: Q4, chestT: V3, s: number, out: number, shrug: number): { q: [Q4, Q4, Q4]; t: [V3, V3, V3] } {
+function armBones(a: Arm, side: number, chestQ: Q4, chestT: V3, s: number, out: number, shrug: number, headQ: Q4 = chestQ, headT: V3 = chestT): { q: [Q4, Q4, Q4]; t: [V3, V3, V3] } {
   const js: V3 = [side * out, JOINT.shoulder, 0], je: V3 = [side * (out + JOINT.elbowOut), JOINT.elbow, JOINT.elbowZ], jw: V3 = [side * (out + JOINT.wristOut), JOINT.wrist, JOINT.wristZ];
   const on = (p: V3): V3 => add(chestT, turned(chestQ, by([p[0], p[1] - JOINT.waist, p[2]], s)));
   const flip = (v: V3): V3 => [v[0] * side, v[1], v[2]];
@@ -110,10 +113,10 @@ function armBones(a: Arm, side: number, chestQ: Q4, chestT: V3, s: number, out: 
     const E = add(S, turned(qa, by(up, s))), W = add(E, turned(qf, by(low, s))), qh = qmul(qmul(qf, turnY(side * a.roll)), turnZ(side * a.wrist));
     return { q: [qa, qf, qh], t: [S, E, W] };
   }
-  const frame = (v: V3): V3 => (a.free ? flip(v) : turned(chestQ, flip(v)));
+  const frame = (v: V3): V3 => (a.free ? flip(v) : turned(a.onHead ? headQ : chestQ, flip(v)));
   const lift = clamp(((a.at[1] - JOINT.shoulder) / 0.45 + 0.35) / 1.35);
   const S = on([js[0] - side * 0.01 * clamp(-a.at[0] / 0.15), js[1] + shrug + 0.045 * lift, -0.012 * clamp(-a.at[2] / 0.4)]);
-  const goal: V3 = a.free ? by(flip(a.at), s) : on(flip(a.at));
+  const goal: V3 = a.free ? by(flip(a.at), s) : a.onHead ? add(headT, turned(headQ, by([side * a.at[0], a.at[1] - JOINT.neck, a.at[2]], s))) : on(flip(a.at));
   const l1 = Math.hypot(...up) * s, l2 = Math.hypot(...low) * s, way = sub(goal, S), far = Math.hypot(...way), D = clamp(far, Math.abs(l1 - l2) + 0.02, 0.9985 * (l1 + l2)), u = unit(way);
   const pole = frame(a.elbow ?? [0.55, -1, 0.35]), side1 = unit(sub(pole, by(u, dot(pole, u))));
   const c = clamp((l1 * l1 + D * D - l2 * l2) / (2 * l1 * D), -1, 1), E = add(add(S, by(u, l1 * c)), by(side1, l1 * Math.sqrt(1 - c * c))), W = add(S, by(u, D));
@@ -156,7 +159,7 @@ export function bonesOf(st: Stance, on: Stand, s: number, out: number, seat?: Se
   const neck = add(T, turned(qc, [0, (JOINT.neck - JOINT.waist) * s, -(st.reach + 0.05 * st.stoop) * s]));
   q[2] = qmul(qmul(turnY(st.yaw), turnX(st.nod)), turnZ(-st.cock)); t[2] = neck;
   for (const [i, arm] of [st.left, st.right].entries()) {
-    const b = armBones(arm, i ? 1 : -1, qc, T, s, out, st.shrug), k = i ? 6 : 3;
+    const b = armBones(arm, i ? 1 : -1, qc, T, s, out, st.shrug, q[2], t[2]), k = i ? 6 : 3;
     for (let j = 0; j < 3; j++) { q[k + j] = b.q[j]!; t[k + j] = b.t[j]!; }
   }
   for (const i of [0, 1]) {
@@ -196,11 +199,28 @@ export function leaning(a: Stance, b: Stance, k: number): Stance {
 /** An arm of the bones led part of the way to another way of holding it: each turn the short way round, the joints following. */
 export function led(b: Bones, side: -1 | 1, arm: Arm, k: number, s: number, out: number, shrug = 0): void {
   if (k <= 0) return;
-  const to = armBones(arm, side, b.q[1]!, b.t[1]!, s, out, shrug), j = side > 0 ? 6 : 3;
+  const to = armBones(arm, side, b.q[1]!, b.t[1]!, s, out, shrug, b.q[2]!, b.t[2]!), j = side > 0 ? 6 : 3;
   const up: V3 = [side * JOINT.elbowOut * s, (JOINT.elbow - JOINT.shoulder) * s, JOINT.elbowZ * s], low: V3 = [side * (JOINT.wristOut - JOINT.elbowOut) * s, (JOINT.wrist - JOINT.elbow) * s, (JOINT.wristZ - JOINT.elbowZ) * s];
   for (let m = 0; m < 3; m++) b.q[j + m] = between(b.q[j + m]!, to.q[m]!, k);
   b.curl[side > 0 ? 1 : 0] = n(b.curl[side > 0 ? 1 : 0], arm.curl, Math.min(1, k));
   b.t[j] = mix(b.t[j]!, to.t[0], Math.min(1, k)); b.t[j + 1] = add(b.t[j]!, turned(b.q[j]!, up)); b.t[j + 2] = add(b.t[j + 1]!, turned(b.q[j + 1]!, low));
+}
+
+/* ———— a hat in the hand (H-20) ———— */
+/** a turn and a place that carry a point of the figure at rest to where it is: x → place + turn · x */
+export interface Carried { q: Q4; t: V3 }
+/** how the hat lies in the right hand that has just taken hold of it on the head: the hand's own frame, whatever the body does after */
+export function gripOf(arm: Arm, s: number, out: number): Carried {
+  const b = bonesOf(upright(), { ankles: [[-LEG.ankleX * s, LEG.ankle * s, 0, 0], [LEG.ankleX * s, LEG.ankle * s, 0, 0]], yaws: [0, 0] }, s, out);
+  led(b, 1, arm, 1, s, out);
+  const r = back(b.q[8]!), h = onHead(b, s);
+  return { q: qmul(r, h.q), t: turned(r, sub(h.t, b.t[8]!)) };
+}
+const onHead = (b: Bones, s: number): Carried => ({ q: b.q[2]!, t: sub(b.t[2]!, turned(b.q[2]!, [0, JOINT.neck * s, 0])) });
+/** where the hat is: on the head, or in the hand as it was gripped */
+export function hatOf(b: Bones, grip: Carried, s: number, off: number): Carried {
+  const h = onHead(b, s), q = b.q[8]!;
+  return off <= 0 ? h : { q: between(h.q, qmul(q, grip.q), off), t: mix(h.t, add(b.t[8]!, turned(q, grip.t)), Math.min(1, off)) };
 }
 
 /* ———— the row of the texture ———— */
@@ -234,8 +254,8 @@ export function layOut(b: Bones, to: Float32Array, o: number): void {
 
 /* ———— the shader's side of it ———— */
 /** how a vertex follows the bones: `aSkin.x` = one bone + 16 · another + 256 · its kind, `y` the share of the other, `z` by the kind:
- *  the part of the twist down an arm, the middle of an eye */
-export const KIND = { flesh: 0, skirt: 1, lid: 2, finger: 3, thumb: 4, prop: 5 } as const;
+ *  the part of the twist down an arm, the middle of an eye. A hat goes with the head but in a hand (people.ts) */
+export const KIND = { flesh: 0, skirt: 1, lid: 2, finger: 3, thumb: 4, prop: 5, hat: 6 } as const;
 /** a hand as it is modelled is this far closed; the shader closes and opens it from there */
 export const CURL = 0.24;
 export const skinCode = (a: number, b: number, kind = 0): number => a + 16 * b + 256 * kind;
@@ -278,7 +298,7 @@ vec3 limbed(vec3 p, int f, vec3 skin, float s, vec4 own, vec4 sat, out vec4 turn
   boneOf(f, a, a == 3 || a == 4 || a == 6 || a == 7 ? skin.z : 0., qa, ta, ja);
   /* what is in the hands is there while it is used: it comes out of the hand and goes back into it */
   if (kind == ${KIND.prop}) { vec3 from = a == 1 ? vec3(0., 1.12, -.26) * s : ja - vec3(0., .06 * s, 0.); p = from + (p - from) * (abs(sat.y - skin.z) < .5 ? sat.z : 0.); }
-  else if (kind >= ${KIND.finger}) closed(p, first, ja, a == 5 ? 1. : -1., (a == 5 ? own.z : own.w) - ${n4(CURL)}, s, kind == ${KIND.thumb});
+  else if (kind == ${KIND.finger} || kind == ${KIND.thumb}) closed(p, first, ja, a == 5 ? 1. : -1., (a == 5 ? own.z : own.w) - ${n4(CURL)}, s, kind == ${KIND.thumb});
   if (skin.y <= 0.) { turnQ = qMul(qa, first); return ta.xyz + qTurn(qa, p - ja); }
   vec4 qb, tb; vec3 jb;
   boneOf(f, b, b == 3 || b == 6 ? 1. : 0., qb, tb, jb);

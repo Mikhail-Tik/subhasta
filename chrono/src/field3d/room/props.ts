@@ -35,6 +35,12 @@ export class Kit {
   }
   /** any geometry made in place */
   put(g: THREE.BufferGeometry, color: number, at: V3, turn?: V3, glow = 0) { return this.add(g, color, at, turn, glow); }
+  /** a geometry that has its colours point by point */
+  painted(g: THREE.BufferGeometry) {
+    const geo = g.index ? g.toNonIndexed() : g;
+    geo.setAttribute('glow', new THREE.Float32BufferAttribute(new Float32Array(geo.getAttribute('position').count), 1));
+    this.parts.push(geo); return this;
+  }
   /** a torus or a part of one (a handle, a band, a rim), in the xy plane before its turn */
   arc(r: number, t: number, color: number, at: V3, turn?: V3, arc = Math.PI * 2, radial = 6, tubular = 24, glow = 0) {
     return this.add(new THREE.TorusGeometry(r, t, radial, tubular, arc), color, at, turn, glow);

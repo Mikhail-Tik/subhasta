@@ -159,7 +159,7 @@ const shapes = new Map<string, { pos: Float32Array; nor: Float32Array }>();
 const isLand = (p: FabricPart): boolean => p.kind === 'box' && (p.material === 'grass' || p.material === 'earth') && p.size[1] > 8 && Math.min(p.size[0], p.size[2]) > 60;
 function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
   const pc = part as Piece, [w, h, d] = part.size;
-  const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}|${isLand(part) ? 'land' : ''}|${part.words ?? ''}|${part.bold ?? ''}`;
+  const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}|${isLand(part) ? 'land' : ''}|${part.words ?? ''}|${part.bold ?? ''}|${part.soiled ? 1 : ''}`;
   const hit = shapes.get(key);
   if (hit) return hit;
   /* a broad thin disc (a turning stage) is looked at along its rim: it gets a round one */
@@ -173,7 +173,7 @@ function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
     case 'dome': g = new THREE.SphereGeometry(w / 2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, (2 * h) / w, d / w).translate(0, -h / 2, 0); break;
     case 'lettering': { const { pos, nor } = brushed(part.words ?? '', w, h, part.bold, w + h); g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.translate(0, -h / 2, 0); break; }
     case 'mound': g = moundGeometry(w, h, d).translate(0, -h / 2, 0); break;
-    default: g = isLand(part) ? plateauGeometry(w, h, d) : new THREE.BoxGeometry(w, h, d);
+    default: g = isLand(part) ? plateauGeometry(w, h, d) : part.soiled ? new THREE.BoxGeometry(w, h, d, ...([w, h, d].map((l) => Math.max(1, Math.min(48, Math.ceil(l / 0.16)))) as [number, number, number])) : new THREE.BoxGeometry(w, h, d);
   }
   const flat = g.index ? g.toNonIndexed() : g;
   if (pc.pitch) flat.rotateX((pc.pitch * Math.PI) / 180);
@@ -202,6 +202,7 @@ export function partGeometry(part: FabricPart): THREE.BufferGeometry {
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
   boxUv(g, TILE[part.material] ?? 1, (part as Piece).vOff ?? 0);
+  grainUv(g, part, shape.pos, shape.nor);
   /* the grain: lime and brick are never one flat colour; the wash of a painted wall; the foot of a wall that stands on the ground
      darker where the earth meets it (a contact shadow and the splash of the ground). The colour of the material itself is the
      material's (its plain colour or its painted texture): the vertex carries only this modulation. */
@@ -209,6 +210,11 @@ export function partGeometry(part: FabricPart): THREE.BufferGeometry {
   const grounded = oy < 0.5 && part.kind !== 'mound' && h > 0.25 && !UNSHADED.has(part.material);
   for (let i = 0; i < n * 3; i += 3) {
     const x = pos[i]!, y = pos[i + 1]!, z = pos[i + 2]!;
+    if (part.soiled) {
+      const [r, gr, b] = soil(x, y, z, (y - oy) / h, part.soiled);
+      colors[i] = r * wash[0]; colors[i + 1] = gr * wash[1]; colors[i + 2] = b * wash[2];
+      continue;
+    }
     const k = 1 - m.grain * 0.6 * grain(Math.floor(x * 1.3), Math.floor(y * 1.3), Math.floor(z * 1.3));
     const t = grounded ? Math.min(1, Math.max(0, (y - oy) / 0.6)) : 1;
     const v = k * (grounded ? 0.7 + 0.3 * t * t * (3 - 2 * t) : 1);
@@ -235,6 +241,37 @@ function washOf(part: FabricPart): [number, number, number] {
      pink or grey; the vertex colour is a float and carries the whole ratio */
   const q = (a: number, b: number) => Math.min(32, a / Math.max(0.02, b));
   return [q(t.r, m.r), q(t.g, m.g), q(t.b, m.b)];
+}
+
+/** Smooth noise of a place, 0..1. */
+function cloud(x: number, y: number, z: number): number {
+  const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), s = (t: number): number => t * t * (3 - 2 * t), a = s(x - X), b = s(y - Y), c = s(z - Z);
+  const at = (i: number, j: number, k: number): number => { const v = Math.sin((X + i) * 127.1 + (Y + j) * 311.7 + (Z + k) * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const row = (j: number, k: number): number => at(0, j, k) * (1 - a) + at(1, j, k) * a, layer = (k: number): number => row(0, k) * (1 - b) + row(1, k) * b;
+  return layer(0) * (1 - c) + layer(1) * c;
+}
+/** 2.22: what the years leave on a wall: the smoke of lamps and pipes under the ceiling, patches of damp and grease, thin runs of wet. */
+function soil(x: number, y: number, z: number, up: number, k: number): [number, number, number] {
+  const patch = 0.62 * cloud(x * 1.1, y * 1.1, z * 1.1) + 0.38 * cloud(x * 3.3 + 9, y * 2.7, z * 3.3), run = cloud(x * 6.5, y * 0.55, z * 6.5);
+  const smoke = Math.max(0, up - 0.55 + 0.3 * (patch - 0.5)) / 0.45, damp = Math.max(0, patch - 0.5) * 2, wet = Math.max(0, run - 0.68) * 1.6;
+  const v = 1 - k * Math.min(0.88, 0.55 * smoke * smoke + 0.72 * damp + 0.45 * wet);
+  return [v, v * (1 - 0.05 * k * damp), v * (1 - 0.16 * k * (damp + smoke * 0.4))];
+}
+/** H-19: a leg, a post, a rail, a shelf is sawn along the grain: on a piece of wood much longer than it is thick the painted fibres run its length,
+ *  whichever way it stands, and no two pieces show the same cut. Walls, floors and decks keep the courses of boxUv. */
+const SAWN: ReadonlySet<Material> = new Set(['timber', 'oak', 'board']);
+function grainUv(g: THREE.BufferGeometry, part: FabricPart, pos: ArrayLike<number>, nor: ArrayLike<number>): void {
+  if (!SAWN.has(part.material) || (part.kind !== 'box' && part.kind !== 'cylinder') || part.roll || (part as Piece).pitch) return;
+  const size = part.size, long = size.indexOf(Math.max(...size)), rest = [0, 1, 2].filter((k) => k !== long), thick = Math.max(size[rest[0]!]!, size[rest[1]!]!);
+  if (thick > 0.6 || size[long]! < 1.6 * thick) return;
+  const uv = g.getAttribute('uv') as THREE.BufferAttribute, tile = TILE[part.material] ?? 1, off = Math.abs(Math.sin(part.at[0] * 12.9 + part.at[1] * 37.1 + part.at[2] * 78.2)) * 7;
+  for (let t = 0; t < uv.count; t += 3) {
+    const n = [0, 1, 2].map((k) => Math.abs(nor[t * 3 + k]! + nor[t * 3 + 3 + k]! + nor[t * 3 + 6 + k]!)), face = n.indexOf(Math.max(...n));
+    /* the end of the piece keeps its own mapping: the cut across the fibres */
+    if (face === long) continue;
+    const across = rest.find((k) => k !== face)!;
+    for (let k = 0; k < 3; k++) { const i = (t + k) * 3; uv.setXY(t + k, (pos[i + long]! + off) / tile, (pos[i + across]! + off * 0.37 + (face === rest[0] ? 0.21 : 0)) / tile); }
+  }
 }
 
 /** UVs by the face's direction, in metres over the tile: walls read their courses level, floors and roofs from above; the sign

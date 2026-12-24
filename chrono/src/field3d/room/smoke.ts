@@ -170,7 +170,7 @@ export function buildOpenFires(clutter: readonly Scatter[], _street: THREE.Objec
   });
   const flames = new THREE.Mesh(cards, flame);
   flames.name = 'Пламя костров'; flames.frustumCulled = false; flames.renderOrder = 5;
-  /* the pool: a disc a finger over the ground, added to what lies under it, gone by day */
+  /* the pool: a disc a finger over the ground, added to what lies under it, gone by day; the ash and the charred earth under the fire give little of it back */
   const disc = new THREE.InstancedBufferGeometry(), flat = new THREE.CircleGeometry(REACH, 28).rotateX(-Math.PI / 2);
   disc.setAttribute('position', flat.getAttribute('position')); disc.setIndex(flat.getIndex());
   disc.setAttribute('aRoot', new THREE.InstancedBufferAttribute(new Float32Array(fires.flatMap((f) => [f.x, f.y + 0.05, f.z])), 3));
@@ -185,7 +185,7 @@ export function buildOpenFires(clutter: readonly Scatter[], _street: THREE.Objec
     fragmentShader: /* glsl */ `
       uniform float uNight; varying vec2 vAt; varying float vBeat, vFar;
       void main(){ float r = length(vAt); if (r > 1.) discard;
-        gl_FragColor = vec4(vec3(1., .42, .12) * uNight * vBeat * vFar * .5 * (1. - r) * (1. - r) / (1. + 9. * r * r), 1.); }`,
+        gl_FragColor = vec4(vec3(1., .42, .12) * uNight * vBeat * vFar * .5 * mix(.03, 1., smoothstep(.09, .16, r)) * (1. - r) * (1. - r) / (1. + 9. * r * r), 1.); }`,
   });
   const pools = new THREE.Mesh(disc, pool);
   pools.name = 'Свет костров'; pools.frustumCulled = false; pools.renderOrder = 1;

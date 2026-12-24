@@ -503,7 +503,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
          hint or the bar would read as a stain on the words, so it waits until the thing comes out from under them */
       if (shieldAge-- <= 0) {
         const o = marks.getBoundingClientRect();
-        shields = [head, quest, coach, bar].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0)
+        shields = [head, quest, coach, bar, sheet].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0)
           .map((r) => ({ l: r.left - o.left - 8, t: r.top - o.top - 8, r: r.right - o.left + 8, b: r.bottom - o.top + 8 }));
         shieldAge = 15;
       }

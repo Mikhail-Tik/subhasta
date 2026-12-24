@@ -15,14 +15,14 @@ import type { Dress, Figure, Holds, Pose, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
 import { drawnAs, gaitAt, habit, LEG } from './gait';
 import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
-import { createGreetings } from './greetings';
+import { createGreetings, TO_CAP } from './greetings';
 import { regards } from './regard';
 import { buildShade } from './shade';
 import { busy } from './acts';
 import { handThing, propOf } from './handthings';
-import { BONES, BONES_GLSL, bonesOf, CURL, GROUND, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
+import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { armOf, atDetail, band, bowler, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, wraps } from './figure';
+import { armOf, atDetail, band, bowler, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -34,7 +34,7 @@ const ROOT = 0, HEAD = 1, ARM_L = 2, FORE_L = 3, ARM_R = 4, FORE_R = 5, THIGH_L 
 export const MAX_FIGURES = MAX_PEOPLE;
 export const POSES: Record<Pose, number> = { stand: 0, walk: 1, talk: 2, work: 3, read: 4, sit: 5, carry: 6, pray: 7, row: 8, write: 9 };
 
-type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band'
+export type Hat = 'none' | 'wig' | 'tricorne' | 'tophat' | 'cap' | 'peakcap' | 'papakha' | 'helmet' | 'bonnet' | 'kerchief' | 'hood' | 'bescozyrka' | 'band'
   | 'furcap' | 'skufia' | 'bicorne' | 'kiver' | 'bearskin'
   /* 2.12: the cloth cap of the militia of 1812 with its brass cross in front */
   | 'militiacap'
@@ -231,6 +231,8 @@ export const WOMEN: ReadonlySet<Dress> = new Set<Dress>(['roman-stola', 'gown-19
 /* ———— 2.19: what is worn over a dress in the cold ———— */
 const COAT_COLOR: Record<NonNullable<Wears['coat']>, number> = { overcoat: 0x2b2a2c, poddyovka: 0x23252c, tulup: 0x8c6b48, shuba: 0x2c2422, salop: 0x3a3036 };
 const HATS: Record<NonNullable<Wears['hat']>, Hat> = { bare: 'none', cap: 'cap', peakcap: 'peakcap', lamb: 'lamb', furcap: 'furcap', bowler: 'bowler', tophat: 'tophat', shawl: 'bigshawl', kerchief: 'kerchief', forage: 'forage' };
+/** the hat a figure has on, the one put on over its dress included */
+export const hatWorn = (f: Pick<Figure, 'dress' | 'wears'>): Hat => (f.wears?.hat ? HATS[f.wears.hat] : DRESSES[f.dress].hat);
 /** what a soldier off duty has laid by */
 const KIT: ReadonlySet<string> = new Set(['musket', 'spear', 'knapsack', 'crossbelts', 'pouchbelt', 'roll']);
 /** A dress with a coat over it: the coat's skirt, sleeves and colour take the place of the dress's own; the trousers and the boots stay. */
@@ -743,7 +745,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   else if (!like && d.beard) beardOf(face, (fig.dress === 'frockcoat-19c' || fig.dress === 'worker-19c' ? 0.012 : 0.045) * (0.55 + 0.9 * h(fig, 18)), seed, beardStyleOf(fig), tashOf(fig)).forEach((g) => on(g, hair));
   else if (!like && has('moustache')) on(moustacheOf(face, 0.9 + 0.25 * habit(fig.id, 41), seed, tashOf(fig)), hair);
   now = d.hat === 'papakha' || d.hat === 'bearskin' || d.hat === 'furcap' ? STUFF.fur : d.hat === 'wig' ? STUFF.hair : d.hat === 'helmet' ? STUFF.metal : null;
-  const hat = (g: THREE.BufferGeometry, c: number) => add(g, c, HEAD);
+  const hat = (g: THREE.BufferGeometry, c: number) => { g.userData.hat = true; add(g, c, HEAD); };
   const cap = like?.wear?.cap && !(like.wear.cap.except ?? []).includes(fig.space) ? like.wear.cap : null;
   switch (cap ? 'forage' : d.hat) {
     case 'forage': {
@@ -834,15 +836,11 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
       break;
     }
     case 'militiacap': {
-      /* the militia's cap of grey cloth (Viskovatov, part 18, plates 2527–2528), a little wider at its flat top, the brass cross in
-         front with its arms widening at their ends */
-      const y0 = headY + 0.02;
-      hat(new THREE.CylinderGeometry(0.11 * s, 0.104 * s, 0.112 * s, 18).scale(1, 1, 1.05).translate(0, (y0 + 0.056) * s, 0.006 * s), outer);
-      hat(new THREE.CylinderGeometry(0.112 * s, 0.112 * s, 0.012 * s, 18).scale(1, 1, 1.05).translate(0, (y0 + 0.11) * s, 0.006 * s), new THREE.Color(outer).multiplyScalar(0.82).getHex());
-      hat(new THREE.TorusGeometry(0.106 * s, 0.006 * s, 5, 20).rotateX(Math.PI / 2).scale(1, 1, 1.05).translate(0, (y0 + 0.008) * s, 0.006 * s), new THREE.Color(outer).multiplyScalar(0.7).getHex());
-      const fz = (-0.109 - 0.004) * s;
-      hat(new THREE.BoxGeometry(0.012 * s, 0.066 * s, 0.004 * s).translate(0, (y0 + 0.06) * s, fz), BRASS);
-      hat(new THREE.BoxGeometry(0.05 * s, 0.012 * s, 0.004 * s).translate(0, (y0 + 0.071) * s, fz), BRASS);
+      /* the militia's tall cap of grey cloth (Viskovatov, part 18, plates 2527–2528), the brass cross high in front, its arms widening at their ends */
+      const y0 = headY + 0.028, h = 0.138, fz = -0.121;
+      hat(of(STUFF.wool, put(clothCap(h, seed).translate(0, y0, 0))), outer);
+      for (const [w, t, x, y] of [[0.011, 0.052, 0, 0.074], [0.044, 0.011, 0, 0.094], [0.019, 0.006, 0, 0.071], [0.019, 0.006, 0, 0.123], [0.006, 0.019, -0.021, 0.09], [0.006, 0.019, 0.021, 0.09]] as const)
+        hat(put(new THREE.BoxGeometry(w, t, 0.004).rotateX(0.02).translate(x, y0 + y + t / 2, fz)), BRASS);
       break;
     }
     case 'bearskin': {
@@ -866,14 +864,14 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   let o = 0, e = 0;
   for (const p of pieces) {
     const g = p.g, tint = g.getAttribute('tint') as THREE.BufferAttribute | undefined, at = g.getAttribute('position') as THREE.BufferAttribute, n = at.count;
-    const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
+    const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, worn = !!g.userData.hat, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
     c.set(p.color);
     for (let i = 0, k = 3 * o; i < n; i++, k += 3) {
       const y = at.getY(i) / s, [code, w, z] = skinOf(p.bone, at.getX(i) / s, y, p.on);
       into.color[k] = tint ? c.r * tint.getX(i) : c.r; into.color[k + 1] = tint ? c.g * tint.getY(i) : c.g; into.color[k + 2] = tint ? c.b * tint.getZ(i) : c.b;
       if (bigger && p.bone === HEAD && !p.on) { const g0 = grown(y); at.setXYZ(i, at.getX(i) * g0, (NECK_TOP + (y - NECK_TOP) * g0) * s, at.getZ(i) * g0); }
-      into.aSkin[k] = lid ? skinCode(2, 0, KIND.lid) : slot ? code + 256 * KIND.prop : code + 256 * kind;
-      into.aSkin[k + 1] = lid || slot ? 0 : w; into.aSkin[k + 2] = lid && bigger ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger)) * s : lid || slot || z + off;
+      into.aSkin[k] = worn ? skinCode(2, 0, KIND.hat) : lid ? skinCode(2, 0, KIND.lid) : slot ? code + 256 * KIND.prop : code + 256 * kind;
+      into.aSkin[k + 1] = lid || slot || worn ? 0 : w; into.aSkin[k + 2] = lid && bigger ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger)) * s : lid || slot || z + off;
       into.aBone[o + i] = p.on ? p.bone : boneOfPoint(p.bone, y);
       into.aStuff[k] = p.stuff; into.aStuff[k + 1] = p.fold; into.aStuff[k + 2] = s;
     }
@@ -943,7 +941,9 @@ vec3 deform(vec3 p, out vec4 turnQ){
   int f = int(aFig + .5);
   vec4 place = uPlace[f], mv = uMove[f], own = boneAt(f, ${3 * BONES}), sat = boneAt(f, ${3 * BONES + 1});
   if (mv.w < .5) { turnQ = vec4(0., 0., 0., 1.); return vec3(place.x, -place.w, place.y); }
-  p = clothed(p, f, aSkin, own.y, own, sat, turnQ);
+  /* a hat in the hand that took it off (H-20) */
+  if (sat.w > 0. && (int(aSkin.x + .5) >> 8) == ${KIND.hat}) { turnQ = boneAt(f, ${3 * BONES + 2}); p = boneAt(f, ${3 * BONES + 3}).xyz + qTurn(turnQ, p); }
+  else p = clothed(p, f, aSkin, own.y, own, sat, turnQ);
   vec4 h = vec4(0., sin(place.z * .5), 0., cos(place.z * .5));
   turnQ = qMul(h, turnQ);
   return qTurn(h, vec3(p.x, p.y - place.w, p.z)) + vec3(place.x, 0., place.y);
@@ -1041,7 +1041,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   mesh.add(shade.spots);
   mesh.renderOrder = -4;
   mesh.onBeforeRender = (renderer, scene) => shade.cast(renderer, scene);
-  const greet = createGreetings(o.year ?? 0);
+  const greet = createGreetings(o.year ?? 0, o.scene), grips = list.map((_, i) => gripOf(TO_CAP.right!, tall[i]!, wide[i]!));
   return {
     mesh,
     update(t, space, visibleSpaces) {
@@ -1055,12 +1055,15 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         const knee = kneels(f), low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row', down = low ? (f.pose === 'row' ? THWART : SEAT) * s : 0;
         const now = at(i, t), held = stanceOf(f, people[i]!, { t, gait: p, look: regard(i, t), me }, arms[i], sits[i], now);
         /* F-35: the hand that answers the viewer, over whatever the hands were doing (greetings.ts) */
-        const greets = p.walking > 0.5 ? null : greet(f, t); if (greets) held.over.push(greets);
+        const greets = p.walking > 0.5 ? null : greet(f, t); if (greets) held.over.push(...greets.over);
         let st = held.stance;
         for (const { gesture: g, k } of held.over) if (g.body) st = leaning(st, { ...st, ...Object.fromEntries(Object.entries(g.body).map(([key, v]) => [key, st[key as 'lean'] + v])) }, k);
         const seat: Seat | undefined = knee ? { down: KNEEL * s, feet: [0, 0], apart: 0.05, kneel: true } : low ? { down, feet: [knees[i]![0], knees[i]![1]], apart: knees[i]![2] } : undefined, b = bonesOf(st, p, s, wide[i]!, seat);
         for (const { gesture: g, k } of held.over) { if (g.left) led(b, -1, g.left, k, s, wide[i]!, st.shrug); if (g.right) led(b, 1, g.right, k, s, wide[i]!, st.shrug); }
         layOut(b, rows, row);
+        const off = greets?.off ?? 0;
+        if (off > 0) { const h = hatOf(b, grips[i]!, s, off); rows.set(h.q, own + 8); rows.set(h.t, own + 12); }
+        rows[own + 7] = off;
         /* the lids fall for a moment every few seconds, sometimes twice */
         const c = t * (0.9 + 0.2 * own01(me + 0.3)) + me, r = ((c / (3.1 + 1.7 * own01(me + 0.9))) % 1) * 4, twice = own01(me + Math.floor(c / 9)) >= 0.6 ? 1 - Math.abs(r - 0.27) / 0.06 : 0;
         rows[own] = ease(Math.max(1 - Math.abs(r - 0.07) / 0.06, twice), 0, 0.6); rows[own + 4] = down; rows[own + 5] = now ? now.n + 1 : 0; rows[own + 6] = now ? ease(now.k, 0.45, 0.85) : 0;

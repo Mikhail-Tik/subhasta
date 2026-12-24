@@ -153,7 +153,7 @@ const fabric: FabricPart[] = [
 
   /* St Sophia in the Detinets, seen across the river: the body and five drums with their helmets */
   { kind: 'box', at: [-500, 0, -433], size: [30, 20, 32], turn: -90, material: 'plaster', tint: 0xeeeae0,
-    dress: { style: 'rus-stone', floors: 2, bays: 5, roof: 'hip', roofMaterial: 'shingle' } },
+    dress: { style: 'rus-early', bays: 5, roofMaterial: 'roof' } },
   { kind: 'cylinder', at: [-502, 20, -433], size: [8, 8, 8], material: 'plaster', tint: 0xeeeae0 },
   { kind: 'dome', at: [-502, 28, -433], size: [8.8, 7, 8.8], material: 'roof' },
   ...[[-509, -441], [-495, -441], [-509, -425], [-495, -425]].flatMap(([x, z]): FabricPart[] => [

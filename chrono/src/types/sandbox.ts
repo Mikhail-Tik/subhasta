@@ -38,7 +38,8 @@
    (24 Dec 2026, under the same leave): a song of the scene (`song`: who begins, who joins, where each voice is heard from, the notes it is
    sung from) and old recordings (`recordings`: heard only when asked for, each with its place, year and rights);
    a stall's trade and roof, a tent's cut (`Clutter`, H-13); additive. Schema 2.22 (24 Dec 2026, H-8): a person or a thing out
-   of a book says so (`fiction`: the book), and its card opens with it; leather boots under another dress (`Wears.feet`); additive. Schema 2.23 (24 Dec 2026, R-16; the
+   of a book says so (`fiction`: the book), and its card opens with it; leather boots under another dress (`Wears.feet`); a dim, smoky room
+   (`RoomSpace.gloom`), its soiled walls (`FabricPart.soiled`); a stone church of old Rus (`dress.style: 'rus-early'`); additive. Schema 2.23 (24 Dec 2026, R-16; the
    author gave schema decisions of this kind over on 23 Dec): the furniture of a town house of 1900–1918 and a fence of upright boards
    (`Clutter`, field3d/room/furniture.ts), four quiet wallpapers (`Material`); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
@@ -99,6 +100,9 @@ export interface RoomSpace {
     /** the lamps' tones by the state of a thing (a stage's coloured light): the colour and the level for each of its states */
     tones?: { item: Id; list: { color: number; level: number }[] };
   };
+  /** 2.22: a dim and smoky room (a cellar): how much of the daylight it keeps (0..1; its lamps burn by day for the rest), the colour of the smoke that
+   *  hangs in it and how far one sees through it, metres */
+  gloom?: { light: number; smoke: number; reach: number };
   /** doors to other spaces: where one stands to pass, and which space it opens */
   doors: { to: Id; at: [number, number]; label: string }[];
 }
@@ -302,6 +306,8 @@ export interface FabricPart {
   dress?: Dressing;
   /** 2.6: a colour the surface is washed with, hex (a yellow ochre façade, a red-painted wall); default the material's own */
   tint?: number;
+  /** 2.22: a box long lived with (0..1): smoke settled towards its top, damp and grease in patches, drips; never one flat colour */
+  soiled?: number;
   /** 2.6: a column's or a colonnade's order */
   order?: Order;
   /** 2.6: columns of a colonnade, arches of an arcade, steps of a stair */

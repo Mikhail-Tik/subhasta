@@ -704,6 +704,16 @@ export function lambCap(h: number, seed: number): THREE.BufferGeometry {
     return [c * (0.094 * r + w), y - 0.01 * Math.max(0, -s) * (v < 0.7 ? 1 - v / 0.7 : 0), 0.004 + s * (0.112 * r + w)];
   }, (u, v) => 0.82 + 0.22 * Math.abs(Math.sin(u * 61 + v * 37 + seed)));
 }
+/** The tall cap of grey cloth of the Moscow militia (Viskovatov, part 18, plates 2527 and 2528): upright, as high as the face from brow to chin, hardly wider
+ *  at the top; cloth without a stiffener, so its edge is round, its sides give a little and its top sinks. Its foot is at the brow. */
+export function clothCap(h: number, seed: number): THREE.BufferGeometry {
+  return surface(30, 15, (u, v) => {
+    const [c, s] = round(u), wall = Math.min(1, v / 0.68), a = Math.max(0, (v - 0.68) / 0.32), edge = Math.min(1, a / 0.45), lid = Math.max(0, (a - 0.45) / 0.55);
+    const give = 0.0032 * Math.sin(u * TAU * 2 + seed) * Math.sin(wall * 5 + seed * 1.7) + 0.0022 * Math.sin(wall * 11 + u * TAU * 3 + seed);
+    const r = 1 + 0.07 * wall - 0.13 * (1 - Math.cos(edge * Math.PI / 2)) - 0.93 * lid, y = wall * (h - 0.014) + 0.014 * Math.sin(edge * Math.PI / 2) - 0.007 * lid + 0.005 * c * wall;
+    return [c * (0.1 * r + give * (1 - lid)), y - 0.012 * Math.max(0, -s) * (1 - wall), 0.004 + s * (0.117 * r + give * (1 - lid))];
+  }, (u, v) => 0.86 + 0.1 * Math.sin(u * 83 + v * 47 + seed) + (v < 0.06 ? -0.16 : 0));
+}
 export function bowler(): THREE.BufferGeometry[] {
   const crown = surface(26, 9, (u, v) => { const [c, s] = round(u), a = clamp01((v - 0.25) / 0.75) * Math.PI / 2, r = v < 0.25 ? 1 : Math.cos(a) ** 0.62 + 0.002, y = v < 0.25 ? v * 0.16 : 0.04 + 0.085 * Math.sin(a); return [c * 0.096 * r, y, 0.004 + s * 0.114 * r]; });
   const brim = surface(30, 5, (u, v) => { const [c, s] = round(u), k = v <= 0.5 ? v * 2 : 2 - v * 2, out = 0.045 * k; return [c * (0.093 + out), 0.002 + 0.02 * k * k * Math.abs(c) - 0.006 * k * Math.abs(s) + (v > 0.5 ? -0.004 : 0.004), 0.004 + s * (0.11 + out)]; });

@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { horseGeometry, horseMaterial } from './horse';
 import type { Clutter, Goods, Material, Road, RoomSpace, Scatter, StallRoof, TentCut } from '../../types/sandbox';
 import { Kit } from './props';
+import { hearth } from './hearth';
 import { MATERIALS, boxUv } from './fabric';
 import { TILE, RELIEF } from './textures';
 import { requestSurface, texturesOf } from './surfaces';
@@ -496,13 +497,7 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
     /* 2.11: a bivouac fire on the ground: a ring of earth and ash, logs laid like a star with their ends in the fire, the embers
        glowing among them. Its flames and the pool of its light are drawn by buildOpenFires (smoke.ts), one draw for all fires */
     const k = new Kit();
-    k.put(new THREE.CircleGeometry(0.85, 18).rotateX(-H), 0x2a2420, [0, 0.012, 0]);
-    k.put(new THREE.CircleGeometry(0.42, 14).rotateX(-H), 0x5a3a26, [0, 0.016, 0]);
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * TAU + 0.3, r0 = 0.12, r1 = 0.78 + 0.12 * hash(i + 3);
-      k.stick([Math.cos(a) * r1, 0.07, Math.sin(a) * r1], [Math.cos(a) * r0, 0.17, Math.sin(a) * r0], 0.055, 0.045, i % 2 ? 0x5a3e26 : 0x3e2c1e, 6);
-    }
-    for (let i = 0; i < 7; i++) k.ball(0.07 + 0.03 * hash(i), 0xc2401a, [Math.cos(i * 2.4) * 0.16, 0.06, Math.sin(i * 2.4) * 0.16], 0.6, 1);
+    hearth(k);
     return k.done();
   },
   shalash() {

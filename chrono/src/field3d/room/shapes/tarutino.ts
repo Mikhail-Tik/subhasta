@@ -44,10 +44,11 @@
 
 import * as THREE from 'three';
 import { Kit } from '../props';
+import { hearth } from '../hearth';
 import type { Shape, Feel } from '../props';
 
 const PAPER = 0xebe2c8, INK = 0x2e2a24, RED = 0xa8302a, WAX = 0x9a1f1a, RIVER = 0x6a8494, WOOD_WASH = 0xb4b896;
-const POLE = 0x6a5238, IRON = 0x2a2826, SOOT = 0x1c1a18, LOG = 0x5a3e26, EMBER = 0xc2401a, FLAME = 0xffa040, KASHA = 0xc9b48a;
+const POLE = 0x6a5238, IRON = 0x2a2826, SOOT = 0x1c1a18, FLAME = 0xffa040, KASHA = 0xc9b48a;
 const LEATHER = 0x3a2618, WOOD = 0x7a5232, BRASS = 0xc2a052, STEEL = 0x9a9ea2, FLEECE = 0xe4d8bc, HIDE = 0xa07850, CLOTH = 0x7d786a;
 const RIND = 0x3e6a2e, RIND_DARK = 0x1f3a1a, FLESH = 0xd23a3a, PIP = 0x1a1410, GRAPE = 0x4a2a4a, GRAPE_BLOOM = 0x6a4a6e, STALK = 0x5a4a2a;
 const PINE = 0xb08a3a, PINE_DARK = 0x7a5a22, LEAF = 0x4a7a3a, PLANK = 0x8a6a45;
@@ -76,11 +77,7 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
   /** a bivouac fire under a kettle on a tripod; (1) alight */
   'tar-campfire': (s) => {
     const k = new Kit(), g = s ? 1 : 0;
-    k.put(new THREE.CircleGeometry(0.62, 18).rotateX(-Math.PI / 2), 0x2a2420, [0, 0.006, 0]);
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2 + 0.2, r1 = 0.55 + 0.08 * Math.sin(i * 3.1);
-      k.stick([Math.cos(a) * r1, 0.05, Math.sin(a) * r1], [Math.cos(a) * 0.08, 0.13, Math.sin(a) * 0.08], 0.042, 0.034, i % 2 ? LOG : 0x3e2c1e, 6);
-    }
+    hearth(k, !!s);
     /* the tripod of three poles bound at the top, the chain, the kettle */
     const top: [number, number, number] = [0, 1.45, 0];
     for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2 + 0.5; k.stick([Math.cos(a) * 0.78, 0, Math.sin(a) * 0.78], [top[0] + Math.cos(a) * 0.03, top[1] + 0.1, top[2] + Math.sin(a) * 0.03], 0.024, 0.02, POLE, 5); }
@@ -91,7 +88,6 @@ export const SHAPES_TARUTINO: Record<string, Shape> = {
     k.lathe([[0, 0], [0.12, 0.01], [0.19, 0.07], [0.2, 0.2], [0.19, 0.27], [0.2, 0.28]], SOOT, [0, 0.5, 0], 0, 20);
     k.put(new THREE.CircleGeometry(0.185, 18).rotateX(-Math.PI / 2), s ? KASHA : SOOT, [0, 0.765, 0]);
     if (s) {
-      for (let i = 0; i < 9; i++) k.ball(0.05 + 0.02 * ((i * 7) % 3), EMBER, [Math.cos(i * 2.4) * 0.14, 0.05, Math.sin(i * 2.4) * 0.14], 0.6, g);
       k.lathe([[0, 0], [0.2, 0.04], [0.19, 0.15], [0.12, 0.3], [0.05, 0.42], [0, 0.48]], FLAME, [0, 0.07, 0], g, 9);
       k.lathe([[0, 0], [0.1, 0.04], [0.09, 0.14], [0.05, 0.28], [0, 0.36]], 0xffe08a, [0.05, 0.08, -0.03], g, 7);
       k.lathe([[0, 0], [0.09, 0.03], [0.08, 0.12], [0.03, 0.24], [0, 0.3]], FLAME, [-0.1, 0.07, 0.06], g, 7);
