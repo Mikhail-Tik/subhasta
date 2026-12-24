@@ -30,6 +30,26 @@
   "note": "Постраничная копия Internet Archive (файлы B-001-052-469-06-photo); страница — по колонтитулу печатного листа, лист копии — в check. В голоса идут только документы раздела II, напечатанные по подлинникам с архивным шифром под каждым; очерк Алексеева (раздел I) — научная литература и в голоса не идёт. Так же устроена запись vetoshnikov-1940-pril (группа H)."
  },
  {
+  "id": "annalen-17-1-1905",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Annalen der Physik (Лейпциг)",
+  "title": "Annalen der Physik. 4. Folge, Bd. 17. Hrsg. von P. Drude. Leipzig: J. A. Barth, 1905 (выпуск с с. 132–148: A. Einstein, «Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt»)",
+  "year": 1905,
+  "url": "https://archive.org/details/sim_annalen-der-physik_1905_17_1",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Журнал эпохи — как газета, в роде «документ»."
+ },
+ {
+  "id": "annalen-17-5-1905",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Annalen der Physik (Лейпциг)",
+  "title": "Annalen der Physik. 4. Folge, Bd. 17. Hrsg. von P. Drude. Leipzig: J. A. Barth, 1905 (выпуск с с. 891–921: A. Einstein, «Zur Elektrodynamik bewegter Körper»)",
+  "year": 1905,
+  "url": "https://archive.org/details/sim_annalen-der-physik_1905_17_5",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Журнал эпохи — как газета, в роде «документ»."
+ },
+ {
   "id": "baedeker-russia-1914",
   "sourceType": "archival_doc",
   "authorOrInstitution": "K. Baedeker",
@@ -48,6 +68,16 @@
   "url": "https://archive.org/details/russianroadtochi00bateuoft",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check."
+ },
+ {
+  "id": "beesley-1912",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Л. Бисли (Lawrence Beesley)",
+  "title": "The Loss of the SS. Titanic: Its Story and Its Lessons. Boston; New York: Houghton Mifflin, 1912",
+  "year": 1912,
+  "url": "https://archive.org/details/lossofsstitanici00bees_1",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии не совпадают с листами текста (вклейки): с. 115 — изображение n138."
  },
  {
   "id": "bloc-trial-1938",
@@ -118,6 +148,16 @@
   "url": "https://archive.org/details/mymissiontorussi02buch",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), где его нет — лист копии. Изображение листа в этой копии сдвинуто на один: текстовый лист N — картинка n(N−1)."
+ },
+ {
+  "id": "bunin-pss-5-1915",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "И. А. Бунин",
+  "title": "Полное собрание сочинений. Т. 5 [–6]. Петроград: Т-во А. Ф. Маркс, 1915 (приложение к журналу «Нива» на 1915 г.): «Деревня»",
+  "year": 1915,
+  "url": "https://archive.org/details/polnoesobranies5v6buni",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN сдвинуты на 1 к листам текста (с. 67 — изображение n70). Орфография в выдержке осовременена."
  },
  {
   "id": "bykov-1926",
@@ -240,6 +280,36 @@
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), где его нет — лист копии. Автор руководил расследованием с января 1919 г.; приводит протоколы Наметкина и Соколова."
  },
  {
+  "id": "erzberger-1920",
+  "sourceType": "memoir",
+  "authorOrInstitution": "М. Эрцбергер (Matthias Erzberger)",
+  "title": "Erlebnisse im Weltkrieg. Stuttgart; Berlin: Deutsche Verlags-Anstalt, 1920",
+  "year": 1920,
+  "url": "https://archive.org/details/erlebnisseimwelt00erzbuoft",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Шрифт — фрактура; в выдержке «ſ» передано как «s». page_numbers.json занижает страницу на 1."
+ },
+ {
+  "id": "evening-star-1918-01-08",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Evening Star (Вашингтон)",
+  "title": "Evening Star (Washington, D.C.), 8 January 1918, p. 1: «President Defines to Congress Program of Peace…» — полный текст обращения к Конгрессу",
+  "year": 1918,
+  "url": "https://www.loc.gov/resource/sn83045462/1918-01-08/ed-1/?sp=1",
+  "host": "facsimile",
+  "note": "Полоса Chronicling America (Библиотека Конгресса США); выдержка сверена по изображению полосы (фрагмент IIIF)."
+ },
+ {
+  "id": "evening-star-1918-01-09",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Evening Star (Вашингтон)",
+  "title": "Evening Star (Washington, D.C.), 9 January 1918, p. 5: отчёт о проповедях Билли Сандея в Табернакле",
+  "year": 1918,
+  "url": "https://www.loc.gov/resource/sn83045462/1918-01-09/ed-1/?sp=5",
+  "host": "facsimile",
+  "note": "Полоса Chronicling America (Библиотека Конгресса США); выдержка сверена по изображению полосы (фрагмент IIIF)."
+ },
+ {
   "id": "factory-inspectors-1868",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Inspectors of Factories (Home Department)",
@@ -280,6 +350,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Телеграммы наместника Е. И. Алексеева царю и ответные высочайшие телеграммы."
  },
  {
+  "id": "foch-memoirs-1931",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ф. Фош; англ. пер. Т. Бентли Мотт",
+  "title": "The Memoirs of Marshal Foch. London: William Heinemann, 1931",
+  "year": 1931,
+  "url": "https://archive.org/details/dli.ministry.17022",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive (Digital Library of India); страница — по колонтитулу, лист копии — в check."
+ },
+ {
   "id": "gapon-1918",
   "sourceType": "memoir",
   "authorOrInstitution": "Г. А. Гапон (предисловие издателя)",
@@ -298,6 +378,16 @@
   "url": "https://archive.org/details/1949-20253160805",
   "host": "facsimile",
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Путевой дневник 1898 г. (первое издание — 1899); даты записей — по старому стилю. Вступительная статья и примечания издания 1949 г. в голоса не идут."
+ },
+ {
+  "id": "gb-palestine-jews-1918",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Английская сионистская федерация (сборник документов и речей)",
+  "title": "Great Britain, Palestine and the Jews: Jewry's Celebration of Its National Charter. New York: George H. Doran, 1918",
+  "year": 1918,
+  "url": "https://archive.org/details/greatbritainpale00unse",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN отстают от листов текста на 1 (с. 39 — изображение n42; письмо Бальфура — ненумерованная страница, изображение n13)."
  },
  {
   "id": "genkina-1969",
@@ -330,6 +420,26 @@
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), сверены по изображению листа. Дневник напечатан, по словам автора, «без малейших современных поправок» (с. 4). Даты записей — старый стиль; дореформенная орфография в выдержках осовременена, слова не менялись."
  },
  {
+  "id": "gorky-na-dne-1903",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "М. Горький",
+  "title": "На дне: картины. Четыре акта. Изд. 8-е, 38-я тысяча. С.-Петербург: Знание, 1903",
+  "year": 1903,
+  "url": "https://archive.org/details/nadne6",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Орфография в выдержке осовременена (ѣ, ъ, і)."
+ },
+ {
+  "id": "gorky-nesvoevr-1918",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "М. Горький",
+  "title": "Несвоевременные мысли: заметки о революции и культуре. Петроград: Культура и свобода, [1918]",
+  "year": 1918,
+  "url": "https://archive.org/details/nesvoevremennye_mysli_original",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Статьи в книге не датированы. Орфография в выдержке осовременена."
+ },
+ {
   "id": "guide-siberian-1900",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Министерство путей сообщения (ред. А. И. Дмитриев-Мамонов, А. Ф. Здзярский)",
@@ -350,6 +460,26 @@
   "note": "Очерк современницы, составленный в 1905 г. по свидетельствам участников; отметка S. Страницы по колонтитулу, с. 61 сверена по изображению n66."
  },
  {
+  "id": "hardy-satires-1914",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Т. Гарди (Thomas Hardy)",
+  "title": "Satires of Circumstance, Lyrics and Reveries, with Miscellaneous Pieces. London: Macmillan, 1914",
+  "year": 1914,
+  "url": "https://archive.org/details/satiresofcircums00harduoft",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. page_numbers.json занижает страницу на 1."
+ },
+ {
+  "id": "house-papers-3-1928",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Э. М. Хаус (Edward M. House); ред. Ч. Сеймур",
+  "title": "The Intimate Papers of Colonel House. [Vol. III:] Into the World War. Boston; New York: Houghton Mifflin, 1928",
+  "year": 1928,
+  "url": "https://archive.org/details/intimatepapersof007804mbp",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. page_numbers.json занижает страницу на 1. Дневник Хауса цитируется в книге дословно."
+ },
+ {
   "id": "izgoev-1912",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. С. Изгоев",
@@ -368,6 +498,16 @@
   "url": "https://archive.org/details/frederickengelsh00kaut",
   "host": "facsimile",
   "note": "Очерк Каутского 1887 г. с вступлением 1895 г. о смерти Энгельса; отметка S. Вступление без печатных номеров — по листу копии."
+ },
+ {
+  "id": "kinkodo-war-3-1905",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Kinkodo (Токио); официальный рапорт адмирала Х. Того",
+  "title": "The Russo-Japanese War Fully Illustrated. Vol. 3. Tokyo: Kinkodo, 1905 — «Detailed official report of the battle of the Japan Sea» (с. 1233–1250)",
+  "year": 1905,
+  "url": "https://archive.org/details/cu31924071165645",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Рапорт Того напечатан в английском переводе японского издателя."
  },
  {
   "id": "kokovtsov-1933-t1",
@@ -600,6 +740,16 @@
   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, где его нет — лист копии (номер изображения page/nN). Научная биография: отметка S."
  },
  {
+  "id": "moszkowski-1921",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. Мошковский (Alexander Moszkowski)",
+  "title": "Einstein the Searcher: His Work Explained from Dialogues with Einstein. London: Methuen, 1921",
+  "year": 1921,
+  "url": "https://archive.org/details/einsteinsearcher00mosz",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Книга записанных бесед с Эйнштейном. Изображения page/nN опережают страницу на 1 (с. 229 — изображение n246)."
+ },
+ {
   "id": "nashe-1926",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Валютное управление Народного комиссариата финансов СССР",
@@ -638,6 +788,16 @@
   "url": "https://archive.org/details/truthaboutportar00nozh",
   "host": "facsimile",
   "note": "Военный корреспондент, всю осаду бывший в крепости; книга резко обличительная. Даты — по новому стилю (хроника на л. 28). Страницы по колонтитулу; с. 214 сверена по изображению n281. Перевод на русский — редакции."
+ },
+ {
+  "id": "nytribune-1918-11-12",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "New-York Tribune",
+  "title": "New-York Tribune, 12 November 1918, p. 1: «Text of the Armistice» (условия, оглашённые президентом Вильсоном в Конгрессе 11 ноября)",
+  "year": 1918,
+  "url": "https://www.loc.gov/resource/sn83030214/1918-11-12/ed-1/?sp=1",
+  "host": "facsimile",
+  "note": "Полоса Chronicling America (Библиотека Конгресса США); выдержка сверена по изображению полосы (фрагмент IIIF)."
  },
  {
   "id": "otrechenie-1927",
@@ -870,6 +1030,16 @@
   "note": "Постраничная копия Internet Archive; страницы — по колонтитулу (page_numbers.json), где его нет — лист копии."
  },
  {
+  "id": "titanic-inquiry-1912",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Британский суд по расследованию гибели «Титаника» (комиссар лорд Мерси)",
+  "title": "Loss of the Steamship «Titanic»: Report of a Formal Investigation into the Circumstances Attending the Foundering on April 15, 1912, of the British Steamship «Titanic»… as Conducted by the British Government. Presented by Mr. Smith of Michigan, August 20, 1912. Washington: Government Printing Office, 1912",
+  "year": 1912,
+  "url": "https://archive.org/details/losssteamshipti00titgoog",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. page_numbers.json этой копии занижает страницу на 1."
+ },
+ {
   "id": "trotsky-1905-1922",
   "sourceType": "memoir",
   "authorOrInstitution": "Л. Д. Троцкий",
@@ -988,6 +1158,16 @@
   "url": "https://archive.org/details/vodovozovvvgrafsjuvitteiimperatornik4",
   "host": "facsimile",
   "note": "Очерк историка-современника по мемуарам Витте; отметка S. Страницы — по колонтитулу (page_numbers.json)."
+ },
+ {
+  "id": "weizmann-1949",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Х. Вейцман (Chaim Weizmann)",
+  "title": "Trial and Error: The Autobiography of Chaim Weizmann. New York: Harper & Brothers, 1949",
+  "year": 1949,
+  "url": "https://archive.org/details/in.ernet.dli.2015.75059",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive (Digital Library of India), только текст djvu без постраничного индекса; страница — по колонтитулу изображения (с. 208 — изображение n224)."
  },
  {
   "id": "wilson-14-1918",
