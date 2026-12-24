@@ -1,0 +1,202 @@
+/* field3d/room/heed.ts — the people of a 1:1 scene notice the one who walks among them (task F-34; tests/heed.test.ts).
+
+   The author's word of 24 Dec 2026 to the coordinator's proposal «отклик людей на зрителя: человек оборачивается, когда подходишь,
+   уступает дорогу, отвечает жестом» — «Да». Step 1 is the look: who turns the head, how far, for how long, and who does not.
+
+   How one answers depends on who one is and what one is at:
+     · under arms (a sentry at his post, a rank, a patrol on its beat): the head stays where it is, the eyes go to the side;
+     · at prayer: not at all;
+     · a named person of history, one busy with the hands or a book, one in a talk: looks up for a second or two and goes back;
+     · one who walks by: looks round on the way;
+     · one who sits or stands at leisure: turns the head, the chest after it, some of them bow the head, and after a while
+       they are used to the stranger and only glance now and then.
+   Each has a reach, a wait, a quickness of their own, from the name (gait.ts `habit`) — the same on every visit, and never a
+   crowd turning as one. A viewer in flight is not there for them: what is over the roofs is not a guest.
+
+   All of it is a reconstruction — no source tells how the people of 1812 met a visitor from our day — and the figure's card says
+   so. Gestures of the time (a cap taken off, a hand to the shako) come with their sources in a later step, with the arms.
+
+   The look goes out through regard.ts: `regards()` gives each figure's own look to `heeded()`, and with no viewer the answer is
+   the figure's own look, bit for bit. What a figure remembers of the viewer is half a second of easing (when it noticed, how far
+   its head has come): it follows the scene's clock, so a held scene holds it too. */
+
+import type { Figure } from '../../types/sandbox';
+import type { Regard } from './regard';
+import { angle, habit, placeAt } from './gait';
+
+export type Manner = 'ranks' | 'devout' | 'person' | 'busy' | 'ease' | 'passer' | 'seated' | 'idle';
+
+/** Where the viewer stands: on the plan of the scene (x east, z south, metres), in which space, which spaces are drawn with it,
+ *  and whether they are on their feet (in flight or on the way in no one sees them). */
+export interface Viewer { x: number; z: number; space: string; open: ReadonlySet<string>; afoot: boolean }
+
+/** What the scene knows of a figure that the figure's record does not say by itself. */
+export interface Rules {
+  /** drawn with a musket: at his post or in the ranks when he stands or walks */
+  armed(f: Figure): boolean;
+  /** a person of history with a likeness of their own: at the act the document gives them */
+  named(f: Figure): boolean;
+  /** how far one who sits is let down, metres at 1,7 m of height (people.ts `SEAT`) */
+  seat: number;
+}
+
+/** How a figure answers the viewer, by who it is and what it is at. */
+export function mannerOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>): Manner {
+  if (f.pose === 'pray') return 'devout';
+  if (rules.armed(f) && (f.pose === 'stand' || f.pose === 'walk')) return 'ranks';
+  if (rules.named(f)) return 'person';
+  switch (f.pose) {
+    case 'work': case 'write': case 'read': case 'row': case 'carry': return 'busy';
+    case 'talk': return 'ease';
+    case 'sit': return 'seated';
+    case 'walk': return f.path?.length ? 'passer' : 'idle';
+    default: return 'idle';
+  }
+}
+
+/* by manner: how near the viewer must come (m), how long the first look lasts (s, from–to), how far the neck turns (rad), whether
+   the chest follows, how much of the head's turn is given at all, and what share of such people bow the head */
+const BY: Record<Manner, { reach: number; first: [number, number]; neck: number; chest: number; share: number; nod: number }> = {
+  ranks: { reach: 2.2, first: [0.9, 1.6], neck: 0.2, chest: 0, share: 0.9, nod: 0 },
+  devout: { reach: 0, first: [0, 0], neck: 0, chest: 0, share: 0, nod: 0 },
+  person: { reach: 2.8, first: [1.4, 2.6], neck: 0.9, chest: 0, share: 0.85, nod: 0 },
+  busy: { reach: 2.6, first: [1.2, 2.4], neck: 0.95, chest: 0, share: 0.9, nod: 0 },
+  ease: { reach: 3.0, first: [1.6, 3.0], neck: 1.1, chest: 0.5, share: 1, nod: 0.35 },
+  passer: { reach: 3.4, first: [1.8, 3.2], neck: 1.0, chest: 0, share: 1, nod: 0.45 },
+  seated: { reach: 3.6, first: [5, 9], neck: 1.25, chest: 1, share: 1, nod: 0.7 },
+  idle: { reach: 4.2, first: [6, 11], neck: 1.25, chest: 1, share: 1, nod: 0.7 },
+};
+
+/** A figure's own way of noticing: its manner with the measures that are its alone. */
+export interface Way {
+  manner: Manner;
+  /** the viewer is noticed within this (m); from behind — at a little over half of it, by the steps */
+  reach: number;
+  /** seconds before the head starts to turn, and how long it takes to come round and to go back */
+  wait: number; rise: number; fall: number;
+  /** the first look lasts so long; then a glance of `glance` seconds every `again` */
+  first: number; glance: number; again: number;
+  neck: number; chest: number; share: number;
+  /** bows the head once on noticing */
+  nods: boolean;
+}
+
+export function wayOf(f: Figure, rules: Pick<Rules, 'armed' | 'named'>): Way {
+  const manner = mannerOf(f, rules), b = BY[manner], h = (k: number): number => habit(f.id, k);
+  return {
+    manner, reach: b.reach * (0.8 + 0.4 * h(41)), wait: 0.2 + 1.0 * h(42), rise: 0.45 + 0.5 * h(43), fall: 0.9 + 0.7 * h(44),
+    first: b.first[0] + (b.first[1] - b.first[0]) * h(45), glance: 1.2 + 0.8 * h(46), again: 8 + 6 * h(47),
+    neck: b.neck, chest: b.chest, share: b.share, nods: h(48) < b.nod,
+  };
+}
+
+/** What the card «Кто это» says of the answer: a reconstruction, named as one. */
+export function heedLine(w: Way): string {
+  const how = w.manner === 'ranks' ? 'под ружьём головы не поворачивает, только косится'
+    : w.manner === 'devout' ? 'молится и не оборачивается'
+      : w.manner === 'passer' ? 'оглядывается на ходу'
+        : w.manner === 'seated' || w.manner === 'idle' ? `оборачивается${w.nods ? ' и кивает' : ''}`
+          : `поднимает взгляд${w.nods ? ', кивает' : ''} и возвращается к своему`;
+  return `Отклик на зрителя: ${how} — реконструкция.`;
+}
+
+const clamp = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
+const smooth = (x: number): number => { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); };
+/** one right behind is not seen but heard: at this turn from the heading (rad) the reach shortens */
+const BEHIND = 2, HEARD = 0.55;
+/** once noticed, the viewer is kept in mind a little farther than they were noticed at */
+const KEPT = 1.3;
+/** the eye of one who walks, metres over the floor; nearer than `CLOSE` the direction to the viewer means nothing */
+const EYE = 1.6, CLOSE = 0.3;
+/** the head lifts and drops so far (rad), as in regard.ts; the bow of the head, and when it comes after the look */
+const LIFT = 0.32, BOW = 0.2, BOW_AFTER = 0.35, BOW_LASTS = 0.75;
+
+/** How far a figure attends at `age` seconds after it has noticed (the wait already taken off): 1 through the first look, then a
+ *  glance now and then. */
+export function attending(w: Pick<Way, 'first' | 'glance' | 'again'>, age: number): number {
+  if (age < 0) return 0;
+  if (age < w.first) return 1;
+  return (age - w.first) % w.again > w.again - w.glance ? 1 : 0;
+}
+/** The bow of the head at `age`: down and up once, after the head has come round. Radians, down is negative. */
+export function bowing(w: Pick<Way, 'nods' | 'rise'>, age: number): number {
+  if (!w.nods) return 0;
+  const u = (age - w.rise - BOW_AFTER) / BOW_LASTS;
+  return u > 0 && u < 1 ? -BOW * Math.sin(Math.PI * u) ** 2 : 0;
+}
+
+/** Two looks in one: the figure's own (`own`, with its own share `own.hold`) and the look at the viewer taken at `k` of the
+ *  whole. Exact for the stance that reads it (head = mix(wander, yaw, hold)): the head ends at (1 − k) of where it was by itself
+ *  and k of the way to the viewer. */
+export function blend(own: Regard, to: { yaw: number; pitch: number; chest: number }, k: number): Regard {
+  if (!(k > 0)) return own;
+  const hold = 1 - (1 - k) * (1 - own.hold), keep = (1 - k) * own.hold;
+  return { yaw: (keep * own.yaw + k * to.yaw) / hold, pitch: (keep * own.pitch + k * to.pitch) / hold, chest: (keep * own.chest + k * to.chest) / hold, hold };
+}
+
+interface Mind { way: Way; in: boolean; since: number; k: number; last: number; yaw: number; pitch: number }
+
+export interface Heed {
+  /** where the viewer stands this frame; null — no one is there to notice */
+  see(v: Viewer | null): void;
+  /** the look of a figure at the scene's second `t`, given the look it has by itself */
+  look(f: Figure, own: Regard, t: number): Regard;
+  /** a figure's way of noticing (the card, the tests) */
+  way(f: Figure): Way;
+  /** how far a figure attends to the viewer now, 0..1 */
+  attention(id: string): number;
+}
+
+export function createHeed(rules: Rules): Heed {
+  const minds = new Map<string, Mind>();
+  let viewer: Viewer | null = null;
+  const mind = (f: Figure): Mind => {
+    let m = minds.get(f.id);
+    if (!m) minds.set(f.id, (m = { way: wayOf(f, rules), in: false, since: 0, k: 0, last: NaN, yaw: 0, pitch: 0 }));
+    return m;
+  };
+  const eyeOf = (f: Figure): number => {
+    const h = f.height ?? 1.68, low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row';
+    return 0.93 * h - (low ? (rules.seat * h) / 1.7 : 0) - (f.depth ?? 0);
+  };
+  return {
+    see(v) { viewer = v; },
+    way: (f) => mind(f).way,
+    attention: (id) => { const m = minds.get(id); return m ? smooth(m.k) * m.way.share : 0; },
+    look(f, own, t) {
+      const m = mind(f), w = m.way, v = viewer;
+      /* the scene's clock: a held scene holds the head; a leap of the clock is one long step and no more */
+      let dt = t - m.last;
+      m.last = t;
+      if (!(dt > 0)) dt = 0; else if (dt > 0.25) dt = 0.25;
+      let want = 0;
+      if (v && v.afoot && w.share > 0 && (f.space === v.space || v.open.has(f.space))) {
+        const p = placeAt(f, t), dx = v.x - p.x, dz = v.z - p.z, far = Math.hypot(dx, dz);
+        const to = far > CLOSE ? angle(p.heading, Math.atan2(-dx, -dz)) : m.yaw;
+        const reach = w.reach * (Math.abs(to) > BEHIND ? HEARD : 1) * (m.in ? KEPT : 1);
+        if (far < reach) {
+          if (!m.in) { m.in = true; m.since = t; }
+          const age = t - m.since - w.wait;
+          want = attending(w, age);
+          m.yaw = clamp(to, -w.neck, w.neck);
+          m.pitch = clamp(Math.atan2(EYE - eyeOf(f), Math.max(far, CLOSE)), -LIFT, LIFT) + bowing(w, age);
+        } else m.in = false;
+      } else m.in = false;
+      m.k += clamp(want - m.k, -dt / w.fall, dt / w.rise);
+      const k = smooth(m.k) * w.share;
+      if (k < 1e-4) return own;
+      return blend(own, { yaw: m.yaw, pitch: m.pitch, chest: clamp(0.28 * m.yaw, -0.2, 0.2) * w.chest }, k);
+    },
+  };
+}
+
+/* the scene on the screen: one at a time (room/index.ts sets it on mount and takes it away on dispose) */
+let present: Heed | null = null;
+/** The scene lets its people notice the viewer; null — no scene, or none of its people do. */
+export function heedIn(h: Heed | null): void { present = h; }
+/** A figure's look through the scene's heed: its own look when no one is there. regard.ts calls it for every figure. */
+export function heeded(f: Figure, own: Regard, t: number): Regard { return present ? present.look(f, own, t) : own; }
+
+/** The scenes whose people notice the viewer. The council at Fili came first (all the manners are there: the council, a sentry,
+ *  a patrol, two grenadiers in talk, the host of the hut, a woman going by); a scene is added when it has been walked. */
+export const HEEDING: ReadonlySet<string> = new Set(['fili-1812']);

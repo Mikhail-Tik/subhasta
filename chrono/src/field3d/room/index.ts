@@ -24,7 +24,9 @@ import { pictureCanvas, pictureGeometry } from './pictures';
 import { EYE, roomCamera, spring, type Bounds } from './camera';
 import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
-import { buildPeople } from './people';
+import { buildPeople, DRESSES, inScene, SEAT } from './people';
+import { createHeed, heedIn, heedLine, HEEDING } from './heed';
+import { likenessOf } from './likeness';
 import { figureAt } from './who';
 import type { Neighbour } from '../shared/doors';
 import { aimOf, roomSight, type RoomSight } from '../shared/sight';
@@ -166,6 +168,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   if (skyline) scene.add(skyline.mesh);
   const people = buildPeople(data.people ?? [], { scene: data.id, year: data.year, cold: weather.snow });
   if (people) scene.add(people.mesh);
+  /* F-34: the people notice the one who walks among them — each in their own way (heed.ts); their look goes out through regard.ts */
+  const heed = people && HEEDING.has(data.id)
+    ? createHeed({ armed: (f) => DRESSES[f.dress].extras.includes('musket'), named: (f) => !!likenessOf(f.id), seat: SEAT }) : null;
+  heedIn(heed);
   /* the dimmed world behind the thing in hand: one plane before the eye, shown only while a thing is held */
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ color: 0x07090d, transparent: true, opacity: 0, depthWrite: false, fog: false }));
   veil.name = 'Вуаль';
@@ -642,7 +648,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     else if (!id && !holding) {
       /* a figure under the touch: its card, and the eye stays where it is; the floor: the eye walks there */
       const who = whoAt(e, true);
-      if (who) { ui.showFigure(who); dirty = true; }
+      if (who) { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!)) : undefined); dirty = true; }
       else { ui.hideFigure(); const p = floorHit(e); if (p) eye.goTo(p.x, p.z); }
     }
   }, { signal });
@@ -750,7 +756,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
     shafts.tick(seconds);
     sky.follow(camera);
-    if (people) people.update(seconds, state.space, new Set(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id)));
+    const drawn = new Set(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id));
+    /* where the viewer stands, for those who may notice: on foot only — in flight, on the way in and with a thing before the eye
+       no one is looked at */
+    heed?.see({ x: camera.position.x, z: camera.position.z, space: state.space, open: drawn, afoot: !eye.flying && !eye.arriving && !inHand });
+    if (people) people.update(seconds, state.space, drawn);
     /* the thing in hand: up from its place to before the eye on a spring, turned by the drag, lit by its own studio */
     handK = spring(handK, handVk, inHand ? 1 : 0, 7, dt);
     if (handId && (inHand || handK > 0.002)) {
@@ -885,6 +895,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     clearTimeout(paintTimer);
     sound?.dispose();
     fabric.dispose(); disc?.dispose(); nooks.dispose();
+    heedIn(null);
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
     if (focus) { focus.target.dispose(); focus.material.dispose(); (focus.scene.children[0] as THREE.Mesh).geometry.dispose(); focus = null; }
