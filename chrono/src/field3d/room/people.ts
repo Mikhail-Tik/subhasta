@@ -61,6 +61,8 @@ export interface DressSpec {
        jackboots over the knee; a soldier's shoulder straps, crossed white belts, knapsack and pouch, his musket, a moustache */
     | 'buttons' | 'standcollar' | 'bullion' | 'scarf' | 'sword' | 'jackboots' | 'straps' | 'crossbelts' | 'knapsack' | 'musket'
     | 'moustache'
+    /* H-41: flat shoulder boards of 1907–1917 */ | 'boards'
+    /* H-41: the cartridge tubes of a cherkeska, its belt and dagger */ | 'gazyri'
     /* the Grande Armée: white lapels on a coat's breast, gold oak leaves on a collar and cuffs, an epaulette's fringe in the dress's
        own accent (the red wool of a grenadier, the gold of an officer) */
     | 'lapels' | 'embroidery' | 'fringe-epaulettes'
@@ -87,7 +89,7 @@ export interface DressSpec {
 const YEARS: Partial<Record<Dress, readonly [number, number]>> = {
   'general-1812': [0.14, 1], 'fr-general': [0.3, 0.95], 'guard-horse-officer-1812': [0.05, 0.4], 'grenadier-1812': [0, 0.3], 'grenadier-coat-1812': [0, 0.3], 'guard-horse-gunner-1812': [0, 0.3],
   'fr-guard-grenadier': [0.2, 0.5], 'militia-1812': [0, 0.62], 'peasant-18c': [0, 0.8], 'peasant-19c': [0, 0.85], 'worker-19c': [0, 0.7], 'worker-1917': [0, 0.7],
-  'greatcoat-1917': [0, 0.4], 'suit-1917': [0.05, 0.75], 'rus-man': [0, 0.8], 'novgorod-merchant': [0.15, 0.95], 'hanse-merchant': [0.15, 0.95],
+  'greatcoat-1917': [0, 0.4], 'tunic-1914': [0.03, 0.6], 'cherkeska-1917': [0.1, 0.6], 'suit-1917': [0.05, 0.75], 'rus-man': [0, 0.8], 'novgorod-merchant': [0.15, 0.95], 'hanse-merchant': [0.15, 0.95],
   'roman-toga': [0.15, 0.95], 'roman-tunic': [0, 0.7], 'urartian-court': [0.15, 0.85], 'urartian-worker': [0, 0.6],
 };
 const MANY: Partial<Record<Dress, readonly [number, number]>> = { 'frockcoat-19c': [0.05, 0.75], 'dress-1917': [0, 0.6] };
@@ -192,6 +194,11 @@ export const DRESSES: Record<Dress, DressSpec> = {
   'sailor-1917': { palette: [0x1c1f26, 0x1c1f26, 0xe8e4da], hem: 'hip', flare: 0.05, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'outer', hat: 'bescozyrka', hair: 0x3a2a20, extras: ['belt', 'collar'] },
   'suit-1917': { palette: [0x3a3c40, 0x2c2e32, 0xe8e4da], hem: 'hip', flare: 0.03, thigh: 'under', shin: 'under', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x3a2a20, extras: ['collar', 'cravat'] },
   'dress-1917': { palette: [0x2c2a30, 0xd8d0c0, 0x6a3a3a], hem: 'ankle', flare: 0.12, thigh: 'outer', shin: 'outer', sleeve: 'outer', forearm: 'outer', hat: 'kerchief', hair: 0x3a2a20, extras: ['collar'] },
+  /* H-41: the field dress of the Russian army, 1907–1918: a khaki tunic hooked at a stand collar, two breast pockets with flaps, shoulder boards (the accent's colour), a leather belt
+     with a strap over the shoulder, trousers in tall boots; bareheaded in a room, the peaked cap by `wears.hat` */
+  'tunic-1914': { palette: [0x726d52, 0x4e4f46, 0x8a8562], hem: 'hip', flare: 0.045, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x3a2a20, extras: ['standcollar', 'boards', 'belt', 'boots', 'moustache'] },
+  /* the cherkeska: grey cloth to the calf, open at the throat over a dark beshmet with its stand collar, nine cartridge tubes in silver heads on either breast, a strap belt, the dagger */
+  'cherkeska-1917': { palette: [0x86857a, 0x2c2a28, 0x2c2a28], hem: 'calf', flare: 0.09, thigh: 'under', shin: 'dark', sleeve: 'outer', forearm: 'outer', hat: 'none', hair: 0x3a2a20, extras: ['standcollar', 'gazyri', 'boots', 'moustache'] },
   /* Rus, the 980s: a prince's long kaftan and his cloak (корзно) pinned at the right shoulder, the fur-trimmed cap; a warrior of
      the druzhina with the conical helmet, round shield and spear (the finds of Gnezdovo and the Kyiv burials); a man's belted shirt
      over trousers and leg wraps; a woman's long shirt and head-cloth; a Byzantine priest in phelonion with the stole */
@@ -259,7 +266,7 @@ export const goesShaven = (f: Pick<Figure, 'dress' | 'wears'>, year: number): bo
 /** the hat a figure has on, the one put on over its dress included */
 export const hatWorn = (f: Pick<Figure, 'dress' | 'wears'>): Hat => (f.wears?.hat ? HATS[f.wears.hat] : DRESSES[f.dress].hat);
 /** what a soldier off duty has laid by */
-const KIT: ReadonlySet<string> = new Set(['musket', 'spear', 'knapsack', 'crossbelts', 'pouchbelt', 'roll']);
+const KIT: ReadonlySet<string> = new Set(['musket', 'spear', 'knapsack', 'crossbelts', 'pouchbelt', 'roll', 'boards']);
 /** A dress with a coat over it: the coat's skirt, sleeves and colour take the place of the dress's own; the trousers and the boots stay. */
 export function overDress(d: DressSpec, w: Wears | undefined, woman: boolean): DressSpec {
   if (!w) return d;
@@ -366,11 +373,32 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
   }
   if (has('standcollar')) {
     /* the standing collar, closed in front; a general's with its gold */
-    add(new THREE.CylinderGeometry(0.066 * s, 0.071 * s, 0.078 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck - 0.035) * s, 0.004 * s), facing, ROOT);
+    add(new THREE.CylinderGeometry(0.066 * s, 0.071 * s, 0.078 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck - 0.035) * s, 0.004 * s), has('gazyri') ? accent : facing, ROOT);
     add(new THREE.CylinderGeometry(0.0655 * s, 0.0655 * s, 0.004 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck + 0.003) * s, 0.004 * s), 0x111111, ROOT);
     if (has('bullion')) add(new THREE.TorusGeometry(0.068 * s, 0.006 * s, 5, 18).rotateX(Math.PI / 2).scale(1, 1, 0.92).translate(0, (neck - 0.02) * s, 0.004 * s), accent, ROOT);
   }
-  if (has('straps')) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.11 * s, 0.012 * s, 0.05 * s).rotateZ(-side * 0.42).translate(side * 0.125 * s, (shoulder + 0.02) * s, 0), d.strap ?? facing, ROOT);
+  if (has('straps')) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.11 * s, 0.012 * s, 0.05 * s).rotateZ(-side * 0.38).translate(side * 0.128 * s, (shoulder + 0.034) * s, 0), d.strap ?? facing, ROOT);
+  if (has('gazyri')) {
+    /* the tubes in their row of loops, a little higher at the arm; the narrow belt with its silver, the dagger hung across the belly */
+    for (const side of [-1, 1]) for (let i = 0; i < 9; i++) {
+      const x = side * (0.052 + 0.0105 * i), y = 1.272 + 0.0022 * i, z = -(frontAt(y) + 0.0075) * Math.sqrt(1 - Math.min(0.9, (x / 0.205) ** 2));
+      add(new THREE.CylinderGeometry(0.0046 * s, 0.0046 * s, 0.062 * s, 7).translate(x * s, y * s, z * s), 0x3a342c, ROOT);
+      add(new THREE.CylinderGeometry(0.0054 * s, 0.0054 * s, 0.014 * s, 7).translate(x * s, (y + 0.034) * s, z * s), SILVER, ROOT);
+    }
+    for (const side of [-1, 1]) { const x = side * 0.094, y = 1.272, z = -(frontAt(y) + 0.003) * Math.sqrt(1 - Math.min(0.9, (x / 0.205) ** 2)); add(softBox(0.104, 0.05, 0.006).rotateY(-side * 0.27).scale(s, s, s).translate(x * s, y * s, z * s), outer, ROOT); }
+    add(put(band(waist, 0.021, 0.0125, 3)), 0x1c1a18, ROOT);
+    for (const x of [-0.07, -0.035, 0, 0.035, 0.07]) add(put(softBox(0.013, 0.023, 0.006).translate(x, waist, front(waist, 0.015) * Math.sqrt(1 - (x / 0.21) ** 2))), SILVER, ROOT);
+    const hang = V(0.02, waist - 0.02, front(waist, 0.026)), tip = V(-0.085, waist - 0.3, front(waist, 0.055)), grip = V(0.055, waist + 0.08, front(waist, 0.026));
+    add(limb(0.017, 0.011, hang, tip, 8), 0x1c1a18, ROOT); add(limb(0.018, 0.018, hang, hang.clone().lerp(tip, 0.12), 8), SILVER, ROOT);
+    add(limb(0.011, 0.013, grip, hang, 8), 0x2a221c, ROOT); add(ball(0.016, grip, 1, 1.1, 0.7, 8), SILVER, ROOT); add(ball(0.013, tip, 1, 1, 1, 8), SILVER, ROOT);
+  }
+  if (has('boards')) for (const side of [-1, 1]) {
+    /* shoulder boards: flat, stiff, from the neck to the seam of the sleeve, a stripe down the middle and a button by the collar */
+    const lay = (g: THREE.BufferGeometry): THREE.BufferGeometry => g.rotateZ(-side * 0.38).translate(side * 0.132 * s, (shoulder + 0.036 + (side > 0 && fig.wears?.ribbon !== undefined ? 0.02 : 0)) * s, 0.002 * s);
+    add(lay(new THREE.BoxGeometry(0.112 * s, 0.007 * s, 0.052 * s)), accent, ROOT);
+    add(lay(new THREE.BoxGeometry(0.108 * s, 0.0085 * s, 0.006 * s)), 0x5e2c28, ROOT);
+    add(lay(new THREE.SphereGeometry(0.0065 * s, 6, 4).scale(1, 0.6, 1).translate(-side * 0.046 * s, 0.006 * s, 0)), BRASS, ROOT);
+  }
   if (has('doublebreast')) {
     /* the coat buttoned in two rows from the waist to the breast, the rows a little wider apart at the top */
     for (let i = 0; i < 6; i++) for (const side of [-1, 1]) {
@@ -716,7 +744,8 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     add(put(skirt(waist + 0.004, hemY, rTop, rBot, deep, span, seed, d.hem === 'ankle' || d.flare > 0.09 ? 13 : 8)), outer, SKIRT);
     if (has('fringe')) add(new THREE.CylinderGeometry(rBot * 1.03 * s, rBot * 1.05 * s, 0.05 * s, 28, 1, true).scale(1, 1, deep).translate(0, hemY * s + 0.02 * s, 0.005 * s), accent, SKIRT);
   }
-  if (has('belt')) add(put(band(waist, 0.04, 0.011, seed, woman)), DARK, ROOT);
+  if (has('belt')) add(put(band(waist, 0.04, 0.011, seed, woman)), fig.dress === 'tunic-1914' ? 0x4a2e1c : DARK, ROOT);
+  if (fig.dress === 'tunic-1914') { if (wears?.kit !== 'off' && wears?.ribbon === undefined) add(of(STUFF.leather, put(strapOn(1, 0.024))), 0x4a2e1c, ROOT); add(put(softBox(0.042, 0.044, 0.01).translate(0, waist, -(frontAt(waist) + 0.014))), BRASS, ROOT); }
   if (has('sash')) {
     /* the kushak wound about the waist, its two ends at the left side */
     add(put(band(waist, 0.085, 0.016 + pad, seed, woman, 1)), accent, ROOT);
@@ -755,6 +784,14 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     for (const side of [-1, 1]) add(put(softBox(0.026, 0.075, 0.012).rotateZ(side * 0.18).translate(side * 0.012, 1.392, -0.092)), 0xe6e2d8, ROOT);
   }
   dress1812(d, fig, { add, ball, limb, V, s, outer, under, accent, hip, knee, waist, shoulder, neck, headY, hipX });
+  /* H-41: the ribbon of an order: watered silk over the right shoulder, the ends in a bow at the left hip */
+  if (wears?.ribbon !== undefined) {
+    const silk = wears.ribbon;
+    made(STUFF.linen, () => {
+      add(put(strapOn(1, 0.08, undefined, undefined, undefined, 3, 0.005)), silk, ROOT);
+      for (const k of [-1, 1]) add(put(softBox(0.045, 0.034, 0.014).rotateZ(k * 0.35).translate(-0.158 + k * 0.004, waist - 0.02 + k * 0.016, -0.03 + k * 0.014)), silk, ROOT);
+    });
+  }
   if (like?.wear?.sashOver) {
     /* the sash over the right shoulder to the left hip, its tassels hanging there (Toll on Kutuzov, 17 (29) Aug 1812). P-10: an officer's
        scarf of silver with stripes of black and orange silk, and the same silk in its tassels (Viskovatov, pt. 7, p. 70; pt. 10, pp. 205–206) */

@@ -295,7 +295,7 @@ const clutter: Scatter[] = [
 
 /* H-24: the card opens with the person, not with the coat; since lane P the ministers have their own faces («Облик +») */
 const CIVIL = ' Пиджачная пара — облик штатского 1917 года.';
-const UNIFORM = ' Форма упрощена: погон, орденов и знаков различия фигура не передаёт.';
+const UNIFORM = ' Форма упрощена: орденов и знаков различия фигура не передаёт.';
 
 export const winterPalace1917: RoomScene = {
   schemaVersion: '2.31',
@@ -525,7 +525,7 @@ export const winterPalace1917: RoomScene = {
       note: yes('С. Н. Третьяков, председатель Экономического совета.' + CIVIL, at('mal1918', 'с. 116')) },
     { id: 'bernatsky', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.bernatsky, turn: facing(SEATS.bernatsky, LOOK), palette: [0x383430, 0x2a2622, 0xdcd6ca], height: 1.72,
       note: yes('М. В. Бернацкий, министр финансов.' + CIVIL, at('mal1918', 'с. 116'), at('antonov1933', 'с. 321')) },
-    { id: 'manikovsky', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.manikovsky, turn: facing(SEATS.manikovsky, LOOK), palette: [0x5f5c48, 0x2a2822, 0x5f5c48], height: 1.74,
+    { id: 'manikovsky', space: 'stolovaya', dress: 'tunic-1914', pose: 'sit', at: SEATS.manikovsky, turn: facing(SEATS.manikovsky, LOOK), palette: [0x5f5c48, 0x2a2822, 0xb49a52], height: 1.74,
       note: yes('Генерал А. А. Маниковский, управляющий военным министерством; вечером лежал «в кресле, положив ноги на мягкий стул».' + UNIFORM, at('mal1918', 'с. 116, 126')) },
     { id: 'verderevsky', space: 'stolovaya', dress: 'suit-1917', pose: 'sit', at: SEATS.verderevsky, turn: facing(SEATS.verderevsky, LOOK), palette: [0x1a2030, 0x141824, 0xc9a24a], height: 1.78,
       note: yes('Контр-адмирал Д. Н. Вердеревский, морской министр, весь вечер ходил по комнате, «засунув, как всегда, руки в карманы брюк».' + UNIFORM, at('mal1918', 'с. 120, 126')) },

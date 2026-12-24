@@ -364,7 +364,11 @@ export type Dress =
   /* 2.13: a gunner and an officer of the Guard horse artillery, 1812 (Viskovatov, part 16, p. 19; plates 2189, 2190) */
   | 'guard-horse-gunner-1812' | 'guard-horse-officer-1812'
   /* 2.32: the same grenadier in his coat, as he stood in battle (Viskovatov, part 10, pp. 196, 209) */
-  | 'grenadier-coat-1812';
+  | 'grenadier-coat-1812'
+  /* 2.34: an officer or a soldier of 1907–1918 without his greatcoat: the khaki tunic with its stand collar, breast pockets and shoulder boards, belt, tall boots */
+  | 'tunic-1914'
+  /* 2.34: the long coat of the Caucasus and its Cossacks: cartridge tubes on the breast, a narrow belt, the dagger */
+  | 'cherkeska-1917';
 
 /** 2.8: the things a figure can carry. */
 export type Holds = 'bundle' | 'sack' | 'infant' | 'bricks' | 'jar' | 'basket' | 'firewood' | 'buckets'
@@ -431,6 +435,8 @@ export interface Wears {
   kit?: 'off';
   /** 2.25: a sabre in its scabbard at the left hip, on a waist belt */
   sabre?: true;
+  /** 2.34: the broad ribbon of an order over the right shoulder to the left hip, its colour (St Andrew's is pale blue) */
+  ribbon?: number;
   /** 2.30: bandaged: a strip of linen wound round the head (under no hat) or round the left arm above the elbow */
   bound?: ('head' | 'arm')[];
 }
@@ -441,7 +447,9 @@ export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hol
   /* 2.32: drives the charge home in a gun: stands before the muzzle to its left, half turned to it; the bore runs from the body forward and to the left */
   | 'ram'
   /* 2.33: laughs aloud: the head goes back, the shoulders shake */
-  | 'laugh';
+  | 'laugh'
+  /* 2.34: inclines the head, the body nearly upright: a sovereign's answer to a crowd */
+  | 'nod';
 /** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
   | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none'

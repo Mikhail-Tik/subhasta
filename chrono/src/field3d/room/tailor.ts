@@ -41,6 +41,8 @@ interface Cut {
   cuff?: 'turned' | 'broad' | 'shirt'; pockets?: number;
   /** a drawn seam at the waist, high under the breast for the gowns of the 1820s */
   high?: boolean; stripes?: boolean;
+  /** two patch pockets on the breast, their flaps buttoned: the height of the flap's upper edge */
+  breast?: number;
   /** a broad collar of fur or curled lamb, how far down it lies; the wool of a sheepskin along its edge, its hem and its cuffs */
   broad?: number; fleece?: boolean;
 }
@@ -52,6 +54,8 @@ const CUTS: Partial<Record<Dress, Cut>> = {
   'worker-1917': { fall: true, lapel: { to: 1.27, w: 0.04 }, shirt: 0x6a645a, edge: [-0.008, -0.012, -0.012], buttons: { x: -0.003, y0: 0.94, y1: 1.25, n: 5, color: DARK }, pockets: 0.9 },
   'worker-19c': { shirt: LINEN, lapel: { to: 1.24, w: 0 }, edge: [-0.008, -0.01, -0.01], buttons: { x: -0.002, y0: 1.23, y1: 1.24, n: 1, color: HORN } },
   'greatcoat-1917': { fall: true, edge: [-0.03, -0.075, -0.085], cuff: 'turned', pockets: 0.9 },
+  'cherkeska-1917': { lapel: { to: 1.19, w: 0 }, vest: 'accent', shirt: 0x24221f, edge: [-0.004, -0.01, -0.05], cuff: 'turned' },
+  'tunic-1914': { edge: [-0.012, -0.014, -0.016], buttons: { x: -0.002, y0: 0.93, y1: 1.4, n: 6, color: 0x7a5a34, r: 0.0075 }, breast: 1.312, cuff: 'turned' },
   'sailor-1917': { fall: true, lapel: { to: 1.27, w: 0.04 }, shirt: LINEN, stripes: true, edge: [-0.02, -0.055, -0.055], buttons: { x: 0.055, y0: 0.93, y1: 1.24, n: 5, color: GILT, spread: 0.015 } },
   'sailor-19c': { fall: true, lapel: { to: 1.26, w: 0.045 }, shirt: 0xb8a890, edge: [-0.01, -0.02, -0.02], buttons: { x: 0.05, y0: 0.96, y1: 1.24, n: 5, color: GILT, spread: 0.02 } },
   'navy-officer-19c': { edge: [-0.02, -0.05, -0.05], buttons: { x: 0.055, y0: 1.03, y1: 1.33, n: 7, color: GILT, spread: 0.02 }, cuff: 'turned' },
@@ -184,6 +188,12 @@ export function cutOf(dress: Dress, c: { over?: NonNullable<Wears['coat']>; pad?
     }
   }
   if (cut.pockets) for (const side of [-1, 1]) sheet((v) => [side * 0.045, cut.pockets! - 0.012 - 0.042 * v], (v) => [side * 0.118, cut.pockets! - 0.042 * v], 0.008, low, sk && cut.pockets < waist ? 'skirt' : 'trunk', 5, 3, (_u, v) => 1 - 0.16 * v);
+  if (cut.breast) for (const side of [-1, 1]) {
+    const y = cut.breast, a = side * 0.043, b = side * 0.123, mid = (a + b) / 2;
+    sheet((v) => [a, y - 0.108 + 0.104 * v], (v) => [b, y - 0.108 + 0.104 * v], 0.0055, low, 'trunk', 5, 5, (u, v) => (Math.abs(u - 0.5) < 0.09 ? 0.86 : 1) - 0.1 * (1 - v));
+    sheet((v) => [a - side * 0.002, y - 0.036 + 0.036 * v], (v) => [b + side * 0.002, y - 0.036 + 0.036 * v], 0.0095, low, 'trunk', 6, 3, (_u, v) => 0.8 + 0.22 * v);
+    out.push(button(mid, y - 0.026, z(mid, y - 0.026, 0.0105), 0.006, 0x7a5a34));
+  }
   if (cut.cuff) {
     const [wx, wy, wz] = c.wrist, linen = cut.cuff === 'shirt', tall = cut.cuff === 'broad' ? 0.125 : 0.085, r = woman ? 0.88 : 1;
     for (const side of [-1, 1]) out.push({ g: linen

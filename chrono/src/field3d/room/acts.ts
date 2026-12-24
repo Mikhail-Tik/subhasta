@@ -69,6 +69,7 @@ export const WAYS: Partial<Record<Act, Way>> = {
   write: (t) => one({ right: to([0.09 + 0.03 * Math.sin(t * 0.7), 1.06 + 0.004 * Math.sin(t * 9), -0.33], [-0.55, -0.42, -0.72], [-0.6, -0.55, 0.55], { curl: 0.62 }), left: PALM_UP, body: { nod: -0.42, stoop: 0.1 } }),
   pray: (t) => one({ right: HANDS.pray, left: HANDS.pray, body: { nod: -0.24 + 0.03 * Math.sin(t * 1.1), stoop: 0.08 } }),
   'cross-self': (t) => crossing(t % 9.5),
+  nod: (t) => [{ gesture: { body: { lean: 0.09, stoop: 0.05, nod: -0.34 } }, k: t % 5.2 < 3.1 ? Math.sin((t % 5.2) * Math.PI / 3.1) : 0 }],
   bow: (t) => [{ gesture: { body: { lean: 0.55, stoop: 0.2, nod: -0.35 }, right: hang({ fore: 0.35 }), left: hang({ fore: 0.35 }) }, k: sway(t, 6) }],
   kneel: (t) => one({ right: HANDS.pray, left: HANDS.pray, body: { nod: -0.3 + 0.03 * Math.sin(t * 1.1), stoop: 0.12 } }),
   warm: (t) => { const rub = sway(t, 9); const away = (a: Arm): Arm => ({ ...a, at: [a.at![0], a.at![1] + 0.012 * Math.sin(t * 1.7), a.at![2]] }); return [{ gesture: { right: away(FIRE), left: away(FIRE), body: { lean: 0.1, stoop: 0.1, nod: -0.14, shrug: 0.015 } }, k: 1 }, { gesture: rubbing(t), k: rub }]; },

@@ -14,7 +14,7 @@ const h = (x: number, z: number): [number, number] => [41 + x, -150 + z];
 
 const IN: [number, number] = [-0.6, 0.4], IN2: [number, number] = [0.5, 0.3];
 const balcony: Figure[] = [
-  { id: 'nicholas-balkon', space: 'balkon', dress: 'frockcoat-19c', pose: 'stand', at: IN, turn: 180, depth: -HF, palette: [0x6e6a52, 0x2c2a26, 0x6e6a52], height: 1.7,
+  { id: 'nicholas-balkon', space: 'balkon', dress: 'tunic-1914', pose: 'stand', at: IN, turn: 180, depth: -HF, palette: [0x6e6a52, 0x4a4a40, 0xb49a52], height: 1.7, wears: { ribbon: 0x86acca },
     note: once('Николай II вышел на балкон.', 'Отчёт, с. 15; Палеолог, англ., т. 1, с. 52. В зале он ещё у аналоя: здесь несколькими минутами позже.', O('15'), P('52')) },
   { id: 'alexandra-balkon', space: 'balkon', dress: 'dress-1917', pose: 'stand', at: IN2, turn: 180, depth: -HF, palette: [0xe8e2d6, 0xd8d0c2, 0x9a8a7a], height: 1.73, wears: { hat: 'wide', hatColor: 0xeee8dc },
     note: once('Императрица Александра Фёдоровна рядом с царём на балконе.', 'Отчёт, с. 15: «Государь Император и Государыня Императрица изволили выйти на балкон». Платье и шляпа — наши.', O('15')) },
@@ -22,7 +22,7 @@ const balcony: Figure[] = [
 
 export const war: Tales = { people: balcony, stories: [
   { id: 'oath', round: 168,
-    tells: once('Царь клянётся не заключать мира, пока на русской земле останется хоть один враг. Великий князь бросается обнимать французского посла.', 'Речь — отчёт, с. 14; объятие — Палеолог, англ., т. 1, с. 51: «обнял меня так, что едва не раздавил». Порядок и места — наши.', O('14'), P('51')),
+    tells: once('Царь клянётся не заключать мира, пока на русской земле останется хоть один враг. Великий князь бросается обнимать французского посла.', 'Речь — отчёт, с. 14; объятие — Палеолог, англ., т. 1, с. 51: «обнял меня так, что едва не раздавил» (перевод наш). Порядок и места — наши.', O('14'), P('51')),
     cast: {
       'nicholas-ii': { steps: [
         { t: 0, does: { act: 'cross-self', note: once('Молится.', '«Николай II молился со святым усердием, которое придавало его бледному лицу мистическое выражение» — Палеолог, с. 51 (перевод наш).', P('51')) } },
@@ -66,13 +66,13 @@ export const war: Tales = { people: balcony, stories: [
       'nicholas-balkon': { steps: [
         { t: 0, away: IN },
         { t: 18, by: [[-0.7, 2.75]], face: [0, 40], does: { act: 'wait', note: once('Стоит над площадью.', 'Отчёт, с. 15.', O('15')) } },
-        { t: 44, does: { act: 'bow', at: [0, 6.8], note: once('Кланяется народу.', 'Отчёт, с. 15: «изволили милостиво отвечать на приветствия народа наклонением головы».', O('15')) } },
+        { t: 44, does: { act: 'nod', at: [0, 6.8], note: once('Кланяется народу.', 'Отчёт, с. 15: «изволили милостиво отвечать на приветствия народа наклонением головы».', O('15')) } },
         { t: 72, does: { act: 'cross-self', note: ours('Крестится.', HERE, O('15')) } },
         { t: 100, by: [IN], away: IN }] },
       'alexandra-balkon': { steps: [
         { t: 0, away: IN2 },
         { t: 20, by: [[0.6, 2.7]], face: [0, 40], does: { act: 'wait', holds: 'none', note: once('Стоит рядом.', 'Отчёт, с. 15.', O('15')) } },
-        { t: 48, does: { act: 'bow', at: [0, 6.8], note: once('Наклоняет голову.', 'Отчёт, с. 15.', O('15')) } },
+        { t: 48, does: { act: 'nod', at: [0, 6.8], note: once('Наклоняет голову.', 'Отчёт, с. 15.', O('15')) } },
         { t: 76, does: 0 },
         { t: 98, by: [IN2], away: IN2 }] },
       'wp14-starik': { pose: 'pray', steps: [
