@@ -60,7 +60,7 @@ const DAY: Record<string, Day> = {
   ] },
   'militia-3': { does: [
     { act: 'smoke', holds: 'pipe', for: 18, note: ours('Курит трубку.', 'Московское ополчение собрано из крестьян по манифесту и Положению 15 июля; трубка — наше допущение.', at('viskovatov-18', 'отд. «Временное внутреннее ополчение 1812 года»')) },
-    { act: 'look-out', with: 'poet', for: 8, note: ours('Косится на барина с листом: что он там пишет?', 'Наше допущение.', at('zhukovsky-1835', 'т. 1, с. 289')) },
+    { act: 'look-out', with: 'zhukovsky', for: 8, note: ours('Косится на барина с листом: что он там пишет?', 'Наше допущение.', at('zhukovsky-1835', 'т. 1, с. 289')) },
   ] },
   'militia-4': { does: [
     { act: 'talk', at: FIRE, for: 20, mind: 'Все верят: Кутузов держит Наполеона в Москве, «как лютого зверя в западне».', note: once('Рассказывает, что говорят о Кутузове.', 'Молва — с. 127; записана не дословно от солдата, а как общее мнение. Рассказчик — собирательный.', MD('127')) },
@@ -91,10 +91,10 @@ const DAY: Record<string, Day> = {
 };
 
 /* ———— those whom the sources saw in the camp beside the soldiers ———— */
-const SON: [number, number] = [-3.9, 25.6], MOTHER: [number, number] = [-3.9, 25.02];
+const SON: [number, number] = [5.5, 22.3], MOTHER: [number, number] = [5.5, 21.72];
 const BUYER: [number, number] = [3.55, 31.9], CLERK: [number, number] = [5.45, 30.9];
 const SELLER: [number, number] = [-2.2, 35.2], TAKER: [number, number] = [-1.2, 35.9];
-const STORE: [number, number] = [-6.0, 32.2], SHOD: [number, number] = [-5.0, 31.6];
+const STORE: [number, number] = [-6.2, 32.9], SHOD: [number, number] = [-5.2, 32.4];
 const SOLDIER = NOBODY + 'Шинель, перевязи и ранец — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314). ';
 const SOLDIER_AT = (): Provenance => at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»');
 const MILITIA_AT = (): Provenance => at('viskovatov-18', 'отд. «Временное внутреннее ополчение 1812 года», а) Московское ополчение; рис. 2527, 2528');
@@ -109,10 +109,10 @@ export const NEWCOMERS: Figure[] = [
     note: once('Ополченец, которого нашла мать.', NOBODY + 'С. 126. ' + CAMP, MD('126'), MILITIA_AT()),
     does: [{ act: 'embrace', with: 'mother', note: once('Обнимает мать.', 'С. 126.', MD('126')) }] },
   /* a wife has been told */
-  { id: 'widow', space: 'street', dress: 'rus-woman', pose: 'stand', at: [-6.1, 23.4], turn: 250, height: 1.6, palette: [0x4a4642, 0xcfc4ae, 0x3a3430], wears: { hat: 'shawl', hatColor: 0x3e3a38 },
+  { id: 'widow', space: 'street', dress: 'rus-woman', pose: 'stand', at: [6.3, 26.0], turn: 60, height: 1.6, palette: [0x4a4642, 0xcfc4ae, 0x3a3430], wears: { hat: 'shawl', hatColor: 0x3e3a38 },
     note: once('Жена солдата. Она опоздала.', WOMAN + '«…или проливались слёзы о падших за родину» — Михайловский-Данилевский, ч. 3, с. 126. ' + CAMP, MD('126')),
     does: [{ act: 'weep', goal: 'Пришла с гостинцами отыскать мужа.', note: once('Плачет: ей сказали, что муж убит.', 'С. 126.', MD('126')) }] },
-  { id: 'comrade', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [-5.0, 23.1], turn: facing([-5.0, 23.1], [-6.1, 23.4]), height: 1.71, wears: { hat: 'bare' },
+  { id: 'comrade', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [5.25, 26.4], turn: facing([5.25, 26.4], [6.3, 26.0]), height: 1.71, wears: { hat: 'bare' },
     note: ours('Солдат той же роты.', SOLDIER + CAMP, SOLDIER_AT(), MD('126')),
     does: [{ act: 'wait', holds: 'cap', with: 'widow', note: ours('Стоит рядом, сняв фуражку.', CAMP, MD('126')) }] },
   /* the merchant's clerk at his tray, and a soldier with money for Borodino */
@@ -142,7 +142,7 @@ export const NEWCOMERS: Figure[] = [
     note: once(i === 1 ? 'Запевала роты.' : 'Ротный песенник.', SOLDIER + 'Людям велено «петь песни, сопровождаемые музыкою» — Михайловский-Данилевский, ч. 3, с. 77. Что пели, не записано.', SOLDIER_AT(), MD('77')),
     does: [{ act: 'sing', goal: 'Петь до приезда посла, чтобы слышал.', note: once(i === 1 ? 'Запевает.' : 'Подхватывает.', EVENING, MD('77')) }] })),
   /* the poet of the militia: the sheet on the log is his */
-  { id: 'poet', space: 'street', dress: 'tailcoat-1820s', pose: 'sit', at: [FIRE[0] - 2.2, FIRE[1] - 1.12], turn: -90, height: 1.78, palette: [0x6e695e, 0x4a4640, 0xe6e0d2], wears: { coat: 'overcoat', color: 0x77725f, hat: 'cap', hatColor: 0x6e695e },
+  { id: 'zhukovsky', space: 'street', dress: 'tailcoat-1820s', pose: 'sit', at: [FIRE[0] - 2.2, FIRE[1] - 1.12], turn: -90, height: 1.78, palette: [0x6e695e, 0x4a4640, 0xe6e0d2], wears: { coat: 'overcoat', color: 0x77725f, hat: 'cap', hatColor: 0x6e695e },
     note: once('В. А. Жуковский, поэт, в Московском ополчении. Ему 29 лет.', '«Автор писал эти стихи после отдачи Москвы, перед сражением при Тарутине, находясь в Московском Ополчении» — его примечание (т. 1, 1835, с. 289). У какого огня и в какой вечер он писал, неизвестно: место наше. Лицо пока собирательное.', at('zhukovsky-1835', 'т. 1, с. 221, 289')),
     does: [{ act: 'write', holds: 'pen', for: 20, goal: 'Вставит в стихи Кутузова, Ермолова, Раевского, Платова.', says: '«На поле бранном тишина; / Огни между шатрами…»', note: once('Пишет «Певца во стане русских воинов».', 'Т. 1, с. 221 и 289; что лист писался именно здесь, — наше.', at('zhukovsky-1835', 'т. 1, с. 221, 289')) },
       { act: 'look-out', at: [-2, 30], for: 9, note: ours('Смотрит на огни.', 'Огни — первая строка его стихов и строка источника о том же вечере (с. 76).', at('zhukovsky-1835', 'т. 1, с. 221'), MD('76')) }] },
