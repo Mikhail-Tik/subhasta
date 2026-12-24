@@ -18,6 +18,19 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v260 (24 Dec 2026): ChronoGlobe — a shelf too heavy for one file is written in pieces (board D-55, lane «Скорость и код», Claude).** Code `de719fdf`, docs `0a4fb5dc`.
+  1812's grid shelf (`synchrony`, with the epoch) had grown to 1066 KB, over the 1000 KB a part may weigh, and every new scene adds to it.
+  `core/shelves.ts` `pieceShelf` cuts a shelf over `SHELF_FILE_BYTES` (900 KB) into pieces by its lists' records and its maps' keys, in order;
+  `joinShelf` puts them back (tested field for field and in order, at 900, 64 and 4 KB). `vite.config.ts` writes such a shelf as `synchrony-1`,
+  `synchrony-2`… (899 + 167 KB now), the manifest names the list, `main.ts` reads the pieces side by side. The shelf is read after the first frame as
+  before; the first screen is 1377 KB of 1500. Nothing removed; walk 3/3 clean («Связи», the library, «В это же время»).
+- **v259 (24 Dec 2026): ChronoGlobe — the crowd's poses within a budget (board D-54, for lane L for now, lane «Скорость и код», Claude).** Code `6c639664`, `4b7e0a9c`, docs `9335c691`.
+  Since the crowd got bones (L-55) its poses were the heaviest of a frame in the crowded 1:1 scenes. `throng.ts`: a soul out of sight (beyond 9 m)
+  keeps its last two moments until it comes into view; at most 24 far moments and 12 newcomers' close moments a frame, the rest in the next frames;
+  the plain forms (24–36 m) at 0.75 s instead of 0.5, the near from 14 to 24 m at 0.35 s instead of 0.2; arm's reach as before. Only where the page
+  says where the eye looks (`Ahead`, room/index.ts); a seek and the tests get the whole book for the second, as before. Our code a frame while walking
+  (smooth.mjs --set 3, p95/worst): Khodynka 22.6/55 → 12.2/33 ms (before the bones 9.7/42), the Narva Gate 17.3/30 → 11.9/21 (7.7/19), Tarutino
+  9/16.5 → 7.4/17.4 (5.5/11). The rest is the bones' own solver (`company.ts write`, `skeleton.ts`) and the scene's people: next a worker for the poses.
 - **v258 (24 Dec 2026): ChronoGlobe — small stories that go on by themselves** (schema 2.29, additive; board H-25, V-8; lane «Дух времени», Claude; code `103e9b2e`, docs `527a362f`). People of a 1:1 scene now come, meet, speak and part on the
   scene's clock (`Figure.part`, laid on by `core/stories.ts` from `data/stories/war-1812.ts`). Nine stories of 1812: in Tarutino a peasant asks for his son from fire to fire, the envoys of a province bow to Kutuzov with
   their hats in their hands, a soldier takes bread to a widow; at Fili an officer comes out to two grenadiers, a woman gives a soldier water, a carter gets ready for the night road; on Poklonnaya Napoleon paces and pulls at his
