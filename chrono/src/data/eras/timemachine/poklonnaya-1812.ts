@@ -136,6 +136,7 @@ const redoubt: FabricPart[] = [
   { kind: 'box', at: at3(onFace(FACE_N, 12.3, -1.4), 0.44), size: [0.008, 0.008, 5.8], turn: faceTurn(FACE_N), material: 'cloth', tint: 0xd8d0b8 },
   /* gabions ready at the inner foot of the south face, fascines of brushwood lying by the north one */
   ...[3, 5, 7, 9, 11].map((t): FabricPart => ({ kind: 'cylinder', at: at3(onFace(FACE_S, t, 2.1)), size: [0.62, 0.86, 0.62], material: 'log', tint: 0x9a7c4e })),
+  ...[3, 5, 7, 9, 11].map((t): FabricPart => ({ kind: 'cylinder', at: at3(onFace(FACE_S, t, 2.1), 0.8), size: [0.55, 0.07, 0.55], material: 'earth', tint: RED_EARTH })),
   ...[[-35.6, -4.2, 22], [-35.0, -3.5, 18], [-34.6, -5.3, 26]].map(([x, z, turn]): FabricPart => ({ kind: 'box', at: [x!, 0, z!], size: [0.34, 0.3, 2.8], turn: turn!, material: 'thatch', tint: 0x6a5838 })),
 ];
 const fabric: FabricPart[] = [
