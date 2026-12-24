@@ -1,0 +1,10 @@
+{
+ "id": "kamarinskaya",
+ "title": "Камаринская",
+ "source": { "book": "Е. Э. Линёва, 1905", "number": 23, "pages": "78", "url": "https://archive.org/details/peasantsongsofgr00line", "leaves": "n205", "certainty": "V", "read": "24.12.2026, по снимку страницы" },
+ "about": "Плясовая (на рожках), «записана от Владимирских рожечников», один рожок, такты 1–12",
+ "tempo": 168,
+ "unit": "шестнадцатая",
+ "flats": ["B"],
+ "line": "C66 A52 | B52 G51 B51 A52 F52 | G52 F52 G52 A52 | F52 F54 G51 A51 | B52 B51 G51 A52 A52 | G51 F51 E51 D51 E52 G52 | F52 F54 D52 | E52 E51 D51 C52 C51 D51 | C52 D52 C51 D51 E51 G51 | F51 G51 A51 B51 C62 A52 | B51 A51 G51 F51 E52 D52 | C52 D52 C51 D51 E51 G51"
+}
