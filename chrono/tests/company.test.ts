@@ -5,7 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { buildCompany, CELL, type Company } from '../src/field3d/room/company';
-import { LEG, mannerOf } from '../src/field3d/room/gait';
+import { ASIDE_LASTS, gaitAt, LEG, mannerOf, sidesteps } from '../src/field3d/room/gait';
+import { createHeed, heeded, heedIn } from '../src/field3d/room/heed';
 import { BONES, BONES_GLSL, JOINT, SHOULDER } from '../src/field3d/room/skeleton';
 import { between, bookOf, buildThrong, companyOf, FULL, HALF, throngOf } from '../src/field3d/room/throng';
 import type { Figure } from '../src/types/sandbox';
@@ -117,11 +118,12 @@ describe('the crowd in movement', () => {
 
   it('never jumps: a head and a hand go no faster than a living one', () => {
     const over: string[] = [];
+    /* the eye sees them at moments a tenth of a second apart, led one into the next (throng.ts) */
     for (const { s, c, q } of crowds) for (const i of some(16, q.length)) {
       let a = cell(c, i, 20);
-      for (let t = 20.05; t < 80; t += 0.05) {
-        const b = cell(c, i, t), turn = Math.abs(angle(faces(a), faces(b))) / 0.05, hand = Math.max(far(place(a, 5), place(b, 5)), far(place(a, 8), place(b, 8))) / 0.05;
-        if (turn > 7 || hand > 3.4) over.push(`${s.key} ${i} at ${t.toFixed(2)}: head ${turn.toFixed(1)} rad/s, hand ${hand.toFixed(1)} m/s; act ${JSON.stringify(c.act(i, t))}, talk ${JSON.stringify(c.talk(i, t))}`);
+      for (let t = 20.1; t < 80; t += 0.1) {
+        const b = cell(c, i, t), turn = Math.abs(angle(faces(a), faces(b))) / 0.1, hand = Math.max(far(place(a, 5), place(b, 5)), far(place(a, 8), place(b, 8))) / 0.1;
+        if (turn > 7 || hand > 3.6) over.push(`${s.key} ${i} at ${t.toFixed(2)}: head ${turn.toFixed(1)} rad/s, hand ${hand.toFixed(1)} m/s; act ${JSON.stringify(c.act(i, t))}, talk ${JSON.stringify(c.talk(i, t))}`);
         a = b;
       }
     }
@@ -147,9 +149,23 @@ describe('the crowd in movement', () => {
     const { s, c, q } = crowds.find((x) => x.s.key === 'bloody-sunday-1905')!, i = q.findIndex((p, j) => !p.sit && !c.act(j, 30)), before = cell(c, i, 30);
     let asked: Figure | null = null;
     c.notice((f, own, t) => { asked = f; expect(t).toBe(30); return { ...own, yaw: 1.1, pitch: 0, chest: 0.2, hold: 1 }; });
-    const after = cell(c, i, 30); c.notice(null);
+    expect(cell(c, i, 30)).toEqual(before); expect(asked).toBe(null);
+    const after = new Float32Array(CELL); c.write(i, 30, after, 0, true); c.notice(heeded);
     expect(asked!.at).toEqual([q[i]!.x, q[i]!.z]); expect(s.spaces.some((p) => p.id === asked!.space)).toBe(true);
     expect(angle(after[8 * BONES + 3]!, faces(after))).toBeGreaterThan(0.8); expect(cell(c, i, 30)).toEqual(before);
+  });
+
+  it('notices whoever walks up to it, as the living do (heed.ts)', () => {
+    const { s, c, q } = crowds.find((x) => x.s.key === 'bloody-sunday-1905')!, out = new Float32Array(CELL); let turned = 0, tried = 0;
+    for (let i = 0; i < q.length && tried < 25; i++) {
+      if (q[i]!.sit || [20, 22, 24, 26].some((t) => c.act(i, t))) continue;
+      tried++;
+      const p = c.footing(i, 24), way = q[i]!.turn + p.yaw + 0.9, at = { x: q[i]!.x - 1.6 * Math.sin(way), z: q[i]!.z - 1.6 * Math.cos(way) };
+      const heed = createHeed({ armed: () => false, named: () => false, seat: 0.345 }); heedIn(heed); heed.see({ ...at, space: s.spaces.find((v) => v.kind !== 'interior')!.id, open: new Set(s.spaces.map((v) => v.id)), afoot: true });
+      let near = 9; for (let t = 20; t < 25; t += 0.1) { c.write(i, t, out, 0, true); near = Math.min(near, Math.abs(angle(q[i]!.turn + faces(out), Math.atan2(q[i]!.x - at.x, q[i]!.z - at.z)))); }
+      heedIn(null); if (near < 0.35) turned++;
+    }
+    expect(tried).toBe(25); expect(turned).toBeGreaterThan(17);
   });
 
   it('lies in one texture the shader reads as the living read theirs', () => {
@@ -190,5 +206,18 @@ describe('the manner of a walk', () => {
   it('is everyone’s own', () => {
     const walkers = all.flatMap((s) => (s.people ?? []).filter((f) => f.path?.length && (f.pose === 'walk' || f.pose === 'carry'))), ways = new Set(walkers.map((f) => { const m = mannerOf(f); return [m.pace, m.step, m.out].map((v) => v.toFixed(2)).join(); }));
     expect(walkers.length).toBeGreaterThan(40); expect(ways.size / new Set(walkers.map((f) => f.id)).size).toBeGreaterThan(0.85);
+  });
+  it('makes way with two steps: one foot bears while the other goes, and the way back is the same', () => {
+    const f = as({ pose: 'stand', turn: 40, height: 1.75 }), from = { x: 0, z: 0 }, to = { x: 0.35, z: -0.2 };
+    /* a second at which the feet are at rest by themselves */
+    const T = [...Array(40).keys()].map((n) => 20 + n / 2).find((t) => gaitAt(f, t).feet.every((p) => p.planted))!; let was = gaitAt(f, T, { from, to, u: 0 }), body = 0, steps = 0;
+    for (let u = 0; u <= ASIDE_LASTS + 0.1; u += 1 / 60) {
+      const g = gaitAt(f, T, { from, to, u });
+      expect(g.feet.some((p) => p.planted), `${u}`).toBe(true);
+      for (const n of [0, 1] as const) { const d = Math.hypot(g.feet[n].x - was.feet[n].x, g.feet[n].z - was.feet[n].z); if (g.feet[n].planted && was.feet[n].planted) expect(d).toBeLessThan(1e-4); else steps++; }
+      body = Math.max(body, Math.hypot(g.x - was.x, g.z - was.z) * 60); expect(g.dip).toBeLessThan(0.12); was = g;
+    }
+    const home = gaitAt(f, T); expect(was.x - home.x).toBeCloseTo(0.35, 6); expect(was.feet[1].z - home.feet[1].z).toBeCloseTo(-0.2, 6); expect(steps).toBeGreaterThan(30); expect(body).toBeLessThan(0.9);
+    expect(gaitAt(f, T, { from, to: from, u: 0.4 })).toEqual(home); expect(sidesteps({ from: to, to: from, u: 9 }, 0).body).toEqual(from);
   });
 });

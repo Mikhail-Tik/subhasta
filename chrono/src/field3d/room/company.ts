@@ -12,7 +12,7 @@
 
 import type { Act, Figure } from '../../types/sandbox';
 import { WAYS } from './acts';
-import { habit, LEG, type Gait } from './gait';
+import { habit, LEG, stands, type Gait } from './gait';
 import { likenessOf } from './likeness';
 import { DRESSES, looksOf, SEAT, WOMEN } from './people';
 import { HANDS, personOf, SITS, stanceOf, type Gesture, type Held, type Person, type Sit } from './poses';
@@ -90,7 +90,7 @@ export interface Company {
   footing(i: number, t: number): Footing;
   /** the bones of a soul at a second, thirty texels (a turn and a place of each bone) and two of its own: how far the hands are closed, how
    *  far it is let down, the turn of the body; its shift on the ground (m, over the height), the second */
-  write(i: number, t: number, to: Float32Array, o: number): void;
+  write(i: number, t: number, to: Float32Array, o: number, close?: boolean): void;
   /** how a soul answers one who comes near (heed.ts): given it as a figure of the scene and its own look, the look it takes */
   notice(look: ((f: Figure, own: Regard, t: number) => Regard) | null): void;
 }
@@ -319,7 +319,13 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
   const figures = new Map<number, Figure>();
   const figureOf = (i: number): Figure => {
     let f = figures.get(i);
-    if (!f) { const s = souls[i]!, m = makes[s.make]!.figure; figures.set(i, (f = { ...m, id: `${data.id}/soul-${i}`, space: spaces[i] ?? '', pose: s.sit ? 'sit' : 'stand', at: [s.x, s.z], turn: (s.turn * 180) / Math.PI, height: 1.7 * s.tall })); }
+    if (!f) {
+      const s = souls[i]!, l = lives[i]!;
+      /* on the knees one is at prayer, in a rank on guard, in a company in a talk: each answers in its own manner */
+      f = { ...makes[s.make]!.figure, id: `${data.id}/soul-${i}`, space: spaces[i] ?? '', pose: l.seat === 'knees' ? 'pray' : s.sit ? 'sit' : l.group.of.length > 1 ? 'talk' : 'stand', at: [s.x, s.z], turn: (s.turn * 180) / Math.PI, height: 1.7 * s.tall, ...(ranked[i] ? { does: [{ act: 'stand-guard' }] } : {}) } as Figure;
+      figures.set(i, f);
+      stands.set(f, (t) => { const p = footing(i, t), on = l.seat === 'floor', c = Math.cos(s.turn), n = Math.sin(s.turn); return { x: s.x + (on ? (c * p.x + n * p.z) * s.tall : 0), z: s.z + (on ? (c * p.z - n * p.x) * s.tall : 0), heading: s.turn + (on ? p.yaw : 0), walking: 0 }; });
+    }
     return f;
   };
   /** how far the head goes to what lies at `r` from the body's front: no farther than a neck lets it, and what is right behind is only listened to */
@@ -335,7 +341,7 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
     const mine = speaker(g, n, b) === i, had = b > 0 && speaker(g, n, b - 1) === i, next = speaker(g, n, b + 1) === i;
     return { k, speaks: k * (mine ? (had ? 1 : smooth(v / 0.5)) * (next ? 1 : 1 - smooth((v - g.beat + 0.5) / 0.5)) : 0), yaw: mix(a0, a1, w), pitch: mix(lift(p), lift(q), w), beat: b };
   };
-  const gaze = (i: number, t: number, foot: Footing, busy: number): { regard: Regard; talk: number; speaks: number; said: ReturnType<typeof share> } => {
+  const gaze = (i: number, t: number, foot: Footing, busy: number, close = false): { regard: Regard; talk: number; speaks: number; said: ReturnType<typeof share> } => {
     const l = lives[i]!, clock = t * l.tempo + l.clock, turnedBy = l.seat === 'floor' ? foot.yaw : 0;
     /* where the eyes are: at what is before them, at whoever speaks, at a noise — each over the last by its share */
     let yaw = 0, pitch = 0, hold = 0;
@@ -354,7 +360,10 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
       look(own(to(q, s.x, s.z)), 0.02, 0.95 * (1 - busy) * over(u, 1.7 + 2 * dice(i, n, 55), 0.55, 0.8));
     }
     let regard: Regard = { yaw, pitch, chest: clamp(0.3 * yaw, -0.32, 0.32), hold };
-    if (watch) regard = watch(figureOf(i), regard, t);
+    if (watch && close) {
+      const r = watch(figureOf(i), regard, t), k = busy;
+      if (r !== regard) regard = { yaw: mix(r.yaw, regard.yaw, k), pitch: mix(r.pitch, regard.pitch, k), chest: mix(r.chest, regard.chest, k), hold: mix(r.hold, regard.hold, k) };
+    }
     return { regard, talk, speaks, said };
   };
   const row = new Float32Array(4 * ROW), LEANS = ['lean', 'stoop', 'roll', 'turn', 'yaw', 'nod', 'cock', 'shrug'] as const;
@@ -376,9 +385,9 @@ export function buildCompany(data: Peopled, given: readonly Soul[], makes: reado
       const b = Math.floor(u / g.beat);
       return { to: whom(g, i, n, b), speaks: speaker(g, n, b) === i };
     },
-    write(i, t, out, o4) {
+    write(i, t, out, o4, close) {
       const l = lives[i]!, clock = t * l.tempo + l.clock, foot = footing(i, t), acts = taken(i, t), busy = busyOf(acts), turnedBy = l.seat === 'floor' ? foot.yaw : 0;
-      const { regard, talk, speaks, said } = gaze(i, t, foot, busy);
+      const { regard, talk, speaks, said } = gaze(i, t, foot, busy, close);
       const moment = { t: clock, gait: STANDS, look: regard, me: l.me }, held: Held = stanceOf(l.sit ? PLAIN_FIGURE.sit : PLAIN_FIGURE.stand, l.person, moment, null, l.sit), st = held.stance;
       /* the hands at leisure give way to the talk, the talk to what is taken up */
       const laid: Held['over'] = [];

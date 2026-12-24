@@ -11,6 +11,7 @@ import type { Dress, Figure, RoomScene } from '../../types/sandbox';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, clothColor, clothNormal, clothPars, STUFF } from './cloth';
 import { atDetail } from './figure';
 import { buildCompany, CELL, type Company } from './company';
+import { heeded } from './heed';
 import { BONES_GLSL, jointsOf, KIND, SHOULDER, type V3 } from './skeleton';
 import { likenessOf } from './likeness';
 import { buildFigure, CAM_CLEAR, CLOTHED_GLSL, DRESSES, overDress, SEAT, skinOf, WOMEN, type DressSpec } from './people';
@@ -142,6 +143,8 @@ export function companyOf(data: Peopled): Company {
   if (!c) {
     const { souls, makes } = throngOf(data);
     c = buildCompany(data, souls, makes, { cold: furry(data), spaceOf: (s) => spaceAt(data.spaces, s.x, s.y + 1, s.z) });
+    /* they notice whoever walks among them as the living do (heed.ts, F-34) */
+    c.notice(heeded);
     if (data.clutter) lived.set(data.clutter, c);
   }
   return c;
@@ -433,8 +436,8 @@ export function bookOf(data: Peopled, slots: number): Book {
         let q = kept.get(i);
         if (!q) kept.set(i, (q = { n: NaN, pace, a: new Float32Array(CELL), b: new Float32Array(CELL) }));
         if (q.n !== n || q.pace !== pace) {
-          if (q.n === n - 1 && q.pace === pace) { const a = q.a; q.a = q.b; q.b = a; } else company.write(i, (n - phase[i]!) * pace, q.a, 0);
-          company.write(i, (n + 1 - phase[i]!) * pace, q.b, 0); q.n = n; q.pace = pace;
+          if (q.n === n - 1 && q.pace === pace) { const a = q.a; q.a = q.b; q.b = a; } else company.write(i, (n - phase[i]!) * pace, q.a, 0, true);
+          company.write(i, (n + 1 - phase[i]!) * pace, q.b, 0, true); q.n = n; q.pace = pace;
         }
         between(q.a, q.b, x - n, leaf, CELL * slot);
       });
@@ -454,8 +457,6 @@ export interface Throng {
   triangles(): number;
   /** the scene's second, and where the eye is (in the scene) */
   update(t: number, eye?: { x: number; y: number; z: number }): void;
-  /** how those near the eye answer one who comes up to them (heed.ts); null — they do not */
-  notice: Company['notice'];
   dispose(): void;
 }
 
@@ -604,7 +605,6 @@ ${SCARF}`)(shader);
     group, draws: 4,
     triangles: () => shown + 2 * count,
     update(t, eye) { uT.value = t; place(eye); book.update(t); },
-    notice(look) { book.company.notice(look); },
     dispose() {
       group.removeFromParent();
       book.texture.dispose(); near.dispose(); mid.dispose(); far.dispose(); spots.dispose(); spotGeo.dispose(); cloth.dispose(); wool.dispose(); depth.dispose(); (spots.material as THREE.Material).dispose();
