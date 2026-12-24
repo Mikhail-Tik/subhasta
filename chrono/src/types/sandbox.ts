@@ -44,7 +44,8 @@
    (`Clutter`, field3d/room/furniture.ts), four quiet wallpapers (`Material`); additive. Schema 2.24 (24 Dec 2026, S-11): the side a thing is looked
    at from (`RoomItem.seen`), a thing of the scene that lies in somebody's hands (`Prop` 'casket'); additive. Schema 2.25
    (24 Dec 2026, H-22; the same leave): a person's years, where a source gives them (`Figure.years`), a sabre at the side of one whose dress has none
-   (`Wears.sabre`), 52 figures in a scene; additive. A module
+   (`Wears.sabre`), 52 figures in a scene; additive. Schema 2.26 (24 Dec 2026, H-21; the same leave): the worn furniture of a communal flat of 1922
+   (`Clutter` 'sofa-worn', 'armchair-worn', 'chair-vienna', 'coats-hung', 'wash-set'); additive. A module
    beside the cartridge (the 1812 cartridge and its schemaVersion 2.2 are untouched). One file of data per scene under
    src/data/eras/timemachine/. The engine (field3d/room) knows no scene by name: it reads a RoomScene.
 
@@ -56,9 +57,9 @@
 import type { Certainty, Id, Provenance, SourceRecord } from './chronoglobe';
 
 /** The schema of the time machine's scenes: 2.16 (2.6 approved 16 Dec 2026, plus the dresses of 1812, Russian and French, and what a figure carries). A scene file names it; a scene of another version is refused. */
-export const ROOM_SCHEMA_VERSION = '2.25' as const;
-/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11) and 2.25 (H-22) only add to 2.17. */
-export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', ROOM_SCHEMA_VERSION] as const;
+export const ROOM_SCHEMA_VERSION = '2.26' as const;
+/** The versions the engine reads as they stand: 2.18, 2.19 (lane H: what people are busy with, their winter clothes), 2.20 (S-2) and 2.21 (V-1), 2.22 (H-8), 2.23 (R-16), 2.24 (S-11), 2.25 (H-22) and 2.26 (H-21) only add to 2.17. */
+export const ROOM_SCHEMA_READS = ['2.17', '2.18', '2.19', '2.20', '2.21', '2.22', '2.23', '2.24', '2.25', ROOM_SCHEMA_VERSION] as const;
 
 /** The four lenses of the scene's own bar. */
 export type Lens = 'history' | 'society' | 'science' | 'art';
@@ -505,8 +506,8 @@ export type Clutter = 'cart' | 'barrel' | 'amphora' | 'stele' | 'lantern' | 'tor
   | 'table-octagon' | 'table-card' | 'table-cloth' | 'desk-pedestal' | 'desk-office' | 'desk-lady' | 'buffet' | 'cupboard-low' | 'wardrobe'
   | 'bookcase' | 'etagere' | 'dressing-table' | 'washstand' | 'flower-stand' | 'wheelchair' | 'trumeau' | 'fireplace' | 'piano-covered'
   | 'plank-fence'
-  /* 2.24: an old sofa and an armchair in torn oilcloth, a bentwood chair, coats on nails (a communal flat of 1922) */
-  | 'sofa-worn' | 'armchair-worn' | 'chair-vienna' | 'coats-hung'
+  /* 2.26: an old sofa and an armchair in torn oilcloth, a bentwood chair, coats on nails, a basin and a jug (a communal flat of 1922) */
+  | 'sofa-worn' | 'armchair-worn' | 'chair-vienna' | 'coats-hung' | 'wash-set'
   /* 2.21: pictures on a wall painted by us in a general way (furniture.ts): a forest landscape in a gilt frame or a black carved one, a canvas
      of unnamed subject under dark varnish */
   | 'painting-wood' | 'painting-wood-black' | 'painting-varnish';
