@@ -52,7 +52,7 @@ function crossing(u: number): Laid[] {
 const sip = (t: number, period: number, up: Arm, rest: Arm, left?: Arm, tip = 0.1): Laid[] => { const k = sway(t, period); return [{ gesture: { right: rest, ...(left ? { left } : {}) }, k: 1 }, { gesture: { right: up, body: { nod: tip } }, k }]; };
 
 /** The doings, each a way of moving; what is not here is done by standing and looking (the head turns to whom it concerns). */
-const WAYS: Partial<Record<Act, Way>> = {
+export const WAYS: Partial<Record<Act, Way>> = {
   listen: (t, p) => habit(p.id, 951) < 0.45 ? one({ right: HANDS.chin, left: HANDS.prop, body: { cock: 0.1, lean: 0.03 } }) : one({ right: HANDS.over, left: HANDS.under, body: { cock: 0.09 * Math.sin(t * 0.3), lean: 0.05 } }),
   'look-out': (t, p, c) => c.seated ? one({ body: { lean: 0.05 } }) : habit(p.id, 952) < 0.4 ? [{ gesture: { right: to([0.05, 1.63, -0.155], [-0.92, 0.3, -0.2], [0.05, -0.75, 0.65], { curl: 0.1, elbow: [1, -0.6, 0] }) }, k: sway(t, 11) }] : one({ right: HANDS.behind, left: HANDS.behindUnder, body: { lean: 0.02 } }),
   read: (t) => one({ right: BOOK, left: BOOK, body: { nod: -0.36 + 0.02 * Math.sin(t * 0.8), stoop: 0.06 } }),
@@ -92,7 +92,7 @@ const WAYS: Partial<Record<Act, Way>> = {
   embrace: (t) => one({ right: to([0.02, 1.33, -0.44], [-0.93, 0.1, -0.1], [0.05, 0, 0.99], { curl: 0.2, elbow: [1, -0.4, 0] }), left: to([-0.02, 1.2, -0.44], [-0.93, 0.1, -0.1], [0.05, 0, 0.99], { curl: 0.2, elbow: [1, -0.5, 0] }), body: { lean: 0.1, cock: 0.14, nod: -0.1 + 0.02 * Math.sin(t * 1.2) } }),
   dress: (t) => { const s = sway(t, 5); return one({ right: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, left: { ...HANDS.lapel, at: [0.09, 1.3 - 0.16 * s, -0.17] }, body: { nod: -0.22, shrug: 0.02 * (1 - s) } }); },
   vote: (t) => [{ gesture: { right: CHEST }, k: 1 }, { gesture: { right: to([0.08, 1.12, -0.43], [-0.15, -0.72, -0.68], [-0.85, 0, 0.5], { curl: 0.45 }), body: { lean: 0.1, nod: -0.25 } }, k: sway(t, 9) }],
-  signal: (t) => { const s = Math.sin(t * 2.6); return one({ right: { ...HAIL, at: [0.27 + 0.12 * s, 1.76, -0.16], curl: 0.9 }, body: { nod: 0.05 } }); },
+  signal: (t) => { const s = Math.sin(t * 2.4); return one({ right: { ...HAIL, at: [0.33 + 0.1 * s, 1.68, -0.25], curl: 0.9 }, body: { nod: 0.05 } }); },
   'stand-guard': (_t, _p, c) => c.prop === 'cap' ? one({ left: hang({ bend: 0.5, fore: 0.12, turn: 0.35, curl: 0.6 }) }) : [],
   wait: (_t, _p, c) => c.prop === 'cap' ? one({ left: to([0.1, 0.96, -0.2], [-0.62, -0.62, -0.4], [-0.5, 0.1, 0.86], { curl: 0.6 }), right: HANDS.over }) : [],
   phone: (t) => one({ right: to([0.115, 1.5, -0.055], [-0.15, 0.95, 0.25], [-0.98, 0.1, 0.1], { curl: 0.75, elbow: [0.8, -1, -0.1] }), left: HANDS.under, body: { cock: 0.12, nod: -0.05 + 0.03 * Math.sin(t * 1.4) } }),
@@ -105,7 +105,9 @@ WAYS.link = (t) => { const a = to([-0.015, 1.13 + 0.006 * Math.sin(t * 1.1), -0.
 /** What a figure is at, now: which of its doings, its gestures, what is in the hand, where it turns. */
 export interface Now { doing: Doing; n: number; k: number; laid: Laid[]; look: { yaw: number; pitch: number } | null }
 /** the seconds of a doing and of the rest after it */
-const LAST = 16, PAUSE = 4.5, LEAD = 1.0;
+const LAST = 16, PAUSE = 4.5;
+/** the seconds a hand takes to its work and back; an arm goes overhead more slowly */
+const lead = (a: Act): number => (a === 'signal' ? 2 : 1);
 
 /** The doings of the figures of a scene, one after another. `eye` gives a figure's eyes over its floor (m). */
 export function busy(list: readonly Figure[], people: readonly Person[], eye: (f: Figure) => number): (i: number, t: number) => Now | null {
@@ -130,7 +132,7 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
     while (u >= q.spans[n]!.last + q.spans[n]!.rest && n < q.spans.length - 1) { u -= q.spans[n]!.last + q.spans[n]!.rest; n++; }
     const { d, last, rest } = q.spans[n]!;
     if (u > last) return null;
-    const k = rest ? smooth(u / LEAD) * (1 - smooth((u - last + LEAD) / LEAD)) : 1, way = WAYS[d.act], clock = q.single && !rest ? t + q.off : u;
+    const by = lead(d.act), k = rest ? smooth(u / by) * (1 - smooth((u - last + by) / by)) : 1, way = WAYS[d.act], clock = q.single && !rest ? t + q.off : u;
     return { doing: d, n, k, laid: way ? way(clock, q.p, { seated: q.seated, prop: d.holds }) : [], look: q.looks[n]! };
   };
 }
