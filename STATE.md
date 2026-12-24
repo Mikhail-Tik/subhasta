@@ -18,6 +18,30 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+### 24 Dec 2026 — R-12: «В это же время» of the world in the revolution film (6a391695, 4f185780, docs 407ffcaa)
+- 29 voices (raw/K.json, raw/L.json), each excerpt checked on its leaf: the Titanic (Mersey report, Beesley, Hardy), the Fourteen Points (Evening Star, House, Billy Sunday), Compiègne (the armistice text, Erzberger, Foch), Tsushima from Togo's side, Einstein in Bern (Annalen der Physik 1905, Moszkowski), the Balfour letter (Weizmann, Cecil), Sarajevo (Potiorek's deposition, Benedict, the Tribune), the Spanish flu (Massachusetts report 1919, Murtaugh's diary 1918); Gorky and Bunin as the word of the age. Seven new regions; the rule of three holds in every cell (release check errors == []).
+- Contexts say what happened there at the same time, no invented causality (the owner's principle of 23 Dec).
+
+- **F-32 (24 Dec 2026): the threshold — a door of a 1:1 scene is walked through (BOARD F-32; codex-fable; on the author's word of
+  24 Dec: «нужно начать проработать возможность зайти внутрь»).** `67fb4b1a`, `ad78d18f`, docs `3a57efee`. Until now a step into a door flew
+  the eye to the next space's first view: across the room, turned to that view's aim, the light changed at a stroke (in the
+  Ipatiev house a step into a door carried one 15,8 m). Now, for every scene and with no change to scenes' data or schema:
+  **A step** (`field3d/shared/threshold.ts` `crossingOf`): where the two sides of a door stand within 4,5 m on one floor or a
+  few steps apart (84 of the 126 door sides of the 35 scenes), the eye walks on through at a man's pace (`eye.cross`: straight,
+  no lift, no hop), stands 1,25 m beyond the far door and looks on the way it went; the scene takes the next space — light,
+  things, address — when the eye is in the doorway. **A passage:** a staircase or a way through a building (42 sides) is not
+  drawn to be walked — the picture dissolves to 0,3 (never to black) and the eye steps forward from the far door.
+  **The light is met, not switched** (`adaptation`): indoors from the open air the eye sees darker and opens; stepping out it is
+  dazzled and closes — about two seconds. **The door behind keeps quiet** until the eye has walked a pace away, so no door
+  takes one back. **Pressing** (`doorStepped`): where a wall or a porch holds the walker within 1,9 m of a door he faces and he
+  keeps walking for 0,3 s, that is a step into it. A space's button and a recorded view (`see`) work as before; a door with no
+  door back shows the next space's first view as before.
+  `tests/threshold.test.ts` (13: the numbers, every door of every scene, the engine's wiring). tsc, vitest 2016, pack, walk
+  clean. In a browser: Fili street → entry → hut → entry → street on foot; Pskov down the carriage's steps; the Finland
+  station's door; the Ipatiev house's stairs to the garden by a passage; no page errors.
+  **For the lanes that fill houses (B, H):** any scene gets this with an `interior` space and a pair of doors whose spots stand
+  near one another in the same coordinates; keep a door's spot 0,9 m clear of a block.
 - **v199 (24 Dec 2026): ChronoGlobe — likeness cards for the commanders of the smaller 1812 fields (board P-5, lane «Портреты», Claude).** Code `b660e202`, `eec8a9e8`. Wittgenstein (the Ushakov collection engraving, 1822), Oudinot, Davout, Murat and Ney (the Versailles portraits), Ney again and Eugène de Beauharnais (the sheet «Маршалы Наполеона»), all from «Отечественная война и русское общество» (1912, vol. 3: p. 106, sheets 20, 21; flag V); heights a guess, said so on each card. Osterman's field id `osterman` now finds the record `ostermann`, so he no longer stands at Ostrovno in a stranger's head. Guard test: every commander at a field's headquarters, Austerlitz included, has a record. 81 records. Checks: tsc clean, 2003 tests, pack, walk clean.
 - **F-31 (24 Dec 2026): things in the hand on the poorer grounds — Austerlitz, Moscow, Smolensk (BOARD F-31; codex-fable; on the
   author's word of 24 Dec: «продолжить предметы поля после Бородина… начиная с самой бедной. Каждая вещь лежит там, где её место

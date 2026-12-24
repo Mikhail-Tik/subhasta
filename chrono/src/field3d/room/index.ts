@@ -27,6 +27,7 @@ import { buildPeople } from './people';
 import { figureAt } from './who';
 import type { Neighbour } from '../shared/doors';
 import { aimOf, roomSight, type RoomSight } from '../shared/sight';
+import { adaptation, crossingOf, doorStepped } from '../shared/threshold';
 import { buildShafts, buildSky, buildSkyline, panesOf } from './atmosphere';
 import { buildNooks } from './nooks';
 import { surfaceSize } from './surfaces';
@@ -258,6 +259,16 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   let held = false;
 
   const spaceOf = (id: string) => data.spaces.find((s) => s.id === id) ?? data.spaces[0]!;
+  /* F-32, the threshold (field3d/shared/threshold.ts): a doorway walked through. `pass` — the eye is on its way through a door and
+     the scene takes the next space (its light, its things, its address) when the eye is in the doorway; `quiet` — the door it
+     came in by, which does not take it back until it has left it; `adapt` — the eye meeting the next space's light. */
+  let pass: { at: number; space: string; far: [number, number] } | null = null;
+  let quiet: { space: string; at: [number, number] } | null = null;
+  let adapt: { from: 'interior' | 'open'; to: 'interior' | 'open'; t0: number } | null = null;
+  const airOf = (id: string): 'interior' | 'open' => (spaceOf(id).kind === 'interior' ? 'interior' : 'open');
+  /* how long the eye has been walking without getting on (a wall, a porch holds it): pressing at a door it faces is a step into it */
+  let pressed = 0;
+  const stoodAt = new THREE.Vector3();
   /** an obstacle's height: the tallest part of the fabric standing over it (a flight passes over a house, not through it) */
   const blockTop = (b: number[]) => {
     let top = 0;
@@ -428,6 +439,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   }
   /** a new state: the address, the things, the light, the bar; a space changed means a flight to it */
   function commit(next: SandboxState, fly = true) {
+    /* another hand changes the space while the eye is in a doorway (a space's button, a recorded view): the doorway is left */
+    if (pass && next.space !== state.space) pass = null;
     const spaceChanged = next.space !== state.space;
     const hourChanged = next.hour !== state.hour;
     state = next;
@@ -653,6 +666,30 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
   }
 
   let warm = false;
+  /** Through a door (F-32). A threshold whose two sides stand together is walked: the eye goes on at a man's pace and stands a
+   *  pace inside, looking where it was going; the scene takes the next space when the eye is half-way. A staircase or a passage
+   *  is not drawn to be walked: the picture dissolves a little and the eye steps forward from the far door. A door with no door
+   *  back shows the next space's own first view, as before. */
+  function through(here: (typeof data.spaces)[number], d: (typeof data.spaces)[number]['doors'][number], now: number) {
+    const next = spaceOf(d.to), back = next.doors.find((q) => q.to === here.id);
+    const c = crossingOf({ x: camera.position.x, z: camera.position.z }, { at: d.at, floor: here.floor ?? 0 },
+      back ? { at: back.at, floor: next.floor ?? 0 } : null, eye.yaw, EYE);
+    if (!c) { commit({ ...state, space: d.to }); return; }
+    const to = new THREE.Vector3(c.to[0], c.to[1], c.to[2]), aim = new THREE.Vector3(c.aim[0], c.aim[1], c.aim[2]);
+    if (c.kind === 'step') {
+      eye.cross(boundsOf(next.id), to, aim, c.ms);
+      pass = { at: now + (paused ? 0 : c.ms * 0.5), space: d.to, far: c.far };
+    } else {
+      if (!paused) canvas.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 640, easing: 'ease-out' });
+      adapt = { from: airOf(state.space), to: airOf(d.to), t0: now };
+      commit({ ...state, space: d.to }, false);
+      eye.start(boundsOf(next.id), to, aim, eye.lens);
+      if (paused) eye.settle();
+      quiet = { space: d.to, at: c.far };
+    }
+    dirty = true;
+  }
+
   function draw(now: number, covered: boolean) {
     if (signal.aborted || switching || document.hidden || covered) { previous = 0; return; }
     if (!gate.ready() || !warm) return;
@@ -661,10 +698,24 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     if (!paused && !held) seconds += dt;
     const { walking, moving } = eye.update(now, dt);
     clearHaze(now);
-    /* doors: walking up to one passes into its space without a cut */
-    if (walking && !holding && now - doorAt > 1500) {
-      const here = spaceOf(state.space), c = camera.position;
-      for (const d of here.doors) if (Math.hypot(c.x - d.at[0], c.z - d.at[1]) < 0.8) { doorAt = now; commit({ ...state, space: d.to }); break; }
+    /* the eye is in the doorway: the scene takes the next space — its light, its things, its address — and the eye begins to
+       meet that light; the door it came in by keeps quiet until it has walked away from it */
+    if (pass && now >= pass.at) {
+      const p = pass;
+      pass = null;
+      adapt = { from: airOf(state.space), to: airOf(p.space), t0: now };
+      commit({ ...state, space: p.space }, false);
+      quiet = { space: p.space, at: p.far };
+    }
+    if (quiet && (quiet.space !== state.space || Math.hypot(camera.position.x - quiet.at[0], camera.position.z - quiet.at[1]) > 1.1)) quiet = null;
+    /* doors: walking up to one — or pressing on at one that a wall or a porch keeps a pace away — passes through it into its
+       space, on foot, without a cut (shared/threshold.ts) */
+    pressed = walking && dt > 0 && camera.position.distanceToSquared(stoodAt) < (0.25 * dt) ** 2 ? pressed + dt : 0;
+    stoodAt.copy(camera.position);
+    if (walking && !holding && !pass && now - doorAt > 1500) {
+      const here = spaceOf(state.space);
+      const i = doorStepped(here.doors, camera.position, eye.yaw, pressed, quiet ? here.doors.findIndex((d) => d.at[0] === quiet!.at[0] && d.at[1] === quiet!.at[1]) : -1);
+      if (i >= 0) { doorAt = now; pressed = 0; through(here, here.doors[i]!, now); }
     }
     const lit = fireLevel(), f = lit * flicker(seconds);
     fire.intensity = 14 * f;
@@ -731,7 +782,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
     const outdoorsLive = outdoors?.update(seconds) ?? false;
-    if (!moving && !walking && !dirty && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
+    if (!moving && !walking && !dirty && !pass && !adapt && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();
     project();
@@ -741,7 +792,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomSce
     try {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       /* the thing in hand has its own studio light: the eye closes to it as the thing comes up */
-      renderer.toneMappingExposure = 1.2 * (1 + (opened - 1) * (1 - handK));
+      /* …and it meets the light of a space it has just stepped into: darker at first indoors, dazzled out of doors (F-32) */
+      const meets = adapt ? adaptation(adapt.from, adapt.to, now - adapt.t0) : 1;
+      if (adapt && Math.abs(meets - 1) < 0.004) adapt = null;
+      renderer.toneMappingExposure = 1.2 * (1 + (opened - 1) * (1 - handK)) * meets;
       /* the thing in hand is drawn last over a cleared depth: a wall or a table nearer than the hand never cuts it */
       const held = holding && handK > 0.01 ? things.get(holding)?.mesh : undefined;
       if (held) {

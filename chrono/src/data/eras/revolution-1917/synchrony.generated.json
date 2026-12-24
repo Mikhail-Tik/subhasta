@@ -931,6 +931,39 @@
   }
  },
  {
+  "id": "rev-voice-k-13",
+  "chapterId": "p1-empire",
+  "date": {
+   "start": "1903-01-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Горький, «На дне»: «Человек… Это звучит… гордо!»",
+  "context": "Пьеса Горького «На дне»: в 1903 г. петербургское «Знание» выпускает уже восьмое издание — 38-я тысяча экземпляров, по 60 копеек. Монолог Сатина — «арестанта, убийцы, шулера», как он сам себя зовёт.",
+  "excerpt": {
+   "text": "Человек — вот правда! … Все — в человеке, все для человека! Существует только человек, все же остальное — дело его рук и его мозга! Чело-век! Это — великолепно! Это звучит… гордо! Че-ло-век! Надо уважать человека! Не жалеть… не унижать его жалостью… уважать надо!",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gorky-na-dne-1903",
+   "citationDetail": "с. 155",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург, издательство «Знание», Невский, 92",
+   "coord": {
+    "lat": 59.9322,
+    "lng": 30.356
+   }
+  },
+  "people": [
+   "gorky"
+  ]
+ },
+ {
   "id": "rev-voice-p1-empire-4",
   "chapterId": "p1-empire",
   "date": {
@@ -1316,6 +1349,44 @@
   ]
  },
  {
+  "id": "rev-voice-k-20",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-01-01",
+   "precision": "year"
+  },
+  "regionId": "r-12",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Эйнштейн в патентном бюро: «буря с внезапностью урагана»",
+  "context": "Александр Мошковский записывал беседы с Эйнштейном и в 1921 г. издал их книгой. Он рассказывает о трёх бернских годах эксперта по заявкам на изобретения — и о 1905-м.",
+  "excerpt": {
+   "text": "Einstein occupied himself here from 1902 to 1905 as a technical expert, that is, as an examiner of applications for patents… In 1905, in the midst of his work, the storm broke loose in him with the suddenness of a hurricane.",
+   "lang": "en",
+   "translation": {
+    "text": "С 1902 по 1905 г. Эйнштейн служил здесь техническим экспертом, то есть рассматривал заявки на патенты… В 1905-м, посреди этой работы, в нём с внезапностью урагана разразилась буря",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "moszkowski-1921",
+   "citationDetail": "p. 229",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берн, Швейцарское патентное бюро",
+   "coord": {
+    "lat": 46.947,
+    "lng": 7.444
+   }
+  },
+  "people": [
+   "einstein"
+  ],
+  "later": true
+ },
+ {
   "id": "rev-voice-2-1905-1",
   "chapterId": "2-1905",
   "date": {
@@ -1408,6 +1479,191 @@
     "lng": 30.2745
    }
   }
+ },
+ {
+  "id": "rev-voice-k-19",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-03-17",
+   "precision": "day"
+  },
+  "regionId": "r-12",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "«Анналы физики» получают из Берна статью о квантах света",
+  "context": "Весной 1905 г. лейпцигский журнал «Анналы физики», который редактирует Пауль Друде, регистрирует рукопись из Берна: 26-летний эксперт патентного бюро Альберт Эйнштейн предлагает считать свет потоком порций энергии.",
+  "excerpt": {
+   "text": "6. Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt; von A. Einstein. … Bern, den 17. März 1905. … (Eingegangen 18. März 1905.)",
+   "lang": "de",
+   "translation": {
+    "text": "6. Об одной эвристической точке зрения, касающейся возникновения и превращения света; А. Эйнштейн. … Берн, 17 марта 1905 г. … (Поступила 18 марта 1905 г.)",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annalen-17-1-1905",
+   "citationDetail": "S. 132, 148",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берн",
+   "coord": {
+    "lat": 46.948,
+    "lng": 7.4474
+   }
+  },
+  "people": [
+   "einstein"
+  ]
+ },
+ {
+  "id": "rev-voice-k-10",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-05-27",
+   "precision": "day"
+  },
+  "regionId": "r-24",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Того поднимает сигнал: «Судьба Империи решается в этом бою»",
+  "context": "27 мая 1905 г., Цусимский пролив, японская сторона. Около двух часов дня адмирал Того видит русскую эскадру и даёт сигнал всему флоту. Его рапорт о бое японский издатель печатает по-английски.",
+  "excerpt": {
+   "text": "…I signalled to the vessels within the range of my vision to this effect: — \"The rise or fall of the Empire depends upon the result of this engagement; do your utmost, every one of you.\"",
+   "lang": "en",
+   "translation": {
+    "text": "…я дал сигнал всем судам, что были в поле зрения, такого смысла: «Возвышение или падение Империи зависит от исхода этого боя; пусть каждый из вас сделает всё, что может»",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "kinkodo-war-3-1905",
+   "citationDetail": "p. 1235–1236",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Цусимский пролив, у острова Окиносима",
+   "coord": {
+    "lat": 34.3,
+    "lng": 130.1
+   }
+  },
+  "people": [
+   "togo"
+  ]
+ },
+ {
+  "id": "rev-voice-k-11",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-05-27",
+   "precision": "day"
+  },
+  "regionId": "r-24",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Семёнов с «Суворова»: японцы поворачивают «последовательно»",
+  "context": "Русская сторона того же часа: Владимир Семёнов, офицер штаба Рожественского на «Князе Суворове», видит, как японская колонна разворачивается на виду у эскадры.",
+  "excerpt": {
+   "text": "The Japanese ships had suddenly commenced to turn \"in succession\" to port, reversing their course!",
+   "lang": "en",
+   "translation": {
+    "text": "Японские корабли вдруг начали поворот «последовательно» влево, ложась на обратный курс!",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "semenoff-tsushima-1912",
+   "citationDetail": "p. 53",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Цусимский пролив, у острова Окиносима",
+   "coord": {
+    "lat": 34.3,
+    "lng": 130.1
+   }
+  },
+  "people": [
+   "semenov-vladimir"
+  ]
+ },
+ {
+  "id": "rev-voice-k-12",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-05-28",
+   "precision": "day"
+  },
+  "regionId": "r-24",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Того: победа — «добродетели Императора, а не людской силе»",
+  "context": "Конец того же рапорта: подсчитав потопленные и взятые русские корабли, адмирал Того объясняет победу не своим искусством, а добродетелями императора и духами предков.",
+  "excerpt": {
+   "text": "The fact that in spite of these circumstances, our Combined Fleet has been able to win a victory and achieve such a miraculous success as above described, must be attributed to the illustrious virtues of H.M. the Emperor and not to any human power.",
+   "lang": "en",
+   "translation": {
+    "text": "То, что вопреки этим обстоятельствам наш Соединённый флот смог победить и добиться столь чудесного успеха, следует приписать светлым добродетелям Его Величества Императора, а не какой-либо человеческой силе",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "kinkodo-war-3-1905",
+   "citationDetail": "p. 1250",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Цусимский пролив, у острова Окиносима",
+   "coord": {
+    "lat": 34.3,
+    "lng": 130.1
+   }
+  },
+  "people": [
+   "togo"
+  ]
+ },
+ {
+  "id": "rev-voice-k-21",
+  "chapterId": "2-1905",
+  "date": {
+   "start": "1905-06-30",
+   "precision": "day"
+  },
+  "regionId": "r-12",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Эйнштейн, «К электродинамике движущихся тел»",
+  "context": "Летом 1905 г. в журнал приходит вторая бернская рукопись Эйнштейна. Она начинается с мелочи — магнит и проводник, — а ведёт к «принципу относительности».",
+  "excerpt": {
+   "text": "3. Zur Elektrodynamik bewegter Körper; von A. Einstein. Daß die Elektrodynamik Maxwells — wie dieselbe gegenwärtig aufgefaßt zu werden pflegt — in ihrer Anwendung auf bewegte Körper zu Asymmetrien führt, welche den Phänomenen nicht anzuhaften scheinen, ist bekannt.",
+   "lang": "de",
+   "translation": {
+    "text": "3. К электродинамике движущихся тел; А. Эйнштейн. Известно, что электродинамика Максвелла — в том виде, в каком её обычно понимают сейчас, — в приложении к движущимся телам ведёт к асимметриям, которые, по-видимому, не присущи самим явлениям",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "annalen-17-5-1905",
+   "citationDetail": "S. 891",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Берн",
+   "coord": {
+    "lat": 46.948,
+    "lng": 7.4474
+   }
+  },
+  "people": [
+   "einstein"
+  ]
  },
  {
   "id": "rev-voice-1-japan-3",
@@ -1844,6 +2100,39 @@
   }
  },
  {
+  "id": "rev-voice-l-7",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1908-01-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Горький, «Мать»: «дрожал и ревел фабричный гудок»",
+  "context": "Роман Горького «Мать» открывается рабочей слободкой у фабрики: гудок, грязь, трубы. В 1908 г. берлинское издательство русских авторов Ладыжникова выпускает второе издание романа.",
+  "excerpt": {
+   "text": "Каждый день над рабочей слободкой, в дымном, масляном воздухе, дрожал и ревел фабричный гудок, и, послушные зову силы пара, из маленьких серых домов суетливо выбегали на улицу, точно испуганные тараканы, угрюмые люди, не успевшие освежить сном свои мускулы. … Угрюмо и строго маячили высокие черные трубы, поднимаясь над слободкой, точно толстые палки.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gorky-mat-1908",
+   "citationDetail": "с. 5 (часть первая, гл. I)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург (роман издан в Берлине, у Ладыжникова)",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "gorky"
+  ]
+ },
+ {
   "id": "rev-voice-c23-1",
   "chapterId": "3-duma",
   "date": {
@@ -2078,6 +2367,109 @@
   "people": [
    "manukhin"
   ]
+ },
+ {
+  "id": "rev-voice-k-1",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1912-04-15",
+   "precision": "day"
+  },
+  "regionId": "r-21",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Суд о «Титанике»: «скрылся в 2.20 ночи»",
+  "context": "Ночью 15 апреля 1912 г. в Северной Атлантике тонет «Титаник». Британское расследование лорда Мерси восстанавливает последние минуты по показаниям выживших; в Вашингтоне отчёт перепечатан в том же году.",
+  "excerpt": {
+   "text": "She became more perpendicular and finally absolutely perpendicular, when she went slowly down. After sinking as far as the after part of the boat deck she went down more quickly. The ship disappeared at 2.20 a. m.",
+   "lang": "en",
+   "translation": {
+    "text": "Судно вставало всё отвеснее и наконец встало совсем отвесно — и медленно пошло вниз. Уйдя в воду до кормовой части шлюпочной палубы, оно стало погружаться быстрее. Судно скрылось в 2.20 ночи",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "titanic-inquiry-1912",
+   "citationDetail": "p. 45",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Северная Атлантика, место гибели «Титаника»",
+   "coord": {
+    "lat": 41.7667,
+    "lng": -50.2333
+   }
+  }
+ },
+ {
+  "id": "rev-voice-k-2",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1912-04-15",
+   "precision": "day"
+  },
+  "regionId": "r-21",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Бисли из шлюпки: огни «Титаника» гаснут",
+  "context": "Пассажир «Титаника» Лоуренс Бисли спасся в шлюпке и в том же 1912 г. выпустил книгу о гибели лайнера. Глава «Гибель — из шлюпки»: он смотрит с воды.",
+  "excerpt": {
+   "text": "And then, as we gazed awe-struck, she tilted slowly up… until she attained a vertically upright position; and there she remained — motionless! As she swung up, her lights, which had shone without a flicker all night, went out suddenly, came on again for a single flash, then went out altogether.",
+   "lang": "en",
+   "translation": {
+    "text": "А потом, пока мы в оцепенении смотрели, он медленно поднялся… пока не встал вертикально, — и замер! Когда он поднимался, его огни, всю ночь горевшие ровно, вдруг погасли, вспыхнули ещё раз — и погасли совсем",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "beesley-1912",
+   "citationDetail": "p. 115",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Северная Атлантика, место гибели «Титаника»",
+   "coord": {
+    "lat": 41.7667,
+    "lng": -50.2333
+   }
+  }
+ },
+ {
+  "id": "rev-voice-k-3",
+  "chapterId": "3-duma",
+  "date": {
+   "start": "1912-04-15",
+   "precision": "day"
+  },
+  "regionId": "r-21",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Гарди: «Схождение двух» — корабль и айсберг",
+  "context": "Томас Гарди отвечает на гибель «Титаника» стихами «Схождение двух»: роскошь лайнера лежит на дне, по зеркалам ползёт морской червь. Стихотворение вошло в его сборник 1914 г.",
+  "excerpt": {
+   "text": "In a solitude of the sea / Deep from human vanity, / And the Pride of Life that planned her, stilly couches she. // Steel chambers, late the pyres / Of her salamandrine fires, / Cold currents thrid, and turn to rhythmic tidal lyres.",
+   "lang": "en",
+   "translation": {
+    "text": "В пустыне моря, вдали от людской суеты и от Гордыни Жизни, что её задумала, тихо лежит она. Стальные залы, где недавно пылали её саламандровы огни, пронизаны холодными течениями — и стали лирами мерного прилива",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "hardy-satires-1914",
+   "citationDetail": "p. 9 («The Convergence of the Twain (Lines on the loss of the “Titanic”)», строфы I–II)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Северная Атлантика, место гибели «Титаника»",
+   "coord": {
+    "lat": 41.7667,
+    "lng": -50.2333
+   }
+  },
+  "later": true
  },
  {
   "id": "rev-voice-3-duma-4",
@@ -2385,6 +2777,118 @@
   "later": true
  },
  {
+  "id": "rev-voice-l-1",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-06-28",
+   "precision": "day"
+  },
+  "regionId": "r-sarajevo",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Потиорек в машине эрцгерцога: «Их Высочества сидели спокойно»",
+  "context": "28 июня 1914 г., Сараево. Глава Боснии фельдцейхмейстер Оскар Потиорек едет в одном автомобиле с эрцгерцогом Францем Фердинандом и герцогиней Гогенберг. Его показание оглашено на суде над участниками покушения.",
+  "excerpt": {
+   "text": "Im selben Augenblicke hörte ich in meiner unmittelbaren Nähe zwei, vielleicht auch drei, vier schwere Schüsse. … Die Detonation der Schüsse war sehr schwach. Ich glaubte, die Schüsse hätten auch diesmal ihr Ziel verfehlt; denn die Hoheiten saßen ruhig aufrecht.",
+   "lang": "de",
+   "translation": {
+    "text": "В тот же миг я услышал совсем рядом два, может быть, три, четыре тяжёлых выстрела. … Звук выстрелов был очень слабым. Я думал, что выстрелы и на этот раз прошли мимо: ведь Их Высочества сидели спокойно и прямо",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "prozess-sarajewo-1918",
+   "citationDetail": "S. 157 («Aussage des Feldzeugmeisters Oskar Potiorek», с. 155–158)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Сараево, поворот с набережной Аппеля на улицу Франца Иосифа",
+   "coord": {
+    "lat": 43.8578,
+    "lng": 18.4289
+   }
+  },
+  "people": [
+   "potiorek",
+   "franz-ferdinand"
+  ]
+ },
+ {
+  "id": "rev-voice-l-3",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-06-29",
+   "precision": "day"
+  },
+  "regionId": "r-sarajevo",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Нью-Йорк о Сараеве: ещё одна «трагическая страница» Габсбургов",
+  "context": "Наутро после убийства передовица «Нью-Йорк трибюн» «Та трагедия в Сараеве» перебирает несчастья Франца Иосифа — Максимилиан в Мексике, Рудольф, императрица Елизавета — и гадает, удержится ли двуединая монархия.",
+  "excerpt": {
+   "text": "Yesterday's double assassination in Sarayevo writes another tragic page in the history of the unfortunate Hapsburg dynasty. … No country in Europe is to-day in such a condition of unstable equilibrium as Austria-Hungary is, and the sudden ending of Archduke Francis Ferdinand's career will make conditions more chaotic than ever.",
+   "lang": "en",
+   "translation": {
+    "text": "Вчерашнее двойное убийство в Сараеве вписывает ещё одну трагическую страницу в историю злосчастной династии Габсбургов. … Ни одна страна Европы не пребывает сегодня в столь шатком равновесии, как Австро-Венгрия, и внезапный конец пути эрцгерцога Франца Фердинанда сделает положение ещё хаотичнее",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "nytribune-1914-06-29",
+   "citationDetail": "p. 8, передовая «That Tragedy at Sarayevo»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Сараево (отклик из Нью-Йорка)",
+   "coord": {
+    "lat": 43.8578,
+    "lng": 18.4289
+   }
+  },
+  "people": [
+   "franz-ferdinand"
+  ]
+ },
+ {
+  "id": "rev-voice-k-22",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-07-21",
+   "precision": "day"
+  },
+  "regionId": "petrograd",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Эхо Сараева в Зимнем: Пуанкаре и посол Австро-Венгрии",
+  "context": "21 июля 1914 г., приём в Зимнем дворце в честь президента Франции. Посол Морис Палеолог видит, как Пуанкаре заговаривает с австрийским послом об убийстве эрцгерцога в Сараеве — и тот отвечает холодно.",
+  "excerpt": {
+   "text": "After a few words of sympathy on the assassination of the Archduke Francis Ferdinand, the President asked Szapary: \"Have you any news of Serbia?\" \"The judicial enquiry is proceeding,\" Szapary replied coldly.",
+   "lang": "en",
+   "translation": {
+    "text": "Сказав несколько слов сочувствия по поводу убийства эрцгерцога Франца Фердинанда, президент спросил Сапари: «Есть ли у вас новости из Сербии?» — «Судебное следствие идёт», — холодно ответил Сапари",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "paleologue-en-1925-t1",
+   "citationDetail": "p. 18",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург, Зимний дворец",
+   "coord": {
+    "lat": 59.9399,
+    "lng": 30.3146
+   }
+  },
+  "people": [
+   "poincare"
+  ]
+ },
+ {
   "id": "rev-voice-4-war-1",
   "chapterId": "4-war",
   "date": {
@@ -2423,6 +2927,44 @@
   ]
  },
  {
+  "id": "rev-voice-l-2",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1914-10-01",
+   "precision": "month"
+  },
+  "regionId": "r-sarajevo",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Американка в ратуше Сараева за двенадцать недель до выстрелов",
+  "context": "В марте — апреле 1914 г. Клэр Бенедикт с матерью едет по Далмации, Черногории и Боснии. В Сараеве их вызывают в ратушу, в полицию. Книга «Шесть месяцев» вышла осенью того же года; голос датирован выходом книги.",
+  "excerpt": {
+   "text": "When we entered the fine new Town Hall, from which twelve weeks later the Archduke and his wife went forth to meet their death, we were civilly received by the authorities, several of whom proved to be from Vienna. … They replied that Sarajevo being a fortified town, they must be constantly on their guard against spies.",
+   "lang": "en",
+   "translation": {
+    "text": "Когда мы вошли в прекрасную новую ратушу — ту самую, откуда двенадцать недель спустя эрцгерцог и его жена выехали навстречу смерти, — власти приняли нас учтиво; несколько чиновников оказались из Вены. … Нам ответили, что Сараево — город-крепость и им приходится всё время остерегаться шпионов",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "benedict-1914",
+   "citationDetail": "p. 16",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Сараево, ратуша",
+   "coord": {
+    "lat": 43.859,
+    "lng": 18.4335
+   }
+  },
+  "people": [
+   "benedict-clare"
+  ],
+  "later": true
+ },
+ {
   "id": "rev-voice-g-19",
   "chapterId": "4-war",
   "date": {
@@ -2453,6 +2995,39 @@
   },
   "people": [
    "gippius"
+  ]
+ },
+ {
+  "id": "rev-voice-k-15",
+  "chapterId": "4-war",
+  "date": {
+   "start": "1915-01-01",
+   "precision": "year"
+  },
+  "regionId": "petrograd",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Бунин, «Деревня»: «Да она вся — деревня»",
+  "context": "В 1915 г. повесть Бунина «Деревня», написанная в Москве в 1909–1910 гг., выходит в его полном собрании у Маркса в Петрограде — приложением к «Ниве». Разговор Кузьмы со стариком Балашкиным.",
+  "excerpt": {
+   "text": "— Про деревню бы надо, про народ, — сказал Кузьма. — Вот, сами же вы говорите: Россия, Россия… — А Сухоносый не народ, не Россия? Да она вся — деревня, на носу заруби себе это!",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "bunin-pss-5-1915",
+   "citationDetail": "т. 5, с. 67",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград, Т-во А. Ф. Маркс",
+   "coord": {
+    "lat": 59.915,
+    "lng": 30.303
+   }
+  },
+  "people": [
+   "bunin"
   ]
  },
  {
@@ -3723,6 +4298,81 @@
   ]
  },
  {
+  "id": "rev-voice-k-16",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-02",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Письмо Бальфура: «национальный очаг» в Палестине",
+  "context": "2 ноября 1917 г., за пять дней до восстания в Петрограде, министр иностранных дел Великобритании Артур Бальфур пишет лорду Ротшильду: правительство поддерживает еврейский «национальный очаг» в Палестине — с оговоркой о правах нееврейских общин.",
+  "excerpt": {
+   "text": "\"His Majesty's Government view with favour the establishment in Palestine of a national home for the Jewish people, and will use their best endeavours to facilitate the achievement of this object, it being clearly understood that nothing shall be done which may prejudice the civil and religious rights of existing non-Jewish communities in Palestine…\"",
+   "lang": "en",
+   "translation": {
+    "text": "«Правительство Его Величества благосклонно относится к созданию в Палестине национального очага для еврейского народа и приложит все усилия, чтобы облегчить достижение этой цели, при ясном понимании, что не будет сделано ничего, что могло бы ущемить гражданские и религиозные права существующих нееврейских общин в Палестине…»",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "gb-palestine-jews-1918",
+   "citationDetail": "ненумерованная страница перед с. 11 («The Charter of Zionism. Letter from the British Government»)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Форин-офис",
+   "coord": {
+    "lat": 51.5034,
+    "lng": -0.1276
+   }
+  },
+  "people": [
+   "balfour"
+  ]
+ },
+ {
+  "id": "rev-voice-k-17",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-02",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Вейцман у дверей кабинета: «Доктор Вейцман, мальчик!»",
+  "context": "Лидер английских сионистов Хаим Вейцман ждёт за дверью, пока военный кабинет утверждает текст. Через тридцать с лишним лет он вспоминает, как Марк Сайкс вынес ему документ.",
+  "excerpt": {
+   "text": "While the cabinet was in session, approving the final text, I was waiting outside, this time within call. Sykes brought the document out to me, with the exclamation: \"Dr. Weizmann, it's a boy!\" Well — I did not like the boy at first. He was not the one I had expected. But I knew that this was a great departure.",
+   "lang": "en",
+   "translation": {
+    "text": "Пока кабинет заседал, утверждая окончательный текст, я ждал снаружи — на этот раз так, чтобы меня можно было позвать. Сайкс вынес мне документ с возгласом: «Доктор Вейцман, мальчик!» Что ж — поначалу мальчик мне не понравился. Он был не тот, кого я ждал. Но я понимал: это великий поворот",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "weizmann-1949",
+   "citationDetail": "p. 208",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Даунинг-стрит",
+   "coord": {
+    "lat": 51.5033,
+    "lng": -0.1275
+   }
+  },
+  "people": [
+   "weizmann"
+  ],
+  "later": true
+ },
+ {
   "id": "rev-voice-7-october-1",
   "chapterId": "7-october",
   "date": {
@@ -3927,6 +4577,40 @@
   ]
  },
  {
+  "id": "rev-voice-k-14",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-11-08",
+   "precision": "year"
+  },
+  "regionId": "petrograd",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Горький: «бешеная пляска» над развалинами России",
+  "context": "Первые недели после Октября: закрыта кадетская «Речь», в тюрьме министры Временного правительства. Горький отказывается идти с той частью рабочих, что действует «насилием и террором». Заметки вышли книгой в Петрограде в 1918 г.",
+  "excerpt": {
+   "text": "Я нахожу, что заткнуть кулаком рот «Речи» и других буржуазных газет только потому, что они враждебны демократии, — это позорно для демократии. … Пугать террором и погромами людей, которые не желают участвовать в бешеной пляске г. Троцкого над развалинами России — это позорно и преступно.",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "gorky-nesvoevr-1918",
+   "citationDetail": "с. 67",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петроград",
+   "coord": {
+    "lat": 59.9343,
+    "lng": 30.3351
+   }
+  },
+  "people": [
+   "gorky",
+   "trotsky"
+  ]
+ },
+ {
   "id": "rev-voice-life-23",
   "chapterId": "7-october",
   "date": {
@@ -4063,6 +4747,81 @@
   ]
  },
  {
+  "id": "rev-voice-k-18",
+  "chapterId": "7-october",
+  "date": {
+   "start": "1917-12-02",
+   "precision": "day"
+  },
+  "regionId": "r-1",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Роберт Сесил: «аравийские страны — арабам, Армения — армянам…»",
+  "context": "Воскресенье, 2 декабря 1917 г., Лондонский оперный театр: собрание благодарит правительство за декларацию. Лорд Роберт Сесил говорит, что главное слово дня — «освобождение», и приветствует в зале арабов и армян.",
+  "excerpt": {
+   "text": "We welcome among us not only the many thousands of Jews that I see, but also representatives of the Arabian and Armenian races who are also in this great struggle struggling to be free. (Hear, hear.) Our wish is that Arabian countries shall be for the Arabs, Armenia for the Armenians, and Judæa for the Jews. (Applause.)",
+   "lang": "en",
+   "translation": {
+    "text": "Мы приветствуем здесь не только многие тысячи евреев, которых я вижу, но и представителей арабского и армянского народов, которые в этой великой борьбе тоже борются за свободу. (Слушайте, слушайте.) Наше желание — чтобы аравийские страны были для арабов, Армения — для армян, а Иудея — для евреев. (Аплодисменты.)",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "gb-palestine-jews-1918",
+   "citationDetail": "p. 39",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Лондон, Лондонский оперный театр",
+   "coord": {
+    "lat": 51.5148,
+    "lng": -0.1196
+   }
+  },
+  "people": [
+   "cecil-robert"
+  ]
+ },
+ {
+  "id": "rev-voice-k-5",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-01-06",
+   "precision": "day"
+  },
+  "regionId": "r-22",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Полковник Хаус: «на гребне волны или на дне»",
+  "context": "Воскресенье, 6 января 1918 г., Белый дом. Советник президента Эдвард Хаус слушает, как Вильсон читает ему готовую речь целиком, и записывает разговор в дневник.",
+  "excerpt": {
+   "text": "When I returned the President was waiting and he read to me the message as a whole. I again congratulated him. . . . I felt that it was the most important document that he had ever penned, and remarked that he would either be on the crest of the wave after it had been delivered, or reposing peacefully in the depths.",
+   "lang": "en",
+   "translation": {
+    "text": "Когда я вернулся, президент ждал меня и прочёл мне послание целиком. Я снова его поздравил… Я чувствовал, что это самый важный документ из всех, что он написал, и заметил, что после этой речи он окажется либо на гребне волны, либо мирно на дне",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "house-papers-3-1928",
+   "citationDetail": "p. 342",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вашингтон, Белый дом",
+   "coord": {
+    "lat": 38.8977,
+    "lng": -77.0365
+   }
+  },
+  "people": [
+   "house-edward",
+   "wilson"
+  ]
+ },
+ {
   "id": "rev-voice-g-23",
   "chapterId": "8-brest",
   "date": {
@@ -4094,6 +4853,77 @@
   "people": [
    "trotsky"
   ]
+ },
+ {
+  "id": "rev-voice-k-4",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-01-08",
+   "precision": "day"
+  },
+  "regionId": "r-22",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "«Четырнадцать пунктов»: Россия — «испытание доброй воли»",
+  "context": "8 января 1918 г., в те же недели, что идут переговоры в Брест-Литовске, президент Вильсон читает Конгрессу программу мира из четырнадцати пунктов. Шестой пункт — о России; вечерняя газета Вашингтона печатает речь целиком.",
+  "excerpt": {
+   "text": "VI. The evacuation of all Russian territory… The treatment accorded Russia by her sister nations in the months to come will be the acid test of their good will, of their comprehension of her needs as distinguished from their own interests, and of their intelligent and unselfish sympathy.",
+   "lang": "en",
+   "translation": {
+    "text": "VI. Освобождение всей русской территории… То, как сёстры-нации обойдутся с Россией в ближайшие месяцы, станет решающим испытанием их доброй воли, их понимания её нужд в отличие от собственных интересов, их разумного и бескорыстного сочувствия",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "evening-star-1918-01-08",
+   "citationDetail": "p. 1, текст обращения, п. VI",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вашингтон, Капитолий",
+   "coord": {
+    "lat": 38.8899,
+    "lng": -77.0091
+   }
+  },
+  "people": [
+   "wilson"
+  ]
+ },
+ {
+  "id": "rev-voice-k-6",
+  "chapterId": "8-brest",
+  "date": {
+   "start": "1918-01-08",
+   "precision": "day"
+  },
+  "regionId": "r-22",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Проповедник Сандей: «какие бы ни были — поддержим»",
+  "context": "Тот же день в Вашингтоне: евангелист Билли Сандей ведёт в Табернакле зимние проповеди. Днём он отвлекается от темы и говорит о новой речи президента — газета приводит его слова.",
+  "excerpt": {
+   "text": "…Congress fourteen definite principles for which this country is fighting. I don't know what these fourteen are, and I don't care; whatever they are, we'll back him to the limit.",
+   "lang": "en",
+   "translation": {
+    "text": "…[президент дал] Конгрессу четырнадцать ясных принципов, за которые воюет эта страна. Не знаю, что это за четырнадцать, и знать не хочу: какие бы ни были, мы поддержим его до конца",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "evening-star-1918-01-09",
+   "citationDetail": "p. 5, раздел «Digresses From Program»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вашингтон, Табернакль Билли Сандея",
+   "coord": {
+    "lat": 38.899,
+    "lng": -77.007
+   }
+  }
  },
  {
   "id": "rev-voice-life-25",
@@ -4990,6 +5820,40 @@
   ]
  },
  {
+  "id": "rev-voice-l-6",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-09-01",
+   "precision": "month"
+  },
+  "regionId": "r-boston",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Мертох: «Страна у нас одна — в горе»",
+  "context": "Между записями о похоронах подруги, умершей от «этой странной болезни» (27 сентября), и о страхе перед эпидемией (30 сентября) Мэри Мертох вписывает в дневник четверостишие.",
+  "excerpt": {
+   "text": "There is no north, no south, / No east, no west; / Our country's one, / Bowed down in grief.",
+   "lang": "en",
+   "translation": {
+    "text": "Нет ни севера, ни юга, ни востока, ни запада: страна у нас одна — и она склонилась в горе",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "murtaugh-1918",
+   "citationDetail": "p. 49",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бостон, издательство «Четыре моря» (город автора в дневнике не назван)",
+   "coord": {
+    "lat": 42.3601,
+    "lng": -71.0589
+   }
+  }
+ },
+ {
   "id": "rev-voice-g-17",
   "chapterId": "e1-after",
   "date": {
@@ -5020,6 +5884,155 @@
   },
   "people": [
    "trotsky"
+  ]
+ },
+ {
+  "id": "rev-voice-l-5",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-09-30",
+   "precision": "day"
+  },
+  "regionId": "r-boston",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Дневник Мэри Мертох: «смерть повсюду»",
+  "context": "Американка Мэри Мертох ведёт дневник, пока её жених, лейтенант Филип, — во Франции, куда он уплыл летом 1918 г. Осенью 1918 г. в дневнике — «испанская инфлюэнца». Книга вышла в Бостоне в том же году; город, где она жила, в ней не назван.",
+  "excerpt": {
+   "text": "September 30, 1918.—It is Sunday, little book, and I am writing to Lieutenant Philip. I'm most scared to death, afraid to breathe, in fear of this terrible epidemic, for death is everywhere. … That we are living in constant fear of death, not knowing what might happen from day to day?",
+   "lang": "en",
+   "translation": {
+    "text": "30 сентября 1918 г. — Сегодня воскресенье, книжечка, и я пишу лейтенанту Филипу. Я до смерти напугана, боюсь дышать — так страшна эта эпидемия: смерть повсюду. … Что мы живём в постоянном страхе смерти и не знаем, что случится завтра?",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "murtaugh-1918",
+   "citationDetail": "pp. 49–50",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бостон, издательство «Четыре моря» (город автора в дневнике не назван)",
+   "coord": {
+    "lat": 42.3601,
+    "lng": -71.0589
+   }
+  }
+ },
+ {
+  "id": "rev-voice-k-9",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-11-08",
+   "precision": "day"
+  },
+  "regionId": "r-23",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Фош о большевизме: «обычная болезнь разбитых армий»",
+  "context": "8 ноября 1918 г., первая встреча в Компьенском лесу. Эрцбергер просит остановить наступление: Германии грозит большевизм. Маршал Фош в мемуарах приводит свой ответ.",
+  "excerpt": {
+   "text": "As for the situation described by Herr Erzberger as existing among the German troops and the danger he fears of Bolshevism spreading in Germany, the one is the usual disease prevailing in beaten armies, the other is symptomatic of a nation completely worn out by war. Western Europe will find means of defending itself against the danger.",
+   "lang": "en",
+   "translation": {
+    "text": "Что до положения в германских войсках, описанного господином Эрцбергером, и опасности, что в Германии распространится большевизм, которой он боится, — первое есть обычная болезнь разбитых армий, второе — признак нации, до конца измотанной войной. Западная Европа найдёт, чем защититься от этой опасности",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "foch-memoirs-1931",
+   "citationDetail": "p. 550",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Компьенский лес, поляна у станции Ретонд",
+   "coord": {
+    "lat": 49.4273,
+    "lng": 2.906
+   }
+  },
+  "people": [
+   "foch",
+   "erzberger"
+  ],
+  "later": true
+ },
+ {
+  "id": "rev-voice-k-7",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-11-11",
+   "precision": "day"
+  },
+  "regionId": "r-23",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Перемирие: огонь стихнет через шесть часов, Брестский мир отменён",
+  "context": "Ранним утром 11 ноября 1918 г. в вагоне маршала Фоша в Компьенском лесу Германия подписывает перемирие. Среди условий — отказ от Брестского мира с Советской Россией; текст оглашён в Конгрессе США и напечатан наутро.",
+  "excerpt": {
+   "text": "1. Cessation of operations by land and in the air six hours after the signature of the armistice. … Abandonment of the treaties of Bucharest and Brest-Litovsk and of the supplementary treaties.",
+   "lang": "en",
+   "translation": {
+    "text": "1. Прекращение военных действий на суше и в воздухе через шесть часов после подписания перемирия. … Отказ от Бухарестского и Брест-Литовского договоров и дополнительных к ним договоров",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "nytribune-1918-11-12",
+   "citationDetail": "p. 1, «Text of the Armistice», ст. 1 и статья об отказе от договоров",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Компьенский лес, поляна у станции Ретонд",
+   "coord": {
+    "lat": 49.4273,
+    "lng": 2.906
+   }
+  },
+  "people": [
+   "foch",
+   "erzberger"
+  ]
+ },
+ {
+  "id": "rev-voice-k-8",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1918-11-11",
+   "precision": "day"
+  },
+  "regionId": "r-23",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Эрцбергер: «Народ в семьдесят миллионов страдает, но не умирает»",
+  "context": "Маттиас Эрцбергер, глава германской делегации, подписывает перемирие в салон-вагоне Фоша. Его воспоминания 1920 г.: время подписи, слёзы офицеров и последние слова перед уходом.",
+  "excerpt": {
+   "text": "Die Unterzeichnung begann 5 Uhr 20 Minuten. … Unseren beiden tapferen Offizieren, General von Winterfeldt und Kapitän Vanselow, standen die Tränen in den Augen, als sie unter hartem Zwang zur Feder griffen. … Die Erklärung schloß mit den Worten: „Ein Volk von siebzig Millionen leidet, aber es stirbt nicht.“",
+   "lang": "de",
+   "translation": {
+    "text": "Подписание началось в 5 часов 20 минут. … У наших двух храбрых офицеров, генерала фон Винтерфельдта и капитана Ванзелова, стояли слёзы в глазах, когда под тяжким принуждением они взялись за перо. … Заявление кончалось словами: «Народ в семьдесят миллионов страдает, но не умирает»",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "erzberger-1920",
+   "citationDetail": "S. 336",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Компьенский лес, поляна у станции Ретонд",
+   "coord": {
+    "lat": 49.4273,
+    "lng": 2.906
+   }
+  },
+  "people": [
+   "erzberger",
+   "foch"
   ]
  },
  {
@@ -5105,6 +6118,40 @@
    "coord": {
     "lat": 55.76,
     "lng": 37.601
+   }
+  }
+ },
+ {
+  "id": "rev-voice-l-4",
+  "chapterId": "e1-after",
+  "date": {
+   "start": "1920-01-13",
+   "precision": "day"
+  },
+  "regionId": "r-boston",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Здравоохранение Массачусетса об испанке: «этот страшный гость»",
+  "context": "Годовой отчёт Департамента здравоохранения штата Массачусетс за 1919 г., одобренный 13 января 1920 г., оглядывается на «ужасную эпидемию инфлюэнцы» 1918 г.: штат встретил её одним из первых.",
+  "excerpt": {
+   "text": "Massachusetts suffered among the first of the States from the invasion, and with the possible exception of Pennsylvania was more severely afflicted at the beginning than other States. … We know no more about the etiology or means of prevention of this dreadful visitor than we did before its recent world-wide spread.",
+   "lang": "en",
+   "translation": {
+    "text": "Массачусетс одним из первых штатов подвергся нашествию и, кроме разве что Пенсильвании, вначале пострадал тяжелее других. … О причине этого страшного гостя и о средствах уберечься от него мы знаем не больше, чем до его недавнего всемирного распространения",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "mass-health-1919",
+   "citationDetail": "p. 5 (раздел «Disease Prevalence»)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бостон, Департамент здравоохранения штата Массачусетс",
+   "coord": {
+    "lat": 42.3588,
+    "lng": -71.0638
    }
   }
  },
