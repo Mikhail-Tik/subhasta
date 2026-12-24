@@ -22,7 +22,7 @@ export const lot = (x: number, z: number, k: number): number => { const s = Math
 
 /** how many persons are made for a scene; how many of the crowd are drawn in full, how many at half the sides, how many in the plain form,
  *  and how near (m); everyone else in the plainer one */
-export const MAKES = 18, FULL = 36, HALF = 120, PLAINLY = 460, NEAR = 7, MID = 24, DIM = 36;
+export const MAKES = 18, CLOSE = 12, FULL = 36, HALF = 110, PLAINLY = 460, NEAR = 7, MID = 24, DIM = 36;
 /** the grid of the eye's places (m): who is drawn how depends on its square alone */
 const SQUARE = 0.5;
 
@@ -248,15 +248,16 @@ function packed(g: THREE.BufferGeometry, outer: number, woman: boolean, scarf: n
 /** two packed surfaces as one */
 const joined = (...parts: THREE.BufferGeometry[]): THREE.BufferGeometry => { const all = mergeGeometries(parts, false)!; parts.forEach((p) => p.dispose()); return all; };
 /** a person made in full and at fewer sides (the head keeps its own: a face is known by it), and the colour of the hair (it is the tailor's own choice) */
-export function made(make: Make, year: number): { full: THREE.BufferGeometry; half: THREE.BufferGeometry; hair: THREE.Color; beard: boolean } {
+export function made(make: Make, year: number): { close: THREE.BufferGeometry; full: THREE.BufferGeometry; half: THREE.BufferGeometry; hair: THREE.Color; beard: boolean } {
   const over = make.over, scarf = make.town && scarfed(make.figure) ? make.figure.palette![2] : null, woman = WOMEN.has(make.figure.dress), outer = make.figure.palette![0];
-  const [a, b] = [0.6, 0.3].map((share) => atDetail(share, () => buildFigure(make.figure, 0, 0, null, year, over))) as [THREE.BufferGeometry, THREE.BufferGeometry];
+  /* H-10: a head at two paces is looked at as closely as a living one's, so the dozen nearest have all its sides: a nape in facets reads as a helmet */
+  const [h, a, b] = [1, 0.6, 0.3].map((share) => atDetail(share, () => buildFigure(make.figure, 0, 0, null, year, over))) as [THREE.BufferGeometry, THREE.BufferGeometry, THREE.BufferGeometry];
   const hair = new THREE.Color(0, 0, 0), col = a.getAttribute('color'), stuff = a.getAttribute('aStuff'), pos = a.getAttribute('position');
   let n = 0, low = 0;
   for (let i = 0; i < col.count; i++) if (stuff.getX(i) === STUFF.hair) { hair.r += col.getX(i); hair.g += col.getY(i); hair.b += col.getZ(i); n++; if (pos.getY(i) < 1.5) low++; }
   if (n) hair.multiplyScalar(1 / n); else hair.setHex(0x3a2a20);
-  const out = { full: packed(a, outer, woman, scarf), half: joined(packed(b, outer, woman, scarf, 0.075, 'body'), packed(a, outer, woman, scarf, 0.075, 'head')), hair, beard: !woman && low > 12 };
-  a.dispose(); b.dispose();
+  const out = { close: joined(packed(a, outer, woman, scarf, 0, 'body'), packed(h, outer, woman, scarf, 0, 'head')), full: packed(a, outer, woman, scarf), half: joined(packed(b, outer, woman, scarf, 0.075, 'body'), packed(a, outer, woman, scarf, 0.075, 'head')), hair, beard: !woman && low > 12 };
+  h.dispose(); a.dispose(); b.dispose();
   return out;
 }
 
@@ -518,10 +519,10 @@ ${SCARF}`)(shader);
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + CLOTH_EDGE);
   };
   cloth.customProgramCacheKey = () => 'room-throng';
-  const near = new THREE.BatchedMesh(slots, sum((p) => p.full.getAttribute('position').count + p.half.getAttribute('position').count), sum((p) => p.full.index!.count + p.half.index!.count), cloth);
-  const ids = people.map((p) => ({ full: near.addGeometry(p.full), half: near.addGeometry(p.half), many: [p.full.index!.count / 3, p.half.index!.count / 3] as const }));
-  people.forEach((p) => { p.full.dispose(); p.half.dispose(); });
-  for (let i = 0; i < slots; i++) { near.addInstance(ids[0]!.full); near.setVisibleAt(i, false); near.setColorAt(i, new THREE.Vector4(1, 1, 1, 0)); }
+  const near = new THREE.BatchedMesh(slots, sum((p) => p.close.getAttribute('position').count + p.full.getAttribute('position').count + p.half.getAttribute('position').count), sum((p) => p.close.index!.count + p.full.index!.count + p.half.index!.count), cloth);
+  const ids = people.map((p) => ({ at: [p.close, p.full, p.half].map((g) => near.addGeometry(g)), many: [p.close, p.full, p.half].map((g) => g.index!.count / 3) }));
+  people.forEach((p) => { p.close.dispose(); p.full.dispose(); p.half.dispose(); });
+  for (let i = 0; i < slots; i++) { near.addInstance(ids[0]!.at[1]!); near.setVisibleAt(i, false); near.setColorAt(i, new THREE.Vector4(1, 1, 1, 0)); }
   near.name = 'Толпа вблизи'; near.sortObjects = false; near.frustumCulled = false; near.receiveShadow = true; near.userData.soft = true;
 
   /* far: the plain form, and the plainer one; in the sun's map everyone stands in the last, those near the eye too — a little slimmer, so
@@ -582,9 +583,9 @@ ${SCARF}`)(shader);
       const p = picked[k];
       near.setVisibleAt(k, !!p);
       if (!p) continue;
-      const s = souls[p.i]!, id = ids[s.make]!, full = k < FULL && p.d < NEAR, c = shades[p.i]!;
-      taken[p.i] = 1; shown += id.many[full ? 0 : 1];
-      near.setGeometryIdAt(k, full ? id.full : id.half); near.setMatrixAt(k, M.fromArray(at, p.i * 16)); near.setColorAt(k, v.set(c.r, c.g, c.b, +s.sit + 2 * (s.scarf ?? 0) + 16 * k));
+      const s = souls[p.i]!, id = ids[s.make]!, as = p.d >= NEAR || k >= FULL ? 2 : k < CLOSE && p.d < 3.5 ? 0 : 1, c = shades[p.i]!;
+      taken[p.i] = 1; shown += id.many[as]!;
+      near.setGeometryIdAt(k, id.at[as]!); near.setMatrixAt(k, M.fromArray(at, p.i * 16)); near.setColorAt(k, v.set(c.r, c.g, c.b, +s.sit + 2 * (s.scarf ?? 0) + 16 * k));
     }
     /* the rest in the plain forms */
     const some = close.slice(picked.length, picked.length + PLAINLY).map((c) => c.i), others: number[] = [];
