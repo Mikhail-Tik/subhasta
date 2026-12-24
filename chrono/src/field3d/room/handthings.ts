@@ -96,7 +96,8 @@ export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c): HandThing[] 
       /* a framed portrait held before one: the frame, the canvas, a head and shoulders on it */
       put('chest', new THREE.BoxGeometry(0.46, 0.58, 0.022), [0, 1.36, -0.33], 0x9a7a34, STUFF.metal); put('chest', new THREE.BoxGeometry(0.37, 0.49, 0.008), [0, 1.36, -0.343], 0x3a3f44, STUFF.leather);
       const bust = painted(lady ? TSARINA : TSAR, 1.2, 0.62, 0.5, 0.08); bust.setAttribute('tint', bust.getAttribute('color')); bust.deleteAttribute('color');
-      put('chest', bust, [0, 1.135, -0.348], 0xffffff, STUFF.leather);
+      /* R-20: 5 mm before the canvas (its face is at −0.347): at 1 mm the bust sank into it on a big square with a far horizon (Palace Square 1914) */
+      put('chest', bust, [0, 1.135, -0.352], 0xffffff, STUFF.leather);
       break; }
     case 'fonar': {
       /* a church lantern on its staff: four panes between gilt posts, a candle, a little dome with a cross */
