@@ -15,6 +15,7 @@ import type { Dress, Figure, Holds, Pose, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
 import { drawnAs, gaitAt, habit, LEG } from './gait';
 import { kneels, personOf, SHAFT, SITS, stanceOf, type Arms, type Person, type Sit } from './poses';
+import { createGreetings } from './greetings';
 import { regards } from './regard';
 import { buildShade } from './shade';
 import { busy } from './acts';
@@ -1027,6 +1028,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   mesh.add(shade.spots);
   mesh.renderOrder = -4;
   mesh.onBeforeRender = (renderer, scene) => shade.cast(renderer, scene);
+  const greet = createGreetings(o.year ?? 0);
   return {
     mesh,
     update(t, space, visibleSpaces) {
@@ -1039,6 +1041,8 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
         if (!seen) return;
         const knee = kneels(f), low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row', down = low ? (f.pose === 'row' ? THWART : SEAT) * s : 0;
         const now = at(i, t), held = stanceOf(f, people[i]!, { t, gait: p, look: regard(i, t), me }, arms[i], sits[i], now);
+        /* F-35: the hand that answers the viewer, over whatever the hands were doing (greetings.ts) */
+        const greets = p.walking > 0.5 ? null : greet(f, t); if (greets) held.over.push(greets);
         let st = held.stance;
         for (const { gesture: g, k } of held.over) if (g.body) st = leaning(st, { ...st, ...Object.fromEntries(Object.entries(g.body).map(([key, v]) => [key, st[key as 'lean'] + v])) }, k);
         const seat: Seat | undefined = knee ? { down: KNEEL * s, feet: [0, 0], apart: 0.05, kneel: true } : low ? { down, feet: [knees[i]![0], knees[i]![1]], apart: knees[i]![2] } : undefined, b = bonesOf(st, p, s, wide[i]!, seat);
