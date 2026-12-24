@@ -1129,6 +1129,15 @@
    "year": 1826,
    "url": "https://archive.org/details/narrativeofsurre00mait",
    "host": "facsimile"
+  },
+  "bourgogne-memoires-1910": {
+   "source_type": "memoir",
+   "author_or_institution": "А. Бургонь (A. Bourgogne), сержант велитов гвардии",
+   "title": "Mémoires du sergent Bourgogne (1812–1813), publiés d'après le manuscrit original par Paul Cottin et Maurice Hénault. 6e éd. Paris: Hachette, 1910",
+   "year": 1910,
+   "url": "https://archive.org/details/bub_gal_ark_12148_bpt6k292243",
+   "host": "facsimile",
+   "note": "Копия Internet Archive с экземпляра Gallica (ark:/12148/bpt6k292243); страницы — по колонтитулу снимка."
   }
  },
  "beats": [
@@ -10906,6 +10915,42 @@
    "evidence": "documented",
    "chapter": "roots",
    "people": []
+  },
+  {
+   "id": "bourgogne-kremlin-fire-1812",
+   "chapter": "moscow",
+   "region": "moscow",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1812-09-16",
+   "date_precision": "day",
+   "headline": "Бургонь: завтрак у пушек Арсенала, когда загорелся Кремль",
+   "context": "16 сентября 1812 года. Сержант гвардии Адриен Бургонь завтракает в Кремле у друзей из 1-го полка егерей, стоящих в пикете, когда огонь доходит до двора с артиллерией гвардии. Наполеон уезжает в Петровский дворец; в Кремле остаётся один батальон.",
+   "excerpt": {
+    "text": "Il était près de midi que nous étions encore à table avec nos amis, le dos appuyé contre des grosses pièces de canon monstre, qui sont de chaque côté de la porte de l'arsenal qui est en face du palais, lorsqu'on cria : « Aux armes ! » Le feu était au Kremlin.",
+    "lang": "fr",
+    "speaker": "А. Бургонь",
+    "translation": "Было около полудня, а мы всё ещё сидели за столом с друзьями, прислонясь спиной к огромным пушкам-чудовищам по обе стороны ворот арсенала напротив дворца, когда раздался крик: «К оружию!» Горел Кремль.",
+    "translator": "перевод редакции"
+   },
+   "source": "bourgogne-memoires-1910",
+   "citation_detail": "гл. «L'incendie de Moscou», с. 26 (лист копии n40); о батальоне, оставшемся в Кремле, — с. 27 (n41)",
+   "flag": "V",
+   "place": {
+    "name": "Кремль, двор между дворцом и Арсеналом",
+    "lat": 55.7525,
+    "lng": 37.6175
+   },
+   "people": [
+    "napoleon"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Снимки листов n40–n41 (колонтитулы «26» и «27», глава «L'incendie de Moscou»): выдержка совпала слово в слово с текстом издания; распознанный текст копии почти нечитаем, поэтому сверено только по снимку. Дата: Бургонь пришёл в Кремль на другой день после императора, который «du 14 au 15» ночевал в предместье."
+   },
+   "evidence": "documented"
   }
  ]
 }

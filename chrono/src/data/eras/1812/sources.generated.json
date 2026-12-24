@@ -158,6 +158,16 @@
   "note": "Постраничная копия в Internet Archive; набор — фрактура. Орфография писем — по изданию."
  },
  {
+  "id": "bourgogne-memoires-1910",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. Бургонь (A. Bourgogne), сержант велитов гвардии",
+  "title": "Mémoires du sergent Bourgogne (1812–1813), publiés d'après le manuscrit original par Paul Cottin et Maurice Hénault. 6e éd. Paris: Hachette, 1910",
+  "year": 1910,
+  "url": "https://archive.org/details/bub_gal_ark_12148_bpt6k292243",
+  "host": "facsimile",
+  "note": "Копия Internet Archive с экземпляра Gallica (ark:/12148/bpt6k292243); страницы — по колонтитулу снимка."
+ },
+ {
   "id": "bulgakov-rosarkhiv-2011",
   "sourceType": "memoir",
   "authorOrInstitution": "А. Я. Булгаков",
