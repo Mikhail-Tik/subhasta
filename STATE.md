@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v252 · 24 дек ~13:50 UTC · N-107..N-109 (ядро 1812, «В это же время»)**: Петербург × Тильзит — манифест о милиции 1806 (ПСЗ т. 29 № 22374), Жихарев на премьере «Димитрия Донского» и во французском театре при вести об Эйлау; Москва × Тильзит — откуп от постоя (ПСЗ т. 29 № 22399), Жихарев о театре и политике и о стариках, желающих войны; Европа × канун 1812 — прусский эдикт о гражданстве евреев (GS 1812 No. 80), Гёте о «сжатом Ромео», Цельтер о «когте» Шекспира. Все выдержки сверены по изображениям страниц. Тесты 2588 зелёные, обход чистый. Код 9deccba0.
 - **v251 (24 Dec 2026): ChronoGlobe — the 1:1 engine back under its 1000 KB: the scenes' own shapes in a part of their own (board D-52, lane «Скорость и код», Claude).** Code `432cf49a`, docs `fcacfe7a`.
   Since H-18…H-20 `timemachine` was 1014–1038 KB. `vite.config.ts`: a group `timeshapes` (priority 1, `includeDependenciesRecursively: false`) takes
   `field3d/room/shapes/*` alone (172 KB); the engine is 866 KB. Both are read when a scene opens, so a scene reads the same bytes; nothing removed.
