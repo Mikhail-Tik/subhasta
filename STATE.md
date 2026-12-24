@@ -18,6 +18,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v232 (24 Dec 2026): ChronoGlobe — L-57, Moscow's walls and lanterns** (codex-opus; code `da17d524`, docs `295337c4`). Black marbling on sunlit walls came from soot and panes reckoned by the weathered normal; they go by the wall's own now, and soot ends softly.
+  The lantern posts have one list for the town and its street life (`shared/lampposts.ts`): 127 of them (103 before), by the houses' line and off crossings; everyone walks round them; the light is in the post's own glass (it hung 60 m apart in the
+  air before). Same draws. Picture `audit/2026-12-22/img/l57-before-after.jpg`.
 - **v231 (24 Dec 2026): ChronoGlobe — three more voices, each read on its page images** (board N-83, N-84, N-85, lane «Ядро 1812 и параллели»,
   Claude; code `ea84ea1e`, docs `e796b2c1`). «Париж»: Batyushkov at Vignory, 26 Feb. (10 March) 1814, an old man in a worn red cap by the castle ruins —
   «Посадили дерево вольности… Дерево срубили» (Сочинения, 1955, pp. 318–319; the day from the 1989 edition's chronology). «Кампания 1813»: Glinka in the
