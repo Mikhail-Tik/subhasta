@@ -282,7 +282,7 @@
 - sources found (B-60, 24 дек): Березина — план № 93 «План сражения при Стахове и Студянке» из ч. 4 «Описания» Михайловского-Данилевского (1840; archive.org `opisanieotechestvennojvojny1812godapovy46`, лист n192), текст там же с. 170–176; Красное — планы № 73 (n15 рядом, «План сражения при Красном, 5-го Ноября») и № 74 («План поражения Нея»), Борисов — № 84 и № 87, местность Борисов — Зембин — № 90 (оглавление планов — лист n381). В т. 3 Богдановича (`istorijaotechestvennojvojny1812godapodo58`) листов планов нет, есть «Объяснения» к ним (Малоярославец n38, Красное n122) и карта движений к Березине (n193). Полосе C: эти листы искать не нужно.
 
 ### B-61 P1 «Пожар Москвы» на земле: в полдень на Красной площади ни огня, ни дыма, люди у лавок с корзинами
-- status: done · `MERGE61` · docs `DOCS61` (24 дек, поток «Режим урока»)
+- status: done · `ad405fef` · docs `83a0f1fa` (24 дек, поток «Режим урока»)
 - owner: Claude · поток «Режим урока» (по перераспределению координатора 24 дек) · branch `claude/B-61` · 2026-12-24 UTC
 - files: `chrono/src/data/eras/index.ts` (вход на землю Москвы), `chrono/src/main.ts` (вход с нетронутого плана), `chrono/src/field3d/routine/index.ts`, `routine/figures.ts`, новый `routine/embers.ts`, `chrono/src/field3d/atlasView.ts`, `chrono/src/field3d/cityVisit.ts`, новый `chrono/tests/moscow-fire.test.ts`
 - evidence: U-19, 24 дек, `/mnt/project-files/shots/investor-walk/rest/``g-moscow-walked.jpg` (и `-ground`, `-turn1…3`): ясное небо, торговые ряды, женщины в светлых платьях с
@@ -307,7 +307,7 @@
   Лабому; см. B-65.
 
 ### B-62 P2 Бородино пешком открывается в 02:00 ночи: тёмное поле, костры, людей не видно
-- status: done · `MERGE61` · docs `DOCS61` (24 дек, поток «Режим урока»; одна ветка с B-61)
+- status: done · `ad405fef` · docs `83a0f1fa` (24 дек, поток «Режим урока»; одна ветка с B-61)
 - owner: Claude · поток «Режим урока» (по перераспределению координатора 24 дек) · branch `claude/B-62` · 2026-12-24 UTC
 - files: `chrono/src/data/eras/index.ts` (`arrival` и `eye` земли Бородина), `chrono/src/main.ts` (вход с нетронутого плана), `chrono/tests/moscow-fire.test.ts`
 - evidence: U-19, 24 дек, `/mnt/project-files/shots/investor-walk/rest/``g-borodino-ground.jpg`, `-walked`, `-turn1…3`: кадр почти чёрный, костры в тумане, ни одного солдата.
