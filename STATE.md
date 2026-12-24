@@ -18,6 +18,16 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **U-13, U-14 (24 Dec 2026): the 1812 film's new scenes in the lesson routes, and a draft route around one question (BOARD lane U;
+  Claude, thread «Режим урока»).** Merge `8681c211`, docs `f64ebc93`. U-13: «Отечественная война 1812 года: от Немана до Березины» 13 stops,
+  55 min (+ the Sloboda Palace assembly, the Smolensk icon leaves with the army, the attack put off a day before Tarutino);
+  «Москва 1812» 8 stops, 30 min (+ the Sloboda Palace, Napoleon receives Yakovlev); «В это же время: мир вокруг 1812 года» 6 stops
+  (+ «Wellington's Victory» in Vienna). No stop taken away; film stops keep the film's own camera (a recorded free view would only
+  override it). U-14: `chrono/lessons/drafts/draft-news-1812.lesson.json` — «Откуда узнавали о войне 1812 года — и можно ли этому
+  верить?»: seven documents and witnesses each in its own place (Kutuzov's eyes at 10:00, the journal and Rostopchin's afisha at
+  Fili, Napoleon's letter, the report on Tarutino, the report from Maloyaroslavets, the concert in Vienna, the news of Elba); the
+  route asserts no link between stops (author, 23 Dec). A draft, opened on the site by «Открыть файл маршрута»; the drafts folder
+  is held by `lesson-routes` as strictly as the ready routes. 1999 tests, walk clean.
 - **24 Dec 2026: ChronoGlobe — a figure at the eye thins out instead of showing its inside (board A-22, lane A, Claude; code `361eb8a2`, docs `6c0dcc72`).**
   `field3d/room/people.ts`: within 0.55 m of the eye a figure drops out by a fine screen stipple and comes back as the eye moves on — a
   walker crossing the way into a 1:1 scene (the Winter Palace patrol) no longer fills the screen. Everyone walks as before. Tests 1999, walk clean.
