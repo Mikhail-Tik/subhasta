@@ -375,11 +375,14 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       }
     }
   }
+  /** 2.22: what comes out of a book is called an invention first */
+  const invented = (text: string): HTMLElement => { const p = el('p', 'rm-fiction', text); p.prepend(el('b', '', 'Вымысел')); return p; };
   function showItem(item: RoomItem, inHand: boolean) {
     showing = 'item';
     sheet.replaceChildren();
     sheet.hidden = false;
     sheet.append(header(item.name, () => ops.drop()));
+    if (item.fiction) sheet.append(invented(`Вещь из ${item.fiction}.`));
     /* the four steps of a thing: look at it where it lies, take it into the hand, turn it, use it */
     const steps = el('div', 'rm-steps');
     steps.setAttribute('role', 'group');
@@ -546,7 +549,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       const src = more(f.note, ...(f.does ?? []).map((d) => d.note));
       /* how the figure answers the viewer is ours, and is said so where the sources are (F-34) */
       if (heed) src.append(el('p', 'rm-heed', heed));
-      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), el('p', 'rm-cap', f.note.text), ...dayOf(f), src);
+      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), ...(f.fiction ? [invented(`Герой ${f.fiction}. Такого человека не было.`)] : []), el('p', 'rm-cap', f.note.text), ...dayOf(f), src);
       const like = likenessOf(f.id);
       if (like) sheet.append(lookOf(like));
       /* V-1: one of those who sing or play leads on to the song itself */

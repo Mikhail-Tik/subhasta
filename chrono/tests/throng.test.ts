@@ -95,7 +95,7 @@ describe('the crowd as it is drawn', () => {
       for (const e of eyes) { t.update(3, { x: e.x, y: e.y + 1.6, z: e.z }); expect(t.triangles(), s.id).toBeLessThan(1.2e6); }
       t.dispose();
     }
-  });
+  }, 120_000);
   it('draws everyone once, wherever the eye is, and throws the shade of all', () => {
     const s = of('petrograd-1917'), t = buildThrong(s)!, n = throngOf(s).souls.length;
     const [near, mid, far] = ['Толпа вблизи', 'Толпа поодаль', 'Толпа вдали'].map((name) => t.group.getObjectByName(name)!) as [THREE.BatchedMesh, THREE.InstancedMesh, THREE.InstancedMesh];

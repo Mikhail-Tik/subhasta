@@ -149,7 +149,7 @@ export const NEWCOMERS: Figure[] = [
     note: ours('Солдат той же роты.', SOLDIER + CAMP, SOLDIER_AT(), MD('126')),
     does: [{ act: 'wait', holds: 'cap', with: 'widow', note: ours('Стоит рядом, сняв фуражку.', CAMP, MD('126')) }] },
   /* the merchant's clerk at his tray, and a soldier with money for Borodino */
-  { id: 'clerk', space: 'street', dress: 'peasant-19c', pose: 'talk', at: CLERK, turn: facing(CLERK, TRAY), height: 1.72, palette: [0x2e3440, 0xd8ccb0, 0x8a3a2a], wears: { coat: 'poddyovka', color: 0x2e3a4a, hat: 'cap', sash: 0x8a2e26 },
+  { id: 'clerk', space: 'street', dress: 'peasant-19c', pose: 'talk', at: CLERK, turn: facing(CLERK, TRAY), height: 1.72, palette: [0x2e3440, 0xd8ccb0, 0x8a3a2a], wears: { coat: 'poddyovka', color: 0x2e3a4a, hat: 'cap', sash: 0x8a2e26, feet: 'boots' },
     note: once('Приказчик купеческого общества.', NOBODY + '«Отправляя в Тарутино приказчиков с запасами, хозяева приказывали продавать товар за самую умеренную цену» — Михайловский-Данилевский, ч. 3, с. 125—126. Поддёвка — по общему типу. ' + CAMP, MD('125–126')),
     does: [{ act: 'sell', with: 'buyer', goal: 'Распродаст воз — и назад за новым.', mind: 'Хозяин велел не дорожиться.', note: once('Торгует вином, овощами и плодами.', 'С. 125—126; товар — с. 125 и Глинка, с. 84. Обратная дорога — наше.', MD('125–126'), GL()) }] },
   { id: 'buyer', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: BUYER, turn: facing(BUYER, TRAY), height: 1.7,

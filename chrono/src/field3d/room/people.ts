@@ -562,11 +562,11 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   const face = faceFor(fig, twin, year);
   const put = (g: THREE.BufferGeometry, off = 0): THREE.BufferGeometry => { if (off) g.userData.off = off; return g.scale(s, s, s); };
   /* legs: thigh from the hip joint to the knee, shin from the knee to the ankle, the shoe */
-  const boots = has('boots') || has('jackboots'), close = d.shin === 'skin' || d.shin === 'light' || d.shin === 'accent';
+  const boots = has('boots') || has('jackboots') || wears?.feet === 'boots', close = d.shin === 'skin' || d.shin === 'light' || d.shin === 'accent';
   for (const side of [-1, 1]) {
     const L = side < 0, th = L ? THIGH_L : THIGH_R, sh = L ? SHIN_L : SHIN_R, foot = L ? FOOT_L : FOOT_R, lower = seed + 2 * side;
     const bareUp = d.thigh === 'skin', legC = d.shin === 'skin' ? skin : tone(d.shin), upC = bareUp ? skin : tone(d.thigh);
-    if (d.bast) {
+    if (d.bast && wears?.feet !== 'boots') {
       /* onuchi and lapti: the trousers go into the leg wraps, the cords of the bast shoes hold them */
       add(put(legOf(side, 'trousers', 0.935, 0.33, { k: 1.03, seed: lower })), upC, th);
       wraps(side, lower).forEach((g, i) => add(put(g), d.thongs ? d.thongs[i ? 1 : 0] : i ? 0x8a6f45 : 0xcfc4a8, sh));
@@ -591,7 +591,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     }
     add(put(shoe(side * LEG.ankleX, side)), d.shin === 'skin' && !boots ? 0x6a4a30 : DARK, foot);
     /* the top of a boot stands off the leg */
-    if (has('boots')) add(put(limbOf([side * hipX * 0.9, 0.4, 0.009], [side * hipX * 0.88, 0.33, 0.012], [[0, 0.0685, 0.0745, 0.002], [1, 0.0605, 0.0675, 0.004]], { rings: 3 })), DARK, sh);
+    if (has('boots') || (boots && !has('jackboots'))) add(put(limbOf([side * hipX * 0.9, 0.4, 0.009], [side * hipX * 0.88, 0.33, 0.012], [[0, 0.0685, 0.0745, 0.002], [1, 0.0605, 0.0675, 0.004]], { rings: 3 })), DARK, sh);
     if (has('jackboots')) add(put(bootTop(side * hipX * 0.93, 0.004, knee, !!sits)), DARK, sh);
     /* the red stripe down the outer seam of the trousers, to the top of the boot */
     if (has('lampas')) add(put(limbOf([side * (hipX + 0.071), hip - 0.04, 0.004], [side * (hipX * 0.92 + 0.05), knee - 0.02, 0.005], [[0, 0.011, 0.012, 0], [1, 0.0095, 0.011, 0]], { rings: 10, seg: 6 })), 0xa3302a, th);
