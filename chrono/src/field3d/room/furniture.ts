@@ -1008,13 +1008,15 @@ export function shared(g: THREE.BufferGeometry): THREE.BufferGeometry {
   return out;
 }
 
-/** How the furniture of a scene is drawn (R-19). Each kind of which a scene has two pieces or more is one instanced draw (its geometry
- *  once, each piece an instance with its own place, turn, scale and shade); the kinds of one piece share one batched draw. Before R-19
- *  all of it was one THREE.BatchedMesh: one call for three.js, but under it one draw a piece wherever the browser has no true multi-draw
- *  (ANGLE on Direct3D, Metal and Vulkan loops it; SwiftShader too) — the White hall's 400 seats and desks were 400 draws a frame, and
- *  its full view a third slower. A kind of many pieces (`FAR_FROM` and more) has a coarse shape too (`Kit.coarsely`: the same parts in
- *  fewer facets): the pieces farther from the eye than `FAR_AT` are drawn with it, the near ones whole; the line is far enough off that
- *  a rounded edge or a sixth side less is under a pixel's worth of difference. */
+/** How the furniture of a scene is drawn (R-19). Where the processor draws the picture (a school's panel without a graphics card), a
+ *  frame costs by the triangles sent, seen or not, and by the draws; the White hall's furniture had made its full view a third slower.
+ *  So: each kind of which a scene has two pieces or more is drawn instanced (its geometry once, its corners shared: `shared`), one draw
+ *  in each square of floor `CELL` on a side, so that a square out of sight is not sent at all; the kinds of one piece share one batched
+ *  draw. Before R-19 all of it was one THREE.BatchedMesh: one call for three.js, but under it one draw a piece wherever the browser has
+ *  no true multi-draw (ANGLE on Direct3D, Metal and Vulkan loops it; SwiftShader too) — 400 draws a frame in the hall. A kind of many
+ *  pieces (`FAR_FROM` and more) has a far shape too (halls.ts `HALL_FAR`, else the Kit's coarse mode): the pieces farther from the eye
+ *  than `FAR_AT` are drawn with it, the near ones whole; the line is far enough off that a moulding laid flat on its face, a rounded
+ *  edge or a pencil is under a pixel or two's worth of difference. */
 export interface BuiltFurniture {
   meshes: (THREE.InstancedMesh | THREE.BatchedMesh)[];
   /** the triangles of all the pieces drawn whole (what the scene costs at its nearest) */
@@ -1025,9 +1027,11 @@ export interface BuiltFurniture {
   readonly split: { kind: string; near: number; far: number }[];
 }
 /** from how many pieces a kind has a coarse shape for the far ones */
-export const FAR_FROM = 12;
+export const FAR_FROM = 6;
 /** how far (m) from the eye a piece of such a kind is drawn coarse */
-export const FAR_AT = 11;
+export const FAR_AT = 9;
+/** the side (m) of the squares of floor in which a kind's pieces are drawn together: a square out of sight is not drawn at all */
+export const CELL = 6;
 export function buildFurniture(list: { kind: string; at: [number, number, number?, number?]; scale: number }[], geometryOf: (kind: string) => THREE.BufferGeometry,
   shade: (at: [number, number, number?, number?]) => number, coarseOf?: (kind: string) => THREE.BufferGeometry): BuiltFurniture | null {
   if (!list.length) return null;
@@ -1042,7 +1046,7 @@ export function buildFurniture(list: { kind: string; at: [number, number, number
   };
   const count = (g: THREE.BufferGeometry) => (g.index ?? g.getAttribute('position')).count / 3;
   let triangles = 0;
-  /* the kinds of one piece: one batched draw (a piece a draw under it, as before) */
+  /* the kinds of one piece: one batched draw (a piece a draw under it, culled piece by piece) */
   const single = [...byKind].filter(([, l]) => l.length === 1).map(([k, l]) => ({ kind: k, e: l[0]! }));
   if (single.length) {
     const geos = new Map(single.map(({ kind }) => [kind, whole(kind)]));
@@ -1059,9 +1063,9 @@ export function buildFurniture(list: { kind: string; at: [number, number, number
     batch.name = 'Мебель';
     meshes.push(batch);
   }
-  /* the kinds of many pieces: one instanced draw each, and a coarse one for the far pieces of the most numerous */
+  /* the kinds of many pieces: one instanced draw a kind in each square of floor, and a coarse one for its far pieces */
   interface Lod { kind: string; near: THREE.InstancedMesh; far: THREE.InstancedMesh; at: THREE.Matrix4[]; tint: THREE.Color[]; p: [number, number, number][]; n: number; f: number }
-  const lods: Lod[] = [];
+  const lods: Lod[] = [], plain: { kind: string; n: number }[] = [];
   const instanced = (g: THREE.BufferGeometry, n: number, name: string) => {
     const mesh = new THREE.InstancedMesh(g, material, n);
     mesh.castShadow = mesh.receiveShadow = true;
@@ -1071,22 +1075,34 @@ export function buildFurniture(list: { kind: string; at: [number, number, number
   };
   for (const [kind, l] of byKind) {
     if (l.length < 2) continue;
-    const g = whole(kind), mesh = instanced(g, l.length, 'Мебель: ' + kind);
+    const g = whole(kind), g2 = l.length >= FAR_FROM && coarse ? coarse(kind) : null;
     triangles += count(g) * l.length;
-    const at = l.map((e) => place(e).clone()), tint = l.map((e) => new THREE.Color().setScalar(shade(e.at)));
-    at.forEach((a, i) => { mesh.setMatrixAt(i, a); mesh.setColorAt(i, tint[i]!); });
-    mesh.computeBoundingSphere();
-    if (l.length < FAR_FROM || !coarse) continue;
-    const far = instanced(coarse(kind), l.length, 'Мебель вдали: ' + kind);
-    at.forEach((a, i) => { far.setMatrixAt(i, a); far.setColorAt(i, tint[i]!); });
-    far.computeBoundingSphere();
-    far.count = 0;
-    lods.push({ kind, near: mesh, far, at, tint, p: l.map((e) => [e.at[0], e.at[3] ?? 0, e.at[1]]), n: l.length, f: 0 });
+    const cells = new Map<string, typeof l>();
+    for (const e of l) { const key = `${Math.floor(e.at[0] / CELL)},${Math.floor(e.at[1] / CELL)}`; const cl = cells.get(key) ?? []; cl.push(e); cells.set(key, cl); }
+    for (const cl of cells.values()) {
+      const mesh = instanced(g, cl.length, 'Мебель: ' + kind);
+      const at = cl.map((e) => place(e).clone()), tint = cl.map((e) => new THREE.Color().setScalar(shade(e.at)));
+      at.forEach((a, i) => { mesh.setMatrixAt(i, a); mesh.setColorAt(i, tint[i]!); });
+      mesh.computeBoundingSphere();
+      if (!g2) { plain.push({ kind, n: cl.length }); continue; }
+      const far = instanced(g2, cl.length, 'Мебель вдали: ' + kind);
+      at.forEach((a, i) => { far.setMatrixAt(i, a); far.setColorAt(i, tint[i]!); });
+      far.computeBoundingSphere();
+      far.count = 0;
+      lods.push({ kind, near: mesh, far, at, tint, p: cl.map((e) => [e.at[0], e.at[3] ?? 0, e.at[1]]), n: cl.length, f: 0 });
+    }
   }
   let cell = '';
   return {
     meshes, triangles,
-    get split() { return [...byKind].filter(([, l]) => l.length > 1).map(([kind, l]) => { const o = lods.find((x) => x.kind === kind); return { kind, near: o ? o.n : l.length, far: o ? o.f : 0 }; }); },
+    get split() {
+      const out = new Map<string, { kind: string; near: number; far: number }>();
+      for (const o of [...lods.map((x) => ({ kind: x.kind, near: x.n, far: x.f })), ...plain.map((x) => ({ kind: x.kind, near: x.n, far: 0 }))]) {
+        const was = out.get(o.kind) ?? { kind: o.kind, near: 0, far: 0 };
+        out.set(o.kind, { kind: o.kind, near: was.near + o.near, far: was.far + o.far });
+      }
+      return [...out.values()];
+    },
     near(eye) {
       if (!lods.length) return;
       const ex = Math.round(eye.x), ey = Math.round(eye.y ?? 1.6), ez = Math.round(eye.z), now = `${ex},${ey},${ez}`;

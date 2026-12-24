@@ -20,6 +20,12 @@ export class Kit {
   private static fewer(seg: number, least = 4): number { return Kit.coarse ? Math.max(least, Math.round(seg / 2)) : seg; }
   parts: THREE.BufferGeometry[] = [];
   private add(g: THREE.BufferGeometry, color: number, at: V3, turn: V3 = [0, 0, 0], glow = 0): this {
+    if (Kit.coarse) {
+      /* a part under 2.5 cm every way (a button, a pencil, a nail's head) is under a pixel from the far rows: left to the near shape */
+      g.computeBoundingBox();
+      const e = g.boundingBox!.getSize(new THREE.Vector3());
+      if (Math.max(e.x, e.y, e.z) < 0.025) { g.dispose(); return this; }
+    }
     if (Kit.coarse && g.type === 'RoundedBoxGeometry') {
       /* a rounded block (a cushion, an eased board) as a plain box over the same bounds, its swell included */
       g.computeBoundingBox();
