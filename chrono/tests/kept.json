@@ -735,11 +735,7 @@
    "brown-239898-treffen-von-ostrowna-vor-wittepsk-den-25",
    "brown-m5kt3tdv-auf-dem-schlachtenfeld-von-ostrown",
    "loc-2015591084-advance-of-the-french-army-to-moscow",
-   "aic-117971-bivouac-of-the-italian-guard-dragoons-ne",
-   "brown-240869-vue-de-moscou-balcon-imperial",
-   "brown-232833-alexandre-ier-desnoyers",
-   "brown-231441-rostopschin",
-   "brown-264525-paysan-marchand-russe-basset"
+   "aic-117971-bivouac-of-the-italian-guard-dragoons-ne"
   ]
  },
  "pictures chapters smolensk": {
@@ -759,8 +755,7 @@
    "loc-2015591084-advance-of-the-french-army-to-moscow",
    "rijks-200266295-portret-van-alexander-i-tsaar-van-ruslan",
    "loc-2018680025-smolensk-the-fortress-wall",
-   "loc-2018680036-vitebsk-part-of-the-town-with-the-wester",
-   "brown-ru563696-smolensk-tower-faber-du-faur"
+   "loc-2018680036-vitebsk-part-of-the-town-with-the-wester"
   ]
  },
  "pictures chapters borodino": {
@@ -803,8 +798,7 @@
    "aic-118020-the-view-from-the-foundling-house-from-v",
    "aic-118019-the-former-palace-of-the-tsars-from-view",
    "loc-2021641558-from-sparrow-hills-napoleon-s-first-view",
-   "nga-57504-a-hired-coachman-in-winter",
-   "brown-248591-napoleon-mezzotint-1812"
+   "nga-57504-a-hired-coachman-in-winter"
   ]
  },
  "pictures chapters tarutino": {
@@ -820,10 +814,7 @@
    "aic-118019-the-former-palace-of-the-tsars-from-view",
    "brown-240925-colonel-denis-davidoff-surnamed-the-blac",
    "nga-48961-infantry-ambush-against-the-cosacks",
-   "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s",
-   "brown-226867-westphalian-officers-1808",
-   "brown-247103-militaires-russes-au-bivouac-sauerweid",
-   "brown-231454-kutusov-rados-bramati"
+   "loc-2018688654-general-naia-karta-moskovskoi-gubernii-s"
   ]
  },
  "pictures chapters maloyaroslavets": {
@@ -866,9 +857,7 @@
    "nga-57620-cart-filled-with-wounded-soldiers-chario",
    "loc-2018680082-the-berezina-at-studenka",
    "nga-59174-wounded-french-soldier-attacked-by-a-cos",
-   "loc-2003666852-bivouac-de-cavalerie-en-russie",
-   "brown-239927-trauriges-bild-retirade-campe-1812",
-   "brown-248478-marshal-ney-mezzotint"
+   "loc-2003666852-bivouac-de-cavalerie-en-russie"
   ]
  },
  "pictures chapters campaign-1813": {
@@ -917,8 +906,7 @@
    "brown-239933-schlacht-bei-hanau-campe-1813",
    "brown-227735-schlacht-von-hanau-31-oct-1813",
    "brown-237144-cuirassier-garde-imperiale-russe",
-   "brown-231514-alexander-i-in-a-german-town",
-   "brown-238485-victory-of-vittoria-wright"
+   "brown-231514-alexander-i-in-a-german-town"
   ]
  },
  "pictures chapters paris": {
@@ -1152,11 +1140,11 @@
   "questions": 3
  },
  "war-1812 chapter neman": {
-  "scenes": 11,
+  "scenes": 9,
   "questions": 3
  },
  "war-1812 chapter smolensk": {
-  "scenes": 12,
+  "scenes": 11,
   "questions": 3
  },
  "war-1812 chapter borodino": {
@@ -1164,11 +1152,11 @@
   "questions": 3
  },
  "war-1812 chapter moscow": {
-  "scenes": 12,
+  "scenes": 11,
   "questions": 3
  },
  "war-1812 chapter tarutino": {
-  "scenes": 11,
+  "scenes": 9,
   "questions": 3
  },
  "war-1812 chapter maloyaroslavets": {
@@ -1176,7 +1164,7 @@
   "questions": 3
  },
  "war-1812 chapter berezina": {
-  "scenes": 14,
+  "scenes": 13,
   "questions": 3
  },
  "war-1812 chapter campaign-1813": {
@@ -1184,7 +1172,7 @@
   "questions": 3
  },
  "war-1812 chapter leipzig": {
-  "scenes": 11,
+  "scenes": 10,
   "questions": 3
  },
  "war-1812 chapter paris": {
@@ -1541,8 +1529,7 @@
    "napoleon-walcheren-hospitals-1809",
    "napoleon-trianon-risees-1813",
    "stock-exchange-hoax-1814",
-   "niles-peace-ghent-1815",
-   "herzen-father-throne-hall-1812"
+   "niles-peace-ghent-1815"
   ],
   "events": [
    "kobrin",
@@ -1672,15 +1659,7 @@
    "frame-champaubert-1814",
    "frame-craonne-1814",
    "frame-elba-news-vienna-1815",
-   "frame-vertus-1815",
-   "frame-moscow-kremlin-alexander-1812",
-   "frame-slobodsky-palace-1812",
-   "frame-smolensk-icon-leaves-1812",
-   "frame-napoleon-yakovlev-throne-hall-1812",
-   "frame-vereya-dorokhov-1812",
-   "frame-tarutino-attack-postponed-1812",
-   "frame-ney-dnieper-ice-1812",
-   "frame-beethoven-wellingtons-victory-1813"
+   "frame-vertus-1815"
   ],
   "people": [
    "kutuzov",
@@ -2381,16 +2360,7 @@
    "rev-voice-h-10",
    "rev-voice-h-8",
    "rev-voice-h-9",
-   "rev-voice-h-20",
-   "rev-voice-j-6",
-   "rev-voice-j-7",
-   "rev-voice-j-3",
-   "rev-voice-j-8",
-   "rev-voice-j-9",
-   "rev-voice-j-4",
-   "rev-voice-j-5",
-   "rev-voice-j-2",
-   "rev-voice-j-1"
+   "rev-voice-h-20"
   ],
   "events": [
    "rev-p0-capital-1",
@@ -2641,9 +2611,7 @@
    "gilliard",
    "grimm",
    "kudryavtsev",
-   "lockhart",
-   "garin-mikhailovsky",
-   "richardson-wright"
+   "lockhart"
   ],
   "battles": [],
   "artworks": []
@@ -2699,7 +2667,7 @@
    "konsierzh"
   ],
   "people": 32,
-  "clutter": 437,
+  "clutter": 436,
   "groves": 0,
   "water": 0,
   "roads": 0,
@@ -2816,306 +2784,6 @@
   "pictures": [
    "brown-231518-tsar-alexander-i-and-russian-officers",
    "brown-227439-duke-of-wellington-hoppner"
-  ]
- },
- "scene winter-palace-1914": {
-  "spaces": [
-   "zal",
-   "balkon",
-   "ploshchad"
-  ],
-  "items": [
-   "ikona",
-   "evangelie",
-   "manifest",
-   "chasy",
-   "khorugv",
-   "gazeta",
-   "slova",
-   "mobilizatsiya"
-  ],
-  "eggs": [
-   "petrograd",
-   "serb",
-   "propusk"
-  ],
-  "people": 30,
-  "clutter": 3027,
-  "groves": 0,
-  "water": 1,
-  "roads": 1,
-  "smoke": 0,
-  "sametime": 6,
-  "sound": 3
- },
- "scene portsmouth-1905": {
-  "spaces": [
-   "hall",
-   "corridor",
-   "yard",
-   "veranda"
-  ],
-  "items": [
-   "dogovor",
-   "pero",
-   "pechat",
-   "karta",
-   "telegramma",
-   "telefon",
-   "flag",
-   "gazeta",
-   "menu",
-   "otkrytka"
-  ],
-  "eggs": [
-   "kresla",
-   "chernilnitsa",
-   "poceluy"
-  ],
-  "people": 32,
-  "clutter": 102,
-  "groves": 121,
-  "water": 2,
-  "roads": 2,
-  "smoke": 4,
-  "sametime": 7,
-  "sound": 6
- },
- "scene zurich-1917": {
-  "spaces": [
-   "room",
-   "kitchen",
-   "lane",
-   "quay"
-  ],
-  "items": [
-   "extrablatt",
-   "volksrecht",
-   "tetradi",
-   "knigi",
-   "trebovanie",
-   "proshenie",
-   "pismo",
-   "chasy",
-   "posuda",
-   "moneta",
-   "bilet"
-  ],
-  "eggs": [
-   "koshka",
-   "shokolad",
-   "shved"
-  ],
-  "people": 22,
-  "clutter": 38,
-  "groves": 7,
-  "water": 1,
-  "roads": 0,
-  "smoke": 1,
-  "sametime": 7,
-  "sound": 5
- },
- "scene sealed-train-1917": {
-  "spaces": [
-   "corridor",
-   "kupe",
-   "platform"
-  ],
-  "items": [
-   "usloviya",
-   "tezisy",
-   "bilet",
-   "obed",
-   "pismo",
-   "gazeta",
-   "podpiska",
-   "plomba"
-  ],
-  "eggs": [
-   "robert",
-   "yanson",
-   "protokol"
-  ],
-  "people": 26,
-  "clutter": 33,
-  "groves": 0,
-  "water": 0,
-  "roads": 0,
-  "smoke": 1,
-  "sametime": 8,
-  "sound": 4
- },
- "scene tauride-february-1917": {
-  "spaces": [
-   "ekat",
-   "kabinet",
-   "sovet",
-   "zal",
-   "pavilion",
-   "dvor"
-  ],
-  "items": [
-   "vozzvanie-komiteta",
-   "telegramma",
-   "telefon",
-   "vozzvanie-soveta",
-   "taburet",
-   "mandat",
-   "propusk",
-   "gazeta",
-   "vintovka",
-   "chai",
-   "znamya",
-   "kreslo"
-  ],
-  "eggs": [
-   "arest",
-   "lozhki",
-   "vrag"
-  ],
-  "people": 29,
-  "clutter": 681,
-  "groves": 0,
-  "water": 0,
-  "roads": 2,
-  "smoke": 4,
-  "sametime": 6,
-  "sound": 7
- },
- "scene constituent-1918": {
-  "spaces": [
-   "zal",
-   "hory",
-   "ekat",
-   "dvor"
-  ],
-  "items": [
-   "zakon",
-   "deklaratsiya",
-   "mir",
-   "respublika",
-   "papirosy",
-   "chasy",
-   "pravda",
-   "bilet",
-   "predpisanie",
-   "tezisy"
-  ],
-  "eggs": [
-   "chas",
-   "propusk",
-   "den"
-  ],
-  "people": 30,
-  "clutter": 212,
-  "groves": 0,
-  "water": 0,
-  "roads": 2,
-  "smoke": 0,
-  "sametime": 6,
-  "sound": 4
- },
- "scene brest-1918": {
-  "spaces": [
-   "hall",
-   "ante",
-   "yard"
-  ],
-  "items": [
-   "zayavlenie",
-   "karta",
-   "provod",
-   "mandat",
-   "stenogramma",
-   "portfel",
-   "telegramma",
-   "gazeta",
-   "tablichka"
-  ],
-  "eggs": [
-   "sapog",
-   "veshalka",
-   "biblioteka"
-  ],
-  "people": 26,
-  "clutter": 20,
-  "groves": 9,
-  "water": 0,
-  "roads": 0,
-  "smoke": 2,
-  "sametime": 6,
-  "sound": 4
- },
- "scene sukharevka-1922": {
-  "spaces": [
-   "square"
-  ],
-  "items": [
-   "sovznaki",
-   "zoloto",
-   "kartochka",
-   "gazeta",
-   "vozzvanie",
-   "knigi",
-   "mekha",
-   "kalach",
-   "vyveska"
-  ],
-  "eggs": [
-   "doch-voyny",
-   "chervonets",
-   "mala"
-  ],
-  "people": 30,
-  "clutter": 570,
-  "groves": 6,
-  "water": 0,
-  "roads": 0,
-  "smoke": 4,
-  "sametime": 6,
-  "sound": 5
- },
- "pictures beats frame-beethoven-wellingtons-victory-1813": {
-  "pictures": [
-   "brown-238485-victory-of-vittoria-wright"
-  ]
- },
- "pictures beats frame-moscow-kremlin-alexander-1812": {
-  "pictures": [
-   "brown-240869-vue-de-moscou-balcon-imperial",
-   "brown-232833-alexandre-ier-desnoyers"
-  ]
- },
- "pictures beats frame-napoleon-yakovlev-throne-hall-1812": {
-  "pictures": [
-   "brown-248591-napoleon-mezzotint-1812"
-  ]
- },
- "pictures beats frame-ney-dnieper-ice-1812": {
-  "pictures": [
-   "brown-239927-trauriges-bild-retirade-campe-1812",
-   "brown-248478-marshal-ney-mezzotint"
-  ]
- },
- "pictures beats frame-slobodsky-palace-1812": {
-  "pictures": [
-   "brown-264525-paysan-marchand-russe-basset"
-  ]
- },
- "pictures beats frame-smolensk-icon-leaves-1812": {
-  "pictures": [
-   "brown-ru563696-smolensk-tower-faber-du-faur"
-  ]
- },
- "pictures beats frame-tarutino-attack-postponed-1812": {
-  "pictures": [
-   "brown-247103-militaires-russes-au-bivouac-sauerweid",
-   "brown-231454-kutusov-rados-bramati"
-  ]
- },
- "pictures beats frame-vereya-dorokhov-1812": {
-  "pictures": [
-   "brown-226867-westphalian-officers-1808"
   ]
  }
 }
