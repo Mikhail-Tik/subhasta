@@ -39,7 +39,7 @@ import { SHAPES_TARUTINO } from './tarutino';
 const PORCELAIN = 0xf1eee6, GILT = 0xc9a24a, COBALT = 0x2c4a8c, SILVER = 0xc9cbc8, BOARD = 0x8a6a45, DRUM = 0x6a4a2e;
 const LAMB = 0x1e1b19, CLOTH = 0x7a2a26, LINING = 0xa63a2e, KERCHIEF = 0xb8483a, KERCHIEF2 = 0x2f3a6a, IRON = 0x2c2a28, LEATHER = 0x3a2a1e;
 const FOX = 0xb0602a, FOX_LIGHT = 0xe8dcc8, SABLE = 0x3a2a20, MARTEN = 0x6a4a30, PLUM = 0x5a2a3a, SILK = 0xc8b89a;
-const CAKE = 0x2a2420, ASH = 0x77706a, CRUMB = 0x3e332a, MEAT = 0x6e2c22, CHAR = 0x2a1a14, SHAWL = 0x8e2420, SHAWL_CENTRE = 0xe6dcc4;
+const CAKE = 0x2a2420, ASH = 0x77706a, CRUMB = 0x3e332a, MEAT = 0x6a3626, CHAR = 0x2a1a14, SHAWL = 0x8e2420, SHAWL_CENTRE = 0xe6dcc4;
 const BOTEH = [0xc9a24a, 0x2e5a3a, 0x2c4a8c, 0xe6dcc4], ROPE = 0xb09a72, ROPE_DARK = 0x8a7452, STAKE = 0x6a5236;
 
 export const SHAPES_PETROVSKY: Record<string, Shape> = {
@@ -196,8 +196,11 @@ export const SHAPES_PETROVSKY: Record<string, Shape> = {
       k.group((g) => cake(g, true), [0.0, top, -0.02], [0, 0.4 + Math.PI, 0]);
     }
     /* the horse meat, half grilled: red at the cut, black where the fire took it */
-    k.put(new THREE.SphereGeometry(1, 12, 8).scale(0.05, 0.022, 0.034), MEAT, [0.085, top + 0.018, -0.045], [0, 0.6, 0]);
-    for (let i = 0; i < 6; i++) k.put(new THREE.SphereGeometry(1, 6, 4).scale(0.016, 0.006, 0.012), CHAR, [0.07 + rnd() * 0.035, top + 0.034, -0.06 + rnd() * 0.03]);
+    /* a flat, uneven strip cut from the haunch: two lumps run together, the fibre showing at the cut, charred patches over it */
+    k.put(new THREE.SphereGeometry(1, 12, 6).scale(0.058, 0.014, 0.026), MEAT, [0.08, top + 0.012, -0.048], [0, 0.6, 0]);
+    k.put(new THREE.SphereGeometry(1, 10, 6).scale(0.032, 0.012, 0.022), 0x5a2a20, [0.118, top + 0.012, -0.072], [0, 0.9, 0]);
+    k.box(0.004, 0.018, 0.04, 0x9a4a3a, [0.035, top + 0.012, -0.022], [0, 0.6, 0]);
+    for (let i = 0; i < 9; i++) k.put(new THREE.SphereGeometry(1, 6, 3).scale(0.014, 0.004, 0.01), CHAR, [0.06 + rnd() * 0.06, top + 0.023, -0.07 + rnd() * 0.04], [0, rnd() * 3, 0]);
     return k.done();
   },
 

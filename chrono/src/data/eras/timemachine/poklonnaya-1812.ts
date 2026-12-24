@@ -121,8 +121,11 @@ const GABION = onFace(FACE_S, 13, 2.2);
 const RED_EARTH = 0x6a5238, DITCH = 0x4e3c2a;
 const redoubt: FabricPart[] = [
   /* the south face, waist-high, and the begun north face, lower and shorter; a heap over the joint at the salient */
-  { kind: 'gable', at: at3(onFace(FACE_S, FACE_LEN / 2)), size: [3.4, 1.05, FACE_LEN], turn: faceTurn(FACE_S), material: 'earth', tint: RED_EARTH },
-  { kind: 'gable', at: at3(onFace(FACE_N, FACE_N_BUILT / 2)), size: [2.8, 0.7, FACE_N_BUILT], turn: faceTurn(FACE_N), material: 'earth', tint: RED_EARTH },
+  { kind: 'gable', at: at3(onFace(FACE_S, FACE_LEN / 2)), size: [3.4, 0.85, FACE_LEN], turn: faceTurn(FACE_S), material: 'earth', tint: RED_EARTH },
+  { kind: 'gable', at: at3(onFace(FACE_N, FACE_N_BUILT / 2)), size: [2.8, 0.55, FACE_N_BUILT], turn: faceTurn(FACE_N), material: 'earth', tint: RED_EARTH },
+  /* the bank thrown up by spadefuls: humps of loose earth along each face over its core, so it reads as dug and not as a board */
+  ...[1.5, 4.0, 6.5, 9.0, 11.5, 14.0].map((t, i): FabricPart => ({ kind: 'mound', at: at3(onFace(FACE_S, t, (i % 2 ? 0.15 : -0.1))), size: [3.6, 1.05 + (i % 3) * 0.06, 5.0], turn: faceTurn(FACE_S), material: 'earth', tint: RED_EARTH })),
+  ...[1.5, 4.0, 6.5, 8.2].map((t, i): FabricPart => ({ kind: 'mound', at: at3(onFace(FACE_N, t, (i % 2 ? -0.1 : 0.12))), size: [3.0, 0.72 - (i === 3 ? 0.12 : 0), 4.2], turn: faceTurn(FACE_N), material: 'earth', tint: RED_EARTH })),
   { kind: 'mound', at: [SALIENT[0] + 0.6, 0, SALIENT[1]], size: [3.6, 1.0, 3.2], material: 'earth', tint: RED_EARTH },
   /* the ditch before the faces: the turf cut away, fresh earth */
   { kind: 'box', at: at3(onFace(FACE_S, FACE_LEN / 2, -3.0), -0.02), size: [2.4, 0.03, FACE_LEN + 1.5], turn: faceTurn(FACE_S), material: 'earth', tint: DITCH },
@@ -132,8 +135,8 @@ const redoubt: FabricPart[] = [
   ...[9.4, 10.9, 12.4, 13.9, 15.2].map((t): FabricPart => ({ kind: 'cylinder', at: at3(onFace(FACE_N, t, -1.4)), size: [0.05, 0.55, 0.05], material: 'timber' })),
   { kind: 'box', at: at3(onFace(FACE_N, 12.3, -1.4), 0.44), size: [0.008, 0.008, 5.8], turn: faceTurn(FACE_N), material: 'cloth', tint: 0xd8d0b8 },
   /* gabions ready at the inner foot of the south face, fascines of brushwood lying by the north one */
-  ...[3, 5, 7, 9, 11].map((t): FabricPart => ({ kind: 'cylinder', at: at3(onFace(FACE_S, t, 2.1)), size: [0.62, 0.86, 0.62], material: 'timber', tint: 0x8a6c44 })),
-  ...[[-35.6, -4.2, 22], [-35.0, -3.5, 18], [-34.6, -5.3, 26]].map(([x, z, turn]): FabricPart => ({ kind: 'box', at: [x!, 0, z!], size: [0.32, 0.3, 2.8], turn: turn!, material: 'timber', tint: 0x5c4a30 })),
+  ...[3, 5, 7, 9, 11].map((t): FabricPart => ({ kind: 'cylinder', at: at3(onFace(FACE_S, t, 2.1)), size: [0.62, 0.86, 0.62], material: 'log', tint: 0x9a7c4e })),
+  ...[[-35.6, -4.2, 22], [-35.0, -3.5, 18], [-34.6, -5.3, 26]].map(([x, z, turn]): FabricPart => ({ kind: 'box', at: [x!, 0, z!], size: [0.34, 0.3, 2.8], turn: turn!, material: 'thatch', tint: 0x6a5838 })),
 ];
 const fabric: FabricPart[] = [
   { kind: 'mound', at: [0, GROUND, 0], size: [1300, 40, 1300], material: 'grass' },

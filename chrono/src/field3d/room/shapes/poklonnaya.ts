@@ -350,8 +350,9 @@ export const SHAPES_POKLONNAYA: Record<string, Shape> = {
       k.put(new THREE.SphereGeometry(1, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2).scale(r, h, r * 0.8), EARTH, [cx, 0, cz]);
       for (let i = 0; i < n; i++) {
         const a = rnd() * Math.PI * 2, d = r * (0.3 + rnd() * 0.85), q = 0.025 + rnd() * 0.035;
-        const y = Math.max(q * 0.7, h * Math.sqrt(Math.max(0, 1 - (d / r) * (d / r))) * 0.9);
-        k.put(new THREE.SphereGeometry(1, 6, 4).scale(q, q * 0.7, q * 0.9), rnd() < 0.6 ? EARTH_DARK : EARTH, [cx + Math.cos(a) * d, y, cz + Math.sin(a) * d * 0.8], [0, rnd() * 3, 0]);
+        /* half sunk in the heap's skin, so they read as clods and not as spines */
+        const y = Math.max(q * 0.45, h * Math.sqrt(Math.max(0, 1 - (d / r) * (d / r))) - q * 0.25);
+        k.put(new THREE.SphereGeometry(1, 7, 4).scale(q, q * 0.45, q * 0.85), rnd() < 0.6 ? EARTH_DARK : EARTH, [cx + Math.cos(a) * d, y, cz + Math.sin(a) * d * 0.8], [0, rnd() * 3, 0]);
       }
       for (let i = 0; i < 4; i++) {
         const a = 0.6 + i * 1.5 + rnd() * 0.4;
@@ -392,7 +393,7 @@ export const SHAPES_POKLONNAYA: Record<string, Shape> = {
       k.arc(r, 0.019, j % 2 ? WICKER : WICKER_DARK, [0, y, 0], [Math.PI / 2, 0, 0], Math.PI * 2, 5, 30);
     }
     /* the inside wall, so the basket reads as hollow from above */
-    k.cyl(R - 0.016, R - 0.016, H - 0.02, WICKER_DARK, [0, (H - 0.02) / 2, 0], undefined, 24);
+    k.put(new THREE.CylinderGeometry(R - 0.016, R - 0.016, H - 0.02, 24, 1, true).scale(-1, 1, 1), WICKER_DARK, [0, (H - 0.02) / 2, 0]);
     /* the earth inside: a third of the way up, or heaped over the brim */
     const fill = s ? H - 0.02 : 0.3;
     k.cyl(R - 0.012, R - 0.012, 0.02, EARTH, [0, fill, 0], undefined, 24);
