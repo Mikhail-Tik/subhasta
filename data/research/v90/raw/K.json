@@ -1,0 +1,832 @@
+{
+ "group": "K",
+ "editions": {
+  "titanic-inquiry-1912": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Британский суд по расследованию гибели «Титаника» (комиссар лорд Мерси)",
+   "title": "Loss of the Steamship «Titanic»: Report of a Formal Investigation into the Circumstances Attending the Foundering on April 15, 1912, of the British Steamship «Titanic»… as Conducted by the British Government. Presented by Mr. Smith of Michigan, August 20, 1912. Washington: Government Printing Office, 1912",
+   "year": 1912,
+   "url": "https://archive.org/details/losssteamshipti00titgoog",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. page_numbers.json этой копии занижает страницу на 1."
+  },
+  "beesley-1912": {
+   "source_type": "memoir",
+   "author_or_institution": "Л. Бисли (Lawrence Beesley)",
+   "title": "The Loss of the SS. Titanic: Its Story and Its Lessons. Boston; New York: Houghton Mifflin, 1912",
+   "year": 1912,
+   "url": "https://archive.org/details/lossofsstitanici00bees_1",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN этой копии не совпадают с листами текста (вклейки): с. 115 — изображение n138."
+  },
+  "hardy-satires-1914": {
+   "source_type": "literary_work",
+   "author_or_institution": "Т. Гарди (Thomas Hardy)",
+   "title": "Satires of Circumstance, Lyrics and Reveries, with Miscellaneous Pieces. London: Macmillan, 1914",
+   "year": 1914,
+   "url": "https://archive.org/details/satiresofcircums00harduoft",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. page_numbers.json занижает страницу на 1."
+  },
+  "evening-star-1918-01-08": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Evening Star (Вашингтон)",
+   "title": "Evening Star (Washington, D.C.), 8 January 1918, p. 1: «President Defines to Congress Program of Peace…» — полный текст обращения к Конгрессу",
+   "year": 1918,
+   "url": "https://www.loc.gov/resource/sn83045462/1918-01-08/ed-1/?sp=1",
+   "host": "facsimile",
+   "note": "Полоса Chronicling America (Библиотека Конгресса США); выдержка сверена по изображению полосы (фрагмент IIIF)."
+  },
+  "evening-star-1918-01-09": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Evening Star (Вашингтон)",
+   "title": "Evening Star (Washington, D.C.), 9 January 1918, p. 5: отчёт о проповедях Билли Сандея в Табернакле",
+   "year": 1918,
+   "url": "https://www.loc.gov/resource/sn83045462/1918-01-09/ed-1/?sp=5",
+   "host": "facsimile",
+   "note": "Полоса Chronicling America (Библиотека Конгресса США); выдержка сверена по изображению полосы (фрагмент IIIF)."
+  },
+  "house-papers-3-1928": {
+   "source_type": "memoir",
+   "author_or_institution": "Э. М. Хаус (Edward M. House); ред. Ч. Сеймур",
+   "title": "The Intimate Papers of Colonel House. [Vol. III:] Into the World War. Boston; New York: Houghton Mifflin, 1928",
+   "year": 1928,
+   "url": "https://archive.org/details/intimatepapersof007804mbp",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. page_numbers.json занижает страницу на 1. Дневник Хауса цитируется в книге дословно."
+  },
+  "nytribune-1918-11-12": {
+   "source_type": "archival_doc",
+   "author_or_institution": "New-York Tribune",
+   "title": "New-York Tribune, 12 November 1918, p. 1: «Text of the Armistice» (условия, оглашённые президентом Вильсоном в Конгрессе 11 ноября)",
+   "year": 1918,
+   "url": "https://www.loc.gov/resource/sn83030214/1918-11-12/ed-1/?sp=1",
+   "host": "facsimile",
+   "note": "Полоса Chronicling America (Библиотека Конгресса США); выдержка сверена по изображению полосы (фрагмент IIIF)."
+  },
+  "erzberger-1920": {
+   "source_type": "memoir",
+   "author_or_institution": "М. Эрцбергер (Matthias Erzberger)",
+   "title": "Erlebnisse im Weltkrieg. Stuttgart; Berlin: Deutsche Verlags-Anstalt, 1920",
+   "year": 1920,
+   "url": "https://archive.org/details/erlebnisseimwelt00erzbuoft",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Шрифт — фрактура; в выдержке «ſ» передано как «s». page_numbers.json занижает страницу на 1."
+  },
+  "foch-memoirs-1931": {
+   "source_type": "memoir",
+   "author_or_institution": "Ф. Фош; англ. пер. Т. Бентли Мотт",
+   "title": "The Memoirs of Marshal Foch. London: William Heinemann, 1931",
+   "year": 1931,
+   "url": "https://archive.org/details/dli.ministry.17022",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive (Digital Library of India); страница — по колонтитулу, лист копии — в check."
+  },
+  "kinkodo-war-3-1905": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Kinkodo (Токио); официальный рапорт адмирала Х. Того",
+   "title": "The Russo-Japanese War Fully Illustrated. Vol. 3. Tokyo: Kinkodo, 1905 — «Detailed official report of the battle of the Japan Sea» (с. 1233–1250)",
+   "year": 1905,
+   "url": "https://archive.org/details/cu31924071165645",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Рапорт Того напечатан в английском переводе японского издателя."
+  },
+  "gorky-na-dne-1903": {
+   "source_type": "literary_work",
+   "author_or_institution": "М. Горький",
+   "title": "На дне: картины. Четыре акта. Изд. 8-е, 38-я тысяча. С.-Петербург: Знание, 1903",
+   "year": 1903,
+   "url": "https://archive.org/details/nadne6",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Орфография в выдержке осовременена (ѣ, ъ, і)."
+  },
+  "gorky-nesvoevr-1918": {
+   "source_type": "literary_work",
+   "author_or_institution": "М. Горький",
+   "title": "Несвоевременные мысли: заметки о революции и культуре. Петроград: Культура и свобода, [1918]",
+   "year": 1918,
+   "url": "https://archive.org/details/nesvoevremennye_mysli_original",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Статьи в книге не датированы. Орфография в выдержке осовременена."
+  },
+  "bunin-pss-5-1915": {
+   "source_type": "literary_work",
+   "author_or_institution": "И. А. Бунин",
+   "title": "Полное собрание сочинений. Т. 5 [–6]. Петроград: Т-во А. Ф. Маркс, 1915 (приложение к журналу «Нива» на 1915 г.): «Деревня»",
+   "year": 1915,
+   "url": "https://archive.org/details/polnoesobranies5v6buni",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN сдвинуты на 1 к листам текста (с. 67 — изображение n70). Орфография в выдержке осовременена."
+  },
+  "gb-palestine-jews-1918": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Английская сионистская федерация (сборник документов и речей)",
+   "title": "Great Britain, Palestine and the Jews: Jewry's Celebration of Its National Charter. New York: George H. Doran, 1918",
+   "year": 1918,
+   "url": "https://archive.org/details/greatbritainpale00unse",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Изображения page/nN отстают от листов текста на 1 (с. 39 — изображение n42; письмо Бальфура — ненумерованная страница, изображение n13)."
+  },
+  "weizmann-1949": {
+   "source_type": "memoir",
+   "author_or_institution": "Х. Вейцман (Chaim Weizmann)",
+   "title": "Trial and Error: The Autobiography of Chaim Weizmann. New York: Harper & Brothers, 1949",
+   "year": 1949,
+   "url": "https://archive.org/details/in.ernet.dli.2015.75059",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive (Digital Library of India), только текст djvu без постраничного индекса; страница — по колонтитулу изображения (с. 208 — изображение n224)."
+  },
+  "annalen-17-1-1905": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Annalen der Physik (Лейпциг)",
+   "title": "Annalen der Physik. 4. Folge, Bd. 17. Hrsg. von P. Drude. Leipzig: J. A. Barth, 1905 (выпуск с с. 132–148: A. Einstein, «Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt»)",
+   "year": 1905,
+   "url": "https://archive.org/details/sim_annalen-der-physik_1905_17_1",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Журнал эпохи — как газета, в роде «документ»."
+  },
+  "annalen-17-5-1905": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Annalen der Physik (Лейпциг)",
+   "title": "Annalen der Physik. 4. Folge, Bd. 17. Hrsg. von P. Drude. Leipzig: J. A. Barth, 1905 (выпуск с с. 891–921: A. Einstein, «Zur Elektrodynamik bewegter Körper»)",
+   "year": 1905,
+   "url": "https://archive.org/details/sim_annalen-der-physik_1905_17_5",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Журнал эпохи — как газета, в роде «документ»."
+  },
+  "moszkowski-1921": {
+   "source_type": "memoir",
+   "author_or_institution": "А. Мошковский (Alexander Moszkowski)",
+   "title": "Einstein the Searcher: His Work Explained from Dialogues with Einstein. London: Methuen, 1921",
+   "year": 1921,
+   "url": "https://archive.org/details/einsteinsearcher00mosz",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по колонтитулу печатного листа, лист копии — в check. Книга записанных бесед с Эйнштейном. Изображения page/nN опережают страницу на 1 (с. 229 — изображение n246)."
+  }
+ },
+ "people": {
+  "wilson": {
+   "name": "Вудро Вильсон",
+   "full": "Томас Вудро Вильсон (Thomas Woodrow Wilson)",
+   "life": "1856–1924"
+  },
+  "house-edward": {
+   "name": "Эдвард Хаус",
+   "full": "Эдвард Мандел Хаус (Edward Mandell House)",
+   "life": "1858–1938"
+  },
+  "foch": {
+   "name": "Фердинанд Фош",
+   "full": "Фердинанд Фош (Ferdinand Foch)",
+   "life": "1851–1929"
+  },
+  "erzberger": {
+   "name": "Маттиас Эрцбергер",
+   "full": "Маттиас Эрцбергер (Matthias Erzberger)",
+   "life": "1875–1921"
+  },
+  "togo": {
+   "name": "Хэйхатиро Того",
+   "full": "Хэйхатиро Того",
+   "life": "1848–1934"
+  },
+  "gorky": {
+   "name": "Максим Горький",
+   "full": "Алексей Максимович Пешков (Максим Горький)",
+   "life": "1868–1936"
+  },
+  "bunin": {
+   "name": "Иван Бунин",
+   "full": "Иван Алексеевич Бунин",
+   "life": "1870–1953"
+  },
+  "balfour": {
+   "name": "Артур Бальфур",
+   "full": "Артур Джеймс Бальфур (Arthur James Balfour)",
+   "life": "1848–1930"
+  },
+  "weizmann": {
+   "name": "Хаим Вейцман",
+   "full": "Хаим Вейцман (Chaim Weizmann)",
+   "life": "1874–1952"
+  },
+  "cecil-robert": {
+   "name": "Роберт Сесил",
+   "full": "лорд Роберт Сесил (Robert Cecil)",
+   "life": "1864–1958"
+  },
+  "einstein": {
+   "name": "Альберт Эйнштейн",
+   "full": "Альберт Эйнштейн (Albert Einstein)",
+   "life": "1879–1955"
+  },
+  "poincare": {
+   "name": "Раймон Пуанкаре",
+   "full": "Раймон Пуанкаре (Raymond Poincaré)",
+   "life": "1860–1934"
+  }
+ },
+ "voices": [
+  {
+   "id": "rev-voice-k-1",
+   "chapter": "3-duma",
+   "date_ns": "1912-04-15",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "official",
+   "headline": "Суд о «Титанике»: «скрылся в 2.20 ночи»",
+   "context": "Ночью 15 апреля 1912 г. в Северной Атлантике тонет «Титаник». Британское расследование лорда Мерси восстанавливает последние минуты по показаниям выживших; в Вашингтоне отчёт перепечатан в том же году.",
+   "excerpt": {
+    "text": "She became more perpendicular and finally absolutely perpendicular, when she went slowly down. After sinking as far as the after part of the boat deck she went down more quickly. The ship disappeared at 2.20 a. m.",
+    "lang": "en",
+    "ru": "Судно вставало всё отвеснее и наконец встало совсем отвесно — и медленно пошло вниз. Уйдя в воду до кормовой части шлюпочной палубы, оно стало погружаться быстрее. Судно скрылось в 2.20 ночи"
+   },
+   "source": "titanic-inquiry-1912",
+   "citation_detail": "p. 45",
+   "flag": "V",
+   "place": {
+    "name": "Северная Атлантика, место гибели «Титаника»",
+    "lat": 41.7667,
+    "lng": -50.2333
+   },
+   "check": "Изображение n46 (колонтитул «LOSS OF THE STEAMSHIP “TITANIC.” 45») сверено; page_numbers.json даёт 44. Координаты места — по тому же отчёту (лист 6: «lat. 41° 46′ N., long. 50° 14′ W.»)."
+  },
+  {
+   "id": "rev-voice-k-2",
+   "chapter": "3-duma",
+   "date_ns": "1912-04-15",
+   "region": "abroad",
+   "lens": "life",
+   "kind": "witness",
+   "headline": "Бисли из шлюпки: огни «Титаника» гаснут",
+   "context": "Пассажир «Титаника» Лоуренс Бисли спасся в шлюпке и в том же 1912 г. выпустил книгу о гибели лайнера. Глава «Гибель — из шлюпки»: он смотрит с воды.",
+   "excerpt": {
+    "text": "And then, as we gazed awe-struck, she tilted slowly up… until she attained a vertically upright position; and there she remained — motionless! As she swung up, her lights, which had shone without a flicker all night, went out suddenly, came on again for a single flash, then went out altogether.",
+    "lang": "en",
+    "ru": "А потом, пока мы в оцепенении смотрели, он медленно поднялся… пока не встал вертикально, — и замер! Когда он поднимался, его огни, всю ночь горевшие ровно, вдруг погасли, вспыхнули ещё раз — и погасли совсем"
+   },
+   "source": "beesley-1912",
+   "citation_detail": "p. 115",
+   "flag": "V",
+   "place": {
+    "name": "Северная Атлантика, место гибели «Титаника»",
+    "lat": 41.7667,
+    "lng": -50.2333
+   },
+   "check": "Изображение n138 (колонтитул «THE SINKING — FROM A LIFEBOAT», внизу «( 115 )») сверено; в тексте поиска это лист 143. Пропуск в выдержке отмечен многоточием."
+  },
+  {
+   "id": "rev-voice-k-3",
+   "chapter": "3-duma",
+   "date_ns": "1912-04-15",
+   "region": "abroad",
+   "lens": "word",
+   "kind": "reflection",
+   "later": true,
+   "headline": "Гарди: «Схождение двух» — корабль и айсберг",
+   "context": "Томас Гарди отвечает на гибель «Титаника» стихами «Схождение двух»: роскошь лайнера лежит на дне, по зеркалам ползёт морской червь. Стихотворение вошло в его сборник 1914 г.",
+   "excerpt": {
+    "text": "In a solitude of the sea / Deep from human vanity, / And the Pride of Life that planned her, stilly couches she. // Steel chambers, late the pyres / Of her salamandrine fires, / Cold currents thrid, and turn to rhythmic tidal lyres.",
+    "lang": "en",
+    "ru": "В пустыне моря, вдали от людской суеты и от Гордыни Жизни, что её задумала, тихо лежит она. Стальные залы, где недавно пылали её саламандровы огни, пронизаны холодными течениями — и стали лирами мерного прилива"
+   },
+   "source": "hardy-satires-1914",
+   "citation_detail": "p. 9 («The Convergence of the Twain (Lines on the loss of the “Titanic”)», строфы I–II)",
+   "flag": "V",
+   "place": {
+    "name": "Северная Атлантика, место гибели «Титаника»",
+    "lat": 41.7667,
+    "lng": -50.2333
+   },
+   "check": "Изображение n24 (внизу «9») сверено: заглавие, подзаголовок и строфы I–III; page_numbers.json даёт 8. Даты в книге при стихотворении нет — голос датирован днём гибели и помечен later."
+  },
+  {
+   "id": "rev-voice-k-4",
+   "chapter": "8-brest",
+   "date_ns": "1918-01-08",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "official",
+   "headline": "«Четырнадцать пунктов»: Россия — «испытание доброй воли»",
+   "context": "8 января 1918 г., в те же недели, что идут переговоры в Брест-Литовске, президент Вильсон читает Конгрессу программу мира из четырнадцати пунктов. Шестой пункт — о России; вечерняя газета Вашингтона печатает речь целиком.",
+   "excerpt": {
+    "text": "VI. The evacuation of all Russian territory… The treatment accorded Russia by her sister nations in the months to come will be the acid test of their good will, of their comprehension of her needs as distinguished from their own interests, and of their intelligent and unselfish sympathy.",
+    "lang": "en",
+    "ru": "VI. Освобождение всей русской территории… То, как сёстры-нации обойдутся с Россией в ближайшие месяцы, станет решающим испытанием их доброй воли, их понимания её нужд в отличие от собственных интересов, их разумного и бескорыстного сочувствия"
+   },
+   "source": "evening-star-1918-01-08",
+   "citation_detail": "p. 1, текст обращения, п. VI",
+   "flag": "V",
+   "people": [
+    "wilson"
+   ],
+   "place": {
+    "name": "Вашингтон, Капитолий",
+    "lat": 38.8899,
+    "lng": -77.0091
+   },
+   "check": "Полоса 1, фрагменты IIIF около слова «acid» сверены: «VI. The evacuation of all Russian territory…», «…will be the acid test of their good will, of their comprehension of her needs as distinguished from their own interests, and of their intelligent and unselfish sympathy». Упоминание Брест-Литовска — в самой речи на той же полосе («Parleys have been in progress at Brest-Litovsk…»)."
+  },
+  {
+   "id": "rev-voice-k-5",
+   "chapter": "8-brest",
+   "date_ns": "1918-01-06",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "witness",
+   "headline": "Полковник Хаус: «на гребне волны или на дне»",
+   "context": "Воскресенье, 6 января 1918 г., Белый дом. Советник президента Эдвард Хаус слушает, как Вильсон читает ему готовую речь целиком, и записывает разговор в дневник.",
+   "excerpt": {
+    "text": "When I returned the President was waiting and he read to me the message as a whole. I again congratulated him. . . . I felt that it was the most important document that he had ever penned, and remarked that he would either be on the crest of the wave after it had been delivered, or reposing peacefully in the depths.",
+    "lang": "en",
+    "ru": "Когда я вернулся, президент ждал меня и прочёл мне послание целиком. Я снова его поздравил… Я чувствовал, что это самый важный документ из всех, что он написал, и заметил, что после этой речи он окажется либо на гребне волны, либо мирно на дне"
+   },
+   "source": "house-papers-3-1928",
+   "citation_detail": "p. 342",
+   "flag": "V",
+   "people": [
+    "house-edward",
+    "wilson"
+   ],
+   "place": {
+    "name": "Вашингтон, Белый дом",
+    "lat": 38.8977,
+    "lng": -77.0365
+   },
+   "check": "Изображение n383 (колонтитул «342 INTIMATE PAPERS OF COLONEL HOUSE») сверено; page_numbers.json даёт 341. «Sunday» — по тексту книги; день недели и число (6 января) — по тому, что речь произнесена во вторник 8 января (с. 343)."
+  },
+  {
+   "id": "rev-voice-k-6",
+   "chapter": "8-brest",
+   "date_ns": "1918-01-08",
+   "region": "abroad",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Проповедник Сандей: «какие бы ни были — поддержим»",
+   "context": "Тот же день в Вашингтоне: евангелист Билли Сандей ведёт в Табернакле зимние проповеди. Днём он отвлекается от темы и говорит о новой речи президента — газета приводит его слова.",
+   "excerpt": {
+    "text": "…Congress fourteen definite principles for which this country is fighting. I don't know what these fourteen are, and I don't care; whatever they are, we'll back him to the limit.",
+    "lang": "en",
+    "ru": "…[президент дал] Конгрессу четырнадцать ясных принципов, за которые воюет эта страна. Не знаю, что это за четырнадцать, и знать не хочу: какие бы ни были, мы поддержим его до конца"
+   },
+   "source": "evening-star-1918-01-09",
+   "citation_detail": "p. 5, раздел «Digresses From Program»",
+   "flag": "V",
+   "place": {
+    "name": "Вашингтон, Табернакль Билли Сандея",
+    "lat": 38.899,
+    "lng": -77.007
+   },
+   "check": "Полоса 5, фрагмент IIIF около слова «fourteen» (верх колонки под шапкой «WEDNESDAY, JANUARY 9») сверен со слов «Congress fourteen definite principles…» до «…to the limit.»; начало фразы «I hear the President has just given» — только в распознанном тексте, поэтому опущено. «Sermon yesterday afternoon» — проповедь 8 января; Вашингтон — по той же заметке (школы Вашингтона, Табернакль)."
+  },
+  {
+   "id": "rev-voice-k-7",
+   "chapter": "e1-after",
+   "date_ns": "1918-11-11",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "official",
+   "headline": "Перемирие: огонь стихнет через шесть часов, Брестский мир отменён",
+   "context": "Ранним утром 11 ноября 1918 г. в вагоне маршала Фоша в Компьенском лесу Германия подписывает перемирие. Среди условий — отказ от Брестского мира с Советской Россией; текст оглашён в Конгрессе США и напечатан наутро.",
+   "excerpt": {
+    "text": "1. Cessation of operations by land and in the air six hours after the signature of the armistice. … Abandonment of the treaties of Bucharest and Brest-Litovsk and of the supplementary treaties.",
+    "lang": "en",
+    "ru": "1. Прекращение военных действий на суше и в воздухе через шесть часов после подписания перемирия. … Отказ от Бухарестского и Брест-Литовского договоров и дополнительных к ним договоров"
+   },
+   "source": "nytribune-1918-11-12",
+   "citation_detail": "p. 1, «Text of the Armistice», ст. 1 и статья об отказе от договоров",
+   "flag": "V",
+   "people": [
+    "foch",
+    "erzberger"
+   ],
+   "place": {
+    "name": "Компьенский лес, поляна у станции Ретонд",
+    "lat": 49.4273,
+    "lng": 2.906
+   },
+   "check": "Полоса 1: фрагменты IIIF у слов «Cessation» (ст. 1, три фрагмента до «six hours after … the signature of the armistice») и «Bucharest» («…treaties of Bucharest and Brest-Litovsk … supplementary treaties») сверены. Номер статьи об отказе от договоров на фрагменте не читается — в выдержке опущен."
+  },
+  {
+   "id": "rev-voice-k-8",
+   "chapter": "e1-after",
+   "date_ns": "1918-11-11",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "witness",
+   "headline": "Эрцбергер: «Народ в семьдесят миллионов страдает, но не умирает»",
+   "context": "Маттиас Эрцбергер, глава германской делегации, подписывает перемирие в салон-вагоне Фоша. Его воспоминания 1920 г.: время подписи, слёзы офицеров и последние слова перед уходом.",
+   "excerpt": {
+    "text": "Die Unterzeichnung begann 5 Uhr 20 Minuten. … Unseren beiden tapferen Offizieren, General von Winterfeldt und Kapitän Vanselow, standen die Tränen in den Augen, als sie unter hartem Zwang zur Feder griffen. … Die Erklärung schloß mit den Worten: „Ein Volk von siebzig Millionen leidet, aber es stirbt nicht.“",
+    "lang": "de",
+    "ru": "Подписание началось в 5 часов 20 минут. … У наших двух храбрых офицеров, генерала фон Винтерфельдта и капитана Ванзелова, стояли слёзы в глазах, когда под тяжким принуждением они взялись за перо. … Заявление кончалось словами: «Народ в семьдесят миллионов страдает, но не умирает»"
+   },
+   "source": "erzberger-1920",
+   "citation_detail": "S. 336",
+   "flag": "V",
+   "people": [
+    "erzberger",
+    "foch"
+   ],
+   "place": {
+    "name": "Компьенский лес, поляна у станции Ретонд",
+    "lat": 49.4273,
+    "lng": 2.906
+   },
+   "check": "Изображение n347 (колонтитул «336 23. Kapitel. Der Gang nach Compiègne») сверено; page_numbers.json даёт 335. Расхождение: у Эрцбергера обсуждение до 5.12, подпись с 5.20, условленное время — 5 часов; у Фоша (с. 569) подписи в 5.10. Фош ответил «Très bien»."
+  },
+  {
+   "id": "rev-voice-k-9",
+   "chapter": "e1-after",
+   "date_ns": "1918-11-08",
+   "region": "abroad",
+   "lens": "word",
+   "kind": "reflection",
+   "later": true,
+   "headline": "Фош о большевизме: «обычная болезнь разбитых армий»",
+   "context": "8 ноября 1918 г., первая встреча в Компьенском лесу. Эрцбергер просит остановить наступление: Германии грозит большевизм. Маршал Фош в мемуарах приводит свой ответ.",
+   "excerpt": {
+    "text": "As for the situation described by Herr Erzberger as existing among the German troops and the danger he fears of Bolshevism spreading in Germany, the one is the usual disease prevailing in beaten armies, the other is symptomatic of a nation completely worn out by war. Western Europe will find means of defending itself against the danger.",
+    "lang": "en",
+    "ru": "Что до положения в германских войсках, описанного господином Эрцбергером, и опасности, что в Германии распространится большевизм, которой он боится, — первое есть обычная болезнь разбитых армий, второе — признак нации, до конца измотанной войной. Западная Европа найдёт, чем защититься от этой опасности"
+   },
+   "source": "foch-memoirs-1931",
+   "citation_detail": "p. 550",
+   "flag": "V",
+   "people": [
+    "foch",
+    "erzberger"
+   ],
+   "place": {
+    "name": "Компьенский лес, поляна у станции Ретонд",
+    "lat": 49.4273,
+    "lng": 2.906
+   },
+   "check": "Изображение n668 (колонтитул «THE MEMOIRS OF MARSHAL FOCH», внизу «550») сверено. Дата первой встречи (8 ноября) — по ходу главы о переговорах (с. 547–550); в тексте страницы числа нет."
+  },
+  {
+   "id": "rev-voice-k-10",
+   "chapter": "2-1905",
+   "date_ns": "1905-05-27",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "official",
+   "headline": "Того поднимает сигнал: «Судьба Империи решается в этом бою»",
+   "context": "27 мая 1905 г., Цусимский пролив, японская сторона. Около двух часов дня адмирал Того видит русскую эскадру и даёт сигнал всему флоту. Его рапорт о бое японский издатель печатает по-английски.",
+   "excerpt": {
+    "text": "…I signalled to the vessels within the range of my vision to this effect: — \"The rise or fall of the Empire depends upon the result of this engagement; do your utmost, every one of you.\"",
+    "lang": "en",
+    "ru": "…я дал сигнал всем судам, что были в поле зрения, такого смысла: «Возвышение или падение Империи зависит от исхода этого боя; пусть каждый из вас сделает всё, что может»"
+   },
+   "source": "kinkodo-war-3-1905",
+   "citation_detail": "p. 1235–1236",
+   "flag": "V",
+   "people": [
+    "togo"
+   ],
+   "place": {
+    "name": "Цусимский пролив, у острова Окиносима",
+    "lat": 34.3,
+    "lng": 130.1
+   },
+   "check": "Изображение n371 (колонтитул «1236 THE RUSSO-JAPANESE WAR») сверено: «vessels within the range of my vision to this effect: — “The rise or fall of the Empire depends upon the result of … this engagement; do your utmost, every one of you.”» (фразу разрывает подпись к портрету капитана Окумии); начало «I signalled to the» — на с. 1235 (лист 370, по распознанному тексту: «at 1,55 p.m., I signalled to the»). Заголовок рапорта — с. 1233."
+  },
+  {
+   "id": "rev-voice-k-11",
+   "chapter": "2-1905",
+   "date_ns": "1905-05-27",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "witness",
+   "headline": "Семёнов с «Суворова»: японцы поворачивают «последовательно»",
+   "context": "Русская сторона того же часа: Владимир Семёнов, офицер штаба Рожественского на «Князе Суворове», видит, как японская колонна разворачивается на виду у эскадры.",
+   "excerpt": {
+    "text": "The Japanese ships had suddenly commenced to turn \"in succession\" to port, reversing their course!",
+    "lang": "en",
+    "ru": "Японские корабли вдруг начали поворот «последовательно» влево, ложась на обратный курс!"
+   },
+   "source": "semenoff-tsushima-1912",
+   "citation_detail": "p. 53",
+   "flag": "V",
+   "people": [
+    "semenov-vladimir"
+   ],
+   "place": {
+    "name": "Цусимский пролив, у острова Окиносима",
+    "lat": 34.3,
+    "lng": 130.1
+   },
+   "check": "Изображение n88 (колонтитул «THE BATTLE OF TSU-SHIMA 53») сверено; page_numbers.json даёт 52 (как и отмечено в записи издания группой B)."
+  },
+  {
+   "id": "rev-voice-k-12",
+   "chapter": "2-1905",
+   "date_ns": "1905-05-28",
+   "region": "abroad",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Того: победа — «добродетели Императора, а не людской силе»",
+   "context": "Конец того же рапорта: подсчитав потопленные и взятые русские корабли, адмирал Того объясняет победу не своим искусством, а добродетелями императора и духами предков.",
+   "excerpt": {
+    "text": "The fact that in spite of these circumstances, our Combined Fleet has been able to win a victory and achieve such a miraculous success as above described, must be attributed to the illustrious virtues of H.M. the Emperor and not to any human power.",
+    "lang": "en",
+    "ru": "То, что вопреки этим обстоятельствам наш Соединённый флот смог победить и добиться столь чудесного успеха, следует приписать светлым добродетелям Его Величества Императора, а не какой-либо человеческой силе"
+   },
+   "source": "kinkodo-war-3-1905",
+   "citation_detail": "p. 1250",
+   "flag": "V",
+   "people": [
+    "togo"
+   ],
+   "place": {
+    "name": "Цусимский пролив, у острова Окиносима",
+    "lat": 34.3,
+    "lng": 130.1
+   },
+   "check": "Изображение n393 (колонтитул «1250 THE RUSSO-JAPANESE WAR») сверено, нижняя левая колонка; перенос «mira-culous» снят. Дата — конец боя 28 мая; в рапорте дня составления на этой странице нет."
+  },
+  {
+   "id": "rev-voice-k-13",
+   "chapter": "p1-empire",
+   "date_ns": "1903-01-01",
+   "precision": "year",
+   "region": "capital",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Горький, «На дне»: «Человек… Это звучит… гордо!»",
+   "context": "Пьеса Горького «На дне»: в 1903 г. петербургское «Знание» выпускает уже восьмое издание — 38-я тысяча экземпляров, по 60 копеек. Монолог Сатина — «арестанта, убийцы, шулера», как он сам себя зовёт.",
+   "excerpt": {
+    "text": "Человек — вот правда! … Все — в человеке, все для человека! Существует только человек, все же остальное — дело его рук и его мозга! Чело-век! Это — великолепно! Это звучит… гордо! Че-ло-век! Надо уважать человека! Не жалеть… не унижать его жалостью… уважать надо!",
+    "lang": "ru"
+   },
+   "source": "gorky-na-dne-1903",
+   "citation_detail": "с. 155",
+   "flag": "V",
+   "people": [
+    "gorky"
+   ],
+   "place": {
+    "name": "Петербург, издательство «Знание», Невский, 92",
+    "lat": 59.9322,
+    "lng": 30.356
+   },
+   "check": "Изображение n162 (колонтитул «155») сверено; титул (изображение n4): «Издание восьмое. Тридцать восьмая тысяча. Цена 60 коп. С.-Петербург. 1903», «Изданіе товарищества „Знаніе“ (СПБ., Невскій, 92)». Орфография осовременена, «все» оставлено, как напечатано."
+  },
+  {
+   "id": "rev-voice-k-14",
+   "chapter": "7-october",
+   "date_ns": "1917-11-08",
+   "precision": "year",
+   "region": "capital",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Горький: «бешеная пляска» над развалинами России",
+   "context": "Первые недели после Октября: закрыта кадетская «Речь», в тюрьме министры Временного правительства. Горький отказывается идти с той частью рабочих, что действует «насилием и террором». Заметки вышли книгой в Петрограде в 1918 г.",
+   "excerpt": {
+    "text": "Я нахожу, что заткнуть кулаком рот «Речи» и других буржуазных газет только потому, что они враждебны демократии, — это позорно для демократии. … Пугать террором и погромами людей, которые не желают участвовать в бешеной пляске г. Троцкого над развалинами России — это позорно и преступно.",
+    "lang": "ru"
+   },
+   "source": "gorky-nesvoevr-1918",
+   "citation_detail": "с. 67",
+   "flag": "V",
+   "people": [
+    "gorky",
+    "trotsky"
+   ],
+   "place": {
+    "name": "Петроград",
+    "lat": 59.9343,
+    "lng": 30.3351
+   },
+   "check": "Изображение n68 (колонтитул «67») сверено. Статья в книге не датирована; время — по её содержанию (в тюрьме А. В. Карташёв и А. И. Коновалов, министры, арестованные в ночь на 26 октября (8 ноября) 1917 г.), поэтому precision: year."
+  },
+  {
+   "id": "rev-voice-k-15",
+   "chapter": "4-war",
+   "date_ns": "1915-01-01",
+   "precision": "year",
+   "region": "capital",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Бунин, «Деревня»: «Да она вся — деревня»",
+   "context": "В 1915 г. повесть Бунина «Деревня», написанная в Москве в 1909–1910 гг., выходит в его полном собрании у Маркса в Петрограде — приложением к «Ниве». Разговор Кузьмы со стариком Балашкиным.",
+   "excerpt": {
+    "text": "— Про деревню бы надо, про народ, — сказал Кузьма. — Вот, сами же вы говорите: Россия, Россия… — А Сухоносый не народ, не Россия? Да она вся — деревня, на носу заруби себе это!",
+    "lang": "ru"
+   },
+   "source": "bunin-pss-5-1915",
+   "citation_detail": "т. 5, с. 67",
+   "flag": "V",
+   "people": [
+    "bunin"
+   ],
+   "place": {
+    "name": "Петроград, Т-во А. Ф. Маркс",
+    "lat": 59.915,
+    "lng": 30.303
+   },
+   "check": "Изображение n70 (колонтитул «— 67 —») сверено (файл обрывается снизу — середина страницы прочитана по повторной загрузке); конец повести, с. 138 (изображение n141): «Москва. IX-1909. VII-1910»; титул (изображение n4): «Томъ пятый», «Изданіе Т-ва А. Ф. Марксъ :: Петроградъ», «Приложеніе къ журналу „Нива“ на 1915 г.». Реплика «Да она вся — деревня» — Балашкина (по с. 68: «пророчество Балашкина»)."
+  },
+  {
+   "id": "rev-voice-k-16",
+   "chapter": "7-october",
+   "date_ns": "1917-11-02",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "official",
+   "headline": "Письмо Бальфура: «национальный очаг» в Палестине",
+   "context": "2 ноября 1917 г., за пять дней до восстания в Петрограде, министр иностранных дел Великобритании Артур Бальфур пишет лорду Ротшильду: правительство поддерживает еврейский «национальный очаг» в Палестине — с оговоркой о правах нееврейских общин.",
+   "excerpt": {
+    "text": "\"His Majesty's Government view with favour the establishment in Palestine of a national home for the Jewish people, and will use their best endeavours to facilitate the achievement of this object, it being clearly understood that nothing shall be done which may prejudice the civil and religious rights of existing non-Jewish communities in Palestine…\"",
+    "lang": "en",
+    "ru": "«Правительство Его Величества благосклонно относится к созданию в Палестине национального очага для еврейского народа и приложит все усилия, чтобы облегчить достижение этой цели, при ясном понимании, что не будет сделано ничего, что могло бы ущемить гражданские и религиозные права существующих нееврейских общин в Палестине…»"
+   },
+   "source": "gb-palestine-jews-1918",
+   "citation_detail": "ненумерованная страница перед с. 11 («The Charter of Zionism. Letter from the British Government»)",
+   "flag": "V",
+   "people": [
+    "balfour"
+   ],
+   "place": {
+    "name": "Лондон, Форин-офис",
+    "lat": 51.5034,
+    "lng": -0.1276
+   },
+   "check": "Изображение n13 сверено: «Foreign Office, November 2, 1917. Dear Lord Rothschild…», текст декларации, подпись «(Signed) Arthur James Balfour». Окончание декларации («…or the rights and political status enjoyed by Jews in any other country») опущено многоточием. «За пять дней до восстания» — по датам фильма (глава «Октябрь», 7 ноября н. ст.), а не по источнику; связи между событиями источник не утверждает."
+  },
+  {
+   "id": "rev-voice-k-17",
+   "chapter": "7-october",
+   "date_ns": "1917-11-02",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "witness",
+   "later": true,
+   "headline": "Вейцман у дверей кабинета: «Доктор Вейцман, мальчик!»",
+   "context": "Лидер английских сионистов Хаим Вейцман ждёт за дверью, пока военный кабинет утверждает текст. Через тридцать с лишним лет он вспоминает, как Марк Сайкс вынес ему документ.",
+   "excerpt": {
+    "text": "While the cabinet was in session, approving the final text, I was waiting outside, this time within call. Sykes brought the document out to me, with the exclamation: \"Dr. Weizmann, it's a boy!\" Well — I did not like the boy at first. He was not the one I had expected. But I knew that this was a great departure.",
+    "lang": "en",
+    "ru": "Пока кабинет заседал, утверждая окончательный текст, я ждал снаружи — на этот раз так, чтобы меня можно было позвать. Сайкс вынес мне документ с возгласом: «Доктор Вейцман, мальчик!» Что ж — поначалу мальчик мне не понравился. Он был не тот, кого я ждал. Но я понимал: это великий поворот"
+   },
+   "source": "weizmann-1949",
+   "citation_detail": "p. 208",
+   "flag": "V",
+   "people": [
+    "weizmann"
+   ],
+   "place": {
+    "name": "Лондон, Даунинг-стрит",
+    "lat": 51.5033,
+    "lng": -0.1275
+   },
+   "check": "Изображение n224 (колонтитул «208 TRIAL AND ERROR») сверено. Дата: Вейцман пишет «On November 2, after a final discussion in the War Cabinet…» и сразу — о заседании, где ждал; голос датирован 2 ноября по его рассказу, later (книга 1949 г.). «Лидер английских сионистов» — по той же странице («President of the English Zionist Federation»)."
+  },
+  {
+   "id": "rev-voice-k-18",
+   "chapter": "7-october",
+   "date_ns": "1917-12-02",
+   "region": "abroad",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Роберт Сесил: «аравийские страны — арабам, Армения — армянам…»",
+   "context": "Воскресенье, 2 декабря 1917 г., Лондонский оперный театр: собрание благодарит правительство за декларацию. Лорд Роберт Сесил говорит, что главное слово дня — «освобождение», и приветствует в зале арабов и армян.",
+   "excerpt": {
+    "text": "We welcome among us not only the many thousands of Jews that I see, but also representatives of the Arabian and Armenian races who are also in this great struggle struggling to be free. (Hear, hear.) Our wish is that Arabian countries shall be for the Arabs, Armenia for the Armenians, and Judæa for the Jews. (Applause.)",
+    "lang": "en",
+    "ru": "Мы приветствуем здесь не только многие тысячи евреев, которых я вижу, но и представителей арабского и армянского народов, которые в этой великой борьбе тоже борются за свободу. (Слушайте, слушайте.) Наше желание — чтобы аравийские страны были для арабов, Армения — для армян, а Иудея — для евреев. (Аплодисменты.)"
+   },
+   "source": "gb-palestine-jews-1918",
+   "citation_detail": "p. 39",
+   "flag": "V",
+   "people": [
+    "cecil-robert"
+   ],
+   "place": {
+    "name": "Лондон, Лондонский оперный театр",
+    "lat": 51.5148,
+    "lng": -0.1196
+   },
+   "check": "Изображение n42 (колонтитул «The Great Thanksgiving Meeting 39») сверено; дата и место собрания — с. 37 (лист 41 по тексту: «Sunday, December 2, 1917, at the London Opera House»)."
+  },
+  {
+   "id": "rev-voice-k-19",
+   "chapter": "2-1905",
+   "date_ns": "1905-03-17",
+   "region": "abroad",
+   "lens": "power",
+   "kind": "official",
+   "headline": "«Анналы физики» получают из Берна статью о квантах света",
+   "context": "Весной 1905 г. лейпцигский журнал «Анналы физики», который редактирует Пауль Друде, регистрирует рукопись из Берна: 26-летний эксперт патентного бюро Альберт Эйнштейн предлагает считать свет потоком порций энергии.",
+   "excerpt": {
+    "text": "6. Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt; von A. Einstein. … Bern, den 17. März 1905. … (Eingegangen 18. März 1905.)",
+    "lang": "de",
+    "ru": "6. Об одной эвристической точке зрения, касающейся возникновения и превращения света; А. Эйнштейн. … Берн, 17 марта 1905 г. … (Поступила 18 марта 1905 г.)"
+   },
+   "source": "annalen-17-1-1905",
+   "citation_detail": "S. 132, 148",
+   "flag": "V",
+   "people": [
+    "einstein"
+   ],
+   "place": {
+    "name": "Берн",
+    "lat": 46.948,
+    "lng": 7.4474
+   },
+   "check": "Изображения n143 (колонтитул «132», заглавие статьи) и n159 (подпись «Bern, den 17. März 1905.» и «(Eingegangen 18. März 1905.)») сверены; с. 148 — по page_numbers.json. «26-летний» — по годам жизни (1879); «эксперт патентного бюро» — по Мошковскому, с. 229; «порции энергии» — пересказ «Lichtenergiequant» (с. 148). Лейпциг и редактор П. Друде — по титулу выпуска (лист 0, распознанный текст: «herausgegeben von Paul Drude… Leipzig, 1905. Verlag von Johann Ambrosius Barth»)."
+  },
+  {
+   "id": "rev-voice-k-20",
+   "chapter": "2-1905",
+   "date_ns": "1905-01-01",
+   "precision": "year",
+   "region": "abroad",
+   "lens": "life",
+   "kind": "witness",
+   "later": true,
+   "headline": "Эйнштейн в патентном бюро: «буря с внезапностью урагана»",
+   "context": "Александр Мошковский записывал беседы с Эйнштейном и в 1921 г. издал их книгой. Он рассказывает о трёх бернских годах эксперта по заявкам на изобретения — и о 1905-м.",
+   "excerpt": {
+    "text": "Einstein occupied himself here from 1902 to 1905 as a technical expert, that is, as an examiner of applications for patents… In 1905, in the midst of his work, the storm broke loose in him with the suddenness of a hurricane.",
+    "lang": "en",
+    "ru": "С 1902 по 1905 г. Эйнштейн служил здесь техническим экспертом, то есть рассматривал заявки на патенты… В 1905-м, посреди этой работы, в нём с внезапностью урагана разразилась буря"
+   },
+   "source": "moszkowski-1921",
+   "citation_detail": "p. 229",
+   "flag": "V",
+   "people": [
+    "einstein"
+   ],
+   "place": {
+    "name": "Берн, Швейцарское патентное бюро",
+    "lat": 46.947,
+    "lng": 7.444
+   },
+   "check": "Изображение n246 сверено (текст с «In 1901, after living in Switzerland…» до «…the title»); номер страницы — по распознанному тексту (лист 247: «EINSTEIN’S LIFE AND PERSONALITY 229») и изображению n247 = с. 230. «Бюро в Берне» — по с. 230 («An appointment to Bern…»), сам адрес не назван."
+  },
+  {
+   "id": "rev-voice-k-21",
+   "chapter": "2-1905",
+   "date_ns": "1905-06-30",
+   "region": "abroad",
+   "lens": "word",
+   "kind": "reflection",
+   "headline": "Эйнштейн, «К электродинамике движущихся тел»",
+   "context": "Летом 1905 г. в журнал приходит вторая бернская рукопись Эйнштейна. Она начинается с мелочи — магнит и проводник, — а ведёт к «принципу относительности».",
+   "excerpt": {
+    "text": "3. Zur Elektrodynamik bewegter Körper; von A. Einstein. Daß die Elektrodynamik Maxwells — wie dieselbe gegenwärtig aufgefaßt zu werden pflegt — in ihrer Anwendung auf bewegte Körper zu Asymmetrien führt, welche den Phänomenen nicht anzuhaften scheinen, ist bekannt.",
+    "lang": "de",
+    "ru": "3. К электродинамике движущихся тел; А. Эйнштейн. Известно, что электродинамика Максвелла — в том виде, в каком её обычно понимают сейчас, — в приложении к движущимся телам ведёт к асимметриям, которые, по-видимому, не присущи самим явлениям"
+   },
+   "source": "annalen-17-5-1905",
+   "citation_detail": "S. 891",
+   "flag": "V",
+   "people": [
+    "einstein"
+   ],
+   "place": {
+    "name": "Берн",
+    "lat": 46.948,
+    "lng": 7.4474
+   },
+   "check": "Изображение n114 (колонтитул «891», заглавие и первая фраза) сверено. Дата — «(Eingegangen 30. Juni 1905.)» на с. 921 (лист 144, по распознанному тексту, рядом благодарность другу и коллеге М. Бессо); «принцип относительности» — с. 891 ниже по распознанному тексту («„Prinzip der Relativität“ genannt»)."
+  },
+  {
+   "id": "rev-voice-k-22",
+   "chapter": "4-war",
+   "date_ns": "1914-07-21",
+   "region": "capital",
+   "lens": "power",
+   "kind": "witness",
+   "headline": "Эхо Сараева в Зимнем: Пуанкаре и посол Австро-Венгрии",
+   "context": "21 июля 1914 г., приём в Зимнем дворце в честь президента Франции. Посол Морис Палеолог видит, как Пуанкаре заговаривает с австрийским послом об убийстве эрцгерцога в Сараеве — и тот отвечает холодно.",
+   "excerpt": {
+    "text": "After a few words of sympathy on the assassination of the Archduke Francis Ferdinand, the President asked Szapary: \"Have you any news of Serbia?\" \"The judicial enquiry is proceeding,\" Szapary replied coldly.",
+    "lang": "en",
+    "ru": "Сказав несколько слов сочувствия по поводу убийства эрцгерцога Франца Фердинанда, президент спросил Сапари: «Есть ли у вас новости из Сербии?» — «Судебное следствие идёт», — холодно ответил Сапари"
+   },
+   "source": "paleologue-en-1925-t1",
+   "citation_detail": "p. 18",
+   "flag": "V",
+   "people": [
+    "poincare"
+   ],
+   "place": {
+    "name": "Петербург, Зимний дворец",
+    "lat": 59.9399,
+    "lng": 30.3146
+   },
+   "check": "Изображение n21 сверено (фрагмент со слов «“I’ll try and clear up this business.”» до «…the Prochaska affair?»); страница 18 — по распознанному тексту (лист 22: «18 AN AMBASSADOR’S MEMOIRS») и соседнему изображению n20 = с. 17. Изображения этой копии опережают листы текста на 1. Дата — запись «Tuesday, July 21, 1914» (с. 15, по распознанному тексту). Французский оригинал (paleologue-1921-t1) не сверялся; перевод на русский — редакции с английского перевода."
+  }
+ ],
+ "not_found": [
+  "Сараево, 28 июня 1914 г.: мемуары очевидца на месте (свидетель для правила трёх) на archive.org не найдены; есть депеша New-York Tribune 29.06.1914, с. 1 (loc.gov, распознанный текст: «Sarajevo, Bosnia, June 28…») и протоколы Потиорека и графа Гарраха в «Der Prozess gegen die Attentäter von Sarajewo» (1918, archive.org derprozessgegend01prin, с. 155–157, не сверены по изображению). Поэтому отдельного региона «Сараево» нет; событие показано откликом в Петербурге (rev-voice-k-22, Палеолог).",
+  "Испанка 1918 г.: источник с выдержкой (документ, свидетель, отклик в одном месте) не искался до конца — не успел; голоса нет.",
+  "Бунин, «Окаянные дни» в издании до 1930 г. на archive.org не найдены (только поздние записи и аудиокниги); запись «Cursed Days» (cursed-days-a-diary-of-revolu-bunin-ivan-alekseevich-1870-1) — английский перевод, год издания не проверен, не взята.",
+  "Горький, «Мать» (1906): издание на archive.org есть (20250507_20250507_1610), не разобрано; голоса нет.",
+  "Бунин, «Деревня»: первая публикация 1910 г. («Современный мир») и отдельное издание 1911 г. не найдены; взят т. 5 полного собрания 1915 г. (Пг.: Маркс). Голос стоит в главе «Великая война» по году издания, а не по году написания (1909–1910, Москва): в Москве у главы «Думы и Столыпин» нет документа и свидетеля для правила трёх.",
+  "Фош, «Memoirs» (1931): с. 569 (время подписания 5.10) прочитана только по распознанному тексту, по изображению не сверена.",
+  "Эйнштейн: официального документа Берна 1905 г. (патентное бюро) не найдено; роль «документа» в бернской ячейке играет журнал эпохи «Annalen der Physik» (регистрация рукописи), как газеты в других ячейках."
+ ]
+}

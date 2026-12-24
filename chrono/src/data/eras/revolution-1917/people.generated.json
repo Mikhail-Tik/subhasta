@@ -361,6 +361,26 @@
   ]
  },
  {
+  "id": "balfour",
+  "name": "Артур Джеймс Бальфур",
+  "short": "Артур Бальфур",
+  "side": "civil",
+  "role": "Голос эпохи: «Письмо Бальфура: «национальный очаг» в Палестине».",
+  "roleProvenance": {
+   "sourceId": "gb-palestine-jews-1918",
+   "citationDetail": "ненумерованная страница перед с. 11 («The Charter of Zionism. Letter from the British Government»)",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "gb-palestine-jews-1918",
+    "citationDetail": "ненумерованная страница перед с. 11 («The Charter of Zionism. Letter from the British Government»)",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Arthur James Balfour"
+ },
+ {
   "id": "beloborodov",
   "name": "Александр Георгиевич Белобородов, председатель Уральского областного совета",
   "short": "А. Г. Белобородов",
@@ -625,6 +645,25 @@
   ]
  },
  {
+  "id": "bunin",
+  "name": "Иван Алексеевич Бунин",
+  "short": "Иван Бунин",
+  "side": "civil",
+  "role": "Голос эпохи: «Бунин, «Деревня»: «Да она вся — деревня»».",
+  "roleProvenance": {
+   "sourceId": "bunin-pss-5-1915",
+   "citationDetail": "т. 5, с. 67",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "bunin-pss-5-1915",
+    "citationDetail": "т. 5, с. 67",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
   "id": "bykov",
   "name": "Павел Михайлович Быков, автор книги «Последние дни Романовых»",
   "short": "П. М. Быков",
@@ -642,6 +681,26 @@
     "certainty": "V"
    }
   ]
+ },
+ {
+  "id": "cecil-robert",
+  "name": "лорд Роберт Сесил",
+  "short": "Роберт Сесил",
+  "side": "civil",
+  "role": "Голос эпохи: «Роберт Сесил: «аравийские страны — арабам, Армения — армянам…»».",
+  "roleProvenance": {
+   "sourceId": "gb-palestine-jews-1918",
+   "citationDetail": "p. 39",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "gb-palestine-jews-1918",
+    "citationDetail": "p. 39",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Robert Cecil"
  },
  {
   "id": "chernov",
@@ -834,6 +893,26 @@
   ]
  },
  {
+  "id": "einstein",
+  "name": "Альберт Эйнштейн",
+  "short": "Альберт Эйнштейн",
+  "side": "civil",
+  "role": "Голос эпохи: «Эйнштейн в патентном бюро: «буря с внезапностью урагана»».",
+  "roleProvenance": {
+   "sourceId": "moszkowski-1921",
+   "citationDetail": "p. 229",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "moszkowski-1921",
+    "citationDetail": "p. 229",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Albert Einstein"
+ },
+ {
   "id": "elizabeth-feodorovna",
   "name": "великая княгиня Елизавета Фёдоровна, настоятельница Марфо-Мариинской обители",
   "short": "Елизавета Фёдоровна",
@@ -919,6 +998,26 @@
   ]
  },
  {
+  "id": "erzberger",
+  "name": "Маттиас Эрцбергер",
+  "short": "Маттиас Эрцбергер",
+  "side": "civil",
+  "role": "Голос эпохи: «Фош о большевизме: «обычная болезнь разбитых армий»».",
+  "roleProvenance": {
+   "sourceId": "foch-memoirs-1931",
+   "citationDetail": "p. 550",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "foch-memoirs-1931",
+    "citationDetail": "p. 550",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Matthias Erzberger"
+ },
+ {
   "id": "fedorov-mp",
   "name": "Михаил Павлович Федоров, председатель городской финансовой комиссии Петрограда",
   "short": "М. П. Федоров",
@@ -955,6 +1054,26 @@
     "certainty": "V"
    }
   ]
+ },
+ {
+  "id": "foch",
+  "name": "Фердинанд Фош",
+  "short": "Фердинанд Фош",
+  "side": "civil",
+  "role": "Голос эпохи: «Фош о большевизме: «обычная болезнь разбитых армий»».",
+  "roleProvenance": {
+   "sourceId": "foch-memoirs-1931",
+   "citationDetail": "p. 550",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "foch-memoirs-1931",
+    "citationDetail": "p. 550",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Ferdinand Foch"
  },
  {
   "id": "fredericks",
@@ -1176,6 +1295,25 @@
   ]
  },
  {
+  "id": "gorky",
+  "name": "Алексей Максимович Пешков (Максим Горький)",
+  "short": "Максим Горький",
+  "side": "civil",
+  "role": "Голос эпохи: «Горький, «На дне»: «Человек… Это звучит… гордо!»».",
+  "roleProvenance": {
+   "sourceId": "gorky-na-dne-1903",
+   "citationDetail": "с. 155",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "gorky-na-dne-1903",
+    "citationDetail": "с. 155",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
   "id": "grimm",
   "name": "Роберт Гримм, швейцарский социалист",
   "short": "Роберт Гримм",
@@ -1300,6 +1438,26 @@
    }
   ],
   "nameOriginal": "Max Hoffmann"
+ },
+ {
+  "id": "house-edward",
+  "name": "Эдвард Мандел Хаус",
+  "short": "Эдвард Хаус",
+  "side": "civil",
+  "role": "Голос эпохи: «Полковник Хаус: «на гребне волны или на дне»».",
+  "roleProvenance": {
+   "sourceId": "house-papers-3-1928",
+   "citationDetail": "p. 342",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "house-papers-3-1928",
+    "citationDetail": "p. 342",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Edward Mandell House"
  },
  {
   "id": "igor-konstantinovich",
@@ -3153,6 +3311,26 @@
   ]
  },
  {
+  "id": "poincare",
+  "name": "Раймон Пуанкаре",
+  "short": "Раймон Пуанкаре",
+  "side": "civil",
+  "role": "Голос эпохи: «Эхо Сараева в Зимнем: Пуанкаре и посол Австро-Венгрии».",
+  "roleProvenance": {
+   "sourceId": "paleologue-en-1925-t1",
+   "citationDetail": "p. 18",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "paleologue-en-1925-t1",
+    "citationDetail": "p. 18",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Raymond Poincaré"
+ },
+ {
   "id": "pourtales",
   "name": "граф Фридрих фон Пурталес, посол Германии",
   "short": "Пурталес",
@@ -4119,6 +4297,25 @@
   ]
  },
  {
+  "id": "togo",
+  "name": "Хэйхатиро Того",
+  "short": "Хэйхатиро Того",
+  "side": "civil",
+  "role": "Голос эпохи: «Того поднимает сигнал: «Судьба Империи решается в этом бою»».",
+  "roleProvenance": {
+   "sourceId": "kinkodo-war-3-1905",
+   "citationDetail": "p. 1235–1236",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "kinkodo-war-3-1905",
+    "citationDetail": "p. 1235–1236",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
   "id": "trepov",
   "name": "Дмитрий Фёдорович Трепов",
   "short": "Д. Ф. Трепов",
@@ -4335,6 +4532,26 @@
   ]
  },
  {
+  "id": "weizmann",
+  "name": "Хаим Вейцман",
+  "short": "Хаим Вейцман",
+  "side": "civil",
+  "role": "Голос эпохи: «Вейцман у дверей кабинета: «Доктор Вейцман, мальчик!»».",
+  "roleProvenance": {
+   "sourceId": "weizmann-1949",
+   "citationDetail": "p. 208",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "weizmann-1949",
+    "citationDetail": "p. 208",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Chaim Weizmann"
+ },
+ {
   "id": "wilhelm-liebknecht",
   "name": "Вильгельм Либкнехт",
   "short": "Вильгельм Либкнехт",
@@ -4352,6 +4569,26 @@
     "certainty": "V"
    }
   ]
+ },
+ {
+  "id": "wilson",
+  "name": "Томас Вудро Вильсон",
+  "short": "Вудро Вильсон",
+  "side": "civil",
+  "role": "Голос эпохи: «Полковник Хаус: «на гребне волны или на дне»».",
+  "roleProvenance": {
+   "sourceId": "house-papers-3-1928",
+   "citationDetail": "p. 342",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "house-papers-3-1928",
+    "citationDetail": "p. 342",
+    "certainty": "V"
+   }
+  ],
+  "nameOriginal": "Thomas Woodrow Wilson"
  },
  {
   "id": "witte",
