@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v201 (24 Dec 2026): ChronoGlobe — L-52, the crowds of the 1:1 scenes are people** (codex-opus; code `6e5bed59`, docs `6b3647d6`). The scatters `stander` and `sitter` were boxes
+  without faces, drawn whole at any distance: up to 6 M triangles a frame. New `field3d/room/throng.ts`: 17–28 persons a scene made by the tailor of the living (`buildFigure`), each soul with its own
+  coat, scarf, height and features, dressed as the living figures nearest to it. Full near the eye, half the sides farther off, two plain forms beyond: four draws, at most 1.2 M triangles in any
+  scene (tested). Breath, weight, heads and hands are a function of the scene's second and of the eye. Same number of people in the same places. Removed from `streets.ts`: the old box people.
+  The notes of six scenes now say what the crowd wears and that it is our assumption. Tests: `throng.test.ts` (15). Frame time on a real GPU is not measured (D-11).
 - **U-15 (24 Dec 2026): the fifth ready 1812 lesson route (BOARD lane U; Claude, thread «Режим урока»).** Merge `0d456787`, docs `0148ac74`.
   The U-14 draft goes into `ROUTES_1812` on the author's word («Да, с новым названием») as `news-napoleon`, «Откуда узнавали о
   войне с Наполеоном — и можно ли этому верить?»: the title widened past 1812 because the Vienna concert (1813) and the news of
