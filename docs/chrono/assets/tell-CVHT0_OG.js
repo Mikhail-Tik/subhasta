@@ -1,0 +1,1 @@
+var e=(e,t,n=`V`)=>({sourceId:e,citationDetail:t,certainty:n}),t=(e,t,...n)=>({text:e,provenance:n,evidence:`mentioned`,basis:t}),n=(e,t,...n)=>({text:e,provenance:n,evidence:`reconstruction`,basis:t});export{t as n,n as r,e as t};
