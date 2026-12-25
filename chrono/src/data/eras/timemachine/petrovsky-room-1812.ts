@@ -157,7 +157,8 @@ const round = (u: number, n: number, r: number): [number, number, number, number
 export const GOST: RoomSpace = {
   id: 'gostinaya', name: 'Голубая гостиная дворца', kind: 'interior', floor: F, sees: ['court'], ceiling: C - 0.1, bounds: [X0, X1, Z0, Z1],
   blocks: [...walls, round(DESK.u - 0.45, DESK.n, 0.42), round(DESK.u, DESK.n, 0.42), round(DESK.u + 0.45, DESK.n, 0.42), round(DESK.u, DESK.n - 0.8, 0.3), round(BED.u - 0.7, BED.n, 0.42), round(BED.u, BED.n, 0.42), round(BED.u + 0.7, BED.n, 0.42), round(STOVE.u, STOVE.n, 0.62), round(SEAT.u, SEAT.n, 0.42), round(7.75, 3.35, 0.3), round(8.35, 3.38, 0.3)],
-  eye: [palXZ(13.2, 3.4)[0], F + 1.7, palXZ(13.2, 3.4)[1]], aim: [palXZ(8.6, 6.4)[0], F + 1.35, palXZ(8.6, 6.4)[1]], fov: 62,
+  /* U-19 (25 Dec): the entry a step towards the middle of the room, so that a turn of the head does not stop at a wall an arm away (the repeat walk, shots/investor-walk/after/) */
+  eye: [palXZ(12.4, 3.0)[0], F + 1.7, palXZ(12.4, 3.0)[1]], aim: [palXZ(8.6, 6.4)[0], F + 1.35, palXZ(8.6, 6.4)[1]], fov: 62,
   about: { title: 'Комната, где Наполеон пережидал пожар', place: 'Петровский дворец под Москвой',
     quest: { title: 'Первое утро без Москвы', steps: [
       { prompt: 'Спал ли он этой ночью? Откиньте одеяло на походной кровати.', need: { item: 'pal-bed', state: 1 },

@@ -84,7 +84,8 @@ export const HUT: RoomSpace = {
   id: 'gorodnya', name: 'Изба ткача в Городне', kind: 'interior', floor: F, ceiling: F + C - 0.05, bounds: [GX + 0.3, GX + W - 0.3, GZ + 0.3, GZ + D - 0.35],
   blocks: [[GX, GX + OVEN.x1 + 0.52, GZ + OVEN.z0 - 0.1, GZ + D], [GX + TABLE.x - TABLE.w / 2, GX + TABLE.x + TABLE.w / 2, GZ + TABLE.z - TABLE.d / 2, GZ + TABLE.z + TABLE.d / 2], [GX + 2.95, GX + 6.55, GZ, GZ + 0.45], [GX + W - 0.45, GX + W, GZ + 1.3, GZ + 4.7],
     [GX + 0.35, GX + 1.9, GZ + 0.2, GZ + 1.85], [GX + BED.x - 0.95, GX + BED.x + 0.95, GZ + BED.z - 0.44, GZ + BED.z + 0.44], [GX + CLOTH.x - 0.08, GX + CLOTH.x + 0.08, GZ + 0.1, GZ + 3.6], [GX + DOOR.x1, GX + DOOR.x1 + 0.1, GZ + D - 0.9, GZ + D]],
-  eye: [GX + 3.35, F + 1.7, GZ + 5.1], aim: [GX + 4.45, F + 1.12, GZ + 1.3], fov: 62,
+  /* U-19 (25 Dec): the entry a step towards the middle of the room, so that a turn of the head does not stop at a wall an arm away (the repeat walk, shots/investor-walk/after/) */
+  eye: [GX + 4.0, F + 1.7, GZ + 3.8], aim: [GX + 4.45, F + 1.12, GZ + 1.3], fov: 62,
   gloom: { light: 0.12, smoke: 0x2a221b, reach: 16 },
   lamps: { color: 0xffb46a, level: 0.62, at: [[GX + TABLE.x + 0.5, F + TABLE.h + 0.32, GZ + TABLE.z - 0.12], [GX + 3.62, F + 1.72, GZ + D - 0.2], [GX + 0.62, F + 1.55, GZ + 3.3]] },
   about: { title: 'Изба, где решали судьбу похода', place: 'Городня под Малоярославцем', when: 'ночь на 13 (25) октября 1812 года, одиннадцать вечера', hour: 23,
