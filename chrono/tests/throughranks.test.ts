@@ -14,7 +14,7 @@ import { groundOf } from './relief';
 
 const ix = loadEra(era1812);
 interface Men { alive: number[]; manAt(row: number, n: number, out: Float64Array): boolean }
-interface Inside { plans: Map<string, { recs: { m: number; x: number; z: number }[] }>; laid: Map<ArmyUnit, { x: number; z: number }[][]> }
+interface Inside { plans: Map<string, { recs: { m: number; x: number; z: number; state: string }[] }>; held: Map<string, { x: number; z: number }>; laid: Map<ArmyUnit, { x: number; z: number }[][]> }
 
 describe('ground of its own', () => {
   it('two blocks touch only where they cover the same ground', () => {
@@ -73,10 +73,36 @@ describe('Borodino', () => {
     }
     expect(all).toBeGreaterThan(1e6);
     expect(over / all).toBeLessThan(0.001);
-    /* the battalions made room for each other; the unit as a whole did not leave its record */
+    /* the battalions made room for each other; the unit as a whole did not leave its record — but for an attack held back by the enemy who
+       stands on the very spot (L-80): that one is before him, by no more than HELD, and its sign with it */
     for (const a of army.units) inside.laid.get(a)!.forEach((places, i) => {
-      const r = inside.plans.get(a.u.id)!.recs[i]!;
-      if (places.length) expect(Math.min(...places.map((q) => Math.hypot(q.x - r.x, q.z - r.z)))).toBeLessThan(420);
+      const r = inside.plans.get(a.u.id)!.recs[i]!, h = inside.held.get(`${a.u.id}:${i}`) ?? { x: 0, z: 0 };
+      expect(Math.hypot(h.x, h.z)).toBeLessThan(1100); if (r.state !== 'attacking') expect(h).toEqual({ x: 0, z: 0 });
+      if (places.length) expect(Math.min(...places.map((q) => Math.hypot(q.x - r.x - h.x, q.z - r.z - h.z)))).toBeLessThan(420);
     });
+  });
+});
+
+describe('between two enemies', () => {
+  for (const id of ['borodino', 'smolensk', 'moscow', 'austerlitz']) it(`there is a front: ${id}`, { timeout: 60000 }, () => {
+    const b = ix.battles.get(id)!, k = 6371008.8 * Math.PI / 180;
+    const ground = { toLocal: (lat: number, lng: number) => ({ x: (lng - b.centre.lng) * k * Math.cos(b.centre.lat * Math.PI / 180), z: (b.centre.lat - lat) * k }), heightAt: () => 0 } as unknown as Ground;
+    const crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16), army = new Army(b, ground, crowd, ix, 1);
+    const ms = [...(army as unknown as Inside).plans.values()].flatMap((p) => p.recs.map((r) => r.m)), eye = new THREE.Vector3(1e6, 0, 0);
+    let lines = 0, backs = 0;
+    for (let m = Math.min(...ms); m <= Math.max(...ms); m += 15) {
+      army.update(m * 60, eye);
+      const all = army.units.flatMap((a) => a.parts.filter((p) => p.kind === 'foot' || p.kind === 'horse').map((p) => ({ side: a.u.side, o: crowd.pose(p.row) }))).filter((e) => e.o.alive > 0);
+      for (const e of all) {
+        if (e.o.form !== 'line' || e.o.formTo) continue;
+        lines++;
+        const c = Math.cos(e.o.yaw), s = Math.sin(e.o.yaw);
+        /* an enemy at his back: within a hundred and fifty metres behind the middle of the line */
+        if (all.some((g) => { const dx = g.o.x - e.o.x, dz = g.o.z - e.o.z, z = c * dz - s * dx; return g.side !== e.side && z > 0 && z < 150 && Math.abs(c * dx + s * dz) < 70; })) backs++;
+      }
+    }
+    expect(lines).toBeGreaterThan(20);
+    /* (before L-80 at Borodino one line in seven, 1008 of 6923; at Smolensk 520 of 22995) */
+    expect(backs / lines).toBeLessThan(0.01);
   });
 });

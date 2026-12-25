@@ -36,8 +36,8 @@ export class Taking {
     this.cover(b, 0, (k) => { const c = this.cells.get(k); if (c) c.push(t); else this.cells.set(k, [t]); });
   }
   /** the ground of `b` is free from one second to another (what `own` itself takes does not count) */
-  free(b: Block, from: number, to: number, gap: number, own: unknown = undefined): boolean {
-    return !this.cover(b, gap, (k) => { const c = this.cells.get(k); if (c) for (const t of c) if (t.from < to && t.to > from && (t.own === null || t.own !== own) && touch(b, t, gap)) return true; return false; });
+  free(b: Block, from: number, to: number, gap: number, own: unknown = undefined, of?: (own: unknown) => boolean): boolean {
+    return !this.cover(b, gap, (k) => { const c = this.cells.get(k); if (c) for (const t of c) if (t.from < to && t.to > from && (t.own === null || t.own !== own) && (!of || of(t.own)) && touch(b, t, gap)) return true; return false; });
   }
   /** what is taken near a block at any second of the time */
   near(b: Block, from: number, to: number, own: unknown = undefined): Block[] {
@@ -57,10 +57,12 @@ const PLACES: readonly (readonly [number, number])[] = (() => {
 })();
 /** Clear ground between two bodies side by side, m (ours): a man can pass, and the eye sees two bodies. */
 export const CLEAR = 3;
+/** L-80: and between an attacker who has stopped and the enemy, m (ours): well inside a musket's reach, well outside a bayonet's. */
+export const FOE = 90;
 /** The least shift that brings a body to free ground at all the places it takes one after another without leaving them (a change of front, of
- *  formation): (0, 0) where it stands on it already; null where none is near. */
-export function standAside(taking: Taking, at: readonly { b: Block; from: number; to: number }[], own: unknown, may: (dx: number, dz: number) => boolean): readonly [number, number] | null {
-  const free = (dx: number, dz: number): boolean => at.every((q) => taking.free(dx || dz ? { ...q.b, x: q.b.x + dx, z: q.b.z + dz } : q.b, q.from, q.to, CLEAR, own));
+ *  formation), the enemy (`foe`) kept at his distance: (0, 0) where it stands on it already; null where none is near. */
+export function standAside(taking: Taking, at: readonly { b: Block; from: number; to: number }[], own: unknown, may: (dx: number, dz: number) => boolean, foe?: (own: unknown) => boolean): readonly [number, number] | null {
+  const free = (dx: number, dz: number): boolean => at.every((q) => { const b = dx || dz ? { ...q.b, x: q.b.x + dx, z: q.b.z + dz } : q.b; return taking.free(b, q.from, q.to, CLEAR, own) && (!foe || taking.free(b, q.from, q.to, FOE, own, foe)); });
   if (free(0, 0)) return [0, 0];
   const { c, s } = at[0]!.b;
   for (const [u, v] of PLACES) {

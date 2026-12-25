@@ -385,9 +385,9 @@ export class Army {
         const p = g.toLocal(e.lat, e.lng), dx = p.x - r.x, dz = p.z - r.z, d2 = dx * dx + dz * dz, w = 1 / (d2 + 400 * 400), l = Math.sqrt(d2) || 1;
         vx += (dx / l) * w; vz += (dz / l) * w;
       }
-      /* L-80: and to the side the attacks come from that end where he stands */
+      /* L-80: and to the side the attacks come from that end where he stands (who has come there to defend it; nobody else wheels for it) */
       const until = recs[i + 1]?.m ?? Infinity;
-      if (r.state !== 'attacking') for (const e of this.b.units) if (e.side !== u.side) {
+      if (i === 0 ? r.state !== 'attacking' : r.state === 'defending') for (const e of this.b.units) if (e.side !== u.side) {
         const came = e.positions.map((q) => ({ m: this.clock(q.time, q.date), state: q.state, ...g.toLocal(q.coord.lat, q.coord.lng) })).sort((x, y) => x.m - y.m);
         for (let j = 1; j < came.length; j++) {
           const q = came[j]!, o = came[j - 1]!, near = Math.hypot(q.x - r.x, q.z - r.z), l = Math.hypot(o.x - r.x, o.z - r.z);
@@ -457,7 +457,8 @@ export class Army {
       /* the ground it can come to by the record at the pace of a man, or a horse, in haste */
       const i0 = s.at[0]!.i, leg = this.plans.get(s.a.u.id)!.legs[i0 - 1], was = laid[i0 - 1]?.[k], q0 = laid[i0]![k]!, far = leg && leg.D > 1 && was ? leg.going * (s.a.parts[k]!.kind === 'horse' ? 8 : 2) : Infinity;
       const inTime = (dx: number, dz: number): boolean => far === Infinity || Math.hypot(q0.x + dx - was!.x, q0.z + dz - was!.z) < Math.max(far, Math.hypot(q0.x - was!.x, q0.z - was!.z));
-      const go = s.seat ? null : standAside(taking, s.at, s.a, (dx, dz) => inTime(dx, dz) && (!(river || brooks) || s.at.every(({ i, b }) => { const q = laid[i]![k]!; return !wetAt(wet, { x: q.x + dx, z: q.z + dz, yaw: q.yaw }, { front: 2 * b.hx, deep: 2 * b.hz }); })));
+      const go = s.seat ? null : standAside(taking, s.at, s.a, (dx, dz) => inTime(dx, dz) && (!(river || brooks) || s.at.every(({ i, b }) => { const q = laid[i]![k]!; return !wetAt(wet, { x: q.x + dx, z: q.z + dz, yaw: q.yaw }, { front: 2 * b.hx, deep: 2 * b.hz }); })),
+        this.plans.get(s.a.u.id)!.recs[i0]!.state === 'attacking' ? (own) => !!own && (own as ArmyUnit).u.side !== s.a.u.side : undefined);
       if (go && (go[0] || go[1])) for (const q of s.at) { q.b = { ...q.b, x: q.b.x + go[0], z: q.b.z + go[1] }; for (const j of s.own) { const w = laid[q.i]![j]!; laid[q.i]![j] = { x: w.x + go[0], z: w.z + go[1], yaw: w.yaw }; } }
       for (const q of s.at) taking.add(q.b, q.from, q.to);
     }
