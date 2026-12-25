@@ -84,7 +84,7 @@ const RUTS: FabricPart[] = ([[1.3, SOUTH, 40, SOUTH], [1.3, SOUTH + 1.4, 22, SOU
 
 /* the mud of the bridge's head: two days of feet, hooves and wheels have trodden the snow into a brown slush down to the earth (ours) */
 const MUD: FabricPart[] = [
-  { kind: 'dome', at: [10, -0.035, SOUTH + 4], size: [34, 0.06, 46], material: 'earth', tint: 0x948674 },
+  { kind: 'dome', at: [11, -0.06, SOUTH + 5], size: [46, 0.1, 58], material: 'earth', tint: 0x948674 },
   { kind: 'dome', at: [4, -0.03, SOUTH], size: [11, 0.06, 14], material: 'earth', tint: 0x6f6355 },
   ...Array.from({ length: 30 }, (_, i): FabricPart => {
     const R = stream(700 + i), w = 1.2 + R() * 3, x = 1.2 + w / 2 + R() * 22, z = -14 + R() * 44;
