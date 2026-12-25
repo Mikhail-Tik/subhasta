@@ -18,6 +18,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v307 (25 Dec 2026): ChronoGlobe — the showcase's red places made green, and the izba at Gorodnya enters without a freeze (board D-64, D-65, lane «Скорость и код», Claude).** Code `e62bb000`, `a6f9e08a`, `2017f430`; docs `336ff074`, `9ace721c`.
+  `npm run showing` 5 → 8 green of 9 (no graphics card): a 1:1 scene's and the pilot's shader programs are linked before the first frame, one to a task (`shared/linked.ts`; Tarutino's longest frame on entry 1.48 → 0.75 s, Maloyaroslavets 1.73 → 1.28 s); Moscow 1812's streets are built in the browser's rest between frames, its capital houses and street life before the field warms its programs (`FieldView.furnish`; walking worst frame 87–124 → 42–46 ms, our code 14 → 8.5 ms a frame on average). Borodino's ground went green by B-67. Moscow stays red (entry 1.5–1.8 s, walking p95 16–23 ms, mostly software rendering): for a check on a graphics card. D-65: the moonlight is always among a scene's lights at zero strength when the moon gives none, so the weaver's izba at Gorodnya, with its own night hour, no longer remakes all 27 programs on entry (4–5.7 s → 46 ms).
 - **v306 (25 Dec 2026): ChronoGlobe — taking part, step 2: a spyglass on the field of Borodino — taken up, looked through, laid on what is really in sight**
   (board F-37, lane «Свобода действий и общий каркас мест», Claude; code `8f2c8de2`…`caf35f5e`, docs `0f646736`). The author's word of 24 Dec:
   «…брать подзорную трубу и видеть вдаль». Two glasses by their pages, both read on the facsimile of Tolstoy's PSS, vol. 11 (mark V, evidence
