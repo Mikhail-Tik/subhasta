@@ -147,6 +147,19 @@ export function strapOn(side: number, w: number, yc = 1.182, tilt = 0.243, tint?
   }, tint ? (_u, v) => tint(v) : undefined, rows > 1 ? { least: rows } : {});
 }
 
+/** H-50: a stiff strap that lies on the shoulder from `x0` by the collar to `x1` over the arm, `w` wide: it follows the slope of the trunk
+ *  (a flat board cut through the cloth, and its corners stood out of the coat). `up` metres over the cloth, its edges turned down to it. */
+export function shoulderStrap(side: number, x0: number, x1: number, w: number, up = 0.008, woman = false): THREE.BufferGeometry {
+  const t = woman ? WOMAN : MAN, top = (x: number, z: number): number => {
+    for (let y = 1.468; y > 1.3; y -= 0.001) { const a = read(t, y, 1), d = read(t, y, z < 0 ? 2 : 3); if ((Math.abs(x) / a) ** 2.25 + (Math.abs(z) / d) ** 2.25 <= 1) return y; }
+    return 1.3;
+  };
+  return surface(12, 6, (u, v) => {
+    const q = 2 * v - 1, end = Math.max(0, 1 - 5 * u) ** 2, x = x0 + (x1 - x0) * u + 0.35 * w * end * Math.abs(q) ** 2 * 0.5, z = -side * q * w * 0.5;
+    return [side * x, top(x, z) + up * (1 - Math.abs(q) ** 6) * (1 - 0.8 * end * Math.abs(q)) + 0.0015, z];
+  }, undefined, { open: true, least: 4, around: 6 });
+}
+
 /* ———— cloth below the waist ———— */
 
 /** The skirt of a coat or a dress from `top` to `hem`: its folds deepen towards the hem. `span` is the part of the turn it covers, the

@@ -23,7 +23,7 @@ import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
-import { openCoat, bareFoot, armOf, atDetail, detailNow, band, bandage, bowler, wideHat, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
+import { openCoat, bareFoot, armOf, atDetail, detailNow, band, bandage, bowler, wideHat, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, shoulderStrap, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { detailedHead, hasDetailedHead } from './heads';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
@@ -434,12 +434,12 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
   }
   if (has('fringe-epaulettes')) for (const side of [-1, 1]) {
     /* a soldier's epaulettes of red wool: the strap and a fringe over the shoulder */
-    add(new THREE.BoxGeometry(0.1 * s, 0.01 * s, 0.045 * s).rotateZ(-side * 0.38).translate(side * 0.13 * s, (shoulder + 0.025) * s, 0), accent, ROOT);
+    add(shoulderStrap(side, 0.078, 0.168, 0.045).scale(s, s, s), accent, ROOT);
     add(new THREE.CylinderGeometry(0.062 * s, 0.068 * s, 0.055 * s, 16, 1, true).translate(side * 0.2 * s, (shoulder - 0.008) * s, 0), accent, ROOT);
   }
   if (has('bullion')) for (const side of [-1, 1]) {
     /* the epaulette: the strap from the collar, the crescent and the heavy gold fringe over the shoulder */
-    add(new THREE.BoxGeometry(0.1 * s, 0.01 * s, 0.045 * s).rotateZ(-side * 0.38).translate(side * 0.13 * s, (shoulder + 0.025) * s, 0), accent, ROOT);
+    add(shoulderStrap(side, 0.078, 0.168, 0.045).scale(s, s, s), accent, ROOT);
     add(of(STUFF.braid, new THREE.CylinderGeometry(0.062 * s, 0.067 * s, 0.06 * s, 18, 1, true).rotateZ(-side * 0.2).translate(side * 0.194 * s, (shoulder - 0.014) * s, 0)), accent, ROOT);
     add(new THREE.TorusGeometry(0.06 * s, 0.009 * s, 5, 18).rotateX(Math.PI / 2).rotateZ(-side * 0.2).translate(side * 0.2 * s, (shoulder + 0.015) * s, 0), accent, ROOT);
   }
