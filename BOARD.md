@@ -1269,6 +1269,13 @@
 - files: `chrono/src/field3d/geometry.ts` (`rider`, грудь в `horseBody`), `chrono/src/field3d/shared/manform.ts`, `chrono/src/field3d/shared/horseform.ts`, `chrono/src/field3d/shared/nap.ts` (край кирасы), `chrono/tests/cavalry.test.ts`, `chrono/tests/nap.test.ts`
 - accept: рукав и штанина всадника — одна кожа через сустав, плечо переходит в грудь; у кирасы вырез ворота, проймы, оплечья (источник: плашки `fr-cuirassier`, `ru-cuirassier-his-majesty`); пределы треугольников те же.
 
+### L-67 P1 У Смоленска 2-я кирасирская дивизия стоит по грудь в Днепре
+- status: claimed
+- owner: codex-opus · branch `codex-opus/L-67-dry-ground` · 2026-12-25 UTC
+- evidence: `audit/2026-12-22/img/l66-before-after.jpg` (слева), минута 900: эскадроны разложены от точки записи по фронту (`field3d/army.ts places`), река не спрашивается; точка снята с плана 1912 г. с погрешностью ±59 м.
+- files: `chrono/src/field3d/army.ts`, `chrono/src/field3d/shared/dryground.ts` (новый), `chrono/tests/dryground.test.ts` (новый)
+- accept: ни одна часть города с рекой не стоит в воде; сдвиг — наименьший и на своём берегу, строй части сохраняется; на полях без реки не меняется ничего; ничего не убрано. Переход реки на марше — отдельно.
+
 ### B-58 P2 Изба Тарутина по снимку координатора и совет в Филях по свидетелям
 - status: done (v249)
 - owner: claude-immersion · branch claude/B-58-fili-council · 2026-12-24 UTC
