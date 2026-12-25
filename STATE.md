@@ -18,6 +18,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v312 (25 Dec 2026): ChronoGlobe — L-61, Petersburg stands on its ground again** (codex-opus; code `9d75c356`, docs `30bd530c`). From `7df88e22` (24 Dec) the land's shader of Petersburg 1812 did not compile — two of its pieces declared `lane` — and the town stood on a
+  white void. One name changed; a new test (`tests/groundshader.test.ts`) reads the shader with every town's insertions and fails on a name said twice.
 
 - **v311 (25 Dec 2026): ChronoGlobe — taking part, step 4: a musket loaded and fired by the viewer's own hands**
   (board F-39, lane «Свобода действий и общий каркас мест», Claude; code `16d659f6`…`a5a57b3e`, docs `73370141`). The author's word of
