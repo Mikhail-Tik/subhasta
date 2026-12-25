@@ -506,6 +506,19 @@ export class City {
       }
     }
   }
+  /** Kitay-gorod's ground: its wall's trace closed along the Kremlin's wall between the two ends (the shorter way round), or null */
+  private kitay(): XZ[] | null {
+    const K = this.masonry?.walls.find((w) => w.id === 'kitay-gorod')?.pts, R = this.masonry?.walls.find((w) => w.id === 'kremlin')?.pts;
+    if (!K || K.length < 3) return null;
+    if (!R || R.length < 3) return K;
+    const near = (p: XZ): number => { let b = 0, d = Infinity; R.forEach((q, i) => { const e = Math.hypot(q.x - p.x, q.z - p.z); if (e < d) { d = e; b = i; } }); return b; };
+    const a = near(K[K.length - 1]!), b = near(K[0]!), n = R.length - (Math.hypot(R[0]!.x - R[R.length - 1]!.x, R[0]!.z - R[R.length - 1]!.z) < 1 ? 1 : 0);
+    const fwd: XZ[] = [], back: XZ[] = [];
+    for (let i = a; i !== b; i = (i + 1) % n) fwd.push(R[i]!);
+    for (let i = a; i !== b; i = (i - 1 + n) % n) back.push(R[i]!);
+    const len = (P: XZ[]): number => P.reduce((s, p, i) => s + (i ? Math.hypot(p.x - P[i - 1]!.x, p.z - P[i - 1]!.z) : 0), 0);
+    return [...K, ...(len(fwd) <= len(back) ? fwd : back), R[b]!];
+  }
   /** a tower on the Kremlin's wall (within 50 m of its trace: the river wall's towers stand up to 44 m off the drawn line): limewashed with it (A-33, works.ts) */
   private onKremlin(x: number, z: number): boolean {
     const P = this.masonry?.walls.find((w) => w.id === 'kremlin')?.pts ?? [];
@@ -1176,6 +1189,21 @@ export class City {
           if (!near) mask[o + (blk.kg ? 0 : 2)] = 255;
         }
       });
+      /* A-33: inside the wall of Kitay-gorod — Zaryadye and the trading quarter, the town's tightest ground of shops, yards and
+         lanes — no open lot was a meadow: the ground left over between its houses and yards is trodden earth like the rows' lanes
+         (r and g). A reconstruction: no plan draws the ground there; the yards, gardens and lanes already painted keep their own */
+      const kg = this.kitay();
+      if (kg) {
+        let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+        for (const q of kg) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); z0 = Math.min(z0, q.z); z1 = Math.max(z1, q.z); }
+        const i0 = Math.max(0, Math.floor((x0 - rc[0]!) * tx)), i1 = Math.min(N - 1, Math.ceil((x1 - rc[0]!) * tx));
+        const j0 = Math.max(0, Math.floor((z0 - rc[1]!) * tz)), j1 = Math.min(N - 1, Math.ceil((z1 - rc[1]!) * tz));
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+          const o = (j * N + i) * 4;
+          if (mask[o]! + mask[o + 1]! + mask[o + 2]! > 0) continue;
+          if (inside(rc[0]! + (i + 0.5) / tx, rc[1]! + (j + 0.5) / tz, kg)) { mask[o] = 255; mask[o + 1] = 255; mask[o + 3] = 0; }
+        }
+      }
       this.yardMask = { data: mask, n: N, rect: [rc[0]!, rc[1]!, rc[2]!, rc[3]!] };
     }
   }
