@@ -61,9 +61,10 @@ function ground(x: number, z: number): number {
 }
 /** a place on the ground with its height, for what the scene scatters */
 const onGround = ([x, z, t]: [number, number, number]): [number, number, number, number] => [x, z, t, ground(x, z)];
-/** where the eye comes down: at the throng's southern edge, so that the crowd stands on the right, the deck and the pontonniers in the
- *  water on the left, the right bank's forest beyond */
-const EYE = { x: 14, z: 22 };
+/** where the eye comes down: in the press at the bridge's head, among those who wait their turn; a few paces ahead the gunner with the
+ *  child he took from the water and the soldiers at the sledge (the small stories, data/stories/berezina-1812.ts), beyond them the jam on
+ *  the deck and the pontonniers in the water, the right bank's forest */
+const EYE = { x: 12.5, z: 24.5 }, AIM = { x: -20, z: -12 };
 const SNOW = 0xe9ecef, TRODDEN = 0xc9c4ba, DUNG = 0x8a7d6c;
 
 function stream(seed: number): () => number {
@@ -75,12 +76,33 @@ const box = (x: number, y: number, z: number, w: number, h: number, d: number, m
   ({ kind: 'box', at: [x, y, z], size: [w, h, d], material, ...more });
 
 /* the ruts: two to a track, a wagon's breadth apart, from the bridge's head out to the road and over the fields */
-const RUTS: FabricPart[] = ([[1.3, SOUTH, 40, SOUTH], [14, SOUTH + 1, 40, SOUTH + 14], [14, SOUTH - 1, 40, SOUTH - 12], [40, SOUTH, 66, SOUTH - 6],
+const RUTS: FabricPart[] = ([[1.3, SOUTH, 40, SOUTH], [1.3, SOUTH + 1.4, 22, SOUTH + 6], [1.3, SOUTH - 1.4, 22, SOUTH - 7], [6, SOUTH + 3, 30, SOUTH + 26], [14, SOUTH + 1, 40, SOUTH + 14], [14, SOUTH - 1, 40, SOUTH - 12], [40, SOUTH, 66, SOUTH - 6],
   [40, SOUTH + 14, 58, SOUTH + 30], [40, SOUTH - 12, 62, SOUTH - 30]] as [number, number, number, number][]).flatMap(([x0, z0, x1, z1]) => {
   const len = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / len, uz = (z1 - z0) / len, turn = (-Math.atan2(z1 - z0, x1 - x0) * 180) / Math.PI;
   return [-0.72, 0.72].map((o) => box((x0 + x1) / 2 - uz * o, -0.01, (z0 + z1) / 2 + ux * o, len, 0.035, 0.28, 'earth', { tint: DUNG, turn }));
 });
 
+/* the mud of the bridge's head: two days of feet, hooves and wheels have trodden the snow into a brown slush down to the earth (ours) */
+const MUD: FabricPart[] = [
+  { kind: 'dome', at: [10, -0.035, SOUTH + 4], size: [34, 0.06, 46], material: 'earth', tint: 0x948674 },
+  { kind: 'dome', at: [4, -0.03, SOUTH], size: [11, 0.06, 14], material: 'earth', tint: 0x6f6355 },
+  ...Array.from({ length: 30 }, (_, i): FabricPart => {
+    const R = stream(700 + i), w = 1.2 + R() * 3, x = 1.2 + w / 2 + R() * 22, z = -14 + R() * 44;
+    return { kind: 'dome', at: [Math.round(x * 10) / 10, -0.025, Math.round(z * 10) / 10], size: [w, 0.06, w * (0.4 + R() * 0.5)], material: i % 4 ? 'earth' : 'snow',
+      tint: i % 4 ? [0x7a6c5c, 0x8c7e6c, 0x6a5e50][i % 3]! : 0xc9c1b4, turn: Math.round(R() * 180) };
+  }),
+];
+/* muskets dropped in the mud: the stragglers went «sans armes» (Ségur, t. II, p. 316); where each lies is ours */
+const MUSKETS: FabricPart[] = Array.from({ length: 16 }, (_, i) => {
+  const R = stream(800 + i), x = 2.5 + R() * 24, z = -13 + R() * 43, turn = Math.round(R() * 180), c = Math.cos(turn * D2R), d = Math.sin(turn * D2R);
+  return [box(x, 0.0, z, 1.46, 0.05, 0.055, 'timber', { tint: 0x4a3426, turn }), box(x - c * 0.25, 0.05, z + d * 0.25, 1.05, 0.024, 0.024, 'iron', { tint: 0x3a3a3c, turn })];
+}).flat();
+/* carts gone over at the bridge's head, their shafts in the mud (ours: «chariots» in the mass at the bridges' entrance, Ségur, t. II, p. 340) */
+const OVER: FabricPart[] = ([[18, 9, 30], [11, -12, 120], [26, -4, 70], [20, 27, 160]] as [number, number, number][]).flatMap(([x, z, turn]) => [
+  box(x, 0.35, z, 2.6, 0.55, 1.15, 'board', { tint: 0x6a5642, soiled: 0.6, turn, roll: 68 }),
+  box(x + 1.9 * Math.cos(turn * D2R), 0.04, z - 1.9 * Math.sin(turn * D2R), 2.4, 0.07, 0.08, 'timber', { tint: 0x4e4032, turn: turn + 8 }),
+  box(x + 1.9 * Math.cos(turn * D2R) + 0.4 * Math.sin(turn * D2R), 0.04, z - 1.9 * Math.sin(turn * D2R) + 0.4 * Math.cos(turn * D2R), 2.4, 0.07, 0.08, 'timber', { tint: 0x4e4032, turn: turn - 6 }),
+]);
 /* slush and dung where the crowd and the horses have stood longest about the bridge's head (ours) */
 const SLUSH: FabricPart[] = Array.from({ length: 22 }, (_, i) => {
   const R = stream(400 + i), w = 1.4 + R() * 2.4, x = w / 2 + 0.6 + R() * 34, z = (R() - 0.5) * 44;
@@ -155,6 +177,9 @@ const fabric: FabricPart[] = [
   ...RUTS,
   ...SLEDGE,
   ...SLUSH,
+  ...MUD,
+  ...MUSKETS,
+  ...OVER,
   ...bridge(SOUTH, 4.2, 7),
   ...bridge(NORTH, 3.4, 11),
   /* B-66: the broken bays of the bridge for the wagons, mended in the night (Bogdanovich, p. 268–270): new boards lie paler */
@@ -183,13 +208,19 @@ const SKY: SkylineItem[] = [
 
 /* ———— the crowd ———— */
 const R2 = stream(77);
+/* where the small stories are told (data/stories/berezina-1812.ts: the child, the sledge, the officer on the crate): the crowd leaves
+   them room; and a little room ahead of the eye, so that the first look reaches them */
+const STORY_SPOTS: [number, number, number][] = [[8.35, 20.3, 2.2], [10.1, 15.4, 2.4], [9.0, 10.6, 2.2]];
+const clear = (x: number, z: number, r: number): boolean => Math.hypot(x - EYE.x, z - EYE.z) > Math.max(r, 1.4)
+  && STORY_SPOTS.every(([sx, sz, sr]) => Math.hypot(x - sx, z - sz) > sr)
+  && !(Math.hypot(x - EYE.x, z - EYE.z) < 5 && Math.abs(Math.atan2(z - EYE.z, x - EYE.x) - Math.atan2(AIM.z - EYE.z, AIM.x - EYE.x)) < 0.3);
 /* the throng at the bridge's head: «все пространство между Студянкою и берегом покрылось ими» (Bogdanovich, p. 270); a lane is kept
    to the deck by the guards (Ségur, p. 340) */
 const THRONG: [number, number, number][] = [];
 for (let i = 0; i < 260; i++) {
   const x = 4 + Math.pow(R2(), 0.8) * 70, z = (R2() - 0.5) * (20 + x * 0.9);
   if (x < 14 && Math.abs(z - SOUTH) < 3.2) continue;          // the lane to the deck
-  if (Math.hypot(x - EYE.x, z - EYE.z) < 3.5) continue;          // where the eye comes down
+  if (!clear(x, z, 1.4)) continue;          // where the eye comes down, and the people nearest it
   THRONG.push([Math.round(x * 100) / 100, Math.round(z * 100) / 100, Math.round(facing([x, z], [0, SOUTH]) + (R2() - 0.5) * 50)]);
 }
 /* the jam on the bridge for the wagons: when Vlastov's balls fell on it, «в средину столпившихся обозов… нельзя было подаваться ни
@@ -206,10 +237,16 @@ for (let x = -1.6; x > -64; x -= 0.62) {
     JAM.push([Math.round(x * 100) / 100, Math.round(z * 100) / 100, Math.round(90 + (R2() - 0.5) * 50)]);
   }
 }
-/* and the press at the bridge's head on both sides of the lane the guards keep */
+/* the press spreads south of the lane over the meadow, round the eye and the stories (ours: Bogdanovich, p. 270 — the whole space covered) */
 for (let i = 0; i < 70; i++) {
+  const x = 2 + R2() * 22, z = 14 + R2() * 18;
+  if (!clear(x, z, 1.5)) continue;
+  THRONG.push([Math.round(x * 100) / 100, Math.round(z * 100) / 100, Math.round(facing([x, z], [0, SOUTH]) + (R2() - 0.5) * 50)]);
+}
+/* and the press at the bridge's head on both sides of the lane the guards keep */
+for (let i = 0; i < 110; i++) {
   const x = 2 + R2() * 14, side = R2() < 0.5 ? -1 : 1, z = SOUTH + side * (3.5 + Math.pow(R2(), 1.4) * 11);
-  if (Math.hypot(x - EYE.x, z - EYE.z) < 6) continue;
+  if (!clear(x, z, 1.4)) continue;
   THRONG.push([Math.round(x * 100) / 100, Math.round(z * 100) / 100, Math.round(facing([x, z], [0, SOUTH]) + (R2() - 0.5) * 40)]);
 }
 const SITTING: [number, number, number][] = [];
@@ -273,7 +310,25 @@ const GUNS: [number, number, number][] = Array.from({ length: 12 }, (_, i) => {
   const x = BAT.x - 27.5 + i * 5, z = BAT.z - 8 + Math.abs(i - 5.5) * 0.6;
   return [x, z, Math.round(facing([x, z], [0, SOUTH]))] as [number, number, number];
 });
-const BOX = { x: BAT.x + 3.2, z: BAT.z + 2.6, h: 0.62 };      // an ammunition box behind the guns: the things on its lid
+const BOX = { x: BAT.x + 3.2, z: BAT.z + 2.6, h: 0.62 };
+/* what a morning of firing leaves about the guns: trodden snow round each, the ruts of the limbers back to the teams (ours) */
+const fwd = (t: number): [number, number] => [-Math.sin(t * D2R), -Math.cos(t * D2R)];
+const BATTERY_GROUND: FabricPart[] = GUNS.flatMap(([x, z, t]) => {
+  const [fx, fz] = fwd(t);
+  return [
+    { kind: 'dome', at: [x - fx * 1.5, BAT.y - 0.03, z - fz * 1.5], size: [6.5, 0.06, 9], material: 'snow', tint: 0xc0b8ab, turn: t } as FabricPart,
+    ...[-0.75, 0.75].map((o): FabricPart => box(x - fx * 9 + fz * o, BAT.y - 0.01, z - fz * 9 - fx * o, 0.28, 0.035, 15, 'earth', { tint: DUNG, turn: t })),
+  ];
+});
+/* the gun crews beyond the one figure at each gun: numbers at the muzzle, the wheels, the trail and the ammunition box behind; how many
+   to a gun and where each stands is ours */
+const CREWS: [number, number, number, number][] = GUNS.flatMap(([x, z, t], i) => {
+  const [fx, fz] = fwd(t), side = i % 2 ? 1 : -1;
+  return ([[1.6, -0.9 * side], [0.2, 1.5], [0.2, -1.5], [-2.9, 0.4], [-4.6, -0.6]] as [number, number][]).map(([f, o]): [number, number, number, number] =>
+    [Math.round((x + fx * f - fz * o) * 100) / 100, Math.round((z + fz * f + fx * o) * 100) / 100, Math.round(t + (f < 0 ? 0 : o > 0 ? 25 : -25)), BAT.y]);
+});
+const AMMO: [number, number, number, number][] = GUNS.map(([x, z, t]) => { const [fx, fz] = fwd(t); return [Math.round((x - fx * 6.5) * 100) / 100, Math.round((z - fz * 6.5) * 100) / 100, t, BAT.y]; });      // an ammunition box behind the guns: the things on its lid
+fabric.push(...BATTERY_GROUND);
 const GUN_WHO = ['Канонир наводит орудие на мост.', 'Канонир подаёт заряд.', 'Канонир прибивает заряд банником.', 'Канонир держит пальник.',
   'Канонир смотрит, куда легло ядро.', 'Канонир откатывает орудие на место.'];
 const GUNNER = FIGURE + 'Мундиров полевой пешей артиллерии у фигур пока нет: канониры одеты по листу Висковатова для гвардейской конной артиллерии (ч. 16, рис. 2189). ';
@@ -304,7 +359,7 @@ export const berezina1812: RoomScene = {
   spaces: [
     { id: 'bank', name: 'У моста для обозов', kind: 'yard', bounds: [-70, 90, -70, 70], ceiling: 40,
       blocks: [[-70, 1.2, -70, SOUTH - 2.2], [-70, 1.2, SOUTH + 2.2, 70], [BOX_BANK.x - 0.5, BOX_BANK.x + 0.5, BOX_BANK.z - 0.4, BOX_BANK.z + 0.4]],
-      eye: [EYE.x, 1.7, EYE.z], aim: [-22, 0.3, -12], fov: 56, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
+      eye: [EYE.x, 1.7, EYE.z], aim: [AIM.x, 0.6, AIM.z], fov: 54, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
     /* the Russian side: Vlastov's battery on the heights beyond the stream, its guns laid on the bridge */
     { id: 'battery', name: 'Батарея Властова', kind: 'yard', bounds: [BAT.x - 34, BAT.x + 34, BAT.z - 22, BAT.z + 22], ceiling: 40, floor: BAT.y,
       blocks: [[BOX.x - 0.55, BOX.x + 0.55, BOX.z - 0.4, BOX.z + 0.4]],
@@ -540,6 +595,14 @@ export const berezina1812: RoomScene = {
       note: once('Корпус Виктора перед Студянкой.', 'Виктор «отвел войска назад и поставил их в полукружие, имея мосты в своем тылу» — Михайловский-Данилевский, ч. 4, с. 175; строй и места по плану № 93, упрощённо.', MD('175'), PLAN()) },
     { kind: 'stander', at: LINES_RU.map(onGround),
       note: once('Войска Властова и Берга за ручьём.', 'Михайловский-Данилевский, ч. 4, с. 174–175; строй и места по плану № 93, упрощённо.', MD('174–175'), PLAN()) },
+    { kind: 'stander', at: CREWS,
+      note: ours('Расчёты орудий.', 'Наше допущение: сколько номеров у каждого орудия и где кто стоит, источники по этой батарее не говорят; батарея — Михайловский-Данилевский, ч. 4, с. 174.', MD('174')) },
+    { kind: 'crate', at: AMMO,
+      note: ours('Зарядные ящики за орудиями.', 'Наше допущение: где стояли ящики со снарядами у этой батареи, источники не говорят; огонь по мосту — Михайловский-Данилевский, ч. 4, с. 174.', MD('174')) },
+    { kind: 'sack', scale: 0.72, at: [[5.2, 9.8, 20], [9.6, 2.6, 140], [3.4, 8.4, 75], [16, -5, 10], [14.6, 19.2, 200], [6.4, 26.5, 120]],
+      note: ours('Узлы и котомки.', 'Наше допущение: отставшие несли узлы с тем, что уцелело из Москвы; где лежит каждый — наше.', SEG('316')) },
+    { kind: 'sack', scale: 1.25, at: [[14.5, 4.6, 50], [8.8, -9.5, 170], [20, 12, 95], [17.5, 22.5, 30]],
+      note: ours('Мешки с обозных повозок.', 'Наше допущение: обозы у моста — Богданович, т. 3, с. 270; что было в мешках и где их бросили — наше.', BGD('270')) },
     { kind: 'sack', at: [[12.2, 14.2, 30], [11.4, 13.6, 110], [21, 19, 60], [6.2, 12.5, 200], [30, 16, 10], [26, -18, 140], [44, -20, 80]],
       note: ours('Брошенная поклажа: мешки и узлы.', 'Наше допущение: у мостов скопилось «множество лошадей и повозок» (Богданович, т. 3, с. 270), поклажу бросали; где лежит каждый мешок — наше.', BGD('270')) },
     { kind: 'barrel', at: [[10.6, 12.4, 0], [24, 21, 40], [38, 18, 0]],
