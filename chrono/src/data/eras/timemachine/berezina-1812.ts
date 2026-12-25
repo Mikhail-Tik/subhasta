@@ -66,8 +66,8 @@ const RUTS: FabricPart[] = ([[1.3, SOUTH, 40, SOUTH], [14, SOUTH + 1, 40, SOUTH 
 
 /* slush and dung where the crowd and the horses have stood longest about the bridge's head (ours) */
 const SLUSH: FabricPart[] = Array.from({ length: 22 }, (_, i) => {
-  const R = stream(400 + i), x = 1.5 + R() * 34, z = (R() - 0.5) * 44, w = 2 + R() * 4.5;
-  return { kind: 'dome', at: [Math.round(x * 10) / 10, -0.03, Math.round(z * 10) / 10], size: [w, 0.05, w * (0.4 + R() * 0.5)], material: 'snow', tint: i % 3 ? 0xb7afa2 : 0xa39784, turn: Math.round(R() * 180) } as FabricPart;
+  const R = stream(400 + i), w = 1.4 + R() * 2.4, x = w / 2 + 0.6 + R() * 34, z = (R() - 0.5) * 44;
+  return { kind: 'dome', at: [Math.round(x * 10) / 10, -0.03, Math.round(z * 10) / 10], size: [w, 0.05, w * (0.45 + R() * 0.45)], material: 'snow', tint: i % 3 ? 0xd0cac0 : 0xc0b6a8, turn: Math.round(R() * 180) } as FabricPart;
 });
 
 /** a bridge on trestles from the left bank (x 0) to the right (x −W): legs from the bed to the deck, a cap, two braces, the deck of
@@ -524,7 +524,7 @@ export const berezina1812: RoomScene = {
       note: once('Генерал Эбле у моста.', FIGURE + 'Эбле был при мостах и пересчитывал повозки на берегу (Сегюр, t. II, p. 340–341); где он стоял в этот час, не записано.', SEG('340–341')) },
     ...PONTONNIERS.map(([x, z, depth], i) => ({
       id: `pontonnier-${i + 1}`, space: 'bank', dress: 'worker-19c' as const, pose: 'work' as const, at: [x, z] as [number, number],
-      turn: facing([x, z], [x, SOUTH]), depth, height: 1.68 + (i % 3) * 0.04, palette: [0xd6d2c8, 0x3a3a40, 0x5a4a3a] as [number, number, number],
+      turn: facing([x, z], [x, SOUTH]), depth, height: 1.68 + (i % 3) * 0.04, palette: [[0x8f8a80, 0x9a9184, 0x7e786e][i % 3]!, 0x3a3a40, 0x5a4a3a] as [number, number, number],   // shirts of undyed linen, gone grey in the water
       note: once(PONT_WHO[i]!, FIGURE + PONT_NOTE, BGD('265'), SEG('322')),
     })),
     /* the guards at the bridge's head keep a lane to the deck: «repoussés par les gardes et par les pontoniers» */
