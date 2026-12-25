@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+
+- **R-20 (25 Dec 2026): things in people's hands in six revolution scenes.** On the 1914 square a bearer holds the horugv, a man the
+  tsar's portrait, an old man an icon, Father Vasiliev the Gospel before the tsar (Paléologue, Fr. vol. 1 p. 46; report pp. 14–15); books,
+  papers and banners elsewhere where a source says they were carried or read; scene things and their points stay. Frames no heavier.
+  Tests 2841/2841, walk clean. Left without hands where no source names a bearer (BOARD R-20, «left»).
 - **v297 2026-12-25 (N-124, N-125, N-126, поток «Ядро 1812 и параллели»): Европа, Париж и Вена при Тильзите** (`9ec24c29`, docs `a3ed6321`)
   Европа: Берлинский декрет Наполеона 21 ноября 1806 г. и три голоса рядом. Париж: познанский декрет 2 декабря 1806 г. о храме Великой армии на месте Мадлен (Correspondance t.14 № 11353, p.14–15; Moniteur 28 дек. 1806), письма г-жи де Ремюза 2 ноября 1806 и 4 января 1807 (t.II, p.57, 131–132). Вена: Наполеон к Францу I 20 января 1807 (№ 11670, p.219–220), Каролина Пихлер о буре в ночь на Михайлов день 1807 г. и об истории как убежище (Bd.2, S.109–110). Ветки 23–24 дек. перенесены на свежий main своими сценариями. Проверки 2841, обход чистый.
 - **v296 2026-12-25 (A-33, полоса A): Кремль 1812 года белёный, кирпич проступает там, где побелка сошла; на карточках — источник (Бартенев 1912)** (`31d1007d`, docs `e0d4309e`)
