@@ -2,7 +2,7 @@
    metal and boots are leather, and the shader reads it in the near figure and in the far one alike. */
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { CLOTH_METAL, CLOTH_ROUGH, FOLD, STUFF, stuffOf } from '../src/field3d/room/cloth';
+import { BROW, CLOTH_METAL, CLOTH_ROUGH, FOLD, STUFF, stuffOf } from '../src/field3d/room/cloth';
 import { buildPeople, DRESSES } from '../src/field3d/room/people';
 import type { Dress, Figure } from '../src/types/sandbox';
 
@@ -10,7 +10,11 @@ const person = (dress: Dress, over: Partial<Figure> = {}): Figure => ({ id: dres
 /** the stuffs of a dress with their share of the figure's vertices, and the ways its cloth lies */
 const made = (dress: Dress): { stuffs: Set<number>; folds: Set<number>; count: number } => {
   const p = buildPeople([person(dress)])!, at = p.mesh.geometry.getAttribute('aStuff'), stuffs = new Set<number>(), folds = new Set<number>();
-  for (let i = 0; i < at.count; i++) { stuffs.add(at.getX(i)); folds.add(at.getY(i)); expect(at.getZ(i)).toBeGreaterThan(0.85); }
+  for (let i = 0; i < at.count; i++) {
+    const stuff = at.getX(i), lies = at.getY(i); stuffs.add(stuff); expect(at.getZ(i)).toBeGreaterThan(0.85);
+    /* L-62: hair says there how thin it grows, a face where its eyes are (cloth.ts): their own test is hairline.test.ts */
+    if (stuff === STUFF.hair) { if (!(lies >= 0 && lies <= BROW + 1)) throw new Error(`${dress}: hair ${lies}`); } else if (!(stuff === STUFF.skin && lies > 1000)) folds.add(lies);
+  }
   p.dispose();
   return { stuffs, folds, count: at.count };
 };
