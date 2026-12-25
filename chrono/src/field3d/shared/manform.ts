@@ -25,6 +25,18 @@ export function tube(list: readonly Ring[], seg: number, from = 0): Spot[][] {
     return { p, n: square(around(r, a - 0.05), around(r, a + 0.05), around(list[Math.max(0, k - 1)]!, a), around(list[Math.min(list.length - 1, k + 1)]!, a), [p[0] - r[1], 0, p[2] - r[2]]) };
   }));
 }
+/** A ring of a skin along a bent limb: its middle, its half-widths across and along the limb's bend. */
+export type Cuff = readonly [at: V3, across: number, deep: number];
+/** The skin over rings that stand square to a bent line, given from the top down; `dir` — one direction for all of them (a boot). */
+export function sweep(line: readonly Cuff[], seg: number, dir?: V3): Spot[][] {
+  const frame = line.map((_, i) => {
+    const p = line[Math.max(0, i - 1)]![0], q = line[Math.min(line.length - 1, i + 1)]![0], d = dir ?? [q[0] - p[0], q[1] - p[1], q[2] - p[2]], l = Math.hypot(...d), t = [d[0] / l, d[1] / l, d[2] / l] as const;
+    const k = Math.hypot(1 - t[0] * t[0], t[0] * t[1], t[0] * t[2]), u = [(1 - t[0] * t[0]) / k, (-t[0] * t[1]) / k, (-t[0] * t[2]) / k] as const;
+    return { u, v: [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]] as const };
+  });
+  const on = (k: number, a: number): V3 => { const i = Math.min(line.length - 1, Math.max(0, k)), [m, rx, rz] = line[i]!, { u, v } = frame[i]!, s = Math.sin(a) * rx, c = -Math.cos(a) * rz; return [m[0] + u[0] * s + v[0] * c, m[1] + u[1] * s + v[1] * c, m[2] + u[2] * s + v[2] * c]; };
+  return line.map(([m], k) => Array.from({ length: seg }, (_, i) => { const a = (i / seg) * Math.PI * 2, p = on(k, a); return { p, n: square(on(k, a - 0.05), on(k, a + 0.05), on(k - 1, a), on(k + 1, a), [p[0] - m[0], p[1] - m[1], p[2] - m[2]]) }; }));
+}
 /** every one of a list, or the ones named: what the near figure keeps of the full one's rings */
 export const some = <T>(list: readonly T[], which: readonly number[] | null): T[] => (which ? which.map((i) => list[i]!) : [...list]);
 
@@ -45,6 +57,21 @@ export function shoe(seg: number, which: readonly number[] | null): Spot[][] {
     return { p, n: square(at(k, a - 0.05), at(k, a + 0.05), at(k - 1, a), at(k + 1, a), [p[0] - 0.095, p[1] - top * 0.42, 0]) };
   }));
 }
+
+/* ───────── the leg of a man in the saddle: the hip under the coat, the knee against the flap, the foot in the stirrup ───────── */
+export const ASTRIDE: readonly Cuff[] = [
+  [[0.1, 1.725, 0.075], 0.092, 0.1], [[0.158, 1.672, -0.03], 0.094, 0.1], [[0.215, 1.61, -0.14], 0.084, 0.088], [[0.256, 1.556, -0.228], 0.073, 0.076], [[0.277, 1.51, -0.272], 0.066, 0.069], [[0.283, 1.44, -0.262], 0.058, 0.062],
+];
+/** the high boot, from the inside of its stiff top down to the ankle, and the line it stands on */
+export const JACKBOOT: readonly Cuff[] = [
+  [[0.28, 1.53, -0.284], 0.07, 0.08], [[0.279, 1.604, -0.302], 0.083, 0.096], [[0.281, 1.5, -0.276], 0.077, 0.086], [[0.284, 1.418, -0.256], 0.063, 0.069], [[0.287, 1.335, -0.235], 0.063, 0.071], [[0.29, 1.245, -0.211], 0.055, 0.061], [[0.292, 1.165, -0.191], 0.044, 0.05], [[0.293, 1.09, -0.176], 0.044, 0.056],
+];
+export const CALF: V3 = [0.012, -0.43, 0.105];
+/** wide trousers from under the skirt of the coat to the foot, and that skirt over the thigh */
+export const SHAROVARY: readonly Cuff[] = [
+  [[0.185, 1.64, -0.08], 0.09, 0.094], [[0.25, 1.566, -0.215], 0.083, 0.087], [[0.279, 1.502, -0.281], 0.08, 0.083], [[0.284, 1.41, -0.268], 0.077, 0.08], [[0.289, 1.25, -0.222], 0.07, 0.074], [[0.292, 1.09, -0.178], 0.062, 0.074],
+];
+export const SKIRT: readonly Cuff[] = [[[0.1, 1.76, 0.09], 0.115, 0.115], [[0.172, 1.668, -0.05], 0.112, 0.114], [[0.24, 1.572, -0.198], 0.103, 0.106]];
 
 /* ───────── the arm hanging: the shoulder at 1.41, the elbow at 1.12, the wrist at 0.9 ───────── */
 export const SLEEVE: readonly Ring[] = [

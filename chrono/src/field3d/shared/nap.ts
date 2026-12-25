@@ -31,7 +31,9 @@ const f = (x: number): string => (Number.isInteger(x) ? x.toFixed(1) : String(x)
 const eye = onHead(5.5, 19.5, -0.0012).p;
 
 /** The lower and the upper edge of a cuirass on the figure at rest (geometry.ts rider, less what a rider sits higher). */
-export const CUIRASS = [1.0, 1.38] as const;
+export const CUIRASS = { low: 1.0, point: 0.026, arm: 1.255, rise: 0.175, neck: 0.08 } as const;
+/** the plate's edges round the body at a point (x, z) of it: above — the neck, the shoulders, the arm holes; below — the waist, drawn to a point before */
+export const plateEdge = (x: number, z: number): { top: number; low: number } => { const c = (z * z) / (x * x + z * z || 1); return { top: CUIRASS.arm + CUIRASS.rise * c - CUIRASS.neck * c ** 4, low: CUIRASS.low - (z < 0 ? CUIRASS.point * c ** 6 : 0) }; };
 
 /** The fragment's functions. `B` and `P` are the numbers of the bones and the parts (geometry.ts), handed in so that this file needs none of it. */
 export const napGlsl = (B: Record<'root' | 'torso' | 'head' | 'thighL' | 'shinR' | 'upperArmL' | 'foreArmR' | 'tails' | 'musket' | 'barrel' | 'wheel' | 'body' | 'neck' | 'legFL' | 'legHRlow' | 'tail' | 'hhead', number>, P: Record<'armour' | 'coat' | 'collar' | 'cuffs' | 'lapels' | 'trousers' | 'headgear' | 'skin' | 'belts' | 'boots' | 'pack' | 'wood' | 'cloth' | 'hide' | 'epaulettes' | 'sash' | 'cords', number>): string => /* glsl */ `
@@ -137,8 +139,9 @@ float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
   else if (k == ${P.wood}) h = .0003 * npNoise(q * vec3(420., 14., 420.));
   else if (k == ${P.armour}) {
     /* the cuirass: a turned edge above and below with its rivets, the ridge down the middle of the breast */
-    float e = min(abs(q.y - ${f(CUIRASS[1])}), abs(q.y - ${f(CUIRASS[0])})), a = atan(q.x, -q.z);
-    h = .0026 * npDown(.004, .009, e) + .0035 * npDown(0., .035, abs(q.x)) * step(q.z, 0.) + .0024 * npDown(.55, 1., length(vec2((fract(a * 5.73) - .5) * .032, e - .0165) / .0042)) + .0004 * npNoise(q * 26. + g);
+    float c = q.z * q.z / (q.x * q.x + q.z * q.z), c4 = c * c * c * c, a = atan(q.x, -q.z);
+    float e = min(abs(q.y - ${f(CUIRASS.arm)} - ${f(CUIRASS.rise)} * c + ${f(CUIRASS.neck)} * c4), abs(q.y - ${f(CUIRASS.low)} + ${f(CUIRASS.point)} * c4 * c * c * step(q.z, 0.)));
+    h = .0026 * npDown(.004, .009, e) + .0035 * npDown(0., .035, abs(q.x)) * step(q.z, 0.) + .0024 * npDown(.55, 1., length(vec2((fract(a * 4.4563) - .5) * .036, e - .0165) / .0042)) + .0004 * npNoise(q * 26. + g);
   } else if (k == ${P.cords}) h = .0009 * fine * abs(sin((q.x + q.y) * 520.));
   else if (k == ${P.hide}) h = .0011 * npNoise(vec3(q.x * 260., q.y * 40., q.z * 260.) + g);
   return h;

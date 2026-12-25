@@ -5,7 +5,7 @@ import uniforms from '../src/data/eras/1812/uniforms.generated.json';
 import { B, Builder, cutKey, cutOf, HAIR, horseAndRider, horseBody, infantryman, officer, P, PLAIN } from '../src/field3d/geometry';
 import { field, reach, along } from '../src/field3d/shared/form';
 import { BIT, BODY, CREST, EYE, SPINE } from '../src/field3d/shared/horseform';
-import { CROSS, COAT, CUIRASS, lapped, napGlsl, napMain, ROWS, strapOf } from '../src/field3d/shared/nap';
+import { CROSS, COAT, CUIRASS, lapped, napGlsl, napMain, plateEdge, ROWS, strapOf } from '../src/field3d/shared/nap';
 import type { UniformPlate } from '../src/types/chronoglobe';
 
 const plates = uniforms as unknown as UniformPlate[], plate = (id: string): UniformPlate => plates.find((p) => p.id === id)!;
@@ -108,8 +108,14 @@ describe('the horse close by', () => {
     const b = built('hero'), ring = spots(b, (i) => b.part[i] === P.steel && b.bone[i] === B.hhead); expect(ring.length).toBeGreaterThan(20);
     for (const q of ring) expect(Math.hypot(q[1] - BIT[1], q[2] - BIT[2])).toBeLessThan(0.0245);
     /* the rider's trunk is shaded as a man's on foot: 0.76 m lower */
-    const y = at(horseAndRider('hero', 'helmet', { cuirass: true }), (part) => part === P.armour).map((q) => q[1] - 0.76);
-    expect(Math.min(...y)).toBeCloseTo(CUIRASS[0], 2); expect(Math.max(...y)).toBeCloseTo(CUIRASS[1], 2);
+    for (const d of ['hero', 'near'] as const) {
+      const plate = at(horseAndRider(d, 'helmet', { cuirass: true }), (part) => part === P.armour).map((q) => ({ y: q[1] - 0.76, ...plateEdge(q[0], q[2] - 0.05) }));
+      for (const q of plate) { expect(q.y).toBeGreaterThan(q.low - 0.003); expect(q.y).toBeLessThan(q.top + 0.003); }
+      for (const edge of ['top', 'low'] as const) expect(plate.filter((q) => Math.abs(q.y - q[edge]) < 0.003).length, `${d} ${edge}`).toBeGreaterThan(11);
+    }
+    /* the edge above: hollowed at the neck, highest where the straps begin, lowest under the arm; below — to a point before */
+    const edge = (a: number) => plateEdge(Math.sin(a), -Math.cos(a)); expect(edge(0.45).top).toBeGreaterThan(edge(0).top + 0.004); expect(edge(0).top).toBeGreaterThan(edge(1.57).top + 0.07); expect(edge(0).low).toBeLessThan(edge(1).low - 0.02);
+    expect(CUIRASS.low).toBeGreaterThan(0.97);
   });
   it('the mane stands on the crest and is seen from both sides', () => {
     for (const d of ['hero', 'near'] as const) {

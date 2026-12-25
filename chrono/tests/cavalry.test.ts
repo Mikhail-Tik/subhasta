@@ -12,7 +12,7 @@ describe('the horse and rider of the fields', () => {
   it('costs no more than the figure it replaced', () => {
     for (const [detail, most] of [['hero', 5666], ['near', 3794], ['far', 620]] as const) {
       const g = horseAndRider(detail, 'helmet');
-      expect(g.index!.count / 3, detail).toBeLessThanOrEqual(most);
+      for (const q of [g, horseAndRider(detail, 'helmet', { cuirass: true }), horseAndRider(detail, 'kiver', { cuirass: true, cut: { ...PLAIN, dark: true } })]) expect(q.index!.count / 3, detail).toBeLessThanOrEqual(most);
       const p = g.getAttribute('position'), n = g.getAttribute('normal'), t = g.getAttribute('tint');
       for (let i = 0; i < p.count; i++) {
         expect(Number.isFinite(p.getX(i) + p.getY(i) + p.getZ(i))).toBe(true);
@@ -42,6 +42,25 @@ describe('the horse and rider of the fields', () => {
     expect(reins.length).toBeGreaterThan(4);
     const hand = b.bone.flatMap((q, i) => (q === B.foreArmL && b.part[i] === P.skin ? [[b.pos[i * 3]!, b.pos[i * 3 + 1]!, b.pos[i * 3 + 2]!]] : []));
     for (const v of new Set(reins.flat().filter((i) => b.bone[i] === B.foreArmL))) expect(Math.min(...hand.map((h) => Math.hypot(h[0]! - b.pos[v * 3]!, h[1]! - b.pos[v * 3 + 1]!, h[2]! - b.pos[v * 3 + 2]!)))).toBeLessThan(0.08);
+  });
+  it('the rider is one skin over his elbows and knees, and his shoulder runs into the breast', () => {
+    for (const detail of ['hero', 'near'] as const) for (const cut of [PLAIN, { ...PLAIN, kaftan: true }]) {
+      const b = built((x) => rider(x, detail, 'helmet', cut)), pos = (i: number): THREE.Vector3 => new THREE.Vector3(b.pos[i * 3]!, b.pos[i * 3 + 1]!, b.pos[i * 3 + 2]!);
+      const coat = triangles(b, P.coat).map((t) => new Set(t.map((v) => b.bone[v])));
+      for (const [up, low] of [[B.upperArmL, B.foreArmL], [B.upperArmR, B.foreArmR]] as const) expect(coat.filter((q) => q.has(up) && q.has(low)).length, detail).toBeGreaterThan(9);
+      /* from the hip to the foot no gap: the breeches reach into the boot, or the trousers to the shoe */
+      const y = (part: number): number[] => b.part.flatMap((q, i) => (q === part && b.bone[i] === B.body ? [pos(i).y] : []));
+      expect(Math.max(...y(P.trousers))).toBeGreaterThan(cut.kaftan ? 1.6 : 1.7); expect(Math.min(...y(P.trousers))).toBeLessThan(Math.max(...y(P.boots)) - 0.03); expect(Math.min(...y(P.boots))).toBeGreaterThan(1.0);
+      /* the heads of the sleeves lie on the breast: a point of each inside the coat's outline */
+      for (const s of [-1, 1]) { const head = b.part.flatMap((q, i) => (q === P.coat && b.bone[i] === (s < 0 ? B.upperArmL : B.upperArmR) && pos(i).y > 2.15 ? [pos(i).x * s] : [])); expect(Math.min(...head), detail).toBeLessThan(0.14); expect(Math.max(...head), detail).toBeLessThan(0.24); }
+    }
+  });
+  it('a cuirass leaves the neck and the arms free and hangs on two straps of scales, black on the Russian one', () => {
+    for (const dark of [false, true]) {
+      const b = built((x) => rider(x, 'hero', 'helmet', { ...PLAIN, ...(dark ? { dark } : {}) }, { cuirass: true })), of = (part: number) => b.part.flatMap((q, i) => (q === part && b.bone[i] === B.torso ? [[b.pos[i * 3]!, b.pos[i * 3 + 1]!, b.pos[i * 3 + 2]!]] : []));
+      const over = of(dark ? P.armour : P.metal).filter((q) => q[1]! > 2.15); for (const s of [-1, 1]) expect(over.filter((q) => q[0]! * s > 0.05).length).toBeGreaterThan(9);
+      const plate = of(P.armour).filter((q) => q[1]! < 2.14); expect(plate.filter((q) => Math.abs(q[0]!) > 0.18 && q[1]! > 2.04).length).toBe(0); expect(plate.length).toBeGreaterThan(90);
+    }
   });
   it('the mane and the tail are hair, the hooves are not', () => {
     const b = built((x) => horseBody(x, 'near'));
