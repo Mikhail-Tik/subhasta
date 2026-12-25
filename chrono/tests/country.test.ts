@@ -2,7 +2,7 @@
    of them before the town, the camps and the fires that a scene shows by its sources. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { fili1812 } from '../src/data/eras/timemachine/fili-1812';
+import { novgorod } from '../src/data/eras/timemachine/novgorod';
 import { maloyaroslavets1812 } from '../src/data/eras/timemachine/maloyaroslavets-1812';
 import { petrovsky1812 } from '../src/data/eras/timemachine/petrovsky-1812';
 import { poklonnaya1812 } from '../src/data/eras/timemachine/poklonnaya-1812';
@@ -67,8 +67,8 @@ describe.each(SCENES.map((s) => [s.id, s] as const))('the far country of %s', (_
 
 describe('the far country', () => {
   it('leaves a scene without a far ground as it was', () => {
-    const { features, lands } = takeLand(fili1812.fabric.features);
-    expect(lands).toEqual([]); expect(features).toBe(fili1812.fabric.features);
+    const { features, lands } = takeLand(novgorod.fabric.features);
+    expect(lands).toEqual([]); expect(features).toBe(novgorod.fabric.features);
   });
   it('takes the season of the scene: green in June, yellow in October', () => {
     const land = takeLand(tarutino1812.fabric.features).lands[0]!, red = (s: { autumn: number; bare: boolean; snow: boolean }) => { const c = buildCountry(land, s).getAttribute('color'); let v = 0; for (let i = 0; i < c.count; i++) v += c.getX(i) / (c.getY(i) + 1e-6); return v / c.count; };

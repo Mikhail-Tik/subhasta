@@ -14,8 +14,9 @@
    «Описание Отечественной войны 1812 года» А. И. Михайловского-Данилевского (ч. 2, 1840, с. 285—290 — созыв, состав, спор и решение совета;
    с. 374—375 — донесение Кутузова Александру I) и «Записки» А. П. Ермолова (ч. 1, 1865, с. 210—211 — час созыва и состав совета). */
 
-import type { FabricPart, RoomScene, Sourced } from '../../../types/sandbox';
+import type { FabricPart, RoomScene, SkylineItem, Sourced, V2 } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
+import { moscowFrom } from './moscow-view-1812';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'S'): Provenance => ({ sourceId, citationDetail, certainty });
 const yes = (text: string, ...provenance: Provenance[]): Sourced => ({ text, provenance, evidence: 'confirmed' });
@@ -98,7 +99,36 @@ const OUT: { x: number; z: number; w: number; d: number; turn: number }[] = [
   { x: 15, z: -25, w: 5, d: 4.5, turn: 0 },       // a bathhouse
 ];
 
+/* ———— the country round the village (L-71): Moscow six kilometres to the east by its bearing, the fields and the woods about, the army's
+   bivouac towards the Sparrow Hills — some thirty fires, their places ours ———— */
+const HERE: V2 = [55.7395, 37.5137], PLAIN = -2;
+const ROUND: SkylineItem[] = [
+  { type: 'ground', bearing: [0, 359.9], distance: [300, 30000], base: PLAIN, tint: 0x7c8450 },
+  ...moscowFrom(HERE, PLAIN),
+  ...Array.from({ length: 30 }, (_, i): SkylineItem => {
+    const u = (i * 0.618034) % 1, v = (i * 0.7548777) % 1, distance = 520 + 2100 * v ** 1.2;
+    return { type: 'blaze', bearing: 112 + 92 * u, distance, base: PLAIN + distance * 0.004, size: 3 + distance * 0.003, height: 5 + distance * 0.003, wind: 290, lean: 8, seed: i + 1 };
+  }),
+];
+
+/** the nearest of those fires, on the meadow behind the village: a log at each, two men on it, two or three on their feet, the muskets of
+ *  every other fire stacked beside it (all the places ours; the road out of the village and the guns by it are left free) */
+const NIGHT_FIRES: [number, number, number][] = [], LOGS: FabricPart[] = [], SEATED: [number, number, number][] = [], ROUND_FIRE: [number, number, number][] = [], STACKS: [number, number, number][] = [];
+for (let i = 0; NIGHT_FIRES.length < 44; i++) {
+  const u = (i * 0.618034) % 1, v = (i * 0.7548777) % 1, tidy = (q: number): number => Math.round(q * 100) / 100;
+  const z = tidy(43 + 130 * v ** 1.5), x = tidy((u - 0.5) * (120 + z));
+  if (Math.abs(x - 3) < 13 || NIGHT_FIRES.some(([a, b]) => Math.hypot(a - x, b - z) < 9 + z * 0.03)) continue;
+  const n = NIGHT_FIRES.length, way = n * 2.4, on = (b: number, d: number): [number, number, number] => [tidy(x + Math.sin(b) * d), tidy(z + Math.cos(b) * d), Math.round((b * 180) / Math.PI)];
+  NIGHT_FIRES.push([x, z, (n * 41) % 360]);
+  const [lx, lz, turn] = on(way, 2.05);
+  LOGS.push({ kind: 'box', at: [lx, 0, lz], size: [2.2, 0.42, 0.34], turn, material: 'log', tint: 0x6e5a42 });
+  for (const s of n % 4 ? [-0.45, 0.5] : [0.1]) SEATED.push([tidy(lx + Math.cos(way) * s), tidy(lz - Math.sin(way) * s), turn + ((n * 17) % 25) - 12]);
+  for (let k = 0; k < 2 + (n % 2); k++) ROUND_FIRE.push(on(way + 1.6 + k * 1.35 + 0.3 * v, 1.6 + 0.6 * u));
+  if (n % 2) STACKS.push(on(way + 0.95, 4.4));
+}
+
 const fabric: FabricPart[] = [
+  ...LOGS,
   /* the ground: the meadow, the low rise of the Поклонная гора a kilometre to the south-south-west */
   { kind: 'box', at: [0, -0.06, 0], size: [900, 0.05, 900], material: 'grass' },
   { kind: 'mound', at: [-485, 0, 875], size: [900, 18, 700], material: 'grass' },
@@ -230,6 +260,7 @@ export const fili1812: RoomScene = {
   ],
   fabric: {
     parts: fabric,
+    features: [{ kind: 'skyline', id: 'moscow-from-fili-1812', proxy: 720, visibility: 14000, items: ROUND }],
     measure: once('«Самая большая крестьянская изба» деревни, «не примечательная своей архитектурой»: так пишет Третьяковская галерея по этюду Саврасова, сделанному до пожара 1868 года.',
       'Запись ГТГ об этюде А. К. Саврасова «Кутузовская изба в Филях» (не позднее 1867 года, инв. 15100); самого этюда мы не видели. Плана, размеров и описания комнат избы 1812 года нет.',
       at('tretyakov-savrasov', 'запись ГТГ, инв. 15100')),
@@ -239,6 +270,8 @@ export const fili1812: RoomScene = {
       'Стол, лавки и кресло — их облик и места наши; кресло Кутузова у печи — по картине Кившенко, которая следует роману Толстого.',
       'Пояс печи, печурки, копоть над устьем, приступок, полица с горшками, кувшином и миской — по общему устройству избы, не по описанию дома Фролова.',
       'Соседние избы и их кровли, амбар, баня, колодец, сады и улица — схема подмосковной деревни: плана Филей 1812 года мы не знаем.',
+      'Москва на востоке поставлена по пеленгу и расстоянию от деревни: до Кремля 6,6 км. Координаты приблизительные, по справочнику не сверены; Кремль и Новодевичий монастырь — схема, прочие церкви и дома — тип, их места наши. Видел ли её кто из участников совета прямо с деревенской улицы, источники не говорят.',
+      'Поля и перелески вокруг деревни наши: плана местности 1812 года у сцены нет. Что армия отошла «на Поклонную гору к Филям», записал в дневнике Волконский (с. 142); где горели её костры, он не пишет: огни и люди за деревней и дымы бивака дальше, к Воробьёвым горам, поставлены нами.',
       'Поклонная гора стоит приблизительно, в километре к юго-юго-западу (азимут 209°), по координатам исследовательской базы, которые не сверены по справочнику; её высота наша.',
       'Час — закат, без четверти шесть по местному солнечному времени, между двумя версиями начала совета; ясный тихий вечер — по записям следующего дня, 2 (14) сентября.',
     ],
@@ -503,6 +536,14 @@ export const fili1812: RoomScene = {
       note: ours('Обозные телеги на улице.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября); телеги и их места — допущение.', at('volkonsky', 'с. 142')) },
     { kind: 'cannon', at: [[-3, 33, 190], [3, 34, 175], [19, 33.5, 185]],
       note: ours('Орудия за деревней.', 'Артиллерии Кутузов велел идти после полуночи, вслед за обозами (Михайловский-Данилевский, ч. 2, с. 292); хроника Фонда Наполеона, без своего источника, называет 11 часов вечера. Где стояли батареи, не известно.', at('md-1840', 'ч. 2, с. 292', 'V'), at('fn-chrono', '13 septembre')) },
+    { kind: 'campfire', at: NIGHT_FIRES,
+      note: ours('Огни бивака за деревней.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября). Где горели её огни, он не пишет: их места, люди у них и их число — наши.', at('volkonsky', 'с. 142')) },
+    { kind: 'sitter', as: 'sentry', at: SEATED,
+      note: ours('Солдаты сидят у огня: решают без них, а идти им.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября). Где горели её огни, он не пишет: их места, люди у них и их число — наши.', at('volkonsky', 'с. 142')) },
+    { kind: 'stander', as: 'sentry', at: ROUND_FIRE,
+      note: ours('Солдаты греются у огня и ждут приказа.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября). Где горели её огни, он не пишет: их места, люди у них и их число — наши.', at('volkonsky', 'с. 142')) },
+    { kind: 'arms-stack', at: STACKS,
+      note: ours('Ружья составлены у огней.', 'Наше допущение: на отдыхе ружья составляли, прислонив одно к другому. Ружьё со штыком — по листу Висковатова «Гренадер, 1809».', at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»')) },
     { kind: 'horse', at: beside(FILI_CARTS),
       note: ours('Обозные лошади у телег.', 'Армия стояла у Филей (дневник Волконского, по базе картриджа); лошади, их масть и места — наши.') },
     { kind: 'horse', at: [[-9.6, 2.5, -6], [-12.4, 2.7, 7], [-15.1, 2.4, -3]],
