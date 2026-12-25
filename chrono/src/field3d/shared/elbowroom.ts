@@ -66,3 +66,40 @@ export function standAside(taking: Taking, b: Block, from: number, to: number, m
   }
   return null;
 }
+
+/* ───────── going round ─────────
+   A body on its way from one place to another goes straight where the ground is free, and otherwise round by the least: it bears to one
+   side, holds that distance and comes back, as a battalion does by the oblique step or by a change of direction. The whole way
+   is a function of the share already gone, so the field can be wound to any second. */
+export interface Bend { /** how far aside, m: to the right of the way, or less than nought to the left */ b: number; /** the shares of the way where it has borne out, and where it begins to come back */ up: number; down: number; /** the length of the way, m, and the straight one's */ len: number; straight: number; s: Float64Array }
+const PARTS = 32, ease = (x: number): number => { const q = Math.min(1, Math.max(0, x)); return q * q * (3 - 2 * q); };
+const out = (b: number, up: number, down: number, u: number): number => b * ease(u / up) * (1 - ease((u - down) / (1 - down)));
+export function bendOf(straight: number, b: number, up: number, down: number): Bend {
+  const s = new Float64Array(PARTS + 1);
+  for (let i = 1; i <= PARTS; i++) s[i] = s[i - 1]! + Math.hypot(straight / PARTS, out(b, up, down, i / PARTS) - out(b, up, down, (i - 1) / PARTS));
+  return { b, up, down, len: s[PARTS]!, straight, s };
+}
+/** Where on it a body is that has gone the share g: the share of the straight way `u`, `v` metres to the right of it, turned from it by `turn`. */
+export function onBend(q: Bend, g: number): { u: number; v: number; turn: number } {
+  const at = Math.min(1, Math.max(0, g)) * q.len;
+  let i = 0;
+  while (i < PARTS - 1 && q.s[i + 1]! < at) i++;
+  const u = (i + (at - q.s[i]!) / Math.max(1e-6, q.s[i + 1]! - q.s[i]!)) / PARTS, e = 0.004;
+  return { u, v: out(q.b, q.up, q.down, u), turn: Math.atan2(out(q.b, q.up, q.down, Math.min(1, u + e)) - out(q.b, q.up, q.down, Math.max(0, u - e)), (Math.min(1, u + e) - Math.max(0, u - e)) * q.straight) };
+}
+/* (ours) the ways round that are tried, the nearest to the straight one first: how far aside, in steps of 10 m, to 450 m or two fifths of the way */
+const BOWS: readonly (readonly [number, number])[] = [[0.5, 0.5], [0.3, 0.7], [0.15, 0.85], [0.25, 0.3], [0.7, 0.75], [0.12, 0.5], [0.5, 0.88]];
+/** The least bend on which `hits` counts nothing; the one with the fewest hits where there is none; null for the straight way. `hits(bend,
+ *  most)` may stop counting at `most`. */
+export function goRound(straight: number, hits: (q: Bend | null, most: number) => number): Bend | null {
+  let least = hits(null, Infinity), best: Bend | null = null;
+  if (!least || straight < 40) return null;
+  for (let a = 10; a <= Math.min(450, straight * 0.4); a += a < 60 ? 10 : a < 200 ? 20 : 50) for (const [up, down] of BOWS) {
+    if (a * 1.5 > Math.min(up, 1 - down) * straight * 1.2) continue;
+    for (const side of [a, -a]) {
+      const q = bendOf(straight, side, up, down), n = hits(q, least);
+      if (n < least) { least = n; best = q; if (!n) return q; }
+    }
+  }
+  return best;
+}
