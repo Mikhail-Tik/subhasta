@@ -18,6 +18,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v297 2026-12-25 (N-124, N-125, N-126, поток «Ядро 1812 и параллели»): Европа, Париж и Вена при Тильзите** (`9ec24c29`, docs `a3ed6321`)
+  Европа: Берлинский декрет Наполеона 21 ноября 1806 г. и три голоса рядом. Париж: познанский декрет 2 декабря 1806 г. о храме Великой армии на месте Мадлен (Correspondance t.14 № 11353, p.14–15; Moniteur 28 дек. 1806), письма г-жи де Ремюза 2 ноября 1806 и 4 января 1807 (t.II, p.57, 131–132). Вена: Наполеон к Францу I 20 января 1807 (№ 11670, p.219–220), Каролина Пихлер о буре в ночь на Михайлов день 1807 г. и об истории как убежище (Bd.2, S.109–110). Ветки 23–24 дек. перенесены на свежий main своими сценариями. Проверки 2841, обход чистый.
 - **v296 2026-12-25 (A-33, полоса A): Кремль 1812 года белёный, кирпич проступает там, где побелка сошла; на карточках — источник (Бартенев 1912)** (`31d1007d`, docs `e0d4309e`)
 - **v295 (24 Dec 2026): ChronoGlobe — Smolny, the night of the Second Congress** (board H-44; lane «Дух времени», Claude; code `4f66f03e`, docs `5899b094`). From Reed (1919, pp. 125–132): Lenin, shaven and bristling, reads the decree on peace at the stand, the hall raises its cards, one hand goes up against, then the whole hall rises and sings. A coat now covers the uniform's epaulettes and lace (`overDress`), and a crowd can act together without rising (`Swell.low` optional).
 - **v294 2026-12-25 (B-60, поток «Ядро 1812 и параллели»): малые бои по образцу листа — Островно, Салтановка, Клястицы, Валутина гора** (`3704ea57`, docs `25a3d83f`)
