@@ -18,6 +18,21 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v309 (25 Dec 2026): ChronoGlobe — taking part, step 3: a map in the hand, its plan laid on the land of Borodino**
+  (board F-38, lane «Свобода действий и общий каркас мест», Claude; code `e81a0153`…`62af6be5` as rebased, docs `f9bb13ee`). The author's word
+  of 24 Dec: «…взять карту, и она будет показывать… план будет экстраполировать на реальную землю». The map is a thing of the field at Gorki:
+  N. D. Neelov's «План Бородинскаго сраженія» (1839), the sheet this ground is tied to (in the cartridge's library, mark V, cited by the leaf
+  of its scan; tie ±68 m). Its card says in plain words that a sheet of 1839 could not lie on the field of 1812 — it is the editors' key to
+  the land — and that the troops' signs are not from the sheet but from the cartridge's roll at the field's hour. «Разложить на земле»
+  spreads it (`field-map`: a packet folded in four; spread — the frame with its villages, works, the Kolocha and the road, a scheme, not a
+  facsimile) and lays the plan's signs on the land: the lines, arrows, numbers and names of «Тактика сверху» (`GroundTactics`, now with a
+  mode that is not «сверху»), put on the measured relief point by point and seen by the viewer's own eye — on foot along the heights, from
+  a flight as a plan in perspective; the eye turns to the middle of the field when the map is spread, by the commanded view's curve;
+  «Свернуть карту» takes them away. Checks: tsc, vitest 2989, pack, walk clean on main (first screen 1390 KB); browser: taken, spread, read
+  on foot and in flight, folded; the layer costs 0,5 ms a frame (p95 1,0) and only while a map is spread. **Not in this step:** from a man's
+  height the plan lies edge-on along the horizon — it reads best from a flight; the signs are not hidden by hills between; the sheet in the
+  hand is a scheme (the scan is not in the build); a plan that did lie in a staff of 1812 (a sketch of the position) is not in the research
+  base — a question to the author on the board.
 - **v308 (25 Dec 2026): ChronoGlobe — L-59, a field and a wood on foot, a camp's smoke after dark** (codex-opus; code `53bbad42`, docs `26fbfe2e`). Borodino's fields were ruled from edge to edge by one sine across the strips; furrows run along the strips now and
   bend, stubble stands in tufts, balks and a wood's floor have leaves, moss and spots of sun (the floor was black). At night smoke is lit by its fire and thins upwards, and the dusk stays low on the horizon (all 1:1 scenes). The look of the soil is a
   reconstruction. Our code per frame is the same; the software raster of the measure is about 10% slower, a real card not measured (D-11). Picture `audit/2026-12-22/img/l59-before-after.jpg`.
