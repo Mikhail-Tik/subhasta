@@ -1428,6 +1428,15 @@
    "url": "https://archive.org/details/zapiskigli00glinuoft",
    "host": "facsimile",
    "note": "Воспоминания издателя «Русского вестника», написанные спустя десятилетия. Постраничная копия экземпляра Университета Торонто в Internet Archive; титул — снимок n8."
+  },
+  "remusat-lettres-1881-t2": {
+   "source_type": "memoir",
+   "author_or_institution": "Ремюза, Клер Элизабет Жанна де (1780–1821)",
+   "title": "Lettres de Madame de Rémusat, 1804–1814, publiées par son petit-fils Paul de Rémusat. T. II. Paris: Calmann Lévy, 1881",
+   "year": 1881,
+   "url": "https://archive.org/details/lettresdemadamed02rmuoft",
+   "host": "facsimile",
+   "note": "Письма к мужу, первому камергеру Наполеона, который в 1806–1807 годах оставался в Майнце при императрице. Постраничная копия экземпляра Университета Торонто в Internet Archive; титул — снимок n10."
   }
  },
  "beats": [
@@ -15935,6 +15944,345 @@
     "status": "confirmed",
     "by": "page image",
     "note": "Сверено по изображению страницы (снимок n233, с. 220): выдержка совпала."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "napoleon-berlin-decree-letters-1806",
+   "chapter": "tilsit",
+   "region": "europe",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1806-11-21",
+   "date_precision": "day",
+   "headline": "Берлинский декрет: Британия в блокаде, письма по-английски изымать",
+   "context": "21 ноября 1806 года, Берлин, через месяц после Йены. Из занятой прусской столицы Наполеон объявляет Британские острова в блокаде: торговля и переписка с ними запрещены везде, где стоят его войска и войска союзников.",
+   "excerpt": {
+    "text": "Article 1er. — Les îles britanniques sont déclarées en état de blocus. Art. 2. — Tout commerce et toute correspondance avec les îles britanniques sont interdits. En conséquence, les lettres ou paquets adressés ou en Angleterre ou à un Anglais, ou écrits en langue anglaise, n’auront pas cours aux postes et seront saisis.",
+    "lang": "fr",
+    "speaker": "император Наполеон I",
+    "translation": "Статья 1. Британские острова объявляются в состоянии блокады. Статья 2. Всякая торговля и всякая переписка с Британскими островами запрещаются. Вследствие того письма и пакеты, адресованные в Англию или англичанину либо написанные по-английски, не принимаются почтой и изымаются.",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t13",
+   "citation_detail": "№ 11283, «Décret. Camp impérial de Berlin, 21 novembre 1806», с. 555–556; статьи 1–2 — с. 556",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n564–n565, колонтитулы «555», «556»): номер, дата, место и статьи 1–2 совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "zelter-singakademie-suspended-1806",
+   "chapter": "tilsit",
+   "region": "europe",
+   "lens": "arts",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1806-12-17",
+   "date_precision": "day",
+   "headline": "Цельтер: Певческая академия молчит с 14 октября, «гости в наших домах»",
+   "context": "17 декабря 1806 года, Берлин под французами. После Йены Цельтера, главу Певческой академии, взяли в городское управление, академия закрыта, в домах стоят чужие войска. Это первое его письмо Гёте после разгрома.",
+   "excerpt": {
+    "text": "Ich bin durch das Unglück des Landes Municipal worden und damit, anstatt dem Ufer näher zu kommen, in offne See verschlagen. … Meine Singakademie ist seit dem 14. October suspendirt. … Seit noch nicht zwey Monaten, da wir Gäste sind in unsern Häusern, sieht man schon, wie Kunst und Wissenschaft aneinander gehangen.",
+    "lang": "de",
+    "speaker": "К. Ф. Цельтер",
+    "addressee": "И. В. Гёте",
+    "translation": "Несчастье страны сделало меня членом городского управления, и вместо того чтобы подойти ближе к берегу, меня унесло в открытое море. … Моя Певческая академия с 14 октября не собирается. … Не прошло и двух месяцев, как мы гости в собственных домах, а уже видно, как тесно держались друг за друга искусство и наука.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t1",
+   "citation_detail": "Th. 1, № 97, «Berlin, den 17. December 1806», S. 242–244; выдержки — S. 243",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n286–n287, колонтитулы «242», «243»): дата и выдержки совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "zelter-easter-music-800-thaler-1807",
+   "chapter": "tilsit",
+   "region": "europe",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1807-04-04",
+   "date_precision": "day",
+   "headline": "Цельтер: пять месяцев без заработка, и восемьсот талеров за Пасху",
+   "context": "4 апреля 1807 года, Берлин. Зиму Цельтер прожил без единого заказа и боялся потерять дом. На Пасху он исполнил свою новую музыку с хором, её приняли даже «наши гости», как он зовёт французов, и сбор покрыл долги.",
+   "excerpt": {
+    "text": "Seit fünf Monaten hatte ich nichts verdient und nichts Verdientes eingenommen; ich hatte gar keine Aussicht mein Haus zu erhalten… Am Auferstehungstage habe ich die Musik öffentlich aufgeführt; sie ist beyfällig, sogar von unsern Gästen, aufgenommen worden und ich habe damit gegen Achthundert Thaler verdient, mit denen ich jetzt meine Schulden bezahle…",
+    "lang": "de",
+    "speaker": "К. Ф. Цельтер",
+    "addressee": "И. В. Гёте",
+    "translation": "Пять месяцев я ничего не зарабатывал и ничего заработанного не получал; у меня не было никакой надежды сохранить дом… В день Воскресения я исполнил эту музыку публично; её приняли с одобрением, даже наши гости, и я заработал около восьмисот талеров, которыми теперь плачу долги…",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t1",
+   "citation_detail": "Th. 1, № 100, «Berlin, den 4. April 1807», S. 250–254; выдержки — S. 250–251",
+   "flag": "V",
+   "place": {
+    "name": "Берлин",
+    "lat": 52.52,
+    "lng": 13.405
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n294–n295, колонтитулы «250», «251»): дата и выдержки совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "goethe-papers-to-print-1806",
+   "chapter": "tilsit",
+   "region": "europe",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1806-12-26",
+   "date_precision": "day",
+   "headline": "Гёте после разгрома Веймара: страшнее всего было потерять бумаги",
+   "context": "26 декабря 1806 года, Веймар. В октябре, после Йены, в город вошли французы. Гёте отвечает Цельтеру, что пережил те дни без большого урона, но с тех пор отсылает в печать всё, что можно, — «Учение о цвете» и работы о природе.",
+   "excerpt": {
+    "text": "In den schlimmsten Stunden wo wir um alles besorgt seyn mußten, war mir die Furcht meine Papiere zu verlieren die peinlichste, und von der Zeit an schick’ ich zum Drucke fort, was nur gehn will. … und so will ich von meinem geistigen Daseyn zu retten suchen was ich kann, da Niemand mehr weiß wie es mit dem Uebrigen werden wird.",
+    "lang": "de",
+    "speaker": "И. В. Гёте",
+    "addressee": "К. Ф. Цельтер",
+    "translation": "В самые страшные часы, когда приходилось бояться за всё, мучительнее всего был страх потерять мои бумаги, и с тех пор я отсылаю в печать всё, что только можно. … и так я хочу спасти от моего духовного бытия что сумею, раз никто уже не знает, что станется с остальным.",
+    "translator": "перевод редакции"
+   },
+   "source": "goethe-zelter-1833-t1",
+   "citation_detail": "Th. 1, № 98, «Weimar, den 26. December 1806», S. 245–246",
+   "flag": "V",
+   "place": {
+    "name": "Веймар",
+    "lat": 50.9795,
+    "lng": 11.3235
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n289–n290, колонтитулы «245», «246»): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "napoleon-madeleine-temple-decree-1806",
+   "chapter": "tilsit",
+   "region": "paris",
+   "lens": "arts",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1806-12-02",
+   "date_precision": "day",
+   "headline": "Декрет из Познани: на месте Мадлен строить храм Великой армии",
+   "context": "2 декабря 1806 года, Познань, в годовщину Аустерлица. Наполеон велит строить в Париже, на месте недостроенной церкви Мадлен, памятник своей армии. Имена погибших — на золоте, а в речах и одах на ежегодных празднествах упоминать императора запрещено.",
+   "excerpt": {
+    "text": "Art. 2. — Dans l’intérieur du monument seront inscrits, sur des tables de marbre, les noms de tous les hommes… qui ont assisté aux batailles d’Ulm, d’Austerlitz et d’Iena, et sur des tables d’or massif, les noms de tous ceux qui sont morts sur les champs de bataille. … Dans les discours et odes, il est expressément défendu de faire mention de l’Empereur.",
+    "lang": "fr",
+    "speaker": "император Наполеон I",
+    "translation": "Ст. 2. Внутри памятника на мраморных досках будут написаны имена всех… кто был в сражениях при Ульме, Аустерлице и Йене, а на досках из чистого золота — имена всех, кто погиб на полях сражений. … В речах и одах прямо запрещается упоминать императора.",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t14",
+   "citation_detail": "№ 11353, «Décret. Quartier impérial, Posen, 2 décembre 1806», с. 14–15; статья 2 — с. 14, запрет упоминать императора — статья 5, с. 14; напечатан в «Moniteur» 28 декабря 1806, с. 15",
+   "flag": "V",
+   "place": {
+    "name": "Париж, церковь Мадлен",
+    "lat": 48.87,
+    "lng": 2.3245
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (листы n23–n24, колонтитулы «14», «15»): номер, дата, место и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "remusat-new-year-crush-1807",
+   "chapter": "tilsit",
+   "region": "paris",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "letter",
+   "date_ns": "1807-01-04",
+   "date_precision": "day",
+   "headline": "Ремюза: Париж ждёт вестей из Польши, на Новый год — давка карет",
+   "context": "4 января 1807 года, Париж. «Монитёр» и частные письма говорят о новом деле в Польше, и все в тревоге. Клер де Ремюза, статс-дама императрицы, пишет мужу, как на Новый год двор поздравлял принцесс.",
+   "excerpt": {
+    "text": "Le 1er janvier, les princesses ont reçu. Il y avait un monde énorme, des files de voitures, des reculades, un train, une confusion dont je ne sais encore comment je me suis tirée. On arrivait chez la princesse, on lui faisait une révérence à laquelle elle répondait gracieusement, et puis on se hâtait de recourir après sa voiture…",
+    "lang": "fr",
+    "speaker": "Клер де Ремюза",
+    "addressee": "муж, г-н де Ремюза, в Майнце",
+    "translation": "1 января принцессы принимали. Народу была тьма, вереницы карет, их пятили назад, шум, суматоха, и я до сих пор не знаю, как оттуда выбралась. Приезжали к принцессе, делали ей реверанс, она милостиво отвечала, а потом все спешили бегом догонять свою карету…",
+    "translator": "перевод редакции"
+   },
+   "source": "remusat-lettres-1881-t2",
+   "citation_detail": "Письмо CXIII, «Paris, dimanche, 4 janvier 1807», с. 131–133; выдержка — с. 132",
+   "flag": "V",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n142–n143, с. 131–132): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "remusat-faithful-fortune-1806",
+   "chapter": "tilsit",
+   "region": "paris",
+   "lens": "geopolitics",
+   "kind": "reflection",
+   "form": "letter",
+   "date_ns": "1806-11-02",
+   "date_precision": "day",
+   "headline": "Ремюза о Наполеоне в Потсдаме: «эта чудесная удача»",
+   "context": "2 ноября 1806 года, Париж. Вечером пришла весть, что император в Берлине. Клер де Ремюза замечает, что он приехал в Потсдам день в день через год после русского царя и что оба ночевали во дворце Фридриха.",
+   "excerpt": {
+    "text": "Il y a quelque chose de bien remarquable dans cette merveilleuse fortune, si fidèle dans les grandes occasions et dans les petits détails. L’empereur est arrivé, dit-on, à Potsdam le même jour, à une année de différence, où l’empereur de Russie y était venu…",
+    "lang": "fr",
+    "speaker": "Клер де Ремюза",
+    "addressee": "муж, г-н де Ремюза, в Майнце",
+    "translation": "Есть что-то очень примечательное в этой чудесной удаче, столь верной и в великих случаях, и в мелочах. Император, говорят, приехал в Потсдам в тот же день, только годом позже, что и русский император…",
+    "translator": "перевод редакции"
+   },
+   "source": "remusat-lettres-1881-t2",
+   "citation_detail": "Письмо XCV, «Paris, 2 novembre 1806», с. 57–58; выдержка — с. 57",
+   "flag": "V",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (снимок n68, с. 57): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "napoleon-letter-to-francis-1807",
+   "chapter": "tilsit",
+   "region": "vienna",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "letter",
+   "date_ns": "1807-01-20",
+   "date_precision": "day",
+   "people": [
+    "napoleon"
+   ],
+   "headline": "Наполеон пишет Францу: русская сила однажды сблизит Австрию и Францию",
+   "context": "20 января 1807 года, Варшава. Война с Россией идёт в Польше, Австрия держится в стороне. Наполеон отвечает императору Францу на письмо, привезённое бароном Винсентом: сила России не в войске, а в её влиянии на греков по вере.",
+   "excerpt": {
+    "text": "J’ai dit à M. le baron de Vincent que la puissance russe, non fondée sur une armée plus ou moins forte, mais sur une influence religieuse bien prononcée à l’égard des Grecs, devait un jour resserrer les liens entre l’Autriche et la France. Toutefois Votre Majesté peut être parfaitement certaine qu’aucun refroidissement avec elle ne viendra jamais de moi",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "император Франц I, в Вене",
+    "translation": "Я сказал барону Винсенту, что русская сила, которая держится не на войске, сильном или слабом, а на явном религиозном влиянии на греков, должна однажды теснее связать Австрию и Францию. Во всяком случае Ваше Величество может быть совершенно уверено, что охлаждение между нами никогда не начнётся с меня",
+    "translator": "перевод редакции"
+   },
+   "source": "napoleon-corr-t14",
+   "citation_detail": "№ 11670, «A l’empereur d’Autriche. Varsovie, 20 janvier 1807», с. 219–220; выдержка — с. 220",
+   "flag": "V",
+   "place": {
+    "name": "Вена, Хофбург",
+    "lat": 48.2066,
+    "lng": 16.3655
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n228–n229, с. 219–220): номер, адресат, дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "pichler-michaelmas-storm-1807",
+   "chapter": "tilsit",
+   "region": "vienna",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1807-09-29",
+   "date_precision": "day",
+   "headline": "Буря над Веной: в ночь Михайлова дня падает башня Августинской церкви",
+   "context": "Осень 1807 года, Вена. Мир уже подписан в Тильзите. В ночь Михайлова дня над городом проходит ураган. Каролина Пихлер вспоминает сорванные крыши и Аугартен, через который наутро было не пробраться.",
+   "excerpt": {
+    "text": "Im Herbste des Jahres 1807, in der Nacht des Michaelistages, erhob sich jener denkwürdige Orkan, der in Wien Häuser abdeckte, den Thurm der Augustinerkirche herabwarf — glücklicher Weise ohne Jemand zu beschädigen — Fenster eindrückte und im Augarten und in der Brigittenau die größten Bäume entwurzelte…",
+    "lang": "de",
+    "speaker": "Каролина Пихлер",
+    "translation": "Осенью 1807 года, в ночь Михайлова дня, поднялся тот памятный ураган, который в Вене срывал крыши с домов, сбросил башню Августинской церкви (по счастью, никого не задев), выдавливал окна, а в Аугартене и в Бригиттенау вырывал с корнем самые большие деревья…",
+    "translator": "перевод редакции"
+   },
+   "source": "pichler-denkwuerdigkeiten-1844-t2",
+   "citation_detail": "Bd. 2, S. 110",
+   "flag": "V",
+   "place": {
+    "name": "Вена, Августинская церковь",
+    "lat": 48.2055,
+    "lng": 16.3681
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображению страницы (снимок n115, с. 110): дата и выдержка совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "pichler-history-as-refuge-1807",
+   "chapter": "tilsit",
+   "region": "vienna",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "memoir",
+   "date_ns": "1807-07-01",
+   "date_precision": "year",
+   "headline": "Пихлер: от разорённого настоящего умы уходят в прошлое",
+   "context": "Вена около 1807 года. Священной Римской империи больше нет, германские земли собраны в Рейнский союз. Выходит «Австрийский Плутарх» Хормайра, и, вспоминает Пихлер, история вдруг увлекает всё её поколение.",
+   "excerpt": {
+    "text": "Die Gestaltung der damaligen Zeit, in welcher das deutsche Reich zusammengestürzt war, Napoleon durch den Rheinbund in’s Herz aller deutschen Staaten… mit eisernen Händen griff… dies Alles drängte die Geister aus der freudenlosen zerrütteten Gegenwart in die feststehende Vergangenheit zurück, an der wenigstens ein Eroberer… nichts mehr ändern konnte",
+    "lang": "de",
+    "speaker": "Каролина Пихлер",
+    "translation": "Само устройство тогдашнего времени, когда Германская империя рухнула, а Наполеон через Рейнский союз железной рукой схватил за сердце все германские государства… всё это гнало умы из безрадостного, разорённого настоящего назад, в прочное прошлое, в котором хотя бы завоеватель… ничего уже изменить не мог",
+    "translator": "перевод редакции"
+   },
+   "source": "pichler-denkwuerdigkeiten-1844-t2",
+   "citation_detail": "Bd. 2, S. 109–110; об «Österreichs Plutarch» Хормайра — S. 109",
+   "flag": "V",
+   "place": {
+    "name": "Вена",
+    "lat": 48.2082,
+    "lng": 16.3738
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "page image",
+    "note": "Сверено по изображениям страниц (снимки n114–n115, с. 109–110): выдержка совпала."
    },
    "evidence": "documented"
   }
