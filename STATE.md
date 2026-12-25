@@ -18,6 +18,23 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v306 (25 Dec 2026): ChronoGlobe — taking part, step 2: a spyglass on the field of Borodino — taken up, looked through, laid on what is really in sight**
+  (board F-37, lane «Свобода действий и общий каркас мест», Claude; code `8f2c8de2`…`caf35f5e`, docs `0f646736`). The author's word of 24 Dec:
+  «…брать подзорную трубу и видеть вдаль». Two glasses by their pages, both read on the facsimile of Tolstoy's PSS, vol. 11 (mark V, evidence
+  «упоминается» — a novel of the 1860s): «Кутузов смотрел в трубу вперед по большой дороге» (p. 227) — on the kurgan at Gorki; «Наполеон, стоя на
+  кургане, смотрел в трубу, и в маленький круг трубы он видел дым и людей…» (p. 239) — before the Shevardino redoubt. «Посмотреть в трубу» raises
+  the thing from the hand to the eye (`hand.aside`), the eye's own spring narrows the lens from 55° to 4,5° and back (`walker.peer` — no jump),
+  the drag turns the eye freely, the wheel leaves the glass be, E / Esc lower it; a view put back from an address raises it too (the state of
+  the thing alone decides). Under the round: what the glass is laid on, how far, on what bearing (`laidOn`, `glassLine`). **Only what is in
+  sight is named**: the line to a man's knees must clear the land by a pace all the way and pass over the woods (the far canopy is 18 m) — from
+  a man's height most of the field is hidden by hollows and woods, as the novel itself says of Shevardino; the glasses lie on brows where the
+  view is widest. The men in the round are drawn as from as near as the glass brings them: `Crowd.lodFrom` (lane L's file, additive: the
+  detail is counted from that point, light, air and the eye's own effects stay the eye's). Checks: tsc, vitest 2981, pack, walk clean on main
+  (first screen 1390 KB); browser: both glasses raised, turned, lowered. `tools/smooth.mjs`, Borodino paths: walked and flown p95 4,9 → 5,6 and
+  4,7 ms (two runs); «the ground: in» was flagged once (12,9 → 22,7 ms), and the same build measured against itself gave 12,9 → 19,7 ms — the
+  spread of a 30-frame path between runs. **Not in this step:** the glass lies on the command post's ground, not in Kutuzov's or Napoleon's
+  hand (schema 2.8 knows a thing only on a man of a unit — a question to the author on the board); its form and power (about ten times)
+  are the editors' (no museum record with the power; the Met's open catalogue answered 410); one cannot step up on a rampart to see farther.
 - **v305 2026-12-25 (P-14, поток «Портреты»): nameless shaven men get living heads too; Kutuzov close up by the portrait.** A grown man of no record, shaven and without a moustache, now has a detailed close-up head mixed from his own face (the same 57 traits, drawn for the six nearest as in P-13); bearded and moustached men, women and children keep our own head for now. Kutuzov: the left eye open and the right narrowed as on the 1912 plate (spec.json, heads baked again), brows darker than the grey hair (they read pale blue in a room's evening light), the chin and double chin resting on the collar again (the throat's cut edge goes in by P-13's stretch). Napoleon's light flap under the ear is gone since P-13. Hairline: the skin shows through wider at the temples and at a bald crown's fringe, whose upper edge is uneven; the sharp wedges of receding temples are not yet soft (too few columns where the line climbs, and the strands' own pattern at the edge: next, after Dec 28).
 - **v304 (25 Dec 2026): ChronoGlobe — the shops among the bivouacs of Tarutino** (board H-49, H-50; lane «Дух времени», Claude; code `589d166c`, docs `278924cd`). Three stalls with their keepers and the soldiers at them; a peasant woman finds her brother by the fire, gives him a present from home and asks for pikes (Radozhitsky, pt 1, pp. 196–197). Schema 2.36: the prop `gift`, a scatter dressed after a named person (`as`). The strap of an epaulette lies on the shoulder and no longer stands out of the coat in yellow spikes.
 - **v303 (25 Dec 2026): ChronoGlobe — L-58, the night light of the 1:1 scenes** (codex-opus; code `b59642ba`, docs `0af320e5`). A street lantern was a white box in an even grey night. Every lantern and chandelier of a scene now lights the snow, the
