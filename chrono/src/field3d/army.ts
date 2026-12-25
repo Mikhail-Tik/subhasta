@@ -12,7 +12,7 @@
      · the uniform — the cartridge's plate of the same side and arm, as a sample (the plate is named on the page).
    Everything here is a function of the battle's time in seconds: a frame at 07:42:10 is the same however it was reached. */
 import * as THREE from 'three';
-import { DRILL, legPlan, legWays, QUICK_SPEED, ROUTE_SPEED, type Stage, unitsAt, type UnitAt } from '../core/battle';
+import { DRILL, legPlan, legWays, QUICK_SPEED, ROUTE_SPEED, STALE_MINUTES, type Stage, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { isoToJdn } from '../core/calendar';
 import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing, UniformPlate } from '../types/chronoglobe';
@@ -97,6 +97,10 @@ const SCHEME_SQUADRONS: Record<BattleUnit['level'], number> = { army: 32, corps:
    first-line battalion, a shot every 35–50 s; a horse turns to a new direction in 20 s */
 /** how near a brook's edge a part may stand, metres (ours) */
 const BROOK = 0.5;
+/* L-80: how far from the standing enemy an attack stops, the most a unit is held back from its point, and how far its battalions may
+   part for it, m (ours) */
+const NOBACK = { x: 0, z: 0 };
+const SHORT = 110, HELD = 900, APART = 200;
 const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d);
@@ -201,6 +205,7 @@ export class Army {
   readonly ledger: SideLedger[] = [];
   /* minute by minute: whether a unit stands engaged (its skirmishers out); the field's minutes */
   private engagedGrid: Uint8Array[] = [];
+  private lastSec = 0;
   /** the nearest enemy of every unit, minute by minute, m (1500: farther) */
   private nearGrid: Float32Array[] = [];
   private gridFrom = 0;
@@ -380,6 +385,16 @@ export class Army {
         const p = g.toLocal(e.lat, e.lng), dx = p.x - r.x, dz = p.z - r.z, d2 = dx * dx + dz * dz, w = 1 / (d2 + 400 * 400), l = Math.sqrt(d2) || 1;
         vx += (dx / l) * w; vz += (dz / l) * w;
       }
+      /* L-80: and to the side the attacks come from that end where he stands */
+      const until = recs[i + 1]?.m ?? Infinity;
+      if (r.state !== 'attacking') for (const e of this.b.units) if (e.side !== u.side) {
+        const came = e.positions.map((q) => ({ m: this.clock(q.time, q.date), state: q.state, ...g.toLocal(q.coord.lat, q.coord.lng) })).sort((x, y) => x.m - y.m);
+        for (let j = 1; j < came.length; j++) {
+          const q = came[j]!, o = came[j - 1]!, near = Math.hypot(q.x - r.x, q.z - r.z), l = Math.hypot(o.x - r.x, o.z - r.z);
+          if (q.state !== 'attacking' || q.m < r.m || q.m >= until || near > 900 || l < 300) continue;
+          const w = 3 / (near * near + 400 * 400); vx += ((o.x - r.x) / l) * w; vz += ((o.z - r.z) / l) * w;
+        }
+      }
       if (vx === 0 && vz === 0) for (const p of enemyFirst) { const dx = p.x - r.x, dz = p.z - r.z, d2 = dx * dx + dz * dz, l = Math.sqrt(d2) || 1, w = 1 / (d2 + 400 * 400); vx += (dx / l) * w; vz += (dz / l) * w; }
       if (vx === 0 && vz === 0) { const lg = legs[i] ?? legs[i - 1]; return lg && !Number.isNaN(lg.travel) ? lg.travel : 0; }
       /* a place reached by an attack: the front is the attack's own direction (the enemy may stand on the very spot) */
@@ -432,6 +447,7 @@ export class Army {
         });
       });
     }
+    this.holdFront(stands);
     stands.sort((p, q) => Number(q.seat) - Number(p.seat) || p.from - q.from || p.men - q.men || (p.a === q.a ? p.far - q.far : this.index.get(p.a)! - this.index.get(q.a)!));
     const taking = this.standing, river = this.g.river, brooks = this.g.brooks;
     const wet = (x: number, z: number): boolean => (!!brooks && brooks.near(x, z) < BROOK) || (!!river && this.g.waterAt(x, z) > EDGE * 0.6);
@@ -462,6 +478,83 @@ export class Army {
       }
       for (const q of at(best)) chains.add(q.b, q.from, q.to);
       for (const q of s.at) this.ahead.get(s.a)![q.i]![k] = best;
+    }
+  }
+
+  /** L-80: how far a unit stands from the spot of its record, to put its sign over its men, m */
+  heldBack(x: UnitAt): { x: number; z: number } {
+    const n = this.plans.get(x.u.id)?.recs.length ?? 0, min = this.lastSec / 60, recs = this.plans.get(x.u.id)?.recs;
+    let i = 0;
+    while (i < n - 1 && recs![i + 1]!.m <= min) i++;
+    const at = (k: number): { x: number; z: number } => { for (let j = k; j >= 0; j--) { const h = this.held.get(`${x.u.id}:${j}`); if (h) return h; if (j > 0 && this.plans.get(x.u.id)!.legs[j - 1]!.D > 1) break; } return NOBACK; };
+    const a = at(i), f = x.legLength > 0 ? Math.min(1, x.walked / x.legLength) : 0;
+    if (!f) return a;
+    const b = at(i + 1);
+    return { x: a.x + (b.x - a.x) * f, z: a.z + (b.z - a.z) * f };
+  }
+  private readonly held = new Map<string, { x: number; z: number }>();
+
+  /* L-80: between two enemies there is a front. The record of an attack often gives the very point the defender stands on: laid out from it, the
+     two bodies had walked through one another and stood back to back. Who comes later stops short of the enemy who stands there, a
+     musket shot before him, the whole unit at once and straight back along its own front. The records' points and minutes are not moved */
+  private holdFront(stands: readonly { a: ArmyUnit; own: number[]; at: { i: number; b: Block; from: number; to: number }[]; from: number; seat: boolean }[]): void {
+    const groups = new Map<string, { a: ArmyUnit; i: number; from: number; yaw: number; stands: typeof stands[number][] }>();
+    for (const s of stands) {
+      const i = s.at[0]!.i, k = `${s.a.u.id}:${i}`, g = groups.get(k);
+      if (g) g.stands.push(s); else groups.set(k, { a: s.a, i, from: s.from, yaw: this.plans.get(s.a.u.id)!.facing[i]!, stands: [s] });
+    }
+    const done: { side: string; b: Block; from: number; to: number }[] = [];
+    /* the ground of who stands is his: he is placed first, and of the attackers who came first */
+    const comes = (g: { a: ArmyUnit; i: number }): number => Number(this.plans.get(g.a.u.id)!.recs[g.i]!.state === 'attacking');
+    for (const g of [...groups.values()].sort((p, q) => comes(p) - comes(q) || p.from - q.from || p.a.men - q.a.men || this.index.get(p.a)! - this.index.get(q.a)!)) {
+      const s = Math.sin(g.yaw), c = Math.cos(g.yaw), foes = done.filter((e) => e.side !== g.a.u.side), attacks = comes(g) > 0;
+      /* each battalion by the enemy before it, the foremost first; who stands behind it goes back with it */
+      const own = attacks && foes.length ? g.stands.filter((q) => !q.seat).map((q) => { const b = q.at[0]!.b, co = Math.abs(b.c * c + b.s * s), si = Math.abs(b.s * c - b.c * s); return { q, x: c * b.x + s * b.z, z: s * b.x - c * b.z, hx: b.hx * co + b.hz * si, back: 0 }; }).sort((p, q) => q.z - p.z) : [];
+      own.forEach((o, k) => {
+        for (let j = 0; j < k; j++) if (Math.abs(own[j]!.x - o.x) < own[j]!.hx + o.hx) o.back = Math.max(o.back, own[j]!.back);
+        for (let n = 0; n < 12; n++) {
+          let need = 0;
+          for (const { b, from, to } of o.q.at) for (const e of foes) {
+            if (e.from >= to || e.to <= from) continue;
+            /* in the attacker's own frame: how far ahead of his foremost man the enemy's nearest stands */
+            const dx = e.b.x - (b.x - s * o.back), dz = e.b.z - (b.z + c * o.back), x = c * dx + s * dz, ahead = s * dx - c * dz;
+            const co = Math.abs(b.c * c + b.s * s), si = Math.abs(b.s * c - b.c * s), ce = Math.abs(e.b.c * c + e.b.s * s), se = Math.abs(e.b.s * c - e.b.c * s);
+            if (Math.abs(x) > b.hx * co + b.hz * si + e.b.hx * ce + e.b.hz * se + 20) continue;
+            const between = ahead - (b.hz * co + b.hx * si) - (e.b.hz * ce + e.b.hx * se);
+            if (between < SHORT && ahead > -HELD) need = Math.max(need, SHORT - between);
+          }
+          if (need < 1 || o.back + need > HELD) break;
+          o.back += need;
+        }
+      });
+      /* a unit keeps together: nobody stands much farther back, or much farther out, than the middle one of its battalions */
+      const mid = own.map((o) => o.back).sort((p, q) => p - q)[own.length >> 1] ?? 0;
+      for (const o of own) o.back = Math.min(mid + APART, Math.max(mid - APART, o.back));
+      /* and nobody has to run for it, on his way there or on his way on */
+      const plan = this.plans.get(g.a.u.id)!, laidAt = this.laid.get(g.a)!, last = Math.max(g.i, ...own.map((o) => o.q.at.at(-1)!.i));
+      const inTime = (o: typeof own[number], share: number, more = 0): boolean => ([[g.i - 1, g.i, g.i], [last, last + 1, last]] as const).every(([l, to, at]) => {
+        const leg = plan.legs[l], k = o.q.own[0]!, there = laidAt[to === at ? l : to]?.[k], q = laidAt[at]![k]!;
+        /* (the next place of an attack is held back in its turn) */
+        if (!leg || !(leg.D > 1) || !there || (to !== at && plan.recs[to]!.state === 'attacking')) return true;
+        const off = o.back * share + more;
+        const L = Math.hypot(q.x - s * off - there.x, q.z + c * off - there.z);
+        return L <= Math.max(leg.going * (o.q.a.parts[k]!.kind === 'horse' ? 8 : 2), Math.hypot(q.x - there.x, q.z - there.z), leg.D);
+      });
+      let share = 1, more = 0;
+      while (more < HELD && !own.every((o) => inTime(o, 1, more))) more += 25;
+      if (more >= HELD) more = 0;
+      for (const o of own) o.back += more;
+      while (share > 0.05 && !own.every((o) => inTime(o, share))) share -= 0.1;
+      if (share <= 0.05) share = 0;
+      for (const o of own) o.back *= share;
+      if ((mid + more) * share) this.held.set(`${g.a.u.id}:${g.i}`, { x: -s * (mid + more) * share, z: c * (mid + more) * share });
+      for (const { q, back } of own) if (back) for (const w of q.at) {
+        w.b = { ...w.b, x: w.b.x - s * back, z: w.b.z + c * back };
+        const laid = this.laid.get(q.a)![w.i]!;
+        for (const j of q.own) { const o = laid[j]!; laid[j] = { x: o.x - s * back, z: o.z + c * back, yaw: o.yaw }; }
+      }
+
+      for (const q of g.stands) for (const w of q.at) done.push({ side: g.a.u.side, b: w.b, from: w.from, to: Math.min(w.to, (this.plans.get(q.a.u.id)!.recs.at(-1)!.m + STALE_MINUTES) * 60) });
     }
   }
 
@@ -1020,6 +1113,7 @@ export class Army {
    *  the eye (within `reach` metres). */
   update(sec: number, eye: THREE.Vector3, reach = 3200, now = unitsAt(this.b, sec / 60)): Emission[] {
     const g = this.g, here = this.atFrame;
+    this.lastSec = sec;
     here.clear();
     for (const x of now) here.set(x.u.id, x);
     const pts = now.map((x) => ({ x, p: g.toLocal(x.lat, x.lng) }));

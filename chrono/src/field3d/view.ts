@@ -1734,13 +1734,14 @@ export class FieldView {
         if (on || (fits(left, s[0] + r + 6, s[0] - r - 6, tw) && free(box))) labels.push(`<text class="cg-g-thing-name${on ? ' cg-g-on' : ''}" data-k="thing:${esc(p.thing.id)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - r - 6 : s[0] + r + 6).toFixed(1)}" y="${s[1].toFixed(1)}">${esc(name)}</text>`);
       }
     }
-    /* units: a sign on a pole over the spot the record puts them at; the signs are reserved first, so no name covers one */
+    /* units: a sign on a pole over the spot the record puts them at, or, held back by the enemy who stands there (L-80), over their men; the signs are reserved first, so no name covers one */
+    const signAt = (x: UnitAt): { x: number; z: number } => { const q = g.toLocal(x.lat, x.lng), b = this.army?.heldBack(x); return b ? { x: q.x + b.x, z: q.z + b.z } : q; };
     for (const x of this.units) {
-      const q = g.toLocal(x.lat, x.lng), s = project(q.x, g.heightAt(q.x, q.z), q.z);
+      const q = signAt(x), s = project(q.x, g.heightAt(q.x, q.z), q.z);
       if (s) taken.push({ x: s[0] - 12, y: s[1] - (30 + (6 - RANK[x.u.level]) * 3) - 7, w: 24, h: 14 });
     }
     for (const x of this.units) {
-      const q = g.toLocal(x.lat, x.lng), y = g.heightAt(q.x, q.z);
+      const q = signAt(x), y = g.heightAt(q.x, q.z);
       const s = project(q.x, y, q.z);
       if (!s) continue;
       const on = pickedId === x.u.id, behind = hidden(q.x, y, q.z, 'u:' + x.u.id);
