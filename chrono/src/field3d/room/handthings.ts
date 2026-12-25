@@ -17,7 +17,7 @@ export const propOf = (act: Act, holds?: Prop): Prop | undefined => holds ?? USU
 
 /** The thing, by its wrists at rest. In a hand: `p` out of the palm, `a` along the fingers, `z` towards the little finger (the thumb, and so
  *  «up» for a closed hand, is at −z). */
-export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c): HandThing[] {
+export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c, lifted = false): HandThing[] {
   const out: HandThing[] = [], [wx, wy, wz] = wrist;
   const at = (side: 1 | -1, p: number, a: number, z: number): P3 => [side * (wx - p), wy - a, wz + z];
   const put = (on: 'left' | 'right' | 'chest', g: THREE.BufferGeometry, c: P3, color: number, stuff: Stuff = STUFF.plain): void => { out.push({ g: g.translate(c[0], c[1], c[2]), color, on, stuff }); };
@@ -51,6 +51,11 @@ export function handThing(what: Prop, wrist: P3, cloth = 0x7c1f1c): HandThing[] 
     case 'spoon': rod('right', 0.0045, [0.018, 0.06, 0.0], [0.024, 0.19, -0.012], 0x9a6a3a); put('right', new THREE.SphereGeometry(0.021, 10, 6).scale(0.4, 1.2, 0.9), at(1, 0.026, 0.205, -0.014), 0x9a6a3a);
       put('left', turned([[0, 0], [0.04, 0.002], [0.075, 0.032], [0.08, 0.05], [0.076, 0.05], [0.066, 0.03], [0.0, 0.016]], true, -1), at(-1, 0.024, 0.085, -0.004), 0x7a4a28, STUFF.leather); break;
     case 'bread': put('right', new THREE.SphereGeometry(0.05, 10, 8).scale(0.7, 1.05, 0.55), at(1, 0.036, 0.115, -0.005), 0x6a4326); break;
+    /* 2.36: a homespun kerchief drawn together by its corners over the things in it; the hand holds it by the knot, and it hangs: along a hanging arm, below a lifted fist */
+    case 'gift': { const g = new THREE.LatheGeometry([[0.001, -0.074], [0.07, -0.072], [0.104, -0.05], [0.113, -0.012], [0.1, 0.028], [0.07, 0.062], [0.036, 0.088], [0.017, 0.108], [0.014, 0.12], [0.001, 0.126]].map(([x, y]) => new THREE.Vector2(x!, y!)), 36), q = g.getAttribute('position'), WEAVE = 0xb7a47c;
+      for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i), a = Math.atan2(z, x), up = Math.max(0, (y + 0.03) / 0.15), k = 1 + 0.05 * Math.sin(a * 3 + 1) - 0.34 * up * Math.abs(Math.sin(a * 4 + 0.4)); q.setXYZ(i, x * k * 0.84, y + 0.008 * Math.sin(a * 2), z * k * 1.06); }
+      const ends = [0.5, 1.9, 3.4, 5.0].map((a, i) => new THREE.CylinderGeometry(0.003, 0.013, 0.07, 6).rotateZ(-1.15).rotateY(-a).translate(0.033 * Math.cos(a), 0.128 + 0.012 * (i % 2), 0.033 * Math.sin(a)));
+      g.computeVertexNormals(); for (const m of [g, ...ends]) put('right', lifted ? m.rotateX(-H) : m, lifted ? at(1, 0.03, 0.092, 0.118) : at(1, 0.03, 0.212, -0.004), WEAVE, STUFF.linen); break; }
     case 'pen': rod('right', 0.0032, [0.012, 0.03, -0.075], [0.03, 0.162, 0.012], 0xe4dcc8, STUFF.plain, 0.0018); put('left', new THREE.BoxGeometry(0.004, 0.2, 0.15), at(-1, 0.026, 0.1, 0.01), 0xe9e2cf, STUFF.linen); break;
     case 'coins': put('right', new THREE.CylinderGeometry(0.012, 0.012, 0.0025, 12).rotateZ(Math.PI / 2), at(1, 0.018, 0.158, -0.012), 0xb89a4c, STUFF.metal);
       for (const [a, z] of [[0.07, -0.01], [0.09, 0.012], [0.082, -0.018]] as const) put('left', new THREE.CylinderGeometry(0.012, 0.012, 0.0025, 12).rotateZ(Math.PI / 2), at(-1, 0.023, a, z), 0x9c8038, STUFF.metal); break;
