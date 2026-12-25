@@ -934,6 +934,23 @@ if os.path.isdir(V63):
         battles = [x for x in battles if x['id'] != rec['id']] + [rec]
         log.append('v63 %s: %d phases, %d features from %s' % (rec['id'], len(rec['phases']), len(rec['features']), name))
 
+# ───────── v80: a bridge of the field and the hour it was taken up (schema 2.9, BOARD L-74) ─────────
+# data/research/v80/borodino_bridges_1812.json: a bridge read with its hours (BOARD C-18) and, under `feature`, the place it makes on
+# the battle's sheet. The edition is one the library already holds, named by its id.
+_v80 = json.load(open(os.path.join(ROOT, 'data', 'research', 'v80', 'borodino_bridges_1812.json'), encoding='utf-8'))
+for _q in _v80['bridges']:
+    _f = _q.get('feature')
+    if not _f: continue
+    _src = _v80['edition']['id']
+    if _src not in library: raise SystemExit('v80: no edition %s in the library' % _src)
+    _pr = lambda c: {'sourceId': _src, 'citationDetail': cut(c, 300), 'certainty': 'S'}
+    _g = _f['gone']
+    _rec = next(x for x in battles if x['id'] == _f['battle'])
+    _rec['features'].append({'id': _f['id'], 'kind': _f['kind'], 'name': _f['name'], 'placed': cut(_f['placed'], 200), 'provenance': _pr(_f['cite']), 'point': {'lat': _f['point'][0], 'lng': _f['point'][1]},
+                             'evidence': _f['evidence'], 'told': {'text': cut(_f['story'], 320), 'provenance': _pr(_f['story_cite'])},
+                             'gone': {'time': _g['time'], 'timeLabel': cut(_g['time_label'], 120), 'what': cut(_g['what'], 80), 'evidence': _g['evidence'], 'provenance': _pr(_g['cite'])}})
+    log.append('v80 %s: %s, gone from %s' % (_f['battle'], _f['id'], _g['time']))
+
 for ev in chronicle:
     if any(b['id'] == ev['id'] for b in battles): ev['battleId'] = ev['id']
 

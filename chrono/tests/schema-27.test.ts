@@ -21,7 +21,7 @@ const edit = (change: (t: Record<string, unknown>) => void): string => {
 describe('схема 2.7: вещи поля', () => {
   it('картридж 1812 года — схема не ниже 2.7 и проходит проверку', () => {
     /* 2.8 (F-33) только добавила вещи поля «у кого и как»: всё, что ввела 2.7, читается как было */
-    expect(['2.7', '2.8']).toContain(era1812.schemaVersion);
+    expect(['2.7', '2.8', '2.9']).toContain(era1812.schemaVersion);
     expect(checkEra(era).errors).toEqual([]);
     expect(loadEra(era).pkg.fieldThings?.length).toBe(things.length);
   });
@@ -157,6 +157,7 @@ describe('схема 2.7: вещи поля', () => {
   it('прежние картриджи читаются как были: поле необязательно', () => {
     const c = copy() as Record<string, unknown>;
     delete c.fieldThings; c.schemaVersion = '2.6';
+    for (const b of c.battles as { features: { gone?: unknown }[] }[]) for (const f of b.features) delete f.gone;          // a field of 2.9
     expect(checkEra(c).errors).toEqual([]);
   });
 

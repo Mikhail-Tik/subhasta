@@ -47,6 +47,9 @@ export interface Building {
   poly?: { x: number; z: number }[];
   /** a bridge's other end */
   to?: { x: number; z: number };
+  /** a small bridge of logs on piles, the engine's own at a road's crossing: whole, or one part of it — what is left when it is
+      taken up (the piles, the ways up at either bank), or what is taken (the deck, its beams and rails) */
+  logs?: 'whole' | 'left' | 'taken';
   /** what the file says of it, for its card: the evidence label, where it stands and why, its sources (edition, page) */
   evidence?: Evidence; placed?: string; sources?: string[]; note?: string;
   /** what happened there that the card tells (its sources among `sources`) */

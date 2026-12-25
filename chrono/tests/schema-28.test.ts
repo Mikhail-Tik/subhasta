@@ -11,8 +11,9 @@ const copy = (): Record<string, unknown> & { fieldThings: FieldThing[] } => JSON
 const edit = (id: string, change: (t: FieldThing) => void): string => { const c = copy(); change(c.fieldThings.find((t) => t.id === id)!); return checkEra(c).errors.join('\n'); };
 
 describe('схема 2.8: где вещь была на самом деле', () => {
-  it('картридж 1812 года — схема 2.8 и проходит проверку', () => {
-    expect(era1812.schemaVersion).toBe('2.8');
+  it('картридж 1812 года — схема не ниже 2.8 и проходит проверку', () => {
+    /* 2.9 (L-74) только добавила место поля «до какого часа оно есть»: всё, что ввела 2.8, читается как было */
+    expect(['2.8', '2.9']).toContain(era1812.schemaVersion);
     expect(checkEra(era).errors).toEqual([]);
   });
 
@@ -65,6 +66,7 @@ describe('схема 2.8: где вещь была на самом деле', ()
     const c = copy();
     for (const t of c.fieldThings) delete t.kept;
     (c as Record<string, unknown>).schemaVersion = '2.7';
+    for (const b of c.battles as { features: { gone?: unknown }[] }[]) for (const f of b.features) delete f.gone;          // a field of 2.9
     expect(checkEra(c).errors).toEqual([]);
   });
 });

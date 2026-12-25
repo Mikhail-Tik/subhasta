@@ -20,7 +20,7 @@ import { FrameGate, softwareRenderer } from './shared/frameGate';
 import type { Pose } from './sceneshot';
 import * as THREE from 'three';
 import { airAt, type AirNow } from '../core/air';
-import { battleClock, unitsAt, type UnitAt } from '../core/battle';
+import { battleClock, goneLine, standsAt, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
 import { foliageOn, inWinter } from '../core/season';
@@ -279,6 +279,8 @@ export class FieldView {
   private villages: Village[] = [];
   /** what the works drew (walls, towers, houses): a town's film finds its streets and walls' walks in it */
   private worksGeo: THREE.BufferGeometry | null = null;
+  /** the decks of bridges the records take up at an hour (L-74) */
+  private readonly decks: { mesh: THREE.Mesh; until: number }[] = [];
   private heroGeo: THREE.BufferGeometry | null = null;
   /** the sun's shadow map of buildings and trees (field3d/sunshadow.ts): the top tier only */
   private sunShadow: SunShadow | null = null;
@@ -437,6 +439,12 @@ export class FieldView {
     if ((planRaw as { city?: unknown } | null)?.city) g.fitRiver();   // a town's river and its banks, before anything stands on them
     this.ground = g;
     this.owned.push(g);
+    /* both moments of one ground (Paris: 1789 and 1814) read one file: what stood only for a while is kept if it stood on the battle's day */
+    const plan: PlanLayer | null = planRaw ? readPlan(planRaw, g, this.o.battle.date.start) : null;
+    this.plan = plan;
+    /* its brooks, before the army takes its places: nobody stands in them (L-74; army.ts lays its men out as it is built) */
+    const run = s ? courses(g.streams(s)) : [], brooks = plan?.city ? townBrooks(run, plan.city.blocks) : run;
+    g.brooks = new BrookMap(brooks);
     this.shadow = new ShadowMap(g);
     this.owned.push(this.shadow);
 
@@ -471,9 +479,6 @@ export class FieldView {
     /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages */
     const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
     const placed = this.o.battle.features.filter((f) => f.point);
-    /* both moments of one ground (Paris: 1789 and 1814) read one file: what stood only for a while is kept if it stood on the battle's day */
-    const plan: PlanLayer | null = planRaw ? readPlan(planRaw, g, this.o.battle.date.start) : null;
-    this.plan = plan;
     const drift = plan?.blazes.find(q => q.drift[0] || q.drift[1])?.drift;
     if (drift) this.wind = [drift[0], drift[1]];
     if (plan?.blazes.length) { this.blaze = new Blaze(g, plan.blazes); this.scene.add(this.blaze.mesh); this.owned.push(this.blaze); }
@@ -568,7 +573,6 @@ export class FieldView {
       uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!, uShade: u.uShade!, uShadeOn: u.uShadeOn!, uTime: u.uTime!, uFoliage: this.foliage, ...airOfCrowd(u),
     };
     this.light = lightShared;
-    const run = s ? courses(g.streams(s)) : [], brooks = this.plan?.city ? townBrooks(run, this.plan.city.blocks) : run;
     const roads = (this.plan?.roads ?? []).map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }));
     /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme) */
     const roadsNear = (x: number, z: number): number | undefined => {
@@ -584,7 +588,6 @@ export class FieldView {
     this.villages = villages;
     const settled = villages.map((v) => settle(v, (x, z) => g.heightAt(x, z)));
     const ways = [...roads, ...settled.flatMap((q) => q.streets.map((pts) => ({ pts, width: 5 })))];
-    g.brooks = new BrookMap(brooks);
     /* no tree and no grass on a road, in a street, in a house */
     g.lanes = new BrookMap([...ways.map((r) => ({ pts: r.pts, half: r.pts.map(() => r.width / 2) })), ...settled.flatMap((q) => q.shells)]);
     this.trees = new Trees(g, cover, lightShared, 1100);
@@ -627,7 +630,16 @@ export class FieldView {
     if (this.compact) this.cull.push(new VisibleFaces(land.geometry, 64, g));
     {
       /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
-      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null, crossings(brooks, roads)), wm = worksMaterial(lightShared);
+      /* L-74: a crossing the records have as a bridge taken up at an hour (schema 2.9): its deck is a mesh of its own, there till then */
+      const hour = battleClock(this.o.battle), taken = this.o.battle.features.filter((f) => f.kind === 'bridge' && f.gone && f.point).map((f) => ({ ...g.toLocal(f.point!.lat, f.point!.lng), until: hour(f.gone!.time, f.gone!.date) }));
+      const over = crossings(brooks, roads).map((c) => ({ c, until: taken.find((t) => Math.hypot((c.x + c.to.x) / 2 - t.x, (c.z + c.to.z) / 2 - t.z) < 40)?.until }));
+      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null, over.map(({ c, until }) => (until === undefined ? c : { ...c, logs: 'left' as const }))), wm = worksMaterial(lightShared);
+      for (const { c, until } of over) {
+        if (until === undefined) continue;
+        const deck = new THREE.Mesh(buildWorks(g, [], [], null, [{ ...c, logs: 'taken' }]), wm);
+        deck.layers.enable(CASTS);
+        this.scene.add(deck); this.owned.push(deck.geometry); this.decks.push({ mesh: deck, until });
+      }
       this.worksGeo = wg;
       const worksMesh = new THREE.Mesh(wg, wm);
       worksMesh.layers.enable(CASTS);
@@ -1010,6 +1022,7 @@ export class FieldView {
       this.sky.fire(this.tmpV.set(dx / dd, 0, dz / dd), f.k * (0.15 + 0.85 * night) * (0.35 + 0.65 * Math.exp(-Math.max(0, dd - f.r) / 6000)));
     }
     crowd.set(this.batRow, this.battalion());
+    for (const d of this.decks) { const up = this.sec / 60 < d.until; if (d.mesh.visible !== up) { d.mesh.visible = up; this.invalidateShadow(); } }
     // Sample the timeline once. Labels need the same poses, in rank order.
     this.units = unitsAt(this.o.battle, this.sec / 60);
     const smokeNow = this.army!.update(this.sec, this.camera.position, undefined, this.units);
@@ -1327,7 +1340,7 @@ export class FieldView {
         } : null;
         const out: Seen[] = [];
         for (const f of b.features) {
-          if (!f.point || f.kind === 'road' || f.kind === 'river' || f.kind === 'stream') continue;
+          if (!f.point || f.kind === 'road' || f.kind === 'river' || f.kind === 'stream' || !standsAt(b, f, this.minutes)) continue;
           const l = g.toLocal(f.point.lat, f.point.lng);
           if (Math.hypot(l.x - ex, l.z - ez) < 40) continue;
           const lift = f.kind === 'village' || f.kind === 'town' ? 8 : f.kind === 'height' ? 1 : 2.5;
@@ -1908,7 +1921,8 @@ export class FieldView {
     if (!p) { if (!el.hidden) { el.hidden = true; el.dataset.key = ''; this.o.sheet?.(false); } return; }
     if (p.kind === 'near') { this.drawNear(p.id); return; }
     const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
-    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}${this.persons?.at(this.sec / 60).filter((a) => a.who === p.who).map((a) => a.from).join('.') ?? ''}`;
+    const gone = p.kind === 'place' ? goneLine(this.o.battle, p.f, this.minutes) : '', told = p.kind === 'place' ? p.f.told : undefined;
+    const key = p.kind === 'place' ? `p${p.f.id}${gone}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}${this.persons?.at(this.sec / 60).filter((a) => a.who === p.who).map((a) => a.from).join('.') ?? ''}`;
     if (el.dataset.key === key && !el.hidden) return;
     el.dataset.key = key;
     const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
@@ -1932,8 +1946,15 @@ export class FieldView {
       if (au.guns) notes.push(`С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`);
       notes.push(au.dress.length > 1 ? `Форма — образцы родов конницы, названных в записи: ${au.dress.map((d) => `«${d.plate.name}»`).join(', ')}; доли отряда условны.` : au.dress[0]?.own ? `Форма — по плашке этого полка: «${au.dress[0].plate.name}» (${au.dress[0].plate.army}).` : au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.');
     }
-    const provs = [...(prov ? [prov] : []), ...(au?.source ? [au.source.provenance] : [])];
+    if (p.kind === 'place' && p.f.gone) notes.push(`Час (${p.f.gone.time}): ${p.f.gone.timeLabel ?? 'по источнику'}. Достоверность: ${EVIDENCE_RU[p.f.gone.evidence]}.`);
+    const provs = [...(prov ? [prov] : []), ...(au?.source ? [au.source.provenance] : []), ...(told ? [told.provenance] : []), ...(p.kind === 'place' && p.f.gone ? [p.f.gone.provenance] : [])];
     if (provs.length) (el.querySelector('.cg-g-src') as HTMLElement).append(sourceButton(this.o.ix, { about: title, provenance: provs, ...(ev ? { evidence: ev } : {}), ...(notes.length ? { note: notes.join(' ') } : {}) }));
+    /* what happened at the place, and whether it is still there at this hour */
+    for (const text of [told?.text, gone]) if (text) {
+      const line = document.createElement('p');
+      line.className = 'cg-g-men'; line.textContent = text;
+      el.querySelector('.cg-g-src')!.before(line);
+    }
     if (au) {
       /* on the screen: how many men, in a line */
       const men = document.createElement('p');

@@ -130,6 +130,7 @@ describe('the 1812 package', () => {
   it('still reads a cartridge of 2.3 without a look', () => {
     const c = JSON.parse(JSON.stringify(era1812));
     c.schemaVersion = '2.3';
+    for (const b of c.battles) for (const f of b.features) delete f.gone;          // a field of 2.9
     for (const p of c.people) { delete p.figure; delete p.realm; }
     expect(checkEra(c).errors).toEqual([]);
     expect(loadEra(c).people.size).toBe(c.people.length);

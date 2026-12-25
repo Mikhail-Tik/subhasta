@@ -17,7 +17,7 @@ import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { isLandmark } from './landmarks';
 import type { Ground } from './ground';
-import type { Masonry } from './plan1812';
+import type { Building, Masonry } from './plan1812';
 import { church, lot, settle, type Village, well } from './village';
 
 export interface Work {
@@ -46,9 +46,9 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], plan: Masonry | null = null, crossings: { x: number; z: number; to: { x: number; z: number }; w: number }[] = []): THREE.BufferGeometry {
+export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], plan: Masonry | null = null, crossings: { x: number; z: number; to: { x: number; z: number }; w: number; logs?: Building['logs'] }[] = []): THREE.BufferGeometry {
   /* the log bridges of the plan's roads (field3d/brook.ts) stand among its buildings */
-  const masonry: Masonry | null = crossings.length ? { ...(plan ?? { walls: [], towers: [], buildings: [] }), buildings: [...(plan?.buildings ?? []), ...crossings.map((c) => ({ kind: 'bridge' as const, name: '', yaw: 0, l: 0, h: 0, ...c }))] } : plan;
+  const masonry: Masonry | null = crossings.length ? { ...(plan ?? { walls: [], towers: [], buildings: [] }), buildings: [...(plan?.buildings ?? []), ...crossings.map((c) => ({ kind: 'bridge' as const, name: '', yaw: 0, l: 0, h: 0, logs: 'whole' as const, ...c }))] } : plan;
   const m = new Mesh();
   const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
   /* a rampart along a polyline: a trapezoid in section, its outer side to the front, the ditch a dark band before it */
@@ -368,22 +368,32 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         };
         const e0 = shore(b, -1), e1 = shore(b.to, 1), dxx = e1.x - e0.x, dzz = e1.z - e0.z, len = Math.hypot(dxx, dzz), yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
         const top = Math.max(g.heightAt(e0.x, e0.z), g.heightAt(e1.x, e1.z)) + (len < 45 ? 0.7 : 1.5), low = Math.min(g.heightAt(e0.x + dxx / 2, e0.z + dzz / 2), top - 6) - 2;
-        const stone = b.h > 0, thick = len < 45 ? 0.4 : 1.6;
-        boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - thick, top, stone ? WHITE : PLANK, stone ? 3 : 1);
-        for (let i = 1; i < n; i++) { const t = len < 45 ? 0.3 : 2.2, o = len < 45 ? 0.2 : 1.5; boxOn(e0.x + (dxx * i) / n, e0.z + (dzz * i) / n, yaw, -t, t, -b.w / 2 - o, b.w / 2 + o, 0, low, top - thick, stone ? WHITE : LOGS, stone ? 3 : 1); }
+        const stone = b.h > 0, thick = len < 45 ? 0.4 : 1.6, deck = b.logs !== 'left', rest = b.logs !== 'taken';
+        if (deck) boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - thick, top, stone ? WHITE : PLANK, stone ? 3 : 1);
+        if (b.logs) {
+          /* L-74: rows of four piles under a beam, a row to every five metres or so (a scheme). Their heads end in the deck, each at a
+             height of its own: they show when the deck is taken up, and the beams go with it */
+          const rows = Math.max(1, Math.round(len / 5) - 1), mx = e0.x + dxx / 2, mz = e0.z + dzz / 2, half = b.w / 2 - 0.35;
+          for (let i = 1; i <= rows; i++) {
+            const a = -len / 2 + (len * i) / (rows + 1);
+            if (deck) boxOn(mx, mz, yaw, a - 0.15, a + 0.15, -half - 0.4, half + 0.4, 0, top - thick - 0.26, top - thick, LOGS, 1);
+            if (rest) for (let j = 0; j < 4; j++) { const y = -half + (2 * half * j) / 3; boxOn(mx, mz, yaw, a - 0.13, a + 0.13, y - 0.13, y + 0.13, 0, low, top - 0.04 - 0.09 * ((i * 5 + j * 3) % 4), LOGS, 1); }
+          }
+        } else for (let i = 1; i < n; i++) { const t = len < 45 ? 0.3 : 2.2, o = len < 45 ? 0.2 : 1.5; boxOn(e0.x + (dxx * i) / n, e0.z + (dzz * i) / n, yaw, -t, t, -b.w / 2 - o, b.w / 2 + o, 0, low, top - thick, stone ? WHITE : LOGS, stone ? 3 : 1); }
         /* a small one of logs: a rail on posts at either side */
-        if (len < 45 && !stone) for (const s of [-1, 1]) {
+        if (len < 45 && !stone && deck) for (const s of [-1, 1]) {
           const y = s * (b.w / 2 - 0.12), mx = e0.x + dxx / 2, mz = e0.z + dzz / 2, posts = Math.max(3, Math.round(len / 2.6));
           boxOn(mx, mz, yaw, -len / 2, len / 2, y - 0.06, y + 0.06, 0, top + 0.86, top + 1, LOGS, 1);
           for (let i = 0; i <= posts; i++) { const at = -len / 2 + 0.1 + ((len - 0.2) * i) / posts; boxOn(mx, mz, yaw, at - 0.07, at + 0.07, y - 0.07, y + 0.07, 0, top, top + 0.86, LOGS, 1); }
         }
         /* the way up at either end: a filled ramp to the deck, so that no bridge ends in the air (a scheme, as the spans are) */
-        for (const [e, s] of [[e0, -1], [e1, 1]] as const) {
+        if (rest) for (const [e, s] of [[e0, -1], [e1, 1]] as const) {
           const rise = top - g.heightAt(e.x, e.z), run = Math.min(40, Math.max(8, rise * 7)), hw = b.w / 2, rgb = stone ? WHITE : LOGS;
           const Q = (d: number, side: number, y: number): THREE.Vector3 => V(e.x + ux * s * d - uz * side * hw, y, e.z + uz * s * d + ux * side * hw);
           const foot = (side: number): number => g.heightAt(e.x + ux * s * run - uz * side * hw, e.z + uz * s * run + ux * side * hw) - 0.1;
           const a = Q(0, -1, top), c = Q(0, 1, top), p = Q(run, -1, foot(-1)), q = Q(run, 1, foot(1)), a1 = Q(0, -1, low), c1 = Q(0, 1, low);
           m.quad(a, c, q, p, PLANK, 1); m.quad(p, q, c, a, PLANK, 1);
+          if (b.logs) { m.quad(a, a1, c1, c, rgb, 1); m.quad(c, c1, a1, a, rgb, 1); }       // the wall of the bank under the deck's end
           for (const [u, v, w] of [[a, p, a1], [c, q, c1]] as const) { m.tri(u, v, w, rgb, stone ? 3 : 1); m.tri(w, v, u, rgb, stone ? 3 : 1); }
         }
       } else if (b.poly && b.poly.length >= 3) {

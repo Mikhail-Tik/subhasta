@@ -19,7 +19,7 @@
    600 m out, the quick step, the run — and arrives when the record says. Where the records leave less time than the drill
    needs, the formings are dropped first, then the unit goes at the even pace the records ask. */
 import { isoToJdn } from './calendar';
-import type { BattleUnit, TacticalBattle } from '../types/chronoglobe';
+import type { BattleUnit, FieldFeature, TacticalBattle } from '../types/chronoglobe';
 
 export const STALE_MINUTES = 720;
 
@@ -45,6 +45,13 @@ export function battleClock(b: TacticalBattle): (time: string, date?: string) =>
   const day0 = isoToJdn(b.date.start);
   return (time, date) => (date ? isoToJdn(date) - day0 : 0) * 1440 + Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 }
+
+/** Whether a place of the field is there at this minute of its clock (schema 2.9 `gone`: a bridge taken up). */
+export const standsAt = (b: TacticalBattle, f: FieldFeature, minutes: number): boolean => !f.gone || minutes < battleClock(b)(f.gone.time, f.gone.date);
+/** The card's line about it. The hour is the editors' reading of the source (`gone.timeLabel` says how), so it is told as an
+ *  approximate one. */
+export const goneLine = (b: TacticalBattle, f: FieldFeature, minutes: number): string =>
+  !f.gone ? '' : standsAt(b, f, minutes) ? `Стоит примерно до ${f.gone.time}` : `Примерно с ${f.gone.time} — ${f.gone.what}`;
 
 /** What a unit is doing on its way between two records: standing before an attack, forming its columns, marching by the road,
  *  forming the attack column, the quick step, the run, deploying where it arrives, standing after; `even`: the records leave no

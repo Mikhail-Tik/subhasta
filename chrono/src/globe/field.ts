@@ -11,7 +11,7 @@
    battle, the hour and the camera: it keeps no other state. */
 import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
-import { battleClock, unitsAt } from '../core/battle';
+import { battleClock, goneLine, standsAt, unitsAt } from '../core/battle';
 import { llToVec } from '../core/math';
 import { readTactics, type Tactics } from '../core/tactics';
 import type { BattleUnit, FieldFeature, GeoCoordinate, TacticalBattle } from '../types/chronoglobe';
@@ -605,6 +605,7 @@ export class Field {
     if (f.told) parts.push(t('p', 'cg-f-card-story', f.told.text));
     const who = this.holder(f);
     if (who && this.battle) parts.push(t('p', 'cg-f-card-now', `${hhmm(this.minutes)}: город держит ${this.sideName(who.side).toLowerCase()}${who.label ? ` (${who.label})` : ''}`));
+    if (f.gone && this.battle) parts.push(t('p', 'cg-f-card-now', goneLine(this.battle, f, this.minutes)));
     /* the second layer: how the plan put it there, how firm that is, the source of the place and of its story */
     const more = document.createElement('details');
     more.className = 'cg-f-card-more';
@@ -622,6 +623,7 @@ export class Field {
     };
     more.append(cite('Источник места', f.provenance));
     if (f.told) more.append(cite('Источник рассказа', f.told.provenance));
+    if (f.gone) more.append(cite('Источник часа', f.gone.provenance), t('p', 'cg-f-card-text', `Час (${f.gone.time}): ${f.gone.timeLabel ?? 'по источнику'}`));
     if (!f.told) more.open = true;
     parts.push(more);
     c.replaceChildren(...parts);
@@ -775,6 +777,8 @@ export class Field {
       }
       case 'bridge':
         if (!at) return '';
+        /* one that is taken up by this hour (L-74): the same two lines, broken in the middle */
+        if (this.battle && !standsAt(this.battle, f, this.minutes)) return `<path d="${[-3, 3].map((d) => `M${f1(at[0] - 7)} ${f1(at[1] + d)}h4M${f1(at[0] + 3)} ${f1(at[1] + d)}h4`).join('')}" stroke="${INK}" stroke-width="1.4"/>`;
         return `<path d="M${f1(at[0] - 6)} ${f1(at[1] - 3)}h12M${f1(at[0] - 6)} ${f1(at[1] + 3)}h12" stroke="${INK}" stroke-width="1.4"/>`;
       case 'redoubt': case 'fleche': case 'battery': {
         if (!at) return '';

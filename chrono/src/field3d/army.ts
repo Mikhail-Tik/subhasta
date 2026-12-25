@@ -22,7 +22,7 @@ import { BATTALION_INTERVAL, depthOf, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { lapped, strapOf } from './shared/nap';
-import { onDryGround } from './shared/dryground';
+import { asideOfBrooks, onDryGround } from './shared/dryground';
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import { EDGE } from './river';
 import type { Ground } from './ground';
@@ -86,6 +86,8 @@ const SCHEME_SQUADRONS: Record<BattleUnit['level'], number> = { army: 32, corps:
 /* ours: a battalion's volley every 24 s with the enemy within 600 m; a battery's shot every 40 s within 1000 m (the Musée de
    l'Armée's «portée utile … 1 000 m environ»); skirmishers out with the enemy within 1200 m, 150 m ahead, a sixth of a
    first-line battalion, a shot every 35–50 s; a horse turns to a new direction in 20 s */
+/** how near a brook's edge a part may stand, metres (ours) */
+const BROOK = 0.5;
 const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* a horse's whole stride at each gait, m (ours): the walk 1.7, the trot 2.6, the gallop 3.6, the charge 4.6 */
 const HORSE_STRIDE = { walk: 1.7, trot: 2.6, gallop: 3.6, charge: 4.6 } as const;
@@ -441,8 +443,14 @@ export class Army {
       return { x, z, yaw };
     });
     /* nobody stands in the river of a town (shared/dryground.ts); a unit in a work keeps to the work */
-    const river = work ? null : this.g.river; if (!river) return placed;
-    return [...onDryGround((x, z) => this.g.waterAt(x, z) > EDGE * 0.6, r, placed, a.parts.map((q) => ({ front: q.front + 6, deep: q.kind === 'team' ? 14 : 8 })))];
+    if (work) return placed;
+    const river = this.g.river, brooks = this.g.brooks, wet = (x: number, z: number): boolean => this.g.waterAt(x, z) > EDGE * 0.6;
+    const size = a.parts.map((q) => ({ front: q.front + 6, deep: q.kind === 'team' ? 14 : 8 })), dry = river ? onDryGround(wet, r, placed, size) : placed;
+    if (!brooks) return [...dry];
+    /* L-74: nor in a brook of the field — a battery's guns, gunners and teams go aside together */
+    let battery = -1;
+    const group = a.parts.map((q, k) => (q.kind === 'gun' ? (battery = k) : (q.kind === 'crew' || q.kind === 'team') && battery >= 0 ? battery : k));
+    return [...asideOfBrooks((x, z) => brooks.near(x, z) < BROOK || (river !== null && wet(x, z)), dry, size, group)];
   }
 
   /* the formation a part goes in: the column of route on the road, the attack column in the approach and the run */

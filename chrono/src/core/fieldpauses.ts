@@ -29,7 +29,7 @@ function shuffle<T>(list: T[], rnd: () => number): T[] {
   return a;
 }
 const NAMED: FieldFeature['kind'][] = ['redoubt', 'fleche', 'battery', 'village', 'town', 'bridge', 'height'];
-const named = (b: TacticalBattle): FieldFeature[] => b.features.filter((f) => f.point && NAMED.includes(f.kind) && f.provenance.certainty !== 'U');
+const named = (b: TacticalBattle): FieldFeature[] => b.features.filter((f) => f.point && NAMED.includes(f.kind) && f.provenance.certainty !== 'U' && !f.gone);   // what stands only till an hour is no place to look for at any hour
 const firstSentence = (s: string, max = 200): string => { const m = /^.*?(?:(?:\p{Ll}{3}|[\d»)])\.|[!?…])(?=\s+[\p{Lu}«]|\s*$)/u.exec(s); const t = (m ? m[0] : s).trim(); return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t; };
 
 /** «Найди на поле»: up to `max` features of a battle, in an order the seed decides. */

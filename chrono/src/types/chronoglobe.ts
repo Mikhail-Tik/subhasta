@@ -816,6 +816,10 @@ export interface FieldFeature {
   streets?: GeoCoordinate[][];
   /** who holds the place from each recorded hour (`contested`: the source has both sides fighting in it) */
   held?: { time: ClockTime; timeLabel?: string; side: string; provenance: Provenance }[];
+  /** 2.9: the hour from which the place is no longer there — a bridge taken up — with what became of it, in a word, and the source.
+      The field takes it away at that minute and has it again when the clock goes back; what the source does not say of the hour
+      (`timeLabel`) is said */
+  gone?: { time: ClockTime; timeLabel?: string; date?: IsoDate; what: string; evidence: Evidence; provenance: Provenance };
   /** the sheet shows the ground within this many kilometres of the place in a close view beside the plan (a crossing too tight
       to read at the sheet's scale) */
   closeKm?: number;
@@ -870,7 +874,7 @@ export interface ChronicleEvent {
 }
 
 export interface SynchronyCartridge {
-  schemaVersion: '2.0' | '2.1' | '2.2' | '2.3' | '2.4' | '2.5' | '2.6' | '2.7' | '2.8';  // 2.6 — тесак, род источника «энциклопедия» и «страница», стиль даты в шапке главы; 2.5 — выдержки по-испански и по-шведски; 2.4 — облик человека и глава державы (предложение); меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
+  schemaVersion: '2.0' | '2.1' | '2.2' | '2.3' | '2.4' | '2.5' | '2.6' | '2.7' | '2.8' | '2.9';  // 2.9 — час, с которого места нет (`gone`); 2.6 — тесак, род источника «энциклопедия» и «страница», стиль даты в шапке главы; 2.5 — выдержки по-испански и по-шведски; 2.4 — облик человека и глава державы (предложение); меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
                                          // достоверности и воздух сражения, 2.3 — уроки, пожары и архивные листы; ни одна не отнимает прежнего
   eraId: string;
   title: string;
