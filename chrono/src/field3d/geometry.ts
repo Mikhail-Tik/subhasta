@@ -516,7 +516,7 @@ export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail
     if (near) {
       /* the band with the plate, the peak, the comb over the crown and the horsehair along it */
       b.lathe([[brow - 0.004, 0.104, 0.12, z + 0.004], [brow + 0.028, 0.107, 0.122, z + 0.004]], 0, bone, P.metal, hero ? 14 : 9, false, false);
-      visor(b, brow, 0.1, 0.115, z + 0.004, 0.05, 0.028, bone, P.boots, hero);
+      visor(b, brow + 0.012, 0.102, 0.117, z + 0.004, 0.046, 0.014, bone, P.boots, hero);
       const n = hero ? 5 : 4, over = (t: number, r: number): V3 => { const a = -1.0 + 2.75 * t; return [0, brow + 0.03 + Math.cos(a) * r, z + 0.004 + Math.sin(a) * r * 1.04]; };
       for (let i = 0; i < n; i++) {
         const t = i / n, u = (i + 1) / n;
