@@ -151,11 +151,11 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
       vec3 q = vRest - vec3(0., floor(code * .01) * .001, 0.); float x = abs(q.x), shave = mod(code, 10.) / 9.;
       diffuseColor.rgb *= 1. - clNear * sharp * vec3(.2, .3, .3) * clYears(q, floor(mod(code, 100.) * .1) / 9., vCloth.z * 2.4);
       if (shave > 0. && q.y < .004) {
-        float edge = -.042 + .044 * smoothstep(.034, .07, x) - .01 * clBell(x, .03, .012), on = (1. - smoothstep(edge - .012, edge + .003, q.y)) * smoothstep(-.14, -.112, q.y) * (1. - smoothstep(.0, .03, q.z));
+        float edge = -.042 + .044 * smoothstep(.034, .07, x) - .01 * clBell(x, .03, .012), on = (1. - smoothstep(edge - .012, edge + .003, q.y)) * smoothstep(-.126, -.106, q.y) * (1. - smoothstep(.0, .03, q.z));
         on *= smoothstep(.75, 1.35, length(vec2(x / .023, (q.y + .061) / .0085)));
         float dots = mix(.5, clNoise(vRest * 1050.), sharp);
         /* (9: he wears a beard, and what grows before the ear is a short beard, not a shaven cheek) */
-        diffuseColor.rgb *= 1. - clNear * shave * on * (.35 + 1.0 * dots) * (shave > .95 ? vec3(.52, .55, .56) : vec3(.31, .26, .2));
+        diffuseColor.rgb *= 1. - clNear * shave * on * (shave > .95 ? (.62 + .5 * dots) * vec3(.48, .52, .54) : (.35 + dots) * vec3(.31, .26, .2));
       }
     }
   }
