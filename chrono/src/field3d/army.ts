@@ -20,7 +20,8 @@ import { fromPlate, MATERIAL, type Palette } from './common';
 import { type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { BATTALION_INTERVAL, depthOf, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
-import { type Cut, cutOf, type Headgear } from './geometry';
+import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
+import { lapped, strapOf } from './shared/nap';
 import type { Ground } from './ground';
 import { NIGHTS } from './night';
 import { ceilings, countBy, cumulate, type Exposure, fallTimes, type SideLedger } from './losses';
@@ -173,7 +174,7 @@ export class Army {
     let paletteRow = firstRow;
     const rowOf = (p: UniformPlate | null): number => {
       const k = p?.id ?? '-';
-      if (!rows.has(k)) { crowd.palette(paletteRow, p ? dressOf(p.drawing) : { ...MATERIAL }); rows.set(k, paletteRow++); }
+      if (!rows.has(k)) { crowd.palette(paletteRow, p ? { ...dressOf(p.drawing), ...(!p.drawing.epaulettes && strapOf(p) ? { epaulettes: strapOf(p) } : {}) } : { ...MATERIAL }); rows.set(k, paletteRow++); }
       return rows.get(k)!;
     };
     this.clock = (time, date) => (date ? isoToJdn(date) - day0 : 0) * 1440 + Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
@@ -189,7 +190,7 @@ export class Army {
       const plate = this.plateFor(u, plates);
       const head: Headgear = plate ? HEADGEAR[plate.drawing.headgear] ?? 'none' : u.arm === 'militia' || u.arm === 'cossacks' ? 'none' : u.side === 'russia' ? 'kiver' : 'shako';
       const palette = rowOf(plate), crew = plates.find((p) => p.side === u.side && p.arm === 'artillery') ?? null;
-      const cut = cutOf(plate?.drawing);
+      const cut: Cut = { ...cutOf(plate?.drawing), lapped: lapped(plate), straps: !!strapOf(plate) };
       const parts: Part[] = [];
       const a: ArmyUnit = { u, men: 0, source, plate, crew, parts, guns: 0, gunners: 0 };
       if (u.arm === 'artillery') {
@@ -280,7 +281,7 @@ export class Army {
   private battery(a: ArmyUnit, guns: number, ox: number, oz: number, palette: number, head: Headgear, spacing = 18): void {
     const k = a.parts.length;
     const g = this.add({ kind: 'gun', men: guns, files: guns, ranks: 1, fileSpacing: spacing, rankSpacing: 1, columnFiles: 2, headgear: 'none', palette, stride: 1, calibre: 'light' }, a, k);
-    const c = this.add({ kind: 'foot', men: guns * 8, files: guns, ranks: 1, fileSpacing: spacing, rankSpacing: 1, columnFiles: 4, crewPerGun: 8, headgear: head, palette, stride: DRILL.pace }, a, k + 1);
+    const c = this.add({ kind: 'foot', men: guns * 8, files: guns, ranks: 1, fileSpacing: spacing, rankSpacing: 1, columnFiles: 4, crewPerGun: 8, headgear: head, palette, stride: DRILL.pace, cut: { ...PLAIN, lapped: lapped(a.crew), straps: !!strapOf(a.crew) } }, a, k + 1);
     const seed = hash11(g.row * 3.7 + 0.25);
     a.parts.push({ row: g.row, kind: 'gun', ox, oz, men: guns, first: true, seed, front: guns * spacing, spacing, spec: g.spec, weight: 0, falls: [] });
     a.parts.push({ row: c.row, kind: 'crew', ox, oz, men: guns * 8, first: true, seed, front: guns * spacing, spec: c.spec, weight: guns * 8 * 1.2, falls: [] });

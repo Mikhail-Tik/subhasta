@@ -1,0 +1,171 @@
+/* field3d/shared/nap.ts — BOARD L-63: what is seen of a man of the ranks from a few steps. His form (manform.ts) is a smooth skin; here is what
+   lies on it — the folds of the cloth at the elbow, the waist and the knee, its nap, the seam and the buttons of a double-breasted coat, the
+   stitched and whitened belts, the pores and the shaven jaw — drawn in the fragment from the point's place in the figure at rest, near the eye
+   alone: no triangle and no draw call more. The same thought as the cloth of the 1:1 scenes (room/cloth.ts), on the figure of the field, whose
+   joints stand elsewhere. Lengths are metres on a man of 1.70 m. */
+import type { UniformPlate } from '../../types/chronoglobe';
+import { onHead } from './manform';
+
+/** what the vertices of a coat say of it (the figures' `mark`): crossed by two belts; and buttoned over in two rows besides; the latter without belts; a strap of cloth on the shoulder */
+export const COAT = { belted: 5, lapped: 6, plain: 7, strap: 8 } as const;
+/** Up to where, in metres from the eye, the nap is worked out at all. */
+export const NAP = 13;
+/** The buttons of a double-breasted coat: how many in a row and where (a reconstruction: the description of 1802 says «двубортный… съ мѣдными
+ *  пуговицами» and not how many). `x` — the half-distance of the rows at the top and at the waist, `y` — the first and the last. */
+export const ROWS = { n: 6, x: [0.076, 0.047], y: [1.372, 1.032], r: 0.0088 } as const;
+/** The two cross belts at their middle line: over the shoulder, at the hip, half as wide as they are (geometry.ts manTrunk lays them so). */
+export const CROSS = { shoulder: [0.088, 1.42], hip: [0.155, 0.93], half: 0.028 } as const;
+
+const told = (p: UniformPlate, part: string): string => p.parts.filter((x) => x.part === part).map((x) => x.text).join(' ');
+/** Does the plate's own source call the coat double-breasted, or of the infantry's cut, which was so? Where it is silent no buttons are guessed. */
+export const lapped = (p: UniformPlate | null | undefined): boolean => !!p && p.drawing.body === 'coatee' && /двубортн|пехотного покроя/i.test(told(p, 'coat'));
+const CLOTHS: readonly (readonly [RegExp, string])[] = [[/^красн/i, '#b22b2b'], [/^бел/i, '#ece7da'], [/^ж[её]лт/i, '#c9a24a'], [/^голуб/i, '#7d9bb8'], [/^т[её]мно-?зел/i, '#1f3a2b']];
+/** The colour of the shoulder straps where the plate names it for its pattern («…красные погоны»), or null. */
+export function strapOf(p: UniformPlate | null | undefined): string | null {
+  const said = p ? [...told(p, 'shoulder-straps').matchAll(/([а-яё-]+)\s+погоны/gi)].map((m) => CLOTHS.find(([re]) => re.test(m[1]!))?.[1]).filter((c): c is string => !!c) : [];
+  return said[said.length - 1] ?? null;
+}
+
+const f = (x: number): string => (Number.isInteger(x) ? x.toFixed(1) : String(x));
+const eye = onHead(5.5, 19.5, -0.0012).p;
+
+/** The fragment's functions. `B` and `P` are the numbers of the bones and the parts (geometry.ts), handed in so that this file needs none of it. */
+export const napGlsl = (B: Record<'root' | 'torso' | 'head' | 'thighL' | 'shinR' | 'upperArmL' | 'foreArmR' | 'tails' | 'musket' | 'barrel' | 'wheel', number>, P: Record<'coat' | 'collar' | 'cuffs' | 'lapels' | 'trousers' | 'headgear' | 'skin' | 'belts' | 'boots' | 'pack' | 'wood' | 'cloth' | 'hide' | 'epaulettes' | 'sash' | 'cords', number>): string => /* glsl */ `
+/* the point at rest, and its bone (−1: nothing of a man) with ten times ten the coat's mark */
+varying vec4 vNap;
+float npHash(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float npNoise(vec3 p) {
+  vec3 i = floor(p), u = fract(p); u = u * u * (3. - 2. * u);
+  return mix(mix(mix(npHash(i), npHash(i + vec3(1., 0., 0.)), u.x), mix(npHash(i + vec3(0., 1., 0.)), npHash(i + vec3(1., 1., 0.)), u.x), u.y),
+             mix(mix(npHash(i + vec3(0., 0., 1.)), npHash(i + vec3(1., 0., 1.)), u.x), mix(npHash(i + vec3(0., 1., 1.)), npHash(i + vec3(1.)), u.x), u.y), u.z);
+}
+float npBell(float x, float at, float w) { x = (x - at) / w; return exp(-x * x); }
+/* the back of a fold is round, the hollow between two is narrow */
+float npFold(float x) { float s = sin(x); return sqrt(s * s + .03); }
+bool npCloth(int k) { return k == ${P.coat} || k == ${P.collar} || k == ${P.cuffs} || k == ${P.lapels} || k == ${P.trousers} || k == ${P.cloth} || k == ${P.sash} || k == ${P.epaulettes}; }
+/* how far a point of the breast or the back is from the middle line of the nearer cross belt */
+float npBelt(vec3 q) {
+  const vec2 s = vec2(${f(-CROSS.shoulder[0])}, ${f(CROSS.shoulder[1])}), e = vec2(${f(CROSS.hip[0])}, ${f(CROSS.hip[1])});
+  vec2 d = normalize(e - s), a = q.xy - s, b = vec2(-q.x, q.y) - s;
+  return min(abs(a.x * d.y - a.y * d.x), abs(b.x * d.y - b.y * d.x));
+}
+/* the nearest button of the two rows: how far, in its own radii */
+float npButton(vec3 q) {
+  if (q.z > -.02) return 9.;
+  float t = clamp(floor((${f(ROWS.y[0])} - q.y) / ${f((ROWS.y[0] - ROWS.y[1]) / (ROWS.n - 1))} + .5), 0., ${f(ROWS.n - 1)}) / ${f(ROWS.n - 1)};
+  return length(vec2(abs(q.x) - mix(${f(ROWS.x[0])}, ${f(ROWS.x[1])}, t), q.y - mix(${f(ROWS.y[0])}, ${f(ROWS.y[1])}, t))) / ${f(ROWS.r)};
+}
+/* the edge of the breast laid over: a finger outside the wearer's right row */
+float npEdge(vec3 q) { float t = (${f(ROWS.y[0])} - q.y) / ${f(ROWS.y[0] - ROWS.y[1])}; return q.x - mix(${f(ROWS.x[0] + 0.017)}, ${f(ROWS.x[1] + 0.017)}, t); }
+/* the crease from the wing of the nose to the corner of the mouth, deeper on an older man; the mouth itself; a line under the eye */
+float npLines(vec3 q, float old) {
+  float x = abs(q.x), t = clamp((1.566 - q.y) / .036, 0., 1.), front = smoothstep(-.05, -.066, q.z);
+  float cheek = npBell(x, .0185 + .013 * t * (2. - t), .0026) * smoothstep(1.53, 1.543, q.y) * smoothstep(1.57, 1.558, q.y) * (.12 + .5 * old);
+  float mouth = npBell(q.y, 1.5317 + 1.6 * x * x, .0011) * smoothstep(.0265, .02, x);
+  float under = npBell(q.y, ${f(eye[1] - 0.0115)} + 6. * (x - ${f(eye[0])}) * (x - ${f(eye[0])}), .0013) * smoothstep(.016, .009, abs(x - ${f(eye[0])})) * (.25 + .6 * old);
+  return front * max(max(cheek, mouth), under);
+}
+float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
+  float h = 0., g = fig * 41.;
+  if (k == ${P.skin}) {
+    if (fine > 0.) h = .00011 * npNoise(q * 330.) * fine;
+    if (b == ${B.head}) h += .00008 * fine * npNoise(q * 880.) - .0008 * npLines(q, fract(fig * 7.3));
+    return h;
+  }
+  if (npCloth(k)) {
+    float a;
+    if (b >= ${B.upperArmL} && b <= ${B.foreArmR}) {
+      /* a sleeve: gathered at the elbow, most on its inner side, and under the arm */
+      a = .14 + npBell(q.y, 1.12, .075) * (1. - 9. * clamp(q.z, -.05, .05)) + .5 * npBell(q.y, 1.33, .05);
+      h = .0066 * a * npFold(q.y * 58. + 2.1 * sin(q.x * 27. + q.y * 9. + g) + 1.7 * sin(q.z * 31. - q.y * 13. + g * 1.7));
+    } else if (k == ${P.trousers}) {
+      a = .14 + npBell(q.y, .48, .07) + .5 * npBell(q.y, .83, .06);
+      h = .0046 * a * npFold(q.y * 50. + 1.9 * sin(q.x * 26. + q.y * 7. + g) + 2. * sin(q.z * 25. - q.y * 9. + g));
+    } else if (b == ${B.tails}) h = .003 * npFold(q.x * 46. + 1.2 * sin(q.y * 7. + g));
+    else if (b == ${B.torso} && k != ${P.cloth}) {
+      /* the body: drawn in at the waist, pulled aslant from under the arms and from under the belts */
+      float side = abs(q.x);
+      a = .1 + .75 * npBell(q.y, 1.03, .05) + .8 * npBell(q.y, 1.29, .08) * smoothstep(.07, .15, side);
+      h = .0056 * a * npFold(q.y * 46. - side * 40. + 1.8 * sin(q.x * 15. + q.y * 8. + g) + 1.4 * sin(q.z * 21. + g));
+    } else if (k == ${P.cloth}) h = .0022 * npFold(q.x * 60. + 2. * sin(q.y * 40. + g));
+    h *= .3 + 1.1 * smoothstep(.25, .7, npNoise(q * vec3(11., 15., 11.) + g));
+    if (mark > ${f(COAT.belted + 0.5)} && mark < ${f(COAT.plain + 0.5)} && q.z < 0.) {
+      float d = npButton(q);
+      h += .0016 * smoothstep(.0014, -.0004, npEdge(q)) * smoothstep(1.0, 1.02, q.y) + (d < 1. ? .0032 * sqrt(1. - d * d) : -.0007 * smoothstep(2.6, 1., d));
+    }
+    if (fine > 0.) h += .00034 * fine * npNoise(q * vec3(210., 260., 210.) + g);
+  } else if (k == ${P.belts}) {
+    /* buff leather: a stitched edge, the cracks of the whitening */
+    float e = b == ${B.torso} ? npBelt(q) : 1.;
+    h = .0005 * npNoise(q * 70.) - .0007 * npBell(e, ${f(CROSS.half - 0.005)}, .0011) * (.55 + .45 * sin(q.y * 1500.) * fine) + .00016 * fine * npNoise(q * 420.);
+  } else if (k == ${P.headgear}) h = .00034 * fine * npNoise(q * 260. + g) + .0006 * npNoise(q * 28. + g);
+  else if (k == ${P.boots}) h = .0014 * (.2 + npBell(q.y, .13, .05)) * npFold(q.y * 105. + 1.2 * sin(q.x * 40. + g) + 1.3 * sin(q.z * 30.)) * step(q.y, .45) + .0003 * npNoise(q * 90. + g);
+  else if (k == ${P.pack}) h = .0006 * npNoise(q * vec3(300., 90., 300.) + g) + .0012 * npNoise(q * 24. + g);
+  else if (k == ${P.wood}) h = b == ${B.musket} ? .0003 * npNoise(q * vec3(420., 14., 420.)) : .0009 * npNoise(q * vec3(210., 210., 17.));
+  else if (b >= ${B.barrel} && b <= ${B.wheel}) h = .0003 * npNoise(q * 38.) + .0002 * fine * npNoise(q * 300.);
+  else if (k == ${P.cords}) h = .0009 * fine * abs(sin((q.x + q.y) * 520.));
+  else if (k == ${P.hide}) h = .0011 * npNoise(vec3(q.x * 260., q.y * 40., q.z * 260.) + g);
+  return h;
+}
+`;
+
+/** In the fragment's main, after its colour `base` and its normal `n` are known: both are worked over. `brass` comes out as how much of the point is a button. */
+export const napMain = (B: Record<'torso' | 'head' | 'barrel' | 'wheel', number>, P: Record<'skin' | 'belts' | 'boots' | 'trousers' | 'metal' | 'coat' | 'wood', number>): string => /* glsl */ `
+  float brass = 0.;
+  {
+    vec3 q = vNap.xyz, qx = dFdx(q), qy = dFdy(q), wx = dFdx(vW), wy = dFdy(vW);
+    float far = length(vW - uEye), on = vNap.w < -.5 ? 0. : 1. - smoothstep(${f(NAP * 0.6)}, ${f(NAP)}, far);
+    if (on > 0.) {
+      int k = int(vPart + .5); float mark = floor(vNap.w / 100. + .01); int b = int(vNap.w - 100. * mark + .5);
+      float px = max(length(qx), length(qy)), fine = 1. - smoothstep(.0012, .0026, px), fig = fract(vTone * 37.7);
+      float h = npHeight(q, b, k, mark, fig, fine);
+      vec2 dh = (vec2(npHeight(q + qx, b, k, mark, fig, fine), npHeight(q + qy, b, k, mark, fig, fine)) - h) * on * (1. - smoothstep(.007, .02, px));
+      vec3 r1 = cross(wy, n), r2 = cross(n, wx); float det = dot(wx, r1);
+      if (abs(det) > 1e-12) n = normalize(abs(det) * n - sign(det) * (dh.x * r1 + dh.y * r2));
+      float mottle = npNoise(q * 34. + fig * 9.) - .5;
+      if (npCloth(k)) {
+        /* the hollow between two folds gives less light back; the dust of the road on what is near the ground */
+        base *= 1. + on * (.3 * min(0., h / .0036 - .3) * smoothstep(.0002, .0012, h + .0006) + .12 * mottle);
+        if (k == ${P.trousers}) base = mix(base, vec3(.42, .37, .29), on * .34 * smoothstep(.62, .3, q.y + .12 * mottle));
+      }
+      if (mark > ${f(COAT.belted - 0.5)} && mark < ${f(COAT.plain + 0.5)}) {
+        if (mark < ${f(COAT.lapped + 0.5)}) base *= 1. - on * .42 * smoothstep(${f(CROSS.half + 0.016)}, ${f(CROSS.half - 0.002)}, npBelt(q));
+        if (mark > ${f(COAT.belted + 0.5)} && q.z < 0.) {
+          float d = npButton(q), soft = max(px / ${f(ROWS.r)}, .06);
+          base *= 1. - on * (.5 * smoothstep(1.7, 1., d) + .4 * npBell(npEdge(q), .0012, .0016) * smoothstep(1., 1.02, q.y));
+          brass = on * smoothstep(1. + soft, 1. - soft, d);
+          base = mix(base, texelFetch(uPalette, ivec2(${P.metal}, int(vRow + .5)), 0).rgb * vTone, brass);
+        }
+      }
+      if (b >= ${B.barrel} && b <= ${B.wheel}) {
+        /* the gun: oak darker along its grain, iron and bronze handled and weathered, the dust of the road on both */
+        float grain = k == ${P.wood} ? npNoise(q * vec3(90., 90., 8.)) - .5 : npNoise(q * 12.) - .5;
+        base = mix(base * (1. + on * (.42 * grain + .2 * mottle)), vec3(.42, .37, .29), on * (b == ${B.barrel} ? .08 : .3) * smoothstep(.5, .85, npNoise(q * 9. + 3.)));
+      }
+      if (k == ${P.belts}) base *= 1. + on * (.16 * mottle - .1 * smoothstep(.55, .8, npNoise(q * 95. + fig * 5.)) - .2 * npBell(b == ${B.torso} ? npBelt(q) : 1., ${f(CROSS.half - 0.005)}, .0011));
+      if (k == ${P.skin}) {
+        /* skin is never of one tone; the mouth, the creases, the shaven jaw blue with what grows under the skin */
+        base *= 1. + on * (.6 * npNoise(q * 62. + fig * 9.) + .4 * npNoise(q * 210. + fig * 9.) - .5) * vec3(.12, .22, .21);
+        if (b == ${B.head}) {
+          float old = fract(fig * 7.3), x = abs(q.x);
+          base *= 1. - on * vec3(.34, .46, .46) * npLines(q, old);
+          base = mix(base, base * vec3(.93, .66, .62), on * .6 * smoothstep(.0085, .0045, abs(q.y - 1.5317)) * smoothstep(.026, .016, x) * smoothstep(-.06, -.07, q.z));
+          float jaw = smoothstep(1.556, 1.538, q.y - .35 * max(0., x - .035)) * smoothstep(1.47, 1.49, q.y) * smoothstep(.03, 0., q.z) * smoothstep(.7, 1.4, length(vec2(x / .026, (q.y - 1.5317) / .0095)));
+          base *= 1. - on * jaw * (.25 + .75 * fract(fig * 3.1)) * (.35 + mix(.5, npNoise(q * 1050.), fine)) * vec3(.3, .25, .2);
+          base *= 1. - on * .5 * smoothstep(1.3, .6, length(vec2(x - .0085, q.y - 1.5575) / vec2(.0042, .0026))) * smoothstep(-.09, -.1, q.z);
+          /* the socket: darkest under the lid */
+          base *= 1. - on * vec3(.3, .36, .36) * smoothstep(1.9, .9, length(vec2(x - ${f(eye[0])}, q.y - ${f(eye[1] + 0.002)}) / vec2(.0125, .0075))) * smoothstep(-.03, -.05, q.z);
+        }
+      }
+      if (k == ${P.boots} && b == ${B.head}) {
+        /* the eye: the white, the iris, the pupil, the lid's shade over it */
+        vec2 e = vec2(abs(q.x) - ${f(eye[0])}, q.y - ${f(eye[1])});
+        if (length(e / vec2(.014, .008)) < 1. && q.z > ${f(eye[2] - 0.012)}) {
+          float r = length(e - vec2(-.0004, .0004)), aa = max(px, .0002); vec3 iris = fig < .45 ? vec3(.2, .13, .08) : fig < .75 ? vec3(.26, .32, .36) : vec3(.27, .29, .19);
+          vec3 c = mix(vec3(.74, .7, .66), iris, smoothstep(.0046 + aa, .0046 - aa, r)); c = mix(c, vec3(.03), smoothstep(.0021 + aa, .0021 - aa, r));
+          base = mix(base, c * (1. - .55 * smoothstep(.0005, .0045, e.y)), on);
+        }
+      }
+    }
+  }
+`;

@@ -27,6 +27,7 @@
    not name is drawn as an uncoloured engraving, hatched, never guessed. */
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
+import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
 import { extentOf, hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
 import { LIMB_GLSL } from './shared/walk';
@@ -184,7 +185,7 @@ vec4 manOf(float seed, float part, vec2 tint) {
     vec3 c = vec3(0.78, 0.624, 0.51) * mix(vec3(1.05, 1.03, 1.02), vec3(0.87, 0.8, 0.74), sunburnt * sunburnt);
     return vec4(mix(c, vec3(0.62, 0.33, 0.28), tint.y * 0.62), 1.0);
   }
-  if (tint.y > ${(OWN_SASH - 0.5).toFixed(1)}) { float h = hash11(seed * 43.7); return vec4((h < 0.3 ? vec3(0.36, 0.13, 0.1) : h < 0.46 ? vec3(0.17, 0.2, 0.27) : h < 0.68 ? vec3(0.31, 0.24, 0.17) : h < 0.78 ? vec3(0.2, 0.25, 0.18) : vec3(0.52, 0.47, 0.39)) * (0.85 + 0.3 * hash11(seed * 11.9)), 1.0); }
+  if (tint.y > ${(OWN_SASH - 0.5).toFixed(1)} && tint.y < ${(OWN_SASH + 0.5).toFixed(1)}) { float h = hash11(seed * 43.7); return vec4((h < 0.3 ? vec3(0.36, 0.13, 0.1) : h < 0.46 ? vec3(0.17, 0.2, 0.27) : h < 0.68 ? vec3(0.31, 0.24, 0.17) : h < 0.78 ? vec3(0.2, 0.25, 0.18) : vec3(0.52, 0.47, 0.39)) * (0.85 + 0.3 * hash11(seed * 11.9)), 1.0); }
   if (part < ${P.hide - 0.5} || part > ${P.hide + 0.5}) return vec4(0.0);
   float h = hash11(seed * 73.7), t = 0.85 + 0.3 * hash11(seed * 11.9);
   return vec4((h < 0.3 ? vec3(0.13, 0.095, 0.075) : h < 0.62 ? vec3(0.23, 0.155, 0.105) : h < 0.82 ? vec3(0.36, 0.25, 0.16) : h < 0.94 ? vec3(0.52, 0.4, 0.26) : vec3(0.47, 0.45, 0.43)) * t, 1.0);
@@ -424,6 +425,7 @@ varying float vPart;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
+varying vec4 vNap;
 
 void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
 void limbZ(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rz(p - pivot, a) + pivot; n = rz(n, a); }
@@ -620,6 +622,7 @@ void main() {
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = manOf(seed, part, tint);
   vRow = u2.w;
+  vNap = vec4(position, float(b) + (tint.y > 4.5 ? floor(tint.y + 0.5) * 100.0 : 0.0));
   vFlash = flash;
   vTone = 0.9 + 0.2 * hash11(seed * 31.7);
   fadeOf(aSlot, at);
@@ -643,6 +646,7 @@ varying float vPart;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
+varying vec4 vNap;
 void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
@@ -722,6 +726,8 @@ void main() {
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
   vRow = u2.w;
+  /* of the rider the coat, the sleeves and the head: he sits higher than he stands */
+  vNap = b == ${B.torso} || b == ${B.head} || b >= ${B.upperArmL} && b <= ${B.foreArmR} ? vec4(position - vec3(0.0, b == ${B.head} ? 0.785 : 0.76, 0.05), float(b)) : vec4(0.0, 0.0, 0.0, -1.0);
   vFlash = 0.0;
   vTone = 0.85 + 0.3 * hash11(seed * 31.7);
   fadeOf(aSlot, at);
@@ -745,6 +751,7 @@ varying float vPart;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
+varying vec4 vNap;
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
   if (!place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
@@ -776,6 +783,7 @@ void main() {
   /* the barrel is of bronze whatever the unit's buttons are (Nilus; the pieces of the Kremlin and of the Musée de l'Armée) */
   vOwn = b == ${B.barrel} && part > ${P.metal - 0.5} && part < ${P.metal + 0.5} ? vec4(0.62, 0.44, 0.2, 0.75) : vec4(0.0);
   vRow = u2.w;
+  vNap = vec4(position, float(b));
   vFlash = flash;
   vTone = 1.0;
   vFade = 0.0; vFadeMode = 0.0;
@@ -801,6 +809,7 @@ varying float vPart;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
+varying vec4 vNap;
 void main() {
   if (worn < -0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // what the hat hides
   float age = uTime - aBody.w;
@@ -836,6 +845,7 @@ void main() {
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = aWho.w < 0.5 || b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
   vRow = aWho.x;
+  vNap = aWho.w > 0.5 ? vec4(0.0, 0.0, 0.0, -1.0) : vec4(position, float(b) + (tint.y > 4.5 ? floor(tint.y + 0.5) * 100.0 : 0.0));
   vFlash = 0.0;
   vTone = 0.82 + 0.15 * hash11(seed * 31.7);
   vFade = 0.0; vFadeMode = 0.0;
@@ -866,7 +876,7 @@ varying float vFlash;
 varying float vTone;
 varying float vFade;
 varying float vFadeMode;
-/* an ordered dither, 4 × 4 */
+${napGlsl(B, P)}/* an ordered dither, 4 × 4 */
 float bayer4(vec2 p) {
   int x = int(mod(p.x, 4.0)), y = int(mod(p.y, 4.0)), i = x + y * 4;
   float m[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
@@ -885,10 +895,12 @@ void main() {
   /* a colour the source does not name came in as a neutral tone of its material (alpha 128): drawn as it is */
   if (pc.a < 0.25) base = vec3(0.44, 0.42, 0.39);
   if (vOwn.w > 0.5) base = vOwn.rgb;
+  /* the iron of a gun is dark from the forge, a musket's barrel is scoured bright */
+  if (vNap.w > ${B.barrel - 0.5} && vPart > ${P.steel - 0.5} && vPart < ${P.steel + 0.5}) base *= 0.55;
   /* cloth is not new: a little wear and dust from man to man */
   base *= vTone;
   vec3 n = normalize(vN);
-  float sun = max(dot(n, uSun), 0.0);
+${napMain(B, P)}  float sun = max(dot(n, uSun), 0.0);
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
   /* sky light all round, the low sun on one side, a little light back from the ground on the shaded side; a soft dark at the
      feet, where the ground and the man's own body shade him */
@@ -901,11 +913,12 @@ void main() {
   if (near > 0.0) {
     int part = int(vPart + 0.5);
     float h = max(dot(n, normalize(v + uSun)), 0.0), edge = pow(1.0 - max(dot(n, v), 0.0), 4.0);
-    if (vOwn.w < 0.9 && (part == ${P.steel} || part == ${P.metal} || part == ${P.armour} || part == ${P.epaulettes})) {
+    bool worsted = part == ${P.epaulettes} && vNap.w < 100.0;
+    if (brass > 0.01 || vOwn.w < 0.9 && (part == ${P.steel} || part == ${P.metal} || part == ${P.armour} || worsted)) {
       vec3 r = reflect(-v, n);
       vec3 sky = mix(uGround * 0.4, uSky * (0.85 + 0.6 * max(r.y, 0.0)), smoothstep(-0.12, 0.22, r.y));
       vec3 bright = base * (0.25 * amb + 1.15 * sky) * open + light * (pow(h, 60.0) * (0.35 + base) * 1.4 + 0.25 * sun * base);
-      col = mix(col, bright, (part == ${P.epaulettes} ? 0.35 : 0.85) * near);
+      col = mix(col, bright, (worsted ? 0.35 : brass > 0.01 ? 0.85 * brass : part == ${P.steel} && vNap.w > ${B.barrel - 0.5} ? 0.4 : 0.85) * near);   // (a gun's iron is forged, not polished)
     } else {
       bool hide = vOwn.w > 0.5, leather = part == ${P.boots} && !hide;
       col += near * open * (light * (hide ? 0.13 * pow(h, 18.0) : leather ? 0.2 * pow(h, 34.0) : 0.0) + uSky * edge * (hide ? 0.12 : leather ? 0.14 : 0.07));

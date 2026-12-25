@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import type { UniformDrawing } from '../types/chronoglobe';
 import { along, loop, reach, rings, slope, step, type Spot, type V3 as P3 } from './shared/form';
 import { beard, blush, crown, CUFF, face, GAITER, hair, MAN, onHead, PALM, scales, SEAT, shoe, SLEEVE, some, tail, TROUSER, tube, type Ring } from './shared/manform';
+import { COAT } from './shared/nap';
 import { BACK, BODY, CREST, FACE, FORE, FORELEG, FRONT, HEAD, HINDLEG, HOOFS, LEG, NAPE, SPINE, TAIL, WHOLE } from './shared/horseform';
 
 /* bones of a man (the foot soldier, the gunner and the rider share them) */
@@ -396,14 +397,15 @@ export type Detail = 'hero' | 'near' | 'far';
 const D = (d: Detail | 0 | 1): Detail => (d === 0 ? 'near' : d === 1 ? 'far' : d);
 
 /** What a plate says of the cut of a coat (not its colours): lapels, epaulettes, a plume, tails, or a kaftan — skirts to the knee, a sash. Without a plate: a plain coat. */
-export interface Cut { lapels: boolean; epaulettes: boolean; plume: boolean; tails: boolean; kaftan?: boolean }
+/** `lapped`: buttoned over in two rows, `straps`: straps of cloth on the shoulders — both only where the plate's source says so (shared/nap.ts) */
+export interface Cut { lapels: boolean; epaulettes: boolean; plume: boolean; tails: boolean; kaftan?: boolean; lapped?: boolean; straps?: boolean }
 export const PLAIN: Cut = { lapels: false, epaulettes: false, plume: false, tails: true };
 export function cutOf(d: UniformDrawing | null | undefined): Cut {
   if (!d) return PLAIN;
   const named = (c?: string): boolean => !!c && c !== 'unknown';
   return { lapels: d.body === 'lapelled-coat', epaulettes: !!d.epaulettes, plume: named(d.plume), tails: d.body !== 'kolet' && d.body !== 'dolman' && d.body !== 'kaftan', kaftan: d.body === 'kaftan' };
 }
-export const cutKey = (c: Cut): string => `${+c.lapels}${+c.epaulettes}${+c.plume}${+c.tails}${+!!c.kaftan}`;
+export const cutKey = (c: Cut): string => `${+c.lapels}${+c.epaulettes}${+c.plume}${+c.tails}${+!!c.kaftan}${c.lapped || c.straps ? `${+!!c.lapped}${+!!c.straps}` : ''}`;
 
 /** a peak: a leaf round the brow, dropping towards its edge */
 function visor(b: Builder, y: number, rx: number, rz: number, z: number, out: number, drop: number, bone: number, part: number, hero: boolean): void {
@@ -425,7 +427,7 @@ export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail
     const wide = (y: number, k: 1 | 2): number => { let i = 0; while (i < prof.length - 2 && y > prof[i + 1]![0]) i++; const [q, r] = [prof[i]!, prof[i + 1]!]; return q[k] + (r[k] - q[k]) * ((y - q[0]) / (r[0] - q[0])); };
     /* the bands of leather above and below, the peak */
     for (const [y0, y1] of hero ? [[brow - 0.002, brow + 0.014], [brow + h - 0.022, brow + h + 0.003]] : [[brow + h - 0.022, brow + h + 0.003]]) b.lathe([[y0!, wide(y0!, 1) + 0.003, wide(y0!, 2) + 0.003, c], [y1!, wide(y1!, 1) + 0.003, wide(y1!, 2) + 0.003, c]], 0, bone, P.boots, sg, false, false);
-    visor(b, brow + 0.004, 0.099, 0.107, c, 0.056, 0.03, bone, P.boots, hero);
+    visor(b, brow + 0.006, 0.099, 0.107, c, 0.056, 0.018, bone, P.boots, hero);   // (level enough to leave him his eyes)
     /* a point of its side: `a` round from the front to the right */
     const on = (y: number, a: number, off: number): Spot => { const rx = wide(y, 1), rz = wide(y, 2), nx = Math.sin(a) / rx, nz = -Math.cos(a) / rz, n = Math.hypot(nx, nz); return { p: [Math.sin(a) * rx + (nx / n) * off, y, c - Math.cos(a) * rz + (nz / n) * off], n: [nx / n, -0.12, nz / n] }; };
     if (!kiver) {
@@ -582,14 +584,20 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
     if (hero) b.cap([-0.229, 0.22, 0.195], [-0.233, 0.15, 0.213], 0.013, 0.008, B.root, P.metal, 6, 1, [1, 0.6]);
   } else if (opts.belts !== false && !cut.kaftan) {
     /* the cross belts, the cartridge box's from the left shoulder, the bayonet's from the right: each lies on the coat all the way round */
-    b.as('belt', () => b.sheet(sling(MAN, [-0.088, 1.42, 0], [0.155, 0.93, 0], 0.056, hero ? 16 : 10, cut.lapels ? 0.0125 : 0.008), B.torso, P.belts));
-    b.sheet(sling(MAN, [0.088, 1.42, 0], [-0.155, 0.93, 0], 0.056, hero ? 16 : 10, cut.lapels ? 0.0165 : 0.012), B.torso, P.belts);
+    b.as('belt', () => b.sheet(sling(MAN, [-0.088, 1.42, 0], [0.155, 0.93, 0], 0.056, hero ? 17 : 10, cut.lapels ? 0.0125 : 0.0095), B.torso, P.belts));
+    b.sheet(sling(MAN, [0.088, 1.42, 0], [-0.155, 0.93, 0], 0.056, hero ? 17 : 10, cut.lapels ? 0.0175 : 0.0145), B.torso, P.belts);
     const box = onTrunk(MAN, 0.92, 2.5, 0.04).p;
     b.as('belt', () => b.box(0.205, 0.135, 0.062, [box[0], 0.905, box[2]], B.root, P.boots, [1, 1], 0, -0.64));                                                  // the cartridge box
     if (hero) {
       b.as('belt', () => b.box(0.215, 0.092, 0.07, [box[0], 0.94, box[2]], B.root, P.boots, [1, 1], 0, -0.64));                                                  // its flap
       b.as('side', () => b.cap([-0.178, 0.94, 0.035], [-0.196, 0.6, 0.085], 0.014, 0.008, B.root, P.boots, 5, 0, [0.6, 1.2]));                                    // the bayonet's scabbard
     }
+  }
+  if (cut.straps && !cut.epaulettes && !officer) for (const s of [-1, 1] as const) {
+    /* the strap of cloth on the shoulder, from the collar to the sleeve's head, over the belt */
+    const from = b.bone.length, over = [[0.074, 1.477], [0.1, 1.474], [0.128, 1.468], [0.154, 1.46], [0.176, 1.446]] as const;
+    b.sheet(some(over, hero ? null : [0, 2, 4]).map(([x, y], r, l) => [1, 0.86, -0.86, -1].map((k): Spot => ({ p: [x, y - (Math.abs(k) === 1 ? 0.005 : 0), 0.003 - k * (0.021 + 0.004 * (r / (l.length - 1)))], n: [0.12 + 0.3 * (r / (l.length - 1)), 1, -0.25 * k] }))), B.torso, P.epaulettes, { closed: false, side: s });
+    b.marked(from, COAT.strap);
   }
   if (cut.epaulettes || officer) for (const s of [-1, 1]) {
     const part = officer ? P.metal : P.epaulettes;
@@ -708,12 +716,18 @@ export function sword(b: Builder, detail: Detail, bone: number = B.musket): void
   b.cap([0, 0.09, 0], [0, 0.9, 0], 0.006, 0.0025, bone, P.steel, hero ? 6 : 4, 0, [1, 2.4]);                 // the blade
 }
 
+/** says of the coat's own vertices what lies on it (shared/nap.ts) */
+function told(b: Builder, cut: Cut, belts: boolean): void {
+  const mark = cut.lapped ? (belts ? COAT.lapped : COAT.plain) : belts ? COAT.belted : 0;
+  if (mark) for (let i = 0; i < b.part.length; i++) if (b.part[i] === P.coat && b.bone[i] === B.torso) b.mark[i] = mark;
+}
+
 /** An officer on foot: the regiment's coat without the knapsack, the cross belts and the musket; a sash, epaulettes, the sword
  *  in his hand (bone `musket`: the shader carries it), its scabbard at the left hip. */
 export function officer(detail: Detail | 0 | 1, hat: Headgear, opts: { cut?: Cut } = {}): THREE.InstancedBufferGeometry {
   const b = new Builder(), d = D(detail), cut = opts.cut ?? PLAIN;
   manLegs(b, d, cut.kaftan);
-  manTrunk(b, d, cut, { pack: false, officer: true });
+  manTrunk(b, d, cut, { pack: false, officer: true }); told(b, cut, false);
   manArms(b, d);
   manHead(b, d, 0, 0, hat !== 'none');
   headgear(b, hat, 1.695, d, B.head, 0, cut);
@@ -728,7 +742,7 @@ export function infantryman(detail: Detail | 0 | 1, hat: Headgear, opts: { pack?
   const b = new Builder(), d = D(detail);
   const cut = { ...(opts.cut ?? PLAIN), ...(opts.tails === false ? { tails: false } : {}) };
   manLegs(b, d, cut.kaftan);
-  manTrunk(b, d, cut, { pack: opts.pack });
+  manTrunk(b, d, cut, { pack: opts.pack }); told(b, cut, !cut.kaftan);
   manArms(b, d);
   manHead(b, d, 0, 0, hat !== 'none', cut.kaftan);
   b.takes = true;
@@ -877,11 +891,16 @@ function onTrunk(at: readonly [number, number, number, number][], y: number, a: 
 /** A belt over one shoulder to the other hip: the cut of the trunk by a leaning plane, `wide` across, lying on the coat all the way round. */
 export function sling(at: readonly [number, number, number, number][], shoulder: V3 | readonly number[], hip: readonly number[], wide: number, n: number, off = 0.009): Spot[][] {
   const m = (shoulder[1]! - hip[1]!) / (shoulder[0]! - hip[0]!), low = at[0]![0], high = at[at.length - 1]![0], w = (wide / 2) * Math.hypot(1, m);
-  return [w, -w].map((d) => Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * Math.PI * 2, f = (y: number): number => shoulder[1]! + d + m * (onTrunk(at, y, a, 0).p[0] - shoulder[0]!) - y;
+  const lie = (a: number, d: number): Spot => {
+    const f = (y: number): number => shoulder[1]! + d + m * (onTrunk(at, y, a, 0).p[0] - shoulder[0]!) - y;
     let lo = low, hi = high; for (let k = 0; k < 22; k++) { const y = (lo + hi) / 2; if (f(y) > 0) lo = y; else hi = y; }
     return onTrunk(at, (lo + hi) / 2, a, off);
-  }));
+  };
+  /* its points stand by the belt's length, not round the man, and three times as close before as behind: across the breast it climbs half a metre
+     within a third of a turn, where five points cut under the coat's swell; the back is under the knapsack */
+  const N = 96, long = [0]; for (let k = 1, was = lie(0, 0).p; k <= N; k++) { const p = lie((k / N) * Math.PI * 2, 0).p; long.push(long[k - 1]! + Math.hypot(p[0] - was[0], p[1] - was[1], p[2] - was[2]) * (Math.cos((k / N) * Math.PI * 2) > 0 ? 3 : 1)); was = p; }
+  const turn = (i: number): number => { const want = (i / n) * long[N]!; let k = 1; while (k < N && long[k]! < want) k++; return ((k - 1 + (want - long[k - 1]!) / Math.max(1e-9, long[k]! - long[k - 1]!)) / N) * Math.PI * 2; };
+  return [w, -w].map((d) => Array.from({ length: n }, (_, i) => lie(turn(i), d)));
 }
 /** A piece of cloth on the trunk — lapels, a plastron: from the angle −a to a at each height, narrowing as `half` says. */
 export function plastron(at: readonly [number, number, number, number][], y0: number, y1: number, half: (t: number) => number, rows: number, n: number, off = 0.007): Spot[][] {
