@@ -18,6 +18,25 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v313 (25 Dec 2026): ChronoGlobe — taking part, step 5: the viewer's ball meets a man**
+  (board F-40, lane «Свобода действий и общий каркас мест», Claude; code `1f7612db`…`ffac7033`, docs `cdcff2d7`). The author's word of
+  24 Dec: «…стрельнуть из ружья и попасть в человека, и он будет ранен или убит, кровь, раны»; of 25 Dec: only on fields of battle,
+  bloodless in the lesson. The ball goes by its own arc (`field3d/musket.ts`) and the first man of the other side's ranks a step of
+  its way passes through is the man it meets (`field3d/hit.ts`; the places are the army's own rule, as in a figure's card). He falls
+  a step before his line — **in place of** one of the falls his battalion was still to have that day (`Army.strike`: the nearest
+  fall to come is brought forward to this second and this place), so the side's losses for the day do not grow; the ranks close as
+  at any fall. The card says «Попадание в 167 м: пехотинец — 3-й армейский корпус — убит» (or «тяжело ранен», «ранен в ногу, выбыл
+  из строя», «под ним ранена лошадь» — by where the ball strikes; ours, said so under «Источник»), a dark stain spreads under him
+  (one draw call; none in the lesson, where the line says only «выбыл из строя»). With comrades before the muzzle within 30 m the
+  trigger is not pulled («Свои на линии огня…»); the piece's own side is never hit. Moving the clock (the bar, the film) undoes the
+  viewer's hits: the day runs as its records have it (`Army.unstrike`). Men with names are not of the ranks and are never met.
+  Checks: tsc, vitest 3019, pack, walk clean (first screen 1390 KB); browser on Borodino at 08:01: facing the grenadiers — the shot
+  refused; laid on Ney's infantry at 167 m — one ball short, then hits, the bodies and stains seen before the French line, the
+  day's count of falls 33 576 before, during and after; the clock moved — hits and stains gone. **Lane L's file:** `army.ts` got one
+  addition at the end of its class (`strike`, `unstrike`, the kept list of the fallen); no line of theirs was changed. **Not in this
+  step:** the man who falls is «a man of that battalion» — the very figure hit stays and a neighbour is gone (the crowd's shader
+  has no single man; lane L); the wounded does not move and is not carried off (lanes L, H); no sound (lane V: `cg:shot`); in the
+  lesson the things of the field are not shown at all, so no shot is fired there yet.
 - **v312 (25 Dec 2026): ChronoGlobe — L-61, Petersburg stands on its ground again** (codex-opus; code `9d75c356`, docs `30bd530c`). From `7df88e22` (24 Dec) the land's shader of Petersburg 1812 did not compile — two of its pieces declared `lane` — and the town stood on a
   white void. One name changed; a new test (`tests/groundshader.test.ts`) reads the shader with every town's insertions and fails on a name said twice.
 
