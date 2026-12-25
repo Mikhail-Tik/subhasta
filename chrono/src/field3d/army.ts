@@ -18,13 +18,13 @@ import { isoToJdn } from '../core/calendar';
 import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing, UniformPlate } from '../types/chronoglobe';
 import { fromPlate, MATERIAL, type Palette } from './common';
 import { type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
-import { type Deck, lengthOnWay, onWay, Ways } from './crossing';
+import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import { BATTALION_INTERVAL, depthOf, extentOf, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { lapped, strapOf } from './shared/nap';
 import { asideOfBrooks, onDryGround, wetAt } from './shared/dryground';
-import { type Bend, type Block, block as groundBlock, blockOf, goRound, MOST_ASIDE, onBend, standAside, Taking, touch } from './shared/elbowroom';
+import { type Bend, type Block, block as groundBlock, blockOf, FILE, goRound, MOST_ASIDE, onBend, standAside, Taking, touch, turnsOf } from './shared/elbowroom';
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import { EDGE } from './river';
 import type { Ground } from './ground';
@@ -184,8 +184,10 @@ export class Army {
   /** L-76: how far ahead of its battalion each company's chain goes out at every record, m */
   private readonly ahead = new Map<ArmyUnit, number[][]>();
   /** L-76: the ground taken by those who stand, and how each part goes round them on each leg */
-  private readonly standing = new Taking();
+  private standing = new Taking();
   private readonly bends = new Map<ArmyUnit, (Bend | null)[][]>();
+  /** … and the parts that wind their way between the others as a column */
+  private readonly files = new Map<ArmyUnit, Over[][]>();
   /** L-69: the ways of the columns that go over a bridge */
   readonly ways = new Ways();
   private readonly index = new Map<ArmyUnit, number>();
@@ -276,7 +278,14 @@ export class Army {
         for (let j = 0; j < guns; j++) { const key = `${wi}:${a.u.id}:${j}`; if (!this.seats.has(key)) this.seats.set(key, taken[wi]!++); }
       }
     }
-    this.layOut();
+    this.layOut([]);
+    /* nobody stands on the road while a column goes over a bridge by it: the ways are reckoned first, then the places again */
+    const over = this.units.filter((a) => this.plans.get(a.u.id)!.legs.some((l) => l.over));
+    if (over.length) {
+      const roads = over.flatMap((a) => this.roadOf(a));
+      this.ways.lines.length = 0; this.tracks.clear(); this.standing = new Taking();
+      this.layOut(roads);
+    }
     this.wayRound();
     /* the columns that go over a bridge: their ways are the figures' shader's too (L-69) */
     for (const a of this.units) if (this.plans.get(a.u.id)!.legs.some((l) => l.over)) this.track(a);
@@ -391,7 +400,7 @@ export class Army {
   /* L-76: the places of all the parts at all the records. The units take their ground in the order they come to it (at one minute the
      smaller body first: its record says more of where it stood), each battalion with its company of skirmishers, each battery with
      its teams; one whose ground is taken stands aside (shared/elbowroom.ts). A battery in a work stays in it. */
-  private layOut(): void {
+  private layOut(roads: readonly { b: Block; from: number; to: number; own: ArmyUnit }[]): void {
     interface Stand { a: ArmyUnit; own: number[]; recs: number[]; box: [number, number, number, number]; from: number; to: number; seat: boolean; men: number; far: number }
     const stands: Stand[] = [], turned = (from: number, to: number): boolean => Math.abs(wrap(to - from)) > Math.PI / 2 + 1e-6;
     for (const a of this.units) {
@@ -422,9 +431,10 @@ export class Army {
     stands.sort((p, q) => Number(q.seat) - Number(p.seat) || p.from - q.from || p.men - q.men || (p.a === q.a ? p.far - q.far : this.index.get(p.a)! - this.index.get(q.a)!));
     const taking = this.standing, river = this.g.river, brooks = this.g.brooks;
     const wet = (x: number, z: number): boolean => (!!brooks && brooks.near(x, z) < BROOK) || (!!river && this.g.waterAt(x, z) > EDGE * 0.6);
+    for (const r of roads) taking.add(r.b, r.from, r.to, r.own);
     for (const s of stands) {
       const at = this.laid.get(s.a)!, q = at[s.recs[0]!]![s.own[0]!]!, b = blockOf(q, s.box), size = { front: 2 * b.hx, deep: 2 * b.hz };
-      const go = s.seat ? null : standAside(taking, b, s.from, s.to, (dx, dz) => !(river || brooks) || !wetAt(wet, { x: q.x + dx, z: q.z + dz, yaw: q.yaw }, size));
+      const go = s.seat ? null : standAside(taking, b, s.from, s.to, s.a, (dx, dz) => !(river || brooks) || !wetAt(wet, { x: q.x + dx, z: q.z + dz, yaw: q.yaw }, size));
       if (go && (go[0] || go[1])) for (const i of s.recs) for (const k of s.own) { const w = at[i]![k]!; at[i]![k] = { x: w.x + go[0], z: w.z + go[1], yaw: w.yaw }; }
       taking.add(go ? { ...b, x: b.x + go[0], z: b.z + go[1] } : b, s.from, s.to);
     }
@@ -445,6 +455,17 @@ export class Army {
       chains.add(at(best), s.from, s.to);
       for (const i of s.recs) this.ahead.get(s.a)![i]![k] = best;
     }
+  }
+
+  /* the ground of a unit's columns on the road, and from when to when */
+  private roadOf(a: ArmyUnit): { b: Block; from: number; to: number; own: ArmyUnit }[] {
+    const out: { b: Block; from: number; to: number; own: ArmyUnit }[] = [];
+    for (const row of this.track(a).ways) a.parts.forEach((part, k) => {
+      const o = row[k]!.over; if (!o || (part.kind !== 'foot' && part.kind !== 'gun')) return;
+      const l = this.ways.lines[o.way]!, long = lengthOnWay(part.spec, 'march', depthOf('march', part.men, { ...part.spec, crewPerGun: 8 }));
+      for (let s = 10; s < l.length; s += 20) { const q = l.at(s); out.push({ b: groundBlock(q.x, q.z, q.yaw, 3.4, 11), from: o.off + (s - 10) / o.v, to: Math.min(o.came, o.off + (s + long) / o.v), own: a }); }
+    });
+    return out;
   }
 
   /* L-76: how everybody goes from place to place: in the order they set off, straight where the ground is free at that minute, else round
@@ -471,16 +492,39 @@ export class Army {
           const m = block(j, 0, 0), w = groundBlock(m.x, m.z, head, m.r + wide, m.r + 1), t = times[j]!, only = (l: Block[]): Block[] => l.filter((b) => touch(w, b));
           return { still: only(this.standing.near(w, t - dt / 2, t + dt / 2)), go: only(moving.near(w, t - dt / 2, t + dt / 2)) };
         })();
-        const bend = goRound(L, share, (j, v, turn) => {
+        const { way: bend, left } = goRound(L, share, (j, v, turn) => {
           const b = block(j, v, turn), t = times[j]!, on = (o: Block): boolean => touch(b, o, 1);
           if (!v && !near[j]) return (this.standing.free(b, t - dt / 2, t + dt / 2, 1) ? 0 : 2) + (moving.free(b, t - dt / 2, t + dt / 2, 1) ? 0 : 1) + (wet(b) ? 3 : 0);
           const o = at0(j);
           return (o.still.some(on) ? 2 : 0) + (o.go.some(on) ? 1 : 0) + (wet(b) ? 3 : 0);
         });
+        /* no way round for the whole of it: a battery's guns go one behind another, a battalion in its column of route, and wind their way between */
+        if (left && part.kind !== 'horse' && !leg.attack && this.inFile(a, i, leg, own, A, B, moving, left / (n - 1))) return;
         for (const j of own) this.bends.get(a)![i]![j] = bend;
         for (let j = 0; j < n - 1; j++) { const r = bend ? onBend(bend, share[j]!) : null; moving.add(block(j, r?.v ?? 0, r?.turn ?? 0), times[j]! - dt / 2, times[j]! + dt / 2); }
       });
     }
+  }
+
+  /* a column that winds its way from A to B between those who stand and those who go (L-69's column on a road, on a way of its own); false where
+     it would meet no fewer of them so, or has no time to form */
+  private inFile(a: ArmyUnit, i: number, leg: Leg, own: number[], A: { x: number; z: number }, B: { x: number; z: number }, moving: Taking, whole: number): boolean {
+    const part = a.parts[own[0]!]!, gun = part.kind === 'gun', dx = B.x - A.x, dz = B.z - A.z, L = Math.hypot(dx, dz), off = leg.go0 + (gun ? 70 : DRILL.form), v = L / Math.max(1, leg.go1 - off);
+    const company = a.parts[own[1] ?? -1], lines = { ...part.spec, crewPerGun: 8 }, long = lengthOnWay(part.spec, 'march', depthOf('march', part.men, lines)) + (company?.bat ? depthOf('march', company.men, { ...company.spec, crewPerGun: 8 }) + 2 : 0);
+    if (L < 60 || leg.go1 - off < 60 || v > (gun ? DRILL.trot : 1.9)) return false;
+    const n = Math.min(60, Math.ceil(L / 14)), share = Array.from({ length: n }, (_, j) => (j + 0.5) / n), head = Math.atan2(dx, -dz), lag = long / v;
+    const at = (j: number, w: number, turn: number): Block => groundBlock(A.x + share[j]! * dx - (dz / L) * w, A.z + share[j]! * dz + (dx / L) * w, head + turn, gun ? 2 : 3, L / n / 2 + 1);
+    const go = goRound(L, share, (j, w, turn) => {
+      const b = at(j, w, turn), t = off + (share[j]! * L) / v, river = this.g.river;
+      return (this.standing.free(b, t, Math.min(leg.go1, t + lag), 0) ? 0 : 2) + (moving.free(b, t, t + lag, 0) ? 0 : 1) + (river && this.g.waterAt(b.x, b.z) > EDGE * 0.6 ? 3 : 0);
+    }, FILE);
+    if (go.left / n >= whole) return false;
+    const line = new WayLine(turnsOf(go.way, A.x, A.z, dx, dz)), way = this.ways.add(line), rows = this.files.get(a) ?? [], row = (rows[i] ??= []);
+    this.files.set(a, rows);
+    const o: Over = { way, form: leg.go0, off, v: line.length / (leg.go1 - off), came: leg.go1 };
+    for (const j of own) row[j] = o;
+    share.forEach((g, j) => { const r = go.way ? onBend(go.way, g) : null, t = off + (g * L) / v; moving.add(at(j, r?.v ?? 0, r?.turn ?? 0), t, t + lag); });
+    return true;
   }
 
   /* the ground a part covers on the march, in its own frame, its front on the way it goes */
@@ -539,7 +583,7 @@ export class Army {
         const same = still && L < 0.3 && to.form === from.form && Math.abs(wrap(to.yaw - from.yaw)) < 0.02;
         const arrive = same || room < 40 ? 0 : Math.min(room, still ? Math.max(DRILL.form, 60 + (L + part.front) / 1.2) : onFoot ? DRILL.form : turn(yaw, B.yaw));
         const depart = still ? 0 : leg.forms ? (onFoot ? DRILL.form : Math.min(DRILL.form, turn(from.yaw, yaw))) : Math.min(leg.firstLen / 2, onFoot ? 90 : turn(from.yaw, yaw));
-        const o = bridge?.[k], bend = o || still ? null : this.bends.get(a)![i]![k]!;
+        const o = bridge?.[k] ?? this.files.get(a)?.[i]?.[k], bend = o || still ? null : this.bends.get(a)?.[i]?.[k] ?? null;
         const way: Way = o
           ? { x: A.x, z: A.z, dx, dz, L: this.ways.lines[o.way]!.length, head, from, go, to, depart: o.off - o.form, arrive: Math.max(1, Math.min(next - o.came, onFoot ? DRILL.form : 100)), walked: walked[k]!, still, over: o }
           : { x: A.x, z: A.z, dx, dz, L, head, from, go, to: arrive > 0 || still ? to : goes, depart, arrive, walked: walked[k]!, still, ...(bend ? { bend } : {}) };
@@ -677,7 +721,7 @@ export class Army {
       const base = { alive: at.stale ? alive * 0.85 : alive, odometer: 0 };
       const onFoot = part.kind === 'foot' || part.kind === 'crew' || part.kind === 'skirm';
       let pose: UnitPose, engaged = false, lay: number;
-      const now = leg && T.ways[i]![k]!.over ? T.ways[i]![k]! : null, was = !under && k0 >= 0 ? T.ways[k0]![k]! : null;
+      const on = leg ? T.ways[i]![k]! : null, now = on?.over && (under || sec >= on.over.form) ? on : null, was = !under && k0 >= 0 ? T.ways[k0]![k]! : null;
       if (now) { base.odometer = now.walked + part.seed * 0.37; lay = p.facing[i]!; pose = this.onBridge(part, now, at, sec, base); }
       else if (was?.over && sec < was.over.came + was.arrive) { base.odometer = was.walked + part.seed * 0.37; lay = p.facing[k0 + 1]!; pose = this.onBridge(part, was, at, sec, base); }
       else if (under) {

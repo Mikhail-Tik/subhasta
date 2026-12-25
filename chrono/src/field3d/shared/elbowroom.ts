@@ -37,7 +37,7 @@ export class Taking {
   }
   /** the ground of `b` is free from one second to another (what `own` itself takes does not count) */
   free(b: Block, from: number, to: number, gap: number, own: unknown = undefined): boolean {
-    return !this.cover(b, gap, (k) => { const c = this.cells.get(k); if (c) for (const t of c) if (t.from < to && t.to > from && t.own !== own && touch(b, t, gap)) return true; return false; });
+    return !this.cover(b, gap, (k) => { const c = this.cells.get(k); if (c) for (const t of c) if (t.from < to && t.to > from && (t.own === null || t.own !== own) && touch(b, t, gap)) return true; return false; });
   }
   /** what is taken near a block at any second of the time */
   near(b: Block, from: number, to: number, own: unknown = undefined): Block[] {
@@ -58,12 +58,12 @@ const PLACES: readonly (readonly [number, number])[] = (() => {
 /** Clear ground between two bodies side by side, m (ours): a man can pass, and the eye sees two bodies. */
 export const CLEAR = 3;
 /** The least shift that brings a body to free ground: (0, 0) where it stands on it already; null where none is near. */
-export function standAside(taking: Taking, b: Block, from: number, to: number, may: (dx: number, dz: number) => boolean): readonly [number, number] | null {
-  if (taking.free(b, from, to, CLEAR)) return [0, 0];
+export function standAside(taking: Taking, b: Block, from: number, to: number, own: unknown, may: (dx: number, dz: number) => boolean): readonly [number, number] | null {
+  if (taking.free(b, from, to, CLEAR, own)) return [0, 0];
   const { c, s } = b;
   for (const [u, v] of PLACES) {
     const dx = c * u - s * v, dz = s * u + c * v;
-    if (taking.free({ ...b, x: b.x + dx, z: b.z + dz }, from, to, CLEAR) && may(dx, dz)) return [dx, dz];
+    if (taking.free({ ...b, x: b.x + dx, z: b.z + dz }, from, to, CLEAR, own) && may(dx, dz)) return [dx, dz];
   }
   return null;
 }
@@ -94,14 +94,22 @@ export function onBend(q: Bend, g: number): { v: number; turn: number; gone: num
   return { v: q.v[i]! + (q.v[i + 1]! - q.v[i]!) * f, turn: Math.atan(t), gone: q.s[i]! + (q.s[i + 1]! - q.s[i]!) * f, more: Math.sqrt(1 + t * t) };
 }
 const straightStep = (q: Bend): number => q.straight / SHARES;
+/** The way as a line of turns, a point to every `step` metres. */
+export function turnsOf(q: Bend | null, x: number, z: number, dx: number, dz: number, step = 16): { x: number; z: number }[] {
+  const L = Math.hypot(dx, dz), n = q ? Math.max(2, Math.min(90, Math.ceil(L / step))) : 1;
+  return Array.from({ length: n + 1 }, (_, i) => { const v = q ? onBend(q, i / n).v : 0; return { x: x + (dx * i) / n - (dz / L) * v, z: z + (dz * i) / n + (dx / L) * v }; });
+}
+/** (ours) the rows of places tried, how far apart and how far out, m: for a whole body, and for a column that winds between bodies */
+const BODY = [[10, 100], [21, MOST_ASIDE]] as const;
+export const FILE = [[4, 80], [12, 300]] as const;
 /** The way round. `hits(j, v, turn)` says what stands in the way of the body at the moment j of its way (`share[j]` gone), v metres
  *  to the right; null for the straight way, where that is free or no other is freer. */
-export function goRound(straight: number, share: readonly number[], hits: (j: number, v: number, turn: number) => number): Bend | null {
+export function goRound(straight: number, share: readonly number[], hits: (j: number, v: number, turn: number) => number, rows: readonly (readonly [number, number])[] = BODY): { way: Bend | null; left: number } {
   let plain = 0;
   for (let j = 0; j < share.length; j++) plain += hits(j, 0, 0);
-  if (!plain || straight < 60) return null;
+  if (!plain || straight < 60) return { way: null, left: plain };
   let best: Bend | null = null, least = plain;
-  for (const [step, far] of [[10, 100], [21, MOST_ASIDE]] as const) {
+  for (const [step, far] of rows) {
     const K = Math.max(4, Math.min(48, Math.floor((straight * BEAR) / step))), most = Math.max(1, Math.floor(((straight / K) * BEAR) / step + 1e-6)), W = Math.floor(Math.min(far, straight * 0.4) / step), n = 2 * W + 1;
     const at: number[][] = Array.from({ length: K + 1 }, () => []);
     share.forEach((g, j) => at[Math.round(g * K)]!.push(j));
@@ -129,5 +137,5 @@ export function goRound(straight: number, share: readonly number[], hits: (j: nu
     if (sum < least) { least = sum; best = way; }
     if (!least) break;
   }
-  return best;
+  return { way: best, left: least };
 }
