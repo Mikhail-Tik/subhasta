@@ -835,8 +835,19 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   });
   let storyFilm: import('./ui/storyfilm').StoryFilm | null = null;
   /* C-32: a day's story as a film over the screen — from the room's «Пройти по глобусу» or the globe's ribbon «Рассказ дня» */
+  let storyBack: number | null = null;
   function playStory(story: DayStory, from: number): void {
       dock.close();
+      /* the film's own camera is mid-flight on days between two scenes, and the globe's flags fade with its titles: the story
+         holds the film at the last scene that has begun by its day, and gives the clock back as it was when it is left */
+      const before = clock.frame.t;
+      if (clock.frame.titles < 0.99) {
+        const jd = isoToJdn(story.day);
+        let at = -1;
+        ix.beats.forEach((b, i) => { if (Math.floor(b.day) <= jd) at = i; });
+        if (at >= 0) { clock.pause(); clock.scrubTo(ix.beats[at]!.t + 1e-6); dirty = true; }
+      }
+      storyBack = before;
       void import('./ui/storyfilm').then(({ StoryFilm: F }) => {
         storyFilm ??= new F(shell.element, {
           glance: (lat, lng) => { stage.glance(lat, lng); dirty = true; },
@@ -850,7 +861,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
             return pic ? { pic, url: tex + pic.src } : null;
           }),
           enter: (e) => { if (e.kind === 'field') enterField(e.id, e.time, e.minute !== undefined ? { minute: e.minute } : undefined); else location.hash = '#ground-' + e.id; },
-          left: (id) => { shell.stale(); dock.open('sync'); if (id) withRoom((rr) => rr.showStop(id)); },
+          left: (id) => { if (storyBack !== null) { clock.scrubTo(storyBack); storyBack = null; } shell.stale(); dock.open('sync'); if (id) withRoom((rr) => rr.showStop(id)); },
         });
         storyFilm.start(story, from);
         shell.stale(); dirty = true;
