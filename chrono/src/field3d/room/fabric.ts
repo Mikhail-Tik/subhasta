@@ -21,7 +21,7 @@ import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
 import { VIEW_GLSL, VIEW_KIND, viewSeason, type ViewKind, type ViewSeason } from './windowview';
 import { shoresOf, undercut } from './shore';
 import { surfaced } from './water';
-import { apronOf, brimsOf, notePlan, plateauGeometry, straw, SWARD_GLSL, TRODDEN_GLSL } from './land';
+import { apronOf, brimsOf, notePlan, plateauGeometry, straw, SWARD_GLSL, treadsOf, TRODDEN_GLSL } from './land';
 
 /** Colour, roughness and metalness of each material, read as 18th–19th-century surfaces: lime plaster, red brick, larch, iron. */
 export const MATERIALS: Record<Material, { color: number; rough: number; metal: number; grain: number }> = {
@@ -345,7 +345,7 @@ export function partGeometry(part: FabricPart, faces?: Rect[][]): THREE.BufferGe
 /** Materials whose foot is not darkened: they are the ground, or light itself. */
 const UNSHADED: ReadonlySet<Material> = new Set(['snow', 'glass', 'grass', 'earth', 'sand', 'water', 'ice']);
 /** The wash of a tinted part: the tint over the material's own colour (linear), so the surface reads as the tint, its texture kept. */
-function washOf(part: FabricPart): [number, number, number] {
+export function washOf(part: FabricPart): [number, number, number] {
   if (part.tint === undefined) return [1, 1, 1];
   const t = new THREE.Color(part.tint), m = new THREE.Color(MATERIALS[part.material].color);
   /* a light tint over a dark material (a cream tent over the cloth's madder, a pale board) needs a large lift: held at 4 it came out
@@ -495,7 +495,9 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
   const group = new THREE.Group();
   group.name = 'Здание';
   const byMaterial = new Map<Material, THREE.BufferGeometry[]>();
-  const parts = expandArchitecture(separateTops(undercut(fabric.parts, isLand))), hidden = hiddenFaces(parts);
+  /* L-72: earth trodden bare on the turf is laid with the roads (nature.ts), not as a slab */
+  const trodden = new Set(treadsOf(fabric).map((t) => t.part)), solid = trodden.size ? fabric.parts.filter((p) => !trodden.has(p)) : fabric.parts;
+  const parts = expandArchitecture(separateTops(undercut(solid, isLand))), hidden = hiddenFaces(parts);
   parts.forEach((part, i) => {
     const list = byMaterial.get(part.material) ?? [];
     byMaterial.set(part.material, list);
@@ -519,7 +521,7 @@ export function buildFabric(fabric: Fabric, shadows: boolean, view: ViewKind = '
   const apron = apronOf(fabric.parts, proxies.length ? Math.min(...proxies) : undefined, scene?.water);
   /* in the sheet's own wash, or its edge would show as a change of colour */
   if (apron) { const c = apron.geometry.getAttribute('color'), wash = washOf(apron.like); for (let i = 0; i < c.count; i++) c.setXYZ(i, ...wash); }
-  for (const more of [...(apron ? [apron] : []), ...brimsOf(fabric.parts), ...(built?.groups.length ? [] : shoresOf(fabric.parts, { ...scene, water: surfaced(scene?.water ?? [], fabric) }))]) { boxUv(more.geometry, TILE[more.material] ?? 1); byMaterial.get(more.material)!.push(more.geometry); }
+  for (const more of [...(apron ? [apron] : []), ...brimsOf(fabric.parts), ...(built?.groups.length ? [] : shoresOf(solid, { ...scene, water: surfaced(scene?.water ?? [], fabric) }))]) { boxUv(more.geometry, TILE[more.material] ?? 1); byMaterial.get(more.material)!.push(more.geometry); }
   const uniforms = {
     uSky: { value: 1 }, uFire: { value: 0 }, uGilt: { value: 0 }, uSkyTop: { value: new THREE.Color(0x9aa9b4) }, uSkyLow: { value: new THREE.Color(0xc9cdd0) }, uSkyAnti: { value: new THREE.Color(0xc9cdd0) },
     uViewKind: { value: VIEW_KIND[view] }, uSeason: { value: viewSeason(season) }, uClear: { value: season.open ? 1 : 0 }, uViewSun: { value: new THREE.Vector3(0.3, 0.6, 0.4) }, uViewTime: { value: 0 }, uViewCover: { value: weather.cover }, uWet: { value: weather.wet }, uInside: { value: 1 }, uTime: { value: 0 }, uHaze: { value: new THREE.Color(0x9aa9b4) },

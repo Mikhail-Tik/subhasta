@@ -19,7 +19,7 @@ import type { FabricPart, Grove, RoomScene, Tree, Water } from '../../types/sand
 import { buildOpenFires, buildSmoke } from './smoke';
 import { buildClutter, buildRoads } from './streets';
 import { buildThrong, type Ahead } from './throng';
-import { moundAt } from './land';
+import { moundAt, treadsOf } from './land';
 import { bendsOf } from './shore';
 import { buildWater, surfaced } from './water';
 import { GUST_GLSL, rng, seedOf, smooth, windOf } from './wind';
@@ -261,7 +261,7 @@ export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(d
   const bends = bendsOf(data), water = buildWater(surfaced(data.water ?? [], data.fabric), wind, bends);
   const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat, wind }, ((bank, hill) => (p: Placed) => hill(bank(p)))(banked(data.water ?? [], bends), uphill(data.fabric?.parts ?? [])));
   const clutter = buildClutter(data.clutter ?? [], data.halt && data.spaces.find((s) => s.id === data.halt!.space)), throng = buildThrong(data);
-  const roads = buildRoads(data.roads ?? [], weather.wet);
+  const roads = buildRoads(data.roads ?? [], weather.wet, data.fabric ? treadsOf(data.fabric) : [], !!data.fabric?.parts.some((p) => p.material === 'grass'));
   const fires = buildOpenFires(data.clutter ?? [], clutter?.group ?? null);
   const smoke = buildSmoke(data.smoke ?? [], wind);
   const { season, k: turned } = seasonOf(data.date, data.lat);

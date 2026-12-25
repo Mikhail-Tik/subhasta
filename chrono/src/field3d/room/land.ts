@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { dryness } from '../../core/season';
 import type { Fabric, FabricPart, Material, Road, RoomScene, Water } from '../../types/sandbox';
 import { bendsOf, sheet } from './shore';
+import { noise2 } from './wind';
 
 type V3 = [number, number, number];
 
@@ -80,6 +81,48 @@ float tussocks(vec2 p, float px) {
        + (swN(p * .37 + 19.) - .5) * .4 * smoothstep(1.8, .6, px);
 }`;
 
+/** Earth trodden bare on the turf (L-72): the part of the scene's data it stands for, its triangles, how far each corner is from the edge
+ *  (0 at the edge; the turf comes in over the last metre or, on a small patch, over a part of it: streets.ts `vRim`), its shade. */
+export interface Tread { part: FabricPart; pos: number[]; rim: number[]; shade: number[] }
+/** The thin sheets of earth a scene lays on its turf, as they are drawn: not a rug with straight sides, its top flickering through the
+ *  grass it is level with, but a worn place with an uneven outline, spread a finger above the turf with the roads' own earth. Pure (tests/tread.test.ts). */
+export function treadsOf(fabric: Pick<Fabric, 'parts'>): Tread[] {
+  const turfs = fabric.parts.filter((p) => p.kind === 'box' && p.material === 'grass' && !p.turn && Math.min(p.size[0], p.size[2]) >= 8);
+  return fabric.parts.flatMap((part, order): Tread[] => {
+    if (part.kind !== 'box' || part.material !== 'earth' || part.dress || part.size[1] > 0.08 || Math.min(part.size[0], part.size[2]) < 1.2) return [];
+    const a = ((part.turn ?? 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), hu = part.size[0] / 2, hv = part.size[2] / 2, top = part.at[1] + part.size[1], small = Math.min(hu, hv);
+    const world = (u: number, v: number): [number, number] => [part.at[0] + u * c + v * s, part.at[2] - u * s + v * c];
+    const under = turfs.filter((t) => ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).every(([i, j]) => { const [x, z] = world(i * hu, j * hv); return Math.abs(x - t.at[0]) <= t.size[0] / 2 && Math.abs(z - t.at[2]) <= t.size[2] / 2; }))
+      .map((t) => t.at[1] + t.size[1]).filter((y) => top - y > -0.006 && top - y < 0.08);
+    if (!under.length) return [];
+    const turf = Math.max(...under), scale = Math.min(1.7, Math.max(0.3, small * 0.62)), amp = Math.min(0.26 * small, 1.1), round = Math.min(0.6 * small, 2.5), high = Math.max(top, turf + 0.008) + order * 0.00001;
+    /* the outline: the rectangle a little outward, its corners round, its sides wavering */
+    const edge: { u: number; v: number; ou: number; ov: number }[] = [], put = (u: number, v: number, ou: number, ov: number): void => {
+      const [x, z] = world(u, v), out = 0.42 * scale + amp * (1.5 * (noise2(x * 0.31 + 3, z * 0.31) - 0.5) + 0.8 * (noise2(x * 1.05, z * 1.05 + 5) - 0.5));
+      edge.push({ u: u + ou * out, v: v + ov * out, ou, ov });
+    };
+    for (const [ou, ov, tu, tv] of [[0, -1, 1, 0], [1, 0, 0, 1], [0, 1, -1, 0], [-1, 0, 0, -1]] as const) {
+      const half = (tu ? hu : hv) - round, away = ou ? hu : hv;
+      for (let q = -half; q < half;) { const u = ou * away + tu * q, v = ov * away + tv * q, [x, z] = world(u, v); put(u, v, ou, ov); q += Math.min(6, Math.max(0.35, 0.035 * Math.hypot(x, z))); }
+      for (let k = 0; k <= 5; k++) { const t = (k / 6) * (Math.PI / 2), ru = ou * Math.cos(t) + tu * Math.sin(t), rv = ov * Math.cos(t) + tv * Math.sin(t); put(ou * (away - round) + tu * half + ru * round, ov * (away - round) + tv * half + rv * round, ru, rv); }
+    }
+    /* from the edge in to where the earth is whole, and on to the middle line */
+    const lu = Math.max(0, hu - small), lv = Math.max(0, hv - small), rows = edge.map((e) => {
+      const at = [[e.u, e.v, 0], [e.u - e.ou * 0.5 * scale, e.v - e.ov * 0.5 * scale, 0.5], [e.u - e.ou * 1.05 * scale, e.v - e.ov * 1.05 * scale, 1.05], [Math.max(-lu, Math.min(lu, e.u)), Math.max(-lv, Math.min(lv, e.v)), 3]] as const;
+      return at.map(([u, v, rim]) => { const [x, z] = world(u, v); return { p: [x, rim === 0 ? turf + 0.004 : rim === 0.5 ? (turf + 0.004 + high) / 2 : high, z] as V3, rim, shade: 0.9 + 0.16 * noise2(x * 0.4 + 8, z * 0.4) }; });
+    });
+    const out: Tread = { part, pos: [], rim: [], shade: [] };
+    const tri = (...q: (typeof rows)[number]): void => {
+      const [a0, b0, c0] = q as [(typeof rows)[number][number], (typeof rows)[number][number], (typeof rows)[number][number]], area = (b0.p[2] - a0.p[2]) * (c0.p[0] - a0.p[0]) - (b0.p[0] - a0.p[0]) * (c0.p[2] - a0.p[2]);
+      if (Math.abs(area) < 1e-6) return;
+      /* seen from above, whichever way the outline runs */
+      for (const w of area > 0 ? [a0, b0, c0] : [a0, c0, b0]) { out.pos.push(...w.p); out.rim.push(w.rim); out.shade.push(w.shade); }
+    };
+    for (let i = 0; i < rows.length; i++) { const p = rows[i]!, q = rows[(i + 1) % rows.length]!; for (let k = 0; k < 3; k++) { tri(p[k]!, q[k]!, p[k + 1]!); tri(q[k]!, q[k + 1]!, p[k + 1]!); } }
+    return [out];
+  });
+}
+
 /** The plan of a scene's turf: cells `cell` metres wide from (x0, z0); a cell holds the turf's height (NaN: none) and its colour. */
 export interface Plan { x0: number; z0: number; cell: number; nx: number; nz: number; top: Float32Array; tint: Float32Array; turf: number }
 
@@ -131,6 +174,8 @@ export function planOf(data: RoomScene, geometries: ReadonlyMap<Material, THREE.
     if (f !== geometry) f.dispose();
   }
   if (g !== turf) g.dispose();
+  /* no tuft on trodden earth, but at its worn edge */
+  for (const t of treadsOf(data.fabric)) for (let i = 0; i < t.pos.length; i += 9) if (t.rim[i / 3]! + t.rim[i / 3 + 1]! + t.rim[i / 3 + 2]! > 1.2) eachCell(t.pos, i, plan, (c, y) => { if (Math.abs(y - plan.top[c]!) < 0.1) plan.top[c] = NaN; });
   const spots = [...data.items.map((i) => [i.at[0], i.at[2]] as const), ...(data.clutter ?? []).flatMap((s) => s.at.map((a) => [a[0], a[1]] as const))];
   const bends = bendsOf(data);
   for (let j = 0; j < nz; j++) for (let k = 0; k < nx; k++) {

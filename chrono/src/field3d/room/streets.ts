@@ -11,10 +11,10 @@ import { horseGeometry, horseMaterial } from './horse';
 import type { Clutter, Goods, Material, Road, RoomSpace, Scatter, StallRoof, TentCut } from '../../types/sandbox';
 import { Kit } from './props';
 import { hearth } from './hearth';
-import { MATERIALS, boxUv } from './fabric';
+import { MATERIALS, boxUv, washOf } from './fabric';
 import { TILE, RELIEF } from './textures';
 import { requestSurface, texturesOf } from './surfaces';
-import { TRODDEN_GLSL } from './land';
+import { TRODDEN_GLSL, type Tread } from './land';
 import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
 import type { OutdoorLight } from './nature';
 import { bunkGeometry, gasJetGeometry, inHall, loomGeometry, loomMaterial, peatGeometry, wallLampGeometry } from './mill';
@@ -787,9 +787,9 @@ export interface BuiltRoads {
 
 /** All the roads in one draw: one geometry of ribbons, kerb stones and the planks of timber roadways, each vertex naming its
  *  surface (a slot); the fragment shader samples that slot's painted albedo and normal map (a plain colour until it arrives). */
-export function buildRoads(roads: Road[], wet = 0): BuiltRoads | null {
+export function buildRoads(roads: Road[], wet = 0, treads: readonly Tread[] = [], turf = false): BuiltRoads | null {
   const usable = roads.filter((r) => r.line.length >= 2 && r.width > 0);
-  if (!usable.length) return null;
+  if (!usable.length && !treads.length) return null;
   const slots: Material[] = [];
   const slot = (m: Material) => { let i = slots.indexOf(m); if (i < 0) { i = slots.length; slots.push(m); } return i; };
   const parts: THREE.BufferGeometry[] = [];
@@ -802,6 +802,16 @@ export function buildRoads(roads: Road[], wet = 0): BuiltRoads | null {
     if (shade !== undefined) g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n * 3).fill(shade), 3));
     parts.push(g);
   };
+  /* L-72: earth trodden bare on the turf (land.ts treadsOf), under whatever road goes over it */
+  for (const t of treads) {
+    const g = new THREE.BufferGeometry(), wash = washOf(t.part), tile = TILE.earth ?? 2, n = t.rim.length;
+    g.setAttribute('position', new THREE.Float32BufferAttribute(t.pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(Array.from({ length: n * 2 }, (_, i) => t.pos[(i >> 1) * 3 + (i % 2) * 2]! / tile), 2));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(t.shade.flatMap((s) => wash.map((w) => w * s)), 3));
+    g.computeVertexNormals();
+    /* past 20: worn thin at its edge, not cut as a road's side is */
+    tag(g, slot('earth'), undefined, t.rim.map((r) => 20 + r));
+  }
   for (const road of usable) {
     const kind = ROAD_SURFACE[road.surface], frames = roadFrames(road.line), y0 = road.y ?? 0;
     if (road.surface === 'timber') {
@@ -847,7 +857,7 @@ export function buildRoads(roads: Road[], wet = 0): BuiltRoads | null {
   /* the painted maps of each slot, a plain colour until they arrive */
   const plain = slots.map((m) => new THREE.Color(MATERIALS[m].color));
   const rough = slots.map((m) => MATERIALS[m].rough);
-  const uniforms: Record<string, { value: unknown }> = { uWet: { value: wet }, uTime: { value: 0 }, uSkyLow: { value: new THREE.Color(0xc9cdd0) } };
+  const uniforms: Record<string, { value: unknown }> = { uWet: { value: wet }, uTime: { value: 0 }, uSkyLow: { value: new THREE.Color(0xc9cdd0) }, uTurf: { value: turf ? 1 : 0 } };
   slots.forEach((m, i) => {
     uniforms['uAlb' + i] = { value: null }; uniforms['uNor' + i] = { value: null };
     uniforms['uPainted' + i] = { value: 0 }; uniforms['uPlain' + i] = { value: plain[i] }; uniforms['uRough' + i] = { value: rough[i] };
@@ -863,17 +873,25 @@ export function buildRoads(roads: Road[], wet = 0): BuiltRoads | null {
       .replace('#include <common>', '#include <common>\nattribute float surf, rim; attribute vec2 ruv; varying float vSurf, vRim; varying vec2 vRuv; varying vec3 vRoadP;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSurf = surf; vRim = rim; vRuv = ruv; vRoadP = (modelMatrix * vec4(transformed, 1.)).xyz;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying float vSurf, vRim; varying vec2 vRuv; varying vec3 vRoadP;\n${decl}\n${dirt < 0 ? '' : TRODDEN_GLSL}
-        vec4 roadAlb(vec2 uv){ vec4 c = vec4(1.);
-          ${pick((i) => `c = uPainted${i} > .5 ? texture2D(uAlb${i}, uv) : vec4(uPlain${i}, uRough${i} / 1.15);`)}
+      .replace('#include <common>', `#include <common>\nvarying float vSurf, vRim; varying vec2 vRuv; varying vec3 vRoadP;\n${decl}\n${dirt < 0 ? '' : TRODDEN_GLSL + '\nuniform float uTurf;'}
+        vec4 roadAlb(vec2 uv, float bias){ vec4 c = vec4(1.);
+          ${pick((i) => `c = uPainted${i} > .5 ? texture2D(uAlb${i}, uv, bias) : vec4(uPlain${i}, uRough${i} / 1.15);`)}
           return c; }
         vec3 roadNor(vec2 uv, out float relief){ vec3 n = vec3(.5, .5, 1.); relief = 0.;
           ${pick((i) => `if (uPainted${i} > .5) { n = texture2D(uNor${i}, uv).xyz; relief = uRelief${i}; }`)}
           return n; }`)
-      .replace('#include <map_fragment>', (dirt < 0 ? '' : `/* a dirt road has no kerb: the verge comes over its edge by places */
-if (vRim < 1.) { float eye = length(vRoadP - cameraPosition), fine = smoothstep(60., 15., eye);
-  if (vRim < .75 * swN(vRoadP.xz * .55 + 3.) * mix(.6, swN(vRoadP.xz * 2.3 + 9.) + .35 * swN(vRoadP.xz * 11.), fine) + .03) discard; }
-`) + 'vec4 rAlb = roadAlb(vRuv);\ndiffuseColor.rgb *= rAlb.rgb;' + (dirt < 0 ? '' : `\nif (abs(vSurf - ${dirt}.) < .5) { vec4 trod = trodden(diffuseColor.rgb, vRoadP.xz, length(vRoadP - cameraPosition), 0.); diffuseColor.rgb = trod.rgb; rAlb.a *= 1. - .3 * trod.w; }`))
+      .replace('#include <map_fragment>', (dirt < 0 ? '' : `/* a dirt road has no kerb: the verge comes over its edge by places. L-72: there, and at the edge of a trodden place (rim past 20), the
+   turf thins out: tufts and crumbs of it first, then bare earth, straw-coloured between them */
+float worn = 0.; bool tread = vRim > 19.; float rim = tread ? vRim - 20. : vRim;
+if (rim < 1.5) { float eye = length(vRoadP - cameraPosition), fine = smoothstep(32., 7., eye);
+  float ragged = .42 * swN(vRoadP.xz * .55 + 3.) + .3 * swN(vRoadP.xz * 2.3 + 9.) + .28 * mix(.5, .5 * swN(vRoadP.xz * 9.) + .5 * swN(vRoadP.xz * 27.), fine), eaten = tread ? min(1.03, 1.7 * ragged - .3) : max(.03, 1.2 * ragged - .24);
+  if (rim < eaten) discard;
+  worn = uTurf * (1. - smoothstep(0., .55, rim - eaten)); }
+`) + 'vec4 rAlb = roadAlb(vRuv, 0.);' + (dirt < 0 ? '' : `
+if (abs(vSurf - ${dirt}.) < .5) {
+  /* no tile shows from the air: a second, larger reading of the same earth, its fine grain fading with distance, broad paler and darker places */
+  float far = .85 * smoothstep(10., 110., length(vRoadP - cameraPosition)), broad = .55 * swN(vRoadP.xz * .017) + .3 * swN(vRoadP.xz * .052 + 7.3) + .15 * swN(vRoadP.xz * .19 + 3.1);
+  rAlb.rgb = mix(mix(rAlb.rgb, roadAlb(vRuv * .29 + vec2(.43, .17), 0.).rgb, .4), roadAlb(vRuv, 14.).rgb, far) * (.82 + .34 * broad); }`) + '\ndiffuseColor.rgb *= rAlb.rgb;' + (dirt < 0 ? '' : `\nif (abs(vSurf - ${dirt}.) < .5) { vec4 trod = trodden(diffuseColor.rgb, vRoadP.xz, length(vRoadP - cameraPosition), tread ? 1. : 0.); diffuseColor.rgb = mix(trod.rgb, trod.rgb * vec3(1.12, 1.24, .8), .75 * worn); rAlb.a *= 1. - .3 * trod.w; }`))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = rAlb.a * 1.15;')
       .replace('#include <normal_fragment_maps>', /* glsl */ `#include <normal_fragment_maps>
         {
