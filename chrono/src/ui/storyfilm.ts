@@ -140,7 +140,7 @@ export class StoryFilm {
       });
     }
     const more = el('details', 'cg-sf-more');
-    more.append(el('summary', '', 'Слова источника'), el('p', '', stop.words), el('p', 'cg-sf-page', stop.page));
+    more.append(el('summary', '', stop.note ? 'Подробнее и слова источника' : 'Слова источника'), ...(stop.note ? [el('p', 'cg-sf-note', stop.note)] : []), el('p', '', stop.words), el('p', 'cg-sf-page', stop.page));
     body.push(more);
     const bar = el('nav', 'cg-sf-bar');
     const prev = el('button', 'cg-sf-prev', '‹ Назад'); prev.type = 'button'; prev.disabled = i === 0;

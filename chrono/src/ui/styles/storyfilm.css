@@ -49,3 +49,4 @@
    story's own: they stay where they are and answer a touch, quieter */
 .cg-story-film .cg-pin:not(.cg-pin-story):not(.cg-pin-path).cg-pin-on{opacity:.42!important}
 .cg-story-film .cg-pin:not(.cg-pin-story):not(.cg-pin-path).cg-pin-on:hover{opacity:1!important}
+.cg-sf-note{margin:.2rem 0 .5rem;font:400 max(.9rem,13px)/1.45 var(--sans);color:rgba(242,236,225,.82)}

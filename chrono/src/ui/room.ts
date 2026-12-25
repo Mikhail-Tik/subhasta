@@ -495,7 +495,7 @@ export class Room {
         line.append(document.createTextNode(`${src.author}. ${src.title}. ${stop.page}`), this.mark(stop.certainty));
         const a = el('a', 'cg-a cg-r-out', 'Где прочитано'); a.href = src.url; a.target = '_blank'; a.rel = 'noopener'; line.append(a);
       }
-      more.append(el('summary', '', 'Подробнее'), el('p', 'cg-r-text', stop.words), line);
+      more.append(el('summary', '', 'Подробнее'), ...(stop.note ? [el('p', 'cg-r-text', stop.note)] : []), el('p', 'cg-r-text', stop.words), line);
       li.append(go, more);
       list.push(li);
       return li;

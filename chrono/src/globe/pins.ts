@@ -28,6 +28,8 @@ export class Pins {
   private readonly groups = new Map<string, Group>();
   /** the group whose list is open, by its key */
   private open = '';
+  /** the pin the room or the story stands at: it is placed first, so that no other name hides it (C-32) */
+  private active: string | null = null;
 
   constructor(private readonly root: HTMLElement, private readonly pick: (regionId: string) => void, private readonly redraw: () => void = () => {}) {}
 
@@ -56,6 +58,7 @@ export class Pins {
       this.root.append(...this.pins.map((p) => p.el));
       for (const pin of this.pins) { const r = pin.el.getBoundingClientRect(); pin.w = r.width; pin.h = r.height; }
     }
+    this.active = active;
     for (const pin of this.pins) pin.el.classList.toggle('cg-pin-active', pin.spec.id === active);
   }
 
@@ -68,7 +71,7 @@ export class Pins {
     const year = scenePlace.year;
     const far = (p: Pin): boolean => p.spec.kind === 'time' && Number.isFinite(year) && Math.abs(Number.parseInt(p.spec.badge ?? '', 10) - year) > 5;
     /* a door of the film's own years first (it is the way into the scene's place at 1:1), then the regions, then the far doors */
-    const rank = (p: Pin): number => (p.spec.kind !== 'time' ? 1 : far(p) ? 2 : 0);
+    const rank = (p: Pin): number => (p.spec.id === this.active ? -1 : p.spec.kind !== 'time' ? 1 : far(p) ? 2 : 0);
     const order = [...this.pins].sort((a, b) => rank(a) - rank(b));
     /* A-32: where on the screen each door's point is; doors whose points stand close gather (three or more) */
     const at = new Map<Pin, [number, number]>();
@@ -153,8 +156,11 @@ export class Pins {
         const box: Box = { x: cx - half, y: y - pin.h - 14, w: pin.w, h: pin.h + 6 };
         const hits = (k: Box): boolean => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y;
         let lift = 0;
-        const most = quiet ? 0 : 2;
-        const blocked = (): boolean => taken.some(hits) || (!!here && hits(here));
+        /* the active pin (the room's region, the story's picture on the screen) may climb higher and stand over the scene's own
+           name: it is the one the viewer was sent to (C-32) */
+        const lead = pin.spec.id === this.active;
+        const most = lead ? 4 : quiet ? 0 : 2;
+        const blocked = (): boolean => taken.some(hits) || (!lead && !!here && hits(here));
         while (lift < most && blocked()) { lift++; box.y -= pin.h + 5; }
         if (blocked() || keep.some(hits)) show = false;
         else {
