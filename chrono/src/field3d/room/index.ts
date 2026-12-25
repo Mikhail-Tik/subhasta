@@ -829,7 +829,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
     shafts.tick(seconds);
     sky.follow(camera);
-    const drawn = new Set(spaceOf(state.space).kind === 'interior' ? spaceOf(state.space).sees ?? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id));
+    const drawn = new Set([...(spaceOf(state.space).sees ?? []), ...(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id))]);
     /* where the viewer stands, for those who may notice: on foot only — in flight, on the way in and with a thing before the eye
        no one is looked at */
     if (heed) {
