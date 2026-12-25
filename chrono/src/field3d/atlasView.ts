@@ -38,19 +38,25 @@ export class FieldView extends BaseView {
     cityVisits.set(manifest,this.visit);
   }
 
-  override async load() {
-    await super.load();
+  /* D-64: the capital's houses and the streets' life are built before the field warms its programs (FieldView.load), so their
+     shaders are made and linked with the rest and not on the first frame of a walk (some 80 ms on Moscow's ground) */
+  protected override furnish() {
     if (this.retired) return;
     const { scene, relief, shared } = this.world;
     if (!relief) return;
-    const { battle: { id }, study, eye } = this.options;
+    const { battle: { id }, study } = this.options;
     const light = shared ?? undefined;
     if (['moscow','petersburg','senate-1825','smolensk'].includes(id)) {
       this.decor = buildCapitals(scene,relief,id,this.visit.masonry,this.visit.manors,light,this.visit.blazes ?? []);
     }
     this.streets = buildRoutine(scene,relief,study && id === 'moscow' ? 'comparison' : id,light,this.visit.blazes ?? []);
+  }
+
+  override async load() {
+    await super.load();
+    if (this.retired || !this.world.relief) return;
     this.season();
-    if (eye) this.returnToStreet();
+    if (this.options.eye) this.returnToStreet();
   }
 
   /** The land follows the date: under snow, the river under ice and the trees bare on the days when snow lies there; as it was
