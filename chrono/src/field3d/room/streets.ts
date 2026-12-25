@@ -253,9 +253,21 @@ export const CLUTTER: Record<Thing, () => THREE.BufferGeometry> = {
     return k.done();
   },
   sack() {
+    /* B-69: a sack of coarse linen as it stands of its own weight: slumped to one side, oval where it sits, the cloth in long creases
+       from the tie down and gathered at the neck under the rope, the ends of the gathering standing up above it */
     const k = new Kit();
-    k.lathe([[0, 0], [0.26, 0.01], [0.33, 0.16], [0.32, 0.4], [0.23, 0.56], [0.08, 0.64], [0.1, 0.7], [0.05, 0.75], [0, 0.75]], 0xb39a72, [0, 0, 0], 0, 10);
-    k.ring(0.085, 0.012, ROPE, [0, 0.645, 0], [H, 0, 0]);
+    const g = new THREE.LatheGeometry([[0, 0], [0.24, 0.005], [0.33, 0.07], [0.35, 0.2], [0.33, 0.36], [0.27, 0.5], [0.17, 0.6], [0.085, 0.645], [0.1, 0.7], [0.06, 0.76], [0, 0.78]]
+      .map(([r, y]) => new THREE.Vector2(r, y)), 22);
+    const p = g.getAttribute('position');
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), up = Math.min(1, y / 0.62);
+      const crease = 1 + (0.055 * Math.sin(7 * a + 1.1 + 2.4 * y) + 0.03 * Math.sin(13 * a + 0.4 - 3 * y)) * Math.sin(Math.PI * Math.min(1, y / 0.66)) + (y > 0.66 ? 0.12 * Math.sin(9 * a) : 0);
+      const sag = 1 + 0.08 * (1 - up) * (1 - up);
+      p.setXYZ(i, x * crease * sag * 1.06 + 0.05 * up * up, y * (1 - 0.05 * Math.cos(a) * up), z * crease * sag * 0.86);
+    }
+    g.computeVertexNormals();
+    k.put(g, 0xb39a72, [0, 0, 0]);
+    k.ring(0.088, 0.013, ROPE, [0.046, 0.645, 0], [H, 0, 0]);
     return k.done();
   },
   haystack() {
