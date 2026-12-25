@@ -100,9 +100,13 @@ const driver: Figure = { id: 'driver', space: 'street', dress: 'peasant-19c', po
 const COUNCIL = 'Протокола не вели (с. 286): автор пересказывает донесения и записки участников. Порядок и жест — наши.';
 const say = (t: number, says: string, text: string, pages: string, act: 'talk' | 'argue' = 'talk', more: Partial<Step> = {}): Step =>
   ({ t, ...more, does: { act, with: 'kutuzov', says, note: once(text, `Михайловский-Данилевский, ч. 2, с. ${pages}. ${COUNCIL}`, MD2(pages)) } });
-const hears = (t: number, text = 'Слушает.'): Step => ({ t, does: { act: 'listen', with: 'kutuzov', note: ours(text, COUNCIL, MD2('286–290')) } });
+/** who speaks when; the others turn to him, one a little sooner than another */
+const FLOOR: [number, string, string][] = [[0, 'kutuzov', 'Слушает Кутузова.'], [18, 'barclay', 'Слушает Барклая.'], [38, 'bennigsen', 'Слушает Беннигсена.'], [57, 'barclay', 'Слушает Барклая.'], [74, 'ostermann', 'Слушает Остермана.'],
+  [94, 'raevsky', 'Слушает Раевского.'], [114, 'kutuzov', 'Ждёт, что решит Кутузов.']];
+const hears = (who: string, late = 0): Step[] => FLOOR.filter(([, by]) => by !== who).map(([t, by, text]) => ({ t: !t ? 0 : FLOOR[FLOOR.findIndex((q) => q[0] === t) - 1]![1] === who ? t - 0.5 : t + late, does: { act: 'listen', with: by, note: ours(text, COUNCIL, MD2('286–290')) } }));
+const speaks = (who: string, late: number, own: Step[], end: Step[]): Step[] => [...hears(who, late), ...own, ...end].sort((a, b) => a.t - b.t);
 /** the seated ones get up when the commander does, each in their own time, and sit down for the next round */
-const rises = (t: number, text = 'Встал вслед за главнокомандующим.'): Step[] => [{ t, low: 'up', does: { act: 'wait', holds: 'none', with: 'kutuzov', note: ours(text, `Что генералы встали, источник не пишет: обычай при старшем. ${COUNCIL}`, MD2('290')) } }, { t: t + 34, low: 'sit', does: 0 }];
+const rises = (t: number, text = 'Встал вслед за главнокомандующим.'): Step[] => [{ t, low: 'up', does: { act: 'wait', holds: 'none', with: 'kutuzov', note: ours(text, `Что генералы встали, источник не пишет: обычай при старшем. ${COUNCIL}`, MD2('290')) } }, { t: t + 34, low: 'sit', does: { act: 'wait', holds: 'none', note: ours('Сел и молчит.', COUNCIL, MD2('290')) } }];
 const council: Tales['stories'][number] = { id: 'council', round: 196,
   tells: once('Генералы спорят, отдавать ли Москву. Кутузов слушает всех, потом встаёт со стула и берёт решение на себя.', `Михайловский-Данилевский, ч. 2, с. 285—290. ${COUNCIL}`, MD2('285–290')),
   cast: {
@@ -110,24 +114,26 @@ const council: Tales['stories'][number] = { id: 'council', round: 196,
       { t: 0, does: { act: 'talk', with: 'barclay', says: '«Доколе будет существовать армия, до тех пор останется надежда счастливо довершить войну».', note: once('Открывает совет.', `Михайловский-Данилевский, ч. 2, с. 285—286, с пропуском. ${COUNCIL}`, MD2('285–286')) } },
       { t: 17, does: { act: 'listen', with: 'barclay', note: ours('Слушает Барклая.', COUNCIL, MD2('286')) } },
       { t: 38, does: { act: 'listen', with: 'bennigsen', note: ours('Слушает Беннигсена.', COUNCIL, MD2('287')) } },
+      { t: 58, does: { act: 'listen', with: 'barclay', note: ours('Слушает Барклая.', COUNCIL, MD2('288')) } },
       { t: 74, does: { act: 'listen', with: 'ostermann', note: ours('Слушает Остермана.', COUNCIL, MD2('289')) } },
       { t: 94, does: { act: 'listen', with: 'raevsky', note: ours('Слушает Раевского.', COUNCIL, MD2('289')) } },
       { t: 114, does: { act: 'talk', with: 'raevsky', says: '«С потерею Москвы не потеряна Россия. Первою обязанностью поставляю сохранить армию».', note: once('Заключает совет.', `Михайловский-Данилевский, ч. 2, с. 290. ${COUNCIL}`, MD2('290')) } },
       { t: 134, low: 'up', does: { act: 'talk', with: 'bennigsen', says: '«Приказываю отступать».', note: once('Встал со стула и отдал приказ.', 'Михайловский-Данилевский, ч. 2, с. 290: «Сказав, он встал со стула и присовокупил: „Приказываю отступать“».', MD2('290')) } },
       { t: 154, does: { act: 'wait', holds: 'none', mind: '«Знаю, что ответственность обрушится на меня, но жертвую собою для блага Отечества».', note: once('Молчит.', 'Слова — с. 290, он сказал их вслух перед самым приказом.', MD2('290')) } },
       { t: 176, low: 'sit', does: 0 }] },
-    barclay: { pose: 'sit', steps: [
-      hears(0), say(18, '«Горестно оставить столицу, но если мы не лишимся мужества… овладение Москвою приготовит гибель Наполеону».', 'Предлагает оставить Москву, чтобы сберечь армию.', '286'),
-      hears(38, 'Слушает возражения.'), say(57, '«Надлежало ранее помышлять о наступательном движении».', 'Отвечает Беннигсену: теперь уже поздно.', '288', 'argue'), hears(74), ...rises(137)] },
-    bennigsen: { steps: [
-      hears(0), say(38, '«Стыдно оставить столицу без выстрела!»', 'Предлагает драться.', '287', 'argue'), hears(57, 'Слушает ответ Барклая.'),
-      { t: 136, does: { act: 'wait', holds: 'none', with: 'kutuzov', note: ours('Замолчал: решено без него.', COUNCIL, MD2('290')) } }, { t: 176, does: 0 }] },
-    ostermann: { pose: 'sit', steps: [hears(0), say(74, '«Москва не составляет России. Наша цель не в одном защищении столицы, но всего Отечества».', 'Он за отступление.', '289'), hears(93), ...rises(139)] },
-    raevsky: { pose: 'sit', steps: [hears(0), say(94, '«Россия не в Москве, среди сынов она».', 'Приехал последним. Советует отступить без боя.', '289'), hears(113), ...rises(138)] },
-    konovnitsyn: { pose: 'sit', steps: [hears(0), ...rises(140, 'Встал. Он был за бой.')] },
-    dokhturov: { pose: 'sit', steps: [hears(0), ...rises(141, 'Встал. Он был за бой.')] },
-    uvarov: { pose: 'sit', steps: [hears(0), ...rises(138, 'Встал. Он был за бой.')] },
-    toll: { steps: [hears(0), { t: 60, does: { act: 'read', holds: 'none', note: ours('Смотрит на карту.', COUNCIL, MD2('288')) } }, { t: 114, does: 0 }] },
+    barclay: { pose: 'sit', steps: speaks('barclay', 1, [
+      say(18, '«Горестно оставить столицу, но если мы не лишимся мужества… овладение Москвою приготовит гибель Наполеону».', 'Предлагает оставить Москву, чтобы сберечь армию.', '286'),
+      say(57, '«Надлежало ранее помышлять о наступательном движении».', 'Отвечает Беннигсену: теперь уже поздно.', '288', 'argue')], rises(137)) },
+    bennigsen: { steps: speaks('bennigsen', 1.5, [say(38, '«Стыдно оставить столицу без выстрела!»', 'Предлагает драться.', '287', 'argue')], [
+      { t: 136, does: { act: 'wait', holds: 'none', with: 'kutuzov', note: ours('Замолчал: решено без него.', COUNCIL, MD2('290')) } }]) },
+    ostermann: { pose: 'sit', steps: speaks('ostermann', 0.8, [say(74, '«Москва не составляет России. Наша цель не в одном защищении столицы, но всего Отечества».', 'Он за отступление.', '289')], rises(139)) },
+    raevsky: { pose: 'sit', steps: speaks('raevsky', 1.2, [say(94, '«Россия не в Москве, среди сынов она».', 'Приехал последним. Советует отступить без боя.', '289')], rises(138)) },
+    konovnitsyn: { pose: 'sit', steps: speaks('konovnitsyn', 1.8, [], rises(140, 'Встал. Он был за бой.')) },
+    dokhturov: { pose: 'sit', steps: speaks('dokhturov', 2.4, [], rises(141, 'Встал. Он был за бой.')) },
+    uvarov: { pose: 'sit', steps: speaks('uvarov', 0.5, [], rises(138, 'Встал. Он был за бой.')) },
+    ermolov: { steps: [...hears('ermolov', 1.4), { t: 176, does: 0 }] },
+    kaisarov: { steps: [...hears('kaisarov', 2), { t: 176, does: 0 }] },
+    toll: { steps: [{ t: 0, does: { act: 'listen', with: 'kutuzov', note: ours('Слушает.', COUNCIL, MD2('286')) } }, { t: 59, does: { act: 'read', holds: 'none', note: ours('Смотрит на карту.', COUNCIL, MD2('288')) } }, { t: 114, does: 0 }] },
   } };
 
 const fili: Tales = { people: [adjutant, driver], stories: [
