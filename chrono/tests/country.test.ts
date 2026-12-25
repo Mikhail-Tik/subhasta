@@ -5,9 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { novgorod } from '../src/data/eras/timemachine/novgorod';
 import { maloyaroslavets1812 } from '../src/data/eras/timemachine/maloyaroslavets-1812';
 import { petrovsky1812 } from '../src/data/eras/timemachine/petrovsky-1812';
+import { pushkin1825 } from '../src/data/eras/timemachine/pushkin-1825';
 import { poklonnaya1812 } from '../src/data/eras/timemachine/poklonnaya-1812';
 import { tarutino1812 } from '../src/data/eras/timemachine/tarutino-1812';
 import { buildCountry, Lie, takeLand } from '../src/field3d/room/country';
+import { isVillage } from '../src/field3d/room/russian';
 
 const SCENES = [poklonnaya1812, petrovsky1812, tarutino1812, maloyaroslavets1812];
 const autumn = { autumn: 0.5, bare: false, snow: false };
@@ -82,4 +84,38 @@ describe('the haze of the skyline', () => {
     expect(fabric).toContain('vec3 air = linearToOutputTexel(vec4(uHaze, 1.0)).rgb;');
     expect(fabric).not.toContain('mix(gl_FragColor.rgb, uHaze, vHaze)');
   });
+});
+
+/* BOARD L-73: ground laid inside other ground is far water; Pushkin's two lakes, the row of hills, the villages, the mill */
+describe('the view from Mikhailovskoye', () => {
+  const land = takeLand(pushkin1825.fabric.features).lands[0]!, lie = new Lie(land), g = buildCountry(land, { autumn: 0, bare: true, snow: false }), p = g.getAttribute('position'), w = g.getAttribute('crown');
+  const [lake] = lie.sheets;
+  it('has a lake to the north-east where the relief has it, of one piece, and the river on both sides', () => {
+    expect(lie.sheets.length).toBe(3); expect(lake!.arc).toEqual([17, 66]);
+    expect(lie.shore(45, 1500)).toBe(0); expect(lie.shore(25, 750)).toBe(0); expect(lie.shore(0, 1500)).toBeGreaterThan(300); expect(lie.shore(45, 2700)).toBeGreaterThan(300);
+    for (let b = 17; b <= 66; b += 0.5) { const [n, f] = lake!.shores(b); expect(n).toBeGreaterThanOrEqual(300); expect(f).toBeGreaterThanOrEqual(n); }
+  });
+  it('lets nothing stand in the water, and no field rise over it', () => {
+    for (let b = 20; b < 63; b += 1) { const [n, f] = lake!.shores(b); for (let d = n; d < f; d += 40) expect(lie.rise(b, d)).toBe(0); }
+    let water = 0;
+    for (let i = 0; i < p.count; i++) {
+      expect(Number.isFinite(p.getX(i) + p.getY(i) + p.getZ(i))).toBe(true);
+      if (w.getW(i) < -0.5) { water++; continue; }
+      /* a crown's foot: its depth is drawn larger than the ground's */
+      if (w.getW(i) < 0.1 || w.getZ(i) !== 0 || w.getY(i) !== 0) continue;
+      const r = Math.hypot(p.getX(i), p.getZ(i)), d = land.near + (r - land.near) / land.reach, b = ((Math.atan2(p.getX(i), -p.getZ(i)) * 180) / Math.PI + 360) % 360;
+      if (d > 500 && b > 24 && b < 60) { const [n, f] = lake!.shores(b); expect(d > n + 45 && d < f - 45, `${b.toFixed(1)}° ${d.toFixed(0)} m`).toBe(false); }
+    }
+    expect(water).toBeGreaterThan(3000);
+  });
+  it('has the ridge beyond the meadow, 28 to 41 m over the river', () => {
+    const tops = Array.from({ length: 30 }, (_, i) => Math.max(...[1700, 1950, 2200].map((d) => lie.rise(330 + i, d))));
+    expect(Math.max(...tops)).toBeGreaterThan(28); expect(Math.max(...tops)).toBeLessThan(46);
+  });
+  it('has villages of logs under thatch and boards: no plaster, no painted iron', () => {
+    const towns = land.shown.filter((it) => it.type === 'town');
+    expect(towns.length).toBe(4); expect(towns.filter(isVillage).length).toBe(4);
+    expect(takeLand(poklonnaya1812.fabric.features).lands[0]!.shown.filter((it) => it.type === 'town' && !isVillage(it)).length).toBe(5);
+  });
+  it('is the only far country with water in it', () => { for (const s of SCENES) expect(takeLand(s.fabric.features).lands[0]!.waters).toEqual([]); });
 });

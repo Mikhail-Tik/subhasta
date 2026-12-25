@@ -12,7 +12,7 @@
 
    Чего документ не даёт, то названо реконструкцией: мера дома, его стороны света, место реки и озёр на нашей карте, погода дня. */
 
-import type { FabricPart, RoomScene, Sourced } from '../../../types/sandbox';
+import type { FabricPart, RoomScene, SkylineItem, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
 
 const at = (sourceId: string, citationDetail: string, certainty: 'V' | 'S' = 'V'): Provenance => ({ sourceId, citationDetail, certainty });
@@ -90,11 +90,7 @@ const fabric: FabricPart[] = [
   { kind: 'box', at: [0, -0.06, 50], size: [360, 0.05, 210], material: 'grass' },
   { kind: 'gable', at: [0, -DROP, BANK - 3], size: [44, DROP, 360], turn: 90, material: 'grass' },
   { kind: 'box', at: [0, -DROP - 0.06, -260], size: [720, 0.05, 420], material: 'grass' },
-  /* hills beyond the river, «окружных гор» of the poem: placed by eye */
-  { kind: 'mound', at: [-170, -DROP, -430], size: [280, 34, 170], material: 'grass' },
-  { kind: 'mound', at: [190, -DROP, -400], size: [240, 26, 150], material: 'grass' },
-  { kind: 'mound', at: [340, -DROP, -210], size: [190, 38, 190], material: 'grass' },
-  { kind: 'mound', at: [-360, -DROP, -150], size: [200, 22, 160], material: 'grass' },
+  /* the hills beyond the river stand in the far country (VIEW), where the relief has them */
   /* the island of the park pond (Голубев, с. 388) */
   { kind: 'mound', at: [58, -0.2, 72], size: [9, 1.4, 7], material: 'grass' },
 
@@ -161,6 +157,46 @@ const fabric: FabricPart[] = [
     dress: { style: 'rus-wood' as const, floors: 1, bays: o.id === 'ambar' ? 0 : 3, roof: 'gable' as const, roofMaterial: o.roof, porch: o.id !== 'ambar' } })),
 ];
 
+/* ———— the view from the bank (L-73). «Здесь вижу двух озер лазурные равнины… За ними ряд холмов и нивы полосаты, Вдали рассыпанные хаты…
+   Овины дымные и мельницы крилаты» («Деревня», т. 2, кн. 1, с. 89); «По брегам отлогим Рассеяны деревни — там за ними Скривилась мельница»
+   («…Вновь я посетил», т. 3, кн. 1, с. 399—400). Where the water and the hills are is read off the relief (AWS Terrain Tiles, zoom 13, 10 m to
+   a pixel, the house at 57,0603° N 28,9207° E, 76 m over the sea, the river under it at 62): the lake lies flat at 61 m to the north-east,
+   530 to 2200 m off; the ridge beyond the meadow is 95—103 m high, 1,6—3 km to the north and the north-west. The villages and the mill are the
+   poet's; their places, the river's bends and the woods are ours ———— */
+const LOW = -DROP, WATER = 0x3a4648;
+/** the lake by its sectors: bearings and the two shores, metres; its near bay is the pond `kuchane` of the scene */
+const LAKE: [number, number, number, number][] = [[17, 22, 520, 760], [22, 27, 480, 950], [27, 32, 340, 1250], [32, 37, 300, 1800], [37, 42, 300, 2160], [42, 47, 300, 2190], [47, 52, 300, 2180], [52, 57, 330, 2090], [57, 62, 800, 1950], [62, 66, 1300, 1800]];
+const VIEW: SkylineItem[] = [
+  { type: 'ground', bearing: [270, 88], distance: [300, 30000], base: LOW, tint: 0x6f7648 },
+  { type: 'ground', bearing: [88, 270], distance: [300, 30000], base: 0, tint: 0x6f7648 },
+  ...LAKE.map(([a, b, near, far]): SkylineItem => ({ type: 'ground', bearing: [a, b], distance: [near, far], base: LOW, tint: WATER })),
+  /* the river before it comes under the bank and after */
+  { type: 'ground', bearing: [65, 70.6], distance: [300, 1560], base: LOW, tint: WATER },
+  { type: 'ground', bearing: [289.8, 294], distance: [300, 1020], base: LOW, tint: WATER },
+  /* the row of hills */
+  { type: 'hills', bearing: [324, 10], distance: 1950, base: LOW, height: [28, 41], seed: 5 },
+  { type: 'hills', bearing: [276, 330], distance: 2500, base: LOW, height: [24, 34], seed: 9 },
+  { type: 'hills', bearing: [44, 82], distance: 2700, base: LOW, height: [14, 30], seed: 14 },
+  { type: 'hills', bearing: [350, 50], distance: 4300, base: LOW, height: [18, 32], seed: 21 },
+  /* the villages on the shores, a few roofs each */
+  { type: 'town', bearing: [343, 350], distance: [800, 900], base: LOW, count: 11, seed: 31, height: [4, 6] },
+  { type: 'town', bearing: [8, 15], distance: [690, 780], base: LOW, count: 9, seed: 32, height: [4, 6] },
+  { type: 'town', bearing: [303, 308], distance: [1050, 1150], base: LOW, count: 8, seed: 33, height: [4, 6] },
+  { type: 'town', bearing: [60, 64], distance: [2010, 2130], base: LOW, count: 12, seed: 34, height: [4, 6] },
+];
+/** a post mill 13 m high to the cap, `d` metres off at a bearing, drawn as near as the far country is (country.ts) and as much smaller */
+function mill(bearing: number, d: number): FabricPart[] {
+  const r = (bearing * Math.PI) / 180, D = 300 + (d - 300) * ((720 * 1.2 - 300) / 30000) - 0.8, k = D / d, x = Math.sin(r) * D, z = -Math.cos(r) * D;
+  const near = (o: number): [number, number] => [x - Math.sin(r) * o, z + Math.cos(r) * o];
+  const box = (y: number, w: number, h: number, t: number, off: number, tint: number, side = 0): FabricPart => { const [X, Z] = near(off * k); return { kind: 'box', at: [X + Math.cos(r) * side * k, (LOW + y) * k, Z + Math.sin(r) * side * k], size: [w * k, h * k, t * k], turn: -bearing, material: 'timber', tint }; };
+  return [box(-1, 3.4, 4, 3.4, 0, 0x5a5046), box(3, 5.2, 7.6, 5.2, 0, 0x6a5e50),
+    { kind: 'gable', at: [x, (LOW + 10.6) * k, z], size: [5.8 * k, 2.6 * k, 5.8 * k], turn: -bearing, material: 'timber', tint: 0x564c42 },
+    /* the sails at rest, a cross: two whips and the cloths on one side of each */
+    box(1.6, 0.5, 16, 0.4, 3.2, 0x4c443a), box(9.35, 16, 0.5, 0.4, 3.2, 0x4c443a),
+    box(11.2, 1.9, 6.2, 0.2, 3.1, 0xb8ae98, 1.1), box(1.8, 1.9, 6.2, 0.2, 3.1, 0xb8ae98, -1.1), box(9.8, 6.2, 1.9, 0.2, 3.1, 0xb8ae98, -5), box(7.5, 6.2, 1.9, 0.2, 3.1, 0xb8ae98, 5)];
+}
+fabric.push(...mill(353.4, 930));
+
 const PEOPLE_BASIS = 'Фигура эпохи, не портрет: лица не изображены. ';
 const BANK_BASIS = 'Дом стоял одним фасадом на берег Сороти, другим к парку (Голубев, 1941, с. 388). Высота берега, ширина реки, место озёр на нашей карте и стороны света — схема.';
 
@@ -196,11 +232,12 @@ export const pushkin1825: RoomScene = {
         const [hw, hd] = o.turn === 90 ? [o.d / 2, o.w / 2] : [o.w / 2, o.d / 2];
         return [o.x - hw - 0.3, o.x + hw + 0.3, o.z - hd - 0.3, o.z + hd + 0.3];
       })],
-      eye: [27, 1.7, -46], aim: [-14, -2.5, -78], fov: 62,
+      eye: [4, 1.7, -50.5], aim: [26, -1.2, -130], fov: 52,
       doors: [{ to: 'study', at: [2.4, 7.4], label: 'В дом — в кабинет' }, { to: 'nanny', at: [3.6, 7.4], label: 'В дом — к няне' }] },
   ],
   fabric: {
     parts: fabric,
+    features: [{ kind: 'skyline', id: 'mikhailovskoe-view', proxy: 720, visibility: 6500, items: VIEW }],
     measure: once('Ветхий барский дом одним фасадом к Сороти, другим к парку, перед ним — круглый сквер. Комната Пушкина у крыльца, окном во двор; напротив через коридор — комната няни.',
       'Голубев (1941) описывает дом по рисунку Иванова 1837 года и рассказам Языкова и Пущина о его ветхости; каменный фундамент и тесовая крыша — его рассуждение о сроке службы такого дома, не обмер. План комнат — по одному очевидцу, И. И. Пущину (январь 1825 года).',
       at('golubev', 'с. 388', 'S'), at('pushchin', 'с. 92')),
@@ -209,7 +246,8 @@ export const pushkin1825: RoomScene = {
       'Число и места окон, двускатная кровля, три трубы, крыльцо, перегородки западной половины — допущение; план комнаты Пушкина и комнаты няни — по Пущину (с. 92).',
       'Мебель кабинета названа у Пущина («кровать его с пологом, письменный стол, шкаф с книгами»), но её форма и места — наши.',
       'Камин в кабинете — по стихотворению «19 октября» (1825): «Пылай, камин, в моей пустынной келье»; его форма наша. Печь в комнате няни — допущение по словам Пущина о печах (с. 96).',
-      'Флигель, людская, амбар и баня («домик няни») стоят приблизительно; высота обрыва над Соротью (8 м), русло реки, озёра Маленец и Кучаново, холмы за рекой — схема; стороны света не сверены.',
+      'Флигель, людская, амбар и баня («домик няни») стоят приблизительно; высота обрыва над Соротью (8 м; по рельефу дом стоит на 14 м выше реки), русло реки, озеро Маленец и ближний залив озера Кучаново — схема.',
+      'Даль за рекой: берега озера Кучаново и гряда холмов стоят по рельефу (AWS Terrain Tiles, 10 м на точку) — озеро от 530 м до 2,2 км к северо-востоку, холмы на 33—41 м выше реки в 1,6—3 км к северу и северо-западу. Деревни на берегах, полосы нив и мельница — по стихам Пушкина («Деревня»; «…Вновь я посетил»); где именно они стояли, поля и перелески — наши.',
       'День 7 (19) ноября выбран по дате беловика; час (без четверти три пополудни) и погода — допущение: суточной записи погоды нет, поэтому температура не указана.',
     ],
   },
@@ -362,6 +400,9 @@ export const pushkin1825: RoomScene = {
     { id: 'pss2', sourceType: 'literary_work', host: 'academic_edition', authorOrInstitution: 'А. С. Пушкин',
       title: 'Полное собрание сочинений. Т. 2, кн. 1: Стихотворения, 1817—1825. М.; Л.: Изд-во АН СССР', year: 1947,
       url: 'https://feb-web.ru/feb/pushkin/texts/push17/vol02/y21-424-.htm' },
+    { id: 'pss3', sourceType: 'literary_work', host: 'academic_edition', authorOrInstitution: 'А. С. Пушкин',
+      title: 'Полное собрание сочинений. Т. 3, кн. 1: Стихотворения, 1826—1836. Сказки. М.; Л.: Изд-во АН СССР', year: 1948,
+      url: 'https://feb-web.ru/feb/pushkin/texts/push17/vol03/y03-399-.htm' },
     { id: 'pss6', sourceType: 'literary_work', host: 'academic_edition', authorOrInstitution: 'А. С. Пушкин',
       title: 'Полное собрание сочинений. Т. 6: Евгений Онегин. М.; Л.: Изд-во АН СССР', year: 1937,
       url: 'https://feb-web.ru/feb/pushkin/texts/push17/vol06/y062001-.htm' },
@@ -404,7 +445,9 @@ export const pushkin1825: RoomScene = {
     { id: 'malenets', kind: 'pond', bounds: [-300, -190, -96, -70], level: -DROP + 0.04, shores: ['n', 's', 'e', 'w'], tint: 0x3a4648,
       note: ours('Озеро Маленец.', 'Дорога Пущина спускалась «к озеру Маленец» (Голубев, с. 390); размер и место на нашей карте — схема.', at('golubev', 'с. 390', 'S')) },
     { id: 'kuchane', kind: 'pond', bounds: [160, 330, -300, -200], level: -DROP + 0.04, shores: ['n', 's', 'e', 'w'], tint: 0x3a4648,
-      note: ours('Озеро Кучаново, позже Петровское.', 'Озеро Кучаново на планах 1786 года; «впоследствии также стало называться Петровским озером» (Голубев, с. 382 и сноска 3 к ней); место — схема.', at('golubev', 'с. 382, сноска 3', 'S')) },
+      note: once('Озеро Кучаново, позже Петровское. «Здесь вижу двух озер лазурные равнины… За ними ряд холмов и нивы полосаты, Вдали рассыпанные хаты», — писал Пушкин в «Деревне». А через десять лет после ссылки узнал отсюда и мельницу: «Скривилась мельница, насилу крылья Ворочая при ветре».',
+        'Озеро Кучаново на планах 1786 года; «впоследствии также стало называться Петровским озером» (Голубев, с. 382 и сноска 3 к ней). Что видно со двора — по стихам одного человека. Берега дальше 300 м и холмы — по рельефу; ближний залив, места деревень и мельницы — наши.',
+        at('golubev', 'с. 382 и сноска 3', 'S'), at('pss2', 'т. 2, кн. 1, с. 89'), at('pss3', 'т. 3, кн. 1, с. 399—400')) },
     { id: 'park-pond', kind: 'pond', bounds: [46, 70, 60, 84], level: -0.02, shores: ['n', 's', 'e', 'w'], tint: 0x34403a,
       note: ours('Большой пруд в парке с островком посередине.', 'Большой пруд в правой части парка, остров с каналом вокруг него (Голубев, с. 388); в 1869 году Семевский видел пруд высохшим; остров найден и восстановлен в 1936 году (с. 388—389; с. 392, сноска 1). Размер — схема.', at('golubev', 'с. 388—389; с. 392, сноска 1', 'S')) },
     { id: 'spruce-ponds', kind: 'pond', bounds: [8, 16, 62, 78], level: -0.02, shores: ['n', 's', 'e', 'w'], tint: 0x34403a,

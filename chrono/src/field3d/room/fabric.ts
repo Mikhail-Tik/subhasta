@@ -701,9 +701,18 @@ ${GROUND_NOISE}`);
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvHaze = glow;');
       /* the crowns of the far woods: a ragged edge, boughs, tiers (country.ts) */
       if (lands.length) {
-        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 crown;\nvarying vec4 vCrown;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCrown = crown;');
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n${CROWN_GLSL}`)
-          .replace('#include <color_fragment>', '#include <color_fragment>\nif (vCrown.w > .1) { float px = fwidth(vCrown.x) + fwidth(vCrown.y), shade = crownAt(vCrown, px); if (shade < 0.) discard; diffuseColor.rgb *= shade; }');
+        for (const k of ['uSkyLow', 'uSkyTop', 'uSkyAnti', 'uViewSun'] as const) shader.uniforms[k] = uniforms[k];
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 crown;\nvarying vec4 vCrown;\nvarying vec3 vFar;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCrown = crown;\nvFar = position;');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nuniform vec3 uSkyLow, uSkyTop, uSkyAnti, uViewSun;\nvarying vec3 vFar;\n${CROWN_GLSL}`)
+          .replace('#include <color_fragment>', '#include <color_fragment>\nif (vCrown.w > .1) { float px = fwidth(vCrown.x) + fwidth(vCrown.y), shade = crownAt(vCrown, px); if (shade < 0.) discard; diffuseColor.rgb *= shade; }')
+          /* far water (L-73): the sky at a low look, its ripples in long streaks over the depth of the water's own colour */
+          .replace('#include <opaque_fragment>', `if (vCrown.w < -.5) {
+  float look = normalize(cameraPosition - vFar).y, streak = crNoise(vec2(atan(vFar.x, -vFar.z) * 46., length(vFar.xz) * 2.3)) - .5;
+  /* the ripples lift the look: what lies in the water is the sky some way over the horizon, away from the sun or towards it */
+  vec3 brim = mix(uSkyAnti, uSkyLow, .5 + .5 * dot(normalize(vFar.xz), normalize(uViewSun.xz + 1e-4))), sky = mix(brim, uSkyTop, clamp(.34 + 2.2 * look + .5 * streak, 0., 1.));
+  outgoingLight = mix(diffuseColor.rgb * dot(brim, vec3(.3333)), sky, .74 - .4 * smoothstep(.02, .5, look) + .16 * streak);
+}
+#include <opaque_fragment>`);
       }
       shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHaze;\nuniform float uGilt;\nvarying float vHaze;')
         .replace('#include <fog_fragment>',

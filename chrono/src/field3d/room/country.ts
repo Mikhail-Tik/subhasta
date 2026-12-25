@@ -17,7 +17,11 @@ const D2R = Math.PI / 180;
 type Ground = Extract<SkylineItem, { type: 'ground' }>;
 type Hills = Extract<SkylineItem, { type: 'hills' }>;
 type Town = Extract<SkylineItem, { type: 'town' }>;
-export interface Land { grounds: Ground[]; hills: Hills[]; shown: SkylineItem[]; near: number; reach: number; vis: number }
+export interface Land { grounds: Ground[]; /** ground laid inside other ground: far water */ waters: Ground[]; hills: Hills[]; shown: SkylineItem[]; near: number; reach: number; vis: number }
+
+/** Ground laid inside other ground is water: «a river's glint» (sandbox.ts). A lake is a row of such sectors side by side. */
+const holds = (o: Ground, g: Ground): boolean => o !== g && g.distance[0] >= o.distance[0] && g.distance[1] < o.distance[1] && turn(g.bearing[1] - g.bearing[0]) < (o.bearing[1] - o.bearing[0] >= 359 ? 360 : turn(o.bearing[1] - o.bearing[0]))
+  && [g.bearing[0], g.bearing[0] + turn(g.bearing[1] - g.bearing[0]) / 2, g.bearing[1]].every((b) => within(o.bearing, b));
 
 /** The far ground taken out of a fabric's features (its ridges with it), and the features left without it. */
 export function takeLand(features: Fabric['features']): { features: Fabric['features']; lands: Land[] } {
@@ -26,7 +30,8 @@ export function takeLand(features: Fabric['features']): { features: Fabric['feat
   const left = features.map((f) => {
     if (f.kind !== 'skyline' || !f.items.some((it) => it.type === 'ground')) return f;
     const proxy = f.proxy ?? 700, near = Math.min(300, proxy), mine = (it: SkylineItem): boolean => it.type === 'ground' || it.type === 'hills';
-    lands.push({ grounds: f.items.filter((it) => it.type === 'ground'), hills: f.items.filter((it) => it.type === 'hills'), shown: f.items.filter((it) => !mine(it)),
+    const all = f.items.filter((it): it is Ground => it.type === 'ground'), waters = all.filter((g) => all.some((o) => holds(o, g)));
+    lands.push({ grounds: all.filter((g) => !waters.includes(g)), waters, hills: f.items.filter((it) => it.type === 'hills'), shown: f.items.filter((it) => !mine(it)),
       near, reach: (proxy * 1.2 - near) / 30000, vis: f.visibility ?? 4500 });
     return { ...f, items: f.items.filter((it) => !mine(it)) };
   });
@@ -49,6 +54,27 @@ function stream(seed: number): () => number {
 const turn = (b: number): number => ((b % 360) + 360) % 360;
 const within = ([a, b]: readonly [number, number], x: number, pad = 0): boolean => turn(x - a + pad) <= turn(b - a) + (b - a >= 359 ? 360 : 2 * pad);
 
+/** A far sheet of water: its shores at a bearing, metres off. */
+export interface Sheet { arc: [number, number]; base: number; tint: number; shores: (b: number) => [number, number] }
+/** The sectors of water that lie side by side make one lake with smooth shores, round at its ends (L-73). */
+export function sheetsOf(waters: readonly Ground[]): Sheet[] {
+  const left = [...waters], out: Sheet[] = [], meets = (a: Ground, b: Ground): boolean => a.tint === b.tint && turn(b.bearing[0] - a.bearing[1] + 0.05) < 0.1;
+  while (left.length) {
+    const row = [left.shift()!];
+    for (let k; (k = left.findIndex((g) => meets(row.at(-1)!, g))) >= 0;) row.push(left.splice(k, 1)[0]!);
+    for (let k; (k = left.findIndex((g) => meets(g, row[0]!))) >= 0;) row.unshift(left.splice(k, 1)[0]!);
+    const b0 = row[0]!.bearing[0], mid = row.map((g) => turn(g.bearing[0] - b0) + turn(g.bearing[1] - g.bearing[0]) / 2), end = turn(row.at(-1)!.bearing[1] - b0), least = Math.min(...row.map((g) => g.distance[0]));
+    out.push({ arc: [b0, b0 + end], base: row[0]!.base ?? 0, tint: row[0]!.tint, shores: (b) => {
+      const x = Math.min(end, Math.max(0, turn(b - b0 + 1) - 1)), i = mid.findIndex((m) => x < m), j = i < 0 ? row.length - 1 : i, k = Math.max(0, i < 0 ? j : j - 1), t = j === k ? 0 : step(mid[k]!, mid[j]!, x);
+      const n = row[k]!.distance[0] * (1 - t) + row[j]!.distance[0] * t, f = row[k]!.distance[1] * (1 - t) + row[j]!.distance[1] * t;
+      /* round at the ends, wavering along the shores */
+      const u = x < mid[0]! ? 1 - x / mid[0]! : x > mid.at(-1)! ? (x - mid.at(-1)!) / (end - mid.at(-1)!) : 0, half = ((f - n) / 2) * Math.sqrt(Math.max(0, 1 - u ** (row.length > 1 ? 2 : 4))), c = (n + f) / 2, w = Math.min(half * 0.2, c * 0.035);
+      return [Math.max(least, c - half + w * (2 * noise(b * 0.9, 3.5) - 1)), c + half + w * (2 * noise(b * 0.7, 8.5) - 1)];
+    } });
+  }
+  return out;
+}
+
 /** What a scene's things say of the land: how far at a bearing something it shows stands (metres; 0: nothing there), smoothed so that the
  *  land does not step at a town's edge; how high the ground lies over its base. */
 export class Lie {
@@ -57,9 +83,11 @@ export class Lie {
   private readonly low = new Float32Array(360).fill(9);
   private readonly towns: Town[];
   readonly ridges: { arc: [number, number]; d: number; h: (b: number) => number }[];
+  readonly sheets: Sheet[];
   constructor(readonly land: Land) {
     const raw = new Float32Array(360), foot = new Float32Array(360).fill(9);
     this.towns = land.shown.filter((it): it is Town => it.type === 'town');
+    this.sheets = sheetsOf(land.waters);
     for (const it of land.shown) {
       if (it.type === 'ground') continue;
       const wide = Array.isArray(it.bearing), d = Array.isArray(it.distance) ? it.distance[1] : it.distance;
@@ -97,6 +125,17 @@ export class Lie {
   clear(b: number, d: number, top: number): boolean { return d > this.shownTo(b) * 1.08 || this.look(d, top) < Math.min(this.low[Math.floor(turn(b))]!, this.low[Math.ceil(turn(b)) % 360]!) - 0.0006; }
   /** a town's own ground: trodden yards, not fields */
   trodden(b: number, d: number): boolean { return this.towns.some((t) => within(t.bearing, b, 1.5) && d > t.distance[0] * 0.96 && d < t.distance[1] * 1.03); }
+  /** metres from the nearest far water; 0 on it */
+  shore(b: number, d: number): number {
+    let m = Infinity;
+    for (const s of this.sheets) {
+      const x = turn(b - s.arc[0]), wide = s.arc[1] - s.arc[0], aside = x <= wide ? 0 : Math.min(x - wide, 360 - x);
+      if (aside > 60) continue;
+      const [n, f] = s.shores(aside ? (x - wide < 360 - x ? s.arc[1] : s.arc[0]) : b);
+      m = Math.min(m, Math.hypot(aside * D2R * d, Math.max(0, n - d, d - f)));
+    }
+    return m;
+  }
   /** metres over the ground's base at a bearing and a distance */
   rise(b: number, d: number): number {
     const x = Math.sin(b * D2R) * d, z = -Math.cos(b * D2R) * d, to = Math.max(900, this.shownTo(b));
@@ -106,7 +145,8 @@ export class Lie {
       const at = this.crest(r.d, b);
       y = Math.max(y, r.h(b) * (at / r.d) * step(Math.max(at * 0.62, this.shownTo(b)), at, d) * (1 - 0.6 * step(at, at * 1.8, d)));
     }
-    return y;
+    /* the shores of a lake lie low: the ground rises from a field's length behind them */
+    return this.sheets.length ? y * step(d * 0.17, d * 0.17 + 420, this.shore(b, d)) : y;
   }
 }
 
@@ -161,6 +201,14 @@ export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeomet
   const c = new THREE.Color(), n = new THREE.Vector3();
   const seed = Math.round(land.grounds.reduce((s, g) => s + g.bearing[1] * 7 + g.distance[0], 0) + land.shown.length * 31);
   const groundAt = (b: number, d: number): Ground | undefined => land.grounds.find((g) => d >= g.distance[0] && d < g.distance[1] && within(g.bearing, b));
+  /* where a low ground meets a high one (a meadow under a bank) the step is a slope some degrees wide */
+  const level = land.grounds.every((g) => (g.base ?? 0) === (land.grounds[0]!.base ?? 0));
+  const baseAt = (b: number, d: number, g = groundAt(b, d)): number => {
+    if (level || !g) return g?.base ?? 0;
+    let s = 0, k = 0;
+    for (let q = -6; q <= 6; q += 2) { const o = groundAt(b + q, d); if (o) { s += o.base ?? 0; k++; } }
+    return k ? s / k : g.base ?? 0;
+  };
   const first = Math.min(...land.grounds.map((g) => g.distance[0])), last = Math.max(...land.grounds.map((g) => g.distance[1]));
 
   /* ── the fields: strips on the folds of the ground, their corners a little out of true ── */
@@ -189,7 +237,18 @@ export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeomet
     const much = (lie.trodden(mb, md) ? 0.16 : 1) * (1 - 0.6 * step(4000, 14000, md));
     c.setHex(g.tint); c.setRGB(c.r * own * (1 + (crop[0] - 1) * much), c.g * own * (1 + (crop[1] - 1) * much), c.b * own * (1 + (crop[2] - 1) * much));
     const next = (i + 1) % turns, A = corners[j * turns + i]!, B = corners[j * turns + next]!, C = corners[(j + 1) * turns + next]!, D = corners[(j + 1) * turns + i]!;
-    for (const p of [A, B, C, A, C, D]) put(p, g.base ?? 0);
+    for (const p of [A, B, C, A, C, D]) put(p, baseAt(p[0], p[1], g));
+  }
+
+  /* ── far water: a sheet a hand nearer than the field under it; the shader lays the sky in it (`crown` −1) ── */
+  for (const s of lie.sheets) {
+    c.setHex(s.tint);
+    const wide = s.arc[1] - s.arc[0], cols = Math.ceil(wide / 0.4), rows = 12;
+    const at = (i: number, j: number): void => {
+      const b = s.arc[0] + (i / cols) * wide, [n0, f0] = s.shores(b), d = n0 * (Math.max(n0, f0) / n0) ** (j / rows), k = pressed(d);
+      pos.push(Math.sin(b * D2R) * d * k, s.base * k, -Math.cos(b * D2R) * d * k); nor.push(0, 1, 0); col.push(c.r, c.g, c.b); glw.push(haze(d) * 0.7); crw.push(0, 0, 0, -1);
+    };
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) for (const [p, q] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] as const) at(i + p, j + q);
   }
 
   /* ── the woods ── */
@@ -198,7 +257,7 @@ export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeomet
   const crown = (b: number, d: number, x: number, foot: number, r: number, h: number, fir: boolean, dark: number, hedge = false): void => {
     const g = groundAt(b, d);
     if (!g) return;
-    const s = pressed(d), sn = Math.sin(b * D2R), cs = Math.cos(b * D2R), y0 = (g.base ?? 0) + lie.rise(b, d) + foot, k = R(), own = 0.82 + 0.36 * R();
+    const s = pressed(d), sn = Math.sin(b * D2R), cs = Math.cos(b * D2R), y0 = baseAt(b, d, g) + lie.rise(b, d) + foot, k = R(), own = 0.82 + 0.36 * R();
     /* the leaf turns by whole stands of a wood, not tree by tree at random */
     const turned = !fir && season.autumn > 0 && R() < season.autumn * (0.1 + 1.5 * noise((b * D2R * d + x) / 70, d / 300)), list = fir ? FIR : season.bare ? BARE : turned ? AUTUMN : SUMMER;
     c.setHex(list[Math.floor(k * list.length)]!).multiplyScalar(own * dark);
@@ -216,7 +275,7 @@ export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeomet
     for (let i = 0; i + 1 < line.length; i++) { at(0, 0.45, 0.7); at(line[i + 1]![0], line[i + 1]![1], 0); at(line[i]![0], line[i]![1], 0); }
   };
   /** a tree `h` m high at a bearing and a distance hides nothing, and stands off the scene's own near ground */
-  const free = (b: number, d: number, h: number): boolean => d > Math.max(420, first * 1.4) && lie.clear(b, d, (groundAt(b, d)?.base ?? 0) + lie.rise(b, d) + h);
+  const free = (b: number, d: number, h: number): boolean => d > Math.max(420, first * 1.4) && lie.clear(b, d, baseAt(b, d) + lie.rise(b, d) + h) && !(lie.sheets.length && lie.shore(b, d) < 6);
   const wood = (b: number, d: number, wide: number, rows: number): void => {
     const lump = Math.max(4.2, d * 0.0021), firs = hash(b, d) < 0.35 ? 0.7 : 0.18;
     /* the shade under the trees, behind their trunks */
@@ -260,6 +319,11 @@ export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeomet
   for (let k = 0; k < 520; k++) {
     const b = R() * 360, d = Math.max(560, first * 1.45) * 5 ** R(), low = R() < 0.62, h = low ? 1.4 + 1.8 * R() : 8 + 6 * R();
     if (free(b, d, h)) crown(b, d, 0, 0, low ? 1.6 + 2.4 * R() : 3.4 + 2.4 * R(), h, false, 1);
+  }
+  /* sallows and sedge along the shores of a lake */
+  for (const s of lie.sheets) for (let b = s.arc[0]; b < s.arc[1]; b += 0.22) for (const far of [0, 1]) {
+    const d = s.shores(b)[far]! + (far ? 1 : -1) * (8 + 22 * R()), h = 1.2 + 2.6 * R() ** 2;
+    if (noise(b / 3, far + 4) > 0.42 && free(b, d, h)) crown(b, d, 0, 0, 2 + 5 * R(), h, false, 0.9);
   }
   /* the gardens of a town: a crown to every third house */
   for (const t of land.shown.filter((it): it is Town => it.type === 'town')) {

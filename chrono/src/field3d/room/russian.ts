@@ -26,15 +26,20 @@ function stream(seed: number): () => number {
    roofs of grey boards, or of iron painted green or red (the roofs' colours: ours) */
 const HOUSE_WALLS = [0x8a7059, 0x7b6650, 0x9a846c, 0x857463, 0xd9cfbd, 0xd3bf92, 0xe3dccd];
 const HOUSE_ROOFS = [0x625b52, 0x58534d, 0x5d7563, 0x8c5040, 0x6e6a64];
+/* a village (L-73): log walls gone grey or brown, roofs of old thatch and of boards; no plaster, no painted iron (the shades: ours) */
+const IZBA_WALLS = [0x7b6650, 0x6c5a48, 0x857463, 0x756a5c], IZBA_ROOFS = [0x8f815f, 0x7f7358, 0x9a8a66, 0x625b52, 0x766b55];
+/** a few low houses are a village, not a quarter of a town */
+export const isVillage = (it: { count: number; height?: V2 }): boolean => it.count <= 24 && !!it.height && it.height[1] <= 6;
 
 /** a low house: walls, a gable or hipped roof, its yard (no plain shows between houses) */
-function house(w: Writer, R: () => number, hRange: V2) {
-  const len = 10 + 14 * R(), dep = 8 + 6 * R(), h = hRange[0] + (hRange[1] - hRange[0]) * R(), roofH = dep * (0.3 + 0.2 * R());
+function house(w: Writer, R: () => number, hRange: V2, izba = false) {
+  const len = izba ? 9 + 7 * R() : 10 + 14 * R(), dep = izba ? 7 + 3 * R() : 8 + 6 * R(), k = hRange[0] + (hRange[1] - hRange[0]) * R(), h = izba ? k * 0.72 : k, roofH = dep * ((izba ? 0.42 : 0.3) + 0.2 * R());
+  const walls = izba ? IZBA_WALLS : HOUSE_WALLS, roofs = izba ? IZBA_ROOFS : HOUSE_ROOFS;
   w.tint = 0x77705f;
   w.quad([-len, 0.1, -dep * 1.3], [len, 0.1, -dep * 1.3], [len, 0.1, dep * 1.3], [-len, 0.1, dep * 1.3], [0, 1, 0]);
-  w.tint = HOUSE_WALLS[Math.floor(R() * HOUSE_WALLS.length)]!;
+  w.tint = walls[Math.floor(R() * walls.length)]!;
   w.box(-len / 2, len / 2, -2, h, -dep / 2, dep / 2, 'b');
-  w.tint = HOUSE_ROOFS[Math.floor(R() * HOUSE_ROOFS.length)]!;
+  w.tint = roofs[Math.floor(R() * roofs.length)]!;
   const x0 = -len / 2 - 0.3, x1 = len / 2 + 0.3, z0 = -dep / 2 - 0.3, z1 = dep / 2 + 0.3, top = h + roofH, hip = R() < 0.5 ? dep / 2 : 0;
   w.quad([x0, h, z1], [x1, h, z1], [x1 - hip, top, 0], [x0 + hip, top, 0], [0, 0.6, 1]);
   w.quad([x1, h, z0], [x0, h, z0], [x0 + hip, top, 0], [x1 - hip, top, 0], [0, 0.6, -1]);
@@ -230,7 +235,7 @@ export function russianItem(w: Writer, it: RussianItem, near: number, reach: num
         /* evenly over the sector's area: the square root spreads them out to its far edge */
         const br = b0 + (b1 - b0) * R(), u = R(), d = Math.sqrt(it.distance[0] ** 2 + u * (it.distance[1] ** 2 - it.distance[0] ** 2));
         const turn = br + (R() < 0.5 ? 0 : 90) + (R() - 0.5) * 20;
-        put(br, d, it.base ?? 0, turn, () => house(w, R, it.height ?? [5, 11]));
+        put(br, d, it.base ?? 0, turn, () => house(w, R, it.height ?? [5, 11], isVillage(it)));
       }
       w.tint = null;
       break;
