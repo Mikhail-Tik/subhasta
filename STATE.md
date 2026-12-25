@@ -18,6 +18,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v314 (25 Dec 2026): ChronoGlobe — L-60, the wood of a battlefield in the round** (codex-opus; code `6dd36c57`, docs `4cce35f4`). A tree of a field was a picture turned to the eye: a spruce near by was a black wall. Within 60 m of a man on foot the same trees now
+  stand with trunk, limbs, needles and leaves (`field3d/neartrees.ts`, the shapes of the 1:1 scenes moved to `room/treekit.ts` and into a small part of their own, `timetrees`), a draw a kind; each gives way to its flat picture at a place of its own. The leaves and
+  fields follow the day of the year (`core/season.ts` `foliageOn`): Austerlitz on 2 December has bare boughs and no standing oats. Picture `audit/2026-12-22/img/l60-before-after.jpg`.
 - **v313 (25 Dec 2026): ChronoGlobe — taking part, step 5: the viewer's ball meets a man**
   (board F-40, lane «Свобода действий и общий каркас мест», Claude; code `1f7612db`…`ffac7033`, docs `cdcff2d7`). The author's word of
   24 Dec: «…стрельнуть из ружья и попасть в человека, и он будет ранен или убит, кровь, раны»; of 25 Dec: only on fields of battle,
