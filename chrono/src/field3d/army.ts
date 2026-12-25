@@ -24,7 +24,7 @@ import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { lapped, strapOf } from './shared/nap';
 import { asideOfBrooks, onDryGround, wetAt } from './shared/dryground';
-import { type Bend, type Block, blockOf, goRound, onBend, standAside, Taking, touch } from './shared/elbowroom';
+import { type Bend, type Block, block as groundBlock, blockOf, goRound, MOST_ASIDE, onBend, standAside, Taking, touch } from './shared/elbowroom';
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import { EDGE } from './river';
 import type { Ground } from './ground';
@@ -464,17 +464,21 @@ export class Army {
         const head = Math.atan2(dx, -dz), box = this.goingGround(a, k, leg), own: number[] = [k];
         for (let j = k + 1; j < a.parts.length && (part.kind === 'gun' ? a.parts[j]!.kind === 'crew' || a.parts[j]!.kind === 'team' : a.parts[j]!.bat === part); j++) own.push(j);
         const c = Math.min(1, Math.max(0, L / leg.D - 1) * 2), share = at.map((q) => q.f + (q.gone - q.f) * c);
-        const block = (q: Bend | null, j: number): Block => { const g = share[j]!, r = q ? onBend(q, g) : { u: g, v: 0, turn: 0 }; return blockOf({ x: A.x + r.u * dx - (dz / L) * r.v, z: A.z + r.u * dz + (dx / L) * r.v, yaw: head + turnOf(part, r.turn) }, box); };
+        const block = (j: number, v: number, turn: number): Block => blockOf({ x: A.x + share[j]! * dx - (dz / L) * v, z: A.z + share[j]! * dz + (dx / L) * v, yaw: head + turnOf(part, turn) }, box);
         const wet = (b: Block): boolean => !!river && this.g.waterAt(b.x, b.z) > EDGE * 0.6;
-        let first = 0;
-        const hit = (q: Bend | null, j: number): number => { const b = block(q, j), t = times[j]!; return (this.standing.free(b, t - dt / 2, t + dt / 2, 0) ? 0 : 2) + (moving.free(b, t - dt / 2, t + dt / 2, 0) ? 0 : 1) + (wet(b) ? 3 : 0); };
-        const bend = goRound(L, (q, most) => {
-          let sum = 0;
-          for (let o = 0; o < n - 1; o++) { const j = (first + o) % (n - 1), h = hit(q, j); if (h) { if (!sum) first = j; sum += h; if (sum >= most) break; } }
-          return sum;
+        /* who is near the way at each of its minutes: looked up once */
+        const wide = Math.min(MOST_ASIDE, L * 0.4) + 1, near: { still: Block[]; go: Block[] }[] = [], at0 = (j: number): { still: Block[]; go: Block[] } => near[j] ??= ((): { still: Block[]; go: Block[] } => {
+          const m = block(j, 0, 0), w = groundBlock(m.x, m.z, head, m.r + wide, m.r + 1), t = times[j]!, only = (l: Block[]): Block[] => l.filter((b) => touch(w, b));
+          return { still: only(this.standing.near(w, t - dt / 2, t + dt / 2)), go: only(moving.near(w, t - dt / 2, t + dt / 2)) };
+        })();
+        const bend = goRound(L, share, (j, v, turn) => {
+          const b = block(j, v, turn), t = times[j]!, on = (o: Block): boolean => touch(b, o, 1);
+          if (!v && !near[j]) return (this.standing.free(b, t - dt / 2, t + dt / 2, 1) ? 0 : 2) + (moving.free(b, t - dt / 2, t + dt / 2, 1) ? 0 : 1) + (wet(b) ? 3 : 0);
+          const o = at0(j);
+          return (o.still.some(on) ? 2 : 0) + (o.go.some(on) ? 1 : 0) + (wet(b) ? 3 : 0);
         });
         for (const j of own) this.bends.get(a)![i]![j] = bend;
-        for (let j = 0; j < n - 1; j++) moving.add(block(bend, j), times[j]! - dt / 2, times[j]! + dt / 2);
+        for (let j = 0; j < n - 1; j++) { const r = bend ? onBend(bend, share[j]!) : null; moving.add(block(j, r?.v ?? 0, r?.turn ?? 0), times[j]! - dt / 2, times[j]! + dt / 2); }
       });
     }
   }
@@ -538,9 +542,9 @@ export class Army {
         const o = bridge?.[k], bend = o || still ? null : this.bends.get(a)![i]![k]!;
         const way: Way = o
           ? { x: A.x, z: A.z, dx, dz, L: this.ways.lines[o.way]!.length, head, from, go, to, depart: o.off - o.form, arrive: Math.max(1, Math.min(next - o.came, onFoot ? DRILL.form : 100)), walked: walked[k]!, still, over: o }
-          : { x: A.x, z: A.z, dx, dz, L: bend?.len ?? L, head, from, go, to: arrive > 0 || still ? to : goes, depart, arrive, walked: walked[k]!, still, ...(bend ? { bend } : {}) };
+          : { x: A.x, z: A.z, dx, dz, L, head, from, go, to: arrive > 0 || still ? to : goes, depart, arrive, walked: walked[k]!, still, ...(bend ? { bend } : {}) };
         now[k] = way.to;
-        if (!still) walked[k]! += way.L;
+        if (!still) walked[k]! += way.bend?.len ?? way.L;
         if (part.kind === 'gun') gun = way;
         return way;
       });
@@ -689,26 +693,26 @@ export class Army {
         /* a part whose way is much longer than the unit's own (the outside of a turning front) keeps an even pace over the whole
            time under way, and does not double the unit's run */
         const c = Math.min(1, Math.max(0, w.L / leg.D - 1) * 2);
-        const g = f + (gone - f) * c, v = at.pace === 'stand' ? 0 : w.L * ((1 - c) * (at.speed / leg.D) + c / leg.going);
-        base.odometer = w.walked + g * w.L + part.seed * 0.37;
+        const g = f + (gone - f) * c, r = w.bend ? onBend(w.bend, g) : null, off = r ? r.v / w.L : 0, go = r ? { yaw: w.go.yaw + turnOf(part, r.turn), flip: w.go.flip } : w.go;
+        const v = at.pace === 'stand' ? 0 : w.L * ((1 - c) * (at.speed / leg.D) + c / leg.going) * (r?.more ?? 1);
+        base.odometer = w.walked + (r?.gone ?? g * w.L) + part.seed * 0.37;
         lay = p.facing[i]!;
         const before = leg.stages[n - 1], since = sec - leg.move0;
         const pace = this.gaitOf(part, at, v, moving);
         const form = this.marching(part, stage === 'form' ? leg.stages[n + 1]! : stage === 'regroup' ? before! : stage, leg.attack);
-        const r = w.bend ? onBend(w.bend, g) : null, u = r?.u ?? g, off = r ? r.v / w.bend!.straight : 0;
-        pose = { ...base, x: w.x + u * w.dx - off * w.dz, z: w.z + u * w.dz + off * w.dx, yaw: w.go.yaw + (r ? turnOf(part, r.turn) : 0), flip: w.go.flip, form, ...pace, free: part.kind === 'gun' || (onFoot && moving && (stage === 'route' || (stage === 'even' && !leg.attack))) };
-        const change = (from: Stand, formTo: Formation, t: number, span: number): void => { Object.assign(pose, { form: from.form, yaw: from.yaw, flip: from.flip, formTo, yawTo: w.go.yaw, flipTo: w.go.flip, blend: Math.min(1, t / span), span }); };
+        pose = { ...base, x: w.x + g * w.dx - off * w.dz, z: w.z + g * w.dz + off * w.dx, yaw: go.yaw, flip: w.go.flip, form, ...pace, free: part.kind === 'gun' || (onFoot && moving && (stage === 'route' || (stage === 'even' && !leg.attack))) };
+        const change = (from: Stand, formTo: Formation, t: number, span: number): void => { Object.assign(pose, { form: from.form, yaw: from.yaw, flip: from.flip, formTo, yawTo: go.yaw, flipTo: go.flip, blend: Math.min(1, t / span), span }); };
         /* forming up, before the first step or on it; the attack column formed at a halt or, with no time for one, on the move */
         if (since < w.depart) change(w.from, form, since, w.depart);
-        else if (stage === 'regroup') { if (onFoot) change({ form, ...w.go }, this.marching(part, leg.stages[n + 1]!, leg.attack), sAt, at.stageLength); }
+        else if (stage === 'regroup') { if (onFoot) change({ form, ...go }, this.marching(part, leg.stages[n + 1]!, leg.attack), sAt, at.stageLength); }
         else if (onFoot && before && MOVING.has(before)) {
           const was = this.marching(part, before, leg.attack), span = Math.min(60, at.stageLength * 0.6);
-          if (was !== form && sAt < span) change({ form: was, ...w.go }, form, sAt, span);
+          if (was !== form && sAt < span) change({ form: was, ...go }, form, sAt, span);
         }
       } else {
         const w = k0 >= 0 ? T.ways[k0]![k]! : null, s0 = T.start[k]!, to = w ? w.to : s0.at;
         const since = w && !w.over ? sec - (w.still ? p.recs[k0 + 1]!.m * 60 : p.legs[k0]!.go1) : Infinity;
-        base.odometer = (w ? w.walked + (w.still ? 0 : w.L) : 0) + part.seed * 0.37;
+        base.odometer = (w ? w.walked + (w.still ? 0 : w.bend?.len ?? w.L) : 0) + part.seed * 0.37;
         lay = p.facing[k0 + 1]!;
         const x = w ? w.x + w.dx : s0.x, z = w ? w.z + w.dz : s0.z;
         if (w && since < w.arrive) {

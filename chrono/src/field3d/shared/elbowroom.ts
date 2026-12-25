@@ -5,17 +5,18 @@
    goes to the nearest free: aside along its own front, or back behind the others, seldom forward. The unit's point and its minutes are not moved.
    That the troops made room for each other is certain; which of them stood aside, and where, is ours. */
 
-export interface Block { /** its middle */ x: number; z: number; yaw: number; /** half its width along the front, half its depth */ hx: number; hz: number }
+export interface Block { /** its middle */ x: number; z: number; yaw: number; /** half its width along the front, half its depth */ hx: number; hz: number; /** its reach from the middle, and its turn's cosine and sine */ r: number; c: number; s: number }
+export const block = (x: number, z: number, yaw: number, hx: number, hz: number): Block => ({ x, z, yaw, hx, hz, r: Math.sqrt(hx * hx + hz * hz), c: Math.cos(yaw), s: Math.sin(yaw) });
 /** The block of a body whose place is (x, z), facing `yaw`, that covers x0…x1 along its front and z0…z1 behind it. */
 export function blockOf(p: { x: number; z: number; yaw: number }, [x0, x1, z0, z1]: readonly [number, number, number, number]): Block {
   const c = Math.cos(p.yaw), s = Math.sin(p.yaw), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
-  return { x: p.x + c * mx - s * mz, z: p.z + s * mx + c * mz, yaw: p.yaw, hx: (x1 - x0) / 2, hz: (z1 - z0) / 2 };
+  return block(p.x + c * mx - s * mz, p.z + s * mx + c * mz, p.yaw, (x1 - x0) / 2, (z1 - z0) / 2);
 }
 /** Whether two blocks come nearer than `gap` metres. */
 export function touch(a: Block, b: Block, gap = 0): boolean {
-  const dx = b.x - a.x, dz = b.z - a.z, reach = Math.hypot(a.hx, a.hz) + Math.hypot(b.hx, b.hz) + gap;
+  const dx = b.x - a.x, dz = b.z - a.z, reach = a.r + b.r + gap;
   if (dx * dx + dz * dz > reach * reach) return false;
-  const ca = Math.cos(a.yaw), sa = Math.sin(a.yaw), cb = Math.cos(b.yaw), sb = Math.sin(b.yaw), c = Math.abs(ca * cb + sa * sb), s = Math.abs(ca * sb - sa * cb);
+  const ca = a.c, sa = a.s, cb = b.c, sb = b.s, c = Math.abs(ca * cb + sa * sb), s = Math.abs(ca * sb - sa * cb);
   return Math.abs(dx * ca + dz * sa) <= a.hx + b.hx * c + b.hz * s + gap && Math.abs(-dx * sa + dz * ca) <= a.hz + b.hx * s + b.hz * c + gap
     && Math.abs(dx * cb + dz * sb) <= b.hx + a.hx * c + a.hz * s + gap && Math.abs(-dx * sb + dz * cb) <= b.hz + a.hx * s + a.hz * c + gap;
 }
@@ -26,7 +27,7 @@ const CELL = 260, key = (i: number, j: number): number => i * 100003 + j;
 export class Taking {
   private readonly cells = new Map<number, Taken[]>();
   private cover(b: Block, gap: number, each: (k: number) => boolean | void): boolean {
-    const r = Math.hypot(b.hx, b.hz) + gap;
+    const r = b.r + gap;
     for (let i = Math.floor((b.x - r) / CELL); i <= Math.floor((b.x + r) / CELL); i++) for (let j = Math.floor((b.z - r) / CELL); j <= Math.floor((b.z + r) / CELL); j++) if (each(key(i, j))) return true;
     return false;
   }
@@ -59,7 +60,7 @@ export const CLEAR = 3;
 /** The least shift that brings a body to free ground: (0, 0) where it stands on it already; null where none is near. */
 export function standAside(taking: Taking, b: Block, from: number, to: number, may: (dx: number, dz: number) => boolean): readonly [number, number] | null {
   if (taking.free(b, from, to, CLEAR)) return [0, 0];
-  const c = Math.cos(b.yaw), s = Math.sin(b.yaw);
+  const { c, s } = b;
   for (const [u, v] of PLACES) {
     const dx = c * u - s * v, dz = s * u + c * v;
     if (taking.free({ ...b, x: b.x + dx, z: b.z + dz }, from, to, CLEAR) && may(dx, dz)) return [dx, dz];
@@ -69,37 +70,64 @@ export function standAside(taking: Taking, b: Block, from: number, to: number, m
 
 /* ───────── going round ─────────
    A body on its way from one place to another goes straight where the ground is free, and otherwise round by the least: it bears to one
-   side, holds that distance and comes back, as a battalion does by the oblique step or by a change of direction. The whole way
-   is a function of the share already gone, so the field can be wound to any second. */
-export interface Bend { /** how far aside, m: to the right of the way, or less than nought to the left */ b: number; /** the shares of the way where it has borne out, and where it begins to come back */ up: number; down: number; /** the length of the way, m, and the straight one's */ len: number; straight: number; s: Float64Array }
-const PARTS = 32, ease = (x: number): number => { const q = Math.min(1, Math.max(0, x)); return q * q * (3 - 2 * q); };
-const out = (b: number, up: number, down: number, u: number): number => b * ease(u / up) * (1 - ease((u - down) / (1 - down)));
-export function bendOf(straight: number, b: number, up: number, down: number): Bend {
-  const s = new Float64Array(PARTS + 1);
-  for (let i = 1; i <= PARTS; i++) s[i] = s[i - 1]! + Math.hypot(straight / PARTS, out(b, up, down, i / PARTS) - out(b, up, down, (i - 1) / PARTS));
-  return { b, up, down, len: s[PARTS]!, straight, s };
+   side and comes back, as a battalion does by the oblique step or by a change of direction. The way is found along and across at once:
+   at each of its stages the body may stand at one of a row of places to the left and the right, and from stage to stage it bears off by half
+   a right angle at the most. The whole way is a function of the share already gone, so the field can be wound to any second. */
+export interface Bend { /** how far to the right of the straight way (to the left: less than nought) at even shares of it, m */ v: Float64Array; /** the metres gone by then */ s: Float64Array; len: number; straight: number }
+const SHARES = 64;
+/** (ours) how far aside a body may go, m, and how much it bears off for a metre forward */
+export const MOST_ASIDE = 420;
+const BEAR = 0.6;
+function bendOf(straight: number, knots: readonly number[]): Bend {
+  const K = knots.length - 1, raw = new Float64Array(SHARES + 1), v = new Float64Array(SHARES + 1), s = new Float64Array(SHARES + 1);
+  for (let i = 0; i <= SHARES; i++) { const x = (i / SHARES) * K, k = Math.min(K - 1, Math.floor(x)); raw[i] = knots[k]! + (knots[k + 1]! - knots[k]!) * (x - k); }
+  /* the corners taken round */
+  const w = Math.max(1, Math.round((SHARES / K) * 0.7));
+  for (let pass = 0; pass < 2; pass++) { for (let i = 0; i <= SHARES; i++) { const r = Math.min(w, i, SHARES - i); let q = 0; for (let j = -r; j <= r; j++) q += raw[i + j]!; v[i] = q / (2 * r + 1); } raw.set(v); }
+  for (let i = 1; i <= SHARES; i++) s[i] = s[i - 1]! + Math.sqrt((straight / SHARES) ** 2 + (v[i]! - v[i - 1]!) ** 2);
+  return { v, s, len: s[SHARES]!, straight };
 }
-/** Where on it a body is that has gone the share g: the share of the straight way `u`, `v` metres to the right of it, turned from it by `turn`. */
-export function onBend(q: Bend, g: number): { u: number; v: number; turn: number } {
-  const at = Math.min(1, Math.max(0, g)) * q.len;
-  let i = 0;
-  while (i < PARTS - 1 && q.s[i + 1]! < at) i++;
-  const u = (i + (at - q.s[i]!) / Math.max(1e-6, q.s[i + 1]! - q.s[i]!)) / PARTS, e = 0.004;
-  return { u, v: out(q.b, q.up, q.down, u), turn: Math.atan2(out(q.b, q.up, q.down, Math.min(1, u + e)) - out(q.b, q.up, q.down, Math.max(0, u - e)), (Math.min(1, u + e) - Math.max(0, u - e)) * q.straight) };
+/** Where a body is that has gone the share g of the straight way: `v` metres to the right of it, turned from it by `turn`, `gone` metres in all, going `more` times as fast. */
+export function onBend(q: Bend, g: number): { v: number; turn: number; gone: number; more: number } {
+  const x = Math.min(1, Math.max(0, g)) * SHARES, i = Math.min(SHARES - 1, Math.floor(x)), f = x - i, d = straightStep(q), slope = (k: number): number => (q.v[Math.min(SHARES, k + 1)]! - q.v[Math.max(0, k - 1)]!) / ((Math.min(SHARES, k + 1) - Math.max(0, k - 1)) * d);
+  const t = slope(i) * (1 - f) + slope(i + 1) * f;
+  return { v: q.v[i]! + (q.v[i + 1]! - q.v[i]!) * f, turn: Math.atan(t), gone: q.s[i]! + (q.s[i + 1]! - q.s[i]!) * f, more: Math.sqrt(1 + t * t) };
 }
-/* (ours) the ways round that are tried, the nearest to the straight one first: how far aside, in steps of 10 m, to 450 m or two fifths of the way */
-const BOWS: readonly (readonly [number, number])[] = [[0.5, 0.5], [0.3, 0.7], [0.15, 0.85], [0.25, 0.3], [0.7, 0.75], [0.12, 0.5], [0.5, 0.88]];
-/** The least bend on which `hits` counts nothing; the one with the fewest hits where there is none; null for the straight way. `hits(bend,
- *  most)` may stop counting at `most`. */
-export function goRound(straight: number, hits: (q: Bend | null, most: number) => number): Bend | null {
-  let least = hits(null, Infinity), best: Bend | null = null;
-  if (!least || straight < 40) return null;
-  for (let a = 10; a <= Math.min(450, straight * 0.4); a += a < 60 ? 10 : a < 200 ? 20 : 50) for (const [up, down] of BOWS) {
-    if (a * 1.5 > Math.min(up, 1 - down) * straight * 1.2) continue;
-    for (const side of [a, -a]) {
-      const q = bendOf(straight, side, up, down), n = hits(q, least);
-      if (n < least) { least = n; best = q; if (!n) return q; }
+const straightStep = (q: Bend): number => q.straight / SHARES;
+/** The way round. `hits(j, v, turn)` says what stands in the way of the body at the moment j of its way (`share[j]` gone), v metres
+ *  to the right; null for the straight way, where that is free or no other is freer. */
+export function goRound(straight: number, share: readonly number[], hits: (j: number, v: number, turn: number) => number): Bend | null {
+  let plain = 0;
+  for (let j = 0; j < share.length; j++) plain += hits(j, 0, 0);
+  if (!plain || straight < 60) return null;
+  let best: Bend | null = null, least = plain;
+  for (const [step, far] of [[10, 100], [21, MOST_ASIDE]] as const) {
+    const K = Math.max(4, Math.min(48, Math.floor((straight * BEAR) / step))), most = Math.max(1, Math.floor(((straight / K) * BEAR) / step + 1e-6)), W = Math.floor(Math.min(far, straight * 0.4) / step), n = 2 * W + 1;
+    const at: number[][] = Array.from({ length: K + 1 }, () => []);
+    share.forEach((g, j) => at[Math.round(g * K)]!.push(j));
+    let cost = new Float64Array(n).fill(Infinity); cost[W] = 0;
+    const back: Int16Array[] = [];
+    for (let k = 1; k <= K; k++) {
+      const next = new Float64Array(n).fill(Infinity), from = new Int16Array(n);
+      for (let c = 0; c < n; c++) {
+        /* from every place one can come back in the stages that are left */
+        if (Math.abs(c - W) > (K - k) * most) continue;
+        for (let q = Math.max(0, c - most); q <= Math.min(n - 1, c + most); q++) { const w = cost[q]! + Math.abs(c - q) * step * 0.0006 + (c === q ? 0 : 0.002); if (w < next[c]! - 1e-12) { next[c] = w; from[c] = q; } }
+        if (next[c] === Infinity) continue;
+        const v = (c - W) * step;
+        let h = Math.abs(v) * 0.00004;
+        for (const j of at[k]!) h += hits(j, v, 0);
+        next[c]! += h;
+      }
+      back.push(from); cost = next;
     }
+    const knots = [0];
+    for (let k = K, c = W; k > 0; k--) { c = back[k - 1]![c]!; knots.push((c - W) * step); }
+    const way = bendOf(straight, knots.reverse());
+    let sum = 0;
+    for (let j = 0; j < share.length && sum < least; j++) { const p = onBend(way, share[j]!); sum += hits(j, p.v, p.turn); }
+    if (sum < least) { least = sum; best = way; }
+    if (!least) break;
   }
   return best;
 }
