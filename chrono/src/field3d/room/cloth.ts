@@ -8,6 +8,13 @@ export const STUFF = { skin: 0, hair: 1, wool: 2, linen: 3, leather: 4, metal: 5
 export type Stuff = (typeof STUFF)[keyof typeof STUFF];
 
 /** how a cloth lies: gathered at an elbow, at a knee, drawn in at the waist, hanging from it, falling from the shoulders, wound aslant */
+/** L-62: a point of the hair says in the fold's place how thin the hair grows there (0 … 1, none), and a point of a brow the same over BROW */
+export const BROW = 2;
+/** a point of a face says there where its eyes are (mm over the soles at rest), how old it is and how blue the shaven jaw (0 … 1 both; the whole of it for a beard) */
+export const faceCode = (eyes: number, old: number, shave: number): number => {
+  const nine = (v: number): number => Math.round(9 * Math.min(1, Math.max(0, v)));
+  return Math.round(eyes * 1000) * 100 + 10 * nine(old) + nine(shave);
+};
 export const FOLD = { hat: 0, sleeve: 1, leg: 2, body: 3, skirt: 4, cloak: 5, toga: 6 } as const;
 export type Fold = (typeof FOLD)[keyof typeof FOLD];
 
@@ -54,6 +61,17 @@ float clSoft = 1.;
 float clBell(float x, float at, float w) { x = (x - at) / w; return exp(-x * x); }
 /* a fold: a round back and a narrow valley, 0 … 1 */
 float clFold(float x) { float s = sin(x); return sqrt(s * s + .03); }
+/* L-62: the furrows of years about the eyes' middle (q, m): across the brow, over the nose, at the eyes' outer corners; 0 … 1 deep */
+float clYears(vec3 q, float old, float g) {
+  float w = smoothstep(.12, .85, old), x = abs(q.x), front = 1. - smoothstep(-.055, -.025, q.z), h = 0.;
+  if (w <= 0. || front <= 0. || q.y < -.03 || q.y > .085) return 0.;
+  float line = .5 + .5 * cos(q.y * 640. + 1.1 * sin(q.x * 44. + g) + .7 * sin(q.x * 97. + g * 2.)); line *= line; line *= line;
+  h = line * line * clBell(q.y, .05, .015) * (1. - smoothstep(.026, .05, x)) * smoothstep(.3, .55, clNoise(vec3(q.x * 34. + g, q.y * 105., g)));
+  h = max(h, .5 * clBell(x, .0064 + .0012 * sin(g) + .12 * (q.y - .02), .0016) * clBell(q.y, .019, .006));
+  vec2 r = vec2(x - .043, q.y + .002); float far = length(r), a = atan(r.y, r.x), ray = .5 + .5 * cos(a * 8.5 + g); ray *= ray; ray *= ray;
+  h = max(h, .8 * ray * smoothstep(.007, .011, far) * (1. - smoothstep(.014, .025, far)) * (1. - smoothstep(.75, 1.05, abs(a))));
+  return h * w * front;
+}
 /* the height of the stuff over the body (m) at the point p of the figure at rest, 1.7 m tall; fine: how much of the nap a pixel still shows */
 float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
   float h = 0., g = fig * 2.4;
@@ -85,7 +103,13 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
     } else h = .0014 * clFold(p.y * 48. + 2. * sin(p.x * 25. + g) + 1.5 * sin(p.z * 29.));
     h *= clSoft;
     if (fine > 0.) h += .00034 * fine * clNoise(p * vec3(210., 260., 210.) + fig);
-  } else if (stuff < .5) { if (fine > 0.) h = .00014 * fine * clNoise(p * 330.); }
+  } else if (stuff < .5) {
+    if (fine > 0.) {
+      h = .00011 * clNoise(p * 330.);
+      if (lies > 1000.) h += .00007 * clNoise(p * 880.) - .0006 * clYears(p - vec3(0., floor(lies * .01) * .001, 0.), floor(mod(lies, 100.) * .1) / 9., g);
+      h *= fine;
+    }
+  }
   else if (stuff < 1.5) {
     /* H-10: hair falls from a whorl on the crown: locks a finger wide, in them strands of a few millimetres and, near by, single hairs */
     float a = atan(p.z - .02, p.x) + 1.6 * smoothstep(1.655, 1.715, p.y) + .12 * sin(p.y * 42. + g); vec2 r = vec2(cos(a), sin(a));
@@ -105,6 +129,36 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
 {
   float s = floor(vCloth.x + .5), px = length(fwidth(vRest));
   clNear = 1. - smoothstep(${(NEAR * 0.6).toFixed(1)}, ${(NEAR * 0.97).toFixed(2)}, length(vViewPosition));
+  /* L-62: hair ends in strands: where it grows thin a strand is there or not, and between two the skin is seen; a brow's hairs lie aslant */
+  if (clNear > 0. && s > .5 && s < 1.5 && vCloth.y > .004) {
+    float brow = step(1.5, vCloth.y), thin = clamp(vCloth.y - 2. * brow, 0., 1.), g = vCloth.z * 2.4, st;
+    if (brow > .5) { float x = abs(vRest.x); st = .65 * clNoise(vec3(vRest.y * 1500. - x * 850., (x + vRest.y) * 110., g)) + .35 * clNoise(vec3(vRest.y * 700. - x * 390., x * 80., g + 7.)); }
+    else {
+      float a = atan(vRest.z - .02, vRest.x) + 1.6 * smoothstep(1.655, 1.715, vRest.y) + .12 * sin(vRest.y * 42. + g); vec2 r = vec2(cos(a), sin(a));
+      st = .34 * clNoise(vec3(r * 27., vRest.y * 17. + g)) + .33 * clNoise(vec3(r * 88., vRest.y * 26. + g)) + .33 * clNoise(vec3(r * 170., vRest.y * 32. + g));
+    }
+    st = clamp((st - .5) * 1.7 + .5, 0., 1.);
+    float w = mix(.1, .55, smoothstep(.0006, .0035, px)), t = mix(-w, 1. + w, thin);
+    diffuseColor.a *= mix(1., smoothstep(t - w, t + w, st), clNear);
+    if (diffuseColor.a < .06) discard;
+  }
+  /* skin is never of one tone: it is redder here and paler there; the furrows are darker; a shaven jaw is blue with what grows under the skin */
+  if (clNear > 0. && s < .5) {
+    float code = floor(vCloth.y + .5), sharp = 1. - smoothstep(.0009, .0024, px);
+    float blot = .6 * clNoise(vRest * 62. + vCloth.z) + .4 * clNoise(vRest * 210. + vCloth.z) - .5;
+    diffuseColor.rgb *= 1. + clNear * blot * vec3(.1, .2, .19);
+    if (code > 1000.) {
+      vec3 q = vRest - vec3(0., floor(code * .01) * .001, 0.); float x = abs(q.x), shave = mod(code, 10.) / 9.;
+      diffuseColor.rgb *= 1. - clNear * sharp * vec3(.2, .3, .3) * clYears(q, floor(mod(code, 100.) * .1) / 9., vCloth.z * 2.4);
+      if (shave > 0. && q.y < .004) {
+        float edge = -.042 + .044 * smoothstep(.034, .07, x) - .01 * clBell(x, .03, .012), on = (1. - smoothstep(edge - .012, edge + .003, q.y)) * smoothstep(-.14, -.112, q.y) * (1. - smoothstep(.0, .03, q.z));
+        on *= smoothstep(.75, 1.35, length(vec2(x / .023, (q.y + .061) / .0085)));
+        float dots = mix(.5, clNoise(vRest * 1050.), sharp);
+        /* (9: he wears a beard, and what grows before the ear is a short beard, not a shaven cheek) */
+        diffuseColor.rgb *= 1. - clNear * shave * on * (.35 + 1.0 * dots) * (shave > .95 ? vec3(.52, .55, .56) : vec3(.31, .26, .2));
+      }
+    }
+  }
   if (clNear > 0. && (s < 4.5 || (s > 5.5 && s < 7.5))) {
     if (s > 1.5 && s < 3.5) clSoft = (s > 2.5 ? 1.15 : 1.) * (.3 + 1.1 * smoothstep(.25, .7, clNoise(vRest * vec3(11., 15., 11.) + vCloth.z * 2.4)));
     float h = clHeight(vRest, s, floor(vCloth.y + .5), vCloth.z, 0.);

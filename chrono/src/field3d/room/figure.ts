@@ -3,6 +3,7 @@
    `tint` (three factors a vertex) for what lies in a fold, under an arm or behind a hem, so that the form reads in flat light too.
    The faces are anyone's: the seed shifts a nose, a jaw, a brow by a few millimetres. They are nobody's likeness. */
 import * as THREE from 'three';
+import { BROW } from './cloth';
 
 type P3 = [number, number, number];
 const TAU = Math.PI * 2;
@@ -39,7 +40,7 @@ export function atDetail<T>(share: number, make: () => T): T {
 /** the share of the full detail that forms are made at now (1 near by, less far off and for the shadows) */
 export const detailNow = (): number => detail;
 export function surface(nu0: number, nv0: number, f: (u: number, v: number) => P3, tint: (u: number, v: number) => number | P3 = () => 1,
-  o: { open?: boolean; keep?: (u: number, v: number) => boolean; least?: number; around?: number } = {}): THREE.BufferGeometry {
+  o: { open?: boolean; keep?: (u: number, v: number) => boolean; least?: number; around?: number; thin?: (u: number, v: number) => number } = {}): THREE.BufferGeometry {
   const nu = Math.min(nu0, Math.max(o.around ?? 6, Math.round(nu0 * detail))), nv = Math.min(nv0, Math.max(o.least ?? 3, Math.round(nv0 * detail)));
   const cols = o.open ? nu + 1 : nu, n = cols * (nv + 1), pos = new Float32Array(3 * n), col = new Float32Array(3 * n), nm = new Float32Array(3 * n), idx = new (n > 65535 ? Uint32Array : Uint16Array)(6 * nu * nv);
   for (let j = 0, k = 0; j <= nv; j++) for (let i = 0; i < cols; i++, k += 3) {
@@ -67,6 +68,8 @@ export function surface(nu0: number, nv0: number, f: (u: number, v: number) => P
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nm, 3));
   g.setAttribute('tint', new THREE.BufferAttribute(col, 3));
+  /* L-62: how thin the hair grows at each point, 0 … 1 (none): near by the sheet ends there in strands (cloth.ts) */
+  if (o.thin && detail >= 1) { const thin = new Float32Array(n); for (let j = 0, k = 0; j <= nv; j++) for (let i = 0; i < cols; i++) thin[k++] = Math.max(0, o.thin(i / nu, j / nv)); g.setAttribute('thin', new THREE.BufferAttribute(thin, 1)); }
   g.setIndex(new THREE.BufferAttribute(index, 1));
   return g;
 }
@@ -461,16 +464,18 @@ export function eyes(face: Face): { white: THREE.BufferGeometry[]; iris: THREE.B
 /** The brows: a band of short hair over each socket, thick or thin, straight or arched, in the hair's colour (darker than grey hair). */
 export function brows(face: Face, seed: number): THREE.BufferGeometry[] {
   const eg = face.eyeGap ?? 1, bt = face.browThick ?? 1, bh = 0.004 * (face.browH ?? 0), out: THREE.BufferGeometry[] = [];
-  for (const side of [-1, 1]) out.push(surface(10, 2, (u, v) => {
+  /* L-62: near by a brow is of hairs lying aslant (cloth.ts), densest along its middle: the sheet is broader by what thins out at its edges */
+  const hairs = detail >= 1, broad = hairs ? 1.75 : 1;
+  for (const side of [-1, 1]) out.push(surface(hairs ? 14 : 10, hairs ? 4 : 2, (u, v) => {
     /* from the nose's root out to the temple: higher in its middle third, thinning at the ends */
     const x = side * (0.013 + 0.039 * u) * eg, arch = 0.0035 * Math.sin(Math.PI * Math.min(1, u * 1.25)), w = (0.0016 + 0.0021 * bt) * (1 - 0.6 * u ** 2) * (0.6 + 0.4 * Math.sin(Math.PI * Math.min(1, u * 3)));
     /* P-8: the inner end raised or drawn down; one brow a little higher than the other */
-    const y = 0.0205 + bh + arch - 0.002 * u + 0.0024 * (face.browSlant ?? 0) * (1 - u) ** 1.5 + side * 0.0011 * (face.browAsym ?? 0) + (v - 0.5) * 2 * w;
+    const y = 0.0205 + bh + arch - 0.002 * u + 0.0024 * (face.browSlant ?? 0) * (1 - u) ** 1.5 + side * 0.0011 * (face.browAsym ?? 0) + (v - 0.5) * 2 * w * broad;
     let lo = -Math.PI / 2, hi = 0;
     for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; if (headAt(y, Math.cos(m), Math.sin(m), face)[0] < Math.abs(x)) lo = m; else hi = m; }
     const m = (lo + hi) / 2, p = headAt(y, side * Math.cos(m), Math.sin(m), face, 0.0006 + 0.0012 * bt * Math.sin(Math.PI * v));
     return p;
-  }, (u, v) => 0.8 + 0.3 * Math.sin(u * 40 + v * 3 + seed), { open: true }));
+  }, (u, v) => 0.8 + 0.3 * Math.sin(u * 40 + v * 3 + seed), { open: true, thin: (u, v) => BROW + Math.min(1, Math.max(0.12 + 0.88 * Math.abs(2 * v - 1) ** 1.8, 1 - smooth(0, 0.1, u), smooth(0.72, 1, u))) }));
   return out;
 }
 /** The mouth drawn, not only painted: the dark parting of the lips and the red of the upper and the lower lip, laid on the face just
@@ -574,7 +579,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   const vol = o.volume ?? 0, curl = o.curl ?? 0, crown = o.crown ?? 0, fringe = (o.fringe ?? 0) * (1 - 0.6 * (o.bald ?? 0));
   const thick = ((cut === 'wig' ? 0.017 : cut === 'short' ? 0.0105 : 0.013) + 0.014 * vol) * (1 - 0.45 * crown), nape = (cut === 'long' ? -0.105 : -0.062) - 0.06 * (o.nape ?? 0);
   /* the line of the hair by the direction about the head: high over the brow, down past the ears, low at the nape */
-  const line = (c: number, s: number): number => {
+  const line0 = (c: number, s: number): number => {
     /* P-8: |c| rounded at the middle of the brow, so that no term of the line breaks there into a V */
     const front = smooth(0.35, -0.9, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, bw = o.burnW ?? 0, ac = Math.sqrt(c * c + 0.006);
     /* P-8: the hair comes down before the ear in a curve, not a square notch under the temple */
@@ -592,10 +597,18 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   };
   /* the top of the hair: the crown, or round a bald one the fringe left at the sides and the back, brought up over the temples */
   /* P-14: round a bald crown the fringe's upper edge is uneven, a few millimetres up and down, not cut along a ruler */
-  const top = (c: number, s: number): number => crown ? Math.min(0.114, 0.114 - crown * (0.114 - 0.026 - 0.03 * smooth(-0.2, 0.8, s)) + crown * 0.006 * smooth(0.1, -0.62, s) * smooth(0.55, 0.85, Math.abs(c))
+  const top = (c: number, s: number): number => crown ? 0.42 * topBand + Math.min(0.114 - 0.42 * topBand, 0.114 - crown * (0.114 - 0.026 - 0.03 * smooth(-0.2, 0.8, s)) + crown * 0.006 * smooth(0.1, -0.62, s) * smooth(0.55, 0.85, Math.abs(c))
     + crown * (0.0028 * Math.sin(c * 19 + s * 7 + seed * 2) + 0.0016 * Math.sin(c * 43 - s * 11 + seed))) : 0.114;
+  /* L-62: near by the hair grows thinner over a band at its line and ends in strands (cloth.ts), a finger's breadth at the nape and less at
+     the brow; the sheet reaches a little past the line, so that the eye finds the line where it was */
+  const strands = detail >= 1 && cut !== 'wig', band = (s: number): number => strands ? (0.011 + 0.004 * (o.temple ?? 0)) + (cut === 'short' ? 0.02 : 0.007) * smooth(-0.1, 0.6, s) : 0;
+  const line = (c: number, s: number): number => line0(c, s) - 0.42 * band(s), topBand = crown && strands ? 0.012 : 0;
+  /** the hair's height above its line at the direction t, across the line and not only up it */
+  const across = (t: number, up: number, edge: (c: number, s: number) => number): number => { const e = 0.006, [c1, s1] = round(t - e), [c3, s3] = round(t + e), run = (edge(c3, s3) - edge(c1, s1)) / (2 * e * TAU * 0.088); return up / Math.sqrt(1 + run * run); };
   /* with fewer sides the skull's flats would come through the hair's: there it stands a little farther off, with rows enough for the back of the head */
   const lift = (crown ? 0.006 : 0.011) * (1 - detail);
+  /* L-62: the rings lie close at the line and close again on the crown, so that the top of the head is round and not a lid */
+  const rise = (v: number): number => Math.sin((Math.PI / 2) * v ** 1.3);
   const strand = (a: number, y: number): number => Math.sin(a * 7 + seed * 5 + 1.6 * Math.sin(y * 34 + a * 2)) * 0.6 + Math.sin(a * 13 - y * 26 + seed) * 0.4;
   const curls = (a: number, y: number): number => Math.sin(a * 11 + seed * 3 + Math.sin(y * 70 + a * 5) * 2.2) * Math.sin(y * 95 + a * 4 + seed);
   /* a known face gets a finer line of hair, so that its brow and temples read without steps */
@@ -603,10 +616,10 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
      the line at the brow, the temples and before the ears runs without steps */
   const hairTurn = (u: number): number => { const a = u * 2; return a < 1 ? 0.5 + a * 0.5 + 0.052 * Math.sin(a * TAU) : (a - 1) * 0.5; };
   /* H-22: the hair closes over the top of the head: seen from above once a hat is off */
-  const over = headAt(0.114, 0, 1, face, thick * 0.8), under = headAt(0.114, 0, -1, face, thick * 0.8), whorl: P3 = [0, over[1] + 0.7 * thick + 0.0015, (over[2] + under[2]) / 2];
+  const over = headAt(0.114, 0, 1, face, thick * 0.8), under = headAt(0.114, 0, -1, face, thick * 0.8), whorl: P3 = [0, over[1] + 0.7 * thick - 0.0028, (over[2] + under[2]) / 2];
   const out = [surface(fine ? 60 : 44, fine ? 16 : 11, (u, v) => {
     if (v >= 1 && !crown) return whorl;
-    const t = hairTurn(u), [c, s] = round(t), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * v ** 1.45 : hi - 0.003 * (1 - v);
+    const t = hairTurn(u), [c, s] = round(t), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * rise(v) : hi - 0.003 * (1 - v);
     /* thick on the crown, thinning to nothing at its lines; where there is no hair the surface lies under the skin */
     /* P-8: the hair comes out of the skin over a wider band, so that its edge lies close to the skin and is not a cliff */
     const k = low < hi - 0.003 ? smooth(low - 0.002, low + 0.03 - 0.012 * fringe * bell(c, 0, 0.4), y) ** 1.3 * (crown ? smooth(hi + 0.004, hi - 0.018, y) : 1) : 0;
@@ -620,7 +633,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
     /* S-9: over a whole crown the last ring draws together into a point, else a coin of bare skin is seen from above */
     const shut = crown || low >= hi - 0.003 ? 0 : smooth(0.103, 0.1109, y) ** 3;
-    return [p[0] * (1 - 0.93 * shut), p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown) + 0.0015 * shut, p[2] - fwd + 0.93 * (0.006 - p[2]) * shut];
+    return [p[0] * (1 - 0.93 * shut), p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown) - 0.002 * shut, p[2] - fwd + 0.93 * (0.006 - p[2]) * shut];
   /* P-8: at its very line the hair is thinner and the skin shows through it: a little lighter there, not a dark rim */
   }, (u, v) => {
     /* H-10: locks are a little lighter or darker (the strands themselves are the stuff's, cloth.ts); at its line the hair thins and the skin comes
@@ -628,11 +641,17 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     const a = hairTurn(u) * TAU, w = (0.93 + 0.07 * strand(a, v * 0.1) + 0.1 * curl * curls(a, v * 0.1)) * (0.88 + 0.12 * v), s = Math.sin(a), short = cut === 'short' ? smooth(-0.1, 0.5, s) : 0;
     /* P-14: no edge like a helmet's or a cut wedge: the skin comes through wider where the line goes up at the temples, at the fringe's
        upper edge round a bald crown, and all over where the band of hair runs out to nothing at the temples */
-    const t2 = hairTurn(u), [c2, s2] = round(t2), band = top(c2, s2) - line(c2, s2), ac2 = Math.sqrt(c2 * c2 + 0.006), temples = Math.min(1, (o.temple ?? 0) + (o.bald ?? 0) + crown) * bell(ac2, 0.6, 0.24) * smooth(-0.1, 0.4, s2);
-    const fLow = 1 - smooth(0, 0.07 + 0.13 * short + 0.1 * temples, v), fTop = crown ? smooth(0.84, 1, v) * (0.75 + 0.25 * Math.sin(a * 29 + seed * 5)) : 0, fThin = crown ? smooth(0.032, 0.006, band) : 0;
-    const f = toSkin && cut !== 'wig' ? (0.8 + 0.2 * Math.sin(a * 37 + seed * 9)) * Math.max(fLow, fTop, fThin) : 0;
+    const t2 = hairTurn(u), [c2, s2] = round(t2), breadth = top(c2, s2) - line(c2, s2), ac2 = Math.sqrt(c2 * c2 + 0.006), temples = Math.min(1, (o.temple ?? 0) + (o.bald ?? 0) + crown) * bell(ac2, 0.6, 0.24) * smooth(-0.1, 0.4, s2);
+    const fLow = 1 - smooth(0, 0.07 + 0.13 * short + 0.1 * temples, v), fTop = crown ? smooth(0.84, 1, v) * (0.75 + 0.25 * Math.sin(a * 29 + seed * 5)) : 0, fThin = crown ? smooth(0.032, 0.006, breadth) : 0;
+    const f = toSkin && cut !== 'wig' ? (0.8 + 0.2 * Math.sin(a * 37 + seed * 9)) * Math.max(fLow, fTop, fThin) * (strands ? 0.4 : 1) : 0;
     return f ? [w + (toSkin![0] - w) * f, w + (toSkin![1] - w) * f, w + (toSkin![2] - w) * f] : w;
-  }, { least: crown ? 11 : 7, around: crown ? 36 : 6 })];
+  }, { least: crown ? 11 : 7, around: crown ? 36 : 6, ...(strands ? { thin: (u: number, v: number): number => {
+    const t = hairTurn(u), [c, s] = round(t), low = line(c, s), hi = top(c, s);
+    if (low >= hi - 0.003) return 1;
+    const y = low + (hi - low) * rise(v), d = across(t, y - low, line), e = crown ? across(t, hi - y, top) : 1;
+    /* the whole band runs out at the temples: thinner there all over */
+    return Math.max(1 - smooth(0, band(s), d), crown ? 1 - smooth(0, topBand, e) : 0, smooth(0.02, 0.004, hi - low));
+  } } : {}) })];
   if (cut === 'bun') out.push(...knotOf(o));
   /* P-11: near by, a known face's hair ends in locks, not in the edge of a cap: at the temples, before the ears and over the brow each
      lock lies on the hair and runs out past its edge by a few millimetres, the way the hair is combed (down, and forward where it is
@@ -695,7 +714,9 @@ export function beardOf(face: Face, len: number, seed: number, o: BeardStyle = {
     /* whiskers keep to the cheek down to the jaw: no gathering under the chin */
     if (o.chops) return [p[0], p[1] - drop * 0.4, p[2]];
     return [p[0] * (1 - (0.35 - 0.3 * spread) * smooth(0.75, 1, v) - 0.4 * point * smooth(0.6, 1, v)) * wide, p[1] - drop, p[2] + 0.02 * smooth(0.8, 1, v) - spread * 0.012 * smooth(0.6, 1, v)];
-  }, (u, v) => 0.85 + 0.2 * strand(u * 3, v), { open: true, ...(o.chops ? { keep: (u: number) => Math.abs(u - 0.5) > 0.2 } : {}) }));
+  }, (u, v) => 0.85 + 0.2 * strand(u * 3, v), { open: true, ...(o.chops ? { keep: (u: number) => Math.abs(u - 0.5) > 0.2 } : {}),
+    /* L-62: it thins out over the cheek and before the ear, and its lower end is of single hairs */
+    thin: (u, v) => Math.max(1 - smooth(0, 0.16, v), 1 - smooth(0, 0.05, Math.min(u, 1 - u)), 0.85 * smooth(0.8, 1, v), o.chops ? 1 - smooth(0.2, 0.26, Math.abs(u - 0.5)) : 0) }));
   return out;
 }
 /** A moustache's breadth (`k`, 1), how far its ends hang down past the mouth (`droop`), how thick it is (1). */
@@ -706,7 +727,7 @@ export function moustacheOf(face: Face, k: number, seed: number, o: TashStyle = 
     const e = Math.abs(u * 2 - 1), x = (u * 2 - 1) * 0.034 * k, y = -0.0455 - 0.012 * e ** 1.6 - 0.02 * droop * e ** 2.2 + (v - 0.5) * 0.013 * th * (1 - 0.75 * (u * 2 - 1) ** 2), q = x / (0.0605 * face.jaw), c = q, s = -Math.sqrt(Math.max(0.04, 1 - q * q));
     const p = headAt(y, c, s, face, 0.006 * th * Math.sin(v * Math.PI));
     return p;
-  }, (u, v) => 0.9 + 0.16 * Math.sin(u * 50 + v * 3 + seed), { open: true });
+  }, (u, v) => 0.9 + 0.16 * Math.sin(u * 50 + v * 3 + seed), { open: true, thin: (u, v) => Math.max(0.75 * Math.abs(2 * v - 1) ** 3, 1 - smooth(0, 0.12, Math.min(u, 1 - u))) });
 }
 
 /** A pince-nez on the bridge of the nose: two oval rims of thin metal and the spring between them. */

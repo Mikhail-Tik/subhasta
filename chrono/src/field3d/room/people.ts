@@ -22,7 +22,7 @@ import { busy, type Now } from './acts';
 import { singing } from './song';
 import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
-import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, type Fold, type Stuff } from './cloth';
+import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, faceCode, type Fold, type Stuff } from './cloth';
 import { openCoat, bareFoot, armOf, atDetail, detailNow, band, bandage, bowler, wideHat, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, shoulderStrap, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
 import { detailedHead, hasDetailedHead } from './heads';
 import { ageOf, likenessOf, type Likeness } from './likeness';
@@ -685,6 +685,10 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   const has = (e: DressSpec['extras'][number]): boolean => d.extras.includes(e), seed = man + 0.4;
   /* the face: a person's from the portraits over a neutral one; anyone else's own traits from the seed (P-3) */
   const face = faceFor(fig, twin, year);
+  /* L-62: what the skin of the face is drawn by near at hand (cloth.ts): where the eyes are, the years, the shaven jaw of a man, bluer the darker his hair */
+  const years = Math.max(0.12, looks?.old ?? 0, face.old ?? 0), eyesAt = NECK_TOP + (headY + 0.003 * face.long * (woman ? 0.95 : 1) - NECK_TOP) * (1 + bigger) - drop;
+  const pale = new THREE.Color(looks?.hair ?? d.hair).getHSL({ h: 0, s: 0, l: 0 }).l, bearded = like ? !!like.beard : !!d.beard;
+  const ofFace = detailNow() < 1 ? FOLD.hat : faceCode(eyesAt, childOf(fig) ? 0 : years, woman || childOf(fig) ? 0 : bearded && pale < 0.3 ? 1 : 0.85 * (0.45 + 0.55 * habit(fig.id, 52)) * (1 - 0.75 * pale));
   const put = (g: THREE.BufferGeometry, off = 0): THREE.BufferGeometry => { if (off) g.userData.off = off; return g.scale(s, s, s); };
   /* legs: thigh from the hip joint to the knee, shin from the knee to the ankle, the shoe */
   const boots = has('boots') || has('jackboots') || wears?.feet === 'boots', close = d.shin === 'skin' || d.shin === 'light' || d.shin === 'accent';
@@ -1088,6 +1092,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   let o = 0, e = 0;
   for (const p of pieces) {
     const g = p.g, tint = g.getAttribute('tint') as THREE.BufferAttribute | undefined, at = g.getAttribute('position') as THREE.BufferAttribute, n = at.count;
+    const thin = g.getAttribute('thin') as THREE.BufferAttribute | undefined;
     const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, hatted = !!g.userData.hat, lip = g.userData.lip as Float32Array | undefined, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
     c.set(p.color);
     for (let i = 0, k = 3 * o; i < n; i++, k += 3) {
@@ -1097,7 +1102,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
       into.aSkin[k] = lip ? skinCode(2, 0, KIND.lip) : worn ? skinCode(2, 0, KIND.hat) : lid ? skinCode(2, 0, KIND.lid) : slot ? code + 256 * KIND.prop : code + 256 * kind;
       into.aSkin[k + 1] = lip ? lip[i]! : lid || slot || worn ? 0 : w; into.aSkin[k + 2] = lip ? (g.userData.lipZ as Float32Array)[i]! : lid && (bigger || drop) ? (NECK_TOP + (lid / s - NECK_TOP) * (1 + bigger) - drop) * s : lid || slot || z + off;
       into.aBone[o + i] = back ? ROOT : p.on ? p.bone : boneOfPoint(p.bone, y);
-      into.aStuff[k] = p.stuff; into.aStuff[k + 1] = p.fold; into.aStuff[k + 2] = s;
+      into.aStuff[k] = p.stuff; into.aStuff[k + 1] = p.stuff === STUFF.hair ? thin?.getX(i) ?? 0 : p.stuff === STUFF.skin && p.bone === HEAD && !p.on ? ofFace : p.fold; into.aStuff[k + 2] = s;
     }
     if (p.face) into.aFace.fill(p.face, o, o + n);
     if ((looks?.stout || like?.build?.chest || like?.build?.belly) && (p.bone === ROOT || p.bone === SKIRT)) stouten(g, looks?.stout ?? 0, s, like?.build?.chest ?? 0, like?.build?.belly ?? 0);
@@ -1272,7 +1277,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
     return [step(32), step(33), 0.03 + 0.1 * k];
   });
   const dress = (near: boolean): THREE.MeshStandardMaterial => {
-    const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.3 });
+    const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.3, alphaToCoverage: near && !o.field });
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms);
       shader.vertexShader = shader.vertexShader
@@ -1298,7 +1303,8 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
             float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
             if (n > keep * 1.1 - 0.1) discard;
           }`)
-        .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR))
+        /* (the field draws its own last line, whose alpha is not the coverage: there a strand is whole or none) */
+        .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR) + (near && o.field ? '\nif (diffuseColor.a < .5) discard;' : ''))
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH)
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + CLOTH_METAL)
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + clothNormal(near))
