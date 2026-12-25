@@ -722,7 +722,9 @@ function buildNight(data: RoomScene, cover: number) {
   const [, y = 1800, m = 6, d = 21] = (/^([+-]?\d+)-(\d\d)-(\d\d)/.exec(data.date) ?? []).map(Number), jdn = gregorianToJdn({ y, m, d }), phi = data.lat * D2R;
   const stars = buildStars({ glsl: `${CLOUDS_GLSL}\nuniform float uVeilT; float veiled(vec3 ray) { return clouds(ray, vec3(0., 1., 0.), uVeilT, ${cover.toFixed(2)}).x; }`, uniforms: { uVeilT: clock } }, 100.2, clock, 1);
   const moonlight = new THREE.DirectionalLight(0xa9bfe6, 0), sun = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-  moonlight.visible = false;
+  /* D-65: the moonlight always counts among the scene's lights, at no strength while the moon gives none: a light that comes and
+     goes changes the number of lights every shader is made for, and every program of the scene was made again in one frame (the
+     weaver's izba at Gorodnya, where the night comes with its own hour: 4–5.7 s without a graphics card) */
   stars.group.add(moonlight, moonlight.target);
   return {
     group: stars.group, stars,
@@ -730,7 +732,7 @@ function buildNight(data: RoomScene, cover: number) {
       sun.copy(l.sun).applyAxisAngle(up, -(data.north ?? 0) * D2R);
       const hour = 12 + (Math.atan2(-sun.x, sun.y * Math.cos(phi) + sun.z * Math.sin(phi)) * 12) / Math.PI;
       stars.set(jdn, hour, data.lat, data.lng, l.sun.y, 1, data.north ?? 0);
-      moonlight.position.copy(stars.moon).multiplyScalar(100); moonlight.intensity = 0.9 * stars.light; moonlight.visible = stars.light > 0.02;
+      moonlight.position.copy(stars.moon).multiplyScalar(100); moonlight.intensity = stars.light > 0.02 ? 0.9 * stars.light : 0;
     },
     dispose(): void { moonlight.dispose(); stars.dispose(); },
   };
