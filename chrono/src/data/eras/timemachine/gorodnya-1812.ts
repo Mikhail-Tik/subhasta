@@ -74,6 +74,8 @@ export const HUT_FABRIC: FabricPart[] = [
   /* the table of the house under the windows, benches about the red corner */
   bx(TABLE.x - TABLE.w / 2, TABLE.x + TABLE.w / 2, F + TABLE.h - 0.05, F + TABLE.h, TABLE.z - TABLE.d / 2, TABLE.z + TABLE.d / 2, 'oak', 0x6b5039),
   ...([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([a, b]) => bx(TABLE.x + a * (TABLE.w / 2 - 0.1) - 0.035, TABLE.x + a * (TABLE.w / 2 - 0.1) + 0.035, F, F + TABLE.h - 0.05, TABLE.z + b * (TABLE.d / 2 - 0.09) - 0.035, TABLE.z + b * (TABLE.d / 2 - 0.09) + 0.035, 'oak', 0x523d2b)),
+  /* H-46: a block of a stool at the table's near side: Ségur (t. II, p. 128) has the emperor sit at the table of this hut; its make is ours */
+  bx(4.42, 4.78, F, F + 0.44, 1.98, 2.3, 'timber', 0x6a5238),
   ...bench(4.75, 0.24, 3.6, true), ...bench(W - 0.24, 3.0, 3.4, false),
   /* the shelf of the red corner with a dark board on it; a shelf for the crocks by the stove */
   bx(W - 0.42, W, F + 1.72, F + 1.75, 0, 0.42, 'board', 0x5a4633), bx(W - 0.3, W - 0.02, F + 1.75, F + 2.06, 0.02, 0.05, 'oak', 0x3a2a1e), bx(W - 0.26, W - 0.06, F + 1.79, F + 2.02, 0.05, 0.056, 'timber', 0x6a4a22),

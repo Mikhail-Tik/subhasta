@@ -6,7 +6,7 @@
    The sources tell that such things were; who met whom, at which spot and in what order is ours, and every story says so. */
 import type { Figure } from '../../types/sandbox';
 import type { Provenance } from '../../types/chronoglobe';
-import type { Tales } from '../../core/stories';
+import type { Step, Tales } from '../../core/stories';
 import { hut } from '../eras/timemachine/gorodnya-1812';
 import { at, once, ours } from './tell';
 
@@ -77,7 +77,8 @@ const tarutino: Tales = { stories: [
       widow: { steps: [
         { t: 0, does: 0 },
         { t: 26, face: [6.35, 27.35], does: { act: 'hold', holds: 'bread', with: 'buyer', note: ours('Берёт хлеб.', 'Наше допущение.', MD3('126')) } },
-        { t: 50, does: 0 }] },
+        { t: 48, low: 'kneel', does: { act: 'pray', note: ours('Опустилась на колени и молится за мужа.', 'В лагере «проливались слезы о падших за родину» (с. 126), беженцы из Москвы и Смоленска молились «с коленопреклонением» (с. 119). Эта женщина и эта минута — наши.', MD3('119, 126')) } },
+        { t: 72, low: 'up', does: 0 }] },
       clerk: { steps: [
         { t: 0, does: 0 },
         { t: 18, does: { act: 'count', holds: 'coins', goal: 'Хозяину отчитаться за каждый рубль.', note: ours('Пересчитывает выручку.', 'Приказчики торговали по приказу хозяев «за самую умеренную цену» — с. 126; счёт денег — наше.', MD3('125–126')) } },
@@ -95,7 +96,42 @@ const adjutant: Figure = { id: 'adjutant', space: 'street', dress: 'general-1812
 const driver: Figure = { id: 'driver', space: 'street', dress: 'peasant-19c', pose: 'stand', at: [15.6, 13.5], turn: -80, height: 1.7, years: 44, palette: [0x7a6a52, 0x5a5048, 0x6a3a26], wears: { feet: 'boots' },
   note: ours('Погонщик обозной телеги.', NOBODY + 'Первыми из-под Москвы той ночью пошли обозы: «Обозам тотчас идти на Рязанскую дорогу» — Михайловский-Данилевский, ч. 2, с. 292. Этот человек и его телега — наши.', MD2('292')) };
 
+/* H-46: the council in the izba (Михайловский-Данилевский, ч. 2, с. 285–290, read page by page). That Kutuzov rose from his chair to give the order is his (с. 290); that the generals rose after him is ours */
+const COUNCIL = 'Протокола не вели (с. 286): автор пересказывает донесения и записки участников. Порядок и жест — наши.';
+const say = (t: number, says: string, text: string, pages: string, act: 'talk' | 'argue' = 'talk', more: Partial<Step> = {}): Step =>
+  ({ t, ...more, does: { act, with: 'kutuzov', says, note: once(text, `Михайловский-Данилевский, ч. 2, с. ${pages}. ${COUNCIL}`, MD2(pages)) } });
+const hears = (t: number, text = 'Слушает.'): Step => ({ t, does: { act: 'listen', with: 'kutuzov', note: ours(text, COUNCIL, MD2('286–290')) } });
+/** the seated ones get up when the commander does, each in their own time, and sit down for the next round */
+const rises = (t: number, text = 'Встал вслед за главнокомандующим.'): Step[] => [{ t, low: 'up', does: { act: 'wait', holds: 'none', with: 'kutuzov', note: ours(text, `Что генералы встали, источник не пишет: обычай при старшем. ${COUNCIL}`, MD2('290')) } }, { t: t + 34, low: 'sit', does: 0 }];
+const council: Tales['stories'][number] = { id: 'council', round: 196,
+  tells: once('Генералы спорят, отдавать ли Москву. Кутузов слушает всех, потом встаёт со стула и берёт решение на себя.', `Михайловский-Данилевский, ч. 2, с. 285—290. ${COUNCIL}`, MD2('285–290')),
+  cast: {
+    kutuzov: { pose: 'sit', steps: [
+      { t: 0, does: { act: 'talk', with: 'barclay', says: '«Доколе будет существовать армия, до тех пор останется надежда счастливо довершить войну».', note: once('Открывает совет.', `Михайловский-Данилевский, ч. 2, с. 285—286, с пропуском. ${COUNCIL}`, MD2('285–286')) } },
+      { t: 17, does: { act: 'listen', with: 'barclay', note: ours('Слушает Барклая.', COUNCIL, MD2('286')) } },
+      { t: 38, does: { act: 'listen', with: 'bennigsen', note: ours('Слушает Беннигсена.', COUNCIL, MD2('287')) } },
+      { t: 74, does: { act: 'listen', with: 'ostermann', note: ours('Слушает Остермана.', COUNCIL, MD2('289')) } },
+      { t: 94, does: { act: 'listen', with: 'raevsky', note: ours('Слушает Раевского.', COUNCIL, MD2('289')) } },
+      { t: 114, does: { act: 'talk', with: 'raevsky', says: '«С потерею Москвы не потеряна Россия. Первою обязанностью поставляю сохранить армию».', note: once('Заключает совет.', `Михайловский-Данилевский, ч. 2, с. 290. ${COUNCIL}`, MD2('290')) } },
+      { t: 134, low: 'up', does: { act: 'talk', with: 'bennigsen', says: '«Приказываю отступать».', note: once('Встал со стула и отдал приказ.', 'Михайловский-Данилевский, ч. 2, с. 290: «Сказав, он встал со стула и присовокупил: „Приказываю отступать“».', MD2('290')) } },
+      { t: 154, does: { act: 'wait', holds: 'none', mind: '«Знаю, что ответственность обрушится на меня, но жертвую собою для блага Отечества».', note: once('Молчит.', 'Слова — с. 290, он сказал их вслух перед самым приказом.', MD2('290')) } },
+      { t: 176, low: 'sit', does: 0 }] },
+    barclay: { pose: 'sit', steps: [
+      hears(0), say(18, '«Горестно оставить столицу, но если мы не лишимся мужества… овладение Москвою приготовит гибель Наполеону».', 'Предлагает оставить Москву, чтобы сберечь армию.', '286'),
+      hears(38, 'Слушает возражения.'), say(57, '«Надлежало ранее помышлять о наступательном движении».', 'Отвечает Беннигсену: теперь уже поздно.', '288', 'argue'), hears(74), ...rises(137)] },
+    bennigsen: { steps: [
+      hears(0), say(38, '«Стыдно оставить столицу без выстрела!»', 'Предлагает драться.', '287', 'argue'), hears(57, 'Слушает ответ Барклая.'),
+      { t: 136, does: { act: 'wait', holds: 'none', with: 'kutuzov', note: ours('Замолчал: решено без него.', COUNCIL, MD2('290')) } }, { t: 176, does: 0 }] },
+    ostermann: { pose: 'sit', steps: [hears(0), say(74, '«Москва не составляет России. Наша цель не в одном защищении столицы, но всего Отечества».', 'Он за отступление.', '289'), hears(93), ...rises(139)] },
+    raevsky: { pose: 'sit', steps: [hears(0), say(94, '«Россия не в Москве, среди сынов она».', 'Приехал последним. Советует отступить без боя.', '289'), hears(113), ...rises(138)] },
+    konovnitsyn: { pose: 'sit', steps: [hears(0), ...rises(140, 'Встал. Он был за бой.')] },
+    dokhturov: { pose: 'sit', steps: [hears(0), ...rises(141, 'Встал. Он был за бой.')] },
+    uvarov: { pose: 'sit', steps: [hears(0), ...rises(138, 'Встал. Он был за бой.')] },
+    toll: { steps: [hears(0), { t: 60, does: { act: 'read', holds: 'none', note: ours('Смотрит на карту.', COUNCIL, MD2('288')) } }, { t: 114, does: 0 }] },
+  } };
+
 const fili: Tales = { people: [adjutant, driver], stories: [
+  council,
   { id: 'news', round: 84,
     tells: ours('Гренадеры ждут, что решат в избе. Офицер выходит на улицу, но сказать ему пока нечего.', '«Неописанно было любопытство узнать об его решении»; потом весть разошлась «шёпотом» — ч. 2, с. 290—291. ' + FILI, MD2('290–291')),
     cast: {
@@ -369,14 +405,14 @@ const maloyaroslavets: Tales = { people: [konovnitsyn, wounded, comrade], storie
     tells: once('Ночь в избе ткача. Бессьер докладывает: русских не сбить. Наполеон молчит, ходит и говорит Коленкуру то, чего не скажет маршалам.', 'Доклад Бессьера в одиннадцать вечера — Сегюр, т. II, с. 120—121; разговор с Коленкуром за час до рассвета — его мемуары, p. 171—172. Ночь здесь сжата в три минуты; кто где стоял, — наше.', SEGUR('120–121'), CAUL('171–172')),
     cast: {
       napoleon: { steps: [
-        { t: 0, does: 0 },
+        { t: 0, low: 'sit', does: { act: 'doze', note: ours('Сидит у стола, опустив голову.', 'Таким его видел Сегюр в той же избе на совете: «сидит у стола, голова опирается на руки, которые закрывают лицо» (т. II, с. 128, перевод редакции); что он сидел и этой ночью — наше допущение.', SEGUR('128')) } },
         { t: 15, face: hut(4.05, 3.2), does: { act: 'listen', with: 'bessieres', note: once('Слушает доклад.', 'Сегюр, т. II, с. 120—121.', SEGUR('120–121')) } },
-        { t: 30, does: { act: 'talk', with: 'bessieres', says: '«О небо! Хорошо ли вы видели? Правда ли это? Вы мне за это отвечаете?»', note: once('Всплёскивает руками.', '«O ciel!.. avez-vous bien vu? est-il bien vrai? m’en répondez-vous?» — Сегюр, т. II, с. 121, перевод редакции.', SEGUR('121')) } },
+        { t: 30, low: 'up', does: { act: 'talk', with: 'bessieres', says: '«О небо! Хорошо ли вы видели? Правда ли это? Вы мне за это отвечаете?»', note: once('Всплёскивает руками.', '«O ciel!.. avez-vous bien vu? est-il bien vrai? m’en répondez-vous?» — Сегюр, т. II, с. 121, перевод редакции.', SEGUR('121')) } },
         { t: 56, face: hut(4.7, 0), does: { act: 'wait', holds: 'none', mind: '«Кутузов, старик, скиф, его опередил!»', note: once('Скрестил руки, опустил голову и застыл.', 'Сегюр, т. II, с. 121, перевод редакции; мысли императора передаёт Сегюр.', SEGUR('121')) } },
         { t: 84, by: [hut(3.6, 2.5), hut(3.35, 3.55)] },
         { t: 96, by: [hut(4.5, 3.35), hut(5.45, 3.1)], face: hut(4.45, 3.75), does: { act: 'talk', with: 'caulaincourt', says: '«Плохо дело. Я каждый раз бью русских, но это ни к чему не ведёт».', note: once('Говорит Коленкуру наедине.', '«This is a bad business. I beat the Russians every time, but that doesn’t get me anywhere» — Коленкур, p. 171, перевод редакции с английского издания. У Коленкура они одни; часовой и маршалы рядом — наше.', CAUL('171')) } },
         { t: 124, does: { act: 'argue', with: 'caulaincourt', says: '«Этот чёрт Кутузов боя не примет! Велите подать лошадей, едем!»', note: once('Хочет ехать к аванпостам, не дожидаясь рассвета.', '«That devil Kutusof will never make a fight of it! Fetch the horses» — Коленкур, p. 172, перевод редакции с английского издания.', CAUL('172')) } },
-        { t: 150, by: [hut(4.6, 2.75), hut(4.6, 1.94)], face: hut(4.6, 1.0) }] },
+        { t: 150, by: [hut(4.6, 2.75), hut(4.6, 1.94)], face: hut(4.6, 1.0), low: 'sit' }] },
       bessieres: { steps: [
         { t: 0, does: { act: 'wait', with: 'napoleon', note: ours('Вошёл с темноты и ждёт, пока император поднимет голову.', 'Наше допущение; вошёл он в одиннадцать вечера — Сегюр, т. II, с. 120.', SEGUR('120')) } },
         { t: 7, by: [hut(4.05, 3.2)], face: 'napoleon', does: { act: 'talk', with: 'napoleon', says: '«Она неприступна!»', note: once('Докладывает о русской позиции.', '«Elle est inattaquable!» — Сегюр, т. II, с. 121, перевод редакции.', SEGUR('121')) } },
