@@ -18,6 +18,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v316 (25 Dec 2026): ChronoGlobe — L-63, a soldier of the field close by** (codex-opus; code `927a6d46`, docs `490848c6`). From a few steps a man of the ranks was a smooth doll. Within 13 m of the eye his cloth now has folds and nap, the coat its two rows of buttons and the
+  shoulder their straps where the plate's source names them, the cross belts are stitched and lie on the coat, the face has eyes, lines and a shaven jaw, the gun's oak its grain (`field3d/shared/nap.ts`, drawn in the fragment: no more draws). Picture `audit/2026-12-22/img/l63-before-after.jpg`.
 - **v315 (25 Dec 2026): ChronoGlobe — L-62, hair ends in strands, a face has skin** (codex-opus; code `ab7830b6`, docs `6fb46d3f`). Near by, the hair, the beard, the moustache and the brows of a figure of a 1:1 scene were sheets with a cut edge. Each now grows thin at its line and ends in strands
   with the skin between them (`figure.ts` says how thin, `cloth.ts` draws it); the skin has pores and an uneven tone, the old have furrows, a shaven jaw its shade. No more draws; the far figures and the crowd are as they were. Picture `audit/2026-12-22/img/l62-before-after.jpg`.
 - **v314 (25 Dec 2026): ChronoGlobe — L-60, the wood of a battlefield in the round** (codex-opus; code `6dd36c57`, docs `4cce35f4`). A tree of a field was a picture turned to the eye: a spruce near by was a black wall. Within 60 m of a man on foot the same trees now
