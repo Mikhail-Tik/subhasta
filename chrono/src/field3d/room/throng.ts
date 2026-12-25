@@ -57,7 +57,7 @@ const GENTLE = new Set<Dress>(['frockcoat-19c', 'suit-1917']);
 /** sheepskins, tanned lighter and darker, and dyed black */
 const SHEEP = [0x8c6b48, 0x75573a, 0xa08058, 0x5c4532, 0x86694c, 0x3a3029];
 /** the scarfs: bleached linen, madder, ochre, grey wool, dark blue, brown, black */
-const SCARFS = [0xcfc8b8, 0x8a3a30, 0x86683f, 0x77736c, 0x343f58, 0x5e4736, 0x29272a];
+const SCARFS = [0xcfc8b8, 0x8a3a30, 0x7a6244, 0x77736c, 0x343f58, 0x5e4736, 0x29272a];
 /** a town coat as the tailor makes it, before it is dyed */
 const GREY = 0x8a8a8a;
 const SCARFED = new Set(['shawl', 'kerchief']);

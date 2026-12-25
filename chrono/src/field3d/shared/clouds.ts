@@ -38,7 +38,7 @@ vec3 clouds(vec3 ray, vec3 sun, float time, float cover) {
   float before = .62 * cloudNoise(q + way) + .38 * cloudNoise(q * 2.07 + 5.2 + turn + way * 2.07);
   float lit = clamp(.66 + 2.6 * (broad - before) + 1.5 * (small - .5) - .75 * smoothstep(edge + .07, edge + .34, mass), 0., 1.);
   /* a sky wholly overcast: no crowns and no bases, long dim folds, a little lighter towards the sun */
-  lit = mix(lit, clamp(.36 + 1.5 * (broad - .5) + .5 * (small - .5) + .16 * dot(ray, sun), 0., 1.), even);
+  lit = mix(lit, clamp(.5 + .62 * (broad - .5) + .3 * (small - .5) + .1 * dot(ray, sun), 0., 1.), even);
   /* the high veil: thin, curdled, slower than the deck; no long streaks — seen along their length they stand up like rays of light */
   vec2 h = ray.xz / (ray.y + .2) * vec2(1.5, 1.9) + vec2(.0024, .0006) * time;
   h += .9 * vec2(cloudNoise(h * .7 + 4.1), cloudNoise(h * .7 + 9.7));
