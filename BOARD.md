@@ -1262,10 +1262,10 @@
 - accept: род конницы на поле тот, что назван в имени части; полк, для которого в пакете есть своя плашка, носит её; кираса — только у тяжёлой конницы; части без указания рода перечислены в примечании для полосы C; ничего не убрано.
 
 ### L-66 P1 Всадник поля вблизи: плечи — валики, руки и ноги — отрезки, кираса — обрезанный цилиндр
-- status: open
-- owner: — (полоса L)
-- evidence: `audit/2026-12-22/img/l64-before-after.jpg`: пеший солдат уже одной формой (L-37, L-63), всадник ещё собран из отдельных капсул; у кирасы нет выреза ворота, пройм и оплечий; шея без воротника.
-- files: `chrono/src/field3d/geometry.ts` (`rider`), `chrono/src/field3d/shared/manform.ts`, `chrono/src/field3d/shared/nap.ts` (край кирасы), `chrono/tests/cavalry.test.ts`, `chrono/tests/nap.test.ts`
+- status: claimed
+- owner: codex-opus · branch `codex-opus/L-66-rider` · 2026-12-25 UTC
+- evidence: `audit/2026-12-22/img/l64-before-after.jpg`: пеший солдат уже одной формой (L-37, L-63), всадник ещё собран из отдельных капсул; у кирасы нет выреза ворота, пройм и оплечий; шея без воротника. Спереди (`audit/2026-12-22/img/l65-before-after.jpg`) грудь лошади оканчивается снизу клином.
+- files: `chrono/src/field3d/geometry.ts` (`rider`, грудь в `horseBody`), `chrono/src/field3d/shared/manform.ts`, `chrono/src/field3d/shared/horseform.ts`, `chrono/src/field3d/shared/nap.ts` (край кирасы), `chrono/tests/cavalry.test.ts`, `chrono/tests/nap.test.ts`
 - accept: рукав и штанина всадника — одна кожа через сустав, плечо переходит в грудь; у кирасы вырез ворота, проймы, оплечья (источник: плашки `fr-cuirassier`, `ru-cuirassier-his-majesty`); пределы треугольников те же.
 
 ### B-58 P2 Изба Тарутина по снимку координатора и совет в Филях по свидетелям
