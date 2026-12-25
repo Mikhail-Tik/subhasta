@@ -18,6 +18,6 @@ describe('whoever can be seen is drawn (H-47)', () => {
   }, 60000);
   it('is written down', () => {
     if (process.env.SEES === 'write') writeFileSync('src/data/eras/timemachine/sees.generated.ts', `/* made by tests/sees.test.ts (SEES=write): from each space, the spaces whose people are seen (H-47) */\nexport const SEES: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = ${JSON.stringify(made, null, 1).replace(/\[\s+/g, '[').replace(/\s+\]/g, ']').replace(/",\s+"/g, '", "')};\n`);
-    expect(Object.keys(made).length).toBeGreaterThan(20);
+    expect(Object.keys(process.env.SEES === 'write' ? made : SEES).length).toBeGreaterThan(20);
   });
 });

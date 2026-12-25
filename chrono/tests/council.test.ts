@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
+import * as FILI from '../src/data/eras/timemachine/fili-1812';
+import { doingAt } from '../src/field3d/room/heed';
+import type { RoomScene } from '../src/types/sandbox';
 import { buildPeople, looksOf } from '../src/field3d/room/people';
 import { NECK, regards } from '../src/field3d/room/regard';
 import type { Figure } from '../src/types/sandbox';
@@ -19,7 +22,8 @@ describe('the council at Fili', () => {
   });
 
   it('listens to Bennigsen: most of the time a head is turned to him, as far as a neck lets it', async () => {
-    const all = await council(), look = regards(all, 0.345), him = all.find((f) => f.id === 'bennigsen')!;
+    /* the scene as its file has it: Bennigsen has the floor and nobody else (H-46 gives the council its turns, below) */
+    const all = ((Object.values(FILI).find((v) => (v as RoomScene).id === 'fili-1812') as RoomScene).people ?? []).filter((f) => f.space === 'izba'), look = regards(all, 0.345), him = all.find((f) => f.id === 'bennigsen')!;
     for (const [i, f] of all.entries()) {
       if (f.pose !== 'sit' && f.pose !== 'stand') continue;
       let held = 0, right = 0;
@@ -32,6 +36,19 @@ describe('the council at Fili', () => {
       }
       expect(held / 480, f.id).toBeGreaterThan(0.5); expect(held / 480, f.id).toBeLessThan(0.95); expect(right, f.id).toBe(held);
     }
+  });
+
+  it('takes its turns: one speaks at a time, the others are turned to him within three seconds (H-46)', async () => {
+    const all = await council(), round = all.find((f) => f.id === 'kutuzov')!.part!.round, spoke = new Set<string>();
+    let since = 0, was = '';
+    for (let t = 0.5; t < round; t += 0.5) {
+      const now = all.map((f) => ({ f, d: doingAt(f, t) })), voices = now.filter((q) => q.d?.says);
+      expect(voices.length, `${t}`).toBeLessThanOrEqual(1);
+      const who = voices[0]?.f.id ?? ''; if (who !== was) { was = who; since = t; }
+      if (!who) continue; spoke.add(who);
+      if (t - since > 3 && t < 130) for (const q of now) if (q.f.id !== who && q.d?.act === 'listen' && q.f.id !== 'toll') expect(q.d.with, `${q.f.id} at ${t}`).toBe(who);
+    }
+    expect([...spoke].sort()).toEqual(['barclay', 'bennigsen', 'kutuzov', 'ostermann', 'raevsky']);
   });
 
   it('no two neighbours on the bench sit alike', async () => {
