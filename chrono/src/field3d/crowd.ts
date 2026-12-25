@@ -727,7 +727,7 @@ void main() {
   vPart = part; vOpen = tint.x; vOwn = b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
   vRow = u2.w;
   /* the rider's coat, sleeves and head as those of a man on foot: he sits higher than he stands */
-  vNap = b == ${B.torso} || b == ${B.head} || b >= ${B.upperArmL} && b <= ${B.foreArmR} ? vec4(position - vec3(0.0, b == ${B.head} ? 0.785 : 0.76, 0.05), float(b)) : vec4(position, float(b));
+  vNap = b == ${B.torso} || b == ${B.head} || b >= ${B.upperArmL} && b <= ${B.foreArmR} ? vec4(position - vec3(0.0, 0.76, 0.05), float(b)) : vec4(position, float(b));
   vFlash = 0.0;
   vTone = 0.85 + 0.3 * hash11(seed * 31.7);
   fadeOf(aSlot, at);

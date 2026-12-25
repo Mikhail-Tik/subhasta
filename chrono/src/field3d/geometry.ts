@@ -969,7 +969,7 @@ function cuirass(b: Builder, hero: boolean, dark: boolean): void {
   for (const s of [-1, 1] as const) {
     /* the strap: up the breast, over the shoulder inside the sleeve's head, down behind; every other scale stands a little off */
     const line = Array.from({ length: m }, (_, i): { p: V3; n: V3 } => {
-      const u = (i / (m - 1)) * 2 - 1, front = u < 0 ? -1 : 1, e = Math.abs(u), y = 2.205 - 0.125 * e ** 2.2, w = onTrunk(RIDER, y, Math.PI / 2, 0).p[0], a = Math.asin(Math.min(1, x / w)), f = onTrunk(RIDER, y, front < 0 ? a : Math.PI - a, 0.016 + (hero ? 0.0025 * (i % 2) : 0));
+      const u = (i / (m - 1)) * 2 - 1, front = u < 0 ? -1 : 1, e = Math.abs(u), y = 2.205 - 0.09 * e ** 2.2, w = onTrunk(RIDER, y, Math.PI / 2, 0).p[0], a = Math.asin(Math.min(1, x / w)), f = onTrunk(RIDER, y, front < 0 ? a : Math.PI - a, 0.016 + (hero ? 0.0025 * (i % 2) : 0));
       return e < 0.05 ? { p: [x, 2.224, ASEAT.z + 0.004], n: [0.2, 0.98, 0] } : { p: [x, y + 0.014 * (1 - e), f.p[2]], n: [0.15, 1 - e * 0.85, front * (0.25 + 0.75 * e)] };
     });
     b.sheet([-0.021, 0, 0.021].map((d) => line.map(({ p, n: o }, i): Spot => { const tilt = hero ? (i % 2 ? 0.35 : -0.35) : 0, k = Math.hypot(o[0] + d * 14, o[1] + tilt, o[2]); return { p: [p[0] + d, p[1] - (d ? 0.004 : 0) - (d > 0 ? 0.006 : 0), p[2]], n: [(o[0] + d * 14) / k, (o[1] + tilt) / k, o[2] / k] }; })), B.torso, dark ? P.armour : P.metal, { closed: false, side: s });
@@ -977,7 +977,7 @@ function cuirass(b: Builder, hero: boolean, dark: boolean): void {
   }
 }
 
-/** The rider on a horse: the thighs along the flanks in one skin with the knee, high boots in the stirrups or wide trousers to the foot, the
+/** The rider on a horse: the thighs along the flanks in one skin with the knee, high boots — cut low behind the knee — in the stirrups or wide trousers to the foot, the
  *  foot soldier's trunk and arms in the saddle with the collar, breast, shoulder belt and sword belt; the reins from the horse's withers in
  *  his left hand; a cuirass where the plate names one; the sabre (or the lance) in the right hand, carried by the shader, its scabbard at
  *  the left side. */
@@ -994,18 +994,18 @@ export function rider(b: Builder, detail: Detail, hat: Headgear, cut: Cut = PLAI
         if (hero) b.link([s * 0.36, 1.49, -0.262], legs, [s * 0.353, 1.11, -0.182], legs, 0.009, P.epaulettes, 0, 4);
       } else {
         b.sheet(sweep(some(ASTRIDE, hero ? null : [0, 2, 4]), sg), legs, P.trousers, { side: s, buried: inside });
-        b.sheet(sweep(some(JACKBOOT, hero ? [0, 1, 3, 4, 6, 7] : [1, 3, 5, 7]), sg, CALF), legs, P.boots, { side: s });
+        b.sheet(sweep(some(JACKBOOT, hero ? [0, 1, 3, 4, 6, 7] : [1, 3, 5, 7]), sg, CALF).map((row, r) => (r < (hero ? 2 : 1) ? row.map(({ p, n }): Spot => ({ p: [p[0], p[1] - 0.012 - 0.6 * (p[2] + 0.302), p[2]], n })) : row)), legs, P.boots, { side: s });
       }
       b.sheet(shoe(hero ? 6 : 5, hero ? [0, 1, 2, 3, 5] : [0, 2, 3, 5]).map((row) => row.map(({ p, n }): Spot => ({ p: [p[0] + 0.199, p[1] + 1.018, p[2] - 0.168], n }))), legs, P.boots, { side: s });
     }
     const round = hero ? 14 : 10;
     b.sheet((hero ? RIDER : RIDER.filter((_, i) => i !== 3)).map(([y]) => Array.from({ length: round }, (_, i): Spot => onTrunk(RIDER, y, -(i / round) * Math.PI * 2, 0))), B.torso, P.coat,
       { buried: ([x, y, z]) => { if (y < 1.7 && z < 0.1) return true; if (!opts.cuirass) return false; const { top, low } = plateEdge(x, z - ASEAT.z); return y - ASEAT.y < top - 0.01 && y - ASEAT.y > low - 0.02; } });
-    b.lathe([[2.2, 0.074, 0.072, 0.054], [2.3, 0.066, 0.065, 0.054]], 0, B.torso, P.collar, hero ? 10 : 8, false, false);
+    b.lathe([[2.2, 0.074, 0.072, 0.054], [2.286, 0.066, 0.065, 0.054]], 0, B.torso, P.collar, hero ? 10 : 8, false, false);
     if (cut.kaftan) {
       b.lathe([[1.7, 0.174, 0.133, 0.053], [1.735, 0.172, 0.13, 0.052], [1.79, 0.162, 0.123, 0.047]], 0, B.torso, P.sash, hero ? 12 : 9, false, false);
       b.ell([0, 1.67, 0.13], [0.2, 0.09, 0.14], B.torso, P.coat, hero ? 9 : 8, hero ? 4 : 3);                                          // the skirts behind, on the saddle
-      b.lathe([[2.29, 0.0685, 0.0675, 0.054], [2.302, 0.0675, 0.0665, 0.054]], 0, B.torso, P.epaulettes, hero ? 9 : 7, false, false);     // the collar's piping
+      b.lathe([[2.276, 0.0685, 0.0675, 0.054], [2.288, 0.0675, 0.0665, 0.054]], 0, B.torso, P.epaulettes, hero ? 9 : 7, false, false);     // the collar's piping
     } else b.lathe([[1.725, 0.166, 0.127, 0.052], [1.765, 0.158, 0.119, 0.05]], 0, B.torso, P.belts, hero ? 14 : 9, false, false);     // the sword belt
     if (opts.cuirass) cuirass(b, hero, !!cut.dark);
     else {
@@ -1037,8 +1037,8 @@ export function rider(b: Builder, detail: Detail, hat: Headgear, cut: Cut = PLAI
       b.cap([s * 0.22, 1.88, 0.05], [s * 0.22, 1.655, 0.04], 0.047, 0.037, fore, P.coat, sg, 0);
     }
   }
-  manHead(b, detail, 0.05, 0.785, hat !== 'none', cut.kaftan);
-  if (hat !== 'none') { b.as('headgear', () => headgear(b, hat, 2.48, detail, B.head, 0.05, cut)); if (b.takes) under(b, detail, 0.05, 0.785); }
+  manHead(b, detail, ASEAT.z, ASEAT.y, hat !== 'none', cut.kaftan);
+  if (hat !== 'none') { b.as('headgear', () => headgear(b, hat, ASEAT.y + 1.695, detail, B.head, ASEAT.z, cut)); if (b.takes) under(b, detail, ASEAT.z, ASEAT.y); }
   if (opts.unarmed) return;
   if (near) b.as('side', () => b.cap([-0.2, 1.7, 0.08], [-0.33, 0.98, 0.36], 0.02, 0.013, legs, P.steel, 5, hero ? 1 : 0, [0.6, 1.2]));                     // the scabbard
   b.as(opts.lance ? 'carried' : 'side', () => {

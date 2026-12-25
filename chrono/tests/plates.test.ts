@@ -68,7 +68,7 @@ describe('the squadrons on the ground', () => {
       const g = horseAndRider(d, hat, { lance: hat === 'czapka', cut: cutOf(ix.uniforms.get('ru-hussar-sumy-1812')!.drawing) }), part = g.getAttribute('part'), pos = g.getAttribute('position');
       expect(g.index!.count / 3, `${hat} ${d}`).toBeLessThanOrEqual(most);
       if (d !== 'far') expect(Array.from({ length: part.count }, (_, i) => i).filter((i) => part.getX(i) === P.cords && pos.getY(i) > 1.8 && pos.getY(i) < 2.16).length, hat).toBeGreaterThan(20);
-      const cap = Array.from({ length: part.count }, (_, i) => i).filter((i) => part.getX(i) === P.headgear).map((i) => pos.getY(i)); expect(Math.min(...cap)).toBeGreaterThan(2.31); expect(Math.max(...cap)).toBeLessThan(2.78);
+      const cap = Array.from({ length: part.count }, (_, i) => i).filter((i) => part.getX(i) === P.headgear).map((i) => pos.getY(i)); expect(Math.min(...cap)).toBeGreaterThan(2.285); expect(Math.max(...cap)).toBeLessThan(2.78);
     }
   });
 });

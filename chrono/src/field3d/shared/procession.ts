@@ -66,8 +66,8 @@ function mount(parent: THREE.Group, draught: boolean) {
   rider(b, 'hero', 'bicorne', PLAIN, { unarmed: true });
   b.ell([0, 1.697, .067], [.19, .105, .143], B.body, P.coat, 12);
   b.ell([0, 2.426, .05], [.127, .087, .125], B.head, P.headgear, 12);
-  b.ell([-.09, 2.48, -.037], [.04, .043, .021], B.head, P.plume, 9);
-  b.ell([-.09, 2.48, -.055], [.02, .022, .009], B.head, P.metal);
+  b.ell([-.09, 2.455, -.037], [.04, .043, .021], B.head, P.plume, 9);
+  b.ell([-.09, 2.455, -.055], [.02, .022, .009], B.head, P.metal);
   b.lathe([[1.79, .17, .124, .05], [1.85, .17, .124, .05]], 0, B.body, P.belts, 12);
   b.box(.063, .064, .013, [0, 1.82, -.077], B.body, P.metal);
   for (const s of [-1, 1]) {

@@ -31,7 +31,7 @@ const f = (x: number): string => (Number.isInteger(x) ? x.toFixed(1) : String(x)
 const eye = onHead(5.5, 19.5, -0.0012).p;
 
 /** The lower and the upper edge of a cuirass on the figure at rest (geometry.ts rider, less what a rider sits higher). */
-export const CUIRASS = { low: 1.0, point: 0.026, arm: 1.255, rise: 0.175, neck: 0.08 } as const;
+export const CUIRASS = { low: 1.0, point: 0.026, arm: 1.255, rise: 0.27, neck: 0.135 } as const;
 /** the plate's edges round the body at a point (x, z) of it: above — the neck, the shoulders, the arm holes; below — the waist, drawn to a point before */
 export const plateEdge = (x: number, z: number): { top: number; low: number } => { const c = (z * z) / (x * x + z * z || 1); return { top: CUIRASS.arm + CUIRASS.rise * c - CUIRASS.neck * c ** 4, low: CUIRASS.low - (z < 0 ? CUIRASS.point * c ** 6 : 0) }; };
 
