@@ -617,7 +617,13 @@ export class FieldView {
         if (f.life) void Promise.resolve(this.lifeRaw).then((raw: unknown) => {
           if (!raw || this.dead || !this.plan?.city) return;
           const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z), city.manors);
-          this.life = life; this.scene.add(life.group); this.owned.push(life);
+          /* D-64: the streets' people come after the scene was warmed: their programs are made and linked behind the frame, as
+             the vignettes' are, not on the first frame they are drawn in (a frame of some 80 ms in the first steps of a walk); they
+             join the scene once that is done */
+          return this.post.warm(this.o.renderer, life.group, this.camera, this.scene).catch(() => undefined).then(() => {
+            if (this.dead) { life.dispose(); return; }
+            this.life = life; this.scene.add(life.group); this.owned.push(life);
+          });
         }).catch(() => undefined);
         g.plainWater();
         const how = this.card.querySelector('.cg-g-how'), q = document.createElement('p');
@@ -734,6 +740,10 @@ export class FieldView {
     }
     /* D-8: the shaders compiled before the first frame, off the page's thread where the GPU allows it (KHR_parallel_shader_compile):
        the first frame no longer stops the page while every program of the field is linked */
+    /* D-64: what a kind of field adds of its own (a capital's houses and its streets' life, atlasView.ts) is added here, so that it
+       is warmed with the rest and not on the frame it is first drawn in */
+    await this.furnish();
+    if (this.dead) return;
     try { await this.post.warm(this.o.renderer, this.scene, this.camera); } catch { /* compiled on the first frame instead */ }
     if (this.dead) return;
     this.layer.classList.add('cg-g-ready');
@@ -861,6 +871,8 @@ export class FieldView {
   }
 
   /* ───────── the frame ───────── */
+  /** what a kind of field adds of its own before the field's programs are made (D-64) */
+  protected furnish(): void | Promise<void> {}
   protected updateStreet(_dt: number): void {}
   protected onReading(_on: boolean): void {}
   protected invalidateShadow(): void { this.sunShadow?.invalidate(); }
@@ -945,16 +957,7 @@ export class FieldView {
     this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
     if (this.lightNow) this.blaze?.shine(this.look, this.sec, anim, brightness(this.lightNow.sky) + brightness(this.lightNow.bounce), crowd.uniforms.uBlazeAt!.value, crowd.uniforms.uBlazeLight!.value);
     this.rain.update(this.camera.position, anim, this.airNow?.rain ?? 0, this.lightNow?.sky ?? this.tmpC);
-    if (this.city && this.drawn) {
-      const district = this.city.extend();
-      if (district) {
-        this.invalidateShadow();
-        district.layers.enable(CASTS);
-        if (this.compact) this.cull.push(new VisibleFaces(district.geometry));
-        const yard = this.terrainMat?.uniforms.uYard?.value as THREE.DataTexture | undefined;
-        if (yard) yard.needsUpdate = true;
-      }
-    }
+    if (this.city && this.drawn && !this.extending) this.extendCity();
     this.city?.setMinute(this.sec / 60);
     this.city?.near3d(this.camera.position, this.film?.eyesAhead());
     if (this.life) {
@@ -983,6 +986,28 @@ export class FieldView {
     this.narrator?.update(this.sec / 60, this.rate);
     /* «Тактика сверху» first: its texts take their room, the names of the ground set themselves around them */
     this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? EMPTY);
+  }
+
+  /** D-64: the town's streets round the first district are built in the browser's rest between frames, not in a frame: a few
+   *  blocks at a time for what the rest allows (city.ts, BUDGET_MS at most), and no later than a fifth of a second when the page
+   *  never rests. Built in the frame they took some 5–9 ms of every frame of a walk until the town was whole. */
+  private extending = false;
+  private extendCity(): void {
+    this.extending = true;
+    const step = (rest?: IdleDeadline): void => {
+      this.extending = false;
+      if (this.dead || !this.city) return;
+      const district = this.city.extend(rest && !rest.didTimeout ? Math.max(1, rest.timeRemaining()) : undefined);
+      if (district) {
+        this.invalidateShadow();
+        district.layers.enable(CASTS);
+        if (this.compact) this.cull.push(new VisibleFaces(district.geometry));
+        const yard = this.terrainMat?.uniforms.uYard?.value as THREE.DataTexture | undefined;
+        if (yard) yard.needsUpdate = true;
+      }
+    };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(step, { timeout: 200 });
+    else setTimeout(() => step(), 0);
   }
 
   /** The sun's shadows of what stands on the land (the top tier): a square round where the eye looks, wider the higher it is. */

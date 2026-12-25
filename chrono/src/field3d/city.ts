@@ -185,7 +185,9 @@ export class City {
   private quarterCards: Record<string, number> | undefined;
   private yardCards: Record<string, number> | undefined;
   private courtCard: number | undefined;
-  extend(): THREE.Mesh | undefined {
+  /** `budget`: the milliseconds this call may take (BUDGET_MS when not given, never more) */
+  extend(budget = BUDGET_MS): THREE.Mesh | undefined {
+    budget = Math.min(budget, BUDGET_MS);
     if (!this.ringGeo) {
       const ring = this.rings.shift();
       if (!ring) return;
@@ -205,10 +207,10 @@ export class City {
       do {
         this.district = new Set(this.ringLeft.splice(0, SLICE));
         this.buildQuarters(geo, { x: 0, z: 0 });
-      } while (this.ringLeft.length && performance.now() - t0 < BUDGET_MS);
+      } while (this.ringLeft.length && performance.now() - t0 < budget);
       if (this.ringLeft.length) return;
       this.ringStep = 0;
-      if (performance.now() - t0 >= BUDGET_MS) return;
+      if (performance.now() - t0 >= budget) return;
     }
     /* then the ring's yards, share by share in the order of a whole ring: its lots a few at a time, the courts of its quarters, the
        deep middles of its quarters in the yard mask */
@@ -224,7 +226,7 @@ export class City {
           this.buildYards(geo, this.ringStep === 1 ? { courts: true } : { mask: true });
           if (!this.ringLeft.length) { this.ringStep++; this.ringLeft = [...this.ringAll]; }
         }
-      } while (this.ringStep < 3 && performance.now() - t0 < BUDGET_MS);
+      } while (this.ringStep < 3 && performance.now() - t0 < budget);
       if (this.ringStep < 3) return;
     }
     this.ringGeo = null;
