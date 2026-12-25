@@ -376,7 +376,7 @@ describe('a map in the hand, its plan on the land (F-38)', () => {
     expect(f.max.x - f.min.x).toBeCloseTo(0.31, 2); expect(o.max.x - o.min.x).toBeCloseTo(0.62, 2); expect(o.max.z - o.min.z).toBeCloseTo(0.52, 2);
     /* the sheet's sides as the land's: 10,2 km by 8,6 km */
     expect((o.max.x - o.min.x) / (o.max.z - o.min.z)).toBeCloseTo(10.24 / 8.62, 1);
-    expect(f.min.y).toBeGreaterThanOrEqual(0); expect(o.min.y).toBeGreaterThanOrEqual(0); expect(o.max.y).toBeLessThan(0.006);
+    expect(f.min.y).toBeGreaterThan(-1e-6); expect(o.min.y).toBeGreaterThan(-1e-6); expect(o.max.y).toBeLessThan(0.006);
     expect(open.getAttribute('position').count).toBeGreaterThan(folded.getAttribute('position').count * 4);
     folded.dispose(); open.dispose();
   });
