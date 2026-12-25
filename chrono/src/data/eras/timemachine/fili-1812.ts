@@ -218,7 +218,8 @@ export const fili1812: RoomScene = {
       doors: [{ to: 'seni', at: [-0.95, -7.3], label: 'В сени' }] },
     { id: 'seni', name: 'Сени', kind: 'interior', bounds: [X0 + 0.4, X1 - 0.4, SZ + 0.4, Z0 - 0.35], ceiling: CEIL - 0.05,
       blocks: [[-2.95, -0.25, SZ, -11.0], [2.55, 3.25, -11.35, -10.65]],
-      eye: [2.8, 1.7, -9.7], aim: [-0.95, 1.3, -8.0], fov: 62,
+      /* U-19 (25 Dec): the entry a step towards the middle of the room, so that a turn of the head does not stop at a wall an arm away (the repeat walk, shots/investor-walk/after/) */
+      eye: [0.7, 1.7, -9.8], aim: [-0.95, 1.3, -8.0], fov: 62,
       doors: [{ to: 'izba', at: [-0.95, -8.6], label: 'В избу' }, { to: 'street', at: [3.3, -9.7], label: 'На крыльцо, на улицу' }] },
     { id: 'street', name: 'Улица деревни Фили', kind: 'street', bounds: [-60, 60, -36, 40], ceiling: 60,
       blocks: [[X0 - 0.3, X1 + 0.3, SZ - 0.3, Z1 + 0.3],

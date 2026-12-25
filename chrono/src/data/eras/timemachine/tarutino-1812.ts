@@ -303,7 +303,8 @@ export const tarutino1812: RoomScene = {
       ],
       /* B-59: from the door the eye looks along the room, not into the red corner alone: the table and the icons on the left, the
          bed ahead on the right, the orderly at the stove at the right edge */
-      eye: [IN.x0 + LT + 1.0, FLOOR + 1.7, DOOR_Z - 0.55], aim: [IN.x1 - 0.5, FLOOR + 1.05, DOOR_Z - 0.2], fov: 62,
+      /* U-19 (25 Dec): the entry a step towards the middle of the room, so that a turn of the head does not stop at a wall an arm away (the repeat walk, shots/investor-walk/after/) */
+      eye: [IN.x0 + LT + 2.2, FLOOR + 1.7, DOOR_Z - 2.0], aim: [IN.x1 - 0.5, FLOOR + 1.05, DOOR_Z - 0.2], fov: 62,
       doors: [{ to: 'street', at: [IN.x0 + LT + 1.0, DOOR_Z - 0.55], label: 'На крыльцо, на улицу' }] },
   ],
   fabric: {
