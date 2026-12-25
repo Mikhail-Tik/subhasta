@@ -1,7 +1,7 @@
 /* field3d/neartrees.ts — the trees a man on foot stands among (L-60): the same trees as field3d/trees.ts lists, at the same places, of the
    same height and kind, but with a trunk, limbs and leaves in the round (field3d/room/treekit.ts, the trees of the 1:1 scenes). Within
-   `near` metres of the eye the tree in the round stands; over the last third of the way the flat one takes its place, dot by dot, so
-   nothing jumps. One draw a kind, eight at most, only the kinds that stand there. What the wind does is a function of the battle's time,
+   `near` metres of the eye the tree in the round stands; in the last third of the way each tree has its own place to give way to the flat
+   one, dot by dot within a few steps, so nothing jumps. One draw a kind, eight at most, only the kinds that stand there. What the wind does is a function of the battle's time,
    which trees are drawn — of the eye: a frame jumped to is the frame walked to.
 
    The shapes are read when the ground opens and built in the page's rests; until then, and where they fail, the flat trees stand alone.
@@ -35,7 +35,7 @@ float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void main() {
   float kind = floor(aTree.w), s = fract(aTree.w), H = aTree.z;
   vec2 at = aTree.xy;
-  float keep = nearShare(at, uEye);
+  float keep = nearShare(at, s, uEye);
   if (keep <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   float a = fract(s * 71.3) * 6.2832, c = cos(a), n = sin(a), broad = 0.86 + 0.28 * fract(s * 13.7);
   if (kind > 2.5 && kind < 3.5) broad *= 0.72;
@@ -84,18 +84,21 @@ void main() {
     /* a card seen from its side is cut away, or it would show as a line */
     float side = abs(dot(normalize(cross(dFdx(vW), dFdy(vW))), ray));
     tone = leafCut(1.2 * (1.0 - smoothstep(0.08, 0.34, side)));
-    if (d < 1.7 && dot_ > smoothstep(0.5, 1.7, d)) discard;            /* the bough one has just pushed aside */
     if (vHow.z < vHow.w * (0.8 + 0.5 * n2(vOwn.xz * 1.3 + vHow.w))) discard;
   }
   if (dot_ > vHow.y) discard;
   float fresh = 0.0;
-  if (leafy) {
+  if (leafy && vCard.x < 0.0) { if (d < 24.0 && n2(vOwn.xy * 9.0 + vOwn.zz * 7.0) < 0.72 * (1.0 - smoothstep(9.0, 24.0, d))) discard; }   /* the dark middle of a bush opens as one comes up to it */
+  else if (leafy) {
     /* close by, the painted sprays break up into what they are made of: needles a centimetre or two apart, small leaves */
-    float round = length(vOwn.xz), a = atan(vOwn.z, vOwn.x), fine = 1.0 - smoothstep(6.0, 22.0, d);
+    float fine = 1.0 - smoothstep(6.0, 22.0, d);
     if (fine > 0.0) {
-      vec2 u = vNeedle > 0.5 ? vec2(a * round * 42.0 + vOwn.y * 11.0, vOwn.y * 9.0 - round * 7.0) : vec2(a * round * 17.0 + 3.0 * vOwn.y, vOwn.y * 19.0);
-      float bit = n2(u) * 0.62 + n2(u * 2.3 + 7.0) * 0.38;
-      if (bit < (vNeedle > 0.5 ? 0.40 : 0.36) * fine) discard;
+      /* counted in the dots of the painted sheet, about two centimetres each, so nothing stretches along a card */
+      vec2 u = vCard * uSheet.xy; u = vNeedle > 0.5 ? vec2(u.x * 0.95 + u.y * 0.4, u.y * 0.3 - u.x * 0.12) : u * 0.27;
+      float bit = n2(u) * 0.5 + n2(u * 2.3 + 7.0) * 0.3 + n2(u * 5.1 + 3.0) * 0.2;
+      /* a bough close before the eyes thins out: one has pushed it aside */
+      float arm = vNeedle > 0.5 ? 5.0 : 2.6;
+      if (bit < mix(1.0, (vNeedle > 0.5 ? 0.42 : 0.36) * fine, smoothstep(arm * 0.25, arm, d))) discard;
       tone *= mix(1.0, 0.62 + 0.8 * bit, fine);
       fresh = fine * smoothstep(0.55, 0.8, bit);
     }

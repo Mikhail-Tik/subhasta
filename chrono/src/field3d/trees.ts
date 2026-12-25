@@ -35,7 +35,11 @@ float ground(vec2 xz) {
  *  to the other: the same numbers in both shaders, so every dot of the screen belongs to one of the two */
 export const NEAR_GLSL = /* glsl */ `
 uniform vec2 uNear;
-float nearShare(vec2 at, vec3 eye) { return uNear.y <= 0.0 ? 0.0 : 1.0 - smoothstep(uNear.x, uNear.y, length(vec3(at.x, ground(at) + 1.7, at.y) - eye)); }
+float nearShare(vec2 at, float seed, vec3 eye) {
+  if (uNear.y <= 0.0) return 0.0;
+  float turns = mix(uNear.x, uNear.y - 4.0, fract(seed * 53.7));
+  return 1.0 - smoothstep(turns, turns + 4.0, length(vec3(at.x, ground(at) + 1.7, at.y) - eye));
+}
 /* the share of a spruce's height that has no boughs, in a wood */
 float spruceFoot(float seed) { return 0.05 + 0.13 * fract(seed * 7.31); }`;
 export const GRAIN_GLSL = /* glsl */ `float grain(vec2 px) { return fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715)))); }`;
@@ -71,7 +75,7 @@ void main() {
   vec3 up = normalize(mix(vec3(0.0, 1.0, 0.0), upB, smoothstep(0.35, 0.9, f.y)));
   vec3 p = base + right * position.x * W + up * position.y * H;
   vUv = vec2(position.x, position.y);
-  vNear = nearShare(xz, uEye);
+  vNear = nearShare(xz, seed, uEye);
   if (vNear >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   vKind = kind; vSeed = seed; vW = p; vRight = right; vUp = up; vTo = f;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
