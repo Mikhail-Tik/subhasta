@@ -1184,7 +1184,8 @@
 погода и температура — по дневным записям исследовательской базы с датой и источником (`CLAUDE.md` §8), без выдумок.
 
 ### L-59 P2 Бородино глазами пешехода в фильме — ровная пустая равнина с полосами; бурые клубы дыма над Тарутином висят в небе
-- status: claimed · сначала снимки: что видно с уровня глаз на Бородине и над Тарутином; файлы уточню здесь до правок
+- status: claimed
+- files: `chrono/src/field3d/{cover,trees,ground}.ts` (пашня, стерня, межа и пол леса вблизи; трава стерни), `chrono/src/field3d/room/{smoke,atmosphere}.ts` (дым и небо после заката), новый `chrono/tests/tilth.test.ts`
 - owner: codex-opus · 2026-12-25 UTC
 - branch: `codex-opus/L-59-field`
 - evidence: U-19, 24 дек, `/mnt/project-files/shots/investor-walk/`: `02-borodino-ground-flown.jpg` (фильм боя, 05:12, после «Пешком»): поле плоское и пустое, по земле
