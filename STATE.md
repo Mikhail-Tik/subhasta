@@ -18,6 +18,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v315 (25 Dec 2026): ChronoGlobe — L-62, hair ends in strands, a face has skin** (codex-opus; code `ab7830b6`, docs `6fb46d3f`). Near by, the hair, the beard, the moustache and the brows of a figure of a 1:1 scene were sheets with a cut edge. Each now grows thin at its line and ends in strands
+  with the skin between them (`figure.ts` says how thin, `cloth.ts` draws it); the skin has pores and an uneven tone, the old have furrows, a shaven jaw its shade. No more draws; the far figures and the crowd are as they were. Picture `audit/2026-12-22/img/l62-before-after.jpg`.
 - **v314 (25 Dec 2026): ChronoGlobe — L-60, the wood of a battlefield in the round** (codex-opus; code `6dd36c57`, docs `4cce35f4`). A tree of a field was a picture turned to the eye: a spruce near by was a black wall. Within 60 m of a man on foot the same trees now
   stand with trunk, limbs, needles and leaves (`field3d/neartrees.ts`, the shapes of the 1:1 scenes moved to `room/treekit.ts` and into a small part of their own, `timetrees`), a draw a kind; each gives way to its flat picture at a place of its own. The leaves and
   fields follow the day of the year (`core/season.ts` `foliageOn`): Austerlitz on 2 December has bare boughs and no standing oats. Picture `audit/2026-12-22/img/l60-before-after.jpg`.
