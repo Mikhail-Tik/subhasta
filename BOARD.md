@@ -1314,8 +1314,9 @@
 - status: claimed
 - owner: codex-opus · branch `codex-opus/L-72-trodden-ground` · 2026-12-25 UTC
 - evidence: обход показа 25 дек (`tools/showcase-walk.mjs`), первый кадр Поклонной горы: земля, утоптанная у стола, — тонкие ящики (`fabric.parts`, `earth`) верхом точно на уровне травы, трава и земля мерцают друг сквозь друга, край прямой. То же с прямым краем: площадка и пепелища Малоярославца, гряды у Петровского дворца, поле Ходынки. Тарутино: `militia-1`, `-2`, `-3` у костра с котлом сидят на брёвнах спиной к огню (`turn` 180, 185, 90 вместо обратных).
-- files: `chrono/src/field3d/room/land.ts`, `chrono/src/field3d/room/fabric.ts`, `chrono/src/field3d/room/nature.ts`, `chrono/src/field3d/room/streets.ts` (только `buildRoads`: земля ложится той же грунтовкой, что и дороги), `chrono/src/data/eras/timemachine/tarutino-1812.ts` (только `turn` трёх ополченцев), `chrono/tests/tread.test.ts` (новый)
+- files: `chrono/src/field3d/room/land.ts`, `chrono/src/field3d/room/fabric.ts`, `chrono/src/field3d/room/nature.ts`, `chrono/src/field3d/room/streets.ts` (только `buildRoads`: земля ложится той же грунтовкой, что и дороги), `chrono/src/data/eras/timemachine/tarutino-1812.ts` (только `turn` трёх ополченцев и их место на бревне), `chrono/src/data/eras/timemachine/fili-1812.ts` (одна изгородь стояла поперёк дороги к биваку), `chrono/tests/tread.test.ts` (новый)
 - accept: у утоптанной земли неровный край, в который заходит трава, и ни одной полосы травы посередине; ни одна часть сцены не убрана; вызовов отрисовки больше не чем на один; сидящие у огня смотрят на огонь во всех сценах (проверка); плавность до и после.
+
 ### B-58 P2 Изба Тарутина по снимку координатора и совет в Филях по свидетелям
 - status: done (v249)
 - owner: claude-immersion · branch claude/B-58-fili-council · 2026-12-24 UTC
