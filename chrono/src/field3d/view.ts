@@ -33,6 +33,7 @@ import { AIR_GLSL, type Air, airOf, cloudCover, dayOfYear, localSun, MATERIAL, s
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
 import { ARMY_NOTES, Army } from './army';
 import { brookGeometry, BrookMap, brookMaterial, courses, crossings, townBrooks } from './brook';
+import { RoadNet } from './crossing';
 import { builtFrom, CityCut, fireGlow } from './citycut';
 import { bodiesOf } from './cut';
 import { Director } from './director';
@@ -445,6 +446,8 @@ export class FieldView {
     /* its brooks, before the army takes its places: nobody stands in them (L-74; army.ts lays its men out as it is built) */
     const run = s ? courses(g.streams(s)) : [], brooks = plan?.city ? townBrooks(run, plan.city.blocks) : run;
     g.brooks = new BrookMap(brooks);
+    /* and its bridges and streets, for the columns that go over a river (L-69) */
+    g.roads = RoadNet.of(g, plan?.masonry ?? null, plan?.city);
     this.shadow = new ShadowMap(g);
     this.owned.push(this.shadow);
 

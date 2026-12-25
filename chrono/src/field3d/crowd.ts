@@ -30,6 +30,7 @@ import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
 import { extentOf, hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
+import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
 export { hash11 };
@@ -104,6 +105,12 @@ export interface UnitPose {
   free?: boolean;
   /** a skirmisher's own round of firing, loading and moving on, s */
   cycle?: number;
+  /** L-69: in a column on its way over a bridge (crossing.ts): which way (a row of Crowd.ways), how far along it the column's head
+   *  is, m, and which of the two formations goes on it (`form`, `formTo`); that one's place is the way's, not x, z and yaw */
+  way?: number;
+  s?: number;
+  on?: boolean;
+  onTo?: boolean;
 }
 
 /** A man (or a horse with its rider) where he fell: when, and which unit's dress and figure he wears. */
@@ -306,6 +313,19 @@ float mirrored(float form, float n, float x, vec4 g, vec4 h) {
   return per > 0.5 ? x - (2.0 * floor(n / per) - (g.x - 1.0)) * g.z : -x;
 }
 
+${WAY_GLSL}
+/* his place in a column on its way (crossing.ts onWay(), the same reckoning): on the ground, and his facing; u7 — the way's row and one,
+   how far along it the column's head is */
+vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out float y) {
+  float per = form > 5.5 && form < 6.5 ? 4.0 : form > 6.5 ? max(h.y, 1.0) : rigid ? 1.0 : 0.0, s = u7.y - a.y, side = a.x, turn = a.z;
+  if (per > 0.5) {
+    float gi = floor(n / per), dir = form > 6.5 ? 1.0 : -1.0;
+    s = u7.y - gi * ${GUN_STEP.toFixed(1)} - dir * a.y; side = dir * (a.x - (gi - (g.x - 1.0) * 0.5) * g.z); if (dir < 0.0) turn += PI;
+  }
+  vec4 w = wayAt(u7.x - 1.0, s, y);
+  if (per < 0.5) side *= w.w;
+  return vec3(w.xy + vec2(cos(w.z), sin(w.z)) * side, w.z + turn);
+}
 /* The man's place on the ground and his facing, read from his unit; false when he has fallen out.
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
 /* H-38: where people of the field's small scenes stand, the men of the ranks leave them room (x, z, how wide; 0: nowhere) */
@@ -319,25 +339,34 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (off ? -n - 1.0 > u6.y - 0.5 || u3.z < 0.5 : n > u3.z - 0.5) return false;
   vec4 a = off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u0.w, n, seed, u3.z, u1, u4);
   if (a.w < -0.5) return false;
-  bool flipA = mod(u6.z, 2.0) > 0.5, flipB = u6.w > 0.5;
+  bool flipA = mod(u6.z, 2.0) > 0.5, flipB = u6.w > 0.5, rigid = mod(floor(u6.z * 0.5), 2.0) > 0.5;
+  vec4 u7 = U(7, row);
+  bool onA = mod(u7.z, 2.0) > 0.5, onB = u7.z > 1.5;
+  float deck = -1e4, none;
+  vec3 wa = onA ? onWay(u7, u0.w, n, a, u1, u4, rigid, deck) : vec3(0.0);
   if (flipA && !off) a.x = mirrored(u0.w, n, a.x, u1, u4);
-  vec2 pa = r2(a.xy, u0.z);
-  float ya = u0.z + a.z;
+  vec2 pa = onA ? wa.xy - u0.xy : r2(a.xy, u0.z);
+  float ya = onA ? wa.z : u0.z + a.z;
   vec2 p = pa;
   yaw = ya; rank = a.w;
   if (u3.y > 0.0) {
     vec4 b = off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u3.x, n, seed, u3.z, u1, u4);
     if (b.w < -0.5) return false;
+    vec3 wb = onB ? onWay(u7, u3.x, n, b, u1, u4, rigid, none) : vec3(0.0);
     if (flipB && !off) b.x = mirrored(u3.x, n, b.x, u1, u4);
-    vec2 pb = u5.yz + r2(b.xy, u5.x);
-    float yb = u5.x + b.z;
-    if (mod(floor(u6.z * 0.5), 2.0) > 0.5) {
+    vec2 pb = onB ? wb.xy - u0.xy : u5.yz + r2(b.xy, u5.x);
+    float yb = onB ? wb.z : u5.x + b.z;
+    if (rigid) {
       /* a gun, its limber and its team turn as one: the gun rolls straight to its new place, and the horses go round it */
       float gi = floor(n / (u0.w > 5.5 ? 4.0 : 1.0)), gx = (gi - (u1.x - 1.0) * 0.5) * u1.z, xa = flipA ? -gx : gx, xb = flipB ? -gx : gx;
       vec2 ca = r2(vec2(xa, 0.0), u0.z), cb = u5.yz + r2(vec2(xb, 0.0), u5.x), la = a.xy - vec2(xa, 0.0);
-      float e = u3.y * u3.y * (3.0 - 2.0 * u3.y), way = length(cb - ca) + abs(mod(u5.x - u0.z + PI, 2.0 * PI) - PI) * length(la);
-      float yg = mixA(u0.z, u5.x, e);
+      float ga = u0.z, gb = u5.x;
+      if (onA || onB) { vec4 w = wayAt(u7.x - 1.0, u7.y - gi * ${GUN_STEP.toFixed(1)}, none); if (onA) { ca = w.xy - u0.xy; ga = w.z + PI; } else { cb = w.xy - u0.xy; gb = w.z + PI; } }
+      float e = u3.y * u3.y * (3.0 - 2.0 * u3.y), way = length(cb - ca) + abs(mod(gb - ga + PI, 2.0 * PI) - PI) * length(la);
+      float yg = mixA(ga, gb, e);
       vec2 q = u0.xy + mix(ca, cb, e) + r2(la, yg);
+      /* on a bend of the way the horses follow their road: the part of it not yet turned */
+      if (onA) q += (pa - ca - r2(la, ga)) * (1.0 - e); else if (onB) q += (pb - cb - r2(la, gb)) * e;
       at = vec3(q.x, ground(q), q.y); yaw = yg + a.z; own = e * way; moving = way > 0.3 ? 1.0 : 0.0;
       yaw += (hash11(seed * 13.1) - 0.5) * 0.05;
       return true;
@@ -377,6 +406,8 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   vec2 xz = u0.xy + p;
   if (uAway.z > 0.0 && slotKind(aSlot) < 0.5 && distance(xz, uAway.xy) < uAway.z) return false;
   at = vec3(xz.x, ground(xz), xz.y);
+  /* on the deck of the bridge, not on the river's bed under it */
+  if (onA && u3.y <= 0.0 && deck > -9000.0) at.y = max(at.y, deck - uCurve * dot(xz, xz));
   yaw += (hash11(seed * 13.1) - 0.5) * 0.05;
   return true;
 }
@@ -1094,6 +1125,8 @@ void main() {
   float w = files * sf, dd = max(rows * sr, 1.0), h = u1.z > 0.9 ? 2.5 : 1.85;
   if (form > 2.5 && form < 3.5) { w = ceil(alive / 2.0) * 9.0 * u1.z / 0.62; dd = 6.0; }
   if (form > 1.5 && form < 2.5) { w = ceil(ceil(u4.z / 4.0) / max(u1.y, 2.0)) * u1.z + u1.z; dd = w; }
+  /* a battery on its way over a bridge: one gun after another */
+  if (U(7, row).x > 0.5 && !(form > 3.5 && form < 4.5)) { w = 2.4; dd = u1.x * ${GUN_STEP.toFixed(1)}; }
   /* a box of the formation's front and depth, as tall as a man (a horseman) */
   vec3 p = vec3(position.x * w, (position.y + 0.5) * h, (position.z + 0.5) * dd);
   vec3 q = ry(p, u0.z) + vec3(u0.x, 0.0, u0.y);
@@ -1193,6 +1226,9 @@ export class Crowd {
   private sKind = new Int8Array(0);
   private sDist = new Float32Array(0);
   private readonly xz = new Float64Array(2);
+  /** the ways of the columns that go over a bridge (L-69), set once by the army that goes them */
+  private ways = new Ways();
+  setWays(w: Ways): void { (this.uniforms.uWays!.value as THREE.Texture).dispose(); this.ways = w; this.uniforms.uWays!.value = w.texture(); }
   /* men by distance, half a metre a bin, out to SPLIT */
   private readonly bins = new Uint32Array(Math.ceil(SPLIT * 2) + 1);
 
@@ -1206,7 +1242,7 @@ export class Crowd {
     this.palTex = new THREE.DataTexture(this.pal, PARTS, paletteRows, THREE.RGBAFormat, THREE.UnsignedByteType);
     this.palTex.needsUpdate = true;
     this.uniforms = {
-      uUnits: { value: this.tex }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
+      uUnits: { value: this.tex }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
       uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
@@ -1368,9 +1404,10 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, s.officers ?? 0, alive, g) : slotOf(form, n, seed, alive, g));
     const a = at(p.form);
     if (!a) return false;
+    const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, wa = way && p.on ? onWay(way, p.s!, s, p.form, n, a) : null;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
     const ax = p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x;
-    let x = p.x + ca * ax - sa * a.z, z = p.z + sa * ax + ca * a.z;
+    let x = wa ? wa.x : p.x + ca * ax - sa * a.z, z = wa ? wa.z : p.z + sa * ax + ca * a.z;
     const blend = p.formTo ? p.blend ?? 0 : 0;
     if (blend > 0) {
       const b = at(p.formTo!);
@@ -1378,13 +1415,20 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       const yb = p.yawTo ?? p.yaw, cb = Math.cos(yb), sb = Math.sin(yb);
       if (rigid(s)) {
         const gx = (Math.floor(n / (p.form === 'team' ? 4 : 1)) - (s.files - 1) * 0.5) * s.fileSpacing, xa = p.flip ? -gx : gx, xb = p.flipTo ? -gx : gx;
-        const e = blend * blend * (3 - 2 * blend), d = yb - p.yaw, yg = p.yaw + (d - 2 * Math.PI * Math.floor((d + Math.PI) / (2 * Math.PI))) * e, c = Math.cos(yg), sn = Math.sin(yg), lx = ax - xa;
-        out[0] = p.x + (ca * xa) * (1 - e) + ((p.toX ?? 0) + cb * xb) * e + c * lx - sn * a.z;
-        out[1] = p.z + (sa * xa) * (1 - e) + ((p.toZ ?? 0) + sb * xb) * e + sn * lx + c * a.z;
+        const gw = way && (p.on || p.onTo) ? gunOnWay(way, p.s!, s, p.form, n) : null, ga = gw && p.on ? gw.yaw : p.yaw, gb = gw && !p.on ? gw.yaw : yb;
+        const Ax = gw && p.on ? gw.x : p.x + ca * xa, Az = gw && p.on ? gw.z : p.z + sa * xa, Bx = gw && !p.on ? gw.x : p.x + (p.toX ?? 0) + cb * xb, Bz = gw && !p.on ? gw.z : p.z + (p.toZ ?? 0) + sb * xb;
+        const e = blend * blend * (3 - 2 * blend), d = gb - ga, yg = ga + (d - 2 * Math.PI * Math.floor((d + Math.PI) / (2 * Math.PI))) * e, c = Math.cos(yg), sn = Math.sin(yg), lx = ax - xa;
+        out[0] = Ax * (1 - e) + Bx * e + c * lx - sn * a.z;
+        out[1] = Az * (1 - e) + Bz * e + sn * lx + c * a.z;
+        if (gw) {
+          /* on a bend of the way the horses follow their road (the shader's place()) */
+          const w = p.on ? wa! : onWay(way!, p.s!, s, p.formTo!, n, b), k = p.on ? 1 - e : e, cg = Math.cos(gw.yaw), sg = Math.sin(gw.yaw);
+          out[0] += (w.x - gw.x - cg * lx + sg * a.z) * k; out[1] += (w.z - gw.z - sg * lx - cg * a.z) * k;
+        }
         return true;
       }
-      const bX = p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x;
-      const bx = p.x + (p.toX ?? 0) + cb * bX - sb * b.z, bz = p.z + (p.toZ ?? 0) + sb * bX + cb * b.z;
+      const bX = p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x, wb = way && p.onTo ? onWay(way, p.s!, s, p.formTo!, n, b) : null;
+      const bx = wb ? wb.x : p.x + (p.toX ?? 0) + cb * bX - sb * b.z, bz = wb ? wb.z : p.z + (p.toZ ?? 0) + sb * bX + cb * b.z;
       const L = Math.hypot(bx - x, bz - z), T = Math.max(p.span ?? 6, 1), tau = blend * T;
       const delay = hash11(seed * 19.3) * Math.min(20, 0.25 * T), v = Math.max(0.85, L / Math.max(1, T - delay - 4));
       const pr = L < 0.05 ? blend : Math.min(1, Math.max(0, ((tau - delay) * v) / L));
@@ -1413,6 +1457,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 16] = s.columnFiles; d[o + 17] = s.crewPerGun ?? 8; d[o + 18] = s.men; d[o + 19] = p.free ? 1 : 0;
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
       d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0); d[o + 27] = p.flipTo ? 1 : 0;
+      const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;
+      d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0;
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
@@ -1422,6 +1468,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (p.formTo) {
         const b = extentOf(p.formTo, alive, this.lines[r]!), turn = (p.yawTo ?? p.yaw) - p.yaw, dy = turn - 2 * Math.PI * Math.floor((turn + Math.PI) / (2 * Math.PI));
         for (let i = 1; i <= 4; i++) { const e = i / 4; near = Math.min(near, outside(eye.x - p.x - (p.toX ?? 0) * e, eye.z - p.z - (p.toZ ?? 0) * e, p.yaw + dy * e, a.map((v, k) => v + (b[k]! - v) * e))); }
+      }
+      if (goes) {
+        /* a column on its way: the nearest of the road it covers */
+        if (p.on && !p.formTo) near = Infinity;
+        const long = lengthOnWay(s, p.on ? p.form : p.formTo!, a[3] - a[2]);
+        for (let q = 0, n = Math.max(1, Math.ceil(long / 10)); q <= n; q++) { const w = goes.at((p.s ?? 0) - (long * q) / n); near = Math.min(near, Math.max(0, Math.hypot(eye.x - w.x, eye.z - w.z) - 8)); }
       }
       this.dist[r] = Math.hypot(near, up);
       const on = alive > 0;
@@ -1675,7 +1727,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     for (const m of Object.values(this.materials)) m.dispose();
     this.fallenMaterial.dispose();
     this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();
-    this.tex.dispose(); this.palTex.dispose(); this.emptyAir.dispose();
+    this.tex.dispose(); this.palTex.dispose(); this.emptyAir.dispose(); (this.uniforms.uWays!.value as THREE.Texture).dispose();
   }
 }
 

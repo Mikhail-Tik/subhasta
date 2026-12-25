@@ -1,7 +1,8 @@
 /* core/battle.ts — a battle's own clock, and where its units stand at a minute of it.
 
    One rule for every picture of the field — the plan on the globe and the ground at 1:1 — so the two always agree: a unit
-   appears at its first record; between two records it goes in a straight line (the sources say where, not by which way); after
+   appears at its first record; between two records it goes in a straight line (the sources say where, not by which way), but over a
+   river by the field's own bridge, where the field has one (legWays below); after
    its last record it stays, and a unit no source has placed for half a day is pale. Minutes count from midnight of the battle's
    first day; a fight on the days before (Shevardino before Borodino) has negative minutes.
 
@@ -62,9 +63,9 @@ export type HorseGait = 'walk' | 'trot' | 'gallop' | 'charge';
 export interface UnitAt {
   u: BattleUnit;
   lat: number; lng: number;
-  /** the records already passed, oldest first (the road it came by) */
+  /** the records already passed, oldest first, and the bridges between them (the road it came by) */
   trail: { lat: number; lng: number }[];
-  /** the next record, while the unit is on its way to it */
+  /** the next record, while the unit is on its way to it — or the next end of the bridge on that way */
   next: { lat: number; lng: number } | null;
   /** the record it stands by: its state and its index */
   state: BattleUnit['positions'][number]['state'];
@@ -88,8 +89,14 @@ export interface UnitAt {
 
 interface Leg { stage: Stage; t: number; len: number; v: number; gait?: HorseGait }
 /** The stages of a stretch of `D` metres in `T` seconds, in order from its first record (their times sum to `T`). */
-export function legPlan(D: number, T: number, attack: boolean, horse: boolean): Leg[] {
+export function legPlan(D: number, T: number, attack: boolean, horse: boolean, bridge = false): Leg[] {
   if (D < 1 || T <= 0) return [{ stage: 'halt', t: Math.max(0, T), len: 0, v: 0 }];
+  /* over a bridge to an attack (L-69): one long column of route, on the move from the first minute to the last — there is no other
+     way to bring a division over one bridge */
+  if (bridge && attack && !horse && D / Math.max(1, T - DRILL.form) <= ROUTE_SPEED) {
+    const t = T - DRILL.form;
+    return [{ stage: 'form', t: DRILL.form, len: 0, v: 0 }, { stage: 'route', t, len: D, v: D / t }];
+  }
   const fit = (legs: Leg[], lead: Stage | null): Leg[] | null => {
     const need = legs.reduce((n, l) => n + l.t, 0);
     if (need > T + 1e-9) return null;
@@ -138,8 +145,8 @@ export function legPlan(D: number, T: number, attack: boolean, horse: boolean): 
 }
 
 /** Where along a stretch of `D` metres a unit is after `tau` of its `T` seconds (0..1), its speed (m/s), its pace and its stage. */
-export function paceAlong(D: number, T: number, tau: number, attack: boolean, horse: boolean): { f: number; speed: number; pace: UnitAt['pace']; gait?: HorseGait; stage: Stage; stageAt: number; stageLength: number } {
-  const plan = legPlan(D, T, attack, horse);
+export function paceAlong(D: number, T: number, tau: number, attack: boolean, horse: boolean, bridge = false): { f: number; speed: number; pace: UnitAt['pace']; gait?: HorseGait; stage: Stage; stageAt: number; stageLength: number } {
+  const plan = legPlan(D, T, attack, horse, bridge);
   let t = Math.max(0, tau), done = 0;
   for (let k = 0; k < plan.length; k++) {
     const l = plan[k]!;
@@ -162,6 +169,55 @@ const M_LAT = 110_540, M_LNG = 111_320;
 export const metres = (a: { lat: number; lng: number }, b: { lat: number; lng: number }): number =>
   Math.hypot((b.lng - a.lng) * M_LNG * Math.cos((a.lat * Math.PI) / 180), (b.lat - a.lat) * M_LAT);
 
+interface Coord { lat: number; lng: number }
+/** The way of a leg between two records: its length, m, and the bridge it goes over — the ends in the order they are passed. */
+export interface LegWay { D: number; via: [Coord, Coord] | null }
+const WAYS = new WeakMap<TacticalBattle, Map<TacticalBattle['units'][number], LegWay[]>>();
+/** The legs of a unit (its records in the order of the clock). A leg is straight; but one whose straight line crosses a river of the
+ *  field goes over the field's own bridge of that river, if the field has one with its line, standing at the leg's first minute (L-69).
+ *  Ours: the records say where a unit was, seldom how it came there. */
+export function legWays(b: TacticalBattle, u: TacticalBattle['units'][number]): LegWay[] {
+  let of = WAYS.get(b);
+  if (!of) WAYS.set(b, (of = new Map()));
+  const known = of.get(u);
+  if (known) return known;
+  const at = battleClock(b), pos = u.positions.map((q) => ({ m: at(q.time, q.date), c: q.coord })).sort((x, y) => x.m - y.m);
+  const rivers = b.features.filter((f) => (f.kind === 'river' || f.kind === 'stream') && f.line), bridges = b.features.filter((f) => f.kind === 'bridge' && (f.line?.length ?? 0) >= 2);
+  const cross = (p: Coord, q: Coord, line: readonly Coord[]): boolean => {
+    const side = (a: Coord, c: Coord, e: Coord): number => (c.lng - a.lng) * (e.lat - a.lat) - (c.lat - a.lat) * (e.lng - a.lng);
+    return line.some((a, i) => { const c = line[i + 1]; return !!c && side(p, q, a) * side(p, q, c) < 0 && side(a, c, p) * side(a, c, q) < 0; });
+  };
+  const out = pos.slice(1).map((to, k): LegWay => {
+    const a = pos[k]!, D = metres(a.c, to.c);
+    let best: LegWay = { D, via: null };
+    if (D >= 1) for (const r of rivers) {
+      if (!cross(a.c, to.c, r.line!)) continue;
+      for (const f of bridges) {
+        const e0 = f.line![0]!, e1 = f.line!.at(-1)!;
+        if (!cross(e0, e1, r.line!) || !standsAt(b, f, a.m)) continue;
+        for (const via of [[e0, e1], [e1, e0]] as [Coord, Coord][]) {
+          const L = metres(a.c, via[0]) + metres(...via) + metres(via[1], to.c);
+          /* a bridge far out of the way is not the way (ours) */
+          if (L < D * 1.6 + 800 && (!best.via || L < best.D)) best = { D: L, via };
+        }
+      }
+    }
+    return best;
+  });
+  of.set(u, out);
+  return out;
+}
+/* the place a share `f` of the way, and how many of the bridge's ends are behind */
+function along(a: Coord, c: Coord, w: LegWay, f: number): Coord & { passed: number } {
+  const mix = (p: Coord, q: Coord, t: number, passed: number): Coord & { passed: number } => ({ lat: p.lat + (q.lat - p.lat) * t, lng: p.lng + (q.lng - p.lng) * t, passed });
+  if (!w.via) return mix(a, c, f, 0);
+  const pts = [a, ...w.via, c];
+  let left = f * w.D, i = 0;
+  for (; i < 2; i++) { const L = metres(pts[i]!, pts[i + 1]!); if (left <= L) break; left -= L; }
+  const L = metres(pts[i]!, pts[i + 1]!);
+  return mix(pts[i]!, pts[i + 1]!, L > 0 ? Math.min(1, left / L) : 1, i);
+}
+
 export function unitsAt(b: TacticalBattle, minutes: number): UnitAt[] {
   const at = battleClock(b);
   const out: UnitAt[] = [];
@@ -175,17 +231,17 @@ export function unitsAt(b: TacticalBattle, minutes: number): UnitAt[] {
     const horse = u.arm === 'cavalry' || u.arm === 'cossacks';
     let f = 0, speed = 0, pace: UnitAt['pace'] = 'stand', gait: HorseGait | undefined, D = 0;
     let stage: Stage = 'halt', stageAt = (minutes - a.m) * 60, stageLength = Infinity;
-    if (nb) {
-      D = metres(a.q.coord, nb.q.coord);
-      const p = paceAlong(D, Math.max(1, nb.m - a.m) * 60, (minutes - a.m) * 60, nb.q.state === 'attacking', horse);
+    const way = nb ? legWays(b, u)[i]! : null;
+    if (nb && way) {
+      D = way.D;
+      const p = paceAlong(D, Math.max(1, nb.m - a.m) * 60, (minutes - a.m) * 60, nb.q.state === 'attacking', horse, !!way.via);
       f = p.f; speed = p.speed; pace = p.pace; gait = p.gait; stage = p.stage; stageAt = p.stageAt; stageLength = p.stageLength;
     }
-    const lat = nb ? a.q.coord.lat + (nb.q.coord.lat - a.q.coord.lat) * f : a.q.coord.lat;
-    const lng = nb ? a.q.coord.lng + (nb.q.coord.lng - a.q.coord.lng) * f : a.q.coord.lng;
+    const { lat, lng, passed } = nb && way ? along(a.q.coord, nb.q.coord, way, f) : { ...a.q.coord, passed: 0 }, via = way?.via ?? [];
     out.push({
       u, lat, lng,
-      trail: pos.slice(0, i + 1).map((x) => ({ lat: x.q.coord.lat, lng: x.q.coord.lng })),
-      next: moving && nb ? { lat: nb.q.coord.lat, lng: nb.q.coord.lng } : null,
+      trail: [...pos.slice(0, i + 1).flatMap((x, k) => [x.q.coord, ...(k < i ? legWays(b, u)[k]!.via ?? [] : [])]), ...via.slice(0, passed)].map((x) => ({ lat: x.lat, lng: x.lng })),
+      next: moving && nb ? (({ lat: y, lng: x }) => ({ lat: y, lng: x }))(via[passed] ?? nb.q.coord) : null,
       state: a.q.state, record: a.k, moving, back: nb?.q.state === 'withdrawing',
       stale: !nb && minutes - a.m > STALE_MINUTES,
       pace, speed, ...(gait ? { gait } : {}),

@@ -16,6 +16,7 @@ import * as THREE from 'three';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { isLandmark } from './landmarks';
+import { deckOf } from './crossing';
 import type { Ground } from './ground';
 import type { Building, Masonry } from './plan1812';
 import { church, lot, settle, type Village, well } from './village';
@@ -359,15 +360,8 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         /* trading rows with an arcade: field3d/city.ts draws them with the town */
       } else if (b.kind === 'bridge' && b.to) {
         /* a deck from bank to bank on piers every ≈ 28 m (the number of spans is a scheme) */
-        const L0 = Math.hypot(b.to.x - b.x, b.to.z - b.z) || 1, ux = (b.to.x - b.x) / L0, uz = (b.to.z - b.z) / L0;
-        /* the plan's bridge over the survey's river: where an end of it falls in the water, the deck goes on to the bank */
-        const shore = (e: { x: number; z: number }, s: number): { x: number; z: number } => {
-          let d = 0;
-          while (d < 120 && (g.waterAt?.(e.x + ux * s * d, e.z + uz * s * d) ?? 0) > 0.36) d += 3;
-          return { x: e.x + ux * s * d, z: e.z + uz * s * d };
-        };
-        const e0 = shore(b, -1), e1 = shore(b.to, 1), dxx = e1.x - e0.x, dzz = e1.z - e0.z, len = Math.hypot(dxx, dzz), yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
-        const top = Math.max(g.heightAt(e0.x, e0.z), g.heightAt(e1.x, e1.z)) + (len < 45 ? 0.7 : 1.5), low = Math.min(g.heightAt(e0.x + dxx / 2, e0.z + dzz / 2), top - 6) - 2;
+        const { a: e0, b: e1, ux, uz, len, top } = deckOf(g, b), dxx = e1.x - e0.x, dzz = e1.z - e0.z, yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
+        const low = Math.min(g.heightAt(e0.x + dxx / 2, e0.z + dzz / 2), top - 6) - 2;
         const stone = b.h > 0, thick = len < 45 ? 0.4 : 1.6, deck = b.logs !== 'left', rest = b.logs !== 'taken';
         if (deck) boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - thick, top, stone ? WHITE : PLANK, stone ? 3 : 1);
         if (b.logs) {

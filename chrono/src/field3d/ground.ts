@@ -9,6 +9,7 @@
    One frame for everything on the field: x east, z south, y up, in metres from the field's centre (the manifest's origin),
    the land dropping by d²/2R with the earth's curve. Between four grid points the ground is two triangles, the same in the
    mesh, in the figures' shader and in heightAt() — so a man's feet, a marker's foot and the surface drawn are one. */
+import type { RoadNet } from './crossing';
 import * as THREE from 'three';
 import { poolFloor } from '../core/air';
 import { D2R } from '../core/math';
@@ -238,6 +239,8 @@ export class Ground {
   brooks: { near(x: number, z: number): number } | null = null;
   /** the plan's roads, the same way: metres from a road's edge */
   lanes: { near(x: number, z: number): number } | null = null;
+  /** L-69: the plan's bridges, the streets and the gates of its wall, for the columns that go over a bridge (field3d/crossing.ts) */
+  roads: RoadNet | null = null;
   /** how much of a point is the town's river, 0..1: its edge is at EDGE (field3d/river.ts); 0 where no river is fitted */
   waterAt(x: number, z: number): number {
     const s = this.river?.share, c = this.cols;

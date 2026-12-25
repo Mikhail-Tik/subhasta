@@ -1,0 +1,269 @@
+/* field3d/crossing.ts — BOARD L-69: how a column goes over a bridge.
+
+   The records say where a unit stood and when, seldom how it came there; on the ground a unit goes in a straight line. Over a river
+   that line is the bed of it, so a leg that core/battle.ts legWays() sends over the field's bridge goes here along a way: from its
+   place to the bridge, up the ramp, over the deck, down, through the gate and the streets of the plan where a wall stands before
+   it, and to its place. The men keep their ranks of eight and follow the head of their column round every turn, and stand on the
+   deck, not on the river's bed. The whole is a function of the second: a man's place is his column's head, less his own distance
+   behind it. The order of the march, its pace and the streets taken are ours (a reconstruction); the bridge, the gates and the
+   streets are the plan's.
+
+   Here: the deck (the same one field3d/works.ts draws), the net of streets and gates, the way as a line of up to 64 points and
+   the texture the crowd's shader reads it from (field3d/crowd.ts onWay()), and the same reckoning on the CPU. */
+import * as THREE from 'three';
+import type { Formation } from './crowd';
+import type { Building, Masonry } from './plan1812';
+
+export interface XZ { x: number; z: number }
+export interface Land { heightAt(x: number, z: number): number; waterAt?(x: number, z: number): number }
+
+/* ───────── the deck of a bridge and the ramps at its ends ───────── */
+export interface Deck { a: XZ; b: XZ; /** the feet of the ramps */ fa: XZ; fb: XZ; top: number; half: number; len: number; /** along the deck, from a to b */ ux: number; uz: number }
+/** The plan's bridge over the survey's river: where an end of it falls in the water, the deck goes on to the bank. */
+export function deckOf(g: Land, b: Pick<Building, 'x' | 'z' | 'to' | 'w'>): Deck {
+  const to = b.to!, L0 = Math.hypot(to.x - b.x, to.z - b.z) || 1, ux = (to.x - b.x) / L0, uz = (to.z - b.z) / L0;
+  const shore = (e: XZ, s: number): XZ => {
+    let d = 0;
+    while (d < 120 && (g.waterAt?.(e.x + ux * s * d, e.z + uz * s * d) ?? 0) > 0.36) d += 3;
+    return { x: e.x + ux * s * d, z: e.z + uz * s * d };
+  };
+  const e0 = shore(b, -1), e1 = shore(to, 1), len = Math.hypot(e1.x - e0.x, e1.z - e0.z);
+  const top = Math.max(g.heightAt(e0.x, e0.z), g.heightAt(e1.x, e1.z)) + (len < 45 ? 0.7 : 1.5);
+  const foot = (e: XZ, s: number): XZ => { const run = Math.min(40, Math.max(8, (top - g.heightAt(e.x, e.z)) * 7)); return { x: e.x + ux * s * run, z: e.z + uz * s * run }; };
+  return { a: e0, b: e1, fa: foot(e0, -1), fb: foot(e1, 1), top, half: b.w / 2, len, ux, uz };
+}
+
+/* ───────── the way as a line ───────── */
+export const WAY_POINTS = 64;
+/** no deck here: the ground's own height */
+const NONE = -1e4;
+/** how far apart the guns of a battery go on the road, m: a gun, its limber and two pairs of horses, and a horse's length (ours) */
+export const GUN_STEP = 15;
+/** half the width a column of eight takes with its officers at its sides, m (drill.ts oslotOf) */
+const COLUMN = 3.7;
+/** A point of a way: a turn of it, the height of the deck there, how much of the column's width there is room for. */
+export interface Turn extends XZ { y?: number; narrow?: number }
+export interface OnWay { x: number; z: number; yaw: number; /** the deck's height, or under −9000 */ y: number; narrow: number }
+
+const wrap = (a: number): number => a - 2 * Math.PI * Math.floor((a + Math.PI) / (2 * Math.PI));
+const heading = (a: XZ, b: XZ): number => Math.atan2(b.x - a.x, -(b.z - a.z));
+
+export class WayLine {
+  readonly p: { x: number; z: number; s: number; y: number; yaw: number; narrow: number }[] = [];
+  readonly length: number;
+  /** `turns`: the points of the way in order; its corners are rounded (14 m, or less where the stretches are short). */
+  constructor(turns: Turn[]) {
+    const t = turns.filter((q, i) => i === 0 || Math.hypot(q.x - turns[i - 1]!.x, q.z - turns[i - 1]!.z) > 0.5);
+    const put = (x: number, z: number, y: number, yaw: number, narrow: number): void => {
+      const was = this.p.at(-1);
+      this.p.push({ x, z, s: was ? was.s + Math.hypot(x - was.x, z - was.z) : 0, y, yaw: was ? was.yaw + wrap(yaw - was.yaw) : yaw, narrow });
+    };
+    t.forEach((q, i) => {
+      const a = t[i - 1], b = t[i + 1], y = q.y ?? NONE, narrow = q.narrow ?? 1;
+      if (!a || !b) { put(q.x, q.z, y, a ? heading(a, q) : b ? heading(q, b) : 0, narrow); return; }
+      const h0 = heading(a, q), h1 = heading(q, b), turn = wrap(h1 - h0);
+      if (Math.abs(turn) < 0.05 || q.y !== undefined) { put(q.x, q.z, y, h0 + turn / 2, narrow); return; }
+      const La = Math.hypot(q.x - a.x, q.z - a.z), Lb = Math.hypot(b.x - q.x, b.z - q.z), d = Math.min(14 * Math.tan(Math.min(Math.abs(turn), 2.6) / 2), La * 0.45, Lb * 0.45);
+      const p0 = { x: q.x + ((a.x - q.x) * d) / La, z: q.z + ((a.z - q.z) * d) / La }, p1 = { x: q.x + ((b.x - q.x) * d) / Lb, z: q.z + ((b.z - q.z) * d) / Lb };
+      put(p0.x, p0.z, y, h0, narrow);
+      put((p0.x + 2 * q.x + p1.x) / 4, (p0.z + 2 * q.z + p1.z) / 4, y, h0 + turn / 2, narrow);
+      put(p1.x, p1.z, y, h1, narrow);
+    });
+    /* no more points than the texture holds: the one that bends the way least goes first */
+    while (this.p.length > WAY_POINTS) {
+      let k = -1, least = Infinity;
+      for (let i = 1; i < this.p.length - 1; i++) { const q = this.p[i]!, bend = q.y > -9000 ? Infinity : Math.abs(this.p[i + 1]!.yaw - this.p[i - 1]!.yaw) + (q.narrow < 1 ? 1 : 0); if (bend < least) { least = bend; k = i; } }
+      this.p.splice(k, 1);
+      this.p.forEach((q, i) => { const was = this.p[i - 1]; if (was) q.s = was.s + Math.hypot(q.x - was.x, q.z - was.z); });
+    }
+    this.length = this.p.at(-1)?.s ?? 0;
+  }
+  /** The place `s` metres along; before its start and after its end the way goes straight on. */
+  at(s: number): OnWay {
+    const p = this.p;
+    let lo = 0, hi = p.length;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (p[m]!.s <= s) lo = m; else hi = m; }
+    const a = p[lo]!, b = p[lo + 1];
+    if (s < 0 || !b) { const d = s - a.s; return { x: a.x + Math.sin(a.yaw) * d, z: a.z - Math.cos(a.yaw) * d, yaw: a.yaw, y: NONE, narrow: a.narrow }; }
+    const k = (s - a.s) / (b.s - a.s), m = (u: number, v: number): number => u + (v - u) * k;
+    return { x: m(a.x, b.x), z: m(a.z, b.z), yaw: m(a.yaw, b.yaw), y: a.y > -9000 && b.y > -9000 ? m(a.y, b.y) : NONE, narrow: m(a.narrow, b.narrow) };
+  }
+}
+
+/** The ways of a field's columns, and the texture the figures' shader reads them from: two rows a way — x, z, the metres from its
+ *  start, the deck's height; the heading, the room for the column. */
+export class Ways {
+  readonly lines: WayLine[] = [];
+  add(l: WayLine): number { this.lines.push(l); return this.lines.length - 1; }
+  texture(): THREE.DataTexture {
+    const rows = Math.max(1, this.lines.length) * 2, d = new Float32Array(WAY_POINTS * rows * 4);
+    this.lines.forEach((l, r) => {
+      for (let i = 0; i < WAY_POINTS; i++) {
+        const q = l.p[i], o = (r * 2 * WAY_POINTS + i) * 4, o2 = o + WAY_POINTS * 4;
+        if (q) { d.set([q.x, q.z, q.s, q.y], o); d.set([q.yaw, q.narrow, 0, 0], o2); } else d.set([0, 0, 1e9, NONE], o);
+      }
+    });
+    const t = new THREE.DataTexture(d, WAY_POINTS, rows, THREE.RGBAFormat, THREE.FloatType);
+    t.needsUpdate = true;
+    return t;
+  }
+}
+/** The shader's side of it: `wayAt` — x, z, the heading, the room; `y` — the deck's height or under −9000. */
+export const WAY_GLSL = /* glsl */ `
+uniform sampler2D uWays;
+vec4 wayAt(float way, float s, out float y) {
+  int r = int(way + 0.5) * 2, lo = 0, hi = ${WAY_POINTS - 1};
+  for (int k = 0; k < 6; k++) { int m = (lo + hi) / 2; if (texelFetch(uWays, ivec2(m, r), 0).z <= s) lo = m; else hi = m; }
+  vec4 a = texelFetch(uWays, ivec2(lo, r), 0), b = texelFetch(uWays, ivec2(lo + 1, r), 0);
+  vec2 ha = texelFetch(uWays, ivec2(lo, r + 1), 0).xy;
+  y = ${NONE.toFixed(1)};
+  if (s < 0.0 || b.z > 1e8) return vec4(a.xy + vec2(sin(ha.x), -cos(ha.x)) * (s - a.z), ha);
+  vec2 hb = texelFetch(uWays, ivec2(lo + 1, r + 1), 0).xy;
+  float k = (s - a.z) / (b.z - a.z);
+  if (a.w > -9000.0 && b.w > -9000.0) y = mix(a.w, b.w, k);
+  return vec4(mix(a.xy, b.xy, k), mix(ha, hb, k));
+}`;
+
+/* ───────── a man's place in a column on its way ───────── */
+export interface Goer { kind: 'foot' | 'horse' | 'gun'; team?: boolean; crewPerGun?: number; files: number; fileSpacing: number }
+/** how many of a formation go with one gun: the guns of a battery go one after another; 0 — a column of men */
+const perGun = (g: Goer, form: Formation): number => (form === 'team' ? 4 : form === 'escort' ? Math.max(g.crewPerGun ?? 8, 1) : g.kind === 'gun' ? 1 : 0);
+/** Where the man (horse, gun) `n` of a formation stands when its head is `s` metres along the way: `slot` — his place in the
+ *  formation (drill.ts). A gun goes trail first behind its limber and team, so what is behind a gun in position goes before it. */
+export function onWay(l: WayLine, s: number, g: Goer, form: Formation, n: number, slot: { x: number; z: number; turn?: number }): OnWay {
+  const per = perGun(g, form);
+  let at = s - slot.z, side = slot.x, turn = slot.turn ?? 0;
+  if (per) {
+    const gi = Math.floor(n / per), gx = (gi - (g.files - 1) / 2) * g.fileSpacing, dir = form === 'escort' ? 1 : -1;
+    at = s - gi * GUN_STEP - dir * slot.z; side = dir * (slot.x - gx); if (dir < 0) turn += Math.PI;
+  }
+  const w = l.at(at);
+  if (!per) side *= w.narrow;
+  return { ...w, x: w.x + Math.cos(w.yaw) * side, z: w.z + Math.sin(w.yaw) * side, yaw: w.yaw + turn };
+}
+/** the place of the gun he goes with (its own turn): what a battery's change of order turns about */
+export function gunOnWay(l: WayLine, s: number, g: Goer, form: Formation, n: number): OnWay {
+  const w = l.at(s - Math.floor(n / perGun(g, form)) * GUN_STEP);
+  return { ...w, yaw: w.yaw + Math.PI };
+}
+/** how long a part is on the road, m, from its head to its last man */
+export const lengthOnWay = (g: Goer, form: Formation, depth: number): number => (perGun(g, form) ? g.files * GUN_STEP : depth);
+/** The share of a column's width there is room for between two sides `half` metres from the middle. */
+const room = (half: number): number => Math.min(1, Math.max(0.5, (half - 0.1) / COLUMN));
+
+/* ───────── the streets and the gates ───────── */
+interface Gate extends XZ { ax: number; az: number }
+interface Node extends XZ { out: { to: number; cost: number }[] }
+/** off the streets a metre counts for more than on them, through a quarter's yards and gardens for much more (ours) */
+const OFF = 1.6, YARD = 6, LINK = 120, BEFORE = 24;
+/** The quarters of a plan as squares of 6 m: whether a point is in one. */
+function quarters(blocks: readonly { p: readonly XZ[] }[]): (x: number, z: number) => boolean {
+  const C = 6, all = blocks.flatMap((b) => b.p);
+  if (!all.length) return () => false;
+  const x0 = Math.min(...all.map((q) => q.x)), z0 = Math.min(...all.map((q) => q.z)), W = Math.ceil((Math.max(...all.map((q) => q.x)) - x0) / C) + 1, H = Math.ceil((Math.max(...all.map((q) => q.z)) - z0) / C) + 1;
+  const m = new Uint8Array(W * H);
+  for (const { p } of blocks) for (let j = 0; j < H; j++) {
+    const z = z0 + (j + 0.5) * C, cuts: number[] = [];
+    p.forEach((a, i) => { const b = p[(i + 1) % p.length]!; if (a.z > z !== b.z > z) cuts.push(a.x + ((b.x - a.x) * (z - a.z)) / (b.z - a.z)); });
+    cuts.sort((u, v) => u - v);
+    for (let k = 0; k + 1 < cuts.length; k += 2) for (let i = Math.max(0, Math.ceil((cuts[k]! - x0) / C - 0.5)); i < W && x0 + (i + 0.5) * C < cuts[k + 1]!; i++) m[j * W + i] = 1;
+  }
+  return (x, z) => { const i = Math.floor((x - x0) / C), j = Math.floor((z - z0) / C); return i >= 0 && j >= 0 && i < W && j < H && m[j * W + i] === 1; };
+}
+export class RoadNet {
+  readonly decks: Deck[];
+  private readonly nodes: Node[] = [];
+  private readonly gates: number;
+  private readonly wet: (a: XZ, b: XZ) => boolean;
+  private constructor(g: Land, m: Masonry, streets: readonly XZ[][], blocks: readonly { p: readonly XZ[] }[], bridges: readonly Building[]) {
+    const yard = quarters(blocks);
+    this.cost = (a, b) => { const L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(L / 8); let q = 0; for (let i = 0; i < n; i++) q += yard(a.x + ((b.x - a.x) * (i + 0.5)) / n, a.z + ((b.z - a.z) * (i + 0.5)) / n) ? YARD : OFF; return n ? (q / n) * L : 0; };
+    this.decks = bridges.map((b) => deckOf(g, b));
+    this.wet = (a, b) => { const L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(L / 8); for (let i = 1; i < n; i++) if ((g.waterAt?.(a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n) ?? 0) > 0.36) return true; return false; };
+    this.walls = m.walls.map((w) => w.pts);
+    /* a gate is passed square to its wall, as its passage is drawn (field3d/city.ts) */
+    const gates = m.towers.filter((t) => t.gate).map((t): Gate => {
+      let best = Infinity, ax = 0, az = 1;
+      for (const w of this.walls) for (let k = 0; k < w.length - 1; k++) {
+        const a = w[k]!, b = w[k + 1]!, dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, q = Math.min(1, Math.max(0, ((t.x - a.x) * dx + (t.z - a.z) * dz) / L2));
+        const d = Math.hypot(a.x + dx * q - t.x, a.z + dz * q - t.z);
+        if (d < best - 0.01) { best = d; [ax, az] = Math.abs(dx) > Math.abs(dz) ? [0, 1] : [1, 0]; }
+      }
+      return { x: t.x, z: t.z, ax, az };
+    });
+    const join = (i: number, k: number, cost: number): void => { this.nodes[i]!.out.push({ to: k, cost }); this.nodes[k]!.out.push({ to: i, cost }); };
+    for (const t of gates) {
+      const i = this.nodes.length;
+      for (const s of [-1, 1]) this.nodes.push({ x: t.x + t.ax * s * BEFORE, z: t.z + t.az * s * BEFORE, out: [] });
+      join(i, i + 1, 2 * BEFORE);
+    }
+    this.gates = this.nodes.length;
+    const lane: number[] = [];
+    streets.forEach((l, k) => l.forEach((q, i) => { this.nodes.push({ x: q.x, z: q.z, out: [] }); lane.push(k); if (i) join(this.nodes.length - 2, this.nodes.length - 1, Math.hypot(q.x - l[i - 1]!.x, q.z - l[i - 1]!.z)); }));
+    for (let i = 0; i < this.nodes.length; i++) for (let k = Math.max(i + 1, this.gates); k < this.nodes.length; k++) {
+      if (i >= this.gates && lane[i - this.gates] === lane[k - this.gates]) continue;
+      const a = this.nodes[i]!, b = this.nodes[k]!, L = Math.hypot(a.x - b.x, a.z - b.z);
+      if ((i < this.gates || L < LINK) && !this.walled(a, b)) join(i, k, this.cost(a, b));
+    }
+  }
+  private readonly walls: XZ[][];
+  private readonly cost: (a: XZ, b: XZ) => number;
+  /** The net of a town's plan; null where the plan has no bridge. */
+  static of(g: Land, m: Masonry | null, city?: { lanes?: readonly XZ[][]; blocks: readonly { p: readonly XZ[] }[] } | null): RoadNet | null {
+    const bridges = m?.buildings.filter((b) => b.kind === 'bridge' && b.to && !b.logs) ?? [];
+    return m && bridges.length ? new RoadNet(g, m, city?.lanes ?? [], city?.blocks ?? [], bridges) : null;
+  }
+  private walled(a: XZ, b: XZ): boolean {
+    const side = (p: XZ, q: XZ, r: XZ): number => (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);
+    return this.walls.some((w) => w.some((p, i) => { const q = w[i + 1]; return !!q && side(a, b, p) * side(a, b, q) < 0 && side(p, q, a) * side(p, q, b) < 0; }));
+  }
+  /** The shortest way between two places, on dry land and not through a wall: straight where nothing stands between them and no street
+   *  is as good; the points between them. */
+  private between(from: XZ, to: XZ): Turn[] {
+    const N = this.nodes.length, all: Node[] = [...this.nodes, { ...from, out: [] }, { ...to, out: [] }], S = N, E = N + 1;
+    const ends = [from, to].map((p) => this.nodes.map((q) => (this.walled(p, q) ? Infinity : this.cost(p, q))));
+    const direct = this.walled(from, to) ? Infinity : this.cost(from, to), shut = new Set<number>();
+    for (let tries = 0; tries < 24; tries++) {
+      const cost = new Float64Array(N + 2).fill(Infinity), prev = new Int32Array(N + 2).fill(-1), done = new Uint8Array(N + 2);
+      cost[S] = 0;
+      for (;;) {
+        let i = -1;
+        for (let k = 0; k < N + 2; k++) if (!done[k] && cost[k]! < Infinity && (i < 0 || cost[k]! < cost[i]!)) i = k;
+        if (i < 0 || i === E) break;
+        done[i] = 1;
+        const go = (k: number, c: number): void => { if (cost[i]! + c < cost[k]! && !shut.has(i * (N + 2) + k)) { cost[k] = cost[i]! + c; prev[k] = i; } };
+        if (i === S) { for (let k = 0; k < N; k++) go(k, ends[0]![k]!); go(E, direct); } else { for (const o of all[i]!.out) go(o.to, o.cost); go(E, ends[1]![i]!); }
+      }
+      if (prev[E]! < 0) return [];
+      const path = [E];
+      while (path[0] !== S) path.unshift(prev[path[0]!]!);
+      const bad = path.findIndex((k, i) => i > 0 && this.wet(all[path[i - 1]!]!, all[k]!));
+      if (bad > 0) { shut.add(path[bad - 1]! * (N + 2) + path[bad]!); continue; }
+      const out: Turn[] = [];
+      path.slice(1, -1).forEach((k, i) => {
+        const q = all[k]!, was = path[i]!;
+        /* in at the gate and out of it, the files closed up for its arch (4.6 m wide) */
+        if (k < this.gates && was < this.gates && (k ^ 1) === was) { const a = all[was]!; for (const k of [BEFORE - 9, BEFORE + 9]) out.push({ x: a.x + ((q.x - a.x) * k) / (2 * BEFORE), z: a.z + ((q.z - a.z) * k) / (2 * BEFORE), narrow: room(2.3) }); }
+        out.push({ x: q.x, z: q.z });
+      });
+      return out;
+    }
+    return [];
+  }
+  /** The bridge nearest a place, within 80 m. */
+  deckNear(p: XZ): Deck | null {
+    let best: Deck | null = null, near = 80;
+    for (const d of this.decks) { const k = Math.hypot((d.a.x + d.b.x) / 2 - p.x, (d.a.z + d.b.z) / 2 - p.z); if (k < near) { near = k; best = d; } }
+    return best;
+  }
+  /** The way from one place over a bridge to another: `first` — the end of it that comes first; and how far along the column leaves the
+   *  near ramp's foot behind (where the parts of a unit follow one another). */
+  over(from: XZ, d: Deck, first: XZ, to: XZ, g: Land): { line: WayLine; foot: number } {
+    const ahead = Math.hypot(first.x - d.a.x, first.z - d.a.z) <= Math.hypot(first.x - d.b.x, first.z - d.b.z);
+    const [n, a, b, f, s] = ahead ? [d.fa, d.a, d.b, d.fb, 1] as const : [d.fb, d.b, d.a, d.fa, -1] as const;
+    const step = (p: XZ, k: number): XZ => ({ x: p.x + d.ux * s * k, z: p.z + d.uz * s * k }), on = room(d.half), low = (p: XZ): number => g.heightAt(p.x, p.z) - 0.1;
+    const j0 = step(n, -16), j1 = step(f, 8);
+    const line = new WayLine([from, ...this.between(from, j0), j0, { ...n, y: low(n), narrow: on }, { ...a, y: d.top, narrow: on }, { ...b, y: d.top, narrow: on }, { ...f, y: low(f), narrow: on }, j1, ...this.between(j1, to), to]);
+    return { line, foot: line.p.find((q) => q.y > -9000)!.s };
+  }
+}

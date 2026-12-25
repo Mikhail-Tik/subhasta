@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import type { Army, ArmyUnit } from './army';
 import { type Crowd, seedOf } from './crowd';
+import { onWay } from './crossing';
 import { mirror, slotOf } from './drill';
 import type { V3 } from './musket';
 
@@ -36,13 +37,13 @@ export function menNear(army: Army, crowd: Crowd, heightAt: (x: number, z: numbe
     const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
     const ox = late ? pose.toX ?? 0 : 0, oz = late ? pose.toZ ?? 0 : 0, c = Math.cos(yaw), sn = Math.sin(yaw);
     const horse = spec.kind === 'horse', r = horse ? 0.75 : 0.35, h = horse ? 2.6 : 1.85;
-    const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 };
+    const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 }, road = army.onRoad(pose) ? army.ways.lines[pose.way!]! : null;
     for (let m = 0; m < alive; m++) {
       const sl = slotOf(form, m, seedOf(part.row, m), alive, lines);
       const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x;
-      const x = pose.x + ox + c * sx - sn * sl.z, z = pose.z + oz + sn * sx + c * sl.z;
+      const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * sx - sn * sl.z, z = on ? on.z : pose.z + oz + sn * sx + c * sl.z;
       if (Math.hypot(x - near.x, z - near.z) > reach) continue;
-      out.push({ row: part.row, man: m, x, y: heightAt(x, z), z, r, h, yaw, rank: sl.rank, unit, kind: horse ? 'horse' : part.kind });
+      out.push({ row: part.row, man: m, x, y: Math.max(heightAt(x, z), on?.y ?? -Infinity), z, r, h, yaw: on ? on.yaw : yaw, rank: sl.rank, unit, kind: horse ? 'horse' : part.kind });
     }
   }
   return out;

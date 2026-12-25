@@ -21,7 +21,7 @@
    The pace: each shot has its seconds on the screen; the battle's minutes it covers pass in them — fast over the quiet hours and
    the night (×100 and more), slow in the last run of an attack (×6 to ×10). The rate is a function of the minute, smoothed where
    two shots meet. */
-import { battleClock, paceAlong, unitsAt, type UnitAt } from '../core/battle';
+import { battleClock, legWays, paceAlong, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { clamp, D2R, smoothstep } from '../core/math';
 import type { AtmosphereSpan, BattlePhase, BattleUnit, TacticalBattle } from '../types/chronoglobe';
@@ -128,7 +128,6 @@ function placeNames(f: TacticalBattle['features'][number]): string[] {
 
 /* ───────── the moves the records make: when a unit is on its way, and where to ───────── */
 interface Move { unit: BattleUnit; s: number; e: number; from: { lat: number; lng: number }; to: { lat: number; lng: number }; horse: boolean; length: number }
-const M_LAT = 110_540, M_LNG = 111_320;
 function movesOf(b: TacticalBattle): Move[] {
   const at = battleClock(b), out: Move[] = [];
   for (const u of b.units) {
@@ -136,13 +135,13 @@ function movesOf(b: TacticalBattle): Move[] {
     const horse = u.arm === 'cavalry' || u.arm === 'cossacks';
     for (let i = 0; i < pos.length - 1; i++) {
       const a = pos[i]!, nb = pos[i + 1]!;
-      const D = Math.hypot((nb.q.coord.lng - a.q.coord.lng) * M_LNG * Math.cos(a.q.coord.lat * D2R), (nb.q.coord.lat - a.q.coord.lat) * M_LAT);
+      const { D, via } = legWays(b, u)[i]!;
       if (D < 150) continue;
       const T = Math.max(1, nb.m - a.m) * 60, attack = nb.q.state === 'attacking';
       let s = -1, e = -1;
       const step = Math.max(1, T / 4000);
       for (let tau = 0; tau <= T + step; tau += step) {
-        const f = paceAlong(D, T, Math.min(tau, T), attack, horse).f;
+        const f = paceAlong(D, T, Math.min(tau, T), attack, horse, !!via).f;
         if (s < 0 && f > 1e-4) s = a.m + Math.max(0, tau - step) / 60;
         if (f >= 1 - 1e-6) { e = a.m + Math.min(tau, T) / 60; break; }
       }

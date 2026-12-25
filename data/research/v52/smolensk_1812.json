@@ -1822,6 +1822,26 @@
      },
      {
       "date_ns": "1812-08-18",
+      "time": "01:00",
+      "px": [
+       720,
+       1905
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "снимаются по приказу очистить город",
+      "note": "по приказу в ночь на 6 (18) августа; место до приказа — допущение"
+     },
+     {
+      "date_ns": "1812-08-18",
       "time": "05:00",
       "px": [
        950,
