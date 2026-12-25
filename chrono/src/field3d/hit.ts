@@ -111,7 +111,7 @@ export class Stains {
   private shown = '';
   constructor() {
     const g = new THREE.CircleGeometry(1, 16).rotateX(-Math.PI / 2);
-    const material = new THREE.MeshBasicMaterial({ color: 0x3d0b09, transparent: true, opacity: 0.78, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    const material = new THREE.MeshBasicMaterial({ color: 0x5c0f0b, transparent: true, opacity: 0.74, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.mesh = new THREE.InstancedMesh(g, material, MAX_STAINS);
     this.mesh.name = 'Пятна на земле'; this.mesh.count = 0; this.mesh.frustumCulled = false; this.mesh.renderOrder = 1;
   }
