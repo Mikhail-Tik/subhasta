@@ -1203,6 +1203,13 @@
 - files: `chrono/src/field3d/trees.ts`, новый `chrono/src/field3d/neartrees.ts`, `chrono/src/field3d/view.ts` (общий: создание и обновление рядом с `this.trees`), новый `chrono/tests/neartrees.test.ts`; `chrono/src/field3d/room/nature.ts` — только чтение
 - accept: ближе 60 м дерево поля объёмное: ствол, сучья, листва и хвоя, свет сквозь крону; смена на дальнее без щелчка; ни одно дерево не убрано; до 120 вызовов отрисовки на кадр.
 
+### L-61 P0 Петербург 1812 года пешком и с воздуха: земли нет — шейдер не собирается
+- status: claimed
+- owner: codex-opus · branch `codex-opus/L-61-ground` · 2026-12-25 UTC
+- evidence: сборка `c025b5d8` (и всё после `7df88e22`, 24 дек, A-33), `#ground-petersburg`: в консоли `'lane' : redefinition`, под домами пустота. `ground.ts` объявляет `float lane` в той же области, куда `capitals/streets.ts` вставляет своё `float lane` (дорога к Адмиралтейству).
+- files: `chrono/src/field3d/ground.ts` (одно имя), новый `chrono/tests/groundshader.test.ts`
+- accept: земля Петербурга видна зимой и летом, ошибок шейдера нет; тест ловит двойное объявление в шейдере земли со вставками Петербурга и Смоленска.
+
 ### B-58 P2 Изба Тарутина по снимку координатора и совет в Филях по свидетелям
 - status: done (v249)
 - owner: claude-immersion · branch claude/B-58-fili-council · 2026-12-24 UTC
