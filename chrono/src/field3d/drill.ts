@@ -60,7 +60,7 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
 /* ───────── living ranks (BOARD L-77) ─────────
    A line of men is not a ruled line: its dressing bends, most of all under fire and after losses; a column of route trails its last men behind;
    a battalion that goes back under fire, or runs with the bayonet, comes apart — some keep by their comrades, many run each for himself.
-   That it was so the memoirs say of every battle; how far and which man is ours (a reconstruction). Everything is a function of the
+   How far and which man is ours (a reconstruction). Everything is a function of the
    second. The same reckoning stands in the figures' shader (crowd.ts stray()): keep the two in step.
    `loose` 0…1 — how far the ranks have lost their dressing; `scatter` 0…1 — how far the body has come apart. */
 export function stray(form: Formation, n: number, alive: number, seed: number, row: number, x: number, loose: number, scatter: number, t: number): { x: number; z: number; turn: number; alone: number } {
