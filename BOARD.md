@@ -1263,10 +1263,11 @@
 - accept: род конницы на поле тот, что назван в имени части; полк, для которого в пакете есть своя плашка, носит её; кираса — только у тяжёлой конницы; части без указания рода перечислены в примечании для полосы C; ничего не убрано.
 
 ### L-66 P1 Всадник поля вблизи: плечи — валики, руки и ноги — отрезки, кираса — обрезанный цилиндр
-- status: claimed
+- status: done · код `18a2125b`, `068f26eb`, снимок `23faf9cc`, docs `d238809b`; STATE v319
 - owner: codex-opus · branch `codex-opus/L-66-rider` · 2026-12-25 UTC
 - evidence: `audit/2026-12-22/img/l64-before-after.jpg`: пеший солдат уже одной формой (L-37, L-63), всадник ещё собран из отдельных капсул; у кирасы нет выреза ворота, пройм и оплечий; шея без воротника. Спереди (`audit/2026-12-22/img/l65-before-after.jpg`) грудь лошади оканчивается снизу клином.
-- files: `chrono/src/field3d/geometry.ts` (`rider`, грудь в `horseBody`), `chrono/src/field3d/shared/manform.ts`, `chrono/src/field3d/shared/horseform.ts`, `chrono/src/field3d/shared/nap.ts` (край кирасы), `chrono/tests/cavalry.test.ts`, `chrono/tests/nap.test.ts`
+- files: `chrono/src/field3d/geometry.ts` (`rider`, грудь в `horseBody`), `chrono/src/field3d/shared/manform.ts`, `chrono/src/field3d/shared/horseform.ts`, `chrono/src/field3d/shared/nap.ts` (край кирасы), `chrono/tests/cavalry.test.ts`, `chrono/tests/nap.test.ts`; ещё `chrono/src/field3d/crowd.ts` (одна строка: высота головы), `chrono/src/field3d/shared/procession.ts` (высота султана), `chrono/tests/plates.test.ts`
+- note: корпус и рукава всадника — форма пешего солдата, посаженная в седло; ноги — одна кожа через колено; пальцы на поводе и эфесе; сапог с высоким краем, сзади вырезан под колено. Кираса с вырезом ворота, проймами и чешуйчатыми оплечьями. Грудь лошади переходит мышцами в передние ноги (`horseform.ts`, видно и в сценах 1:1). Пределы треугольников не подняты. Снимок `audit/2026-12-22/img/l66-before-after.jpg`.
 - accept: рукав и штанина всадника — одна кожа через сустав, плечо переходит в грудь; у кирасы вырез ворота, проймы, оплечья (источник: плашки `fr-cuirassier`, `ru-cuirassier-his-majesty`); пределы треугольников те же.
 
 ### L-67 P1 У Смоленска 2-я кирасирская дивизия стоит по грудь в Днепре
