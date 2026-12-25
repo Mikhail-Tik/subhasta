@@ -22,6 +22,7 @@ import { BATTALION_INTERVAL, depthOf, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { lapped, strapOf } from './shared/nap';
+import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import type { Ground } from './ground';
 import { NIGHTS } from './night';
 import { ceilings, countBy, cumulate, type Exposure, fallTimes, type SideLedger } from './losses';
@@ -43,6 +44,8 @@ export interface ArmyUnit {
   /** the strength's source, or null when the figure is the scheme's */
   source: { what: string; men: number; provenance: Provenance } | null;
   plate: UniformPlate | null;
+  /** a body of horse of several kinds: the plate of each, in the order they stand from the right; `own` — this very regiment's, not a sample of its arm */
+  dress: Dress[];
   /** the plate of the men at its guns (the artillery's of its side), or null */
   crew: UniformPlate | null;
   parts: Part[];
@@ -67,6 +70,8 @@ interface Stand { form: Formation; yaw: number; flip: boolean }
    `head`; how it stood, how it goes, how it stands after; the seconds it takes to change (0: the records leave no time, it stays
    as it goes); `walked`: the metres before this leg. Where the unit does not move (`still`), the change is made on foot at the
    next record's minute. */
+/* what the men of a part wear */
+interface Look { palette: number; head: Headgear; cuirass: boolean; lance: boolean; cut: Cut }
 interface Way { x: number; z: number; dx: number; dz: number; L: number; head: number; from: Stand; go: { yaw: number; flip: boolean }; to: Stand; depart: number; arrive: number; walked: number; still: boolean }
 interface Track { start: { x: number; z: number; at: Stand; lay: number }[]; lay: number[]; ways: Way[][] }
 
@@ -79,11 +84,12 @@ const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RAN
 /* a horse's whole stride at each gait, m (ours): the walk 1.7, the trot 2.6, the gallop 3.6, the charge 4.6 */
 const HORSE_STRIDE = { walk: 1.7, trot: 2.6, gallop: 3.6, charge: 4.6 } as const;
 const RUN_STEP = 1.05;
-const HEADGEAR: Record<string, Headgear> = { shako: 'shako', kiver: 'kiver', bearskin: 'bearskin', 'helmet-crest': 'helmet', bicorne: 'bicorne', 'cossack-cap': 'cossack', 'militia-cap': 'cap' };
+const HEADGEAR: Record<string, Headgear> = { shako: 'shako', kiver: 'kiver', bearskin: 'bearskin', 'helmet-crest': 'helmet', bicorne: 'bicorne', czapka: 'czapka', colpack: 'colpack', 'cossack-cap': 'cossack', 'militia-cap': 'cap' };
 /** The palette of a plate. A kaftan has no facings: what the plate does not colour of its collar and cuffs, and a cap of cloth, is of the
  *  coat's own cloth; the piping (the cossacks' stripe, the top of their cap) takes the place of the epaulettes it does not wear. */
 const dressOf = (d: UniformDrawing): Palette => {
   const p = fromPlate(d), named = (c?: string): string | null => (!c || c === 'unknown' ? null : c);
+  if (named(d.frogging)) p.cords = named(d.frogging);   // a hussar's braid, on the breast and on the cap
   return d.body !== 'kaftan' ? p : { ...p, collar: p.collar ?? p.coat, cuffs: p.cuffs ?? p.coat, headgear: p.headgear ?? (d.headgear === 'militia-cap' ? p.coat : null), epaulettes: named(d.piping) ?? p.coat };
 };
 
@@ -187,12 +193,12 @@ export class Army {
         .sort((x, y) => (x.provenance.certainty === 'V' ? 0 : 1) - (y.provenance.certainty === 'V' ? 0 : 1));
       if (near[0]) source = { what: near[0].what, men: near[0].men!, provenance: near[0].provenance };
       const horse = u.arm === 'cavalry' || u.arm === 'cossacks';
-      const plate = this.plateFor(u, plates);
-      const head: Headgear = plate ? HEADGEAR[plate.drawing.headgear] ?? 'none' : u.arm === 'militia' || u.arm === 'cossacks' ? 'none' : u.side === 'russia' ? 'kiver' : 'shako';
+      const dress = u.arm === 'cavalry' ? platesOfHorse(u, plates) : [], plate = dress[0]?.plate ?? this.plateFor(u, plates);
+      const hat = (p: UniformPlate | null): Headgear => p ? HEADGEAR[p.drawing.headgear] ?? 'none' : u.arm === 'militia' || u.arm === 'cossacks' ? 'none' : u.side === 'russia' ? 'kiver' : 'shako';
       const palette = rowOf(plate), crew = plates.find((p) => p.side === u.side && p.arm === 'artillery') ?? null;
-      const cut: Cut = { ...cutOf(plate?.drawing), lapped: lapped(plate), straps: !!strapOf(plate) };
+      const cutBy = (p: UniformPlate | null): Cut => ({ ...cutOf(p?.drawing), lapped: lapped(p), straps: !!strapOf(p) }), cut = cutBy(plate), head = hat(plate);
       const parts: Part[] = [];
-      const a: ArmyUnit = { u, men: 0, source, plate, crew, parts, guns: 0, gunners: 0 };
+      const a: ArmyUnit = { u, men: 0, source, plate, dress, crew, parts, guns: 0, gunners: 0 };
       if (u.arm === 'artillery') {
         /* a battery that stands in a work keeps its guns close behind the parapet (5.5 m a gun); in the open, 18 m */
         const inWork = u.positions.some((q) => q.state === 'defending' && this.works.some((w) => { const l = g.toLocal(q.coord.lat, q.coord.lng); return Math.hypot(w.x - l.x, w.z - l.z) < 600; }));
@@ -202,11 +208,12 @@ export class Army {
         const per = u.arm === 'cossacks' ? 100 : 125;
         const n = source ? Math.max(2, Math.min(48, Math.round(source.men / per))) : SCHEME_SQUADRONS[u.level];
         const men = source ? Math.round(source.men / n) : per;
-        this.lines(a, n, men, 'horse', 160, palette, head, !!plate?.drawing.armour, u.arm === 'cossacks', false, cut);
+        const looks = (dress.length ? dress.map((d) => d.plate) : [plate]).map((p): Look => ({ palette: rowOf(p), head: hat(p), cuirass: cuirassed(p), lance: u.arm === 'cossacks' || p?.drawing.weapon === 'lance', cut: cutBy(p) }));
+        this.lines(a, n, men, 'horse', 160, looks);
       } else {
         const n = source ? Math.max(1, Math.min(40, Math.round(source.men / 520))) : SCHEME_BATTALIONS[u.level];
         const men = source ? Math.round(source.men / n) : 500;
-        this.lines(a, n, men, 'foot', 230, palette, head, false, plate?.drawing.weapon === 'lance', u.arm === 'infantry' || u.arm === 'guard', cut);
+        this.lines(a, n, men, 'foot', 230, [{ palette, head, cuirass: false, lance: plate?.drawing.weapon === 'lance', cut }], u.arm === 'infantry' || u.arm === 'guard');
         /* the unit's guns: a battery ahead of a division, two ahead of a corps (a scheme: the order of battle is not in the package) */
         const guns = u.level === 'corps' || u.level === 'army' ? 2 : u.level === 'division' ? 1 : 0;
         for (let k = 0; k < guns; k++) this.battery(a, 12, (k - (guns - 1) / 2) * 260, -110, rowOf(crew), u.side === 'russia' ? 'kiver' : 'shako');
@@ -245,7 +252,6 @@ export class Army {
     if (u.arm === 'infantry') return mine.find((p) => (p.arm === 'infantry' || p.arm === 'grenadiers') && p.drawing.weapon === 'musket') ?? null;
     if (u.arm === 'guard') return mine.find((p) => p.arm === 'guard' && p.drawing.weapon === 'musket') ?? null;
     if (u.arm === 'cossacks' || u.arm === 'militia' || u.arm === 'artillery') return mine.find((p) => p.arm === u.arm) ?? null;
-    if (u.arm === 'cavalry') return mine.find((p) => p.arm === 'heavy-cavalry') ?? mine.find((p) => p.arm === 'light-cavalry') ?? null;
     return null;
   }
 
@@ -256,7 +262,7 @@ export class Army {
 
   /** n battalions (squadrons) of `men` in two lines, eight toises apart along the front, `depth` between the lines; a company
    *  of skirmishers from each first-line battalion where `skirmish` */
-  private lines(a: ArmyUnit, n: number, men: number, kind: 'foot' | 'horse', depth: number, palette: number, head: Headgear, cuirass: boolean, lance: boolean, skirmish = false, cut?: Cut): void {
+  private lines(a: ArmyUnit, n: number, men: number, kind: 'foot' | 'horse', depth: number, looks: readonly Look[], skirmish = false): void {
     const n1 = Math.ceil(n / 2);
     const ranks = kind === 'foot' ? 3 : 2, fs = kind === 'foot' ? 0.62 : 1.0;
     for (let k = 0; k < n; k++) {
@@ -265,14 +271,15 @@ export class Army {
       const front = Math.ceil(own / ranks) * fs;
       const gap = kind === 'foot' ? front + BATTALION_INTERVAL : a.u.arm === 'cossacks' ? 85 : 75;
       const ox = (at - (inLine - 1) / 2) * gap, oz = first ? 0 : depth;
+      const { palette, head, cuirass, lance, cut } = looks[Math.min(looks.length - 1, Math.floor(((at + 0.5) / inLine) * looks.length))]!;   // each kind in its own squadrons, side by side in both lines
       const spec: Omit<UnitSpec, 'id' | 'name'> = kind === 'foot'
-        ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, ...(lance ? { pike: true } : {}), stride: DRILL.pace, officers: 6 * Math.max(1, Math.min(6, Math.round(own / COMPANY))), ...(cut ? { cut } : {}) }
-        : { kind: 'horse', men: own, files: Math.ceil(own / 2), ranks: 2, fileSpacing: 1.0, rankSpacing: 3.2, columnFiles: 12, headgear: head, palette, stride: HORSE_STRIDE.walk, cuirass, lance, ...(cut ? { cut } : {}) };
+        ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, ...(lance ? { pike: true } : {}), stride: DRILL.pace, officers: 6 * Math.max(1, Math.min(6, Math.round(own / COMPANY))), cut }
+        : { kind: 'horse', men: own, files: Math.ceil(own / 2), ranks: 2, fileSpacing: 1.0, rankSpacing: 3.2, columnFiles: 12, headgear: head, palette, stride: HORSE_STRIDE.walk, cuirass, lance, cut };
       const { row, spec: full } = this.add(spec, a, a.parts.length);
       const part: Part = { row, kind, ox, oz, men: own, first, seed: hash11(row * 7.31 + 0.5), front, spec: full, weight: own * (first ? 1.4 : 0.6), falls: [] };
       a.parts.push(part);
       if (sk > 0) {
-        const s = this.add({ kind: 'foot', men: sk, files: Math.ceil(sk / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 8, headgear: head, palette, stride: DRILL.pace, ...(cut ? { cut } : {}) }, a, a.parts.length);
+        const s = this.add({ kind: 'foot', men: sk, files: Math.ceil(sk / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 8, headgear: head, palette, stride: DRILL.pace, cut }, a, a.parts.length);
         a.parts.push({ row: s.row, kind: 'skirm', ox, oz, men: sk, first: true, seed: hash11(s.row * 7.31 + 0.5), front: 8 * 0.62, spec: s.spec, bat: part, weight: sk * 1.8, falls: [] });
       }
     }

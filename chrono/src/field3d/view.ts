@@ -1930,7 +1930,7 @@ export class FieldView {
       const n = au.men.toLocaleString('ru-RU');
       notes.push(au.source ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}).` : `На земле ${n} фигур — условная схема: численности этой части в пакете нет.`);
       if (au.guns) notes.push(`С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`);
-      notes.push(au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.');
+      notes.push(au.dress.length > 1 ? `Форма — образцы родов конницы, названных в записи: ${au.dress.map((d) => `«${d.plate.name}»`).join(', ')}; доли отряда условны.` : au.dress[0]?.own ? `Форма — по плашке этого полка: «${au.dress[0].plate.name}» (${au.dress[0].plate.army}).` : au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.');
     }
     const provs = [...(prov ? [prov] : []), ...(au?.source ? [au.source.provenance] : [])];
     if (provs.length) (el.querySelector('.cg-g-src') as HTMLElement).append(sourceButton(this.o.ix, { about: title, provenance: provs, ...(ev ? { evidence: ev } : {}), ...(notes.length ? { note: notes.join(' ') } : {}) }));

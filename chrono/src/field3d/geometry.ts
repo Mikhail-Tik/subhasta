@@ -396,20 +396,20 @@ export function openness(b: Builder, layer: (i: number) => number = () => 0): Fl
   return out;
 }
 
-export type Headgear = 'shako' | 'kiver' | 'bearskin' | 'bicorne' | 'helmet' | 'cossack' | 'cap' | 'none';
+export type Headgear = 'shako' | 'kiver' | 'bearskin' | 'bicorne' | 'helmet' | 'cossack' | 'cap' | 'czapka' | 'colpack' | 'none';
 export type Detail = 'hero' | 'near' | 'far';
 const D = (d: Detail | 0 | 1): Detail => (d === 0 ? 'near' : d === 1 ? 'far' : d);
 
 /** What a plate says of the cut of a coat (not its colours): lapels, epaulettes, a plume, tails, or a kaftan — skirts to the knee, a sash. Without a plate: a plain coat. */
-/** `lapped`: buttoned over in two rows, `straps`: straps of cloth on the shoulders — both only where the plate's source says so (shared/nap.ts) */
-export interface Cut { lapels: boolean; epaulettes: boolean; plume: boolean; tails: boolean; kaftan?: boolean; lapped?: boolean; straps?: boolean }
+/** `braid`: a hussar's dolman, with its cords across the breast; `lapped`: buttoned over in two rows, `straps`: straps of cloth on the shoulders — both only where the plate's source says so (shared/nap.ts) */
+export interface Cut { lapels: boolean; epaulettes: boolean; plume: boolean; tails: boolean; kaftan?: boolean; lapped?: boolean; straps?: boolean; braid?: boolean }
 export const PLAIN: Cut = { lapels: false, epaulettes: false, plume: false, tails: true };
 export function cutOf(d: UniformDrawing | null | undefined): Cut {
   if (!d) return PLAIN;
   const named = (c?: string): boolean => !!c && c !== 'unknown';
-  return { lapels: d.body === 'lapelled-coat', epaulettes: !!d.epaulettes, plume: named(d.plume), tails: d.body !== 'kolet' && d.body !== 'dolman' && d.body !== 'kaftan', kaftan: d.body === 'kaftan' };
+  return { lapels: d.body === 'lapelled-coat', epaulettes: !!d.epaulettes, plume: named(d.plume), tails: d.body !== 'kolet' && d.body !== 'dolman' && d.body !== 'kaftan', kaftan: d.body === 'kaftan', ...(d.body === 'dolman' ? { braid: true } : {}) };
 }
-export const cutKey = (c: Cut): string => `${+c.lapels}${+c.epaulettes}${+c.plume}${+c.tails}${+!!c.kaftan}${c.lapped || c.straps ? `${+!!c.lapped}${+!!c.straps}` : ''}`;
+export const cutKey = (c: Cut): string => `${+c.lapels}${+c.epaulettes}${+c.plume}${+c.tails}${+!!c.kaftan}${c.lapped || c.straps ? `${+!!c.lapped}${+!!c.straps}` : ''}${c.braid ? 'b' : ''}`;
 
 /** a peak: a leaf round the brow, dropping towards its edge */
 function visor(b: Builder, y: number, rx: number, rz: number, z: number, out: number, drop: number, bone: number, part: number, hero: boolean): void {
@@ -467,6 +467,28 @@ export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail
       if (hero) { const x = Math.sin(1.45) * 0.122, w = c - Math.cos(1.45) * 0.13; b.link([x, brow + 0.2, w], bone, [x + 0.004, brow + 0.07, w + 0.006], bone, 0.005, P.cords); b.ell([x + 0.006, brow + 0.05, w + 0.008], [0.013, 0.026, 0.013], bone, P.cords, 6, 3); }
       if (cut.plume && hero) b.cap([-0.07, brow + h - 0.03, z - 0.09], [-0.072, brow + h + 0.17, z - 0.1], 0.02, 0.028, bone, P.plume, 7, 2);
     }
+  } else if (kind === 'colpack') {
+    /* the hussar's and the chasseur's cap of fur: lower than a bearskin and wider above, its bag of cloth hanging on the right */
+    const n = hero ? 16 : near ? 10 : 6, c = z + 0.004;
+    b.lathe([[brow - 0.004, 0.103, 0.112, c], [brow + 0.05, 0.112, 0.121, c], [brow + 0.17, 0.122, 0.13, c], [brow + 0.205, 0.108, 0.116, c], [brow + 0.215, 0.05, 0.056, c]].slice(near ? 0 : 2) as [number, number, number, number][], 0, bone, P.headgear, n, true, !near);
+    if (near) {
+      b.sheet([[0.2, 0.07, 0.05], [0.19, 0.122, 0.052], [0.12, 0.137, 0.04], [0.035, 0.133, 0.014]].map(([y, x, w]) => [-1, 0, 1].map((k): Spot => ({ p: [x! + (k ? -0.006 : 0.004), brow + y!, c + k * w!], n: [0.93, 0.2, 0.3 * k] }))), bone, P.epaulettes, { closed: false });
+      if (cut.plume && hero) b.cap([0, brow + 0.19, z - 0.115], [0, brow + 0.43, z - 0.125], 0.02, 0.03, bone, P.plume, 7, 2);
+      else b.ell([0, brow + 0.2, z - 0.115], [0.02, 0.028, 0.018], bone, P.plume, 6, 3);
+      if (hero) for (const s of [-1, 1] as const) b.sheet(scales(top - 1.695, z), bone, P.metal, { closed: false, side: s });
+    }
+  } else if (kind === 'czapka') {
+    /* the uhlan's cap: a skull of leather, a waist, and over it a square crown of cloth with a corner to the front; the braid round its edge, the peak */
+    const c = z + 0.004, sg = hero ? 16 : near ? 8 : 4;
+    if (!near) { b.sheet(tube([[brow + 0.21, 0, c, 0.01, 0.01, 1], [brow + 0.205, 0, c, 0.145, 0.15, 1], [brow + 0.08, 0, c, 0.095, 0.1, 1.4], [brow, 0, c, 0.1, 0.108]], 6), bone, P.headgear); return; }
+    b.lathe([[brow - 0.004, 0.1, 0.108, c], [brow + 0.055, 0.1, 0.108, c], [brow + 0.085, 0.092, 0.1, c]], 0, bone, P.boots, sg, false, false);
+    b.sheet(tube([[brow + 0.212, 0, c, 0.004, 0.004, 1], [brow + 0.208, 0, c, 0.15, 0.156, 1], [brow + 0.188, 0, c, 0.147, 0.153, 1], [brow + 0.125, 0, c, 0.108, 0.115, 1.25], [brow + 0.078, 0, c, 0.093, 0.101, 1.9]], sg), bone, P.headgear);
+    b.sheet(tube([[brow + 0.209, 0, c, 0.1535, 0.1595, 1], [brow + 0.19, 0, c, 0.151, 0.157, 1]], sg), bone, P.cords);
+    b.sheet(tube([[brow + 0.092, 0, c, 0.0965, 0.1045, 1.9], [brow + 0.077, 0, c, 0.0965, 0.1045, 1.9]], sg), bone, P.cords);
+    visor(b, brow + 0.004, 0.1, 0.108, c, 0.054, 0.02, bone, P.boots, hero);
+    if (cut.plume && hero) b.cap([-0.06, brow + 0.2, z - 0.09], [-0.062, brow + 0.42, z - 0.1], 0.02, 0.03, bone, P.plume, 7, 2);
+    else b.ell([-0.05, brow + 0.215, z - 0.095], [0.019, 0.027, 0.017], bone, P.plume, 6, 3);   // the pompon, over the left front edge
+    if (hero) for (const s of [-1, 1] as const) b.sheet(scales(top - 1.695, z), bone, P.metal, { closed: false, side: s });
   } else if (kind === 'cap') {
     /* the militia's soft cap of cloth: a band and a round crown a little wider than it; on its front the cross of brass, the monogram under it
        (the Moscow statute of 1812 as Viskovatov prints it, by the package's plate) */
@@ -953,8 +975,13 @@ export function rider(b: Builder, detail: Detail, hat: Headgear, cut: Cut = PLAI
     } else b.lathe([[1.725, 0.166, 0.124, 0.052], [1.765, 0.163, 0.121, 0.051]], 0, B.torso, P.belts, hero ? 14 : 9, false, false);     // the sword belt
     if (opts.cuirass) b.lathe([[1.76, 0.172, 0.125, 0.05], [1.8, 0.166, 0.125, 0.049], [1.94, 0.186, 0.143, 0.044], [2.06, 0.2, 0.146, 0.044], [2.14, 0.187, 0.118, 0.05]], 0, B.torso, P.armour, hero ? 14 : 10, false, false);
     else {
-      if (!cut.kaftan) b.sheet(plastron(RIDER, 1.8, 2.15, (t) => (cut.lapels ? 0.98 - 0.42 * t : 0.62 - 0.12 * t), hero ? 5 : 3, hero ? 7 : 5), B.torso, P.lapels, { closed: false });
-      if (hero && !cut.kaftan) for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const { p } = onTrunk(RIDER, 1.84 + i * 0.065, s * ((cut.lapels ? 0.6 : 0.4) + i * 0.05), 0.009); b.ell([...p] as V3, [0.01, 0.01, 0.007], B.torso, P.metal, 4, 2); }
+      /* a hussar's dolman: the cords from the middle of the breast to either side, the longest above */
+      if (cut.braid) for (let i = 0, n = hero ? 9 : 5; i < n; i++) {
+        const t = i / (n - 1), y = 2.135 - 0.29 * t, half = 0.86 - 0.36 * t, w = hero ? 0.0065 : 0.011;
+        b.sheet([w, -w].map((dy) => Array.from({ length: hero ? 5 : 3 }, (_, k) => onTrunk(RIDER, y + dy, half * (1 - (2 * k) / (hero ? 4 : 2)), hero ? 0.008 : 0.012))), B.torso, P.cords, { closed: false });
+      }
+      else if (!cut.kaftan) b.sheet(plastron(RIDER, 1.8, 2.15, (t) => (cut.lapels ? 0.98 - 0.42 * t : 0.62 - 0.12 * t), hero ? 5 : 3, hero ? 7 : 5), B.torso, P.lapels, { closed: false });
+      if (hero && !cut.kaftan && !cut.braid) for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const { p } = onTrunk(RIDER, 1.84 + i * 0.065, s * ((cut.lapels ? 0.6 : 0.4) + i * 0.05), 0.009); b.ell([...p] as V3, [0.01, 0.01, 0.007], B.torso, P.metal, 4, 2); }
       if (!opts.unarmed) b.sheet(sling(RIDER, [0.1, 2.2, 0], [-0.17, 1.76, 0], 0.045, hero ? 18 : 10, 0.013), B.torso, P.belts);        // the cartridge box's belt
     }
   } else {
