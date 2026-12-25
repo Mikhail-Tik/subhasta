@@ -430,7 +430,9 @@ export class Army {
   private crossing(a: ArmyUnit, leg: Leg, r0: Rec, r1: Rec, from: { x: number; z: number }[], to: { x: number; z: number }[]): Over[] {
     const net = this.g.roads!, { deck, first } = leg.over!, far = (k: number): number => Math.hypot(from[k]!.x - first.x, from[k]!.z - first.z);
     const guns = (k: number): boolean => a.parts[k]!.kind !== 'foot' && a.parts[k]!.kind !== 'skirm';
-    const heads = a.parts.map((_, k) => k).filter((k) => a.parts[k]!.kind === 'foot' || a.parts[k]!.kind === 'gun').sort((i, k) => Number(guns(i)) - Number(guns(k)) || far(i) - far(k));
+    /* the order of the march: the first line, the guns, the second line; in each the nearest to the bridge first (ours) */
+    const rank = (k: number): number => (guns(k) ? 1 : a.parts[k]!.first ? 0 : 2);
+    const heads = a.parts.map((_, k) => k).filter((k) => a.parts[k]!.kind === 'foot' || a.parts[k]!.kind === 'gun').sort((i, k) => rank(i) - rank(k) || far(i) - far(k));
     const t0 = r0.m * 60, ready = t0 + DRILL.form, out: Over[] = [];
     let passed = 0, need = 0;
     const plan = heads.map((k) => {

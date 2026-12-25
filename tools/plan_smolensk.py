@@ -159,7 +159,10 @@ mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'smolensk-city1
 Image.fromarray(np.stack([street, np.zeros_like(street), inq & ~street], -1).astype(np.uint8) * 255, 'RGB').save(mask_path, optimize=True)
 city = {
     'blocks': [{'p': [ll(q) for q in b['px']], 'f': b['front']} for b in town_blocks], 'rows': [],
-    'lanes': [[ll(q) for q in l] for l in BS['streets']], 'town': [ll(q) for q in wall_px],
+    'lanes': [[ll(q) for q in l] for l in BS['streets']],
+    # the road the columns took from gate to gate, between our own houses (a reconstruction: data/research/v97)
+    'march': [r['line'] for r in json.load(open(os.path.join(ROOT, 'data', 'research', 'v97', 'smolensk_march_road.json')))['roads']],
+    'town': [ll(q) for q in wall_px],
     'blocksNote': BS['what'] + ' ' + BS['limits'],
     'paving': {'file': 'field/smolensk-city1912.png', 'rect': rect, 'note': 'Улицы внутри стены — бумага плана между кварталами; мощение — реконструкция: чем были мощены улицы Смоленска в 1812 г., источники пакета не говорят.'},
     'streets': [], 'squares': [], 'views': views, 'editions': {}, 'planDate': '1912', 'stone': [0.2, 0.2],

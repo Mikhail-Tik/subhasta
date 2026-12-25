@@ -446,8 +446,8 @@ export class FieldView {
     /* its brooks, before the army takes its places: nobody stands in them (L-74; army.ts lays its men out as it is built) */
     const run = s ? courses(g.streams(s)) : [], brooks = plan?.city ? townBrooks(run, plan.city.blocks) : run;
     g.brooks = new BrookMap(brooks);
-    /* and its bridges and streets, for the columns that go over a river (L-69) */
-    g.roads = RoadNet.of(g, plan?.masonry ?? null, plan?.city);
+    /* and its bridges and the columns' road, for those that go over a river (L-69) */
+    g.roads = RoadNet.of(g, plan?.masonry ?? null, plan?.city?.march);
     this.shadow = new ShadowMap(g);
     this.owned.push(this.shadow);
 

@@ -374,8 +374,8 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
             if (rest) for (let j = 0; j < 4; j++) { const y = -half + (2 * half * j) / 3; boxOn(mx, mz, yaw, a - 0.13, a + 0.13, y - 0.13, y + 0.13, 0, low, top - 0.04 - 0.09 * ((i * 5 + j * 3) % 4), LOGS, 1); }
           }
         } else for (let i = 1; i < n; i++) { const t = len < 45 ? 0.3 : 2.2, o = len < 45 ? 0.2 : 1.5; boxOn(e0.x + (dxx * i) / n, e0.z + (dzz * i) / n, yaw, -t, t, -b.w / 2 - o, b.w / 2 + o, 0, low, top - thick, stone ? WHITE : LOGS, stone ? 3 : 1); }
-        /* a small one of logs: a rail on posts at either side */
-        if (len < 45 && !stone && deck) for (const s of [-1, 1]) {
+        /* of logs or planks: a rail on posts at either side (a scheme) */
+        if (!stone && deck) for (const s of [-1, 1]) {
           const y = s * (b.w / 2 - 0.12), mx = e0.x + dxx / 2, mz = e0.z + dzz / 2, posts = Math.max(3, Math.round(len / 2.6));
           boxOn(mx, mz, yaw, -len / 2, len / 2, y - 0.06, y + 0.06, 0, top + 0.86, top + 1, LOGS, 1);
           for (let i = 0; i <= posts; i++) { const at = -len / 2 + 0.1 + ((len - 0.2) * i) / posts; boxOn(mx, mz, yaw, at - 0.07, at + 0.07, y - 0.07, y + 0.07, 0, top, top + 0.86, LOGS, 1); }

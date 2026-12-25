@@ -76,6 +76,9 @@ export interface CityLayer {
   stone?: [number, number];
   /** streets read as lines where the plan is too small to read its quarters whole: houses stand on both sides */
   lanes?: { x: number; z: number }[][];
+  /** L-69: the road of the columns through the town, between our own houses, and the room on either side of it, m (a reconstruction:
+   *  data/research/v97) */
+  march?: { x: number; z: number; half: number }[][];
   /** the town's wall, when houses along the lanes must stay inside it */
   town?: { x: number; z: number }[];
   /** how the cards name the plan the quarters come from */
@@ -190,7 +193,7 @@ function readCity(raw: unknown, L: (p: number[]) => { x: number; z: number }, on
     streets?: { id: string; name: string; line: number[][]; width: number; named: string; label?: string; in1812?: Cite[]; after?: Cite[] }[];
     squares?: RawSq[]; views?: { sheet: string; from: number[]; look: number[]; eye: number; placed: string }[];
     editions?: Record<string, string>; blocksNote?: string; planDate?: string; stone?: [number, number];
-    lanes?: number[][][]; town?: number[][]; planName?: string; style?: string; heart?: number[]; nearRadius?: number;
+    lanes?: number[][][]; march?: number[][][]; town?: number[][]; planName?: string; style?: string; heart?: number[]; nearRadius?: number;
   } | undefined;
   if (!c || !Array.isArray(c.blocks)) return null;
   const r = c.paving?.rect;
@@ -202,7 +205,7 @@ function readCity(raw: unknown, L: (p: number[]) => { x: number; z: number }, on
     squares: (c.squares ?? []).map((q) => ({ id: q.id, name: q.name, poly: q.poly?.map(L), at: q.at ? L(q.at) : undefined, kremlin: q.kremlin?.map(L), placed: q.placed, evidence: q.evidence, sources: q.sources, note: q.note ?? '' })),
     views: (c.views ?? []).map((v) => ({ sheet: v.sheet, from: L(v.from), look: L(v.look), eye: v.eye, placed: v.placed })),
     editions: c.editions ?? {}, blocksNote: c.blocksNote ?? '', planDate: c.planDate ?? '', stone: c.stone,
-    lanes: c.lanes?.map((l) => l.map(L)), town: c.town?.map(L), planName: c.planName,
+    lanes: c.lanes?.map((l) => l.map(L)), ...(c.march ? { march: c.march.map((l) => l.map((q) => ({ ...L(q), half: q[2] ?? 3.6 }))) } : {}), town: c.town?.map(L), planName: c.planName,
     style: c.style === 'paris' ? 'paris' : undefined, heart: c.heart ? L(c.heart) : undefined, nearRadius: c.nearRadius, ...(on ? { on } : {}),
   };
 }
