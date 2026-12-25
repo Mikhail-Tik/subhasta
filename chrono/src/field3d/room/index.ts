@@ -903,7 +903,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     }
     ui.sung(sound && audible ? sound.heard : null);
     fabric.setLight(lightOf(sunLocal(data.date, state.hour ?? hourAt(data, state.space), data.lat).altitude).window * weather.window, f);
-    lamplight.update(camera.position, spaceOf(state.space).kind === 'interior' ? state.space : null, dusk); pixels(lamplight, renderer.domElement.height, camera.fov);
+    lamplight.update(camera.position, spaceOf(state.space).kind === 'interior', dusk); pixels(lamplight, renderer.domElement.height, camera.fov);
     falls?.update(camera.position, seconds, daylight);
     rays?.update(seconds);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');
