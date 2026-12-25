@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { attachment, GLASS_FIELD, glassLine, glassOf, keeperKind, keptAt, laidOn, lookAtWorn, lookDown, standBefore, standBy, takenOf, thingAt, thingCode, thingFrom } from '../src/field3d/things';
+import { attachment, GLASS_FIELD, glassLine, glassOf, isMap, keeperKind, keptAt, laidOn, lookAtWorn, lookDown, MAP_SHAPES, standBefore, standBy, takenOf, thingAt, thingCode, thingFrom } from '../src/field3d/things';
+import { SHAPES_FIELD1812 } from '../src/field3d/room/shapes/field1812';
 import { TAKEN } from '../src/field3d/crowd';
 import { frontMen } from '../src/field3d/army';
 import { slotOf } from '../src/field3d/drill';
@@ -347,5 +348,50 @@ describe('a glass to look through: the spyglass on the field (F-37)', () => {
     expect(view).toMatch(/const power = Math\.max\(1, Math\.tan\(\(this\.glassWas \* D2R\) \/ 2\) \/ Math\.tan\(\(this\.camera\.fov \* D2R\) \/ 2\)\);/);
     expect(view).toMatch(/if \(this\.glass \|\| \(crowd\.lodFrom && this\.camera\.fov < this\.glassWas - 0\.5\)\) this\.glassDetail\(dt, crowd\);\s+else if \(crowd\.lodFrom\) crowd\.lodFrom = null;/);
     expect(css).toMatch(/\.cg-g-glassing \.cg-g-marks,\.cg-g-glassing \.cg-g-tale\{opacity:0/);
+  });
+});
+
+describe('a map in the hand, its plan on the land (F-38)', () => {
+  const things = (era1812 as unknown as SynchronyCartridge).fieldThings ?? [];
+  it('the plan of the field is a thing one takes up and spreads; nothing else is a map', () => {
+    expect([...MAP_SHAPES]).toEqual(['field-map']);
+    const maps = things.filter((x) => isMap(x));
+    expect(maps.map((x) => x.id)).toEqual(['borodino-map-neelov']);
+    const m = maps[0]!;
+    expect(m.action?.label).toBe('Разложить на земле'); expect(m.action?.undo).toBe('Свернуть карту');
+    /* the sheet is the one the ground is tied to, cited as the cartridge cites it: by the leaf of its scan, checked */
+    expect(m.provenance[0]).toMatchObject({ sourceId: 'n-d-neelov-ekzemplyar-biblio-605d82', certainty: 'V' });
+    expect(m.provenance[0]!.citationDetail).toMatch(/лист 0143 скана/);
+    /* a sheet of 1839 could not lie on the field of 1812: the card says so in plain words, and whose troops' signs they are */
+    expect(m.caption).toMatch(/1839/); expect(m.caption).toMatch(/в день боя такого листа здесь не было/);
+    expect(m.kept?.how).toBe('ground'); expect(m.kept?.basis).toMatch(/быть не могло/); expect(m.kept?.basis).toMatch(/допущение редакции/);
+    expect(m.detail).toMatch(/не с этого листа/); expect(m.detail).toMatch(/схема, не факсимиле/);
+    for (const x of things) if (!isMap(x)) expect(x.shape, x.id).not.toBe('field-map');
+  });
+
+  it('the sheet: folded it is a packet, spread it is Neelov\'s frame with its villages, works, river and road', () => {
+    const folded = SHAPES_FIELD1812['field-map']!(0), open = SHAPES_FIELD1812['field-map']!(1);
+    folded.computeBoundingBox(); open.computeBoundingBox();
+    const f = folded.boundingBox!, o = open.boundingBox!;
+    expect(f.max.x - f.min.x).toBeCloseTo(0.31, 2); expect(o.max.x - o.min.x).toBeCloseTo(0.62, 2); expect(o.max.z - o.min.z).toBeCloseTo(0.52, 2);
+    /* the sheet's sides as the land's: 10,2 km by 8,6 km */
+    expect((o.max.x - o.min.x) / (o.max.z - o.min.z)).toBeCloseTo(10.24 / 8.62, 1);
+    expect(f.min.y).toBeGreaterThanOrEqual(0); expect(o.min.y).toBeGreaterThanOrEqual(0); expect(o.max.y).toBeLessThan(0.006);
+    expect(open.getAttribute('position').count).toBeGreaterThan(folded.getAttribute('position').count * 4);
+    folded.dispose(); open.dispose();
+  });
+
+  it('spread, its signs lie on the land and are seen by the viewer\'s own eye; folded, they are gone', () => {
+    const things2 = src('field3d/things.ts'), view = src('field3d/view.ts'), tac = src('field3d/tactics.ts');
+    expect(things2).toMatch(/get spread\(\): string \{ return this\.list\.find\(\(p\) => p\.state === 1 && isMap\(p\.thing\)\)\?\.thing\.id \?\? ''; \}/);
+    /* the same signs as «Тактика сверху», without its mode: no camera held over the field, the marks not dimmed */
+    expect(tac).toMatch(/private readonly over = true\) \{/);
+    expect(tac).toMatch(/if \(over\) host\.classList\.add\('cg-g-tactics'\);/);
+    expect(tac).toMatch(/dispose\(\): void \{ this\.element\.remove\(\); if \(this\.over\) this\.host\.classList\.remove\('cg-g-tactics'\); \}/);
+    expect(view).toMatch(/const spread = !this\.tactics && !!this\.things\?\.spread && !!this\.ground;/);
+    expect(view).toMatch(/this\.planLaid = new GroundTactics\(this\.layer, this\.o\.battle, this\.o\.ix, this\.ground!, \(side\) => this\.colourOf\(side\), false\);/);
+    expect(view).toMatch(/else if \(!spread && this\.planLaid\) \{ this\.planLaid\.dispose\(\); this\.planLaid = null; \}/);
+    /* by the battle's own clock: the signs of this minute */
+    expect(view).toMatch(/this\.planLaid\?\.draw\(this\.camera, w, h, this\.sec \/ 60\)/);
   });
 });

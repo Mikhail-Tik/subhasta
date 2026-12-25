@@ -43,6 +43,11 @@ export const GLASS_FIELD: Readonly<Record<string, number>> = { 'pokl-spyglass': 
 /** The field of the glass a thing is, degrees; null — it is not one. */
 export const glassOf = (thing: Pick<FieldThing, 'shape'>): number | null => GLASS_FIELD[thing.shape] ?? null;
 
+/** The things that are a plan of the field (F-38; the author's word of 24 Dec 2026: «взять карту… план будет экстраполировать на
+ *  реальную землю»): spread out, their signs lie on the land itself. */
+export const MAP_SHAPES: ReadonlySet<string> = new Set(['field-map']);
+export const isMap = (thing: Pick<FieldThing, 'shape'>): boolean => MAP_SHAPES.has(thing.shape);
+
 /** A mark the glass may be laid on: a battalion where it stands now, a work, a village — and how wide it is, metres. */
 export interface GlassMark { name: string; x: number; z: number; wide?: number }
 /** What a glass is laid on: of the marks, the one nearest to the axis of the view within the round of the glass (`field` degrees
@@ -269,6 +274,8 @@ export class FieldThings {
     return i < 0 ? null : this.list[i]!;
   }
   /** the id of the thing in the hand ('' when none is up) */
+  /** a plan of the field spread out (its action done) — in the hand or lying where it was laid; '' — none */
+  get spread(): string { return this.list.find((p) => p.state === 1 && isMap(p.thing))?.thing.id ?? ''; }
   /** the glass raised to the eye: a thing one looks through, in the hand and put to its use; '' — none */
   get looking(): string {
     const id = this.holding, p = id ? this.byId(id) : undefined;

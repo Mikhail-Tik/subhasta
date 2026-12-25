@@ -187,6 +187,7 @@ export class FieldView {
   private vignettes: Vignettes | null = null; private told = 0;
   private thingOn = '';
   /* F-37: a glass raised to the eye — its thing, the lens the eye had before, the round with its line and its button */
+  private planLaid: GroundTactics | null = null;
   private glass = '';
   private glassWas = 45;
   private glassTold = 0;
@@ -873,7 +874,7 @@ export class FieldView {
     this.lifetime.abort();
     clearTimeout(this.tapTimer);
     this.film?.dispose();
-    this.tactics?.dispose();
+    this.tactics?.dispose(); this.planLaid?.dispose(); this.planLaid = null;
     this.o.host.classList.remove('cg-clean');
     this.gate.dispose();
     this.o.renderer.info.autoReset = true;
@@ -1007,7 +1008,13 @@ export class FieldView {
     this.drawn = true;
     this.narrator?.update(this.sec / 60, this.rate);
     /* «Тактика сверху» first: its texts take their room, the names of the ground set themselves around them */
-    this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? EMPTY);
+    /* F-38: a plan spread on the ground — the signs of «Тактика сверху» (the lines, the arrows, the names of the troops at this
+       minute), laid on the measured land point by point and seen by the viewer's own eye, on foot or in flight */
+    const spread = !this.tactics && !!this.things?.spread && !!this.ground;
+    if (spread && !this.planLaid) this.planLaid = new GroundTactics(this.layer, this.o.battle, this.o.ix, this.ground!, (side) => this.colourOf(side), false);
+    else if (!spread && this.planLaid) { this.planLaid.dispose(); this.planLaid = null; }
+    this.layer.classList.toggle('cg-g-planlaid', !!this.planLaid);
+    this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? this.planLaid?.draw(this.camera, w, h, this.sec / 60) ?? EMPTY);
   }
 
   /** D-64: the town's streets round the first district are built in the browser's rest between frames, not in a frame: a few

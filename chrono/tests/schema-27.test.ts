@@ -68,7 +68,7 @@ describe('схема 2.7: вещи поля', () => {
         const dress = (era1812.uniforms ?? []).some((u) => u.parts.some((q) => q.provenance.sourceId === t.provenance[0]!.sourceId));
         for (const p of t.provenance) {
           expect(library.has(p.sourceId), t.id).toBe(true);
-          if (!dress) { expect(p.certainty, `${t.id}: сверено по странице`).toBe('V'); expect(p.citationDetail, t.id).toMatch(/с\. \d/); }
+          if (!dress) { expect(p.certainty, `${t.id}: сверено по странице`).toBe('V'); expect(p.citationDetail, t.id).toMatch(/с\. \d|лист \d+ скана/); }   /* a page of an edition — or, for a plan, the leaf of its scan */
         }
       }
       /* the place: a provenance the battle's own records carry (a landmark's, a unit's place's) stands first — and the thing

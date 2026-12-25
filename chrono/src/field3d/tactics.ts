@@ -15,12 +15,15 @@ export class GroundTactics {
   private readonly v = new THREE.Vector3();
   private shown = '';
 
-  constructor(private readonly host: HTMLElement, battle: TacticalBattle, ix: EraIndex, private readonly ground: Ground, private readonly colour: (side: string) => string) {
+  /** `over` (the default): the layer of «Тактика сверху», the camera held straight down over the field. Not `over`: the same signs
+   *  seen by whatever eye the view has — a map spread on the ground (board F-38), read from a man's height or from a flight. */
+  constructor(private readonly host: HTMLElement, battle: TacticalBattle, ix: EraIndex, private readonly ground: Ground, private readonly colour: (side: string) => string,
+    private readonly over = true) {
     this.tactics = readTactics(battle, ix);
     this.element.setAttribute('class', 'cg-g-tac');
     this.element.setAttribute('aria-hidden', 'true');
     host.prepend(this.element);
-    host.classList.add('cg-g-tactics');
+    if (over) host.classList.add('cg-g-tactics');
   }
 
   /** How far above the field's middle the eye must stand to see the whole sheet (a 45° lens). */
@@ -45,5 +48,5 @@ export class GroundTactics {
     return boxes;
   }
 
-  dispose(): void { this.element.remove(); this.host.classList.remove('cg-g-tactics'); }
+  dispose(): void { this.element.remove(); if (this.over) this.host.classList.remove('cg-g-tactics'); }
 }

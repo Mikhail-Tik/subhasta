@@ -28,7 +28,11 @@
      The box under the lid and the white belt are a scheme: the page says nothing of them.
    - field-sabre: the sabre of the Klingenthal works kept in the Moscow Kremlin Museums (Ор-4539): in its scabbard 105 cm in all;
      (1) drawn — 102 cm, the blade 88 × 3,5 cm — with the scabbard of 92 cm beside it. Steel, wood, iron by the record; the hilt's
-     form and the blade's curve are not in it — a scheme. */
+     form and the blade's curve are not in it — a scheme.
+   - field-map: the plan of the battle folded in four, as a sheet is carried; (1) spread: the sheet of N. D. Neelov's «План
+     Бородинскаго сраженія» (1839), 10,2 × 8,6 km of land in its frame, with the villages, the works, the Kolocha and the New
+     Smolensk road where the cartridge's ground has them inside that frame (the plan's tie: ±68 m). The drawing is a scheme of
+     the sheet, not its facsimile: the scan is not in the build. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -68,7 +72,41 @@ function bayonet(k: Kit, m: V3, len: number, socket = 0.068) {
   k.stick([m[0] + 0.03, m[1], m[2] - 0.034], [m[0] + 0.03 + len, m[1], m[2] - 0.034], 0.0125, 0.0008, STEEL, 3);
 }
 
+/* Neelov's sheet as the ground has it: each place as a share of the sheet's width (east) and height (south) from its middle —
+   the cartridge's features inside the plan's frame (docs/img/relief/field/borodino-plan1812.json `frame`) */
+const MAP_W = 0.62, MAP_D = 0.52, PAPER = 0xe9dfc6, PAPER_EDGE = 0xcdbf9c, INK = 0x2b2622, INK_RED = 0x8c3a2a, INK_BLUE = 0x4f6f8f;
+const MAP_VILLAGES: [number, number][] = [[-0.004, -0.099], [0.067, 0.089], [-0.119, 0.145], [0.046, 0.314], [-0.167, 0.214], [0.181, -0.067]];
+const MAP_WORKS: [number, number][] = [[-0.116, 0.192], [0.036, 0.132], [0.029, -0.001], [0.035, 0.163], [0.047, 0.139], [0.108, -0.139]];
+/* the New Smolensk road through Borodino and Gorki, and the Kolocha from the south-west to the north-east: schemes of their run */
+const MAP_ROAD: [number, number][] = [[-0.5, -0.02], [-0.2, -0.07], [-0.004, -0.099], [0.108, -0.139], [0.3, -0.19], [0.5, -0.22]];
+const MAP_RIVER: [number, number][] = [[-0.5, 0.2], [-0.3, 0.08], [-0.12, -0.03], [-0.004, -0.085], [0.12, -0.2], [0.28, -0.33], [0.42, -0.5]];
+
 export const SHAPES_FIELD1812: Record<string, Shape> = {
+  'field-map': (s) => {
+    const k = new Kit();
+    if (!s) {
+      /* folded in four: a packet of paper, its edges a little darker */
+      k.box(MAP_W / 2, 0.012, MAP_D / 2, PAPER, [0, 0.006, 0]);
+      k.box(MAP_W / 2 - 0.006, 0.0006, 0.002, PAPER_EDGE, [0, 0.0124, 0]).box(0.002, 0.0006, MAP_D / 2 - 0.006, PAPER_EDGE, [0, 0.0124, 0]);
+      return k.done();
+    }
+    const top = 0.0034, at = (p: [number, number]): [number, number] => [p[0] * (MAP_W - 0.05), p[1] * (MAP_D - 0.05)];
+    k.box(MAP_W, 0.003, MAP_D, PAPER, [0, 0.0015, 0]);
+    /* the frame of the sheet */
+    k.box(MAP_W - 0.03, 0.0005, 0.002, INK, [0, top, -MAP_D / 2 + 0.015]).box(MAP_W - 0.03, 0.0005, 0.002, INK, [0, top, MAP_D / 2 - 0.015]);
+    k.box(0.002, 0.0005, MAP_D - 0.03, INK, [-MAP_W / 2 + 0.015, top, 0]).box(0.002, 0.0005, MAP_D - 0.03, INK, [MAP_W / 2 - 0.015, top, 0]);
+    const line = (pts: [number, number][], colour: number, wide: number): void => {
+      for (let i = 1; i < pts.length; i++) {
+        const a = at(pts[i - 1]!), b = at(pts[i]!), dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
+        k.box(len + wide, 0.0005, wide, colour, [(a[0] + b[0]) / 2, top, (a[1] + b[1]) / 2], [0, -Math.atan2(dz, dx), 0]);
+      }
+    };
+    line(MAP_RIVER, INK_BLUE, 0.004); line(MAP_ROAD, INK, 0.0022);
+    for (const v of MAP_VILLAGES) { const p = at(v); k.box(0.012, 0.0006, 0.008, INK, [p[0], top, p[1]]); }
+    /* the works: a red tick open to the rear, as a plan draws a flèche */
+    for (const w of MAP_WORKS) { const p = at(w); k.box(0.011, 0.0007, 0.0024, INK_RED, [p[0] - 0.004, top, p[1]], [0, 0.6, 0]).box(0.011, 0.0007, 0.0024, INK_RED, [p[0] + 0.004, top, p[1]], [0, -0.6, 0]); }
+    return k.done();
+  },
   'field-musket': (s) => {
     const k = new Kit(), a = longarm(k, 1.46, 1.142);
     /* the sling, white leather, from the middle band to the butt */
@@ -245,6 +283,7 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
 };
 
 export const FEEL_FIELD1812: Record<string, Feel> = {
+  'field-map': 'paper',
   'field-musket': 'wood', 'field-bayonet': 'metal', 'field-rifle': 'wood', 'field-tesak': 'metal', 'field-shot-12': 'metal', 'field-shot-6': 'metal',
   'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood', 'field-dragoon-musket': 'wood', 'field-sabre': 'metal', 'field-pouch': 'cloth', 'field-shot-4': 'metal', 'field-palash': 'metal',
 };
