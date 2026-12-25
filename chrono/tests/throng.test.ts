@@ -87,6 +87,21 @@ describe('no crowd of one face', () => {
   });
 });
 
+describe('a scatter dressed after a person of the scene (2.36, H-49)', () => {
+  it('stands in the clothes of that person among soldiers, and names someone who is there', () => {
+    let seen = 0;
+    for (const s of scenes) {
+      const given = (s.clutter ?? []).filter((c) => c.as !== undefined); if (!given.length) continue;
+      const { souls, makes } = throngOf(s);
+      for (const c of given) for (const [x, z] of c.at) {
+        const who = s.people!.find((f) => f.id === c.as); expect(who, `${s.id}: ${c.as}`).toBeTruthy();
+        const soul = souls.find((q) => q.x === x && q.z === z)!; expect(makes[soul.make]!.figure.dress, `${s.id} ${x} ${z}`).toBe(who!.dress); seen++;
+      }
+    }
+    expect(seen).toBeGreaterThan(2);
+  });
+});
+
 describe('the crowd as it is drawn', () => {
   it('takes four draws, and in the greatest crowd a fifth of the triangles it took', () => {
     for (const { s, souls } of crowds) {
