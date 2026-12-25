@@ -18,6 +18,7 @@ const SLED = `Сегюр, t. II, p. 349—350 (${OWN}): «солдаты и да
 const TRUE = `Сегюр, t. II, p. 350 (${OWN}): «в стороне от толпы несколько солдат стоят неподвижно: они стерегут умирающих офицеров, вверенных их заботам». ` + HERE;
 
 const CHILD: [number, number] = [8.35, 20.3], SANI: [number, number] = [10.1, 15.4], CRATE: [number, number] = [9.0, 10.6];
+/* a scene draws fifty-two persons at the most (MAX_PEOPLE): two soldiers by the officer and the one at the sledge are the scene's own stragglers 7, 10 and 11 */
 const bank: Figure[] = [
   { ...BANK, id: 'kanonir', dress: 'fr-guard-chasseur', pose: 'stand', at: [CHILD[0] + 0.52, CHILD[1] - 0.18], turn: 70, height: 1.72, years: 31, wears: { coat: 'overcoat', color: 0x2c3240, hat: 'bare', kit: 'off' },
     note: once('Канонир. Он бросился с моста в реку и вытащил ребёнка из перевернувшейся лодки.', NOBODY + GUNNER + ' Мундира французской пешей артиллерии у фигур пока нет: на нём шинель.', SEG('350')) },
@@ -25,16 +26,10 @@ const bank: Figure[] = [
     note: once('Младший из двух детей. Лодка с матерью перевернулась среди льдин, спасли только его.', NOBODY + GUNNER + ' Сколько ему лет и во что его закутали, не сказано.', SEG('350')) },
   { ...BANK, id: 'sani-oficer', dress: 'fr-guard-chasseur', pose: 'stand', at: [SANI[0] - 1.35, SANI[1] - 0.95], turn: -60, height: 1.77, years: 29, wears: { coat: 'overcoat', color: 0x33363c, fur: 0x2a2622, hat: 'bicorne', kit: 'off', sabre: true },
     note: once('Офицер. Он сам впрягся в сани вместе с солдатом.', NOBODY + SLED, SEG('349—350')) },
-  { ...BANK, id: 'sani-soldat', dress: 'fr-guard-grenadier', pose: 'stand', at: [SANI[0] - 1.45, SANI[1] + 0.2], turn: -80, height: 1.7, years: 24, wears: { coat: 'tulup', color: 0x7d6a52, hat: 'shawl', hatColor: 0x5d5148, hands: 'mittens', kit: 'off' },
-    note: once('Солдат у саней.', NOBODY + SLED, SEG('349—350')) },
   { ...BANK, id: 'sani-bolnoi', dress: 'fr-guard-grenadier', pose: 'sit', at: [SANI[0] + 0.1, SANI[1] + 0.12], turn: 180, height: 1.7, years: 26, wears: { coat: 'shuba', color: 0x54443a, fur: 0x3a2e26, hat: 'bare', kit: 'off', bound: ['head'] },
     note: once('Раненый в санях.', NOBODY + SLED, SEG('349—350')) },
   { ...BANK, id: 'vernyi-oficer', dress: 'fr-guard-chasseur', pose: 'sit', at: CRATE, turn: -150, height: 1.75, years: 44, wears: { coat: 'overcoat', color: 0x3c3a3c, fur: 0x2c2620, hat: 'bare', kit: 'off', bound: ['arm'] },
     note: once('Больной офицер. Он просит своих солдат уходить без него.', NOBODY + TRUE, SEG('350')) },
-  { ...BANK, id: 'vernyi-1', dress: 'fr-guard-grenadier', pose: 'stand', at: [CRATE[0] - 0.55, CRATE[1] + 0.75], turn: 25, height: 1.73, years: 38, wears: { coat: 'overcoat', color: 0x4a4640, hat: 'forage', hands: 'mittens', kit: 'off' },
-    note: once('Старый солдат. Он не уходит.', NOBODY + TRUE, SEG('350')) },
-  { ...BANK, id: 'vernyi-2', dress: 'fr-guard-grenadier', pose: 'stand', at: [CRATE[0] + 1.05, CRATE[1] + 0.35], turn: -120, height: 1.79, years: 33, wears: { coat: 'overcoat', color: 0x44423e },
-    note: once('Солдат стоит при офицере с ружьём.', NOBODY + TRUE, SEG('350')) },
 ];
 
 /* ———— the gun nearest the eye on Vlastov's battery: its crew, laid out about the gun as it stands (forward along the bore, right of it) ———— */
@@ -71,14 +66,14 @@ export const berezina: Tales = { people: [...bank, ...battery], stories: [
   { id: 'sledge', round: 104,
     tells: once('Офицер и солдат впряглись в сани вместо лошади: в санях раненый товарищ.', SLED, SEG('349—350')),
     cast: {
-      'sani-soldat': { steps: [
+      'straggler-11': { steps: [
         { t: 0, face: SANI, low: 'kneel', does: { act: 'mend', holds: 'none', note: ours('Связывает верёвку у полозьев.', HERE, SEG('349—350')) } },
         { t: 26, low: 'up', does: { act: 'listen', with: 'sani-oficer', note: ours('Верёвка держит. Слушает офицера.', HERE, SEG('349—350')) } },
         { t: 46, face: [-10, 0], does: { act: 'wait', holds: 'none', goal: 'Тянуть сани, как только толпа тронется.', note: ours('Стоит в лямке и ждёт просвета в толпе.', HERE, SEG('349—350')) } },
         { t: 92, low: 'kneel', does: 0, face: SANI }] },
       'sani-oficer': { steps: [
         { t: 0, face: [-10, 0], does: { act: 'look-out', at: [-10, 0], goal: 'Перевезти раненого, пока стоит мост.', note: ours('Ищет глазами проход к мосту.', HERE, SEG('349—350')) } },
-        { t: 24, does: { act: 'talk', with: 'sani-soldat', note: ours('Говорит солдату, где пройти. Слова не записаны.', HERE, SEG('349—350')) } },
+        { t: 24, does: { act: 'talk', with: 'straggler-11', note: ours('Говорит солдату, где пройти. Слова не записаны.', HERE, SEG('349—350')) } },
         { t: 48, by: [[SANI[0] - 0.45, SANI[1] - 0.72]], face: SANI, does: { act: 'hand', holds: 'none', with: 'sani-bolnoi', note: ours('Укрывает раненого.', HERE, SEG('349—350')) } },
         { t: 78, by: [[SANI[0] - 1.35, SANI[1] - 0.95]], does: 0, face: [-10, 0] }] },
       'sani-bolnoi': { pose: 'sit', steps: [
@@ -91,17 +86,17 @@ export const berezina: Tales = { people: [...bank, ...battery], stories: [
     cast: {
       'vernyi-oficer': { pose: 'sit', steps: [
         { t: 0, does: { act: 'sit-idle', note: ours('Сидит на ящике, говорить ему трудно.', HERE, SEG('350')) } },
-        { t: 18, does: { act: 'talk', with: 'vernyi-1', goal: 'Чтобы его солдаты спаслись.', note: once('Просит их думать только о своём спасении.', `Сегюр, t. II, p. 350 (${OWN}). Самих слов он не приводит.`, SEG('350')) } },
+        { t: 18, does: { act: 'talk', with: 'straggler-7', goal: 'Чтобы его солдаты спаслись.', note: once('Просит их думать только о своём спасении.', `Сегюр, t. II, p. 350 (${OWN}). Самих слов он не приводит.`, SEG('350')) } },
         { t: 44, does: { act: 'point', at: [-10, 0], note: ours('Показывает на мост: идите.', HERE, SEG('350')) } },
-        { t: 62, does: { act: 'listen', with: 'vernyi-1', note: ours('Замолчал.', HERE, SEG('350')) } },
+        { t: 62, does: { act: 'listen', with: 'straggler-7', note: ours('Замолчал.', HERE, SEG('350')) } },
         { t: 96, does: 0 }] },
-      'vernyi-1': { steps: [
+      'straggler-7': { steps: [
         { t: 0, face: 'vernyi-oficer', low: 'kneel', does: { act: 'hand', holds: 'none', with: 'vernyi-oficer', note: ours('На коленях укрывает офицеру ноги.', HERE, SEG('350')) } },
         { t: 20, does: { act: 'listen', with: 'vernyi-oficer', note: ours('Слушает.', HERE, SEG('350')) } },
         { t: 50, low: 'up', does: { act: 'wait', holds: 'none', note: once('Качает головой и не уходит.', `Сегюр, t. II, p. 350 (${OWN}): «они отказываются и, вместо того чтобы бросить своих начальников, ждут смерти или рабства».`, SEG('350')) } },
         { t: 74, does: { act: 'look-out', at: FAR, note: ours('Смотрит на высоты, откуда бьют пушки.', HERE, MD('174')) } },
         { t: 104, low: 'kneel', does: 0 }] },
-      'vernyi-2': { steps: [
+      'straggler-10': { steps: [
         { t: 0, does: { act: 'stand-guard', note: once('Стоит неподвижно.', 'Сегюр, t. II, p. 350.', SEG('350')) } },
         { t: 46, does: { act: 'listen', with: 'vernyi-oficer', note: ours('Обернулся к офицеру.', HERE, SEG('350')) } },
         { t: 70, does: 0 }] },
