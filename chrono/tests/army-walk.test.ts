@@ -58,7 +58,8 @@ describe('the troops on the march', () => {
           const v = Math.max(...at.map((q, j) => Math.hypot(q[0]! - o.at[j]![0]!, q[1]! - o.at[j]![1]!)));
           if (v > FASTEST[p.kind]) say(`a man goes ${v.toFixed(1)} m in a second`);
           if (o.pose.formTo || pose.formTo || o.pose.form !== pose.form) continue;
-          const slip = Math.abs(Math.hypot(pose.x - o.pose.x, pose.z - o.pose.z) - (pose.odometer - o.pose.odometer));
+          /* back from the bayonet the way is counted down again, and the shader steps each man, turned about, by it (L-78) */
+          const down = pose.gait === 'back' ? -1 : 1, slip = Math.abs(Math.hypot(pose.x - o.pose.x, pose.z - o.pose.z) - down * (pose.odometer - o.pose.odometer));
           if (slip > 0.02) say(`the ground slips ${slip.toFixed(2)} m under the step`);
           const turn = Math.abs(Math.atan2(Math.sin(pose.yaw - o.pose.yaw), Math.cos(pose.yaw - o.pose.yaw)));
           if (turn > 0.1) say(`turned ${(turn * 57.3).toFixed(0)}° at once`);

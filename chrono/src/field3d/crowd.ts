@@ -36,9 +36,11 @@ import { LIMB_GLSL } from './shared/walk';
 export { hash11 };
 
 export type Formation = 'line' | 'column' | 'square' | 'open' | 'march' | 'crew' | 'team' | 'escort';
-export type Gait = 'halt' | 'march' | 'quick' | 'charge' | 'fire' | 'crew' | 'order' | 'skirmish';
+export type Gait = 'halt' | 'march' | 'quick' | 'charge' | 'fire' | 'crew' | 'order' | 'skirmish' | 'melee' | 'back';
 export const FORM: Record<Formation, number> = { line: 0, column: 1, square: 2, open: 3, march: 4, crew: 5, team: 6, escort: 7 };
-export const GAIT: Record<Gait, number> = { halt: 0, march: 1, quick: 2, charge: 3, fire: 4, crew: 5, order: 6, skirmish: 7 };
+/** L-78: how long the way back from a hand-to-hand is walked, s; then the men turn to the front again */
+export const BACK_FOR = 130;
+export const GAIT: Record<Gait, number> = { halt: 0, march: 1, quick: 2, charge: 3, fire: 4, crew: 5, order: 6, skirmish: 7, /* L-78: hand to hand; and back from it, every man turned for himself (between the quick step and the charge: he walks) */ melee: 8, back: 2.25 };
 
 export interface UnitSpec {
   id: string;
@@ -444,10 +446,16 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
       }
     }
   }
+  /* back from the hand-to-hand (L-78): each man turns about in his own second, and to the front again when he is in his place */
+  if (u2.x > 2.1 && u2.x < 2.4) {
+    float since = uTime - u3.w - hash11(seed * 61.7) * 2.5;
+    yaw += (hash11(seed * 47.9) < 0.5 ? 1.0 : -1.0) * PI * (smoothstep(0.0, 1.4, since) - smoothstep(${BACK_FOR.toFixed(1)}, ${(BACK_FOR + 1.4).toFixed(1)}, since));
+    moving = since > ${BACK_FOR.toFixed(1)} ? 0.0 : 1.0;
+  }
   /* a skirmisher moves from spot to spot: he stands most of his round, and walks to the next spot in its last six seconds */
   if (u6.x > 1.0) {
     /* on his way out he spreads to his round, on his way back he leaves it */
-    bool out_ = u2.x > 6.5;
+    bool out_ = u2.x > 6.5 && u2.x < 7.5;
     float amp = out_ ? 1.0 : abs(u0.w - 3.0) < 0.5 ? 1.0 - u3.y : u3.y;
     float P = u6.x, t = uTime + hash11(seed * 4.7) * P, k = floor(t / P), c = t - k * P;
     vec2 s0 = spot(seed, k), s1 = spot(seed, k + 1.0);
@@ -546,7 +554,7 @@ void main() {
   bool run = gait > 2.5 && gait < 3.5;
   bool goes = unitWalks || walking > 0.5;
   float step = max(u2.z, 0.3);
-  float dist = (unitWalks ? u2.y : 0.0) + own;
+  float dist = (unitWalks ? (gait > 2.1 && gait < 2.4 ? -u2.y : u2.y) : 0.0) + own;
   /* in close order the ranks keep step; on the road and by himself each man walks his own */
   float lag = u4.w > 0.5 || !unitWalks ? hash11(seed * 5.3) : hash11(seed * 5.3) * 0.03;
   float ph = dist / (2.0 * step) + lag;
@@ -558,24 +566,30 @@ void main() {
   float idle = gait > 5.5 && gait < 6.5 ? 1.0 : 0.0;
   float shift = idle * (hash11(seed * 8.1) - 0.5) * 0.16;
   if (!goes) { fL = vec2(-max(0.0, shift), 0.0); fR = vec2(-max(0.0, -shift), 0.0); }
+  /* hand to hand (L-78): the left foot forward, the thrust from the right one, each in his own second; who stands behind waits his turn */
+  bool melee = gait > 7.5 && gait < 8.5 && walking < 0.5;
+  float turnOf = fract(uTime / (1.7 + 1.1 * hash11(seed * 33.1)) + hash11(seed * 71.3));
+  float thrust = melee ? smoothstep(0.0, 0.16, turnOf) * (1.0 - smoothstep(0.3, 0.62, turnOf)) * (rank < 0.5 ? 1.0 : 0.3) : 0.0;
+  if (melee) { fL = vec2(-0.24 - 0.14 * thrust, 0.0); fR = vec2(0.26, 0.0); }
   /* the hips sink as far as the legs on the ground need */
   float L1 = ${JOINT.hipL[1] - JOINT.kneeL[1]}, L2 = ${JOINT.kneeL[1] - JOINT.ankleL[1]}, reach = (L1 + L2) * 0.985;
   float hipY = ${JOINT.hipL[1]};
-  if (goes) {
+  if (goes || melee) {
     float hL = fL.y < 1e-4 ? sqrt(max(0.0, reach * reach - fL.x * fL.x)) : 9.0, hR = fR.y < 1e-4 ? sqrt(max(0.0, reach * reach - fR.x * fR.x)) : 9.0;
     float h = min(hL, hR);
     hipY = ${JOINT.ankleL[1]} + (h > 8.0 ? reach * 0.995 : h);
   } else hipY = ${JOINT.ankleL[1]} + reach;
   float bob = hipY - ${JOINT.hipL[1]};
   /* the living rank: standing, no man is quite square to the front nor quite upright, and each breathes in his own rhythm */
-  float lean = gLed > 0.5 && gLed < 1.5 ? 0.24 : run ? 0.28 : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
+  float lean = gLed > 0.5 && gLed < 1.5 ? 0.24 : run ? 0.28 : melee ? 0.1 + 0.22 * thrust : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
+  if (melee) yaw += 0.3 * (hash11(seed * 55.7) - 0.5) + 0.12 * sin(uTime * 0.9 + seed * 40.0);
   if (!goes) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
   float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
 
   /* what the musket does: 0 shoulder, 1 levelled for the charge, 2 raised to fire, 3 loading, 4 ordered (butt on the ground),
      5 none (a gunner), 6 on the right shoulder (the route step), 7 slung at the trail */
   float carry = hash11(seed * 2.9);
-  float mp = run ? 1.0 : gait > 5.5 && gait < 6.5 ? 4.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0;
+  float mp = run || melee ? 1.0 : gait > 5.5 && gait < 6.5 ? 4.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0;
   if (u4.w > 0.5 && unitWalks && !run) mp = carry < 0.55 ? 0.0 : carry < 0.85 ? 6.0 : 7.0;
   float flash = 0.0, ram = 0.0;
   if (gait > 3.5 && gait < 4.5) {
@@ -584,7 +598,7 @@ void main() {
     else if (tau < 2.4) { mp = 2.0; flash = smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.36, tau)); }
     else { mp = 3.0; ram = sin(tau * 3.4); }
   }
-  if (gait > 6.5) {
+  if (gait > 6.5 && gait < 7.5) {
     /* a skirmisher's round: aim and fire, load, stand ready, move on */
     float P = max(u6.x, 10.0), c = mod(uTime + hash11(seed * 4.7) * P, P);
     if (walking > 0.5) mp = 7.0;
@@ -594,6 +608,7 @@ void main() {
   }
   /* who runs for himself does not level his musket: he has it in his hand (L-77); a wounded man trails his, who leads him has it on his shoulder */
   if (gAlone > 0.35 && unitWalks) mp = mp > 0.5 && mp < 1.5 ? 7.0 : mp;
+  if (gait > 2.1 && gait < 2.4) mp = carry < 0.7 ? 7.0 : 6.0;
   if (gLed > 0.5) { mp = gLed < 1.5 ? 7.0 : gLed < 2.5 ? 0.0 : 7.0; flash = 0.0; ram = 0.0; }
   /* a sergeant in the rank of file closers carries his musket in the right arm and does not fire (1791, p. 9) */
   if (slotKind(aSlot) > 3.5 && !run) { mp = 6.0; flash = 0.0; ram = 0.0; }
@@ -624,7 +639,7 @@ void main() {
   bool off = slotKind(aSlot) > 2.5 && slotKind(aSlot) < 3.5;
   vec3 mt; float ma, mr = 0.0, twist = 0.0, gL = 0.0, gR = 0.0;
   if (mp < 0.5) { ma = 0.16 + (hash11(seed * 7.7) - 0.5) * 0.07; mt = vec3(-0.25, 0.8, -0.04); mr = -0.08 + (hash11(seed * 8.8) - 0.5) * 0.05; }
-  else if (mp < 1.5) { ma = -1.33; mt = vec3(0.13, 1.0, 0.2); twist = 0.4; gL = 0.72; gR = 0.39; }
+  else if (mp < 1.5) { ma = -1.33; mt = vec3(0.13, 1.0, 0.2); twist = 0.4; gL = 0.72; gR = 0.39; if (melee) { mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); ma += 0.12 * thrust; mr = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust); } }
   else if (mp < 2.5) { ma = -1.53; mt = vec3(0.115, 1.41, 0.0); twist = 0.62; gL = 0.66; gR = 0.39; }
   else if (mp < 3.5) { ma = -0.07; mt = vec3(0.0, 0.02, -0.26); gL = 1.02; }
   else if (mp < 4.5) { ma = 0.04 + (hash11(seed * 6.6) - 0.5) * 0.08; mt = vec3(0.275, 0.02, -0.06); gR = 0.92; }
