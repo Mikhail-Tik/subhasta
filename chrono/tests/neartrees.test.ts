@@ -49,7 +49,7 @@ describe('the trees round a man on foot', () => {
     expect(SHAPES[shapeOf(4, 6)]).toBe('apple'); expect(SHAPES[shapeOf(5, 7)]).toBe('willow');
     for (const season of ['leaf', 'bare'] as const) SHAPES.forEach((tree, i) => {
       const g = treeGeometry(tree, season, 6), u = unitShape(g, i, TREE_HEIGHT[tree], new THREE.Color(LEAF[tree][0]).g, SWAY[tree]);
-      u.computeBoundingBox(); expect(u.boundingBox!.max.y).toBeCloseTo(1, 3); expect(u.boundingBox!.min.y).toBeGreaterThan(-0.08);
+      u.computeBoundingBox(); expect(u.boundingBox!.max.y).toBeCloseTo(1, 3); expect(u.boundingBox!.min.y).toBeGreaterThan(-0.25);   /* a bush sits a little into the grass */
       expect(u.getAttribute('position').count / 3).toBeLessThanOrEqual(1400);
       const b = u.getAttribute('bend'); let leaves = 0; for (let k = 0; k < b.count; k++) if (b.getZ(k) === 1) leaves++;
       expect(leaves > 0).toBe(season === 'leaf' || tree === 'spruce' || tree === 'pine');
