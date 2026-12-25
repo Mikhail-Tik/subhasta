@@ -52,6 +52,17 @@ describe('the squadrons on the ground', () => {
     expect(smolensk.of('smol-ru-skalon')!.parts.some((p) => p.spec.cuirass)).toBe(false);
     const borodino = army('borodino'); expect(new Set(borodino.of('ru-1-cav-corps')!.parts.map((p) => p.spec.headgear))).toEqual(new Set(['helmet', 'cossack']));
   });
+  it('a lance does not make a cossack: a mixed detachment keeps its line, a unit of cossacks rides loose, and the card names the plate of the man looked at', () => {
+    const smolensk = army('smolensk'), mixed = smolensk.of('smol-ru-cav-left')!, far = new THREE.Vector3(1e6, 0, 0); smolensk.update(900 * 60, far);
+    const pose = (row: number) => (smolensk as unknown as { crowd: Crowd }).crowd.pose(row);
+    for (const p of mixed.parts) expect(pose(p.row).form, p.spec.headgear).toBe('line');
+    const b = ix.battles.get('borodino')!; expect(b.units.some((u) => u.arm === 'cossacks')).toBe(true); expect(army('borodino').of('ru-karpov-cossacks')!.parts.filter((p) => p.kind === 'horse').every((p) => p.loose)).toBe(true);
+    const said = new Set(mixed.parts.map((p) => {
+      const o = pose(p.row), eye = new THREE.Vector3(o.x + Math.sin(o.yaw) * 6, 1.6, o.z + Math.cos(o.yaw) * 6), w = smolensk.wearer('smol-ru-cav-left', 'horse', { x: o.x, z: o.z })!;
+      return JSON.stringify(smolensk.inspect(eye, new THREE.Vector3(w.x - eye.x, 0.2, w.z - eye.z).normalize(), 900 * 60)?.lines.filter((l) => l.label === 'Мундир' || l.label === 'Кто').map((l) => l.text.slice(0, 26)));
+    }));
+    expect([...said].some((t) => t.includes('казак')) && [...said].some((t) => t.includes('всадник')), [...said].join(' ')).toBe(true); expect(said.size).toBeGreaterThanOrEqual(3);
+  });
   it('a hussar has the cords of his dolman and every headdress sits on the head, for no more triangles than a trooper', () => {
     for (const hat of ['czapka', 'colpack', 'kiver', 'helmet'] as const) for (const [d, most] of [['hero', 5666], ['near', 3794], ['far', 630]] as const) {
       const g = horseAndRider(d, hat, { lance: hat === 'czapka', cut: cutOf(ix.uniforms.get('ru-hussar-sumy-1812')!.drawing) }), part = g.getAttribute('part'), pos = g.getAttribute('position');
