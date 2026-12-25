@@ -81,8 +81,32 @@ export function stray(form: Formation, n: number, alive: number, seed: number, r
   }
   return { x: dx, z: dz, turn, alone };
 }
-/** both in one number of the units' texture: hundredths of `loose`, and `scatter` in the fraction */
-export const packStray = (loose: number, scatter: number): number => Math.round(Math.min(1, Math.max(0, loose)) * 100) + Math.min(1, Math.max(0, scatter)) * 0.99;
+/** all in one number of the units' texture: hundredths of `loose`, and `scatter` in the fraction; below zero the fraction is the leave of the
+ *  wounded instead (a body stands and fires, or runs): up to a half — it grows or holds, over a half — the body is about to move, all come back */
+export const packStray = (loose: number, scatter: number, leave = 0, last = false): number => {
+  const L = Math.round(Math.min(1, Math.max(0, loose)) * 100), one = (v: number): number => Math.min(1, Math.max(0, v));
+  return scatter <= 0 && leave > 0.001 ? -(L + (last ? 0.5 : 0) + one(leave) * 0.49) : L + one(scatter) * 0.99;
+};
+export const unpackStray = (v: number): { loose: number; scatter: number; leave: number; last: boolean } => {
+  const w = Math.abs(v), f = w - Math.floor(w), last = v < 0 && f > 0.4999;
+  return { loose: Math.floor(w) * 0.01, scatter: v > 0 ? f / 0.99 : 0, leave: v < 0 ? (last ? f - 0.5 : f) / 0.49 : 0, last };
+};
+
+/** The wounded led to the rear: now and then two men of one file, of the second and third rank, leave a line under fire, one holding up the
+ *  other; the wound is dressed eighty metres behind, and both come back. Which file and when is ours: a lot drawn in whole numbers, so that
+ *  the shader and this reckoning draw the same one. x, z — from his place in the line; turn — to the rear; s — the way he has walked */
+export const LED = { every: 520, go: 120, rest: 50, back: 90, far: 84, of: 1021, lots: 36 };
+export function led(n: number, ranks: number, rank: number, row: number, t: number, leave: number, last: boolean, rankSpacing: number): { x: number; z: number; turn: number; s: number; part: number } | null {
+  if (leave <= 0 || ranks < 3 || rank < 0.5 || rank > 2.5) return null;
+  const f = Math.floor(n / ranks), q = (f * f * 7 + f * 73 + row * 151) % LED.of;
+  if (q >= LED.lots) return null;
+  const c = (t + (q * LED.every) / LED.lots) % LED.every, out = c < LED.go, home = LED.go + LED.rest;
+  if (c >= home + LED.back) return null;
+  const u = out ? c / LED.go : Math.min(1, Math.max(0, (c - home) / LED.back)), step = u * u * (3 - 2 * u), v = (6 * u * (1 - u) * LED.far) / (out ? LED.go : -LED.back);
+  const e = (out ? step : 1 - step) * leave, near = Math.min(1, e * 14), up = (lo: number, hi: number, x: number): number => { const k = Math.min(1, Math.max(0, (x - lo) / (hi - lo))); return k * k * (3 - 2 * k); };
+  const turn = Math.PI * up(0.05, 0.3, v) * (last ? up(0.8, 1, leave) : 1);
+  return { x: (rank < 1.5 ? -0.2 : 0.2) * near, z: LED.far * e - (rank - 1) * rankSpacing * near, turn, s: (turn > 1.6 ? 1 : -1) * LED.far * e, part: out && !last ? (rank < 1.5 ? 1 : 2) : 3 };
+}
 
 /** The ground a formation covers in its own frame: from the left to the right of its centre, from its front to its rear (m). Every place
  *  slotOf gives lies inside it (tests/cavalry.test.ts). */

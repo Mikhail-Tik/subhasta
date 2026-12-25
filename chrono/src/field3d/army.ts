@@ -65,6 +65,8 @@ interface Rec { m: number; x: number; z: number; state: State }
 interface Leg {
   /** L-69: the bridge the leg goes over, and which end of it comes first */
   over: { deck: Deck; first: { x: number; z: number } } | null;
+  /** L-77: after an attack it leads away from an enemy who stands near: beaten off, whatever the record calls it */
+  away?: boolean;
   travel: number; D: number; attack: boolean; move0: number; move1: number;
   /** the seconds it is under way, first to last (the forming before and after not counted) */
   go0: number; go1: number;
@@ -788,6 +790,7 @@ export class Army {
         }
       }
       if (onFoot && part.kind !== 'crew' || part.kind === 'horse') this.living(a, part, pose, p, i, sec, this.enemyNear(a, sec), at);
+      if (part.kind === 'foot' && pose.form === 'line' && !pose.formTo && !pose.scatter && !under) this.leave(a, pose, p, i, sec);
       if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, lay, this.ahead.get(a)![under || now ? i : k0 + 1]![k]!, skirm.k <= 0 && !!pose.formTo && this.skirmishOut(a, sec - pose.blend! * pose.span!).k > 0);
       return { pose, engaged };
     });
@@ -797,6 +800,21 @@ export class Army {
   private enemyNear(a: ArmyUnit, sec: number): number {
     const grid = this.nearGrid[this.index.get(a) ?? -1], t = sec / 60 - this.gridFrom, M = Math.floor(t), x = t - M, at = (m: number): number => grid?.[Math.min(grid.length - 1, Math.max(0, m))] ?? 9999;
     return (at(M) * x + at(M - 1) + at(M - 2) * (1 - x)) / 2;
+  }
+
+  /* L-77: how far the wounded of a standing line may be on their way to the rear: from when it has come under fire, and all are back when it
+     is to move or the fire is over */
+  private leave(a: ArmyUnit, pose: UnitPose, p: Plan, i: number, sec: number): void {
+    const g = this.index.get(a) ?? -1, grid = this.engagedGrid[g], near = this.nearGrid[g], m = Math.floor(sec / 60) - this.gridFrom;
+    const hot = (k: number): boolean => !!grid?.[k] && near![k]! < VOLLEY_RANGE;
+    if (!hot(m)) return;
+    let from = m, to = m + 1;
+    while (from > m - 5 && hot(from - 1)) from--;
+    while (to < m + 2 && hot(to)) to++;
+    const came = p.legs[i - 1] && p.legs[i - 1]!.D > 1 ? p.legs[i - 1]!.go1 : p.recs[i]!.m * 60, leg = p.legs[i], here = leg && leg.D > 1 && sec >= leg.go1;
+    const goes = !leg ? Infinity : leg.D > 1 && !here ? leg.go0 : p.recs[i + 1]!.m * 60;
+    const since = Math.min(sec - (from + this.gridFrom) * 60, sec - (here ? leg.go1 : came) - 80), till = Math.min((to + this.gridFrom) * 60 - sec, goes - sec), s = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
+    pose.leave = s(since / 240) * s(till / 60); pose.last = till < 60;
   }
 
   /* L-77: how far a part's ranks have lost their dressing: a little always, more under fire and after losses; and how far it has come apart:
@@ -810,7 +828,7 @@ export class Army {
     for (const j of [i - 1, i]) {
       const leg = p.legs[j], to = p.recs[j + 1];
       if (!leg || !to || !(leg.D > 1)) continue;
-      const back = to.state === 'withdrawing', run = leg.attack ? leg.stages.indexOf('run') : -1, from = back ? leg.go0 : run >= 0 ? p.recs[j]!.m * 60 + leg.starts[run]! : Infinity;
+      const back = to.state === 'withdrawing' || leg.away === true, run = leg.attack ? leg.stages.indexOf('run') : -1, from = back ? leg.go0 : run >= 0 ? p.recs[j]!.m * 60 + leg.starts[run]! : Infinity;
       if (sec <= from || sec >= leg.go1 + 75) continue;
       const k = Math.min(1, (sec - from) / (back ? 50 : 25)) * Math.min(1, (leg.go1 + 75 - sec) / 75);
       apart = Math.max(apart, k * k * (3 - 2 * k) * (back ? 0.85 * fire : 0.34));
@@ -911,6 +929,16 @@ export class Army {
         const standing = (q.x.stage === 'wait' || q.x.stage === 'halt') && (q.x.stageAt >= DRILL.form || (i > 0 && !(plan.legs[i - 1]!.D > 1) && !(q.x.stage === 'halt' && q.x.to && q.x.legLength >= 1)));
         this.engagedGrid[k]![m - first] = standing && d < SKIRMISH_RANGE && st !== 'reserve' && st !== 'withdrawing' ? 1 : 0;
       }
+    }
+    /* L-77: the legs that lead away from an enemy near: half a right angle and more off the way to him */
+    for (const a of this.units) for (const leg of this.plans.get(a.u.id)!.legs) {
+      const at = this.plans.get(a.u.id)!, was = at.recs[at.legs.indexOf(leg)]!.state;
+      if (!(leg.D > 1) || leg.attack || was !== 'attacking') continue;
+      const now = unitsAt(b, leg.go0 / 60), me = now.find((q) => q.u === a.u); if (!me) continue;
+      const p = this.g.toLocal(me.lat, me.lng);
+      let d = 1100, to = NaN;
+      for (const e of now) if (e.u.side !== a.u.side && !e.stale) { const q = this.g.toLocal(e.lat, e.lng), r = Math.hypot(q.x - p.x, q.z - p.z); if (r < d) { d = r; to = Math.atan2(q.x - p.x, -(q.z - p.z)); } }
+      leg.away = d < 1100 && Math.cos(leg.travel - to) < -0.3;
     }
     /* an engagement of a minute or two sends no skirmishers out */
     for (const grid of this.engagedGrid) for (let m = 0, from = 0; m <= minutes; m++) {
