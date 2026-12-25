@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v304 (25 Dec 2026): ChronoGlobe — the shops among the bivouacs of Tarutino** (board H-49, H-50; lane «Дух времени», Claude; code `589d166c`, docs `278924cd`). Three stalls with their keepers and the soldiers at them; a peasant woman finds her brother by the fire, gives him a present from home and asks for pikes (Radozhitsky, pt 1, pp. 196–197). Schema 2.36: the prop `gift`, a scatter dressed after a named person (`as`). The strap of an epaulette lies on the shoulder and no longer stands out of the coat in yellow spikes.
 - **v303 (25 Dec 2026): ChronoGlobe — L-58, the night light of the 1:1 scenes** (codex-opus; code `b59642ba`, docs `0af320e5`). A street lantern was a white box in an even grey night. Every lantern and chandelier of a scene now lights the snow, the
   walls and the people near it (`room/lamplight.ts`, read by the soft-light shader of `nooks.ts`: the six nearest the eye, fading in and out, so nothing pops), with a halo about the glass in one draw; a room with a chandelier is lit by it at night, by day the
   frame is as before. A new lamp in `clutter` needs nothing else. For lane R: R-21 (chandeliers hidden above two ceilings, two night rooms with no lamp). Picture `audit/2026-12-22/img/l58-before-after.jpg`.
