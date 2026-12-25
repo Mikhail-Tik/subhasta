@@ -14,7 +14,32 @@ import { at, once, ours } from './tell';
 const MD3 = (pages: string): Provenance => at('md-1840-3', `ч. 3, с. ${pages}`);
 const CAMP = 'Михайловский-Данилевский говорит о лагере за все три недели; встреча, место и порядок — наши.';
 
-const tarutino: Tales = { stories: [
+/* H-49: Радожицкий, «Походные записки артиллериста», ч. 1 (1835), с. 196–197, read page by page: shops among the bivouacs, peasant women in crowds with presents, and the words one of them said to him */
+const RAD = (pages: string): Provenance => at('radozhitsky-1835-1', `ч. 1, с. ${pages}`);
+const SHOPS = 'Радожицкий служил в артиллерии и стоял в этом лагере. Кто именно, где и в какую минуту — наше.';
+const guest: Figure = { id: 'guest', space: 'street', dress: 'rus-woman', pose: 'stand', at: [10.9, 35.2], turn: 5, height: 1.61, years: 31, palette: [0x35506a, 0xd9cfba, 0xc2b48e], wears: { hat: 'kerchief' },
+  note: once('Крестьянка пришла в лагерь с гостинцами.', 'Фигура эпохи, не портрет: лицо ни с кого не списано. «Крестьянки толпами ежедневно приходили с гостинцами в полки, отыскивать мужей, сыновей, братьев» — Радожицкий, ч. 1, с. 197. ' + SHOPS, RAD('197')),
+  does: [{ act: 'look-out', holds: 'gift', at: [10, 20], goal: 'Отыскать брата. Она знает только его полк.', note: once('Высматривает брата среди огней.', '«Отыскивать мужей, сыновей, братьев» — с. 197. ' + SHOPS, RAD('197')) }] };
+
+const tarutino: Tales = { people: [guest], stories: [
+  { id: 'pikes', round: 112,
+    tells: once('Крестьянка нашла у костра брата и отдаёт ему гостинец. А потом просит оружия и для себя.', 'Радожицкий, ч. 1, с. 197. Слова сказаны ему самому, офицеру артиллерии; что здесь их слышат солдаты у огня, — наше.', RAD('197')),
+    cast: {
+      guest: { steps: [
+        { t: 0, does: 0 },
+        { t: 9, by: [[11.2, 28.0], [12.1, 22.75]], face: 'kin-2', does: { act: 'hand', holds: 'gift', with: 'kin-2', note: once('Нашла! Отдаёт узелок.', '«С гостинцами… отыскивать… братьев» — с. 197. ' + SHOPS, RAD('197')) } },
+        { t: 27, does: { act: 'talk', with: 'kin-2', note: ours('Рассказывает, что дома.', SHOPS, RAD('197')) } },
+        { t: 54, face: 'kin-4', does: { act: 'talk', with: 'kin-4', says: '«Только дай нам, батюшко, пики, то и мы пойдём на француза!»', note: once('Просит пику.', '«Я видел таких прихожанок, одушевлённых воинским патриотизмом, которые говорили…» — с. 197. Сказано автору; здесь — солдатам у огня, это наше.', RAD('197')) } },
+        { t: 76, face: 'kin-2', does: { act: 'embrace', with: 'kin-2', note: ours('Прощается.', SHOPS, RAD('197')) } },
+        { t: 86, by: [[11.2, 28.0], [10.9, 35.2]], face: [10, 20] }] },
+      'kin-2': { pose: 'sit', steps: [
+        { t: 0, does: 0 },
+        { t: 19, low: 'up', face: [12.1, 22.75], does: { act: 'wait', holds: 'none', with: 'guest', note: ours('Вскочил: сестра пришла!', 'Радостные встречи в лагере — Михайловский-Данилевский, ч. 3, с. 126. ' + SHOPS, MD3('126')) } },
+        { t: 26, does: { act: 'hold', holds: 'gift', with: 'guest', note: ours('Взял узелок.', SHOPS, RAD('197')) } },
+        { t: 40, does: { act: 'listen', with: 'guest', note: ours('Слушает про дом.', SHOPS, RAD('197')) } },
+        { t: 88, does: { act: 'look-out', with: 'guest', note: ours('Смотрит ей вслед.', SHOPS, RAD('197')) } },
+        { t: 98, low: 'sit', face: [10.2, 20.65], does: 0 }] },
+    } },
   { id: 'father', round: 96,
     tells: ours('Крестьянин ищет сына: спрашивает у своих, идёт к другому огню, потом смотрит вдаль, на огни, где ещё не был.', '«Приезжали крестьяне в лагерь, узнавать об участи своих родственников» — ч. 3, с. 126. ' + CAMP, MD3('126')),
     cast: {

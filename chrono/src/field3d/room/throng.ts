@@ -78,6 +78,7 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
   const living = (data.people ?? []).filter((f) => plain(f) && f.years === undefined), souls: Soul[] = [], after: Figure[] = [];
   for (const c of data.clutter ?? []) {
     if (c.kind !== 'stander' && c.kind !== 'sitter') continue;
+    const given = c.as === undefined ? undefined : data.people?.find((f) => f.id === c.as);
     for (const [x, z, turn = 0, y = 0] of c.at) {
       const here = spaceAt(data.spaces, x, y + 1, z), far = (f: Figure): number => Math.hypot(f.at[0] - x, f.at[1] - z) + (f.space === here ? 0 : 60);
       /* one of the eight nearest, those of the same room first; a uniform or a gentleman among the people is there for a reason of his own
@@ -85,7 +86,7 @@ export function throngOf(data: Peopled): { souls: Soul[]; makes: Make[] } {
       const near = living.map((f) => ({ f, d: far(f) })).sort((a, b) => a.d - b.d).slice(0, 8), few = [SERVES, GENTRY].map((s) => (near.filter((q) => s.has(q.f.dress)).length * 2 >= near.length ? 1 : 0.25));
       const part = (f: Figure): number => (c.kind === 'sitter' && f.dress === 'gown-19c' ? 0 : SERVES.has(f.dress) ? few[0]! : GENTRY.has(f.dress) ? few[1]! : 1);
       let draw = lot(x, z, 1) * near.reduce((a, q) => a + part(q.f), 0);
-      const like = near.find((q) => part(q.f) > 0 && (draw -= part(q.f)) <= 0)?.f;
+      const like = given ?? near.find((q) => part(q.f) > 0 && (draw -= part(q.f)) <= 0)?.f;
       after.push(like ?? { id: 'one', space: here ?? '', dress: 'suit-1917', pose: 'stand', at: [x, z], note: c.note });
       souls.push({ x, y, z, turn: turn * D2R, tall: (c.scale ?? 1) * (0.945 + 0.095 * lot(x, z, 2)) * (WOMEN.has(after.at(-1)!.dress) ? 0.95 : 1), sit: c.kind === 'sitter', make: 0 });
     }

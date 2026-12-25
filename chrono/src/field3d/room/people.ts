@@ -885,7 +885,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   fig.does?.forEach((doing, n) => {
     const what = propOf(doing.act, doing.holds);
     if (!what || fig.holds) return;
-    for (const h of handThing(what, [out + JOINT.wristOut, JOINT.wrist, JOINT.wristZ], trim)) {
+    for (const h of handThing(what, [out + JOINT.wristOut, JOINT.wrist, JOINT.wristZ], trim, doing.act === 'hand' || doing.act === 'hold')) {
       h.g.userData.slot = n + 1;
       add(of(h.stuff, put(h.g)), h.color, h.on === 'chest' ? ROOT : h.on === 'left' ? FORE_L : FORE_R, h.on === 'chest' ? 'chest' : 'hand');
     }
