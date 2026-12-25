@@ -453,7 +453,9 @@ export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hol
   /* 2.34: inclines the head, the body nearly upright: a sovereign's answer to a crowd */
   | 'nod'
   /* 2.35: holds up a card, voting */
-  | 'raise-card';
+  | 'raise-card'
+  /* 2.35: holds back a laugh: the hand before the mouth, the head down, the shoulders shaking */
+  | 'stifle';
 /** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
   | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none'
