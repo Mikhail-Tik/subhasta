@@ -22,7 +22,9 @@ import { BATTALION_INTERVAL, depthOf, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { lapped, strapOf } from './shared/nap';
+import { onDryGround } from './shared/dryground';
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
+import { EDGE } from './river';
 import type { Ground } from './ground';
 import { NIGHTS } from './night';
 import { ceilings, countBy, cumulate, type Exposure, fallTimes, type SideLedger } from './losses';
@@ -414,7 +416,7 @@ export class Army {
     }
     const behind = work && Math.hypot(work.x - r.x, work.z - r.z) < 150;
     let gunAt = 0;
-    return a.parts.map((part) => {
+    const placed = a.parts.map((part) => {
       const ox = mirrored ? -part.ox : part.ox;
       let x = r.x + rx * ox - fx * part.oz, z = r.z + rz * ox - fz * part.oz, yaw = lay;
       if (behind && (part.kind === 'foot' || part.kind === 'horse' || part.kind === 'skirm')) { const s = part.kind === 'horse' ? 260 : 140; x -= fx * s; z -= fz * s; }
@@ -438,6 +440,9 @@ export class Army {
       }
       return { x, z, yaw };
     });
+    /* nobody stands in the river of a town (shared/dryground.ts); a unit in a work keeps to the work */
+    const river = work ? null : this.g.river; if (!river) return placed;
+    return [...onDryGround((x, z) => this.g.waterAt(x, z) > EDGE * 0.6, r, placed, a.parts.map((q) => ({ front: q.front + 6, deep: q.kind === 'team' ? 14 : 8 })))];
   }
 
   /* the formation a part goes in: the column of route on the road, the attack column in the approach and the run */
