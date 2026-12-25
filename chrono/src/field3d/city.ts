@@ -506,13 +506,13 @@ export class City {
       }
     }
   }
-  /** a tower on the Kremlin's wall (within 30 m of its trace): limewashed with it (A-33, works.ts) */
+  /** a tower on the Kremlin's wall (within 50 m of its trace: the river wall's towers stand up to 44 m off the drawn line): limewashed with it (A-33, works.ts) */
   private onKremlin(x: number, z: number): boolean {
     const P = this.masonry?.walls.find((w) => w.id === 'kremlin')?.pts ?? [];
     return P.some((a, k) => {
       const b = P[k + 1]; if (!b) return false;
       const vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2));
-      return Math.hypot(a.x + vx * t - x, a.z + vz * t - z) < 30;
+      return Math.hypot(a.x + vx * t - x, a.z + vz * t - z) < 50;
     });
   }
   private nearestWall(x: number, z: number): { ux: number; uz: number } {

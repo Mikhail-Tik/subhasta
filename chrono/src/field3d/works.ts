@@ -563,7 +563,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
     const onKremlin = (x: number, z: number): boolean => kremlin.some((a, k) => {
       const b = kremlin[k + 1]; if (!b) return false;
       const vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2));
-      return Math.hypot(a.x + vx * t - x, a.z + vz * t - z) < 30;
+      return Math.hypot(a.x + vx * t - x, a.z + vz * t - z) < 50;
     });
     for (const t of masonry.towers) {
       /* a landmark tower (field3d/landmarks.ts): drawn there */
