@@ -1292,6 +1292,13 @@
 - files: `chrono/src/field3d/army.ts`, `chrono/src/field3d/brook.ts`, `chrono/src/field3d/works.ts`
 - accept: колонна идёт через реку по мосту плана; моста нет на плане — сначала источник; час разборки моста читается из данных поля, а не из кода.
 
+### L-70 P1 Лес на дальних полях сцен 1:1: деревья — гладкие яйца и треугольники
+- status: claimed
+- owner: codex-opus · branch `codex-opus/L-70-far-woods` · 2026-12-25 UTC
+- evidence: Березина, взгляд за реку: голый лес стоит серыми яйцами; летом то же видно за Филями, Поклонной и Малоярославцем. `field3d/room/country.ts crown`: каждая крона — веер из нескольких треугольников с ровным краем.
+- files: `chrono/src/field3d/room/country.ts`, `chrono/tests/country.test.ts`
+- accept: край кроны рваный, зимняя крона сквозит ветвями, ель — ярусами; ни одного дерева не убрано; вызовов отрисовки столько же; плавность до и после.
+
 ### B-58 P2 Изба Тарутина по снимку координатора и совет в Филях по свидетелям
 - status: done (v249)
 - owner: claude-immersion · branch claude/B-58-fili-council · 2026-12-24 UTC
