@@ -391,6 +391,11 @@ describe('a map in the hand, its plan on the land (F-38)', () => {
     expect(view).toMatch(/const spread = !this\.tactics && !!this\.things\?\.spread && !!this\.ground;/);
     expect(view).toMatch(/this\.planLaid = new GroundTactics\(this\.layer, this\.o\.battle, this\.o\.ix, this\.ground!, \(side\) => this\.colourOf\(side\), false\);/);
     expect(view).toMatch(/else if \(!spread && this\.planLaid\) \{ this\.planLaid\.dispose\(\); this\.planLaid = null; \}/);
+    /* whatever lies before the eye is on the sheet, however far; what lies behind it is not */
+    expect(tac).toMatch(/if \(!this\.over\) \{[\s\S]{0,400}this\.v\.applyMatrix4\(camera\.matrixWorldInverse\);\s+if \(this\.v\.z > -1\) return null;\s+this\.v\.applyMatrix4\(camera\.projectionMatrix\);/);
+    /* spread, the map is read over the field: the eye turns to its middle where it stands, by the commanded view's curve */
+    expect(view).toMatch(/if \(isMap\(t\) && p\.state === 1\) this\.faceField\(\);/);
+    expect(view).toMatch(/private faceField\(\): void \{[\s\S]{0,420}this\.lookFrom\(e\.x, e\.z, [^;]+, -2, 1\.7, 55\);/);
     /* by the battle's own clock: the signs of this minute */
     expect(view).toMatch(/this\.planLaid\?\.draw\(this\.camera, w, h, this\.sec \/ 60\)/);
   });

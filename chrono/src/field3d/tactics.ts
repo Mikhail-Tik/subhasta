@@ -35,7 +35,16 @@ export class GroundTactics {
     const { svg, boxes } = tacticsSvg(this.tactics, {
       project: (lat, lng) => {
         const q = g.toLocal(lat, lng);
-        this.v.set(q.x, g.heightAt(q.x, q.z) + 1, q.z).project(camera);
+        this.v.set(q.x, g.heightAt(q.x, q.z) + 1, q.z);
+        if (!this.over) {
+          /* a map read by an eye that stands on the land: whatever lies before the eye is on the sheet, however far (the walking
+             eye's depth is not the sheet's business); what lies behind it is not */
+          this.v.applyMatrix4(camera.matrixWorldInverse);
+          if (this.v.z > -1) return null;
+          this.v.applyMatrix4(camera.projectionMatrix);
+          return [(this.v.x * 0.5 + 0.5) * w, (-this.v.y * 0.5 + 0.5) * h];
+        }
+        this.v.project(camera);
         return this.v.z > 1 || this.v.z < -1 ? null : [(this.v.x * 0.5 + 0.5) * w, (-this.v.y * 0.5 + 0.5) * h];
       },
       colour: this.colour, minutes, focus: planTactics.focus,

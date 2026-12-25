@@ -60,7 +60,7 @@ import { evidenceRu, Persons } from './persons';
 import { Vignettes } from './vignettes';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
-import { FieldThings, glassLine, glassOf, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
+import { FieldThings, glassLine, glassOf, isMap, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
 import { settle, type Village } from './village';
 import { buildRoads, buildWorks, castleCut, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
@@ -2495,6 +2495,14 @@ export class FieldView {
     if (p && p.state === 1 && this.things!.holding !== was && glassOf(p.thing) !== null) this.things!.use(was);
     this.drawThing();
   }
+  /** the eye turns, where it stands, to the middle of the field (a map has been spread; F-38) */
+  private faceField(): void {
+    const g = this.ground;
+    if (!g || !this.walkerOn || this.rig.mode !== 'walk') return;
+    const c = g.toLocal(this.o.battle.centre.lat, this.o.battle.centre.lng), e = this.camera.position;
+    if (Math.hypot(c.x - e.x, c.z - e.z) < 300) return;
+    this.lookFrom(e.x, e.z, ((Math.atan2(c.x - e.x, -(c.z - e.z)) * 180) / Math.PI + 360) % 360, -2, 1.7, 55);
+  }
   private lowerGlass(): void {
     const p = this.things?.byId(this.glass);
     if (p && p.state === 1) this.things!.use(p.thing.id);
@@ -2566,6 +2574,9 @@ export class FieldView {
         /* a glass is looked through from the hand: asked for where it lies, it is drawn out and taken up first */
         if (glassOf(t) !== null && !p.state && this.things!.holding !== t.id) { this.things!.use(t.id); if (!this.handAsk) this.toHand(); return; }
         this.things!.use(t.id); this.drawThing();
+        /* a map spread on the ground is read over the field: the eye, which had come to the sheet looking down at it, turns to
+           the middle of the field and looks level — by the commanded view's own curve, where it stands */
+        if (isMap(t) && p.state === 1) this.faceField();
       });
       acts.append(use);
       if (p.state) nodes.push(el('p', 'cg-g-thing-done', tie(t.action.text)));
