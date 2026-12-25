@@ -81,6 +81,7 @@ describe('what the fragment draws', () => {
     expect(ROWS.y[0]).toBeLessThan(1.44); expect(ROWS.y[1]).toBeGreaterThan(0.99); expect(ROWS.x[0]).toBeGreaterThan(ROWS.x[1]);
     for (const src of [napGlsl(B, P), napMain(B, P)]) {
       expect(src).not.toMatch(/`|undefined|NaN|\bcast\b/);
+      for (const [all, a, b] of src.matchAll(/(?:smoothstep|npDown)\((-?[\d.]+), (-?[\d.]+),/g)) expect(Number(a), all).toBeLessThan(Number(b));   // (else undefined)
       expect([...src].filter((c) => c === '(')).toHaveLength([...src].filter((c) => c === ')').length);
       expect([...src].filter((c) => c === '{')).toHaveLength([...src].filter((c) => c === '}').length);
     }

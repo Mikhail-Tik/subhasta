@@ -39,10 +39,13 @@ float npNoise(vec3 p) {
   return mix(mix(mix(npHash(i), npHash(i + vec3(1., 0., 0.)), u.x), mix(npHash(i + vec3(0., 1., 0.)), npHash(i + vec3(1., 1., 0.)), u.x), u.y),
              mix(mix(npHash(i + vec3(0., 0., 1.)), npHash(i + vec3(1., 0., 1.)), u.x), mix(npHash(i + vec3(0., 1., 1.)), npHash(i + vec3(1.)), u.x), u.y), u.z);
 }
+/* 1 below the first bound, 0 above the second (a smoothstep with its bounds the wrong way round is undefined) */
+float npDown(float lo, float hi, float x) { return 1. - smoothstep(lo, hi, x); }
 float npBell(float x, float at, float w) { x = (x - at) / w; return exp(-x * x); }
 /* the back of a fold is round, the hollow between two is narrow */
 float npFold(float x) { float s = sin(x); return sqrt(s * s + .03); }
 bool npCloth(int k) { return k == ${P.coat} || k == ${P.collar} || k == ${P.cuffs} || k == ${P.lapels} || k == ${P.trousers} || k == ${P.cloth} || k == ${P.sash} || k == ${P.epaulettes}; }
+#ifndef NAP_GUN
 /* how far a point of the breast or the back is from the middle line of the nearer cross belt */
 float npBelt(vec3 q) {
   const vec2 s = vec2(${f(-CROSS.shoulder[0])}, ${f(CROSS.shoulder[1])}), e = vec2(${f(CROSS.hip[0])}, ${f(CROSS.hip[1])});
@@ -59,10 +62,10 @@ float npButton(vec3 q) {
 float npEdge(vec3 q) { float t = (${f(ROWS.y[0])} - q.y) / ${f(ROWS.y[0] - ROWS.y[1])}; return q.x - mix(${f(ROWS.x[0] + 0.017)}, ${f(ROWS.x[1] + 0.017)}, t); }
 /* the crease from the wing of the nose to the corner of the mouth, deeper on an older man; the mouth itself; a line under the eye */
 float npLines(vec3 q, float old) {
-  float x = abs(q.x), t = clamp((1.566 - q.y) / .036, 0., 1.), front = smoothstep(-.05, -.066, q.z);
-  float cheek = npBell(x, .0185 + .013 * t * (2. - t), .0026) * smoothstep(1.53, 1.543, q.y) * smoothstep(1.57, 1.558, q.y) * (.12 + .5 * old);
-  float mouth = npBell(q.y, 1.5317 + 1.6 * x * x, .0011) * smoothstep(.0265, .02, x);
-  float under = npBell(q.y, ${f(eye[1] - 0.0115)} + 6. * (x - ${f(eye[0])}) * (x - ${f(eye[0])}), .0013) * smoothstep(.016, .009, abs(x - ${f(eye[0])})) * (.25 + .6 * old);
+  float x = abs(q.x), t = clamp((1.566 - q.y) / .036, 0., 1.), front = npDown(-.066, -.05, q.z);
+  float cheek = npBell(x, .0185 + .013 * t * (2. - t), .0026) * smoothstep(1.53, 1.543, q.y) * npDown(1.558, 1.57, q.y) * (.12 + .5 * old);
+  float mouth = npBell(q.y, 1.5317 + 1.6 * x * x, .0011) * npDown(.02, .0265, x);
+  float under = npBell(q.y, ${f(eye[1] - 0.0115)} + 6. * (x - ${f(eye[0])}) * (x - ${f(eye[0])}), .0013) * npDown(.009, .016, abs(x - ${f(eye[0])})) * (.25 + .6 * old);
   return front * max(max(cheek, mouth), under);
 }
 float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
@@ -81,6 +84,9 @@ float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
     } else if (k == ${P.trousers}) {
       a = .14 + npBell(q.y, .48, .07) + .5 * npBell(q.y, .83, .06);
       h = .0046 * a * npFold(q.y * 50. + 1.9 * sin(q.x * 26. + q.y * 7. + g) + 2. * sin(q.z * 25. - q.y * 9. + g));
+    } else if (b == ${B.root} && k == ${P.coat}) {
+      /* the skirts of a kaftan hang: their folds run down and open towards the hem */
+      h = .0055 * npDown(.72, 1., q.y) * npFold(atan(q.z, q.x) * 9. + 1.2 * sin(q.y * 6. + g) + 1.1 * sin(atan(q.z, q.x) * 4. + g));
     } else if (b == ${B.tails}) h = .003 * npFold(q.x * 46. + 1.2 * sin(q.y * 7. + g));
     else if (b == ${B.torso} && k != ${P.cloth}) {
       /* the body: drawn in at the waist, pulled aslant from under the arms and from under the belts */
@@ -91,7 +97,7 @@ float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
     h *= .3 + 1.1 * smoothstep(.25, .7, npNoise(q * vec3(11., 15., 11.) + g));
     if (mark > ${f(COAT.belted + 0.5)} && mark < ${f(COAT.plain + 0.5)} && q.z < 0.) {
       float d = npButton(q);
-      h += .0016 * smoothstep(.0014, -.0004, npEdge(q)) * smoothstep(1.0, 1.02, q.y) + (d < 1. ? .0032 * sqrt(1. - d * d) : -.0007 * smoothstep(2.6, 1., d));
+      h += .0016 * npDown(-.0004, .0014, npEdge(q)) * smoothstep(1.0, 1.02, q.y) + (d < 1. ? .0032 * sqrt(1. - d * d) : -.0007 * npDown(1., 2.6, d));
     }
     if (fine > 0.) h += .00034 * fine * npNoise(q * vec3(210., 260., 210.) + g);
   } else if (k == ${P.belts}) {
@@ -101,12 +107,17 @@ float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
   } else if (k == ${P.headgear}) h = .00034 * fine * npNoise(q * 260. + g) + .0006 * npNoise(q * 28. + g);
   else if (k == ${P.boots}) h = .0014 * (.2 + npBell(q.y, .13, .05)) * npFold(q.y * 105. + 1.2 * sin(q.x * 40. + g) + 1.3 * sin(q.z * 30.)) * step(q.y, .45) + .0003 * npNoise(q * 90. + g);
   else if (k == ${P.pack}) h = .0006 * npNoise(q * vec3(300., 90., 300.) + g) + .0012 * npNoise(q * 24. + g);
-  else if (k == ${P.wood}) h = b == ${B.musket} ? .0003 * npNoise(q * vec3(420., 14., 420.)) : .0009 * npNoise(q * vec3(210., 210., 17.));
-  else if (b >= ${B.barrel} && b <= ${B.wheel}) h = .0003 * npNoise(q * 38.) + .0002 * fine * npNoise(q * 300.);
+  else if (k == ${P.wood}) h = .0003 * npNoise(q * vec3(420., 14., 420.));
   else if (k == ${P.cords}) h = .0009 * fine * abs(sin((q.x + q.y) * 520.));
   else if (k == ${P.hide}) h = .0011 * npNoise(vec3(q.x * 260., q.y * 40., q.z * 260.) + g);
   return h;
 }
+#else
+/* a gun: the grain of its oak, iron and bronze not quite even */
+float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
+  return k == ${P.wood} ? .0009 * npNoise(q * vec3(210., 210., 17.)) : .0003 * npNoise(q * 38.) + .0002 * fine * npNoise(q * 300.);
+}
+#endif
 `;
 
 /** In the fragment's main, after its colour `base` and its normal `n` are known: both are worked over. `brass` comes out as how much of the point is a button. */
@@ -118,29 +129,28 @@ export const napMain = (B: Record<'torso' | 'head' | 'barrel' | 'wheel', number>
     if (on > 0.) {
       int k = int(vPart + .5); float mark = floor(vNap.w / 100. + .01); int b = int(vNap.w - 100. * mark + .5);
       float px = max(length(qx), length(qy)), fine = 1. - smoothstep(.0012, .0026, px), fig = fract(vTone * 37.7);
-      float h = npHeight(q, b, k, mark, fig, fine);
-      vec2 dh = (vec2(npHeight(q + qx, b, k, mark, fig, fine), npHeight(q + qy, b, k, mark, fig, fine)) - h) * on * (1. - smoothstep(.007, .02, px));
+      /* the height here and a pixel to either side: in a loop, so that the function stands in the program once and not three times */
+      float hs[3];
+      for (int i = 0; i < 3; i++) hs[i] = npHeight(q + (i == 1 ? qx : i == 2 ? qy : vec3(0.)), b, k, mark, fig, fine);
+      float h = hs[0];
+      vec2 dh = (vec2(hs[1], hs[2]) - h) * on * (1. - smoothstep(.007, .02, px));
       vec3 r1 = cross(wy, n), r2 = cross(n, wx); float det = dot(wx, r1);
       if (abs(det) > 1e-12) n = normalize(abs(det) * n - sign(det) * (dh.x * r1 + dh.y * r2));
       float mottle = npNoise(q * 34. + fig * 9.) - .5;
+#ifndef NAP_GUN
       if (npCloth(k)) {
         /* the hollow between two folds gives less light back; the dust of the road on what is near the ground */
         base *= 1. + on * (.3 * min(0., h / .0036 - .3) * smoothstep(.0002, .0012, h + .0006) + .12 * mottle);
-        if (k == ${P.trousers}) base = mix(base, vec3(.42, .37, .29), on * .34 * smoothstep(.62, .3, q.y + .12 * mottle));
+        if (k == ${P.trousers}) base = mix(base, vec3(.42, .37, .29), on * .34 * npDown(.3, .62, q.y + .12 * mottle));
       }
       if (mark > ${f(COAT.belted - 0.5)} && mark < ${f(COAT.plain + 0.5)}) {
-        if (mark < ${f(COAT.lapped + 0.5)}) base *= 1. - on * .42 * smoothstep(${f(CROSS.half + 0.016)}, ${f(CROSS.half - 0.002)}, npBelt(q));
+        if (mark < ${f(COAT.lapped + 0.5)}) base *= 1. - on * .42 * npDown(${f(CROSS.half - 0.002)}, ${f(CROSS.half + 0.016)}, npBelt(q));
         if (mark > ${f(COAT.belted + 0.5)} && q.z < 0.) {
           float d = npButton(q), soft = max(px / ${f(ROWS.r)}, .06);
-          base *= 1. - on * (.5 * smoothstep(1.7, 1., d) + .4 * npBell(npEdge(q), .0012, .0016) * smoothstep(1., 1.02, q.y));
-          brass = on * smoothstep(1. + soft, 1. - soft, d);
+          base *= 1. - on * (.5 * npDown(1., 1.7, d) + .4 * npBell(npEdge(q), .0012, .0016) * smoothstep(1., 1.02, q.y));
+          brass = on * npDown(1. - soft, 1. + soft, d);
           base = mix(base, texelFetch(uPalette, ivec2(${P.metal}, int(vRow + .5)), 0).rgb * vTone, brass);
         }
-      }
-      if (b >= ${B.barrel} && b <= ${B.wheel}) {
-        /* the gun: oak darker along its grain, iron and bronze handled and weathered, the dust of the road on both */
-        float grain = k == ${P.wood} ? npNoise(q * vec3(90., 90., 8.)) - .5 : npNoise(q * 12.) - .5;
-        base = mix(base * (1. + on * (.42 * grain + .2 * mottle)), vec3(.42, .37, .29), on * (b == ${B.barrel} ? .08 : .3) * smoothstep(.5, .85, npNoise(q * 9. + 3.)));
       }
       if (k == ${P.belts}) base *= 1. + on * (.16 * mottle - .1 * smoothstep(.55, .8, npNoise(q * 95. + fig * 5.)) - .2 * npBell(b == ${B.torso} ? npBelt(q) : 1., ${f(CROSS.half - 0.005)}, .0011));
       if (k == ${P.skin}) {
@@ -149,12 +159,12 @@ export const napMain = (B: Record<'torso' | 'head' | 'barrel' | 'wheel', number>
         if (b == ${B.head}) {
           float old = fract(fig * 7.3), x = abs(q.x);
           base *= 1. - on * vec3(.34, .46, .46) * npLines(q, old);
-          base = mix(base, base * vec3(.93, .66, .62), on * .6 * smoothstep(.0085, .0045, abs(q.y - 1.5317)) * smoothstep(.026, .016, x) * smoothstep(-.06, -.07, q.z));
-          float jaw = smoothstep(1.556, 1.538, q.y - .35 * max(0., x - .035)) * smoothstep(1.47, 1.49, q.y) * smoothstep(.03, 0., q.z) * smoothstep(.7, 1.4, length(vec2(x / .026, (q.y - 1.5317) / .0095)));
+          base = mix(base, base * vec3(.93, .7, .66), on * .3 * npDown(.0045, .0085, abs(q.y - 1.5317)) * npDown(.016, .026, x) * npDown(-.07, -.06, q.z));
+          float jaw = npDown(1.538, 1.556, q.y - .35 * max(0., x - .035)) * smoothstep(1.47, 1.49, q.y) * npDown(0., .03, q.z) * smoothstep(.7, 1.4, length(vec2(x / .026, (q.y - 1.5317) / .0095)));
           base *= 1. - on * jaw * (.25 + .75 * fract(fig * 3.1)) * (.35 + mix(.5, npNoise(q * 1050.), fine)) * vec3(.3, .25, .2);
-          base *= 1. - on * .5 * smoothstep(1.3, .6, length(vec2(x - .0085, q.y - 1.5575) / vec2(.0042, .0026))) * smoothstep(-.09, -.1, q.z);
+          base *= 1. - on * .5 * npDown(.6, 1.3, length(vec2(x - .0085, q.y - 1.5575) / vec2(.0042, .0026))) * npDown(-.1, -.09, q.z);
           /* the socket: darkest under the lid */
-          base *= 1. - on * vec3(.3, .36, .36) * smoothstep(1.9, .9, length(vec2(x - ${f(eye[0])}, q.y - ${f(eye[1] + 0.002)}) / vec2(.0125, .0075))) * smoothstep(-.03, -.05, q.z);
+          base *= 1. - on * vec3(.3, .36, .36) * npDown(.9, 1.9, length(vec2(x - ${f(eye[0])}, q.y - ${f(eye[1] + 0.002)}) / vec2(.0125, .0075))) * npDown(-.05, -.03, q.z);
         }
       }
       if (k == ${P.boots} && b == ${B.head}) {
@@ -162,10 +172,15 @@ export const napMain = (B: Record<'torso' | 'head' | 'barrel' | 'wheel', number>
         vec2 e = vec2(abs(q.x) - ${f(eye[0])}, q.y - ${f(eye[1])});
         if (length(e / vec2(.014, .008)) < 1. && q.z > ${f(eye[2] - 0.012)}) {
           float r = length(e - vec2(-.0004, .0004)), aa = max(px, .0002); vec3 iris = fig < .45 ? vec3(.2, .13, .08) : fig < .75 ? vec3(.26, .32, .36) : vec3(.27, .29, .19);
-          vec3 c = mix(vec3(.74, .7, .66), iris, smoothstep(.0046 + aa, .0046 - aa, r)); c = mix(c, vec3(.03), smoothstep(.0021 + aa, .0021 - aa, r));
+          vec3 c = mix(vec3(.74, .7, .66), iris, npDown(.0046 - aa, .0046 + aa, r)); c = mix(c, vec3(.03), npDown(.0021 - aa, .0021 + aa, r));
           base = mix(base, c * (1. - .55 * smoothstep(.0005, .0045, e.y)), on);
         }
       }
+#else
+      /* the gun: oak darker along its grain, iron and bronze handled and weathered, the dust of the road on both */
+      float grain = k == ${P.wood} ? npNoise(q * vec3(90., 90., 8.)) - .5 : npNoise(q * 12.) - .5;
+      base = mix(base * (1. + on * (.42 * grain + .2 * mottle)), vec3(.42, .37, .29), on * (b == ${B.barrel} ? .08 : .3) * smoothstep(.5, .85, npNoise(q * 9. + 3.)));
+#endif
     }
   }
 `;

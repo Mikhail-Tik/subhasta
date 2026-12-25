@@ -1213,8 +1213,8 @@ export class Crowd {
       ...airUniforms(),
     };
     this.emptyAir = this.uniforms.uPool!.value;
-    const mat = (vs: string): THREE.ShaderMaterial => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: FIGURE_FS, uniforms: this.uniforms, side: THREE.DoubleSide });
-    this.materials = { foot: mat(FOOT_VS), horse: mat(HORSE_VS), gun: mat(GUN_VS),
+    const mat = (vs: string, defines: Record<string, string> = {}): THREE.ShaderMaterial => new THREE.ShaderMaterial({ defines, vertexShader: vs, fragmentShader: FIGURE_FS, uniforms: this.uniforms, side: THREE.DoubleSide });
+    this.materials = { foot: mat(FOOT_VS), horse: mat(HORSE_VS), gun: mat(GUN_VS, { NAP_GUN: '' }),
       sprite: new THREE.ShaderMaterial({ vertexShader: SPRITE_VS, fragmentShader: SPRITE_FS, uniforms: this.uniforms, side: THREE.DoubleSide, alphaToCoverage: true }) };
     this.fallenMaterial = mat(FALLEN_VS);
     this.spriteGeometry = new THREE.InstancedBufferGeometry();
