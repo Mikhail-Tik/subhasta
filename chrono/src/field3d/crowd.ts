@@ -646,7 +646,7 @@ void main() {
   bool off = slotKind(aSlot) > 2.5 && slotKind(aSlot) < 3.5;
   vec3 mt; float ma, mr = 0.0, twist = 0.0, gL = 0.0, gR = 0.0;
   if (mp < 0.5) { ma = 0.16 + (hash11(seed * 7.7) - 0.5) * 0.07; mt = vec3(-0.25, 0.8, -0.04); mr = -0.08 + (hash11(seed * 8.8) - 0.5) * 0.05; }
-  else if (mp < 1.5) { ma = -1.33; mt = vec3(0.13, 1.0, 0.2); twist = 0.4; gL = 0.72; gR = 0.39; if (melee) { mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); ma += 0.12 * thrust; mr = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust); } }
+  else if (mp < 1.5) { ma = -1.33; mt = vec3(0.13, 1.0, 0.2); twist = 0.4; gL = 0.72; gR = 0.39; if (melee) { mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); ma += 0.12 * thrust; mr = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust); /* who stands behind holds it up, over his comrades */ if (rank > 0.5) { ma += 0.5; mt.y += 0.06; } } }
   else if (mp < 2.5) { ma = -1.53; mt = vec3(0.115, 1.41, 0.0); twist = 0.62; gL = 0.66; gR = 0.39; }
   else if (mp < 3.5) { ma = -0.07; mt = vec3(0.0, 0.02, -0.26); gL = 1.02; }
   else if (mp < 4.5) { ma = 0.04 + (hash11(seed * 6.6) - 0.5) * 0.08; mt = vec3(0.275, 0.02, -0.06); gR = 0.92; }
