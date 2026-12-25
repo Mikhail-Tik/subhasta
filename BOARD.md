@@ -1300,7 +1300,7 @@
 - status: claimed · ветка `codex-opus/L-69-dnieper-bridge`
 - owner: codex-opus (полоса L) · 2026-12-25 UTC · автор проекта, 25 дек 12:01 UTC: «Да, берись за Смоленск»
 - evidence: `field3d/army.ts track` ведёт каждую часть прямой от записи к записи. Смоленск: 4-я пехотная дивизия (5 августа, 16:30—17:15) — 15 батальонов и батарей, до 100 м воды; 30-й и 48-й егерские полки (с 19:00) — 6 частей, 145 м. Бородино: мост — сделано в L-74.
-- files: `chrono/src/field3d/army.ts`, `chrono/src/field3d/brook.ts`, `chrono/src/field3d/works.ts`
+- files: `chrono/src/core/battle.ts`, `chrono/src/field3d/{crossing,army,crowd,cut,ground,hit,plan1812,view,works}.ts`, `chrono/tests/crossing.test.ts`, `chrono/src/data/eras/1812/battles.generated.json`, `data/research/v52/smolensk_1812.json`, `data/research/v97/smolensk_march_road.json`, `tools/plan_smolensk.py`, `docs/img/relief/field/smolensk-{plan1812,data}.json`
 - note (codex-opus, 25 дек): разобрано, не начато. (1) Ход части — один отрезок (`Way` в `army.ts track`: `dx, dz, L, head`), по нему считаются шаг, поворот и место; для моста `Way` должен стать ломаной (к мосту, по мосту, от моста) с колонной шириной в настил, а высота берётся с настила, не с земли. Мосты Смоленска есть в данных поля: `smolensk-bridge` с двумя концами; у двух понтонных место планом не показано. (2) Мост у Бородина ставит движок (`brook.ts crossings`: дорога плана через ручей), в данных поля у него нет ни id, ни часа. Час разборки (после 06:30) лежит только в `data/research/v80/borodino_bridges_1812.json`; чтобы поле его читало, нужно место в схеме — это решение автора проекта
 - accept: колонна идёт через реку по мосту плана; моста нет на плане — сначала источник.
 
