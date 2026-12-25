@@ -248,6 +248,20 @@
 .cg-g-thing.cg-g-on circle:not(.cg-g-thing-hit):not(.cg-g-thing-dot){stroke-width:2.6}
 .cg-g-marks text.cg-g-thing-name{font:600 10.5px/1 var(--mono);font-style:normal;letter-spacing:.04em;fill:#3a2c08}
 .cg-g-handling .cg-g-marks{opacity:.18;transition:opacity .25s}
+/* F-37: the round of a spyglass — a sharp lens in a dark tube (as in the 1:1 scenes), what it is laid on under it */
+.cg-g-glass{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(min(40vh,36vw) - 2px),rgba(212,175,55,.28) calc(min(40vh,36vw) - 1px),
+    rgba(7,9,13,.86) calc(min(40vh,36vw) + 1px),rgba(7,9,13,.94) 100%)}
+.cg-g-glass[hidden]{display:none}
+.cg-g-glass-note{position:absolute;left:50%;top:calc(50% - min(40vh,36vw) - 14px);translate:-50% -100%;margin:0;max-width:min(64ch,86vw);text-align:center;
+  font:500 max(.86rem,13px)/1.4 var(--serif);color:var(--parch);opacity:.86;text-wrap:balance}
+.cg-g-glass-row{position:absolute;left:50%;top:calc(50% + min(40vh,36vw) + 14px);translate:-50% 0;display:flex;align-items:center;gap:16px;max-width:92vw}
+.cg-g-glass-label{margin:0;font:500 max(.74rem,12px)/1.3 var(--mono);letter-spacing:.06em;color:var(--parch);opacity:.86}
+.cg-g-glass-lower{pointer-events:auto;flex:none;padding:7px 16px;border:1px solid rgba(255,255,255,.14);background:rgba(7,9,13,.55);color:var(--parch);
+  font:500 13px/1.2 var(--sans);cursor:pointer}
+.cg-g-glass-lower:hover,.cg-g-glass-lower:focus-visible{border-color:var(--gold)}
+.cg-g-glassing .cg-g-marks,.cg-g-glassing .cg-g-tale{opacity:0;transition:opacity .25s}
+@media (max-width:640px){.cg-g-glass-row{flex-direction:column;gap:8px}.cg-g-glass-label{text-align:center}}
 .cg-g-things{display:flex;flex-wrap:wrap;gap:.35rem}
 .cg-g-things button{appearance:none;-webkit-appearance:none;background:rgba(7,9,13,.5);color:var(--parchment);border:1px solid var(--hair);border-radius:1px;padding:.32rem .55rem;
   font:500 max(.72rem,11px)/1.25 var(--sans);cursor:pointer;text-align:left}

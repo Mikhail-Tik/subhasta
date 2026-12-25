@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { attachment, keeperKind, keptAt, lookAtWorn, lookDown, standBefore, standBy, takenOf, thingAt, thingCode, thingFrom } from '../src/field3d/things';
+import { attachment, GLASS_FIELD, glassLine, glassOf, keeperKind, keptAt, laidOn, lookAtWorn, lookDown, standBefore, standBy, takenOf, thingAt, thingCode, thingFrom } from '../src/field3d/things';
 import { TAKEN } from '../src/field3d/crowd';
 import { frontMen } from '../src/field3d/army';
 import { slotOf } from '../src/field3d/drill';
@@ -75,7 +75,8 @@ describe('the field view and its things', () => {
     expect(view).toMatch(/this\.walker\?\.freeze\(busy\)/);
   });
   it('a drag, a pinch and the wheel are the hand\'s while a thing is up; a touch is not a step', () => {
-    expect(view).toMatch(/if \(this\.things\?\.holding\) \{[\s\S]{0,420}this\.things\.turn\(e\.clientX - was\.x, e\.clientY - was\.y\)/);
+    /* …unless the thing is a glass at the eye (F-37): then the drag turns the eye */
+    expect(view).toMatch(/if \(this\.things\?\.holding && !this\.glass\) \{[\s\S]{0,420}this\.things\.turn\(e\.clientX - was\.x, e\.clientY - was\.y\)/);
     expect(view).toMatch(/if \(this\.things\?\.holding\) \{ this\.things\.zoom\(e\.deltaY > 0 \? 1\.08 : 0\.926\); return; \}/);
     expect(view).toMatch(/if \(this\.things\?\.holding\) return;\n\s+if \(this\.bat\.placing\)/);
   });
@@ -261,5 +262,77 @@ describe('the man one can walk up to: of the front rank, by the thing\'s place, 
     for (const n of men) { expect(n).toBeGreaterThanOrEqual(2); expect(n).toBeLessThan(22); expect(slotOf('column', n, 0.5, 417, g as never).rank).toBe(0); expect(slotOf('column', n, 0.5, 417, g as never).z).toBeLessThan(0.2); }
     expect(frontMen('column', 417, g, 99)).toEqual([21, 2]);
     for (const form of ['open', 'march', 'team', 'crew', 'escort'] as const) expect(frontMen(form, 60, g, 3), form).toEqual([0]);
+  });
+});
+
+describe('a glass to look through: the spyglass on the field (F-37)', () => {
+  const things = (era1812 as unknown as SynchronyCartridge).fieldThings ?? [];
+  it('a spyglass narrows the eye\'s forty-five degrees to four and a half; nothing else is a glass', () => {
+    expect(GLASS_FIELD['pokl-spyglass']).toBe(4.5);
+    expect(glassOf({ shape: 'pokl-spyglass' })).toBe(4.5);
+    for (const shape of ['field-musket', 'fili-kiver', 'field-shot-12']) expect(glassOf({ shape }), shape).toBeNull();
+    /* about ten times nearer than the eye's own lens on the field */
+    expect(Math.tan((45 * Math.PI) / 360) / Math.tan((4.5 * Math.PI) / 360)).toBeGreaterThan(10); expect(Math.tan((45 * Math.PI) / 360) / Math.tan((4.5 * Math.PI) / 360)).toBeLessThan(11);
+  });
+
+  it('Borodino has two, each on a command post, each with its page; one looks through them from the hand', () => {
+    const glasses = things.filter((x) => glassOf(x) !== null);
+    expect(glasses.map((x) => x.id).sort()).toEqual(['borodino-spyglass-gorki', 'borodino-spyglass-shevardino']);
+    for (const x of glasses) {
+      expect(x.action?.label).toBe('Посмотреть в трубу'); expect(x.action?.undo).toBe('Опустить трубу');
+      expect(x.provenance[0]!.certainty).toBe('V'); expect(x.provenance[0]!.sourceId).toBe('l-n-tolstoi-c728b8');
+      expect(x.caption).toMatch(/Толстой/); expect(x.detail).toMatch(/литературный отклик/); expect(x.detail).toMatch(/допущение редакции/);
+      /* in the novel it is in a named man\'s hands: the card says so, and why it lies here */
+      expect(x.kept?.how).toBe('ground'); expect(x.kept?.basis).toMatch(/в руках (Кутузова|Наполеона)/);
+    }
+    expect(glasses.find((x) => x.id.endsWith('gorki'))!.provenance[0]!.citationDetail).toMatch(/с\. 227/);
+    expect(glasses.find((x) => x.id.endsWith('shevardino'))!.provenance[0]!.citationDetail).toMatch(/с\. 239/);
+  });
+
+  it('what the glass is laid on: the mark nearest to the line of sight within its round, the nearer of two on one line', () => {
+    const eye = { x: 0, z: 0 };
+    const marks = [{ name: 'Флеши', x: 0, z: -1000 }, { name: 'Семёновское', x: 400, z: -1000 }, { name: 'Батарея', x: 0, z: -2000 }, { name: 'Позади', x: 0, z: 800 }];
+    /* looking north: the flèches, a kilometre off — not the battery beyond them on the same line, not what is behind the eye */
+    expect(laidOn(eye, 0, marks, 3.6)).toMatchObject({ name: 'Флеши', x: 0, z: -1000 }); expect(laidOn(eye, 0, marks, 3.6)!.metres).toBeCloseTo(1000, 6);
+    /* turned to Semyonovskoye (atan(400/1000) ≈ 21,8° east of north) */
+    expect(laidOn(eye, 21.8, marks, 3.6)!.name).toBe('Семёновское');
+    /* between the two: open land in a narrow glass */
+    expect(laidOn(eye, 10, marks, 3.6)).toBeNull();
+    /* a battalion is met as far as its front reaches: 90 m of front a kilometre off is 2,6° to each side of its middle */
+    expect(laidOn(eye, 4, [{ name: 'Батальон', x: 0, z: -1000, wide: 90 }], 3.6)!.name).toBe('Батальон');
+    expect(laidOn(eye, 4, [{ name: 'Батальон', x: 0, z: -1000 }], 3.6)).toBeNull();
+    /* what the land hides is not what the glass shows: the next one is taken */
+    expect(laidOn(eye, 0, marks, 3.6, (m) => m.name !== 'Флеши')!.name).toBe('Батарея');
+    /* nothing nearer than twenty metres: that is under one\'s feet */
+    expect(laidOn(eye, 0, [{ name: 'Рядом', x: 0, z: -10 }], 3.6)).toBeNull();
+  });
+
+  it('the line under the round: what, how far, on what bearing', () => {
+    expect(glassLine({ name: 'Шевардинский редут', metres: 2140 }, 248.4)).toBe('Шевардинский редут · 2,1 км · пеленг 248°');
+    expect(glassLine({ name: 'Багратионовы флеши: редан', metres: 764 }, 55.2)).toBe('Багратионовы флеши: редан · 760 м · пеленг 55°');
+    expect(glassLine({ name: 'Бородино', metres: 997 }, -10)).toBe('Бородино · 1,0 км · пеленг 350°');
+    expect(glassLine(null, 359.7)).toBe('пеленг 0°');
+  });
+
+  it('the engines: the hand raises it to the eye, the eye\'s own spring narrows the lens, the turn is the eye\'s, the wheel leaves it be', () => {
+    const hand = src('field3d/shared/hand.ts'), things2 = src('field3d/things.ts'), view = src('field3d/view.ts'), css = src('field3d/view.css');
+    expect(hand).toMatch(/aside\(on: boolean\): void \{ atEye = on; \}/);
+    expect(hand).toMatch(/\(veil\.material as THREE\.MeshBasicMaterial\)\.opacity = 0\.6 \* k \* \(1 - e\);\s+if \(e > 0\.6\) m\.visible = false;/);
+    expect(things2).toMatch(/get looking\(\): string \{[\s\S]{0,160}p\.state === 1 && glassOf\(p\.thing\) !== null \? id : '';/);
+    expect(things2).toMatch(/this\.hand\.aside\(!!this\.looking\);/);
+    /* raised and lowered by the state of the thing alone, so a view put back from an address raises it too */
+    expect(view).toMatch(/const looking = things\.looking;\s+if \(looking !== this\.glass\) this\.setGlass\(looking\);/);
+    /* no jump of the camera: the shared eye\'s spring takes the lens there and back (CLAUDE.md, section 3) */
+    expect(view).toMatch(/w\.peer\(ahead, field\);/); expect(view).toMatch(/w\.peer\(null, this\.glassWas\); w\.freeze\(this\.handHolds\);/);
+    expect(view).not.toMatch(/setGlass[\s\S]{0,1600}camera\.fov = /);
+    expect(view).toMatch(/if \(this\.glass\) return;\s+\/\* a thing in the hand: the wheel brings it nearer or farther \*\//);
+    expect(view).toMatch(/if \(e\.code === 'KeyE' \|\| k === 'escape'\) \{ this\.lowerGlass\(\); e\.stopPropagation\(\); e\.preventDefault\(\); return; \}/);
+    /* asked for where it lies, it is drawn out and taken up first */
+    expect(view).toMatch(/if \(glassOf\(t\) !== null && !p\.state && this\.things!\.holding !== t\.id\) \{ this\.things!\.use\(t\.id\); if \(!this\.handAsk\) this\.toHand\(\); return; \}/);
+    /* laid first on troops in sight toward the middle of the field; the line under the round names only what is in sight */
+    expect(view).toMatch(/laidOn\(eye, toCentre, this\.glassMarks\(true\), 40, this\.inSight\)/);
+    expect(view).toMatch(/glassLine\(laidOn\(this\.camera\.position, bearing, this\.glassMarks\(false\), \(glassOf\(p\.thing\) \?\? 4\.5\) \* 0\.8, this\.inSight\), bearing\)/);
+    expect(css).toMatch(/\.cg-g-glass\{position:absolute;inset:0;pointer-events:none/);
+    expect(css).toMatch(/\.cg-g-glassing \.cg-g-marks,\.cg-g-glassing \.cg-g-tale\{opacity:0/);
   });
 });

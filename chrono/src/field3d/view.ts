@@ -60,7 +60,7 @@ import { evidenceRu, Persons } from './persons';
 import { Vignettes } from './vignettes';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
-import { FieldThings, lookAtWorn, lookDown, standBefore, standBy, type Placed, type ThingState } from './things';
+import { FieldThings, glassLine, glassOf, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
 import { settle, type Village } from './village';
 import { buildRoads, buildWorks, castleCut, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
@@ -186,6 +186,13 @@ export class FieldView {
   /** H-38: people of the 1:1 scenes among the ranks, where the data have them; their own seconds, which never run faster than life */
   private vignettes: Vignettes | null = null; private told = 0;
   private thingOn = '';
+  /* F-37: a glass raised to the eye — its thing, the lens the eye had before, the round with its line and its button */
+  private glass = '';
+  private glassWas = 45;
+  private glassTold = 0;
+  private readonly glassBox = document.createElement('div');
+  private readonly glassLabel = document.createElement('p');
+  private readonly glassNote = document.createElement('p');
   private handAsk = '';
   private handHolds = false;
   /** a thing's state asked for before the things were laid on the land (a lesson's stop at the ground's first frame) */
@@ -335,6 +342,16 @@ export class FieldView {
     this.buildCard();
     this.pickCard.className = 'cg-g-pick'; this.pickCard.hidden = true;
     this.inspectBox.className = 'cg-g-inspect'; this.inspectBox.hidden = true; this.layer.append(this.inspectBox);
+    /* the round of a glass (F-37): under it, what it is laid on and the way to lower it */
+    {
+      const row = document.createElement('div'), lower = document.createElement('button');
+      this.glassBox.className = 'cg-g-glass'; this.glassBox.hidden = true;
+      this.glassNote.className = 'cg-g-glass-note'; this.glassLabel.className = 'cg-g-glass-label'; row.className = 'cg-g-glass-row';
+      this.glassLabel.setAttribute('aria-live', 'polite');
+      lower.type = 'button'; lower.className = 'cg-g-glass-lower'; lower.textContent = 'Опустить трубу'; lower.setAttribute('aria-label', 'Опустить подзорную трубу');
+      lower.addEventListener('click', () => this.lowerGlass());
+      row.append(this.glassLabel, lower); this.glassBox.append(this.glassNote, row); this.layer.append(this.glassBox);
+    }
     /* the relief's notice and disclaimer, as its licence asks them, stand in full in «О проекте и источниках» (ui/about.ts): the
        picture carries only the story (решение автора проекта 8 декабря 2026 г.) */
     const loading = document.createElement('p');
@@ -2407,10 +2424,77 @@ export class FieldView {
     }
     /* the eye was taken elsewhere (a view from above, the film) with a thing up: it goes back to its place */
     if (busy && things.holding && (!this.walkerOn || this.rig.mode !== 'walk')) this.putThing();
+    /* F-37: a glass put to the eye, or lowered */
+    const looking = things.looking;
+    if (looking !== this.glass) this.setGlass(looking);
+    if (this.glass && (this.glassTold -= dt) <= 0) { this.glassTold = 0.2; this.tellGlass(); }
+  }
+  /** The glass is raised (its thing's id) or lowered (''): the lens narrows on the eye's own spring and comes back as gently; the
+   *  eye turns freely — a drag is slower by as much as the glass brings nearer; the card gives way to the round. */
+  private setGlass(id: string): void {
+    const was = this.glass, w = this.walker;
+    this.glass = id;
+    this.layer.classList.toggle('cg-g-glassing', !!id);
+    this.glassBox.hidden = !id;
+    if (id) {
+      const p = this.things!.byId(id)!, field = glassOf(p.thing) ?? 4.5;
+      if (w) {
+        if (!was) this.glassWas = w.lens;
+        /* the eye had come to the thing looking down at it: the glass is laid on the troops that stand toward the middle of the
+           field — the battalion nearest to that line — or on the middle itself; from the middle, straight ahead */
+        const g = this.ground!, c = g.toLocal(this.o.battle.centre.lat, this.o.battle.centre.lng), eye = this.camera.position;
+        const toCentre = (Math.atan2(c.x - eye.x, -(c.z - eye.z)) * 180) / Math.PI;
+        const first = Math.hypot(c.x - eye.x, c.z - eye.z) > 300 ? laidOn(eye, toCentre, this.glassMarks(true), 40, this.inSight) : null;
+        const ahead = first ? new THREE.Vector3(first.x, g.heightAt(first.x, first.z) + 1.3, first.z)
+          : Math.hypot(c.x - eye.x, c.z - eye.z) > 300 ? new THREE.Vector3(c.x, g.heightAt(c.x, c.z) + 2, c.z)
+            : this.camera.getWorldDirection(new THREE.Vector3()).setY(0).normalize().multiplyScalar(3000).add(eye);
+        w.peer(ahead, field);
+      }
+      this.glassNote.textContent = tie(p.thing.action?.text ?? '');
+      this.inspectBox.hidden = true;
+      this.glassTold = 0;
+      return;
+    }
+    if (w) { w.peer(null, this.glassWas); w.freeze(this.handHolds); }
+    /* put down while still drawn out: it is closed as it is laid by */
+    const p = this.things?.byId(was);
+    if (p && p.state === 1 && this.things!.holding !== was && glassOf(p.thing) !== null) this.things!.use(was);
+    this.drawThing();
+  }
+  private lowerGlass(): void {
+    const p = this.things?.byId(this.glass);
+    if (p && p.state === 1) this.things!.use(p.thing.id);
+  }
+  /** what the glass is laid on, said under its round: the nearest work, village or battalion on the line of sight, how far, on
+   *  what bearing (the battalions where the army has them at this second) */
+  private tellGlass(): void {
+    const g = this.ground, p = this.things?.byId(this.glass);
+    if (!g || !p) return;
+    const d = this.camera.getWorldDirection(new THREE.Vector3()), bearing = (Math.atan2(d.x, -d.z) * 180) / Math.PI;
+    const line = glassLine(laidOn(this.camera.position, bearing, this.glassMarks(false), (glassOf(p.thing) ?? 4.5) * 0.8, this.inSight), bearing);
+    if (this.glassLabel.textContent !== line) this.glassLabel.textContent = line;
+  }
+  /** is a mark in sight of the eye — no rise of the land between the eye and a man's height over it */
+  private readonly inSight = (m: GlassMark): boolean => {
+    const g = this.ground!, eye = this.camera.position, to = this.sightLine.set(m.x, g.heightAt(m.x, m.z) + 1.5, m.z).sub(eye), d = to.length();
+    const hit = g.pick(eye, to.normalize(), d);
+    return !hit || hit.distanceTo(eye) > d - 30;
+  };
+  /** what a glass may be laid on: the battalions, squadrons and batteries where the army has them at this second, and (unless
+   *  only troops are asked for) the works and villages of the ground */
+  private glassMarks(troops: boolean): GlassMark[] {
+    const g = this.ground!, marks: GlassMark[] = [];
+    if (!troops) for (const f of this.o.battle.features) { if (!f.point) continue; const q = g.toLocal(f.point.lat, f.point.lng); marks.push({ name: f.name, x: q.x, z: q.z, wide: 40 }); }
+    if (this.army && this.crowd) for (const a of this.army.units) for (const part of a.parts) {
+      if (part.kind !== 'foot' && part.kind !== 'horse' && part.kind !== 'gun') continue;
+      const o = this.crowd.pose(part.row);
+      if (o && o.alive > 0) marks.push({ name: a.u.name, x: o.x, z: o.z, wide: part.front });
+    }
+    return marks;
   }
   private drawThing(): void {
     const p = this.things?.byId(this.thingOn), box = this.inspectBox;
-    if (!p) return;
+    if (!p || this.glass) return;
     const t = p.thing, up = this.things!.holding === t.id || this.handAsk === t.id, coarse = matchMedia('(pointer: coarse)').matches;
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
     box.hidden = false; box.dataset.kind = 'thing';
@@ -2429,7 +2513,11 @@ export class FieldView {
     if (t.action) {
       const use = el('button', '', p.state ? t.action.undo : t.action.label);
       use.type = 'button'; use.setAttribute('aria-pressed', String(!!p.state));
-      use.addEventListener('click', () => { this.things!.use(t.id); this.drawThing(); });
+      use.addEventListener('click', () => {
+        /* a glass is looked through from the hand: asked for where it lies, it is drawn out and taken up first */
+        if (glassOf(t) !== null && !p.state && this.things!.holding !== t.id) { this.things!.use(t.id); if (!this.handAsk) this.toHand(); return; }
+        this.things!.use(t.id); this.drawThing();
+      });
       acts.append(use);
       if (p.state) nodes.push(el('p', 'cg-g-thing-done', tie(t.action.text)));
     }
@@ -2476,7 +2564,11 @@ export class FieldView {
     }
     /* a thing's card is open (F-4): E takes it up and puts it back, Esc puts it back and then closes the card; with it in the
        hand the walker's keys wait */
-    if (!typing && this.thingOn) {
+    if (!typing && this.glass) {
+      /* a glass at the eye: E and Esc lower it; the arrows turn it; the steps wait */
+      if (e.code === 'KeyE' || k === 'escape') { this.lowerGlass(); e.stopPropagation(); e.preventDefault(); return; }
+      if (EYE_CODES.includes(e.code) && e.code !== 'ArrowLeft' && e.code !== 'ArrowRight') { e.stopPropagation(); e.preventDefault(); return; }
+    } else if (!typing && this.thingOn) {
       if (e.code === 'KeyE') { this.toHand(); e.stopPropagation(); e.preventDefault(); return; }
       /* Esc puts the thing back and closes its card (the page's dock closes an engine's card by its own ×: ui/dock.ts) */
       if (k === 'escape') { this.closeThing(); e.stopPropagation(); e.preventDefault(); return; }
@@ -2522,13 +2614,13 @@ export class FieldView {
       this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey || !!this.tactics, moved: 0 };
       this.thingGo = '';                        /* the viewer's own hand on the picture: the eye is not sent to a thing again */
       this.hop = null;
-      if (this.walkerOn && !this.things?.holding) this.tell('pad:pointerdown', e);
+      if (this.walkerOn && (!this.things?.holding || this.glass)) this.tell('pad:pointerdown', e);
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag;
       if (!d || !this.pointers.has(e.pointerId)) return;
       const was = this.pointers.get(e.pointerId)!;
-      if (this.things?.holding) {
+      if (this.things?.holding && !this.glass) {
         /* a thing in the hand: a drag turns it; two fingers apart or together bring it nearer or farther (shared/hand.ts) */
         if (this.pointers.size === 2) {
           const other = [...this.pointers.entries()].find(([id]) => id !== e.pointerId)![1];
@@ -2624,6 +2716,8 @@ export class FieldView {
       e.stopPropagation();                       /* the film's scroll does not see a wheel over the ground */
       if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-inspect,.cg-person-card')) return;
       e.preventDefault();
+      /* a glass at the eye has one power: the wheel leaves it be */
+      if (this.glass) return;
       /* a thing in the hand: the wheel brings it nearer or farther */
       if (this.things?.holding) { this.things.zoom(e.deltaY > 0 ? 1.08 : 0.926); return; }
       /* the walker's wheel, as in a 1:1 scene: the lens on foot, the height in a flight */

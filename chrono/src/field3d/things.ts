@@ -36,6 +36,42 @@ export interface Placed {
   away: boolean;
 }
 
+/** The things one looks through (F-37; the author's word of 24 Dec 2026: «брать подзорную трубу и видеть вдаль») and the field of
+ *  each, degrees from top to bottom of the picture: a field spyglass of the time narrows the eye's 45° to 4,5° — about ten times
+ *  nearer. The power is ours (a reconstruction: no record of the glass gives it), the same as the glass of the 1:1 scenes. */
+export const GLASS_FIELD: Readonly<Record<string, number>> = { 'pokl-spyglass': 4.5 };
+/** The field of the glass a thing is, degrees; null — it is not one. */
+export const glassOf = (thing: Pick<FieldThing, 'shape'>): number | null => GLASS_FIELD[thing.shape] ?? null;
+
+/** A mark the glass may be laid on: a battalion where it stands now, a work, a village — and how wide it is, metres. */
+export interface GlassMark { name: string; x: number; z: number; wide?: number }
+/** What a glass is laid on: of the marks, the one nearest to the axis of the view within the round of the glass (`field` degrees
+ *  across; a wide mark is met as far as it reaches), the nearer of two on one line; its distance in metres. `bearing`: degrees
+ *  clockwise from north (x east, z south). `seen` leaves out a mark the land hides (a battalion behind a crest is not what the
+ *  glass shows). Null — open land. */
+export function laidOn(eye: { x: number; z: number }, bearing: number, marks: readonly GlassMark[], field: number, seen?: (m: GlassMark) => boolean): { name: string; metres: number; x: number; z: number } | null {
+  const b = (bearing * Math.PI) / 180, fx = Math.sin(b), fz = -Math.cos(b);
+  let best: { name: string; metres: number; off: number; x: number; z: number } | null = null;
+  for (const m of marks) {
+    const dx = m.x - eye.x, dz = m.z - eye.z, along = dx * fx + dz * fz;
+    if (along < 20) continue;
+    const across = Math.abs(dx * fz - dz * fx), d = Math.hypot(dx, dz);
+    const off = Math.max(0, Math.atan2(across, along) - Math.atan2((m.wide ?? 0) / 2, d));
+    if (off > ((field / 2) * Math.PI) / 180) continue;
+    if (best && !(off < best.off - 0.004 || (Math.abs(off - best.off) <= 0.004 && d < best.metres))) continue;
+    if (seen && !seen(m)) continue;
+    if (!best || off < best.off - 0.004 || (Math.abs(off - best.off) <= 0.004 && d < best.metres)) best = { name: m.name, metres: d, off, x: m.x, z: m.z };
+  }
+  return best && { name: best.name, metres: best.metres, x: best.x, z: best.z };
+}
+/** The line under the round of the glass: what it is laid on, how far, on what bearing — «Шевардинский редут · 2,1 км · пеленг 248°». */
+export function glassLine(hit: { name: string; metres: number } | null, bearing: number): string {
+  const b = `пеленг ${Math.round(((bearing % 360) + 360) % 360) % 360}°`;
+  if (!hit) return b;
+  const far = hit.metres < 995 ? `${Math.round(hit.metres / 10) * 10} м` : `${(Math.round(hit.metres / 100) / 10).toFixed(1).replace('.', ',')} км`;
+  return `${hit.name} · ${far} · ${b}`;
+}
+
 /** The man who keeps a thing, as the ground's army gives him (field3d/army.ts `keeper`); `row` and `man` — the crowd's own name
  *  for him. */
 export interface Keeper { x: number; y: number; z: number; yaw: number; mounted: boolean; row?: number; man?: number }
@@ -233,6 +269,11 @@ export class FieldThings {
     return i < 0 ? null : this.list[i]!;
   }
   /** the id of the thing in the hand ('' when none is up) */
+  /** the glass raised to the eye: a thing one looks through, in the hand and put to its use; '' — none */
+  get looking(): string {
+    const id = this.holding, p = id ? this.byId(id) : undefined;
+    return p && p.state === 1 && glassOf(p.thing) !== null ? id : '';
+  }
   get holding(): string { return this.hand.holding ? this.hand.held?.name ?? '' : ''; }
   /** a thing is up, or on its way back to its place */
   get busy(): boolean { return this.hand.held !== null; }
@@ -284,6 +325,8 @@ export class FieldThings {
       p.mesh.visible = p.mesh === held || (!p.worn && Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z) < SEEN);
     }
     /* the thing in the hand was on a man: he is drawn without it till it is back on him (one hand, one thing, one man) */
+    /* a glass put to its use is at the eye: out of the picture, the world behind it undimmed */
+    this.hand.aside(!!this.looking);
     const mine = held ? this.list.find((p) => p.mesh === held) : undefined, what = mine?.worn && mine.on ? takenOf(mine.thing) : null;
     const from = what ? { row: mine!.on!.row, man: mine!.on!.man, what } : null, key = from ? `${from.row}:${from.man}:${from.what}` : '';
     if (key !== this.takenKey) { this.takenKey = key; this.o.taken?.(from); }

@@ -99,6 +99,9 @@ export function createHand(o: HandOptions) {
   const tmp = new THREE.Vector3(), fwd = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(), wq = new THREE.Quaternion(), dq = new THREE.Quaternion();
   const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0);
   const material = handMaterial();
+  /* raised to the eye (aside): 0 before the eye, 1 at it */
+  let atEye = false;
+  const eyed = { k: 0, v: 0 };
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x07090d, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false }));
   veil.name = 'Вуаль руки'; veil.renderOrder = 20; veil.visible = false; veil.frustumCulled = false;
   scene.add(veil);
@@ -111,7 +114,7 @@ export function createHand(o: HandOptions) {
     m.position.copy(home); m.quaternion.copy(homeQ);
     if (ground) m.material = ground;
     m.renderOrder = 0; m.onBeforeRender = () => undefined; m.frustumCulled = true;
-    held = null; ground = null; want = 0; spring.k = 0; spring.v = 0; veil.visible = false;
+    held = null; ground = null; want = 0; spring.k = 0; spring.v = 0; veil.visible = false; atEye = false; eyed.k = 0; eyed.v = 0;
     (veil.material as THREE.MeshBasicMaterial).opacity = 0;
   }
 
@@ -137,6 +140,9 @@ export function createHand(o: HandOptions) {
       want = 1; veil.visible = true;
     },
     put(): void { if (held) want = 0; },
+    /** the thing is raised to the eye (a glass looked through, F-37): it leaves the picture and the veil lifts, yet it stays in
+     *  the hand; lowered, it stands before the eye again */
+    aside(on: boolean): void { atEye = on; },
     /** the place the thing goes back to has moved (the man who keeps it has walked on): it returns to where he is now */
     rehome(position: THREE.Vector3): void { if (held) home.copy(position); },
     /** back in its place at once (the place closes, another thing is taken up) */
@@ -155,6 +161,8 @@ export function createHand(o: HandOptions) {
       springTo(spring, want, dt);
       if (want === 0 && spring.k < 0.004 && Math.abs(spring.v) < 0.05) { home_(); return false; }
       const k = Math.min(1, Math.max(0, spring.k)), m = held.mesh;
+      springTo(eyed, atEye && want === 1 ? 1 : 0, dt, 14);
+      const e = Math.min(1, Math.max(0, eyed.k));
       /* the turn runs on after the finger lets go, and dies away */
       if (spin.lengthSq() > 1e-6) {
         q.premultiply(dq.setFromAxisAngle(AY, spin.y * dt)).premultiply(dq.setFromAxisAngle(AX, spin.x * dt)).normalize();
@@ -165,7 +173,8 @@ export function createHand(o: HandOptions) {
       /* the card takes a part of the picture: the thing is held before the rest, and fitted to the rest */
       const f = o.frame?.() ?? FULL, fw = Math.min(1, Math.max(0.3, f.w)), fh = Math.min(1, Math.max(0.3, f.h));
       const t = Math.tan((camera.fov * Math.PI) / 360);
-      const d = handDistance(held.size, (Math.atan(t * fh) * 360) / Math.PI, (camera.aspect * fw) / fh, held.long) * zoomK;
+      /* raised to the eye it comes up close and is gone from the picture */
+      const d = handDistance(held.size, (Math.atan(t * fh) * 360) / Math.PI, (camera.aspect * fw) / fh, held.long) * zoomK * (1 - 0.7 * e);
       wq.copy(camera.quaternion).multiply(q);
       /* the middle of the thing's bounds stands before the eye, a little under the middle of the free picture */
       tmp.copy(camera.position).addScaledVector(fwd, d).addScaledVector(right, f.x * d * t * camera.aspect).addScaledVector(up, (f.y - 0.04 * fh) * d * t);
@@ -182,7 +191,8 @@ export function createHand(o: HandOptions) {
       veil.position.copy(camera.position).addScaledVector(fwd, far);
       veil.quaternion.copy(camera.quaternion);
       veil.scale.set(far * t * camera.aspect * 2.6, far * t * 2.6, 1);
-      (veil.material as THREE.MeshBasicMaterial).opacity = 0.6 * k;
+      (veil.material as THREE.MeshBasicMaterial).opacity = 0.6 * k * (1 - e);
+      if (e > 0.6) m.visible = false;
       return true;
     },
     dispose(): void {
