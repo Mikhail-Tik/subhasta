@@ -223,8 +223,8 @@ describe('in the field view', () => {
   });
 
   it('a shot: the ball by the reckoning, smoke at the muzzle and the pan, earth where it struck, the recoil, then the piece comes down', () => {
-    expect(view).toMatch(/const fl = flight\(arm, from, strayed\(fwd, right, up, stray\(id, r\.n\)\), \(x, z\) => g\.heightAt\(x, z\)\);/);
-    expect(view).toMatch(/this\.gunSaid = shotLine\(fl, from, lineMeets\(from, fwd, \(x, z\) => g\.heightAt\(x, z\)\)\);/);
+    expect(view).toMatch(/const dir = strayed\(fwd, right, up, stray\(id, r\.n\)\), hit: \{ met: Met \| null \} = \{ met: null \};/);
+    expect(view).toMatch(/if \(!hit\.met\) this\.gunSaid = shotLine\(fl, from, lineMeets\(from, fwd, ground\)\);/);
     expect(view).toMatch(/this\.smoke!\.update\(this\.sec, this\.ownSmoke\.length \? smokeNow\.concat\(this\.ownSmoke\) : smokeNow\);/);
     expect(view).toMatch(/if \(fl\.struck\) this\.ownSmoke\.push\(\{ t: this\.sec \+ fl\.seconds \* Math\.min\(1, this\.rate\)/);
     /* the cloud at the muzzle is the army's own cloud of one musket shot (field3d/army.ts), born at the muzzle's height */
@@ -236,13 +236,13 @@ describe('in the field view', () => {
     /* the flash is not shown to one who asked for less motion; the sound is lane V's: the layer only says that a shot was fired */
     expect(view).toMatch(/if \(!matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\) \{ this\.gunFlash\.classList\.remove\('is-on'\);/);
     expect(view).toMatch(/new CustomEvent\('cg:shot', \{ bubbles: true, detail: \{ thing: id, misfire: r\.misfire/);
-    /* in this step the ball meets the land only: the men are not its mark (that is F-40) */
-    expect(view.slice(view.indexOf('private fireGun(): void {'), view.indexOf('private lowerGlass(): void {'))).not.toMatch(/crowd|army|losses/);
+    /* the men the ball may meet are F-40's (tests/hit.test.ts); the day's losses are never touched from here but through `strike` */
+    expect(view.slice(view.indexOf('private fireGun(): void {'), view.indexOf('private lowerGlass(): void {'))).not.toMatch(/\.falls\b|\.ledger\b|setFallen/);
   });
 
   it('what is the sheet\'s and what is ours stands one touch away, under «Источник»', () => {
     expect(view).toMatch(/\.\.\.\(arm \? GUN_PROVENANCE : \[\]\)\], evidence: t\.evidence,/);
-    expect(view).toMatch(/\$\{arm \? ` \$\{STEPS_BASIS\} \$\{GUN_BASIS\}` : ''\}/);
+    expect(view).toMatch(/\$\{arm \? ` \$\{STEPS_BASIS\} \$\{GUN_BASIS\} \$\{HIT_BASIS\}` : ''\}/);
     expect(css).toMatch(/\.cg-g-gun\{position:absolute;left:50%;bottom:clamp\(5\.4rem,13vh,7\.6rem\)/);
     expect(css).toMatch(/\.cg-g-gun-fire\{border-color:rgba\(200,62,43,\.7\)\}/);
     expect(css).toMatch(/border:1px solid rgba\(255,255,255,\.14\)/);

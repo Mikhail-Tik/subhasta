@@ -649,6 +649,7 @@ export class Army {
     }
     for (const l of this.ledger) l.fallen = this.units.filter((a) => a.u.side === l.side).reduce((s, a) => s + a.parts.reduce((q, p) => q + p.falls.length, 0), 0);
     this.crowd.setFallen(fallen);
+    this.fallen = fallen;
   }
 
   /** Sets every part's pose for the battle's second `sec`; returns the smoke of the volleys and shots still in the air near
@@ -843,5 +844,39 @@ export class Army {
     lines.push({ label: 'Выбыло к этой минуте', text: `${this.fallenBy(u.id, sec).toLocaleString('ru-RU')} из ${(a.men + a.gunners).toLocaleString('ru-RU')}` });
     notes.push('Выбывшие — реконструкция под документированными потерями стороны: не больше нижней из цифр потерь за сражение.');
     return { title: u.name, lines, provenance, note: notes.join(' ') };
+  }
+
+  /* ── board F-40 (lane F's addition; nothing above is changed by it): the viewer's own shot ── */
+  /** the fallen of the day as they were given to the crowd, and the falls the viewer's shots have brought forward */
+  private fallen: Fallen[] = [];
+  private readonly brought: { part: Part; j: number; t: number; rec: Fallen; was: Fallen | null }[] = [];
+  /** A man of the ranks (the part's `row`) is hit at the battle's second `sec` and falls at `at`. One of the falls his part was
+   *  still to have this day is brought forward to this second and this place: the part loses its man now, not later, and the
+   *  day's losses are what they were. False when the part has no fall left to give — then nothing is changed. */
+  strike(row: number, at: { x: number; z: number; yaw: number }, sec: number): boolean {
+    let part: Part | undefined;
+    for (const a of this.units) { part = a.parts.find((p) => p.row === row); if (part) break; }
+    if (!part) return false;
+    const j = countBy(part.falls, sec);
+    if (j >= part.falls.length) return false;
+    const t = part.falls[j]!, found = this.fallen.find((f) => f.row === row && f.t === t);
+    const rec: Fallen = found ?? { x: at.x, z: at.z, yaw: at.yaw, t: sec, row, variant: 1, seed: hash11(row * 1.37 + j * 0.917 + 0.7) };
+    this.brought.push({ part, j, t, rec, was: found ? { ...found } : null });
+    part.falls[j] = sec;
+    if (found) Object.assign(found, { x: at.x, z: at.z, yaw: at.yaw, t: sec });
+    else this.fallen.push(rec);
+    this.crowd.setFallen(this.fallen);
+    return true;
+  }
+  /** The viewer's hits undone, the last first: the day runs as its records have it. True when there was something to undo. */
+  unstrike(): boolean {
+    if (!this.brought.length) return false;
+    for (let b = this.brought.pop(); b; b = this.brought.pop()) {
+      b.part.falls[b.j] = b.t;
+      if (b.was) Object.assign(b.rec, b.was);
+      else { const i = this.fallen.indexOf(b.rec); if (i >= 0) this.fallen.splice(i, 1); }
+    }
+    this.crowd.setFallen(this.fallen);
+    return true;
   }
 }

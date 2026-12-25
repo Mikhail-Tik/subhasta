@@ -43,6 +43,7 @@ import { Post } from './post';
 import { preference, remember, Resolution, tiers, type Quality } from './shared/quality';
 import { Rain } from './rain';
 import { Smoke, type Emission } from './smoke';
+import { FRIENDS_LINE, FRIENDS_NEAR, HIT_BASIS, hitLine, meets, menNear, type Met, outcomeOf, Stains, whereFallen } from './hit';
 import { firearmOf, flight, GUN_BASIS, GUN_PROVENANCE, lineMeets, MISFIRE_LINE, reachLine, shotLine, stepDone, stepNow, STEPS_BASIS, stray, strayed } from './musket';
 import { Fire } from './fire';
 import { Blaze } from './blaze';
@@ -198,6 +199,8 @@ export class FieldView {
   private gunDown = 0;
   private gunSaid = '';
   private ownSmoke: Emission[] = [];
+  /* F-40: the stains where the viewer's ball brought men down (none in the lesson) */
+  private stains: Stains | null = null;
   private glass = '';
   private glassWas = 45;
   private glassTold = 0;
@@ -823,7 +826,7 @@ export class FieldView {
   /** The hour on the battle's clock: the sun, the units, their roads. */
   setMinutes(m: number): void {
     /* a minute told from outside that is not the clock's own: the clock jumps to it */
-    if (Math.floor(this.sec / 60) !== Math.floor(m)) this.sec = m * 60;
+    if (Math.floor(this.sec / 60) !== Math.floor(m)) { this.sec = m * 60; this.undoShots(); }
     this.minutes = m;
     for (const q of this.fireMarks) q.mesh.visible = m >= q.from;
     const g = this.ground, crowd = this.crowd;
@@ -899,6 +902,7 @@ export class FieldView {
     clearTimeout(this.tapTimer);
     this.film?.dispose();
     this.tactics?.dispose(); this.planLaid?.dispose(); this.planLaid = null;
+    if (this.stains) { this.scene.remove(this.stains.mesh); this.stains.dispose(); this.stains = null; }
     this.o.host.classList.remove('cg-clean');
     this.gate.dispose();
     this.o.renderer.info.autoReset = true;
@@ -1000,6 +1004,8 @@ export class FieldView {
     const smokeNow = this.army!.update(this.sec, this.camera.position, undefined, this.units);
     /* the viewer's own shots (F-39) smoke with the army's */
     this.smoke!.update(this.sec, this.ownSmoke.length ? smokeNow.concat(this.ownSmoke) : smokeNow);
+    /* F-40: the stains under the men the viewer's ball brought down; the lesson shows none */
+    if (this.stains?.count) { if (this.o.host.classList.contains('cg-lesson')) this.stains.clear(); else this.stains.update(this.sec); }
     this.fire!.update(this.sec, this.army!.shots, h / (2 * Math.tan((this.camera.fov * D2R) / 2)));
     const anim = this.film ? this.film.cut.timeAt(this.sec / 60) : this.sec;
     this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
@@ -2122,7 +2128,7 @@ export class FieldView {
       ...(town ? { cut: town, title: 'Фильм города' } : {}),
       host: this.o.host, layer: this.layer, ground: g, battle: this.o.battle, ix: this.o.ix, camera: this.camera, army, crowd,
       villages: this.villages, narrator: this.narrator, cover: this.cover,
-      seek: (m) => { this.sec = m * 60; if (this.o.onMinute) this.o.onMinute(Math.floor(m)); else this.setMinutes(m); },
+      seek: (m) => { this.sec = m * 60; this.undoShots(); if (this.o.onMinute) this.o.onMinute(Math.floor(m)); else this.setMinutes(m); },
       pause: () => this.setRate(0), play: () => this.setRate(1),
       free: () => this.rigFrom(this.camera.position, this.look),
       exit: () => this.setFilm(false),
@@ -2553,23 +2559,51 @@ export class FieldView {
     this.drawThing();
   }
   private lowerGun(): void { if (this.gun) this.things?.level(this.gun, false); }
+  /** The clock was moved (F-40): the viewer's hits are undone — the men he brought down stand in their ranks again, the falls
+   *  his shots brought forward come at their own seconds — and the day runs as its records have it. */
+  private undoShots(): void {
+    this.army?.unstrike(); this.stains?.clear();
+    if (this.ownSmoke.length) this.ownSmoke = [];
+  }
   /** The trigger is pulled. A shot: the ball flies by the piece's own reckoning (field3d/musket.ts) and comes to earth where
    *  it comes; smoke at the muzzle and at the pan, a puff where the ball struck, the recoil in the hand and in the eye; then
    *  the piece comes down to be loaded. A miss of fire: nothing but a word, and the priming to be made anew. */
   private fireGun(): void {
     const things = this.things, g = this.ground, id = this.gun, p = things?.byId(id), arm = p && firearmOf(p.thing);
     if (!things || !g || !p || !arm || this.gunDown > 0 || things.aiming !== id) return;
-    const r = things.fire(id);
-    if (!r || (!r.fired && !r.misfire)) return;
     const cam = this.camera, fwd = cam.getWorldDirection(new THREE.Vector3());
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
     const from = cam.position.clone().addScaledVector(fwd, 1.3).addScaledVector(up, -0.03), yaw = Math.atan2(fwd.x, -fwd.z);
+    const ground = (x: number, z: number): number => g.heightAt(x, z);
+    /* F-40: the men of the ranks near the muzzle, on a field where two sides stand: the piece's own side and the other. With
+       comrades before the muzzle the trigger is not pulled; the ball can meet only a man of the other side. */
+    const own = this.o.ix.equipment.get(arm.equipmentId)?.sides ?? [], field = new Set(this.o.battle.units.map((u) => u.side)).size > 1;
+    const men = field && this.army && this.crowd ? menNear(this.army, this.crowd, ground, from) : [];
+    const foes = men.filter((m) => !own.includes(m.unit.u.side));
+    if (meets(from, { x: from.x + fwd.x * FRIENDS_NEAR, y: from.y + fwd.y * FRIENDS_NEAR, z: from.z + fwd.z * FRIENDS_NEAR }, men.filter((m) => own.includes(m.unit.u.side)))) {
+      this.gunLabel.textContent = tie(FRIENDS_LINE);
+      return;
+    }
+    const r = things.fire(id);
+    if (!r || (!r.fired && !r.misfire)) return;
     this.ownSmoke = this.ownSmoke.filter((e) => this.sec - e.t <= e.life && e.t - this.sec < 60);
     if (r.misfire) {
       this.gunSaid = MISFIRE_LINE; this.gunLabel.textContent = tie(MISFIRE_LINE); this.gunDown = 1.4;
     } else {
-      const fl = flight(arm, from, strayed(fwd, right, up, stray(id, r.n)), (x, z) => g.heightAt(x, z));
-      this.gunSaid = shotLine(fl, from, lineMeets(from, fwd, (x, z) => g.heightAt(x, z)));
+      const dir = strayed(fwd, right, up, stray(id, r.n)), hit: { met: Met | null } = { met: null };
+      let fl = flight(arm, from, dir, ground, 1500, (a, b) => (hit.met = meets(a, b, foes))?.at ?? null);
+      const when = this.sec + fl.seconds * Math.min(1, this.rate), seed = (r.n * 0.6180339887) % 1;
+      if (hit.met) {
+        /* he falls where he stood, in place of a fall his battalion was still to have this day; a battalion with none left to
+           give loses no man — the ball passes on */
+        const m = hit.met.man, lay = whereFallen(m, seed);
+        if (this.army!.strike(m.row, lay, when)) {
+          const bloodless = this.o.host.classList.contains('cg-lesson');
+          this.gunSaid = hitLine(fl.metres, m, outcomeOf(m, hit.met.height), bloodless);
+          if (!bloodless) { if (!this.stains) { this.stains = new Stains(); this.scene.add(this.stains.mesh); } this.stains.add(lay.x, ground(lay.x, lay.z), lay.z, when + 1.5, seed); }
+        } else { hit.met = null; fl = flight(arm, from, dir, ground); }
+      }
+      if (!hit.met) this.gunSaid = shotLine(fl, from, lineMeets(from, fwd, ground));
       this.gunLabel.textContent = tie(this.gunSaid); this.gunDown = 1.6;
       const pan = cam.position.clone().addScaledVector(fwd, 0.5).addScaledVector(right, 0.07);
       /* (the smoke's puffs are born 1,2 m over the place they are given — a line's feet: field3d/smoke.ts) */
@@ -2686,7 +2720,7 @@ export class FieldView {
     /* the editions, pages and marks of what it is and of where it lies, and what of it is ours: one touch away */
     const src = el('p', 'cg-g-src');
     src.append(sourceButton(this.o.ix, { about: t.name, provenance: [...t.provenance, ...t.placedBy, ...(t.kept?.provenance ?? []), ...(arm ? GUN_PROVENANCE : [])], evidence: t.evidence,
-      note: `${t.kept ? `${t.kept.basis} ${t.placed}` : t.placed}${arm ? ` ${STEPS_BASIS} ${GUN_BASIS}` : ''}` }));
+      note: `${t.kept ? `${t.kept.basis} ${t.placed}` : t.placed}${arm ? ` ${STEPS_BASIS} ${GUN_BASIS} ${HIT_BASIS}` : ''}` }));
     nodes.push(src);
     box.replaceChildren(...nodes);
   }

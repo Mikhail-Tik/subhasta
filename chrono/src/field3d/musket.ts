@@ -137,19 +137,24 @@ export interface Flight {
   speed: number;
   /** true: it struck the ground; false: it was still in the air at the end of the reckoning */
   struck: boolean;
+  /** true: something stood in its way (`meets`) and it went no farther — `at` is where */
+  met?: boolean;
 }
 /** the drag of a round ball: about 0,47 well under the speed of sound, about 0,95 over it (ours, a textbook sphere) */
 const drag = (v: number): number => { const m = v / 340; return m <= 0.7 ? 0.47 : m >= 1.2 ? 0.95 : 0.47 + ((m - 0.7) / 0.5) * 0.48; };
 
 /** The ball's way from the muzzle along `dir` (a unit vector) at the piece's speed, in still air, down to the land (`ground`
  *  gives its height at a place): gravity and the drag of a round ball, stepped 240 times a second. */
-export function flight(f: Firearm, from: V3, dir: V3, ground: (x: number, z: number) => number, far = 1500): Flight {
+export function flight(f: Firearm, from: V3, dir: V3, ground: (x: number, z: number) => number, far = 1500, meets?: (a: V3, b: V3) => V3 | null): Flight {
   const m = ballGrams(f) / 1000, area = Math.PI * (f.ballMm / 2000) ** 2, h = 1 / 240;
   let x = from.x, y = from.y, z = from.z, vx = dir.x * f.speed, vy = dir.y * f.speed, vz = dir.z * f.speed, t = 0;
   for (; t < 14; t += h) {
     const v = Math.hypot(vx, vy, vz), k = (0.5 * AIR * drag(v) * area * v) / m;
     vx -= k * vx * h; vy -= (k * vy + G) * h; vz -= k * vz * h;
     const nx = x + vx * h, ny = y + vy * h, nz = z + vz * h, land = ground(nx, nz);
+    /* what stands in the way of this step (F-40: a man of the ranks) stops the ball where it stands */
+    const stop = meets?.({ x, y, z }, { x: nx, y: ny, z: nz });
+    if (stop) return { at: stop, metres: Math.hypot(stop.x - from.x, stop.z - from.z), seconds: t + h, speed: Math.hypot(vx, vy, vz), struck: false, met: true };
     if (ny <= land) {
       /* the step that crosses the land: the point where it does */
       const above = y - ground(x, z), s = above <= 0 ? 0 : above / Math.max(1e-6, above + (land - ny));

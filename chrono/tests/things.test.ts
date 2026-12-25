@@ -84,7 +84,7 @@ describe('the field view and its things', () => {
   it('the card keeps the first layer short and puts the editions one touch away', () => {
     expect(view).toMatch(/el\('p', 'cg-g-thing-cap', tie\(t\.caption\)\)/);
     /* (a firearm adds the sheet its reach and its misses stand on, and what of it is ours: F-39) */
-    expect(view).toMatch(/sourceButton\(this\.o\.ix, \{ about: t\.name, provenance: \[\.\.\.t\.provenance, \.\.\.t\.placedBy, \.\.\.\(t\.kept\?\.provenance \?\? \[\]\), \.\.\.\(arm \? GUN_PROVENANCE : \[\]\)\], evidence: t\.evidence,\s+note: `\$\{t\.kept \? `\$\{t\.kept\.basis\} \$\{t\.placed\}` : t\.placed\}\$\{arm \? ` \$\{STEPS_BASIS\} \$\{GUN_BASIS\}` : ''\}` \}\)/);
+    expect(view).toMatch(/sourceButton\(this\.o\.ix, \{ about: t\.name, provenance: \[\.\.\.t\.provenance, \.\.\.t\.placedBy, \.\.\.\(t\.kept\?\.provenance \?\? \[\]\), \.\.\.\(arm \? GUN_PROVENANCE : \[\]\)\], evidence: t\.evidence,\s+note: `\$\{t\.kept \? `\$\{t\.kept\.basis\} \$\{t\.placed\}` : t\.placed\}\$\{arm \? ` \$\{STEPS_BASIS\} \$\{GUN_BASIS\} \$\{HIT_BASIS\}` : ''\}` \}\)/);
     expect(view).toMatch(/el\('summary', '', 'Подробнее'\)/);
   });
   it('E is the hand on a field as in a scene, and the table says so', () => {
