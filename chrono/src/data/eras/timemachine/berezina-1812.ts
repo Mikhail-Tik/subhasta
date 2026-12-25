@@ -229,11 +229,11 @@ const STRAGGLERS: Straggler[] = [
   [24, 3, 'talk', { coat: 'overcoat', color: 0x3e3a36, hat: 'forage', kit: 'off', bound: ['head'] }, 'Раненый спрашивает, пропустят ли его на мост.'],
   [27, 12, 'stand', { coat: 'tulup', color: 0x8a7458, hat: 'bare', hands: 'mittens', kit: 'off' }, 'Солдат в крестьянском тулупе греет руки дыханием.'],
   [30, -2, 'walk', { coat: 'shuba', color: 0x4a3a2c, fur: 0x2e2620, hat: 'shawl', hatColor: 0x5a4a5a, kit: 'off' }, 'Солдат в шубе протискивается между повозками.'],
-  [33, 8, 'stand', { coat: 'overcoat', color: 0x5a5048, hat: 'furcap', hands: 'mittens', kit: 'off' }, 'Солдат смотрит на высоты, откуда летят ядра.'],
+  [8.45, 11.35, 'stand', { coat: 'overcoat', color: 0x5a5048, hat: 'furcap', hands: 'mittens', kit: 'off' }, 'Старый солдат при больном офицере. Он не уходит.'],
   [18, 15, 'talk', { coat: 'salop', color: 0x4a5a6a, hat: 'kerchief', hatColor: 0xa08a6a, kit: 'off' }, 'Двое уговаривают третьего идти к мосту.'],
   [36, -12, 'stand', { coat: 'overcoat', color: 0x46403a, hat: 'forage', kit: 'off', bound: ['arm'] }, 'Раненый с подвязанной рукой ждёт у повозки.'],
-  [44, 2, 'walk', { coat: 'tulup', color: 0x7a6650, hat: 'furcap', kit: 'off' }, 'Солдат идёт от костра к мосту.'],
-  [48, 14, 'stand', { coat: 'shuba', color: 0x5e4a36, fur: 0x3a3028, hat: 'shawl', hatColor: 0x6a5a4a, kit: 'off' }, 'Отставший стоит, закутавшись в чужую шубу.'],
+  [10.05, 10.95, 'stand', { coat: 'tulup', color: 0x7a6650, hat: 'furcap', kit: 'off' }, 'Солдат остался при своём офицере.'],
+  [8.65, 15.6, 'stand', { coat: 'shuba', color: 0x5e4a36, fur: 0x3a3028, hat: 'shawl', hatColor: 0x6a5a4a, kit: 'off' }, 'Солдат в чужой шубе впрягся в сани с раненым.'],
   [52, -6, 'carry', { coat: 'overcoat', color: 0x4e4842, hat: 'bare', hands: 'mittens', kit: 'off' }, 'Солдат несёт охапку досок от разобранной избы.'],
 ];
 /* the pontonniers at the bridge for the wagons: in the water by the trestles of its first bays */
