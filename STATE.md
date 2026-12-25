@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v300 (25 Dec 2026): ChronoGlobe — the council at Fili plays itself; whoever can be seen is drawn** (board H-42, H-45, H-46, H-47; lane «Дух времени», Claude; code `c256d75d`, docs `d14c6302`). Kutuzov hears the generals out, rises from his chair and gives the order (Mikhailovsky-Danilevsky, pt 2, pp. 285–290). The people of a neighbouring space are drawn wherever a ray reaches them (`sees.generated.ts`, `tests/sees.test.ts`): a theatre's stage was empty from its hall, 24 scenes in all. The first night of the Cherry Orchard: Chekhov whispers «Шкаф» and the house rises. Six stories at the Berezina bridge from Ségur's own pages.
 - **v299 2026-12-25 (A-33 шаг 3, полоса A): в Китай-городе и Зарядье между домами утоптанная земля, а не газон** (`c8de24a7`, docs `3317da4d`)
 
 - **v298 2026-12-25 (B-66, полоса B, поток «Погружение»): Березина 1:1 — переправа у Студянки, 16 (28) ноября 1812 года, около двух часов дня** (`ad1074e0`, docs `4b4cd078`)
