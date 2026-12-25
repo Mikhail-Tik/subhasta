@@ -292,17 +292,19 @@ vec3 arable(vec2 p, float d) {
     c = mix(vec3(0.35, 0.28, 0.21), vec3(0.48, 0.41, 0.30), hs);
     c = mix(c, vec3(0.39, 0.45, 0.26), smoothstep(0.45, 1.0, h2) * 0.65);
   } else if (st.use < 2.5) { /* oats: standing gold, or cut */
-    c = hs < 0.55 ? mix(vec3(0.77, 0.68, 0.41), vec3(0.68, 0.60, 0.36), h2) : mix(vec3(0.66, 0.61, 0.44), vec3(0.58, 0.55, 0.40), h2);
+    c = hs < 0.55 && uFoliage.y < 0.5 ? mix(vec3(0.77, 0.68, 0.41), vec3(0.68, 0.60, 0.36), h2) : mix(vec3(0.66, 0.61, 0.44), vec3(0.58, 0.55, 0.40), h2);
   } else {                   /* a strip left to grass, grazed */
     c = mix(vec3(0.50, 0.53, 0.33), vec3(0.58, 0.57, 0.38), hs);
   }
+  /* long after the harvest: stubble grey from the rains, the grazed strips faded; the winter rye stays green */
+  if (st.use < 0.5 || st.use > 1.5) c = mix(c, vec3(0.50, 0.46, 0.35) * (0.9 + 0.2 * h2), 0.55 * uFoliage.y);
   c *= tilth(p, st, h2, d);
   /* balks: a strip of grass between neighbours (0.4 m), a wider one between the fields (2 m) */
   float fw = fwidth(st.s / st.w) * st.w;
   float balk = 1.0 - smoothstep(0.35, 0.35 + fw * 1.5, min(fs, 1.0 - fs) * st.w);
   float field = 1.0 - smoothstep(1.6, 1.6 + fw * 2.0, st.edge);
   float g = max(balk * (1.0 - smoothstep(0.6, 3.0, fw)), field);
-  vec3 turf = vec3(0.46, 0.50, 0.32);
+  vec3 turf = mix(vec3(0.46, 0.50, 0.32), vec3(0.49, 0.46, 0.33), 0.7 * uFoliage.y);
   if (d < 60.0) turf *= 1.0 + (1.0 - smoothstep(15.0, 60.0, d)) * (vec3(0.5, 0.42, 0.5) * (n2(p * 3.1) - 0.5) + 0.36 * (n2(p * 11.0) - 0.5));
   return mix(c, turf, g * 0.85);
 }
@@ -312,6 +314,7 @@ vec3 landPaint(vec2 p, vec2 uv, float d, float canopy, out float woodK) {
   vec3 c = arable(p, d);
   /* meadows: the aftergrass of late summer, greener by the brooks */
   vec3 me = mix(vec3(0.47, 0.52, 0.31), vec3(0.38, 0.48, 0.29), n2(p * 0.03)) * (0.92 + 0.16 * n2(p * 0.6));
+  me = mix(me, vec3(0.49, 0.46, 0.32), 0.65 * uFoliage.y);
   c = mix(c, me, lu.y);
   /* shrub: hazel and willow, dark and mottled */
   float clump = n2(p * 0.06) * 0.6 + n2(p * 0.23) * 0.4;
@@ -332,11 +335,12 @@ vec3 landPaint(vec2 p, vec2 uv, float d, float canopy, out float woodK) {
   can *= 0.62 + 0.55 * crowns;
   /* the floor of a wood: old leaves and needles, moss, the first yellow leaves of September */
   vec3 floor_ = mix(vec3(0.36, 0.30, 0.20), vec3(0.29, 0.35, 0.18), smoothstep(0.38, 0.66, n2(p * 0.37 + 2.0) * 0.7 + n2(p * 1.9) * 0.3)) * (0.85 + 0.3 * n2(p * 0.9));
+  floor_ = mix(floor_, vec3(0.38, 0.30, 0.20) * (0.8 + 0.4 * n2(p * 1.4)), 0.65 * uFoliage.y);
   if (d < 60.0) {
     vec2 lf = p * 7.0, li = floor(lf), lo = fract(lf) - 0.3 - 0.4 * vec2(h1(li + 3.1), h1(li + 8.7)); float la = h1(li + 1.9) * 6.2832;
     lo = vec2(lo.x * cos(la) + lo.y * sin(la), (lo.y * cos(la) - lo.x * sin(la)) * 1.7);
-    float leaf = step(0.8, h1(li)) * (1.0 - smoothstep(0.2, 0.27, length(lo))) * (1.0 - smoothstep(12.0, 60.0, d));
-    floor_ = mix(floor_, mix(vec3(0.62, 0.50, 0.20), vec3(0.48, 0.33, 0.17), h1(li + 5.5)), 0.75 * leaf);
+    float leaf = step(0.8 - 0.45 * max(0.6 * uFoliage.x, uFoliage.y), h1(li)) * (1.0 - smoothstep(0.2, 0.27, length(lo))) * (1.0 - smoothstep(12.0, 60.0, d));
+    floor_ = mix(floor_, mix(mix(vec3(0.62, 0.50, 0.20), vec3(0.46, 0.34, 0.20), uFoliage.y), vec3(0.48, 0.33, 0.17), h1(li + 5.5)), 0.75 * leaf);
   }
   if (d < 60.0) floor_ *= (1.0 + 0.4 * (n2(p * 7.0) - 0.5) * (1.0 - smoothstep(15.0, 60.0, d)));
   /* under the trees the eye opens to the shade */

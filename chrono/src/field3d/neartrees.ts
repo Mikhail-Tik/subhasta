@@ -30,7 +30,7 @@ ${NEAR_GLSL}
 attribute vec4 aTree;
 attribute vec3 tint; attribute vec3 turned; attribute vec3 bend; attribute vec2 card;
 varying vec3 vW; varying vec3 vN; varying vec3 vC; varying vec2 vCard; varying vec4 vHow;   /* x in leaf 1, a twig .5, bark 0; y how much of it stands; z height above its foot (m); w the height the lowest boughs begin at */
-varying vec3 vOwn;
+varying vec3 vOwn; varying float vNeedle;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void main() {
   float kind = floor(aTree.w), s = fract(aTree.w), H = aTree.z;
@@ -49,7 +49,7 @@ void main() {
   p.z += bend.x * 0.25 * sin(tl * 1.1 + ph * 2.3);
   p += normal * bend.y * (0.6 + 0.4 * gust) * sin(uTime * 5.1 + dot(position, vec3(47.0, 29.0, 37.0)) + ph);
   vec3 w = vec3(at.x, ground(at) - 0.12, at.y) + p * H;
-  vW = w; vN = q; vCard = card; vOwn = position * H;
+  vW = w; vN = q; vCard = card; vOwn = position * H; vNeedle = kind < 1.5 ? 1.0 : 0.0;
   /* some birches and aspens have turned (the flat trees' own rule); everything turns by the end of the autumn */
   float now = kind > 1.5 ? (kind < 3.5 ? step(1.0 - max(0.06, 1.1 * uFoliage.x), h1(vec2(s, 3.0))) : smoothstep(0.35, 1.0, uFoliage.x)) : 0.0;
   vC = mix(tint, turned, now) * (0.9 + 0.2 * fract(s * 29.3));
@@ -63,7 +63,7 @@ uniform vec4 uHRect;
 ${LIGHT_GLSL}
 ${GRAIN_GLSL}
 uniform sampler2D uLeaves; uniform vec3 uSheet;   /* the painted leaves: the sheet's size in dots, where its twigs begin */
-varying vec2 vCard; varying vec3 vW; varying vec3 vN; varying vec3 vC; varying vec4 vHow; varying vec3 vOwn;
+varying vec2 vCard; varying vec3 vW; varying vec3 vN; varying vec3 vC; varying vec4 vHow; varying vec3 vOwn; varying float vNeedle;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 ${DAPPLE_GLSL}
@@ -88,9 +88,21 @@ void main() {
     if (vHow.z < vHow.w * (0.8 + 0.5 * n2(vOwn.xz * 1.3 + vHow.w))) discard;
   }
   if (dot_ > vHow.y) discard;
+  float fresh = 0.0;
+  if (leafy) {
+    /* close by, the painted sprays break up into what they are made of: needles a centimetre or two apart, small leaves */
+    float round = length(vOwn.xz), a = atan(vOwn.z, vOwn.x), fine = 1.0 - smoothstep(6.0, 22.0, d);
+    if (fine > 0.0) {
+      vec2 u = vNeedle > 0.5 ? vec2(a * round * 42.0 + vOwn.y * 11.0, vOwn.y * 9.0 - round * 7.0) : vec2(a * round * 17.0 + 3.0 * vOwn.y, vOwn.y * 19.0);
+      float bit = n2(u) * 0.62 + n2(u * 2.3 + 7.0) * 0.38;
+      if (bit < (vNeedle > 0.5 ? 0.40 : 0.36) * fine) discard;
+      tone *= mix(1.0, 0.62 + 0.8 * bit, fine);
+      fresh = fine * smoothstep(0.55, 0.8, bit);
+    }
+  }
   vec3 n = normalize(vN);
   vec3 base = vC * tone;
-  if (leafy) base *= 0.72 + 0.56 * n2(vOwn.xy * 2.3 + vOwn.zz * 1.7);
+  if (leafy) { base *= 0.72 + 0.56 * n2(vOwn.xy * 2.3 + vOwn.zz * 1.7); base = mix(base, base * vec3(1.45, 1.4, 1.15) + 0.012, fresh * 0.6); }
   else {
     /* bark: furrows up the trunk, moss at its foot on the shaded side */
     float r = n2(vec2(atan(vOwn.z, vOwn.x) * 9.0, vOwn.y * 2.2)) * 0.6 + n2(vec2(atan(vOwn.z, vOwn.x) * 23.0, vOwn.y * 5.0)) * 0.4;
@@ -121,7 +133,9 @@ export function unitShape(g: THREE.BufferGeometry, shape: number, H: number, sum
     for (let c = 0; c < 3; c++) {
       P[i * 3 + c] = pos[i * 3 + c]! / H;
       /* bark by the eye's scale, as the flat trees' own colours are given */
-      const bark = Math.pow(Math.max(0, col[i * 3 + c]!), 1 / 2.2) * (shape === 3 && c === 1 ? 1.06 : 1);
+      let bark = Math.pow(Math.max(0, col[i * 3 + c]!), 1 / 2.2) * (shape === 3 && c === 1 ? 1.06 : 1);
+      /* a pine's bark goes from grey to fox-red up the trunk, not at a joint */
+      if (shape === 1) { const y = pos[i * 3 + 1]!, u = Math.max(0, Math.min(1, (y - 2) / 13)); bark = [0.36 + 0.24 * u, 0.31 + 0.06 * u, 0.27 - 0.05 * u][c]!; }
       T[i * 4 + c] = byte(isLeaf ? green[c]! * k : bark); F[i * 4 + c] = byte(isLeaf ? gold[c]! * k : bark);
     }
     B[i * 3] = (sw[i]! * sway[0]) / H; B[i * 3 + 1] = leaf[i]! > 0 ? sway[1] / H : 0; B[i * 3 + 2] = isLeaf ? 1 : leaf[i]! > 0 ? 0.5 : 0;

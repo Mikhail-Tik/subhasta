@@ -99,7 +99,9 @@ void main() {
     hw = pow(1.0 - t, 0.95) * (0.78 + 0.22 * fract(y * (11.0 + s * 4.0) + s)); cy = 0.4;
   } else if (k < 1.5) {     /* pine: a tall bare trunk, a flat, broken crown */
     lo = 0.55 + s * 0.1; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
-    hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))) * (0.75 + 0.25 * n2(vec2(y * 9.0, s * 9.0))); cy = 0.8;
+    /* plates of needles one above another, each side its own */
+    float plate = fract(t * (2.6 + 1.2 * s) + s * 5.0 + (x > 0.0 ? 0.45 : 0.0));
+    hw = pow(max(0.0, 1.0 - pow(abs(1.7 * t - 0.75), 2.2)), 0.6) * (0.75 + 0.25 * n2(vec2(y * 9.0, s * 9.0))) * (0.42 + 0.62 * smoothstep(0.0, 0.35, plate) * (1.0 - smoothstep(0.7, 1.0, plate))); cy = 0.8;
   } else if (k < 2.5) {     /* birch: an ovoid crown, narrow at the top, drooping twigs */
     lo = 0.28 + s * 0.1; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
     hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))) * (1.0 - t * 0.35); cy = 0.65;
@@ -129,18 +131,29 @@ void main() {
     crown *= smoothstep(.08,.23,n2(q*1.6+7.) + .26*(tuft-.4));
   /* the leaves are down: boughs going up and out of the trunk, finer and finer, the twigs a brown haze round them */
   if (k > 1.5 && bare > 0.5) {
-    float out_ = abs(x), bend = y - out_*(1.15 + .5*n2(vec2(s*9.,floor(y*7.)))) + .03*n2(vec2(out_*19.,y*11.)+s*7.);
-    float wide = fwidth(bend*9.);
-    float bough = 1. - smoothstep(.07+wide, .15+wide*1.5, abs(fract(bend*9. + s*3. + (x > 0. ? .43 : 0.)) - .5)*(1.+1.6*r));
-    float side = abs(fract((y + out_*.9)*23. + s*5.) - .5), fw = fwidth((y + out_*.9)*23.);
-    float twig = (1. - smoothstep(.1+fw, .2+fw*1.6, side)) * smoothstep(.34,.6,n2(q*2.9+3.));
-    float haze = (.34 + .3*tuft) * smoothstep(.1,.5,r/max(hw,.05));
-    float inside = y > lo - .02 ? 1.-smoothstep(hw*.86,hw*1.02,r) : 0.;
-    crown = inside * max(max(bough*(1.-.5*r), twig*.9), mix(haze, .5, 1.-detail));
+    /* a leader through the crown, limbs leaving it one above another to either side, each with two forks; then the fine twigs */
+    float side = x > 0. ? 1. : 0., out_ = abs(x) * 2.0, px = fwidth(y), wood = 1e3, first = k > 4.5 ? .02 : lo * .85;
+    for (int i = 0; i < 7; i++) {
+      float f = float(i), r1 = h1(vec2(f + s*57., side)), r2 = h1(vec2(f*3.1 + side, s*83.));
+      float y0 = first + (f + .15 + .7*r1) / 7. * (.86 - first), rise = mix(.34, .85, r2) * (k > 4.5 ? 1.3 : 1.), reach = max(.12, hw * (.75 + .3*r1));
+      float at_ = y0 + out_*rise*(.62 + .38*out_/reach), thick = .0085*(1. - .78*min(out_/reach, 1.))*(1.2 - .6*y0);
+      if (out_ < reach) wood = min(wood, abs(y - at_)*.8 - thick);
+      float o1 = reach*(.28 + .2*r2), o2 = reach*(.5 + .2*r1), b1 = out_ - o1, b2 = out_ - o2;
+      if (b1 > 0. && b1 < reach*.5) wood = min(wood, abs(y - (y0 + o1*rise*.75 + b1*(rise + .75)))*.65 - thick*.55);
+      if (b2 > 0. && b2 < reach*.45) wood = min(wood, abs(y - (y0 + o2*rise*.85 + b2*max(rise - .42, .02)))*.95 - thick*.5);
+    }
+    float bough = 1. - smoothstep(px*.2, px*1.3 + .0012, wood);
+    /* the twigs: a haze of fine strokes running out and up, thinner towards the crown's edge, melting into its mean afar */
+    vec2 dir = vec2(out_*.6 - y, out_ + y*.45);
+    float strokes = n2(vec2(dir.x*95. + side*13. + s*41., dir.y*11.)) * .6 + n2(vec2((y + out_*.2)*120. + s*17., (out_ - y*.3)*14.)) * .4;
+    float inside = y > lo*.9 ? 1.-smoothstep(hw*.7, hw*1.08, r + .16*(n2(vec2(y*31., side*7. + s*9.)) - .5)) : 0.;
+    float fine = mix(.47, smoothstep(.5, .66, strokes), detail);
+    float leader = 1. - smoothstep(.5, 1., abs(x) / max(.02*(1.02 - y), px));
+    crown = max(max(bough * step(first, y), leader * step(y, .95)), inside * fine);
   }
   /* the trunk */
   float tw = (k < 1.5 ? .043 : .036) * (1.-.74*y);
-  float trunk = k < 4.5 ? (1.-smoothstep(tw*.65,tw,abs(x)))*step(y,k < .5 ? .25 : cy) : 0.;
+  float trunk = k < 4.5 ? (1.-smoothstep(tw*.65,tw,abs(x)))*step(y,k < .5 ? .25 : k < 1.5 ? .95 : cy) : 0.;
   float a = max(crown, trunk);
   if (a < 0.4) discard;
   /* the crown's own shape for its light: a sphere-ish normal from the quad */
@@ -271,6 +284,7 @@ export class Trees {
 /* ───────── grass ───────── */
 const GRASS_VS = /* glsl */ `
 ${GROUND_GLSL}
+uniform vec2 uFoliage;   /* the leaves of the day (core/season.ts): y 1 when they are down, and the corn is in long since */
 uniform vec3 uEye; uniform float uTime; uniform vec2 uOrigin; uniform float uSpacing; uniform float uN; uniform vec4 uGrid;
 /* a town's plan, as the ground's paint reads it (field3d/ground.ts), the rivers' marks, and a road to its gate: x, from z, to z, half its breadth */
 uniform sampler2D uCity; uniform vec4 uCityRect; uniform float uCityOn; uniform sampler2D uCover; uniform vec4 uLane;
@@ -299,10 +313,12 @@ void main() {
   if (balk) { h = 0.38; c = vec3(0.42, 0.47, 0.27); stiff = 0.3; }
   else if (st.use < 0.5) { h = 0.19; c = vec3(0.80, 0.71, 0.47); stiff = 1.0; }
   else if (st.use < 1.5) { h = st.hs > 0.55 ? 0.07 : 0.0; c = vec3(0.38, 0.45, 0.24); stiff = 0.5; }
-  else { h = st.hs < 0.55 ? 0.85 : 0.18; c = vec3(0.78, 0.69, 0.42); stiff = st.hs < 0.55 ? 0.15 : 1.0; }
+  else { bool stands = st.hs < 0.55 && uFoliage.y < 0.5; h = stands ? 0.85 : 0.18; c = vec3(0.78, 0.69, 0.42); stiff = stands ? 0.15 : 1.0; }
   h = mix(h, 0.3, lu.y); c = mix(c, vec3(0.40, 0.48, 0.26), lu.y); stiff = mix(stiff, 0.3, lu.y);
   h = mix(h, 0.32, lu.x); c = mix(c, vec3(0.33, 0.42, 0.21), lu.x);
   h = mix(h, 0.08, lu.w); c = mix(c, vec3(0.42, 0.45, 0.28), lu.w);
+  /* after the leaves: the grass lies faded, the stubble grey from the rains */
+  c = mix(c, vec3(0.52, 0.47, 0.34), 0.62 * uFoliage.y); h *= 1.0 - 0.3 * uFoliage.y * (1.0 - stiff);
   /* a town: its commons and banks only, in the ground's own colour there — nothing through the paving, in the yards, on a path */
   if (uCityOn > 0.5) {
     vec2 cuv = (xz - uCityRect.xy) / (uCityRect.zw - uCityRect.xy);
