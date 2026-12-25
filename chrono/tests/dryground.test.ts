@@ -27,9 +27,9 @@ describe('dry ground', () => {
   });
 });
 
-describe('Smolensk on its river', () => {
-  it('no battalion, squadron or battery stands in the Dnieper at any record of the battle', { timeout: 60000 }, async () => {
-    const ix = loadEra(era1812), b = ix.battles.get('smolensk')!, m = (grounds.grounds as unknown as GroundManifest[]).find((q) => q.battleId === 'smolensk')!, { heights, marks } = await groundOf(m), g = new Ground(m, heights, marks);
+describe('the towns on their rivers', () => {
+  it.each(['smolensk', 'moscow'])('%s: no battalion, squadron or battery stands in the river at any record', { timeout: 60000 }, async (id) => {
+    const ix = loadEra(era1812), b = ix.battles.get(id)!, m = (grounds.grounds as unknown as GroundManifest[]).find((q) => q.battleId === id)!, { heights, marks } = await groundOf(m), g = new Ground(m, heights, marks);
     const crowd = (): Crowd => new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16);
     interface Inside { plans: Map<string, { recs: { x: number; z: number; m: number }[]; facing: number[] }>; places(a: unknown, r: unknown, lay: number, mirrored: boolean): { x: number; z: number; yaw: number }[] }
     const all = (army: Army) => army.units.map((a) => { const n = army as unknown as Inside, p = n.plans.get(a.u.id)!; return { a, at: p.recs.map((r, i) => ({ r, parts: n.places(a, r, p.facing[i]!, false) })) }; });
@@ -40,6 +40,7 @@ describe('Smolensk on its river', () => {
       const q = before[u]!.at[i]!.parts[k]!, e = { front: a.parts[k]!.front, deep: 8 }, d = Math.hypot(p.x - q.x, p.z - q.z);
       if (wetAt(water, q, e)) was++; if (d > 0) moved++; if (wetAt(water, p, e)) wet.push(`${a.u.id} ${k} at ${r.m}`); if (d > 420) far.push(`${a.u.id} ${k} ${d.toFixed(0)} m`);
     })));
-    expect(was).toBeGreaterThan(3); expect(moved).toBeGreaterThan(0); expect(wet).toEqual([]); expect(far).toEqual([]);
+    expect(was).toBeGreaterThan(3); expect(moved).toBeGreaterThan(0);
+    expect(wet).toEqual([]); expect(far).toEqual([]);
   });
 });
