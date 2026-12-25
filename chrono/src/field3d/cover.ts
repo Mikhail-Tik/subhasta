@@ -251,6 +251,7 @@ vec4 landUse(vec2 p, vec2 uv) {
 
 /** GLSL for the land's fragment shader: the paint of the land of 1812 at a point. Needs h1/n2 and STRIP_GLSL before it. */
 export const LAND_GLSL = /* glsl */ `
+uniform vec2 uFoliage;   /* the leaves of the day: x how far the autumn has come, y 1 when they are down (core/season.ts) */
 float lc_yard(vec2 uv) { return texture(uLand, uv).a; }
 /* arable in late August (old style): rye reaped (stubble), the winter field ploughed and sown, oats being cut; a balk (межа)
    between strips, a wider one between fields */
@@ -315,17 +316,19 @@ vec3 landPaint(vec2 p, vec2 uv, float d, float canopy, out float woodK) {
   /* shrub: hazel and willow, dark and mottled */
   float clump = n2(p * 0.06) * 0.6 + n2(p * 0.23) * 0.4;
   vec3 sh = mix(vec3(0.25, 0.31, 0.18), vec3(0.40, 0.42, 0.26), clump) * (0.82 + 0.3 * n2(p * 1.7));
+  sh = mix(sh, vec3(0.34, 0.29, 0.23) * (0.8 + 0.4 * clump), 0.8 * uFoliage.y);
   c = mix(c, sh, lu.z * (0.7 + 0.3 * smoothstep(0.3, 0.7, clump)));
   /* yards: trodden ground, kitchen gardens */
   float plot = smoothstep(0.6, 0.66, n2(vec2(dot(p, vec2(0.8, 0.6)) / 6.0, dot(p, vec2(-0.6, 0.8)) / 18.0))) * smoothstep(0.55, 0.85, lc_yard(uv));
   vec3 yd = mix(vec3(0.45, 0.46, 0.31), vec3(0.39, 0.33, 0.24), plot * 0.5) * (0.92 + 0.16 * n2(p * 0.5));
   c = mix(c, yd, lu.w);
   /* the wood: its floor close by (the trees stand there as trees), its canopy from afar — spruce dark, birch and aspen lighter,
-     a yellowing birch here and there (early September) */
+     a yellowing birch here and there in early September, more as the autumn comes; bare boughs after it (core/season.ts) */
   float crowns = n2(p * 0.16) * 0.6 + n2(p * 0.5) * 0.4;
   float kind = n2(p * 0.011 + 3.0);
   vec3 can = mix(vec3(0.16, 0.22, 0.15), vec3(0.29, 0.36, 0.19), smoothstep(0.35, 0.65, kind));
-  can = mix(can, vec3(0.55, 0.50, 0.22), step(0.9, h1(floor(p / 7.0))) * 0.6);
+  can = mix(can, vec3(0.55, 0.50, 0.22), step(1.0 - max(0.04, 0.5 * uFoliage.x), h1(floor(p / 7.0))) * 0.6);
+  can = mix(can, vec3(0.33, 0.28, 0.23), 0.85 * uFoliage.y * smoothstep(0.3, 0.55, kind + 0.35 * (h1(floor(p / 7.0) + 5.0) - 0.5)));
   can *= 0.62 + 0.55 * crowns;
   /* the floor of a wood: old leaves and needles, moss, the first yellow leaves of September */
   vec3 floor_ = mix(vec3(0.36, 0.30, 0.20), vec3(0.29, 0.35, 0.18), smoothstep(0.38, 0.66, n2(p * 0.37 + 2.0) * 0.7 + n2(p * 1.9) * 0.3)) * (0.85 + 0.3 * n2(p * 0.9));

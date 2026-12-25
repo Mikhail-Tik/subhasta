@@ -83,3 +83,16 @@ export function dryness(dayOfYear: number): number {
   const a = STRAW[i]!, b = STRAW[(i + 1) % STRAW.length]!, to = b[0] > a[0] ? b[0] : b[0] + 365;
   return lerp(a[1], b[1], smoothstep(0, 1, (d - a[0]) / (to - a[0])));
 }
+
+export type Season = 'leaf' | 'autumn' | 'bare';
+/** The leaves on a day of the year at a latitude (the rule and its bounds: field3d/room/treekit.ts seasonOf): in leaf, turning (`k`, how far
+ *  the autumn has come, 0..1) or bare. One rule for the 1:1 scenes, the battlefields and their woods afar. */
+export function foliageOn(dayOfYear: number, lat: number): { season: Season; k: number } {
+  const doy = lat < 0 ? ((dayOfYear + 182 - 1) % 365) + 1 : ((((dayOfYear - 1) % 365) + 365) % 365) + 1;
+  const a = Math.min(Math.max(Math.abs(lat), 35), 66);
+  const bare = 296 + (57 - a) * 3.2, turned = bare - 22, turning = bare - 58;
+  const leaf = 128 + (a - 55) * 3, buds = leaf - 18;
+  if (doy >= bare || doy < buds) return { season: 'bare', k: 1 };
+  if (doy >= turning) return { season: 'autumn', k: Math.min(1, (doy - turning) / (turned - turning)) };
+  return { season: 'leaf', k: 0 };
+}

@@ -6,6 +6,7 @@
    by kind. All of it «реконструкция»: no forest survey of 1812 is used. Each tree is one quad turned to the eye, its shape and
    its light made in the fragment shader (crown by kind, clumps of leaves, a birch's white bark, the low sun through the edge).
    Only trees within `radius` of the eye are listed; beyond it the land raises the wood's canopy (TERRAIN_VS). One draw call.
+   Round a man on foot the same trees stand in the round (field3d/neartrees.ts) and the quads give way to them dot by dot.
 
    Grass. A square of tufts round the eye, snapped to a fixed grid of the land, so a tuft does not swim as the eye moves. What a
    tuft is depends on the ground under it: stubble on the reaped rye, standing oats to the knee, aftergrass in the meadows, a few
@@ -30,7 +31,15 @@ float ground(vec2 xz) {
   return h - uCurve * dot(xz, xz);
 }`;
 
-const LIGHT_GLSL = /* glsl */ `
+/** which share of a tree is drawn in the round at its distance from the eye (0: the quad alone), and the grain by which one gives way
+ *  to the other: the same numbers in both shaders, so every dot of the screen belongs to one of the two */
+export const NEAR_GLSL = /* glsl */ `
+uniform vec2 uNear;
+float nearShare(vec2 at, vec3 eye) { return uNear.y <= 0.0 ? 0.0 : 1.0 - smoothstep(uNear.x, uNear.y, length(vec3(at.x, ground(at) + 1.7, at.y) - eye)); }
+/* the share of a spruce's height that has no boughs, in a wood */
+float spruceFoot(float seed) { return 0.05 + 0.13 * fract(seed * 7.31); }`;
+export const GRAIN_GLSL = /* glsl */ `float grain(vec2 px) { return fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715)))); }`;
+export const LIGHT_GLSL = /* glsl */ `
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
 uniform sampler2D uShade; uniform float uShadeOn;
 ${AIR_GLSL}
@@ -44,8 +53,9 @@ float sunlit(vec2 xz) {
 const TREE_VS = /* glsl */ `
 ${GROUND_GLSL}
 uniform vec3 uEye; uniform float uTreeR;
+${NEAR_GLSL}
 attribute vec4 aTree;
-varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
+varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
 void main() {
   float kind = floor(aTree.w), seed = fract(aTree.w);
   vec2 xz = aTree.xy;
@@ -61,22 +71,31 @@ void main() {
   vec3 up = normalize(mix(vec3(0.0, 1.0, 0.0), upB, smoothstep(0.35, 0.9, f.y)));
   vec3 p = base + right * position.x * W + up * position.y * H;
   vUv = vec2(position.x, position.y);
+  vNear = nearShare(xz, uEye);
+  if (vNear >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   vKind = kind; vSeed = seed; vW = p; vRight = right; vUp = up; vTo = f;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
 }`;
 
 const TREE_FS = /* glsl */ `
-uniform vec4 uHRect;
+uniform vec4 uHRect; uniform vec2 uFoliage;   /* how far the autumn has come; 1 the leaves are down (core/season.ts) */
 ${LIGHT_GLSL}
-varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
+${GRAIN_GLSL}
+varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 void main() {
+  if (vNear > 0.0 && grain(gl_FragCoord.xy) <= vNear) discard;
+#ifdef WINTER_SQUARE
+  float bare = 1.0;
+#else
+  float bare = uFoliage.y;
+#endif
   float x = vUv.x, y = vUv.y, k = vKind, s = vSeed;
   /* the crown: its half-width at this height, as a share of the quad's half-width, by kind */
   float lo, hw, cy;
   if (k < 0.5) {            /* spruce: a cone of drooping tiers down to the ground */
-    lo = 0.06; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
+    lo = 0.03 + 0.13 * fract(s * 7.31); float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
     hw = pow(1.0 - t, 0.95) * (0.78 + 0.22 * fract(y * (11.0 + s * 4.0) + s)); cy = 0.4;
   } else if (k < 1.5) {     /* pine: a tall bare trunk, a flat, broken crown */
     lo = 0.55 + s * 0.1; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
@@ -108,9 +127,8 @@ void main() {
   float crown = y > lo - .02 ? 1.-smoothstep(edge-.062,edge+.042,r) : 0.;
   if (k > 1.5 && k < 4.5 && r < hw*.8)
     crown *= smoothstep(.08,.23,n2(q*1.6+7.) + .26*(tuft-.4));
-#ifdef WINTER_SQUARE
   /* the leaves are down: boughs going up and out of the trunk, finer and finer, the twigs a brown haze round them */
-  if (k > 1.5) {
+  if (k > 1.5 && bare > 0.5) {
     float out_ = abs(x), bend = y - out_*(1.15 + .5*n2(vec2(s*9.,floor(y*7.)))) + .03*n2(vec2(out_*19.,y*11.)+s*7.);
     float wide = fwidth(bend*9.);
     float bough = 1. - smoothstep(.07+wide, .15+wide*1.5, abs(fract(bend*9. + s*3. + (x > 0. ? .43 : 0.)) - .5)*(1.+1.6*r));
@@ -120,7 +138,6 @@ void main() {
     float inside = y > lo - .02 ? 1.-smoothstep(hw*.86,hw*1.02,r) : 0.;
     crown = inside * max(max(bough*(1.-.5*r), twig*.9), mix(haze, .5, 1.-detail));
   }
-#endif
   /* the trunk */
   float tw = (k < 1.5 ? .043 : .036) * (1.-.74*y);
   float trunk = k < 4.5 ? (1.-smoothstep(tw*.65,tw,abs(x)))*step(y,k < .5 ? .25 : cy) : 0.;
@@ -132,15 +149,17 @@ void main() {
   vec3 n = normalize(vRight * nx * 0.9 + vUp * ny * 0.55 + vTo * sqrt(max(0.05, 1.0 - nx * nx * 0.8)));
   vec3 leaf = k < 0.5 ? vec3(0.11, 0.18, 0.12) : k < 1.5 ? vec3(0.19, 0.26, 0.15) : k < 2.5 ? vec3(0.32, 0.41, 0.18)
             : k < 3.5 ? vec3(0.29, 0.37, 0.17) : k < 4.5 ? vec3(0.22, 0.30, 0.14) : vec3(0.26, 0.33, 0.17);
-  /* early September: some birches and aspens turning */
-  if (k > 1.5 && k < 3.5) leaf = mix(leaf, vec3(0.62, 0.55, 0.20), step(0.78, h1(vec2(s, 3.0))) * (0.5 + 0.5 * n2(q * 0.7)));
+  /* some birches and aspens turning in early September, all by the end of the autumn, the oaks later and browner */
+  if (k > 1.5 && k < 3.5) leaf = mix(leaf, vec3(0.62, 0.55, 0.20), step(1.0 - max(0.06, 1.1 * uFoliage.x), h1(vec2(s, 3.0))) * (0.5 + 0.5 * n2(q * 0.7)));
+  else if (k > 3.5) leaf = mix(leaf, vec3(0.45, 0.34, 0.16), smoothstep(0.35, 1.0, uFoliage.x));
   leaf *= (.7+.91*clump*clump)*(.79+.42*tuft);
   n = normalize(n + vRight*(tuft-.5)*.61 + vUp*(clump-.4)*.74);
   vec3 bark = k > 1.5 && k < 2.5 ? mix(vec3(0.86, 0.85, 0.80), vec3(0.12, 0.11, 0.10), step(0.72, n2(vec2(x * 40.0, y * 70.0 + s * 9.0))))
             : k > 0.5 && k < 1.5 ? mix(vec3(0.33, 0.24, 0.17), vec3(0.62, 0.38, 0.22), smoothstep(0.3, 0.55, y)) : vec3(0.27, 0.24, 0.21);
+  if (k > 1.5 && bare > 0.5) leaf = vec3(.27,.225,.19)*(.8+.4*tuft);
 #ifdef WINTER_SQUARE
   /* wood and twigs, a line of snow on their upper side; the fir keeps its needles under snow */
-  if (k > 1.5) { leaf = vec3(.27,.225,.19)*(.8+.4*tuft); leaf = mix(leaf, vec3(.8,.86,.93), .34*smoothstep(.5,.8,n2(q*3.3+11.))); }
+  if (k > 1.5) { leaf = mix(leaf, vec3(.8,.86,.93), .34*smoothstep(.5,.8,n2(q*3.3+11.))); }
   else leaf = mix(leaf, vec3(.8,.86,.93), smoothstep(.38,.66,clump+.25*tuft-.1));
 #endif
   vec3 base = crown > 0.5 ? leaf : bark;
@@ -149,7 +168,7 @@ void main() {
   /* the low sun through the crown's edge, when the eye looks towards it */
   float through = pow(max(dot(-vTo, uSun), 0.0), 4.0) * (1.0 - clump) * crown * 0.8;
   float inner = mix(.77, 1., smoothstep(.08, .85, r));
-  vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
+  vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5) * (1.0 + 0.4 * (1.0 - smoothstep(20.0, 90.0, length(vW - uEye))));
   float fringe = smoothstep(.26,.85,r+.45*clump) * crown;
   vec3 col = base * (amb * inner + uSunColour * (sun*.89 + through) * lit);
   col += leaf * uSunColour * fringe * (.18+.43*max(0.,dot(vRight*nx,uSun))) * lit;
@@ -167,6 +186,9 @@ export class Trees {
   private readonly at = new THREE.Vector2(1e9, 1e9);
   readonly uniforms: Record<string, THREE.IUniform>;
   count = 0;
+  /** the trees listed now, four numbers each — x, z, height, kind + its own number — and how many times they were listed */
+  get list(): Float32Array { return this.attr.array as Float32Array; }
+  listed = 0;
 
   constructor(private readonly g: Ground, private readonly cover: Cover, shared: Record<string, THREE.IUniform>, public radius = 1100) {
     this.geometry.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
@@ -174,7 +196,7 @@ export class Trees {
     this.attr = new THREE.InstancedBufferAttribute(new Float32Array(4 * 4096), 4);
     this.geometry.setAttribute('aTree', this.attr);
     this.geometry.instanceCount = 0;
-    this.uniforms = { ...shared, uTreeR: { value: radius } };
+    this.uniforms = { ...shared, uTreeR: { value: radius }, uNear: { value: new THREE.Vector2() }, uFoliage: shared.uFoliage ?? { value: new THREE.Vector2() } };
     this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({
       vertexShader: TREE_VS, fragmentShader: TREE_FS, uniforms: this.uniforms, side: THREE.DoubleSide, alphaToCoverage: true,
     }));
@@ -240,7 +262,7 @@ export class Trees {
     (this.attr.array as Float32Array).set(out);
     this.attr.needsUpdate = true;
     this.geometry.instanceCount = n;
-    this.count = n;
+    this.count = n; this.listed++;
   }
 
   dispose(): void { this.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }

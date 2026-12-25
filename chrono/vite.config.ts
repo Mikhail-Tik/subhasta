@@ -154,6 +154,9 @@ export default defineConfig({
           /* the time machine's 1:1 scenes: the engine (field3d/room, with the scenes' shapes) in one part and every scene's data in
              another, both read when a scene opens; a new scene adds bytes, not a file (the preview artifact holds at most 185) */
           { name: 'timemachine', test: /src[\\/]field3d[\\/]room(?![\\/](shapes[\\/]|(heads|faces)\.generated\.json))/ },
+          /* …the shapes of the trees (treekit, leaves, wind) in a small part of their own: a battlefield plants the same trees round a man on
+             foot (L-60, field3d/neartrees.ts) without reading the 1:1 scenes' engine */
+          { name: 'timetrees', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/](treekit|leaves|wind)\.ts$/ },
           /* …the detailed heads of the key people (P-11, field3d/room/heads.generated.json) in a part of their own, read with the engine:
              with four heads the engine was 1206 KB on 24 Dec */
           { name: 'timeheads', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/](heads|faces)\.generated\.json$/ },

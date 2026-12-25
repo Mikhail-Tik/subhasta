@@ -217,3 +217,11 @@ vec3 matt(vec3 c, vec3 n, vec3 w, float lit) {
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5) * ao;
   return c * (amb * .96 + (uSunColour * sun * .88 + edgeLight(n,w)) * lit);
 }`;
+
+/** the sun through the crowns: spots that lie on the floor of a wood and climb its trunks, moving with the sun (a reconstruction); `up` — how
+ *  far below the crowns the point is. Needs n2 and uSun. */
+export const DAPPLE_GLSL = /* glsl */ `
+float dapple(vec2 p, float up) {
+  vec2 q = p - uSun.xz / max(uSun.y, 0.25) * up;
+  return smoothstep(0.6, 0.72, n2(q * 0.42) * 0.55 + n2(q * 1.7 + 5.0) * 0.45);
+}`;

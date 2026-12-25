@@ -23,7 +23,7 @@ import { airAt, type AirNow } from '../core/air';
 import { battleClock, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
-import { inWinter } from '../core/season';
+import { foliageOn, inWinter } from '../core/season';
 import { PALETTE } from '../globe/tokens';
 import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, Lesson, LessonPerspective, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
 import { GroundLesson, type Seen } from './lesson';
@@ -47,6 +47,7 @@ import { FRIENDS_LINE, FRIENDS_NEAR, HIT_BASIS, hitLine, meets, menNear, type Me
 import { firearmOf, flight, GUN_BASIS, GUN_PROVENANCE, lineMeets, MISFIRE_LINE, reachLine, shotLine, stepDone, stepNow, STEPS_BASIS, stray, strayed } from './musket';
 import { Fire } from './fire';
 import { Blaze } from './blaze';
+import { NearTrees } from './neartrees';
 import { Grass, Trees } from './trees';
 import { City, type CityCard, FRINGE } from './city';
 import { Life, type LifeCard, type LifeFile } from './life';
@@ -259,6 +260,9 @@ export class FieldView {
   private sunNow = new THREE.Vector3(0, 1, 0);
   /** snow lies here on the day of the clock (core/season.ts) */
   protected winter = false;
+  /** the leaves of the day of the clock (core/season.ts foliageOn): x how far the autumn has come, y 1 when they are down */
+  private readonly foliage = { value: new THREE.Vector2() };
+  private wood: NearTrees | null = null;
   /** the air of the hour: the sources' fog, haze, smoke and rain (core/air.ts) */
   private airNow: AirNow | null = null;
   /** the light of the hour (common.ts airOf), and the town's fire as one glow: its centre, radius and strength (0..1) */
@@ -532,7 +536,7 @@ export class FieldView {
       uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!, uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!,
       ...airOfCrowd(u),
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
-      uLand: { value: cover.tex }, uTreeR: { value: 1100 },
+      uLand: { value: cover.tex }, uTreeR: { value: 1100 }, uFoliage: this.foliage,
       uCity: { value: null }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uCityFade: { value: 0 }, uYard: { value: null }, uYardOn: { value: 0 }, uCut: { value: null }, uCutRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCutOn: { value: 0 },
       uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
       /* the marked water: a river of the time is drawn as water; a modern reservoir (the manifest says «водохранилище») stays hatched */
@@ -561,7 +565,7 @@ export class FieldView {
     /* the woods near the eye, tree by tree, and the grass at its feet */
     const lightShared = {
       uHeight: u.uHeight!, uHRect: u.uHRect!, uCurve: u.uCurve!, uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!,
-      uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!, uShade: u.uShade!, uShadeOn: u.uShadeOn!, uTime: u.uTime!, ...airOfCrowd(u),
+      uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!, uShade: u.uShade!, uShadeOn: u.uShadeOn!, uTime: u.uTime!, uFoliage: this.foliage, ...airOfCrowd(u),
     };
     this.light = lightShared;
     const run = s ? courses(g.streams(s)) : [], brooks = this.plan?.city ? townBrooks(run, this.plan.city.blocks) : run;
@@ -587,6 +591,9 @@ export class FieldView {
     this.grass = new Grass(lightShared, cover.tex, g.grid, terrainUniforms, undefined, undefined, g.brooks, g.lanes);
     this.scene.add(this.trees.mesh, this.grass.mesh);
     this.trees.mesh.layers.enable(CASTS);
+    /* L-60: round a man on foot the same trees in the round; their shadows stay the flat trees' (turned to the sun) */
+    this.wood = new NearTrees(this.trees, lightShared, (o) => this.post.warm(this.o.renderer, o, this.camera, this.scene));
+    this.scene.add(this.wood.mesh); this.owned.push(this.wood);
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
     this.scene.add(this.persons.group);
     this.owned.push(this.persons);
@@ -848,6 +855,10 @@ export class FieldView {
     const winter = this.winter = inWinter(day, g.m.origin.lat, g.m.origin.lng);
     const density = winter ? .00074 : b.id === 'moscow' || b.id === 'smolensk' ? .00055
       : b.id === 'petersburg' ? .0004 : b.id === 'austerlitz' ? .00029 : .00023;
+    /* the leaves of the day: Austerlitz is fought among bare boughs, Borodino under the first yellow ones */
+    const leaves = foliageOn(day, g.m.origin.lat);
+    this.foliage.value.set(leaves.k * (leaves.season === 'bare' ? 0 : 1), leaves.season === 'bare' ? 1 : 0);
+    void this.wood?.dress(leaves.season);
     this.airBase = density;
     this.seaLevelDensity = density * (1 + 1.35 * this.airNow.rain + .76 * this.airNow.smoke + .44 * this.airNow.haze);
     // A snow field returns a much cooler, brighter fill to the underside of forms.
@@ -1022,6 +1033,7 @@ export class FieldView {
     this.units.sort(unitOrder);
     crowd.update(this.camera, this.sec);
     this.trees!.update(this.camera.position);
+    this.wood?.update(this.camera.position, above);
     this.grass!.update(this.camera.position, above);
     this.shadow!.bake(r, this.sunNow);
     this.sky.mesh.position.copy(this.camera.position);
@@ -2103,6 +2115,7 @@ export class FieldView {
     if (cpu) Object.assign(t, { near: 70, mid: 320, far: 10500, trees: 240 });
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
+    this.wood?.setRadius(cpu ? 24 : { high: 60, mid: 44, low: 28 }[tier]);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
     this.grass?.setShare(t.grass);
   }

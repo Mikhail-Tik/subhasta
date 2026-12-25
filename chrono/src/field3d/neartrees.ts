@@ -1,0 +1,230 @@
+/* field3d/neartrees.ts — the trees a man on foot stands among (L-60): the same trees as field3d/trees.ts lists, at the same places, of the
+   same height and kind, but with a trunk, limbs and leaves in the round (field3d/room/treekit.ts, the trees of the 1:1 scenes). Within
+   `near` metres of the eye the tree in the round stands; over the last third of the way the flat one takes its place, dot by dot, so
+   nothing jumps. One draw a kind, eight at most, only the kinds that stand there. What the wind does is a function of the battle's time,
+   which trees are drawn — of the eye: a frame jumped to is the frame walked to.
+
+   The shapes are read when the ground opens and built in the page's rests; until then, and where they fail, the flat trees stand alone.
+   All of it «реконструкция»: no forest survey of 1812 is used. */
+import * as THREE from 'three';
+import type { Tree } from '../types/sandbox';
+import type { Season } from '../core/season';
+import { DAPPLE_GLSL } from './materials';
+import { GRAIN_GLSL, GROUND_GLSL, LIGHT_GLSL, NEAR_GLSL, type Trees } from './trees';
+
+/** the shapes that stand for the kinds of the list (trees.ts: 0 spruce, 1 pine, 2 birch, 3 aspen, 4 oak, 5 bush); an orchard's low «oak» is
+ *  an apple tree, a tall bush by a yard or a brook a willow; an aspen has the lime's limbs, narrowed, in its own bark */
+export const SHAPES: readonly Tree[] = ['spruce', 'pine', 'birch', 'lime', 'oak', 'shrub', 'apple', 'willow'];
+export const shapeOf = (kind: number, height: number): number => (kind === 4 && height < 9 ? 6 : kind === 5 && height > 5.3 ? 7 : kind);
+
+/** the leaves of the flat trees (trees.ts TREE_FS), so that a tree keeps its colour as one walks up to it; what they turn to in autumn */
+const LEAVES: readonly (readonly [readonly number[], readonly number[]])[] = [
+  [[0.13, 0.21, 0.14], [0.13, 0.21, 0.14]], [[0.19, 0.26, 0.15], [0.19, 0.26, 0.15]], [[0.32, 0.41, 0.18], [0.62, 0.55, 0.20]], [[0.29, 0.37, 0.17], [0.62, 0.53, 0.20]],
+  [[0.22, 0.30, 0.14], [0.45, 0.33, 0.15]], [[0.26, 0.33, 0.17], [0.44, 0.36, 0.17]], [[0.25, 0.33, 0.15], [0.45, 0.40, 0.17]], [[0.30, 0.37, 0.20], [0.52, 0.49, 0.22]],
+];
+
+const NEAR_VS = /* glsl */ `
+${GROUND_GLSL}
+uniform vec3 uEye; uniform float uTime; uniform vec2 uFoliage;
+${NEAR_GLSL}
+attribute vec4 aTree;
+attribute vec3 tint; attribute vec3 turned; attribute vec3 bend; attribute vec2 card;
+varying vec3 vW; varying vec3 vN; varying vec3 vC; varying vec2 vCard; varying vec4 vHow;   /* x in leaf 1, a twig .5, bark 0; y how much of it stands; z height above its foot (m); w the height the lowest boughs begin at */
+varying vec3 vOwn;
+float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+  float kind = floor(aTree.w), s = fract(aTree.w), H = aTree.z;
+  vec2 at = aTree.xy;
+  float keep = nearShare(at, uEye);
+  if (keep <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  float a = fract(s * 71.3) * 6.2832, c = cos(a), n = sin(a), broad = 0.86 + 0.28 * fract(s * 13.7);
+  if (kind > 2.5 && kind < 3.5) broad *= 0.72;
+  vec3 p = position * vec3(broad, 1.0, broad);
+  p.xz = mat2(c, n, -n, c) * p.xz;
+  vec3 q = normal; q.xz = mat2(c, n, -n, c) * q.xz;
+  /* the wind along x, as the grass has it: a lean with the gust, a swing across it, the leaves' own flutter */
+  float tl = uTime - at.x * 0.08, ph = s * 6.2832;
+  float gust = 0.75 + 0.15 * sin(tl * 0.21) + 0.1 * sin(tl * 0.53 + 1.3);
+  p.x += bend.x * gust * (0.55 + 0.45 * sin(tl * 1.3 + ph) + 0.15 * sin(tl * 2.9 + ph * 1.7));
+  p.z += bend.x * 0.25 * sin(tl * 1.1 + ph * 2.3);
+  p += normal * bend.y * (0.6 + 0.4 * gust) * sin(uTime * 5.1 + dot(position, vec3(47.0, 29.0, 37.0)) + ph);
+  vec3 w = vec3(at.x, ground(at) - 0.12, at.y) + p * H;
+  vW = w; vN = q; vCard = card; vOwn = position * H;
+  /* some birches and aspens have turned (the flat trees' own rule); everything turns by the end of the autumn */
+  float now = kind > 1.5 ? (kind < 3.5 ? step(1.0 - max(0.06, 1.1 * uFoliage.x), h1(vec2(s, 3.0))) : smoothstep(0.35, 1.0, uFoliage.x)) : 0.0;
+  vC = mix(tint, turned, now) * (0.9 + 0.2 * fract(s * 29.3));
+  /* in the depth of a wood a spruce has lost its lowest boughs: each at its own height */
+  vHow = vec4(bend.z, keep, p.y * H, kind < 0.5 ? spruceFoot(s) * H : 0.0);
+  gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
+}`;
+
+const NEAR_FS = /* glsl */ `
+uniform vec4 uHRect;
+${LIGHT_GLSL}
+${GRAIN_GLSL}
+uniform sampler2D uLeaves; uniform vec3 uSheet;   /* the painted leaves: the sheet's size in dots, where its twigs begin */
+varying vec2 vCard; varying vec3 vW; varying vec3 vN; varying vec3 vC; varying vec4 vHow; varying vec3 vOwn;
+float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+${DAPPLE_GLSL}
+/* the cut of field3d/room/leaves.ts (LEAF_CUT_GLSL): what is not leaf is thrown away, the leaf's own tone comes back; bark is whole */
+float leafCut(float edge) {
+  vec2 px = vCard * uSheet.xy; float l = max(0.0, 0.5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))));
+  if (vCard.x < 0.0) return 1.0;
+  vec4 leaf = texture2D(uLeaves, vCard);
+  if (leaf.a * (1.0 + (vCard.x > uSheet.z ? 0.42 * min(l, 2.0) : 0.28 * l)) < 0.5 + edge) discard;
+  return leaf.r / max(leaf.a, 0.3) * 1.4;
+}
+void main() {
+  float dot_ = grain(gl_FragCoord.xy);
+  vec3 ray = vW - uEye; float d = length(ray); ray /= max(d, 1e-3);
+  bool leafy = vHow.x > 0.8;
+  float tone = 1.0;
+  if (vHow.x > 0.1) {
+    /* a card seen from its side is cut away, or it would show as a line */
+    float side = abs(dot(normalize(cross(dFdx(vW), dFdy(vW))), ray));
+    tone = leafCut(1.2 * (1.0 - smoothstep(0.08, 0.34, side)));
+    if (d < 1.7 && dot_ > smoothstep(0.5, 1.7, d)) discard;            /* the bough one has just pushed aside */
+    if (vHow.z < vHow.w * (0.8 + 0.5 * n2(vOwn.xz * 1.3 + vHow.w))) discard;
+  }
+  if (dot_ > vHow.y) discard;
+  vec3 n = normalize(vN);
+  vec3 base = vC * tone;
+  if (leafy) base *= 0.72 + 0.56 * n2(vOwn.xy * 2.3 + vOwn.zz * 1.7);
+  else {
+    /* bark: furrows up the trunk, moss at its foot on the shaded side */
+    float r = n2(vec2(atan(vOwn.z, vOwn.x) * 9.0, vOwn.y * 2.2)) * 0.6 + n2(vec2(atan(vOwn.z, vOwn.x) * 23.0, vOwn.y * 5.0)) * 0.4;
+    base *= 0.72 + 0.5 * r;
+    base = mix(base, vec3(0.24, 0.29, 0.14), 0.55 * (1.0 - smoothstep(0.2, 1.6, vHow.z)) * smoothstep(0.35, 0.65, r) * step(0.05, vHow.z));
+  }
+#ifdef WINTER_SQUARE
+  base = mix(base, vec3(0.8, 0.86, 0.93), (leafy ? 0.85 : 0.55) * smoothstep(0.25, 0.75, n.y + 0.3 * tone - 0.2));
+#endif
+  float lit = sunlit(vW.xz) * sunShadow(vW + uSun * 1.6);
+  /* under the crowns: the spots of sun that lie on the floor climb the trunks */
+  lit = max(lit, 0.6 * dapple(vW.xz, max(0.0, 13.0 - vHow.z)) * (1.0 - smoothstep(6.0, 12.0, vHow.z)) * smoothstep(0.0, 0.2, uSun.y));
+  float sun = max(dot(n, uSun), 0.0), back = max(dot(-n, uSun), 0.0);
+  float glow = leafy ? 0.3 * back + 0.8 * pow(max(dot(ray, uSun), 0.0), 4.0) : 0.0;   /* light through the leaf */
+  vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5) * (1.0 + 0.4 * (1.0 - smoothstep(20.0, 90.0, d)));
+  vec3 col = base * (amb * (leafy ? 0.95 : 0.8) + uSunColour * (sun * 0.89 + glow) * lit);
+  gl_FragColor = vec4(inAir(col, vW, d), 1.0);
+}`;
+
+/** the shape made a unit tall, in the field's own colours: what the shader needs a vertex, the rest let go */
+export function unitShape(g: THREE.BufferGeometry, shape: number, H: number, summerG: number, sway: readonly [number, number]): THREE.InstancedBufferGeometry {
+  const out = new THREE.InstancedBufferGeometry(), p = g.getAttribute('position'), n = p.count;
+  const pos = g.getAttribute('position').array as Float32Array, col = g.getAttribute('color').array as Float32Array, leaf = g.getAttribute('leaf').array as Float32Array, sw = g.getAttribute('sway').array as Float32Array;
+  const P = new Float32Array(n * 3), T = new Uint8Array(n * 4), F = new Uint8Array(n * 4), B = new Float32Array(n * 3);
+  const [green, gold] = LEAVES[shape]!, byte = (v: number): number => Math.round(255 * Math.max(0, Math.min(1, v)));
+  for (let i = 0; i < n; i++) {
+    const isLeaf = leaf[i]! > 0.8, k = isLeaf ? Math.min(1.35, col[i * 3 + 1]! / summerG) : 1;
+    for (let c = 0; c < 3; c++) {
+      P[i * 3 + c] = pos[i * 3 + c]! / H;
+      /* bark by the eye's scale, as the flat trees' own colours are given */
+      const bark = Math.pow(Math.max(0, col[i * 3 + c]!), 1 / 2.2) * (shape === 3 && c === 1 ? 1.06 : 1);
+      T[i * 4 + c] = byte(isLeaf ? green[c]! * k : bark); F[i * 4 + c] = byte(isLeaf ? gold[c]! * k : bark);
+    }
+    B[i * 3] = (sw[i]! * sway[0]) / H; B[i * 3 + 1] = leaf[i]! > 0 ? sway[1] / H : 0; B[i * 3 + 2] = isLeaf ? 1 : leaf[i]! > 0 ? 0.5 : 0;
+  }
+  out.setAttribute('position', new THREE.BufferAttribute(P, 3));
+  out.setAttribute('normal', g.getAttribute('normal').clone());
+  out.setAttribute('tint', new THREE.BufferAttribute(T, 4, true)); out.setAttribute('turned', new THREE.BufferAttribute(F, 4, true));
+  out.setAttribute('bend', new THREE.BufferAttribute(B, 3)); out.setAttribute('card', g.getAttribute('card').clone());
+  out.instanceCount = 0;
+  return out;
+}
+
+const rest = (): Promise<void> => new Promise((r) => { if (typeof requestIdleCallback === 'function') requestIdleCallback(() => r(), { timeout: 400 }); else setTimeout(r, 16); });
+
+export class NearTrees {
+  /** holds the kinds' meshes; its own geometry is empty, its material theirs (so winter finds it before the shapes are read) */
+  readonly mesh: THREE.Mesh;
+  private readonly kinds: (THREE.Mesh<THREE.InstancedBufferGeometry> | null)[] = SHAPES.map(() => null);
+  private readonly material: THREE.ShaderMaterial;
+  private readonly at = new THREE.Vector3(1e9, 1e9, -1);
+  private sheet: { drop(): void } | null = null;
+  private season: Season | null = null;
+  private built: Season | null = null;
+  private dead = false;
+  private busy = false;
+  private failed = false;
+  /** trees listed at the last crossing, for the tests */
+  count = 0;
+
+  constructor(private readonly trees: Trees, shared: Record<string, THREE.IUniform>, private readonly warm: (o: THREE.Object3D) => Promise<unknown> = () => Promise.resolve()) {
+    this.material = new THREE.ShaderMaterial({ uniforms: { ...shared, uNear: trees.uniforms.uNear!, uFoliage: trees.uniforms.uFoliage!, uLeaves: { value: null }, uSheet: { value: new THREE.Vector3(1, 1, 1) } },
+      vertexShader: NEAR_VS, fragmentShader: NEAR_FS, side: THREE.DoubleSide });
+    this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.material);
+    this.mesh.name = 'Деревья вокруг зрителя'; this.mesh.frustumCulled = false;
+  }
+
+  /** The leaves of the day: the shapes are built for it (again, when a clock runs from winter into summer). */
+  async dress(season: Season): Promise<void> {
+    this.season = season;
+    if (this.busy || this.dead || this.failed || this.built === season) return;
+    this.busy = true;
+    try {
+      const [{ LEAF, SWAY, treeGeometry, TREE_HEIGHT }, { leafSheet, TILES }] = await Promise.all([import('./room/treekit'), import('./room/leaves')]);
+      if (this.dead) return;
+      if (!this.sheet) {
+        const sheet = leafSheet(); this.sheet = sheet;
+        this.material.uniforms.uLeaves!.value = sheet.map;
+        const { width, height } = sheet.map.image as { width: number; height: number };
+        (this.material.uniforms.uSheet!.value as THREE.Vector3).set(width, height, TILES.twigs / Object.keys(TILES).length);
+      }
+      const want = this.season, fresh: THREE.InstancedBufferGeometry[] = [];
+      for (const [i, tree] of SHAPES.entries()) {
+        await rest(); if (this.dead) { for (const g of fresh) g.dispose(); return; }
+        const g = treeGeometry(tree, want === 'bare' ? 'bare' : 'leaf', 6);
+        fresh.push(unitShape(g, i, TREE_HEIGHT[tree], new THREE.Color(LEAF[tree][0]).g, SWAY[tree])); g.dispose();
+      }
+      const first = fresh.map((g) => { const m = new THREE.Mesh(g, this.material); m.frustumCulled = false; m.visible = false; return m; });
+      try { await this.warm(first[0]!); } catch { /* made at the first frame instead */ }
+      if (this.dead) { for (const g of fresh) g.dispose(); return; }
+      this.kinds.forEach((m, i) => { if (m) { this.mesh.remove(m); m.geometry.dispose(); } this.kinds[i] = first[i]!; this.mesh.add(first[i]!); });
+      this.built = want; this.at.z = -1;
+    } catch { this.failed = true; /* the flat trees stand alone */ } finally { this.busy = false; }
+    if (!this.failed && this.season !== this.built) void this.dress(this.season);
+  }
+
+  /** How far from the eye the trees stand in the round, metres (by the tier of the picture); 0 — nowhere. */
+  setRadius(r: number): void { this.radius = r; this.at.z = -1; }
+  private radius = 60;
+
+  /** Lists the trees round the eye again when it crosses into another square of 12 m; from the air none are needed. */
+  update(eye: THREE.Vector3, above: number): void {
+    const on = this.built !== null && this.radius > 0 && above < this.radius + 25;
+    (this.trees.uniforms.uNear!.value as THREE.Vector2).set(on ? this.radius * 0.66 : 0, on ? this.radius : 0);
+    this.mesh.visible = on;
+    if (!on) return;
+    const x = Math.round(eye.x / 12) * 12, z = Math.round(eye.z / 12) * 12;
+    if (x === this.at.x && z === this.at.y && this.at.z === this.trees.listed) return;
+    this.at.set(x, z, this.trees.listed);
+    const L = this.trees.list, n = this.trees.count, R2 = (this.radius + 9) ** 2, by: number[][] = SHAPES.map(() => []);
+    for (let i = 0; i < n * 4; i += 4) {
+      const dx = L[i]! - x, dz = L[i + 1]! - z;
+      if (dx * dx + dz * dz > R2) continue;
+      by[shapeOf(Math.floor(L[i + 3]!), L[i + 2]!)]!.push(L[i]!, L[i + 1]!, L[i + 2]!, L[i + 3]!);
+    }
+    this.count = 0;
+    this.kinds.forEach((m, k) => {
+      if (!m) return;
+      const list = by[k]!, g = m.geometry, had = g.getAttribute('aTree') as THREE.InstancedBufferAttribute | undefined, need = list.length / 4;
+      m.visible = need > 0; g.instanceCount = need; this.count += need;
+      if (!need) return;
+      if (!had || had.count < need) {
+        /* a longer list: the old buffer is given back with the geometry's binding before the new one takes its place */
+        if (had) g.dispose();
+        g.setAttribute('aTree', new THREE.InstancedBufferAttribute(new Float32Array(Math.ceil(need * 1.5) * 4), 4));
+      }
+      const to = g.getAttribute('aTree') as THREE.InstancedBufferAttribute;
+      (to.array as Float32Array).set(list); to.needsUpdate = true;
+    });
+  }
+
+  dispose(): void {
+    this.dead = true;
+    for (const m of this.kinds) m?.geometry.dispose();
+    this.mesh.geometry.dispose(); this.material.dispose(); this.sheet?.drop(); this.sheet = null;
+  }
+}

@@ -15,7 +15,7 @@ import { D2R } from '../core/math';
 import { AIR_GLSL } from './common';
 import { isGridFile, readGridFile } from './gridfile';
 import { LAND_GLSL, STRIP_GLSL } from './cover';
-import { LAND_MATERIAL_GLSL } from './materials';
+import { DAPPLE_GLSL, LAND_MATERIAL_GLSL } from './materials';
 import { fitBanks, riverOf, type River } from './river';
 
 const R_EARTH = 6371008.8;
@@ -369,6 +369,7 @@ float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 ${STRIP_GLSL}
 ${LAND_GLSL}
+${DAPPLE_GLSL}
 ${LAND_MATERIAL_GLSL}
 float line(float v, float stepv, float w) { float fw = max(fwidth(v), 1e-4); float d = abs(fract(v / stepv + 0.5) - 0.5) * stepv; return 1.0 - smoothstep(w * fw, (w + 1.2) * fw, d); }
 void main() {
@@ -555,8 +556,7 @@ void main() {
     float under = woodK * (1.0 - clamp(vCan / 10.0, 0.0, 1.0));
     /* the sun through the crowns: spots on the floor of a wood that move with it (a reconstruction) */
     if (under > 0.0 && d < 90.0 && uSun.y > 0.0) {
-      vec2 q = p - uSun.xz / max(uSun.y, 0.25) * 13.0;
-      rel = max(rel, under * 2.4 * smoothstep(0.6, 0.72, n2(q * 0.42) * 0.55 + n2(q * 1.7 + 5.0) * 0.45) * (1.0 - smoothstep(40.0, 90.0, d)) * smoothstep(0.0, 0.2, uSun.y));
+      rel = max(rel, under * 2.4 * dapple(p, 13.0) * (1.0 - smoothstep(40.0, 90.0, d)) * smoothstep(0.0, 0.2, uSun.y));
     }
     vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
     col = base * (amb * (0.85 - 0.12 * under) + uSunColour * (rel * 0.55 * (1.0 - 0.6 * under) + 0.05 * under));
