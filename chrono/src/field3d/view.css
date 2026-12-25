@@ -254,6 +254,21 @@
   background:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(var(--r) - 2px),rgba(212,175,55,.28) calc(var(--r) - 1px),
     rgba(7,9,13,.86) calc(var(--r) + 1px),rgba(7,9,13,.94) 100%)}
 .cg-g-glass[hidden]{display:none}
+/* F-39: a piece at the shoulder — its foot under the barrel, the flash of the priming by the face */
+.cg-g-gun{position:absolute;left:50%;bottom:clamp(5.4rem,13vh,7.6rem);translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:92vw;pointer-events:none}
+.cg-g-gun[hidden]{display:none}
+.cg-g-gun-label{margin:0;max-width:min(96ch,92vw);text-align:center;font:500 max(.8rem,12.5px)/1.35 var(--serif);color:var(--parch);text-wrap:balance;text-shadow:0 1px 3px rgba(7,9,13,.9)}
+.cg-g-gun-row{display:flex;gap:12px}
+.cg-g-gun-fire,.cg-g-gun-lower{pointer-events:auto;padding:6px 18px;border:1px solid rgba(255,255,255,.14);background:rgba(7,9,13,.55);color:var(--parch);
+  font:500 max(.72rem,12px)/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cg-g-gun-fire{border-color:rgba(200,62,43,.7)}
+.cg-g-gun-fire:hover,.cg-g-gun-fire:focus-visible{border-color:var(--vermilion);color:#fff}
+.cg-g-gun-lower:hover,.cg-g-gun-lower:focus-visible{border-color:var(--gold)}
+.cg-g-aiming .cg-g-marks,.cg-g-aiming .cg-g-tale{opacity:0;transition:opacity .25s}
+.cg-g-gun-flash{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(ellipse 46% 40% at 58% 62%,rgba(255,226,170,.85),rgba(255,170,90,.28) 45%,rgba(255,170,90,0) 72%)}
+.cg-g-gun-flash.is-on{animation:cg-g-gun-flash .22s ease-out}
+@keyframes cg-g-gun-flash{0%{opacity:.9}100%{opacity:0}}
+@media (max-width:640px){.cg-g-gun-row{flex-direction:column;gap:8px;align-items:stretch}}
 .cg-g-glass-foot{position:absolute;left:50%;top:calc(50% + var(--r) + 10px);translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:92vw}
 .cg-g-glass-note{margin:0;max-width:min(130ch,92vw);text-align:center;font:500 max(.8rem,12.5px)/1.3 var(--serif);color:var(--parch);opacity:.82;text-wrap:balance}
 .cg-g-glass-row{display:flex;align-items:center;gap:16px;max-width:92vw}

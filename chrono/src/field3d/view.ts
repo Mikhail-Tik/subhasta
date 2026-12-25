@@ -42,7 +42,8 @@ import { Narrator, type Voice } from './narrator';
 import { Post } from './post';
 import { preference, remember, Resolution, tiers, type Quality } from './shared/quality';
 import { Rain } from './rain';
-import { Smoke } from './smoke';
+import { Smoke, type Emission } from './smoke';
+import { firearmOf, flight, GUN_BASIS, GUN_PROVENANCE, lineMeets, MISFIRE_LINE, reachLine, shotLine, stepDone, stepNow, STEPS_BASIS, stray, strayed } from './musket';
 import { Fire } from './fire';
 import { Blaze } from './blaze';
 import { Grass, Trees } from './trees';
@@ -188,6 +189,15 @@ export class FieldView {
   private thingOn = '';
   /* F-37: a glass raised to the eye — its thing, the lens the eye had before, the round with its line and its button */
   private planLaid: GroundTactics | null = null;
+  /* F-39: a firearm levelled at the shoulder — its thing; the foot with what the piece can do and its buttons; how long till
+     it comes down after a pull; what the last pull did (said on the card); the viewer's own powder smoke */
+  private gun = '';
+  private readonly gunBox = document.createElement('div');
+  private readonly gunLabel = document.createElement('p');
+  private readonly gunFlash = document.createElement('div');
+  private gunDown = 0;
+  private gunSaid = '';
+  private ownSmoke: Emission[] = [];
   private glass = '';
   private glassWas = 45;
   private glassTold = 0;
@@ -357,6 +367,20 @@ export class FieldView {
       lower.addEventListener('click', () => this.lowerGlass());
       foot.className = 'cg-g-glass-foot';
       row.append(this.glassLabel, lower); foot.append(row, this.glassNote); this.glassBox.append(foot); this.layer.append(this.glassBox);
+    }
+    /* a piece at the shoulder (F-39): under the barrel, what it can do, «Огонь» and the way to bring it down; the flash of the
+       priming by the face */
+    {
+      const row = document.createElement('div'), fire = document.createElement('button'), lower = document.createElement('button');
+      this.gunBox.className = 'cg-g-gun'; this.gunBox.hidden = true;
+      this.gunLabel.className = 'cg-g-gun-label'; this.gunLabel.setAttribute('aria-live', 'polite'); row.className = 'cg-g-gun-row';
+      fire.type = 'button'; fire.className = 'cg-g-gun-fire'; fire.textContent = 'Огонь';
+      fire.addEventListener('click', () => this.fireGun());
+      lower.type = 'button'; lower.className = 'cg-g-gun-lower'; lower.textContent = 'Опустить ружьё';
+      lower.addEventListener('click', () => this.lowerGun());
+      row.append(fire, lower); this.gunBox.append(this.gunLabel, row);
+      this.gunFlash.className = 'cg-g-gun-flash'; this.gunFlash.setAttribute('aria-hidden', 'true');
+      this.layer.append(this.gunFlash, this.gunBox);
     }
     /* the relief's notice and disclaimer, as its licence asks them, stand in full in «О проекте и источниках» (ui/about.ts): the
        picture carries only the story (решение автора проекта 8 декабря 2026 г.) */
@@ -974,7 +998,8 @@ export class FieldView {
     // Sample the timeline once. Labels need the same poses, in rank order.
     this.units = unitsAt(this.o.battle, this.sec / 60);
     const smokeNow = this.army!.update(this.sec, this.camera.position, undefined, this.units);
-    this.smoke!.update(this.sec, smokeNow);
+    /* the viewer's own shots (F-39) smoke with the army's */
+    this.smoke!.update(this.sec, this.ownSmoke.length ? smokeNow.concat(this.ownSmoke) : smokeNow);
     this.fire!.update(this.sec, this.army!.shots, h / (2 * Math.tan((this.camera.fov * D2R) / 2)));
     const anim = this.film ? this.film.cut.timeAt(this.sec / 60) : this.sec;
     this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
@@ -2436,6 +2461,10 @@ export class FieldView {
     }
     /* the eye was taken elsewhere (a view from above, the film) with a thing up: it goes back to its place */
     if (busy && things.holding && (!this.walkerOn || this.rig.mode !== 'walk')) this.putThing();
+    /* F-39: a piece brought to the shoulder, or down; after a pull it comes down by itself — to be loaded again */
+    const aiming = things.aiming;
+    if (aiming !== this.gun) this.setGun(aiming);
+    if (this.gun && this.gunDown > 0 && (this.gunDown -= dt) <= 0) this.lowerGun();
     /* F-37: a glass put to the eye, or lowered */
     const looking = things.looking;
     if (looking !== this.glass) this.setGlass(looking);
@@ -2503,6 +2532,58 @@ export class FieldView {
     if (Math.hypot(c.x - e.x, c.z - e.z) < 300) return;
     this.lookFrom(e.x, e.z, ((Math.atan2(c.x - e.x, -(c.z - e.z)) * 180) / Math.PI + 360) % 360, -2, 1.7, 55);
   }
+  /** A piece is levelled at the shoulder (its thing's id) or brought down (''): the eye, which may have been looking down at
+   *  the thing, looks level over the barrel and turns freely; the card gives way to the foot. */
+  private setGun(id: string): void {
+    const w = this.walker;
+    this.gun = id; this.gunDown = 0;
+    this.layer.classList.toggle('cg-g-aiming', !!id);
+    this.gunBox.hidden = !id;
+    if (id) {
+      const p = this.things!.byId(id)!, arm = firearmOf(p.thing)!;
+      this.gunLabel.textContent = tie(reachLine(arm));
+      this.inspectBox.hidden = true;
+      if (w) {
+        const d = this.camera.getWorldDirection(new THREE.Vector3()).setY(0).normalize();
+        w.peer(d.multiplyScalar(400).add(this.camera.position), w.lens);
+      }
+      return;
+    }
+    if (w) { w.peer(null, w.lens); w.freeze(this.handHolds); }
+    this.drawThing();
+  }
+  private lowerGun(): void { if (this.gun) this.things?.level(this.gun, false); }
+  /** The trigger is pulled. A shot: the ball flies by the piece's own reckoning (field3d/musket.ts) and comes to earth where
+   *  it comes; smoke at the muzzle and at the pan, a puff where the ball struck, the recoil in the hand and in the eye; then
+   *  the piece comes down to be loaded. A miss of fire: nothing but a word, and the priming to be made anew. */
+  private fireGun(): void {
+    const things = this.things, g = this.ground, id = this.gun, p = things?.byId(id), arm = p && firearmOf(p.thing);
+    if (!things || !g || !p || !arm || this.gunDown > 0 || things.aiming !== id) return;
+    const r = things.fire(id);
+    if (!r || (!r.fired && !r.misfire)) return;
+    const cam = this.camera, fwd = cam.getWorldDirection(new THREE.Vector3());
+    const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+    const from = cam.position.clone().addScaledVector(fwd, 1.3).addScaledVector(up, -0.03), yaw = Math.atan2(fwd.x, -fwd.z);
+    this.ownSmoke = this.ownSmoke.filter((e) => this.sec - e.t <= e.life && e.t - this.sec < 60);
+    if (r.misfire) {
+      this.gunSaid = MISFIRE_LINE; this.gunLabel.textContent = tie(MISFIRE_LINE); this.gunDown = 1.4;
+    } else {
+      const fl = flight(arm, from, strayed(fwd, right, up, stray(id, r.n)), (x, z) => g.heightAt(x, z));
+      this.gunSaid = shotLine(fl, from, lineMeets(from, fwd, (x, z) => g.heightAt(x, z)));
+      this.gunLabel.textContent = tie(this.gunSaid); this.gunDown = 1.6;
+      const pan = cam.position.clone().addScaledVector(fwd, 0.5).addScaledVector(right, 0.07);
+      this.ownSmoke.push(
+        { t: this.sec, x: from.x, y: from.y, z: from.z, yaw, width: 0.3, count: 3, size: 1.1, life: 16, push: 4 },
+        { t: this.sec, x: pan.x, y: pan.y, z: pan.z, yaw, width: 0, count: 1, size: 0.32, life: 3.5, push: 0.3 },
+      );
+      /* the earth the ball throws up, when it comes down — by the battle's own clock */
+      if (fl.struck) this.ownSmoke.push({ t: this.sec + fl.seconds * Math.min(1, this.rate), x: fl.at.x, y: fl.at.y + 0.15, z: fl.at.z, yaw, width: 0, count: 1, size: 0.5, life: 3, push: 0 });
+      this.walker?.kick(1.1);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { this.gunFlash.classList.remove('is-on'); void this.gunFlash.offsetWidth; this.gunFlash.classList.add('is-on'); }
+    }
+    /* for the sound of the shot (lane V): the layer says that the viewer has fired, and where */
+    this.layer.dispatchEvent(new CustomEvent('cg:shot', { bubbles: true, detail: { thing: id, misfire: r.misfire, x: from.x, y: from.y, z: from.z } }));
+  }
   private lowerGlass(): void {
     const p = this.things?.byId(this.glass);
     if (p && p.state === 1) this.things!.use(p.thing.id);
@@ -2551,7 +2632,7 @@ export class FieldView {
   }
   private drawThing(): void {
     const p = this.things?.byId(this.thingOn), box = this.inspectBox;
-    if (!p || this.glass) return;
+    if (!p || this.glass || this.gun) return;
     const t = p.thing, up = this.things!.holding === t.id || this.handAsk === t.id, coarse = matchMedia('(pointer: coarse)').matches;
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
     box.hidden = false; box.dataset.kind = 'thing';
@@ -2581,6 +2662,18 @@ export class FieldView {
       acts.append(use);
       if (p.state) nodes.push(el('p', 'cg-g-thing-done', tie(t.action.text)));
     }
+    /* F-39: a firearm in the hand is loaded motion by motion, then brought to the shoulder */
+    const arm = firearmOf(t), gun = arm && this.things!.holding === t.id ? this.things!.gun(t.id) : null;
+    if (gun) {
+      const now = stepNow(gun), did = stepDone(gun);
+      const b = el('button', 'cg-g-thing-load', now ? `${now.label} · ${gun.done + 1}/${gun.queue.length}` : 'К плечу');
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        if (now) { this.gunSaid = ''; this.things!.load(t.id); this.drawThing(); } else this.things!.level(t.id, true);
+      });
+      acts.append(b);
+      nodes.push(el('p', 'cg-g-thing-done', tie(this.gunSaid || (did ? did.text : 'Ружьё разряжено. Зарядите его приём за приёмом, как заряжал солдат.'))));
+    }
     if (up) nodes.push(el('p', 'cg-g-thing-hint', coarse ? 'Поворачивайте вещь пальцем; щипок — ближе и дальше.' : 'Поворачивайте вещь мышью; колесо — ближе и дальше; E — положить.'));
     if (t.detail) {
       const more = el('details', 'cg-g-thing-more'), was = box.querySelector('.cg-g-thing-more') as HTMLDetailsElement | null;
@@ -2590,8 +2683,8 @@ export class FieldView {
     }
     /* the editions, pages and marks of what it is and of where it lies, and what of it is ours: one touch away */
     const src = el('p', 'cg-g-src');
-    src.append(sourceButton(this.o.ix, { about: t.name, provenance: [...t.provenance, ...t.placedBy, ...(t.kept?.provenance ?? [])], evidence: t.evidence,
-      note: t.kept ? `${t.kept.basis} ${t.placed}` : t.placed }));
+    src.append(sourceButton(this.o.ix, { about: t.name, provenance: [...t.provenance, ...t.placedBy, ...(t.kept?.provenance ?? []), ...(arm ? GUN_PROVENANCE : [])], evidence: t.evidence,
+      note: `${t.kept ? `${t.kept.basis} ${t.placed}` : t.placed}${arm ? ` ${STEPS_BASIS} ${GUN_BASIS}` : ''}` }));
     nodes.push(src);
     box.replaceChildren(...nodes);
   }
@@ -2624,7 +2717,12 @@ export class FieldView {
     }
     /* a thing's card is open (F-4): E takes it up and puts it back, Esc puts it back and then closes the card; with it in the
        hand the walker's keys wait */
-    if (!typing && this.glass) {
+    if (!typing && this.gun) {
+      /* a piece at the shoulder: Space and Enter fire it, E and Esc bring it down; the arrows turn it; the steps wait */
+      if (e.code === 'Space' || e.code === 'Enter') { if (!e.repeat) this.fireGun(); e.stopPropagation(); e.preventDefault(); return; }
+      if (e.code === 'KeyE' || k === 'escape') { this.lowerGun(); e.stopPropagation(); e.preventDefault(); return; }
+      if (EYE_CODES.includes(e.code) && e.code !== 'ArrowLeft' && e.code !== 'ArrowRight') { e.stopPropagation(); e.preventDefault(); return; }
+    } else if (!typing && this.glass) {
       /* a glass at the eye: E and Esc lower it; the arrows turn it; the steps wait */
       if (e.code === 'KeyE' || k === 'escape') { this.lowerGlass(); e.stopPropagation(); e.preventDefault(); return; }
       if (EYE_CODES.includes(e.code) && e.code !== 'ArrowLeft' && e.code !== 'ArrowRight') { e.stopPropagation(); e.preventDefault(); return; }
@@ -2666,7 +2764,7 @@ export class FieldView {
     /* in the capture phase: the ground's keys are taken before the film's (they check defaultPrevented) */
     addEventListener('keydown', this.onKeyDown, true); addEventListener('keyup', this.onKeyUp); addEventListener('blur', this.onBlur);
     L.addEventListener('pointerdown', (e) => {
-      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit,.cg-g-inspect,.cg-person-card,.cg-g-then')) return;
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit,.cg-g-inspect,.cg-person-card,.cg-g-then,.cg-g-gun')) return;
       const k = (e.target as Element).closest('[data-k]')?.getAttribute('data-k');
       if (k) { this.select(k); return; }
       L.setPointerCapture(e.pointerId);
@@ -2674,13 +2772,13 @@ export class FieldView {
       this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey || !!this.tactics, moved: 0 };
       this.thingGo = '';                        /* the viewer's own hand on the picture: the eye is not sent to a thing again */
       this.hop = null;
-      if (this.walkerOn && (!this.things?.holding || this.glass)) this.tell('pad:pointerdown', e);
+      if (this.walkerOn && (!this.things?.holding || this.glass || this.gun)) this.tell('pad:pointerdown', e);
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag;
       if (!d || !this.pointers.has(e.pointerId)) return;
       const was = this.pointers.get(e.pointerId)!;
-      if (this.things?.holding && !this.glass) {
+      if (this.things?.holding && !this.glass && !this.gun) {
         /* a thing in the hand: a drag turns it; two fingers apart or together bring it nearer or farther (shared/hand.ts) */
         if (this.pointers.size === 2) {
           const other = [...this.pointers.entries()].find(([id]) => id !== e.pointerId)![1];
@@ -2736,6 +2834,8 @@ export class FieldView {
       }
       this.drag = null;
       if (!d || d.moved >= 6 || e.type === 'pointercancel') return;
+      /* a piece at the shoulder: a touch on the picture pulls the trigger */
+      if (this.gun) { this.fireGun(); return; }
       /* with a thing in the hand a touch on the picture is the hand's, not a step and not a look at a man */
       if (this.things?.holding) return;
       if (this.bat.placing) {
@@ -2776,8 +2876,8 @@ export class FieldView {
       e.stopPropagation();                       /* the film's scroll does not see a wheel over the ground */
       if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-inspect,.cg-person-card')) return;
       e.preventDefault();
-      /* a glass at the eye has one power: the wheel leaves it be */
-      if (this.glass) return;
+      /* a glass at the eye has one power: the wheel leaves it be; so does a piece at the shoulder */
+      if (this.glass || this.gun) return;
       /* a thing in the hand: the wheel brings it nearer or farther */
       if (this.things?.holding) { this.things.zoom(e.deltaY > 0 ? 1.08 : 0.926); return; }
       /* the walker's wheel, as in a 1:1 scene: the lens on foot, the height in a flight */

@@ -89,6 +89,24 @@ export interface HandOptions {
   frame?(): { w: number; h: number; x: number; y: number };
 }
 
+/** How a long arm lies at the shoulder, in the thing's own frame: the butt plate, the muzzle, and which way is up. */
+export interface Shoulder { butt: readonly [number, number, number]; muzzle: readonly [number, number, number]; up: readonly [number, number, number] }
+
+/** Where a piece at the shoulder stands before the eye, in the eye's own frame (x right, y up, −z ahead): the butt at the right
+ *  shoulder, a little behind the eye; the muzzle just under the middle of the picture, so that the eye looks along the barrel.
+ *  `recoil` (0…1): the piece driven back and its muzzle thrown up. */
+export function shoulderPose(p: Shoulder, recoil = 0): { position: THREE.Vector3; quaternion: THREE.Quaternion; length: number } {
+  const butt = new THREE.Vector3(...p.butt), fm = new THREE.Vector3(...p.muzzle).sub(butt), length = fm.length();
+  fm.normalize();
+  const um = new THREE.Vector3(...p.up).addScaledVector(fm, -new THREE.Vector3(...p.up).dot(fm)).normalize(), rm = new THREE.Vector3().crossVectors(fm, um);
+  const B = new THREE.Vector3(0.085, -0.115, 0.12 + 0.07 * recoil), M = new THREE.Vector3(0, -0.028 + 0.05 * recoil, -(length - 0.12));
+  const ft = M.sub(B).normalize(), ut = new THREE.Vector3(0, 1, 0).addScaledVector(ft, -ft.y).normalize(), rt = new THREE.Vector3().crossVectors(ft, ut);
+  /* the turn that takes the thing's own (right, up, ahead) to the eye's */
+  const R = new THREE.Matrix4().makeBasis(rt, ut, ft).multiply(new THREE.Matrix4().makeBasis(rm, um, fm).transpose());
+  const quaternion = new THREE.Quaternion().setFromRotationMatrix(R);
+  return { position: B.sub(butt.applyQuaternion(quaternion)), quaternion, length };
+}
+
 /** The hand of a place. `take` a thing up, `turn` it by a drag, `zoom` it, `put` it back; `update` once a frame. */
 export function createHand(o: HandOptions) {
   const { camera, scene } = o;
@@ -102,6 +120,9 @@ export function createHand(o: HandOptions) {
   /* raised to the eye (aside): 0 before the eye, 1 at it */
   let atEye = false;
   const eyed = { k: 0, v: 0 };
+  /* levelled at the shoulder (a musket, F-39): 0 before the eye, 1 at the shoulder; its recoil, a pulse that dies away */
+  let levelled: Shoulder | null = null;
+  const sh = { k: 0, v: 0 }, recoil = { k: 0, v: 0 };
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x07090d, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false }));
   veil.name = 'Вуаль руки'; veil.renderOrder = 20; veil.visible = false; veil.frustumCulled = false;
   scene.add(veil);
@@ -115,6 +136,7 @@ export function createHand(o: HandOptions) {
     if (ground) m.material = ground;
     m.renderOrder = 0; m.onBeforeRender = () => undefined; m.frustumCulled = true;
     held = null; ground = null; want = 0; spring.k = 0; spring.v = 0; veil.visible = false; atEye = false; eyed.k = 0; eyed.v = 0;
+    levelled = null; sh.k = 0; sh.v = 0; recoil.k = 0; recoil.v = 0;
     (veil.material as THREE.MeshBasicMaterial).opacity = 0;
   }
 
@@ -143,6 +165,13 @@ export function createHand(o: HandOptions) {
     /** the thing is raised to the eye (a glass looked through, F-37): it leaves the picture and the veil lifts, yet it stays in
      *  the hand; lowered, it stands before the eye again */
     aside(on: boolean): void { atEye = on; },
+    /** a long arm is levelled at the shoulder (F-39), or brought down again (null): it lies along the line of sight, the veil
+     *  lifts and the picture is seen over the barrel */
+    shoulder(p: Shoulder | null): void { levelled = p; },
+    /** how far it has come to the shoulder, 0…1 */
+    get levelled(): number { return Math.min(1, Math.max(0, sh.k)); },
+    /** the piece has gone off: it is driven back into the shoulder and its muzzle is thrown up — a pulse that dies away */
+    kick(): void { recoil.v += 14; },
     /** the place the thing goes back to has moved (the man who keeps it has walked on): it returns to where he is now */
     rehome(position: THREE.Vector3): void { if (held) home.copy(position); },
     /** back in its place at once (the place closes, another thing is taken up) */
@@ -191,7 +220,16 @@ export function createHand(o: HandOptions) {
       veil.position.copy(camera.position).addScaledVector(fwd, far);
       veil.quaternion.copy(camera.quaternion);
       veil.scale.set(far * t * camera.aspect * 2.6, far * t * 2.6, 1);
-      (veil.material as THREE.MeshBasicMaterial).opacity = 0.6 * k * (1 - e);
+      /* at the shoulder: from before the eye to along the line of sight */
+      springTo(sh, levelled && want === 1 ? 1 : 0, dt, 9);
+      springTo(recoil, 0, dt, 9);
+      const s = Math.min(1, Math.max(0, sh.k));
+      if (levelled && s > 0.001) {
+        const at = shoulderPose(levelled, Math.max(0, recoil.k));
+        m.position.lerp(at.position.applyQuaternion(camera.quaternion).add(camera.position), s * k);
+        m.quaternion.slerp(at.quaternion.premultiply(camera.quaternion), s * k);
+      }
+      (veil.material as THREE.MeshBasicMaterial).opacity = 0.6 * k * (1 - e) * (1 - s);
       if (e > 0.6) m.visible = false;
       return true;
     },

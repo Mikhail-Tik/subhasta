@@ -77,13 +77,14 @@ describe('the field view and its things', () => {
   });
   it('a drag, a pinch and the wheel are the hand\'s while a thing is up; a touch is not a step', () => {
     /* …unless the thing is a glass at the eye (F-37): then the drag turns the eye */
-    expect(view).toMatch(/if \(this\.things\?\.holding && !this\.glass\) \{[\s\S]{0,420}this\.things\.turn\(e\.clientX - was\.x, e\.clientY - was\.y\)/);
+    expect(view).toMatch(/if \(this\.things\?\.holding && !this\.glass && !this\.gun\) \{[\s\S]{0,420}this\.things\.turn\(e\.clientX - was\.x, e\.clientY - was\.y\)/);
     expect(view).toMatch(/if \(this\.things\?\.holding\) \{ this\.things\.zoom\(e\.deltaY > 0 \? 1\.08 : 0\.926\); return; \}/);
     expect(view).toMatch(/if \(this\.things\?\.holding\) return;\n\s+if \(this\.bat\.placing\)/);
   });
   it('the card keeps the first layer short and puts the editions one touch away', () => {
     expect(view).toMatch(/el\('p', 'cg-g-thing-cap', tie\(t\.caption\)\)/);
-    expect(view).toMatch(/sourceButton\(this\.o\.ix, \{ about: t\.name, provenance: \[\.\.\.t\.provenance, \.\.\.t\.placedBy, \.\.\.\(t\.kept\?\.provenance \?\? \[\]\)\], evidence: t\.evidence,\s+note: t\.kept \? `\$\{t\.kept\.basis\} \$\{t\.placed\}` : t\.placed \}\)/);
+    /* (a firearm adds the sheet its reach and its misses stand on, and what of it is ours: F-39) */
+    expect(view).toMatch(/sourceButton\(this\.o\.ix, \{ about: t\.name, provenance: \[\.\.\.t\.provenance, \.\.\.t\.placedBy, \.\.\.\(t\.kept\?\.provenance \?\? \[\]\), \.\.\.\(arm \? GUN_PROVENANCE : \[\]\)\], evidence: t\.evidence,\s+note: `\$\{t\.kept \? `\$\{t\.kept\.basis\} \$\{t\.placed\}` : t\.placed\}\$\{arm \? ` \$\{STEPS_BASIS\} \$\{GUN_BASIS\}` : ''\}` \}\)/);
     expect(view).toMatch(/el\('summary', '', 'Подробнее'\)/);
   });
   it('E is the hand on a field as in a scene, and the table says so', () => {
@@ -318,7 +319,7 @@ describe('a glass to look through: the spyglass on the field (F-37)', () => {
   it('the engines: the hand raises it to the eye, the eye\'s own spring narrows the lens, the turn is the eye\'s, the wheel leaves it be', () => {
     const hand = src('field3d/shared/hand.ts'), things2 = src('field3d/things.ts'), view = src('field3d/view.ts'), css = src('field3d/view.css');
     expect(hand).toMatch(/aside\(on: boolean\): void \{ atEye = on; \}/);
-    expect(hand).toMatch(/\(veil\.material as THREE\.MeshBasicMaterial\)\.opacity = 0\.6 \* k \* \(1 - e\);\s+if \(e > 0\.6\) m\.visible = false;/);
+    expect(hand).toMatch(/\(veil\.material as THREE\.MeshBasicMaterial\)\.opacity = 0\.6 \* k \* \(1 - e\) \* \(1 - s\);\s+if \(e > 0\.6\) m\.visible = false;/);
     expect(things2).toMatch(/get looking\(\): string \{[\s\S]{0,160}p\.state === 1 && glassOf\(p\.thing\) !== null \? id : '';/);
     expect(things2).toMatch(/this\.hand\.aside\(!!this\.looking\);/);
     /* raised and lowered by the state of the thing alone, so a view put back from an address raises it too */
@@ -326,7 +327,7 @@ describe('a glass to look through: the spyglass on the field (F-37)', () => {
     /* no jump of the camera: the shared eye\'s spring takes the lens there and back (CLAUDE.md, section 3) */
     expect(view).toMatch(/w\.peer\(ahead, field\);/); expect(view).toMatch(/w\.peer\(null, this\.glassWas\); w\.freeze\(this\.handHolds\);/);
     expect(view).not.toMatch(/setGlass[\s\S]{0,1600}camera\.fov = /);
-    expect(view).toMatch(/if \(this\.glass\) return;\s+\/\* a thing in the hand: the wheel brings it nearer or farther \*\//);
+    expect(view).toMatch(/if \(this\.glass \|\| this\.gun\) return;\s+\/\* a thing in the hand: the wheel brings it nearer or farther \*\//);
     expect(view).toMatch(/if \(e\.code === 'KeyE' \|\| k === 'escape'\) \{ this\.lowerGlass\(\); e\.stopPropagation\(\); e\.preventDefault\(\); return; \}/);
     /* asked for where it lies, it is drawn out and taken up first */
     expect(view).toMatch(/if \(glassOf\(t\) !== null && !p\.state && this\.things!\.holding !== t\.id\) \{ this\.things!\.use\(t\.id\); if \(!this\.handAsk\) this\.toHand\(\); return; \}/);

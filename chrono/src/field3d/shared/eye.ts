@@ -309,6 +309,9 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
       } else { minFov = 24; peerAt = null; }
       wantFov = lens;
     },
+    /** a blow to the eye's tilt (the recoil of a piece fired from the shoulder, F-39): `up` radians a second, taken up and let go by
+     *  the look's own spring — the picture starts and comes back, nothing jumps */
+    kick(up: number) { vPitch.v += up; },
     /** the thing in hand: the eye holds still while the drags turn the thing */
     freeze(on: boolean) { frozen = on; if (on) { keys.clear(); goal = null; } },
     /** where a pinch goes while the eye is frozen (the thing in hand) */

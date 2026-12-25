@@ -12,6 +12,7 @@ import type { Worn } from './geometry';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { createHand, measure, type Hand } from './shared/hand';
+import { doStep, firearmOf, freshGun, loaded, pull, type Gun, type Pull } from './musket';
 
 export interface Placed {
   thing: FieldThing;
@@ -34,6 +35,8 @@ export interface Placed {
   on?: { row: number; man: number };
   /** its record names a unit, and no man or gun of that unit stands on the ground at this hour: it lies on its spot meanwhile */
   away: boolean;
+  /** a firearm (F-39): how far it is loaded, how many times it was fired — from the first motion made with it */
+  gun?: Gun;
 }
 
 /** The things one looks through (F-37; the author's word of 24 Dec 2026: «брать подзорную трубу и видеть вдаль») and the field of
@@ -233,6 +236,7 @@ export class FieldThings {
   private dead = false;
   private readonly tmp = new THREE.Vector3();
   private takenKey = '';
+  private levelled = '';
 
   constructor(private readonly o: ThingsOptions) {
     this.group.name = 'Вещи поля';
@@ -282,6 +286,37 @@ export class FieldThings {
     return p && p.state === 1 && glassOf(p.thing) !== null ? id : '';
   }
   get holding(): string { return this.hand.holding ? this.hand.held?.name ?? '' : ''; }
+  /** the firearm levelled at the shoulder (F-39): in the hand, loaded or just fired, brought up; '' — none */
+  get aiming(): string { return this.levelled && this.holding === this.levelled ? this.levelled : ''; }
+  /** how far a firearm is loaded (a fresh, empty piece before the first motion); null for a thing that is no firearm */
+  gun(id: string): Gun | null {
+    const p = this.byId(id);
+    if (!p || !firearmOf(p.thing)) return null;
+    return (p.gun ??= freshGun());
+  }
+  /** one motion of loading more — made with the piece in the hand and down from the shoulder */
+  load(id: string): Gun | null {
+    const p = this.byId(id), g = this.gun(id);
+    if (!p || !g || this.holding !== id || this.levelled) return g;
+    return (p.gun = doStep(g));
+  }
+  /** to the shoulder (only a loaded piece in the hand), or down again */
+  level(id: string, on: boolean): boolean {
+    const p = this.byId(id), f = p && firearmOf(p.thing), g = this.gun(id);
+    if (!on) { if (this.levelled === id || !id) { this.levelled = ''; this.hand.shoulder(null); } return false; }
+    if (!p || !f || !g || this.holding !== id || !loaded(g)) return false;
+    this.levelled = id; this.hand.shoulder(f);
+    return true;
+  }
+  /** the trigger pulled with the piece at the shoulder: a shot (the hand takes the recoil), a miss of fire, or nothing */
+  fire(id: string): Pull | null {
+    const p = this.byId(id), g = this.gun(id);
+    if (!p || !g || this.aiming !== id) return null;
+    const r = pull(g, id);
+    p.gun = r.gun;
+    if (r.fired) this.hand.kick();
+    return r;
+  }
   /** a thing is up, or on its way back to its place */
   get busy(): boolean { return this.hand.held !== null; }
 
@@ -291,7 +326,7 @@ export class FieldThings {
     this.hand.take({ mesh: p.mesh, ...measure(p.mesh.geometry) });
     return true;
   }
-  put(): void { this.hand.put(); }
+  put(): void { this.level('', false); this.hand.put(); }
   turn(dx: number, dy: number): void { this.hand.turn(dx, dy); }
   zoom(f: number): void { this.hand.zoom(f); }
   /** «Применить»: the thing's action done, or undone; its shape is built anew in that state. Returns the state it now has. */
@@ -334,6 +369,8 @@ export class FieldThings {
     /* the thing in the hand was on a man: he is drawn without it till it is back on him (one hand, one thing, one man) */
     /* a glass put to its use is at the eye: out of the picture, the world behind it undimmed */
     this.hand.aside(!!this.looking);
+    /* a piece at the shoulder comes down with the hand (the thing was put back, another was taken) */
+    if (this.levelled && this.holding !== this.levelled) this.level('', false);
     const mine = held ? this.list.find((p) => p.mesh === held) : undefined, what = mine?.worn && mine.on ? takenOf(mine.thing) : null;
     const from = what ? { row: mine!.on!.row, man: mine!.on!.man, what } : null, key = from ? `${from.row}:${from.man}:${from.what}` : '';
     if (key !== this.takenKey) { this.takenKey = key; this.o.taken?.(from); }
