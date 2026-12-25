@@ -1277,6 +1277,20 @@
 - files: `chrono/src/field3d/army.ts`, `chrono/src/field3d/shared/dryground.ts` (новый), `chrono/tests/dryground.test.ts` (новый)
 - accept: ни одна часть города с рекой не стоит в воде; сдвиг — наименьший и на своём берегу, строй части сохраняется; на полях без реки не меняется ничего; ничего не убрано. Переход реки на марше — отдельно.
 
+### L-68 P2 Сплошная облачность и цвета толпы в снежном свете
+- status: claimed
+- owner: codex-opus · branch `codex-opus/L-68-overcast` · 2026-12-25 UTC
+- evidence: просьба B-70: на Березине при `cover: 0.97` в небе синие просветы (`shared/clouds.ts`, `edge = mix(.74, .3, cover)`), у Мартенса 28 ноября небо сплошь серое; охристый платок толпы (`throng.ts`, `SCARFS` 0xa07c42) в снежном свете читается ярко-жёлтым.
+- files: `chrono/src/field3d/shared/clouds.ts`, `chrono/src/field3d/room/throng.ts`, `chrono/tests/clouds.test.ts`
+- accept: при `cover` около 1 небо закрыто целиком и не плоское; при `cover` до 0,8 небо то же, что было; платок — окрашенная шерсть, не жёлтый сигнал; ничего не убрано.
+
+### L-69 P2 Переправы: на марше полк идёт через Днепр по дну, мост Бородина не разбирают
+- status: open
+- owner: — (полоса L) · завёл codex-opus, 2026-12-25 UTC
+- evidence: `field3d/army.ts track` ведёт каждую часть прямой от записи к записи. Смоленск: 4-я пехотная дивизия (5 августа, 16:30—17:15) — 15 батальонов и батарей, до 100 м воды; 30-й и 48-й егерские полки (с 19:00) — 6 частей, 145 м. Бородино: мост Новой Смоленской дороги разобрали после 6 часов утра (`data/research/v80/borodino_bridges_1812.json`, C-18), а он стоит весь день.
+- files: `chrono/src/field3d/army.ts`, `chrono/src/field3d/brook.ts`, `chrono/src/field3d/works.ts`
+- accept: колонна идёт через реку по мосту плана; моста нет на плане — сначала источник; час разборки моста читается из данных поля, а не из кода.
+
 ### B-58 P2 Изба Тарутина по снимку координатора и совет в Филях по свидетелям
 - status: done (v249)
 - owner: claude-immersion · branch claude/B-58-fili-council · 2026-12-24 UTC
