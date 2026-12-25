@@ -122,8 +122,8 @@ function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
     const abs = HEAD_Y + y, down = abs - drop * S(abs, 1.43, 1.51), dz = z - 0.012, rn = Math.hypot(x, dz / 0.92);
     /* as thin there as our own neck is (people.ts), which keeps inside a collar when the figure stoops and the head bows: all round below
        the collar's top, and at the sides and the back a little above it; in front the chin and its fold rest on the collar */
-    /* (the chin alone rests: the throat under it goes in) */
-    const ahead = S(-dz / Math.max(rn, 1e-4), 0.72, 0.93) * S(my, mouthY - 0.062, mouthY - 0.045), tuck = Math.max(1 - S(down, COLLAR_TOP - 0.006, COLLAR_TOP + 0.004), (1 - S(down, COLLAR_TOP + 0.004, COLLAR_TOP + 0.02)) * (1 - ahead));
+    /* (the chin and the double chin rest on it; the cut edge of the neck under them is drawn down into the collar above) */
+    const ahead = S(-dz / Math.max(rn, 1e-4), 0.35, 0.75) * S(my, mouthY - 0.062, mouthY - 0.045), tuck = Math.max(1 - S(down, COLLAR_TOP - 0.006, COLLAR_TOP + 0.004), (1 - S(down, COLLAR_TOP + 0.004, COLLAR_TOP + 0.02)) * (1 - ahead));
     if (tuck > 0) { const most = 0.048; if (rn > most) { const k2 = 1 + (most / rn - 1) * tuck; x *= k2; z = 0.012 + dz * k2; } }
     P[3 * i] = x; P[3 * i + 1] = y; P[3 * i + 2] = z;
     /* the jaw's part goes down with the lower lip: most at the lip's middle, less to the chin, none at the corners of the jaw nor down the neck */

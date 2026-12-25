@@ -61,3 +61,17 @@ describe('the detailed heads (P-13)', () => {
     p.dispose();
   });
 });
+
+describe('the detailed heads of nameless men (P-14)', () => {
+  it('a shaven grown man of no record has one; one with a beard or a moustache, a woman and a child have none', () => {
+    const who = (id: string, dress: string, extra: Partial<Figure> = {}): Figure => ({ id, space: 'izba', dress, pose: 'stand', at: [0, 0], turn: 0, note: { text: id }, ...extra }) as unknown as Figure;
+    const figs = [who('adj-a', 'general-1812'), who('mil-a', 'militia-1812'), who('gren-a', 'grenadier-1812')].map((f, i) => ({ ...f, at: [i * 12, 0] as [number, number] }));
+    const p = buildPeople(figs, { year: 1812 })!;
+    p.fineNow();
+    const made = new Set((p.mesh.children.filter((c) => c.name === 'Лицо вблизи') as THREE.Mesh[]).map((m) => (m.geometry.getAttribute('aFig').array as Float32Array)[0]));
+    expect(made.has(0)).toBe(true);
+    expect(made.has(1)).toBe(false);
+    expect(made.has(2)).toBe(false);
+    p.dispose();
+  });
+});

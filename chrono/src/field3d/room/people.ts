@@ -739,7 +739,9 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     add(put(band(waist, 0.02, 0.006, seed)), coat, ROOT);
   } else add(put(trunk(0.8, 1.465, seed, woman, pad)), coat, ROOT);
   /* P-11: a detailed head brings its own neck down into the collar; ours gives way to it where it is drawn (P-13) */
-  const canFine = !!like && detailNow() >= 1 && hasDetailedHead(fig.id, !like.beard && !like.moustache);
+  /* P-14: a man with no record of his own, shaven and grown, has one too, mixed from his own face (two faces are never the same) */
+  const shaven = !d.beard && !d.extras.includes('moustache') && !WOMEN.has(fig.dress) && childOf(fig) < 0.1;
+  const canFine = detailNow() >= 1 && (like ? hasDetailedHead(fig.id, !like.beard && !like.moustache) : shaven && hasDetailedHead(fig.id, true));
   faceMark = canFine ? 1 : 0;
   add(of(STUFF.skin, put(limbOf([0, 1.545, 0.018], [0, 1.4, 0.004], (woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]]), { rings: 8 }))), new THREE.Color(skin).multiplyScalar(0.9).getHex(), HEAD);
   faceMark = 0;
@@ -899,7 +901,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* (not yet for a beard or a moustache, which are laid on our own face: they would sink under the new one) */
   /* P-13: the detailed head is not part of the figure: it is made apart, when the viewer first comes near (`fineLater`), and drawn for the
      few nearest to the eye only (buildPeople); our own face is always made, and gives way to it while it is drawn (Piece.face) */
-  const mixable = !!like && !like.beard && !like.moustache;
+  const mixable = like ? !like.beard && !like.moustache : canFine;
   const irisOf = like?.eyes ?? [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!;
   const browTone = like?.browColour ?? new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex();
   faceMark = canFine ? 1 : 0;

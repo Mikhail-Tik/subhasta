@@ -591,7 +591,9 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
       - (o.ears ?? 0) * 0.05 * smooth(0.5, 0.85, ac) * smooth(-0.35, 0.05, s) * smooth(0.75, 0.3, s);
   };
   /* the top of the hair: the crown, or round a bald one the fringe left at the sides and the back, brought up over the temples */
-  const top = (c: number, s: number): number => crown ? Math.min(0.114, 0.114 - crown * (0.114 - 0.026 - 0.03 * smooth(-0.2, 0.8, s)) + crown * 0.006 * smooth(0.1, -0.62, s) * smooth(0.55, 0.85, Math.abs(c))) : 0.114;
+  /* P-14: round a bald crown the fringe's upper edge is uneven, a few millimetres up and down, not cut along a ruler */
+  const top = (c: number, s: number): number => crown ? Math.min(0.114, 0.114 - crown * (0.114 - 0.026 - 0.03 * smooth(-0.2, 0.8, s)) + crown * 0.006 * smooth(0.1, -0.62, s) * smooth(0.55, 0.85, Math.abs(c))
+    + crown * (0.0028 * Math.sin(c * 19 + s * 7 + seed * 2) + 0.0016 * Math.sin(c * 43 - s * 11 + seed))) : 0.114;
   /* with fewer sides the skull's flats would come through the hair's: there it stands a little farther off, with rows enough for the back of the head */
   const lift = (crown ? 0.006 : 0.011) * (1 - detail);
   const strand = (a: number, y: number): number => Math.sin(a * 7 + seed * 5 + 1.6 * Math.sin(y * 34 + a * 2)) * 0.6 + Math.sin(a * 13 - y * 26 + seed) * 0.4;
@@ -624,7 +626,11 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     /* H-10: locks are a little lighter or darker (the strands themselves are the stuff's, cloth.ts); at its line the hair thins and the skin comes
        through — a cropped nape fades upwards over two fingers, a brow in a few millimetres — so that no edge of a helmet is seen */
     const a = hairTurn(u) * TAU, w = (0.93 + 0.07 * strand(a, v * 0.1) + 0.1 * curl * curls(a, v * 0.1)) * (0.88 + 0.12 * v), s = Math.sin(a), short = cut === 'short' ? smooth(-0.1, 0.5, s) : 0;
-    const f = toSkin && cut !== 'wig' ? (0.8 + 0.2 * Math.sin(a * 37 + seed * 9)) * (1 - smooth(0, 0.07 + 0.13 * short, v)) : 0;
+    /* P-14: no edge like a helmet's or a cut wedge: the skin comes through wider where the line goes up at the temples, at the fringe's
+       upper edge round a bald crown, and all over where the band of hair runs out to nothing at the temples */
+    const t2 = hairTurn(u), [c2, s2] = round(t2), band = top(c2, s2) - line(c2, s2), ac2 = Math.sqrt(c2 * c2 + 0.006), temples = Math.min(1, (o.temple ?? 0) + (o.bald ?? 0) + crown) * bell(ac2, 0.6, 0.24) * smooth(-0.1, 0.4, s2);
+    const fLow = 1 - smooth(0, 0.07 + 0.13 * short + 0.1 * temples, v), fTop = crown ? smooth(0.84, 1, v) * (0.75 + 0.25 * Math.sin(a * 29 + seed * 5)) : 0, fThin = crown ? smooth(0.032, 0.006, band) : 0;
+    const f = toSkin && cut !== 'wig' ? (0.8 + 0.2 * Math.sin(a * 37 + seed * 9)) * Math.max(fLow, fTop, fThin) : 0;
     return f ? [w + (toSkin![0] - w) * f, w + (toSkin![1] - w) * f, w + (toSkin![2] - w) * f] : w;
   }, { least: crown ? 11 : 7, around: crown ? 36 : 6 })];
   if (cut === 'bun') out.push(...knotOf(o));

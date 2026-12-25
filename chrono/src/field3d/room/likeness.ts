@@ -113,6 +113,8 @@ export const LIKENESSES: readonly Likeness[] = [
     /* bald over the crown; the grey hair left at the sides is brushed forward over the temples */
     hair: { colour: 0xb5b0a6, grey: 1, crown: 0.95, burn: 0.35, burnW: 0.2, volume: 0.15 },
     eyes: 0x4a4a42,
+    /* P-14: the brows darker than the grey hair, as on the 1912 plate; a pale grey of their own read blue in the evening light of a room */
+    browColour: 0x5c554c,
     wear: { plain: true, sashOver: true, surtout: true, cap: { kind: 'forage', colour: 0xeeebe3, except: ['izba'] } },
     basis: 'По портрету в издании 1912 г. (с портрета у Н. К. Шильдера), запискам К. Ф. Толя и Русскому биографическому словарю: грузный, лысый, правый глаз прищурен после пули через висок.',
     sources: [
