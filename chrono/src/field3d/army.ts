@@ -198,6 +198,8 @@ export class Army {
   readonly ledger: SideLedger[] = [];
   /* minute by minute: whether a unit stands engaged (its skirmishers out); the field's minutes */
   private engagedGrid: Uint8Array[] = [];
+  /** the nearest enemy of every unit, minute by minute, m (1500: farther) */
+  private nearGrid: Float32Array[] = [];
   private gridFrom = 0;
   private gridTo = -1;
   private readonly clock: (time: string, date?: string) => number;
@@ -785,9 +787,35 @@ export class Army {
           pose = { ...base, x, z, yaw: to.yaw, flip: to.flip, form: to.form, gait: engaged ? (part.kind === 'crew' ? 'crew' : 'fire') : onFoot ? 'order' : 'halt' };
         }
       }
+      if (onFoot && part.kind !== 'crew' || part.kind === 'horse') this.living(a, part, pose, p, i, sec, this.enemyNear(a, sec), at);
       if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, lay, this.ahead.get(a)![under || now ? i : k0 + 1]![k]!, skirm.k <= 0 && !!pose.formTo && this.skirmishOut(a, sec - pose.blend! * pose.span!).k > 0);
       return { pose, engaged };
     });
+  }
+
+  /* how near the enemy is, m, evened out over two minutes: a record that begins does not change the ranks at once */
+  private enemyNear(a: ArmyUnit, sec: number): number {
+    const grid = this.nearGrid[this.index.get(a) ?? -1], t = sec / 60 - this.gridFrom, M = Math.floor(t), x = t - M, at = (m: number): number => grid?.[Math.min(grid.length - 1, Math.max(0, m))] ?? 9999;
+    return (at(M) * x + at(M - 1) + at(M - 2) * (1 - x)) / 2;
+  }
+
+  /* L-77: how far a part's ranks have lost their dressing: a little always, more under fire and after losses; and how far it has come apart:
+     going back under fire, or running with the bayonet, and for a minute after, until it has fallen in again. The memoirs name it of many
+     regiments and of no two alike; the measure of it is ours */
+  private living(a: ArmyUnit, part: Part, pose: UnitPose, p: Plan, i: number, sec: number, enemy: number, at: UnitAt): void {
+    const fire = Math.min(1, Math.max(0, (1000 - enemy) / 500)), march = pose.form === 'march' && !pose.formTo;
+    /* a battalion with its company behind it keeps closed up on the road: the company is the tail */
+    pose.loose = march && a.parts[a.parts.indexOf(part) + 1]?.bat === part ? 0.12 : Math.min(1, 0.22 + 0.42 * fire + Math.min(0.36, (1 - pose.alive) * 1.5));
+    let apart = 0;
+    for (const j of [i - 1, i]) {
+      const leg = p.legs[j], to = p.recs[j + 1];
+      if (!leg || !to || !(leg.D > 1)) continue;
+      const back = to.state === 'withdrawing', run = leg.attack ? leg.stages.indexOf('run') : -1, from = back ? leg.go0 : run >= 0 ? p.recs[j]!.m * 60 + leg.starts[run]! : Infinity;
+      if (sec <= from || sec >= leg.go1 + 75) continue;
+      const k = Math.min(1, (sec - from) / (back ? 50 : 25)) * Math.min(1, (leg.go1 + 75 - sec) / 75);
+      apart = Math.max(apart, k * k * (3 - 2 * k) * (back ? 0.85 * fire : 0.34));
+    }
+    if (apart > 0.01 && !at.stale) pose.scatter = apart * (part.kind === 'horse' ? 0.6 : 1);
   }
 
   /* the gait and the step of a part going at its own speed, m/s: a battalion on the outside of a turning front steps out */
@@ -862,6 +890,7 @@ export class Army {
     const minutes = last - first + 1;
     const exposure: Exposure = { from: first, to: last, of: this.units.map(() => new Float32Array(minutes)) };
     this.engagedGrid = this.units.map(() => new Uint8Array(minutes));
+    this.nearGrid = this.units.map(() => new Float32Array(minutes).fill(1500));
     this.gridFrom = first; this.gridTo = last;
     const idx = new Map(this.units.map((a, k) => [a.u.id, k]));
     for (let m = first; m <= last; m++) {
@@ -872,6 +901,7 @@ export class Army {
         if (q.x.stale) continue;
         let d = Infinity;
         for (const e of pts) if (e.x.u.side !== q.x.u.side) d = Math.min(d, Math.hypot(e.p.x - q.p.x, e.p.z - q.p.z));
+        this.nearGrid[k]![m - first] = Math.min(1500, d);
         const st = standingAt(q.x);
         const zone = d < 150 ? 6 : d < 600 ? 3 : d < 1500 ? 1 : 0;
         const move = q.x.stage === 'approach' || q.x.stage === 'run' || q.x.stage === 'even' ? 1.5 : 1;

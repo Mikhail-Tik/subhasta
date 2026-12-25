@@ -57,6 +57,33 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
   return { x: 0, z: 0, turn: 0, rank: 0 };
 }
 
+/* ───────── living ranks (BOARD L-77) ─────────
+   A line of men is not a ruled line: its dressing bends, most of all under fire and after losses; a column of route trails its last men behind;
+   a battalion that goes back under fire, or runs with the bayonet, comes apart — some keep by their comrades, many run each for himself.
+   That it was so the memoirs say of every battle; how far and which man is ours (a reconstruction). Everything is a function of the
+   second. The same reckoning stands in the figures' shader (crowd.ts stray()): keep the two in step.
+   `loose` 0…1 — how far the ranks have lost their dressing; `scatter` 0…1 — how far the body has come apart. */
+export function stray(form: Formation, n: number, alive: number, seed: number, row: number, x: number, loose: number, scatter: number, t: number): { x: number; z: number; turn: number; alone: number } {
+  const h1 = hash11(seed * 53.9) - 0.5, h2 = hash11(seed * 67.3), h3 = hash11(seed * 79.1);
+  let dx = 0, dz = 0, turn = 0, alone = 0;
+  if (form === 'line' || form === 'column') {
+    dz = loose * (0.42 * Math.sin(x * 0.09 + row * 1.7 + t * 0.011) + 0.2 * Math.sin(x * 0.27 + row * 0.9)) + (h2 - 0.5) * 0.42 * loose;
+    dx = loose * (h1 * 0.24 + 0.05 * Math.sin(t * (0.15 + 0.2 * h3) + seed * 9));
+    turn = loose * h1 * 0.22;
+  } else if (form === 'march') {
+    /* the last tenth of a column falls behind, the last man the farthest */
+    const last = Math.max(0, (n + 1) / Math.max(alive, 1) - 0.88) / 0.12;
+    dz = loose * (last * last * (6 + 34 * h2) + (h2 - 0.5) * 0.5); dx = loose * h1 * 0.5;
+  }
+  if (scatter > 0 && (form === 'line' || form === 'column' || form === 'march')) {
+    alone = Math.min(1, Math.max(0, scatter * 1.5 - h3 * 0.75));
+    dx += alone * h1 * 30; dz += alone * (h2 * h2 * 40 - 7); turn += alone * h1 * 0.5;
+  }
+  return { x: dx, z: dz, turn, alone };
+}
+/** both in one number of the units' texture: hundredths of `loose`, and `scatter` in the fraction */
+export const packStray = (loose: number, scatter: number): number => Math.round(Math.min(1, Math.max(0, loose)) * 100) + Math.min(1, Math.max(0, scatter)) * 0.99;
+
 /** The ground a formation covers in its own frame: from the left to the right of its centre, from its front to its rear (m). Every place
  *  slotOf gives lies inside it (tests/cavalry.test.ts). */
 export function extentOf(form: Formation, alive: number, g: Lines): [number, number, number, number] {

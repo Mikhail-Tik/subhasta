@@ -29,7 +29,7 @@ import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
-import { extentOf, hash11, mirror, oslotOf, slotOf, type Lines } from './drill';
+import { extentOf, hash11, mirror, oslotOf, packStray, slotOf, stray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
@@ -103,6 +103,9 @@ export interface UnitPose {
   stride?: number;
   /** each man in his own step (the route step), not in the cadence of the ranks */
   free?: boolean;
+  /** L-77: how far the ranks have lost their dressing, and how far the body has come apart, 0…1 (drill.ts stray()) */
+  loose?: number;
+  scatter?: number;
   /** a skirmisher's own round of firing, loading and moving on, s */
   cycle?: number;
   /** L-69: in a column on its way over a bridge (crossing.ts): which way (a row of Crowd.ways), how far along it the column's head
@@ -304,6 +307,29 @@ vec4 oslot(float form, float k, float K, float alive, vec4 g, vec4 h) {
   return vec4(0.0, 0.0, 0.0, -1.0);
 }
 
+/* living ranks (drill.ts stray(), the same reckoning): how far a man has strayed from his place, to his right and back, and his turn; w — how far
+   he is for himself. The row's last number holds the hundredths of loose and, in its fraction, scatter */
+vec4 stray(float form, float n, float alive, float seed, float row, vec2 a, float both) {
+  float loose = floor(both) * 0.01, scatter = fract(both) / 0.99;
+  float h1 = hash11(seed * 53.9) - 0.5, h2 = hash11(seed * 67.3), h3 = hash11(seed * 79.1);
+  vec4 q = vec4(0.0);
+  if (form < 1.5) {
+    q.y = loose * (0.42 * sin(a.x * 0.09 + row * 1.7 + uTime * 0.011) + 0.2 * sin(a.x * 0.27 + row * 0.9)) + (h2 - 0.5) * 0.42 * loose;
+    q.x = loose * (h1 * 0.24 + 0.05 * sin(uTime * (0.15 + 0.2 * h3) + seed * 9.0));
+    q.z = loose * h1 * 0.22;
+  } else if (form > 3.5 && form < 4.5) {
+    float last = max(0.0, (n + 1.0) / max(alive, 1.0) - 0.88) / 0.12;
+    q.y = loose * (last * last * (6.0 + 34.0 * h2) + (h2 - 0.5) * 0.5); q.x = loose * h1 * 0.5;
+  }
+  if (scatter > 0.0 && (form < 1.5 || form > 3.5 && form < 4.5)) {
+    q.w = clamp(scatter * 1.5 - h3 * 0.75, 0.0, 1.0);
+    q.x += q.w * h1 * 30.0; q.y += q.w * (h2 * h2 * 40.0 - 7.0); q.z += q.w * h1 * 0.5;
+  }
+  return q;
+}
+/* how far this man is for himself, and whether he is one of two who go to the rear: 1 the wounded man, 2 the one who leads him */
+float gAlone = 0.0, gLed = 0.0;
+
 /* a skirmisher's round: where he stands in cycle k (a few metres round his place), and when he moves to the next spot */
 vec2 spot(float seed, float k) { return vec2(hash11(seed * 13.7 + k * 7.31) - 0.5, hash11(seed * 5.9 + k * 3.17) - 0.5) * vec2(7.0, 6.0); }
 
@@ -339,12 +365,17 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (off ? -n - 1.0 > u6.y - 0.5 || u3.z < 0.5 : n > u3.z - 0.5) return false;
   vec4 a = off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u0.w, n, seed, u3.z, u1, u4);
   if (a.w < -0.5) return false;
+  float both = U(7, row).w;
+  vec4 st = both > 0.0 ? stray(u0.w, off ? 0.0 : n, u3.z, seed, u0.w > 3.5 ? 0.0 : float(row), a.xy, both) : vec4(0.0);
+  gAlone = st.w;
   bool flipA = mod(u6.z, 2.0) > 0.5, flipB = u6.w > 0.5, rigid = mod(floor(u6.z * 0.5), 2.0) > 0.5;
   vec4 u7 = U(7, row);
   bool onA = mod(u7.z, 2.0) > 0.5, onB = u7.z > 1.5;
   float deck = -1e4, none;
+  if (onA) a.xyz += st.xyz;
   vec3 wa = onA ? onWay(u7, u0.w, n, a, u1, u4, rigid, deck) : vec3(0.0);
   if (flipA && !off) a.x = mirrored(u0.w, n, a.x, u1, u4);
+  if (!onA) a.xyz += st.xyz;
   vec2 pa = onA ? wa.xy - u0.xy : r2(a.xy, u0.z);
   float ya = onA ? wa.z : u0.z + a.z;
   vec2 p = pa;
@@ -352,8 +383,12 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (u3.y > 0.0) {
     vec4 b = off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u3.x, n, seed, u3.z, u1, u4);
     if (b.w < -0.5) return false;
+    vec4 sb = both > 0.0 ? stray(u3.x, off ? 0.0 : n, u3.z, seed, u3.x > 3.5 ? 0.0 : float(row), b.xy, both) : vec4(0.0);
+    gAlone = mix(gAlone, sb.w, u3.y);
+    if (onB) b.xyz += sb.xyz;
     vec3 wb = onB ? onWay(u7, u3.x, n, b, u1, u4, rigid, none) : vec3(0.0);
     if (flipB && !off) b.x = mirrored(u3.x, n, b.x, u1, u4);
+    if (!onB) b.xyz += sb.xyz;
     vec2 pb = onB ? wb.xy - u0.xy : u5.yz + r2(b.xy, u5.x);
     float yb = onB ? wb.z : u5.x + b.z;
     if (rigid) {
@@ -386,6 +421,23 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
       yaw = own < wheel ? mixA(ya, yd, own / wheel) : L - own < wheel ? mixA(yd, yb, 1.0 - (L - own) / wheel) : yd;
     } else yaw = mixA(ya, yb, smoothstep(delay, delay + (u6.z > 3.5 ? 7.0 : 1.6), tau));
     if (pr > 0.5) rank = b.w;
+  }
+  /* the wounded are led to the rear (L-77): from a line under fire now and then two men of one file go, one holding up the other; the one who led
+     comes back to his place. Which and when is ours; the drill let nobody leave the ranks for it before the battle was decided */
+  if (!off && u3.y <= 0.0 && u0.w < 0.5 && both > 55.0 && u2.x > 3.5 && u2.x < 4.5 && a.w > 0.5) {
+    float R = max(u1.y, 1.0), hf = hash11(floor(n / R) * 3.71 + float(row) * 1.3);
+    if (hf < 0.035) {
+      const float P = 460.0, WALK = 100.0, FAR = 84.0;
+      float c = mod(uTime + hf * 28.6 * P, P) - (P - 2.0 * WALK);
+      if (c > 0.0) {
+        bool hurt = a.w < 1.5;
+        if (hurt && c > WALK) return false;
+        float e = c < WALK ? c / WALK : 2.0 - c / WALK, side = c < WALK ? (hurt ? -0.2 : 0.2) : 0.0, in_ = min(1.0, e * 14.0);
+        p += r2(vec2((side + st.x * -1.0) * in_, FAR * e - (a.w - 1.0) * u1.w * in_), u0.z);
+        yaw = c < WALK ? mixA(yaw, u0.z + PI, min(1.0, c * 0.8)) : mixA(u0.z, u0.z, 0.0);
+        own += c * FAR / WALK; moving = 1.0; gLed = c < WALK ? (hurt ? 1.0 : 2.0) : 0.0;
+      }
+    }
   }
   /* a skirmisher moves from spot to spot: he stands most of his round, and walks to the next spot in its last six seconds */
   if (u6.x > 1.0) {
@@ -511,7 +563,7 @@ void main() {
   } else hipY = ${JOINT.ankleL[1]} + reach;
   float bob = hipY - ${JOINT.hipL[1]};
   /* the living rank: standing, no man is quite square to the front nor quite upright, and each breathes in his own rhythm */
-  float lean = run ? 0.28 : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
+  float lean = gLed > 0.5 && gLed < 1.5 ? 0.24 : run ? 0.28 : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
   if (!goes) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
   float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
 
@@ -535,6 +587,9 @@ void main() {
     else if (c < 20.0) { mp = 3.0; ram = sin(c * 3.4); }
     else mp = carry < 0.5 ? 0.0 : 6.0;
   }
+  /* who runs for himself does not level his musket: he has it in his hand (L-77); a man led away has none, who leads him has his slung */
+  if (gAlone > 0.35 && unitWalks) mp = mp > 0.5 && mp < 1.5 ? 7.0 : mp;
+  if (gLed > 0.5) { mp = gLed < 1.5 ? 8.0 : 6.0; flash = 0.0; ram = 0.0; }
   /* a sergeant in the rank of file closers carries his musket in the right arm and does not fire (1791, p. 9) */
   if (slotKind(aSlot) > 3.5 && !run) { mp = 6.0; flash = 0.0; ram = 0.0; }
   /* his musket is in the viewer's hand: his own hang free */
@@ -595,6 +650,9 @@ void main() {
     if (run) { aR = vec3(2.05 + 0.12 * sin(ph * 6.2831853), 0.25, 0.0); sw = aR.x + aR.y - PI; } else aR = vec3(0.2, 1.25, 0.0);
     flash = 0.0;
   }
+  /* the wounded man's arm is over the shoulders of the man who leads him, that man's arm behind his back */
+  if (gLed > 0.5 && gLed < 1.5) { lowL = false; aL = armTo(vec3(-0.44, 1.46, 0.02) - toL, -1.0, false); }
+  else if (gLed > 1.5) { lowL = true; aL = armTo(vec3(-0.3, 1.02, 0.1) - toL, -1.0, true); }
   bool armL = b == ${B.upperArmL} || b == ${B.foreArmL}, armR = b == ${B.upperArmR} || b == ${B.foreArmR};
   if (b == ${B.foreArmL}) limb(p, n, vec3(${JOINT.elbowL[0]}, ${JOINT.elbowL[1]}, 0.0), aL.y);
   if (b == ${B.foreArmR}) limb(p, n, vec3(${JOINT.elbowR[0]}, ${JOINT.elbowR[1]}, 0.0), aR.y);
@@ -635,6 +693,9 @@ void main() {
     limbY(p, n, neck, turn * (.17 + .22 * idle));
     limb(p, n, neck, .009 * breath - .045 * abs(turn));
   }
+  /* some of those who run look back */
+  if (b == ${B.head} && gAlone > 0.35 && goes) limbY(p, n, vec3(0., 1.47, 0.), (hash11(seed * 9.1) < 0.5 ? 1.0 : -1.0) * smoothstep(0.55, 0.85, sin(uTime * 0.5 + seed * 50.0)) * 1.1);
+  if (b == ${B.head} && gLed > 0.5 && gLed < 1.5) limb(p, n, vec3(0., 1.47, 0.), -0.3);
   /* the upper body leans over the hips: forward at the run; it rides on the hips */
   bool upper = b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
@@ -1404,10 +1465,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, s.officers ?? 0, alive, g) : slotOf(form, n, seed, alive, g));
     const a = at(p.form);
     if (!a) return false;
-    const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, wa = way && p.on ? onWay(way, p.s!, s, p.form, n, a) : null;
+    const w31 = packStray(p.loose ?? 0, p.scatter ?? 0), loose = Math.floor(w31) * 0.01, scatter = (w31 - Math.floor(w31)) / 0.99, time = this.uniforms.uTime!.value as number;
+    const off = (form: Formation, q: { x: number; z: number }): { x: number; z: number } => (w31 > 0 ? stray(form, n < 0 ? 0 : n, alive, seed, FORM[form] > 3.5 ? 0 : r, q.x, loose, scatter, time) : NOWHERE);
+    const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }) : null;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
     const ax = p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x;
-    let x = wa ? wa.x : p.x + ca * ax - sa * a.z, z = wa ? wa.z : p.z + sa * ax + ca * a.z;
+    let x = wa ? wa.x : p.x + ca * (ax + oa.x) - sa * (a.z + oa.z), z = wa ? wa.z : p.z + sa * (ax + oa.x) + ca * (a.z + oa.z);
     const blend = p.formTo ? p.blend ?? 0 : 0;
     if (blend > 0) {
       const b = at(p.formTo!);
@@ -1427,8 +1490,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
         }
         return true;
       }
-      const bX = p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x, wb = way && p.onTo ? onWay(way, p.s!, s, p.formTo!, n, b) : null;
-      const bx = wb ? wb.x : p.x + (p.toX ?? 0) + cb * bX - sb * b.z, bz = wb ? wb.z : p.z + (p.toZ ?? 0) + sb * bX + cb * b.z;
+      const bX = p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x, ob = off(p.formTo!, b), wb = way && p.onTo ? onWay(way, p.s!, s, p.formTo!, n, { x: b.x + ob.x, z: b.z + ob.z }) : null;
+      const bx = wb ? wb.x : p.x + (p.toX ?? 0) + cb * (bX + ob.x) - sb * (b.z + ob.z), bz = wb ? wb.z : p.z + (p.toZ ?? 0) + sb * (bX + ob.x) + cb * (b.z + ob.z);
       const L = Math.hypot(bx - x, bz - z), T = Math.max(p.span ?? 6, 1), tau = blend * T;
       const delay = hash11(seed * 19.3) * Math.min(20, 0.25 * T), v = Math.max(0.85, L / Math.max(1, T - delay - 4));
       const pr = L < 0.05 ? blend : Math.min(1, Math.max(0, ((tau - delay) * v) / L));
@@ -1458,7 +1521,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
       d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;
-      d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0;
+      d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0);
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
@@ -1737,5 +1800,6 @@ const cellOf = (x: number, z: number): number => key2(Math.floor(x / CELL), Math
 
 const frac = (x: number): number => x - Math.floor(x);
 /** A man's seed, as the crowd gives it (the shader's own random numbers start from it). */
+const NOWHERE = { x: 0, z: 0 };
 export const seedOf = (row: number, man: number): number => frac(Math.sin((row * 7919 + man * 104729) * 0.0001) * 43758.5453);
 
