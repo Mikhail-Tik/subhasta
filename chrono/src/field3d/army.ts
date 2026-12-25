@@ -499,6 +499,7 @@ export class Army {
      two bodies had walked through one another and stood back to back. Who comes later stops short of the enemy who stands there, a
      musket shot before him, the whole unit at once and straight back along its own front. The records' points and minutes are not moved */
   private holdFront(stands: readonly { a: ArmyUnit; own: number[]; at: { i: number; b: Block; from: number; to: number }[]; from: number; seat: boolean }[]): void {
+    this.held.clear();
     const groups = new Map<string, { a: ArmyUnit; i: number; from: number; yaw: number; stands: typeof stands[number][] }>();
     for (const s of stands) {
       const i = s.at[0]!.i, k = `${s.a.u.id}:${i}`, g = groups.get(k);
