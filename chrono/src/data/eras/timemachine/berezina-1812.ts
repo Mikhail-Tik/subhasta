@@ -317,7 +317,11 @@ const BATTERY_GROUND: FabricPart[] = GUNS.flatMap(([x, z, t]) => {
   const [fx, fz] = fwd(t);
   return [
     { kind: 'dome', at: [x - fx * 1.5, BAT.y - 0.03, z - fz * 1.5], size: [6.5, 0.06, 9], material: 'snow', tint: 0xc0b8ab, turn: t } as FabricPart,
-    ...[-0.75, 0.75].map((o): FabricPart => box(x - fx * 9 + fz * o, BAT.y - 0.01, z - fz * 9 - fx * o, 0.28, 0.035, 15, 'earth', { tint: DUNG, turn: t })),
+    /* the wheels went back and forth over the same ground: short broken ruts, pale where the snow is pressed, not a rail */
+    ...[-0.75, 0.75].flatMap((o, k) => [5.2, 8.4, 11.8].map((back, j): FabricPart => {
+      const w = 0.09 * Math.sin(j * 2.3 + k + x * 0.1);
+      return box(x - fx * back + fz * (o + w), BAT.y - 0.012, z - fz * back - fx * (o + w), 0.2, 0.034, 2.6 + 0.4 * j, 'snow', { tint: 0xb3a896, turn: t + 3 * Math.sin(j + k * 1.7 + z) });
+    })),
   ];
 });
 /* the gun crews beyond the one figure at each gun: numbers at the muzzle, the wheels, the trail and the ammunition box behind; how many
