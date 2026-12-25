@@ -19,6 +19,27 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 
 ## Milestones (newest first)
 
+- **v311 (25 Dec 2026): ChronoGlobe — taking part, step 4: a musket loaded and fired by the viewer's own hands**
+  (board F-39, lane «Свобода действий и общий каркас мест», Claude; code `16d659f6`…`a5a57b3e`, docs `73370141`). The author's word of
+  24 Dec: «…буквально брать ружьё и стрелять». On the fields of Borodino and Smolensk the infantry musket of 1808 and the dragoon musket
+  of 1809, once in the hand, are loaded on their card motion by motion (six: half-cock and open the pan; take and bite the cartridge;
+  prime and close the steel; powder and ball down the barrel; ram; full cock), brought «К плечу» — the piece lies along the line of
+  sight, the whole barrel seen from the lower right to the point aimed at, the eye turning freely — and fired by a touch, Space or
+  Enter. A shot: the ball flies by its own reckoning (`field3d/musket.ts`: gravity and the drag of a round ball; a scatter of
+  3 mrad), comes to earth where it comes, and the card says how it lay to the point aimed at («на 241 м ближе точки прицела»); the
+  army's own cloud of one musket shot at the muzzle, a puff at the pan, earth where the ball struck, the recoil in the hand and in
+  the eye (springs, nothing jumps); then the piece comes down to be loaded again. One pull in fifteen misses fire: the charge stays,
+  the priming is made anew (three motions). Nothing is drawn by chance: a pull's luck is a function of its number. **By the records
+  (V):** ball 6¼ lines, bore 7 lines, charge 2⅓ zolotniks (Fyodorov, прилож. № 2, с. 349–350); «le tir est juste jusqu'à 150 m,
+  efficace jusqu'à 200 ou 250 m», «1 coup sur quinze» (Musée de l'Armée, Inv. M 459 — of the French musket of 1777). **Ours, said so
+  under «Источник»:** the same reach and misses taken for the Russian musket, the speed at the muzzle (420 m/s), the scatter, and
+  the motions of loading (by what the weapon is; the words of command of the regulations of 1811 are not given — their page is not
+  checked). Research record `data/research/v96/musket_1812.json`. Checks: tsc, vitest 3006, pack, walk clean on main (first screen
+  1390 KB); browser on Borodino: taken, loaded, levelled, fired by key and by click five times, the line and the smoke seen, put
+  back; walking and flying over Borodino stay at 16,7 ms a frame (p95). **Not in this step:** the ball meets the land only — the men
+  are not its mark (F-40, battlefields only, bloodless in lesson mode); no sound (lane V: the layer sends `cg:shot`); the hands
+  that load are not shown — the card's words do it; the rifle and the pistol do not fire; a miss of fire was not met in the
+  browser run (five pulls) — it is covered by the tests.
 - **v310 2026-12-25 (B-69, полоса B, поток «Погружение»): Березина — первый кадр в давке, затоптанная грязь, брошенное; у батареи Властова расчёты и следы** (`67962c38`, docs `f4fc1759`)
   Зритель встаёт в саму толпу к югу от прохода к мосту: вокруг ждущие, впереди сценки полосы H (H-42: канонир на коленях с ребёнком, солдаты у саней с раненым), за ними затор на настиле. Снег у въезда растоптан в грязь до воды, колеи, 16 брошенных ружей (отставшие «sans armes» — Сегюр, t. II, p. 316), четыре опрокинутые повозки, узлы и мешки трёх размеров; мешок в движке теперь оседает на бок, в складках от завязки (`streets.ts`, во всех сценах). У батареи — истоптанный снег у каждого орудия, короткие колеи передков, 12 зарядных ящиков и по пять номеров расчёта у орудия (наше допущение, с пометкой). Новых живых фигур нет: в сцене 52, предел движка. Плавность (без GPU, 960×540): при ходьбе 13,2 мс (95-й процентиль; было 11,2–11,4), в бюджете 16,6; высота глаза 1,7 м — правило всех сцен.
 - **v309 (25 Dec 2026): ChronoGlobe — taking part, step 3: a map in the hand, its plan laid on the land of Borodino**
