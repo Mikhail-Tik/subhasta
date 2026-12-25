@@ -23,6 +23,8 @@ const OUT = 1.5, LIFE = 3.2;
 export const PUFFS = { figure: 9, crowd: 6, horse: 14 } as const;
 /** the snow of one stroke of a hoof: powder that hangs, and grains that fly */
 const POWDER = 12, GRAINS = 26;
+/** the most puffs one draw of a scene carries (tests/breath.test.ts holds every scene under 5000) */
+export const BREATHS = 4900;
 
 export interface Mouth {
   kind: 'figure' | 'crowd' | 'horse';
@@ -111,11 +113,28 @@ export interface Breath {
   dispose(): void;
 }
 
+interface Pawer { x: number; z: number; turn: number; y: number; s: number }
+/** A scene with more breathing things than one draw carries keeps the breath and the hooves' powder of those nearest the places the
+ *  viewer is set down in, nearest first, until the draw is full: a breath a hundred metres off is less than a pixel (B-66: Berezina's
+ *  throng, its wagons and two armies in the field). A scene within the draw keeps all of it, as before. */
+export function nearest(data: Peopled, mouths: Mouth[], horses: Pawer[]): { mouths: Mouth[]; horses: Pawer[] } {
+  const dust = PAW.strokes * (POWDER + GRAINS);
+  if (mouths.reduce((sum, m) => sum + PUFFS[m.kind], 0) + horses.length * dust <= BREATHS) return { mouths, horses };
+  const eyes = data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.eye);
+  const away = (x: number, z: number): number => eyes.reduce((d, e) => Math.min(d, Math.hypot(x - e[0], z - e[2])), Infinity);
+  const all = [...mouths.map((m) => { const p = m.at(0); return { d: away(p.x, p.z), n: PUFFS[m.kind], of: m as Mouth | Pawer }; }),
+    ...horses.map((h) => ({ d: away(h.x, h.z), n: dust, of: h as Mouth | Pawer }))].sort((a, b) => a.d - b.d);
+  const keep = new Set<Mouth | Pawer>();
+  let left = BREATHS;
+  for (const one of all) { if (one.n > left) break; left -= one.n; keep.add(one.of); }
+  return { mouths: mouths.filter((m) => keep.has(m)), horses: horses.filter((h) => keep.has(h)) };
+}
+
 /** The breath and the snow dust of a scene, or nothing where no snow lies or nobody stands in the open. */
 export function buildBreath(data: Peopled & Pick<RoomScene, 'fabric'>, day: DayWeather): Breath | null {
   if (!day.snow) return null;
-  const mouths = mouthsOf(data), horses = (data.clutter ?? []).filter((c: Scatter) => c.kind === 'horse')
-    .flatMap((c) => c.at.map(([x, z, turn = 0, y = 0]) => ({ x, z, turn, y, s: c.scale ?? 1 }))).filter((h) => alive(h.y) && !indoors(data.spaces, h.x, h.y + 1, h.z));
+  const { mouths, horses } = nearest(data, mouthsOf(data), (data.clutter ?? []).filter((c: Scatter) => c.kind === 'horse')
+    .flatMap((c) => c.at.map(([x, z, turn = 0, y = 0]) => ({ x, z, turn, y, s: c.scale ?? 1 }))).filter((h) => alive(h.y) && !indoors(data.spaces, h.x, h.y + 1, h.z)));
   if (!mouths.length) return null;
   const strokes = horses.length * PAW.strokes, n = mouths.reduce((sum, m) => sum + PUFFS[m.kind], 0) + strokes * (POWDER + GRAINS);
   const at = new Float32Array(n * 4), way = new Float32Array(n * 4), own = new Float32Array(n * 4);

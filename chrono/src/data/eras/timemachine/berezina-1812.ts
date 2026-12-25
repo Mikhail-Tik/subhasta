@@ -43,7 +43,24 @@ const SOUTH = 0, NORTH = -426.7;
 const DECK = -0.07;                       // the deck's boards flush with the bank, some ninety centimetres over the water (ours), so that one walks onto it
 const SPAN = 4.6;                         // between the trestles (ours: some two dozen trestles over fifty sazhens)
 /** the Russian battery's crown on the heights beyond the stream (plan № 93): its middle and the height of its ground */
-const BAT = { x: 520, z: 1090, y: 14.2 };
+const BAT = { x: 520, z: 1090, y: 5.8 };
+/** the rises of the ground (ours, by the hachures of plan № 93): Studyanka's slope up from the river, and the heights beyond the stream
+ *  where Vlastov's battery stood, a little lower than the battery's own crown */
+const MOUNDS = [{ x: 300, z: -80, w: 440, h: 16, d: 900 }, { x: 520, z: 1050, w: 700, h: 5.6, d: 520 }];
+/** the height of the snow at (x, z) as the mounds are drawn (fabric.ts, moundGeometry: the cosine and its lumps), a little low, so that
+ *  what stands on a slope never floats over it */
+function ground(x: number, z: number): number {
+  let y = 0;
+  for (const m of MOUNDS) {
+    const u = (x - m.x) / (m.w / 2), v = (z - m.z) / (m.d / 2), r = Math.hypot(u, v);
+    if (r >= 1) continue;
+    const a = Math.atan2(v, u), lump = 1 + 0.07 * Math.sin(3 * a + 1.3) * Math.sin(Math.PI * r) + 0.04 * Math.sin(7 * a + 0.4) * Math.sin(Math.PI * r);
+    y = Math.max(y, m.h * lump * (0.5 + 0.5 * Math.cos(Math.PI * r)));
+  }
+  return Math.round(Math.max(0, y - 0.05) * 100) / 100;
+}
+/** a place on the ground with its height, for what the scene scatters */
+const onGround = ([x, z, t]: [number, number, number]): [number, number, number, number] => [x, z, t, ground(x, z)];
 /** where the eye comes down: at the throng's southern edge, so that the crowd stands on the right, the deck and the pontonniers in the
  *  water on the left, the right bank's forest beyond */
 const EYE = { x: 14, z: 22 };
@@ -103,7 +120,7 @@ const FLOES: FabricPart[] = Array.from({ length: 150 }, (_, i) => {
 const R1 = stream(29);
 const HUTS = Array.from({ length: 16 }, (_, i) => ({ x: 112 + (i % 4) * 16 + R1() * 6, z: -70 + Math.floor(i / 4) * 22 + R1() * 6, turn: 90 + (R1() - 0.5) * 10, left: R1() }));
 const HUT_PARTS: FabricPart[] = HUTS.flatMap((h) => {
-  const rounds = h.left < 0.3 ? 2 : h.left < 0.75 ? 4 : 9, y = (h.x - 100) * 0.06;
+  const rounds = h.left < 0.3 ? 2 : h.left < 0.75 ? 4 : 9, y = ground(h.x, h.z) - 0.1;
   const parts: FabricPart[] = [box(h.x, y, h.z, 5.6, rounds * 0.24, 5.0, 'log', { turn: h.turn, soiled: 0.6 })];
   if (rounds < 9) parts.push(box(h.x + 1.2, y, h.z + 0.8, 1.4, 1.6, 1.6, 'brick', { tint: 0x8a6a58, soiled: 0.8, turn: h.turn }));
   else parts.push({ kind: 'gable', at: [h.x, y + rounds * 0.24, h.z], size: [5.8, 2.0, 5.2], turn: h.turn, material: 'snow', tint: SNOW });
@@ -113,8 +130,7 @@ const HUT_PARTS: FabricPart[] = HUTS.flatMap((h) => {
 const fabric: FabricPart[] = [
   /* the left bank: the low meadow by the river, then the slope up to the heights; the right bank: the frozen marsh, the forest */
   box(600, -0.4, 100, 1200, 0.4, 3200, 'snow', { tint: SNOW }),
-  { kind: 'mound', at: [300, 0, -80], size: [440, 16, 900], material: 'snow', tint: SNOW },
-  { kind: 'mound', at: [520, 0, 1050], size: [700, 14, 520], material: 'snow', tint: SNOW },
+  ...MOUNDS.map((m): FabricPart => ({ kind: 'mound', at: [m.x, 0, m.z], size: [m.w, m.h, m.d], material: 'snow', tint: SNOW })),
   box(-W - 600, -0.6, 100, 1200, 0.4, 3200, 'snow', { tint: 0xe4e7e6 }),
   box(-W / 2, BED - 0.4, 100, W + 4, 0.4, 3200, 'earth', { tint: 0x4a4338 }),
   /* the bank itself: a low step of trodden snow and mud down to the water at the bridges' heads */
@@ -478,9 +494,9 @@ export const berezina1812: RoomScene = {
   clutter: [
     { kind: 'stander', at: THRONG,
       note: once('Отставшие у моста.', 'Отставшие и раненые «нахлынули толпами, ведя за собою множество лошадей и повозок; все пространство между Студянкою и берегом покрылось ими» — Богданович, т. 3, с. 270.', BGD('270')) },
-    { kind: 'sitter', at: SITTING,
+    { kind: 'sitter', at: SITTING.map(onGround),
       note: once('Люди у костров на склоне.', 'Студянка «обратилась в бесчисленные бивачные огни» — Сегюр, t. II, p. 341, перевод редакции; люди и их места наши.', SEG('341')) },
-    { kind: 'campfire', at: FIRES,
+    { kind: 'campfire', at: FIRES.map(onGround),
       note: once('Костры из брёвен Студянки.', 'Сегюр, t. II, p. 341, перевод редакции; места костров наши.', SEG('341')) },
     { kind: 'stander', at: JAM,
       note: once('Затор на мосту для обозов.', 'Когда русские ядра легли на мост, «в средину столпившихся обозов», «нельзя было подаваться ни взад ни вперед» — Михайловский-Данилевский, ч. 4, с. 174. Кто где стоит — наше.', MD('174')) },
@@ -488,11 +504,11 @@ export const berezina1812: RoomScene = {
       note: once('Повозки, застрявшие на мосту.', 'Михайловский-Данилевский, ч. 4, с. 174; сколько повозок на настиле и где — наше.', MD('174')) },
     { kind: 'horse', at: JAM_CARTS.map(([x, z, t]): [number, number, number] => [Math.round((x - Math.sin(t * D2R) * 3.2) * 10) / 10, Math.round((z - Math.cos(t * D2R) * 3.2) * 10) / 10, t]),
       note: once('Лошади повозок на мосту.', 'Михайловский-Данилевский, ч. 4, с. 174: ядра поражали «людей и лошадей»; упряжки — наше.', MD('174')) },
-    { kind: 'cart', at: WAGONS,
+    { kind: 'cart', at: WAGONS.map(onGround),
       note: once('Повозки и экипажи у моста.', 'Эбле пересчитал повозки на берегу: шести дней не хватило бы, чтобы все прошли — Сегюр, t. II, p. 340–341; места повозок наши.', SEG('340–341')) },
-    { kind: 'horse', at: HORSES,
+    { kind: 'horse', at: HORSES.map(onGround),
       note: once('Лошади у повозок.', '«Множество лошадей и повозок» — Богданович, т. 3, с. 270; места лошадей наши.', BGD('270')) },
-    { kind: 'cartwheel', at: [[30, -8, 70], [44, 12, 20], [18, -26, 130], [56, -30, 100], [26, 24, 160]],
+    { kind: 'cartwheel', at: ([[30, -8, 70], [44, 12, 20], [18, -26, 130], [56, -30, 100], [26, 24, 160]] as [number, number, number][]).map(onGround),
       note: ours('Брошенные колёса.', 'Наше допущение: шины с брошенных колёс Эбле пустил на скобы (Сегюр, t. II, p. 321).', SEG('321')) },
     { kind: 'crate', at: [[5.2, SOUTH - 4.8, 70], [36, 6, 30], [48, -16, 80]],
       note: ours('Ящики с инструментом понтонёров и брошенная поклажа.', 'Ящики с гвоздями и инструментом — Сегюр, t. II, p. 321; их места наши.', SEG('321')) },
@@ -502,11 +518,11 @@ export const berezina1812: RoomScene = {
       note: yes('Двенадцать орудий Властова.', MD('174')) },
     { kind: 'horse', at: GUNS.filter((_, i) => i % 3 === 0).map(([x, z, t]): [number, number, number, number] => [x + 1.5, z + 16, t + 180, BAT.y]),
       note: ours('Упряжки за орудиями.', 'Наше допущение: орудия подвезли (Михайловский-Данилевский, ч. 4, с. 174); лошади и их места наши.') },
-    { kind: 'cannon', at: [[150, -10, 180, 8], [162, -4, 182, 8.5], [174, 2, 178, 9], [186, 8, 184, 9]],
+    { kind: 'cannon', at: ([[150, -10, 180], [162, -4, 182], [174, 2, 178], [186, 8, 184]] as [number, number, number][]).map(onGround),
       note: once('Батареи Виктора на высотах у Студянки.', 'Виктор отстреливался «из батарей» (Михайловский-Данилевский, ч. 4, с. 175); их места на высоте наши.', MD('175')) },
-    { kind: 'stander', at: LINES_FR.map(([x, z, t]): [number, number, number, number] => [x, z, t, 9]),
+    { kind: 'stander', at: LINES_FR.map(onGround),
       note: once('Корпус Виктора перед Студянкой.', 'Виктор «отвел войска назад и поставил их в полукружие, имея мосты в своем тылу» — Михайловский-Данилевский, ч. 4, с. 175; строй и места по плану № 93, упрощённо.', MD('175'), PLAN()) },
-    { kind: 'stander', at: LINES_RU.map(([x, z, t]): [number, number, number, number] => [x, z, t, 9]),
+    { kind: 'stander', at: LINES_RU.map(onGround),
       note: once('Войска Властова и Берга за ручьём.', 'Михайловский-Данилевский, ч. 4, с. 174–175; строй и места по плану № 93, упрощённо.', MD('174–175'), PLAN()) },
     { kind: 'sack', at: [[12.2, 14.2, 30], [11.4, 13.6, 110], [21, 19, 60], [6.2, 12.5, 200], [30, 16, 10], [26, -18, 140], [44, -20, 80]],
       note: ours('Брошенная поклажа: мешки и узлы.', 'Наше допущение: у мостов скопилось «множество лошадей и повозок» (Богданович, т. 3, с. 270), поклажу бросали; где лежит каждый мешок — наше.', BGD('270')) },
@@ -516,7 +532,7 @@ export const berezina1812: RoomScene = {
       note: once('Брёвна и доски для починки моста.', 'Козлы строили из брёвен польских изб — Сегюр, t. II, p. 321; штабель и его место наши.', SEG('321')) },
   ],
   smoke: [
-    ...FIRES.map(([x, z]): [number, number, number] => [x, 1.2, z]),
+    ...FIRES.map(([x, z]): [number, number, number] => [x, ground(x, z) + 1.2, z]),
     ...GUNS.filter((_, i) => i % 2 === 0).map(([x, z]): [number, number, number] => [x, BAT.y + 1.2, z - 2.5]),
   ],
   people: [
