@@ -19,7 +19,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 
 ## Milestones (newest first)
 - **v309 (25 Dec 2026): ChronoGlobe — taking part, step 3: a map in the hand, its plan laid on the land of Borodino**
-  (board F-38, lane «Свобода действий и общий каркас мест», Claude; code `e81a0153`…`62af6be5` as rebased, docs `f9bb13ee`). The author's word
+  (board F-38, lane «Свобода действий и общий каркас мест», Claude; code `f3a6ca19`…`62af6be5`, docs `f9bb13ee`). The author's word
   of 24 Dec: «…взять карту, и она будет показывать… план будет экстраполировать на реальную землю». The map is a thing of the field at Gorki:
   N. D. Neelov's «План Бородинскаго сраженія» (1839), the sheet this ground is tied to (in the cartridge's library, mark V, cited by the leaf
   of its scan; tie ±68 m). Its card says in plain words that a sheet of 1839 could not lie on the field of 1812 — it is the editors' key to
