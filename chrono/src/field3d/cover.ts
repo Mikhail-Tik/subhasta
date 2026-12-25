@@ -254,6 +254,31 @@ export const LAND_GLSL = /* glsl */ `
 float lc_yard(vec2 uv) { return texture(uLand, uv).a; }
 /* arable in late August (old style): rye reaped (stubble), the winter field ploughed and sown, oats being cut; a balk (межа)
    between strips, a wider one between fields */
+/* the ground of a strip near by, as a man on foot sees it (L-59; a reconstruction of texture, each part melting into its mean
+   before a pixel could shimmer): the length of a strip is worked in passes a few paces broad; the wooden plough's furrows run
+   along it, bending with the horse and broken by clods; rye sown by hand and cut by the sickle has no rows — tufts of stubble
+   with the earth between them, trodden where the reapers went */
+vec3 tilth(vec2 p, Strip st, float h2, float d) {
+  if (d > 420.0) return vec3(1.0);
+  float span = max(length(dFdx(p)), length(dFdy(p)));
+  vec3 k = vec3(1.0 + (0.2 * n2(vec2(st.s * 0.55, st.along * 0.05)) + 0.12 * n2(vec2(st.s * 1.7, st.along * 0.19) + 7.0) - 0.16) * (1.0 - smoothstep(140.0, 420.0, d)));
+  float clod = 1.0 - smoothstep(0.05, 0.22, span), fine = 1.0 - smoothstep(0.012, 0.06, span);
+  if (st.use > 0.5 && st.use < 1.5) {
+    /* furrows about 0.3 m apart */
+    float q = (st.s + 0.5 * (n2(vec2(st.along * 0.11, st.s * 0.08)) - 0.5) + 0.16 * (n2(vec2(st.along * 0.6, st.s * 0.9) + 3.0) - 0.5)) / 0.3;
+    float row = 1.0 - smoothstep(0.1, 0.42, fwidth(q)), f = fract(q), own = h1(vec2(floor(q), st.bid.x));
+    float ridge = smoothstep(0.0, 0.38, f) * (1.0 - smoothstep(0.62, 1.0, f));
+    k *= 1.0 + row * (0.25 + 0.75 * n2(p * 0.7 + 4.0)) * (0.34 * (ridge - 0.55) + 0.12 * (own - 0.5));
+    k *= 1.0 + clod * 0.34 * (n2(p * 5.3) - 0.5) + fine * 0.3 * (n2(p * 17.0 + 2.0) - 0.5);
+  } else if (st.use < 2.5) {
+    float tuft = smoothstep(0.3, 0.7, n2(p * 5.3 + 1.6 * vec2(n2(p * 2.1), n2(p * 2.1 + 9.0))) * 0.45 + n2(p * 14.0) * 0.55);
+    k *= mix(vec3(1.0), mix(vec3(0.76, 0.74, 0.70), vec3(1.17, 1.16, 1.09), tuft), 0.75 * clod);
+    k *= 1.0 + fine * 0.26 * (n2(p * 31.0) - 0.5);
+    /* gone to weeds in patches, and bare where feet went */
+    k = mix(k, k * vec3(0.8, 0.98, 0.72), 0.6 * smoothstep(0.56, 0.74, n2(p * 0.33 + h2 * 9.0) * 0.7 + n2(p * 1.3) * 0.3) * (1.0 - smoothstep(0.3, 1.2, span)));
+  } else k *= 1.0 + clod * 0.24 * (n2(p * 3.7) - 0.5);
+  return k;
+}
 vec3 arable(vec2 p, float d) {
   Strip st = stripAt(p);
   float hs = st.hs, fs = fract(st.s / st.w);
@@ -270,15 +295,15 @@ vec3 arable(vec2 p, float d) {
   } else {                   /* a strip left to grass, grazed */
     c = mix(vec3(0.50, 0.53, 0.33), vec3(0.58, 0.57, 0.38), hs);
   }
-  /* the rows of the stubble and the furrows, close by: along the strip, fading before they could shimmer */
-  float rowF = 1.0 - smoothstep(0.08, 0.3, fwidth(st.along / 0.22));
-  c *= 1.0 + rowF * 0.07 * sin(st.along / 0.22 * 6.2831853);
+  c *= tilth(p, st, h2, d);
   /* balks: a strip of grass between neighbours (0.4 m), a wider one between the fields (2 m) */
   float fw = fwidth(st.s / st.w) * st.w;
   float balk = 1.0 - smoothstep(0.35, 0.35 + fw * 1.5, min(fs, 1.0 - fs) * st.w);
   float field = 1.0 - smoothstep(1.6, 1.6 + fw * 2.0, st.edge);
   float g = max(balk * (1.0 - smoothstep(0.6, 3.0, fw)), field);
-  return mix(c, vec3(0.46, 0.50, 0.32), g * 0.85);
+  vec3 turf = vec3(0.46, 0.50, 0.32);
+  if (d < 60.0) turf *= 1.0 + (1.0 - smoothstep(15.0, 60.0, d)) * (vec3(0.5, 0.42, 0.5) * (n2(p * 3.1) - 0.5) + 0.36 * (n2(p * 11.0) - 0.5));
+  return mix(c, turf, g * 0.85);
 }
 /* the land's mix at a point: returns the colour, and how much of it is wood (for the canopy's light) */
 vec3 landPaint(vec2 p, vec2 uv, float d, float canopy, out float woodK) {
@@ -302,7 +327,17 @@ vec3 landPaint(vec2 p, vec2 uv, float d, float canopy, out float woodK) {
   vec3 can = mix(vec3(0.16, 0.22, 0.15), vec3(0.29, 0.36, 0.19), smoothstep(0.35, 0.65, kind));
   can = mix(can, vec3(0.55, 0.50, 0.22), step(0.9, h1(floor(p / 7.0))) * 0.6);
   can *= 0.62 + 0.55 * crowns;
-  vec3 floor_ = vec3(0.24, 0.24, 0.17) * (0.85 + 0.3 * n2(p * 0.9));
+  /* the floor of a wood: old leaves and needles, moss, the first yellow leaves of September */
+  vec3 floor_ = mix(vec3(0.36, 0.30, 0.20), vec3(0.29, 0.35, 0.18), smoothstep(0.38, 0.66, n2(p * 0.37 + 2.0) * 0.7 + n2(p * 1.9) * 0.3)) * (0.85 + 0.3 * n2(p * 0.9));
+  if (d < 60.0) {
+    vec2 lf = p * 7.0, li = floor(lf), lo = fract(lf) - 0.3 - 0.4 * vec2(h1(li + 3.1), h1(li + 8.7)); float la = h1(li + 1.9) * 6.2832;
+    lo = vec2(lo.x * cos(la) + lo.y * sin(la), (lo.y * cos(la) - lo.x * sin(la)) * 1.7);
+    float leaf = step(0.8, h1(li)) * (1.0 - smoothstep(0.2, 0.27, length(lo))) * (1.0 - smoothstep(12.0, 60.0, d));
+    floor_ = mix(floor_, mix(vec3(0.62, 0.50, 0.20), vec3(0.48, 0.33, 0.17), h1(li + 5.5)), 0.75 * leaf);
+  }
+  if (d < 60.0) floor_ *= (1.0 + 0.4 * (n2(p * 7.0) - 0.5) * (1.0 - smoothstep(15.0, 60.0, d)));
+  /* under the trees the eye opens to the shade */
+  floor_ *= 1.0 + 0.4 * (1.0 - smoothstep(20.0, 90.0, d));
   c = mix(c, mix(floor_, can, clamp(canopy / 10.0, 0.0, 1.0)), lu.x);
   woodK = lu.x;
   return c;

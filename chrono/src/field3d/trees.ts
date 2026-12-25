@@ -275,11 +275,11 @@ void main() {
   /* what grows here: height (m), stiffness, colour */
   float h; vec3 c; float stiff;
   if (balk) { h = 0.38; c = vec3(0.42, 0.47, 0.27); stiff = 0.3; }
-  else if (st.use < 0.5) { h = 0.16; c = vec3(0.74, 0.66, 0.44); stiff = 1.0; }
+  else if (st.use < 0.5) { h = 0.19; c = vec3(0.80, 0.71, 0.47); stiff = 1.0; }
   else if (st.use < 1.5) { h = st.hs > 0.55 ? 0.07 : 0.0; c = vec3(0.38, 0.45, 0.24); stiff = 0.5; }
-  else { h = st.hs < 0.55 ? 0.85 : 0.15; c = vec3(0.78, 0.69, 0.42); stiff = st.hs < 0.55 ? 0.15 : 1.0; }
+  else { h = st.hs < 0.55 ? 0.85 : 0.18; c = vec3(0.78, 0.69, 0.42); stiff = st.hs < 0.55 ? 0.15 : 1.0; }
   h = mix(h, 0.3, lu.y); c = mix(c, vec3(0.40, 0.48, 0.26), lu.y); stiff = mix(stiff, 0.3, lu.y);
-  h = mix(h, 0.32, lu.x); c = mix(c, vec3(0.24, 0.32, 0.17), lu.x);
+  h = mix(h, 0.32, lu.x); c = mix(c, vec3(0.33, 0.42, 0.21), lu.x);
   h = mix(h, 0.08, lu.w); c = mix(c, vec3(0.42, 0.45, 0.28), lu.w);
   /* a town: its commons and banks only, in the ground's own colour there — nothing through the paving, in the yards, on a path */
   if (uCityOn > 0.5) {
@@ -305,12 +305,14 @@ void main() {
   h *= (0.7 + 0.6 * h1(cellW * 1.3)) * (1.0 - smoothstep(uN * uSpacing * 0.28, uN * uSpacing * 0.48, dist));
   /* the cell's stalks: each at its own place in the cell, upright, a little bent; the wind bends them with the battle's time */
   float b = aBlade;
-  vec2 at = xz + (vec2(h1(cellW + b * 1.7), h1(cellW * 1.3 + b)) - 0.5) * uSpacing;
+  /* cut by the sickle a handful at a time: what is left stands in tufts */
+  bool cut = stiff > 0.8;
+  vec2 at = xz + (vec2(h1(cellW + b * 1.7), h1(cellW * 1.3 + b)) - 0.5) * uSpacing * (cut ? 0.34 : 1.0);
   float ang = h1(cellW * 2.1 + b) * 6.2831;
   vec2 dir = vec2(cos(ang), sin(ang));
   vec3 p = position;                                   /* x across the blade, y up 0..1 */
   float hb = h * (.48 + 1.03 * h1(at));
-  float wide = (stiff > 0.8 ? 0.0035 : 0.009) * (1.0 - p.y * 0.85) * (1.0 + 0.004 * dist);
+  float wide = (cut ? 0.0055 : 0.009) * (1.0 - p.y * 0.85) * (1.0 + 0.004 * dist);
   float sway = (sin(uTime * 1.6 + dot(at, vec2(0.21, 0.13))) * 0.6 + n2(at * 0.15 + uTime * 0.3) * 0.8 - 0.4) * (1.0 - stiff * 0.85);
   vec3 off = vec3(dir.x, 0.0, dir.y) * p.y * p.y * hb * mix(.11, .58, h1(at + 2.3));
   off.x += sway * p.y * p.y * hb * 0.3;

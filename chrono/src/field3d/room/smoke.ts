@@ -38,7 +38,7 @@ export function buildSmoke(mouths: [number, number, number][], wind: [number, nu
   const material = new THREE.ShaderMaterial({
     uniforms, transparent: true, depthWrite: false, fog: true, side: THREE.DoubleSide,
     vertexShader: /* glsl */ `
-      uniform float uT; uniform vec2 uWind; uniform vec3 uSun; attribute vec3 aMouth; attribute vec2 aOwn;
+      uniform float uT, uDay; uniform vec2 uWind; uniform vec3 uSun; attribute vec3 aMouth; attribute vec2 aOwn;
       varying vec2 vQ; varying float vA, vK, vSeed, vWarm; varying vec3 vSunV;
       #include <fog_pars_vertex>
       ${GUST_GLSL}
@@ -54,6 +54,8 @@ export function buildSmoke(mouths: [number, number, number][], wind: [number, nu
         float size = (.34 + 2.4 * pow(k, .85)) * (.8 + .4 * seed);
         vec4 mvPosition = viewMatrix * vec4(p, 1.);
         vA = smoothstep(0., .015, k) * (1. + .7 * exp(-k * 14.)) * (1. - smoothstep(.35, 1., k)) * smoothstep(1., 4., -mvPosition.z);
+        /* after dark only what the fire lights is seen of it; higher up it is a breath over the stars */
+        vA *= mix(.2 + .8 * exp(-k * 7.), 1., uDay);
         mvPosition.xy += position.xy * size;
         gl_Position = projectionMatrix * mvPosition;
         vQ = position.xy; vK = k; vSeed = seed;
@@ -72,8 +74,8 @@ export function buildSmoke(mouths: [number, number, number][], wind: [number, nu
         if (a < .004) discard;
         /* wood smoke: bluish against the dark, whiter where the sun is in it; at night dark, warm near the fire it rises from */
         vec3 sky = mix(uHorizon, uTop, .35), sun = mix(vec3(1., .62, .34), vec3(1., .95, .87), smoothstep(0., .35, uSun.y)) * uSunK * smoothstep(-.03, .06, uSun.y);
-        vec3 col = puffLight(mix(vec3(.6, .64, .71), vec3(.74, .76, .79), vK), b, vSunV, sun * .85, sky * .8, sky * .42);
-        col += vec3(1., .42, .13) * (1. - uDay) * exp(-vK * 9.) * vWarm;
+        vec3 col = puffLight(mix(vec3(.6, .64, .71), vec3(.74, .76, .79), vK), b, vSunV, sun * .85, sky * mix(1.5, .8, uDay), sky * mix(1.15, .42, uDay));
+        col += vec3(1., .42, .13) * (1. - uDay) * exp(-vK * 6.) * vWarm;
         gl_FragColor = vec4(col, a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

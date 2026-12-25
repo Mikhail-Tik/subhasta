@@ -553,8 +553,13 @@ void main() {
     float direct = max(dot(n, uSun), 0.0) * lit;
     float rel = min(direct / max(uSun.y, 0.08), 2.2);
     float under = woodK * (1.0 - clamp(vCan / 10.0, 0.0, 1.0));
+    /* the sun through the crowns: spots on the floor of a wood that move with it (a reconstruction) */
+    if (under > 0.0 && d < 90.0 && uSun.y > 0.0) {
+      vec2 q = p - uSun.xz / max(uSun.y, 0.25) * 13.0;
+      rel = max(rel, under * 2.4 * smoothstep(0.6, 0.72, n2(q * 0.42) * 0.55 + n2(q * 1.7 + 5.0) * 0.45) * (1.0 - smoothstep(40.0, 90.0, d)) * smoothstep(0.0, 0.2, uSun.y));
+    }
     vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
-    col = base * (amb * (0.85 - 0.35 * under) + uSunColour * rel * 0.55 * (1.0 - 0.75 * under));
+    col = base * (amb * (0.85 - 0.12 * under) + uSunColour * (rel * 0.55 * (1.0 - 0.6 * under) + 0.05 * under));
     // Environment reflection is already lit. Apply it after diffuse shading.
     if (closeUp > 0. && polish+pool > .001) {
       vec3 view = (uEye-vW)/max(d,.001);

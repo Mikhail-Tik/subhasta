@@ -33,12 +33,15 @@ export function buildSky() {
         vec3 d = normalize(vDir); float h = d.y;
         /* the horizon: gold or haze on the sun's side, the earth's cool shadow on the other */
         vec3 hor = mix(uAnti, uHorizon, smoothstep(-.6, .9, dot(normalize(d.xz + 1e-5), normalize(uSun.xz + 1e-5))));
-        vec3 c = h > 0. ? mix(hor, uTop, pow(smoothstep(0., .7, h), .6)) : mix(hor, uGround, smoothstep(0., .08, -h));
+        /* the sun gone under, its light sinks to a band on the horizon and the blue of the night comes down after it (L-59) */
+        float gone = 1. - smoothstep(-.13, -.03, uSun.y);
+        vec3 c = h > 0. ? mix(hor, uTop, pow(smoothstep(0., mix(.7, .4, gone), h), mix(.6, .42, gone))) : mix(hor, uGround, smoothstep(0., .08, -h));
         float s = max(0., dot(d, normalize(uSun)));
         float up = smoothstep(-.05, .05, uSun.y + .02), low = 1. - smoothstep(.04, .38, uSun.y);
         /* the clouds: their crowns take the sun, golden when it is low, on whichever side of the sky they stand, their bases the colour of the air under them */
         vec3 cl = clouds(d, normalize(uSun), uTime, uCover), warm = mix(uSunColor, vec3(1., .58, .32), low * .8);
-        vec3 base = mix(hor, uTop, .34) * .66, crown = mix(hor, uHorizon, .6 * up) * .98 + warm * up * mix(.27, .2, low);
+        vec3 base = mix(mix(hor, uTop, .34), c * 1.1, gone) * .66, crown = mix(hor, uHorizon, .6 * up) * .98 + warm * up * mix(.27, .2, low);
+        crown = mix(crown, c * 1.3, .75 * gone);
         c = mix(c, mix(base, crown, cl.y), cl.x);
         c += uSunColor * (pow(s, 900.) * 6. * (1. - .97 * cl.x) + (pow(s, 24.) * .35 + pow(s, 4.) * .08) * (1. - .6 * cl.x) + pow(s, 14.) * .5 * cl.z) * up;
         if (uBurn.w > 0.) {
