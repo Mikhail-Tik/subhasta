@@ -72,15 +72,17 @@ export const TALES: Readonly<Record<string, () => Promise<{ STORIES: Readonly<Re
 };
 /** The scenes with their people at the doings the research records give them (BOARD R-13, H-2): read with the scene, once. */
 export const ROOM_SCENES: Readonly<Record<string, () => Promise<RoomScene>>> = Object.fromEntries(Object.entries(FILES).map(([id, load]) => [id, async () => {
-  const [scene, rows, tales] = await Promise.all([load(), import('../../doings/people.generated.json'), TALES[id]?.()]);
-  return busy(id, scene, (rows.default as unknown as Record<string, DoingRow[]>)[id], tales?.STORIES[id]);
+  const [scene, rows, tales, { SEES }] = await Promise.all([load(), import('../../doings/people.generated.json'), TALES[id]?.(), import('./sees.generated')]);
+  return busy(id, scene, (rows.default as unknown as Record<string, DoingRow[]>)[id], tales?.STORIES[id], SEES[id]);
 }]));
 const seen = new Map<string, RoomScene>();
 /* H-25: and the small stories that some of them play (core/stories.ts) */
-function busy(id: string, scene: RoomScene, rows: DoingRow[] | undefined, tales: Tales | undefined): RoomScene {
+function busy(id: string, scene: RoomScene, rows: DoingRow[] | undefined, tales: Tales | undefined, sees?: Readonly<Record<string, readonly string[]>>): RoomScene {
   const had = seen.get(id);
   if (had) return had;
-  const out = withStories(withDoings(scene, rows), tales);
+  const told = withStories(withDoings(scene, rows), tales);
+  /* H-47: whoever is seen through an open door, over a footlight or a gallery's rail is drawn, though they stand in another space */
+  const out = sees ? { ...told, spaces: told.spaces.map((s) => (sees[s.id] ? { ...s, sees: [...new Set([...(s.sees ?? []), ...sees[s.id]!])] } : s)) } : told;
   seen.set(id, out);
   return out;
 }
