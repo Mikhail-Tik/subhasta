@@ -193,6 +193,10 @@ export class FieldView {
   private readonly glassBox = document.createElement('div');
   private readonly glassLabel = document.createElement('p');
   private readonly glassNote = document.createElement('p');
+  /* how far off the glass meets the land (eased), and the point the crowd counts its detail from meanwhile */
+  private glassFar = 800;
+  private glassOn = 0;
+  private readonly glassFrom = new THREE.Vector3();
   private handAsk = '';
   private handHolds = false;
   /** a thing's state asked for before the things were laid on the land (a lesson's stop at the ground's first frame) */
@@ -344,13 +348,14 @@ export class FieldView {
     this.inspectBox.className = 'cg-g-inspect'; this.inspectBox.hidden = true; this.layer.append(this.inspectBox);
     /* the round of a glass (F-37): under it, what it is laid on and the way to lower it */
     {
-      const row = document.createElement('div'), lower = document.createElement('button');
+      const row = document.createElement('div'), lower = document.createElement('button'), foot = document.createElement('div');
       this.glassBox.className = 'cg-g-glass'; this.glassBox.hidden = true;
       this.glassNote.className = 'cg-g-glass-note'; this.glassLabel.className = 'cg-g-glass-label'; row.className = 'cg-g-glass-row';
       this.glassLabel.setAttribute('aria-live', 'polite');
       lower.type = 'button'; lower.className = 'cg-g-glass-lower'; lower.textContent = 'Опустить трубу'; lower.setAttribute('aria-label', 'Опустить подзорную трубу');
       lower.addEventListener('click', () => this.lowerGlass());
-      row.append(this.glassLabel, lower); this.glassBox.append(this.glassNote, row); this.layer.append(this.glassBox);
+      foot.className = 'cg-g-glass-foot';
+      row.append(this.glassLabel, lower); foot.append(row, this.glassNote); this.glassBox.append(foot); this.layer.append(this.glassBox);
     }
     /* the relief's notice and disclaimer, as its licence asks them, stand in full in «О проекте и источниках» (ui/about.ts): the
        picture carries only the story (решение автора проекта 8 декабря 2026 г.) */
@@ -2428,6 +2433,28 @@ export class FieldView {
     const looking = things.looking;
     if (looking !== this.glass) this.setGlass(looking);
     if (this.glass && (this.glassTold -= dt) <= 0) { this.glassTold = 0.2; this.tellGlass(); }
+    /* the men in the round of the glass are drawn as the eye would see them from as near as the glass brings them — while it is
+       up, and while the lens is still on its way back */
+    const crowd = this.crowd;
+    if (crowd) {
+      if (this.glass || (crowd.lodFrom && this.camera.fov < this.glassWas - 0.5)) this.glassDetail(dt, crowd);
+      else if (crowd.lodFrom) crowd.lodFrom = null;
+    }
+  }
+  /** The point the crowd counts its detail from while a glass is at the eye: on the line of sight, as far from where that line
+   *  meets the land as the glass makes it seem — the lens the eye had over the lens it has now. It moves out as the lens narrows
+   *  and comes back as it widens, so nothing changes at a stroke. */
+  private glassDetail(dt: number, crowd: Crowd): void {
+    const g = this.ground!, eye = this.camera.position, d = this.camera.getWorldDirection(this.sightLine);
+    const hit = g.pick(eye, d, 4000);
+    /* focused on what it is laid on — the troops named under its round — or where the line meets the land; over the horizon it
+       stays where it last was */
+    const land = hit ? Math.min(4000, Math.max(60, hit.distanceTo(eye))) : this.glassFar, far = this.glassOn > 0 ? Math.min(land, this.glassOn) : land;
+    this.glassFar += (far - this.glassFar) * Math.min(1, dt * 6);
+    const power = Math.max(1, Math.tan((this.glassWas * D2R) / 2) / Math.tan((this.camera.fov * D2R) / 2));
+    const from = this.glassFrom.copy(eye).addScaledVector(d, this.glassFar * (1 - 1 / power));
+    from.y = Math.max(from.y, g.heightAt(from.x, from.z) + 1.7);
+    crowd.lodFrom = from;
   }
   /** The glass is raised (its thing's id) or lowered (''): the lens narrows on the eye's own spring and comes back as gently; the
    *  eye turns freely — a drag is slower by as much as the glass brings nearer; the card gives way to the round. */
@@ -2444,7 +2471,7 @@ export class FieldView {
            field — the battalion nearest to that line — or on the middle itself; from the middle, straight ahead */
         const g = this.ground!, c = g.toLocal(this.o.battle.centre.lat, this.o.battle.centre.lng), eye = this.camera.position;
         const toCentre = (Math.atan2(c.x - eye.x, -(c.z - eye.z)) * 180) / Math.PI;
-        const first = Math.hypot(c.x - eye.x, c.z - eye.z) > 300 ? laidOn(eye, toCentre, this.glassMarks(true), 40, this.inSight) : null;
+        const first = Math.hypot(c.x - eye.x, c.z - eye.z) > 300 ? laidOn(eye, toCentre, this.glassMarks(true), 70, this.inSight) : null;
         const ahead = first ? new THREE.Vector3(first.x, g.heightAt(first.x, first.z) + 1.3, first.z)
           : Math.hypot(c.x - eye.x, c.z - eye.z) > 300 ? new THREE.Vector3(c.x, g.heightAt(c.x, c.z) + 2, c.z)
             : this.camera.getWorldDirection(new THREE.Vector3()).setY(0).normalize().multiplyScalar(3000).add(eye);
@@ -2452,7 +2479,7 @@ export class FieldView {
       }
       this.glassNote.textContent = tie(p.thing.action?.text ?? '');
       this.inspectBox.hidden = true;
-      this.glassTold = 0;
+      this.glassTold = 0; this.glassOn = 0;
       return;
     }
     if (w) { w.peer(null, this.glassWas); w.freeze(this.handHolds); }
@@ -2471,14 +2498,29 @@ export class FieldView {
     const g = this.ground, p = this.things?.byId(this.glass);
     if (!g || !p) return;
     const d = this.camera.getWorldDirection(new THREE.Vector3()), bearing = (Math.atan2(d.x, -d.z) * 180) / Math.PI;
-    const line = glassLine(laidOn(this.camera.position, bearing, this.glassMarks(false), (glassOf(p.thing) ?? 4.5) * 0.8, this.inSight), bearing);
+    const on = laidOn(this.camera.position, bearing, this.glassMarks(false), (glassOf(p.thing) ?? 4.5) * 0.8, this.inSight), line = glassLine(on, bearing);
+    /* what the glass is laid on is what it is focused on: the crowd draws those men in detail (glassDetail) */
+    this.glassOn = on ? on.metres : 0;
     if (this.glassLabel.textContent !== line) this.glassLabel.textContent = line;
   }
-  /** is a mark in sight of the eye — no rise of the land between the eye and a man's height over it */
+  /** is a mark in sight of the eye: every ten metres of the way, the line to the knees of a man who stands there clears the
+   *  land by a pace. A battalion in a hollow behind a swell of ploughland is not seen, however near; and a gap of a hand's
+   *  breadth over the swell shows nothing in the picture — it is not what a glass is laid on. (So it was: from the Shevardino
+   *  redoubt the columns were seen «только до тех пор, пока они не спустились под овраг» — the far heights stay in sight.)
+   *  Nor is what stands behind a wood. */
   private readonly inSight = (m: GlassMark): boolean => {
-    const g = this.ground!, eye = this.camera.position, to = this.sightLine.set(m.x, g.heightAt(m.x, m.z) + 1.5, m.z).sub(eye), d = to.length();
-    const hit = g.pick(eye, to.normalize(), d);
-    return !hit || hit.distanceTo(eye) > d - 30;
+    const g = this.ground!, wood = this.cover?.wood, eye = this.camera.position, ty = g.heightAt(m.x, m.z) + 0.5, dx = m.x - eye.x, dz = m.z - eye.z, d = Math.hypot(dx, dz);
+    for (let s = 15; s < d - 6; s += 10) {
+      const k = s / d, x = eye.x + dx * k, z = eye.z + dz * k;
+      let land = g.heightAt(x, z);
+      /* a wood stands as high as its trees (the land draws its canopy 18 m up, field3d/ground.ts): the line must pass over it */
+      if (wood) {
+        const i = Math.round((x - g.x0) / g.dx), j = Math.round((z - g.z0) / g.dz);
+        if (i >= 0 && j >= 0 && i < g.cols && j < g.rows) { const w = Math.min(1, Math.max(0, (wood[j * g.cols + i]! - 0.4) / 0.45)); land += w * w * (3 - 2 * w) * 18; }
+      }
+      if (eye.y + (ty - eye.y) * k - land < 0.8) return false;
+    }
+    return true;
   };
   /** what a glass may be laid on: the battalions, squadrons and batteries where the army has them at this second, and (unless
    *  only troops are asked for) the works and villages of the ground */

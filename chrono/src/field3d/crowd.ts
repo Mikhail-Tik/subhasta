@@ -387,6 +387,9 @@ ${LIMB_GLSL}
    whose dither is at or over f (the nearer figure, fading out), mode 2 those under it (the farther, fading in) */
 const FADE = /* glsl */ `
 uniform vec3 uEye;
+/* the point the detail is counted from: the eye — or, with a glass at the eye (F-37), a point as near to what the glass is laid on
+   as the glass brings it */
+uniform vec3 uLod;
 uniform vec4 uCuts;
 varying float vFade;
 varying float vFadeMode;
@@ -399,7 +402,7 @@ void fadeOf(vec4 s, vec3 at) {
   if (code < 0.5) return;
   bool hero = code < 2.5;
   float T = hero ? uCuts.x : uCuts.z, W = hero ? uCuts.y : uCuts.w;
-  vFade = smoothstep(T - W, T + W, length(at - uEye));
+  vFade = smoothstep(T - W, T + W, length(at - uLod));
   vFadeMode = mod(code, 2.0) > 0.5 ? 1.0 : 2.0;
 }
 `;
@@ -1193,7 +1196,7 @@ export class Crowd {
       uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
-      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uAway: { value: new THREE.Vector3() }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
+      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uLod: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uAway: { value: new THREE.Vector3() }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
       ...airUniforms(),
     };
     this.emptyAir = this.uniforms.uPool!.value;
@@ -1249,6 +1252,10 @@ export class Crowd {
 
   set(row: number, pose: UnitPose): void { this.poses[row] = pose; }
   pose(row: number): UnitPose { return this.poses[row]!; }
+
+  /** The point the level of detail is counted from instead of the eye (board F-37: a spyglass looked through — field3d/view.ts
+   *  sets it each frame while the glass is up, and null when it is lowered). Null: the eye. */
+  lodFrom: THREE.Vector3 | null = null;
   /** While the viewer has a man's thing in hand he is without it: the unit's row, his number in it, the thing (null — it is back on him). One
    *  thing at a time, as the hand holds one; his neighbours keep theirs, nothing more is drawn for it. */
 take(from: { row: number; man: number; what: Taken } | null): void { (this.uniforms.uBare!.value as THREE.Vector4).set(from?.row ?? 0, from?.man ?? 0, from ? WORN[from.what] : 0, from ? 1 : 0); }
@@ -1377,7 +1384,11 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   update(camera: THREE.Camera, time: number): void {
     this.uniforms.uTime!.value = time;
     (this.uniforms.uEye!.value as THREE.Vector3).copy(camera.position);
-    const d = this.data, eye = camera.position;
+    /* the detail of each man goes by his distance from the eye — or from `lodFrom`, when a glass brings a far place near: the
+       men in its round are then drawn as the eye would see them from there. The light, the air, the dissolve of a figure the eye
+       stands in and the fallen about the eye stay the eye's own */
+    const d = this.data, eye = this.lodFrom ?? camera.position;
+    (this.uniforms.uLod!.value as THREE.Vector3).copy(eye);
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, p = this.poses[r]!, o = r * COLS * 4;
       const alive = Math.max(0, Math.min(s.men, Math.round(p.alive * s.men)));

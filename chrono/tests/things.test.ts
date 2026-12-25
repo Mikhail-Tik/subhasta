@@ -330,9 +330,22 @@ describe('a glass to look through: the spyglass on the field (F-37)', () => {
     /* asked for where it lies, it is drawn out and taken up first */
     expect(view).toMatch(/if \(glassOf\(t\) !== null && !p\.state && this\.things!\.holding !== t\.id\) \{ this\.things!\.use\(t\.id\); if \(!this\.handAsk\) this\.toHand\(\); return; \}/);
     /* laid first on troops in sight toward the middle of the field; the line under the round names only what is in sight */
-    expect(view).toMatch(/laidOn\(eye, toCentre, this\.glassMarks\(true\), 40, this\.inSight\)/);
-    expect(view).toMatch(/glassLine\(laidOn\(this\.camera\.position, bearing, this\.glassMarks\(false\), \(glassOf\(p\.thing\) \?\? 4\.5\) \* 0\.8, this\.inSight\), bearing\)/);
-    expect(css).toMatch(/\.cg-g-glass\{position:absolute;inset:0;pointer-events:none/);
+    expect(view).toMatch(/laidOn\(eye, toCentre, this\.glassMarks\(true\), 70, this\.inSight\)/);
+    /* in sight: the line to a man's knees clears the land by a pace all the way, and passes over the woods */
+    expect(view).toMatch(/if \(eye\.y \+ \(ty - eye\.y\) \* k - land < 0\.8\) return false;/);
+    expect(view).toMatch(/land \+= w \* w \* \(3 - 2 \* w\) \* 18;/);
+    expect(view).toMatch(/const on = laidOn\(this\.camera\.position, bearing, this\.glassMarks\(false\), \(glassOf\(p\.thing\) \?\? 4\.5\) \* 0\.8, this\.inSight\), line = glassLine\(on, bearing\);/);
+    /* what the glass is laid on is what it is focused on: those men are the ones drawn in detail */
+    expect(view).toMatch(/far = this\.glassOn > 0 \? Math\.min\(land, this\.glassOn\) : land;/);
+    expect(css).toMatch(/\.cg-g-glass\{--r:min\(35vh,36vw\);position:absolute;inset:0;pointer-events:none/);
+    /* the men in the round are drawn as from as near as the glass brings them: the crowd counts its detail from that point,
+       which moves out and back with the lens — light, air and the eye's own effects stay the eye's */
+    const crowd = src('field3d/crowd.ts');
+    expect(crowd).toMatch(/const d = this\.data, eye = this\.lodFrom \?\? camera\.position;\s+\(this\.uniforms\.uLod!\.value as THREE\.Vector3\)\.copy\(eye\);/);
+    expect(crowd).toMatch(/vFade = smoothstep\(T - W, T \+ W, length\(at - uLod\)\);/);
+    expect(crowd).toMatch(/float close = length\(at \+ vec3\(0\.0, 1\.0, 0\.0\) - uEye\);/);
+    expect(view).toMatch(/const power = Math\.max\(1, Math\.tan\(\(this\.glassWas \* D2R\) \/ 2\) \/ Math\.tan\(\(this\.camera\.fov \* D2R\) \/ 2\)\);/);
+    expect(view).toMatch(/if \(this\.glass \|\| \(crowd\.lodFrom && this\.camera\.fov < this\.glassWas - 0\.5\)\) this\.glassDetail\(dt, crowd\);\s+else if \(crowd\.lodFrom\) crowd\.lodFrom = null;/);
     expect(css).toMatch(/\.cg-g-glassing \.cg-g-marks,\.cg-g-glassing \.cg-g-tale\{opacity:0/);
   });
 });
