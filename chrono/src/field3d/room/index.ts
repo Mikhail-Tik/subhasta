@@ -231,7 +231,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   /* after dark: what the lanterns, the wall lamps and the chandeliers light (lamplight.ts) */
   const lamplight = buildLamplight(data);
   if (lamplight.halo) scene.add(lamplight.halo);
-  const nooks = buildNooks(scene, [fabric.group, ...(outdoors ? [outdoors.group] : []), ...[...things.values()].filter((t) => t.size > 0.3).map((t) => t.mesh)], data.spaces, panes, people?.mesh, lamplight);
+  const nooks = buildNooks(scene, [fabric.group, ...(outdoors ? [outdoors.group] : []), ...[...things.values()].filter((t) => t.size > 0.3).map((t) => t.mesh)], data.spaces, panes, people?.mesh, lamplight.halo ? lamplight : undefined);
 
   /* what falls: rain, snow, the glitter of frost — a function of time (no simulation state); one draw, none on a dry day */
   const falls = buildFalls(weather, data.spaces);

@@ -45,13 +45,14 @@ export function shownAt(lamps: readonly Lamp[], eye: { x: number; y: number; z: 
 }
 
 export const LAMP_PARS = /* glsl */ `
-uniform vec4 uLampAt[${SHOWN}], uLampHue[${SHOWN}], uLampRoom[${SHOWN}]; uniform float uLampOn;
+uniform vec4 uLampAt[${SHOWN}], uLampHue[${SHOWN}], uLampRoom[${SHOWN}]; uniform float uLampOn; uniform int uLampN;
 `;
 /** after the light of the scene is gathered: the lamps' own, wrapped a little round what they light, dying out at their reach and beyond their room */
 export const LAMP_LIGHT = /* glsl */ `
 if (uLampOn > 0.) {
   vec3 lpN = (vec4(normal, 0.) * viewMatrix).xyz, lpP = cameraPosition + (vec4(-vViewPosition, 0.) * viewMatrix).xyz, lpE = vec3(0.);
   for (int i = 0; i < ${SHOWN}; i++) {
+    if (i >= uLampN) break;
     vec3 d = uLampAt[i].xyz - lpP; float r = length(d), k = r / uLampAt[i].w;
     if (k < 1.) { float w = 1. - k * k * k * k; vec2 b = abs(lpP.xz - uLampRoom[i].xy) - uLampRoom[i].zw;
       lpE += uLampHue[i].rgb * w * w * max(0., (dot(lpN, d) / max(r, .01) + .22) / 1.22) / (1. + uLampHue[i].w * r * r) * (1. - smoothstep(.6, 3., max(b.x, b.y))); }
@@ -71,7 +72,7 @@ export interface Lamplight {
 }
 export function buildLamplight(data: Pick<RoomScene, 'spaces' | 'clutter'>): Lamplight {
   const lamps = lampsOf(data), at = Array.from({ length: SHOWN }, () => new THREE.Vector4(0, 0, 0, 1)), hue = at.map(() => new THREE.Vector4(0, 0, 0, 0)), box = at.map(() => new THREE.Vector4(0, 0, 0, 0));
-  const uniforms = { uLampAt: { value: at }, uLampHue: { value: hue }, uLampRoom: { value: box }, uLampOn: { value: 0 } }, haze = { uNight: { value: 0 }, uPx: { value: 800 }, uIn: { value: 0 } };
+  const uniforms = { uLampAt: { value: at }, uLampHue: { value: hue }, uLampRoom: { value: box }, uLampOn: { value: 0 }, uLampN: { value: 0 } }, haze = { uNight: { value: 0 }, uPx: { value: 800 }, uIn: { value: 0 } };
   let halo: THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial> | null = null, lit = 0;
   if (lamps.length) {
     const g = new THREE.BufferGeometry();
@@ -92,7 +93,7 @@ export function buildLamplight(data: Pick<RoomScene, 'spaces' | 'clutter'>): Lam
     count: (space) => lamps.filter((l) => l.space?.id === space).length,
     update(eye, indoors, night) {
       lit = lamps.length && night > 0.01 ? night : 0;
-      const shown = lit ? shownAt(lamps, eye, indoors) : [];
+      const shown = lit ? shownAt(lamps, eye, indoors).filter((s) => s.k > 0) : [];
       for (let i = 0; i < SHOWN; i++) {
         const s = shown[i];
         if (!s) { at[i]!.set(0, 0, 0, 1e-3); hue[i]!.set(0, 0, 0, 0); continue; }
@@ -100,7 +101,7 @@ export function buildLamplight(data: Pick<RoomScene, 'spaces' | 'clutter'>): Lam
         at[i]!.set(x, y, z, Math.max(kind.reach, high * 3)); hue[i]!.set(kind.hue[0] * k, kind.hue[1] * k, kind.hue[2] * k, 1 / (half * half));
         if (b) box[i]!.set((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[1] - b[0]) / 2, (b[3] - b[2]) / 2); else box[i]!.set(x, z, 1e4, 1e4);
       }
-      uniforms.uLampOn.value = shown.length ? lit : 0;
+      uniforms.uLampN.value = shown.length; uniforms.uLampOn.value = shown.length ? lit : 0;
       haze.uNight.value = lit; haze.uIn.value = indoors ? 1 : 0;
       if (halo) halo.visible = shown.length > 0;
     },
