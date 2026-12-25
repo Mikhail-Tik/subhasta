@@ -29,7 +29,7 @@ import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
-import { extentOf, hash11, mirror, LED, led, oslotOf, packStray, slotOf, stray, unpackStray, type Lines } from './drill';
+import { extentOf, hash11, mirror, LED, led, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
@@ -40,6 +40,8 @@ export type Gait = 'halt' | 'march' | 'quick' | 'charge' | 'fire' | 'crew' | 'or
 export const FORM: Record<Formation, number> = { line: 0, column: 1, square: 2, open: 3, march: 4, crew: 5, team: 6, escort: 7 };
 /** L-78: how long the way back from a hand-to-hand is walked, s; then the men turn to the front again */
 export const BACK_FOR = 130;
+/** and how long the lines stand point to point, s */
+export const CLASH = 65;
 export const GAIT: Record<Gait, number> = { halt: 0, march: 1, quick: 2, charge: 3, fire: 4, crew: 5, order: 6, skirmish: 7, /* L-78: hand to hand; and back from it, every man turned for himself (between the quick step and the charge: he walks) */ melee: 8, back: 2.25 };
 
 export interface UnitSpec {
@@ -445,6 +447,11 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
         if (by > 0.3) gLed = goesOut && !last ? (a.w < 1.5 ? 1.0 : 2.0) : 3.0;
       }
     }
+  }
+  /* hand to hand nobody keeps his place (drill.ts press(), the same reckoning) */
+  if (!off && u2.x > 7.5) {
+    float h1 = hash11(seed * 83.9), h2 = hash11(seed * 97.1);
+    p += r2(vec2(0.34 * sin(uTime * (0.22 + 0.3 * h1) + h2 * 40.0), 0.4 + 0.42 * sin(uTime * (0.3 + 0.35 * h2) + h1 * 40.0) + a.w * (0.25 + 1.5 * h1 * h2)) * smoothstep(0.0, 6.0, uTime - u3.w) * (1.0 - smoothstep(${(CLASH - 8).toFixed(1)}, ${CLASH.toFixed(1)}, uTime - u3.w)), u0.z);
   }
   /* back from the hand-to-hand (L-78): each man turns about in his own second, and to the front again when he is in his place */
   if (u2.x > 2.1 && u2.x < 2.4) {
@@ -1521,6 +1528,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       const w = led(n, s.ranks, n % s.ranks, r, time, leave, last, s.rankSpacing);
       if (w) { x += ca * w.x - sa * w.z; z += sa * w.x + ca * w.z; }
     }
+    if (p.gait === 'melee' && n >= 0) { const q = press(seed, n % s.ranks, time), t = time - (p.volley ?? 0), ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); }, e = ease(t / 6) * (1 - ease((t - CLASH + 8) / 8)); x += (ca * q.x - sa * q.z) * e; z += (sa * q.x + ca * q.z) * e; }
     out[0] = x; out[1] = z;
     return true;
   }

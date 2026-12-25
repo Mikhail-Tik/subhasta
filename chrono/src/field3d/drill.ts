@@ -81,6 +81,12 @@ export function stray(form: Formation, n: number, alive: number, seed: number, r
   }
   return { x: dx, z: dz, turn, alone };
 }
+/** Hand to hand (BOARD L-78) nobody keeps his place: a man gives ground and comes on again, who stands behind presses in or hangs back. How far he
+ *  is from his place in the line, to his right and back (the shader's place() reckons the same) */
+export function press(seed: number, rank: number, t: number): { x: number; z: number } {
+  const a = hash11(seed * 83.9), b = hash11(seed * 97.1);
+  return { x: 0.34 * Math.sin(t * (0.22 + 0.3 * a) + b * 40), z: 0.4 + 0.42 * Math.sin(t * (0.3 + 0.35 * b) + a * 40) + rank * (0.25 + 1.5 * a * b) };
+}
 /** all in one number of the units' texture: hundredths of `loose`, and `scatter` in the fraction; below zero the fraction is the leave of the
  *  wounded instead (a body stands and fires, or runs): up to a half — it grows or holds, over a half — the body is about to move, all come back */
 export const packStray = (loose: number, scatter: number, leave = 0, last = false): number => {

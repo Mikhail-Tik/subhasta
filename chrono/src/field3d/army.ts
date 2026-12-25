@@ -17,7 +17,7 @@ import type { EraIndex } from '../core/era';
 import { isoToJdn } from '../core/calendar';
 import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing, UniformPlate } from '../types/chronoglobe';
 import { fromPlate, MATERIAL, type Palette } from './common';
-import { BACK_FOR, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
+import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import { BATTALION_INTERVAL, depthOf, extentOf, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
@@ -101,7 +101,7 @@ const BROOK = 0.5;
    part for it, m (ours) */
 const NOBACK = { x: 0, z: 0 };
 /* L-78: how far a battalion goes for the enemy's line, how near the points come, how long they fight, and how often it is tried, m and s (ours) */
-const REACH = 340, POINT = 2.3, CLASH = 65, EVERY = 1100;
+const REACH = 340, POINT = 2.3, EVERY = 1100;
 const SHORT = 110, HELD = 900, APART = 200;
 const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
@@ -131,6 +131,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой, и к минуте записи часть всегда на месте. Шаг — по уставу, где устав называет число: шаг в два фута (0,65 м), походом по дороге 85–90 шагов в минуту, скорым шагом 100 (французский устав 1 августа 1791 г., с. 22, 65, 130, 189–190); конь шагом 50–55, рысью 100–110, галопом 160–170 туазов в минуту (французский устав конницы 1788 г., с. 120); в атаку — рысью, после 500–600 шагов галопом, за 80–100 шагов «марш! марш!» (русский устав кавалерии 1797 г., с. 40). Реконструкция: последние 120 м атаки бегом (3 м/с), колонна к атаке строится в 600 м от цели, перестроение — 2,5 минуты, рысь — с 600 м, карьер — 8 м/с; один устав для обеих армий (русский пехотный устав 1797 г. даёт шаг не более ¾ аршина и 75 шагов в минуту — для церемониального марша).',
   'Строй: три шеренги, фут от груди до спины переднего (1791, с. 7); в колонне к атаке — дивизии по три шеренги, три шага между ними (с. 169); в походной колонне шеренги разомкнуты до трёх футов (с. 129), и солдаты идут не в ногу; между развёрнутыми батальонами 8 туазов (с. 330). Реконструкция: ширина ряда 0,62 м, восемь человек в ряд на походе, вторая линия в 230 м за первой. Офицеры и унтер-офицеры — у своих рот: капитан на правом фланге у первой шеренги, поручики и трое сержантов — в двух шагах за третьей (с. 8–9); одна рота на 120 человек, шпага и шарф — реконструкция. Цвета, которых лист формы не называет (ранец, чепрак, этишкет), — нейтральный тон: реконструкция. Каждое перестроение проходит пешком: человек идёт со своего места на новое, поворачиваясь туда, куда идёт; нога ставится на землю и не скользит.',
   'Живой строй — реконструкция: шеренга гнётся под огнём, хвост колонны растягивается, отбитый батальон отходит толпой, двое из ряда идут к перевязке и возвращаются. Кто именно, когда и сколько — наше допущение.',
+  'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Бой — реконструкция: батальон первой линии даёт залп каждые 24 с, пока противник ближе 600 м; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
   'Павшие — реконструкция под документом: лежат там, где упали, и остаются до конца дня; строй смыкается. Сколько — не больше нижней из документированных цифр потерь стороны за сражение, в доле нарисованных людей (цифры меньше 15 % численности — только убитые, только пленные, один день — не берутся). Когда и кто — наше допущение: потери идут, пока противник ближе 1,5 км, втрое чаще ближе 600 м, вшестеро — ближе 150 м; первая линия, стрелки и прислуга орудий теряют больше второй линии; часть не теряет больше 60 %.',
   'Ночь. Подтверждено расчётом: звёзды стоят на небе по дате, часу и месту, луна — там, где она была, и освещена настолько, насколько была. Реконструкция: костры биваков — примерно один на сто человек, рядами позади тех мест, куда части ставит план; часть, которую план впервые застаёт в атаке, ночует дальше от противника. Где горел каждый костёр, источники пакета не говорят.',
@@ -584,30 +585,34 @@ export class Army {
       });
     }
     const busy = new Map<Part, [number, number][]>(), free = (q: Part, from: number, to: number): boolean => !(busy.get(q) ?? []).some(([x, y]) => x < to && y > from);
-    for (const l of lines) {
-      if (!l.attacks || l.to - l.from < 420) continue;
+    /* the attackers go first; and who stands goes at them in his turn */
+    for (const l of [...lines.filter((q) => q.attacks), ...lines.filter((q) => !q.attacks)]) {
+      if (l.to - l.from < 420) continue;
       const s = Math.sin(l.yaw), c = Math.cos(l.yaw);
-      let best: { e: Line; d: number } | null = null;
+      const near: { e: Line; d: number }[] = [];
       for (const e of lines) {
         if (e.a.u.side === l.a.u.side || Math.cos(e.yaw - l.yaw) > -0.5 || Math.min(e.to, l.to) - Math.max(e.from, l.from) < 420) continue;
         const dx = e.x - l.x, dz = e.z - l.z, ahead = s * dx - c * dz, aside = Math.abs(c * dx + s * dz);
         if (ahead < 60 || ahead > REACH || aside > 150 || aside > ahead) continue;
-        const d = Math.hypot(dx, dz); if (best && best.d <= d) continue;
-        /* nobody between */
-        const lane = groundBlock(l.x + dx / 2, l.z + dz / 2, Math.atan2(dx, -dz), 12, d / 2 - 16);
-        if (this.standing.near(lane, Math.max(e.from, l.from), Math.min(e.to, l.to)).some((t) => touch(lane, t))) continue;
-        best = { e, d };
+        near.push({ e, d: Math.hypot(dx, dz) });
       }
-      if (!best) continue;
-      const { e } = best, x = e.x + Math.sin(e.yaw) * POINT, z = e.z - Math.cos(e.yaw) * POINT, yaw = l.yaw + wrap(e.yaw + Math.PI - l.yaw), gone = Math.hypot(x - l.x, z - l.z), out = gone / 2.2 + (Math.abs(yaw - l.yaw) * l.part.front) / 3;
-      const whole = out + CLASH + BACK_FOR + 6, from = Math.max(l.from, e.from) + 90 + hash11(l.part.seed * 9.1) * 240, to = Math.min(l.to, e.to) - whole - 60;
-      for (let at = from, n = 0; at < to && n < 24; n++, at += EVERY * (0.8 + 0.4 * hash11(l.part.seed * 5.3 + n * 0.37))) {
-        if (!free(l.part, at - 60, at + whole + 60) || !free(e.part, at - 60, at + whole + 60)) continue;
-        const it = { at, out, gone, x, z, yaw };
-        for (const [q, foe, mine] of [[l.part, e.part, true], [e.part, l.part, false]] as const) {
-          (busy.get(q) ?? busy.set(q, []).get(q)!).push([at, at + whole]);
-          (this.strikes.get(q) ?? this.strikes.set(q, []).get(q)!).push({ ...it, foe, mine });
+      for (const { e, d } of near.sort((p, q) => p.d - q.d)) {
+        const dx = e.x - l.x, dz = e.z - l.z, lane = groundBlock(l.x + dx / 2, l.z + dz / 2, Math.atan2(dx, -dz), 12, d / 2 - 16);
+        const x = e.x + Math.sin(e.yaw) * POINT, z = e.z - Math.cos(e.yaw) * POINT, yaw = l.yaw + wrap(e.yaw + Math.PI - l.yaw), gone = Math.hypot(x - l.x, z - l.z), out = gone / 2.2 + (Math.abs(yaw - l.yaw) * l.part.front) / 3;
+        const whole = out + CLASH + BACK_FOR + 6, from = Math.max(l.from, e.from) + 90 + hash11(l.part.seed * 9.1) * 240, to = Math.min(l.to, e.to) - whole - 60;
+        let made = 0;
+        for (let at = from, n = 0; at < to && made < 12; n++, at += EVERY * (0.8 + 0.4 * hash11(l.part.seed * 5.3 + n * 0.37))) {
+          if (!free(l.part, at - 60, at + whole + 60) || !free(e.part, at - 60, at + whole + 60)) continue;
+          /* nobody between, no battery before the line */
+          if (this.standing.near(lane, at, at + whole).some((t) => touch(lane, t))) continue;
+          made++;
+          const it = { at, out, gone, x, z, yaw };
+          for (const [q, foe, mine] of [[l.part, e.part, true], [e.part, l.part, false]] as const) {
+            (busy.get(q) ?? busy.set(q, []).get(q)!).push([at, at + whole]);
+            (this.strikes.get(q) ?? this.strikes.set(q, []).get(q)!).push({ ...it, foe, mine });
+          }
         }
+        if (made) break;
       }
     }
   }
