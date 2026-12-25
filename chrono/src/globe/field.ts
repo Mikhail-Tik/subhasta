@@ -747,11 +747,13 @@ export class Field {
         if (f.kind === 'town' && f.quarters?.length) {
           const who = this.holder(f);
           const fill = !who ? INK : who.side === 'contested' ? 'url(#cg-f-both)' : this.sideColour(who.side);
-          const op = !who ? 0.32 : who.side === 'contested' ? 0.7 : 0.55;
+          /* a whole city's quarters (Moscow's 665) in a lighter ink than a village's few, so its walls and streets read over them */
+          const op = !who ? (f.quarters.length > 60 ? 0.22 : 0.32) : who.side === 'contested' ? 0.7 : 0.55;
           const qs = f.quarters.map((poly) => this.outline(poly)).filter((q) => q.length > 2);
           const st = (f.streets ?? []).flatMap((ln) => this.pieces(ln));
           const sw = Math.max(1.3, km * 0.022);
-          return qs.map((q) => `<path d="${pathOf(q, true)}" fill="${fill}" fill-opacity="${op}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`).join('')
+          /* B-68: one path for all the quarters (they do not overlap): Moscow's 665 outlines are one element of the sheet, not 665 */
+          return (qs.length ? `<path d="${qs.map((q) => pathOf(q, true)).join('')}" fill="${fill}" fill-opacity="${op}" stroke="${INK}" stroke-width="${qs.length > 60 ? '0.7' : '1.2'}" stroke-linejoin="round"/>` : '')
             + (st.length ? `<path d="${st.map((q) => pathOf(q)).join('')}" fill="none" stroke="${PAPER}" stroke-width="${f1(sw)}" stroke-linecap="round" stroke-linejoin="round"/>` : '');
         }
         /* a town drawn by its outline is its wall (Smolensk, 1595–1602; a monastery's fence): a dark rampart line with the teeth of its crenellation */

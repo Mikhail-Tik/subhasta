@@ -861,6 +861,8 @@ def v52_battle(reg):
             'strength': a['strength'], 'text': cut(a['text'], 160), 'timing': cut(a['timing'], 320), 'evidence': a['evidence'],
             'provenance': [prov([q]) for q in a['sources']]} for a in b.get('air', [])]
     pts = [q['coord'] for u in units for q in u['positions']] + [f['point'] for f in feats if f.get('point')]
+    # B-68: a town drawn by its quarters is on the sheet whole (Moscow's reach 2.3 km round the Kremlin, not cut at the sheet's edge)
+    pts += [q for f in feats for poly in f.get('quarters', []) for q in poly]
     c = {'lat': round((min(p['lat'] for p in pts) + max(p['lat'] for p in pts)) / 2, 6), 'lng': round((min(p['lng'] for p in pts) + max(p['lng'] for p in pts)) / 2, 6)}
     k = math.cos(math.radians(c['lat']))
     reach = max([abs(p['lat'] - c['lat']) * 110.6 for p in pts] + [abs(p['lng'] - c['lng']) * 111.3 * k for p in pts] + [2.5])

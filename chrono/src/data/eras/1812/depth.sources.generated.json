@@ -1256,6 +1256,15 @@
   "host": "facsimile"
  },
  {
+  "id": "s-v-bakhrushin-3ac0c1",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "С. В. Бахрушин",
+  "title": "Москва в 1812 году. М.: Издание Императорского Общества истории и древностей российских при Московском университете, 1913",
+  "year": 1913,
+  "url": "https://archive.org/details/bahrushinsvmoskvav1812godum191355",
+  "host": "facsimile"
+ },
+ {
   "id": "s-v-potrashkov-gosudarstvenn-9ca2f4",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "С. В. Потрашков; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
