@@ -114,15 +114,18 @@ const ROUND: SkylineItem[] = [
 /** the nearest of those fires, on the meadow behind the village: a log at each, two men on it, two or three on their feet, the muskets of
  *  every other fire stacked beside it (all the places ours; the road out of the village and the guns by it are left free) */
 const NIGHT_FIRES: [number, number, number][] = [], LOGS: FabricPart[] = [], SEATED: [number, number, number][] = [], ROUND_FIRE: [number, number, number][] = [], STACKS: [number, number, number][] = [];
+/** the first of them, inside the fence of the scene, with three living men at it: one sees their faces from the street */
+const CAMP: [number, number] = [-27, 30.5];
+LOGS.push({ kind: 'box', at: [CAMP[0], 0, CAMP[1] + 2], size: [2.2, 0.42, 0.34], turn: 0, material: 'log', tint: 0x6e5a42 });
 for (let i = 0; NIGHT_FIRES.length < 44; i++) {
   const u = (i * 0.618034) % 1, v = (i * 0.7548777) % 1, tidy = (q: number): number => Math.round(q * 100) / 100;
   const z = tidy(43 + 130 * v ** 1.5), x = tidy((u - 0.5) * (120 + z));
   if (Math.abs(x - 3) < 13 || NIGHT_FIRES.some(([a, b]) => Math.hypot(a - x, b - z) < 9 + z * 0.03)) continue;
-  const n = NIGHT_FIRES.length, way = n * 2.4, on = (b: number, d: number): [number, number, number] => [tidy(x + Math.sin(b) * d), tidy(z + Math.cos(b) * d), Math.round((b * 180) / Math.PI)];
+  const n = NIGHT_FIRES.length, way = n * 2.4, on = (b: number, d: number): [number, number, number] => [tidy(x + Math.sin(b) * d), tidy(z + Math.cos(b) * d), Math.round((b * 180) / Math.PI) % 360];
   NIGHT_FIRES.push([x, z, (n * 41) % 360]);
-  const [lx, lz, turn] = on(way, 2.05);
+  const [lx, lz, turn] = on(way, 2.05), [sx, sz] = on(way, 1.93);
   LOGS.push({ kind: 'box', at: [lx, 0, lz], size: [2.2, 0.42, 0.34], turn, material: 'log', tint: 0x6e5a42 });
-  for (const s of n % 4 ? [-0.45, 0.5] : [0.1]) SEATED.push([tidy(lx + Math.cos(way) * s), tidy(lz - Math.sin(way) * s), turn + ((n * 17) % 25) - 12]);
+  for (const s of n % 4 ? [-0.45, 0.5] : [0.1]) SEATED.push([tidy(sx + Math.cos(way) * s), tidy(sz - Math.sin(way) * s), turn + ((n * 17) % 25) - 12]);
   for (let k = 0; k < 2 + (n % 2); k++) ROUND_FIRE.push(on(way + 1.6 + k * 1.35 + 0.3 * v, 1.6 + 0.6 * u));
   if (n % 2) STACKS.push(on(way + 0.95, 4.4));
 }
@@ -214,6 +217,8 @@ const fabric: FabricPart[] = [
 const PEOPLE = 'Лицо, рост и приметы — по портрету эпохи (см. «Облик +»). Мундир — генеральский по листу Висковатова (ч. 10, рис. 1307): тёмно-зелёный, красный воротник с золотом, эполеты, шарф, белые лосины, ботфорты; ордена не показаны. ';
 const UNIFORM = () => at('viskovatov-10', 'рис. 1307 «Штаб-офицер и генерал гренадерских полков, 1807–1811»');
 const GRENADIER = 'Фигура эпохи, не портрет. Шинель, кивер с гренадой и султаном, белые перевязи, ранец и ружьё со штыком — по листу Висковатова «Гренадер, 1809» (ч. 10, рис. 1314); красный воротник — по указу 1 ноября 1807 года (с. 209). Что на шинели воротник того же цвета, что на мундире, и что у избы стоял караул, — наши допущения. ';
+const RESTING = 'Фигура эпохи, не портрет. Ружьё, ранец и перевязи сложены рядом; у кого на голове фуражная шапка, вынул её из ранца. Кто стоял биваком у самой деревни и о чём говорили у огня, источники не говорят.';
+const PACK = () => [at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»; с. 211 (что лежит в ранце)'), at('volkonsky', 'с. 142')];
 const SOLDIER = () => [at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»'), at('viskovatov-10', 'с. 209 (указ 1 ноября 1807 г.), с. 211 (гренада, 1808)', 'V')];
 /* 2.14: a horse tied beside a cart, facing the way the cart faces (its right side, a little ahead) */
 const beside = (cs: [number, number, number][]): [number, number, number][] => cs.map(([x, z, t]) => {
@@ -536,13 +541,17 @@ export const fili1812: RoomScene = {
       note: ours('Обозные телеги на улице.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября); телеги и их места — допущение.', at('volkonsky', 'с. 142')) },
     { kind: 'cannon', at: [[-3, 33, 190], [3, 34, 175], [19, 33.5, 185]],
       note: ours('Орудия за деревней.', 'Артиллерии Кутузов велел идти после полуночи, вслед за обозами (Михайловский-Данилевский, ч. 2, с. 292); хроника Фонда Наполеона, без своего источника, называет 11 часов вечера. Где стояли батареи, не известно.', at('md-1840', 'ч. 2, с. 292', 'V'), at('fn-chrono', '13 septembre')) },
-    { kind: 'campfire', at: NIGHT_FIRES,
+    { kind: 'campfire', at: [[CAMP[0], CAMP[1], 30], ...NIGHT_FIRES],
       note: ours('Огни бивака за деревней.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября). Где горели её огни, он не пишет: их места, люди у них и их число — наши.', at('volkonsky', 'с. 142')) },
-    { kind: 'sitter', as: 'sentry', at: SEATED,
+    { kind: 'sitter', as: 'camp-1', at: SEATED.filter((_, i) => i % 3 > 0),
       note: ours('Солдаты сидят у огня: решают без них, а идти им.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября). Где горели её огни, он не пишет: их места, люди у них и их число — наши.', at('volkonsky', 'с. 142')) },
-    { kind: 'stander', as: 'sentry', at: ROUND_FIRE,
+    { kind: 'stander', as: 'camp-3', at: ROUND_FIRE.filter((_, i) => i % 2 > 0),
       note: ours('Солдаты греются у огня и ждут приказа.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября). Где горели её огни, он не пишет: их места, люди у них и их число — наши.', at('volkonsky', 'с. 142')) },
-    { kind: 'arms-stack', at: STACKS,
+    { kind: 'sitter', as: 'camp-3', at: SEATED.filter((_, i) => i % 3 === 0),
+      note: ours('Солдаты сидят у огня: решают без них, а идти им.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября). Где горели её огни, он не пишет: их места, люди у них и их число — наши.', at('volkonsky', 'с. 142')) },
+    { kind: 'stander', as: 'camp-1', at: ROUND_FIRE.filter((_, i) => i % 2 === 0),
+      note: ours('Солдаты греются у огня и ждут приказа.', 'Армия стояла у Филей: «отступают все войска на Поклонную гору к Филям» (дневник Волконского, 1 сентября). Где горели её огни, он не пишет: их места, люди у них и их число — наши.', at('volkonsky', 'с. 142')) },
+    { kind: 'arms-stack', at: [[CAMP[0] + 3.4, CAMP[1] + 1.4, 40], ...STACKS],
       note: ours('Ружья составлены у огней.', 'Наше допущение: на отдыхе ружья составляли, прислонив одно к другому. Ружьё со штыком — по листу Висковатова «Гренадер, 1809».', at('viskovatov-10', 'рис. 1314 «Гренадер, 1809»')) },
     { kind: 'horse', at: beside(FILI_CARTS),
       note: ours('Обозные лошади у телег.', 'Армия стояла у Филей (дневник Волконского, по базе картриджа); лошади, их масть и места — наши.') },
@@ -602,6 +611,22 @@ export const fili1812: RoomScene = {
       note: ours('Двое гренадеров перед избой гадают, будет ли бой у Москвы.', GRENADIER + 'Сцена и разговор наши.', ...SOLDIER()) },
     { id: 'pair-2', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [3.85, 4.1], turn: facing([3.85, 4.1], [3.92, 5.2]), height: 1.75,
       note: ours('Гренадер слушает товарища и поглядывает на окна избы, где идёт совет.', GRENADIER + 'Сцена наша.', ...SOLDIER()) },
+    /* L-71: three men off duty at the nearest fire of the bivouac: their muskets stand stacked beside them */
+    { id: 'camp-1', space: 'street', dress: 'grenadier-1812', pose: 'sit', at: [CAMP[0] - 0.45, CAMP[1] + 1.88], turn: -8, height: 1.71, wears: { kit: 'off', hat: 'forage' },
+      does: [
+        { act: 'warm', at: CAMP, for: 16, mind: 'Уж не под самой ли Москвой станем?', note: ours('Греет руки у огня и ждёт приказа.', RESTING, ...PACK()) },
+        { act: 'talk', with: 'camp-2', for: 12, note: ours('Говорит с товарищем: будет ли завтра бой.', RESTING, ...PACK()) }],
+      note: ours('Солдат у бивачного огня.', RESTING, ...PACK()) },
+    { id: 'camp-2', space: 'street', dress: 'grenadier-1812', pose: 'sit', at: [CAMP[0] + 0.5, CAMP[1] + 1.88], turn: 10, height: 1.75, wears: { kit: 'off', hat: 'bare' },
+      does: [
+        { act: 'mend', for: 24, note: ours('Чинит рукав при свете огня.', RESTING, ...PACK()) },
+        { act: 'listen', with: 'camp-1', for: 12, note: ours('Слушает товарища.', RESTING, ...PACK()) }],
+      note: ours('Солдат чинит одежду у огня.', RESTING, ...PACK()) },
+    { id: 'camp-3', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [CAMP[0] - 1.9, CAMP[1] - 0.2], turn: facing([CAMP[0] - 1.9, CAMP[1] - 0.2], CAMP), height: 1.78, wears: { kit: 'off' },
+      does: [
+        { act: 'look-out', at: [0, 0], for: 14, goal: 'Там, в избе, решают, быть ли сражению.', note: ours('Смотрит на избу, где собрались генералы.', RESTING, ...PACK()) },
+        { act: 'warm', at: CAMP, for: 14, note: ours('Греет руки.', RESTING, ...PACK()) }],
+      note: ours('Солдат стоит у огня и поглядывает на избу Фролова.', RESTING, ...PACK()) },
     { id: 'host', space: 'street', dress: 'peasant-19c', pose: 'stand', at: [9.6, 2.6], turn: 40, palette: [0xd8ccb0, 0x5a5048, 0xa03a2a], height: 1.72,
       note: ours('Хозяин избы у ворот: в его доме генералы решают, оставить ли Москву.', 'Фигура эпохи, не портрет. Имя хозяина — Михаил Савостьянов Фролов — дают музей-панорама и статья Безотосного; документа 1812 года мы не видели. Что он стоял у ворот, — допущение.',
         at('panorama-history', 'история музея'), at('bezotosny', 'с. 141')) },
