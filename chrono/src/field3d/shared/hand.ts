@@ -93,13 +93,16 @@ export interface HandOptions {
 export interface Shoulder { butt: readonly [number, number, number]; muzzle: readonly [number, number, number]; up: readonly [number, number, number] }
 
 /** Where a piece at the shoulder stands before the eye, in the eye's own frame (x right, y up, −z ahead): the butt at the right
- *  shoulder, a little behind the eye; the muzzle just under the middle of the picture, so that the eye looks along the barrel.
+ *  shoulder, under and a little behind the eye; the muzzle just under the middle of the picture. The eye looks over the barrel
+ *  from above and from the left, as it does with the cheek not yet laid to the stock: the whole length of the barrel is seen
+ *  running from the lower right of the picture to the point aimed at.
  *  `recoil` (0…1): the piece driven back and its muzzle thrown up. */
 export function shoulderPose(p: Shoulder, recoil = 0): { position: THREE.Vector3; quaternion: THREE.Quaternion; length: number } {
   const butt = new THREE.Vector3(...p.butt), fm = new THREE.Vector3(...p.muzzle).sub(butt), length = fm.length();
   fm.normalize();
   const um = new THREE.Vector3(...p.up).addScaledVector(fm, -new THREE.Vector3(...p.up).dot(fm)).normalize(), rm = new THREE.Vector3().crossVectors(fm, um);
-  const B = new THREE.Vector3(0.085, -0.115, 0.12 + 0.07 * recoil), M = new THREE.Vector3(0, -0.028 + 0.05 * recoil, -(length - 0.12));
+  /* (the butt low enough that the piece enters the picture from under its edge: the eye's near plane cuts nothing in sight) */
+  const B = new THREE.Vector3(0.19, -0.3, 0.1 + 0.07 * recoil), M = new THREE.Vector3(0.012, -0.05 + 0.05 * recoil, -(length - 0.1));
   const ft = M.sub(B).normalize(), ut = new THREE.Vector3(0, 1, 0).addScaledVector(ft, -ft.y).normalize(), rt = new THREE.Vector3().crossVectors(ft, ut);
   /* the turn that takes the thing's own (right, up, ahead) to the eye's */
   const R = new THREE.Matrix4().makeBasis(rt, ut, ft).multiply(new THREE.Matrix4().makeBasis(rm, um, fm).transpose());

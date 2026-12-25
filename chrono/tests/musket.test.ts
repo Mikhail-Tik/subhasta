@@ -163,11 +163,15 @@ describe('at the shoulder', () => {
     for (const f of [musket, dragoon]) {
       const at = shoulderPose(f), q = at.quaternion, place = (p: readonly [number, number, number]): THREE.Vector3 => new THREE.Vector3(...p).applyQuaternion(q).add(at.position);
       const butt = place(f.butt), muzzle = place(f.muzzle);
-      expect(butt.x).toBeCloseTo(0.085, 5); expect(butt.y).toBeCloseTo(-0.115, 5); expect(butt.z).toBeCloseTo(0.12, 5);
-      expect(muzzle.x).toBeCloseTo(0, 2); expect(muzzle.y).toBeCloseTo(-0.028, 2); expect(muzzle.z).toBeLessThan(-1);
+      expect(butt.x).toBeCloseTo(0.19, 5); expect(butt.y).toBeCloseTo(-0.3, 5); expect(butt.z).toBeCloseTo(0.1, 5);
+      /* where the eye's near plane (0,34 m on foot) would cut the piece, it is already under the picture's lower edge (a 55° lens) */
+      { const k = (0.34 + butt.z) / (butt.z - muzzle.z), y = butt.y + (muzzle.y - butt.y) * k; expect(-y / 0.34).toBeGreaterThan(Math.tan((27.5 * Math.PI) / 180) + 0.06); }
+      expect(Math.abs(muzzle.x - 0.012)).toBeLessThan(0.01); expect(Math.abs(muzzle.y + 0.05)).toBeLessThan(0.01); expect(muzzle.z).toBeLessThan(-1);
+      /* the muzzle stands within three degrees of the middle of the picture: the barrel points where the eye looks */
+      expect(Math.hypot(muzzle.x, muzzle.y) / -muzzle.z).toBeLessThan(Math.tan((3 * Math.PI) / 180));
       /* what is up on the piece is up before the eye; its right side (the lock's) is to the right */
-      expect(new THREE.Vector3(...f.up).applyQuaternion(q).y).toBeGreaterThan(0.99);
-      expect(new THREE.Vector3(0, 1, 0).applyQuaternion(q).x).toBeGreaterThan(0.99);
+      expect(new THREE.Vector3(...f.up).applyQuaternion(q).y).toBeGreaterThan(0.97);
+      expect(new THREE.Vector3(0, 1, 0).applyQuaternion(q).x).toBeGreaterThan(0.97);
       /* the recoil drives it back and throws the muzzle up */
       const kicked = shoulderPose(f, 1), kb = new THREE.Vector3(...f.butt).applyQuaternion(kicked.quaternion).add(kicked.position), km = new THREE.Vector3(...f.muzzle).applyQuaternion(kicked.quaternion).add(kicked.position);
       expect(kb.z).toBeGreaterThan(butt.z); expect(km.y).toBeGreaterThan(muzzle.y);
@@ -223,6 +227,8 @@ describe('in the field view', () => {
     expect(view).toMatch(/this\.gunSaid = shotLine\(fl, from, lineMeets\(from, fwd, \(x, z\) => g\.heightAt\(x, z\)\)\);/);
     expect(view).toMatch(/this\.smoke!\.update\(this\.sec, this\.ownSmoke\.length \? smokeNow\.concat\(this\.ownSmoke\) : smokeNow\);/);
     expect(view).toMatch(/if \(fl\.struck\) this\.ownSmoke\.push\(\{ t: this\.sec \+ fl\.seconds \* Math\.min\(1, this\.rate\)/);
+    /* the cloud at the muzzle is the army's own cloud of one musket shot (field3d/army.ts), born at the muzzle's height */
+    expect(view).toMatch(/\{ t: this\.sec, x: from\.x, y: from\.y - PUFF_RISE, z: from\.z, yaw, width: 0\.4, count: 2, size: 2\.2, life: 22, push: 3 \}/);
     expect(view).toMatch(/this\.walker\?\.kick\(1\.1\);/);
     expect(view).toMatch(/if \(this\.gun && this\.gunDown > 0 && \(this\.gunDown -= dt\) <= 0\) this\.lowerGun\(\);/);
     /* a miss of fire: a word, no smoke, no recoil */

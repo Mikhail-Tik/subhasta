@@ -2572,12 +2572,14 @@ export class FieldView {
       this.gunSaid = shotLine(fl, from, lineMeets(from, fwd, (x, z) => g.heightAt(x, z)));
       this.gunLabel.textContent = tie(this.gunSaid); this.gunDown = 1.6;
       const pan = cam.position.clone().addScaledVector(fwd, 0.5).addScaledVector(right, 0.07);
+      /* (the smoke's puffs are born 1,2 m over the place they are given — a line's feet: field3d/smoke.ts) */
+      const PUFF_RISE = 1.2;
       this.ownSmoke.push(
-        { t: this.sec, x: from.x, y: from.y, z: from.z, yaw, width: 0.3, count: 3, size: 1.1, life: 16, push: 4 },
-        { t: this.sec, x: pan.x, y: pan.y, z: pan.z, yaw, width: 0, count: 1, size: 0.32, life: 3.5, push: 0.3 },
+        { t: this.sec, x: from.x, y: from.y - PUFF_RISE, z: from.z, yaw, width: 0.4, count: 2, size: 2.2, life: 22, push: 3 },
+        { t: this.sec, x: pan.x, y: pan.y - PUFF_RISE, z: pan.z, yaw, width: 0, count: 1, size: 0.45, life: 4, push: 0.2 },
       );
       /* the earth the ball throws up, when it comes down — by the battle's own clock */
-      if (fl.struck) this.ownSmoke.push({ t: this.sec + fl.seconds * Math.min(1, this.rate), x: fl.at.x, y: fl.at.y + 0.15, z: fl.at.z, yaw, width: 0, count: 1, size: 0.5, life: 3, push: 0 });
+      if (fl.struck) this.ownSmoke.push({ t: this.sec + fl.seconds * Math.min(1, this.rate), x: fl.at.x, y: fl.at.y - PUFF_RISE + 0.25, z: fl.at.z, yaw, width: 0, count: 1, size: 0.7, life: 4, push: 0 });
       this.walker?.kick(1.1);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { this.gunFlash.classList.remove('is-on'); void this.gunFlash.offsetWidth; this.gunFlash.classList.add('is-on'); }
     }
