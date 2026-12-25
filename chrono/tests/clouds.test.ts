@@ -29,6 +29,12 @@ describe('the clouds', () => {
     expect(u.uCover!.value).toBeLessThan(1);
     sky.dispose(); shafts.dispose();
   });
+  it('close up from about .85: at 1 no point of the deck is left open, below .8 nothing of it changes', () => {
+    const m = /even = smoothstep\((\.\d+), (\.\d+), cover\), edge = mix\((\.\d+), (\.\d+), cover\) - (\.\d+) \* even/.exec(CLOUDS_GLSL)!, [from, to, high, low, drop] = m.slice(1).map(Number) as [number, number, number, number, number];
+    expect(from).toBeGreaterThan(0.8); expect(to).toBeLessThanOrEqual(0.97); expect(high).toBeGreaterThan(low);
+    /* the deck hides wholly from edge + .13 on; the noise that makes it seldom goes under a tenth */
+    expect(low - drop + 0.13).toBeLessThan(0.1);
+  });
   it('are drawn only where the sky is seen: after the solid things, at the farthest depth', () => {
     const { mesh } = buildSky(), m = mesh.material as THREE.ShaderMaterial;
     expect(mesh.renderOrder).toBeGreaterThan(0);
