@@ -123,6 +123,9 @@ export const WAYS: Partial<Record<Act, Way>> = {
 };
 const RAISED: Partial<Record<Act, true>> = { 'cross-self': true, bow: true, applaud: true };
 
+/* a laugh held back: the hand lies over the mouth, the head is bent aside, the shoulders give one away in short runs */
+WAYS.stifle = (t, p) => { const u = ((t / 3.7 + habit(p.id, 957)) % 1 + 1) % 1, k = smooth(u / 0.15) * (1 - smooth((u - 0.55) / 0.3)), jolt = k * Math.max(0, Math.sin(t * 15));
+  return one({ right: to([0.03, 1.425, -0.185], [-0.5, 0.86, 0.1], [-0.12, 0.05, 0.99], { curl: 0.3, elbow: [0.6, -1, -0.2] }), left: HANDS.prop, body: { nod: -0.2 - 0.05 * k, cock: 0.08, stoop: 0.05, shrug: 0.012 + 0.012 * jolt } }); };
 /* a laugh comes in bursts: the breath thrown out in quick jolts, the head back, then a rest with a hand at the belt */
 WAYS.laugh = (t, p) => { const u = ((t / 4.4 + habit(p.id, 955)) % 1 + 1) % 1, k = smooth(u / 0.1) * (1 - smooth((u - 0.5) / 0.28)), jolt = k * Math.max(0, Math.sin(t * 17));
   return [{ gesture: { right: HANDS.over, left: HANDS.under, body: { lean: 0.02 } }, k: 1 }, { gesture: { body: { nod: 0.3 - 0.05 * jolt, lean: -0.08 + 0.07 * jolt, shrug: 0.014 + 0.016 * jolt, cock: 0.07 } }, k }]; };

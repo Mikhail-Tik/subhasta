@@ -179,7 +179,7 @@ const clutter: Scatter[] = [
 ];
 
 export const cherryOrchard1904: RoomScene = {
-  schemaVersion: '2.24',
+  schemaVersion: '2.35',
   id: 'cherry-orchard-1904',
   place: 'Москва',
   title: 'Премьера «Вишнёвого сада»',
