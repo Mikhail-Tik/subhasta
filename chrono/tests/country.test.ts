@@ -45,6 +45,18 @@ describe.each(SCENES.map((s) => [s.id, s] as const))('the far country of %s', (_
     expect(line.length).toBe(180);
     expect(Math.sqrt(line.reduce((s, a) => s + (a - mean) ** 2, 0) / line.length)).toBeGreaterThan(0.0008);
   });
+  it('has crowns drawn by their own shader: a middle and a rim in every triangle, one tree to a triangle, the fields and the trunks without (L-70)', () => {
+    const w = g.getAttribute('crown'), winter = buildCountry(land, { autumn: 0, bare: true, snow: true }).getAttribute('crown'); let trees = 0, kinds = new Set<number>();
+    expect(w.count).toBe(p.count);
+    for (let i = 0; i < w.count; i += 3) {
+      const k = w.getW(i); if (k < 0.1) { expect(w.getW(i + 1) + w.getW(i + 2)).toBe(0); continue; }
+      trees++; if (trees % 50 === 0) { expect([w.getZ(i), w.getZ(i + 1), w.getZ(i + 2)]).toEqual([1, 0, 0]); expect(w.getW(i + 2)).toBe(k); }
+      kinds.add(Math.floor((k - 0.19) / 0.3));
+    }
+    expect(trees).toBeGreaterThan(3000); expect([...kinds].sort()).toEqual([0, 2]);
+    kinds = new Set(); for (let i = 0; i < winter.count; i++) if (winter.getW(i) > 0.1) kinds.add(Math.floor((winter.getW(i) - 0.19) / 0.3));
+    expect([...kinds].sort()).toEqual([1, 2]);
+  });
   it('is the same at every visit, and light', () => {
     const q = buildCountry(land, autumn).getAttribute('position');
     expect(q.count).toBe(p.count);

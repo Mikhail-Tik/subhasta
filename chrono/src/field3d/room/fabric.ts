@@ -14,7 +14,7 @@ import { expandArchitecture, LIT_GLOW, type Piece } from './architecture';
 import { separateTops } from './layers';
 import { requestSurface, texturesOf } from './surfaces';
 import { buildFeatures } from './baroque';
-import { buildCountry, takeLand } from './country';
+import { buildCountry, CROWN_GLSL, takeLand } from './country';
 import { buildSkyfire, takeFires } from './skyfire';
 import { FAIR } from './atmosphere';
 import { WET_NOISE, WET_ROUGH, WET_SHINE, wetSurface } from './weather';
@@ -686,6 +686,8 @@ ${GROUND_NOISE}`);
   const extra: THREE.Material[] = [];
   const far = [built?.skyline ?? null, ...lands.map((l) => buildCountry(l, season))].filter((g): g is THREE.BufferGeometry => !!g);
   if (far.length) {
+    /* the towns and hills of a skyline have no crowns of the country's kind */
+    if (lands.length) for (const g of far) if (!g.getAttribute('crown')) g.setAttribute('crown', new THREE.BufferAttribute(new Int8Array(g.getAttribute('position').count * 4), 4, true));
     const skyline = far.length > 1 ? mergeGeometries(far, false)! : far[0]!;
     if (far.length > 1) for (const g of far) g.dispose();
     geometries.push(skyline);
@@ -695,6 +697,12 @@ ${GROUND_NOISE}`);
       shader.uniforms.uGilt = uniforms.uGilt;
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float glow;\nvarying float vHaze;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvHaze = glow;');
+      /* the crowns of the far woods: a ragged edge, boughs, tiers (country.ts) */
+      if (lands.length) {
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 crown;\nvarying vec4 vCrown;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCrown = crown;');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n${CROWN_GLSL}`)
+          .replace('#include <color_fragment>', '#include <color_fragment>\nif (vCrown.w > .1) { float px = fwidth(vCrown.x) + fwidth(vCrown.y), shade = crownAt(vCrown, px); if (shade < 0.) discard; diffuseColor.rgb *= shade; }');
+      }
       shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uHaze;\nuniform float uGilt;\nvarying float vHaze;')
         .replace('#include <fog_fragment>',
           /* a glow below zero is a fire's own light (2.10): its colour shines whatever the sun, hazed by −1 − glow. The haze is mixed in
@@ -709,7 +717,7 @@ ${GROUND_NOISE}`);
             'vec3 lit = mix(gl_FragColor.rgb, linearToOutputTexel(vec4(vColor.rgb * 2.1, 1.0)).rgb, 0.9 * sunK);\n' +
             'gl_FragColor.rgb = vHaze < 0.0 ? mix(vColor.rgb * 1.7, air, clamp(-vHaze - 1.0, 0.0, 1.0) * 0.55) : gold > 0.5 ? mix(lit, air, gh * (1.0 - 0.66 * sunK)) : mix(gl_FragColor.rgb, air, vHaze);');
     };
-    sky.customProgramCacheKey = () => 'room-skyline';
+    sky.customProgramCacheKey = () => (lands.length ? 'room-skyline-country' : 'room-skyline');
     extra.push(sky);
     const mesh = new THREE.Mesh(skyline, sky);
     mesh.name = 'skyline';

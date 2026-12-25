@@ -113,15 +113,49 @@ export class Lie {
 /* what the fields are under: grass, stubble, the plough, winter corn — a multiple of the ground's own colour (ours) */
 const CROPS: readonly [number, number, number][] = [[1, 1, 1], [1.42, 1.24, 0.82], [0.66, 0.54, 0.48], [0.72, 1.02, 0.56], [1.12, 1.06, 0.88]];
 const SUMMER = [0x4c6034, 0x57693a, 0x42562f, 0x61703f], AUTUMN = [0x94803a, 0x866a34, 0x745f38, 0x978a48], BARE = [0x6f6456, 0x7a6e60], FIR = [0x2f4230, 0x364a35];
-/** a crown's outline seen from the scene, foot to foot: a broad tree's and a fir's */
-const BROAD: readonly [number, number][] = [[-1, 0], [-0.9, 0.5], [-0.48, 0.88], [0.1, 1], [0.64, 0.8], [0.96, 0.42], [1, 0]];
+/** a crown's outline seen from the scene, foot to foot and closed along the ground: a broad tree's and a fir's */
+const BROAD: readonly [number, number][] = [[-1, 0], [-0.86, 0.62], [-0.24, 1], [0.52, 0.9], [0.98, 0.42], [0.96, 0], [-1, 0]];
 /** a tree near enough for its crown to be seen whole, over its trunk */
 const ROUND: readonly [number, number][] = [[0.3, 0.2], [-0.36, 0.18], [-0.94, 0.42], [-0.82, 0.74], [-0.3, 0.98], [0.34, 0.94], [0.88, 0.68], [0.9, 0.38], [0.3, 0.2]];
-const SPIRE: readonly [number, number][] = [[-0.62, 0], [-0.4, 0.4], [-0.15, 0.8], [0, 1.16], [0.17, 0.76], [0.42, 0.36], [0.62, 0]];
+const SPIRE: readonly [number, number][] = [[-0.62, 0], [-0.28, 0.6], [0, 1.16], [0.3, 0.58], [0.62, 0], [-0.62, 0]];
 
-/** The country of a land, one geometry in the skyline's own measure (position, normal, colour, `glow`: the haze of its distance). */
+/** What a crown is, in the last channel of `crown`: from each of these up to CROWN_SEEDS over it, the crown's own number. Zero is no crown. */
+const LEAFED = 0.2, LEAFLESS = 0.5, SPIRED = 0.8, CROWN_SEEDS = 0.15;
+/** A crown is a fan of a few triangles; its edge and its inside are drawn here (L-70). `crown`: across (−1…1) and up (0…1, of 1.2 heights) in
+ *  the crown, how far in from the outline (0 on it, 1 in the middle), what tree. Leaves stand in clumps and end ragged; a bare crown is a fan of
+ *  boughs the sky shows through; a fir goes up in tiers. Where a pixel is wider than the clumps, the crown is whole again: nothing glitters. */
+export const CROWN_GLSL = /* glsl */ `
+varying vec4 vCrown;
+float crHash(vec2 p) { vec3 q = fract(p.xyx * vec3(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float crNoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(crHash(i), crHash(i + vec2(1., 0.)), f.x), mix(crHash(i + vec2(0., 1.)), crHash(i + vec2(1., 1.)), f.x), f.y);
+}
+/* how the crown shades its own colour; below zero there is nothing of the tree here. px: how much of the crown one pixel takes */
+float crownAt(vec4 c, float px) {
+  vec2 q = vec2(c.x, c.y * 1.2); float own = c.w * 911., near = 1. - smoothstep(.45, 1.1, px);
+  /* the finest thing drawn is as fine as a pixel and a half: twigs and leaves of the size the eye can part from where it stands */
+  float f = exp2(clamp(floor(log2(1.7 / px)), 0., 5.)), fine = crNoise(q * f * 2. + own);
+  if (c.w > ${(SPIRED - 0.05).toFixed(2)}) {
+    float up = q.y * 5.5 + crNoise(vec2(own, 1.)) + .35 * abs(q.x), tier = mix(.5, fract(up), smoothstep(.5, .2, px));
+    if (c.z < near * smoothstep(-.02, .1, q.y) * (.4 * tier + .26 * fine)) return -1.;
+    return 1. + near * (.3 - .6 * tier + .34 * (fine - .5));
+  }
+  if (c.w > ${(LEAFLESS - 0.05).toFixed(2)}) {
+    vec2 w = vec2(q.x, q.y + .22); float a = atan(w.x, w.y), r = length(w);
+    float bough = crNoise(vec2(a * 5. + own, r * 1.7)), twig = crNoise(vec2(a * f * 2.4 + own * 2., r * f * .8));
+    if (.4 * bough + .6 * twig < mix(.72, .36, smoothstep(0., .85, c.z)) * near) return -1.;
+    return 1. + near * (.5 * (.5 - bough) + .5 * (.45 - q.y));
+  }
+  float clump = crNoise(q * 3.1 + own);
+  /* the foot of a wood stands on its ground */
+  if (c.z < near * smoothstep(.02, .3, q.y) * (.3 * clump + .3 * fine * fine)) return -1.;
+  return 1. + near * (.6 * (clump - .5) + .45 * (fine - .5) + .34 * (q.y - .55));
+}`;
+
+/** The country of a land, one geometry in the skyline's own measure (position, normal, colour, `glow`: the haze of its distance, `crown`). */
 export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeometry {
-  const lie = new Lie(land), pos: number[] = [], nor: number[] = [], col: number[] = [], glw: number[] = [];
+  const lie = new Lie(land), pos: number[] = [], nor: number[] = [], col: number[] = [], glw: number[] = [], crw: number[] = [];
   const pressed = (d: number): number => lie.pressed(d);
   const haze = (d: number): number => 1 - Math.exp(-d / land.vis);
   const c = new THREE.Color(), n = new THREE.Vector3();
@@ -144,7 +178,7 @@ export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeomet
   }
   const put = ([b, d, y, nx, ny, nz]: Corner, base: number): void => {
     const s = pressed(d) * 1.002;
-    pos.push(Math.sin(b * D2R) * d * s, (y + base) * s, -Math.cos(b * D2R) * d * s); nor.push(nx, ny, nz); col.push(c.r, c.g, c.b); glw.push(haze(d));
+    pos.push(Math.sin(b * D2R) * d * s, (y + base) * s, -Math.cos(b * D2R) * d * s); nor.push(nx, ny, nz); col.push(c.r, c.g, c.b); glw.push(haze(d)); crw.push(0, 0, 0, 0);
   };
   for (let j = 0; j < rings; j++) for (let i = 0; i < turns; i++) {
     const mb = (i + 0.5) * across, md = first * along ** (j + 0.5), g = groundAt(mb, md);
@@ -161,20 +195,24 @@ export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeomet
   /* ── the woods ── */
   const R = stream(seed);
   /** one crown `x` metres aside of a bearing and a distance, its foot `foot` m over the ground there, r wide on each side, h high */
-  const crown = (b: number, d: number, x: number, foot: number, r: number, h: number, fir: boolean, dark: number): void => {
+  const crown = (b: number, d: number, x: number, foot: number, r: number, h: number, fir: boolean, dark: number, hedge = false): void => {
     const g = groundAt(b, d);
     if (!g) return;
     const s = pressed(d), sn = Math.sin(b * D2R), cs = Math.cos(b * D2R), y0 = (g.base ?? 0) + lie.rise(b, d) + foot, k = R(), own = 0.82 + 0.36 * R();
-    const turned = !fir && season.autumn > 0 && R() < season.autumn * 0.85, list = fir ? FIR : season.bare ? BARE : turned ? AUTUMN : SUMMER;
+    /* the leaf turns by whole stands of a wood, not tree by tree at random */
+    const turned = !fir && season.autumn > 0 && R() < season.autumn * (0.1 + 1.5 * noise((b * D2R * d + x) / 70, d / 300)), list = fir ? FIR : season.bare ? BARE : turned ? AUTUMN : SUMMER;
     c.setHex(list[Math.floor(k * list.length)]!).multiplyScalar(own * dark);
+    const what = (fir ? SPIRED : season.bare ? LEAFLESS : LEAFED) + CROWN_SEEDS * k; let trunk = false;
     const at = (u: number, v: number, out: number): void => {
       const X = x + u * r, Z = d - out * r, y = y0 + v * h;
       pos.push((sn * Z + cs * X) * s, y * s, (-cs * Z + sn * X) * s);
       n.set(cs * u - sn * (0.12 + 0.5 * out), (v - 0.2) * 1.7, sn * u + cs * (0.12 + 0.5 * out)).normalize();
       nor.push(n.x, n.y, n.z); col.push(c.r, c.g, c.b); glw.push(haze(d));
+      if (trunk) crw.push(0, 0, 0, 0); else crw.push(u / 1.25, v / 1.2, out > 0 ? 1 : 0, what);
     };
-    const whole = !fir && d < 2200, line = fir ? SPIRE : whole ? ROUND : BROAD;
-    if (whole && h > 5) { c.multiplyScalar(0.55); at(-0.07, 0, 0); at(0.07, 0, 0); at(0, 0.34, 0); c.multiplyScalar(1 / 0.55); }
+    /* on the edge of a wood half the trees are leafy to the ground: no row of bare trunks */
+    const whole = !fir && d < 2200 && !(hedge && k * 7 % 1 < 0.6), line = fir ? SPIRE : whole ? ROUND : BROAD;
+    if (whole && h > 5) { trunk = true; c.multiplyScalar(0.55); at(-0.07, 0, 0); at(0.07, 0, 0); at(0, 0.34, 0); c.multiplyScalar(1 / 0.55); trunk = false; }
     for (let i = 0; i + 1 < line.length; i++) { at(0, 0.45, 0.7); at(line[i + 1]![0], line[i + 1]![1], 0); at(line[i]![0], line[i]![1], 0); }
   };
   /** a tree `h` m high at a bearing and a distance hides nothing, and stands off the scene's own near ground */
@@ -188,9 +226,9 @@ export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeomet
     }
     for (let q = rows - 1; q >= 0; q--) for (let x = -wide / 2; x < wide / 2; x += lump * (1 + 0.5 * R())) {
       /* lower to its ends, and not everywhere of one height */
-      const end = Math.min(1, (wide / 2 - Math.abs(x)) / (wide * 0.12) + 0.35), h = (11 + 8 * noise(x / 60 + b, d)) * end * (0.85 + 0.3 * R());
+      const end = Math.min(1, (wide / 2 - Math.abs(x)) / (wide * 0.12) + 0.35), h = (11 + 8 * noise(x / 60 + b, d)) * end * (0.66 + 0.56 * R());
       const bb = b + Math.atan(x / d) / D2R, r = lump * (0.85 + 0.5 * R()), fir = R() < firs;
-      if (free(bb, d, h * 1.2 + q * 1.5)) crown(bb, d + q * lump * 2.4, 0, q * 1.5, r, h, fir, 1 - 0.16 * q);
+      if (free(bb, d, h * 1.2 + q * 1.5)) crown(bb, d + q * lump * 2.4, 0, q * 1.5, r, h, fir, 1 - 0.16 * q, true);
     }
   };
   const from = Math.max(900, first * 1.5);
@@ -234,5 +272,7 @@ export function buildCountry(land: Land, season: ViewSeason): THREE.BufferGeomet
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('glow', new THREE.Float32BufferAttribute(glw, 1));
+  /* a byte a channel is enough: a crown is some tens of pixels high at the most */
+  g.setAttribute('crown', new THREE.BufferAttribute(Int8Array.from(crw, (v) => Math.round(Math.max(-1, Math.min(1, v)) * 127)), 4, true));
   return g;
 }
