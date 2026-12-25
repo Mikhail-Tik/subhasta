@@ -14,7 +14,7 @@ import './ui/styles/fonts.css';
 import './ui/styles/film.css';
 import './ui/styles/depth.css';
 import { formatDual, isoToJdn, jdnToGregorian, jdnToIso } from './core/calendar';
-import { type DayStory, storyOf } from './data/eras/1812/daystory';
+import type { DayStory } from './data/eras/1812/daystory';
 import { Clock } from './core/clock';
 import { type Frame, sampleFrame } from './core/frame';
 import { dayOfDate, type EraIndex } from './core/era';
@@ -232,6 +232,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   shell.element.append(globeRibbon.element);
   /* C-32: the day's story under the caption, on a day that has one */
   let storyNow: DayStory | null = null;
+  let stories: Promise<typeof import('./data/eras/1812/daystory')> | null = null;
+  let storyLib: typeof import('./data/eras/1812/daystory') | null = null;
   const filmRibbon = new SameTimeRibbon('film', {
     go: (l) => withRoom((r) => r.go(l.open as Route)),
     all: () => openSameTime(fieldBar.value),
@@ -243,7 +245,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       globeSameKey = key; shell.stale();
       /* two lines over the globe (it keeps its room: CLAUDE.md, раздел 3), up to three in a film's titles' corner */
       globeRibbon.set(sameTimeOf(ix, frame.day, frame.where.coord ?? frame.at, frame.chapterIndex, 2), key);
-      storyNow = storyOf(ix.chapters[frame.chapterIndex]?.id ?? '', jdnToIso(Math.floor(frame.day)));
+      /* the stories come in their own file after the first screen: until then no ribbon, then the frame asks again */
+      if (!stories) {
+        storyNow = null;
+        stories ??= import('./data/eras/1812/daystory').then((m) => { storyLib = m; globeSameKey = ''; dirty = true; return m; });
+      } else storyNow = storyLib ? storyLib.storyOf(ix.chapters[frame.chapterIndex]?.id ?? '', jdnToIso(Math.floor(frame.day))) : null;
       globeRibbon.story(storyNow ? { lede: storyNow.lede, count: storyNow.stops.length } : null);
     }
     /* it comes up once the scene's own line is in, and leaves with it (a function of the frame, as the titles are) */
