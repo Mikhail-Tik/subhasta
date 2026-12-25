@@ -19,6 +19,9 @@ const ix = loadEra(era1812), OVER = ['smol-ru-4', 'smol-ru-17-jaegers'];
 interface Inside { track(a: ArmyUnit): { ways: { over?: { way: number; form: number; off: number; v: number; came: number } }[][] }; ways: Ways }
 interface Men { alive: number[]; manAt(row: number, n: number, out: Float64Array): boolean }
 
+/** a way over the bridge, not one of a column that winds between the others on the field (L-76) */
+const onDeckWay = (inside: Inside, way: number): boolean => inside.ways.lines[way]!.p.some((q) => q.y > -9000);
+
 const field = async (id: string) => {
   const b = ix.battles.get(id)!, m = (grounds.grounds as unknown as GroundManifest[]).find((q) => q.battleId === id)!, { heights, marks } = await groundOf(m);
   const g = new Ground(m, heights, marks);
@@ -75,7 +78,7 @@ describe('the troops over the Dnieper', () => {
     const eye = new THREE.Vector3(1e6, 0, 0), out = new Float64Array(2), wrong: string[] = [], decks = g.roads!.decks;
     let onDeck = 0, looked = 0;
     for (const id of OVER) {
-      const a = army.units.find((q) => q.u.id === id)!, T = inside.track(a), i = T.ways.findIndex((w) => w.some((q) => q.over)), ways = T.ways[i]!;
+      const a = army.units.find((q) => q.u.id === id)!, T = inside.track(a), i = T.ways.findIndex((w) => w.some((q) => q.over && onDeckWay(inside, q.over.way))), ways = T.ways[i]!;
       const from = Math.min(...ways.map((w) => w.over!.off)), to = Math.max(...ways.map((w) => w.over!.came));
       for (let t = from; t <= to; t += 41) {
         army.update(t, eye);
@@ -103,7 +106,9 @@ describe('the troops over the Dnieper', () => {
   it('they stand on the deck the works draw', async () => {
     const { g, plan, inside } = await smolensk;
     const bridge = plan.masonry!.buildings.find((q) => q.kind === 'bridge' && q.to && !q.logs)!, d = deckOf(g, bridge);
-    for (const l of inside.ways.lines) {
+    const over = inside.ways.lines.filter((_, w) => onDeckWay(inside, w));
+    expect(over.length).toBeGreaterThan(10);
+    for (const l of over) {
       const on = l.p.filter((q) => q.y > -9000);
       expect(on.length).toBe(4);
       expect(on[1]!.y).toBeCloseTo(d.top, 6); expect(on[2]!.y).toBeCloseTo(d.top, 6);
@@ -114,7 +119,7 @@ describe('the troops over the Dnieper', () => {
   });
   it('the parts go one after another, at one marching pace, and are there by the record', async () => {
     const { army, inside } = await smolensk;
-    const a = army.units.find((q) => q.u.id === 'smol-ru-4')!, T = inside.track(a), i = T.ways.findIndex((w) => w.some((q) => q.over)), ways = T.ways[i]!;
+    const a = army.units.find((q) => q.u.id === 'smol-ru-4')!, T = inside.track(a), i = T.ways.findIndex((w) => w.some((q) => q.over && onDeckWay(inside, q.over.way))), ways = T.ways[i]!;
     const heads = a.parts.flatMap((p, k) => (p.kind === 'foot' || p.kind === 'gun' ? [ways[k]!.over!] : []));
     expect(new Set(heads.map((o) => o.v)).size).toBe(1);
     expect(heads[0]!.v).toBeGreaterThan(0.8); expect(heads[0]!.v).toBeLessThan(1.4);

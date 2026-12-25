@@ -57,13 +57,15 @@ const PLACES: readonly (readonly [number, number])[] = (() => {
 })();
 /** Clear ground between two bodies side by side, m (ours): a man can pass, and the eye sees two bodies. */
 export const CLEAR = 3;
-/** The least shift that brings a body to free ground: (0, 0) where it stands on it already; null where none is near. */
-export function standAside(taking: Taking, b: Block, from: number, to: number, own: unknown, may: (dx: number, dz: number) => boolean): readonly [number, number] | null {
-  if (taking.free(b, from, to, CLEAR, own)) return [0, 0];
-  const { c, s } = b;
+/** The least shift that brings a body to free ground at all the places it takes one after another without leaving them (a change of front, of
+ *  formation): (0, 0) where it stands on it already; null where none is near. */
+export function standAside(taking: Taking, at: readonly { b: Block; from: number; to: number }[], own: unknown, may: (dx: number, dz: number) => boolean): readonly [number, number] | null {
+  const free = (dx: number, dz: number): boolean => at.every((q) => taking.free(dx || dz ? { ...q.b, x: q.b.x + dx, z: q.b.z + dz } : q.b, q.from, q.to, CLEAR, own));
+  if (free(0, 0)) return [0, 0];
+  const { c, s } = at[0]!.b;
   for (const [u, v] of PLACES) {
     const dx = c * u - s * v, dz = s * u + c * v;
-    if (taking.free({ ...b, x: b.x + dx, z: b.z + dz }, from, to, CLEAR, own) && may(dx, dz)) return [dx, dz];
+    if (free(dx, dz) && may(dx, dz)) return [dx, dz];
   }
   return null;
 }
@@ -71,19 +73,21 @@ export function standAside(taking: Taking, b: Block, from: number, to: number, o
 /* ───────── going round ─────────
    A body on its way from one place to another goes straight where the ground is free, and otherwise round by the least: it bears to one
    side and comes back, as a battalion does by the oblique step or by a change of direction. The way is found along and across at once:
-   at each of its stages the body may stand at one of a row of places to the left and the right, and from stage to stage it bears off by half
-   a right angle at the most. The whole way is a function of the share already gone, so the field can be wound to any second. */
-export interface Bend { /** how far to the right of the straight way (to the left: less than nought) at even shares of it, m */ v: Float64Array; /** the metres gone by then */ s: Float64Array; len: number; straight: number }
+   at each of its stages the body may stand at one of a row of places to the left and the right, and from stage to stage it bears off by a
+   third of a right angle at the most. The whole way is a function of the share already gone, so the field can be wound to any second. */
+export interface Bend { /** how far to the right of the straight way (to the left: less than nought) at even shares of it, m */ v: Float64Array; /** the metres gone by then */ s: Float64Array; len: number; straight: number; /** the same way as a line the men follow one after another (a row of Army.ways), for a column */ way?: number }
 const SHARES = 64;
 /** (ours) how far aside a body may go, m, and how much it bears off for a metre forward */
 export const MOST_ASIDE = 420;
-const BEAR = 0.6;
+const BEAR = { body: 0.4, file: 0.6 } as const;
 function bendOf(straight: number, knots: readonly number[]): Bend {
   const K = knots.length - 1, raw = new Float64Array(SHARES + 1), v = new Float64Array(SHARES + 1), s = new Float64Array(SHARES + 1);
   for (let i = 0; i <= SHARES; i++) { const x = (i / SHARES) * K, k = Math.min(K - 1, Math.floor(x)); raw[i] = knots[k]! + (knots[k + 1]! - knots[k]!) * (x - k); }
   /* the corners taken round */
-  const w = Math.max(1, Math.round((SHARES / K) * 0.7));
+  const w = Math.max(3, Math.round((SHARES / K) * 1.2), Math.round((SHARES * 12) / straight));
   for (let pass = 0; pass < 2; pass++) { for (let i = 0; i <= SHARES; i++) { const r = Math.min(w, i, SHARES - i); let q = 0; for (let j = -r; j <= r; j++) q += raw[i + j]!; v[i] = q / (2 * r + 1); } raw.set(v); }
+  /* it sets off and comes in on the straight way's own heading */
+  for (let i = 0; i <= SHARES; i++) { const x = Math.min(1, Math.min(i, SHARES - i) / Math.min(SHARES * 0.4, 3.5 * w)); v[i]! *= x * x * (3 - 2 * x); }
   for (let i = 1; i <= SHARES; i++) s[i] = s[i - 1]! + Math.sqrt((straight / SHARES) ** 2 + (v[i]! - v[i - 1]!) ** 2);
   return { v, s, len: s[SHARES]!, straight };
 }
@@ -100,17 +104,17 @@ export function turnsOf(q: Bend | null, x: number, z: number, dx: number, dz: nu
   return Array.from({ length: n + 1 }, (_, i) => { const v = q ? onBend(q, i / n).v : 0; return { x: x + (dx * i) / n - (dz / L) * v, z: z + (dz * i) / n + (dx / L) * v }; });
 }
 /** (ours) the rows of places tried, how far apart and how far out, m: for a whole body, and for a column that winds between bodies */
-const BODY = [[10, 100], [21, MOST_ASIDE]] as const;
-export const FILE = [[4, 80], [12, 300]] as const;
+const ROWS = { body: [[10, 100], [21, MOST_ASIDE]], file: [[4, 80], [12, 300]] } as const;
 /** The way round. `hits(j, v, turn)` says what stands in the way of the body at the moment j of its way (`share[j]` gone), v metres
  *  to the right; null for the straight way, where that is free or no other is freer. */
-export function goRound(straight: number, share: readonly number[], hits: (j: number, v: number, turn: number) => number, rows: readonly (readonly [number, number])[] = BODY): { way: Bend | null; left: number } {
+export function goRound(straight: number, share: readonly number[], hits: (j: number, v: number, turn: number) => number, kind: 'body' | 'file' = 'body'): { way: Bend | null; left: number } {
   let plain = 0;
   for (let j = 0; j < share.length; j++) plain += hits(j, 0, 0);
   if (!plain || straight < 60) return { way: null, left: plain };
+  const bear = BEAR[kind];
   let best: Bend | null = null, least = plain;
-  for (const [step, far] of rows) {
-    const K = Math.max(4, Math.min(48, Math.floor((straight * BEAR) / step))), most = Math.max(1, Math.floor(((straight / K) * BEAR) / step + 1e-6)), W = Math.floor(Math.min(far, straight * 0.4) / step), n = 2 * W + 1;
+  for (const [step, far] of ROWS[kind]) {
+    const K = Math.max(4, Math.min(48, Math.floor((straight * bear) / step))), most = Math.max(1, Math.floor(((straight / K) * bear) / step + 1e-6)), W = Math.floor(Math.min(far, straight * 0.4) / step), n = 2 * W + 1;
     const at: number[][] = Array.from({ length: K + 1 }, () => []);
     share.forEach((g, j) => at[Math.round(g * K)]!.push(j));
     let cost = new Float64Array(n).fill(Infinity); cost[W] = 0;
