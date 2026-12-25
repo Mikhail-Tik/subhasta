@@ -195,7 +195,7 @@ export class NearTrees {
         const g = treeGeometry(tree, want === 'bare' ? 'bare' : 'leaf', 6);
         fresh.push(unitShape(g, i, TREE_HEIGHT[tree], new THREE.Color(LEAF[tree][0]).g, SWAY[tree])); g.dispose();
       }
-      const first = fresh.map((g) => { const m = new THREE.Mesh(g, this.material); m.frustumCulled = false; m.visible = false; return m; });
+      const first = fresh.map((g) => { const m = new THREE.Mesh(g, this.material); m.frustumCulled = false; m.visible = false; m.renderOrder = -1; return m; });
       try { await this.warm(first[0]!); } catch { /* made at the first frame instead */ }
       if (this.dead) { for (const g of fresh) g.dispose(); return; }
       this.kinds.forEach((m, i) => { if (m) { this.mesh.remove(m); m.geometry.dispose(); } this.kinds[i] = first[i]!; this.mesh.add(first[i]!); });
@@ -217,12 +217,14 @@ export class NearTrees {
     const x = Math.round(eye.x / 12) * 12, z = Math.round(eye.z / 12) * 12;
     if (x === this.at.x && z === this.at.y && this.at.z === this.trees.listed) return;
     this.at.set(x, z, this.trees.listed);
-    const L = this.trees.list, n = this.trees.count, R2 = (this.radius + 9) ** 2, by: number[][] = SHAPES.map(() => []);
+    const L = this.trees.list, n = this.trees.count, R2 = (this.radius + 9) ** 2, found: [number, number][] = [], by: number[][] = SHAPES.map(() => []);
     for (let i = 0; i < n * 4; i += 4) {
-      const dx = L[i]! - x, dz = L[i + 1]! - z;
-      if (dx * dx + dz * dz > R2) continue;
-      by[shapeOf(Math.floor(L[i + 3]!), L[i + 2]!)]!.push(L[i]!, L[i + 1]!, L[i + 2]!, L[i + 3]!);
+      const dx = L[i]! - x, dz = L[i + 1]! - z, d2 = dx * dx + dz * dz;
+      if (d2 <= R2) found.push([d2, i]);
     }
+    /* the nearest first: what stands behind them is then not painted */
+    found.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    for (const [, i] of found) by[shapeOf(Math.floor(L[i + 3]!), L[i + 2]!)]!.push(L[i]!, L[i + 1]!, L[i + 2]!, L[i + 3]!);
     this.count = 0;
     this.kinds.forEach((m, k) => {
       if (!m) return;
