@@ -726,8 +726,8 @@ void main() {
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
   vRow = u2.w;
-  /* of the rider the coat, the sleeves and the head: he sits higher than he stands */
-  vNap = b == ${B.torso} || b == ${B.head} || b >= ${B.upperArmL} && b <= ${B.foreArmR} ? vec4(position - vec3(0.0, b == ${B.head} ? 0.785 : 0.76, 0.05), float(b)) : vec4(0.0, 0.0, 0.0, -1.0);
+  /* the rider's coat, sleeves and head as those of a man on foot: he sits higher than he stands */
+  vNap = b == ${B.torso} || b == ${B.head} || b >= ${B.upperArmL} && b <= ${B.foreArmR} ? vec4(position - vec3(0.0, b == ${B.head} ? 0.785 : 0.76, 0.05), float(b)) : vec4(position, float(b));
   vFlash = 0.0;
   vTone = 0.85 + 0.3 * hash11(seed * 31.7);
   fadeOf(aSlot, at);
@@ -845,7 +845,7 @@ void main() {
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = aWho.w < 0.5 || b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
   vRow = aWho.x;
-  vNap = aWho.w > 0.5 ? vec4(0.0, 0.0, 0.0, -1.0) : vec4(position, float(b) + (tint.y > 4.5 ? floor(tint.y + 0.5) * 100.0 : 0.0));
+  vNap = vec4(position, float(b) + (tint.y > 4.5 ? floor(tint.y + 0.5) * 100.0 : 0.0));
   vFlash = 0.0;
   vTone = 0.82 + 0.15 * hash11(seed * 31.7);
   vFade = 0.0; vFadeMode = 0.0;
@@ -896,7 +896,7 @@ void main() {
   if (pc.a < 0.25) base = vec3(0.44, 0.42, 0.39);
   if (vOwn.w > 0.5) base = vOwn.rgb;
   /* the iron of a gun is dark from the forge, a musket's barrel is scoured bright */
-  if (vNap.w > ${B.barrel - 0.5} && vPart > ${P.steel - 0.5} && vPart < ${P.steel + 0.5}) base *= 0.55;
+  if (vNap.w > ${B.barrel - 0.5} && vNap.w < ${B.wheel + 0.5} && vPart > ${P.steel - 0.5} && vPart < ${P.steel + 0.5}) base *= 0.55;
   /* cloth is not new: a little wear and dust from man to man */
   base *= vTone;
   vec3 n = normalize(vN);
@@ -918,10 +918,11 @@ ${napMain(B, P)}  float sun = max(dot(n, uSun), 0.0);
       vec3 r = reflect(-v, n);
       vec3 sky = mix(uGround * 0.4, uSky * (0.85 + 0.6 * max(r.y, 0.0)), smoothstep(-0.12, 0.22, r.y));
       vec3 bright = base * (0.25 * amb + 1.15 * sky) * open + light * (pow(h, 60.0) * (0.35 + base) * 1.4 + 0.25 * sun * base);
-      col = mix(col, bright, (worsted ? 0.35 : brass > 0.01 ? 0.85 * brass : part == ${P.steel} && vNap.w > ${B.barrel - 0.5} ? 0.4 : 0.85) * near);   // (a gun's iron is forged, not polished)
+      col = mix(col, bright, (worsted ? 0.35 : brass > 0.01 ? 0.85 * brass : part == ${P.steel} && vNap.w > ${B.barrel - 0.5} && vNap.w < ${B.wheel + 0.5} ? 0.4 : 0.85) * near);   // (a gun's iron is forged, not polished)
     } else {
       bool hide = vOwn.w > 0.5, leather = part == ${P.boots} && !hide;
       col += near * open * (light * (hide ? 0.13 * pow(h, 18.0) : leather ? 0.2 * pow(h, 34.0) : 0.0) + uSky * edge * (hide ? 0.12 : leather ? 0.14 : 0.07));
+      col += wet * open * (light * pow(h, 120.0) * 0.9 + uSky * 0.35 * smoothstep(0.35, 0.9, reflect(-v, n).y));
     }
   }
   if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
@@ -1214,9 +1215,9 @@ export class Crowd {
     };
     this.emptyAir = this.uniforms.uPool!.value;
     const mat = (vs: string, defines: Record<string, string> = {}): THREE.ShaderMaterial => new THREE.ShaderMaterial({ defines, vertexShader: vs, fragmentShader: FIGURE_FS, uniforms: this.uniforms, side: THREE.DoubleSide });
-    this.materials = { foot: mat(FOOT_VS), horse: mat(HORSE_VS), gun: mat(GUN_VS, { NAP_GUN: '' }),
+    this.materials = { foot: mat(FOOT_VS), horse: mat(HORSE_VS, { NAP_HORSE: '' }), gun: mat(GUN_VS, { NAP_GUN: '' }),
       sprite: new THREE.ShaderMaterial({ vertexShader: SPRITE_VS, fragmentShader: SPRITE_FS, uniforms: this.uniforms, side: THREE.DoubleSide, alphaToCoverage: true }) };
-    this.fallenMaterial = mat(FALLEN_VS);
+    this.fallenMaterial = mat(FALLEN_VS, { NAP_HORSE: '' });
     this.spriteGeometry = new THREE.InstancedBufferGeometry();
     this.spriteGeometry.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
     this.spriteGeometry.setIndex([0, 1, 2, 0, 2, 3]);

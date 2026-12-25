@@ -42,12 +42,18 @@ export function along(line: readonly V3[], t: number): { p: V3; y: number; z: nu
 }
 /** from inside the form outwards until its surface, at most `far` */
 export function reach(list: readonly Volume[], p: V3, dx: number, dy: number, dz: number, far: number): number {
-  let t = 0;
+  let t = 0, inside = 0;
+  const at = (q: number): number => field(list, p[0] + dx * q, p[1] + dy * q, p[2] + dz * q);
   for (let i = 0; i < 40; i++) {
-    const d = field(list, p[0] + dx * t, p[1] + dy * t, p[2] + dz * t);
+    const d = at(t);
+    if (d > 0.0015) {
+      /* stepped over it: near the middle of a long egg the way out seems longer than it is; the skin lies between the last two steps */
+      for (let k = 0, hi = t; k < 9; k++) { t = (inside + hi) / 2; if (at(t) > 0) hi = t; else inside = t; }
+      return Math.min(far, inside);
+    }
     if (d > -0.0008) break;
-    t += Math.max(0.001, -d * 0.85);
-    if (t > far) return far;
+    inside = t; t += Math.max(0.001, -d * 0.85);
+    if (t > far) { if (at(far) > 0.0015) { t = far; continue; } return far; }
   }
   return t;
 }
@@ -61,9 +67,9 @@ export function slope(list: readonly Volume[], x: number, y: number, z: number, 
 /** a point of the skin: where it is and the form's slope there */
 export interface Spot { p: V3; n: V3 }
 /** The skin of the form `list` about an axis: `count` rings of `seg` points square to it, and at an end where it is `round` a fan of rings that
- *  closes over it; the normals are of the form `about`. An axis in the middle plane is laid for one half and mirrored; that of a limb (x > 0)
+ *  closes over it (`count` as a list: where along the axis each ring stands); the normals are of the form `about`. An axis in the middle plane is laid for one half and mirrored; that of a limb (x > 0)
  *  never crosses the middle. A ring begins at the top, goes round by one side (x > 0) and ends below. */
-export function rings(list: readonly Volume[], about: readonly Volume[], line: readonly V3[], count: number, seg: number, far: number, round: readonly [number, number]): Spot[][] {
+export function rings(list: readonly Volume[], about: readonly Volume[], line: readonly V3[], count: number | readonly number[], seg: number, far: number, round: readonly [number, number]): Spot[][] {
   const middle = line[0]![0] === 0, rows: Spot[][] = [];
   const ring = (t: number, tilt: number): void => {
     const { p, y, z } = along(line, t), row: Spot[] = [], ct = Math.cos(tilt), st = Math.sin(tilt);
@@ -76,7 +82,7 @@ export function rings(list: readonly Volume[], about: readonly Volume[], line: r
     rows.push(row);
   };
   for (let i = 0; i < round[0]; i++) ring(0, -(Math.PI / 2) * (1 - i / round[0]));
-  for (let i = 0; i < count; i++) ring(i / (count - 1), 0);
+  for (let i = 0; i < (typeof count === 'number' ? count : count.length); i++) ring(typeof count === 'number' ? i / (count - 1) : count[i]!, 0);
   for (let i = 1; i <= round[1]; i++) ring(1, (Math.PI / 2) * (i / round[1]));
   return rows;
 }

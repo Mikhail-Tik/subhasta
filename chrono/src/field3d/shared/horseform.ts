@@ -44,4 +44,6 @@ export const HINDLEG: V3[] = [[0.12, 1.22, 0.6], [0.14, 1.04, 0.58], [0.155, 0.8
 /** the crest the mane falls from, the line of the tail, the middle of the hoofs' ground */
 export const CREST: V3[] = [[0, 1.34, -0.62], [0, 1.5, -0.8], [0, 1.66, -0.93], [0, 1.8, -1.02]];
 export const TAIL: V3[] = [[0, 1.37, 0.84], [0, 1.33, 0.96], [0, 1.12, 1.03], [0, 0.84, 1.05], [0, 0.58, 1.04], [0, 0.36, 1.0]];
+/** the eye and the ring of the bit: where the field's horse carries them and its nap paints them (geometry.ts, nap.ts) */
+export const EYE: V3 = [0.075, 1.758, -1.172], BIT: V3 = [0.052, 1.475, -1.335];
 export const HOOFS = [[0.15, -0.557], [0.146, 0.648]] as const;

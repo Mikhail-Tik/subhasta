@@ -19,10 +19,10 @@
    together from the same pieces. */
 import * as THREE from 'three';
 import type { UniformDrawing } from '../types/chronoglobe';
-import { along, loop, reach, rings, slope, step, type Spot, type V3 as P3 } from './shared/form';
+import { field, along, loop, reach, rings, slope, step, type Spot, type V3 as P3 } from './shared/form';
 import { beard, blush, crown, CUFF, face, GAITER, hair, MAN, onHead, PALM, scales, SEAT, shoe, SLEEVE, some, tail, TROUSER, tube, type Ring } from './shared/manform';
 import { COAT } from './shared/nap';
-import { BACK, BODY, CREST, FACE, FORE, FORELEG, FRONT, HEAD, HINDLEG, HOOFS, LEG, NAPE, SPINE, TAIL, WHOLE } from './shared/horseform';
+import { BACK, BIT, BODY, CREST, EYE, FACE, FORE, FORELEG, FRONT, HEAD, HINDLEG, HOOFS, LEG, NAPE, SPINE, TAIL, WHOLE } from './shared/horseform';
 
 /* bones of a man (the foot soldier, the gunner and the rider share them) */
 export const B = {
@@ -145,12 +145,16 @@ export class Builder {
   }
 
   /** A sheet of the skin of a form (shared/form.ts), each ring on the bone and with the mark it is given; `side` −1 lays it on the other side. */
-  sheet(rows: readonly (readonly Spot[])[], bone: number | ((row: number) => number), part: number, o: { closed?: boolean; side?: 1 | -1; mark?: number | ((at: P3) => number) } = {}): this {
+  sheet(rows: readonly (readonly Spot[])[], bone: number | ((row: number) => number), part: number, o: { closed?: boolean; side?: 1 | -1; mark?: number | ((at: P3) => number); buried?: (at: P3) => boolean } = {}): this {
     const first = this.pos.length / 3, seg = rows[0]!.length, side = o.side ?? 1, mark = o.mark ?? 0;
     rows.forEach((row, r) => { for (const { p, n } of row) this.push([side * p[0], p[1], p[2]], [side * n[0], n[1], n[2]], typeof bone === 'number' ? bone : bone(r), part, typeof mark === 'number' ? mark : mark(p)); });
     for (let r = 0; r < rows.length - 1; r++) for (let i = 0; i < (o.closed === false ? seg - 1 : seg); i++) {
       const a = first + r * seg + i, b = first + r * seg + ((i + 1) % seg), c = a + seg, d = b + seg;
-      this.idx.push(...(side < 0 ? [a, c, b, b, c, d] : [a, b, c, b, d, c]));
+      /* a triangle of no size (a ring drawn together to a point) and one that lies deep under another skin are never seen: they are not laid */
+      const j = (i + 1) % seg, same = (row: readonly Spot[]): boolean => Math.hypot(row[i]!.p[0] - row[j]!.p[0], row[i]!.p[1] - row[j]!.p[1], row[i]!.p[2] - row[j]!.p[2]) < 1e-6;
+      const under = (...q: Spot[]): boolean => !!o.buried && q.every((s) => o.buried!(s.p)), [A, B, C, D] = [rows[r]![i]!, rows[r]![j]!, rows[r + 1]![i]!, rows[r + 1]![j]!];
+      if (!same(rows[r]!) && !under(A, B, C)) this.idx.push(...(side < 0 ? [a, c, b] : [a, b, c]));
+      if (!same(rows[r + 1]!) && !under(B, C, D)) this.idx.push(...(side < 0 ? [b, c, d] : [b, d, c]));
     }
     return this;
   }
@@ -760,14 +764,20 @@ const mirrored = (at: P3, n: P3): Spot => ({ p: at, n });
 function hide(detail: 'hero' | 'near'): Hide {
   const had = HIDES.get(detail); if (had) return had;
   const hero = detail === 'hero', pick = (a: number, b: number): number => (hero ? a : b);
-  const body = rings(BODY, WHOLE, SPINE, pick(16, 13), pick(14, 10), 0.6, hero ? [4, 1] : [3, 1]), middle = (row: readonly Spot[]): number => row.reduce((z, q) => z + q.p[2], 0) / row.length;
+  /* where the rings of the trunk stand along the spine: as many as before, close at the breast and the shoulder, where the form turns, and far apart on
+     the barrel (found by the least distance between the triangles and the form) */
+  const at = hero ? [0, 0.111, 0.188, 0.24, 0.433, 0.472, 0.513, 0.569, 0.596, 0.615, 0.643, 0.693, 0.78, 0.846, 0.918, 1] : [0, 0.088, 0.181, 0.236, 0.416, 0.44, 0.474, 0.534, 0.603, 0.655, 0.75, 0.86, 1];
+  const body = rings(BODY, WHOLE, SPINE, at, pick(16, 12), 0.6, hero ? [4, 1] : [3, 1]), middle = (row: readonly Spot[]): number => row.reduce((z, q) => z + q.p[2], 0) / row.length;
   const mane: Spot[][] = [], tail: Spot[][] = [];
-  { /* the mane: a sheet over the crest to the right side, its lower edge in locks */
-    const cols = pick(25, 13), rows = 3;
+  { /* the mane: a sheet over the crest to the right side, its lower edge in locks; a row of points stands on the crest itself, and a short edge
+       lies over it on the left: seen from there the hair rises above the neck and the neck does not cut through it */
+    const cols = pick(25, 13), rows = pick(4, 3);
     for (let r = 0; r < rows; r++) mane.push(Array.from({ length: cols }, (_, i) => {
-      const t = i / (cols - 1), { p, y, z } = along(CREST, t), v = r / (rows - 1), lock = i % 2 ? 0.75 + 0.25 * Math.sin(i * 1.3) : 0.42 + 0.3 * Math.sin(i * 1.7), a = -0.5 + v * ((1.42 + 0.26 * (v > 0.9 ? lock : 0.6)) * step(-0.06, 0.16, t) + 0.28);
-      const dx = Math.sin(a), up = Math.cos(a), dy = up * -z, dz = up * y, d = reach(BODY, p, dx, dy, dz, 0.5) + 0.02 + 0.012 * Math.sin(v * Math.PI * 0.85), q: P3 = [p[0] + dx * d, p[1] + dy * d - 0.02 * v, p[2] + dz * d];
-      return mirrored(q, slope(BODY, ...q));
+      const t = i / (cols - 1), { p, y, z } = along(CREST, t), v = r / (rows - 1), lock = i % 2 ? 0.75 + 0.25 * Math.sin(i * 1.3) : 0.42 + 0.3 * Math.sin(i * 1.7);
+      const end = (1.42 + 0.26 * (v > 0.9 ? lock : 0.6)) * step(-0.06, 0.16, t) - 0.22, a = r === 0 ? -0.5 + 0.12 * (i % 2) : r === rows - 1 ? end : r === 1 ? (hero ? 0.04 : 0.3 * end) : 0.52 * end, off = r === 0 ? 0.01 : r === rows - 1 ? 0.022 : 0.034;
+      const dx = Math.sin(a), up = Math.cos(a), dy = up * -z, dz = up * y, d = reach(BODY, p, dx, dy, dz, 0.5) + off, q: P3 = [p[0] + dx * d, p[1] + dy * d - 0.02 * v, p[2] + dz * d];
+      const n = slope(BODY, ...q), sunk = Math.max(0, 0.009 - field(BODY, ...q));   // (at the withers the skin runs aslant to the crest: the hair is lifted clear of it)
+      return mirrored([q[0] + n[0] * sunk, q[1] + n[1] * sunk, q[2] + n[2] * sunk], n);
     }));
   }
   { /* the tail: the dock and the hair about it, thin at the end */
@@ -787,7 +797,7 @@ function strapped(l: { at: P3[]; out: P3[]; along: P3 }, wide: number, off = 0.0
   return [-0.5, 0.5].map((w) => l.at.map((p, i) => { const o = l.out[i]!; return mirrored([p[0] + o[0] * off + l.along[0] * wide * w, p[1] + o[1] * off + l.along[1] * wide * w, p[2] + o[2] * off + l.along[2] * wide * w], o); }));
 }
 /* where the reins leave the bit and where they lie before the withers */
-const BIT: V3 = [0.052, 1.475, -1.335], REINS: V3 = [0.05, 1.575, -0.56];
+const REINS: V3 = [0.05, 1.575, -0.56];
 
 /** A troop horse (withers at about 1.53 m), facing −z, without its rider. Near the eye it is one living form (shared/horseform.ts, as in the
  *  1:1 scenes): each ring of its skin turns with one bone, so the neck nods and a knee folds without a gap. Ears, eyes, nostrils, a mane in
@@ -816,7 +826,7 @@ export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' |
   b.sheet(K.head, B.hhead, P.hide, { mark: (p) => 0.75 * step(1.52, 1.42, p[1]) });
   for (const [s, up, low, hoof, fore] of limbs) {
     const rows = fore ? K.fore : K.hind, L = fore ? H.fore : H.hind, height = (r: number): number => rows[r]!.reduce((y, q) => y + q.p[1], 0) / rows[r]!.length;
-    b.sheet(rows, (r) => { const y = height(r); return y > L.knee + 0.02 ? up : y > L.fetlock + 0.01 ? low : hoof; }, P.hide, { side: s, mark: (p) => step(0.66, 0.42, p[1]) });
+    b.sheet(rows, (r) => { const y = height(r); return y > L.knee + 0.02 ? up : y > L.fetlock + 0.01 ? low : hoof; }, P.hide, { side: s, mark: (p) => step(0.66, 0.42, p[1]), buried: (p) => field(BODY, ...p) < -0.02 });
     const [x, z] = HOOFS[fore ? 0 : 1], from = b.bone.length;
     b.lathe([[0.0, 0.058, 0.064, z - 0.012], [0.08, 0.047, 0.052, z + 0.006], [0.092, 0.036, 0.04, z + 0.014]], s * x, hoof, P.boots, hero ? 8 : 6);
     b.marked(from, LEATHER);
@@ -828,13 +838,13 @@ export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' |
     const rows = hero ? 4 : 3, n = hero ? 5 : 3;
     b.sheet(Array.from({ length: rows }, (_, r) => { const t = r / (rows - 1), w = 0.034 * Math.sqrt(Math.max(0, 1 - t)) * (0.75 + 0.9 * t * (1 - t)) + 0.0015; return Array.from({ length: n }, (_q, i) => { const a = -2.2 + (4.4 * i) / (n - 1), c = Math.sin(a), k = Math.cos(a); return mirrored([0.045 + 0.018 * t + c * w, 1.865 + 0.135 * t, -1.035 - 0.012 * t + 0.02 * t * t + k * w * 0.9], [c, 0.1, k]); }); }), B.hhead, P.hide, { closed: false, side: s, mark: 0.3 });
     const from = b.bone.length;
-    b.ell([s * 0.079, 1.758, -1.172], [0.015, 0.017, 0.021], B.hhead, P.boots, hero ? 6 : 5, 3);                            // the eyes
-    if (hero) b.ell([s * 0.043, 1.44, -1.436], [0.01, 0.019, 0.011], B.hhead, P.boots, 5, 2);                              // the nostrils
+    b.ell([s * EYE[0], EYE[1], EYE[2]], [0.015, 0.017, 0.021], B.hhead, P.boots, hero ? 7 : 5, hero ? 4 : 3);                            // the eyes
+    if (hero) b.ell([s * 0.043, 1.44, -1.436], [0.01, 0.019, 0.011], B.hhead, P.boots, 6, 2);                              // the nostrils
     b.marked(from, LEATHER);
   }
   { const from = b.bone.length; b.cap([0, 1.9, -1.05], [0.008, 1.78, -1.19], 0.03, 0.012, B.hhead, P.boots, 5, 1, [1, 0.5]); b.marked(from, HAIR); }   // the forelock
   /* the bridle: headpiece, noseband, cheek straps, the bit's rings, the reins to the withers (the rider's hand takes them on: rider) */
-  const around = hero ? 10 : 8;
+  const around = hero ? 12 : 8;
   b.sheet(strapped(loop(HEAD, FACE, 0.12, around, 0.2), 0.022), B.hhead, P.belts, { mark: LEATHER });
   b.sheet(strapped(loop(HEAD, FACE, 0.66, around, 0.2), 0.024), B.hhead, P.belts, { mark: LEATHER });
   for (const s of [-1, 1] as const) {
@@ -855,7 +865,13 @@ export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' |
     b.ell([0, 1.545, 0.02], [0.17, 0.1, 0.27], B.body, P.boots, hero ? 10 : 7, 4);
     b.ell([0, 1.62, -0.2], [0.085, 0.075, 0.05], B.body, P.boots, 7, 4);
     b.ell([0, 1.64, 0.25], [0.13, 0.075, 0.05], B.body, P.boots, 7, 4);
-    for (const s of [-1, 1]) b.cap([0, 1.635, -0.29], [s * 0.21, 1.47, -0.32], 0.058, 0.05, B.body, P.cloth, hero ? 7 : 6, 1);
+    { /* the cloak, rolled and strapped over the pommel: it bends over the withers and hangs down both sides, one roll from end to end */
+      const seg = hero ? 7 : 5, turns = hero ? [-1.2, -1.17, -1, -0.5, 0, 0.5, 1, 1.17, 1.2] : [-1.2, -1.12, -0.6, 0, 0.6, 1.12, 1.2], at = (t: number): V3 => [0.215 * t * (1 - 0.1 * t * t), 1.648 - 0.19 * Math.abs(t) ** 2.1, -0.3 - 0.03 * Math.abs(t)];
+      b.sheet(turns.map((t, k) => {
+        const c = at(t), a = at(t - 0.05), d = at(t + 0.05), l = Math.hypot(d[0] - a[0], d[1] - a[1]), x = (d[0] - a[0]) / l, y = (d[1] - a[1]) / l, end = k === 0 ? -1 : k === turns.length - 1 ? 1 : 0, r = end ? 0 : Math.abs(t) > 1.1 ? 0.036 : 0.056;
+        return Array.from({ length: seg }, (_, i) => { const q = (i / seg) * Math.PI * 2, n: P3 = end ? [x * end, y * end, 0] : [-y * Math.cos(q), x * Math.cos(q), Math.sin(q)]; return mirrored([c[0] - y * Math.cos(q) * r, c[1] + x * Math.cos(q) * r, c[2] + Math.sin(q) * r], n); });
+      }), B.body, P.cloth);
+    }
     girth(-0.24, 0.036, P.belts, LEATHER);
     const breast = (w: number): Spot[] => Array.from({ length: hero ? 11 : 7 }, (_, i) => { const u = i / (hero ? 10 : 6) * 2 - 1, a = u * 1.5, y = 1.22 + 0.12 * u * u + w, d = reach(WHOLE, [0, y, -0.45], Math.sin(a), 0, -Math.cos(a), 0.6) + 0.028, q: P3 = [Math.sin(a) * d, y, -0.45 - Math.cos(a) * d]; return mirrored(q, slope(WHOLE, ...q)); });
     b.sheet([breast(0.014), breast(-0.014)], B.body, P.belts, { closed: false, mark: LEATHER });

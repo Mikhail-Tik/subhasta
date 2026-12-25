@@ -2,8 +2,10 @@
    triangle or draw call for the folds. */
 import { describe, expect, it } from 'vitest';
 import uniforms from '../src/data/eras/1812/uniforms.generated.json';
-import { B, cutKey, cutOf, infantryman, officer, P, PLAIN } from '../src/field3d/geometry';
-import { CROSS, COAT, lapped, napGlsl, napMain, ROWS, strapOf } from '../src/field3d/shared/nap';
+import { B, Builder, cutKey, cutOf, HAIR, horseAndRider, horseBody, infantryman, officer, P, PLAIN } from '../src/field3d/geometry';
+import { field, reach, along } from '../src/field3d/shared/form';
+import { BIT, BODY, CREST, EYE, SPINE } from '../src/field3d/shared/horseform';
+import { CROSS, COAT, CUIRASS, lapped, napGlsl, napMain, ROWS, strapOf } from '../src/field3d/shared/nap';
 import type { UniformPlate } from '../src/types/chronoglobe';
 
 const plates = uniforms as unknown as UniformPlate[], plate = (id: string): UniformPlate => plates.find((p) => p.id === id)!;
@@ -84,6 +86,44 @@ describe('what the fragment draws', () => {
       for (const [all, a, b] of src.matchAll(/(?:smoothstep|npDown)\((-?[\d.]+), (-?[\d.]+),/g)) expect(Number(a), all).toBeLessThan(Number(b));   // (else undefined)
       expect([...src].filter((c) => c === '(')).toHaveLength([...src].filter((c) => c === ')').length);
       expect([...src].filter((c) => c === '{')).toHaveLength([...src].filter((c) => c === '}').length);
+    }
+  });
+});
+
+/* BOARD L-64: the horse of the field from a few steps — its skin lies on its own form, and what the fragment paints is where the figure has it */
+describe('the horse close by', () => {
+  const built = (d: 'hero' | 'near'): Builder => { const b = new Builder(); horseBody(b, d); return b; };
+  const spots = (b: Builder, pick: (i: number) => boolean): [number, number, number][] => b.part.flatMap((_, i) => (pick(i) ? [[b.pos[i * 3]!, b.pos[i * 3 + 1]!, b.pos[i * 3 + 2]!] as [number, number, number]] : []));
+  it('a ray from inside the form stops on its skin and neither short of it nor beyond', () => {
+    for (let t = 0; t <= 1; t += 0.05) for (let a = 0; a < 6.28; a += 0.3) {
+      const { p, y, z } = along(SPINE, t), dx = Math.sin(a), up = Math.cos(a), d = reach(BODY, p, dx, up * -z, up * y, 0.6);
+      if (d < 0.6) expect(Math.abs(field(BODY, p[0] + dx * d, p[1] + up * -z * d, p[2] + up * y * d)), `${t.toFixed(2)} ${a.toFixed(1)}`).toBeLessThan(0.002);
+    }
+  });
+  it('the eyes, the rings of the bit and the edges of the cuirass are where they are painted', () => {
+    for (const d of ['hero', 'near'] as const) {
+      const b = built(d), eyes = spots(b, (i) => b.part[i] === P.boots && b.bone[i] === B.hhead).filter((q) => Math.hypot(Math.abs(q[0]) - EYE[0], q[1] - EYE[1], q[2] - EYE[2]) < 0.03);
+      for (const s of [-1, 1]) expect(eyes.filter((q) => q[0] * s > 0).length, d).toBeGreaterThan(10);
+    }
+    const b = built('hero'), ring = spots(b, (i) => b.part[i] === P.steel && b.bone[i] === B.hhead); expect(ring.length).toBeGreaterThan(20);
+    for (const q of ring) expect(Math.hypot(q[1] - BIT[1], q[2] - BIT[2])).toBeLessThan(0.0245);
+    /* the rider's trunk is shaded as a man's on foot: 0.76 m lower */
+    const y = at(horseAndRider('hero', 'helmet', { cuirass: true }), (part) => part === P.armour).map((q) => q[1] - 0.76);
+    expect(Math.min(...y)).toBeCloseTo(CUIRASS[0], 2); expect(Math.max(...y)).toBeCloseTo(CUIRASS[1], 2);
+  });
+  it('the mane stands on the crest and is seen from both sides', () => {
+    for (const d of ['hero', 'near'] as const) {
+      const b = built(d), hair = spots(b, (i) => b.bone[i] === B.neck && b.mark[i] === HAIR);
+      expect(hair.filter((q) => q[0] < -0.01).length, d).toBeGreaterThan(9); expect(hair.filter((q) => q[0] > 0.05).length, d).toBeGreaterThan(9);
+      for (const q of hair) expect(field(BODY, ...q), `${d} ${q.map((v) => v.toFixed(2)).join(' ')}`).toBeGreaterThan(0);
+    }
+    expect(CREST.length).toBeGreaterThan(3);
+  });
+  it('lays no triangle without size', () => {
+    for (const d of ['hero', 'near'] as const) {
+      const g = horseAndRider(d, 'helmet'), pos = g.getAttribute('position'), idx = g.index!; let flat = 0;
+      for (let i = 0; i < idx.count; i += 3) { const [a, b, c] = [0, 1, 2].map((k) => { const j = idx.getX(i + k); return `${pos.getX(j).toFixed(5)} ${pos.getY(j).toFixed(5)} ${pos.getZ(j).toFixed(5)}`; }); if (a === b || b === c || a === c) flat++; }
+      expect(flat, d).toBe(0);
     }
   });
 });

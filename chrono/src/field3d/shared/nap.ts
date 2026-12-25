@@ -4,6 +4,7 @@
    alone: no triangle and no draw call more. The same thought as the cloth of the 1:1 scenes (room/cloth.ts), on the figure of the field, whose
    joints stand elsewhere. Lengths are metres on a man of 1.70 m. */
 import type { UniformPlate } from '../../types/chronoglobe';
+import { BIT, EYE } from './horseform';
 import { onHead } from './manform';
 
 /** what the vertices of a coat say of it (the figures' `mark`): crossed by two belts; and buttoned over in two rows besides; the latter without belts; a strap of cloth on the shoulder */
@@ -29,8 +30,11 @@ export function strapOf(p: UniformPlate | null | undefined): string | null {
 const f = (x: number): string => (Number.isInteger(x) ? x.toFixed(1) : String(x));
 const eye = onHead(5.5, 19.5, -0.0012).p;
 
+/** The lower and the upper edge of a cuirass on the figure at rest (geometry.ts rider, less what a rider sits higher). */
+export const CUIRASS = [1.0, 1.38] as const;
+
 /** The fragment's functions. `B` and `P` are the numbers of the bones and the parts (geometry.ts), handed in so that this file needs none of it. */
-export const napGlsl = (B: Record<'root' | 'torso' | 'head' | 'thighL' | 'shinR' | 'upperArmL' | 'foreArmR' | 'tails' | 'musket' | 'barrel' | 'wheel', number>, P: Record<'coat' | 'collar' | 'cuffs' | 'lapels' | 'trousers' | 'headgear' | 'skin' | 'belts' | 'boots' | 'pack' | 'wood' | 'cloth' | 'hide' | 'epaulettes' | 'sash' | 'cords', number>): string => /* glsl */ `
+export const napGlsl = (B: Record<'root' | 'torso' | 'head' | 'thighL' | 'shinR' | 'upperArmL' | 'foreArmR' | 'tails' | 'musket' | 'barrel' | 'wheel' | 'body' | 'neck' | 'legFL' | 'legHRlow' | 'tail' | 'hhead', number>, P: Record<'armour' | 'coat' | 'collar' | 'cuffs' | 'lapels' | 'trousers' | 'headgear' | 'skin' | 'belts' | 'boots' | 'pack' | 'wood' | 'cloth' | 'hide' | 'epaulettes' | 'sash' | 'cords', number>): string => /* glsl */ `
 /* the point at rest, and its bone (−1: nothing of a man) with ten times ten the coat's mark */
 varying vec4 vNap;
 float npHash(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
@@ -68,8 +72,31 @@ float npLines(vec3 q, float old) {
   float under = npBell(q.y, ${f(eye[1] - 0.0115)} + 6. * (x - ${f(eye[0])}) * (x - ${f(eye[0])}), .0013) * npDown(.009, .016, abs(x - ${f(eye[0])})) * (.25 + .6 * old);
   return front * max(max(cheek, mouth), under);
 }
+#ifdef NAP_HORSE
+bool npHorse(int b) { return b >= ${B.body} && b <= ${B.tail} || b >= ${B.hhead - 4}; }
+/* a horse: the short coat lies back and down; the ribs, the cords of the neck and of the legs show under it; mane and tail fall in strands */
+float npBeast(vec3 q, int b, int k, float g, float fine) {
+  /* (told by the place on the horse and not by the bone: a triangle over a joint runs through every number between its two bones) */
+  if (k == ${P.hide}) {
+    float ribs = q.y > .9 ? npBell(q.y, 1.13, .13) * smoothstep(-.3, -.18, q.z) * npDown(.2, .36, q.z) * smoothstep(.12, .2, abs(q.x)) * sin(q.z * 88. + q.y * 14.) : 0.;
+    float cords = mix(.0016 * npNoise(vec3(q.x * 60., q.y * 7., q.z * 60.) + g), .0042 * npNoise(q * vec3(9., 11., 13.) + g), smoothstep(.7, .95, q.y));
+    return cords + .0011 * ribs + (b == ${B.hhead} ? .0013 * npNoise(q * 34. + g) : 0.) + .00042 * fine * npNoise(q * vec3(420., 150., 150.));
+  }
+  if (k == ${P.boots} && (b == ${B.tail} || b == ${B.neck})) {
+    vec3 s = b == ${B.tail} ? vec3(170., 7., 170.) : vec3(60., 16., 190.);
+    return .0042 * npNoise(q * s + g) + .0016 * npNoise(q * s * vec3(2.7, 2., 2.7) + g);
+  }
+  /* the cloth under the saddle and the breeches gripping it; leather */
+  if (k == ${P.cloth}) return .0019 * npFold(q.z * 24. + 1.5 * sin(q.y * 9. + g)) + .0004 * fine * npNoise(q * 240.);
+  if (k == ${P.trousers}) return .0021 * npFold(q.y * 40. + q.z * 24. + 1.8 * sin(q.x * 22. + g)) * (.3 + npNoise(q * 12. + g)) + .0003 * fine * npNoise(q * 230.);
+  return .0006 * npNoise(q * 60. + g) + .00015 * fine * npNoise(q * 420.);
+}
+#endif
 float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
   float h = 0., g = fig * 41.;
+#ifdef NAP_HORSE
+  if (npHorse(b) || k == ${P.hide} && b != ${B.head}) return npBeast(q, b, k, g, fine);
+#endif
   if (k == ${P.skin}) {
     if (fine > 0.) h = .00011 * npNoise(q * 330.) * fine;
     if (b == ${B.head}) h += .00008 * fine * npNoise(q * 880.) - .0008 * npLines(q, fract(fig * 7.3));
@@ -108,7 +135,11 @@ float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
   else if (k == ${P.boots}) h = .0014 * (.2 + npBell(q.y, .13, .05)) * npFold(q.y * 105. + 1.2 * sin(q.x * 40. + g) + 1.3 * sin(q.z * 30.)) * step(q.y, .45) + .0003 * npNoise(q * 90. + g);
   else if (k == ${P.pack}) h = .0006 * npNoise(q * vec3(300., 90., 300.) + g) + .0012 * npNoise(q * 24. + g);
   else if (k == ${P.wood}) h = .0003 * npNoise(q * vec3(420., 14., 420.));
-  else if (k == ${P.cords}) h = .0009 * fine * abs(sin((q.x + q.y) * 520.));
+  else if (k == ${P.armour}) {
+    /* the cuirass: a turned edge above and below with its rivets, the ridge down the middle of the breast */
+    float e = min(abs(q.y - ${f(CUIRASS[1])}), abs(q.y - ${f(CUIRASS[0])})), a = atan(q.x, -q.z);
+    h = .0026 * npDown(.004, .009, e) + .0035 * npDown(0., .035, abs(q.x)) * step(q.z, 0.) + .0024 * npDown(.55, 1., length(vec2((fract(a * 5.73) - .5) * .032, e - .0165) / .0042)) + .0004 * npNoise(q * 26. + g);
+  } else if (k == ${P.cords}) h = .0009 * fine * abs(sin((q.x + q.y) * 520.));
   else if (k == ${P.hide}) h = .0011 * npNoise(vec3(q.x * 260., q.y * 40., q.z * 260.) + g);
   return h;
 }
@@ -121,8 +152,8 @@ float npHeight(vec3 q, int b, int k, float mark, float fig, float fine) {
 `;
 
 /** In the fragment's main, after its colour `base` and its normal `n` are known: both are worked over. `brass` comes out as how much of the point is a button. */
-export const napMain = (B: Record<'torso' | 'head' | 'barrel' | 'wheel', number>, P: Record<'skin' | 'belts' | 'boots' | 'trousers' | 'metal' | 'coat' | 'wood', number>): string => /* glsl */ `
-  float brass = 0.;
+export const napMain = (B: Record<'torso' | 'head' | 'barrel' | 'wheel' | 'body' | 'legFL' | 'legHRlow' | 'tail' | 'hhead', number>, P: Record<'skin' | 'belts' | 'boots' | 'trousers' | 'metal' | 'coat' | 'wood' | 'hide' | 'steel' | 'cloth', number>): string => /* glsl */ `
+  float brass = 0., wet = 0.;
   {
     vec3 q = vNap.xyz, qx = dFdx(q), qy = dFdy(q), wx = dFdx(vW), wy = dFdy(vW);
     float far = length(vW - uEye), on = vNap.w < -.5 ? 0. : 1. - smoothstep(${f(NAP * 0.6)}, ${f(NAP)}, far);
@@ -138,6 +169,34 @@ export const napMain = (B: Record<'torso' | 'head' | 'barrel' | 'wheel', number>
       if (abs(det) > 1e-12) n = normalize(abs(det) * n - sign(det) * (dh.x * r1 + dh.y * r2));
       float mottle = npNoise(q * 34. + fig * 9.) - .5;
 #ifndef NAP_GUN
+#ifdef NAP_HORSE
+      if (npHorse(b) || k == ${P.hide} && b != ${B.head}) {
+        float ax = abs(q.x);
+        if (k == ${P.hide}) {
+          /* the hide is never of one tone; a grey is dappled; the dust of the road to the knee; the white some have on the face and above the hoof */
+          float light = smoothstep(.4, .5, base.r) * smoothstep(.36, .5, base.b);
+          base *= 1. + on * (.2 * mottle + .14 * (npNoise(q * 7. + fig * 9.) - .5));
+          /* the dapples: pale rounds in a darker net, most on the croup and the flanks */
+          base *= 1. - on * .3 * light * smoothstep(.2, .85, 1. - npNoise(q.yzx * 25. + 2.4 * npNoise(q * 15. + fig * 5.) + fig * 3.)) * smoothstep(.55, 1.05, q.y) * (.35 + .65 * smoothstep(-.7, .3, q.z));
+          float own = fract(fig * 13.7);
+          if (b == ${B.hhead} && light < .5) {
+            float s = q.y - 1.72, line = own < .28 ? length(vec2(ax * 1.3, s)) - .026 : own < .45 ? max(ax - .017 - .006 * sin(q.y * 40. + fig * 9.), max(q.y - 1.76, 1.47 - q.y)) : 1.;
+            base = mix(base, vec3(.72, .69, .64), on * npDown(-.003, .004, line + .006 * mottle) * smoothstep(.0, .03, -q.z - 1.19 + (1.74 - q.y) * -.72 + .075));
+          }
+          if (light < .5 && fract(own * 7. + floor(q.z) * .37 + step(0., q.x) * .53) < .3) base = mix(base, vec3(.7, .67, .62), on * npDown(.2, .235, q.y + .02 * mottle));
+          base = mix(base, vec3(.42, .37, .29), on * .3 * npDown(.12, .55, q.y + .15 * mottle));
+          /* the lids: a dark rim about the eye, a fold over it */
+          if (b == ${B.hhead}) { vec2 e = vec2(q.z - (${f(EYE[2])}), q.y - ${f(EYE[1])}); base *= 1. - on * (.62 * npDown(.018, .034, length(e * vec2(.85, 1.1))) + .22 * npBell(length((e - vec2(.004, -.006)) * vec2(.8, 1.)), .039, .004) * step(0., e.y)); }
+        } else if (b == ${B.hhead} && k == ${P.boots} && distance(vec3(ax, q.yz), vec3(${EYE.map((x) => f(x)).join(', ')})) < .03) {
+          /* the eye: brown, with a long pupil lying level, and wet */
+          vec2 e = vec2(q.z - (${f(EYE[2])}), q.y - ${f(EYE[1])});
+          base = mix(base, mix(vec3(.075, .034, .016), vec3(.006), npDown(.7, 1.1, length(e / vec2(.011, .006)))), on); wet = on;
+        } else if (b == ${B.hhead} && k == ${P.steel}) { float r = length(q.zy - vec2(${f(BIT[2])}, ${f(BIT[1])})); if (r < .0135 || r > .0205) discard; }   // the ring of the bit: the cheek is seen through it
+        else if (k == ${P.cloth} && q.z < -.21 && q.y > 1.6 - .85 * ax) base *= 1. - on * .72 * npDown(.006, .0085, min(abs(ax - .075), abs(ax - .165)));   // the straps about the rolled cloak
+        else if (vOwn.w > .5 && vOwn.w < 1.5 && (b == ${B.tail} || k == ${P.boots})) base *= 1. + on * (.55 * (h / .0045 - .5) + .1 * mottle);
+        else if (npCloth(k)) base *= 1. + on * .14 * mottle;
+      } else
+#endif
       if (npCloth(k)) {
         /* the hollow between two folds gives less light back; the dust of the road on what is near the ground */
         base *= 1. + on * (.3 * min(0., h / .0036 - .3) * smoothstep(.0002, .0012, h + .0006) + .12 * mottle);
