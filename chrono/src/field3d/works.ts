@@ -50,7 +50,7 @@ class Mesh {
     this.kind.push(0);
   }
 
-  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 6 brick under limewash (the Kremlin of 1812, A-33),
+  /* kind: -1 flattened sod, 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 6 brick under limewash (the Kremlin of 1812, A-33),
      10 + yaw (radians, always > 6.5) the top of a plank deck. */
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, rgb: [number, number, number], k: number): void {
     const n = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
@@ -142,6 +142,15 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
       const [x, z] = W[n - 1]!, [nx, nz] = VN[n - 1]!;
       sections.push(prof.map(([o, h]) => at(x, z, nx, nz, o, h)));
     }
+    // Допущение: вынутая земля придавила траву вдоль внутренней подошвы.
+    // Lay the outer fringe on the actual survey, sharing the inner edge with the
+    // bank. Its irregular edge is visual only, never a step for the walker.
+    const fringe = sections.map(([base, next]) => {
+      const dx = base!.x - next!.x, dz = base!.z - next!.z;
+      const k = (.51 + .19 * Math.sin(base!.x * 4.6 + base!.z * 2.1)) / Math.max(1e-6, Math.hypot(dx, dz));
+      const x = base!.x + dx * k, z = base!.z + dz * k;
+      return V(x, g.heightAt(x, z) + .035, z);
+    });
     const colours = prof.map((_, q) => tint(q));
     const count = sections.length;
     const normals = sections.map((row, i) => {
@@ -156,6 +165,7 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
     });
     for (let i = 0; i < (closed ? count : count - 1); i++) {
       const j = (i + 1) % count, a = sections[i]!, b = sections[j]!, u = normals[i]!, v = normals[j]!;
+      m.quad(fringe[i]!, fringe[j]!, b[0]!, a[0]!, EARTH, -1);
       for (let q = 0; q < prof.length - 1; q++) {
         floor?.quad(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!);
         const c = colours[q]!;
@@ -756,13 +766,51 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         float d = length(vW - uEye), near_ = 1.0 - smoothstep(30.0, 400.0, d);
         if (vK < 0.5) {
           c *= 0.85 + 0.3 * n2(vW.xz * 0.7) * near_ + 0.1 * n2(vW.xz * 0.08);
-          /* Clods and crumbs, fixed to the face. Fade each scale before it becomes subpixel. */
-          if (d < 85.0) {
-            vec2 p = vW.xz + vec2(0.11, -0.13) * vW.y;
-            float clod = n2(p * 4.6 + n2(p * 2.1)) - 0.5;
-            float grain = n2(p * 23.0) - 0.5;
-            c *= 1.0 + 0.47 * clod * (1.0 - smoothstep(30.0, 85.0, d))
-                     + 0.42 * grain * (1.0 - smoothstep(8.0, 24.0, d));
+          // Допущение: комья, осыпь, отпечатки лопаты и примятая трава.
+          // World-space cells hold a fractured lump or a scoop. Change the
+          // normal as well as the albedo so the cut faces follow the sun.
+          if (d < 85.) {
+            vec2 p = mat2(.8,.6,-.6,.8) * vW.xz;
+            float up = vW.y - groundUnder(vW.xz);
+            float foot = 1. - smoothstep(.05,.72,up);
+            float grain = n2(p * 23.) - .5;
+            float lump = n2(p * 4.6 + n2(p * 2.1)) - .5;
+            float clay = n2(p * 1.63);
+            float fine = 1. - smoothstep(.011,.05,length(fwidth(p)));
+            float relief = 1. - smoothstep(30.,85.,d);
+            // Erode the boundaries at three scales. No regularly spaced
+            // centres: some of the turned soil lies in broad unbroken slabs.
+            float bed = n2(p*2.7 + .61*lump);
+            float rough = n2(p*10.4 + bed*1.8);
+            float fracture = .55*lump + .37*(rough-.5) + .24*grain;
+            float broken = smoothstep(.27,.65,clay + .38*foot);
+            float stone = smoothstep(-.07,.19,fracture) * broken;
+            float rim = smoothstep(-.19,-.08,fracture) * (1.-smoothstep(-.08,.01,fracture));
+            vec2 cut = p * vec2(2.5,1.68) + vec2(clay*.53,.32*lump);
+            float tool = h1(floor(cut)+13.);
+            vec2 blade = fract(cut) - .5;
+            blade.x += (.5-tool)*blade.y*.83;
+            float edge = max(abs(blade.x)*1.24, abs(blade.y) + .9*blade.x*blade.x);
+            float scoop = smoothstep(.63,.94,tool) * (1.-smoothstep(.23,.39,edge)) * (1.-foot);
+            // Take the slope of the height field in metres, so a cut catches
+            // sunlight differently on opposite faces of the earthwork.
+            float h = .034*bed + .023*lump + .012*rough + .004*grain
+                    + .018*stone - .032*scoop;
+            vec3 dx = dFdx(vW), dy = dFdy(vW);
+            vec3 rx = cross(dy,n), ry = cross(n,dx);
+            float area = dot(dx,rx);
+            vec3 grad = (rx*dFdx(h) + ry*dFdy(h))*sign(area)/max(1e-8,abs(area));
+            n = normalize(n - clamp(grad,vec3(-.52),vec3(.52))*(.58*relief));
+            c *= 1. + relief * (.34*lump + .23*(bed-.5) + .15*stone - .16*rim*broken
+                    + scoop*(.04 - .96*blade.y)) + .25 * grain * fine;
+            // Crumbs between the larger clods, and streaks of bent straw
+            // pressed into the foot. Fade subpixel stems before they shimmer.
+            float crumbs = smoothstep(.16,.35,grain+.23*lump);
+            c *= 1. + fine * (.23 + .31*foot) * (crumbs-.24);
+            float stalk = n2(vec2(p.x*46.,p.y*5.) + clay*3.);
+            float sod = vK < -.5 ? .74 : .58 * (1.-smoothstep(.03,.19,up));
+            c = mix(c, vec3(.43,.415,.195) * (.91+.55*clay+1.05*fine*(stalk-.5)),
+                    sod * smoothstep(.18,.64,clay + .25*stalk - .29*stone) * relief);
           }
         }
         else if (vK < 1.5) c *= 1.0 - 0.28 * near_ * smoothstep(0.35, 0.5, abs(fract(vW.y / 0.24) - 0.5));  /* log courses */

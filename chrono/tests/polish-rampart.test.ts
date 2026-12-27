@@ -45,3 +45,19 @@ it('a shell pit and a long furrow have separate rims, with no restart at a mesh 
   expect([0, 5, 6, 11, 12, 17].map(i => u.getX(i))).toEqual([2, 3, 4, 4.5, 4.5, 5]);
   expect([...road.getAttribute('aWear').array].every(x => x === -1)).toBe(true);
 });
+
+it('the pressed fringe meets the inner foot on a sloping survey', () => {
+  const g = {heightAt: (x: number, z: number) => .11 * x + .06 * z};
+  const geo = buildWorks(g, [work], []), p = geo.getAttribute('position'), kind = geo.getAttribute('aKind');
+  const toe = new Set<string>(), grass = new Set<string>();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), up = p.getY(i) - g.heightAt(x, z);
+    if (kind.getX(i) < 0) {
+      expect(up).toBeGreaterThan(.029);
+      expect(up).toBeLessThan(.036);
+      grass.add([x,z].join(','));
+    } else if (Math.abs(z + 3.4) < 1e-4) toe.add([x,z].join(','));
+  }
+  expect(toe.size).toBeGreaterThan(10);
+  for (const point of toe) expect(grass.has(point)).toBe(true);
+});
