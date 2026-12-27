@@ -3,10 +3,13 @@ import { Carving, HIDE, MANE, METAL } from './carving';
 import { surfaceHeight } from './land';
 import { dice } from './air';
 import { Kit } from '../room/props';
-import { skeleton, surface, type Wardrobe } from './skins';
+import { dress, skeleton, type Fabric, type Wardrobe } from './skins';
 
 // Details share the rest axes of the head and move with its bone.
 export type Hat = 'cap' | 'bare' | 'shako';
+const hairAndHat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .86, side: T.DoubleSide });
+const trim = new T.MeshStandardMaterial({ vertexColors: true, metalness: .26, roughness: .63 });
+
 function portrait(seed: number, hat: Hat, near: boolean) {
   const k = new Carving(), rand = dice(718 + seed);
   const dark = [0x33231b, 0x402f23, 0x4b443e, 0x251c18][seed % 4];
@@ -72,7 +75,7 @@ function portrait(seed: number, hat: Hat, near: boolean) {
     }
   }
   const g = k.finish(); g.computeVertexNormals();
-  return new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .86, side: T.DoubleSide }));
+  return new T.Mesh(g, hairAndHat);
 }
 
 export function shako() {
@@ -89,15 +92,13 @@ export function shako() {
 export function person(assets: Wardrobe, id: number, hat: Hat, coat: number, trousers: number) {
   const near = id < 3 || id === 8, officer = id === 8, face = officer ? 'light' : ['aksel', 'light', 'beard'][id % 3];
   const man = assets.person(near), rig = skeleton(man), { attach } = rig;
-  const colours: Record<string, [number, string, number, number]> = {
+  const colours: Record<string, Fabric> = {
     Face: [0xffeaea, face, 1, .78], Hands: officer ? [0x945e36, 'hide', 14, .28] : [0xf1dacc, face, 1, .93],
     Coat: [coat, 'wool', 3.5, .85], Facing: [officer ? 0x262822 : 0x9d2920, 'wool', 3, .6],
     Breeches: [trousers, 'wool', 3, 1.14], Boots: [0x382a22, 'hide', 2.4, .87],
   };
   man.traverse(o => {
     if (!(o instanceof T.SkinnedMesh)) return;
-    const [c, t, f, d] = colours[o.name];
-    o.material = surface(assets.maps, c, t, .26 + id * .159, f, d);
     // A fixed envelope includes all gestures. Avoid a skinning pass on the
     // CPU every time the camera moves between the standing marks.
     o.boundingSphere = new T.Sphere(new T.Vector3(0, .92, .07), 1.17);
@@ -112,6 +113,7 @@ export function person(assets: Wardrobe, id: number, hat: Hat, coat: number, tro
       o.geometry.computeVertexNormals();
     }
   });
+  dress(man, colours, assets.maps, .26 + id * .159);
   attach('skull', portrait(id, hat, near));
   const seams = new Carving();
   for (const s of [-1, 1]) {
@@ -130,7 +132,7 @@ export function person(assets: Wardrobe, id: number, hat: Hat, coat: number, tro
     }
     seams.line([[0, 1.468, .097], [s * .036, 1.476, .091], [s * .067, 1.479, .072], [s * .084, 1.48, .032]], .0023, 0x852c23, HIDE, 1, 22);
   }
-  attach('chest', new T.Mesh(seams.finish(), new T.MeshStandardMaterial({ vertexColors: true, metalness: .26, roughness: .63 })));
+  attach('chest', new T.Mesh(seams.finish(), trim));
   return { man, ...rig };
 }
 

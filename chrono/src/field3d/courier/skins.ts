@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import camp from './camp.glb?url&no-inline';
@@ -23,27 +24,78 @@ export async function wardrobe() {
 }
 export type Wardrobe = Awaited<ReturnType<typeof wardrobe>>;
 
-export function surface(maps: Wardrobe['maps'], colour: number, kind: string, seed: number, detail: number, dirt: number) {
+export type Fabric = [colour: number, texture: string, repeat: number, dirt: number];
+const bundles = new WeakMap<T.BufferGeometry, T.BufferGeometry>();
+// All six pieces in an export share one bind space. Submit clothes using
+// the same maps together, but retain the dye and wear of each panel.
+export function dress(man: T.Object3D, colours: Record<string, Fabric>, maps: Wardrobe['maps'], seed: number) {
+  function group(names: string[]) {
+    const parts = names.map(name => man.getObjectByName(name) as T.SkinnedMesh);
+    const first = parts[0], original = first.geometry;
+    let g = bundles.get(original);
+    if (!g) {
+      g = parts.length === 1 ? original.clone() : mergeGeometries(parts.map(o => o.geometry));
+      const panel = new Uint8Array(g.getAttribute('position').count);
+      let offset = 0;
+      parts.forEach(({ geometry }, i) => {
+        const n = geometry.getAttribute('position').count;
+        panel.fill(i, offset, offset + n);
+        offset += n;
+      });
+      g.setAttribute('panel', new T.BufferAttribute(panel, 1));
+      bundles.set(original, g);
+    }
+    first.geometry = g;
+    first.material = surface(maps, names.map(name => colours[name]), seed);
+    for (const part of parts.slice(1)) part.removeFromParent();
+  }
+  group(['Coat', 'Facing', 'Breeches']);
+  group(['Boots']);
+  if (colours.Hands[1] === 'hide') {
+    group(['Face']);
+    group(['Hands']);
+  } else group(['Face', 'Hands']);
+}
+
+function surface(maps: Wardrobe['maps'], fabric: Fabric[], seed: number) {
+  const [, kind, detail] = fabric[0];
+  const dyes: T.Color[] = [], conditions: T.Vector3[] = [];
+  for (let i = 0; i < 3; i++) {
+    const [colour, , repeat, dirt] = fabric[i] ?? fabric[0];
+    dyes.push(new T.Color(colour));
+    conditions.push(new T.Vector3(seed, repeat, dirt));
+  }
   const flesh = !['wool', 'hide'].includes(kind);
   const mat = new T.MeshStandardMaterial({
-    color: colour, vertexColors: !flesh && detail < 9, side: T.DoubleSide, map: maps[kind], roughness: flesh ? .79 : .94,
+    vertexColors: !flesh && detail < 9, side: T.DoubleSide, map: maps[kind], roughness: flesh ? .79 : .94,
     normalMap: maps[flesh ? 'skinN' : kind + '-NR'], roughnessMap: maps[flesh ? 'skinR' : kind + '-NR'],
   });
   mat.normalScale.setScalar(flesh ? .49 : .67);
   mat.customProgramCacheKey = () => flesh ? 'skin' : 'woven';
   mat.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, {
-      wear: { value: new T.Vector3(seed, detail, dirt) },
+      dyes: { value: dyes }, conditions: { value: conditions },
       grit: { value: maps.earth }, nap: { value: maps[kind + '-H'] ?? maps.skinR },
     });
-    shader.vertexShader = 'varying vec3 vRest;\n' + shader.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\nvRest=position;');
+    shader.vertexShader = /* glsl */ `
+      uniform vec3 dyes[3], conditions[3];
+      attribute float panel;
+      flat varying vec3 wear, dye;
+      varying vec3 vRest;
+    ` + shader.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
+      #include <begin_vertex>
+      vRest=position;
+      int chosen=int(panel+.5);
+      dye=dyes[chosen];
+      wear=conditions[chosen];
+    `);
     shader.fragmentShader = /* glsl */ `
-      uniform vec3 wear;
+      flat varying vec3 wear, dye;
       varying vec3 vRest;
       uniform sampler2D grit, nap;
     ` + shader.fragmentShader
         .replace('#include <map_fragment>', /* glsl */ `
+        diffuseColor.rgb *= dye;
         vec2 tc = vMapUv * wear.y;
         if(wear.y>9.)tc=vec2(4.8*vRest.y,(vRest.z+vRest.x*.26)*4.8);
         vec3 base = texture2D(map,tc).rgb;
