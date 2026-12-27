@@ -1,6 +1,9 @@
 import { expect, it } from 'vitest';
 import * as THREE from 'three';
 import { Footing } from '../src/field3d/footing';
+import { Trees } from '../src/field3d/trees';
+import type { Cover } from '../src/field3d/cover';
+import type { Ground } from '../src/field3d/ground';
 import { Post } from '../src/field3d/post';
 import { buildWorks, prepareWorks, type Work } from '../src/field3d/works';
 
@@ -52,4 +55,40 @@ it('warms each post pass in its colour space and restores the shared renderer be
   await ready;
   expect(passes.size).toBe(4);
   post.dispose(); screen.dispose();
+});
+
+it('reuses only overlapping woodland, preserving every tree and its order after moving and rewinding', () => {
+  const cols = 86, rows = 74, wood = new Float32Array(cols * rows);
+  for (let i = 0; i < wood.length; i++) wood[i] = i % 11 ? .85 : 0;
+  const empty = new Float32Array(wood.length);
+  const cover = { wood, shrub: empty, yard: empty, meadow: empty } as unknown as Cover;
+  let checks = 0;
+  const terrain = { cols, rows, x0: -850, z0: -730, dx: 20, dz: 20,
+    waterAt(x: number, z: number) { checks++; return x + z > 400 ? 1 : 0; } } as unknown as Ground;
+  const moving = new Trees(terrain, cover, {}, 320);
+  const compare = (x: number, z: number) => {
+    const eye = new THREE.Vector3(x, 2, z);
+    const fresh = new Trees(terrain, cover, {}, moving.radius);
+    checks = 0; moving.update(eye);
+    const work = checks;
+    checks = 0; fresh.update(eye);
+    expect(moving.count).toBe(fresh.count);
+    expect(moving.list.subarray(0, moving.count * 4)).toEqual(fresh.list.subarray(0, fresh.count * 4));
+    fresh.dispose();
+    return { work, full: checks };
+  };
+  compare(0, 0);
+  expect(moving.count).toBeGreaterThan(4096); // also exercises replacing a small instance attribute
+  const step = compare(140, 0);
+  expect(step.work).toBeGreaterThan(0);
+  expect(step.work).toBeLessThan(step.full / 2);
+  compare(280, -140);
+  compare(980, 140); // partly off the map
+  compare(2400, -2400);
+  compare(0, 0);
+  wood.fill(0);
+  moving.setRadius(moving.radius); // re-list after a town adds its gardens
+  compare(0, 0);
+  expect(moving.count).toBe(0);
+  moving.dispose();
 });

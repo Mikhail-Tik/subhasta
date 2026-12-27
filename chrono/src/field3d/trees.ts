@@ -201,6 +201,9 @@ export class Trees {
   private readonly geometry = new THREE.InstancedBufferGeometry();
   private attr: THREE.InstancedBufferAttribute;
   private readonly at = new THREE.Vector2(1e9, 1e9);
+  // Offsets in the current instance attribute, including the cells that yielded
+  // no trees. Only the last window is retained, regardless of the trip length.
+  private cells?: { i0: number; j0: number; i1: number; j1: number; spans: Int32Array };
   readonly uniforms: Record<string, THREE.IUniform>;
   count = 0;
   /** the trees listed now, four numbers each — x, z, height, kind + its own number — and how many times they were listed */
@@ -221,7 +224,7 @@ export class Trees {
   }
 
   /** Sets how far from the eye trees stand as trees (the land raises the canopy beyond); lists them again. */
-  setRadius(r: number): void { this.radius = r; this.uniforms.uTreeR!.value = r; this.at.set(1e9, 1e9); }
+  setRadius(r: number): void { this.radius = r; this.uniforms.uTreeR!.value = r; this.at.set(1e9, 1e9); this.cells = undefined; }
 
   /** Lists the trees round the eye again when it crosses into another square of 140 m: the list is the square's, so the same
    *  place of the eye always stands among the same trees, however the camera came there (a film rewound shows the same frame). */
@@ -234,10 +237,27 @@ export class Trees {
     const out: number[] = [];
     const i0 = Math.max(1, Math.floor((at.x - R - g.x0) / g.dx)), i1 = Math.min(g.cols - 2, Math.ceil((at.x + R - g.x0) / g.dx));
     const j0 = Math.max(1, Math.floor((at.z - R - g.z0) / g.dz)), j1 = Math.min(g.rows - 2, Math.ceil((at.z + R - g.z0) / g.dz));
+    const old = this.cells, list = this.list;
+    const width = Math.max(0, i1 - i0 + 1);
+    const spans = new Int32Array(2 * width * Math.max(0, j1 - j0 + 1));
     const cell = g.dx * g.dz;
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const k = j * g.cols + i, cx = g.x0 + i * g.dx, cz = g.z0 + j * g.dz;
       if (Math.hypot(cx - at.x, cz - at.z) > R) continue;
+      // Reuse the intersection of the two discs in exactly the original
+      // row and cell order. Zero means outside the disc, hence start + 1.
+      const slot = 2 * ((j - j0) * width + i - i0);
+      spans[slot] = out.length + 1;
+      if (old && i >= old.i0 && i <= old.i1 && j >= old.j0 && j <= old.j1) {
+        const prev = 2 * ((j - old.j0) * (old.i1 - old.i0 + 1) + i - old.i0);
+        const start = old.spans[prev]! - 1;
+        if (start >= 0) {
+          const length = old.spans[prev + 1]!;
+          for (let p = start; p < start + length; p += 4) out.push(list[p]!, list[p + 1]!, list[p + 2]!, list[p + 3]!);
+          spans[slot + 1] = length;
+          continue;
+        }
+      }
       const w = c.wood[k]!, sh = c.shrub[k]! * (1 - w), y = c.yard[k]!, m = c.meadow[k]! * (1 - w);
       /* trees in a wood about 6.5 m apart; bushes on the slopes; a few trees by the yards and the brooks */
       const nWood = w > 0.3 ? Math.round(Math.min(1, (w - 0.3) / 0.5) * (cell / 42)) : 0;
@@ -268,7 +288,9 @@ export class Trees {
         if (g.waterAt(x, z) > 0.4 || (g.brooks && g.brooks.near(x, z) < 0.8) || (g.lanes && g.lanes.near(x, z) < 1.2)) continue;   /* a town's river (field3d/river.ts), a field's brook (field3d/brook.ts), a road */
         out.push(x, z, height, kind + 0.01 + hash(k * 3.3, t) * 0.98);
       }
+      spans[slot + 1] = out.length - (spans[slot]! - 1);
     }
+    this.cells = { i0, j0, i1, j1, spans };
     const n = out.length / 4;
     if (this.attr.array.length < out.length) {
       // Retire the old GPU buffer and instance limit before replacing the attribute.
