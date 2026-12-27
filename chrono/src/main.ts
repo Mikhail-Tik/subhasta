@@ -1153,7 +1153,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     /* no more than about 60 frames a second, whatever the panel: a 120 or 144 Hz laptop draws every second refresh (twice the
        frames would only heat the GPU and halve what each frame can spend); 60, 75 and 90 Hz draw every one. The time skipped
        goes into the next frame's step (`last` is not moved), and every engine borrows this loop: globe, field, town, pilot, scene */
-    if (!drawNow(now, drawnAt)) return;
+    // Let the teacher's title and controls paint before resizing the projector.
+    if (lessons?.playing?.openingTeacher || !drawNow(now, drawnAt)) return;
     drawnAt = now;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
