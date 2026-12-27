@@ -124,6 +124,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
     for (let i = 0; i < (closed ? count : count - 1); i++) {
       const j = (i + 1) % count, a = sections[i]!, b = sections[j]!, u = normals[i]!, v = normals[j]!;
       for (let q = 0; q < prof.length - 1; q++) {
+        floor?.quad(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!);
         const start = m.nor.length;
         m.quad(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!, tint(q), 0);
         let index = start;
