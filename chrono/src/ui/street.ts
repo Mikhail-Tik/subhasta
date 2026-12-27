@@ -1,3 +1,6 @@
+import { battleClock } from '../core/battle';
+import { formatDualDay, isoToJdn, jdnToIso } from '../core/calendar';
+import type { TacticalBattle } from '../types/chronoglobe';
 import type { Street } from '../data/eras/europe/streets';
 
 /** Native disclosure keeps the evidence accessible with keyboard and touch. */
@@ -39,4 +42,18 @@ export function streetCard(parent: HTMLElement, story: Street, actions: [string,
   card.append(body);
   parent.replaceChildren(card);
   return source;
+}
+
+/** The evening caption belongs to the arrival hour. Elsewhere the same clock
+ * as the plan supplies the day and the most recent recorded phase. */
+export function moscowMoment(field: TacticalBattle, arrival: { date: string; time: string }, minute: number) {
+  const at = battleClock(field), m = Math.floor(minute);
+  const evening = at(arrival.time.slice(0, 2) + ':' + arrival.time.slice(2), arrival.date);
+  if (m >= evening && m < evening + 60) return null;
+  const day = jdnToIso(isoToJdn(field.date.start) + Math.floor(m / 1440));
+  let phase: typeof field.phases[number] | undefined;
+  for (const p of field.phases) if (at(p.time, p.date) <= m) phase = p;
+  if (!phase) return null;
+  const time = [Math.floor(m / 60) % 24, m % 60].map(n => String(n).padStart(2, '0')).join(':');
+  return { when: formatDualDay(day, '') + ' · ' + time, phase };
 }

@@ -1459,6 +1459,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     close: (): void => { guideIn?.close(); },
   };
   const guideOps: Parameters<typeof Europe>[3] = {
+    get minute() { return fieldBar.value; },
     visit: (route, action) => void switchTo(route, undefined, action),
     sound: on => ground?.sound(on),
     walk, film: playBattle,

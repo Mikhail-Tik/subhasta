@@ -6,7 +6,7 @@ import { formatDualDay, isoToJdn } from '../core/calendar';
 import { knownOf } from '../field3d/when';
 import { judgeHost } from '../core/whitelist';
 import { streets } from '../data/eras/europe/streets';
-import { sourceDrawer, streetCard } from './street';
+import { moscowMoment, sourceDrawer, streetCard } from './street';
 import { panels } from './keepout';
 import './styles/europe.css';
 import './styles/street.css';
@@ -46,6 +46,7 @@ function button(parent: HTMLElement, label: string, fn: () => void, key: string)
 }
 
 export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], ops: {
+  readonly minute: number;
   visit: (route: GroundRoute, action?: Screen) => void;
   film: () => void; above: () => void; walk: (view?: NonNullable<GroundRoute['views']>[number]) => void; sound: (on: boolean) => void;
   address: (route?: string) => void;
@@ -235,6 +236,7 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); e.stopImmediatePropagation(); close(); }
   },true);
+  let updateMoment: (() => void) | undefined;
   function showStreet(here: GroundRoute, view?: NonNullable<GroundRoute['views']>[number]) {
     const book = streets[here.id];
     const page = book?.[view?.title ?? 'start'];
@@ -249,6 +251,44 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
     }]);
     links.push(['История', () => void open(here.id, 'read')]);
     const source = streetCard(story, page, links);
+    const field = ix.battles.get(here.id), arrival = here.arrival;
+    if (here.id === 'moscow' && field && arrival) {
+      const body = source.parentElement!, lines = body.querySelectorAll('p');
+      const now = el('div', body), when = el('p', now), title = el('strong', now), text = el('p', now);
+      const past = sourceDrawer(body);
+      past.querySelector('summary')!.textContent = 'Площадь вечером 4 (16) сентября';
+      for (const line of lines) past.append(line);
+      body.querySelector('summary')!.after(now, past);
+      let shown = NaN, previous: typeof field.phases[number] | undefined;
+      const evidence = el('details', now, '', 'eu-source');
+      el('summary', evidence, 'Источник о событиях');
+      updateMoment = () => {
+        const minute = Math.floor(ops.minute);
+        if (shown === minute) return;
+        shown = minute;
+        const current = moscowMoment(field, arrival, minute);
+        now.hidden = !current;
+        if (!current) {
+          for (const line of lines) past.before(line);
+          past.hidden = true;
+          return;
+        }
+        if (past.hidden) {
+          for (const line of lines) past.append(line);
+          past.hidden = false;
+        }
+        when.textContent = current.when;
+        if (previous === current.phase) return;
+        previous = current.phase;
+        past.open = false;
+        title.textContent = current.phase.title;
+        text.textContent = current.phase.text;
+        const p = current.phase.provenance, doc = ix.source(p.sourceId);
+        evidence.querySelector('.eu-cite')?.remove();
+        cite(p.certainty, [doc?.title, p.citationDetail].filter(Boolean).join(' · '), doc?.url, evidence);
+      };
+      updateMoment();
+    }
     cite('U', 'Облик улицы, прохожие и звуки воссозданы художниками. Свет рассчитан по местному солнечному времени.', undefined, source);
     // The archive is a separate chunk, fetched only if the viewer asks for it.
     source.addEventListener('toggle', async () => {
@@ -275,6 +315,7 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
     const here = route(id);
     /* a 1:1 scene of the time machine carries its own titles and its own «Источник +» (field3d/room) */
     bar.hidden = !here || here.engine === 'room';
+    updateMoment = undefined;
     story.replaceChildren();
     modes.hidden = !here || !walking || aligned || !(streets[id] || here.engine === 'paris');
     host.classList.toggle('eu-city', !modes.hidden);
@@ -303,6 +344,7 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
   const sizes = new WeakMap<HTMLElement, [number, number]>();
   const sizeOf = (b: HTMLElement): [number, number] => { let z = sizes.get(b); if (!z && !b.hidden && b.offsetWidth) { z = [b.offsetWidth, b.offsetHeight]; sizes.set(b, z); } return z ?? [Math.max(60, 26 + (b.textContent?.length ?? 6) * 7.2), 28]; };
   function project(world: FieldView['projection'] | undefined, hidden: boolean) {
+    updateMoment?.();
     const hide = hidden || !world || !panel.hidden;
     if (marks.hidden !== hide) marks.hidden = hide;
     if (marks.hidden || !world?.relief) return;
