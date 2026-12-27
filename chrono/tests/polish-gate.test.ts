@@ -40,3 +40,22 @@ it('Smolensk: ten teeth and their gaps on two 12 m survey intervals', () => {
     if (i > 0) expect(xs[i]! - xs[i - 2]!).toBeCloseTo(2.4);
   }
 });
+
+it('only the Smolensk curtain has a V cut across the whole thickness of every merlon', () => {
+  const gate = { name: 'Днепровская', x: 50, z: 0, height: 15, gate: true, shape: 'square' as const };
+  for (const id of ['smolensk-wall', 'kremlin']) {
+    const wall = { id, name: '', pts: [{ x: 0, z: 0 }, { x: 24, z: 0 }], height: 9, thickness: 4 };
+    const geo = buildWorks({ heightAt: () => 0 }, [], [], { walls: [wall], towers: [gate], buildings: [] });
+    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+    const top = (x: number, z: number) => new THREE.Raycaster(
+      new THREE.Vector3(x, 20, z), new THREE.Vector3(0, -1, 0)
+    ).intersectObject(mesh)[0]!.point.y;
+    for (let i = 0; i < 10; i++) for (const z of [1.15, 1.95]) {
+      const x = 1.2 + 2.4*i;
+      expect(top(x-.65, z)).toBeCloseTo(10.6);
+      expect(top(x+.65, z)).toBeCloseTo(10.6);
+      expect(top(x, z)).toBeCloseTo(id === 'smolensk-wall' ? 9.912 : 10.6);
+      expect(top(x+1, z)).toBeCloseTo(9);
+    }
+  }
+});

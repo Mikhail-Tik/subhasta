@@ -300,7 +300,26 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
           const l = O0.clone().lerp(O1, left), r = O0.clone().lerp(O1, right);
           const t0 = inner0.clone().lerp(inner1, left), t1 = inner0.clone().lerp(inner1, right);
           const L = up(l), R = up(r), T0 = up(t0), T1 = up(t1);
-          m.quad(r, l, L, R, BRICK, KW); m.quad(t0, t1, T1, T0, BRICK, KW); m.quad(L, T0, T1, R, BRICK, KW);
+          if (w.id === 'smolensk-wall') {
+            // И. Э. Варыхалова. Смоленская крепость как источник эмоций.
+            // Научный сборник Государственного музея «Смоленская крепость».
+            // Смоленск, Свиток, 2025, с. 161. Допущение — пропорции выреза.
+            const crown = [0, .16, .5, .84, 1];
+            const lip = (a: THREE.Vector3, b: THREE.Vector3, t: number) => {
+              const p = a.clone().lerp(b, t);
+              p.y += tooth * (t === .5 ? .57 : 1);
+              return p;
+            };
+            for (let j = 1; j < crown.length; j++) {
+              const a = crown[j - 1]!, b = crown[j]!;
+              const A = lip(l, r, a), B = lip(l, r, b), C = lip(t0, t1, a), D = lip(t0, t1, b);
+              m.quad(l.clone().lerp(r, b), l.clone().lerp(r, a), A, B, BRICK, KW);
+              m.quad(t0.clone().lerp(t1, a), t0.clone().lerp(t1, b), D, C, BRICK, KW);
+              m.quad(A, C, D, B, BRICK, KW);
+            }
+          } else {
+            m.quad(r, l, L, R, BRICK, KW); m.quad(t0, t1, T1, T0, BRICK, KW); m.quad(L, T0, T1, R, BRICK, KW);
+          }
           m.quad(l, t0, T0, L, BRICK, KW); m.quad(t1, r, R, T1, BRICK, KW);
         }
       }
