@@ -66,6 +66,7 @@ import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
 import { FieldThings, glassLine, glassOf, isMap, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
 import { settle, type Village } from './village';
+import { Footing } from './footing';
 import { buildRoads, buildWorks, castleCut, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
@@ -281,6 +282,7 @@ export class FieldView {
   /** what the works drew (walls, towers, houses): a town's film finds its streets and walls' walks in it */
   private worksGeo: THREE.BufferGeometry | null = null;
   /** the decks of bridges the records take up at an hour (L-74) */
+  private readonly footing = new Footing();
   private readonly decks: { mesh: THREE.Mesh; until: number }[] = [];
   private heroGeo: THREE.BufferGeometry | null = null;
   /** the sun's shadow map of buildings and trees (field3d/sunshadow.ts): the top tier only */
@@ -636,10 +638,10 @@ export class FieldView {
       /* L-74: a crossing the records have as a bridge taken up at an hour (schema 2.9): its deck is a mesh of its own, there till then */
       const hour = battleClock(this.o.battle), taken = this.o.battle.features.filter((f) => f.kind === 'bridge' && f.gone && f.point).map((f) => ({ ...g.toLocal(f.point!.lat, f.point!.lng), until: hour(f.gone!.time, f.gone!.date) }));
       const over = crossings(brooks, roads).map((c) => ({ c, until: taken.find((t) => Math.hypot((c.x + c.to.x) / 2 - t.x, (c.z + c.to.z) / 2 - t.z) < 40)?.until }));
-      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null, over.map(({ c, until }) => (until === undefined ? c : { ...c, logs: 'left' as const }))), wm = worksMaterial(lightShared);
+      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null, over.map(({ c, until }) => (until === undefined ? c : { ...c, logs: 'left' as const })), this.footing), wm = worksMaterial(lightShared);
       for (const { c, until } of over) {
         if (until === undefined) continue;
-        const deck = new THREE.Mesh(buildWorks(g, [], [], null, [{ ...c, logs: 'taken' }]), wm);
+        const deck = new THREE.Mesh(buildWorks(g, [], [], null, [{ ...c, logs: 'taken' }], this.footing, until), wm);
         deck.layers.enable(CASTS);
         this.scene.add(deck); this.owned.push(deck.geometry); this.decks.push({ mesh: deck, until });
       }
@@ -1235,12 +1237,12 @@ export class FieldView {
    *  the camera is; the rig then reads back what the eye did, so that the rest of the view (the way up, the lesson's line of
    *  sight, the address) goes on from it. */
   private stride(dt: number): void {
-    const g = this.ground!, rig = this.rig, was = this.walkerAt;
+    const rig = this.rig, was = this.walkerAt;
     const eye = (this.walker ??= this.makeWalker());
     if (!this.walkerOn || was.wx !== rig.wx || was.wz !== rig.wz || was.wb !== rig.wb || was.wt !== rig.wt || was.eye !== rig.eye || (dt >= SNAP && eye.arriving)) {
       const land = this.walkerLand(rig.eye);
       const b = rig.wb * D2R, t = rig.wt * D2R;
-      const to = this.want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + rig.eye, rig.wz);
+      const to = this.want.set(rig.wx, land.ground(rig.wx, rig.wz) + rig.eye, rig.wz);
       const aim = this.at.set(to.x + Math.sin(b) * Math.cos(t) * 60, to.y + Math.sin(t) * 60, to.z - Math.cos(b) * Math.cos(t) * 60);
       /* the view sets a picture at once by steering ten seconds in one call (the ground's opening, a lesson's first eyes): the
          walker then stands there; otherwise it flies there on its curve from where the camera is */
@@ -1273,7 +1275,7 @@ export class FieldView {
     const g = this.ground!, [w0, n0, e0, s0] = g.bounds, city = this.city;
     return {
       aboveGround: true, eye, ceiling: 400,
-      ground: (x, z) => g.heightAt(x, z),
+      ground: (x, z) => this.footing.height(x, z, g.heightAt(x, z), this.sec / 60),
       hold: (x, z, _height, reach, solid = true) => {
         let hx = Math.min(e0, Math.max(w0, x)), hz = Math.min(s0, Math.max(n0, z));
         if (solid && reach === 'walk' && city) { const q = city.collide(hx, hz, 0.45); hx = q.x; hz = q.z; }

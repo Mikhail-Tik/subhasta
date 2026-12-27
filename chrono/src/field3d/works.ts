@@ -17,6 +17,7 @@ import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { isLandmark } from './landmarks';
 import { dnieperGate, portal } from './capitals/smolensk';
+import type { Footing } from './footing';
 import { deckOf } from './crossing';
 import type { Ground } from './ground';
 import type { Building, Masonry } from './plan1812';
@@ -48,7 +49,7 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], plan: Masonry | null = null, crossings: { x: number; z: number; to: { x: number; z: number }; w: number; logs?: Building['logs'] }[] = []): THREE.BufferGeometry {
+export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], plan: Masonry | null = null, crossings: { x: number; z: number; to: { x: number; z: number }; w: number; logs?: Building['logs'] }[] = [], floor?: Footing, until = Infinity): THREE.BufferGeometry {
   /* the log bridges of the plan's roads (field3d/brook.ts) stand among its buildings */
   const masonry: Masonry | null = crossings.length ? { ...(plan ?? { walls: [], towers: [], buildings: [] }), buildings: [...(plan?.buildings ?? []), ...crossings.map((c) => ({ kind: 'bridge' as const, name: '', yaw: 0, l: 0, h: 0, logs: 'whole' as const, ...c }))] } : plan;
   const m = new Mesh();
@@ -380,6 +381,10 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         const low = Math.min(g.heightAt(e0.x + dxx / 2, e0.z + dzz / 2), top - 6) - 2;
         const stone = b.h > 0, thick = len < 45 ? 0.4 : 1.6, deck = b.logs !== 'left', rest = b.logs !== 'taken';
         if (deck) boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - thick, top, stone ? WHITE : PLANK, stone ? 3 : 1);
+        if (deck && floor) {
+          const corner = (e: typeof e0, side: number) => V(e.x - uz * side * b.w / 2, top, e.z + ux * side * b.w / 2);
+          floor.quad(corner(e0, -1), corner(e0, 1), corner(e1, 1), corner(e1, -1), until);
+        }
         if (b.logs) {
           /* L-74: rows of four piles under a beam, a row to every five metres or so (a scheme). Their heads end in the deck, each at a
              height of its own: they show when the deck is taken up, and the beams go with it */
@@ -402,6 +407,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
           const Q = (d: number, side: number, y: number): THREE.Vector3 => V(e.x + ux * s * d - uz * side * hw, y, e.z + uz * s * d + ux * side * hw);
           const foot = (side: number): number => g.heightAt(e.x + ux * s * run - uz * side * hw, e.z + uz * s * run + ux * side * hw) - 0.1;
           const a = Q(0, -1, top), c = Q(0, 1, top), p = Q(run, -1, foot(-1)), q = Q(run, 1, foot(1)), a1 = Q(0, -1, low), c1 = Q(0, 1, low);
+          floor?.quad(a, c, q, p);
           m.quad(a, c, q, p, PLANK, 1); m.quad(p, q, c, a, PLANK, 1);
           if (b.logs) { m.quad(a, a1, c1, c, rgb, 1); m.quad(c, c1, a1, a, rgb, 1); }       // the wall of the bank under the deck's end
           for (const [u, v, w] of [[a, p, a1], [c, q, c1]] as const) { m.tri(u, v, w, rgb, stone ? 3 : 1); m.tri(w, v, u, rgb, stone ? 3 : 1); }

@@ -1,0 +1,34 @@
+import { expect, it } from 'vitest';
+import { GROUNDS } from '../src/data/eras';
+import { deckOf } from '../src/field3d/crossing';
+import { Footing } from '../src/field3d/footing';
+import { Ground, readGrounds } from '../src/field3d/ground';
+import { readPlan } from '../src/field3d/plan1812';
+import { buildWorks } from '../src/field3d/works';
+import { groundOf, planOf, relief } from './relief';
+
+it('Smolensk: a visitor stands on the Dnieper deck, not in the river below it', async () => {
+  const m = readGrounds(GROUNDS['war-1812']).find(b => b.battleId === 'smolensk')!;
+  const { heights, marks } = await groundOf(m), g = new Ground(m, heights, marks);
+  const plan = readPlan(relief(planOf(m.files.ground)), g)!.masonry!;
+  const floor = new Footing();
+  buildWorks(g, [], [], plan, [], floor);
+  const d = deckOf(g, plan.buildings.find(b => b.kind === 'bridge' && b.to)!);
+  for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+    const x = d.a.x + t * d.len * d.ux, z = d.a.z + t * d.len * d.uz;
+    expect(floor.height(x, z, g.heightAt(x, z), 570)).toBeCloseTo(d.top);
+  }
+  expect(floor.height(21.29, -1040, g.heightAt(21.29, -1040), 570)).toBeCloseTo(d.top);
+});
+
+it('a lifted deck disappears at the recorded minute, while its ramps stay on both banks', () => {
+  const g = { heightAt: () => 0 }, floor = new Footing();
+  const c = { x: 0, z: 0, to: { x: 24, z: 0 }, w: 6 };
+  buildWorks(g, [], [], null, [{ ...c, logs: 'left' }], floor);
+  buildWorks(g, [], [], null, [{ ...c, logs: 'taken' }], floor, 390);
+  expect(floor.height(12, 2.99, 0, 389.9)).toBeCloseTo(0.7);
+  expect(floor.height(12, 3.01, 0, 389.9)).toBe(0);
+  expect(floor.height(12, 0, 0, 390)).toBe(0);
+  for (const x of [-4, 28]) expect(floor.height(x, 0, 0, 400)).toBeCloseTo(0.3);
+  expect(floor.height(-8, 0, 0, 389)).toBe(0);
+});
