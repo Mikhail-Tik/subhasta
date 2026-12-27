@@ -47,3 +47,14 @@ it('the visitor can crest an earthwork across cell boundaries, then descend to t
     }
   }
 });
+
+it('planks turn with a skew deck and both ramps, keeping the log rails and piers', () => {
+  const g = { heightAt: () => 0 };
+  const yaw = Math.atan2(24, -18);
+  const mesh = buildWorks(g, [], [], null, [{ x: 0, z: 0, to: { x: -18, z: 24 }, w: 6 }]);
+  const kinds = Array.from(mesh.getAttribute('aKind').array);
+  const planks = kinds.filter(k => k > 6.5);
+  expect(planks).toHaveLength(3 * 12);
+  expect(kinds).toContain(1);
+  for (const k of planks) expect(k - 10).toBeCloseTo(yaw);
+});

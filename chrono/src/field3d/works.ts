@@ -41,7 +41,8 @@ const BLUE: [number, number, number] = [0.5, 0.65, 0.79], TILE: [number, number,
 
 class Mesh {
   readonly pos: number[] = []; readonly nor: number[] = []; readonly col: number[] = []; readonly kind: number[] = [];
-  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 6 brick under limewash (the Kremlin of 1812, A-33) */
+  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 6 brick under limewash (the Kremlin of 1812, A-33),
+     10 + yaw (radians, always > 6.5) the top of a plank deck. */
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, rgb: [number, number, number], k: number): void {
     const n = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
     for (const p of [a, b, c]) { this.pos.push(p.x, p.y, p.z); this.nor.push(n.x, n.y, n.z); this.col.push(...rgb); this.kind.push(k); }
@@ -273,12 +274,12 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       lathe(cx, cz, y, [[r * 0.78, 0], [r * 0.78, drum]], 10, WHITE, 3);
       lathe(cx, cz, y + drum, [[r * 0.8, 0], [r * 1.08, r * 0.45], [r * 0.95, r * 0.95], [r * 0.5, r * 1.45], [r * 0.12, r * 1.95], [0, r * 2.5]], 10, rgb, 4);
     };
-    const boxOn = (x: number, z: number, yaw: number, a0: number, a1: number, b0: number, b1: number, y0: number, h0: number, h1: number, rgb: [number, number, number], k: number, roof: [number, number, number] | null = null): void => {
+    const boxOn = (x: number, z: number, yaw: number, a0: number, a1: number, b0: number, b1: number, y0: number, h0: number, h1: number, rgb: [number, number, number], k: number, roof: [number, number, number] | null = null, lid = k): void => {
       const c = Math.cos(yaw), sn = Math.sin(yaw);
       const P = (a: number, b: number, hh: number): THREE.Vector3 => V(x + c * a - sn * b, y0 + hh, z + sn * a + c * b);
       const q = [P(a0, b0, h0), P(a1, b0, h0), P(a1, b1, h0), P(a0, b1, h0)], Q = [P(a0, b0, h1), P(a1, b0, h1), P(a1, b1, h1), P(a0, b1, h1)];
       for (let i = 0; i < 4; i++) { m.quad(q[i]!, q[(i + 1) % 4]!, Q[(i + 1) % 4]!, Q[i]!, rgb, k); m.quad(q[(i + 1) % 4]!, q[i]!, Q[i]!, Q[(i + 1) % 4]!, rgb, k); }
-      if (!roof) { m.quad(Q[0]!, Q[1]!, Q[2]!, Q[3]!, rgb, k); m.quad(Q[3]!, Q[2]!, Q[1]!, Q[0]!, rgb, k); return; }
+      if (!roof) { m.quad(Q[0]!, Q[1]!, Q[2]!, Q[3]!, rgb, lid); m.quad(Q[3]!, Q[2]!, Q[1]!, Q[0]!, rgb, lid); return; }
       const wd = Math.min(a1 - a0, b1 - b0), along = a1 - a0 >= b1 - b0, rise = wd * 0.3;
       const r0 = along ? P(a0 + wd / 2, (b0 + b1) / 2, h1 + rise) : P((a0 + a1) / 2, b0 + wd / 2, h1 + rise), r1 = along ? P(a1 - wd / 2, (b0 + b1) / 2, h1 + rise) : P((a0 + a1) / 2, b1 - wd / 2, h1 + rise);
       const two = (a: THREE.Vector3, b: THREE.Vector3, c2: THREE.Vector3, d?: THREE.Vector3): void => { if (d) { m.quad(a, b, c2, d, roof, 4); m.quad(d, c2, b, a, roof, 4); } else { m.tri(a, b, c2, roof, 4); m.tri(c2, b, a, roof, 4); } };
@@ -412,7 +413,8 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         const { a: e0, b: e1, ux, uz, len, top } = deckOf(g, b), dxx = e1.x - e0.x, dzz = e1.z - e0.z, yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
         const low = Math.min(g.heightAt(e0.x + dxx / 2, e0.z + dzz / 2), top - 6) - 2;
         const stone = b.h > 0, thick = len < 45 ? 0.4 : 1.6, deck = b.logs !== 'left', rest = b.logs !== 'taken';
-        if (deck) boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - thick, top, stone ? WHITE : PLANK, stone ? 3 : 1);
+        const boards = 10 + yaw;
+        if (deck) boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - thick, top, stone ? WHITE : PLANK, stone ? 3 : 1, null, stone ? 3 : boards);
         if (deck && floor) {
           const corner = (e: typeof e0, side: number) => V(e.x - uz * side * b.w / 2, top, e.z + ux * side * b.w / 2);
           floor.quad(corner(e0, -1), corner(e0, 1), corner(e1, 1), corner(e1, -1), until);
@@ -440,7 +442,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
           const foot = (side: number): number => g.heightAt(e.x + ux * s * run - uz * side * hw, e.z + uz * s * run + ux * side * hw) - 0.1;
           const a = Q(0, -1, top), c = Q(0, 1, top), p = Q(run, -1, foot(-1)), q = Q(run, 1, foot(1)), a1 = Q(0, -1, low), c1 = Q(0, 1, low);
           floor?.quad(a, c, q, p);
-          m.quad(a, c, q, p, PLANK, 1); m.quad(p, q, c, a, PLANK, 1);
+          m.quad(a, c, q, p, PLANK, stone ? 1 : boards); m.quad(p, q, c, a, PLANK, stone ? 1 : boards);
           if (b.logs) { m.quad(a, a1, c1, c, rgb, 1); m.quad(c, c1, a1, a, rgb, 1); }       // the wall of the bank under the deck's end
           for (const [u, v, w] of [[a, p, a1], [c, q, c1]] as const) { m.tri(u, v, w, rgb, stone ? 3 : 1); m.tri(w, v, u, rgb, stone ? 3 : 1); }
         }
@@ -731,6 +733,18 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         else if (vK < 2.5) c *= 0.82 + 0.3 * n2(vec2(vW.x + vW.z, vW.y * 6.0) * 3.0) * near_;                /* thatch */
         else if (vK > 3.5 && vK < 4.5) c *= 0.9 + 0.35 * pow(max(dot(n, normalize(uSun + normalize(uEye - vW))), 0.0), 12.0);     /* metal and glaze catch the sun */
         else if (vK > 2.5 && vK < 3.5) c *= 0.93 + 0.1 * n2(vW.xz * 0.2 + vW.y * 0.3);                                         /* limewash */
+        else if (vK > 6.5) {
+          /* Допущение: ширина досок, оттенки и рисунок волокон. The joints
+             run across the bridge. Fade the subpixel ones towards the far bank. */
+          vec2 axis = vec2(cos(vK - 10.0), sin(vK - 10.0));
+          float along = dot(vW.xz, axis), across = dot(vW.xz, vec2(-axis.y, axis.x));
+          float row = along / 0.29, board = floor(row), px = max(0.001, fwidth(row));
+          float edge = abs(fract(row) - 0.5);
+          float seam = smoothstep(0.478 - px, 0.495 + px, edge);
+          float grain = n2(vec2(across * 1.8, row * 12.0 + 1.2 * sin(across * 1.6)));
+          float timber = 0.17 * (h1(vec2(board, 2.0)) - 0.5) + 0.18 * (grain - 0.5) * (1.0 - smoothstep(0.03, 0.14, px));
+          c *= 1.0 + (timber - 0.49 * seam) * (1.0 - smoothstep(0.12, 0.62, px));
+        }
         else if (vK > 5.5) {                                                       /* A-33: brick under a limewash thirty years old */
           vec3 brick = c * (0.8 + 0.25 * n2(vec2(vW.x + vW.z, vW.y) * 0.35)) * (1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5)));
           vec3 lime = vec3(0.86, 0.84, 0.78) * (0.92 + 0.08 * n2(vec2(vW.x - vW.z, vW.y) * 0.8));
@@ -747,7 +761,7 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
           c *= 1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5));
           c = mix(c, vec3(0.62, 0.6, 0.54), 0.35 * smoothstep(0.55, 0.8, n2(vW.xz * 0.05 + vW.y * 0.11)));     /* lime wash left in patches */
         }
-        c = weathered(c, n, vW, vK, d);
+        c = weathered(c, n, vW, vK > 6.5 ? 1.0 : vK, d);
         float lit = 1.0;
         if (uShadeOn > 0.5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / s).r; }
         vec3 col = matt(c, n, vW, lit);
