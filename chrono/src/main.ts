@@ -182,7 +182,17 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     stage.setInset(s?.side ? s.w : 0, s && !s.side ? Math.max(strip, s.h) : 0, top);
     shell.stale(); dirty = true;
   };
-  const remeasure = (): void => { requestAnimationFrame(measure); };
+  // A tab change can ask through the dock, the strip and refresh in one
+  // turn. Read the finished layout just once, after all three have written.
+  let measureQueued = false;
+  const remeasure = (): void => {
+    if (measureQueued) return;
+    measureQueued = true;
+    requestAnimationFrame(() => {
+      measureQueued = false;
+      measure();
+    });
+  };
   dock.onLayout = remeasure;
 
   /* where the eye is, in the strip: each step back is a button; a battle with measured ground offers its two views as a switch */
@@ -290,6 +300,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /** a thing of a ground asked for by its find (toThing, below): its card opens when that ground is up */
   let thingWant: string | null = null;
   let groundAsk = 0, fieldEngine: typeof import('./field3d/atlasView') | null = null;
+  // A cancelled load no longer owns the plan as soon as groundAsk changes.
+  let loadingPlan: number | null = null;
   const openGround = (film = false): void => {
     const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
     /* no ground to open (or it is open): a haze closed for it thins over what is there */
@@ -303,10 +315,17 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
        screen, with one line, until it is in */
     if (!fieldEngine || !ix.has(...GROUND_SHELVES)) {
       const want = ++groundAsk;
+      loadingPlan = want;
       shell.wait('Поднимается земля 1:1…');
       Promise.all([ix.need(...GROUND_SHELVES), import('./field3d/atlasView').then((m) => { fieldEngine = m; })])
-        .then(() => { if (want === groundAsk && stage.battle === b) { shell.wait(null); openGround(film); } },
-          (e: unknown) => { console.error(e); if (want === groundAsk) { cloudOff(260); shell.wait('Земля не загрузилась: проверьте соединение'); } });
+        .then(() => {
+          if (loadingPlan === want) loadingPlan = null;
+          if (want === groundAsk && stage.battle === b) { shell.wait(null); openGround(film); }
+        }, (e: unknown) => {
+          if (loadingPlan === want) loadingPlan = null;
+          console.error(e);
+          if (want === groundAsk) { cloudOff(260); shell.wait('Земля не загрузилась: проверьте соединение'); }
+        });
       return;
     }
     dock.close();
@@ -1183,7 +1202,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       return;
     }
     /* a switch waits for its ground with the globe at rest, unless the globe is diving into the place */
-    if (pending && !diving) return;
+    // Keep the last visible plan while its 1:1 engine and shelves load too.
+    if (!diving && (pending || loadingPlan === groundAsk)) return;
     if (!stage.ready) { if (!globe) void ensureGlobe(); return; }
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
     if (wantPlay && !clock.busy) { wantPlay = false; clock.play(); dirty = true; }
