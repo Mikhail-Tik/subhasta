@@ -3431,10 +3431,1366 @@
      "https://ww1.nam.ac.uk/theme/eastern-front/"
     ]
    ]
+  },
+  {
+   "id": "civil-war-1918-1922",
+   "n": {
+    "en": "The Civil War, 1918–1922",
+    "ru": "Гражданская война, 1918–1922"
+   },
+   "years": [
+    1918,
+    1922
+   ],
+   "grades": [
+    10
+   ],
+   "lede": {
+    "en": "After October 1917 Russia breaks apart in a war of Reds against Whites, with peasant armies, national movements and foreign troops between them. The Reds win from the centre. Kolchak falls in Siberia, Denikin turns back at Oryol, Wrangel sails from Crimea, and a million or more Russians become émigrés.",
+    "ru": "После Октября 1917 года Россия раскалывается в войне красных и белых; между ними — крестьянские армии, национальные движения и иностранные войска. Красные побеждают из центра. Колчак гибнет в Сибири, Деникин поворачивает от Орла, Врангель уходит из Крыма, а миллион и больше русских становятся эмигрантами."
+   },
+   "steps": [
+    {
+     "y": 1918,
+     "date": "1918-05-14",
+     "ll": [
+      55.16,
+      61.4
+     ],
+     "z": 4,
+     "h": {
+      "en": "The Legion rises",
+      "ru": "Восстание легиона"
+     },
+     "t": {
+      "en": "On 14 May 1918, at Chelyabinsk, a quarrel on the railway turned into a revolt of the Czechoslovak Legion: former prisoners of war travelling east to Vladivostok. The Legion, about 40,000 men, took the towns of the Trans-Siberian line one after another, Samara among them in June. Full-scale civil war began between May and June 1918.",
+      "ru": "14 мая 1918 года в Челябинске стычка на железной дороге переросла в восстание Чехословацкого корпуса — бывших военнопленных, ехавших на восток, во Владивосток. Корпус, около 40 000 человек, одну за другой занял станции и города Транссиба, в июне и Самару. Полномасштабная гражданская война началась в мае — июне 1918 года."
+     },
+     "wiki": {
+      "en": "Revolt of the Czechoslovak Legion"
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): Revolt of the Czechoslovak Legion",
+       "https://en.wikipedia.org/wiki/Revolt_of_the_Czechoslovak_Legion"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Russian Civil War",
+       "https://www.wikiwand.com/en/Russian_Civil_War"
+      ]
+     ]
+    },
+    {
+     "y": 1918,
+     "ll": [
+      68.97,
+      33.08
+     ],
+     "z": 3,
+     "h": {
+      "en": "Foreign troops",
+      "ru": "Иностранные войска"
+     },
+     "t": {
+      "en": "In 1918 Allied troops landed at Murmansk, Archangel, Vladivostok and Baku. Thirteen foreign states intervened against the Red Army, and Japan, Britain, France and the United States sent soldiers. Three Central Powers intervened as well.",
+      "ru": "В 1918 году войска союзников высадились в Мурманске, Архангельске, Владивостоке и Баку. Против Красной армии вмешались тринадцать иностранных государств; Япония, Великобритания, Франция и США прислали солдат. Вмешались и три державы Четверного союза."
+     },
+     "wiki": {
+      "en": "Allied intervention in the Russian Civil War"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "World History Encyclopedia: Russian Civil War",
+       "https://www.worldhistory.org/Russian_Civil_War/"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Russian Civil War",
+       "https://www.wikiwand.com/en/Russian_Civil_War"
+      ]
+     ]
+    },
+    {
+     "y": 1918,
+     "date": "1918-07-17",
+     "ll": [
+      56.844,
+      60.609
+     ],
+     "z": 5,
+     "h": {
+      "en": "The Ipatiev House",
+      "ru": "Дом Ипатьева"
+     },
+     "t": {
+      "en": "On the night of 16–17 July 1918, in the Ipatiev House at Yekaterinburg, Bolsheviks under Yakov Yurovsky shot Nicholas II, Alexandra, their five children and four of their household: eleven people in all.",
+      "ru": "В ночь на 17 июля 1918 года в доме Ипатьева в Екатеринбурге большевики под началом Якова Юровского расстреляли Николая II, Александру Фёдоровну, их пятерых детей и четверых приближённых — всего одиннадцать человек."
+     },
+     "wiki": {
+      "en": "Murder of the Romanov family"
+     },
+     "people": [
+      "nicholas-ii"
+     ],
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): Murder of the Romanov family",
+       "https://en.wikipedia.org/wiki/Murder_of_the_Romanov_family"
+      ]
+     ]
+    },
+    {
+     "y": 1918,
+     "ll": [
+      55.75,
+      37.62
+     ],
+     "z": 4,
+     "h": {
+      "en": "The Red Terror",
+      "ru": "Красный террор"
+     },
+     "t": {
+      "en": "After the attempt on Lenin’s life in August 1918 the Bolsheviks proclaimed the Red Terror. It is dated from 17–30 August 1918 and went on through the war. Estimates of the executed differ widely: from about 100,000 to more than a million.",
+      "ru": "После покушения на Ленина в августе 1918 года большевики объявили красный террор. Его начало относят к 17–30 августа 1918 года; он продолжался всю войну. Оценки числа казнённых сильно расходятся: от примерно 100 000 до более чем миллиона."
+     },
+     "wiki": {
+      "en": "Red Terror"
+     },
+     "people": [
+      "lenin"
+     ],
+     "vf": "U",
+     "src": [
+      [
+       "Wikiwand copy of Wikipedia (en): Russian Civil War",
+       "https://www.wikiwand.com/en/Russian_Civil_War"
+      ],
+      [
+       "World History Encyclopedia: Russian Civil War",
+       "https://www.worldhistory.org/Russian_Civil_War/"
+      ]
+     ]
+    },
+    {
+     "y": 1918,
+     "ll": [
+      59.94,
+      30.31
+     ],
+     "z": 3,
+     "h": {
+      "en": "War communism",
+      "ru": "Военный коммунизм"
+     },
+     "t": {
+      "en": "From the summer of 1918 the Soviet state ran the economy for the war: grain was requisitioned from the peasants, men aged 16 to 50 owed labour, and the working day grew to eleven hours. It kept the Red Army supplied while much of the economy came to a stop.",
+      "ru": "С лета 1918 года советская власть подчинила хозяйство войне: зерно у крестьян изымали по продразвёрстке, мужчины от 16 до 50 лет несли трудовую повинность, рабочий день вырос до одиннадцати часов. Так снабжалась Красная армия, а бо́льшая часть хозяйства замерла."
+     },
+     "wiki": {
+      "en": "War communism"
+     },
+     "pic": {
+      "key": "cw-wrangel-poster",
+      "page": "https://www.loc.gov/item/2018661590/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "year": 1921,
+      "lic": "No known restrictions on publication.",
+      "u": "https://tile.loc.gov/storage-services/master/pnp/cph/3a20000/3a24000/3a24300/3a24341u.tif",
+      "w": 1229,
+      "h": 1536,
+      "title": "[Wrangel's anti-Soviet poster]",
+      "cap": {
+       "en": "“So the workers’ question is solved in Sovdepia”: a White poster against the Soviet state",
+       "ru": "«Так разрешён рабочий вопрос в Совдепии»: белый плакат против советской власти"
+      }
+     },
+     "vf": "S",
+     "src": [
+      [
+       "World History Encyclopedia: Russian Civil War",
+       "https://www.worldhistory.org/Russian_Civil_War/"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Russian Civil War",
+       "https://www.wikiwand.com/en/Russian_Civil_War"
+      ]
+     ]
+    },
+    {
+     "y": 1918,
+     "date": "1918-11-18",
+     "ll": [
+      54.99,
+      73.37
+     ],
+     "z": 4,
+     "h": {
+      "en": "Kolchak in Omsk",
+      "ru": "Колчак в Омске"
+     },
+     "t": {
+      "en": "On 18 November 1918, in Omsk, Admiral Alexander Kolchak overthrew the Directory and became the Supreme Ruler of the White east. His armies advanced towards the Volga in 1919 and were then driven back in a mass retreat eastward.",
+      "ru": "18 ноября 1918 года в Омске адмирал Александр Колчак сверг Директорию и стал Верховным правителем белого Востока. В 1919 году его армии наступали к Волге, а затем покатились назад, на восток."
+     },
+     "wiki": {
+      "en": "Alexander Kolchak"
+     },
+     "pic": {
+      "key": "cw-kolchak-omsk",
+      "page": "https://www.loc.gov/item/2018661570/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "year": 1919,
+      "lic": "No known restrictions on publication.",
+      "u": "https://tile.loc.gov/storage-services/master/pnp/cph/3a20000/3a24000/3a24300/3a24321u.tif",
+      "w": 1536,
+      "h": 1014,
+      "title": "[Omsk, front of Kolchak headquarters; Alexander Kolchak]",
+      "cap": {
+       "en": "Kolchak’s headquarters in Omsk, 1919",
+       "ru": "Ставка Колчака в Омске, 1919"
+      }
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Eastern Front of the Russian Civil War",
+       "https://en.wikipedia.org/wiki/Eastern_Front_of_the_Russian_Civil_War"
+      ],
+      [
+       "World History Encyclopedia: Russian Civil War",
+       "https://www.worldhistory.org/Russian_Civil_War/"
+      ]
+     ]
+    },
+    {
+     "y": 1919,
+     "date": "1919-07-03",
+     "ll": [
+      48.71,
+      44.51
+     ],
+     "z": 4,
+     "h": {
+      "en": "“On Moscow”",
+      "ru": "«На Москву»"
+     },
+     "t": {
+      "en": "Wrangel took Tsaritsyn in late June 1919. On 3 July, at a parade of Wrangel’s troops there, General Anton Denikin announced his next goal: Moscow. His directive No. 08878 sent the Armed Forces of South Russia north.",
+      "ru": "В конце июня 1919 года Врангель взял Царицын. 3 июля на параде его войск там же генерал Антон Деникин объявил следующую цель — Москву. Директива № 08878 двинула Вооружённые силы Юга России на север."
+     },
+     "wiki": {
+      "en": "Advance on Moscow (1919)"
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): Advance on Moscow (1919)",
+       "https://en.wikipedia.org/wiki/Advance_on_Moscow_(1919)"
+      ]
+     ]
+    },
+    {
+     "y": 1919,
+     "date": "1919-10-14",
+     "ll": [
+      52.97,
+      36.06
+     ],
+     "z": 5,
+     "h": {
+      "en": "Oryol, the nearest point",
+      "ru": "Орёл — ближе всего"
+     },
+     "t": {
+      "en": "Kutepov’s men took Kursk on 20 September and entered Oryol on 14 October 1919, only 360 km from Moscow. The Whites never came closer. The Red counter-offensive began on 20 October; Kursk fell back to the Reds on 15 November. In October and November the Red Army also beat Yudenich’s army before Petrograd.",
+      "ru": "Части Кутепова взяли Курск 20 сентября и вошли в Орёл 14 октября 1919 года — всего в 360 км от Москвы. Ближе белые не подходили. 20 октября началось контрнаступление красных; 15 ноября они вернули Курск. В октябре — ноябре Красная армия разбила и армию Юденича под Петроградом."
+     },
+     "wiki": {
+      "en": "Orel–Kursk operation"
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): Advance on Moscow (1919)",
+       "https://en.wikipedia.org/wiki/Advance_on_Moscow_(1919)"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Russian Civil War",
+       "https://www.wikiwand.com/en/Russian_Civil_War"
+      ]
+     ]
+    },
+    {
+     "y": 1920,
+     "date": "1920-02-07",
+     "ll": [
+      52.29,
+      104.28
+     ],
+     "z": 4,
+     "h": {
+      "en": "Irkutsk",
+      "ru": "Иркутск"
+     },
+     "t": {
+      "en": "The Red Army took Omsk on 14 November 1919. Kolchak fled east along the railway, was handed over at Irkutsk early in 1920 and was shot there in February 1920 (on 6–7 February, by the account in the Civil War article).",
+      "ru": "14 ноября 1919 года Красная армия заняла Омск. Колчак уходил на восток по железной дороге; в начале 1920 года его выдали в Иркутске и в феврале 1920 года расстреляли (в ночь на 7 февраля, по статье о Гражданской войне)."
+     },
+     "wiki": {
+      "en": "Alexander Kolchak"
+     },
+     "pic": {
+      "key": "cw-kolchak",
+      "page": "https://www.loc.gov/item/2014708806/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "author": "Bain News Service, publisher",
+      "year": 1919,
+      "lic": "No known restrictions on publication.",
+      "u": "https://tile.loc.gov/storage-services/master/pnp/ggbain/28600/28646u.tif",
+      "w": 1160,
+      "h": 1600,
+      "title": "Adm. Kolchak",
+      "cap": {
+       "en": "Admiral Alexander Kolchak",
+       "ru": "Адмирал Александр Колчак"
+      }
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Revolt of the Czechoslovak Legion",
+       "https://en.wikipedia.org/wiki/Revolt_of_the_Czechoslovak_Legion"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Russian Civil War",
+       "https://www.wikiwand.com/en/Russian_Civil_War"
+      ]
+     ]
+    },
+    {
+     "y": 1920,
+     "date": "1920-11-14",
+     "ll": [
+      44.62,
+      33.53
+     ],
+     "z": 5,
+     "h": {
+      "en": "The ships leave Crimea",
+      "ru": "Корабли уходят из Крыма"
+     },
+     "t": {
+      "en": "From 13 to 16 November 1920 Wrangel’s army left Crimea from Sevastopol, Yevpatoria, Kerch, Feodosia and Yalta. 126 ships and small craft carried 145,693 soldiers and civilians to Constantinople. From December the remaining fleet sailed on to Bizerte in Tunisia. In Crimea the Red Terror followed; estimates of the executed run from 12,000 to 120,000.",
+      "ru": "С 13 по 16 ноября 1920 года армия Врангеля уходила из Крыма — из Севастополя, Евпатории, Керчи, Феодосии и Ялты. 126 кораблей и малых судов увезли в Константинополь 145 693 военных и гражданских. С декабря остаток флота ушёл дальше, в Бизерту в Тунисе. В Крыму начался красный террор; оценки числа казнённых — от 12 000 до 120 000."
+     },
+     "route": [
+      [
+       44.62,
+       33.53
+      ],
+      [
+       41.01,
+       28.98
+      ],
+      [
+       37.27,
+       9.87
+      ]
+     ],
+     "wiki": {
+      "en": "Evacuation of the Crimea"
+     },
+     "pic": {
+      "key": "cw-wrangel",
+      "page": "https://www.loc.gov/item/2018661718/",
+      "inst": {
+       "en": "Library of Congress",
+       "ru": "Библиотека Конгресса США"
+      },
+      "year": 1920,
+      "lic": "No known restrictions on publication.",
+      "u": "https://tile.loc.gov/storage-services/master/pnp/cph/3a20000/3a24000/3a24300/3a24371u.tif",
+      "w": 1121,
+      "h": 1536,
+      "title": "[General Baron Peter Wrangel]",
+      "cap": {
+       "en": "General Baron Pyotr Wrangel",
+       "ru": "Генерал барон Пётр Врангель"
+      }
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): Evacuation of the Crimea",
+       "https://en.wikipedia.org/wiki/Evacuation_of_the_Crimea"
+      ]
+     ]
+    },
+    {
+     "y": 1920,
+     "ll": [
+      41.01,
+      28.98
+     ],
+     "z": 4,
+     "h": {
+      "en": "The emigration",
+      "ru": "Эмиграция"
+     },
+     "t": {
+      "en": "Around one to two million people left Russia during the war and after it. They became the White émigrés, in Constantinople and Belgrade, Berlin, Prague and Paris.",
+      "ru": "За годы войны и после неё Россию покинули, по оценкам, от одного до двух миллионов человек. Так возникла белая эмиграция — в Константинополе и Белграде, Берлине, Праге и Париже."
+     },
+     "wiki": {
+      "en": "White émigré"
+     },
+     "vf": "U",
+     "src": [
+      [
+       "Wikiwand copy of Wikipedia (en): Russian Civil War",
+       "https://www.wikiwand.com/en/Russian_Civil_War"
+      ]
+     ]
+    },
+    {
+     "y": 1921,
+     "date": "1921-03-01",
+     "ll": [
+      59.99,
+      29.77
+     ],
+     "z": 5,
+     "h": {
+      "en": "Kronstadt",
+      "ru": "Кронштадт"
+     },
+     "t": {
+      "en": "On 1 March 1921 the sailors of Kronstadt adopted demands for free speech, equal rations and an end to the Bolshevik monopoly on power: “All power to the Soviets, and not the parties.” The bombardment began on 7 March. Tukhachevsky’s final assault came on 16 March; by 18 March the revolt was crushed. The Tenth Party Congress replaced grain requisitioning with a tax in kind, the start of the New Economic Policy.",
+      "ru": "1 марта 1921 года моряки Кронштадта приняли требования свободы слова, равного пайка и конца монополии большевиков на власть: «Власть Советам, а не партиям». 7 марта начался обстрел. Последний штурм под командованием Тухачевского начался 16 марта; к 18 марта восстание подавили. X съезд партии заменил продразвёрстку продналогом — так начался нэп."
+     },
+     "wiki": {
+      "en": "Kronstadt rebellion"
+     },
+     "people": [
+      "lenin"
+     ],
+     "vf": "V",
+     "src": [
+      [
+       "Seventeen Moments in Soviet History (MSU): Kronstadt Uprising",
+       "https://soviethistory.msu.edu/1921/kronstadt-uprising/"
+      ]
+     ]
+    },
+    {
+     "y": 1921,
+     "ll": [
+      56.95,
+      24.11
+     ],
+     "z": 4,
+     "h": {
+      "en": "The Peace of Riga",
+      "ru": "Рижский мир"
+     },
+     "t": {
+      "en": "The war with Poland ended with an armistice in October 1920 and the Peace of Riga in March 1921. It divided the disputed lands of Belarus and Ukraine between Poland and the Soviet republics.",
+      "ru": "Война с Польшей закончилась перемирием в октябре 1920 года и Рижским миром в марте 1921 года. Спорные земли Белоруссии и Украины были поделены между Польшей и советскими республиками."
+     },
+     "wiki": {
+      "en": "Peace of Riga"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikiwand copy of Wikipedia (en): Russian Civil War",
+       "https://www.wikiwand.com/en/Russian_Civil_War"
+      ],
+      [
+       "World History Encyclopedia: Russian Civil War",
+       "https://www.worldhistory.org/Russian_Civil_War/"
+      ]
+     ]
+    },
+    {
+     "y": 1922,
+     "date": "1922-10-25",
+     "ll": [
+      43.12,
+      131.89
+     ],
+     "z": 4,
+     "h": {
+      "en": "Vladivostok, the last",
+      "ru": "Владивосток — последним"
+     },
+     "t": {
+      "en": "Japanese forces left Vladivostok in October 1922, and the Reds took the city on 25 October. The war ended there. It had cost an estimated 7 to 12 million casualties, most of them civilians.",
+      "ru": "В октябре 1922 года японские войска оставили Владивосток, и 25 октября красные заняли город. На этом война закончилась. Она стоила, по оценкам, от 7 до 12 миллионов жертв, бо́льшая часть которых — мирные жители."
+     },
+     "wiki": {
+      "en": "Russian Civil War",
+      "ru": "Гражданская война в России"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikiwand copy of Wikipedia (en): Russian Civil War",
+       "https://www.wikiwand.com/en/Russian_Civil_War"
+      ],
+      [
+       "World History Encyclopedia: Russian Civil War",
+       "https://www.worldhistory.org/Russian_Civil_War/"
+      ]
+     ]
+    }
+   ],
+   "src": [
+    [
+     "Wikiwand copy of Wikipedia (en): Russian Civil War",
+     "https://www.wikiwand.com/en/Russian_Civil_War"
+    ],
+    [
+     "World History Encyclopedia: Russian Civil War",
+     "https://www.worldhistory.org/Russian_Civil_War/"
+    ],
+    [
+     "Wikipedia (en): Revolt of the Czechoslovak Legion",
+     "https://en.wikipedia.org/wiki/Revolt_of_the_Czechoslovak_Legion"
+    ],
+    [
+     "Wikipedia (en): Eastern Front of the Russian Civil War",
+     "https://en.wikipedia.org/wiki/Eastern_Front_of_the_Russian_Civil_War"
+    ],
+    [
+     "Wikipedia (en): Murder of the Romanov family",
+     "https://en.wikipedia.org/wiki/Murder_of_the_Romanov_family"
+    ],
+    [
+     "Wikipedia (en): Advance on Moscow (1919)",
+     "https://en.wikipedia.org/wiki/Advance_on_Moscow_(1919)"
+    ],
+    [
+     "Wikipedia (en): Evacuation of the Crimea",
+     "https://en.wikipedia.org/wiki/Evacuation_of_the_Crimea"
+    ],
+    [
+     "Seventeen Moments in Soviet History (MSU): Kronstadt Uprising",
+     "https://soviethistory.msu.edu/1921/kronstadt-uprising/"
+    ]
+   ]
+  },
+  {
+   "id": "siege-of-leningrad-1941-1944",
+   "n": {
+    "en": "The Siege of Leningrad, 1941–1944",
+    "ru": "Блокада Ленинграда, 1941–1944"
+   },
+   "years": [
+    1941,
+    1944
+   ],
+   "grades": [
+    10
+   ],
+   "lede": {
+    "en": "For 872 days German and Finnish armies hold Leningrad in a ring. The city starves through the winter of 1941–42 and lives on a road across the ice of Lake Ladoga. A girl’s notebook counts her family’s deaths. About a million civilians die.",
+    "ru": "872 дня немецкие и финские войска держат Ленинград в кольце. Город голодает зимой 1941–1942 годов и живёт дорогой по льду Ладожского озера. Записная книжка девочки считает смерти её семьи. Гибнет около миллиона мирных жителей."
+   },
+   "steps": [
+    {
+     "y": 1941,
+     "date": "1941-09-08",
+     "ll": [
+      59.94,
+      31.03
+     ],
+     "z": 5,
+     "h": {
+      "en": "The ring closes",
+      "ru": "Кольцо замкнулось"
+     },
+     "t": {
+      "en": "On 8 September 1941 German troops took Shlisselburg (Schlüsselburg), where the Neva leaves Lake Ladoga, and cut the city’s last land road. The Finnish army, allied with Germany, closed the ring from the north. About 200,000 Red Army men defended the city.",
+      "ru": "8 сентября 1941 года немецкие войска взяли Шлиссельбург у истока Невы из Ладожского озера и перерезали последнюю сухопутную дорогу в город. Союзная Германии финская армия замкнула кольцо с севера. Город обороняли около 200 000 красноармейцев."
+     },
+     "wiki": {
+      "en": "Siege of Leningrad",
+      "ru": "Блокада Ленинграда"
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikiwand copy of Wikipedia (en): Siege of Leningrad",
+       "https://wikiwand.com/en/Siege_of_Leningrad"
+      ],
+      [
+       "HISTORY.com: Siege of Leningrad begins",
+       "https://www.history.com/this-day-in-history/september-8/siege-of-leningrad-begins"
+      ],
+      [
+       "Wikipedia (en): Road of Life",
+       "https://en.wikipedia.org/wiki/Road_of_Life"
+      ]
+     ]
+    },
+    {
+     "y": 1941,
+     "date": "1941-09-08",
+     "ll": [
+      59.94,
+      30.31
+     ],
+     "z": 4,
+     "h": {
+      "en": "Fire and an order",
+      "ru": "Пожар и приказ"
+     },
+     "t": {
+      "en": "The same day an air raid set fire to warehouses holding a large part of the city’s food. Hitler did not mean to take the city by storm: his directive ordered Leningrad and its whole population obliterated. About 2.5 million people were inside the ring.",
+      "ru": "В тот же день налёт поджёг склады, где хранилась большая часть продовольствия города. Гитлер не собирался брать город штурмом: его директива требовала стереть Ленинград с лица земли вместе с населением. В кольце оказалось около 2,5 миллиона человек."
+     },
+     "vf": "S",
+     "src": [
+      [
+       "HISTORY.com: Siege of Leningrad begins",
+       "https://www.history.com/this-day-in-history/september-8/siege-of-leningrad-begins"
+      ],
+      [
+       "World History Encyclopedia: Siege of Leningrad",
+       "https://www.worldhistory.org/article/2680/siege-of-leningrad/"
+      ]
+     ]
+    },
+    {
+     "y": 1941,
+     "ll": [
+      59.93,
+      30.36
+     ],
+     "z": 5,
+     "h": {
+      "en": "125 grams",
+      "ru": "125 граммов"
+     },
+     "t": {
+      "en": "By November rations had fallen almost to starvation level. The civilian ration was cut to 125 grams of bread a day. In January 1942 about 4,000 people were dying every day of hunger and cold.",
+      "ru": "К ноябрю пайки упали почти до голодной нормы. Иждивенцам выдавали 125 граммов хлеба в день. В январе 1942 года от голода и холода умирали около 4000 человек в день."
+     },
+     "vf": "S",
+     "src": [
+      [
+       "HISTORY.com: Siege of Leningrad begins",
+       "https://www.history.com/this-day-in-history/september-8/siege-of-leningrad-begins"
+      ],
+      [
+       "World History Encyclopedia: Siege of Leningrad",
+       "https://www.worldhistory.org/article/2680/siege-of-leningrad/"
+      ]
+     ]
+    },
+    {
+     "y": 1941,
+     "date": "1941-11-22",
+     "ll": [
+      60.02,
+      31.33
+     ],
+     "z": 5,
+     "h": {
+      "en": "The Road of Life",
+      "ru": "Дорога жизни"
+     },
+     "t": {
+      "en": "On 19 November 1941 the first sleighs crossed the ice of Lake Ladoga; on the night of 22 November a column of 60 trucks under Major V. A. Porchunov reached the western shore. The road ran 27–32 km from Kobona to Vaganovo. That winter it carried 356,000 tonnes, 271,000 of them food, and took out 554,186 civilians between 22 January and 15 April 1942. It reopened on 19 December 1942 for 101 days more.",
+      "ru": "19 ноября 1941 года по льду Ладожского озера прошли первые сани; в ночь на 22 ноября колонна из 60 грузовиков майора В. А. Порчунова вышла на западный берег. Дорога шла 27–32 км от Кобоны до Ваганова. За ту зиму по ней провезли 356 000 тонн грузов, из них 271 000 — продовольствие, а с 22 января по 15 апреля 1942 года вывезли 554 186 жителей. 19 декабря 1942 года её открыли снова — ещё на 101 день."
+     },
+     "route": [
+      [
+       60.01,
+       31.57
+      ],
+      [
+       60.03,
+       31.1
+      ]
+     ],
+     "wiki": {
+      "en": "Road of Life"
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): Road of Life",
+       "https://en.wikipedia.org/wiki/Road_of_Life"
+      ]
+     ]
+    },
+    {
+     "y": 1942,
+     "date": "1942-05-13",
+     "ll": [
+      59.941,
+      30.284
+     ],
+     "z": 6,
+     "h": {
+      "en": "Tanya’s notebook",
+      "ru": "Записная книжка Тани"
+     },
+     "t": {
+      "en": "On Vasilyevsky Island a schoolgirl born in 1930, Tanya Savicheva, kept a small notebook. In it she wrote the day and hour of each death in her family: her sister Zhenya on 28 December 1941, her grandmother, her brother Leka, two uncles, and her mother on 13 May 1942. Then three last pages.",
+      "ru": "На Васильевском острове школьница Таня Савичева, 1930 года рождения, вела маленькую записную книжку. В неё она записывала день и час каждой смерти в семье: сестры Жени 28 декабря 1941 года, бабушки, брата Леки, двух дядей и мамы 13 мая 1942 года. Потом — три последние страницы."
+     },
+     "wiki": {
+      "en": "Tanya Savicheva"
+     },
+     "quote": {
+      "ru": "Савичевы умерли. Умерли все. Осталась одна Таня.",
+      "en": "The Savichevs are dead. Everyone is dead. Only Tanya is left.",
+      "who": {
+       "en": "Tanya Savicheva",
+       "ru": "Таня Савичева"
+      },
+      "when": "1942",
+      "src": [
+       "Wikipedia (en): Tanya Savicheva",
+       "https://en.wikipedia.org/wiki/Tanya_Savicheva"
+      ]
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): Tanya Savicheva",
+       "https://en.wikipedia.org/wiki/Tanya_Savicheva"
+      ]
+     ]
+    },
+    {
+     "y": 1942,
+     "date": "1942-08-09",
+     "ll": [
+      59.936,
+      30.331
+     ],
+     "z": 5,
+     "h": {
+      "en": "The Seventh Symphony",
+      "ru": "Седьмая симфония"
+     },
+     "t": {
+      "en": "On 9 August 1942 Karl Eliasberg conducted Shostakovich’s Seventh Symphony in the besieged city. The score had been flown in over the German lines. The Radio Orchestra had lost many players over the winter; at the first rehearsal only about twenty came, and the musicians often fainted from hunger.",
+      "ru": "9 августа 1942 года Карл Элиасберг продирижировал в осаждённом городе Седьмой симфонией Шостаковича. Партитуру доставили самолётом через линию фронта. Оркестр Радиокомитета за зиму потерял многих музыкантов: на первую репетицию пришли лишь около двадцати, и от голода люди теряли сознание."
+     },
+     "wiki": {
+      "en": "Leningrad première of Shostakovich's Symphony No. 7"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "NPR: Amid hunger and cold, an unforgettable symphony premiere (2014)",
+       "https://www.npr.org/2014/11/02/358124326/amid-hunger-and-cold-an-unforgettable-symphony-premiere"
+      ],
+      [
+       "World History Encyclopedia: Siege of Leningrad",
+       "https://www.worldhistory.org/article/2680/siege-of-leningrad/"
+      ]
+     ]
+    },
+    {
+     "y": 1943,
+     "date": "1943-01-18",
+     "ll": [
+      59.88,
+      31.2
+     ],
+     "z": 5,
+     "h": {
+      "en": "Spark: the breakthrough",
+      "ru": "«Искра»: прорыв"
+     },
+     "t": {
+      "en": "Operation Iskra began on 12 January 1943. On 18 January, at 9:30, the Leningrad and Volkhov fronts met near Workers’ Settlement No. 1, and at 11:45 north of Workers’ Settlement No. 5. A land corridor 8–10 km wide now ran along the lake. A railway, the Road of Victory, was laid through it and opened on 6 February 1943.",
+      "ru": "Операция «Искра» началась 12 января 1943 года. 18 января в 9:30 войска Ленинградского и Волховского фронтов встретились у Рабочего посёлка № 1, а в 11:45 — севернее Рабочего посёлка № 5. Вдоль озера открылся сухопутный коридор шириной 8–10 км. По нему проложили железную дорогу — Дорогу победы; её открыли 6 февраля 1943 года."
+     },
+     "wiki": {
+      "en": "Operation Iskra"
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): Operation Iskra",
+       "https://en.wikipedia.org/wiki/Operation_Iskra"
+      ],
+      [
+       "Wikipedia (en): Road of Life",
+       "https://en.wikipedia.org/wiki/Road_of_Life"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Siege of Leningrad",
+       "https://wikiwand.com/en/Siege_of_Leningrad"
+      ]
+     ]
+    },
+    {
+     "y": 1944,
+     "date": "1944-01-27",
+     "ll": [
+      59.94,
+      30.31
+     ],
+     "z": 4,
+     "h": {
+      "en": "27 January 1944",
+      "ru": "27 января 1944 года"
+     },
+     "t": {
+      "en": "On 27 January 1944 Soviet forces broke the siege line for good, 872 days after the ring had closed. It is often called the 900-day siege.",
+      "ru": "27 января 1944 года советские войска окончательно сняли блокаду — через 872 дня после того, как замкнулось кольцо. Её часто называют девятисотдневной."
+     },
+     "wiki": {
+      "en": "Siege of Leningrad",
+      "ru": "Блокада Ленинграда"
+     },
+     "vf": "V",
+     "src": [
+      [
+       "HISTORY.com: Siege of Leningrad is lifted",
+       "https://www.history.com/this-day-in-history/january-27/siege-of-leningrad-is-lifted"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Siege of Leningrad",
+       "https://wikiwand.com/en/Siege_of_Leningrad"
+      ]
+     ]
+    },
+    {
+     "y": 1944,
+     "ll": [
+      59.94,
+      30.31
+     ],
+     "z": 3,
+     "h": {
+      "en": "The count",
+      "ru": "Счёт потерь"
+     },
+     "t": {
+      "en": "Around one million civilians died, most of them of hunger; the Wikipedia article puts the deaths caused by the siege at about 1.5 million. About 620,000 Soviet soldiers and sailors were killed or captured. In the 21st century some historians have called the siege a genocide, for its intent to destroy the city and starve its people.",
+      "ru": "Около миллиона мирных жителей погибли, бо́льшая часть — от голода; статья Википедии оценивает число погибших от блокады примерно в 1,5 миллиона. Около 620 000 советских военнослужащих погибли или попали в плен. В XXI веке некоторые историки называют блокаду геноцидом — за намерение уничтожить город и уморить голодом его жителей."
+     },
+     "vf": "U",
+     "src": [
+      [
+       "World History Encyclopedia: Siege of Leningrad",
+       "https://www.worldhistory.org/article/2680/siege-of-leningrad/"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Siege of Leningrad",
+       "https://wikiwand.com/en/Siege_of_Leningrad"
+      ],
+      [
+       "HISTORY.com: Siege of Leningrad begins",
+       "https://www.history.com/this-day-in-history/september-8/siege-of-leningrad-begins"
+      ]
+     ]
+    },
+    {
+     "y": 1944,
+     "date": "1944-07-01",
+     "ll": [
+      55.19,
+      44.08
+     ],
+     "z": 5,
+     "h": {
+      "en": "Shatki",
+      "ru": "Шатки"
+     },
+     "t": {
+      "en": "In August 1942 Tanya was taken out with 140 children to the village of Krasny Bor in the Gorky region. She died of intestinal tuberculosis in hospital at Shatki on 1 July 1944, aged 14. Her notebook is kept in the State Museum of the History of St Petersburg.",
+      "ru": "В августе 1942 года Таню вместе со 140 детьми вывезли в село Красный Бор Горьковской области. Она умерла от кишечного туберкулёза в больнице в Шатках 1 июля 1944 года, в 14 лет. Её записная книжка хранится в Государственном музее истории Санкт-Петербурга."
+     },
+     "wiki": {
+      "en": "Tanya Savicheva"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Tanya Savicheva",
+       "https://en.wikipedia.org/wiki/Tanya_Savicheva"
+      ]
+     ]
+    }
+   ],
+   "src": [
+    [
+     "Wikiwand copy of Wikipedia (en): Siege of Leningrad",
+     "https://wikiwand.com/en/Siege_of_Leningrad"
+    ],
+    [
+     "World History Encyclopedia: Siege of Leningrad",
+     "https://www.worldhistory.org/article/2680/siege-of-leningrad/"
+    ],
+    [
+     "Wikipedia (en): Road of Life",
+     "https://en.wikipedia.org/wiki/Road_of_Life"
+    ],
+    [
+     "Wikipedia (en): Tanya Savicheva",
+     "https://en.wikipedia.org/wiki/Tanya_Savicheva"
+    ],
+    [
+     "Wikipedia (en): Operation Iskra",
+     "https://en.wikipedia.org/wiki/Operation_Iskra"
+    ],
+    [
+     "HISTORY.com: Siege of Leningrad begins",
+     "https://www.history.com/this-day-in-history/september-8/siege-of-leningrad-begins"
+    ],
+    [
+     "HISTORY.com: Siege of Leningrad is lifted",
+     "https://www.history.com/this-day-in-history/january-27/siege-of-leningrad-is-lifted"
+    ],
+    [
+     "NPR: Amid hunger and cold, an unforgettable symphony premiere (2014)",
+     "https://www.npr.org/2014/11/02/358124326/amid-hunger-and-cold-an-unforgettable-symphony-premiere"
+    ]
+   ]
+  },
+  {
+   "id": "stalingrad-1942-1943",
+   "n": {
+    "en": "Stalingrad, 1942–1943",
+    "ru": "Сталинградская битва, 1942–1943"
+   },
+   "years": [
+    1942,
+    1943
+   ],
+   "grades": [
+    10
+   ],
+   "lede": {
+    "en": "In the summer of 1942 Germany drives for the Volga. Stalingrad burns, and its defenders hold a strip of the riverbank house by house. In November two Soviet pincers close behind the German Sixth Army; in February it surrenders.",
+    "ru": "Летом 1942 года Германия рвётся к Волге. Сталинград горит, а его защитники держат полосу берега, дом за домом. В ноябре два советских клина смыкаются за спиной 6-й германской армии; в феврале она капитулирует."
+   },
+   "steps": [
+    {
+     "y": 1942,
+     "ll": [
+      49.0,
+      42.5
+     ],
+     "z": 3,
+     "h": {
+      "en": "To the Volga",
+      "ru": "К Волге"
+     },
+     "t": {
+      "en": "In the summer of 1942 the German armies struck south-east across the steppe, towards the Caucasus and the Volga (Case Blue). The thrust on Stalingrad was called Operation Heron.",
+      "ru": "Летом 1942 года германские армии ударили на юго-восток через степь — к Кавказу и Волге (план «Блау»). Наступление на Сталинград называлось операцией «Цапля»."
+     },
+     "wiki": {
+      "en": "Case Blue"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikiwand copy of Wikipedia (en): Battle of Stalingrad",
+       "https://www.wikiwand.com/en/Battle_of_Stalingrad"
+      ],
+      [
+       "World History Encyclopedia: Battle of Stalingrad",
+       "https://www.worldhistory.org/article/2696/battle-of-stalingrad/"
+      ]
+     ]
+    },
+    {
+     "y": 1942,
+     "date": "1942-07-28",
+     "ll": [
+      55.75,
+      37.62
+     ],
+     "z": 4,
+     "h": {
+      "en": "“Not one step back!”",
+      "ru": "«Ни шагу назад!»"
+     },
+     "t": {
+      "en": "On 28 July 1942 Stalin, as People’s Commissar of Defence, issued Order No. 227. Each front was to form penal battalions of up to 800 men, each army penal companies and blocking detachments in the rear to shoot “panic-mongers and cowards”. In the first three months 24,000 men were sent to penal battalions.",
+      "ru": "28 июля 1942 года Сталин как нарком обороны подписал приказ № 227. Каждый фронт формировал штрафные батальоны до 800 человек, каждая армия — штрафные роты и заградительные отряды в тылу, чтобы расстреливать «паникёров и трусов». За первые три месяца в штрафные батальоны направили 24 000 человек."
+     },
+     "people": [
+      "stalin"
+     ],
+     "wiki": {
+      "en": "Order No. 227",
+      "ru": "Приказ № 227"
+     },
+     "quote": {
+      "ru": "Ни шагу назад!",
+      "en": "Not one step back!",
+      "who": {
+       "en": "Order No. 227",
+       "ru": "Приказ № 227"
+      },
+      "when": "1942-07-28",
+      "src": [
+       "Wikipedia (en): Order No. 227",
+       "https://en.wikipedia.org/wiki/Order_No._227"
+      ]
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): Order No. 227",
+       "https://en.wikipedia.org/wiki/Order_No._227"
+      ],
+      [
+       "Seventeen Moments in Soviet History (MSU): Not One Step Back",
+       "https://soviethistory.msu.edu/1943/nazi-tide-stops/no-one-steps-back/"
+      ]
+     ]
+    },
+    {
+     "y": 1942,
+     "date": "1942-08-23",
+     "ll": [
+      48.71,
+      44.51
+     ],
+     "z": 5,
+     "h": {
+      "en": "The city burns",
+      "ru": "Город горит"
+     },
+     "t": {
+      "en": "The battle for the city began on 23 August 1942. From 23 to 26 August some 600 Axis aircraft bombed Stalingrad again and again, without aim. History.com puts the civilians killed in August at over 40,000.",
+      "ru": "Битва за город началась 23 августа 1942 года. С 23 по 26 августа около 600 самолётов противника раз за разом бомбили Сталинград без разбора. По данным History.com, в августе погибли более 40 000 мирных жителей."
+     },
+     "wiki": {
+      "en": "Battle of Stalingrad"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikiwand copy of Wikipedia (en): Battle of Stalingrad",
+       "https://www.wikiwand.com/en/Battle_of_Stalingrad"
+      ],
+      [
+       "World History Encyclopedia: Battle of Stalingrad",
+       "https://www.worldhistory.org/article/2696/battle-of-stalingrad/"
+      ],
+      [
+       "HISTORY.com: Battle of Stalingrad ends",
+       "https://www.history.com/this-day-in-history/february-2/battle-of-stalingrad-ends"
+      ]
+     ]
+    },
+    {
+     "y": 1942,
+     "ll": [
+      48.72,
+      44.53
+     ],
+     "z": 5,
+     "h": {
+      "en": "Chuikov’s 62nd Army",
+      "ru": "62-я армия Чуйкова"
+     },
+     "t": {
+      "en": "The defence of the city was in the hands of the 62nd Army of Major-General Vasily Chuikov, about 54,000 men at the start. He fought in shock groups of 50 to 100 men, close to the enemy, so that German aircraft and guns could not strike without hitting their own.",
+      "ru": "Оборону города держала 62-я армия генерал-майора Василия Чуйкова — вначале около 54 000 человек. Он воевал штурмовыми группами по 50–100 человек, вплотную к противнику, чтобы немецкая авиация и артиллерия не могли бить, не задевая своих."
+     },
+     "wiki": {
+      "en": "Vasily Chuikov"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "World History Encyclopedia: Battle of Stalingrad",
+       "https://www.worldhistory.org/article/2696/battle-of-stalingrad/"
+      ]
+     ]
+    },
+    {
+     "y": 1942,
+     "date": "1942-09-27",
+     "ll": [
+      48.715,
+      44.532
+     ],
+     "z": 6,
+     "h": {
+      "en": "Pavlov’s House",
+      "ru": "Дом Павлова"
+     },
+     "t": {
+      "en": "A four-storey house on 9th January Square was retaken by a party of four under Sergeant Yakov Pavlov. Men of the 42nd Guards Regiment, 13th Guards Rifle Division, under Lieutenant Ivan Afanasiev held it for about 60 days, from late September to 25 November 1942; sources differ on the first day.",
+      "ru": "Четырёхэтажный дом на площади 9 Января отбила группа из четырёх человек под началом сержанта Якова Павлова. Бойцы 42-го гвардейского полка 13-й гвардейской стрелковой дивизии во главе с лейтенантом Иваном Афанасьевым удерживали его около 60 дней — с конца сентября до 25 ноября 1942 года; о первом дне источники расходятся."
+     },
+     "wiki": {
+      "en": "Pavlov's House",
+      "ru": "Дом Павлова"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Pavlov's House",
+       "https://en.wikipedia.org/wiki/Pavlov%27s_House"
+      ]
+     ]
+    },
+    {
+     "y": 1942,
+     "date": "1942-11-23",
+     "ll": [
+      48.69,
+      43.53
+     ],
+     "z": 4,
+     "h": {
+      "en": "Uranus: the pincers",
+      "ru": "«Уран»: клещи"
+     },
+     "t": {
+      "en": "On 19 November 1942 Vatutin’s armies struck the Third Romanian Army north-west of the city; on 20 November Yeryomenko’s 51st Army struck the Fourth Romanian Army to the south. On 23 November the pincers closed near Kalach. The Sixth Army was surrounded: more than 200,000 men (History.com), 250,000 by Paulus’s own count (World History Encyclopedia).",
+      "ru": "19 ноября 1942 года армии Ватутина ударили по 3-й румынской армии северо-западнее города; 20 ноября 51-я армия Ерёменко — по 4-й румынской армии на юге. 23 ноября клещи сомкнулись у Калача. 6-я армия оказалась в кольце: более 200 000 человек (History.com), 250 000 по счёту самого Паулюса (World History Encyclopedia)."
+     },
+     "route": [
+      [
+       49.58,
+       42.73
+      ],
+      [
+       48.69,
+       43.53
+      ],
+      [
+       48.3,
+       44.4
+      ]
+     ],
+     "wiki": {
+      "en": "Operation Uranus"
+     },
+     "vf": "V",
+     "src": [
+      [
+       "World History Encyclopedia: Battle of Stalingrad",
+       "https://www.worldhistory.org/article/2696/battle-of-stalingrad/"
+      ],
+      [
+       "HISTORY.com: Battle of Stalingrad ends",
+       "https://www.history.com/this-day-in-history/february-2/battle-of-stalingrad-ends"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Battle of Stalingrad",
+       "https://www.wikiwand.com/en/Battle_of_Stalingrad"
+      ]
+     ]
+    },
+    {
+     "y": 1942,
+     "date": "1942-12-12",
+     "ll": [
+      48.3,
+      43.8
+     ],
+     "z": 4,
+     "h": {
+      "en": "The relief fails",
+      "ru": "Деблокада не удалась"
+     },
+     "t": {
+      "en": "Manstein organised a relief attack, led in the field by Hoth. It began on 12 December and by 19 December came within 48 km of the pocket. By 28 December Manstein had pulled the force back.",
+      "ru": "Манштейн подготовил деблокирующий удар; в поле им командовал Гот. Наступление началось 12 декабря и к 19 декабря подошло к кольцу на 48 км. К 28 декабря Манштейн отвёл войска."
+     },
+     "wiki": {
+      "en": "Operation Winter Storm"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "World History Encyclopedia: Battle of Stalingrad",
+       "https://www.worldhistory.org/article/2696/battle-of-stalingrad/"
+      ]
+     ]
+    },
+    {
+     "y": 1943,
+     "date": "1943-01-10",
+     "ll": [
+      48.75,
+      44.3
+     ],
+     "z": 4,
+     "h": {
+      "en": "The ring tightens",
+      "ru": "Кольцо сжимается"
+     },
+     "t": {
+      "en": "On 8 January 1943 Soviet envoys offered surrender; Hitler refused. On 10 January Rokossovsky’s troops broke into the pocket after a bombardment. The last airfield in German hands fell on 21 January. A second offer, on 24 January, was refused too.",
+      "ru": "8 января 1943 года советские парламентёры предложили капитуляцию; Гитлер отказал. 10 января войска Рокоссовского после артподготовки прорвались в котёл. 21 января пал последний аэродром в руках немцев. Второе предложение, 24 января, тоже отвергли."
+     },
+     "wiki": {
+      "en": "Operation Ring"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "World History Encyclopedia: Battle of Stalingrad",
+       "https://www.worldhistory.org/article/2696/battle-of-stalingrad/"
+      ],
+      [
+       "HISTORY.com: Battle of Stalingrad ends",
+       "https://www.history.com/this-day-in-history/february-2/battle-of-stalingrad-ends"
+      ]
+     ]
+    },
+    {
+     "y": 1943,
+     "date": "1943-01-31",
+     "ll": [
+      48.708,
+      44.516
+     ],
+     "z": 6,
+     "h": {
+      "en": "The department store",
+      "ru": "Подвал универмага"
+     },
+     "t": {
+      "en": "On 30 January Hitler made Paulus a field marshal. On 31 January Paulus surrendered the southern pocket from the basement of a bombed-out department store in the centre of the city.",
+      "ru": "30 января Гитлер произвёл Паулюса в фельдмаршалы. 31 января Паулюс сдал южную группу войск в подвале разбитого универмага в центре города."
+     },
+     "wiki": {
+      "en": "Friedrich Paulus"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "World History Encyclopedia: Battle of Stalingrad",
+       "https://www.worldhistory.org/article/2696/battle-of-stalingrad/"
+      ],
+      [
+       "HISTORY.com: Battle of Stalingrad ends",
+       "https://www.history.com/this-day-in-history/february-2/battle-of-stalingrad-ends"
+      ]
+     ]
+    },
+    {
+     "y": 1943,
+     "date": "1943-02-02",
+     "ll": [
+      48.78,
+      44.58
+     ],
+     "z": 5,
+     "h": {
+      "en": "2 February 1943",
+      "ru": "2 февраля 1943 года"
+     },
+     "t": {
+      "en": "On 2 February the last pocket, in the north of the city, was overrun, and the battle ended. 91,000 men were taken prisoner, 24 generals among them; only about 5,000 ever came home. The Sixth Army lost around 275,000 men; Italy, Hungary and Romania lost 110,000, 143,000 and 160,000. All sides together suffered an estimated two million casualties.",
+      "ru": "2 февраля была подавлена последняя группа, на севере города, и битва закончилась. В плен попали 91 000 человек, среди них 24 генерала; домой вернулись лишь около 5000. 6-я армия потеряла около 275 000 человек; Италия, Венгрия и Румыния — 110 000, 143 000 и 160 000. Общие потери всех сторон оцениваются примерно в два миллиона человек."
+     },
+     "wiki": {
+      "en": "Battle of Stalingrad"
+     },
+     "vf": "U",
+     "src": [
+      [
+       "World History Encyclopedia: Battle of Stalingrad",
+       "https://www.worldhistory.org/article/2696/battle-of-stalingrad/"
+      ],
+      [
+       "HISTORY.com: Battle of Stalingrad ends",
+       "https://www.history.com/this-day-in-history/february-2/battle-of-stalingrad-ends"
+      ],
+      [
+       "Wikiwand copy of Wikipedia (en): Battle of Stalingrad",
+       "https://www.wikiwand.com/en/Battle_of_Stalingrad"
+      ]
+     ]
+    },
+    {
+     "y": 1967,
+     "date": "1967-10-15",
+     "ll": [
+      48.742,
+      44.537
+     ],
+     "z": 6,
+     "h": {
+      "en": "The Motherland Calls",
+      "ru": "«Родина-мать зовёт!»"
+     },
+     "t": {
+      "en": "Mamayev Kurgan, the hill above the city, saw some of the hardest fighting. On 15 October 1967 the memorial on its summit was unveiled: the figure of the Motherland with a raised sword, 85 metres to the sword’s tip, by the sculptor Yevgeny Vuchetich and the engineer Nikolai Nikitin.",
+      "ru": "Мамаев курган над городом видел одни из самых тяжёлых боёв. 15 октября 1967 года на его вершине открыли памятник — фигуру Родины-матери с поднятым мечом высотой 85 метров до острия меча; скульптор Евгений Вучетич, инженер Николай Никитин."
+     },
+     "wiki": {
+      "en": "The Motherland Calls",
+      "ru": "Родина-мать зовёт!"
+     },
+     "vf": "V",
+     "src": [
+      [
+       "Wikipedia (en): The Motherland Calls",
+       "https://en.wikipedia.org/wiki/The_Motherland_Calls"
+      ]
+     ]
+    }
+   ],
+   "src": [
+    [
+     "Wikiwand copy of Wikipedia (en): Battle of Stalingrad",
+     "https://www.wikiwand.com/en/Battle_of_Stalingrad"
+    ],
+    [
+     "World History Encyclopedia: Battle of Stalingrad",
+     "https://www.worldhistory.org/article/2696/battle-of-stalingrad/"
+    ],
+    [
+     "HISTORY.com: Battle of Stalingrad ends",
+     "https://www.history.com/this-day-in-history/february-2/battle-of-stalingrad-ends"
+    ],
+    [
+     "Wikipedia (en): Order No. 227",
+     "https://en.wikipedia.org/wiki/Order_No._227"
+    ],
+    [
+     "Seventeen Moments in Soviet History (MSU): Not One Step Back",
+     "https://soviethistory.msu.edu/1943/nazi-tide-stops/no-one-steps-back/"
+    ],
+    [
+     "Wikipedia (en): Pavlov's House",
+     "https://en.wikipedia.org/wiki/Pavlov%27s_House"
+    ],
+    [
+     "Wikipedia (en): The Motherland Calls",
+     "https://en.wikipedia.org/wiki/The_Motherland_Calls"
+    ]
+   ]
   }
  ],
  "notes": {
-  "en": "Archive desk, 30 November 2026: three stories from QUEUE.md (Kulikovo; the Time of Troubles; Pugachev). Searches 16 of 40; fetches about 30 of 60. Pages opened: en Wikipedia Battle of Kulikovo, Kulikovo Field, Dmitry Donskoy, Alexander Peresvet, Time of Troubles, False Dmitry I, Boris Godunov, Vasili IV (address Vasily_Shuysky), Battle of Klushino, Uglich, Pugachev’s Rebellion, Yemelyan Pugachev, The Captain’s Daughter; Britannica (Battle of Kulikovo; Pushkin, Return from exile); the Granat encyclopaedia article on the Troubles (Russian Wikisource); Krugosvet; Harvard Imperiia. PICTURES: none. commons.wikimedia.org could not be opened from this session (the category page and every file page refused), so no licence could be read and no pic object was written; steps carry `wiki` titles for the lead picture instead. Wanted when Commons opens: Yvon’s Battle of Kulikovo (1850), Vasnetsov’s Duel of Peresvet and Chelubey (1914), Makovsky’s murder of Feodor Godunov (1862), Perov’s Pugachev’s Judgement (1875), the 1774 Simbirsk portrait. NOT OPENED: the Zadonshchina text (azbyka.ru refused; no quotation from it), Russian Wikisource pages of “The Captain’s Daughter” and Belinsky’s review, culture.ru, the Gutenberg text of the 1877 translation (only its catalogue page), Russian Wikipedia. So Pushkin’s “senseless and merciless” sentence is not quoted; the one Pushkin quotation is as quoted by Krugosvet, English by the compiler. THIN: Pushkin’s journey of 1833 (Kazan, Simbirsk, Orenburg, Berda, Uralsk) and the tsar’s change of the title to “History of the Pugachev Rebellion” were not found on any opened page and are not stated; Zadonshchina and the road of Dmitry’s return; Skopin-Shuysky’s death; the Sejm of 1611; synchrony rows (none written). `wiki.ru` titles are the Russian names given in the English articles’ text, not opened. Dates: `date_os` as the sources give; `date` Gregorian computed (+8 days in the 14th century, +10 in the 17th, +11 in the 18th). Unlabelled days in Russian events are taken as old style and mostly left in the text only; Klushino’s 4 July 1610 is new style (Granat gives 24 June). Sources disagree and the text follows: Dobrynichi 20 January 1605 (Granat); Shuysky deposed 17 July 1610 (two sources; his article says 19 July); Kazan “July 1774” (23 July in the English article, calendar unlabelled); Tsaritsyn 21–24 August (Krugosvet; the English article gives 5 September); Pugachev’s birth about 1742 (Harvard gives 1740); the Deulino truce is left undated (the opened page says 1619, the usual date is 1618). Coordinates are standard points for the named places, not read from a page; approximate (±15 km) for Lopasnya, the points on Kulikovo Field, Red Hill, Monastyrshchino, Zimoveyskaya (the old site), Tatishcheva and Berda; the Dobrynichi step’s route ends at Sevsk; the Horde step stands on the lower Volga. people ids: dmitry-donskoy, feodor-i, boris-godunov, feodor-ii, false-dmitry-i, vasily-iv, seven-boyars, michael-i, catherine-ii, pushkin. Archive desk, 20 December 2026: three stories from QUEUE.md (the Crimean War; the Russo-Japanese War; the Eastern Front 1914–1917). Searches 20 of 40; fetches about 35 of 60. Pages opened: en Wikipedia Crimean War, Siege of Sevastopol (1854–1855), Sevastopol Sketches, Siege of Sevastopol (panorama), Franz Roubaud, Battle of Malakoff, Russo-Japanese War, Siege of Port Arthur, Treaty of Portsmouth, Timeline of the Russo-Japanese War, Battle of the Yellow Sea, Battle of Tsushima, Zinovy Rozhestvensky, Eastern Front (World War I), Battle of Tannenberg, Brusilov offensive, Great Retreat (Russia), Kerensky offensive, Russian invasion of East Prussia (1914); Harvard Imperiia; NAM; Evans (NVCC). PICTURES: none again: every Commons file page refused (url_not_found), so no licence was read. Wanted: Roubaud’s panorama, Fenton’s Valley of the Shadow of Death, Aivazovsky’s Battle of Sinop, 203 Metre Hill and Port Arthur harbour photographs of 1904, Russian prisoners at Tannenberg, Brusilov in 1916. NO QUOTATIONS: Tolstoy’s Russian text was not opened. Long Wikipedia pages were read only in part; S marks steps whose details rest on summaries (Sinop date, Chemulpo, Bloody Sunday, Masurian Lakes, Galicia, Gorlice). Not verified: the day Lemberg fell, Przemyśl’s surrender, the Brest-Litovsk losses in figures, the 1914 dates in old style (left out). Crimea: the 1854–1856 casualty totals conflict between sources and are left out. Pictures, 20 December 2026 (second pass, after the network opened): 22 pictures from the institutions’ own records with tools/harvest_pics.py, none from Wikimedia: 6 from the Art Institute of Chicago (Fenton and Robertson in the Crimea, 1855; Baxter’s print; CC0) and 16 from the Library of Congress (Prokudin-Gorsky’s Tolstoy, Japanese woodblock prints of 1904, Underwood and Keystone stereographs, Bain’s Rennenkampf, Petrograd 1917, a Russian lubok of 1914, Canevari’s poster of 1918; “No known restrictions on publication” or “unaware of any copyright or other restrictions”). Stereographs are shown as one frame, cut from the TIFF master. Each pic keeps the institution’s title and the full-resolution original (u). Held back: Brusilov with officers (LoC: rights not evaluated). Still without a picture of their own: Sinop, Eupatoria, the Alma, the panorama, Port Arthur in 1898, the squadron’s voyage, Tsushima, Tannenberg, the Masurian Lakes, Gorlice, Warsaw 1915, the Stavka, the Kerensky offensive (the article’s lead picture shows there). Third pass (v69, same day): four more from new sources — Meryon’s plan of Sinop (the Met, CC0), the plan of the Alma from Colville’s book (the British Library via Europeana, Public Domain Mark), Port Arthur’s harbour in 1898 (Rijksmuseum, public domain; the photograph cut from the album page) and Jews who fled Warsaw, a German postcard of 1914/15 (Jewish Museum Vienna via Europeana, CC0). 26 of the 38 steps now carry a picture of their own.",
-  "ru": "Архивный стол, 30 ноября 2026 года: три рассказа из очереди (Куликовская битва, Смутное время, восстание Пугачёва). Иллюстраций нет: Викисклад из этой сессии не открывался, лицензии прочитать не удалось, поэтому шаги используют заглавные иллюстрации статей Википедии. Не открылись: текст «Задонщины», страницы «Капитанской дочки» в Викитеке, русская Википедия. Не найдено на открытых страницах и потому не утверждается: поездка Пушкина 1833 года и перемена заглавия «Истории Пугачёва». Даты: date_os — как в источниках, date — пересчёт на григорианский календарь. Координаты — стандартные точки мест; для Лопасни, точек Куликова поля, Зимовейской, Татищевой и Берды — приблизительные. Архивный стол, 20 декабря 2026 года: три сюжета из QUEUE.md (Крымская война; Русско-японская война; Восточный фронт 1914–1917). Поисков 20 из 40, загрузок около 35 из 60. Открыты статьи английской Википедии о Крымской войне, обороне Севастополя, «Севастопольских рассказах», панораме Рубо, Франце Рубо, штурме Малахова кургана, Русско-японской войне, осаде Порт-Артура, Портсмутском мире, хронологии войны, бою в Жёлтом море, Цусиме, Рожественском, Восточном фронте, Танненберге, Брусиловском прорыве, Великом отступлении, наступлении Керенского, Восточно-Прусской операции; Harvard Imperiia; Национальный армейский музей; конспект Эванса. Иллюстраций нет: страницы файлов Викисклада не открылись, лицензии не прочитаны. Цитат нет: русский текст Толстого не открывался. Длинные статьи прочитаны частично; отметка S стоит там, где подробности опираются на пересказ. Не проверены: день взятия Львова, сдача Перемышля, потери по Брестскому миру в цифрах; старый стиль для дат 1914 года не приводится. Итоговые потери Крымской войны в источниках расходятся и не приводятся. Иллюстрации, 20 декабря 2026 года (второй проход, после открытия сети): 22 изображения из собственных записей учреждений через tools/harvest_pics.py, ни одного из Викисклада: 6 из Художественного института Чикаго (Фентон и Робертсон в Крыму, 1855; гравюра Бакстера; CC0) и 16 из Библиотеки Конгресса (Толстой Прокудина-Горского, японские гравюры 1904 года, стереоснимки Underwood и Keystone, Ренненкампф из архива Bain, Петроград 1917 года, русский лубок 1914 года, плакат Каневари 1918 года; «No known restrictions on publication» или «unaware of any copyright or other restrictions»). Стереоснимки показаны одним кадром, вырезанным из TIFF-оригинала. У каждого изображения сохранены название учреждения и ссылка на оригинал полного разрешения (u). Отложено: Брусилов с офицерами (в Библиотеке Конгресса права не оценены). Пока без своей картинки: Синоп, Евпатория, Альма, панорама, Порт-Артур в 1898 году, переход эскадры, Цусима, Танненберг, Мазурские озёра, Горлице, Варшава 1915 года, Ставка, наступление Керенского (там показана заглавная иллюстрация статьи). Третий проход (v69, в тот же день): ещё четыре из новых источников — план Синопского боя Мериона (Метрополитен-музей, CC0), план сражения на Альме из книги Колвилла (Британская библиотека через Европеану, Public Domain Mark), гавань Порт-Артура в 1898 году (Рейксмузеум, общественное достояние; снимок вырезан со страницы альбома) и евреи, бежавшие из Варшавы, — немецкая открытка 1914/15 (Еврейский музей Вены через Европеану, CC0). Теперь у 26 из 38 шагов есть своя картинка."
+  "en": "Archive desk, 30 November 2026: three stories from QUEUE.md (Kulikovo; the Time of Troubles; Pugachev). Searches 16 of 40; fetches about 30 of 60. Pages opened: en Wikipedia Battle of Kulikovo, Kulikovo Field, Dmitry Donskoy, Alexander Peresvet, Time of Troubles, False Dmitry I, Boris Godunov, Vasili IV (address Vasily_Shuysky), Battle of Klushino, Uglich, Pugachev’s Rebellion, Yemelyan Pugachev, The Captain’s Daughter; Britannica (Battle of Kulikovo; Pushkin, Return from exile); the Granat encyclopaedia article on the Troubles (Russian Wikisource); Krugosvet; Harvard Imperiia. PICTURES: none. commons.wikimedia.org could not be opened from this session (the category page and every file page refused), so no licence could be read and no pic object was written; steps carry `wiki` titles for the lead picture instead. Wanted when Commons opens: Yvon’s Battle of Kulikovo (1850), Vasnetsov’s Duel of Peresvet and Chelubey (1914), Makovsky’s murder of Feodor Godunov (1862), Perov’s Pugachev’s Judgement (1875), the 1774 Simbirsk portrait. NOT OPENED: the Zadonshchina text (azbyka.ru refused; no quotation from it), Russian Wikisource pages of “The Captain’s Daughter” and Belinsky’s review, culture.ru, the Gutenberg text of the 1877 translation (only its catalogue page), Russian Wikipedia. So Pushkin’s “senseless and merciless” sentence is not quoted; the one Pushkin quotation is as quoted by Krugosvet, English by the compiler. THIN: Pushkin’s journey of 1833 (Kazan, Simbirsk, Orenburg, Berda, Uralsk) and the tsar’s change of the title to “History of the Pugachev Rebellion” were not found on any opened page and are not stated; Zadonshchina and the road of Dmitry’s return; Skopin-Shuysky’s death; the Sejm of 1611; synchrony rows (none written). `wiki.ru` titles are the Russian names given in the English articles’ text, not opened. Dates: `date_os` as the sources give; `date` Gregorian computed (+8 days in the 14th century, +10 in the 17th, +11 in the 18th). Unlabelled days in Russian events are taken as old style and mostly left in the text only; Klushino’s 4 July 1610 is new style (Granat gives 24 June). Sources disagree and the text follows: Dobrynichi 20 January 1605 (Granat); Shuysky deposed 17 July 1610 (two sources; his article says 19 July); Kazan “July 1774” (23 July in the English article, calendar unlabelled); Tsaritsyn 21–24 August (Krugosvet; the English article gives 5 September); Pugachev’s birth about 1742 (Harvard gives 1740); the Deulino truce is left undated (the opened page says 1619, the usual date is 1618). Coordinates are standard points for the named places, not read from a page; approximate (±15 km) for Lopasnya, the points on Kulikovo Field, Red Hill, Monastyrshchino, Zimoveyskaya (the old site), Tatishcheva and Berda; the Dobrynichi step’s route ends at Sevsk; the Horde step stands on the lower Volga. people ids: dmitry-donskoy, feodor-i, boris-godunov, feodor-ii, false-dmitry-i, vasily-iv, seven-boyars, michael-i, catherine-ii, pushkin. Archive desk, 20 December 2026: three stories from QUEUE.md (the Crimean War; the Russo-Japanese War; the Eastern Front 1914–1917). Searches 20 of 40; fetches about 35 of 60. Pages opened: en Wikipedia Crimean War, Siege of Sevastopol (1854–1855), Sevastopol Sketches, Siege of Sevastopol (panorama), Franz Roubaud, Battle of Malakoff, Russo-Japanese War, Siege of Port Arthur, Treaty of Portsmouth, Timeline of the Russo-Japanese War, Battle of the Yellow Sea, Battle of Tsushima, Zinovy Rozhestvensky, Eastern Front (World War I), Battle of Tannenberg, Brusilov offensive, Great Retreat (Russia), Kerensky offensive, Russian invasion of East Prussia (1914); Harvard Imperiia; NAM; Evans (NVCC). PICTURES: none again: every Commons file page refused (url_not_found), so no licence was read. Wanted: Roubaud’s panorama, Fenton’s Valley of the Shadow of Death, Aivazovsky’s Battle of Sinop, 203 Metre Hill and Port Arthur harbour photographs of 1904, Russian prisoners at Tannenberg, Brusilov in 1916. NO QUOTATIONS: Tolstoy’s Russian text was not opened. Long Wikipedia pages were read only in part; S marks steps whose details rest on summaries (Sinop date, Chemulpo, Bloody Sunday, Masurian Lakes, Galicia, Gorlice). Not verified: the day Lemberg fell, Przemyśl’s surrender, the Brest-Litovsk losses in figures, the 1914 dates in old style (left out). Crimea: the 1854–1856 casualty totals conflict between sources and are left out. Pictures, 20 December 2026 (second pass, after the network opened): 22 pictures from the institutions’ own records with tools/harvest_pics.py, none from Wikimedia: 6 from the Art Institute of Chicago (Fenton and Robertson in the Crimea, 1855; Baxter’s print; CC0) and 16 from the Library of Congress (Prokudin-Gorsky’s Tolstoy, Japanese woodblock prints of 1904, Underwood and Keystone stereographs, Bain’s Rennenkampf, Petrograd 1917, a Russian lubok of 1914, Canevari’s poster of 1918; “No known restrictions on publication” or “unaware of any copyright or other restrictions”). Stereographs are shown as one frame, cut from the TIFF master. Each pic keeps the institution’s title and the full-resolution original (u). Held back: Brusilov with officers (LoC: rights not evaluated). Still without a picture of their own: Sinop, Eupatoria, the Alma, the panorama, Port Arthur in 1898, the squadron’s voyage, Tsushima, Tannenberg, the Masurian Lakes, Gorlice, Warsaw 1915, the Stavka, the Kerensky offensive (the article’s lead picture shows there). Third pass (v69, same day): four more from new sources — Meryon’s plan of Sinop (the Met, CC0), the plan of the Alma from Colville’s book (the British Library via Europeana, Public Domain Mark), Port Arthur’s harbour in 1898 (Rijksmuseum, public domain; the photograph cut from the album page) and Jews who fled Warsaw, a German postcard of 1914/15 (Jewish Museum Vienna via Europeana, CC0). 26 of the 38 steps now carry a picture of their own. Archive desk, 27 December 2026: three stories from QUEUE.md (the Civil War 1918–1922; the Siege of Leningrad; Stalingrad). Searches 16 of 40; fetches about 25 of 60. Several en.wikipedia.org pages refused this session (Russian Civil War, Siege of Leningrad, Battle of Stalingrad, Kronstadt rebellion, Mamayev Kurgan, the Leningrad première of the Seventh Symphony), so their Wikiwand copies were read where they opened (labelled so in src; for Leningrad and Stalingrad only the lead and infobox came through) and the World History Encyclopedia, HISTORY.com, NPR and MSU’s Seventeen Moments filled in. PICTURES: 4 from the Library of Congress through tools/harvest_pics.py (Kolchak, Kolchak’s headquarters in Omsk, Wrangel, a White poster of 1921; “No known restrictions on publication”), all for the Civil War. None for Leningrad or Stalingrad: no free record turned up in the institutions searched (LoC answered 429/503 part of the time). U: the Red Terror toll, the emigration figure, the Leningrad death toll (1 million to 1.5 million) and the Stalingrad casualties, each given with its source. S where details rest on a summary or a copy: Kolchak’s fall (Omsk 14 November 1919, shot 6–7 February 1920), Vladivostok on 25 October 1922, the Seventh Symphony (9 August 1942; the hall and the loudspeakers not stated), Pavlov’s House (start date in dispute). THIN: the Battle of Warsaw (no date read), Yudenich’s October 1919 advance, Tsaritsyn 1918, Makhno and the Greens; Order No. 227 and Rodimtsev’s crossing; Mamayev Kurgan’s fighting (no dates read); the Badayev warehouses are not named by the source, so the step says “warehouses”. Coordinates are standard points for the named places, not read from a page; approximate for the Allied landing (Murmansk stands for four ports), the ice road, the Workers’ Settlements, the steppe of the relief attack, the pocket and the northern factories. Tanya’s quotation: Russian as the Wikipedia article lists the notebook, English as the article gives it.",
+  "ru": "Архивный стол, 30 ноября 2026 года: три рассказа из очереди (Куликовская битва, Смутное время, восстание Пугачёва). Иллюстраций нет: Викисклад из этой сессии не открывался, лицензии прочитать не удалось, поэтому шаги используют заглавные иллюстрации статей Википедии. Не открылись: текст «Задонщины», страницы «Капитанской дочки» в Викитеке, русская Википедия. Не найдено на открытых страницах и потому не утверждается: поездка Пушкина 1833 года и перемена заглавия «Истории Пугачёва». Даты: date_os — как в источниках, date — пересчёт на григорианский календарь. Координаты — стандартные точки мест; для Лопасни, точек Куликова поля, Зимовейской, Татищевой и Берды — приблизительные. Архивный стол, 20 декабря 2026 года: три сюжета из QUEUE.md (Крымская война; Русско-японская война; Восточный фронт 1914–1917). Поисков 20 из 40, загрузок около 35 из 60. Открыты статьи английской Википедии о Крымской войне, обороне Севастополя, «Севастопольских рассказах», панораме Рубо, Франце Рубо, штурме Малахова кургана, Русско-японской войне, осаде Порт-Артура, Портсмутском мире, хронологии войны, бою в Жёлтом море, Цусиме, Рожественском, Восточном фронте, Танненберге, Брусиловском прорыве, Великом отступлении, наступлении Керенского, Восточно-Прусской операции; Harvard Imperiia; Национальный армейский музей; конспект Эванса. Иллюстраций нет: страницы файлов Викисклада не открылись, лицензии не прочитаны. Цитат нет: русский текст Толстого не открывался. Длинные статьи прочитаны частично; отметка S стоит там, где подробности опираются на пересказ. Не проверены: день взятия Львова, сдача Перемышля, потери по Брестскому миру в цифрах; старый стиль для дат 1914 года не приводится. Итоговые потери Крымской войны в источниках расходятся и не приводятся. Иллюстрации, 20 декабря 2026 года (второй проход, после открытия сети): 22 изображения из собственных записей учреждений через tools/harvest_pics.py, ни одного из Викисклада: 6 из Художественного института Чикаго (Фентон и Робертсон в Крыму, 1855; гравюра Бакстера; CC0) и 16 из Библиотеки Конгресса (Толстой Прокудина-Горского, японские гравюры 1904 года, стереоснимки Underwood и Keystone, Ренненкампф из архива Bain, Петроград 1917 года, русский лубок 1914 года, плакат Каневари 1918 года; «No known restrictions on publication» или «unaware of any copyright or other restrictions»). Стереоснимки показаны одним кадром, вырезанным из TIFF-оригинала. У каждого изображения сохранены название учреждения и ссылка на оригинал полного разрешения (u). Отложено: Брусилов с офицерами (в Библиотеке Конгресса права не оценены). Пока без своей картинки: Синоп, Евпатория, Альма, панорама, Порт-Артур в 1898 году, переход эскадры, Цусима, Танненберг, Мазурские озёра, Горлице, Варшава 1915 года, Ставка, наступление Керенского (там показана заглавная иллюстрация статьи). Третий проход (v69, в тот же день): ещё четыре из новых источников — план Синопского боя Мериона (Метрополитен-музей, CC0), план сражения на Альме из книги Колвилла (Британская библиотека через Европеану, Public Domain Mark), гавань Порт-Артура в 1898 году (Рейксмузеум, общественное достояние; снимок вырезан со страницы альбома) и евреи, бежавшие из Варшавы, — немецкая открытка 1914/15 (Еврейский музей Вены через Европеану, CC0). Теперь у 26 из 38 шагов есть своя картинка. Архивный стол, 27 декабря 2026 года: три сюжета из QUEUE.md (Гражданская война 1918–1922; блокада Ленинграда; Сталинградская битва). Несколько статей en.wikipedia.org в этой сессии не открылись; там, где удалось, прочитаны их копии на Wikiwand (так и подписано в src), а также World History Encyclopedia, HISTORY.com, NPR и «Семнадцать мгновений» МГУ (Мичиган). Иллюстрации: 4 из Библиотеки Конгресса через tools/harvest_pics.py (Колчак, его ставка в Омске, Врангель, белый плакат 1921 года) — все к Гражданской войне. Для блокады и Сталинграда свободных записей не нашлось. Отметка U — у числа жертв красного террора, эмиграции, потерь блокады и Сталинграда; каждая цифра — со своим источником. Тонко: Варшавская битва, наступление Юденича, Царицын 1918 года, махновцы и «зелёные»; переправа Родимцева; бои на Мамаевом кургане. Координаты — стандартные точки мест, для ряда шагов приблизительные."
  }
 }

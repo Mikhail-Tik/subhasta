@@ -19,9 +19,12 @@ commits and pushes. Owners add items at the end or reorder; the desk never delet
   - Added: story eastern-front-1914-1917 in stories_c.json, 12 steps (1 August 1914 to Brest-Litovsk), no pictures; Lemberg, Przemyśl and Riga dates still to be sourced.
   - Pictures (20 Dec, second pass): 22 for the three stories above from the Art Institute of Chicago and the Library of Congress (tools/harvest_pics.py; CONTRACT.md, “Pictures from museums and libraries”).
   - Pictures (20 Dec, third pass): 4 more from the Met, the Rijksmuseum and Europeana; 26 of 38 steps illustrated.
-- [ ] The Civil War, 1918–1922 (the fronts, the emigration)
-- [ ] The Siege of Leningrad, 1941–1944 (the Road of Life, Tanya Savicheva's diary)
-- [ ] Stalingrad, 1942–1943
+- [x] The Civil War, 1918–1922 (the fronts, the emigration) — 2026-12-27
+  - Added: story civil-war-1918-1922 in stories_c.json, 14 steps (Chelyabinsk 1918 to Vladivostok 1922, with the Crimean evacuation’s route), 4 pictures from the Library of Congress (Kolchak, Omsk, Wrangel, a White poster).
+- [x] The Siege of Leningrad, 1941–1944 (the Road of Life, Tanya Savicheva's diary) — 2026-12-27
+  - Added: story siege-of-leningrad-1941-1944 in stories_c.json, 10 steps (Shlisselburg to Tanya’s death at Shatki), the ice road’s route, one quotation from Tanya’s notebook, no pictures.
+- [x] Stalingrad, 1942–1943 — 2026-12-27
+  - Added: story stalingrad-1942-1943 in stories_c.json, 11 steps (Case Blue to the Motherland Calls of 1967), the Uranus pincers as a route, Order No. 227 quoted, no pictures.
 - [ ] Gagarin, 12 April 1961 (Baikonur to the landing near Engels)
 - [ ] 1991 (the August putsch, the Belovezha Accords, 25 December)
 
