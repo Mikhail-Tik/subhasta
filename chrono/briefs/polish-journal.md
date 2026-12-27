@@ -337,3 +337,25 @@ CHROME_PATH=/usr/bin/chromium node tools/smooth.mjs --set 2 --size 1920x1080 --o
 | Интервал между кадрами при ходьбе и полёте, p95, мс | 2 783,3 | 2 549,9 |
 
 Время кода в кадре учитывает и короткие возвраты управления браузеру. Программная отрисовка по-прежнему даёт многосекундные интервалы. По этим цифрам нельзя заявить плавные 60 кадров/с на компьютере зрителя.
+
+## Итоговые проверки ветки
+
+На сборке `aa8f5d38` в `chrono/` 27 декабря 2026 UTC прошли `npx tsc --noEmit` и `npm run pack`. В полном `npx vitest run` с двумя исполнителями (доступны ядра 0–2) 3 123 теста прошли, один пропущен и один упал. Пропущенный тест пройден отдельно с `SCENE=berezina-1812`.
+
+```text
+FAIL  tests/shore.test.ts > the scenes > the banks and seams are drawn with the ground they belong to: not one draw call more in any scene
+Error: Test timed out in 60000ms.
+```
+
+Этот тест занял 66 447 мс. Тайм-аут и проверки остались прежними.
+
+**U-20.** Полный `CHROME_PATH=/usr/bin/chromium npm run walk` с 14:26:40 до 14:37:51 завершился с кодом 0. После Парижа окно учителя открылось в пределах штатного ожидания 30 секунд. Проверены PageDown в окне учителя, его закрытие, PageUp в классе, выход из урока и возврат на глобус. 96,6 с в логе занимает весь этап урока, включая переходы. Завершилось проверкой памяти, 45 МБ при исходных 13 МБ.
+
+```text
+ok    the Paris pilot (Bastille, 1789)                             60.3 s
+ok    a lesson: a ready route, the clicker, the teacher’s window   96.6 s
+ok    back on the globe, still drawing                             13.5 s
+ok    the JS heap is back near the globe’s own                     12.9 s
+
+the walk is clean
+```
