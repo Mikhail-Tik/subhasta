@@ -6695,3 +6695,6 @@
 - files (первый проход): `chrono/src/field3d/works.ts`, `chrono/src/field3d/city.ts`, `chrono/src/field3d/capitals/smolensk.ts`, `chrono/src/field3d/view.ts`, новый `chrono/src/field3d/footing.ts`, `chrono/tests/polish-gate.test.ts`, `chrono/tests/polish-footing.test.ts`, `chrono/tests/polish-rampart.test.ts`.
 - evidence: Смоленск 09:30, в Днепровских воротах сплошная кладка (`city.ts`, `works.ts`), на мосту пешеход под настилом (`view.ts:1276`). Бородино 12:00, в северном люнете ровные полосы на валу (`works.ts:79–105`).
 - accept: видеть сквозь проезд с обеих сторон, пройти поверх моста до схода, на земле видеть неровный гребень насыпи. Проверить в тех же точках.
+- files (продолжение): `chrono/src/main.ts` (показания часов для карточки), `chrono/src/ui/europe.ts`, `chrono/src/ui/fieldbar.ts`, `chrono/src/ui/street.ts`, `chrono/tests/polish-clock.test.ts`, `chrono/src/field3d/room/fabric.ts` (только льдины), `chrono/tests/polish-ice.test.ts`.
+- evidence: изнанка люнета (снимок 04 в журнале), в Москве после перемотки на 07:00 в карточке остаётся «Вечер», в Смоленске в 09:30 нет дня возле часов, над Березиной в 14:00 видны прямоугольные льдины.
+- accept: учитывать поверхность вала при ходьбе, не путать первый день с соседними датами, сохранить вечернее описание Москвы и показать выбранный час, различить кромки льдин.
