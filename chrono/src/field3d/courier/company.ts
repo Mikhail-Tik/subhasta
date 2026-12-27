@@ -1,3 +1,5 @@
+import type { Air } from './air';
+import { distant, farGroup } from './distance';
 import * as T from 'three';
 import type { Figure } from '../../types/sandbox';
 import { Kit } from '../room/props';
@@ -11,7 +13,7 @@ type Job = 'asleep' | 'warm' | 'watch' | 'mend' | 'call' | 'shoulder' | 'listen'
 type Place = [Job, number, number, number, number, number, Hat, number, number];
 // The known direction of withdrawal doesn't identify the people, their unit
 // or the layout of a camp. These are local metre marks for the reconstruction.
-const places: Place[] = [
+export const places: Place[] = [
   ['asleep', 1.98, -2.76, .76, 1.69, .99, 'cap', 0x655b50, 0x998970],
   ['warm', 3.85, -2.15, -1.39, 1.725, .93, 'bare', 0x294033, 0xb09f81],
   ['watch', 3.53, -4.63, -.35, 1.81, 1.06, 'shako', 0x63584b, 0x827665],
@@ -22,7 +24,8 @@ const places: Place[] = [
   ['stoop', -5.22, -11.84, -1.77, 1.701, 1.07, 'cap', 0x554d41, 0x9d8e72],
 ];
 
-export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Record<Job, Figure>>) {
+export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Record<Job, Figure>>, u: Air, camera: T.Camera) {
+  const parts: T.BufferGeometry[] = [];
   const updates = places.map(([job, x, z, yaw, height, width, hat, coat, pants], id) => {
     const { man, turn, bones, attach } = person(assets, id, hat, coat, pants);
     // Keep the original identifiers and provenance on the replacement rigs.
@@ -72,8 +75,7 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
     }
     man.position.set(x, rise(x, z), z); man.rotation.y = yaw; man.scale.set(scale * width, scale, scale);
     plantBoots(man, bones);
-    scene.add(man);
-    return (t: number) => {
+    function animate(t: number) {
       const breath = Math.sin((1.67 + id * .065) * t + id * 2.41), shift = Math.sin(t * .52 + id);
       turn('spine', bend * .55, 0, seated ? 0 : .064 * heavy);
       turn('chest', bend * .45 + .013 * breath, .015 + id * .007, seated ? .02 : -.028 * heavy);
@@ -95,7 +97,25 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
         turn('upper' + sd, a + .025 * breath, s * .065, s * spread);
         turn('arm' + sd, b, -s * across); turn('hand' + sd, .11, -s * .16, -s * .12);
       }
+    }
+    animate(2);
+    const pose = distant(man);
+    pose.computeBoundingBox();
+    const bounds = pose.boundingBox!.clone().expandByScalar(carry || watch ? .46 : .2);
+    parts.push(pose);
+    return (t: number, view: T.Frustum, warm: boolean) => {
+      const close = warm || camera.position.distanceToSquared(man.position) < 6.65 ** 2;
+      if (warm || (close && view.intersectsBox(bounds))) {
+        if (!man.parent) scene.add(man);
+        animate(t);
+      } else if (man.parent) man.removeFromParent();
+      crowd.show(id, !close);
     };
   });
-  return (t: number) => { for (const update of updates) update(t) };
+  const crowd = farGroup(scene, u, parts);
+  parts.length = 0;
+  return (t: number, view: T.Frustum, warm = false) => {
+    for (const update of updates) update(t, view, warm);
+    crowd.update();
+  };
 }

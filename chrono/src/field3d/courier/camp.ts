@@ -14,7 +14,7 @@ const note: Figure['note'] = {
   text: 'У костра', evidence: 'reconstruction', provenance: [],
   basis: 'Люди и их расположение — допущение. Образцы формы из сцен проекта указаны в карточке.',
 };
-const fires = [[2.8, -2], [5.4, -14], [.5, -25], [-6, -12], [14, -28], [18, -27], [7, -40]];
+export const fires = [[2.8, -2], [5.4, -14], [.5, -25], [-6, -12], [14, -28], [18, -27], [7, -40]];
 export const courier: Figure = {
   id: 'courier', at: [-.754, .724], space: 'field', dress: 'guard-horse-officer-1812',
   pose: 'stand', turn: -55, height: 1.74, years: 22, wears: { hat: 'forage', hands: 'gloves' }, note,
@@ -32,16 +32,14 @@ const figures: Record<'asleep' | 'warm' | 'watch', Figure> = {
 };
 
 export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera) {
-  const rest = company(scene, assets, figures);
+  const rest = company(scene, assets, figures, u, camera);
   const moving = withdrawal(scene, u, assets.maps, camera);
   const kit = new Kit();
   hearth(kit);
-  const bed = new T.Mesh(kit.done(), new T.MeshStandardMaterial({ vertexColors: true }));
+  const bed = kit.done(), seat = new Kit();
   scene.add(firesAt(u, fires));
   for (const [x, z] of fires) {
-    const fire = bed.clone();
-    fire.position.set(x, rise(x, z), z);
-    scene.add(fire);
+    seat.painted(bed.clone().translate(x, rise(x, z), z));
   }
   const light = new T.PointLight(0xff8126, 5, 6);
   light.position.set(2.8, .5, -2);
@@ -79,7 +77,7 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=.49+.5*pores.b;');
   };
   scene.add(new T.Mesh(log.done(), bark));
-  const seat = new Kit();
+  bed.dispose();
   for (let i = 0; i < 156; i++) {
     const x = rnd() * 5 - 1.5, z = rnd() * 5 - 2.64, r = .011 + rnd() ** 3 * .049;
     if (Math.hypot(x - 2.8, z + 2) < 1.) continue;
@@ -91,9 +89,9 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
   }
   seat.painted(SHAPES_FIELD1812['field-musket'](0).rotateY(.91).translate(1.91, .009, .57));
   seat.painted(SHAPES_FIELD1812['field-pouch'](0).rotateY(-.72).translate(1.88, .002, .94));
-  scene.add(new T.Mesh(seat.done(), bed.material));
-  return (s: number) => {
+  scene.add(new T.Mesh(seat.done(), new T.MeshStandardMaterial({ vertexColors: true })));
+  return (s: number, columnTime = s, warm = false) => {
     light.intensity = 5.4 + .62 * Math.sin(11 * s) + .32 * Math.sin(19.8 * s + .47);
-    rest(s); moving(s);
+    rest(s, moving(columnTime), warm);
   };
 }

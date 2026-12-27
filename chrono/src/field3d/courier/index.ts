@@ -1,3 +1,6 @@
+import { Journey, isGait } from './journey';
+import { mountTime } from './ride';
+import { course } from './course';
 import { wardrobe } from './skins';
 import * as T from 'three';
 import { morning, sky } from './air';
@@ -58,40 +61,89 @@ export async function startCourier(host: HTMLElement) {
   near.position.set(.57, .91, 1.87);
   scene.add(new T.HemisphereLight(0xb3d1ff, 0x686976, .64), rim, near);
 
+  const journey = new Journey(course());
+  let riding = false;
   function pose(s: number) {
     clock.value = s;
-    const bit = horse.pose(s);
-    leather.update(bit, man.pose(s), s);
+    const ride = riding && journey.inSaddle ? journey.ride : undefined;
+    const bit = horse.pose(s, ride);
+    if (riding) optics.focus(journey.frame(camera, horse.mesh), journey.side ? .38 : .026 + .15 * journey.back);
+    const grip = man.pose(s, horse.mesh, ride, journey.progress, journey.eyes);
+    u.mountFrame.value.set(horse.mesh.position.x, horse.mesh.position.z,
+      Math.sin(horse.mesh.rotation.y), Math.cos(horse.mesh.rotation.y));
+    u.riderFrame.value.set(man.mesh.position.x, man.mesh.position.z, journey.progress, journey.ride.lean);
+    for (let i = 0; i < 4; i++) {
+      const f = journey.ride.feet[i];
+      u.prints.value[i].set(f.x, f.z, f.lift);
+    }
+    leather.update(bit, grip.right, s, grip.left, grip.split);
     mist.update(bit);
-    atFire(s);
+    atFire(s, ride?.columnTime);
   }
   function draw(seconds: number) {
+    caption?.(riding);
     pose(seconds);
     optics.draw(scene);
   }
-  // Warm the real render target, including the depth pass, before showing it.
-  pose(2);
-  await optics.prepare(scene);
-  draw(2);
-  host.appendChild(renderer.domElement);
-  card(host);
+  const params = new URLSearchParams(location.search);
+  let paused = params.has('still');
+  const gait = params.get('gait') ?? '';
+  let seconds = 2, last = 0;
+  function reset() {
+    riding = false;
+    paused = false;
+    frame('main');
+    seconds = 2;
+  }
+  function shoot(t: number, view = 'main') {
+    const [mode, angle] = view.split('-');
+    journey.reset();
+    paused = true;
+    riding = isGait(mode) || mode === 'mount';
+    if (isGait(mode)) journey.start(mode, t, angle);
+    else if (mode === 'mount') journey.advance(t);
+    else frame(view as Mark);
+    seconds = riding ? 2 + journey.time : t;
+    draw(seconds);
+  }
 
-  let paused = new URLSearchParams(location.search).has('still');
-  const start = performance.now();
-  addEventListener('resize', () => { resize(); draw(clock.value); });
+  let caption: ReturnType<typeof card> | undefined;
+  pose(2);
+  atFire(2, 2, true);
+  for (const map of Object.values(assets.maps)) renderer.initTexture(map);
+  await optics.prepare(scene);
+  atFire(2);
+  draw(2);
+  if (isGait(gait)) {
+    shoot(.04, gait);
+    paused = params.has('still');
+  }
+  host.appendChild(renderer.domElement);
+  caption = card(host);
+  caption(riding);
+  journey.bind(renderer.domElement, () => {
+    if (riding) return;
+    riding = true;
+    paused = false;
+    journey.ride.columnTime = seconds + mountTime;
+    journey.progress = Number.EPSILON;
+  }, reset);
+  addEventListener('resize', () => { resize(); draw(seconds) });
   addEventListener('keydown', e => {
+    if (riding) return;
     const mark = (Object.keys(marks) as Mark[])[Number(e.key) - 1];
-    if (mark) { frame(mark); draw(clock.value); }
+    if (mark) { frame(mark); draw(seconds) }
   });
   window.__chrono = {
     stage: { renderer }, firstFrame: true,
-    seek(t: number, view: Mark = 'main') {
-      paused = true;
-      frame(view);
-      draw(60 * t);
-    },
+    seek(t: number, view = 'main') { shoot(60 * t, view) },
   };
   renderer.setAnimationLoop(now => {
-    if (!paused) draw(2 + Math.max(0, now - start) / 1000);
+    const dt = last ? Math.min(.08, Math.max(0, now - last) / 1000) : 0;
+    last = now;
+    if (paused) return;
+    if (riding) journey.advance(dt);
+    seconds += dt;
+    draw(seconds);
   });
 }

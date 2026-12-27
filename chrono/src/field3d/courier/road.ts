@@ -2,7 +2,8 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { B, P, infantryman, teamHorse } from '../geometry';
 import { Kit } from '../room/props';
-import { atmosphere, dice, type Air } from './air';
+import { order, loop } from './formation';
+import { atmosphere, type Air } from './air';
 import { rise } from './land';
 import { shako } from './portrait';
 import type { Wardrobe } from './skins';
@@ -39,15 +40,23 @@ function pack() {
   return k.done();
 }
 
+const packs = [[1.78, .11, -.46], [1.81, -4.02, .75], [-2.25, -.74, 1.18]];
+const hats = [[1.405, .375, .42], [2.78, -3.85, -1.06], [-.14, -1.04, -.54]];
+export const debris: [number, number, number][] = [
+  [2.46, -.43, .565],
+  ...packs.map(([x, z]): [number, number, number] => [x, z, .29]),
+  ...hats.map(([x, z]): [number, number, number] => [x, z, .15]),
+];
+
 function things(scene: T.Scene, maps: Wardrobe['maps']) {
   const items = new Kit();
   const broken = wheel(true).rotateZ(.79).rotateX(-1.24).rotateY(-.64);
   broken.computeBoundingBox();
   items.painted(broken.translate(2.46, rise(2.46, -.43) - broken.boundingBox!.min.y - .007, -.43));
-  for (const [x, z, a] of [[1.78, .11, -.46], [1.81, -4.02, .75], [-2.25, -.74, 1.18]]) {
+  for (const [x, z, a] of packs) {
     items.painted(pack().rotateY(a).translate(x, rise(x, z), z));
   }
-  for (const [x, z, a] of [[1.405, .375, .42], [2.78, -3.85, -1.06], [-.14, -1.04, -.54]]) {
+  for (const [x, z, a] of hats) {
     const hat = shako().rotateX(-1.64).rotateY(a);
     hat.computeBoundingBox();
     items.painted(hat.translate(x, rise(x, z) - hat.boundingBox!.min.y - .01, z));
@@ -90,25 +99,30 @@ function wagon() {
 // of scene time, including after rewind.
 export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camera: T.Camera) {
   things(scene, maps);
-  const rnd = dice(2708), heading = -Math.atan2(1, .19);
+  const heading = -Math.atan2(1, .19);
+  const columnTime = { value: 0 };
   function line(source: T.BufferGeometry, count: number, mode: number) {
-    const g = new T.BufferGeometry();
+    const g = new T.InstancedBufferGeometry();
     g.setAttribute('position', source.getAttribute('position'));
     if (source.index) g.setIndex(source.index);
     g.setAttribute('bone', source.getAttribute('bone') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     g.setAttribute('part', source.getAttribute('part') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     // Keep each marcher's phase when an earlier one leaves the frame.
-    g.setAttribute('serial', new T.InstancedBufferAttribute(new Float32Array(count), 1).setUsage(T.DynamicDrawUsage));
+    const rows = new T.InstancedInterleavedBuffer(new Float32Array(count * 7), 7).setUsage(T.StreamDrawUsage);
+    g.setAttribute('anchor', new T.InterleavedBufferAttribute(rows, 4, 0));
+    g.setAttribute('bearing', new T.InterleavedBufferAttribute(rows, 3, 4));
     const material = new T.ShaderMaterial({
-uniforms: u, side: T.DoubleSide,
+      uniforms: { ...u, time: columnTime }, side: T.DoubleSide,
       vertexShader:/* glsl */`
         uniform float time;
-        attribute float bone, part, serial;
+        attribute float bone, part;
+        attribute vec4 anchor;
+        attribute vec3 bearing;
         varying vec3 pos;
         varying float opacity;
         void main(){
           int b=int(bone+.5);
-          float phase=serial*8.33;
+          float phase=anchor.w*8.33;
           float t=time*4.55+phase;
           vec3 p=position;
           #if KIND == 0
@@ -137,7 +151,9 @@ uniforms: u, side: T.DoubleSide,
             float a=-time*.83/.55;
             p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
           #endif
-          pos=(instanceMatrix*vec4(p,1.)).xyz;
+          p.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*p.xz;
+          p.y*=bearing.z;
+          pos=anchor.xyz+p;
           opacity=.46+.13*sin(phase+.44);
           gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
         }`,
@@ -145,39 +161,42 @@ uniforms: u, side: T.DoubleSide,
       fragmentShader: atmosphere +/* glsl */`
         varying float opacity;
         void main(){
-          vec3 fog=air(vec3(.075,.086,.113),pos);
+          float farFog=smoothstep(4.,23.,length(pos-cameraPosition));
+          vec3 normal=normalize(cross(dFdx(pos),dFdy(pos)));
+          float edge=max(.0,dot(normal,normalize(vec3(-.3,.68,-.7))));
+          vec3 cloth=vec3(.043,.052,.061)+vec3(.133,.11,.089)*edge;
+          #if KIND > 0
+            cloth*=vec3(1.28,1.,.78);
+          #endif
+          vec3 fog=air(mix(cloth,vec3(.075,.086,.113),farFog),pos);
           float veil=.57+.29*billow(pos.xz*.26+vec2(time*.02,.0));
-          paint(mix(fog,vec3(.41,.483,.59),veil-opacity*.25));
+          paint(mix(fog,vec3(.41,.483,.59),(veil-opacity*.25)*farFog));
         }`});
-    const mesh = new T.InstancedMesh(g, material, count);
+    const mesh = new T.Mesh(g, material);
     mesh.frustumCulled = false;
-    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage); scene.add(mesh);
-    return mesh;
+    scene.add(mesh);
+    return { mesh, rows, count: 0 };
   }
   const train = line(wagon(), 4, 2), wheels = line(wheel(false).rotateY(Math.PI / 2), 16, 3);
   const draught = line(teamHorse('far', 'cap'), 4, 1);
-  const walking = line(infantryman('far', 'kiver'), 53, 0);
-  const order = Array.from({ length: walking.count }, (_, i) => ({
-    x: (i % 28) * 1.75 - 23 + rnd() * .65,
-    z: (i < 28 ? 0 : 1.2) + rnd() * .4, h: .91 + .14 * rnd(), turn: (rnd() - .5) * .35,
-  }));
+  const walking = line(infantryman('far', 'kiver'), order.length, 0);
   // A single box around the entire procession also submitted all the
   // wagons behind the camera in a close-up of the hand.
   const groups = [walking, train, draught, wheels];
   const m = new T.Matrix4(), view = new T.Frustum(), bound = new T.Sphere();
-  function at(mesh: T.InstancedMesh, i: number, x: number, z: number, height = 1, angle = 0, lift = 0) {
+  function at(mesh: ReturnType<typeof line>, i: number, x: number, z: number, height = 1, angle = 0, lift = 0) {
     const y = rise(x, z) + lift;
     bound.center.set(x, y + (mesh === wheels ? 0 : 1), z);
     bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught ? 2.22 : 1.84;
     if (!view.intersectsSphere(bound)) return;
-    m.makeRotationY(heading + angle);
-    m.elements[5] = height;
-    m.setPosition(x, y, z);
-    mesh.geometry.getAttribute('serial').setX(mesh.count, i);
-    mesh.setMatrixAt(mesh.count++, m);
+    const buffer = mesh.rows.array, j = mesh.count++ * 7;
+    buffer[j] = x; buffer[j + 1] = y; buffer[j + 2] = z; buffer[j + 3] = i;
+    buffer[j + 4] = Math.cos(heading + angle);
+    buffer[j + 5] = Math.sin(heading + angle);
+    buffer[j + 6] = height;
   }
-  const loop = (p: number) => ((p + 26) % 52 + 52) % 52 - 26;
   return (t: number) => {
+    columnTime.value = t;
     camera.updateMatrixWorld();
     view.setFromProjectionMatrix(m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     for (const mesh of groups) mesh.count = 0;
@@ -194,9 +213,11 @@ uniforms: u, side: T.DoubleSide,
         at(wheels, i * 4 + j, x + dx + .19 * dz, z + dz - .19 * dx, 1, 0, .55);
       }
     }
-    for (const mesh of groups) {
-      mesh.instanceMatrix.needsUpdate = true;
-      mesh.geometry.getAttribute('serial').needsUpdate = true;
+    for (const group of groups) {
+      group.mesh.geometry.instanceCount = group.count;
+      group.mesh.visible = group.count > 0;
+      if (group.count) group.rows.needsUpdate = true;
     }
+    return view;
   };
 }

@@ -8,7 +8,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     depthTexture: new T.DepthTexture(1, 1, T.UnsignedIntType),
   });
   const settings = {
-    plate: { value: target.texture }, zMap: { value: target.depthTexture }, focus: { value: 4.7 },
+    plate: { value: target.texture }, zMap: { value: target.depthTexture }, focus: { value: 4.7 }, aperture: { value: 1 },
     pixel: { value: new T.Vector2() }, near: { value: camera.near }, far: { value: camera.far },
   };
   const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
@@ -20,13 +20,13 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     fragmentShader: /* glsl */ `
       uniform sampler2D plate,zMap;
       uniform vec2 pixel;
-      uniform float near,far,focus;
+      uniform float near,far,focus,aperture;
       varying vec2 v;
       void main(){
         float z=texture2D(zMap,v).r;
         float d=near*far/(far+z*(near-far));
         float coc=abs(1.-focus/d);
-        float l=log2(1.+max(0.,coc-.16)*min(15.,11./focus)*(.00092/pixel.y));
+        float l=log2(1.+aperture*max(0.,coc-.16)*min(15.,11./focus)*(.00092/pixel.y));
         vec3 raw=textureLod(plate,v,0.).rgb;
         vec3 c=textureLod(plate,v,clamp(l,0.,4.)).rgb;
         vec3 spread=textureLod(plate,v,4.).rgb;
@@ -48,9 +48,21 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     async prepare(scene: T.Scene) {
       renderer.setRenderTarget(target);
       await renderer.compileAsync(scene, camera);
+      // Initialize the skinned meshes, including near variants that start
+      // behind the camera. Never upload a new uniform map on approaching a fire.
+      const warm = new T.PerspectiveCamera(96, 1, .1, 120);
+      warm.position.set(0, 6, 15);
+      warm.lookAt(0, 0, -4);
+      target.viewport.set(0, 0, 1, 1);
+      renderer.setRenderTarget(target);
+      renderer.render(scene, warm);
+      target.viewport.set(0, 0, target.width, target.height);
       renderer.setRenderTarget(null);
     },
-    focus(distance: number) { settings.focus.value = distance },
+    focus(distance: number, aperture = 1) {
+      settings.focus.value = distance;
+      settings.aperture.value = aperture;
+    },
     resize(w: number, h: number) { target.setSize(w, h); settings.pixel.value.set(1 / w, 1 / h) },
     draw(scene: T.Scene) {
       renderer.info.reset();

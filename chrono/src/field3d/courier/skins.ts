@@ -35,6 +35,17 @@ export function dress(man: T.Object3D, colours: Record<string, Fabric>, maps: Wa
     let g = bundles.get(original);
     if (!g) {
       g = parts.length === 1 ? original.clone() : mergeGeometries(parts.map(o => o.geometry));
+      if (first.name === 'Coat') {
+        const p = g.getAttribute('position');
+        for (let i = 0; i < p.count; i++) {
+          const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+          if (y < .794 || y > .94 || Math.abs(x) < .17 || Math.abs(z - .012) > .083) continue;
+          const axis = Math.sign(x) * .233;
+          const f = .685 + .315 * T.MathUtils.smoothstep(y, .793, .901);
+          p.setXYZ(i, axis + f * (x - axis), y, .012 + f * (z - .012));
+        }
+        g.computeVertexNormals();
+      }
       const panel = new Uint8Array(g.getAttribute('position').count);
       let offset = 0;
       parts.forEach(({ geometry }, i) => {
@@ -46,6 +57,7 @@ export function dress(man: T.Object3D, colours: Record<string, Fabric>, maps: Wa
       bundles.set(original, g);
     }
     first.geometry = g;
+    first.userData.dyes = names.map(name => new T.Color(colours[name][0]));
     first.material = surface(maps, names.map(name => colours[name]), seed);
     for (const part of parts.slice(1)) part.removeFromParent();
   }
@@ -111,11 +123,20 @@ function surface(maps: Wardrobe['maps'], fabric: Fabric[], seed: number) {
           diffuseColor.rgb *= (1.-soot)*mix(vec3(1.),vec3(.92,.68,.62),cheek);
         ` : /* glsl */ `
           float napShade=texture2D(nap,tc).r;
+          if(wear.y>9.){
+            float stress=1.-smoothstep(.0,.025,abs(vRest.y-.778));
+            float creases=sin(409.*vRest.y+51.*vRest.z+1.6*sin(83.*vRest.z));
+            diffuseColor.rgb*=.93+stress*(.12*creases-.22*pow(max(.0,-creases),4.));
+          }
           float grime=(1.-smoothstep(.34,1.22,vRest.y))*.74+.26;
           diffuseColor.rgb *= clamp(.22+base*1.42+.33*napShade,.32,1.36);
           if(wear.y>9.) diffuseColor.rgb *= clamp(.38+.91*napShade+.7*(smut-.34),.4,1.13);
           diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.139,.092,.057)*(.52+smut),min(.84,grime*stain));
         `))
+        .replace('#include <opaque_fragment>', /* glsl */ `
+        if(wear.y>9.) outgoingLight+=diffuseColor.rgb*(.073+.085*normal.y*normal.y);
+        #include <opaque_fragment>
+      `)
         .replace('#include <roughnessmap_fragment>', /* glsl */ `
         float roughnessFactor = clamp(roughness*(.49+.61*texture2D(roughnessMap,tc).b),.43,.99);
       `)
@@ -124,6 +145,18 @@ function surface(maps: Wardrobe['maps'], fabric: Fabric[], seed: number) {
         normal = normalize(tbn*vec3(normalScale*slope, sqrt(max(.01,1.-dot(slope,slope)))));
       `);
   };
+  if (flesh) {
+    const compile = mat.onBeforeCompile;
+    mat.onBeforeCompile = (shader, renderer) => {
+      compile.call(mat, shader, renderer);
+      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', /* glsl */ `
+        vec2 eyeDist=vec2(abs(vRest.x)-.0294,vRest.y-1.635)*vec2(39.,62.);
+        float bounce=exp(-dot(eyeDist,eyeDist))*smoothstep(.10,.14,vRest.z);
+        outgoingLight+=vec3(.109,.043,.021)*bounce;
+        #include <opaque_fragment>
+      `);
+    };
+  }
   return mat;
 }
 

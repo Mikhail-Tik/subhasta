@@ -29,6 +29,15 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       ...u, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
       straw: { value: maps.thatch }, strawNR: { value: maps['thatch-NR'] }, strawHeight: { value: maps['thatch-H'] }
     }, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
+    uniform vec4 mountFrame, riderFrame;
+    uniform vec3 prints[4];
+    // Soft projection onto the actual ground. The four contacts stay under
+    // the feet, even when the saddle rises or pivots above a planted hoof.
+    float segment(vec2 p,vec2 a,vec2 b,float width){
+      vec2 d=b-a;
+      float h=clamp(dot(p-a,d)/max(dot(d,d),.00001),0.,1.);
+      return 1.-smoothstep(.34*width,width+.115,length(p-a-d*h));
+    }
     float shadow(vec2 p, vec2 at, vec2 size){
       vec2 d=(p-at)/size;
       return exp(-dot(d,d));
@@ -90,13 +99,38 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         c+=vec3(.43,.17,.033)*pow(max(0.,dot(normalize(vec3(2.8,.36,-2.)-pos),ray)),72.)*wet;
       }
       c+=vec3(.78,.32,.093)*(1.+(dry-.18)*.45)/(1.+1.76*dot(p-vec2(2.8,-2.),p-vec2(2.8,-2.)));
-      c*=1.-.71*shadow(p,vec2(-1.15,0.),vec2(1.06,.56));
-      c*=1.-.73*shadow(p,vec2(-.75,.72),vec2(.45,.35));
       c*=1.-.73*shadow(p,vec2(2.,-2.6),vec2(.55,.45))-.8*shadow(p,vec2(3.85,-2.15),vec2(.41,.3));
       c*=1.-.74*shadow(p,vec2(1.91,.57),vec2(.25,.34))-.36*shadow(p,vec2(1.88,.94),vec2(.2,.17));
-      c*=1.-.72*shadow(p,vec2(-1.78,-.12),vec2(.19,.34))-.82*shadow(p,vec2(-.60,.14),vec2(.19,.37));
-      c*=1.-.76*shadow(p,vec2(-1.92,.01),vec2(.165,.22))-.75*shadow(p,vec2(-1.55,-.22),vec2(.18,.19));
-      c*=1.-.83*shadow(p,vec2(-.49,.274),vec2(.164,.164))-.82*shadow(p,vec2(-.68,-.058),vec2(.17,.17));
+      if(riderFrame.z<=0.){
+        c*=1.-.71*shadow(p,vec2(-1.15,0.),vec2(1.06,.56));
+        c*=1.-.73*shadow(p,vec2(-.75,.72),vec2(.45,.35));
+        c*=1.-.72*shadow(p,vec2(-1.78,-.12),vec2(.19,.34))-.82*shadow(p,vec2(-.60,.14),vec2(.19,.37));
+        c*=1.-.76*shadow(p,vec2(-1.92,.01),vec2(.165,.22))-.75*shadow(p,vec2(-1.55,-.22),vec2(.18,.19));
+        c*=1.-.83*shadow(p,vec2(-.49,.274),vec2(.164,.164))-.82*shadow(p,vec2(-.68,-.058),vec2(.17,.17));
+      }else{
+        vec2 q=p-mountFrame.xy;
+        if(dot(q,q)<36.){
+          vec2 front=-mountFrame.zw;
+          vec2 side=vec2(-front.y,front.x);
+          vec2 local=vec2(dot(q,side),dot(q,front));
+          c*=1.-.67*shadow(local,vec2(0.),vec2(.51,1.06));
+          c*=1.-.73*(1.-riderFrame.z)*shadow(p,riderFrame.xy,vec2(.42,.34));
+          vec2 projection=vec2(.83,-1.36);
+          float shade=segment(q,projection-.67*front,projection+.7*front,.43);
+          shade=max(shade,segment(q,projection+.5*front,projection*1.64+1.23*front,.235));
+          for(int i=0;i<4;i++){
+            vec2 foot=prints[i].xy;
+            c*=1.-.83*(1.-prints[i].z)*shadow(p,foot,vec2(.15,.17));
+            shade=max(shade,segment(q,foot-mountFrame.xy,projection+(i<2?.53:-.62)*front,.086)*(1.-prints[i].z*.6));
+          }
+          vec2 seat=riderFrame.xy-mountFrame.xy;
+          vec2 shoulder=seat+projection*(1.43+.61*riderFrame.z)+riderFrame.w*front;
+          shade=max(shade,segment(q,seat+projection*(.7+.74*riderFrame.z),shoulder,.245));
+          shade=max(shade,segment(q,shoulder,shoulder+.32*projection,.148));
+          shade=max(shade,segment(q,shoulder,shoulder+.51*front-.28*projection,.095));
+          c*=1.-.55*shade;
+        }
+      }
       c*=1.-.61*shadow(p,vec2(3.51,-4.6),vec2(.48,.33))-.7*shadow(p,vec2(2.39,-2.4),vec2(.38,.32));
       c*=1.-.79*shadow(p,vec2(2.46,-.43),vec2(.55,.48))-.64*shadow(p,vec2(1.78,.11),vec2(.39,.36));
       c*=1.-.74*shadow(p,vec2(1.405,.375),vec2(.27,.23))-.61*shadow(p,vec2(-.164,-1.14),vec2(.22,.23));
@@ -105,13 +139,22 @@ export function land(u: Air, maps: Wardrobe['maps']) {
 }
 
 // Staggered wood edges. Each crown is cut through by gaps of several sizes.
-export function wood(u: Air) {
+function forest() {
   const rnd = dice(37);
-  const vertices: number[] = [], uv: number[] = [], idx: number[] = [];
+  const trees = [];
   for (let i = 0; i < 1750; i++) {
     const z = -25 - rnd() * 160, x = (rnd() - .5) * (-z * 2 + 25);
     if (Math.abs(x + z * .31) < 18 && z > -80 || Math.sin(x * .085 + z * .07) > .24) continue;
     const h = (2 + 6 * rnd()) * (1 + .28 * Math.sin(x * .5)), w = h * (.22 + rnd() * .27), y = rise(x, z) - .5;
+    trees.push({ x, y, z, h, w });
+  }
+  return trees;
+}
+export const woodland = forest();
+
+export function wood(u: Air) {
+  const vertices: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (const {x, y, z, w, h} of woodland) {
     const j = vertices.length / 3;
     vertices.push(x - w, y, z, x + w, y, z, x - w, y + h, z, x + w, y + h, z);
     uv.push(-1, 0, 1, 0, -1, 1, 1, 1);
@@ -121,7 +164,7 @@ export function wood(u: Air) {
   geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
   geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
   return new T.Mesh(geo, new T.ShaderMaterial({
-    uniforms: u,
+    uniforms: u, side: T.DoubleSide,
     vertexShader: 'varying vec2 coord;' + world.replace('void main(){', 'void main(){coord=uv;'),
     fragmentShader: atmosphere + /* glsl */ `
     varying vec2 coord;

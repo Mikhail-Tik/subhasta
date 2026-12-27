@@ -1,3 +1,6 @@
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { seat } from './seat';
+import { smooth, type Ride } from './ride';
 import * as T from 'three';
 import type { Figure } from '../../types/sandbox';
 import { glove } from './glove';
@@ -5,10 +8,48 @@ import { person, plantBoots } from './portrait';
 import { Carving, LEATHER, LINEN, METAL } from './carving';
 import type { Wardrobe } from './skins';
 
+// The metalwork, seams and coat tails have rigid weights in the same bind
+// space as the gloves. One skin, one upload, and a finish for each panel.
+function bindTrim(officer: ReturnType<typeof person>, material: T.MeshStandardMaterial) {
+  const coat = officer.man.getObjectByName('Coat') as T.SkinnedMesh;
+  const parts: T.BufferGeometry[] = [];
+  for (const key of ['chest', 'pelvis', 'armL', 'armR', 'handL', 'handR']) {
+    const joint = officer.bones[key], bone = coat.skeleton.bones.indexOf(joint);
+    for (const item of [...joint.children]) {
+      if (!(item instanceof T.Mesh)) continue;
+      const g = item.geometry as T.BufferGeometry;
+      const n = g.getAttribute('position').count;
+      const finish = new T.BufferAttribute(new Float32Array(n * 3), 3);
+      const weights = new T.BufferAttribute(new Uint8Array(n * 4), 4);
+      const indices = new T.BufferAttribute(new Uint16Array(n * 4), 4);
+      for (let i = 0; i < n; i++) {
+        indices.setX(i, bone);
+        weights.setX(i, 1);
+        const cuff = key.startsWith('arm') && g.getAttribute('kind').getX(i) === LEATHER;
+        finish.setXYZ(i, cuff ? .83 : item.material.roughness, cuff ? 0 : item.material.metalness, key === 'pelvis' ? 1 : 0);
+      }
+      g.setAttribute('skinIndex', indices);
+      g.setAttribute('skinWeight', weights);
+      g.setAttribute('finish', finish);
+      parts.push(g);
+      item.removeFromParent();
+    }
+  }
+  const mesh = new T.SkinnedMesh(mergeGeometries(parts), material);
+  mesh.bind(coat.skeleton, coat.bindMatrix);
+  mesh.name = 'Uniform';
+  mesh.boundingSphere = new T.Sphere(new T.Vector3(0, 1, 0), 1.45);
+  coat.parent!.add(mesh);
+}
+
 export function officer(f: Figure, assets: Wardrobe) {
   const officer = person(assets, 8, 'cap', 0x23382e, 0x343932);
   const { man: mesh, turn, attach } = officer;
+  const boots = seat(officer.bones);
   const palm = glove(officer);
+  const seated = { value: 0 };
+  const head = mesh.getObjectByName('Face')!;
+  const cap = officer.bones.skull;
   const sash = new Carving();
   // Overlapping tails, silver sash, hip straps and scabbard, following
   // the officer cut in field3d/geometry.ts in the axes of this skeleton.
@@ -31,24 +72,73 @@ export function officer(f: Figure, assets: Wardrobe) {
   sash.line([[.216, .283, -.562], [.215, .251, -.596]], .016, 0x99734c, METAL, .71, 5);
   sash.line([[.205, .913, .061], [.19, .997, .162]], .013, 0x392817, LEATHER, 1, 12);
   sash.line([[.195, .985, .15], [.251, .936, .163], [.262, .889, .091], [.194, .91, .051]], .006, 0x996632, METAL, 1, 18);
-  attach('pelvis', new T.Mesh(sash.finish(), new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .8 })));
+  const coat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .8 });
+  coat.onBeforeCompile = shader => {
+    shader.uniforms.seated = seated;
+    shader.vertexShader = 'uniform float seated; attribute vec3 finish; varying vec2 surfaceFinish;\n' + shader.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
+      #include <begin_vertex>
+      surfaceFinish=finish.xy;
+      float hem=seated*finish.z*(1.-smoothstep(.70,.98,position.y));
+      transformed.x+=sign(position.x)*hem*.192;
+      transformed.z-=.14*hem;
+      transformed.y+=hem*(.95-position.y)*.67;
+    `);
+    shader.fragmentShader = 'varying vec2 surfaceFinish;\n' + shader.fragmentShader
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=surfaceFinish.x;')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=surfaceFinish.y;');
+  };
+  attach('pelvis', new T.Mesh(sash.finish(), coat));
+  bindTrim(officer, coat);
   mesh.rotation.y = Math.PI + T.MathUtils.degToRad(f.turn!);
   mesh.scale.setScalar(f.height! / 1.745);
   mesh.position.set(f.at[0], 0, f.at[1]);
   turn('thighL', -.156, .12, .062); turn('shinL', .265); turn('footL', -.109, .09, -.062);
   turn('thighR', .039, -.23, .058); turn('footR', -.039, -.07, -.058);
   plantBoots(mesh, officer.bones);
-  turn('upperL', .14, .25, .13); turn('armL', -.49, .13); turn('handL', -.11);
-  function pose(t: number) {
+  boots.remember();
+  const start = mesh.position.clone(), facing = mesh.quaternion.clone();
+  const up = new T.Vector3(0, 1, 0), reverse = new T.Quaternion().setFromAxisAngle(up, Math.PI);
+  const target = new T.Vector3(), orientation = new T.Quaternion();
+  const poseLeft = (s: number) => palm.left(s);
+  let raised = false;
+  function position(ride: Ride | undefined, horse: T.Mesh, progress: number, eyes: boolean) {
+    const lift = smooth((progress - .1) / .65);
+    const height = ride?.seat ?? 0;
+    head.visible = cap.visible = !eyes;
+    seated.value = lift;
+    if (progress > 0) {
+      boots.pose(progress, height);
+      target.set(.55 * (1 - smooth((progress - .26) / .51)), .668 + height, .008).applyMatrix4(horse.matrixWorld);
+      target.y += .168 * Math.sin(Math.PI * smooth((progress - .17) / .83));
+      mesh.position.lerpVectors(start, target, lift);
+      mesh.quaternion.slerpQuaternions(facing, orientation.multiplyQuaternions(horse.quaternion, reverse), smooth(progress / .77));
+      raised = true;
+    } else if (raised) {
+      boots.pose(0, 0);
+      mesh.position.copy(start);
+      mesh.quaternion.copy(facing);
+      raised = false;
+    }
+  }
+  function pose(t: number, horse: T.Mesh, ride?: Ride, progress = 0, eyes = false) {
+    position(ride, horse, progress, eyes);
     const breath = Math.sin(1.73 * t), bias = Math.sin(.73 * t);
-    turn('spine', .053, .008, -.046);
-    turn('chest', .045 + .009 * breath, -.066, .027);
-    turn('neck', .045, .08);
-    turn('skull', -.15 - .095 * Math.sin(.85 * t), .16 + .135 * Math.sin(.57 * t), .028 * bias);
-    turn('upperR', -.684 - .021 * bias, .01, -.056);
-    turn('armR', -1.13 - .041 * breath, .11);
-    turn('handR', .11, .067, -.014);
-    return palm();
+    const w = smooth(progress), split = smooth((progress - .26) / .59);
+    const lean = (ride?.lean ?? 0) + .32 * Math.sin(Math.PI * w);
+    const hands = ride?.hands ?? 0;
+    const resting = 1 - w;
+    turn('spine', .053 + .57 * lean, .008 * resting, -.046 * resting - (ride?.roll ?? 0) * .54);
+    turn('chest', .045 + .009 * breath + .43 * lean, -.066 * resting, .027 * resting);
+    turn('neck', .045 - .27 * lean, .08 * resting);
+    turn('skull', -.15 * resting - .095 * Math.sin(.85 * t) * resting - .47 * lean,
+      .16 * resting + .135 * Math.sin(.57 * t) * resting, .028 * bias);
+    turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands, .01, -.056 - .009 * w);
+    turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands, .11 + .262 * w);
+    turn('handR', .11 - .13 * w, .067 + .106 * w, -.014 - .092 * w);
+    turn('upperL', .14 + split * (-.766 - lean + hands), .25 * (1 - split), .13 - split * .063);
+    turn('armL', -.49 + split * (-.912 - .034 * breath + .76 * hands), .13 - split * .5);
+    turn('handL', -.11 + .083 * split, -.17 * split, .101 * split);
+    return { right: palm.right(1), left: poseLeft(split), split };
   }
   return { mesh, pose };
 }

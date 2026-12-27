@@ -1,0 +1,152 @@
+import { column } from './formation';
+import { surfaceHeight, woodland } from './land';
+
+export const headings = { walk: 1, trot: 2, gallop: 3 } as const;
+export type Gait = keyof typeof headings;
+export type Obstacle = readonly [x: number, z: number, radius: number, tall?: boolean];
+export const origin = { x: -1.15, z: 0, yaw: -1.76 };
+export const mountTime = 2.16;
+export const tick = 1 / 120;
+const tau = Math.PI * 2;
+const pace = [0, 1.42, 3.18, 5.84];
+const frequency = [1.04, 1.04, 1.54, 1.91];
+const duty = [1, .632, .455, .284];
+// Fore A, fore B, hind A, hind B. A is the horse's right side.
+// Four separate beats, two diagonal pairs, four unequal beats and suspension.
+const beats = [[0, .5, .75, .25], [0, .5, .75, .25], [0, .5, .5, 0], [.537, .326, .15, 0]];
+export const legNames = ['ForeA', 'ForeB', 'HindA', 'HindB'];
+export const smooth = (x: number) => {
+  const k = Math.max(0, Math.min(1, x));
+  return k * k * (3 - 2 * k);
+};
+const mix = (a: number, b: number, f: number) => a + (b - a) * f;
+const approach = (v: number, x: number, d: number) => v + Math.min(d, Math.max(-d, x - v));
+
+const trunks: Obstacle[] = woodland.map(({ x, z, w }) => [x, z, .06 * w, true]);
+export function canStand(x: number, z: number, yaw: number, items: readonly Obstacle[]) {
+  const sx = Math.sin(yaw), sz = Math.cos(yaw);
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i], dx = x - item[0], dz = z - item[1];
+    if (Math.abs(dx) > 2.6 || Math.abs(dz) > 2.6) continue;
+    const u = Math.max(-.685, Math.min(item[3] ? 1.245 : .71, dx * sx + dz * sz));
+    if ((dx - u * sx) ** 2 + (dz - u * sz) ** 2 < (.347 + item[2]) ** 2) return false;
+  }
+  return true;
+}
+
+function foot(i: number) {
+  const side = i % 2 ? -.15 : .15;
+  const z = [-.6906, -.4393, .7649, .4423][i];
+  const x0 = origin.x + Math.cos(origin.yaw) * side + Math.sin(origin.yaw) * z;
+  const z0 = -Math.sin(origin.yaw) * side + Math.cos(origin.yaw) * z;
+  return {
+    x: x0, y: surfaceHeight(x0, z0), z: z0, yaw: origin.yaw, side, rest: z,
+    ox: x0, oz: z0, oy: 0, oa: origin.yaw, arc: 0, planted: true, lift: 0,
+  };
+}
+export type Hoof = ReturnType<typeof foot>;
+
+// Both interactive input and replay use the same fixed steps. During support
+// the anchor is never recomputed from the saddle, even while braking or turning.
+export class Ride {
+  x = origin.x;
+  z = origin.z;
+  yaw = origin.yaw;
+  speed = 0;
+  turn = 0;
+  gait = 0;
+  cycle = 0;
+  elapsed = 0;
+  blend = 0;
+  lift = 0;
+  roll = 0;
+  pitch = 0;
+  seat = 0;
+  lean = 0;
+  hands = 0;
+  blocked = false;
+  readonly feet = [foot(0), foot(1), foot(2), foot(3)];
+  private readonly convoy = column();
+  private traffic: readonly Obstacle[] = [];
+  constructor(readonly obstacles: readonly Obstacle[], public columnTime = 2 + mountTime) {}
+  private clear(x: number, z: number, yaw: number) {
+    return canStand(x, z, yaw, this.obstacles) && canStand(x, z, yaw, this.traffic)
+      && (z > -22 || canStand(x, z, yaw, trunks));
+  }
+
+  step(target: number, steer: number) {
+    this.elapsed += tick;
+    if (this.z < -7 && this.z > -29 && Math.abs(this.x) < 33) {
+      this.traffic = this.convoy(this.columnTime + tick);
+      if (canStand(this.x, this.z, this.yaw, this.traffic)) this.columnTime += tick;
+      else this.traffic = this.convoy(this.columnTime);
+    } else {
+      this.columnTime += tick;
+      if (this.traffic.length) this.traffic = [];
+    }
+    this.speed = approach(this.speed, pace[target], (target === 0 ? 7.8 : 4.6) * tick);
+    this.turn = steer * 1.52 / (1 + .14 * this.speed);
+    const angle = this.yaw + this.turn * tick;
+    if (this.clear(this.x, this.z, angle)) this.yaw = angle;
+    else this.turn = 0;
+    const dx = -Math.sin(this.yaw), dz = -Math.cos(this.yaw);
+    const x = this.x + this.speed * tick * dx, z = this.z + this.speed * tick * dz;
+    this.blocked = !this.clear(x, z, this.yaw);
+    if (!this.blocked) { this.x = x; this.z = z } else this.speed = 0;
+
+    const moving = this.speed > .001 || this.turn !== 0;
+    const mode = this.speed > 4.12 ? 3 : this.speed > 2.15 ? 2 : moving ? 1 : 0;
+    const hz = frequency[mode];
+    this.cycle += hz * tick;
+    this.blend = approach(this.blend, moving ? 1 : 0, tick * 4.2);
+    const phase = this.cycle * tau;
+    const a = Math.cos(phase), b = Math.cos(2 * phase), c = Math.sin(phase);
+    // The rider absorbs a walk through the hips, rises on alternate
+    // diagonals and folds forward over the horse's single galloping arc.
+    const vertical = mode === 3 ? .066 * Math.sin(phase + 2.6) - .022 * b : mode === 2 ? -.048 * b : -.019 * b;
+    this.lift = mix(this.lift, vertical * this.blend, .235);
+    this.roll = mix(this.roll, (.023 * a + this.turn * .028) * this.blend, .14);
+    this.pitch = mix(this.pitch, (mode === 3 ? .078 * c : mode === 2 ? .022 * b : .019 * c) * this.blend, .19);
+    this.seat = mix(this.seat, (mode === 3 ? .052 * (1 + c) : mode === 2 ? .064 * (1 - a) : .009 * (1 + b)) * this.blend, .19);
+    this.lean = mix(this.lean, (mode === 3 ? .29 + .102 * a : mode === 2 ? .112 - .067 * a : .047 + .028 * c) * this.blend, .15);
+    this.hands = mix(this.hands, (mode === 3 ? .046 * c : mode === 2 ? .027 * b : .016 * a) * this.blend, .17);
+
+    for (let i = 0; i < 4; i++) {
+      const f = this.feet[i], fore = i < 2;
+      const u = (this.cycle + 1 - beats[mode][i]) % 1;
+      const swing = moving && u >= duty[mode];
+      if (f.planted) {
+        if (!swing) continue;
+        f.ox = f.x; f.oy = f.y; f.oz = f.z; f.oa = f.yaw;
+        f.arc = 0;
+        f.planted = false;
+      }
+      // Finish a swing already in flight when a command changes the beat.
+      const progress = swing ? (u - duty[mode]) / (1 - duty[mode]) : 1;
+      f.arc = Math.min(progress < f.arc ? 1 : progress, f.arc + tick * (moving ? 5.1 : 4.4));
+      const w = smooth(f.arc);
+      const lead = (.5 * duty[mode] + (1 - duty[mode]) * (1 - f.arc)) / hz;
+      const heading = this.yaw + this.turn * lead;
+      const fx = -Math.sin(heading), fz = -Math.cos(heading);
+      const span = this.speed * lead + (fore ? .535 : -.62);
+      f.x = mix(f.ox, this.x + fx * span - fz * f.side, w);
+      f.z = mix(f.oz, this.z + fz * span + fx * f.side, w);
+      f.yaw = mix(f.oa, heading, w);
+      f.lift = Math.sin(Math.PI * f.arc) ** 2;
+      const clearance = mode === 3 ? .246 : mode === 2 ? .166 : .101;
+      f.y = mix(f.oy, surfaceHeight(f.x, f.z), w) + clearance * f.lift * (fore ? 1 : .83);
+      if (f.arc >= 1) { f.planted = true; f.lift = 0 }
+    }
+    this.gait = mode;
+  }
+}
+
+// A reproducible pass from the same starting point for contact sheets and
+// timings. It only supplies the reins and pace commands used by the player.
+export function pass(gait: Gait, seconds: number, obstacles: readonly Obstacle[]) {
+  const ride = new Ride(obstacles);
+  for (let i = 0; i < 124; i++) ride.step(0, 1);
+  const target = headings[gait];
+  for (let i = 0; i < 165 + Math.round(seconds / tick); i++) ride.step(target, 0);
+  return ride;
+}

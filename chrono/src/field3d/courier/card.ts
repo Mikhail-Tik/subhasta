@@ -2,6 +2,8 @@
 // and c10-bogdanovich-t2-1859-doc editions. No quotation or invented name.
 const lines = [
   'Бородино  ·  27 августа (8 сентября) 1812 года',
+  'E · в седло     W / S · ход     A / D · поворот     Пробел · стой     V · вид',
+  'Мышь · оглянуться     C · прямо     R · к началу     I · дальше',
   'На рассвете Кутузов продиктовал донесение государю. Пакет у вас.',
   'О победе в донесении нет ни слова. Армия отходит к Можайску.',
   'Имя гонца неизвестно. Молодой офицер, его одежда и конь — допущение.',
@@ -39,4 +41,13 @@ export function card(host: HTMLElement) {
   addEventListener('resize', () => show(index));
   host.appendChild(line);
   show(0);
+  let raised = false;
+  return (inSaddle: boolean) => {
+    if (raised === inSaddle) return;
+    raised = inSaddle;
+    line.style.top = inSaddle ? '2.5vh' : '';
+    line.style.bottom = inSaddle ? '' : '3.7vh';
+    line.style.left = inSaddle ? '2.4vw' : '50%';
+    line.style.transform = inSaddle ? 'none' : 'translateX(-50%)';
+  };
 }

@@ -2,6 +2,13 @@ import * as T from 'three';
 import { atmosphere, dice, type Air } from './air';
 import { rise } from './land';
 
+export const treeSites = [
+  [-3.28, -.75, 1.05, .49],
+  [6.7, -7.43, 1.54, -.32],
+  [7.34, -8.5, 1.04, -.12],
+  [-5.5, -14, .94, -.6],
+] as const;
+
 // Separate hanging sprays break the outline of the nearer trees.
 export function boughs(u: Air, maps: Record<string, T.Texture>) {
   const rnd = dice(94), v: number[] = [], marks: number[] = [], idx: number[] = [];
@@ -51,10 +58,7 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
       }
     }
   }
-  tree(-3.28, -.75, 1.05, .49);
-  tree(6.7, -7.43, 1.54, -.32);
-  tree(7.34, -8.5, 1.04, -.12);
-  tree(-5.5, -14, .94, -.6);
+  for (const [x, z, k, lean] of treeSites) tree(x, z, k, lean);
   const geo = new T.BufferGeometry();
   geo.setAttribute('position', new T.Float32BufferAttribute(v, 3));
   geo.setAttribute('leaf', new T.Float32BufferAttribute(marks, 1));

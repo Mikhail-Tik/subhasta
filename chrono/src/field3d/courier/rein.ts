@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { Grip } from './glove';
 
 // Two ends of the same leather strap. Its loose bight hangs from the fist.
 // The contact point is measured in the bent hand, not at the wrist.
@@ -7,7 +8,8 @@ export function reins() {
   const geometry = new T.BufferGeometry();
   const p = new T.BufferAttribute(new Float32Array((count + 1) * 8 * 3), 3);
   p.setUsage(T.StreamDrawUsage);
-  geometry.setAttribute('normal', new T.BufferAttribute(new Float32Array(p.array.length), 3).setUsage(T.StreamDrawUsage));
+  const normal = new T.BufferAttribute(new Float32Array(p.array.length), 3).setUsage(T.StreamDrawUsage);
+  geometry.setAttribute('normal', normal);
   const idx: number[] = [];
   const color: number[] = [];
   for (let j = 0; j < 2; j++) for (let i = 0; i <= count; i++) {
@@ -25,34 +27,46 @@ export function reins() {
   mesh.frustumCulled = false;
   const v = new T.Vector3(), side = new T.Vector3(), across = new T.Vector3();
   // Keep the centreline, tangent scratch space and streaming buffers across poses.
-  const curve = new T.CatmullRomCurve3(Array.from({length: 6}, () => new T.Vector3()));
-  const [end, bow, thumb, palm, lower, tip] = curve.points;
-  const tangent = new T.Vector3(), previous = new T.Vector3();
-  function update(bit: T.Matrix4, grip: T.Vector3, t: number) {
+  const curve = new T.CatmullRomCurve3(Array.from({ length: 7 }, () => new T.Vector3()));
+  const [end, bow, thumb, palm, exit, lower, tip] = curve.points;
+  const tangent = new T.Vector3(), previous = new T.Vector3(), next = new T.Vector3();
+  const direction = new T.Vector3();
+  const hang = new T.Vector3(), flank = new T.Vector3();
+  function update(bit: T.Matrix4, grip: Grip, t: number, other: Grip = grip, split = 0) {
+    flank.setFromMatrixColumn(bit, 0).normalize();
+    hang.copy(grip.exit).lerp(other.exit, .5 * split).addScaledVector(flank, .066 * Math.sin(t * 1.6) * (1 - split));
+    hang.y -= .39 - split * .232;
     for (let j = 0; j < 2; j++) {
-      const sign = 2 * j - 1;
+      const sign = j * 2 - 1, share = j ? 0 : split;
       end.set(sign * .081, 1.462, -1.318).applyMatrix4(bit);
-      bow.set(0, -.049, sign * .032).add(v.copy(end).lerp(grip, .45));
-      thumb.set(.02, .035, sign * .004).add(grip);
-      palm.set(-.017, -.034, sign * .004).add(grip);
-      lower.set(-.025 + sign * .035, -.26, sign * .026 + .05).add(grip);
-      tip.set(.066 * Math.sin(t * 1.6), -.43, .075).add(grip);
+      thumb.copy(grip.top).lerp(other.top, share);
+      palm.copy(grip.palm).lerp(other.palm, share);
+      exit.copy(grip.exit).lerp(other.exit, share);
+      bow.copy(end).lerp(thumb, .49).addScaledVector(flank, sign * (.042 + split * .011));
+      bow.y -= .054 - .036 * split;
+      lower.copy(exit).lerp(hang, .58).addScaledVector(flank, sign * .038);
+      tip.copy(hang);
       for (let i = 0; i <= count; i++) {
         const a = i / count;
-        curve.getPoint(a, v);
-        curve.getPoint(Math.max(0, a - .0001), previous);
-        curve.getPoint(Math.min(1, a + .0001), tangent).sub(previous).normalize();
+        if (!i) previous.copy(curve.getPoint(0, next));
+        v.copy(next);
+        curve.getPoint(Math.min(1, (i + 1) / count), next);
+        tangent.subVectors(next, previous).normalize();
+        previous.copy(v);
         side.set(.18, .18, 1).cross(tangent).normalize();
         across.crossVectors(side, tangent);
         const angle = .37 + 1.2 * Math.sin(4 * a) + j * .55;
         side.applyAxisAngle(tangent, angle); across.applyAxisAngle(tangent, angle);
         for (let b = 0; b < 4; b++) {
           const s = (b === 0 || b === 3 ? 1 : -1) * .009, w = (b < 2 ? 1 : -1) * .002;
-          p.setXYZ((j * (count + 1) + i) * 4 + b, v.x + s * side.x + w * across.x, v.y + s * side.y + w * across.y, v.z + s * side.z + w * across.z);
+          const index = (j * (count + 1) + i) * 4 + b;
+          direction.copy(side).multiplyScalar(s * .22).addScaledVector(across, w * 5).normalize();
+          normal.setXYZ(index, direction.x, direction.y, direction.z);
+          p.setXYZ(index, v.x + s * side.x + w * across.x, v.y + s * side.y + w * across.y, v.z + s * side.z + w * across.z);
         }
       }
     }
-    p.needsUpdate = true; geometry.computeVertexNormals();
+    p.needsUpdate = normal.needsUpdate = true;
   }
   return { mesh, update };
 }

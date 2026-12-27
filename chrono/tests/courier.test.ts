@@ -1,0 +1,139 @@
+import { readFileSync } from 'node:fs';
+import * as T from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { describe, expect, it } from 'vitest';
+import { course } from '../src/field3d/courier/course';
+import { column } from '../src/field3d/courier/formation';
+import { Journey } from '../src/field3d/courier/journey';
+import { surfaceHeight } from '../src/field3d/courier/land';
+import { legs } from '../src/field3d/courier/legs';
+import { canStand, headings, mountTime, origin, pass, Ride, tick, type Gait } from '../src/field3d/courier/ride';
+
+const items = course();
+const gaits = Object.keys(headings) as Gait[];
+
+async function hoofProbe() {
+  const buffer = readFileSync('src/field3d/courier/bay.glb');
+  const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(buffer).buffer, '');
+  const body = new T.Group();
+  body.add(scene);
+  body.updateMatrixWorld();
+  const bones: Record<string, T.Bone> = {};
+  scene.traverse(o => { if ((o as T.Bone).isBone) bones[o.name] = o as T.Bone });
+  const solve = legs(bones);
+  const shoes = scene.getObjectByName('Feet') as T.SkinnedMesh;
+  const sole = [0, 1, 2, 3].map(() => [] as number[]);
+  const vertex = new T.Vector3(), p = shoes.geometry.getAttribute('position');
+  for (let i = 0; i < p.count; i++) {
+    vertex.fromBufferAttribute(p, i);
+    if (vertex.y > .006) continue;
+    sole[(vertex.z > 0 ? 2 : 0) + (vertex.x < 0 ? 1 : 0)].push(i);
+  }
+  // Check actual skinned vertices at opposite ends of each sole. Holding
+  // just an ankle still would not catch a hoof pivoting on the spot.
+  const markers = sole.map(s => {
+    expect(s.length).toBeGreaterThan(1);
+    s.sort((a, b) => p.getZ(a) - p.getZ(b));
+    return [s[0], s[s.length - 1]];
+  });
+  return (r: Ride) => {
+    const { x, z, pitch, yaw, roll, lift } = r;
+    const dx = .55 * Math.sin(yaw), dz = .55 * Math.cos(yaw);
+    const slope = Math.atan2(surfaceHeight(x - dx, z - dz) - surfaceHeight(x + dx, z + dz), 1.1);
+    body.rotation.set(pitch + slope, yaw, roll, 'YXZ');
+    body.position.set(x + Math.cos(yaw) * roll, surfaceHeight(x, z) + lift, z - Math.sin(yaw) * roll);
+    body.updateMatrixWorld();
+    solve(body.matrixWorld, r);
+    body.updateMatrixWorld();
+    return markers.map(s => s.map(i => shoes.getVertexPosition(i, new T.Vector3()).applyMatrix4(shoes.matrixWorld)));
+  };
+}
+
+describe('G-1 · courier', () => {
+  it.each(gaits)('holds all four soles fixed during support, including a turn and braking · %s', async gait => {
+    const sample = await hoofProbe();
+    const ride = pass(gait, 0, items);
+    const tracked = [0, 0, 0, 0], lifted = [0, 0, 0, 0];
+    let previous = sample(ride), last = ride.feet.map(f => f.planted);
+    let drift = 0, height = 0, suspension = 0;
+    for (let i = 0; i < 330; i++) {
+      ride.step(i < 170 ? headings[gait] : 0, i >= 123 && i < 153 ? 1 : 0);
+      const current = sample(ride);
+      if (!ride.feet.some(f => f.planted)) suspension++;
+      ride.feet.forEach((f, j) => {
+        if (f.lift > .8) lifted[j]++;
+        if (!f.planted || !last[j]) return;
+        tracked[j]++;
+        for (let k = 0; k < 2; k++) {
+          drift = Math.max(drift, previous[j][k].distanceTo(current[j][k]));
+          height = Math.max(height, Math.abs(current[j][k].y - surfaceHeight(f.x, f.z)));
+        }
+      });
+      previous = current;
+      last = ride.feet.map(f => f.planted);
+    }
+    expect(Math.min(...lifted)).toBeGreaterThan(3);
+    expect(Math.min(...tracked)).toBeGreaterThan(40);
+    expect(drift).toBeLessThan(1e-6);
+    expect(height).toBeLessThan(.006);
+    expect(suspension > 0).toBe(gait !== 'walk');
+    expect(ride.speed).toBe(0);
+    expect(ride.feet.every(f => f.planted)).toBe(true);
+  });
+
+  it.each(gaits)('repeats the pose exactly when rewinding and switching cameras · %s', gait => {
+    const journey = new Journey(items);
+    journey.start(gait, .46);
+    const state = JSON.stringify(journey.ride);
+    const t = journey.time;
+    journey.advance(.7);
+    journey.start(gait, .46, 'rear');
+    expect(journey.time).toBe(t);
+    expect(JSON.stringify(journey.ride)).toBe(state);
+    journey.start(gait, .46, 'side');
+    expect(JSON.stringify(journey.ride)).toBe(state);
+    expect(journey.ride.gait).toBe(headings[gait]);
+  });
+
+  it('clears the hat before retreating and changes view without changing pace', () => {
+    const a = new Journey(items), b = new Journey(items);
+    const camera = new T.PerspectiveCamera(), horse = new T.Mesh();
+    for (const j of [a, b]) {
+      j.advance(mountTime + tick);
+      expect(j.inSaddle).toBe(true);
+      j.start('walk', .32);
+    }
+    a.third = true;
+    const last = new T.Vector3();
+    for (let i = 0; i < 215; i++) {
+      if (i === 106) a.third = false;
+      a.advance(tick);
+      b.advance(tick);
+      a.frame(camera, horse);
+      if (i) expect(camera.position.distanceTo(last)).toBeLessThan(.1);
+      if (!a.eyes && camera.position.length() < 3.1) expect(camera.position.y).toBeGreaterThan(2.62);
+      last.copy(camera.position);
+    }
+    expect(a.back).toBe(0);
+    expect(JSON.stringify(a.ride)).toBe(JSON.stringify(b.ride));
+  });
+
+  it('does not cross a trunk, a person, a fire, the wheel or a moving column, even at speed', () => {
+    expect(canStand(origin.x, origin.z, origin.yaw, items)).toBe(true);
+    for (const [x, z] of [[-3.28, -.75], [1.98, -2.76], [2.46, -.43], [2.8, -2]]) {
+      expect(canStand(x, z, 0, items)).toBe(false);
+    }
+    const traffic = column();
+    for (const angle of [0, -.35, -.72, -1.24, -1.64, 1.26]) {
+      const ride = new Ride(items);
+      ride.yaw = angle;
+      for (let n = 0; n < 500; n++) {
+        ride.step(3, 0);
+        expect(canStand(ride.x, ride.z, ride.yaw, items)).toBe(true);
+        expect(canStand(ride.x, ride.z, ride.yaw, traffic(ride.columnTime))).toBe(true);
+        if (ride.blocked) break;
+      }
+      if (!angle) expect(ride.blocked).toBe(true);
+    }
+  });
+});

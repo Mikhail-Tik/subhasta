@@ -14,7 +14,11 @@ export function morning(time: T.IUniform<number>) {
   grain.minFilter = T.LinearMipMapLinearFilter;
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
-  return { time, grain: { value: grain }, opening: { value: -.08 } };
+  return {
+    time, grain: { value: grain }, opening: { value: -.08 },
+    mountFrame: { value: new T.Vector4() }, riderFrame: { value: new T.Vector4() },
+    prints: { value: Array.from({ length: 4 }, () => new T.Vector3()) },
+  };
 }
 export type Air = ReturnType<typeof morning>;
 

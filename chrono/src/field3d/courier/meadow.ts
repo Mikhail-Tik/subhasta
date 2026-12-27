@@ -59,6 +59,7 @@ export function meadow(u: Air) {
     uniforms: u, side: T.DoubleSide,
     vertexShader: /* glsl */ `
       uniform float time;
+      uniform vec4 mountFrame;
       attribute vec2 stem;
       varying vec3 pos;
       varying vec3 col;
@@ -67,7 +68,7 @@ export function meadow(u: Air) {
         pos.x+=stem.y*stem.y*.27*sin(pos.z*2.+pos.x*3.-time*1.75+sin(pos.x*9.));
         col=mix(vec3(.095,.124,.103),vec3(.266,.256,.166),stem.x*.54)*(.36+min(1.,stem.y*5.));
         col*=.53+.19*stem.x;
-        col*=1.-.61*exp(-length((pos.xz+vec2(1.15,0.))*vec2(.87,1.9)));
+        col*=1.-.61*exp(-length((pos.xz-mountFrame.xy)*vec2(.87,1.9)));
         vec2 d=pos.xz-vec2(2.8,-2.);
         col+=vec3(.62,.24,.062)*min(1.,stem.y*8.)/(.2+dot(d,d));
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
