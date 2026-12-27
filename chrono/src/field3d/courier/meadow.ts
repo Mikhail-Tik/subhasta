@@ -4,57 +4,76 @@ import { rise } from './land';
 
 // Folded tufts. Individual stems take the wind only above the first node.
 export function meadow(u: Air) {
-  const rnd = dice(812), p: number[] = [], tint: number[] = [];
-  // Put the ground behind the camera at the end of one shared index buffer.
-  // Only the visible prefix needs to go through the vertex shader. All blades
-  // remain resident, including those visible only from the distant mark.
-  const rows = Array.from({ length: 10 }, () => ({ indices: [] as number[], box: new T.Box3(), end: 0 }));
-  let idx: number[] = [];
-  function blade(x: number, y: number, z: number, dx: number, dz: number, h: number, w: number, k: number, seed: boolean) {
-    const j = p.length / 3;
-    p.push(x - w, y, z, x + w, y, z, x + .38 * dx - w * .64, y + .61 * h, z + dz * .4, x + .38 * dx + w * .64, y + .61 * h, z + dz * .4, x + dx, y + h, z + dz);
-    tint.push(k, 0, k, 0, k, .59 * h, k, .59 * h, k, h);
-    idx.push(j, j + 1, j + 2, j + 1, j + 3, j + 2, j + 2, j + 3, j + 4);
-    if (seed) {
-      for (let i = 0; i < 7; i++) {
-        const b = p.length / 3, t = i * .14, a = x + dx * (.68 + .3 * t) + .004 * t * t;
+  // Replay the same seed to size and then fill the final typed buffers.
+  // The camera only needs the ten row bounds and offsets after planting.
+  const rows = Array.from({ length: 10 }, () => ({ box: new T.Box3(), count: 0, end: 0 }));
+  let row = rows[0], count = 0, cursor = 0;
+  const v = new T.Vector3();
+  function vertex(x: number, y: number, z: number, tint: number, height: number) {
+    position.setXYZ(cursor, x, y, z);
+    stem.setXY(cursor, tint, height);
+    row.box.expandByPoint(v.fromBufferAttribute(position, cursor++));
+  }
+  function triangle(a: number, b: number, c: number) {
+    indices[row.end++] = a;
+    indices[row.end++] = b;
+    indices[row.end++] = c;
+  }
+  function plant(sizeOnly: boolean) {
+    const rnd = dice(812);
+    function blade(x: number, y: number, z: number, dx: number, dz: number, h: number, w: number, k: number, seed: boolean) {
+      if (sizeOnly) {
+        count += seed ? 26 : 5;
+        row.count += seed ? 30 : 9;
+        return;
+      }
+      const j = cursor;
+      vertex(x - w, y, z, k, 0);
+      vertex(x + w, y, z, k, 0);
+      vertex(x + .38 * dx - w * .64, y + .61 * h, z + dz * .4, k, .59 * h);
+      vertex(x + .38 * dx + w * .64, y + .61 * h, z + dz * .4, k, .59 * h);
+      vertex(x + dx, y + h, z + dz, k, h);
+      triangle(j, j + 1, j + 2);
+      triangle(j + 1, j + 3, j + 2);
+      triangle(j + 2, j + 3, j + 4);
+      if (seed) for (let i = 0; i < 7; i++) {
+        const b = cursor, t = i * .14, a = x + dx * (.68 + .3 * t) + .004 * t * t;
         const f = y + h * (.81 + .18 * t);
-        p.push(a - .003, f, z + dz, a + .003, f, z + dz, a + .009 * (i % 2 ? 1 : -1), f + .021, z + dz);
-        tint.push(k * .68, h * .72, k * .63, h * .72, k * .8, h * .74); idx.push(b, b + 1, b + 2);
+        vertex(a - .003, f, z + dz, k * .68, h * .72);
+        vertex(a + .003, f, z + dz, k * .63, h * .72);
+        vertex(a + .009 * (i % 2 ? 1 : -1), f + .021, z + dz, k * .8, h * .74);
+        triangle(b, b + 1, b + 2);
+      }
+    }
+    for (let i = 0; i < 25400; i++) {
+      const z = 6.9 - 26.7 * rnd() ** 2.3, x = (rnd() - .5) * (10 + Math.max(0, -z) * 2);
+      const patch = .5 + .23 * Math.sin(5 * x + 2 * z) + .15 * Math.cos(7 * z - x) + .19 * Math.sin(9 * x - 8 * z);
+      const trail = Math.abs(x - .8 - .50 * Math.sin(z * .64) + .08 * z);
+      const margin = Math.min(trail - .632, Math.hypot(x - 2.8, z + 2) - 1.35, Math.hypot((x + .94) * .66, z) - .55);
+      if (margin < -.38 || margin < .09 + rnd() * .54 - patch * .49 && rnd() > .08) continue;
+      row = rows[Math.max(0, Math.floor(z) + 3)];
+      const k = rnd() * .69 + patch * .57, h = (.023 + .096 * patch + .07 * rnd()) * (margin < .12 ? .26 : 1) * (z < -6 ? 1.54 : 1);
+      const pressure = T.MathUtils.smoothstep(margin + .14 * patch, -.13, .52);
+      const lean = 1.5 * Math.sin(2.7 * z + x) + Math.sin(8 * x + z);
+      for (let j = 0; j < 4 + Math.floor(5 * patch); j++) {
+        const a = rnd() * 6.28, r = rnd() * .11, b = x + Math.cos(a) * r, c = z + Math.sin(a) * r;
+        const long = rnd() < .018 && margin > .13;
+        blade(b, rise(b, c) - .007, c, (.21 + Math.cos(a) * .67 + .26 * lean) * h, (Math.sin(a) * .47 + 1.7 * (1 - pressure)) * h, (.29 + .71 * pressure) * h * (long ? 2.1 : .39 + rnd()), long ? .0015 : .002 + rnd() * .005, k + rnd() * .41, long);
       }
     }
   }
-  for (let i = 0; i < 25400; i++) {
-    const z = 6.9 - 26.7 * rnd() ** 2.3, x = (rnd() - .5) * (10 + Math.max(0, -z) * 2);
-    const patch = .5 + .23 * Math.sin(5 * x + 2 * z) + .15 * Math.cos(7 * z - x) + .19 * Math.sin(9 * x - 8 * z);
-    const trail = Math.abs(x - .8 - .50 * Math.sin(z * .64) + .08 * z);
-    const margin = Math.min(trail - .632, Math.hypot(x - 2.8, z + 2) - 1.35, Math.hypot((x + .94) * .66, z) - .55);
-    if (margin < -.38 || margin < .09 + rnd() * .54 - patch * .49 && rnd() > .08) continue;
-    idx = rows[Math.max(0, Math.floor(z) + 3)].indices;
-    const k = rnd() * .69 + patch * .57, h = (.023 + .096 * patch + .07 * rnd()) * (margin < .12 ? .26 : 1) * (z < -6 ? 1.54 : 1);
-    const pressure = T.MathUtils.smoothstep(margin + .14 * patch, -.13, .52);
-    const lean = 1.5 * Math.sin(2.7 * z + x) + Math.sin(8 * x + z);
-    for (let j = 0; j < 4 + Math.floor(5 * patch); j++) {
-      const a = rnd() * 6.28, r = rnd() * .11, b = x + Math.cos(a) * r, c = z + Math.sin(a) * r;
-      const long = rnd() < .018 && margin > .13;
-      blade(b, rise(b, c) - .007, c, (.21 + Math.cos(a) * .67 + .26 * lean) * h, (Math.sin(a) * .47 + 1.7 * (1 - pressure)) * h, (.29 + .71 * pressure) * h * (long ? 2.1 : .39 + rnd()), long ? .0015 : .002 + rnd() * .005, k + rnd() * .41, long);
-    }
-  }
+  plant(true);
+  let size = 0;
+  for (const r of rows) { r.end = size; size += r.count }
+  const position = new T.BufferAttribute(new Float32Array(count * 3), 3);
+  const stem = new T.BufferAttribute(new Float32Array(count * 2), 2);
+  const indices = new Uint32Array(size);
+  plant(false);
+  for (const r of rows) r.box.expandByVector(new T.Vector3(.25, .01, .01)); // wind
   const geo = new T.BufferGeometry();
-  geo.setAttribute('position', new T.Float32BufferAttribute(p, 3));
-  geo.setAttribute('stem', new T.Float32BufferAttribute(tint, 2));
-  const all: number[] = [];
-  const positions = geo.getAttribute('position');
-  const point = new T.Vector3();
-  for (const row of rows) {
-    for (const i of row.indices) {
-      all.push(i);
-      row.box.expandByPoint(point.fromBufferAttribute(positions, i));
-    }
-    row.box.expandByVector(new T.Vector3(.25, .01, .01)); // wind
-    row.end = all.length;
-  }
-  geo.setIndex(all);
+  geo.setAttribute('position', position);
+  geo.setAttribute('stem', stem);
+  geo.setIndex(new T.BufferAttribute(indices, 1));
   const mesh = new T.Mesh(geo, new T.ShaderMaterial({
     uniforms: u, side: T.DoubleSide,
     vertexShader: /* glsl */ `

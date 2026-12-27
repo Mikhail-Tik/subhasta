@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { describe, expect, it } from 'vitest';
+import { morning } from '../src/field3d/courier/air';
+import { meadow } from '../src/field3d/courier/meadow';
 import { course } from '../src/field3d/courier/course';
 import { column } from '../src/field3d/courier/formation';
 import { Journey } from '../src/field3d/courier/journey';
@@ -50,6 +52,24 @@ async function hoofProbe() {
 }
 
 describe('G-1 · courier', () => {
+  it('keeps the seeded meadow and completes both passes without lost or trailing triangles', () => {
+    const grass = meadow(morning({ value: 0 })).geometry;
+    const count = grass.getAttribute('position').count;
+    expect(count).toBeGreaterThanOrEqual(722798);
+    expect(grass.getAttribute('stem').count).toBe(count);
+    const indices = grass.index!.array;
+    expect(indices.length).toBeGreaterThanOrEqual(1262262);
+    expect(indices.length % 3).toBe(0);
+    let max = 0, invalid = 0;
+    for (let j = 0; j < indices.length; j += 3) {
+      const a = indices[j], b = indices[j + 1], c = indices[j + 2];
+      max = Math.max(max, a, b, c);
+      if (a === b || a === c || b === c) invalid++;
+    }
+    expect(max).toBe(count - 1);
+    expect(invalid).toBe(0);
+  });
+
   it.each(gaits)('holds all four soles fixed during support, including a turn and braking · %s', async gait => {
     const sample = await hoofProbe();
     const ride = pass(gait, 0, items);
