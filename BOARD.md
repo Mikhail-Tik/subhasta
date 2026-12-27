@@ -6692,3 +6692,6 @@
 - branch: `codex/polish-1812` · по поручению автора, только PR
 - files: `chrono/briefs/polish-journal.md`, снимки в `chrono/briefs/polish-1812/`. Файлы исправлений вписываются до работы над ними.
 - accept: Бородино, Смоленск, Москва, Тарутино, Березина и Аустерлиц с земли и издали в разные часы. Новые находки со снимками, повторная съёмка исправлений и замер плавности. Без сцены гонца.
+- files (первый проход): `chrono/src/field3d/works.ts`, `chrono/src/field3d/city.ts`, `chrono/src/field3d/capitals/smolensk.ts`, `chrono/src/field3d/view.ts`, новый `chrono/src/field3d/footing.ts`, `chrono/tests/polish-gate.test.ts`, `chrono/tests/polish-footing.test.ts`, `chrono/tests/polish-rampart.test.ts`.
+- evidence: Смоленск 09:30, в Днепровских воротах сплошная кладка (`city.ts`, `works.ts`), на мосту пешеход под настилом (`view.ts:1276`). Бородино 12:00, в северном люнете ровные полосы на валу (`works.ts:79–105`).
+- accept: видеть сквозь проезд с обеих сторон, пройти поверх моста до схода, на земле видеть неровный гребень насыпи. Проверить в тех же точках.
