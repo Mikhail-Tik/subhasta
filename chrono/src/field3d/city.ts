@@ -16,7 +16,7 @@
    one for the water. */
 import * as THREE from 'three';
 import type { Evidence } from '../types/chronoglobe';
-import type { Roof } from './blaze';
+import { shopBays, SHOP_SILL, type Roof } from './blaze';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { SURFACE_GLSL as PILOT_SURFACES } from './shared/surfaces';
@@ -416,8 +416,20 @@ export class City {
           const quad: XZ[] = [{ x: r.ox, z: r.oz }, { x: r.ox + r.ux * r.len, z: r.oz + r.uz * r.len },
             { x: r.ox + r.ux * r.len + r.nx * ROW_DEPTH, z: r.oz + r.uz * r.len + r.nz * ROW_DEPTH }, { x: r.ox + r.nx * ROW_DEPTH, z: r.oz + r.nz * ROW_DEPTH }];
           this.roofs.push({ x: cx, z: cz, y: this.floor(cx, cz, Math.max(r.len, ROW_DEPTH) / 2), top: town.H + 0.6, rise: ROW_DEPTH * 0.18, ux: r.ux, uz: r.uz,
-            w: r.len * 0.92, d: ROW_DEPTH * 0.92, wood: false, burn: seat.from, seat, long: true, quad });
+            w: r.len * 0.92, d: ROW_DEPTH * 0.92, wood: false, burn: seat.from, seat, long: true, shops: true, quad });
         }
+        continue;
+      }
+      // The narrow arcade along the Kremlin is a single block. Its windows
+      // follow the longer edge and its floor is levelled exactly as in rowsOn.
+      if (b.arcade && p) {
+        const quad = w >= d ? p : [p[1]!, p[2]!, p[3]!, p[0]!];
+        const [a, b1, , d1] = quad;
+        const x = (b1!.x + d1!.x) / 2, z = (b1!.z + d1!.z) / 2;
+        const length = Math.max(w, d), depth = Math.min(w, d);
+        this.roofs.push({ x, z, y: this.floor(x, z, length / 2), top: Math.max(7, b.h) + .6,
+          ux: (b1!.x - a!.x) / length, uz: (b1!.z - a!.z) / length, w: length*.92, d: depth*.92,
+          wood: false, burn: seat.from, seat, long: true, shops: true, rise: depth*.18, quad });
         continue;
       }
       this.roofs.push({ x: b.x, z: b.z, y: g.heightAt(b.x, b.z), top: b.h + 0.6, rise: p && !(b.arcade && Math.min(w, d) > 30) ? b.h * 0.22 : 0, ux: e.x / w, uz: e.z / w, w: w * 0.92, d: d * 0.92, wood: false, burn: seat.from, seat, long: true, ...(p ? { quad: p } : {}) });
@@ -2019,7 +2031,7 @@ function arcadeBlock(geo: Geo, F: Frame, L: number, D: number, H: number, wall: 
   box(geo, F, 0, L, 0, D, 0.3, H, wall, 3, false);
   box(geo, F, -0.25, L + 0.25, -0.25, D + 0.25, H, H + 0.4, TRIM, 3);
   hipRoof(geo, F, -0.4, L + 0.4, -0.4, D + 0.4, H + 0.4, roof, 0.18);
-  const nb = Math.max(1, Math.floor(L / 3.8)), bw = L / nb;
+  const nb = shopBays(L), bw = L / nb;
   for (const [B, back] of [[0, false], [D, true]] as const) {
     if (back && !full) continue;
     const G = back ? new Frame(F.ox + F.ux * L + F.nx * D, F.oz + F.uz * L + F.nz * D, -F.ux, -F.uz, -F.nx, -F.nz, F.y0) : F;
@@ -2034,7 +2046,7 @@ function arcadeBlock(geo: Geo, F: Frame, L: number, D: number, H: number, wall: 
           const t0 = Math.PI - (j / 8) * Math.PI, t1 = Math.PI - ((j + 1) / 8) * Math.PI;
           geo.face([G.P(ac + Math.cos(t0) * r0, -0.05, 2.7 + Math.sin(t0) * r0), G.P(ac + Math.cos(t1) * r0, -0.05, 2.7 + Math.sin(t1) * r0), G.P(ac + Math.cos(t1) * (r0 + 0.22), -0.05, 2.7 + Math.sin(t1) * (r0 + 0.22)), G.P(ac + Math.cos(t0) * (r0 + 0.22), -0.05, 2.7 + Math.sin(t0) * (r0 + 0.22))], TRIM, 3, null, out);
         }
-        windowAt(geo, G, ac, H - 3.3, 0.95, 1.65, 0, true);
+        windowAt(geo, G, ac, H - SHOP_SILL, 0.95, 1.65, 0, true);
       } else onFront(geo, G, ac - (bw - 1) / 2, ac + (bw - 1) / 2, 0.3, 3.4, -0.03, DARK, 4);
     }
     box(geo, G, 0, L, -0.12, 0.05, 4.35, 4.6, TRIM, 3);
