@@ -175,7 +175,7 @@ const drag = async (dx, dy, steps, ms) => {
 };
 
 const loadFrom = Date.now();
-await page.goto(url, { waitUntil: 'load' });
+await page.goto(set === 'courier' ? url + '#courier' : url, { waitUntil: 'load' });
 await until(() => !!window.__chrono?.firstFrame);
 const loadedIn = (Date.now() - loadFrom) / 1000, loadProblems = problems.slice();
 await settle(8000);   // the first screen's parts and the globe's relief, read after the first frame, come in
@@ -211,7 +211,21 @@ const battle = async (id) => {
     await page.keyboard.press('KeyF'); await settle(1000);
   });
 };
-if (set === '1') {
+if (set === 'courier') {
+  // Count frames even on SwiftShader. --against needs at least twenty on both sides.
+  const name = 'courier: at rest';
+  await path(name, () => page.evaluate(() => new Promise(resolve => {
+    let left = 22;
+    const sample = () => --left ? requestAnimationFrame(sample) : resolve();
+    requestAnimationFrame(sample);
+  })));
+  const measured = results[name];
+  if (measured) {
+    const why = overBudget(measured.drawn);
+    console.log('courier', measured.drawn, why);
+    if (!measured.drawn || why.length || measured.error || problems.length) process.exitCode = 1;
+  }
+} else if (set === '1') {
 await path('globe, still', () => settle(4000));
 await path('globe, spun', async () => { await drag(size[0] * 0.3, 0, 30, 3000); await drag(-size[0] * 0.3, size[1] * 0.05, 30, 3000); await settle(800); });
 await path('globe, zoomed in and out', async () => {

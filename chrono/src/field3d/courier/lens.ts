@@ -1,0 +1,61 @@
+import * as T from 'three';
+
+// The pupil follows the subject. Mip levels of the scene double as wide,
+// low-energy diffusion around flame. No exposure or history from a previous frame.
+export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
+  const target = new T.WebGLRenderTarget(1, 1, {
+    colorSpace: T.SRGBColorSpace, generateMipmaps: true, minFilter: T.LinearMipMapLinearFilter,
+    depthTexture: new T.DepthTexture(1, 1, T.UnsignedIntType),
+  });
+  const settings = {
+    plate: { value: target.texture }, zMap: { value: target.depthTexture }, focus: { value: 4.7 },
+    pixel: { value: new T.Vector2() }, near: { value: camera.near }, far: { value: camera.far },
+  };
+  const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
+    depthWrite: false, depthTest: false, uniforms: settings,
+    vertexShader: /* glsl */ `
+      varying vec2 v;
+      void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}
+    `,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D plate,zMap;
+      uniform vec2 pixel;
+      uniform float near,far,focus;
+      varying vec2 v;
+      void main(){
+        float z=texture2D(zMap,v).r;
+        float d=near*far/(far+z*(near-far));
+        float coc=abs(1.-focus/d);
+        float l=log2(1.+max(0.,coc-.16)*min(15.,11./focus)*(.00092/pixel.y));
+        vec3 raw=textureLod(plate,v,0.).rgb;
+        vec3 c=textureLod(plate,v,clamp(l,0.,4.)).rgb;
+        vec3 spread=textureLod(plate,v,4.).rgb;
+        vec3 wide=textureLod(plate,v,6.).rgb;
+        c+=.19*max(vec3(0.),spread-vec3(.14))+.24*max(vec3(0.),wide-vec3(.1));
+        c+=.13*(raw-textureLod(plate,v,1.).rgb)*(1.-smoothstep(.0,1.,l));
+        c=sqrt(max(c,vec3(.0001)));
+        float grey=dot(c,vec3(.25,.6,.15));
+        c=mix(vec3(grey),c,.82);
+        vec2 e=2.*v-1.;
+        c=c*vec3(.95,1.,1.065)*(1.-.17*dot(e,e))+.021*vec3(.48,.67,1.);
+        float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
+        gl_FragColor=vec4(c+grain*.024,1.);
+      }`,
+  }));
+  quad.frustumCulled = false;
+  renderer.info.autoReset = false;
+  return {
+    async prepare(scene: T.Scene) {
+      renderer.setRenderTarget(target);
+      await renderer.compileAsync(scene, camera);
+      renderer.setRenderTarget(null);
+    },
+    focus(distance: number) { settings.focus.value = distance },
+    resize(w: number, h: number) { target.setSize(w, h); settings.pixel.value.set(1 / w, 1 / h) },
+    draw(scene: T.Scene) {
+      renderer.info.reset();
+      renderer.setRenderTarget(target); renderer.render(scene, camera);
+      renderer.setRenderTarget(null); renderer.render(quad, camera);
+    }
+  };
+}

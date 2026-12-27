@@ -1868,6 +1868,7 @@ if (host) {
   Promise.all([json<EraCore>(files.core), json<unknown>(ERAS.world.rivers)]).then(([core, rivers]) => {
     /* a shelf too heavy for one file comes as its pieces, read side by side and put back (core/shelves.ts joinShelf, D-55) */
     const ix = openEra(core, (name) => { const f = files.shelves[name]; return !f ? Promise.resolve({}) : typeof f === 'string' ? json<Shelf>(f) : Promise.all(f.map((p) => json<Record<string, unknown>>(p))).then((ps) => joinShelf(ps) as Shelf); });
+    if (location.hash === '#courier') return import('./field3d/courier').then(({ startCourier }) => startCourier(host));
     if (location.hash === '#bench') return Promise.all([ix.need(...SHELF_NAMES), import('./field3d/bench')]).then(([, { startBench }]) => startBench(host, ix.pkg));
     start(ix, core, era, riversOf(rivers));
     return undefined;

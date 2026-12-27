@@ -19,6 +19,7 @@
 
 | Что | Откуда | Условия |
 | --- | --- | --- |
+| «Рассвет гонца» (`src/field3d/courier/`) | Собственные процедурные модели коня, седла, узды, поводьев, перчатки, деревьев и травы, рельеф, небо и текстуры. Анатомия коня из `shared/horseform.ts`, одежда и скелет из `room/`, ружьё и сума из `room/shapes/field1812.ts`, очаг из `room/hearth.ts` | Работа проекта ChronoGlobe. Сторонних моделей, фотографий и текстур нет. |
 | Рельеф и крупные плитки (`docs/img/relief/`, и нарезанная из них пирамида глобуса `globe/`, `tools/globe_tiles.py`) | Natural Earth II и серый рельеф Natural Earth | общественное достояние |
 | Рельеф крупным планом: уровни 2–6 глобуса (`docs/img/relief/globe/fine/`, `tools/globe_fine.py`) | цвет — Natural Earth; тень и берег — высоты AWS Terrain Tiles (Tilezen) на зумах 7–9: ETOPO1 (NOAA), SRTM и GMTED2010 (USGS), в Европе на зуме 9 EU-DEM (Copernicus) | ETOPO1, SRTM, GMTED — общественное достояние; EU-DEM — свободно с указанием: «produced using Copernicus data and information funded by the European Union — EU-DEM layers» (строка стоит в «О проекте и источниках»). Источники зумов 7–9 — по `docs/data-sources.md` проекта Joerd; британских, австрийских и норвежских данных, у которых свои условия, на этих зумах нет |
 | Реки и береговая линия | Natural Earth, векторные данные | общественное достояние |

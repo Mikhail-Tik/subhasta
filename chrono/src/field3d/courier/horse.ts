@@ -1,0 +1,251 @@
+import * as T from 'three';
+import { along, egg, field, loop, reach, rings, step, type V3, type Volume } from '../shared/form';
+import { BACK, BODY, CREST, FACE, FORE, FORELEG, FRONT, HEAD, HINDLEG, HOOFS, LEG, NECK, SPINE, WHOLE } from '../shared/horseform';
+import { dice, type Air } from './air';
+import { Carving, EAR, EYE, GLEAM, HIDE, LEATHER, LINEN, MANE, METAL } from './carving';
+
+const bay = 0x844a35, dark = 0x211916, hide = 0x41271d, brass = 0xd69a4e, iron = 0xb8a897;
+// A stronger lower jaw, soft tissue around the mouth and the flare of the nostril.
+const skull = [...HEAD,
+  egg([.042, 1.665, -1.097], [.059, .11, .1], .028),
+  egg([.019, 1.407, -1.387], [.05, .052, .079], .028),
+  egg([.024, 1.438, -1.423], [.045, .049, .046], .023),
+  egg([.013, 1.37, -1.342], [.037, .042, .045], .024),
+];
+function skin(k: Carving, list: Volume[], near: Volume[], axis: V3[], rows: number, sides: number, max: number, ends: [number, number]) {
+  const shape = rings(list, near, axis, rows, sides, max, ends), leg = axis[0][0] > 0;
+  for (const sign of leg ? [1, -1] : [1]) {
+    k.rows(shape.length, sides, true, (j, i) => {
+      const { p: [x, y, z], n: [a, b, c] } = shape[j][i];
+      const ao = step(-.04, .16, field(near, x + .16 * a, y + .16 * b, z + .16 * c));
+      const shade = (.38 + .62 * ao) * (leg ? .26 + .74 * step(.32, .81, y) : 1);
+      k.vertex([x * sign, y, z], [a * sign, b, c], bay, HIDE, shade);
+    });
+  }
+}
+
+function face(k: Carving) {
+  const rnd = dice(50);
+  for (const s of [-1, 1]) {
+    // Rolled ears, hollow on the forward face.
+    k.rows(17, 22, true, (j, i) => {
+      const t = j / 16, a = i / 22 * 2 * Math.PI, x = Math.sin(a), z = Math.cos(a);
+      const width = .001 + .035 * Math.sqrt(1 - t) * (.68 + 1.92 * t * (1 - t));
+      k.vertex([s * (.049 + .026 * t + x * width), 1.855 + .15 * t, -1.036 + .016 * t + width * (z * .69 + .67 * step(0, -1, z))],
+        [s * x, .26, z], z < -.4 ? 0x54332a : 0x43251b, EAR, z < -.4 ? .42 : .86);
+    });
+    // Dark limbus and tear line; the bright edge sits inside the upper lid.
+    k.oval([s * .087, 1.756, -1.172], [.017, .015, .023], 0x251509, EYE, s * .31, -.23);
+    k.oval([s * .1, 1.756, -1.176], [.005, .006, .014], 0x090706, EYE, s * .31, -.23);
+    for (const above of [-1, 1]) {
+      const lid: V3[] = [];
+      for (let i = 0; i <= 12; i++) {
+        const a = i / 12, w = Math.sin(a * Math.PI);
+        lid.push([s * (.079 + .018 * w + .006 * a), 1.75 + .009 * a + above * (above > 0 ? .013 : .011) * w, -1.199 + .051 * a]);
+      }
+      k.line(lid, above > 0 ? .0048 : .0034, 0x35221e, HIDE, .69, 22);
+      if (above > 0) for (let i = 2; i < 12; i++) {
+        const [x, y, z] = lid[i];
+        k.line([[x, y, z], [x + s * .006, y - .001, z - .001], [x + s * (.007 + .006 * rnd()), y + .002, z - .003]], .00064, dark, MANE, .09, 4);
+      }
+    }
+    k.oval([s * .102, 1.76, -1.181], [.0024, .0021, .0052], 0xd3e6f4, GLEAM, s * .35);
+    k.oval([s * .104, 1.753, -1.177], [.0014, .0011, .0018], 0xffb568, GLEAM);
+    // Flared rim of the nostril, lower lip, chin whiskers.
+    k.oval([s * .053, 1.439, -1.449], [.014, .023, .017], 0x100d0c, LEATHER, s * .78, -.56);
+    k.line([[s * .066, 1.426, -1.425], [s * .067, 1.445, -1.434], [s * .049, 1.464, -1.456],
+    [s * .035, 1.451, -1.467], [s * .044, 1.43, -1.464]], .006, 0x483832, HIDE, .63, 24);
+    k.line([[s * .001, 1.352, -1.411], [s * .041, 1.361, -1.389], [s * .056, 1.39, -1.351], [s * .05, 1.425, -1.314]], .003, 0x160f0f, HIDE, .6, 18);
+    for (let i = 0; i < 33; i++) {
+      const y = 1.371 + rnd() * .045, z = -1.436 + rnd() * .06;
+      const x = s * reach(skull, [0, y, z], 1, 0, 0, .2);
+      k.line([[x, y, z], [x + s * .01, y - .004, z - .007], [x + s * rnd() * .025, y - .014 * rnd(), z - .02 * rnd()]], .00026, 0x583c2a, MANE, .12, 4);
+    }
+    const cheek: V3[] = [[s * .076, 1.879, -1.036], [s * .095, 1.802, -1.09], [s * .111, 1.706, -1.136], [s * .094, 1.626, -1.192], [s * .074, 1.55, -1.26], [s * .075, 1.478, -1.313]];
+    k.line(cheek, .014, hide, LEATHER, .88, 35, [0, 1, -1]);
+    k.line(cheek.map(([x, y, z]) => [x + s * .0028, y + .006, z - .007]), .0008, 0x996b44, LEATHER, .94, 35);
+    for (const [x, y, z] of [cheek[1], cheek[4], cheek[5]]) {
+      k.oval([x + .004 * s, y, z], [.003, .004, .004], brass, METAL);
+    }
+    k.add(new T.TorusGeometry(.03, .0043, 10, 36).rotateY(Math.PI / 2).translate(s * .078, 1.45, -1.312), iron, METAL);
+    k.oval([s * .078, 1.45, -1.312], [.006, .009, .009], brass, METAL);
+    k.line([[s * .061, 1.858, -1.046], [s * .106, 1.753, -1.029], [s * .113, 1.652, -1.048], [s * .081, 1.548, -1.094], [0, 1.524, -1.104]], .011, hide, LEATHER, 1, 26, [0, 0, 1]);
+    // Rectangular cheek buckle.
+    for (const a of [-1, 1]) {
+      const y = 1.69 + a * .016, z = -1.146 + a * .01;
+      k.line([[s * .115, y - .008, z + .013], [s * .115, y + .008, z - .013]], .0019, brass, METAL, 1, 3);
+      k.line([[s * .115, 1.674 + a * .008, -1.156 - a * .013], [s * .115, 1.706 + a * .008, -1.136 - a * .013]], .0019, brass, METAL, 1, 3);
+    }
+  }
+  // Fitted bands, with raised edges along each side.
+  for (const t of [.177, .7]) {
+    const band = loop(skull, FACE, t, 64, .2);
+    const points = band.at.map((p, i): V3 => [p[0] + band.out[i][0] * .007, p[1] + band.out[i][1] * .007, p[2] + band.out[i][2] * .007]);
+    points.push(points[0]);
+    k.line(points, .014, hide, LEATHER, 1, 80, band.along);
+    for (const side of [-1, 1]) k.line(points.map(([x, y, z]) => [1.028 * x, y + side * .01 * band.along[1], z + side * .01 * band.along[2]]), .0013, 0x9a724d, LEATHER, 1, 80);
+  }
+}
+
+function hair(k: Carving) {
+  const rnd = dice(1773), colour = () => [0x1f1917, 0x30211b, 0x191415, 0x40271f][Math.floor(rnd() * 4)];
+  for (let i = 0; i < 330; i++) {
+    const t = .12 + .88 * rnd(), length = (.65 + .56 * rnd() + .13 * Math.sin(t * 47)) * 1.85;
+    const points: V3[] = [];
+    for (let j = 0; j <= 8; j++) {
+      const h = j / 8, { p, y, z } = along(CREST, t - h * .071), a = -.24 + h * length;
+      const x = Math.sin(a), dy = -Math.cos(a) * z, dz = Math.cos(a) * y;
+      const r = reach(BODY, p, x, dy, dz, .5) + .012 + .007 * rnd();
+      points.push([x * r, p[1] + dy * r - .043 * h * h, p[2] + dz * r + .009 * Math.sin(6 * h + 33 * t)]);
+    }
+    k.line(points, .003 + rnd() * .005, colour(), MANE, .08, 12);
+  }
+  for (let i = 0; i < 99; i++) {
+    const x = (rnd() - .5) * .095, w = rnd();
+    k.line([[x, 1.88, -1.005], [x - .018, 1.888 + w * .004, -1.09], [x * .86, 1.864 + w * .008, -1.155], [x * .68 + .011, 1.856 - .099 * w, -1.171 - .08 * w]], .0028, colour(), MANE, .09, 10);
+    k.line([[x, 1.37, .81], [x, 1.35, .956], [x * 1.67, 1.07, 1.034], [x * 1.88, .73, 1.028 + w * .05], [x * .85, .22 + .27 * rnd(), .93 + w * .18]], .012, colour(), MANE, .16, 16);
+  }
+}
+
+function saddle(k: Carving) {
+  // The blanket follows the barrel on each side of the spine.
+  k.rows(37, 41, false, (j, i) => {
+    const z = (j / 36 - .5) * .91, a = (i / 40 - .5) * 3.52;
+    const x = Math.sin(a), y = Math.cos(a), base: V3 = [0, 1.185, z], r = reach(BODY, base, x, y, 0, .56) + .015;
+    const edge = Math.min(j, 36 - j, i, 40 - i);
+    k.vertex([x * r, base[1] + y * r, z], [x, y, 0], edge === 1 ? 0xad7d48 : edge === 2 ? 0x83241c : 0x24312c, LINEN);
+  });
+  k.oval([0, 1.487, .006], [.235, .066, .335], hide, LEATHER);
+  k.oval([0, 1.503, .269], [.213, .092, .102], 0x342019, LEATHER, 0, .39);
+  k.oval([0, 1.502, -.255], [.19, .063, .077], 0x41271a, LEATHER);
+  // A rolled blanket secured immediately behind the seat.
+  {
+    const r = .081;
+    k.line([[-.31, 1.485, .397], [-.19, 1.537, .398], [0, 1.575, .398], [.19, 1.537, .398], [.31, 1.485, .397]],
+      r, 0x88745e, LINEN, 1, 16);
+  }
+  for (const s of [-1, 1]) {
+    k.oval([s * .31, 1.485, .397], [.009, .078, .079], 0x71614d, LINEN);
+    for (let i = 0; i < 4; i++) k.add(new T.TorusGeometry(.017 + i * .017, .0032, 6, 28).rotateY(Math.PI / 2).translate(s * .32, 1.485, .397), 0x4a3b30, LINEN);
+    for (const y of [-.013, -.005, .003, .011]) k.add(new T.TorusGeometry(.08, .006, 8, 24).rotateY(Math.PI / 2).translate(s * (.21 + y), 1.527, .397), hide, LEATHER);
+    // Raised welt around the leather flap and the keeper over the girth.
+    k.line([[s * .275, 1.438, -.133], [s * .29, 1.366, -.209], [s * .292, 1.255, -.192],
+    [s * .28, 1.191, -.098], [s * .282, 1.226, .067], [s * .29, 1.338, .145], [s * .278, 1.439, .093]], .004, 0x855338, LEATHER, 1, 24);
+    for (const z of [-.157, .146]) k.oval([s * .289, 1.365, z], [.012, .012, .012], brass, METAL);
+    k.oval([s * .246, 1.327, -.028], [.056, .178, .234], 0x54321f, LEATHER, 0, -.28);
+    k.line([[s * .219, 1.45, -.186], [s * .294, 1.228, -.19], [s * .246, 1., -.19], [s * .166, .883, -.19], [0, .832, -.19]], .041, hide, LEATHER, 1, 18, [0, 0, 1]);
+    k.line([[s * .216, 1.45, -.06], [s * .308, 1.323, -.013], [s * .319, 1.14, .031], [s * .308, .988, .025]], .019, 0x321e17, LEATHER, .82, 18, [0, 0, 1]);
+    k.line([[s * .309, .993, .024], [s * .321, .944, -.028], [s * .32, .86, -.041], [s * .32, .86, .092], [s * .32, .944, .073], [s * .309, .993, .024]], .006, iron, METAL, 1, 24);
+    k.line([[s * .309, .856, -.044], [s * .309, .856, .093]], .012, iron, METAL, 1, 3);
+  }
+}
+
+export function mount(u: Air) {
+  const k = new Carving();
+  skin(k, BODY, WHOLE, SPINE, 64, 48, .61, [11, 6]);
+  skin(k, skull, [...skull, ...NECK], FACE, 62, 56, .24, [9, 11]);
+  skin(k, FORE, FRONT, FORELEG, 36, 22, .16, [0, 0]);
+  skin(k, LEG, BACK, HINDLEG, 46, 28, .24, [0, 0]);
+  for (const side of [-1, 1]) for (const [x, z] of HOOFS)
+    k.add(new T.CylinderGeometry(.042, .059, .09, 24).scale(1, 1, 1.14).translate(side * x, .045, z), 0x392c26, LEATHER);
+  face(k); hair(k); saddle(k);
+  const neck = new T.Matrix4(), bit = new T.Matrix4();
+  const material = new T.ShaderMaterial({ uniforms: { ...u, neck: { value: neck } }, vertexColors: true, side: T.DoubleSide, vertexShader: poseShader, fragmentShader: coatShader });
+  const mesh = new T.Mesh(k.finish(), material);
+  mesh.position.set(-1.15, 0, 0); mesh.rotation.y = -1.76;
+  mesh.updateMatrixWorld();
+  const back = new T.Matrix4().makeTranslation(0, -1.36, .58);
+  const pivot = new T.Matrix4().makeTranslation(0, 1.36, -.58);
+  const turn = new T.Euler();
+  function pose(t: number) {
+    turn.set(-.026 + .054 * Math.sin(.84 * t) + .033 * Math.sin(t * 1.93), -.082 - .057 * Math.sin(t * .78), .013 * Math.sin(1.81 * t));
+    neck.makeRotationFromEuler(turn).premultiply(pivot).multiply(back);
+    return bit.multiplyMatrices(mesh.matrixWorld, neck);
+  }
+  return { mesh, pose };
+}
+
+const poseShader = /* glsl */ `
+  uniform float time;
+  uniform mat4 neck;
+  attribute float kind;
+  varying vec3 rest,pos,N,pigment;
+  flat varying int surface;
+  void main(){
+    rest=position;
+    pigment=color;
+    surface=int(kind+.5);
+    vec3 p=position;
+    float w=(1.-smoothstep(-.91,-.49,p.z))*smoothstep(.99,1.21,p.y);
+    if(surface==5) {
+      float turn=smoothstep(.55,.96,sin(time*1.18+step(0.,p.x)*2.1));
+      p.z+=max(0.,p.y-1.873)*turn*.44;
+      p.x+=sign(p.x)*max(0.,p.y-1.873)*turn*.21;
+    }
+    if(surface==1){
+      if(p.z>.8) p.x+=.145*max(0.,1.24-p.y)*sin(time*1.51+p.y*1.4);
+      else p.x+=.004*sin(2.7*time+33.*p.z+3.*p.y);
+    }
+    if(p.z>-.44 && p.z<.5) p.x*=1.+.013*sin(time*1.79)*max(0.,1.-abs(p.y-1.15)*3.4);
+    if(p.y<.99 && p.x<-.05 && p.z<-.3){
+      float t=mod(time+1.5,12.);
+      float move=smoothstep(5.,5.65,t)-smoothstep(8.8,9.54,t);
+      float lift=4.*move*(1.-move);
+      p.y+=lift*.069*(1.-smoothstep(.12,.98,p.y));
+      p.z-=(.128*move+.053*lift)*(1.-smoothstep(.3,1.,p.y));
+    }
+    p=mix(p,(neck*vec4(p,1.)).xyz,w);
+    pos=(modelMatrix*vec4(p,1.)).xyz;
+    N=mat3(modelMatrix)*mix(normal,mat3(neck)*normal,w);
+    gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
+  }`;
+const coatShader = /* glsl */ `
+  uniform sampler2D grain;
+  varying vec3 rest,pos,N,pigment;
+  flat varying int surface;
+  float noise2(vec2 p){return texture2D(grain,p/256.).r;}
+  void main(){
+    vec3 eye=normalize(cameraPosition-pos),n=normalize(N);
+    vec3 c=pigment;
+    vec2 q=vec2(rest.z+.64*rest.x,rest.y-.31*rest.x);
+    float lay=noise2((q*mat2(.76,-.65,.65,.76))*vec2(166.,1420.))-.5;
+    float skin=noise2(q*737.)-.5;
+    float fleck=noise2(q*34.)-.5;
+    float velvet=(1.-smoothstep(1.42,1.57,rest.y))*(1.-smoothstep(-1.33,-1.21,rest.z));
+    float shine=.045, polish=28.;
+    if(surface==0){
+      if(rest.z<-1.08){
+        c=mix(c,vec3(.055,.045,.042),velvet);
+        float stripe=abs(rest.x-.008*sin(rest.y*33.)+.008*fleck);
+        float blaze=(1.-smoothstep(.006,.012,stripe+.007*skin-.017*exp(-pow(abs(rest.y-1.802)*23.,2.))));
+        c=mix(c,vec3(.54,.436,.32),blaze*(1.-smoothstep(-1.19,-1.08,rest.z))*smoothstep(1.495,1.66,rest.y)*(1.-smoothstep(1.812,1.865,rest.y)));
+      }
+      c*=.8+.27*lay+.11*skin+.19*fleck;
+      shine=.11+.036*lay;
+      n=normalize(n+.052*vec3(lay,skin,fleck));
+    }else if(surface==1){
+      shine=.052;polish=17.;
+    }else if(surface==2){
+      c*=1.+skin*.34+fleck*.25;
+      shine=.064;polish=54.;
+    }else if(surface==3){
+      shine=.28;polish=46.;
+    }else if(surface==4){
+      shine=.39;polish=170.;
+    }
+    vec3 sky=normalize(vec3(-.18,.44,-.97));
+    vec3 d=vec3(1.57,.8,2.24)-pos;
+    vec3 fire=normalize(d);
+    vec3 amber=vec3(1.,.376,.109)*6.8/(1.+dot(d,d));
+    float facing=clamp(dot(n,eye),0.,1.);
+    float rim=pow(1.-facing,3.);
+    vec3 light=vec3(.39,.52,.78)*(.56+.44*n.y)+vec3(1.,.74,.61)*max(dot(sky,n),0.)*1.51;
+    light+=amber*max(0.,dot(fire,n));
+    vec3 r=reflect(-eye,n);
+    vec3 gloss=vec3(.58,.72,1.)*pow(max(0.,r.y),3.)*(.42+.23*fleck);
+    gloss+=vec3(1.,.8,.69)*pow(max(0.,dot(r,sky)),polish*.3)*1.4+amber*pow(max(0.,dot(r,fire)),polish);
+    vec3 rgb=c*light+gloss*shine+vec3(.7,.79,.94)*rim*(.024+.17*shine)*max(0.,n.y+.32);
+    if(surface==7)rgb=c;
+    gl_FragColor=vec4(rgb*(.56+.44*smoothstep(.0,.23,pos.y)),1.);
+    #include <colorspace_fragment>
+  }`;

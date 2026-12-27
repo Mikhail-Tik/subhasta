@@ -1,0 +1,82 @@
+import * as T from 'three';
+import { atmosphere, dice, type Air } from './air';
+import { rise } from './land';
+
+// Separate hanging sprays break the outline of the nearer trees.
+export function boughs(u: Air) {
+  const rnd = dice(94), v: number[] = [], marks: number[] = [], idx: number[] = [];
+  function limb(a: T.Vector3, b: T.Vector3, r: number, s: number, leaf = 0) {
+    const j = v.length / 3;
+    v.push(a.x - r, a.y, a.z, a.x + r, a.y, a.z, b.x - s, b.y, b.z, b.x + s, b.y, b.z);
+    marks.push(leaf, leaf, leaf, leaf);
+    idx.push(j, j + 1, j + 2, j + 1, j + 3, j + 2);
+  }
+  function tree(x: number, z: number, k: number, lean: number) {
+    const o = new T.Vector3(x, rise(x, z) - .1, z);
+    let last = o;
+    for (let i = 1; i < 17; i++) {
+      const to = o.clone().add(new T.Vector3((lean * i * .27 + Math.sin(i * .6) * .075) * k, i * .44 * k, Math.sin(i * .81) * .07 * k));
+      limb(last, to, (.178 - i * .009) * k, (.169 - i * .009) * k);
+      last = to;
+      if (i < 5) continue;
+      for (let j = 0; j < 3; j++) {
+        const angle = i * 2.4 + j * 2.08;
+        const len = k * (.72 + 1.35 * rnd()) * (1 - i * .019);
+        const forward = new T.Vector3(Math.cos(angle) * len, len * (.2 + .5 * rnd()), Math.sin(angle) * len);
+        let b = to;
+        for (let m = 0; m < 7; m++) {
+          const end = b.clone().addScaledVector(forward, .18);
+          end.y += k * (.15 - .045 * m + rnd() * .12);
+          end.x += (rnd() - .5) * .25 * k;
+          limb(b, end, k * (.04 - .005 * m), k * (.035 - .005 * m));
+          b = end;
+          if (m < 2) continue;
+          for (let q = 0; q < 3; q++) {
+            let t = b;
+            const length = (.15 + 1.3 * rnd()) * k;
+            const dx = k * (rnd() - .5) * .086;
+            for (let l = 0; l < 9; l++) {
+              const e = t.clone().add(new T.Vector3(dx + (rnd() - .5) * .048, -length * (l + 1) / 51, .018 * k));
+              limb(t, e, .003 * k, .002 * k);
+              const w = k * (.01 + rnd() * .019);
+              const mid = e.clone().add(new T.Vector3(k * (rnd() - .5) * .052, -w * .86, .012));
+              const tip = mid.clone().add(new T.Vector3(mid.x - e.x, -w * 1.49, .006));
+              const shade = .35 + .65 * rnd();
+              limb(e, mid, .002, w, shade);
+              limb(mid, tip, w, .0008, shade);
+              t = e;
+            }
+          }
+        }
+      }
+    }
+  }
+  tree(-3.28, -.75, 1.05, .49);
+  tree(6.7, -7.43, 1.54, -.32);
+  tree(7.34, -8.5, 1.04, -.12);
+  tree(-5.5, -14, .94, -.6);
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(v, 3));
+  geo.setAttribute('leaf', new T.Float32BufferAttribute(marks, 1));
+  geo.setIndex(idx);
+  return new T.Mesh(geo, new T.ShaderMaterial({
+    uniforms: u, side: T.DoubleSide,
+    vertexShader: /* glsl */ `
+      uniform float time;
+      varying vec3 pos;
+      varying float green;
+      attribute float leaf;
+      void main(){
+        pos=position;
+        pos.x+=leaf*.02*sin(time*1.6+pos.z+pos.y*2.);
+        green=leaf;
+        gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
+      }`,
+    fragmentShader: atmosphere + /* glsl */ `
+      varying float green;
+      void main(){
+        float bark=smoothstep(.27,.71,billow(pos.xy*vec2(12.,38.))+n(pos.xy*vec2(17.,7.))*.23);
+        vec3 c=vec3(.04,.048,.05)+mix(vec3(.216,.204,.191)*bark,vec3(.122,.142,.086)*green,step(.01,green));
+        paint(air(c,pos));
+      }`}));
+}

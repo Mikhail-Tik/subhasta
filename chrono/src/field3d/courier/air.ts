@@ -1,0 +1,77 @@
+import * as T from 'three';
+
+export function dice(seed: number) {
+  return () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+}
+
+// The same sampling lattice runs through the clouds, the hollow and the wood.
+export function morning(time: T.IUniform<number>) {
+  const rnd = dice(1812), data = new Uint8Array(256 * 256 * 4);
+  for (let i = 0; i < data.length; i++) data[i] = rnd() * 256;
+  const grain = new T.DataTexture(data, 256, 256);
+  grain.wrapS = grain.wrapT = T.RepeatWrapping;
+  grain.generateMipmaps = true;
+  grain.minFilter = T.LinearMipMapLinearFilter;
+  grain.magFilter = T.LinearFilter;
+  grain.needsUpdate = true;
+  return { time, grain: { value: grain }, opening: { value: -.08 } };
+}
+export type Air = ReturnType<typeof morning>;
+
+export const atmosphere = /* glsl */ `
+  uniform sampler2D grain;
+  uniform float time, opening;
+  varying vec3 pos;
+  float n(vec2 p){ return texture2D(grain, (p+.5)/256.).r; }
+  float billow(vec2 p){
+    mat2 spin = mat2(1.67,1.21,-1.21,1.67);
+    float a = n(p)*.51;
+    p = spin*p; a += n(p)*.26;
+    p = spin*p; a += n(p)*.13;
+    p = spin*p; return a+n(p)*.07+n(spin*p)*.03;
+  }
+  float dawn(vec3 ray){ return exp(-length(ray.xz-vec2(opening,-.96))*3.8); }
+  vec3 bank(vec3 ray){ return vec3(.47,.57,.69)+dawn(ray)*vec3(.46,.224,.095); }
+  vec3 air(vec3 c,vec3 p){
+    vec3 d = p-cameraPosition; float r=length(d);
+    vec2 q = p.xz*vec2(.11,.22)-vec2(.07*time,0.);
+    float top = -.6+3.2*n(q*.4)+n(q)-.4*n(q*3.);
+    float low = 1.-smoothstep(-1.6,1.8,p.y-top);
+    float haze = r*.010 + max(0.,r-7.)*.026*low;
+    return mix(c,bank(normalize(d))*(.68+.31*smoothstep(0.,120.,r)),1.-exp(-haze));
+  }
+  void paint(vec3 c){
+    gl_FragColor=vec4(pow(max(c,vec3(.001)),vec3(2.2)),1.);
+    #include <colorspace_fragment>
+  }
+`;
+export const world = /* glsl */ `
+  varying vec3 pos;
+  void main(){
+    pos=(modelMatrix*vec4(position,1.)).xyz;
+    gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
+  }
+`;
+
+export function sky(u: Air) {
+  const material = new T.ShaderMaterial({
+    uniforms: u, side: T.BackSide, depthWrite: false, vertexShader: world,
+    fragmentShader: atmosphere + /* glsl */ `
+      void main(){
+        vec3 ray=normalize(pos-cameraPosition);
+        float h=max(.001,ray.y), east=dawn(ray);
+        vec2 p=ray.xz/(h+.095)*1.35-vec2(time*.009,0.);
+        float cloud=billow(p+2.*billow(p*.54));
+        float deck=billow(p*2.+vec2(31.,0.));
+        float slit=exp(-abs(h-.083+.038*(deck-.5))*22.);
+        vec3 tint=mix(bank(ray),vec3(.17,.252,.398),1.-exp(-h*4.2));
+        tint+=vec3(.45,.26,.115)*slit*east;
+        float heavy=smoothstep(.23,.68,cloud*.74+deck*.26+h*.35);
+        vec3 lead=vec3(.093,.136,.203)+.23*deck+.073*cloud+east*slit*vec3(.47,.22,.14);
+        paint(mix(tint,lead,heavy*smoothstep(.02,.16,h)*.92));
+      }`,
+  });
+  const dome = new T.Mesh(new T.SphereGeometry(410, 32, 20), material);
+  dome.renderOrder = 9;
+  return dome;
+}
