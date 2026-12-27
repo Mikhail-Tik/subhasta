@@ -67,7 +67,7 @@ import { tie } from '../ui/format';
 import { FieldThings, glassLine, glassOf, isMap, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
 import { settle, type Village } from './village';
 import { Footing } from './footing';
-import { buildRoads, buildWorks, castleCut, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
+import { buildRoads, buildWorks, castleCut, prepareWorks, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
 /** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
@@ -638,7 +638,9 @@ export class FieldView {
       /* L-74: a crossing the records have as a bridge taken up at an hour (schema 2.9): its deck is a mesh of its own, there till then */
       const hour = battleClock(this.o.battle), taken = this.o.battle.features.filter((f) => f.kind === 'bridge' && f.gone && f.point).map((f) => ({ ...g.toLocal(f.point!.lat, f.point!.lng), until: hour(f.gone!.time, f.gone!.date) }));
       const over = crossings(brooks, roads).map((c) => ({ c, until: taken.find((t) => Math.hypot((c.x + c.to.x) / 2 - t.x, (c.z + c.to.z) / 2 - t.z) < 40)?.until }));
-      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null, over.map(({ c, until }) => (until === undefined ? c : { ...c, logs: 'left' as const })), this.footing), wm = worksMaterial(lightShared);
+      const wg = await prepareWorks(breathe, this.lifetime.signal, g, works, villages, this.plan?.masonry ?? null, over.map(({ c, until }) => (until === undefined ? c : { ...c, logs: 'left' as const })), this.footing);
+      if (!wg || this.dead) { wg?.dispose(); return; }
+      const wm = worksMaterial(lightShared);
       for (const { c, until } of over) {
         if (until === undefined) continue;
         const deck = new THREE.Mesh(buildWorks(g, [], [], null, [{ ...c, logs: 'taken' }], this.footing, until), wm);
@@ -819,7 +821,14 @@ export class FieldView {
        is warmed with the rest and not on the frame it is first drawn in */
     await this.furnish();
     if (this.dead) return;
-    try { await this.post.warm(this.o.renderer, this.scene, this.camera); } catch { /* compiled on the first frame instead */ }
+    // The terrain shadow and the full-screen passes have their own scenes.
+    // Compile them with their real targets before the first step on the ground.
+    try {
+      await Promise.all([this.post.warmPasses(this.o.renderer), this.post.warm(this.o.renderer, this.scene, this.camera)]);
+    } catch { /* a driver without precompilation will link on first use */ }
+    if (this.dead) return;
+    this.shadow.bake(this.o.renderer, this.sunNow);
+    await breathe();
     if (this.dead) return;
     this.layer.classList.add('cg-g-ready');
     this.projection.relief = g;

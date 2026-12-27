@@ -41,6 +41,15 @@ const BLUE: [number, number, number] = [0.5, 0.65, 0.79], TILE: [number, number,
 
 class Mesh {
   readonly pos: number[] = []; readonly nor: number[] = []; readonly col: number[] = []; readonly kind: number[] = [];
+  // The two faces of a bank already have smooth vertex normals. Do not
+  // calculate two flat normals, allocate their vectors and overwrite them.
+  bank(p: THREE.Vector3, n: THREE.Vector3, rgb: [number, number, number]): void {
+    this.pos.push(p.x, p.y, p.z);
+    this.nor.push(n.x, n.y, n.z);
+    this.col.push(rgb[0], rgb[1], rgb[2]);
+    this.kind.push(0);
+  }
+
   /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 6 brick under limewash (the Kremlin of 1812, A-33),
      10 + yaw (radians, always > 6.5) the top of a plank deck. */
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, rgb: [number, number, number], k: number): void {
@@ -50,7 +59,29 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], plan: Masonry | null = null, crossings: { x: number; z: number; to: { x: number; z: number }; w: number; logs?: Building['logs'] }[] = [], floor?: Footing, until = Infinity): THREE.BufferGeometry {
+/** A single producer for the synchronous survey tools and the view. The view
+ *  yields between works before submitting any part of the scene for drawing. */
+export function buildWorks(...args: Parameters<typeof stages>): THREE.BufferGeometry {
+  const build = stages(...args);
+  for (;;) {
+    const step = build.next();
+    if (step.done) return step.value;
+  }
+}
+
+export async function prepareWorks(pause: () => Promise<void>, signal: AbortSignal,
+  ...args: Parameters<typeof stages>): Promise<THREE.BufferGeometry | null> {
+  const build = stages(...args);
+  while (!signal.aborted) {
+    await pause();
+    if (signal.aborted) break;
+    const step = build.next();
+    if (step.done) return step.value;
+  }
+  return null;
+}
+
+function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], plan: Masonry | null = null, crossings: { x: number; z: number; to: { x: number; z: number }; w: number; logs?: Building['logs'] }[] = [], floor?: Footing, until = Infinity): Generator<void, THREE.BufferGeometry> {
   /* the log bridges of the plan's roads (field3d/brook.ts) stand among its buildings */
   const masonry: Masonry | null = crossings.length ? { ...(plan ?? { walls: [], towers: [], buildings: [] }), buildings: [...(plan?.buildings ?? []), ...crossings.map((c) => ({ kind: 'bridge' as const, name: '', yaw: 0, l: 0, h: 0, logs: 'whole' as const, ...c }))] } : plan;
   const m = new Mesh();
@@ -111,6 +142,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       const [x, z] = W[n - 1]!, [nx, nz] = VN[n - 1]!;
       sections.push(prof.map(([o, h]) => at(x, z, nx, nz, o, h)));
     }
+    const colours = prof.map((_, q) => tint(q));
     const count = sections.length;
     const normals = sections.map((row, i) => {
       const prev = sections[i - 1] ?? (closed ? sections[count - 1]! : row);
@@ -126,13 +158,9 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       const j = (i + 1) % count, a = sections[i]!, b = sections[j]!, u = normals[i]!, v = normals[j]!;
       for (let q = 0; q < prof.length - 1; q++) {
         floor?.quad(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!);
-        const start = m.nor.length;
-        m.quad(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!, tint(q), 0);
-        let index = start;
-        for (const normal of [u[q]!, v[q]!, v[q + 1]!, u[q]!, v[q + 1]!, u[q + 1]!]) {
-          normal.toArray(m.nor, index);
-          index += 3;
-        }
+        const c = colours[q]!;
+        m.bank(a[q]!, u[q]!, c); m.bank(b[q]!, v[q]!, c); m.bank(b[q + 1]!, v[q + 1]!, c);
+        m.bank(a[q]!, u[q]!, c); m.bank(b[q + 1]!, v[q + 1]!, c); m.bank(a[q + 1]!, u[q + 1]!, c);
       }
     }
     /* an open work's two ends: the section closed down to the ground */
@@ -169,6 +197,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       const cx = T.reduce((q, p) => q + p[0], 0) / T.length, cz = T.reduce((q, p) => q + p[1], 0) / T.length;
       raise(T, closed, cx, cz);
       if (w.palisade && !closed) palisade(T[0]!, T[T.length - 1]!, cx, cz);
+      yield;
       continue;
     }
     if (w.kind === 'fleche') {
@@ -183,6 +212,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; pts.push([Math.sin(a) * 26, Math.cos(a) * 26]); }
       rampart(pts, true, w.x, w.z, w.yaw);
     }
+    yield;
   }
   /* a town's stone house: plastered walls under a hipped iron roof, one or two storeys (a scheme, not a surveyed house) */
   const stoneHouse = (x: number, z: number, yaw: number, l: number, w: number, h: number): void => {

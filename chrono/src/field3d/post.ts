@@ -137,6 +137,29 @@ export class Post {
     return made.then(() => { for (const q of r.info.programs ?? []) q.getUniforms(); });
   }
 
+  /** Compile the glow, rays and print for the targets and tone curves render()
+   *  will use. No renderer state leaks to the globe during the async wait. */
+  async warmPasses(r: THREE.WebGLRenderer): Promise<void> {
+    const was = r.getRenderTarget(), curve = r.toneMapping, material = this.quad.material;
+    const passes: Promise<unknown>[] = [];
+    try {
+      r.setRenderTarget(this.a);
+      for (const m of this.raysOn ? [this.bright, this.blur, this.rays] : [this.bright, this.blur]) {
+        this.quad.material = m;
+        passes.push(r.compileAsync(this.quadScene, this.cam));
+      }
+      r.setRenderTarget(was);
+      r.toneMapping = THREE.ACESFilmicToneMapping;
+      this.quad.material = this.final;
+      passes.push(r.compileAsync(this.quadScene, this.cam));
+    } finally {
+      this.quad.material = material;
+      r.toneMapping = curve;
+      r.setRenderTarget(was);
+    }
+    await Promise.all(passes);
+  }
+
   render(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, time: number): void {
     r.getDrawingBufferSize(this.size);
     const w = Math.max(2, Math.round(this.size.x * this.scale)), h = Math.max(2, Math.round(this.size.y * this.scale));
