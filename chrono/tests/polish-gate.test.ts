@@ -24,3 +24,19 @@ it('Smolensk: the road passes through both faces and the curtain, under a closed
   }
   expect(ray(0, 0, 0, new THREE.Vector3(0, 1, 0), 9)).toBeGreaterThan(0);
 });
+
+it('Smolensk: ten teeth and their gaps on two 12 m survey intervals', () => {
+  const wall = { id: 'test', name: '', pts: [{ x: 0, z: 0 }, { x: 24, z: 0 }], height: 9, thickness: 4 };
+  const gate = { name: 'Днепровская', x: 50, z: 0, height: 15, gate: true, shape: 'square' as const };
+  const geo = buildWorks({ heightAt: () => 0 }, [], [], { walls: [wall], towers: [gate], buildings: [] });
+  const pos = geo.getAttribute('position'), edges = new Set<number>();
+  for (let i = 0; i < pos.count; i++) {
+    if (pos.getX(i) < 25 && pos.getY(i) > 9) edges.add(pos.getX(i));
+  }
+  const xs = [...edges].sort((a, b) => a - b);
+  expect(xs.length).toBe(20);
+  for (let i = 0; i < xs.length; i += 2) {
+    expect(xs[i + 1]! - xs[i]!).toBeCloseTo(2.4 * 0.64);
+    if (i > 0) expect(xs[i]! - xs[i - 2]!).toBeCloseTo(2.4);
+  }
+});

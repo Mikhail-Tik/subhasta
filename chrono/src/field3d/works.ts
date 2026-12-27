@@ -250,12 +250,18 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
           m.quad(a, b, B, A, BRICK, KW);
         };
         wallFace(o1, o0, O1, O0); wallFace(i0, i1, I0, I1); m.quad(O0, I0, I1, O1, BRICK, KW);
-        /* the teeth on the outer edge: every other stretch of the segment */
-        if (k % 2 === 0) {
-          const t0 = V(o0.x - sa.ox * 0.9, top, o0.z - sa.oz * 0.9), t1 = V(o1.x - sb.ox * 0.9, top, o1.z - sb.oz * 0.9);
-          const up = (q: THREE.Vector3): THREE.Vector3 => V(q.x, q.y + tooth, q.z);
-          m.quad(O1, O0, up(O0), up(O1), BRICK, KW); m.quad(t0, t1, up(t1), up(t0), BRICK, KW); m.quad(up(O0), up(t0), up(t1), up(O1), BRICK, KW);
-          m.quad(O0, t0, up(t0), up(O0), BRICK, KW); m.quad(t1, O1, up(O1), up(t1), BRICK, KW);
+        /* In Smolensk sample the parapet independently of the survey's 12 m
+           steps. Допущение — шаг зубцов около 2,4 м, как в схеме выше. */
+        const count = passage ? Math.max(1, Math.round(O0.distanceTo(O1) / 2.4)) : k % 2 === 0 ? 1 : 0;
+        const inner0 = V(o0.x - sa.ox * 0.9, top, o0.z - sa.oz * 0.9), inner1 = V(o1.x - sb.ox * 0.9, top, o1.z - sb.oz * 0.9);
+        const up = (q: THREE.Vector3): THREE.Vector3 => V(q.x, q.y + tooth, q.z);
+        for (let i = 0; i < count; i++) {
+          const left = passage ? (i + 0.18) / count : 0, right = passage ? (i + 0.82) / count : 1;
+          const l = O0.clone().lerp(O1, left), r = O0.clone().lerp(O1, right);
+          const t0 = inner0.clone().lerp(inner1, left), t1 = inner0.clone().lerp(inner1, right);
+          const L = up(l), R = up(r), T0 = up(t0), T1 = up(t1);
+          m.quad(r, l, L, R, BRICK, KW); m.quad(t0, t1, T1, T0, BRICK, KW); m.quad(L, T0, T1, R, BRICK, KW);
+          m.quad(l, t0, T0, L, BRICK, KW); m.quad(t1, r, R, T1, BRICK, KW);
         }
       }
     }
