@@ -104,7 +104,10 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
     const bounds = pose.boundingBox!.clone().expandByScalar(carry || watch ? .46 : .2);
     parts.push(pose);
     return (t: number, view: T.Frustum, warm: boolean) => {
-      const close = warm || camera.position.distanceToSquared(man.position) < 6.65 ** 2;
+      // Switch on projected stature. At a 70° riding lens the same man
+      // occupies less than half his height at the 34° standing mark.
+      const range = Math.min(6.65, 1.55 * height * camera.projectionMatrix.elements[5]);
+      const close = warm || camera.position.distanceToSquared(man.position) < range * range;
       if (warm || (close && view.intersectsBox(bounds))) {
         if (!man.parent) scene.add(man);
         animate(t);

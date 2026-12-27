@@ -71,13 +71,13 @@ export function distant(man: T.Object3D) {
   return geometry;
 }
 
-// All distant people share a vertex buffer. Rebuild only the list of
-// triangles, and only on crossing a distance boundary.
+// The vertex AND index buffers stay resident. Joining adjacent ranges costs
+// one extra draw when the visible people split into two groups but avoids
+// resending the entire camp index buffer as the rider passes a single man.
 export function farGroup(scene: T.Scene, u: Air, parts: T.BufferGeometry[]) {
   const geometry = mergeGeometries(parts);
-  const mesh = new T.Mesh(geometry, distantMaterial(u));
-  const index = geometry.index!;
-  const all = index.array.slice();
+  const mesh = new T.Mesh(geometry, [distantMaterial(u)]);
+  geometry.addGroup(0, geometry.index!.count, 0);
   const spans = parts.map(g => g.index!.count);
   const enabled = spans.map(() => true);
   mesh.name = 'camp-distance';
@@ -91,17 +91,14 @@ export function farGroup(scene: T.Scene, u: Air, parts: T.BufferGeometry[]) {
     },
     update() {
       if (!dirty) return;
-      let at = 0, end = 0;
+      geometry.clearGroups();
+      let first = 0, end = 0;
       for (let i = 0; i < spans.length; i++) {
-        if (enabled[i]) {
-          index.array.set(all.subarray(at, at + spans[i]), end);
-          end += spans[i];
-        }
-        at += spans[i];
+        end += spans[i];
+        if (!enabled[i]) first = end;
+        else if (!enabled[i + 1]) geometry.addGroup(first, end - first, 0);
       }
-      geometry.setDrawRange(0, end);
-      mesh.visible = end > 0;
-      index.needsUpdate = true;
+      mesh.visible = geometry.groups.length > 0;
       dirty = false;
     },
   };
