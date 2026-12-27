@@ -1,0 +1,59 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "phone": false,
+ "results": {
+  "courier: gallop": {
+   "seconds": 167.9,
+   "frames": 23,
+   "gap": {
+    "p50": 6616.4,
+    "p95": 7216.3,
+    "p99": 8316.4,
+    "max": 8316.4,
+    "over33": 22,
+    "over50": 22
+   },
+   "code": {
+    "p50": 8.3,
+    "p95": 22.5,
+    "p99": 58.2,
+    "max": 58.2,
+    "over16": 4,
+    "over50": 1
+   },
+   "long": {
+    "n": 23,
+    "max": 8306
+   },
+   "gl": {
+    "buffer": {
+     "n": 10,
+     "ms": 1.1,
+     "max": 0.2
+    },
+    "upload": {
+     "n": 10,
+     "ms": 3.2,
+     "max": 2
+    }
+   },
+   "worst": [
+    "58.2 ms at +29.1 s",
+    "22.5 ms at +13.6 s",
+    "22 ms at +55.5 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 1344286,
+    "calls": 21,
+    "programs": 23,
+    "textures": 34,
+    "geometries": 56
+   }
+  }
+ }
+}
