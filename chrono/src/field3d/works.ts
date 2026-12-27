@@ -81,24 +81,55 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
        band before it (fresh-dug earth lighter on the crest, darker at the foot and in the ditch) */
     const prof: [number, number][] = [[-3.4, 0.03], [-2.4, 0.95], [-1.2, 1.85], [-0.3, 2.2], [0.7, 2.25], [1.8, 1.75], [3.0, 0.9], [4.0, 0.25], [4.6, 0.06], [7.6, 0.06], [8.4, 0.03]];
     const tint = (q: number): [number, number, number] => {
-      const k = q === 8 ? 1 : q === 3 || q === 4 ? 1.13 : q <= 2 ? 0.95 : q === 9 ? 0.9 : 1.0;
+      const k = q === 8 ? 1 : q === 3 || q === 4 ? 1.06 : q <= 2 ? 0.99 : q === 9 ? 0.9 : 1.0;
       const b = q === 8 ? DITCH : EARTH;
       return [b[0] * k, b[1] * k, b[2] * k];
     };
     const at = (x: number, z: number, nx: number, nz: number, off: number, up: number): THREE.Vector3 => {
-      const px = x + nx * off, pz = z + nz * off;
-      return V(px, g.heightAt(px, pz) + up, pz);
+      /* Допущение: местные неровности насыпи. Sample the same point at a joint from both sides.
+         Keep the surveyed trace, the feet and the bottom of the ditch in place. */
+      const weight = Math.min(1, Math.max(0, (up - 0.06) / 0.8));
+      const spread = off + weight * (0.2 * Math.sin(x * 1.7 + z * 0.9) + 0.12 * Math.cos(z * 2.9 - x + off));
+      const px = x + nx * spread, pz = z + nz * spread;
+      const rise = 0.09 * Math.sin(2.4 * px + 1.9 * pz) + 0.07 * Math.cos(3.7 * pz - px * 1.35);
+      return V(px, g.heightAt(px, pz) + up + rise * weight, pz);
     };
+    /* Adjacent faces share a section and its lighting. A flat normal per triangle
+       makes a small change of height look like a sharp crease in raking light. */
+    const sections: THREE.Vector3[][] = [];
     for (let k = 0; k < nSeg; k++) {
       const [ax, az] = W[k]!, [bx, bz] = W[(k + 1) % n]!, na = VN[k]!, nb = VN[(k + 1) % n]!;
-      const steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 6));
+      const steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 1.1));
       for (let st = 0; st < steps; st++) {
-        const t0 = st / steps, t1 = (st + 1) / steps;
-        const x0 = ax + (bx - ax) * t0, z0 = az + (bz - az) * t0, x1 = ax + (bx - ax) * t1, z1 = az + (bz - az) * t1;
-        const n0 = [na[0] + (nb[0] - na[0]) * t0, na[1] + (nb[1] - na[1]) * t0], n1 = [na[0] + (nb[0] - na[0]) * t1, na[1] + (nb[1] - na[1]) * t1];
-        for (let q = 0; q < prof.length - 1; q++) {
-          const [o0, h0] = prof[q]!, [o1, h1] = prof[q + 1]!;
-          m.quad(at(x0, z0, n0[0]!, n0[1]!, o0, h0), at(x1, z1, n1[0]!, n1[1]!, o0, h0), at(x1, z1, n1[0]!, n1[1]!, o1, h1), at(x0, z0, n0[0]!, n0[1]!, o1, h1), tint(q), 0);
+        const t = st / steps, x = ax + (bx - ax) * t, z = az + (bz - az) * t;
+        const nx = na[0] + (nb[0] - na[0]) * t, nz = na[1] + (nb[1] - na[1]) * t;
+        sections.push(prof.map(([o, h]) => at(x, z, nx, nz, o, h)));
+      }
+    }
+    if (!closed) {
+      const [x, z] = W[n - 1]!, [nx, nz] = VN[n - 1]!;
+      sections.push(prof.map(([o, h]) => at(x, z, nx, nz, o, h)));
+    }
+    const count = sections.length;
+    const normals = sections.map((row, i) => {
+      const prev = sections[i - 1] ?? (closed ? sections[count - 1]! : row);
+      const next = sections[i + 1] ?? (closed ? sections[0]! : row);
+      return row.map((p, j) => {
+        const along = new THREE.Vector3().subVectors(next[j]!, prev[j]!);
+        const across = new THREE.Vector3().subVectors(row[j + 1] ?? p, row[j - 1] ?? p);
+        const normal = along.cross(across).normalize();
+        return normal.y < 0 ? normal.negate() : normal;
+      });
+    });
+    for (let i = 0; i < (closed ? count : count - 1); i++) {
+      const j = (i + 1) % count, a = sections[i]!, b = sections[j]!, u = normals[i]!, v = normals[j]!;
+      for (let q = 0; q < prof.length - 1; q++) {
+        const start = m.nor.length;
+        m.quad(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!, tint(q), 0);
+        let index = start;
+        for (const normal of [u[q]!, v[q]!, v[q + 1]!, u[q]!, v[q + 1]!, u[q + 1]!]) {
+          normal.toArray(m.nor, index);
+          index += 3;
         }
       }
     }
@@ -684,7 +715,17 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         vec3 n = normalize(vN), c = vC;
         if (dot(n, uEye - vW) < 0.0) n = -n;
         float d = length(vW - uEye), near_ = 1.0 - smoothstep(30.0, 400.0, d);
-        if (vK < 0.5) c *= 0.85 + 0.3 * n2(vW.xz * 0.7) * near_ + 0.1 * n2(vW.xz * 0.08);                  /* clods of earth */
+        if (vK < 0.5) {
+          c *= 0.85 + 0.3 * n2(vW.xz * 0.7) * near_ + 0.1 * n2(vW.xz * 0.08);
+          /* Clods and crumbs, fixed to the face. Fade each scale before it becomes subpixel. */
+          if (d < 85.0) {
+            vec2 p = vW.xz + vec2(0.11, -0.13) * vW.y;
+            float clod = n2(p * 4.6 + n2(p * 2.1)) - 0.5;
+            float grain = n2(p * 23.0) - 0.5;
+            c *= 1.0 + 0.47 * clod * (1.0 - smoothstep(30.0, 85.0, d))
+                     + 0.42 * grain * (1.0 - smoothstep(8.0, 24.0, d));
+          }
+        }
         else if (vK < 1.5) c *= 1.0 - 0.28 * near_ * smoothstep(0.35, 0.5, abs(fract(vW.y / 0.24) - 0.5));  /* log courses */
         else if (vK < 2.5) c *= 0.82 + 0.3 * n2(vec2(vW.x + vW.z, vW.y * 6.0) * 3.0) * near_;                /* thatch */
         else if (vK > 3.5 && vK < 4.5) c *= 0.9 + 0.35 * pow(max(dot(n, normalize(uSun + normalize(uEye - vW))), 0.0), 12.0);     /* metal and glaze catch the sun */
