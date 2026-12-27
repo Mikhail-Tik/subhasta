@@ -6693,5 +6693,5 @@
 - status: claimed
 - owner: Codex Astra · 2026-12-27 UTC
 - branch: `codex/astra-g1` от `7bb2a1a6` · по поручению автора доска и код только в этой ветке, без слияния в main
-- files: `chrono/src/field3d/courier/**`, `chrono/src/main.ts` (только вход), `chrono/tools/smooth.mjs` (только подключение замера), `chrono/LICENSES.md`, `chrono/briefs/astra-journal.md`, `BOARD.md`
+- files: `chrono/src/field3d/courier/**`, `chrono/src/main.ts` (только вход), `chrono/tools/smooth.mjs` (только подключение замера), `chrono/LICENSES.md`, `chrono/briefs/astra-journal.md`, `chrono/briefs/astra-g1/*.jpg` (кадры из браузера для журнала), `BOARD.md`
 - acceptance: сначала кадр у коня, голова и рука крупно в браузере. После просмотра автором — посадка и три хода, свобода у костров и дорога, проверки и PR. Бюджет D-62, перемотка, источники и границы допущений в карточке.
