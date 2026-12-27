@@ -5534,6 +5534,14 @@
 
 - note: 23 дек: файл `field/scenes-revolution-1917.json` (сцены по картинам; пока пустой) пишет `tools/wire_pics_revolution.py` — запрос фильма больше не даёт 404 (cbda8021).
 
+### U-20 P1 Окно учителя после полного обхода 1812 года
+- status: open
+- files: `chrono/src/lesson/player.ts`, `chrono/src/lesson/presenter.ts`, проверка в `chrono/tools/demo-walk.mjs` (U-12).
+- evidence: Z-5, 27 дек, Chromium 1920×1080 с программной отрисовкой. В ветке `codex/polish-1812` два полных `npm run walk`
+  дошли до урока Бородина после Бастилии и не дождались `.pr-title` во втором окне (`TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.`).
+  На исходном `7bb2a1a6` полный обход упал на той же строке. Отдельный `--part 7/7` с пультом прошёл на обеих сборках. См. `chrono/briefs/polish-journal.md`.
+- accept: в полном обходе появляется заголовок окна учителя и работают оба перехода между остановками, проверка U-12 остаётся в силе.
+
 ### U-19 P1 Витрина 1812 глазами инвестора на большом экране
 - status: done · merge `854f6720`, docs `38cd5904` · Claude · поток «Режим урока» · 2026-12-24 UTC
 - files: `chrono/tools/showcase-walk.mjs` (новый: вход, первые 60 с, Бородино, пять сцен 1:1 по местам с поворотами, снимок и проверка
