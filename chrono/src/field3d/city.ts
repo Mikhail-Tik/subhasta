@@ -24,6 +24,7 @@ import { lampPosts, stand } from './shared/lampposts';
 import { cityVisits } from './cityVisit';
 import { landmarkFoot } from './landmarks';
 import type { Ground } from './ground';
+import { dnieperGate, portal } from './capitals/smolensk';
 import type { BlazeSeat, CityLayer, Masonry } from './plan1812';
 import { EDGE, LIFT, riverOf } from './river';
 
@@ -401,7 +402,7 @@ export class City {
   private collideMasonry(geo: Geo): void {
     const m = this.masonry;
     if (!m) return;
-    const g = this.g, gates = m.towers.filter((t) => t.gate);
+    const g = this.g, gates = m.towers.filter((t) => t.gate), passage = dnieperGate(m);
     /* the building a record of the fire names (its seat stands in the middle of it): it burns through the record's hours */
     for (const b of m.buildings) for (const seat of this.seats) {
       if ((b.kind !== 'rows' && b.kind !== 'hall') || Math.hypot(b.x - seat.x, b.z - seat.z) > 12) continue;
@@ -439,9 +440,20 @@ export class City {
       const card = this.card({ kick: 'Башня по плану', title: t.name, lines: [
         { head: 'Где', text: t.placed ?? 'на трассе стены по плану' },
         { head: 'Облик', text: 'Высота, шатёр и форма — реконструкция: чисел в сверенных источниках пакета нет.' },
+        ...(t === passage ? [{ head: 'Проезд', text: 'Ширина и высота арки, форма свода и вид кладки изнутри — допущение.' }] : []),
         ...(this.onKremlin(t.x, t.z) ? [LIMED] : []),
         ...(t.sources?.length ? [{ head: 'Источник', text: t.sources.join('; ') }] : [])], evidence: ev(t.evidence), evidenceText: 'место на плане' });
       const top = g.heightAt(t.x, t.z) + t.height + (t.tent ?? 8);
+      if (t === passage) {
+        // The tower and the wall meet at the jambs. Keep the card reachable in the passage.
+        const { radius, half, front } = portal;
+        for (const side of [-1, 1]) {
+          const x = t.x + side * (half + radius) / 2;
+          this.add(thick({ x, z: t.z - front }, { x, z: t.z + half }, (half - radius) / 2), x, t.z, 0, top, card);
+        }
+        this.addPickOnly(t.x, t.z, front * 1.3, top, card);
+        continue;
+      }
       if (t.gate) {
         /* the gate's passage: an arch on the two faces the road goes through (the tower's sides are square to north) */
         const w = this.nearestWall(t.x, t.z);

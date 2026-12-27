@@ -1,0 +1,26 @@
+import * as THREE from 'three';
+import { expect, it } from 'vitest';
+import { GROUNDS } from '../src/data/eras';
+import { Ground, readGrounds } from '../src/field3d/ground';
+import { readPlan } from '../src/field3d/plan1812';
+import { buildWorks } from '../src/field3d/works';
+import { groundOf, planOf, relief } from './relief';
+
+it('Smolensk: the road passes through both faces and the curtain, under a closed vault', async () => {
+  const m = readGrounds(GROUNDS['war-1812']).find(b => b.battleId === 'smolensk')!;
+  const { heights, marks } = await groundOf(m), ground = new Ground(m, heights, marks);
+  const plan = readPlan(relief(planOf(m.files.ground)), ground)!.masonry!;
+  const { x, z } = plan.towers.find(t => t.name.startsWith('Днепровская'))!;
+  const y = ground.heightAt(x, z);
+  const mesh = new THREE.Mesh(buildWorks(ground, [], [], plan), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+  const ray = (dx: number, dy: number, dz: number, direction: THREE.Vector3, far: number) =>
+    new THREE.Raycaster(new THREE.Vector3(x + dx, y + dy, z + dz), direction, 0, far).intersectObject(mesh).length;
+  for (const side of [-1, 1]) {
+    const into = new THREE.Vector3(0, 0, side);
+    for (const offset of [-1.8, 0, 1.8]) expect(ray(offset, 1.7, -10 * side, into, 20)).toBe(0);
+    expect(ray(3, 1.7, -10 * side, into, 20)).toBeGreaterThan(0);
+    expect(ray(0, 10, -10 * side, into, 20)).toBeGreaterThan(0);
+    expect(ray(0, 1.7, 0, new THREE.Vector3(side, 0, 0), 2.4)).toBeGreaterThan(0);
+  }
+  expect(ray(0, 0, 0, new THREE.Vector3(0, 1, 0), 9)).toBeGreaterThan(0);
+});

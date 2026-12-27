@@ -4,10 +4,15 @@ import type { Workshop } from './workshop';
 
 const lime = 0xd4bd97, brick = 0x995543, wood = 0x473329;
 
+/** The road under the Dnieper tower runs north to south. Dimensions of the passage are a
+ * reconstruction, shared by the portal, vault and the pedestrian's collision test. */
+export const portal = { radius: 2.3, spring: 6.6, half: 5.5, front: 8.5 };
+export const dnieperGate = (m: Masonry) => m.towers.find(t => t.gate && t.name.startsWith('Днепровская'));
+
 /** The plan notes the church over the gate. Its openings and trim, and
  * the wear on the approach below, are editorial reconstructions (U). */
 export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
-  const gate = m.towers.find(t => t.gate && t.name.startsWith('Днепровская'));
+  const gate = dnieperGate(m);
   if (!gate) return;
   // works.ts builds open-bottomed plank roofs, 1.5 m below nominal height.
   for (const t of m.towers) {
@@ -36,7 +41,7 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
         i === 9 ? w * 1.44 : w, r * .171, .54, a, 'limestone');
     }
   };
-  // Match City.arch's spring line and width. The portal projects three
+  // Match the vault's spring line and width. The portal projects three
   // metres from the shaft, leaving the existing passage and pick intact.
   for (const s of [-1, 1]) {
     k.box(brick, 4.01*s, 4.82, -7, 3.42, 11.62, 3.05, 0, 'ashlar');
@@ -46,7 +51,7 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
     k.box(0xb37859, 5.1*s, h - 7.84, -5.48, .68, 13.95, .47, 0, 'ashlar');
   }
   for (let i = -9; i <= 9; i++) {
-    const x = i * .24, bottom = 6.6 + Math.sqrt(5.29 - x*x);
+    const x = i * .24, bottom = portal.spring + Math.sqrt(portal.radius ** 2 - x*x);
     k.box(brick, x, (10.6 + bottom)/2, -6.98, .24, 10.6 - bottom, 3.06);
   }
   arch(0, 6.6, -8.67, 2.55, .69);

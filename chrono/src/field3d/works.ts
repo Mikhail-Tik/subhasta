@@ -16,6 +16,7 @@ import * as THREE from 'three';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { isLandmark } from './landmarks';
+import { dnieperGate, portal } from './capitals/smolensk';
 import { deckOf } from './crossing';
 import type { Ground } from './ground';
 import type { Building, Masonry } from './plan1812';
@@ -173,6 +174,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
      measured ground point by point, its top stepping with the slope; a walk behind the teeth, the teeth every 2.4 m (a scheme);
      a tower is a round or a four-sided shaft with a plank tent roof. Heights and thickness are the file's. */
   if (masonry) {
+    const passage = dnieperGate(masonry);
     for (const w of masonry.walls) {
       /* A-33: the Kremlin's walls were limewashed in 1812: «указал город Кремль выбелить известью» (1680), and again in 1782—1783
          from the Spasskaya to the Beklemishevskaya tower, the Petrine bastions and the spans by the river (Bartenev, «Московский
@@ -199,7 +201,21 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         const o0 = V(a.x + sa.ox * half, ya - 1, a.z + sa.oz * half), o1 = V(b.x + sb.ox * half, yb - 1, b.z + sb.oz * half);
         const i0 = V(a.x - sa.ox * half, ya - 1, a.z - sa.oz * half), i1 = V(b.x - sb.ox * half, yb - 1, b.z - sb.oz * half);
         const O0 = V(o0.x, top, o0.z), O1 = V(o1.x, top, o1.z), I0 = V(i0.x, top, i0.z), I1 = V(i1.x, top, i1.z);
-        m.quad(o1, o0, O0, O1, BRICK, KW); m.quad(i0, i1, I1, I0, BRICK, KW); m.quad(O0, I0, I1, O1, BRICK, KW);
+        // Cut the curtain only inside the shaft. Splitting the faces keeps the original parapet and teeth.
+        const wallFace = (a: THREE.Vector3, b: THREE.Vector3, A: THREE.Vector3, B: THREE.Vector3): void => {
+          if (passage && Math.abs(a.z - passage.z) < portal.half && Math.abs(b.z - passage.z) < portal.half && a.x !== b.x) {
+            const f = (x: number) => (x - a.x) / (b.x - a.x);
+            const cut = portal.radius + 0.7, l = f(passage.x - cut), r = f(passage.x + cut);
+            const start = Math.max(0, Math.min(l, r)), end = Math.min(1, Math.max(l, r));
+            if (start < end) {
+              if (start > 0) m.quad(a, a.clone().lerp(b, start), A.clone().lerp(B, start), A, BRICK, KW);
+              if (end < 1) m.quad(a.clone().lerp(b, end), b, B, A.clone().lerp(B, end), BRICK, KW);
+              return;
+            }
+          }
+          m.quad(a, b, B, A, BRICK, KW);
+        };
+        wallFace(o1, o0, O1, O0); wallFace(i0, i1, I0, I1); m.quad(O0, I0, I1, O1, BRICK, KW);
         /* the teeth on the outer edge: every other stretch of the segment */
         if (k % 2 === 0) {
           const t0 = V(o0.x - sa.ox * 0.9, top, o0.z - sa.oz * 0.9), t1 = V(o1.x - sb.ox * 0.9, top, o1.z - sb.oz * 0.9);
@@ -583,11 +599,28 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       }
       const y0 = g.heightAt(t.x, t.z) - 1.5, r = t.shape === 'round' ? 6.5 : 5.5, n = t.shape === 'round' ? 16 : 4, turn = t.shape === 'round' ? 0 : Math.PI / 4;
       const ring = (h: number, rr: number): THREE.Vector3[] => Array.from({ length: n }, (_, i) => { const a = turn + (i / n) * Math.PI * 2; return V(t.x + Math.cos(a) * rr, y0 + h, t.z + Math.sin(a) * rr); });
+      if (t === passage) {
+        // A barrel vault instead of a black silhouette over solid brick. The roof is still the tower's own.
+        const { radius, half, spring } = portal, floor = y0 + 1.5, top = t.height - 1.5;
+        const shade: [number, number, number] = [0.31, 0.18, 0.14];
+        for (const side of [-1, 1]) {
+          const x = side * radius;
+          boxOn(t.x, t.z, 0, Math.min(x, side * half), Math.max(x, side * half), -half, half, floor, -2, top, BRICK, KT);
+        }
+        const at = (i: number, z: number, cap = false) => {
+          const angle = Math.PI * i / 16;
+          return V(t.x + radius * Math.cos(angle), floor + (cap ? top : spring + radius * Math.sin(angle)), t.z + z);
+        };
+        for (let i = 0; i < 16; i++) {
+          for (const z of [-half, half]) m.quad(at(i, z), at(i + 1, z), at(i + 1, z, true), at(i, z, true), BRICK, KT);
+          m.quad(at(i, -half), at(i + 1, -half), at(i + 1, half), at(i, half), shade, KT);
+        }
+      }
       const R0 = ring(0, r * (t.shape === 'round' ? 1 : 1.414)), R1 = ring(t.height, r * (t.shape === 'round' ? 1 : 1.414)), R2 = ring(t.height, r * (t.shape === 'round' ? 1.12 : 1.58));
       const apex = V(t.x, y0 + t.height + r * 1.25, t.z);
       for (let i = 0; i < n; i++) {
         const j = (i + 1) % n;
-        m.quad(R0[j]!, R0[i]!, R1[i]!, R1[j]!, BRICK, KT);
+        if (t !== passage) m.quad(R0[j]!, R0[i]!, R1[i]!, R1[j]!, BRICK, KT);
         m.tri(R2[j]!, R2[i]!, apex, PLANK, 1);
       }
     }
