@@ -889,10 +889,12 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
 }
 
 /* ───────── roads: packed earth with the ruts of the carts, laid on the ground ───────── */
-export function buildRoads(g: Pick<Ground, 'heightAt'>, roads: GroundStrip[], firstWorn = roads.length): THREE.BufferGeometry {
+export function buildRoads(g: Pick<Ground, 'heightAt'>, roads: GroundStrip[], firstWorn: number | 'shot' = roads.length): THREE.BufferGeometry {
   const pos: number[] = [], side: number[] = [], wear: number[] = [];
   for (const [index, r] of roads.entries()) {
-    const worn = index >= firstWorn;
+    // One coordinate per complete trace. -1 for surveyed roads, 0..1 for an
+    // approach, 2..3 for a shell pit and 4..5 for the longer furrow of a ball.
+    const offset = firstWorn === 'shot' ? (r.width < 1 ? 4 : 2) : index >= firstWorn ? 0 : -1;
     const pts: { x: number; z: number }[] = [];
     for (let k = 0; k < r.pts.length - 1; k++) {
       const a = r.pts[k]!, b = r.pts[k + 1]!, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 6));
@@ -910,8 +912,8 @@ export function buildRoads(g: Pick<Ground, 'heightAt'>, roads: GroundStrip[], fi
       const quad: [number, number, number, number][] = [];
       for (const [p, s] of [[a, -1], [b, 1], [b, -1], [a, -1], [a, 1], [b, 1]] as [{ x: number; z: number }, number][]) { const q = v(p, s); quad.push([q[0], q[1], q[2], s]); }
       for (const q of quad) { pos.push(q[0], q[1], q[2]); side.push(q[3]); }
-      // The end of a beaten strip fades into grass. Keep mapped roads and shot marks intact.
-      const start = worn ? k / (pts.length - 1) : -1, end = worn ? (k + 1) / (pts.length - 1) : -1;
+      const start = offset < 0 ? -1 : offset + k / (pts.length - 1);
+      const end = offset < 0 ? -1 : offset + (k + 1) / (pts.length - 1);
       wear.push(start, end, end, start, start, end);
     }
   }
@@ -952,7 +954,21 @@ export function roadMaterial(shared: Record<string, THREE.IUniform>): THREE.Shad
         c = mix(c,vec3(.26,.195,.135),rut*(.51+.34*wet));
         c = mix(c, vec3(0.44, 0.47, 0.30), (1.0 - smoothstep(0.0, 0.14, s)) * 0.35);
         float a = 1.0 - smoothstep(0.7, 1.0, s + (n2(vW.xz * 0.35) - 0.5) * 0.25);
-        if (vWear >= 0.0) {
+        if (vWear > 1.5) {
+          // Допущение: у воронки рваная кромка, за ударом ядра остаётся
+          // мелеющая борозда. Ни колеи, ни прямого среза в конце следа.
+          bool furrow = vWear > 3.5;
+          float t = vWear - (furrow ? 4. : 2.);
+          float chip = n2(p * 3.7 + hollow) - .5;
+          float side = vS + .37 * (hollow - .5) + .19 * chip;
+          float r = length(vec2(side * (furrow ? .94 + 1.35*t : 1.08), 2.*t - 1.));
+          float rim = r + (.29 * chip + .21 * grains) * smoothstep(.0, .82, r);
+          a = (1. - smoothstep(.55, 1., rim)) * (1. - smoothstep(.88, 1., s))
+              * smoothstep(.0,.13,t) * (1. - smoothstep(.76,1.,t));
+          a *= (.75 + .42 * chip) * (furrow ? 1. - .42 * t : 1.);
+          c = mix(vec3(.255,.185,.123), vec3(.59,.49,.32), smoothstep(.23,.74,rim)) * (1. + .45 * chip);
+          pool = 0.;
+        } else if (vWear >= 0.0) {
           /* Допущение: пятна вытоптанной травы и расходящиеся следы у входа. */
           float bend = 0.68 * (n2(p * .12) - .5);
           float edge = abs(vS + bend) + .25 * (hollow - .5);

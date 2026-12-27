@@ -744,7 +744,7 @@ export class FieldView {
             if (Math.hypot(l.x - w.x, l.z - w.z) < 400) first = Math.min(first, at(p.time, p.date) - 60);
           }
           if (!Number.isFinite(first)) continue;
-          const mg = buildRoads(g, on.marks as GroundStrip[]), mark = new THREE.Mesh(mg, rm);
+          const mg = buildRoads(g, on.marks as GroundStrip[], 'shot'), mark = new THREE.Mesh(mg, rm);
           mark.renderOrder = 1;
           mark.visible = this.minutes >= first;
           this.scene.add(mark);

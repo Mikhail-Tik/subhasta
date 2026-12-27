@@ -34,3 +34,14 @@ it('only the reconstructed tracks fade at the ends, leaving the surveyed road in
   expect(wear.getX(count + count / 2)).toBeCloseTo(0.5);
   expect(pair.getAttribute('position').array.slice(0, count * 3)).toEqual(road.getAttribute('position').array);
 });
+
+it('a shell pit and a long furrow have separate rims, with no restart at a mesh seam', () => {
+  const g = { heightAt: () => 0 };
+  const traces = [ { pts: [{x:0, z:0}, {x:2, z:0}], width: 1.8 },
+    { pts: [{x:2, z:0}, {x:14, z:0}], width: 0.6 } ];
+  const road = buildRoads(g, traces), shot = buildRoads(g, traces, 'shot');
+  expect(shot.getAttribute('position').array).toEqual(road.getAttribute('position').array);
+  const u = shot.getAttribute('aWear');
+  expect([0, 5, 6, 11, 12, 17].map(i => u.getX(i))).toEqual([2, 3, 4, 4.5, 4.5, 5]);
+  expect([...road.getAttribute('aWear').array].every(x => x === -1)).toBe(true);
+});
