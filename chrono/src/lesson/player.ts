@@ -44,6 +44,7 @@ export class LessonPlayer {
   private readonly presentB = button('cg-ls-tool', 'Окно учителя', 'Второе окно для ноутбука учителя: заметки, следующая остановка, время, кнопки. На проекторе остаётся одна картина');
   private presenter: Presenter | null = null;
   private cancelPaint: (() => void) | null = null;
+  get teacherOpen(): boolean { return !!this.presenter?.open; }
   get openingTeacher(): boolean { return this.cancelPaint !== null; }
   private readonly kick = el('p', 'cg-ls-kick');
   private readonly title = el('h2', 'cg-ls-title');

@@ -45,6 +45,7 @@ import type { Spot } from './globe/spots';
 import { planTactics } from './globe/plantactics';
 import { Arcs, pointUnder } from './globe/arcs';
 import { Stage } from './globe/stage';
+import { FrameGate } from './field3d/shared/frameGate';
 import { PALETTE } from './globe/tokens';
 import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
@@ -1148,13 +1149,25 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
   let chapter = -1, last = performance.now(), firstFrame = 0, drawing = false;
   let drawnAt = 0;
+  let lessonGate: FrameGate | null = null;
   const tick = (now: number): void => {
     requestAnimationFrame(tick);
     /* no more than about 60 frames a second, whatever the panel: a 120 or 144 Hz laptop draws every second refresh (twice the
        frames would only heat the GPU and halve what each frame can spend); 60, 75 and 90 Hz draw every one. The time skipped
        goes into the next frame's step (`last` is not moved), and every engine borrows this loop: globe, field, town, pilot, scene */
     // Let the teacher's title and controls paint before resizing the projector.
-    if (lessons?.playing?.openingTeacher || !drawNow(now, drawnAt)) return;
+    const player = lessons?.playing;
+    if (player?.openingTeacher || !drawNow(now, drawnAt)) return;
+    // U-20. The two windows share a thread. Drain outstanding projector work
+    // first and keep only one globe or plan draw in flight while presenting.
+    // Check before advancing last so the next step includes skipped refreshes.
+    if (player?.teacherOpen && !paris && !ground) {
+      if (!lessonGate) {
+        lessonGate = new FrameGate(stage.renderer.getContext() as WebGL2RenderingContext);
+        lessonGate.submit(0);
+      }
+      if (!lessonGate.ready()) return;
+    } else if (lessonGate) { lessonGate.dispose(); lessonGate = null; }
     drawnAt = now;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
@@ -1187,6 +1200,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!pausesAsk && clock.playing) readyPauses().catch(() => {});
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
+    lessonGate?.submit(0);
     if (diving && cloud && !cloudHeld) { const u = stage.diveProgress; cloud.style.opacity = (u <= 0.5 ? 0 : u >= 0.97 ? 1 : ((x) => x * x * (3 - 2 * x))((u - 0.5) / 0.47)).toFixed(3); }
     /* the first screen is drawn (tools/measure.mjs weighs what was asked for before it); the finds' rings come after it */
     if (!firstFrame) { firstFrame = Date.now(); loadFinds(); warm(); }
