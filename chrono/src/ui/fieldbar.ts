@@ -31,6 +31,12 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: stri
 /** a phase on the line: its minute, its hour as the source says it, and what the record knows of its time (field3d/when.ts) */
 interface Stamp { m: number; real: number; label: string; title: string; text: string; day: number; known: Known; month: string }
 
+/** All days on a multi-day strip need a date, including the opening morning.
+ * A stand on the eve (negative minutes) also makes a second day visible. */
+export function showStripDay(lo: number, hi: number, minute: number, precision: Known): boolean {
+  return precision !== 'hour' || Math.floor(minute / 1440) !== 0 || Math.floor(lo / 1440) !== Math.floor(hi / 1440);
+}
+
 export class FieldBar {
   /** the sheet «Часы боя» */
   readonly element = el('section', 'cg-fb');
@@ -211,18 +217,18 @@ export class FieldBar {
     let cur: Stamp | null = null;
     for (const s of this.stamps) if (s.m <= this.value) cur = s;
     /* only what the record knows, as the film's titles say it (field3d/when.ts): no day named — the month and the year without a
-       number or a clock; a day without its hour — the day without a clock; else the day (when it is not the battle's own) and the hour */
+       number or a clock; a day without its hour — the day without a clock; else the day on a multi-day strip and the hour */
     const known: Known = cur?.known ?? 'hour';
     const day = b ? jdnToIso(isoToJdn(b.date.start) + Math.floor(this.value / 1440)) : null;
-    const other = known !== 'hour' || !!(day && b && day !== b.date.start);
-    this.day.textContent = known === 'month' ? cur!.month : other && day ? formatDual(day, undefined, '', this.dual) : '';
-    this.day.hidden = !other;
+    const dated = showStripDay(lo, hi, this.value, known);
+    this.day.textContent = known === 'month' ? cur!.month : dated && day ? formatDual(day, undefined, '', this.dual) : '';
+    this.day.hidden = !dated;
     this.hhmm.textContent = known === 'hour' ? clock(this.value) : '';
     this.hhmm.hidden = known !== 'hour';
     this.time.classList.toggle('cg-ts-noclock', known !== 'hour');
     this.phase.replaceChildren();
     if (cur) { const t = el('b', '', `${cur.label} · ${cur.title}. `); this.phase.append(t, document.createTextNode(cur.text)); }
-    this.time.setAttribute('aria-label', `${[other ? this.day.textContent : '', known === 'hour' ? clock(this.value) : ''].filter(Boolean).join(', ')}${cur ? ` — ${cur.title}` : ''}. Все фазы по часам`);
+    this.time.setAttribute('aria-label', `${[dated ? this.day.textContent : '', known === 'hour' ? clock(this.value) : ''].filter(Boolean).join(', ')}${cur ? ` — ${cur.title}` : ''}. Все фазы по часам`);
     for (const [i, t] of [...this.ticks.children].entries()) t.classList.toggle('cg-fb-tick-on', this.stamps[i] === cur);
     let k = 0;
     for (const li of this.list.children) {
