@@ -823,7 +823,10 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
     const ax = sx - gx, az = sz - gz, aL = Math.hypot(ax, az) || 1, ux = ax / aL, uz = az / aL;
     if (aL > 8) {
       trodden.push({ pts: [{ x: gx - ux * 6, z: gz - uz * 6 }, { x: sx - ux * 6, z: sz - uz * 6 }], width: Math.max(6, Math.min(40, gw * 0.7)) });
-      trodden.push({ pts: [{ x: gx - ux * 40, z: gz - uz * 40 }, { x: gx - ux * 4, z: gz - uz * 4 }], width: 6 });
+      /* Run the last wheel marks into the beaten floor so the two soft ends overlap. */
+      const into = Math.min(6, aL - 7);
+      trodden.push({ pts: [{ x: gx - ux * 40, z: gz - uz * 40 }, { x: gx - ux * 4, z: gz - uz * 4 },
+        { x: gx + ux * into, z: gz + uz * into }], width: 6 });
     }
   } else {
     let r = Infinity;
@@ -856,9 +859,10 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
 }
 
 /* ───────── roads: packed earth with the ruts of the carts, laid on the ground ───────── */
-export function buildRoads(g: Ground, roads: { pts: { x: number; z: number }[]; width: number }[]): THREE.BufferGeometry {
-  const pos: number[] = [], side: number[] = [];
-  for (const r of roads) {
+export function buildRoads(g: Pick<Ground, 'heightAt'>, roads: GroundStrip[], firstWorn = roads.length): THREE.BufferGeometry {
+  const pos: number[] = [], side: number[] = [], wear: number[] = [];
+  for (const [index, r] of roads.entries()) {
+    const worn = index >= firstWorn;
     const pts: { x: number; z: number }[] = [];
     for (let k = 0; k < r.pts.length - 1; k++) {
       const a = r.pts[k]!, b = r.pts[k + 1]!, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 6));
@@ -876,11 +880,15 @@ export function buildRoads(g: Ground, roads: { pts: { x: number; z: number }[]; 
       const quad: [number, number, number, number][] = [];
       for (const [p, s] of [[a, -1], [b, 1], [b, -1], [a, -1], [a, 1], [b, 1]] as [{ x: number; z: number }, number][]) { const q = v(p, s); quad.push([q[0], q[1], q[2], s]); }
       for (const q of quad) { pos.push(q[0], q[1], q[2]); side.push(q[3]); }
+      // The end of a beaten strip fades into grass. Keep mapped roads and shot marks intact.
+      const start = worn ? k / (pts.length - 1) : -1, end = worn ? (k + 1) / (pts.length - 1) : -1;
+      wear.push(start, end, end, start, start, end);
     }
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 1));
+  geo.setAttribute('aWear', new THREE.Float32BufferAttribute(wear, 1));
   geo.computeBoundingSphere();
   return geo;
 }
@@ -888,13 +896,13 @@ export function buildRoads(g: Ground, roads: { pts: { x: number; z: number }[]; 
 export function roadMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: shared, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-    vertexShader: /* glsl */ `attribute float aSide; varying float vS; varying vec3 vW;
-      void main() { vS = aSide; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    vertexShader: /* glsl */ `attribute float aSide; attribute float aWear; varying float vWear; varying float vS; varying vec3 vW;
+      void main() { vWear = aWear; vS = aSide; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
       uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect; uniform float uRainFilm;
       ${AIR_GLSL}
-      varying float vS; varying vec3 vW;
+      varying float vWear; varying float vS; varying vec3 vW;
       float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
       void main() {
@@ -914,6 +922,15 @@ export function roadMaterial(shared: Record<string, THREE.IUniform>): THREE.Shad
         c = mix(c,vec3(.26,.195,.135),rut*(.51+.34*wet));
         c = mix(c, vec3(0.44, 0.47, 0.30), (1.0 - smoothstep(0.0, 0.14, s)) * 0.35);
         float a = 1.0 - smoothstep(0.7, 1.0, s + (n2(vW.xz * 0.35) - 0.5) * 0.25);
+        if (vWear >= 0.0) {
+          /* Допущение: пятна вытоптанной травы и расходящиеся следы у входа. */
+          float bend = 0.68 * (n2(p * .12) - .5);
+          float edge = abs(vS + bend) + .25 * (hollow - .5);
+          float path = smoothstep(0., .58, vWear);
+          a *= (1. - smoothstep(.36 + .18 * path, .78 + .22 * path, edge))
+             * smoothstep(0., .45, vWear) * (1. - smoothstep(.72, 1., vWear))
+             * (.4 + .6 * hollow);
+        }
         float lit = 1.0;
         if (uShadeOn > 0.5) { vec2 sz = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / sz).r; }
         lit *= sunShadow(vW+vec3(0.,.15,0.));

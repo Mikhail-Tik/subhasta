@@ -725,9 +725,10 @@ export class FieldView {
       /* B-67: the floors of the works trodden bare, and the pits and furrows of the fire round them from the hour each work was
          first under fire: an hour before the first record of an attack that ends within 400 m of it (field3d/works.ts) */
       const at = battleClock(this.o.battle), worn = works.map((w, k) => ({ w, on: workGround(w, k + 1) }));
+      const firstWorn = ways.length;
       for (const q of worn) if (q.on) ways.push(...q.on.trodden);
       if (ways.length) {
-        const rg = buildRoads(g, ways), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
+        const rg = buildRoads(g, ways, firstWorn), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
         const road = new THREE.Mesh(rg, rm);
         road.renderOrder = 1;
         this.scene.add(road);

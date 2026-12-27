@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { buildWorks, type Work } from '../src/field3d/works';
+import { buildRoads, buildWorks, workGround, type Work } from '../src/field3d/works';
 
 const work: Work = { kind: 'lunette', x: 0, z: 0, yaw: 0, trace: [{ x: -12, z: 0 }, { x: 12, z: 0 }] };
 const mesh = () => buildWorks({ heightAt: () => 0 }, [work], []).getAttribute('position');
@@ -16,4 +16,21 @@ it('a mound keeps its profile, with a broken but repeatable crest on level groun
   }
   expect(crest.size).toBeGreaterThan(10);
   expect(mesh().array).toEqual(p.array);
+});
+
+it('only the reconstructed tracks fade at the ends, leaving the surveyed road intact', () => {
+  const trace = [{ x: 12, z: -18 }, { x: -9, z: 0 }, { x: 12, z: 18 }];
+  const { trodden } = workGround({ ...work, trace }, 1)!;
+  const entry = trodden[1]!;
+  expect(entry.pts.at(-1)!.x).toBeLessThan(trace[0]!.x); // well inside the gorge, not on its threshold
+  const g = { heightAt: () => 0 };
+  const road = buildRoads(g, [entry]);
+  const pair = buildRoads(g, [entry, entry], 1);
+  const wear = pair.getAttribute('aWear'), count = road.getAttribute('position').count;
+  expect(wear.count).toBe(count * 2);
+  expect(Array.from(wear.array.slice(0, count))).toEqual(Array(count).fill(-1));
+  expect(wear.getX(count)).toBe(0);
+  expect(wear.getX(2 * count - 1)).toBe(1);
+  expect(wear.getX(count + count / 2)).toBeCloseTo(0.5);
+  expect(pair.getAttribute('position').array.slice(0, count * 3)).toEqual(road.getAttribute('position').array);
 });
