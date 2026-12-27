@@ -292,6 +292,14 @@
 (схема — только с одобрения автора), исследования сцен `data/research/*-1812/`.
 
 
+### B-71 P1 Москва, Красная площадь. Очаги над лавками отрываются от крыш
+- status: claimed
+- owner: Codex · 2026-12-27 UTC
+- branch: `codex/polish-1812` · PR №45
+- files: `chrono/src/field3d/blaze.ts`, `chrono/src/field3d/city.ts`, `chrono/src/field3d/common.ts`, `chrono/tests/polish-blaze.test.ts`
+- evidence: 16 сентября 07:00, со стороны площади видны два ярких сгустка. B-37 и L-29 закрыты, разбивку рядов и часы возгорания сохраняем.
+- accept: у пламени видны основания в окнах и на крышах, от очага идёт дым, рядом виден отсвет на стене.
+
 ### B-68 P2 Листы Петербурга, Парижа и Москвы почти пусты: ни рек, ни кварталов
 - status: in progress · Москва done (STATE v302, код `5f585905`, сайт `f67f7145`, ветка `claude/B-68-moscow-sheet`): 665 кварталов и 5 улиц по плану 1830 г., подпись о пожаре и отстройке; Петербург и Париж — после 28 дек (лимит) · поток «Ядро 1812 и параллели»
 - found: «муть» на снимках обхода (`g-petersburg-plan.jpg`, `g-paris-plan.jpg`, `g-moscow-plan.jpg`) — снимки посреди перелёта камеры: в программной графике он длится ~70 с. После перелёта лист виден (`/mnt/project-files/shots/battle-plans/capitals-settled-grid.jpg`), но на нём только 6–9 точек: у Петербурга нет Невы, Фонтанки, Мойки и кварталов, у Парижа нет Сены, у Москвы почти пусто, кроме Кремля, Китай-города и куска Москвы-реки.
@@ -5535,7 +5543,10 @@
 - note: 23 дек: файл `field/scenes-revolution-1917.json` (сцены по картинам; пока пустой) пишет `tools/wire_pics_revolution.py` — запрос фильма больше не даёт 404 (cbda8021).
 
 ### U-20 P1 Окно учителя после полного обхода 1812 года
-- status: open
+- status: claimed
+- owner: Codex · 2026-12-27 UTC
+- branch: `codex/polish-1812` · PR №45
+- files (проверка): `chrono/tests/polish-presenter.test.ts`
 - files: `chrono/src/lesson/player.ts`, `chrono/src/lesson/presenter.ts`, проверка в `chrono/tools/demo-walk.mjs` (U-12).
 - evidence: Z-5, 27 дек, Chromium 1920×1080 с программной отрисовкой. В ветке `codex/polish-1812` два полных `npm run walk`
   дошли до урока Бородина после Бастилии и не дождались `.pr-title` во втором окне (`TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.`).
@@ -6706,3 +6717,5 @@
 - files (продолжение): `chrono/src/main.ts` (показания часов для карточки), `chrono/src/ui/europe.ts`, `chrono/src/ui/fieldbar.ts`, `chrono/src/ui/street.ts`, `chrono/tests/polish-clock.test.ts`, `chrono/src/field3d/room/fabric.ts` (только льдины), `chrono/tests/polish-ice.test.ts`.
 - evidence: изнанка люнета (снимок 04 в журнале), в Москве после перемотки на 07:00 в карточке остаётся «Вечер», в Смоленске в 09:30 нет дня возле часов, над Березиной в 14:00 видны прямоугольные льдины.
 - accept: учитывать поверхность вала при ходьбе, не путать первый день с соседними датами, сохранить вечернее описание Москвы и показать выбранный час, различить кромки льдин.
+- files (второй проход): `chrono/src/field3d/post.ts`, `chrono/src/field3d/ground.ts`, `chrono/src/field3d/trees.ts`, `chrono/src/field3d/cover.ts`, `chrono/src/field3d/materials.ts`, `chrono/tests/polish-preparation.test.ts` и файлы первого прохода.
+- accept: подготовка вала и опоры до первого кадра, прогрев программ, контроль медиан на 1920×1080, фактура земли и кромка следов, проверка зубцов. Затем пешком от люнета до батареи, через Днепровские ворота, по Тарутину и Аустерлицу. Войска и гонца не править.
