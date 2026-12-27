@@ -3,7 +3,7 @@ import { atmosphere, dice, type Air } from './air';
 import { rise } from './land';
 
 // Separate hanging sprays break the outline of the nearer trees.
-export function boughs(u: Air) {
+export function boughs(u: Air, maps: Record<string, T.Texture>) {
   const rnd = dice(94), v: number[] = [], marks: number[] = [], idx: number[] = [];
   function limb(a: T.Vector3, b: T.Vector3, r: number, s: number, leaf = 0) {
     const j = v.length / 3;
@@ -60,7 +60,7 @@ export function boughs(u: Air) {
   geo.setAttribute('leaf', new T.Float32BufferAttribute(marks, 1));
   geo.setIndex(idx);
   return new T.Mesh(geo, new T.ShaderMaterial({
-    uniforms: u, side: T.DoubleSide,
+    uniforms: { ...u, barkColor: { value: maps.bark }, barkRelief: { value: maps['bark-H'] }, barkNR: { value: maps['bark-NR'] } }, side: T.DoubleSide,
     vertexShader: /* glsl */ `
       uniform float time;
       varying vec3 pos;
@@ -74,9 +74,14 @@ export function boughs(u: Air) {
       }`,
     fragmentShader: atmosphere + /* glsl */ `
       varying float green;
+      uniform sampler2D barkColor,barkRelief,barkNR;
       void main(){
-        float bark=smoothstep(.27,.71,billow(pos.xy*vec2(12.,38.))+n(pos.xy*vec2(17.,7.))*.23);
-        vec3 c=vec3(.04,.048,.05)+mix(vec3(.216,.204,.191)*bark,vec3(.122,.142,.086)*green,step(.01,green));
+        vec2 uv=vec2(pos.x+.34*pos.z,pos.y)*vec2(1.4,.82);
+        vec3 rough=texture2D(barkNR,uv).rgb;
+        vec3 bark=texture2D(barkColor,uv).rgb;
+        float h=texture2D(barkRelief,uv).r;
+        vec3 colour=vec3(.117,.137,.157)*(.28+h*1.35+.3*rough.x-.15*rough.z)+bark*.205;
+        vec3 c=mix(colour,vec3(.032,.048,.05)+vec3(.12,.14,.087)*green,step(.01,green));
         paint(air(c,pos));
       }`}));
 }

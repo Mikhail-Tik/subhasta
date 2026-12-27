@@ -20,22 +20,24 @@ export function meadow(u: Air) {
         const b = p.length / 3, t = i * .14, a = x + dx * (.68 + .3 * t) + .004 * t * t;
         const f = y + h * (.81 + .18 * t);
         p.push(a - .003, f, z + dz, a + .003, f, z + dz, a + .009 * (i % 2 ? 1 : -1), f + .021, z + dz);
-        tint.push(k + .7, h, k + .7, h, k + .9, h); idx.push(b, b + 1, b + 2);
+        tint.push(k * .68, h * .72, k * .63, h * .72, k * .8, h * .74); idx.push(b, b + 1, b + 2);
       }
     }
   }
-  for (let i = 0; i < 21500; i++) {
+  for (let i = 0; i < 25400; i++) {
     const z = 6.9 - 26.7 * rnd() ** 2.3, x = (rnd() - .5) * (10 + Math.max(0, -z) * 2);
     const patch = .5 + .23 * Math.sin(5 * x + 2 * z) + .15 * Math.cos(7 * z - x) + .19 * Math.sin(9 * x - 8 * z);
     const trail = Math.abs(x - .8 - .50 * Math.sin(z * .64) + .08 * z);
-    const margin = Math.min(trail - .53, Math.hypot(x - 2.8, z + 2) - 1.35, Math.hypot((x + .94) * .66, z) - .55);
+    const margin = Math.min(trail - .632, Math.hypot(x - 2.8, z + 2) - 1.35, Math.hypot((x + .94) * .66, z) - .55);
     if (margin < -.38 || margin < .09 + rnd() * .54 - patch * .49 && rnd() > .08) continue;
     idx = rows[Math.max(0, Math.floor(z) + 3)].indices;
     const k = rnd() * .69 + patch * .57, h = (.023 + .096 * patch + .07 * rnd()) * (margin < .12 ? .26 : 1) * (z < -6 ? 1.54 : 1);
-    for (let j = 0; j < 7; j++) {
+    const pressure = T.MathUtils.smoothstep(margin + .14 * patch, -.13, .52);
+    const lean = 1.5 * Math.sin(2.7 * z + x) + Math.sin(8 * x + z);
+    for (let j = 0; j < 4 + Math.floor(5 * patch); j++) {
       const a = rnd() * 6.28, r = rnd() * .11, b = x + Math.cos(a) * r, c = z + Math.sin(a) * r;
       const long = rnd() < .018 && margin > .13;
-      blade(b, rise(b, c) - .007, c, (.22 + Math.cos(a) * .67) * h, Math.sin(a) * .38 * h, h * (long ? 2.3 : .35 + rnd()), long ? .0015 : .002 + rnd() * .005, k + rnd() * .41, long);
+      blade(b, rise(b, c) - .007, c, (.21 + Math.cos(a) * .67 + .26 * lean) * h, (Math.sin(a) * .47 + 1.7 * (1 - pressure)) * h, (.29 + .71 * pressure) * h * (long ? 2.1 : .39 + rnd()), long ? .0015 : .002 + rnd() * .005, k + rnd() * .41, long);
     }
   }
   const geo = new T.BufferGeometry();
@@ -63,8 +65,8 @@ export function meadow(u: Air) {
       void main(){
         pos=position;
         pos.x+=stem.y*stem.y*.27*sin(pos.z*2.+pos.x*3.-time*1.75+sin(pos.x*9.));
-        col=mix(vec3(.095,.124,.103),vec3(.39,.345,.23),stem.x*.53)*(.36+min(1.,stem.y*5.));
-        col*=.52+.24*stem.x;
+        col=mix(vec3(.095,.124,.103),vec3(.266,.256,.166),stem.x*.54)*(.36+min(1.,stem.y*5.));
+        col*=.53+.19*stem.x;
         col*=1.-.61*exp(-length((pos.xz+vec2(1.15,0.))*vec2(.87,1.9)));
         vec2 d=pos.xz-vec2(2.8,-2.);
         col+=vec3(.62,.24,.062)*min(1.,stem.y*8.)/(.2+dot(d,d));

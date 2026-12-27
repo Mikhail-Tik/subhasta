@@ -1,56 +1,68 @@
 import * as T from 'three';
-import { Carving, LEATHER } from './carving';
-import type { Air } from './air';
+import { Carving, LEATHER, METAL } from './carving';
 import type { V3 } from '../shared/form';
+import type { person } from './portrait';
 
-// Local origin at the wrist. Negative Y runs down the hand, negative X
-// through the palm and negative Z out at the thumb. The two leathers lie
-// together in a channel at (-23,-74) mm.
-export function glove(u: Air) {
-  const k = new Carving(), skin = 0x87573a, seam = 0xb38256;
-  const profile = [
-    [.015, .024, .032], [.004, .024, .033], [-.004, .021, .03], [-.012, .022, .031], [-.02, .019, .032],
-    [-.038, .022, .039], [-.055, .021, .043], [-.073, .022, .043], [-.086, .018, .038], [-.095, .004, .035],
-  ];
-  k.rows(profile.length, 40, true, (j, i) => {
-    const [y, h, w] = profile[j], a = i * Math.PI / 20, x = Math.cos(a), z = Math.sin(a);
-    const creases = .001 * Math.cos(4 * a + j) * Math.sin(j * .92);
-    k.vertex([x * (h + creases) - .002, y + creases, z * w], [x, j === 9 ? -.93 : 0, z * .53], skin, LEATHER, .76 + .19 * x);
-  });
-  for (const y of [.005, -.004]) {
-    const ring = new T.TorusGeometry(.029, .0014, 7, 36).scale(.84, 1.13, 1).rotateX(Math.PI / 2).translate(-.002, y, 0);
-    k.add(ring, seam, LEATHER);
+// The strips follow the back of the actual hand in bind space. The ends
+// stop before the bases of the fingers, where the second joint rolls in.
+export function glove({ man, attach, turn }: ReturnType<typeof person>) {
+  const hand = man.getObjectByName('Hands') as T.SkinnedMesh;
+  hand.geometry = hand.geometry.clone();
+  const p = hand.geometry.getAttribute('position'), n = hand.geometry.getAttribute('normal');
+  for (let i = 0; i < p.count; i++) {
+    // Allow for leather over the knuckles.
+    p.setXYZ(i, p.getX(i) + .0016 * n.getX(i), p.getY(i) + .0016 * n.getY(i), p.getZ(i) + .0016 * n.getZ(i));
   }
-  const lengthOffset = [.001, .003, 0, -.005];
-  for (let i = 0; i < 4; i++) {
-    const z = -.031 + i * .021, d = lengthOffset[i], r = .0119 - i * .00056;
-    const pts: V3[] = [[.005, -.062, z], [.004, -.085 - d, z], [-.008, -.101 - d, z + .001], [-.032, -.101 - d, z], [-.046, -.085 - d, z], [-.046, -.063, z], [-.036, -.053, z]];
-    k.line(pts, r * 1.16, skin, LEATHER, .76, 26);
-    k.oval(pts.at(-1)!, [r * .87, r, r * .85], skin, LEATHER);
-    k.line(pts.map(([x, y, b]) => [x, y, b - r * .91]), .00094, seam, LEATHER, .74, 24);
-    if (i < 3) {
-      const z0 = z + .0095;
-      k.line([[.02, -.028, z0 * .5], [.021, -.054, z0 * .89], [.02, -.074, z0]], .00116, seam, LEATHER, .82, 11);
-      for (let j = 0; j < 8; j++) {
-        const t = j / 8;
-        k.line([[.022, -.034 - t * .038, z0 * (.6 + .4 * t)], [.022, -.036 - t * .038, z0 * (.6 + .4 * t)]], .00057, 0xe6c899, LEATHER, 1, 2);
-      }
+  for (const sd of ['R', 'L']) {
+    const sign = sd === 'R' ? -1 : 1, closed = sd === 'R';
+    for (let i = 2; i <= 5; i++) {
+      turn('d' + i + '1' + sd, i === 2 ? .059 : i === 5 ? -.54 : -.039, 0, -sign * (closed ? .96 + .014 * (i - 2) : .28));
+      turn('d' + i + '2' + sd, 0, 0, -sign * (closed ? 1.22 : .41));
+      turn('d' + i + '3' + sd, 0, 0, -sign * (closed ? .66 : .16));
     }
+    if (closed) { turn('d51R', -.14, -.59, .85); turn('d52R', .03, 0, 1.41) }
+    turn('d11' + sd, closed ? .48 : 0, closed ? -.03 : 0, closed ? .02 : 0);
+    turn('d12' + sd, closed ? .54 : .05, closed ? -.11 : 0, closed ? .11 : 0);
+    turn('d13' + sd, closed ? .61 : .09, closed ? .08 : 0, 0);
+    const k = new Carving();
+    for (const h of [-1, 0, 1]) {
+      const line: V3[] = [];
+      for (let j = 0; j < 10; j++) {
+        const t = j / 9, y = .788 - .066 * t, z = .014 + h * (.009 + .009 * t);
+        let total = 0, x = 0;
+        for (let i = 0; i < p.count; i++) {
+          if (sign * p.getX(i) < .232 || sign * n.getX(i) < .4) continue;
+          const distance = (p.getY(i) - y) ** 2 + (p.getZ(i) - z) ** 2;
+          if (distance > .00016) continue;
+          const weight = 1 / (.00001 + distance) ** 2;
+          total += weight; x += p.getX(i) * weight;
+        }
+        if (total > 0) line.push([x / total + sign * .0011, y, z]);
+      }
+      if (line.length > 1) k.line(line, .00079, 0xa4754d, LEATHER, .87, 24);
+    }
+    const seam = new T.MeshStandardMaterial({ vertexColors: true, roughness: .66, side: T.DoubleSide });
+    attach('hand' + sd, new T.Mesh(k.finish(), seam));
+    const trim = new Carving();
+    trim.rows(12, 48, true, (j, i) => {
+      const t = j / 11, a = i * Math.PI / 24;
+      trim.vertex([sign * .233 + (.032 + t * .019) * Math.cos(a), .787 + .018 * t, .012 + (.043 + t * .013) * Math.sin(a)],
+        [Math.cos(a), -.32, Math.sin(a)], 0x583821, LEATHER, .62 + .23 * t);
+    });
+    for (const y of [.814, .845]) {
+      const x = sign * .288, z = .011;
+      trim.oval([x, y, z], [.0038, .009, .009], 0x976b34, METAL);
+      trim.add(new T.TorusGeometry(.0077, .00085, 6, 32).rotateY(Math.PI / 2).translate(x + sign * .0023, y, z), 0xd1ac6d, METAL);
+      trim.oval([x + sign * .003, y, z], [.0015, .005, .005], 0xbf9656, METAL);
+    }
+    for (const y of [.802, .87]) {
+      trim.add(new T.TorusGeometry(.056, .00165, 8, 46).scale(1, 1.09, 1).rotateX(Math.PI / 2).translate(sign * .233, y, .012), 0x76542e, LEATHER);
+    }
+    attach('arm' + sd, new T.Mesh(trim.finish(), new T.MeshStandardMaterial({ vertexColors: true, metalness: .56, roughness: .47 })));
   }
-  k.line([[0, -.016, -.017], [.001, -.042, -.034], [-.006, -.062, -.048], [-.023, -.078, -.052], [-.04, -.089, -.042]], .018, skin, LEATHER, .68, 28);
-  k.oval([-.04, -.089, -.042], [.012, .012, .012], skin, LEATHER);
-  k.line([[.014, -.018, -.026], [.018, -.041, -.039], [.007, -.06, -.053], [-.018, -.082, -.062], [-.037, -.096, -.049]], .0012, seam, LEATHER, .7, 21);
-  const mat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .74 });
-  mat.onBeforeCompile = shader => {
-    shader.uniforms.grain = u.grain;
-    shader.vertexShader = 'varying vec3 hand;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nhand=position;');
-    shader.fragmentShader = 'varying vec3 hand; uniform sampler2D grain;\n' + shader.fragmentShader.replace('#include <color_fragment>', /* glsl */ `
-      #include <color_fragment>
-      vec2 at=hand.yz+hand.x*vec2(.39,.87);
-      vec3 nap=texture2D(grain,at*8.).rgb-.5;
-      float patches=texture2D(grain,at*.51).r;
-      diffuseColor.rgb*=.71+.36*nap.r+.48*patches;
-    `).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+nap*.21);');
-  };
-  return new T.Mesh(k.finish(), mat);
+  const hold = new T.Object3D();
+  hold.position.set(-.207, .725, .011);
+  attach('handR', hold);
+  const palm = new T.Vector3();
+  return () => hold.getWorldPosition(palm);
 }

@@ -1,0 +1,106 @@
+import * as T from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import camp from './camp.glb?url&no-inline';
+import march from './march.glb?url&no-inline';
+import bay from './bay.glb?url&no-inline';
+
+// Decode local assets once, before the first visible pose.
+export async function wardrobe() {
+  const maps: Record<string, T.Texture> = {};
+  const loader = new GLTFLoader();
+  const [horse, man, rear] = await Promise.all([bay, camp, march].map(file => loader.loadAsync(file)));
+  // The three binary glTFs are local. Keep all twenty maps in the hero
+  // model, including the ones shared with the terrain and the saddle.
+  const textures: T.Texture[] = await man.parser.getDependencies('texture');
+  for (const map of textures) {
+    map.wrapS = map.wrapT = T.RepeatWrapping;
+    map.anisotropy = 2;
+    if (['aksel', 'light', 'beard'].includes(map.name)) map.colorSpace = T.SRGBColorSpace;
+    maps[map.name] = map;
+  }
+  return { maps, horse: horse.scene, person: (near: boolean) => clone(near ? man.scene : rear.scene) };
+}
+export type Wardrobe = Awaited<ReturnType<typeof wardrobe>>;
+
+export function surface(maps: Wardrobe['maps'], colour: number, kind: string, seed: number, detail: number, dirt: number) {
+  const flesh = !['wool', 'hide'].includes(kind);
+  const mat = new T.MeshStandardMaterial({
+    color: colour, vertexColors: !flesh && detail < 9, side: T.DoubleSide, map: maps[kind], roughness: flesh ? .79 : .94,
+    normalMap: maps[flesh ? 'skinN' : kind + '-NR'], roughnessMap: maps[flesh ? 'skinR' : kind + '-NR'],
+  });
+  mat.normalScale.setScalar(flesh ? .49 : .67);
+  mat.customProgramCacheKey = () => flesh ? 'skin' : 'woven';
+  mat.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, {
+      wear: { value: new T.Vector3(seed, detail, dirt) },
+      grit: { value: maps.earth }, nap: { value: maps[kind + '-H'] ?? maps.skinR },
+    });
+    shader.vertexShader = 'varying vec3 vRest;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nvRest=position;');
+    shader.fragmentShader = /* glsl */ `
+      uniform vec3 wear;
+      varying vec3 vRest;
+      uniform sampler2D grit, nap;
+    ` + shader.fragmentShader
+        .replace('#include <map_fragment>', /* glsl */ `
+        vec2 tc = vMapUv * wear.y;
+        if(wear.y>9.)tc=vec2(4.8*vRest.y,(vRest.z+vRest.x*.26)*4.8);
+        vec3 base = texture2D(map,tc).rgb;
+        vec2 rub = vec2(vRest.x+vRest.z*.57,vRest.y-vRest.z*.24) + wear.x;
+        float smut = texture2D(grit,rub*2.).r*.58 + texture2D(grit,rub*4.).r*.42;
+        float stain = smoothstep(.225,.46,smut)*wear.z;
+        ` + (flesh ? /* glsl */ `
+          float brow = smoothstep(1.605,1.7,vRest.y);
+          float cheek = exp(-pow(abs(abs(vRest.x)-.038)*31.,2.)-pow(abs(vRest.y-1.607)*47.,2.));
+          float shadow = smoothstep(1.48,1.56,vRest.y);
+          float soot = (1.-smoothstep(.204,.369,smut))*.32*wear.z;
+          diffuseColor.rgb *= base*vec3(.76,1.21,1.36)*(1.-.49*brow)*(.38+.62*shadow);
+          diffuseColor.rgb *= (1.-soot)*mix(vec3(1.),vec3(.92,.68,.62),cheek);
+        ` : /* glsl */ `
+          float napShade=texture2D(nap,tc).r;
+          float grime=(1.-smoothstep(.34,1.22,vRest.y))*.74+.26;
+          diffuseColor.rgb *= clamp(.22+base*1.42+.33*napShade,.32,1.36);
+          if(wear.y>9.) diffuseColor.rgb *= clamp(.38+.91*napShade+.7*(smut-.34),.4,1.13);
+          diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.139,.092,.057)*(.52+smut),min(.84,grime*stain));
+        `))
+        .replace('#include <roughnessmap_fragment>', /* glsl */ `
+        float roughnessFactor = clamp(roughness*(.49+.61*texture2D(roughnessMap,tc).b),.43,.99);
+      `)
+        .replace('#include <normal_fragment_maps>', /* glsl */ `
+        vec2 slope = texture2D(normalMap,tc).xy*2.-1.;
+        normal = normalize(tbn*vec3(normalScale*slope, sqrt(max(.01,1.-dot(slope,slope)))));
+      `);
+  };
+  return mat;
+}
+
+// Rotations entered in the axes of the standing body. The glTF armature
+// retains Blender's actual joint centres, local axes and blended weights.
+export function skeleton(model: T.Object3D) {
+  const bones: Record<string, T.Bone> = {};
+  const rest: Record<string, T.Quaternion> = {}, parent: Record<string, T.Quaternion> = {};
+  model.updateMatrixWorld(true);
+  // Each GLB uses one skin. Share its bone texture across materials
+  // within the same model while keeping each person's pose independent.
+  let binding: T.Skeleton | undefined;
+  model.traverse(o => {
+    if (o instanceof T.SkinnedMesh) {
+      binding ??= o.skeleton;
+      o.skeleton = binding;
+    }
+    if (!(o instanceof T.Bone)) return;
+    bones[o.name] = o;
+    rest[o.name] = o.getWorldQuaternion(new T.Quaternion());
+    parent[o.name] = o.parent!.getWorldQuaternion(new T.Quaternion()).invert();
+  });
+  const e = new T.Euler(), q = new T.Quaternion();
+  function turn(key: string, x: number, y = 0, z = 0) {
+    q.setFromEuler(e.set(x, y, z, 'YXZ'));
+    bones[key].quaternion.copy(parent[key]).multiply(q).multiply(rest[key]);
+  }
+  function attach(key: string, item: T.Object3D) {
+    bones[key].attach(item);
+  }
+  return { bones, turn, attach };
+}

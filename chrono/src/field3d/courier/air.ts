@@ -32,6 +32,18 @@ export const atmosphere = /* glsl */ `
   }
   float dawn(vec3 ray){ return exp(-length(ray.xz-vec2(opening,-.96))*3.8); }
   vec3 bank(vec3 ray){ return vec3(.47,.57,.69)+dawn(ray)*vec3(.46,.224,.095); }
+  vec3 overcast(vec3 ray){
+        float h=max(.001,ray.y), east=dawn(ray);
+        vec2 p=ray.xz/(h+.095)*1.35-vec2(time*.009,0.);
+        float cloud=billow(p+2.*billow(p*.54));
+        float deck=billow(p*2.+vec2(31.,0.));
+        float slit=exp(-abs(h-.083+.038*(deck-.5))*22.);
+        vec3 tint=mix(bank(ray),vec3(.17,.252,.398),1.-exp(-h*4.2));
+        tint+=vec3(.45,.26,.115)*slit*east;
+        float heavy=smoothstep(.23,.68,cloud*.74+deck*.26+h*.35);
+        vec3 lead=vec3(.093,.136,.203)+.23*deck+.073*cloud+east*slit*vec3(.47,.22,.14);
+        return mix(tint,lead,heavy*smoothstep(.02,.16,h)*.92);
+  }
   vec3 air(vec3 c,vec3 p){
     vec3 d = p-cameraPosition; float r=length(d);
     vec2 q = p.xz*vec2(.11,.22)-vec2(.07*time,0.);
@@ -59,16 +71,7 @@ export function sky(u: Air) {
     fragmentShader: atmosphere + /* glsl */ `
       void main(){
         vec3 ray=normalize(pos-cameraPosition);
-        float h=max(.001,ray.y), east=dawn(ray);
-        vec2 p=ray.xz/(h+.095)*1.35-vec2(time*.009,0.);
-        float cloud=billow(p+2.*billow(p*.54));
-        float deck=billow(p*2.+vec2(31.,0.));
-        float slit=exp(-abs(h-.083+.038*(deck-.5))*22.);
-        vec3 tint=mix(bank(ray),vec3(.17,.252,.398),1.-exp(-h*4.2));
-        tint+=vec3(.45,.26,.115)*slit*east;
-        float heavy=smoothstep(.23,.68,cloud*.74+deck*.26+h*.35);
-        vec3 lead=vec3(.093,.136,.203)+.23*deck+.073*cloud+east*slit*vec3(.47,.22,.14);
-        paint(mix(tint,lead,heavy*smoothstep(.02,.16,h)*.92));
+        paint(overcast(ray));
       }`,
   });
   const dome = new T.Mesh(new T.SphereGeometry(410, 32, 20), material);

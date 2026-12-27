@@ -1,3 +1,4 @@
+import type { Wardrobe } from './skins';
 import * as T from 'three';
 import { atmosphere, dice, world, type Air } from './air';
 
@@ -6,36 +7,99 @@ export function rise(x: number, z: number) {
   return T.MathUtils.smoothstep(d, 6, 39) * (1.5 * Math.sin(.181 * x + .02 * z) + .86 * Math.sin(z * .125) - 3.4)
     + T.MathUtils.smoothstep(d, 52, 190) * (4 + 3 * Math.sin(x * .04 + z * .083));
 }
-export function land(u: Air) {
-  const g = new T.PlaneGeometry(500, 500, 144, 144).rotateX(-Math.PI / 2);
+export function surfaceHeight(x: number, z: number) {
+  const track = Math.abs(x - .8 - .5 * Math.sin(.64 * z) + .08 * z + .032 * Math.sin(z * 2));
+  const cut = Math.exp(-(((track - .455) * 11) ** 2));
+  const lip = Math.exp(-(((track - .552) * 16) ** 2));
+  const y = (.009 * lip - .018 * cut) * (1 - T.MathUtils.smoothstep(Math.abs(z), 6, 21));
+  return rise(x, z) + y;
+}
+
+export function land(u: Air, maps: Wardrobe['maps']) {
+  const g = new T.PlaneGeometry(500, 500, 244, 244).rotateX(-Math.PI / 2);
   const p = g.getAttribute('position');
   // Concentrate the grid at the hooves. Only the far hills need metre cells.
-  const ground = (v: number) => v * (.08 + .92 * Math.abs(v) / 250);
+  const ground = (v: number) => v * (.013 + .987 * (v / 250) ** 2);
   for (let i = 0; i < p.count; i++) {
     const x = ground(p.getX(i)), z = ground(p.getZ(i));
-    p.setXYZ(i, x, rise(x, z), z);
+    p.setXYZ(i, x, surfaceHeight(x, z), z);
   }
   return new T.Mesh(g, new T.ShaderMaterial({
-    uniforms: u, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
+    uniforms: {
+      ...u, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
+      straw: { value: maps.thatch }, strawNR: { value: maps['thatch-NR'] }, strawHeight: { value: maps['thatch-H'] }
+    }, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
     float shadow(vec2 p, vec2 at, vec2 size){
       vec2 d=(p-at)/size;
       return exp(-dot(d,d));
     }
+    uniform sampler2D soil, soilNR, soilHeight, straw, strawNR, strawHeight;
+    float square(float x){ return x*x; }
+    float hoof(vec2 at,float offset) {
+      float row=floor(at.y/.86+offset);
+      vec2 p=vec2(at.x-.124*sign(offset)-.055*sin(row*1.72+2.*offset),
+                  .86*(fract(at.y/.86+offset)-.5));
+      p.x+=p.y*.18;
+      float d=length(p/vec2(.059,.068));
+      float shoe=exp(-square((d-.88)*5.))*(1.-smoothstep(.022,.05,p.y));
+      return (.13*exp(-d*d)+.6*shoe-.19*exp(-square((d-1.18)*4.)));
+    }
     void main(){
       vec2 p=pos.xz;
-      float a=billow(p*2.), dirt=billow(p*34.);
-      float road=abs(p.x-.8-.50*sin(p.y*.64)+.08*p.y+.47*(a-.5));
-      vec3 c=mix(vec3(.137,.13,.125),vec3(.11,.13,.11),smoothstep(.55,1.08,road));
-      c*=.39+a*.61+dirt*.4;
-      float wet=smoothstep(.49,.6,a*.58+.42*dirt-.38*smoothstep(.32,.72,road));
-      float shine=shadow(p,vec2(1.67,-.83),vec2(.14,.9));
-      c+=wet*(vec3(.24,.29,.39)*(.7+.3*dirt)+vec3(.76,.26,.06)*shine);
-      c+=vec3(.86,.38,.097)/(1.+1.7*dot(p-vec2(2.8,-2.),p-vec2(2.8,-2.)));
+      float a=billow(p*.97);
+      float path=p.x-.8-.50*sin(p.y*.64)+.08*p.y;
+      float road=abs(path+.46*(a-.5));
+      float gritMask=billow(p*vec2(5.3,3.4));
+      float rut=abs(abs(path+.032*sin(p.y*2.)+.085*(a-.5)+.047*(gritMask-.5))-.455-.021*sin(p.y*5.));
+      float broken=.39+.61*smoothstep(.22,.71,billow(p*2.1));
+      float furrow=exp(-square(rut*(11.+7.*gritMask)))*broken;
+      float verge=smoothstep(.62,1.27,road+.07*billow(6.*p));
+      vec2 uv=p*vec2(.56,.51)+a*.067;
+      vec2 lush=p*.69-a*.041;
+      vec3 field=texture2D(straw,lush).rgb;
+      vec3 banked=texture2D(strawNR,lush).rgb;
+      float turf=texture2D(strawHeight,lush).r;
+      vec3 dirt=texture2D(soil,uv).rgb;
+      float h=texture2D(soilHeight,uv).r;
+      vec3 map=texture2D(soilNR,uv).rgb;
+      float grit=texture2D(soilHeight,p*2.27).r;
+      float dry=.8*(h-.5)+.19*(grit-.5);
+      float stamp=(hoof(vec2(path,p.y),.28)+hoof(vec2(path,p.y),-.16))*(1.-verge);
+      vec3 v=normalize(pos-cameraPosition);
+      vec3 mixed=mix(map,banked,verge);
+      vec3 N=normalize(vec3((mixed.x-.5)*.84,1.,(mixed.y-.5)*.84));
+      vec3 c=mix((dirt*vec3(.38,.388,.405)+vec3(.04,.042,.045))*(.87+.26*h),
+                 field*vec3(.25,.29,.221)*(.65+.52*turf)+vec3(.034,.044,.041),verge);
+      c*=(.52+.57*a+.41*dot(N,normalize(vec3(-.1,.46,-1.))))*(1.-.26*furrow-.77*stamp);
+      float edge=exp(-square((rut-.083)*42.));
+      c+=.015*edge*(.7+dry);
+      // The cut banks slope into the tracks. Pool boundaries are level,
+      // the clumps of soil at the waterline break up the reflected sky.
+      float hollow=.605*furrow+1.03*shadow(p,vec2(.618,-.28),vec2(.41,.79))+
+        1.02*shadow(p,vec2(1.31,1.62),vec2(.54,.93))+.99*shadow(p,vec2(.55,-2.74),vec2(.37,.79));
+      float basin=hollow-.54*dry+.47*billow(p*vec2(2.2,1.2))+.23*gritMask+.21*a-.42*stamp;
+      float wet=smoothstep(.65,.91,basin)*(1.-verge);
+      float pool=smoothstep(.964,1.121,basin)*(1.-verge);
+      c*=1.-.32*wet;
+      if (road<1.05){
+        vec3 ray=reflect(v,normalize(mix(N,vec3(0.,1.,0.),.978)));
+        float grazing=pow(1.-max(0.,-v.y),2.4);
+        vec3 sky=overcast(ray);
+        c+=vec3(.026,.043,.063)*(1.-mixed.b*.68)*(.4+wet)*max(0.,1.+v.y);
+        c=mix(c,sky*(.59+grazing*.34)+vec3(.012,.004,.0),pool*.91);
+        c+=vec3(.43,.17,.033)*pow(max(0.,dot(normalize(vec3(2.8,.36,-2.)-pos),ray)),72.)*wet;
+      }
+      c+=vec3(.78,.32,.093)*(1.+(dry-.18)*.45)/(1.+1.76*dot(p-vec2(2.8,-2.),p-vec2(2.8,-2.)));
       c*=1.-.71*shadow(p,vec2(-1.15,0.),vec2(1.06,.56));
-      c*=1.-.73*shadow(p,vec2(-.58,.72),vec2(.45,.35));
+      c*=1.-.73*shadow(p,vec2(-.75,.72),vec2(.45,.35));
       c*=1.-.73*shadow(p,vec2(2.,-2.6),vec2(.55,.45))-.8*shadow(p,vec2(3.85,-2.15),vec2(.41,.3));
       c*=1.-.74*shadow(p,vec2(1.91,.57),vec2(.25,.34))-.36*shadow(p,vec2(1.88,.94),vec2(.2,.17));
       c*=1.-.72*shadow(p,vec2(-1.78,-.12),vec2(.19,.34))-.82*shadow(p,vec2(-.60,.14),vec2(.19,.37));
+      c*=1.-.76*shadow(p,vec2(-1.92,.01),vec2(.165,.22))-.75*shadow(p,vec2(-1.55,-.22),vec2(.18,.19));
+      c*=1.-.83*shadow(p,vec2(-.49,.274),vec2(.164,.164))-.82*shadow(p,vec2(-.68,-.058),vec2(.17,.17));
+      c*=1.-.61*shadow(p,vec2(3.51,-4.6),vec2(.48,.33))-.7*shadow(p,vec2(2.39,-2.4),vec2(.38,.32));
+      c*=1.-.79*shadow(p,vec2(2.46,-.43),vec2(.55,.48))-.64*shadow(p,vec2(1.78,.11),vec2(.39,.36));
+      c*=1.-.74*shadow(p,vec2(1.405,.375),vec2(.27,.23))-.61*shadow(p,vec2(-.164,-1.14),vec2(.22,.23));
       paint(air(c,pos));
     }`}));
 }
