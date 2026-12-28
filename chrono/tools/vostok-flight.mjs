@@ -113,6 +113,33 @@ try {
   }
   if(flag('controls')){
     clean=false;
+    const turn=async()=>{
+      const start=await page.evaluate(()=>window.__flight.looking.yaw);
+      await page.mouse.move(345,427);await page.mouse.down();
+      await page.mouse.move(480,450);await page.mouse.up();
+      await page.waitForFunction(start=>Math.abs(window.__flight.looking.yaw-start)>.25,start);
+    };
+    assert.ok(reads.every(path=>!/(?:portrait|field)(?:-[^./]+)?[.]png/i.test(path)));
+    for(const t of [38,43,235,239]){
+      await seek(t);
+      assert.equal(await page.locator('#e2 img').count(),0);
+      assert.ok(await page.evaluate(()=>window.__flight.frame.triangles>0));
+      await turn();
+    }
+    await seek(39);
+    await page.click('#notes');
+    assert.ok((await page.textContent('aside')).includes('снимок № 90'));
+    await page.keyboard.press('Escape');
+    await seek(217);
+    assert.equal(await page.textContent('.line'),'Гагарин приземлился отдельно от корабля, на своём парашюте');
+    await seek(98);
+    await turn();
+    assert.equal(await page.isVisible('#focus'),false);
+    await page.keyboard.press('KeyV');
+    await page.waitForFunction(()=>!document.querySelector('#focus').hidden);
+    await seek(101);await page.keyboard.press('KeyV');
+    await page.waitForFunction(()=>document.querySelector('#focus').hidden);
+    await page.screenshot({path:join(dir,'101-side.jpg'),quality:94});
     await seek(10);
     await page.keyboard.down('KeyD');
     await page.waitForFunction(()=>window.__flight.looking.strafe>.01);
@@ -140,6 +167,12 @@ try {
     await seek(230);await page.click('#notes');
     assert.ok((await page.textContent('aside')).includes('Гасиева'));
     await limit();
+    await seek(66);
+    await page.click('#run');
+    await page.waitForFunction(()=>document.querySelector('#e2').classList.contains('quiet'));
+    await page.mouse.move(230,280);
+    await page.waitForFunction(()=>!document.querySelector('#e2').classList.contains('quiet'));
+    await page.keyboard.press('Space');
     await goto('?view=transition');
     await page.click('#begin');
     await page.waitForFunction(()=>window.__flight.time>=127);

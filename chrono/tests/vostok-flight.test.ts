@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { elapsed, hatchGap, length, lineAt, load, recording, track } from '../src/gagarin-1961/time';
+import { elapsed, hatchGap, length, lineAt, load, recording, track, externalLaunch, screenStep } from '../src/gagarin-1961/time';
 import { orbit, sunlight } from '../src/gagarin-1961/orbit';
 import { cards, locationLabel, where } from '../src/gagarin-1961/journal';
 import { D2R, dot, llToVec } from '../src/core/math';
@@ -59,5 +59,30 @@ describe('От бетона до пашни',()=>{
       expect(text.length).toBeGreaterThan(100);
       expect(sources.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('Монтаж пуска и переход D-71',()=>{
+  it('returns to the seat on the recorded words and keeps the observer optional',()=>{
+    expect(externalLaunch(93.99,null)).toBe(false);
+    expect(externalLaunch(94,null)).toBe(true);
+    expect(externalLaunch(99.999,null)).toBe(true);
+    expect(externalLaunch(100,null)).toBe(false);
+    expect(lineAt(100)?.[4]).toBe('Поехали!..');
+    expect(externalLaunch(96,false)).toBe(false);
+    expect(externalLaunch(101,true)).toBe(true);
+    expect(externalLaunch(105,true)).toBe(false);
+    expect(elapsed(100)).toBeCloseTo(-840.3);
+  });
+  it('cannot skip the globe on a stall and uses real seconds for the descent',()=>{
+    expect(screenStep(117.95,14,1)).toBe(.1);
+    expect(screenStep(118,1.2,2)).toBe(.1);
+    expect(screenStep(118,1.2,3)).toBe(1.2);
+    expect(screenStep(119,11,4)).toBe(1.5);
+    expect(screenStep(125,.016,0)).toBe(.016);
+    expect(screenStep(126,1.9,4)).toBe(1.9);
+    let t=118;
+    for(let i=0;i<480;i++)t+=screenStep(t,1/60,0);
+    expect(t).toBeCloseTo(126,8);
   });
 });

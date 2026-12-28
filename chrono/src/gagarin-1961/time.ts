@@ -1,3 +1,4 @@
+import { diveStep } from '../globe/flight';
 import { orbit } from './orbit';
 
 // Screen seconds and hours/minutes/seconds in Moscow. Interior knots
@@ -56,4 +57,14 @@ export function hatchGap(t:number) {
 export const chapter=(t:number)=>Math.min(3,Math.floor(t/60));
 export function stamp(t:number){
   return String(Math.floor(t/60)).padStart(2,'0')+' ∶ '+String(Math.floor(t%60)).padStart(2,'0');
+}
+
+// A single late frame at globe entry must not skip the entire descent.
+// D-71 caps persistent delays at 1.5 s. Other edits keep their time.
+export function screenStep(t:number,dt:number,slow:number){
+  if(t>=126||t+dt<118)return dt;
+  return Math.max(118-t,diveStep(dt,dt,slow));
+}
+export function externalLaunch(t:number,choice:boolean|null){
+  return t>=94&&t<105&&(choice??t<100);
 }

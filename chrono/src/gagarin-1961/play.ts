@@ -6,9 +6,9 @@ import { ease, pad, type Look } from './outdoors';
 import { fromChair, sights } from './seat';
 import { fromSpace, landing } from './return';
 import { engine, soundtrack } from './sound';
-import { chapter, length, lineAt, load, stamp } from './time';
+import { chapter, length, lineAt, load, stamp, screenStep, externalLaunch } from './time';
 import { cards, locationLabel, paper, where } from './journal';
-import { diveStep, SLOW_FRAME } from '../globe/flight';
+import { SLOW_FRAME } from '../globe/flight';
 
 const style=`
 #e2{position:fixed;inset:0;background:#05080c;color:#f7f0e0;font:15px/1.5 Manrope,system-ui,sans-serif;isolation:isolate;overflow:hidden;user-select:none}
@@ -116,7 +116,7 @@ export async function flight(host:HTMLElement,view:string|null){
     if(quietPose)for(const effect of stage.getAnimations({subtree:true}))effect.finish();
   }
   let remote:boolean|null=null;
-  const outside=()=>t>=94&&t<105&&(remote??t<100);
+  const outside=()=>externalLaunch(t,remote);
   const seat=()=>t>=60&&t<206&&!outside();
 
   const pageOf=(at:number)=>cards.reduce((n,[from],i)=>at>=from?i:n,0);
@@ -215,9 +215,7 @@ export async function flight(host:HTMLElement,view:string|null){
     if(playing&&!hold){
       const old=t;
       slow=dt>SLOW_FRAME?slow+1:0;
-      // D-71 applies to the descent only. A late frame just before
-      // 01:58 must not jump over the whole globe either.
-      const step=t<126&&t+dt>=118?Math.max(118-t,diveStep(dt,dt,slow)):dt;
+      const step=screenStep(t,dt,slow);
       t=Math.min(end,t+step);
       if(old<60&&t>=60||old<100&&t>=100||chapter(t)===3&&chapter(old)<3||old<206&&t>=206)resetLook();
       if(t>=end)playing=false;

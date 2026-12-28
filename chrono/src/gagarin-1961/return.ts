@@ -1,8 +1,10 @@
 import * as T from 'three';
-import { batch, box, disc, group, part, randomSequence, ring, tau } from './workshop';
+import { batch, box, disc, group, part, ring, tau } from './workshop';
 import { daylight, ease, rod, steel, type Look } from './outdoors';
 import type { Wardrobe } from './skins';
 import type { makeSky } from './sky';
+import { level, ploughland } from './plough';
+import { bystanders } from './witness';
 import { shield, orbitLight } from './coating';
 import { elapsed, track } from './time';
 
@@ -113,69 +115,35 @@ function canopy(scene:T.Scene,color:number,span:number){
     box(g,tape,s*.34,.86,0,.062,.011,.025);
   }
   batch(g);
-  return g;
+  // Let waves travel from the vent to the spilling edge. Steer the
+  // stiffness with the tension in the lines. A single cloth program is
+  // used aloft and on the ground, including the straining of the seams.
+  const time={value:0},spill={value:0};
+  for(const m of [cloth,rope]){
+    m.customProgramCacheKey=()=> 'canopy-wave';
+    m.onBeforeCompile=shader=>{
+      shader.uniforms.gust=time;shader.uniforms.spill=spill;
+      shader.vertexShader='uniform float gust,spill;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+        #include <begin_vertex>
+        float a=position.x,b=position.z;
+        float billow=.62*sin(a*2.83+b*1.94-gust*3.1)+.38*sin(a*7.4-b*2.1+gust*2.94);
+        float tension=smoothstep(1.,5.,position.y);
+        float wave=sin(gust*1.91+b*1.03+a*.92)+.53*sin(a*2.72-b*1.2-gust*.84);
+        float fold=mix(.07,3.65,spill)*billow+2.52*wave*spill;
+        transformed.y+=tension*fold;
+        transformed.x+=tension*(.035+.29*spill)*sin(b+gust*2.);
+        transformed.z+=spill*tension*.62*cos(a*.49+gust*1.2);
+      `);
+    };
+  }
+  return Object.assign(g,{wind(t:number,amount:number){time.value=t+span;spill.value=amount;}});
 }
 
-function ploughland(scene:T.Scene,assets:Wardrobe) {
-  const rand=randomSequence(1961);
-  const mesh=new T.PlaneGeometry(1200,1200,280,250).rotateX(-Math.PI/2);
-  const p=mesh.attributes.position, colors=[];
-  for(let i=0;i<p.count;i++){
-    const x=p.getX(i),z=p.getZ(i);
-    p.setY(i,Math.min(1,Math.max(0,Math.hypot(x,z)-38)*.01)*(1.1*Math.sin(z*.077+x*.03)+.7*Math.sin(x*.124)));
-    const row=Math.floor((z+x*.265)/39),v=(row%3===0?2.22:1.77)+rand()*.24;
-    colors.push(v,v*(row%3===1?.85:.69),v*.52);
-  }
-  mesh.computeVertexNormals();
-  const tiling=(key:string)=>{
-    const map=assets.maps[key].clone();map.repeat.set(240,193);map.needsUpdate=true;return map;
-  };
-  const soil=new T.MeshStandardMaterial({map:tiling('earth'),normalMap:tiling('earth-NR'),vertexColors:true});
-  part(scene,soil,mesh,0,-.14,0).receiveShadow=true;
-  const ground=group(scene);
-  const near=new T.PlaneGeometry(67,82,512,256).rotateX(-Math.PI/2);
-  const v=near.attributes.position;
-  const nearColors=[];
-  for(let j=0;j<v.count;j++){
-    const x=v.getX(j),z=v.getZ(j);
-    const ridge=Math.sin(10*x-3.7*z+.15*Math.sin(z*4));
-    const edge=Math.hypot(x*.02985,z*.02439)+.045*Math.sin(x*.52+z*.36)+.036*Math.cos(z*.74);
-    const fade=1-ease(edge,.28,.97);
-    nearColors.push(.95,.84,.79,fade);
-    v.setY(j,.007+.074*ridge+rand()*.064);
-  }
-  near.computeVertexNormals();
-  near.setAttribute('color',new T.Float32BufferAttribute(nearColors,4));
-  const texture=tiling('earth'),nm=tiling('earth-NR');
-  texture.repeat.set(18,18);nm.repeat.set(18,18);
-  const detail=new T.MeshStandardMaterial({map:texture,normalMap:nm,color:0xffd3ac,transparent:true,vertexColors:true});
-  part(ground,detail,near,0,0,0);
-  const straw=steel(0xab8e54,0),leaf=steel(0x757033,0);
-  for(let j=0;j<3900;j++){
-    const x=rand()*50-25,z=rand()*34-27,h=.04+.19*rand();
-    rod(ground,j%4?straw:leaf,[x,0,z],[x+rand()*.12,h,z],.012,3,.001);
-  }
-  const tree=steel(0x52472e,0);
-  for(let j=0;j<258;j++){
-    const x=rand()*220-110,z=-124+.26*x+rand()*24,h=2+rand()*6;
-    rod(ground,tree,[x,-1,z],[x,h,z],.26,5,.056);
-    const canopy=part(ground,tree,new T.IcosahedronGeometry(1,1),x,h*.83,z);
-    canopy.scale.set(h*.26,h*.45,h*.29);
-    for(let limb=0;limb<15;limb++){
-      const tx=(rand()-.5)*h*.98,tz=(rand()-.5)*h*.81,ty=h*(.65+.65*rand());
-      rod(ground,tree,[x,h*.59,z],[x+tx,ty,z+tz],.062,3,.009);
-      const twigs=part(ground,tree,new T.IcosahedronGeometry(1,0),x+tx*.86,ty,z+tz*.86);
-      twigs.scale.set(h*.113,h*.197,h*.164);
-    }
-  }
-  batch(ground);
-  return detail;
-}
 export function landing(assets:Wardrobe) {
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.08,900);
   const sky=daylight(scene,true);
-  const furrows=ploughland(scene,assets);
-  scene.fog=new T.FogExp2(0xe9dfcd,.006);
+  const furrows=ploughland(scene,assets),witnesses=bystanders(scene,assets);
+  scene.fog=new T.FogExp2(0xced6db,.0033);
   const harness=group(scene);
   const khaki=steel(0x54432d);
   box(harness,khaki,0,-.18,0,.63,.65,.39,.102);
@@ -185,20 +153,21 @@ export function landing(assets:Wardrobe) {
   const ball=group(scene);descentBall(ball,true);batch(ball);
   const white=canopy(scene,0xe8e5d7,7),main=canopy(scene,0xff5a13,4.86),reserve=canopy(scene,0xe45b1c,3.29);
   return (renderer:T.WebGLRenderer,t:number,look:Look)=>{
-    const altitude=1.58+114*(1-ease(t,206,228));
+    const altitude=1.58+level(3.8,-9)+114*(1-ease(t,206,228));
     const landed=ease(t,217,220),deployed=ease(t,208.65,210);
     const ground=t>=220;
-    furrows.opacity=ground?1:ease(t,217,220);
+    witnesses(t);furrows(altitude);
     main.visible=t>208.65;reserve.visible=t>216.8;
     white.visible=t>206.38;
-    ball.position.set(-9,1.19+108*(1-ease(t,206,217)),-25);
+    ball.position.set(-9,1.11+level(-9,-25)+108*(1-ease(t,206,217)),-25);
     ball.rotation.y=1.41+Math.min(217,t)*.048;
     white.position.copy(ball.position);
     white.position.y+=.74;
     white.scale.setScalar(Math.max(.001,ease(t,206.38,208.4)));
     white.scale.y*=1-.956*landed;
     white.position.x-=landed*6.9;
-    white.position.y-=landed*1.5;
+    white.position.y-=landed*1.94;
+    white.wind(t,landed);
     const offset=0;
     main.position.set(3.8,altitude,offset-9);
     reserve.position.copy(main.position);
@@ -208,18 +177,25 @@ export function landing(assets:Wardrobe) {
     reserve.scale.setScalar(Math.max(.001,ease(t,216.8,220.5)));
     harness.position.copy(main.position);
     harness.visible=ground||look.side;
-    const settle=ease(t,227,229.8);
+    const settle=ease(t,227.55,230.4);
+    harness.visible=harness.visible&&t<228.8;
     for(const q of [main,reserve]){
-      q.scale.y*=1-.97*settle;
-      q.position.y-=settle*1.52;
+      q.scale.y*=1-.943*settle;
+      q.wind(t,settle);
+      q.position.y-=settle*1.50;
       q.position.z-=settle*4;
       q.rotation.z*=1-settle;
-      q.position.x+=(q===main?-3:4)*settle;
+      q.position.x+=(q===main?1.36:10.55)*settle;
+      q.position.z+=(q===main?-1.44:2.2)*settle;
+      q.position.y+=(q===main?.012:.41)*settle;
+      q.rotation.y=(q===main?.42:-.33)*settle;
+      q.scale.z*=1-.31*settle;
     }
     const eye=camera.position,under=ease(t,208.7,210.5)-ease(t,212,214);
     if(look.side||ground){
-      eye.set(4.61,1.61,26);
-      camera.lookAt(0,ground?altitude+5.5-3*settle:ball.position.y+5,-11);
+      const close=ease(t,225,238);
+      eye.set(4.61-.06*close,1.61-.09*close,26-.91*close);
+      camera.lookAt(0+3.73*close,ground?altitude+5.5-4.2*settle-6.5*close:ball.position.y+5,-11);
     }else{
       eye.set(3.8,altitude+.38,-8.5);
       camera.lookAt(ball.position.clone().add(new T.Vector3(0,5,0)).lerp(new T.Vector3(3.63,altitude+9,-10),under));
@@ -228,7 +204,10 @@ export function landing(assets:Wardrobe) {
     if(!ground&&!look.side&&t>=213)eye.z+=ease(t,213,214)*2.1;
     sky.position.copy(eye);
     camera.rotateY(-look.yaw);camera.rotateX(look.pitch);
-    camera.fov=(ground?47:t<210?72-7*ease(t,208,210):65)/look.zoom;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+    camera.fov=(ground?47-6*ease(t,227,239):t<210?72-7*ease(t,208,210):65)/look.zoom;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+    const sun=scene.children.find((o):o is T.DirectionalLight=>o instanceof T.DirectionalLight)!;
+    sun.target.position.set(2,0,ground?12:0);
+    sun.position.copy(sun.target.position).add(new T.Vector3(41.2,49.8,22.7));
     renderer.shadowMap.needsUpdate=true;
     renderer.render(scene,camera);
   };
