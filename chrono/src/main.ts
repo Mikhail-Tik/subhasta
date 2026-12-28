@@ -353,7 +353,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     ground = new fieldEngine.FieldView({
       onFrame: calls => shown(b.id, calls),
       study: comparing === b.id && ['moscow','smolensk','petersburg'].includes(b.id),
-      eye: !eyes ? routes.find(r => r.id === b.id)?.eye : undefined,
+      /* the descent (A-37) chooses its own views of the ground: it comes down out of the sky, not onto the door's spot first */
+      eye: !eyes && !descent ? routes.find(r => r.id === b.id)?.eye : undefined,
       arrival: pending === b.id ? routes.find(r => r.id === b.id)?.view : undefined,
       /* the opening view is come down to out of the sky, as a 1:1 scene is — unless the film or a painting's scene takes the
          picture at once, or less motion is asked for */
@@ -641,11 +642,13 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* ───── A-37, a trial: the descent «от большого к малому» (ui/descent.ts) — one way down from the Earth of 1812 to a man at
      Borodino, and back up the same way, on the page's own flights: the globe's free camera, the dive onto the measured ground, the
      ground lesson's eyes. Opened by #spusk; the chapters and the film step back behind it (nothing closes) ───── */
-  /* the day; the globe's hour mid-morning, so that Europe and Russia lie in daylight with no glint of the sun on the sea (the field keeps
-     its own door: B-67, half past seven, the northern lunette behind Boguslavsky's guns) */
-  const SPUSK = { battle: 'borodino', jdn: 2383129, hour: 0.4, minute: 450 } as const;
+  /* the day and the hour: eleven in the morning, when the gun crews of Nikolai Lyubenkov's battery are at work (data/stories/
+     borodino-1812.ts, «borodino-battery», 10:40–12:40, from his own record); the man stands a few steps off the gun, to its south-west,
+     looking north-east across it, so that the crew is seen at the gun and their faces turned toward the enemy */
+  const SPUSK = { battle: 'borodino', jdn: 2383129, hour: 11 / 24, minute: 11 * 60,
+    man: { lat: 55.50905, lng: 35.82985, from: [-6.2, 5.4] as const, bearing: 49, tilt: -3 } } as const;
   let spuskDim: HTMLStyleElement | null = null;
-  let descent: Descent | null = null, spuskWait = 0;
+  let descent: Descent | null = null, spuskWait = 0, spuskTimed = false;
   const spuskDay = (): void => { wantPlay = false; clock.pause(); clock.scrubTo(ix.tOfDay(SPUSK.jdn + SPUSK.hour)); for (let i = 0; i < 200; i++) clock.update(0.05); };
   const groundReady = (): boolean => !!ground && stage.battle?.id === SPUSK.battle && !!(ground as unknown as { ready?: boolean }).ready;
   /* the stop's words: only what has a meaning at its height, each with where it comes from */
@@ -670,7 +673,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       const others = near.filter((n, i) => near.findIndex((m) => m.regionId === n.regionId) === i).slice(0, 2);
       const place = (n: (typeof nodes)[number]): string => ix.pkg.regions.find((r) => r.id === n.regionId)?.name ?? '';
       return { big: '1812', small: [
-        { text: '26 августа (7 сентября). У Бородина начинается сражение.' },
+        { text: '26 августа (7 сентября). У Бородина идёт сражение.' },
         ...(rulers.length ? [{ text: `Правят: ${rulers.slice(0, 5).join(', ')}.` }] : []),
         ...(moscow ? [{ text: `Москва, в тот же день: ${moscow.headline}`, source: whose(moscow.provenance?.sourceId, moscow.form) }] : []),
         ...others.map((n) => ({ text: `${place(n)}, ${dayOf(n.date.start)}: ${n.headline}`, source: whose(n.provenance?.sourceId, n.form) })),
@@ -690,10 +693,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     }
     const b = ix.battles.get(SPUSK.battle);
     if (stop === 'field') return { big: 'Бородино', small: [{ text: `${b?.name ?? 'Бородинское сражение'}. Рельеф — по съёмке, войска — по часам боя.` }] };
-    /* B-67: the ground's own door on foot (data/eras/index.ts): inside the northern lunette, behind the guns, at half past seven */
+    /* in the man's eyes the words are few: a name, one line with its source in it, one hint (the rail says the rest) */
     return { big: 'Человек', small: [
-      { text: 'Северный люнет флешей, 07:30. За орудиями полковника Богуславского, рядом гренадеры Воронцова.', source: 'по записи поля: М. И. Богданович, т. 2, с. 178; Н. А. Новицкий, 1902' },
-      { text: 'Дальше — пешком, куда захотите.' },
+      { text: 'Русская батарея около одиннадцати: люди и их слова — из записок артиллериста Николая Любенкова.' },
     ] };
   };
   const spuskSay = (stop: Stop): void => { descent?.say(spuskText(stop)); };
@@ -710,14 +712,17 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     c.setAttribute('aria-hidden', 'true');
     c.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0';
     document.body.append(c);
-    c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fade, easing: 'ease-in', fill: 'forwards' });
+    /* solid for a moment only: then the cloud opens to a moving veil the picture shows through, and goes once the camera is high */
+    c.animate([{ opacity: 0 }, { opacity: 1, offset: fade / (fade + 1500) }, { opacity: 1, offset: (fade + 800) / (fade + 1500) }, { opacity: 0.58 }],
+      { duration: fade + 1500, easing: 'ease-in-out', fill: 'forwards' });
     const t0 = performance.now();
     const tick = (): void => {
       if (spuskVeil !== c) return;
       if (performance.now() - t0 > 700 && (until() || performance.now() - t0 > max)) {
         spuskVeil = null;
+        const from = getComputedStyle(c).opacity;
         c.getAnimations().forEach((x) => x.cancel());
-        c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1300, easing: 'ease-out', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove());
+        c.animate([{ opacity: from }, { opacity: 0 }], { duration: 1300, easing: 'ease-out', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove());
         return;
       }
       requestAnimationFrame(tick);
@@ -749,7 +754,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if (was) spuskCloud(true, () => left && (stage.freeHeight ?? 0) > 650, 6000, 160);
       const up = (): void => {
         if (descent?.stop !== stop) return;
-        if (was) { leaveField(); left = true; }
+        if (was) { leaveField(); left = true; spuskTimed = false; }
         spuskDay(); stage.release();
         stage.minard = stop === 'country';
         const fly = (): void => { if (stop === 'earth') stage.flyFree(47, 12, 9800, 0, 0); else stage.flyFree(56.6, 31.8, 1600, 28, 0); dirty = true; };
@@ -766,15 +771,22 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     /* the field and the man wait on the ground: it comes in once, then the eyes go up and down on it */
     const onGround = (): void => {
       if (!descent || descent.stop !== stop) return;
-      /* the field: above the flèches, looking from the northern lunette the way its gunners look, toward Shevardino and the French;
-         the man: on foot in the lunette itself (the route's own door). Up and down between them by the ground's own curve. */
+      /* the field: high over the battery and the flèches, looking west the way the guns look, toward the French; the man: on foot
+         beside the battery's gun. Up and down between them by the ground's own curve. */
+      /* the ground opens at its own door's hour (B-61); the descent's hour is set once, as it comes down (the viewer's own after) */
+      if (!spuskTimed) { spuskTimed = true; fieldBar.setMinutes(SPUSK.minute); }
+      const man = ground?.world.local(SPUSK.man.lat, SPUSK.man.lng);
       if (stop === 'field') {
-        const door = routes.find((r) => r.id === SPUSK.battle)?.eye;
-        if (door) { const b = door.bearing * Math.PI / 180; ground?.orbitAt(door.x + Math.sin(b) * 320, door.z - Math.cos(b) * 320, 1250, 27, door.bearing); }
+        if (man) ground?.orbitAt(man.x - 380, man.z, 1650, 38, 270);
         /* up from the man: the eye rises out of the lunette through the guns' smoke, never past one puff seen at its edge */
         if (last === 'person') spuskCloud(true, () => { const p = ground?.pose; return !p || p.y - p.ly > 250; }, 7000);
       }
-      else { if (last === 'field') spuskCloud(false, () => false, 1500); ground?.returnToStreet(); }
+      else {
+        if (last === 'field') spuskCloud(false, () => false, 1500);
+        const m = SPUSK.man;
+        if (man) ground?.see({ mode: 'walk', x: man.x + m.from[0], z: man.z + m.from[1], bearing: m.bearing, tilt: m.tilt, eye: 1.7, lens: 50 });
+        else ground?.returnToStreet();
+      }
       spuskSay(stop); dirty = true;
     };
     if (groundReady()) { onGround(); return; }

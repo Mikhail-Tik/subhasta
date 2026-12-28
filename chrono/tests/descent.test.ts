@@ -11,10 +11,11 @@ describe('the descent «от большого к малому»', () => {
   });
   it('opens at #spusk and goes back the same way', () => {
     expect(main).toMatch(/location\.hash === '#spusk'/);
-    expect(main).toMatch(/if \(was\) \{ leaveField\(\); left = true; \}/);
-    /* the man stands at the route's own door (B-67), the field is seen from above it */
-    expect(main).toMatch(/ground\?\.returnToStreet\(\)/);
-    expect(main).toMatch(/routes\.find\(\(r\) => r\.id === SPUSK\.battle\)\?\.eye/);
+    expect(main).toMatch(/if \(was\) \{ leaveField\(\); left = true; spuskTimed = false; \}/);
+    /* the man stands beside the gun of Lyubenkov's battery at eleven (its crew at work, data/stories/borodino-1812.ts) */
+    expect(main).toMatch(/lat: 55\.50905, lng: 35\.82985/);
+    expect(main).toMatch(/minute: 11 \* 60/);
+    expect(main).toMatch(/ground\?\.see\(\{ mode: 'walk'/);
   });
   it('puts the chapters and the film a step back, never display:none (rule one: nothing is taken away)', () => {
     expect(css).not.toMatch(/display\s*:\s*none/);
