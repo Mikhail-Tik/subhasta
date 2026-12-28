@@ -161,6 +161,8 @@ export class Stage {
     }
   }
 
+  /** The descent's country (ui/descent.ts): the ribbons that count men stand forward at a readable width. */
+  set minard(on: boolean) { this.ribbons.minard = on; this.hand.idle = 9; }
   get currentLevel(): Level { return this.level; }
   get following(): FollowTarget | null { return this.followed; }
   get battle(): TacticalBattle | null { return this.field?.battle ?? null; }
