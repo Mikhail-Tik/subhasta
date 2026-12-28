@@ -425,7 +425,9 @@ export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail
     /* the French shako widens evenly to its top; the kiver of 1812 is low, drawn in at its sides, with a wide and slightly sunken top */
     const kiver = kind === 'kiver', h = kiver ? 0.185 : 0.19, c = z + 0.004, prof: [number, number, number, number][] = kiver
       ? [[brow, 0.099, 0.107, c], [brow + 0.07, 0.097, 0.105, c], [brow + 0.135, 0.105, 0.113, c], [brow + h, 0.12, 0.127, c]] : [[brow, 0.099, 0.107, c], [brow + 0.095, 0.105, 0.113, c], [brow + h, 0.114, 0.122, c]];
-    if (!near) { b.lathe([prof[0]!, prof[prof.length - 1]!], 0, bone, P.headgear, 5, true, false); return; }
+    /* L-92: the grenadier's black horsehair plume, nine and a half vershoks high, one across at the foot and three and a quarter at the top (Viskovatov, part 10, p. 216); it stands behind the rosette */
+    const sultan = (seg: number, rings: readonly [number, number][]): void => { b.lathe(rings.map(([t, r]) => [brow + h - 0.012 + 0.42 * t, r, r * 0.86, z - 0.098 + 0.012 * t]), 0, bone, P.plume, seg, true, false); };
+    if (!near) { b.lathe([prof[0]!, prof[prof.length - 1]!], 0, bone, P.headgear, 5, true, false); if (kiver && cut.plume) sultan(4, [[0, 0.026], [1, 0.07]]); return; }
     const sg = hero ? 16 : 10;
     b.lathe(prof, 0, bone, P.headgear, sg, true, true);
     const wide = (y: number, k: 1 | 2): number => { let i = 0; while (i < prof.length - 2 && y > prof[i + 1]![0]) i++; const [q, r] = [prof[i]!, prof[i + 1]!]; return q[k] + (r[k] - q[k]) * ((y - q[0]) / (r[0] - q[0])); };
@@ -446,7 +448,8 @@ export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail
       b.sheet([0.006, -0.006].map((dy) => Array.from({ length: 2 * n - 1 }, (_, i) => { const u = i / (n - 1) - 1; return on(brow + 0.05 + 0.105 * u * u + dy, -u * 1.5, 0.007); })), bone, P.cords, { closed: false });
       if (hero) { const { p } = on(brow + 0.155, 1.5, 0.01); b.link([p[0], p[1], p[2]], bone, [p[0] + 0.004, p[1] - 0.12, p[2] + 0.01], bone, 0.005, P.cords); b.ell([p[0] + 0.006, p[1] - 0.14, p[2] + 0.012], [0.013, 0.026, 0.013], bone, P.cords, 5, 3); }
     }
-    if (cut.plume && hero) b.cap([0, brow + h + 0.02, z - 0.1], [0, brow + h + 0.26, z - 0.11], 0.022, 0.03, bone, P.plume, 7, 2);
+    if (cut.plume && kiver) sultan(hero ? 6 : 5, [[0, 0.022], [hero ? 0.86 : 0.9, 0.07], [1, 0.045]]);
+    else if (cut.plume && hero) b.cap([0, brow + h + 0.02, z - 0.1], [0, brow + h + 0.26, z - 0.11], 0.022, 0.03, bone, P.plume, 7, 2);
     else b.ell([0, brow + h + (kiver ? 0.004 : 0.026), z - (kiver ? 0.125 : 0.1)], kiver ? [0.021, 0.029, 0.011] : [0.021, 0.03, 0.021], bone, P.plume, 6, hero ? 4 : 3);   // the pompon; on a kiver the rosette (репеёк)
     if (hero) for (const s of [-1, 1] as const) b.sheet(scales(top - 1.695, z), bone, P.metal, { closed: false, side: s });
   } else if (kind === 'bearskin') {
