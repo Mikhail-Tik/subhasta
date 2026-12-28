@@ -89,6 +89,26 @@ export function dusk(continuous=false) {
       finally { renderer.setRenderTarget(previous); }
       return Promise.all([yard, renderer.compileAsync(screen, ortho)]);
     },
+    // Mesa defers native code generation until a program first draws.
+    // Exercise the actual target, light set and skinned meshes offscreen
+    // while the entrance is loading. Do not touch the visible framebuffer.
+    prepare(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera) {
+      const prev=renderer.getRenderTarget(),curve=renderer.toneMapping;
+      try {
+        renderer.toneMapping=T.ACESFilmicToneMapping;
+        target.scissor.set(0,0,4,4);target.scissorTest=true;
+        renderer.setRenderTarget(target);
+        renderer.render(scene,camera);
+        if(continuous){
+          renderer.setRenderTarget(glow);
+          renderer.render(small,ortho);
+        }
+      } finally {
+        target.scissorTest=false;
+        renderer.setRenderTarget(prev);
+        renderer.toneMapping=curve;
+      }
+    },
     paint(renderer: T.WebGLRenderer, scene: T.Scene, camera: T.Camera) {
       renderer.getDrawingBufferSize(dim);
       fit();

@@ -57,6 +57,12 @@ export function approach(root:T.Group, assets:Wardrobe) {
     for(const s of [-1,1])board.box([x+1.83*s,h+.59,z],[4.38,.21,6.74],0x433a31,[0,0,-.39*s]);
     for(let j=-1;j<2;j++)iron.box([x-3.52,h-1.38,z+j*1.52],[.085,1.21,.81],j===0?0xd78341:0x29232a);
   }
+  for(let i=0;i<56;i++) {
+    const z=-5.7+i*.171;
+    board.box([16.36,.95,z],[.092,1.87+.2*rnd(),.167],dye());
+    const x=8.75+i*.149;
+    board.box([x,.927,-5.64],[.145,1.85+.22*rnd(),.115],dye());
+  }
   for(let i=0;i<6;i++) {
     const x=9.49+i*1.21;
     for(let j=0;j<11;j++) board.stick([x,2.45,-3.21+j*.64],[x+1.21,2.45,-3.21+j*.64],.088,dye());
@@ -102,8 +108,8 @@ export function approach(root:T.Group, assets:Wardrobe) {
   silhouette.oval([0,-.239,0],[.17,.198,.082],0x433b29);
   const watcher=silhouette.finish(root,undefined,false);
   return (t:number)=>{
-    leaves[0].rotation.y=.264+1.167*ease(5.26,8.84,t);
-    leaves[1].rotation.y=-.174-1.21*ease(5.94,9.41,t);
+    leaves[0].rotation.y=.537+.894*ease(5.26,8.84,t);
+    leaves[1].rotation.y=-.424-.96*ease(5.94,9.41,t);
     cloth.scale.x=track(t,[[8,1],[12,.93],[14.3,.29],[16,.085],[17,.013]]);
     watcher.position.set(-2.04-.174*ease(13,15,t),1.771,-5.425);
     watcher.visible=t>12.91 && t<17.4;

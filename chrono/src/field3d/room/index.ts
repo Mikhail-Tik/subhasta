@@ -162,7 +162,12 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   let state: SandboxState = readState(data, location.hash), holding = '', hover = '';
   let proof = entrance(data.id, state.space, location.search, location.hash);
   const mounted=proof==='ride';
-  const parts=(key:ReturnType<typeof section>)=>({...data.fabric,parts:data.fabric.parts.filter(p=>section(p)===key)});
+  const parts=(key:ReturnType<typeof section>)=>({...data.fabric,parts:data.fabric.parts.filter(p=>section(p)===key).map(p=>{
+    // Lift the crossbar onto the extended posts. The porch light remains
+    // visible along the open seam between the two moving leaves.
+    if(key==='yard'&&Math.abs(p.at[2]-14.55)<.01&&p.size[0]===5.2)return {...p,at:[p.at[0],3.12,p.at[2]] as [number,number,number]};
+    return p;
+  })});
   const yard=mounted ? buildFabric(parts('yard'),true,data.view) : null;
   const office=mounted ? buildFabric(parts('office'),true,data.view) : null;
   if(yard&&office)scene.add(yard.group,office.group);
@@ -838,12 +843,14 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   let staging: Promise<void> | undefined;
   if (proof) {
     const mode = proof;
+    if(mode==='ride')performance.mark('torzhok-load');
     staging = import('../torzhok').then(async ({ stage, load }) => {
       const assets = await load();
       if (signal.aborted) {
         for (const map of Object.values(assets.maps)) map.dispose();
         return;
       }
+      if(mode==='ride')performance.mark('torzhok-build');
       arrivalShot = stage(scene, sky.mesh, hemi, sun, assets, mode !== 'before', mode==='ride'?{canvas,signal}:undefined);
       if(mode==='ride'){
         state={...state,acts:{...state.acts,book:1,candles:1,icons:1}};
@@ -1169,6 +1176,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     gate.submit(calls);
     maxCalls = Math.max(maxCalls, calls);
     const ds = canvas.dataset;
+    if(trip&&frame===0)performance.mark('torzhok-first');
     ds.frame = String(++frame);
     ds.calls = String(calls);
     ds.maxCalls = String(maxCalls);
@@ -1224,6 +1232,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
      were all made twice, here and again on the first frame */
   function prepare() {
     if (signal.aborted) return;
+    if(arrivalShot?.trip)performance.mark('torzhok-compile');
     const curve = renderer.toneMapping;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     let compiled: Promise<unknown>;
@@ -1231,7 +1240,21 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       compiled = (arrivalShot?.finish?.compile(renderer, scene, camera) ?? renderer.compileAsync(scene, camera)).catch(() => undefined);
     } finally { renderer.toneMapping = curve; }
     /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
-    void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; });
+    void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => {
+      if(arrivalShot?.trip)performance.mark('torzhok-link');
+      return linked(renderer, () => !signal.aborted);
+    }).then(() => {
+      if(signal.aborted)return;
+      if(arrivalShot?.trip){
+        performance.mark('torzhok-prepare');
+        arrivalShot.frame(camera,performance.now());
+        if(office)office.group.visible=false;
+        for(const [id,thing] of things)thing.mesh.visible=id==='bell';
+        arrivalShot.finish?.prepare(renderer,scene,camera);
+        performance.mark('torzhok-ready');
+      }
+      warm=true;
+    });
   }
   // The opt-in view adds lights and an offscreen target. Compile the actual
   // programs for that view once, after its models have arrived.
