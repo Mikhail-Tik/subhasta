@@ -25,7 +25,7 @@ try {
   await page.evaluate(()=>{
     const r=window.__chrono.stage.renderer, render=r.render;
     r.render=function(s,c){
-      if(!r.getRenderTarget() && s.getObjectByName('Утро на реке')){
+      if(!window.freezeFrame && !r.getRenderTarget() && s.getObjectByName('Утро на реке')){
         window.take={scene:s,camera:c.clone(),exposure:r.toneMappingExposure,curve:r.toneMapping};
       }
       return render.apply(this,arguments);
@@ -35,7 +35,7 @@ try {
     const d=document.querySelector('.rm-host canvas')?.dataset;
     return window.take && +d?.frame>=4 && d?.arriving==='false';
   });
-  await page.evaluate(()=>window.__chrono.standalone.wait(true));
+  await page.evaluate(()=>{window.freezeFrame=true;window.__chrono.standalone.wait(true);});
   const shot=async(name)=>{
     const file=join(root,name+'.jpg');
     await page.screenshot({path:file,quality:96});
@@ -78,7 +78,7 @@ try {
   };
   if(!process.argv.includes('--journey')){
     await shot('title');
-    for(const [i,id] of ['water','after','little-son','grandfather','mother','cold','sister','uncle'].entries()) {
+    for(const id of ['after','water','little-son','grandfather','mother','cold','sister','uncle']) {
       if(!process.env.ONLY || process.env.ONLY.split(',').includes(id)) await close(id,['mother','little-son','grandfather','cold','sister','uncle'].indexOf(id));
     }
   }
