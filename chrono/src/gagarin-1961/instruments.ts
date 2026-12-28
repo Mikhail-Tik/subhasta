@@ -140,6 +140,13 @@ function navigator(baked:T.Texture) {
   });
 }
 
+// Ball centre is at z=7 mm. In its frame the sub-satellite point faces +Z.
+// Put the reticle directly over that pole, just clear of the 51 mm sphere.
+export function alignGlobe(rotation:T.Euler, seconds:number) {
+  const p=orbit(seconds);
+  rotation.set(p.lat*D2R,-Math.PI/2-p.lng*D2R,0,'XYZ');
+}
+
 export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Texture) {
   const {ivory,black,blue,steel,copper,red,rubber,screw}=f;
   const fixed=group(root,-250,-24,-874);
@@ -159,10 +166,9 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
   ring(fixed,blue,x,y,8,55,6);
   ring(fixed,copper,x,y,9,51,1.4);
   const ball=part(live,navigator(baked),new T.SphereGeometry(51,96,64),x,y,7);
-  ball.rotation.order='XYZ';
   for(let i=0;i<4;i++){
     const a=i*tau/4;
-    box(fixed,black,x+Math.cos(a)*9+4,y+Math.sin(a)*9-2,61,i%2?.65:10,i%2?10:.65,.5).rotation.z=0;
+    box(fixed,black,x+Math.cos(a)*9,y+Math.sin(a)*9,58.5,i%2?.65:10,i%2?10:.65,.5);
   }
   for(const u of [-1,1]) {
     disc(fixed,black,x+u*57,y-52,5,9,10);
@@ -251,8 +257,7 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
   box(bank,ivory,-67,152,38,3,18,1).rotation.z=-.35;
   for(const v of [-153,124])disc(fixed,steel,-193,v,1,7,52).rotation.x=Math.PI/2;
   return (seconds:number)=>{
-    const p=orbit(seconds);
-    ball.rotation.set(p.lat*D2R,-Math.PI/2-p.lng*D2R,0);
+    alignGlobe(ball.rotation,seconds);
     const time=(9*60+21)*60+seconds;
     hands[0].rotation.z=-tau*time/43200;
     hands[1].rotation.z=-tau*time/3600;
