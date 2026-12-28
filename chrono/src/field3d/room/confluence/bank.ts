@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
+import { timber } from './timber';
 import { silt, type Contact } from './ground';
 import { surface } from '../figure';
 import { noise2, rng, smooth } from '../wind';
@@ -57,6 +58,10 @@ function dugout(b: Batch, length: number, width: number, near: boolean) {
 
 export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   const b = new Batch(), r = rng(6496);
+  for(const c of data.clutter!) if(c.kind==='cross') for(const [x,z,a] of c.at) {
+    timber(b,x,z,(a??0)*Math.PI/180);
+    contact?.(x,z,.69);
+  }
   const boats = data.clutter!.find(c=>c.kind==='boat')!;
   const [eyeX,,eyeZ] = data.spaces[0]!.eye;
   for (const [x,z,a=0,y=0] of boats.at) {
@@ -78,7 +83,12 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   b.add(shelf,0xffffff);
   for(let i=0;i<448;i++){
     const x=r()*6-4.5,z=r()*21-5,size=.008+.042*r()**3;
-    b.oval([x,.031,z],[size,.39*size,1.3*size],colour(0x77634d,r()+.56),0,0,6);
+    b.oval([x,silt(x,z),z],[size,.39*size,1.3*size],colour(0x77634d,r()+.56),0,0,4);
+  }
+  const shoal=rng(139);
+  for(let i=0;i<156;i++){
+    const x=.34+shoal()*2.4,z=-2+15*shoal(),w=.017+.041*shoal();
+    b.oval([x,silt(x,z),z],[w,w*.43,w*1.31],colour(0x655441,.72+shoal()),0,0,4);
   }
   for (const start of [-4,.4,2.9,4,6.1,9.1,13]){
     for(let i=0;i<10;i++){

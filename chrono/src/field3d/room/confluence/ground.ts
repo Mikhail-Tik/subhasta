@@ -43,3 +43,55 @@ export function contacts() {
   }
   return {mark,finish};
 }
+
+/** Broad penumbra on the sand beyond the small high-resolution shadow map.
+ * Project a tapered silhouette down the solar ray. At noon it lies at the feet.
+ * Keep the projection out of the river and off elevated walkways. */
+export function longShadows(group:THREE.Group){
+  const people:number[][]=[], p:number[]=[],uv:number[]=[],ix:number[]=[];
+  const material=new THREE.ShaderMaterial({
+    uniforms:{opacity:{value:0}},
+    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`uniform float opacity; varying vec2 v;
+      void main(){
+        float width=.61+.23*smoothstep(.28,.53,v.y)-.37*smoothstep(.78,.93,v.y);
+        float edge=1.-smoothstep(width-.34,width+.09,abs(v.x));
+        gl_FragColor=vec4(.048,.049,.074,opacity*edge*(1.-smoothstep(.9,1.,v.y)));
+      }`,
+    transparent:true,side:THREE.DoubleSide,forceSinglePass:true,depthWrite:false
+  });
+  const g=new THREE.BufferGeometry();
+  const mark=(x:number,z:number,h:number)=>{
+    if(x>1.6 || x<-58) return;
+    people.push([x,z,h]);
+    for(let i=0;i<=13;i++){
+      const start=p.length/3;
+      for(const k of [-1,1]) {p.push(x,0,z);uv.push(k,i/13);}
+      if(i) ix.push(start-2,start,start+1,start-2,start+1,start-1);
+    }
+  };
+  const finish=()=>{
+    g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+    g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    g.setIndex(ix);
+    const mesh=new THREE.Mesh(g,material);
+    mesh.name='Тени от низкого солнца';mesh.renderOrder=-3;
+    group.add(mesh);
+  };
+  const light=(dir:THREE.Vector3)=>{
+    const dst=g.getAttribute('position');
+    const ground=Math.max(.01,Math.hypot(dir.x,dir.z)), y=Math.max(.16,dir.y);
+    let j=0;
+    for(const [x,z,h] of people as [number,number,number][]){
+      for(let i=0;i<=13;i++)for(const k of [-1,1]){
+        const w=k*h*.218,d=h*i/(y*13);
+        const u=x-dir.x*d+dir.z*w/ground, v=z-dir.z*d-dir.x*w/ground;
+        dst.setXYZ(j++,u,Math.max(.003,silt(u,v))+.009,v);
+      }
+    }
+    dst.needsUpdate=true;
+    g.computeBoundingSphere();
+    material.uniforms.opacity!.value=.48*smooth(0,.24,dir.y)*smooth(.93,.45,dir.y);
+  };
+  return {mark,finish,light};
+}

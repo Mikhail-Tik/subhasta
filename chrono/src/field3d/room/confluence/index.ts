@@ -5,7 +5,7 @@ import { riverPlans } from './register';
 import { woodlands } from './trees';
 import { ridge } from './ridge';
 import { bathers, staged, witnesses } from './bathers';
-import { contacts } from './ground';
+import { contacts, longShadows } from './ground';
 import { river } from './river';
 import { bank } from './bank';
 
@@ -20,20 +20,22 @@ export function confluence(data: RoomScene) {
   // spurs together. Keep the survey, doors, cast, picking and paths in the original data.
   const parts = data.fabric.parts.filter(p => !(p.kind === 'mound' || p.material === 'grass' && p.size[1] === 75));
   const separate = data.people!.filter(staged);
-  const rest = {...data, fabric:{...data.fabric,parts}, people:data.people!.filter(f=>!staged(f)),
-    groves:data.groves!.filter(g=>g.tree==='reed'), clutter:data.clutter!.filter(c=>c.kind!=='boat')};
+  const rest = {...data, fabric:{...data.fabric,parts}, people:data.people!.filter(f=>!staged(f)).map(f=>
+      // Retain the prayer and its source, with the second reader following a codex.
+      f.id==='priest-2' ? {...f,does:f.does?.map(d=>({...d,act:'read-aloud' as const,holds:'book' as const}))} : f),
+    groves:data.groves!.filter(g=>g.tree==='reed'), clutter:data.clutter!.filter(c=>c.kind!=='boat' && c.kind!=='cross')};
   ridge(group);
   const trees = woodlands(data,group,clock);
   const crowd = new THREE.Group();
   group.add(crowd);
   bathers(separate,crowd,clock);
-  const shade=contacts();
-  witnesses(crowd,shade.mark);
+  const shade=contacts(), penumbra=longShadows(group);
+  witnesses(crowd,(x,z,r)=>{ shade.mark(x,z,r); penumbra.mark(x,z,r*2.77); });
   for(const f of data.people!) {
-    if(!f.path && !f.depth && f.at[0] < 1.5) shade.mark(f.at[0],f.at[1],.64);
+    if(!f.path && !f.depth && f.at[0] < 1.5) { shade.mark(...f.at,.64); penumbra.mark(...f.at,f.height??1.69); }
   }
   bank(data,group,shade.mark);
-  shade.finish(group);
+  shade.finish(group); penumbra.finish();
   const water = river(data,group,clock);
   return {
     group, rest,
@@ -41,15 +43,16 @@ export function confluence(data: RoomScene) {
     update(t:number, outside:boolean) { clock.value=t; crowd.visible=outside; },
     sky(top:THREE.Color, horizon:THREE.Color, west:THREE.Color, altitude:number, hour:number) {
       const k=morning(altitude,hour);
-      top.lerp(new THREE.Color(0x445478),.87*k);
+      top.lerp(new THREE.Color(0x344568),.87*k);
       horizon.lerp(new THREE.Color(0xf0b379),k);
-      west.lerp(new THREE.Color(0xe3ad96),k);
+      west.lerp(new THREE.Color(0xf8bf87),k);
     },
     light(fog:THREE.Fog, sun:THREE.DirectionalLight, hemi:THREE.HemisphereLight, altitude:number, hour:number) {
       const day=smooth(-8,9,altitude);
       const dawn=morning(altitude,hour);
       // Use the available shadow texels on the bank. The sun still follows the astronomical direction.
       const direction=sun.position.clone().sub(sun.target.position).normalize();
+      penumbra.light(direction);
       sun.target.position.set(-4,0,5);
       sun.position.copy(direction).multiplyScalar(90).add(sun.target.position);
       sun.target.updateMatrixWorld();
@@ -57,12 +60,14 @@ export function confluence(data: RoomScene) {
       fog.near=3;
       fog.far=895-134*dawn;
       fog.color.lerp(new THREE.Color(0x6e7e9a),.96*dawn);
-      sun.color.lerp(sun.color.clone().multiply(new THREE.Color(0xffc993)),dawn);
-      sun.intensity=1-.61*dawn;
-      hemi.intensity=1-.56*dawn;
+      sun.color.lerp(sun.color.clone().multiply(new THREE.Color(0xffb677)),dawn);
+      sun.shadow.normalBias=.011;
+      sun.shadow.bias=-.00012;
+      sun.intensity=1-.16*dawn;
+      hemi.intensity=1-.61*dawn;
       hemi.color.multiply(new THREE.Color(1,1,1).lerp(new THREE.Color(.57,.78,1.12),dawn));
       hemi.groundColor.lerp(new THREE.Color(.075,.16,.27),dawn*.79);
-      trees.light.value.copy(hemi.color).multiplyScalar(.62).add(sun.color.clone().multiplyScalar(.26*sun.intensity));
+      trees.light.value.copy(hemi.color).multiplyScalar(.62).add(sun.color.clone().multiplyScalar(.17*sun.intensity));
       water.light(day,dawn);
     },
     dispose() {

@@ -13,10 +13,12 @@ export function wakes(data:RoomScene) {
     for(let j=Math.max(0,Math.floor(v-34));j<Math.min(size,v+34);j++) {
       for(let i=Math.max(0,Math.floor(u-34));i<Math.min(size,u+34);i++) {
         const k=(j*size+i)*4, dx=i+.5-u,dz=j+.5-v;
-        const d=Math.hypot(dx,dz);
+        const d=Math.hypot(dx+.003*dz*dz,dz);
         const reach=smooth(34,2,d)*smooth(1,4,d)/Math.max(1,d);
-        const phase=d*(1.12+.0021*seed)+seed-.14*dz;
-        const a=reach*Math.cos(phase), b=reach*Math.sin(phase);
+        // Partial crests curve downstream even before the surface shear.
+        const phase=d*(.49+.0011*seed)+seed-.087*dz+.28*Math.sin(.18*dx+seed);
+        const arc=.72+.28*Math.cos(.26*dz+seed+.13*dx);
+        const a=arc*reach*Math.cos(phase), b=arc*reach*Math.sin(phase);
         field[k]!+=dx*a; field[k+1]!+=dz*a;
         field[k+2]!+=dx*b; field[k+3]!+=dz*b;
       }
@@ -66,21 +68,22 @@ const surface = /* glsl */ `
     vec3 eye=cameraPosition-vWorld;
     float d=length(eye);
     vec3 V=eye/d;
-    vec4 a=texture2D(ripples,(p-flow*uT*.64)*vec2(.09,.04));
-    vec4 b=texture2D(ripples,(p.yx-flow.yx*uT*.88)*vec2(.28,.52)+a.rg*.05);
-    vec4 chop=texture2D(ripples,(p-flow*uT*.75)*vec2(.16,.072)+.09*b.rg);
+    vec4 a=texture2D(ripples,(p-flow*uT*.34)*vec2(.09,.04));
+    vec4 b=texture2D(ripples,(p.yx-flow.yx*uT*.53)*vec2(.28,.52)+a.rg*.05);
+    vec4 chop=texture2D(ripples,(p-flow*uT*.49)*vec2(.16,.072)+.09*b.rg);
     vec2 g=(a.gb-.5)*.093+(b.rg-.5)*.053+(b.ba-.5)*.058+(chop.ba-.5)*.071;
     vec2 st=(p+vec2(0.,10.)+.088*(b.rg-.5)+.048*(chop.gb-.5))/24.;
     vec4 wake=(texture2D(walkers,st)-128./255.)*3.;
-    float phase=uT*4.2+1.7*chop.r;
+    float phase=uT*2.64+2.9*chop.r+.7*b.g;
     vec2 wave=wake.rg*cos(phase)+wake.ba*sin(phase);
     float energy=min(1.,dot(wake,wake));
     float rings=dot(wave,vec2(.8,.6));
-    g+=wave*.089;
+    float broken=smoothstep(.24,.68,chop.g+.33*a.b);
+    g+=wave*(.014+.049*broken)+vec2(.022,.008)*(chop.gb-.5);
     vec3 N=normalize(vec3(-g.x,1.,-g.y));
     vec3 R=reflect(-V,N);
     float ndv=max(dot(N,V),0.);
-    float f=.074+.89*pow(1.-ndv,3.6);
+    float f=.048+.81*pow(1.-ndv,4.1);
     vec3 sky=mix(uHorizon,uTop,smoothstep(0.,.8,abs(R.y)));
     sky=mix(sky,vec3(.95,.64,.34),morning*.29*(1.-abs(R.y)));
     vec3 refl=sky;
@@ -88,19 +91,23 @@ const surface = /* glsl */ `
       vec2 h=normalize(V.xz+vec2(.0001));
       vec2 uv=vMirror.xy/vMirror.w + vec2(dot(vec2(-h.y,h.x),g)*.13,dot(h,g)*.41);
       vec3 seen=textureLod(uMirror,clamp(uv,.002,.998),.3+smoothstep(4.,25.,d)*1.6).rgb;
-      refl=mix(sky,seen*.34,uMirrorK);
+      refl=mix(sky,seen*.29,uMirrorK);
     }
-    float shallow=1.-smoothstep(.55,3.65,p.x+a.r*.31);
+    refl=mix(refl,refl*vec3(1.06,.96,.71)+vec3(.024,.023,.008),morning);
+    float shallow=1.-smoothstep(.78,3.86,p.x+(a.r-.5)*.62);
     float shadow=smoothstep(.38,1.,energy);
-    vec3 bed=vTint*vec3(.66,.81,.83)*(.06+.94*uDay)*(.51+.59*a.r);
-    bed=mix(bed,vec3(.125,.099,.056)*(.075+.925*uDay),shallow);
+    vec3 bed=mix(vec3(.054,.068,.039),vec3(.042,.068,.052),a.r)*(.052+.948*uDay)*(.76+.44*a.g);
+    bed=mix(bed,vec3(.149,.12,.065)*(.075+.925*uDay),shallow);
     vec3 c=mix(bed,refl,f)*(1.-.53*shadow);
     float flash=pow(max(0.,dot(R,uSun)),230.);
     float moon=pow(max(0.,dot(R,uMoon.xyz)),320.);
-    c+=vec3(1.,.72,.36)*(flash*uSunK+uDay*(.35*pow(clamp(rings,0.,1.),7.)+.043*max(0.,rings)));
+    c+=vec3(1.,.72,.36)*(flash*uSunK+uDay*broken*(.046*pow(clamp(rings,0.,1.),7.)+.009*max(0.,rings)));
     c+=vec3(.72,.83,1.)*moon*uMoon.w;
     c+=vec3(.64,.62,.55)*smoothstep(.42,.63,chop.a*b.a)*a.g*uDay;
-    gl_FragColor=vec4(c,.989-.56*shallow-.06*shadow);
+    float crest=max(0.,rings+.33*chop.a-.13);
+    c+=uDay*vec3(.22,.186,.128)*smoothstep(.33,.88,crest)*broken*(.04+.33*b.b)*smoothstep(.2,.62,chop.a);
+    c+=uDay*vec3(.155,.138,.109)*smoothstep(.54,.79,b.a)*smoothstep(.43,.81,chop.g)*(.3+f);
+    gl_FragColor=vec4(c,.986-.62*shallow-.04*shadow);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
@@ -126,7 +133,7 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
         vec2 st=vec2(v.x*6.-clock*.003,v.y*.48);
         vec4 n=texture2D(ripples,st);
         float a=(.45*n.r+.36*n.g+.19*n.b)*smoothstep(0.,.23,v.y)*(1.-smoothstep(.23,1.,v.y));
-        gl_FragColor=vec4(mix(vec3(.167,.24,.39),vec3(.95,.61,.39),morning*(.16+.39*n.r)),a*(.11*day+.81*morning));
+        gl_FragColor=vec4(mix(vec3(.167,.24,.39),vec3(1.12,.67,.31),morning*(.29+.48*n.r+.11*sin(v.x*49.+v.y*1.9))),a*(.11*day+.81*morning));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }

@@ -312,24 +312,32 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
 export function witnesses(group:THREE.Group, contact?:Contact) {
   const b=new Batch(), r=rng(1067);
   const knots=[
-    [-6, 1.6, 5], [-7, 4.58, 4], [-11, 10, 7], [-5.7, 12.1, 5], [-8, -4, 4],
+    [-3.9, .76, 5], [-6, 5.48, 4], [-10, 10.9, 7], [-5.7, 12.1, 5], [-8, -4, 4],
+    [.75,12.45,1],[-2.78,6.96,2],
     [-14, -1, 7], [-16, 14, 8], [-2, -7, 8], [-9, 20, 9], [-15, -9, 11],
     [-34, 4, 6], [-39, 11, 8], [-47, 15, 12], [-58, 19, 10],
   ] as const;
   atDetail(.24,()=>{
     for(const [x,z,n] of knots) for(let i=0;i<n;i++) {
       const id='bank/'+x+'/'+z+'/'+i;
-      const angle=i*2.4, d=.78*Math.sqrt(i), young=r()<.18;
-      const size=young?.63+.18*r():.895+.182*r(), age=young?9:17+r()*52;
+      const sitting=n===1, leaving=i===n-1 && n>3 && r()>.24;
+      const pair=i<2 && n>1, child=pair && (n===2 || n===5 || n===8);
+      const arguing=pair && !child && n!==7;
+      const angle=2.37*i+r()*.94, d=(.42+.39*r())*Math.sqrt(i)+(leaving?.74:0);
+      const young=child?i===1:!pair&&r()<.22;
+      const size=child?(i===0?.952:.657):young?.63+.18*r():.895+.182*r(), age=young?9:17+r()*52;
       const {face,seed,old}=faceFor(id,age);
       const cloth=colour(linen[Math.floor(r()*linen.length)]!, .73+.59*r());
       const hair=colour(0x3d2c23,.56+1.21*r()).lerp(colour(0xaa9881),old**2);
       const skin=colour(0xae775b,.78+.5*r());
-      const covered=r()<.43 && !young;
+      const covered=!sitting && !young && (child || r()<.43);
       const floor=covered?.15:.57+.21*r(), w=.156+.036*r();
-      const px=x+d*cos(angle), pz=z+d*sin(angle);
+      const px=pair?x+(i===1?(child?-.126:.118):0):x+d*cos(angle);
+      const pz=pair?z+(i===1?(child?.55:.79):0):z+d*sin(angle);
+      const yaw=child?-Math.PI/2:arguing?(i===0?-2.93:.14):leaving?1.04+.71*r():sitting?.87:-1.5+(r()-.5)*3.56;
       contact?.(px,pz,size*.61);
-      b.place(px,0,pz,-1.5+(r()-.5)*2.62,size);
+      b.place(px,sitting?.245-.79*size:0,pz,yaw,size);
+      if(leaving) b.frame.multiply(new THREE.Matrix4().makeRotationX(-.098));
       // Fold the hem at the belt and round both shoulders into the neck.
       const profile=[[floor,w+.06],[.87,w+.016],[.963,w*.86],[1.02,w*.87],[1.17,w*.92],
         [1.32,w],[1.37,w*.95],[1.409,.123],[1.443,.073],[1.447,.035]] as const;
@@ -340,20 +348,33 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
       },(u,v)=>.78+.15*cos(u*tau*4+seed+v*5)+.12*v,{least:9,around:10}),cloth);
       b.add(new THREE.CylinderGeometry(w*.97,w*.98,.038,10,1,true).scale(1,1,.74).translate(0,.967,0),0x513623);
       b.rod([0,1.374,0],[0,1.557,0],.079,.047,skin);
-      const folded=r()<.45;
+      const folded=!leaving && r()<.44;
       for(const k of [-1,1]) {
-        const foot:Point=[.11*k,.046,.12*k*r()];
-        b.rod(foot,[.075*k,.8,0],.051,.08,0x524234);
-        b.oval(foot,[.051,.057,.123],0x473023,0,0,5);
-        const elbow:Point=[k*(w+.05),1.047,-.083*r()];
-        const wrist:Point=folded?[k*.045,1.19+.11*r(),-.21]:[k*(w+.045),.83,-.16*r()];
+        const foot:Point=[.11*k,sitting?.49:.046,sitting?-.52:(leaving?.26:.14)*k*(.4+r())];
+        const hip:Point=[.075*k,.8,0];
+        if(sitting){
+          const knee:Point=[k*.142,.842,-.39];
+          b.rod(knee,hip,.07,.097,cloth,6);
+          b.rod(knee,foot,.066,.04,0x624834,5);
+        } else b.rod(foot,hip,.051,.08,0x524234,4);
+        b.oval(foot,[.051,.052,.123],0x473023,0,0,4);
+        const elbow:Point=[k*(w+.032+.082*r()),1.037+.071*r(),-(arguing?.176:.111*r())];
+        let wrist:Point=folded?[k*.045,1.19+.11*r(),-.21]:[k*(w+.045),.83,-.16*r()];
+        if(arguing && k===(i?1:-1)) wrist=[k*.164,1.08+r()*.32,-.255-.088*r()];
+        if(leaving) wrist=[k*.24,.85,k*.215];
+        if(sitting) wrist=[k*.195,.912,-.314];
+        if(child && k===(i?-1:1)){
+          // Shared hand point in world space, despite different heights.
+          wrist=[k*(i?.334:.216)/size,.816/size,(i?-.115:.011)/size];
+          elbow[0]=k*.265; elbow[2]=-.096;
+        }
         b.rod([k*w*.545,1.386,0],[k*w*.933,1.319,0],.056,.071,cloth,5);
-        b.rod([k*w*.93,1.336,0],elbow,.074,.058,cloth);
-        b.rod(elbow,wrist,.064,.039,cloth);
+        b.rod([k*w*.93,1.336,0],elbow,.074,.058,cloth,4);
+        b.rod(elbow,wrist,.064,.039,cloth,4);
         b.oval(wrist,[.038,.063,.043],skin,0,0,5);
       }
       b.frame.multiply(new THREE.Matrix4().makeTranslation(0,1.548,-.024))
-        .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(r()*.5-.36,r()*1.25-.54,0)));
+        .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(child?(i?.35:-.48):r()*.45-.28,child?(i?.49:-.62):arguing?.08:r()*1.54-.72,r()*.22-.11)));
       b.add(head(face,skin,hair),0xffffff);
       b.add(veilOf(face,.012,.05+r()*.024,-.05,-.082-r()*.071,seed),covered?(r()>.7?0x853d2a:0xc1ad8e):hair);
       for(const k of [-1,1]) b.oval([.032*k,.005,-.081],[.012,.005,.011],0x342318,0,0,5);
