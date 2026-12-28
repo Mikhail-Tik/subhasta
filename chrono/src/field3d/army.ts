@@ -22,7 +22,7 @@ import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import { aside, BATTALION_INTERVAL, behind, depthOf, evenly, extentOf, GATE, mirror, slotOf, waveOf, type WaveStep } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
-import { VOLLEY_AT } from './shared/hold';
+import { ALL_LOADED, VOLLEY_AT } from './shared/hold';
 import { lapped, strapOf } from './shared/nap';
 import { asideOfBrooks, onDryGround, wetAt } from './shared/dryground';
 import { type Bend, type Block, block as groundBlock, blockOf, goRound, MOST_ASIDE, onBend, standAside, Taking, touch, turnsOf } from './shared/elbowroom';
@@ -725,7 +725,7 @@ export class Army {
     if (e.do === 'go' || e.do === 'give') { pose.gait = 'quick'; pose.free = true; pose.stride = DRILL.pace * (e.do === 'go' ? 1.05 : 0.6); }
     else if (e.do === 'back') { pose.gait = 'back'; pose.free = true; pose.volley = sec - t; }
     else if (e.do === 'fire') { pose.gait = 'fire'; pose.volley = sec - t + 4 + VOLLEY * Math.max(-1, Math.floor((t - 4) / VOLLEY)); }
-    else { pose.gait = 'fire'; pose.volley = e.do === 'rally' ? sec - t - VOLLEY_AT.done : sec - 20; }
+    else { pose.gait = 'fire'; pose.volley = e.do === 'rally' ? sec - t - ALL_LOADED : sec - ALL_LOADED; }
     return true;
   }
 
@@ -1421,7 +1421,7 @@ export class Army {
   private fires(p: Part, n: number): boolean { const round = 20 + Math.floor(p.seed * 997) % 14; return (((n + Math.floor(p.seed * 7919)) % round) + round) % round < round * 0.55; }
   private away(p: Part, sec: number): boolean { return !!this.waves.get(p)?.some((q) => sec >= q.at && sec < q.to) || !!this.strikes.get(p)?.some((q) => (q.mine ? sec >= q.at && sec < q.at + q.out + CLASH + BACK_FOR + 5 : sec >= q.at + q.out - 2 && sec < q.at + q.out + CLASH + 3)); }
   /* whether it fires at its beat `t`: in a bout, on its place, and with the time to load before it goes at the enemy */
-  private shot(p: Part, t: number): boolean { return this.fires(p, Math.round((t - p.seed * VOLLEY) / VOLLEY)) && !this.away(p, t) && !this.away(p, t + VOLLEY_AT.done); }
+  private shot(p: Part, t: number): boolean { return this.fires(p, Math.round((t - p.seed * VOLLEY) / VOLLEY)) && !this.away(p, t) && !this.away(p, t + ALL_LOADED); }
   /* the volley its muskets are at (shared/hold.ts): the last one, or from a little before it the first of a bout or the start of an attack, for which
      the ranks shoulder arms; undefined — nothing for long */
   private fired(p: Part, sec: number): number | undefined {

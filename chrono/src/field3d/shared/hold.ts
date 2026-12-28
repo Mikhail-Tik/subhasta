@@ -6,11 +6,15 @@
 import { hash11 } from '../drill';
 
 /** the ways to hold it: against the left shoulder; levelled; at the cheek; loading; by the right foot; none (a gunner); on the right shoulder;
- *  at the trail; none (it is in the viewer's hand); both hands on the muzzle; in the crook of the left arm */
-export const HOLD = { shoulder: 0, levelled: 1, aim: 2, load: 3, foot: 4, none: 5, right: 6, trail: 7, bare: 8, muzzle: 9, crook: 10 } as const;
-/** a volley, in seconds from its moment: the musket is up, the shot is gone, it is down and loaded, back at the shoulder; and how long before the
- *  first volley of a bout and after the last the ranks stand with shouldered arms */
-export const VOLLEY_AT = { up: 0.55, shot: 2.4, down: 3.2, loaded: 17, done: 17.9, ready: -12, over: 40, late: 9 } as const;
+ *  at the trail; none (it is in the viewer's hand); both hands on the muzzle; in the crook of the left arm; level at the right hip, the cartridge
+ *  bitten and the pan primed */
+export const HOLD = { shoulder: 0, levelled: 1, aim: 2, load: 3, foot: 4, none: 5, right: 6, trail: 7, bare: 8, muzzle: 9, crook: 10, prime: 11 } as const;
+/** a volley, in seconds from its moment: the musket is up, the shot is gone, it is down at the hip and primed, upright and the charge rammed, back at
+ *  the shoulder; and how long before the first volley of a bout and after the last the ranks stand with shouldered arms. After the shot each loads at
+ *  a pace of his own: `slow` to `slow` + `spread` of these seconds. The steps are those of the drill, how long each takes is ours */
+export const VOLLEY_AT = { up: 0.55, shot: 2.4, down: 3.2, primed: 6.6, butt: 7.6, loaded: 17, done: 17.9, slow: 0.9, spread: 0.2, ready: -12, over: 40, late: 9 } as const;
+/** the last of the battalion has his musket loaded and at the shoulder, s after the volley */
+export const ALL_LOADED = VOLLEY_AT.shot + (VOLLEY_AT.done - VOLLEY_AT.shot) / VOLLEY_AT.slow + 0.6;
 /** a skirmisher's own round: the shot and the loading, and the run to another place in its last six seconds */
 const ROUND = { loaded: 20, done: 20.9, go: 6, lift: 0.6 } as const;
 /** how long a man keeps one hold at rest (from, and up to so much more), and how long he takes to change it, s */
@@ -27,26 +31,32 @@ export function restAt(time: number, seed: number, road = false): Held {
   const P = REST.from + REST.more * hash11(seed * 37.9), u = time / P + hash11(seed * 53.1), n = Math.floor(u);
   return between(pick(seed, n - 1, road), pick(seed, n, road), ((u - n) * P) / REST.turn);
 }
+/** The second of the drill he has come to `t` seconds after the shot was given: he aims with the others and loads at his own pace. */
+export const paceOf = (t: number, seed: number): number => (t < VOLLEY_AT.shot ? t : VOLLEY_AT.shot + (t - VOLLEY_AT.shot) * (VOLLEY_AT.slow + VOLLEY_AT.spread * hash11(seed * 27.1)));
+const loading = (t: number, full: number): Held => {
+  const V = VOLLEY_AT;
+  return t < V.primed ? between(HOLD.aim, HOLD.prime, (t - V.shot) / (V.down - V.shot)) : t < full ? between(HOLD.prime, HOLD.load, (t - V.primed) / (V.butt - V.primed)) : at(HOLD.load);
+};
 /** In a battalion that fires, `tau` seconds after its volley (his own delay taken off); before the first of a bout `tau` is below nothing. */
 export function volleyAt(tau: number, time: number, seed: number): Held {
   const h = hash11(seed * 3.7), V = VOLLEY_AT, ready = V.ready + 3 * h, over = V.over + V.late * h, rest = restAt(time, seed);
   if (tau < ready || tau > over + REST.turn) return rest;
   if (tau < 0) return between(rest.to, HOLD.shoulder, (tau - ready) / REST.turn);
   if (tau < V.shot) return between(HOLD.shoulder, HOLD.aim, tau / V.up);
-  if (tau < V.loaded) return between(HOLD.aim, HOLD.load, (tau - V.shot) / (V.down - V.shot));
-  if (tau < over) return between(HOLD.load, HOLD.shoulder, (tau - V.loaded) / (V.done - V.loaded));
+  const t = paceOf(tau, seed);
+  if (t < V.loaded) return loading(t, V.loaded);
+  if (tau < over) return between(HOLD.load, HOLD.shoulder, (t - V.loaded) / (V.done - V.loaded));
   return between(HOLD.shoulder, rest.to, (tau - over) / REST.turn);
 }
 /** A skirmisher `c` seconds into his round of `P`. */
 export function roundAt(c: number, P: number, seed: number): Held {
   const V = VOLLEY_AT, ready = hash11(seed * 2.9) < 0.5 ? HOLD.shoulder : HOLD.right, go = P - ROUND.go;
   if (c < V.shot) return between(HOLD.shoulder, HOLD.aim, c / V.up);
-  if (c < Math.min(ROUND.loaded, go - 1.5)) return between(HOLD.aim, HOLD.load, (c - V.shot) / (V.down - V.shot));
+  if (c < Math.min(ROUND.loaded, go - 1.5)) return loading(c, ROUND.loaded);
   if (c < go - ROUND.lift) return between(HOLD.load, ready, (c - Math.min(ROUND.loaded, go - 1.5)) / (ROUND.done - ROUND.loaded));
   if (c < P - 1) return between(ready, HOLD.trail, (c - go + ROUND.lift) / ROUND.lift);
   return between(HOLD.trail, HOLD.shoulder, (c - P + 1) / 0.8);
 }
-export const still = at;
 
 const f = (x: number): string => (Number.isInteger(x) ? x.toFixed(1) : String(x)), V = VOLLEY_AT;
 const picks = (l: readonly (readonly [number, number])[]): string => l.map(([q, m], i) => (i === l.length - 1 ? f(m) : `h < ${f(q)} ? ${f(m)} : `)).join('');
@@ -58,20 +68,23 @@ vec3 restAt(float seed, bool road) {
   float P = ${f(REST.from)} + ${f(REST.more)} * hash11(seed * 37.9), u = uTime / P + hash11(seed * 53.1), n = floor(u);
   return hdBetween(hdPick(seed, n - 1.0, road), hdPick(seed, n, road), (u - n) * P / ${f(REST.turn)});
 }
+float paceOf(float t, float seed) { return t < ${f(V.shot)} ? t : ${f(V.shot)} + (t - ${f(V.shot)}) * (${f(V.slow)} + ${f(V.spread)} * hash11(seed * 27.1)); }
+vec3 hdLoad(float t) { return t < ${f(V.primed)} ? hdBetween(2.0, 11.0, (t - ${f(V.shot)}) / ${f(+(V.down - V.shot).toFixed(3))}) : hdBetween(11.0, 3.0, (t - ${f(V.primed)}) / ${f(+(V.butt - V.primed).toFixed(3))}); }
 vec3 volleyAt(float tau, float seed) {
   float h = hash11(seed * 3.7), ready = ${f(V.ready)} + 3.0 * h, over = ${f(V.over)} + ${f(V.late)} * h;
   vec3 rest = restAt(seed, false);
   if (tau < ready || tau > over + ${f(REST.turn)}) return rest;
   if (tau < 0.0) return hdBetween(rest.y, 0.0, (tau - ready) / ${f(REST.turn)});
   if (tau < ${f(V.shot)}) return hdBetween(0.0, 2.0, tau / ${f(V.up)});
-  if (tau < ${f(V.loaded)}) return hdBetween(2.0, 3.0, (tau - ${f(V.shot)}) / ${f(+(V.down - V.shot).toFixed(3))});
-  if (tau < over) return hdBetween(3.0, 0.0, (tau - ${f(V.loaded)}) / ${f(+(V.done - V.loaded).toFixed(3))});
+  float t = paceOf(tau, seed);
+  if (t < ${f(V.loaded)}) return hdLoad(t);
+  if (tau < over) return hdBetween(3.0, 0.0, (t - ${f(V.loaded)}) / ${f(+(V.done - V.loaded).toFixed(3))});
   return hdBetween(0.0, rest.y, (tau - over) / ${f(REST.turn)});
 }
 vec3 roundAt(float c, float P, float seed) {
   float ready = hash11(seed * 2.9) < 0.5 ? 0.0 : 6.0, go = P - ${f(ROUND.go)}, full = min(${f(ROUND.loaded)}, go - 1.5);
   if (c < ${f(V.shot)}) return hdBetween(0.0, 2.0, c / ${f(V.up)});
-  if (c < full) return hdBetween(2.0, 3.0, (c - ${f(V.shot)}) / ${f(+(V.down - V.shot).toFixed(3))});
+  if (c < full) return hdLoad(c);
   if (c < go - ${f(ROUND.lift)}) return hdBetween(3.0, ready, (c - full) / ${f(+(ROUND.done - ROUND.loaded).toFixed(3))});
   if (c < P - 1.0) return hdBetween(ready, 7.0, (c - go + ${f(ROUND.lift)}) / ${f(ROUND.lift)});
   return hdBetween(7.0, 0.0, (c - P + 1.0) / 0.8);
