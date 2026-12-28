@@ -32,3 +32,42 @@
 ## Спуск в Тарутине
 
 [Над лагерем · 37,7 м](descent/1-sky.jpg) → [На земле · 1,7 м](descent/2-land.jpg) → [Смена часа осмотра на 13:00](descent/3-day.jpg) → [Шаг по улице лагеря](descent/4-walk.jpg)
+
+## Сборка после слияния №45
+
+Страница из локальной сборки main после слияния №45. Окно учителя появилось за 1,075 с. Проверены переходы 1 → 2 → 1, закрытие окна и выход.
+
+- [Бородино · 12:00](checks/borodino.jpg)
+- [Смоленск · 09:30](checks/smolensk.jpg)
+- [Москва · 07:00](checks/moscow.jpg)
+- [Урок · окно учителя](checks/teacher.jpg)
+- [Урок · первая остановка](checks/lesson.jpg)
+
+## Проверка полей
+
+Двенадцать точек на девяти полях после правок моделей. На части входов строй вне кадра. В Смоленске это кадры до работ над дорогой.
+
+- [Аустерлиц · подход к шеренге](checks/fields-austerlitz-arm.jpg)
+- [Аустерлиц · из строя](23-after.jpg)
+- [Бастилия](checks/fields-bastille-entry.jpg)
+- [Бородино · батарея](24-after.jpg)
+- [Бородино · вход](checks/fields-borodino-entry.jpg)
+- [Москва](checks/fields-moscow-entry.jpg)
+- [Париж · 1812](checks/fields-paris-1812-entry.jpg)
+- [Париж](checks/fields-paris-entry.jpg)
+- [Петербург](checks/fields-petersburg-entry.jpg)
+- [Сенатская площадь · 1825](checks/fields-senate-1825-entry.jpg)
+- [Смоленск · вход](checks/fields-smolensk-entry.jpg)
+- [Смоленск · у ворот](26-before.jpg)
+
+## Проверка вёдер
+
+После исправления L-86 проверены все семь носильщиков в шести сценах.
+
+- [Петербург · 1866](checks/water1-dostoevsky-1866-water-carrier.jpg)
+- [Фили · 1812](checks/water1-fili-1812-woman.jpg)
+- [Дом Ипатьева · 1918](checks/water1-ipatiev-1918-woman-buckets.jpg)
+- [Новгород · 1270](checks/water1-novgorod-1270-water-carrier.jpg)
+- [Тарутино · 1812](25-after.jpg)
+- [Бельведер · верхняя терраса](checks/water1-vienna-belvedere-1759-gardener-3.jpg)
+- [Бельведер · нижняя терраса](checks/water1-vienna-belvedere-1759-gardener-7.jpg)
