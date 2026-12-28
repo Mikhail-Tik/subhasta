@@ -166,6 +166,7 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
   let rimTop = -Infinity;
   for (const i of rim) if (b.q[3 * i + 1]! < -0.07) rimTop = Math.max(rimTop, HEAD_Y + mid.y + b.q[3 * i + 1]! * k);
   const stretch = rimTop < STRETCH_TOP ? Math.max(1, (STRETCH_TOP - (COLLAR_TOP - 0.008)) / (STRETCH_TOP - rimTop)) : 1;
+  const rootMove = new Float64Array(8), earOf: number[] = [];
   for (let i = 0; i < n; i++) {
     const mx = b.q[3 * i]!, my = b.q[3 * i + 1]!, mz = b.q[3 * i + 2]!;
     let x = mid.x + mx * k * kx, y = mid.y + my * k, z = mid.z + mz * k;
@@ -183,10 +184,12 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     /* (where the hair is laid over the ears, a woman's mostly, the ears go under it: on our skull) */
     let cover = Math.max(underHat, behindEar, earsHidden ? Math.min(1, ear * 1.6) : 0, S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045), framed) * (1 - (hooded || earsHidden ? 0 : ear));
     /* P-16: under our hair this head's skin lies on our skull, on which the hair is laid: where its temples or the skin by the ears stood out
-       of ours, they came through the hair in teeth, and a cut edge of hair stood on the skin like a knife's; an ear's top under the hair goes
-       under it too, a little above the line, as hair lies over an ear */
+       of ours, they came through the hair in teeth, and a cut edge of hair stood on the skin like a knife's */
     /* (never the jaw and the neck under it: hair is laid there only behind, at the nape, where our skull is this head's already) */
-    if (hairAt && my > -0.06) { const [hc, hs] = headDir(x, y, z, face), l = hairAt(hc, hs); cover = Math.max(cover, S(my, -0.06, -0.045) * (isEar[i] ? S(y, l + 0.003, l + 0.014) : S(y, l - 0.003, l + 0.008))); }
+    /* (nor the ear itself, unless the hair is laid over the ears: drawn in under the hair, its top and the back of its rim were cut off,
+       it stood pointed, and from behind its inside showed as an empty box; whole, it stands over the hair, which goes on behind it) */
+    if (hairAt && my > -0.06) { const [hc, hs] = headDir(x, y, z, face), l = hairAt(hc, hs); cover = Math.max(cover, S(my, -0.06, -0.045) * (isEar[i] ? (earsHidden ? S(y, l + 0.003, l + 0.014) : S(y, l - 0.004, l + 0.006) * (1 - Math.min(1, ear * 1.6))) : S(y, l - 0.003, l + 0.008))); }
+    const x0 = x, y0 = y, z0 = z;
     if (cover > 0) {
       /* where the ray from the head's middle through the point leaves our skull */
       const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
@@ -198,6 +201,11 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       const t = lo - 0.0004;
       x += (cx + ux * t - x) * cover; y += (cy + uy * t - y) * cover; z += (cz + uz * t - z) * cover;
     }
+    /* (the skin about the ear's root, laid on our skull under the hair: how far it went in, by side, for the ear to go in with it) */
+    if (hairAt && !earsHidden && isEar[i] && ear < 0.3 && cover > 0.3 && Math.abs(my - 0.002) < 0.04 && mz > 0.03 && mz < 0.13) {
+      const sd = mx > 0 ? 0 : 1; rootMove[4 * sd] += x - x0; rootMove[4 * sd + 1] += y - y0; rootMove[4 * sd + 2] += z - z0; rootMove[4 * sd + 3]++;
+    }
+    if (ear > 0.3) earOf.push(i, ear);
     /* (the neck only, below the chin: a smaller face, a woman's, has its chin within those 3 cm, and drawn down it folded into a dark beard) */
     const neckOnly = 1 - S(my, mouthY - 0.068, mouthY - 0.05) * S(-mz, -0.01, 0.03);
     /* (P-16: no longer: the neck's skirt, P-15, takes its cut edge down into the collar; drawn down as well, the throat folded on itself
@@ -242,6 +250,13 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     const toNeck = 1 - S(fromCut[i]!, 0.006, 0.04); r *= 1 - 0.05 * toNeck; g *= 1 - 0.05 * toNeck; bl *= 1 - 0.05 * toNeck;
     tint[3 * i] = r; tint[3 * i + 1] = g; tint[3 * i + 2] = bl;
   }
+  /* P-16: the ear goes in whole with the skin about its root, by as much as it went: left where it was, the skin drawn in from under it
+     opened its back into an empty box and the hair cut its rim */
+  for (let j = 0; j < earOf.length; j += 2) {
+    const i = earOf[j]!, w = Math.min(1, earOf[j + 1]! * 1.6), sd = b.q[3 * i]! > 0 ? 0 : 1, m = rootMove[4 * sd + 3]!;
+    if (!m) continue;
+    P[3 * i] += (w * rootMove[4 * sd]!) / m; P[3 * i + 1] += (w * rootMove[4 * sd + 1]!) / m; P[3 * i + 2] += (w * rootMove[4 * sd + 2]!) / m;
+  }
   /* P-15: the neck's skirt. MakeHuman's neck is cut just under the chin in front; where a collar is open (a gown, a peasant's shirt)
      its cut showed above it, in teeth, or in a second skin over ours. Now the new neck goes on by itself: from each point of its cut a
      strip runs straight down to our own neck's foot (1.405, inside the clothes), where it is as wide as ours; ours gives way to it as
@@ -270,12 +285,33 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       ROWS.forEach((t, r) => {
         /* (down as a neck goes, near upright from the cut, and drawn in to ours only toward its foot; P-16: under the chin, in front, drawn in
            sooner, so that the throat does not stand out over the collar's edge between the cut and the foot) */
-        const front = S(-(z0 - c5 - cz0) / Math.max(1e-4, Math.hypot(x0, z0 - c5 - cz0)), 0.3, 0.75);
-        const o = 3 * (n + k * ROWS.length + r), ease = t * t + (Math.sqrt(t) - t * t) * front;
+        /* (P-16: not drawn in sooner under the chin after all: so drawn, the strips there faced down, were seen from above by their backs,
+           and the throat showed through them in dotted straight seams; the rows below the collar's top go inside it instead, below) */
+        const o = 3 * (n + k * ROWS.length + r), ease = t * t;
         P2[o] = x0 + (xf - x0) * ease; P2[o + 1] = y0 + (yf - y0) * t; P2[o + 2] = z0 + (zf - z0) * ease;
+        /* (P-16: and inside the collar below its top, as the neck's own skin goes, by the same ring: from a cut wider than the ring the strip's
+           first rows went down outside it and came out through the cloth below its edge as two needles) */
+        { const abs2 = HEAD_Y + P2[o + 1]!, down2 = abs2 - drop * S(abs2, 1.43, 1.51), dz2 = P2[o + 2]! - 0.012, rn2 = Math.hypot(P2[o]!, dz2 / 0.92), most2 = 0.044;
+          const tuck2 = 1 - S(down2, COLLAR_TOP - 0.006, COLLAR_TOP + 0.01);
+          if (tuck2 > 0 && rn2 > most2) { const k2 = 1 + (most2 / rn2 - 1) * tuck2; P2[o] *= k2; P2[o + 2] = 0.012 + dz2 * k2; } }
         tint2[o] = tint[3 * v]!; tint2[o + 1] = tint[3 * v + 1]!; tint2[o + 2] = tint[3 * v + 2]!;
       });
     });
+  }
+  /* P-16: each row smoothed round the neck (three passes of the mean with its two neighbours along the cut): the cut's own small turns,
+     carried straight down, kinked the strips, and seen at a slant near the neck's outline the kinks showed through as dotted seams */
+  {
+    const nb = new Map<number, number[]>();
+    for (const [a, c] of cutEdges) { (nb.get(a) ?? nb.set(a, []).get(a)!).push(c); (nb.get(c) ?? nb.set(c, []).get(c)!).push(a); }
+    for (let r = 0; r < ROWS.length; r++) for (let pass = 0; pass < 3; pass++) {
+      const was = new Map<number, [number, number]>();
+      for (const v of cutPts) { const o = 3 * (rowOf.get(v)! + r); was.set(v, [P2[o]!, P2[o + 2]!]); }
+      for (const v of cutPts) {
+        const ns = nb.get(v) ?? []; if (ns.length !== 2) continue;
+        const o = 3 * (rowOf.get(v)! + r), [x1, z1] = was.get(v)!, [xa, za] = was.get(ns[0]!)!, [xb, zb] = was.get(ns[1]!)!, k = 0.5 * Math.min(1, ROWS[r]! / 0.22);
+        P2[o] = x1 + (0.5 * (xa + xb) - x1) * k; P2[o + 2] = z1 + (0.5 * (za + zb) - z1) * k;
+      }
+    }
   }
   const skirt: number[] = [];
   for (const [a, c] of cutEdges) {
@@ -309,6 +345,16 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
         const nx = N.getX(i) + (acc[3 * i]! / l - N.getX(i)) * k, ny = N.getY(i) + (acc[3 * i + 1]! / l - N.getY(i)) * k, nz = N.getZ(i) + (acc[3 * i + 2]! / l - N.getZ(i)) * k, m = Math.hypot(nx, ny, nz) || 1;
         N.setXYZ(i, nx / m, ny / m, nz / m);
       }
+    }
+  }
+  /* P-16: the skirt's own light: out from the neck's axis, from the cut's own a little below it: made from its long thin strips, its normals
+     went every way near the neck's outline and lit their edges in dotted straight seams down the throat */
+  {
+    const N = whole.getAttribute('normal') as THREE.BufferAttribute, inner = woman ? 0.95 : 1, c5 = 0.005 / inner, [, , cz00] = neckAt(1.405), cz0 = cz00 / inner;
+    for (const v of cutPts) for (let r = 0; r < ROWS.length; r++) {
+      const j = rowOf.get(v)! + r, o = 3 * j, rx = P2[o]!, rz = P2[o + 2]! - c5 - cz0, rl = Math.hypot(rx, rz) || 1, w = S(ROWS[r]!, 0, 0.45);
+      const nx = N.getX(v) + (rx / rl - N.getX(v)) * w, ny = N.getY(v) * (1 - w), nz = N.getZ(v) + (rz / rl - N.getZ(v)) * w, m = Math.hypot(nx, ny, nz) || 1;
+      N.setXYZ(j, nx / m, ny / m, nz / m);
     }
   }
   /* two pieces: the lower lip, which opens in speech (people.ts marks its points as a lip's), and the rest of the skin, skinned as our

@@ -135,6 +135,9 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
 export const clothColor = (near: boolean, NEAR: number): string => near ? /* glsl */ `
 {
   float s = floor(vCloth.x + .5), px = length(fwidth(vRest));
+  /* P-16: skin is never seen from inside: where a neck's skin folds under the jaw and down to the collar its inside, lit as though it faced
+     out, came through at the fold's edges in bright dotted straight seams down the throat */
+  if (s < .5 && !gl_FrontFacing && vRest.y < 1.53 && vRest.y > 1.4) discard;
   clNear = 1. - smoothstep(${(NEAR * 0.6).toFixed(1)}, ${(NEAR * 0.97).toFixed(2)}, length(vViewPosition));
   /* L-62: hair ends in strands: where it grows thin a strand is there or not, and between two the skin is seen; a brow's hairs lie aslant */
   /* P-16: a moustache or a beard, on the face in front below the eyes (not the hair at a woman's throat): its hairs fan out from under the nose */

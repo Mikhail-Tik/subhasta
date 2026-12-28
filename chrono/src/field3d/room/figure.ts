@@ -583,7 +583,8 @@ export function headDir(x: number, y: number, z: number, face: Face): [number, n
 /** P-16: 1 over the ear, about the direction (c, s as `round` gives them), 0 away from it */
 export const aroundEar = (c: number, s: number): number => Math.exp(-(Math.abs((s - 0.19) / 0.21) ** 3)) * smooth(0.78, 0.95, Math.sqrt(c * c + 0.006));
 export function hairLine(cut: HairCut, seed: number, o: HairStyle = {}): (c: number, s: number) => number {
-  const fringe = (o.fringe ?? 0) * (1 - 0.6 * (o.bald ?? 0)), nape = (cut === 'long' ? -0.105 : -0.062) - 0.06 * (o.nape ?? 0), crown = o.crown ?? 0;
+  /* (P-16: on a brow gone far back the lock comes down by little: drawn down as far, it stood alone on the bare brow, an island) */
+  const fringe = (o.fringe ?? 0) * Math.max(0.1, 1 - 1.5 * (o.bald ?? 0)), nape = (cut === 'long' ? -0.105 : -0.062) - 0.06 * (o.nape ?? 0), crown = o.crown ?? 0;
   return (c: number, s: number): number => {
     /* P-8: |c| rounded at the middle of the brow, so that no term of the line breaks there into a V */
     const front = smooth(0.35, -0.9, s), back = smooth(-0.05, 0.35, s), whisker = o.burn ?? 0, bw = o.burnW ?? 0, ac = Math.sqrt(c * c + 0.006);
@@ -592,11 +593,9 @@ export function hairLine(cut: HairCut, seed: number, o: HairStyle = {}): (c: num
     /* a lock forward over the brow: its ends uneven */
     const lock = fringe * (0.015 + 0.0025 * Math.sin(c * 31 + seed * 3) + 0.0015 * Math.sin(c * 57 + seed)) * Math.exp(-((c / 0.6) ** 2)) * front;
     const smoothLine = 1 - Math.min(1, o.centre ?? 0);
-    return 0.012 + (0.05 + (0.012 * bell(ac, 0.68, 0.15) - 0.003 * Math.sin(c * 9 + seed)) * smoothLine + (1 - smoothLine) * (0.008 - 0.03 * ac ** 2)) * front + (nape - 0.012) * back - burn
+    const base = 0.012 + (0.05 + (0.012 * bell(ac, 0.68, 0.15) - 0.003 * Math.sin(c * 9 + seed)) * smoothLine + (1 - smoothLine) * (0.008 - 0.03 * ac ** 2)) * front + (nape - 0.012) * back - burn
       /* (P-16: the temples go back in a wide curve: a narrow bay left the hair over the brow a sharp triangle) */
       + (o.bald ?? 0) * (0.028 + 0.01 * bell(ac, 0.5, 0.35)) * front + 0.02 * (o.temple ?? 0) * (0.6 * bell(ac, 0.58, 0.26) + 0.3 * bell(ac, 0, 0.35)) * front
-      /* (and where the hair goes back the line is uneven, a few millimetres up and down, not a lock left standing in a wedge) */
-      + Math.min(1, (o.bald ?? 0) + (o.temple ?? 0)) * (0.0022 * Math.sin(c * 19 + seed * 1.3) + 0.0014 * Math.sin(c * 37 + seed * 2.1)) * front
       - lock - 0.03 * (o.nape ?? 0) * bell(s, 0.05, 0.4) * smooth(0.55, 0.85, ac)
       /* round a bald crown the hair is left low over the ears and brought forward over the temples */
       - crown * 0.042 * front * smooth(0.5, 0.8, ac)
@@ -606,6 +605,10 @@ export function hairLine(cut: HairCut, seed: number, o: HairStyle = {}): (c: num
          root and its rim through in teeth of skin, and cut round it a finger high it left a bare wedge (what of an ear is under the hair goes
          under it: heads.ts) */
       + (cut === 'short' ? 1 - Math.min(1, 2 * (o.ears ?? 0)) : 0) * 0.012 * aroundEar(c, s);
+    /* (and where the hair goes back the line is uneven, a few millimetres up and down, not a lock left standing in a wedge; P-16: less so
+       where it has gone far back, near the crown, where the band of hair left is narrow and a dip of the line stood in it as a lone patch
+       on the bare brow) */
+    return base + Math.min(1, (o.bald ?? 0) + (o.temple ?? 0)) * (0.0022 * Math.sin(c * 19 + seed * 1.3) + 0.0014 * Math.sin(c * 37 + seed * 2.1)) * front * (0.25 + 0.75 * smooth(0.094, 0.074, base));
   };
 }
 /** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape. */
@@ -642,6 +645,8 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   /* (P-16: the crown a dome, not a lid with a point on it: the hair stands up there by less, its last rings draw together slowly, and to a
      height between the thick hair's and the thin's, so that neither a lock nor a bald brow's thin hair is drawn up into a point) */
   const RISE = 0.45, over = headAt(0.114, 0, 1, face, thick * 0.8), under = headAt(0.114, 0, -1, face, thick * 0.8);
+  /* P-16: a lock combed forward from a crown of hair over a brow gone back (Toll's, Napoleon's, Alexander's) */
+  const lockHead = crown ? 0 : Math.min(1, 5 * (o.fringe ?? 0)) * Math.min(1, 2.5 * (o.bald ?? 0));
   let whorl: P3 = [0, over[1] + 0.5 * RISE * thick - 0.0032, (over[2] + under[2]) / 2];
   const sheetAt = (u: number, v: number): P3 => {
     const t = hairTurn(u), [c, s] = round(t), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * rise(v) : hi - 0.003 * (1 - v);
@@ -652,23 +657,37 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     /* P-8: the hair comes out of the skin over a wider band, so that its edge lies close to the skin and is not a cliff */
     /* (P-16: and stands off the skin only where it has grown thick: thin hair standing off it was seen through at the head's outline, and
        against a dark room read as black holes at the temples and the crown) */
-    const k0 = low + 0.75 * band(c, s), k = low < hi - 0.003 ? smooth(k0 - 0.002, k0 + 0.03 - 0.012 * fringe * bell(c, 0, 0.4), y) ** 1.3 * (crown ? smooth(hi + 0.004, hi - 0.018, y) : 1) : 0;
+    /* (only over the brow, the temples and a bald crown: at the nape and behind the ears the thin hair stands off as before, else it lay
+       under the nape's skin and the hair came out of it with a blunt edge, like a helmet's, stepped at the sides) */
+    /* (P-16: where a lock is combed forward from the crown over a brow gone back, the hair there is the crown's own, thick soon after its
+       line: thin up to the top, it went in under the dome's skin as the rings drew together, and the lock stood alone on the bare brow) */
+    const lockUp = lockHead * bell(c, 0, 0.45) * smooth(0.3, -0.6, s), span = hi - low;
+    const kA = low + 0.75 * band(c, s) * (1 - smooth(0.05, 0.4, s)), kB = kA + 0.03 - 0.012 * fringe * bell(c, 0, 0.4);
+    const k0 = Math.min(kA, kA + (low + 0.12 * span - kA) * lockUp), k1 = Math.min(kB, kB + (low + 0.5 * span - kB) * lockUp);
+    const k = low < hi - 0.003 ? smooth(k0 - 0.002, k1, y) ** 1.3 * (crown ? smooth(hi + 0.004, hi - 0.018, y) : 1) : 0;
     /* the parting thins the hair along its line, but does not cut a notch into the hairline over the brow */
     const parted = (1 - 0.55 * Math.abs(o.part ?? 0) * bell(c, 0.32 * Math.sign(o.part ?? 1), 0.035) * smooth(0, 0.06, y) * smooth(0.3, -0.2, s) * smooth(low + 0.01, low + 0.035, y))
       * (1 - 0.6 * (o.centre ?? 0) * bell(c, 0, 0.03) * smooth(0.02, 0.07, y) * smooth(0.3, -0.2, s));
     /* P-8: where hair grows its first row lies just over the skin, so the line of the hair is the surface's own smooth edge and not
        the jagged meeting of two meshes; where none grows the surface lies under the skin */
-    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k + (thick * k * (1 + 0.06 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.0045 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted);
+    /* (P-16: about and behind an ear that is shown the hair lies close to the skull, below a finger over the ear's top, so that the ear
+       stands whole over it and the hair goes on behind it, as short hair lies there) */
+    const flat = (o.ears ?? 0) < 0.5 ? 1 - 0.7 * aroundEar(c, s) * smooth(0.036, 0.014, y) : 1;
+    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k * flat + (thick * k * (1 + 0.06 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.0045 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted * flat);
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
     /* S-9: over a whole crown the last ring draws together into a point, else a coin of bare skin is seen from above */
     const shut = crown || low >= hi - 0.003 ? 0 : smooth(0.096, 0.1125, y) ** 1.6;
     /* (P-16: the hair stands up off the crown only where it is thick: at the edge of a bay going back nearly to the crown it stood 7 mm off
        the skin, and its dark underside was seen there from the front) */
-    return [p[0] * (1 - 0.93 * shut), p[1] + RISE * thick * smooth(0.06, 0.112, y) * (1 - crown) * (k + (0.5 - k) * shut) - (0.0024 + 0.0065 * Math.min(1, o.bald ?? 0)) * shut, p[2] - fwd + 0.93 * (0.006 - p[2]) * shut];
+    /* (P-16: and where the crown is hair over a brow gone back, the rings drawn together keep to the dome: drawn straight in, the brow's
+       side of them went in under the skin, and behind the lock combed forward the bare skin of the top was seen) */
+    const r0 = Math.hypot(p[0], p[2] - 0.006), dome = lockHead * r0 * r0 * (1 - (1 - 0.93 * shut) ** 2) / 0.4;
+    return [p[0] * (1 - 0.93 * shut), p[1] + RISE * thick * smooth(0.06, 0.112, y) * (1 - crown) * (k + (0.5 - k) * shut) - (0.0024 + 0.0065 * Math.min(1, o.bald ?? 0) * (1 - lockHead)) * shut + dome, p[2] - fwd + 0.93 * (0.006 - p[2]) * shut];
   };
   /* (P-16: and round a bald brow the crown goes in under the skin, so that the top of the head is its own round skin: there the scalp of
-     the near head lies over our skull, and the rings drawn together came out through it as a white point) */
+     the near head lies over our skull, and the rings drawn together came out through it as a white point; not where a lock is combed
+     forward from the crown: there the skin lies on our skull under the crown's hair, heads.ts) */
   /* (P-16: the whorl is where the last rings come to, on average, and a hair below them: set over the thick hair's height, it stood up
      over a crown of thin hair round a bald brow as a white point) */
   if (!crown) {
