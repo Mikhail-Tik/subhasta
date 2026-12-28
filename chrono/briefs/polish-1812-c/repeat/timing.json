@@ -1,0 +1,201 @@
+{
+  "sampleSeconds": [
+    1,
+    5,
+    10
+  ],
+  "scenes": [
+    {
+      "place": "borodino",
+      "build": "50f8951b",
+      "waitMs": 10881,
+      "displayedAtMs": [
+        683,
+        3333,
+        8633
+      ],
+      "followingAtMs": [
+        1383,
+        5950,
+        11116
+      ],
+      "errors": []
+    },
+    {
+      "place": "smolensk",
+      "build": "50f8951b",
+      "waitMs": 11126,
+      "displayedAtMs": [
+        967,
+        4133,
+        9433
+      ],
+      "followingAtMs": [
+        1400,
+        5166,
+        10466
+      ],
+      "errors": []
+    },
+    {
+      "place": "moscow",
+      "build": "50f8951b",
+      "waitMs": 8812,
+      "displayedAtMs": [
+        617,
+        4700,
+        9416
+      ],
+      "followingAtMs": [
+        1067,
+        5616,
+        10433
+      ],
+      "errors": []
+    },
+    {
+      "place": "petersburg",
+      "build": "50f8951b",
+      "waitMs": 9228,
+      "displayedAtMs": [
+        617,
+        4633,
+        9716
+      ],
+      "followingAtMs": [
+        1183,
+        5483,
+        10550
+      ],
+      "errors": []
+    },
+    {
+      "place": "paris-1812",
+      "build": "50f8951b",
+      "waitMs": 11042,
+      "displayedAtMs": [
+        717,
+        4566,
+        9316
+      ],
+      "followingAtMs": [
+        1100,
+        5500,
+        10183
+      ],
+      "errors": []
+    },
+    {
+      "place": "austerlitz",
+      "build": "50f8951b",
+      "waitMs": 9701,
+      "displayedAtMs": [
+        667,
+        3083,
+        9766
+      ],
+      "followingAtMs": [
+        2017,
+        5683,
+        11716
+      ],
+      "errors": []
+    },
+    {
+      "place": "fili-1812",
+      "build": "d48bb82a",
+      "waitMs": 17389,
+      "displayedAtMs": [
+        967,
+        4117,
+        9900
+      ],
+      "followingAtMs": [
+        1017,
+        5150,
+        11900
+      ],
+      "errors": []
+    },
+    {
+      "place": "poklonnaya-1812",
+      "build": "d48bb82a",
+      "waitMs": 11162,
+      "displayedAtMs": [
+        967,
+        5000,
+        9833
+      ],
+      "followingAtMs": [
+        1017,
+        5183,
+        10583
+      ],
+      "errors": []
+    },
+    {
+      "place": "petrovsky-1812",
+      "build": "d48bb82a",
+      "waitMs": 13946,
+      "displayedAtMs": [
+        1000,
+        2833,
+        8783
+      ],
+      "followingAtMs": [
+        1050,
+        8716,
+        14816
+      ],
+      "errors": []
+    },
+    {
+      "place": "tarutino-1812",
+      "build": "d48bb82a",
+      "waitMs": 26231,
+      "displayedAtMs": [
+        967,
+        4966,
+        9983
+      ],
+      "followingAtMs": [
+        1017,
+        5016,
+        10033
+      ],
+      "errors": []
+    },
+    {
+      "place": "maloyaroslavets-1812",
+      "build": "d48bb82a",
+      "waitMs": 19349,
+      "displayedAtMs": [
+        983,
+        4650,
+        10000
+      ],
+      "followingAtMs": [
+        1033,
+        5716,
+        10016
+      ],
+      "errors": []
+    },
+    {
+      "place": "berezina-1812",
+      "build": "d48bb82a",
+      "waitMs": 19984,
+      "displayedAtMs": [
+        983,
+        5000,
+        9816
+      ],
+      "followingAtMs": [
+        1033,
+        5016,
+        20666
+      ],
+      "errors": []
+    }
+  ]
+}
