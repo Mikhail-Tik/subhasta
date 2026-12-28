@@ -475,7 +475,7 @@ export class Bench {
   }
   /** the figures by the pans, for the page to place: only what the viewer himself has laid there */
   tags(on: (p: T.Vector3) => [number, number]): void {
-    const t = this.trial, w = this.words, near = this.walk.atTable() && !this.sheet.writing;
+    const t = this.trial, w = this.words, near = this.walk.atTable() && this.walk.body.y > -.35 && !this.sheet.writing;
     const g = t.on('left'), level = t.level();
     w.left(near && g > 0 ? on(this.pan(-1).add(V(0, -.010, .055))) : null, 'гири', both(g));
     const beside = t.on('right');

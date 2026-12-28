@@ -31,6 +31,7 @@ export async function laboratory(host: HTMLElement): Promise<void> {
   for (const p of files.still) {
     const key = p.kind + p.set, two = (p.kind === 'solid' || p.kind === 'metal') ? same.get(key) ?? same.set(key, [f.material(p), f.depth(p)]).get(key)! : [f.material(p), f.depth(p)] as const;
     const m = new T.Mesh(p.geometry, two[0]);
+    if ((p.kind === 'solid' || p.kind === 'metal') && p.set === 'a') f.reach(m);
     /* depth first: what a board hides is then never lit */
     if (p.kind !== 'glass' && p.kind !== 'sheet' && p.kind !== 'write') { const d = new T.Mesh(p.geometry, two[1]); d.renderOrder = -9; scene.add(d); }
     if (p.kind === 'glass' || p.kind === 'sheet') glass.add(m); else scene.add(m);
@@ -50,6 +51,7 @@ export async function laboratory(host: HTMLElement): Promise<void> {
     const w = Math.round(innerWidth * ratio), h = Math.round(innerHeight * ratio);
     lens.resize(w, h);
     f.pixel.value.set(1 / w, 1 / h);
+    f.wide.value = Math.tan(camera.fov * Math.PI / 360) / h;
     ((bench.grains.points.material as T.ShaderMaterial).uniforms.tall!).value = h;
   };
   resize();
