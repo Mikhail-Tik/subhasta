@@ -60,6 +60,38 @@ function bed(rate:number,type:'air'|'step'|'radio'|'far'){
   return out;
 }
 
+// Quiet indistinct conversation at a distance. Two damped resonances
+// filter an irregular glottal pulse and breath noise. No words or recording.
+// The only intelligible speech is the labelled text read by the device.
+export function murmur(rate:number){
+  const rand=random(31493), out=new Float32Array(9*rate);
+  for(let j=0;j<6;j++){
+    const pitch=86+rand()*101;
+    for(let at=rand()*1.9;at<8.8;at+=1.2+rand()*2.1){
+      const length=.57+rand()*1.8,syllables=2+rand()*2.3;
+      const tone=rand(),r1=Math.exp(-355/rate),r2=Math.exp(-524/rate);
+      let phase=0,a=0,b=0,c=0,d=0;
+      const n=Math.floor(at*rate);
+      for(let k=0;k<length*rate&&n+k<out.length;k++){
+        const t=k/rate;
+        phase+=pitch*(1.03-.115*t+.027*Math.sin(19*t)+rand()*.022)/rate;
+        phase-=Math.floor(phase);
+        const syllable=Math.sin(Math.PI*syllables*t)**2;
+        const drive=(phase<.055?1:-.053)+(.26-.22*syllable)*(rand()-.5);
+        const low=2*r1*Math.cos(tau*(355+264*tone+110*syllable)/rate);
+        const high=2*r2*Math.cos(tau*(1183+338*Math.sin(8*t)+458*tone)/rate);
+        const next=drive+low*a-b*r1*r1,top=drive+high*c-d*r2*r2;
+        const v=(next-a)*.0037+(top-c)*.0016;
+        b=a;a=next;d=c;c=top;
+        out[n+k]+=v*(.13+.87*syllable)*ramp(t,0,.09)*(1-ramp(t,length-.2,length));
+      }
+    }
+  }
+  const fade=Math.floor(.2*rate);
+  for(let i=0;i<fade;i++)out[out.length-i-1]*=i/fade;
+  return out;
+}
+
 export class StreetSound {
   readonly ctx=new AudioContext();
   private master=this.ctx.createGain();
@@ -92,7 +124,16 @@ export class StreetSound {
     this.air.connect(this.master);
     const wind=this.buffer(bed(ctx.sampleRate,'air'));
     const far=this.buffer(bed(ctx.sampleRate,'far'));
+    const crowd=this.buffer(murmur(ctx.sampleRate));
     this.zero=ctx.currentTime;
+    const street=ctx.createGain();
+    street.connect(this.air);
+    street.gain.setValueAtTime(short?.43:0,this.zero);
+    if(!short){
+      street.gain.setValueAtTime(0,this.zero+3.42);
+      street.gain.linearRampToValueAtTime(.41,this.zero+6.78);
+    }
+    this.play(crowd,this.zero,street,true);
     this.play(wind,this.zero,this.air,true);
     if(short)this.report([0,1.65,0],muzzle,fire);
     else{

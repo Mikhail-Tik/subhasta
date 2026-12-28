@@ -27,6 +27,7 @@ export function follow(w:Walk,until:number){
   while(w.time<until-.00001){
     const t=w.time;
     const next=Math.min(t+1/30,until);
+    if(t>53&&t<58)w.look(.023*(next-t),.012*(next-t));
     for(const [a,b,y,p] of looks){
       if(t<a-1e-6||t>=b)continue;
       const d=(ramp(next,a,b)-ramp(t,a,b))/Math.max(1e-8,1-ramp(t,a,b));

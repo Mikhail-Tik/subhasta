@@ -36,7 +36,7 @@ function advance(w:Walk,t:number){
 }
 function intervene(){if(visitor)replay=false;}
 canvas.addEventListener('pointerdown',intervene);
-window.addEventListener('keydown',intervene);
+window.addEventListener('keydown',e=>{if(!about.open&&e.code!=='KeyP')intervene();});
 el('things').addEventListener('click',intervene);
 let voice='',running=false,frozen=false,solo=false,position=0;
 const framing=(fov:number)=>{
@@ -134,7 +134,7 @@ function tick(){
     if(visitor){end(visitor);visitor=undefined;}
     else{
       play.disabled=silent.disabled=false;
-      single.hidden=false;single.textContent='Повторить со звуком';
+      el('show').hidden=single.hidden=false;single.textContent='Повторить со звуком';
     }
   }
 }
@@ -142,7 +142,7 @@ async function enter(muted:boolean,short=false){
   if(running)return;
   play.disabled=silent.disabled=true;
   running=true;solo=short;frozen=false;shown=0;voice='';
-  single.hidden=true;about.close();
+  el('show').hidden=single.hidden=true;about.close();
   if(!muted){
     try{
       sound=new StreetSound();
@@ -156,6 +156,7 @@ async function enter(muted:boolean,short=false){
   canvas.focus();mark=performance.now()*.001;pause();
   tick();
 }
+el('show').onclick=()=>{replay=true;void enter(false);};
 play.onclick=()=>enter(false);
 silent.onclick=()=>enter(true);
 single.onclick=()=>enter(false,true);
@@ -165,7 +166,7 @@ el('again').onclick=()=>location.reload();
 // Exposed only to the screenshot and budget tool.
 if(new URLSearchParams(location.search).has('capture')){
   let walk=new Walk();
-  const reset=()=>{walk=new Walk();el('ending').hidden=true;};
+  const reset=()=>{walk=new Walk();el('ending').hidden=true;el('show').hidden=single.hidden=false;};
   Object.assign(window,{
     moscowFrame:frame,
     moscowReset:reset,

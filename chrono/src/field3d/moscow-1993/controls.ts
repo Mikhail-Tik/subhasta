@@ -27,7 +27,7 @@ export function end(w:Walk,immediate=false){
   say('memory','Из реконструкции · '+w.ending);
   el('ending').hidden=false;
   el('counts').hidden=!immediate;
-  single.hidden=true;
+  el('show').hidden=single.hidden=true;
   if(!immediate)setTimeout(()=>el('counts').hidden=false,3800);
 }
 export function captions(w?:Walk,silent=false){
@@ -43,6 +43,8 @@ export function captions(w?:Walk,silent=false){
   }
   const near=byRail(w.u,w.v);
   say('things',w.item?'Убрать':el('inventory').hidden?'Вещи':'Закрыть');
+  el('brace').hidden=!near||!!w.item;
+  el('duck').hidden=!!w.item;
   say('hint',w.item?labels[w.item]:near?'Пробел · опереться':w.time<16?'WASD · идти     C · пригнуться     Мышь · оглядеться':
     silent?'Без звука':'');
 }
@@ -67,6 +69,11 @@ export function controls(current:()=>Walk|undefined){
     document.querySelector('details')!.open=true;
     el('archive').scrollIntoView();
   };
+  for(const [id,key] of [['duck','KeyC'],['brace','Space']]){
+    const hold=el(id);
+    hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);keys.add(key);};
+    hold.onlostpointercapture=()=>keys.delete(key);
+  }
   window.addEventListener('blur',clear);
   window.addEventListener('keydown',e=>{
     const w=current();if(!w||about.open||e.altKey||e.metaKey||e.ctrlKey)return;
