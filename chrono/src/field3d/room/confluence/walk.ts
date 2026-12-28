@@ -37,7 +37,7 @@ export function pathAt(s:number,lane:Lane='road',side=0){
   while(i<bends.length-1 && bends[i]![0]<s) i++;
   const [a,x,z]=bends[i-1]!,[t,u,v]=bends[i]!;
   const k=Math.min(1,Math.max(0,(s-a)/(t-a))),d=x+(u-x)*k;
-  const fork=lane==='birches'? -8*smooth(49,64,s)*smooth(88,75,s):0;
+  const fork=lane==='birches'? (-8+1.18*Math.sin(s*.351)-.31*Math.cos(s*.79))*smooth(49,64,s)*smooth(88,75,s):0;
   return new Vector3(-d,0,(d>=300?descent(d):z+(v-z)*k)+side+fork);
 }
 

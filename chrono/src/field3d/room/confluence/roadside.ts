@@ -8,28 +8,56 @@ import { at, footing, meetings, pathAt, type Walk } from './walk';
 
 const {cos,sin}=Math;
 
+// Keep the original stack and its stakes. Loose hay hangs down its flanks
+// close to the walker's eye. In the common view it is 200 m away.
+function straw(b:Batch,data:RoomScene){
+  const r=rng(8969);
+  for(const scatter of data.clutter??[]){
+    if(scatter.kind!=='haystack')continue;
+    for(const [x,z,,y] of scatter.at){
+      b.place(x,y??0,z,0,scatter.scale??1);
+      const radius=(h:number)=>h<.6?1.6+.25*h:h<1.8?1.75-(h-.6)*.108:
+        h<3?1.62-(h-1.8)*.392:h<3.8?1.15-(h-3)*.8125:.5-(h-3.8)*1.66;
+      b.add(surface(76,35,(u,v)=>{
+        const a=tau*u,h=4.1*v;
+        const w=radius(h)+(.019+.035*r()+.038*sin(19*a+h*.81))*(1-v**5);
+        return [cos(a)*w,h,sin(a)*w];
+      },(u,v)=>.45+.35*r()+.12*sin(266*u+v*7)+.19*v),0xbd975f);
+      for(let j=0;j<1700;j++){
+        const a=tau*r(),h=.08+r()*3.95,drop=.26+.55*r(),spin=.089*(r()-.5),w=.003+.012*r();
+        b.add(surface(1,3,(u,v)=>{
+          const l=a+spin*v+u*w,t=h-v*drop,span=radius(t)+.031+.052*v+.038*sin(19*l+t*.81);
+          return [cos(l)*span,t,sin(l)*span];
+        },(_,v)=>.58+.4*v,{open:true}),colour(0xd2ae70,.43+.88*r()));
+      }
+    }
+  }
+  b.place(0,0,0);
+}
+
 /** A strip of worn earth, including the little path through the trees. Edges
  * sink below the terrain. Seeded grass lies along the shoulders of the trail. */
-function trail(group:THREE.Group){
+function trail(group:THREE.Group,data:RoomScene){
   const b=new Batch(), r=rng(4908);
   for(const route of ['road','birches'] as const){
     const fork=route==='birches', lo=fork?50:0, hi=fork?88:143;
     const steps=(hi-lo)*5;
     b.add(surface(6,steps,(u,v)=>{
-      const t=lo+v*(hi-lo), side=(u-.5)*(fork?2.1:4.63)*(.96+.067*sin(t)+.07*r());
+      const t=lo+v*(hi-lo),side=(u-.5)*(fork?2.1:4.63)*(.96+.095*sin(t)+.15*r())+.139*cos(t*1.38);
       const q=at(t,route,side);
-      return [q.x,q.y+.026-.095*(2*u-1)**8,q.z];
+      return [q.x,q.y+.026+.019*smooth(58,64,t)-.108*(2*u-1)**8,q.z];
     },(u,v)=>.62+.36*r()+.14*sin(u*15+v*5),{open:true}),fork?0x9b7e5a:0xaa875f);
     for(let j=0;j<steps*2;j++){
       const s=lo+(hi-lo)*r(),side=(r()-.5)*4.1,q=at(s,route,side);
       const size=.013+r()*.071;
       b.oval([q.x,q.y,q.z],[1.26*size,size*.37,size],colour(r()<.67?0x866c56:0xad916b,.72+.45*r()),0,0,3);
       if(j%2)continue;
-      const edge=at(s,route,(r()<.5?1:-1)*(1.47+1.7*r()));
+      const edge=at(s,route,(r()<.5?1:-1)*((fork?.79:1.47)+1.7*r()));
+      const tuft=.35+r()*.44+.49*sin(s*.83)**2;
       for(let k=0;k<10;k++){
-        const a=tau*r(), w=.014+.031*r(), h=.095+.36*r();
+        const a=tau*r(), w=.014+.031*r(), h=(.095+.36*r())*tuft;
         b.add(surface(1,2,(u,v)=>{
-          const bend=.23*v*v, dx=(u-.5)*w*(1-v);
+          const bend=(.09+h*.38)*v*v, dx=(u-.5)*w*(1-v);
           return [edge.x+cos(a)*bend+sin(a)*dx,edge.y-.046+v*h,edge.z+sin(a)*bend-cos(a)*dx];
         },(_,v)=>.37+.67*v,{open:true}),colour(0x788143,.47+.68*r()));
       }
@@ -86,6 +114,7 @@ function trail(group:THREE.Group){
       prev=top;
     }
   }
+  straw(b,data);
   const mesh=solid(wood,b.geometry(),'Земля и следы на спуске',true);
   mesh.material.onBeforeCompile=s=>{
     s.vertexShader='varying vec3 dirt;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ndirt=position;');
@@ -170,7 +199,7 @@ function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.I
 }
 
 export function roadside(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<number>){
-  const track=trail(group);
+  const track=trail(group,data);
   const sites=meetings.map((_,i)=>encounter(group,data,i,clock));
   return {track,sites};
 }

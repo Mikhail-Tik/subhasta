@@ -13,6 +13,12 @@ try {
   const page = await browser.newPage({viewport:{width,height:Math.round(width*9/16)},reducedMotion:'reduce'});
   page.setDefaultTimeout(260000);
   const errors=[];
+  const streams=new Set();
+  page.on('response',res=>{
+    if(!res.ok())return;
+    const track=res.url().match(/\/(valley|hum)(?:-[\w-]+)?\.mp3(?:\?|$)/);
+    if(track)streams.add(track[1]);
+  });
   page.on('pageerror',e=>{console.error(e);errors.push(String(e));});
   page.on('console',m=>{if(m.type()==='error' && !m.text().includes('404')) errors.push(m.text());});
   await page.routeWebSocket('**/*',()=>{});
@@ -77,13 +83,13 @@ try {
     writeFileSync(file,Buffer.from(data,'base64'));
     console.log(file);
   };
-  if(!process.argv.includes('--journey')){
-    await shot('title');
+  await shot('title');
+  if(!process.argv.includes('--journey')||process.argv.includes('--all')){
     for(const id of ['after','water','little-son','grandfather','mother','cold','sister','uncle']) {
       if(!process.env.ONLY || process.env.ONLY.split(',').includes(id)) await close(id,['mother','little-son','grandfather','cold','sister','uncle'].indexOf(id));
     }
   }
-  if(process.argv.includes('--journey')){
+  if(process.argv.includes('--journey')||process.argv.includes('--all')){
     const control=async(key)=>{
       const locator=page.locator('[data-journey="'+key+'"]');
       await locator.waitFor({state:'visible',timeout:5000});
@@ -112,7 +118,6 @@ try {
       if(name)await shot(name);
       return record[0];
     }
-    await shot('title');
     await control('begin');
     await frame(0,'start');
     await control('camera');
@@ -151,6 +156,8 @@ try {
     await frame(30);
     await control('bank');await frame(7.5,'bank');
     await control('return');await frame(.1);
+    console.log('Звук',...streams);
+    if(streams.size!==2)errors.push('Failed to load both soundscapes');
   }
   if(errors.length) throw Error(errors.join('\n'));
 } finally {await browser.close();}

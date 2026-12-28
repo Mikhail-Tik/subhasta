@@ -10,6 +10,45 @@ const {sin,cos}=Math;
 const skin=0xc38561, shirt=0xa28c69;
 const up=new THREE.Vector3(0,1,0);
 
+// The fingers of the shared hand curl along six rings. Interpolate those
+// cross-sections at arm's length, with a shallow crease at both joints and
+// a nail set flush against the outside of the last phalanx.
+function fingers(b:Batch,k:number){
+  hand([0,0,0],k,k>0?.19:.24).forEach((g,i)=>{
+    if(!i){
+      b.add(g,skin);
+      b.oval([-.006*k,-.043,-.014],[.0169,.035,.022],0xc58563);
+      b.oval([-.004*k,-.068,.016],[.014,.023,.018],0xbf7c5b);
+      return;
+    }
+    const p=g.getAttribute('position'), rows:THREE.Vector3[]=[];
+    for(let j=0;j<=6;j++){
+      const centre=new THREE.Vector3();
+      for(let n=0;n<6;n++)centre.add(new THREE.Vector3().fromBufferAttribute(p,j*6+n));
+      rows.push(centre.divideScalar(6));
+    }
+    g.dispose();
+    const path=new THREE.CatmullRomCurve3(rows),axis=new THREE.Vector3(0,0,k);
+    const radius=[0,.0091,.0094,.0089,.0081,.0111][i]!;
+    const bump=(v:number,c:number)=>Math.exp(-((v-c)**2)/.0023);
+    function frame(v:number){
+      const point=path.getPoint(v),dir=path.getTangent(v);
+      const outward=axis.clone().cross(dir).normalize(),side=dir.cross(outward);
+      return {point,outward,side};
+    }
+    b.add(surface(12,20,(u,v)=>{
+      const {point,outward,side}=frame(v), a=tau*u;
+      const r=radius*(1.11-.276*v+.072*(bump(v,.44)+bump(v,.76)))*Math.sqrt(1-smooth(.87,1,v)**2);
+      return point.addScaledVector(outward,r*cos(a)).addScaledVector(side,r*sin(a)).toArray();
+    },(u,v)=>.94+.09*sin(u*tau)-.148*(bump(v,.45)+bump(v,.764))+.122*v),skin);
+    b.add(surface(8,7,(u,v)=>{
+      const {point,outward,side}=frame(.784+.17*v);
+      const w=(2*u-1)*.56*Math.sqrt(1-(2*v-1)**4);
+      return point.addScaledVector(outward,radius*(.94-.33*w*w-.095*v)).addScaledVector(side,w*radius).toArray();
+    },(_,v)=>.91+.22*smooth(.75,.94,v),{open:true}),0xd59b82);
+  });
+}
+
 function arm(body:THREE.Group,k:number){
   const segments=Array.from({length:2},(_,i)=>{
     const b=new Batch();
@@ -25,11 +64,15 @@ function arm(body:THREE.Group,k:number){
     return solid(body,b.geometry(),'Льняной рукав');
   });
   const b=new Batch();
-  hand([0,0,0],k,.31).forEach(g=>b.add(g,skin));
+  fingers(b,k);
   const palm=solid(body,b.geometry(),'Ладонь');
   const elbowBatch=new Batch();
   elbowBatch.oval([0,0,0],[.059,.06,.061],shirt);
   const elbow=solid(body,elbowBatch.geometry(),'Локоть');
+  const across=new THREE.Vector3(k*.34,-.81,-.48).normalize();
+  const wrist=new THREE.Vector3(k*.54,-.118,.81).projectOnPlane(across).normalize();
+  const cupped=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(
+    across,wrist,across.clone().cross(wrist)));
   function fit(i:number,a:THREE.Vector3,b:THREE.Vector3){
     const mesh=segments[i]!, axis=b.clone().sub(a);
     mesh.position.copy(a);
@@ -56,8 +99,9 @@ function arm(body:THREE.Group,k:number){
     elbow.position.copy(joint);
     palm.position.copy(end);
     palm.rotation.set((near?1.22:.2)+.45*lift+.23*grip,.54*k*lift,-k*(.16+lift*.76),'YXZ');
+    if(lift>0)palm.quaternion.slerp(cupped,lift*(1-cold));
     if(bend+wet>0)palm.rotation.set(.68,-.19*k,-k*.24);
-    return new THREE.Vector3(-.021*k,-.065,.002).applyQuaternion(palm.quaternion).add(end);
+    return new THREE.Vector3(-.026*k,-.065,.002).applyQuaternion(palm.quaternion).add(end);
   };
 }
 
