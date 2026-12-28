@@ -6665,7 +6665,7 @@
 - status: claimed
 - owner: Codex Astra · 2026-12-27 UTC
 - branch: `codex/astra-g1` от `7bb2a1a6` · по поручению автора доска и код только в этой ветке, без слияния в main
-- files: `chrono/src/field3d/courier/**`, `chrono/src/main.ts` (вход, приостановка и возврат), `chrono/tools/demo-walk.mjs` (обе двери и возврат), `chrono/tools/smooth.mjs` (только подключение замера), `chrono/LICENSES.md`, `chrono/briefs/astra-journal.md`, `chrono/briefs/astra-g1/*.jpg` (кадры из браузера для журнала), `chrono/briefs/astra-g1/*.mp4` (записи ходов, реакций и пути), `chrono/briefs/astra-g1/*.json` (замеры, повтор кадров и проверка ввода), `chrono/tests/courier.test.ts` (опора, перемотка и препятствия), `BOARD.md`
+- files: `chrono/src/field3d/courier/**`, `chrono/src/main.ts` (вход, приостановка и возврат), `chrono/vite.config.ts` (подключение двери и отложенной камеры к готовой части parts), `chrono/tools/demo-walk.mjs` (обе двери и возврат), `chrono/tools/smooth.mjs` (только подключение замера), `chrono/LICENSES.md`, `chrono/briefs/astra-journal.md`, `chrono/briefs/astra-g1/*.jpg` (кадры из браузера для журнала), `chrono/briefs/astra-g1/*.mp4` (записи ходов, реакций и пути), `chrono/briefs/astra-g1/*.json` (замеры, повтор кадров и проверка ввода), `chrono/tests/courier.test.ts` (опора, перемотка и препятствия), `BOARD.md`
 - acceptance: сначала кадр у коня, голова и рука крупно в браузере. После просмотра автором — посадка и три хода, свобода у костров и дорога, проверки и PR. Бюджет D-62, перемотка, источники и границы допущений в карточке.
 - Шаг 4 от автора — ближний план, две двери у Бородина с возвратом, запись пути и проверка памяти. Сдача через PR без слияния.
 
