@@ -65,3 +65,15 @@
 :root.cg-spusk-man .cg-ds{top:26%;transition:top .9s ease,opacity .9s ease}
 /* and the story's own line goes up to the sky on the right, off the crew's legs and the wheel (its words stay as the ground says them) */
 :root.cg-spusk-man .cg-g-tale{left:auto;right:var(--side,4.1rem);bottom:auto;top:24%;transform:none;max-width:min(40ch,32vw);text-align:right}
+/* a scene's ladder (ui/ladders.ts): the rail in a layer of its own, over the scene once it is open; inside the scene the scene's own
+   title and words speak, the rail alone stays, dimmed, at the left edge under the title */
+.cg-ds-float{position:fixed;inset:0;z-index:40;pointer-events:none}
+.cg-ds-float .cg-ds{transition:top .9s ease,opacity .9s ease}
+.cg-ds-float.cg-ds-in-scene .cg-ds{top:58%}
+.cg-ds-float.cg-ds-in-scene .cg-ds > :not(.cg-ds-rail){opacity:0;pointer-events:none;transition:opacity .6s}
+.cg-ds-float.cg-ds-in-scene .cg-ds-dusk{opacity:0}
+.cg-ds-float.cg-ds-in-scene .cg-ds-stop{text-shadow:0 0 .5rem rgba(7,9,13,.9),0 0 1.4rem rgba(7,9,13,.55)}
+.cg-ds-float.cg-ds-in-scene .cg-ds-rail{padding:1.05rem 1.3rem 1.05rem .95rem;margin-left:-.95rem;border-radius:.7rem;background:rgba(7,9,13,.58);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 .4rem 1.6rem rgba(7,9,13,.25)}
+.cg-ds-float.cg-ds-in-scene .cg-ds-rail::before{left:calc(.95rem + .42rem);top:1.55rem;bottom:1.55rem}
+.cg-ds-float.cg-ds-in-scene .cg-ds-stop{color:rgba(242,236,225,.72)}

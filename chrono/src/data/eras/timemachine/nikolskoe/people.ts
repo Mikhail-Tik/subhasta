@@ -47,10 +47,10 @@ export function peopleOf7January(KD: number, KX0: number, looms: readonly number
   const hall = (f: Omit<Figure, 'space' | 'depth'>): Figure => ({ ...f, space: 'tkatskaya', depth: -FL });
   return [
     ...family(KD, KX0, false),
-    { id: 'storozh', space: 'kazarma', dress: 'peasant-19c', pose: 'walk', at: [-20.5, 19.4], path: [[-10.2, 19.4]], palette: [BROWN, 0x3a3632, RED], height: 1.7, wears: { coat: 'tulup', color: TAN, hat: 'cap', feet: 'valenki', sash: 0x5a4632 },
+    { id: 'storozh', space: 'kazarma', dress: 'peasant-19c', pose: 'walk', at: [-20.5, 19.0], path: [[-10.2, 19.0]], palette: [BROWN, 0x3a3632, RED], height: 1.7, wears: { coat: 'tulup', color: TAN, hat: 'cap', feet: 'valenki', sash: 0x5a4632 },
       note: once('Ночной сторож казармы.', 'Сторожа с колотушками будили рабочих в пять утра: Невский, с. 204; сборник 1927 г., с. 7. Облик наш.', N204, B7),
       does: [{ act: 'shout', for: 7, says: 'Денные или сменные, вставайте на работу!', note: once('Кричит на весь коридор.', 'Слова крика — сборник 1927 г., с. 7.', B7) }, { act: 'knock', for: 9, note: once('Стучит в двери: кто ещё спит?', 'Колотушка — Невский, с. 204; стук в двери — наш.', N204) }] },
-    { id: 'tkachikha-platok', space: 'kazarma', ...weaveress(GREEN, OCHRE), pose: 'stand', at: [-13.6, 19.95], turn: facing([-13.6, 19.95], [-7, 19.5]), height: 1.58, wears: salop(0x4a4038, OCHRE),
+    { id: 'tkachikha-platok', space: 'kazarma', ...weaveress(GREEN, OCHRE), pose: 'stand', at: [-14.75, 19.98], turn: facing([-14.75, 19.98], [-7, 19.5]), height: 1.58, wears: salop(0x4a4038, OCHRE),
       note: once('Ткачиха собралась на смену.', 'Про хлеб под платком и запрет на чай — сборник 1927 г., с. 7; сама она собирательная.', B7),
       does: [{ act: 'dress', for: 13, goal: 'Дойти до станка раньше штрафа: за опоздание пишут прогул.', note: once('Прячет под платок ломоть хлеба.', 'Хлеб носили тайком, чай в цех не пускали вовсе (сборник 1927 г., с. 7).', B7) }, { act: 'listen', for: 8, with: 'storozh', note: ours('Оглядывается на сторожа.', 'Наше допущение.') }] },
     /* the yard: the peat men set before the doors, the weavers they urge in */

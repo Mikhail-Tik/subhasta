@@ -31,6 +31,7 @@ describe('the withdrawal at Borodino', () => {
 describe('who holds a place', () => {
   it('waits, then goes so as to be there by the hour; a withdrawal under way goes on at once', () => {
     expect(holds('defending', 'withdrawing')).toBe(true); expect(holds('withdrawing', 'withdrawing')).toBe(false); expect(holds('defending', 'attacking')).toBe(false);
+    expect(holds('reserve', 'defending')).toBe(true); expect(holds('reserve', 'reserve')).toBe(false); expect(holds('deployed', 'defending')).toBe(false);      // L-93
     const plan = legPlan(1000, 36000, false, false, false, true);
     expect(plan.map((l) => l.stage)).toEqual(['wait', 'form', 'route', 'deploy']); expect(plan.reduce((n, l) => n + l.t, 0)).toBeCloseTo(36000, 6);
     expect(legPlan(1000, 36000, false, true, false, true).map((l) => l.stage)).toEqual(['wait', 'route']);

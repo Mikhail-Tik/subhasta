@@ -50,6 +50,7 @@ import { PALETTE } from './globe/tokens';
 import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
 import { Descent, type Stop, type StopText } from './ui/descent';
+import { LADDERS, ladderRungs, ladderWords, type LadderSpec } from './ui/ladders';
 import { rulesOn } from './core/shelves';
 import type { Contents } from './ui/contents';
 import { loadScenes, type SceneRecord } from './core/scenes';
@@ -856,9 +857,86 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     window.setTimeout(spuskFlashes, 1600);
     spuskWait = window.setInterval(() => { if (groundReady()) { clearInterval(spuskWait); descent?.wait(false); onGround(); } }, 400);
   };
-  const startSpusk = (): void => {
-    if (descent) { spuskGo(descent.stop); return; }
-    descent = new Descent(shell.element, { go: spuskGo, leave: () => stopSpusk() });
+  /* ───── the same descent for any 1:1 scene of the time machine (ui/ladders.ts): #spusk-<scene>; the globe flies the heights
+     above, the last rung opens the scene the page's own way (the dive, the haze) and goes back up its own way out ───── */
+  let ladder: { spec: LadderSpec; scene: RoomScene | null } | null = null, spuskHost: HTMLElement | null = null;
+  const ladderSay = (stop: Stop): void => {
+    const L = ladder;
+    if (!descent || !L) return;
+    const name = ladderRungs(L.spec).find((r) => r.id === stop)?.name ?? '';
+    descent.say(L.scene ? ladderWords(L.spec, stop, L.scene) : { big: name, small: [] });
+  };
+  /** the view a scene opens on (its first space's own eye), as a sight its eye can fly back to (a sight's lens is the eye's field, degrees) */
+  const openingSight = (scene: RoomScene) => {
+    const s = scene.spaces[0]!, [x, y, z] = s.eye, [ax, ay, az] = s.aim, h = Math.hypot(ax - x, az - z);
+    return { mode: 'room' as const, space: s.id, x, y, z, bearing: (Math.atan2(ax - x, -(az - z)) * 180) / Math.PI, tilt: (Math.atan2(ay - y, h) * 180) / Math.PI, lens: s.fov ?? 60 };
+  };
+  const ladderGo = (stop: Stop): void => {
+    const L = ladder, d = descent;
+    if (!d || !L) return;
+    const rung = ladderRungs(L.spec).find((r) => r.id === stop), route = routes.find((r) => r.id === L.spec.route);
+    if (!rung || !route) return;
+    const pose = rung.fly, inScene = !!paris && standaloneId === route.id;
+    spuskHost?.classList.toggle('cg-ds-in-scene', !pose);
+    document.documentElement.classList.toggle('cg-spusk-man', !pose);
+    if (pose) {
+      let left = !inScene;
+      /* up out of the scene through the same cloud, as up off the field: the cloud is on the screen before the scene is let go */
+      if (inScene) spuskCloud(true, () => left && (stage.freeHeight ?? 0) > Math.min(600, pose[2] * 0.5), 6000, 160);
+      const fly = (): void => { stage.flyFree(pose[0], pose[1], pose[2], pose[3], pose[4]); dirty = true; };
+      const up = (): void => {
+        if (descent?.stop !== stop) return;
+        if (inScene) { const from = placeOf(route); unmountParis(); if (from && !still()) stage.riseFrom(from[0], from[1]); left = true; relink('#spusk-' + route.id); }
+        stage.release(); stage.minard = false; fly();
+        if (inScene) setTimeout(() => { if (descent?.stop === stop) fly(); }, 1400);
+        ladderSay(stop);
+      };
+      ladderSay(stop);
+      if (inScene) window.setTimeout(up, 260); else up();
+      return;
+    }
+    /* inside the scene: its own air over the yard (the quarter), or its opening view (the last rung); into the scene first, the way
+       the page goes into it from the globe, in the space the rung looks from */
+    ladderSay(stop);
+    const look = (): void => {
+      const P = paris as { see?: (s: object) => boolean; arriving?: boolean } | null, s = L.scene;
+      if (!P?.see || !s || descent?.stop !== stop) return;
+      if (P.arriving) { window.setTimeout(look, 400); return; }
+      P.see(rung.sight ? { mode: 'room', ...rung.sight } : openingSight(s));
+    };
+    if (inScene) { look(); return; }
+    d.wait(true);
+    void switchTo(route, '#spusk-' + route.id + (rung.sight && rung.sight.space !== L.scene?.spaces[0]?.id ? '~s=' + rung.sight.space : ''))
+      .finally(() => { descent?.wait(false); ladderSay(stop); window.setTimeout(() => stage.freshPace(), 2600); if (rung.sight) look(); });
+  };
+  const startSpusk = (scene?: string): void => {
+    const spec = scene ? LADDERS[scene] : undefined;
+    if (descent && (ladder?.spec.route ?? '') === (spec?.route ?? '')) { (ladder ? ladderGo : spuskGo)(descent.stop); return; }
+    if (descent) stopSpusk();
+    ladder = spec ? { spec, scene: null } : null;
+    /* a scene hides the page's own layer while it is open (field3d/room/index.ts): a ladder's rail stands in a layer of its own beside it */
+    if (spec) { spuskHost = document.createElement('div'); spuskHost.className = 'cg-spusk cg-ds-float'; shell.element.parentElement!.append(spuskHost); }
+    descent = spec ? new Descent(spuskHost!, { go: ladderGo, leave: () => stopSpusk() }, ladderRungs(spec)) : new Descent(shell.element, { go: spuskGo, leave: () => stopSpusk() });
+    if (spec) {
+      shell.element.classList.add('cg-spusk'); document.documentElement.classList.add('cg-spusk-on'); stage.descent = true; arcs.set(null, []);
+      /* the year of the scene, which the globe's cartridge may not reach: what stands on the globe of other years steps back,
+         the sovereigns' medallions too where the year is outside the globe's own years (the globe's clock stands at its first day) */
+      const route = routes.find((r) => r.id === spec.route), y = route?.year ?? 0;
+      const year = (iso?: string): number => Number((iso ?? '').slice(0, 4));
+      const far = ix.chapters.map((c, i) => ({ c, i })).filter(({ c }) => !(year(c.date.start) <= y && year(c.date.end ?? c.date.start) >= y));
+      spuskDim = document.createElement('style');
+      spuskDim.textContent = [...far.map(({ i }) => `.cg-spot[data-chapter="${i}"]`), ...[...ix.fields.values()].filter((b) => year(b.date.start) !== y).map((b) => `.cg-spot[data-battle="${b.id}"]`),
+        `.cg-pin[data-year]:not([data-year="${y}"])`, '.cg-fig-scene'].map((q) => `${q}:is(.cg-spot-on,.cg-pin-on,.cg-fig-on)`)
+        .map((q) => `:root.cg-spusk-on ${q}`).join(',') + '{opacity:.16!important;transition:opacity .6s}'
+        /* the sovereigns' medallions are those of the globe's own day, not of the scene's year (Catherine II over 1752 would read as
+           a mistake): further back still, not gone */
+        + ':root.cg-spusk-on .cg-fig:not(.cg-fig-scene){opacity:.05!important}';
+      document.head.append(spuskDim);
+      wantPlay = false; clock.pause();
+      void ROOM_SCENES[spec.route]?.().then((s) => { if (ladder?.spec === spec) { ladder.scene = s; if (descent) ladderSay(descent.stop); } });
+      ladderGo('earth');
+      return;
+    }
     shell.element.classList.add('cg-spusk'); document.documentElement.classList.add('cg-spusk-on'); stage.descent = true; arcs.set(null, []);
     /* only what is of the year stands forward: the chapters and battles of other years, and doors to other years, a step back */
     const year = (iso?: string): number => Number((iso ?? '').slice(0, 4));
@@ -875,9 +953,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     spuskVeil?.remove(); spuskVeil = null; spuskWarOff();
     if (!descent) return;
     clearInterval(spuskWait);
-    descent.dispose(); descent = null; stage.minard = false; stage.descent = false;
+    descent.dispose(); descent = null; ladder = null; spuskHost?.remove(); spuskHost = null; stage.minard = false; stage.descent = false;
     shell.element.classList.remove('cg-spusk', 'cg-spusk-ground'); document.documentElement.classList.remove('cg-spusk-on', 'cg-spusk-man'); spuskDim?.remove(); spuskDim = null;
-    if (location.hash === '#spusk') history.replaceState(null, '', location.pathname + location.search);
+    if (/^#spusk(?:-|$)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     dirty = true;
   };
 
@@ -2039,13 +2117,14 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   window.addEventListener('hashchange', event => {
     if (rider?.restored(event)) return;
-    if (location.hash === '#spusk') { void ensureGlobe().then(startSpusk); return; }
+    { const m = /^#spusk(?:-([\w-]+?))?(?:~.*)?$/.exec(location.hash); if (m) { void ensureGlobe().then(() => startSpusk(m[1])); return; } }
     if (routeAt(location.hash) || /^#(ground|scene|plan|film|read|day)-/.test(location.hash)) {
       cancelSwitch();
       openAddress();
     } else if (paris || pending) showGlobe();
   });
-  if (location.hash === '#spusk') void ensureGlobe().then(() => { const go = (): void => { if (firstFrame) startSpusk(); else setTimeout(go, 300); }; go(); });
+  const spuskAt = /^#spusk(?:-([\w-]+?))?(?:~.*)?$/.exec(location.hash);
+  if (spuskAt) void ensureGlobe().then(() => { const go = (): void => { if (firstFrame) startSpusk(spuskAt[1]); else setTimeout(go, 300); }; go(); });
   else openAddress();
 
   /* ───────── the lesson mode (lesson/host.ts): what a route asks of the page, each the page's own act ───────── */
