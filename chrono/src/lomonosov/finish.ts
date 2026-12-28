@@ -1,9 +1,11 @@
 import * as T from 'three';
-import type { Bench, Part } from './load';
+import type { Air, Files, Part } from './load';
 
 /* Light of the maps is stored as the root of light over its range; tools/lomonosov/pack.py writes the same numbers. */
 export const RANGE = { day: 8, fire: 8, probe: 24 };
+export const SHADES = 26;
 
+/** corners in a part's own box; `where` is the world matrix of the thing (three's own modelMatrix unless a hand bends it) */
 const VERT = /* glsl */ `
 uniform vec3 lo, span;
 attribute float grain;
@@ -11,15 +13,83 @@ varying vec3 vP, vL;
 centroid varying vec3 vN;
 varying float vG;
 varying vec2 vUv2;
+#ifdef SKIN
+attribute vec4 joint, weight;
+uniform mat4 bones[17];
+#endif
+#ifdef SLEEVE
+uniform mat4 upper;
+uniform float elbow;
+#endif
 void main() {
   vL = lo + position * span;
   vG = grain;
-  vec4 p = modelMatrix * vec4(vL, 1.);
+  vec4 q = vec4(vL, 1.);
+  vec3 m = normal;
+  #ifdef SKIN
+  mat4 b = bones[int(joint.x)] * weight.x + bones[int(joint.y)] * weight.y + bones[int(joint.z)] * weight.z + bones[int(joint.w)] * weight.w;
+  q = b * q; q /= q.w; m = mat3(b) * m;
+  #endif
+  #ifdef SLEEVE
+  float bend = smoothstep(elbow - .075, elbow + .075, vL.y);
+  q = mix(q, upper * q, bend); m = mix(m, mat3(upper) * m, bend);
+  #endif
+  vec4 p = modelMatrix * q;
   vP = p.xyz;
-  vN = mat3(modelMatrix) * normal;
+  vN = mat3(modelMatrix) * m;
   vUv2 = uv;
   gl_Position = projectionMatrix * viewMatrix * p;
 }`;
+
+/* What moves throws a soft shade on what stands and on what else moves: each thing is told as a few balls, and the window as a wide
+   cone of light. `shade` gives x: the open sky of the surface, y: the window's light, z: the coals'. */
+const SHADE = /* glsl */ `
+#define SHADES ${SHADES}
+uniform vec4 balls[SHADES];
+uniform vec2 mine;
+uniform vec3 coals;
+float block(vec3 l, float cone, vec3 v, float a) {
+  float between = acos(clamp(dot(l, v), -1., 1.));
+  float o = 1. - smoothstep(abs(cone - a), cone + a, between);
+  return o * min(1., (a * a) / (cone * cone));
+}
+vec3 shade(vec3 p, vec3 n) {
+  vec3 s = vec3(1.);
+  vec3 w = normalize(vec3(-.80, 2.0, -1.0) - p), c = normalize(coals - p);
+  for (int i = 0; i < SHADES; i++) {
+    vec4 b = balls[i];
+    if (b.w <= 0. || (float(i) >= mine.x && float(i) < mine.y)) continue;
+    vec3 v = b.xyz - p; float d2 = dot(v, v), r2 = b.w * b.w;
+    if (d2 > r2 * 150.) continue;
+    float d = sqrt(d2), a = asin(min(b.w / max(d, 1e-4), .999));
+    v /= max(d, 1e-4);
+    s.x *= 1. - clamp(dot(n, v) * .8 + .2, 0., 1.) * min(1., r2 / d2) * .85;
+    s.y *= 1. - .80 * block(w, .46, v, a);
+    s.z *= 1. - .85 * block(c, .22, v, a);
+  }
+  return s;
+}
+`;
+
+/* the light of the air at a point, on a surface that looks towards n: six sides of the lattice, the finer one over the table */
+const AIR = /* glsl */ `
+uniform highp sampler3D airA, airB;
+uniform vec3 airLoA, airLoB, airNA, airNB;
+uniform vec2 airStep;
+vec4 side(highp sampler3D t, vec3 g, vec3 n, float k) { return texture(t, vec3((g.xy + .5) / n.xy, (clamp(g.z, 0., n.z - 1.) + .5 + k * n.z) / (n.z * 6.))); }
+vec4 six(highp sampler3D t, vec3 g, vec3 size, vec3 n) {
+  g = clamp(g, vec3(0.), size - 1.);
+  vec3 q = n * n;
+  return side(t, g, size, n.x > 0. ? 0. : 1.) * q.x + side(t, g, size, n.y > 0. ? 2. : 3.) * q.y + side(t, g, size, n.z > 0. ? 4. : 5.) * q.z;
+}
+vec4 airAt(vec3 p, vec3 n) {
+  vec3 a = (p - airLoA) / airStep.x, b = (p - airLoB) / airStep.y;
+  vec3 e = min(a, airNA - 1. - a);
+  float fine = smoothstep(-.4, 1.2, min(e.x, min(e.y, e.z)));
+  vec4 c = six(airB, b, airNB, n);
+  return fine > 0. ? mix(c, six(airA, a, airNA, n), fine) : c;
+}
+`;
 
 /* what stands round the scales, seen from a point of the room: the ray is carried to the walls first */
 const PROBE = /* glsl */ `
@@ -49,15 +119,7 @@ float n3(vec3 p) {
 float fbm(vec3 p) { float a = 0., k = .5; for (int i = 0; i < 4; i++) { a += k * n3(p); p = p * 2.03 + 7.1; k *= .5; } return a; }
 `;
 
-const SOLID = /* glsl */ `
-uniform sampler2D colour, rough, day, fire;
-uniform float metal;
-varying vec3 vP, vL;
-centroid varying vec3 vN;
-varying float vG;
-varying vec2 vUv2;
-${PROBE}
-${NOISE}
+const TOOTH = /* glsl */ `
 /* finer than the map can hold: the pores of a board, threads, the tooth of clay and paper. Gone before it would shimmer. */
 float shown(vec3 w) { return smoothstep(.95, .35, length(fwidth(w))); }
 float tooth(vec3 p) {
@@ -79,30 +141,157 @@ float tooth(vec3 p) {
   float a = (n3(u) - .5) * shown(u) + (n3(v) - .5) * shown(v) + (n3(w) - .5) * shown(w) * .8;
   return a * (g == 5 ? .34 : g == 6 ? .09 : g == 8 ? .07 : .40);
 }
+`;
+
+/* the grain catches the light: a slope read from what changes across the surface */
+const SLOPE = /* glsl */ `
+vec3 sloped(vec3 n, vec3 p, float h) {
+  vec3 px = dFdx(p), py = dFdy(p), r1 = cross(py, n), r2 = cross(n, px);
+  float det = dot(px, r1);
+  return normalize(abs(det) * n - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2) * .7);
+}
+`;
+
+const SOLID = /* glsl */ `
+uniform sampler2D colour, rough, day, fire;
+uniform float metal;
+varying vec3 vP, vL;
+centroid varying vec3 vN;
+varying float vG;
+varying vec2 vUv2;
+${PROBE}
+${NOISE}
+${TOOTH}
+${SLOPE}
+${SHADE}
 void main() {
   vec3 base = texture2D(colour, vUv2).rgb;
+  vec3 v = normalize(cameraPosition - vP), n = normalize(gl_FrontFacing ? vN : -vN);
+  vec3 s = shade(vP, n);
   vec3 d = texture2D(day, vUv2).rgb, f = texture2D(fire, vUv2).rgb;
-  f *= f * ${RANGE.fire.toFixed(1)} * flicker;
+  f *= f * ${RANGE.fire.toFixed(1)} * flicker * s.x * s.z;
   /* the eye soon takes some of the red out of firelight */
   f = mix(vec3(dot(f, vec3(.45, .45, .1))), f, .74);
-  vec3 light = d * d * ${RANGE.day.toFixed(1)} + f;
+  vec3 light = d * d * ${RANGE.day.toFixed(1)} * s.x * s.y + f;
   float r = texture2D(rough, vUv2).r;
-  vec3 v = normalize(cameraPosition - vP), n = normalize(gl_FrontFacing ? vN : -vN);
   float fine = tooth(vL);
-  /* the grain catches the light: a slope read from the colour itself */
-  float h = dot(base, vec3(.33)) * (metal > .5 ? .0004 : .0012) + fine * .00030;
+  n = sloped(n, vP, dot(base, vec3(.33)) * (metal > .5 ? .0004 : .0012) + fine * .00030);
   base *= max(.25, 1. + fine);
   r = clamp(r - fine * .35, .05, 1.);
-  vec3 px = dFdx(vP), py = dFdy(vP), r1 = cross(py, n), r2 = cross(n, px);
-  float det = dot(px, r1);
-  vec3 slope = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
-  n = normalize(abs(det) * n - slope * .7);
   float nv = clamp(dot(n, v), 0., 1.);
   vec3 f0 = mix(vec3(.04), base, metal);
   vec3 F = f0 + (max(vec3(1. - r), f0) - f0) * pow(1. - nv, 5.);
   float seen = clamp(dot(light, vec3(.33)) * (metal > .5 ? 2.6 : 1.5) + (metal > .5 ? .38 : .0), 0., 1.);
   vec3 spec = around(vP, reflect(-v, n), 1.2 + r * 6.4) * F * seen;
   gl_FragColor = vec4(base * light * (1. - metal) + spec + base * light * metal * .18, 1.);
+}`;
+
+/* what the hand moves, and the hand: its colour, relief and hollows from maps, its light from the air where it is */
+const LIVE = /* glsl */ `
+uniform sampler2D colour, rough, relief;
+uniform float metal, skin, lit;
+varying vec3 vP, vL;
+centroid varying vec3 vN;
+varying float vG;
+varying vec2 vUv2;
+${PROBE}
+${NOISE}
+${TOOTH}
+${SLOPE}
+${SHADE}
+${AIR}
+void main() {
+  vec3 base = texture2D(colour, vUv2).rgb, ra = texture2D(rough, vUv2).rgb, t = texture2D(relief, vUv2).rgb * 2. - 1.;
+  vec3 v = normalize(cameraPosition - vP), g = normalize(gl_FrontFacing ? vN : -vN);
+  vec3 px = dFdx(vP), py = dFdy(vP);
+  vec2 ux = dFdx(vUv2), uy = dFdy(vUv2);
+  vec3 q1 = cross(py, g), q0 = cross(g, px), T1 = q1 * ux.x + q0 * uy.x, B1 = q1 * ux.y + q0 * uy.y;
+  float big = max(dot(T1, T1), dot(B1, B1));
+  vec3 n = big > 0. ? normalize((T1 * t.x + B1 * t.y) * inversesqrt(big) * (gl_FrontFacing ? 1. : -1.) + g * t.z) : g;
+  float fine = tooth(vL);
+  n = sloped(n, vP, fine * .00028);
+  base *= max(.25, 1. + fine);
+  float r = clamp(ra.r - fine * .3, .05, 1.);
+  vec3 s = shade(vP + g * .002, g);
+  /* skin lets light in: it turns the corner, reddened */
+  vec4 a = airAt(vP + g * .01, normalize(mix(n, g, skin * .35)));
+  vec3 day = a.rgb * s.y, fire = vec3(1.9, .86, .30) * a.a * s.z * flicker;
+  fire = mix(vec3(dot(fire, vec3(.45, .45, .1))), fire, .74);
+  vec3 light = (day + fire) * s.x * mix(ra.g, 1., .12) * lit;
+  if (skin > .5) {
+    vec4 back = airAt(vP - g * .01, -g);
+    light = mix(light, light * vec3(1.10, .97, .92), .6) + (back.rgb * s.y + vec3(1.9, .7, .2) * back.a * s.z) * vec3(.10, .025, .012) * ra.g;
+  }
+  float nv = clamp(dot(n, v), 0., 1.);
+  vec3 f0 = mix(vec3(skin > .5 ? .028 : .04), base, metal);
+  vec3 F = f0 + (max(vec3(1. - r), f0) - f0) * pow(1. - nv, 5.);
+  float seen = clamp(dot(light, vec3(.33)) * (metal > .5 ? 2.4 : 1.5) + (metal > .5 ? .30 : .0), 0., 1.) * ra.g;
+  vec3 spec = around(vP, reflect(-v, n), 1.2 + r * 6.4) * F * seen;
+  gl_FragColor = vec4(base * light * (1. - metal) + spec + base * light * metal * .18, 1.);
+}`;
+
+/* Filings and what the fire makes of them: a small hill, grain by grain. `burnt` 0 to 1, `heat` in degrees. */
+export const HEAP_COLOUR = /* glsl */ `
+vec3 heapBase(float at, float burnt, out float shine) {
+  /* bright copper dulls to brown-red first (copper(I) oxide), then to black */
+  float b = clamp(burnt * 1.55 - .55 * at, 0., 1.);
+  shine = 1. - smoothstep(.0, .22, b);
+  vec3 c = mix(vec3(.72, .27, .13), vec3(.20, .055, .035), smoothstep(.02, .30, b));
+  return mix(c, vec3(.018, .016, .017), smoothstep(.34, .82, b));
+}
+vec3 glow(float heat) {
+  float h = clamp((heat - 480.) / 420., 0., 1.);
+  return vec3(1., .10 + .42 * h, .008 + .11 * h * h) * h * h * 5.2;
+}
+`;
+const HEAP_V = /* glsl */ `
+uniform float radius, height, rim, seed;
+varying vec3 vP, vL, vN;
+varying float vH;
+${NOISE}
+float hill(vec2 p) {
+  float q = length(p) / max(radius, 1e-4), lump = n3(vec3(p * 260. + seed, seed)) * .6 + n3(vec3(p * 620., seed + 3.)) * .4;
+  float edge = 1. + .16 * (n3(vec3(normalize(p + 1e-5) * 2.2, seed)) - .5);
+  q /= edge;
+  return height * (1. - pow(min(q, 1.), 1.7)) + (lump - .5) * min(.0032, height * .5) * smoothstep(1., .75, q) + rim * smoothstep(.55, 1.05, q) * q * q;
+}
+void main() {
+  vec2 p = position.xz * radius * 1.12;
+  float q = length(p) / max(radius, 1e-4), e = radius * .03 + 1e-5;
+  float h = hill(p), hx = hill(p + vec2(e, 0.)), hz = hill(p + vec2(0., e));
+  vL = vec3(p.x, h, p.y);
+  vH = q;
+  vec4 w = modelMatrix * vec4(p.x, h - smoothstep(1., 1.12, q) * .002, p.y, 1.);
+  vP = w.xyz;
+  vN = mat3(modelMatrix) * normalize(vec3(h - hx, e, h - hz));
+  gl_Position = projectionMatrix * viewMatrix * w;
+}`;
+const HEAP_F = /* glsl */ `
+uniform float burnt, heat, time;
+varying vec3 vP, vL, vN;
+varying float vH;
+${PROBE}
+${NOISE}
+${SLOPE}
+${SHADE}
+${AIR}
+${HEAP_COLOUR}
+void main() {
+  vec3 v = normalize(cameraPosition - vP), g = normalize(vN);
+  float a = n3(vL * 1700.), b = n3(vL * 3400. + 7.), patchy = n3(vL * 330. + 2.) * .7 + a * .3;
+  if (vH > 1.02 + (a - .5) * .25) discard;
+  float shine; vec3 base = heapBase(patchy, burnt, shine);
+  base *= .55 + .8 * a * (.6 + .4 * b);
+  vec3 n = sloped(g, vP, (a * .7 + b * .3) * .0011);
+  vec3 s = shade(vP + g * .002, g);
+  vec4 q = airAt(vP + g * .01, n);
+  vec3 light = (q.rgb * s.y + vec3(1.7, .86, .36) * q.a * s.z * flicker) * s.x * (.5 + .5 * a);
+  float nv = clamp(dot(n, v), 0., 1.);
+  vec3 F = mix(vec3(.03), base * 1.2, shine) + .12 * pow(1. - nv, 5.);
+  vec3 c = base * light * (1. - shine * .55) + around(vP, reflect(-v, n), mix(5.2, 2.6, shine * b)) * F * clamp(dot(light, vec3(.7)), 0., 1.);
+  /* it glows from within, darker where the crust is */
+  c += glow(heat * (.93 + .12 * a) + 26. * (n3(vec3(vL.xz * 90., time * .5)) - .5)) * mix(1., .35 + .65 * a, .7);
+  gl_FragColor = vec4(c, 1.);
 }`;
 
 const GLASS = /* glsl */ `
@@ -171,22 +360,38 @@ void main() {
   gl_FragColor = vec4(c, 1.);
 }`;
 
-export function finishes(b: Bench, room: T.Texture) {
+export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.Texture) {
   const time = { value: 0 }, flicker = { value: 1 }, pixel = { value: new T.Vector2(1, 1) };
-  const probe = { value: b.probe };
+  const probe = { value: b.probe }, coal = { value: coals };
+  const balls = { value: Array.from({ length: SHADES }, () => new T.Vector4(0, 0, 0, 0)) };
+  const [A, B] = b.air as [Air, Air];
+  const air = {
+    airA: { value: A.map }, airB: { value: B.map }, airLoA: { value: A.lo }, airLoB: { value: B.lo }, airNA: { value: A.n }, airNB: { value: B.n },
+    airStep: { value: new T.Vector2(A.step, B.step) },
+  };
+  const nobody = { value: new T.Vector2(-1, -1) };
   const box = (p: Part) => ({ lo: { value: p.geometry.userData.lo as T.Vector3 }, span: { value: p.geometry.userData.span as T.Vector3 } });
   function material(p: Part): T.Material {
-    if (p.kind === 'solid' || p.kind === 'metal') return new T.ShaderMaterial({
-      vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide,
-      uniforms: { ...box(p), probe, flicker, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: b.colour }, rough: { value: b.rough }, day: { value: b.day }, fire: { value: b.fire } },
-    });
+    if (p.kind === 'solid' || p.kind === 'metal') {
+      const m = p.set === 'b' ? b.b : b.a;
+      return new T.ShaderMaterial({
+        vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide,
+        uniforms: { ...box(p), probe, flicker, balls, coals: coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
+      });
+    }
     if (p.kind === 'fire') return new T.ShaderMaterial({
-      vertexShader: VERT, fragmentShader: COAL, side: T.DoubleSide, uniforms: { ...box(p), time, crust: { value: p.mat === 'melt' ? 1 : 0 } },
+      vertexShader: VERT, fragmentShader: COAL, side: T.DoubleSide, uniforms: { ...box(p), time, crust: { value: 0 } },
+    });
+    if (p.kind === 'write') return new T.ShaderMaterial({
+      vertexShader: VERT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      uniforms: { ...box(p), ...air, flicker, balls, coals: coal, mine: nobody, ink: { value: sheet } },
+      fragmentShader: /* glsl */ `uniform sampler2D ink; varying vec3 vP; centroid varying vec3 vN; varying vec2 vUv2;
+        ${SHADE} ${AIR}
+        void main() { vec4 c = texture2D(ink, vUv2); if (c.a < .01) discard; vec4 a = airAt(vP + vec3(0., .02, 0.), vec3(0., 1., 0.)); gl_FragColor = vec4(vec3(.05, .026, .012) * a.rgb, c.a); }`,
     });
     if (p.kind === 'yard') return new T.ShaderMaterial({
       vertexShader: VERT, side: T.DoubleSide, uniforms: { ...box(p), map: { value: b.yard } },
-      fragmentShader: /* glsl */ `uniform sampler2D map; varying vec3 vP;
-centroid varying vec3 vN; varying vec2 vUv2;
+      fragmentShader: /* glsl */ `uniform sampler2D map; varying vec3 vP; centroid varying vec3 vN; varying vec2 vUv2;
         void main() { gl_FragColor = vec4(texture2D(map, vec2(vUv2.x, 1. - vUv2.y)).rgb * 1.75, 1.); }`,
     });
     if (p.kind === 'sheet') return new T.ShaderMaterial({
@@ -199,5 +404,29 @@ centroid varying vec3 vN; varying vec2 vUv2;
       uniforms: { ...box(p), probe, flicker, room: { value: room }, pixel, tint: { value: new T.Color(parseInt(p.tint ?? 'ffffff', 16)) }, depth: { value: full ? 1.15 : .8 }, own: { value: full ? 1 : 0 } },
     });
   }
-  return { material, time, flicker, pixel };
+  const mirror = { probe, flicker, balls, coals: coal, ...air };
+  /** `mine`: the balls that tell this very thing, which must not shade it */
+  function live(p: Part, mine: T.Vector2, more: Record<string, T.IUniform> = {}, defines: Record<string, string> = {}): T.ShaderMaterial {
+    return new T.ShaderMaterial({
+      vertexShader: VERT, fragmentShader: LIVE, side: T.DoubleSide, defines,
+      uniforms: { ...box(p), ...mirror, mine: { value: mine }, metal: { value: p.kind === 'metal' ? 1 : 0 }, skin: { value: defines.SKIN ? 1 : 0 }, lit: { value: 1 },
+        colour: { value: b.own.colour }, rough: { value: b.own.rough }, relief: { value: b.own.normal }, ...more },
+    });
+  }
+  const disc = (() => {                      // rings of a flat round, for the hills
+    const R = 26, S = 72, at: number[] = [0, 0, 0], ix: number[] = [];
+    for (let i = 1; i <= R; i++) for (let j = 0; j < S; j++) { const a = j / S * Math.PI * 2, r = (i / R) ** .85; at.push(Math.cos(a) * r, 0, Math.sin(a) * r); }
+    for (let j = 0; j < S; j++) { ix.push(0, 1 + (j + 1) % S, 1 + j); for (let i = 0; i < R - 1; i++) { const a = 1 + i * S + j, c = 1 + i * S + (j + 1) % S; ix.push(a, c, c + S, a, c + S, a + S); } }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(at, 3)); g.setIndex(ix);
+    return g;
+  })();
+  /** a hill of filings; set radius, height, burnt and heat as it changes */
+  function heap(seed: number, mine: T.Vector2) {
+    const u = { ...mirror, time, mine: { value: mine }, seed: { value: seed }, radius: { value: .02 }, height: { value: .005 }, rim: { value: 0 }, burnt: { value: 0 }, heat: { value: 16 } };
+    const m = new T.Mesh(disc, new T.ShaderMaterial({ vertexShader: HEAP_V, fragmentShader: HEAP_F, uniforms: u }));
+    m.frustumCulled = false;
+    return { mesh: m, u };
+  }
+  return { material, live, heap, time, flicker, pixel, balls };
 }

@@ -46,7 +46,7 @@ export function air(scene: T.Scene, time: { value: number }, flicker: { value: n
       gl_FragColor = vec4(c * body * lick * 2.1 * life * flicker, 0.);
     }`, T.AdditiveBlending);
   /* a thread of haze off the dish */
-  cards(3, (i) => [dish.x + (i - 1) * .006, dish.y + .008, dish.z, .11, .34 + i * .05], /* glsl */ `
+  cards(3, (i) => [dish.x + (i - 1) * .02, dish.y + .008, dish.z, .11, .34 + i * .05], /* glsl */ `
     void main() {
       float t = time * .17 + seed * 9.;
       float x = (u.x - .5) * 2. + .55 * u.y * (fbm(vec3(u.y * 1.9 - t * 2., seed * 5., t)) - .47) * 3.;

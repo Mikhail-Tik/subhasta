@@ -25,9 +25,9 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       }
       gl_FragColor = vec4(c / 4.72, 1.);
     }`, { map: { value: null }, dir: { value: new T.Vector2() }, cut: { value: 0 } });
-  const heat = { value: new T.Vector4(0, 0, 0, 0) }, time = { value: 0 }, focus = { value: 1.1 };
+  const heat = { value: new T.Vector4(0, 0, 0, 0) }, time = { value: 0 }, focus = { value: 1.1 }, soft = { value: 1 };
   const develop = pass(/* glsl */ `
-    uniform sampler2D map, depth, b0, b1, b2; uniform vec2 pixel; uniform vec4 heat; uniform float time, focus, near, far;
+    uniform sampler2D map, depth, b0, b1, b2; uniform vec2 pixel; uniform vec4 heat; uniform float time, focus, near, far, soft;
     varying vec2 vUv;
     #include <tonemapping_pars_fragment>
     float dist(vec2 uv) { float z = texture2D(depth, uv).r; return near * far / (far - z * (far - near)); }
@@ -36,10 +36,10 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       /* the air shakes over the coals */
       vec2 q = (uv - heat.xy) / heat.zw;
       float over = exp(-q.x * q.x * 1.6) * smoothstep(-.15, .25, q.y) * smoothstep(1.5, .3, q.y);
-      uv += over * vec2(sin(uv.y * 210. - time * 9. + sin(uv.x * 90.) * 2.), cos(uv.y * 160. - time * 11.)) * .00075;
+      uv += over * vec2(sin(uv.y * 74. - time * 7. + sin(uv.x * 61. + time * 1.7) * 2.6) * sin(uv.y * 23. - time * 2.1), cos(uv.y * 57. - time * 8. + uv.x * 40.)) * .00042;
       float z = dist(uv), r = 0.;
       r = z > focus ? (1. - focus / z) * 2.3 * smoothstep(1.6, 4., z) : (focus / z - 1.) * 1.5 * smoothstep(.62, .3, z);
-      r *= 1. / (pixel.y * 1080.);
+      r *= soft / (pixel.y * 1080.);
       float grain = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))));
       vec3 c = texture2D(map, uv).rgb; float w = 1.;
       if (r > .3) for (int i = 0; i < 12; i++) {
@@ -62,11 +62,11 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       #include <colorspace_fragment>
       gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy + mod(time, 7.), vec2(12.99, 78.23))) * 43758.5) - .5) * .018;
     }`, { map: { value: whole.texture }, depth: { value: room.depthTexture }, b0: { value: small[0]!.texture }, b1: { value: small[2]!.texture }, b2: { value: small[4]!.texture },
-    pixel: { value: new T.Vector2() }, heat, time, focus, near: { value: camera.near }, far: { value: camera.far } });
+    pixel: { value: new T.Vector2() }, heat, time, focus, soft, near: { value: camera.near }, far: { value: camera.far } });
   develop.toneMapped = false;
   function run(m: T.ShaderMaterial, to: T.WebGLRenderTarget | null): void { quad.material = m; renderer.setRenderTarget(to); renderer.render(screen, flat); }
   return {
-    room: room.texture, heat, time, focus,
+    room: room.texture, heat, time, focus, soft,
     resize(w: number, h: number) {
       room.setSize(w, h); whole.setSize(w, h);
       small.forEach((t, i) => { const k = 4 << (i >> 1); t.setSize(Math.max(2, Math.round(w / k)), Math.max(2, Math.round(h / k))); });

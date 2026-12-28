@@ -4,6 +4,7 @@
   python bench.py <work dir> save                      bench.blend for bake.py
 
 What the sources give and what is ours is told on the page itself (chrono/src/lomonosov/card.ts LINES)."""
+import json
 import math
 import os
 import random
@@ -52,6 +53,11 @@ wax = earthy('wax', 0xb79f6c, 0xcab585, 0xdac99f, 16, .55, .0006)
 linen = earthy('linen', 0xb5ab98, 0xcdc4b2, 0xdcd5c6, 60, .96, .0006)
 stone = earthy('stone', 0x6c6964, 0x8a8780, 0xa09d95, 9, .8, .0012)
 leather = earthy('leather', 0x2c170d, 0x4a2817, 0x633a22, 26, .55, .0009, 0x1b0e08)
+calf = earthy('calf', 0x2e1a10, 0x4d2f1c, 0x6d4628, 34, .5, .0005, 0x160c07)
+calf2 = earthy('calf2', 0x1d1513, 0x33231c, 0x4a342a, 30, .5, .0005, 0x0d0908)
+vellum = earthy('vellum', 0xa89468, 0xc4b185, 0xd6c79d, 20, .6, .0005, 0x7d6840)
+leafedge = earthy('leafedge', 0x9c8a66, 0xc0ae88, 0xd6c8a5, 90, .95, .0004, 0x6f5d3c)
+cloth_b = earthy('cloth_b', 0x24262c, 0x343841, 0x454a55, 120, .97, .0004, 0x1a1a1e)
 ink = earthy('ink', 0x07070a, 0x0b0b10, 0x111118, 9, .12, 0)
 cork = earthy('cork', 0x7a5432, 0x9c7046, 0xb98c5c, 70, .92, .001)
 clear = glass('clear', 0xe9f1ea)
@@ -66,6 +72,21 @@ enamel = earthy('enamel', 0xc4c7bd, 0xd9dbd2, 0xe6e7e0, 30, .16, .0002)
 embers = glow('embers', 0xffc04a, 0xff7a10, 5, 34)
 melt = glow('melt', 0xffc452, 0xff7d14, 5, 90)
 leafL, leafR, noteP = (picture(n, image(n + '.png')) for n in ('leaf-l', 'leaf-r', 'note'))
+
+
+ITEMS = {}
+
+
+def item(name, origin, *objs, **more):
+    """a thing the viewer moves: baked and lit apart from the room, told from `origin`"""
+    ITEMS[name] = {'origin': [round(c, 5) for c in origin], **more}
+    for o in objs:
+        o['item'] = name
+    return objs[0] if objs else None
+
+
+def cr0(s):
+    return rounded([(0, 0), (s * .52, 0), (s * .62, s * .5), (s * .92, s * 1.7), (s * .97, s * 1.74), (s * .84, s * 1.72), (s * .5, s * .3), (0, s * .2)], 3)
 
 
 def scatter(name, n, where, size, mat, kind='still', shape=4):
@@ -154,7 +175,7 @@ for row in range(6):                        # courses of brick on the two faces 
         oy = hy - 1.93 + (.13 if row % 2 else 0) + i * .27
         if oy < hy + 1.9:
             box('b', (.13, .255, .12), (hx - 1.62 + R.gauss(0, .003), oy + .1, z), brick, (0, 0, R.gauss(0, .5)), .008, seg=1)
-box('hearth', (3.2, 3.9, .8), (hx, hy, .4), sooty, bevel=.02)
+box('hearth', (3.33, 3.99, .8), (hx, hy, .4), brick, bevel=.012, cuts=8, wear=.004)
 box('slab', (3.36, 4.06, .06), (hx, hy, .85), sooty, bevel=.02, cuts=4, wear=.008)
 for sx in (-1, 1):
     for sy in (-1, 1):
@@ -211,6 +232,94 @@ place(tube('rope', [(1.4, 5.2, 0), (1.5, 5.3, .02), (1.65, 5.15, 0), (1.5, 5.05,
 box('coalbox', (.7, 1.3, .55), (.25, 4.9, .28), plank, (0, 0, 6), .01, .006, 4)
 place(heap('coal', .42, .22, char, (0, 0, 0), 'still', 8, .09), (.25, 4.9, .5), scale=(.7, 1.35, 1))
 
+# the end of the hall behind the viewer: the way out, water, wood for the furnaces, a big mortar, the coat he came in
+box('doorframe', (1.2, .12, 2.25), (1.2, -2.30, 1.12), oak, bevel=.02)
+for i in range(4):
+    box('door', (.233, .06, 2.06), (.85 + i * .235, -2.235 + R.gauss(0, .002), 1.04), plankZ, bevel=.006, cuts=3, wear=.003)
+for z in (.42, 1.62):
+    box('strap', (.86, .012, .055), (1.18, -2.198, z), iron, bevel=.004)
+    for i in range(5):
+        lathe('nail', rounded([(0, 0), (.011, 0), (.008, .006), (0, .008)]), iron, (.85 + i * .165, -2.193, z), (-90, 0, 0), 14)
+tube('latch', [(1.58, -2.19, 1.06), (1.58, -2.15, 1.07), (1.58, -2.15, 1.15), (1.58, -2.19, 1.16)], .008, iron)
+BXR = Vector((2.35, -1.95, 0))
+staves = 18
+for i in range(staves):
+    a = math.tau * i / staves
+    v = []
+    for z, rr in ((0, .235), (.2, .275), (.4, .288), (.6, .278), (.78, .245)):
+        for k, d in ((-.49, 0), (.49, 0), (.49, -.022), (-.49, -.022)):
+            q = a + k * math.tau / staves
+            v.append((math.cos(q) * (rr + d), math.sin(q) * (rr + d), z))
+    f = [(j * 4 + k, j * 4 + (k + 1) % 4, j * 4 + 4 + (k + 1) % 4, j * 4 + 4 + k) for j in range(4) for k in range(4)] + [(3, 2, 1, 0), (16, 17, 18, 19)]
+    place(mesh('stave', v, f, plankZ), BXR)
+for z, rr in ((.10, .259), (.24, .284), (.56, .287), (.70, .265)):
+    lathe('hoop', [(rr, -.018), (rr + .004, -.018), (rr + .004, .018), (rr, .018), (rr, -.018)], iron, BXR + Vector((0, 0, z)), seg=48)
+lathe('waterface', [(0, 0), (.236, 0)], ink, BXR + Vector((0, 0, .66)), seg=40)
+for row in range(6):                         # split birch against the wall
+    for i in range(11 - row):
+        rr = .045 + R.random() * .022
+        half = R.random() < .55
+        n = 9
+        pts = [(math.cos(k / (n - 1) * (math.pi if half else math.tau)) * rr, math.sin(k / (n - 1) * (math.pi if half else math.tau)) * rr) for k in range(n if half else n - 1)]
+        m, L = len(pts), .46 + R.random() * .06
+        v = [(x, -L / 2, z) for x, z in pts] + [(x, L / 2, z) for x, z in pts]
+        f = [(k, (k + 1) % m, m + (k + 1) % m, m + k) for k in range(m)] + [tuple(range(m))[::-1], tuple(range(m, 2 * m))]
+        o = mesh('log', v, f, plank, smooth=False)
+        rough(o, .006, .1, R.random() * 30)
+        place(o, (3.35 + i * .118 + row * .055 + R.gauss(0, .006), -2.0 + R.gauss(0, .02), .055 + row * .083), (0, R.random() * 360, R.gauss(0, 2)))
+box('stump', (.42, .42, .5), (.18, -1.75, .25), oak, (0, 0, 12), .05, .012, 5)
+lathe('bigmortar', rounded([(0, 0), (.10, 0), (.105, .02), (.085, .05), (.10, .09), (.135, .25), (.15, .27), (.142, .28), (.12, .25), (.085, .10), (0, .08)]), iron, (.18, -1.75, .5), seg=56, wear=.001, kind='metal')
+tube('bigpestle', [(.17, -1.75, .60), (.12, -1.80, .82), (.05, -1.87, 1.10)], .024, iron, 'metal', 18, taper=lambda t: 1.5 - 1.6 * t if t < .3 else 1. + .25 * (t > .92))
+tube('broom', [(-.52, -1.98, .30), (-.55, -2.06, .9), (-.575, -2.12, 1.52)], .013, plankZ, steps=6)
+for i in range(130):
+    a, q = R.random() * math.tau, R.random() ** .5
+    top = Vector((-.52 + math.cos(a) * .018 * q, -1.98 + math.sin(a) * .018 * q, .36))
+    tube('twig', [top, top + Vector((math.cos(a) * .05 * q, math.sin(a) * .04 * q, -.17)), top + Vector((math.cos(a) * .10 * q + R.gauss(0, .01), math.sin(a) * .07 * q, -.345))], .0016, cork, 'still', 3, 2)
+box('pegboard', (.9, .025, .09), (-.10, -2.288, 1.74), oakX, bevel=.006)
+for x in (-.42, -.1, .22):
+    tube('peg', [(x, -2.28, 1.74), (x, -2.22, 1.75), (x, -2.185, 1.785)], .010, oak)
+
+
+def hung(x, y, z, w, h, m, seed, deep=.07):
+    """a heavy coat by its loop: folds that gather at the peg and open downwards"""
+    n, k = 90, 60
+    v, f = [], []
+    for j in range(k + 1):
+        t = j / k
+        for i in range(n + 1):
+            u = i / n * 2 - 1
+            half = w * (.10 + .90 * min(1, t * 2.6) ** .55) * (.86 + .14 * t)
+            fold = math.sin(u * 13 + seed + 1.3 * math.sin(t * 2 + seed)) * .5 + math.sin(u * 27 + seed * 2) * .22
+            v.append((x + u * half * .5, y + .012 + deep * (1 - u * u) * (.35 + .65 * min(1, t * 3)) + .030 * fold * min(1, t * 2.2 + .1),
+                      z - t * h - .10 * w * abs(u) ** 1.6 * (1 - t) - .012 * math.sin(u * 9 + seed)))
+    for j in range(k):
+        for i in range(n):
+            a = j * (n + 1) + i
+            f.append((a, a + n + 1, a + n + 2, a + 1))
+    o = mesh('coat', v, f, m)
+    modifier(o, 'SOLIDIFY', thickness=.004)
+    return solid(o)
+
+
+hung(-.42, -2.27, 1.80, .52, 1.12, cloth_b, 1.)
+hung(.22, -2.27, 1.80, .34, .72, linen, 4., .04)
+# a bench with crucibles under the far windows; the aisle by the hearth is left clear for walking
+box('longbench', (.44, 1.5, .05), (-.36, 3.05, .74), plank, bevel=.01, wear=.003, cuts=6)
+for y in (2.4, 3.7):
+    for x in (-.52, -.2):
+        box('leg', (.06, .06, .72), (x, y, .36), plankZ, bevel=.006)
+for i in range(11):
+    k = .035 + R.random() * .03
+    lathe('crucible', cr0(k), R.choice((clay, sooty, sooty)), (-.36 + R.gauss(0, .09), 2.42 + i * .125 + R.gauss(0, .01), .765), (0, 0, R.random() * 90), 26, .0012)
+for i, (tx, ty, tr) in enumerate(((-.30, 2.95, .07), (-.43, 3.62, .09))):
+    lathe('jug', rounded([(0, 0), (tr * .7, 0), (tr, tr * .8), (tr * .95, tr * 1.6), (tr * .5, tr * 2.2), (tr * .62, tr * 2.6), (tr * .55, tr * 2.6), (0, tr * 2.2)]), clay, (tx, ty, .765), seg=40, wear=.002)
+# the bellows by the furnace, its nose to the fire
+for s in (-1, 1):
+    v = [(math.sin(t / 12 * math.pi) ** .7 * .15 * k, -.28 + t / 12 * .56, s * .055 * (1 - t / 12 * .75)) for t in range(13) for k in (-1, 1)]
+    o = mesh('bellow', v, [(2 * t, 2 * t + 1, 2 * t + 3, 2 * t + 2) for t in range(12)], oak)
+    modifier(o, 'SOLIDIFY', thickness=.016)
+    place(solid(o), (2.52, 3.55, .98), (0, 8, 20))
+
 # ———————————————————————————————————————————————— the table: ten chetverts by five, boards not quite flush
 x = -.56
 for i, w in enumerate((.17, .205, .16, .19, .165)):
@@ -237,8 +346,6 @@ for sy in (-1, 1):
     for z in (.06, BH + .004):
         box('rail', (BW, .015, .016), bt(0, sy * BD / 2, z), oakX, bevel=.0025)
 box('lid', (BW + .034, BD + .034, .012), bt(0, 0, BH + .02), oakX, bevel=.004, wear=.0005, cuts=2)
-# the front pane is taken out for the work and leans on the window wall
-box('sash', (.012, BW - .04, .30), (-.575, 1.30, TOP + .15), walnut, (0, -9, 0), .002)
 for nm, a, b, y in (('back', BW, BH - .06, BD / 2),):
     place(mesh('lights-' + nm, [(-a / 2, 0, 0), (a / 2, 0, 0), (a / 2, 0, b), (-a / 2, 0, b)], [(0, 1, 2, 3)], clear, 'sheet'), bt(0, y, .066))
 for sx in (-1, 1):
@@ -250,35 +357,62 @@ TILT = 5.2                                  # degrees: the right-hand pan, the c
 ARM = .178
 
 
-def beam_part(o):
-    o['swing'] = 1
-    return o
+def bar(name, sect, mat):
+    """a stiff bar along x: at each place (x, half height, half depth), its knife edges in one line"""
+    v, f = [], []
+    for x, h, d in sect:
+        v += [(x, -d, -h * .55), (x, d, -h * .55), (x, d * .72, h), (x, -d * .72, h)]
+    for k in range(len(sect) - 1):
+        a = k * 4
+        for i in range(4):
+            f.append((a + i, a + (i + 1) % 4, a + 4 + (i + 1) % 4, a + 4 + i))
+    f += [(3, 2, 1, 0), tuple(len(v) - 4 + i for i in range(4))]
+    o = mesh(name, v, f, mat, 'metal', smooth=False)
+    modifier(o, 'BEVEL', width=.0006, segments=2, limit_method='ANGLE', angle_limit=.6)
+    solid(o)
+    o.data.shade_smooth()
+    modifier(o, 'WEIGHTED_NORMAL', keep_sharp=False)
+    return solid(o)
 
 
-hang = lambda s: PIV + Matrix.Rotation(math.radians(TILT), 3, 'Y') @ Vector((s * ARM, 0, 0))
-beam_part(tube('beam', [tuple(PIV + Matrix.Rotation(math.radians(TILT), 3, 'Y') @ Vector(p)) for p in
-                        ((-ARM, 0, .000), (-.12, 0, .006), (-.05, 0, .0115), (0, 0, .013), (.05, 0, .0115), (.12, 0, .006), (ARM, 0, 0))],
-               .0052, gilt, 'metal', 12, taper=lambda t: .42 + 1.1 * (1 - abs(2 * t - 1)) ** .8, flat=.55))
-for s in (-1, 1):
-    h = hang(s)
-    beam_part(tube('swan', [h + Vector((-s * .006, 0, -.002)), h + Vector((s * .004, 0, .008)), h + Vector((s * .010, 0, .002)), h + Vector((s * .003, 0, -.006))], .0013, steel, 'metal', 8))
-q = Matrix.Rotation(math.radians(TILT), 3, 'Y')
-beam_part(tube('pointer', [PIV + q @ Vector((0, 0, .012)), PIV + q @ Vector((0, 0, .04)), PIV + q @ Vector((0, 0, .074))], .0016, steel, 'metal', 8, taper=lambda t: 1.3 - t))
+xs = [i / 24 * 2 - 1 for i in range(25)]
+parts = [bar('beam', [(x * ARM, .0030 + .0062 * (1 - abs(x)) ** 1.1, .0014 + .0012 * (1 - abs(x))) for x in xs], steel)]
+for s in (-1, 1):                            # the eyes at the ends
+    parts.append(lathe('beam', [(.0026 + .0011 * math.cos(a), .0011 * math.sin(a)) for a in [i * math.tau / 10 for i in range(11)]], steel, (s * (ARM + .0022), 0, 0), (90, 0, 0), 24, kind='metal'))
+parts.append(lathe('beam', rounded([(0, -.0042), (.0062, -.0042), (.0066, -.003), (.0066, .003), (.0062, .0042), (0, .0042)]), brass, (0, 0, .0012), (90, 0, 0), 28, kind='metal'))
+parts.append(tube('beam', [(0, 0, .009), (0, 0, .040), (0, 0, .074)], .0013, steel, 'metal', 8, taper=lambda t: 1.35 - t))
+item('beam', PIV, *parts)
+for o in parts:
+    o.data.transform(o.matrix_world)
+    o.matrix_world = Matrix.Translation(PIV)
 for s in (-1, 1):                           # the shears that hold the knife
     tube('shear', [PIV + Vector((s * .011, 0, -.004)), PIV + Vector((s * .012, 0, .03)), PIV + Vector((s * .010, 0, .062)), PIV + Vector((0, 0, .078))], .0017, brass, 'metal', 8)
+lathe('forkring', [(.0115 + .0016 * math.cos(a), .0016 * math.sin(a)) for a in [i * math.tau / 10 for i in range(11)]], brass, PIV + Vector((0, 0, -.004)), (0, 0, 0), 28, kind='metal')
+# one pan with its hook and three cords, told from the hook: it hangs plumb wherever the beam's end goes
 PANZ = .215
-pans = {}
-for s in (-1, 1):
-    h = hang(s) + Vector((s * .003, 0, -.006))
-    c = h + Vector((0, 0, -PANZ))
-    pans[s] = c
-    lathe('pan', [(0, 0), (.02, .0002), (.036, .0022), (.043, .0068), (.0445, .0088), (.0438, .0092), (.0424, .0074), (.0352, .0032), (.02, .0012), (0, .001)], brass, c, (R.gauss(0, 1), R.gauss(0, 1), 0), 64, kind='metal', scale=1.2)
-    ring = h + Vector((0, 0, -.018))
-    tube('ring', [h, h + Vector((0, 0, -.018))], .0006, brass, 'metal', 6)
-    for a in (20, 140, 260):
-        a = math.radians(a + 7 * s)
-        p = c + Vector((math.cos(a) * .0523, math.sin(a) * .0523, .0108))
-        tube('cord', [ring, ring.lerp(p, .5) + Vector((0, 0, -.0006)), p], .00062, linen, 'still', 6)
+H0 = PIV + Vector((-ARM, 0, 0))
+c = H0 + Vector((0, 0, -PANZ))
+pan = [tube('swan', [H0 + Vector((.0006, 0, .0022)), H0 + Vector((-.0042, 0, .0012)), H0 + Vector((-.0036, 0, -.0066)), H0 + Vector((.0004, 0, -.0100)), H0 + Vector((0, 0, -.0150))], .0010, steel, 'metal', 8),
+       lathe('pan', [(0, 0), (.02, .0002), (.036, .0022), (.043, .0068), (.0445, .0088), (.0438, .0092), (.0424, .0074), (.0352, .0032), (.02, .0012), (0, .001)], brass, c, (0, 0, 0), 64, kind='metal', scale=1.2),
+       lathe('ring', [(.0024 + .0006 * math.cos(a), .0006 * math.sin(a)) for a in [i * math.tau / 8 for i in range(9)]], brass, H0 + Vector((0, 0, -.0172)), (90, 0, 0), 18, kind='metal')]
+for a in (20, 140, 260):
+    a = math.radians(a)
+    p = c + Vector((math.cos(a) * .0523, math.sin(a) * .0523, .0108))
+    pan.append(tube('cord', [H0 + Vector((0, 0, -.0195)), (H0 + Vector((0, 0, -.0195))).lerp(p, .5) + Vector((0, 0, -.0006)), p], .00055, linen, 'still', 6))
+item('pan', H0, *pan)
+# the front light runs up in its grooves; a cord over two pulleys and a lead hold it there
+S0 = BH - .025                               # how high its lower rail stands above the case's floor now
+for sx in (-1, 1):
+    box('stile', (.013, .010, .43), bt(sx * (BW / 2 - .016), -BD / 2 - .012, S0 + .215), oak, bevel=.002)
+    box('groove', (.010, .008, BH + .40), bt(sx * (BW / 2 + .004), -BD / 2 - .012, .055 + (BH + .40) / 2), oak, bevel=.0015)
+    x, y, z = bt(sx * (BW / 2 + .004), -BD / 2 - .012, BH + .455)
+    lathe('pulley', rounded([(0, -.004), (.010, -.004), (.0075, 0), (.010, .004), (0, .004)]), brass, (x, y, z), (0, 90, 0), 28, kind='metal')
+    tube('line', [(x - sx * .012, y - .010, z - .028), (x - sx * .002, y - .010, z - .004), (x, y, z + .011), (x, y + .010, z), (x, y + .012, z - .20)], .0010, linen, 'still', 6)
+    lathe('lead', rounded([(0, 0), (.0085, 0), (.0085, .046), (.003, .054), (0, .055)]), lead, (x, y + .012, z - .255), seg=24, kind='metal')
+for z in (S0 + .006, S0 + .424):
+    box('rail', (BW - .032, .010, .013), bt(0, -BD / 2 - .012, z), oakX, bevel=.002)
+place(mesh('lights-front', [(-BW / 2 + .02, 0, 0), (BW / 2 - .02, 0, 0), (BW / 2 - .02, 0, .41), (-BW / 2 + .02, 0, .41)], [(0, 1, 2, 3)], clear, 'sheet'), bt(0, -BD / 2 - .012, S0 + .01))
+lathe('knob', rounded([(0, 0), (.004, 0), (.003, .006), (.007, .011), (.005, .016), (0, .017)]), brass, bt(0, -BD / 2 - .017, S0 + .006), (90, 0, 0), 20, kind='metal')
 # in the right-hand pan: the burnt copper in its dish. In the left: an equal empty dish and the weights that held it before the fire
 
 
@@ -286,22 +420,29 @@ def dish(loc, m=clay, kind='still', s=1., rot=(0, 0, 0)):
     return lathe('dish', rounded([(0, 0), (.017, 0), (.026, .0055), (.0305, .0105), (.0315, .012), (.0300, .0125), (.0275, .0105), (.02, .0055), (.012, .004), (0, .0038)], 3), m, loc, rot, 48, .0007, kind, s)
 
 
-UP = Vector((0, 0, .0016))
-dish(pans[1] + UP, s=1.2)
-heap('calx', .0262, .0125, oxide, pans[1] + UP + Vector((0, 0, .0045)), seed=3, grain=.0028)
-scatter('calxgrain', 160, lambda: tuple(pans[1] + UP + Vector((R.gauss(0, .010), R.gauss(0, .010), .0120))), .0008, oxide)
-dish(pans[-1] + UP + Vector((.010, .012, 0)), s=1.02)
-
-
 def weight(loc, r, m=brass, lean=0):
     return lathe('weight', rounded([(0, 0), (r, 0), (r * 1.02, r * .1), (r, r * 1.25), (r * .82, r * 1.36), (r * .3, r * 1.42), (r * .24, r * 1.66), (r * .42, r * 1.86), (r * .4, r * 2.06), (r * .16, r * 2.18), (0, r * 2.2)]),
           m, loc, (lean, 0, R.random() * 90), 36, kind='metal')
 
 
-Pn = pans[-1] + UP
-weight(Pn + Vector((-.027, -.008, 0)), .0098)
-weight(Pn + Vector((-.010, -.030, 0)), .0076)
-weight(Pn + Vector((.010, -.033, 0)), .0058)
+FAR = Vector((0, 0, 9))                      # movable things are modelled out of the way of the light
+item('dish', FAR, dish(FAR, clay, 'still', 1.2))
+item('tare', FAR + Vector((1, 0, 0)), dish(FAR + Vector((1, 0, 0)), clay, 'still', 1.18))
+# apothecary's weights, true to size in brass (8.4 g in a cubic centimetre, 62.2 mg to the grain): drachms, scruples, grains
+GRAN = {}
+for i, g in enumerate((120, 60, 40, 30, 20, 10)):
+    p = FAR + Vector((2 + i * .5, 0, 0))
+    k = (g * .0622 / 8.4 / 4.75) ** (1 / 3) / 100     # a body r wide and 1.36 r high, with its knob about 4.75 r³
+    GRAN[g] = k
+    item('g%d' % g, p, weight(p, k), gran=g, r=round(k, 5))
+for i, g in enumerate((5, 4, 3, 2, 1)):      # the grains are leaves of brass, one corner turned up for the tweezers
+    p = FAR + Vector((6 + i * .5, 0, 0))
+    a = math.sqrt(g * .0622 / 8.4 / .045) / 200
+    o = place(mesh('leafw', [(-a, -a, 0), (a, -a, 0), (a, a * .3, 0), (a * .3, a, 0), (-a, a, 0), (a, a, a * .7)], [(0, 1, 2, 3, 4), (2, 5, 3)], brass, 'metal', False), p)
+    modifier(o, 'SOLIDIFY', thickness=.00045)
+    solid(o)
+    item('g%d' % g, p, o, gran=g, r=round(a, 5))
+    GRAN[g] = a
 
 # the box of weights, open at the left hand, one bed empty
 bx, by, bz = -.075, .475, TOP + .001
@@ -311,16 +452,15 @@ P = lambda *p: tuple(M @ Vector(p))
 box('wbox', (.17, .085, .026), P(0, 0, .013), walnut, (0, 0, ang), .003)
 box('wbed', (.156, .071, .004), P(0, 0, .0255), leather, (0, 0, ang), .001)
 box('wlid', (.17, .085, .010), P(0, .083, .034), walnut, (68, 0, ang), .003)
-for i, r in enumerate((.0135, .0115, .0098, .0082, .0067)):
-    if i in (1, 3):
-        lathe('bed', [(0, 0), (r * 1.1, 0), (r * 1.1, .0006), (0, .0006)], ink, P(-.06 + i * .03, .008, .0268), seg=24)
-    else:
-        weight(P(-.06 + i * .03, .008, .0275), r)
-for i in range(6):                          # the small ones are leaves of brass with a corner turned up
-    a = .0052 - i * .0005
-    o = place(mesh('leafw', [(-a, -a, 0), (a, -a, 0), (a, a, 0), (-a, a, .004)], [(0, 1, 2, 3)], brass, 'metal', False), P(-.052 + i * .02, -.022, .0282), (0, 0, R.random() * 60))
-    modifier(o, 'SOLIDIFY', thickness=.0005)
-    solid(o)
+BEDS = {}
+for i, g in enumerate((120, 60, 40, 30, 20, 10)):
+    q = P(-.062 + i * .0245, .010, .0275)
+    BEDS['g%d' % g] = q
+    lathe('bed', [(0, 0), (GRAN[g] * 1.18, 0), (GRAN[g] * 1.18, .0004), (0, .0004)], ink, q, seg=24)
+for i, g in enumerate((5, 4, 3, 2, 1)):
+    q = P(-.060 + i * .024, -.020, .0275)
+    BEDS['g%d' % g] = q
+    box('bed', (GRAN[g] * 2.5, GRAN[g] * 2.5, .0004), q, ink, (0, 0, ang), 0)
 
 # the journal, open, held flat by a lump of glass; a quill across it
 
@@ -378,7 +518,11 @@ def feather(name, root, tip, bend, mat, w=.013, kind='still'):
     mesh(name, v, f, mat, kind, False)
 
 
-feather('quill', (-.335, .150, TOP + .023), (-.16, .335, TOP + .050), (.012, -.006, .006), white)
+# where the page writes what the viewer weighs: the right-hand leaf once more, a hair above it
+o = leafy(1, white, .013 + .002, 4)
+place(o, (JX, JY, TOP + .005 + 4 * .0016 + .0005), (0, 0, JA))
+o.name = 'write'
+link(o, 'write')
 # the inkwell and the sand
 lathe('inkwell', rounded([(0, 0), (.027, 0), (.029, .006), (.026, .03), (.014, .037), (.013, .046), (.017, .049), (.0135, .05), (.0105, .045), (.0105, .034), (0, .03)]), lead, (-.455, .315, TOP), seg=48, kind='metal')
 lathe('inkin', [(0, 0), (.0105, 0)], ink, (-.455, .315, TOP + .041), seg=24)
@@ -401,7 +545,7 @@ drop((.212, .388, TOP + .0122), .0090, crystal, seed=5)
 drop((.03, .345, TOP), .0085, seaglass, seed=6)
 
 # the sealed vessel: copper inside, its neck drawn out in the flame and closed, on a ring of plaited straw
-FX, FY, FZ = .285, .585, TOP + .068
+FX, FY, FZ = .290, .700, TOP + .068
 r = .056
 prof = [(0, -r)] + [(r * math.sin(k * math.pi / 26), -r * math.cos(k * math.pi / 26)) for k in range(1, 23)]
 body = prof + [(.0155, r * 1.02), (.0125, r * 1.25), (.0098, r * 1.6), (.006, r * 1.95), (.0032, r * 2.15), (.0036, r * 2.2), (0, r * 2.25)]
@@ -414,10 +558,10 @@ for k in range(3):
 lathe('phial', rounded([(0, .0), (.032, 0), (.0335, .006), (.0335, .066), (.022, .083), (.0115, .092), (.0112, .108), (.0165, .111), (.0165, .114)], 3), clear, (.25, 1.02, TOP), seg=56, kind='glass', wear=.0007)
 lathe('blue', [(0, .003), (.0305, .003), (.0315, .008), (.0315, .055), (0, .0552)], vitriol, (.25, 1.02, TOP), seg=48, kind='glass')
 lathe('stopper', [(0, .1), (.0105, .1), (.0125, .121), (0, .122)], cork, (.25, 1.02, TOP), seg=24, wear=.0008)
-lathe('beaker', rounded([(0, .0), (.030, 0), (.028, .004), (.027, .008), (.038, .118), (.0385, .121)], 3), clear, (.00, 1.13, TOP), seg=56, kind='glass', wear=.0006)
-lathe('settle', [(0, .006), (.026, .006), (.0285, .03), (0, .034)], green, (.00, 1.13, TOP), seg=40, wear=.0012)
-lathe('water', [(0, .034), (.0288, .034), (.0345, .092), (0, .0922)], glass('pale', 0x9fc6d6, seeds=False), (.00, 1.13, TOP), seg=48, kind='glass')
-tube('stir', [(-.012, 1.118, TOP + .012), (.030, 1.147, TOP + .175)], .0024, clear, 'glass', 10)
+lathe('beaker', rounded([(0, .0), (.034, 0), (.0345, .0025), (.020, .006), (.0085, .012), (.0070, .026), (.0088, .034), (.0115, .040), (.030, .150), (.0318, .160), (.0326, .160), (.0308, .1495)], 3), greenish, (.00, 1.13, TOP), seg=56, kind='glass', wear=.0008)
+lathe('settle', [(0, .042), (.0105, .042), (.0155, .063), (.012, .0655), (0, .0665)], green, (.00, 1.13, TOP), seg=40, wear=.0012)
+lathe('water', [(0, .0665), (.0162, .0665), (.0262, .124), (0, .1242)], glass('pale', 0x9fc6d6, seeds=False), (.00, 1.13, TOP), seg=48, kind='glass')
+tube('stir', [(-.004, 1.126, TOP + .052), (.030, 1.147, TOP + .215)], .0024, clear, 'glass', 10)
 # mortar and pestle, a nest of crucibles with one fallen, a retort on its ring, a candle end, books, packets
 lathe('mortar', rounded([(0, 0), (.036, 0), (.038, .008), (.027, .018), (.030, .03), (.045, .078), (.050, .083), (.047, .086), (.041, .08), (.028, .034), (0, .026)]), brass, (-.13, 1.02, TOP), (0, 0, 0), 56, .0008, 'metal')
 tube('pestle', [(-.125, 1.015, TOP + .035), (-.155, 1.0, TOP + .09), (-.185, .985, TOP + .145)], .0085, brass, 'metal', 20, taper=lambda t: 1.5 - 1.5 * t if t < .34 else .95 + .35 * (t > .9))
@@ -433,23 +577,57 @@ lathe('candlestick', rounded([(0, 0), (.052, 0), (.054, .006), (.046, .012), (.0
 lathe('candle', [(0, .16), (.004, .163), (.0098, .157), (.0105, .13), (.0112, .095), (0, .095)], wax, (-.5, 1.26, TOP), seg=28, wear=.0011)
 tube('drip', [(-.489, 1.258, TOP + .155), (-.487, 1.257, TOP + .12), (-.4865, 1.256, TOP + .101)], .0026, wax, 'still', 8, taper=lambda t: .7 + .6 * t)
 tube('wick', [(-.5, 1.26, TOP + .16), (-.499, 1.261, TOP + .167), (-.496, 1.262, TOP + .171)], .0009, char)
-for i, (w, d, h, a) in enumerate(((.17, .235, .036, 8), (.155, .215, .028, -5), (.125, .185, .022, 16))):
-    z, SILLZ = sum((.036, .028, .022)[:i]), Z0 + .035
-    box('book', (w, d, h - .001), (-.86 + i * .008, 1.36, z + h / 2 + SILLZ), leather, (0, 0, a), .004, .0008, 3)
-    e = Matrix.Rotation(math.radians(a), 3, 'Z') @ Vector((.001, -.001, 0))
-    box('block', (w - .012, d - .010, h - .009), (-.86 + i * .008 + e.x, 1.36 + e.y, z + h / 2 + SILLZ), white, (0, 0, a), .001)
+def book(w, d, h, loc, turn, m, bands=4, name='book'):
+    """boards a little proud of the leaves, a rounded back with raised cords, a trimmed block between"""
+    T = Matrix.Translation(loc) @ Matrix.Rotation(math.radians(turn), 4, 'Z')
+    out = []
+    for z in (.0012, h - .0012):
+        out.append(box(name, (w, d, .0026), (0, 0, z), m, bevel=.0008, wear=.0005, cuts=3))
+    n = 14
+    v, f = [], []
+    for j in range(25):                      # the back, over the cords
+        y = (j / 24 - .5) * (d - .001)
+        k = max(math.exp(-((y - (b + 1) / (bands + 1) * d + d / 2) / .0032) ** 2) for b in range(bands))
+        for i in range(n + 1):
+            a = math.pi * (i / n - .5)
+            v.append((-w / 2 + .003 - math.cos(a) * (.0065 + .0016 * k), y, h / 2 + math.sin(a) * (h / 2 + .0006 * k)))
+    for j in range(24):
+        for i in range(n):
+            q = j * (n + 1) + i
+            f.append((q, q + n + 1, q + n + 2, q + 1))
+    out.append(mesh(name, v, f, m))
+    v, f = [], []
+    leaves = 60                              # the edges of the leaves: many thin steps
+    for j in range(leaves + 1):
+        z = .0025 + (h - .005) * j / leaves
+        e = .0035 + .0007 * R.random()
+        v += [(-w / 2 + .003, -d / 2 + e, z), (w / 2 - e, -d / 2 + e, z), (w / 2 - e, d / 2 - e, z), (-w / 2 + .003, d / 2 - e, z)]
+        if j:
+            b = 4 * j
+            f += [(b - 4, b - 3, b + 1, b), (b - 3, b - 2, b + 2, b + 1), (b - 2, b - 1, b + 3, b + 2)]
+    out.append(mesh(name, v, f, leafedge, smooth=False))
+    for o in out:
+        o.data.transform(T @ o.matrix_world)
+        o.matrix_world = Matrix()
+
+
+SILLZ = Z0 + .035
+book(.17, .235, .040, (-.86, 1.36, SILLZ), 98, calf, 5)
+book(.155, .215, .030, (-.852, 1.365, SILLZ + .040), 86, vellum, 4)
+book(.110, .175, .022, (-.845, 1.37, SILLZ + .070), 111, calf2, 4)
 box('note', (.155, .205, .0006), (.095, .185, TOP + .0012), white, (0, 0, -21), 0)
 nt = place(mesh('noteface', [((i / 12 - .5) * .155, (j / 12 - .5) * .205, .0014 + .009 * max(0, i / 12 - .7) * max(0, .4 - j / 12) * 9 + .0006 * math.sin(i)) for j in range(13) for i in range(13)],
                 [(j * 13 + i, j * 13 + i + 1, j * 13 + i + 14, j * 13 + i + 13) for j in range(12) for i in range(12)], noteP, uv=lambda c: (c.x / .155 + .5, c.y / .205 + .5)), (.095, .185, TOP + .001), (0, 0, -21))
-# copper filings as they come off the file, on a turned-up paper, and those that missed it
-heap('filings', .024, .010, filings, (.098, .232, TOP + .003), 'metal', 2, .003)
-scatter('loose', 420, spill(.10, .228, .026, .022, TOP + .002), .00075, filings, 'metal')
-scatter('loose', 130, spill(.155, .30, .05, .05), .0006, filings, 'metal')
-scatter('spilt', 260, spill(.17, .66, .035, .05), .0007, oxide)
+# copper filings as they come off the file, in a turned bowl, and those that missed it
+CUP = Vector((.215, .235, TOP))
+lathe('cup', rounded([(0, 0), (.022, 0), (.024, .004), (.031, .013), (.0365, .026), (.0372, .0285), (.0352, .0282), (.0290, .016), (.018, .0075), (0, .006)]), plank, CUP, seg=56, wear=.0006)
+scatter('loose', 420, spill(.215, .250, .036, .030, TOP + .0006), .00075, filings, 'metal')
+scatter('loose', 130, spill(.21, .30, .05, .05), .0006, filings, 'metal')
+scatter('spilt', 90, spill(.262, .52, .03, .03, TOP + .0145), .0006, oxide)
 scatter('dust', 240, spill(-.05, 1.05, .08, .06), .0009, green)
 scatter('coal', 46, spill(.30, .72, .03, .07), .0032, char)
 scatter('crumb', 300, spill(-.1, .5, .28, .3), .0007, ash)
-feather('brush', (.245, .215, TOP + .004), (.268, .475, TOP + .012), (.02, 0, .008), ash, .017)
+feather('brush', (.302, .080, TOP + .004), (.290, .330, TOP + .012), (.02, 0, .008), ash, .017)
 rag = mesh('rag', [((i / 40 - .5) * .22, (j / 40 - .5) * .17, 0) for j in range(41) for i in range(41)], [(j * 41 + i, j * 41 + i + 1, j * 41 + i + 42, j * 41 + i + 41) for j in range(40) for i in range(40)], linen)
 for v in rag.data.vertices:
     p = v.co.copy()
@@ -474,11 +652,39 @@ for i in range(74):
 scatter('hotash', 200, lambda: (GX + R.gauss(0, .05), GY + R.gauss(0, .05), GZ + .002), .0022, embers, 'fire')
 # the dish of copper held over the coals
 DISH = Vector((GX - .018, GY - .022, GZ + .062))
-dish(DISH, sooty, 'live', 1.16, (3, -4, 0))
-place(heap('hot', .0265, .0085, melt, (0, 0, 0), 'fire', 11, .004), DISH + Vector((0, 0, .0052)))
+# two bars across the coals to stand a dish on
+for s in (-1, 1):
+    tube('grate', [(GX - .150, GY + s * .021, GZ + .034), (GX - .07, GY + s * .020, GZ + .036), (GX + .07, GY + s * .020, GZ + .036), (GX + .150, GY + s * .021, GZ + .034)], .0032, iron, 'metal', 8)
+# a slab of stone to set down what is hot
+SLAB = Vector((.262, .535, TOP))
+box('coolstone', (.13, .13, .014), SLAB + Vector((0, 0, .007)), stone, (0, 0, 7), .003, .0008, 4)
 
-if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hands.py')):
-    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hands.py')).read())
+# ———————————————————————————————————————————————— the tools, each along +y from what it touches with
+P0 = FAR + Vector((0, 1, 0))
+ax = lambda x, y, z=0.: P0 + Vector((x, y, z))
+v, f = [], []
+for j in range(9):                           # the spoon's bowl: a shallow oval, beaten thin
+    q = j / 8
+    for i in range(28):
+        a = math.tau * i / 28
+        v.append(ax(math.cos(a) * .0092 * q, math.sin(a) * .0135 * q, .0052 * q * q - .0052))
+for j in range(8):
+    for i in range(28):
+        a, b = j * 28 + i, j * 28 + (i + 1) % 28
+        f.append((a, b, b + 28, a + 28))
+bowl = mesh('spoon', v, f, iron, 'metal')
+modifier(bowl, 'SOLIDIFY', thickness=.0009, offset=-1)
+solid(bowl)
+item('spoon', P0, bowl, tube('spoon', [ax(0, .0125, -.0006), ax(0, .030, .004), ax(0, .085, .0085), ax(0, .165, .0095)], .0021, iron, 'metal', 10, taper=lambda t: 1.15 - .25 * t + (.55 if t > .93 else 0)))
+P0 = FAR + Vector((0, 2, 0))
+arm = lambda s: [ax(0, .352), ax(s * .008, .335), ax(s * .013, .25), ax(s * .015, .14), ax(s * .019, .058, .002), ax(s * .040, .026, .004), ax(s * .0415, -.004, .002)]
+item('tongs', P0, *[tube('tongs', arm(s), .0036, iron, 'metal', 10, taper=lambda t: 1.15 - .35 * t, flat=.75) for s in (-1, 1)])
+P0 = FAR + Vector((0, 4, 0))
+have = set(bpy.data.objects)
+feather('pen', ax(0, 0), ax(0, .235, .006), (0, 0, .010), white)
+item('pen', P0, *[o for o in bpy.data.objects if o not in have])
+P0 = FAR + Vector((0, 3, 0))
+item('tweezers', P0, *[tube('tweezers', [ax(0, .150), ax(s * .0042, .112), ax(s * .0052, .066), ax(s * .0030, .022), ax(s * .0019, 0)], .0017, steel, 'metal', 8, taper=lambda t: 1.35 - .8 * t, flat=.55) for s in (-1, 1)])
 
 # ———————————————————————————————————————————————— light
 def area(name, loc, rot, size, power, colour):
@@ -513,11 +719,11 @@ lamp('forge2', (2.72, 1.95, 1.12), 22, .16)
 cam = bpy.data.cameras.new('eye')
 cam.lens_unit = 'FOV'
 cam.sensor_fit = 'VERTICAL'
-cam.angle_y = math.radians(41)
+cam.angle_y = math.radians(56)
 eye = bpy.data.objects.new('eye', cam)
 scene.collection.objects.link(eye)
-eye.location = (.02, -.44, 1.33)
-eye.rotation_euler = (Vector((.03, .70, .985)) - eye.location).to_track_quat('-Z', 'Y').to_euler()
+eye.location = (.02, -.15, 1.40)
+eye.rotation_euler = (Vector((.06, .62, .955)) - eye.location).to_track_quat('-Z', 'Y').to_euler()
 scene.camera = eye
 scene.world = bpy.data.worlds.new('w')
 scene.world.use_nodes = True
@@ -545,6 +751,7 @@ if os.environ.get('FAST'):                  # only the hands and what they hold
             bpy.data.objects.remove(o)
     scene.world.node_tree.nodes['Background'].inputs[0].default_value = (.35, .35, .35, 1)
 
+scene['items'] = json.dumps({'items': ITEMS, 'beds': {k: [round(c, 5) for c in q] for k, q in BEDS.items()}, 'cup': list(CUP), 'slab': list(SLAB), 'piv': list(PIV), 'arm': ARM, 'panz': PANZ, 'coals': [GX, GY, GZ], 'journal': [JX, JY, TOP, JA]})
 if sys.argv[2] == 'look':
     w = int(sys.argv[3]) if len(sys.argv) > 3 else 960
     scene.render.resolution_x, scene.render.resolution_y = w, w * 9 // 16
