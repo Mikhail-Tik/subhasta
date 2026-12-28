@@ -11,7 +11,8 @@ import { hash11 } from '../drill';
 export const HOLD = { shoulder: 0, levelled: 1, aim: 2, load: 3, foot: 4, none: 5, right: 6, trail: 7, bare: 8, muzzle: 9, crook: 10, prime: 11 } as const;
 /** a volley, in seconds from its moment: the musket is up, the shot is gone, it is down at the hip and primed, upright and the charge rammed, back at
  *  the shoulder; and how long before the first volley of a bout and after the last the ranks stand with shouldered arms. After the shot each loads at
- *  a pace of his own: `slow` to `slow` + `spread` of these seconds. The steps are those of the drill, how long each takes is ours */
+ *  a pace of his own: `slow` to `slow` + `spread` of these seconds. The steps follow from
+ *  how the musket is made (data/research/v96/musket_1812.json); how long each takes is ours */
 export const VOLLEY_AT = { up: 0.55, shot: 2.4, down: 3.2, primed: 6.6, butt: 7.6, loaded: 17, done: 17.9, slow: 0.9, spread: 0.2, ready: -12, over: 40, late: 9 } as const;
 /** the last of the battalion has his musket loaded and at the shoulder, s after the volley */
 export const ALL_LOADED = VOLLEY_AT.shot + (VOLLEY_AT.done - VOLLEY_AT.shot) / VOLLEY_AT.slow + 0.6;
@@ -39,8 +40,10 @@ const loading = (t: number, full: number): Held => {
 };
 /** In a battalion that fires, `tau` seconds after its volley (his own delay taken off); before the first of a bout `tau` is below nothing. */
 export function volleyAt(tau: number, time: number, seed: number): Held {
-  const h = hash11(seed * 3.7), V = VOLLEY_AT, ready = V.ready + 3 * h, over = V.over + V.late * h, rest = restAt(time, seed);
-  if (tau < ready || tau > over + REST.turn) return rest;
+  const h = hash11(seed * 3.7), V = VOLLEY_AT, ready = V.ready + 3 * h, over = V.over + V.late * h, end = over + REST.turn;
+  /* he leaves the hold he had when the order came, and comes to the one he will have when it is carried out */
+  const rest = restAt(tau < ready || tau > end ? time : tau < 0 ? time - tau + ready : time + end - tau, seed);
+  if (tau < ready || tau > end) return rest;
   if (tau < 0) return between(rest.to, HOLD.shoulder, (tau - ready) / REST.turn);
   if (tau < V.shot) return between(HOLD.shoulder, HOLD.aim, tau / V.up);
   const t = paceOf(tau, seed);
@@ -64,16 +67,16 @@ const picks = (l: readonly (readonly [number, number])[]): string => l.map(([q, 
 export const HOLD_GLSL = /* glsl */ `
 vec3 hdBetween(float a, float b, float k) { return vec3(a, b, smoothstep(0.0, 1.0, k)); }
 float hdPick(float seed, float n, bool road) { float h = hash11(seed * 71.9 + mod(n, 64.0) * 0.377); return road ? (${picks(ROADS)}) : (${picks(WAITS)}); }
-vec3 restAt(float seed, bool road) {
-  float P = ${f(REST.from)} + ${f(REST.more)} * hash11(seed * 37.9), u = uTime / P + hash11(seed * 53.1), n = floor(u);
+vec3 restAt(float time, float seed, bool road) {
+  float P = ${f(REST.from)} + ${f(REST.more)} * hash11(seed * 37.9), u = time / P + hash11(seed * 53.1), n = floor(u);
   return hdBetween(hdPick(seed, n - 1.0, road), hdPick(seed, n, road), (u - n) * P / ${f(REST.turn)});
 }
 float paceOf(float t, float seed) { return t < ${f(V.shot)} ? t : ${f(V.shot)} + (t - ${f(V.shot)}) * (${f(V.slow)} + ${f(V.spread)} * hash11(seed * 27.1)); }
 vec3 hdLoad(float t) { return t < ${f(V.primed)} ? hdBetween(2.0, 11.0, (t - ${f(V.shot)}) / ${f(+(V.down - V.shot).toFixed(3))}) : hdBetween(11.0, 3.0, (t - ${f(V.primed)}) / ${f(+(V.butt - V.primed).toFixed(3))}); }
 vec3 volleyAt(float tau, float seed) {
-  float h = hash11(seed * 3.7), ready = ${f(V.ready)} + 3.0 * h, over = ${f(V.over)} + ${f(V.late)} * h;
-  vec3 rest = restAt(seed, false);
-  if (tau < ready || tau > over + ${f(REST.turn)}) return rest;
+  float h = hash11(seed * 3.7), ready = ${f(V.ready)} + 3.0 * h, over = ${f(V.over)} + ${f(V.late)} * h, end = over + ${f(REST.turn)};
+  vec3 rest = restAt(tau < ready || tau > end ? uTime : tau < 0.0 ? uTime - tau + ready : uTime + end - tau, seed, false);
+  if (tau < ready || tau > end) return rest;
   if (tau < 0.0) return hdBetween(rest.y, 0.0, (tau - ready) / ${f(REST.turn)});
   if (tau < ${f(V.shot)}) return hdBetween(0.0, 2.0, tau / ${f(V.up)});
   float t = paceOf(tau, seed);

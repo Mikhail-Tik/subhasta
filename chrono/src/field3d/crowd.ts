@@ -676,8 +676,8 @@ void main() {
      8 none (the viewer has it), 9 both hands on the muzzle, 10 in the crook of the arm, 11 at the hip, priming; ram — the second of the drill he is at */
   float carry = hash11(seed * 2.9), flash = 0.0, ram = 0.0;
   vec3 hd = vec3(run || melee ? 1.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0); hd.z = 1.0;
-  if (gait > 5.5 && gait < 6.5) hd = restAt(seed, false);
-  else if (u4.w > 0.5 && unitWalks && !run) hd = restAt(seed, true);
+  if (gait > 5.5 && gait < 6.5) hd = restAt(uTime, seed, false);
+  else if (u4.w > 0.5 && unitWalks && !run) hd = restAt(uTime, seed, true);
   else if (gait > 3.5 && gait < 4.5) {
     float tau = uTime - u3.w - hash11(seed * 3.1) * 0.35 - rank * 0.08;
     hd = volleyAt(tau, seed);
