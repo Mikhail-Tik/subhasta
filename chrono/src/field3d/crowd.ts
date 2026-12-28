@@ -28,10 +28,11 @@
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
-import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
+import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, Builder, gun, horseAndRider, horseBody, infantryman, officer, teamHorse } from './geometry';
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
+import { ASTRIDE, DOWNED_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
 import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
@@ -132,16 +133,31 @@ export interface UnitPose {
   gate?: Gate;
   /** L-95: a squadron in its fight (drill.ts bouted()): `volley` is the second of its halt; never with a gate or a change of formation */
   bout?: Bout;
+  /** L-96: how many of its horses in the ranks have lost their riders (they are counted in `alive`: shared/riderless.ts) */
+  riderless?: number;
 }
 
 /** A man (or a horse with its rider) where he fell: when, and which unit's dress and figure he wears. */
-export interface Fallen { x: number; z: number; yaw: number; t: number; row: number; variant: number; seed: number }
+export interface Fallen {
+  x: number; z: number; yaw: number; t: number; row: number; variant: number; seed: number;
+  /** L-96: a rider who falls alone, his horse unhurt; and where he or his horse comes from (shared/riderless.ts packFrom()) */
+  alone?: boolean; from?: number;
+}
 
 /** how far a point (from a formation's own point, m) stands from the ground it covers; 0 inside */
 const outside = (x: number, z: number, yaw: number, e: readonly number[]): number => {
   const c = Math.cos(yaw), s = Math.sin(yaw), lx = x * c + z * s, lz = z * c - x * s;
   return Math.hypot(Math.max(e[0]! - lx, 0, lx - e[1]!), Math.max(e[2]! - lz, 0, lz - e[3]!));
 };
+/* L-96: what of the rider is fixed to the horse gets a bone of its own: a horse can lose him. He is laid after the horse (geometry.ts horseAndRider()) */
+const horseLaid = new Map<string, number>();
+export function parted(g: THREE.InstancedBufferGeometry, d: 'hero' | 'near' | 'far'): THREE.InstancedBufferGeometry {
+  let n = horseLaid.get(d);
+  if (n === undefined) { const b = new Builder(); b.takes = true; horseBody(b, d); horseLaid.set(d, (n = b.bone.length)); }
+  const bone = g.getAttribute('bone');
+  for (let i = n; i < bone.count; i++) if (bone.getX(i) === B.body) bone.setX(i, ASTRIDE);
+  return g;
+}
 /* a gun with its limber, and its team: each turns as one body */
 const rigid = (s: UnitSpec): boolean => s.kind === 'gun' || !!s.team;
 
@@ -900,6 +916,8 @@ void main() {
 const HORSE_VS = /* glsl */ `
 ${COMMON}
 ${FADE}
+${RIDERLESS_GLSL}
+${RIDER_GLSL({ ...B, belts: P.belts, steel: P.steel })}
 attribute float bone;
 attribute float part;
 attribute vec2 tint;
@@ -927,7 +945,13 @@ void main() {
   vec3 n = normal, p = shaven(position, n, tint.y, seed);
   /* a team's off horse (the right of a pair) carries no driver and no saddle */
   bool team = abs(U(0, row).w - 6.0) < 0.5;
-  if (team && mod(aSlot.y, 2.0) > 0.5 && (b == ${B.seat} || b == ${B.torso} || b == ${B.head} || (b >= ${B.upperArmL} && b <= ${B.musket}))) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  bool offside = team && mod(aSlot.y, 2.0) > 0.5, single = !team && riderless(U(8, row).zw, aSlot.y, U(4, row).z);
+  if (offside || single) {
+    /* L-96: nor a horse of the ranks whose rider has been shot; its saddle stays, the reins lie on it */
+    if (reinEnd(b, part)) { p += POMMEL; b = ${B.body}; }
+    else if (ofRider(b) || b == ${B.seat}) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  }
+  if (b == ${ASTRIDE}) b = ${B.body};
   /* the gait: walk (four beats), trot (diagonal pairs), gallop and charge (the hind pair, then the fore pair) — the share of
      the stride each hoof bears, the lift, and the order of the feet: fore left, fore right, hind left, hind right */
   bool goes = (gait > 0.5 && gait < 3.5) || walking > 0.5;
@@ -942,6 +966,8 @@ void main() {
   float pitch = (goes && g > 2.5 ? 0.055 * sin(6.2831853 * (ph - 0.15)) : 0.0) + 0.1 * gFight * max(0.0, sin(uTime * (0.9 + 0.6 * hash11(seed * 23.3)) + seed * 40.0));
   float bob = goes ? (g > 2.5 ? 0.05 * sin(6.2831853 * (ph - 0.35)) : g > 1.5 ? 0.03 * abs(sin(6.2831853 * ph)) : 0.012 * sin(12.566 * ph)) : 0.0;
   float nod = goes ? (g < 1.5 ? 0.06 * sin(12.566 * ph) : g > 2.5 ? 0.09 * sin(6.2831853 * (ph + 0.1)) : 0.02 * sin(12.566 * ph)) : 0.04 * sin(uTime * 0.3 + seed * 20.0) - 0.03;
+  /* nobody holds its head up */
+  if (single) nod -= (goes ? 0.08 : 0.24 + 0.2 * sin(uTime * 0.11 + seed * 31.0)) * (1.0 - gFight);
   vec3 piv = vec3(0.0, 1.25, 0.0);
   /* legs */
   if (b >= ${B.legFL} && b <= ${B.legHRlow} || b >= ${B.hoofFL} && b <= ${B.hoofHR}) {
@@ -1112,6 +1138,7 @@ varying float vFlash;
 varying float vTone;
 varying vec4 vWorn;
 varying vec4 vNap;
+${DOWNED_GLSL({ ...B, belts: P.belts, steel: P.steel }, HORSE)}
 void main() {
   if (worn < -0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // what the hat hides
   float age = uTime - aBody.w;
@@ -1119,12 +1146,11 @@ void main() {
   int b = int(bone + 0.5);
   vec3 n = normal, p = shaven(position, n, tint.y, aWho.z);
   float seed = aWho.z, k = min(1.0, age / 0.75);
-  float fall = k * k;
+  float fall = k * k, air = 0.0;
   if (aWho.w > 0.5) {
-    /* a horse goes over on its side, legs out; its rider is thrown beside it */
-    float sgn = aWho.y > 0.5 ? 1.0 : -1.0, a = sgn * 1.5707963 * fall;
-    p = rz(p, a); n = rz(n, a);
-    p.y += 0.3 * fall; p.x += sgn * 0.0;
+    /* a horse goes over on its side, its rider is thrown clear of it; or he alone falls (L-96) */
+    if (!downed(p, n, b, part, position, seed, age, aWho.w, mod(aWho.y, 2.0), air)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+    if (b == ${ASTRIDE} || reinEnd(b, part)) b = ${B.body};
   } else {
     /* the musket falls from his hands and lies beside him */
     if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
@@ -1142,6 +1168,7 @@ void main() {
   p *= 0.95 + 0.09 * hash11(seed * 23.7);
   vec3 w = ry(p, aBody.z);
   vec2 xz = aBody.xy + w.xz;
+  if (air > 0.0) { float o = floor(aWho.y * 0.5), a = floor(o / 100.0) * 0.09817477; xz += vec2(cos(a), sin(a)) * (o - 100.0 * floor(o / 100.0)) * 0.1 * air; }
   w = vec3(xz.x, ground(aBody.xy) + w.y, xz.y);
   vN = ry(n, aBody.z);
   vW = w;
@@ -1645,7 +1672,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const d = lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', cut = spec.cut ?? PLAIN;
     if (officers) return officer(d, spec.headgear, { cut });
     if (spec.team) return teamHorse(d, spec.headgear);
-    return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy', lod === 1) : spec.kind === 'horse' ? horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut })
+    return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy', lod === 1) : spec.kind === 'horse' ? parted(horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut }), d)
       : infantryman(d, spec.headgear, { cut, crew: !!spec.crewPerGun, pike: spec.pike });
   }
 
@@ -1768,6 +1795,18 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     return true;
   }
 
+  /** L-96: the horse of number `n` in a unit's ranks has lost its rider by this second. */
+  emptySaddle(r: number, n: number): boolean {
+    const c = this.poses[r]?.riderless ?? 0;
+    return c > 0 && riderless(this.saddlesOf(r), n, c);
+  }
+  private readonly saddled = new Map<number, Saddles>();
+  private saddlesOf(r: number): Saddles {
+    let q = this.saddled.get(r);
+    if (!q) this.saddled.set(r, (q = saddles(r, this.units[r]!.men)));
+    return q;
+  }
+
   /** L-75: a town stands on the field: nobody at rest stands inside what is built (a predicate: a point, m, is built over). */
   among(built: (x: number, z: number) => boolean): void {
     this.around?.dispose();
@@ -1812,6 +1851,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
       if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
+      if (s.kind === 'horse') { d[o + 34] = p.riderless ?? 0; if (p.riderless) d[o + 35] = packSaddles(this.saddlesOf(r)); }
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
@@ -2060,7 +2100,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       const b = fb.body.array as Float32Array, w = fb.who.array as Float32Array;
       l.items.forEach((f, j) => {
         b.set([f.x, f.z, f.yaw, f.t], j * 4);
-        w.set([this.units[f.row]!.palette, f.variant & 1, f.seed, l.spec.kind === 'horse' ? 1 : 0], j * 4);
+        w.set([this.units[f.row]!.palette, (f.variant & 1) + 2 * (f.from ?? 0), f.seed, l.spec.kind === 'horse' ? (f.alone ? 2 : 1) : 0], j * 4);
       });
       fb.body.needsUpdate = true; fb.who.needsUpdate = true;
       fb.geometry.instanceCount = l.items.length;

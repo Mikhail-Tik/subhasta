@@ -1,0 +1,39 @@
+{
+ "about": "Очевидец Бородина о коннице: лошади без всадников и «переменный успех» конных схваток (доска L-96, L-95).",
+ "date": "2026-12-28",
+ "source": {
+  "author": "Ludwig Freiherr Roth von Schreckenstein (1789–1858), Generallieutenant; в 1812 году при 4-м кавалерийском корпусе Латур-Мобура, пишет «als Augenzeuge» (с. 5)",
+  "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Nebst einigen ausführlicheren Nachrichten über die Leistungen des 4. Kavallerie-Corps unter der Anführung des Generals Latour-Maubourg. Mit einem Plane",
+  "edition": "Münster: Druck und Papier von Friedrich Regensberg, 1855 (год — по титульному листу)",
+  "copy": "Landesbibliothek Coburg; цифровая копия Bayerische Staatsbibliothek / Münchener DigitalisierungsZentrum, bsb11960246 (https://www.digitale-sammlungen.de/de/view/bsb11960246)",
+  "pages": "страница издания = номер снимка − 8"
+ },
+ "facts": [
+  {
+   "flag": "V",
+   "where": "с. 101, прим. 71",
+   "from": "сверено по изображению листа 28 дек 2026",
+   "original": "Es handelte sich überhaupt an diesem Tage nur darum, ein brauchbares Pferd unter den unglücklichen Thieren, die sich umher trieben, zu ermitteln, denn es folgten sogar die schwer blessirten Pferde meist den Regimentern nach, zu denen sie gehörten, und ich habe mehrfach wahrgenommen, daß Pferde noch längere Zeit in Reih und Glied die Bewegungen mitmachten, nachdem ihre Reiter erschossen waren.",
+   "translation": "В этот день вообще всё дело было лишь в том, чтобы отыскать годную лошадь среди несчастных животных, бродивших вокруг: даже тяжело раненные лошади чаще всего шли за полками, к которым принадлежали, и я не раз замечал, что лошади ещё долго проделывали в строю все движения, когда их всадники были убиты.",
+   "translator": "перевод редакции"
+  },
+  {
+   "flag": "V",
+   "where": "с. 101, прим. 71 (там же)",
+   "from": "сверено по изображению листа 28 дек 2026",
+   "original": "… daß die Kavallerie sich im Laufe des Tages auf einem sehr beengten Raume herumgetummelt hat, und von beiden Theilen, aller Wahrscheinlichkeit nach, in Summe 12 bis 15,000 Pferde auf dem Platze blieben oder schwer verletzt ihrem Schicksale preisgegeben wurden …",
+   "translation": "с обеих сторон, по всей вероятности, всего 12–15 тысяч лошадей остались на месте или, тяжело раненные, были брошены на произвол судьбы",
+   "translator": "перевод редакции"
+  },
+  {
+   "flag": "V",
+   "where": "с. 102",
+   "from": "сверено по изображению листа 28 дек 2026",
+   "original": "Die Division Rozniecky …, focht noch rechts von uns gegen Russische Kavallerie, die mit abwechselndem Glück bis an die Artillerie heranprallte.",
+   "translation": "дивизия Рожнецкого … ещё сражалась правее нас с русской конницей, которая с переменным успехом налетала до самой артиллерии",
+   "translator": "перевод редакции"
+  }
+ ],
+ "in_product": "справка поля «Конный бой» и «Лошади без всадников» (chrono/src/field3d/army.ts ARMY_NOTES); правило — chrono/src/field3d/shared/riderless.ts",
+ "ours": "доля всадников, которые падают одни (36 %), место каждой такой лошади в строю и то, как лежат лошадь и всадник, — реконструкция"
+}
