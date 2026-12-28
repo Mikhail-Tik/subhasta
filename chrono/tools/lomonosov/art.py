@@ -61,12 +61,12 @@ def leaf(w, h, table, seed):
     if table:
         cols = [x0, x0 + w * .07, x0 + w * .3, x0 + w * .53, x1]
         for c in cols[1:-1]:
-            d.line([(c - 10, y - 26), (c - 7 + R.random() * 4, h * .93)], fill=ink + (120,), width=2)
+            d.line([(c - 10, y - 26), (c - 7 + R.random() * 4, h * .43)], fill=ink + (120,), width=2)
         d.line([(x0, y + 6), (x1, y + 9)], fill=ink + (150,), width=2)
         for c in cols[:-1]:
             word(d, c, y, 2 if c == x0 else 7, 19, ink)
         y += h * .036
-        while y < h * .9:
+        while y < h * .40:                   # the rest is left for what the viewer weighs (card.ts)
             word(d, cols[0], y, 1, 19, ink)
             for c, e in zip(cols[1:-1], cols[2:]):
                 x = c
@@ -78,7 +78,7 @@ def leaf(w, h, table, seed):
             if R.random() < .16:
                 d.line([(x0, y - 18), (x1, y - 16)], fill=ink + (90,), width=2)
         # touches of the colours tried, in the margin
-        for c, yy in ((0x2e8f94, .27), (0x57a77a, .43), (0x5b1d12, .56), (0x7fb7c4, .74)):
+        for c, yy in ((0x2e8f94, .27), (0x57a77a, .38), (0x5b1d12, .20), (0x7fb7c4, .13)):
             for _ in range(8):
                 x, yq, r = w * .955 + R.gauss(0, 7), h * yy + R.gauss(0, 6), R.random() * 13 + 5
                 d.ellipse([x - r, yq - r, x + r, yq + r], fill=((c >> 16), (c >> 8) & 255, c & 255, 90))

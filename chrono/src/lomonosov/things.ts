@@ -1,0 +1,472 @@
+import * as T from 'three';
+import { both } from './card';
+import type { card, page } from './card';
+import { drachms } from './chemistry';
+import type { finishes } from './finish';
+import { Grains } from './grains';
+import { Arm, Way, type Aim } from './hands';
+import type { Files } from './load';
+import type { sound } from './sound';
+import { HASTE, SPOONFUL, Trial, WEIGHTS, type Weight } from './trial';
+import type { Walk } from './walk';
+
+/* What lies on the table, what the two hands do with it. The viewer points and presses; the hand goes there, and the experiment
+   (trial.ts) answers. Nobody is told that he is wrong. */
+const TOP = .76, V = (x: number, y: number, z: number): T.Vector3 => new T.Vector3(x, y, z);
+const from = (b: number[]): T.Vector3 => V(b[0]!, b[2]!, -b[1]!);
+/** how a thing sits in the fingers: the images of its own x, y (up) and z (away from the maker's end) in the grip, and its shift along the handle */
+const fit = (x: T.Vector3, y: T.Vector3, z: T.Vector3, at: T.Vector3): T.Matrix4 => new T.Matrix4().makeBasis(x, y, z).setPosition(at);
+const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), neg = (v: T.Vector3): T.Vector3 => v.clone().negate();
+type RightTool = 'spoon' | 'tongs' | 'dish' | 'pen' | null;
+interface Target { id: string; at: () => T.Vector3; r: number; say: () => [string, string] | null; act: () => void; hold?: boolean; far?: boolean }
+
+export class Bench {
+  readonly trial = new Trial();
+  readonly R: Arm; readonly L: Arm;
+  readonly wr = new Way(); readonly wl = new Way();
+  readonly grains: Grains;
+  right: RightTool = null; left: Weight | null = null;
+  /** what the pointer is over, and whether the button is down on it */
+  over: Target | null = null; pressed = false;
+  private rightBusy = false; private leftBusy = false;
+  private readonly things: Record<string, T.Group> = {};
+  private readonly knife: T.Vector3; private readonly arm: number; private readonly panz: number;
+  private readonly coals: T.Vector3; private readonly slab: T.Vector3; private readonly cup: T.Vector3;
+  private readonly beds: Record<string, T.Vector3> = {};
+  private readonly hill: ReturnType<ReturnType<typeof finishes>['heap']>; private readonly bowl: typeof this.hill; private readonly spoonful: typeof this.hill;
+  private readonly targets: Target[] = [];
+  private readonly ray = new T.Ray();
+  private roll = 0; private stirring = 0; private shy = 0; private crumbs = 0;
+  private readonly spoonM = new T.Matrix4(); private readonly tongsM = new T.Matrix4(); private readonly penM = new T.Matrix4(); private readonly dishM = new T.Matrix4();
+  private readonly m = new T.Matrix4(); private readonly q = new T.Quaternion();
+  private readonly tip = V(0, 0, 0); private readonly was = V(0, 0, 0); private speed = 0;
+  private wrote = 0; private pending: (() => void) | null = null; private told = 0;
+  private lookLine = ''; private lookFor = 0;
+  time = 0;
+
+  constructor(private readonly files: Files, private readonly f: ReturnType<typeof finishes>, scene: T.Scene, private readonly walk: Walk,
+    private readonly words: ReturnType<typeof card>, private readonly sheet: ReturnType<typeof page>, private readonly noise: ReturnType<typeof sound>) {
+    const p = files.places;
+    this.knife = from(p.piv); this.arm = p.arm; this.panz = p.panz; this.coals = from(p.coals); this.slab = from(p.slab).add(V(0, .0142, 0)); this.cup = from(p.cup);
+    for (const [k, b] of Object.entries(p.beds)) this.beds[k] = from(b as number[]).add(V(0, .0005, 0));
+    const span: Record<string, T.Vector2> = { dish: new T.Vector2(12, 13), spoon: new T.Vector2(15, 16), tongs: new T.Vector2(16, 18), held: new T.Vector2(18, 19), none: new T.Vector2(-1, -1) };
+    for (const part of files.moving) {
+      if (/^(hand|sleeve)/.test(part.item)) continue;
+      const g = (this.things[part.item] ??= new T.Group());
+      const m = new T.Mesh(part.geometry, f.live(part, span[part.item] ?? (part.item in WEIGHTS ? span.held! : span.none!)));
+      m.frustumCulled = false;
+      g.add(m);
+    }
+    /* two pans of one make */
+    const pan2 = new T.Group();
+    for (const m of this.things.pan!.children as T.Mesh[]) { const c = new T.Mesh(m.geometry, m.material); c.frustumCulled = false; pan2.add(c); }
+    pan2.rotation.y = .4;
+    this.things.pan2 = pan2;
+    for (const g of Object.values(this.things)) { g.matrixAutoUpdate = false; scene.add(g); }
+    this.R = new Arm('R', files, f, scene, new T.Vector2(6, 12)); this.L = new Arm('L', files, f, scene, new T.Vector2(0, 6));
+    this.hill = f.heap(3, span.dish!); this.bowl = f.heap(5, span.none!); this.spoonful = f.heap(8, new T.Vector2(6, 16));
+    this.things.dish!.add(this.hill.mesh); this.things.spoon!.add(this.spoonful.mesh);
+    this.hill.mesh.position.y = .0049; this.spoonful.mesh.position.set(0, -.0046, 0); this.spoonful.mesh.scale.set(.86, 1, 1.32);
+    this.bowl.mesh.position.copy(this.cup);
+    scene.add(this.bowl.mesh);
+    this.grains = new Grains(f.flicker);
+    scene.add(this.grains.points);
+    this.lay();
+    this.list();
+    this.idle(true);
+  }
+
+  // ——— where things are
+  private hook(s: 1 | -1): T.Vector3 { const a = this.trial.tilt; return V(this.knife.x + s * this.arm * Math.cos(a), this.knife.y - s * this.arm * Math.sin(a) * s * s, this.knife.z); }
+  /** the pan's own floor; positive tilt: the right pan down */
+  pan(s: 1 | -1): T.Vector3 { const h = this.hook(s); h.y = this.knife.y - s * this.arm * Math.sin(this.trial.tilt) - this.panz + .0016; return h; }
+  private dishPlace(): T.Vector3 {
+    const t = this.trial;
+    return t.place === 'pan' ? this.pan(1) : t.place === 'coals' ? V(this.coals.x, this.coals.y + .0398, this.coals.z) : t.place === 'slab' ? this.slab.clone() : V(0, 0, 0).setFromMatrixPosition(this.dishM);
+  }
+  /** weights stand in the dish on the left pan, and round the rim of the right one */
+  private weightPlace(k: Weight): T.Vector3 {
+    const spot = this.trial.spots[k];
+    if (spot === 'box') return this.beds[k]!.clone();
+    const mine = (Object.keys(WEIGHTS) as Weight[]).filter((w) => this.trial.spots[w] === spot), i = mine.indexOf(k), big = WEIGHTS[k] >= 10;
+    if (spot === 'right') { const a = 1.2 + i * .62; return this.pan(1).add(V(Math.cos(a) * .0455, .0016, Math.sin(a) * .0455)); }
+    const a = i * 2.4 + .5, r = i === 0 ? .0045 : big ? .0118 + .002 * (i % 3) : .0175;
+    return this.pan(-1).add(V(Math.cos(a) * r, .0052 + (big ? 0 : .0012), Math.sin(a) * r));
+  }
+  /** a tool's place in the world: its tip, the way back to the hand, and the grip's own x */
+  private tool(arm: Arm, hold: string, tip: T.Vector3, back: T.Vector3, x: T.Vector3, along: number, out: Aim): void {
+    const y = back.clone().normalize(), xx = x.clone().addScaledVector(y, -x.dot(y)).normalize(), z = new T.Vector3().crossVectors(xx, y);
+    this.m.makeBasis(xx, y, z).setPosition(tip.clone().addScaledVector(y, along));
+    arm.aimFor(hold, this.m, out);
+  }
+  private turned(v: T.Vector3, extra = 0): T.Vector3 { return v.applyAxisAngle(Y, this.walk.yaw * .75 + extra); }
+  /** handles, and how each thing sits in them */
+  private static readonly SIT = {
+    spoon: { hold: 'pinch', along: .118, fit: fit(V(0, 0, 1), V(-1, 0, 0), V(0, -1, 0), V(0, -.118, 0)) },
+    tongs: { hold: 'tongs', along: .290, fit: fit(neg(X), neg(Z), neg(Y), V(0, -.290, 0)) },
+    pen: { hold: 'pinch', along: .052, fit: fit(neg(Z), neg(X), neg(Y), V(0, -.052, 0)) },
+    tweezers: { hold: 'pinch', along: .092, fit: fit(X, Z, neg(Y), V(0, -.092, 0)) },
+    dish: { hold: 'rim', along: 0, fit: fit(neg(Z), X, neg(Y), V(-.0125, -.0345, 0)) },
+  };
+  private aimSpoon(tip: T.Vector3, out: Aim, steep = 0): void {
+    const back = this.turned(V(.30, .34 + steep, .88)), x = V(0, -1, 0).applyAxisAngle(back.clone().normalize(), -this.roll);
+    this.tool(this.R, 'pinch', tip, back, x, Bench.SIT.spoon.along, out);
+  }
+  private aimTongs(tip: T.Vector3, out: Aim): void { this.tool(this.R, 'tongs', tip, this.turned(V(-.10, .27, .95)), this.turned(V(.95, .20, .10)), Bench.SIT.tongs.along, out); }
+  private aimDish(at: T.Vector3, out: Aim): void { this.tool(this.R, 'rim', at.clone().add(this.turned(V(.42, 0, .90).normalize().multiplyScalar(.0345))).add(V(0, .0125, 0)), this.turned(V(.42, .10, .90)), V(0, 1, 0), 0, out); }
+  private aimWeight(k: Weight, at: T.Vector3, out: Aim): void {
+    const r = this.files.items[k]!.r ?? .004;
+    if (WEIGHTS[k] < 10) this.tool(this.L, 'pinch', at.clone().add(V(0, .0012, 0)), this.turned(V(-.21, .56, .80)), this.turned(V(.61, .74, -.29)), Bench.SIT.tweezers.along, out);
+    else this.tool(this.L, 'weight', at.clone().add(V(0, r * 1.5, 0)), this.turned(V(-.34, .74, .58)), this.turned(V(.80, .16, -.55)), 0, out);
+  }
+  /** the hands at rest on the edge of the table, or hanging while one walks */
+  private restAim(side: 1 | -1, out: Aim): void {
+    const w = this.walk, desk = w.atTable() && w.body.y > .02;
+    const y = V(side * .16, desk ? .30 : .55, desk ? .94 : .83).normalize(), up = V(-side * .15, 1, 0);
+    up.addScaledVector(y, -up.dot(y)).normalize();
+    const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
+    this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z));
+    out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
+    out.at.copy(desk ? V(side * .235, 0, -.135) : V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, desk ? TOP + .062 : w.eye.y - .74, w.body.y));
+    out.at.y += .012 * Math.sin(this.time * 1.35 + side);
+  }
+
+  // ——— going, taking, putting
+  private idle(at = false): void {
+    this.wr.go((o) => this.restAim(1, o), at ? .001 : .55, .02); this.wl.go((o) => this.restAim(-1, o), at ? .001 : .55, .02);
+    this.R.pose('rest', at); this.L.pose('rest', at);
+  }
+  private freeRight(then: () => void): void {
+    if (this.right === null) { then(); return; }
+    if (this.right === 'spoon') this.putSpoon(then); else if (this.right === 'tongs' && this.trial.place !== 'hand') this.putTongs(then);
+  }
+  private goRight(aim: (o: Aim) => void, secs: number, rise: number, done: () => void): void {
+    this.rightBusy = true;
+    this.wr.go(aim, secs, rise, () => { this.rightBusy = false; done(); });
+  }
+  private readonly spoonRest = { tip: V(.075, TOP + .0085, -.292), back: V(.13, .035, .99) };
+  private readonly tongsRest = { tip: V(.572, .8425, -.80), back: V(-.05, .012, 1) };
+  private lay(): void {
+    const put = (m: T.Matrix4, r: { tip: T.Vector3; back: T.Vector3 }): void => { const z = neg(r.back).normalize(), x = new T.Vector3().crossVectors(Y, z).normalize(); m.makeBasis(x, new T.Vector3().crossVectors(z, x), z).setPosition(r.tip); };
+    put(this.spoonM, this.spoonRest); put(this.tongsM, this.tongsRest); put(this.penM, this.penRest);
+  }
+  private readonly penRest = { tip: V(-.318, TOP + .0245, -.158), back: V(.70, .035, -.71) };
+  private grab(tool: 'spoon' | 'tongs', done?: () => void): void {
+    const rest = tool === 'spoon' ? this.spoonRest : this.tongsRest;
+    this.R.pose(tool === 'spoon' ? 'pinch' : 'tongs');
+    this.goRight((o) => (tool === 'spoon' ? this.aimSpoon(rest.tip, o) : this.aimTongs(rest.tip, o)), .7, .05, () => { this.right = tool; this.noise.clink(tool === 'spoon' ? .25 : .5, 1700); done?.(); });
+  }
+  private putSpoon(done?: () => void): void {
+    this.roll = 0;
+    if (this.trial.spoon > .3) { this.goRight((o) => this.aimSpoon(this.cup.clone().add(V(0, .045, 0)), o), .5, .03, () => { this.tipping = 'cup'; this.after = () => this.putSpoon(done); }); return; }
+    this.goRight((o) => this.aimSpoon(this.spoonRest.tip, o), .55, .03, () => { this.right = null; this.noise.clink(.2, 1500); this.lay(); if (done) done(); else this.rest(); });
+  }
+  private putTongs(done?: () => void): void { this.goRight((o) => this.aimTongs(this.tongsRest.tip, o), .7, .05, () => { this.right = null; this.noise.clink(.5, 900); this.lay(); if (done) done(); else this.rest(); }); }
+  private rest(): void { this.R.pose('rest'); this.wr.go((o) => this.restAim(1, o), .6, .02); }
+  private tipping: 'dish' | 'cup' | 'table' | null = null; private after: (() => void) | null = null;
+
+  private scoop(): void {
+    const deep = this.cup.clone().add(V(-.004, .017, .004));
+    this.goRight((o) => this.aimSpoon(deep, o, .25), .42, .02, () => {
+      if (this.trial.scoop()) this.noise.scrape(.3);
+      this.goRight((o) => this.aimSpoon(this.cup.clone().add(V(0, .060, .01)), o), .32, 0, () => undefined);
+    });
+  }
+  private stir(): void {
+    this.goRight((o) => this.aimSpoon(this.dishPlace().add(V(0, .014, .004)), o, .1), .55, .05, () => { this.stirring = 1.25; this.rightBusy = true; });
+  }
+  /** a bare hand comes near and starts back */
+  private burnt(at: () => T.Vector3): void {
+    this.R.pose('rim');
+    this.goRight((o) => this.aimDish(at().add(V(.03, .035, .05)), o), .5, .03, () => { this.shy = 1; this.R.pose('reach'); this.goRight((o) => { this.restAim(1, o); o.at.y += .10; }, .24, .06, () => this.rest()); this.look('Жжётся.'); });
+  }
+  private takeDish(): void {
+    const t = this.trial;
+    if (this.right === 'tongs') this.goRight((o) => this.aimTongs(this.dishPlace().add(V(0, .0105, 0)), o), .75, .05, () => { this.dishFrom(); t.put('hand'); this.noise.clink(.35, 1200); });
+    else if (this.right === null) {
+      if (t.place === 'coals' || t.heat > 62) { this.burnt(() => this.dishPlace()); return; }
+      this.R.pose('rim');
+      this.goRight((o) => this.aimDish(this.dishPlace(), o), .7, .05, () => { this.right = 'dish'; this.dishFrom(); t.put('hand'); });
+    } else this.freeRight(() => this.takeDish());
+  }
+  private dishFrom(): void { this.dishM.makeTranslation(this.dishPlace()); }
+  private placeDish(where: 'pan' | 'coals' | 'slab', at: () => T.Vector3): void {
+    const t = this.trial, hand = this.right === 'dish';
+    if (hand && where === 'coals') { this.look('К углям голой рукой не подойти.'); this.shy = 1; return; }
+    this.goRight((o) => (hand ? this.aimDish(at(), o) : this.aimTongs(at().add(V(0, .0105, 0)), o)), .8, .05, () => {
+      t.put(where); this.noise.clink(where === 'pan' ? .3 : .45, where === 'pan' ? 2100 : 800);
+      if (where === 'pan') t.swing += .12;
+      if (hand) { this.right = null; this.rest(); } else this.goRight((o) => this.aimTongs(at().add(V(.02, .06, .08)), o), .4, 0, () => undefined);
+    });
+  }
+  private takeWeight(k: Weight): void {
+    if (this.leftBusy) return;
+    this.leftBusy = true;
+    this.L.pose(WEIGHTS[k] < 10 ? 'pinch' : 'weight');
+    this.wl.go((o) => this.aimWeight(k, this.weightPlace(k), o), .6, .04, () => { this.leftBusy = false; this.left = k; this.trial.spots[k] = 'hand'; this.noise.clink(.12, 3200); });
+  }
+  private putWeight(spot: 'box' | 'left' | 'right'): void {
+    const k = this.left; if (!k || this.leftBusy) return;
+    this.leftBusy = true;
+    const at = (): T.Vector3 => { const was = this.trial.spots[k]; this.trial.spots[k] = spot; const p = this.weightPlace(k); this.trial.spots[k] = was; return p; };
+    this.wl.go((o) => this.aimWeight(k, at(), o), .6, .035, () => {
+      this.leftBusy = false; this.left = null; this.trial.spots[k] = spot; this.noise.clink(.2, spot === 'box' ? 1400 : 3000);
+      if (spot !== 'box') this.trial.swing += (spot === 'left' ? -1 : 1) * .05;
+      this.L.pose('rest'); this.wl.go((o) => this.restAim(-1, o), .6, .02);
+    });
+  }
+  private write(): void {
+    const t = this.trial;
+    if (t.level() === null || t.level()! <= 0) { this.look('Весы ещё не стоят ровно.'); return; }
+    this.freeRight(() => {
+      this.R.pose('pinch');
+      this.goRight((o) => this.aimPen(this.penRest.tip, o, true), .7, .05, () => {
+        this.right = 'pen';
+        const before = t.notes.length, e = t.note();
+        if (e && t.notes.length > before) this.sheet.write(e, t.notes.find((n) => !n.burnt));
+        this.wrote = .4; this.rightBusy = true;
+      });
+    });
+  }
+  private aimPen(tip: T.Vector3, out: Aim, lying = false): void { this.tool(this.R, 'pinch', tip, lying ? V(.62, .50, .60) : V(.34, .78, .52), V(.45, -.62, .5), Bench.SIT.pen.along, out); }
+  private look(s: string): void { this.lookLine = s; this.lookFor = 3.4; }
+
+  // ——— what may be pressed
+  private list(): void {
+    const t = this.trial, add = (x: Target): void => { this.targets.push(x); };
+    add({ id: 'dish', r: .044, hold: true, at: () => this.dishPlace().add(V(0, .010, 0)), say: () => {
+      if (t.place === 'hand') return null;
+      const what = t.load < .5 ? 'пустая чашка' : t.burnt < .03 ? 'чашка с медью' : 'та же чашка';
+      if (this.right === 'spoon' && t.spoon > .3) return [what, 'держите, чтобы сыпать'];
+      if (this.right === 'spoon' && t.place === 'coals') return [what, 'помешать'];
+      return [what, this.right === 'tongs' ? 'взять щипцами' : 'взять рукой'];
+    }, act: () => { if (this.right === 'spoon' && t.spoon > .3) return; if (this.right === 'spoon' && t.place === 'coals') this.stir(); else this.takeDish(); } });
+    const carrying = (): boolean => t.place === 'hand' && (this.right === 'tongs' || this.right === 'dish');
+    add({ id: 'pan', r: .062, at: () => this.pan(1), say: () => carrying() ? ['правая чаша весов', 'поставить'] : this.left ? ['правая чаша весов', 'положить гирю'] : null, act: () => { if (carrying()) this.placeDish('pan', () => this.pan(1)); else this.putWeight('right'); } });
+    add({ id: 'grate', r: .10, at: () => V(this.coals.x, this.coals.y + .04, this.coals.z), say: () => carrying() ? ['угли', 'поставить в огонь'] : t.place !== 'coals' ? ['угли в жаровне', ''] : null, act: () => { if (carrying()) this.placeDish('coals', () => V(this.coals.x, this.coals.y + .0398, this.coals.z)); } });
+    add({ id: 'slab', r: .062, at: () => this.slab.clone(), say: () => carrying() ? ['каменная плитка', 'поставить остывать'] : null, act: () => this.placeDish('slab', () => this.slab.clone()) });
+    add({ id: 'spoon', r: .045, at: () => this.spoonRest.tip.clone().addScaledVector(this.spoonRest.back, .07), say: () => this.right === 'spoon' ? ['', 'положить ложку'] : carrying() || this.right === 'pen' ? null : ['железная ложка', 'взять'], act: () => { if (this.right === 'spoon') this.putSpoon(); else this.freeRight(() => this.grab('spoon')); } });
+    add({ id: 'tongs', r: .055, at: () => this.tongsRest.tip.clone().addScaledVector(this.tongsRest.back, .27), say: () => this.right === 'tongs' ? (carrying() ? null : ['', 'положить щипцы']) : carrying() || this.right === 'pen' ? null : ['щипцы', 'взять'], act: () => { if (this.right === 'tongs') this.putTongs(); else this.freeRight(() => this.grab('tongs')); } });
+    add({ id: 'cup', r: .040, hold: true, at: () => this.cup.clone().add(V(0, .018, 0)), say: () => this.right === 'spoon' ? ['медные опилки', t.spoon < SPOONFUL * .55 ? 'зачерпнуть' : 'держите, чтобы ссыпать назад'] : ['медные опилки', carrying() ? '' : 'взять ложку'], act: () => { if (this.right === 'spoon') { if (t.spoon < SPOONFUL * .55) this.scoop(); } else if (!carrying()) this.freeRight(() => this.grab('spoon')); } });
+    for (const k of Object.keys(WEIGHTS) as Weight[]) add({ id: k, r: WEIGHTS[k] >= 10 ? .0125 : .011, at: () => this.weightPlace(k).add(V(0, .006, 0)), say: () => t.spots[k] === 'hand' ? null : this.left ? null : [drachms(WEIGHTS[k]), t.spots[k] === 'box' ? 'взять' : 'снять'], act: () => this.takeWeight(k) });
+    add({ id: 'panL', r: .058, at: () => this.pan(-1), say: () => this.left ? ['левая чаша весов', 'положить гирю'] : null, act: () => this.putWeight('left') });
+    add({ id: 'box', r: .085, at: () => this.beds.g40!.clone().add(V(.01, 0, .01)), say: () => this.left ? ['ящик с гирями', 'вернуть'] : null, act: () => this.putWeight('box') });
+    add({ id: 'book', r: .105, at: () => V(-.155, TOP + .02, -.215), say: () => carrying() ? null : ['лабораторный журнал', t.level() !== null && t.level()! > 0 ? 'записать вес' : ''], act: () => { if (!carrying()) this.write(); } });
+    const see = (id: string, x: number, y: number, z: number, r: number, what: string, line: string): void => add({ id, r, far: true, at: () => V(x, y, -z), say: () => this.right || this.left ? null : [what, line ? 'рассмотреть' : ''], act: () => { if (line) this.look(line); } });
+    see('sealed', .29, .84, .70, .060, 'запаянный сосуд', 'Горлышко заплавлено в огне. Медь внутри, и воздух тот же.');
+    see('drops', .155, .775, .375, .075, 'капли цветного стекла', 'Осадки металлов сплавляли с белым стеклом. От меди выходило зелёное, голубое и бурое.');
+    see('conical', 0, .87, 1.13, .06, 'осадок в рюмке', 'Муть оседает вниз, сверху остаётся чистая вода.');
+    see('retort', -.47, .93, 1.52, .12, 'реторта', 'Из неё перегоняли кислоты: пар остывал в длинном горле.');
+    see('mortar', -.13, .80, 1.02, .055, 'ступка', 'Всё, что пойдёт в огонь, сперва растирали в пыль.');
+    see('vitriol', .25, .81, 1.02, .045, 'медный купорос', 'Синий от меди и воды. Без воды он белый.');
+    see('books', -.86, 1.20, 1.36, .13, 'книги', 'Телячья кожа и пергамен. Что именно он держал у окна, неизвестно.');
+    see('window', -1.0, 2.0, 1.17, .5, 'окно', 'Свет нужен слева: рука с гирей не бросает тень на чашу.');
+    see('furnace', 2.95, 1.35, 4.2, .42, 'ветряная печь', 'Тяга сама раздувает жар. Здесь плавили стекло.');
+    see('athanor', 3.5, 1.6, 3.2, .4, 'атанор', 'Уголь сыплется сверху сам, и печь держит ровный жар долго.');
+    see('fire', 2.72, .95, 1.95, .3, 'горн на очаге', 'Жар до белого, если работать мехами.');
+    see('bellows', 2.52, 1.0, 3.55, .2, 'мехи', 'Больше воздуха, жарче огонь.');
+    see('shelf', .95, 1.75, 7.0, .9, 'полки с посудой', 'Стекло трескалось от жара, запас держали большой.');
+    see('crucibles', -.36, .82, 3.0, .45, 'тигли', 'Глина с песком. Каждый живёт несколько плавок.');
+    see('coalbox', .25, .6, 4.9, .45, 'древесный уголь', 'Горит без пламени и почти без дыма.');
+    see('barrel', 2.35, .5, -1.95, .4, 'бочка с водой', 'На случай пожара и для холодильника реторты.');
+    see('logs', 3.9, .3, -2.0, .55, 'берёзовые дрова', '');
+    see('bigmortar', .18, .7, -1.75, .25, 'чугунная ступа', 'Для руды и битого стекла.');
+    see('coat', -.42, 1.3, -2.2, .3, 'кафтан на колышке', 'У печей работали в рубахе.');
+    see('door', 1.18, 1.1, -2.2, .55, 'дверь', 'За ней Ботанический сад и осень.');
+  }
+  find(id: string): Target | undefined { return this.targets.find((x) => x.id === id); }
+  /** what the ray meets, the nearest to its line first */
+  pick(ray: T.Ray): Target | null {
+    this.ray.copy(ray);
+    let best: Target | null = null, score = 1;
+    const p = V(0, 0, 0);
+    for (const x of this.targets) {
+      const c = x.at(), along = c.clone().sub(ray.origin).dot(ray.direction);
+      if (along < .05 || (!x.far && along > 2.6)) continue;
+      const d = ray.closestPointToPoint(c, p).distanceTo(c), s = d / x.r + (x.r > .3 ? .35 : 0) + along * .02;
+      if (s < score && x.say()) { score = s; best = x; }
+    }
+    return best;
+  }
+  press(x: Target): void {
+    this.pressed = true;
+    if (this.rightBusy && !/^g\d|panL|box/.test(x.id)) return;
+    /* out of reach: walk up to it first */
+    const c = x.at(), w = this.walk, d = Math.hypot(c.x - w.body.x, c.z - w.body.y);
+    if (x.far && !w.atTable() && d < 3.2) { x.act(); return; }
+    if (x.far && d < 2.2) { x.act(); return; }
+    if (!x.far && w.atTable() && w.body.y > 0 && d < 1.25) { x.act(); return; }
+    if (x.far) { const k = Math.max(0, 1 - 1.5 / d); w.walkTo(w.body.x + (c.x - w.body.x) * k, w.body.y + (c.z - w.body.y) * k); } else w.walkTo(Math.max(-.2, Math.min(.2, c.x - .15)), .13);
+    this.pending = () => x.act();
+  }
+  release(): void { this.pressed = false; }
+  /** put back whatever is in the hands */
+  drop(): void {
+    if (this.left) this.putWeight('box');
+    if (this.rightBusy) return;
+    if (this.right === 'spoon') this.putSpoon(); else if (this.right === 'tongs') { if (this.trial.place === 'hand') this.placeDish('slab', () => this.slab.clone()); else this.putTongs(); } else if (this.right === 'dish') this.placeDish('slab', () => this.slab.clone());
+  }
+
+  // ——— every frame
+  private carry(max: number, high: number): T.Vector3 {
+    /* the held thing goes where the pointer is, over the table; out in the hall it stays before the breast */
+    const o = this.ray.origin, d = this.ray.direction, w = this.walk;
+    let t = d.y < -.02 ? (TOP + high - o.y) / d.y : 9;
+    const p = o.clone().addScaledVector(d, Math.min(t, max));
+    if (!w.atTable()) p.copy(V(.13, -.36, -.52).applyAxisAngle(Y, w.yaw)).add(w.eye);
+    if (this.over && !this.over.far && w.atTable()) p.lerp(this.over.at().add(V(0, high * .85, 0)), .8);
+    /* not through the case: its top and back stay in the way */
+    if (p.z < -.60 && p.x > -.36 && p.x < .25) p.y = Math.min(p.y, 1.18);
+    p.y = Math.max(p.y, TOP + .02);
+    return p;
+  }
+  step(dt: number, t: number, ray: T.Ray): void {
+    this.time = t; this.ray.copy(ray);
+    const tr = this.trial, w = this.walk;
+    if (this.pending && w.moving < .12 && !w.going) { const p = this.pending; this.pending = null; p(); }
+    tr.step(dt, t);
+    /* what the right hand holds follows the pointer */
+    if (!this.rightBusy) {
+      if (this.right === 'spoon') {
+        const over = this.over?.id === 'dish' ? 'dish' : this.over?.id === 'cup' ? 'cup' : this.over && !this.over.far ? null : 'table';
+        const want = this.tipping ?? (this.pressed && tr.spoon > .05 && over && !(over === 'cup' && tr.spoon < SPOONFUL * .55 && this.roll < .1) ? over : null);
+        this.roll += ((want ? 1.05 : 0) - this.roll) * (1 - Math.exp(-dt * 7));
+        if (want) {
+          const place = want === 'dish' ? this.dishPlace().add(V(0, .040, 0)) : want === 'cup' ? this.cup.clone().add(V(0, .050, 0)) : null;
+          if (place) this.wr.follow((o) => this.aimSpoon(place, o)); else this.wr.follow((o) => this.aimSpoon(this.carry(.95, .06), o));
+          if (this.roll > .55) {
+            const n = tr.pour(dt, want); this.crumbs += n * 4.2;
+            const f = want === 'dish' ? this.dishPlace().y + .008 : want === 'cup' ? this.cup.y + .014 : TOP, lip = this.tip.clone().add(this.turned(V(-.006, -.003, -.004)));
+            for (; this.crumbs > 1; this.crumbs--) this.grains.drop(lip, .0032, 0, 16, f, want === 'table');
+            if (n > 0) this.noise.pour(dt);
+          }
+          if (tr.spoon < .05) { this.tipping = null; const a = this.after; this.after = null; a?.(); }
+        } else this.wr.follow((o) => this.aimSpoon(this.carry(.95, .075), o));
+      } else if (this.right === 'tongs') this.wr.follow((o) => this.aimTongs(this.carry(1.15, .12), o));
+      else if (this.right === 'dish') this.wr.follow((o) => this.aimDish(this.carry(.8, .10), o));
+    }
+    if (this.stirring > 0) {
+      this.stirring -= dt;
+      const a = t * 9;
+      this.wr.follow((o) => this.aimSpoon(this.dishPlace().add(V(Math.cos(a) * .011, .0125, Math.sin(a) * .011)), o, .1));
+      if (Math.random() < dt * 9) this.noise.scrape(.12);
+      if (this.stirring <= 0) { tr.stir(); this.rightBusy = false; }
+    }
+    if (this.wrote > 0) {
+      const l = this.lineAt();
+      this.wr.follow((o) => this.aimPen(l, o));
+      if (this.sheet.writing) { this.wrote = .35; if (Math.random() < dt * 16) this.noise.scratch(); } else this.wrote -= dt;
+      if (this.wrote <= 0) this.goRight((o) => this.aimPen(this.penRest.tip, o, true), .6, .03, () => { this.right = null; this.lay(); this.rest(); });
+    }
+    if (this.left && !this.leftBusy) { const k = this.left; this.wl.follow((o) => this.aimWeight(k, this.carry(.9, .09).add(V(-.01, 0, 0)), o)); }
+    this.wr.step(dt); this.wl.step(dt);
+    this.shy = Math.max(0, this.shy - dt * 2);
+    this.arms(dt);
+    this.place(t);
+    /* a jerk scatters what is carried loose */
+    this.speed += (this.was.distanceTo(this.tip) / Math.max(dt, 1e-3) - this.speed) * Math.min(1, dt * 18);
+    this.was.copy(this.tip);
+    const open = this.right === 'spoon' && tr.spoon > .2 && this.roll < .3 ? 'spoon' : tr.place === 'hand' && tr.load > .2 ? 'dish' : null;
+    if (open && this.speed > 1.35 && dt < .09) {
+      const n = tr.jolt(open, (this.speed - 1.35) * dt * (open === 'spoon' ? 60 : 85));
+      this.crumbs += n * 3;
+      const push = this.wr.now.at.clone().sub(this.last).multiplyScalar(.6 / Math.max(dt, 1e-3)).clampLength(0, .9);
+      for (; this.crumbs > 1; this.crumbs--) this.grains.drop(this.tip, .012, open === 'dish' ? tr.burnt : 0, open === 'dish' ? tr.heat : 16, 0, true, push);
+      if (n > .05) this.noise.pour(dt);
+    }
+    this.last.copy(this.wr.now.at);
+    this.grains.step(dt, (x, z, y) => y > TOP - .01 && x > -.56 && x < .335 && z > -1.86 && z < 0 ? (Math.abs(x - this.slab.x) < .065 && Math.abs(z - this.slab.z) < .065 ? this.slab.y : TOP) : 0);
+    this.story(dt);
+  }
+  private readonly last = V(0, 0, 0);
+  /** where the pen's nib is on the page */
+  private lineAt(): T.Vector3 {
+    const [jx, jy, , ja] = this.files.places.journal as [number, number, number, number], a = ja * Math.PI / 180, u = .30 + .42 * ((this.time * .55) % 1), v = .5 - (.52 + .054 * Math.min(8, Math.max(0, this.trial.notes.length * 1.6 - 1)));
+    const x = u * .185, y = v * .262, bx = jx + Math.cos(a) * x - Math.sin(a) * y, by = jy + Math.sin(a) * x + Math.cos(a) * y;
+    return V(bx, TOP + .032 + .0012 * Math.abs(Math.sin(this.time * 14)), -by);
+  }
+  private arms(dt: number): void {
+    const w = this.walk, side = (s: 1 | -1): T.Vector3 => V(s * .185, -.245, .055).applyAxisAngle(Y, w.yaw).add(w.eye);
+    this.R.set(this.wr.now, side(1), V(.80, -.62, .12).applyAxisAngle(Y, w.yaw), dt);
+    this.L.set(this.wl.now, side(-1), V(-.80, -.62, .12).applyAxisAngle(Y, w.yaw), dt);
+    /* the body leans after the arm that reaches */
+    const k = 1 - Math.exp(-dt * 6), l = this.R.lean.lengthSq() > this.L.lean.lengthSq() ? this.R.lean : this.L.lean;
+    w.pull.lerp(V(w.pull.x * .55 * .9 + l.x, Math.min(0, l.y) * .4, w.pull.z * .55 * .9 + l.z).clampLength(0, .34), k);
+  }
+  private readonly balls = (i: number, p: T.Vector3 | null, r = 0): void => { this.f.balls.value[i]!.set(p?.x ?? 0, p?.y ?? 0, p?.z ?? 0, p ? r : 0); };
+  private place(t: number): void {
+    const tr = this.trial, th = this.things, set = (g: T.Group, m: T.Matrix4): void => { g.matrix.copy(m); g.matrixWorldNeedsUpdate = true; };
+    set(th.beam!, this.m.makeRotationZ(-tr.tilt).setPosition(this.knife));
+    const hookAt = (s: 1 | -1): T.Vector3 => V(this.knife.x + s * this.arm * Math.cos(tr.tilt), this.knife.y - s * this.arm * Math.sin(tr.tilt), this.knife.z);
+    /* the pans hang plumb; they swing a very little after the beam moves */
+    const sway = Math.max(-.02, Math.min(.02, tr.swing * .06));
+    set(th.pan!, this.m.makeRotationZ(sway).setPosition(hookAt(-1))); set(th.pan2!, this.m.makeRotationZ(sway).multiply(new T.Matrix4().makeRotationY(.5)).setPosition(hookAt(1)));
+    set(th.tare!, this.m.makeTranslation(this.pan(-1)));
+    const S = Bench.SIT, held = (arm: Arm, s: { hold: string; fit: T.Matrix4 }, out: T.Matrix4): T.Matrix4 => arm.held(s.hold, out).multiply(s.fit);
+    if (this.right === 'spoon') held(this.R, S.spoon, this.spoonM);
+    if (this.right === 'tongs') held(this.R, S.tongs, this.tongsM);
+    if (this.right === 'pen') held(this.R, S.pen, this.penM);
+    set(th.spoon!, this.spoonM); set(th.tongs!, this.tongsM); set(th.pen!, this.penM);
+    if (tr.place !== 'hand') this.dishM.makeTranslation(this.dishPlace());
+    else if (this.right === 'tongs') { const p = V(0, 0, 0).setFromMatrixPosition(this.tongsM), b = Z.clone().transformDirection(this.tongsM); this.dishM.makeRotationY(Math.atan2(b.x, b.z)).setPosition(p.x, p.y - .0105, p.z); } else held(this.R, S.dish, this.dishM);
+    set(th.dish!, this.dishM);
+    const tweezers = this.left !== null && WEIGHTS[this.left] < 10 || this.leftBusy && this.pinching;
+    this.pinching = tweezers;
+    th.tweezers!.visible = tweezers;
+    if (tweezers) set(th.tweezers!, held(this.L, S.tweezers, new T.Matrix4()));
+    for (const k of Object.keys(WEIGHTS) as Weight[]) {
+      if (tr.spots[k] !== 'hand') { const p = this.weightPlace(k); set(th[k]!, this.m.makeRotationY(WEIGHTS[k] * 1.7).setPosition(p)); continue; }
+      if (WEIGHTS[k] < 10) { const g = held(this.L, S.tweezers, this.m), p = V(0, 0, 0).setFromMatrixPosition(g); set(th[k]!, new T.Matrix4().makeRotationY(this.walk.yaw + WEIGHTS[k]).setPosition(p.x, p.y - .0015, p.z)); } else {
+        const p = V(0, 0, 0).setFromMatrixPosition(this.L.held('weight', this.m)), r = this.files.items[k]!.r ?? .004;
+        set(th[k]!, new T.Matrix4().makeRotationY(WEIGHTS[k]).setPosition(p.x, p.y - r * 1.5, p.z));
+      }
+    }
+    /* the hills of filings: a cubic centimetre holds about 42 grains of copper filings */
+    const hillOf = (h: typeof this.hill, grains: number, flat: number, most: number): void => { const v = grains / 42, r = Math.min(most, Math.cbrt(v / flat) / 100); h.u.radius.value = r; h.u.height.value = v / 1e6 / (1.45 * r * r + 1e-9); h.mesh.visible = grains > .15; };
+    hillOf(this.hill, tr.load, .62, .0265); hillOf(this.spoonful, tr.spoon, .5, .0094);
+    this.hill.u.burnt.value = tr.burnt; this.hill.u.heat.value = tr.heat;
+    const full = tr.cup / 420;
+    this.bowl.u.radius.value = .0215 + .0125 * full; this.bowl.u.height.value = .004; this.bowl.mesh.position.y = this.cup.y + .0075 + .0145 * full; this.bowl.mesh.visible = tr.cup > 1;
+    this.tip.setFromMatrixPosition(this.right === 'spoon' ? this.spoonM : tr.place === 'hand' ? this.dishM : this.right === 'tongs' ? this.tongsM : this.R.hand.matrix);
+    /* the soft shades */
+    for (let i = 0; i < 6; i++) { this.f.balls.value[i]!.copy(this.L.balls[i]!); this.f.balls.value[i + 6]!.copy(this.R.balls[i]!); }
+    const d = V(0, 0, 0).setFromMatrixPosition(this.dishM);
+    this.balls(12, d.add(V(0, .004, 0)), .034);
+    this.balls(13, this.pan(-1).add(V(0, -.034, 0)), .040); this.balls(14, this.pan(1).add(V(0, -.034, 0)), .040);
+    const along = (m: T.Matrix4, z: number): T.Vector3 => V(0, 0, z).applyMatrix4(m);
+    this.balls(15, along(this.spoonM, 0), .0095); this.balls(16, along(this.tongsM, -.12), .014); this.balls(17, along(this.tongsM, -.24), .014);
+    this.balls(18, this.left ? V(0, 0, 0).setFromMatrixPosition(th[this.left]!.matrix) : null, .007);
+    for (let i = 0; i < 6; i++) { const k = (['g120', 'g60', 'g40', 'g30', 'g20', 'g10'] as const)[i]!; this.balls(19 + i, tr.spots[k] === 'hand' ? null : this.weightPlace(k).add(V(0, .005, 0)), .0055); }
+    this.balls(25, along(this.penM, -.12).add(V(0, .004, 0)), .010);
+    this.f.time.value = t;
+  }
+  private pinching = false;
+
+  /** the few words: what the scales are saying, and one line that leads on */
+  private story(dt: number): void {
+    const t = this.trial, w = this.words, n = t.notes, first = n.find((e) => !e.burnt), last = [...n].reverse().find((e) => e.burnt && !e.hot);
+    this.lookFor -= dt;
+    if (this.lookFor > 0) { w.say(this.lookLine); return; }
+    let s = 'На левой чаше сто гран. Сколько меди их уравновесит?';
+    if (t.copper > 1) s = 'Сыпьте, пока весы не станут ровно.';
+    if (t.copper > 1 && t.level() !== null && !first) s = 'Стоят ровно. Запишите вес в журнал.';
+    if (first) s = 'А что будет с медью в огне?';
+    if (first && t.place === 'coals') s = t.burnt > .25 ? 'Блеска больше нет.' : '';
+    if (first && t.burnt > .02 && t.place !== 'coals') s = t.place === 'pan' ? 'Та же медь. Весы стоят не так, как раньше.' : 'Та же медь. Тот же ли вес?';
+    if (first && t.burnt > .02 && t.place === 'pan' && t.level() !== null) s = 'Снова ровно. Запишите и это.';
+    if (first && last) s = last.grains > first.grains ? 'Была медь, стал чёрный порошок. И он тяжелее. Откуда лишнее?' : last.grains < first.grains ? 'Стало меньше, чем было. Куда делось?' : 'Сколько было, столько и стало.';
+    if (this.told !== n.length) this.told = n.length;
+    w.say(s);
+  }
+  /** the figures by the pans, for the page to place: only what the viewer himself has laid there */
+  tags(on: (p: T.Vector3) => [number, number]): void {
+    const t = this.trial, w = this.words, near = this.walk.atTable() && !this.sheet.writing;
+    const g = t.on('left'), level = t.level();
+    w.left(near && g > 0 ? on(this.pan(-1).add(V(0, -.010, .055))) : null, 'гири', both(g));
+    const what = t.load < .5 ? '' : t.burnt < .02 ? 'медь' : 'та же медь из огня';
+    const odds = t.odds(this.time);
+    w.right(near && what && t.place === 'pan' ? on(this.pan(1).add(V(0, -.010, .055))) : null, what, level !== null ? `столько же` : odds > 0 ? 'тяжелее' : 'легче');
+    const mins = Math.round(t.fired * HASTE / 60);
+    w.pot(near && t.place === 'coals' && mins > 0 ? on(this.dishPlace().add(V(0, -.03, .10))) : null, 'в огне', mins < 60 ? `${mins} мин` : `${Math.floor(mins / 60)} ч ${mins % 60} мин`);
+  }
+}

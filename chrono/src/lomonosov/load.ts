@@ -1,18 +1,53 @@
 import * as T from 'three';
+import airBin from './air.bin?url&no-inline';
+import grids from './air.json';
 import bin from './bench.bin?url&no-inline';
-import parts from './bench.json';
-import colour from './lab-colour.webp?url&no-inline';
-import rough from './lab-rough.webp?url&no-inline';
-import day from './lab-day.webp?url&no-inline';
-import fire from './lab-fire.webp?url&no-inline';
+import bench from './bench.json';
+import liveBin from './live.bin?url&no-inline';
+import live from './live.json';
+import colourA from './lab-colour-a.webp?url&no-inline';
+import colourB from './lab-colour-b.webp?url&no-inline';
+import colourOwn from './lab-colour-own.webp?url&no-inline';
+import dayA from './lab-day-a.webp?url&no-inline';
+import dayB from './lab-day-b.webp?url&no-inline';
+import fireA from './lab-fire-a.webp?url&no-inline';
+import fireB from './lab-fire-b.webp?url&no-inline';
+import normalOwn from './lab-normal-own.webp?url&no-inline';
 import probe from './lab-probe.webp?url&no-inline';
+import roughA from './lab-rough-a.webp?url&no-inline';
+import roughB from './lab-rough-b.webp?url&no-inline';
+import roughOwn from './lab-rough-own.webp?url&no-inline';
 import yard from './lab-yard.webp?url&no-inline';
 
-export interface Part { kind: string; group: string; mat: string; tint?: string; geometry: T.BufferGeometry }
+export interface Part { kind: string; set: string; item: string; mat: string; tint?: string; geometry: T.BufferGeometry }
+export interface Maps { colour: T.Texture; rough: T.Texture; day: T.Texture; fire: T.Texture }
+export interface Air { map: T.Data3DTexture; lo: T.Vector3; step: number; n: T.Vector3 }
+interface Raw { kind: string; set?: string; item?: string; mat?: string; tint?: string; min: number[]; size: number[]; vertices: number; indices: number; position: number; normal: number; uv: number; index: number; joints?: number; weights?: number }
 
-/* The bench is modelled and its light reckoned in Blender (tools/lomonosov/). The page reads one file of shapes (positions in 16 bits
-   within each part's own box) and the maps: colour, roughness, the light of the windows and the light of the fires apart. */
-export async function bench(renderer: T.WebGLRenderer) {
+const vec = (a: number[]): T.Vector3 => new T.Vector3(a[0], a[1], a[2]);
+
+function shape(p: Raw, buffer: ArrayBuffer): Part {
+  const g = new T.BufferGeometry(), v = p.vertices;
+  g.setAttribute('position', new T.InterleavedBufferAttribute(new T.InterleavedBuffer(new Uint16Array(buffer, p.position, v * 4), 4), 3, 0, true));
+  /* the fourth byte says what grows, was woven or fired there (bake.py grain_of): the shader draws its fine grain */
+  const normal = new T.InterleavedBuffer(new Int8Array(buffer, p.normal, v * 4), 4);
+  g.setAttribute('normal', new T.InterleavedBufferAttribute(normal, 3, 0, true));
+  g.setAttribute('grain', new T.InterleavedBufferAttribute(normal, 1, 3, false));
+  g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(buffer, p.uv, v * 2), 2, true));
+  if (p.joints !== undefined && p.weights !== undefined) {
+    g.setAttribute('joint', new T.BufferAttribute(new Uint8Array(buffer, p.joints, v * 4), 4, false));
+    g.setAttribute('weight', new T.BufferAttribute(new Uint8Array(buffer, p.weights, v * 4), 4, true));
+  }
+  g.setIndex(new T.BufferAttribute(new Uint32Array(buffer, p.index, p.indices), 1));
+  /* the box the positions are counted in goes to the shader (finish.ts `lo`, `span`) */
+  g.userData = { lo: vec(p.min), span: vec(p.size) };
+  g.boundingSphere = new T.Sphere(vec(p.min).addScaledVector(vec(p.size), .5), vec(p.size).length() / 2);
+  return { kind: p.kind, set: p.set ?? '', item: p.item ?? '', mat: p.mat ?? '', ...(p.tint ? { tint: p.tint } : {}), geometry: g };
+}
+
+/* The laboratory is modelled and its light reckoned in Blender (tools/lomonosov/). What stands still carries its light in maps, the
+   windows' and the fires' apart; what moves takes its light from a lattice of the air (`air`). */
+export async function laboratoryFiles(renderer: T.WebGLRenderer) {
   const image = async (url: string, srgb = false, up = true): Promise<T.Texture> => {
     const t = await new T.TextureLoader().loadAsync(url);
     t.flipY = up;
@@ -20,27 +55,30 @@ export async function bench(renderer: T.WebGLRenderer) {
     t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     return t;
   };
-  const [buffer, ...maps] = await Promise.all([
-    fetch(bin).then((r) => { if (!r.ok) throw new Error(bin); return r.arrayBuffer(); }),
-    image(colour, true), image(rough), image(day), image(fire), image(yard, true, false), image(probe, false, false),
+  const bytes = async (url: string): Promise<ArrayBuffer> => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.arrayBuffer(); };
+  const [still, moving, lattice, ...m] = await Promise.all([
+    bytes(bin), bytes(liveBin), bytes(airBin),
+    image(colourA, true), image(roughA), image(dayA), image(fireA),
+    image(colourB, true), image(roughB), image(dayB), image(fireB),
+    image(colourOwn, true), image(roughOwn), image(normalOwn), image(probe, false, false), image(yard, true, false),
   ]);
-  const list: Part[] = parts.parts.map((p) => {
-    const g = new T.BufferGeometry(), v = p.vertices;
-    g.setAttribute('position', new T.InterleavedBufferAttribute(new T.InterleavedBuffer(new Uint16Array(buffer, p.position, v * 4), 4), 3, 0, true));
-    /* the fourth byte says what grows, was woven or fired there (bake.py grain_of): the shader draws its fine grain */
-    const normal = new T.InterleavedBuffer(new Int8Array(buffer, p.normal, v * 4), 4);
-    g.setAttribute('normal', new T.InterleavedBufferAttribute(normal, 3, 0, true));
-    g.setAttribute('grain', new T.InterleavedBufferAttribute(normal, 1, 3, false));
-    g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(buffer, p.uv, v * 2), 2, true));
-    g.setIndex(new T.BufferAttribute(new Uint32Array(buffer, p.index, p.indices), 1));
-    /* the box the positions are counted in goes to the shader (finish.ts `lo`, `span`); culling is not worth a pass: all of it is in view */
-    g.userData = { lo: new T.Vector3(...(p.min as [number, number, number])), span: new T.Vector3(...(p.size as [number, number, number])) };
-    g.boundingSphere = new T.Sphere(new T.Vector3(), 100);
-    return { kind: p.kind, group: p.group, mat: p.mat, ...('tint' in p && p.tint ? { tint: p.tint } : {}), geometry: g };
+  const set = (i: number): Maps => ({ colour: m[i]!, rough: m[i + 1]!, day: m[i + 2]!, fire: m[i + 3]! });
+  m[11]!.wrapS = T.RepeatWrapping;
+  m[11]!.minFilter = T.LinearMipmapLinearFilter;
+  let at = 0;
+  const air: Air[] = grids.map((g) => {
+    const [x, y, z] = g.n as [number, number, number], count = x * y * z * 6 * 4;
+    const t = new T.Data3DTexture(new Uint16Array(lattice, at, count), x, y, z * 6);
+    at += count * 2;
+    t.type = T.HalfFloatType; t.format = T.RGBAFormat; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true;
+    return { map: t, lo: vec(g.lo), step: g.step, n: new T.Vector3(x, y, z) };
   });
-  const [col, rgh, dayMap, fireMap, yardMap, probeMap] = maps as [T.Texture, T.Texture, T.Texture, T.Texture, T.Texture, T.Texture];
-  probeMap.wrapS = T.RepeatWrapping;
-  probeMap.minFilter = T.LinearMipmapLinearFilter;
-  return { list, colour: col, rough: rgh, day: dayMap, fire: fireMap, yard: yardMap, probe: probeMap };
+  return {
+    still: (bench.parts as Raw[]).map((p) => shape(p, still)), moving: (live.parts as Raw[]).map((p) => shape(p, moving)),
+    a: set(0), b: set(4), own: { colour: m[8]!, rough: m[9]!, normal: m[10]! }, probe: m[11]!, yard: m[12]!, air,
+    places: bench.places, items: live.items as Record<string, { origin: number[]; gran?: number; r?: number }>, rig: live.rig as Rig,
+  };
 }
-export type Bench = Awaited<ReturnType<typeof bench>>;
+export interface Pose { turns: number[][]; at?: number[]; turn?: number[] }
+export interface Rig { fingers: string[]; joints: Record<'L' | 'R', number[][]>; poses: Record<'L' | 'R', Record<string, Pose>> }
+export type Files = Awaited<ReturnType<typeof laboratoryFiles>>;

@@ -1,5 +1,5 @@
 """Takes the grain out of a baked light map with Open Image Denoise, as Cycles calls it on any picture: the map is hung
-before a flat camera and rendered. python calm.py <work dir> day|fire"""
+before a flat camera and rendered. python calm.py <work dir> day-a (day-b, fire-a, fire-b)"""
 import sys
 import bpy
 import numpy as np
