@@ -728,11 +728,14 @@ export function musket(b: Builder, detail: Detail): void {
       b.box(0.012, 0.07, 0.02, [0, 0.44, 0.03], B.musket, P.steel, [1, 1], 0.4);                            // the trigger guard
       for (const y of [0.8, 1.2]) b.lathe([[y, 0.0205, 0.027, -0.023], [y + 0.014, 0.0205, 0.027, -0.023]], 0, B.musket, P.steel, 6, false, false);   // the bands
       b.cap([0, 0.62, -0.05], [0, 1.44, -0.05], 0.004, 0.004, B.musket, P.steel, 4, 0);                    // the ramrod
-      b.as('bayonet', () => b.lathe([[1.42, 0.014, 0.014, -0.06], [1.48, 0.014, 0.014, -0.06]], 0, B.musket, P.steel, 6));         // the bayonet's socket
     }
+    // The socket engages both the muzzle and the offset blade.
+    b.as('bayonet', () => b.lathe([[1.42, 0.014, 0.014, -0.052], [1.48, 0.014, 0.014, -0.052]], 0, B.musket, P.steel, hero ? 6 : 4));
   } else {
     b.box(0.045, 1.3, 0.06, [0, 0.65, 0], B.musket, P.wood, [0.8, 0.6]);
-    b.box(0.012, 0.5, 0.012, [0, 1.68, -0.05], B.musket, P.steel);
+    // Start inside the tapered fore-end, then follow the detailed mesh to its muzzle and point.
+    b.lathe([[1.24, 0.013, 0.015, -0.016], [1.47, 0.01, 0.011, -0.036]], 0, B.musket, P.steel, 4, true, false);
+    b.as('bayonet', () => b.lathe([[1.445, 0.012, 0.011, -0.042], [1.93, 0.002, 0.002, -0.06]], 0, B.musket, P.steel, 4, false, false));
   }
   b.box(0.16, 0.16, 0.16, [0, 1.5, -0.036], B.musket, P.flash);
 }
