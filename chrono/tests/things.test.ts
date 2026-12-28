@@ -355,9 +355,11 @@ describe('a glass to look through: the spyglass on the field (F-37)', () => {
 describe('a map in the hand, its plan on the land (F-38)', () => {
   const things = (era1812 as unknown as SynchronyCartridge).fieldThings ?? [];
   it('the plan of the field is a thing one takes up and spreads; nothing else is a map', () => {
-    expect([...MAP_SHAPES]).toEqual(['field-map']);
-    const maps = things.filter((x) => isMap(x));
+    /* (F-42 added the plan of 1812 beside it: tests/planlaid.test.ts) */
+    expect([...MAP_SHAPES]).toEqual(['field-map', 'field-map-1812']);
+    const maps = things.filter((x) => x.shape === 'field-map');
     expect(maps.map((x) => x.id)).toEqual(['borodino-map-neelov']);
+    expect(things.filter((x) => isMap(x)).map((x) => x.id)).toEqual(['borodino-map-neelov', 'borodino-plan-1812']);
     const m = maps[0]!;
     expect(m.action?.label).toBe('Разложить на земле'); expect(m.action?.undo).toBe('Свернуть карту');
     /* the sheet is the one the ground is tied to, cited as the cartridge cites it: by the leaf of its scan, checked */
@@ -367,7 +369,7 @@ describe('a map in the hand, its plan on the land (F-38)', () => {
     expect(m.caption).toMatch(/1839/); expect(m.caption).toMatch(/в день боя такого листа здесь не было/);
     expect(m.kept?.how).toBe('ground'); expect(m.kept?.basis).toMatch(/быть не могло/); expect(m.kept?.basis).toMatch(/допущение редакции/);
     expect(m.detail).toMatch(/не с этого листа/); expect(m.detail).toMatch(/схема, не факсимиле/);
-    for (const x of things) if (!isMap(x)) expect(x.shape, x.id).not.toBe('field-map');
+    for (const x of things) if (!isMap(x)) expect(x.shape, x.id).not.toMatch(/^field-map/);
   });
 
   it('the sheet: folded it is a packet, spread it is Neelov\'s frame with its villages, works, river and road', () => {
@@ -389,7 +391,7 @@ describe('a map in the hand, its plan on the land (F-38)', () => {
     expect(tac).toMatch(/private readonly over = true\) \{/);
     expect(tac).toMatch(/if \(over\) host\.classList\.add\('cg-g-tactics'\);/);
     expect(tac).toMatch(/dispose\(\): void \{ this\.element\.remove\(\); if \(this\.over\) this\.host\.classList\.remove\('cg-g-tactics'\); \}/);
-    expect(view).toMatch(/const spread = !this\.tactics && !!this\.things\?\.spread && !!this\.ground;/);
+    expect(view).toMatch(/const spread = !this\.tactics && !!this\.things\?\.spreadOf\('signs'\) && !!this\.ground;/);
     expect(view).toMatch(/this\.planLaid = new GroundTactics\(this\.layer, this\.o\.battle, this\.o\.ix, this\.ground!, \(side\) => this\.colourOf\(side\), false\);/);
     expect(view).toMatch(/else if \(!spread && this\.planLaid\) \{ this\.planLaid\.dispose\(\); this\.planLaid = null; \}/);
     /* whatever lies before the eye is on the sheet, however far; what lies behind it is not */

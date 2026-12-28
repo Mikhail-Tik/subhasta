@@ -29,7 +29,7 @@ import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
-import { extentOf, hash11, mirror, LED, led, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
+import { extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
@@ -121,6 +121,8 @@ export interface UnitPose {
   s?: number;
   on?: boolean;
   onTo?: boolean;
+  /** L-87: a way open through the body for its own side (drill.ts gateOf()); a standing body only */
+  gate?: Gate;
 }
 
 /** A man (or a horse with its rider) where he fell: when, and which unit's dress and figure he wears. */
@@ -347,6 +349,26 @@ float mirrored(float form, float n, float x, vec4 g, vec4 h) {
   return per > 0.5 ? x - (2.0 * floor(n / per) - (g.x - 1.0)) * g.z : -x;
 }
 
+/* the passage of lines (drill.ts gateOf(), behind(), the same reckoning): how far he goes to his right and back, the whole of it, and how much of it he has gone;
+   gTurn — how he stands there */
+float gTurn = 0.0;
+vec4 gateOf(vec4 w, float code, vec2 a, float form, float alive, float seed, bool horse, vec4 g, vec4 h) {
+  float c = code - 2.0, every = floor(c / 60.0), r = c - every * 60.0, split = floor(r / 3.0 + 0.01) * 0.125 - 1.0, mode = r - 3.0 * floor(r / 3.0 + 0.01);
+  every *= 0.25;
+  float C = cos(w.z), S = sin(w.z), u = a.x * C - a.y * S - w.x, R = max(g.y, 1.0), k = split * w.y;
+  if (every > 0.0) u -= every * floor(u / every + 0.5);
+  float m = u < k ? -(k + w.y) : w.y - k;
+  vec2 d;
+  if (mode < 0.5) {
+    if (abs(u) >= w.y) return vec4(0.0);
+    float last = ceil(alive / max(h.x, 1.0)) - 1.0;
+    d.y = form > 0.5 && form < 1.5 ? last * g.w + floor(last / R) * 1.95 + 1.6 : R * g.w + 1.0; d.x = (m + d.y * S) / C;
+  } else if (mode < 1.5) d = vec2(m * C, -m * S);
+  else { float X = (ceil(alive / R) - 1.0) * 0.5 * g.z, side = a.x < split * X ? -1.0 : 1.0; d = vec2(side * (X + a.y) - a.x, X - side * a.x - a.y); gTurn = -side * PI * 0.5; }
+  float far = length(d);
+  return vec4(d, far, clamp((abs(w.w) - hash11(seed * 23.7) * ${GATE.late.toFixed(2)}) * (horse ? ${GATE.horse.toFixed(2)} : ${GATE.foot.toFixed(2)}) / max(far, 0.05), 0.0, 1.0));
+}
+
 ${WAY_GLSL}
 /* his place in a column on its way (crossing.ts onWay(), the same reckoning): on the ground, and his facing; u7 — the way's row and one,
    how far along it the column's head is */
@@ -383,11 +405,23 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (onA) a.xyz += st.xyz;
   vec3 wa = onA ? onWay(u7, u0.w, n, a, u1, u4, rigid, deck) : vec3(0.0);
   if (flipA && !off) a.x = mirrored(u0.w, n, a.x, u1, u4);
+  /* the passage of lines: where he goes while a way is open through his body (drill.ts gateOf(), the same reckoning) */
+  vec4 gate = u3.y <= 0.0 && u6.w > 1.5 && !onA ? gateOf(u5, u6.w, a.xy, u0.w, u3.z, seed, u6.z > 3.5, u1, u4) : vec4(0.0);
   if (!onA) a.xyz += st.xyz;
   vec2 pa = onA ? wa.xy - u0.xy : r2(a.xy, u0.z);
   float ya = onA ? wa.z : u0.z + a.z;
   vec2 p = pa;
   yaw = ya; rank = a.w;
+  if (gate.w > 0.0) {
+    vec2 d = r2(gate.xy, u0.z);
+    p += d * gate.w; yaw += gTurn * gate.w;
+    if (gate.w < 1.0 && gate.z > 0.3) {
+      /* he turns and walks there, and walks back when it closes */
+      float gone = gate.w * gate.z, left = gate.z - gone, wheel = u6.z > 3.5 ? min(4.0, gate.z * 0.4) : min(0.7, gate.z * 0.4), way = u5.w < 0.0 ? atan(-d.x, d.y) : atan(d.x, -d.y);
+      own = u5.w < 0.0 ? left : gone; moving = 1.0;
+      yaw = gone < wheel ? mixA(ya, way, gone / wheel) : left < wheel ? mixA(ya + gTurn, way, left / wheel) : way;
+    }
+  }
   if (u3.y > 0.0) {
     vec4 b = off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u3.x, n, seed, u3.z, u1, u4);
     if (b.w < -0.5) return false;
@@ -1497,8 +1531,9 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }) : null;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
     const ax = p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x;
-    let x = wa ? wa.x : p.x + ca * (ax + oa.x) - sa * (a.z + oa.z), z = wa ? wa.z : p.z + sa * (ax + oa.x) + ca * (a.z + oa.z);
-    const blend = p.formTo ? p.blend ?? 0 : 0;
+    const blend = p.formTo ? p.blend ?? 0 : 0, gate = p.gate && !p.formTo && !wa ? gateOf(p.gate, p.form, alive, g, ax, a.z, seed, s.kind === 'horse') : null;
+    const lx = ax + oa.x + (gate ? gate.x * gate.gone : 0), lz = a.z + oa.z + (gate ? gate.z * gate.gone : 0);
+    let x = wa ? wa.x : p.x + ca * lx - sa * lz, z = wa ? wa.z : p.z + sa * lx + ca * lz;
     if (blend > 0) {
       const b = at(p.formTo!);
       if (!b) return false;
@@ -1554,6 +1589,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;
       d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
+      if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
