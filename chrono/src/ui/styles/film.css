@@ -99,11 +99,14 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-head{position:absolute;top:.1rem;bottom:.1rem;width:1px;margin-left:-.5px;background:var(--gold)}
 .cg-head::before{content:"";position:absolute;left:50%;top:50%;width:.58rem;height:.58rem;margin:-.29rem 0 0 -.29rem;background:var(--gold);transform:rotate(45deg);transition:transform .2s ease}
 .cg-held .cg-head::before{transform:rotate(45deg) scale(1.55)}
-.cg-spans{position:relative;height:calc(.77rem + 1.15 * max(.66rem,9px) + max(.58rem,8.5px))}
-.cg-span{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;appearance:none;background:none;border:0;margin:0;padding:.35rem 0 0;min-width:0;text-align:left;color:inherit;cursor:pointer}
+/* Keep the chapter and year together below the ticks. The two lines set the height,
+   with a 25px minimum for the button even when the type reaches its small-screen floor. */
+.cg-spans{--name-inset:.1rem;--year-gap:.14rem;position:relative;
+  height:max(25px,calc(var(--name-inset) + 1.15 * max(.66rem,9px) + var(--year-gap) + max(.58rem,8.5px)))}
+.cg-span{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;appearance:none;background:none;border:0;margin:0;padding:var(--name-inset) 0 0;min-width:0;text-align:left;color:inherit;cursor:pointer}
 .cg-span b,.cg-span-probe{display:block;width:max-content;font:600 max(.66rem,9px)/1.15 var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
 .cg-span b{color:rgba(242,236,225,.6);transition:color .3s,opacity .3s}
-.cg-span small,small.cg-span-probe{display:block;width:max-content;margin-top:.42rem;font:400 max(.58rem,8.5px)/1 var(--mono);letter-spacing:.04em;color:rgba(242,236,225,.42);white-space:nowrap}
+.cg-span small,small.cg-span-probe{display:block;width:max-content;margin-top:var(--year-gap,0px);font:400 max(.58rem,8.5px)/1 var(--mono);letter-spacing:.04em;color:rgba(242,236,225,.42);white-space:nowrap}
 .cg-span-probe{position:absolute;visibility:hidden;pointer-events:none}
 .cg-span:hover b{color:var(--parchment)}
 .cg-past b{color:rgba(242,236,225,.82)}
