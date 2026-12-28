@@ -70,9 +70,9 @@ function weightsOf(face: Face, seed: number, mood?: number): [string, number][] 
      brows' inner ends up, the corners a little down), or as the cage is */
   if (mood !== undefined) {
     const M: Record<number, [string, number][]> = {
-      0: [['eyebrows/eyebrows-trans-up', 0.2], ['mouth/mouth-angles-up', 0.18], ['eyes/l-eye-height2-incr', 0.12], ['eyes/r-eye-height2-incr', 0.12]],
+      0: [['eyebrows/eyebrows-trans-up', 0.2], ['mouth/mouth-angles-up', 0.18]],
       1: [['mouth/mouth-angles-up', 0.5], ['cheek/l-cheek-bones-incr', 0.18], ['cheek/r-cheek-bones-incr', 0.18], ['eyes/l-eye-height2-decr', 0.16], ['eyes/r-eye-height2-decr', 0.16], ['eyebrows/eyebrows-trans-up', 0.12]],
-      2: [['eyebrows/eyebrows-trans-up', 0.45], ['eyebrows/eyebrows-angle-up', 0.12], ['eyes/l-eye-height2-incr', 0.32], ['eyes/r-eye-height2-incr', 0.32]],
+      2: [['eyebrows/eyebrows-trans-up', 0.4], ['eyebrows/eyebrows-angle-up', 0.12], ['eyes/l-eye-height2-incr', 0.06], ['eyes/r-eye-height2-incr', 0.06]],
       3: [['eyebrows/eyebrows-angle-up', 0.3], ['mouth/mouth-angles-down', 0.05], ['eyes/l-eye-height2-decr', 0.14], ['eyes/r-eye-height2-decr', 0.14]],
     };
     w.push(...(M[mood] ?? []));
@@ -84,7 +84,10 @@ function weightsOf(face: Face, seed: number, mood?: number): [string, number][] 
     two(`cheek/${side}-cheek-bones`, (face.cheek ?? 0) - 0.2);
     two(`cheek/${side}-cheek-volume`, ((face.full ?? 0) - 0.3) * 0.6);
     w.push([`eyes/${side}-eye-bag-incr`, clamp(0.7 * (face.old ?? 0))], [`eyes/${side}-eye-eyefold-down`, clamp(0.8 * (face.lid ?? 0))]);
-    w.push([`eyes/${side}-eye-height2-decr`, clamp(1.2 * (face.squint?.[k] ?? 0))]);
+    /* P-16: at rest the upper lid covers the iris's top edge, each one's lid by its own measure and the two a little unlike: the cage's
+       eyes open to the whites all round, and a crowd of them looked frightened */
+    const lidDown = 0.24 + 0.3 * own(61) + 0.07 * (own(62 + k) - 0.5);
+    w.push([`eyes/${side}-eye-height2-decr`, clamp(lidDown + 1.2 * (face.squint?.[k] ?? 0))], [`eyes/${side}-eye-eyefold-down`, clamp(0.25 * own(64))]);
     if ((face.eyeGap ?? 1) > 1) w.push([`eyes/${side}-eye-trans-out`, clamp(((face.eyeGap ?? 1) - 1) / 0.08)]); else w.push([`eyes/${side}-eye-trans-in`, clamp((1 - (face.eyeGap ?? 1)) / 0.08)]);
   }
   return w.filter(([n, x]) => x > 0.01 && n.length > 0);

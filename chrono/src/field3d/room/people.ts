@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { WET_FRAGMENT, WET_SLOTS, WET_VERTEX } from './wet';
+import { SKIN_FRAGMENT, SKIN_VERTEX, skinUniforms } from './skin';
 import type { Act, Dress, Figure, Holds, Pose, RoomScene, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
 import { bareAt, drawnAs, gaitAt, habit, LEG, beatAt, lowAt, risesOf, shownAt } from './gait';
@@ -1121,9 +1122,12 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   for (const { g } of pieces) { const n = g.getAttribute('position').count; points += n; corners += g.index ? g.index.count : n; }
   const into = { position: new Float32Array(3 * points), normal: new Float32Array(3 * points), color: new Float32Array(3 * points), aBone: new Float32Array(points), aFig: new Float32Array(points).fill(index), aSkin: new Float32Array(3 * points), aStuff: new Float32Array(3 * points), aFace: new Uint8Array(points) };
   const idx = new Uint32Array(corners), c = new THREE.Color();
+  /* P-16: a detailed head's place on the painted skin's sheet and how much of it each point takes (heads.ts, skin.ts); none elsewhere */
+  const sheet = pieces.some((p) => p.g.userData.skinUv) ? { skinUv: new Float32Array(2 * points), skinW: new Float32Array(points) } : null;
   let o = 0, e = 0;
   for (const p of pieces) {
     const g = p.g, tint = g.getAttribute('tint') as THREE.BufferAttribute | undefined, at = g.getAttribute('position') as THREE.BufferAttribute, n = at.count;
+    if (sheet && g.userData.skinUv) { sheet.skinUv.set((g.getAttribute('skinUv') as THREE.BufferAttribute).array as Float32Array, 2 * o); sheet.skinW.set((g.getAttribute('skinW') as THREE.BufferAttribute).array as Float32Array, o); }
     const thin = g.getAttribute('thin') as THREE.BufferAttribute | undefined;
     const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, hatted = !!g.userData.hat, lip = g.userData.lip as Float32Array | undefined, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
     c.set(p.color);
@@ -1145,6 +1149,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   }
   const whole = new THREE.BufferGeometry();
   for (const [name, a] of Object.entries(into)) whole.setAttribute(name, new THREE.BufferAttribute(a, a.length / points));
+  if (sheet) for (const [name, a] of Object.entries(sheet)) whole.setAttribute(name, new THREE.BufferAttribute(a, a.length / points));
   whole.setIndex(new THREE.BufferAttribute(idx, 1));
   return whole;
   }
@@ -1322,8 +1327,9 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
     const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.3, alphaToCoverage: near && !o.field });
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms);
+      if (near) Object.assign(shader.uniforms, skinUniforms());
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\n' + POSE_GLSL + CLOTH_VERTEX.pars + '\nvarying float vCamNear;' + (near ? '\nattribute float aFace;' : '') + '\n' + (o.wet ? WET_VERTEX.pars : WET_VERTEX.dry))
+        .replace('#include <common>', '#include <common>\n' + POSE_GLSL + CLOTH_VERTEX.pars + '\nvarying float vCamNear;' + (near ? '\nattribute float aFace;\n' + SKIN_VERTEX.pars : '') + '\n' + (o.wet ? WET_VERTEX.pars : WET_VERTEX.dry))
         .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
           vec4 turnQ = vec4(0., 0., 0., 1.); vec3 posed = vec3(0.);
           vCamNear = distance(cameraPosition.xz, (modelMatrix * vec4(uPlace[int(aFig + .5)].x, 0., uPlace[int(aFig + .5)].y, 1.)).xz);
@@ -1333,12 +1339,12 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
           /* one who goes out of the door thins out as one too near the eye does (2.33) */
           float shownK = uMove[int(aFig + .5)].w; if (shownK < 1.) vCamNear = min(vCamNear, ${CAM_CLEAR.toFixed(2)} * (.4 + .6 * shownK));
           objectNormal = qTurn(turnQ, objectNormal);`)
-        .replace('#include <begin_vertex>', 'vec3 transformed = posed; ' + CLOTH_VERTEX.main + (o.wet ? '\n' + WET_VERTEX.main : ''));
+        .replace('#include <begin_vertex>', 'vec3 transformed = posed; ' + CLOTH_VERTEX.main + (o.wet ? '\n' + WET_VERTEX.main : '') + (near ? '\n' + SKIN_VERTEX.main : ''));
       /* what each piece is made of (cloth.ts): the light figure far off has the shine of its stuff, not its folds */
       /* a figure the eye is about to pass through (a walker crossing the way in, board A-22) thins out in a fine stipple and comes back
          as the eye moves on: nobody is taken out of the scene, the eye just never sees the inside of a head */
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\n' + clothPars(near) + '\nvarying float vCamNear;\n' + (o.wet ? WET_FRAGMENT.pars : ''))
+        .replace('#include <common>', '#include <common>\n' + clothPars(near) + '\nvarying float vCamNear;\n' + (o.wet ? WET_FRAGMENT.pars : '') + (near ? '\n' + SKIN_FRAGMENT.pars : ''))
         .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
           if (vCamNear < ${CAM_CLEAR.toFixed(2)}) {
             float keep = smoothstep(${(CAM_CLEAR * 0.4).toFixed(2)}, ${CAM_CLEAR.toFixed(2)}, vCamNear);
@@ -1346,10 +1352,10 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
             if (n > keep * 1.1 - 0.1) discard;
           }`)
         /* (the field draws its own last line, whose alpha is not the coverage: there a strand is whole or none) */
-        .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR) + (near && o.field ? '\nif (diffuseColor.a < .5) discard;' : '') + (o.wet ? '\n' + WET_FRAGMENT.color(near) : ''))
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH + (o.wet ? '\n' + WET_FRAGMENT.rough : ''))
+        .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR) + (near && o.field ? '\nif (diffuseColor.a < .5) discard;' : '') + (o.wet ? '\n' + WET_FRAGMENT.color(near) : '') + (near ? '\n' + SKIN_FRAGMENT.color : ''))
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH + (near ? '\n' + SKIN_FRAGMENT.rough : '') + (o.wet ? '\n' + WET_FRAGMENT.rough : ''))
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + CLOTH_METAL)
-        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + clothNormal(near))
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + clothNormal(near) + (near ? '\n' + SKIN_FRAGMENT.normal : ''))
         .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + CLOTH_EDGE);
       if (o.field) {
         Object.assign(shader.uniforms, o.field.uniforms);

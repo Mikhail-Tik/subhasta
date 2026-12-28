@@ -29,6 +29,19 @@ def load_base(url):
         elif line.startswith('f '): faces.setdefault(G, []).append([int(t.split('/')[0]) - 1 for t in line.split()[1:]])
     return V, faces
 
+def load_uv(url):
+    """P-16: the base mesh's own unwrapping (MakeHuman's skins are painted on it): its points of the sheet, and each face of the body by
+    the points of the sheet at its corners, in the order of `load_base`'s body faces"""
+    VT, body, G = [], [], None
+    for line in open(fetch(url, 'base.obj')):
+        if line.startswith('vt '): VT.append([float(x) for x in line.split()[1:3]])
+        elif line.startswith('g '): G = line.split()[1]
+        elif line.startswith('f ') and G == 'body': body.append([int(t.split('/')[1]) - 1 for t in line.split()[1:]])
+    return VT, body
+
+# P-16: the head's part of the skins' sheet (u from, u to, v from, v to): the head's own island, cut out of the 2048 maps by tools/gen_skin.py
+ISLAND = (0.64, 1.0, 0.0, 0.82)
+
 def target(root, name):
     out = {}
     for line in open(fetch(root + name + '.target', name + '.target')):
@@ -60,11 +73,11 @@ def main():
         mid = [(eye['l'][k] + eye['r'][k]) / 2 for k in range(3)]
         if topo is None:
             cut = mid[1] - 1.22
-            keep = [f for f in body if all(P[i][1] > cut for i in f)]
+            kept = [k for k, f in enumerate(body) if all(P[i][1] > cut for i in f)]; keep = [body[k] for k in kept]
             used = sorted(set(i for f in keep for i in f)); m = {i: k for k, i in enumerate(used)}
             tris = []
             for f in keep: a, b, c, d = [m[i] for i in f]; tris += [a, b, c, a, c, d]
-            topo = {'used': used, 'tris': tris}
+            topo = {'used': used, 'tris': tris, 'uv': head_uv(src['base'], kept, keep, m)}
         used, tris = topo['used'], topo['tris']
         # our frame: metres from the eyes' middle; MakeHuman faces +z with its left at +x, we face -z with the left at -x
         Q = [[-(P[i][0] - mid[0]) * 0.1, (P[i][1] - mid[1]) * 0.1, -(P[i][2] - mid[2]) * 0.1] for i in used]
@@ -79,7 +92,8 @@ def main():
         }
     out = {'about': 'Сгенерировано tools/gen_heads.py из data/research/heads/spec.json; руками не править.', 'source': src,
            'scale': 'pos: int16, metres × 20000, from the eyes\' middle, facing -z; tint: 0…255 for 0…2 of the skin',
-           'tris': base64.b64encode(struct.pack('<%dH' % len(topo['tris']), *topo['tris'])).decode(), 'points': len(topo['used']), 'people': people}
+           'tris': base64.b64encode(struct.pack('<%dH' % len(topo['tris']), *topo['tris'])).decode(), 'points': len(topo['used']),
+           'uv': topo['uv'], 'people': people}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('heads:', ', '.join(people), '·', len(topo['used']), 'points,', len(topo['tris']) // 3, 'triangles ·', os.path.getsize(OUT) // 1024, 'KB')
     faces(spec, V, faces_, eyes_of, topo)
@@ -132,6 +146,28 @@ def faces(spec, V, faces_, eyes_of, topo):
     path = os.path.join(os.path.dirname(OUT), 'faces.generated.json')
     json.dump(doc, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('faces:', len(out), 'traits ·', os.path.getsize(path) // 1024, 'KB')
+
+def head_uv(base, kept, keep, m):
+    """P-16: where each point of the head lies on the skins' island (ISLAND), as int16 pairs 0…65534; 65535 where it lies off it (the
+    ears, the neck's front, which the sheet puts elsewhere), and the corners of the triangles that lie elsewhere on the sheet than their
+    point (the island's seams) as (corner, u, v) triples, the corner counted in the order of `tris`"""
+    VT, faces_uv = load_uv(base)
+    u0, u1, v0, v1 = ISLAND
+    def q(t):
+        u, v = VT[t]
+        if not (u0 <= u <= u1 and v0 <= v <= v1): return (65535, 65535)
+        return (round((u - u0) / (u1 - u0) * 65534), round((v - v0) / (v1 - v0) * 65534))
+    corners = []
+    for k, f in zip(kept, keep):
+        t = faces_uv[k]; a, b, c, d = [m[i] for i in f]; ta, tb, tc, td = t
+        corners += [(a, ta), (b, tb), (c, tc), (a, ta), (c, tc), (d, td)]
+    count = {}
+    for i, t in corners: count.setdefault(i, {}); count[i][t] = count[i].get(t, 0) + 1
+    own = {i: max(c, key=lambda t: (q(t)[0] != 65535, c[t])) for i, c in count.items()}
+    point = [q(own[i]) for i in range(len(m))]
+    seam = [(k, *q(t)) for k, (i, t) in enumerate(corners) if t != own[i] and q(t) != q(own[i])]
+    return {'island': list(ISLAND), 'point': base64.b64encode(struct.pack('<%dH' % (2 * len(point)), *[x for p in point for x in p])).decode(),
+            'seam': base64.b64encode(struct.pack('<%dH' % (3 * len(seam)), *[x for s in seam for x in s])).decode()}
 
 def taubin(Q, tris, rounds):
     """Taubin's smoothing (λ, μ): the cage of MakeHuman is meant to be subdivided before it is seen, and its targets leave dents and

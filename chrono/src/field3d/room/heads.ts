@@ -41,6 +41,35 @@ const cutDistances = (): Float32Array => {
   return (cutDist = d);
 };
 const trisOf = (): Uint16Array => { if (!tris) { const b = raw(data.tris); tris = new Uint16Array(b.buffer, b.byteOffset, b.byteLength / 2); } return tris; };
+/* P-16: each point's place on the island of MakeHuman's skins' sheet (u, v as 0…65534; 65535 off the island: the ears, the neck's front), and
+   the corners that lie elsewhere than their point (the island's seams), by the corner's number in `trisOf` (tools/gen_heads.py) */
+let sheet: { point: Uint16Array; seam: Map<number, number> } | null = null;
+const sheetOf = (): { point: Uint16Array; seam: Map<number, number> } => {
+  if (!sheet) {
+    const p = raw(data.uv.point), q = raw(data.uv.seam), s = new Uint16Array(q.buffer, q.byteOffset, q.byteLength / 2), seam = new Map<number, number>();
+    for (let k = 0; k < s.length; k += 3) seam.set(s[k]!, s[k + 1]! * 65536 + s[k + 2]!);
+    sheet = { point: new Uint16Array(p.buffer, p.byteOffset, p.byteLength / 2), seam };
+  }
+  return sheet;
+};
+const OFF = 65535 * 65536 + 65535;
+/* (a point off the island, at an ear's root or on the neck's front, lies on the sheet where its nearest neighbour on the island does: it
+   takes none of the painting, but a triangle between it and the island then does not run its picture across the sheet in streaks) */
+let near: Uint32Array | null = null;
+const nearOf = (): Uint32Array => {
+  if (near) return near;
+  const { point } = sheetOf(), T = trisOf(), n = point.length / 2, q = new Uint32Array(n);
+  for (let i = 0; i < n; i++) q[i] = point[2 * i]! * 65536 + point[2 * i + 1]!;
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let t = 0; t < T.length; t += 3) for (let e = 0; e < 3; e++) {
+      const a = T[t + e]!, c = T[t + ((e + 1) % 3)]!;
+      if (q[a] === OFF && q[c] !== OFF) { q[a] = q[c]!; moved = true; } else if (q[c] === OFF && q[a] !== OFF) { q[c] = q[a]!; moved = true; }
+    }
+    if (!moved) break;
+  }
+  return (near = q);
+};
 
 let on = true;
 /** the detailed heads in use (the stand turns them off to show the head of before beside them) */
@@ -215,7 +244,7 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     }
   }
   const ROWS = [0.22, 0.45, 0.7, 1], cutPts = [...new Set(cutEdges.flat())], rowOf = new Map<number, number>();
-  const n2 = n + cutPts.length * ROWS.length, P2 = new Float32Array(3 * n2), tint2 = new Float32Array(3 * n2);
+  const n2 = n + cutPts.length * ROWS.length, P2 = new Float32Array(3 * n2), tint2 = new Float32Array(3 * n2), cutAbove = new Int32Array(n2 - n);
   P2.set(P); tint2.set(tint);
   {
     /* (the head is put on the figure as the rest of it is, scaled with it from the floor (people.ts, put), and a woman's by 0.95 more
@@ -223,7 +252,7 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
        to 9 cm too high on a tall man, a funnel of skin over his collar, and too low on a short one) */
     const inner = woman ? 0.95 : 1, c5 = 0.005 / inner, FOOT = 1.405;
     cutPts.forEach((v, k) => {
-      rowOf.set(v, n + k * ROWS.length);
+      rowOf.set(v, n + k * ROWS.length); for (let r = 0; r < ROWS.length; r++) cutAbove[k * ROWS.length + r] = v;
       const x0 = P[3 * v]!, y0 = P[3 * v + 1]!, z0 = P[3 * v + 2]!, [rx0, rz0, cz00] = neckAt(FOOT), rx = rx0 / inner, rz = rz0 / inner, cz0 = cz00 / inner;
       const th = Math.atan2((z0 - c5 - cz0) / rz, x0 / rx), xf = rx * Math.cos(th), zf = c5 + cz0 + rz * Math.sin(th), yf = (FOOT - HEAD_Y) / inner;
       ROWS.forEach((t, r) => {
@@ -270,19 +299,46 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
   }
   /* two pieces: the lower lip, which opens in speech (people.ts marks its points as a lip's), and the rest of the skin, skinned as our
      own head is (its neck half to the chest, so that it stays in the collar when the head bows) */
-  const TT = trisOf(), lipTris: number[] = [], restTris: number[] = [];
-  for (let t = 0; t < TT.length; t += 3) (lip[TT[t]!]! > 0 || lip[TT[t + 1]!]! > 0 || lip[TT[t + 2]!]! > 0 ? lipTris : restTris).push(TT[t]!, TT[t + 1]!, TT[t + 2]!);
-  restTris.push(...skirt);
-  const pieceOf = (list: number[]): { g: THREE.BufferGeometry; at: number[] } => {
-    const map = new Int32Array(n2).fill(-1), at: number[] = [];
-    for (const v of list) if (map[v]! < 0) { map[v] = at.length; at.push(v); }
+  const TT = trisOf(), lipTris: number[] = [], restTris: number[] = [], lipC: number[] = [], restC: number[] = [];
+  for (let t = 0; t < TT.length; t += 3) {
+    const toLip = lip[TT[t]!]! > 0 || lip[TT[t + 1]!]! > 0 || lip[TT[t + 2]!]! > 0;
+    (toLip ? lipTris : restTris).push(TT[t]!, TT[t + 1]!, TT[t + 2]!); (toLip ? lipC : restC).push(t, t + 1, t + 2);
+  }
+  restTris.push(...skirt); for (let k = 0; k < skirt.length; k++) restC.push(-1);
+  /* P-16: how much of the painted skin each point takes: all of it on the face and the neck's sides, little on the scalp, where the
+     painting has a cropped man's stubble that would show on a bald crown */
+  /* (and little where a beard grows: the painting is a man's, with his shaven jaw's stubble, which on a woman read as a dark beard; a
+     shaven jaw's own blue is drawn by the cloth's shader, cloth.ts) */
+  const { point: UV, seam } = sheetOf(), skinW = new Float32Array(n), toward = nearOf();
+  for (let i = 0; i < n; i++) {
+    const mx = b.q[3 * i]!, my = b.q[3 * i + 1]!, mz = b.q[3 * i + 2]!;
+    const lips = (1 - S(Math.abs(my - mouthY), 0.006, 0.011)) * (1 - S(Math.abs(mx), 0.022, 0.03));
+    const beard = (1 - S(my, mouthY + 0.014, mouthY + 0.032)) * (1 - S(mz, 0.015, 0.045)) * (1 - lips);
+    skinW[i] = UV[2 * i]! === 65535 ? 0 : (1 - 0.85 * Math.max(S(my, 0.05, 0.08), S(mz, 0.045, 0.075) * S(my, -0.03, 0.01))) * (1 - 0.8 * beard);
+  }
+  /* (a corner on the island's seam is a point of its own there, with the same place, light and tint) */
+  const pieceOf = (list: number[], corners: number[]): { g: THREE.BufferGeometry; at: number[] } => {
+    const map = new Map<number, number>(), at: number[] = [], where: number[] = [], index = new Uint32Array(list.length);
+    for (let j = 0; j < list.length; j++) {
+      const v = list[j]!, c = corners[j]!, q = c >= 0 && seam.has(c) ? seam.get(c)! : toward[v < n ? v : cutAbove[v - n]!]!, key = v * 4294967296 + q;
+      let id = map.get(key);
+      if (id === undefined) { id = at.length; map.set(key, id); at.push(v); where.push(q); }
+      index[j] = id;
+    }
     const g = new THREE.BufferGeometry(), N = whole.getAttribute('normal').array as Float32Array, m = at.length, pos = new Float32Array(3 * m), nor = new Float32Array(3 * m), ti = new Float32Array(3 * m);
-    for (let j = 0; j < m; j++) for (let c = 0; c < 3; c++) { const o = 3 * at[j]! + c; pos[3 * j + c] = P2[o]!; nor[3 * j + c] = N[o]!; ti[3 * j + c] = tint2[o]!; }
+    const uv = new Float32Array(2 * m), w = new Float32Array(m);
+    for (let j = 0; j < m; j++) {
+      for (let c = 0; c < 3; c++) { const o = 3 * at[j]! + c; pos[3 * j + c] = P2[o]!; nor[3 * j + c] = N[o]!; ti[3 * j + c] = tint2[o]!; }
+      const q = where[j]!, u = Math.floor(q / 65536), vv = q % 65536;
+      /* (the skirt's points lie on the sheet as the cut point above them does, and take none of the painting) */
+      if (u !== 65535) { uv[2 * j] = u / 65534; uv[2 * j + 1] = vv / 65534; w[j] = at[j]! < n ? skinW[at[j]!]! : 0; } else { uv[2 * j] = uv[2 * j + 1] = 0.5; }
+    }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('tint', new THREE.BufferAttribute(ti, 3));
-    g.setIndex(new THREE.BufferAttribute(Uint32Array.from(list, (v) => map[v]!), 1));
+    g.setAttribute('skinUv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('skinW', new THREE.BufferAttribute(w, 1)); g.userData.skinUv = true;
+    g.setIndex(new THREE.BufferAttribute(index, 1));
     return { g, at };
   };
-  const rest = pieceOf(restTris), mouthPiece = pieceOf(lipTris), skin = rest.g, jaw = mouthPiece.g;
+  const rest = pieceOf(restTris, restC), mouthPiece = pieceOf(lipTris, lipC), skin = rest.g, jaw = mouthPiece.g;
   const lipOf = Float32Array.from(mouthPiece.at, (v) => lip[v]!), lipZOf = Float32Array.from(mouthPiece.at, (v) => lipZ[v]!);
   whole.dispose();
   /* the eyes: a white ball in each socket, as large as the lids let it be, and the iris on its front with the pupil */

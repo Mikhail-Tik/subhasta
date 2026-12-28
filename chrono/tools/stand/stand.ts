@@ -1,6 +1,7 @@
 /* tools/stand/stand.ts — the portrait stand: the people of the 1:1 scenes side by side under one light, a tile for each person and each
    angle, so a face can be checked against its portrait without walking into a scene. Not part of the build; for the record only.
      /tools/stand/index.html?who=kutuzov:general-1812,napoleon:fr-guard-chasseur&view=face|bust|full&turn=0,35,90&year=1812&space=izba */
+import { skinReady, skinUniforms } from '../../src/field3d/room/skin';
 import * as THREE from 'three';
 import type { Dress, Figure } from '../../src/types/sandbox';
 import { buildPeople } from '../../src/field3d/room/people';
@@ -10,6 +11,8 @@ import { useDetailedHeads } from '../../src/field3d/room/heads';
 const q = new URLSearchParams(location.search);
 /* fine=0: the head of before, without the detailed head near by (P-11) */
 if (q.get('fine') === '0') useDetailedHeads(false);
+/* skin=0: the detailed heads without the painted skin's small things (P-16, skin.ts) */
+if (q.get('skin') === '0') skinUniforms().uSkinK.value.w = 0;
 const who = (q.get('who') ?? 'kutuzov:general-1812').split(',').filter(Boolean).map((w) => { const [id, dress, hgt] = w.split(':'); return { id: id!, dress: (dress ?? 'general-1812') as Dress, height: hgt ? Number(hgt) : undefined }; });
 const view = q.get('view') ?? 'face', yaws = (q.get('turn') ?? '0').split(',').map((t) => Number(t) * Math.PI / 180);
 const tiles = who.flatMap((w, i) => yaws.map((yaw) => ({ w, i, yaw })));
@@ -37,6 +40,8 @@ const cam = new THREE.PerspectiveCamera(view === 'full' ? 30 : view === 'bust' ?
 const cap = document.getElementById('cap')!;
 cap.innerHTML = tiles.map((t, k) => `<div style="position:fixed;left:${(k % cols) * tw}px;top:${(Math.floor(k / cols) + 1) * th - 20}px;width:${tw}px;text-align:center;font:13px system-ui;color:#efe9dd;text-shadow:0 1px 2px #000">${t.w.id}</div>`).join('');
 renderer.setScissorTest(true);
+/* P-16: the skin's pictures are in before the first tile is drawn */
+await skinReady();
 tiles.forEach(({ w, i, yaw }, k) => {
   const c = k % cols, r = Math.floor(k / cols), s = (likenessOf(w.id)?.height ?? figures[i]!.height ?? 1.68) / 1.7, head = 1.585 * s;
   const aim = new THREE.Vector3(i * GAP, view === 'full' ? 0.9 * s : view === 'bust' ? head - 0.12 : head - 0.005, 0);

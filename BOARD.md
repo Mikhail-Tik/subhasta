@@ -6426,7 +6426,7 @@
 - owner: Claude · поток «Портреты» · 2026-12-28 UTC
 - branch: `claude/P-16-skin`
 - evidence: координатор, 28 дек 16:08 UTC: рядом с `chrono/briefs/astra-g1/last-belt.jpg` (ветка `codex/astra-g1`) у гонца кожа живая — карты кожи из `courier/camp.glb` (MakeHuman Skins 02, CC0, строка в `LICENSES.md` той ветки); у общей головы кожа гладкая, причёска как шлем с прорезями, у шести людей один нос, рот и нахмуренные брови, усы и брови нарисованы полосой.
-- files: `room/heads.ts`, `room/faces.ts`, `room/people.ts` (материал головы вблизи), `tools/gen_heads.py` (развёртка MakeHuman для головы), карты кожи рядом со сборкой (новые файлы), `LICENSES.md` (строка карт); `room/cloth.ts` (поры L-62) не трогаю.
+- files: `room/skin.ts` (новый: карты кожи в шейдере людей вблизи), `room/skin/tone.webp`, `room/skin/bump.webp` (новые, `tools/gen_skin.py`), `room/heads.ts` (развёртка головы, швы), `room/heads.generated.json` (поле `uv`, `tools/gen_heads.py`), `room/faces.ts` (веко на краю радужки), `room/people.ts` (шейдер людей вблизи, развёртка в форме головы), `tools/gen_heads.py`, `tools/gen_skin.py` (новый), `tools/stand/stand.ts` (`skin=0`), `chrono/LICENSES.md` (строки MakeHuman); `room/cloth.ts` (поры L-62) не трогаю.
 - план: (1) карты цвета, нормалей и блеска MakeHuman Skins на общую голову, одно качество лица во всём проекте; (2) причёски: мягкая масса, неровный край у лба и висков, пробор, пара выбившихся прядей; (3) лица: разные пропорции, возраст, асимметрия; (4) усы и брови волосками с просветами. Сдать те же шесть ракурсов рядом с кадром гонца.
 
 ### P-15 P1 Общий набор «человек вблизи» для любой сцены любой эпохи

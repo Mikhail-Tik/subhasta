@@ -1,0 +1,56 @@
+/* field3d/room/skin.ts — the skin of a detailed head near by (board P-16): the small things of a painted skin over a person's own tone.
+   MakeHuman's skins (Skins 02, CC0 1.0) are painted on the sheet of the mesh our detailed heads are cut from, so each point of a head
+   knows its place on the painting (heads.ts, `skinUv`) and how much of it it takes (`skinW`: none off the face's island, little on the
+   scalp). tools/gen_skin.py cuts the head's island out of one painting and keeps only its small things: the pores, the freckles, the
+   blotches and fine lines, as a ratio about their own mean (`tone`), and their relief as a normal map (`bump`). The tone of each person,
+   their cheeks, lips and years, stays the one their head is tinted with.
+   In the near people's shader of people.ts; the rest of the crowd has no `skinW` (it reads 0) and samples nothing. */
+import * as THREE from 'three';
+import toneUrl from './skin/tone.webp?url';
+import bumpUrl from './skin/bump.webp?url';
+
+/** how much of the painted skin's small things are laid on (1: as painted) and how much its relief is felt */
+const TONE = 1, RELIEF = 0.9, GLOSS = 0.64;
+
+let loaded: Promise<void> = Promise.resolve();
+/** when the skin's pictures are in (the stand waits for it before it draws) */
+export const skinReady = (): Promise<void> => { skinUniforms(); return loaded; };
+let maps: { uSkinTone: { value: THREE.Texture }; uSkinBump: { value: THREE.Texture }; uSkinK: { value: THREE.Vector4 } } | null = null;
+/** the uniforms of the skin's pictures, loaded once for all scenes; until they are in, a grey that changes nothing */
+export function skinUniforms(): NonNullable<typeof maps> {
+  if (maps) return maps;
+  const still = (r: number, g: number, b: number): THREE.DataTexture => { const t = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); t.needsUpdate = true; return t; };
+  const m = { uSkinTone: { value: still(128, 128, 128) as THREE.Texture }, uSkinBump: { value: still(128, 128, 255) as THREE.Texture }, uSkinK: { value: new THREE.Vector4(TONE, RELIEF, GLOSS, 1) } };
+  maps = m;
+  if (typeof document !== 'undefined') {
+    const loader = new THREE.TextureLoader();
+    const take = (url: string, key: 'uSkinTone' | 'uSkinBump'): Promise<void> => new Promise((done) => {
+      loader.load(url, (t) => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; m[key].value = t; done(); }, undefined, () => done());
+    });
+    loaded = Promise.all([take(toneUrl, 'uSkinTone'), take(bumpUrl, 'uSkinBump')]).then(() => undefined);
+  }
+  return m;
+}
+
+export const SKIN_VERTEX = {
+  pars: 'attribute vec2 skinUv; attribute float skinW; varying vec2 vSkinUv; varying float vSkinW;',
+  main: 'vSkinUv = skinUv; vSkinW = skinW;',
+  /* (uSkinK.w: 1 on, 0 off, the stand's skin=0 to show the head without the painting beside it) */
+};
+
+export const SKIN_FRAGMENT = {
+  pars: 'uniform sampler2D uSkinTone; uniform sampler2D uSkinBump; uniform vec4 uSkinK; varying vec2 vSkinUv; varying float vSkinW;',
+  /* the slopes of the sheet are taken before the branch: inside it they are not the same for the four points of a pixel's block */
+  color: `float skW = vSkinW * uSkinK.w; vec2 skDx = dFdx(vSkinUv), skDy = dFdy(vSkinUv); vec3 skQ0 = dFdx(-vViewPosition), skQ1 = dFdy(-vViewPosition);
+  if (skW > .001) diffuseColor.rgb *= mix(vec3(1.), textureGrad(uSkinTone, vSkinUv, skDx, skDy).rgb * 2., skW * uSkinK.x);`,
+  /* skin has a soft sheen where it is drawn tight (the brow, the nose, the cheekbones): a little less rough than the matt cloth */
+  rough: 'if (skW > .001) roughnessFactor = mix(roughnessFactor, uSkinK.z, skW);',
+  /* the relief on the sheet's own directions, found from how the sheet runs across the pixel (as three.js does without tangents) */
+  normal: `if (skW > .001) {
+    vec3 skN = textureGrad(uSkinBump, vSkinUv, skDx, skDy).xyz * 2. - 1.; skN.xy *= uSkinK.y * skW;
+    vec3 q1p = cross(skQ1, normal), q0p = cross(normal, skQ0);
+    vec3 skT = q1p * skDx.x + q0p * skDy.x, skB = q1p * skDx.y + q0p * skDy.y;
+    float skDet = max(dot(skT, skT), dot(skB, skB)), skS = skDet == 0. ? 0. : inversesqrt(skDet);
+    normal = normalize(skT * (skN.x * skS) + skB * (skN.y * skS) + normal * skN.z);
+  }`,
+};
