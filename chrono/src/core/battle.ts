@@ -88,9 +88,10 @@ export interface UnitAt {
 }
 
 interface Leg { stage: Stage; t: number; len: number; v: number; gait?: HorseGait }
-/** L-81: who holds a place holds it till the withdrawal: he stands where he is and goes so as to be at the next place by its hour. (A withdrawal already under way
- *  goes on at once, as any other move does.) */
-export const holds = (from: BattleUnit['positions'][number]['state'], to: BattleUnit['positions'][number]['state']): boolean => to === 'withdrawing' && from !== 'withdrawing';
+/** L-81: who holds a place holds it till the withdrawal: he stands where he is and goes so as to be at the next place by its hour. (A withdrawal already under
+ *  way goes on at once, as any other move does.) */
+type State = BattleUnit['positions'][number]['state'];
+export const holds = (from: State, to: State): boolean => to === 'withdrawing' && from !== 'withdrawing';
 
 /** The stages of a stretch of `D` metres in `T` seconds, in order from its first record (their times sum to `T`). */
 export function legPlan(D: number, T: number, attack: boolean, horse: boolean, bridge = false, hold = false): Leg[] {

@@ -420,7 +420,8 @@ export class Army {
       if (vx === 0 && vz === 0) { const lg = legs[i] ?? legs[i - 1]; return lg && !Number.isNaN(lg.travel) ? lg.travel : 0; }
       /* a place reached by an attack: the front is the attack's own direction (the enemy may stand on the very spot) */
       const into = legs[i - 1];
-      if (into?.attack && into.D >= 300 && !Number.isNaN(into.travel)) return into.travel;
+      /* … unless it led away from him: who takes a hill behind him does not turn his back to the enemy (L-81) */
+      if (into?.attack && into.D >= 300 && !Number.isNaN(into.travel) && Math.cos(into.travel - Math.atan2(vx, -vz)) > -0.7) return into.travel;
       return Math.atan2(vx, -vz);
     });
     /* an attack over a step of a hundred metres or two (within the error of the records) does not turn the front */
@@ -1164,6 +1165,8 @@ export class Army {
       /* L-81: called in before the battalion forms for the road, and not in yet when it does: the company goes straight to where the column will stand */
       if (part.kind === 'skirm' && now?.over && skirm.back && skirm.k > 0 && sec < now.over.form && this.skirmishOut(a, now.over.form).k > 0) pose = this.onBridge(part, now, at, now.over.form + 1e-3, base);
       if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, lay, this.ahead.get(a)![under || now ? i : k0 + 1]![k]!, skirm.k <= 0 && !!pose.formTo && this.skirmishOut(a, sec - pose.blend! * pose.span!).k > 0);
+      /* L-81: just in, a company stands close; it loses its dressing over the next minute, not at the step it sets off with */
+      if (part.kind === 'skirm' && skirm.k <= 0 && pose.loose) { const m = Math.floor(min) * 60, since = this.skirmishOut(a, m - 1).k > 0 ? sec - m : 60; if (since < 60) pose.loose *= since / 60; }
       if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
       return { pose, engaged, ...(home ? { home } : {}) };
     });
@@ -1256,7 +1259,7 @@ export class Army {
     /* L-75: where it stands at rest beside its battalion, and beside it when the battalion has formed */
     const restH = bat.rest && { ...home(batForm, bat.rest.yaw, bat.rest.x, bat.rest.z), yaw: bat.rest.yaw }, restT = bat.restTo && batTo && { ...home(batTo, bat.restTo.yaw, bat.restTo.x, bat.restTo.z), yaw: bat.restTo.yaw };
     /* called in while its battalion was forming up, it falls in where the battalion will stand */
-    if (late) return { odometer: bat.odometer, alive: bat.alive, stride: bat.stride, x: to.x, z: to.z, yaw: bat.yawTo ?? bat.yaw, form: bat.formTo!, gait: bat.gait, rest: restT, ...road, ...(bat.onTo ? { on: true } : {}) };
+    if (late) return { odometer: bat.odometer, alive: bat.alive, stride: bat.stride, loose: bat.loose, x: to.x, z: to.z, yaw: bat.yawTo ?? bat.yaw, form: bat.formTo!, gait: bat.gait, rest: restT, ...road, ...(bat.onTo ? { on: true } : {}) };
     if (out.k <= 0) return { ...bat, ...road, rest: restH, restTo: restT, x: H.x, z: H.z, ...(changing ? { toX: to.x - H.x, toZ: to.z - H.z } : {}) };
     const ax = bat.x + Math.sin(lay) * ahead, az = bat.z - Math.cos(lay) * ahead, cycle = 35 + 15 * part.seed;
     const still = { odometer: bat.odometer, alive: bat.alive, cycle }, out_ = { x: ax, z: az, yaw: lay };

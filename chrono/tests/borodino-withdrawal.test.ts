@@ -17,6 +17,8 @@ describe('the withdrawal at Borodino', () => {
   it('takes the infantry behind the Goritsky ravine and Tuchkov\'s wing a verst back by the evening', () => {
     expect(metres(of(16 * 60 + 5, 'ru-7-corps'), place('kurgan-battery'))).toBeGreaterThan(800);        // 400 sazhen
     for (const id of ['ru-2-corps', 'ru-3-corps', 'ru-1-gren-div']) expect(of(17 * 60, id).lng, id).toBeGreaterThan(place('utitsa').lng + 0.03);
+    /* the guard stands behind the ravine at Semyonovskoye all the afternoon */
+    for (let m = 11 * 60; m <= 17 * 60; m += 30) expect(metres(of(m, 'ru-guard-inf'), place('semenovskoye')), `${m}`).toBeLessThan(800);
     /* the 3rd corps goes after the 2nd, not with it */
     expect(metres(of(15 * 60 + 40, 'ru-3-corps'), of(12 * 60, 'ru-3-corps'))).toBeLessThan(1);
   });
