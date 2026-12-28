@@ -345,6 +345,34 @@ await inGroup(async () => {
     await leftClean('the lesson');
   });
 });
+await inGroup(async () => {
+  for (const plan of [false, true]) await step('courier from Borodino’s ' + (plan ? 'plan' : 'chapter') + ' and back', async () => {
+    await page.evaluate(plan => {
+      const c = window.__chrono;
+      if (plan) c.field('borodino', '11:30');
+      else c.seek(c.ix.chapters.find(b => b.id === 'borodino').timelineStart);
+    }, plan);
+    const door = page.locator(plan ? '.cg-in-field > [data-courier]' : '.cg-entry [data-courier]');
+    await door.waitFor();
+    if (!plan && reads.some(r => /\/(courier-[^/]+[.]js|[^/]+[.]glb)$/.test(r.url)))
+      throw new Error('courier code or models loaded before opening the door');
+    const place = () => page.evaluate(() => [location.hash, window.__chrono.clock.t, document.querySelector('.cg-fb-range')?.value]);
+    const before = await place();
+    await door.click();
+    await until(() => !!document.querySelector('dialog iframe')?.contentWindow?.__chrono?.firstFrame);
+    await until(() => document.activeElement?.tagName === 'IFRAME');
+    await page.keyboard.press('KeyE');
+    await until(() => document.querySelector('dialog iframe')?.contentDocument?.querySelector('button')?.textContent.includes('27 августа'));
+    if (plan) await page.frameLocator('dialog iframe').getByRole('button', { name: /к плану/ }).click();
+    else await page.keyboard.press('Escape');
+    await until(() => !document.querySelector('dialog iframe'));
+    await door.waitFor();
+    if (JSON.stringify(before) !== JSON.stringify(await place())) throw new Error('the location or hour changed');
+    if (page.frames().some(f => f.url().endsWith('#courier'))) throw new Error('the riding frame was retained');
+    if (plan) await toGlobe();
+    await leftClean('the courier');
+  });
+});
 await step('back on the globe, still drawing', async () => {
   const f0 = await page.evaluate(() => window.__chrono.clock.t);
   await page.evaluate(() => window.__chrono.seek(0.5)); await settle(1000);

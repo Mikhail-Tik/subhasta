@@ -160,6 +160,13 @@ export async function startCourier(host: HTMLElement) {
     stage: { renderer }, firstFrame: true,
     seek(t: number, view = 'main') { shoot(60 * t, view) },
   };
+  const frameElement = window.frameElement;
+  frameElement?.addEventListener('release', () => {
+    renderer.setAnimationLoop(null);
+    renderer.dispose();
+    renderer.forceContextLoss();
+  }, { once: true });
+  frameElement?.dispatchEvent(new Event('ready'));
   renderer.setAnimationLoop(now => {
     const dt = last ? Math.min(.08, Math.max(0, now - last) / 1000) : 0;
     last = now;
