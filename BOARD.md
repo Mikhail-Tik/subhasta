@@ -3074,6 +3074,12 @@
 `chrono/src/ui/about.ts`, `chrono/src/ui/source.ts`, `chrono/LICENSES.md`, `chrono/licenses/**`.
 Находки: `audit/codex-fable.md` (F-01 … F-23) и `audit/2026-12-22/content.md`. Задачи C-2 … C-10 — по предложению codex-fable.
 
+### C-35 P0 Четыре изображения v35 отсутствуют в реестре прав
+- status: open
+- files: `data/research/rights/registry.json`, `tools/rights_registry.py`
+- note: 28 дек, из G-1. На чистом `main` (`8ca33f4d`) и в `codex/astra-g1` полный Vitest и отдельный `npx vitest run tests/rights-registry.test.ts` указывают на те же четыре файла из `docs/img/v35/`. Это `cw-kolchak-omsk.jpg`, `cw-kolchak.jpg`, `cw-wrangel-poster.jpg`, `cw-wrangel.jpg`.
+- acceptance: сверить первоисточники и условия использования каждого изображения, обновить реестр генератором. Все три теста реестра проходят с прежними требованиями.
+
 ### C-0 Аудит текстов, данных, источников и прав (только чтение)
 - status: done · `9ded887`
 - owner: codex-fable · 2026-12-22 UTC
