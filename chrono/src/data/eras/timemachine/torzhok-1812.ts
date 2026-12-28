@@ -68,7 +68,7 @@ const leg = (x: number, z: number, h: number, t = 0.035): FabricPart => bx(x - t
 
 const fabric: FabricPart[] = [
   /* the land about the station, the trodden earth of the yard and of the road before its gate */
-  yd(-90, 90, -0.4, -0.02, -90, 90, 'grass', 0x6d7a4a), yd(-16.6, 16.6, -0.4, 0, -5.6, 14.6, 'earth', 0x7a6a52), yd(-90, 90, -0.4, -0.005, 15.4, 22.5, 'earth', 0x74654f), yd(-2.3, 2.3, -0.4, -0.004, 14.4, 15.5, 'earth', 0x7a6a52),
+  yd(-90, 90, -0.4, -0.02, -90, 90, 'grass', 0x6d7a4a), yd(-16.6, 16.6, -0.4, 0, -5.6, 14.6, 'earth', 0x7a6a52), yd(-90, 90, -0.4, -0.005, 15.4, 22.5, 'earth', 0x74654f), yd(-2.3, 2.3, -0.4, -0.004, 14.6, 15.4, 'earth', 0x7a6a52),
   /* the footing of logs, the floor of boards, the ceiling on its beams, the roof of shingles */
   bx(-T, W + T, 0, F - 0.03, -T, D + T, 'log', LOG_DARK), bx(0, W, F - 0.03, F + 0.012, 0, D, 'board', BOARD),
   bx(-T, W + T, F + C, F + C + 0.07, -T, D + T, 'board', 0x6a5640), ...[1.8, 3.6, 5.4].map((x) => bx(x - 0.1, x + 0.1, F + C - 0.18, F + C, 0, D, 'timber', 0x5a4632)),

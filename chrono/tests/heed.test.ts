@@ -344,7 +344,8 @@ describe('through regard.ts and in the scenes', () => {
     /* and anyone may ask the scene how far a figure attends — or the most attentive of them — without touching its people */
     expect(index).toMatch(/attending: \(id\?: string\) => \{\s+if \(!heed\) return 0;/);
     /* the card: the answer is said to be ours where the sources are, by the figure's name in the scene (the name its habits come from) */
-    expect(index).toMatch(/ui\.showFigure\(who, heed \? heedLine\(heed\.way\(inScene\(data\.id, \[who\]\)\[0\]!, seconds\)\) : undefined\);/);
+    /* (F-45 added what the person asks the rider as the card's third part) */
+    expect(index).toMatch(/ui\.showFigure\(who, heed \? heedLine\(heed\.way\(inScene\(data\.id, \[who\]\)\[0\]!, seconds\)\) : undefined, asking\(data\.id, who\.id, \(\) => showWho\(who\)\)\);/);
     expect(ui).toMatch(/const src = more\(f\.note, [^;]+\);[\s\S]{0,160}if \(heed\) src\.append\(el\('p', 'rm-heed', heed\)\);/);
   });
 });
