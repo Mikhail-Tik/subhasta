@@ -2,10 +2,12 @@ import { describe, expect, test } from 'vitest';
 import { AR, drachms, GRAIN, grains, grams, massOf, oxygenFor } from '../src/lomonosov/chemistry';
 import { AIR, Trial } from '../src/lomonosov/trial';
 import { LINES } from '../src/lomonosov/card';
+import { COPPER, type Experiment } from '../src/lomonosov/experiments';
+import { DESK, Walk } from '../src/lomonosov/walk';
 
 const run = (t: Trial, s: number): void => { for (let i = 0; i < s * 60; i++) t.step(1 / 60, i / 60); };
 /** what a careful hand does: a hundred grains into the dish */
-const charge = (t: Trial, n = 100): void => { while (n - t.copper > 1e-6) { t.scoop(); while (t.spoon > 0 && n - t.copper > 1e-6) t.pour(Math.min(.01, (n - t.copper) / 12), 'dish'); t.empty(); } };
+const charge = (t: Trial, n = 100): void => { while (n - t.copper > 1e-6) { t.scoop(); while (t.spoon > 0 && n - t.copper > 1e-6) t.pour(Math.min(.01, (n - t.copper) / 20), 'dish'); t.empty(); } };
 const all = (t: Trial): number => t.cup + t.spoon + t.copper + t.oxygen + t.spilt;
 
 describe('the sum', () => {
@@ -84,6 +86,43 @@ describe('the experiment', () => {
     expect(Math.abs(t.tilt)).toBeGreaterThan(.02); expect(t.level()).toBeNull();
     t.spots.g1 = 'left'; run(t, 14);
     expect(t.level()).toBe(101);
+  });
+});
+
+describe('the table is one, the experiments are data', () => {
+  test('another metal is another object, not another program', () => {
+    /* tin takes two atoms of oxygen: Sn + O₂ = SnO₂, 119 becomes 151 */
+    const tin: Experiment = { ...COPPER, id: 'tin', matter: { ...COPPER.matter, ar: 119, takes: 2 } }, t = new Trial(tin);
+    charge(t, 119); t.put('coals'); run(t, 120);
+    expect(t.load).toBeCloseTo(151, 3);
+  });
+  test('nothing said on the way calls the viewer wrong or tells the answer', () => {
+    const all = Object.values(COPPER.say).join(' ');
+    expect(all).not.toMatch(/ошиб|неверн|неправильн|правильн|молодец|кислород|воздух|закон/i);
+    expect(COPPER.say.more).toMatch(/Откуда лишнее\?$/);
+  });
+});
+
+describe('walking about', () => {
+  const inside = (w: Walk): boolean => w.body.x > -.70 && w.body.x < .40 && w.body.y > -1.98 && w.body.y < -.10;
+  test('from the far shelves back to the table he goes round it, and stands to his work', () => {
+    const w = new Walk();
+    w.walkTo(1.2, -5.4, null);
+    for (let i = 0; i < 60 * 14; i++) { w.step(1 / 60, i / 60); expect(inside(w)).toBe(false); }
+    expect(w.reached).toBe(true); expect(w.body.y).toBeLessThan(-5);
+    w.walkTo(DESK.x, DESK.z, 'desk');
+    for (let i = 0; i < 60 * 14; i++) { w.step(1 / 60, i / 60); expect(inside(w)).toBe(false); }
+    expect(w.reached).toBe(true); expect(Math.hypot(w.body.x - DESK.x, w.body.y - DESK.z)).toBeLessThan(.12);
+    expect(Math.abs(Math.atan2(Math.sin(w.yaw), Math.cos(w.yaw)))).toBeLessThan(.03);
+  });
+  test('wherever the keys push him he stays in the hall and out of the furniture', () => {
+    const w = new Walk(), keys = ['KeyW', 'KeyA', 'KeyD', 'KeyS'];
+    let n = 5;
+    for (let i = 0; i < 60 * 60; i++) {
+      if (i % 45 === 0) { w.keys.clear(); n = n * 48271 % 2147483647; w.keys.add(keys[n % 4]!); w.look((n % 100 - 50) / 40, 0); }
+      w.step(1 / 60, i / 60);
+      expect(inside(w)).toBe(false); expect(w.body.x).toBeGreaterThan(-.42); expect(w.body.x).toBeLessThan(7.7); expect(w.body.y).toBeGreaterThan(-6.72); expect(w.body.y).toBeLessThan(2.02);
+    }
   });
 });
 

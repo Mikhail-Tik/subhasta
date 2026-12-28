@@ -5,9 +5,11 @@ const QUAD = /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position =
 /* The room is drawn without glass; a copy of it is what the glass will show, and the glass goes over the same picture. A little glow round the fire, the far wall and the
    nearest linen a touch soft, heat over the coals, and the picture's tone. */
 export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
+  /* `?plain`: for a machine with no graphics card, where four samples a point cost more than all the rest: edges are smoothed after */
+  const plain = new URLSearchParams(location.search).has('plain');
   const hdr = { type: T.HalfFloatType, format: T.RGBAFormat } as const;
   const room = new T.WebGLRenderTarget(1, 1, { ...hdr, depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
-  const whole = new T.WebGLRenderTarget(1, 1, { ...hdr, samples: new URLSearchParams(location.search).has('plain') ? 2 : 4, depthTexture: new T.DepthTexture(1, 1) });
+  const whole = new T.WebGLRenderTarget(1, 1, { ...hdr, samples: plain ? 0 : 4, depthTexture: new T.DepthTexture(1, 1) });
   const small = [0, 1, 2].flatMap(() => [new T.WebGLRenderTarget(1, 1, { ...hdr, depthBuffer: false }), new T.WebGLRenderTarget(1, 1, { ...hdr, depthBuffer: false })]);
   const screen = new T.Scene(), flat = new T.Camera(), quad = new T.Mesh(new T.PlaneGeometry(2, 2));
   quad.frustumCulled = false;
@@ -42,7 +44,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       r *= soft / (pixel.y * 1080.);
       float grain = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))));
       vec3 c = texture2D(map, uv).rgb; float w = 1.;
-      if (r > .3) for (int i = 0; i < 12; i++) {
+      if (${plain ? 'false' : 'r > .3'}) for (int i = 0; i < 12; i++) {
         float a = 2.39996 * (float(i) + grain), k = sqrt((float(i) + .5) / 12.);
         vec2 o = uv + vec2(cos(a), sin(a)) * k * r * pixel;
         float zo = dist(o), s = z > focus ? step(focus * 1.35, zo) : 1.;
@@ -60,18 +62,36 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       c = mix(c, c * c * (3. - 2. * c), .16);
       gl_FragColor = vec4(c, 1.);
       #include <colorspace_fragment>
+      ${plain ? 'gl_FragColor = sRGBTransferOETF(gl_FragColor);' : ''}
       gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy + mod(time, 7.), vec2(12.99, 78.23))) * 43758.5) - .5) * .018;
     }`, { map: { value: whole.texture }, depth: { value: whole.depthTexture }, b0: { value: small[0]!.texture }, b1: { value: small[2]!.texture }, b2: { value: small[4]!.texture },
     pixel: { value: new T.Vector2() }, heat, time, focus, soft, near: { value: camera.near }, far: { value: camera.far } });
   develop.toneMapped = false;
   const copy = pass('uniform sampler2D map; varying vec2 vUv; void main() { gl_FragColor = vec4(min(texture2D(map, vUv).rgb, vec3(40.)), 1.); }', { map: { value: whole.texture } });
   copy.blending = T.NoBlending;
+  const print = new T.WebGLRenderTarget(1, 1, { depthBuffer: false });
+  const edges = pass(/* glsl */ `
+    uniform sampler2D map; uniform vec2 pixel; varying vec2 vUv;
+    float lum(vec2 o) { return dot(texture2D(map, vUv + o * pixel).rgb, vec3(.299, .587, .114)); }
+    void main() {
+      vec3 c = texture2D(map, vUv).rgb;
+      float m = dot(c, vec3(.299, .587, .114)), a = lum(vec2(-1., -1.)), b = lum(vec2(1., -1.)), d = lum(vec2(-1., 1.)), e = lum(vec2(1., 1.));
+      float lo = min(m, min(min(a, b), min(d, e))), hi = max(m, max(max(a, b), max(d, e)));
+      vec2 dir = vec2(-((a + b) - (d + e)), (a + d) - (b + e));
+      dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + max((a + b + d + e) * .03, .008)), -8., 8.) * pixel;
+      vec3 p = .5 * (texture2D(map, vUv - dir / 6.).rgb + texture2D(map, vUv + dir / 6.).rgb), q = p * .5 + .25 * (texture2D(map, vUv - dir * .5).rgb + texture2D(map, vUv + dir * .5).rgb);
+      float l = dot(q, vec3(.299, .587, .114));
+      /* a line one point wide is no edge: left as it is */
+      bool line = m < min(min(a, b), min(d, e)) - .02;
+      gl_FragColor = vec4(hi - lo < .035 || line ? c : l < lo || l > hi ? p : q, 1.);
+    }`, { map: { value: print.texture }, pixel: { value: new T.Vector2() } });
   function run(m: T.ShaderMaterial, to: T.WebGLRenderTarget | null): void { quad.material = m; renderer.setRenderTarget(to); renderer.render(screen, flat); }
   return {
     room: room.texture, heat, time, focus, soft,
     resize(w: number, h: number) {
       room.setSize(Math.ceil(w * .7), Math.ceil(h * .7)); whole.setSize(w, h);
       small.forEach((t, i) => { const k = 4 << (i >> 1); t.setSize(Math.max(2, Math.round(w / k)), Math.max(2, Math.round(h / k))); });
+      if (plain) { print.setSize(w, h); (edges.uniforms.pixel!.value as T.Vector2).set(1 / w, 1 / h); }
       (develop.uniforms.pixel!.value as T.Vector2).set(1 / w, 1 / h);
     },
     draw(scene: T.Scene, glass: T.Scene) {
@@ -89,7 +109,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         blur.uniforms.map!.value = b.texture; (blur.uniforms.dir!.value as T.Vector2).set(0, 1 / a.height); run(blur, a);
         from = a.texture;
       }
-      run(develop, null);
+      if (plain) { run(develop, print); run(edges, null); } else run(develop, null);
     },
   };
 }

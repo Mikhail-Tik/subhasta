@@ -6,6 +6,15 @@ import type { Air, Files, Part } from './load';
 export const RANGE = { day: 8, fire: 8, probe: 24 };
 export const SHADES = 26;
 
+const EXACT = /* glsl */ `
+float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float e3(vec3 p) {
+  vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
+`;
+
 /** corners in a part's own box; `where` is the world matrix of the thing (three's own modelMatrix unless a hand bends it) */
 const VERT = /* glsl */ `
 uniform vec3 lo, span;
@@ -15,6 +24,9 @@ centroid varying vec3 vN;
 varying float vG;
 varying vec2 vUv2;
 invariant gl_Position;
+#ifdef THREAD
+uniform float wide;
+#endif
 #ifdef SKIN
 attribute vec4 joint, weight;
 uniform mat4 bones[17];
@@ -22,6 +34,15 @@ uniform mat4 bones[17];
 #ifdef SLEEVE
 uniform mat4 upper;
 uniform float elbow;
+varying float vFold;
+${EXACT}
+/* the folds of a wide sleeve gathered at the wrist: long ones down the arm, shorter ones across where it bends */
+float ridge(float a) { a = 2. * a - 1.; return 1. - sqrt(a * a + .05); }
+float fold(vec3 p) {
+  vec2 d = normalize(p.xz + 1e-5);
+  vec3 q = vec3(d * 1.9, p.y * 6.) + .45 * vec3(e3(p * 15.), e3(p * 15. + 5.), e3(p * 12. + 9.));
+  return ridge(e3(q)) * .60 + ridge(e3(q * vec3(2.1, 2.1, 1.6) + 7.)) * .28 + ridge(e3(p * vec3(15., 34., 15.) + 3.)) * .22;
+}
 #endif
 void main() {
   vL = lo + position * span;
@@ -33,8 +54,19 @@ void main() {
   q = b * q; q /= q.w; m = mat3(b) * m;
   #endif
   #ifdef SLEEVE
+  {
+    vec3 a1 = normalize(cross(m, vec3(.3, .2, .9))), a2 = cross(m, a1);
+    float amp = .0125 * smoothstep(.026, .10, vL.y), e = .004, h = fold(vL);
+    vec3 g = (a1 * (fold(vL + a1 * e) - h) + a2 * (fold(vL + a2 * e) - h)) * (amp / e);
+    q.xyz += m * (h - .55) * amp; m = normalize(m - g);
+    vFold = mix(1., .42 + .72 * smoothstep(.15, .85, h), smoothstep(.026, .10, vL.y));
+  }
   float bend = smoothstep(elbow - .075, elbow + .075, vL.y);
   q = mix(q, upper * q, bend); m = mix(m, mat3(upper) * m, bend);
+  #endif
+  #ifdef THREAD
+  /* a silk is thinner than a point of the picture: drawn a point wide it neither breaks nor swims */
+  q.xyz -= m * max(0., distance(cameraPosition, (modelMatrix * q).xyz) * wide - .00055);
   #endif
   vec4 p = modelMatrix * q;
   vP = p.xyz;
@@ -48,6 +80,7 @@ void main() {
 const SHADE = /* glsl */ `
 #define SHADES ${SHADES}
 uniform vec4 balls[SHADES];
+uniform int many;
 uniform vec2 mine;
 uniform vec3 coals;
 float block(vec3 l, float cone, vec3 v, float a) {
@@ -59,15 +92,17 @@ vec3 shade(vec3 p, vec3 n) {
   vec3 s = vec3(1.);
   vec3 w = normalize(vec3(-.80, 2.0, -1.0) - p), c = normalize(coals - p);
   for (int i = 0; i < SHADES; i++) {
+    if (i >= many) break;
     vec4 b = balls[i];
     if (b.w <= 0. || (float(i) >= mine.x && float(i) < mine.y)) continue;
     vec3 v = b.xyz - p; float d2 = dot(v, v), r2 = b.w * b.w;
-    if (d2 > r2 * 110.) continue;
+    if (d2 > r2 * 56.) continue;
+    float ease = 1. - d2 / (r2 * 56.);
     float id = inversesqrt(max(d2, 1e-8)), a = min(b.w * id * 1.05, 1.5);
     v *= id;
-    s.x *= 1. - clamp(dot(n, v) * .8 + .2, 0., 1.) * min(1., r2 / d2) * .85;
-    s.y *= 1. - .80 * block(w, .46, v, a);
-    s.z *= 1. - .85 * block(c, .22, v, a);
+    s.x *= 1. - clamp(dot(n, v) * .8 + .2, 0., 1.) * min(1., r2 / d2) * .85 * ease;
+    s.y *= 1. - .90 * ease * block(w, .46, v, a);
+    s.z *= 1. - .92 * ease * block(c, .22, v, a);
   }
   return s;
 }
@@ -120,13 +155,7 @@ float fbm(vec3 p) { float a = 0., k = .5; for (int i = 0; i < 4; i++) { a += k *
 
 const TOOTH = /* glsl */ `
 /* the same noise reckoned out in full: a look-up is too coarse for grain drawn out along a board */
-float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
-float e3(vec3 p) {
-  vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
-             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
-}
-/* finer than the map can hold: the pores of a board, threads, the tooth of clay and paper. Gone before it would shimmer. */
+${EXACT}/* finer than the map can hold: the pores of a board, threads, the tooth of clay and paper. Gone before it would shimmer. */
 float shown(vec3 w) { return smoothstep(.95, .35, length(fwidth(w))); }
 float tooth(vec3 p) {
   int g = int(vG + .5);
@@ -134,17 +163,20 @@ float tooth(vec3 p) {
   if (g < 4) {
     /* long along the board, fine across it */
     vec3 w = p * (g == 1 ? vec3(.022, 1., 1.) : g == 2 ? vec3(1., 1., .022) : vec3(1., .022, 1.)) * 190., v = w * 2.7 + 9., u = w * 6.9 + 4.;
-    float a = (e3(w) - .5) * .42 * shown(w), b = e3(v), c = shown(v);
-    a += ((b - .5) * .66 - smoothstep(.56, .80, b) * .52) * c;
-    float d = e3(u);
-    return a + ((d - .5) * .55 - smoothstep(.62, .80, d) * .5) * shown(u);
+    float a = (e3(w) - .5) * .42 * shown(w), c = shown(v), k = shown(u);
+    if (c > 0.) { float b = e3(v); a += ((b - .5) * .66 - smoothstep(.56, .80, b) * .52) * c; }
+    if (k > 0.) { float d = e3(u); a += ((d - .5) * .55 - smoothstep(.62, .80, d) * .5) * k; }
+    return a;
   }
   if (g == 4) {
     vec3 u = p * vec3(2600., 330., 2600.), v = p * vec3(330., 2600., 330.) + 5., w = p * 420.;
     return ((e3(u) - .5) * shown(u) + (e3(v) - .5) * shown(v)) * .24 + (e3(w) - .5) * .10 * shown(w);
   }
   vec3 u = p * 330., v = p * 900. + 3., w = p * 2300.;
-  float a = (e3(u) - .5) * shown(u) + (e3(v) - .5) * shown(v) + (e3(w) - .5) * shown(w) * .8;
+  float su = shown(u), sv = shown(v), sw = shown(w), a = 0.;
+  if (su > 0.) a += (e3(u) - .5) * su;
+  if (sv > 0.) a += (e3(v) - .5) * sv;
+  if (sw > 0.) a += (e3(w) - .5) * sw * .8;
   return a * (g == 5 ? .34 : g == 6 ? .09 : g == 8 ? .07 : .40);
 }
 `;
@@ -154,7 +186,10 @@ const SLOPE = /* glsl */ `
 vec3 sloped(vec3 n, vec3 p, float h) {
   vec3 px = dFdx(p), py = dFdy(p), r1 = cross(py, n), r2 = cross(n, px);
   float det = dot(px, r1);
-  return normalize(abs(det) * n - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2) * .7);
+  vec3 g = (dFdx(h) * r1 + dFdy(h) * r2) * .7;
+  /* read four points at a time, a steep slope would come out as a row of dots: it is held low */
+  g *= .055 / (.055 + length(g) / max(abs(det), 1e-12));
+  return normalize(abs(det) * n - sign(det) * g);
 }
 `;
 
@@ -198,7 +233,9 @@ void main() {
     r = mix(r, .62, .5) + .2 * gap;
   }
   #endif
-  n = sloped(n, vP, dot(base, vec3(.33)) * (metal > .5 ? .0004 : .0012) + fine * .00030);
+  /* where the map is stretched beyond its points it has no relief to give */
+  float fit = smoothstep(.35, 1.1, length(fwidth(vUv2)) * 4096.);
+  n = sloped(n, vP, fit * dot(base, vec3(.33)) * (metal > .5 ? .0004 : .0012) + fine * .00030);
   base *= max(.25, 1. + fine);
   r = clamp(r - fine * .35, .05, 1.);
   float nv = clamp(dot(n, v), 0., 1.);
@@ -213,6 +250,9 @@ void main() {
 const LIVE = /* glsl */ `
 uniform sampler2D colour, rough, relief;
 uniform float metal, skin, lit;
+#ifdef CLOTH
+varying float vFold;
+#endif
 varying vec3 vP, vL;
 centroid varying vec3 vN;
 varying float vG;
@@ -231,6 +271,9 @@ void main() {
   vec3 q1 = cross(py, g), q0 = cross(g, px), T1 = q1 * ux.x + q0 * uy.x, B1 = q1 * ux.y + q0 * uy.y;
   float big = max(dot(T1, T1), dot(B1, B1));
   vec3 n = big > 0. ? normalize((T1 * t.x + B1 * t.y) * inversesqrt(big) * (gl_FrontFacing ? 1. : -1.) + g * t.z) : g;
+  #ifdef CLOTH
+  ra.g *= vFold;
+  #endif
   float fine = tooth(vL);
   n = sloped(n, vP, fine * .00028);
   base *= max(.25, 1. + fine);
@@ -397,7 +440,7 @@ const chance = (() => {
 export const CHANCE = { value: chance };
 
 export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.Texture) {
-  const time = { value: 0 }, flicker = { value: 1 }, pixel = { value: new T.Vector2(1, 1) };
+  const time = { value: 0 }, flicker = { value: 1 }, pixel = { value: new T.Vector2(1, 1) }, wide = { value: .0006 };
   const probe = { value: b.probe }, coal = { value: coals };
   const balls = { value: Array.from({ length: SHADES }, () => new T.Vector4(0, 0, 0, 0)) };
   const [A, B] = b.air as [Air, Air];
@@ -405,6 +448,17 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     airA: { value: A.map }, airB: { value: B.map }, airLoA: { value: A.lo }, airLoB: { value: B.lo }, airNA: { value: A.n }, airNB: { value: B.n },
     airStep: { value: new T.Vector2(A.step, B.step) },
   };
+  const all = { value: SHADES };
+  /** of all the balls only those that can reach a piece of the room are asked about there */
+  function reach(mesh: T.Mesh): void {
+    const mine = Array.from({ length: SHADES }, () => new T.Vector4()), ball = mesh.geometry.boundingSphere!;
+    mesh.onBeforeRender = (_r, _s, _c, _g, m) => {
+      const u = (m as T.ShaderMaterial).uniforms;
+      let n = 0;
+      for (const b of balls.value) if (b.w > 0 && Math.hypot(b.x - ball.center.x, b.y - ball.center.y, b.z - ball.center.z) < b.w * 7.5 + ball.radius) mine[n++]!.copy(b);
+      u.balls!.value = mine; u.many!.value = n; (m as T.ShaderMaterial).uniformsNeedUpdate = true;
+    };
+  }
   const nobody = { value: new T.Vector2(-1, -1) };
   const box = (p: Part) => ({ chance: CHANCE, lo: { value: p.geometry.userData.lo as T.Vector3 }, span: { value: p.geometry.userData.span as T.Vector3 } });
   function material(p: Part): T.Material {
@@ -412,7 +466,7 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
       const m = p.set === 'b' ? b.b : b.a;
       return new T.ShaderMaterial({
         vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide, defines: p.set === 'b' ? { HALL: '' } : {},
-        uniforms: { ...box(p), probe, flicker, balls, coals: coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
+        uniforms: { ...box(p), probe, flicker, balls: { value: balls.value }, many: { value: SHADES }, coals: coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
       });
     }
     if (p.kind === 'fire') return new T.ShaderMaterial({
@@ -420,7 +474,7 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     });
     if (p.kind === 'write') return new T.ShaderMaterial({
       vertexShader: VERT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-      uniforms: { ...box(p), ...air, flicker, balls, coals: coal, mine: nobody, ink: { value: sheet } },
+      uniforms: { ...box(p), ...air, flicker, balls, many: all, coals: coal, mine: nobody, ink: { value: sheet } },
       fragmentShader: /* glsl */ `uniform sampler2D ink; varying vec3 vP; centroid varying vec3 vN; varying vec2 vUv2;
         ${SHADE} ${AIR}
         void main() { vec4 c = texture2D(ink, vUv2); if (c.a < .01) discard; vec4 a = airAt(vP + vec3(0., .02, 0.), vec3(0., 1., 0.)); gl_FragColor = vec4(vec3(.05, .026, .012) * a.rgb, c.a); }`,
@@ -440,14 +494,14 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
       uniforms: { ...box(p), probe, flicker, room: { value: room }, pixel, tint: { value: new T.Color(parseInt(p.tint ?? 'ffffff', 16)) }, depth: { value: full ? 1.15 : .8 }, own: { value: full ? 1 : 0 } },
     });
   }
-  const depth = (p: Part): T.Material => new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'void main() { gl_FragColor = vec4(0.); }', side: T.DoubleSide, colorWrite: false, uniforms: box(p) });
+  const depth = (p: Part): T.Material => new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'void main() { gl_FragColor = vec4(0.); }', side: T.DoubleSide, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, uniforms: box(p) });
   const look = { value: COPPER.matter.look.map((c) => new T.Vector3(...c)) };
-  const mirror = { probe, flicker, balls, coals: coal, ...air };
+  const mirror = { probe, flicker, balls, many: all, coals: coal, ...air };
   /** `mine`: the balls that tell this very thing, which must not shade it */
   function live(p: Part, mine: T.Vector2, more: Record<string, T.IUniform> = {}, defines: Record<string, string> = {}): T.ShaderMaterial {
     return new T.ShaderMaterial({
-      vertexShader: VERT, fragmentShader: LIVE, side: T.DoubleSide, defines,
-      uniforms: { ...box(p), ...mirror, mine: { value: mine }, metal: { value: p.kind === 'metal' ? 1 : 0 }, skin: { value: defines.SKIN ? 1 : 0 }, lit: { value: p.item.startsWith('sleeve') && p.kind === 'solid' ? .72 : 1 },
+      vertexShader: VERT, fragmentShader: LIVE, side: T.DoubleSide, defines: p.item.startsWith('sleeve') && p.kind === 'solid' ? { ...defines, CLOTH: '' } : p.item === 'pan' && p.kind === 'solid' ? { ...defines, THREAD: '' } : defines,
+      uniforms: { ...box(p), ...mirror, mine: { value: mine }, wide, metal: { value: p.kind === 'metal' ? 1 : 0 }, skin: { value: defines.SKIN ? 1 : 0 }, lit: { value: p.item.startsWith('sleeve') && p.kind === 'solid' ? .72 : 1 },
         colour: { value: b.own.colour }, rough: { value: b.own.rough }, relief: { value: b.own.normal }, ...more },
     });
   }
@@ -466,5 +520,5 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     m.frustumCulled = false;
     return { mesh: m, u };
   }
-  return { material, depth, live, heap, look, time, flicker, pixel, balls };
+  return { material, reach, depth, live, heap, look, time, flicker, pixel, wide, balls };
 }
