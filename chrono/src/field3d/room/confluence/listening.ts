@@ -3,8 +3,8 @@ import { smooth } from '../wind';
 // Both loops are original sound reconstructions, not recordings of a rite.
 // Create the players only on entering from a user gesture.
 export function listening(){
-  const stream=new Audio(new URL('./valley.mp3',import.meta.url).href);
-  const hum=new Audio(new URL('./hum.mp3',import.meta.url).href);
+  const stream=new Audio(new URL('./valley.mp3?no-inline',import.meta.url).href);
+  const hum=new Audio(new URL('./hum.mp3?no-inline',import.meta.url).href);
   const layers=[stream,hum];
   for(const a of layers){a.loop=true;a.volume=0;}
   let active=false,ctx:AudioContext|undefined, beat=-1;

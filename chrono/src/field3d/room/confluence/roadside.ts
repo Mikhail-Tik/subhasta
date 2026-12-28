@@ -35,6 +35,7 @@ function trail(group:THREE.Group){
       }
     }
   }
+  const leaves:number[]=[],uv:number[]=[],tint:number[]=[],ix:number[]=[];
   // The quieter track passes under birch boughs. Patches of exposed bark
   // and uneven clusters break the straight edge where the paths separate.
   for(let i=0;i<23;i++){
@@ -51,13 +52,29 @@ function trail(group:THREE.Group){
       const a=2.4*j,t=.4+.56*r(), span=1.82*(1.3-t);
       const tip:Point=[bend*t+cos(a)*span,t*h,sin(a)*span];
       b.rod([bend*(t-.12),(t-.12)*h,0],tip,.034,.007,0x564534,4);
-      for(let n=0;n<18;n++){
+      for(let n=0;n<7;n++){
         const x=tip[0]+(r()-.5), y=tip[1]+r()-.4,z=tip[2]+(r()-.5);
-        b.add(surface(1,1,(u,v)=>[x+.43*u,y+.24*v+.32*u,z+.47*v],()=>1,{open:true}),colour(0x617339,.46+.69*r()));
+        const angle=tau*r(),w=.36+.52*r(),base=leaves.length/3;
+        for(const v of [0,1])for(const u of [-1,1]){
+          const p=new THREE.Vector3(x+w*u*sin(angle),y+w*1.52*v-.47,z+w*u*cos(angle)).applyMatrix4(b.frame);
+          const tone=colour(0x677f43,.52+v*.62+r()*.31);
+          leaves.push(p.x,p.y,p.z);uv.push(.5+.5*u,v);tint.push(tone.r,tone.g,tone.b);
+        }
+        ix.push(base,base+1,base+2,base+1,base+2,base+3);
       }
     }
   }
   b.place(0,0,0);
+  const crowns=group.parent?.getObjectByName('Листва на ветвях');
+  const wood=new THREE.Group();group.add(wood);
+  if(crowns instanceof THREE.Mesh){
+    const leavesMesh=new THREE.BufferGeometry();
+    leavesMesh.setAttribute('position',new THREE.Float32BufferAttribute(leaves,3));
+    leavesMesh.setAttribute('color',new THREE.Float32BufferAttribute(tint,3));
+    leavesMesh.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    leavesMesh.setIndex(ix);
+    wood.add(new THREE.Mesh(leavesMesh,crowns.material));
+  }
   // A weathered rail marks the exposed bends without blocking a side path.
   for(const [a,z,side] of [[1,6,1],[14,20,-1],[28,34,1],[45,48,1],[60,64,1]] as const){
     let prev:Point|undefined;
@@ -69,7 +86,7 @@ function trail(group:THREE.Group){
       prev=top;
     }
   }
-  const mesh=solid(group,b.geometry(),'Земля и следы на спуске',true);
+  const mesh=solid(wood,b.geometry(),'Земля и следы на спуске',true);
   mesh.material.onBeforeCompile=s=>{
     s.vertexShader='varying vec3 dirt;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ndirt=position;');
     s.fragmentShader='varying vec3 dirt;\n'+s.fragmentShader.replace('#include <color_fragment>',`
@@ -80,7 +97,7 @@ function trail(group:THREE.Group){
       diffuseColor.rgb*=.75+.32*grit+.15*grain;
     `);
   };
-  return mesh;
+  return wood;
 }
 
 function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.IUniform<number>){

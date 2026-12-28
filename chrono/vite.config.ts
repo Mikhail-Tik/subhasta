@@ -153,6 +153,8 @@ export default defineConfig({
           { name: 'three', test: /node_modules[\\/]three[\\/]src[\\/]/ },
           /* the time machine's 1:1 scenes: the engine (field3d/room, with the scenes' shapes) in one part and every scene's data in
              another, both read when a scene opens; a new scene adds bytes, not a file (the preview artifact holds at most 185) */
+          /* The river and its walk have their own part. Its two ambient loops are fetched only on entering the walk. */
+          { name: 'timebank', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/]confluence[\\/]/ },
           { name: 'timemachine', test: /src[\\/]field3d[\\/]room(?![\\/](shapes[\\/]|(heads|faces)\.generated\.json))/ },
           /* …the shapes of the trees (treekit, leaves, wind) in a small part of their own: a battlefield plants the same trees round a man on
              foot (L-60, field3d/neartrees.ts) without reading the 1:1 scenes' engine */
