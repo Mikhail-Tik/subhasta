@@ -185,14 +185,28 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   // A tab change can ask through the dock, the strip and refresh in one
   // turn. Read the finished layout just once, after all three have written.
   let measureQueued = false;
+  const readInsets = (): void => {
+    measureQueued = false;
+    measure();
+  };
+  // Mounting the field writes the strip, dock and all the panels at once.
+  // Read their boxes after the browser has laid them out. The root has a
+  // box even if the strip is hidden. Re-observe once per requested change.
+  const fieldLayout = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((_, observer) => {
+    observer.disconnect();
+    readInsets();
+  });
   const remeasure = (): void => {
     if (measureQueued) return;
     measureQueued = true;
-    requestAnimationFrame(() => {
-      measureQueued = false;
-      measure();
-    });
+    if (ground && fieldLayout) fieldLayout.observe(document.documentElement);
+    else requestAnimationFrame(readInsets);
   };
+  // A resize can also start the strip's bottom transition. Use its
+  // final position even when the dock stays open throughout the resize.
+  shell.element.addEventListener('transitionend', (event) => {
+    if (ground && event.target === fieldBar.strip && event.propertyName === 'bottom') remeasure();
+  });
   dock.onLayout = remeasure;
 
   /* where the eye is, in the strip: each step back is a button; a battle with measured ground offers its two views as a switch */
