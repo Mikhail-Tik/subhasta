@@ -21,6 +21,7 @@ export function sound() {
   };
   return {
     wake,
+    hush(on: boolean): void { void (on ? ac?.suspend() : ac?.resume()); },
     stop(): void { void ac?.close(); ac = null; },
     clink(loud: number, freq: number): void {
       if (!ac || !out) return;

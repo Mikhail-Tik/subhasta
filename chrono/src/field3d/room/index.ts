@@ -38,6 +38,7 @@ import { buildNooks } from './nooks';
 import { buildLamplight, pixels, roomNight } from './lamplight';
 import { surfaceSize } from './surfaces';
 import { buildOutdoors, seasonOf } from './nature';
+import { seatIn } from './seat';
 import type { Ahead } from './throng';
 import { seenAcross } from './sightline';
 import { openingWords } from '../../core/opening';
@@ -152,6 +153,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const handRim = new THREE.DirectionalLight(0xbcd0ff, 0);
   /* the hand's studio also lights the second pass (layer 1), where only the thing in hand is drawn */
   handLight.layers.enable(1); handRim.layers.enable(1); hemi.layers.enable(1);
+  /* LAB-6: the day of the window over the seat of a work: the brightest place of its room */
+  const seatOf = data.spaces.find((s) => s.seat), seatLight = seatOf?.seat?.light ? new THREE.PointLight(0xf4f1e6, 0, 5.5, 1.5) : null;
+  if (seatLight) { seatLight.position.set(...seatOf!.seat!.light!.at); scene.add(seatLight); }
   scene.add(hemi, sun, sun.target, fire, lamp, ...gas, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
@@ -376,6 +380,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       const at = spaceOf(state.space), tones = at.lamps?.tones, tone = tones?.list[state.acts[tones.item] ?? 0], lamps = at.lamps && { ...at.lamps, ...tone }, out = isHalted() && data.halt!.space === at.id, dim = at.gloom?.light ?? 1, k = lamps && !out ? Math.max(1 - dim, 1 - THREE.MathUtils.smoothstep(l.window, 0.2, 0.8)) : 0;
       /* 2.22: a cellar keeps a part of the day, and smoke hangs in it */
       if (at.gloom) { hemi.intensity *= dim; scene.environmentIntensity *= dim; fog.color.set(at.gloom.smoke).multiplyScalar(0.25 + 0.75 * Math.max(0.25, l.window * dim + 0.35 * k)); fog.near = 0.4; fog.far = at.gloom.reach; }
+      if (seatLight) seatLight.intensity = at === seatOf ? at.seat!.light!.level * l.window * weather.window : 0;
       if (lamps) { hemi.color.lerp(new THREE.Color(lamps.color), 0.75 * k); hemi.intensity = hemi.intensity * (out ? 0.7 : 1) + 0.55 * lamps.level * k; }
       gas.forEach((g, i) => { const p = lamps?.at[i]; g.intensity = p ? 9 * lamps!.level * k : 0; if (p) { g.position.set(...p); g.color.set(lamps!.color); } });
     } else {
@@ -571,6 +576,20 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     /* on to a neighbour: the page's address changes, and the page makes the way there under its haze (main.ts) */
     go: (id) => { location.hash = '#ground-' + id; },
   }, stops, heavy, near);
+  /* LAB-6: the seat of a work (seat.ts): the eye sits down, the work comes in over the picture, and this picture stands still under it */
+  const seat = seatOf?.seat, at4 = seat ? v3(seat.eye) : null;
+  let still4 = false;
+  const seating = seat ? seatIn(host, seat, data.year, signal, {
+    sit() {
+      if (inHand) putBack();
+      if (holding) { holding = ''; eye.release(); }
+      if (state.space !== seatOf!.id) commit({ ...state, space: seatOf!.id }, false);
+      eye.enter(boundsOf(seatOf!.id), at4!.clone(), v3(seat.aim), seat.fov, true);
+      dirty = true;
+    },
+    seated() { still4 = true; },
+    up() { still4 = false; eye.enter(boundsOf(seatOf!.id), v3(seatOf!.eye), v3(seatOf!.aim), seatOf!.fov); dirty = true; },
+  }) : null;
   ui.setQuality(preference());
   function setShadow() {
     const size = tiers[resolution.tier].shadow;
@@ -748,6 +767,14 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       points.set(item.id, { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, visible, seen, glow: glow(item, state.lens) });
     }
     ui.project(points, hover);
+    if (seating) {
+      /* from the yard the words stand at the door that leads there */
+      const here = spaceOf(state.space), way = here === seatOf ? undefined : here.doors.find((d) => d.to === seatOf!.id);
+      if (way) p.set(way.at[0], (here.floor ?? 0) + 2.3, way.at[1]); else p.set(...seat!.mark);
+      const front = p.clone().sub(camera.position).dot(camera.getWorldDirection(new THREE.Vector3())) > 0;
+      p.project(camera);
+      seating.place(p.x, p.y, front, !holding && !eye.arriving && (here === seatOf || !!way));
+    }
     /* the neighbours on the horizon: each in its true direction from here (the scene's x is east, its z south), at the eye's own
        height — under the open sky only, and not while a thing is held or the eye is still on its way down */
     if (near.length) {
@@ -799,12 +826,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     return half >= Math.PI ? undefined : { x: camera.position.x, z: camera.position.z, fx: aheadV.x / l, fz: aheadV.z / l, cos: Math.cos(half) };
   };
   function draw(now: number, covered: boolean) {
-    if (signal.aborted || switching || document.hidden || covered) { previous = 0; return; }
+    if (signal.aborted || switching || still4 || document.hidden || covered) { previous = 0; return; }
     if (!gate.ready() || !warm) return;
     const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
     previous = now;
     if (!paused && !held) seconds += dt;
     const { walking, moving } = eye.update(now, dt);
+    if (seating?.sitting && at4 && camera.position.distanceTo(at4) < 0.05) seating.arrived();
     clearHaze(now);
     /* the eye is in the doorway: the scene takes the next space — its light, its things, its address — and the eye begins to
        meet that light; the door it came in by keeps quiet until it has walked away from it */
@@ -1030,7 +1058,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   let compiled: Promise<unknown>;
   try { compiled = renderer.compileAsync(scene, camera).catch(() => undefined); } finally { renderer.toneMapping = curve; }
   /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
-  void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; });   // made within 4 s
+  void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; if (seating && !signal.aborted) setTimeout(() => { if (!signal.aborted) seating.ahead(); }, 1500); });   // made within 4 s
   return {
     kind: 'room' as const,
     draw, dispose,
@@ -1049,6 +1077,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     get arriving() { return host.dataset.arriving === 'true'; },
     /** the scene's clock held (the lesson's «Мир»), or let run; a scene opened with less motion asked for holds always */
     hold: (on: boolean) => { held = on; },
+    /** LAB-6: sits down to the work of the scene's seat, as a touch on its words does; false where the scene has none */
+    sit: (): boolean => { seating?.sit(); return !!seating; },
     get held() { return paused || held; },
     /** how far a figure of the scene attends to the viewer now, 0..1 — with no name, the most attentive of them; 0 where the
      *  scene's people do not notice (F-34) */

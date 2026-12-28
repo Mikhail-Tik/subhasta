@@ -66,6 +66,11 @@ function pieces(p: Part, wide: number): Part[] {
 
 /* The laboratory is modelled and its light reckoned in Blender (tools/lomonosov/). What stands still carries its light in maps, the
    windows' and the fires' apart; what moves takes its light from a lattice of the air (`air`). */
+/** the files read into the browser's own store while the viewer still looks about the hall: sitting down then waits for nothing */
+let ahead: Promise<void> | null = null;
+export const aheadOf = (): Promise<void> => (ahead ??= Promise.all([bin, liveBin, airBin, colourA, roughA, dayA, fireA, colourB, roughB, dayB, fireB, colourOwn, roughOwn, normalOwn, probe, yard]
+  .map((url) => fetch(url, { priority: 'low' } as RequestInit).then((r) => r.arrayBuffer()))).then(() => undefined, () => { ahead = null; }));
+
 export async function laboratoryFiles(renderer: T.WebGLRenderer) {
   const image = async (url: string, srgb = false, up = true): Promise<T.Texture> => {
     const t = await new T.TextureLoader().loadAsync(url);

@@ -51,6 +51,10 @@ export class Walk {
   /** whether the last walk came to its end, and did not stop against something */
   reached = false;
   private face: T.Vector3 | 'desk' | null = null;
+  /** on the way back to one's place */
+  get homing(): boolean { return this.face === 'desk'; }
+  /** at one's place, the eyes on the table */
+  seated(): boolean { return Math.abs(this.body.x - DESK.x) < .45 && Math.abs(this.body.y - DESK.z) < .35 && Math.abs(Math.atan2(Math.sin(this.yaw), Math.cos(this.yaw))) < .85 && this.pitch < .12; }
   atTable(): boolean { return this.body.x < .75 && this.body.y > -2.3 && this.body.y < .55; }
   free(p: T.Vector2): void {
     p.x = Math.max(HALL[0] + BODY, Math.min(HALL[2] - BODY, p.x)); p.y = Math.max(HALL[1] + BODY, Math.min(HALL[3] - BODY, p.y));

@@ -239,3 +239,40 @@ describe('copper and sand: how much copper was there', () => {
     expect(t.first()!.grains).toBe(100);
   });
 });
+
+describe('the way to the table', () => {
+  test('words over a seat stay in the picture: over it when it is seen, else at the edge on its side', async () => {
+    const { wordsAt } = await import('../src/field3d/room/seat');
+    expect(wordsAt(0, 0, true)).toEqual({ x: .5, y: .5, aside: false });
+    expect(wordsAt(1.6, .1, true)).toMatchObject({ x: .9, aside: true });
+    expect(wordsAt(-3, 0, true)).toMatchObject({ x: .1, aside: true });
+    /* behind the back the projection is turned over */
+    expect(wordsAt(.4, 0, false)).toMatchObject({ x: .1, aside: true });
+    for (const x of [-9, -.5, 0, .9, 9]) for (const y of [-9, 0, 9]) for (const f of [true, false]) { const p = wordsAt(x, y, f); expect(Math.min(p.x, 1 - p.x)).toBeGreaterThan(.05); expect(Math.min(p.y, 1 - p.y)).toBeGreaterThan(.1); }
+  });
+  test('the hall of 1752 opens before its table, nothing between, and the seat is at the table', async () => {
+    const { lomonosov1752: s } = await import('../src/data/eras/timemachine/lomonosov-1752');
+    const hall = s.spaces[0]!, seat = hall.seat!, table = s.items.find((i) => i.id === 'table')!;
+    expect(seat.work).toBe('lomonosov');
+    const d = Math.hypot(hall.eye[0] - table.at[0], hall.eye[2] - table.at[2]);
+    expect(d).toBeGreaterThan(2.5); expect(d).toBeLessThan(4.5);
+    /* nobody of the hall stands on the line of the first view */
+    for (const p of s.people!.filter((q) => q.space === 'hall')) {
+      const ax = table.at[0] - hall.eye[0], az = table.at[2] - hall.eye[2], u = Math.max(0, Math.min(1, ((p.at[0] - hall.eye[0]) * ax + (p.at[1] - hall.eye[2]) * az) / (d * d)));
+      expect(Math.hypot(p.at[0] - hall.eye[0] - ax * u, p.at[1] - hall.eye[2] - az * u)).toBeGreaterThan(.7);
+    }
+    expect(Math.hypot(seat.eye[0] - table.at[0], seat.eye[2] - table.at[2])).toBeLessThan(1.4);
+    const [x0, x1, z0, z1] = hall.bounds;
+    for (const e of [hall.eye, seat.eye]) { expect(e[0]).toBeGreaterThan(x0); expect(e[0]).toBeLessThan(x1); expect(e[2]).toBeGreaterThan(z0); expect(e[2]).toBeLessThan(z1); }
+  });
+  test('from the far end of the hall one word brings the eyes back to the table', () => {
+    const w = new Walk();
+    expect(w.seated()).toBe(true);
+    w.body.set(1.2, -5.5); w.yaw = 2.6;
+    expect(w.seated()).toBe(false);
+    w.walkTo(DESK.x, DESK.z, 'desk');
+    expect(w.homing).toBe(true);
+    for (let i = 0; i < 60 * 14; i++) w.step(1 / 60, i / 60, true);
+    expect(w.seated()).toBe(true); expect(w.homing).toBe(false);
+  });
+});
