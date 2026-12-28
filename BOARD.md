@@ -7300,6 +7300,7 @@
 - files: `chrono/briefs/polish-1812-c/` (кадры, таблица и замеры), `chrono/briefs/polish-journal.md`, тесты `chrono/tests/first-*.test.ts`.
 - files (общие с L-91, L-83): `chrono/src/field3d/trees.ts`, `neartrees.ts` (силуэт и просветы), `geometry.ts` (только силуэт корпуса, конечности и снаряжение, без султана L-92), `crowd.ts` (видимые позы людей и лежащих, без движения, стрельбы, размещения войск и кода обхода домов L-75).
 - files (земля под батареей): `chrono/src/field3d/{works,ground,cover}.ts` только следы и вид покрытия.
+- files (связь со временем поля, 28.12): `chrono/src/field3d/capitals/index.ts` (только включение фигур у Днепровских ворот и их освобождение). В `life.ts` отдельная группа с прежней моделью горожанки, без изменений Москвы и Петербурга.
 - files (Смоленск): `chrono/src/field3d/capitals/smolensk.ts`, `chrono/src/field3d/life.ts`, `chrono/src/field3d/city.ts` (покрытие, вещи, люди в проезде и на улице). По источникам, конкретное расположение — допущение.
 - files (Тарутино): `chrono/src/field3d/room/room.css` (контраст подписей). Код гонца, P-16, F-45 не трогаю.
 - evidence: третий проход, [пары 22–30](chrono/briefs/polish-1812-b/README.md). У 29b после D-72 проверить первый кадр заново. У 24b видны правильные прямоугольники земли и вытянутая фигура. У 26b пустая улица, в 30 белое на светлом фоне.
