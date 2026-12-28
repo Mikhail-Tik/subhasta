@@ -108,7 +108,7 @@ const NOBACK = { x: 0, z: 0 };
 const REACH = 340, POINT = 2.3, EVERY = 1100;
 const SHORT = 110, HELD = 900, APART = 200;
 /* L-88: how near the enemy must stand for a battalion to go at him, the most it goes, m, and how often, s (ours) */
-const STORM = 700, BACK_MOST = 190, AGAIN = 2100;
+const STORM = 700, BACK_MOST = 190, AGAIN = 1560;
 const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d);
