@@ -551,22 +551,27 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
      his words by his head, the rider's answers under them (ui.talk). His card — the editions, and whose words these are — is one
      touch away («Источник»); the stationmaster's last line opens the rider's own report beside the real one. */
   let talkWith: Figure | null = null;
-  const greeted = new Set<string>(), headAt = new THREE.Vector3();
+  /* `left`: those the rider has walked off from or sent away — they do not speak again till he has been well away; `mute`:
+     those who have nothing to ask now (asked again only when an answer has changed the memory) */
+  const left = new Set<string>(), mute = new Set<string>(), headAt = new THREE.Vector3();
   const showCard = (who: Figure, sources: boolean): void => {
+    mute.clear();
     const a = asking(data.id, who.id, () => showCard(who, sources));
     ui.showFigure(who, heedOf(who), a ? { ...a, reply: '', question: null, ...(sources ? { report: null, rumours: [], left: '' } : {}) } : null);
     dirty = true;
   };
   const talkView = (): void => {
+    mute.clear();
     const who = talkWith, a = who ? asking(data.id, who.id, () => talkView()) : null;
     if (!who || !a) { talkWith = null; ui.talk(null); heed?.address(null); dirty = true; return; }
     heed?.address(who.id);
-    ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => showCard(who, false) });
+    /* (the report is a sheet of its own: the talk's lines give way to it, and he still looks at the rider) */
+    ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => { talkWith = null; ui.talk(null); showCard(who, false); } });
     dirty = true;
   };
-  const endTalk = (): void => { if (talkWith) { talkWith = null; talkView(); } };
+  const endTalk = (): void => { if (talkWith) { left.add(talkWith.id); talkWith = null; talkView(); } };
   const showWho = (who: Figure): void => {
-    if (asking(data.id, who.id, () => undefined)) { ui.hideFigure(); talkWith = who; greeted.add(who.id); talkView(); return; }
+    if (asking(data.id, who.id, () => undefined)) { ui.hideFigure(); talkWith = who; left.delete(who.id); talkView(); return; }
     endTalk();
     ui.showFigure(who, heedOf(who), null);
     dirty = true;
@@ -906,11 +911,22 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (data.people) {
       const x = camera.position.x, z = camera.position.z, afoot = !eye.flying && !eye.arriving && !inHand;
       if (talkWith) { const p = placeAt(talkWith, seconds); if (!afoot || talkWith.space !== state.space || Math.hypot(p.x - x, p.z - z) > TALK) endTalk(); }
-      if (!talkWith && afoot) for (const f of data.people) {
-        if (f.space !== state.space) continue;
+      /* (the rider who turns from the one he speaks with and walks up to another who has something to say is spoken to by
+         that other: the talk passes on) */
+      const held = talkWith ? placeAt(talkWith, seconds) : null, heldFar = held ? Math.hypot(held.x - x, held.z - z) : Infinity;
+      camera.getWorldDirection(headAt);
+      const fl = Math.hypot(headAt.x, headAt.z) || 1, fx = headAt.x / fl, fz = headAt.z / fl;
+      const before = (px: number, pz: number, far: number): number => ((px - x) * fx + (pz - z) * fz) / (far || 1);
+      const turned = !held || before(held.x, held.z, heldFar) < 0.3;
+      if (afoot) for (const f of data.people) {
+        if (f.space !== state.space || f === talkWith) continue;
         const p = placeAt(f, seconds), far = Math.hypot(p.x - x, p.z - z);
-        if (far > 4) greeted.delete(f.id);
-        else if (far < 2.3 && !greeted.has(f.id)) { greeted.add(f.id); if (asking(data.id, f.id, () => undefined)?.question) { talkWith = f; talkView(); break; } }
+        if (far > 4) left.delete(f.id);
+        else if (far < (held ? 2.6 : 2.3) && turned && (!held || before(p.x, p.z, far) > 0.7) && !left.has(f.id) && !mute.has(f.id)) {
+          const a = asking(data.id, f.id, () => undefined);
+          if (a?.question || a?.report) { talkWith = f; talkView(); break; }
+          mute.add(f.id);
+        }
       }
       if (talkWith) {
         const p = placeAt(talkWith, seconds);

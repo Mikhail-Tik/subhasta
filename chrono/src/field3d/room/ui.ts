@@ -617,7 +617,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       if (heed) src.append(el('p', 'rm-heed', heed));
       const like = likenessOf(f.id), fate = like && fateOf(like.id, scene.id);
       if (fate) src.append(...fateSource(fate));
-      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), ...(f.fiction ? [invented(`Герой ${f.fiction}. Такого человека не было.`)] : []), el('p', 'rm-cap', f.note.text), ...dayOf(f), ...(fate ? [fateLine(fate)] : []), src);
+      sheet.append(header(ask?.report ? 'Ваше донесение' : 'Кто это', () => { delete sheet.dataset.figure; close(); }), ...(f.fiction ? [invented(`Герой ${f.fiction}. Такого человека не было.`)] : []), el('p', 'rm-cap', f.note.text), ...dayOf(f), ...(fate ? [fateLine(fate)] : []), src);
       /* F-45: one who asks the rider (story/courier/station.ts): what he made of the last answer, his open question with what the
          rider may answer, what is said about the station since; when he has no more questions and keeps the book — the rider's
          own report beside the real one. Whose words these are stands where the sources are. */
@@ -719,7 +719,9 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     talkAt(x: number, y: number, on: boolean) {
       const w = root.clientWidth || 1, right = x < w * 0.56;
       talkBox.style.visibility = on ? 'visible' : 'hidden';
-      talkBox.style.left = `${Math.round(right ? x + 54 : x - 54)}px`; talkBox.style.top = `${Math.round(y)}px`;
+      /* beside his head, beginning a little over it, and never under the scene's bar or over its top line */
+      const top = Math.max(64, Math.min(y - 70, (root.clientHeight || 1) - talkBox.offsetHeight - 118));
+      talkBox.style.left = `${Math.round(right ? x + 54 : x - 54)}px`; talkBox.style.top = `${Math.round(top)}px`;
       talkBox.dataset.side = right ? 'right' : 'left';
     },
     get open() { return !sheet.hidden; },
