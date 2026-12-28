@@ -9,6 +9,14 @@ const lime = 0xd4bd97, brick = 0x995543, wood = 0x473329;
 export const portal = { radius: 2.3, spring: 6.6, half: 5.5, front: 8.5 };
 export const dnieperGate = (m: Masonry) => m.towers.find(t => t.gate && t.name.startsWith('Днепровская'));
 
+// Вороновский, 1912, с. 125, smolensk-city1912.png. The first paving spans
+// z = −855…−849 at x = 12. The bend from the vault between the lots is a допущение.
+export const gateLane = { start: 6, end: 24, west: 9.2, join: 35, finish: 39 };
+const axis = (z: string) => {
+  const { start, end, west } = gateLane;
+  return `(.023*min(${z},0.) + ${west.toFixed(2)}*smoothstep(${start}.,${end}.,${z}))`;
+};
+
 /** The plan notes the church over the gate. Its openings and trim, and
  * the wear on the approach below, are editorial reconstructions (U). */
 export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
@@ -69,24 +77,29 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
 
   // Reuse the city shader's stone relief and wet joints, with packed
   // earth showing through at the edges and in the two wheel tracks.
-  const original = new Map<ShaderMaterial, string>();
+  const original = new Map<ShaderMaterial, [string, string]>();
   scene.traverse(o => {
     if (!('material' in o)) return;
     const mat = o.material as ShaderMaterial;
     if (!mat?.uniforms?.uCityOn || original.has(mat)) return;
-    original.set(mat, mat.fragmentShader);
-    (mat.uniforms.uLane?.value as Vector4 | undefined)?.set(gate.x, gate.z - 103, gate.z, 3.6);   // no grass on the road to the gate
+    original.set(mat, [mat.fragmentShader, mat.vertexShader]);
+    (mat.uniforms.uLane?.value as Vector4 | undefined)?.set(gate.x, gate.z - 103, gate.z + gateLane.finish, 3.6);
+    // Same centreline for the blades and the road surface.
+    mat.vertexShader = mat.vertexShader.replace('abs(xz.x - uLane.x)',
+      `abs(xz.x - uLane.x + ${axis('(xz.y - (' + gate.z.toFixed(3) + '))')})`);
     mat.fragmentShader = mat.fragmentShader.replace('vec3 m = texture(uCity, cuv).rgb;', /* glsl */ `
         vec3 m = texture(uCity, cuv).rgb;
         vec2 q = p - vec2(${gate.x.toFixed(3)},${gate.z.toFixed(3)});
-        float track = abs(q.x+.023*q.y+.36*(patchTone-.5)+.11*grit);
+        float track = abs(q.x+${axis('q.y')}+.36*(patchTone-.5)+.11*grit);
         float path = (1.-smoothstep(2.5,3.85,track+grit*1.34))
-                    * smoothstep(-103.,-83.,q.y)*(1.-smoothstep(-7.,1.,q.y));
+                    * smoothstep(-103.,-83.,q.y)*(1.-smoothstep(${gateLane.join}.,${gateLane.finish}.,q.y));
         float rut = (1.-smoothstep(.045,.18,abs(track-.73)))*path*closeUp;
         float wear = smoothstep(1.48,2.89,track+.92*grit);
         m.rb = mix(m.rb,vec2(.88+.31*grit-.36*wear-.23*rut,0.),path);`)
       .replace('vec3 earth =', 'cob *= 1.-.24*rut; vec3 earth = (1.-.24*rut)*');
     mat.needsUpdate = true;
   });
-  return () => original.forEach((s, mat) => { mat.fragmentShader = s; mat.needsUpdate = true; });
+  return () => original.forEach(([fragment, vertex], mat) => {
+    mat.fragmentShader = fragment; mat.vertexShader = vertex; mat.needsUpdate = true;
+  });
 }
