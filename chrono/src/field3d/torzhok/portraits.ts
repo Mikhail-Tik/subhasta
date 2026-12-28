@@ -1,0 +1,177 @@
+// P-16 supplies the skin, features, expression, hair and headwear. The neck
+// joint belongs to G-1 so the same hands can still reach a bucket or reins.
+import * as T from 'three';
+import { Batch, type Point } from './work';
+import { buildFigure, mouthAt, type DressSpec } from '../room/people';
+import { CLOTH_VERTEX, clothPars, clothColor, clothNormal, CLOTH_ROUGH, CLOTH_METAL, CLOTH_EDGE } from '../room/cloth';
+import { skinUniforms, SKIN_VERTEX, SKIN_FRAGMENT } from '../room/skin';
+import { KIND } from '../room/skeleton';
+import { LIP_DROP } from '../room/figure';
+import type { Figure } from '../../types/sandbox';
+
+interface Part {
+  id: string;
+  dress: Figure['dress'];
+  years: number;
+  hat: DressSpec['hat'];
+  beard?: boolean;
+  moustache?: boolean;
+  width: number;
+  scale?: number;
+}
+export const roles: Part[] = [
+  {id:'torzhok-master',dress:'frockcoat-19c',years:50,hat:'none',moustache:true,width:1.06},
+  {id:'torzhok-driver',dress:'peasant-19c',years:35,hat:'cap',beard:true,width:1.09},
+  {id:'keeper-wife',dress:'rus-woman',years:43,hat:'kerchief',width:1.03,scale:.964},
+  {id:'torzhok-groom',dress:'peasant-19c',years:17,hat:'none',width:.91,scale:.893},
+  {id:'wheelwright',dress:'worker-19c',years:58,hat:'none',beard:true,width:1.17},
+  {id:'torzhok-traveller',dress:'frockcoat-19c',years:40,hat:'none',width:.97},
+];
+
+// Keep the same pieces buildPeople would draw at close range. In the base
+// mesh aFace=1 is the distant stand-in. aFace=2 is its high detail partner.
+// Copy just the head vertices, not the uniform, props or limbs of the donor.
+export function headGeometry(role: Part, index: number) {
+  const fig:Figure={id:role.id,space:'yard',pose:'talk',at:[0,0],height:1.7,
+    dress:role.dress,years:role.years,note:{text:'Реконструкция',evidence:'reconstruction',provenance:[]}};
+  const base=buildFigure(fig,index,0,null,1812,{hat:role.hat,beard:!!role.beard,
+    extras:role.moustache?['moustache']:[]});
+  const fine=base.userData.fineLater?.() as T.BufferGeometry | undefined;
+  if(!fine)throw Error('P-16: '+role.id);
+  const g=new T.BufferGeometry();
+  const parts=[base,fine], indices:number[]=[];
+  let points=0;
+  const keep=parts.map((geo,j)=>{
+    const a=geo.attributes, src=geo.index!;
+    const map=new Map<number,number>();
+    const start=points;
+    for(let i=0;i<src.count;i+=3){
+      const v=src.getX(i);
+      if(!j && (a.aBone.getX(v)!==1||a.aFace.getX(v)===1))continue;
+      for(let k=0;k<3;k++){
+        const source=src.getX(i+k);
+        if(!map.has(source))map.set(source,start+map.size);
+        indices.push(map.get(source)!);
+      }
+    }
+    points+=map.size;
+    return map;
+  });
+  for(const key of ['position','normal','color','aStuff','aFig','aSkin','skinUv','skinW']){
+    const n=fine.attributes[key].itemSize;
+    const data=new Float32Array(n*points);
+    parts.forEach((geo,j)=>{
+      const attr=geo.attributes[key];
+      if(!attr)return;
+      keep[j].forEach((to,from)=>{
+        for(let i=0;i<n;i++)data[n*to+i]=attr.array[n*from+i];
+      });
+    });
+    g.setAttribute(key,new T.BufferAttribute(data,n));
+  }
+  g.setIndex(indices);
+  for(const src of parts)src.dispose();
+  return {g,fig};
+}
+
+function surface(expression:T.Vector2) {
+  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.86,side:T.DoubleSide,envMapIntensity:.3});
+  mat.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,skinUniforms(),{expression:{value:expression}});
+    s.vertexShader=s.vertexShader
+      .replace('#include <common>','#include <common>\n'+CLOTH_VERTEX.pars+'\n'+SKIN_VERTEX.pars+
+        '\nattribute float aFig; attribute vec3 aSkin; uniform vec2 expression;')
+      .replace('#include <begin_vertex>',`#include <begin_vertex>
+        ${CLOTH_VERTEX.main}
+        ${SKIN_VERTEX.main}
+        int kind=int(aSkin.x+.5)>>8;
+        if(kind==${KIND.lid}){
+          transformed.y=mix(transformed.y,aSkin.z-.0045,expression.x*.94);
+          transformed.z+=.0035*expression.x;
+        }
+        if(kind==${KIND.lip}){
+          transformed.y-=${LIP_DROP}*expression.y*aSkin.y;
+          transformed.z+=expression.y*aSkin.z;
+        }`);
+    s.fragmentShader=s.fragmentShader
+      .replace('#include <common>','#include <common>\n'+clothPars(true)+'\n'+SKIN_FRAGMENT.pars)
+      .replace('#include <color_fragment>','#include <color_fragment>\n'+clothColor(true,9)+'\nif(diffuseColor.a<.49)discard;\n'+SKIN_FRAGMENT.color)
+      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+CLOTH_ROUGH+'\n'+SKIN_FRAGMENT.rough)
+      .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n'+CLOTH_METAL)
+      .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+clothNormal(true)+'\n'+SKIN_FRAGMENT.normal)
+      .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n'+CLOTH_EDGE)
+      .replace('#include <opaque_fragment>',`
+        float bounce=.51+.49*max(0.,normal.z);
+        outgoingLight += diffuseColor.rgb * vec3(.205,.162,.121)*bounce;
+        if(vCloth.x>8.5){
+          vec3 glint=normalize(normalize(vViewPosition)+vec3(-.33,.46,1.));
+          outgoingLight+=vec3(2.85,2.46,1.91)*pow(max(dot(normal,glint),0.),118.);
+        }
+        #include <opaque_fragment>`);
+  };
+  return mat;
+}
+
+// Seat the lower neck in a folded strip of linen. The strip follows the
+// chest, so turning one's head never turns the shirt with it.
+function stock(chest:T.Bone, inverse:T.Matrix4, i:number) {
+  const b=new Batch();
+  const colour=[0x493427,0x8f422a,0xb89b74,0x596038,0x675745,0x503c2d][i];
+  const strip=new T.PlaneGeometry(1,1,72,12), edge:Point[]=[];
+  const pos=strip.attributes.position;
+  for(let k=0;k<=12;k++)for(let j=0;j<=72;j++){
+    const a=j*Math.PI/36, h=k/12;
+    const around=.091-.019*h+.004*Math.sin(a*3+h*4)+.0025*Math.sin(12*h+2*a);
+    const y=1.403+h*(i===2?.061:.091)+.008*Math.sin(a*2+1.3*h)+.012*Math.cos(a+1)-.013*Math.cos(a);
+    const point:Point=[around*Math.sin(a),y,.032+around*1.14*Math.cos(a)];
+    pos.setXYZ(73*k+j,...point);
+    if(k===12&&j<72)edge.push(point);
+  }
+  strip.computeVertexNormals();
+  b.add(strip,colour);
+  b.line(edge,.0038,i===0?0x9e8863:colour,72,true);
+  const sweater=b.finish(chest,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.95}),false);
+  sweater.matrixAutoUpdate=false;
+  sweater.matrix.copy(inverse);
+}
+
+export function portraits(root:T.Group) {
+  const cast=roles.map((role,i)=>{
+    const man=root.getObjectByName(role.id)!;
+    const skin=man.getObjectByName('Face') as T.SkinnedMesh;
+    const bone=man.getObjectByName('skull') as T.Bone;
+    const bind=skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(bone)];
+    // In the courier's combined Face + Hands draw, the hands are panel 1.
+    const hands=skin.geometry.clone(), panel=hands.getAttribute('panel'), idx=hands.index!;
+    let start=0;
+    while(start<idx.count&&!panel.getX(idx.getX(start)))start+=3;
+    hands.setDrawRange(start,idx.count-start);
+    skin.geometry=hands;
+    for(const part of bone.children)if(part instanceof T.Mesh)part.visible=false;
+    const {g,fig}=headGeometry(role,i);
+    const expression=new T.Vector2();
+    const mesh=new T.Mesh(g,surface(expression));
+    // The shared figure looks down -Z. G-1 looks down +Z. Set the rigid
+    // bind transform once and let the actual neck carry it on every step.
+    const size=i===3?1.125:1.089;
+    mesh.matrixAutoUpdate=false;
+    mesh.matrix.makeRotationY(Math.PI);
+    mesh.matrix.scale(new T.Vector3(size/role.width,size,size));
+    mesh.matrix.setPosition(0,1.607-1.585*size,.039);
+    mesh.matrix.premultiply(bind);
+    mesh.name='P-16 '+role.id;
+    bone.add(mesh);
+    const chest=man.getObjectByName('chest') as T.Bone;
+    stock(chest,skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(chest)],i);
+    if(role.scale)man.scale.setScalar(role.scale);
+    man.scale.x*=role.width;
+    return {expression,fig};
+  });
+  return (clock:number,speaking:string)=>{
+    cast.forEach(({expression,fig},i)=>{
+      const dt=(clock+i*1.43)%(3.45+i*.32);
+      const shut=1-T.MathUtils.smoothstep(Math.abs(dt-.47),.017,.103);
+      expression.set(shut,speaking===fig.id?mouthAt(fig,clock,null,i):0);
+    });
+  };
+}

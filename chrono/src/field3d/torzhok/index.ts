@@ -1,3 +1,5 @@
+import { portraits } from './portraits';
+import { skinReady } from '../room/skin';
 import { chamber } from './chamber';
 import { threshold } from './review';
 import { contact, neighbours, yardDog } from './neighbours';
@@ -20,7 +22,11 @@ import { reins } from '../courier/rein';
 import { Ride } from '../courier/ride';
 import { welcome } from './welcome';
 
-export { load };
+async function loadAtDusk() {
+  const [outfit] = await Promise.all([load(), skinReady()]);
+  return outfit;
+}
+export { loadAtDusk as load };
 
 // SwiftShader can block for a second when the first rider, walls and yard
 // all send their maps in the first draw. Send one image per task while the
@@ -109,6 +115,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
       obj.traverse(o=>{if(o instanceof T.Mesh)o.receiveShadow=false;});
     }
   }
+  const faces=trip?portraits(root):null;
   scene.add(root);
   const finish = after ? dusk(!!trip) : null;
   return {
@@ -142,6 +149,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
         }
         gate(t);
         meet(t,clock,eye);
+        faces?.(clock,live?.canvas.dataset.speaker??'');
         move(t,clock,pat,camera,third);
         if(mist) {
           mist.position.set(0,1.44,-1.376).applyMatrix4(horse.mesh.material.uniforms.neck.value).applyMatrix4(horse.mesh.matrixWorld);
