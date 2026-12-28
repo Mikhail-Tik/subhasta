@@ -130,6 +130,6 @@ float leafCut(float edge) {
   if (vCard.x < 0.) return 1.;
   vec2 px = vCard * vec2(${SIZE * N}., ${SIZE}.); float l = max(0., .5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))));
   vec4 leaf = texture2D(uLeaves, vCard);
-  if (leaf.a * (1. + (vCard.x > ${(TILES.twigs / N).toFixed(5)} ? .42 * min(l, 2.) : .28 * l)) < .5 + edge) discard;
+  if (leaf.a * (1. + (vCard.x > ${(TILES.twigs / N).toFixed(5)} ? .12 * min(l, 2.) : .28 * l)) < .5 + edge) discard;
   return leaf.r / max(leaf.a, .3) * 1.4;
 }`;

@@ -363,7 +363,7 @@ export class Bench {
     see('logs', 3.9, .3, -2.0, .55, 'берёзовые дрова', '');
     see('bigmortar', .18, .7, -1.75, .25, 'чугунная ступа', 'Для руды и битого стекла.');
     see('coat', -.42, 1.3, -2.2, .3, 'кафтан на колышке', 'У печей работали в рубахе.');
-    see('door', 1.18, 1.1, -2.2, .55, 'дверь', 'За ней Ботанический сад и осень.');
+    see('door', 1.18, 1.1, -2.2, .55, 'дверь', 'За ней двор под снегом и Ботанический сад.');
   }
   find(id: string): Target | undefined { return this.targets.find((x) => x.id === id); }
   /** what the ray meets, the nearest to its line first */
