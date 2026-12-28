@@ -1007,6 +1007,9 @@ export class FieldView {
       const after = Math.floor(this.sec / 60);
       if (after !== before) { if (this.o.onMinute) this.o.onMinute(after); else this.setMinutes(after); }
     }
+    // A-32: read panel and button geometry together, before touching the canvas or the SVG layers.
+    const taken = [...keepout()];
+    for (let i = 0; i < taken.length; i++) taken[i] = this.toLayer(taken[i]!);
     const g = this.ground!, r = this.o.renderer, crowd = this.crowd!;
     /* the frame is several passes (scene, glow, print): count its draw calls together */
     r.info.autoReset = false; r.info.reset();
@@ -1105,7 +1108,9 @@ export class FieldView {
     if (spread && !this.planLaid) this.planLaid = new GroundTactics(this.layer, this.o.battle, this.o.ix, this.ground!, (side) => this.colourOf(side), false);
     else if (!spread && this.planLaid) { this.planLaid.dispose(); this.planLaid = null; }
     this.layer.classList.toggle('cg-g-planlaid', !!this.planLaid);
-    this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? this.planLaid?.draw(this.camera, w, h, this.sec / 60) ?? EMPTY);
+    const tactical = this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? this.planLaid?.draw(this.camera, w, h, this.sec / 60) ?? EMPTY;
+    if (tactical.length) taken.unshift(...tactical);
+    this.draw(w, h, above, taken);
   }
 
   /** D-64: the town's streets round the first district are built in the browser's rest between frames, not in a frame: a few
@@ -1674,9 +1679,10 @@ export class FieldView {
   }
 
   /* ───────── the signs over the ground: places, units, headquarters ───────── */
-  private draw(w: number, h: number, above: number, keep: readonly { x: number; y: number; w: number; h: number }[] = []): void {
+  private draw(w: number, h: number, above: number, taken: KeepRect[]): void {
     const g = this.ground!, b = this.o.battle, cam = this.camera;
-    this.marks.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const box = `0 0 ${w} ${h}`;
+    if (this.marks.getAttribute('viewBox') !== box) this.marks.setAttribute('viewBox', box);
     const v = this.labelPoint;
     const project = (x: number, y: number, z: number): [number, number] | null => {
       v.set(x, y, z).project(cam);
@@ -1699,9 +1705,7 @@ export class FieldView {
       this.behind.set(key, v);
       return v;
     };
-    /* A-32: the page's panels and the ground's place buttons keep their room too: a name never lies under them */
-    const taken: { x: number; y: number; w: number; h: number }[] = [...keep, ...keepout().map((r) => this.toLayer(r))];
-    const free = (r: { x: number; y: number; w: number; h: number }): boolean => {
+    const free = (r: KeepRect): boolean => {
       if (taken.some((t) => r.x < t.x + t.w && t.x < r.x + r.w && r.y < t.y + t.h && t.y < r.y + r.h)) return false;
       taken.push(r);
       return true;
@@ -1768,16 +1772,17 @@ export class FieldView {
     }
     /* units: a sign on a pole over the spot the record puts them at, or, held back by the enemy who stands there (L-80), over their men; the signs are reserved first, so no name covers one */
     const signAt = (x: UnitAt): { x: number; z: number } => { const q = g.toLocal(x.lat, x.lng), b = this.army?.heldBack(x); return b ? { x: q.x + b.x, z: q.z + b.z } : q; };
-    for (const x of this.units) {
-      const q = signAt(x), s = project(q.x, g.heightAt(q.x, q.z), q.z);
-      if (s) taken.push({ x: s[0] - 12, y: s[1] - (30 + (6 - RANK[x.u.level]) * 3) - 7, w: 24, h: 14 });
-    }
+    const signs = [];
     for (const x of this.units) {
       const q = signAt(x), y = g.heightAt(q.x, q.z);
       const s = project(q.x, y, q.z);
       if (!s) continue;
+      const top = s[1] - (30 + (6 - RANK[x.u.level]) * 3);
+      taken.push({ x: s[0] - 12, y: top - 7, w: 24, h: 14 });
+      signs.push({ x, q, y, s, top });
+    }
+    for (const { x, q, y, s, top } of signs) {
       const on = pickedId === x.u.id, behind = hidden(q.x, y, q.z, 'u:' + x.u.id);
-      const tall = 30 + (6 - RANK[x.u.level]) * 3, top = s[1] - tall;
       const col = this.colourOf(x.u.side);
       const sign = x.u.arm === 'cavalry' || x.u.arm === 'cossacks' ? `<path d="M${s[0] - 11} ${top + 6} L${s[0] + 11} ${top - 6}"/>`
         : x.u.arm === 'artillery' ? `<circle cx="${s[0]}" cy="${top}" r="2.4"/>`
