@@ -9,6 +9,19 @@ export function random(seed: number) {
 export const tint = (color: number, light: number) => new T.Color(color).multiplyScalar(light).getHex();
 const cube = new T.BoxGeometry(), origin: Point = [0, 0, 0], unit: Point = [1, 1, 1];
 const plain = new T.MeshStandardMaterial({ vertexColors: true, roughness: .82, side: T.DoubleSide });
+// A coarse grain fixed in object space keeps cloth and dusty armour from
+// looking like polished plastic and stays attached when a person turns.
+plain.onBeforeCompile=shader=>{
+  shader.vertexShader='varying vec3 p;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n p=position;');
+  shader.fragmentShader='varying vec3 p;\n'+shader.fragmentShader.replace('#include <color_fragment>', `
+    #include <color_fragment>
+    vec3 grainCell=floor(p*450.);
+    float fibre=fract(sin(dot(grainCell,vec3(6.2,18.34,53.7)))*853.47);
+    float worn=fract(sin(dot(floor(p*48.),vec3(3.64,52.8,12.45)))*773.8);
+    float broad=sin(14.*p.z+7.*p.y)*cos(17.*p.x+5.*p.z);
+    diffuseColor.rgb*=.855+.17*fibre+.12*worn+.05*broad;
+  `);
+};
 const matte = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
 
 export class Batch {

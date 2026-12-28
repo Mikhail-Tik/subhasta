@@ -122,7 +122,7 @@ export function armour(scene:T.Scene) {
   const recoil:T.Object3D[]=[];
   const muzzle=new T.Vector3();
   line.forEach(({x,z,hull},i)=>{
-    const color=[0x827e50,0x767453,0x767852,0x655f3f][i];
+    const color=[0x93905b,0x797951,0x767852,0x77704b][i];
     const base=chassis(color,i+21).mesh(scene,true);
     base.position.set(x,-.15,z);
     base.rotation.y=hull;
@@ -135,6 +135,7 @@ export function armour(scene:T.Scene) {
       tube.rod([0,0,-d],[0,0,-d-l],r,tint(color,.83),r,20);
     }
     const gun=tube.mesh(cupola,true);
+    gun.name="barrel";
     gun.position.y=1.78;
     gun.rotation.x=.193+i*.016;
     if(!i){

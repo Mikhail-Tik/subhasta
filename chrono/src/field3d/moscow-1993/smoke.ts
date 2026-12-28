@@ -30,17 +30,17 @@ export function smoke(scene:T.Scene) {
   scene.add(smoke);
   const eddies=Array.from({length:smoke.count},(_,i)=>{
     const up=i/smoke.count, side=i%4===0;
-    const x=(side?-8:-19)+up*59+(rand()-.5)*(8+36*up);
+    const x=(side?-8:-19)+up*48+(rand()-.5)*(8+36*up);
     const y=55+up*102+(rand()-.5)*11;
     const z=-328+rand()*9;
-    const size=(10+up*47)*(.6+rand()*.74);
-    const col=new T.Color(0x333036).lerp(new T.Color(0xa3a4aa),up*.71+rand()*.24);
+    const size=(13+up*49)*(.6+rand()*.74);
+    const col=new T.Color(0x2f2b32).lerp(new T.Color(0xa3a4aa),up*.71+rand()*.24);
     smoke.setColorAt(i,col);
     return {x,y,z,size,a:rand()*tau,up};
   });
   return (seconds:number)=>{
     eddies.forEach(({x,y,z,size,a,up},i)=>{
-      dummy.position.set(x+seconds*(.18+.75*up)+Math.sin(a+seconds*.52),y+seconds*(.35+up*.68),z);
+      dummy.position.set(x+seconds*(.18+.75*up)+Math.sin(a+seconds*.52),y+seconds*(.41+up*.72),z);
       dummy.rotation.z=a+.19*seconds*Math.cos(a);
       dummy.scale.setScalar(size*(1+.08*Math.sin(a+seconds)));
       dummy.updateMatrix();
@@ -60,23 +60,35 @@ export function discharge(scene:T.Scene, muzzle:Point) {
   }),blending:T.AdditiveBlending,depthWrite:false}));
   flash.position.copy(light.position);flash.renderOrder=4;scene.add(flash);
   const map=plumeTexture();
-  const vapour=Array.from({length:10},(_,i)=>{
-    const s=new T.Sprite(new T.SpriteMaterial({map,depthWrite:false,color:i<6?0xd0c6ac:0x958a7c}));
-    s.renderOrder=2;
-    scene.add(s);
-    return s;
+  const vapour=[false,true].map(floor=>{
+    const cloud=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({
+      map,transparent:true,depthWrite:false,color:floor?0x958a7c:0xd0c6ac,
+    }),floor?4:6);
+    cloud.renderOrder=floor?3:2;
+    cloud.frustumCulled=false;
+    scene.add(cloud);
+    return cloud;
   });
+  const puff=new T.Object3D();
   return (elapsed:number)=>{
     const t=Math.max(0,elapsed), pulse=elapsed>=0?Math.exp(-t*20):0;
     light.intensity=120*pulse;
-    flash.material.opacity=pulse;flash.scale.setScalar(3+t);
-    vapour.forEach((s,i)=>{
-      const floor=i>=6;
-      s.material.opacity=elapsed<0 ? 0 : (floor?.3:.59)*(1-Math.exp(-32*t))*Math.exp(-.67*t);
-      s.position.set(muzzle[0]+Math.cos(i*17)*(.64+t*.7)+.64*t,floor?.21:muzzle[1]+.53*t+.61*Math.sin(i*8),
-        muzzle[2]+(floor?3:-1-t)+Math.cos(i));
-      s.scale.setScalar(1+Math.sqrt(t)*(2+i*.27));
-      s.material.rotation=i+t*.39;
+    flash.material.opacity=pulse;
+    flash.scale.setScalar(3+t);
+    vapour.forEach((cloud,layer)=>{
+      const floor=layer===1;
+      cloud.material.opacity=(floor ? .3 : .59)*(1-Math.exp(-32*t))*Math.exp(-.67*t);
+      for(let j=0;j<cloud.count;j++){
+        const i=j+6*layer;
+        puff.position.set(muzzle[0]+Math.cos(i*17)*(.64+t*.7)+.64*t,
+          floor ? .21 : muzzle[1]+.53*t+.61*Math.sin(i*8),
+          muzzle[2]+(floor ? 3 : -1-t)+Math.cos(i));
+        puff.scale.setScalar(1+Math.sqrt(t)*(2+i*.27));
+        puff.rotation.z=i+t*.39;
+        puff.updateMatrix();
+        cloud.setMatrixAt(j,puff.matrix);
+      }
+      cloud.instanceMatrix.needsUpdate=true;
     });
   };
 }
