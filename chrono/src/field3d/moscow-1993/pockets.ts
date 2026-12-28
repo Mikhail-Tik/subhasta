@@ -1,6 +1,8 @@
 import * as T from 'three';
-import { Batch, paint, random, tint } from './forms';
+import { Batch, paint, random } from './forms';
 import type { Walk } from './walk';
+import { grip } from './grip';
+import { loosePaper } from './gathering';
 
 export const labels=[
   '',
@@ -78,7 +80,7 @@ function paper(which:number){
   });
 }
 export const coat=0x483f3b, flesh=0xcf9371;
-function item(i:number,renderer:T.WebGLRenderer){
+function item(i:number,renderer:T.WebGLRenderer,held=true){
   const root=new T.Group(),b=new Batch();
   const radio=i===1,money=i===4;
   const w=radio?.235:money?.228:.28, h=radio?.137:money?.112:.302;
@@ -116,35 +118,48 @@ function item(i:number,renderer:T.WebGLRenderer){
       b.oval([.082,-.082,.016],[.008,.008,.003],0xb6945a);
     }
   }
-  // Both palms support the lower corners. Fingertips turn round the
-  // edge and the thumb lies flat on the sheet or on the receiver casing.
-  for(const s of [-1,1]){
-    const x=s*w/2,y=-h/2+(money?-.034:radio?.024:.005),z=radio?.036:.006;
-    b.oval([x+s*.022,y-.024,-.017],[.043,.061,.036],flesh,22,[.19,0,-s*.45]);
-    for(let k=0;k<4;k++){
-      const h=y+.045-.019*k;
-      b.rod([x+s*.023,h-.025,-.024],[x-s*.036,h,-z-.012],.011,tint(flesh,.85),.008,10);
-      b.oval([x-s*.036,h,-z-.012],[.009,.008,.009],flesh);
-    }
-    b.wire([[x+s*.019,y-.021,.004],[x+s*.018,y,.02+z],[x+s*.001,y+.009,z+.015],[x-s*.016,y+.019,z+.012]],.0135,flesh,16,12);
-    b.oval([x-s*.018,y+.019,z+.012],[.016,.013,.012],flesh,16,[0,0,-s*.46]);
-    b.oval([x-s*.019,y+.021,z+.022],[.009,.0075,.0031],0xe2af95,14,[0,0,-s*.45]);
-    b.rod([x+s*.052,y-.076,0],[x+s*.182,y-.237,.28],.061,coat,.092,18);
-    b.rod([x+s*.036,y-.054,-.007],[x+s*.064,y-.09,.036],.047,tint(coat,.51),.057,18);
-  }
-  b.mesh(root,false);
+  if(held)grip(b,i,w,h,coat);
+  if(held||radio||money)b.mesh(root,true);
   return root;
 }
 
-export function pockets(camera:T.PerspectiveCamera,renderer:T.WebGLRenderer) {
+export function pockets(camera:T.PerspectiveCamera,renderer:T.WebGLRenderer,scene:T.Scene) {
+  const receiver=item(1,renderer,false),print=item(2,renderer,false),leaf=item(3,renderer,false);
+  const hand=scene.getObjectByName('radio-hand')!;
+  const reader=scene.getObjectByName('radio-owner')!;
+  hand.add(receiver);receiver.scale.setScalar(.79);
+  receiver.position.set(.011,-.373,-.041);
+  const pocket=scene.getObjectByName('paper-pocket')!;
+  pocket.add(print);print.position.set(-.104,.001,-.154);
+  print.scale.set(.394,.61,1);print.rotation.set(-.28,Math.PI+.27,.112);
+  const page=print.children[0] as T.Mesh<T.PlaneGeometry>;
+  const pos=page.geometry.attributes.position;
+  for(let j=0;j<pos.count;j++){
+    // Fold the lower half into the pocket, with only the masthead visible.
+    const y=pos.getY(j);
+    if(y<.023)pos.setY(j,.023);
+  }
+  scene.add(leaf);
+  leaf.position.set(loosePaper.x,.014,loosePaper.z);
+  leaf.rotation.set(-Math.PI/2,0,-.42);
+  const worldQ=new T.Quaternion(),relative=new T.Quaternion();
+  const facing=new T.Quaternion().setFromEuler(new T.Euler(-.19,-1.07,-.057));
   const hands=[1,2,3,4].map(i=>item(i,renderer));
   camera.add(...hands);
   return (w?:Walk)=>{
+    receiver.visible=w?.item!==1;
+    print.visible=w?.item!==2;
+    leaf.visible=w?.item!==3;
+    if(receiver.visible){
+      // Keep it upright in the palm, even while the forearm turns.
+      hand.getWorldQuaternion(worldQ);
+      receiver.quaternion.copy(worldQ.invert()).multiply(reader.getWorldQuaternion(relative)).multiply(facing);
+    }
     for(const [i,g] of hands.entries()){
       g.visible=w?.item===i+1;
       if(!w||!g.visible)continue;
       const t=w.time;
-      g.position.set(.003*Math.cos(t*1.6),-.023+.003*Math.sin(t*2.64),-(i===1||i===2?.706:.49)/w.zoom);
+      g.position.set(.003*Math.cos(t*1.6),-.023+.003*Math.sin(t*2.64),-(i===1||i===2?.715:i===0?.574:.534)/w.zoom);
       g.rotation.set(-.13+w.tilt,.044+w.twist,.031+.012*Math.sin(t*1.7));
     }
   };

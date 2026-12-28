@@ -8,7 +8,7 @@ import { smoke, discharge } from './smoke';
 import { witnesses } from './witnesses';
 import { arrivals, StreetSound } from './sound';
 import { duration, fire, flinch, length, moment, ramp, reportAt } from './moment';
-import { follow } from './replay';
+import { follow, passage } from './replay';
 import { approach } from './approach';
 import { Walk, quiet, storySecond, type Motion, type Item } from './walk';
 import { body } from './body';
@@ -25,19 +25,21 @@ house(scene); bank(scene); approach(bridge(scene));
 const billow=smoke(scene);
 const move=witnesses(scene);
 const tanks=armour(scene), shot=discharge(scene,tanks.muzzle);
-const person=body(scene,camera), hold=pockets(camera,renderer);
+const person=body(scene,camera), hold=pockets(camera,renderer,scene);
 let visitor:Walk|undefined,sound:StreetSound|undefined;
 const motion=controls(()=>visitor);
-let replay=location.hash==='#prohod';
+const route=location.hash==='#prohod-2'?follow:passage;
+let replay=location.hash==='#prohod'||location.hash==='#prohod-2';
 if(replay)play.textContent='Показать проход со звуком · 3 минуты';
 function advance(w:Walk,t:number){
-  if(replay)follow(w,t);
+  if(replay)route(w,t);
   else w.advance(t,motion());
 }
 function intervene(){if(visitor)replay=false;}
 canvas.addEventListener('pointerdown',intervene);
 window.addEventListener('keydown',e=>{if(!about.open&&e.code!=='KeyP')intervene();});
 el('things').addEventListener('click',intervene);
+el('nearby').addEventListener('click',intervene);
 let voice='',running=false,frozen=false,solo=false,position=0;
 const framing=(fov:number)=>{
   camera.fov=2*Math.atan(Math.tan(fov*Math.PI/360)*Math.max(1,1.52/camera.aspect))*180/Math.PI;
@@ -76,7 +78,7 @@ function visit(w:Walk,cover=false) {
   framing(w.item?37:34+13*(1-ramp(w.time,3.77,7.4))+11*ramp(w.time,11,17));
   world(storySecond(w.time),w);
   if(sound){
-    sound.update(at,yaw,tanks.muzzle,w.distance,w.item===1);
+    sound.update(at,yaw,tanks.muzzle,w.distance,w.item===1||w.speaker===1);
     if(w.words!==voice){
       voice=w.words;
       if((el('speech') as HTMLInputElement).checked)sound.say(w.speaker,w.words,.3+.7*ramp(w.time,reportAt+3.1,reportAt+6.15));
@@ -179,9 +181,9 @@ if(new URLSearchParams(location.search).has('capture')){
       return {u:walk.u,v:walk.v,yaw:walk.yaw,pitch:walk.pitch,speaker:walk.speaker,helped:walk.helped,
         asked:walk.asked,turned:walk.turned,lean:walk.lean,auto:walk.auto};
     },
-    moscowRecord:(t:number)=>{
+    moscowRecord:(t:number,legacy=false)=>{
       if(t<walk.time)reset();
-      follow(walk,t);
+      (legacy?follow:route)(walk,t);
       const info=visit(walk);
       if(t>=duration)end(walk,true);
       return {...info,speaker:walk.speaker,object:walk.item,helped:walk.helped};

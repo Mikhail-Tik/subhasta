@@ -44,7 +44,9 @@ export function captions(w?:Walk,silent=false){
     say('speaker',w.title+(w.speaker>=3?' · составленная реплика':''));
     say('words',w.words);
   }
-  const near=byRail(w.u,w.v);
+  const near=byRail(w.u,w.v),item=w.nearby;
+  hide(el('nearby'),!item&&!w.canOffer);
+  if(item||w.canOffer)say('nearby',w.canOffer?'F · предложить на дорогу':['','E · приёмник','E · газета','E · листовка'][item]);
   say('things',w.item?'Убрать':el('inventory').hidden?'Вещи':'Закрыть');
   hide(el('brace'),!near||!!w.item);
   hide(el('duck'),!!w.item);
@@ -62,6 +64,12 @@ export function controls(current:()=>Walk|undefined){
     canvas.focus();
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-item]'))b.onclick=()=>use(Number(b.dataset.item) as Item);
+  el('nearby').onclick=()=>{
+    const w=current();
+    if(w?.canOffer)w.offer();
+    else if(w?.nearby)use(w.nearby);
+    canvas.focus();
+  };
   el('things').onclick=()=>{
     if(current()?.item)use(0);
     else el('inventory').hidden=!el('inventory').hidden;
@@ -85,7 +93,9 @@ export function controls(current:()=>Walk|undefined){
     keys.add(e.code);
     if(e.repeat)return;
     if(/^Digit[1-4]$/.test(e.code))use(Number(e.code.at(-1)) as Item);
-    else if(e.code==='KeyE'||e.code==='Escape')use(0);
+    else if(e.code==='KeyE')use(w.nearby);
+    else if(e.code==='KeyF')w.offer();
+    else if(e.code==='Escape')use(0);
     else if(e.code==='KeyI')el('things').click();
     else if(e.code==='KeyP')el('help').click();
   });

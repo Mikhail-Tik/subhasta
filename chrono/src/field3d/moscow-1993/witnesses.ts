@@ -281,6 +281,11 @@ function make(p:Person,parent:T.Object3D){
   });
   const actor=rig.attach(parent);
   rig.head.name="witness-"+p.id;
+  if(p.id===4){
+    actor.name='radio-owner';
+    rig.pairs[0].fore.name='radio-hand';
+  }
+  if(p.id===5)rig.chest.name='paper-pocket';
   actor.scale.setScalar(p.height/1.71);
   return {rig,actor,p};
 }
@@ -405,6 +410,11 @@ export function witnesses(scene:T.Scene){
       else if(id===6) glance-=.27*turn;
       const silentLook=ramp(t,.91+.17*(id%4),1.88+.14*(id%5))*(1-ramp(t,3.85,5.4));
       glance+=silentLook*([0,.14,-.74,-.57,-.8,.67,.49,-.63,.8,.52,-.84,.62][id]??0);
+      const listening=live.speaker===1&&live.listener&&Math.hypot(live.listener.x-1.44,live.listener.z+3.92)<2.7;
+      const tune=listening?ramp(live.speakingFor??0,0,.84):0;
+      if(id===4)glance-=.36*tune;
+      if(id===6)glance-=.63*tune;
+      if(id===3&&!follow)glance+=.74*tune;
       if(live.speaker===id&&live.listener&&!follow){
         const target=Math.atan2(x-live.listener.x,z-live.listener.z)-actor.rotation.y;
         const delta=Math.atan2(Math.sin(target-glance),Math.cos(target-glance));
@@ -413,7 +423,7 @@ export function witnesses(scene:T.Scene){
       const blink=shock(((seconds+id*.41)%3.61+3.61)%3.61*3)*1.6;
       rig.eyes.scale.y=Math.max(.018,1-Math.max(blink,jolt*1.32));
       rig.mouth.position.y=.029-(talk?.006*(.5+.5*Math.cos(time*15)):.0015*(id===3?1:0));
-      rig.head.rotation.set(.05+.04*Math.sin(time*.61)+bend*.31-.28*jolt+(talk?.045*Math.sin(time*5):0),
+      rig.head.rotation.set(.05-(id===4?.53:id===6?.15:0)*tune+.04*Math.sin(time*.61)+bend*.31-.28*jolt+(talk?.045*Math.sin(time*5):0),
         glance+.12*Math.sin(.96*time)+turn*(id%2?-.49:.46),.032*Math.cos(time)+jolt*.101,'YXZ');
       rig.pairs.forEach(({arm,fore,thigh,shin,foot},j)=>{
         const s=j?1:-1;

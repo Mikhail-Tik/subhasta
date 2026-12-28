@@ -1,4 +1,4 @@
-import { people, toBridge, toWorld, ground } from './gathering';
+import { people, toBridge, toWorld, ground, loosePaper } from './gathering';
 import { bearing } from './bridge';
 import { duration, ramp, reportAt, fire, flinch } from './moment';
 import type { Nearby } from './witnesses';
@@ -28,6 +28,7 @@ export class Walk {
   u=-10.6; v=-.23; yaw=bearing-Math.PI/2; pitch=-.047;
   time=0; distance=0; low=0; lean=0; moving=false; auto=true;
   item:Item=0; twist=0; tilt=0; zoom=1;
+  offered=false;
   speaker=0; words=''; title=''; since=0;
   asked=false; helped=false; turned=false; watched=false;
   companion:Nearby['escort'];
@@ -53,6 +54,27 @@ export class Walk {
       this.yaw+=dx;
       this.pitch=clamp(this.pitch+dy,-1.545,1.35);
     }
+  }
+  private beside(id:number,r:number){
+    const p=crowd[id-1],cross=id===5?crossing(storySecond(this.time)):0;
+    const {x,z}=this.point;
+    return Math.hypot(p.x+cross-x,p.z-.1*cross-z)<r;
+  }
+  get nearby():Item{
+    if(this.last||this.time<reportAt+5.03||this.item)return 0;
+    const {x,z}=this.point;
+    if(this.pitch<-.56&&Math.hypot(x-loosePaper.x,z-loosePaper.z)<1.67)return 3;
+    if(this.beside(5,1.52))return 2;
+    if(this.beside(4,1.71))return 1;
+    return 0;
+  }
+  get canOffer(){
+    return this.item===4&&this.asked&&!this.offered&&!this.companion&&this.beside(3,1.64);
+  }
+  offer(){
+    if(!this.canOffer)return;
+    this.offered=true;this.take(0);
+    this.listen(3,voices[0].title,'Спасибо, не надо. Вы просто пройдите со мной немного.');
   }
   take(i:Item){
     if(this.last)return;
@@ -84,7 +106,7 @@ export class Walk {
     }
     if(closest!==this.near){this.contact=0;this.near=closest;}
     this.contact+=dt;
-    if(closest && this.contact>.47 && (!this.speaker||this.speaker!==closest&&t-this.since>3.5)
+    if(closest && this.contact>.47 && (!this.speaker||this.speaker!==1&&this.speaker!==closest&&t-this.since>3.5)
       && t-(this.heard.get(closest)??-100)>34){
       const voice=voices.find(a=>a.id===closest)!;
       this.listen(voice.id,voice.title,voice.text);
@@ -92,9 +114,14 @@ export class Walk {
     if(closest===3&&this.contact>1.65)this.asked=true;
     // A request heard while standing beside her. Only turning back towards
     // the hotel *with* her starts the walk. She never teleports to the exit.
+    if(closest===4&&this.contact>.65&&!this.speaker&&this.beside(4,1.83)
+      &&!this.heard.has(1)&&t-(this.heard.get(4)??t)>12){
+      this.listen(1,'Приёмник рядом · пересказ сводок ПОСТФАКТУМ',radio);
+    }
     if(this.asked&&!this.companion&&this.u<.85 && this.moving && this.v>-3.45 && this.v<.15 && this.u>-.76){
       this.companion={x:crowd[2].x,z:crowd[2].z,yaw:crowd[2].body,walk:true};
     }
+    if(this.speaker===1&&!this.beside(4,2.63)){this.speaker=0;this.words='';}
     if(this.speaker>=3 && !closest && t-this.since>3.1 && !this.companion){this.speaker=0;this.words='';}
   }
   private accompany(dt:number){

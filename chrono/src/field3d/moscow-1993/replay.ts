@@ -23,13 +23,27 @@ const walks=[
   [134,135.93,1,0],[146,147.93,1,0],[148.2,149,1,0],[154,161,1,0],
 ];
 const pockets:[number,Item][]=[[49.75,1],[62,0],[67.3,2],[74,0],[77,3],[84,0],[87,4],[94,0]];
-export function follow(w:Walk,until:number){
+// Preserve the step 2 object review for regression checks and #prohod-2.
+export function follow(w:Walk,until:number){ replay(w,until,looks,pockets); }
+
+// The ordinary demonstration keeps the spectator in the street. He leans
+// in towards the set, looks down at the leaflet, then towards the water.
+const street=[
+  ...looks.filter(a=>a[0]<45),
+  [45,47,.049,.093],[49.61,50.05,.247,-.376],[54.1,56.63,.38,-.046],
+  [61.7,64,.049,.093],[64,67,0,.081],[67.6,70,.107,-.08],
+  [72,75,.36,-.042],[77,79.8,-.19,-.99],[81.4,84.8,-.58,-.1],
+  [85,88.6,-1.57,-.021],[89.5,91.5,-1.81,-.19],[93,96,0,.086],
+  ...looks.filter(a=>a[0]>=97)
+];
+export function passage(w:Walk,until:number){replay(w,until,street,[]);}
+function replay(w:Walk,until:number,looks:number[][],pockets:[number,Item][]){
   const motion={...quiet};
   let turn=0,step=0,use=0;
   while(w.time<until-.00001){
     const t=w.time;
     const next=Math.min(t+1/30,until);
-    if(t>53&&t<58)w.look(.023*(next-t),.012*(next-t));
+    if(w.item&&t>53&&t<58)w.look(.023*(next-t),.012*(next-t));
     // Each sequence is ordered in time. Skip elapsed commands just once
     // when catching up after a long frame. Keep all 30 Hz movement steps.
     while(turn<looks.length && looks[turn][1]<=t)turn++;

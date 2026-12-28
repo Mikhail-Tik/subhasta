@@ -10,6 +10,7 @@ export interface Person {
   bag?:boolean; ledge?:boolean; family?:'parent'|'child';
 }
 
+export const loosePaper={x:.22,z:-1.08};
 export const toWorld=(u:number,v:number)=>({
   x:u*Math.cos(bearing)+v*Math.sin(bearing),
   z:v*Math.cos(bearing)-u*Math.sin(bearing),

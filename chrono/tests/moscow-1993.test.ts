@@ -173,3 +173,39 @@ describe('М-1 · два фронта и пауза',()=>{
     expect(power(3.94,4.74)).toBeGreaterThan(power(.26,3.6)*500);
   });
 });
+
+import { passage } from '../src/field3d/moscow-1993/replay';
+import { loosePaper } from '../src/field3d/moscow-1993/gathering';
+describe('М-1 · вещи на мосту',()=>{
+  it('walks past the four objects without ever opening the inventory',()=>{
+    const w=new Walk();
+    for(let t=0;t<=180;t++){
+      passage(w,t);
+      expect(w.item).toBe(0);
+      if(t===20)expect(w.speaker).toBe(4);
+      if(t===30)expect(w.speaker).toBe(6);
+      if(t===40)expect(w.nearby).toBe(2);
+      if(t===50){expect(w.nearby).toBe(1);expect(w.speaker).toBe(1);}
+      if(t===80){
+        expect(w.nearby).toBe(3);
+        expect(Math.hypot(w.point.x-loosePaper.x,w.point.z-loosePaper.z)).toBeLessThan(1.4);
+      }
+      if(t===140)expect(w.speaker).toBe(3);
+    }
+    expect(w.watched&&w.helped).toBe(true);
+  });
+  it('can offer money only in person after the request and still walk together',()=>{
+    const w=new Walk();
+    passage(w,10);w.take(4);w.offer();expect(w.offered).toBe(false);w.take(0);
+    passage(w,140);w.take(4);expect(w.canOffer).toBe(true);w.offer();
+    expect(w.offered).toBe(true);expect(w.item).toBe(0);
+    expect(w.words).toContain('пройдите со мной');
+    passage(w,180);expect(w.helped).toBe(true);
+  });
+  it('shows an anonymous family and groups by the railing',()=>{
+    const all=people(),family=all.filter(a=>a.family);
+    expect(family.map(a=>a.family)).toEqual(['parent','child']);
+    expect(Math.hypot(family[0].x-family[1].x,family[0].z-family[1].z)).toBeLessThan(.61);
+    expect(all.filter(p=>toBridge(p.x,p.z).v>1).length).toBeGreaterThan(14);
+  });
+});
