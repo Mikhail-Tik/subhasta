@@ -26,4 +26,15 @@ describe('the descent «от большого к малому»', () => {
     expect(r).toMatch(/const hair = this\.minard \? 1 :/);
     expect(r).toMatch(/const near = this\.minard \? 0 :/);
   });
+  it('gives the picture its full sharpness back once a heavy scene is built (Pace.reset)', async () => {
+    const { Pace } = await import('../src/field3d/shared/quality');
+    const p = new Pace({ floor: .55, step: .12, up: .06, slowRun: 24, fastRun: 420 });
+    for (let i = 0; i < 60; i++) p.sample(16.7);
+    for (let i = 0; i < 30; i++) p.sample(60);
+    for (let i = 0; i < 20; i++) p.sample(16);
+    expect(p.scale).toBeLessThan(1);
+    p.reset();
+    expect(p.scale).toBe(1);
+    expect(main).toMatch(/stage\.freshPace\(\)/);
+  });
 });

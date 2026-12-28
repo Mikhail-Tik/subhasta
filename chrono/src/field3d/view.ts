@@ -210,6 +210,7 @@ export class FieldView {
   private gunDown = 0;
   private gunSaid = '';
   private ownSmoke: Emission[] = [];
+  private treadAsk: ((trodden: GroundStrip[], shots: GroundStrip[]) => void) | null = null;
   /* F-40: the stains where the viewer's ball brought men down (none in the lesson) */
   private stains: Stains | null = null;
   private glass = '';
@@ -770,6 +771,16 @@ export class FieldView {
           this.fireMarks.push({ mesh: mark, from: first });
         }
       }
+      /* A-37: more trodden ground asked from outside (a man's place in the descent), laid by the same strips as the works' floors */
+      this.treadAsk = (trodden, shots) => {
+        const mat = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
+        this.owned.push(mat);
+        for (const [list, worn] of [[trodden, 0], [shots, 'shot']] as const) {
+          if (!list.length) continue;
+          const geo = buildRoads(g, list, worn), m = new THREE.Mesh(geo, mat);
+          m.renderOrder = 1; this.scene.add(m); this.owned.push(geo);
+        }
+      };
     }
     this.owned.push(this.trees, this.grass);
     if (!this.compact) {
@@ -2348,6 +2359,9 @@ export class FieldView {
     this.ownSmoke = this.ownSmoke.filter((e) => this.sec - e.t <= e.life && e.t - this.sec < 60);
     for (const { after = 0, ...e } of list) this.ownSmoke.push({ ...e, t: this.sec + after });
   }
+  /** Ground beaten bare and ploughed by the fire about a place (A-37, a reconstruction), laid as the works' floors are
+   *  (field3d/works.ts): `trodden` strips of beaten earth, `shots` pits and furrows of turned earth. Local metres. */
+  tread(trodden: GroundStrip[], shots: GroundStrip[] = []): void { this.treadAsk?.(trodden, shots); }
   /** The field's clock, seconds of its day (the time its smoke is reckoned by). */
   get clockSeconds(): number { return this.sec; }
   see(s: GroundSight): void {

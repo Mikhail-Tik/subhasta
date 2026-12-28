@@ -60,3 +60,8 @@
 :root.cg-spusk-on .cg-cloud p{color:rgba(242,236,225,.92)!important;text-shadow:0 0 .6rem rgba(40,36,32,.7);z-index:2}
 :root.cg-spusk-on .cg-cloud p span{color:rgba(242,236,225,.9)!important}
 :root.cg-spusk-on .cg-cloud p span:nth-child(2){background:rgba(242,236,225,.5)!important}
+
+/* in the man's eyes the words go up into the smoke of the sky, off the crew's backs and the wheel (the story's own line stays below) */
+:root.cg-spusk-man .cg-ds{top:26%;transition:top .9s ease,opacity .9s ease}
+/* and the story's own line goes up to the sky on the right, off the crew's legs and the wheel (its words stay as the ground says them) */
+:root.cg-spusk-man .cg-g-tale{left:auto;right:var(--side,4.1rem);bottom:auto;top:24%;transform:none;max-width:min(40ch,32vw);text-align:right}
