@@ -55,14 +55,19 @@ try {
         const h=(f.height??1.68)/1.7,yaw=f.turn*Math.PI/180;
         const turn=f.holds?.35:id==='little-son'?-.8:id==='grandfather'?-.12:rand()*.84-.42;
         const nod=f.holds?-.49:f.years<13?.23:id==='cold'?-.26:rand()*.38-.22;
-        const p=camera.position.clone().set(f.at[0]-.002*h*Math.sin(yaw),1.573*h-f.depth,f.at[1]-.002*h*Math.cos(yaw));
-        const angle=yaw+turn+[.31,-.37,.29,-.21,-.43,-.25][i], d=.76*h*(f.years<11?1.155:1);
-        camera.position.set(p.x-d*Math.sin(angle),p.y+d*nod*.36,p.z-d*Math.cos(angle));
+        const p=camera.position.clone().set(f.at[0]-.012*h*Math.sin(yaw),1.573*h-f.depth,f.at[1]-.012*h*Math.cos(yaw));
+        const angle=yaw+turn+[.44,-.22,-.33,-.28,.29,.36][i], d=.852*h*(f.years<11?1.155:1);
+        camera.position.set(p.x-d*Math.sin(angle),p.y+d*nod*.11+.049,p.z-d*Math.cos(angle));
         camera.lookAt(p);camera.fov=27;
       }
+      // One common quiet moment, between blinks. Keep the arrival time for the pair.
+      const clock=scene.getObjectByName('Семьи у воды').userData.clock;
+      const time=clock.value;
+      if(id!=='after' && id!=='water') clock.value=.2;
       camera.near=.025;camera.updateProjectionMatrix();camera.updateMatrixWorld();
       r.toneMappingExposure=exposure;r.toneMapping=curve;
       r.info.reset();r.render(scene,camera);
+      clock.value=time;
       const image=r.domElement.toDataURL('image/jpeg',.965);
       [r.toneMappingExposure,r.toneMapping]=old;
       return image.split(',')[1];
@@ -73,8 +78,8 @@ try {
   };
   if(!process.argv.includes('--journey')){
     await shot('title');
-    for(const [i,id] of ['mother','little-son','grandfather','cold','sister','uncle','water','after'].entries()) {
-      if(!process.env.ONLY || process.env.ONLY.split(',').includes(id)) await close(id,i);
+    for(const [i,id] of ['water','after','little-son','grandfather','mother','cold','sister','uncle'].entries()) {
+      if(!process.env.ONLY || process.env.ONLY.split(',').includes(id)) await close(id,['mother','little-son','grandfather','cold','sister','uncle'].indexOf(id));
     }
   }
   if(errors.length) throw Error(errors.join('\n'));

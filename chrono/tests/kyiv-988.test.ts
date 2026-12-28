@@ -106,3 +106,39 @@ describe('K-1, the view from the Dnieper', () => {
     expect(count).toBeLessThan(500000);
   });
 });
+
+describe('K-1, the second view',()=>{
+  it('keeps the original link and sources under the new title',()=>{
+    expect(scene.id).toBe('kyiv-988');
+    expect(scene.title).toBe('Крещение Руси');
+    expect(scene.place).toBe('Киев');
+    expect(scene.hour).toBe(6.5);
+    expect(scene.dateLine).toContain('988');
+    expect(JSON.stringify([scene.lede,scene.people,scene.clutter,scene.items])).not.toMatch(/киевлян/iu);
+    expect(scene.clutter!.find(c=>c.kind==='cross')?.note?.evidence).toBe('reconstruction');
+    const [older,reader]=['priest-1','priest-2'].map(id=>people.find(f=>f.id===id)!);
+    expect(older!.years!-reader!.years!).toBeGreaterThan(20);
+    expect(reader!.height!-older!.height!).toBeGreaterThan(.12);
+  });
+  it('preserves hair and brow thinning, body-space weave, and blink attributes after batching',()=>{
+    const group=new THREE.Group();
+    const near=['mother','grandfather','little-son','cold','sister','uncle'];
+    bathers(people.filter(f=>near.includes(f.id)),group,{value:.2});
+    const m=group.children[0] as THREE.Mesh<THREE.BufferGeometry,THREE.MeshLambertMaterial>;
+    const g=m.geometry, thread=g.getAttribute('thread'), joint=g.getAttribute('joint');
+    const hair=new Set<number>(), brows=new Set<number>(), eyes=new Set<number>(), drops=new Set<number>();
+    for(let i=0;i<thread.count;i++) {
+      const type=thread.getX(i),thin=thread.getY(i),person=thread.getZ(i);
+      if(type===1 && thin>.2 && thin<.9) hair.add(person);
+      if(type===1 && thin>2) brows.add(person);
+      if(type===9 && joint.getW(i)>0) eyes.add(person);
+      if(type===10) drops.add(person);
+    }
+    expect(hair.size).toBe(6);
+    expect(brows.size).toBe(6);
+    expect(eyes.size).toBe(6);
+    expect(drops.size).toBeGreaterThan(0);
+    expect(g.getAttribute('rest').count).toBe(thread.count);
+    m.material.dispose();g.dispose();
+  });
+});
