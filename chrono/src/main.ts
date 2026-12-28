@@ -643,10 +643,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
      Borodino, and back up the same way, on the page's own flights: the globe's free camera, the dive onto the measured ground, the
      ground lesson's eyes. Opened by #spusk; the chapters and the film step back behind it (nothing closes) ───── */
   /* the day and the hour: eleven in the morning, when the gun crews of Nikolai Lyubenkov's battery are at work (data/stories/
-     borodino-1812.ts, «borodino-battery», 10:40–12:40, from his own record); the man stands a few steps off the gun, to its south-west,
-     looking north-east across it, so that the crew is seen at the gun and their faces turned toward the enemy */
+     borodino-1812.ts, «borodino-battery», 10:40–12:40, from his own record); the man stands in the crew itself, by the right wheel
+     behind the trail, some three metres off the muzzle, looking past the wheel to where the charge is rammed home */
   const SPUSK = { battle: 'borodino', jdn: 2383129, hour: 11 / 24, minute: 11 * 60,
-    man: { lat: 55.50905, lng: 35.82985, from: [-6.2, 5.4] as const, bearing: 49, tilt: -3 } } as const;
+    man: { lat: 55.50905, lng: 35.82985, from: [0.6, 2.9] as const, bearing: 322, tilt: -5 } } as const;
   let spuskDim: HTMLStyleElement | null = null;
   let descent: Descent | null = null, spuskWait = 0, spuskTimed = false;
   const spuskDay = (): void => { wantPlay = false; clock.pause(); clock.scrubTo(ix.tOfDay(SPUSK.jdn + SPUSK.hour)); for (let i = 0; i < 200; i++) clock.update(0.05); };
@@ -740,8 +740,46 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       c.append(f);
     }
   };
+  /** In the man's eyes the battle stands about him (A-37, a reconstruction: the places and the rhythm are ours, not a record): the
+   *  smoke of the battery's neighbours along the line to the north and the south, and the French guns far to the west, whose
+   *  smoke drifts in; the ground's own puffs (field3d/smoke.ts) by its own clock. */
+  let spuskWar = 0;
+  const spuskWarOff = (): void => { clearInterval(spuskWar); spuskWar = 0; };
+  const spuskWarOn = (): void => {
+    spuskWarOff();
+    const g = ground, at = g?.world.local(SPUSK.man.lat, SPUSK.man.lng);
+    if (!g || !at || still()) return;
+    let seed = 7;
+    const rnd = (): number => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const WEST = (3 * Math.PI) / 2;
+    const ours = [-150, -105, -62, 58, 96, 140].map((dz) => ({ dz, dx: (rnd() - 0.5) * 18, next: rnd() * 6 }));
+    const theirs = [-420, -180, 40, 260, 470].map((dz) => ({ dz, dx: -700 - rnd() * 260, next: rnd() * 4 }));
+    let last = performance.now(), bankNext = 40;
+    const fire = (): void => {
+      if (!ground || ground !== g || descent?.stop !== 'person') { spuskWarOff(); return; }
+      const now = performance.now(), dt = Math.min(3, (now - last) / 1000); last = now;
+      const puffs: Parameters<typeof g.smokeNow>[0] = [];
+      for (const o of ours) if ((o.next -= dt) <= 0) {
+        o.next = 9 + rnd() * 9;
+        puffs.push({ x: at.x + o.dx - 1.2, y: at.y - 0.2, z: at.z + o.dz, yaw: WEST, width: 0.6, count: 3, size: 2.6, life: 34, push: 3.5, after: rnd() * 0.6 });
+      }
+      for (const o of theirs) if ((o.next -= dt) <= 0) {
+        o.next = 5 + rnd() * 6;
+        puffs.push({ x: at.x + o.dx, y: at.y, z: at.z + o.dz + (rnd() - 0.5) * 80, yaw: Math.PI / 2, width: 40, count: 5, size: 5.5, life: 46, push: 4 });
+      }
+      if ((bankNext -= dt) <= 0) { bankNext = 40; puffs.push(...bank.map((b) => ({ ...b, after: 0 }))); }
+      if (puffs.length) g.smokeNow(puffs);
+    };
+    /* a bank of old smoke already stands over the field when the man arrives */
+    const bank = [[-260, -320], [-120, -200], [30, -380], [170, -240], [320, -300], [-200, -110], [140, -90], [-60, -520], [260, -560], [-340, 40], [300, 60]]
+      .map(([dz, dx], k) => ({ x: at.x + dx!, y: at.y + (k % 3) * 6, z: at.z + dz!, yaw: Math.PI / 2, width: 150, count: 9, size: 13, life: 90, push: 0, after: -15 - k * 5 }));
+    g.smokeNow(bank);
+    fire();
+    spuskWar = window.setInterval(fire, 1200);
+  };
   const spuskGo = (stop: Stop): void => {
     if (!descent) return;
+    if (stop !== 'person') spuskWarOff();
     clearInterval(spuskWait); descent.wait(false);
     const last = spuskLast; spuskLast = stop;
     shell.element.classList.toggle('cg-spusk-ground', stop === 'field' || stop === 'person');
@@ -757,6 +795,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         if (was) { leaveField(); left = true; spuskTimed = false; }
         spuskDay(); stage.release();
         stage.minard = stop === 'country';
+        /* over Russia the ground below is made ready while the eye is still high: what it reads and its engine come in now, so
+           the cloud of the fall stands only while the field itself is laid */
+        if (stop === 'country') { void ix.need(...GROUND_SHELVES); void import('./field3d/atlasView').then((m) => { fieldEngine ??= m; }); }
         const fly = (): void => { if (stop === 'earth') stage.flyFree(47, 12, 9800, 0, 0); else stage.flyFree(56.6, 31.8, 1600, 28, 0); dirty = true; };
         fly();
         /* off the ground the page's own rise takes the camera for a moment: the stop's height is asked again once it has */
@@ -784,7 +825,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       else {
         if (last === 'field') spuskCloud(false, () => false, 1500);
         const m = SPUSK.man;
-        if (man) ground?.see({ mode: 'walk', x: man.x + m.from[0], z: man.z + m.from[1], bearing: m.bearing, tilt: m.tilt, eye: 1.7, lens: 50 });
+        if (man) { ground?.see({ mode: 'walk', x: man.x + m.from[0], z: man.z + m.from[1], bearing: m.bearing, tilt: m.tilt, eye: 1.7, lens: 50 }); spuskWarOn(); }
         else ground?.returnToStreet();
       }
       spuskSay(stop); dirty = true;
@@ -811,7 +852,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     spuskGo('earth');
   };
   const stopSpusk = (): void => {
-    spuskVeil?.remove(); spuskVeil = null;
+    spuskVeil?.remove(); spuskVeil = null; spuskWarOff();
     if (!descent) return;
     clearInterval(spuskWait);
     descent.dispose(); descent = null; stage.minard = false; stage.descent = false;

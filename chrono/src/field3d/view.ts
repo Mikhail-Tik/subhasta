@@ -2342,6 +2342,14 @@ export class FieldView {
   get sight(): GroundSight { return sightOf(this.rig, this.lensWant); }
   /** To a recorded view, by the curve every commanded view takes (a hop over the field, the eye's flight on foot) — never a
    *  jump; the film, if it plays, lets the camera go. */
+  /** Smoke asked from outside the field's own records (A-37: the guns about a man's place, a reconstruction): born at the field's
+   *  clock now, plus `after` seconds; it is drawn by the same puffs as every volley and goes when the clock is moved. */
+  smokeNow(list: (Omit<Emission, 't'> & { after?: number })[]): void {
+    this.ownSmoke = this.ownSmoke.filter((e) => this.sec - e.t <= e.life && e.t - this.sec < 60);
+    for (const { after = 0, ...e } of list) this.ownSmoke.push({ ...e, t: this.sec + after });
+  }
+  /** The field's clock, seconds of its day (the time its smoke is reckoned by). */
+  get clockSeconds(): number { return this.sec; }
   see(s: GroundSight): void {
     if (s.mode === 'walk') { this.lookFrom(s.x, s.z, s.bearing, s.tilt, s.eye, s.lens); return; }
     this.orbitAt(s.x, s.z, s.dist, s.pitch, s.bearing);
