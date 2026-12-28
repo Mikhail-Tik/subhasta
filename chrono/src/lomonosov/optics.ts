@@ -1,0 +1,92 @@
+import * as T from 'three';
+
+const QUAD = /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
+
+/* The room is drawn once without glass (what the glass will show), then whole. A little glow round the fire, the far wall and the
+   nearest linen a touch soft, heat over the coals, and the picture's tone. */
+export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
+  const hdr = { type: T.HalfFloatType, format: T.RGBAFormat } as const;
+  const room = new T.WebGLRenderTarget(1, 1, { ...hdr, samples: 4, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, depthTexture: new T.DepthTexture(1, 1) });
+  const whole = new T.WebGLRenderTarget(1, 1, { ...hdr, samples: 4 });
+  const small = [0, 1, 2].flatMap(() => [new T.WebGLRenderTarget(1, 1, { ...hdr, depthBuffer: false }), new T.WebGLRenderTarget(1, 1, { ...hdr, depthBuffer: false })]);
+  const screen = new T.Scene(), flat = new T.Camera(), quad = new T.Mesh(new T.PlaneGeometry(2, 2));
+  quad.frustumCulled = false;
+  screen.add(quad);
+  const pass = (fragmentShader: string, uniforms: Record<string, T.IUniform>): T.ShaderMaterial =>
+    new T.ShaderMaterial({ vertexShader: QUAD, fragmentShader, uniforms, depthTest: false, depthWrite: false });
+  const blur = pass(/* glsl */ `
+    uniform sampler2D map; uniform vec2 dir; uniform float cut; varying vec2 vUv;
+    void main() {
+      vec3 c = vec3(0.);
+      for (int i = -4; i <= 4; i++) {
+        float f = float(i);
+        vec3 s = min(texture2D(map, vUv + dir * f * 1.35).rgb, vec3(24.));
+        c += max(s - cut, 0.) * exp(-f * f / 7.5);
+      }
+      gl_FragColor = vec4(c / 4.72, 1.);
+    }`, { map: { value: null }, dir: { value: new T.Vector2() }, cut: { value: 0 } });
+  const heat = { value: new T.Vector4(0, 0, 0, 0) }, time = { value: 0 }, focus = { value: 1.1 };
+  const develop = pass(/* glsl */ `
+    uniform sampler2D map, depth, b0, b1, b2; uniform vec2 pixel; uniform vec4 heat; uniform float time, focus, near, far;
+    varying vec2 vUv;
+    #include <tonemapping_pars_fragment>
+    float dist(vec2 uv) { float z = texture2D(depth, uv).r; return near * far / (far - z * (far - near)); }
+    void main() {
+      vec2 uv = vUv;
+      /* the air shakes over the coals */
+      vec2 q = (uv - heat.xy) / heat.zw;
+      float over = exp(-q.x * q.x * 1.6) * smoothstep(-.15, .25, q.y) * smoothstep(1.5, .3, q.y);
+      uv += over * vec2(sin(uv.y * 210. - time * 9. + sin(uv.x * 90.) * 2.), cos(uv.y * 160. - time * 11.)) * .00075;
+      float z = dist(uv), r = 0.;
+      r = z > focus ? (1. - focus / z) * 2.3 * smoothstep(1.6, 4., z) : (focus / z - 1.) * 1.5 * smoothstep(.62, .3, z);
+      r *= 1. / (pixel.y * 1080.);
+      float grain = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))));
+      vec3 c = texture2D(map, uv).rgb; float w = 1.;
+      if (r > .3) for (int i = 0; i < 12; i++) {
+        float a = 2.39996 * (float(i) + grain), k = sqrt((float(i) + .5) / 12.);
+        vec2 o = uv + vec2(cos(a), sin(a)) * k * r * pixel;
+        float zo = dist(o), s = z > focus ? step(focus * 1.35, zo) : 1.;
+        c += min(texture2D(map, o).rgb, vec3(12.)) * s; w += s;
+      }
+      c /= w;
+      c += texture2D(b0, vUv).rgb * .035 + texture2D(b1, vUv).rgb * .045 + texture2D(b2, vUv).rgb * .055;
+      vec2 e = (vUv - vec2(.5, .52)) * vec2(1.05, .9);
+      c *= 1. - .52 * smoothstep(.28, .92, length(e));
+      c = AgXToneMapping(c * 1.46);
+      /* AgX is flat by intent: put the contrast and the colour back */
+      c = pow(max(c, 0.), vec3(1.16));
+      float l = dot(c, vec3(.2126, .7152, .0722));
+      c = mix(vec3(l), c, 1.10);
+      c = mix(c, c * c * (3. - 2. * c), .16);
+      gl_FragColor = vec4(c, 1.);
+      #include <colorspace_fragment>
+      gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy + mod(time, 7.), vec2(12.99, 78.23))) * 43758.5) - .5) * .018;
+    }`, { map: { value: whole.texture }, depth: { value: room.depthTexture }, b0: { value: small[0]!.texture }, b1: { value: small[2]!.texture }, b2: { value: small[4]!.texture },
+    pixel: { value: new T.Vector2() }, heat, time, focus, near: { value: camera.near }, far: { value: camera.far } });
+  develop.toneMapped = false;
+  function run(m: T.ShaderMaterial, to: T.WebGLRenderTarget | null): void { quad.material = m; renderer.setRenderTarget(to); renderer.render(screen, flat); }
+  return {
+    room: room.texture, heat, time, focus,
+    resize(w: number, h: number) {
+      room.setSize(w, h); whole.setSize(w, h);
+      small.forEach((t, i) => { const k = 4 << (i >> 1); t.setSize(Math.max(2, Math.round(w / k)), Math.max(2, Math.round(h / k))); });
+      (develop.uniforms.pixel!.value as T.Vector2).set(1 / w, 1 / h);
+    },
+    draw(scene: T.Scene, glass: T.Object3D) {
+      glass.visible = false;
+      renderer.setRenderTarget(room); renderer.render(scene, camera);
+      glass.visible = true;
+      renderer.setRenderTarget(whole); renderer.render(scene, camera);
+      let from = whole.texture;
+      for (let i = 0; i < 3; i++) {
+        const a = small[i * 2]!, b = small[i * 2 + 1]!;
+        blur.uniforms.cut!.value = i ? 0 : 1.1;
+        blur.uniforms.map!.value = from; (blur.uniforms.dir!.value as T.Vector2).set(1 / a.width, 0); run(blur, b);
+        blur.uniforms.cut!.value = 0;
+        blur.uniforms.map!.value = b.texture; (blur.uniforms.dir!.value as T.Vector2).set(0, 1 / a.height); run(blur, a);
+        from = a.texture;
+      }
+      run(develop, null);
+    },
+  };
+}

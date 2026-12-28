@@ -19,6 +19,9 @@
 
 | Что | Откуда | Условия |
 | --- | --- | --- |
+| `src/lomonosov/bench.bin`, кисти рук | [MakeHuman, HM08](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data), `3dobjs/base.obj`. Manuel Bastioni, Data Collection AB, Joel Palmius, Jonas Hauquier. Взяты из `courier/camp.glb` ветки `codex/astra-g1`, поставлены заново | CC0 1.0, графические данные; код MakeHuman не включён |
+| `src/lomonosov/lab-*.webp`, кожа кистей | [MakeHuman Skins 02](https://static.makehumancommunity.org/assets/assetpacks/skins02.html): MargaretToigo (Light Skin Male Freckles, цвет), Mindfront (Aksel, нормали) | CC0 1.0 |
+| Остальное в `src/lomonosov/`: стол, весы, стекло, комната, ткань, свет | сделано в проекте, `tools/lomonosov/` (Blender) | — |
 | Рельеф и крупные плитки (`docs/img/relief/`, и нарезанная из них пирамида глобуса `globe/`, `tools/globe_tiles.py`) | Natural Earth II и серый рельеф Natural Earth | общественное достояние |
 | Рельеф крупным планом: уровни 2–6 глобуса (`docs/img/relief/globe/fine/`, `tools/globe_fine.py`) | цвет — Natural Earth; тень и берег — высоты AWS Terrain Tiles (Tilezen) на зумах 7–9: ETOPO1 (NOAA), SRTM и GMTED2010 (USGS), в Европе на зуме 9 EU-DEM (Copernicus) | ETOPO1, SRTM, GMTED — общественное достояние; EU-DEM — свободно с указанием: «produced using Copernicus data and information funded by the European Union — EU-DEM layers» (строка стоит в «О проекте и источниках»). Источники зумов 7–9 — по `docs/data-sources.md` проекта Joerd; британских, австрийских и норвежских данных, у которых свои условия, на этих зумах нет |
 | Реки и береговая линия | Natural Earth, векторные данные | общественное достояние |
