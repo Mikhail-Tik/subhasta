@@ -177,7 +177,8 @@ const drag = async (dx, dy, steps, ms) => {
 const loadFrom = Date.now();
 const gait = arg('--gait', '');
 if (gait && (set !== 'courier' || !['walk', 'trot', 'gallop', 'camp', 'road'].includes(gait))) throw Error('Use --set courier --gait walk|trot|gallop|camp|road');
-await page.goto(set === 'courier' ? url + (gait ? '?gait=' + gait : '') + '#courier' : url, { waitUntil: 'load' });
+const approach = gait === 'road' || gait === 'camp';
+await page.goto(set === 'courier' ? url + (gait ? '?gait=' + gait + (approach ? '&hold' : '') : '') + '#courier' : url, { waitUntil: 'load' });
 await until(() => !!window.__chrono?.firstFrame);
 const loadedIn = (Date.now() - loadFrom) / 1000, loadProblems = problems.slice();
 await settle(8000);   // the first screen's parts and the globe's relief, read after the first frame, come in
@@ -216,11 +217,12 @@ const battle = async (id) => {
 if (set === 'courier') {
   // Count frames even on SwiftShader. --against needs at least twenty on both sides.
   const name = gait ? 'courier: ' + gait : 'courier: at rest';
-  await path(name, () => page.evaluate(() => new Promise(resolve => {
+  await path(name, () => page.evaluate(held => new Promise(resolve => {
+    if (held) window.dispatchEvent(new Event('courier-release'));
     let left = 22;
     const sample = () => --left ? requestAnimationFrame(sample) : resolve();
     requestAnimationFrame(sample);
-  })));
+  }), approach));
   const measured = results[name];
   if (measured) {
     const why = overBudget(measured.drawn);

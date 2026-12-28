@@ -9,7 +9,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
   });
   const settings = {
     plate: { value: target.texture }, zMap: { value: target.depthTexture }, focus: { value: 4.7 }, aperture: { value: 1 },
-    pixel: { value: new T.Vector2() }, near: { value: camera.near }, far: { value: camera.far },
+    arrival: { value: 0 }, pixel: { value: new T.Vector2() }, near: { value: camera.near }, far: { value: camera.far },
   };
   const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
     depthWrite: false, depthTest: false, uniforms: settings,
@@ -20,7 +20,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     fragmentShader: /* glsl */ `
       uniform sampler2D plate,zMap;
       uniform vec2 pixel;
-      uniform float near,far,focus,aperture;
+      uniform float near,far,focus,aperture,arrival;
       varying vec2 v;
       void main(){
         float z=texture2D(zMap,v).r;
@@ -38,6 +38,9 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         c=mix(vec3(grey),c,.82);
         vec2 e=2.*v-1.;
         c=c*vec3(.95,1.,1.065)*(1.-.17*dot(e,e))+.021*vec3(.48,.67,1.);
+        // Open the vignette into the light over the road, keeping the
+        // reins and the rider in the same uninterrupted shot.
+        c+=arrival*(c*.061*dot(e,e)+vec3(.046,.037,.028)*(1.+e.y)*.39);
         float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
         gl_FragColor=vec4(c+grain*.024,1.);
       }`,
@@ -59,6 +62,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       target.viewport.set(0, 0, target.width, target.height);
       renderer.setRenderTarget(null);
     },
+    depart(value: number) { settings.arrival.value = value },
     focus(distance: number, aperture = 1) {
       settings.focus.value = distance;
       settings.aperture.value = aperture;

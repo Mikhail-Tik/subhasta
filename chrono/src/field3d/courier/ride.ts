@@ -1,5 +1,5 @@
 import { Reactions } from './reactions';
-import { column } from './formation';
+import { column, roadOffset } from './formation';
 import { surfaceHeight, woodland } from './land';
 
 export const headings = { walk: 1, trot: 2, gallop: 3 } as const;
@@ -24,6 +24,15 @@ const mix = (a: number, b: number, f: number) => a + (b - a) * f;
 const approach = (v: number, x: number, d: number) => v + Math.min(d, Math.max(-d, x - v));
 
 const trunks: Obstacle[] = woodland.map(({ x, z, w }) => [x, z, .06 * w, true]);
+const byBank = new Map<number, Obstacle[]>();
+for (const tree of trunks) {
+  const ix = Math.floor(tree[0] / 8), iz = Math.floor(tree[1] / 8);
+  for (let x = ix - 1; x <= ix + 1; x++) for (let z = iz - 1; z <= iz + 1; z++) {
+    const key = x + 1024 * z;
+    if (!byBank.has(key)) byBank.set(key, []);
+    byBank.get(key)!.push(tree);
+  }
+}
 export function canStand(x: number, z: number, yaw: number, items: readonly Obstacle[]) {
   const sx = Math.sin(yaw), sz = Math.cos(yaw);
   for (let i = 0; i < items.length; i++) {
@@ -66,6 +75,7 @@ export class Ride {
   lean = 0;
   hands = 0;
   blocked = false;
+  arrival = 0;
   readonly reactions = new Reactions();
   readonly feet = [foot(0), foot(1), foot(2), foot(3)];
   // When the reins change hands the horse and the man keep separate
@@ -75,8 +85,9 @@ export class Ride {
   private traffic: readonly Obstacle[] = [];
   constructor(readonly obstacles: readonly Obstacle[], public columnTime = 2 + mountTime) {}
   private clear(x: number, z: number, yaw: number) {
+    const near = byBank.get(Math.floor(x / 8) + 1024 * Math.floor(z / 8));
     return canStand(x, z, yaw, this.obstacles) && canStand(x, z, yaw, this.traffic)
-      && (z > -22 || canStand(x, z, yaw, trunks));
+      && (!near || canStand(x, z, yaw, near));
   }
 
   private clearance(x: number, z: number, items: readonly Obstacle[]) {
@@ -102,11 +113,11 @@ export class Ride {
 
   step(target: number, steer: number) {
     this.elapsed += tick;
-    if (this.z < -7 && this.z > -29 && Math.abs(this.x) < 33) {
-      this.traffic = this.convoy(this.columnTime + tick);
+    if (Math.abs(roadOffset(this.x, this.z) + 1.5) < 5.75) {
+      this.traffic = this.convoy(this.columnTime + tick, this.x);
       if (canStand(this.x, this.z, this.yaw, this.traffic)
         && (!this.beside.side || this.clearance(this.beside.x, this.beside.z, this.traffic))) this.columnTime += tick;
-      else this.traffic = this.convoy(this.columnTime);
+      else this.traffic = this.convoy(this.columnTime, this.x);
     } else {
       this.columnTime += tick;
       if (this.traffic.length) this.traffic = [];
@@ -124,6 +135,15 @@ export class Ride {
     const x = this.x + this.speed * tick * dx, z = this.z + this.speed * tick * dz;
     this.blocked = !this.clear(x, z, this.yaw);
     if (!this.blocked) { this.x = x; this.z = z } else this.speed = 0;
+
+    // Leaving the field is a change of attention only. This envelope
+    // cannot modify the reins, clock, speed or direction. It is reversible.
+    const offset = roadOffset(this.x, this.z);
+    const onRoad = offset <= 1.91 && offset >= -4.56;
+    if (onRoad && this.speed > .1 && dx - .19 * dz > .64)
+      this.arrival = Math.min(1, this.arrival + tick / 2.8);
+    else if (!onRoad || dx - .19 * dz < -.3)
+      this.arrival = Math.max(0, this.arrival - tick / 1.4);
 
     const moving = this.speed > .001 || this.turn !== 0;
     const mode = this.speed > 4.12 ? 3 : this.speed > 2.15 ? 2 : moving ? 1 : 0;

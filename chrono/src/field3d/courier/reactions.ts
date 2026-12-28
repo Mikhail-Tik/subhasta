@@ -21,7 +21,7 @@ function ease(t: number) {
 function listener([job, x, z, yaw]: typeof places[number]) {
   const reach = { asleep: 0, watch: 4.05, stoop: 3.37, warm: 3.03, mend: 2.74, call: 4.5, shoulder: 2.24, listen: 3.67 };
   const delay = { asleep: 0, watch: .08, stoop: .17, warm: .26, mend: .38, call: .11, shoulder: .32, listen: .05 };
-  const rise = { asleep: 1, watch: .57, stoop: .66, warm: .96, mend: .73, call: .41, shoulder: .59, listen: .68 };
+  const rise = { asleep: 1, watch: .57, stoop: .59, warm: .96, mend: .73, call: .41, shoulder: .59, listen: .68 };
   const result = {
     job, x, z, yaw, reach: reach[job], delay: delay[job], rise: rise[job],
     value: 0, turn: 0, since: -1, last: -1, strength: 0,

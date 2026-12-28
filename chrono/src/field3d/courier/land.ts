@@ -57,9 +57,16 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       vec2 p=pos.xz;
       float a=billow(p*.97);
       float path=p.x-.8-.50*sin(p.y*.64)+.08*p.y;
-      float road=abs(path+.46*(a-.5));
+      // The small track empties onto a much wider, trodden surface.
+      // Use the same bearing as the axles and both files of foot.
+      float crossRoad=p.y+.19*p.x+16.28;
+      float broad=abs(crossRoad+1.13+.32*(a-.5));
+      float crossing=1.-smoothstep(3.15,3.84,broad);
+      float road=min(abs(path+.46*(a-.5)),max(0.,broad-2.54));
       float gritMask=billow(p*vec2(5.3,3.4));
       float rut=abs(abs(path+.032*sin(p.y*2.)+.085*(a-.5)+.047*(gritMask-.5))-.455-.021*sin(p.y*5.));
+      float wheel=abs(abs(crossRoad+.09*(a-.5)+.031*sin(p.x*3.))-.67);
+      rut=min(rut,wheel);
       float broken=.39+.61*smoothstep(.22,.71,billow(p*2.1));
       float furrow=exp(-square(rut*(11.+7.*gritMask)))*broken;
       float verge=smoothstep(.62,1.27,road+.07*billow(6.*p));
@@ -74,6 +81,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float grit=texture2D(soilHeight,p*2.27).r;
       float dry=.8*(h-.5)+.19*(grit-.5);
       float stamp=(hoof(vec2(path,p.y),.28)+hoof(vec2(path,p.y),-.16))*(1.-verge);
+      if(crossing>.01)stamp+=crossing*(hoof(vec2(crossRoad,-p.x),.19)+hoof(vec2(crossRoad,-p.x),-.23));
       vec3 v=normalize(pos-cameraPosition);
       vec3 mixed=mix(map,banked,verge);
       vec3 N=normalize(vec3((mixed.x-.5)*.84,1.,(mixed.y-.5)*.84));
@@ -104,7 +112,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         vec2 e=p-vec2(5.4,-14.);
         float r2=min(dot(d,d),dot(e,e));
         c+=vec3(.697,.282,.058)*(.73+.53*h)/(1.+1.91*r2)*(1.-smoothstep(6.,20.,r2));
-        c*=1.-.82*shadow(p,vec2(-5.22,-11.84),vec2(.46,.39))-.76*shadow(p,vec2(3.95,-12.94),vec2(.52,.48));
+        c*=1.-.82*shadow(p,vec2(-5.14,-12.55),vec2(.46,.39))-.76*shadow(p,vec2(3.95,-12.94),vec2(.52,.48));
       }
       c*=1.-.73*shadow(p,vec2(2.,-2.6),vec2(.55,.45))-.8*shadow(p,vec2(3.85,-2.15),vec2(.41,.3));
       c*=1.-.74*shadow(p,vec2(1.91,.57),vec2(.25,.34))-.36*shadow(p,vec2(1.88,.94),vec2(.2,.17));
@@ -138,6 +146,12 @@ export function land(u: Air, maps: Wardrobe['maps']) {
           c*=1.-.55*shade;
         }
       }
+      if(p.y > -10.){
+        float charred=shadow(p,vec2(3.27,-7.12),vec2(1.53,1.23))
+          +shadow(p,vec2(-5.84,-4.),vec2(1.81,1.52))
+          +shadow(p,vec2(5.91,7.9),vec2(1.58,1.29));
+        c*=1.-charred*(.43+.54*gritMask);
+      }
       c*=1.-.61*shadow(p,vec2(3.51,-4.6),vec2(.48,.33))-.7*shadow(p,vec2(2.39,-2.4),vec2(.38,.32));
       c*=1.-.79*shadow(p,vec2(2.46,-.43),vec2(.55,.48))-.64*shadow(p,vec2(1.78,.11),vec2(.39,.36));
       c*=1.-.74*shadow(p,vec2(1.405,.375),vec2(.27,.23))-.61*shadow(p,vec2(-.164,-1.14),vec2(.22,.23));
@@ -155,28 +169,59 @@ function forest() {
     const h = (2 + 6 * rnd()) * (1 + .28 * Math.sin(x * .5)), w = h * (.22 + rnd() * .27), y = rise(x, z) - .5;
     trees.push({ x, y, z, h, w });
   }
+  for (let i = 0; i < 640; i++) {
+    const a = -2.09 + 4.18 * rnd(), d = 19 + 85 * rnd() ** 1.7;
+    const x = d * Math.sin(a), z = d * Math.cos(a);
+    if (Math.cos(a * 11) > .41 && d < 36) continue;
+    const h = 3 + 6 * rnd(), w = h * (.19 + .16 * rnd());
+    trees.push({ x, y: rise(x, z) - .5, z, h, w });
+  }
+  for (const tree of trees) {
+    if (Math.abs(tree.z + .19 * tree.x + 17.5) < 4.85) {
+      tree.z -= 10;
+      tree.y = rise(tree.x, tree.z) - .5;
+    }
+  }
   return trees;
 }
 export const woodland = forest();
 
 export function wood(u: Air) {
-  const vertices: number[] = [], uv: number[] = [], idx: number[] = [];
+  const vertices: number[] = [], uv: number[] = [], idx: number[] = [], radii: number[] = [];
   for (const {x, y, z, w, h} of woodland) {
     const j = vertices.length / 3;
     vertices.push(x - w, y, z, x + w, y, z, x - w, y + h, z, x + w, y + h, z);
     uv.push(-1, 0, 1, 0, -1, 1, 1, 1);
+    radii.push(w, w, w, w);
     idx.push(j, j + 1, j + 2, j + 2, j + 1, j + 3);
   }
   const geo = new T.BufferGeometry();
   geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+  geo.setAttribute('extent', new T.Float32BufferAttribute(radii, 1));
   geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
   return new T.Mesh(geo, new T.ShaderMaterial({
     uniforms: u, side: T.DoubleSide,
-    vertexShader: 'varying vec2 coord;' + world.replace('void main(){', 'void main(){coord=uv;'),
+    // Keep the seed in grove space. An oblique look down the road
+    // must not turn the distant trees into a row of thin edge-on strips.
+    vertexShader: /* glsl */ `
+      attribute float extent;
+      varying vec3 pos, seed;
+      varying vec2 coord;
+      void main(){
+        coord=uv;
+        seed=position;
+        pos=position;
+        pos.x-=extent*uv.x;
+        vec2 toEye=cameraPosition.xz-pos.xz;
+        vec2 right=vec2(toEye.y,-toEye.x)/max(.01,length(toEye));
+        pos.xz+=right*extent*uv.x;
+        gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
+      }`,
     fragmentShader: atmosphere + /* glsl */ `
     varying vec2 coord;
+    varying vec3 seed;
     void main(){
-      float shade=billow(pos.xy*2.+pos.z);
+      float shade=billow(seed.xy*2.+seed.z);
       float r=length(vec2(coord.x*1.12,(coord.y-.59)*2.4));
       if(r+.77*shade>1.26 && abs(coord.x)>.06*(1.-coord.y))discard;
       paint(air(vec3(.048,.074,.085)+shade*.107,pos));

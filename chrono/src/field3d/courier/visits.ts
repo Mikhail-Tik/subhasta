@@ -25,8 +25,8 @@ export function visit(j: Journey, view: Visit, time: number) {
     run(574, 2);
     run(99, 0);
     run(100, 0, -1);
-    j.look = view === 'field' ? -1.738 : .32;
-    j.tilt = view === 'field' ? -.266 : -.24;
+    j.look = view === 'field' ? -1.745 - Math.min(time, 3) * .22 : .32;
+    j.tilt = view === 'field' ? -.184 : -.24;
     run(ticks, 2);
   } else if (view === 'halt') {
     j.look = -.87;

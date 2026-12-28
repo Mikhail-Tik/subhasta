@@ -1,6 +1,6 @@
 import { isVisit, visit } from './visits';
 import { Journey, isGait } from './journey';
-import { mountTime } from './ride';
+import { mountTime, smooth } from './ride';
 import { course } from './course';
 import { wardrobe } from './skins';
 import * as T from 'three';
@@ -27,7 +27,7 @@ const marks = {
   fire: [2.05, 1.14, .78, 2.95, .91, -2.69, 38],
   horse: [-.01, 1.14, -4.84, -1, 1.01, .0, 28],
   sentry: [1.026, 1.39, -2.99, 3.39, 1.076, -4.61, 44],
-  listen: [-6.91, .79, -10.16, -5.36, .814, -11.755, 42],
+  listen: [-7.43, .79, -11.01, -5.21, .834, -12.42, 39],
   sleep: [3.49, 1.23, -2.684, 1.94, 1.008, -2.748, 39],
 };
 type Mark = keyof typeof marks;
@@ -86,7 +86,9 @@ export async function startCourier(host: HTMLElement) {
     atFire(s, ride?.columnTime, false, ride?.reactions);
   }
   function draw(seconds: number) {
-    caption?.(riding, journey.noRoom, journey.standing);
+    const arrival = smooth(journey.ride.arrival);
+    caption?.(riding, journey.noRoom, journey.standing, arrival);
+    optics.depart(arrival);
     pose(seconds);
     optics.draw(scene);
   }
@@ -124,7 +126,11 @@ export async function startCourier(host: HTMLElement) {
   draw(2);
   if (isGait(gait) || gait === 'camp' || gait === 'road') {
     shoot(gait === 'camp' ? 1.33 : .04, gait);
-    paused = params.has('still');
+    paused = params.has('still') || params.has('hold');
+    if (params.has('hold')) {
+      // Let smooth start right on the approach even on a fast machine.
+      addEventListener('courier-release', () => { paused = false }, { once: true });
+    }
   }
   host.appendChild(renderer.domElement);
   caption = card(host);

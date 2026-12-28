@@ -238,3 +238,30 @@ describe('G-1 · hooves at the fires', () => {
     }
   });
 });
+
+describe('G-1 · road to Mozhaisk', () => {
+  it('emerges beside the wagons, can wait indefinitely, turn back and ride on', () => {
+    const j = new Journey(items);
+    visit(j, 'road', 0);
+    expect(j.ride.arrival).toBe(0);
+    expect(j.ride.speed).toBe(0);
+    const traffic = column();
+    j.target = 2;
+    for (let i = 0; i < 550; i++) {
+      j.advance(tick);
+      const r = j.ride;
+      expect(canStand(r.x, r.z, r.yaw, traffic(r.columnTime, r.x))).toBe(true);
+    }
+    expect(j.ride.x).toBeGreaterThan(12);
+    expect(j.ride.arrival).toBe(1);
+    j.target = 0;
+    j.advance(1);
+    const { x, z, yaw } = j.ride;
+    j.advance(10);
+    expect([j.ride.x, j.ride.z, j.ride.yaw]).toEqual([x, z, yaw]);
+    j.advance(2.07, -1);
+    expect(j.ride.yaw).not.toBe(yaw);
+    j.advance(1.5);
+    expect(j.ride.arrival).toBe(0);
+  });
+});

@@ -9,6 +9,7 @@ const lines = [
   'Имя гонца неизвестно. Молодой офицер, его одежда и конь — допущение.',
   'Место диктовки, расположение лагеря, дорога и погода — допущение.',
   'Люди у огня, брошенные вещи, маршрут колонны и повозки — допущение.',
+  'Сломанные оси, деревья и следы боя на поле — допущение.',
   'Жесты, голоса, посадка и путь гонца — допущение.',
   'А. И. Михайловский-Данилевский. Описание Отечественной войны 1812 года. Ч. 2, 1840, с. 253.',
   'М. И. Богданович. История Отечественной войны 1812 года. Т. 2, 1859, с. 229–230.',
@@ -26,9 +27,10 @@ export function card(host: HTMLElement) {
     letter-spacing:.024em; text-shadow:0 1px 4px #0a0b12,0 2px 12px #020208;
     background:none; border:0; padding: .38em; white-space:nowrap; cursor:pointer;
   `;
-  let index = 0, hint = '';
+  let index = 0, hint = '', fading = 0;
   function show(i: number) {
     index = i % lines.length;
+    line.style.opacity = index || hint ? '1' : String(1 - fading);
     line.textContent = index === 0 && hint ? hint : lines[index];
     line.style.fontSize = 'clamp(15px,1.16vw,30px)';
     if (line.offsetWidth > innerWidth * .94)
@@ -43,7 +45,11 @@ export function card(host: HTMLElement) {
   host.appendChild(line);
   show(0);
   let raised = false;
-  return (inSaddle: boolean, blocked = false, standing = false) => {
+  return (inSaddle: boolean, blocked = false, standing = false, arrival = 0) => {
+    if (arrival !== fading) {
+      fading = arrival;
+      if (!index && !hint) line.style.opacity = String(1 - fading);
+    }
     const next = blocked ? 'Тесно. Для спуска нужно место сбоку.' : standing ? 'E · снова в седло' : '';
     if (next !== hint) { hint = next; show(index) }
     if (raised === inSaddle) return;

@@ -84,6 +84,10 @@ export function meadow(u: Air) {
       varying vec3 col;
       void main(){
         pos=position;
+        float lane=abs(pos.z+.19*pos.x+17.41);
+        float laid=(1.-smoothstep(2.87,3.62,lane));
+        pos.y-=laid*.912*stem.y;
+        pos.x+=laid*.77*stem.y;
         pos.x+=stem.y*stem.y*.27*sin(pos.z*2.+pos.x*3.-time*1.75+sin(pos.x*9.));
         col=mix(vec3(.095,.124,.103),vec3(.266,.256,.166),stem.x*.54)*(.36+min(1.,stem.y*5.));
         col*=.53+.19*stem.x;
