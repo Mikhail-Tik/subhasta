@@ -96,6 +96,14 @@ export class Around {
     return false;
   }
 
+  /** where a man lies who fell on ground that is built over: the nearest clear ground, at the foot of the wall; null — he lies clear */
+  lying(f: { x: number; z: number; yaw: number }): { x: number; z: number } | null {
+    const s = Math.sin(f.yaw), c = Math.cos(f.yaw), taken = (x: number, z: number): boolean => [-0.9, 0, 0.9].some((d) => this.built(x + s * d, z - c * d));
+    if (!taken(f.x, f.z)) return null;
+    for (let q = 0.5; q <= 24; q += 0.5) for (let i = 0; i < 16; i++) { const a = f.yaw + (i * Math.PI) / 8, x = f.x + Math.sin(a) * q, z = f.z - Math.cos(a) * q; if (!taken(x, z)) return { x, z }; }
+    return null;
+  }
+
   /* a limber with its four horses goes as one: to the nearest clear ground farther behind its gun */
   private teams(r: Rest, [, , z0, z1]: readonly [number, number, number, number], guns: { files: number; spacing: number }): { row: Float32Array; most: number } | null {
     const c = Math.cos(r.yaw), s = Math.sin(r.yaw), row = new Float32Array(LAT * 4).fill(NONE);

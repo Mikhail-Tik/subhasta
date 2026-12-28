@@ -1440,6 +1440,8 @@ export class Crowd {
   private aroundRow = new Float64Array(0);
   /** how many places a frame may reckon (the nearest units to the eye are always reckoned at once) */
   aroundPerFrame = 4;
+  /** the fallen as the army gave them: in a town they are laid clear of the houses */
+  private given: Fallen[] = [];
   private readonly dist: number[] = [];
   private readonly order: number[] = [];
   private readonly splitRows: number[] = [];
@@ -1576,8 +1578,9 @@ export class Crowd {
 take(from: { row: number; man: number; what: Taken } | null): void { (this.uniforms.uBare!.value as THREE.Vector4).set(from?.row ?? 0, from?.man ?? 0, from ? WORN[from.what] : 0, from ? 1 : 0); }
 
   /** The fallen of the whole day, each where and when he fell: drawn near the eye, from his second on. */
-  setFallen(list: Fallen[]): void {
-    this.fallen = list;
+  setFallen(given: Fallen[]): void {
+    this.given = given;
+    const w = this.around, list = this.fallen = w ? given.map((f) => { const at = w.lying(f); return at ? { ...f, ...at } : f; }) : given;
     this.cells.clear();
     list.forEach((f, i) => { const k = cellOf(f.x, f.z); let c = this.cells.get(k); if (!c) this.cells.set(k, (c = [])); c.push(i); });
     this.fallenKey = '';
@@ -1718,11 +1721,18 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   among(built: (x: number, z: number) => boolean): void {
     this.around?.dispose();
     this.around = new Around(built); this.uniforms.uAround!.value = this.around.texture;
+    this.setFallen(this.given);
+  }
+  /** L-75: how much farther back a man at rest has his place because a house stands across his file, m: `x`, `z` — his place in the formation's own
+   *  measure; `to` — of the formation his unit is taking up. The same rule as place() and manAt(), for the card, the thing in hand and the ball. */
+  behind(row: number, to: boolean, form: Formation, x: number, z: number): number {
+    const at = this.around ? this.aroundRow[row * 2 + (to ? 1 : 0)] ?? 0 : 0;
+    return at > 0 ? this.around!.back(at, stepOf(form), x, z) : 0;
   }
   private roundHouses(s: UnitSpec, rest: Rest | undefined, form: Formation, alive: number, box: [number, number, number, number], near: number): number {
     const w = this.around!, kind = s.kind === 'horse' ? 'horse' : s.kind === 'gun' ? 'gun' : 'foot';
     if (!rest || !alive || (kind === 'gun' && form !== 'team')) return 0;
-    const row = w.rowOf(rest, form, kind, box, near < AROUND_NEAR || w.made < this.aroundPerFrame, form === 'team' ? { files: s.files, spacing: s.fileSpacing } : null);
+    const row = w.rowOf(rest, form, kind, box, w.made < (near < AROUND_NEAR ? 3 : 1) * this.aroundPerFrame, form === 'team' ? { files: s.files, spacing: s.fileSpacing } : null);
     if (row > 0) box[3] += w.most(row);
     return Math.max(0, row);
   }
@@ -1735,8 +1745,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
        men in its round are then drawn as the eye would see them from there. The light, the air, the dissolve of a figure the eye
        stands in and the fallen about the eye stay the eye's own */
     const d = this.data, eye = this.lodFrom ?? camera.position;
-    if (this.around) { this.around.frame(); this.around.made = 0; if (this.aroundRow.length < this.units.length * 2) this.aroundRow = new Float64Array(this.units.length * 2); }
     (this.uniforms.uLod!.value as THREE.Vector3).copy(eye);
+    if (this.around) { this.around.frame(); this.around.made = 0; if (this.aroundRow.length < this.units.length * 2) this.aroundRow = new Float64Array(this.units.length * 2); }
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, p = this.poses[r]!, o = r * COLS * 4;
       const alive = Math.max(0, Math.min(s.men, Math.round(p.alive * s.men)));

@@ -53,7 +53,7 @@ describe('Smolensk', () => {
     const ix = loadEra(era1812), m = readGrounds(GROUNDS['war-1812']).find((b) => b.battleId === 'smolensk')!, { heights, marks } = await groundOf(m), g = new Ground(m, heights, marks), plan = readPlan(relief(planOf(m.files.ground)), g)!;
     const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
     const crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16);
-    const army = new Army(ix.battles.get('smolensk')!, g, crowd, ix, 1), eye = new THREE.Vector3(1e6, 0, 0), cam = new THREE.PerspectiveCamera(), men = crowd as unknown as { manAt(row: number, n: number, out: Float64Array): boolean };
+    const army = new Army(ix.battles.get('smolensk')!, g, crowd, ix, 1), eye = new THREE.Vector3(1e6, 0, 0), cam = new THREE.PerspectiveCamera(), men = crowd as unknown as { manAt(row: number, n: number, out: Float64Array): boolean; fallen: { x: number; z: number; yaw: number }[] };
     cam.position.copy(eye); crowd.aroundPerFrame = Infinity;
     const xz = new Float64Array(2), look = (sec: number, every: number): { all: number; inside: number; at: Map<string, [number, number]> } => {
       army.update(sec, eye); crowd.update(cam, sec);
@@ -63,9 +63,21 @@ describe('Smolensk', () => {
     };
     try {
       const hours = [600, 1500, 2360, 2520].map((q) => q * 60), before = hours.map((t) => look(t, 7));
+      const lying = (): number => men.fallen.filter((f) => city.solidAt(f.x, f.z)).length, dead = men.fallen.length, under = lying();
       crowd.among((x, z) => city.solidAt(x, z));
+      /* nor do the fallen lie in a house: at the foot of its wall */
+      expect(men.fallen.length).toBe(dead); expect(under).toBeGreaterThan(20); expect(lying()).toBe(0);
       const after = hours.map((t) => look(t, 7));
       for (let i = 0; i < hours.length; i++) { expect(after[i]!.all).toBe(before[i]!.all); expect(after[i]!.inside / after[i]!.all, String(hours[i])).toBeLessThan(0.001); expect(after[i]!.inside).toBeLessThan(before[i]!.inside / 10 + 1); }
+      /* the card, the thing in hand and the ball look for a man where he is drawn */
+      let met = 0; const lost: string[] = [];
+      look(hours[2]!, 23);
+      for (const a of army.units) for (const p of a.parts) {
+        const st = p.kind === 'foot' ? army.menOf(p) : null;
+        if (!st || st.pose.formTo || st.pose.form === 'march') continue;
+        for (let i = 0; i < st.alive; i += 17) { const q = st.at(i); men.manAt(p.row, i, xz); met++; if (Math.hypot(q.x - xz[0]!, q.z - xz[1]!) > 3) lost.push(`${a.u.id} ${p.row} ${i}: ${Math.hypot(q.x - xz[0]!, q.z - xz[1]!).toFixed(1)}`); }
+      }
+      expect(met).toBeGreaterThan(1000); expect(lost.length / met, lost.slice(0, 5).join('; ')).toBeLessThan(0.01);
       /* the same second, the same places, however one came to it */
       expect([...look(hours[1]!, 7).at]).toEqual([...after[1]!.at]);
       /* second by second through the hours of the fight nobody goes faster than he can */
