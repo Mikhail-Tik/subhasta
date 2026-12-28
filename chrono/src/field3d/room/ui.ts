@@ -16,6 +16,7 @@ import { fateOf, type Fate } from './fates';
 import { weatherLine } from './weather';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
 import css from './room.css?inline';
+import type { Asked } from '../../story/courier/station';
 
 export interface RoomUiOps {
   /** H-25: the card of a person of the scene is asked for */
@@ -602,7 +603,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     },
     /** A figure of the scene was touched: who it is in a line or two, and on what ground under «Источник +» (the document, the
      *  witness, the iconography its dress was checked against). The scene and its clock go on. */
-    showFigure(f: Figure, heed?: string) {
+    showFigure(f: Figure, heed?: string, ask?: Asked | null) {
       if (held) return;
       showing = 'figure';
       sheet.replaceChildren();
@@ -614,6 +615,37 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       const like = likenessOf(f.id), fate = like && fateOf(like.id, scene.id);
       if (fate) src.append(...fateSource(fate));
       sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), ...(f.fiction ? [invented(`Герой ${f.fiction}. Такого человека не было.`)] : []), el('p', 'rm-cap', f.note.text), ...dayOf(f), ...(fate ? [fateLine(fate)] : []), src);
+      /* F-45: one who asks the rider (story/courier/station.ts): what he made of the last answer, his open question with what the
+         rider may answer, what is said about the station since; when he has no more questions and keeps the book — the rider's
+         own report beside the real one. Whose words these are stands where the sources are. */
+      if (ask) {
+        const box = el('div', 'rm-ask');
+        if (ask.reply) box.append(el('p', 'rm-ask-reply', `«${tie(ask.reply)}»`));
+        if (ask.question) {
+          box.append(el('p', 'rm-ask-line', `«${tie(ask.question.line)}»`));
+          const row = el('div', 'rm-ask-opts');
+          for (const o of ask.question.options) row.append(button(o.fact ? 'rm-ask-opt' : 'rm-ask-opt rm-ask-hush', o.label, o.label, () => ask.pick(o.fact)));
+          box.append(row);
+        }
+        for (const r of ask.rumours) box.append(el('p', 'rm-ask-rumour', tie(r)));
+        if (ask.left) box.append(el('p', 'rm-ask-left', tie(ask.left)));
+        const rep = ask.report;
+        if (rep) {
+          box.append(el('p', 'rm-ask-head', 'Ваше донесение: что вы написали бы государю?'));
+          const row = el('div', 'rm-ask-opts');
+          for (const x of rep.facts) { const b = button('rm-ask-opt', x.label, x.label, () => rep.toggle(x.id)); b.setAttribute('aria-pressed', String(x.on)); row.append(b); }
+          box.append(row, button('rm-act', 'Положить рядом с настоящим', 'Положить своё донесение рядом с настоящим', () => rep.lay()));
+          if (rep.compared) {
+            for (const r of rep.compared.rows) box.append(el('p', 'rm-ask-row', tie(`${r.yours} — ${r.word}.`)));
+            if (rep.compared.missing.length) box.append(el('p', 'rm-ask-row rm-ask-miss', tie(`В рапорте есть, у вас нет: ${rep.compared.missing.map((r) => r.yours.replace(/\.$/, '')).join('; ')}.`)));
+            box.append(el('p', 'rm-ask-head', rep.real.by), el('p', 'rm-ask-real', `«${tie(rep.real.text)}…»`), el('p', 'rm-ask-left', tie(rep.real.after)));
+            src.append(more(rep.real.source));
+          }
+        }
+        sheet.append(box);
+        src.append(el('p', 'rm-heed', ask.basis));
+        if (ask.sources.length) src.append(more(ask.sources[0]!, ...ask.sources.slice(1)));
+      }
       if (like) sheet.append(lookOf(like));
       /* V-1: one of those who sing or play leads on to the song itself */
       if (scene.song && (scene.song.sings[f.id] || scene.song.players.some((p) => p.who === f.id))) sheet.append(button('rm-act', 'О песне', `О песне: ${scene.song.title}`, () => { delete sheet.dataset.figure; open('song'); }));

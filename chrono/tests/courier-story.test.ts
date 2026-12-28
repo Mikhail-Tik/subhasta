@@ -6,6 +6,8 @@ import { ASKING_BASIS, answer, rumours, TORZHOK, turn } from '../src/story/couri
 import { EXAM, factOf, FACTS } from '../src/story/courier/facts';
 import { decode, encode, errand, fresh, has, saw, sawAt, tell, unseen } from '../src/story/courier/memory';
 import { compare, REAL, STANDING } from '../src/story/courier/report';
+import { asking, forget, recall } from '../src/story/courier/station';
+import { torzhok1812 } from '../src/data/eras/timemachine/torzhok-1812';
 import type { SynchronyCartridge } from '../src/types/chronoglobe';
 
 const pkg = era1812 as unknown as SynchronyCartridge, whole = JSON.stringify(pkg);
@@ -125,5 +127,50 @@ describe('his own report beside the real one', () => {
     expect(c.missing.map((r) => r.fact)).toEqual(['losses', 'batteries']);
     expect(compare([]).missing.map((r) => r.fact)).toEqual(['all-day', 'losses', 'batteries', 'retreat']);
     expect(REAL.after).toMatch(/30 августа \(11 сентября\)/); expect(REAL.provenance.certainty).toBe('S');
+  });
+});
+
+describe('at the station of the scene', () => {
+  it('the people who ask are people of the scene; the others ask nothing', () => {
+    const ids = new Set((torzhok1812.people ?? []).map((f) => f.id));
+    for (const a of TORZHOK) expect(ids.has(a.id), a.id).toBe(true);
+    forget();
+    expect(asking('torzhok-1812', 'torzhok-groom', () => undefined)).toBeNull();
+    expect(asking('fili-1812', 'torzhok-master', () => undefined)).toBeNull();
+    /* the scene says what in it is a tale's, and whose the people's words are */
+    expect(torzhok1812.gaps.join(' ')).toMatch(/Слова людей станции сочинены редакцией/);
+    expect(torzhok1812.lede.evidence).toBe('reconstruction');
+    for (const it of torzhok1812.items) if (it.caption.evidence === 'mentioned') expect(it.caption.basis, it.id).toMatch(/Повесть 1830 года/);
+  });
+
+  it('a card asks, takes an answer, says what was made of it, and is shown anew; the stationmaster then lays the report beside the real one', () => {
+    forget();
+    let shown = 0;
+    const card = () => asking('torzhok-1812', 'torzhok-master', () => { shown++; })!;
+    let c = card();
+    expect(c.who).toBe('Станционный смотритель'); expect(c.reply).toBe(''); expect(c.report).toBeNull();
+    expect(c.question!.line).toMatch(/От кого пакет/);
+    expect(c.left).toMatch(/Вы не видели: поле сражения, дорогу за Можайском/);
+    expect(c.basis).toMatch(/реконструкция/); expect(c.basis).toMatch(/ОГЭ, история, 4\.2/);
+    c.pick('commander'); expect(shown).toBe(1);
+    c = card(); expect(c.reply).toMatch(/князя Кутузова/); expect(c.question!.line).toMatch(/большое дело/);
+    c.pick('sealed'); c = card(); expect(c.question!.line).toMatch(/Само дело — было/);
+    c.pick('sealed'); c = card();
+    expect(c.question).toBeNull(); expect(c.reply).toMatch(/наша взяла/);
+    /* the rumour is heard from the others, not from the man who made it */
+    expect(c.rumours).toEqual([]);
+    expect(asking('torzhok-1812', 'torzhok-traveller', () => undefined)!.rumours).toEqual(['Смотритель сказывал: под Можайском наша взяла.']);
+    /* the report: only what he has seen can go into it */
+    const rep = c.report!;
+    expect(rep.facts.map((f) => f.id)).toEqual(recall().seen.map((id) => id).sort((a, b) => FACTS.findIndex((f) => f.id === a) - FACTS.findIndex((f) => f.id === b)));
+    expect(rep.compared).toBeNull();
+    rep.toggle('all-day'); card().report!.lay();
+    const laid = card().report!;
+    expect(laid.facts.find((f) => f.id === 'all-day')!.on).toBe(true);
+    expect(laid.compared!.rows.map((r) => r.standing)).toEqual(['in-report']);
+    expect(laid.compared!.missing.map((r) => r.fact)).toEqual(['losses', 'batteries', 'retreat']);
+    expect(laid.real.text).toBe(REAL.text); expect(laid.real.source.provenance[0]).toMatchObject({ sourceId: 'c10-bogdanovich-t2-1859-doc', certainty: 'S' });
+    forget();
+    expect(card().reply).toBe(''); expect(card().question!.line).toMatch(/От кого пакет/);
   });
 });

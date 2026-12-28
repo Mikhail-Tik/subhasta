@@ -48,6 +48,7 @@ import { FEEL } from './props';
 import { planArrival } from './arrival';
 import { borrow, placeBuildError } from '../shared/borrow';
 import { PRODUCT_NAME } from '../../brand';
+import { asking } from '../../story/courier/station';
 
 /** The month and day of a scene's ISO date, the year allowed to be negative and expanded ('-000781-09-15': 782 BC). */
 export function partsOfDate(iso: string): { year: number; month: number; day: number } {
@@ -540,8 +541,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     dirty = true;
   }
   const heavy = new Set([...things].filter(([, t]) => t.size > HAND_MAX).map(([id]) => id));
+  /* a person's card; one who asks the rider (F-45, story/courier/station.ts) asks in it, and the card is shown anew after an answer */
+  const showWho = (who: Figure): void => {
+    ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined, asking(data.id, who.id, () => showWho(who)));
+    dirty = true;
+  };
   const ui = roomUi(host, data, signal, {
-    figure: (who) => { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined); dirty = true; },
+    figure: (who) => showWho(who),
     lens: (l) => commit({ ...state, lens: l }),
     horizon: (h) => commit({ ...state, horizon: h }),
     hour: (h) => commit({ ...state, hour: h === hourAt(data, state.space) ? null : h }),
@@ -713,7 +719,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     else if (!id && !holding) {
       /* a figure under the touch: its card, and the eye stays where it is; the floor: the eye walks there */
       const who = whoAt(e, true);
-      if (who) { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined); dirty = true; }
+      if (who) showWho(who);
       else { ui.hideFigure(); const p = floorHit(e); if (p) eye.goTo(p.x, p.z); }
     }
   }, { signal });
