@@ -580,6 +580,8 @@ export function headDir(x: number, y: number, z: number, face: Face): [number, n
   const w = read(SKULL, y, 1) * (face.wide ?? 1), f = read(SKULL, y, 2), b = read(SKULL, y, 3), cx = x / Math.max(1e-4, w), sz = (z - (f + b) / 2) / Math.max(1e-4, (b - f) / 2), l = Math.hypot(cx, sz) || 1;
   return [cx / l, sz / l];
 }
+/** P-16: 1 over the ear, about the direction (c, s as `round` gives them), 0 away from it */
+export const aroundEar = (c: number, s: number): number => Math.exp(-(Math.abs((s - 0.19) / 0.21) ** 3)) * smooth(0.78, 0.95, Math.sqrt(c * c + 0.006));
 export function hairLine(cut: HairCut, seed: number, o: HairStyle = {}): (c: number, s: number) => number {
   const fringe = (o.fringe ?? 0) * (1 - 0.6 * (o.bald ?? 0)), nape = (cut === 'long' ? -0.105 : -0.062) - 0.06 * (o.nape ?? 0), crown = o.crown ?? 0;
   return (c: number, s: number): number => {
@@ -592,15 +594,18 @@ export function hairLine(cut: HairCut, seed: number, o: HairStyle = {}): (c: num
     const smoothLine = 1 - Math.min(1, o.centre ?? 0);
     return 0.012 + (0.05 + (0.012 * bell(ac, 0.68, 0.15) - 0.003 * Math.sin(c * 9 + seed)) * smoothLine + (1 - smoothLine) * (0.008 - 0.03 * ac ** 2)) * front + (nape - 0.012) * back - burn
       /* (P-16: the temples go back in a wide curve: a narrow bay left the hair over the brow a sharp triangle) */
-      + (o.bald ?? 0) * (0.02 + 0.026 * bell(ac, 0.48, 0.42)) * front + 0.02 * (o.temple ?? 0) * (bell(ac, 0.58, 0.26) + 0.3 * bell(ac, 0, 0.35)) * front
+      + (o.bald ?? 0) * (0.028 + 0.01 * bell(ac, 0.5, 0.35)) * front + 0.02 * (o.temple ?? 0) * (0.6 * bell(ac, 0.58, 0.26) + 0.3 * bell(ac, 0, 0.35)) * front
+      /* (and where the hair goes back the line is uneven, a few millimetres up and down, not a lock left standing in a wedge) */
+      + Math.min(1, (o.bald ?? 0) + (o.temple ?? 0)) * (0.0022 * Math.sin(c * 19 + seed * 1.3) + 0.0014 * Math.sin(c * 37 + seed * 2.1)) * front
       - lock - 0.03 * (o.nape ?? 0) * bell(s, 0.05, 0.4) * smooth(0.55, 0.85, ac)
       /* round a bald crown the hair is left low over the ears and brought forward over the temples */
       - crown * 0.042 * front * smooth(0.5, 0.8, ac)
       /* laid over the ears: the line comes down past them at the sides */
       - (o.ears ?? 0) * 0.05 * smooth(0.5, 0.85, ac) * smooth(-0.35, 0.05, s) * smooth(0.75, 0.3, s)
-      /* P-16: a short cut is cut round the ear and comes down again behind it: laid on over the ear the hair let the ear's root and its rim
-         through in teeth of skin (what of a bigger ear is still under it goes under the hair: heads.ts) */
-      + (cut === 'short' ? 1 - Math.min(1, 2 * (o.ears ?? 0)) : 0) * 0.03 * Math.exp(-(Math.abs((s - 0.19) / 0.23) ** 3)) * smooth(0.78, 0.95, ac);
+      /* P-16: a short cut comes down to the ear's top, close to it, and down again behind it: laid on over the ear the hair let the ear's
+         root and its rim through in teeth of skin, and cut round it a finger high it left a bare wedge (what of an ear is under the hair goes
+         under it: heads.ts) */
+      + (cut === 'short' ? 1 - Math.min(1, 2 * (o.ears ?? 0)) : 0) * 0.012 * aroundEar(c, s);
   };
 }
 /** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape. */
@@ -617,8 +622,10 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     + crown * (0.0028 * Math.sin(c * 19 + s * 7 + seed * 2) + 0.0016 * Math.sin(c * 43 - s * 11 + seed))) : 0.114;
   /* L-62: near by the hair grows thinner over a band at its line and ends in strands (cloth.ts), a finger's breadth at the nape and less at
      the brow; the sheet reaches a little past the line, so that the eye finds the line where it was */
-  const strands = detail >= 1 && cut !== 'wig', band = (s: number): number => strands ? (0.011 + 0.004 * (o.temple ?? 0)) + (cut === 'short' ? 0.02 : 0.007) * smooth(-0.1, 0.6, s) : 0;
-  const line = (c: number, s: number): number => line0(c, s) - 0.42 * band(s), topBand = crown && strands ? 0.012 : 0;
+  /* P-16: where the hair goes back over the brow it thins over two fingers, not one; over the ear a short cut ends close and neat */
+  const strands = detail >= 1 && cut !== 'wig', band = (c: number, s: number): number => strands ? (0.011 + 0.004 * (o.temple ?? 0)) + 0.012 * Math.min(1, (o.bald ?? 0) * 1.4) * smooth(0.35, -0.9, s)
+    + (cut === 'short' ? 0.02 : 0.007) * smooth(-0.1, 0.6, s) * (1 - (cut === 'short' ? 0.75 * aroundEar(c, s) : 0)) : 0;
+  const line = (c: number, s: number): number => line0(c, s) - 0.42 * band(c, s), topBand = crown && strands ? 0.012 : 0;
   /** the hair's height above its line at the direction t, across the line and not only up it */
   const across = (t: number, up: number, edge: (c: number, s: number) => number): number => { const e = 0.006, [c1, s1] = round(t - e), [c3, s3] = round(t + e), run = (edge(c3, s3) - edge(c1, s1)) / (2 * e * TAU * 0.088); return up / Math.sqrt(1 + run * run); };
   /* with fewer sides the skull's flats would come through the hair's: there it stands a little farther off, with rows enough for the back of the head */
@@ -632,13 +639,20 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
      the line at the brow, the temples and before the ears runs without steps */
   const hairTurn = (u: number): number => { const a = u * 2; return a < 1 ? 0.5 + a * 0.5 + 0.052 * Math.sin(a * TAU) : (a - 1) * 0.5; };
   /* H-22: the hair closes over the top of the head: seen from above once a hat is off */
-  const over = headAt(0.114, 0, 1, face, thick * 0.8), under = headAt(0.114, 0, -1, face, thick * 0.8), whorl: P3 = [0, over[1] + 0.7 * thick - 0.0028, (over[2] + under[2]) / 2];
-  const out = [surface(fine ? 60 : 44, fine ? 16 : 11, (u, v) => {
-    if (v >= 1 && !crown) return whorl;
+  /* (P-16: the crown a dome, not a lid with a point on it: the hair stands up there by less, its last rings draw together slowly, and to a
+     height between the thick hair's and the thin's, so that neither a lock nor a bald brow's thin hair is drawn up into a point) */
+  const RISE = 0.45, over = headAt(0.114, 0, 1, face, thick * 0.8), under = headAt(0.114, 0, -1, face, thick * 0.8);
+  let whorl: P3 = [0, over[1] + 0.5 * RISE * thick - 0.0032, (over[2] + under[2]) / 2];
+  const sheetAt = (u: number, v: number): P3 => {
     const t = hairTurn(u), [c, s] = round(t), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * rise(v) : hi - 0.003 * (1 - v);
+    /* (P-16: a bearing where no hair grows meets the crown's whorl under the skin, not over it: drawn up to it from under the skin of a
+       bald brow, it stood out over the crown as a point) */
+    if (v >= 1 && !crown) return low < hi - 0.003 ? whorl : [whorl[0], whorl[1] - 0.5 * RISE * thick - 0.004, whorl[2]];
     /* thick on the crown, thinning to nothing at its lines; where there is no hair the surface lies under the skin */
     /* P-8: the hair comes out of the skin over a wider band, so that its edge lies close to the skin and is not a cliff */
-    const k = low < hi - 0.003 ? smooth(low - 0.002, low + 0.03 - 0.012 * fringe * bell(c, 0, 0.4), y) ** 1.3 * (crown ? smooth(hi + 0.004, hi - 0.018, y) : 1) : 0;
+    /* (P-16: and stands off the skin only where it has grown thick: thin hair standing off it was seen through at the head's outline, and
+       against a dark room read as black holes at the temples and the crown) */
+    const k0 = low + 0.75 * band(c, s), k = low < hi - 0.003 ? smooth(k0 - 0.002, k0 + 0.03 - 0.012 * fringe * bell(c, 0, 0.4), y) ** 1.3 * (crown ? smooth(hi + 0.004, hi - 0.018, y) : 1) : 0;
     /* the parting thins the hair along its line, but does not cut a notch into the hairline over the brow */
     const parted = (1 - 0.55 * Math.abs(o.part ?? 0) * bell(c, 0.32 * Math.sign(o.part ?? 1), 0.035) * smooth(0, 0.06, y) * smooth(0.3, -0.2, s) * smooth(low + 0.01, low + 0.035, y))
       * (1 - 0.6 * (o.centre ?? 0) * bell(c, 0, 0.03) * smooth(0.02, 0.07, y) * smooth(0.3, -0.2, s));
@@ -648,10 +662,27 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
     /* S-9: over a whole crown the last ring draws together into a point, else a coin of bare skin is seen from above */
-    const shut = crown || low >= hi - 0.003 ? 0 : smooth(0.103, 0.1109, y) ** 3;
-    return [p[0] * (1 - 0.93 * shut), p[1] + 0.7 * thick * smooth(0.06, 0.112, y) * (1 - crown) - 0.002 * shut, p[2] - fwd + 0.93 * (0.006 - p[2]) * shut];
+    const shut = crown || low >= hi - 0.003 ? 0 : smooth(0.096, 0.1125, y) ** 1.6;
+    /* (P-16: the hair stands up off the crown only where it is thick: at the edge of a bay going back nearly to the crown it stood 7 mm off
+       the skin, and its dark underside was seen there from the front) */
+    return [p[0] * (1 - 0.93 * shut), p[1] + RISE * thick * smooth(0.06, 0.112, y) * (1 - crown) * (k + (0.5 - k) * shut) - (0.0024 + 0.0065 * Math.min(1, o.bald ?? 0)) * shut, p[2] - fwd + 0.93 * (0.006 - p[2]) * shut];
+  };
+  /* (P-16: and round a bald brow the crown goes in under the skin, so that the top of the head is its own round skin: there the scalp of
+     the near head lies over our skull, and the rings drawn together came out through it as a white point) */
+  /* (P-16: the whorl is where the last rings come to, on average, and a hair below them: set over the thick hair's height, it stood up
+     over a crown of thin hair round a bald brow as a white point) */
+  if (!crown) {
+    let n = 0, wx = 0, wy = 0, wz = 0;
+    for (let i = 0; i < 64; i++) {
+      const u = (i + 0.5) / 64, [c, s] = round(hairTurn(u));
+      if (line(c, s) >= top(c, s) - 0.003) continue;
+      const q = sheetAt(u, 0.999); wx += q[0]; wy += q[1]; wz += q[2]; n++;
+    }
+    if (n) whorl = [wx / n, wy / n - 0.0006, wz / n];
+  }
+  const out = [surface(fine ? 60 : 44, fine ? 20 : 11, sheetAt,
   /* P-8: at its very line the hair is thinner and the skin shows through it: a little lighter there, not a dark rim */
-  }, (u, v) => {
+  (u, v) => {
     /* H-10: locks are a little lighter or darker (the strands themselves are the stuff's, cloth.ts); at its line the hair thins and the skin comes
        through — a cropped nape fades upwards over two fingers, a brow in a few millimetres — so that no edge of a helmet is seen */
     const a = hairTurn(u) * TAU, w = (0.93 + 0.07 * strand(a, v * 0.1) + 0.1 * curl * curls(a, v * 0.1)) * (0.88 + 0.12 * v), s = Math.sin(a), short = cut === 'short' ? smooth(-0.1, 0.5, s) : 0;
@@ -666,7 +697,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     if (low >= hi - 0.003) return 1;
     const y = low + (hi - low) * rise(v), d = across(t, y - low, line), e = crown ? across(t, hi - y, top) : 1;
     /* the whole band runs out at the temples: thinner there all over */
-    return Math.max(1 - smooth(0, band(s), d), crown ? 1 - smooth(0, topBand, e) : 0, smooth(0.02, 0.004, hi - low));
+    return Math.max(1 - smooth(0, band(c, s), d), crown ? 1 - smooth(0, topBand, e) : 0, smooth(0.02, 0.004, hi - low));
   } } : {}) })];
   if (cut === 'bun') out.push(...knotOf(o));
   /* P-11: near by, a known face's hair ends in locks, not in the edge of a cap: at the temples, before the ears and over the brow each

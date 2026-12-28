@@ -50,7 +50,8 @@ tiles.forEach(({ w, i, yaw }, k) => {
   const c = k % cols, r = Math.floor(k / cols), s = (likenessOf(w.id)?.height ?? figures[i]!.height ?? 1.68) / 1.7, head = 1.585 * s;
   const aim = new THREE.Vector3(i * GAP, view === 'full' ? 0.9 * s : view === 'bust' ? head - 0.12 : head - 0.005, 0);
   const d = view === 'full' ? 4.6 : view === 'bust' ? 1.5 : 0.95;
-  cam.position.set(aim.x - Math.sin(yaw) * d, aim.y + (view === 'face' ? 0.02 : 0.08), aim.z - Math.cos(yaw) * d);
+  /* (up: the eye raised by so many metres, to see the crown; P-16) */
+  cam.position.set(aim.x - Math.sin(yaw) * d, aim.y + (view === 'face' ? 0.02 : 0.08) + Number(q.get('up') ?? 0), aim.z - Math.cos(yaw) * d);
   cam.lookAt(aim);
   renderer.setViewport(c * tw, H - (r + 1) * th, tw, th); renderer.setScissor(c * tw, H - (r + 1) * th, tw, th);
   /* P-13: the detailed heads are drawn for those nearest to the eye: the eye is read as the people are drawn, then chosen by */

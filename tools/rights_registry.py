@@ -67,7 +67,8 @@ def main():
                 title=s.get('titleOriginal') or s.get('title'), author=s.get('creator'), year=s.get('date'), use='chronoglobe')
     # 2b. the portraits of ChronoGlobe's reading shelf (files beside chrono/src/data/eras/europe/reading.ts)
     #     and the pictures that hang in a scene's house (files beside chrono/src/data/eras/timemachine/prechistenka-1919.ts)
-    for rp in (OUT / 'reading_portraits.json', OUT / 'house_pictures.json'):
+    #     and the textures ChronoGlobe makes from open packs (files beside the code that draws them: the skin of the detailed heads)
+    for rp in (OUT / 'reading_portraits.json', OUT / 'house_pictures.json', OUT / 'textures.json'):
         if not rp.exists(): continue
         for q in json.load(open(rp, encoding='utf-8')).get('items', []):
             img = ROOT / q['file']

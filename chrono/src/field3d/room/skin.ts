@@ -54,9 +54,10 @@ export const SKIN_FRAGMENT = {
   }`,
   /* skin has a soft sheen where it is drawn tight (the brow, the nose, the cheekbones): a little less rough than the matt cloth */
   rough: 'if (skW > .001) roughnessFactor = mix(roughnessFactor, uSkinK.z, skW);',
-  /* the relief on the sheet's own directions, found from how the sheet runs across the pixel (as three.js does without tangents) */
+  /* the relief on the sheet's own directions, found from how the sheet runs across the pixel (as three.js does without tangents); P-16: half
+     as deep on a young face, whose skin is smooth (the painting's freckles, taken as a relief, read as pits and scars on a soldier's jaw) */
   normal: `if (skW > .001) {
-    vec3 skN = textureGrad(uSkinBump, vSkinUv, skDx, skDy).xyz * 2. - 1.; skN.xy *= uSkinK.y * skW;
+    vec3 skN = textureGrad(uSkinBump, vSkinUv, skDx, skDy).xyz * 2. - 1.; skN.xy *= uSkinK.y * skW * (.5 + .5 * skAge);
     /* (the lines of the years: their relief's slope on the sheet, a texel each way) */
     if (skAge > .001) {
       vec2 skPx = 1. / vec2(textureSize(uSkinTone, 0)); float skH = textureGrad(uSkinTone, vSkinUv, skDx, skDy).a;

@@ -112,6 +112,8 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
     if (fine > 0.) {
       h = .00011 * clNoise(p * 330.);
       if (lies > 1000.) h += .00007 * clNoise(p * 880.) - .0006 * clYears(p - vec3(0., floor(lies * .01) * .001, 0.), floor(mod(lies, 100.) * .1) / 9., g);
+      /* P-16: none down the throat to the collar: there, turned down from the light, the pores read as a dark grit */
+      if (lies > 1000.) h *= smoothstep(-.13, -.095, p.y - floor(lies * .01) * .001);
       h *= fine;
     }
   }
@@ -158,6 +160,9 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
       float n88 = clNoise(vec3(r * 88., vRest.y * 26. + g)), n170 = clNoise(vec3(r * 170., vRest.y * 32. + g));
       st = mix(.34 * clNoise(vec3(r * 27., vRest.y * 17. + g)) + .33 * n88 + .33 * n170, .3 * n88 + .7 * clNoise(vec3(r * 170., vRest.y * 90. + g + 2.)), smoothstep(.2, .8, thin));
       base = .45 * (1. - thin) * 2. * clNoise(vec3(r * 340., vRest.y * 140. + g + 5.));
+      /* P-16: near by, the scalp's hair is not seen from its underside: where its sheet curls over at a bald bay's edge or the temple, its
+         side turned to the skull showed through the strands as black holes; the skin or the strands beyond show there instead */
+      if (!gl_FrontFacing && vRest.y > 1.56) discard;
     }
     st = clamp((st - .5) * 1.7 + .5, 0., 1.);
     float w = mix(.1, .55, smoothstep(.0006, .0035, px)), t = mix(-w, 1. + w, thin);
@@ -173,10 +178,11 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
       vec3 q = vRest - vec3(0., floor(code * .01) * .001, 0.); float x = abs(q.x), shave = mod(code, 10.) / 9.;
       diffuseColor.rgb *= 1. - clNear * sharp * vec3(.2, .3, .3) * clYears(q, floor(mod(code, 100.) * .1) / 9., vCloth.z * 2.4);
       if (shave > 0. && q.y < .004) {
-        float edge = -.042 + .044 * smoothstep(.034, .07, x) - .01 * clBell(x, .03, .012), on = (1. - smoothstep(edge - .012, edge + .003, q.y)) * smoothstep(-.126, -.106, q.y) * (1. - smoothstep(.0, .03, q.z));
+        float edge = -.042 + .044 * smoothstep(.034, .07, x) - .01 * clBell(x, .03, .012), on = (1. - smoothstep(edge - .012, edge + .003, q.y)) * smoothstep(-.082, -.062, q.y) * (1. - smoothstep(.0, .03, q.z));
         on *= smoothstep(.75, 1.35, length(vec2(x / .023, (q.y + .061) / .0085)));
         float dots = mix(.5, clNoise(vRest * 1050.), sharp);
-        /* (9: he wears a beard, and what grows before the ear is a short beard, not a shaven cheek) */
+        /* (9: he wears a beard, and what grows before the ear is a short beard, not a shaven cheek; P-16: the shave stops under the jaw, not
+           down the throat to the collar, where it read as dirt) */
         diffuseColor.rgb *= 1. - clNear * shave * on * (shave > .95 ? (.62 + .5 * dots) * vec3(.48, .52, .54) : (.35 + dots) * vec3(.31, .26, .2));
       }
     }

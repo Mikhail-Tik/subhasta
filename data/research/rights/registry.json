@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 362,
-  "open": 362,
+  "pictures": 364,
+  "open": 364,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -615,6 +615,42 @@
    "w": 640,
    "h": 1136,
    "kb": 120,
+   "status": "open"
+  },
+  {
+   "key": "skin-bump",
+   "file": "chrono/src/field3d/room/skin/bump.webp",
+   "used": [
+    "chrono/src/field3d/room/skin.ts (ChronoGlobe, the skin of the detailed heads near by; tools/gen_skin.py)"
+   ],
+   "inst": "MakeHuman Community, asset pack Skins 02",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "rights": "CC0 1.0 (given at the pack's item)",
+   "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "title": "Light Skin Male Freckles: the fine relief, a normal map made from the small things of its brightness, and the marks of the years drawn by tools/gen_skin.py",
+   "author": "MargaretToigo; the marks of the years ours",
+   "use": "chronoglobe",
+   "w": 737,
+   "h": 1679,
+   "kb": 214,
+   "status": "open"
+  },
+  {
+   "key": "skin-tone",
+   "file": "chrono/src/field3d/room/skin/tone.webp",
+   "used": [
+    "chrono/src/field3d/room/skin.ts (ChronoGlobe, the skin of the detailed heads near by; tools/gen_skin.py)"
+   ],
+   "inst": "MakeHuman Community, asset pack Skins 02",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "rights": "CC0 1.0 (given at the pack's item)",
+   "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "title": "Light Skin Male Freckles: the small changes of tone only, cut out of the head's island of the painted skin",
+   "author": "MargaretToigo",
+   "use": "chronoglobe",
+   "w": 737,
+   "h": 1679,
+   "kb": 64,
    "status": "open"
   },
   {
