@@ -3,35 +3,52 @@ import { batch, box, disc, group, part, randomSequence, ring, tau } from './work
 import { daylight, ease, rod, steel, type Look } from './outdoors';
 import type { Wardrobe } from './skins';
 import type { makeSky } from './sky';
+import { shield, orbitLight } from './coating';
 import { elapsed, track } from './time';
 
 function descentBall(g:T.Group,burnt=false){
-  const coating=steel(burnt?0x453329:0x807560,.36), black=steel(0x171918),rim=steel(burnt?0x655441:0xbab7a8);
-  const geo=new T.SphereGeometry(1.15,120,68);
-  const color=[];
-  for(let j=0;j<geo.attributes.position.count;j++){
-    const x=geo.attributes.uv.getX(j),y=geo.attributes.uv.getY(j);
-    const joint=(Math.cos(x*tau*24)>.88||Math.sin(y*tau*9)>.92)?.71:1;
-    const f=joint*(.88+.12*Math.sin(x*80+y*18)+.094*Math.cos(y*200+x*50));
-    color.push(f,f,f);
-  }
-  geo.setAttribute('color',new T.Float32BufferAttribute(color,3));coating.vertexColors=true;
-  part(g,coating,geo,0,0,0);
+  const black=steel(0x13191e,.26),rim=steel(burnt?0x554b3e:0xb6bdc2,.69);
+  const gasket=steel(burnt?0x201c18:0x48525a,.46);
+  rim.roughness=.26;
+  const glass=steel(burnt?0x141719:0x15354f,.71);
+  glass.roughness=.13;
+  part(g,shield(burnt),new T.SphereGeometry(1.15,128,64),0,0,0);
+  const collar=group(g);
+  collar.rotation.x=Math.PI/2;
+  for(const y of [-.55,-.51])ring(collar,rim,0,0,-y,Math.sqrt(1.15**2-y*y),.012);
   for(let i=0;i<3;i++){
-    const p=group(g);p.rotation.set(.3+i*.19,i*tau/3,.21);
-    const r=i===0?.5:.279;
-    disc(p,rim,0,0,1.051,r,.066);
-    ring(p,black,0,0,1.052,r,.026);
-    disc(p,black,0,0,1.123,.181,.077);
-    ring(p,rim,0,0,1.16,.184,.023);
-    for(let j=0;j<24;j++)disc(p,black,Math.sin(j*tau/24)*r*.94,Math.cos(j*tau/24)*r*.94,1.091,.012,.02,8);
+    const p=group(g), [x,y,z]=[[.25,0,.21],[-.44,2.21,-.17],[.04,4.52,.1]][i];
+    p.rotation.set(x,y,z);
+    const r=i===0?.486:.288,h=Math.sqrt(1.15**2-r*r);
+    disc(p,gasket,0,0,h+.017,r,.05);
+    ring(p,black,0,0,h+.046,r,.023);
+    ring(p,rim,0,0,h+.048,r-.046,.014);
+    disc(p,black,0,0,1.125,.183,.079);
+    ring(p,rim,0,0,1.167,.183,.021);
+    disc(p,glass,0,0,1.166,.159,.01);
+    for(let j=0;j<24;j++)disc(p,rim,Math.sin(j*tau/24)*(r-.027),Math.cos(j*tau/24)*(r-.027),h+.053,.009,.02,8);
+    for(const s of [-1,1])box(p,rim,s*r,0,h+.044,.051,.13,.052,.009);
+  }
+  for(let i=0;i<10;i++){
+    const o=group(g);o.rotation.y=tau*(i+.25)/10;
+    box(o,gasket,0,-.60,.98,.113,.126,.058,.012).rotation.x=.54;
+    disc(o,rim,0,-.58,1.021,.029,.044,12);
+    if(!burnt && i%2===0){
+      rod(o,rim,[0,-.57,1.04],[.04,-.28,1.52],.012,7,.007);
+      rod(o,gasket,[.04,-.28,1.52],[.06,-.26,1.56],.018);
+    }
   }
 }
 export function fromSpace(sky:Awaited<ReturnType<typeof makeSky>>){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.05,80);
+  orbitLight(scene);
   const orb=group(scene),sphere=group(orb),motor=group(orb);
   descentBall(sphere);
-  const steelwork=steel(0x8e8c80),pipes=steel(0x3e433c),foil=steel(0xc3b899);
+  const steelwork=steel(0x8b939c,.58),pipes=steel(0x465364),foil=steel(0xb5c3cb,.66);
+  steelwork.roughness=.35;foil.roughness=.27;
+  for(const [h,r] of [[-2.84,1.211],[-2.76,1.19],[-1.83,.964],[-1.75,.927],[-.57,1.026]]){
+    ring(motor,foil,0,h,0,r,.024).rotation.x=Math.PI/2;
+  }
   rod(motor,steelwork,[0,-2.88,0],[0,-1.74,0],1.21,56,.89);
   rod(motor,pipes,[0,-3.1,0],[0,-2.88,0],.42,56,.31);
   for(let j=0;j<22;j++){
@@ -46,11 +63,10 @@ export function fromSpace(sky:Awaited<ReturnType<typeof makeSky>>){
   thrust.rotation.z=Math.PI;
   const bg=part(scene,sky.material,new T.PlaneGeometry(52,52),0,-3,-22);
   const sun=new T.DirectionalLight(0xffe6c1,3.4);
-  sun.position.set(4,3,-1);scene.add(sun,new T.HemisphereLight(0xb2dcff,0x685f57,1.07));
+  sun.position.set(3,3,1);scene.add(sun,new T.HemisphereLight(0xd8e5f9,0x629edc,.88));
   return (renderer:T.WebGLRenderer,t:number,look:Look)=>{
     const end=Math.min(184,t);
     sky.draw(elapsed(end),0,0,track(end));
-    bg.rotation.z=-.31;
     const separate=ease(t,194,199);
     motor.position.y=-separate*8;
     motor.rotation.y=separate*1.61;
@@ -59,6 +75,8 @@ export function fromSpace(sky:Awaited<ReturnType<typeof makeSky>>){
     orb.rotation.set(.31+t*.014,t*.023,.84+(Math.max(0,t-184)-Math.max(0,t-194))*Math.PI/6);
     camera.aspect=innerWidth/innerHeight;camera.fov=39/look.zoom;camera.updateProjectionMatrix();
     camera.position.set(6*Math.sin(look.yaw),1.3+look.pitch*4,9*Math.cos(look.yaw));camera.lookAt(0,-.54,0);
+    bg.quaternion.copy(camera.quaternion);bg.rotateZ(-.31);
+    bg.position.set(0,-2.5,-32).applyQuaternion(camera.quaternion).add(camera.position);
     renderer.render(scene,camera);
   };
 }
