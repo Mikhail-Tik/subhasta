@@ -8,6 +8,7 @@ It reads the records the harvesters and editors already keep, and checks each fi
   - the archive sheets of ChronoGlobe (data/research/v56/archive_cities.json, data/research/v60/scenes_1812.json, v51/archive_loc.json);
   - the portraits of ChronoGlobe's reading shelf (data/research/rights/reading_portraits.json);
   - the pictures hanging in ChronoGlobe's house of Ivan Morozov (data/research/rights/house_pictures.json);
+  - the project's own maps of Lomonosov's laboratory (data/research/rights/lomonosov_maps.json);
   - the 1812 reference pack (data/research/refs/1812/manifest.json; never shown on the website).
 For each picture: where it is used, the file, its size in pixels and kilobytes, the institution, the object's page, the rights line
 as the institution gives it, the full-resolution original, the year, and the day it was read. A picture whose rights line is not
@@ -19,7 +20,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 R = ROOT / 'data' / 'research'
 OUT = R / 'rights'
-OPEN = re.compile(r'public domain|publicdomain|\bcc0\b|no known restrictions|unaware of any copyright|no copyright|not.in.copyright|free to use and reuse|creativecommons\.org/licenses/by(-sa)?/|\bcc by(-sa)?\b', re.I)
+OPEN = re.compile(r'public domain|publicdomain|\bcc0\b|no known restrictions|unaware of any copyright|no copyright|not.in.copyright|free to use and reuse|creativecommons\.org/licenses/by(-sa)?/|made in this project|\bcc by(-sa)?\b', re.I)
 BAD = re.compile(r'\bnc\b|non-?commercial|\bnd\b|no-?deriv|(?<!not )in copyright|all rights reserved|not evaluated', re.I)
 
 def size(f):
@@ -68,7 +69,7 @@ def main():
     # 2b. the portraits of ChronoGlobe's reading shelf (files beside chrono/src/data/eras/europe/reading.ts)
     #     and the pictures that hang in a scene's house (files beside chrono/src/data/eras/timemachine/prechistenka-1919.ts)
     #     and the textures ChronoGlobe makes from open packs (files beside the code that draws them: the skin of the detailed heads)
-    for rp in (OUT / 'reading_portraits.json', OUT / 'house_pictures.json', OUT / 'textures.json'):
+    for rp in (OUT / 'reading_portraits.json', OUT / 'house_pictures.json', OUT / 'lomonosov_maps.json', OUT / 'textures.json'):
         if not rp.exists(): continue
         for q in json.load(open(rp, encoding='utf-8')).get('items', []):
             img = ROOT / q['file']

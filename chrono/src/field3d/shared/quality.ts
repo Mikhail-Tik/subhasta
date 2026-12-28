@@ -54,6 +54,9 @@ export class Pace {
   private probe: { start: number; before: number; frames: number } | null = null;
   constructor(private readonly rule = { floor: .6, step: .1, up: .05, slowRun: 4, fastRun: 120 }) {}
 
+  /** Measured anew from the full picture: a pause that was not the pixels' fault (a scene built between two frames) left the scale
+   *  low, and the climb back is slow; the next late frames take it down again if the device asks. The display's interval is kept. */
+  reset(): void { this.scale = 1; this.recent = []; this.slow = 0; this.fast = 0; this.probe = null; }
   /** One frame's interval in ms; true when the scale changed. */
   sample(ms: number): boolean {
     if (!(ms > 0) || ms > 250) return false;

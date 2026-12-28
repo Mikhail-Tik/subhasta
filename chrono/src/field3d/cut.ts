@@ -21,7 +21,7 @@
    The pace: each shot has its seconds on the screen; the battle's minutes it covers pass in them — fast over the quiet hours and
    the night (×100 and more), slow in the last run of an attack (×6 to ×10). The rate is a function of the minute, smoothed where
    two shots meet. */
-import { battleClock, legWays, paceAlong, unitsAt, type UnitAt } from '../core/battle';
+import { battleClock, holds, legWays, paceAlong, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { clamp, D2R, smoothstep } from '../core/math';
 import type { AtmosphereSpan, BattlePhase, BattleUnit, TacticalBattle } from '../types/chronoglobe';
@@ -141,7 +141,7 @@ function movesOf(b: TacticalBattle): Move[] {
       let s = -1, e = -1;
       const step = Math.max(1, T / 4000);
       for (let tau = 0; tau <= T + step; tau += step) {
-        const f = paceAlong(D, T, Math.min(tau, T), attack, horse, !!via).f;
+        const f = paceAlong(D, T, Math.min(tau, T), attack, horse, !!via, holds(a.q.state, nb.q.state)).f;
         if (s < 0 && f > 1e-4) s = a.m + Math.max(0, tau - step) / 60;
         if (f >= 1 - 1e-6) { e = a.m + Math.min(tau, T) / 60; break; }
       }
