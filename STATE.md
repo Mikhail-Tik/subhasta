@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v336 (28 Dec 2026): ChronoGlobe — D-71 step 2, the dive from the globe on slow frames** (lane «Скорость и код», Claude; code
+  `c987378b`, docs `b2295f8a`). From the third frame in a row later than 0.25 s the dive went by the clock at most 0.5 s a frame; now
+  up to 1.5 s, so on two-second frames it takes four frames, not eight (test in globe-flight.test.ts). Without a GPU, 3 fresh runs:
+  Tarutino 51–55 s → 43.5–45.4 s; Maloyaroslavets unchanged at 42–45 s. BOARD D-71 also carries the general recipe for the Codex
+  chats' own engines (enter by the clock; compile in the first frame's own target, tone map and lights; build late parts before the
+  warm; measure cold entry with marks).
 - **v335 (28 Dec 2026): ChronoGlobe — D-71 step 1, the descent into a 1:1 place goes by the clock** (lane «Скорость и код», Claude;
   code `81acd0b6`, docs `9053034d`). The arrival's legs were stepped by the frame's capped dt (0.1 s), so on a machine where a frame
   takes seconds (no GPU) a six-second descent took ~90 s after the first frame. Now each frame advances it by the real time since the
