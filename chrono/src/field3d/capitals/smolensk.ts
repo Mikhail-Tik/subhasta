@@ -18,6 +18,15 @@ const axis = (z: string) => {
   return `(.023*min(${z},0.) + ${west.toFixed(2)}*smoothstep(${start}.,${end}.,${z}))`;
 };
 
+/* The bend and the ground worn down beside the gate — допущение.
+ * Both the grass and the earth take their distance from the same track.
+ * Keep clumps on the outskirts and the street mask from the plan. */
+const apron = (at: string, x: number, z: number) => /* glsl */ `
+        vec2 q = ${at} - vec2(${x.toFixed(3)},${z.toFixed(3)});
+        float verge = abs(q.x+${axis('q.y')});
+        float yardWear = smoothstep(3.,8.,q.y)*(1.-smoothstep(32.,43.,q.y))
+                       * (1.-smoothstep(7.,15.,verge));`;
+
 /** The plan notes the church over the gate. Its openings and trim, and
  * the wear on the approach below, are editorial reconstructions (U). */
 export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
@@ -88,19 +97,41 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
     original.set(mat, { fragment: mat.fragmentShader, vertex: mat.vertexShader, lane: lane?.clone() });
     if (lane) {
       lane.set(gate.x, gate.z - 103, gate.z + gateLane.finish, 3.6);
-      mat.vertexShader = grassVertexShader(axis(`(xz.y - (${gate.z.toFixed(3)}))`));
+      const beyond = 'vec2 buv = (xz - uBrookRect.xy) / uBrookRect.zw;';
+      mat.vertexShader = grassVertexShader(axis(`(xz.y - (${gate.z.toFixed(3)}))`))
+        .replace(beyond, `${apron('xz',gate.x,gate.z)}
+          h *= 1.-.985*yardWear;
+          ${beyond}`);
       mat.needsUpdate = true;
       return;
     }
     mat.fragmentShader = mat.fragmentShader.replace('vec3 m = texture(uCity, cuv).rgb;', /* glsl */ `
         vec3 m = texture(uCity, cuv).rgb;
-        vec2 q = p - vec2(${gate.x.toFixed(3)},${gate.z.toFixed(3)});
+        ${apron('p',gate.x,gate.z)}
         float track = abs(q.x+${axis('q.y')}+.36*(patchTone-.5)+.11*grit);
         float path = (1.-smoothstep(2.5,3.85,track+grit*1.34))
                     * smoothstep(-103.,-83.,q.y)*(1.-smoothstep(${gateLane.join}.,${gateLane.finish}.,q.y));
         float rut = (1.-smoothstep(.045,.18,abs(track-.73)))*path*closeUp;
         float wear = smoothstep(1.48,2.89,track+.92*grit);
         m.rb = mix(m.rb,vec2(.88+.31*grit-.36*wear-.23*rut,0.),path);`)
+      .replace('vec3 grass = openLand(p, span);', /* glsl */ `
+        vec3 grass = openLand(p, span);
+        if (yardWear > 0.) {
+          float bareSoil = smoothstep(.0,.84,yardWear+.65*grit);
+          float line = q.y + .21*q.x + .87*(grain.x-.5);
+          float stepPath = 1.-smoothstep(.4,1.58,abs(line-17.+.23*grain.y));
+          // Work in metres from the gate, before multiplying by grain
+          // frequency. The hash loses low bits at world coordinates.
+          vec2 dirt = mat2(.8,.6,-.6,.8)*q;
+          float scuff = n2(dirt*3.31+grain.x);
+          float damp = smoothstep(.24,.93,.57*grain.x+.43*scuff-.08);
+          vec3 soil = mix(vec3(.48,.392,.281), vec3(.32,.25,.195),damp);
+          float dust = (n2(dirt*28.+scuff)-.5)*(1.-smoothstep(.018,.06,span));
+          soil *= .92+.18*(n2(q*8.+scuff)-.5)+.46*grit+.47*dust+.15*stepPath;
+          float stone = smoothstep(.68,.8,scuff+.39*dust);
+          soil = mix(soil,vec3(.55,.49,.423),stone*detail*.53);
+          grass = mix(grass,soil,bareSoil);
+        }`)
       .replace('vec3 earth =', 'cob *= 1.-.24*rut; vec3 earth = (1.-.24*rut)*');
     mat.needsUpdate = true;
   });
