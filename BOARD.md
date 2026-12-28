@@ -5037,6 +5037,14 @@
 `chrono/src/core/pictures.ts`. Подробности находок — `audit/2026-12-22/code.md`.
 Не трогать парольный доступ (`.github/workflows/`, `tools/lock_site.js`) и видимость репозитория без слова автора.
 
+### D-74 P1 Первый кадр поля под дымкой: Бородино пешком 1.7 с, Москва 2.2 с без видеокарты
+- status: claimed — Claude, поток «Скорость и код», 28 дек
+- branch: `claude/D-74-showing`
+- files: `chrono/src/field3d/post.ts` (`dry`), `chrono/src/field3d/view.ts`, `chrono/src/ui/finds.ts`, `chrono/tools/smooth.mjs`
+- evidence: `npm run showing` 28 дек 16:53 UTC после D-72 (`/mnt/project-files/showing-1812-2026-12-28-after-D72.md`): земля Бородина — кадр
+  входа 1828 мс; Москва — кадр 2.3 с «на ходу» оказался входом: после Бородина стояла полоса Европы глобуса, и путь «in» кончался до
+  готовности земли.
+
 ### D-72 P1 Москва 1812 на ходу: кадр 2.6 с, когда достраиваются деревья вокруг пешехода
 - status: done · `7fabc4bd`, docs `9011a41b` (28 дек, по слову автора «Да, вливаем PR 46»), вместе с Z-6 (PR 46, коммиты
   `codex/polish-1812-b` перенесены на main rebase-ом: новые хэши, последний — `b19b0ccf`; PR 46 на GitHub сам не закроется).
