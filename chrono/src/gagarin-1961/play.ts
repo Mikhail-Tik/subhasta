@@ -90,7 +90,9 @@ export async function flight(host:HTMLElement,view:string|null){
   // draw budgets. Do not put a shader compilation in the middle of a cue.
   const preparedAt=performance.now();
   canvas.style.visibility='hidden';
-  const views=clip?[120,126]:[61,135,167,120,187,211,226,235,38,98];
+  // The rigid cabin has one depth/occlusion cache. Leave the hatch in it
+  // while we are on the pad, so the first frame at 60 s can reuse it.
+  const views=clip?[120,126]:[135,167,120,187,211,226,235,38,98,61];
   for(const [i,at] of views.entries()) {
     begin.textContent='Подготовка · '+(i+1)+' / '+views.length;
     renderer.info.reset();
@@ -107,7 +109,18 @@ export async function flight(host:HTMLElement,view:string|null){
   canvas.style.visibility='visible';
   let pen=new T.Vector3(), message='',lastCaption='',slow=0;
   let lastAction=performance.now(),quietPose=false;
-  const reveal=()=>{quietPose=false;lastAction=performance.now();stage.classList.remove('quiet');};
+  const label=(el:HTMLElement,str:string)=>{if(el.textContent!==str)el.textContent=str;};
+  const updateClock=()=>{
+    range.value=String(t);
+    label(clock,stamp(t-start)+' / '+stamp(end-start));
+  };
+  const reveal=()=>{
+    quietPose=false;lastAction=performance.now();
+    if(stage.classList.contains('quiet')){
+      updateClock();
+      stage.classList.remove('quiet');
+    }
+  };
   for(const event of ['pointermove','pointerdown','wheel','keydown','focusin'])
     addEventListener(event,reveal,{passive:true});
   function controls(now:number){
@@ -195,8 +208,7 @@ export async function flight(host:HTMLElement,view:string|null){
     if(clip)message='';
     if(message!==lastCaption){caption.innerHTML=message;lastCaption=message;}
     caption.hidden=!message||!article.hidden;
-    range.value=String(t);clock.textContent=stamp(t-start)+' / '+stamp(end-start);
-    const label=(el:HTMLElement,str:string)=>{if(el.textContent!==str)el.textContent=str;};
+    if(!stage.classList.contains('quiet'))updateClock();
     label(notes,where(t)+' · Источники');
     label(side,(look.side||outside())?'Из глаз':'Со стороны');
     side.hidden=clip||(seat()&&t<117&&(t<94||t>=105));

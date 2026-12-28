@@ -75,7 +75,7 @@ export function fromSpace(sky:Awaited<ReturnType<typeof makeSky>>){
     thrust.visible=t>180.22&&t<184;
     thrust.material.opacity=.62+.26*Math.sin(78*t);
     orb.rotation.set(.31+t*.014,t*.023,.84+(Math.max(0,t-184)-Math.max(0,t-194))*Math.PI/6);
-    camera.aspect=innerWidth/innerHeight;camera.fov=39/look.zoom;camera.updateProjectionMatrix();
+    camera.aspect=renderer.domElement.width/renderer.domElement.height;camera.fov=39/look.zoom;camera.updateProjectionMatrix();
     camera.position.set(6*Math.sin(look.yaw),1.3+look.pitch*4,9*Math.cos(look.yaw));camera.lookAt(0,-.54,0);
     bg.quaternion.copy(camera.quaternion);bg.rotateZ(-.31);
     bg.position.set(0,-2.5,-32).applyQuaternion(camera.quaternion).add(camera.position);
@@ -225,7 +225,7 @@ export function landing(assets:Wardrobe) {
     if(!ground&&!look.side&&t>=213)eye.z+=ease(t,213,214)*2.1;
     sky.position.copy(eye);
     camera.rotateY(-look.yaw);camera.rotateX(look.pitch);
-    camera.fov=(ground?47-6*ease(t,227,239):t<210?72-7*ease(t,208,210):65)/look.zoom;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+    camera.fov=(ground?47-6*ease(t,227,239):t<210?72-7*ease(t,208,210):65)/look.zoom;camera.aspect=renderer.domElement.width/renderer.domElement.height;camera.updateProjectionMatrix();
     const sun=scene.children.find((o):o is T.DirectionalLight=>o instanceof T.DirectionalLight)!;
     sun.target.position.set(2,0,ground?12:0);
     sun.position.copy(sun.target.position).add(new T.Vector3(41.2,49.8,22.7));

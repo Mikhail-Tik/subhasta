@@ -334,7 +334,7 @@ export function pad(assets:Wardrobe){
     camera.rotateY(-look.yaw*(distant?.072:1));camera.rotateX(look.pitch*(distant?.072:1));
     sky.position.copy(eye);
     sky.scale.setScalar(distant?1.7:1);
-    camera.aspect=innerWidth/innerHeight;
+    camera.aspect=renderer.domElement.width/renderer.domElement.height;
     camera.fov=(distant?6.9:look.side?62:60-focus*21-30*second)/look.zoom;
     camera.updateProjectionMatrix();
     exhaust(t,camera,rise);

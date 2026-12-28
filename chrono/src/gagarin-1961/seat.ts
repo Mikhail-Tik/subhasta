@@ -200,8 +200,8 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky){
     const auto=t<80||t>=204?4:t<102?1:t<132?2:t<160?0:t<201?3:2;
     const focus=sight<0?auto:sight;
     const axis=axes[focus];
-    if(width!==innerWidth||height!==innerHeight){
-      width=innerWidth;height=innerHeight;
+    if(width!==renderer.domElement.width||height!==renderer.domElement.height){
+      width=renderer.domElement.width;height=renderer.domElement.height;
       glass.resize(width,height);
     }
     const hash=[focus,width,height,look.yaw,look.pitch,look.zoom].join('/');
