@@ -27,6 +27,42 @@ const apron = (at: string, x: number, z: number) => /* glsl */ `
         float yardWear = smoothstep(3.,8.,q.y)*(1.-smoothstep(32.,43.,q.y))
                        * (1.-smoothstep(7.,15.,verge));`;
 
+/* Допущение. Сбитый ящик, доски, солома и бой кирпича на обочинах.
+ * Off the cart track, each loose item sits on its own patch of ground. */
+export function roadside(k: Workshop, gate: { x: number; z: number }): void {
+  const ground = k.ground;
+  const plank = (x: number,z: number,angle: number,len: number,w: number,colour: number) => {
+    const dx = len*.5*Math.cos(angle), dz = len*.5*Math.sin(angle);
+    const a = ground.heightAt(x-dx,z-dz), b = ground.heightAt(x+dx,z+dz);
+    k.at(x,z,angle,(a+b)*.5);
+    k.box(colour,0,.015,0,len,.039,w,Math.atan2(b-a,len),'timber');
+  };
+  const x = gate.x + 2.48, z = gate.z + 18.4;
+  k.at(x,z,.46);
+  for (let i=-1; i<=1; i++) k.box(0x805433,0,.025,i*.146,.76,.062,.14,0,'timber');
+  for (const s of [-1,1]) {
+    for (const d of [-1,1]) k.box(0x5b3823,.31*s,.164,.173*d,.067,.35,.056,0,'timber');
+    for (let j=0; j<3; j++) {
+      k.box(0x9e7044,.36*s,.094+.094*j,0,.035,.081,.439,0,'timber');
+      if (j < 2 || s > 0) k.box(j===1 ? 0x83502e : 0xa97a4d,0,.094+.094*j,.214*s,.758,.081,.034,0,'timber');
+    }
+  }
+  plank(x-.55,z-.61,-.37,.81,.114,0xba905b);
+  plank(x+.68,z-.22,1.34,.95,.12,0x755038);
+  plank(gate.x-4.86,gate.z+28.7,.89,1.29,.153,0x946b43);
+  plank(gate.x-4.31,gate.z+29.2,1.69,.69,.12,0x735133);
+  for (const [u,v,r] of [[2.2,17.4,1.7],[-4.58,29.8,.73],[6.95,16.1,1.13],[-6.86,10.5,.88]] as const) {
+    for (let i=0; i<21; i++) {
+      const a = i*2.4+v, b = r*Math.sqrt((i+.5)/21);
+      const px = gate.x+u+b*Math.cos(a), pz = gate.z+v+b*Math.sin(a);
+      k.at(px,pz,3.1*Math.sin(a*8.3));
+      const s = .63+.31*Math.sin(i*71.6+v);
+      if (i%3 === 0) k.box(i%2 ? brick : 0x937156,0,.024*s,0,.211*s,.082*s,.13*s,.13,'ashlar');
+      else k.box(i%4 ? 0xb09961 : wood,0,.005,0,.276*s,.014,.027*s,.032,'timber');
+    }
+  }
+}
+
 /** The plan notes the church over the gate. Its openings and trim, and
  * the wear on the approach below, are editorial reconstructions (U). */
 export function smolensk(scene: Scene, k: Workshop, m: Masonry) {

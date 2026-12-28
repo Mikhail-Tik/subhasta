@@ -8,7 +8,7 @@ import type { City } from '../city';
 import { Workshop } from './workshop';
 import { petersburg, moscow, moscowShops, approach } from './streets';
 import { winterSquare } from './winter';
-import { smolensk } from './smolensk';
+import { dnieperGate, roadside, smolensk } from './smolensk';
 
 /** The plan indexes each spire separately. The high-detail models already
  * include it, and the two side wings aren't copies of the main tower. */
@@ -48,6 +48,8 @@ export function buildCapitals(scene: THREE.Scene, g: Ground, id: string, m?: Mas
   const shopsBurn = shopsAt.length ? Math.min(...shopsAt.map((s) => blazes.filter((q) => Math.hypot(q.x - s.x, q.z - s.z) < q.r).reduce((a, q) => Math.min(a, q.from), Infinity))) : Infinity;
   const unpave = id === 'petersburg' ? approach(scene) :
     id === 'smolensk' && m ? smolensk(scene, kit, m) : null;
+  const gate = id === 'smolensk' && m ? dnieperGate(m) : undefined;
+  if (gate) roadside(kit,gate);
   const frost = winter ? winterSquare(g, scene, light) : null;
   const fabric = kit.addTo(scene, winter, light), shops = shopKit.addTo(scene, winter, light);
   return {
