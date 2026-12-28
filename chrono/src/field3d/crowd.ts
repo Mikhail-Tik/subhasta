@@ -29,7 +29,7 @@ import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
-import { ROAD, WORN_GLSL, wornMain } from './shared/worn';
+import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
 import { extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
@@ -185,7 +185,7 @@ vec4 coatOf(float seed);
 float hash11(float p) { p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
 /* L-90: how long the unit has been in the fire, 0…1 (it shares a number with the free step); what the road and the fight have left on a man (shared/worn.ts) */
 float foughtOf(int row) { float w = U(4, row).w; return (w > 0.5 ? w - 1.0 : w) * 2.5; }
-${WORN_GLSL}vec4 coatOf(float seed) {
+${HAIR_GLSL}${WORN_GLSL}vec4 coatOf(float seed) {
   float h = hash11(seed * 43.1), t = 0.88 + 0.24 * hash11(seed * 17.9);
   if (h < 0.4) return vec4(vec3(0.3, 0.185, 0.12) * t, 0.92);
   if (h < 0.62) return vec4(vec3(0.19, 0.13, 0.095) * t, 0.9);
@@ -213,7 +213,7 @@ vec4 manOf(float seed, float part, vec2 tint) {
   if (tint.y > ${(OWN_SASH - 0.5).toFixed(1)} && tint.y < ${(OWN_SASH + 0.5).toFixed(1)}) { float h = hash11(seed * 43.7); return vec4((h < 0.3 ? vec3(0.36, 0.13, 0.1) : h < 0.46 ? vec3(0.17, 0.2, 0.27) : h < 0.68 ? vec3(0.31, 0.24, 0.17) : h < 0.78 ? vec3(0.2, 0.25, 0.18) : vec3(0.52, 0.47, 0.39)) * (0.85 + 0.3 * hash11(seed * 11.9)), 1.0); }
   if (part < ${P.hide - 0.5} || part > ${P.hide + 0.5}) return vec4(0.0);
   float h = hash11(seed * 73.7), t = 0.85 + 0.3 * hash11(seed * 11.9);
-  return vec4((h < 0.3 ? vec3(0.13, 0.095, 0.075) : h < 0.62 ? vec3(0.23, 0.155, 0.105) : h < 0.82 ? vec3(0.36, 0.25, 0.16) : h < 0.94 ? vec3(0.52, 0.4, 0.26) : vec3(0.47, 0.45, 0.43)) * t, 1.0);
+  return vec4(hairOf(h) * t, 1.0);
 }
 /* the beard's sheet, sunk under the skin of a man who has none */
 vec3 shaven(vec3 p, vec3 n, float mark, float seed) { return abs(mark - ${BEARD.toFixed(1)}) < 0.5 && hash11(seed * 19.7) > ${BEARDED.toFixed(2)} ? p - n * 0.05 : p; }
@@ -834,6 +834,8 @@ void main() {
   vFlash = flash;
   vTone = 0.9 + 0.2 * hash11(seed * 31.7);
   vWorn = marks; if (gLed > 0.5 && gLed < 1.5 && marks.w < 0.5) vWorn.w = 3.0;
+  if (bare && uBare.z < 1.5 && marks.w < 9.5) vWorn.w += 10.0;
+  if (vWorn.w > 9.5 && b == ${B.head}) vWorn.z = hash11(seed * 73.7);   // on a bare head: which hair is his
   fadeOf(aSlot, at);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
@@ -941,7 +943,7 @@ void main() {
   vNap = b == ${B.torso} || b == ${B.head} || b >= ${B.upperArmL} && b <= ${B.foreArmR} ? vec4(position - vec3(0.0, 0.76, 0.05), float(b)) : vec4(position, float(b));
   vFlash = 0.0;
   vTone = 0.85 + 0.3 * hash11(seed * 31.7);
-  vWorn = marks;
+  vWorn = marks; if (marks.w > 9.5 && b == ${B.head}) vWorn.z = hash11(seed * 73.7);
   fadeOf(aSlot, at);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
@@ -1094,7 +1096,7 @@ const FIGURE_FS = /* glsl */ `
 uniform sampler2D uPalette;
 uniform vec4 uRoad;
 varying vec4 vWorn;
-uniform vec3 uSun;
+${HAIR_GLSL}uniform vec3 uSun;
 uniform vec3 uSunColour;
 uniform vec3 uSky;
 uniform vec3 uGround;
@@ -1314,7 +1316,7 @@ void main() {
   /* the dust of the road on him, as near the eye (shared/worn.ts): most below the knee, a little on the whole man */
   if (vFlash <= 0.0) {
     if (vKind < 0.5 && p.y < 0.47) col *= mix(1.0, 0.9, fract(vTone * 53.1));
-    col = mix(col, uRoad.rgb, uRoad.a * (0.3 + 0.7 * fract(vTone * 91.7)) * (0.14 + (vKind < 0.5 ? 0.6 * (1.0 - smoothstep(0.05, 0.36, p.y)) : 0.25 * (1.0 - smoothstep(0.05, 0.4, p.y)))));
+    col = mix(col, uRoad.rgb, uRoad.a * (0.3 + 0.7 * fract(vTone * 91.7)) * (0.08 + (vKind < 0.5 ? 0.6 * (1.0 - smoothstep(0.05, 0.36, p.y)) : 0.25 * (1.0 - smoothstep(0.05, 0.4, p.y)))));
   }
   float lit = 1.0;
   if (uShadeOn > 0.5) { vec2 size = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / size).r; }
