@@ -45,9 +45,12 @@ describe('the descent «от большого к малому»', () => {
     expect(ladderRungs(spec).at(-1)!.fly).toBeUndefined();
     const all = ladderRungs(spec).map((r) => ladderWords(spec, r.id, lomonosov1752));
     expect(all[0]!.big).toBe('1752');
-    /* every small line but the date and the person carries its source */
-    for (const w of all.slice(1)) for (const l of w.small) if (!/^Михаил Васильевич/.test(l.text)) expect(l.source).toBeTruthy();
+    /* every small line but the date and the person carries its source (a rung with no line of its own says the date) */
+    const dateOnly = (x: string): boolean => x.toLowerCase().startsWith(lomonosov1752.dateLine.toLowerCase());
+    for (const w of all.slice(1)) for (const l of w.small) if (!/^Михаил Васильевич/.test(l.text) && !dateOnly(l.text)) expect(l.source).toBeTruthy();
     expect(all[2]!.small[0]!.text).toMatch(/^Петербург, Академия наук, 6 сентября 1751/);
+    /* nothing after the scene's day: the factory of March 1753 is not on the way down into February 1752 */
+    expect(all.flatMap((w) => w.small.map((l) => l.text)).some((x) => /1753/.test(x.split(':')[0]!))).toBe(false);
     expect(dayWords('1752-08')).toBe('август 1752');
     expect(main).toMatch(/'#spusk-' \+ route\.id/);
   });

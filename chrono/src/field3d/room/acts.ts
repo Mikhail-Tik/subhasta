@@ -179,7 +179,7 @@ export function busy(list: readonly Figure[], people: readonly Person[], eye: (f
     if (f.part) {
       const b = beatAt(f, t);
       if (!b) return null;
-      const d = f.does![b.does]!, by = Math.min(lead(d.act), (b.since + b.left) / 2), k = smooth(b.since / by) * smooth(b.left / by), way = WAYS[d.act];
+      const d = f.does![b.does]!, by = Math.min(lead(d.act), (b.since + b.left) / 2), k = (b.held?.before ? 1 : smooth(b.since / by)) * (b.held?.after ? 1 : smooth(b.left / by)), way = WAYS[d.act];
       return { doing: d, n: b.does, k, laid: [...(way ? way(b.since, q.p, { seated: q.seated, prop: d.holds, near: q.near[b.does]! }) : []), ...(d.holds === 'bouquet' ? flowers(b.since, d.act) : [])], look: towards(i, d, t) };
     }
     let u = (((t + q.off) % q.round) + q.round) % q.round, n = 0;

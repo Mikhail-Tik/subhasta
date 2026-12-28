@@ -788,11 +788,16 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     spuskTrod.add(g);
     const s = (x0: number, z0: number, x1: number, z1: number, width: number) => ({ pts: [{ x: at.x + x0, z: at.z + z0 }, { x: at.x + x1, z: at.z + z1 }], width });
     g.tread(
-      [s(10, 0.4, -22, 1.2, 26), s(5, 0.2, 24, 1.5, 4.5), s(3.6, 2.6, 0, 1.3, 2.6), s(0.4, -0.8, 5.5, -0.85, 0.4), s(0.4, 0.8, 5.5, 0.85, 0.4), s(-16, -7, 6, -12, 3.2)],
+      [s(10, 0.4, -22, 1.2, 26), s(5, 0.2, 24, 1.5, 4.5), s(3.6, 2.6, 0, 1.3, 2.6), s(-16, -7, 6, -12, 3.2)],
       [s(-18, 6, -16.6, 6.3, 1.9), s(-31, -12, -29.5, -11.4, 2.1), s(-9, -14, -7.8, -13.8, 1.7), s(12, 17, 13.4, 17.5, 1.8), s(-46, 3, -44.4, 3.4, 2.2),
        s(-62, 9, -41, 9.6, 0.6), s(-38, -21, -24, -20.2, 0.55),
-       /* before the man's eyes, where the enemy's shot came in: a pit and the furrow of a ball that grazed and went on */
-       s(-10.8, -9.4, -9.2, -8.7, 2.0), s(-31, -13, -13.5, -10.6, 0.6), s(-16, -15.5, -14.7, -14.8, 1.7)],
+       /* before the man's eyes, where the enemy's shot came in: a pit with its rim and its thrown clods, and the furrow of a ball that grazed
+          and went on (battery-floor.ts draws the bowl, the rim and the clods inside the strip, so the strip is wider than the pit) */
+       s(-11.6, -9.9, -8.4, -8.4, 3.5), s(-31, -13, -13.5, -10.6, 1.2), s(-16, -15.5, -14.7, -14.8, 1.7),
+       /* and one that fell short, seven metres before the man and five from the muzzle */
+       s(-7.4, -1.1, -3.6, -0.1, 4.0)],
+      /* the two ruts the wheels cut running back in the recoil, and the pair a limber cut coming up to the battery across the man's sight */
+      [s(0.4, -0.8, 5.5, -0.85, 0.32), s(0.4, 0.8, 5.5, 0.85, 0.32), s(-4, -9, -11, 4, 0.55), s(-2.68, -8.3, -9.68, 4.7, 0.55)],
     );
   };
   const spuskGo = (stop: Stop): void => {
@@ -926,10 +931,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       spuskDim = document.createElement('style');
       spuskDim.textContent = [...far.map(({ i }) => `.cg-spot[data-chapter="${i}"]`), ...[...ix.fields.values()].filter((b) => year(b.date.start) !== y).map((b) => `.cg-spot[data-battle="${b.id}"]`),
         `.cg-pin[data-year]:not([data-year="${y}"])`, '.cg-fig-scene'].map((q) => `${q}:is(.cg-spot-on,.cg-pin-on,.cg-fig-on)`)
-        .map((q) => `:root.cg-spusk-on ${q}`).join(',') + '{opacity:.16!important;transition:opacity .6s}'
-        /* the sovereigns' medallions are those of the globe's own day, not of the scene's year (Catherine II over 1752 would read as
-           a mistake): further back still, not gone */
-        + ':root.cg-spusk-on .cg-fig:not(.cg-fig-scene){opacity:.05!important}';
+        .map((q) => `:root.cg-spusk-on ${q}`).join(',') + '{opacity:0!important;pointer-events:none!important;transition:opacity .6s}'
+        /* the sovereigns' medallions are those of the globe's own day, not of the scene's year (Catherine II over 1752 would read as a mistake);
+           on a scene's ladder, and on it only, what is of another age is off the globe: the globe itself keeps all of it */
+        + ':root.cg-spusk-on .cg-fig{opacity:0!important;pointer-events:none!important}';
       document.head.append(spuskDim);
       wantPlay = false; clock.pause();
       void ROOM_SCENES[spec.route]?.().then((s) => { if (ladder?.spec === spec) { ladder.scene = s; if (descent) ladderSay(descent.stop); } });
