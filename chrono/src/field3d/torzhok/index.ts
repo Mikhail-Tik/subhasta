@@ -1,7 +1,8 @@
+import { barrel } from './brass';
 import { ballast } from './yard';
 import { portraits } from './portraits';
 import { skinReady } from '../room/skin';
-import { chamber } from './chamber';
+import { chamber, loadPrints } from './chamber';
 import { threshold } from './review';
 import { contact, neighbours, yardDog } from './neighbours';
 import { steam } from './steam';
@@ -24,7 +25,7 @@ import { Ride } from '../courier/ride';
 import { welcome } from './welcome';
 
 async function loadAtDusk() {
-  const [outfit] = await Promise.all([load(), skinReady()]);
+  const [outfit] = await Promise.all([load(), skinReady(), loadPrints()]);
   return outfit;
 }
 export { loadAtDusk as load };
@@ -107,6 +108,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   const move=trip&&town?riding(pair,horse,rider,straps,ride,town):null;
   if(town)for(const lamp of town.lamps)root.add(lamp);
   if(trip&&town){
+    barrel(scene);
     ballast(outside,scene,assets);
     root.add(town.master.body.man,town.front);
     const hostess=outside.getObjectByName('keeper-wife');

@@ -36,12 +36,16 @@ export class Batch {
   oval(p: Point, size: Point, c: number, rot?: Point) {
     this.add(new T.SphereGeometry(1, 12, 9).scale(...size), c, p, rot);
   }
+  geometry() {
+    const g = mergeGeometries(this.parts);
+    this.parts = [];
+    return g;
+  }
   finish(parent: T.Object3D, material: T.Material = new T.MeshStandardMaterial({vertexColors:true, roughness:.85}), shadow = true) {
-    const o = new T.Mesh(mergeGeometries(this.parts), material);
+    const o = new T.Mesh(this.geometry(), material);
     parent.add(o);
     o.castShadow = shadow;
     o.receiveShadow = true;
-    this.parts = [];
     return o;
   }
 }

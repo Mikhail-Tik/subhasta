@@ -182,7 +182,7 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
   detail.finish(room,undefined,false);
   gold.finish(room,new T.MeshStandardMaterial({vertexColors:true,metalness:.56,roughness:.46}),false);
   const vapour=steam(room,air,false);
-  vapour.position.set(-1.05,1.56,-10.95);
+  vapour.position.set(-1.05,1.438,-10.95);
   const point=new T.Vector3(),emberColor=new T.Color(0xff7126);
   return (t:number,c:number,eye:T.Vector3,lamps:T.PointLight[])=>{
     const k=ease(48.67,54.81,t);
@@ -202,7 +202,7 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
     lamps[1].intensity=2+.13*k;
     candle.position.set(.08-1.15*ease(27,42,t),1.76,-6.5).lerp(point.set(-1.357,1.496,-7.77),k);
     candle.intensity=(12-8.63*ease(26,43,t)-2.04*k)*honey;
-    lamps[3].position.set(-3.12,2.38,.47).lerp(point.set(-1.48,1.114,-10.5),k);
+    lamps[3].position.set(-3.12,2.38,.47).lerp(point.set(-.76,1.49,-10.55),k);
     lamps[3].intensity=6-4.62*k;
     lamps[3].color.set(0xffb161).lerp(emberColor,k);
     lamps[4].position.set(-.51,1.86,-2.33).lerp(point.set(-2.61,2.023,-6.06),k);
@@ -210,17 +210,36 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
   };
 }
 
-// Ink and fine hatching for the four little prints described by the
-// traveller. Original silhouettes, on top of the catalogue object's frames.
+// Beham, 1969.278.1–4, Cleveland Museum of Art, CC0. Keep the little
+// silhouettes for offline use if the four local plates cannot be decoded.
+let plates: HTMLImageElement[]=[];
+export async function loadPrints() {
+  const urls=import.meta.glob<string>('./beham*.jpg',{query:'?url',import:'default',eager:true});
+  const images=await Promise.all(Object.keys(urls).sort().map(async id=>{
+    const img=new Image();
+    img.src=urls[id];
+    try {await img.decode();return img;} catch {return null;}
+  }));
+  if(images.length===4&&images.every(img=>img!==null))plates=images;
+}
 function engravings(parent:T.Group){
   const sheet=document.createElement('canvas');
-  sheet.width=1024;sheet.height=202;
+  sheet.width=2048;sheet.height=404;
   const g=sheet.getContext('2d')!,rand=dice(334);
+  g.scale(2,2);
   for(let j=0;j<4;j++) {
     g.save();g.translate(j*256,0);
     g.fillStyle='#c0a169';g.fillRect(0,0,256,202);
     g.fillStyle='#e1c892';g.fillRect(9,9,238,184);
     g.strokeStyle='#724a2c';g.strokeRect(14,14,228,174);
+    if(plates[j]){
+      const plate=plates[j], h=222*plate.naturalHeight/plate.naturalWidth;
+      g.drawImage(plate,17,(202-h)/2,222,h);
+      g.globalCompositeOperation='multiply';
+      g.fillStyle='#f1d8ad';g.fillRect(17,(202-h)/2,222,h);
+      g.restore();
+      continue;
+    }
     g.beginPath();g.rect(20,23,216,125);g.clip();
     g.lineWidth=.72;
     g.fillStyle='#957249';
@@ -260,7 +279,7 @@ function engravings(parent:T.Group){
     const u=g.attributes.uv;
     for(let k=0;k<u.count;k++)u.setX(k,(i+u.getX(k))*.25);
     const o=new T.Mesh(g,mat);
-    o.position.set(-3.535,1.733,-7.5+(i-1.5)*.42);
+    o.position.set(-3.535,1.733,-7.5-(i-1.5)*.42);
     o.rotation.y=Math.PI/2;
     parent.add(o);
   }
