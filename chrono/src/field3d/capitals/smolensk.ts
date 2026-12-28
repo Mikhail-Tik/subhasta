@@ -1,5 +1,6 @@
 import type { Scene, ShaderMaterial, Vector4 } from 'three';
 import type { Masonry } from '../plan1812';
+import { grassVertexShader } from '../trees';
 import type { Workshop } from './workshop';
 
 const lime = 0xd4bd97, brick = 0x995543, wood = 0x473329;
@@ -78,16 +79,19 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
 
   // Reuse the city shader's stone relief and wet joints, with packed
   // earth showing through at the edges and in the two wheel tracks.
-  const original = new Map<ShaderMaterial, [string, string]>();
+  const original = new Map<ShaderMaterial, { fragment: string; vertex: string; lane?: Vector4 }>();
   scene.traverse(o => {
     if (!('material' in o)) return;
     const mat = o.material as ShaderMaterial;
     if (!mat?.uniforms?.uCityOn || original.has(mat)) return;
-    original.set(mat, [mat.fragmentShader, mat.vertexShader]);
-    (mat.uniforms.uLane?.value as Vector4 | undefined)?.set(gate.x, gate.z - 103, gate.z + gateLane.finish, 3.6);
-    // Same centreline for the blades and the road surface.
-    mat.vertexShader = mat.vertexShader.replace('abs(xz.x - uLane.x)',
-      `abs(xz.x - uLane.x + ${axis('(xz.y - (' + gate.z.toFixed(3) + '))')})`);
+    const lane = mat.uniforms.uLane?.value as Vector4 | undefined;
+    original.set(mat, { fragment: mat.fragmentShader, vertex: mat.vertexShader, lane: lane?.clone() });
+    if (lane) {
+      lane.set(gate.x, gate.z - 103, gate.z + gateLane.finish, 3.6);
+      mat.vertexShader = grassVertexShader(axis(`(xz.y - (${gate.z.toFixed(3)}))`));
+      mat.needsUpdate = true;
+      return;
+    }
     mat.fragmentShader = mat.fragmentShader.replace('vec3 m = texture(uCity, cuv).rgb;', /* glsl */ `
         vec3 m = texture(uCity, cuv).rgb;
         vec2 q = p - vec2(${gate.x.toFixed(3)},${gate.z.toFixed(3)});
@@ -100,7 +104,8 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
       .replace('vec3 earth =', 'cob *= 1.-.24*rut; vec3 earth = (1.-.24*rut)*');
     mat.needsUpdate = true;
   });
-  return () => original.forEach(([fragment, vertex], mat) => {
+  return () => original.forEach(({ fragment, vertex, lane }, mat) => {
+    if (lane) (mat.uniforms.uLane!.value as Vector4).copy(lane);
     mat.fragmentShader = fragment; mat.vertexShader = vertex; mat.needsUpdate = true;
   });
 }
