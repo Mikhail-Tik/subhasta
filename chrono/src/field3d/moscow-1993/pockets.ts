@@ -78,7 +78,7 @@ function paper(which:number){
   });
 }
 export const coat=0x483f3b, flesh=0xcf9371;
-function item(i:number){
+function item(i:number,renderer:T.WebGLRenderer){
   const root=new T.Group(),b=new Batch();
   const radio=i===1,money=i===4;
   const w=radio?.235:money?.228:.28, h=radio?.137:money?.112:.302;
@@ -107,6 +107,7 @@ function item(i:number){
     }
     sheet.computeVertexNormals();
     const map=paper(i);map.anisotropy=4;
+    renderer.initTexture(map);
     root.add(new T.Mesh(sheet,new T.MeshBasicMaterial({map,side:T.DoubleSide})));
     if(money){
       b.box([0,-.091,-.025],[.249,.109,.02],0x4d3020);
@@ -135,8 +136,8 @@ function item(i:number){
   return root;
 }
 
-export function pockets(camera:T.PerspectiveCamera) {
-  const hands=[1,2,3,4].map(item);
+export function pockets(camera:T.PerspectiveCamera,renderer:T.WebGLRenderer) {
+  const hands=[1,2,3,4].map(i=>item(i,renderer));
   camera.add(...hands);
   return (w?:Walk)=>{
     for(const [i,g] of hands.entries()){

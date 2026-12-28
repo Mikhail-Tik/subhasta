@@ -25,7 +25,7 @@ house(scene); bank(scene); approach(bridge(scene));
 const billow=smoke(scene);
 const move=witnesses(scene);
 const tanks=armour(scene), shot=discharge(scene,tanks.muzzle);
-const person=body(scene,camera), hold=pockets(camera);
+const person=body(scene,camera), hold=pockets(camera,renderer);
 let visitor:Walk|undefined,sound:StreetSound|undefined;
 const motion=controls(()=>visitor);
 let replay=location.hash==='#prohod';

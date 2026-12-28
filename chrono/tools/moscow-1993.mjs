@@ -96,7 +96,9 @@ try {
       for(let i=0;i<48;i++) {
         await new Promise(resolve=>requestAnimationFrame(resolve));
         const start=performance.now(), info=window.moscowFrame(i/47);
-        frames.push({...info,start,ms:performance.now()-start});
+        const ms=performance.now()-start;
+        frames.push({...info,start,ms});
+        if(ms>12)console.log('M-1: frame '+i+' '+ms.toFixed(2)+' ms');
         if(i%12===11) console.log('M-1: '+(i+1)+' / 48');
       }
       return frames;
@@ -114,7 +116,9 @@ try {
         await new Promise(resolve=>requestAnimationFrame(resolve));
         const now=i<10?[0,2,4,6,8,8.674,8.79,9.03,9.93,10.44][i]:11+(i-10)*168/37;
         const start=performance.now(),info=window.moscowRecord(now);
-        frames.push({...info,start,ms:performance.now()-start});
+        const ms=performance.now()-start;
+        frames.push({...info,start,ms});
+        if(ms>12)console.log('M-1: frame '+i+' '+ms.toFixed(2)+' ms');
         if(i%12===11)console.log('M-1: walk '+(i+1)+' / 48');
       }
       return frames;

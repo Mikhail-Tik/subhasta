@@ -24,17 +24,32 @@ const walks=[
 ];
 const pockets:[number,Item][]=[[49.75,1],[62,0],[67.3,2],[74,0],[77,3],[84,0],[87,4],[94,0]];
 export function follow(w:Walk,until:number){
+  const motion={...quiet};
+  let turn=0,step=0,use=0;
   while(w.time<until-.00001){
     const t=w.time;
     const next=Math.min(t+1/30,until);
     if(t>53&&t<58)w.look(.023*(next-t),.012*(next-t));
-    for(const [a,b,y,p] of looks){
-      if(t<a-1e-6||t>=b)continue;
-      const d=(ramp(next,a,b)-ramp(t,a,b))/Math.max(1e-8,1-ramp(t,a,b));
+    // Each sequence is ordered in time. Skip elapsed commands just once
+    // when catching up after a long frame. Keep all 30 Hz movement steps.
+    while(turn<looks.length && looks[turn][1]<=t)turn++;
+    const look=looks[turn];
+    if(look && t>=look[0]-1e-6){
+      const a=look[0],b=look[1],y=look[2],p=look[3];
+      const prev=ramp(t,a,b);
+      const d=(ramp(next,a,b)-prev)/Math.max(1e-8,1-prev);
       w.look(Math.atan2(Math.sin(y-w.yaw),Math.cos(y-w.yaw))*d,(p-w.pitch)*d);
     }
-    const [, ,forward,side]=walks.find(([a,b])=>t>=a-1e-6&&t<b-1e-6)??[0,0,0,0];
-    for(const [when,item] of pockets)if(t<when&&next>=when)w.take(item);
-    w.advance(next,{...quiet,forward,side,low:t>=98&&t<101.46,lean:t>=105.85&&t<113});
+    while(step<walks.length && walks[step][1]-1e-6<=t)step++;
+    const move=walks[step];
+    const walking=move&&t>=move[0]-1e-6;
+    motion.forward=walking?move[2]:0;
+    motion.side=walking?move[3]:0;
+    motion.low=t>=98&&t<101.46;motion.lean=t>=105.85&&t<113;
+    while(use<pockets.length&&pockets[use][0]<=next){
+      if(t<pockets[use][0])w.take(pockets[use][1]);
+      use++;
+    }
+    w.advance(next,motion);
   }
 }

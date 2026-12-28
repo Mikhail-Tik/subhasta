@@ -12,7 +12,9 @@ export const voices=[
   {id:5,title:'Человек с портфелем',text:'На работу опаздываю. А стою здесь уже сколько…'},
 ];
 export const radio='Вчера сторонники Верховного Совета заняли здание мэрии. У телецентра в Останкине погибли люди. Сегодня утром танки открыли огонь по Дому Советов.';
-const crowd=people();
+// Keep a small uniform record for the collision loop. The wardrobe
+// objects themselves have many layouts, and are only needed for drawing.
+const crowd=people().map(p=>({id:p.id,x:p.x,z:p.z,body:p.body}));
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(v,b));
 const turn=(angle:number,target:number,k:number)=>angle+k*Math.atan2(Math.sin(target-angle),Math.cos(target-angle));
 export type Item=0|1|2|3|4;
@@ -63,21 +65,21 @@ export class Walk {
     this.heard.set(id,this.time);
   }
   private meet(dt:number){
-    const {x,z}=this.point;
     const t=this.time;
     if(t<reportAt+3.1 || this.last||this.speaker && t>this.since+(this.speaker===1?14:7.8)){
       this.speaker=0;this.words='';
     }
     if(this.item===1&&t>=reportAt+3.1&&!this.heard.has(1))this.listen(1,'Приёмник · пересказ сводок ПОСТФАКТУМ',radio);
     if(this.item||this.last||t<reportAt+3.1)return;
+    const {x,z}=this.point;
     if(t>13 && t<13.5 && Math.hypot(x-1.44,z+3.92)<5 && !this.speaker && !this.heard.has(4)){
       this.listen(4,voices[1].title,'Слышишь? У меня в ушах ещё звенит.');
       this.heard.delete(4);
     }
-    let closest=0,best=2.22;
+    let closest=0,best=2.22*2.22;
     for(const {id} of voices){
       const p=crowd[id-1],dx=id===5?crossing(storySecond(t)):0;
-      const d=Math.hypot(p.x+dx-x,p.z-.1*dx-z);
+      const a=p.x+dx-x,b=p.z-.1*dx-z,d=a*a+b*b;
       if(d<best&&!(id===3&&this.companion)){closest=id;best=d;}
     }
     if(closest!==this.near){this.contact=0;this.near=closest;}
@@ -122,12 +124,13 @@ export class Walk {
       else u=this.u<=-25.72?-25.72:-17.67;
     }
     const at=toWorld(u,v);
-    for(const p of crowd){
+    for(let i=0;i<crowd.length;i++){
+      const p=crowd[i];
       if(p.id===3&&this.companion)continue;
       const cross=p.id===5?crossing(storySecond(this.time)):0;
       const dx=at.x-p.x-cross,dz=at.z-p.z+.1*cross;
+      if(dx*dx+dz*dz>=.566*.566)continue;
       const d=Math.hypot(dx,dz);
-      if(d>=.566)continue;
       const k=(.566-d)/Math.max(d,.0001);
       at.x+=dx*k;at.z+=dz*k;
     }
@@ -168,9 +171,11 @@ export class Walk {
         this.pitch=-.047+.113*rise;
       }else{
         if(keys.turn||keys.tilt)this.look(keys.turn*dt*1.21,keys.tilt*dt*.93);
-        const a=this.yaw-bearing,s=Math.sin(a),c=Math.cos(a);
-        const speed=(keys.low?.86:1.53)*dt/Math.max(1,Math.hypot(keys.side,keys.forward));
-        if((keys.forward||keys.side)&&!this.item)this.step((keys.side*c-keys.forward*s)*speed,(-keys.forward*c-keys.side*s)*speed);
+        if((keys.forward||keys.side)&&!this.item){
+          const a=this.yaw-bearing,s=Math.sin(a),c=Math.cos(a);
+          const speed=(keys.low?.86:1.53)*dt/Math.max(1,Math.hypot(keys.side,keys.forward));
+          this.step((keys.side*c-keys.forward*s)*speed,(-keys.forward*c-keys.side*s)*speed);
+        }
         if(this.v>5 && this.u< -25.72)this.turned=true;
       }
       const lean=keys.lean && byRail(this.u,this.v) && !this.last && !this.item;
