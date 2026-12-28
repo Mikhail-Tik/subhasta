@@ -672,29 +672,35 @@ export class Army {
         a.parts.forEach((part, k) => {
           if (part.kind !== 'foot' && part.kind !== 'gun' && part.kind !== 'horse') return;
           const w = ways[i]![k]!, gun = part.kind === 'gun', company = a.parts[k + 1]?.bat === part ? a.parts[k + 1]! : null, lines = { ...part.spec, crewPerGun: 8 };
-          let g: Goer;
+          const gs: Goer[] = [];
           /* the column formed for the road stands behind the point its head starts from, and behind the one it comes to until it has fallen in */
           const next = p.recs[i + 1]!.m * 60, tail = (path: Goer['path'], long: number, v: number, since: number): Goer['path'] => { const q = path[0]!, r = path.find((e) => Math.hypot(e.x - q.x, e.z - q.z) > 1) ?? q, L = Math.hypot(r.x - q.x, r.z - q.z) || 1; return [{ x: q.x - ((r.x - q.x) / L) * long, z: q.z - ((r.z - q.z) / L) * long, t: q.t - long / v, from: since }, { ...q, from: since }, ...path.slice(1)]; };
           if (w.over) {
             const l = this.ways.lines[w.over.way]!, o = w.over, n = Math.max(2, Math.ceil(l.length / 10));
             const long = lengthOnWay(part.spec, 'march', depthOf('march', part.men, lines)) + (company ? depthOf('march', company.men, { ...company.spec, crewPerGun: 8 }) + 2 : 0);
             const path = Array.from({ length: n + 1 }, (_, j) => { const s = (l.length * j) / n, q = l.at(s); return { x: q.x, z: q.z, t: o.off + s / o.v }; });
-            g = { path: tail(path, long, o.v, Math.min(o.off, o.form + w.depart * 0.4)), half: gun ? 1.9 : 3.6, lag: long / o.v, long, stays: o.came + w.arrive * 0.7 };
+            gs.push({ path: tail(path, long, o.v, Math.min(o.off, o.form + w.depart * 0.4)), half: gun ? 1.9 : 3.6, lag: long / o.v, long, stays: o.came + w.arrive * 0.7 });
           } else {
             const go = this.goes.get(`${this.index.get(a)}:${i}:${k}`);
             if (!go) return;
             const v = Math.max(0.5, w.L / Math.max(1, leg.going)), path = go.share.map((h, j) => { const r = w.bend ? onBend(w.bend, h) : null, off = r ? r.v / w.L : 0; return { x: w.x + h * w.dx - off * w.dz, z: w.z + h * w.dz + off * w.dx, t: go.times[j]! }; });
-            g = { path: tail(path, go.deep, v, leg.move0 + w.depart * 0.4), half: gun ? 1.9 : go.half + 0.3, lag: go.deep / v, long: go.deep, stays: Math.min(next, leg.go1) + w.arrive * 0.7, ...(gun ? { guns: part.men, every: part.spacing ?? 18 } : {}) };
+            /* an attack goes by the road in column of route, long and narrow, and changes to the column of attack on the way */
+            const change = leg.attack && part.kind === 'foot' ? leg.stages.findIndex((q) => q === 'approach' || q === 'run') : 0, tc = change > 0 ? p.recs[i]!.m * 60 + leg.starts[change]! : -Infinity, thin = path.filter((q) => q.t < tc + 25), thick = path.filter((q) => q.t > tc + 15);
+            if (thin.length > 1) { const long = depthOf('march', part.men, lines) + (company ? 2 + depthOf('march', company.men, { ...company.spec, crewPerGun: 8 }) : 0); gs.push({ path: tail(thin, long, v, leg.move0 + w.depart * 0.4), half: 3.6, lag: long / v, long, stays: tc + 45 }); }
+            const whole = thin.length < 2;
+            if (thick.length > 1) gs.push({ path: whole ? tail(thick, go.deep, v, leg.move0 + w.depart * 0.4) : thick, half: gun ? 1.9 : go.half + 0.3, lag: go.deep / v, long: go.deep, stays: Math.min(next, leg.go1) + w.arrive * 0.7, ...(gun ? { guns: part.men, every: part.spacing ?? 18 } : {}) });
           }
-          const met = new Set<Row>();
-          for (let j = 1; j < g.path.length; j++) {
-            const A = g.path[j - 1]!, B = g.path[j]!, b = groundBlock((A.x + B.x) / 2, (A.z + B.z) / 2, Math.atan2(B.x - A.x, A.z - B.z), g.guns ? part.front / 2 : g.half, Math.hypot(B.x - A.x, B.z - A.z) / 2 + 1);
-            for (const t of rows.near(b, A.t, B.t + g.lag)) if (touch(b, t)) met.add((t as Block & { own: Row }).own);
-          }
-          for (const row of met) {
-            if (row.a.u.side !== a.u.side || row.group === part || row.part.kind === 'gun') continue;
-            const cut = wayCut(g, row);
-            if (cut && cut.to > row.from && cut.from < row.to) (wanted.get(row.part) ?? wanted.set(row.part, []).get(row.part)!).push({ cut, row });
+          for (const g of gs) {
+            const met = new Set<Row>();
+            for (let j = 1; j < g.path.length; j++) {
+              const A = g.path[j - 1]!, B = g.path[j]!, b = groundBlock((A.x + B.x) / 2, (A.z + B.z) / 2, Math.atan2(B.x - A.x, A.z - B.z), g.guns ? part.front / 2 : g.half, Math.hypot(B.x - A.x, B.z - A.z) / 2 + 1);
+              for (const t of rows.near(b, A.t, B.t + g.lag)) if (touch(b, t)) met.add((t as Block & { own: Row }).own);
+            }
+            for (const row of met) {
+              if (row.a.u.side !== a.u.side || row.group === part || row.part.kind === 'gun') continue;
+              const cut = wayCut(g, row);
+              if (cut && cut.to > row.from && cut.from < row.to) (wanted.get(row.part) ?? wanted.set(row.part, []).get(row.part)!).push({ cut, row });
+            }
           }
         });
       });

@@ -115,7 +115,7 @@ export function gateOf(q: Gate, form: Formation, alive: number, g: Lines, x: num
   let u = x * c - z * s - q.off, dx: number, dz: number, turn = 0;
   if (q.every > 0) u -= q.every * Math.floor(u / q.every + 0.5);
   const k = q.split * q.half, m = u < k ? -(k + q.half) : q.half - k;
-  if (q.mode === 'fold') { if (Math.abs(u) >= q.half) return null; dx = m / c; dz = behind(form, alive, g); }
+  if (q.mode === 'fold') { if (Math.abs(u) >= q.half) return null; dz = behind(form, alive, g); dx = (m + dz * s) / c; }
   else if (q.mode === 'part') { dx = m * c; dz = -m * s; }
   else { const X = (Math.ceil(alive / Math.max(1, g.ranks)) - 1) * 0.5 * g.fileSpacing, side = x < q.split * X ? -1 : 1; dx = side * (X + z) - x; dz = X - side * x - z; turn = (-side * Math.PI) / 2; }
   const far = Math.hypot(dx, dz);

@@ -77,9 +77,11 @@ export function openFor(cut: Cut, b: Standing, free: (b: Block) => boolean): { g
   const wide = cut.half / Math.max(C, 0.05), at = (cut.off + mid * S) / Math.max(C, 0.05);
   const fold = (): { gate: Way; far: number } | null => {
     if (C < 0.35) return null;
+    /* falling back they go along the way, not across it */
+    const run = (D * S) / C;
     if (cut.every) {
       /* a battery goes through gun by gun: a small way for each */
-      return cut.half * 2 > cut.every * 0.55 ? null : { gate: way({ every: cut.every }), far: Math.hypot(wide, D) };
+      return cut.half * 2 > cut.every * 0.55 ? null : { gate: way({ every: cut.every }), far: Math.hypot(wide + Math.abs(run), D) };
     }
     /* at the flank only so much of the way as the body stands on */
     const l0 = Math.max(at - wide, x0 - 0.3), l1 = Math.min(at + wide, x1 + 0.3), h = (l1 - l0) / 2, m = (l0 + l1) / 2;
@@ -88,8 +90,8 @@ export function openFor(cut: Cut, b: Standing, free: (b: Block) => boolean): { g
       const c = m + split * h, left = c - l0, right = l1 - c;
       /* those who fall back find somebody to stand behind, or stand a few paces beyond the flank */
       if (left > l0 - x0 + 12 || right > x1 - l1 + 12) continue;
-      if ((left > 0.05 && !free(place([l0 - left, l0, z0 + D, z1 + D]))) || (right > 0.05 && !free(place([l1, l1 + right, z0 + D, z1 + D])))) continue;
-      return { gate: way({ off: m * C - mid * S, half: h * C, split }), far: Math.hypot(Math.max(left, right), D) };
+      if ((left > 0.05 && !free(place([l0 - left + run, l0 + run, z0 + D, z1 + D]))) || (right > 0.05 && !free(place([l1 + run, l1 + right + run, z0 + D, z1 + D])))) continue;
+      return { gate: way({ off: m * C - mid * S, half: h * C, split }), far: Math.hypot(Math.max(left, right) + Math.abs(run), D) };
     }
     return null;
   };

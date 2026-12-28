@@ -362,7 +362,7 @@ vec4 gateOf(vec4 w, float code, vec2 a, float form, float alive, float seed, boo
   if (mode < 0.5) {
     if (abs(u) >= w.y) return vec4(0.0);
     float last = ceil(alive / max(h.x, 1.0)) - 1.0;
-    d = vec2(m / C, form > 0.5 && form < 1.5 ? last * g.w + floor(last / R) * 1.95 + 1.6 : R * g.w + 1.0);
+    d.y = form > 0.5 && form < 1.5 ? last * g.w + floor(last / R) * 1.95 + 1.6 : R * g.w + 1.0; d.x = (m + d.y * S) / C;
   } else if (mode < 1.5) d = vec2(m * C, -m * S);
   else { float X = (ceil(alive / R) - 1.0) * 0.5 * g.z, side = a.x < split * X ? -1.0 : 1.0; d = vec2(side * (X + a.y) - a.x, X - side * a.x - a.y); gTurn = -side * PI * 0.5; }
   float far = length(d);
