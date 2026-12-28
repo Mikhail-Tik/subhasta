@@ -36,12 +36,12 @@ def target(root, name):
         a = line.split(); out[int(a[0])] = (float(a[1]), float(a[2]), float(a[3]))
     return out
 
-def macro(age, weight):
-    """MakeHuman's own mixing of a male's age (25 young … 90 old) and weight (0 average … 1 the most)"""
+def macro(age, weight, sex='male'):
+    """MakeHuman's own mixing of a male's (or a female's) age (25 young … 90 old) and weight (0 average … 1 the most)"""
     a = min(1.0, max(0.0, (age - 25) / 65.0)); w = weight
-    return {'macrodetails/caucasian-male-young': 1 - a, 'macrodetails/caucasian-male-old': a,
-            'macrodetails/universal-male-young-averagemuscle-maxweight': (1 - a) * w, 'macrodetails/universal-male-old-averagemuscle-maxweight': a * w,
-            'macrodetails/universal-male-young-averagemuscle-averageweight': (1 - a) * (1 - w), 'macrodetails/universal-male-old-averagemuscle-averageweight': a * (1 - w)}
+    return {'macrodetails/caucasian-%s-young' % sex: 1 - a, 'macrodetails/caucasian-%s-old' % sex: a,
+            'macrodetails/universal-%s-young-averagemuscle-maxweight' % sex: (1 - a) * w, 'macrodetails/universal-%s-old-averagemuscle-maxweight' % sex: a * w,
+            'macrodetails/universal-%s-young-averagemuscle-averageweight' % sex: (1 - a) * (1 - w), 'macrodetails/universal-%s-old-averagemuscle-averageweight' % sex: a * (1 - w)}
 
 def main():
     spec = json.load(open(SPEC)); src = spec['source']
@@ -111,6 +111,8 @@ def faces(spec, V, faces_, eyes_of, topo):
             idx = eyes_of[s_]; eyes += [round(x, 5) for x in ours([sum(b[i][k] - a[i][k] for i in idx) / len(idx) for k in range(3)])]
         return {'scale': top / 127, 'eyes': eyes, 'd': base64.b64encode(struct.pack('<%db' % (3 * len(d)), *[int(round(x / top * 127)) for q in d for x in q])).decode()}
     age = dense(bake(macro(25, 0.3)), bake(macro(90, 0.3))); heavy = dense(bake(macro(45, 0)), bake(macro(45, 1)))
+    # P-15: a woman's head, the same middle of the ages and weights (MakeHuman's female macro targets, CC0)
+    woman = dense(base, bake(macro(45, 0.3, 'female')))
     out = {}
     for name in spec['traits']:
         t = target(src['targets'], name)
@@ -126,7 +128,7 @@ def faces(spec, V, faces_, eyes_of, topo):
     doc = {'about': 'Сгенерировано tools/gen_heads.py из data/research/heads/spec.json; руками не править.', 'source': src,
            'scale': 'pos: int16, metres × 20000, from the eyes\' middle, facing -z; d: int8 × scale (m)',
            'pos': q16([x for q in pos for x in q]), 'eyes': [[round(x, 5) for x in ours([eye[s_][k] - mid[k] for k in range(3)])] for s_ in 'lr'],
-           'eyeR': round(er * 0.1, 5), 'age': age, 'heavy': heavy, 'traits': out}
+           'eyeR': round(er * 0.1, 5), 'age': age, 'heavy': heavy, 'woman': woman, 'traits': out}
     path = os.path.join(os.path.dirname(OUT), 'faces.generated.json')
     json.dump(doc, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('faces:', len(out), 'traits ·', os.path.getsize(path) // 1024, 'KB')

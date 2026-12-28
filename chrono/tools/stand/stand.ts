@@ -31,6 +31,8 @@ const figures: Figure[] = who.map((w, i) => ({ id: w.id, space, dress: w.dress, 
 const people = buildPeople(figures, { year })!;
 scene.add(people.mesh);
 people.update(2.0, space, new Set());
+/* P-15: wet=1.1 — every figure wet up to 1.1 m (wet.ts) */
+if (q.get('wet')) figures.forEach((_, i) => people.wet(i, Number(q.get('wet'))));
 const cam = new THREE.PerspectiveCamera(view === 'full' ? 30 : view === 'bust' ? 26 : 19, tw / th, 0.05, 100);
 const cap = document.getElementById('cap')!;
 cap.innerHTML = tiles.map((t, k) => `<div style="position:fixed;left:${(k % cols) * tw}px;top:${(Math.floor(k / cols) + 1) * th - 20}px;width:${tw}px;text-align:center;font:13px system-ui;color:#efe9dd;text-shadow:0 1px 2px #000">${t.w.id}</div>`).join('');

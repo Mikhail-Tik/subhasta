@@ -11,6 +11,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { WET_FRAGMENT, WET_SLOTS, WET_VERTEX } from './wet';
 import type { Act, Dress, Figure, Holds, Pose, RoomScene, Wears } from '../../types/sandbox';
 import { MAX_PEOPLE } from '../../types/sandbox';
 import { bareAt, drawnAs, gaitAt, habit, LEG, beatAt, lowAt, risesOf, shownAt } from './gait';
@@ -758,11 +759,25 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     add(put(band(waist, 0.02, 0.006, seed)), coat, ROOT);
   } else add(put(trunk(0.8, 1.465, seed, woman, pad)), coat, ROOT);
   /* P-11: a detailed head brings its own neck down into the collar; ours gives way to it where it is drawn (P-13) */
-  /* P-14: a man with no record of his own, shaven and grown, has one too, mixed from his own face (two faces are never the same) */
-  const shaven = !d.beard && !d.extras.includes('moustache') && !WOMEN.has(fig.dress) && childOf(fig) < 0.1;
-  const canFine = detailNow() >= 1 && (like ? hasDetailedHead(fig.id, !like.beard && !like.moustache) : shaven && hasDetailedHead(fig.id, true));
-  faceMark = canFine ? 1 : 0;
-  add(of(STUFF.skin, put(limbOf([0, 1.545, 0.018], [0, 1.4, 0.004], (woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]]), { rings: 8 }))), new THREE.Color(skin).multiplyScalar(0.9).getHex(), HEAD);
+  /* P-14: a man with no record of his own, grown, has one too, mixed from his own face (two faces are never the same); P-15: a woman too
+     (MakeHuman's female head), and a beard or a moustache is laid on the detailed head (heads.ts onJaw); a child keeps our own head */
+  /* (a person of record by their age in the scene's year: the tsarevich at thirteen keeps our own, a child's head) */
+  const adult = like ? year === undefined || !like.born || year - like.born >= 16 : childOf(fig) < 0.1, woman0 = WOMEN.has(fig.dress);
+  const canFine = detailNow() >= 1 && (like ? hasDetailedHead(fig.id, true) : adult && hasDetailedHead(fig.id, true));
+  /* P-15: under a detailed head our own neck's lower part stays drawn (below 1.49): the new neck's cut edge goes in under it and lies over
+     it above (heads.ts), so an open collar (a gown, a peasant's shirt) shows one throat running on into the shoulders; its upper part
+     gives way to the new neck, as it did before */
+  {
+    const rows = woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]], SPLIT = 1.49, t0 = (1.545 - SPLIT) / 0.145;
+    const at = (t: number): number[] => { let j = 0; while (j < rows.length - 2 && rows[j + 1]![0]! < t) j++; const A = rows[j]!, B = rows[j + 1]!, f = (t - A[0]!) / (B[0]! - A[0]!); return [t, A[1]! + (B[1]! - A[1]!) * f, A[2]! + (B[2]! - A[2]!) * f, 0]; };
+    const mid = at(t0), cz = 0.018 - 0.014 * t0, colour = new THREE.Color(skin).multiplyScalar(0.9).getHex();
+    const upper = [...rows.filter((r) => r[0]! < t0), mid].map((r) => [r[0]! / t0, r[1]!, r[2]!, 0]);
+    const lower = [mid, ...rows.filter((r) => r[0]! > t0)].map((r) => [(r[0]! - t0) / (1 - t0), r[1]!, r[2]!, 0]);
+    faceMark = canFine ? 1 : 0;
+    add(of(STUFF.skin, put(limbOf([0, 1.545, 0.018], [0, SPLIT, cz], upper, { rings: 3 }))), colour, HEAD);
+    faceMark = 0;
+    add(of(STUFF.skin, put(limbOf([0, SPLIT, cz], [0, 1.4, 0.004], lower, { rings: 5 }))), colour, HEAD);
+  }
   faceMark = 0;
   if (has('apron')) add(put(panel(0.3, 1.2, 0.46, (y) => (y > 0.93 ? frontAt(y) + 0.012 : frontAt(0.93) + 0.012 + 0.05 * (0.93 - y)), seed, 0.25)), LIGHT, SKIRT);
   if (has('apron')) add(put(band(waist, 0.018, 0.0145, seed)), LIGHT, ROOT);
@@ -920,7 +935,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* (not yet for a beard or a moustache, which are laid on our own face: they would sink under the new one) */
   /* P-13: the detailed head is not part of the figure: it is made apart, when the viewer first comes near (`fineLater`), and drawn for the
      few nearest to the eye only (buildPeople); our own face is always made, and gives way to it while it is drawn (Piece.face) */
-  const mixable = like ? !like.beard && !like.moustache : canFine;
+  const mixable = canFine;
   const irisOf = like?.eyes ?? [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!;
   const browTone = like?.browColour ?? new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex();
   faceMark = canFine ? 1 : 0;
@@ -944,7 +959,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* the detailed head, to be made when it is first wanted: its skin and lower lip, the eyes in its sockets, the shut lids, our brows laid
      on its front; one geometry of its own, laid out as the figure is (formOf) */
   const fineLater = canFine ? (): THREE.BufferGeometry | null => atDetail(1, () => {
-    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixable ? { seed, old: looks?.old ?? face.old ?? 0, heavy: looks?.stout ?? 0 } : undefined));
+    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixable ? { seed, old: looks?.old ?? face.old ?? 0, heavy: looks?.stout ?? 0, woman: woman0 } : undefined, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s));
     if (!fine) return null;
     const list: Piece[] = [], was = [into0, faceMark, now] as const;
     into0 = list; faceMark = 2;
@@ -958,6 +973,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     fine.shut.forEach((g) => on(top(g), skin));
     now = STUFF.hair;
     brows(face, seed).forEach((g) => on(top(fine.onFace(g)), browTone));
+    beards(fine.onJaw);
     [into0, faceMark, now] = was;
     return formOf(list);
   }) : null;
@@ -972,10 +988,17 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     const hc3 = new THREE.Color(hair), sc = new THREE.Color(skin), over = (a: number, b: number): number => Math.min(30, a / Math.max(0.004, b));
     hairOf(cut, face, seed, style, !!like, [over(sc.r, hc3.r), over(sc.g, hc3.g), over(sc.b, hc3.b)]).forEach((g) => on(top(g), hair));
   }
-  if (like?.beard) beardOf(face, like.beard.len, seed, like.beard, like.moustache).forEach((g) => on(g, like.beard!.colour ?? hair));
-  else if (like?.moustache) on(moustacheOf(face, like.moustache.k ?? 1, seed, like.moustache), like.moustache.colour ?? hair);
-  else if (!like && d.beard) beardOf(face, (fig.dress === 'frockcoat-19c' || fig.dress === 'worker-19c' ? 0.012 : 0.045) * (0.55 + 0.9 * h(fig, 18)), seed, beardStyleOf(fig), tashOf(fig)).forEach((g) => on(g, hair));
-  else if (!like && has('moustache')) on(moustacheOf(face, 0.9 + 0.25 * habit(fig.id, 41), seed, tashOf(fig)), hair);
+  /* the beard and the moustache, laid on our face; P-15: on the detailed head too (laid by `lay`), and ours give way to it there */
+  function beards(lay: (g: THREE.BufferGeometry) => THREE.BufferGeometry): void {
+    now = STUFF.hair;
+    if (like?.beard) beardOf(face, like.beard.len, seed, like.beard, like.moustache).forEach((g) => on(lay(g), like.beard!.colour ?? hair));
+    else if (like?.moustache) on(lay(moustacheOf(face, like.moustache.k ?? 1, seed, like.moustache)), like.moustache.colour ?? hair);
+    else if (!like && d.beard) beardOf(face, (fig.dress === 'frockcoat-19c' || fig.dress === 'worker-19c' ? 0.012 : 0.045) * (0.55 + 0.9 * h(fig, 18)), seed, beardStyleOf(fig), tashOf(fig)).forEach((g) => on(lay(g), hair));
+    else if (!like && has('moustache')) on(lay(moustacheOf(face, 0.9 + 0.25 * habit(fig.id, 41), seed, tashOf(fig))), hair);
+  }
+  faceMark = canFine ? 1 : 0;
+  beards((g) => g);
+  faceMark = 0;
   now = d.hat === 'papakha' || d.hat === 'bearskin' || d.hat === 'furcap' ? STUFF.fur : d.hat === 'wig' ? STUFF.hair : d.hat === 'helmet' ? STUFF.metal : null;
   const hat = (g: THREE.BufferGeometry, c: number) => { g.userData.hat = true; add(g, c, HEAD); };
   const cap = like?.wear?.cap && !(like.wear.cap.except ?? []).includes(fig.space) ? like.wear.cap : null;
@@ -1211,6 +1234,8 @@ export interface BuiltPeople {
   update(t: number, space: string, visibleSpaces: Set<string>): void;
   /** P-13: makes every detailed head at once, not when the eye first comes near (the stand, the tests) */
   fineNow(): void;
+  /** P-15: the cloth of figure `i` is wet up to `line` (m over its soles, of a figure at rest 1.7 m tall; 0: dry), as by a wade or a rain (wet.ts) */
+  wet(i: number, line: number): void;
   dispose(): void;
 }
 
@@ -1228,6 +1253,8 @@ export function mouthAt(f: Figure, t: number, now: Now | null, me: number): numb
 }
 /** how near a figure is drawn in full (m) */
 const NEAR = 9;
+/** P-15: head cloths that frame the face (a detailed head's sides go under them) */
+const HOODS: ReadonlySet<string> = new Set(['hood', 'kerchief', 'bonnet', 'bigshawl', 'shawl', 'ubrus']);
 /** P-13: how near (m) the detailed head is drawn, and for how many at most: at 7 m a head is some forty pixels high on a full-HD screen */
 export const FINE = 7, FINE_MOST = 6;
 /** within this of the eye (m, on the floor plan) a figure thins out, and at 40 % of it is gone from the eye's sight (A-22) */
@@ -1280,7 +1307,9 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   const arms = list.map(armsOf);
   const at = busy(list, people, (f) => 0.93 * (f.height ?? 1.68) - (f.pose === 'sit' ? (SEAT * (f.height ?? 1.68)) / 1.7 : 0));
   list.forEach((_, i) => { jointsOf(wide[i]!).forEach((j, k) => rows.set(j.map((x) => x * tall[i]!), 4 * (ROW * i + 3 * k + 2))); rows[4 * (ROW * i + 3 * BONES) + 1] = tall[i]!; });
-  const uniforms = { uPlace: { value: place }, uMove: { value: move }, uAnkle: { value: ankle }, uBones: { value: bones } };
+  /* P-15: how high each figure's cloth is wet (wet.ts): four to a vector, 0 dry */
+  const wetLines = Array.from({ length: WET_SLOTS }, () => new THREE.Vector4(0, 0, 0, 0));
+  const uniforms = { uPlace: { value: place }, uMove: { value: move }, uAnkle: { value: ankle }, uBones: { value: bones }, uWet: { value: wetLines } };
   const armed = (f: Figure): boolean => DRESSES[f.dress].extras.includes('musket') || hasRifle(f), regard = regards(list, SEAT, armed);
   /* a pose is the figure's for the whole scene: one who carries holds on at a stop, so no limb ever jumps */
   const pose = list.map((f, i) => sits[i] ? sits[i]!.pose : f.pose === 'walk' || f.pose === 'stand' ? (armed(f) ? (f.pose === 'walk' ? SHOULDERED : AT_ORDER) : POSES.stand) : POSES[f.pose]);
@@ -1296,7 +1325,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms);
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\n' + POSE_GLSL + CLOTH_VERTEX.pars + '\nvarying float vCamNear;' + (near ? '\nattribute float aFace;' : ''))
+        .replace('#include <common>', '#include <common>\n' + POSE_GLSL + CLOTH_VERTEX.pars + '\nvarying float vCamNear;' + (near ? '\nattribute float aFace;' : '') + '\n' + WET_VERTEX.pars)
         .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
           vec4 turnQ = vec4(0., 0., 0., 1.); vec3 posed = vec3(0.);
           vCamNear = distance(cameraPosition.xz, (modelMatrix * vec4(uPlace[int(aFig + .5)].x, 0., uPlace[int(aFig + .5)].y, 1.)).xz);
@@ -1306,12 +1335,12 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
           /* one who goes out of the door thins out as one too near the eye does (2.33) */
           float shownK = uMove[int(aFig + .5)].w; if (shownK < 1.) vCamNear = min(vCamNear, ${CAM_CLEAR.toFixed(2)} * (.4 + .6 * shownK));
           objectNormal = qTurn(turnQ, objectNormal);`)
-        .replace('#include <begin_vertex>', 'vec3 transformed = posed; ' + CLOTH_VERTEX.main);
+        .replace('#include <begin_vertex>', 'vec3 transformed = posed; ' + CLOTH_VERTEX.main + '\n' + WET_VERTEX.main);
       /* what each piece is made of (cloth.ts): the light figure far off has the shine of its stuff, not its folds */
       /* a figure the eye is about to pass through (a walker crossing the way in, board A-22) thins out in a fine stipple and comes back
          as the eye moves on: nobody is taken out of the scene, the eye just never sees the inside of a head */
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\n' + clothPars(near) + '\nvarying float vCamNear;')
+        .replace('#include <common>', '#include <common>\n' + clothPars(near) + '\nvarying float vCamNear;\n' + WET_FRAGMENT.pars)
         .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
           if (vCamNear < ${CAM_CLEAR.toFixed(2)}) {
             float keep = smoothstep(${(CAM_CLEAR * 0.4).toFixed(2)}, ${CAM_CLEAR.toFixed(2)}, vCamNear);
@@ -1319,8 +1348,8 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
             if (n > keep * 1.1 - 0.1) discard;
           }`)
         /* (the field draws its own last line, whose alpha is not the coverage: there a strand is whole or none) */
-        .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR) + (near && o.field ? '\nif (diffuseColor.a < .5) discard;' : ''))
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH)
+        .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR) + (near && o.field ? '\nif (diffuseColor.a < .5) discard;' : '') + '\n' + WET_FRAGMENT.color)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH + '\n' + WET_FRAGMENT.rough)
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + CLOTH_METAL)
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + clothNormal(near))
         .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + CLOTH_EDGE);
@@ -1438,6 +1467,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
       bones.needsUpdate = true;
     },
     fineNow() { later.forEach((f, i) => { if (f) makeFine(i); }); },
+    wet(i, line) { if (i >= 0 && i < list.length) wetLines[i >> 2]!.setComponent(i & 3, Math.max(0, line)); },
     dispose() { gone = true; shade.dispose(); bones.dispose(); for (const m of finer) m?.geometry.dispose(); for (const m of [mesh, far]) { m.geometry.dispose(); m.material.dispose(); } },
   };
 }
