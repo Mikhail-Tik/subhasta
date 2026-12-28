@@ -33,6 +33,7 @@ import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
 import { ASTRIDE, DOWNED_GLSL, LAIN_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
+import { HIND, STANDING_GLSL } from './shared/standing';
 import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
@@ -135,6 +136,8 @@ export interface UnitPose {
   bout?: Bout;
   /** L-96: how many of its horses in the ranks have lost their riders (they are counted in `alive`: shared/riderless.ts) */
   riderless?: number;
+  /** L-97: a squadron or a team that stands: the second it came and the second it goes on (shared/standing.ts) */
+  stood?: { from: number; to: number };
 }
 
 /** A man (or a horse with its rider) where he fell: when, and which unit's dress and figure he wears. */
@@ -161,7 +164,7 @@ export function parted(g: THREE.InstancedBufferGeometry, d: 'hero' | 'near' | 'f
 /* a gun with its limber, and its team: each turns as one body */
 const rigid = (s: UnitSpec): boolean => s.kind === 'gun' || !!s.team;
 
-const COLS = 9;
+const COLS = 10;
 /** within this of the eye a part's place among the houses is reckoned at once, m (L-75) */
 const AROUND_NEAR = 400;
 /* four kinds of detail by distance: the full figure, the simplified one, a flat figure turned to the eye (a sprite: one quad,
@@ -918,6 +921,7 @@ ${COMMON}
 ${FADE}
 ${RIDERLESS_GLSL}
 ${RIDER_GLSL({ ...B, belts: P.belts, steel: P.steel })}
+${STANDING_GLSL}
 attribute float bone;
 attribute float part;
 attribute vec2 tint;
@@ -969,6 +973,12 @@ void main() {
   /* nobody holds its head up */
   if (single) nod -= (goes ? 0.08 : 0.24 + 0.2 * sin(uTime * 0.11 + seed * 31.0)) * (1.0 - gFight);
   vec3 piv = vec3(0.0, 1.25, 0.0);
+  /* L-97: at rest between the second it came and the second it goes on (shared/standing.ts): a hind leg slack, the croup down on that side, the body over to the other */
+  vec4 stood = U(9, row);
+  float rest = goes || gFight > 0.0 ? 0.0 : settled(stood.x, stood.y, seed);
+  vec2 slack = rest > 0.0 ? slackAt(seed, rest) : vec2(0.0), look = rest > 0.0 ? neckAt(seed, rest) : vec2(0.0);
+  float over = (slack.x - slack.y) * ${HIND.over.toFixed(3)} + 0.007 * rest * sin(uTime * 0.37 + seed * 50.0);
+  if (rest > 0.0) nod = max(nod + look.x, -0.52);
   /* legs */
   if (b >= ${B.legFL} && b <= ${B.legHRlow} || b >= ${B.hoofFL} && b <= ${B.hoofHR}) {
     int leg = b >= ${B.hoofFL} ? b - ${B.hoofFL} : (b - ${B.legFL}) / 2;
@@ -977,13 +987,15 @@ void main() {
     float o = leg == 0 ? off.x : leg == 1 ? off.y : leg == 2 ? off.z : off.w;
     float s = fract(ph - o);
     vec2 f = goes ? foot(s, beta, d, lift) : vec2(0.0);
+    vec4 set = rest > 0.0 ? hoofAt(leg, seed, rest, slack) : vec4(0.0);
+    f += vec2(-set.x, set.z);
     float zr = fore ? ${HORSE.fore.z.toFixed(3)} : ${HORSE.hind.z.toFixed(3)}, top = fore ? ${HORSE.fore.top.toFixed(3)} : ${HORSE.hind.top.toFixed(3)}, knee = fore ? ${HORSE.fore.knee.toFixed(3)} : ${HORSE.hind.knee.toFixed(3)};
     /* the knee stands a little behind the line of the leg: an angle taken from an exact nought came out as a half turn in some drivers,
        and the forelegs stood up inside the horse */
     float kz = zr + (fore ? ${HORSE.fore.kneeBack.toFixed(3)} : ${HORSE.hind.hockBack.toFixed(3)});
     vec3 P0 = vec3(0.0, top, zr), K0 = vec3(0.0, knee, kz), F0 = vec3(0.0, 0.0, zr - 0.02);
     /* the joint where the leg leaves the body, carried by the body's rock and bounce */
-    vec3 P1 = rx(P0 - piv, pitch) + piv + vec3(0.0, bob, 0.0);
+    vec3 P1 = rx(P0 - piv, pitch) + piv + vec3(0.0, bob - (leg == 2 ? slack.x : leg == 3 ? slack.y : 0.0) * ${HIND.croup.toFixed(3)}, 0.0);
     float L1 = length(K0.yz - P0.yz), L2 = length(F0.yz - K0.yz);
     vec2 a = ik2(P1.yz, vec2(f.y, zr - 0.02 + f.x), L1, L2, !fore);
     float restU = atan(-(K0.z - P0.z), -(K0.y - P0.y)), restL = atan(-(F0.z - K0.z), -(F0.y - K0.y));
@@ -991,14 +1003,23 @@ void main() {
     if (hoof) {
       /* the hoof flat on the ground while it bears; the toe flicks back as it leaves */
       float u = goes && s >= beta ? (s - beta) / (1.0 - beta) : 0.0;
-      limb(p, n, vec3(0.0, ${HORSE.fore.fetlock}, zr), -tl + (fore ? -1.0 : 0.6) * sin(PI * u) * 0.9);
+      limb(p, n, vec3(0.0, ${HORSE.fore.fetlock}, zr), -tl + (fore ? -1.0 : 0.6) * sin(PI * u) * 0.9 - set.w * (fore ? 0.95 : ${HIND.toe.toFixed(2)}));
     }
     if (low || hoof) limb(p, n, K0, tl - tu);
     limb(p, n, P0, tu);
     p += P1 - P0;
+    if (rest > 0.0) p.x += mix(set.y, over, clamp(p.y / top, 0.0, 1.0));
   } else {
     if (b == ${B.hhead}) limb(p, n, vec3(0.0, 1.8, -1.0), nod * 0.6);
-    if (b == ${B.neck} || b == ${B.hhead}) limb(p, n, vec3(0.0, 1.36, -0.58), nod);
+    /* at rest the neck bends along its length, from the withers to the poll; an ear goes back for a moment */
+    if (rest > 0.0 && b == ${B.hhead} && position.y > 1.9 && part > ${P.hide - 0.5} && part < ${P.hide + 0.5}) limb(p, n, vec3(0.0, 1.9, -1.03), 0.5 * rest * smoothstep(0.75, 0.95, sin(uTime * 0.83 + seed * 90.0 + step(0.0, position.x) * 2.1)));
+    if (b == ${B.neck} || b == ${B.hhead}) {
+      vec3 w0 = vec3(0.0, 1.36, -0.58); float k = b == ${B.hhead} ? 1.0 : mix(1.0, stSmooth(dot(position - w0, vec3(0.0, 1.19, -1.136)) / 0.75), rest);
+      limb(p, n, w0, nod * k);
+      if (look.y != 0.0) { p = ry(p - w0, look.y * k) + w0; n = ry(n, look.y * k); }
+    }
+    if (b == ${B.body} && rest > 0.0) p.y -= ${HIND.croup.toFixed(3)} * smoothstep(-0.1, 0.6, position.z) * (slack.x * smoothstep(0.0, 0.2, -position.x) + slack.y * smoothstep(0.0, 0.2, position.x));
+    if (b == ${B.tail} && rest > 0.0) { vec3 o = vec3(0.0, 1.36, 0.86); float a = whisk(seed, max(0.0, o.y - position.y), rest); p = rz(p - o, a) + o; n = rz(n, a); }
     if (b == ${B.tail}) limb(p, n, vec3(0.0, 1.36, 0.86), -0.35 * (g > 1.5 && goes ? 1.0 : 0.2) + 0.08 * sin(uTime * 0.8 + seed * 9.0));
     /* the rider: the sabre at the shoulder, forward at the charge; he leans into it */
     float charge = goes && g > 2.5 && gHome > 0.0 && gFight < 0.5 ? 1.0 : 0.0, ua = 0.3 + charge, fa = 0.9 + charge * 0.4, wa = charge > 0.5 ? -1.4 : -0.1, twist = 0.0;
@@ -1008,21 +1029,32 @@ void main() {
       vec3 to = U(6, row).z > 7.5 ? vec3(0.95 + 0.4 * cut - 0.3 * up, 1.4 - 1.0 * cut + 0.5 * up, -1.45) : vec3(1.35 + 1.3 * up - 0.3 * cut, 0.8 - 0.55 * cut, -0.35 + 1.3 * up - 1.5 * cut);
       ua = mix(ua, to.x, gFight); fa = mix(fa, to.y, gFight); wa = mix(wa, to.z, gFight); twist = gFight * (0.75 - 0.25 * up + 0.2 * cut);
     }
+    /* at rest: he looks about, sits forward or back, takes the hand with the sabre down on his thigh, bends to the horse's neck */
+    vec4 man = rest > 0.0 && b != ${B.body} ? riderAt(seed, rest) : vec4(0.0);
+    if (U(6, row).z > 7.5) man.z = 0.0;
+    ua = mix(ua, 0.05, man.z); fa = mix(fa, 0.62, man.z); wa = mix(wa, 0.34, man.z);
     if (b == ${B.foreArmR}) limb(p, n, vec3(0.22, 1.88, 0.05), fa);
     if (b == ${B.upperArmR} || b == ${B.foreArmR}) limb(p, n, vec3(0.2, 2.15, 0.05), ua);
-    if (b == ${B.foreArmL}) limb(p, n, vec3(-0.22, 1.88, 0.05), 1.25 + charge * 0.2);
-    if (b == ${B.upperArmL} || b == ${B.foreArmL}) limb(p, n, vec3(-0.2, 2.15, 0.05), 0.12 + charge * 0.3);
+    if (b == ${B.foreArmL}) limb(p, n, vec3(-0.22, 1.88, 0.05), mix(1.25 + charge * 0.2, 0.45, man.w));
+    if (b == ${B.upperArmL} || b == ${B.foreArmL}) limb(p, n, vec3(-0.2, 2.15, 0.05), mix(0.12 + charge * 0.3, 1.0 + 0.12 * sin(uTime * 7.0), man.w));
     if (b == ${B.musket}) {
       /* the grip stays in the hand, wherever the arm has taken it */
       vec3 e = vec3(0.22, 1.88, 0.05), sh = vec3(0.2, 2.15, 0.05), t = rx(rx(vec3(0.225, 1.6, 0.03) - e, fa) + e - sh, ua) + sh;
-      p = rx(p, wa) + t; n = rx(n, wa);
+      p = rx(rz(p, -0.15 * man.z), wa) + t; n = rx(rz(n, -0.15 * man.z), wa);
     }
     if (b == ${B.torso} || b == ${B.head} || (b >= ${B.upperArmL} && b <= ${B.musket})) {
       if (twist > 0.0) { vec3 o = vec3(0.0, 0.0, 0.05); float a = b == ${B.head} ? twist * 1.25 : b == ${B.upperArmL} || b == ${B.foreArmL} ? twist * 0.5 : twist; p = ry(p - o, a) + o; n = ry(n, a); }
-      p = rx(p - vec3(0.0, 1.7, 0.05), -0.16 * charge) + vec3(0.0, 1.7, 0.05); n = rx(n, -0.16 * charge);
+      if (rest > 0.0) {
+        /* the trunk goes a little way with the head; the head stays upright over a bent back */
+        vec3 o = vec3(0.0, 0.0, 0.05); float a = man.x * 0.25;
+        if (b == ${B.head}) { limb(p, n, vec3(0.0, 2.2, 0.05), -0.6 * man.y); a = man.x; }
+        p = ry(p - o, a) + o; n = ry(n, a);
+      }
+      float bent = -0.16 * charge + man.y;
+      p = rx(p - vec3(0.0, 1.7, 0.05), bent) + vec3(0.0, 1.7, 0.05); n = rx(n, bent);
     }
     p = rx(p - piv, pitch) + piv; n = rx(n, pitch);
-    p.y += bob;
+    p.y += bob; p.x += over;
   }
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
@@ -1876,7 +1908,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
       if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
-      if (s.kind === 'horse') { d[o + 34] = p.riderless ?? 0; if (p.riderless) d[o + 35] = packSaddles(this.saddlesOf(r)); }
+      if (s.kind === 'horse') { d[o + 34] = p.riderless ?? 0; if (p.riderless) d[o + 35] = packSaddles(this.saddlesOf(r)); d[o + 36] = Math.max(-1e6, p.stood?.from ?? 1e6); d[o + 37] = Math.min(1e6, p.stood?.to ?? 1e6); }
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its

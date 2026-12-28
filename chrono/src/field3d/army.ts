@@ -153,6 +153,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Войска в городе — реконструкция: запись даёт место части, а не каждого человека, и ряды обходят дома. Ряд, перед которым стоит дом, продолжается за ним; стрелок в цепи у стены держится своего места.',
   'Конный бой — реконструкция. О бое у кургана 26 августа (7 сентября) 1812 года источник говорит: «атаки следовали за атаками» (Военная энциклопедия. Т. 5. СПб., 1911, статья «Бородино», с. 19–31). Поэтому эскадрон первой линии идёт на конницу, стоящую перед ним, рысью, потом галопом. Всадники рубятся один на один, меньше чем через минуту одна сторона уходит, другая её преследует, и обе собираются снова. Через лес, ручей и цепь стрелков эскадрон не атакует. То же пишет очевидец из 4-го кавалерийского корпуса Великой армии Л. Рот фон Шрекенштейн: русская конница налетала на артиллерию «с переменным успехом» (Die Kavallerie in der Schlacht an der Moskwa. Мюнстер, 1855, с. 102, перевод редакции). Который эскадрон, когда, сколько раз и кто взял верх — наше допущение.',
   'Лошади без всадников — реконструкция по свидетельству очевидца. Л. Рот фон Шрекенштейн видел при Бородине, что лошади «ещё долго проделывали в строю все движения, когда их всадники были убиты», и что даже тяжело раненные чаще всего шли за своими полками (изд. 1855 г., с. 101, прим. 71, перевод редакции). Поэтому часть всадников падает одна, а их лошади с пустым седлом остаются в рядах. Каждая такая лошадь принадлежит павшему из счёта потерь; сколько их и где они стоят — наше допущение.',
+  'Конница на месте — реконструкция: в долгом ожидании лошадь отдыхает то одной, то другой задней ногой, опускает шею, мотает головой, отмахивается хвостом, изредка бьёт копытом. Всадник оглядывается, опускает руку с саблей на бедро, наклоняется к шее лошади. Перед маршем и атакой все подбираются. Кто, когда и как долго — наше допущение.',
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
   'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, залп каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
@@ -831,6 +832,19 @@ export class Army {
     else if (v < 0.05) pose.gait = 'halt';
     else { pose.gait = v < 2.4 ? 'march' : v < 4.4 ? 'quick' : 'charge'; pose.stride = v < 2.4 ? HORSE_STRIDE.walk : v < 4.4 ? HORSE_STRIDE.trot : v < 6.6 ? HORSE_STRIDE.gallop : HORSE_STRIDE.charge; }
   }
+  /* L-97: since when a squadron or a team has stood where it stands, and when it goes on: over the records that change nothing for it, between its rides
+     and the ways it opened through itself */
+  private stood(a: ArmyUnit, part: Part, k: number, i: number, sec: number): { from: number; to: number } {
+    const p = this.plans.get(a.u.id)!, ways = this.track(a).ways, idle = (j: number): boolean => { const w = ways[j]?.[k]; return !!w && !(p.legs[j]!.D > 1) && !w.over && !(w.arrive > 0) && !(Math.hypot(w.dx, w.dz) > 0.01); };
+    let first = i, last = i;
+    while (first > 0 && idle(first - 1)) first--;
+    while (last < p.legs.length && idle(last)) last++;
+    const w = ways[first - 1]?.[k], next = ways[last]?.[k];
+    let from = first > 0 ? (w!.over ? w!.over.came + w!.arrive : this.stays(p, w, first).from) : -Infinity, to = last < p.legs.length ? Math.min(next!.over?.form ?? Infinity, this.stays(p, w, last).to) : Infinity;
+    for (const q of this.fights.get(part) ?? []) { if (q.to <= sec) from = Math.max(from, q.to); else to = Math.min(to, q.at); }
+    for (const q of this.gates.get(part.row) ?? []) { if (q.shut <= sec) from = Math.max(from, q.shut); else to = Math.min(to, q.open); }
+    return { from, to };
+  }
   /* from when to when a part stands at a record */
   private stays(p: Plan, w: Way | undefined, i: number): { from: number; to: number } {
     const r = p.recs[i]!, came = p.legs[i - 1], next = p.legs[i], f = next ? next.stages.findIndex((q) => q !== 'wait') : -1;
@@ -1305,6 +1319,7 @@ export class Army {
       /* L-81: just in, a company stands close; it loses its dressing over the next minute, not at the step it sets off with */
       if (part.kind === 'skirm' && skirm.k <= 0 && pose.loose) { const m = Math.floor(min) * 60, since = this.skirmishOut(a, m - 1).k > 0 ? sec - m : 60; if (since < 60) pose.loose *= since / 60; }
       if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
+      if ((part.kind === 'horse' || part.kind === 'team') && pose.gait === 'halt' && !pose.formTo && !pose.gate && !pose.bout && !under && !now) pose.stood = this.stood(a, part, k, k0 + 1, sec);
       return { pose, engaged, ...(home ? { home } : {}) };
     });
   }
