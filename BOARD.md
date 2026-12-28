@@ -5057,7 +5057,11 @@
 Не трогать парольный доступ (`.github/workflows/`, `tools/lock_site.js`) и видимость репозитория без слова автора.
 
 ### D-74 P1 Первый кадр поля под дымкой: Бородино пешком 1.7 с, Москва 2.2 с без видеокарты
-- status: claimed — Claude, поток «Скорость и код», 28 дек
+- status: done · `a9978f30`, docs `a4d17bf9` · Claude, поток «Скорость и код», 28 дек
+- result: поле рисует один кадр в свою скрытую цель до готовности (`Post.dry`); кольца находок на земле показываются, когда их программа
+  готова (`GroundWorld.warm`); витрина ждёт саму землю Москвы. Без видеокарты (`--only "borodino|Borodino|Moscow"`): земля Бородина —
+  кадр входа 1668 → 55 мс; Москва — кадр входа 2194 → 1356 мс, худший кадр ходьбы 79 → 27 мс, p95 ходьбы 19.8 мс (программная отрисовка).
+  vitest 3221, обход в три части чистый. Картинка та же.
 - branch: `claude/D-74-showing`
 - files: `chrono/src/field3d/post.ts` (`dry`), `chrono/src/field3d/view.ts`, `chrono/src/ui/finds.ts`, `chrono/tools/smooth.mjs`
 - evidence: `npm run showing` 28 дек 16:53 UTC после D-72 (`/mnt/project-files/showing-1812-2026-12-28-after-D72.md`): земля Бородина — кадр

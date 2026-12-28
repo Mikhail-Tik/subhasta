@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v342 (28 Dec 2026): ChronoGlobe — D-74, a field's first frame drawn unseen behind the haze** (lane «Скорость и код», Claude;
+  code `a9978f30`, docs `a4d17bf9`). Post.dry draws one frame into the pass's own target before the field is ready; the rings of finds
+  wait for their program (GroundWorld.warm); the showcase waits for Moscow's ground itself (it had counted the way in as the walk).
+  Without a GPU: Borodino on foot, the longest entry frame 1668 → 55 ms; Moscow 1812, 2194 → 1356 ms, the longest walking frame 79 → 27 ms.
 - **v341 (28 Dec 2026): ChronoGlobe — L-90, the marks of the road and the fight on a man** (codex-opus; code `94ca7b3d`…`73ce0159`, docs `d025f9b8`; the author: «Это не роботы а реальные люди»). `field3d/shared/worn.ts marksOf()` gives each man his own dust (mud from November to March), bleached cloth, whitening gone grey and powder on the mouth, the hands and the cuffs; a few have lost their headgear, a few wear a bandage. Powder comes with the minutes his unit has been in the fire (`army.ts fought()`) and never goes. The dress keeps the plate's colours under it, near and far. A bare head has hair of its own, also when the viewer has taken the shako. Who and how many is ours, and the field's notes say so; the dust at Smolensk has its witness (Faber du Faur, 1895, p. 85). `tests/worn.test.ts`, `audit/2026-12-28/l90-road.*`. The shore test takes a scene at a time (one long test ran out of its minute beside a build).
 - **v340 (28 Dec 2026): ChronoGlobe — D-72, the Moscow walk without a hitch; with Z-6, the inspector's third pass (PR 46)**
   (lane «Скорость и код», Claude; code `7fabc4bd`, Z-6's commits up to `b19b0ccf`, docs `9011a41b`; the author: «Да, вливаем PR 46»).
