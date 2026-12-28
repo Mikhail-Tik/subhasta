@@ -375,15 +375,36 @@ await inGroup(async () => {
     await until(() => document.activeElement?.tagName === 'IFRAME');
     await page.keyboard.press('KeyE');
     await until(() => document.querySelector('dialog iframe')?.contentDocument?.querySelector('button')?.textContent.includes('27 августа'));
-    if (plan) await page.frameLocator('dialog iframe').getByRole('button', { name: /к плану/ }).click();
-    else await page.keyboard.press('Escape');
+    if (plan) {
+      // The exit is always on-screen. Check a real pointer hit in both
+      // documents and click it without scrolling a nested WebGL surface.
+      const exit = page.frameLocator('dialog iframe').getByRole('button', { name: /к плану/ });
+      await exit.waitFor();
+      const point = await exit.evaluate(async button => {
+        const doc = button.ownerDocument, frame = doc.defaultView.frameElement;
+        const a = button.getBoundingClientRect();
+        await new Promise(resolve => doc.defaultView.requestAnimationFrame(resolve));
+        const b = button.getBoundingClientRect(), box = frame.getBoundingClientRect();
+        const x = b.x + b.width / 2, y = b.y + b.height / 2;
+        if (button.disabled || a.x !== b.x || a.y !== b.y || a.width !== b.width || a.height !== b.height
+          || doc.elementFromPoint(x, y) !== button || frame.ownerDocument.elementFromPoint(box.x + x, box.y + y) !== frame)
+          throw new Error('the return button is moving or covered');
+        return [box.x + x, box.y + y];
+      });
+      await page.mouse.click(...point);
+    } else await page.keyboard.press('Escape');
     await until(() => !document.querySelector('dialog iframe'));
     await door.waitFor();
     const after = await place();
     if (JSON.stringify(before) !== JSON.stringify(after))
       throw new Error(`the location or hour changed from ${JSON.stringify(before)} to ${JSON.stringify(after)}`);
     if (page.frames().some(f => f.url().endsWith('#courier'))) throw new Error('the riding frame was retained');
-    if (plan) await toGlobe();
+    if (plan) {
+      // The user is back on the plan. toGlobe leaves 1:1 ground, but a
+      // plan has no ground instance. Close it before counting globe hosts.
+      await page.evaluate(() => window.__chrono.leaveField());
+      await toGlobe();
+    }
     await leftClean('the courier');
   });
 });
