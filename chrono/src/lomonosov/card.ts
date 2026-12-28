@@ -6,14 +6,56 @@ export const LINES = [
   'В отчёте за 1756 год Ломоносов пишет, что нагревал металлы в запаянных сосудах: прибавляется ли вес от одного жара.',
   'Лаборатория на Васильевском острове, осень 1756 года. Он руководил ею до 1757 года.',
   'Какой это был металл, в отчёте не сказано. Медь взяли мы. Ваши числа считает уравнение 2Cu + O₂ = 2CuO.',
-  'В лабораторном журнале 1751 года он весит гранами и драхмами. Граммы здесь — перевод на сегодня: гран это 62,2 мг.',
-  'У огня время идёт в девяносто раз быстрее. Насколько горячая чашка кажется легче, оценили мы.',
+  'В лабораторном журнале 1751 года он весит гранами и драхмами. Граммы здесь — перевод на сегодня: гран — это 62,2 мг.',
+  'О запаянных сосудах он записал, что «славного Роберта Боила мнение ложно», ибо «без пропущения внешнего воздуха вес сожженного металла остается в одной мере». Вскрывал ли он их, в отчёте не сказано.',
+  'Свист описали другие. Роберт Бойль в 1673 году услышал, как в надломленную реторту ворвался воздух, но взвесил олово уже после и решил, что вес прибавил огонь.',
+  'Лавуазье в 1774 году взвесил реторту до вскрытия: вес прежний. Воздух входил со свистом пять или шесть секунд, и только тогда она потяжелела.',
+  'Когда воздуха мало, а меди много, под чёрным слоем остаётся и красный оксид Cu₂O. Мы считаем по чёрному CuO: на вес сосуда это не влияет, кислорода внутри столько же.',
+  'О чём спорят: чисел 1756 года нет, журнал не сохранился, и историки по-разному судят, насколько точно он мог это взвесить.',
+  'Сосуд, двадцать гран меди в нём, свинец под его вес и жар, при котором стекло лопается, выбрали мы. Первую реторту Бойля тоже разорвало на углях, «с шумом, как от выстрела».',
+  'У огня время идёт в девяносто раз быстрее. Горячая реторта Лавуазье весила на гран меньше холодной; насколько легче кажется чашка, оценили мы.',
+  'Ему помогали лаборатор Василий Клементьев, его ученик, назначенный 30 июля 1756 года, и два истопника. Клементьев искал тогда зелёные звёздки для фейерверков, а диссертацию написал об увеличении веса металлов после осаждения.',
   'Зал, стол, вещи на нём, рубаха, жаровня и погода — реконструкция. Точные весы держали подальше от огня.',
-  'М. В. Ломоносов. Полное собрание сочинений. Т. 10, с. 392. Т. 9, с. 34–43. Т. 2, с. 371–438. По электронному изданию ФЭБ.',
+  'М. В. Ломоносов. Полное собрание сочинений. Т. 10, с. 392–393. Т. 9, с. 34–43, 669, 676. Т. 2, с. 371–438. По электронному изданию ФЭБ, со сканом не сверено.',
+  'R. Boyle. Works. London, 1772. Vol. III, p. 719–720. A. L. Lavoisier. Œuvres. Paris, 1862. T. II, p. 105–120. По распознанному тексту сканов archive.org.',
   'Ломоносов: краткий энциклопедический словарь, 1999, с. 215. Рубаха: музей Виктории и Альберта, O13939, 1740–1780.',
 ];
 
-export function card(host: HTMLElement) {
+/** the viewer's own number taken apart, for whoever asks: nothing is said of it unasked */
+export function parts(notes: readonly Entry[]): string[] {
+  const e = [...notes].reverse().find((n) => n.sum && !n.vessel), s = e?.sum;
+  if (!e || !s) return [];
+  const one = (x: number): string => x.toFixed(1).replace('.', ','), out = [`Ваши ${grains(e.grains)}: меди было ${Math.round(s.metal)}`];
+  if (s.added > .4) out.push(`потом досыпано ${one(s.added)}`);
+  if (s.came > .05) out.push(`в огне прибыло ${one(s.came)}`);
+  if (s.fell > .05) out.push(`просыпалось ${one(s.fell)}`);
+  if (s.hid > .05) out.push(`горячая чашка казалась легче на ${one(s.hid)}`);
+  return [out.join(', ') + '.' + (s.burnt < .97 ? ` Если бы вся медь прогорела, прибыло бы ${one((s.metal + s.added) / 4)}.` : '')];
+}
+
+/** the dish of copper and sand worked out, once the viewer has given his own answer; before that only what burns and what does not */
+export function solved(notes: readonly Entry[]): string[] {
+  const at = notes.map((n) => n.mix).lastIndexOf('answer'), mine = notes[at], from = notes.slice(0, Math.max(0, at));
+  const raw = [...from].reverse().find((n) => n.mix === 'raw'), out = [...from].reverse().find((n) => n.mix === 'fired' && !n.hot);
+  if (notes.slice(at + 1).some((n) => n.mix)) return ['Песок в огне не меняется. Прибавляется только кислород, а медь берёт его всегда в одном отношении.'];
+  if (!mine || !raw || !out) return [];
+  const n = (x: number, k = 4): string => String(+x.toFixed(k)).replace('.', ','), g = out.grains - raw.grains, of = mine.of ?? 72, m = 10, cu = m * of / 100, o = cu / 4;
+  return [
+    ...(mine.touched ? [mine.touched === 'added' ? 'Меди в чашке стало больше, чем положил Клементьев: вы подсыпали её из плошки. По весу теперь не узнать, сколько было сначала.' : 'Часть просыпалась, и вес убыл вместе с ней. По весу теперь не узнать, сколько было сначала.']
+      : g <= 0 ? ['Чашка не прибавила в весе: медь не успела соединиться с кислородом.']
+      : [`Ваши числа: ${out.grains} − ${raw.grains} = ${g}. Песок не изменился, это кислород.`,
+        `2Cu + O₂ = 2CuO: 128 частей меди берут 32 части кислорода, вчетверо меньше. Значит, меди сгорело ${g} · 4 = ${g * 4}, это ${n(g * 400 / raw.grains, 1)} % от ${raw.grains}.`,
+        ...(g * 4 < of ? [`Клементьев положил ${of}: сгорела не вся медь. Держите чашку в огне, пока вес не перестанет расти.`] : [])]),
+    `Задача, похожая на экзаменационную. Смесь меди с песком массой ${m} г прокалили на воздухе до постоянной массы. Масса твёрдого остатка ${n(m + o)} г. Вычислите массовую долю меди в исходной смеси.`,
+    `Решение: 2Cu + O₂ = 2CuO; m(O₂) = ${n(m + o)} − ${m} = ${n(o)} г; n(O₂) = ${n(o)} : 32 = ${n(o / 32, 6)} моль; n(Cu) = 2 · ${n(o / 32, 6)} = ${n(o / 16, 6)} моль; m(Cu) = ${n(o / 16, 6)} · 64 = ${n(cu)} г; доля ${n(cu)} : ${m} = ${n(cu / m * 100, 1)} %.`,
+    '«До постоянной массы» значит: греют, пока вес не перестанет расти, то есть пока вся медь не прореагирует.',
+    'И запаянный сосуд. В нём 6,4 г меди и 2,24 л кислорода (н. у.). Сосуд прокалили до полного превращения меди в оксид меди(II). Найдите массу оксида. Изменилась ли масса сосуда с содержимым?',
+    'Решение: n(Cu) = 6,4 : 64 = 0,1 моль; n(O₂) = 2,24 : 22,4 = 0,1 моль, нужно 0,05 моль, кислород в избытке. m(CuO) = 0,1 · 80 = 8 г, кислорода осталось 1,6 г. Было 6,4 + 3,2 = 9,6 г, стало 8 + 1,6 = 9,6 г: масса та же.',
+    'Чашку с песком придумали мы: записи о такой проверке нет. Задачи тоже наши, в духе задания 28 ЕГЭ и задания 22 ОГЭ.',
+  ];
+}
+
+export function card(host: HTMLElement, signal: AbortSignal, sums: () => string[] = () => []) {
   document.title = 'Лаборатория Ломоносова · 1756';
   const style = document.createElement('style');
   style.textContent = `
@@ -24,10 +66,10 @@ export function card(host: HTMLElement) {
     .lm-line { position:absolute; left:50%; bottom:4.4vh; transform:translateX(-50%); width:max-content; max-width:min(92vw,46em); font-size:clamp(18px,1.55vw,38px); letter-spacing:.012em; line-height:1.25; text-align:center; transition:opacity .45s }
     .lm-keys { position:absolute; left:50%; bottom:1.1vh; transform:translateX(-50%); width:max-content; max-width:92vw; text-align:center; font-size:clamp(14px,1vw,24px); opacity:.86; transition:opacity 1.2s }
     .lm-i { position:absolute; right:1.2vw; top:1.6vh; font-size:clamp(17px,1.3vw,32px); min-width:44px; min-height:44px }
-    .lm-tag,.lm-name { position:absolute; left:0; top:0; white-space:nowrap; text-align:center; font-size:clamp(17px,1.36vw,34px); font-variant-numeric:lining-nums tabular-nums; line-height:1.15; will-change:transform; transition:opacity .3s }
-    .lm-tag small { display:block; font-size:.74em; opacity:.9; letter-spacing:.03em }
-    .lm-tag::before,.lm-name::before { content:''; position:absolute; z-index:-1; inset:-.35em -1.1em; background:radial-gradient(closest-side,#0b0806c4,#0b080600) }
-    .lm-name { font-size:clamp(16px,1.2vw,30px) } .lm-name b { font-weight:600; color:#f0cf93 }`;
+    .lm-tag,.lm-name { position:absolute; left:0; top:0; white-space:nowrap; text-align:center; font-size:clamp(20px,1.62vw,42px); font-weight:700; text-shadow:0 0 2px #0b0806,0 1px 4px #0b0806,0 0 12px #0b0806,0 0 26px #0b0806cc; font-variant-numeric:lining-nums tabular-nums; line-height:1.12; will-change:transform; transition:opacity .3s }
+    .lm-tag small { display:block; font-size:.86em; letter-spacing:.015em }
+    .lm-tag::before,.lm-name::before { content:''; position:absolute; z-index:-1; inset:-.55em -1.5em; background:radial-gradient(closest-side,#0b0806b8,#0b080678 55%,#0b080600) }
+    .lm-name { font-size:clamp(19px,1.45vw,36px) } .lm-name b { font-weight:600; color:#f0cf93 }`;
   const box = document.createElement('div');
   box.className = 'lm';
   const add = <K extends keyof HTMLElementTagNameMap>(tag: K, name: string, text = ''): HTMLElementTagNameMap[K] => {
@@ -46,9 +88,9 @@ export function card(host: HTMLElement) {
     clearTimeout(timer);
     timer = window.setTimeout(() => { line.textContent = s; line.style.opacity = '1'; }, line.textContent ? 380 : 0);
   };
-  const next = (): void => { fact = fact + 1 < LINES.length ? fact + 1 : -1; show(fact < 0 ? story : LINES[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
+  const next = (): void => { const all = [...sums(), ...LINES]; fact = fact + 1 < all.length ? fact + 1 : -1; show(fact < 0 ? story : all[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
   about.addEventListener('click', next);
-  addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) next(); });
+  addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) next(); }, { signal });
   host.append(style, box);
   const set = (e: HTMLElement, at: [number, number] | null, html: string, dy = '.35em'): void => {
     e.style.opacity = at && html ? '1' : '0';
@@ -66,6 +108,7 @@ export function card(host: HTMLElement) {
     pot: (at: [number, number] | null, small = '', big = '') => set(pot, at, at ? `<small>${small}</small>${big}` : ''),
     name: (at: [number, number] | null, what = '', act = '') => set(name, at, at ? `${what}${act ? ` <b>${act}</b>` : ''}` : '', '-2.1em'),
     quiet(): void { keys.style.opacity = '0'; },
+    remove(): void { clearTimeout(timer); box.remove(); style.remove(); },
   };
 }
 
@@ -78,7 +121,19 @@ export function page() {
   const total = (): number => lines.reduce((s, l) => s + l.length, 0);
   return {
     canvas: c,
-    write(e: Entry, first: Entry | undefined): void {
+    write(e: Entry, first: Entry | undefined, given?: { copper: number; sand: number } | null): void {
+      if (e.mix) {
+        lines.push(e.mix === 'raw' ? `медь с песком:  ${drachms(e.grains)}` : e.mix === 'fired' ? `${e.hot ? 'из огня, горячая' : 'из огня'}:  ${drachms(e.grains)}` : `меди было:  ${grains(e.grains)}`);
+        if (e.mix === 'answer' && given) lines.push(`Клементьев:  ${given.copper} и песку ${given.sand}`);
+        while (lines.length > 9) shown -= lines.shift()!.length;
+        return;
+      }
+      if (e.vessel) {
+        const g = e.grains, how = g === 0 ? 'столько же' : g > 0 ? `прибыло ${grains(g)}` : `убыло ${grains(-g)}`;
+        lines.push(`${e.vessel === 'open' ? 'сосуд вскрыт' : e.vessel === 'fired' ? e.hot ? 'сосуд из огня, горячий' : 'сосуд из огня' : 'сосуд запаян'}:  ${e.vessel === 'sealed' && g === 0 ? 'ровно со свинцом' : how}`);
+        while (lines.length > 9) shown -= lines.shift()!.length;
+        return;
+      }
       const what = e.burnt ? (e.hot ? 'из огня, горячая' : 'из огня') : 'медь';
       lines.push(`${what}:  ${drachms(e.grains)}`);
       if (first && e.burnt && !e.hot) lines.push(e.grains > first.grains ? `прибыло ${grains(e.grains - first.grains)}` : e.grains < first.grains ? `убыло ${grains(first.grains - e.grains)}` : 'сколько было, столько и есть');

@@ -28,11 +28,12 @@
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
-import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
+import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, Builder, gun, horseAndRider, horseBody, infantryman, officer, teamHorse } from './geometry';
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
-import { extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
+import { ASTRIDE, DOWNED_GLSL, LAIN_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
+import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
@@ -130,16 +131,33 @@ export interface UnitPose {
   onTo?: boolean;
   /** L-87: a way open through the body for its own side (drill.ts gateOf()); a standing body only */
   gate?: Gate;
+  /** L-95: a squadron in its fight (drill.ts bouted()): `volley` is the second of its halt; never with a gate or a change of formation */
+  bout?: Bout;
+  /** L-96: how many of its horses in the ranks have lost their riders (they are counted in `alive`: shared/riderless.ts) */
+  riderless?: number;
 }
 
 /** A man (or a horse with its rider) where he fell: when, and which unit's dress and figure he wears. */
-export interface Fallen { x: number; z: number; yaw: number; t: number; row: number; variant: number; seed: number }
+export interface Fallen {
+  x: number; z: number; yaw: number; t: number; row: number; variant: number; seed: number;
+  /** L-96: a rider who falls alone, his horse unhurt; and where he or his horse comes from (shared/riderless.ts packFrom()) */
+  alone?: boolean; from?: number;
+}
 
 /** how far a point (from a formation's own point, m) stands from the ground it covers; 0 inside */
 const outside = (x: number, z: number, yaw: number, e: readonly number[]): number => {
   const c = Math.cos(yaw), s = Math.sin(yaw), lx = x * c + z * s, lz = z * c - x * s;
   return Math.hypot(Math.max(e[0]! - lx, 0, lx - e[1]!), Math.max(e[2]! - lz, 0, lz - e[3]!));
 };
+/* L-96: what of the rider is fixed to the horse gets a bone of its own: a horse can lose him. He is laid after the horse (geometry.ts horseAndRider()) */
+const horseLaid = new Map<string, number>();
+export function parted(g: THREE.InstancedBufferGeometry, d: 'hero' | 'near' | 'far'): THREE.InstancedBufferGeometry {
+  let n = horseLaid.get(d);
+  if (n === undefined) { const b = new Builder(); b.takes = true; horseBody(b, d); horseLaid.set(d, (n = b.bone.length)); }
+  const bone = g.getAttribute('bone');
+  for (let i = n; i < bone.count; i++) if (bone.getX(i) === B.body) bone.setX(i, ASTRIDE);
+  return g;
+}
 /* a gun with its limber, and its team: each turns as one body */
 const rigid = (s: UnitSpec): boolean => s.kind === 'gun' || !!s.team;
 
@@ -351,6 +369,41 @@ vec4 stray(float form, float n, float alive, float seed, float row, vec2 a, floa
    3 either of them on the way back */
 float gAlone = 0.0, gLed = 0.0;
 
+/* the horse in the fight (drill.ts bouted(), the same reckoning; p — how many rode out, when the clash ends, when they turn about, when they face again): how far a rider is
+   from his place, to his right and back, how far he has turned, and how far he has ridden for himself. gPace — his horse's own gait in the mêlée; gFight — how far he
+   is in it; gHome — −1 while he rides with his back to the enemy */
+float gPace = 0.0, gFight = 0.0, gHome = 1.0;
+vec4 bouted(vec4 p, float row, float n, bool flip, float seed, vec2 at, float t) {
+  float f = floor(n / 2.0) - floor(ceil(p.x / 2.0) / 2.0), i = 2.0 * (flip ? -f : f) + mod(n, 2.0), col = floor((i + 0.5) / ${MIX.rows}.0), q = i - col * ${MIX.rows}.0, rw = q - ${((MIX.rows - 1) / 2).toFixed(1)};
+  float u = 2.0 * col + 1.0, s = u < 0.0 ? -1.0 : 1.0, key = abs(u) * 11.0 + rw * s + 5.0, ka = hash11(key * 3.7), kb = hash11(key * 5.3), odd = mod(col, 2.0);
+  vec2 c0 = vec2((col + 0.5) * ${MIX.wide} + s * (ka - 0.5) * 0.9, rw * ${MIX.deep} + (odd > 0.5 ? -0.8 : 0.8) + s * (kb - 0.5) * 0.5);
+  vec2 c = c0 + vec2(2.6 * cos(p.y * 5.0) * sin(c0.y * 0.17), 3.2 * cos(p.y * 7.0) * sin(c0.x * 0.12) + 2.0 * sin(p.y * 9.0) * sin(c0.x * 0.23) - ${MIX.gap.toFixed(1)});
+  float h = hash11(seed * 83.9), late = 1.6 * h, side = u > 0.0 ? 1.0 : -1.0;
+  bool met = p.y > 0.0, flees = met && p.z <= p.y;
+  float leaves = p.y + (flees ? (${MIX.rows - 1}.0 - q) * 0.3 : 3.0 + q * 0.3), from = flees ? leaves : p.z + late, w = ${MIX.wheel}, R = ${MIX.radius}, out_ = flees ? ${MIX.out.toFixed(1)} : ${MIX.after.toFixed(1)};
+  float A = PI * smoothstep(from, from + w, t), B = PI * smoothstep(p.w + late, p.w + late + w, t);
+  vec2 d = vec2(side * R * (cos(B) - cos(A)), R * (sin(B) - sin(A)));
+  float turn = side * (flees ? B : A + B), o1 = smoothstep(-13.0, -3.0, t), o2 = smoothstep(p.w + 6.0, p.w + 16.0, t), open_ = o1 * (1.0 - o2), gone = met ? smoothstep(leaves, leaves + out_, t) : 1.0;
+  float zo = q * (${MIX.open} + 0.8 * hash11(u * 5.9 + row * 3.3 + 300.0)) + 6.0 * (hash11(u * 3.1 + row * 7.7 + 300.0) - 0.5) + 0.3 * (h - 0.5) + 3.4 * sin(at.x * 0.13 + row * 2.3) + 1.9 * sin(at.x * 0.31 + row * 4.1);
+  vec2 o = open_ * vec2(3.0 * (hash11(seed * 71.3) - 0.5) * (1.0 - 0.6 * smoothstep(-6.0, 0.0, t) * (1.0 - gone)), zo - at.y);
+  d += o;
+  float own = R * (A + B) + (zo - at.y) * (o2 - o1);
+  gHome = A > 1.5708 && B < 1.5708 ? -1.0 : 1.0;
+  if (met) {
+    float since = max(0.0, min(t, flees ? leaves : p.y + q * 0.3) - ${(MIX.into - 2).toFixed(1)}), in_ = smoothstep(-${MIX.before.toFixed(1)}, ${MIX.into.toFixed(1)}, t);
+    float ez = in_ * (1.0 - gone), ex = (q < 3.5 ? smoothstep(3.0, ${MIX.into.toFixed(1)}, t) : smoothstep(-${MIX.before.toFixed(1)}, 2.0, t)) * (1.0 - gone);
+    float on = since * since / (since + 2.0), round_ = (0.2 + 0.4 * ka) * (on + 1.45 * (sin(on * 0.55 + 6.2832 * kb) - sin(6.2832 * kb)));
+    float ring = ${MIX.ring} + 0.14 * sin(on * 0.4 + 6.2832 * ka) * min(1.0, since / 4.0), a = PI + round_, way = round_ - 2.0 * PI * floor((round_ + PI) / (2.0 * PI));
+    vec2 far = c + ring * vec2(cos(a), sin(a)) - at - o;
+    d += far * vec2(ex, ez);
+    turn += flees ? way - (way > 0.5 * PI ? way - PI : way + PI) * (A / PI) : way * (1.0 - smoothstep(leaves, leaves + 3.0, t));
+    own += ring * round_ + abs(far.y) * (in_ + (flees ? gone : -gone));
+    gFight = smoothstep(1.0, 5.0, t) * (1.0 - smoothstep(leaves - 1.0, leaves + 1.0, t));
+    gPace = t < ${(MIX.into - 2).toFixed(1)} ? 3.0 : 1.0;
+  }
+  return vec4(d, turn, own);
+}
+
 /* a skirmisher's round: where he stands in cycle k (a few metres round his place), and when he moves to the next spot */
 vec2 spot(float seed, float k) { return vec2(hash11(seed * 13.7 + k * 7.31) - 0.5, hash11(seed * 5.9 + k * 3.17) - 0.5) * vec2(7.0, 6.0); }
 
@@ -426,6 +479,11 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   vec2 ra = onA ? vec2(0.0, 1.0) : aroundOf(u8.x, u0.w, a.xy), rb = vec2(0.0, 1.0);
   if (!onA) a.xyz += st.xyz;
   a.y += ra.x; gBack = ra.x;
+  if (u6.w < -0.5) {
+    float t = uTime - u3.w;
+    vec4 b = bouted(u5, aSlot.x, n, flipA, seed, a.xy, t);
+    a.xyz += b.xyz; own = b.w; moving = u2.x > 0.5 || t < u5.w + 5.0 || t > u5.w + 6.0 && t < u5.w + 16.0 ? 1.0 : 0.0;
+  }
   vec2 pa = onA ? wa.xy - u0.xy : r2(a.xy, u0.z);
   float ya = onA ? wa.z : u0.z + a.z;
   vec2 p = pa;
@@ -502,7 +560,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     }
   }
   /* hand to hand nobody keeps his place (drill.ts press(), the same reckoning) */
-  if (!off && u2.x > 7.5) {
+  if (!off && u2.x > 7.5 && u6.w > -0.5) {
     float h1 = hash11(seed * 83.9), h2 = hash11(seed * 97.1);
     p += r2(vec2(0.34 * sin(uTime * (0.22 + 0.3 * h1) + h2 * 40.0), 0.4 + 0.42 * sin(uTime * (0.3 + 0.35 * h2) + h1 * 40.0) + a.w * (0.25 + 1.5 * h1 * h2)) * smoothstep(0.0, 6.0, uTime - u3.w) * (1.0 - smoothstep(${(CLASH - 8).toFixed(1)}, ${CLASH.toFixed(1)}, uTime - u3.w)), u0.z);
   }
@@ -858,6 +916,8 @@ void main() {
 const HORSE_VS = /* glsl */ `
 ${COMMON}
 ${FADE}
+${RIDERLESS_GLSL}
+${RIDER_GLSL({ ...B, belts: P.belts, steel: P.steel })}
 attribute float bone;
 attribute float part;
 attribute vec2 tint;
@@ -885,21 +945,29 @@ void main() {
   vec3 n = normal, p = shaven(position, n, tint.y, seed);
   /* a team's off horse (the right of a pair) carries no driver and no saddle */
   bool team = abs(U(0, row).w - 6.0) < 0.5;
-  if (team && mod(aSlot.y, 2.0) > 0.5 && (b == ${B.seat} || b == ${B.torso} || b == ${B.head} || (b >= ${B.upperArmL} && b <= ${B.musket}))) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  bool offside = team && mod(aSlot.y, 2.0) > 0.5, single = !team && riderless(U(8, row).zw, aSlot.y, U(4, row).z);
+  if (offside || single) {
+    /* L-96: nor a horse of the ranks whose rider has been shot; its saddle stays, the reins lie on it */
+    if (reinEnd(b, part)) { p += POMMEL; b = ${B.body}; }
+    else if (ofRider(b) || b == ${B.seat}) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  }
+  if (b == ${ASTRIDE}) b = ${B.body};
   /* the gait: walk (four beats), trot (diagonal pairs), gallop and charge (the hind pair, then the fore pair) — the share of
      the stride each hoof bears, the lift, and the order of the feet: fore left, fore right, hind left, hind right */
   bool goes = (gait > 0.5 && gait < 3.5) || walking > 0.5;
-  float g = walking > 0.5 && gait < 0.5 ? 1.0 : gait;
+  float g = walking > 0.5 && gait < 0.5 ? 1.0 : gait > 7.5 ? gPace : gait;
   float beta = g < 1.5 ? 0.62 : g < 2.5 ? 0.45 : g < 3.5 ? 0.3 : 0.6;
   float lift = g < 1.5 ? 0.12 : g < 2.5 ? 0.2 : 0.3;
   vec4 off = g < 1.5 ? vec4(0.25, 0.75, 0.0, 0.5) : g < 2.5 ? vec4(0.0, 0.5, 0.5, 0.0) : vec4(0.4, 0.52, 0.0, 0.12);
   float stride = max(u2.z, 0.8);
-  float ph = ((gait > 0.5 && gait < 3.5 ? u2.y : 0.0) + own) / stride + hash11(seed * 7.7) * (g > 2.5 ? 0.18 : 0.08);
+  float ph = ((gait > 0.5 && gait < 3.5 || gPace > 0.5 && gait > 7.5 ? gHome * u2.y : 0.0) + own) / stride + hash11(seed * 7.7) * (g > 2.5 ? 0.18 : 0.08);
   float d = beta * stride;
   /* the body: the gallop rocks it, the trot bounces it twice a stride; the neck nods with the walk and the gallop */
-  float pitch = goes && g > 2.5 ? 0.055 * sin(6.2831853 * (ph - 0.15)) : 0.0;
+  float pitch = (goes && g > 2.5 ? 0.055 * sin(6.2831853 * (ph - 0.15)) : 0.0) + 0.1 * gFight * max(0.0, sin(uTime * (0.9 + 0.6 * hash11(seed * 23.3)) + seed * 40.0));
   float bob = goes ? (g > 2.5 ? 0.05 * sin(6.2831853 * (ph - 0.35)) : g > 1.5 ? 0.03 * abs(sin(6.2831853 * ph)) : 0.012 * sin(12.566 * ph)) : 0.0;
   float nod = goes ? (g < 1.5 ? 0.06 * sin(12.566 * ph) : g > 2.5 ? 0.09 * sin(6.2831853 * (ph + 0.1)) : 0.02 * sin(12.566 * ph)) : 0.04 * sin(uTime * 0.3 + seed * 20.0) - 0.03;
+  /* nobody holds its head up */
+  if (single) nod -= (goes ? 0.08 : 0.24 + 0.2 * sin(uTime * 0.11 + seed * 31.0)) * (1.0 - gFight);
   vec3 piv = vec3(0.0, 1.25, 0.0);
   /* legs */
   if (b >= ${B.legFL} && b <= ${B.legHRlow} || b >= ${B.hoofFL} && b <= ${B.hoofHR}) {
@@ -933,18 +1001,26 @@ void main() {
     if (b == ${B.neck} || b == ${B.hhead}) limb(p, n, vec3(0.0, 1.36, -0.58), nod);
     if (b == ${B.tail}) limb(p, n, vec3(0.0, 1.36, 0.86), -0.35 * (g > 1.5 && goes ? 1.0 : 0.2) + 0.08 * sin(uTime * 0.8 + seed * 9.0));
     /* the rider: the sabre at the shoulder, forward at the charge; he leans into it */
-    float charge = goes && g > 2.5 ? 1.0 : 0.0;
-    if (b == ${B.foreArmR}) limb(p, n, vec3(0.22, 1.88, 0.05), 0.9 + charge * 0.4);
-    if (b == ${B.upperArmR} || b == ${B.foreArmR}) limb(p, n, vec3(0.2, 2.15, 0.05), 0.3 + charge * 1.0);
+    float charge = goes && g > 2.5 && gHome > 0.0 && gFight < 0.5 ? 1.0 : 0.0, ua = 0.3 + charge, fa = 0.9 + charge * 0.4, wa = charge > 0.5 ? -1.4 : -0.1, twist = 0.0;
+    if (gFight > 0.0) {
+      /* in the mêlée (L-95): he turns in the saddle to the adversary at his right hand, raises the sabre, cuts, and comes back to the guard, each in a time of his own; a lance thrusts */
+      float c = fract(uTime / (2.3 + 1.5 * hash11(seed * 41.3)) + hash11(seed * 59.9)), up = smoothstep(0.0, 0.3, c) * (1.0 - smoothstep(0.36, 0.46, c)), cut = smoothstep(0.36, 0.46, c) * (1.0 - smoothstep(0.55, 0.85, c));
+      vec3 to = U(6, row).z > 7.5 ? vec3(0.95 + 0.4 * cut - 0.3 * up, 1.4 - 1.0 * cut + 0.5 * up, -1.45) : vec3(1.35 + 1.3 * up - 0.3 * cut, 0.8 - 0.55 * cut, -0.35 + 1.3 * up - 1.5 * cut);
+      ua = mix(ua, to.x, gFight); fa = mix(fa, to.y, gFight); wa = mix(wa, to.z, gFight); twist = gFight * (0.75 - 0.25 * up + 0.2 * cut);
+    }
+    if (b == ${B.foreArmR}) limb(p, n, vec3(0.22, 1.88, 0.05), fa);
+    if (b == ${B.upperArmR} || b == ${B.foreArmR}) limb(p, n, vec3(0.2, 2.15, 0.05), ua);
     if (b == ${B.foreArmL}) limb(p, n, vec3(-0.22, 1.88, 0.05), 1.25 + charge * 0.2);
     if (b == ${B.upperArmL} || b == ${B.foreArmL}) limb(p, n, vec3(-0.2, 2.15, 0.05), 0.12 + charge * 0.3);
     if (b == ${B.musket}) {
       /* the grip stays in the hand, wherever the arm has taken it */
-      vec3 e = vec3(0.22, 1.88, 0.05), sh = vec3(0.2, 2.15, 0.05), t = rx(rx(vec3(0.225, 1.6, 0.03) - e, 0.9 + charge * 0.4) + e - sh, 0.3 + charge) + sh;
-      float a = charge > 0.5 ? -1.4 : -0.1;
-      p = rx(p, a) + t; n = rx(n, a);
+      vec3 e = vec3(0.22, 1.88, 0.05), sh = vec3(0.2, 2.15, 0.05), t = rx(rx(vec3(0.225, 1.6, 0.03) - e, fa) + e - sh, ua) + sh;
+      p = rx(p, wa) + t; n = rx(n, wa);
     }
-    if (b == ${B.torso} || b == ${B.head} || (b >= ${B.upperArmL} && b <= ${B.musket})) { p = rx(p - vec3(0.0, 1.7, 0.05), -0.16 * charge) + vec3(0.0, 1.7, 0.05); n = rx(n, -0.16 * charge); }
+    if (b == ${B.torso} || b == ${B.head} || (b >= ${B.upperArmL} && b <= ${B.musket})) {
+      if (twist > 0.0) { vec3 o = vec3(0.0, 0.0, 0.05); float a = b == ${B.head} ? twist * 1.25 : b == ${B.upperArmL} || b == ${B.foreArmL} ? twist * 0.5 : twist; p = ry(p - o, a) + o; n = ry(n, a); }
+      p = rx(p - vec3(0.0, 1.7, 0.05), -0.16 * charge) + vec3(0.0, 1.7, 0.05); n = rx(n, -0.16 * charge);
+    }
     p = rx(p - piv, pitch) + piv; n = rx(n, pitch);
     p.y += bob;
   }
@@ -1062,6 +1138,7 @@ varying float vFlash;
 varying float vTone;
 varying vec4 vWorn;
 varying vec4 vNap;
+${DOWNED_GLSL({ ...B, belts: P.belts, steel: P.steel }, HORSE)}
 void main() {
   if (worn < -0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // what the hat hides
   float age = uTime - aBody.w;
@@ -1069,12 +1146,11 @@ void main() {
   int b = int(bone + 0.5);
   vec3 n = normal, p = shaven(position, n, tint.y, aWho.z);
   float seed = aWho.z, k = min(1.0, age / 0.75);
-  float fall = k * k;
+  float fall = k * k, air = 0.0;
   if (aWho.w > 0.5) {
-    /* a horse goes over on its side, legs out; its rider is thrown beside it */
-    float sgn = aWho.y > 0.5 ? 1.0 : -1.0, a = sgn * 1.5707963 * fall;
-    p = rz(p, a); n = rz(n, a);
-    p.y += 0.3 * fall; p.x += sgn * 0.0;
+    /* a horse goes over on its side, its rider is thrown clear of it; or he alone falls (L-96) */
+    if (!downed(p, n, b, part, position, seed, age, aWho.w, mod(aWho.y, 2.0), air)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+    if (b == ${ASTRIDE} || reinEnd(b, part)) b = ${B.body};
   } else {
     /* the musket falls from his hands and lies beside him */
     if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
@@ -1091,6 +1167,8 @@ void main() {
   }
   p *= 0.95 + 0.09 * hash11(seed * 23.7);
   vec3 w = ry(p, aBody.z);
+  if (air > 0.0) { float o = floor(aWho.y * 0.5), a = floor(o / 100.0) * 0.09817477; w.xz += vec2(cos(a), sin(a)) * (o - 100.0 * floor(o / 100.0)) * 0.1 * air; }
+  if (aWho.w > 0.5) w.y += ground(aBody.xy + w.xz) - ground(aBody.xy);
   vec2 xz = aBody.xy + w.xz;
   w = vec3(xz.x, ground(aBody.xy) + w.y, xz.y);
   vN = ry(n, aBody.z);
@@ -1212,6 +1290,21 @@ void main() {
   vUv = position.xy;
   vW = w;
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
+}`;
+const LAIN_VS = /* glsl */ `
+${COMMON}
+${LAIN_GLSL}
+attribute vec4 aBody;
+attribute vec4 aWho;
+varying vec2 vUv;
+varying vec3 vW;
+void main() {
+  vec2 p; float age = uTime - aBody.w;
+  if (age < 0.35 || !lain(position, aWho, age, p)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  vec2 xz = aBody.xy + r2(p, aBody.z);
+  vUv = position.xy;
+  vW = vec3(xz.x, ground(xz) + 0.04, xz.y);
+  gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.0);
 }`;
 const BLOB_FS = /* glsl */ `
 varying vec2 vUv;
@@ -1451,6 +1544,8 @@ export class Crowd {
   private readonly fallenMaterial: THREE.ShaderMaterial;
   private readonly spriteGeometry: THREE.InstancedBufferGeometry;
   private readonly blobMaterial: THREE.ShaderMaterial;
+  private readonly lainMaterial: THREE.ShaderMaterial;
+  private readonly lain: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.ShaderMaterial>;
   private readonly blockMesh: THREE.Mesh;
   private readonly blockRows: THREE.InstancedBufferAttribute;
   private dirty = true;
@@ -1504,6 +1599,12 @@ export class Crowd {
     this.spriteGeometry.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
     this.spriteGeometry.setIndex([0, 1, 2, 0, 2, 3]);
     this.blobMaterial = new THREE.ShaderMaterial({ vertexShader: BLOB_VS, fragmentShader: BLOB_FS, uniforms: this.uniforms, transparent: true, depthWrite: false });
+    this.lainMaterial = new THREE.ShaderMaterial({ vertexShader: LAIN_VS, fragmentShader: BLOB_FS, uniforms: this.uniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+    this.lain = new THREE.Mesh(new THREE.InstancedBufferGeometry(), this.lainMaterial);
+    this.lain.geometry.setAttribute('position', new THREE.Float32BufferAttribute([0, 1].flatMap((k) => [-1, -1, k, 1, -1, k, 1, 1, k, -1, 1, k]), 3));
+    this.lain.geometry.setIndex([0, 2, 1, 0, 3, 2, 4, 6, 5, 4, 7, 6]);
+    this.lain.geometry.instanceCount = 0; this.lain.frustumCulled = false; this.lain.renderOrder = -1; this.lain.visible = false;
+    this.group.add(this.lain);
     /* the far blocks: a box without its floor */
     const box = new THREE.BoxGeometry(1, 1, 1);
     const quad = new THREE.InstancedBufferGeometry();
@@ -1537,6 +1638,7 @@ export class Crowd {
     for (const [model, m] of Object.entries(this.materials)) add(m, ['aSlot'], model !== 'sprite');
     add(this.blobMaterial, ['aSlot'], false);
     add(this.fallenMaterial, ['aBody', 'aWho'], true);
+    add(this.lainMaterial, ['aBody', 'aWho'], false);
     return out;
   }
 
@@ -1595,7 +1697,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const d = lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', cut = spec.cut ?? PLAIN;
     if (officers) return officer(d, spec.headgear, { cut });
     if (spec.team) return teamHorse(d, spec.headgear);
-    return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy', lod === 1) : spec.kind === 'horse' ? horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut })
+    return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy', lod === 1) : spec.kind === 'horse' ? parted(horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut }), d)
       : infantryman(d, spec.headgear, { cut, crew: !!spec.crewPerGun, pike: spec.pike });
   }
 
@@ -1679,7 +1781,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const ax = p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x;
     const blend = p.formTo ? p.blend ?? 0 : 0, gate = p.gate && !p.formTo && !wa ? gateOf(p.gate, p.form, alive, g, ax, a.z, seed, s.kind === 'horse') : null;
     const rowA = this.around ? this.aroundRow[r * 2]! : 0, rowB = this.around ? this.aroundRow[r * 2 + 1]! : 0, ra = rowA > 0 && !wa ? this.around!.back(rowA, stepOf(p.form), ax, a.z) : 0;
-    const lx = ax + oa.x + (gate ? gate.x * gate.gone : 0), lz = a.z + oa.z + ra + (gate ? gate.z * gate.gone : 0);
+    const lx0 = ax + oa.x + (gate ? gate.x * gate.gone : 0), lz0 = a.z + oa.z + ra + (gate ? gate.z * gate.gone : 0);
+    const f = p.bout && !p.formTo && !p.gate ? bouted(p.bout, r, n, !!p.flip, seed, lx0, lz0, time - (p.volley ?? 0)) : null, lx = lx0 + (f ? f.x : 0), lz = lz0 + (f ? f.z : 0);
     let x = wa ? wa.x : p.x + ca * lx - sa * lz, z = wa ? wa.z : p.z + sa * lx + ca * lz;
     if (blend > 0) {
       const b = at(p.formTo!);
@@ -1712,9 +1815,21 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       const w = led(n, s.ranks, n % s.ranks, r, time, leave, last, s.rankSpacing);
       if (w) { x += ca * w.x - sa * w.z; z += sa * w.x + ca * w.z; }
     }
-    if (p.gait === 'melee' && n >= 0) { const q = press(seed, n % s.ranks, time), t = time - (p.volley ?? 0), ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); }, e = ease(t / 6) * (1 - ease((t - CLASH + 8) / 8)); x += (ca * q.x - sa * q.z) * e; z += (sa * q.x + ca * q.z) * e; }
+    if (p.gait === 'melee' && n >= 0 && !p.bout) { const q = press(seed, n % s.ranks, time), t = time - (p.volley ?? 0), ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); }, e = ease(t / 6) * (1 - ease((t - CLASH + 8) / 8)); x += (ca * q.x - sa * q.z) * e; z += (sa * q.x + ca * q.z) * e; }
     out[0] = x; out[1] = z;
     return true;
+  }
+
+  /** L-96: the horse of number `n` in a unit's ranks has lost its rider by this second. */
+  emptySaddle(r: number, n: number): boolean {
+    const c = this.poses[r]?.riderless ?? 0;
+    return c > 0 && riderless(this.saddlesOf(r), n, c);
+  }
+  private readonly saddled = new Map<number, Saddles>();
+  private saddlesOf(r: number): Saddles {
+    let q = this.saddled.get(r);
+    if (!q) this.saddled.set(r, (q = saddles(r, this.units[r]!.men)));
+    return q;
   }
 
   /** L-75: a town stands on the field: nobody at rest stands inside what is built (a predicate: a point, m, is built over). */
@@ -1756,16 +1871,20 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 12] = FORM[p.formTo ?? p.form]; d[o + 13] = p.formTo ? p.blend ?? 0 : 0; d[o + 14] = alive; d[o + 15] = p.volley ?? -1e6;
       d[o + 16] = s.columnFiles; d[o + 17] = s.crewPerGun ?? 8; d[o + 18] = s.men; d[o + 19] = (p.free ? 1 : 0) + 0.4 * Math.min(1, Math.max(0, p.fought ?? 0));
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
-      d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0); d[o + 27] = p.flipTo ? 1 : 0;
+      d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0) + (s.lance ? 8 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;
       d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
+      if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
+      if (s.kind === 'horse') { d[o + 34] = p.riderless ?? 0; if (p.riderless) d[o + 35] = packSaddles(this.saddlesOf(r)); }
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
          formation its men are between the two: the nearest of the grounds on the way */
       const a = extentOf(p.form, alive, this.lines[r]!), up = eye.y - this.groundAt(p.x, p.z);
       if (this.around) this.aroundRow[r * 2] = d[o + 32] = this.roundHouses(s, p.on ? undefined : p.rest, p.form, alive, a, Math.hypot(eye.x - p.x, eye.z - p.z));
+      /* a squadron in its fight covers the ground of the mêlée before its front and that of its open ranks behind it */
+      if (p.bout && !p.formTo && !p.gate) { a[0] -= 4; a[1] += 4; if (p.bout.clash > 0) a[2] -= MIX.gap + MIX.rows * MIX.deep * 0.5 + 6; a[3] += MIX.rows * MIX.open; }
       let near = outside(eye.x - p.x, eye.z - p.z, p.yaw, a);
       if (p.formTo) {
         const b = extentOf(p.formTo, alive, this.lines[r]!);
@@ -2006,12 +2125,29 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       const b = fb.body.array as Float32Array, w = fb.who.array as Float32Array;
       l.items.forEach((f, j) => {
         b.set([f.x, f.z, f.yaw, f.t], j * 4);
-        w.set([this.units[f.row]!.palette, f.variant & 1, f.seed, l.spec.kind === 'horse' ? 1 : 0], j * 4);
+        w.set([this.units[f.row]!.palette, (f.variant & 1) + 2 * (f.from ?? 0), f.seed, l.spec.kind === 'horse' ? (f.alone ? 2 : 1) : 0], j * 4);
       });
       fb.body.needsUpdate = true; fb.who.needsUpdate = true;
       fb.geometry.instanceCount = l.items.length;
     }
     this.drawn.fallen = count;
+    /* the ground under them: of those in full detail, in one call */
+    const near = [...lists.values()].filter((l) => l.lod === 0).flatMap((l) => l.items), g = this.lain.geometry;
+    this.lain.visible = near.length > 0;
+    if (((g.getAttribute('aBody') as THREE.InstancedBufferAttribute | undefined)?.count ?? 0) < near.length) {
+      const n = Math.ceil(near.length * 1.5);
+      g.dispose();
+      for (const a of ['aBody', 'aWho']) { const q = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); q.setUsage(THREE.DynamicDrawUsage); g.setAttribute(a, q); }
+    }
+    let at = 0;
+    for (const fb of this.fallenBuckets.values()) {
+      const n = fb.geometry.instanceCount;
+      if (!n || !fb.key.endsWith('|0')) continue;
+      for (const a of ['aBody', 'aWho'] as const) ((g.getAttribute(a) as THREE.InstancedBufferAttribute).array as Float32Array).set(((a === 'aBody' ? fb.body : fb.who).array as Float32Array).subarray(0, n * 4), at * 4);
+      at += n;
+    }
+    g.instanceCount = at;
+    if (at) for (const a of ['aBody', 'aWho']) g.getAttribute(a).needsUpdate = true;
   }
 
   /** The terrain's shadow map (one texel per height point; red = sunlit), and the earth's curve (1 / 2R; 0 on a flat ground). */
@@ -2040,7 +2176,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     for (const fb of this.fallenBuckets.values()) fb.geometry.dispose();
     this.around?.dispose(); this.noHouses.dispose();
     for (const m of Object.values(this.materials)) m.dispose();
-    this.fallenMaterial.dispose();
+    this.fallenMaterial.dispose(); this.lainMaterial.dispose(); this.lain.geometry.dispose();
     this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();
     this.tex.dispose(); this.palTex.dispose(); this.emptyAir.dispose(); (this.uniforms.uWays!.value as THREE.Texture).dispose();
   }

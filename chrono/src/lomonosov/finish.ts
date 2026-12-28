@@ -217,6 +217,10 @@ void main() {
   f *= f * ${RANGE.fire.toFixed(1)} * flicker * s.x * s.z;
   /* the eye soon takes some of the red out of firelight */
   f = mix(vec3(dot(f, vec3(.45, .45, .1))), f, .74);
+  #ifdef HALL
+  /* where little daylight comes the map's colour is only the noise of its reckoning */
+  { float l = dot(d, vec3(.33)); d = mix(l * vec3(.985, 1.0, 1.015), d, smoothstep(.10, .34, l) * .6); }
+  #endif
   vec3 light = d * d * ${RANGE.day.toFixed(1)} * s.x * s.y + f;
   float r = texture2D(rough, vUv2).r;
   float fine = tooth(vL);
@@ -231,6 +235,12 @@ void main() {
     base = mix(base, vec3(dot(base, vec3(.33))) * vec3(1.22, 1., .84), .6) * (.72 + .62 * one) * mix(1., .30, gap);
     fine += (n3(vP.xzz * 85.) - .5) * .30 * (1. - gap) - gap * .5;
     r = mix(r, .62, .5) + .2 * gap;
+  }
+  /* smoke has settled for years above the hearth and on the wall behind it, thickest where the hood lets it by */
+  {
+    float up = smoothstep(.75, 3.1, vP.y), by = 1. - smoothstep(1.2, 5.2, distance(vP.xz, vec2(4.1, -3.3)));
+    float drift = fbm(vec3(vP.x * 1.1, vP.y * .55, vP.z * 1.1)), soot = by * (.30 + .70 * up) * smoothstep(.22, .62, drift + .22 * up) * (n.y > .8 ? .35 : 1.);
+    base = mix(base, vec3(dot(base, vec3(.33))) * vec3(.30, .26, .22), clamp(soot, 0., 1.) * .88);
   }
   #endif
   /* where the map is stretched beyond its points it has no relief to give */
@@ -336,7 +346,7 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 const HEAP_F = /* glsl */ `
-uniform float burnt, heat, time;
+uniform float burnt, heat, time, sand;
 varying vec3 vP, vL, vN;
 varying float vH;
 ${PROBE}
@@ -351,6 +361,9 @@ void main() {
   if (vH > 1.02 + (a - .5) * .25) discard;
   float shine; vec3 base = heapBase(patchy, burnt, shine);
   base *= .55 + .8 * a * (.6 + .4 * b);
+  /* grains of river sand among the filings: pale, no metal in them */
+  float grit = sand > 0. ? smoothstep(-.03, .03, sand - (.5 + (n3(vL * 1250. + 31.) - .5) * 1.7)) : 0.;
+  base = mix(base, vec3(.50, .40, .27) * (.6 + .7 * b), grit); shine *= 1. - grit;
   vec3 n = sloped(g, vP, (a * .7 + b * .3) * .0011);
   vec3 s = shade(vP + g * .002, g);
   vec4 q = airAt(vP + g * .01, n);
@@ -367,7 +380,7 @@ const GLASS = /* glsl */ `
 uniform sampler2D room;
 uniform vec2 pixel;
 uniform vec3 tint;
-uniform float depth, own;
+uniform float depth, own, turn, shine;
 varying vec3 vP;
 centroid varying vec3 vN;
 varying vec2 vUv2;
@@ -379,16 +392,21 @@ void main() {
   float far = distance(cameraPosition, vP);
   vec2 uv = gl_FragCoord.xy * pixel;
   /* a thin wall bends little, a drop or a full phial turns the room over */
-  vec2 bend = side.xy * mix(.012, .085, own) * (1. + 2. * (1. - nv)) / far;
+  vec2 bend = side.xy * mix(turn, .085, own) * (1. + 2. * (1. - nv)) / far;
+  #ifdef FILL
+  /* what fills a vessel is drawn before the vessel, and shows the room only as a ball of water does */
+  vec3 through = around(vP, refract(-v, n, .66), 3.4) * .95 + around(vP, -v, 4.) * .15;
+  #else
   vec3 through = textureLod(room, clamp(uv - bend, .002, .998), own * 1.5).rgb;
   through = mix(through, around(vP, refract(-v, n, .66), 3.) * .8, own * .55);
+  #endif
   float path = depth * mix(1. + 1.8 * (1. - nv), .55 + .9 * nv, own);
   through *= pow(tint, vec3(path));
   float F = .04 + .96 * pow(1. - max(nv, .1), 5.);
   vec3 spec = around(vP, reflect(-v, n), .4) * F * 1.15;
   /* the wall seen edge on is dark, its very lip light */
   through *= 1. - .55 * smoothstep(.42, .06, nv) * (1. - own * .5);
-  gl_FragColor = vec4(through + spec, 1.);
+  gl_FragColor = vec4(through + spec * shine + (shine - 1.) * .03 * (1. - nv), 1.);
 }`;
 
 const SHEET = /* glsl */ `
@@ -410,6 +428,9 @@ void main() {
 }`;
 
 
+/** liquids that stand in a glass */
+export const FILLS = new Set(['vitriol', 'pale']);
+
 const COAL = /* glsl */ `
 uniform float time, crust;
 varying vec3 vP;
@@ -418,7 +439,7 @@ varying vec2 vUv2;
 ${NOISE}
 void main() {
   vec3 n = normalize(vN), v = normalize(cameraPosition - vP);
-  float veins = fbm(vP * mix(vP.x > 1.5 ? 21. : 62., 260., crust));
+  float veins = fbm(vP * mix(vP.x > 1.5 ? 38. : 62., 260., crust));
   float breath = fbm(vec3(vP.x * 9., vP.y * 9. - time * .11, vP.z * 9. + time * .07));
   float heat = smoothstep(.72, .30, veins + (breath - .5) * -.55 + crust * .06);
   heat *= .72 + .28 * clamp(1. - n.y, 0., 1.) + .25 * (1. - abs(dot(n, v)));
@@ -490,8 +511,8 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     });
     const full = ['vitriol', 'pale', 'seaglass', 'beryl', 'ruby', 'crystal'].includes(p.mat);
     return new T.ShaderMaterial({
-      vertexShader: VERT, fragmentShader: GLASS, side: full ? T.FrontSide : T.DoubleSide,
-      uniforms: { ...box(p), probe, flicker, room: { value: room }, pixel, tint: { value: new T.Color(parseInt(p.tint ?? 'ffffff', 16)) }, depth: { value: full ? 1.15 : .8 }, own: { value: full ? 1 : 0 } },
+      vertexShader: VERT, fragmentShader: GLASS, defines: FILLS.has(p.mat) ? { FILL: '' } : {}, side: full ? T.FrontSide : T.DoubleSide,
+      uniforms: { ...box(p), probe, flicker, room: { value: room }, pixel, tint: { value: new T.Color(parseInt(p.tint ?? 'ffffff', 16)) }, depth: { value: full ? 1.15 : .8 }, own: { value: full ? 1 : 0 }, /* the vessel is blown thin: what lies in it is seen where it lies */ turn: { value: p.item ? .0014 : .003 }, shine: { value: p.item === 'shards' ? 5 : 1 } },
     });
   }
   const depth = (p: Part): T.Material => new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'void main() { gl_FragColor = vec4(0.); }', side: T.DoubleSide, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, uniforms: box(p) });
@@ -515,7 +536,7 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
   })();
   /** a hill of filings; set radius, height, burnt and heat as it changes */
   function heap(seed: number, mine: T.Vector2) {
-    const u = { ...mirror, look, chance: CHANCE, time, mine: { value: mine }, seed: { value: seed }, radius: { value: .02 }, height: { value: .005 }, rim: { value: 0 }, burnt: { value: 0 }, heat: { value: 16 } };
+    const u = { ...mirror, look, chance: CHANCE, time, mine: { value: mine }, seed: { value: seed }, radius: { value: .02 }, height: { value: .005 }, rim: { value: 0 }, burnt: { value: 0 }, heat: { value: 16 }, sand: { value: 0 } };
     const m = new T.Mesh(disc, new T.ShaderMaterial({ vertexShader: HEAP_V, fragmentShader: HEAP_F, uniforms: u }));
     m.frustumCulled = false;
     return { mesh: m, u };

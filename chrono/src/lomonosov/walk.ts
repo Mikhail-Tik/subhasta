@@ -30,6 +30,8 @@ export class Walk {
   /** how far the shoulder of a reaching arm has pulled the body after it */
   readonly pull = new T.Vector3();
   moving = 0;
+  /** a start at a sudden noise, 1 to 0 */
+  shock = 0;
 
   look(dx: number, dy: number): void { this.face = null; this.yaw -= dx; this.pitch = Math.max(-1.12, Math.min(.72, this.pitch - dy)); }
   glance(x: number, y: number): void { this.tx = x; this.ty = y; }
@@ -94,6 +96,7 @@ export class Walk {
     this.bob += went * dt * 7.4;
     /* over the table one bends a little; elsewhere one stands up */
     const desk = this.atTable() ? 1 : 0, high = 1.42 * desk + TALL * (1 - desk);
+    this.shock *= Math.exp(-dt * 5);
     this.high += (high - this.high) * (1 - Math.exp(-dt * 3));
     this.near += (this.nearTo - this.near) * (1 - Math.exp(-dt * 5));
     if (this.moving > .3 && this.nearTo > 0) this.nearTo = Math.max(0, this.nearTo - dt * 1.5);
@@ -107,7 +110,9 @@ export class Walk {
   place(camera: T.PerspectiveCamera): void {
     const yaw = this.yaw - this.gx * .13, pitch = this.pitch - this.gy * .085;
     camera.position.copy(this.eye);
-    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+    const s = this.shock;                              // the head goes back a little and comes to rest
+    camera.rotation.set(pitch + s * .035 * Math.cos(s * 9), yaw - s * .018, s * .006 * Math.sin(s * 14), 'YXZ');
+    camera.position.y += s * .008; camera.position.z += s * .02;
     if (this.near > .001) {
       const d = this.aim.clone().sub(this.eye), l = d.length(), go = Math.max(0, l - .40) * this.near;
       camera.position.addScaledVector(d.normalize(), go);

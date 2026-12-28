@@ -15,9 +15,15 @@ export interface Experiment {
     look: [[number, number, number], [number, number, number], [number, number, number]];
     name: string; filings: string; dish: string;
   };
+  /** the metal in the sealed vessel, grains, and how fast its thin layer turns */
+  vessel: { metal: number; pace: number };
+  /** dishes of copper and sand, a hundred grains each: grains of copper in them, one after another */
+  mixed: number[];
   /** the weights that stand on the left pan at the start */
   start: Weight[];
-  say: Record<'start' | 'pour' | 'level' | 'fire' | 'turned' | 'unwritten' | 'same' | 'other' | 'again' | 'more' | 'less' | 'even', string>;
+  say: Record<'start' | 'pour' | 'level' | 'fire' | 'turned' | 'unwritten' | 'same' | 'other' | 'again' | 'more' | 'dull' | 'less' | 'even'
+    | 'beside' | 'closed' | 'scales' | 'heating' | 'partly' | 'cool' | 'steady' | 'tip' | 'rush' | 'gained' | 'burst' | 'another'
+    | 'calls' | 'mixed' | 'sand' | 'now' | 'ask' | 'right' | 'wrong' | 'added' | 'spilt' | 'exam', string>;
 }
 
 export const COPPER: Experiment = {
@@ -27,6 +33,8 @@ export const COPPER: Experiment = {
     look: [[.72, .27, .13], [.20, .055, .035], [.018, .016, .017]],
     name: 'медь', filings: 'медные опилки', dish: 'чашка с медью',
   },
+  vessel: { metal: 20, pace: 1.15 },
+  mixed: [72, 84, 60, 76, 88, 64],
   start: ['g60', 'g40'],
   say: {
     start: 'На левой чаше сто гран. Сколько меди их уравновесит?',
@@ -39,7 +47,30 @@ export const COPPER: Experiment = {
     other: 'Та же медь. Весы стоят не так, как раньше.',
     again: 'Снова ровно. Запишите и это.',
     more: 'Была медь, стал чёрный порошок. И он тяжелее. Откуда лишнее?',
+    dull: 'Медь потемнела. И она тяжелее. Откуда лишнее?',
     less: 'Стало меньше, чем было. Куда делось?',
     even: 'Сколько было, столько и стало.',
+    beside: 'Рядом та же медь, запаянная в стекле.',
+    closed: 'Та же медь, но горлышко заплавлено. Войти сюда нечему.',
+    scales: 'Свинец отлит под вес сосуда. Стоят ровно.',
+    heating: 'Огонь снаружи. Медь внутри.',
+    partly: 'Часть меди почернела. Дальше не идёт.',
+    cool: 'Медь горела. Стал ли сосуд тяжелее?',
+    steady: 'Медь почернела, а весы стоят, как стояли.',
+    tip: 'Горлышко можно надломить.',
+    rush: 'Что-то вошло со свистом.',
+    gained: 'Прибыло только сейчас, у открытого горлышка. Так откуда лишнее?',
+    burst: 'Сосуд разорвало.',
+    another: 'Клементьев заплавил другой.',
+    calls: 'Клементьев у очага что-то смешивает.',
+    mixed: 'Клементьев смешал медь с песком и не говорит, чего сколько.',
+    sand: 'Песок в огне не изменится. А медь?',
+    now: 'Сколько в чашке теперь?',
+    ask: 'Сколько же здесь было меди? Положите столько гирь на левую чашу и запишите.',
+    right: 'У Клементьева записано столько же. Песок вы не отделяли, медь выдал вес.',
+    wrong: 'У Клементьева записано {n}.',
+    added: 'У Клементьева записано {n}, но вы подсыпали меди из плошки.',
+    spilt: 'У Клементьева записано {n}, но часть просыпалась.',
+    exam: 'Похожие задачи бывают на экзамене. Разбор: «Что здесь известно».',
   },
 };

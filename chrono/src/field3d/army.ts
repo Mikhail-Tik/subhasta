@@ -19,7 +19,7 @@ import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing,
 import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
-import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, evenly, extentOf, GATE, mirror, slotOf, waveOf, type WaveStep } from './drill';
+import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, evenly, extentOf, GATE, mirror, MIX, rideOf, slotOf, type Bout, waveOf, type WaveStep } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { ALL_LOADED, VOLLEY_AT } from './shared/hold';
@@ -29,6 +29,7 @@ import { type Bend, type Block, block as groundBlock, blockOf, goRound, MOST_ASI
 import { both, type Cut as Through, cutOf as wayCut, type Goer, openFor, type Standing, type Way as Opening } from './shared/passage';
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import { marksOf, powderAfter, roadIn } from './shared/worn';
+import { alone, packFrom, saddleOf, saddles } from './shared/riderless';
 import { EDGE } from './river';
 import type { Ground } from './ground';
 import { NIGHTS } from './night';
@@ -48,6 +49,8 @@ interface Part {
   bat?: Part;
   /** its share of the unit's losses (by its men and its place), and the seconds its men fall */
   weight: number; falls: number[];
+  /** L-96: of a squadron: how many of its first j to fall left their horses in the ranks (shared/riderless.ts) */
+  empty?: Uint16Array;
 }
 export interface ArmyUnit {
   u: BattleUnit;
@@ -93,6 +96,8 @@ interface Way { x: number; z: number; dx: number; dz: number; L: number; head: n
    second it sets off, how fast it goes, m/s, and the second it comes */
 /* L-88: a wave of an attack: from when to when, and its steps (drill.ts waveOf()) */
 interface Wave { at: number; to: number; steps: WaveStep[] }
+/* L-95: a squadron's part in a fight: when it sets off, halts and is back; along `yaw` from its place, leg after leg (`way` m from `from`, `for` s from `t`); how far behind its place it needs clear ground */
+interface Ride { at: number; halt: number; to: number; yaw: number; behind: number; bout: Bout; legs: { t: number; for: number; from: number; way: number; at(sec: number): { s: number; v: number } }[] }
 interface Over { way: number; form: number; off: number; v: number; came: number }
 interface Track { start: { x: number; z: number; at: Stand; lay: number }[]; lay: number[]; ways: Way[][] }
 
@@ -108,9 +113,12 @@ const BROOK = 0.5;
 const NOBACK = { x: 0, z: 0 };
 /* L-78: how far a battalion goes for the enemy's line, how near the points come, how long they fight, and how often it is tried, m and s (ours) */
 const REACH = 340, POINT = 2.3, EVERY = 1100;
-const SHORT = 110, HELD = 900, APART = 200;
+const SHORT = 110, HELD = 900, HELD_HORSE = 1300, APART = 200;
 /* L-88: how near the enemy must stand for a battalion to go at him, the most it goes, m, and how often, s (ours) */
 const STORM = 700, BACK_MOST = 190, AGAIN = 1560;
+/* L-95 (ours): how far a squadron rides for an enemy squadron and for foot, how near the foot it comes, how often it is tried, m and s; how far the beaten side goes behind
+   its place and how far it is ridden after, m */
+const RIDE = { horse: 460, foot: 560, short: 62, chain: 30, least: 58, again: 660, behind: 85, after: 80 } as const;
 const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d);
@@ -143,6 +151,8 @@ export const ARMY_NOTES: readonly string[] = [
   'Волны атаки — реконструкция. Об атаке на флеши источник говорит: головные части французских колонн, поражаемые картечью и огнём егерей, «были опрокинуты в лес несколько раз» (М. И. Богданович. История Отечественной войны 1812 года. Т. 2. СПб., 1859, с. 178). Поэтому батальон первой линии наступающей части идёт вперёд, останавливается под огнём, подаётся назад, откатывается толпой и снова строится на своём месте. Который, когда, сколько раз и на сколько шагов — наше допущение; место и минута записи не меняются.',
   'Следы похода и боя — реконструкция: у каждого своя мера пыли (в холодные месяцы — грязи), выгоревшего сукна и пороховой копоти, у немногих нет кивера или видна повязка; цвета формы — по источнику. О пыли под Смоленском пишет очевидец, художник Х. В. Фабер дю Фор: колонны на дальних холмах поднимали «вихри пыли» (изд. 1895 г., с. 85, перевод редакции). Кто именно и сколько — наше допущение.',
   'Войска в городе — реконструкция: запись даёт место части, а не каждого человека, и ряды обходят дома. Ряд, перед которым стоит дом, продолжается за ним; стрелок в цепи у стены держится своего места.',
+  'Конный бой — реконструкция. О бое у кургана 26 августа (7 сентября) 1812 года источник говорит: «атаки следовали за атаками» (Военная энциклопедия. Т. 5. СПб., 1911, статья «Бородино», с. 19–31). Поэтому эскадрон первой линии идёт на конницу, стоящую перед ним, рысью, потом галопом. Всадники рубятся один на один, меньше чем через минуту одна сторона уходит, другая её преследует, и обе собираются снова. Через лес, ручей и цепь стрелков эскадрон не атакует. То же пишет очевидец из 4-го кавалерийского корпуса Великой армии Л. Рот фон Шрекенштейн: русская конница налетала на артиллерию «с переменным успехом» (Die Kavallerie in der Schlacht an der Moskwa. Мюнстер, 1855, с. 102, перевод редакции). Который эскадрон, когда, сколько раз и кто взял верх — наше допущение.',
+  'Лошади без всадников — реконструкция по свидетельству очевидца. Л. Рот фон Шрекенштейн видел при Бородине, что лошади «ещё долго проделывали в строю все движения, когда их всадники были убиты», и что даже тяжело раненные чаще всего шли за своими полками (изд. 1855 г., с. 101, прим. 71, перевод редакции). Поэтому часть всадников падает одна, а их лошади с пустым седлом остаются в рядах. Каждая такая лошадь принадлежит павшему из счёта потерь; сколько их и где они стоят — наше допущение.',
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
   'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, залп каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
@@ -209,6 +219,7 @@ export class Army {
   private readonly ahead = new Map<ArmyUnit, number[][]>();
   /** L-76: the ground taken by those who stand, and how each part goes round them on each leg */
   private standing = new Taking();
+  private chains = new Taking();   // the skirmishers' ground, the same way
   private readonly bends = new Map<ArmyUnit, (Bend | null)[][]>();
   /** … and the parts that wind their way between the others as a column */
   private readonly files = new Map<ArmyUnit, Over[][]>();
@@ -320,6 +331,7 @@ export class Army {
     this.assaults();
     this.passages();
     this.attacks();
+    this.rides();
     /* the columns that go over a bridge: their ways are the figures' shader's too (L-69) */
     for (const a of this.units) if (this.plans.get(a.u.id)!.legs.some((l) => l.over)) this.track(a);
     if (this.ways.lines.length) crowd.setWays(this.ways);
@@ -423,7 +435,13 @@ export class Army {
       /* a place reached by an attack: the front is the attack's own direction (the enemy may stand on the very spot) */
       const into = legs[i - 1];
       /* … unless it led away from him: who takes a hill behind him does not turn his back to the enemy (L-81) */
-      if (into?.attack && into.D >= 300 && !Number.isNaN(into.travel) && Math.cos(into.travel - Math.atan2(vx, -vz)) > -0.7) return into.travel;
+      if (into?.attack && into.D >= 300 && !Number.isNaN(into.travel)) {
+        if (Math.cos(into.travel - Math.atan2(vx, -vz)) > -0.7) return into.travel;
+        /* L-95: … nor does horse turn from the enemy it has just ridden at, who is before it still when it comes (where the day's later records put that enemy is another matter) */
+        let near = 600, to = NaN;
+        if (horse) for (const e of unitsAt(this.b, r.m)) if (e.u.side !== u.side && !e.stale) { const p = g.toLocal(e.lat, e.lng), d = Math.hypot(p.x - r.x, p.z - r.z); if (d < near) { near = d; to = Math.atan2(p.x - r.x, -(p.z - r.z)); } }
+        if (near < 600 && Math.cos(into.travel - to) > 0.5) return into.travel;
+      }
       return Math.atan2(vx, -vz);
     });
     /* an attack over a step of a hundred metres or two (within the error of the records) does not turn the front */
@@ -487,7 +505,7 @@ export class Army {
       for (const q of s.at) taking.add(q.b, q.from, q.to);
     }
     /* the chains of skirmishers: ahead of the battalion, where no body stands and no other chain is out */
-    const chains = new Taking();
+    const chains = (this.chains = new Taking());
     for (const a of this.units) this.ahead.set(a, this.laid.get(a)!.map((r) => r.map(() => AHEAD)));
     for (const s of stands) for (const k of s.own) {
       const part = s.a.parts[k]!, plan = this.plans.get(s.a.u.id)!, box = extentOf('open', part.men, { ...part.spec, crewPerGun: 8 });
@@ -501,7 +519,7 @@ export class Army {
         if (n < least) { least = n; best = d; }
         if (!n) break;
       }
-      for (const q of at(best)) chains.add(q.b, q.from, q.to);
+      for (const q of at(best)) chains.add(q.b, q.from, q.to, s.a);
       for (const q of s.at) this.ahead.get(s.a)![q.i]![k] = best;
     }
   }
@@ -533,7 +551,7 @@ export class Army {
     /* the ground of who stands is his: he is placed first, and of the attackers who came first */
     const comes = (g: { a: ArmyUnit; i: number }): number => Number(this.plans.get(g.a.u.id)!.recs[g.i]!.state === 'attacking');
     for (const g of [...groups.values()].sort((p, q) => comes(p) - comes(q) || p.from - q.from || p.a.men - q.a.men || this.index.get(p.a)! - this.index.get(q.a)!)) {
-      const s = Math.sin(g.yaw), c = Math.cos(g.yaw), foes = done.filter((e) => e.side !== g.a.u.side), attacks = comes(g) > 0;
+      const s = Math.sin(g.yaw), c = Math.cos(g.yaw), foes = done.filter((e) => e.side !== g.a.u.side), attacks = comes(g) > 0, HOLD = g.a.u.arm === 'cavalry' ? HELD_HORSE : HELD;
       /* each battalion by the enemy before it, the foremost first; who stands behind it goes back with it */
       const own = attacks && foes.length ? g.stands.filter((q) => !q.seat).map((q) => { const b = q.at[0]!.b, co = Math.abs(b.c * c + b.s * s), si = Math.abs(b.s * c - b.c * s); return { q, x: c * b.x + s * b.z, z: s * b.x - c * b.z, hx: b.hx * co + b.hz * si, back: 0 }; }).sort((p, q) => q.z - p.z) : [];
       own.forEach((o, k) => {
@@ -547,9 +565,9 @@ export class Army {
             const co = Math.abs(b.c * c + b.s * s), si = Math.abs(b.s * c - b.c * s), ce = Math.abs(e.b.c * c + e.b.s * s), se = Math.abs(e.b.s * c - e.b.c * s);
             if (Math.abs(x) > b.hx * co + b.hz * si + e.b.hx * ce + e.b.hz * se + 20) continue;
             const between = ahead - (b.hz * co + b.hx * si) - (e.b.hz * ce + e.b.hx * se);
-            if (between < SHORT && ahead > -HELD) need = Math.max(need, SHORT - between);
+            if (between < SHORT && ahead > -HOLD) need = Math.max(need, SHORT - between);
           }
-          if (need < 1 || o.back + need > HELD) break;
+          if (need < 1 || o.back + need > HOLD) break;
           o.back += need;
         }
       });
@@ -567,8 +585,8 @@ export class Army {
         return L <= Math.max(leg.going * (o.q.a.parts[k]!.kind === 'horse' ? 8 : 2), Math.hypot(q.x - there.x, q.z - there.z), leg.D);
       });
       let share = 1, more = 0;
-      while (more < HELD && !own.every((o) => inTime(o, 1, more))) more += 25;
-      if (more >= HELD) more = 0;
+      while (more < HOLD && !own.every((o) => inTime(o, 1, more))) more += 25;
+      if (more >= HOLD) more = 0;
       for (const o of own) o.back += more;
       while (share > 0.05 && !own.every((o) => inTime(o, share))) share -= 0.1;
       if (share <= 0.05) share = 0;
@@ -701,6 +719,117 @@ export class Army {
         }
       }
     }
+  }
+  /* L-95: the horse of the first line does not stand before the enemy for hours. Squadron after squadron rides at him: at horse both sides ride out, mix, and one gives way with the
+     other after it; at foot it wheels off short of the bayonets. Then it falls in behind its place and comes up again. Never through anybody who stands, over a brook or a
+     wall, nor while it lets its own through. A general rule */
+  private readonly fights = new Map<Part, Ride[]>();
+  private grown: ((x: number, z: number) => number) | null = null;
+  /** Where the place has woods and yards, 0..1 (field3d/cover.ts), known only after the army stands: horse doesn't ride through them. */
+  woods(cover: { wood: Float32Array; yard: Float32Array; at(ch: Float32Array, x: number, z: number): number }): void {
+    this.grown = (x, z) => Math.max(cover.at(cover.wood, x, z), cover.at(cover.yard, x, z));
+    this.rides();
+  }
+  private clear(l: { x: number; z: number; yaw: number }, lo: number, hi: number, hx: number): boolean {
+    const f = this.grown, s = Math.sin(l.yaw), c = Math.cos(l.yaw), n = Math.ceil((hi - lo) / 10);
+    if (f) for (let u = -hx; u <= hx; u += hx / 3) for (let k = 0; k <= n; k++) { const v = lo + ((hi - lo) * k) / n; if (f(l.x + c * u + s * v, l.z + s * u - c * v) > 0.25) return false; }
+    return true;
+  }
+  private rides(): void {
+    interface Stands { a: ArmyUnit; part: Part; from: number; to: number; x: number; z: number; yaw: number; attacks: boolean; i: number; at: number }
+    const all: Stands[] = [], taken = new Map<Part, [number, number][]>(), ground = new Taking();
+    this.fights.clear();
+    for (const a of this.units) {
+      const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, { ways } = this.track(a);
+      a.parts.forEach((part, k) => {
+        if ((part.kind !== 'foot' && part.kind !== 'gun' && part.kind !== 'horse') || !part.first || part.loose) return;
+        if (part.kind === 'horse') taken.set(part, (this.gates.get(part.row) ?? []).map((q) => [q.open, q.shut]));
+        p.recs.forEach((r, i) => {
+          if (r.state !== 'attacking' && r.state !== 'defending' && r.state !== 'deployed') return;
+          const { from, to } = this.stays(p, ways[i - 1]?.[k], i);
+          if (to - from > 200) all.push({ a, part, from, to, ...laid[i]![k]!, attacks: r.state === 'attacking', i, at: a.parts.filter((e, j) => j < k && e.kind === part.kind && e.first).length });
+        });
+      });
+    }
+    const horse = all.filter((q) => q.part.kind === 'horse'), idle = (q: Part, from: number, to: number): boolean => !taken.get(q)!.some(([x, y]) => x < to && y > from);
+    for (const l of horse.filter((q) => q.attacks)) {
+      const near: { e: Stands; d: number; yaw: number }[] = [], s = Math.sin(l.yaw), c = Math.cos(l.yaw);
+      let foot: Stands | null = null, clear = Infinity;
+      for (const e of all) {
+        if (e.a.u.side === l.a.u.side || Math.min(e.to, l.to) - Math.max(e.from, l.from) < 200) continue;
+        const dx = e.x - l.x, dz = e.z - l.z, d = Math.hypot(dx, dz), yaw = Math.atan2(dx, -dz), ahead = s * dx - c * dz;
+        if (e.part.kind === 'horse') { if (d > RIDE.least && d < RIDE.horse && Math.abs(wrap(yaw - l.yaw)) < 0.55 && Math.abs(wrap(yaw + Math.PI - e.yaw)) < 0.65) near.push({ e, d, yaw }); }
+        else if (ahead > 0 && ahead < RIDE.foot && Math.abs(c * dx + s * dz) < (l.part.front + e.part.front) / 2 + 40 && ahead < clear) { clear = ahead; foot = e; }
+      }
+      /* horse before foot, and the nearer before the farther; before foot straight on, short of whoever is nearest */
+      near.sort((p, q) => p.d - q.d);
+      if (foot && clear > RIDE.short + 45) near.push({ e: foot, d: clear, yaw: l.yaw });
+      if (!near.length) continue;
+      const line = horse.filter((q) => q.a === l.a && q.i === l.i), turn = ((l.at * 5 + Math.floor(hash11(this.index.get(l.a)! * 3.3 + l.i * 1.7) * line.length)) % line.length) / line.length;
+      for (let n = 0, at = l.from + 40 + turn * RIDE.again; at < l.to; n++, at += RIDE.again * (0.8 + 0.4 * hash11(l.part.seed * 5.3 + n * 0.37))) {
+        const h = (k: number): number => hash11(l.part.seed * 4.1 + n * 0.61 + k + l.from * 1.3e-3);
+        tries: for (const { e, d, yaw } of near) for (const back of e.part.kind === 'horse' ? [RIDE.behind, 50] : [RIDE.behind]) {
+          const on = e.part.kind === 'horse', clash = on ? Math.round(320 + 180 * h(0.7)) / 10 : 0, wins = ((this.fights.get(l.part)?.length ?? 0) + (hash11(l.part.seed * 4.1 + 0.3) < 0.5 ? 1 : 0)) % 2 === 0;   // «с переменным успехом»: by turns
+          /* who attacks rides the longer way; the two halt on both sides of one point, `gap` from it each */
+          const all_ = d - 2 * MIX.gap, mine = on ? Math.max(12, all_ * (0.5 + 0.12 * h(0.9))) : Math.min(d - RIDE.short, this.toChain(l, d, at) - RIDE.chain), theirs = all_ - mine;
+          if (!on && mine < RIDE.least * 0.75) continue;
+          const me = this.rideFor(l, at, yaw, mine, clash, wins, on ? theirs : 0, back), foe = on ? this.rideFor(e, 0, yaw + Math.PI, theirs, clash, !wins, mine, back) : null;
+          if (foe) { const by = me.halt - foe.halt; foe.at += by; foe.halt += by; foe.to += by; if (foe.at < e.from + 20 || foe.to > e.to - 20 || !idle(e.part, foe.at - 40, foe.to + 30)) continue; }
+          if (me.to > l.to - 20 || !idle(l.part, me.at - 40, me.to + 30)) continue;
+          /* the ground of it all is free but for the two themselves: the ground between them, and each one's behind its own place */
+          const from = Math.min(me.at, foe?.at ?? Infinity), to = Math.max(me.to, foe?.to ?? 0), wide = Math.max(l.part.front, on ? e.part.front : 0) / 2 + 5, own = [l, ...(foe ? [e] : [])].map((q) => groundBlock(q.x, q.z, q.yaw, 1, 0.3));
+          const way = (q: { x: number; z: number }, w: number, lo: number, hi: number, hx: number): { b: Block; q: { x: number; z: number; yaw: number }; lo: number; hi: number; hx: number } => ({ b: groundBlock(q.x + (Math.sin(w) * (lo + hi)) / 2, q.z - (Math.cos(w) * (lo + hi)) / 2, w, hx, (hi - lo) / 2), q: { ...q, yaw: w }, lo, hi, hx });
+          const ways = [way(l, yaw, 0, foe ? d : mine + 14, wide), way(l, l.yaw, -me.behind, 0, l.part.front / 2 + 4), ...(foe ? [way(e, e.yaw, -foe.behind, 0, e.part.front / 2 + 4)] : [])];
+          if (ways.some(({ b, q, lo, hi, hx }) => this.standing.near(b, from, to).some((t) => touch(b, t) && !own.some((o) => touch(t, o))) || !ground.free(b, from, to, 0) || !this.chains.free(b, from, to, 0) || !this.open(q, lo || hi, hx) || !this.clear(q, lo, hi, hx))) continue;
+          for (const w of ways) ground.add(w.b, from, to);
+          for (const [q, r] of [[l.part, me], ...(foe ? [[e.part, foe]] : [])] as [Part, Ride][]) { taken.get(q)!.push([r.at, r.to]); (this.fights.get(q) ?? this.fights.set(q, []).get(q)!).push(r); }
+          break tries;
+        }
+      }
+    }
+    for (const list of this.fights.values()) list.sort((p, q) => p.at - q.at);
+  }
+  /* how far ahead of a squadron, up to `far` m, the enemy's chain of skirmishers is out in those minutes */
+  private toChain(l: { a: ArmyUnit; part: Part; x: number; z: number; yaw: number }, far: number, at: number): number {
+    const s = Math.sin(l.yaw), c = Math.cos(l.yaw), lane = groundBlock(l.x + (s * far) / 2, l.z - (c * far) / 2, l.yaw, l.part.front / 2 + 5, far / 2);
+    let least = far;
+    for (const t of this.chains.near(lane, at, at + 120)) if (touch(lane, t) && (t as Block & { own: ArmyUnit }).own.u.side !== l.a.u.side) least = Math.min(least, s * (t.x - l.x) - c * (t.z - l.z) - t.hz * Math.abs(Math.cos(t.yaw - l.yaw)) - t.hx * Math.abs(Math.sin(t.yaw - l.yaw)));
+    return least;
+  }
+  /* one squadron's part in it: out at a growing pace to its halt, `out` m from its place; then after the enemy and home, or back behind its place, and up to it when it has fallen in */
+  private rideFor(l: { part: Part; x: number; z: number; yaw: number }, at: number, yaw: number, out: number, clash: number, wins: boolean, theirs: number, back: number): Ride {
+    const go = rideOf(out, 8, 130), legs: Ride['legs'] = [], h = hash11(l.part.seed * 8.7 + at * 1e-3), met = clash > 0;
+    let t = go.t, s = out;
+    const ride = (gone: number, top: number): void => { const r = rideOf(Math.abs(gone), top); legs.push({ t, for: r.t, from: s, way: gone, at: r.at }); t += r.t; s += gone; }, halt = go.t;
+    legs.push({ t: 0, for: go.t, from: 0, way: out, at: go.at });
+    let turn: number, face: number, behind: number;
+    if (met && wins) {
+      behind = 26; t += clash + 3; ride(Math.min(RIDE.after, theirs + 2 * MIX.gap + back - 45), 5); turn = t - halt; t += 2; ride(-s, 4.6); face = t - halt; t += 20;
+    } else {
+      /* thrown back, or off from before the bayonets: behind its place, there it falls in, and at a walk to its place again */
+      behind = met ? back : 45 + 40 * h; turn = met ? clash : -0.5; t += met ? clash + 1.5 : 2.2; ride(-s - behind, met ? 7 : 6); face = t - halt; t += 40 + 40 * h; ride(behind, 1.6); t += 4; behind += 26;
+    }
+    return { at, halt: at + halt, to: at + t, yaw, legs, behind, bout: { count: 0, clash, turn, face } };
+  }
+  /* the squadron's fight at this second */
+  private ridden(part: Part, pose: UnitPose, sec: number): void {
+    const q = this.fights.get(part)?.find((e) => sec >= e.at && sec < e.to);
+    if (!q) return;
+    const t = sec - q.at, ease = (v: number): number => { const w = Math.min(1, Math.max(0, v)); return w * w * (3 - 2 * w); };
+    let s = 0, v = 0;
+    for (const e of q.legs) if (t >= e.t) { const r = e.at(Math.min(e.for, t - e.t)); s = e.from + Math.sign(e.way) * r.s; v = t < e.t + e.for ? r.v : 0; }
+    /* before its place along the line to the enemy, behind it straight back; it wheels to him on the way out and to its own front on the way in */
+    const off = wrap(q.yaw - pose.yaw), home = pose.yaw, out = q.halt - q.at;
+    if (s >= 0) { pose.x += Math.sin(q.yaw) * s; pose.z -= Math.cos(q.yaw) * s; }
+    else for (let u = 0; u > s; u -= 2) { const d = Math.max(s - u, -2), w = home + off * ease(1 + (u + d / 2) / 24); pose.x += Math.sin(w) * d; pose.z -= Math.cos(w) * d; }
+    pose.odometer += s;
+    pose.yaw += off * (sec < q.halt + q.bout.clash ? ease(t / Math.max(6, out * 0.8)) : ease((s + 24) / (q.legs[0]!.way + 24)) * ease((q.to - sec) / 20));
+    pose.scatter = 0; pose.volley = q.halt;
+    /* how many rode out: the number that fall on the way does not move the others to other places */
+    const gone = countBy(part.falls, q.at); pose.bout = { ...q.bout, count: part.men - gone + (part.empty?.[gone] ?? 0) };
+    if (sec >= q.halt && sec < q.halt + q.bout.clash) { pose.gait = 'melee'; pose.stride = HORSE_STRIDE.walk; }
+    else if (v < 0.05) pose.gait = 'halt';
+    else { pose.gait = v < 2.4 ? 'march' : v < 4.4 ? 'quick' : 'charge'; pose.stride = v < 2.4 ? HORSE_STRIDE.walk : v < 4.4 ? HORSE_STRIDE.trot : v < 6.6 ? HORSE_STRIDE.gallop : HORSE_STRIDE.charge; }
   }
   /* from when to when a part stands at a record */
   private stays(p: Plan, w: Way | undefined, i: number): { from: number; to: number } {
@@ -1112,8 +1241,8 @@ export class Army {
     const hot = (standingAt(at) === 'attacking' || standingAt(at) === 'defending' || standingAt(at) === 'deployed') && !at.stale;
     const skirm = this.skirmishOut(a, sec);
     return a.parts.map((part, k): PartPose => {
-      const fallen = countBy(part.falls, sec), alive = part.men > 0 ? (part.men - fallen) / part.men : 0;
-      const base = { alive: at.stale ? alive * 0.85 : alive, odometer: 0 };
+      const fallen = countBy(part.falls, sec), riderless = part.empty?.[fallen] ?? 0, alive = part.men > 0 ? (part.men - fallen + riderless) / part.men : 0;
+      const base = { alive: at.stale ? alive * 0.85 : alive, odometer: 0, ...(riderless ? { riderless } : {}) };
       const onFoot = part.kind === 'foot' || part.kind === 'crew' || part.kind === 'skirm';
       let pose: UnitPose, engaged = false, lay: number, home: PartPose['home'];
       const on = leg ? T.ways[i]![k]! : null, now = on?.over && (under || (sec >= on.over.form && sec < on.over.came + on.arrive)) ? on : null, was = !under && k0 >= 0 ? T.ways[k0]![k]! : null;
@@ -1169,6 +1298,7 @@ export class Army {
       }
       if (onFoot && part.kind !== 'crew' || part.kind === 'horse') this.living(a, part, pose, p, i, sec, this.enemyNear(a, sec), at);
       if (part.kind === 'foot' && pose.form === 'line' && !pose.formTo && !pose.scatter && !under && !now) { this.leave(a, part, pose, p, i, sec); home = { x: pose.x, z: pose.z, yaw: pose.yaw }; if (!this.waved(part, pose, sec)) this.struck(part, pose, sec); }
+      if (part.kind === 'horse' && pose.form === 'line' && !pose.formTo && !under && !now) this.ridden(part, pose, sec);
       /* L-81: called in before the battalion forms for the road, and not in yet when it does: the company goes straight to where the column will stand */
       if (part.kind === 'skirm' && now?.over && skirm.back && skirm.k > 0 && sec < now.over.form && this.skirmishOut(a, now.over.form).k > 0) pose = this.onBridge(part, now, at, now.over.form + 1e-3, base);
       if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, lay, this.ahead.get(a)![under || now ? i : k0 + 1]![k]!, skirm.k <= 0 && !!pose.formTo && this.skirmishOut(a, sec - pose.blend! * pose.span!).k > 0);
@@ -1366,6 +1496,7 @@ export class Army {
         if (!part.weight) continue;
         const share = part.weight / wsum;
         part.falls = fallTimes(curves[k]!, first, share, Math.floor(part.men * 0.6), (j) => hash11(part.row * 3.17 + j * 0.731));
+        if (part.kind === 'horse') { let k = 0; part.empty = Uint16Array.from({ length: part.falls.length + 1 }, (_, j) => (j && alone(part.row, j - 1) ? ++k : k)); }
       }
     }
     /* where they lie: the unit's poses at each second a man falls (in front of the front rank or behind the rear one; beside
@@ -1396,9 +1527,16 @@ export class Army {
           const ox = (pose.blend ?? 0) > 0.5 ? pose.toX ?? 0 : 0, oz = (pose.blend ?? 0) > 0.5 ? pose.toZ ?? 0 : 0;
           const s = slotOf(form, Math.floor(h(0.1) * alive), seedOf(part.row, j), alive, { ...part.spec, crewPerGun: part.spec.crewPerGun ?? 8 });
           const deep = depthOf(form, alive, { ...part.spec, crewPerGun: part.spec.crewPerGun ?? 8 });
-          const ahead = h(0.2) < 0.5;
-          let lx = s.x, lz = s.z;
-          if (form === 'line' || form === 'open' || form === 'crew') lz = ahead ? -1.3 - h(0.3) * 1.5 : deep + 0.9 + h(0.3) * 1.5;
+          /* a rider who falls alone (L-96) falls from his own horse, before the front rank or behind the last, and it stays; a horse that is hit breaks out of the ranks, forward or back, and comes down with him clear of them */
+          const mounted = part.kind === 'horse', lone = mounted && alone(part.row, j), own = lone ? saddleOf(saddles(part.row, part.men), part.empty![j]!) : 0;
+          const seat = lone ? slotOf(form, own, seedOf(part.row, own), alive, { ...part.spec, crewPerGun: 8 }) : null, tail = (Math.max(1, part.spec.ranks) - 1) * part.spec.rankSpacing;
+          if (seat && ((pose.blend ?? 0) > 0.5 ? pose.flipTo : pose.flip)) seat.x = mirror(form, own, seat.x, { ...part.spec, crewPerGun: 8 });
+          const ahead = seat ? seat.rank === 0 : h(0.2) < 0.5;
+          let lx = seat ? seat.x + (h(0.8) - 0.5) * 0.9 : s.x, lz = s.z;
+          if (mounted && form === 'line') lz = seat ? (ahead ? -2.6 - h(0.3) * 1.1 : tail + 2.2 + h(0.3) * 1.1) : ahead ? -3.6 - h(0.3) * 2.6 : tail + 3.4 + h(0.3) * 2.6;
+          else if (mounted && form === 'open') lz = seat ? seat.z - 2.6 - h(0.3) * 1.1 : s.z - 3.6 - h(0.3) * 2.6;
+          else if (mounted) { const q = seat ?? s; lz = q.z; lx = (q.x >= 0 ? 1 : -1) * ((Math.max(8, part.spec.columnFiles) * part.spec.fileSpacing) / 2 + (seat ? 1.6 : 3) + h(0.4) * 1.4); }
+          else if (form === 'line' || form === 'open' || form === 'crew') lz = ahead ? -1.3 - h(0.3) * 1.5 : deep + 0.9 + h(0.3) * 1.5;
           else lx = (s.x >= 0 ? 1 : -1) * ((part.spec.columnFiles * part.spec.fileSpacing) / 2 + 0.8 + h(0.4) * 1.2);
           const c = Math.cos(yaw), sn = Math.sin(yaw), place = { x: pose.x + ox + c * lx - sn * lz, z: pose.z + oz + sn * lx + c * lz };
           if (this.onRoad(pose)) {
@@ -1408,9 +1546,10 @@ export class Army {
             while (q.y > -9000 && back < 400) q = onWay(l, pose.s! - (back += 10), part.spec, form, j, { x: lx, z: lz });
             place.x = q.x; place.z = q.z;
           }
+          const out = seat ?? { x: s.x, z: form === 'line' ? (ahead ? 0 : tail) : s.z }, from = mounted && !this.onRoad(pose) ? packFrom(pose.x + ox + c * out.x - sn * out.z - place.x, pose.z + oz + sn * out.x + c * out.z - place.z) : 0;
           fallen.push({
-            ...place, yaw: yaw + (h(0.5) - 0.5) * 1.6 + (ahead ? 0 : Math.PI * (h(0.6) < 0.3 ? 1 : 0)),
-            t, row: part.row, variant: ahead ? 1 : 0, seed: h(0.7),
+            ...place, yaw: yaw + (h(0.5) - 0.5) * 1.6 + (ahead ? 0 : Math.PI * (mounted && !lone || h(0.6) < 0.3 ? 1 : 0)),
+            t, row: part.row, variant: ahead ? 1 : 0, seed: h(0.7), ...(from ? { from } : {}), ...(lone ? { alone: true } : {}),
           });
         });
       });
@@ -1459,7 +1598,7 @@ export class Army {
   /* L-88: nobody fires all day long. A battalion fires for some minutes, then stands with its muskets at the shoulder, closes its ranks and waits: whether it
      fires at its n-th beat (ours: a little over half of the time, each in minutes of its own) */
   private fires(p: Part, n: number): boolean { const round = 20 + Math.floor(p.seed * 997) % 14; return (((n + Math.floor(p.seed * 7919)) % round) + round) % round < round * 0.55; }
-  private away(p: Part, sec: number): boolean { return !!this.waves.get(p)?.some((q) => sec >= q.at && sec < q.to) || !!this.strikes.get(p)?.some((q) => (q.mine ? sec >= q.at && sec < q.at + q.out + CLASH + BACK_FOR + 5 : sec >= q.at + q.out - 2 && sec < q.at + q.out + CLASH + 3)); }
+  private away(p: Part, sec: number): boolean { return !!this.fights.get(p)?.some((q) => sec >= q.at && sec < q.to) || !!this.waves.get(p)?.some((q) => sec >= q.at && sec < q.to) || !!this.strikes.get(p)?.some((q) => (q.mine ? sec >= q.at && sec < q.at + q.out + CLASH + BACK_FOR + 5 : sec >= q.at + q.out - 2 && sec < q.at + q.out + CLASH + 3)); }
   /* whether it fires at its beat `t`: in a bout, on its place, and with the time to load before it goes at the enemy */
   private shot(p: Part, t: number): boolean { return this.fires(p, Math.round((t - p.seed * VOLLEY) / VOLLEY)) && !this.away(p, t) && !this.away(p, t + ALL_LOADED); }
   /* the volley its muskets are at (shared/hold.ts): the last one, or from a little before it the first of a bout or the start of an attack, for which
@@ -1587,7 +1726,7 @@ export class Army {
       const men = want === 'gun' ? Array.from({ length: alive }, (_, k) => k) : near ? frontMen(form, alive, lines, lx) : [0];
       for (const k of men) {
         /* L-90: one who has lost his headgear has none to lend: the man after him */
-        let m = k; if (want !== 'gun') while (m + 1 < alive && marksOf(seedOf(part.row, m), pose.fought ?? 0).hatless) m++;
+        let m = k; if (want !== 'gun') while (m + 1 < alive && (marksOf(seedOf(part.row, m), pose.fought ?? 0).hatless || this.crowd.emptySaddle(part.row, m))) m++;
         const { x, z, y, yaw: to } = st.at(m);
         const d: number = near ? Math.hypot(x - near.x, z - near.z) : best ? Infinity : 0;
         if (!best || d < best.d) best = { d, x, z, yaw: to, row: part.row, man: m, y };
@@ -1621,9 +1760,14 @@ export class Army {
     const { a, part } = best, u = a.u, ix = this.ix;
     /* the card says the story in short lines; the editions, pages and marks, and what of it is ours, are behind «Источник»
        (решение автора проекта 8 декабря 2026 г.) */
-    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (part.loose || part.wears?.plate.arm === 'cossacks' ? 'казак' : 'всадник') : u.arm === 'militia' ? 'ратник ополчения' : 'пехотинец';
+    const empty = part.kind === 'horse' && this.crowd.emptySaddle(part.row, best.man);
+    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия' : part.kind === 'skirm' ? 'стрелок' : empty ? 'лошадь без всадника' : part.kind === 'horse' ? (part.loose || part.wears?.plate.arm === 'cossacks' ? 'казак' : 'всадник') : u.arm === 'militia' ? 'ратник ополчения' : 'пехотинец';
     const lines: { label: string; text: string }[] = [], provenance: Provenance[] = [], notes: string[] = [];
     lines.push({ label: 'Кто', text: `${what} · ${a.parts.indexOf(part) + 1}-я из ${a.parts.length} частей на земле` });
+    if (empty) {
+      lines.push({ label: 'Седло пусто', text: 'всадник выбыл, а лошадь держит своё место в строю' });
+      notes.push('Лошадь без всадника — реконструкция по свидетельству очевидца Бородина: лошади «ещё долго проделывали в строю все движения, когда их всадники были убиты» (L. Roth von Schreckenstein. Die Kavallerie in der Schlacht an der Moskwa. Münster, 1855, с. 101, прим. 71, перевод редакции).');
+    }
     if (part.kind === 'team') notes.push('Упряжка: четыре лошади, ездовой на левой лошади каждой пары — реконструкция.');
     if (a.source) { lines.push({ label: 'Численность', text: `${a.source.men.toLocaleString('ru-RU')} — ${a.source.what}` }); provenance.push(a.source.provenance); }
     else { lines.push({ label: 'Численность', text: `около ${a.men.toLocaleString('ru-RU')} — по уровню части` }); notes.push('Численность: записи этой части в пакете нет — условная схема по уровню части (корпус — 16 батальонов по 500, дивизия — 8…).'); }
@@ -1669,6 +1813,7 @@ export class Army {
     part.falls[j] = sec;
     if (found) Object.assign(found, { x: at.x, z: at.z, yaw: at.yaw, t: sec });
     else this.fallen.push(rec);
+    if (found?.from) found.from = 0;   // he falls where he was hit, not on his way from another place (L-96)
     this.crowd.setFallen(this.fallen);
     return true;
   }

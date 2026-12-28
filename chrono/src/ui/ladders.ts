@@ -78,7 +78,8 @@ export function dayWords(iso: string): string {
 export function ladderWords(l: LadderSpec, rung: string, scene: RoomScene): StopText {
   const line = (s: Sourced): { text: string; source?: string } => ({ text: s.text, source: sourceOf(s, scene) });
   const town = l.town.name;
-  const same = scene.sametime ?? [];
+  /* only what had already happened by the scene's day: a line of the year after would read as a mistake on the way down into this one */
+  const same = (scene.sametime ?? []).filter((q) => !scene.date || q.date.slice(0, scene.date.length) <= scene.date);
   const own = (q: (typeof same)[number]): boolean => l.here.some((w) => q.place?.includes(w));
   const inTown = (q: (typeof same)[number]): boolean => q.place === town || !!q.place?.startsWith(town + ',');
   const inside = same.filter(own), ofTown = same.filter((q) => !own(q) && inTown(q)), beyond = same.filter((q) => !own(q) && !inTown(q));
@@ -87,7 +88,7 @@ export function ladderWords(l: LadderSpec, rung: string, scene: RoomScene): Stop
     case 'earth':
       return { big: String(scene.year), small: [{ text: `${up(scene.dateLine ?? String(scene.year))}. ${scene.place}.` }] };
     case 'country':
-      return { big: l.country.name, small: beyond.slice(0, 2).map(dated) };
+      return { big: l.country.name, small: beyond.length ? beyond.slice(0, 2).map(dated) : [{ text: `${up(scene.dateLine ?? String(scene.year))}.` }] };
     case 'town':
       return { big: town, small: ofTown.slice(0, 2).map(dated) };
     case 'quarter':

@@ -63,6 +63,7 @@ import { sightOf, type GroundSight } from './shared/sight';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
+import { batteryFloorMaterial, batteryStrips } from './battery-floor';
 import { Vignettes } from './vignettes';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
@@ -210,7 +211,7 @@ export class FieldView {
   private gunDown = 0;
   private gunSaid = '';
   private ownSmoke: Emission[] = [];
-  private treadAsk: ((trodden: GroundStrip[], shots: GroundStrip[]) => void) | null = null;
+  private treadAsk: ((trodden: GroundStrip[], shots: GroundStrip[], ruts: GroundStrip[]) => void) | null = null;
   /* F-40: the stains where the viewer's ball brought men down (none in the lesson) */
   private stains: Stains | null = null;
   private glass = '';
@@ -510,7 +511,7 @@ export class FieldView {
       clear: plan?.city?.paving?.rect,
       ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
     }, plan);
-    this.cover = cover;
+    this.cover = cover; this.army.woods(cover);   // L-95: horse doesn't ride through a wood
     this.owned.push(cover);
     {
       const how = this.card.querySelector('.cg-g-how'), sh = this.cover.shares, pc = (v: number): string => `${Math.round(v * 100)} %`;
@@ -773,19 +774,23 @@ export class FieldView {
         }
       }
       /* A-37: more trodden ground asked from outside (a man's place in the descent), laid by the same strips as the works' floors */
-      this.treadAsk = (trodden, shots) => {
+      this.treadAsk = (trodden, shots, ruts) => {
         /* no grass on the beaten floor either: the lanes the grass keeps off (as off a road) learn these strips too */
         const lanes = g.lanes;
         if (lanes && trodden.length) {
           const mine = new BrookMap(trodden.map((r) => ({ pts: r.pts, half: r.pts.map(() => r.width / 2) }))), was = lanes.near.bind(lanes);
           lanes.near = (x: number, z: number): number => Math.min(was(x, z), mine.near(x, z));
         }
-        const mat = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
+        /* A-37: the floor of a gun at work seen from a man's height (battery-floor.ts): two centimetres over the land and drawn before the
+           shades under the feet, the wheels and the trail, so that they lie on it */
+        const mat = batteryFloorMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
         this.owned.push(mat);
-        for (const [list, worn] of [[trodden, 0], [shots, 'shot']] as const) {
+        for (const [list, worn] of [[trodden, 0], [ruts, 'rut'], [shots, 'shot']] as const) {
           if (!list.length) continue;
-          const geo = buildRoads(g, list, worn), m = new THREE.Mesh(geo, mat);
-          m.renderOrder = 1; this.scene.add(m); this.owned.push(geo);
+          const geo = batteryStrips(g, list, worn), m = new THREE.Mesh(geo, mat);
+          /* in this order whatever their distance (transparent things are sorted by the middle of their geometry, and the floor's middle is
+             nearer than the pits'): the floor, then the ruts and the pits on it, then the shades */
+          m.renderOrder = worn === 0 ? -3 : -2; this.scene.add(m); this.owned.push(geo);
         }
       };
     }
@@ -2368,7 +2373,7 @@ export class FieldView {
   }
   /** Ground beaten bare and ploughed by the fire about a place (A-37, a reconstruction), laid as the works' floors are
    *  (field3d/works.ts): `trodden` strips of beaten earth, `shots` pits and furrows of turned earth. Local metres. */
-  tread(trodden: GroundStrip[], shots: GroundStrip[] = []): void { this.treadAsk?.(trodden, shots); }
+  tread(trodden: GroundStrip[], shots: GroundStrip[] = [], ruts: GroundStrip[] = []): void { this.treadAsk?.(trodden, shots, ruts); }
   /** The field's clock, seconds of its day (the time its smoke is reckoned by). */
   get clockSeconds(): number { return this.sec; }
   see(s: GroundSight): void {
