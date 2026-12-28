@@ -696,6 +696,7 @@ export class FieldView {
         const city = new City(g, layout, this.plan.masonry, wm, lightShared, this.plan.blazes, this.compact,
           focus ? g.toLocal(focus.lat, focus.lng) : undefined);
         this.city = city;
+        this.crowd.among((x, z) => city.solidAt(x, z));   // L-75: the troops stand among the houses
         this.blaze?.on(city.roofs);
         this.scene.add(city.group);
         /* the houses cast (the river does not) */
