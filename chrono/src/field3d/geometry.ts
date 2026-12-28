@@ -569,10 +569,18 @@ const strap = (n: number): Spot[][] => {
 export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { pack?: boolean; officer?: boolean; belts?: boolean } = {}): void {
   const near = detail !== 'far', hero = detail === 'hero', officer = !!opts.officer;
   if (!near) {
-    b.lathe([[0.84, 0.165, 0.115], [1.12, 0.165, 0.118], [1.38, 0.2, 0.112], [1.46, 0.1, 0.07]], 0, B.torso, P.coat, 5);
+    b.lathe([[0.84, 0.165, 0.115], [1.12, 0.165, 0.118], [1.405, 0.222, 0.118], [1.475, 0.087, 0.074]], 0, B.torso, P.coat, 5);
     if (cut.tails) b.box(0.26, 0.36, 0.03, [0, 0.8, 0.115], B.tails, P.coat, [1.2, 1], 0.12);
     if (cut.kaftan) b.lathe([[0.52, 0.235, 0.21, 0.0], [1.0, 0.165, 0.12, 0.0]], 0, B.root, P.coat, 6, false, false);
-    if (opts.pack !== false) b.as('pack', () => b.box(0.3, 0.32, 0.12, [0, 1.2, 0.2], B.torso, P.pack, [0.98, 1]));
+    if (opts.pack !== false) b.as('pack', () => {
+      // Seat the pack against the five-sided coat. Each band runs over the shoulder to the breast.
+      b.box(0.3, 0.32, 0.14, [0, 1.2, 0.155], B.torso, P.pack, [0.98, 1]);
+      const band = (x: number, y: number, z: number, n: P3): Spot[] =>
+        [-0.014, 0.014].map((dx) => ({ p: [x + dx, y, z], n }));
+      const rows = [band(0.092, 1.04, 0.226, [0, 0, 1]), band(0.092, 1.36, 0.226, [0, 0.6, 0.8]),
+        band(0.116, 1.47, -0.027, [0, 1, 0]), band(0.128, 1.14, -0.083, [0, 0, -1])];
+      for (const side of [-1, 1] as const) b.sheet(rows, B.torso, P.belts, { closed: false, side });
+    });
     return;
   }
   b.lathe(SEAT, 0, B.root, P.trousers, hero ? 10 : 6, false, false);
@@ -670,7 +678,15 @@ export function manArms(b: Builder, detail: Detail, seat?: { y: number; z: numbe
  *  (shared/manform.ts); the ears, the eyes in their sockets, level brows; short hair with whiskers. `hat`: what a hat hides is left out;
  *  `bearded`: a full beard, shown by the shader on most of the men (peasants and cossacks by the prints of 1812–1814: a reconstruction). */
 export function manHead(b: Builder, detail: Detail, z = 0, y0 = 0, hat = false, bearded = false): void {
-  if (detail === 'far') { b.ell([0, y0 + 1.59, z], [0.08, 0.11, 0.095], B.head, P.skin, 5, 3); return; }
+  if (detail === 'far') {
+    // Crown, temples, jaw and neck share a single 20-triangle skin. The last ring
+    // is inside the standing collar even on horseback, with the seat offset applied.
+    const head = tube([[y0 + 1.70, 0, z, 0, 0], [y0 + 1.599, 0, z, 0.096, 0.11],
+      [y0 + 1.53, 0, z - 0.006, 0.078, 0.09], [y0 + 1.415, 0, z + 0.005, 0.048, 0.047]], 4, Math.PI / 4);
+    for (const crown of head[0]!) crown.n = [0, 1, 0];
+    b.sheet(head, B.head, P.skin);
+    return;
+  }
   const hero = detail === 'hero', put = (rows: Spot[][]): Spot[][] => rows.map((row) => row.map(({ p, n }) => ({ p: [p[0], p[1] + y0, p[2] + z] as const, n })));
   b.cap([0, y0 + 1.45, z + 0.004], [0, y0 + 1.53, z + 0.008], 0.051, 0.05, B.head, P.skin, hero ? 9 : 6, 0);
   b.sheet(put(face(detail, hat)), B.head, P.skin, { mark: (p) => blush(p[0], p[1] - y0, p[2] - z) });
