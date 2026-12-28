@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { dice, type Air } from '../courier/air';
 import type { Wardrobe } from '../courier/skins';
-import { Batch } from './work';
+import { Batch, type Point } from './work';
 
 // The print of each wheel presses down the high spots of the mud. Water
 // gathers in those depressions. Both use the same sampled height field.
@@ -105,4 +105,54 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
     b.oval([(i%2 ? -5.9 : .89)+.45*rnd(), .019+rnd()*.035, -2.75+.37*rnd()], [w, w*.72, w*.89], i%3?0x392815:0x4c3c24);
   }
   b.finish(root, undefined, false);
+}
+
+// Clothe the existing square ballast in a hollow half log. Work in the
+// well's local axes so its tie, load and pole always meet at the same pin.
+export function ballast(root:T.Group,scene:T.Scene,assets:Wardrobe){
+  const well=scene.getObjectByName('Улица: well') as T.InstancedMesh;
+  if(!well)return;
+  const cradle=new T.Group();
+  const m=new T.Matrix4();
+  well.getMatrixAt(0,m);
+  m.decompose(cradle.position,cradle.quaternion,cradle.scale);
+  root.add(cradle);
+  const timber=new Batch(true), load=new Batch(), random=dice(614);
+  const knot=0xa98451;
+  // Staves below the pile follow the belly of the trough. Cut ends,
+  // checks and two turns of rope under each end of the pole.
+  for(let i=-6;i<=6;i++){
+    const a=i*.258;
+    const y=2.782-.524*Math.cos(a),z=.335*Math.sin(a);
+    const x=2.747+random()*.057;
+    timber.stick([x,y,z],[3.934-random()*.12,y+.03*random(),z],.074,[0x9d6b40,0x795234,0xa0734c][(i+6)%3],.068,9);
+    load.stick([x-.008,y,z],[x,y,z],.065,0xb98e5d,.064,10);
+  }
+  for(const x of [2.94,3.727]){
+    const at=x<3?3.09:2.83;
+    for(let i=0;i<4;i++){
+      const u=x+.022*i;
+      const path:Point[]=[[u,at+.038,-.061],[u,at+.078,.013],[u,at,.065]];
+      for(let j=0;j<=18;j++){
+        const a=(9-j)*.18;
+        path.push([u,2.78-.60*Math.cos(a),.412*Math.sin(a)]);
+      }
+      const shift=i*.008;
+      path.push([u,at-.11,-.073-shift]);
+      load.line(path,.015,i%2?knot:0x795735,44,true);
+    }
+    for(let j=0;j<5;j++)timber.stick([x,2.399+j*.09,-.307],[x,2.405+j*.09,.306],.052,0x825532);
+  }
+  load.oval([3.31,2.785,0],[.469,.127,.32],0x4a3825);
+  for(let i=0;i<39;i++){
+    const p:Point=[3.002+.701*random(),2.824+.048*random(),(random()-.5)*.487];
+    const r=.048+.077*random();
+    const g=new T.DodecahedronGeometry(r);
+    // Batch uses an indexed draw.
+    g.setIndex(Array.from({length:g.attributes.position.count},(_,j)=>j));
+    load.add(g.scale(1,.69,.94),[0x6c6253,0x8c8268,0x52453c,0x9f917d][i%4],p,[random(),random(),random()]);
+  }
+  timber.stick([3.375,2.71,0],[3.898,2.25,0],.061,0x74543d);
+  timber.finish(cradle,new T.MeshStandardMaterial({map:assets.maps.bark,normalMap:assets.maps['bark-NR'],normalScale:new T.Vector2(.43,.43),color:new T.Color(1.6,1.59,1.62),roughness:.93,vertexColors:true}),false);
+  load.finish(cradle,new T.MeshStandardMaterial({vertexColors:true,roughness:.98}),false);
 }

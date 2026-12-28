@@ -95,7 +95,60 @@ export function bay(material:T.ShaderMaterial) {
     if(surface==1){`);
   material.fragmentShader=material.fragmentShader.replace('vec3(1.57,.8,2.24)','vec3(1.18,2.98,-3.96)')
     .replace('if(surface==7)rgb=c;',`
-      if(surface==0 || surface==5) rgb=rgb*vec3(1.44,1.03,.62)+c*vec3(.17,.063,.026);
-      if(surface==1)rgb*=vec3(1.12,.92,.64);
+      if(surface==0 || surface==5){
+        // Diffuse, short hair. The yard lantern reaches the near shoulder
+        // but the hindquarters pick up the cold sky above the palisade.
+        float ripple=noise2(vec2(rest.z+.43*rest.y,rest.y-.29*rest.z)*vec2(62.,530.));
+        vec3 bay=mix(c,vec3(dot(c,vec3(.31,.53,.16))),.105)*vec3(.86,.95,.78);
+        vec3 coatLight=vec3(.36,.32,.295)+max(0.,n.y)*vec3(.28,.30,.36)
+            +vec3(.52,.43,.28)*smoothstep(-.5,1.,dot(sky,n))+amber*.47*max(0.,dot(fire,n));
+        float sheen=pow(max(0.,dot(normalize(eye+sky),n)),12.)*(.48+.52*ripple);
+        rgb=bay*coatLight*(.88+.21*ripple)+vec3(.029,.025,.019)*sheen
+             +vec3(.019,.014,.009)*rim;
+      }
+      if(surface==1)rgb*=vec3(.93,.86,.71);
       if(surface==7)rgb=c;`);
+}
+
+// The exported bay is G-1's. Average only the direction of the light on the
+// croup. Neither skin weights, silhouette, joints nor contact points move.
+export function croup(mount:T.Object3D) {
+  const back=mount.getObjectByName('Barrel') as T.SkinnedMesh;
+  const g=back.geometry, a=g.attributes, idx=g.index!;
+  const normals=a.normal, p=a.position;
+  const sums=new Float32Array(p.count*3);
+  const normalsAt=new T.Vector3(), v=new T.Vector3();
+  for(let pass=0;pass<3;pass++){
+    sums.fill(0);
+    for(let j=0;j<idx.count;j+=3){
+      const x=idx.getX(j),y=idx.getX(j+1),z=idx.getX(j+2);
+      if(p.getZ(x)<-.09||p.getY(x)<.69)continue;
+      normalsAt.fromBufferAttribute(normals,x).add(v.fromBufferAttribute(normals,y)).add(v.fromBufferAttribute(normals,z));
+      for(let k=j;k<j+3;k++){
+        const b=idx.getX(k)*3;
+        sums[b]+=normalsAt.x;sums[b+1]+=normalsAt.y;sums[b+2]+=normalsAt.z;
+      }
+    }
+    for(let i=0;i<p.count;i++){
+      if(p.getZ(i)<0||p.getY(i)<.76)continue;
+      v.fromArray(sums,3*i);
+      if(v.lengthSq()===0)continue;
+      const k=.88*T.MathUtils.smoothstep(p.getY(i),.76,.94)*T.MathUtils.smoothstep(p.getZ(i),.0,.16);
+      normalsAt.fromBufferAttribute(normals,i).lerp(v.normalize(),k).normalize();
+      normals.setXYZ(i,normalsAt.x,normalsAt.y,normalsAt.z);
+    }
+  }
+}
+
+// Keep G-1's gusset, porous leather and finger solve on both sides of the gate.
+export function gloves(officer:T.Group){
+  const hands=officer.getObjectByName('Hands') as T.SkinnedMesh<T.BufferGeometry,T.MeshStandardMaterial>;
+  const mat=hands.material, compile=mat.onBeforeCompile;
+  mat.customProgramCacheKey=()=>'torzhok-gloves';
+  mat.onBeforeCompile=function(shader,r){
+    compile.call(this,shader,r);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+      outgoingLight+=diffuseColor.rgb*vec3(.48,.32,.17)+vec3(.023,.009,.003);
+      #include <opaque_fragment>`);
+  };
 }

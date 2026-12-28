@@ -199,14 +199,14 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
     // A constant light list. At the door the same two sources that lit the
     // windows outside are progressively screened by the porch and shutters.
     lamps[0].intensity=8*(1-.96*k);
-    lamps[1].intensity=2-.8*k;
+    lamps[1].intensity=2+.13*k;
     candle.position.set(.08-1.15*ease(27,42,t),1.76,-6.5).lerp(point.set(-1.357,1.496,-7.77),k);
-    candle.intensity=(12-8.63*ease(26,43,t)-2.29*k)*honey;
+    candle.intensity=(12-8.63*ease(26,43,t)-2.04*k)*honey;
     lamps[3].position.set(-3.12,2.38,.47).lerp(point.set(-1.48,1.114,-10.5),k);
     lamps[3].intensity=6-4.62*k;
     lamps[3].color.set(0xffb161).lerp(emberColor,k);
     lamps[4].position.set(-.51,1.86,-2.33).lerp(point.set(-2.61,2.023,-6.06),k);
-    lamps[4].intensity=3.75-2.32*k;
+    lamps[4].intensity=3.75-1.88*k;
   };
 }
 

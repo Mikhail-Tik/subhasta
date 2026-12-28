@@ -1,3 +1,4 @@
+import { ballast } from './yard';
 import { portraits } from './portraits';
 import { skinReady } from '../room/skin';
 import { chamber } from './chamber';
@@ -9,7 +10,7 @@ import { meeting } from './meet';
 import { riding } from './riding';
 import { travel } from './travel';
 import { ease, sight } from './route';
-import { bay } from './cloth';
+import { bay, croup, gloves } from './cloth';
 import { dusk } from './dusk';
 import { waiting, led } from './stable';
 import * as T from 'three';
@@ -77,6 +78,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     sky.visible = false;
     scene.fog = new T.FogExp2(0x999a9d, .0135);
     bay(horse.mesh.material);
+    if(live){croup(horse.mesh);gloves(rider.mesh);}
     straps.mesh.material.color.setRGB(1.41, 1.16, .97);
     straps.mesh.material.roughness = .89;
     scene.environmentIntensity = .1;
@@ -105,6 +107,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   const move=trip&&town?riding(pair,horse,rider,straps,ride,town):null;
   if(town)for(const lamp of town.lamps)root.add(lamp);
   if(trip&&town){
+    ballast(outside,scene,assets);
     root.add(town.master.body.man,town.front);
     const hostess=outside.getObjectByName('keeper-wife');
     if(hostess)town.front.add(hostess);
@@ -134,7 +137,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
       const maps = assets.maps;
       return uploadMaps(scene, renderer, signal, [maps.earth, maps['wool-H'], maps['hide-H'], maps['earth-H']]);
     },
-    get exposure(){return trip ? .654+.376*ease(3,12,trip.time) : after ? 1.03 : 1.2;},
+    get exposure(){return trip ? .908+.122*ease(3,12,trip.time)+.09*ease(48,54,trip.time) : after ? 1.03 : 1.2;},
     frame(camera: T.PerspectiveCamera, now:number) {
       if(trip&&town&&gate&&meet&&move){
         const {t,clock,third,pat}=trip.tick(now);
@@ -162,7 +165,8 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
         outside.visible=t<threshold;
         town.front.visible=t<52.8;
         pair.visible=t<threshold;
-        ambient.intensity=.78-.38*enter;
+        ambient.intensity=.84+.51*(1-ease(4,12,t))-.085*enter;
+        ambient.groundColor.set(0x967861);
         sun.intensity=1.5-1.42*enter;
         return;
       }

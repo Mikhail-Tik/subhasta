@@ -111,7 +111,7 @@ export function meeting(c:Cast) {
       r.turn('armR',-.84-.35*take+.35*lower,.31*take);
       r.turn('handR',-.24,.22);
       r.turn('upperL',-.25+.26*sw+.21*take,-.034,.475);
-      r.turn('armL',-1.34+.62*take,-.19);
+      r.turn('armL',-1.34+.27*take-.37*crouch,-.19);
       r.turn('handL',-.16,-.3);
     }
     if(salute>0){
@@ -127,9 +127,11 @@ export function meeting(c:Cast) {
     }
     if(actor.harness){
       const hand=r.bones.handL.localToWorld(actor.handle.clone());
-      const leave=ease(26,28.3,t);
-      actor.harness.position.copy(hand).lerp(lead.set(-4.05,.755,.008),leave);
-      actor.harness.rotation.set(-.19+.27*sw*(1-leave),-.34-.51*leave,.276+.13*sw-.41*leave);
+      // He takes the reins with the right hand. The left still carries
+      // the collar by the loop, turned edgeways to clear the horse.
+      const carry=ease(23.64,26,t);
+      actor.harness.position.copy(hand);
+      actor.harness.rotation.set(-.19+.24*sw,-.34+carry*(man.rotation.y+.18),.276+.13*sw-.48*carry);
     }
     for(const [i,side] of ['L','R'].entries())
       r.bones['foot'+side].getWorldPosition(c.feet[i+(keeper?2:0)]);

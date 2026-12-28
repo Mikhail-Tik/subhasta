@@ -22,7 +22,8 @@ export function dusk(continuous=false) {
         vec3 halo=vec3(0.);
         for(int x=0;x<4;x++)for(int y=0;y<4;y++){
           vec3 c=texture2D(light,v+(vec2(float(x),float(y))-1.5)/pixels).rgb;
-          halo+=clamp(c-.39,0.,1.95);
+          float wick=smoothstep(.83,2.1,c.r)*smoothstep(.48,1.3,c.g);
+          halo+=mix(clamp(c-.39,0.,1.95),vec3(1.85,.658,.118),wick);
         }
         gl_FragColor=vec4(halo/16.,1.);
       }`
@@ -63,7 +64,7 @@ export function dusk(continuous=false) {
   if(continuous){
     material.fragmentShader=material.fragmentShader.replace('uniform sampler2D light;','uniform sampler2D light,shine;')
       .replace('vec3 s=texture2D(light,v+q).rgb;', 'vec3 s=texture2D(shine,v+q).rgb;')
-      .replace('halo+=clamp(s-.39,0.,1.95);','halo+=min(s,vec3(.85));');
+      .replace('halo+=clamp(s-.39,0.,1.95);','halo+=min(s,vec3(1.,.56,.17));');
   }
   const plane = new T.PlaneGeometry(2, 2);
   small.add(new T.Mesh(plane,spread));
