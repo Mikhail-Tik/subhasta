@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v344 (28 Dec 2026): ChronoGlobe — L-75, the rule by which troops stand among houses; not switched on yet** (codex-opus; code `94c9130d`, docs `02266a95`). `field3d/shared/around.ts`: every file of a body counts its places over open ground, so a house across it is stepped over and nobody is taken away. The shader and `crowd.manAt` use one rule, and `army.menOf(part).at(n)` is now the one answer to «where does man n stand» for the card, the thing in hand and the ball. The switch is one line in `view.ts` (branch `codex-opus/L-75-on`); that file is in other claimed tasks. Measured with it on, Smolensk, the whole battle: 1,160 of 1,899,980 places inside houses instead of 35,994, and none of the fallen instead of 215. Left: men on the march and while a body re-forms still pass through houses.
 - **v343 (28 Dec 2026): ChronoGlobe — P-15, the person near by: one set for any scene of any era** (lane «Портреты», Claude;
   branch `claude/P-15-near`; the coordinator looked at the shots twice and said merge). Near by, every grown man and woman has a
   living head from the MakeHuman traits (CC0): women their own head, beards and moustaches laid on the new face, under a kerchief
