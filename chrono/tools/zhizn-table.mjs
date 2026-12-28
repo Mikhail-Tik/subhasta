@@ -12,6 +12,23 @@ for(const t of [...times].sort((a,b)=>a-b)){
   const kind=t<0?'Р0':t<release?'Р1':t<=brake?'Р2':extra!==null?'Д ≈':'';
   out.push([+t.toFixed(2),clock(t),p?.stage,p?.h.toFixed(2)??extra,p?.speed.toFixed(3),p?.g.toFixed(2),
     p?.pitch?.toFixed(1),t<0?null:p?.force.toFixed(2),p?.temp?.toFixed(2),p?.lat.toFixed(3),p?.lng.toFixed(3),
-    kind+(kind.startsWith('Р')?' · см. istochniki.md':''),what,src]);
+    kind+({'Р0':' · № 113 с. 439–446','Р1':' · № 108 с. 429–430, № 109 с. 431–432, Уэйд',
+      'Р2':' · № 163 с. 110, № 308 с. 728'}[kind]??''),what,src]);
 }
 writeFileSync('briefs/gagarin-zhizn/po-sekundam.csv','\ufeff'+out.map(line=>line.join(';')).join('\n')+'\n');
+
+// One additional table in presentation seconds. No time copied out of the
+// TypeScript edit list. Both tables use the same clocks as the simulator.
+const {createServer}=await import('vite');
+const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false,watch:null,ws:false},optimizeDeps:{noDiscovery:true}});
+try{
+  const {frame,length}=await server.ssrLoadModule('/src/gagarin-zhizn/route.ts');
+  const shots=[['Путь с','Москва','T с','км','км/с','g','° тяги','кН','кабина °C','с.ш. °','в.д. °','участок','основание расчёта','кто говорит','источник реплики']];
+  for(let s=0;s<=length;s++){
+    const p=frame(s),from=p.t<0?'Р0 · № 113 с. 439–446':p.t<release?'Р1 · № 108 с. 429–430, № 109 с. 431–432':'Р2 · № 163 с. 110, № 308 с. 728';
+    shots.push([s,clock(p.t),p.t.toFixed(2),p.h.toFixed(2),p.speed.toFixed(3),p.g.toFixed(2),p.pitch?.toFixed(1),
+      p.t<0?null:p.force.toFixed(2),p.temp?.toFixed(2),p.lat.toFixed(3),p.lng.toFixed(3),p.stage,from,p.words?.[3],
+      p.words?'№ 113 с. '+p.words[2]:null]);
+  }
+  writeFileSync('briefs/gagarin-zhizn/po-ekranu.csv','\ufeff'+shots.map(line=>line.join(';')).join('\n')+'\n');
+}finally{await server.close();}
