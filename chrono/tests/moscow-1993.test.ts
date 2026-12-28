@@ -144,3 +144,32 @@ it('replays all four conversations and four objects using only the ordinary cont
   expect(w.watched).toBe(true);
   expect(w.helped).toBe(true);
 });
+
+import { exposure, flinch } from '../src/field3d/moscow-1993/moment';
+describe('М-1 · два фронта и пауза',()=>{
+  it('separates the light, the flinch and the impact, keeping tracks planted',()=>{
+    const scene=new T.Scene(),tanks=armour(scene);
+    const ear=arrivals([0,1.65,0],tanks.muzzle);
+    expect(exposure(-.01)).toBe(0);
+    expect(exposure(.018)).toBeGreaterThan(.9);
+    expect(exposure(ear.blast)).toBe(0);
+    expect(flinch(.05,ear.blast).pitch).toBe(0);
+    expect(Math.abs(flinch(ear.blast+.04,ear.blast).pitch)).toBeGreaterThan(.04);
+    const gear=scene.getObjectsByProperty('name','running-gear');
+    expect(gear).toHaveLength(4);
+    const start=gear.map(g=>g.getWorldPosition(new T.Vector3()));
+    tanks.update(.104);
+    expect(gear.map(g=>g.getWorldPosition(new T.Vector3()))).toEqual(start);
+    expect(scene.getObjectByName('barrel')!.position.z).toBeGreaterThan(.6);
+  });
+  it('lets the hit sound, then keeps more than three seconds nearly silent',()=>{
+    const rate=16000,delay={blast:.107,hit:1.351};
+    const s=bridgeSound(rate,delay,8);
+    const power=(from:number,to:number)=>{
+      const block=s.slice((fire+delay.hit+from)*rate,(fire+delay.hit+to)*rate);
+      return block.reduce((sum,v)=>sum+v*v,0)/block.length;
+    };
+    expect(power(.26,3.6)).toBeLessThan(.001*power(-2,-1.6));
+    expect(power(3.94,4.74)).toBeGreaterThan(power(.26,3.6)*500);
+  });
+});

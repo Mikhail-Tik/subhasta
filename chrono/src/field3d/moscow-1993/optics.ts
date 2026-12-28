@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { exposure, shock } from './moment';
 
 // Fixed exposure and fine grain. The sun is right of the camera, behind us.
 export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
@@ -35,9 +36,9 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
   const view=new T.WebGLRenderTarget(1,1,{samples:4,colorSpace:T.SRGBColorSpace,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)});
   const pixel=new T.Vector2();
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    uniforms:{focus:{value:0},plate:{value:view.texture},depthMap:{value:view.depthTexture},pixel:{value:pixel}},
+    uniforms:{flare:{value:0},after:{value:0},focus:{value:0},plate:{value:view.texture},depthMap:{value:view.depthTexture},pixel:{value:pixel}},
     vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-    fragmentShader:`uniform float focus; uniform sampler2D plate,depthMap;uniform vec2 pixel;varying vec2 v;
+    fragmentShader:`uniform float focus,flare,after; uniform sampler2D plate,depthMap;uniform vec2 pixel;varying vec2 v;
       float metres(vec2 uv){return .13/(1.-.99989167*texture2D(depthMap,uv).r);}
       void main(){
         vec3 c=texture2D(plate,v).rgb;
@@ -70,6 +71,8 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
           c=mix(c,pool/max(1.,total),smoothstep(.19,.43,blur)*step(1.,total));
         }
         c+=halo*.021;
+        c=mix(c,soft/6.,after*.63);
+        c*=1.-after*.38;
         // Fine exhaust haze over the road, with warm light from the east.
         float mist=.095*smoothstep(8.,39.,z)*(1.-smoothstep(40.,158.,z));
         c=mix(c,vec3(.53,.58,.65),mist);
@@ -79,28 +82,41 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
         c=mix(vec3(dot(c,vec3(.27,.58,.15))),c,.89);
         c=vec3(.024,.034,.055)+c*vec3(1.01,.989,.973)*(1.-.11*dot(d,d));
         c+=vec3(.036,.022,.006)*pow(v.x,4.);
+        // The exposure washes out the entire field for only a few frames.
+        c=mix(c,vec3(1.07,1.045,1.),flare*(.63+.15*(1.-v.y)));
         gl_FragColor=vec4(c+.044*grain,1.);
       }`
   }));
   quad.frustumCulled=false;
   renderer.info.autoReset=false;
   let cold=true;
-  return (camera:T.Camera,focus=0)=>{
+  let cold=true;
+  function prime(camera:T.Camera){
+    const changed:T.Object3D[]=[];
+    // Upload small, initially hidden effects before the viewer presses play.
+    // A compile alone leaves the buffers until the first visible frame.
+    scene.traverse(o=>{
+      if(!(o instanceof T.Mesh)||o instanceof T.SkinnedMesh)return;
+      if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
+      if(!o.visible){o.visible=true;changed.push(o);}
+    });
+    view.setSize(8,8);renderer.setRenderTarget(view);
+    renderer.compile(scene,camera);
+    renderer.render(scene,camera);
+    for(const o of changed)o.visible=false;
+    renderer.setRenderTarget(null);
+    cold=false;
+  }
+  return (camera:T.Camera,focus=0,dt=-1)=>{
     quad.material.uniforms.focus.value=focus;
+    quad.material.uniforms.flare.value=exposure(dt);
+    quad.material.uniforms.after.value=shock(dt-.095);
+    if(cold)prime(camera);
     const {width,height}=renderer.domElement;
     view.setSize(width,height);
     pixel.set(1/width,1/height);
     renderer.info.reset();
     renderer.setRenderTarget(view);
-    // Include invisible flash / impact materials at startup. No shader compilation
-    // or traversal of the static position buffers on the first pressure wave.
-    if(cold){
-      scene.traverse(o=>{
-        if(o instanceof T.Mesh && !o.isSkinnedMesh && !o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
-      });
-      renderer.compile(scene,camera);
-      cold=false;
-    }
     renderer.render(scene,camera);
     renderer.setRenderTarget(null); renderer.render(quad,camera);
   };

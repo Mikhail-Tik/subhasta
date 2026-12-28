@@ -1,7 +1,7 @@
 // T-80 family silhouette, after Ф1 (AP 9310041372) and Ф2 (Огонёк).
 // No unit badges or reconstructed crew identities.
 import * as T from 'three';
-import { shock } from './moment';
+import { ramp } from './moment';
 import { openings } from './windows';
 import { armourFinish, Batch, type Point, tau, tint, random } from './forms';
 
@@ -12,7 +12,7 @@ export const line = [
   { x:-1.28, z:-36.5, hull:-1.04 },
 ];
 const iron=0x433f39, tyre=0x252422, shadow=0x18191a, dust=0x957e5b;
-function chassis(paint:number,seed:number){
+function chassis(paint:number,seed:number,running:Batch){
   const b=new Batch(),rand=random(seed);
   const panel=()=>tint(paint,.78+.34*rand());
   const trim=tint(paint,1.25);
@@ -31,21 +31,21 @@ function chassis(paint:number,seed:number){
       const turn:Point=[-Math.atan2(h,z),0,0];
       for(let j=0;j<n;j++){
         const t=(j+.5)/n, y=a[1]+h*t, k=a[2]+z*t;
-        b.box([side,y,k],[.56,.109,l/n*.96],tint(iron,.71+rand()*.55),turn);
-        b.rod([side-.3,y,k],[side+.3,y,k],.035,tint(dust,.4+rand()*.6),.036,6);
-        if(i>1 && i!==5) b.box([side,y-.057*z/l,k+.057*h/l],[.5,.03,.032],dust,turn);
+        running.box([side,y,k],[.56,.109,l/n*.96],tint(iron,.71+rand()*.55),turn);
+        running.rod([side-.3,y,k],[side+.3,y,k],.035,tint(dust,.4+rand()*.6),.036,6);
+        if(i>1 && i!==5) running.box([side,y-.057*z/l,k+.057*h/l],[.5,.03,.032],dust,turn);
       }
     }
     for(let j=-1;j<=6;j++){
       const z= j===-1?-2.99:j===6?2.97:-2.31+j*.917;
       const y= j<0||j>5?.775:.462, r=y>.5?.298:.356;
-      b.rod([side-.21,y,z],[side+.21,y,z],r,tyre,r,28);
-      b.rod([side+s*.19,y,z],[side+s*.23,y,z],r*.85,panel(),r*.84,24);
-      b.add(new T.TorusGeometry(r*.76,.019,5,25),trim,[side+s*.234,y,z],[1,1,1],[0,Math.PI/2,0]);
-      b.rod([side+s*.234,y,z],[side+s*.283,y,z],r*.44,paint,r*.31,16);
+      running.rod([side-.21,y,z],[side+.21,y,z],r,tyre,r,28);
+      running.rod([side+s*.19,y,z],[side+s*.23,y,z],r*.85,panel(),r*.84,24);
+      running.add(new T.TorusGeometry(r*.76,.019,5,25),trim,[side+s*.234,y,z],[1,1,1],[0,Math.PI/2,0]);
+      running.rod([side+s*.234,y,z],[side+s*.283,y,z],r*.44,paint,r*.31,16);
       for(let k=0;k<10;k++){
         const a=tau*k/10;
-        b.oval([side+s*.246,y+r*.54*Math.cos(a),z+r*.54*Math.sin(a)],[.015,.021,.021],iron,5);
+        running.oval([side+s*.246,y+r*.54*Math.cos(a),z+r*.54*Math.sin(a)],[.015,.021,.021],iron,5);
       }
     }
     // Rubber skirts, hanging panels with ribs, hinges, latches and mud flaps.
@@ -136,7 +136,10 @@ export function armour(scene:T.Scene) {
     group.position.set(x,-.15,z);
     groups.push(group);
     scene.add(group);
-    const base=chassis(color,i+21).mesh(group,true,armourFinish);
+    const wheels=new Batch();
+    const base=chassis(color,i+21,wheels).mesh(group,true,armourFinish);
+    const track=wheels.mesh(scene,true,armourFinish);
+    track.name='running-gear';track.position.copy(group.position);track.rotation.y=hull;
     base.rotation.y=hull;
     const cupola=turret(color,30+i).mesh(group,true,armourFinish);
     const sight=new T.Vector3(...openings[i]).sub(new T.Vector3(x,1.78-.15,z)).normalize();
@@ -156,14 +159,14 @@ export function armour(scene:T.Scene) {
     }
   });
   return {muzzle:muzzle.toArray() as Point, update:(elapsed:number)=>{
-    const t=Math.max(elapsed,0), q=shock(t)*Math.sin(22*t);
-    const slide=.51*(1-Math.exp(-t*105))*Math.exp(-t*3.6);
+    const t=Math.max(elapsed,0), q=ramp(t,0,.06)*Math.exp(-3.44*t)*Math.sin(15*t);
+    const slide=.71*ramp(t,0,.048)*(1-ramp(t,.117,.74));
     const gun=recoil[0];
     gun.position.set(0,1.78-slide*Math.sin(gun.rotation.x),slide*Math.cos(gun.rotation.x));
     const g=groups[0];
-    g.position.z=line[0].z+.096*q;
-    g.position.y=-.15-.031*Math.abs(q);
-    g.rotation.x=.028*q;
-    g.rotation.z=.007*q;
+    g.position.z=line[0].z+.158*q;
+    g.position.y=-.15-.072*Math.abs(q);
+    g.rotation.x=.066*q;
+    g.rotation.z=.018*q;
   }};
 }

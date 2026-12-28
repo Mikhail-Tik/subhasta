@@ -22,7 +22,8 @@ export function bridgeSound(rate:number,delay:Arrival={blast:.07,hit:1.35},tail=
     crack+=(n-crack)*(1-Math.exp(-15700/rate));
     let sample=.027*wind+.043*rumble;
     if(t>=0){
-      const thud=.97*Math.sin(tau*(46*t+1.24*(1-Math.exp(-31*t))))*Math.exp(-8*t);
+      const thud=(1.28*Math.sin(tau*(43*t+1.65*(1-Math.exp(-35*t))))+
+        .44*Math.sin(tau*99*t))*Math.exp(-6.4*t);
       sample+=thud+crack*1.25*Math.exp(-39*t)+wind*1.36*Math.exp(-8*t)+rumble*2.6*Math.exp(-1.98*t);
       for(const delay of echoes){
         const e=t-delay;
@@ -33,7 +34,9 @@ export function bridgeSound(rate:number,delay:Arrival={blast:.07,hit:1.35},tail=
     if(h>=0){
       sample+=(.85*wind+.5*crack+.29*Math.sin(tau*73*h))*Math.exp(-12*h)
         +.09*crack*Math.exp(-3*h)*Math.sin(74*h)**6;
-      const alarm=h-.76;
+      // Let the more distant, higher crack decay before the hush.
+      sample*=1-.985*ramp(h,.105,.245)*(1-ramp(h,3.61,4.85));
+      const alarm=h-3.74;
       if(alarm>0 && alarm<4.45){
         const f=alarm%.74;
         sample+=.018*Math.sin(tau*(704*f+141*f*f))*ramp(f,0,.04)*(1-ramp(f,.43,.53))*(1-alarm/5);
@@ -52,7 +55,11 @@ function bed(rate:number,type:'air'|'step'|'radio'|'far'){
     low+=(n-low)*(1-Math.exp(-360/rate));
     high+=(n-high)*(1-Math.exp(-6200/rate));
     const env=Math.min(1,i/100,(out.length-i)/340);
-    if(type==='air')out[i]=env*(.043+.019*Math.sin(t*tau*.4))*low+env*.004*high;
+    if(type==='air'){
+      const breath=.017*ramp(t,.24,.63)*(1-ramp(t,.64,1.85))+
+        .012*ramp(t,2.67,3.36)*(1-ramp(t,3.4,4.62));
+      out[i]=env*((.043+.019*Math.sin(t*tau*.4))*low+.004*high+breath*(high-low));
+    }
     if(type==='radio')out[i]=env*(high-low)*(.024+.115*Math.exp(-6*t));
     if(type==='step')out[i]=env*((.37*low+.042*Math.sin(502*t))*Math.exp(-33*t)+.052*high*Math.exp(-23*Math.abs(t-.126)));
     if(type==='far')out[i]=env*(.54*low+.082*Math.sin(tau*52*t)+.05*high)*Math.exp(-3.15*t);
@@ -62,7 +69,7 @@ function bed(rate:number,type:'air'|'step'|'radio'|'far'){
 
 // Quiet indistinct conversation at a distance. Two damped resonances
 // filter an irregular glottal pulse and breath noise. No words or recording.
-// The only intelligible speech is the labelled text read by the device.
+// Local text-to-speech is opt-in. No voice files or network requests.
 export function murmur(rate:number){
   const rand=random(31493), out=new Float32Array(9*rate);
   for(let j=0;j<6;j++){
@@ -151,8 +158,10 @@ export class StreetSound {
     src.start(Math.max(start,this.ctx.currentTime),Math.max(0,Math.min(fire,this.ctx.currentTime-start)));
     const shock=this.zero+when+delay.blast;
     this.air.gain.setValueAtTime(1,shock);
-    this.air.gain.linearRampToValueAtTime(.04,shock+.06);
-    this.air.gain.linearRampToValueAtTime(1,shock+5.9);
+    this.air.gain.linearRampToValueAtTime(.012,shock+.06);
+    const impact=this.zero+when+delay.hit;
+    this.air.gain.setValueAtTime(.012,impact+3.61);
+    this.air.gain.linearRampToValueAtTime(1,impact+5.57);
     this.lastShot=true;
   }
   update(at:Point,yaw:number,muzzle:Point,distance:number,radio:boolean){

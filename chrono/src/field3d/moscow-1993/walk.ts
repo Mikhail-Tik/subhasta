@@ -1,6 +1,6 @@
 import { people, toBridge, toWorld, ground } from './gathering';
 import { bearing } from './bridge';
-import { duration, ramp, reportAt, fire, shock } from './moment';
+import { duration, ramp, reportAt, fire, flinch } from './moment';
 import type { Nearby } from './witnesses';
 import { arrivals } from './sound';
 import type { Point } from './forms';
@@ -58,7 +58,7 @@ export class Walk {
     if(this.last)return;
     this.item=i===this.item?0:i;this.twist=this.tilt=0;this.zoom=1;
     this.speaker=0;this.words='';
-    if(this.item===1&&this.time>reportAt+3.1)this.listen(1,'Приёмник · пересказ сводок ПОСТФАКТУМ',radio);
+    if(this.item===1&&this.time>reportAt+5.03)this.listen(1,'Приёмник · пересказ сводок ПОСТФАКТУМ',radio);
   }
   private listen(id:number,title:string,words:string){
     this.speaker=id;this.title=title;this.words=words;this.since=this.time;
@@ -66,13 +66,13 @@ export class Walk {
   }
   private meet(dt:number){
     const t=this.time;
-    if(t<reportAt+3.1 || this.last||this.speaker && t>this.since+(this.speaker===1?14:7.8)){
+    if(t<reportAt+5.03 || this.last||this.speaker && t>this.since+(this.speaker===1?14:7.8)){
       this.speaker=0;this.words='';
     }
-    if(this.item===1&&t>=reportAt+3.1&&!this.heard.has(1))this.listen(1,'Приёмник · пересказ сводок ПОСТФАКТУМ',radio);
-    if(this.item||this.last||t<reportAt+3.1)return;
+    if(this.item===1&&t>=reportAt+5.03&&!this.heard.has(1))this.listen(1,'Приёмник · пересказ сводок ПОСТФАКТУМ',radio);
+    if(this.item||this.last||t<reportAt+5.03)return;
     const {x,z}=this.point;
-    if(t>13 && t<13.5 && Math.hypot(x-1.44,z+3.92)<5 && !this.speaker && !this.heard.has(4)){
+    if(t>13.78 && t<14.5 && Math.hypot(x-1.44,z+3.92)<5 && !this.speaker && !this.heard.has(4)){
       this.listen(4,voices[1].title,'Слышишь? У меня в ушах ещё звенит.');
       this.heard.delete(4);
     }
@@ -196,13 +196,13 @@ export class Walk {
     const {x,z}=this.point,step=this.distance*4.37, walking=this.moving?1:0;
     const floor=ground(x,z);
     const start=arrivals([x,1.65,z],muzzle).blast;
-    const t=this.time-reportAt-start,brace=shock(t);
+    const brace=flinch(this.time-reportAt,start);
     const sway=.031*Math.sin(step)*walking;
     const forward=.211*ramp(-this.pitch,.8,1.5);
     const at:Point=[x+Math.cos(this.yaw)*sway-Math.sin(this.yaw)*forward,
-      1.65+floor-.565*this.low-.205*this.lean-.087*brace+.018*Math.sin(2*step)*walking+.004*Math.sin(this.time*2.34),
+      1.65+floor-.565*this.low-.205*this.lean+brace.y+.018*Math.sin(2*step)*walking+.004*Math.sin(this.time*2.34),
       z-Math.sin(this.yaw)*sway-Math.cos(this.yaw)*forward];
-    return {at,step,roll:.006*walking*Math.sin(step)+.013*brace,
-      pitch:this.pitch+.0024*Math.cos(this.time*1.46)+brace*(.034*Math.cos(81*t)-.046),yaw:this.yaw+.012*brace*Math.sin(t*81)};
+    return {at,step,roll:.006*walking*Math.sin(step)+brace.roll,
+      pitch:this.pitch+.0024*Math.cos(this.time*1.46)+brace.pitch,yaw:this.yaw+brace.yaw};
   }
 }

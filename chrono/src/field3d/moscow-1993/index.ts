@@ -6,8 +6,8 @@ import { bridge } from './bridge';
 import { daylight, lookAtFace } from './optics';
 import { smoke, discharge } from './smoke';
 import { witnesses } from './witnesses';
-import { StreetSound } from './sound';
-import { duration, fire, length, moment, ramp, reportAt } from './moment';
+import { arrivals, StreetSound } from './sound';
+import { duration, fire, flinch, length, moment, ramp, reportAt } from './moment';
 import { follow } from './replay';
 import { approach } from './approach';
 import { Walk, quiet, storySecond, type Motion, type Item } from './walk';
@@ -59,11 +59,13 @@ function stats(){
 function frame(t:number,id=0){
   position=t;
   framing(34);
-  camera.position.set(0,1.65,0);
-  camera.rotation.set(.066,0,0,'YXZ');
-  world(moment(t).seconds);
+  const {elapsed,seconds}=moment(t);
+  const kick=flinch(elapsed,arrivals([0,1.65,0],tanks.muzzle).blast);
+  camera.position.set(0,1.65+kick.y,0);
+  camera.rotation.set(.066+kick.pitch,kick.yaw,kick.roll,'YXZ');
+  world(seconds);
   if(id)lookAtFace(scene,camera,id);
-  draw(camera,id?.83:0);
+  draw(camera,id?.83:0,elapsed);
   captions();
   return stats();
 }
@@ -77,10 +79,10 @@ function visit(w:Walk,cover=false) {
     sound.update(at,yaw,tanks.muzzle,w.distance,w.item===1);
     if(w.words!==voice){
       voice=w.words;
-      sound.say(w.speaker,w.words,.3+.7*ramp(w.time,reportAt+3.1,reportAt+6.15));
+      if((el('speech') as HTMLInputElement).checked)sound.say(w.speaker,w.words,.3+.7*ramp(w.time,reportAt+3.1,reportAt+6.15));
     }
   }
-  draw(camera,w.item?.75:0);
+  draw(camera,w.item?.75:0,w.time-reportAt);
   captions(cover?undefined:w,!sound);
   return stats();
 }
