@@ -204,6 +204,10 @@ function blur(src: Float32Array, cols: number, rows: number): Float32Array {
 }
 
 /* ───────── the shader's side ───────── */
+// Trees are scattered across cells with wood > .30. At their outermost
+// trunks the interpolated value has already fallen below the canopy cutoff.
+// Допущение. A grassy margin follows the thinned wood, leaving its survey intact.
+export const woodMargin = { start: 0.17, full: 0.24, noise: 0.09 };
 /** GLSL, safe in a vertex shader too: which of the three fields a point lies in, and its strip. Needs h1 (a hash). */
 export const STRIP_GLSL = /* glsl */ `
 uniform sampler2D uLand;
@@ -245,7 +249,8 @@ Strip stripAt(vec2 p) {
 vec4 landUse(vec2 p, vec2 uv) {
   vec4 lc = textureLod(uLand, uv, 0.0);
   float en = n2(p * 0.045) * 0.5 + n2(p * 0.19) * 0.3 + n2(p * 0.8) * 0.2 - 0.5;
-  return vec4(smoothstep(0.42, 0.58, lc.r + en * 0.35), smoothstep(0.38, 0.62, lc.g + en * 0.4),
+  float verge = smoothstep(${woodMargin.start}, ${woodMargin.full}, lc.r + en * ${woodMargin.noise});
+  return vec4(smoothstep(0.42, 0.58, lc.r + en * 0.35), max(verge, smoothstep(0.38, 0.62, lc.g + en * 0.4)),
               smoothstep(0.40, 0.62, lc.b + en * 0.5), smoothstep(0.40, 0.60, lc.a + en * 0.3));
 }`;
 
