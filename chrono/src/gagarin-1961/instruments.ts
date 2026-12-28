@@ -76,16 +76,16 @@ function dial(index:number) {
     if(!index){
       ticks(0,0,88,60,5,0,tau,['12','1','2','3','4','5','6','7','8','9','10','11'],light);
       ticks(0,32,24,30,5,0,tau,['60','','20','','40'],light);
-      label(c,'12 • 24',0,-32,7,light);
+      ticks(0,-32,24,30,5,0,tau,['60','','20','','40'],light);
     } else {
       const top=[[''],['0','10','20','30','40'],['0','10','20','30','40'],['0','100','200','300','400']][index];
       ticks(0,-5,81,40,10,-1.22,2.44,top,light);
       label(c,['','°C','O₂  %','ТДУ'][index],0,-40,11,light);
-      const tank=['0','','150','','300'];
-      ticks(-36,29,36,20,5,-2.2,4.4,index===3?tank:['0','','50','','100'],orange);
-      ticks(36,29,36,20,5,-2.2,4.4,index===3?tank:['0','','1','','2'],blue);
-      label(c,['','%','CO₂','I'] [index],-36,43,10,orange);
-      label(c,['','атм','мм','II'][index],36,43,9,blue);
+      const tank=['0','','150','','300'], two=['0','','1','','2'];
+      ticks(-36,29,36,20,5,-2.2,4.4,index===3?tank:index===2?two:['0','','50','','100'],orange);
+      ticks(36,29,36,20,5,-2.2,4.4,index===3?tank:two,blue);
+      label(c,['','%','CO₂ %','I'][index],-36,43,10,orange);
+      label(c,['','атм','ОТС.','II'][index],36,43,9,blue);
     }
     c.strokeStyle='#746e5d'; c.lineWidth=1;
     c.beginPath();c.arc(0,0,92,0,tau);c.stroke();
@@ -216,14 +216,16 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
       if(!j) hands.push(pivot);
     };
     if(!j){
-      hand(0,0,18,0,ivory,2.2,13);hand(0,0,26,0,ivory,1.6,14);hand(0,-12,9,0,red,1,15);
+      hand(0,0,18,0,ivory,2.2,15);hand(0,0,26,0,ivory,1.6,16);
+      hand(0,-12,9,0,red,1,13);hand(0,12,9,0,ivory,1,13);
     } else {
-      hand(0,2,26,[0,0,.07,.732][j],ivory,1.4,13);
       // Air at 20 °C, 65%, 1 atm. TDU 320 atm, both automatic systems
-      // 155 atm (П 449). The intermediate graduations are reconstructed.
-      const automatic=(155/300-.5)*4.4;
-      hand(-13,-11,12,[0,.66,-.56,automatic][j],copper,1,14);
-      hand(13,-11,12,[0,0,-.43,automatic][j],ivory,1,14);
+      // 155 atm (П 449). O₂ and CO₂ are illustrative, within В § 1.
+      const angle=(value:number,max:number,arc=4.4)=>(value/max-.5)*arc;
+      const automatic=angle(155,300);
+      hand(0,2,26,[0,angle(20,40,2.44),angle(21.5,40,2.44),angle(320,400,2.44)][j],ivory,1.4,13);
+      hand(-13,-11,12,[0,angle(65,100),angle(.4,2),automatic][j],copper,1,14);
+      hand(13,-11,12,[0,angle(1,2),angle(1,2),automatic][j],ivory,1,14);
     }
   }
   // Narrow hinged switch bank at the left of the instrument panel.
@@ -255,6 +257,7 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
     hands[0].rotation.z=-tau*time/43200;
     hands[1].rotation.z=-tau*time/3600;
     hands[2].rotation.z=-tau*Math.floor(seconds*5)/300;
+    hands[3].rotation.z=-tau*(14*60+.3+seconds)/3600; // flight minutes from 09:06:59.7
     pointer.position.x=-148+(152+seconds)*108/3600;
   };
 }
