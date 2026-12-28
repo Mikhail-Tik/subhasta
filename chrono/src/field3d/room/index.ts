@@ -263,6 +263,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const rays = buildSearchlights(data.searchlights);
   if (rays) scene.add(rays.group);
 
+  let arrivalShot: ReturnType<typeof import('../torzhok').stage> | undefined;
+  // The free camera claims Space and the arrows during capture. While
+  // mounted the same keys belong to the journey, including its rest stops.
+  if (mounted) window.addEventListener('keydown', e => arrivalShot?.trip?.key(e), { capture: true, signal });
   const eye = roomCamera(canvas, signal), camera = eye.camera;
   const software = softwareRenderer(renderer.getContext());
   const touch = matchMedia('(pointer: coarse)').matches;
@@ -839,7 +843,6 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   }
 
   // G-3. Review the same instant with and without the new staging, in the real yard.
-  let arrivalShot: ReturnType<typeof import('../torzhok').stage> | undefined;
   let staging: Promise<void> | undefined;
   if (proof) {
     const mode = proof;

@@ -18,7 +18,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   host.append(style);
   const life={signal};
   let running=false, started=false, played=0, clock=0, previous=-1, stroking=-1, autoStop=true;
-  let back:boolean|undefined, shift=0, az=0, el=0, dragging=false, x=0, y=0, delta=0;
+  let back:boolean|undefined, returning=false, shift=0, az=0, el=0, dragging=false, x=0, y=0, delta=0;
   let page=0;
   const begin=()=>{
     if(played>=duration)return;
@@ -35,16 +35,19 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     }
   };
   hint.addEventListener('click',begin,life);
-  window.addEventListener('keydown',e=>{
+  function key(e:KeyboardEvent){
     if(e.target instanceof HTMLElement && e.target.closest('button,input,textarea,[contenteditable]'))return;
-    if(e.repeat||e.metaKey||e.ctrlKey||host.querySelector('.rm-talk:not([hidden]),.rm-desk:not([hidden])'))return;
-    if(e.code==='Space'){e.preventDefault();begin();}
+    if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||host.querySelector('.rm-talk:not([hidden]),.rm-desk:not([hidden])'))return;
+    if(!['Space','KeyV','KeyE','KeyR','ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.code))return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if(e.code==='Space')begin();
     if(e.code==='KeyV')back=!(back??shift>.5);
     if(e.code==='KeyE')stroke();
-    if(e.code==='KeyR'){back=undefined;az=el=0;}
+    if(e.code==='KeyR'){back=undefined;returning=true;}
     if(e.code==='ArrowRight'||e.code==='ArrowLeft')az+=e.code==='ArrowRight'?-.17:.17;
     if(e.code==='ArrowDown'||e.code==='ArrowUp')el+=e.code==='ArrowDown'?-.12:.12;
-  },life);
+  }
   canvas.addEventListener('pointerdown',e=>{
     x=e.clientX;y=e.clientY;dragging=true;delta=0;canvas.setPointerCapture(e.pointerId);
   },life);
@@ -68,6 +71,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   document.addEventListener('visibilitychange',()=>{previous=-1;},life);
   signal.addEventListener('abort',()=>{hint.remove();style.remove();delete host.dataset.road;},{once:true});
   return {
+    key,
     select(action:typeof select){select=action;},
     get time(){return played;},
     get dragged(){return delta>6;},
@@ -88,7 +92,12 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       track?.update(played,running);
       const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
       const over=sight(played).over;
-      shift=back===undefined?over:mixView(shift,Number(back),elapsed);
+      if(returning){
+        az*=Math.exp(-3*elapsed);
+        el*=Math.exp(-3*elapsed);
+        if(Math.abs(shift-over)+Math.abs(az)+Math.abs(el)<.001)returning=false;
+      }
+      shift=back===undefined&&!returning ? over : mixView(shift,back===undefined?over:Number(back),elapsed);
       const third=shift*(1-ease(45,48,played));
       canvas.dataset.time=played.toFixed(4);
       canvas.dataset.paused=String(!running);
