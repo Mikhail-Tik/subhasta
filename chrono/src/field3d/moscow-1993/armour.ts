@@ -6,7 +6,7 @@ import { armourFinish, Batch, type Point, tau, tint, random } from './forms';
 export const line = [
   { x:4.58, z:-19.1, hull:.91 },
   { x:-8.66, z:-25.2, hull:.35 },
-  { x:10.24, z:-26.7, hull:.80 },
+  { x:7.74, z:-28.6, hull:.80 },
   { x:-3.78, z:-32.4, hull:-1.12 },
 ];
 const iron=0x433f39, tyre=0x252422, shadow=0x18191a, dust=0x957e5b;

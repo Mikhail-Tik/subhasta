@@ -98,12 +98,15 @@ function features(p:Person,skin:number,close:boolean) {
 
 function jacket(b:Batch,p:Person,skin:number,close:boolean) {
   const dark=tint(p.cloth,.49),light=tint(p.cloth,1.33),sport=p.coat==='sport';
-  const low=p.coat==='wool'?.55:.819;
+  // A short wool jacket on the stooping figures. The turned hem follows
+  // the waist, clear of the trouser legs even at the deepest bend.
+  const low=p.pose==='duck' ? .803 : p.coat==='wool' ? .55 : .819;
   const shoulder=p.woman?.183:.206;
   const folds=(a:number,y:number)=>Math.sin(a*7+Math.sin(y*12+p.id)+y*16)*.0043+
     .0034*Math.sin(a*5+y*46)+.0025*Math.sin(a*21+p.id+y*9);
   const shape=(a:number,y:number,extra=0):Point=>{
-    const padding=.034+folds(a,y)+extra+Math.max(0,.99-y)*.059;
+    const tuck=p.pose==='duck' ? .024*Math.exp(-(((y-.865)/.076)**2)) : 0;
+    const padding=.034+tuck+folds(a,y)+extra+Math.max(0,.99-y)*.059;
     const [x,z]=trunkAt(Math.max(.88,y),Math.cos(a),Math.sin(a),padding,p.woman);
     return [x,y,z];
   };
@@ -114,6 +117,7 @@ function jacket(b:Batch,p:Person,skin:number,close:boolean) {
   b.rod([0,1.387,0],[0,1.58,0],.069,skin,.057);
   const band=(y:number,h:number,c:number)=>b.add(surface(48,6,(u,v)=>shape(u*tau,y+v*h,.004)),c);
   band(low,.049,dark);
+  if(p.pose==='duck') b.oval([0,.856,0],[.186,.069,.157],dark,20);
   if(sport) { band(1.185,.117,0xe5ddd0);band(1.143,.042,0x1e344a); }
   if(p.coat==='denim') {band(1.258,.011,light);band(1.28,.004,0xbb9769);}
   if(close) {

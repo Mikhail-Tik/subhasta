@@ -77,13 +77,13 @@ export function discharge(scene:T.Scene, muzzle:Point) {
     flash.scale.setScalar(3+t);
     vapour.forEach((cloud,layer)=>{
       const floor=layer===1;
-      cloud.material.opacity=(floor ? .3 : .59)*(1-Math.exp(-32*t))*Math.exp(-.67*t);
+      cloud.material.opacity=(floor ? .43 : .76)*(1-Math.exp(-32*t))*Math.exp(-.67*t);
       for(let j=0;j<cloud.count;j++){
         const i=j+6*layer;
         puff.position.set(muzzle[0]+Math.cos(i*17)*(.64+t*.7)+.64*t,
           floor ? .21 : muzzle[1]+.53*t+.61*Math.sin(i*8),
           muzzle[2]+(floor ? 3 : -1-t)+Math.cos(i));
-        puff.scale.setScalar(1+Math.sqrt(t)*(2+i*.27));
+        puff.scale.setScalar(1+Math.sqrt(t)*(3.8+i*.29));
         puff.rotation.z=i+t*.39;
         puff.updateMatrix();
         cloud.setMatrixAt(j,puff.matrix);

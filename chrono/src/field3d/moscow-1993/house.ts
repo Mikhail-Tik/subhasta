@@ -143,13 +143,21 @@ export function bank(scene: T.Scene) {
   for(const s of [-1,1]) {
     for(let i=0;i<4;i++) {
       const x=117+s*(14+i*6),h=110-i*6;
+      // Stepped side wings under the small pinnacles.
+      city.box([x,(h+43)/2,-681],[6.7,h-39,22],0xb4a492);
       city.box([x,h-7,-672],[4.3,19,7],0x968074);
+      city.box([x,h+2,-672],[5.2,.92,7.6],0xc4b398);
+      for(let y=54;y<h-13;y+=4) {
+        for(const dx of [-1.32,1.32]) city.box([x+dx,y,-669.9],[1.26,2.43,.57],0x544e49);
+      }
       city.rod([x,h,-672],[x,h+12,-672],1.26,0x9c8267,.24,5);
     }
   }
   for(let i=-7;i<=7;i++) city.box([117+2*i,104,-672],[.96,29,4],0xc6b49e);
   for(let j=0;j<3;j++) {
     city.box([117,119+6*j,-682],[26-j*6,6,22-j*5],0xb5a396);
+    city.box([117,121+6*j,-682],[27-j*6,.9,23-j*5],0xc6ad8d);
+    for(let k=-5+j;k<=5-j;k++) city.box([117+2.15*k,118.5+6*j,-671-j*2.5],[.98,3,.7],0x605853);
     for (const s of [-1,1]) city.rod([117+(24-j*3)*s,87+j*10,-680],[117+(24-j*3)*s,114+j*9,-680],2,0xad9982,.64,4);
   }
   // Left leaf of the old CMEA building.
