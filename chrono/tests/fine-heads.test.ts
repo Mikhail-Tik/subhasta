@@ -106,8 +106,12 @@ describe('the set «a person near by» (P-15)', () => {
     }
     expect(beard).toBeLessThan(skinFront);
   });
-  it('cloth wet up to a line, as a scene says (wet.ts)', () => {
-    const p = buildPeople([who('man-b', 'rus-man', 0), who('man-c', 'rus-man', 1)], { year: 1812 })!;
+  it('cloth wet up to a line, as a scene says (wet.ts); a scene with no water compiles none of it', () => {
+    const dry = buildPeople([who('man-d', 'rus-man', 0)], { year: 1812 })!, sd = { uniforms: {} as Record<string, THREE.IUniform>, vertexShader: '#include <common>\n#include <beginnormal_vertex>\n#include <begin_vertex>', fragmentShader: '#include <common>\n#include <color_fragment>\n#include <roughnessmap_fragment>' };
+    (dry.mesh.material as THREE.Material).onBeforeCompile(sd as never, null as never);
+    expect(sd.fragmentShader).not.toContain('vWetLine');
+    dry.dispose();
+    const p = buildPeople([who('man-b', 'rus-man', 0), who('man-c', 'rus-man', 1)], { year: 1812, wet: true })!;
     p.wet(1, 1.1);
     const sh = { uniforms: {} as Record<string, THREE.IUniform>, vertexShader: '#include <common>\n#include <beginnormal_vertex>\n#include <begin_vertex>', fragmentShader: '#include <common>\n#include <color_fragment>\n#include <roughnessmap_fragment>' };
     (p.mesh.material as THREE.Material).onBeforeCompile(sh as never, null as never);
