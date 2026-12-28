@@ -7339,3 +7339,14 @@
   16,3 мс, дополнительный прогон Mesa 3 потока 20,2 мс выше порога. Максимумы 2 238 076 треугольников
   и 177 вызовов. Нужна проверка на реальной видеокарте. Анимации самого Гагарина на ступенях и в поле
   нет, нужен загруженный исходный материал. Ссылка на снимок № 90 сохранена в карточке.
+
+### E-4 P1 «Восток» из кресла · расчёт полёта, посадка и выведение
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: codex/gagarin-zhizn от origin/codex/gagarin-1961 f6da7d81. Без слияния в main.
+- files: `chrono/briefs/gagarin-zhizn/**`, `chrono/src/gagarin-zhizn/**`,
+  `chrono/tests/gagarin-zhizn*.test.ts`, `chrono/tools/zhizn-*.mjs`.
+  До изменений заявлены вход `chrono/src/gagarin-1961/index.ts` и необязательные параметры для
+  `chrono/src/gagarin-1961/{seat,instruments,gloves,hull,outdoors,people,sky,optics,workshop,light}.ts`.
+- Сначала источник чисел и слой «Приборы», затем только первые 270 с большого маршрута.
+  Существующий короткий путь, глобус и гонца сохранить. Части 3–5 остаются в плане.
