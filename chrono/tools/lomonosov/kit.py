@@ -137,10 +137,10 @@ def rounded(profile, n=5):
     return [tuple(q) for q in p]
 
 
-def tube(name, pts, r, mat, kind='still', res=8, close=False, taper=None, flat=1.):
+def tube(name, pts, r, mat, kind='still', res=8, steps=10, taper=None, flat=1.):
     """a round (or flattened) bar along a smooth line"""
     P = [Vector(p) for p in pts]
-    n = max(2, (len(P) - 1) * 10)
+    n = max(2, (len(P) - 1) * steps)
     line = []
     for k in range(n + 1):
         t = k / n * (len(P) - 1)
@@ -196,7 +196,10 @@ class Nodes:
 
     def pos(self, scale=(1, 1, 1), rot=(0, 0, 0), space='Object'):
         c = self.n('TexCoord')
-        return self.n('Mapping', {'Vector': c.outputs[space], 'Scale': scale, 'Rotation': rot}).outputs[0]
+        lot = self.n('Attribute', attribute_name='lot')      # no two boards from one place in the tree
+        far = self.n('VectorMath', {0: lot.outputs['Fac'], 1: (3.1, 7.7, 1.3)}, operation='MULTIPLY').outputs[0]
+        far = self.n('VectorMath', {0: c.outputs[space], 1: far}, operation='ADD').outputs[0]
+        return self.n('Mapping', {'Vector': far, 'Scale': scale, 'Rotation': rot}).outputs[0]
 
     def noise(self, vec, scale, detail=6, rough=.55, warp=0.):
         return self.n('TexNoise', {'Vector': vec, 'Scale': scale, 'Detail': detail, 'Roughness': rough, 'Distortion': warp}).outputs[0]
@@ -301,7 +304,7 @@ def glow(name, core, edge, strength, scale=60):
     k = Nodes(name, Roughness=.95)
     n = k.noise(k.pos(), scale, 7, .62, .8)
     k.colour(k.ramp(n, (.4, 0x17120f), (.6, 0x55493f)))
-    c = k.ramp(n, (.30, core), (.47, edge), (.6, 0x240300), (.7, 0x000000))
+    c = k.ramp(n, (.30, core), (.46, edge), (.55, 0xb02a02), (.64, 0x240300), (.72, 0x000000))
     k.t.links.new(c, k.b.inputs['Emission Color'])
     k.b.inputs['Emission Strength'].default_value = strength
     k.bump(n, .002, 1.)

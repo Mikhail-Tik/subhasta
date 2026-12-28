@@ -2155,7 +2155,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
 const host = document.getElementById('chrono');
-if (host) {
+if (host && location.hash === '#lomonosov') {
+  /* «Прожить опыт Ломоносова»: a place of its own, read only when it is asked for */
+  import('./lomonosov').then((m) => m.laboratory(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Лаборатория не открылась. Обновите страницу.'; });
+} else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;
   const files = ERAS.eras[era]!;
