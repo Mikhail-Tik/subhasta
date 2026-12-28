@@ -19,6 +19,7 @@ import { FrameGate, softwareRenderer } from './shared/frameGate';
    It draws with the globe's renderer (one WebGL context for the page) while the globe waits. */
 import type { Pose } from './sceneshot';
 import * as THREE from 'three';
+import { texturesOf } from './shared/textures';
 import { airAt, type AirNow } from '../core/air';
 import { battleClock, goneLine, standsAt, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
@@ -72,7 +73,11 @@ import { buildRoads, buildWorks, castleCut, prepareWorks, roadMaterial, workGrou
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
 /** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
-const breathe = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
+const breathe = (): Promise<void> => new Promise((resume) => {
+  // Build between paints rather than stacking all tasks on the next input.
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(() => resume(), { timeout: 32 });
+  else setTimeout(resume, 0);
+});
 
 /** a line of speech in rows of about `n` letters */
 const wrapWords = (text: string, n: number): string[] => text.split(' ').reduce<string[]>((rows, w) => { const last = rows[rows.length - 1]; if (last !== undefined && last.length + w.length < n) rows[rows.length - 1] = `${last} ${w}`; else rows.push(w); return rows; }, []);
@@ -258,6 +263,8 @@ export class FieldView {
   private dead = false;
   /** the streets' life read with the ground's companions (fielddata.ts), used when the town is up */
   private lifeRaw: unknown = null;
+  /** D-72: the streets' life on its way into the scene (warmed and added), waited for before the field's own programs are made */
+  private lifeOn: Promise<unknown> = Promise.resolve();
   private last = performance.now();
   private minutes: number;
   private units: UnitAt[] = [];
@@ -603,7 +610,12 @@ export class FieldView {
     this.scene.add(this.trees.mesh, this.grass.mesh);
     this.trees.mesh.layers.enable(CASTS);
     /* L-60: round a man on foot the same trees in the round; their shadows stay the flat trees' (turned to the sun) */
-    this.wood = new NearTrees(this.trees, lightShared, (o) => this.post.warm(this.o.renderer, o, this.camera, this.scene));
+    /* D-72: its leaves' sheet is handed to the GPU with its programs, not in the first frame the trees are seen in (0.46 s) */
+    this.wood = new NearTrees(this.trees, lightShared, (o) => {
+      o.traverse((m) => { const u = (m as THREE.Mesh).material instanceof THREE.ShaderMaterial ? ((m as THREE.Mesh).material as THREE.ShaderMaterial).uniforms : null;
+        if (u) for (const k in u) { const v = u[k]!.value; if (v instanceof THREE.Texture && v.image) this.o.renderer.initTexture(v); } });
+      return this.post.warm(this.o.renderer, o, this.camera, this.scene);
+    });
     this.scene.add(this.wood.mesh); this.owned.push(this.wood);
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
     this.scene.add(this.persons.group);
@@ -693,13 +705,16 @@ export class FieldView {
         this.owned.push(city);
         /* the streets' life: a file beside the page when the ground's manifest names one, read when the town is up (none — the
            streets stay as they are, and nothing is asked for) */
-        if (f.life) void Promise.resolve(this.lifeRaw).then((raw: unknown) => {
+        if (f.life) this.lifeOn = Promise.resolve(this.lifeRaw).then((raw: unknown) => {
           if (!raw || this.dead || !this.plan?.city) return;
           const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z), city.manors);
           /* D-64: the streets' people come after the scene was warmed: their programs are made and linked behind the frame, as
              the vignettes' are, not on the first frame they are drawn in (a frame of some 80 ms in the first steps of a walk); they
              join the scene once that is done */
+          const later = life.warmables(); life.group.add(later);
+          const gone = (): void => { life.group.remove(later); later.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); };
           return this.post.warm(this.o.renderer, life.group, this.camera, this.scene).catch(() => undefined).then(() => {
+            gone();
             if (this.dead) { life.dispose(); return; }
             this.life = life; this.scene.add(life.group); this.owned.push(life);
           });
@@ -824,13 +839,51 @@ export class FieldView {
        is warmed with the rest and not on the frame it is first drawn in */
     await this.furnish();
     if (this.dead) return;
+    /* D-72: the trees round the walker, built between the browser's pauses since the clock was set, stand before the field's
+       programs are made, so that theirs is made with the rest behind the haze and not in a step's frame (Moscow, no GPU: 2.6 s) */
+    await this.wood?.ready();
+    await this.lifeOn;
+    if (this.dead) return;
+    // These maps are complete. Submit them before shader linking and
+    // ground shadows, never on the first walking frame.
+    const renderer = this.o.renderer;
+    renderer.initTexture(g.heightTex);
+    renderer.initTexture(g.coverTex);
+    renderer.initTexture(g.poolTex);
+    renderer.initTexture(cover.tex);
+    await breathe(); if (this.dead) return;
+    const size = renderer.getSize(this.size);
+    const ratio = this.resolution.ratio(size.x, size.y, window.devicePixelRatio);
+    this.post.scale = this.resolution.scale;
+    this.post.reserve(renderer, Math.floor(size.x * ratio), Math.floor(size.y * ratio));
+    // Prime the same cell cache that follows the camera on foot. A changed
+    // arrival point is re-evaluated normally in frame().
+    this.trees.update(this.camera.position);
+    await breathe(); if (this.dead) return;
     // The terrain shadow and the full-screen passes have their own scenes.
     // Compile them with their real targets before the first step on the ground.
     try {
-      await Promise.all([this.post.warmPasses(this.o.renderer), this.post.warm(this.o.renderer, this.scene, this.camera)]);
+      /* D-72: and the kinds of the crowd's draws not made yet, so that none is made in a frame */
+      const later = this.crowd?.warmables();
+      if (later) this.scene.add(later);
+      try { await Promise.all([this.post.warmPasses(this.o.renderer), this.post.warm(this.o.renderer, this.scene, this.camera)]); }
+      finally { if (later) { this.scene.remove(later); later.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); } }
     } catch { /* a driver without precompilation will link on first use */ }
     if (this.dead) return;
     this.shadow.bake(this.o.renderer, this.sunNow);
+    await breathe();
+    if (this.dead) return;
+    /* D-72: every picture the field's materials hold is handed to the GPU here, one a task, behind the haze — not in the first frame
+       (Moscow without a GPU: a sheet of 2048 × 2048 took 0.6 s of a first frame of 3 s). A picture still loading is left to its frame. */
+    for (const t of texturesOf(this.scene)) {
+      if (this.dead) return;
+      this.o.renderer.initTexture(t);
+      await breathe();
+    }
+    if (this.dead) return;
+    /* D-74: and one frame of it drawn unseen, so that the first one seen is not the one the driver prepares (Borodino on foot
+       without a GPU: a first frame of 1.7 s) */
+    try { this.post.dry(this.o.renderer, this.scene, this.camera); } catch { /* the first frame does it */ }
     await breathe();
     if (this.dead) return;
     this.layer.classList.add('cg-g-ready');
@@ -991,6 +1044,9 @@ export class FieldView {
       const after = Math.floor(this.sec / 60);
       if (after !== before) { if (this.o.onMinute) this.o.onMinute(after); else this.setMinutes(after); }
     }
+    // A-32: read panel and button geometry together, before touching the canvas or the SVG layers.
+    const taken = [...keepout()];
+    for (let i = 0; i < taken.length; i++) taken[i] = this.toLayer(taken[i]!);
     const g = this.ground!, r = this.o.renderer, crowd = this.crowd!;
     /* the frame is several passes (scene, glow, print): count its draw calls together */
     r.info.autoReset = false; r.info.reset();
@@ -1089,7 +1145,9 @@ export class FieldView {
     if (spread && !this.planLaid) this.planLaid = new GroundTactics(this.layer, this.o.battle, this.o.ix, this.ground!, (side) => this.colourOf(side), false);
     else if (!spread && this.planLaid) { this.planLaid.dispose(); this.planLaid = null; }
     this.layer.classList.toggle('cg-g-planlaid', !!this.planLaid);
-    this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? this.planLaid?.draw(this.camera, w, h, this.sec / 60) ?? EMPTY);
+    const tactical = this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? this.planLaid?.draw(this.camera, w, h, this.sec / 60) ?? EMPTY;
+    if (tactical.length) taken.unshift(...tactical);
+    this.draw(w, h, above, taken);
   }
 
   /** D-64: the town's streets round the first district are built in the browser's rest between frames, not in a frame: a few
@@ -1658,9 +1716,10 @@ export class FieldView {
   }
 
   /* ───────── the signs over the ground: places, units, headquarters ───────── */
-  private draw(w: number, h: number, above: number, keep: readonly { x: number; y: number; w: number; h: number }[] = []): void {
+  private draw(w: number, h: number, above: number, taken: KeepRect[]): void {
     const g = this.ground!, b = this.o.battle, cam = this.camera;
-    this.marks.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const box = `0 0 ${w} ${h}`;
+    if (this.marks.getAttribute('viewBox') !== box) this.marks.setAttribute('viewBox', box);
     const v = this.labelPoint;
     const project = (x: number, y: number, z: number): [number, number] | null => {
       v.set(x, y, z).project(cam);
@@ -1683,9 +1742,7 @@ export class FieldView {
       this.behind.set(key, v);
       return v;
     };
-    /* A-32: the page's panels and the ground's place buttons keep their room too: a name never lies under them */
-    const taken: { x: number; y: number; w: number; h: number }[] = [...keep, ...keepout().map((r) => this.toLayer(r))];
-    const free = (r: { x: number; y: number; w: number; h: number }): boolean => {
+    const free = (r: KeepRect): boolean => {
       if (taken.some((t) => r.x < t.x + t.w && t.x < r.x + r.w && r.y < t.y + t.h && t.y < r.y + r.h)) return false;
       taken.push(r);
       return true;
@@ -1752,16 +1809,17 @@ export class FieldView {
     }
     /* units: a sign on a pole over the spot the record puts them at, or, held back by the enemy who stands there (L-80), over their men; the signs are reserved first, so no name covers one */
     const signAt = (x: UnitAt): { x: number; z: number } => { const q = g.toLocal(x.lat, x.lng), b = this.army?.heldBack(x); return b ? { x: q.x + b.x, z: q.z + b.z } : q; };
-    for (const x of this.units) {
-      const q = signAt(x), s = project(q.x, g.heightAt(q.x, q.z), q.z);
-      if (s) taken.push({ x: s[0] - 12, y: s[1] - (30 + (6 - RANK[x.u.level]) * 3) - 7, w: 24, h: 14 });
-    }
+    const signs = [];
     for (const x of this.units) {
       const q = signAt(x), y = g.heightAt(q.x, q.z);
       const s = project(q.x, y, q.z);
       if (!s) continue;
+      const top = s[1] - (30 + (6 - RANK[x.u.level]) * 3);
+      taken.push({ x: s[0] - 12, y: top - 7, w: 24, h: 14 });
+      signs.push({ x, q, y, s, top });
+    }
+    for (const { x, q, y, s, top } of signs) {
       const on = pickedId === x.u.id, behind = hidden(q.x, y, q.z, 'u:' + x.u.id);
-      const tall = 30 + (6 - RANK[x.u.level]) * 3, top = s[1] - tall;
       const col = this.colourOf(x.u.side);
       const sign = x.u.arm === 'cavalry' || x.u.arm === 'cossacks' ? `<path d="M${s[0] - 11} ${top + 6} L${s[0] + 11} ${top - 6}"/>`
         : x.u.arm === 'artillery' ? `<circle cx="${s[0]}" cy="${top}" r="2.4"/>`
@@ -2331,8 +2389,10 @@ export class FieldView {
       module owns and disposes, a place of the map in the ground's metres (on its surface), and the measured relief itself. */
   get world(): { scene: THREE.Scene; camera: THREE.Camera; relief: Ground | null; local(lat: number, lng: number): { x: number; y: number; z: number } | null; touch(clientX: number, clientY: number): { lat: number; lng: number } | null;
     /* a scene after a painting (field3d/scene.ts): the ground's light and clock for its figures, a town's street and houses to stand clear of */
-    shared: Record<string, THREE.IUniform> | null; street(id: string): { x: number; z: number; bearing: number } | null; solid(x: number, z: number): boolean } {
+    shared: Record<string, THREE.IUniform> | null; street(id: string): { x: number; z: number; bearing: number } | null; solid(x: number, z: number): boolean;
+    warm(o: THREE.Object3D): Promise<unknown> } {
     return { scene: this.scene, camera: this.camera, relief: this.ground, shared: this.light,
+      warm: (o: THREE.Object3D): Promise<unknown> => this.post.warm(this.o.renderer, o, this.camera, this.scene),
       street: (id) => this.city?.streetEye(id) ?? null, solid: (x, z) => this.city?.solidAt(x, z) ?? false, touch: (cx, cy) => {
       /* the place of the land under a point of the screen (a touch as an answer) */
       const g = this.ground, r = this.o.renderer.domElement.getBoundingClientRect();

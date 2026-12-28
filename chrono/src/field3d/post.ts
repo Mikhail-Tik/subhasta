@@ -137,6 +137,15 @@ export class Post {
     return made.then(() => { for (const q of r.info.programs ?? []) q.getUniforms(); });
   }
 
+  /** D-74: one frame of the scene drawn into this pass's own target, unseen, behind the haze: the driver makes what it makes only when
+   *  something is first drawn (without a GPU some seconds, ANGLE's pipelines on a GPU), and the first frame the viewer sees no longer
+   *  carries it. Nothing reaches the canvas. */
+  dry(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera): void {
+    const was = r.getRenderTarget();
+    r.setRenderTarget(this.scene);
+    try { r.render(scene, camera); } finally { r.setRenderTarget(was); }
+  }
+
   /** Compile the glow, rays and print for the targets and tone curves render()
    *  will use. No renderer state leaks to the globe during the async wait. */
   async warmPasses(r: THREE.WebGLRenderer): Promise<void> {
@@ -160,15 +169,30 @@ export class Post {
     await Promise.all(passes);
   }
 
-  render(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, time: number): void {
-    r.getDrawingBufferSize(this.size);
-    const w = Math.max(2, Math.round(this.size.x * this.scale)), h = Math.max(2, Math.round(this.size.y * this.scale));
+  // Allocate the real first targets during preparation, without resizing
+  // the shared canvas while it still shows the plan.
+  reserve(r: THREE.WebGLRenderer, width: number, height: number): void {
+    this.fit(width, height);
+    r.initRenderTarget(this.scene);
+    r.initRenderTarget(this.a);
+    r.initRenderTarget(this.b);
+    if (this.raysOn) r.initRenderTarget(this.r);
+  }
+
+  private fit(width: number, height: number): void {
+    const w = Math.max(2, Math.round(width * this.scale)), h = Math.max(2, Math.round(height * this.scale));
     if (this.scene.width !== w || this.scene.height !== h) {
       this.scene.setSize(w, h);
       this.a.setSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
       this.b.setSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
       this.r.setSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
     }
+  }
+
+  render(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, time: number): void {
+    r.getDrawingBufferSize(this.size);
+    this.fit(this.size.x, this.size.y);
+    const { width: w, height: h } = this.scene;
     const was = r.getRenderTarget();
     r.setRenderTarget(this.scene);
     r.clear();

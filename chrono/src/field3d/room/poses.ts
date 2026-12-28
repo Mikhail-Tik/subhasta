@@ -140,7 +140,8 @@ function standing(p: Person, m: Moment, pose: Figure['pose']): Stance {
     lean: 0.035 * walk + 0.1 * old * old * square - 0.05 * p.stout, stoop, reach: square * (0.006 + 0.014 * h(65) + 0.03 * old),
     shift: 0.036 * W * swayed, tilt: 0.075 * W * swayed, roll: 0.05 * W * swayed + 0.014 * Math.sin(t * 0.31) + 0.02 * (h(66) - 0.5) * square,
     hips: 0.09 * sw * walk, turn: -0.12 * sw * walk + idle * 0.13 * Math.sin(t * 0.17 + me) * Math.sin(t * 0.071), shrug: 0.004 * breath + (p.drilled ? 0.004 : -0.012 * old) + (p.bearing?.shoulders ?? 0),
-    fore: 0, cock: 0.05 * (h(67) - 0.5) - 0.04 * W * swayed,
+    /* P-15: each carries the head a little their own way: one a shade lower, one a shade higher, one cocked; the drilled hold it straight */
+    fore: 0, cock: (0.05 + 0.07 * square) * (h(67) - 0.5) - 0.04 * W * swayed, nod: square * 0.09 * (h(68) - 0.45),
   });
   /* the arms: at a walk against the legs; at rest a little bent, the hands turned in, never alike */
   const arm = (side: -1 | 1): Arm => { const s = -side * sw, k = side > 0 ? 71 : 72, a = 0.36 * s * (s < 0 ? 0.8 : 1);

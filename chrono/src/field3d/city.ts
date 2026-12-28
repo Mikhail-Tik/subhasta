@@ -894,10 +894,11 @@ export class City {
         this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1, D, kind: 'wood', kg: blk.kg, bi, k, lot, near, contains, poly });
         t = t1;
       } else if (kind === 'manor') {
-        manor(geo, F, w, seed, near);
-        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; manorDetail(q, F, w, seed, near); }); }
+        const lm = Math.min(w - 16, 30), centre = F.shift((w - lm) / 2, 14);
+        const fm = this.g.m.battleId === 'smolensk' ? manorFloor(centre, lm, this.g) : centre;
+        manor(geo, F, fm, w, seed, near);
+        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; manorDetail(q, F, fm, w, seed, near); }); }
         this.manors.push({ x: ox + ux * w / 2 + nx * 8, z: oz + uz * w / 2 + nz * 8, ux, uz, nx, nz });
-        const fm = F.shift(w / 2 - Math.min(w - 16, 30) / 2, 14);
         this.addBox(F, 10, 12, 12, cards.manor); this.addBox(F.shift(w - 10, 0), 10, 12, 12, cards.manor); this.addBox(fm, Math.min(w - 16, 30), 16, 16, cards.manor);
         this.addBox(F.shift(10, -0.2), w - 20, 0.6, 3, cards.manor);
         this.alight(fm, Math.min(w - 16, 30), 16, 10.5, false, geo.ctx[0], caught);
@@ -1694,9 +1695,24 @@ function parisFront(geo: Geo, F: Frame, L: number, st: number, seed: number): vo
   }
 }
 
+/** Smolensk. Keep the foot of the plinth down at the lot's low datum. Its level cap
+    clears the uphill side of the main house by 30 cm. Wings keep their own doors. */
+function manorFloor(f: Frame, width: number, g: Ground): Frame {
+  let y = f.y0;
+  const sample = (a: number, b: number) => {
+    const p = f.P(a, b, 0);
+    y = Math.max(y, g.heightAt(p.x, p.z) + 0.3 - 0.9);
+  };
+  for (let i = 0; i <= 8; i++) {
+    const a = width * i / 8, b = 16 * i / 8;
+    sample(a, 0); sample(a, 16); sample(0, b); sample(width, b);
+  }
+  return new Frame(f.ox, f.oz, f.ux, f.uz, f.nx, f.nz, y);
+}
+
 /** A town manor: two wings on the red line, a fence with a gate between them, and in the depth of the court the main house with a
     portico of columns under a pediment. */
-function manor(geo: Geo, F: Frame, L: number, seed: number, full: boolean): void {
+function manor(geo: Geo, F: Frame, M: Frame, L: number, seed: number, full: boolean): void {
   stoneHouse(geo, F, 10, 12, 2, (seed * 7.3) % 1, full);
   stoneHouse(geo, F.shift(L - 10, 0), 10, 12, 2, (seed * 7.3) % 1, full);
   /* the fence: white posts, dark iron between, the gate's two pillars in the middle */
@@ -1708,9 +1724,10 @@ function manor(geo: Geo, F: Frame, L: number, seed: number, full: boolean): void
   slab(geo, F, f0, mid - 2.4, 0.15, 0.22, 0.3, 1.9, IRON, 4); slab(geo, F, mid + 2.4, f1, 0.15, 0.22, 0.3, 1.9, IRON, 4);
   for (const a of [mid - 2.4, mid + 2.4]) { box(geo, F, a - 0.45, a + 0.45, -0.3, 0.6, -0.3, 3.4, TRIM, 3); box(geo, F, a - 0.55, a + 0.55, -0.4, 0.7, 3.4, 3.7, TRIM, 3); }
   /* the main house */
-  const Lm = Math.min(L - 16, 30), b0 = 14, wall = WALLS[1 + (Math.floor(seed * 5) % 3)]!, roof = ROOFS[seed > 0.5 ? 0 : 4]!;
-  const M = F.shift(mid - Lm / 2, b0), H = 0.9 + 2 * 3.9;
-  box(geo, M, 0, Lm, 0, 16, -1.6, 0.9, PLINTH, 3);
+  const Lm = Math.min(L - 16, 30), wall = WALLS[1 + (Math.floor(seed * 5) % 3)]!, roof = ROOFS[seed > 0.5 ? 0 : 4]!;
+  const H = 0.9 + 2 * 3.9, drop = M.y0 - F.y0;
+  box(geo, M, 0, Lm, 0, 16, -1.6 - drop, 0.9, PLINTH, 3);
+  if (drop > 0) box(geo, M, -0.08, Lm + 0.08, -0.06, 16.1, 0.74, 0.9, TRIM, 3);
   body(geo, M, 0.02, Lm - 0.02, 0.1, 16.02, 0.9, H, wall, 3, [0, 0, YARD, 0], wallCode(Math.floor((Lm - 2) / 3), 2, WALLS.indexOf(wall)));
   box(geo, M, -0.3, Lm + 0.3, -0.2, 16.3, H, H + 0.5, TRIM, 3);
   hipRoof(geo, M, -0.5, Lm + 0.5, -0.4, 16.5, H + 0.5, roof, 0.24);
@@ -1723,7 +1740,7 @@ function manor(geo: Geo, F: Frame, L: number, seed: number, full: boolean): void
   }
   /* the portico: a platform, columns, the entablature, the pediment */
   const cols = Lm > 24 ? 6 : 4, span = (cols - 1) * 2.6, a0 = Lm / 2 - span / 2;
-  box(geo, M, a0 - 1.2, a0 + span + 1.2, -3.6, 0.1, -0.6, 0.9, PLINTH, 3);
+  box(geo, M, a0 - 1.2, a0 + span + 1.2, -3.6, 0.1, -0.6 - drop, 0.9, PLINTH, 3);
   for (let i = 0; i < cols; i++) {
     const c = M.P(a0 + i * 2.6, -2.6, 0);
     lathe(geo, c.x, c.z, M.y0 + 0.9, [[0.48, 0], [0.48, 0.35], [0.4, 0.45], [0.36, H - 1.4], [0.46, H - 1.0], [0.5, H - 0.92]], full ? 10 : 6, TRIM, 3);
@@ -1911,11 +1928,11 @@ function woodDetail(geo: Geo, F: Frame, L: number, D: number, seed: number, full
   }
 }
 /** The near detail of a manor's main house: its windows' depth, drainpipes, the steps of its portico. */
-function manorDetail(geo: Geo, F: Frame, L: number, seed: number, full = true): void {
+function manorDetail(geo: Geo, F: Frame, M: Frame, L: number, seed: number, full = true): void {
   /* the two wings on the red line are stone houses of their own */
   const ws = (seed * 7.3) % 1;
   stoneDetail(geo, F, 10, 12, 2, ws, full); stoneDetail(geo, F.shift(L - 10, 0), 10, 12, 2, ws, full);
-  const Lm = Math.min(L - 16, 30), M = F.shift(L / 2 - Lm / 2, 14), H = 0.9 + 2 * 3.9, n = Math.max(4, Math.floor((Lm - 2) / 3));
+  const Lm = Math.min(L - 16, 30), H = 0.9 + 2 * 3.9, n = Math.max(4, Math.floor((Lm - 2) / 3));
   for (let s = 0; s < 2; s++) for (let i = 0; i < n; i++) {
     const ac = 1 + (i + 0.5) * ((Lm - 2) / n);
     if (Math.abs(ac - Lm / 2) < 6) continue;
@@ -1923,7 +1940,7 @@ function manorDetail(geo: Geo, F: Frame, L: number, seed: number, full = true): 
   }
   drainpipe(geo, M, 0.35, H, 0.1); drainpipe(geo, M, Lm - 0.35, H, 0.1);
   const cols = Lm > 24 ? 6 : 4, span = (cols - 1) * 2.6, a0 = Lm / 2 - span / 2;
-  for (let k = 0; k < 4; k++) box(geo, M, a0 - 0.6 + k * 0.1, a0 + span + 0.6 - k * 0.1, -4.6 + k * 0.32, -3.6, -0.6, 0.9 - (3 - k) * 0.38, PLINTH, 3);
+  for (let k = 0; k < 4; k++) box(geo, M, a0 - 0.6 + k * 0.1, a0 + span + 0.6 - k * 0.1, -4.6 + k * 0.32, -3.6, -0.6 - (M.y0 - F.y0), 0.9 - (3 - k) * 0.38, PLINTH, 3);
 }
 /** A shop's awning: a plank roof on posts over the way before its arcade (reconstruction). */
 function awning(geo: Geo, F: Frame, L: number, seed: number): void {

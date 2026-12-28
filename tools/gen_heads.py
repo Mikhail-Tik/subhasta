@@ -36,12 +36,12 @@ def target(root, name):
         a = line.split(); out[int(a[0])] = (float(a[1]), float(a[2]), float(a[3]))
     return out
 
-def macro(age, weight):
-    """MakeHuman's own mixing of a male's age (25 young … 90 old) and weight (0 average … 1 the most)"""
+def macro(age, weight, sex='male'):
+    """MakeHuman's own mixing of a male's (or a female's) age (25 young … 90 old) and weight (0 average … 1 the most)"""
     a = min(1.0, max(0.0, (age - 25) / 65.0)); w = weight
-    return {'macrodetails/caucasian-male-young': 1 - a, 'macrodetails/caucasian-male-old': a,
-            'macrodetails/universal-male-young-averagemuscle-maxweight': (1 - a) * w, 'macrodetails/universal-male-old-averagemuscle-maxweight': a * w,
-            'macrodetails/universal-male-young-averagemuscle-averageweight': (1 - a) * (1 - w), 'macrodetails/universal-male-old-averagemuscle-averageweight': a * (1 - w)}
+    return {'macrodetails/caucasian-%s-young' % sex: 1 - a, 'macrodetails/caucasian-%s-old' % sex: a,
+            'macrodetails/universal-%s-young-averagemuscle-maxweight' % sex: (1 - a) * w, 'macrodetails/universal-%s-old-averagemuscle-maxweight' % sex: a * w,
+            'macrodetails/universal-%s-young-averagemuscle-averageweight' % sex: (1 - a) * (1 - w), 'macrodetails/universal-%s-old-averagemuscle-averageweight' % sex: a * (1 - w)}
 
 def main():
     spec = json.load(open(SPEC)); src = spec['source']
@@ -111,6 +111,8 @@ def faces(spec, V, faces_, eyes_of, topo):
             idx = eyes_of[s_]; eyes += [round(x, 5) for x in ours([sum(b[i][k] - a[i][k] for i in idx) / len(idx) for k in range(3)])]
         return {'scale': top / 127, 'eyes': eyes, 'd': base64.b64encode(struct.pack('<%db' % (3 * len(d)), *[int(round(x / top * 127)) for q in d for x in q])).decode()}
     age = dense(bake(macro(25, 0.3)), bake(macro(90, 0.3))); heavy = dense(bake(macro(45, 0)), bake(macro(45, 1)))
+    # P-15: a woman's head, the same middle of the ages and weights (MakeHuman's female macro targets, CC0)
+    woman = dense(base, bake(macro(45, 0.3, 'female')))
     out = {}
     for name in spec['traits']:
         t = target(src['targets'], name)
@@ -126,7 +128,7 @@ def faces(spec, V, faces_, eyes_of, topo):
     doc = {'about': 'Сгенерировано tools/gen_heads.py из data/research/heads/spec.json; руками не править.', 'source': src,
            'scale': 'pos: int16, metres × 20000, from the eyes\' middle, facing -z; d: int8 × scale (m)',
            'pos': q16([x for q in pos for x in q]), 'eyes': [[round(x, 5) for x in ours([eye[s_][k] - mid[k] for k in range(3)])] for s_ in 'lr'],
-           'eyeR': round(er * 0.1, 5), 'age': age, 'heavy': heavy, 'traits': out}
+           'eyeR': round(er * 0.1, 5), 'age': age, 'heavy': heavy, 'woman': woman, 'traits': out}
     path = os.path.join(os.path.dirname(OUT), 'faces.generated.json')
     json.dump(doc, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('faces:', len(out), 'traits ·', os.path.getsize(path) // 1024, 'KB')
@@ -194,9 +196,10 @@ def skin_tint(Q, tris):
             bags = math.exp(-(((abs(x) - 0.032) / 0.014) ** 2 + ((y + 0.016) / 0.006) ** 2))
             r *= 1 + 0.08 * cheek + 0.09 * nosey - 0.05 * bags; g *= 1 - 0.2 * lip - 0.1 * cheek - 0.08 * nosey - 0.12 * bags; b *= 1 - 0.14 * lip - 0.08 * cheek - 0.06 * nosey - 0.02 * bags
         deep = q[2] - front_at(x, y)
-        if abs(x) < 0.03 and abs(y - mouth_y) < 0.014 and deep > 0.003:
+        # (only in the face's front half: behind it, at the mouth's height, lies the nape, darkened as a mouth's inside, P-15)
+        if abs(x) < 0.03 and abs(y - mouth_y) < 0.014 and deep > 0.003 and q[2] < 0.01:
             k = min(1, (deep - 0.003) / 0.005); r *= 1 - 0.62 * k; g *= 1 - 0.74 * k; b *= 1 - 0.72 * k
-        elif abs(y) < 0.016 and 0.012 < abs(x) < 0.05 and deep > 0.004 and nn[2] > -0.2:
+        elif abs(y) < 0.016 and 0.012 < abs(x) < 0.05 and deep > 0.004 and nn[2] > -0.2 and q[2] < 0.01:
             k = min(1, (deep - 0.004) / 0.006); r *= 1 - 0.25 * k; g *= 1 - 0.32 * k; b *= 1 - 0.3 * k
         # the skin is never one colour: a faint mottle a few centimetres wide, warmer and paler by turns
         mot = math.sin(x * 97 + 1.3) * math.sin(y * 83 + 0.7) * math.sin(z * 71 + 2.1) + 0.5 * math.sin(x * 211 + y * 173 + z * 157)

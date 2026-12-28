@@ -28,9 +28,11 @@ const sun = evening ? new THREE.DirectionalLight(0xffa860, 2.4) : new THREE.Dire
 const fill = new THREE.DirectionalLight(evening ? 0x8090c0 : 0xc8d4e8, evening ? 0.45 : 0.7); fill.position.set(3, 2, -2); scene.add(fill);
 const GAP = 12;
 const figures: Figure[] = who.map((w, i) => ({ id: w.id, space, dress: w.dress, pose: 'stand', at: [i * GAP, 0], turn: 0, ...(w.height ? { height: w.height } : {}), note: { text: w.id } as never } as Figure));
-const people = buildPeople(figures, { year })!;
+const people = buildPeople(figures, { year, wet: !!q.get('wet') })!;
 scene.add(people.mesh);
 people.update(2.0, space, new Set());
+/* P-15: wet=1.1 — every figure wet up to 1.1 m (wet.ts) */
+if (q.get('wet')) figures.forEach((_, i) => people.wet(i, Number(q.get('wet'))));
 const cam = new THREE.PerspectiveCamera(view === 'full' ? 30 : view === 'bust' ? 26 : 19, tw / th, 0.05, 100);
 const cap = document.getElementById('cap')!;
 cap.innerHTML = tiles.map((t, k) => `<div style="position:fixed;left:${(k % cols) * tw}px;top:${(Math.floor(k / cols) + 1) * th - 20}px;width:${tw}px;text-align:center;font:13px system-ui;color:#efe9dd;text-shadow:0 1px 2px #000">${t.w.id}</div>`).join('');
