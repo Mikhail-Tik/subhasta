@@ -761,7 +761,8 @@ void main() {
     /* between two holds the arm goes from the one to the other, both on the musket where it is now */
     if (turns) { arm(p0, n0, fore, armL, from, to, armL ? aL0 : aR0, armL ? lowL0 : lowR0); p = mix(p0, p, hd.z); n = normalize(mix(n0, n, hd.z) + 1e-5); }
   }
-  if (b == ${B.torso}) { p = ry(p, twist); n = ry(n, twist); }
+  /* the chest turns, the waist stays with the hips: the coat's hem does not cut into the trousers */
+  if (b == ${B.torso}) { float turn = twist * smoothstep(0.96, 1.12, p.y); p = ry(p, turn); n = ry(n, turn); }
   if (b == ${B.musket} && off) {
     vec3 e = vec3(${JOINT.elbowR[0]}, ${JOINT.elbowR[1]}, 0.0), sh = vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0);
     vec3 hand = rx(rx(vec3(${JOINT.elbowR[0]}, 0.83, -0.035) - e, aR.y) + e - sh, aR.x) + sh;
