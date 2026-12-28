@@ -3,8 +3,8 @@ import { Earth } from '../globe/earth';
 import { snowLine } from '../core/season';
 import { D2R, EARTH_KM, llToVec } from '../core/math';
 import { orbit, sunlight } from './orbit';
-import cloudGrid from './clouds.bin?url';
-import terrain from './yakutia.png?url';
+import cloudGrid from './clouds.bin?url&no-inline';
+import terrain from './yakutia.png?url&no-inline';
 import { cover } from './cloud-cover';
 
 // A repeatable source of filtered noise for the cloud edges, not a sky map.

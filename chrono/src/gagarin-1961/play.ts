@@ -7,8 +7,8 @@ import { fromSpace, landing } from './return';
 import { engine } from './sound';
 import { chapter, length, lineAt, load, stamp } from './time';
 import { cards, frameLink, locationLabel, paper, where } from './journal';
-import portrait from './portrait.png?url';
-import field from './field.png?url';
+import portrait from './portrait.png?url&no-inline';
+import field from './field.png?url&no-inline';
 
 const style=`
 #e2{position:fixed;inset:0;background:#05080c;color:#f7f0e0;font:15px/1.5 Manrope,system-ui,sans-serif;isolation:isolate;overflow:hidden;user-select:none}
