@@ -731,8 +731,8 @@ export class Army {
     if (!q || pose.formTo || pose.on || pose.cycle || pose.form === 'march') return false;
     const t = sec - q.open, left = q.shut - sec;
     pose.gate = { ...q.gate, t: Math.min(t, left), closing: left < t };
-    /* nobody fires with his own before him, and nobody is led away through them */
-    pose.gait = part.kind === 'horse' ? 'halt' : 'order'; pose.leave = 0;
+    /* nobody fires with his own before him */
+    pose.gait = part.kind === 'horse' ? 'halt' : 'order';
     return true;
   }
 
