@@ -18,6 +18,25 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v333 (28 Dec 2026): ChronoGlobe — the authentic plan of 1812 in the hand and on the land of Borodino**
+  (board F-42, lane «Свобода действий и общий каркас мест», Claude; code `44a39ccb`…`260db1eb`, docs `1a70206c`; the author, 25 Dec:
+  «Да, ищем план 1812 года»). The search (log: `data/research/v97/plans_1812_search.json`): the authentic plan of 1812 already served
+  this ground — the French survey of the field by the ingénieurs-géographes Pressat, Chevrier and Regnault (the study of A. L.
+  Aleksandrovsky and A. A. Paramonova, 2023, DOI 10.34685/k8351-1083-9997-r; its fig. 90 and pp. 97–98 were read before, V). By the
+  edition's annotation (S, not yet read on the page): surveyed right after the battle as the «carte de l'Empereur», taken by Russian
+  troops as a trophy in the retreat. Its woods lay on the relief as a layer; the thing itself was missing. Now `borodino-plan-1812`
+  lies by the Shevardino redoubt, beside Neelov's sheet of 1839, which stays (rule one). Its card says whose survey it is, that the
+  build holds its woods and not the sheet, that it was not there on the day of the battle and that the place is the editors'.
+  «Разложить на земле» lays the sheet's own drawing on the land (`field3d/planlaid.ts`: one mesh on the ground's grid, built when
+  spread, thrown away when folded): the land it covers takes the tone of its paper, its woods are hatched and outlined in ink, a
+  red-brown line runs along the edge of what it surveyed; it follows the land as drawn (the far canopy's lift, by the terrain's
+  own rule). A wood the land has and the French sheet has not stays unhatched: the two documents are seen to differ. Neelov's sheet
+  lays the signs of the troops as before (`MAP_LAYS`). **Not found:** the Russian sketch of the position of 25 August 1812 — the
+  Library of Congress has one sheet (Porter 1813, the campaign), Europeana has plans of 1824–1872 (Buturlin 1824 at Polona, public
+  domain), Gallica and the Presidential Library answered with a bot check, archive.org is closed to this network. Checks: tsc,
+  vitest 3133, pack, walk clean (first screen 1391 KB); browser: taken, spread, read on foot and from 270 m, folded; walking and
+  flying over Borodino 16,7 ms a frame (p95), the layer exists only while the plan is spread. Frames: branch
+  `codex-fable/F-42-plan1812`, `audit/frames/F-42/`.
 - **v332 (28 Dec 2026) · ChronoGlobe, PR #45** (Codex, `52413f3b`, docs `8b2f3396`). Two passes on foot, the Borodino earthworks and entry, Smolensk gates and bridge, the Red Square fire, Berezina ice, the lesson presenter after Bastille (`field3d/`, `lesson/`, `briefs/polish-journal.md`). Rights register regenerated from v35 (`d60a3e20`, 362 open). Types, 3,124 tests plus the conditional scene, pack and walk passed. Reopened Borodino, Smolensk, Moscow and the two lesson windows from the merged build. All 72 measure parts compared where red, no regression against `8ca33f4d` (A-36 and D-67–70). The remaining Borodino texture upload spike needs a separate pass. Software rendering only.
 - **v331 (25 Dec 2026): ChronoGlobe — L-78, hand to hand** (codex-opus; code `a22abb1b`…`ff717a9c`, docs `471895f0`; the author: «близкий бой, штыки и прочее»). `army.ts assaults()/struck()`: a battalion of the first line runs at the line of foot that faces it, if nobody and no battery stands between; for `CLASH` 65 s the two stand point to point, then it walks back in a crowd (`BACK_FOR` 130 s). Two new gaits in the figures' shader, `melee` (the thrust, each man in his own second, `drill.ts press()`; who stands behind holds his musket over his comrades) and `back` (every man turns about for himself; the odometer is counted down). A general rule, no battle by name: on the ground four strikes at Utitsa and nine at the Malakhov gate, both places where the sources name the bayonet; which battalion and when is a reconstruction, and the card says so. Test `tests/bayonet.test.ts`. The flèches and the Raevsky battery wait for a printed source and for L-81.
 - **v330 (25 Dec 2026): ChronoGlobe — L-80, between two enemies there is a front** (codex-opus; code `86ba6e70`…`6891960b`, docs `9615332f`). The record of an attack often gives the very point the defender stands on; laid out from it, the two had walked through one another and stood back to back: at Borodino one standing line in seven had an enemy within 150 m behind it (1008 of 6923 by quarter-hours), at Smolensk 520 of 22995. Now 10 and 0. `army.ts holdFront()`: who stands is placed first; each battalion of an attack stops 110 m (`SHORT`) before the enemy in front of it, the unit keeps together, nobody has to run for it. `heldBack()` puts the unit's sign over its men (`view.ts`). Records are not moved. What the records lack is L-81: no Russian withdrawal from the flèches, so on the field they stay Russian to the evening.
