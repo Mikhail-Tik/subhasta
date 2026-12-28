@@ -1,0 +1,185 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "render": "Chromium / SwiftShader",
+  "before": "7d8f7311",
+  "info": [
+    "triangles",
+    "calls",
+    "programs"
+  ],
+  "shots": [
+    {
+      "file": "last-out.jpg",
+      "view": "road",
+      "t": 4.39,
+      "info": [
+        1132895,
+        22,
+        27
+      ],
+      "before": "free-out.jpg",
+      "beforeMatchesJpeg": true,
+      "rewindMatchesJpeg": true
+    },
+    {
+      "file": "last-belt.jpg",
+      "view": "gallop-belt",
+      "t": 1.4,
+      "info": [
+        1360651,
+        36,
+        27
+      ],
+      "before": "free-belt-3.jpg",
+      "beforeMatchesJpeg": true,
+      "rewindMatchesJpeg": true
+    },
+    {
+      "file": "last-hollow.jpg",
+      "view": "hollow",
+      "t": 3.58,
+      "info": [
+        1088235,
+        28,
+        27
+      ],
+      "before": "free-hollow.jpg",
+      "beforeMatchesJpeg": true
+    },
+    {
+      "file": "last-camp.jpg",
+      "view": "camp",
+      "t": 2.14,
+      "info": [
+        2021221,
+        43,
+        27
+      ],
+      "before": "free-camp.jpg",
+      "beforeMatchesJpeg": true
+    },
+    {
+      "file": "last-road.jpg",
+      "view": "road",
+      "t": 2.71,
+      "info": [
+        1147515,
+        22,
+        27
+      ],
+      "before": "free-road.jpg",
+      "beforeMatchesJpeg": true
+    },
+    {
+      "file": "last-gallop.jpg",
+      "view": "gallop",
+      "t": 0.39,
+      "info": [
+        1502424,
+        34,
+        27
+      ],
+      "before": "free-gallop.jpg",
+      "beforeMatchesJpeg": true
+    },
+    {
+      "file": "last-field.jpg",
+      "view": "field",
+      "t": 1.55,
+      "info": [
+        1720260,
+        41,
+        27
+      ],
+      "before": "free-field.jpg",
+      "beforeMatchesJpeg": true
+    },
+    {
+      "file": "last-main.jpg",
+      "view": "main",
+      "t": 2,
+      "info": [
+        1816988,
+        33,
+        27
+      ],
+      "before": "free-main.jpg",
+      "beforeMatchesJpeg": true
+    },
+    {
+      "file": "last-halt.jpg",
+      "view": "halt",
+      "t": 3,
+      "info": [
+        1928219,
+        44,
+        27
+      ],
+      "before": "free-halt.jpg",
+      "beforeMatchesJpeg": true
+    },
+    {
+      "file": "last-motion-1.jpg",
+      "view": "gallop-belt",
+      "t": 0.96,
+      "info": [
+        1357283,
+        36,
+        27
+      ]
+    },
+    {
+      "file": "last-motion-2.jpg",
+      "view": "gallop-belt",
+      "t": 1.1266666666666667,
+      "info": [
+        1360651,
+        36,
+        27
+      ]
+    },
+    {
+      "file": "last-motion-3.jpg",
+      "view": "gallop-belt",
+      "t": 1.2933333333333332,
+      "info": [
+        1360651,
+        36,
+        27
+      ]
+    },
+    {
+      "file": "last-motion-4.jpg",
+      "view": "gallop-belt",
+      "t": 1.46,
+      "info": [
+        1360651,
+        36,
+        27
+      ]
+    },
+    {
+      "file": "last-motion-5.jpg",
+      "view": "gallop-belt",
+      "t": 1.6266666666666665,
+      "info": [
+        1360651,
+        36,
+        27
+      ]
+    },
+    {
+      "file": "last-motion-6.jpg",
+      "view": "gallop-belt",
+      "t": 1.7933333333333334,
+      "info": [
+        1357281,
+        35,
+        27
+      ]
+    }
+  ]
+}

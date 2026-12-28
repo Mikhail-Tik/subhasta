@@ -48,12 +48,13 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
     return glow;
   });
   const log = new Kit();
-  log.stick([1.68, .218, -2.55], [2.20, .218, -2.94], .23, .237, 0x503d30, 14);
-  log.stick([1.68, .218, -2.55], [1.669, .218, -2.543], .203, .203, 0x997555, 14);
+  log.stick([1.68, .218, -2.55], [2.20, .218, -2.94], .23, .237, 0x503d30, 40);
+  log.stick([1.68, .218, -2.55], [1.669, .218, -2.543], .203, .203, 0x997555, 36);
   const rnd = dice(405);
   for (let i = 0; i < 27; i++) {
-    const a = i * 2.4, y = .218 + Math.sin(a) * .22, d = Math.cos(a) * .13;
-    log.stick([1.68 + d, y, -2.55 + 1.34 * d], [2.2 + d, y, -2.94 + 1.34 * d], .017, .022, i % 2 ? 0x302920 : 0x453323, 5);
+    const a = i * 2.4, radius = .215 + .008 * Math.sin(i * 13.5);
+    const y = .218 + Math.sin(a) * radius, d = Math.cos(a) * radius * .6;
+    log.stick([1.68 + d, y, -2.55 + 1.34 * d], [2.2 + d, y, -2.94 + 1.34 * d], .011, .016, i % 2 ? 0x302920 : 0x453323, 7);
   }
   // Bark wraps the log along its axis. The cut end has its own grain.
   const bark = new T.MeshStandardMaterial({ vertexColors: true });
@@ -72,9 +73,11 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
         vec3 pores=texture2D(woodNR,st).rgb;
         float d=length(cut+vec2(.014,.024));
         float ring=sin(d*445.+3.*grain.r+sin(d*48.));
-        float end=(1.-smoothstep(-.001,.006,axis))*(1.-smoothstep(.185,.21,length(cut)));
+        float end=(1.-smoothstep(-.001,.006,min(axis,.65-axis)))*(1.-smoothstep(.185,.21,length(cut)));
         vec3 heart=vec3(.21,.119,.065)*(.89+.18*ring+.4*pores.r);
         diffuseColor.rgb=mix(diffuseColor.rgb*(.17+3.8*grain)*(.42+pores.x),heart,end);
+        float fissure=smoothstep(.58,.87,pores.g+grain.r*.42);
+        diffuseColor.rgb*=1.-.62*fissure*(1.-end);
         diffuseColor.rgb*=.54+.44*smoothstep(-.224,-.031,logPos.y);
       `)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=.49+.5*pores.b;');

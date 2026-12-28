@@ -81,16 +81,26 @@ export function officer(f: Figure, assets: Wardrobe) {
   const coat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .8 });
   coat.onBeforeCompile = shader => {
     shader.uniforms.seated = seated;
-    shader.vertexShader = 'uniform float seated; attribute vec3 finish; varying vec2 surfaceFinish;\n' + shader.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
+    shader.uniforms.twill = { value: assets.maps.wool };
+    shader.vertexShader = 'uniform float seated; attribute vec3 finish; varying vec2 surfaceFinish, warp;\n' + shader.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
       #include <begin_vertex>
       surfaceFinish=finish.xy;
+      warp=vec2(position.x+.42*position.z,position.y)*3.5;
       float hem=seated*finish.z*(1.-smoothstep(.70,.98,position.y));
       transformed.x+=sign(position.x)*hem*.192;
       transformed.z-=.14*hem;
       transformed.y+=hem*(.95-position.y)*.67;
     `);
-    shader.fragmentShader = 'varying vec2 surfaceFinish;\n' + shader.fragmentShader
+    shader.fragmentShader = 'uniform sampler2D twill; varying vec2 surfaceFinish, warp;\n' + shader.fragmentShader
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=surfaceFinish.x;')
+      .replace('#include <opaque_fragment>', /* glsl */ `
+        if(surfaceFinish.x>.99){
+          float nap=texture2D(twill,warp).r;
+          float pleat=.78+.22*cos(warp.x*27.+warp.y*3.);
+          outgoingLight*=vec3(.76,1.,.89)*(.17+.47*nap)*pleat;
+        }
+        #include <opaque_fragment>
+      `)
       .replace('#include <lights_physical_fragment>', /* glsl */ `
         #include <lights_physical_fragment>
         if(surfaceFinish.x>.99) material.specularColor*=.072;

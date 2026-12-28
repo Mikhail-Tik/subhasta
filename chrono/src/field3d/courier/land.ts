@@ -208,12 +208,31 @@ export function wood(u: Air) {
   const trunks: number[] = [], rings: number[] = [];
   for (const {x, y, z, w, h} of woodland) {
     if (Math.hypot(x - 9, z + 11) < 62) {
-      for (const t of [0, .18, .46, .73]) for (let i = 0; i < 8; i++) {
-        const a = i * Math.PI / 4, r = (.064 + .051 * w) * (1.3 - 1.28 * t);
-        trunks.push(x + .145 * t * Math.sin(x) + r * Math.cos(a), y + h * t, z + r * Math.sin(a));
-        if (t === .73) continue;
-        const p = trunks.length / 3 - 1, q = i === 7 ? p - 7 : p + 1;
-        rings.push(p, p + 8, q, q, p + 8, q + 8);
+      // Taper into the crown. Short forks split below it at different
+      // heights, so the visible side of the trunk never ends in a cut.
+      const width = .064 + .051 * w;
+      const ring = (t: number, radius: number, dx = 0, dz = 0, start = false) => {
+        const base = trunks.length / 3;
+        for (let i = 0; i < 6; i++) {
+          const a = i * Math.PI / 3;
+          trunks.push(x + .145 * t * Math.sin(x) + dx + radius * Math.cos(a),
+            y + h * t, z + dz + radius * Math.sin(a));
+          if (start) continue;
+          const p = base + i, q = base + (i + 1) % 6;
+          rings.push(p - 6, p, q - 6, q - 6, p, q);
+        }
+      };
+      ring(0, width * 1.3, 0, 0, true);
+      ring(.18, width);
+      ring(.4, width * .63);
+      ring(.58, width * .32);
+      ring(.77, .003);
+      for (let i = 0; i < 3; i++) {
+        const a = z + i * 2.4, t = .32 + i * .061 + .041 * Math.sin(x + i);
+        const dx = w * .45 * Math.cos(a), dz = w * .45 * Math.sin(a);
+        ring(t, width * .38, 0, 0, true);
+        ring(t + .106, width * .22, dx * .62, dz * .62);
+        ring(t + .269, .003, dx, dz);
       }
     }
     const j = vertices.length / 3;
