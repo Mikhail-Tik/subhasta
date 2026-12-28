@@ -34,6 +34,7 @@ import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
 import { ASTRIDE, DOWNED_GLSL, LAIN_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
 import { HIND, STANDING_GLSL } from './shared/standing';
+import { type Down, LOOKS, NEIGHBOUR, PASSES, STARTLE_GLSL } from './shared/startle';
 import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
@@ -702,6 +703,7 @@ void arm(inout vec3 p, inout vec3 n, bool fore, bool left, vec3 from, vec3 to, v
   p += to - from;
 }
 
+${STARTLE_GLSL}
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
   bool bare = isBare(aSlot);
@@ -746,11 +748,15 @@ void main() {
     float h = min(hL, hR);
     hipY = ${JOINT.ankleL[1]} + (h > 8.0 ? reach * 0.995 : h);
   } else hipY = ${JOINT.ankleL[1]} + reach;
+  /* L-98: a ball has gone close by, a man has fallen near (shared/startle.ts): the knees give, the trunk and the head go down, the head turns; the feet stay */
+  vec3 st = startled(at.xz, yaw, seed);
+  hipY -= 0.085 * st.x;
   float bob = hipY - ${JOINT.hipL[1]};
   /* the living rank: standing, no man is quite square to the front nor quite upright, and each breathes in his own rhythm */
   float lean = gLed > 0.5 && gLed < 1.5 ? 0.24 : run ? 0.28 : melee ? 0.1 + 0.22 * thrust : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
   if (melee) yaw += 0.3 * (hash11(seed * 55.7) - 0.5) + 0.12 * sin(uTime * 0.9 + seed * 40.0);
   if (!goes) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
+  lean += st.x * (0.14 + 0.36 * hash11(seed * 87.1));
   float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
 
   /* what the musket does (shared/hold.ts): from which hold he brings it to which, and how far along he is — 0 shoulder, 1 levelled for the charge,
@@ -880,6 +886,7 @@ void main() {
     limbY(p, n, neck, turn * (.17 + .22 * idle));
     limb(p, n, neck, .009 * breath - .045 * abs(turn));
   }
+  if (b == ${B.head} && st.x + st.z > 0.0) { vec3 neck = vec3(0.0, 1.47, 0.0); limb(p, n, neck, -0.55 * st.x - 0.2 * st.z); limbY(p, n, neck, st.y); }
   /* some of those who run look back */
   if (b == ${B.head} && gAlone > 0.35 && goes) limbY(p, n, vec3(0., 1.47, 0.), (hash11(seed * 9.1) < 0.5 ? 1.0 : -1.0) * smoothstep(0.55, 0.85, sin(uTime * 0.5 + seed * 50.0)) * 1.1);
   if (b == ${B.head} && gLed > 0.5 && gLed < 1.5) limb(p, n, vec3(0., 1.47, 0.), -0.3);
@@ -894,6 +901,11 @@ void main() {
     }
     p.y += bob;
     p.x += shift * 0.25 * (p.y > 0.8 ? 1.0 : 0.0);
+  }
+  /* L-98: nor do two men shrink from a ball alike: to one side or the other, with this or that shoulder first */
+  if (upper && st.x > 0.0) {
+    vec3 o = vec3(0.0, 0.95, 0.0); float aside = st.x * 0.5 * (hash11(seed * 83.9) - 0.5), about = st.x * 0.7 * (hash11(seed * 91.3) - 0.5);
+    p = ry(rz(p - o, aside), about) + o; n = ry(rz(n, aside), about);
   }
   /* nor of one build: lean and stout, across the shoulders and through the body */
   float stout = hash11(seed * 45.3) - 0.5;
@@ -922,6 +934,7 @@ ${FADE}
 ${RIDERLESS_GLSL}
 ${RIDER_GLSL({ ...B, belts: P.belts, steel: P.steel })}
 ${STANDING_GLSL}
+${STARTLE_GLSL}
 attribute float bone;
 attribute float part;
 attribute vec2 tint;
@@ -979,6 +992,9 @@ void main() {
   vec2 slack = rest > 0.0 ? slackAt(seed, rest) : vec2(0.0), look = rest > 0.0 ? neckAt(seed, rest) : vec2(0.0);
   float over = (slack.x - slack.y) * ${HIND.over.toFixed(3)} + 0.007 * rest * sin(uTime * 0.37 + seed * 50.0);
   if (rest > 0.0) nod = max(nod + look.x, -0.52);
+  /* L-98: a ball close by: the horse throws up its head, the rider bends to its neck; he looks round at him who falls beside him */
+  vec3 st = startled(at.xz, yaw, seed);
+  nod += (0.12 - min(nod, 0.0) * 0.6) * st.x;
   /* legs */
   if (b >= ${B.legFL} && b <= ${B.legHRlow} || b >= ${B.hoofFL} && b <= ${B.hoofHR}) {
     int leg = b >= ${B.hoofFL} ? b - ${B.hoofFL} : (b - ${B.legFL}) / 2;
@@ -1050,7 +1066,8 @@ void main() {
         if (b == ${B.head}) { limb(p, n, vec3(0.0, 2.2, 0.05), -0.6 * man.y); a = man.x; }
         p = ry(p - o, a) + o; n = ry(n, a);
       }
-      float bent = -0.16 * charge + man.y;
+      if (b == ${B.head} && st.x + st.z > 0.0) { vec3 o = vec3(0.0, 0.0, 0.05); limb(p, n, vec3(0.0, 2.2, 0.05), -0.4 * st.x - 0.18 * st.z); p = ry(p - o, st.y) + o; n = ry(n, st.y); }
+      float bent = -0.16 * charge + man.y - 0.42 * st.x;
       p = rx(p - vec3(0.0, 1.7, 0.05), bent) + vec3(0.0, 1.7, 0.05); n = rx(n, bent);
     }
     p = rx(p - piv, pitch) + piv; n = rx(n, pitch);
@@ -1619,7 +1636,8 @@ export class Crowd {
       uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
-      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uLod: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uAway: { value: new THREE.Vector3() }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
+      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uLod: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uAway: { value: new THREE.Vector3() },
+      uPass: { value: Array.from({ length: PASSES.count }, () => new THREE.Vector4()) }, uPassWay: { value: Array.from({ length: PASSES.count }, () => new THREE.Vector3()) }, uDown: { value: Array.from({ length: NEIGHBOUR.count }, () => new THREE.Vector3(0, 0, -1)) }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
       ...airUniforms(),
     };
     this.emptyAir = this.uniforms.uPool!.value;
@@ -1957,6 +1975,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     this.drawn.hero = this.drawnSplit.hero; this.drawn.near = this.drawnSplit.near + this.drawnStatic.near;
     this.drawn.mid = this.drawnSplit.mid + this.drawnStatic.mid; this.drawn.far = this.drawnStatic.far + this.drawnSplit.far;
     this.gatherFallen(camera.position, time);
+    this.tellFallen(camera.position, time);
   }
 
   /* Dispose while the old attributes are still attached. The next draw then uploads the
@@ -2117,10 +2136,19 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     }
   }
 
+  /* L-98: those who have just fallen near the eye: their neighbours look round */
+  private near: Fallen[] = [];
+  private tellFallen(eye: THREE.Vector3, time: number): void {
+    const now: { f: Down; d: number }[] = [];
+    for (const f of this.near) if (f.t <= time && f.t > time - LOOKS) { const d = Math.hypot(f.x - eye.x, f.z - eye.z); if (d < NEIGHBOUR.reach) now.push({ f, d }); }
+    now.sort((a, b) => a.d - b.d || a.f.t - b.f.t);
+    (this.uniforms.uDown!.value as THREE.Vector3[]).forEach((q, i) => { const n = now[i]; if (n) q.set(n.f.x, n.f.z, n.f.t); else q.z = -1; });
+  }
+
   /* the fallen near the eye, by detail; refilled when the eye has moved or the half-minute has turned (the shader shows each
      from his own second) */
   private gatherFallen(eye: THREE.Vector3, time: number): void {
-    if (!this.fallen.length) return;
+    if (!this.fallen.length) { this.near = []; return; }
     const half = Math.floor(time / 30);
     const key = `${Math.round(eye.x / 12)},${Math.round(eye.z / 12)},${half}`;
     if (key === this.fallenKey) return;
@@ -2165,6 +2193,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     this.drawn.fallen = count;
     /* the ground under them: of those in full detail, in one call */
     const near = [...lists.values()].filter((l) => l.lod === 0).flatMap((l) => l.items), g = this.lain.geometry;
+    this.near = near;
     this.lain.visible = near.length > 0;
     if (((g.getAttribute('aBody') as THREE.InstancedBufferAttribute | undefined)?.count ?? 0) < near.length) {
       const n = Math.ceil(near.length * 1.5);
