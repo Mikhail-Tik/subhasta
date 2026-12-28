@@ -4,6 +4,14 @@
 .rm button,.rm select,.rm a,.rm input,.rm summary,.rm-sheet,.rm-mark{pointer-events:auto}
 /* the arrival: the haze the eye comes down out of, over everything, letting the hand through; the titles come in as it lands */
 .rm-haze{position:absolute;inset:0;z-index:4;pointer-events:none;will-change:opacity}
+/* Z-7. Leave the loading sky opaque until the first draw. Once a view
+   exists, keep the haze behind the words and let the landscape show
+   through its edges. The existing descent still fades the whole title. */
+.rm-host[data-arrival] > canvas[data-frame] ~ .rm-haze{
+  --opening:radial-gradient(ellipse max(71vw,1050px) max(65vh,412px) at 50% 46%,
+    rgba(0,0,0,.92),rgba(0,0,0,.82) 27%,rgba(0,0,0,.48) 58%,rgba(0,0,0,.23) 88%,rgba(0,0,0,.16));
+  -webkit-mask-image:var(--opening);mask-image:var(--opening)}
+.rm-haze-card{text-shadow:0 0 .6px currentColor}
 .rm-head,.rm-quest,.rm-bar{transition:opacity .9s ease,translate .9s ease}
 .rm-host[data-arriving] .rm-head,.rm-host[data-arriving] .rm-quest{opacity:0;translate:0 8px}
 .rm-host[data-arriving] .rm-bar{opacity:0}
