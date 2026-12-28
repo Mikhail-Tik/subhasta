@@ -145,7 +145,7 @@ it('replays all four conversations and four objects using only the ordinary cont
   expect(w.helped).toBe(true);
 });
 
-import { exposure, flinch } from '../src/field3d/moscow-1993/moment';
+import { exposure, flinch, singleDuration } from '../src/field3d/moscow-1993/moment';
 describe('М-1 · два фронта и пауза',()=>{
   it('separates the light, the flinch and the impact, keeping tracks planted',()=>{
     const scene=new T.Scene(),tanks=armour(scene);
@@ -165,6 +165,8 @@ describe('М-1 · два фронта и пауза',()=>{
   it('lets the hit sound, then keeps more than three seconds nearly silent',()=>{
     const rate=16000,delay={blast:.107,hit:1.351};
     const s=bridgeSound(rate,delay,8);
+    expect(singleDuration).toBeGreaterThan(fire+delay.hit+5.57);
+    expect(s).toHaveLength(singleDuration*rate);
     const power=(from:number,to:number)=>{
       const block=s.slice((fire+delay.hit+from)*rate,(fire+delay.hit+to)*rate);
       return block.reduce((sum,v)=>sum+v*v,0)/block.length;

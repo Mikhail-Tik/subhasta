@@ -1,5 +1,5 @@
 import { random, tau, type Point } from './forms';
-import { air, duration, fire, flight, length, ramp, reportAt } from './moment';
+import { air, duration, fire, flight, length, ramp, reportAt, singleDuration } from './moment';
 import { openings } from './windows';
 
 export function arrivals(at:Point,muzzle:Point) {
@@ -151,7 +151,7 @@ export class StreetSound {
   }
   private report(at:Point,muzzle:Point,when:number){
     const delay=arrivals(at,muzzle);
-    const blast=this.buffer(bridgeSound(this.ctx.sampleRate,delay,8));
+    const blast=this.buffer(bridgeSound(this.ctx.sampleRate,delay,singleDuration-fire));
     const start=this.zero+when-fire;
     const src=this.ctx.createBufferSource();
     src.buffer=blast;src.connect(this.pans);

@@ -7,7 +7,7 @@ import { daylight, lookAtFace } from './optics';
 import { smoke, discharge } from './smoke';
 import { witnesses } from './witnesses';
 import { arrivals, StreetSound } from './sound';
-import { duration, fire, flinch, length, moment, ramp, reportAt } from './moment';
+import { duration, fire, flinch, singleDuration, moment, ramp, reportAt } from './moment';
 import { follow, passage } from './replay';
 import { approach } from './approach';
 import { Walk, quiet, storySecond, type Motion, type Item } from './walk';
@@ -57,11 +57,15 @@ function stats(){
   const {calls,triangles}=renderer.info.render;
   return {calls,triangles};
 }
-// The same six seconds as in the first review, from the identical eye point.
+// Archive marks stay on the original six-second scale. Live playback
+// uses seconds so the crowd and smoke keep moving through the quiet.
 function frame(t:number,id=0){
-  position=t;
+  return fixedView(moment(t).seconds,id);
+}
+function fixedView(seconds:number,id=0){
+  position=seconds;
   framing(34);
-  const {elapsed,seconds}=moment(t);
+  const elapsed=seconds-fire;
   const kick=flinch(elapsed,arrivals([0,1.65,0],tanks.muzzle).blast);
   camera.position.set(0,1.65+kick.y,0);
   camera.rotation.set(.066+kick.pitch,kick.yaw,kick.roll,'YXZ');
@@ -92,7 +96,7 @@ function resize(){
   camera.aspect=innerWidth/innerHeight;
   renderer.setSize(innerWidth,innerHeight,false);
   if(visitor)visit(visitor);
-  else if(solo)frame(position);
+  else if(solo)fixedView(position);
   else visit(new Walk(),true);
 }
 window.addEventListener('resize',resize);
@@ -114,7 +118,7 @@ new MutationObserver(pause).observe(about,{attributes:true,attributeFilter:['ope
 
 function tick(){
   if(frozen){requestAnimationFrame(tick);return;}
-  const total=solo?length:duration;
+  const total=solo?singleDuration:duration;
   const flash=solo?fire:reportAt;
   const now=Math.min(total,sound?.time??(performance.now()*.001-mark));
   // Preserve the flash, the airborne dust and the human response when
@@ -124,13 +128,13 @@ function tick(){
     if(shown<at && now>=at){
       shown=at;
       if(visitor){advance(visitor,shown);visit(visitor);}
-      else frame(shown/length);
+      else fixedView(shown);
       requestAnimationFrame(tick);return;
     }
   }
   shown=now;
   if(visitor){advance(visitor,shown);visit(visitor);}
-  else frame(shown/length);
+  else fixedView(shown);
   if(now<total)requestAnimationFrame(tick);
   else{
     running=false;

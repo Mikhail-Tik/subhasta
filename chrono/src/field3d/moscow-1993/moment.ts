@@ -1,6 +1,9 @@
 // Times inside the reconstruction, not time codes of a recording.
 export const length = 6;
 export const fire = 2;
+// Keep the original six-second frame scale. The single playback includes
+// the return of street noise after the delayed impact and the quiet.
+export const singleDuration = fire + 8;
 export const duration = 180;
 export const reportAt = 8.65;
 export const air = 336;
