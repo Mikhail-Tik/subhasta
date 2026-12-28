@@ -104,7 +104,7 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     }
     if (!moved) break;
   }
-  /* our own neck (people.ts), drawn under the new head: its half-widths across and from front to back, from its top (1.545) down */
+  /* our own neck (people.ts): its half-widths across and from front to back, from its top (1.545) down */
   const NECK = woman ? [[0, 0.036, 0.04], [0.3, 0.041, 0.045], [0.55, 0.04, 0.044], [0.8, 0.045, 0.046], [1, 0.06, 0.052]] : [[0, 0.042, 0.046], [0.3, 0.05, 0.053], [0.55, 0.047, 0.05], [0.8, 0.053, 0.052], [1, 0.068, 0.058]];
   const neckAt = (abs: number): [number, number, number] => {
     const v = Math.max(0, Math.min(1, (1.545 - abs) / 0.145));
@@ -144,7 +144,7 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       x += (cx + ux * t - x) * cover; y += (cy + uy * t - y) * cover; z += (cz + uz * t - z) * cover;
     }
     /* (the neck only, below the chin: a smaller face, a woman's, has its chin within those 3 cm, and drawn down it folded into a dark beard) */
-    const neckOnly = 1 - S(my, mouthY - 0.068, mouthY - 0.05);
+    const neckOnly = 1 - S(my, mouthY - 0.068, mouthY - 0.05) * S(-mz, -0.01, 0.03);
     if (stretch > 1 && neckOnly > 0 && HEAD_Y + y < STRETCH_TOP) y += (STRETCH_TOP - HEAD_Y - (STRETCH_TOP - HEAD_Y - y) * stretch - y) * neckOnly;
     /* the neck goes into the collar: below the collar's top (after the head is let down into it, people.ts) inside its ring */
     const abs = HEAD_Y + y, down = abs - drop * S(abs, 1.43, 1.51), dz = z - 0.012, rn = Math.hypot(x, dz / 0.92);
@@ -153,17 +153,6 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     /* (the chin and the double chin rest on it; the cut edge of the neck under them is drawn down into the collar above) */
     const ahead = S(-dz / Math.max(rn, 1e-4), 0.35, 0.75) * S(my, mouthY - 0.062, mouthY - 0.045), tuck = Math.max(1 - S(down, COLLAR_TOP - 0.006, COLLAR_TOP + 0.004), (1 - S(down, COLLAR_TOP + 0.004, COLLAR_TOP + 0.02)) * (1 - ahead));
     if (tuck > 0) { const most = 0.048; if (rn > most) { const k2 = 1 + (most / rn - 1) * tuck; x *= k2; z = 0.012 + dz * k2; } }
-    /* P-15: our own neck is drawn under the new head (people.ts). The cut edge and the skin within 2 cm of it go in under it, so at an
-       open collar (a gown, a peasant's shirt) the throat runs on into the neck with no teeth and no gap; above that band the new neck
-       lies over ours, never a hair's breadth inside it, where the two would show through each other at the nape */
-    {
-      /* (in our neck's own measure: the figure's pieces are scaled by its height, `scale`, about the feet, the head about its own middle,
-         which stands at 1.585 and 5 mm forward whatever the height: people.ts `put`, `on`) */
-      const at = HEAD_Y / scale + y, c5 = 0.005 / scale, [rx, rz, cz0] = neckAt(at - drop * S(at, 1.43, 1.51)), e = Math.hypot(x / rx, (z - c5 - cz0) / rz);
-      const sink = 1 - S(fromCut[i]!, 0.004, 0.02), over = (1 - sink) * (1 - S(at, 1.548, 1.566)) * S(at, 1.395, 1.41);
-      const want = e > 0 ? (sink > 0 && e > 1 - 0.003 / rx ? 1 + ((1 - 0.003 / rx) / e - 1) * sink : over > 0 && e < 1.04 ? 1 + (1.04 / e - 1) * over : 1) : 1;
-      x *= want; z = c5 + cz0 + (z - c5 - cz0) * want;
-    }
     P[3 * i] = x; P[3 * i + 1] = y; P[3 * i + 2] = z;
     /* the jaw's part goes down with the lower lip: most at the lip's middle, less to the chin, none at the corners of the jaw nor down the neck */
     const below = mouthY - my;
@@ -184,24 +173,85 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       const sc = face.scar * (Math.exp(-(((mx - 0.046) / 0.005) ** 2) - ((my / 0.005) ** 2)) + 0.8 * Math.exp(-(((mx + 0.064) / 0.006) ** 2) - (((my - 0.02) / 0.007) ** 2)));
       r *= 1 + 0.05 * sc; g *= 1 - 0.14 * sc; bl *= 1 - 0.12 * sc;
     }
+    /* P-15: the nape under the hair's line faces down, out of the light from above: a little lighter, as the skin there is in life, not a
+       dark red patch under the hair */
+    { const nape = S(mz, 0.03, 0.06) * S(my, -0.11, -0.085) * (1 - S(my, -0.05, -0.03)); const up = 1 + 0.22 * nape; r *= up; g *= up; bl *= up; }
     /* P-15: toward the cut edge the skin takes our own neck's shade (people.ts: the skin's colour × 0.9), so the one runs into the other */
-    const toNeck = 1 - 0.1 * (1 - S(fromCut[i]!, 0.006, 0.035)); r *= toNeck; g *= toNeck; bl *= toNeck;
+    /* (the face's skin is drawn redder than our neck's, people.ts and cloth.ts: toward the cut it pales as ours is, so the throat runs
+       into the neck in one tone; measured on the stand, the neck's red, green and blue over the face's at the seam) */
+    const toNeck = 1 - S(fromCut[i]!, 0.006, 0.04); r *= 1 + 0.12 * toNeck; g *= 1 + 0.28 * toNeck; bl *= 1 + 0.38 * toNeck;
     tint[3 * i] = r; tint[3 * i + 1] = g; tint[3 * i + 2] = bl;
   }
+  /* P-15: the neck's skirt. MakeHuman's neck is cut just under the chin in front; where a collar is open (a gown, a peasant's shirt)
+     its cut showed above it, in teeth, or in a second skin over ours. Now the new neck goes on by itself: from each point of its cut a
+     strip runs straight down to our own neck's foot (1.405, inside the clothes), where it is as wide as ours; ours gives way to it as
+     the rest of our head does (people.ts). One skin, the cut's own tone, no seam. */
+  const cutEdges: [number, number][] = [];
+  {
+    const T2 = trisOf(), seen = new Map<number, number>();
+    for (let t = 0; t < T2.length; t += 3) for (let e = 0; e < 3; e++) { const a = T2[t + e]!, c = T2[t + ((e + 1) % 3)]!, key = Math.min(a, c) * 65536 + Math.max(a, c); seen.set(key, (seen.get(key) ?? 0) + 1); }
+    for (let t = 0; t < T2.length; t += 3) for (let e = 0; e < 3; e++) {
+      const a = T2[t + e]!, c = T2[t + ((e + 1) % 3)]!;
+      if (seen.get(Math.min(a, c) * 65536 + Math.max(a, c)) === 1 && b.q[3 * a + 1]! < -0.07 && b.q[3 * c + 1]! < -0.07) cutEdges.push([a, c]);
+    }
+  }
+  const ROWS = [0.3, 0.62, 1], cutPts = [...new Set(cutEdges.flat())], rowOf = new Map<number, number>();
+  const n2 = n + cutPts.length * ROWS.length, P2 = new Float32Array(3 * n2), tint2 = new Float32Array(3 * n2);
+  P2.set(P); tint2.set(tint);
+  {
+    const c5 = 0.005 / scale, FOOT = 1.405;
+    cutPts.forEach((v, k) => {
+      rowOf.set(v, n + k * ROWS.length);
+      const x0 = P[3 * v]!, y0 = P[3 * v + 1]!, z0 = P[3 * v + 2]!, [rx, rz, cz0] = neckAt(FOOT);
+      const th = Math.atan2((z0 - c5 - cz0) / rz, x0 / rx), xf = rx * Math.cos(th), zf = c5 + cz0 + rz * Math.sin(th), yf = FOOT - HEAD_Y / scale;
+      ROWS.forEach((t, r) => {
+        const o = 3 * (n + k * ROWS.length + r), ease = t * t * (3 - 2 * t);
+        P2[o] = x0 + (xf - x0) * ease; P2[o + 1] = y0 + (yf - y0) * t; P2[o + 2] = z0 + (zf - z0) * ease;
+        tint2[o] = tint[3 * v]!; tint2[o + 1] = tint[3 * v + 1]!; tint2[o + 2] = tint[3 * v + 2]!;
+      });
+    });
+  }
+  const skirt: number[] = [];
+  for (const [a, c] of cutEdges) {
+    /* (the head's triangle runs a → c along its cut; the strip below it runs c → a, so that it faces out as the skin does) */
+    let ua = a, uc = c;
+    for (let r = 0; r < ROWS.length; r++) {
+      const la = rowOf.get(a)! + r, lc = rowOf.get(c)! + r;
+      skirt.push(uc, ua, la, uc, la, lc);
+      ua = la; uc = lc;
+    }
+  }
   const whole = new THREE.BufferGeometry();
-  whole.setAttribute('position', new THREE.BufferAttribute(P, 3));
-  whole.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
-  whole.setIndex(new THREE.BufferAttribute(Uint32Array.from(trisOf()), 1));
+  whole.setAttribute('position', new THREE.BufferAttribute(P2, 3));
+  whole.setAttribute('tint', new THREE.BufferAttribute(tint2, 3));
+  whole.setIndex(new THREE.BufferAttribute(Uint32Array.from([...trisOf(), ...skirt]), 1));
   whole.computeVertexNormals();
+  {
+    /* P-15: the chin, the jaw and the throat smoothed in their light: the traits mixed into the cage leave a fine crumple there, which
+       reads near by as a dark stubble on any face, a woman's too (three passes of the mean of each point's neighbours) */
+    const N = whole.getAttribute('normal') as THREE.BufferAttribute, T1 = trisOf(), low = new Float32Array(n);
+    for (let i = 0; i < n; i++) low[i] = 1 - S(b.q[3 * i + 1]!, mouthY - 0.012, mouthY + 0.004);
+    for (let pass = 0; pass < 3; pass++) {
+      const acc = new Float32Array(3 * n);
+      for (let t = 0; t < T1.length; t += 3) for (let e = 0; e < 3; e++) { const a = T1[t + e]!; for (let f = 0; f < 3; f++) { const c = T1[t + f]!; acc[3 * a] += N.getX(c); acc[3 * a + 1] += N.getY(c); acc[3 * a + 2] += N.getZ(c); } }
+      for (let i = 0; i < n; i++) {
+        const k = low[i]!; if (!(k > 0)) continue;
+        const l = Math.hypot(acc[3 * i]!, acc[3 * i + 1]!, acc[3 * i + 2]!) || 1;
+        const nx = N.getX(i) + (acc[3 * i]! / l - N.getX(i)) * k, ny = N.getY(i) + (acc[3 * i + 1]! / l - N.getY(i)) * k, nz = N.getZ(i) + (acc[3 * i + 2]! / l - N.getZ(i)) * k, m = Math.hypot(nx, ny, nz) || 1;
+        N.setXYZ(i, nx / m, ny / m, nz / m);
+      }
+    }
+  }
   /* two pieces: the lower lip, which opens in speech (people.ts marks its points as a lip's), and the rest of the skin, skinned as our
      own head is (its neck half to the chest, so that it stays in the collar when the head bows) */
   const TT = trisOf(), lipTris: number[] = [], restTris: number[] = [];
   for (let t = 0; t < TT.length; t += 3) (lip[TT[t]!]! > 0 || lip[TT[t + 1]!]! > 0 || lip[TT[t + 2]!]! > 0 ? lipTris : restTris).push(TT[t]!, TT[t + 1]!, TT[t + 2]!);
+  restTris.push(...skirt);
   const pieceOf = (list: number[]): { g: THREE.BufferGeometry; at: number[] } => {
-    const map = new Int32Array(n).fill(-1), at: number[] = [];
+    const map = new Int32Array(n2).fill(-1), at: number[] = [];
     for (const v of list) if (map[v]! < 0) { map[v] = at.length; at.push(v); }
     const g = new THREE.BufferGeometry(), N = whole.getAttribute('normal').array as Float32Array, m = at.length, pos = new Float32Array(3 * m), nor = new Float32Array(3 * m), ti = new Float32Array(3 * m);
-    for (let j = 0; j < m; j++) for (let c = 0; c < 3; c++) { const o = 3 * at[j]! + c; pos[3 * j + c] = P[o]!; nor[3 * j + c] = N[o]!; ti[3 * j + c] = tint[o]!; }
+    for (let j = 0; j < m; j++) for (let c = 0; c < 3; c++) { const o = 3 * at[j]! + c; pos[3 * j + c] = P2[o]!; nor[3 * j + c] = N[o]!; ti[3 * j + c] = tint2[o]!; }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('tint', new THREE.BufferAttribute(ti, 3));
     g.setIndex(new THREE.BufferAttribute(Uint32Array.from(list, (v) => map[v]!), 1));
     return { g, at };

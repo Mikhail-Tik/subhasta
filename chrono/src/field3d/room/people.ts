@@ -764,20 +764,9 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* (a person of record by their age in the scene's year: the tsarevich at thirteen keeps our own, a child's head) */
   const adult = like ? year === undefined || !like.born || year - like.born >= 16 : childOf(fig) < 0.1, woman0 = WOMEN.has(fig.dress);
   const canFine = detailNow() >= 1 && (like ? hasDetailedHead(fig.id, true) : adult && hasDetailedHead(fig.id, true));
-  /* P-15: under a detailed head our own neck's lower part stays drawn (below 1.49): the new neck's cut edge goes in under it and lies over
-     it above (heads.ts), so an open collar (a gown, a peasant's shirt) shows one throat running on into the shoulders; its upper part
-     gives way to the new neck, as it did before */
-  {
-    const rows = woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]], SPLIT = 1.49, t0 = (1.545 - SPLIT) / 0.145;
-    const at = (t: number): number[] => { let j = 0; while (j < rows.length - 2 && rows[j + 1]![0]! < t) j++; const A = rows[j]!, B = rows[j + 1]!, f = (t - A[0]!) / (B[0]! - A[0]!); return [t, A[1]! + (B[1]! - A[1]!) * f, A[2]! + (B[2]! - A[2]!) * f, 0]; };
-    const mid = at(t0), cz = 0.018 - 0.014 * t0, colour = new THREE.Color(skin).multiplyScalar(0.9).getHex();
-    const upper = [...rows.filter((r) => r[0]! < t0), mid].map((r) => [r[0]! / t0, r[1]!, r[2]!, 0]);
-    const lower = [mid, ...rows.filter((r) => r[0]! > t0)].map((r) => [(r[0]! - t0) / (1 - t0), r[1]!, r[2]!, 0]);
-    faceMark = canFine ? 1 : 0;
-    add(of(STUFF.skin, put(limbOf([0, 1.545, 0.018], [0, SPLIT, cz], upper, { rings: 3 }))), colour, HEAD);
-    faceMark = 0;
-    add(of(STUFF.skin, put(limbOf([0, SPLIT, cz], [0, 1.4, 0.004], lower, { rings: 5 }))), colour, HEAD);
-  }
+  /* P-11: a detailed head brings its own neck down to our neck's foot (P-15: its skirt, heads.ts); ours gives way to it where it is drawn */
+  faceMark = canFine ? 1 : 0;
+  add(of(STUFF.skin, put(limbOf([0, 1.545, 0.018], [0, 1.4, 0.004], (woman ? [[0, 0.036, 0.04, 0], [0.3, 0.041, 0.045, 0], [0.55, 0.04, 0.044, 0], [0.8, 0.045, 0.046, 0], [1, 0.06, 0.052, 0]] : [[0, 0.042, 0.046, 0], [0.3, 0.05, 0.053, 0], [0.55, 0.047, 0.05, 0], [0.8, 0.053, 0.052, 0], [1, 0.068, 0.058, 0]]), { rings: 8 }))), new THREE.Color(skin).multiplyScalar(0.9).getHex(), HEAD);
   faceMark = 0;
   if (has('apron')) add(put(panel(0.3, 1.2, 0.46, (y) => (y > 0.93 ? frontAt(y) + 0.012 : frontAt(0.93) + 0.012 + 0.05 * (0.93 - y)), seed, 0.25)), LIGHT, SKIRT);
   if (has('apron')) add(put(band(waist, 0.018, 0.0145, seed)), LIGHT, ROOT);
