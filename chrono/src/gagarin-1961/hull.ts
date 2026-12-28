@@ -60,10 +60,10 @@ export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial) {
   ring(p,rubber,0,0,-37,196,7);
   ring(p,blue,0,0,-35,192,2);
   ring(p,black,0,0,-25,193,6);
-  ring(p,steel,0,0,-18,194,1.25);
+  ring(p,blue,0,0,-18,194,1.25);
   ring(p,blue,0,0,-16,195,2);
   ring(p,black,0,0,8,196,7);
-  ring(p,steel,0,0,13,200,3.5);
+  ring(p,blue,0,0,13,200,3.5);
   flange(blue,11,199,218);
   ring(p,black,0,0,9,215,6);
   ring(p,rubber,0,0,2,269,13);
@@ -100,11 +100,17 @@ export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial) {
   box(p,steel,277,0,75,23,23,6,4);
   screw(p,277,0,79,6,-1);
   for(const side of [-1,1]){
-    const y=side*163;
-    box(parent,blue,-124,y,-991,240,54,126,15);
-    disc(parent,steel,-123,y,-939,39,42);
-    disc(parent,black,-123,y,-920,28,26);
-    ring(parent,copper,-123,y,-904,25,4);
+    const y=side*192;
+    box(parent,blue,-187,y,-1028,187,59,104,15);
+    disc(parent,steel,-172,y,-978,32,42);
+    disc(parent,black,-172,y,-958,26,26);
+    disc(parent,blue,-172,y,-944,17,16,8);
+    screw(parent,-172,y,-937,10,y);
+    ring(parent,copper,-172,y,-949,23,4);
+  }
+  for(let i=0;i<5;i++) {
+    const u=-299+13*i;
+    cable(parent, i===2 ? red : black, 5, [[u,121,-984],[u-20,188,-959],[u+5,248,-925],[u+40,285,-1010]]);
   }
   const bundle:XYZ[]=[[-610,270,-935],[-385,231,-970],[-200,230,-971],[-38,265,-950],[93,326,-1020],[251,350,-1020]];
   for(let k=0;k<5;k++){

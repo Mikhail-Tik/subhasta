@@ -67,7 +67,7 @@ export function finishes() {
   for (const m of [steel,blue,ivory,black,copper,red]) {
     m.roughnessMap = scratch;
     m.bumpMap = scratch;
-    m.bumpScale = .12;
+    m.bumpScale = .038;
   }
   function screw(p:T.Object3D,x:number,y:number,z:number,r:number,turn:number) {
     disc(p,black,x,y,z,r*1.23,1);

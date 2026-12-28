@@ -32,9 +32,9 @@ function plate() {
     c.fillStyle='#cdc7b1'; c.fillRect(0,0,376,376);
     c.strokeStyle='#514e41'; c.lineWidth=1;
     c.beginPath();c.roundRect(21,15,223,207,23);c.stroke();
-    label(c,'ВИТКИ',203,24,6,ink);
+    label(c,'ВИТКИ',203,23,6,ink);
     label(c,'КОРРЕКЦИЯ',200,115,6,ink);
-    label(c,'ГЛОБУС',94,78,6,ink);
+    label(c,'ГЛОБУС',94,70,6,ink);
     label(c,'МЕСТО',194,145,6,ink);
     label(c,'ПОСАДКИ',194,153,6,ink);
     label(c,'СПУСК',91,208,6,ink);
@@ -76,13 +76,14 @@ function dial(index:number) {
     if(!index){
       ticks(0,0,88,60,5,0,tau,['12','1','2','3','4','5','6','7','8','9','10','11'],light);
       ticks(0,32,24,30,5,0,tau,['60','','20','','40'],light);
-      label(c,'ВРЕМЯ',0,-32,9,light);
+      label(c,'12 • 24',0,-32,7,light);
     } else {
       const top=[[''],['0','10','20','30','40'],['0','10','20','30','40'],['0','100','200','300','400']][index];
       ticks(0,-5,81,40,10,-1.22,2.44,top,light);
       label(c,['','°C','O₂  %','ТДУ'][index],0,-40,11,light);
-      ticks(-36,29,36,20,5,-2.2,4.4,['0','','50','','100'],orange);
-      ticks(36,29,36,20,5,-2.2,4.4,['0','','1','','2'],blue);
+      const tank=['0','','150','','300'];
+      ticks(-36,29,36,20,5,-2.2,4.4,index===3?tank:['0','','50','','100'],orange);
+      ticks(36,29,36,20,5,-2.2,4.4,index===3?tank:['0','','1','','2'],blue);
       label(c,['','%','CO₂','I'] [index],-36,43,10,orange);
       label(c,['','атм','мм','II'][index],36,43,9,blue);
     }
@@ -128,11 +129,11 @@ function navigator(baked:T.Texture) {
         vec2 f=ll*vec2(36.,18.);
         vec2 d=abs(fract(f+.5)-.5)/max(fwidth(f),vec2(.0001));
         float line=1.-smoothstep(.16,.92,min(d.x,d.y));
-        vec3 globe=mix(vec3(.49,.27,.08)+t.rgb*.76,vec3(.18,.39,.40),t.a);
+        vec3 globe=mix(vec3(.41,.21,.057)+t.rgb*.76,vec3(.18,.39,.40),t.a);
         globe*=1.-line*.69;
         vec3 N=normalize(n);
         globe*=.22+max(dot(N,normalize(vec3(.4,.53,1.))),0.);
-        globe+=vec3(.56,.72,.81)*pow(max(0.,dot(N,normalize(vec3(.33,.45,1.)))),42.);
+        globe+=vec3(.31,.41,.49)*pow(max(0.,dot(N,normalize(vec3(.33,.45,1.)))),42.);
         gl_FragColor=vec4(globe,1.);
         #include <colorspace_fragment>
       }`,
@@ -141,8 +142,8 @@ function navigator(baked:T.Texture) {
 
 export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Texture) {
   const {ivory,black,blue,steel,copper,red,rubber,screw}=f;
-  const fixed=group(root,-251,-33,-856);
-  fixed.rotation.set(-.08,.29,-.058);
+  const fixed=group(root,-250,-24,-874);
+  fixed.rotation.set(-.08,.41,-.065);
   const live=group(scene);
   live.position.copy(fixed.position); live.rotation.copy(fixed.rotation);
   box(fixed,blue,0,0,-57,389,386,87,19);
@@ -161,7 +162,7 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
   ball.rotation.order='XYZ';
   for(let i=0;i<4;i++){
     const a=i*tau/4;
-    box(fixed,black,x+Math.cos(a)*9,y+Math.sin(a)*9,66,i%2?.65:10,i%2?10:.65,.5).rotation.z=0;
+    box(fixed,black,x+Math.cos(a)*9+4,y+Math.sin(a)*9-2,61,i%2?.65:10,i%2?10:.65,.5).rotation.z=0;
   }
   for(const u of [-1,1]) {
     disc(fixed,black,x+u*57,y-52,5,9,10);
@@ -187,6 +188,10 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
     disc(fixed,steel,px,py,3,r+4,6);
     disc(fixed,black,px,py,15,r,22,18);
     ring(fixed,blue,px,py,24,r-1,1.3);
+    for(let i=0;i<16;i++){
+      const a=tau*i/16;
+      disc(fixed,blue,px+r*Math.cos(a),py+r*Math.sin(a),18,1.3,14,8);
+    }
     box(fixed,ivory,px-3,py+4,26,2,r*.8,1).rotation.z=.63;
   }
   const glass=painted(256,256,c=>{
@@ -214,8 +219,11 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
       hand(0,0,18,0,ivory,2.2,13);hand(0,0,26,0,ivory,1.6,14);hand(0,-12,9,0,red,1,15);
     } else {
       hand(0,2,26,[0,0,.07,.732][j],ivory,1.4,13);
-      hand(-13,-11,12,j===1?.66:-.56,copper,1,14);
-      hand(13,-11,12,j===1?0:-.43,ivory,1,14);
+      // Air at 20 °C, 65%, 1 atm. TDU 320 atm, both automatic systems
+      // 155 atm (П 449). The intermediate graduations are reconstructed.
+      const automatic=(155/300-.5)*4.4;
+      hand(-13,-11,12,[0,.66,-.56,automatic][j],copper,1,14);
+      hand(13,-11,12,[0,0,-.43,automatic][j],ivory,1,14);
     }
   }
   // Narrow hinged switch bank at the left of the instrument panel.

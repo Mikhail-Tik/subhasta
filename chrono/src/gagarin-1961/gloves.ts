@@ -1,0 +1,109 @@
+import * as T from 'three';
+import { box, cable, disc, enamel, group, painted, part, randomSequence, ring, tau, type Finishes, type XYZ } from './workshop';
+
+// Sections of the inflated glove, from the coupler towards the fingertips.
+// Separate axes of each section let the fingers curl round the palm.
+type Section = [x:number,y:number,z:number,wide:number,deep:number];
+function shell(g:T.Group, material:T.Material, profile:Section[], folds:number, twist:number) {
+  const centres=new T.CatmullRomCurve3(profile.map(([x,y,z])=>new T.Vector3(x,y,z)),false,'catmullrom');
+  const radii=new T.CatmullRomCurve3(profile.map(s=>new T.Vector3(s[3],s[4],0)),false,'catmullrom');
+  const length=centres.getLength();
+  const point=(u:number,t:number,bias=0):XYZ=>{
+    const c=centres.getPoint(t), tangent=centres.getTangent(t);
+    const v=new T.Vector3(1,0,0).cross(tangent).normalize();
+    const h=tangent.cross(v);
+    const r=radii.getPoint(t);
+    const phase=t*tau*folds + Math.sin(u*3+twist+t*9)*1.55+Math.sin(u*8-t*10)*.44;
+    const pinch=Math.max(0,Math.cos(phase))**5;
+    const lobe=.019*Math.sin(7*u+4*t+twist)+.014*Math.cos(12*u-8*t);
+    const wrinkle=folds===0 ? 0 : (.032*Math.sin(phase)-.085*pinch+lobe)*Math.sin(Math.PI*t)**.36;
+    const sx=Math.cos(u), sz=Math.sin(u);
+    const off=(x:number,radius:number)=>x*(1.13-.13*x*x)*(radius*(1+wrinkle)+bias);
+    c.addScaledVector(h,off(sx,r.x)).addScaledVector(v,off(sz,r.y));
+    return [c.x,c.y,c.z];
+  };
+  const vertices:number[]=[], uvs:number[]=[], indices:number[]=[];
+  const n=48,m=folds>7?92:48;
+  for(let j=0;j<=m;j++) for(let k=0;k<=n;k++) {
+    vertices.push(...point(tau*k/n,j/m));
+    uvs.push(k/n*profile[2][3]/10,j/m*length/56);
+    if(j===m||k===n)continue;
+    const i=j*(n+1)+k, b=i+n+1;
+    indices.push(i,b,i+1,i+1,b,b+1);
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  geo.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));
+  geo.setIndex(indices); geo.computeVertexNormals();
+  part(g,material,geo,0,0,0);
+  return point;
+}
+
+function fabric(colour:number) {
+  const texture=painted(256,256,c=>{
+    const rand=randomSequence(70);
+    c.fillStyle='#d2d0c6';c.fillRect(0,0,256,256);
+    for(let y=0;y<256;y+=3)for(let x=0;x<256;x+=3){
+      c.fillStyle=rand()>.5?'#f7f7ebaa':'#9f9d8da8';
+      c.fillRect(x+(y%2),y,1.4,2);
+    }
+    for(let i=0;i<400;i++){
+      c.fillStyle='#937f6985';c.fillRect(rand()*256,rand()*256,rand()*9,1);
+    }
+  });
+  texture.wrapS=texture.wrapT=T.RepeatWrapping;
+  const mat=enamel(colour,.02,.84,texture);
+  mat.bumpMap=texture; mat.bumpScale=.15;
+  return mat;
+}
+
+export function gloves(parent:T.Group,f:Finishes) {
+  const cloth=fabric(0xcecab0),guard=fabric(0xa4a495),thread=enamel(0xe6debd),suit=fabric(0xff5510);
+  const {steel,black,blue,copper}=f;
+  function hand(side:number,x:number,y:number,z:number,turn:number,tilt:number) {
+    const g=group(parent,x,y,z);
+    g.rotation.order='ZXY';
+    g.rotation.set(tilt,-side*.24,turn);
+    const cuff=shell(g,suit,[[0,-192,15,66,69],[0,-145,13,64,65],[0,-100,4,60,60],
+      [0,-72,0,63,59],[0,-54,0,52,54],[0,-41,0,49,46],[0,-26,0,44,41]],9,side+2);
+    for(const u of [1.04,1.14,2.65]) cable(g,guard,1.4,Array.from({length:16},(_,i)=>cuff(u,i/15)));
+    for(const [h,r,w,mat] of [[-34,53,18,black],[-28,52,6,steel],[-19,50,12,blue],[-12,50,3,copper],
+      [-9,49,5,steel],[-5,47,11,black]] as const){
+      disc(g,mat,0,h,0,r,w,80).rotation.x=Math.PI/2;
+    }
+    ring(g,steel,0,-22,0,51,1.2).rotation.x=Math.PI/2;
+    box(g,blue,0,-19,50,32,23,8,3);
+    box(g,steel,0,-20,54,21,11,4,1);
+    for(const k of [-1,1])f.screw(g,k*6,-20,57,1.7,.1);
+    const palm=shell(g,cloth,[[0,-9,0,43,41],[0,5,0,45,38],[0,23,0,46,33],
+      [0,49,1,51,29],[0,69,0,52,26],[0,84,-1,49,22],[0,94,-1,42,12],[0,99,-4,30,.1]],5,side);
+    // Wrapped wrist seam and the three raised darts along the back.
+    for(const t of [.17,.19,.24])cable(g,guard,1.1,Array.from({length:26},(_,i)=>palm(i*tau/25,t)));
+    for(const [idx,u] of [1.08,1.57,2.06].entries()){
+      const points=Array.from({length:14},(_,i)=>palm(u+(idx-1)*(.024*i-.22),.29+.029*i,.13));
+      cable(g,guard,1.35,points);cable(g,thread,.48,points.map(([x,y,z])=>[x,y,z+1.1]));
+    }
+    for(let j=0;j<4;j++) {
+      const dx=side*[-36,-11,14,37][j];
+      const digit=group(g,dx,[75,80,77,68][j],0);
+      digit.rotation.z=-side*[-.18,-.04,.10,.22][j];
+      digit.rotation.x=-.058*j-(side<0?.065:0);
+      const r=[13.7,13.6,12.7,11.9][j];
+      const k=[1,1.06,.93,.8][j], curl=1+j*.11;
+      const skin=shell(digit,cloth,[[0,-10,-4,r*.89,16],[0,6,2,r,18],[0,23*k,3,r,16],
+        [0,42*k,0,r*.94,14],[0,57*k,-6*curl,r,13],[0,70*k,-17*curl,r*.92,12],
+        [0,79*k,-29*curl,r*.82,10],[0,82*k,-36*curl,6,6],[0,83*k,-38*curl,.08,.08]],6,7*j);
+      for(const u of [.34,2.8]) cable(digit,guard,.88,Array.from({length:15},(_,i)=>skin(u,.16+i*.058,.2)));
+      for(const t of [.49,.67]) cable(digit,guard,.55,Array.from({length:11},(_,i)=>skin(.27+i*.26,t,.25)));
+    }
+    const thumb=group(g,side*-36,29,-9);
+    thumb.rotation.z=side*.92;
+    thumb.rotation.y=side*.12;
+    const skin=shell(thumb,cloth,[[0,-12,-1,15,16],[0,6,-1,22,21],[0,24,-6,19,18],
+      [side*2,41,-9,16,16],[side*6,59,-12,14,15],[side*9,72,-18,13,12],
+      [side*11,80,-21,8,8],[side*12,83,-23,.1,.1]],4,side);
+    cable(thumb,guard,1.15,Array.from({length:16},(_,i)=>skin(1.35,.05+i*.061,.1)));
+  }
+  hand(1,253,-165,-658,.72,-.61);
+  hand(-1,-88,-188,-600,-.99,-.42);
+}
