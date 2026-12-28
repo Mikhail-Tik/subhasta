@@ -30,3 +30,19 @@ it('Smolensk — the cart track clears the vault and both lots up to the street 
     expect(gate.z + finish).toBeLessThan(-849);
   } finally { city.dispose(); }
 });
+
+it('Smolensk — the windowed rear wall opposite the gate stands above the slope on a level plinth', async () => {
+  const { g, city } = await smolensk();
+  try {
+    const geo = (city.group.children[0] as THREE.Mesh).geometry;
+    const pos = geo.getAttribute('position'), kind = geo.getAttribute('aKind'), bottoms: number[] = [];
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      if (kind.getX(i) !== 14 || x < 16 || x > 44 || z < -874 || z > -865) continue;
+      expect(pos.getY(i)).toBeGreaterThan(g.heightAt(x, z) + 0.25);
+      bottoms.push(pos.getY(i));
+    }
+    expect(bottoms).toHaveLength(4);
+    expect(bottoms.sort((a, b) => a - b)[0]).toBeCloseTo(bottoms[1]!, 4);
+  } finally { city.dispose(); }
+});
