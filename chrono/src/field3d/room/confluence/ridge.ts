@@ -51,7 +51,7 @@ export function ridge(group: THREE.Group) {
       float way=abs(z-150.-sin(3.14159*t)*(32.*sin(6.*t)-23.));
       float fork=min(abs(z-21.-37.*sin((d-310.)/39.))*1.9,abs(z+130.-22.*sin(d/24.))*2.8);
       float dust=fract(sin(dot(floor(earth.xz*1.7),vec2(.392,8.82)))*331.6);
-      float worn=(1.-smoothstep(1.5,4.+dust,min(way,fork)))*smoothstep(295.,308.,d)*(1.-smoothstep(461.,467.,d));
+      float worn=(1.-smoothstep(1.8,4.8+dust,min(way,fork)))*smoothstep(295.,308.,d)*(1.-smoothstep(461.,467.,d));
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.43,.278,.134),worn)*(.83+.29*dust);
     `);
   };
@@ -75,7 +75,7 @@ export function ridge(group: THREE.Group) {
   }
   for(let i=0;i<66;i++) {
     const z = -245 + i*9.2, x = -477-r()*30;
-    if (abs(z-150)>14) house(x,z,4+r()*6,6+r()*6,r()*.8-.4,false);
+    if (abs(z-150)>12) house(x,z,4+r()**2*7,6+r()*6,r()*.8-.4,false);
   }
   for (let i=0;i<76;i++) {
     const x = -84-r()*159, z = -204+r()*450;

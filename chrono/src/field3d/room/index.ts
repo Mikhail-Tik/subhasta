@@ -345,6 +345,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     const inside = spaceOf(state.space).kind === 'interior';
     /* the open air: one table of light with the fields (shared/daylight.ts) — the sun, the sky, the haze and the depth of a shadow */
     const day = THREE.MathUtils.smoothstep(altitude, -6, 14), air = openAir(dir, winter, weather.grey), top = air.top, horizon = air.horizon;
+    if (!inside) river?.sky(top, horizon, air.anti, altitude, hour);
     sky.set(top, horizon, air.ground, dir, air.anti);
     fabric.setView(top, horizon, inside, dir, air.anti); disc?.setView(top, horizon, inside, dir, air.anti);
     const open = { top, horizon, sun: dir, sunK: altitude > -1 ? (l.sun / 2.2) * weather.sun : 0, day };

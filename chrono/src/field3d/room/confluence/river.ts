@@ -88,11 +88,11 @@ const surface = /* glsl */ `
       vec2 h=normalize(V.xz+vec2(.0001));
       vec2 uv=vMirror.xy/vMirror.w + vec2(dot(vec2(-h.y,h.x),g)*.13,dot(h,g)*.41);
       vec3 seen=textureLod(uMirror,clamp(uv,.002,.998),.3+smoothstep(4.,25.,d)*1.6).rgb;
-      refl=mix(sky,seen*.39,uMirrorK);
+      refl=mix(sky,seen*.34,uMirrorK);
     }
     float shallow=1.-smoothstep(.55,3.65,p.x+a.r*.31);
     float shadow=smoothstep(.38,1.,energy);
-    vec3 bed=vTint*vec3(.66,.81,.83)*(.06+.94*uDay)*(.69+.61*a.r);
+    vec3 bed=vTint*vec3(.66,.81,.83)*(.06+.94*uDay)*(.51+.59*a.r);
     bed=mix(bed,vec3(.125,.099,.056)*(.075+.925*uDay),shallow);
     vec3 c=mix(bed,refl,f)*(1.-.53*shadow);
     float flash=pow(max(0.,dot(R,uSun)),230.);
@@ -126,12 +126,12 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
         vec2 st=vec2(v.x*6.-clock*.003,v.y*.48);
         vec4 n=texture2D(ripples,st);
         float a=(.45*n.r+.36*n.g+.19*n.b)*smoothstep(0.,.23,v.y)*(1.-smoothstep(.23,1.,v.y));
-        gl_FragColor=vec4(mix(vec3(.23,.35,.53),vec3(.96,.64,.42),.41*morning),a*(.12*day+.76*morning));
+        gl_FragColor=vec4(mix(vec3(.167,.24,.39),vec3(.95,.61,.39),morning*(.16+.39*n.r)),a*(.11*day+.81*morning));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
     `});
-  for(const [x,z,height,wide] of [[-9,0,3.6,67],[-41,20,12,227],[-157,30,32,564],[-253,-34,39,883],[76,40,9,500]] as const) {
+  for(const [x,z,height,wide] of [[-4,0,1.08,58],[-11,0,5.2,67],[-24,-9,3.3,95],[-41,20,12,227],[-157,30,32,564],[-253,-34,39,883],[76,40,9,500]] as const) {
     const band=new THREE.Mesh(new THREE.PlaneGeometry(wide,height),fog);
     band.name='Речной туман';
     band.rotation.y=Math.PI/2;band.position.set(x,height*.32,z);

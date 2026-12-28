@@ -11,9 +11,9 @@ const {sin,cos,abs} = Math;
 function dugout(b: Batch, length: number, width: number) {
   const hull = (u:number,v:number):Point => {
     const z=2*u-1, a=v*Math.PI, beam=width*(1-abs(z)**2.3)**.65+.014;
-    return [beam*cos(a),.41+.27*z*z-.67*sin(a),z*length];
+    return [beam*cos(a),.41+.28*z*z-.67*sin(a),z*length*(1-.21*sin(a)*z*z)];
   };
-  b.add(surface(28,13,hull,(_,v)=> .57+.38*abs(cos(v*Math.PI)),{open:true}),0x69452e);
+  b.add(surface(42,28,hull,(u,v)=> (.57+.38*abs(cos(v*Math.PI)))*(.82+.23*noise2(16*u,62*v)+.12*sin(153*v+2*sin(8*u))),{open:true}),0x69452e);
   b.add(surface(28,13,(u,v)=>{
     const [x,y,z]=hull(u,v);
     return [x*.88,y+.115*sin(v*Math.PI),z*.99];
@@ -25,10 +25,27 @@ function dugout(b: Batch, length: number, width: number) {
       const [x,y,z]=a, [p,q,l]=c;
       b.rod([x*.97,y-.123,z],[p*.97,q-.123,l],.018,.018,0x49311f,4);
     }
+    for(let j=0;j<3;j++){
+      const v=side===0?.083+j*.063:1-(.083+j*.063);
+      for(let i=0;i<16;i++){
+        const a=hull(i/16,v), c=hull((i+1)/16,v);
+        b.rod(a,c,.008,.008,0x412d20,4);
+      }
+    }
     for(const k of [-1,1]) {
       const x=width*(side?-1:1)*.945;
       b.rod([x,.39,k*.67],[x,.56,k*.67],.028,.023,0x977554);
     }
+  }
+  // A loop lashed across the bows and a few turns of slack around the forward thwart.
+  for(let i=0;i<4;i++){
+    const a=hull(.049+.005*i,0), c=hull(.049+.005*i,1);
+    b.rod(a,c,.015,.015,0xb19563);
+    for (const side of [0,1]) {
+      const p=hull(.049+.005*i,side), q:Point=[p[0]*.64,p[1]-.27,p[2]+.061];
+      b.rod(p,q,.015,.015,0x947343);
+    }
+    b.add(new THREE.TorusGeometry(.16+.016*i,.014,5,26).rotateX(1.5+i*.03).translate(-.12,.35+i*.015,-length*.4),0x9d7e54);
   }
   for(let j=-1;j<=1;j++) b.box(0,.29,j*.4*length,width*(j?1.78:1.91),.053,.23,0x9d7852);
   b.rod([-.32,.51,-1.85],[.47,.46,1.77],.036,.029,0xbe9058);
@@ -87,6 +104,20 @@ export function bank(data:RoomScene, group:THREE.Group) {
     }
   }
   // Ground the tent with guy ropes and pegs, preserving its real opening, chest and bench.
+  // A few stands of sedge by the tied boats. Flat, narrow leaves bend separately.
+  for (const [x,z] of [[-.1,11.4],[-.3,12.5],[-.12,-.23],[-.71,-.57],[-.84,9.32],[-3.25,-1.1]] as const) {
+    for(let i=0;i<16;i++) {
+      b.place(x+r()*.6,.025,z+r()*.94,r()*tau);
+      const h=.11+r()*.37;
+      for(let j=0;j<12;j++) {
+        const a=j*2.4, bend=.04+r()*.19, height=(.38+.62*r())*h;
+        b.add(surface(1,3,(u,v)=>{
+          const w=(u-.5)*.022*(1.-v), s=bend*v*v;
+          return [s*cos(a)+w*sin(a),v*height*(1.2-.37*v*v),s*sin(a)-w*cos(a)];
+        },(_,v)=>.29+v,{open:true}),r()<.3?0x967943:0x6b7339);
+      }
+    }
+  }
   b.place(-21.5,0,8);
   for (const k of [-1,1]) {
     for (const side of [-1,1]) {
@@ -94,7 +125,19 @@ export function bank(data:RoomScene, group:THREE.Group) {
       b.rod([3.54*k,2.41,3*side],[x,.13,z],.019,.019,0x967b54);
       b.rod([x,0,z],[x+.096*k,.32,z],.057,.046,0x5c422a);
     }
-    for (let i=-3;i<=3;i++) b.rod([i,4.12,0],[i,2.4,k*3.2],.022,.019,0x877254);
+    // Strips of undyed linen, tension at the ridge, slack below the eaves.
+    b.add(surface(62,14,(u,v)=>{
+      const fold=sin(47*u+sin(8*v+7*u))*.026+.012*cos(86*u);
+      return [3.593+fold+.11*(1-v)**2,.01+2.39*v,k*(.83+2.196*u+.18*(1-u)*(1-v))];
+    },(u,v)=>(.81+.14*sin(u*47+sin(8*v+7*u)))*(.6+.4*v)*(v>.84?.44:1),{open:true}),0x9d8768);
+    b.add(surface(34,14,(u,v)=>{
+      const hem=(.09+.18*sin(Math.PI*v))*sin(16*u+2*v);
+      return [3.69+.56*u+.13*hem,2.37*v,k*(.896-.32*u+.15*sin(v*3.14)+.15*hem)];
+    },(u,v)=>.64+.22*sin(u*16+v*2),{open:true}),0x9a7c5c);
+    b.add(surface(26,14,(u,v)=>[3.69+.046*sin(37*u+5*v),2.39+(1.-u)*1.71*v,k*3.16*u],
+      (u,v)=>.89+.074*sin(37*u+5*v),{open:true}),0x9f8867);
+    b.rod([3.72,4.14,0],[3.72,2.39,k*3.19],.028,.038,0x65472e);
+    b.rod([3.72,2.39,k*3.19],[3.72,2.39,0],.031,.032,0x65472e);
     b.rod([3.56,2.4,.86*k],[3.56,.06,.86*k],.05,.055,0x52341d);
   }
   solid(group,b.geometry(),'Урез, следы, поклажа, лодки и снасти',true);

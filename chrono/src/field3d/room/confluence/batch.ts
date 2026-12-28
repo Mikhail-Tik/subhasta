@@ -14,6 +14,9 @@ export class Batch {
   private readonly rgb: number[] = [];
   private readonly ix: number[] = [];
   private readonly motion: number[] = [];
+  private readonly joints: number[] = [];
+  neck: THREE.Vector3 | null = null;
+  eye = 0;
   sway: Point = [0, 0, 0];
   place(x: number, y: number, z: number, angle = 0, scale = 1) {
     this.frame.makeRotationY(angle).scale(new THREE.Vector3(scale, scale, scale)).setPosition(x, y, z);
@@ -27,7 +30,10 @@ export class Batch {
       this.n.push(normal.getX(i), normal.getY(i), normal.getZ(i));
       if (tint) this.rgb.push(c.r * tint.getX(i), c.g * tint.getY(i), c.b * tint.getZ(i));
       else this.rgb.push(c.r, c.g, c.b);
-      if (this.sway[1]) this.motion.push(...this.sway);
+      if (this.sway[1]) {
+        this.motion.push(...this.sway);
+        this.joints.push(this.neck?.x ?? 0,this.neck?.y ?? -10,this.neck?.z ?? 0,this.eye);
+      }
     }
     if (g.index) for (let i = 0; i < g.index.count; i++) this.ix.push(base + g.index.getX(i));
     else for (let i = 0; i < pos.count; i++) this.ix.push(base + i);
@@ -52,6 +58,7 @@ export class Batch {
       if (list.length !== this.p.length) throw Error('Incomplete vertex attribute: ' + key);
       g.setAttribute(key, new THREE.Float32BufferAttribute(list, 3));
     }
+    if (this.joints.length) g.setAttribute('joint',new THREE.Float32BufferAttribute(this.joints,4));
     g.setIndex(this.ix);
     return g;
   }

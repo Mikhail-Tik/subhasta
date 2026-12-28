@@ -12,7 +12,7 @@ const linen = [0xa89a83,0x79543f,0x9d8060,0xb6ad99,0x736854,0x707575,0x8b6351,0x
 const dye = [0x8d4230,0x88542e,0x4d5140,0x465254,0x5d3020,0x73513b];
 const down = new THREE.Vector3(0,-1,0);
 export function faceFor(id:string, age:number) {
-  const seed = seedOf(id)%100000 / 173, old=smooth(37,76,age);
+  const seed = seedOf(id) / 7441595, old=smooth(37,76,age);
   const face=traitsOf(seed,old,age<13?.78:.3+.23*cos(seed));
   if(age<15) Object.assign(face,{jaw:.84, long:.93,nose:.66, noseLen:.76, eyeSize:1.14, forehead:.83,browH:.85});
   if(id==='mother') Object.assign(face,{jaw:.88,nose:.83,noseW:.85,browSlant:.95,eyeSize:1.09,browThick:.76});
@@ -30,11 +30,27 @@ function portrait(b:Batch, f: Figure, skin:THREE.Color, fine:boolean) {
   b.frame.multiply(new THREE.Matrix4().makeTranslation(0,1.557,-.034))
     .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(nod,turn,.23*r()-.115,'YXZ')))
     .multiply(new THREE.Matrix4().makeScale(small,small,small));
+  b.neck = new THREE.Vector3(0,-.062,0).applyMatrix4(b.frame);
   const fineHead = fine ? detailedHead('river/'+f.id,face,0,{seed,old,heavy:age<15?.46:.15}) : null;
   if (fineHead) {
+    // These heads include the neck for skinning. Anchor its lower ring inside the
+    // tunic instead of rotating the whole length with a child looking upwards.
+    const chest=new THREE.Vector3(0,1.378,0).applyMatrix4(skull).applyMatrix4(b.frame.clone().invert());
+    const pos=fineHead.skin.getAttribute('position');
+    const vertex=new THREE.Vector3();
+    for(let i=0;i<pos.count;i++) {
+      vertex.fromBufferAttribute(pos,i);
+      const q=smooth(-.088,-.144,vertex.y);
+      if(q>0) {
+        vertex.lerp(chest,q);
+        pos.setXYZ(i,vertex.x,vertex.y,vertex.z);
+      }
+    }
     b.add(fineHead.skin,skin); b.add(fineHead.jaw,skin);
+    b.eye = new THREE.Vector3(0,fineHead.lidY,-.075).applyMatrix4(b.frame).y-b.neck.y;
     fineHead.white.forEach(g=>b.add(g,0xbcb1a4));
     fineHead.iris.forEach(g=>b.add(g,old>.5?0x435156:0x433125));
+    b.eye=0;
     fineHead.shut.forEach(g=>b.add(g,skin));
     brows(face,seed).forEach(g=>b.add(fineHead.onFace(g),hair));
   } else {
@@ -68,6 +84,7 @@ function portrait(b:Batch, f: Figure, skin:THREE.Color, fine:boolean) {
     const p:Point=[x,.038,z], q:Point=[x+.006*k,.003,z-.005], t:Point=[x+.004*k,.038-dy,z-.009*r()];
     b.rod(p,q,.002,.0016,hair,4); b.rod(q,t,.0016,.0003,hair,4);
   }
+  b.neck=null;
   b.frame=skull;
 }
 
@@ -129,6 +146,10 @@ function person(b:Batch, f:Figure, fine:boolean) {
   const age=f.years??32, woman=f.dress==='rus-woman', h=(f.height??1.68)/1.7, seed=seedOf(f.id), r=rng(seed);
   const x=f.at[0],z=f.at[1], depth=f.depth??0;
   const cloth=colour(f.palette?.[0]??linen[Math.floor(r()*linen.length)]!,depth?.68:1);
+  if(f.id==='sister') cloth.setHex(0x414955);
+  if(f.id==='neighbour') cloth.setHex(0x6b412f);
+  if(f.id==='father') cloth.setHex(0xa99e82);
+  if(f.id==='little-son') cloth.setHex(0x786458);
   const edge=dye[Math.floor(r()*dye.length)]!;
   const skin=colour(age<12?0xd49779:woman?0xc58b70:0xb37556,.78+r()*.43);
   b.place(x,-depth,z,(f.turn??0)*Math.PI/180,h);
@@ -169,18 +190,29 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
   const mesh=solid(group,b.geometry(),'Семьи у воды',true);
   mesh.material.onBeforeCompile = s=>{
     s.uniforms.clock=clock;
-    s.vertexShader='attribute vec3 sway; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
+    s.vertexShader='attribute vec3 sway; attribute vec4 joint; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
       #include <begin_vertex>
       float phase=clock*(1.4+.11*sway.x)+sway.x;
       float chest=smoothstep(.75,1.42,position.y+sway.z);
       transformed.y+=sway.y*chest*(.73*sin(phase)+.05*sin(phase*14.));
       transformed.z+=sway.y*chest*(cos(phase*.64)+.17*sin(phase*1.86));
+      if(joint.y > -9.) {
+        vec3 q=position-joint.xyz;
+        float glance=.11*sin(.39*phase)+.049*sin(phase*1.58);
+        float nod=.064*cos(phase*.78);
+        transformed.xz+=vec2(q.z,-q.x)*glance;
+        transformed.yz+=vec2(-q.z,q.y)*nod;
+        if(joint.w>.0) {
+          float blink=1.-smoothstep(.002,.021,abs(fract(phase*.153)-.5));
+          transformed.y-=blink*(q.y-joint.w);
+        }
+      }
       bankP=transformed;
     `);
     s.fragmentShader='varying vec3 bankP;\n'+s.fragmentShader.replace('#include <color_fragment>', /* glsl */ `
       #include <color_fragment>
       float grain=fract(sin(dot(floor(bankP*690.),vec3(.293,23.28,73.15)))*913.2);
-      float wet=1.-smoothstep(-.055,.29+.029*sin(bankP.z*65.),bankP.y);
+      float wet=smoothstep(.1,.9,bankP.x)*(1.-smoothstep(-.055,.29+.029*sin(bankP.z*65.),bankP.y));
       diffuseColor.rgb*=mix(vec3(.96),vec3(.31,.415,.49),wet)*(.925+.15*grain);
     `);
   };
