@@ -29,6 +29,7 @@ import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
+import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
 import { extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
@@ -109,6 +110,8 @@ export interface UnitPose {
   stride?: number;
   /** L-90: how much of the day's fire it has behind it, 0…1 (shared/worn.ts powderAfter()) */
   fought?: number;
+  /** L-75: where it stands at rest, in `form` and in `formTo`: among the houses of a town its files go round them (shared/around.ts) */
+  rest?: Rest; restTo?: Rest;
   /** each man in his own step (the route step), not in the cadence of the ranks */
   free?: boolean;
   /** L-77: how far the ranks have lost their dressing, and how far the body has come apart, 0…1 (drill.ts stray()) */
@@ -140,7 +143,9 @@ const outside = (x: number, z: number, yaw: number, e: readonly number[]): numbe
 /* a gun with its limber, and its team: each turns as one body */
 const rigid = (s: UnitSpec): boolean => s.kind === 'gun' || !!s.team;
 
-const COLS = 8;
+const COLS = 9;
+/** within this of the eye a part's place among the houses is reckoned at once, m (L-75) */
+const AROUND_NEAR = 400;
 /* four kinds of detail by distance: the full figure, the simplified one, a flat figure turned to the eye (a sprite: one quad,
    drawn in the fragment shader, never smaller than about a pixel and a half), and the unit's block. Each has a budget of figures
    a frame, nearest units first; a unit over budget drops to the next kind. */
@@ -392,6 +397,9 @@ vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
 /* H-38: where people of the field's small scenes stand, the men of the ranks leave them room (x, z, how wide; 0: nowhere) */
 uniform vec3 uAway;
+${AROUND_GLSL}
+/* L-75: how much farther back this man stands than his place in the ranks, for a house across his file */
+float gBack = 0.0;
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
   int row = int(aSlot.x + 0.5);
   vec4 u0 = U(0, row), u1 = U(1, row), u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u5 = U(5, row), u6 = U(6, row);
@@ -413,7 +421,11 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (flipA && !off) a.x = mirrored(u0.w, n, a.x, u1, u4);
   /* the passage of lines: where he goes while a way is open through his body (drill.ts gateOf(), the same reckoning) */
   vec4 gate = u3.y <= 0.0 && u6.w > 1.5 && !onA ? gateOf(u5, u6.w, a.xy, u0.w, u3.z, seed, u6.z > 3.5, u1, u4) : vec4(0.0);
+  /* by his steady place: a man who sways in his rank does not change his file at the corner of a house */
+  vec4 u8 = U(8, row);
+  vec2 ra = onA ? vec2(0.0, 1.0) : aroundOf(u8.x, u0.w, a.xy), rb = vec2(0.0, 1.0);
   if (!onA) a.xyz += st.xyz;
+  a.y += ra.x; gBack = ra.x;
   vec2 pa = onA ? wa.xy - u0.xy : r2(a.xy, u0.z);
   float ya = onA ? wa.z : u0.z + a.z;
   vec2 p = pa;
@@ -436,13 +448,14 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     if (onB) b.xyz += sb.xyz;
     vec3 wb = onB ? onWay(u7, u3.x, n, b, u1, u4, rigid, none) : vec3(0.0);
     if (flipB && !off) b.x = mirrored(u3.x, n, b.x, u1, u4);
-    if (!onB) b.xyz += sb.xyz;
+    if (!onB) { rb = aroundOf(u8.y, u3.x, b.xy); b.xyz += sb.xyz; b.y += rb.x; }
+    gBack = mix(ra.x, rb.x, u3.y);
     vec2 pb = onB ? wb.xy - u0.xy : u5.yz + r2(b.xy, u5.x);
     float yb = onB ? wb.z : u5.x + b.z;
     if (rigid) {
       /* a gun, its limber and its team turn as one: the gun rolls straight to its new place, and the horses go round it */
       float gi = floor(n / (u0.w > 5.5 ? 4.0 : 1.0)), gx = (gi - (u1.x - 1.0) * 0.5) * u1.z, xa = flipA ? -gx : gx, xb = flipB ? -gx : gx;
-      vec2 ca = r2(vec2(xa, 0.0), u0.z), cb = u5.yz + r2(vec2(xb, 0.0), u5.x), la = a.xy - vec2(xa, 0.0);
+      vec2 ca = r2(vec2(xa, ra.x), u0.z), cb = u5.yz + r2(vec2(xb, rb.x), u5.x), la = a.xy - vec2(xa, ra.x);
       float ga = u0.z, gb = u5.x;
       if (onA || onB) { vec4 w = wayAt(u7.x - 1.0, u7.y - gi * ${GUN_STEP.toFixed(1)}, none); if (onA) { ca = w.xy - u0.xy; ga = w.z + PI; } else { cb = w.xy - u0.xy; gb = w.z + PI; } }
       float e = u3.y * u3.y * (3.0 - 2.0 * u3.y), way = length(cb - ca) + abs(mod(gb - ga + PI, 2.0 * PI) - PI) * length(la);
@@ -503,14 +516,14 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (u6.x > 1.0) {
     /* on his way out he spreads to his round, on his way back he leaves it */
     bool out_ = u2.x > 6.5 && u2.x < 7.5;
-    float amp = out_ ? 1.0 : abs(u0.w - 3.0) < 0.5 ? 1.0 - u3.y : u3.y;
+    float amp = (out_ ? 1.0 : abs(u0.w - 3.0) < 0.5 ? 1.0 - u3.y : u3.y) * (abs(u0.w - 3.0) < 0.5 ? ra.y : rb.y);
     float P = u6.x, t = uTime + hash11(seed * 4.7) * P, k = floor(t / P), c = t - k * P;
     vec2 s0 = spot(seed, k), s1 = spot(seed, k + 1.0);
     float w = clamp((c - (P - 6.0)) / 5.0, 0.0, 1.0), e = w * w * (3.0 - 2.0 * w);
     vec2 sd = r2(s1 - s0, yaw);
     p += r2(mix(s0, s1, e), out_ ? yaw : abs(u0.w - 3.0) < 0.5 ? ya : u5.x) * amp;
     float L = length(s1 - s0);
-    if (out_) {
+    if (out_ && amp > 0.5) {
       own += e * L + k * 4.6;
       if (w > 0.0 && w < 1.0) { moving = 1.0; float yd = atan(sd.x, -sd.y); yaw = mixA(yaw, yd, min(1.0, min(w, 1.0 - w) * 8.0)); }
     }
@@ -636,6 +649,7 @@ void main() {
   int row = int(aSlot.x + 0.5);
   vec4 u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u6 = U(6, row);
   float gait = u2.x, seed = aSlot.z;
+  if (gBack > 1.5 && gait > 3.5 && gait < 4.5) gait = 6.0;   // L-75: with a house before him he does not fire
   int b = int(bone + 0.5);
   /* men are not of one height: 1.61 to 1.76 m to the crown */
   float tall = 0.95 + 0.09 * hash11(seed * 23.7);
@@ -1244,7 +1258,7 @@ void main() {
   vGait = goes ? max(u2.x, 1.0) : u2.x;
   vPhase = ((u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) + own) / (kind > 0.5 ? max(u2.z, 0.8) : 2.0 * max(u2.z, 0.3)) + hash11(aSlot.z * 5.3) * (U(4, row).w > 0.5 ? 1.0 : 0.03);
   float tau = uTime - u3.w - hash11(aSlot.z * 3.1) * 0.35;
-  vFlash = u2.x > 3.5 && u2.x < 4.5 ? smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.5, tau)) : 0.0;
+  vFlash = u2.x > 3.5 && u2.x < 4.5 && gBack < 1.5 ? smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.5, tau)) : 0.0;
   vTone = 0.88 + 0.24 * hash11(aSlot.z * 31.7);
   vCoat = coatOf(aSlot.z).rgb * 0.7;
   vUv = position.xy; vKind = kind; vRow = u2.w; vW = p;
@@ -1413,6 +1427,7 @@ export class Crowd {
   private readonly data: Float32Array;
   private readonly tex: THREE.DataTexture;
   /** The field can replace both air samplers with borrowed textures. Keep ownership of their initial texel. */
+  private readonly noHouses = (() => { const t = new THREE.DataTexture(new Float32Array(4), 1, 1, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; })();
   private readonly emptyAir: THREE.DataTexture;
   private readonly pal: Uint8Array;
   private readonly palTex: THREE.DataTexture;
@@ -1420,6 +1435,13 @@ export class Crowd {
   private readonly lodOf: Lod[] = [];
   private readonly shown: boolean[] = [];
   private readonly alive: number[] = [];
+  /* L-75: the houses the men stand among; by a unit's row, the rows of its files in `form` and in `formTo` */
+  private around: Around | null = null;
+  private aroundRow = new Float64Array(0);
+  /** how many places a frame may reckon (the nearest units to the eye are always reckoned at once) */
+  aroundPerFrame = 4;
+  /** the fallen as the army gave them: in a town they are laid clear of the houses */
+  private given: Fallen[] = [];
   private readonly dist: number[] = [];
   private readonly order: number[] = [];
   private readonly splitRows: number[] = [];
@@ -1466,7 +1488,7 @@ export class Crowd {
     this.palTex = new THREE.DataTexture(this.pal, PARTS, paletteRows, THREE.RGBAFormat, THREE.UnsignedByteType);
     this.palTex.needsUpdate = true;
     this.uniforms = {
-      uUnits: { value: this.tex }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
+      uUnits: { value: this.tex }, uAround: { value: this.noHouses }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
       uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
@@ -1556,8 +1578,9 @@ export class Crowd {
 take(from: { row: number; man: number; what: Taken } | null): void { (this.uniforms.uBare!.value as THREE.Vector4).set(from?.row ?? 0, from?.man ?? 0, from ? WORN[from.what] : 0, from ? 1 : 0); }
 
   /** The fallen of the whole day, each where and when he fell: drawn near the eye, from his second on. */
-  setFallen(list: Fallen[]): void {
-    this.fallen = list;
+  setFallen(given: Fallen[]): void {
+    this.given = given;
+    const w = this.around, list = this.fallen = w ? given.map((f) => { const at = w.lying(f); return at ? { ...f, ...at } : f; }) : given;
     this.cells.clear();
     list.forEach((f, i) => { const k = cellOf(f.x, f.z); let c = this.cells.get(k); if (!c) this.cells.set(k, (c = [])); c.push(i); });
     this.fallenKey = '';
@@ -1655,7 +1678,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
     const ax = p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x;
     const blend = p.formTo ? p.blend ?? 0 : 0, gate = p.gate && !p.formTo && !wa ? gateOf(p.gate, p.form, alive, g, ax, a.z, seed, s.kind === 'horse') : null;
-    const lx = ax + oa.x + (gate ? gate.x * gate.gone : 0), lz = a.z + oa.z + (gate ? gate.z * gate.gone : 0);
+    const rowA = this.around ? this.aroundRow[r * 2]! : 0, rowB = this.around ? this.aroundRow[r * 2 + 1]! : 0, ra = rowA > 0 && !wa ? this.around!.back(rowA, stepOf(p.form), ax, a.z) : 0;
+    const lx = ax + oa.x + (gate ? gate.x * gate.gone : 0), lz = a.z + oa.z + ra + (gate ? gate.z * gate.gone : 0);
     let x = wa ? wa.x : p.x + ca * lx - sa * lz, z = wa ? wa.z : p.z + sa * lx + ca * lz;
     if (blend > 0) {
       const b = at(p.formTo!);
@@ -1664,7 +1688,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (rigid(s)) {
         const gx = (Math.floor(n / (p.form === 'team' ? 4 : 1)) - (s.files - 1) * 0.5) * s.fileSpacing, xa = p.flip ? -gx : gx, xb = p.flipTo ? -gx : gx;
         const gw = way && (p.on || p.onTo) ? gunOnWay(way, p.s!, s, p.form, n) : null, ga = gw && p.on ? gw.yaw : p.yaw, gb = gw && !p.on ? gw.yaw : yb;
-        const Ax = gw && p.on ? gw.x : p.x + ca * xa, Az = gw && p.on ? gw.z : p.z + sa * xa, Bx = gw && !p.on ? gw.x : p.x + (p.toX ?? 0) + cb * xb, Bz = gw && !p.on ? gw.z : p.z + (p.toZ ?? 0) + sb * xb;
+        const rb = rowB > 0 && !(way && p.onTo) ? this.around!.back(rowB, stepOf(p.formTo!), p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x, b.z) : 0;
+        const Ax = gw && p.on ? gw.x : p.x + ca * xa - sa * ra, Az = gw && p.on ? gw.z : p.z + sa * xa + ca * ra, Bx = gw && !p.on ? gw.x : p.x + (p.toX ?? 0) + cb * xb - sb * rb, Bz = gw && !p.on ? gw.z : p.z + (p.toZ ?? 0) + sb * xb + cb * rb;
         const e = blend * blend * (3 - 2 * blend), d = gb - ga, yg = ga + (d - 2 * Math.PI * Math.floor((d + Math.PI) / (2 * Math.PI))) * e, c = Math.cos(yg), sn = Math.sin(yg), lx = ax - xa;
         out[0] = Ax * (1 - e) + Bx * e + c * lx - sn * a.z;
         out[1] = Az * (1 - e) + Bz * e + sn * lx + c * a.z;
@@ -1676,7 +1701,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
         return true;
       }
       const bX = p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x, ob = off(p.formTo!, b), wb = way && p.onTo ? onWay(way, p.s!, s, p.formTo!, n, { x: b.x + ob.x, z: b.z + ob.z }) : null;
-      const bx = wb ? wb.x : p.x + (p.toX ?? 0) + cb * (bX + ob.x) - sb * (b.z + ob.z), bz = wb ? wb.z : p.z + (p.toZ ?? 0) + sb * (bX + ob.x) + cb * (b.z + ob.z);
+      const rb = rowB > 0 && !wb ? this.around!.back(rowB, stepOf(p.formTo!), bX, b.z) : 0;
+      const bx = wb ? wb.x : p.x + (p.toX ?? 0) + cb * (bX + ob.x) - sb * (b.z + ob.z + rb), bz = wb ? wb.z : p.z + (p.toZ ?? 0) + sb * (bX + ob.x) + cb * (b.z + ob.z + rb);
       const L = Math.hypot(bx - x, bz - z), T = Math.max(p.span ?? 6, 1), tau = blend * T;
       const delay = hash11(seed * 19.3) * Math.min(20, 0.25 * T), v = Math.max(0.85, L / Math.max(1, T - delay - 4));
       const pr = L < 0.05 ? blend : Math.min(1, Math.max(0, ((tau - delay) * v) / L));
@@ -1691,6 +1717,26 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     return true;
   }
 
+  /** L-75: a town stands on the field: nobody at rest stands inside what is built (a predicate: a point, m, is built over). */
+  among(built: (x: number, z: number) => boolean): void {
+    this.around?.dispose();
+    this.around = new Around(built); this.uniforms.uAround!.value = this.around.texture;
+    this.setFallen(this.given);
+  }
+  /** L-75: how much farther back a man at rest has his place because a house stands across his file, m: `x`, `z` — his place in the formation's own
+   *  measure; `to` — of the formation his unit is taking up. The same rule as place() and manAt(), for the card, the thing in hand and the ball. */
+  behind(row: number, to: boolean, form: Formation, x: number, z: number): number {
+    const at = this.around ? this.aroundRow[row * 2 + (to ? 1 : 0)] ?? 0 : 0;
+    return at > 0 ? this.around!.back(at, stepOf(form), x, z) : 0;
+  }
+  private roundHouses(s: UnitSpec, rest: Rest | undefined, form: Formation, alive: number, box: [number, number, number, number], near: number): number {
+    const w = this.around!, kind = s.kind === 'horse' ? 'horse' : s.kind === 'gun' ? 'gun' : 'foot';
+    if (!rest || !alive || (kind === 'gun' && form !== 'team')) return 0;
+    const row = w.rowOf(rest, form, kind, box, w.made < (near < AROUND_NEAR ? 3 : 1) * this.aroundPerFrame, form === 'team' ? { files: s.files, spacing: s.fileSpacing } : null);
+    if (row > 0) box[3] += w.most(row);
+    return Math.max(0, row);
+  }
+
   /** The frame: writes every unit's row, sorts units by distance into the kinds of detail, refills what changed. */
   update(camera: THREE.Camera, time: number): void {
     this.uniforms.uTime!.value = time;
@@ -1700,6 +1746,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
        stands in and the fallen about the eye stay the eye's own */
     const d = this.data, eye = this.lodFrom ?? camera.position;
     (this.uniforms.uLod!.value as THREE.Vector3).copy(eye);
+    if (this.around) { this.around.frame(); this.around.made = 0; if (this.aroundRow.length < this.units.length * 2) this.aroundRow = new Float64Array(this.units.length * 2); }
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, p = this.poses[r]!, o = r * COLS * 4;
       const alive = Math.max(0, Math.min(s.men, Math.round(p.alive * s.men)));
@@ -1718,9 +1765,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
          formation its men are between the two: the nearest of the grounds on the way */
       const a = extentOf(p.form, alive, this.lines[r]!), up = eye.y - this.groundAt(p.x, p.z);
+      if (this.around) this.aroundRow[r * 2] = d[o + 32] = this.roundHouses(s, p.on ? undefined : p.rest, p.form, alive, a, Math.hypot(eye.x - p.x, eye.z - p.z));
       let near = outside(eye.x - p.x, eye.z - p.z, p.yaw, a);
       if (p.formTo) {
-        const b = extentOf(p.formTo, alive, this.lines[r]!), turn = (p.yawTo ?? p.yaw) - p.yaw, dy = turn - 2 * Math.PI * Math.floor((turn + Math.PI) / (2 * Math.PI));
+        const b = extentOf(p.formTo, alive, this.lines[r]!);
+        if (this.around) this.aroundRow[r * 2 + 1] = d[o + 33] = this.roundHouses(s, p.onTo ? undefined : p.restTo, p.formTo, alive, b, Math.hypot(eye.x - p.x, eye.z - p.z));
+        const turn = (p.yawTo ?? p.yaw) - p.yaw, dy = turn - 2 * Math.PI * Math.floor((turn + Math.PI) / (2 * Math.PI));
         for (let i = 1; i <= 4; i++) { const e = i / 4; near = Math.min(near, outside(eye.x - p.x - (p.toX ?? 0) * e, eye.z - p.z - (p.toZ ?? 0) * e, p.yaw + dy * e, a.map((v, k) => v + (b[k]! - v) * e))); }
       }
       if (goes) {
@@ -1988,6 +2038,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   dispose(): void {
     for (const bk of this.buckets.values()) { bk.geometry.dispose(); bk.blob?.geometry.dispose(); }
     for (const fb of this.fallenBuckets.values()) fb.geometry.dispose();
+    this.around?.dispose(); this.noHouses.dispose();
     for (const m of Object.values(this.materials)) m.dispose();
     this.fallenMaterial.dispose();
     this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();

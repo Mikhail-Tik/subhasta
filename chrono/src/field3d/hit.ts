@@ -1,7 +1,7 @@
 /* field3d/hit.ts — the viewer's ball meets a man (board F-40; the author's word of 24 Dec 2026: «…стрельнуть из ружья и попасть в
    человека, и он будет ранен или убит, кровь, раны»; of 25 Dec: only on fields of battle, and bloodless in the lesson).
 
-   Who stands where is the army's own rule (field3d/army.ts `inspect`: the unit's pose, the formation's slots, the men still in
+   Who stands where is the army's own rule (field3d/army.ts `menOf`: the unit's pose, the formation's slots, the men still in
    the ranks) — read here for every man near the muzzle; the ball's way is the musket's reckoning (field3d/musket.ts), stepped,
    and the first man a step passes through is the man it meets. He falls where he stood — in place of one of the falls his
    battalion was still to have that day (`Army.strike`), so the day's losses do not grow; moving the clock undoes the viewer's
@@ -11,9 +11,7 @@
    it strikes (HIT_BASIS); the stain on the ground. */
 import * as THREE from 'three';
 import type { Army, ArmyUnit } from './army';
-import { type Crowd, seedOf } from './crowd';
-import { onWay } from './crossing';
-import { aside, mirror, slotOf } from './drill';
+import type { Crowd } from './crowd';
 import type { V3 } from './musket';
 
 /** A man of the ranks as the ball sees him: an upright body `r` wide and `h` high on the land at (x, z). */
@@ -33,17 +31,12 @@ export function menNear(army: Army, crowd: Crowd, heightAt: (x: number, z: numbe
     if (part.kind === 'gun' || part.kind === 'team') continue;
     const pose = crowd.pose(part.row), spec = part.spec;
     if (!pose || !(pose.alive > 0) || Math.hypot(pose.x - near.x, pose.z - near.z) > reach + part.front) continue;
-    const alive = Math.max(1, Math.round(pose.alive * part.men)), late = (pose.blend ?? 0) > 0.5 && !!pose.formTo;
-    const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
-    const ox = late ? pose.toX ?? 0 : 0, oz = late ? pose.toZ ?? 0 : 0, c = Math.cos(yaw), sn = Math.sin(yaw);
+    const st = army.menOf(part)!;
     const horse = spec.kind === 'horse', r = horse ? 0.75 : 0.35, h = horse ? 2.6 : 1.85;
-    const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 }, road = army.onRoad(pose) ? army.ways.lines[pose.way!]! : null;
-    for (let m = 0; m < alive; m++) {
-      const sl = slotOf(form, m, seedOf(part.row, m), alive, lines);
-      const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seedOf(part.row, m), spec.kind === 'horse'), ax = sx + w.x, az = sl.z + w.z;
-      const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * ax - sn * az, z = on ? on.z : pose.z + oz + sn * ax + c * az;
+    for (let m = 0; m < st.alive; m++) {
+      const { x, z, y, yaw, rank } = st.at(m);
       if (Math.hypot(x - near.x, z - near.z) > reach) continue;
-      out.push({ row: part.row, man: m, x, y: Math.max(heightAt(x, z), on?.y ?? -Infinity), z, r, h, yaw: on ? on.yaw : yaw, rank: sl.rank, unit, kind: horse ? 'horse' : part.kind });
+      out.push({ row: part.row, man: m, x, y: Math.max(heightAt(x, z), y), z, r, h, yaw, rank, unit, kind: horse ? 'horse' : part.kind });
     }
   }
   return out;

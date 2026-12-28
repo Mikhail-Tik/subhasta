@@ -19,7 +19,7 @@ import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing,
 import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
-import { aside, BATTALION_INTERVAL, behind, depthOf, evenly, extentOf, GATE, mirror, slotOf, waveOf, type WaveStep } from './drill';
+import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, evenly, extentOf, GATE, mirror, slotOf, waveOf, type WaveStep } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { ALL_LOADED, VOLLEY_AT } from './shared/hold';
@@ -1026,15 +1026,16 @@ export class Army {
     const s = Math.min(w.L, Math.max(0, (sec - o.off) * o.v)), q = l.at(s), form = this.marching(part, 'route', false), go = { way: o.way, s, odometer: base.odometer + s };
     /* seen from far off the column is one box: along the road from its head to its tail */
     const tail = l.at(s - 60), yaw = Math.atan2(q.x - tail.x, -(q.z - tail.z)) + (part.kind === 'gun' || part.kind === 'team' ? Math.PI : 0);
-    if (sec < o.form) return { ...base, x: w.x, z: w.z, yaw: w.from.yaw, flip: w.from.flip, form: w.from.form, gait: still };
-    if (sec < o.off - 1e-6 && sec < o.form + w.depart) return { ...base, ...go, onTo: true, x: w.x, z: w.z, yaw: w.from.yaw, flip: w.from.flip, form: w.from.form, formTo: form, yawTo: yaw, toX: q.x - w.x, toZ: q.z - w.z, blend: (sec - o.form) / w.depart, span: w.depart, gait: 'halt' };
+    const A = { x: w.x, z: w.z, yaw: w.from.yaw };
+    if (sec < o.form) return { ...base, x: w.x, z: w.z, yaw: w.from.yaw, flip: w.from.flip, form: w.from.form, gait: still, rest: A };
+    if (sec < o.off - 1e-6 && sec < o.form + w.depart) return { ...base, ...go, onTo: true, x: w.x, z: w.z, yaw: w.from.yaw, flip: w.from.flip, form: w.from.form, formTo: form, yawTo: yaw, toX: q.x - w.x, toZ: q.z - w.z, blend: (sec - o.form) / w.depart, span: w.depart, gait: 'halt', rest: A };
     if (sec < o.came) {
       const goes = sec > o.off;
       return { ...base, ...go, on: true, x: q.x, z: q.z, yaw, form, ...this.gaitOf(part, { ...at, stage: 'route', pace: 'march' }, goes ? o.v : 0, goes), free: part.kind === 'gun' || onFoot };
     }
-    const B = { x: w.x + w.dx, z: w.z + w.dz }, since = sec - o.came;
-    if (since < w.arrive) return { ...base, ...go, on: true, x: q.x, z: q.z, yaw, form, formTo: w.to.form, yawTo: w.to.yaw, flipTo: w.to.flip, toX: B.x - q.x, toZ: B.z - q.z, blend: since / w.arrive, span: w.arrive, gait: 'halt' };
-    return { ...base, odometer: go.odometer, x: B.x, z: B.z, yaw: w.to.yaw, flip: w.to.flip, form: w.to.form, gait: still };
+    const B = { x: w.x + w.dx, z: w.z + w.dz, yaw: w.to.yaw }, since = sec - o.came;
+    if (since < w.arrive) return { ...base, ...go, on: true, x: q.x, z: q.z, yaw, form, formTo: w.to.form, yawTo: w.to.yaw, flipTo: w.to.flip, toX: B.x - q.x, toZ: B.z - q.z, blend: since / w.arrive, span: w.arrive, gait: 'halt', restTo: B };
+    return { ...base, rest: B, odometer: go.odometer, x: B.x, z: B.z, yaw: w.to.yaw, flip: w.to.flip, form: w.to.form, gait: still };
   }
 
   /* where a unit's parts stand at a record: its layout on the record's front; a work it holds has its batteries in it and its
@@ -1136,7 +1137,7 @@ export class Army {
         const line = w.bend?.way === undefined ? null : this.ways.lines[w.bend.way]!, q = line?.at(r!.gone);
         if (q) { const back = line!.at(r!.gone - 40), yaw = Math.atan2(q.x - back.x, back.z - q.z); go = { yaw, flip: w.go.flip }; Object.assign(pose, { x: q.x, z: q.z, yaw, way: w.bend!.way, s: r!.gone, on: since >= w.depart, onTo: true }); }
         /* forming up, before the first step or on it; the attack column formed at a halt or, with no time for one, on the move */
-        if (since < w.depart) change(w.from, form, since, w.depart);
+        if (since < w.depart) { change(w.from, form, since, w.depart); pose.rest = { x: w.x, z: w.z, yaw: w.from.yaw }; }
         else if (stage === 'regroup') { if (onFoot) change({ form, ...go }, this.marching(part, leg.stages[n + 1]!, leg.attack), sAt, at.stageLength); }
         else if (onFoot && before && MOVING.has(before)) {
           const was = this.marching(part, before, leg.attack), span = Math.min(60, at.stageLength * 0.6);
@@ -1148,14 +1149,14 @@ export class Army {
         const since = w && !w.over ? sec - (w.still ? p.recs[k0 + 1]!.m * 60 : p.legs[k0]!.go1) : Infinity;
         base.odometer = (w ? w.walked + (w.still ? 0 : w.bend?.len ?? w.L) : 0) + part.seed * 0.37;
         lay = p.facing[k0 + 1]!;
-        const x = w ? w.x + w.dx : s0.x, z = w ? w.z + w.dz : s0.z;
+        const x = w ? w.x + w.dx : s0.x, z = w ? w.z + w.dz : s0.z, rest = { x, z, yaw: to.yaw };
         if (w && since < w.arrive) {
           const cut = p.legs[k0]!, last = cut.stages.filter((q) => MOVING.has(q)).at(-1) ?? 'route';
-          pose = { ...base, x: w.still ? w.x : x, z: w.still ? w.z : z, yaw: w.go.yaw, flip: w.go.flip, form: w.still ? w.from.form : this.marching(part, last, cut.attack), formTo: to.form, yawTo: to.yaw, flipTo: to.flip, blend: since / w.arrive, span: w.arrive, gait: 'halt', free: part.kind === 'gun', ...(w.still ? { toX: w.dx, toZ: w.dz } : {}), ...(w.bend?.way === undefined ? {} : { on: true, way: w.bend.way, s: w.bend.len }) };
+          pose = { ...base, x: w.still ? w.x : x, z: w.still ? w.z : z, yaw: w.go.yaw, flip: w.go.flip, form: w.still ? w.from.form : this.marching(part, last, cut.attack), formTo: to.form, yawTo: to.yaw, flipTo: to.flip, blend: since / w.arrive, span: w.arrive, gait: 'halt', free: part.kind === 'gun', restTo: rest, ...(w.still ? { rest: { x: w.x, z: w.z, yaw: w.from.yaw }, toX: w.dx, toZ: w.dz } : {}), ...(w.bend?.way === undefined ? {} : { on: true, way: w.bend.way, s: w.bend.len }) };
         } else {
           const near = part.kind === 'gun' || part.kind === 'crew' ? enemy < GUN_RANGE : enemy < VOLLEY_RANGE;
           engaged = hot && part.first && near && (part.kind === 'foot' || part.kind === 'gun' || part.kind === 'crew') && (!w || w.arrive > 0 || w.still || p.legs[k0]!.stages.includes('deploy'));
-          pose = { ...base, x, z, yaw: to.yaw, flip: to.flip, form: to.form, gait: engaged ? (part.kind === 'crew' ? 'crew' : 'fire') : onFoot ? 'order' : 'halt' };
+          pose = { ...base, x, z, rest, yaw: to.yaw, flip: to.flip, form: to.form, gait: engaged ? (part.kind === 'crew' ? 'crew' : 'fire') : onFoot ? 'order' : 'halt' };
         }
       }
       if (onFoot && part.kind !== 'crew' || part.kind === 'horse') this.living(a, part, pose, p, i, sec, this.enemyNear(a, sec), at);
@@ -1250,16 +1251,18 @@ export class Army {
     const changing = !!bat.formTo, H = bat.on ? trail! : home(batForm, bat.yaw, bat.x, bat.z);
     const to = bat.onTo ? trail! : changing ? home(batTo!, bat.yawTo ?? bat.yaw, bat.x + (bat.toX ?? 0), bat.z + (bat.toZ ?? 0)) : H;
     const on = { ...road, ...((changing ? bat.onTo : bat.on) ? { onTo: true } : {}) };
+    /* L-75: where it stands at rest beside its battalion, and beside it when the battalion has formed */
+    const restH = bat.rest && { ...home(batForm, bat.rest.yaw, bat.rest.x, bat.rest.z), yaw: bat.rest.yaw }, restT = bat.restTo && batTo && { ...home(batTo, bat.restTo.yaw, bat.restTo.x, bat.restTo.z), yaw: bat.restTo.yaw };
     /* called in while its battalion was forming up, it falls in where the battalion will stand */
-    if (late) return { odometer: bat.odometer, alive: bat.alive, stride: bat.stride, x: to.x, z: to.z, yaw: bat.yawTo ?? bat.yaw, form: bat.formTo!, gait: bat.gait, ...road, ...(bat.onTo ? { on: true } : {}) };
-    if (out.k <= 0) return { ...bat, ...road, x: H.x, z: H.z, ...(changing ? { toX: to.x - H.x, toZ: to.z - H.z } : {}) };
+    if (late) return { odometer: bat.odometer, alive: bat.alive, stride: bat.stride, x: to.x, z: to.z, yaw: bat.yawTo ?? bat.yaw, form: bat.formTo!, gait: bat.gait, rest: restT, ...road, ...(bat.onTo ? { on: true } : {}) };
+    if (out.k <= 0) return { ...bat, ...road, rest: restH, restTo: restT, x: H.x, z: H.z, ...(changing ? { toX: to.x - H.x, toZ: to.z - H.z } : {}) };
     const ax = bat.x + Math.sin(lay) * ahead, az = bat.z - Math.cos(lay) * ahead, cycle = 35 + 15 * part.seed;
-    const still = { odometer: bat.odometer, alive: bat.alive, cycle };
-    if (out.k >= 1) return { ...still, x: ax, z: az, yaw: lay, form: 'open', gait: 'skirmish' };
+    const still = { odometer: bat.odometer, alive: bat.alive, cycle }, out_ = { x: ax, z: az, yaw: lay };
+    if (out.k >= 1) return { ...still, x: ax, z: az, yaw: lay, form: 'open', gait: 'skirmish', rest: out_ };
     const form = bat.formTo ?? bat.form, yaw = bat.yawTo ?? bat.yaw;
     return out.back
-      ? { ...still, x: ax, z: az, yaw: lay, form: 'open', formTo: form, blend: 1 - out.k, yawTo: yaw, toX: to.x - ax, toZ: to.z - az, span: OUT, gait: 'halt', ...on }
-      : { ...still, x: to.x, z: to.z, yaw, form, formTo: 'open', blend: out.k, yawTo: lay, toX: ax - to.x, toZ: az - to.z, span: OUT, gait: 'halt' };
+      ? { ...still, x: ax, z: az, yaw: lay, form: 'open', formTo: form, blend: 1 - out.k, yawTo: yaw, toX: to.x - ax, toZ: to.z - az, span: OUT, gait: 'halt', rest: out_, restTo: changing ? restT : restH, ...on }
+      : { ...still, x: to.x, z: to.z, yaw, form, formTo: 'open', blend: out.k, yawTo: lay, toX: ax - to.x, toZ: az - to.z, span: OUT, gait: 'halt', rest: changing ? restT : restH, restTo: out_ };
   }
 
   /* L-90: how much of the day's fire a part has behind it, 0…1: its unit's minutes in the fire; those who stood behind the first line, a quarter of them */
@@ -1524,6 +1527,24 @@ export class Army {
   keeper(unitId: string, kind: 'foot' | 'horse' | 'gun', near?: { x: number; z: number }): { x: number; y: number; z: number; yaw: number; mounted: boolean } | null {
     return this.wearer(unitId, kind, near);
   }
+  /** Where the men of a part stand at this second: one rule for the card, the thing taken from a man and the ball (hit.ts) — the unit's pose, the
+   *  formation's slots, the way given to friends (drill.ts aside), the road under a column (crossing.ts), the houses of a town (shared/around.ts). */
+  menOf(part: Pick<Part, 'row' | 'men' | 'spec'>): { form: Formation; alive: number; lines: Lines; pose: UnitPose; at: (m: number) => { x: number; z: number; y: number; yaw: number; rank: number } } | null {
+    const pose = this.crowd.pose(part.row), spec = part.spec;
+    if (!pose || !(pose.alive > 0)) return null;
+    const alive = Math.max(1, Math.round(pose.alive * part.men)), late = (pose.blend ?? 0) > 0.5 && !!pose.formTo;
+    const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
+    const ox = pose.x + (late ? pose.toX ?? 0 : 0), oz = pose.z + (late ? pose.toZ ?? 0 : 0), c = Math.cos(yaw), sn = Math.sin(yaw);
+    const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 }, road = this.onRoad(pose) ? this.ways.lines[pose.way!]! : null, gun = form === 'line' && spec.kind === 'gun';
+    const at = (m: number): { x: number; z: number; y: number; yaw: number; rank: number } => {
+      const seed = seedOf(part.row, m), sl = gun ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0, rank: 0 } : slotOf(form, m, seed, alive, lines);
+      if (road) { const on = onWay(road, pose.s!, spec, form, m, sl); return { x: on.x, z: on.z, y: on.y, yaw: on.yaw, rank: sl.rank }; }
+      const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seed, spec.kind === 'horse');
+      const ax = sx + w.x, az = sl.z + w.z + this.crowd.behind(part.row, late, form, sx, sl.z);
+      return { x: ox + c * ax - sn * az, z: oz + sn * ax + c * az, y: -Infinity, yaw, rank: sl.rank };
+    };
+    return { form, alive, lines, pose, at };
+  }
   /** The same man, and the crowd's own name for him — his unit's row and his number in it: the one drawn without the thing while the viewer has it
    *  in hand (crowd.ts `take`). */
   wearer(unitId: string, kind: 'foot' | 'horse' | 'gun', near?: { x: number; z: number }): { x: number; y: number; z: number; yaw: number; mounted: boolean; row: number; man: number } | null {
@@ -1534,24 +1555,19 @@ export class Army {
     let best: { d: number; x: number; z: number; yaw: number; row: number; man: number; y: number } | null = null;
     for (const part of a.parts) {
       if (part.kind !== want) continue;
-      const pose = this.crowd.pose(part.row), spec = part.spec;
-      if (!pose || !(pose.alive > 0)) continue;
-      const alive = Math.max(1, Math.round(pose.alive * part.men)), late = (pose.blend ?? 0) > 0.5 && !!pose.formTo;
-      const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
-      const ox = late ? pose.toX ?? 0 : 0, oz = late ? pose.toZ ?? 0 : 0, c = Math.cos(yaw), sn = Math.sin(yaw);
-      const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 }, road = this.onRoad(pose) ? this.ways.lines[pose.way!]! : null;
+      const st = this.menOf(part);
+      if (!st) continue;
+      const { form, alive, lines, pose } = st, late = (pose.blend ?? 0) > 0.5 && !!pose.formTo, yaw = late ? pose.yawTo ?? pose.yaw : pose.yaw;
       /* every gun of a battery is looked at; of a battalion or a squadron — the men of its front rank who stand by the place, not
          its flank man: the flank company's skirmishers stand loose about him, and one must be able to walk up to the man (F-36) */
-      const lx = near ? c * (near.x - pose.x - ox) + sn * (near.z - pose.z - oz) : 0;
+      const lx = near ? Math.cos(yaw) * (near.x - pose.x - (late ? pose.toX ?? 0 : 0)) + Math.sin(yaw) * (near.z - pose.z - (late ? pose.toZ ?? 0 : 0)) : 0;
       const men = want === 'gun' ? Array.from({ length: alive }, (_, k) => k) : near ? frontMen(form, alive, lines, lx) : [0];
       for (const k of men) {
         /* L-90: one who has lost his headgear has none to lend: the man after him */
         let m = k; if (want !== 'gun') while (m + 1 < alive && marksOf(seedOf(part.row, m), pose.fought ?? 0).hatless) m++;
-        const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
-        const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seedOf(part.row, m), spec.kind === 'horse'), ax = sx + w.x, az = sl.z + w.z;
-        const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * ax - sn * az, z = on ? on.z : pose.z + oz + sn * ax + c * az;
+        const { x, z, y, yaw: to } = st.at(m);
         const d: number = near ? Math.hypot(x - near.x, z - near.z) : best ? Infinity : 0;
-        if (!best || d < best.d) best = { d, x, z, yaw: on ? on.yaw : yaw, row: part.row, man: m, y: on?.y ?? -Infinity };
+        if (!best || d < best.d) best = { d, x, z, yaw: to, row: part.row, man: m, y };
       }
       if (!near && best) break;
     }
@@ -1568,18 +1584,13 @@ export class Army {
     for (const a of this.units) for (const part of a.parts) {
       const pose = this.crowd.pose(part.row), spec = part.spec;
       if (!(pose.alive > 0) || Math.hypot(pose.x - origin.x, pose.z - origin.z) > 250 + part.front) continue;
-      const alive = Math.max(1, Math.round(pose.alive * part.men)), late = (pose.blend ?? 0) > 0.5 && !!pose.formTo;
-      const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
-      const ox = late ? pose.toX ?? 0 : 0, oz = late ? pose.toZ ?? 0 : 0, c = Math.cos(yaw), sn = Math.sin(yaw);
+      const st = this.menOf(part)!;
       const r = spec.kind === 'horse' ? 0.75 : spec.kind === 'gun' ? 1.2 : 0.35, h = spec.kind === 'horse' ? 2.6 : spec.kind === 'gun' ? 1.6 : 1.85;
-      const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 }, road = this.onRoad(pose) ? this.ways.lines[pose.way!]! : null;
-      for (let m = 0; m < alive; m++) {
-        const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
-        const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seedOf(part.row, m), spec.kind === 'horse'), ax = sx + w.x, az = sl.z + w.z;
-        const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * ax - sn * az, z = on ? on.z : pose.z + oz + sn * ax + c * az;
+      for (let m = 0; m < st.alive; m++) {
+        const { x, z, y: deck } = st.at(m);
         const t = ((x - origin.x) * dir.x + (z - origin.z) * dir.z) / d2;
         if (t <= 0 || (best && t >= best.t)) continue;
-        const px = origin.x + dir.x * t, pz = origin.z + dir.z * t, py = origin.y + dir.y * t, y = Math.max(this.g.heightAt(x, z), on?.y ?? -Infinity);
+        const px = origin.x + dir.x * t, pz = origin.z + dir.z * t, py = origin.y + dir.y * t, y = Math.max(this.g.heightAt(x, z), deck);
         if (Math.hypot(px - x, pz - z) < r && py > y - 0.1 && py < y + h) best = { t, a, part, man: m };
       }
     }
