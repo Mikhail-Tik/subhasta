@@ -8,13 +8,15 @@ const {sin,cos,abs} = Math;
 
 /** A raised sheer, the thickness of the hollowed timber at the gunwale, plank,
  *  thwarts, tholes and an oar. The shape of the dugout is conjectural. */
-function dugout(b: Batch, length: number, width: number) {
+function dugout(b: Batch, length: number, width: number, near: boolean) {
+  // Allocate the finest cross sections to the three boats in the foreground.
+  const steps = near ? 16 : 8;
   const hull = (u:number,v:number):Point => {
     const z=2*u-1, a=v*Math.PI, beam=width*(1-abs(z)**2.3)**.65+.014;
     return [beam*cos(a),.41+.28*z*z-.67*sin(a),z*length*(1-.21*sin(a)*z*z)];
   };
-  b.add(surface(42,28,hull,(u,v)=> (.57+.38*abs(cos(v*Math.PI)))*(.82+.23*noise2(16*u,62*v)+.12*sin(153*v+2*sin(8*u))),{open:true}),0x69452e);
-  b.add(surface(28,13,(u,v)=>{
+  b.add(surface(near?42:24,near?28:14,hull,(u,v)=> (.57+.38*abs(cos(v*Math.PI)))*(.82+.23*noise2(16*u,62*v)+.12*sin(153*v+2*sin(8*u))),{open:true}),0x69452e);
+  b.add(surface(near?28:20,near?13:10,(u,v)=>{
     const [x,y,z]=hull(u,v);
     return [x*.88,y+.115*sin(v*Math.PI),z*.99];
   },()=>1,{open:true}),0x432919);
@@ -27,8 +29,8 @@ function dugout(b: Batch, length: number, width: number) {
     }
     for(let j=0;j<3;j++){
       const v=side===0?.083+j*.063:1-(.083+j*.063);
-      for(let i=0;i<16;i++){
-        const a=hull(i/16,v), c=hull((i+1)/16,v);
+      for(let i=0;i<steps;i++){
+        const a=hull(i/steps,v), c=hull((i+1)/steps,v);
         b.rod(a,c,.008,.008,0x412d20,4);
       }
     }
@@ -55,9 +57,10 @@ function dugout(b: Batch, length: number, width: number) {
 export function bank(data:RoomScene, group:THREE.Group) {
   const b = new Batch(), r = rng(6496);
   const boats = data.clutter!.find(c=>c.kind==='boat')!;
+  const [eyeX,,eyeZ] = data.spaces[0]!.eye;
   for (const [x,z,a=0,y=0] of boats.at) {
     b.place(x,y+(x<0?.21:0),z,a*Math.PI/180);
-    dugout(b,2.23+r()*.57,.51+r()*.16);
+    dugout(b,2.23+r()*.57,.51+r()*.16,Math.hypot(x-eyeX,z-eyeZ)<16);
   }
   b.place(0,0,0);
   // A low shelf visible under the first metres of clear water. Dark silt, lighter dry sand.
