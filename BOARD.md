@@ -33,6 +33,13 @@
 `chrono/src/**`, `chrono/src/globe/labels.ts`, `chrono/src/globe/personcard.*`, `chrono/src/globe/pins.ts`,
 `chrono/index.html`, `chrono/src/brand.ts`.
 
+### A-36 P1 Подписи глобуса в четверти фильма перекрывают 15,6 % экрана
+- status: open
+- owner: — · завёл Codex, 2026-12-28 UTC
+- files: `chrono/src/ui/styles/film.css`, `chrono/src/ui/styles/knowledge.css`
+- evidence: `chrono/tools/measure.mjs:210`, `--part 1/100`, Chromium 1920×1080. На чистом main `8ca33f4d` и с PR №45 по 15,6 % при t = 0,25. Наибольшая доля по 41 положению шкалы.
+- accept: ≤ 15 % без потери текста и переходов, все пять кадров глобуса совпадают.
+
 ### A-34 P1 Подписи на листе плана сражения лежат друг на друге и на значках (просьба из B-60)
 - status: done · `4736c549` · docs `0aee86b1` · Claude, полоса A · 2026-12-24 UTC · размер и место листа в кадре (Бородино, Смоленск мелкие и не в середине) — за ядром B-60, не трогал
 - done: одно правило в `globe/field.ts` для всех листов: подписи мест ставятся после флажков ставок и прямоугольников частей, обходят их, значки других мест (мост, церковь, дома деревни, укрепление) и друг друга, пробуют справа, слева, снизу и сверху и не выходят за край листа; подписи частей обходят значки мест и тоже не выходят за лист; длинное имя части без места пробует голову имени («Резервная кавалерия Мурата»). Подпись без места не пишется — нажатие по месту её показывает. Проверка по снимкам и подсчёту пересечений: Малоярославец 13:00 и 16:00, Бородино 10:00, Смоленск 12:00 — ни одного наложения. Тест `sheet-names`. Снимки `chronoglobe-look/sheet-names-a34-*`. Плавность: рисование листа ~2 мс до и после.
@@ -293,8 +300,8 @@
 
 
 ### B-71 P1 Москва, Красная площадь. Очаги над лавками отрываются от крыш
-- status: claimed
-- note: на проверке в PR №45. `7c01b11a`, проверены 07:00 и 22:10, снимки 15 в журнале.
+- status: done · PR №45, `52413f3b`, сборка `8b2f3396`
+- note: Лавки `7c01b11a`. Проверены 07:00 и 22:10, снимки 15 в журнале. На сборке после слияния повторно открыта Красная площадь 16 сентября в 07:00.
 - owner: Codex · 2026-12-27 UTC
 - branch: `codex/polish-1812` · PR №45
 - files: `chrono/src/field3d/blaze.ts`, `chrono/src/field3d/city.ts`, `chrono/src/field3d/common.ts`, `chrono/tests/polish-blaze.test.ts`
@@ -4725,6 +4732,34 @@
 `chrono/src/core/pictures.ts`. Подробности находок — `audit/2026-12-22/code.md`.
 Не трогать парольный доступ (`.github/workflows/`, `tools/lock_site.js`) и видимость репозитория без слова автора.
 
+### D-67 P1 Таврический дворец, Первая Дума 1906 года. Превышен лимит вызовов отрисовки
+- status: open
+- owner: — · завёл Codex, 2026-12-28 UTC
+- files: `chrono/src/field3d/room/index.ts`, `chrono/src/data/eras/timemachine/tauride-duma-1906.ts`
+- evidence: `chrono/src/field3d/room/index.ts:975`, `node tools/measure.mjs --part` 11/100 и 50/100 в Chromium. Максимум на чистом main `8ca33f4d` — 123 и 119, с PR №45 — 121 и 119. Сцена `tauride-duma-1906` проверяется дважды в каталоге.
+- accept: в обоих прогонах ≤ 115 вызовов, все помещения, люди, предметы и действия сохранены. Перед правкой определить источник лишних вызовов.
+
+### D-68 P1 Таврический дворец, февраль 1917 года. Превышен лимит вызовов отрисовки
+- status: open
+- owner: — · завёл Codex, 2026-12-28 UTC
+- files: `chrono/src/field3d/room/index.ts`, `chrono/src/data/eras/timemachine/tauride-february-1917.ts`
+- evidence: `chrono/src/field3d/room/index.ts:975`, `node tools/measure.mjs --part` 26/100 и 60/100 в Chromium. Максимум на чистом main `8ca33f4d` — 188 и 189, с PR №45 — 188 и 188. Сцена `tauride-february-1917` проверяется дважды в каталоге.
+- accept: в обоих прогонах ≤ 115 вызовов, все помещения, люди, предметы и действия сохранены. Перед правкой определить источник лишних вызовов.
+
+### D-69 P1 Учредительное собрание 1918 года. Превышен лимит вызовов отрисовки
+- status: open
+- owner: — · завёл Codex, 2026-12-28 UTC
+- files: `chrono/src/field3d/room/index.ts`, `chrono/src/data/eras/timemachine/constituent-1918.ts`
+- evidence: `chrono/src/field3d/room/index.ts:975`, `node tools/measure.mjs --part` 28/100 и 67/100 в Chromium. Максимум на чистом main `8ca33f4d` — 129 и 129, с PR №45 — 129 и 129. Сцена `constituent-1918` проверяется дважды в каталоге.
+- accept: в обоих прогонах ≤ 115 вызовов, все помещения, люди, предметы и действия сохранены. Перед правкой определить источник лишних вызовов.
+
+### D-70 P1 Дом Ипатьева 1918 года. Превышен лимит вызовов отрисовки
+- status: open
+- owner: — · завёл Codex, 2026-12-28 UTC
+- files: `chrono/src/field3d/room/index.ts`, `chrono/src/data/eras/timemachine/ipatiev-1918.ts`
+- evidence: `chrono/src/field3d/room/index.ts:975`, `node tools/measure.mjs --part` 30/100 и 69/100 в Chromium. Максимум на чистом main `8ca33f4d` — 239 и 240, с PR №45 — 239 и 240. Сцена `ipatiev-1918` проверяется дважды в каталоге.
+- accept: в обоих прогонах ≤ 115 вызовов, все помещения, люди, предметы и действия сохранены. Перед правкой определить источник лишних вызовов.
+
 ### D-58 P2 Вход в сцену 1:1 с неба: ровная голубая дымка без земли, людей и панели, пока готовятся первые кадры
 - status: open
 - evidence: U-19, 24 дек (`/mnt/project-files/shots/investor-walk/after-poklonnaya-hill-0.jpg`): при каждом входе с неба дымка
@@ -5579,8 +5614,8 @@
 - note: 23 дек: файл `field/scenes-revolution-1917.json` (сцены по картинам; пока пустой) пишет `tools/wire_pics_revolution.py` — запрос фильма больше не даёт 404 (cbda8021).
 
 ### U-20 P1 Окно учителя после полного обхода 1812 года
-- status: claimed
-- note: на проверке в PR №45, `9bdde446` и `cab50037`. На `aa8f5d38` полный `npm run walk` после Бастилии прошёл с кодом 0, включая окно учителя, два перехода и возврат на глобус. Кадры 16–17 и измерения в [журнале](chrono/briefs/polish-journal.md).
+- status: done · PR №45, `52413f3b`, сборка `8b2f3396`
+- note: `9bdde446` и `cab50037`. Полный walk прошёл после Бастилии. После слияния в сборке ещё раз проверены окно учителя, PageDown, возврат через PageUp и выход из урока.
 - owner: Codex · 2026-12-27 UTC
 - branch: `codex/polish-1812` · PR №45
 - files (проверка): `chrono/tests/polish-presenter.test.ts`
@@ -6743,8 +6778,8 @@
 - accept: владелец ставит `done` в блоке схемы 2.6 и возвращает блоку C-14 его отметку; второй блок C-18 получает свой номер.
 
 ### Z-5 P1 Обход 1812 года на 1920×1080 и шлифовка свободных мест
-- status: claimed
-- note: на проверке в PR №45. Исправления 11–14 и повторный обход в [журнале](chrono/briefs/polish-journal.md). Войска переданы полосе L, см. L-82–L-86.
+- status: done · PR №45, `52413f3b`, сборка `8b2f3396`
+- note: Второй проход [в журнале](chrono/briefs/polish-journal.md). Закрыты 11 — прогрев поля `0445d489`, 12 — следы попаданий `54c84bc3`, 13 — земля на валу `e02ee410`, 14 — зубцы `a7d77ffa`, 15 — лавки `7c01b11a`, 16–17 — урок `9bdde446` и `cab50037`, 18 — вход с плана `67dabfe9`, 19 — деревья `aa8f5d38`. Находки L-82–L-86 учитываются отдельно.
 - owner: Codex · 2026-12-27 UTC
 - branch: `codex/polish-1812` · по поручению автора, только PR
 - files: `chrono/briefs/polish-journal.md`, снимки в `chrono/briefs/polish-1812/`. Файлы исправлений вписываются до работы над ними.
