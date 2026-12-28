@@ -1,0 +1,174 @@
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
+import * as T from 'three';
+import { air } from './air';
+import { card, page } from './card';
+import { finishes } from './finish';
+import { laboratoryFiles } from './load';
+import { optics } from './optics';
+import { sound } from './sound';
+import { Bench } from './things';
+import { Walk } from './walk';
+
+/* «Прожить опыт Ломоносова»: the laboratory from his own eyes, `#lomonosov` in place of the film. The viewer walks where he likes,
+   takes the weights, the spoon and the tongs in his own hands, and the copper answers (trial.ts). */
+declare global { interface Window { __lab?: { bench: Bench; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number): void; run(seconds: number): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
+
+export async function laboratory(host: HTMLElement): Promise<void> {
+  const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+  renderer.toneMapping = T.NoToneMapping;
+  const canvas = renderer.domElement;
+  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', background: '#17110c', cursor: 'grab', touchAction: 'none', outline: 'none' });
+  canvas.setAttribute('aria-label', 'Реконструкция. Лаборатория, осень 1756 года, глазами Ломоносова: весы, медь, угли, окно слева.');
+  canvas.tabIndex = 0;
+  const camera = new T.PerspectiveCamera(58, 16 / 9, .045, 26), scene = new T.Scene(), lens = optics(renderer, camera);
+  const files = await laboratoryFiles(renderer);
+  const c = files.places.coals, coals = new T.Vector3(c[0], c[2], -c[1]!);
+  const sheet = page(), ink = new T.CanvasTexture(sheet.canvas);
+  ink.anisotropy = 8;
+  const f = finishes(files, lens.room, coals, ink), glass = new T.Scene();
+  const same = new Map<string, [T.Material, T.Material]>();
+  for (const p of files.still) {
+    const key = p.kind + p.set, two = (p.kind === 'solid' || p.kind === 'metal') ? same.get(key) ?? same.set(key, [f.material(p), f.depth(p)]).get(key)! : [f.material(p), f.depth(p)] as const;
+    const m = new T.Mesh(p.geometry, two[0]);
+    if ((p.kind === 'solid' || p.kind === 'metal') && p.set === 'a') f.reach(m);
+    /* depth first: what a board hides is then never lit */
+    if (p.kind !== 'glass' && p.kind !== 'sheet' && p.kind !== 'write') { const d = new T.Mesh(p.geometry, two[1]); d.renderOrder = -9; scene.add(d); }
+    if (p.kind === 'glass' || p.kind === 'sheet') glass.add(m); else scene.add(m);
+    m.renderOrder = p.kind === 'sheet' ? 5 : p.kind === 'write' ? 2 : p.set === 'b' ? 1 : 0;
+  }
+  air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
+
+  const walk = new Walk(), words = card(host), noise = sound(), bench = new Bench(files, f, scene, walk, words, sheet, noise);
+  host.prepend(canvas);
+  let ratio = Math.min(devicePixelRatio, 2);
+  const resize = (): void => {
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.fov = camera.aspect >= 1.45 ? 58 : Math.min(86, 2 * Math.atan(Math.tan(29 * Math.PI / 180) * 1.45 / camera.aspect) * 180 / Math.PI);
+    camera.updateProjectionMatrix();
+    const w = Math.round(innerWidth * ratio), h = Math.round(innerHeight * ratio);
+    lens.resize(w, h);
+    f.pixel.value.set(1 / w, 1 / h);
+    f.wide.value = Math.tan(camera.fov * Math.PI / 360) / h;
+    ((bench.grains.points.material as T.ShaderMaterial).uniforms.tall!).value = h;
+  };
+  resize();
+  addEventListener('resize', resize);
+
+  /* pointer: a press on a thing takes it, a pull on anything else turns the head, a press on the floor walks there */
+  const at = new T.Vector2(0, -.2), ray = new T.Raycaster(), v = new T.Vector3();
+  let down: { x: number; y: number; moved: boolean; far: typeof bench.over } | null = null, touched = false;
+  const seeing = (e: PointerEvent): void => { at.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); };
+  const find = (): void => { ray.setFromCamera(at, camera); bench.over = bench.pick(ray.ray); };
+  canvas.addEventListener('pointerdown', (e) => {
+    noise.wake(); canvas.focus({ preventScroll: true });
+    seeing(e); find();
+    if (!touched) { touched = true; setTimeout(() => words.quiet(), 9000); }
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* a pointer that has already gone */ }
+    if (e.button === 2) { bench.drop(); return; }
+    /* a near thing is taken at once; a far one on letting go, so that a pull that begins on it still turns the head */
+    const far = bench.over?.far ? bench.over : null;
+    if (bench.over && !far) bench.press(bench.over);
+    down = { x: e.clientX, y: e.clientY, moved: bench.over !== null && !far, far };
+    if (!bench.over && bench.right === 'spoon') bench.pressed = true;
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    seeing(e);
+    if (down && (!bench.over || down.far) && !(bench.right === 'spoon' && bench.trial.spoon > .3 && walk.atTable())) {
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (down.moved || Math.hypot(dx, dy) > 4) { down.moved = true; walk.look(-dx / innerHeight * 1.9, -dy / innerHeight * 1.5); down.x = e.clientX; down.y = e.clientY; }
+    }
+    if (e.pointerType !== 'touch') walk.glance(at.x, -at.y);
+  });
+  const up = (e: PointerEvent): void => {
+    if (down?.far && !down.moved && e.type === 'pointerup') { bench.press(down.far); bench.release(); down = null; return; }
+    bench.release();
+    if (down && !down.moved && !bench.over && !bench.right && !bench.left && e.type === 'pointerup') {
+      ray.setFromCamera(at, camera);
+      const o = ray.ray.origin, d = ray.ray.direction, t = d.y < -.05 ? -o.y / d.y : 0;
+      if (t > 0 && t < 9) { const p = new T.Vector2(o.x + d.x * t, o.z + d.z * t), q = p.clone(); walk.free(q); if (q.distanceTo(p) < .5) walk.walkTo(q.x, q.y); }
+    }
+    down = null;
+  };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (walk.leaning < .05 && e.deltaY < 0) { ray.setFromCamera(at, camera); const o = bench.over; walk.aim.copy(o ? o.at() : ray.ray.at(.95, v)); }
+    walk.lean(-Math.sign(e.deltaY) * Math.min(.34, Math.abs(e.deltaY) / 300));
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(Key[WASD]|Arrow|Shift)/.test(e.code)) { walk.keys.add(e.code); if (e.code.startsWith('Arrow')) e.preventDefault(); words.quiet(); }
+    if (e.repeat) return;
+    if (e.code === 'Escape' || e.code === 'KeyQ') bench.drop();
+    if (e.code === 'KeyE' || e.code === 'Space') { e.preventDefault(); find(); if (bench.over) bench.press(bench.over); }
+  });
+  addEventListener('keyup', (e) => { walk.keys.delete(e.code); if (e.code === 'KeyE' || e.code === 'Space') bench.release(); });
+  addEventListener('blur', () => { walk.keys.clear(); bench.release(); });
+
+  const onPage = (p: T.Vector3): [number, number] => { v.copy(p).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; };
+  let time = 0, still = false, focus = 1;
+  function tick(dt: number): void {
+    time += dt;
+    lens.time.value = time;
+    /* coals breathe slowly, the forge behind quicker */
+    f.flicker.value = 1 + .055 * Math.sin(time * 2.1) + .04 * Math.sin(time * 5.3 + 1) + .03 * Math.sin(time * 11.7 + 2);
+    walk.step(dt, time, still);
+    walk.place(camera);
+    camera.updateMatrixWorld();
+    if (!bench.pressed) find(); else ray.setFromCamera(at, camera);
+    bench.step(dt, time, ray.ray);
+    walk.place(camera);
+    camera.updateMatrixWorld();
+    if (sheet.step(dt)) ink.needsUpdate = true;
+    noise.step(time, Math.max(.12, Math.min(1, 1.1 / walk.eye.distanceTo(coals))));
+    const o = bench.over, held = !!bench.right || !!bench.left;
+    canvas.style.cursor = o ? 'pointer' : down ? 'grabbing' : held ? 'crosshair' : 'grab';
+    const s = o?.say();
+    words.name(o && s && !bench.pressed ? onPage((o.mark ?? o.at)()) : null, s?.[0], s?.[1]);
+    bench.tags(onPage);
+  }
+  function draw(dt: number): void {
+    const near = o3(bench);
+    focus += (near - focus) * (dt > 0 ? 1 - Math.exp(-dt * 5) : 1);
+    lens.focus.value = focus;
+    lens.soft.value = walk.atTable() ? 1 : .25;
+    v.copy(coals).project(camera);
+    const far = camera.position.distanceTo(coals), size = 1.05 / far;
+    lens.heat.value.set((v.x + 1) / 2, (v.y + 1) / 2, .085 * size * 16 / 9 / camera.aspect, v.z < 1 ? .20 * size : .0001);
+    lens.draw(scene, glass);
+  }
+  const o3 = (b: Bench): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
+
+  for (let i = 0; i < 40; i++) tick(1 / 60);
+  draw(0);
+  /* the room comes up out of the dark, never at a jump */
+  const params = new URLSearchParams(location.search);
+  if (!params.has('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1600, easing: 'ease-out' });
+  window.__chrono = { stage: { renderer }, firstFrame: true, seek(t: number) { still = true; time = t; tick(0); draw(0); } };
+  window.__lab = {
+    scene, glass, lens, renderer, camera,
+    bench, walk,
+    /** for the checks: the same steps as by the clock, one picture at the end */
+    /** milliseconds of one picture, waited for to its last point */
+    cost() { const gl = renderer.getContext(), t = performance.now(); draw(0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; },
+    frame(dt) { still = true; tick(dt); draw(dt); },
+    run(seconds) { still = true; for (let i = 0; i < Math.round(seconds * 60); i++) tick(1 / 60); draw(0); },
+    at(x, y) { at.set(x, y); },
+    on(id) { const x = bench.find(id); if (x) { const p = onPage(x.at()); at.set(p[0] / innerWidth * 2 - 1, 1 - p[1] / innerHeight * 2); } },
+  };
+  let last = 0, slow = 0, count = 0;
+  renderer.setAnimationLoop((now) => {
+    const dt = last ? Math.min(.1, (now - last) / 1000) : 0;
+    last = now;
+    if (still) return;
+    tick(dt); draw(dt);
+    /* a weak machine draws fewer points, not fewer pictures */
+    if (dt > 0) { slow += dt; count++; }
+    if (count === 45) { const ms = slow / count * 1000; count = slow = 0; if (ms > 24 && ratio > .62) { ratio *= .84; resize(); } }
+  });
+}

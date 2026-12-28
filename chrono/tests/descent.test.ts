@@ -11,10 +11,11 @@ describe('the descent «от большого к малому»', () => {
   });
   it('opens at #spusk and goes back the same way', () => {
     expect(main).toMatch(/location\.hash === '#spusk'/);
-    expect(main).toMatch(/if \(was\) \{ leaveField\(\); left = true; \}/);
-    /* the man stands at the route's own door (B-67), the field is seen from above it */
-    expect(main).toMatch(/ground\?\.returnToStreet\(\)/);
-    expect(main).toMatch(/routes\.find\(\(r\) => r\.id === SPUSK\.battle\)\?\.eye/);
+    expect(main).toMatch(/if \(was\) \{ leaveField\(\); left = true; spuskTimed = false; \}/);
+    /* the man stands beside the gun of Lyubenkov's battery at eleven (its crew at work, data/stories/borodino-1812.ts) */
+    expect(main).toMatch(/lat: 55\.50905, lng: 35\.82985/);
+    expect(main).toMatch(/minute: 11 \* 60/);
+    expect(main).toMatch(/ground\?\.see\(\{ mode: 'walk'/);
   });
   it('puts the chapters and the film a step back, never display:none (rule one: nothing is taken away)', () => {
     expect(css).not.toMatch(/display\s*:\s*none/);
@@ -24,5 +25,16 @@ describe('the descent «от большого к малому»', () => {
     const r = readFileSync('src/globe/ribbons.ts', 'utf8');
     expect(r).toMatch(/const hair = this\.minard \? 1 :/);
     expect(r).toMatch(/const near = this\.minard \? 0 :/);
+  });
+  it('gives the picture its full sharpness back once a heavy scene is built (Pace.reset)', async () => {
+    const { Pace } = await import('../src/field3d/shared/quality');
+    const p = new Pace({ floor: .55, step: .12, up: .06, slowRun: 24, fastRun: 420 });
+    for (let i = 0; i < 60; i++) p.sample(16.7);
+    for (let i = 0; i < 30; i++) p.sample(60);
+    for (let i = 0; i < 20; i++) p.sample(16);
+    expect(p.scale).toBeLessThan(1);
+    p.reset();
+    expect(p.scale).toBe(1);
+    expect(main).toMatch(/stage\.freshPace\(\)/);
   });
 });

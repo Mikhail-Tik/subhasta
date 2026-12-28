@@ -1,0 +1,41 @@
+/* The few sounds of the table, made on the spot: coals, brass on brass, filings, a pen. Silent until the viewer's first touch. */
+export function sound() {
+  let ac: AudioContext | null = null, out: GainNode | null = null, hiss: AudioBuffer | null = null, next = 0;
+  const wake = (): void => {
+    if (ac) { void ac.resume(); return; }
+    try { ac = new AudioContext(); } catch { return; }
+    out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
+    hiss = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+    const d = hiss.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const bed = ac.createBufferSource(), low = ac.createBiquadFilter(), g = ac.createGain();
+    bed.buffer = hiss; bed.loop = true; low.type = 'lowpass'; low.frequency.value = 240; g.gain.value = .05;
+    bed.connect(low).connect(g).connect(out); bed.start();
+  };
+  const burst = (secs: number, freq: number, q: number, loud: number, type: BiquadFilterType = 'bandpass'): void => {
+    if (!ac || !out || !hiss) return;
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime;
+    s.buffer = hiss; f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(loud, t); g.gain.exponentialRampToValueAtTime(.0001, t + secs);
+    s.connect(f).connect(g).connect(out); s.start(t, Math.random() * 1.5, secs + .05);
+  };
+  return {
+    wake,
+    clink(loud: number, freq: number): void {
+      if (!ac || !out) return;
+      const t = ac.currentTime;
+      for (const [k, l] of [[1, 1], [2.76, .5], [5.4, .22]] as const) {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = freq * k * (.97 + Math.random() * .06);
+        g.gain.setValueAtTime(loud * l * .16, t); g.gain.exponentialRampToValueAtTime(.0001, t + .34 / k + .05);
+        o.connect(g).connect(out); o.start(t); o.stop(t + .5);
+      }
+      burst(.03, 3200, .8, loud * .25);
+    },
+    scrape: (loud: number): void => burst(.16, 2600, 1.4, loud * .5),
+    scratch: (): void => burst(.05 + Math.random() * .05, 4200, 1.2, .05),
+    pour(dt: number): void { if (Math.random() < dt * 40) burst(.04, 5200 + Math.random() * 1800, 2.2, .10); },
+    /** now and then a coal cracks, louder nearer to it */
+    step(t: number, near: number): void { if (t > next) { next = t + .08 + Math.random() * .8; burst(.02 + Math.random() * .03, 900 + Math.random() * 2600, 1.6, (.05 + .16 * Math.random() ** 3) * near); } },
+  };
+}
