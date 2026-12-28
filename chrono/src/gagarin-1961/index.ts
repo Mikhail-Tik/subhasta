@@ -67,11 +67,15 @@ export async function cabin(host:HTMLElement) {
   addEventListener('resize',resize);
   lights(scene);
   live.environment=scene.environment;
-  live.add(new T.HemisphereLight(0xffecd9,0xd9ae77,2.1));
+  live.add(new T.HemisphereLight(0xe7eefc,0x764321,.56));
   const fixed=group(scene), f=finishes();
   hull(fixed,f,sky.material);
   const panel=instruments(fixed,live,f,sky.earth.uniforms.baked.value);
-  gloves(fixed,f);
+  const hands=gloves(group(live),f);
+  const reflected=new T.DirectionalLight(0x91d8ff,2.26);
+  reflected.position.set(-.38,.6,-1);
+  live.add(reflected);
+  live.environmentIntensity=.48;
   batch(fixed);
   // Transparent panes sit over the moving parts, their depth against the
   // metalwork comes from the cached camera pass.
@@ -84,6 +88,7 @@ export async function cabin(host:HTMLElement) {
     renderer.info.reset();
     sky.draw(t);
     panel(t);
+    hands(t);
     glass.draw(t);
     const {triangles,calls}=renderer.info.render;
     peak.triangles=Math.max(peak.triangles,triangles);

@@ -10,7 +10,7 @@ function lining(parent:T.Group) {
   const rgb = [];
   for (let i=0;i<v.count;i++) {
     const x=v.getX(i),y=v.getY(i);
-    const a=(x+y)/128, b=(x-y)/128;
+    const a=(x+y+3*Math.sin(x*.03))/128, b=(x-y+4*Math.sin(y*.04))/128;
     const edge=Math.abs(Math.sin(a*Math.PI)*Math.sin(b*Math.PI));
     const fold=Math.pow(edge,.36);
     const grain=Math.sin(y*.59+x*.33+3*Math.sin(b*4)) + .53*Math.sin(x*.83-y*.4+Math.cos(a*7));
@@ -126,6 +126,17 @@ export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial) {
       [509+k*24,-56,-955],[432+k*25,-196,-877],[220,-314-k*24,-826]]);
   }
   cable(parent,rubber,17,[[-103,331,-982],[-157,124,-961],[-90,-110,-960],[30,-239,-880],[276,-335,-903]]);
+  // Flexible loop, lock wire, seal and inventory tags. No invented serial number.
+  cable(parent,rubber,12,[[425,238,-912],[480,96,-891],[467,-154,-878],[373,-246,-878],[138,-277,-924],[36,-188,-946]]);
+  for(const [x,y] of [[-108,213], [414,145]]) {
+    cable(parent,copper,.8,[[x-16,y+26,-934],[x-18,y-16,-916],[x+2,y-29,-903],[x,y+25,-924]]);
+    disc(parent,red,x,y-26,-901,9,6);
+    ring(parent,steel,x,y-26,-897,5,.7);
+    const tag=group(parent,x-12,y-49,-907);tag.rotation.z=-.18;
+    box(tag,ivory,0,0,0,19,37,2,1);
+    disc(tag,black,0,12,1,2,1);
+    for(let i=0;i<4;i++)box(tag,blue,0,3-4*i,1,10-i,.65,.5);
+  }
   const rng=randomSequence(8);
   const glass=painted(1024,1024,c=>{
     // Edge reflections on the second pane, faint cleaning scratches.

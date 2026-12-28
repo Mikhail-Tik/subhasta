@@ -3,6 +3,7 @@ import { Earth } from '../globe/earth';
 import { snowLine } from '../core/season';
 import { D2R, EARTH_KM, llToVec } from '../core/math';
 import { orbit, sunlight } from './orbit';
+import terrain from './yakutia.png?url';
 import { cover } from './cloud-cover';
 
 // A repeatable source of filtered noise for the cloud edges, not a sky map.
@@ -31,6 +32,8 @@ function turbulence() {
 export async function makeSky(renderer: T.WebGLRenderer, base: string) {
   const earth = new Earth();
   await earth.build(renderer, base, null, false, () => {});
+  const relief = await new T.TextureLoader().loadAsync(terrain);
+  relief.anisotropy = 8;
   const scene = new T.Scene();
   scene.add(earth.mesh);
   const camera = new T.PerspectiveCamera(24, 1, .001, 3);
@@ -44,7 +47,7 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
   const eye = new T.Matrix3();
   const material = new T.ShaderMaterial({
     uniforms: {
-      earthMap: { value: target.texture }, sun: { value: sun }, eye: { value: eye },
+      relief: { value: relief }, earthMap: { value: target.texture }, sun: { value: sun }, eye: { value: eye },
       cam: { value: camera.position }, noiseMap: { value: turbulence() },
       weather: { value: field(Uint8Array.from(cover.flat(), x => Math.round(x * .255)), cover[0].length) },
       halfSide: { value: Math.tan(camera.fov * D2R / 2) },
@@ -63,8 +66,8 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
     east.fromArray(llToVec(0, lng + 90));
     north.crossVectors(up, east);
     camera.position.copy(up).multiplyScalar(1 + km / EARTH_KM);
-    // Reconstructed attitude, looking south-south-east. Slow roll about the sightline.
-    const bearing = 153 * D2R, depression = dip + 3.1 * D2R;
+    // Reconstructed attitude, looking south-east. Slow roll about the sightline.
+    const bearing = 135 * D2R, depression = dip + 3.1 * D2R;
     aim.copy(north).multiplyScalar(Math.cos(bearing)).addScaledVector(east, Math.sin(bearing))
       .multiplyScalar(Math.cos(depression)).addScaledVector(up, -Math.sin(depression));
     camera.up.copy(up);
@@ -82,7 +85,7 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
 
 const atmosphere = /* glsl */ `
 varying vec2 st;
-uniform sampler2D earthMap, weather, noiseMap;
+uniform sampler2D earthMap, relief, weather, noiseMap;
 uniform vec3 cam, sun;
 uniform mat3 eye;
 uniform float halfSide;
@@ -120,6 +123,11 @@ void main(){
     vec2 light = vec2(dot(sun,ex),dot(sun,ny));
     vec2 cell = vec2((degrees(atan(-p.z,p.x))/1.875 - 42. + .5)/47.,
                      ((75.235 - degrees(asin(p.y)))/1.9046 + .5)/16.);
+    vec2 ll = degrees(vec2(atan(-p.z,p.x),asin(p.y)));
+    vec2 tile = (ll-vec2(106.,48.))/vec2(45.,20.);
+    vec3 bed = texture2D(relief,tile).rgb;
+    vec2 edge = min(tile,1.-tile);
+    float land = smoothstep(.0,.06,min(edge.x,edge.y))*smoothstep(.001,.024,bed.x);
     float cover = texture2D(weather,cell).r;
     // Intersect a second sphere at the reconstructed cloud height. At this
     // grazing angle even a few km separate the bright crest from its shadow.
@@ -135,6 +143,16 @@ void main(){
     vec3 top = mix(vec3(.17,.32,.56),vec3(1.,.997,.94),.34 + c*.48 + crest + detail);
     col = pow(ground,vec3(1.22)) * (1. - .68*shade) * vec3(.51,.65,.84);
     col *= .88 + .28*grain(xy*.31)+.23*grain(xy*.7);
+    // ETOPO1 height and directional slope. Preserve the dark taiga between
+    // snowy ridges. NE centre lines are intentionally wider than a pixel.
+    float ridge = (bed.g-.502)*2.;
+    float cold = .16+bed.r*1.38 + .17*grain(xy*.28) + .25*grain(xy*.067);
+    vec3 snow = mix(vec3(.09,.135,.165),vec3(.93,.96,.99),clamp(cold + ridge*1.18,0.,1.));
+    vec2 dx=vec2(.00037,.00083);
+    float lena=max(max(texture2D(relief,tile+dx*vec2(1,0)).b,texture2D(relief,tile-dx*vec2(1,0)).b),
+                   max(texture2D(relief,tile+dx*vec2(0,1)).b,texture2D(relief,tile-dx*vec2(0,1)).b));
+    vec3 valley=mix(snow,vec3(.90,1.02,1.13),smoothstep(.035,.52,max(bed.b,lena*.59)));
+    col = mix(col,(valley*.9+ground*.13)*(.99-.69*shade)*vec3(.88,.94,1.),land);
     col += vec3(.009,.036,.065);
     col = mix(col,top*(.43+.64*irradiance),smoothstep(.0,1.,c));
     col = mix(col,vec3(.88,.94,1.),cirrus*.29);
