@@ -303,9 +303,24 @@ function carried(fig: Figure, k: Tools): void {
     const yoke = new THREE.TorusGeometry(0.9 * s, 0.017 * s, 6, 24, 1.62).rotateZ(Math.PI / 2 - 0.81).scale(1, 0.32, 1).translate(0, (shoulder - 0.25) * s, 0.06 * s);
     add(yoke, 0x7a5a36, ROOT, 'chest');
     for (const side of [-1, 1]) {
-      add(limb(0.005, 0.005, V(side * 0.655, shoulder - 0.06, 0.06), V(side * 0.66, 0.78, 0.06), 4), 0x8a7a5a, ROOT, 'chest');
-      add(new THREE.CylinderGeometry(0.13 * s, 0.11 * s, 0.25 * s, 14).translate(side * 0.66 * s, 0.66 * s, 0.06 * s), 0x8a6a42, ROOT, 'chest');
-      add(new THREE.CylinderGeometry(0.115 * s, 0.115 * s, 0.01 * s, 14).translate(side * 0.66 * s, 0.775 * s, 0.06 * s), 0x3e5a5c, ROOT, 'chest');
+      const x = side * 0.66;
+      // L-86. One continuous section through the bottom, wall, lip and inside. The water sits 25 mm below the lip.
+      const section = [[0, 0.535], [0.11, 0.535], [0.13, 0.785], [0.118, 0.785], [0.102, 0.551], [0, 0.551]];
+      add(new THREE.LatheGeometry(section.map(([r, y]) => new THREE.Vector2(r! * s, y! * s)), 16)
+        .translate(x * s, 0, 0.06 * s), 0x8a6a42, ROOT, 'chest');
+      add(new THREE.CylinderGeometry(0.117 * s, 0.116 * s, 0.01 * s, 16)
+        .translate(x * s, 0.755 * s, 0.06 * s), 0x47696f, ROOT, 'chest');
+      for (const y of [0.57, 0.755]) {
+        const r = 0.11 + (y - 0.535) * 0.08;
+        add(new THREE.CylinderGeometry((r + 0.003) * s, (r + 0.002) * s, 0.014 * s, 16, 1, true)
+          .translate(x * s, y * s, 0.06 * s), 0x493e32, ROOT, 'chest');
+      }
+      // Both ends of the bail meet the rim. The rope stops at its crown.
+      add(new THREE.TorusGeometry(0.125 * s, 0.006 * s, 5, 14, Math.PI)
+        .translate(x * s, 0.782 * s, 0.06 * s), 0x413a31, ROOT, 'chest');
+      const knot = V(x, 0.907, 0.06);
+      add(ball(0.011, knot, 1.1, 1.2, 1, 6), 0x786447, ROOT, 'chest');
+      add(limb(0.005, 0.005, V(side * 0.652, shoulder - 0.052, 0.06), knot, 4), 0x8a7a5a, ROOT, 'chest');
     }
     return;
   }
