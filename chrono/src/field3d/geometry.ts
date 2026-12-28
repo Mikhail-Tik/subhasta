@@ -645,7 +645,10 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
     b.sheet(tube(rows, hero ? 12 : 8, Math.PI / (hero ? 12 : 8)), B.torso, P.pack);
     b.cap([-0.15, 1.415, 0.2], [0.15, 1.415, 0.2], 0.056, 0.056, B.torso, P.cloth, hero ? 10 : 6, 1);
     for (const s of [-1, 1] as const) b.sheet(strap(hero ? 11 : 7), B.torso, P.belts, { closed: false, side: s });
-    if (hero) for (const x of [-0.085, 0.085]) { b.wheel(0.058, 0.02, [x, 1.415, 0.2], B.torso, P.belts, 7, false); b.box(0.018, 0.2, 0.004, [x, 1.27, 0.263], B.torso, P.belts); }
+    for (const x of [-0.085, 0.085]) {
+      b.wheel(0.058, 0.02, [x, 1.415, 0.2], B.torso, P.belts, 7, false);
+      b.box(0.018, 0.2, 0.004, [x, 1.27, 0.263], B.torso, P.belts);
+    }
   });
 }
 

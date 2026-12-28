@@ -1,3 +1,5 @@
+import * as THREE from 'three';
+import { Crowd } from '../src/field3d/crowd';
 import { describe, expect, it } from 'vitest';
 import { B, Builder, P, WORN, manHead, manTrunk, type Detail } from '../src/field3d/geometry';
 
@@ -37,4 +39,25 @@ describe('L-85 · soldier silhouette', () => {
     manTrunk(without, 'far', undefined, { pack: false });
     expect(without.worn).not.toContain(WORN.pack);
   });
+});
+
+
+it('L-85 · still shows close figures in dense ranks within the smallest profile', () => {
+  const h = new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType);
+  const crowd = new Crowd(h, new THREE.Vector4(-100, -100, 200, 200), 1024, 16);
+  const row = crowd.add({ id: 'ranks', name: 'ranks', kind: 'foot', palette: 0, headgear: 'shako', men: 300,
+    files: 100, ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 50, stride: 1 });
+  crowd.set(row, { x: 0, z: 0, yaw: 0, form: 'line', gait: 'halt', odometer: 0, alive: 1 });
+  const camera = new THREE.PerspectiveCamera();
+  crowd.budget.near = 70;
+  crowd.budget.mid = 320;
+  for (const x of [0, 2, 4, 0]) {
+    camera.position.set(x, 1.7, 2);
+    crowd.update(camera, 0);
+    expect(crowd.drawn.near).toBeGreaterThan(0);
+    expect(crowd.drawn.near).toBeLessThanOrEqual(70);
+    expect(crowd.drawn.mid).toBeGreaterThan(0);
+  }
+  crowd.dispose();
+  h.dispose();
 });
