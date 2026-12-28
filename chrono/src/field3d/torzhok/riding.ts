@@ -43,7 +43,10 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
   function bend(name:string,angle:number,x=1,y=0,z=0){
     const bone=rig.bones[name];
     bone.parent!.getWorldQuaternion(q).invert();
-    const axis=stepAxis.set(x,y,z).normalize().applyQuaternion(body.quaternion).applyQuaternion(q);
+    // The horse turns away while the dismounted rider still shares its
+    // parent. Resolve the rider's axes in world space before going into
+    // the limb's parent. The elbow must not follow the departing bridle.
+    const axis=stepAxis.set(x,y,z).normalize().applyQuaternion(body.quaternion).applyQuaternion(pair.quaternion).applyQuaternion(q);
     bone.quaternion.premultiply(gait.setFromAxisAngle(axis,angle));
   }
   const base=surfaceHeight(r.x,0);
@@ -112,6 +115,9 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     reach(rig,'L',v.set(-3.32,1.493+.052*Math.cos(wave*1.8),1.67+.104*Math.sin(wave*1.8)),pat);
     // In first person the courier's torso is below the eye, never in its path.
     ghost.copy(camera.position).applyMatrix4(inverse);
-    body.visible=t<49 && (over>.067 || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
+    // At a walk the shoulder has already left the frustum when the eye
+    // comes level with the collar. Keep the cheek outside the near plane.
+    const pastShoulder = over > (walking > 0 ? .16 : .067);
+    body.visible=t<49 && (pastShoulder || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
   };
 }
