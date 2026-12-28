@@ -113,7 +113,7 @@ function bakedOf(b: Baked): HeadSource {
   return { q: Float32Array.from(q16, (v) => v / 20000), tint: Float32Array.from(tintB, (v) => v / 127.5), eyes: b.eyes, eyeR: b.eyeR, mouth: b.mouth };
 }
 /** a head (of a key person, or mixed from the traits) laid where our own head is, its vault on our skull, its neck in the collar */
-function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, scale = 1, hatAt?: number, earsHidden = false): DetailedHead {
+function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, _scale = 1, hatAt?: number, earsHidden = false): DetailedHead {
   const n = b.q.length / 3;
   /* P-15: how far along the skin each point lies from the neck's cut edge (on the cage at rest, the same for every head: made once) */
   const fromCut = cutDistances();
@@ -218,11 +218,14 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
   const n2 = n + cutPts.length * ROWS.length, P2 = new Float32Array(3 * n2), tint2 = new Float32Array(3 * n2);
   P2.set(P); tint2.set(tint);
   {
-    const c5 = 0.005 / scale, FOOT = 1.405;
+    /* (the head is put on the figure as the rest of it is, scaled with it from the floor (people.ts, put), and a woman's by 0.95 more
+       about its middle (top): so the foot, in our own units, is divided by that 0.95 only; divided by the figure's scale it stood up
+       to 9 cm too high on a tall man, a funnel of skin over his collar, and too low on a short one) */
+    const inner = woman ? 0.95 : 1, c5 = 0.005 / inner, FOOT = 1.405;
     cutPts.forEach((v, k) => {
       rowOf.set(v, n + k * ROWS.length);
-      const x0 = P[3 * v]!, y0 = P[3 * v + 1]!, z0 = P[3 * v + 2]!, [rx, rz, cz0] = neckAt(FOOT);
-      const th = Math.atan2((z0 - c5 - cz0) / rz, x0 / rx), xf = rx * Math.cos(th), zf = c5 + cz0 + rz * Math.sin(th), yf = FOOT - HEAD_Y / scale;
+      const x0 = P[3 * v]!, y0 = P[3 * v + 1]!, z0 = P[3 * v + 2]!, [rx0, rz0, cz00] = neckAt(FOOT), rx = rx0 / inner, rz = rz0 / inner, cz0 = cz00 / inner;
+      const th = Math.atan2((z0 - c5 - cz0) / rz, x0 / rx), xf = rx * Math.cos(th), zf = c5 + cz0 + rz * Math.sin(th), yf = (FOOT - HEAD_Y) / inner;
       ROWS.forEach((t, r) => {
         /* (down as a neck goes, near upright from the cut, and drawn in to ours only toward its foot) */
         const o = 3 * (n + k * ROWS.length + r), ease = t * t;

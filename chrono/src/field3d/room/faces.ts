@@ -174,8 +174,10 @@ function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: nu
       r *= 1 + 0.08 * cheek + 0.09 * nose - 0.05 * bags; g *= 1 - 0.2 * lip - 0.1 * cheek - 0.08 * nose - 0.12 * bags; b *= 1 - 0.14 * lip - 0.08 * cheek - 0.06 * nose - 0.02 * bags;
     }
     const deep = z - frontAt(x, y);
-    if (Math.abs(x) < 0.03 && Math.abs(y - mouthY) < 0.014 && deep > 0.003) { const k = Math.min(1, (deep - 0.003) / 0.005); r *= 1 - 0.62 * k; g *= 1 - 0.74 * k; b *= 1 - 0.72 * k; }
-    else if (Math.abs(y) < 0.016 && Math.abs(x) > 0.012 && Math.abs(x) < 0.05 && deep > 0.004 && nz > -0.2) { const k = Math.min(1, (deep - 0.004) / 0.006); r *= 1 - 0.25 * k; g *= 1 - 0.32 * k; b *= 1 - 0.3 * k; }
+    /* (only in the face's front half: behind it, at the mouth's height, lies the nape, which was darkened as a mouth's inside: a dark red
+       notch with straight edges under the hair, P-15) */
+    if (Math.abs(x) < 0.03 && Math.abs(y - mouthY) < 0.014 && deep > 0.003 && z < 0.01) { const k = Math.min(1, (deep - 0.003) / 0.005); r *= 1 - 0.62 * k; g *= 1 - 0.74 * k; b *= 1 - 0.72 * k; }
+    else if (Math.abs(y) < 0.016 && Math.abs(x) > 0.012 && Math.abs(x) < 0.05 && deep > 0.004 && nz > -0.2 && z < 0.01) { const k = Math.min(1, (deep - 0.004) / 0.006); r *= 1 - 0.25 * k; g *= 1 - 0.32 * k; b *= 1 - 0.3 * k; }
     const mot = Math.sin(x * 97 + 1.3) * Math.sin(y * 83 + 0.7) * Math.sin(z * 71 + 2.1) + 0.5 * Math.sin(x * 211 + y * 173 + z * 157);
     r *= 1 + 0.04 * mot; g *= 1 - 0.03 * mot; b *= 1 - 0.035 * mot;
     const spot = old * Math.max(0, Math.sin(x * 173 + 0.4) * Math.sin(y * 151 + 1.9) * Math.sin(z * 137 + 0.8)) ** 3 * (y > 0.02 || Math.abs(x) > 0.05 ? 1 : 0.3);
