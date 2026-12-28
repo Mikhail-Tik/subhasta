@@ -1,0 +1,18 @@
+smoothness (set 1) at 1920×1080; the browser draws in software here
+globe to Borodino’s plan               6 frames  gap p50 1166.6 p95 1200 p99 1200 max 1200 (>33: 5, >50: 5)
+                                    code p50 34.2 p95 66.4 p99 66.4 max 66.4 (>16.7: 3, >50: 1)  long tasks 7, longest 1254 ms
+                                    GL waits: upload 0.2 ms (2 calls, longest 0.1); buffer 0.5 ms (5 calls, longest 0.1); shader 15.9 ms (15 calls, longest 5.7)
+                                    worst frames: 66.4 ms at +5.9 s, 46.1 ms at +4.7 s, 34.2 ms at +7.1 s
+Borodino’s ground at 1:1: in          64 frames  gap p50 16.7 p95 299.9 p99 1249.9 max 2899.9 (>33: 10, >50: 10)
+                                    code p50 0.1 p95 0.7 p99 14.2 max 74.8 (>16.7: 1, >50: 1)  long tasks 13, longest 2773 ms
+                                    GL waits: upload 0.6 ms (6 calls, longest 0.1); buffer 598.2 ms (24 calls, longest 590.9); shader 339 ms (145 calls, longest 187.3)
+                                    worst frames: 74.8 ms at +5.0 s, 14.2 ms at +7.9 s, 0.7 ms at +4.4 s
+Borodino’s ground: walked and flown   114 frames  gap p50 50 p95 950 p99 1000 max 1033.3 (>33: 61, >50: 55)
+                                    code p50 0.3 p95 6.7 p99 8.5 max 10.4 (>16.7: 0, >50: 0)  long tasks 53, longest 1023 ms
+                                    GL waits: upload 1.7 ms (15 calls, longest 0.2); buffer 4.9 ms (47 calls, longest 0.2); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 10.4 ms at +0.0 s, 8.5 ms at +31.5 s, 7.7 ms at +3.7 s
+
+against main-3.json (code per frame, ms: p95 then the longest)
+globe to Borodino’s plan           p95 58.3 → 66.4   longest 58.3 → 66.4   upload 0.1/0.1 → 0.2/0.1   shader 12.9/3.3 → 15.9/5.7
+Borodino’s ground at 1:1: in       p95 0.4 → 0.7   longest 56.7 → 74.8   upload 0.2/0.1 → 0.6/0.1   shader 418.2/278.1 → 339/187.3
+Borodino’s ground: walked and flown p95 5.5 → 6.7   longest 45.7 → 10.4   upload 1.6/0.2 → 1.7/0.2   shader 0/0 → 0/0
