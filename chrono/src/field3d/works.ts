@@ -50,7 +50,7 @@ class Mesh {
     this.kind.push(0);
   }
 
-  /* kind: -1 flattened sod, 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 6 brick under limewash (the Kremlin of 1812, A-33),
+  /* kind: -1 flattened sod, 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 5.25 gate lining, 6 brick under limewash (the Kremlin of 1812, A-33),
      10 + yaw (radians, always > 6.5) the top of a plank deck. */
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, rgb: [number, number, number], k: number): void {
     const n = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
@@ -706,11 +706,14 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
       const ring = (h: number, rr: number): THREE.Vector3[] => Array.from({ length: n }, (_, i) => { const a = turn + (i / n) * Math.PI * 2; return V(t.x + Math.cos(a) * rr, y0 + h, t.z + Math.sin(a) * rr); });
       if (t === passage) {
         // A barrel vault instead of a black silhouette over solid brick. The roof is still the tower's own.
-        const { radius, half, spring } = portal, floor = y0 + 1.5, top = t.height - 1.5;
+        const { radius, half, spring, front } = portal, floor = y0 + 1.5, top = t.height - 1.5;
         const shade: [number, number, number] = [0.31, 0.18, 0.14];
         for (const side of [-1, 1]) {
-          const x = side * radius;
-          boxOn(t.x, t.z, 0, Math.min(x, side * half), Math.max(x, side * half), -half, half, floor, -2, top, BRICK, KT);
+          // Continue the same reveal under the projecting portal. The ashlar
+          // outside backs onto it, without a second surface in the same plane.
+          const x = side * radius, back = side * (radius + 0.12);
+          boxOn(t.x, t.z, 0, Math.min(x, back), Math.max(x, back), -front, -half, floor, -2, 10.6, BRICK, 5.25);
+          boxOn(t.x, t.z, 0, Math.min(x, side * half), Math.max(x, side * half), -half, half, floor, -2, top, BRICK, 5.25);
         }
         const at = (i: number, z: number, cap = false) => {
           const angle = Math.PI * i / 16;
@@ -718,7 +721,7 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
         };
         for (let i = 0; i < 16; i++) {
           for (const z of [-half, half]) m.quad(at(i, z), at(i + 1, z), at(i + 1, z, true), at(i, z, true), BRICK, KT);
-          m.quad(at(i, -half), at(i + 1, -half), at(i + 1, half), at(i, half), shade, KT);
+          m.quad(at(i, -front), at(i + 1, -front), at(i + 1, half), at(i, half), shade, KT);
         }
       }
       const R0 = ring(0, r * (t.shape === 'round' ? 1 : 1.414)), R1 = ring(t.height, r * (t.shape === 'round' ? 1 : 1.414)), R2 = ring(t.height, r * (t.shape === 'round' ? 1.12 : 1.58));
@@ -862,6 +865,14 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         else if (vK > 4.5) {                                                                                 /* brick: courses, stains of three centuries */
           c *= 0.8 + 0.25 * n2(vec2(vW.x + vW.z, vW.y) * 0.35) + 0.12 * n2(vec2(vW.x - vW.z, vW.y * 3.0) * 2.0) * near_;
           c *= 1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5));
+          if (vK > 5.1) {
+            // Допущение. Staggered head joints follow the tower's .32 m courses.
+            vec2 block = vec2(abs(n.x) > .5 ? vW.z : vW.x, vW.y) / vec2(.72, .32);
+            block.x += .5 * mod(floor(block.y), 2.);
+            float seam = abs(fract(block.x) - .5);
+            float joint = smoothstep(.46, .495, seam);
+            c *= 1. + (.14*(h1(floor(block))-.5) - .23*joint)*near_*(1.-smoothstep(12.,40.,d));
+          }
           c = mix(c, vec3(0.62, 0.6, 0.54), 0.35 * smoothstep(0.55, 0.8, n2(vW.xz * 0.05 + vW.y * 0.11)));     /* lime wash left in patches */
         }
         c = weathered(c, n, vW, vK > 6.5 ? 1.0 : vK, d);
