@@ -57,3 +57,17 @@ it('keeps the four visible barrel axes on the scarred window lights in the river
     expect(end.y).toBeLessThan(75);
   });
 });
+
+import { arrivals } from '../src/field3d/moscow-1993/sound';
+it('keeps the onlookers apart from the armour and delays the second report across the river',()=>{
+  const tanks=armour(new T.Scene());
+  const space=people().flatMap(p=>line.map(t=>Math.hypot(p.x-t.x,p.z-t.z)));
+  expect(Math.min(...space)).toBeGreaterThan(9);
+  const ear=arrivals([0,1.65,0],tanks.muzzle);
+  expect(ear.blast).toBeGreaterThan(.075);
+  expect(ear.hit).toBeGreaterThan(ear.blast+1);
+  expect(ear.hit).toBeLessThan(1.4);
+  const f=12000,s=bridgeSound(f,ear);
+  const energy=(t:number)=>s.slice((fire+t)*f,(fire+t+.06)*f).reduce((a,x)=>a+x*x,0);
+  expect(energy(ear.hit)).toBeGreaterThan(energy(ear.hit-.1)*2);
+});

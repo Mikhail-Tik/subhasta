@@ -6,7 +6,7 @@ import { bridge } from './bridge';
 import { daylight, lookAtFace } from './optics';
 import { smoke, discharge } from './smoke';
 import { witnesses } from './witnesses';
-import { bridgeSound } from './sound';
+import { bridgeSound, arrivals } from './sound';
 import { fire, length, moment } from './moment';
 
 document.title = `Москва · 4 октября 1993 года | ${PRODUCT_NAME}`;
@@ -58,7 +58,7 @@ play.onclick=async()=>{
     audio??=new AudioContext();
     await audio.resume();
     if(!buffer){
-      const samples=bridgeSound(audio.sampleRate);
+      const samples=bridgeSound(audio.sampleRate,arrivals([0,1.65,0],tanks.muzzle));
       buffer=audio.createBuffer(1,samples.length,audio.sampleRate);
       buffer.copyToChannel(samples,0);
     }
