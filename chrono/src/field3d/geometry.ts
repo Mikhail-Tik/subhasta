@@ -542,9 +542,11 @@ export function manLegs(b: Builder, detail: Detail, boots = false): void {
       b.sheet(shoe(hero ? 7 : 6, hero ? null : [0, 2, 3, 5]), foot, P.boots, { side: s });
       if (hero && !boots) for (let i = 0; i < 3; i++) b.ell([x + s * (0.06 - 0.006 * i), 0.36 - i * 0.09, 0.008], [0.004, 0.0075, 0.0075], shin, P.metal, 4, 2);
     } else {
-      b.cap([x, 0.92, 0.005], [x, J.kneeL[1], 0.0], 0.088, 0.062, thigh, P.trousers, 4, 0);
-      b.cap([x, J.kneeL[1], 0.0], [x, J.ankleL[1], 0.0], 0.058, 0.045, shin, P.boots, 4, 0);
-      b.box(0.09, 0.08, 0.24, [x, 0.04, -0.045], foot, P.boots);
+      // The middle rank keeps the same continuous knee as the near man.
+      // Spend the caps hidden inside it on the shape of the heel and toe.
+      b.sheet(tube([[.92,.093,.007,.088,.098], TROUSER[4]!, TROUSER[6]!], 4), r => r < 2 ? thigh : shin, P.trousers, { side: s });
+      b.sheet(tube(some(GAITER, [0, 5]), 4), shin, P.boots, { side: s });
+      b.sheet(shoe(4, [0, 2, 5]), foot, P.boots, { side: s });
     }
   }
 }
@@ -570,15 +572,18 @@ const strap = (n: number): Spot[][] => {
 export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { pack?: boolean; officer?: boolean; belts?: boolean } = {}): void {
   const near = detail !== 'far', hero = detail === 'hero', officer = !!opts.officer;
   if (!near) {
-    b.lathe([[0.84, 0.165, 0.115], [1.12, 0.165, 0.118], [1.405, 0.222, 0.118], [1.475, 0.087, 0.074]], 0, B.torso, P.coat, 5);
-    if (cut.tails) b.box(0.26, 0.36, 0.03, [0, 0.8, 0.115], B.tails, P.coat, [1.2, 1], 0.12);
+    b.lathe([[.84,.171,.126,.006], [.997,.149,.11], [1.35,.197,.132,-.006], [1.475,.09,.078]], 0, B.torso, P.coat, 6, false, false);
+    if (cut.tails) for (const side of [-1, 1] as const) b.sheet(tail(2, 3), B.tails, P.coat, { closed: false, side });
     if (cut.kaftan) b.lathe([[0.52, 0.235, 0.21, 0.0], [1.0, 0.165, 0.12, 0.0]], 0, B.root, P.coat, 6, false, false);
     if (opts.pack !== false) b.as('pack', () => {
-      // Seat the pack against the five-sided coat. Each band runs over the shoulder to the breast.
-      b.box(0.3, 0.32, 0.14, [0, 1.2, 0.155], B.torso, P.pack, [0.98, 1]);
+      // The roll bridges the straps at the same height in both models.
+      const pack = tube([[1.388,0,.177,0,0], [1.37,0,.177,.146,.075,4], [1.049,0,.174,.154,.077,4]], 6);
+      for (const p of pack[0]!) p.n = [0,1,0];
+      b.sheet(pack, B.torso, P.pack);
+      b.cap([-.15,1.412,.184], [.15,1.412,.184], .059,.059, B.torso, P.cloth, 3, 0);
       const band = (x: number, y: number, z: number, n: P3): Spot[] =>
         [-0.014, 0.014].map((dx) => ({ p: [x + dx, y, z], n }));
-      const rows = [band(0.092, 1.04, 0.226, [0, 0, 1]), band(0.092, 1.36, 0.226, [0, 0.6, 0.8]),
+      const rows = [band(.092, 1.049, .251, [0, 0, 1]), band(.092, 1.37, .252, [0, .6, .8]),
         band(0.116, 1.47, -0.027, [0, 1, 0]), band(0.128, 1.14, -0.083, [0, 0, -1])];
       for (const side of [-1, 1] as const) b.sheet(rows, B.torso, P.belts, { closed: false, side });
     });
@@ -659,9 +664,11 @@ export function manArms(b: Builder, detail: Detail, seat?: { y: number; z: numbe
   const J = JOINT, near = detail !== 'far', hero = detail === 'hero', sg = hero ? (seat ? 8 : 9) : 6;
   for (const [s, upper, fore] of [[-1, B.upperArmL, B.foreArmL], [1, B.upperArmR, B.foreArmR]] as const) {
     if (!near) {
-      const sx = J.shoulderR[0] * s, ex = J.elbowR[0] * s;
-      b.cap([sx, J.shoulderR[1], 0], [ex, J.elbowR[1], 0.005], 0.055, 0.046, upper, P.coat, 4, 0);
-      b.cap([ex, J.elbowR[1], 0.005], [ex, 0.9, -0.01], 0.045, 0.037, fore, P.coat, 4, 0);
+      const sleeve: Ring[] = [[1.448,.143,0,0,0], [1.37,.19,.002,.069,.068], SLEEVE[5]!, CUFF[1]!];
+      const skin = tube(sleeve, 4);
+      for (const p of skin[0]!) p.n = [0,1,0];
+      b.sheet(skin, r => r < 3 ? upper : fore, P.coat, { side: s });
+      b.sheet(tube([PALM[0]!, [.838,.21,-.012,.03,.044], [.797,.202,-.01,0,0]], 3), fore, P.skin, { side: s });
       continue;
     }
     const lean = seat && s < 0 ? seat.inner / (J.elbowR[1] - 0.9) : 0, at = (x: number, y: number, z: number): V3 => (seat ? [x - lean * Math.min(J.elbowR[1] - 0.9, Math.max(0, J.elbowR[1] - y)), y + seat.y, z + seat.z] : [x, y, z]), out = (x: number, y: number, z: number): V3 => { const p = at(Math.abs(x), y, z); return [s * p[0], p[1], p[2]]; };
