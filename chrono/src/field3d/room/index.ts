@@ -1036,7 +1036,24 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const curve = renderer.toneMapping;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   let compiled: Promise<unknown>;
-  try { compiled = renderer.compileAsync(scene, camera).catch(() => undefined); } finally { renderer.toneMapping = curve; }
+  try {
+    // The river also draws to a linear half-float mirror. Its shaders differ
+    // from the ACES ones even for the same materials. Link both before arrival.
+    const jobs: Promise<unknown>[] = [];
+    if (river) {
+      const before=renderer.getRenderTarget();
+      const target=new THREE.WebGLRenderTarget(1,1,{type: THREE.HalfFloatType});
+      try {
+        renderer.setRenderTarget(target);
+        jobs.push(renderer.compileAsync(scene,camera));
+      } finally {
+        renderer.setRenderTarget(before);
+        target.dispose();
+      }
+    }
+    jobs.push(renderer.compileAsync(scene,camera));
+    compiled=Promise.all(jobs).catch(()=>undefined);
+  } finally { renderer.toneMapping = curve; }
   /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
   void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; });   // made within 4 s
   return {
