@@ -1,9 +1,11 @@
+import { sound } from './sound';
 import * as T from 'three';
 import { duration, ease, sight, stop } from './route';
 
 export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const host=canvas.parentElement!, params=new URLSearchParams(location.search);
   const taking=params.get('take')==='1';
+  const track=taking?null:sound(signal);
   let select:(e:PointerEvent)=>boolean=()=>false;
   const hint=document.createElement('button');
   hint.textContent='Ехать / ждать — пробел  ·  Оглядеться — мышь  ·  Вид — V  ·  Погладить коня — E';
@@ -23,6 +25,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     hint.hidden=true;
     started=true;
     running=!running;
+    track?.start(played,running);
     previous=-1;
     canvas.focus({preventScroll:true});
   };
@@ -59,7 +62,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     if(select(e)){running=false;return;}
     const at=canvas.getBoundingClientRect();
     const u=(e.clientX-at.left)/at.width;
-    if(!running&&played>=29.6&&played<34.4&&u>.45&&stroking<0){stroke();return;}
+    if(!running&&played>=29.6&&played<34.4&&u>.51&&stroking<0){stroke();return;}
     if(played<duration)begin();
   },life);
   document.addEventListener('visibilitychange',()=>{previous=-1;},life);
@@ -82,6 +85,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         if(played===duration)running=false;
         if(!dragging){az*=Math.exp(-2.1*elapsed);el*=Math.exp(-2.1*elapsed);}
       }
+      track?.update(played,running);
       const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
       const over=sight(played).over;
       shift=back===undefined?over:mixView(shift,Number(back),elapsed);
