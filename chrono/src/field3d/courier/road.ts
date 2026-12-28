@@ -6,7 +6,7 @@ import { team } from './team';
 import { middle } from './middle';
 import { B, P } from '../geometry';
 import { Kit } from '../room/props';
-import { order, loop } from './formation';
+import { order, loop, forwardX, forwardZ, type Motion } from './formation';
 import { atmosphere, type Air } from './air';
 import { rise, surfaceHeight } from './land';
 import { shako } from './portrait';
@@ -118,10 +118,11 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     g.setAttribute('bone', source.getAttribute('bone') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     g.setAttribute('part', source.getAttribute('part') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     // Keep each marcher's phase when an earlier one leaves the frame.
-    const rows = new T.InstancedInterleavedBuffer(new Float32Array(count * 2 * 9), 9).setUsage(T.StreamDrawUsage);
+    const rows = new T.InstancedInterleavedBuffer(new Float32Array(count * 2 * 12), 12).setUsage(T.StreamDrawUsage);
     g.setAttribute('anchor', new T.InterleavedBufferAttribute(rows, 4, 0));
     g.setAttribute('bearing', new T.InterleavedBufferAttribute(rows, 3, 4));
     g.setAttribute('grade', new T.InterleavedBufferAttribute(rows, 2, 7));
+    g.setAttribute('march', new T.InterleavedBufferAttribute(rows, 3, 9));
     const material = new T.ShaderMaterial({
       uniforms: { ...u, time: columnTime }, side: T.DoubleSide, vertexColors: mode === 2,
       vertexShader:/* glsl */`
@@ -136,6 +137,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
         attribute vec4 anchor;
         attribute vec3 bearing;
         attribute vec2 grade;
+        attribute vec3 march;
         varying vec3 pos;
         varying float opacity;
         varying vec3 dye;
@@ -145,7 +147,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
         void main(){
           int b=int(bone+.5);
           float phase=anchor.w*8.33;
-          float t=time*4.55+phase;
+          float t=(time+march.x)*4.55+phase;
+          float pace=min(1.,march.y);
           vec3 p=position;
           int fabric=int(part+.5);
           dye=vec3(.138,.154,.139)*(.86+.19*sin(phase));
@@ -156,9 +159,17 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           if(fabric==${P.headgear}||fabric==${P.boots})dye=vec3(.065,.053,.047);
           if(fabric==${P.steel}||fabric==${P.metal})dye=vec3(.273,.245,.202);
           if(fabric==${P.pack}||fabric==${P.wood}||fabric==${P.hide})dye=vec3(.158,.104,.076);
+          #if KIND == 0 || KIND == 1
+            if(fabric==${P.skin}) dye*=vec3(.93,.89,.85)+vec3(.17,.15,.12)*cos(phase*.77);
+            if(b==${B.head}){
+              p.x*=1.+.087*sin(1.3*phase);
+              float a=.18*sin(phase*.81+time*.36)+march.z*.54;
+              p.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*p.xz;
+            }
+          #endif
           #if KIND == 0
             if (fabric==${P.flash}) p=vec3(0.,1.47,-.036);
-            float sway=.018*sin(t);
+            float sway=.018*sin(t)*pace;
             if(b==${B.musket}){
               float a=.238+.074*sin(phase)+.032*cos(t);
               p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
@@ -166,11 +177,16 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             }
             if((b>=3&&b<=6)||b==26||b==27){
               float d=(b==3||b==4||b==26)?0.:3.14159;
-              float swing=1.-smoothstep(.12,.98,p.y);
+              float swing=pace*(1.-smoothstep(.12,.98,p.y));
               p.z+=.286*sin(t+d)*swing;
               p.y+=.107*max(0.,cos(t+d))*swing;
             }
-            if(b==7||b==8) p.z+=.18*sin(t)*max(0.,1.43-p.y);
+            if(b==7||b==8){
+              p.z+=(.18*sin(t)*pace+.047*sin(phase))*max(0.,1.43-p.y);
+              float lift=march.z*(2.17+.18*sin(time*9.+phase));
+              p.yz=mat2(cos(lift),sin(lift),-sin(lift),cos(lift))*(p.yz-vec2(1.39,0.))+vec2(1.39,0.);
+              p.x-=march.z*.12*smoothstep(.12,.53,-p.z);
+            }
             if(b==9||b==10) p.z-=.19*max(0.,1.19-p.y);
             p.x+=sway*smoothstep(.15,1.26,p.y);
             p.y-=.024*abs(sin(t))*smoothstep(.1,.81,p.y);
@@ -197,7 +213,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             if(b==${B.tail}) p.x+=.083*sin(2.1*time+phase+3.*p.y)*max(0.,1.38-p.y);
             if((b>=14&&b<=21)||(b>=29&&b<=32)){
               float d=(p.x>0.?3.14:.0)+(p.z>.0?1.71:.0);
-              float swing=1.-smoothstep(.13,.96,p.y);
+              float swing=pace*(1.-smoothstep(.13,.96,p.y));
               p.z+=.286*sin(t+d)*swing;
               p.y+=.12*max(.0,cos(t+d))*swing;
             }
@@ -212,7 +228,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             p.x+=.037*sin(phase)*smoothstep(1.06,1.64,p.y);
             dye=pow(color,vec3(.4545))*(1.+.12*sin(phase+3.*p.x));
           #elif KIND == 3
-            float a=-time*.83/.55;
+            float a=-(time+march.x)*.83/.55;
             p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
           #endif
           p.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*p.xz;
@@ -313,13 +329,13 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   shade.renderOrder = -2;
   scene.add(shade);
   const m = new T.Matrix4(), view = new T.Frustum(), bound = new T.Sphere();
-  function at(mesh: ReturnType<typeof line>, i: number, x: number, z: number, height = 1, angle = 0, lift = 0) {
+  function at(mesh: ReturnType<typeof line>, i: number, x: number, z: number, height = 1, angle = 0, lift = 0, motion?: Motion) {
     if (Math.abs(x - camera.position.x) > 48 || Math.abs(z - camera.position.z) > 48) return;
     const y = surfaceHeight(x, z) + lift;
     bound.center.set(x, y + (mesh === wheels ? 0 : 1), z);
     bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught ? 2.22 : 1.84;
     if (!view.intersectsSphere(bound)) return;
-    const buffer = mesh.rows.array, j = mesh.count++ * 9;
+    const buffer = mesh.rows.array, j = mesh.count++ * 12;
     buffer[j] = x; buffer[j + 1] = y; buffer[j + 2] = z; buffer[j + 3] = i;
     buffer[j + 4] = Math.cos(heading + angle);
     buffer[j + 5] = Math.sin(heading + angle);
@@ -327,6 +343,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     const sx = surfaceHeight(x + .5, z) - surfaceHeight(x - .5, z);
     const sz = surfaceHeight(x, z + .5) - surfaceHeight(x, z - .5);
     buffer[j + 7] = sx; buffer[j + 8] = sz;
+    buffer[j + 9] = motion?.lag ?? 0;
+    buffer[j + 10] = motion?.pace ?? 1;
+    buffer[j + 11] = motion?.signal ?? 0;
     if (mesh !== wheels) {
       const a = prints.array, first = 7 * contact.instanceCount++;
       a[first] = x; a[first + 1] = y; a[first + 2] = z;
@@ -335,29 +354,34 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       a[first + 6] = mesh === train ? .95 : .43;
     }
   }
-  return (t: number) => {
+  return (t: number, motion?: Motion[]) => {
     columnTime.value = t;
     camera.updateMatrixWorld();
     view.setFromProjectionMatrix(m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     for (const mesh of groups) mesh.count = 0;
-    const advance = .83 * t;
     contact.instanceCount = 0;
-    // Repeat beyond the fog instead of teleporting a wagon across the
-    // visible road at x=26. The nearest copy supplies the collision hull.
+    // Repeat through the fog, retaining the delay, path and wheel phase
+    // of the instance used by Passage for collisions on the near road.
     const eye = camera.position.x;
     for (let i = 0; i < order.length; i++) {
-      const o = order[i], first = loop(o.x + advance, eye);
-      for (let x = first - 52; x <= first + 53; x += 52)
-        at(walking, i, x, -19.52 - .19 * x + o.z, o.h, o.turn + .087 * Math.sin(1.15 * t + i));
+      const o = order[i], move = motion?.[i];
+      const first = loop(o.x + .83 * (t + (move?.lag ?? 0)), eye);
+      for (let x = first - 52; x <= first + 53; x += 52) {
+        const angle = o.turn + .087 * Math.sin(1.15 * t + i) + (move?.angle ?? 0);
+        at(walking, i, x, -19.52 - .19 * x + o.z + (move?.side ?? 0), o.h, angle, 0, move);
+      }
     }
     for (let i = 0; i < 4; i++) {
-      const first = loop(advance - .32 + i * 13, eye);
+      const move = motion?.[order.length + i], angle = move?.angle ?? 0;
+      const first = loop(.83 * (t + (move?.lag ?? 0)) - .32 + i * 13, eye);
+      const fx = forwardX(angle), fz = forwardZ(angle);
       for (let x = first - 52; x <= first + 53; x += 52) {
-        const z = -16.28 - .19 * x;
-        at(train, i, x, z); at(draught, i, x + 2.46, z - .467);
+        const z = -16.28 - .19 * x + (move?.side ?? 0);
+        at(train, i, x, z, 1, angle, 0, move);
+        at(draught, i, x + 2.46 * fx, z + 2.46 * fz, 1, angle, 0, move);
         for (let j = 0; j < 4; j++) {
           const dx = j < 2 ? -.66 : .66, dz = j % 2 ? -.66 : .66;
-          at(wheels, i * 4 + j, x + dx + .19 * dz, z + dz - .19 * dx, 1, 0, .55);
+          at(wheels, i * 4 + j, x + fx * dx - fz * dz, z + fz * dx + fx * dz, 1, angle, .55, move);
         }
       }
     }

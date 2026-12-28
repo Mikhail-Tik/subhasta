@@ -2,7 +2,6 @@ import { stand } from '../src/field3d/courier/company';
 import { skeleton } from '../src/field3d/courier/skins';
 import { plantBoots } from '../src/field3d/courier/portrait';
 import { places } from '../src/field3d/courier/places';
-import { rise } from '../src/field3d/courier/land';
 import { Carving, LEATHER, MANE } from '../src/field3d/courier/carving';
 import { Reactions, voices } from '../src/field3d/courier/reactions';
 import { visit } from '../src/field3d/courier/visits';
@@ -13,13 +12,13 @@ import { describe, expect, it } from 'vitest';
 import { morning } from '../src/field3d/courier/air';
 import { meadow } from '../src/field3d/courier/meadow';
 import { course } from '../src/field3d/courier/course';
-import { column } from '../src/field3d/courier/formation';
+import { column, order } from '../src/field3d/courier/formation';
 import { Journey } from '../src/field3d/courier/journey';
 import { fires } from '../src/field3d/courier/camp';
 import { repair } from '../src/field3d/courier/repair';
 import { team } from '../src/field3d/courier/team';
 import { middle } from '../src/field3d/courier/middle';
-import { floorAt, land, surfaceHeight } from '../src/field3d/courier/land';
+import { floorAt, land, rise, surfaceHeight } from '../src/field3d/courier/land';
 import { legs } from '../src/field3d/courier/legs';
 import { canStand, headings, mountTime, origin, pass, Ride, tick, type Obstacle, type Gait } from '../src/field3d/courier/ride';
 
@@ -453,5 +452,43 @@ describe('G-4 · saddle lens and ground contact', () => {
       expect(Math.abs(high.x)).toBeGreaterThan(.55);
       expect(Math.abs((high.x - low.x) * camera.aspect / (high.y - low.y))).toBeLessThan(.1);
     }
+  });
+});
+
+describe('G-4 · an obstruction across the column', () => {
+  it('diverts locally, signals and closes ranks without clipping the horse or the next file', () => {
+    const j = new Journey(items), traffic = column();
+    j.advance(29 * .075);
+    j.advance(14 * .075, 1);
+    j.target = 2;
+    j.advance(81 * .075);
+    j.target = 0;
+    const r = j.ride, start = r.columnTime;
+    let warned = false, slowed = false, passing = false, margin = Infinity;
+    const motion = r.passage.motion;
+    const first = (i: number) => i < order.length ? i : order.length + (i - order.length) * 4;
+    for (let n = 0; n < 12 * 120; n++) {
+      j.advance(tick);
+      const who = traffic(r.columnTime, r.x, motion);
+      expect(canStand(r.x, r.z, r.yaw, who)).toBe(true);
+      for (let i = 0; i < motion.length; i++) {
+        const m = motion[i], dx = who[first(i)][0] - r.x;
+        if (m.signal > .75) warned = true;
+        if (dx < -1.5 && m.pace < .85) slowed = true;
+        if (dx > .4 && dx < 1 && Math.abs(m.side) > .25 && m.pace > .55) passing = true;
+        if (Math.abs(dx) > 11) continue;
+        for (let a = first(i); a < first(i + 1); a++) {
+          const [x, z, radius] = who[a];
+          for (let b = first(i + 1); b < who.length; b++) {
+            const o = who[b];
+            if (Math.abs(o[0] - x) < 2)
+              margin = Math.min(margin, Math.hypot(o[0] - x, o[1] - z) - radius - o[2]);
+          }
+        }
+      }
+    }
+    expect(r.columnTime - start).toBeCloseTo(12, 5);
+    expect(margin).toBeGreaterThanOrEqual(-1e-8);
+    expect([warned, slowed, passing]).toEqual([true, true, true]);
   });
 });

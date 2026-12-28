@@ -88,7 +88,7 @@ export async function startCourier(host: HTMLElement) {
     }
     leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
     mist.update(bit);
-    atFire(s, ride?.columnTime, false, ride?.reactions);
+    atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion);
   }
   function draw(seconds: number) {
     const arrival = smooth(journey.ride.arrival);
