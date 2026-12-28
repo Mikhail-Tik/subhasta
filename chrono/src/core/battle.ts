@@ -88,8 +88,12 @@ export interface UnitAt {
 }
 
 interface Leg { stage: Stage; t: number; len: number; v: number; gait?: HorseGait }
+/** L-81: who holds a place holds it till the withdrawal: he stands where he is and goes so as to be at the next place by its hour. (A withdrawal already under way
+ *  goes on at once, as any other move does.) */
+export const holds = (from: BattleUnit['positions'][number]['state'], to: BattleUnit['positions'][number]['state']): boolean => to === 'withdrawing' && from !== 'withdrawing';
+
 /** The stages of a stretch of `D` metres in `T` seconds, in order from its first record (their times sum to `T`). */
-export function legPlan(D: number, T: number, attack: boolean, horse: boolean, bridge = false): Leg[] {
+export function legPlan(D: number, T: number, attack: boolean, horse: boolean, bridge = false, hold = false): Leg[] {
   if (D < 1 || T <= 0) return [{ stage: 'halt', t: Math.max(0, T), len: 0, v: 0 }];
   /* over a bridge to an attack (L-69): one long column of route, on the move from the first minute to the last — there is no other
      way to bring a division over one bridge */
@@ -119,7 +123,7 @@ export function legPlan(D: number, T: number, attack: boolean, horse: boolean, b
       const p = fit(legs, 'wait');
       if (p) return p;
     } else {
-      const p = fit([go('route', D, DRILL.walk, 'walk')], null);
+      const p = fit([go('route', D, DRILL.walk, 'walk')], hold ? 'wait' : null);
       if (p) return p;
     }
   } else if (attack) {
@@ -137,7 +141,7 @@ export function legPlan(D: number, T: number, attack: boolean, horse: boolean, b
     for (const legs of plans) { const p = fit(legs, 'wait'); if (p) return p; }
   } else {
     plans = [[pause('form'), go('route', D, ROUTE_SPEED), pause('deploy')], [go('route', D, ROUTE_SPEED)]];
-    for (const legs of plans) { const p = fit(legs, null); if (p) return p; }
+    for (const legs of plans) { const p = fit(legs, hold ? 'wait' : null); if (p) return p; }
   }
   /* the records ask for more than the drill: the even pace they ask */
   const v = D / T;
@@ -145,8 +149,8 @@ export function legPlan(D: number, T: number, attack: boolean, horse: boolean, b
 }
 
 /** Where along a stretch of `D` metres a unit is after `tau` of its `T` seconds (0..1), its speed (m/s), its pace and its stage. */
-export function paceAlong(D: number, T: number, tau: number, attack: boolean, horse: boolean, bridge = false): { f: number; speed: number; pace: UnitAt['pace']; gait?: HorseGait; stage: Stage; stageAt: number; stageLength: number } {
-  const plan = legPlan(D, T, attack, horse, bridge);
+export function paceAlong(D: number, T: number, tau: number, attack: boolean, horse: boolean, bridge = false, hold = false): { f: number; speed: number; pace: UnitAt['pace']; gait?: HorseGait; stage: Stage; stageAt: number; stageLength: number } {
+  const plan = legPlan(D, T, attack, horse, bridge, hold);
   let t = Math.max(0, tau), done = 0;
   for (let k = 0; k < plan.length; k++) {
     const l = plan[k]!;
@@ -227,15 +231,16 @@ export function unitsAt(b: TacticalBattle, minutes: number): UnitAt[] {
     let i = 0;
     while (i < pos.length - 1 && pos[i + 1]!.m <= minutes) i++;
     const a = pos[i]!, nb = pos[i + 1];
-    const moving = !!nb && minutes > a.m && (nb.q.state === 'attacking' || nb.q.state === 'withdrawing' || a.q.state === 'attacking');
+    let moving = !!nb && minutes > a.m && (nb.q.state === 'attacking' || nb.q.state === 'withdrawing' || a.q.state === 'attacking');
     const horse = u.arm === 'cavalry' || u.arm === 'cossacks';
     let f = 0, speed = 0, pace: UnitAt['pace'] = 'stand', gait: HorseGait | undefined, D = 0;
     let stage: Stage = 'halt', stageAt = (minutes - a.m) * 60, stageLength = Infinity;
     const way = nb ? legWays(b, u)[i]! : null;
     if (nb && way) {
       D = way.D;
-      const p = paceAlong(D, Math.max(1, nb.m - a.m) * 60, (minutes - a.m) * 60, nb.q.state === 'attacking', horse, !!way.via);
+      const p = paceAlong(D, Math.max(1, nb.m - a.m) * 60, (minutes - a.m) * 60, nb.q.state === 'attacking', horse, !!way.via, holds(a.q.state, nb.q.state));
       f = p.f; speed = p.speed; pace = p.pace; gait = p.gait; stage = p.stage; stageAt = p.stageAt; stageLength = p.stageLength;
+      if (stage === 'wait' && holds(a.q.state, nb.q.state)) moving = false;     // it holds its place still
     }
     const { lat, lng, passed } = nb && way ? along(a.q.coord, nb.q.coord, way, f) : { ...a.q.coord, passed: 0 }, via = way?.via ?? [];
     out.push({

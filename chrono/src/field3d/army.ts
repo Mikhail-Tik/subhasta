@@ -12,7 +12,7 @@
      · the uniform — the cartridge's plate of the same side and arm, as a sample (the plate is named on the page).
    Everything here is a function of the battle's time in seconds: a frame at 07:42:10 is the same however it was reached. */
 import * as THREE from 'three';
-import { DRILL, legPlan, legWays, QUICK_SPEED, ROUTE_SPEED, STALE_MINUTES, type Stage, unitsAt, type UnitAt } from '../core/battle';
+import { DRILL, holds, legPlan, legWays, QUICK_SPEED, ROUTE_SPEED, STALE_MINUTES, type Stage, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { isoToJdn } from '../core/calendar';
 import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing, UniformPlate } from '../types/chronoglobe';
@@ -384,7 +384,7 @@ export class Army {
       /* the leg's timing by the same measure as core/battle.ts; its length on this ground for the odometer */
       const a = recs[i]!, c = recs[i + 1]!, D = Math.hypot(c.x - a.x, c.z - a.z), T = Math.max(1, c.m - a.m) * 60, attack = c.state === 'attacking';
       const way = legWays(this.b, u)[i]!, ends = way.via?.map((q) => g.toLocal(q.lat, q.lng)), deck = ends && g.roads?.deckNear({ x: (ends[0]!.x + ends[1]!.x) / 2, z: (ends[0]!.z + ends[1]!.z) / 2 });
-      const st = legPlan(way.D, T, attack, horse, !!way.via);
+      const st = legPlan(way.D, T, attack, horse, !!way.via, holds(a.state, c.state));
       let t = a.m * 60, move0 = Infinity, move1 = a.m * 60, go0 = Infinity, go1 = a.m * 60, firstLen = 0;
       for (const l of st) {
         if (l.stage !== 'wait' && l.stage !== 'halt' && move0 === Infinity) move0 = t;
@@ -1161,6 +1161,8 @@ export class Army {
       }
       if (onFoot && part.kind !== 'crew' || part.kind === 'horse') this.living(a, part, pose, p, i, sec, this.enemyNear(a, sec), at);
       if (part.kind === 'foot' && pose.form === 'line' && !pose.formTo && !pose.scatter && !under && !now) { this.leave(a, part, pose, p, i, sec); home = { x: pose.x, z: pose.z, yaw: pose.yaw }; if (!this.waved(part, pose, sec)) this.struck(part, pose, sec); }
+      /* L-81: called in before the battalion forms for the road, and not in yet when it does: the company goes straight to where the column will stand */
+      if (part.kind === 'skirm' && now?.over && skirm.back && skirm.k > 0 && sec < now.over.form && this.skirmishOut(a, now.over.form).k > 0) pose = this.onBridge(part, now, at, now.over.form + 1e-3, base);
       if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, lay, this.ahead.get(a)![under || now ? i : k0 + 1]![k]!, skirm.k <= 0 && !!pose.formTo && this.skirmishOut(a, sec - pose.blend! * pose.span!).k > 0);
       if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
       return { pose, engaged, ...(home ? { home } : {}) };

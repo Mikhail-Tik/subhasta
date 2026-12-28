@@ -661,6 +661,7 @@ for b in B.get('battles', []):
             if not qp or not hh or q.get('lat') is None: continue
             if label and 'ноч' in label and iso(d) and d > b['date_ns']: hh = '01:00'      # the night after the battle's day
             r = {'time': hh, 'coord': {'lat': q['lat'], 'lng': q['lng']}, 'state': q.get('state') if q.get('state') in STATES else 'deployed', 'placed': cut(placed_ru(q.get('coord_source') or 'по описанию источника'), 220), 'provenance': qp}
+            if q.get('evidence') in ('documented', 'mentioned', 'reconstruction'): r['evidence'] = q['evidence']      # L-81: a place that is our own guess says so
             if label: r['timeLabel'] = cut(label, 80)
             if iso(d) and d != b['date_ns']: r['date'] = d
             pos.append(r)
