@@ -1567,7 +1567,7 @@
 - status: claimed
 - owner: codex-opus (полоса L) · 2026-12-28 UTC
 - branch: `codex-opus/L-92-plume`
-- files: `data/research/v40/raw/material_ru.json` (лист `ru-grenadier-1807`: часть «султан»), `chrono/src/data/eras/1812/uniforms.generated.json` (сборкой `tools/gen_depth_1812.py`), `chrono/src/field3d/army.ts` (строка справки), `chrono/tests/plates.test.ts`. Султан средней детализации — в `geometry.ts`, он в списках L-84 и L-85: берусь, когда файл освободят.
+- files: `data/research/v40/raw/material_ru.json` (лист `ru-grenadier-1807`: часть «султан»), `chrono/src/data/eras/1812/uniforms.generated.json` (сборкой `tools/gen_depth_1812.py`), `chrono/src/field3d/army.ts` (строка справки), `chrono/tests/plates.test.ts`. `chrono/src/field3d/geometry.ts` — только султан (в Z-7 он оставлен за L-92).
 - note: источник — Висковатов, ч. 10 (СПб., 1900), с. 214 и 216: у рядовых гренадерских полков чёрные волосяные султаны, новые — с 4 февраля 1811 года (`data/research/v91/viskovatov_kit_1812.json`, V). Свидетельства, что их не снимали 26 августа, не нашёл: ношение в этот день — реконструкция, так и будет сказано в справке поля.
 - evidence: `audit/frames/F-44/1-ahead.jpg` (ветка `codex-fable/F-44-ranks`): люди вблизи одеты как `grenadier-coat-1812`
   (`room/people.ts`, Висковатов, ч. 10) — кивер с чёрным султаном; толпа рисует `ru-2-comb-gren` с `cut.plume: false`. Где ряды людей
