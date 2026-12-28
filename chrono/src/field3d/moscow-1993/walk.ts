@@ -19,7 +19,7 @@ export type Item=0|1|2|3|4;
 export const quiet={forward:0,side:0,turn:0,tilt:0,low:false,lean:false};
 export type Motion=typeof quiet;
 export const storySecond=(t:number)=>t-reportAt+fire;
-export const crossing=(seconds:number)=>Math.min(5.6,Math.max(-1.6,seconds)*.755);
+export const crossing=(seconds:number)=>Math.min(5.01,Math.max(-1.6,seconds)*.755);
 export const byRail=(u:number,v:number)=>u>=-13.35 && v>.57;
 
 export class Walk {
@@ -106,6 +106,7 @@ export class Walk {
       a.x+=dx*k;a.z+=dz*k;
       a.yaw=turn(a.yaw,Math.atan2(-dx,-dz),Math.min(1,dt*6));
     }
+    else a.yaw=turn(a.yaw,Math.atan2(a.x-this.point.x,a.z-this.point.z),Math.min(1,dt*3));
     if(toBridge(a.x,a.z).u< -16.9){
       a.walk=false;this.helped=true;
       if(!this.last&&!this.item) this.listen(3,'Женщина в шарфе','Спасибо. Я дальше сама.');
@@ -192,9 +193,10 @@ export class Walk {
     const start=arrivals([x,1.65,z],muzzle).blast;
     const t=this.time-reportAt-start,brace=shock(t);
     const sway=.031*Math.sin(step)*walking;
-    const at:Point=[x+Math.cos(this.yaw)*sway,
+    const forward=.211*ramp(-this.pitch,.8,1.5);
+    const at:Point=[x+Math.cos(this.yaw)*sway-Math.sin(this.yaw)*forward,
       1.65+floor-.565*this.low-.205*this.lean-.087*brace+.018*Math.sin(2*step)*walking+.004*Math.sin(this.time*2.34),
-      z-Math.sin(this.yaw)*sway];
+      z-Math.sin(this.yaw)*sway-Math.cos(this.yaw)*forward];
     return {at,step,roll:.006*walking*Math.sin(step)+.013*brace,
       pitch:this.pitch+.0024*Math.cos(this.time*1.46)+brace*(.034*Math.cos(81*t)-.046),yaw:this.yaw+.012*brace*Math.sin(t*81)};
   }

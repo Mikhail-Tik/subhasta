@@ -8,6 +8,7 @@ import { smoke, discharge } from './smoke';
 import { witnesses } from './witnesses';
 import { StreetSound } from './sound';
 import { duration, fire, length, moment, ramp, reportAt } from './moment';
+import { follow } from './replay';
 import { approach } from './approach';
 import { Walk, quiet, storySecond, type Motion, type Item } from './walk';
 import { body } from './body';
@@ -27,6 +28,16 @@ const tanks=armour(scene), shot=discharge(scene,tanks.muzzle);
 const person=body(scene,camera), hold=pockets(camera);
 let visitor:Walk|undefined,sound:StreetSound|undefined;
 const motion=controls(()=>visitor);
+let replay=location.hash==='#prohod';
+if(replay)play.textContent='Показать проход со звуком · 3 минуты';
+function advance(w:Walk,t:number){
+  if(replay)follow(w,t);
+  else w.advance(t,motion());
+}
+function intervene(){if(visitor)replay=false;}
+canvas.addEventListener('pointerdown',intervene);
+window.addEventListener('keydown',intervene);
+el('things').addEventListener('click',intervene);
 let voice='',running=false,frozen=false,solo=false,position=0;
 const framing=(fov:number)=>{
   camera.fov=2*Math.atan(Math.tan(fov*Math.PI/360)*Math.max(1,1.52/camera.aspect))*180/Math.PI;
@@ -36,7 +47,7 @@ const framing=(fov:number)=>{
 function world(seconds:number,w?:Walk){
   const dt=seconds-fire;
   billow(seconds);
-  move(seconds,{speaker:w?.speaker,escort:w?.companion});
+  move(seconds,{speaker:w?.speaker,listener:w?.point,speakingFor:w?w.time-w.since:0,escort:w?.companion});
   tanks.update(dt);shot(dt);
   person(w);hold(w);
 }
@@ -81,6 +92,7 @@ function resize(){
   else visit(new Walk(),true);
 }
 window.addEventListener('resize',resize);
+canvas.addEventListener('webglcontextrestored',resize);
 resize();
 play.disabled=silent.disabled=false;
 
@@ -107,13 +119,13 @@ function tick(){
     const at=flash+offset;
     if(shown<at && now>=at){
       shown=at;
-      if(visitor){visitor.advance(shown,motion());visit(visitor);}
+      if(visitor){advance(visitor,shown);visit(visitor);}
       else frame(shown/length);
       requestAnimationFrame(tick);return;
     }
   }
   shown=now;
-  if(visitor){visitor.advance(shown,motion());visit(visitor);}
+  if(visitor){advance(visitor,shown);visit(visitor);}
   else frame(shown/length);
   if(now<total)requestAnimationFrame(tick);
   else{
@@ -163,6 +175,13 @@ if(new URLSearchParams(location.search).has('capture')){
       walk.advance(t,{...quiet,...keys});
       return {u:walk.u,v:walk.v,yaw:walk.yaw,pitch:walk.pitch,speaker:walk.speaker,helped:walk.helped,
         asked:walk.asked,turned:walk.turned,lean:walk.lean,auto:walk.auto};
+    },
+    moscowRecord:(t:number)=>{
+      if(t<walk.time)reset();
+      follow(walk,t);
+      const info=visit(walk);
+      if(t>=duration)end(walk,true);
+      return {...info,speaker:walk.speaker,object:walk.item,helped:walk.helped};
     },
     moscowVisit:(t:number)=>{
       if(t<walk.time)reset();

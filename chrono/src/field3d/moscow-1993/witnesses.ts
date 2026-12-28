@@ -140,9 +140,17 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
     }
   }
   if(p.cap) {
-    b.oval([0,.082,-.01],[.109,.068,.141],0x3e3a36,24,[.16,0,.028]);
-    b.oval([0,.049,-.089],[.09,.009,.083],0x322d26,20,[.095,0,0]);
-    b.oval([0,.146,.002],[.009,.007,.009],0x322d26);
+    b.oval([0,.082,-.011],[.107,.052,.136],0x49433b,28,[-.156,0,.028]);
+    for(const a of [.25,1.12,1.99,2.87,3.77,4.71,5.56]){
+      const path:Point[]=[];
+      for(let j=0;j<9;j++){
+        const t=j*.192,r=Math.sin(t),z=.137*r*Math.sin(a);
+        path.push([.108*r*Math.cos(a),.083+.052*Math.cos(t)+.156*z,z-.011]);
+      }
+      b.wire(path,.00135,0x362e29,10);
+    }
+    b.oval([0,.049,-.089],[.085,.005,.068],0x322d26,20,[.095,0,0]);
+    b.oval([0,.134,-.011],[.009,.007,.009],0x322d26);
   }
   if(p.id===1 || p.id===5) {
     for(const s of [-1,1]) {
@@ -306,7 +314,7 @@ function distant(persons:Person[],scene:T.Scene){
   };
 }
 
-export interface Nearby { speaker?:number; escort?:{x:number;z:number;yaw:number;walk:boolean} }
+export interface Nearby { speaker?:number; listener?:{x:number;z:number}; speakingFor?:number; escort?:{x:number;z:number;yaw:number;walk:boolean} }
 export function witnesses(scene:T.Scene){
   const crowd=people();
   const close=crowd.slice(0,11).map(p=>make(p,scene));
@@ -326,7 +334,7 @@ export function witnesses(scene:T.Scene){
       const bend=(pose==='duck'?.084:0)+jolt*.19+protect*.53;
       const talk=live.speaker===id || (id===6 && dt<-.12);
       const follow=id===3?live.escort:undefined;
-      const walk=follow?.walk||(pose==="hurry" && seconds<7.42);
+      const walk=follow?.walk||(pose==="hurry" && seconds<6.64);
       const step=walk?Math.sin(time*3.55):0;
       const stride=step*.32;
       const down=protect*.72+.18*jolt;
@@ -334,16 +342,21 @@ export function witnesses(scene:T.Scene){
       const x=follow?.x??p.x+dx,z=follow?.z??p.z-.1*dx;
       actor.position.set(x,ground(x,z),z);
       actor.rotation.y=follow?.yaw??p.body;
-      if(pose==="hurry") actor.rotation.y+=1.23*ramp(seconds,7.1,8.2);
+      if(pose==="hurry") actor.rotation.y-=1.23*ramp(seconds,6.31,7.67);
       rig.pelvis.position.y=.90-.816*(1-Math.cos(down))-.041*step*step;
       rig.pelvis.position.z=-.021+.088*protect;
       rig.waist.rotation.set(-.035-bend*.62,.044*Math.sin(time),.015*Math.sin(time*.96));
       rig.chest.rotation.set(-.008*Math.sin(time)-bend*.49,turn*.41-.24*stride,id%2?.021:-.02);
       let glance=p.gaze-p.body;
-      if(follow)glance=0;
+      if(follow||id===5&&seconds>8)glance=0;
       else if(id===4) glance-=.84*ramp(t,-.3,.08)*(1-ramp(t,.35,.78));
       else if(id===3) glance+=.46*protect;
       else if(id===6) glance-=.27*turn;
+      if(live.speaker===id&&live.listener&&!follow){
+        const target=Math.atan2(x-live.listener.x,z-live.listener.z)-actor.rotation.y;
+        const delta=Math.atan2(Math.sin(target-glance),Math.cos(target-glance));
+        glance+=Math.max(-.7,Math.min(.7,delta))*.79*ramp(live.speakingFor??0,0,.92);
+      }
       const blink=shock(((seconds+id*.41)%3.61+3.61)%3.61*3)*1.6;
       rig.eyes.scale.y=Math.max(.018,1-Math.max(blink,jolt*1.32));
       rig.mouth.position.y=.029-(talk?.006*(.5+.5*Math.cos(time*15)):.0015*(id===3?1:0));

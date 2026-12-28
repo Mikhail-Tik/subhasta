@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { Batch, tint, random, type Point } from './forms';
+import { Batch, tint, random, paint, type Point } from './forms';
 
 // Reverse view in coordinates of the span. The geography beyond the
 // photographed approach is compressed. No shop names or dated posters.
@@ -26,7 +26,21 @@ export function approach(span:T.Group) {
   city.box([-273,-7.15,-92],[297,13.5,197],0x776356);
   city.box([-74,-7.29,-94],[151,13.5,116],0x736255);
   city.box([38,-1.26,-17],[259,2,37.7],0x6a6867);
-  city.box([-100,-7.03,50],[171.7,13.88,98],0x8d7961);
+  city.box([-100,-7.03,135],[171.7,13.88,268],0x8d7961);
+  city.box([-211,-7.35,164],[116,13.88,371],0x827462);
+  for(let j=0;j<15;j++){
+    for(let k=0;k<45;k++) city.box([-14.12,-.44-j*.918,4.2+k*5.8+(j%2)*2.8],[.278,.89,5.77],tint(0x907f6d,.55+rand()*.46));
+  }
+  const ripple=paint(512,ctx=>{
+    ctx.fillStyle='#617989';ctx.fillRect(0,0,512,512);
+    for(let j=0;j<8400;j++){
+      ctx.fillStyle=rand()<.51?'#d8e1e633':'#162e3c24';
+      ctx.fillRect(rand()*512,rand()*512,rand()*21,rand()*2);
+    }
+  });
+  ripple.wrapS=ripple.wrapT=T.RepeatWrapping;ripple.repeat.set(16,24);
+  const water=new T.Mesh(new T.PlaneGeometry(157,263),new T.MeshBasicMaterial({map:ripple}));
+  water.rotation.x=-Math.PI/2;water.position.set(64.5,-13.66,133.53);span.add(water);
   const pavement=span.children[1].clone() as T.Mesh;
   pavement.position.set(-100,-.004,50);
   pavement.scale.set(.51,2.42,1);
@@ -64,6 +78,15 @@ export function approach(span:T.Group) {
         if(close)window(x-w/2,z+v,y,0,-1);
       }
     }
+    if(!close && x<0 && x>-170 && z<40){
+      for(let y=4.5;y<h-1;y+=3.57){
+        b.box([x,y,z],[w+.38,.124,d+.38],tint(paint,1.25));
+        for(let v=-d/2+2;v<d/2-2;v+=9.24){
+          b.box([x+w/2+.45,y-2.12,z+v],[1.11,.17,3.7],0x968878);
+          b.box([x+w/2+1.018,y-1.62,z+v],[.094,.89,3.7],tint(0x887465,.58+rand()));
+        }
+      }
+    }
     if(close){
       for(let j=0;j<=23;j++){
         b.box([x,j*.58+.26,z],[w+.024,.555,d+.035],tint(paint,.9+rand()*.13));
@@ -96,12 +119,30 @@ export function approach(span:T.Group) {
   for(const [x,z,w,d,h,c] of [[214,-62,41,46,28,0xccb39f],[249,-15,31,44,38,0xc4b9a8],
     [183,31,25,29,13,0xb88973],[208,58,22,19,28,0xcbba93],[224,102,48,54,36,0xb3acaa],
     [273,171,19,108,41,0xa69788],[303,61,36,96,36,0xd3c0ae]])block(x,z,w,d,h,c);
-  for(let j=0;j<94;j++){
-    const z=rand()*253-97,h=rand()*6.1+4.7,u=146+rand()*8;
-    city.rod([u,-1,z],[u,5,z],.25,iron,.137);
-    for(let i=0;i<7;i++)city.oval([u+rand()*3,h+rand()*4-1,z+rand()*5],[1.59,2.46,2.04],
-      tint(j%4?0x706e3b:0xb27535,.45+rand()*.84),6);
+  const crowns=new Batch(),plane=new T.PlaneGeometry();
+  const leaf=paint(128,ctx=>{
+    for(let i=0;i<1890;i++){
+      const a=rand()*6.284,r=rand()**.54*58;
+      ctx.fillStyle='rgba(255,255,251,'+(1-.43*r/61)+')';
+      ctx.fillRect(62+r*Math.cos(a),62+r*Math.sin(a),1.6+rand()*4.1,1.3+rand()*4);
+    }
+  });
+  for(let j=0;j<74;j++){
+    const z=rand()*263-95,h=rand()*5.7+5.2,u=155+rand()*7;
+    city.rod([u,-1,z],[u,h,z],.205,iron,.078);
+    const hue=[0x7c7638,0xb58633,0x99672f,0x565b2c][j%4];
+    for(let i=0;i<76;i++){
+      const y=h+rand()*6-2,angle=rand()*6.28,r=rand()**.6*(3.65-Math.abs(h+2-y)*.36);
+      const tip:Point=[u+r*Math.cos(angle),y,z+r*Math.sin(angle)];
+      if(i%8===0)city.rod([u,h-4,z],tip,.076,0x48332a,.019,4);
+      const k=1.28+rand()*2.55;
+      crowns.add(plane,tint(hue,.34+rand()*.77+.076*(y-h)),tip,[k,k,1],[0,-1.54+rand(),rand()*6]);
+    }
   }
+  const leaves=crowns.mesh(span,false,new T.MeshBasicMaterial({map:leaf,vertexColors:true,alphaTest:.6,side:T.DoubleSide}));
+  const uv=new Float32Array(leaves.geometry.attributes.position.count*2);
+  for(let i=0;i<uv.length;i+=8)uv.set([0,1,1,1,0,0,1,0],i);
+  leaves.geometry.setAttribute('uv',new T.BufferAttribute(uv,2));
   // October crowns and bare branches beyond the parapet.
   for(const [x,z] of [[-15.5,5.2],[-15.2,12],[-35,7.2],[-39,15],[-28,24],[-40,32],[-59,-38],[-71,-42]]){
     const trunk:Point=[x,3.1,z];
@@ -109,13 +150,26 @@ export function approach(span:T.Group) {
     for(let j=0;j<15;j++){
       const a=rand()*6.28,r=.87+rand()*2.13;
       const tip:Point=[x+r*Math.sin(a),6+rand()*5,z+Math.cos(a)*r];
-      yard.rod(trunk,tip,.071,0x5d4432,.008,6);
+      const fork:Point=[x+r*.48*Math.sin(a),4.6+rand()*1.26,z+Math.cos(a)*r*.41];
+      yard.rod(trunk,fork,.071,0x5d4432,.053,6);
+      yard.rod(fork,tip,.053,0x5d4432,.009,6);
       for(let i=0;i<76;i++) {
         const u=(rand()-.5)*2.75,v=(rand()-.5)*2.75;
         yard.oval([tip[0]+u,tip[1]+rand()*2,tip[2]+v],[.133,.22,.17],
           tint(j%2?0xaf863f:0x887935,.32+rand()),4,[rand()*3,rand()*2,rand()*4]);
       }
     }
+  }
+  for(let i=0;i<8;i++){
+    const x=-38-i*14,z=-36.5;
+    city.rod([x,0,z],[x,9.5,z],.155,0x454849,.074,10);
+    city.rod([x,9.5,z],[x,10.36,z+3],.093,0x454849,.074,9);
+    city.oval([x,10.35,z+3.28],[.23,.14,.6],0x867960);
+  }
+  for(let i=0;i<10;i++) {
+    const x=-57-i*12;
+    yard.box([x,.46,-1.54],[11.6,.043,.036],0x938570);
+    for(let k=0;k<4;k++)yard.box([x-4.5+3*k,.23,-1.54],[.058,.47,.058],0x4a4642);
   }
   // Parked saloons away from the crossing.
   for(const [u,v,c] of [[-36,3.5,0x738d91],[-43,4.1,0xb6a482],[-51,3.8,0x792f21]]){

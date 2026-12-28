@@ -32,7 +32,7 @@ function paper(which:number){
       c.fillStyle='#356d7c';print(202,82,'БИЛЕТ БАНКА РОССИИ');
       c.fillStyle='#b37886';print(575,292,'100','bold Georgia',293,359);
       c.fillStyle='#275267';print(718,92,'СТО РУБЛЕЙ','bold Georgia',294,375);
-      print(893,84,'1993','bold Georgia',146);
+      print(880,74,'1993','bold Georgia',150);
       print(897,152,'100','bold Georgia',853);
       c.fillRect(531,587,349,106);
       c.beginPath();c.arc(709,520,86,Math.PI,2*Math.PI);c.fill(); c.fillRect(623,509,172,117);
@@ -109,7 +109,7 @@ function item(i:number){
     const map=paper(i);map.anisotropy=4;
     root.add(new T.Mesh(sheet,new T.MeshBasicMaterial({map,side:T.DoubleSide})));
     if(money){
-      b.box([0,-.087,-.013],[.249,.109,.02],0x4d3020);
+      b.box([0,-.091,-.025],[.249,.109,.02],0x4d3020);
       b.box([0,-.078,.01],[.242,.067,.011],0x603d28);
       for(let k=0;k<36;k++)b.box([-.115+k*.00655,-.051,.016],[.0045,.00078,.001],0xc7a778);
       b.oval([.082,-.082,.016],[.008,.008,.003],0xb6945a);

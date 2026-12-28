@@ -132,3 +132,15 @@ describe('M-1 · прохожий',()=>{
     w.advance(duration,quiet);expect(w.ending).toContain('вдвоём');
   });
 });
+
+import { follow } from '../src/field3d/moscow-1993/replay';
+it('replays all four conversations and four objects using only the ordinary controls',()=>{
+  const w=new Walk();
+  for(const [t,id] of [[20,4],[30,6],[40,5],[50,1],[70,2],[80,3],[90,4],[140,3]]){
+    follow(w,t);
+    expect(t>=50&&t<=90 ? w.item : w.speaker).toBe(id);
+  }
+  follow(w,180);
+  expect(w.watched).toBe(true);
+  expect(w.helped).toBe(true);
+});

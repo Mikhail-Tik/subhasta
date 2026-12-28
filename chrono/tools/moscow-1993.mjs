@@ -1,7 +1,7 @@
 // Independent M-1 entry. Leave the globe and the pack file count untouched.
 import { build, preview } from 'vite';
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { strict as assert } from 'node:assert';
 
@@ -35,28 +35,60 @@ try {
   page.on('request',r=>{ if(r.url()!==address && !/^(data|blob):/.test(r.url())) errors.push(r.url()); });
   page.setDefaultTimeout(150000);
   await page.goto(address);
-  const capture=async seconds=>{
-    const info=await page.evaluate(t=>window.moscowFrame(t),seconds/6);
-    console.log(seconds,info);
+  const base='briefs/moscow-1993/shag-2/';
+  mkdirSync(base+'prohod',{recursive:true});
+  const path=process.argv.slice(2).find(arg=>!arg.startsWith('--'))||base+'posle.png';
+  const mark=async (file,t,id=0,walk=false)=>{
+    const info=await page.evaluate(([t,id,walk])=>walk?window.moscowRecord(t):window.moscowFrame(t/6,id),[t,id,walk]);
+    console.log(file,t,info);
     assert.ok(info.triangles>1000 && info.triangles<=3000000);
     assert.ok(info.calls>0 && info.calls<=200);
-  };
-  await capture(0);
-  await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok()))));
-  const first=process.argv.slice(2).find(arg=>!arg.startsWith('--')) || 'briefs/moscow-1993/most.png';
-  await page.screenshot({path:first,timeout:90000});
-  if(process.argv.includes('--series')) {
-    for(const [seconds,stem] of [[2.035,'vystrel'],[2.34,'posle']]){
-      await capture(seconds);
-      await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok()))));
-      await page.screenshot({path:'briefs/moscow-1993/'+stem+'.png',timeout:90000});
+    if(walk){
+      const person=({20:4,30:6,40:5,140:3})[t], object=({50:1,70:2,80:3,90:4})[t];
+      if(person)assert.equal(info.speaker,person);
+      if(object)assert.equal(info.object,object);
+      if(t===180){
+        assert.ok(info.helped);
+        assert.equal(await page.locator('#counts dt').count(),10);
+      }
     }
-    await page.getByRole('button',{name:'О кадре'}).click();
+    await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok()))));
+    const format=file.endsWith('.jpg')?{type:'jpeg',quality:96}:{type:'png'};
+    await page.screenshot({path:file,timeout:90000,...format});
+  };
+  if(!process.argv.includes('--walk-only'))await mark(path,0);
+  if(process.argv.includes('--series')){
+    copyFileSync('briefs/moscow-1993/most.png',base+'do.png');
+    if(!process.argv.includes('--walk-only')){
+      for(const [t,stem,id] of [
+        [2.024,'01-vspyshka'],[2.14,'02-otkat'],[2.38,'03-popadanie'],[3.28,'04-otklik'],
+        [0,'lico-sharf',3],[0,'lico-sinyaya-kurtka',4],[1,'lico-razgovor',6]
+      ])await mark(base+stem+'.png',t,id);
+    }
+    await page.evaluate(()=>window.moscowReset());
+    for(let t=0;t<=180;t+=10){
+      const file=base+'prohod/'+String(t).padStart(3,'0')+'.jpg';
+      await mark(file,t,0,true);
+      const name=({0:'vhod',70:'gazeta',180:'konec'})[t];
+      if(name)copyFileSync(file,base+name+'.jpg');
+    }
+    await page.evaluate(()=>{window.moscowReset();window.moscowFrame(0)});
+    await page.getByRole('button',{name:'О кадре',exact:true}).click();
     await page.getByRole('dialog').waitFor();
     await page.getByRole('button',{name:'Вернуться на мост'}).click();
+    await page.getByRole('button',{name:'О кадре',exact:true}).click();
     await page.getByRole('button',{name:'Со звуком · один выстрел'}).click();
-    await page.getByRole('button',{name:'Повторить со звуком'}).waitFor();
+    await page.waitForFunction(()=>document.querySelector('#single').textContent==='Повторить со звуком');
     console.log('Playback complete');
+    await page.getByRole('button',{name:'Идти со звуком · 3 минуты'}).click();
+    await page.waitForFunction(()=>!document.querySelector('#mark').hidden);
+    await page.keyboard.press('Digit2');
+    await page.waitForFunction(()=>document.querySelector('#hint').textContent.includes('Московские новости'));
+    await page.keyboard.press('KeyE');
+    await page.keyboard.press('KeyP');
+    await page.getByRole('dialog').waitFor();
+    console.log('Live entrance, object and pause complete');
+    if(process.argv.includes('--measure'))await page.reload();
   }
   if(process.argv.includes('--measure')) {
     const rows=await page.evaluate(async()=>{
@@ -75,6 +107,23 @@ try {
       calls:Math.max(...rows.map(f=>f.calls)),triangles:Math.max(...rows.map(f=>f.triangles))});
     assert.ok(rows.every(f=>f.calls<=200 && f.triangles<=3000000));
     assert.ok(code<=16.7,'M-1: p95 code above 16.7 ms');
+    const journey=await page.evaluate(async()=>{
+      const frames=[];
+      window.moscowReset();
+      for(let i=0;i<48;i++){
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+        const now=i<10?[0,2,4,6,8,8.674,8.79,9.03,9.93,10.44][i]:11+(i-10)*168/37;
+        const start=performance.now(),info=window.moscowRecord(now);
+        frames.push({...info,start,ms:performance.now()-start});
+        if(i%12===11)console.log('M-1: walk '+(i+1)+' / 48');
+      }
+      return frames;
+    });
+    const cost=p95(journey.map(r=>r.ms));
+    console.log({routeFrames:journey.length,codeP95ms:cost,gapP95ms:p95(journey.slice(1).map((r,i)=>r.start-journey[i].start)),
+      calls:Math.max(...journey.map(f=>f.calls)),triangles:Math.max(...journey.map(f=>f.triangles))});
+    assert.ok(journey.every(f=>f.calls<=200&&f.triangles<=3000000));
+    assert.ok(cost<=16.7,'M-1: p95 walk code above 16.7 ms');
   }
   assert.deepEqual(errors,[]);
 } finally { await browser.close(); await server.close(); }
