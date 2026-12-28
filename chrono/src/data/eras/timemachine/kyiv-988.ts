@@ -48,7 +48,7 @@ const HILL = 75;                       // the plateau of the Kyiv hill above the
 const WATER = -0.08;                   // the Dnieper and the Pochaina
 /* the prince's tent on the bank: 7 × 6 m, its door to the river (east) */
 const TENT = { x0: -25, x1: -18, z0: 5, z1: 11, h: 2.4 };
-const CLOTH = 0xbba685, BAND = 0x884e36;
+const CLOTH = 0x948368, BAND = 0x724637;
 
 const fabric: FabricPart[] = [
   /* the ground: the right bank and its low terrace west of the Pochaina, the land south of its mouth, the spit between the two rivers,
@@ -106,7 +106,7 @@ const fabric: FabricPart[] = [
 
 // Personal details are staging, including who carries a child and who waits on dry land.
 const neighbours: NonNullable<RoomScene['people']> = ([
-  ['grandfather', 8.12, 4.24, -127, 1.76, 1.13, 68, false, 'Старик прижал руки к груди.'],
+  ['grandfather', 8.12, 4.24, -127, 1.76, 1.13, 68, false, 'Старик прижал ладонь к груди.'],
   ['little-son', 8.22, 5.43, -89, 1.14, 0.67, 7, false, 'Мальчик обернулся на плач малыша.'],
   ['sister', 6.34, 7.15, -14, 1.58, 1.18, 17, true, 'Девушка подняла подбородок над водой.'],
   ['waiting', -0.63, 3.24, -102, 1.62, 0, 41, true, 'Уже разулась. Стоит у воды и всё не решается.'],

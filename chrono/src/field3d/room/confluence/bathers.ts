@@ -185,3 +185,50 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
     `);
   };
 }
+
+/** Small groups behind the first ranks. Narrow enough for the open footpath between
+ *  the two guards and the door. No borrowed hats or uniforms from a later era. */
+export function witnesses(group:THREE.Group) {
+  const b=new Batch(), r=rng(1067);
+  const knots=[
+    [-6, 1.6, 5], [-7, 5, 4], [-11, 10, 7], [-3.7, 12, 5], [-8, -4, 4],
+    [-14, -1, 7], [-16, 14, 8], [-2, -7, 8], [-9, 20, 9], [-15, -9, 11],
+    [-34, 4, 6], [-39, 11, 8], [-47, 15, 12], [-58, 19, 10],
+  ] as const;
+  atDetail(.24,()=>{
+    for(const [x,z,n] of knots) for(let i=0;i<n;i++) {
+      const id='bank/'+x+'/'+z+'/'+i;
+      const angle=i*2.4, d=.68*Math.sqrt(i), young=r()<.18;
+      const size=young?.63+.18*r():.895+.182*r(), age=young?9:17+r()*52;
+      const {face,seed,old}=faceFor(id,age);
+      const cloth=colour(linen[Math.floor(r()*linen.length)]!, .73+.59*r());
+      const hair=colour(0x3d2c23,.56+1.21*r()).lerp(colour(0xaa9881),old**2);
+      const skin=colour(0xae775b,.78+.5*r());
+      const covered=r()<.43 && !young;
+      const floor=covered?.15:.57+.21*r(), w=.156+.036*r();
+      b.place(x+d*cos(angle),.014,z+d*sin(angle),-1.5+(r()-.5)*2.62,size);
+      b.rod([0,floor,0],[0,.961,0],w+.074,w*.87,cloth,10);
+      b.rod([0,.96,0],[0,1.38,0],w*.85,w,cloth,10);
+      b.rod([0,.948,0],[0,.991,0],w*.93,w*.94,0x513623,10);
+      b.rod([0,1.374,0],[0,1.557,0],.079,.047,skin);
+      const folded=r()<.45;
+      for(const k of [-1,1]) {
+        const foot:Point=[.11*k,.046,.12*k*r()];
+        b.rod(foot,[.075*k,.8,0],.051,.08,0x524234);
+        b.oval(foot,[.051,.057,.123],0x473023,0,0,5);
+        const elbow:Point=[k*(w+.05),1.047,-.083*r()];
+        const wrist:Point=folded?[k*.045,1.19+.11*r(),-.21]:[k*(w+.045),.83,-.16*r()];
+        b.rod([k*w*.79,1.362,0],elbow,.081,.058,cloth);
+        b.rod(elbow,wrist,.064,.039,cloth);
+        b.oval(wrist,[.038,.063,.043],skin,0,0,5);
+      }
+      b.frame.multiply(new THREE.Matrix4().makeTranslation(0,1.548,-.024))
+        .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(r()*.5-.36,r()*1.25-.54,0)));
+      b.add(head(face,skin,hair),0xffffff);
+      b.add(veilOf(face,.012,.05+r()*.024,-.05,-.082-r()*.071,seed),covered?(r()>.7?0x853d2a:0xc1ad8e):hair);
+      for(const k of [-1,1]) b.oval([.032*k,.005,-.081],[.012,.005,.011],0x342318,0,0,5);
+      if(!covered && !young && age>24) b.oval([0,-.072,-.067],[.062,.048+.057*r(),.038],hair,0,0,7);
+    }
+  });
+  solid(group,b.geometry(),'Группы идущих к берегу',true);
+}

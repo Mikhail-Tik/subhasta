@@ -13,15 +13,15 @@ function dugout(b: Batch, length: number, width: number) {
     const z=2*u-1, a=v*Math.PI, beam=width*(1-abs(z)**2.3)**.65+.014;
     return [beam*cos(a),.41+.27*z*z-.67*sin(a),z*length];
   };
-  b.add(surface(38,22,hull,(_,v)=> .57+.38*abs(cos(v*Math.PI)),{open:true}),0x825333);
-  b.add(surface(38,22,(u,v)=>{
+  b.add(surface(28,13,hull,(_,v)=> .57+.38*abs(cos(v*Math.PI)),{open:true}),0x69452e);
+  b.add(surface(28,13,(u,v)=>{
     const [x,y,z]=hull(u,v);
     return [x*.88,y+.115*sin(v*Math.PI),z*.99];
   },()=>1,{open:true}),0x432919);
   for(const side of [0,1]) {
     for(let j=0;j<21;j++) {
       const a=hull(j/21,side), c=hull((j+1)/21,side);
-      b.rod(a,c,.042,.042,0x9a7450);
+      b.rod(a,c,.042,.042,0x896347);
       const [x,y,z]=a, [p,q,l]=c;
       b.rod([x*.97,y-.123,z],[p*.97,q-.123,l],.018,.018,0x49311f,4);
     }
@@ -56,7 +56,7 @@ export function bank(data:RoomScene, group:THREE.Group) {
   shelf.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   shelf.computeVertexNormals();
   b.add(shelf,0xffffff);
-  for(let i=0;i<760;i++){
+  for(let i=0;i<448;i++){
     const x=r()*6-4.5,z=r()*21-5,size=.008+.042*r()**3;
     b.oval([x,.031,z],[size,.39*size,1.3*size],colour(0x77634d,r()+.56),0,0,6);
   }

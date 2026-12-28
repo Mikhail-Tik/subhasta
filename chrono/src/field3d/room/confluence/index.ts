@@ -4,7 +4,7 @@ import { smooth } from '../wind';
 import { riverPlans } from './register';
 import { woodlands } from './trees';
 import { ridge } from './ridge';
-import { bathers, staged } from './bathers';
+import { bathers, staged, witnesses } from './bathers';
 import { river } from './river';
 import { bank } from './bank';
 
@@ -21,6 +21,7 @@ export function confluence(data: RoomScene) {
   ridge(group);
   const trees = woodlands(data,group,clock);
   bathers(separate,group,clock);
+  witnesses(group);
   bank(data,group);
   const water = river(data,group,clock);
   return {

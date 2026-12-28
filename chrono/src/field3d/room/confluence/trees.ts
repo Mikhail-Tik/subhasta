@@ -74,26 +74,26 @@ export function woodlands(data: RoomScene, group: THREE.Group, clock: THREE.IUni
   const light = {value:new THREE.Color()};
   function tree(x:number,z:number,h:number,kind:string) {
     const y = heightAt(x,z), willow = kind==='willow', pine=kind==='pine', near = Math.hypot(x,z)<50;
-    const lift = willow ? .36 : .58, lean = .13*r()-.065;
+    const lift = willow ? .32 : .34+.17*r(), lean = .13*r()-.065;
     const base:Point=[x,y-.45,z], fork:Point=[x+h*lean,y+h*lift,z-.04*h];
-    bark.rod(base,fork,h*(willow?.033:.016),h*.013,kind==='birch'?0xbab099:0x49392a);
-    const tint = colour(pine?0x344130:willow?0x87904d:0x687340).lerp(colour(0x314538),r()*.67);
+    bark.rod(base,fork,h*(willow?.033:.021),h*.013,kind==='birch'?0xbab099:0x49392a,near?9:4);
+    const tint = colour(pine?0x344130:willow?0x738450:0x5d7341).lerp(colour(0x314538),r()*.67);
     const count = near?30:pine?6:10;
     for(let i=0;i<count;i++){
       const a = i*2.4 + .5*r(), u = (i+r())/count;
       const span = h*(pine?.16*(1-u):(.13+r()*.19)*Math.sqrt(1-u*u));
       const tip:Point = [fork[0]+Math.cos(a)*span,y+h*(lift+.07+u*(.9-lift)),fork[2]+Math.sin(a)*span];
-      if (near || i%4===0) {
+      if (near) {
         const mid:Point=[fork[0]*.42+tip[0]*.58,tip[1]-.07*h,fork[2]*.42+tip[2]*.58];
         bark.rod(fork,mid,h*(near?.009:.005),h*.004,0x49372b);
         bark.rod(mid,tip,h*.004,.014,0x554230);
       }
-      const s=h*(pine?.34-.21*u:near?.29:.4)*(.87+.29*r());
+      const s=h*(pine?.34-.21*u:near?.28:.295+.15*r())*(.87+.29*r());
       const c = tint.clone().multiplyScalar((.47+u*.63)*(.8+.33*r())*(1+.23*Math.cos(a)));
       for(let j=0;j<2;j++) shapes[0]!.tuft(tip[0],tip[1]-.39*s,tip[2],s,s*.81,a+j*1.57,c);
       if(willow){
-        const len = h*(.23+r()*.34);
-        for(let j=0;j<3;j++) shapes[1]!.tuft(tip[0]+.08*h*Math.cos(a+j),tip[1]-len,tip[2]+.08*h*Math.sin(a+j),.5*s,len*1.16,a+j,c);
+        const len = h*(.15+r()*.31);
+        for(let j=0;j<2;j++) shapes[1]!.tuft(tip[0]+.08*h*Math.cos(a+j),tip[1]-len,tip[2]+.08*h*Math.sin(a+j),.5*s,len*1.16,a+j,c);
       }
     }
   }
@@ -102,8 +102,17 @@ export function woodlands(data: RoomScene, group: THREE.Group, clock: THREE.IUni
     for(const p of placeGrove(g,seedOf(data.id)+i)) tree(p.x,p.z,p.height,g.tree);
   });
   for (let i=0;i<680;i++) {
-    const x = -221-r()*224, z = (r()-.5)*925;
+    const x = -215-r()*228, z = (r()-.5)*925;
     if(offRoad(x,z)) tree(x,z,6+11*r(),r()<.24?'birch':'oak');
+  }
+  // Saplings in the ravines, broken coppices along the lower street.
+  for (let i=0;i<46;i++) {
+    const x=-46-r()*305, z=(r()-.5)*420;
+    if(x>-75 && z<-43) continue;
+    for(let j=0;j<6;j++){
+      const xx=x+r()*17, zz=z+r()*21;
+      if(offRoad(xx,zz)) tree(xx,zz,2.6+r()*5.4,'oak');
+    }
   }
   solid(group,bark.geometry(),'Стволы и развилки',true);
   const maps = shapes.map(s=>s.finish());

@@ -23,7 +23,8 @@ export function heightAt(x: number, z: number) {
     + 1.1 * bell((z + 135 + 19 * cos(d * .035)) / 28) + .85 * bell((z - 248 + 20 * cos(d * .049)) / 33);
   const face = 75 * t + 4 * t * (1 - t) * (rough * 22 + 5 * sin(z * .075 + d * .021) - 24 * cuts);
   const spur = (a: number, b: number, r: number, h: number) => h * smooth(1, 0, hypot(x - a, z - b) / r);
-  return Math.max(0, edge * face, spur(-420, -640, 285, 62), spur(-700, -930, 330, 56),
+  const perimeter = smooth(180, 256, d) * smooth(1300, 1230, abs(z));
+  return perimeter * Math.max(0, edge * face, spur(-420, -640, 285, 62), spur(-700, -930, 330, 56),
     spur(-485, 605, 322, 52), spur(-620, 940, 380, 63));
 }
 

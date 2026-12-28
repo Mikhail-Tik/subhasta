@@ -1,24 +1,29 @@
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
-import { noise2, seedOf } from '../wind';
+import { noise2, seedOf, smooth } from '../wind';
 
-/** Encode the nearest fixed source of a wake once, in bank coordinates. One lookup,
- *  not one calculation per person for every fragment. The current carries each crest. */
+/** The gradient of each travelling wave has a sine and a cosine component along
+ *  each axis. Sum them at the bank, then advance their phase together on the GPU.
+ *  Interference is continuous even at the midpoint between two swimmers. */
 export function wakes(data:RoomScene) {
-  const size=512, pixels=new Uint8Array(size*size*4);
-  const centres = data.people!.filter(f=>(f.depth||0)>.1&&!f.path||f.dress==='byzantine-clergy');
+  const size=512, field=new Float32Array(size*size*4);
+  const centres = data.people!.filter(f=>((f.depth||0)>.1&&!f.path)||f.dress==='byzantine-clergy');
   for (const {at:[x,z],id} of centres) {
-    const u=x*size/24,v=(z+10)*size/24;
-    for(let j=Math.max(0,Math.floor(v-32));j<Math.min(size,v+32);j++) {
-      for(let i=Math.max(0,Math.floor(u-32));i<Math.min(size,u+32);i++) {
-        const k=(j*size+i)*4;
-        const reach=Math.max(0,1-Math.hypot(i-u,j-v)/32)*255;
-        if(pixels[k+3]!>=reach) continue;
-        pixels[k]=128+3.9*(i-u); pixels[k+1]=128+3.9*(j-v);
-        pixels[k+2]=seedOf(id)%255; pixels[k+3]=reach;
+    const u=x*size/24,v=(z+10)*size/24, seed=seedOf(id)%137;
+    for(let j=Math.max(0,Math.floor(v-34));j<Math.min(size,v+34);j++) {
+      for(let i=Math.max(0,Math.floor(u-34));i<Math.min(size,u+34);i++) {
+        const k=(j*size+i)*4, dx=i+.5-u,dz=j+.5-v;
+        const d=Math.hypot(dx,dz);
+        const reach=smooth(34,2,d)*smooth(1,4,d)/Math.max(1,d);
+        const phase=d*(1.12+.0021*seed)+seed-.14*dz;
+        const a=reach*Math.cos(phase), b=reach*Math.sin(phase);
+        field[k]!+=dx*a; field[k+1]!+=dz*a;
+        field[k+2]!+=dx*b; field[k+3]!+=dz*b;
       }
     }
   }
+  const pixels=new Uint8Array(field.length);
+  for (let i=0;i<pixels.length;i++) pixels[i]=Math.max(0,Math.min(255,Math.round(128+85*field[i]!)));
   const tex=new THREE.DataTexture(pixels,size,size);
   tex.magFilter=tex.minFilter=THREE.LinearFilter;
   tex.needsUpdate=true;
@@ -63,15 +68,15 @@ const surface = /* glsl */ `
     vec3 V=eye/d;
     vec4 a=texture2D(ripples,(p-flow*uT*.64)*vec2(.09,.04));
     vec4 b=texture2D(ripples,(p.yx-flow.yx*uT*.88)*vec2(.28,.52)+a.rg*.05);
-    vec2 g=(a.gb-.5)*.101+(b.rg-.5)*.068+(b.ba-.5)*.036;
-    vec2 st=(p+vec2(0.,10.))/24.;
-    vec4 wake=texture2D(walkers,st);
-    vec2 off=(wake.rg-.502)*3.06;
-    float span=length(off);
-    float near=step(0.,min(min(st.x,1.-st.x),min(st.y,1.-st.y)))*smoothstep(.05,.22,wake.a);
-    float wave=span*26.-uT*4.2+wake.b*6.28+b.g*.74;
-    float rings=(sin(wave)+.41*sin(2.*wave+.8))*smoothstep(.13,.25,span)*wake.a*near;
-    g+=off/max(span,.01)*rings*.089;
+    vec4 chop=texture2D(ripples,(p-flow*uT*.75)*vec2(.16,.072)+.09*b.rg);
+    vec2 g=(a.gb-.5)*.093+(b.rg-.5)*.053+(b.ba-.5)*.058+(chop.ba-.5)*.071;
+    vec2 st=(p+vec2(0.,10.)+.088*(b.rg-.5)+.048*(chop.gb-.5))/24.;
+    vec4 wake=(texture2D(walkers,st)-128./255.)*3.;
+    float phase=uT*4.2+1.7*chop.r;
+    vec2 wave=wake.rg*cos(phase)+wake.ba*sin(phase);
+    float energy=min(1.,dot(wake,wake));
+    float rings=dot(wave,vec2(.8,.6));
+    g+=wave*.089;
     vec3 N=normalize(vec3(-g.x,1.,-g.y));
     vec3 R=reflect(-V,N);
     float ndv=max(dot(N,V),0.);
@@ -83,18 +88,18 @@ const surface = /* glsl */ `
       vec2 h=normalize(V.xz+vec2(.0001));
       vec2 uv=vMirror.xy/vMirror.w + vec2(dot(vec2(-h.y,h.x),g)*.13,dot(h,g)*.41);
       vec3 seen=textureLod(uMirror,clamp(uv,.002,.998),.3+smoothstep(4.,25.,d)*1.6).rgb;
-      refl=mix(sky,seen*.28,uMirrorK);
+      refl=mix(sky,seen*.39,uMirrorK);
     }
     float shallow=1.-smoothstep(.55,3.65,p.x+a.r*.31);
-    float shadow=near*(1.-smoothstep(.12,.58,span));
-    vec3 bed=vTint*vec3(.63,.82,1.)*(.06+.94*uDay)*(.69+.61*a.r);
+    float shadow=smoothstep(.38,1.,energy);
+    vec3 bed=vTint*vec3(.66,.81,.83)*(.06+.94*uDay)*(.69+.61*a.r);
     bed=mix(bed,vec3(.125,.099,.056)*(.075+.925*uDay),shallow);
     vec3 c=mix(bed,refl,f)*(1.-.53*shadow);
     float flash=pow(max(0.,dot(R,uSun)),230.);
     float moon=pow(max(0.,dot(R,uMoon.xyz)),320.);
-    c+=vec3(1.,.72,.36)*(flash*uSunK+uDay*(.7*pow(max(0.,rings),9.)+.098*max(0.,rings)));
+    c+=vec3(1.,.72,.36)*(flash*uSunK+uDay*(.35*pow(clamp(rings,0.,1.),7.)+.043*max(0.,rings)));
     c+=vec3(.72,.83,1.)*moon*uMoon.w;
-    c+=vec3(.14,.12,.086)*smoothstep(.78,.91,b.a)*a.g*uDay;
+    c+=vec3(.64,.62,.55)*smoothstep(.42,.63,chop.a*b.a)*a.g*uDay;
     gl_FragColor=vec4(c,.989-.56*shallow-.06*shadow);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -121,7 +126,7 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
         vec2 st=vec2(v.x*6.-clock*.003,v.y*.48);
         vec4 n=texture2D(ripples,st);
         float a=(.45*n.r+.36*n.g+.19*n.b)*smoothstep(0.,.23,v.y)*(1.-smoothstep(.23,1.,v.y));
-        gl_FragColor=vec4(mix(vec3(.37,.51,.66),vec3(.89,.71,.5),.3*morning),a*(.11*day+.58*morning));
+        gl_FragColor=vec4(mix(vec3(.23,.35,.53),vec3(.96,.64,.42),.41*morning),a*(.12*day+.76*morning));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
