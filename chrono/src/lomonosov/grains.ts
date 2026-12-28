@@ -17,7 +17,7 @@ export class Grains {
     this.points = new T.Points(g, new T.ShaderMaterial({
       uniforms: { chance: CHANCE, look, flicker: light, tall: { value: 1080 } },
       vertexShader: /* glsl */ `attribute vec3 state; uniform float tall; varying vec3 vK;
-        void main() { vK = state; vec4 q = viewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * q; gl_PointSize = clamp(.00085 * tall * projectionMatrix[1][1] * .5 / max(-q.z, .05), 1.25, 6.); }`,
+        void main() { vK = state; vec4 q = viewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * q; gl_PointSize = clamp(.00125 * tall * projectionMatrix[1][1] * .5 / max(-q.z, .05), 1.25, 6.); }`,
       fragmentShader: /* glsl */ `varying vec3 vK; uniform float flicker; ${NOISE} ${HEAP_COLOUR}
         void main() { vec2 p = gl_PointCoord - .5; if (abs(p.x) + abs(p.y) > .58) discard;
           float s; vec3 c = heapBase(vK.y, vK.x, s); gl_FragColor = vec4(c * (.55 + 1.5 * vK.y * s + .3 * (1. - p.y)) + glow(vK.z), 1.); }`,
