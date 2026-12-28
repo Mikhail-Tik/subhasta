@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 358,
-  "open": 358,
+  "pictures": 362,
+  "open": 362,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -4167,6 +4167,79 @@
    "w": 839,
    "h": 1024,
    "kb": 166,
+   "status": "open"
+  },
+  {
+   "key": "cw-kolchak",
+   "file": "data/research/v35/pictures/cw-kolchak.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2014708806/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/ggbain/28600/28646u.tif",
+   "title": "Adm. Kolchak",
+   "author": "Bain News Service, publisher",
+   "year": 1919,
+   "use": "website",
+   "w": 1160,
+   "h": 1600,
+   "kb": 234,
+   "status": "open"
+  },
+  {
+   "key": "cw-kolchak-omsk",
+   "file": "data/research/v35/pictures/cw-kolchak-omsk.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018661570/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/cph/3a20000/3a24000/3a24300/3a24321u.tif",
+   "title": "[Omsk, front of Kolchak headquarters; Alexander Kolchak]",
+   "year": 1919,
+   "use": "website",
+   "w": 1536,
+   "h": 1014,
+   "kb": 172,
+   "status": "open"
+  },
+  {
+   "key": "cw-wrangel",
+   "file": "data/research/v35/pictures/cw-wrangel.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018661718/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/cph/3a20000/3a24000/3a24300/3a24371u.tif",
+   "title": "[General Baron Peter Wrangel]",
+   "year": 1920,
+   "use": "website",
+   "w": 1121,
+   "h": 1536,
+   "kb": 192,
+   "status": "open"
+  },
+  {
+   "key": "cw-wrangel-poster",
+   "file": "data/research/v35/pictures/cw-wrangel-poster.jpg",
+   "used": [
+    "data/research/v35/stories_c.json"
+   ],
+   "inst": "Library of Congress",
+   "page": "https://www.loc.gov/item/2018661590/",
+   "rights": "No known restrictions on publication.",
+   "original": "https://tile.loc.gov/storage-services/master/pnp/cph/3a20000/3a24000/3a24300/3a24341u.tif",
+   "title": "[Wrangel's anti-Soviet poster]",
+   "year": 1921,
+   "use": "website",
+   "w": 1229,
+   "h": 1536,
+   "kb": 270,
    "status": "open"
   },
   {
