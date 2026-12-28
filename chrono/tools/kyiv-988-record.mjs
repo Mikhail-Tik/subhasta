@@ -29,13 +29,13 @@ export async function record(page,root) {
     };
     const proto=AudioBufferSourceNode.prototype,play=proto.start;
     proto.start=function(...args){
-      if(this.buffer && !this.loop && this.buffer.duration<2){
+      if(!(this.context instanceof OfflineAudioContext) && this.buffer && !this.loop && this.buffer.duration<2){
         const buffer=this.buffer;
         events.push({frame:window.tick,buffer});
       }
       return play.apply(this,args);
     };
-    window.sound={tracks,events};window.tick=0;
+    window.sound={tracks,events,stop(){proto.start=play;}};window.tick=0;
     return performance.now();
   });
   const rows=[];
@@ -71,9 +71,13 @@ export async function record(page,root) {
   writeFileSync(join(dir,'frames.json'),JSON.stringify(report));
   if(rows.at(-1).end!==end)throw Error('Missed ending');
   if(fps>1){
-    const wav=await page.evaluate(async({fps,length,volumes})=>{
-      const {events,tracks}=window.sound;
+    const audio=await page.evaluate(async({fps,length,volumes})=>{
+      // Disconnect the live tap before rendering the captured one-shots.
+      // Replaying a buffer must never append it back to this same queue.
+      window.sound.stop();
+      const tracks=window.sound.tracks,events=window.sound.events.slice();
       if(tracks.length!==2)throw Error('Missing layers');
+      if(!events.length||events.length>length)throw Error('Check captured audio events: '+events.length);
       const ctx=new OfflineAudioContext(1,Math.round(24000*length/fps),24000);
       for(const [index,track] of tracks.entries()){
         const data=await (await fetch(track.src)).arrayBuffer();
@@ -94,11 +98,21 @@ export async function record(page,root) {
       }
       const out=(await ctx.startRendering()).getChannelData(0);
       const samples=Int16Array.from(out,v=>Math.max(-32767,Math.min(32767,Math.round(v*30000))));
-      const bytes=new Uint8Array(samples.buffer),pieces=[];
-      for(let i=0;i<bytes.length;i+=24576)pieces.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))));
-      return pieces.join('');
+      window.mixBytes=new Uint8Array(samples.buffer);
+      return {bytes:window.mixBytes.length,events:events.length,rate:ctx.sampleRate};
     },{fps,length,volumes:rows.map(r=>r.volume)});
-    writeFileSync(join(dir,'track.pcm'),Buffer.from(wav,'base64'));
+    const pcm=[];
+    for(let start=0;start<audio.bytes;start+=245760){
+      const part=await page.evaluate(start=>{
+        const bytes=window.mixBytes.subarray(start,start+245760),pieces=[];
+        for(let i=0;i<bytes.length;i+=24576)pieces.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))));
+        return pieces.join('');
+      },start);
+      pcm.push(Buffer.from(part,'base64'));
+    }
+    const wav=Buffer.concat(pcm);
+    if(wav.length!==audio.bytes)throw Error('Incomplete audio capture');
+    writeFileSync(join(dir,'track.pcm'),wav);
     const out=spawnSync('ffmpeg',['-loglevel','error','-y','-framerate',String(fps),'-i',join(dir,'%05d.jpg'),
       '-f','s16le','-ar','24000','-ac','1','-i',join(dir,'track.pcm'),'-threads','3','-c:v','libx264','-preset','fast',
       '-crf','19','-maxrate','2950k','-bufsize','5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','96k',join(root,'put.mp4')],{stdio:'inherit'});
@@ -111,7 +125,7 @@ export async function record(page,root) {
       return {at:i/fps,action,meeting:rows[i].meeting,frames:stop-i,
         calls:Math.max(...segment.map(r=>r.calls)),triangles:Math.max(...segment.map(r=>r.triangles))};
     });
-    const summary={fps,seconds:report.seconds,frames:length,maxCalls,maxTris,
+    const summary={fps,seconds:report.seconds,frames:length,maxCalls,maxTris,audio,
       peakCallsAt:rows.findIndex(r=>r.calls===maxCalls)/fps,peakTrisAt:rows.findIndex(r=>r.triangles===maxTris)/fps,intervals};
     writeFileSync(join(root,'put.json'),JSON.stringify(summary,null,2)+'\n');
   }
