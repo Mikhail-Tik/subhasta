@@ -33,6 +33,12 @@
 `chrono/src/**`, `chrono/src/globe/labels.ts`, `chrono/src/globe/personcard.*`, `chrono/src/globe/pins.ts`,
 `chrono/index.html`, `chrono/src/brand.ts`.
 
+### A-37 P1 Глобус «от большого к малому»: один спуск Земля 1812 → Россия → поле Бородина → человек (проба)
+- status: claimed · Claude, полоса A · 2026-12-28 UTC · ветка `claude/A-globe-descent`, БЕЗ слияния: координатор смотрит сам и показывает Михаилу (замысел не утверждён)
+- замысел: `/mnt/project-files/briefs/globus-ot-bolshogo-k-malomu.md` (слова Михаила 28 дек).
+- plan: адрес `#spusk`; слева полоса из четырёх ступеней; на каждой высоте своё — Земля: год, кто правит (медальоны глобуса), что шло в тот же день; Россия: ленты армий шириной по числу людей (Минар 1869, `globe/ribbons.ts` флаг `minard`); поле: земля Бородина 1:1; человек: «Пехотинец у флешей» его глазами (урок земли). Назад тем же путём. Главы, фильм и кнопки уходят на второй план (класс `cg-spusk`), ничего не удаляется.
+- files: chrono/src/ui/descent.ts (новый), chrono/src/ui/styles/descent.css (новый), chrono/src/main.ts (блок A-37 и два хука адреса), chrono/src/globe/ribbons.ts и chrono/src/globe/stage.ts (только флаг `minard`, поведение без флага прежнее) — **общий глобус: Гагарин (codex/gagarin-1961) тоже на него опирается; кроме флага ничего в глобусе не трогаю**.
+
 ### A-36 P1 Подписи глобуса в четверти фильма перекрывают 15,6 % экрана
 - status: claimed
 - owner: Codex · 2026-12-28 UTC
