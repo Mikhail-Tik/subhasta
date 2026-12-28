@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v355 (28 Dec 2026): ChronoGlobe — L-97, the horse at a stand** (codex-opus; code `1d0e9b87`, `5075d63f`, `96a08881`, `4d38a15c`, docs `6bb921fc`; the author: «Это не роботы»). While a squadron or a gun team stands, each horse rests a hind leg, lowers and tosses its head, turns its ears, whisks its tail, paws; the rider looks about, shifts in the saddle, lowers his sabre hand, pats the neck. Each in its own time, and all four feet are down when the squadron has to go. A reconstruction, and marked so. Not shown: riders dismounted beside their horses (needs a source). Next: men under fire (L-98).
 - **v354 (28 Dec 2026): ChronoGlobe — LAB-5, the laboratory's winter yard after review** (lane LAB, Claude). Drifts along the fence and banks thrown off the
   paths instead of round heaps; the roof has thawed round the chimney (ours); far bare trees keep their twigs instead of closing into brown "leaves"
   (`LEAF_CUT_GLSL`, every winter scene); a mound under 30 m has no creases to its middle. The experiment is dated "1756" only (the report names no month),
