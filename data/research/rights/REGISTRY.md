@@ -1,8 +1,10 @@
 # Rights register of the pictures
 
-Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
+Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every borrowed picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
 
-**362 pictures**: 362 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 209 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+Original project illustrations are listed separately by origin and file digest in the JSON. For these files, “open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.
+
+**365 pictures**: 365 open, 0 to check, 0 without a file; 132 web copies of 2000 px or more, 210 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -39,6 +41,9 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 | [The Emperor Napoleon in His Study at the Tuileries](https://www.nga.gov/artworks/46114-emperor-napoleon-his-study-tuileries) · Jacques-Louis David | National Gallery of Art, Washington, Samuel H. Kress Collect | NGA Open Access image: openaccess = 1 for object 46114, image 9d8f80cf-7d2c-455a-9fb9-73e5ce2012b2, in the gal | 415×680, 38 KB | chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения) |
 | [Mlle Samary. Collection Morosoff, Moscou](https://archive.org/details/augusterenoir00meie) · Auguste Renoir | J. Meier-Graefe, Auguste Renoir, Paris, 1912 (Internet Archi | archive.org: a plate printed in Paris in 1912 after a painting by Auguste Renoir (1841–1919) — public domain b | 640×1136, 120 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | [Ste Victoire bei Aix in der Provence. Sammlung Morosoff, Moskau](https://archive.org/details/cezanneundseinkr00meie) · Paul Cézanne | J. Meier-Graefe, Cézanne und sein Kreis, München, 1918, с. 1 | archive.org: a plate printed in Munich in 1918 after a painting by Paul Cézanne (1839–1906) — public domain by | 960×749, 257 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
+| [Реконструкция. Встреча под Смеловкой](https://openai.com/policies/terms-of-use/) · Project illustration · OpenAI ImageGen | ChronoGlobe · original illustration | As between you and OpenAI, and to the extent permitted by applicable law, you […] own the Output. | 1672×941, 3076 KB | chrono/src/gagarin-1961/play.ts |
+| [Реконструкция. Портрет у лифта](https://openai.com/policies/terms-of-use/) · Project illustration · OpenAI ImageGen | ChronoGlobe · original illustration | As between you and OpenAI, and to the extent permitted by applicable law, you […] own the Output. | 1672×941, 2448 KB | chrono/src/gagarin-1961/play.ts |
+| [Сетка высот, производная и русла в Якутии](https://doi.org/10.7289/V5C8276M) · C. Amante, B. W. Eakins / Natural Earth | NOAA NGDC / Natural Earth | Public domain · NOAA ETOPO1 and Natural Earth, 1:10m rivers | 2701×1201, 4851 KB | chrono/src/gagarin-1961/sky.ts |
 | ['Cercovo' <Dorf bei Borodino>; Aquarell](https://www.landesarchiv-bw.de/plink/?f=1-823073) | State Archives of Baden-Württemberg (via Europeana) | CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/) | 400×247, 32 KB | data/research/refs/1812/manifest.json |
 | ["Vor Smolensk den 16. August 1812. - Devant Smolensk le 16. Aout 1812."](https://www.landesarchiv-bw.de/plink/?f=4-1217213) | State Archives of Baden-Württemberg (via Europeana) | CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/) | 400×340, 14 KB | data/research/refs/1812/manifest.json |
 | ['Brücke über die Kologa bei Borodino' Aquarell; Rückseitenvermerk: 'nach Faber'](https://www.landesarchiv-bw.de/plink/?f=1-823077) | State Archives of Baden-Württemberg (via Europeana) | CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/) | 400×246, 29 KB | data/research/refs/1812/manifest.json |
