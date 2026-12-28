@@ -39,13 +39,14 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
   const screen=new T.Camera();
   let dirty=true;
   return {
+    invalidate(){dirty=true;},
     resize(width:number,height:number) {
       solid.setSize(width,height);
       contact.setSize(width,height);
       pixel.set(1/width,1/height);
       dirty=true;
     },
-    draw(seconds:number) {
+    draw(seconds:number,float=true) {
       if(dirty){
         renderer.shadowMap.needsUpdate=true;
         renderer.setRenderTarget(solid);
@@ -56,6 +57,7 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
         dirty=false;
       }
       mote.value=seconds;
+      mote.cloud.visible=float;
       renderer.render(live,camera);
     },
   };
@@ -96,8 +98,9 @@ function dust(scene:T.Scene) {
         gl_FragColor=vec4(.84,.92,1.,brightness*(1.-smoothstep(.05,.45,r)));
       }`,
   });
-  scene.add(new T.Points(g,mat));
-  return time;
+  const cloud=new T.Points(g,mat);
+  scene.add(cloud);
+  return Object.assign(time,{cloud});
 }
 
 const occlusion=/* glsl */ `

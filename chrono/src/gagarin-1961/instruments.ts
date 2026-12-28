@@ -176,11 +176,13 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
     screw(fixed,x+u*57,y-52,16,5,u);
   }
   // ПКРС: the lit windows and the moving descent programme index.
+  const onLamps:T.MeshStandardMaterial[]=[];
   function lights(px:number,py:number,w:number,h:number,rows:string[][],on=false){
     box(fixed,black,px,py,4,w+9,h+10,10,4);
     const mat=enamel(0xffffff,.05,.39,annunciator(rows,on));
     mat.emissiveMap=mat.map;mat.emissive.setRGB(1,.8,.58);mat.emissiveIntensity=on?.88:.075;
-    box(fixed,mat,px,py,9,w,h,3,1);
+    if(on)onLamps.push(mat);
+    box(on?live:fixed,mat,px,py,9,w,h,3,1);
     for(const dx of [-1,1])screw(fixed,px+dx*(w/2+2),py,10,1.7,dx);
   }
   lights(-94,144,113,35,[['I','II','III'],['10','20','30','40','50','60']],true);
@@ -215,11 +217,11 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
     part(fixed,new T.MeshBasicMaterial({map:dial(j)}),new T.CircleGeometry(35,80),u,v,11);
     part(fixed,reflection,new T.CircleGeometry(35,80),u,v,18);
     const hand=(dx:number,dy:number,h:number,a:number,colour:T.Material,width:number,depth:number)=>{
-      const pivot=group(j ? fixed : live,u+dx,v+dy,depth);
+      const pivot=group(live,u+dx,v+dy,depth);
       box(pivot,colour,0,h*.36,0,width,h*1.26,.65);
       disc(pivot,copper,0,0,.6,width*1.34,.7,16);
       pivot.rotation.z=-a;
-      if(!j) hands.push(pivot);
+      hands.push(pivot);pivot.userData.rest=-a;
     };
     if(!j){
       hand(0,0,18,0,ivory,2.2,15);hand(0,0,26,0,ivory,1.6,16);
@@ -256,13 +258,21 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
   disc(bank,rubber,-72,141,22,26,31,24);
   box(bank,ivory,-67,152,38,3,18,1).rotation.z=-.35;
   for(const v of [-153,124])disc(fixed,steel,-193,v,1,7,52).rotation.x=Math.PI/2;
-  return (seconds:number)=>{
-    alignGlobe(ball.rotation,seconds);
+  return (seconds:number,t=126,shake=0)=>{
+    alignGlobe(ball.rotation,Math.max(-152,Math.min(3888,seconds)));
+    for(const [i,mat] of onLamps.entries()) {
+      const bright=t>=117&&t<194 && (i===1||t<184||t>=185);
+      mat.emissiveIntensity=bright?.88:0;
+      mat.color.setScalar(bright?1:.023);
+    }
+    hands.forEach((a,j)=>{
+      if(j>=4)a.rotation.z=a.userData.rest+shake*.046*Math.sin(t*89+j)+(j===10?2.44*.8*T.MathUtils.smoothstep(t,180,184):0);
+    });
     const time=(9*60+21)*60+seconds;
     hands[0].rotation.z=-tau*time/43200;
     hands[1].rotation.z=-tau*time/3600;
     hands[2].rotation.z=-tau*Math.floor(seconds*5)/300;
-    hands[3].rotation.z=-tau*(14*60+.3+seconds)/3600; // flight minutes from 09:06:59.7
-    pointer.position.x=-148+(152+seconds)*108/3600;
+    hands[3].rotation.z=-tau*Math.max(0,14*60+.3+seconds)/3600; // flight minutes from 09:06:59.7
+    pointer.position.x=-148+Math.max(0,152+seconds)%3600*108/3600;
   };
 }

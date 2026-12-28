@@ -114,15 +114,15 @@ export function gloves(parent:T.Group,f:Finishes) {
     cable(thumb,guard,1.15,Array.from({length:16},(_,i)=>skin(1.35,.05+i*.061,.1)));
     batch(g);
     pivot.add(g);
-    return (t:number,load:number,reach:number)=>{
+    return (t:number,load:number,reach:number,apart:number)=>{
       const drift=Math.sin(t*.79+side)+.24*Math.sin(t*2.21);
-      pivot.position.set(x+2*drift-69*reach,y+3*drift-load*16+63*reach,z+4*drift+53*reach);
+      pivot.position.set(x+2*drift-69*reach+side*apart,y+3*drift-load*16+63*reach,z+4*drift+53*reach);
       pivot.rotation.z=turn+side*.026*drift-.17*reach;
     };
   }
   const right=hand(1,253,-165,-658,.72,-.61);
   const left=hand(-1,-88,-188,-600,-.99,-.42);
-  return (t:number,load=0,reach=0)=>{
-    right(t,load,reach); left(t,load,0);
+  return (t:number,load=0,reach=0,apart=0)=>{
+    right(t,load,reach,apart*.33); left(t,load,0,apart);
   };
 }

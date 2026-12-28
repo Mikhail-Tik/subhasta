@@ -3,6 +3,7 @@ import { Earth } from '../globe/earth';
 import { snowLine } from '../core/season';
 import { D2R, EARTH_KM, llToVec } from '../core/math';
 import { orbit, sunlight } from './orbit';
+import cloudGrid from './clouds.bin?url';
 import terrain from './yakutia.png?url';
 import { cover } from './cloud-cover';
 
@@ -34,9 +35,11 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
   await earth.build(renderer, base, null, false, () => {});
   const relief = await new T.TextureLoader().loadAsync(terrain);
   relief.anisotropy = 8;
+  const grid=field(new Uint8Array(await (await fetch(cloudGrid)).arrayBuffer()),192);
+  grid.wrapS=T.RepeatWrapping;
   const scene = new T.Scene();
   scene.add(earth.mesh);
-  const camera = new T.PerspectiveCamera(24, 1, .001, 3);
+  const camera = new T.PerspectiveCamera(24, 1, .001, 12);
   const target = new T.WebGLRenderTarget(832, 832);
   const sun = earth.uniforms.sun.value as T.Vector3;
   earth.uniforms.camP.value = camera.position;
@@ -47,6 +50,7 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
   const eye = new T.Matrix3();
   const material = new T.ShaderMaterial({
     uniforms: {
+      atlas:earth.uniforms.baked,scope:{value:0},globalCover:{value:grid}, orbitMode:{value:0}, visor:{value:0}, sunEdge:{value:0},
       relief: { value: relief }, earthMap: { value: target.texture }, sun: { value: sun }, eye: { value: eye },
       cam: { value: camera.position }, noiseMap: { value: turbulence() },
       weather: { value: field(Uint8Array.from(cover.flat(), x => Math.round(x * .255)), cover[0].length) },
@@ -59,20 +63,28 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
     fragmentShader: atmosphere,
   });
   const up = new T.Vector3(), east = new T.Vector3(), north = new T.Vector3(), aim = new T.Vector3();
-  function draw(seconds: number) {
-    const { lat, lng, km, dip } = orbit(seconds);
+  function draw(seconds: number, far=0, roll=0, subpoint=orbit(seconds), mode=0) {
+    const {lat,lng}=subpoint;
+    const km=Math.max(26,subpoint.km)*Math.pow(1+33000/Math.max(26,subpoint.km),far);
+    const dip=Math.acos(EARTH_KM/(EARTH_KM+km));
+    material.uniforms.orbitMode.value=mode;
+    material.uniforms.visor.value=far;
     sun.fromArray(sunlight(seconds));
     up.fromArray(llToVec(lat, lng));
     east.fromArray(llToVec(0, lng + 90));
     north.crossVectors(up, east);
     camera.position.copy(up).multiplyScalar(1 + km / EARTH_KM);
     // Reconstructed attitude, looking south-east. Slow roll about the sightline.
-    const bearing = 135 * D2R, depression = dip + 3.1 * D2R;
+    const dawn=T.MathUtils.smoothstep(seconds,1850,2660);
+    const sunrise=Math.atan2(sun.dot(east),sun.dot(north));
+    const bearing = T.MathUtils.lerp(135*D2R,sunrise,dawn);
+    const depression=T.MathUtils.lerp(dip+(3.1-4*dawn)*D2R,Math.PI/2-.00001,far);
+    material.uniforms.sunEdge.value=Math.asin(sun.dot(up))+dip;
     aim.copy(north).multiplyScalar(Math.cos(bearing)).addScaledVector(east, Math.sin(bearing))
       .multiplyScalar(Math.cos(depression)).addScaledVector(up, -Math.sin(depression));
     camera.up.copy(up);
     camera.lookAt(aim.add(camera.position));
-    camera.rotateZ((14 + seconds * .155) * D2R);
+    camera.rotateZ((14 + seconds * .155) * D2R*(1-dawn)*(1-far)+roll);
     camera.updateMatrixWorld();
     eye.setFromMatrix4(camera.matrixWorld);
     earth.update(camera, km);
@@ -80,15 +92,20 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);
   }
-  return { material, draw, earth };
+  // The other two views share ephemeris and atlases, not the forward image.
+  function port(scope:number) {
+    return new T.ShaderMaterial({uniforms:{...material.uniforms,scope:{value:scope}},
+      vertexShader:material.vertexShader,fragmentShader:atmosphere});
+  }
+  return { material, draw, earth, port };
 }
 
 const atmosphere = /* glsl */ `
 varying vec2 st;
-uniform sampler2D earthMap, relief, weather, noiseMap;
+uniform sampler2D atlas,globalCover,earthMap, relief, weather, noiseMap;
 uniform vec3 cam, sun;
 uniform mat3 eye;
-uniform float halfSide;
+uniform float scope,halfSide, orbitMode, visor, sunEdge;
 
 float grain(vec2 p) { return texture2D(noiseMap, p/512.).r - .5; }
 float cloud(vec2 p, float cover) {
@@ -109,8 +126,19 @@ float cloud(vec2 p, float cover) {
 void main(){
   vec2 uv = st * 2. - 1.;
   vec3 ray = eye * normalize(vec3(uv * halfSide, -1.));
+  float radius=length(uv);
+  if(scope>.5){
+    vec3 up=normalize(cam);
+    vec3 forward=normalize(cross(up,eye[0]));
+    vec3 right=cross(forward,up);
+    vec3 az=(right*uv.x+forward*uv.y)/max(.0001,radius);
+    float dip=acos(1./length(cam));
+    float d=radius<.63?1.570796-radius*.42:dip+(.812-radius)*.78;
+    ray=scope>1.5 ? eye*normalize(vec3(uv*halfSide,1.)) : normalize(az*cos(d)-up*sin(d));
+  }
   float b = dot(cam,ray);
   float h = (length(cam - b*ray) - 1.)*6371.;
+  if(b>=0.)h=500.;
   vec3 col = vec3(.001,.0014,.003);
   if (h < 0.) {
     vec3 p = cam + ray * (-b - sqrt(max(0., b*b-dot(cam,cam)+1.)));
@@ -124,11 +152,18 @@ void main(){
     vec2 cell = vec2((degrees(atan(-p.z,p.x))/1.875 - 42. + .5)/47.,
                      ((75.235 - degrees(asin(p.y)))/1.9046 + .5)/16.);
     vec2 ll = degrees(vec2(atan(-p.z,p.x),asin(p.y)));
+    if(scope>.5){
+      vec4 landMap=texture2D(atlas,ll/vec2(360.,180.)+.5);
+      ground=mix(landMap.rgb,vec3(.03,.14,.26),landMap.a);
+    }
     vec2 tile = (ll-vec2(106.,48.))/vec2(45.,20.);
     vec3 bed = texture2D(relief,tile).rgb;
     vec2 edge = min(tile,1.-tile);
     float land = smoothstep(.0,.06,min(edge.x,edge.y))*smoothstep(.001,.024,bed.x);
     float cover = texture2D(weather,cell).r;
+    if(any(lessThan(cell,vec2(.0))) || any(greaterThan(cell,vec2(1.)))) {
+      cover=texture2D(globalCover, vec2(ll.x/360.+.5/192.,(.5+(88.542-ll.y)/1.90413)/94.)).r;
+    }
     // Intersect a second sphere at the reconstructed cloud height. At this
     // grazing angle even a few km separate the bright crest from its shadow.
     float r = 1.+4./6371.;
@@ -167,6 +202,22 @@ void main(){
   col = mix(col,rim,smoothstep(-2.,.05,h));
   col += vec3(.16,.34,.53)*exp(-abs(h)/6.);
   col += vec3(.014,.011,.06)*exp(-abs(h-18.)/13.);
+  float lit=smoothstep(-.11,.09,sunEdge);
+  float facing=max(0.,dot(sun,ray));
+  float dawn=exp(-abs(sunEdge)*8.)*pow(facing,28.);
+  vec3 amber=vec3(1.,.218,.029);
+  if(scope>.5&&scope<1.5&&radius>.63){
+    col+=vec3(.38,.071,.006)*exp(-abs(sunEdge)*13.)*exp(-abs(h)*.081);
+  }
+  col*=mix(vec3(.004,.008,.025),vec3(1.),lit);
+  col+=amber*dawn*(exp(-abs(h)/14.)*2.6+.21);
+  col+=vec3(1.,.78,.5)*pow(facing,1200.)*lit*2.;
+  col+=vec3(1.,.94,.82)*smoothstep(.999975,.999991,facing)*lit;
+  if(orbitMode<.5&&h<0.) col=mix(col,texture2D(earthMap,st).rgb,visor*.93);
+  if(scope>.5 && scope<1.5){
+    if(abs(radius-.633)<.03 || (radius>.635&&abs(sin(atan(uv.y,uv.x)*4.))<.048))col=vec3(.009);
+    if(radius<.60 && (min(abs(uv.x),abs(uv.y))<.003 || abs(radius-.21)<.003))col*=.12;
+  }
   col *= 1.-.22*smoothstep(.58,.99,length(uv));
   gl_FragColor = vec4(col,1.);
   #include <colorspace_fragment>

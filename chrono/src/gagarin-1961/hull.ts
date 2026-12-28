@@ -42,12 +42,12 @@ function lining(parent:T.Group) {
   part(parent,cloth,g,0,0,-1160);
 }
 
-export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial) {
+export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial,seat=false) {
   lining(parent);
   const {blue,black,steel,ivory,rubber,copper,red,screw}=f;
-  const p=group(parent,173,26,-1000);
-  p.scale.setScalar(1.085);
-  p.rotation.set(.06,-.16,-.045);
+  const p=seat?group(parent,438,42,-998):group(parent,173,26,-1000);
+  p.scale.setScalar(seat?.56:1.085);
+  p.rotation.set(.06,seat?-.414:-.16,-.045);
   // Turned inner bore, rubber gasket, painted flange and safety glass.
   function flange(m:T.Material,z:number,r:number,outer:number) {
     part(p,m,new T.RingGeometry(r,outer,224),0,0,z);
@@ -122,13 +122,13 @@ export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial) {
     screw(parent,x-4,y+29,-923,4,x);
   }
   for(let k=0;k<3;k++){
-    cable(parent,[rubber,blue,copper][k],k===2?4:13,[[531+k*12,355,-935],[507+k*21,130,-980],
-      [509+k*24,-56,-955],[432+k*25,-196,-877],[220,-314-k*24,-826]]);
+    cable(parent,[rubber,blue,copper][k],k===2?4:13,[[660+k*12,355,-935],[631+k*21,130,-980],
+      [639+k*24,-56,-955],[432+k*25,-196,-877],[220,-314-k*24,-826]]);
   }
   cable(parent,rubber,17,[[-103,331,-982],[-157,124,-961],[-90,-110,-960],[30,-239,-880],[276,-335,-903]]);
   // Flexible loop, lock wire, seal and inventory tags. No invented serial number.
-  cable(parent,rubber,12,[[425,238,-912],[480,96,-891],[467,-154,-878],[373,-246,-878],[138,-277,-924],[36,-188,-946]]);
-  for(const [x,y] of [[-108,213], [414,145]]) {
+  cable(parent,rubber,12,[[345,223,-912],[256,99,-891],[276,-154,-878],[373,-246,-878],[138,-277,-924],[36,-188,-946]]);
+  for(const [x,y] of [[-108,213], [293,145]]) {
     cable(parent,copper,.8,[[x-16,y+26,-934],[x-18,y-16,-916],[x+2,y-29,-903],[x,y+25,-924]]);
     disc(parent,red,x,y-26,-901,9,6);
     ring(parent,steel,x,y-26,-897,5,.7);
@@ -159,4 +159,5 @@ export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial) {
     }
   });
   part(p,new T.MeshBasicMaterial({map:glass,transparent:true,depthWrite:false}),new T.CircleGeometry(195,160),0,0,-14);
+  return p;
 }

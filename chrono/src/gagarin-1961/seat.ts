@@ -1,0 +1,203 @@
+import * as T from 'three';
+import { optics } from './optics';
+import { gloves } from './gloves';
+import { instruments } from './instruments';
+import { batch, box, cable, disc, enamel, finishes, group, painted, part, ring, tau } from './workshop';
+import { makeSky } from './sky';
+import { hull } from './hull';
+import { lights } from './light';
+import { ease, type Look } from './outdoors';
+import { elapsed, hatchGap, load, track } from './time';
+
+export const sights=['Кресло','Доска','Справа','Взор','Люк','Планшет'];
+const axes=[
+  [0,0,-900,49],[-257,-26,-874,33],[438,42,-998,19],
+  [-239,-490,-920,24],[-619,410,526,58],[215,-305,-669,40],
+];
+type Sky=Awaited<ReturnType<typeof makeSky>>;
+
+// A closed curtain: a little light passes at the rim and through the
+// peephole. The report does not describe a window full of naked flames.
+function curtain(parent:T.Group,r:number) {
+  const mat=new T.ShaderMaterial({
+    uniforms:{heat:{value:0},time:{value:0},gap:{value:0},hole:{value:0}},
+    vertexShader:`varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 st;uniform float heat,time,gap,hole;
+    void main(){
+      vec2 p=st*2.-1.;
+      if(st.y<gap||length(p)<hole)discard;
+      float angle=atan(p.y,p.x),r=length(p);
+      float a=.62+.21*sin(14.*angle-time*17.)+.17*cos(21.*angle+13.*time);
+      vec3 col=vec3(.037,.042,.041)*(.82-.66*r+.065*sin(69.*p.y));
+      col+=heat*(vec3(1.95,.041,.008)*(.2+a)*exp((r-1.)*10.)+vec3(.67,.013,.009)*a*exp(-r*22.));
+      gl_FragColor=vec4(col,1.);
+      #include <colorspace_fragment>
+    }`,
+  });
+  part(parent,mat,new T.CircleGeometry(r,124),0,0,6);
+  return (t:number,gap:number,heat:number,hole=0)=>{
+    mat.uniforms.time.value=t;
+    mat.uniforms.heat.value=heat;
+    mat.uniforms.gap.value=gap;
+    mat.uniforms.hole.value=hole;
+  };
+}
+
+function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>){
+  const tablet=group(root,231,-304,-683);tablet.rotation.set(-.43,-.21,.21);
+  box(tablet,enamel(0x443425),0,0,0,164,213,14,6);
+  const sheet=painted(384,512,c=>{
+    c.fillStyle='#ded6b5';c.fillRect(0,0,384,512);
+    c.strokeStyle='#898882';c.lineWidth=.95;
+    for(let i=1;i<18;i++){c.beginPath();c.moveTo(12,i*28);c.lineTo(372,i*28);c.stroke();}
+    for(const x of [12,66,208,272,372]){c.beginPath();c.moveTo(x,28);c.lineTo(x,476);c.stroke();}
+  });
+  box(tablet,enamel(0xfffdfa,0,.93,sheet),0,0,8,151,201,5,1);
+  box(tablet,f.steel,0,98,11,79,17,8,3);
+  for(const x of [-33,33])f.screw(tablet,x,98,16,2.2,.54);
+  ring(tablet,f.copper,66,78,12,6,1.8);
+  const pen=group(live), model=new T.Group();
+  disc(model,enamel(0xdb882b),0,0,0,4.3,144,6).rotation.x=Math.PI/2;
+  part(model,enamel(0xeed29d),new T.ConeGeometry(4.3,14,8),0,79,0);
+  part(model,f.black,new T.ConeGeometry(1.2,4,8),0,86,0);
+  disc(model,f.steel,0,-69,0,4.5,10,14).rotation.x=Math.PI/2;
+  batch(model);pen.add(model);
+  const cord=new T.BufferGeometry().setFromPoints(Array.from({length:25},()=>new T.Vector3()));
+  const string=new T.Line(cord,new T.LineBasicMaterial({color:0xd8c8a6}));
+  live.add(string);string.frustumCulled=false;
+  const a=new T.Vector3(283,-202,-701),b=new T.Vector3(),bolt=group(live);
+  ring(bolt,f.copper,0,0,0,4,1);
+  const point=new T.Vector3();
+  return (t:number,caught:boolean,camera:T.Camera)=>{
+    const loose=ease(t,151,159), free=t>=151&&t<180;
+    const grab=caught&&free;
+    pen.position.set(292-196*loose,-266+305*loose,-617+52*loose);
+    if(free) {
+      pen.position.x+=Math.sin(t*.39)*52*loose;
+      pen.position.y+=Math.cos(t*.61)*51*loose;
+    }
+    if(grab)pen.position.set(118,-69,-604);
+    pen.rotation.set(-.21,0,grab?-.65: .42+loose*(t-151)*.35);
+    pen.visible=t<180;
+    b.set(0,-77,0).applyEuler(pen.rotation).add(pen.position);
+    if(t>=151)b.set(177+21*Math.sin(t*.3),-149,-607);
+    bolt.position.copy(b);
+    for(let j=0;j<25;j++){
+      const u=j/24;
+      point.lerpVectors(a,b,u);
+      point.y+=Math.sin(Math.PI*u)*(t>=117?65:-64);
+      point.z+=Math.sin(Math.PI*u)*42;
+      cord.attributes.position.setXYZ(j,point.x,point.y,point.z);
+    }
+    cord.attributes.position.needsUpdate=true;
+    return point.copy(pen.position).project(camera);
+  };
+}
+function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky){
+  const f=finishes(),rigid=group(still);
+  const right=hull(rigid,f,sky.material,true);
+  const pad=enamel(0x504b40);
+  pad.side=T.BackSide;
+  part(rigid,pad,new T.SphereGeometry(1395,48,32),0,0,0);
+  const rear=group(live), hatch=group(rear);
+  rear.position.fromArray(axes[4]);rear.lookAt(0,0,0);
+  const lid=new T.Group();
+  const dark=enamel(0x272c29);
+  part(lid,dark,new T.RingGeometry(101,417,140),0,0,0);
+  for(let i=0;i<30;i++) {
+    const a=i*tau/30;
+    f.screw(lid,369*Math.cos(a),369*Math.sin(a),12,12,i);
+  }
+  ring(lid,f.ivory,0,0,0,366,36);ring(lid,f.steel,0,0,0,143,33);
+  ring(lid,f.black,0,0,12,110,10);
+  const back=sky.port(2);
+  const cover=disc(hatch,dark,0,0,1,105,4);
+  part(lid,back,new T.CircleGeometry(110,96),0,0,-4);
+  batch(lid);hatch.add(lid);
+  const rim=group(rigid);rim.position.copy(rear.position);rim.quaternion.copy(rear.quaternion);
+  disc(rim,new T.MeshBasicMaterial({color:0x9fb2b6}),0,0,-112,412,8);
+  for(let k=0;k<5;k++)box(rim,k%2?f.blue:f.rubber,k*117-270,0,-64,36,702,22).rotation.z=.5;
+  ring(rim,f.blue,0,0,0,438,31);ring(rim,f.copper,0,0,18,414,9);
+  const vz=group(rigid,-239,-490,-920);vz.lookAt(0,0,0);
+  for(const [r,d,m] of [[198,22,f.black],[178,11,f.ivory],[165,8,f.blue],[153,7,f.rubber],[102,8,f.black]] as const)ring(vz,m,0,0,0,r,d);
+  for(let i=0;i<16;i++)f.screw(vz,180*Math.cos(tau*i/16),180*Math.sin(tau*i/16),11,4.5,i);
+  part(vz,sky.port(1),new T.CircleGeometry(154,168),0,0,-7);
+  const panel=instruments(rigid,live,f,sky.earth.uniforms.baked.value);
+  const move=gloves(group(live),f);
+  const write=notebook(rigid,live,f);
+  const shade=(p:T.Group,r:number)=>{
+    const q=group(live);q.position.copy(p.position);q.quaternion.copy(p.quaternion);
+    return curtain(q,r);
+  };
+  const curtainR=shade(right,108),curtainV=shade(vz,151);
+  for(const k of [-1,1]){
+    cable(rigid,f.blue,14,[[k*660,170,-767],[k*680,-312,-720],[k*390,-630,-724],[k*210,-712,-581]]);
+    box(rigid,f.black,k*378,-406,-447,94,198,337,39);
+  }
+  batch(rigid);
+  for(const m of [...rigid.children])if(m instanceof T.Mesh&&(m.material.transparent||m.material.isShaderMaterial))live.add(m);
+  return (t:number,camera:T.Camera,caught:boolean,focus:number)=>{
+    const seconds=elapsed(t), pressure=load(t), heat=ease(t,193.5,197)-ease(t,202,205);
+    cover.visible=t<108;
+    hatch.position.set(744*hatchGap(t),0,-45*hatchGap(t));
+    panel(seconds,t,pressure);move(t,pressure,Number(caught&&t>=151&&t<180),focus===3?304:focus===5?191:0);
+    curtainR(t,ease(t,107.86,108.13)-ease(t,177,179),heat,t>=179?.031:0);
+    curtainV(t,ease(t,107.86,108.13)-ease(t,193,193.8),heat);
+    return write(t,caught,camera);
+  };
+}
+export function fromChair(renderer:T.WebGLRenderer,sky:Sky){
+  const still=new T.Scene(), live=new T.Scene(), camera=new T.PerspectiveCamera(46,16/9,70,1800);
+  lights(still);
+  live.environment=still.environment;live.environmentIntensity=.42;
+  const key=new T.DirectionalLight(0x91d8ff,2.19);key.position.set(-.38,.6,-1);
+  live.add(new T.HemisphereLight(0xe7eefc,0x764321,.59),key);
+  const glass=optics(renderer,still,live,camera);
+  const parts=instrumentsAndPorts(still,live,sky);
+  let last='',width=0,height=0;
+  const aim=new T.Vector3();
+  const transition=part(live,sky.material,new T.CircleGeometry(1,168),0,0,0);
+  const black=part(live,new T.MeshBasicMaterial({color:0x010308,depthTest:false,depthWrite:false,transparent:true}),
+    new T.PlaneGeometry(2,2),0,0,0);
+  black.renderOrder=7;
+  const overlay=new T.ShaderMaterial({vertexShader:sky.material.vertexShader,fragmentShader:sky.material.fragmentShader});
+  overlay.uniforms=sky.material.uniforms;overlay.depthTest=overlay.depthWrite=false;
+  overlay.transparent=true; transition.material=overlay;transition.renderOrder=8;
+  return (t:number,look:Look,sight:number,caught:boolean)=>{
+    const bridge=t>=118&&t<126;
+    const auto=t<80||t>=204?4:t<102?1:t<132?2:t<160?0:t<194?3:2;
+    const focus=sight<0?auto:sight;
+    const axis=axes[focus];
+    if(width!==innerWidth||height!==innerHeight){
+      width=innerWidth;height=innerHeight;
+      glass.resize(width,height);
+    }
+    const hash=[focus,width,height,look.yaw,look.pitch,look.zoom].join('/');
+    if(last!==hash){
+      last=hash;
+      camera.aspect=width/height;
+      camera.fov=axis[3]/look.zoom;
+      camera.updateProjectionMatrix();
+      camera.lookAt(aim.fromArray(axis));camera.rotateY(-look.yaw);camera.rotateX(look.pitch);
+      camera.updateMatrixWorld();glass.invalidate();
+    }
+    const pt=parts(t,camera,caught,focus);
+    transition.visible=bridge&&sight<0&&look.yaw===0&&look.pitch===0;
+    black.visible=transition.visible&&t<125.95;
+    if(transition.visible){
+      const distance=88;
+      transition.rotation.copy(camera.rotation);
+      transition.position.set(0,0,-distance).applyQuaternion(camera.quaternion);
+      transition.scale.setScalar(distance*T.MathUtils.lerp(.176,.093,ease(t,121,125.5)));
+      black.position.copy(transition.position);black.quaternion.copy(transition.quaternion);black.scale.setScalar(distance);
+      black.material.opacity=1-ease(t,124.3,125.95);
+    }
+    if(t>=107.8||focus===4){
+      const s=Math.min(elapsed(t),3888);
+      const roll=Math.min(10,Math.max(0,t-184))*Math.PI/6;
+      sky.draw(s,bridge?1-ease(t,118.4,123.5):0,roll,track(Math.min(t,184)));
+    }
+    glass.draw(t-117,t>=117&&t<194);
+    return pt;
+  };
+}
