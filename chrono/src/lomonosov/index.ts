@@ -2,7 +2,7 @@ import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/600-italic.css';
 import * as T from 'three';
 import { air } from './air';
-import { card, page, parts } from './card';
+import { card, page, parts, solved } from './card';
 import { FILLS, finishes } from './finish';
 import { laboratoryFiles } from './load';
 import { optics } from './optics';
@@ -43,7 +43,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   }
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
 
-  const walk = new Walk(), words = card(host, signal, () => parts(bench.trial.notes)), noise = sound(), bench: Bench = new Bench(files, f, scene, glass, walk, words, sheet, noise);
+  const walk = new Walk(), words = card(host, signal, () => { const n = bench.trial.notes, x = solved(n); return x.length ? x : parts(n); }), noise = sound(), bench: Bench = new Bench(files, f, scene, glass, walk, words, sheet, noise);
   host.prepend(canvas);
   let ratio = Math.min(devicePixelRatio, 2);
   const resize = (): void => {

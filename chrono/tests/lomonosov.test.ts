@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { AR, drachms, GRAIN, grains, grams, massOf, oxygenFor } from '../src/lomonosov/chemistry';
-import { AIR, Trial } from '../src/lomonosov/trial';
-import { LINES, parts } from '../src/lomonosov/card';
+import { AIR, Trial, WEIGHTS } from '../src/lomonosov/trial';
+import { LINES, parts, solved } from '../src/lomonosov/card';
 import { BURST } from '../src/lomonosov/vessel';
 import { COPPER, type Experiment } from '../src/lomonosov/experiments';
 import { DESK, Walk } from '../src/lomonosov/walk';
@@ -184,4 +184,39 @@ test('what is ours is called ours, and nobody is said to have discovered the law
   expect(all).toMatch(/реконструкция/); expect(all).toMatch(/Т\. 10, с\. 392/); expect(all).toMatch(/Медь взяли мы/);
   expect(all).not.toMatch(/закон сохранения|открыл/i);
   expect(all).toMatch(/Вскрывал ли он их, в отчёте не сказано/); expect(all).toMatch(/Свист описали другие/);
+});
+
+describe('copper and sand: how much copper was there', () => {
+  const weigh = (t: Trial, n: number): void => { for (const k of Object.keys(t.spots) as (keyof typeof t.spots)[]) t.spots[k] = 'box'; let left = n; for (const k of Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]) if (WEIGHTS[k] <= left) { t.spots[k] = 'left'; left -= WEIGHTS[k]; } expect(left).toBe(0); };
+  const round = (t: Trial, copper: number, secs = 90): void => {
+    t.bring(copper); t.put('pan'); weigh(t, 100); run(t, 12); expect(t.note()).toMatchObject({ grains: 100, mix: 'raw' });
+    t.put('coals'); run(t, secs); t.put('slab'); run(t, 60); t.put('pan'); weigh(t, Math.round(t.load)); run(t, 14); expect(t.note()).toMatchObject({ mix: 'fired', hot: false });
+    t.put('slab');
+  };
+  test('every dish comes out in whole grains, and four times the gain is the copper', () => {
+    for (const c of COPPER.mixed) { const t = new Trial(); round(t, c); expect(t.ofMix('fired')!.grains - 100).toBe(c / 4); expect(t.sand).toBe(100 - c); }
+  });
+  test('the answer is weights laid on the pan; nothing says beforehand that it is wrong', () => {
+    const t = new Trial(); round(t, 72);
+    expect(t.asking).toBe(true); weigh(t, 90); expect(t.answer).toBe(90);
+    expect(t.note()).toMatchObject({ grains: 90, mix: 'answer' }); expect(t.asking).toBe(false); expect(t.answer).toBeNull();
+    round(t, 84); weigh(t, 84); expect(t.note()).toMatchObject({ grains: 84, mix: 'answer' });
+  });
+  test('worked out only after the answer, by the viewer\'s own numbers', () => {
+    const t = new Trial(); round(t, 72);
+    expect(solved(t.notes).join()).not.toMatch(/72|18/);
+    weigh(t, 72); t.note();
+    const s = solved(t.notes).join('\n');
+    /* reckoned apart: 118 - 100 = 18 of oxygen, 18 / 16 = 1.125 parts, 1.125 * 64 = 72 */
+    for (const x of ['118 − 100 = 18', '18 · 4 = 72', '72 %', '11,8 г', '0,05625 моль', '0,1125 моль', '7,2 г']) expect(s).toContain(x);
+    expect(1.8 / 32).toBeCloseTo(.05625, 9); expect(2 * .05625 * 64).toBeCloseTo(7.2, 9);
+  });
+  test('taken out too soon it gives an honest wrong answer', () => {
+    const t = new Trial(); round(t, 72, 14);
+    expect(t.ofMix('fired')!.grains).toBeLessThan(118);
+  });
+  test('the vessel of the exam: 12.8 g of copper, 1.12 l of oxygen', () => {
+    const cu = 12.8 / 64, o2 = 1.12 / 22.4, oxide = 2 * o2 * 80, left = (cu - 2 * o2) * 64;
+    expect(oxide).toBeCloseTo(8, 9); expect(left).toBeCloseTo(6.4, 9); expect(oxide + left).toBeCloseTo(12.8 + o2 * 32, 9);
+  });
 });

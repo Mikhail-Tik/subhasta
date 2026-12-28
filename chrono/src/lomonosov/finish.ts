@@ -346,7 +346,7 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 const HEAP_F = /* glsl */ `
-uniform float burnt, heat, time;
+uniform float burnt, heat, time, sand;
 varying vec3 vP, vL, vN;
 varying float vH;
 ${PROBE}
@@ -361,6 +361,9 @@ void main() {
   if (vH > 1.02 + (a - .5) * .25) discard;
   float shine; vec3 base = heapBase(patchy, burnt, shine);
   base *= .55 + .8 * a * (.6 + .4 * b);
+  /* grains of river sand among the filings: pale, no metal in them */
+  float grit = sand > 0. ? smoothstep(-.03, .03, sand - (.5 + (n3(vL * 1250. + 31.) - .5) * 1.7)) : 0.;
+  base = mix(base, vec3(.50, .40, .27) * (.6 + .7 * b), grit); shine *= 1. - grit;
   vec3 n = sloped(g, vP, (a * .7 + b * .3) * .0011);
   vec3 s = shade(vP + g * .002, g);
   vec4 q = airAt(vP + g * .01, n);
@@ -533,7 +536,7 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
   })();
   /** a hill of filings; set radius, height, burnt and heat as it changes */
   function heap(seed: number, mine: T.Vector2) {
-    const u = { ...mirror, look, chance: CHANCE, time, mine: { value: mine }, seed: { value: seed }, radius: { value: .02 }, height: { value: .005 }, rim: { value: 0 }, burnt: { value: 0 }, heat: { value: 16 } };
+    const u = { ...mirror, look, chance: CHANCE, time, mine: { value: mine }, seed: { value: seed }, radius: { value: .02 }, height: { value: .005 }, rim: { value: 0 }, burnt: { value: 0 }, heat: { value: 16 }, sand: { value: 0 } };
     const m = new T.Mesh(disc, new T.ShaderMaterial({ vertexShader: HEAP_V, fragmentShader: HEAP_F, uniforms: u }));
     m.frustumCulled = false;
     return { mesh: m, u };

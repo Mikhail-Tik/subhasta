@@ -18,7 +18,9 @@ const DISH = 88;                      // the two dishes are a pair
 
 /** what an honest reading was made of, for whoever wants to take it apart: metal weighed at first, oxygen come to it, what fell, what the heat hid */
 export interface Sum { metal: number; came: number; fell: number; hid: number }
-export interface Entry { grains: number; burnt: boolean; hot: boolean; vessel?: 'sealed' | 'fired' | 'open'; sum?: Sum }
+export interface Entry { grains: number; burnt: boolean; hot: boolean; vessel?: 'sealed' | 'fired' | 'open'; sum?: Sum;
+  /** the dish with copper and sand in it: weighed raw, weighed out of the fire, and the viewer's own answer */
+  mix?: 'raw' | 'fired' | 'answer' }
 
 export class Trial {
   cup = 420; spoon = 0; copper = 0; oxygen = 0; spilt = 0;
@@ -32,6 +34,11 @@ export class Trial {
   /** the tip lies in the right pan */
   tip = false;
   private came = 0; private fell = 0;
+  /** sand lies among the copper: it neither burns nor loses anything */
+  sand = 0;
+  /** what Klementyev put in, by his own slip; the viewer is not told */
+  given: { copper: number; sand: number } | null = null;
+  private since = 0;
 
   /** the oxygen that so much metal takes when it burns through */
   private needs(metal: number): number { const m = this.of.matter; return metal / m.ar * m.takes * AR.O; }
@@ -43,7 +50,7 @@ export class Trial {
 
   /** how much of the copper in the dish has turned, 0 to 1 */
   get burnt(): number { return this.copper > 1e-9 ? Math.min(1, this.oxygen / this.needs(this.copper)) : 0; }
-  get load(): number { return this.copper + this.oxygen; }
+  get load(): number { return this.copper + this.oxygen + this.sand; }
   on(spot: Spot): number { return (Object.keys(WEIGHTS) as Weight[]).reduce((s, k) => s + (this.spots[k] === spot ? WEIGHTS[k] : 0), 0); }
   /** over a hot dish the air streams up and bears it a little: it seems lighter than it is, and never quite rests (the amount is our estimate) */
   lift(t: number): number { return this.place === 'pan' ? Math.max(0, this.heat - 45) / 780 * (1.1 + .5 * Math.sin(t * 2.3) + .3 * Math.sin(t * 5.1 + 1)) : 0; }
@@ -77,7 +84,7 @@ export class Trial {
   jolt(what: 'spoon' | 'dish', n: number): number {
     if (what === 'spoon') { const k = Math.min(this.spoon, n); this.spoon -= k; this.spilt += k; return k; }
     const k = Math.min(1, n / Math.max(this.load, 1e-9)), gone = this.load * k;
-    this.copper *= 1 - k; this.oxygen *= 1 - k; this.spilt += gone; this.fell += gone;
+    this.copper *= 1 - k; this.oxygen *= 1 - k; this.sand *= 1 - k; this.spilt += gone; this.fell += gone;
     return gone;
   }
   /** the crust is broken and fresh copper meets the air */
@@ -93,8 +100,19 @@ export class Trial {
   snap(): void { this.vessel.open(); this.tip = true; this.swing += .05; }
   /** another vessel stands sealed on the straw */
   renew(): void { this.vessel = new Vessel(this.of); this.tip = false; }
+  /** another dish stands on the stone: a hundred grains in all, `copper` of them copper */
+  bring(copper: number, whole = 100): void {
+    this.copper = copper; this.sand = whole - copper; this.oxygen = 0; this.crust = 0; this.heat = AIR; this.fired = 0; this.place = 'slab';
+    this.given = { copper, sand: whole - copper }; this.since = this.notes.length;
+  }
+  ofMix(what: Entry['mix']): Entry | undefined { return this.notes.slice(this.since).reverse().find((n) => n.mix === what && !n.hot); }
+  /** both weighings are in the journal and the answer is not */
+  get asking(): boolean { return !!this.ofMix('raw') && !!this.ofMix('fired') && !this.ofMix('answer'); }
+  /** the answer is given in weights: as many on the left pan as there was copper, nothing against them */
+  get answer(): number | null { const n = this.on('left'); return this.asking && this.free && n > 0 && this.lead !== 'left' && this.on('right') === 0 ? n : null; }
   /** written down only when the scales agree */
   note(): Entry | null {
+    if (this.answer !== null) { const a: Entry = { grains: this.answer, burnt: false, hot: false, mix: 'answer' }; this.notes.push(a); return a; }
     const g = this.level();
     if (g === null) return null;
     const v = this.vessel, last = this.notes[this.notes.length - 1];
@@ -103,17 +121,18 @@ export class Trial {
     else {
       if (g <= 0) return null;
       e = { grains: g, burnt: this.oxygen > .5, hot: this.heat > 60 };
-      const first = this.notes.find((n) => !n.vessel && !n.burnt);
-      if (!first) this.came = this.fell = 0;
+      const first = this.first();
+      if (this.given) e.mix = e.burnt ? 'fired' : 'raw';
+      else if (!first) this.came = this.fell = 0;
       else if (e.burnt) e.sum = { metal: first.grains, came: this.came, fell: this.fell, hid: this.lift(0) };
     }
-    if (last && last.grains === e.grains && last.burnt === e.burnt && last.hot === e.hot && last.vessel === e.vessel) return last;
+    if (last && last.grains === e.grains && last.burnt === e.burnt && last.hot === e.hot && last.vessel === e.vessel && last.mix === e.mix && this.notes.length > this.since) return last;
     this.notes.push(e);
     return e;
   }
-  first(): Entry | undefined { return this.notes.find((n) => !n.vessel && !n.burnt); }
+  first(): Entry | undefined { return this.notes.find((n) => !n.vessel && !n.mix && !n.burnt); }
   /** the last cool weighing of the burnt metal in the open dish */
-  after(): Entry | undefined { return [...this.notes].reverse().find((n) => !n.vessel && n.burnt && !n.hot); }
+  after(): Entry | undefined { return [...this.notes].reverse().find((n) => !n.vessel && !n.mix && n.burnt && !n.hot); }
   of1756(what: Entry['vessel']): Entry | undefined { return [...this.notes].reverse().find((n) => n.vessel === what && !n.hot); }
 
   step(dt: number, t: number): void {

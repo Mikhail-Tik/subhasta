@@ -31,6 +31,25 @@ export function parts(notes: readonly Entry[]): string[] {
   return [out.join(', ') + '.' + (s.came < s.metal * .24 ? ` Если бы вся медь прогорела, прибыло бы ${one(s.metal / 4)}.` : '')];
 }
 
+/** the dish of copper and sand worked out, once the viewer has given his own answer; before that only what burns and what does not */
+export function solved(notes: readonly Entry[]): string[] {
+  const at = notes.map((n) => n.mix).lastIndexOf('answer'), from = at < 0 ? notes : notes.slice(0, at), raw = [...from].reverse().find((n) => n.mix === 'raw'), out = [...from].reverse().find((n) => n.mix === 'fired' && !n.hot);
+  if (at < 0 ? raw : notes.slice(at + 1).some((n) => n.mix)) return ['Песок остался песком. Прибыл только кислород, а медь берёт его в одном и том же отношении.'];
+  if (!raw || !out) return [];
+  const n = (x: number, k = 4): string => String(+x.toFixed(k)).replace('.', ','), g = out.grains - raw.grains, cu = g * 4, share = cu / raw.grains, m = 10, o = m * share / 4;
+  if (g <= 0) return ['Чашка не прибавила в весе. Либо медь не успела сгореть, либо часть просыпалась.'];
+  return [
+    `Ваши числа: ${out.grains} − ${raw.grains} = ${g}. Песок не изменился, это кислород.`,
+    `2Cu + O₂ = 2CuO: 128 частей меди берут 32 части кислорода, вчетверо меньше. Меди было ${g} · 4 = ${cu}, это ${n(share * 100, 1)} % от ${raw.grains}.`,
+    'Верно это, только если вся медь прогорела и ничего не просыпалось. На экзамене об этом говорят слова «до постоянной массы».',
+    `Задача, как на экзамене: ${m} г меди с песком прокалили на воздухе до постоянной массы и получили ${n(m + o)} г. Найдите массовую долю меди.`,
+    `Решение: m(O₂) = ${n(m + o)} − ${m} = ${n(o)} г; n(O₂) = ${n(o)} : 32 = ${n(o / 32, 6)} моль; n(Cu) = 2 · ${n(o / 32, 6)} = ${n(o / 16, 6)} моль; m(Cu) = ${n(o / 16, 6)} · 64 = ${n(o * 4)} г; доля ${n(o * 4)} : ${m} = ${n(o * 40, 1)} %.`,
+    'И запаянный сосуд: в нём 12,8 г меди и 1,12 л кислорода (н. у.), прокалили до конца. Сколько стало оксида меди(II) и изменилась ли масса сосуда?',
+    'Решение: n(Cu) = 12,8 : 64 = 0,2 моль; n(O₂) = 1,12 : 22,4 = 0,05 моль, его хватит на 0,1 моль меди. m(CuO) = 0,1 · 80 = 8 г, меди осталось 6,4 г. Было 12,8 + 1,6 = 14,4 г, стало 8 + 6,4 = 14,4 г.',
+    'Чашку с песком придумали мы: записи о такой проверке нет. Задачи тоже наши, в духе задания 28 ЕГЭ и задания 22 ОГЭ.',
+  ];
+}
+
 export function card(host: HTMLElement, signal: AbortSignal, sums: () => string[] = () => []) {
   document.title = 'Лаборатория Ломоносова · 1756';
   const style = document.createElement('style');
@@ -97,7 +116,13 @@ export function page() {
   const total = (): number => lines.reduce((s, l) => s + l.length, 0);
   return {
     canvas: c,
-    write(e: Entry, first: Entry | undefined): void {
+    write(e: Entry, first: Entry | undefined, given?: { copper: number; sand: number } | null): void {
+      if (e.mix) {
+        lines.push(e.mix === 'raw' ? `медь с песком:  ${drachms(e.grains)}` : e.mix === 'fired' ? `${e.hot ? 'из огня, горячая' : 'из огня'}:  ${drachms(e.grains)}` : `меди было:  ${grains(e.grains)}`);
+        if (e.mix === 'answer' && given) lines.push(`Клементьев:  ${given.copper} и песку ${given.sand}`);
+        while (lines.length > 9) shown -= lines.shift()!.length;
+        return;
+      }
       if (e.vessel) {
         const g = e.grains, how = g === 0 ? 'столько же' : g > 0 ? `прибыло ${grains(g)}` : `убыло ${grains(-g)}`;
         lines.push(`${e.vessel === 'open' ? 'сосуд вскрыт' : e.vessel === 'fired' ? e.hot ? 'сосуд из огня, горячий' : 'сосуд из огня' : 'сосуд запаян'}:  ${e.vessel === 'sealed' && g === 0 ? 'ровно со свинцом' : how}`);
