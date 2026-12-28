@@ -27,15 +27,19 @@ try {
   // with one timestamp, including WebGL calls. Keep frame gaps separate.
   await page.addInitScript(()=>{
     const request=window.requestAnimationFrame.bind(window);
-    const frames=new Map();
+    const frames=new Map(), active=new Set();
     window.requestAnimationFrame=callback=>request(now=>{
       const start=performance.now();
       try { callback(now); }
       finally {
-        if(window.recording) frames.set(now,(frames.get(now)??0)+performance.now()-start);
+        if(window.recording) {
+          const cost=performance.now()-start;
+          frames.set(now,(frames.get(now)??0)+cost);
+          if(document.querySelector('#e2 canvas')?.style.visibility==='visible')active.add(now);
+        }
       }
     });
-    window.liveFrames=frames;
+    window.liveFrames=frames;window.drawnFrames=active;
   });
   const errors = [], reads = [];
   page.on('pageerror',e=>errors.push(String(e)));
@@ -70,7 +74,7 @@ try {
   await goto();
   if(flag('shots')){
     const frames=[];
-    const cuts=[...Array.from({length:25},(_,i)=>i*10),37,65,75,94,107.7,108.15,109,118,122,124,126,135,156,167,187,199,208,211,217,226,235];
+    const cuts=[...Array.from({length:25},(_,i)=>i*10),37,65,75,94,107.7,108.15,109,118,122,124,126,135,156,167,187,199,203,208,211,217,226,235];
     cuts.sort((a,b)=>a-b);
     for(const t of cuts){
       await seek(t);
@@ -124,7 +128,10 @@ try {
     await page.evaluate(()=>{window.recording=true;});
     await page.click('#run');
     await page.waitForFunction(()=>window.__flight.time>=240,null,{timeout:600000,polling:1000});
-    const frames=await page.evaluate(()=>{window.recording=false;return [...window.liveFrames]});
+    const frames=await page.evaluate(()=>{
+      window.recording=false;
+      return [...window.liveFrames].map(([n,cost])=>[n,cost,window.drawnFrames.has(n)]);
+    });
     const peak=await limit();
     const stats=xs=>{
       xs.sort((a,b)=>a-b);
@@ -133,10 +140,13 @@ try {
     };
     const code=stats(frames.map(([,ms])=>ms));
     const gaps=stats(frames.slice(1).map(([t],i)=>t-frames[i][0]));
-    const data={width:1920,height:1080,frames:frames.length,code,gaps,peak};
+    const active=frames.filter(f=>f[2]);
+    const activeCode=stats(active.map(([,ms])=>ms));
+    const data={width:1920,height:1080,frames:frames.length,code,gaps,peak,rendered:active.length,activeCode};
     console.log(data);
     report('flight',data);
     assert.ok(frames.length>40);
+    assert.ok(activeCode.p95<=16.7,'p95 in live views over 16.7 ms');
     assert.ok(code.p95<=16.7,'p95 of code over 16.7 ms');
   }
   await limit();

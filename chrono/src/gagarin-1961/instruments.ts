@@ -187,6 +187,16 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
   }
   lights(-94,144,113,35,[['I','II','III'],['10','20','30','40','50','60']],true);
   const pointer=box(live,red,-145,132,13,2.5,16,3);
+  // Д 481. Re-light command windows one at a time after the engine cuts out.
+  // The order is reported. The individual delays and engraving are staged.
+  const blinds=[-131.67,-94,-56.33].map(x=>box(live,rubber,x,152.5,11.5,36,15.4,.6));
+  const ready=box(live,new T.MeshBasicMaterial({map:painted(512,152,c=>{
+    c.fillStyle='#ffad4c';c.fillRect(0,0,512,152);
+    label(c,'ПРИГОТОВИТЬСЯ',256,43,42,'#3d1907');
+    label(c,'К КАТАПУЛЬТИРОВАНИЮ',256,104,36,'#3d1907');
+    wear(c,512,152);
+  })}),125,-80,13,83,23,1.2);
+
   lights(14,148,43,15,[['0','0','1']]);
   lights(125,118,83,103,[['АВТ','РУЧ'],['СПУСК 2'],['ТДУ'],['КОНТРОЛЬ'],['РЕЗЕРВ']]);
   lights(125,44,83,21,[['СПУСК 1']],true);
@@ -265,14 +275,17 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
       mat.emissiveIntensity=bright?.88:0;
       mat.color.setScalar(bright?1:.023);
     }
+    ready.visible=t>=194&&t<206;
+    blinds.forEach((blind,i)=>{blind.visible=t>=185&&t<187-i;});
     hands.forEach((a,j)=>{
-      if(j>=4)a.rotation.z=a.userData.rest+shake*.046*Math.sin(t*89+j)+(j===10?2.44*.8*T.MathUtils.smoothstep(t,180,184):0);
+      if(j>=4)a.rotation.z=a.userData.rest+shake*.046*Math.sin(t*89+j)+
+        (j===10?2.44*.8*T.MathUtils.smoothstep(t,180,184):j===11?4.4*155/300*T.MathUtils.smoothstep(t,183.8,184):0);
     });
     const time=(9*60+21)*60+seconds;
     hands[0].rotation.z=-tau*time/43200;
     hands[1].rotation.z=-tau*time/3600;
     hands[2].rotation.z=-tau*Math.floor(seconds*5)/300;
     hands[3].rotation.z=-tau*Math.max(0,14*60+.3+seconds)/3600; // flight minutes from 09:06:59.7
-    pointer.position.x=-148+Math.max(0,152+seconds)%3600*108/3600;
+    pointer.position.x=-148+(t>=184?0:Math.max(0,152+seconds)%3600*108/3600);
   };
 }

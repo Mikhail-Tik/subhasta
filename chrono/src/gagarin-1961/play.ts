@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { PRODUCT_NAME } from '../brand';
 import { makeSky } from './sky';
 import { wardrobe } from './skins';
 import { ease, pad, type Look } from './outdoors';
@@ -58,7 +59,7 @@ export async function flight(host:HTMLElement,view:string|null){
     </nav></footer>
     <article><small>12 апреля 1961 · ${clip?'09:21 МСК':'Тюра-Там'}</small>
       <h1>${clip?'Земля в окне':'«Восток»'}</h1>
-      <p>${clip?'От глобуса ChronoGlobe до правого иллюминатора.':'Четыре минуты от стартовой площадки до Смеловки. Поверните взгляд мышью или пальцем. Коснитесь того, что хочется рассмотреть.'}</p>
+      <p>${clip?'От глобуса '+PRODUCT_NAME+' до правого иллюминатора.':'Четыре минуты от стартовой площадки до Смеловки. Поверните взгляд мышью или пальцем. Коснитесь того, что хочется рассмотреть.'}</p>
       <button id="begin" disabled>Подготовка…</button></article>
     <aside hidden></aside>`;
   host.appendChild(stage);
@@ -200,7 +201,12 @@ export async function flight(host:HTMLElement,view:string|null){
       }else{look.pitch=clamp(look.pitch+dz*step,-1.18,1.18);look.yaw+=dx*step;}
       dirty=true;manual=true;
     }
-    if(dirty||!settled()){paint();sound?.update(t,playing&&!muted);}
+    if(dirty){
+      paint();sound?.update(t,playing&&!muted);
+    } else if(!settled()){
+      sky.refine();passes++;
+      if(settled())paint();
+    }
     requestAnimationFrame(frame);
   }
   range.oninput=()=>seek(Number(range.value));
@@ -225,6 +231,13 @@ export async function flight(host:HTMLElement,view:string|null){
     if(t>=151&&t<180&&(caught||Math.hypot(u-(pen.x+1)/2,v-(1-pen.y)/2)<.16)){hand();return;}
     if(!article.hidden){setPlay(true);return;}
     if(t<60)sound?.knock(282+u*400);
+    if(seat()&&!look.side&&!(t>=184&&t<191&&!manual)){
+      const hit=cabin.pick(u,v);
+      if(hit===1){book(pageOf(80));return;}
+      if(hit===3){book(pageOf(160));return;}
+      if(hit===4){book(pageOf(60));return;}
+      if(hit===5){book(pageOf(150));return;}
+    }
     book(t<60?(v<.55?1:0):pageOf(t));
   };
   canvas.onwheel=e=>{look.zoom=clamp(look.zoom*Math.exp(-e.deltaY*.001),.74,2.7);dirty=true;};

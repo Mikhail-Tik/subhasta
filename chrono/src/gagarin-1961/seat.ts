@@ -29,7 +29,8 @@ function curtain(parent:T.Group,r:number) {
       float angle=atan(p.y,p.x),r=length(p);
       float a=.62+.21*sin(14.*angle-time*17.)+.17*cos(21.*angle+13.*time);
       vec3 col=vec3(.037,.042,.041)*(.82-.66*r+.065*sin(69.*p.y));
-      col+=heat*(vec3(1.95,.041,.008)*(.2+a)*exp((r-1.)*10.)+vec3(.67,.013,.009)*a*exp(-r*22.));
+      float rim=hole>.0?.04:1.;
+      col+=heat*(vec3(1.95,.041,.008)*(.2+a)*rim*exp((r-1.)*10.)+vec3(1.62,.038,.009)*a*exp(-r*15.));
       gl_FragColor=vec4(col,1.);
       #include <colorspace_fragment>
     }`,
@@ -106,7 +107,15 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky){
   part(lid,dark,new T.RingGeometry(101,417,140),0,0,0);
   for(let i=0;i<30;i++) {
     const a=i*tau/30;
-    f.screw(lid,369*Math.cos(a),369*Math.sin(a),12,12,i);
+    f.screw(lid,369*Math.cos(a),369*Math.sin(a),36,12,i);
+  }
+  for(const s of [-1,1]) {
+    box(lid,f.blue,s*237,0,8,87,132,14,5);
+    box(lid,f.steel,s*237,0,16,71,53,8,3);
+    disc(lid,f.black,s*237,0,21,22,8,16);
+    f.screw(lid,s*237,0,26,14,s);
+    for(const y of [-49,49])f.screw(lid,s*237,y,17,7,s*y);
+    cable(lid,f.rubber,8,[[s*227,-39,16],[s*213,-131,9],[s*101,-216,9],[s*12,-242,5]]);
   }
   ring(lid,f.ivory,0,0,0,366,36);ring(lid,f.steel,0,0,0,143,33);
   ring(lid,f.black,0,0,12,110,10);
@@ -116,7 +125,17 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky){
   batch(lid);hatch.add(lid);
   const rim=group(rigid);rim.position.copy(rear.position);rim.quaternion.copy(rear.quaternion);
   disc(rim,new T.MeshBasicMaterial({color:0x9fb2b6}),0,0,-112,412,8);
-  for(let k=0;k<5;k++)box(rim,k%2?f.blue:f.rubber,k*117-270,0,-64,36,702,22).rotation.z=.5;
+  // Service structure glimpsed only through the open aperture.
+  const grille=group(rim,0,0,-71);
+  grille.rotation.z=.49;
+  for(let k=-2;k<=2;k++){
+    const d=Math.sqrt(405**2-(k*136)**2);
+    box(grille,k%2?f.blue:f.rubber,k*136,0,0,27,d*2,16);
+    for(const y of [-113,118])f.screw(grille,k*136,y,21,7,k+1);
+  }
+  for(const y of [-113,118])box(grille,f.steel,0,y,11,772,34,14);
+  for(const s of [-1,1])box(grille,f.ivory,s*140,-2,22,13,339,11).rotation.z=s*.91;
+
   ring(rim,f.blue,0,0,0,438,31);ring(rim,f.copper,0,0,18,414,9);
   const vz=group(rigid,-239,-490,-920);vz.lookAt(0,0,0);
   for(const [r,d,m] of [[198,22,f.black],[178,11,f.ivory],[165,8,f.blue],[153,7,f.rubber],[102,8,f.black]] as const)ring(vz,m,0,0,0,r,d);
@@ -163,9 +182,22 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky){
   const overlay=new T.ShaderMaterial({vertexShader:sky.material.vertexShader,fragmentShader:sky.material.fragmentShader});
   overlay.uniforms=sky.material.uniforms;overlay.depthTest=overlay.depthWrite=false;
   overlay.transparent=true; transition.material=overlay;transition.renderOrder=8;
-  return (t:number,look:Look,sight:number,caught:boolean)=>{
+  // Intersections in mm, independent of the viewport and optical zoom.
+  // Use the rigid instrument/window centres even after a manual turn.
+  const ray=new T.Raycaster(),target=new T.Sphere(),hit=new T.Vector3();
+  function pick(u:number,v:number) {
+    ray.setFromCamera(new T.Vector2(2*u-1,1-2*v),camera);
+    let near=Infinity, which=-1;
+    for(let k=1;k<axes.length;k++){
+      target.center.fromArray(axes[k]);
+      target.radius=[0,246,167,217,459,139][k];
+      if(ray.ray.intersectSphere(target,hit)&&hit.length()<near){near=hit.length();which=k;}
+    }
+    return which;
+  }
+  function draw(t:number,look:Look,sight:number,caught:boolean){
     const bridge=t>=118&&t<126;
-    const auto=t<80||t>=204?4:t<102?1:t<132?2:t<160?0:t<194?3:2;
+    const auto=t<80||t>=204?4:t<102?1:t<132?2:t<160?0:t<201?3:2;
     const focus=sight<0?auto:sight;
     const axis=axes[focus];
     if(width!==innerWidth||height!==innerHeight){
@@ -199,5 +231,6 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky){
     }
     glass.draw(t-117,t>=117&&t<194);
     return pt;
-  };
+  }
+  return Object.assign(draw,{pick});
 }

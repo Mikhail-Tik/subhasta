@@ -63,6 +63,7 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
     fragmentShader: atmosphere,
   });
   const up = new T.Vector3(), east = new T.Vector3(), north = new T.Vector3(), aim = new T.Vector3();
+  let altitude=0;
   function draw(seconds: number, far=0, roll=0, subpoint=orbit(seconds), mode=0) {
     const {lat,lng}=subpoint;
     const km=Math.max(26,subpoint.km)*Math.pow(1+33000/Math.max(26,subpoint.km),far);
@@ -87,6 +88,7 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
     camera.rotateZ((14 + seconds * .155) * D2R*(1-dawn)*(1-far)+roll);
     camera.updateMatrixWorld();
     eye.setFromMatrix4(camera.matrixWorld);
+    altitude=km;
     earth.update(camera, km);
     renderer.setRenderTarget(target);
     renderer.render(scene, camera);
@@ -97,7 +99,10 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
     return new T.ShaderMaterial({uniforms:{...material.uniforms,scope:{value:scope}},
       vertexShader:material.vertexShader,fragmentShader:atmosphere});
   }
-  return { material, draw, earth, port };
+  // While paused the orbital camera does not change. Advance the atlas fades
+  // without shading the same two million cabin pixels on every loading tick.
+  const refine=()=>earth.update(camera,altitude);
+  return { material, draw, earth, port, refine };
 }
 
 const atmosphere = /* glsl */ `
@@ -133,7 +138,8 @@ void main(){
     vec3 right=cross(forward,up);
     vec3 az=(right*uv.x+forward*uv.y)/max(.0001,radius);
     float dip=acos(1./length(cam));
-    float d=radius<.63?1.570796-radius*.42:dip+(.812-radius)*.78;
+    // О 488. Seven degrees across the central field.
+    float d=radius<.63?1.570796-radius*radians(3.5)/.63:dip+(.812-radius)*.78;
     ray=scope>1.5 ? eye*normalize(vec3(uv*halfSide,1.)) : normalize(az*cos(d)-up*sin(d));
   }
   float b = dot(cam,ray);
