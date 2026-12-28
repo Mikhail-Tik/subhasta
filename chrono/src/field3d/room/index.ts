@@ -182,9 +182,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const panes = panesOf(data.fabric.parts);
   const skyline = buildSkyline(data.skyline ?? []);
   if (skyline) scene.add(skyline.mesh);
-  const people = buildPeople(kit.people ?? [], { scene: data.id, year: data.year, cold: weather.snow });
+  const people = buildPeople(kit.people ?? [], { scene: data.id, year: data.year, cold: weather.snow, wet: !!river });
   if (people) {
     river?.dress(people.mesh);
+    if (river) kit.people?.forEach((f,i)=>{ if(f.depth && f.depth>0) people.wet(i, f.depth+.1); });
     scene.add(people.mesh);
   }
   /* F-34: the people notice the one who walks among them — each in their own way (heed.ts); their look goes out through regard.ts */

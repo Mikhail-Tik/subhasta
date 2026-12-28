@@ -105,23 +105,23 @@ const surface = /* glsl */ `
     vec3 N=normalize(vec3(-g.x,1.,-g.y));
     vec3 R=reflect(-V,N);
     float ndv=max(dot(N,V),0.);
-    float f=.048+.81*pow(1.-ndv,4.1);
+    float f=.065+.79*pow(1.-ndv,3.7);
     vec3 sky=mix(uHorizon,uTop,smoothstep(0.,.8,abs(R.y)));
     sky=mix(sky,vec3(.95,.64,.34),morning*.29*(1.-abs(R.y)));
     vec3 refl=sky;
     if(uMirrorK>0. && abs(vWorld.y-uLevel)<.03) {
       vec2 h=normalize(V.xz+vec2(.0001));
-      vec2 uv=vMirror.xy/vMirror.w + vec2(dot(vec2(-h.y,h.x),g)*.13,dot(h,g)*.41);
-      vec3 seen=textureLod(uMirror,clamp(uv,.002,.998),.3+smoothstep(4.,25.,d)*1.6).rgb;
+      vec2 uv=vMirror.xy/vMirror.w + vec2(dot(vec2(-h.y,h.x),g)*.13,dot(h,g)*.30);
+      vec3 seen=textureLod(uMirror,clamp(uv,.002,.998),.04+smoothstep(7.,37.,d)*1.23).rgb;
       refl=mix(sky,seen*.29,uMirrorK);
     }
     refl=mix(refl,refl*vec3(1.06,.96,.71)+vec3(.024,.023,.008),morning);
     float shallow=1.-smoothstep(.78,3.86,p.x+(a.r-.5)*.62);
-    float shadow=smoothstep(.38,1.,energy);
+    float shadow=smoothstep(.51,1.,energy);
     vec3 bed=mix(vec3(.054,.068,.039),vec3(.042,.068,.052),a.r)*(.052+.948*uDay)*(.76+.44*a.g);
     bed=mix(bed,vec3(.149,.12,.065)*(.075+.925*uDay),shallow);
-    vec3 c=mix(bed,refl,f)*(1.-.53*shadow);
-    float flash=pow(max(0.,dot(R,uSun)),230.)*(1.-.91*smoothstep(5.,32.,cameraPosition.y));
+    vec3 c=mix(bed,refl,f)*(1.-.12*shadow);
+    float flash=pow(max(0.,dot(R,uSun)),510.)*(.35+.65*broken)*(1.-.94*smoothstep(5.,32.,cameraPosition.y));
     // Wide glints are visible through the morning veil from the ridge.
     float overlook=smoothstep(3.,27.,cameraPosition.y);
     float ribbon=exp(-pow(abs(p.y+.29*p.x-6.+19.*(a.x-.5))/(13.+.068*abs(p.x)),2.));
@@ -129,35 +129,31 @@ const surface = /* glsl */ `
     float moon=pow(max(0.,dot(R,uMoon.xyz)),320.);
     c+=vec3(1.,.72,.36)*(flash*uSunK+uDay*broken*(.046*pow(clamp(rings,0.,1.),7.)+.009*max(0.,rings)));
     c+=vec3(.72,.83,1.)*moon*uMoon.w;
-    c+=vec3(.64,.62,.55)*smoothstep(.42,.63,chop.a*b.a)*a.g*uDay;
+    // A highlight rides the wind-facing slope, not an entire noise cell.
+    float needles=smoothstep(.61,.85,b.b)*smoothstep(.25,.81,chop.a);
+    c+=vec3(.53,.49,.37)*needles*max(0.,dot(N,uSun))*.29*uDay;
     float crest=max(0.,rings+.33*chop.a-.13);
-    c+=uDay*vec3(.22,.186,.128)*smoothstep(.33,.88,crest)*broken*(.04+.33*b.b)*smoothstep(.2,.62,chop.a);
-    c+=uDay*vec3(.155,.138,.109)*smoothstep(.54,.79,b.a)*smoothstep(.43,.81,chop.g)*(.3+f);
+    c+=uDay*vec3(.22,.186,.128)*smoothstep(.33,.88,crest)*broken*(.03+.17*b.b)*smoothstep(.2,.62,chop.a);
+    c+=uDay*vec3(.063,.056,.048)*smoothstep(.54,.79,b.a)*smoothstep(.43,.81,chop.g)*(.3+f);
     float meniscus=texture2D(contactMap,st+.0024*(a.rg-.5)).r;
     // Where a body interrupts the glitter path, see a short length of wet
     // fabric through the surface, and its dark reflection downstream.
     float gloom=texture2D(contactMap,st+vec2(.008,.001)*(1.+.6*b.a)).r;
-    c=mix(c,bed,.53*gloom);
-    c=mix(c,bed,.66*meniscus);
-    c*=1.-.38*meniscus;
-    c+=meniscus*(.02+.13*smoothstep(.47,.69,b.b))*vec3(.83,.82,.62);
-    // From close up the virtual image can fall outside the mirror's near
-    // plane. Carry a broken patch of shade out from each torso towards the
-    // eye, and catch the light on just the upstream lip of the displacement.
-    if(d<5.7 && p.x<24. && abs(p.y-2.)<12.){
-      vec2 along=normalize(V.xz+vec2(.0001))*(.009+.002*chop.a);
-      float nearBody=texture2D(contactMap,st-along).r;
-      float farther=texture2D(contactMap,st-2.18*along+g*.023).r;
-      float contact=(1.-smoothstep(3.4,5.7,d));
-      float shade=max(.86*meniscus,max(.74*nearBody,.49*farther*(.55+.45*broken)));
-      c=mix(c,bed*.29,contact*shade);
-      float lip=smoothstep(.09,.36,meniscus)*(1.-smoothstep(.38,.69,meniscus));
-      c+=vec3(.31,.25,.16)*lip*contact*uDay*smoothstep(.31,.7,b.g+.33*rings);
-    }
+    // The reflected sky breaks along a narrow lip. The old radial dark
+    // patches obscured sleeves and made flat discs around standing figures.
+    float soften=1.-smoothstep(3.,11.,d);
+    float wakeSide=texture2D(contactMap,st-.003*V.xz+.018*g).r;
+    float shortShadow=gloom*.09+meniscus*.11+wakeSide*.05;
+    c=mix(c,bed,shortShadow);
+    float rim=smoothstep(.19,.38,meniscus)*(1.-smoothstep(.42,.66,meniscus));
+    c+=vec3(.091,.081,.058)*rim*soften*uDay*smoothstep(.43,.69,b.g+.42*rings);
+    float ridges=smoothstep(.076,.36,energy)*smoothstep(.26,.77,broken);
+    c+=vec3(.092,.076,.042)*ridges*pow(max(.0,rings+.21*b.a),3.)*uDay;
     if(foot.w<0.){
       float hand=length(p-foot.xy);
-      c+=(-foot.w)*(.072+.181*a.b*broken)*exp(-6.*hand)*smoothstep(.18,.5,rings);
-      c*=1.+.45*foot.w*(1.-smoothstep(.05,.21,hand));
+      c+=(-foot.w)*(.014+.14*a.b*broken)*smoothstep(.26,.65,b.b)*exp(-6.*hand)*smoothstep(.18,.5,rings);
+      c*=1.+.17*foot.w*(1.-smoothstep(.053,.145,hand));
+      c+=vec3(.46,.39,.27)*(-foot.w)*exp(-18.*hand)*smoothstep(.22,.71,b.a+.4*rings);
     }
     // A long, broken ray across the low river. Individual facets catch
     // the light even when the distant capillary waves are below pixel size.
@@ -165,7 +161,14 @@ const surface = /* glsl */ `
     float glitter=fract(sin(dot(floor(px*vec2(.17,1.)),vec2(42.21,26.974)))*48124.);
     float shaft=exp(-pow(abs(p.y+.26*p.x+7.+.011*p.x*sin(p.x*4.))/(3.1+abs(p.x)*.022),2.));
     c+=overlook*morning*shaft*vec3(.83,.53,.237)*(.061+3.2*pow(glitter,8.));
-    gl_FragColor=vec4(c,clamp(.959-.55*shallow-.22*meniscus-.06*gloom-.07*shadow,.34,.963));
+    // Transmission is strongest when looking down. It is the submerged
+    // surface itself that fades with its depth, in the linen shader.
+    float windows=smoothstep(.043,.37,ndv);
+    float transmission=(.051+.127*windows+.142*shallow+.24*meniscus+.064*shadow);
+    if(foot.w<0.)transmission+=.285*exp(-9.*length(p-foot.xy));
+    transmission*=1.-smoothstep(13.,23.,p.x);
+    transmission*=1.-.7*smoothstep(.05,.54,flash);
+    gl_FragColor=vec4(c,clamp(1.-transmission,.26,.992));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
@@ -183,7 +186,7 @@ function contacts(data:RoomScene){
     for(let i=Math.max(0,Math.floor(x-16));i<Math.min(n,x+16);i++)
       for(let j=Math.max(0,Math.floor(z-16));j<Math.min(n,z+16);j++){
         const k=j*n+i, d=Math.hypot(i+.5-x,(j+.5-z)*.83);
-        pixels[k]=Math.max(pixels[k]!,Math.round(255*smooth(10,3,d)));
+        pixels[k]=Math.max(pixels[k]!,Math.round(255*smooth(7.2,3.1,d)));
       }
   }
   const t=new THREE.DataTexture(pixels,n,n,THREE.RedFormat);

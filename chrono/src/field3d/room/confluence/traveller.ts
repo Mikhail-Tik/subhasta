@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { atDetail, bareFoot, hand, hairOf, head, surface, trunk, trunkAt } from '../figure';
 import { smooth } from '../wind';
 import { type Point, Batch, colour, solid, tau } from './batch';
+import { dippedHand } from './hand';
 import { faceFor } from './bathers';
 import type { Walk } from './walk';
 import { footing } from './walk';
@@ -66,6 +67,7 @@ function arm(body:THREE.Group,k:number){
   const b=new Batch();
   fingers(b,k);
   const palm=solid(body,b.geometry(),'Ладонь');
+  const moist=k>0?dippedHand(body,palm,segments[1]!):undefined;
   const elbowBatch=new Batch();
   elbowBatch.oval([0,0,0],[.059,.06,.061],shirt);
   const elbow=solid(body,elbowBatch.geometry(),'Локоть');
@@ -84,7 +86,7 @@ function arm(body:THREE.Group,k:number){
     mesh.scale.y=axis.length();
     mesh.quaternion.setFromUnitVectors(up,axis.normalize());
   }
-  return (swing:number,near:boolean,reach:number,grip:number,wrap:number,cold:number,bend:number,wet:number,guide:number)=>{
+  return (swing:number,near:boolean,reach:number,grip:number,wrap:number,cold:number,bend:number,wet:number,guide:number,damp:number,drawBack:number)=>{
     const point=new THREE.Vector3(.179*k,1.35,0);
     const joint=new THREE.Vector3(.224*k,1.095,-.046+swing*.118);
     const end=new THREE.Vector3(.214*k,.864,-.137+swing*.207);
@@ -102,6 +104,10 @@ function arm(body:THREE.Group,k:number){
     joint.lerp(new THREE.Vector3(.278*k,1.066,-.19),bend+wet);
     end.lerp(new THREE.Vector3(.139*k,.792,-.315),bend);
     end.lerp(new THREE.Vector3(.151*k,k===1?.863:1.109,-.556),wet);
+    if(k===1 && drawBack>0){
+      joint.lerp(new THREE.Vector3(.302,1.088,-.124),drawBack);
+      end.lerp(new THREE.Vector3(.091,1.328,-.464),drawBack);
+    }
     if(guide>0){
       joint.lerp(new THREE.Vector3(.29*k,1.31,-.192),guide);
       end.lerp(new THREE.Vector3(.247*k,1.549,-.478),guide);
@@ -114,8 +120,10 @@ function arm(body:THREE.Group,k:number){
     if(lift>0)palm.quaternion.slerp(cupped,lift*(1-cold));
     if(wrap>0)palm.quaternion.slerp(support,wrap);
     if(bend+wet>0)palm.rotation.set(.68,-.19*k,-k*.24);
-    if(guide>0)palm.rotation.set(2.29,.36,-.43);
+    if(k===1 && drawBack>0)palm.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(1.22,.54,-.49)),drawBack);
+    if(guide>0)palm.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(2.17,.61,-.27)),guide);
     if(guide>0 && k<0)palm.rotation.set(1.34,.34*k,-k*.76);
+    moist?.(damp);
     return palm;
   };
 }
@@ -269,6 +277,7 @@ export function traveller(world:THREE.Group) {
   return (w:Walk,p:THREE.Vector3,yaw:number,back:boolean,sun:THREE.Vector3,clock:number,bend:number,wet:number)=>{
     const cold=w.immersion/1.27, step=w.time*5.1;
     const gait=w.movingNow?sin(step):cold*.27*sin(7*clock);
+    const lifted=w.mode==='choice'?smooth(1.82,2.47,w.elapsed)*smooth(3.62,2.63,w.elapsed):0;
     const grip=w.ending==='bank'?smooth(1,3,w.elapsed)*smooth(8,4,w.elapsed):0;
     pair.visible=w.barefoot;
     const reach=Math.max(w.gesture,wet,cold*(.7+.12*sin(4*clock)));
@@ -285,14 +294,14 @@ export function traveller(world:THREE.Group) {
     cloth.visible=grip>.01;cloth.scale.y=grip;cloth.position.y=1.439-.36*(1-grip);
     for(const limb of limbs){
       if(!bend)limb.leg(gait*limb.k,w.barefoot,0,back && w.movingNow?cos(step)*limb.k:undefined);
-      const guide=w.movingNow&&limb.k===1?Math.max(interval(w.time,28,2.9),w.lane==='birches'?interval(w.time,63,2.3):0):0;
+      const guide=w.movingNow&&limb.k===1?(w.lane==='birches'?interval(w.time,63.48,1.81):0):0;
       const palm=limb.arm(limb.k*(gait+.06*cos(clock*2.7)+cold*sin(9*clock)),!back,reach,grip,
-        w.person?.id==='anxious'?w.gesture:0,cold,bend,wet,guide);
+        w.person?.id==='anxious'?w.gesture:0,cold,bend,wet,guide,w.touched?(w.mode==='choice'?smooth(.79,1.18,w.elapsed):1):cold,lifted);
       if(limb.k===1){
         drops.visible=w.mode==='choice' && w.elapsed>2.31 && wet>.22;
         if(drops.visible){
-          const fall=(w.elapsed*4)%1;
-          drops.position.set(-.038,-.112,-.008).applyQuaternion(palm.quaternion).add(palm.position);
+          const fall=(w.elapsed*3.1)%1;
+          drops.position.set(-.017,-.121,.011).applyQuaternion(palm.quaternion).add(palm.position);
           drops.position.y-=.06+.22*fall*fall;
         }
         stone.visible=w.gesture>.28 && w.person?.keepsake==='spindle';

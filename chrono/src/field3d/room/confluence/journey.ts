@@ -19,7 +19,7 @@ body:has(.rm-host.river-active) .cg-switch,.rm-host:has(.rm-sheet:not([hidden]))
 .river-view .primary:hover{background:#ffe4ae}
 .river-view .enter{position:absolute;bottom:max(15%,92px);left:3%;box-shadow:0 2px 15px #25140163}
 .river-active .river-view{pointer-events:auto;touch-action:none;user-select:none;display:flex;align-items:center;flex-direction:column;justify-content:space-between;background:linear-gradient(#14120f61,transparent 15%,transparent 62%,#130e09a3 92%,#120d08d1)}
-.river-view.chill{box-shadow:inset 0 0 12vh #92c7daf2}
+.river-view.chill{box-shadow:none}
 .river-view .bar{width:95%;display:flex;gap:.55em;align-items:center;margin-top:2.8vh}
 .river-view .bar span{margin-right:auto;font:500 20px Georgia,serif;text-shadow:0 1px 6px #17130d}
 .river-view .story{width:min(92%,990px);text-align:center;margin-bottom:max(5vh,26px);text-shadow:0 1px 5px #130e08,0 1px 12px #201507}

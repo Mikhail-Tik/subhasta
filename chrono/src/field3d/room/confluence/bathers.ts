@@ -199,10 +199,14 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
     const a=u*tau, c=curve.getPoint(v), dir=curve.getTangent(v);
     const right=new THREE.Vector3().crossVectors(dir,radial).normalize(), front=new THREE.Vector3().crossVectors(right,dir);
     const bend=Math.exp(-(((v-.5)/.17)**2)), wrist=smooth(.87,1,v);
-    const splash=smooth(.32,.04,c.y-b.sway[2]);
-    const fold=.0034*sin(a*3+v*3+seed)+.002*sin(a*6-v*4)+bend*.004*cos(v*33+3*sin(a)+seed);
-    const buoyancy=.024*Math.exp(-(((c.y-b.sway[2]+.08)/.089)**2))*(.7+.3*cos(3*a+seed));
-    const w=.073-.032*v+.01*sin(Math.PI*v)-.009*splash-.006*wrist+fold+buoyancy;
+    const splash=smooth(.27,-.024,c.y-b.sway[2]);
+    // Folds fan out from the inside elbow in long runs. Wet linen
+    // sticks between the ridges and pools against the wrist seam.
+    const fan=a*3+v*2.81+seed+1.19*bend;
+    const fold=.005*sin(fan)+.0029*sin(a*6-v*4)+bend*.006*cos(v*31+2.6*sin(a)+seed)
+      +.006*splash*(.65+sin(fan)*.35)*cos(a*4-v*5+seed);
+    const buoyancy=.017*Math.exp(-(((c.y-b.sway[2]+.08)/.089)**2))*(.7+.3*cos(3*a+seed));
+    const w=.073-.032*v+.01*sin(Math.PI*v)-.007*splash-.006*wrist+fold+buoyancy;
     return c.addScaledVector(right,w*cos(a)).addScaledVector(front,w*sin(a)).toArray();
   },(u,v)=>.91+.067*sin(u*tau*3+v*3+seed)+.034*sin(7*tau*u+v*9+seed),{least:6,around:7}),paint);
   b.oval(shoulder,[.073,.069,.077],paint);
@@ -222,8 +226,10 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
   b.fabric=STUFF.linen;
   if(b.sway[2]>.5 && wrist[1]>b.sway[2]+.02){
     b.fabric=10;
-    b.fold=side*1.32;
-    b.oval([wrist[0],wrist[1]-.032,wrist[2]],[.003,.011,.003],0xffefd7,0,0,4);
+    for(let j=0;j<3;j++){
+      b.fold=side*1.32+.249*j;
+      b.oval([wrist[0]+.011*cos(j+seed),wrist[1]-.032,wrist[2]+.007*j],[.0024,.0053+.0015*j,.0024],0xeae9d4,0,0,5);
+    }
     b.fabric=STUFF.linen; b.fold=0;
   }
 }
@@ -253,7 +259,9 @@ function person(b:Batch, f:Figure, fine:boolean) {
     const dry=smooth(-.02,.31+.07*sin(3*a+seed),y*h-depth);
     const upper=(.002+.011*dry)*(1-smooth(1.38,1.46,y));
     const buoyancy=.017*Math.exp(-(((y*h-depth+.08)/.056)**2))*(.72+.28*cos(4*a+seed));
-    const fold=(.32+.68*dry)*(.006*sin(6*a+v*4+seed)+.0032*cos(9*a-v*3+seed)
+    const pull=v*2.8+2.3*sin(a+seed)*(1-v)+.46*cos(a*2+v*7);
+    const valley=.5+.5*cos(5*a+pull+seed);
+    const fold=(.77+.23*dry)*(.014*(valley*valley-.32)+.0056*sin(8*a+v*3.6+seed)+.0032*cos(9*a-v*3+seed)
       +.0039*sin(y*46+3*sin(a*3+v*4))*(1-k));
     const [px,pz]=trunkAt(y,cos(a),sin(a),upper+buoyancy+fold*(1-smooth(1.36,1.45,y)),woman);
     return [px,y,pz];
@@ -415,8 +423,9 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
       vSkinW=vec2(max(0.,atlas.z-2.),floor(mod(thread.y+.5,100.)*.1)/9.);
       vCloth=vec4(thread,thread.x<.5?.52:thread.x>1.5?.43:1.);
       if(thread.x>9.5) {
-        float drop=fract(clock*.67+sway.x+thread.y);
-        transformed.y-=6.*drop*drop;
+        float drop=fract(clock*.73+sway.x+thread.y);
+        transformed.y-=8.9*drop*drop;
+        transformed.z+=.028*drop;
       }
       if(thread.x>1.5 && thread.x<3.5){
         if(thread.y>7.5)transformed.y+=.005*sin(3.8*clock+sway.x);
@@ -429,6 +438,8 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         float a=sonTurn*(-2.48+.08*cos(phase));
         transformed.xz=centre+mat2(cos(a),-sin(a),sin(a),cos(a))*(transformed.xz-centre);
       }
+      float under=smoothstep(.0,.21,-.08-transformed.y);
+      transformed.xz+=.019*under*vec2(sin(clock*2.+position.y*43.+position.x*8.),cos(3.*clock+position.z*16.));
       bankP=transformed;
     `);
     s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>',`
@@ -460,15 +471,21 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         }
         float wet=0.;
         if(vCloth.x>1.5 && vCloth.x<3.5){
-          float wick=.09*clNoise(vRest*11.)+.021*clNoise(vRest*57.)+.036*sin(vRest.z*31.+vRest.x*19.);
-          wet=smoothstep(.1,.9,bankP.x)*(1.-smoothstep(.024+wick,.195+wick,bankP.y));
-          diffuseColor.rgb*=mix(vec3(1.),vec3(.27,.32,.34),wet);
+          float wick=.056*clNoise(vRest*10.+vCloth.z)+.019*clNoise(vRest*39.)+.021*sin(vRest.z*31.+vRest.x*19.);
+          wet=smoothstep(.1,.88,bankP.x)*(1.-smoothstep(.049+wick,.162+wick,bankP.y));
+          float fibres=clNoise(vRest*vec3(123.,18.,134.)+vCloth.z)-.5;
+          diffuseColor.rgb*=1.+.21*fibres*clNear;
+          diffuseColor.rgb*=mix(vec3(1.),vec3(.43,.46,.455),wet);
           float lip=(1.-smoothstep(.002,.012,abs(bankP.y+.078-.004*sin(bankP.z*53.+bankP.x*41.))));
-          diffuseColor.rgb+=vec3(.114,.102,.068)*lip*wet*(.38+.62*clNoise(bankP*66.));
+          diffuseColor.rgb+=vec3(.079,.068,.049)*lip*wet*(.38+.62*clNoise(bankP*66.));
         }
       `)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n'+clothNormal(true)+ /* glsl */ `
         ${SKIN_FRAGMENT.normal}
+        if(wet>0. && clNear>0.){
+          float slope=sin(93.*vRest.x+36.*vRest.y+8.*sin(22.*vRest.z+vCloth.z));
+          normal=normalize(normal+wet*clNear*vec3(.059*slope,.031*cos(66.*vRest.z+.3*slope),0.));
+        }
         if(vAtlas.z>.02 && vAtlas.z<1.5 && clNear>0.){
           vec3 pores=texture2D(complexion,mod(vAtlas.xy,.5)+.5).rgb-.5;
           normal=normalize(normal+vec3(pores.xy*.34,0.)*clNear*vAtlas.z);
@@ -478,10 +495,22 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         reflectedLight.directDiffuse+=reflectedLight.directSpecular;
         if(vAtlas.z>.02) reflectedLight.indirectDiffuse+=.042*diffuseColor.rgb;
         #if NUM_DIR_LIGHTS > 0
-        float sheen=vCloth.x>8.5?.09:(vCloth.x<.5?.021:.027*wet);
+        float sheen=vCloth.x>8.5?.09:(vCloth.x<.5?.021:.008*wet);
         vec3 halfWay=normalize(directionalLights[0].direction+geometryViewDir);
         reflectedLight.directDiffuse+=directionalLights[0].color*sheen*pow(max(dot(halfWay,normal),0.),46.);
         #endif
+      `)
+      .replace('#include <opaque_fragment>', `
+        float below=max(0.,-.08-bankP.y);
+        if(below>0.){
+          float path=below/max(.43,abs(cameraPosition.y+.08-bankP.y)/max(.001,length(vViewPosition)));
+          // Fine coverage at depth exposes the actual bed between rays.
+          float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+          if(grain<smoothstep(.083,.53,path))discard;
+          vec3 silt=vec3(.099,.079,.057)*(.87+.12*clNoise(bankP*11.));
+          outgoingLight=mix(silt,outgoingLight,exp(-path*4.1));
+        }
+        #include <opaque_fragment>
       `);
   };
   return mesh;
