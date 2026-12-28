@@ -3,9 +3,9 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { loadEra } from '../src/core/load';
 import { era1812 } from '../src/data/eras/1812';
-import { Army } from '../src/field3d/army';
+import { Army, ARMY_NOTES } from '../src/field3d/army';
 import { Crowd } from '../src/field3d/crowd';
-import { cutOf, horseAndRider, P } from '../src/field3d/geometry';
+import { cutOf, horseAndRider, infantryman, P, PLAIN } from '../src/field3d/geometry';
 import type { Ground } from '../src/field3d/ground';
 import { cuirassed, horseKind, horseKinds, platesOfHorse } from '../src/field3d/shared/plates';
 
@@ -70,5 +70,35 @@ describe('the squadrons on the ground', () => {
       if (d !== 'far') expect(Array.from({ length: part.count }, (_, i) => i).filter((i) => part.getX(i) === P.cords && pos.getY(i) > 1.8 && pos.getY(i) < 2.16).length, hat).toBeGreaterThan(20);
       const cap = Array.from({ length: part.count }, (_, i) => i).filter((i) => part.getX(i) === P.headgear).map((i) => pos.getY(i)); expect(Math.min(...cap)).toBeGreaterThan(2.285); expect(Math.max(...cap)).toBeLessThan(2.78);
     }
+  });
+});
+
+/* BOARD L-92: the people near by wear the black plume of the grenadier's kiver; the ranks behind them wore none */
+describe('the plume of the grenadiers', () => {
+  const plate = plates.find((p) => p.id === 'ru-grenadier-1807')!, cut = cutOf(plate.drawing);
+  const plume = (d: 'hero' | 'near' | 'far', c = cut): { y: number; x: number }[] => {
+    const g = infantryman(d, 'kiver', { cut: c }), at = g.getAttribute('position'), part = g.getAttribute('part');
+    return Array.from({ length: at.count }, (_, i) => i).filter((i) => Math.round(part.getX(i)) === P.plume).map((i) => ({ x: at.getX(i), y: at.getY(i) }));
+  };
+  it('is named by the sheet, black, with its page', () => {
+    expect(plate.drawing.plume).toBe('#1b1a18'); expect(cut.plume).toBe(true);
+    const f = plate.parts.find((q) => q.part === 'plume')!; expect(f.provenance.citationDetail).toMatch(/21[46]/); expect(f.provenance.certainty).toBe('V');
+  });
+  it('stands on the kiver at every distance, nine and a half vershoks high, wider above', () => {
+    for (const d of ['hero', 'near', 'far'] as const) {
+      const q = plume(d), lo = Math.min(...q.map((e) => e.y)), hi = Math.max(...q.map((e) => e.y)), wide = (y0: number, y1: number): number => Math.max(...q.filter((e) => e.y >= y0 && e.y <= y1).map((e) => Math.abs(e.x)));
+      /* the rosette before it reaches a finger lower */ expect(hi - lo, d).toBeGreaterThan(0.415); expect(hi - lo, d).toBeLessThan(0.436); expect(wide(lo, lo + 0.01), d).toBeLessThan(0.03); expect(wide(hi - 0.06, hi), d).toBeGreaterThan(0.045);
+      /* and nobody else gets one */
+      const none = plume(d, PLAIN); if (none.length) expect(Math.max(...none.map((e) => e.y)) - Math.min(...none.map((e) => e.y)), d).toBeLessThan(0.08);
+    }
+  });
+  it('keeps the figure within its budget', () => {
+    const n = (d: 'hero' | 'near' | 'far'): number => infantryman(d, 'kiver', { cut }).index!.count / 3;
+    /* within reach only a few men stand: there the grenadier may weigh what the heaviest sheet without a plume on the kiver weighs, the militiaman's; farther off the budget is every man's */
+    const ratnik = infantryman('hero', 'kiver', { cut: cutOf(plates.find((p) => p.id === 'ru-ratnik-moscow-1812')!.drawing) }).index!.count / 3;
+    expect(n('hero')).toBeLessThanOrEqual(ratnik); expect(n('near')).toBeLessThanOrEqual(1440); expect(n('far')).toBeLessThanOrEqual(320);
+  });
+  it('and the page says that wearing it that day is our guess', () => {
+    const line = ARMY_NOTES.find((l) => l.startsWith('Султаны гренадер'))!; expect(line).toContain('реконструкция'); expect(line).toContain('Висковатов');
   });
 });

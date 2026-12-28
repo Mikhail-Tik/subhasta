@@ -131,12 +131,16 @@ function hipGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
 
 /** A hill with a smooth crown: a disc of rings, its height a cosine of the distance from the centre, a gentle unevenness on it. */
 function moundGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
+  /* on a heap a man can look down on, creases running to the middle read as the cut of a pie: its crown is quite smooth. A hill keeps
+     its form, for what stands on it (moundAt, land.ts) */
+  const small = w < 30 && d < 30;
   const rings = 12, seg = 32, p: number[] = [0, h, 0], idx: number[] = [];
   for (let i = 1; i <= rings; i++) {
     const r = i / rings;
     for (let j = 0; j < seg; j++) {
       const a = (j / seg) * Math.PI * 2;
-      const lump = 1 + 0.07 * Math.sin(3 * a + 1.3) * Math.sin(Math.PI * r) + 0.04 * Math.sin(7 * a + 0.4) * Math.sin(Math.PI * r);
+      const uneven = small ? r * Math.sin(Math.PI * r) : Math.sin(Math.PI * r);
+      const lump = 1 + 0.07 * Math.sin(3 * a + 1.3) * uneven + 0.04 * Math.sin(7 * a + 0.4) * uneven;
       p.push((Math.cos(a) * r * w) / 2, h * lump * (0.5 + 0.5 * Math.cos(Math.PI * r)), (Math.sin(a) * r * d) / 2);
     }
   }

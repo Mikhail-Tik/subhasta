@@ -44,6 +44,20 @@ describe('the trees round a man on foot', () => {
     a.update(eye, 200); expect((t.uniforms.uNear!.value as THREE.Vector2).y).toBe(0); expect(a.mesh.visible).toBe(false);
     a.dispose(); b.dispose();
   });
+  it('whoever asks while they are being built waits for the same build, and they stand when it settles (D-72)', async () => {
+    const t = wood();
+    let warmed = 0;
+    const n = new NearTrees(t, {}, async () => { warmed++; });
+    const a = n.dress('leaf'), b = n.dress('leaf');
+    await n.ready();
+    expect(n.mesh.children.length).toBe(SHAPES.length);
+    await a; await b;
+    expect(warmed).toBe(1);
+    /* another season asked mid-build: the promise settles once that one stands */
+    const c = n.dress('bare'); n.dress('leaf'); await c; await n.ready();
+    expect(n.mesh.children.length).toBe(SHAPES.length);
+    n.dispose();
+  });
   it('have a shape for every kind of the list, a unit tall, light enough for a wood of them', () => {
     expect([0, 1, 2, 3, 4, 5].map((k) => SHAPES[shapeOf(k, k === 5 ? 4 : 18)])).toEqual(['spruce', 'pine', 'birch', 'lime', 'oak', 'shrub']);
     expect(SHAPES[shapeOf(4, 6)]).toBe('apple'); expect(SHAPES[shapeOf(5, 7)]).toBe('willow');

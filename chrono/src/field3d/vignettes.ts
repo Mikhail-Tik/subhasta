@@ -86,7 +86,7 @@ const wornMaterial = (light: Record<string, THREE.IUniform>): THREE.ShaderMateri
 /** the soft shade under what stands on the grass (as crowd.ts lays under its men) */
 const shadeMaterial = (light: Record<string, THREE.IUniform>): THREE.ShaderMaterial => new THREE.ShaderMaterial({
   uniforms: light, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
-  vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = uv * 2. - 1.; vec4 v = modelViewMatrix * vec4(position, 1.); v.xyz *= max(.2, 1. - .2 / max(length(v.xyz), .5)); gl_Position = projectionMatrix * v; }`,
   fragmentShader: /* glsl */ `varying vec2 vUv; void main() { float r = length(vUv); gl_FragColor = vec4(.045, .042, .035, .78 * pow(max(1. - r, 0.), 1.1)); }`,
 });
 /** the shade's patches: `put` lays the k-th over the relief round (x, z), `rx` and `rz` half its size, turned by `a` */
@@ -97,6 +97,8 @@ function shades(count: number, heightAt: (x: number, z: number) => number, mater
     if (i < N - 1 && j < N - 1) idx.push(v, v + N, v + 1, v + 1, v + N, v + N + 1);
   }
   g.setAttribute('position', pos); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
+  /* A-37: after the battery's floor and its pits (battery-floor.ts, -3 and -2), so that the shade lies on them; both are drawn a little before the land along the eye's ray,
+     which stands over them on its rises (the vertex shaders) */
   const mesh = new THREE.Mesh(g, material); mesh.frustumCulled = false; mesh.renderOrder = -1;
   return { mesh, done: () => { pos.needsUpdate = true; },
     put: (k, x, z, rx, rz, a = 0) => { const c = Math.cos(a), s = Math.sin(a);

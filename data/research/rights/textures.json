@@ -1,0 +1,28 @@
+{
+ "what": "Textures that ChronoGlobe makes from open packs (files beside the code that draws them); read by tools/rights_registry.py.",
+ "asof": "2026-12-28",
+ "items": [
+  {
+   "key": "skin-tone",
+   "file": "chrono/src/field3d/room/skin/tone.webp",
+   "used": "chrono/src/field3d/room/skin.ts (ChronoGlobe, the skin of the detailed heads near by; tools/gen_skin.py)",
+   "title": "Light Skin Male Freckles: the small changes of tone only, cut out of the head's island of the painted skin",
+   "author": "MargaretToigo",
+   "inst": "MakeHuman Community, asset pack Skins 02",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "rights": "CC0 1.0 (given at the pack's item)",
+   "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+  },
+  {
+   "key": "skin-bump",
+   "file": "chrono/src/field3d/room/skin/bump.webp",
+   "used": "chrono/src/field3d/room/skin.ts (ChronoGlobe, the skin of the detailed heads near by; tools/gen_skin.py)",
+   "title": "Light Skin Male Freckles: the fine relief, a normal map made from the small things of its brightness, and the marks of the years drawn by tools/gen_skin.py",
+   "author": "MargaretToigo; the marks of the years ours",
+   "inst": "MakeHuman Community, asset pack Skins 02",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "rights": "CC0 1.0 (given at the pack's item)",
+   "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+  }
+ ]
+}
