@@ -45,6 +45,25 @@ function shape(p: Raw, buffer: ArrayBuffer): Part {
   return { kind: p.kind, set: p.set ?? '', item: p.item ?? '', mat: p.mat ?? '', ...(p.tint ? { tint: p.tint } : {}), geometry: g };
 }
 
+/* one great shape cut into pieces a metre or so wide, so that what is behind the viewer or beyond the frame is not drawn */
+function pieces(p: Part, wide: number): Part[] {
+  const g = p.geometry, ix = g.index!.array as Uint32Array, at = g.getAttribute('position'), lo = g.userData.lo as T.Vector3, span = g.userData.span as T.Vector3;
+  const cells = new Map<number, number[]>(), v = new T.Vector3();
+  for (let i = 0; i < ix.length; i += 3) {
+    const a = ix[i]!, k = Math.floor((lo.x + at.getX(a) * span.x) / wide) * 73 + Math.floor((lo.z + at.getZ(a) * span.z) / wide) * 7919;
+    (cells.get(k) ?? cells.set(k, []).get(k)!).push(a, ix[i + 1]!, ix[i + 2]!);
+  }
+  return [...cells.values()].map((list) => {
+    const c = new T.BufferGeometry(), box = new T.Box3();
+    for (const [n, x] of Object.entries(g.attributes)) c.setAttribute(n, x);
+    c.setIndex(new T.BufferAttribute(new Uint32Array(list), 1));
+    c.userData = g.userData;
+    for (const i of list) box.expandByPoint(v.set(at.getX(i), at.getY(i), at.getZ(i)).multiply(span).add(lo));
+    c.boundingSphere = box.getBoundingSphere(new T.Sphere());
+    return { ...p, geometry: c };
+  });
+}
+
 /* The laboratory is modelled and its light reckoned in Blender (tools/lomonosov/). What stands still carries its light in maps, the
    windows' and the fires' apart; what moves takes its light from a lattice of the air (`air`). */
 export async function laboratoryFiles(renderer: T.WebGLRenderer) {
@@ -52,7 +71,7 @@ export async function laboratoryFiles(renderer: T.WebGLRenderer) {
     const t = await new T.TextureLoader().loadAsync(url);
     t.flipY = up;
     if (srgb) t.colorSpace = T.SRGBColorSpace;
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    t.anisotropy = Math.min(new URLSearchParams(location.search).has('plain') ? 1 : 8, renderer.capabilities.getMaxAnisotropy());
     return t;
   };
   const bytes = async (url: string): Promise<ArrayBuffer> => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.arrayBuffer(); };
@@ -74,7 +93,7 @@ export async function laboratoryFiles(renderer: T.WebGLRenderer) {
     return { map: t, lo: vec(g.lo), step: g.step, n: new T.Vector3(x, y, z) };
   });
   return {
-    still: (bench.parts as Raw[]).map((p) => shape(p, still)), moving: (live.parts as Raw[]).map((p) => shape(p, moving)),
+    still: (bench.parts as Raw[]).map((p) => shape(p, still)).flatMap((p) => p.kind === 'solid' || p.kind === 'metal' ? pieces(p, p.set === 'a' ? .5 : 1.25) : [p]), moving: (live.parts as Raw[]).map((p) => shape(p, moving)),
     a: set(0), b: set(4), own: { colour: m[8]!, rough: m[9]!, normal: m[10]! }, probe: m[11]!, yard: m[12]!, air,
     places: bench.places, items: live.items as Record<string, { origin: number[]; gran?: number; r?: number }>, rig: live.rig as Rig,
   };

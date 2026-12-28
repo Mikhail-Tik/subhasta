@@ -21,8 +21,8 @@ export function card(host: HTMLElement) {
     .lm::before { content:''; position:absolute; inset:auto 0 0; height:15vh; background:linear-gradient(#0b080600,#0b0806a6) }
     .lm button { font:inherit; color:inherit; background:none; border:0; padding:.4em .6em; cursor:pointer; pointer-events:auto; text-shadow:inherit }
     .lm button:focus-visible { outline:1px solid #e8c98a; outline-offset:2px }
-    .lm-line { position:absolute; left:50%; bottom:3.6vh; transform:translateX(-50%); width:max-content; max-width:min(92vw,46em); font-size:clamp(18px,1.55vw,38px); letter-spacing:.012em; line-height:1.25; text-align:center; transition:opacity .45s }
-    .lm-keys { position:absolute; left:50%; top:3vh; transform:translateX(-50%); width:max-content; max-width:92vw; text-align:center; font-size:clamp(15px,1.1vw,26px); opacity:.92; transition:opacity 1.2s }
+    .lm-line { position:absolute; left:50%; bottom:4.4vh; transform:translateX(-50%); width:max-content; max-width:min(92vw,46em); font-size:clamp(18px,1.55vw,38px); letter-spacing:.012em; line-height:1.25; text-align:center; transition:opacity .45s }
+    .lm-keys { position:absolute; left:50%; bottom:1.1vh; transform:translateX(-50%); width:max-content; max-width:92vw; text-align:center; font-size:clamp(14px,1vw,24px); opacity:.86; transition:opacity 1.2s }
     .lm-i { position:absolute; right:1.2vw; top:1.6vh; font-size:clamp(17px,1.3vw,32px); min-width:44px; min-height:44px }
     .lm-tag,.lm-name { position:absolute; left:0; top:0; white-space:nowrap; text-align:center; font-size:clamp(17px,1.36vw,34px); font-variant-numeric:lining-nums tabular-nums; line-height:1.15; will-change:transform; transition:opacity .3s }
     .lm-tag small { display:block; font-size:.74em; opacity:.9; letter-spacing:.03em }
@@ -92,9 +92,9 @@ export function page() {
       dirty = false;
       g.clearRect(0, 0, c.width, c.height);
       g.fillStyle = 'rgba(46,28,15,.93)';
-      g.font = "italic 600 62px 'Cormorant Garamond', Georgia, serif";
+      g.font = "italic 600 72px 'Cormorant Garamond', Georgia, serif";
       let left = shown;
-      lines.forEach((l, i) => { const n = Math.max(0, Math.floor(left)); left -= l.length; g.save(); g.translate(112, 720 + i * 78); g.rotate(-.012 + .006 * Math.sin(i * 2.3)); g.fillText(l.slice(0, n), 0, 0); g.restore(); });
+      lines.forEach((l, i) => { const n = Math.max(0, Math.floor(left)); left -= l.length; g.save(); g.translate(92, 720 + i * 80); g.rotate(-.012 + .006 * Math.sin(i * 2.3)); g.fillText(l.slice(0, n), 0, 0); g.restore(); });
       return true;
     },
     get writing(): boolean { return shown < total(); },

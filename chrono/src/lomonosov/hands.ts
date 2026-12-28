@@ -25,6 +25,8 @@ export class Arm {
   private readonly q = new T.Quaternion(); private readonly m = new T.Matrix4(); private readonly k = new T.Matrix4(); private readonly one = new T.Vector3(1, 1, 1);
   /** four balls along the forearm and three in the hand, for its shade */
   readonly balls: T.Vector4[] = Array.from({ length: 6 }, () => new T.Vector4());
+  /** how much of the sleeve there is past the elbow */
+  private rest = .2;
   /** how far the shoulder has leant after the hand */
   readonly lean = new T.Vector3();
 
@@ -37,6 +39,7 @@ export class Arm {
     this.grip.copy(this.to.grip);
     for (const p of files.moving) {
       if (p.item === 'hand' + side) this.hand.add(this.mesh(f.live(p, mine, { bones: { value: this.bones } }, { SKIN: '' }), p));
+      if (p.item === 'sleeve' + side && p.kind === 'solid') this.rest = (p.geometry.userData.lo as T.Vector3).y + (p.geometry.userData.span as T.Vector3).y - FORE;
       if (p.item === 'sleeve' + side) this.sleeve.add(this.mesh(f.live(p, mine, { upper: { value: this.upper }, elbow: { value: FORE } }, { SLEEVE: '' }), p));
     }
     this.hand.matrixAutoUpdate = this.sleeve.matrixAutoUpdate = false;
@@ -76,7 +79,9 @@ export class Arm {
     const x = (UPPER * UPPER - FORE * FORE + L * L) / (2 * L), h = Math.sqrt(Math.max(1e-5, UPPER * UPPER - x * x));
     const pole = this.c.copy(out).addScaledVector(d, -out.dot(d)).normalize();
     const E = pole.multiplyScalar(h).addScaledVector(d, x).add(S);
-    const axis = E.clone().sub(W).normalize(), bone = S.clone().sub(E).normalize();
+    /* the body bends after a far reach, but the sleeve still comes from the shoulder itself, behind the eye */
+    const axis = E.clone().sub(W).normalize(), bone = shoulder.clone().sub(E), long = Math.max(1, (bone.length() + .06) / this.rest);
+    bone.normalize();
     /* the forearm's own turn: the hand's, swung over to where the elbow is */
     const up = UP.clone().applyQuaternion(aim.turn);
     this.q.setFromUnitVectors(up, axis);
@@ -104,7 +109,7 @@ export class Arm {
     const inv = s.clone().invert(), away = bone.clone().transformDirection(inv);
     this.q.setFromUnitVectors(UP, away);
     /* stretched a little past the elbow, so that its open end stays behind the eye */
-    this.upper.makeTranslation(0, FORE, 0).multiply(k.makeRotationFromQuaternion(this.q)).multiply(k.makeScale(1, 1.75, 1)).multiply(k.makeTranslation(0, -FORE, 0));
+    this.upper.makeTranslation(0, FORE, 0).multiply(k.makeRotationFromQuaternion(this.q)).multiply(k.makeScale(1, long, 1)).multiply(k.makeTranslation(0, -FORE, 0));
     const b = this.balls, palm = new T.Vector3(0, -.055, 0).applyMatrix4(this.hand.matrix), tip = new T.Vector3((this.side === 'L' ? -1 : 1) * .025, -.12, .03).applyMatrix4(this.hand.matrix);
     b[0]!.set(palm.x, palm.y, palm.z, .040); b[1]!.set(tip.x, tip.y, tip.z, .028);
     for (let i = 0; i < 4; i++) { const r = .03 + i * .085; b[i + 2]!.set(W.x + axis.x * r, W.y + axis.y * r, W.z + axis.z * r, .046 + i * .006); }
@@ -128,6 +133,8 @@ export class Way {
   private readonly g: Aim = { at: new T.Vector3(), turn: new T.Quaternion() };
   private readonly v = new T.Vector3();
   get busy(): boolean { return this.t < 1; }
+  /** the greatest speed of following, metres in a second */
+  most = 1.3;
   /** speed of the hand, metres in a second */
   speed = 0;
   go(goal: (out: Aim) => void, secs: number, rise = .05, done: (() => void) | null = null): void {
@@ -149,7 +156,9 @@ export class Way {
       if (this.t >= 1) { const d = this.done; this.done = null; d?.(); }
     } else {
       const k = 1 - Math.exp(-dt * soft);
-      this.now.at.lerp(this.g.at, k); this.now.turn.slerp(this.g.turn, k);
+      /* a hand has weight: it gathers speed, and has a greatest one */
+      const way = this.g.at.clone().sub(this.now.at).multiplyScalar(k), step = Math.min(this.most, this.speed + 13 * dt + .05) * dt;
+      this.now.at.add(way.clampLength(0, step)); this.now.turn.slerp(this.g.turn, k);
     }
     this.speed = dt > 0 ? this.v.distanceTo(this.now.at) / dt : 0;
   }

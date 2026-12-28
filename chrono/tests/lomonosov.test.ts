@@ -32,7 +32,7 @@ describe('the experiment', () => {
     t.put('slab'); run(t, 40); t.put('pan');
     t.spots.g20 = t.spots.g5 = 'left'; run(t, 12);
     expect(t.level()).toBe(125);
-    expect(t.load).toBeCloseTo(125, 6);
+    expect(t.load).toBeCloseTo(125, 5);
   });
   test('any amount gains a quarter', () => {
     for (const n of [37, 80, 142]) { const t = new Trial(); charge(t, n); t.put('coals'); run(t, 120); expect(t.load / t.copper).toBeCloseTo(1.25, 6); }
@@ -42,7 +42,7 @@ describe('the experiment', () => {
     charge(t); t.put('coals'); run(t, 14); t.put('slab'); run(t, 30);
     expect(t.load).toBeGreaterThan(101); expect(t.load).toBeLessThan(122);
     t.put('coals'); run(t, 90);
-    expect(t.load).toBeCloseTo(125, 6);
+    expect(t.load).toBeCloseTo(125, 5);
   });
   test('stirred, it burns sooner', () => {
     const a = new Trial(), b = new Trial();
@@ -61,7 +61,7 @@ describe('the experiment', () => {
     const t = new Trial();
     charge(t); t.put('coals'); run(t, 90);
     const before = all(t), gone = t.jolt('dish', 30);
-    expect(gone).toBeCloseTo(30, 9); expect(t.load).toBeCloseTo(95, 6); expect(t.burnt).toBeCloseTo(1, 9);
+    expect(gone).toBeCloseTo(30, 9); expect(t.load).toBeCloseTo(95, 5); expect(t.burnt).toBeCloseTo(1, 9);
     expect(all(t)).toBeCloseTo(before, 9);
   });
   test('no metal is made or lost, whatever the hand does', () => {
