@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { era1812 } from '../src/data/eras/1812';
 import { GROUNDS } from '../src/data/eras';
 import { loadEra } from '../src/core/load';
-import { Army } from '../src/field3d/army';
+import { Army, ARMY_NOTES } from '../src/field3d/army';
 import { City } from '../src/field3d/city';
 import { Crowd } from '../src/field3d/crowd';
 import { Ground, readGrounds } from '../src/field3d/ground';
@@ -90,4 +90,5 @@ describe('Smolensk', () => {
       expect(wrong.slice(0, 8)).toEqual([]);
     } finally { city.dispose(); crowd.dispose(); }
   });
+  it('says on the page that it is a reconstruction', () => { expect(ARMY_NOTES.some((q) => q.includes('ряды обходят дома'))).toBe(true); });
 });

@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v348 (28 Dec 2026): ChronoGlobe — L-75, the troops of Smolensk stand among its houses** (codex-opus; the rule `94c9130d`, switched on `823f861d`, docs `bddb5ee5`). One line in `view.ts` after the town is built. Over the whole battle 1,160 of 1,899,980 places are inside houses instead of 35,994, and none of the fallen instead of 215. The field's notes say that who steps round which house is ours. Left: men on the march and while a body re-forms still pass through houses; the town's trees are not in the rule.
 - **v347 (28 Dec 2026): ChronoGlobe — LAB-1, Lomonosov's laboratory, the first experiment lived with one's own hands** (lane LAB, Claude;
   branch `claude/lomonosov-1`; the coordinator looked at both films and accepted it; `#lomonosov`, the first screen is unchanged).
   `chrono/src/lomonosov/`: a hall modelled and lit in Blender (`chrono/tools/lomonosov/`, 13 own maps, light of the window and of the
