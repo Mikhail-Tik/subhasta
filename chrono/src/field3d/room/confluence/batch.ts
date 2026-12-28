@@ -18,6 +18,7 @@ export class Batch {
   private readonly rest: number[] = [];
   private readonly thread: number[] = [];
   private readonly patches: number[] = [];
+  stride=0;
   fabric=3;
   fold=0;
   neck: THREE.Vector3 | null = null;
@@ -32,7 +33,7 @@ export class Batch {
       // Rest coordinates in metres, before the head turns or its wearer moves.
       const pos=g.getAttribute('position'), thin=g.getAttribute('thin'), patch=g.getAttribute('atlas');
       for(let i=0;i<pos.count;i++) {
-        this.patches.push(patch?.getX(i)??0,patch?.getY(i)??0,patch?.getZ(i)??0);
+        this.patches.push(patch?.getX(i)??0,patch?.getY(i)??0,patch?.getZ(i)??this.stride);
         this.rest.push(pos.getX(i),pos.getY(i)+(this.neck?1.585:0),pos.getZ(i));
         this.thread.push(this.fabric,thin?.getX(i)??this.fold,this.sway[0]);
       }

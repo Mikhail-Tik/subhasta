@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { atDetail, bareFoot, hand, hairOf, head, surface, trunk } from '../figure';
 import { smooth } from '../wind';
-import { Batch, colour, solid, tau } from './batch';
+import { type Point, Batch, colour, solid, tau } from './batch';
 import { faceFor } from './bathers';
 import type { Walk } from './walk';
 import { footing } from './walk';
@@ -205,6 +205,13 @@ export function traveller(world:THREE.Group) {
   const stone=solid(body,spindle.geometry(),'Пряслице');
   const wood=new Batch();
   wood.rod([0,.048,-.004],[.004,-.057,.014],.012,.003,0xb28253,4);
+  // A ragged, split face with a little of the bark still on the reverse.
+  for(let j=0;j<13;j++){
+    const x=(j-6)*.0036, split=.009*sin(8*j)+.006*cos(15*j);
+    const a:Point=[x,.049+split,-.012],c:Point=[.004+.62*x,-.054+.012*cos(5*j),.012];
+    wood.rod(a,c,.0035,.0021,colour(j%4?0xc79559:0x996334,.87+.16*sin(j)),4);
+    wood.rod([x,.041+split,.0006],[.002+.62*x,-.042,.022],.0024,.0028,0x60442b,3);
+  }
   const chip=solid(body,wood.geometry(),'Щепка');
   const fabric=new Batch();
   fabric.add(surface(34,17,(u,v)=>[(u-.5)*(.482+.21*v),-.49*v-.08*sin(u*Math.PI),
@@ -214,10 +221,13 @@ export function traveller(world:THREE.Group) {
   return (w:Walk,p:THREE.Vector3,yaw:number,back:boolean,sun:THREE.Vector3,clock:number,bend:number,wet:number)=>{
     const cold=w.immersion/1.27, step=w.time*5.1;
     const gait=w.movingNow?sin(step):cold*.27*sin(7*clock);
-    const grip=w.ending==='bank'?smooth(1,3,w.elapsed):0;
+    const grip=w.ending==='bank'?smooth(1,3,w.elapsed)*smooth(8,4,w.elapsed):0;
     pair.visible=w.barefoot;
     const reach=Math.max(w.gesture,wet,cold*(.7+.12*sin(4*clock)));
     body.position.copy(p);
+    if(back && w.movingNow)body.position.y+=.014*cos(step*2)-.041;
+    body.rotation.z=back?.032*gait:0;
+    body.rotation.x=back && w.movingNow?-.079:0;
     if(bend>0) for(const limb of limbs){
       // Bring a foot up toward each hand while stooping over the ties.
       limb.leg((limb.k>0?1.96:1.34)*bend,w.barefoot,bend);

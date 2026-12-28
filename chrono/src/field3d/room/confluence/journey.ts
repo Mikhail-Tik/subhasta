@@ -3,6 +3,7 @@ import type { RoomScene } from '../../../types/sandbox';
 import { smooth } from '../wind';
 import { Walk, at, footing, endlines, pathAt, record, shore } from './walk';
 import { roadside } from './roadside';
+import { pilgrims } from './pilgrims';
 import { traveller } from './traveller';
 import { listening } from './listening';
 
@@ -33,8 +34,8 @@ body:has(.rm-host.river-active) .cg-switch,.rm-host:has(.rm-sheet:not([hidden]))
 function buildWorld(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<number>){
   const root=new THREE.Group();
   root.name='Спуск к реке'; parent.add(root);
-  const {sites,track}=roadside(root,data,clock), drawBody=traveller(root);
-  return {root,sites,track,drawBody};
+  const {sites,track,yard}=roadside(root,data,clock), drawBody=traveller(root);
+  return {root,sites,track,yard,drawBody,company:pilgrims(root,data,clock)};
 }
 
 const button=(action:string,label:string,main=false)=>
@@ -54,8 +55,9 @@ function panel(w:Walk){
     return story(line,actions+button('river','Войти')+button('bank','Остаться на берегу'));
   }
   if(w.mode==='ending' && w.ending){
-    return story(endlines[w.ending],w.finished?button('again','Пройти ещё раз')+button('return','Вернуться к сцене'):'',
-      w.finished?record:'');
+    const settled=w.finished && w.elapsed>=12;
+    return story(endlines[w.ending],settled?button('again','Пройти ещё раз')+button('return','Вернуться к сцене'):'',
+      settled?record:'');
   }
   const line=w.time<6?'Я спускаюсь вместе со всеми. Войду ли в воду, ещё не знаю.':
     w.time>67 && w.time<73?(w.lane==='birches'?'В тени тише. Слышу, как ветки задевают рукава.':'Пение доносится из-за деревьев.'):
@@ -66,7 +68,7 @@ function panel(w:Walk){
 
 export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<number>,
     wave:THREE.Vector4, host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,
-    fog:THREE.Fog,sun:THREE.DirectionalLight){
+    fog:THREE.Fog,sun:THREE.DirectionalLight,son:THREE.IUniform<number>){
   const overlay=document.createElement('section');
   overlay.className='river-view';
   overlay.setAttribute('aria-label','Прожить');
@@ -110,7 +112,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     host.classList.remove('river-active');
     overlay.classList.remove('chill');
     overlay.replaceChildren(css,gate);overlay.dataset.mode='';
-    wave.w=0;
+    wave.w=0;son.value=0;
   }
   function action(a:string){
     if(a==='begin'||a==='again'){
@@ -206,6 +208,17 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
       pos.y=.021-w.immersion-.079*wet;
       if(onSand)pos.z-=.29*smooth(0,4,w.elapsed);
     }
+    const glance=ending?smooth(6.64,11.57,w.elapsed):0;
+    const staying=onSand?smooth(2.9,8.96,w.elapsed):0;
+    son.value=onSand?smooth(5.2,8.7,w.elapsed):0;
+    const sight=w.mode==='walk' && !back && w.stopping>0 ?
+      smooth(12,14.61,s)*smooth(17.9,15.63,s):0;
+    if(sight>0)forward.lerp(new THREE.Vector3(3-pos.x,0,5-pos.z).normalize(),sight).normalize();
+    if(staying>0)forward.lerp(new THREE.Vector3(8.61-pos.x,0,5.45-pos.z).normalize(),staying).normalize();
+    if(glance>0){
+      const angle=-1.34+glance*2.59;
+      forward.set(-sin(angle),0,-cos(angle));
+    }
     const waveTime=ending?Math.min(w.elapsed,7):wet>0?w.elapsed:0;
     wave.set(pos.x+.57,pos.z+.113,waveTime,ending?1-smooth(7,11,w.elapsed):0);
     if(wet>0)wave.set(1.986,5.471,w.elapsed,-smooth(.91,1.22,w.elapsed)*smooth(3.4,2.15,w.elapsed));
@@ -221,8 +234,12 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     const sunDir=sun.position.clone().sub(sun.target.position).normalize();
     world.drawBody(w,base,turn,back,sunDir,phase,shoes+strap,wet);
     world.track.visible=s<151 || Math.abs(yaw)>1.23 || back;
+    world.yard.visible=s>34&&s<144;
+    world.company(w);
     for(const site of world.sites)site.update(w);
-    fog.far=86+smooth(5,119,s)*(baseFog-86);
+    const opening=smooth(11.6,14.84,s);
+    fog.far=332+(baseFog-332)*opening+618*sight;
+    fog.color.copy(initialFog).lerp(new THREE.Color(0xefdbc1),.96-.21*opening-.68*smooth(89,141,s));
     const third=back?1:0;
     const near=looking && w.mode!=='meet';
     camera.position.copy(base).addScaledVector(forward,back?-2.32:near?.19:.116);
@@ -240,10 +257,12 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     }
     if(w.mode==='hand')aimPitch-=w.gesture*(w.person?.id==='anxious'?.092:.268);
     if(w.person?.id==='memory' && looking)aimPitch-=.085;
-    if(ending)aimPitch=-.133+.053*enter;
+    if(ending)aimPitch=-.133+.053*enter+.206*glance;
+    if(onSand)aimPitch+=.003*staying;
+    if(sight>0)aimPitch+=(Math.atan2(1.58-camera.position.y,Math.hypot(pos.x-3,pos.z-5))-aimPitch)*sight;
     const tilt=aimPitch+pitch-.615*wet-(shoes+strap)*1.072-(back?.16:0);
     camera.rotation.set(THREE.MathUtils.clamp(tilt,-1.47,1.32),turn+yaw+(back?.134:0),.003*cos(4.8*s),'YXZ');
-    camera.fov=back?57:near && !strap?48:64;
+    camera.fov=back?57:near && !strap?48:64-58.4*sight-50*staying+12*glance;
     camera.near=.034;camera.updateProjectionMatrix();
     return true;
   }

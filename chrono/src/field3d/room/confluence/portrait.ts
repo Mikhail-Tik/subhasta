@@ -35,7 +35,7 @@ export function campPortrait(b:Batch,f:Figure,skin:THREE.Color,hair:THREE.Color,
     const jawline=1+(chin-1)*jaw+cheek*bell(y+.011,.023)*smooth(.022,.056,abs(x));
     const bridge=bell(x,.014)*bell(y+.016,.029)*toward;
     t.set(x*jawline*width+.0012*toward*sin(phase+44*y),
-      y*length+.00155*sin(phase)*x/.076+.014*jaw*delicate*toward+.006*youth*smooth(.04,.11,y),
+      y*length+.00155*sin(phase)*x/.076+.014*jaw*delicate*toward+.003*youth*smooth(.04,.11,y),
       z*depth+bridge*nose+.006*jaw*delicate*toward-.0025*delicate*bell(y-.019,.022)*toward-.0027*bell(y+.047,.009)*toward*delicate);
     const neck=smooth(-.054,-.109,y)*smooth(-.096,-.05,z);
     // Keep the nape inside a high collar when the mother inclines her head.
@@ -96,8 +96,8 @@ export function campPortrait(b:Batch,f:Figure,skin:THREE.Color,hair:THREE.Color,
     .067*cos(5*a+phase)+.037*sin(17*a)+.055*youth;
   const scalp=(a:number,u:number,puff:number):Point=>{
     const h=hairline(a)*u;
-    const r=1+puff+.023*cos(14*a+3*h+phase)+.018*sin(22*a-4*h);
-    return [.083*sin(h)*sin(a)*r,.046+.092*cos(h)*r,.015-.107*sin(h)*cos(a)*r];
+    const r=1.034+.033*youth+puff+.023*cos(14*a+3*h+phase)+.018*sin(22*a-4*h);
+    return [.083*sin(h)*sin(a)*r,.045+.096*cos(h)*r,.015-.107*sin(h)*cos(a)*r];
   };
   b.fold=0;
   b.add(surface(26,10,(u,v)=>scalp(tau*u,v*.992,-.006)),hair.clone().multiplyScalar(.73));

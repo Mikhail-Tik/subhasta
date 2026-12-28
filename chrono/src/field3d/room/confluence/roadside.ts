@@ -3,6 +3,7 @@ import type { Figure, RoomScene } from '../../../types/sandbox';
 import { atDetail, surface } from '../figure';
 import { rng, smooth } from '../wind';
 import { Batch, colour, solid, tau, type Point } from './batch';
+import { yards, workshop } from './yards';
 import { bathers, baby } from './bathers';
 import { at, footing, meetings, pathAt, type Walk } from './walk';
 
@@ -47,6 +48,25 @@ function trail(group:THREE.Group,data:RoomScene){
       const q=at(t,route,side);
       return [q.x,q.y+.026+.019*smooth(58,64,t)-.108*(2*u-1)**8,q.z];
     },(u,v)=>.62+.36*r()+.14*sin(u*15+v*5),{open:true}),fork?0x9b7e5a:0xaa875f);
+    // Repeated wheels leave two shallow dark furrows. Exposed roots fade into the soil.
+    for(const sign of [-1,1]){
+      b.add(surface(3,steps,(u,v)=>{
+        const s=lo+v*(hi-lo),d=sign*(fork?.247:.769)+.125*sin(.84*s)+.17*(u-.5)*(1+.31*cos(s+u));
+        const p=at(s,route,d);
+        return [p.x,p.y+.031+.018*smooth(58,64,s)+.011*sin(6*s+u),p.z];
+      },(u,v)=>.63+.23*r()+.39*(2*u-1)**2+.16*cos(v*150),{open:true}),fork?0x8b7359:0x96734e);
+    }
+    for(let j=0;j<(fork?16:63);j++){
+      const s=lo+r()*(hi-lo),sign=r()>.5?1:-1;
+      let prev:Point|undefined;
+      for(let l=0;l<7;l++){
+        const side=(fork?1.47:2.89)-.325*l;
+        const p=at(s+l*.094+.071*r(),route,side*sign);
+        const pt:Point=[p.x,p.y+.038*r()-.009,p.z];
+        if(prev)b.rod(prev,pt,.081-.01*l,.07-.01*l,colour(0x6d4b33,.74+.41*r()),5);
+        prev=pt;
+      }
+    }
     for(let j=0;j<steps*2;j++){
       const s=lo+(hi-lo)*r(),side=(r()-.5)*4.1,q=at(s,route,side);
       const size=.013+r()*.071;
@@ -92,7 +112,14 @@ function trail(group:THREE.Group,data:RoomScene){
       }
     }
   }
+  const twig=at(64.42,'birches',.22);
   b.place(0,0,0);
+  const origin=at(64.48,'birches',1.94);
+  b.rod([origin.x,origin.y-.21,origin.z],[twig.x,twig.y+1.611,twig.z],.049,.007,0x4b3422);
+  for(let j=0;j<56;j++){
+    const d=r(),x=twig.x+.16*sin(j),y=twig.y+1.58-.49*d+.131*cos(41*j),z=twig.z+d*.91;
+    b.oval([x,y,z],[.021,.069,.035],colour(0x6c833b,.65+.82*r()),j*.69,.65,4);
+  }
   const crowns=group.parent?.getObjectByName('Листва на ветвях');
   const wood=new THREE.Group();group.add(wood);
   if(crowns instanceof THREE.Mesh){
@@ -164,6 +191,7 @@ function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.I
     b.rod([-.259,1,-.114],[-.201,1.054,-.188],.033,.02,0x755135);
     for(let j=0;j<7;j++) b.box(.2+.12*sin(j),.012,-.41-.032*j,.052,.012,.141,0xcda574,.06*j);
   }else if(m.id==='joy'){
+    workshop(b);
     b.add(surface(24,16,(u,v)=>{
       const a=tau*u,w=.091+.093*sin(v**.8*3.56)+.061*smooth(.84,1,v);
       return [.44+w*cos(a),.375*v,-.18+w*sin(a)];
@@ -204,5 +232,5 @@ function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.I
 export function roadside(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<number>){
   const track=trail(group,data);
   const sites=meetings.map((_,i)=>encounter(group,data,i,clock));
-  return {track,sites};
+  return {track,sites,yard:yards(group,clock)};
 }

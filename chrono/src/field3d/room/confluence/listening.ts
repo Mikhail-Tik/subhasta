@@ -37,8 +37,8 @@ export function listening(){
   }
   return {enable, get on(){return active;},
     update(t:number,step:number,river:boolean,near:boolean){
-      stream.volume=.17+.62*smooth(5,156,t);
-      hum.volume=(.43+.22*smooth(23,131,t))*(near?.61:1);
+      stream.volume=.16+.18*smooth(11.9,14.8,t)+.45*smooth(17,156,t);
+      hum.volume=(.36+.18*smooth(12.28,15,t)+.14*smooth(23,131,t))*(near?.61:1);
       if(step!==beat){
         beat=step;
         if(river)air(.79,950,.39,.14);

@@ -122,6 +122,10 @@ const surface = /* glsl */ `
     bed=mix(bed,vec3(.149,.12,.065)*(.075+.925*uDay),shallow);
     vec3 c=mix(bed,refl,f)*(1.-.53*shadow);
     float flash=pow(max(0.,dot(R,uSun)),230.);
+    // Wide glints are visible through the morning veil from the ridge.
+    float overlook=smoothstep(3.,27.,cameraPosition.y);
+    float ribbon=exp(-pow(abs(p.y+.29*p.x-6.+19.*(a.x-.5))/(13.+.068*abs(p.x)),2.));
+    c+=overlook*morning*(vec3(.169,.13,.081)+ribbon*vec3(1.29,.87,.44)*(.24+1.21*broken));
     float moon=pow(max(0.,dot(R,uMoon.xyz)),320.);
     c+=vec3(1.,.72,.36)*(flash*uSunK+uDay*broken*(.046*pow(clamp(rings,0.,1.),7.)+.009*max(0.,rings)));
     c+=vec3(.72,.83,1.)*moon*uMoon.w;
@@ -146,6 +150,9 @@ const surface = /* glsl */ `
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
+    #ifdef USE_FOG
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,smoothstep(331.,462.,p.x)*.57);
+    #endif
   }
 `;
 
@@ -165,6 +172,29 @@ function contacts(data:RoomScene){
 }
 
 export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<number>){
+  // Layered crowns and sandbanks on the far side dissolve into the sky.
+  const edge=new THREE.BufferGeometry(), points:number[]=[], shades:number[]=[], triangles:number[]=[];
+  for(let row=0;row<3;row++){
+    const base=points.length/3;
+    for(let j=0;j<=1030;j++){
+      const z=2.88*j-1483, distant=noise2(z*.005,row*6), clumps=noise2(z*.039,73+row);
+      const x=448+93*row+32*distant+14*clumps;
+      const high=3+row*5.6+(13+3*row)*distant**2+7*clumps*clumps+1.31*Math.sin(z*.291)+1.89*noise2(z*.148,row);
+      for(const v of [0,1]){
+        points.push(x,-1+high*v,z);
+        const tone=new THREE.Color([0x777658,0x908771,0xb09c80][row]!).multiplyScalar(.69+.28*v+.24*clumps);
+        shades.push(tone.r,tone.g,tone.b);
+      }
+      if(j>0){
+        const i=base+2*j;
+        triangles.push(i-2,i-1,i,i,i-1,i+1);
+      }
+    }
+  }
+  edge.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
+  edge.setAttribute('color',new THREE.Float32BufferAttribute(shades,3));edge.setIndex(triangles);
+  const opposite=new THREE.Mesh(edge,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));
+  opposite.name='Пойма за рекой';group.add(opposite);
   const foot=new THREE.Vector4(0,0,0,0);
   const contactMap=contacts(data),noise=current(), wake=wakes(data), morning={value:0}, day={value:0};
   // Broken veils at different distances leave the foreground crisp. The low edge

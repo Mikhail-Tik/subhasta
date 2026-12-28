@@ -4,7 +4,7 @@ import { smooth } from '../wind';
 import { riverPlans } from './register';
 import { woodlands } from './trees';
 import { ridge } from './ridge';
-import { bathers, staged, witnesses } from './bathers';
+import { bathers, staged, witnesses, distant } from './bathers';
 import { contacts, longShadows } from './ground';
 import { river } from './river';
 import { journey } from './journey';
@@ -34,7 +34,8 @@ export function confluence(data: RoomScene) {
   const trees = woodlands(data,group,clock);
   const crowd = new THREE.Group();
   group.add(crowd);
-  bathers(separate,crowd,clock);
+  const families=bathers(separate,crowd,clock);
+  const silhouettes=distant(separate,crowd);
   const shade=contacts(), penumbra=longShadows(group);
   witnesses(crowd,(x,z,r)=>{ shade.mark(x,z,r); penumbra.mark(x,z,r*2.77); });
   for(const f of data.people!) {
@@ -79,7 +80,7 @@ export function confluence(data: RoomScene) {
     },
     journey(host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,fog:THREE.Fog,sun:THREE.DirectionalLight) {
       walkCamera=camera;mist=fog;
-      const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun);
+      const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun,families.userData.look);
       group.traverse(o=>{if(o.userData.complexion)o.userData.complexion.value=texture;});
       return path;
     },
@@ -87,6 +88,9 @@ export function confluence(data: RoomScene) {
     update(t:number, outside:boolean) {
       clock.value=t;
       const hidden=walkCamera && mist && walkCamera.position.x+mist.far < -75;
+      const far=!!walkCamera&&walkCamera.position.x<-68;
+      silhouettes.visible=far;
+      families.visible=!far;
       crowd.visible=outside && !hidden;
       landing.visible=!hidden;
     },
