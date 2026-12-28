@@ -69,7 +69,11 @@ export function meeting(c:Cast) {
       man.position.set(a,.009+h+(.5-.5*Math.cos(phase*2))*.042*run-.466*sit,b);
       man.rotation.y=track(t,[[16,0],[18,-.045],[21,actor.yaw],[36,actor.yaw],[38.3,.24],[40,2.85],[43,Math.PI],[49,Math.PI],[52,4.712],[54,5.21],[55.5,6.29],[56.8,7.85],[63,7.85]]);
       loose(coat);
-      if(actor.paper)actor.paper.visible=t<56.64;
+      if(actor.paper){
+        const put=ease(54.45,56.81,t);
+        actor.paper.visible=put<1;
+        actor.paper.scale.setScalar(1-put);
+      }
       // Keep the front tails on the knees when the keeper sits.
       if(lastSeat!==sit) {
         for(let i=0;i<skirt.count;i++){
@@ -116,8 +120,10 @@ export function meeting(c:Cast) {
     }
     man.updateMatrixWorld(true);
     if(keeper&&sit>0){
-      reach(r,'R',lead.set(-1.995,1.166,-7.225),sit);
-      reach(r,'L',lead.set(-1.94,1.177,-7.72),sit);
+      reach(r,'R',lead.set(-1.972,1.101+.017*Math.sin(clock*.92),-7.244),sit);
+      reach(r,'L',lead.set(-1.964,1.124,-7.735),sit);
+      r.turn('handR',.56*sit,.67*sit,.06*sit);
+      r.turn('handL',.284*sit,-.72*sit,-.062*sit);
     }
     if(actor.harness){
       const hand=r.bones.handL.localToWorld(actor.handle.clone());

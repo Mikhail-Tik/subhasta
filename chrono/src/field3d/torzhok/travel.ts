@@ -4,6 +4,7 @@ import { duration, ease, sight, stop } from './route';
 export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const host=canvas.parentElement!, params=new URLSearchParams(location.search);
   const taking=params.get('take')==='1';
+  let select:(e:PointerEvent)=>boolean=()=>false;
   const hint=document.createElement('button');
   hint.textContent='Ехать / ждать — пробел  ·  Оглядеться — мышь  ·  Вид — V  ·  Погладить коня — E';
   hint.style.cssText='position:absolute;z-index:105;left:50%;bottom:6%;transform:translateX(-50%);width:max-content;max-width:93%;font:17px/1.5 Georgia,serif;color:#fff0cd;text-shadow:0 1px 4px black;border:1px solid #efdcb366;background:#1c140ed9;border-radius:5px;padding:9px 20px;cursor:pointer';
@@ -33,7 +34,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   hint.addEventListener('click',begin,life);
   window.addEventListener('keydown',e=>{
     if(e.target instanceof HTMLElement && e.target.closest('button,input,textarea,[contenteditable]'))return;
-    if(e.repeat||e.metaKey||e.ctrlKey)return;
+    if(e.repeat||e.metaKey||e.ctrlKey||host.querySelector('.rm-talk:not([hidden]),.rm-desk:not([hidden])'))return;
     if(e.code==='Space'){e.preventDefault();begin();}
     if(e.code==='KeyV')back=!(back??shift>.5);
     if(e.code==='KeyE')stroke();
@@ -55,6 +56,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     dragging=false;
     if(delta>6)return;
     if(!started){begin();return;}
+    if(select(e)){running=false;return;}
     const at=canvas.getBoundingClientRect();
     const u=(e.clientX-at.left)/at.width;
     if(!running&&played>=29.6&&played<34.4&&u>.45&&stroking<0){stroke();return;}
@@ -63,6 +65,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   document.addEventListener('visibilitychange',()=>{previous=-1;},life);
   signal.addEventListener('abort',()=>{hint.remove();style.remove();delete host.dataset.road;},{once:true});
   return {
+    select(action:typeof select){select=action;},
     get time(){return played;},
     get dragged(){return delta>6;},
     tick(now:number){

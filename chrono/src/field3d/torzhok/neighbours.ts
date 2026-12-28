@@ -77,7 +77,7 @@ export function neighbours(root:T.Group,assets:Wardrobe){
     // traveller stops for a long time between the well and the porch.
     const s=Math.sin(clock*1.55), look=ease(12,19,t)*(1-ease(46,51,t));
     const breath=.012*Math.cos(2*clock), attentive=look*(.76+.21*Math.sin(clock*.81));
-    wife.man.position.set(.692,.33,-4.932+.348*ease(18,24,t));
+    wife.man.position.set(.692+.10*ease(42,46,t),.33,-4.932+.348*ease(18,24,t)-.25*ease(43,46.8,t));
     wife.man.rotation.y=-.39;
     wife.turn('spine',.102+breath,-.12,.064);
     wife.turn('upperL',-.67+.038*s,.03,.36);

@@ -32,7 +32,7 @@ export function lamplight(r: Body, grey = false) {
     }
     if (!grey || kind.getX(i)!==1 || (y<1.67 && x<.065)) continue;
     // Comb a few silver locks down from the parting towards each ear.
-    const k = .009 + (.055+.091*T.MathUtils.smoothstep(x,.045,.075)) *
+    const k = .014 + (.082+.143*T.MathUtils.smoothstep(x,.045,.075)) *
       Math.pow(.5+.5*Math.sin(353*z+57*y+132*x+1.1*Math.sin(x*82)),3);
     c.setXYZ(i,c.getX(i)+k*1.16,c.getY(i)+k,c.getZ(i)+k*.78);
   }
@@ -66,7 +66,16 @@ export function tailor(r: Body, frock: boolean) {
     neck.box([s*.063,1.431,.106],[.059,.11,.014],tone,[-.29,s*.28,-s*.49]);
     neck.line([[s*.084,1.455,.072],[s*.069,1.403,.115],[s*.02,1.342,.142]],.0025,frock?0x897345:0xd69b62);
   }
-  for(let j=0;j<11;j++) neck.box([0,1.471-.012*j,.105+.0037*j],[.078-.0067*j,.014,.012],j<3?0x92533b:0xbca983);
+  const linen=new T.PlaneGeometry(1,1,24,18);
+  const v=linen.attributes.position;
+  for(let j=0;j<=18;j++)for(let i=0;i<=24;i++){
+    const u=i/24-.5, t=j/18;
+    v.setXYZ(j*25+i,(.097-.089*t)*u,1.473-.146*t+.003*Math.sin(u*16),
+      .11+.034*t+.0018*Math.cos(u*26+3*t)+.002*Math.sin(t*11));
+  }
+  linen.computeVertexNormals();
+  neck.add(linen,0xa69572);
+  if(frock)neck.line([[-.071,1.463,.051],[-.04,1.456,.105],[.002,1.446,.119],[.051,1.457,.102],[.062,1.463,.06]],.019,0x563426,24);
   r.attach('chest',neck.finish(new T.Group()));
   return coat;
 }

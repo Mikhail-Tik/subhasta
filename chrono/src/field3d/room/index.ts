@@ -10,7 +10,7 @@
    map for metal and glass, the sky of the hour, shafts of sun with dust from the windows, the fire's and the candles' light,
    people of the time at work (people.ts), the far mountains (atmosphere.ts). Budget: ≤ 115 draws, DPR ≤ 1.5. */
 
-import { saddleProof } from '../torzhok/review';
+import { entrance, section, threshold } from '../torzhok/review';
 import { linked } from '../shared/linked';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -159,7 +159,14 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   scene.add(hemi, sun, sun.target, fire, lamp, ...gas, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
-  const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
+  let state: SandboxState = readState(data, location.hash), holding = '', hover = '';
+  let proof = entrance(data.id, state.space, location.search, location.hash);
+  const mounted=proof==='ride';
+  const parts=(key:ReturnType<typeof section>)=>({...data.fabric,parts:data.fabric.parts.filter(p=>section(p)===key)});
+  const yard=mounted ? buildFabric(parts('yard'),true,data.view) : null;
+  const office=mounted ? buildFabric(parts('office'),true,data.view) : null;
+  if(yard&&office)scene.add(yard.group,office.group);
+  const fabric = buildFabric(mounted?parts('shell'):data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
   scene.add(fabric.group);
   /* 2.20: a turning stage: what is built on the disc is a fabric of its own that comes round (RoomScene.turntable) */
   const disc = data.turntable ? buildFabric({ parts: data.turntable.parts, measure: data.turntable.note, reconstructed: [] }, true, data.view ?? 'city') : null;
@@ -169,7 +176,6 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
   // The visiting carriage and its three horses are to one side of the
   // through lane. Keep the original scene data and every member of the team.
-  const mounted = saddleProof(data.id, data.spaces[0].id,location.search)==='ride';
   const outdoors = buildOutdoors(mounted ? {
     ...data, clutter:data.clutter?.map(c=>c.kind==='cart'?{...c,at:[[5.1,3.35,155]]}:
       c.kind==='horse'&&c.at.some(([x])=>x===0)?{...c,at:[[3.29,5.65,161],[4.76,6.12,174],[8.6,4.96,214]]}:c)
@@ -257,8 +263,6 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const touch = matchMedia('(pointer: coarse)').matches;
   let resolution = new Resolution(preference(), software, touch);
   const gate = new FrameGate(renderer.getContext() as WebGL2RenderingContext, onFrame);
-  let state: SandboxState = readState(data, location.hash), holding = '', hover = '';
-  let proof = saddleProof(data.id, state.space, location.search);
   /* the thing in hand: its turn (a quaternion with an angular velocity that settles), its distance before the eye, how far it has
      come up from its place (0..1 on a spring) */
   let inHand = false, handK = 0, handDist = 0.62;
@@ -657,7 +661,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   window.addEventListener('resize', resize, { signal });
   resize();
   /* the painted surfaces come after the first frame, one by one, at the tier's size */
-  const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
+  const paintTimer = setTimeout(() => { yard?.paint(512);office?.paint(512);fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
   /* the arrival from the globe: out of the haze at a bird's height, down onto the place one stands on; a scene that opens in a room
      comes down before its door and walks in (field3d/room/arrival.ts). The address keeps the space the scene opens in. */
   const plan = proof ? null : planArrival(data, state.space, paused);
@@ -783,6 +787,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     }
   }, { signal });
   window.addEventListener('keydown', (e) => {
+    if(proof==='ride'&&e.key==='Escape'){ui.hideFigure();endTalk();closeDesk();if(holding){holding='';ui.show(state,holding,false);}}
     if (proof || (e.target as Element)?.closest?.('input,select,textarea,dialog,[contenteditable]')) return;
     if (e.key === 'Escape' && inHand) { putBack(); ui.show(state, holding, inHand); return; }
     if (e.key === 'Escape' && holding) { holding = ''; eye.release(); commit(state, false); }
@@ -841,6 +846,32 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       }
       arrivalShot = stage(scene, sky.mesh, hemi, sun, assets, mode !== 'before', mode==='ride'?{canvas,signal}:undefined);
       if(mode==='ride'){
+        state={...state,acts:{...state.acts,book:1,candles:1,icons:1}};
+        applyThings();
+        arrivalShot.trip?.select(e=>{
+          if(talkWith||deskWith){endTalk();closeDesk();ui.hideFigure();return true;}
+          if(holding){holding='';ui.show(state,holding,false);return true;}
+          const shot=arrivalShot;
+          if(!shot?.trip)return false;
+          const rect=canvas.getBoundingClientRect();
+          const x=e.clientX-rect.left,y=e.clientY-rect.top;
+          for(const who of data.people??[]){
+            if(!shot.locate(who.id,headAt))continue;
+            const distance=headAt.distanceTo(camera.position);
+            if(distance>8.5)continue;
+            headAt.project(camera);
+            const scale=rect.height/(distance*2*Math.tan(camera.fov*Math.PI/360));
+            if(headAt.z<1&&Math.abs((headAt.x*.5+.5)*rect.width-x)<.34*scale&&
+              Math.abs((.5-headAt.y*.5)*rect.height-y+.407*scale)<.652*scale){
+              showWho(who);return true;
+            }
+          }
+          if(shot.trip.time>53){
+            const id=pick(e);
+            if(id){take(id);return true;}
+          }
+          return false;
+        });
         if(people)people.mesh.visible=false;
         // D-71. Keep moonlight in the light list when the yard disappears
         // beyond the threshold. A different count relinks every shader.
@@ -908,8 +939,26 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     const trip=arrivalShot?.trip;
     if(trip){
       seconds=trip.time;
-      if(outdoors)outdoors.group.visible=seconds<52.8;
-      for(const [id,thing] of things)thing.mesh.visible=id==='bell'?seconds<52.8:seconds>=52.8;
+      const inside=seconds>=threshold;
+      if(outdoors)outdoors.group.visible=!inside;
+      if(yard&&office){
+        yard.group.visible=!inside;
+        office.group.visible=inside;
+        (inside?office:yard).update(camera.position,seconds,fog.color);
+      }
+      for(const [id,thing] of things)thing.mesh.visible=id==='bell'?!inside:inside;
+      const space=seconds<52.8?'yard':'room';
+      if(state.space!==space){
+        state={...state,space};ui.show(state,holding,inHand);
+      }
+      if(talkWith&&arrivalShot?.locate(talkWith.id,headAt)){
+        headAt.project(camera);
+        ui.talkAt((headAt.x*.5+.5)*host.clientWidth,(.5-headAt.y*.5)*host.clientHeight,headAt.z<1);
+      }
+      if(deskWith){
+        headAt.copy(deskPoint).project(camera);
+        ui.deskAt((headAt.x*.5+.5)*host.clientWidth,(.5-headAt.y*.5)*host.clientHeight,headAt.z<1);
+      }
     }
     clearHaze(now);
     /* the eye is in the doorway: the scene takes the next space — its light, its things, its address — and the eye begins to
@@ -942,6 +991,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         : own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
     });
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
+    if(trip) {
+      lamp.intensity=0;
+      glowOf.get('candles')!.value=3.6+.37*Math.sin(13*seconds);
+      glowOf.get('icons')!.value=1.3;
+    }
     shafts.tick(seconds);
     sky.follow(camera);
     const drawn = new Set([...(spaceOf(state.space).sees ?? []), ...(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id))]);
@@ -1134,7 +1188,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
-    fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose();
+    office?.dispose();yard?.dispose();fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose();
     heedIn(null);
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); rays?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();

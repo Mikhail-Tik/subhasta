@@ -10,7 +10,9 @@ import { yard } from './yard';
 export function welcome(root: T.Group, assets: Wardrobe, air: Air, eye: T.Vector3) {
   const cast = greeters(root, assets, eye);
   yard(root, assets, air, cast.feet);
-  house(root, assets);
+  const front=new T.Group();
+  root.add(front);
+  house(front, assets);
   evening(root, air);
   town(root, assets);
   vapours(root, air);
@@ -21,5 +23,5 @@ export function welcome(root: T.Group, assets: Wardrobe, air: Air, eye: T.Vector
     root.add(lamp);
     lamps.push(lamp);
   }
-  return {...cast, lamps};
+  return {...cast, lamps, front};
 }

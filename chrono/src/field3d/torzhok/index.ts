@@ -1,10 +1,12 @@
+import { chamber } from './chamber';
+import { threshold } from './review';
 import { contact, neighbours, yardDog } from './neighbours';
 import { steam } from './steam';
 import { approach } from './approach';
 import { meeting } from './meet';
 import { riding } from './riding';
 import { travel } from './travel';
-import { ease } from './route';
+import { ease, sight } from './route';
 import { bay } from './cloth';
 import { dusk } from './dusk';
 import { waiting, led } from './stable';
@@ -91,11 +93,15 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   const dog=trip?yardDog(outside):null;
   const shadow=trip?contact(outside):null;
   const mist=trip?steam(outside,air,true):null;
+  const office=trip?chamber(root,assets,air):null;
   const gate=trip?approach(outside,assets):null;
   const meet=trip&&town?meeting(town):null;
   const move=trip&&town?riding(pair,horse,rider,straps,ride,town):null;
   if(town)for(const lamp of town.lamps)root.add(lamp);
   if(trip&&town){
+    root.add(town.master.body.man,town.front);
+    const hostess=outside.getObjectByName('keeper-wife');
+    if(hostess)town.front.add(hostess);
     // Only the house, beams and fixed objects cast into the baked shadow.
     for(const actor of [town.master,town.driver])actor.body.man.traverse(o=>{o.castShadow=false;});
     rider.mesh.traverse(o=>{o.castShadow=false;});
@@ -104,9 +110,18 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     }
   }
   scene.add(root);
-  const finish = after ? dusk() : null;
+  const finish = after ? dusk(!!trip) : null;
   return {
     finish, trip, town,
+    locate(id:string,head:T.Vector3){
+      const model=root.getObjectByName(id);
+      if(!model)return false;
+      for(let o:T.Object3D|null=model;o;o=o.parent) if(!o.visible)return false;
+      const skull=model.getObjectByName('skull');
+      if(!skull)return false;
+      skull.getWorldPosition(head);
+      return true;
+    },
     upload(renderer: T.WebGLRenderer, signal: AbortSignal) {
       // These maps are uniforms added only when Three compiles the materials.
       const maps = assets.maps;
@@ -117,14 +132,16 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
       if(trip&&town&&gate&&meet&&move){
         const {t,clock,third,pat}=trip.tick(now);
         air.time.value=clock;
+        const visitor=sight(t);
+        eye.set(visitor.cx,visitor.cy,visitor.cz);
         if(t<52.8){
           mare?.(clock,t);
           dog?.(t,clock);
           shadow?.(t);
-          if(lead&&workers)lead(clock,bit=>workers(t,clock,camera.position,bit));
+          if(lead&&workers)lead(clock,bit=>workers(t,clock,eye,bit));
         }
         gate(t);
-        meet(t,clock,camera.position);
+        meet(t,clock,eye);
         move(t,clock,pat,camera,third);
         if(mist) {
           mist.position.set(0,1.44,-1.376).applyMatrix4(horse.mesh.material.uniforms.neck.value).applyMatrix4(horse.mesh.matrixWorld);
@@ -132,12 +149,12 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
           mist.material.uniforms.power.value=.056+.263*ease(20,26,t);
         }
         trip.aim(camera);
-        const enter=ease(48,54,t);
-        outside.visible=t<52.8;
-        if(!outside.visible&&town.master.body.man.parent!==root)root.add(town.master.body.man);
-        else if(outside.visible&&town.master.body.man.parent!==outside)outside.add(town.master.body.man);
-        pair.visible=t<49;
-        ambient.intensity=.78-.32*enter;
+        const enter=ease(48.67,54.81,t);
+        office?.(t,clock,camera.position,town.lamps);
+        outside.visible=t<threshold;
+        town.front.visible=t<52.8;
+        pair.visible=t<threshold;
+        ambient.intensity=.78-.38*enter;
         sun.intensity=1.5-1.42*enter;
         return;
       }
