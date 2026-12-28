@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import type { Ground } from '../ground';
 import type { BlazeSeat, Masonry } from '../plan1812';
 import type { City } from '../city';
+import { gateResidents } from '../life';
 import { Workshop } from './workshop';
 import { petersburg, moscow, moscowShops, approach } from './streets';
 import { winterSquare } from './winter';
@@ -50,6 +51,7 @@ export function buildCapitals(scene: THREE.Scene, g: Ground, id: string, m?: Mas
     id === 'smolensk' && m ? smolensk(scene, kit, m) : null;
   const gate = id === 'smolensk' && m ? dnieperGate(m) : undefined;
   if (gate) roadside(kit,gate);
+  const residents = gate && light ? gateResidents(scene,g,gate,light) : null;
   const frost = winter ? winterSquare(g, scene, light) : null;
   const fabric = kit.addTo(scene, winter, light), shops = shopKit.addTo(scene, winter, light);
   return {
@@ -58,9 +60,10 @@ export function buildCapitals(scene: THREE.Scene, g: Ground, id: string, m?: Mas
     /** `minute`: of the day; `fieldMinute`: of the field's clock (from its first day's midnight) */
     update(seconds: number, camera: THREE.Camera, minute?: number, fieldMinute = Number.NaN): boolean {
       /* a shadow redraw when the shops go or come back (the clock moved over their fire) */
+      residents?.update(seconds,camera.position,minute ?? 0,fieldMinute);
       const changed = shops.visible(!(fieldMinute >= shopsBurn));
       return (frost?.update(seconds, camera, minute) ?? false) || changed;
     },
-    dispose(): void { frost?.dispose(); unpave?.(); fabric.dispose(); shops.dispose(); },
+    dispose(): void { residents?.dispose(); frost?.dispose(); unpave?.(); fabric.dispose(); shops.dispose(); },
   };
 }
