@@ -43,6 +43,34 @@ export function confluence(data: RoomScene) {
   let walkCamera:THREE.Camera|undefined, mist:THREE.Fog|undefined;
   return {
     group, rest,
+    // First use of a material can otherwise wait for all the previous draws
+    // before the driver accepts its images. Prepare just the visible maps,
+    // while the view is still loading. Never upload a mirror or shadow target.
+    async prime(scene:THREE.Scene,renderer:THREE.WebGLRenderer,signal:AbortSignal){
+      if(signal.aborted)return;
+      const maps=new Set<THREE.Texture>();
+      function collect(t:unknown){
+        if(!(t instanceof THREE.Texture) || t.isRenderTargetTexture)return;
+        const image=t.image;
+        if(image && typeof image==='object' && 'width' in image && image.width)maps.add(t);
+      }
+      scene.traverseVisible(o=>{
+        if(!(o instanceof THREE.Mesh))return;
+        for(const m of Array.isArray(o.material)?o.material:[o.material]){
+          collect(m.map);collect(m.normalMap);
+          if(m instanceof THREE.ShaderMaterial)for(const u of Object.values(m.uniforms))collect(u.value);
+        }
+      });
+      let start=performance.now();
+      for(const map of maps){
+        if(signal.aborted)return;
+        renderer.initTexture(map);
+        if(performance.now()-start>3){
+          await new Promise(resolve=>setTimeout(resolve,0));
+          start=performance.now();
+        }
+      }
+    },
     journey(host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,fog:THREE.Fog,sun:THREE.DirectionalLight) {
       walkCamera=camera;mist=fog;
       return journey(group,data,clock,water.foot,host,signal,camera,fog,sun);

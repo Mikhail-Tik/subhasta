@@ -153,12 +153,23 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
         #include <colorspace_fragment>
       }
     `});
-  for(const [x,z,height,wide] of [[-4,0,1.08,58],[-11,0,5.2,67],[-24,-9,3.3,95],[-41,20,12,227],[-157,30,32,564],[-253,-34,39,883],[76,40,9,500]] as const) {
-    const band=new THREE.Mesh(new THREE.PlaneGeometry(wide,height),fog);
-    band.name='Речной туман';
-    band.rotation.y=Math.PI/2;band.position.set(x,height*.32,z);
-    group.add(band);
+  // All seven banks of mist share a program. Draw the far veils before
+  // the closer ones in one batch, including in the water's mirror.
+  const pos:number[]=[],uv:number[]=[],ix:number[]=[];
+  for(const [x,z,height,wide] of [[-253,-34,39,883],[-157,30,32,564],[76,40,9,500],[-41,20,12,227],[-24,-9,3.3,95],[-11,0,5.2,67],[-4,0,1.08,58]] as const) {
+    const i=pos.length/3;
+    for(const v of [1,0])for(const u of [0,1]){
+      pos.push(x,height*(v-.18),z+wide*(.5-u));uv.push(u,v);
+    }
+    ix.push(i,i+2,i+1,i+2,i+3,i+1);
   }
+  const veils=new THREE.BufferGeometry();
+  veils.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  veils.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  veils.setIndex(ix);
+  const band=new THREE.Mesh(veils,fog);
+  band.name='Речной туман';
+  group.add(band);
   return {
     foot,
     connect(g:THREE.Group) {
