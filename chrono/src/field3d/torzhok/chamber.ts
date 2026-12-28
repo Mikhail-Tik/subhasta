@@ -214,7 +214,7 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
 // silhouettes for offline use if the four local plates cannot be decoded.
 let plates: HTMLImageElement[]=[];
 export async function loadPrints() {
-  const urls=import.meta.glob<string>('./beham*.jpg',{query:'?url',import:'default',eager:true});
+  const urls=import.meta.glob<string>('./beham*.jpg',{query:'?url&no-inline',import:'default',eager:true});
   const images=await Promise.all(Object.keys(urls).sort().map(async id=>{
     const img=new Image();
     img.src=urls[id];
