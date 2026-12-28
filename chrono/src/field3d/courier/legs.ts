@@ -14,6 +14,7 @@ export function legs(bones: Record<string, T.Bone>) {
     const rest = bind.map(m => new T.Vector3().setFromMatrixPosition(m));
     const target = rest.map(v => v.clone());
     const pose = bind.map(m => m.clone());
+    const upper = rest[0].distanceTo(rest[1]);
     const l1 = rest[1].distanceTo(rest[2]), l2 = rest[2].distanceTo(rest[3]);
     const fore = i < 2;
     return (ride?: Ride) => {
@@ -27,14 +28,28 @@ export function legs(bones: Record<string, T.Bone>) {
       ankle.copy(hoof);
       ankle.y += (fore ? .124 : .104) - contact.lift * .043;
       ankle.z += (fore ? .061 : .066) - contact.lift * (fore ? .166 : .025);
-      shoulder.copy(rest[1]);
-      shoulder.z += (ankle.z - rest[3].z) * (fore ? .39 : .22);
-      shoulder.x += (ankle.x - rest[3].x) * .29;
-      const reach = l1 + l2 - .0003;
-      axis.subVectors(ankle, shoulder);
-      const d = Math.min(reach, axis.length());
+      // The scapula glides along the ribcage. The stifle, in contrast,
+      // swings around the hip *on an arc*. Previously we translated the
+      // entire upper leg to close the chain at the two extremes of a stride.
+      const root = target[0], stride = ankle.z - (fore ? -.483 : .672);
+      root.copy(rest[0]);
+      if (fore) root.z += .128 * stride;
+      axis.subVectors(ankle, root);
+      const reach = l1 + l2 - (fore ? .001 : .009);
+      const extent = Math.max(.001, axis.length());
       axis.normalize();
-      shoulder.copy(ankle).addScaledVector(axis, -d);
+      // The pivot can drop with the shoulder blade at full extension.
+      const distance = Math.min(extent, upper + reach - .0005);
+      root.addScaledVector(axis, extent - distance);
+      const limit = (upper * upper + distance * distance - reach * reach) / (2 * distance * upper);
+      const angle = Math.min(Math.acos(Math.max(-1, Math.min(limit, 1))),
+        fore ? .215 + .29 * contact.lift : .246 + .32 * contact.lift);
+      bend.set(0, -axis.z, axis.y).normalize();
+      shoulder.copy(root).addScaledVector(axis, upper * Math.cos(angle))
+        .addScaledVector(bend, (fore ? -1 : 1) * upper * Math.sin(angle));
+      axis.subVectors(ankle, shoulder);
+      const d = Math.max(.001, axis.length());
+      axis.normalize();
       const along = (d * d + l1 * l1 - l2 * l2) / (2 * d);
       const across = Math.sqrt(Math.max(0, l1 * l1 - along * along));
       bend.set(0, -axis.z, axis.y).normalize();

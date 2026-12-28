@@ -127,16 +127,17 @@ export function officer(f: Figure, assets: Wardrobe) {
     const lean = (ride?.lean ?? 0) + .32 * Math.sin(Math.PI * w);
     const hands = ride?.hands ?? 0;
     const resting = 1 - w;
+    const reach = (ride?.pitch ?? 0) * lean * 3.8;
     turn('spine', .053 + .57 * lean, .008 * resting, -.046 * resting - (ride?.roll ?? 0) * .54);
-    turn('chest', .045 + .009 * breath + .43 * lean, -.066 * resting, .027 * resting);
+    turn('chest', .045 + .009 * breath + .43 * lean, -.066 * resting + .49 * reach, .027 * resting - .23 * reach);
     turn('neck', .045 - .27 * lean, .08 * resting);
     turn('skull', -.15 * resting - .095 * Math.sin(.85 * t) * resting - .47 * lean,
       .16 * resting + .135 * Math.sin(.57 * t) * resting, .028 * bias);
-    turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands, .01, -.056 - .009 * w);
-    turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands, .11 + .262 * w);
+    turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands - reach, .01, -.056 - .009 * w);
+    turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach, .11 + .262 * w);
     turn('handR', .11 - .13 * w, .067 + .106 * w, -.014 - .092 * w);
-    turn('upperL', .14 + split * (-.766 - lean + hands), .25 * (1 - split), .13 - split * .063);
-    turn('armL', -.49 + split * (-.912 - .034 * breath + .76 * hands), .13 - split * .5);
+    turn('upperL', .14 + split * (-.766 - lean + hands - .65 * reach), .25 * (1 - split), .13 - split * .063);
+    turn('armL', -.49 + split * (-.912 - .034 * breath + .76 * hands + .78 * reach), .13 - split * .5);
     turn('handL', -.11 + .083 * split, -.17 * split, .101 * split);
     return { right: palm.right(1), left: poseLeft(split), split };
   }

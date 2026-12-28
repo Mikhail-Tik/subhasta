@@ -36,7 +36,29 @@ export function dress(man: T.Object3D, colours: Record<string, Fabric>, maps: Wa
     if (!g) {
       g = parts.length === 1 ? original.clone() : mergeGeometries(parts.map(o => o.geometry));
       if (first.name === 'Coat') {
-        const p = g.getAttribute('position');
+        const p = g.getAttribute('position'), colour = g.getAttribute('color');
+        const legs = p.count - parts[2].geometry.attributes.position.count;
+        // Relax the all-around compression toward the pattern of the
+        // sleeve / breeches. Keep shorter oblique folds on the inside.
+        for (let i = 0; i < p.count; i++) {
+          const leg = i >= legs, x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+          if (leg ? y < .446 || y > .90 : Math.abs(x) < .162 || y < .878 || y > 1.22) continue;
+          const side = Math.sign(x), dx = Math.abs(x) - (leg ? .101 : .232);
+          const dz = z - (leg ? .004 : .011);
+          const angle = Math.atan2(dx, dz);
+          const h = leg ? (y - .45) / .43 : Math.min(1, (y - .88) / .17);
+          const w = leg ? .074 + h * .022 : .055 + .015 * h;
+          const d = leg ? .088 + .034 * h : .062 + .011 * h;
+          const radius = Math.hypot(dx / w, dz / d);
+          const relief = .54 + .25 * Math.sin(2 * angle + 17 * y + side);
+          const relax = T.MathUtils.smoothstep(y, leg ? .45 : .88, leg ? .49 : .93)
+            * (1 - T.MathUtils.smoothstep(y, leg ? .78 : 1.12, leg ? .89 : 1.22));
+          const f = 1 + relief * relax * (1 / Math.max(.62, radius) - 1);
+          const slant = relax * (.012 * Math.sin(angle + side * 13 * y) + .008 * Math.cos(2 * angle - 9 * y));
+          p.setXYZ(i, x + side * dx * (f - 1), y + slant, z + dz * (f - 1));
+          const light = .35 * relax * ((leg ? .7 : .83) - colour.getX(i));
+          colour.setXYZ(i, colour.getX(i) + light, colour.getY(i) + light, colour.getZ(i) + light);
+        }
         for (let i = 0; i < p.count; i++) {
           const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
           if (y < .794 || y > .94 || Math.abs(x) < .17 || Math.abs(z - .012) > .083) continue;

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { B, P, infantryman, teamHorse } from '../geometry';
+import { middle } from './middle';
+import { B, P } from '../geometry';
 import { Kit } from '../room/props';
 import { order, loop } from './formation';
 import { atmosphere, type Air } from './air';
@@ -120,33 +121,53 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
         attribute vec3 bearing;
         varying vec3 pos;
         varying float opacity;
+        varying vec3 dye;
         void main(){
           int b=int(bone+.5);
           float phase=anchor.w*8.33;
           float t=time*4.55+phase;
           vec3 p=position;
+          int fabric=int(part+.5);
+          dye=vec3(.138,.154,.139)*(.86+.19*sin(phase));
+          if(fabric==${P.skin})dye=vec3(.32,.209,.143);
+          if(fabric==${P.belts})dye=vec3(.324,.293,.234);
+          if(fabric==${P.cuffs}||fabric==${P.collar})dye=vec3(.261,.081,.057);
+          if(fabric==${P.trousers})dye=vec3(.207,.189,.165);
+          if(fabric==${P.headgear}||fabric==${P.boots})dye=vec3(.065,.053,.047);
+          if(fabric==${P.steel}||fabric==${P.metal})dye=vec3(.273,.245,.202);
+          if(fabric==${P.pack}||fabric==${P.wood}||fabric==${P.hide})dye=vec3(.158,.104,.076);
           #if KIND == 0
-            // The field mesh carries the muzzle flash as separate faces.
-            // No one fires in this procession.
-            if (int(part+.5)==${P.flash}) p=vec3(0.,1.47,-.036);
+            if (fabric==${P.flash}) p=vec3(0.,1.47,-.036);
+            float sway=.018*sin(t);
             if(b==${B.musket}){
-              p.z+=(.24+.12*sin(phase))*p.y;
-              p+=vec3(.214,.69,-.101);
+              float a=.238+.074*sin(phase)+.032*cos(t);
+              p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
+              p+=vec3(.214,.692,-.095);
             }
             if((b>=3&&b<=6)||b==26||b==27){
               float d=(b==3||b==4||b==26)?0.:3.14159;
-              p.z+=.265*sin(t+d)*max(.0,1.-p.y);
-              p.y+=.089*max(0.,cos(t+d))*max(.0,1.-p.y);
-            } else {
-              p.y-=.024*abs(sin(t));
-              p.z-=(.096+.053*sin(phase))*max(.0,p.y-.95);
+              float swing=1.-smoothstep(.12,.98,p.y);
+              p.z+=.286*sin(t+d)*swing;
+              p.y+=.107*max(0.,cos(t+d))*swing;
             }
+            if(b==7||b==8) p.z+=.18*sin(t)*max(0.,1.43-p.y);
+            if(b==9||b==10) p.z-=.19*max(0.,1.19-p.y);
+            p.x+=sway*smoothstep(.15,1.26,p.y);
+            p.y-=.024*abs(sin(t))*smoothstep(.1,.81,p.y);
+            p.z-=(.096+.053*sin(phase))*max(.0,p.y-.95);
           #elif KIND == 1
             if((b>=14&&b<=21)||(b>=29&&b<=32)){
               float d=(p.x>0.?3.14:.0)+(p.z>.0?1.71:.0);
-              p.z+=.286*sin(t+d)*max(.0,1.-p.y);
-              p.y+=.12*max(.0,cos(t+d))*max(0.,1.-p.y);
-            }else p.y+=.016*sin(t*2.);
+              float swing=1.-smoothstep(.13,.96,p.y);
+              p.z+=.286*sin(t+d)*swing;
+              p.y+=.12*max(.0,cos(t+d))*swing;
+            }
+            p.y+=.016*sin(t*2.)*smoothstep(.15,1.,p.y);
+            p.z-=.17*max(0.,p.y-1.72);
+            if(b>=7&&b<=10){
+              float a=.95*(1.-smoothstep(1.83,1.98,p.y));
+              p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*(p.yz-vec2(1.89,.05))+vec2(1.89,.05);
+            }
           #elif KIND == 3
             float a=-time*.83/.55;
             p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
@@ -160,17 +181,20 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       defines: { KIND: mode },
       fragmentShader: atmosphere +/* glsl */`
         varying float opacity;
+        varying vec3 dye;
         void main(){
           float farFog=smoothstep(4.,23.,length(pos-cameraPosition));
           vec3 normal=normalize(cross(dFdx(pos),dFdy(pos)));
           float edge=max(.0,dot(normal,normalize(vec3(-.3,.68,-.7))));
-          vec3 cloth=vec3(.043,.052,.061)+vec3(.133,.11,.089)*edge;
-          #if KIND > 0
-            cloth*=vec3(1.28,1.,.78);
+          vec3 cloth=dye*(.51+.74*edge);
+          #if KIND >= 2
+            cloth=vec3(.104,.079,.052)+vec3(.13,.103,.081)*edge;
           #endif
-          vec3 fog=air(mix(cloth,vec3(.075,.086,.113),farFog),pos);
-          float veil=.57+.29*billow(pos.xz*.26+vec2(time*.02,.0));
-          paint(mix(fog,vec3(.41,.483,.59),(veil-opacity*.25)*farFog));
+          vec3 fog=air(cloth,pos);
+          // A single veil across the column. Patchy *density*, not a
+          // separate blue overlay on boots at the bottom of the hollow.
+          float veil=.08+.19*billow(pos.xz*.12+vec2(time*.02,.0));
+          paint(mix(fog,vec3(.358,.409,.515),veil*farFog*(1.23-opacity)));
         }`});
     const mesh = new T.Mesh(g, material);
     mesh.frustumCulled = false;
@@ -178,8 +202,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     return { mesh, rows, count: 0 };
   }
   const train = line(wagon(), 4, 2), wheels = line(wheel(false).rotateY(Math.PI / 2), 16, 3);
-  const draught = line(teamHorse('far', 'cap'), 4, 1);
-  const walking = line(infantryman('far', 'kiver'), order.length, 0);
+  const draught = line(middle(true), 4, 1);
+  const walking = line(middle(false), order.length, 0);
   // A single box around the entire procession also submitted all the
   // wagons behind the camera in a close-up of the hand.
   const groups = [walking, train, draught, wheels];

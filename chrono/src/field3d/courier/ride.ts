@@ -10,7 +10,7 @@ export const tick = 1 / 120;
 const tau = Math.PI * 2;
 const pace = [0, 1.42, 3.18, 5.84];
 const frequency = [1.04, 1.04, 1.54, 1.91];
-const duty = [1, .632, .455, .284];
+const duty = [1, .632, .455, .263];
 // Fore A, fore B, hind A, hind B. A is the horse's right side.
 // Four separate beats, two diagonal pairs, four unequal beats and suspension.
 const beats = [[0, .5, .75, .25], [0, .5, .75, .25], [0, .5, .5, 0], [.537, .326, .15, 0]];
@@ -124,7 +124,9 @@ export class Ride {
       // Finish a swing already in flight when a command changes the beat.
       const progress = swing ? (u - duty[mode]) / (1 - duty[mode]) : 1;
       f.arc = Math.min(progress < f.arc ? 1 : progress, f.arc + tick * (moving ? 5.1 : 4.4));
-      const w = smooth(f.arc);
+      // Break over the toe sooner, especially behind, rather than
+      // stretching the whole leg as the withers pass a trailing hoof.
+      const w = smooth(f.arc) + (mode === 3 ? .086 * Math.sin(tau * f.arc) : 0);
       const lead = (.5 * duty[mode] + (1 - duty[mode]) * (1 - f.arc)) / hz;
       const heading = this.yaw + this.turn * lead;
       const fx = -Math.sin(heading), fz = -Math.cos(heading);
@@ -133,8 +135,8 @@ export class Ride {
       f.z = mix(f.oz, this.z + fz * span + fx * f.side, w);
       f.yaw = mix(f.oa, heading, w);
       f.lift = Math.sin(Math.PI * f.arc) ** 2;
-      const clearance = mode === 3 ? .246 : mode === 2 ? .166 : .101;
-      f.y = mix(f.oy, surfaceHeight(f.x, f.z), w) + clearance * f.lift * (fore ? 1 : .83);
+      const clearance = mode === 3 ? .258 : mode === 2 ? .166 : .101;
+      f.y = mix(f.oy, surfaceHeight(f.x, f.z), w) + clearance * f.lift * (fore ? 1 : .96);
       if (f.arc >= 1) { f.planted = true; f.lift = 0 }
     }
     this.gait = mode;

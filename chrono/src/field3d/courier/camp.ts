@@ -7,8 +7,8 @@ import { Kit } from '../room/props';
 import { hearth } from '../room/hearth';
 import { SHAPES_FIELD1812 } from '../room/shapes/field1812';
 import { firesAt } from './flame';
-import { rise } from './land';
-import { dice, type Air } from './air';
+import { surfaceHeight } from './land';
+import { atmosphere, dice, type Air } from './air';
 
 const note: Figure['note'] = {
   text: 'У костра', evidence: 'reconstruction', provenance: [],
@@ -38,9 +38,32 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
   hearth(kit);
   const bed = kit.done(), seat = new Kit();
   scene.add(firesAt(u, fires));
+  const coals = new Kit();
   for (const [x, z] of fires) {
-    seat.painted(bed.clone().translate(x, rise(x, z), z));
+    // Conform the underside to the slope. A flat disk pokes out downhill.
+    const ground = bed.clone().translate(x, 0, z);
+    const p = ground.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + surfaceHeight(p.getX(i), p.getZ(i)));
+    coals.painted(ground);
   }
+  const embers = new T.ShaderMaterial({
+    uniforms: u, vertexColors: true, side: T.DoubleSide,
+    vertexShader: /* glsl */ `
+      varying vec3 pos, ash;
+      void main(){
+        pos=position;
+        ash=pow(color,vec3(.4545));
+        gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
+      }`,
+    fragmentShader: atmosphere + /* glsl */ `
+      varying vec3 ash;
+      void main(){
+        vec3 c=ash*vec3(.69,.51,.39);
+        c.r+=max(.0,ash.r-ash.g*1.6)*(.83+.15*sin(11.*time));
+        paint(air(c,pos));
+      }`,
+  });
+  scene.add(new T.Mesh(coals.done(), embers));
   const light = new T.PointLight(0xff8126, 5, 6);
   light.position.set(2.8, .5, -2);
   scene.add(light);

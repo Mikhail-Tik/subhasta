@@ -42,14 +42,22 @@ function portrait(seed: number, hat: Hat, near: boolean) {
     for (let j = 0; j < (near ? 280 : 55); j++) {
       const t = rand(), a = 1.09 + t * 2.07, h = .036 + .037 * t + .024 * rand();
       const x = Math.sin(a) * .081 * s, z = .058 + Math.cos(a) * .112;
-      k.line([[x * .84, 1.702, z], [x, 1.674, z + .002], [x, 1.69 - .7 * h, z - .009], [x * .97, 1.685 - h, z - .017]], .001 + rand() * .003, [0x241814, 0x3b2d20, 0x251d18, 0x534131][j % 4], MANE, .03, 5);
+      k.line([[x * .84, 1.702, z], [x, 1.674, z + .002], [x, 1.69 - .7 * h, z - .009], [x * .97, 1.685 - h, z - .017]], .00078 + rand() * .001, [0x241814, 0x3b2d20, 0x251d18, 0x534131][j % 4], MANE, .03, 5);
     }
   }
   if (hat === 'bare') {
-    for (let i = 0; i < (near ? 680 : 145); i++) {
-      const a = rand() * Math.PI * 2, h = .023 + .039 * rand(), x = Math.sin(a), z = Math.cos(a);
+    // A scalp of short overlapping locks with the hairline higher above the eyes.
+    k.rows(22, 64, true, (j, i) => {
+      const a = Math.PI * i / 32, h = (1.86 - .56 * Math.cos(a) + .04 * Math.sin(17 * a)) * (1 - j / 22);
+      const x = Math.sin(h) * Math.sin(a), z = Math.sin(h) * Math.cos(a);
+      const r = 1 + .018 * Math.cos(16 * a + h * 3) + .02 * Math.sin(23 * a - h * 4);
+      k.vertex([.083 * x * r, 1.666 + .091 * Math.cos(h), .048 + .107 * z * r],
+        [x, Math.cos(h), z], dark, MANE, .62 + .11 * Math.sin(16 * a + h * 3));
+    });
+    for (let i = 0; i < (near ? 690 : 315); i++) {
+      const a = rand() * Math.PI * 2, h = .019 + .032 * rand(), x = Math.sin(a), z = Math.cos(a);
       k.line([[-.034 * rand(), 1.73, .037], [.048 * x, 1.75 + .012 * rand(), .052 + .069 * z], [.079 * x, 1.699 + .023 * rand(), .054 + .109 * z],
-      [.071 * x + .012, 1.699 - h * (.9 - .53 * z), .054 + .106 * z]], .004 + rand() * .003, [dark, 0x2c211b, 0x543c25][i % 3], MANE, .035, 8);
+      [.068 * x + .017 * z, 1.7 - h * (.82 - .52 * z), .054 + .106 * z]], .0011 + rand() * .0013, [dark, 0x30251b, 0x423323][i % 3], MANE, .035, 8);
     }
   } else if (hat === 'shako') {
     k.add(shako().translate(0, 1.666, .053), 0x241f1b, HIDE);

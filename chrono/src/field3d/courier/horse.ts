@@ -99,16 +99,26 @@ function face(k: Carving) {
 
 function hair(k: Carving) {
   const rnd = dice(1773), colour = () => [0x1f1917, 0x30211b, 0x191415, 0x40271f][Math.floor(rnd() * 4)];
-  for (let i = 0; i < 330; i++) {
+  // A dark continuous undercoat, then overlapping, tapering locks. Sink
+  // each root into the crest instead of exposing blunt ends from the saddle.
+  k.rows(94, 24, false, (j, i) => {
+    const t = .068 + .91 * j / 93, a = -.46 + i / 23 * 1.92;
+    const { p, y, z } = along(CREST, t);
+    const x = Math.sin(a), dy = -Math.cos(a) * z, dz = Math.cos(a) * y;
+    const r = reach(BODY, p, x, dy, dz, .5) + .017 + .005 * Math.sin(37 * t)
+      - .041 * ((i / 23 - .5) * 2) ** 4 - .034 * ((j / 93 - .5) * 2) ** 8;
+    k.vertex([x * r, p[1] + dy * r, p[2] + dz * r], [x, dy, dz], 0x211913, MANE);
+  });
+  for (let i = 0; i < 562; i++) {
     const t = .12 + .88 * rnd(), length = (.65 + .56 * rnd() + .13 * Math.sin(t * 47)) * 1.85;
     const points: V3[] = [];
     for (let j = 0; j <= 8; j++) {
-      const h = j / 8, { p, y, z } = along(CREST, Math.max(.008,t - h * (.165 + .066 * Math.sin(17 * t) + .041 * Math.sin(47 * i)))), a = -.26 + .12 * Math.sin(15 * i) + h * length;
+      const h = j / 8, { p, y, z } = along(CREST, Math.max(.008,t - h * (.165 + .066 * Math.sin(17 * t) + .041 * Math.sin(47 * i)))), a = -.45 + .19 * Math.sin(15 * i) + h * length + .06 * Math.sin(h * 7 + t * 38);
       const x = Math.sin(a), dy = -Math.cos(a) * z, dz = Math.cos(a) * y;
-      const r = reach(BODY, p, x, dy, dz, .5) + .012 + .007 * rnd();
+      const r = reach(BODY, p, x, dy, dz, .5) + .019 + .004 * rnd() - .041 * (1 - step(0, .30, h));
       points.push([x * r, p[1] + dy * r - .043 * h * h, p[2] + dz * r + .009 * Math.sin(6 * h + 33 * t)]);
     }
-    k.line(points, .0028 + rnd() * .004, colour(), MANE, .08, 12);
+    k.line(points, .0011 + rnd() * .00193, colour(), MANE, .026, 12, [0, .58, 1]);
   }
   for (let i = 0; i < 99; i++) {
     const x = (rnd() - .5) * .095, w = rnd();
@@ -294,6 +304,7 @@ const poseShader = /* glsl */ `
   }`;
 const coatShader = /* glsl */ `
   uniform sampler2D grain,tooling,toolingNR;
+  uniform mat4 modelMatrix;
   varying vec3 rest,pos,N,pigment;
   flat varying int surface;
   float noise2(vec2 p){return texture2D(grain,p/256.).r;}
@@ -324,7 +335,10 @@ const coatShader = /* glsl */ `
       shine=rest.z<-.97?.11+.036*lay:.055+.031*lay;
       n=normalize(n+.052*vec3(lay,skin,fleck));
     }else if(surface==1){
-      shine=.024;polish=23.;
+      // Use the direction of the whole lock for its sheen.
+      if(rest.z<-.35) n=normalize(.19*n+mat3(modelMatrix)*vec3(.6*rest.x,.66,-.21));
+      c*=.79+.24*lay+.13*fleck;
+      shine=.009;polish=12.;
     }else if(surface==5){
       float velvet=texture2D(grain,vec2(rest.x*6.,rest.y*.87)).r;
       c*=vec3(1.19,1.13,1.08)*(.77+.33*velvet);
