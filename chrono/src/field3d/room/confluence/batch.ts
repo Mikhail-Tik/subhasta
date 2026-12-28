@@ -15,6 +15,10 @@ export class Batch {
   private readonly ix: number[] = [];
   private readonly motion: number[] = [];
   private readonly joints: number[] = [];
+  private readonly rest: number[] = [];
+  private readonly thread: number[] = [];
+  fabric=3;
+  fold=0;
   neck: THREE.Vector3 | null = null;
   eye = 0;
   sway: Point = [0, 0, 0];
@@ -23,6 +27,14 @@ export class Batch {
   }
   add(g: THREE.BufferGeometry, paint: Paint) {
     const base = this.p.length / 3, c = typeof paint === 'number' ? colour(paint) : paint;
+    if(this.sway[1]) {
+      // Rest coordinates in metres, before the head turns or its wearer moves.
+      const pos=g.getAttribute('position'), thin=g.getAttribute('thin');
+      for(let i=0;i<pos.count;i++) {
+        this.rest.push(pos.getX(i),pos.getY(i)+(this.neck?1.585:0),pos.getZ(i));
+        this.thread.push(this.fabric,thin?.getX(i)??this.fold,this.sway[0]);
+      }
+    }
     g.applyMatrix4(this.frame);
     const pos = g.getAttribute('position'), tint = g.getAttribute('tint') ?? g.getAttribute('color'), normal = g.getAttribute('normal');
     for (let i = 0; i < pos.count; i++) {
@@ -53,7 +65,7 @@ export class Batch {
   }
   geometry() {
     const g = new THREE.BufferGeometry();
-    for (const [key, list] of [['position', this.p], ['normal', this.n], ['color', this.rgb], ['sway', this.motion]] as const) {
+    for (const [key, list] of [['position', this.p], ['normal', this.n], ['color', this.rgb], ['sway', this.motion], ['rest',this.rest], ['thread',this.thread]] as const) {
       if (!list.length) continue;
       if (list.length !== this.p.length) throw Error('Incomplete vertex attribute: ' + key);
       g.setAttribute(key, new THREE.Float32BufferAttribute(list, 3));

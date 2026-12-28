@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Figure } from '../../../types/sandbox';
 import { atDetail, beardOf, brows, ear, eyes, hairOf, hand, head, kerchief, lids, mouth, surface, traitsOf, trunkAt, veilOf } from '../figure';
 import type { Contact } from './ground';
+import { CLOTH_EDGE, clothPars, clothColor, clothNormal, FOLD, STUFF, faceCode } from '../cloth';
 import { detailedHead } from '../heads';
 import { rng, seedOf, smooth } from '../wind';
 import { Batch, colour, solid, tau, type Point } from './batch';
@@ -25,35 +26,69 @@ function portrait(b:Batch, f: Figure, skin:THREE.Color, fine:boolean) {
   const age=f.years??32, {face,seed,old}=faceFor(f.id,age);
   const woman=f.dress==='rus-woman', r=rng(seedOf(f.id));
   const hair=colour([0x36251d,0x4b382b,0x553424,0x845633,0x2c201b][Math.floor(r()*5)]!).lerp(colour(0xb1a798),old**1.4);
-  const skull = b.frame.clone(), small=age<11?1.21:age<16?1.1:1;
+  const skull = b.frame.clone(), small=age<11?1.155:age<16?1.1:1;
   const turn = f.holds ? .35 : f.id==='little-son' ? -.8 : f.id==='grandfather' ? -.12 : r()*.84-.42;
   const nod = f.holds ? -.49 : age<13 ? .23 : f.id==='cold'?-.26:r()*.38-.22;
-  b.frame.multiply(new THREE.Matrix4().makeTranslation(0,1.557,-.034))
+  b.frame.multiply(new THREE.Matrix4().makeTranslation(0,1.585,-.002))
     .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(nod,turn,.23*r()-.115,'YXZ')))
     .multiply(new THREE.Matrix4().makeScale(small,small,small));
   b.neck = new THREE.Vector3(0,-.062,0).applyMatrix4(b.frame);
   const fineHead = fine ? detailedHead('river/'+f.id,face,0,{seed,old,heavy:age<15?.46:.15}) : null;
   if (fineHead) {
-    // These heads include the neck for skinning. Anchor its lower ring inside the
-    // tunic instead of rotating the whole length with a child looking upwards.
-    const chest=new THREE.Vector3(0,1.378,0).applyMatrix4(skull).applyMatrix4(b.frame.clone().invert());
-    const pos=fineHead.skin.getAttribute('position');
+    // Blend out the turn below the jaw. Keep the full circumference of the
+    // neck and lower its cut edge into the collar in torso space.
+    const rest=b.frame.clone().invert().multiply(skull)
+      .multiply(new THREE.Matrix4().makeTranslation(0,1.585,-.002));
+    const pos=fineHead.skin.getAttribute('position'), tint=fineHead.skin.getAttribute('tint');
     const vertex=new THREE.Vector3();
     for(let i=0;i<pos.count;i++) {
       vertex.fromBufferAttribute(pos,i);
-      const q=smooth(-.088,-.144,vertex.y);
-      if(q>0) {
-        vertex.lerp(chest,q);
+      const {x,y,z}=vertex, neck=smooth(-.071,-.119,y)*smooth(-.08,-.036,z);
+      if(neck>0) {
+        const dest=new THREE.Vector3(x,y-.032*smooth(-.108,-.127,y),.009+z).applyMatrix4(rest);
+        vertex.lerp(dest,neck);
+        pos.setXYZ(i,vertex.x,vertex.y,vertex.z);
+      }
+      const cheek=Math.exp(-(((Math.abs(x)-.043)/.021)**2+((y+.023)/.019)**2))*smooth(-.02,-.062,z);
+      const shade=1-.35*smooth(-.067,-.115,y);
+      const flush=.13*cheek+.045*neck;
+      tint.setXYZ(i,tint.getX(i)*(1+flush)*shade,tint.getY(i)*(1-.73*flush)*shade,tint.getZ(i)*(1-.41*flush)*shade);
+    }
+    // Relax the stretched triangles under the jaw, keeping the lip seam intact.
+    const ix=fineHead.skin.index!.array, sum=new Float32Array(4*pos.count);
+    for(let pass=0;pass<4;pass++) {
+      sum.fill(0);
+      for(let i=0;i<ix.length;i++){
+        const a=ix[i]!*4, j=ix[i%3===2?i-2:i+1]!;
+        sum[a]!+=pos.getX(j); sum[a+1]!+=pos.getY(j); sum[a+2]!+=pos.getZ(j); sum[a+3]!++;
+      }
+      for(let i=0;i<pos.count;i++){
+        const n=sum[i*4+3]!, y=pos.getY(i);
+        if(!n || y>-.074) continue;
+        const avg=new THREE.Vector3(sum[i*4],sum[i*4+1],sum[i*4+2]).divideScalar(n);
+        vertex.fromBufferAttribute(pos,i).lerp(avg,.67*smooth(-.074,-.09,y)*smooth(-.16,-.133,y));
         pos.setXYZ(i,vertex.x,vertex.y,vertex.z);
       }
     }
+    fineHead.skin.computeVertexNormals();
+    b.fabric=STUFF.skin;
+    b.fold=faceCode(1.585+fineHead.lidY,old,woman||age<18?0:.44);
     b.add(fineHead.skin,skin); b.add(fineHead.jaw,skin);
     b.eye = new THREE.Vector3(0,fineHead.lidY,-.075).applyMatrix4(b.frame).y-b.neck.y;
-    fineHead.white.forEach(g=>b.add(g,0xbcb1a4));
-    fineHead.iris.forEach(g=>b.add(g,old>.5?0x435156:0x433125));
+    b.fabric=STUFF.eye; b.fold=0;
+    fineHead.white.forEach(g=>b.add(g,0xcabfb6));
+    const pupil=colour([0x4c5a52,0x51372b,0x475961,0x5b492e][seedOf(f.id)%4]!);
+    for(const g of fineHead.iris){
+      g.computeBoundingBox();
+      const box=g.boundingBox!, c=box.getCenter(new THREE.Vector3());
+      b.add(g,pupil);
+      b.oval([c.x-.0016,c.y+.0012,box.min.z-.00012],[.00084,.00075,.00034],colour(0xfff9dc,1.65),0,0,5);
+    }
     b.eye=0;
+    b.fabric=STUFF.skin;
     fineHead.shut.forEach(g=>b.add(g,skin));
-    brows(face,seed).forEach(g=>b.add(fineHead.onFace(g),hair));
+    b.fabric=STUFF.hair;
+    brows(face,seed).forEach(g=>b.add(fineHead.onFace(g),hair.clone().lerp(skin,.11).multiplyScalar(1-.61*old)));
   } else {
     b.add(head(face,skin,hair),0xffffff);
     const eye = eyes(face);
@@ -62,7 +97,8 @@ function portrait(b:Batch, f: Figure, skin:THREE.Color, fine:boolean) {
     lids(face).forEach(g=>b.add(g,skin));
     mouth(face).forEach(g=>b.add(g,0x864438));
   }
-  for(const side of [-1,1]) b.add(ear(side,face),skin);
+  if(!fineHead) for(const side of [-1,1]) b.add(ear(side,face),skin);
+  b.fabric=STUFF.linen;
   const covered=woman && age>18 && f.id!=='cold';
   if (covered) {
     const ker=f.id==='mother'?0x9c4630:r()>.46?0xbeaf8c:0x5b5652;
@@ -74,17 +110,31 @@ function portrait(b:Batch, f: Figure, skin:THREE.Color, fine:boolean) {
       }
     }
   } else {
-    hairOf(age<15 || r()<.26?'short':'long',face,seed,{temple:old, fringe:age<15?.84:.25, part:r(), volume:.31, nape:r()},fine).forEach(g=>b.add(g,hair));
+    b.fabric=STUFF.hair;
+    const tint:Point=[skin.r/hair.r,skin.g/hair.g,skin.b/hair.b];
+    hairOf(age<15 || r()<.26?'short':'long',face,seed,{temple:old, fringe:age<15?.84:.25, part:r()-.5, curl:.39, volume:.16, nape:r()},fine,tint).forEach(g=>b.add(g,hair));
     if(!woman && age>24) {
-      beardOf(face,.025+r()*.071+.056*old,seed,{point:r(),spread:r()*.53},{droop:r()*.32}).forEach(g=>b.add(g,hair));
+      beardOf(face,.021+r()*.041+.034*old,seed,{point:r(),spread:r()*.53},{droop:r()*.32}).forEach((g,i)=>{
+        if(fine && i===0) g.scale(.94,.83,1).translate(0,-.026,-.007);
+        b.add(g,hair);
+      });
     }
   }
-  // A few wet locks lie below the hairline at the temples.
-  if (fine) for(const k of [-1,1]) for(let j=0;j<16;j++) {
-    const z=-.049+.018*r(), x=k*(.063+.009*r()), dy=.045+r()*.063;
-    const p:Point=[x,.038,z], q:Point=[x+.006*k,.003,z-.005], t:Point=[x+.004*k,.038-dy,z-.009*r()];
-    b.rod(p,q,.002,.0016,hair,4); b.rod(q,t,.0016,.0003,hair,4);
+  // Swept wet locks. Each tapers to a point and emerges under the scarf
+  // or inside the crown, just forward of the ear.
+  b.fabric=STUFF.hair;
+  if(fine) for(const side of [-1,1]) for(let i=0;i<7;i++){
+    const z=-.032+.022*r(), end=-.008-.052*r(), k=r()*.009;
+    const path=new THREE.CatmullRomCurve3([
+      new THREE.Vector3(side*.053,.075,z-.02),new THREE.Vector3(side*(.068+k),.038,z),
+      new THREE.Vector3(side*(.073+k),.003,z-.002),new THREE.Vector3(side*(.067+k),end,z-.013*r())
+    ]);
+    b.add(surface(3,6,(u,v)=>{
+      const p=path.getPoint(v), a=tau*u, w=.0019*(1-v**2)+.0001;
+      return [p.x+w*cos(a),p.y,p.z+w*sin(a)];
+    }),hair.clone().lerp(skin,.04+r()*.075));
   }
+  b.fabric=STUFF.linen;
   b.neck=null;
   b.frame=skull;
 }
@@ -102,12 +152,16 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
   const verts=[shoulder,elbow,wrist].map(p=>new THREE.Vector3(...p));
   const curve=new THREE.CatmullRomCurve3(verts,false,'catmullrom',.44);
   const radial=new THREE.Vector3(0,0,1);
-  b.add(surface(16,24,(u,v)=>{
+  b.fold=FOLD.sleeve;
+  b.add(surface(16,19,(u,v)=>{
     const a=u*tau, c=curve.getPoint(v), dir=curve.getTangent(v);
     const right=new THREE.Vector3().crossVectors(dir,radial).normalize(), front=new THREE.Vector3().crossVectors(right,dir);
-    const w=.076-.039*v+.014*sin(Math.PI*v)+.005*sin(a*5+v*8+seed)+.005*cos(v*66+3*sin(a+v*7));
+    const bend=Math.exp(-(((v-.5)/.17)**2)), wrist=smooth(.87,1,v);
+    const splash=smooth(.32,.04,c.y-b.sway[2]);
+    const fold=.0034*sin(a*3+v*3+seed)+.002*sin(a*6-v*4)+bend*.006*cos(v*41+3*sin(a)+seed);
+    const w=.073-.032*v+.01*sin(Math.PI*v)-.009*splash-.006*wrist+fold;
     return c.addScaledVector(right,w*cos(a)).addScaledVector(front,w*sin(a)).toArray();
-  },(u,v)=>.81+.14*cos(v*66+3*sin(u*tau+v*7))+.11*sin(u*tau*5+v*8+seed)),paint);
+  },(u,v)=>.94+.053*sin(u*tau*3+v*3+seed)),paint);
   b.oval(shoulder,[.074,.074,.08],paint);
   const dir = verts[2]!.clone().sub(verts[1]!).normalize();
   const q = new THREE.Quaternion().setFromUnitVectors(down,dir);
@@ -118,7 +172,15 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
   else if(high) dir.set(-side*.16,1,.31).normalize();
   q.setFromUnitVectors(down,dir);
   if (folded) q.premultiply(new THREE.Quaternion().setFromAxisAngle(dir,side*1.3));
+  b.fabric=STUFF.skin; b.fold=0;
   hand([0,0,0],side,reach?.28:.14).forEach(g=>b.add(g.applyQuaternion(q).translate(...wrist),skin));
+  b.fabric=STUFF.linen;
+  if(b.sway[2]>.5 && wrist[1]>b.sway[2]+.02){
+    b.fabric=10;
+    b.fold=side*1.32;
+    b.oval([wrist[0],wrist[1]-.032,wrist[2]],[.003,.011,.003],0xffefd7,0,0,4);
+    b.fabric=STUFF.linen; b.fold=0;
+  }
 }
 
 function baby(b:Batch, seed:number) {
@@ -156,16 +218,21 @@ function person(b:Batch, f:Figure, fine:boolean) {
   b.place(x,-depth,z,(f.turn??0)*Math.PI/180,h);
   b.sway=[r()*tau,depth?.018:.011,depth];
   const pose=f.holds?'carry':f.id==='grandfather'?'heart':f.id==='cold'||f.id==='waiting'?'cold':f.pose;
-  const upper=depth?.003:.014;
+  b.fold=FOLD.body;
   b.add(surface(38,31,(u,v)=>{
     const a=tau*u, y=.84+v*.62, k=smooth(.98,1.25,y);
-    const fold=.006*sin(13*a+sin(v*8)+seed)+.004*sin(18*a+y*8)+.005*sin(y*55+3*sin(a*3+v*4))*(1-k);
+    const dry=smooth(-.02,.31+.07*sin(3*a+seed),y*h-depth);
+    const upper=.002+.011*dry;
+    const fold=(.32+.68*dry)*(.004*sin(6*a+v*4+seed)+.0026*cos(9*a-v*3+seed)
+      +.0039*sin(y*46+3*sin(a*3+v*4))*(1-k));
     const [px,pz]=trunkAt(y,cos(a),sin(a),upper+fold,woman);
     return [px,y,pz];
-  },(u,v)=>.86+.18*sin(u*tau*13+sin(v*8)+seed)),cloth);
-  b.rod([0,1.395,0],[0,1.55,-.029],.058,.052,skin,16);
-  b.add(new THREE.TorusGeometry(.073,.009,7,28).rotateX(Math.PI/2).translate(0,1.439,0),edge);
-  b.oval([0,1.428,-.082],[.009,.009,.007],0xbd9251);
+  },(u,v)=>.951+.043*sin(u*tau*6+v*4+seed)),cloth);
+  b.fabric=STUFF.skin; b.fold=0;
+  b.rod([0,1.395,0],[0,1.55,.003],.051,.041,skin.clone().multiplyScalar(.63),16);
+  b.fabric=STUFF.linen;
+  b.add(new THREE.TorusGeometry(.066,.0065,6,31).rotateX(Math.PI/2).scale(1,1.35,1.12).translate(0,1.457,0),edge);
+  b.oval([0,1.442,-.082],[.009,.009,.007],0xbd9251);
   if(depth<1){
     b.add(surface(22,13,(u,v)=>{
       const a=tau*u, w=.159+.01*sin(11*a+v*3)+.064*(1-v);
@@ -191,7 +258,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
   const mesh=solid(group,b.geometry(),'Семьи у воды',true);
   mesh.material.onBeforeCompile = s=>{
     s.uniforms.clock=clock;
-    s.vertexShader='attribute vec3 sway; attribute vec4 joint; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
+    s.vertexShader='attribute vec3 rest,thread; varying vec3 vRest; varying vec4 vCloth; attribute vec3 sway; attribute vec4 joint; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
       #include <begin_vertex>
       float phase=clock*(1.4+.11*sway.x)+sway.x;
       float chest=smoothstep(.75,1.42,position.y+sway.z);
@@ -208,14 +275,35 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           transformed.y-=blink*(q.y-joint.w);
         }
       }
+      vRest=rest;
+      vCloth=vec4(thread,1.);
+      if(thread.x>9.5) {
+        float drop=fract(clock*.67+sway.x+thread.y);
+        transformed.y-=6.*drop*drop;
+      }
       bankP=transformed;
     `);
-    s.fragmentShader='varying vec3 bankP;\n'+s.fragmentShader.replace('#include <color_fragment>', /* glsl */ `
-      #include <color_fragment>
-      float grain=fract(sin(dot(floor(bankP*690.),vec3(.293,23.28,73.15)))*913.2);
-      float wet=smoothstep(.1,.9,bankP.x)*(1.-smoothstep(-.055,.29+.029*sin(bankP.z*65.),bankP.y));
-      diffuseColor.rgb*=mix(vec3(.96),vec3(.31,.415,.49),wet)*(.925+.15*grain);
-    `);
+    // Use the same filament, skin and weave functions as the shared portraits.
+    s.fragmentShader=s.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 bankP;\n'+clothPars(true))
+      .replace('#include <color_fragment>', '#include <color_fragment>\n'+clothColor(true,10)+ /* glsl */ `
+        if(vCloth.x>9.5 && bankP.y<-.073) discard;
+        float wet=0.;
+        if(vCloth.x>1.5 && vCloth.x<3.5){
+          float wick=.09*clNoise(vRest*11.)+.021*clNoise(vRest*57.)+.036*sin(vRest.z*31.+vRest.x*19.);
+          wet=smoothstep(.1,.9,bankP.x)*(1.-smoothstep(.024+wick,.195+wick,bankP.y));
+          diffuseColor.rgb*=mix(vec3(1.),vec3(.27,.32,.34),wet);
+        }
+      `)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n'+clothNormal(true))
+      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n'+CLOTH_EDGE+ /* glsl */ `
+        reflectedLight.directDiffuse+=reflectedLight.directSpecular;
+        #if NUM_DIR_LIGHTS > 0
+        float sheen=vCloth.x>8.5?.09:(vCloth.x<.5?.032:.084*wet);
+        vec3 halfWay=normalize(directionalLights[0].direction+geometryViewDir);
+        reflectedLight.directDiffuse+=directionalLights[0].color*sheen*pow(max(dot(halfWay,normal),0.),46.);
+        #endif
+      `);
   };
 }
 
