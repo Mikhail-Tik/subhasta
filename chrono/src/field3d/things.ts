@@ -48,8 +48,13 @@ export const glassOf = (thing: Pick<FieldThing, 'shape'>): number | null => GLAS
 
 /** The things that are a plan of the field (F-38; the author's word of 24 Dec 2026: «взять карту… план будет экстраполировать на
  *  реальную землю»): spread out, their signs lie on the land itself. */
-export const MAP_SHAPES: ReadonlySet<string> = new Set(['field-map']);
+export const MAP_SHAPES: ReadonlySet<string> = new Set(['field-map', 'field-map-1812']);
 export const isMap = (thing: Pick<FieldThing, 'shape'>): boolean => MAP_SHAPES.has(thing.shape);
+/** What a plan lays on the land when it is spread: 'signs' — the lines, arrows and names of the troops at the field's hour (a
+ *  plan the package holds only as the land's key, F-38); 'survey' — the sheet's own drawing, as far as the package has it (the
+ *  French survey of 1812: its woods and the edge of what it covers, F-42). */
+export type MapLay = 'signs' | 'survey';
+export const MAP_LAYS: Readonly<Record<string, MapLay>> = { 'field-map': 'signs', 'field-map-1812': 'survey' };
 
 /** A mark the glass may be laid on: a battalion where it stands now, a work, a village — and how wide it is, metres. */
 export interface GlassMark { name: string; x: number; z: number; wide?: number }
@@ -280,6 +285,8 @@ export class FieldThings {
   /** the id of the thing in the hand ('' when none is up) */
   /** a plan of the field spread out (its action done) — in the hand or lying where it was laid; '' — none */
   get spread(): string { return this.list.find((p) => p.state === 1 && isMap(p.thing))?.thing.id ?? ''; }
+  /** the spread plan that lays this on the land; '' — none */
+  spreadOf(lay: MapLay): string { return this.list.find((p) => p.state === 1 && MAP_LAYS[p.thing.shape] === lay)?.thing.id ?? ''; }
   /** the glass raised to the eye: a thing one looks through, in the hand and put to its use; '' — none */
   get looking(): string {
     const id = this.holding, p = id ? this.byId(id) : undefined;

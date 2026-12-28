@@ -32,7 +32,11 @@
    - field-map: the plan of the battle folded in four, as a sheet is carried; (1) spread: the sheet of N. D. Neelov's «План
      Бородинскаго сраженія» (1839), 10,2 × 8,6 km of land in its frame, with the villages, the works, the Kolocha and the New
      Smolensk road where the cartridge's ground has them inside that frame (the plan's tie: ±68 m). The drawing is a scheme of
-     the sheet, not its facsimile: the scan is not in the build. */
+     the sheet, not its facsimile: the scan is not in the build.
+   - field-map-1812: the French survey of the field of 1812 (Pressat, Chevrier, Regnault) folded in four; (1) spread: the land it
+     surveyed, about 6,4 × 6,2 km as the package ties it, with its woods in green where the survey's own cells have them
+     (MAP_1812_WOODS: the share of wood in each of 22 × 20 parts of the sheet's box, from docs/img/relief/field/
+     borodino-plan1812.json `survey`). A scheme of what the package holds of the sheet — its woods — not its facsimile. */
 
 import * as THREE from 'three';
 import { Kit } from '../props';
@@ -81,7 +85,41 @@ const MAP_WORKS: [number, number][] = [[-0.116, 0.192], [0.036, 0.132], [0.029, 
 const MAP_ROAD: [number, number][] = [[-0.5, -0.02], [-0.2, -0.07], [-0.004, -0.099], [0.108, -0.139], [0.3, -0.19], [0.5, -0.22]];
 const MAP_RIVER: [number, number][] = [[-0.5, 0.2], [-0.3, 0.08], [-0.12, -0.03], [-0.004, -0.085], [0.12, -0.2], [0.28, -0.33], [0.42, -0.5]];
 
+/* the woods of the French sheet of 1812, north up: '#' — wood over half of the part, '+' — over a fifth */
+export const MAP_1812_WOODS: readonly string[] = [
+  '.............#++......', '....+#.......++#..###.', '++.+#++.......++.###..', '....##......+..#+##...', '....+.+...++...++++...',
+  '..+..+...+..+.....+...', '.#..+...#++......#+.+.', '.#.....#+.......+#....', '.+..++++....+...+.....', '..++++++......+.#.....',
+  '......+.........+.....', '.......+.+......#+....', '.......+...+.+...+#+##', '.....+.++.+#...+######', '.....++#####.+.#######',
+  '.....+################', '....##################', '...#####+...##########', '.######+....##########', '.+######+...++++++....',
+];
+const WOOD_INK = 0x3f6b3a, WOOD_INK_PALE = 0x86a47c;
+
 export const SHAPES_FIELD1812: Record<string, Shape> = {
+  'field-map-1812': (s) => {
+    const k = new Kit(), W = 0.54, D = 0.52;
+    if (!s) {
+      k.box(W / 2, 0.012, D / 2, PAPER, [0, 0.006, 0]);
+      k.box(W / 2 - 0.006, 0.0006, 0.002, PAPER_EDGE, [0, 0.0124, 0]).box(0.002, 0.0006, D / 2 - 0.006, PAPER_EDGE, [0, 0.0124, 0]);
+      /* a spot of the sheet's green on the packet tells it from the other map */
+      k.box(0.05, 0.0006, 0.03, WOOD_INK, [W / 4 - 0.05, 0.0124, D / 4 - 0.04]);
+      return k.done();
+    }
+    const top = 0.0034, inW = W - 0.06, inD = D - 0.06, cols = MAP_1812_WOODS[0]!.length, rows = MAP_1812_WOODS.length, cw = inW / cols, cd = inD / rows;
+    k.box(W, 0.003, D, PAPER, [0, 0.0015, 0]);
+    k.box(W - 0.03, 0.0005, 0.002, INK, [0, top, -D / 2 + 0.015]).box(W - 0.03, 0.0005, 0.002, INK, [0, top, D / 2 - 0.015]);
+    k.box(0.002, 0.0005, D - 0.03, INK, [-W / 2 + 0.015, top, 0]).box(0.002, 0.0005, D - 0.03, INK, [W / 2 - 0.015, top, 0]);
+    /* the woods: a run of like parts in a row is one stroke of the brush */
+    MAP_1812_WOODS.forEach((row, r) => {
+      for (let c = 0; c < cols;) {
+        const ch = row[c]!;
+        let e = c + 1;
+        while (e < cols && row[e] === ch) e++;
+        if (ch !== '.') k.box((e - c) * cw, 0.0005, cd * 0.92, ch === '#' ? WOOD_INK : WOOD_INK_PALE, [-inW / 2 + ((c + e) / 2) * cw, top, -inD / 2 + (r + 0.5) * cd]);
+        c = e;
+      }
+    });
+    return k.done();
+  },
   'field-map': (s) => {
     const k = new Kit();
     if (!s) {
@@ -283,7 +321,7 @@ export const SHAPES_FIELD1812: Record<string, Shape> = {
 };
 
 export const FEEL_FIELD1812: Record<string, Feel> = {
-  'field-map': 'paper',
+  'field-map': 'paper', 'field-map-1812': 'paper',
   'field-musket': 'wood', 'field-bayonet': 'metal', 'field-rifle': 'wood', 'field-tesak': 'metal', 'field-shot-12': 'metal', 'field-shot-6': 'metal',
   'field-canister': 'metal', 'field-pike': 'wood', 'field-pistol': 'wood', 'field-dragoon-musket': 'wood', 'field-sabre': 'metal', 'field-pouch': 'cloth', 'field-shot-4': 'metal', 'field-palash': 'metal',
 };

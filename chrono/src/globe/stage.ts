@@ -161,6 +161,10 @@ export class Stage {
     }
   }
 
+  /** The descent (ui/descent.ts): the people's marks first, no threads of synchrony drawn (a link is shown when asked for). */
+  descent = false;
+  /** The descent's country (ui/descent.ts): the ribbons that count men stand forward at a readable width. */
+  set minard(on: boolean) { this.ribbons.minard = on; this.hand.idle = 9; }
   get currentLevel(): Level { return this.level; }
   get following(): FollowTarget | null { return this.followed; }
   get battle(): TacticalBattle | null { return this.field?.battle ?? null; }
@@ -281,6 +285,8 @@ export class Stage {
 
   /* ───────── «Облёт»: the free camera ───────── */
   get freeFlight(): boolean { return this.free !== null; }
+  /** How high the free camera is now, km (null off free flight): the descent's cloud thins once the rise is high enough (A-37). */
+  get freeHeight(): number | null { return this.free ? this.free.now.distance : null; }
   /** The camera becomes the viewer's, from exactly where it is (the nudge of the hand and a glance included). */
   enterFree(): void {
     if (this.free || this.battle) return;
@@ -487,7 +493,7 @@ export class Stage {
     /* the threads light with the cold open's clock; a touch ends it, and what is left of them runs out in a second or two. They give
        way to a plan, to a lesson's five names and to the lines of «Связи» */
     if (this.opened < OPEN_ALL) { this.opened = this.intro.on ? this.intro.t : this.opened + Math.min(dt, 0.1) * 6; this.owed = true; }
-    this.threads.update(frame, this.width, this.height, onField || this.lesson || this.layers.some((l) => l.children.length > 0), this.opened < OPEN_ALL ? this.opened : Infinity);
+    this.threads.update(frame, this.width, this.height, onField || this.lesson || this.descent || this.layers.some((l) => l.children.length > 0), this.opened < OPEN_ALL ? this.opened : Infinity);
     this.renderer.render(this.scene, this.camera);
     this.field?.draw(this.camera, this.width, this.height, this.battleMinutes, this.fieldOpacity);
     /* the name of the scene's own place is the one in gold; if the scene's place has no label, the chapter's */
@@ -495,10 +501,13 @@ export class Stage {
     const place = named || (frame.key.chapter.places?.find((p) => p.emphasis)?.id ?? '');
     const all: Box[] = onField ? [{ x: 0, y: 0, w: this.width, h: this.height }] : keep;
     /* in free flight the places with something to see are marked; no name is set under a mark */
-    const spots = this.spots.update(this.camera, this.width, this.height, !!this.free && !onField, keep);
+    /* A-37: in the descent the people come first — the sovereigns' medallions take their room before the marks of places */
+    /* …and no gold name of the film's scene takes the room of the people (titles 0: the film's own captions are off in the descent) */
+    const first = this.descent ? this.figures.update({ ...frame, titles: 0 }, this.camera, this.width, this.height, pose.distance, keep, onField, Infinity) : null;
+    const spots = this.spots.update(this.camera, this.width, this.height, !!this.free && !onField, first ? keep.concat(first) : keep);
     /* the lesson keeps five names at most: no pins, the two commanders-in-chief, the scene's place and the great towns */
-    const flags = this.pins.update(this.camera, this.width, this.height, onField || this.lesson ? 0 : frame.titles, keep.concat(spots));
-    const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, keep.concat(flags, spots), onField, this.lesson ? 2 : Infinity);
+    const flags = this.pins.update(this.camera, this.width, this.height, onField || this.lesson ? 0 : frame.titles, keep.concat(spots, first ?? []));
+    const marks = first ?? this.figures.update(frame, this.camera, this.width, this.height, pose.distance, keep.concat(flags, spots), onField, this.lesson ? 2 : Infinity);
     const far = this.threads.label(this.camera, this.width, this.height, keep.concat(flags, marks, spots));
     this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks, spots, far), this.lesson ? Math.max(1, 5 - marks.length) : Infinity);
     this.frameInfo.calls = this.renderer.info.render.calls;
