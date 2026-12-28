@@ -293,3 +293,8 @@
 .cg-g-thing-more{margin:0 0 .7rem;border-top:1px solid var(--hair);padding-top:.5rem}
 .cg-g-thing-more summary{cursor:pointer;font:500 max(.72rem,11px)/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,236,225,.7)}
 .cg-g-thing-more p{margin:.5rem 0 0;font:400 max(.84rem,13px)/1.5 var(--sans);color:rgba(242,236,225,.82)}
+
+/* F-44, in the ranks: a private has no menu, no list and no flags over the divisions. The page's strips and the names over the field step
+   aside (the words said at his elbow stay) and come back while the pointer is at the picture's edge. Nothing is removed. */
+.cg-ranks :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-sheet,.cg-chip,.cg-switch,.eu-bar,.cg-fb,.cg-g-verse,.cg-g-caption,.cg-g-credit),.cg-ranks .cg-g-marks>:not(.cg-g-said){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
+.cg-ranks.cg-ranks-edge :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-sheet,.cg-chip,.cg-switch,.eu-bar,.cg-fb){opacity:1!important;pointer-events:auto!important;transition:opacity .25s}

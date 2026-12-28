@@ -50,7 +50,7 @@ import { Rain } from './rain';
 import { Smoke, type Emission } from './smoke';
 import { FRIENDS_LINE, FRIENDS_NEAR, HIT_BASIS, hitLine, meets, menNear, type Met, outcomeOf, Stains, whereFallen } from './hit';
 import { laidGeometry, PlanLaid } from './planlaid';
-import { firearmOf, flight, GUN_BASIS, GUN_PROVENANCE, lineMeets, MISFIRE_LINE, reachLine, shotLine, stepDone, stepNow, STEPS_BASIS, stray, strayed } from './musket';
+import { firearmOf, flight, GUN_BASIS, GUN_PROVENANCE, lineMeets, MISFIRE_LINE, reachLine, shotLine, stepDone, stepNow, STEPS_BASIS, stray, strayed, FIREARMS } from './musket';
 import { Fire } from './fire';
 import { Blaze } from './blaze';
 import { NearTrees } from './neartrees';
@@ -68,6 +68,11 @@ import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
 import { batteryFloorMaterial, batteryStrips } from './battery-floor';
 import { Vignettes } from './vignettes';
+import { COMPANIES, type Place, placeIn, postPlace } from './ranks';
+import type { Self } from './self';
+import type { HandsData } from './shared/hands';
+/** F-44: the eye of a man who stands in the ranks, m over the ground */
+const RANKS_EYE = 1.64, RANKS_NEAR = 0.12;
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
 import { FieldThings, glassLine, glassOf, isMap, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
@@ -1038,7 +1043,7 @@ export class FieldView {
     this.tactics?.dispose(); this.planLaid?.dispose(); this.planLaid = null;
     if (this.stains) { this.scene.remove(this.stains.mesh); this.stains.dispose(); this.stains = null; }
     if (this.surveyLaid) { this.scene.remove(this.surveyLaid.mesh); this.surveyLaid.dispose(); this.surveyLaid = null; }
-    this.o.host.classList.remove('cg-clean');
+    this.o.host.classList.remove('cg-clean'); this.leaveRanks();
     this.gate.dispose();
     this.o.renderer.info.autoReset = true;
     this.narrator?.dispose();
@@ -1109,9 +1114,12 @@ export class FieldView {
     this.steer(dt);
     const above = this.camera.position.y - g.heightAt(this.camera.position.x, this.camera.position.z);
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
+    /* F-44: in the ranks men stand at the elbow, and his own hands are under his chin */
+    if (this.ranks?.there) this.camera.near = RANKS_NEAR;
     this.camera.updateProjectionMatrix();
     if (this.things) this.thingsFrame(dt);
     this.told += dt * Math.min(1, this.rate);
+    this.keepRanks();
     if (this.vignettes) { this.vignettes.update(this.told, this.sec / 60, this.camera.position); (this.crowd?.uniforms.uAway?.value as THREE.Vector3 | undefined)?.copy(this.vignettes.room); }
     (crowd.uniforms.uEye!.value as THREE.Vector3).copy(this.camera.position);
     (crowd.uniforms.uView!.value as THREE.Vector4).x = h / (2 * Math.tan((this.camera.fov * D2R) / 2));
@@ -2732,24 +2740,83 @@ export class FieldView {
     this.drawThing();
   }
   private lowerGun(): void { if (this.gun) this.things?.level(this.gun, false); }
-  /** F-44, the first picture of a private's day (on its branch, for the author's eye): the viewer takes the place of a man of the
-   *  front rank of a battalion — a third of the way along it, at a man's height, his comrades shoulder to shoulder on either hand —
-   *  and looks along the front, `turn` degrees to the right of the way the battalion faces. False when the unit has no men on
-   *  foot on the ground at this hour. */
-  standInRanks(unitId: string, turn = 0): boolean {
-    const g = this.ground, army = this.army, crowd = this.crowd;
-    const part = army?.units.find((a) => a.u.id === unitId)?.parts.find((p) => p.kind === 'foot');
-    if (!g || !army || !crowd || !part) return false;
-    const pose = crowd.pose(part.row);
-    if (!pose || !(pose.alive > 0)) return false;
-    const rx = Math.cos(pose.yaw), rz = Math.sin(pose.yaw);
-    const front = menNear(army, crowd, (x, z) => g.heightAt(x, z), pose, part.front + 60).filter((m) => m.row === part.row && m.rank === 0)
-      .sort((a, b) => (a.x - b.x) * rx + (a.z - b.z) * rz);
-    const m = front[Math.floor(front.length / 3)];
-    if (!m) return false;
-    this.lookFrom(m.x, m.z, ((m.yaw * 180) / Math.PI + turn + 360) % 360, -1, 1.62, 55);
+  /* ───── F-44, a private's day (on its branch, for the author's eye; field3d/ranks.ts) ───── */
+  private ranks: { place: Place; row: number; x: number; z: number; form: string; from: number; to: number; there: boolean } | null = null;
+  private readonly ranksEdge = (e: PointerEvent): void => {
+    const r = this.o.host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    document.documentElement.classList.toggle('cg-ranks-edge', y < 104 || y > r.height - 124 || x < 72 || x > r.width - 24);
+  };
+  /** The viewer takes a man's place in the ranks of a battalion on foot: a man of its second rank, a third of the way along the front, at a
+   *  man's height — backs before him, a comrade at either elbow — and looks `turn` degrees to the right of the way the battalion faces.
+   *  `unit`: the unit's id or a part's (`unit:n`); without it, the nearest battalion that stands waiting. The men about him are people
+   *  (ranks.ts), the page's strips and the names over the field step aside until the pointer goes to the picture's edge. He stays until he
+   *  walks off, flies up, or the battalion itself moves. False when there is no such battalion on the ground at this hour. */
+  standInRanks(unit?: string, turn = 0): boolean {
+    const g = this.ground, army = this.army, crowd = this.crowd, eye = this.camera.position, of = COMPANIES[this.o.battle.id];
+    if (!g || !army || !crowd || !of || !this.vignettes) return false;
+    const all = army.units.flatMap((a) => a.parts.filter((p) => p.kind === 'foot').map((p) => ({ a, p, pose: crowd.pose(p.row) })))
+      .filter((q) => q.pose && q.pose.alive > 0 && (!unit || q.a.u.id === unit || q.p.spec.id === unit));
+    const waits = (q: (typeof all)[number]): number => (q.pose.gait === 'order' ? 0 : 1);
+    all.sort((a, b) => waits(a) - waits(b) || Math.hypot(a.pose.x - eye.x, a.pose.z - eye.z) - Math.hypot(b.pose.x - eye.x, b.pose.z - eye.z));
+    const q = all[0];
+    if (!q) return false;
+    const men = menNear(army, crowd, (x, z) => g.heightAt(x, z), q.pose, q.p.front + 60).filter((m) => m.row === q.p.row), place = placeIn(men, q.p.row);
+    if (!place) return false;
+    this.enterRanks(place, { row: q.p.row, x: q.pose.x, z: q.pose.z, form: q.pose.form, from: 0, to: 24 * 60 }, { unit: q.a.u.id, files: q.p.spec.files ?? 0, ranks: q.p.spec.ranks ?? 0 }, turn);
     return true;
   }
+  /** The same at a post of the battle's data (ranks.ts `Post`): a company that stands in ranks where the army's record has no battalion — the
+   *  one named, or the nearest that stands there at this minute. Resolves false when there is none. */
+  async standAtPost(id?: string, turn = 0): Promise<boolean> {
+    const g = this.ground, of = COMPANIES[this.o.battle.id];
+    if (!g || !of || !this.vignettes) return false;
+    const m = await of(), minute = this.sec / 60, eye = this.camera.position;
+    const posts = m.POSTS.filter((p) => (id ? p.id === id : minute >= p.from && minute < p.to)).map((post) => { const o = g.toLocal(post.at.lat, post.at.lng); return { post, p: { x: o.x + post.east, z: o.z + post.south } }; })
+      .sort((a, b) => Math.hypot(a.p.x - eye.x, a.p.z - eye.z) - Math.hypot(b.p.x - eye.x, b.p.z - eye.z));
+    const q = posts[0];
+    if (!q || this.dead) return false;
+    this.enterRanks(postPlace(q.post, q.p), { row: -1, x: 0, z: 0, form: '', from: q.post.from, to: q.post.to }, { unit: q.post.unit, files: q.post.files, ranks: q.post.ranks }, turn);
+    return true;
+  }
+  private enterRanks(place: Place, keep: { row: number; x: number; z: number; form: string; from: number; to: number }, o: { unit: string; files: number; ranks: number }, turn: number): void {
+    this.leaveRanks();
+    this.ranks = { place, ...keep, there: false };
+    void COMPANIES[this.o.battle.id]!().then(async (m) => {
+      if (this.ranks?.place !== place) return;
+      const c = m.company(place, o);
+      this.vignettes?.put({ v: c.v, books: c.books, p: { x: place.me.x, z: place.me.z }, room: place.room });
+      /* his own hands and musket: read when he first stands in the ranks */
+      const [hands, { Self }, { SHAPES }, { ON_FIELD }] = await Promise.all([import('./shared/hands.generated.json'), import('./self'), import('./room/props'), import('./vignettes')]);
+      const piece = FIREARMS[c.own.piece], shape = SHAPES[c.own.piece];
+      if (this.ranks?.place !== place || this.dead || !piece || !shape || !this.light) return;
+      this.self?.dispose();
+      this.self = new Self({ hands: hands.default as unknown as HandsData, light: { uniforms: this.light, ...ON_FIELD }, musket: shape(1), piece, cloth: c.own.cloth, cuff: c.own.cuff, eye: RANKS_EYE });
+      this.self.group.visible = false; this.scene.add(this.self.group);
+    });
+    document.documentElement.classList.add('cg-ranks');
+    this.o.host.addEventListener('pointermove', this.ranksEdge);
+    this.lookFrom(place.me.x, place.me.z, (place.bearing + turn + 360) % 360, -2, RANKS_EYE, 62);
+  }
+  /** Out of the ranks: the men about the place go back to being the army's own, the page's strips come back. */
+  leaveRanks(): void {
+    if (!this.ranks) return;
+    this.ranks = null; this.vignettes?.put(null);
+    this.self?.dispose(); this.self = null;
+    document.documentElement.classList.remove('cg-ranks', 'cg-ranks-edge');
+    this.o.host.removeEventListener('pointermove', this.ranksEdge);
+  }
+  get inRanks(): boolean { return !!this.ranks; }
+  /* each frame: he is in the ranks while he stands in his place and the battalion stands in its own (a post: while its hour lasts) */
+  private keepRanks(): void {
+    const r = this.ranks;
+    if (!r) return;
+    const pose = r.row < 0 ? null : this.crowd?.pose(r.row), c = this.camera.position, far = Math.hypot(c.x - r.place.me.x, c.z - r.place.me.z), minute = this.sec / 60;
+    if (far < 0.5 && this.rig.mode === 'walk') r.there = true;
+    const gone = r.row < 0 ? minute < r.from || minute >= r.to : !pose || !(pose.alive > 0) || pose.form !== r.form || Math.hypot(pose.x - r.x, pose.z - r.z) > 0.3;
+    if (gone || this.rig.mode !== 'walk' || (r.there && far > 0.9)) { this.leaveRanks(); return; }
+    if (this.self) { this.self.group.visible = r.there; if (r.there) this.self.update(c, r.place.bearing, this.ground!.heightAt(c.x, c.z), this.told); }
+  }
+  private self: Self | null = null;
   /** The clock was moved (F-40): the viewer's hits are undone — the men he brought down stand in their ranks again, the falls
    *  his shots brought forward come at their own seconds — and the day runs as its records have it. */
   private undoShots(): void {

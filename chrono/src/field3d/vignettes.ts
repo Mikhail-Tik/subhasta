@@ -57,6 +57,9 @@ const MAIN = /* glsl */ `
   if (uShadeOn > .5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((w.xz - uHRect.xy) / uHRect.zw + .5) / s).r; }
   gl_FragColor = vec4(inAir(matt(base * 1.08, n, w, lit), w, far), 1.);`;
 
+/** F-44: the ground's light as the people of the 1:1 scenes take it — for whatever else stands among them (the viewer's own hands, field3d/self.ts) */
+export const ON_FIELD = { pars: PARS, main: MAIN } as const;
+
 /** the paint of a Russian field gun of 1805: a green carriage bound with black iron, a barrel of gun metal */
 const PAINT: Partial<Record<number, number>> = { [P.wood]: 0x3b4a33, [P.steel]: 0x222327, [P.metal]: 0x9c7a3c, [P.boots]: 0x141312 }, IRON = 4, WOOD = 3;
 /** worn paint in the ground's light: rubbed bright on the edges of planks, dusted from below by the ploughland, dull where it is iron. `aKind` 4: metal;
@@ -170,10 +173,28 @@ export class Vignettes {
   constructor(private readonly o: VignettesOptions) { this.group.name = 'Люди рядом'; }
   static has(battle: string): boolean { return battle in PLACES; }
 
+  /* F-44: people who are not of the data's list — those of the ranks round a viewer who has taken a man's place in them (field3d/ranks.ts) */
+  private own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[] } | null = null;
+  /** F-44: set a handful of people about a point given in the ground's own metres: there while they are kept, whatever the hour. `room`: the spot the
+   *  ranks leave for them (they stand in the very places of the men it takes away). Null puts them away. One such set at a time. */
+  put(own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[] } | null): void {
+    if (this.own && this.own.v.id !== own?.v.id) { const s = this.stands.get(this.own.v.id); if (s) { this.group.remove(s.mesh); s.dispose(); this.stands.delete(this.own.v.id); } this.building.delete(this.own.v.id); }
+    this.own = own;
+  }
+  /** F-44: the set that was put is built and stands */
+  get ownReady(): boolean { return !!this.own && this.stands.has(this.own.v.id); }
+
   /** `t`: the seconds their doings go by; `minute`: the hour of the battle. */
   update(t: number, minute: number, eye: THREE.Vector3): void {
-    if (!this.asked) { this.asked = true; void PLACES[this.o.battle]?.().then((m) => { if (!this.dead) { this.list = m.VIGNETTES; this.books = new Map(m.SOURCES.map((s) => [s.id, s])); } }); }
+    if (!this.asked) { this.asked = true; void PLACES[this.o.battle]?.().then((m) => { if (!this.dead) { this.list = m.VIGNETTES; for (const s of m.SOURCES) this.books.set(s.id, s); } }); }
     this.room.z = 0; let nearest = SEEN;
+    if (this.own) {
+      const { v, p, room, books } = this.own, s = this.stands.get(v.id);
+      for (const b of books) this.books.set(b.id, b);
+      if (!s) void this.build(v, p); else { s.mesh.visible = true; s.update(t); }
+      /* their spot is kept free before they are built, so that no man of the ranks is seen fading at the viewer's elbow */
+      this.room.set(room.x, room.z, room.r); nearest = -1;
+    }
     for (const v of this.list ?? []) {
       const p = this.o.toLocal(v.at.lat, v.at.lng), far = Math.hypot(p.x - eye.x, p.z - eye.z, Math.max(0, eye.y - this.o.heightAt(p.x, p.z) - 40)), here = minute >= v.from && minute < v.to;
       const s = this.stands.get(v.id);
@@ -261,6 +282,8 @@ export class Vignettes {
     try { await Promise.race([this.o.warm(built.mesh), new Promise((r) => setTimeout(r, 5000))]); } catch { /* made at the first frame instead */ }
     if (this.dead) { built.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); return; }
     built.mesh.visible = false; this.group.add(built.mesh);
+    /* (F-44: a set that was put away while it was being made is not kept) */
+    if (this.own?.v !== v && !this.list?.includes(v)) { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); return; }
     this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, update: (t) => { built.update(t, people[0]!.space, none); people.forEach((f, k) => { const q = placeAt(f, t); under.put(k, q.x, q.z, f.pose === 'sit' ? 0.66 : 0.5, f.pose === 'sit' ? 0.66 : 0.5); }); under.done(); carry(t); }, dispose: () => { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); },
       now: (t) => people.flatMap((f) => { const b = f.part ? beatAt(f, t) : null, d = b && b.since > 0.4 && b.left > 0.4 ? f.does![b.does] : undefined, q = placeAt(f, t); return d ? [{ f, d, x: p.x + q.x, z: p.z + q.z }] : []; }) });
   }
