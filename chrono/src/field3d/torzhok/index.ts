@@ -142,7 +142,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     get exposure(){return trip ? .908+.122*ease(3,12,trip.time)+.09*ease(48,54,trip.time) : after ? 1.03 : 1.2;},
     frame(camera: T.PerspectiveCamera, now:number) {
       if(trip&&town&&gate&&meet&&move){
-        const {t,clock,third,pat}=trip.tick(now);
+        const {t,clock,third,pat,focus,voice}=trip.tick(now);
         air.time.value=clock;
         const visitor=sight(t);
         eye.set(visitor.cx,visitor.cy,visitor.cz);
@@ -153,8 +153,8 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
           if(lead&&workers)lead(clock,bit=>workers(t,clock,eye,bit));
         }
         gate(t);
-        meet(t,clock,eye);
-        faces?.(clock,live?.canvas.dataset.speaker??'');
+        meet(t,clock,eye,trip.speaking,focus);
+        faces?.(clock,voice);
         move(t,clock,pat,camera,third);
         if(mist) {
           mist.position.set(0,1.44,-1.376).applyMatrix4(horse.mesh.material.uniforms.neck.value).applyMatrix4(horse.mesh.matrixWorld);

@@ -5,7 +5,9 @@ import { duration, ease, sight, stop } from './route';
 export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const host=canvas.parentElement!, params=new URLSearchParams(location.search);
   const taking=params.get('take')==='1';
+  const dialogue=!taking||params.get('dialogue')==='1';
   const track=taking?null:sound(signal);
+  let release=()=>{}, speaker='', reading=false, focus=0, paper=0, voiceUntil=0;
   let select:(e:PointerEvent)=>boolean=()=>false;
   const hint=document.createElement('button');
   hint.textContent='Ехать / ждать — пробел  ·  Оглядеться — мышь  ·  Вид — V  ·  Погладить коня — E';
@@ -14,12 +16,21 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const style=document.createElement('style');
   // The regular room toolbar and item markers remain available in F-45.
   style.textContent='.rm-host[data-road] .rm{z-index:102!important;pointer-events:none}.rm-host[data-road] .rm>:not(.rm-talk,.rm-desk,.rm-sheet){visibility:hidden!important}.rm-host[data-road] .rm :is(.rm-talk,.rm-desk,.rm-sheet){pointer-events:auto}';
+  style.textContent+=`
+    .rm-host[data-road] .rm-talk-foot{flex-wrap:wrap;gap:6px 14px;white-space:normal;color:#ffdc9e}
+    .rm-host[data-road] .rm-talk{width:min(28rem,36vw)}
+    .rm-host[data-road] .rm-talk-says{line-height:1.4}
+    .rm-host[data-road] .rm-talk::before{background:radial-gradient(ellipse,#100d0aed 16%,#100d0ac7 48%,transparent 73%);inset:-24% -13%;backdrop-filter:none;-webkit-backdrop-filter:none;mask-image:none;border-radius:22%}
+    @media(max-width:820px),(max-height:480px){
+      .rm-host[data-road] .rm-talk{width:94%;left:3%!important;top:auto!important;bottom:3%;translate:none;max-height:48%;overflow:auto;background:#160f0bd9;padding:12px;box-sizing:border-box}
+      .rm-host[data-road] .rm-talk::before{display:none}
+    }`;
   host.dataset.road='';
   host.append(style);
   const life={signal};
   let running=false, started=false, played=0, clock=0, previous=-1, stroking=-1, autoStop=true;
   let back:boolean|undefined, returning=false, shift=0, az=0, el=0, dragging=false, x=0, y=0, delta=0;
-  let page=0;
+  let page=0, handover=0;
   const begin=()=>{
     if(played>=duration)return;
     hint.hidden=true;
@@ -37,7 +48,9 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   hint.addEventListener('click',begin,life);
   function key(e:KeyboardEvent){
     if(e.target instanceof HTMLElement && e.target.closest('button,input,textarea,[contenteditable]'))return;
-    if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||host.querySelector('.rm-talk:not([hidden]),.rm-desk:not([hidden])'))return;
+    if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||reading||host.querySelector('.rm-sheet:not([hidden])'))return;
+    if(speaker&&e.code==='Space'&&played<duration)release();
+    if(speaker&&e.code!=='KeyE'&&e.code!=='KeyV')return;
     if(!['Space','KeyV','KeyE','KeyR','ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.code))return;
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -72,22 +85,48 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   signal.addEventListener('abort',()=>{hint.remove();style.remove();delete host.dataset.road;},{once:true});
   return {
     key,
-    select(action:typeof select){select=action;},
+    select(action:typeof select,leave:()=>void){select=action;release=leave;},
+    get greet(){
+      if(!dialogue||speaker||reading||running)return '';
+      return played===stop?'torzhok-driver':played===duration?'torzhok-master':'';
+    },
+    get speaking(){return speaker;},
+    address(id:string,words=0,desk=false){
+      speaker=id;
+      reading=desk;
+      voiceUntil=clock+Math.min(7,words*.069);
+      if(id){
+        running=false;
+        dragging=false;
+      }
+    },
+    depart(){
+      if(!taking&&!running&&played===stop)begin();
+    },
     get time(){return played;},
     get dragged(){return delta>6;},
     tick(now:number){
+      const lastClock=clock;
       const elapsed=previous<0?0:Math.min(1.5,Math.max(0,now-previous)/1000);
       previous=now;
       clock+=elapsed;
       if(taking){
         const at=Number(canvas.dataset.seek??params.get('at')??0);
-        played=clock=T.MathUtils.clamp(at,0,duration);
-        stroking=30.94;
+        played=T.MathUtils.clamp(at,0,duration);
+        clock=Number(canvas.dataset.clock??played);
+        stroking=Number(canvas.dataset.pat??30.94);
       }else if(running){
         played=Math.min(duration,played+elapsed);
         if(autoStop&&played>=stop){autoStop=false;running=false;played=stop;}
         if(played===duration)running=false;
         if(!dragging){az*=Math.exp(-2.1*elapsed);el*=Math.exp(-2.1*elapsed);}
+      }
+      const dt=taking?Math.min(.1,Math.max(0,clock-lastClock)):elapsed;
+      focus=mixView(focus,Number(!!speaker),dt);
+      paper=mixView(paper,Number(reading),dt);
+      if(speaker||reading) {
+        az*=Math.exp(-3*dt);
+        el*=Math.exp(-3*dt);
       }
       track?.update(played,running);
       const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
@@ -98,14 +137,34 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         if(Math.abs(shift-over)+Math.abs(az)+Math.abs(el)<.001)returning=false;
       }
       shift=back===undefined&&!returning ? over : mixView(shift,back===undefined?over:Number(back),elapsed);
-      const third=shift*(1-ease(45,48,played));
+      // Arrive at the driver's eye *before* the first words appear, then
+      // hold the frame for as long as the rider considers an answer.
+      handover=ease(28.99,31,played)*(1-ease(31.54,34.72,played));
+      const third=shift*(1-ease(45,48,played))*(1-(back===undefined?handover:0));
       canvas.dataset.time=played.toFixed(4);
       canvas.dataset.paused=String(!running);
-      return {t:played,clock,third,pat};
+      return {t:played,clock,third,pat,focus,voice:clock<voiceUntil?speaker:''};
     },
     aim(camera:T.PerspectiveCamera) {
       camera.rotation.y+=az;
       camera.rotation.x=T.MathUtils.clamp(camera.rotation.x+el,-1.39,1.39);
+      if(handover>0&&back===undefined) {
+        camera.fov-=18*handover;
+        const angle=Math.atan2(camera.position.x+3.63,camera.position.z-.49);
+        const w=Math.min(1,handover*3);
+        camera.rotation.y+=(angle-.22-(camera.rotation.y-az))*w;
+        camera.updateProjectionMatrix();
+      }
+      if(played===duration&&focus+paper>.0001) {
+        // The listener leans over the ledger. Leave the keeper's face clear
+        // on the left and make room for his words in the shadows by the stove.
+        camera.rotation.y-=.134*focus+.11*paper;
+        camera.rotation.x+=.015*focus-.52*paper;
+        camera.position.x-=.19*focus+.39*paper;
+        camera.position.y+=.31*paper;
+        camera.fov+=-6*focus+9*paper;
+        camera.updateProjectionMatrix();
+      }
       const shot=taking?canvas.dataset.shot:'';
       if(shot==='master'||shot==='driver'){
         const keeper=shot==='master', a=keeper?-.455:.554;

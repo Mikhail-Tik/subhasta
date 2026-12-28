@@ -50,8 +50,8 @@ export function meeting(c:Cast) {
   const lead=new T.Vector3(), loose=flap(c.master);
   const jacket=c.master.hem, skirt=jacket.geometry.attributes.position;
   const standing=skirt.array.slice();
-  let lastSeat=0;
-  function animate(actor:Actor, keeper:boolean, t:number, clock:number, eye:T.Vector3) {
+  let lastSeat=0, driver=0, master=0;
+  function animate(actor:Actor, keeper:boolean, t:number, clock:number, eye:T.Vector3, listening:number) {
     const {body:r,at,rest}=actor, man=r.man;
     const coat=ease(16.1,19.51,t);
     const salute=ease(19.26,21.97,t)*(1-ease(22.05,24.06,t));
@@ -89,13 +89,16 @@ export function meeting(c:Cast) {
       man.position.set(x,.023+run*.039*(1-Math.cos(phase*2))-crouch,z);
       man.rotation.y=track(t,[[15,2.88],[17,.6],[22,actor.yaw],[25.3,.58],[34,.58],[36,-1.15],[39,-1.57],[42,-.71],[49,-.29]]);
     }
+    const yaw=Math.atan2(eye.x-man.position.x,eye.z-man.position.z)-man.rotation.y;
+    const turn=clamp(Math.atan2(Math.sin(yaw),Math.cos(yaw)),-1.37,1.37)*listening;
+    man.rotation.y+=turn*.52;
     const lean=(keeper?.092:.157)+run*(keeper?.031:.156)+.015*breath+crouch*1.31+.147*sit;
     r.turn('spine',lean*.6,sw*.112,.024*breath);
-    r.turn('chest',lean*.4,sw*.118,.014*breath);
+    r.turn('chest',lean*.4-.045*listening,sw*.118+.12*turn,.014*breath);
     stride(r,phase,run,sit);
     if(crouch){ for(const key of ['L','R']){r.turn('thigh'+key,-.1-crouch*2.6);r.turn('shin'+key,.17+crouch*4.8);}}
     const busy=keeper ? ease(37.3,40,t)*(1-ease(53.42,56,t)) : 1-ease(13.8,15.9,t)+ease(35,38,t)*.86;
-    follow(r,eye,lean,busy,clock,keeper?1.705:1.62);
+    follow(r,eye,lean+.036*sit-.034*listening,busy*(1-listening),clock,keeper?1.705:1.62);
     if(keeper){
       const on=1-coat;
       const beckon=.6*(ease(33.5,34.6,t)-ease(36.3,37.66,t));
@@ -136,8 +139,12 @@ export function meeting(c:Cast) {
     for(const [i,side] of ['L','R'].entries())
       r.bones['foot'+side].getWorldPosition(c.feet[i+(keeper?2:0)]);
   }
-  return (t:number, clock:number, eye:T.Vector3)=>{
-    animate(c.master,true,t,clock,eye);
-    animate(c.driver,false,t,clock,eye);
+  return (t:number, clock:number, eye:T.Vector3, who:string, focus:number)=>{
+    if(who||focus<.001){
+      driver=Number(who==='torzhok-driver');
+      master=Number(who==='torzhok-master');
+    }
+    animate(c.master,true,t,clock,eye,master*focus);
+    animate(c.driver,false,t,clock,eye,driver*focus);
   };
 }

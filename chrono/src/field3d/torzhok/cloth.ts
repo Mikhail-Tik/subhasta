@@ -141,7 +141,7 @@ export function croup(mount:T.Object3D) {
 }
 
 // Keep G-1's gusset, porous leather and finger solve on both sides of the gate.
-export function gloves(officer:T.Group){
+export function gloves(officer:T.Object3D){
   const hands=officer.getObjectByName('Hands') as T.SkinnedMesh<T.BufferGeometry,T.MeshStandardMaterial>;
   const mat=hands.material, compile=mat.onBeforeCompile;
   mat.customProgramCacheKey=()=>'torzhok-gloves';

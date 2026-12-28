@@ -582,9 +582,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const talkView = (): void => {
     mute.clear();
     const who = talkWith, a = who ? asking(data.id, who.id, () => talkView()) : null;
-    if (!who || !a) { talkWith = null; ui.talk(null); heed?.address(null); dirty = true; return; }
+    const road=arrivalShot?.trip;
+    if (!who || !a) { road?.address(''); talkWith = null; ui.talk(null); heed?.address(null); dirty = true; return; }
     heed?.address(who.id);
-    ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => openDesk(who) });
+    road?.address(who.id,a.reply.length+(a.question?.line.length??0));
+    ui.talk(road?{...a,who:a.who+' · реконструкция'}:a, { source: () => showCard(who, true), close: () => {endTalk();road?.depart();}, report: () => openDesk(who) });
     dirty = true;
   };
   const endTalk = (): void => { if (talkWith) { left.add(talkWith.id); talkWith = null; talkView(); } };
@@ -594,6 +596,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const deskPoint = new THREE.Vector3(), deskStand = new THREE.Vector3();
   const deskView = (): void => {
     const who = deskWith, rep = who ? asking(data.id, who.id, () => deskView())?.report ?? null : null;
+    arrivalShot?.trip?.address('',0,!!rep);
     if (!who || !rep) { deskWith = null; ui.desk(null); heed?.address(null); dirty = true; return; }
     heed?.address(who.id);
     ui.desk(rep, { source: () => showCard(who, true), close: () => closeDesk() });
@@ -868,7 +871,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
           for(const who of data.people??[]){
             if(!shot.locate(who.id,headAt))continue;
             const distance=headAt.distanceTo(camera.position);
-            if(distance>8.5)continue;
+            if(distance>4.8||who.id==='torzhok-master'&&shot.trip.time<58)continue;
             headAt.project(camera);
             const scale=rect.height/(distance*2*Math.tan(camera.fov*Math.PI/360));
             if(headAt.z<1&&Math.abs((headAt.x*.5+.5)*rect.width-x)<.34*scale&&
@@ -881,7 +884,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
             if(id){take(id);return true;}
           }
           return false;
-        });
+        },()=>{endTalk();ui.hideFigure();});
         if(people)people.mesh.visible=false;
         // D-71. Keep moonlight in the light list when the yard disappears
         // beyond the threshold. A different count relinks every shader.
@@ -961,9 +964,17 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       if(state.space!==space){
         state={...state,space};ui.show(state,holding,inHand);
       }
+      const greet=trip.greet;
+      if(greet&&!talkWith&&!deskWith&&!holding&&!ui.open&&!left.has(greet)){
+        const who=data.people?.find(person=>person.id===greet);
+        if(who&&arrivalShot?.locate(greet,headAt))showWho(who);
+      }
       if(talkWith&&arrivalShot?.locate(talkWith.id,headAt)){
         headAt.project(camera);
-        ui.talkAt((headAt.x*.5+.5)*host.clientWidth,(.5-headAt.y*.5)*host.clientHeight,headAt.z<1);
+        const x=(headAt.x*.5+.5)*host.clientWidth,w=host.clientWidth;
+        const offset=Math.max(0,.086*w-54);
+        const edge=x<w*.56?Math.min(w*.552,x+offset):Math.max(w*.57,x-offset);
+        ui.talkAt(edge,(.5-headAt.y*.5)*host.clientHeight,headAt.z<1);
       }
       if(deskWith){
         headAt.copy(deskPoint).project(camera);
