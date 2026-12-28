@@ -1,0 +1,200 @@
+{
+  "build": "c7f6b15e",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "quality": "high",
+  "command": "node tools/kyiv-988.mjs --journey",
+  "sampled": [
+    {
+      "shot": "start",
+      "mode": "walk",
+      "view": "eyes",
+      "triangles": 2050264,
+      "calls": 109
+    },
+    {
+      "shot": "descent",
+      "mode": "walk",
+      "view": "back",
+      "triangles": 2056908,
+      "calls": 117
+    },
+    {
+      "shot": null,
+      "mode": "meet",
+      "view": "eyes",
+      "triangles": 2050388,
+      "calls": 110
+    },
+    {
+      "shot": "elder",
+      "mode": "talk",
+      "view": "eyes",
+      "triangles": 1959484,
+      "calls": 74
+    },
+    {
+      "shot": "perun",
+      "mode": "hand",
+      "view": "eyes",
+      "triangles": 1944508,
+      "calls": 69
+    },
+    {
+      "shot": null,
+      "mode": "meet",
+      "view": "eyes",
+      "triangles": 1564163,
+      "calls": 62
+    },
+    {
+      "shot": "guard",
+      "mode": "talk",
+      "view": "eyes",
+      "triangles": 1160839,
+      "calls": 35
+    },
+    {
+      "shot": "birches",
+      "mode": "walk",
+      "view": "eyes",
+      "triangles": 1540381,
+      "calls": 60
+    },
+    {
+      "shot": null,
+      "mode": "meet",
+      "view": "eyes",
+      "triangles": 1559281,
+      "calls": 60
+    },
+    {
+      "shot": "potter",
+      "mode": "talk",
+      "view": "eyes",
+      "triangles": 1551577,
+      "calls": 57
+    },
+    {
+      "shot": "find",
+      "mode": "hand",
+      "view": "eyes",
+      "triangles": 1560605,
+      "calls": 64
+    },
+    {
+      "shot": null,
+      "mode": "meet",
+      "view": "eyes",
+      "triangles": 2825378,
+      "calls": 89
+    },
+    {
+      "shot": "woman",
+      "mode": "talk",
+      "view": "eyes",
+      "triangles": 2863980,
+      "calls": 75
+    },
+    {
+      "shot": "help",
+      "mode": "hand",
+      "view": "eyes",
+      "triangles": 2865248,
+      "calls": 78
+    },
+    {
+      "shot": "foreshore",
+      "mode": "shore",
+      "view": "eyes",
+      "triangles": 2512184,
+      "calls": 61
+    },
+    {
+      "shot": "shoes",
+      "mode": "shore",
+      "view": "eyes",
+      "triangles": 2645284,
+      "calls": 82
+    },
+    {
+      "shot": "touch",
+      "mode": "choice",
+      "view": "eyes",
+      "triangles": 2580058,
+      "calls": 74
+    },
+    {
+      "shot": "enter",
+      "mode": "ending",
+      "view": "eyes",
+      "triangles": 2570788,
+      "calls": 63
+    },
+    {
+      "shot": "river",
+      "mode": "ending",
+      "view": "eyes",
+      "triangles": 2568490,
+      "calls": 64
+    },
+    {
+      "shot": null,
+      "mode": "walk",
+      "view": "eyes",
+      "triangles": 2050264,
+      "calls": 109
+    },
+    {
+      "shot": null,
+      "mode": "meet",
+      "view": "eyes",
+      "triangles": 2050388,
+      "calls": 110
+    },
+    {
+      "shot": null,
+      "mode": "meet",
+      "view": "eyes",
+      "triangles": 1564163,
+      "calls": 62
+    },
+    {
+      "shot": null,
+      "mode": "meet",
+      "view": "eyes",
+      "triangles": 1559281,
+      "calls": 60
+    },
+    {
+      "shot": null,
+      "mode": "meet",
+      "view": "eyes",
+      "triangles": 2825378,
+      "calls": 89
+    },
+    {
+      "shot": null,
+      "mode": "shore",
+      "view": "eyes",
+      "triangles": 2512184,
+      "calls": 61
+    },
+    {
+      "shot": "bank",
+      "mode": "ending",
+      "view": "eyes",
+      "triangles": 2513340,
+      "calls": 62
+    },
+    {
+      "shot": null,
+      "mode": "bank",
+      "view": "eyes",
+      "triangles": 2705874,
+      "calls": 95
+    }
+  ]
+}
