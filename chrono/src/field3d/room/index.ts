@@ -853,8 +853,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       went.x = x; went.z = z;
       heed.see({ x, z, space: state.space, open: drawn, afoot, vx: went.vx, vz: went.vz });
     }
-    river?.update(seconds, spaceOf(state.space).kind !== 'interior');
     if (people) people.update(seconds, state.space, drawn);
+    river?.update(seconds, spaceOf(state.space).kind !== 'interior');
     /* H-25: what is said near by, and what is going on there; quiet in flight, with a thing in hand and while a song is sung */
     if (seconds - heardAt > 0.25 || seconds < heardAt) {
       heardAt = seconds;
@@ -998,8 +998,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
-    river?.dispose(); fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose();
+    fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose();
     heedIn(null);
+    river?.dispose();
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); rays?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
     if (focus) { focus.target.dispose(); focus.material.dispose(); (focus.scene.children[0] as THREE.Mesh).geometry.dispose(); focus = null; }
