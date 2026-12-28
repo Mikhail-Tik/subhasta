@@ -14,27 +14,30 @@ const seeds = Array.from({ length: 60 }, (_, i) => (i * 0.6180339 + 0.013) % 1),
 
 describe('a horse at rest', () => {
   it('stands on three legs or four; a hoof is moved only when it is lifted; nothing jumps', () => {
-    const dt = 1 / 30; let two = 0, all = 0, slackLeft = 0, slackRight = 0, square = 0;
+    const dt = 1 / 30, most = { slid: 0, step: 0, up: 0, both: 0, pitch: 0, yaw: 0, low: 0, look: 0, bend: 0, thigh: 0 };
+    const top = (key: keyof typeof most, v: number): void => { if (v > most[key]) most[key] = v; };
+    let two = 0, all = 0, slackLeft = 0, slackRight = 0, square = 0;
     for (const seed of seeds) {
       const digs = hash11(seed * 67.1) < PAWS.of;
       let was = legsAt(T0, seed, 1), wasN = neckAt(T0, seed, 1), wasR = riderAt(T0, seed, 1);
       for (let t = T0 + dt; t < T0 + 200; t += dt) {
-        const now = legsAt(t, seed, 1), n = neckAt(t, seed, 1), r = riderAt(t, seed, 1);
-        const paws = digs && now.feet.some((f, i) => i < 2 && f.toe > 0);
+        const now = legsAt(t, seed, 1), n = neckAt(t, seed, 1), r = riderAt(t, seed, 1), paws = digs && now.feet.some((f, i) => i < 2 && f.toe > 0);
+        let up = 0;
         now.feet.forEach((f, i) => {
-          const o = was.feet[i]!;
-          if (Math.hypot(f.fore - o.fore, f.aside - o.aside) > 0.0006 && !(i < 2 && digs)) expect(Math.max(f.up, o.up)).toBeGreaterThan(0.0002);
-          expect(Math.hypot(f.fore - o.fore, f.aside - o.aside, f.up - o.up)).toBeLessThan(0.075); expect(f.up).toBeGreaterThanOrEqual(0);
+          const o = was.feet[i]!, went = Math.hypot(f.fore - o.fore, f.aside - o.aside);
+          if (Math.max(f.up, o.up) < 0.0002 && !(i < 2 && digs)) top('slid', went);
+          top('step', Math.hypot(went, f.up - o.up)); if (f.up > 0.004) up++;
         });
-        expect(Math.min(now.slack[0], now.slack[1])).toBe(0);
-        const up = now.feet.filter((f) => f.up > 0.004).length; all++; if (up > 1 && !paws) two++;
-        expect(up).toBeLessThan(3);
+        top('both', Math.min(now.slack[0], now.slack[1])); top('up', up); all++; if (up > 1 && !paws) two++;
         if (now.slack[0] > 0.5) slackLeft++; else if (now.slack[1] > 0.5) slackRight++; else square++;
-        expect(Math.abs(n.pitch - wasN.pitch)).toBeLessThan(0.07); expect(Math.abs(n.yaw - wasN.yaw)).toBeLessThan(0.03);
-        expect(n.pitch).toBeGreaterThan(NECK.down - 0.16); expect(Math.abs(r.look - wasR.look)).toBeLessThan(0.15); expect(Math.abs(r.bend - wasR.bend)).toBeLessThan(0.03); expect(Math.abs(r.thigh - wasR.thigh)).toBeLessThan(0.05);
+        top('pitch', Math.abs(n.pitch - wasN.pitch)); top('yaw', Math.abs(n.yaw - wasN.yaw)); top('low', -n.pitch);
+        top('look', Math.abs(r.look - wasR.look)); top('bend', Math.abs(r.bend - wasR.bend)); top('thigh', Math.abs(r.thigh - wasR.thigh));
         was = now; wasN = n; wasR = r;
       }
     }
+    expect(most.slid).toBeLessThan(0.0006); expect(most.step).toBeLessThan(0.075); expect(most.up).toBeLessThan(3); expect(most.both).toBe(0);
+    expect(most.pitch).toBeLessThan(0.07); expect(most.yaw).toBeLessThan(0.03); expect(most.low).toBeLessThan(0.16 - NECK.down);
+    expect(most.look).toBeLessThan(0.15); expect(most.bend).toBeLessThan(0.03); expect(most.thigh).toBeLessThan(0.05);
     expect(two / all).toBeLessThan(0.02);
     for (const q of [slackLeft, slackRight]) expect(q / all).toBeGreaterThan(0.2);
     expect(square / all).toBeGreaterThan(0.1);
