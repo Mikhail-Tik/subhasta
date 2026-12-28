@@ -1457,7 +1457,7 @@
 - status: claimed
 - owner: codex-opus · 2026-12-28 UTC
 - branch: `codex-opus/L-94-porch`
-- files: `chrono/src/data/stories/war-1812.ts` (место и путь адъютанта в сценке `news`), новый `chrono/tests/arrival-tales.test.ts`. `room/arrival.ts` не трогаю: он сейчас в Z-7.
+- files: `chrono/src/data/stories/war-1812.ts` (место и путь адъютанта в сценке `news`), `chrono/src/data/eras/timemachine/nikolskoe/people.ts` (места ткачихи и сторожа в коридоре: нашла та же проверка), новый `chrono/tests/arrival-tales.test.ts`. `room/arrival.ts` не трогаю: он сейчас в Z-7.
 - evidence: Codex, Z-7, 28.12.2026. [Крыльцо на 5 с](https://github.com/Mikhail-Tik/subhasta/blob/26af1886/chrono/briefs/polish-1812-c/first/fili-1812-5.jpg). У `adjutant` в `chrono/src/data/stories/war-1812.ts` точка (5,35, −9,75), ожидание до шестой секунды сценки. Первый проход в сени по `room/arrival.ts` идёт от x 7 до 3,3 при z −9,70. Минимальное расстояние в плане 5 см. На медленной машине камера показывала позиции до и после пересечения. Само наложение в отрисованном кадре не поймано. У второго порога отдельно поправлен взгляд в пол в Z-7.
 - accept: проверить пересечение входящего и офицера на быстрых и медленных кадрах, сохранить сценку, обе стойки навеса и проходимость. Сверить при первом входе и при возвращении адъютанта. В проходе C движения не менялись.
 
