@@ -152,4 +152,5 @@ describe('a dive on a computer without a graphics card', () => {
   });
   it('smooth frames are counted as they come', () => { expect(frames(1 / 60)).toBeGreaterThan(160); expect(frames(0.05)).toBeGreaterThan(54); });
   it('slow frames all the way: under ten of them, not thirty', () => { expect(frames(2)).toBeLessThan(10); expect(frames(0.4)).toBeLessThan(10); });
+  it('frames of two seconds (no graphics card): the dive takes four of them, not eight (D-71)', () => { expect(frames(2)).toBeLessThanOrEqual(4); });
 });

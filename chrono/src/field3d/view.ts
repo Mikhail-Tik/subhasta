@@ -45,6 +45,7 @@ import { preference, remember, Resolution, tiers, type Quality } from './shared/
 import { Rain } from './rain';
 import { Smoke, type Emission } from './smoke';
 import { FRIENDS_LINE, FRIENDS_NEAR, HIT_BASIS, hitLine, meets, menNear, type Met, outcomeOf, Stains, whereFallen } from './hit';
+import { laidGeometry, PlanLaid } from './planlaid';
 import { firearmOf, flight, GUN_BASIS, GUN_PROVENANCE, lineMeets, MISFIRE_LINE, reachLine, shotLine, stepDone, stepNow, STEPS_BASIS, stray, strayed } from './musket';
 import { Fire } from './fire';
 import { Blaze } from './blaze';
@@ -193,6 +194,8 @@ export class FieldView {
   private thingOn = '';
   /* F-37: a glass raised to the eye — its thing, the lens the eye had before, the round with its line and its button */
   private planLaid: GroundTactics | null = null;
+  /* F-42: the French plan of 1812 spread — its own drawing (its woods, the edge of what it surveyed) on the land */
+  private surveyLaid: PlanLaid | null = null;
   /* F-39: a firearm levelled at the shoulder — its thing; the foot with what the piece can do and its buttons; how long till
      it comes down after a pull; what the last pull did (said on the card); the viewer's own powder smoke */
   private gun = '';
@@ -941,6 +944,7 @@ export class FieldView {
     this.film?.dispose();
     this.tactics?.dispose(); this.planLaid?.dispose(); this.planLaid = null;
     if (this.stains) { this.scene.remove(this.stains.mesh); this.stains.dispose(); this.stains = null; }
+    if (this.surveyLaid) { this.scene.remove(this.surveyLaid.mesh); this.surveyLaid.dispose(); this.surveyLaid = null; }
     this.o.host.classList.remove('cg-clean');
     this.gate.dispose();
     this.o.renderer.info.autoReset = true;
@@ -1081,7 +1085,7 @@ export class FieldView {
     /* «Тактика сверху» first: its texts take their room, the names of the ground set themselves around them */
     /* F-38: a plan spread on the ground — the signs of «Тактика сверху» (the lines, the arrows, the names of the troops at this
        minute), laid on the measured land point by point and seen by the viewer's own eye, on foot or in flight */
-    const spread = !this.tactics && !!this.things?.spread && !!this.ground;
+    const spread = !this.tactics && !!this.things?.spreadOf('signs') && !!this.ground;
     if (spread && !this.planLaid) this.planLaid = new GroundTactics(this.layer, this.o.battle, this.o.ix, this.ground!, (side) => this.colourOf(side), false);
     else if (!spread && this.planLaid) { this.planLaid.dispose(); this.planLaid = null; }
     this.layer.classList.toggle('cg-g-planlaid', !!this.planLaid);
@@ -2517,6 +2521,14 @@ export class FieldView {
     }
     /* the eye was taken elsewhere (a view from above, the film) with a thing up: it goes back to its place */
     if (busy && things.holding && (!this.walkerOn || this.rig.mode !== 'walk')) this.putThing();
+    /* F-42: the plan of 1812 spread on the ground — the sheet's own woods and the edge of the land it surveyed lie on the land;
+       folded, they fade and the layer is thrown away */
+    const sheet = !!things.spreadOf('survey') && !this.tactics, sv = this.plan?.survey ?? null;
+    if (sheet && !this.surveyLaid && sv && this.ground && this.terrainMat) {
+      const geo = laidGeometry(sv, this.ground);
+      if (geo) { this.surveyLaid = new PlanLaid(geo, this.terrainMat.uniforms); this.scene.add(this.surveyLaid.mesh); }
+    }
+    if (this.surveyLaid && !this.surveyLaid.update(dt, sheet)) { this.scene.remove(this.surveyLaid.mesh); this.surveyLaid.dispose(); this.surveyLaid = null; }
     /* F-39: a piece brought to the shoulder, or down; after a pull it comes down by itself — to be loaded again */
     const aiming = things.aiming;
     if (aiming !== this.gun) this.setGun(aiming);

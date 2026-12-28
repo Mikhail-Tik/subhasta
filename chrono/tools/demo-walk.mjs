@@ -1,5 +1,6 @@
 /* tools/demo-walk.mjs — the investor's walk through 1812, done by a browser, before a show: every chapter, the film playing,
-   «В это же время», the library, «Связи», a question, a scene after a painting, Borodino's plan and its ground at 1:1, a 1:1
+   «В это же время», the library, «Связи», a question, a scene after a painting, Borodino's plan and its ground at 1:1, the grounds
+   of Petersburg, Smolensk, Paris and Austerlitz by their addresses, a 1:1
    scene of the time machine walked and flown, the Paris pilot, and back to the globe each time. It fails on any page error,
    console error, failed read (HTTP ≥ 400) or request outside the page, and on a step that does not arrive.
 
@@ -294,6 +295,25 @@ await inGroup(async () => {
     await leftClean('Borodino’s ground');
   });
 });
+/* D-66: the grounds of the other places of 1812, each opened by its own address. For a day (24 Dec, 7df88e22) the ground of
+   Petersburg drew white emptiness with «THREE.WebGLProgram: Shader Error» in the console, and the walk was green: it went nowhere
+   near it. Each is waited for until it is ready and has drawn a frame; a shader that does not compile is a console error, and fails. */
+for (const [id, name] of [['petersburg', 'Petersburg'], ['smolensk', 'Smolensk'], ['paris', 'Paris'], ['austerlitz', 'Austerlitz']]) {
+  await inGroup(async () => {
+    await step(`the ground of ${name}, by its address`, async () => {
+      const known = await page.evaluate((id) => !!window.__chrono.ix.fields.has(id), id);
+      if (!known) throw new Error(`no ground «${id}» in this build`);
+      await page.evaluate((id) => { location.hash = '#ground-' + id; }, id);
+      await until((id) => document.querySelector('.cg-switch')?.dataset.ready === id && !!document.querySelector('.cg-g-ready'), id);
+      /* and a frame drawn on it: the ground says so itself, or three frames of the page pass */
+      await until(() => { const g = window.__chrono.ground(); return !!g && (g.drawn === true || g.drawn === undefined); });
+      await page.evaluate(() => new Promise((done) => { let n = 0; const f = () => (++n >= 3 ? done() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
+      await settle(3000);
+      await toGlobe();
+      await leftClean(`the ground of ${name}`);
+    });
+  });
+}
 await inGroup(async () => {
   await step('a 1:1 scene: Lomonosov’s laboratory, walked and flown', async () => {
     await page.evaluate(() => { location.hash = '#ground-lomonosov-lab-1752'; });

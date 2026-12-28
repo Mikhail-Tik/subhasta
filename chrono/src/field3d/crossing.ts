@@ -221,7 +221,7 @@ export class RoadNet {
     const bridges = m?.buildings.filter((b) => b.kind === 'bridge' && b.to && !b.logs) ?? [];
     return m && bridges.length ? new RoadNet(g, m, roads, bridges) : null;
   }
-  private walled(a: XZ, b: XZ): boolean {
+  walled(a: XZ, b: XZ): boolean {
     const side = (p: XZ, q: XZ, r: XZ): number => (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);
     return this.walls.some((w) => w.some((p, i) => { const q = w[i + 1]; return !!q && side(a, b, p) * side(a, b, q) < 0 && side(p, q, a) * side(p, q, b) < 0; }));
   }

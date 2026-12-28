@@ -161,6 +161,11 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
      where the space looks; a touch or a key hurries what is left of it */
   type Glide = { path: THREE.Vector3[]; look: [THREE.Vector3, THREE.Vector3]; span: number; sky: boolean };
   let glides: Glide[] = [], glideT = 0, glideIndex = 0, hurry = 1;
+  /* D-71: the arrival goes by the clock, not by the frames' capped steps: where a frame takes seconds (no graphics card) a descent of
+     six seconds was drawn a tenth of a second a frame and took a minute and a half; now it takes its own time in fewer frames, at most
+     GLIDE_STEP of it in one frame. On a machine that draws sixty frames a second nothing changes. */
+  let glideAt = 0;
+  const GLIDE_STEP = 1500;
   let onGlide: (index: number) => void = () => {};
   const lookAt = new THREE.Vector3();
 
@@ -377,7 +382,7 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
       flying = landing = false; wantAlt = eyeY();
       const v = (a: [number, number, number]) => new THREE.Vector3(a[0], a[1], a[2]);
       glides = legs.map((l, i) => ({ path: l.path.map(v), look: [v(l.look[0]), v(l.look[1])], span: host.reduced() ? Math.min(l.ms, 700) : l.ms, sky: i === 0 }));
-      glideT = 0; glideIndex = 0; hurry = 1; onGlide = crossed;
+      glideT = 0; glideIndex = 0; hurry = 1; onGlide = crossed; glideAt = 0;
       const first = glides[0]!;
       pos.copy(first.path[0]!);
       [yaw, pitch] = aimAt(pos, first.look[0]);
@@ -426,7 +431,8 @@ export function createEye(canvas: HTMLCanvasElement, signal: AbortSignal, host: 
         /* the arrival: each leg a smooth curve; on the descent the look stays on the ground ahead and turns up to the space's own
            view in the last two thirds; in the yard and at the door it turns all the way */
         const g = glides[0]!;
-        glideT += dt * 1000 * hurry;
+        glideT += (glideAt ? Math.min(GLIDE_STEP, Math.max(0, now - glideAt)) : dt * 1000) * hurry;
+        glideAt = now;
         const u = Math.min(1, glideT / g.span), e = smoother(u);
         bezier(g.path[0]!, g.path[1]!, g.path[2]!, g.path[3]!, e, tmp);
         pos.copy(tmp);

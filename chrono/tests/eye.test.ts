@@ -332,6 +332,16 @@ describe('an arrival\'s leg (arrive): the way down out of the sky', () => {
     }
   });
 
+  it('takes its own time where a frame takes seconds and the step of a frame is capped (D-71: no graphics card)', () => {
+    /* the 1:1 scene hands the eye a step of at most a tenth of a second; frames three seconds apart once took the 4.5 s leg 45 frames */
+    const s = stand(plain);
+    s.eye.arrive(plain, [leg], 45, () => {});
+    let t = 1e6, frames = 0;
+    while (s.eye.arriving && frames < 100) { t += 3000; s.eye.update(t, 0.1); frames++; }
+    expect(frames).toBeLessThanOrEqual(5);
+    expect(s.pos.distanceTo(v(path[3]!))).toBeLessThan(0.05);
+  });
+
   it('never steps, lands at a man\'s height over the land and then walks', () => {
     const s = stand(plain);
     let crossed = -1;
