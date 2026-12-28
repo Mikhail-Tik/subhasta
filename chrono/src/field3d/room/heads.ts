@@ -77,11 +77,11 @@ export interface DetailedHead {
 }
 
 /** The detailed head of a person (about the head's middle, as figure.ts makes its own), or null for one who has none. */
-export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean }, hooded = false, scale = 1): DetailedHead | null {
+export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean }, hooded = false, scale = 1, hatAt?: number): DetailedHead | null {
   const b = on ? PEOPLE[id] : undefined;
   const src: HeadSource | null = b ? bakedOf(b) : on && mixed ? faceSource(face, mixed.seed, mixed.old, mixed.heavy, mixed.woman) : null;
   if (!src) return null;
-  return laid(src, face, drop, hooded, !!mixed?.woman, scale);
+  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt);
 }
 /** a head baked for a key person (heads.generated.json) as a source */
 function bakedOf(b: Baked): HeadSource {
@@ -89,7 +89,7 @@ function bakedOf(b: Baked): HeadSource {
   return { q: Float32Array.from(q16, (v) => v / 20000), tint: Float32Array.from(tintB, (v) => v / 127.5), eyes: b.eyes, eyeR: b.eyeR, mouth: b.mouth };
 }
 /** a head (of a key person, or mixed from the traits) laid where our own head is, its vault on our skull, its neck in the collar */
-function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, scale = 1): DetailedHead {
+function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, scale = 1, hatAt?: number): DetailedHead {
   const n = b.q.length / 3;
   /* P-15: how far along the skin each point lies from the neck's cut edge (the sockets' rims left out), up to 4 cm */
   const fromCut = new Float32Array(n).fill(0.04), cutOf = new Int32Array(n).fill(-1), T0 = trisOf();
@@ -131,7 +131,13 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     if (ear > 0.3 || S(Math.abs(mx), 0.062, 0.07) * (1 - S(Math.abs(my - 0.002), 0.034, 0.046)) > 0.3) isEar[i] = 1;
     /* P-15: under a kerchief or a hood the cloth frames the face: the sides of the head behind the cheekbones go under it too */
     const framed = hooded ? S(Math.abs(mx), 0.046, 0.058) * S(mz, -0.012, 0.012) * S(my, -0.07, -0.04) : 0;
-    const cover = Math.max(S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045), framed) * (1 - (hooded ? 0 : ear));
+    /* P-15: under a hat (a kiver, a cap, a hat with a brim) all above the hat's foot goes under our skull, on which the hat is made: the
+       new brow never comes out over the peak */
+    const underHat = hatAt === undefined ? 0 : S(mid.y + my * k, hatAt - 0.006, hatAt + 0.002);
+    /* (and behind the ears, down to the nape: there the new skull stands out of ours and hid our hair under its bare skin, cut off along a
+       straight line; laid on our skull, it lets our hair be seen as it grows, behind the ear and down to the nape's line) */
+    const behindEar = S(mz, 0.028, 0.05) * S(Math.abs(mx), 0.038, 0.052) * S(my, -0.085, -0.06) * (1 - S(my, 0.02, 0.035));
+    const cover = Math.max(underHat, behindEar, S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045), framed) * (1 - (hooded ? 0 : ear));
     if (cover > 0) {
       /* where the ray from the head's middle through the point leaves our skull */
       const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;

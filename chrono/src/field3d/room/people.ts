@@ -925,6 +925,8 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* P-13: the detailed head is not part of the figure: it is made apart, when the viewer first comes near (`fineLater`), and drawn for the
      few nearest to the eye only (buildPeople); our own face is always made, and gives way to it while it is drawn (Piece.face) */
   const mixable = canFine;
+  /* (where a hat's foot lies on the head, over its middle: the hats drawn below are made on our skull from about 2.5 cm over it) */
+  const hatFoot = (): number | undefined => { const k = like?.wear?.cap && !(like.wear.cap.except ?? []).includes(fig.space) ? 'forage' : d.hat; return k && k !== 'wig' && k !== 'band' && !HOODS.has(k) ? 0.022 : undefined; };
   const irisOf = like?.eyes ?? [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!;
   const browTone = like?.browColour ?? new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex();
   faceMark = canFine ? 1 : 0;
@@ -948,7 +950,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* the detailed head, to be made when it is first wanted: its skin and lower lip, the eyes in its sockets, the shut lids, our brows laid
      on its front; one geometry of its own, laid out as the figure is (formOf) */
   const fineLater = canFine ? (): THREE.BufferGeometry | null => atDetail(1, () => {
-    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixable ? { seed, old: looks?.old ?? face.old ?? 0, heavy: looks?.stout ?? 0, woman: woman0 } : undefined, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s));
+    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixable ? { seed, old: looks?.old ?? face.old ?? 0, heavy: looks?.stout ?? 0, woman: woman0 } : undefined, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s, hatFoot()));
     if (!fine) return null;
     const list: Piece[] = [], was = [into0, faceMark, now] as const;
     into0 = list; faceMark = 2;
