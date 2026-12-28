@@ -13,7 +13,7 @@
 
    Usage, after `npm run pack`:
      CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--set 1|2|3|halls] [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
-     CHROME_PATH=/path/to/chromium node tools/smooth.mjs --set frame --scene kyiv-988 [--shot view.jpg]
+     CHROME_PATH=/path/to/chromium node tools/smooth.mjs --set frame --scene kyiv-988 [--shot view.jpg] [--hurry]
      npm run showing   (= --set showing, D-63): the 1812 showcase before a showing — the first load, Borodino's plan and ground,
                        Moscow's ground and the five 1812 scenes, each entered and walked, with errors; a table, green or red
    The WebGL calls that hold the page's thread on any GPU are timed one by one as well: sending pictures and buffers (upload,
@@ -222,6 +222,8 @@ if (set === 'frame') {
   const id = arg('--scene', ''), shot = arg('--shot', ''), key = `1:1 ${id}: frame`;
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error('--scene <id> is required');
   await inScene(id);
+  // Optional normal key to shorten just the unmeasured flight between entry and the 40 draws.
+  if (process.argv.includes('--hurry')) await page.keyboard.press('Shift');
   await until(() => document.querySelector('.rm-host canvas')?.dataset.arriving === 'false');
   if (shot) await page.screenshot({ path: shot, quality: 96, type: 'jpeg' });
   await path(key, async () => {
