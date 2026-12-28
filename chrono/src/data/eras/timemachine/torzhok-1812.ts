@@ -88,7 +88,7 @@ const fabric: FabricPart[] = [
   ...([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([a, b]) => leg(TABLE.x + a * (TABLE.w / 2 - 0.1), TABLE.z + b * (TABLE.d / 2 - 0.09), TABLE.h - 0.05)),
   bx(0.4, 3.0, F + 0.42, F + 0.47, D - 0.36, D - 0.04, 'board', 0x6f563e), ...[0.55, 1.7, 2.85].map((x) => bx(x - 0.03, x + 0.03, F, F + 0.42, D - 0.34, D - 0.06, 'timber', 0x5a4632)),
   bx(4.9, 6.9, F + 0.42, F + 0.47, D - 0.36, D - 0.04, 'board', 0x6f563e), ...[5.05, 5.9, 6.75].map((x) => bx(x - 0.03, x + 0.03, F, F + 0.42, D - 0.34, D - 0.06, 'timber', 0x5a4632)),
-  bx(3.0, 3.36, F, F + 0.44, 3.72, 4.06, 'timber', 0x6a5238),
+  bx(0.62, 0.98, F, F + 0.44, 3.72, 4.06, 'timber', 0x6a5238),
   bx(SIDE.x - 0.3, SIDE.x + 0.3, F + 0.66, F + 0.7, SIDE.z - 0.28, SIDE.z + 0.28, 'oak', 0x6b5039), ...([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).map(([a, b]) => leg(SIDE.x + a * 0.25, SIDE.z + b * 0.22, 0.66, 0.025)),
   /* the shelf of the icons in the corner by the door, with its lamp */
   bx(W - 0.42, W, F + 1.78, F + 1.81, D - 0.42, D, 'board', 0x5a4633),
@@ -125,28 +125,28 @@ const clutter: Scatter[] = [
 
 const PEOPLE_BASIS = 'Человек, его платье и занятие — допущение редакции: людей этой станции источники пакета не называют.';
 const people: Figure[] = [
-  { id: 'torzhok-master', space: 'room', dress: 'frockcoat-19c', pose: 'work', at: room(3.42, 3.9), turn: 90, years: 50, palette: [0x3c5a40, 0x2a2622, 0xd8d0c0],
+  { id: 'torzhok-master', space: 'room', dress: 'frockcoat-19c', pose: 'work', at: room(1.16, 3.9), turn: -90, years: 50, palette: [0x3c5a40, 0x2a2622, 0xd8d0c0],
     note: once('Станционный смотритель вписывает проезжего в книгу. Его можно расспросить — и он расспросит вас.', `«Сущий мученик четырнадцатого класса»; «принялся переписывать мою подорожную»; «длинный зелёный сертук» — Пушкин, т. 6, с. 88, 90. ${TALE} ${PEOPLE_BASIS}`, PU('88'), PU('90')) },
   { id: 'torzhok-traveller', space: 'room', dress: 'frockcoat-19c', pose: 'stand', at: room(5.7, 4.55), turn: -70, years: 40, palette: [0x5a4634, 0x3a3028, 0xcfc6b4],
     note: once('Проезжий ждёт лошадей: курьеру их дают первому.', `«…но если не случится лошадей?..» — Пушкин, т. 6, с. 88. ${TALE} ${PEOPLE_BASIS}`, PU('88')) },
-  { id: 'torzhok-driver', space: 'yard', dress: 'peasant-19c', pose: 'work', at: [1.9, 5.6], turn: -110, years: 35,
+  { id: 'torzhok-driver', space: 'yard', dress: 'peasant-19c', pose: 'work', at: [2.1, 6.9], turn: 160, years: 35,
     note: ours('Ямщик закладывает курьерскую тройку.', `Курьерская тройка — Пушкин, т. 6, с. 88. ${PEOPLE_BASIS}`, PU('88')) },
   { id: 'torzhok-groom', space: 'yard', dress: 'peasant-19c', pose: 'carry', holds: 'buckets', at: [-9.0, 4.4], turn: 90, years: 17, path: [[-9.0, 4.4], [-2.0, 6.4], [9.6, 5.9], [-2.0, 6.4]],
     note: ours('Парень носит воду от колодца к колоде.', PEOPLE_BASIS) },
 ];
 
 const items: RoomItem[] = [
-  { id: 'podorozhnaya', name: 'Подорожная', shape: 'tar-letter', space: 'room', at: on(TABLE.x - 0.42, TABLE.z + 0.12, TABLE.h + 0.003), turn: 20, feel: 'paper', lenses: ['history', 'society'],
+  { id: 'podorozhnaya', name: 'Подорожная', shape: 'tar-letter', space: 'room', at: on(TABLE.x + 0.45, TABLE.z + 0.14, TABLE.h + 0.003), turn: 200, feel: 'paper', lenses: ['history', 'society'],
     caption: once('Подорожная — лист, по которому дают лошадей. Курьеру — первому: «фельдъегерь бросает ему на стол свою подорожную!..»', TALE, PU('89')),
     detail: once('Рассказчик повести едет «на перекладных» и платит «прогоны за две лошади»: лошадей меняют от станции к станции.', TALE, PU('89')),
     action: { verb: 'Подать смотрителю', done: 'Подорожная у смотрителя: он переписывает её в книгу.', states: 2 } },
-  { id: 'book', name: 'Книга смотрителя', shape: 'fili-journal', space: 'room', at: on(TABLE.x + 0.28, TABLE.z - 0.05, TABLE.h + 0.003), turn: -8, feel: 'paper', lenses: ['society'],
+  { id: 'book', name: 'Книга смотрителя', shape: 'fili-journal', space: 'room', at: on(TABLE.x - 0.42, TABLE.z + 0.0, TABLE.h + 0.003), turn: 90, feel: 'paper', lenses: ['society'],
     caption: once('В книгу смотритель вписывает каждого проезжего: «принялся переписывать мою подорожную».', TALE, PU('90')),
     action: { verb: 'Раскрыть', done: 'Книга раскрыта на сегодняшнем дне.', states: 2 } },
-  { id: 'packet', name: 'Пакет государю', shape: 'torzhok-packet', space: 'room', at: on(TABLE.x - 0.1, TABLE.z - 0.22, TABLE.h + 0.003), turn: -12, feel: 'paper', lenses: ['history'],
+  { id: 'packet', name: 'Пакет государю', shape: 'torzhok-packet', space: 'room', at: on(TABLE.x + 0.3, TABLE.z - 0.18, TABLE.h + 0.003), turn: 168, feel: 'paper', lenses: ['history'],
     caption: yes('В пакете — рапорт Кутузова Александру I о Бородине, писанный 27 августа. Через два дня, 30 августа, его прочтут в Невском монастыре.', BG),
     detail: ours('Пакет запечатан: гонец везёт, но не читает.', 'Что гонец не читал рапорта — допущение редакции; пять печатей и шнур — схема.') },
-  { id: 'candles', name: 'Свеча на столе', shape: 'fili-candles', space: 'room', at: on(TABLE.x + 0.58, TABLE.z + 0.2, TABLE.h + 0.003), feel: 'metal', lenses: ['society'],
+  { id: 'candles', name: 'Свеча на столе', shape: 'fili-candles', space: 'room', at: on(TABLE.x - 0.05, TABLE.z - 0.26, TABLE.h + 0.003), feel: 'metal', lenses: ['society'],
     caption: ours('Вечер: на столе горит сальная свеча.', 'Допущение редакции по часу сцены.') },
   { id: 'samovar', name: 'Самовар', shape: 'torzhok-samovar', space: 'room', at: on(SIDE.x, SIDE.z, 0.7), turn: 180, feel: 'metal', lenses: ['society'],
     caption: once('Проезжему первым делом — чаю: «поставь самовар да сходи за сливками».', TALE, PU('90')) },
@@ -183,9 +183,9 @@ export const torzhok1812: RoomScene = {
       eye: [-3.4, 1.7, 11.6], aim: [0.6, 1.4, 3.0], fov: 58, doors: [{ to: 'room', at: [HX + (DOOR.x0 + DOOR.x1) / 2, HZ + D + T + 0.75], label: 'В дом, к смотрителю' }] },
     { id: 'room', name: 'Комната смотрителя', kind: 'interior', floor: F, ceiling: F + C - 0.05, bounds: [HX + 0.3, HX + W - 0.3, HZ + 0.3, HZ + D - 0.38],
       blocks: [[HX, HX + OVEN.x1 + 0.3, HZ, HZ + OVEN.z1 + 0.3], [HX + TABLE.x - TABLE.w / 2, HX + TABLE.x + TABLE.w / 2, HZ + TABLE.z - TABLE.d / 2, HZ + TABLE.z + TABLE.d / 2], [HX + SIDE.x - 0.34, HX + SIDE.x + 0.34, HZ, HZ + SIDE.z + 0.32],
-        [HX + 4.8, HX + W, HZ, HZ + 2.34], [HX + 0.3, HX + 3.0, HZ + D - 0.45, HZ + D], [HX + 4.9, HX + W, HZ + D - 0.45, HZ + D], [HX + 2.98, HX + 3.38, HZ + 3.7, HZ + 4.08]],
-      eye: [HX + 4.35, F + 1.7, HZ + 4.7], aim: [HX + 2.5, F + 1.05, HZ + 3.7], fov: 62,
-      lamps: { color: 0xffb46a, level: 0.7, at: [[HX + TABLE.x + 0.58, F + TABLE.h + 0.3, HZ + TABLE.z + 0.2], [HX + W - 0.24, F + 1.72, HZ + D - 0.24], [HX + OVEN.x1 + 0.2, F + 0.8, HZ + 1.0]] },
+        [HX + 4.8, HX + W, HZ, HZ + 2.34], [HX + 0.3, HX + 3.0, HZ + D - 0.45, HZ + D], [HX + 4.9, HX + W, HZ + D - 0.45, HZ + D], [HX + 0.6, HX + 1.0, HZ + 3.7, HZ + 4.08]],
+      eye: [HX + 4.5, F + 1.7, HZ + 4.35], aim: [HX + 1.4, F + 1.35, HZ + 3.9], fov: 62,
+      lamps: { color: 0xffb46a, level: 0.7, at: [[HX + TABLE.x - 0.05, F + TABLE.h + 0.3, HZ + TABLE.z - 0.26], [HX + W - 0.24, F + 1.72, HZ + D - 0.24], [HX + OVEN.x1 + 0.2, F + 0.8, HZ + 1.0]] },
       doors: [{ to: 'yard', at: room((DOOR.x0 + DOOR.x1) / 2, D - 0.6), label: 'Во двор, к лошадям' }] },
   ],
   fabric: {

@@ -126,6 +126,23 @@
 .rm-ask-rumour{color:var(--gold)}
 .rm-ask-miss{color:#7FA6C9}
 .rm-ask-real{margin:0 0 8px;font:500 16px/1.4 var(--serif,Georgia,serif)}
+/* F-45: the talk in the scene — speech by the speaker's head, the rider's answers as lines under it; no panel, a hairline only */
+.rm-talk{position:absolute;z-index:6;width:min(27rem,40vw);translate:0 -28%;pointer-events:none;color:#F2ECE1;text-shadow:0 1px 3px rgba(7,9,13,.95),0 0 16px rgba(7,9,13,.75)}
+.rm-talk[data-side=left]{translate:-100% -28%}
+.rm-talk[hidden]{display:none}
+.rm-talk p{margin:0 0 8px}
+.rm-talk-line{font:500 clamp(18px,1.3vw,24px)/1.32 var(--serif,Georgia,serif)}
+.rm-talk-reply{font:italic 400 clamp(15px,1.05vw,19px)/1.4 var(--serif,Georgia,serif);opacity:.86}
+.rm-talk-rumour{font:400 12.5px/1.45 var(--sans,system-ui,sans-serif);color:var(--gold)}
+.rm-talk-opts{display:flex;flex-direction:column;gap:1px;margin:2px 0 10px;padding-left:14px;border-left:1px solid rgba(255,255,255,.14)}
+.rm-talk-opt{pointer-events:auto;text-align:left;min-height:32px;padding:5px 0;border:0;background:none;color:inherit;font:400 clamp(14px,.98vw,17px)/1.35 var(--sans,system-ui,sans-serif);cursor:pointer;text-shadow:inherit}
+.rm-talk-opt:hover,.rm-talk-opt:focus-visible{color:var(--gold);outline:none}
+.rm-talk-hush{opacity:.72}
+.rm-talk-go{color:var(--gold)}
+.rm-talk-foot{display:flex;gap:16px;align-items:baseline;font:500 11px/1.3 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.82}
+.rm-talk-src{pointer-events:auto;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:6px 0;text-shadow:inherit}
+.rm-talk-src:hover,.rm-talk-src:focus-visible{border-color:var(--gold);color:var(--gold)}
+@media (max-width:640px){.rm-talk{width:min(22rem,78vw)}}
 .rm-more summary{cursor:pointer;font:500 11px/2.4 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.72)}
 /* H-2: a person's day on the card «Кто это» */
 .rm-day{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 6px;font-size:13.5px;line-height:1.4}

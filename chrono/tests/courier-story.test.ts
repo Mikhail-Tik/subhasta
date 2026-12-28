@@ -1,6 +1,10 @@
 /* F-45: the courier's lived story — what he can have seen (story/courier/facts.ts), what the world remembers (memory.ts), how he
    is asked (asking.ts), and his own report beside the real one (report.ts). */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { createHeed, TALK, TALK_CHEST, TALK_NECK } from '../src/field3d/room/heed';
+import type { Figure } from '../src/types/sandbox';
 import { era1812 } from '../src/data/eras/1812';
 import { ASKING_BASIS, answer, rumours, TORZHOK, turn } from '../src/story/courier/asking';
 import { EXAM, factOf, FACTS } from '../src/story/courier/facts';
@@ -188,5 +192,59 @@ describe('the rider in the page\'s address', () => {
     expect(fromAddress('')).toBe(''); expect(fromAddress('?other=1')).toBe('');
     /* set again, it is replaced, not doubled */
     expect(new URL(withMemory(href, encode(errand()))).searchParams.getAll('courier')).toHaveLength(1);
+  });
+});
+
+describe('the talk in the scene (no card, no test)', () => {
+  const src = (p: string): string => readFileSync(join(__dirname, '..', 'src', p), 'utf8');
+  const master = (torzhok1812.people ?? []).find((f) => f.id === 'torzhok-master') as Figure;
+  const rules = { armed: () => false, named: () => false, seat: 0.45 };
+  const own = { yaw: 0, pitch: 0, chest: 0, hold: 0 };
+
+  it('one spoken with turns to the rider — head, and the chest after it — and keeps his eyes on him, whatever he was busy with', () => {
+    /* the rider stands two metres off, well to the stationmaster's side */
+    const stand = (heed: ReturnType<typeof createHeed>, steps = 60): { yaw: number; chest: number } => {
+      const side = { x: master.at[0] + 0.4, z: master.at[1] - 2.0 };
+      let r = own;
+      for (let i = 0; i <= steps; i++) { heed.see({ ...side, space: master.space, open: new Set([master.space]), afoot: true }); r = heed.look(master, own, 100 + i * 0.1); }
+      return { yaw: r.yaw, chest: r.chest };
+    };
+    const busy = createHeed(rules), spoken = createHeed(rules);
+    spoken.address(master.id);
+    const a = stand(busy), b = stand(spoken);
+    /* at his book he gives a glance at most; spoken with, he has turned: the head far round, the chest with it */
+    expect(Math.abs(b.yaw)).toBeGreaterThan(0.6); expect(Math.abs(b.yaw)).toBeLessThanOrEqual(TALK_NECK + 1e-6);
+    expect(Math.abs(b.chest)).toBeGreaterThan(0.25); expect(Math.abs(b.chest)).toBeLessThanOrEqual(TALK_CHEST + 1e-6);
+    expect(Math.abs(b.yaw)).toBeGreaterThan(Math.abs(a.yaw) + 0.2);
+    expect(spoken.attention(master.id)).toBeGreaterThan(0.95);
+    /* the talk over, he goes back to his book */
+    spoken.address(null);
+    expect(Math.abs(stand(spoken, 120).yaw)).toBeLessThan(Math.abs(b.yaw));
+    expect(TALK).toBe(5);
+  });
+
+  it('the stationmaster faces the one who comes in at the door; his book lies before him', () => {
+    const room = torzhok1812.spaces.find((s) => s.id === 'room')!, door = room.doors[0]!.at;
+    /* he stands beyond the table from the door, and the way he faces is towards it (turn −90: east) */
+    expect(master.at[0]).toBeLessThan(door[0] - 2); expect(master.turn).toBe(-90);
+    const book = torzhok1812.items.find((i) => i.id === 'book')!;
+    expect(book.at[0]).toBeGreaterThan(master.at[0]); expect(book.at[0] - master.at[0]).toBeLessThan(1.0);
+    /* the eye of one who enters looks at him */
+    expect(room.aim[0]).toBeCloseTo(master.at[0] + 0.24, 1);
+  });
+
+  it('one who asks is spoken with in the scene: his words by his head, the answers as lines of speech, the card one touch away', () => {
+    const index = src('field3d/room/index.ts'), ui = src('field3d/room/ui.ts'), css = src('field3d/room/room.css');
+    expect(index).toMatch(/if \(asking\(data\.id, who\.id, \(\) => undefined\)\) \{ ui\.hideFigure\(\); talkWith = who; greeted\.add\(who\.id\); talkView\(\); return; \}/);
+    expect(index).toMatch(/heed\?\.address\(who\.id\);\s+ui\.talk\(a, \{ source: \(\) => showCard\(who, true\), close: \(\) => endTalk\(\), report: \(\) => showCard\(who, false\) \}\);/);
+    /* he speaks first when the rider comes up on foot; the talk ends when the rider walks off */
+    expect(index).toMatch(/else if \(far < 2\.3 && !greeted\.has\(f\.id\)\) \{ greeted\.add\(f\.id\); if \(asking\(data\.id, f\.id, \(\) => undefined\)\?\.question\) \{ talkWith = f; talkView\(\); break; \} \}/);
+    expect(index).toMatch(/if \(!afoot \|\| talkWith\.space !== state\.space \|\| Math\.hypot\(p\.x - x, p\.z - z\) > TALK\) endTalk\(\);/);
+    expect(index).toMatch(/ui\.talkAt\(\(headAt\.x \* 0\.5 \+ 0\.5\) \* host\.clientWidth/);
+    /* the answers read as speech, not as boxes: a dash before each, no border but one hairline beside them */
+    expect(ui).toMatch(/o\.fact \? `— \$\{tie\(o\.label\)\}` : o\.label/);
+    expect(css).toMatch(/\.rm-talk-opt\{pointer-events:auto;text-align:left;min-height:32px;padding:5px 0;border:0;background:none;/);
+    expect(css).toMatch(/\.rm-talk-opts\{[^}]*border-left:1px solid rgba\(255,255,255,\.14\)\}/);
+    expect(ui).toMatch(/button\('rm-talk-src', 'Источник', 'Источник: на чём стоят ответы и чьи это слова', on\.source\)/);
   });
 });

@@ -217,7 +217,12 @@ export interface Heed {
   attention(id: string): number;
   /** the step aside a figure has taken to let the viewer by, or is coming back from; null — it is at its place */
   aside(id: string): Aside | null;
+  /** F-45: the figure the viewer is in talk with (null — none): whatever its manner, it turns to the viewer — head, and the
+   *  chest after it — and keeps its eyes on him while he stands within TALK metres */
+  address(id: string | null): void;
 }
+/** how near the viewer stands for a talk to hold, m; how far the head and the chest of one spoken with may turn, radians */
+export const TALK = 5, TALK_NECK = 1.3, TALK_CHEST = 0.6;
 
 export function createHeed(rules: Rules): Heed {
   const minds = new Map<string, Mind>();
@@ -235,6 +240,7 @@ export function createHeed(rules: Rules): Heed {
     return w;
   };
   const shares = new Map<string, number>();
+  let spokenWith: string | null = null;
   const eyeOf = (f: Figure): number => {
     const h = f.height ?? 1.68, low = f.pose === 'sit' || f.pose === 'write' || f.pose === 'row';
     return 0.93 * h - (low ? (rules.seat * h) / 1.7 : 0) - (f.depth ?? 0);
@@ -242,8 +248,9 @@ export function createHeed(rules: Rules): Heed {
   return {
     see(v) { viewer = v; },
     way: (f, t = 0) => wayAt(f, mind(f), t),
-    attention: (id) => { const m = minds.get(id); return m ? smooth(m.k) * (shares.get(id) ?? 1) : 0; },
+    attention: (id) => { const m = minds.get(id); return m ? smooth(m.k) * (spokenWith === id ? 1 : shares.get(id) ?? 1) : 0; },
     aside: (id) => minds.get(id)?.aside ?? null,
+    address(id) { spokenWith = id; },
     look(f, own, t) {
       const m = mind(f), w = wayAt(f, m, t), v = viewer;
       shares.set(f.id, w.share);
@@ -254,7 +261,7 @@ export function createHeed(rules: Rules): Heed {
       let want = 0;
       /* back at one's place a moment after the way back began: a new step may be taken then */
       if (m.aside && m.aside.back !== null && (t - m.aside.back > BACK || t < m.aside.out)) m.aside = null;
-      if (v && v.afoot && w.share > 0 && (f.space === v.space || v.open.has(f.space))) {
+      if (v && v.afoot && (w.share > 0 || spokenWith === f.id) && (f.space === v.space || v.open.has(f.space))) {
         const p = placeAt(f, t), dx = v.x - p.x, dz = v.z - p.z, far = Math.hypot(dx, dz);
         /* in the viewer's way: a step to the side, kept till they have gone by or are well off */
         if (!m.aside) { const s = givesWay(w.manner) ? stepAside(p, v) : null; if (s) m.aside = { ...s, out: t, back: null }; }
@@ -264,18 +271,21 @@ export function createHeed(rules: Rules): Heed {
         }
         const to = far > CLOSE ? angle(p.heading, Math.atan2(-dx, -dz)) : m.yaw;
         const reach = w.reach * (Math.abs(to) > BEHIND ? HEARD : 1) * (m.in ? KEPT : 1);
-        if (far < reach) {
+        const spoken = spokenWith === f.id && far < TALK;
+        if (far < reach || spoken) {
           if (!m.in) { m.in = true; m.since = t; }
           const age = t - m.since - w.wait;
-          want = attending(w, age);
-          m.yaw = clamp(to, -w.neck, w.neck);
+          want = spoken ? 1 : attending(w, age);
+          m.yaw = spoken ? clamp(to, -TALK_NECK, TALK_NECK) : clamp(to, -w.neck, w.neck);
           m.pitch = clamp(Math.atan2(EYE - eyeOf(f), Math.max(far, CLOSE)), -LIFT, LIFT) + bowing(w, age);
         } else m.in = false;
       } else { m.in = false; if (m.aside && m.aside.back === null) m.aside.back = t; }
       m.k += clamp(want - m.k, -dt / w.fall, dt / w.rise);
-      const k = smooth(m.k) * w.share;
+      const k = smooth(m.k) * (spokenWith === f.id ? 1 : w.share);
       if (k < 1e-4) return own;
-      return blend(own, { yaw: m.yaw, pitch: m.pitch, chest: clamp(0.28 * m.yaw, -0.2, 0.2) * w.chest }, k);
+      /* one spoken with turns his body to the speaker as far as his feet let him; another only as his manner has it */
+      const chest = spokenWith === f.id ? clamp(0.5 * m.yaw, -TALK_CHEST, TALK_CHEST) : clamp(0.28 * m.yaw, -0.2, 0.2) * w.chest;
+      return blend(own, { yaw: m.yaw, pitch: m.pitch, chest }, k);
     },
   };
 }

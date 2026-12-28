@@ -286,7 +286,10 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   const saidWho = el('b', ''), saidLine = el('span', ''), saidMark = el('em', '');
   said.append(saidWho, saidLine, saidMark);
   let saidNow = '', saidBy = '';
-  root.append(sight, head, marks, nearLayer, quest, sheet, toast, coach, sung, said, bar);
+  /* F-45: a talk in the scene itself: the words of the one spoken with stand by his head, the rider's answers under them — no panel */
+  const talkBox = el('div', 'rm-talk');
+  talkBox.hidden = true;
+  root.append(sight, head, marks, nearLayer, quest, sheet, toast, coach, sung, said, talkBox, bar);
   let shields: { l: number; t: number; r: number; b: number }[] = [], shieldAge = 0;
   /* the bar's height (one row or two) keeps the line of the first seconds just above it */
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
@@ -697,6 +700,28 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     },
     /** the touch fell on no one: a figure's card is put away (any other sheet stays) */
     hideFigure() { if (showing === 'figure') { delete sheet.dataset.figure; close(); } },
+    /** F-45: the talk with a person of the scene (null — none): what he made of the rider's last answer, his question, the rider's
+     *  possible answers as lines of speech; «Источник» opens his card with the editions and with whose words these are */
+    talk(a: Asked | null, on?: { source(): void; close(): void; report(): void }) {
+      talkBox.hidden = !a;
+      if (!a || !on) { talkBox.replaceChildren(); delete root.dataset.talk; return; }
+      root.dataset.talk = '';
+      const says = el('div', 'rm-talk-says'), opts = el('div', 'rm-talk-opts'), foot = el('div', 'rm-talk-foot');
+      if (a.reply) says.append(el('p', 'rm-talk-reply', `«${tie(a.reply)}»`));
+      if (a.question) says.append(el('p', 'rm-talk-line', `«${tie(a.question.line)}»`));
+      for (const r of a.rumours) says.append(el('p', 'rm-talk-rumour', tie(r)));
+      if (a.question) for (const o of a.question.options) opts.append(button(o.fact ? 'rm-talk-opt' : 'rm-talk-opt rm-talk-hush', o.fact ? `— ${tie(o.label)}` : o.label, o.label, () => a.pick(o.fact)));
+      else if (a.report) opts.append(button('rm-talk-opt rm-talk-go', 'Сложить своё донесение', 'Сложить своё донесение и положить рядом с настоящим', on.report));
+      foot.append(el('span', 'rm-talk-who', a.who), button('rm-talk-src', 'Источник', 'Источник: на чём стоят ответы и чьи это слова', on.source), button('rm-talk-src', 'Отойти', 'Закончить разговор', on.close));
+      talkBox.replaceChildren(says, ...(opts.childElementCount ? [opts] : []), foot);
+    },
+    /** where his head is on the screen now (pixels of the scene's host); `on` false — he is out of the picture */
+    talkAt(x: number, y: number, on: boolean) {
+      const w = root.clientWidth || 1, right = x < w * 0.56;
+      talkBox.style.visibility = on ? 'visible' : 'hidden';
+      talkBox.style.left = `${Math.round(right ? x + 54 : x - 54)}px`; talkBox.style.top = `${Math.round(y)}px`;
+      talkBox.dataset.side = right ? 'right' : 'left';
+    },
     get open() { return !sheet.hidden; },
   };
 }

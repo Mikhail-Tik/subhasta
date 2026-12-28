@@ -49,6 +49,8 @@ import { planArrival } from './arrival';
 import { borrow, placeBuildError } from '../shared/borrow';
 import { PRODUCT_NAME } from '../../brand';
 import { asking } from '../../story/courier/station';
+import { placeAt } from './gait';
+import { TALK } from './heed';
 
 /** The month and day of a scene's ISO date, the year allowed to be negative and expanded ('-000781-09-15': 782 BC). */
 export function partsOfDate(iso: string): { year: number; month: number; day: number } {
@@ -542,8 +544,29 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   }
   const heavy = new Set([...things].filter(([, t]) => t.size > HAND_MAX).map(([id]) => id));
   /* a person's card; one who asks the rider (F-45, story/courier/station.ts) asks in it, and the card is shown anew after an answer */
+  const heedOf = (who: Figure): string | undefined => (heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined);
+  /* F-45: a talk in the scene. One who has something to ask the rider is not opened as a card: he turns to the rider and speaks,
+     his words by his head, the rider's answers under them (ui.talk). His card — the editions, and whose words these are — is one
+     touch away («Источник»); the stationmaster's last line opens the rider's own report beside the real one. */
+  let talkWith: Figure | null = null;
+  const greeted = new Set<string>(), headAt = new THREE.Vector3();
+  const showCard = (who: Figure, sources: boolean): void => {
+    const a = asking(data.id, who.id, () => showCard(who, sources));
+    ui.showFigure(who, heedOf(who), a ? { ...a, reply: '', question: null, ...(sources ? { report: null, rumours: [], left: '' } : {}) } : null);
+    dirty = true;
+  };
+  const talkView = (): void => {
+    const who = talkWith, a = who ? asking(data.id, who.id, () => talkView()) : null;
+    if (!who || !a) { talkWith = null; ui.talk(null); heed?.address(null); dirty = true; return; }
+    heed?.address(who.id);
+    ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => showCard(who, false) });
+    dirty = true;
+  };
+  const endTalk = (): void => { if (talkWith) { talkWith = null; talkView(); } };
   const showWho = (who: Figure): void => {
-    ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined, asking(data.id, who.id, () => showWho(who)));
+    if (asking(data.id, who.id, () => undefined)) { ui.hideFigure(); talkWith = who; greeted.add(who.id); talkView(); return; }
+    endTalk();
+    ui.showFigure(who, heedOf(who), null);
     dirty = true;
   };
   const ui = roomUi(host, data, signal, {
@@ -727,7 +750,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if ((e.target as Element)?.closest?.('input,select,textarea,dialog,[contenteditable]')) return;
     if (e.key === 'Escape' && inHand) { putBack(); ui.show(state, holding, inHand); return; }
     if (e.key === 'Escape' && holding) { holding = ''; eye.release(); commit(state, false); }
-    else if (e.key === 'Escape') ui.hideFigure();
+    else if (e.key === 'Escape') { ui.hideFigure(); endTalk(); }
     if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !holding) { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; }
     /* E: the thing one looks at goes into the hand, and back (the author's choice of 22 Dec; H is the projector's key everywhere) */
     if (e.code === 'KeyE' && !e.ctrlKey && !e.metaKey && holding) { if (inHand) putBack(); else toHand(); ui.show(state, holding, inHand); }
@@ -852,6 +875,23 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       if (dt > 0 && Number.isFinite(went.x)) { const k = Math.min(1, dt * 8); went.vx += ((x - went.x) / dt - went.vx) * k; went.vz += ((z - went.z) / dt - went.vz) * k; }
       went.x = x; went.z = z;
       heed.see({ x, z, space: state.space, open: drawn, afoot, vx: went.vx, vz: went.vz });
+    }
+    /* F-45: one who has a question for the rider speaks when the rider comes up to him on foot; the talk ends when the rider
+       walks off, flies up or takes a thing in hand. His words stand by his head. */
+    if (data.people) {
+      const x = camera.position.x, z = camera.position.z, afoot = !eye.flying && !eye.arriving && !inHand;
+      if (talkWith) { const p = placeAt(talkWith, seconds); if (!afoot || talkWith.space !== state.space || Math.hypot(p.x - x, p.z - z) > TALK) endTalk(); }
+      if (!talkWith && afoot) for (const f of data.people) {
+        if (f.space !== state.space) continue;
+        const p = placeAt(f, seconds), far = Math.hypot(p.x - x, p.z - z);
+        if (far > 4) greeted.delete(f.id);
+        else if (far < 2.3 && !greeted.has(f.id)) { greeted.add(f.id); if (asking(data.id, f.id, () => undefined)?.question) { talkWith = f; talkView(); break; } }
+      }
+      if (talkWith) {
+        const p = placeAt(talkWith, seconds);
+        headAt.set(p.x, (spaceOf(talkWith.space).floor ?? 0) + (talkWith.height ?? 1.7) - 0.05, p.z).project(camera);
+        ui.talkAt((headAt.x * 0.5 + 0.5) * host.clientWidth, (-headAt.y * 0.5 + 0.5) * host.clientHeight, headAt.z < 1 && Math.abs(headAt.x) < 1.1 && Math.abs(headAt.y) < 1.1);
+      }
     }
     if (people) people.update(seconds, state.space, drawn);
     /* H-25: what is said near by, and what is going on there; quiet in flight, with a thing in hand and while a song is sung */
