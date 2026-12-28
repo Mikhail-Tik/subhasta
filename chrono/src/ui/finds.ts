@@ -17,7 +17,9 @@ import { sourceButton } from './source';
 import { type Mark, FindMarks, markUnder } from '../globe/findmarks';
 
 /** The ground's own world, as field3d/view.ts hands it out: its scene and camera, and a place of the map in its metres. */
-export interface GroundWorld { scene: THREE.Scene; camera: THREE.Camera; local(lat: number, lng: number): { x: number; y: number; z: number } | null }
+export interface GroundWorld { scene: THREE.Scene; camera: THREE.Camera; local(lat: number, lng: number): { x: number; y: number; z: number } | null;
+  /** D-74: makes the programs of what is put on the ground, off the frame; settles when they can be drawn */
+  warm?(o: THREE.Object3D): Promise<unknown> }
 export interface FindsActions {
   /** the globe's camera and the canvas both views draw on */
   camera: THREE.Camera;
@@ -70,7 +72,7 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
   host.append(rings);
   const ringOf = new Map<string, HTMLButtonElement>();
   const v = new THREE.Vector3(), eye = new THREE.Vector3();
-  let world: GroundWorld | null = null, land: FindMarks | null = null, film = false;
+  let world: GroundWorld | null = null, land: FindMarks | null = null, film = false, warming = false;
   let now: Moment = { chapterId: ix.chapters[0]?.id ?? '' }, shown: Find[] = [];
 
   const card = el('aside', 'cg-find'); card.hidden = true; card.setAttribute('aria-live', 'polite');
@@ -97,7 +99,11 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
       }
       b.classList.toggle('cg-find-ring-seen', found.has(f.id));
     }
-    if (land) land.set(l);
+    /* D-74: new rings on the ground are shown once their program is made (half a second of a frame without a GPU, the first time) */
+    if (land && land.set(l) && world?.warm && !warming) {
+      const at = land; warming = true; at.group.visible = false;
+      void world.warm(at.group).catch(() => undefined).then(() => { warming = false; if (land === at) { at.group.visible = !film; act.dirty(); } });
+    }
     frame(); act.dirty();
   };
   const refresh = (): void => { shown = findsAt(ix, finds, now); place(); };
@@ -214,7 +220,7 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
       if (w) { land = new FindMarks(46, 0.95); land.group.visible = !film; w.scene.add(land.group); }
       place();
     },
-    filming(on: boolean): void { film = on; if (land) land.group.visible = !on; },
+    filming(on: boolean): void { film = on; if (land && !warming) land.group.visible = !on; },
     open, close,
   };
 }

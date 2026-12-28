@@ -137,6 +137,15 @@ export class Post {
     return made.then(() => { for (const q of r.info.programs ?? []) q.getUniforms(); });
   }
 
+  /** D-74: one frame of the scene drawn into this pass's own target, unseen, behind the haze: the driver makes what it makes only when
+   *  something is first drawn (without a GPU some seconds, ANGLE's pipelines on a GPU), and the first frame the viewer sees no longer
+   *  carries it. Nothing reaches the canvas. */
+  dry(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera): void {
+    const was = r.getRenderTarget();
+    r.setRenderTarget(this.scene);
+    try { r.render(scene, camera); } finally { r.setRenderTarget(was); }
+  }
+
   /** Compile the glow, rays and print for the targets and tone curves render()
    *  will use. No renderer state leaks to the globe during the async wait. */
   async warmPasses(r: THREE.WebGLRenderer): Promise<void> {

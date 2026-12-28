@@ -881,6 +881,11 @@ export class FieldView {
       await breathe();
     }
     if (this.dead) return;
+    /* D-74: and one frame of it drawn unseen, so that the first one seen is not the one the driver prepares (Borodino on foot
+       without a GPU: a first frame of 1.7 s) */
+    try { this.post.dry(this.o.renderer, this.scene, this.camera); } catch { /* the first frame does it */ }
+    await breathe();
+    if (this.dead) return;
     this.layer.classList.add('cg-g-ready');
     this.projection.relief = g;
     this.ready = true;
@@ -2384,8 +2389,10 @@ export class FieldView {
       module owns and disposes, a place of the map in the ground's metres (on its surface), and the measured relief itself. */
   get world(): { scene: THREE.Scene; camera: THREE.Camera; relief: Ground | null; local(lat: number, lng: number): { x: number; y: number; z: number } | null; touch(clientX: number, clientY: number): { lat: number; lng: number } | null;
     /* a scene after a painting (field3d/scene.ts): the ground's light and clock for its figures, a town's street and houses to stand clear of */
-    shared: Record<string, THREE.IUniform> | null; street(id: string): { x: number; z: number; bearing: number } | null; solid(x: number, z: number): boolean } {
+    shared: Record<string, THREE.IUniform> | null; street(id: string): { x: number; z: number; bearing: number } | null; solid(x: number, z: number): boolean;
+    warm(o: THREE.Object3D): Promise<unknown> } {
     return { scene: this.scene, camera: this.camera, relief: this.ground, shared: this.light,
+      warm: (o: THREE.Object3D): Promise<unknown> => this.post.warm(this.o.renderer, o, this.camera, this.scene),
       street: (id) => this.city?.streetEye(id) ?? null, solid: (x, z) => this.city?.solidAt(x, z) ?? false, touch: (cx, cy) => {
       /* the place of the land under a point of the screen (a touch as an answer) */
       const g = this.ground, r = this.o.renderer.domElement.getBoundingClientRect();
