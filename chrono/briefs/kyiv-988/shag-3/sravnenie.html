@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Крещение Руси · Сравнение кадров</title>
+<style>
+:root{color-scheme:dark;background:#161716;color:#f7ebd6;font:16px/1.45 system-ui,sans-serif}
+body{margin:0 auto;max-width:2200px;padding:clamp(15px,3vw,60px)}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{flex:auto}
+p,h1{margin:.15em 0}
+h1{font:normal clamp(32px,3.6vw,61px)/1.1 Georgia,serif}
+header p,figcaption,footer{font-size:14px;color:#d9c5a7}
+button,select{font:inherit;color:inherit;background:#2b2925;border:1px solid #74624d;padding:.56em .95em;border-radius:7px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{background:#f3d3a3;color:#221f19}
+a{color:#ffda99;text-underline-offset:.27em}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
+figure{margin:0}figcaption{margin:0 0 7px}img{display:block;width:100%;aspect-ratio:16/9;background:#222}
+nav{margin-top:30px}footer{border-top:1px solid #5c513f;padding-top:1em}
+#position{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:850px){section{grid-template-columns:1fr}nav{gap:6px}button,select{font-size:14px}}
+</style>
+<header>
+  <div><h1>Крещение Руси</h1><p>Киев · 988 год по летописи · 06:30</p></div>
+  <a href="put.mp4">Весь путь</a><a href="repliki.md">Реплики</a><a href="../istochniki.md">Источники</a>
+</header>
+<nav aria-label="Кадры">
+<button id="prev">Предыдущий</button><select aria-label="Выбрать кадр"></select><button id="next">Следующий</button>
+<button aria-pressed="false" id="guide">Рядом с гонцом</button><span id="position"></span>
+</nav>
+<section aria-label="Кадры для сравнения">
+<figure><figcaption></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+<figure><figcaption></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+</section>
+<footer><span>Откройте любой кадр в полном размере. Клавиши ← и → меняют пару.</span><a href="last-belt.jpg">Оригинал кадра гонца</a></footer>
+<script>
+const entries=[
+ ['after','Общий вид с воды'],['title','Название'],['water','Вода вблизи'],
+ ['mother','Мать'],['little-son','Мальчик'],['grandfather','Старик в воде'],['sister','Девушка'],['cold','Женщина в реке'],['uncle','Мужчина с ребёнком'],
+ ['start','Начало спуска'],['descent','Вид со спины'],['elder','Старик у поворота'],['perun','Щепка'],
+ ['reveal','Первый взгляд на реку'],['bend','Ниже по тропе'],['guard','Дружинник'],['birches','Под берёзами'],
+ ['potter','Гончар'],['find','Пряслице'],['woman','Мать на берегу'],['help','Ребёнок на руках'],
+ ['foreshore','У кромки воды'],['shoes','Снять обувь'],['touch','Пальцы в воде'],['enter','Вход в реку'],
+ ['before-turn','В реке до поворота'],['river','Взгляд на берег'],['bank','Сын в толпе']
+];
+const choose=document.querySelector('select'),guide=document.querySelector('#guide');
+for(const [id,label] of entries)choose.add(new Option(label,id));
+function frame(){
+  const ref=guide.getAttribute('aria-pressed')==='true';
+  const [id,label]=entries[choose.selectedIndex];
+  document.querySelectorAll('figure').forEach((f,i)=>{
+    const url=i?'after/'+id+'.jpg':ref?'last-belt.jpg':'before/'+id+'.jpg';
+    const alt=i?'Шаг 3 · '+label:ref?'Гонец · codex/astra-g1':'Шаг 2 · '+label;
+    f.querySelector('figcaption').textContent=alt;
+    const img=f.querySelector('img');img.src=url;img.alt=alt;f.querySelector('a').href=url;
+  });
+  document.querySelector('#position').textContent=(choose.selectedIndex+1)+' / '+entries.length;
+}
+function step(d){
+  const lo=guide.getAttribute('aria-pressed')==='true'?3:0,size=lo?6:entries.length;
+  choose.selectedIndex=lo+(choose.selectedIndex-lo+d+size)%size;frame();
+}
+guide.onclick=()=>{
+  const on=guide.getAttribute('aria-pressed')!=='true';
+  guide.setAttribute('aria-pressed',String(on));
+  if(on&&(choose.selectedIndex<3||choose.selectedIndex>8))choose.selectedIndex=3;
+  frame();
+};
+choose.onchange=()=>{if(choose.selectedIndex<3||choose.selectedIndex>8)guide.setAttribute('aria-pressed','false');frame();};
+document.querySelector('#prev').onclick=()=>step(-1);
+document.querySelector('#next').onclick=()=>step(1);
+document.onkeydown=e=>{
+  if(e.target===choose)return;
+  if(e.key==='ArrowLeft')step(-1);
+  if(e.key==='ArrowRight')step(1);
+};
+frame();
+</script>
+</html>
