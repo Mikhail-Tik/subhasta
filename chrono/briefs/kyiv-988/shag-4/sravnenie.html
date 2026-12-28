@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Крещение Руси · С одной точки</title>
+<style>
+:root{color-scheme:dark;background:#191b19;color:#f5eddf;font:16px/1.45 system-ui,sans-serif}
+body{margin:auto;padding:clamp(14px,2.2vw,42px);max-width:2250px}
+header,nav,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header div{flex:auto}
+p,h1{margin:0}
+h1{font:400 clamp(32px,3vw,58px)/1.18 Georgia,serif}
+p,footer,figcaption,#count{color:#cbbca8;font-size:14px}
+button,select{color:inherit;background:#272923;border:1px solid #776449;border-radius:6px;padding:.55em .85em;font:inherit;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{color:#281b14;background:#f4d6a3}
+nav{margin:24px auto 14px}#count{margin-left:auto}
+a{color:#ffda99;text-underline-offset:.28em}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1vw}figure{margin:0;position:relative}
+figcaption{padding:0 0 7px}img{display:block;width:100%;aspect-ratio:16/9;background:#222}
+main.wipe{display:block;position:relative}
+.wipe figure+figure{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+.wipe figure+figure figcaption{text-align:right}
+#scrub{width:100%;margin:0;accent-color:#ffc476;cursor:ew-resize}
+#line{border-left:2px solid #ffeecc;position:absolute;top:27px;bottom:0;left:var(--cut);pointer-events:none}
+footer{margin-top:18px;padding-top:10px;border-top:1px solid #594b3b}
+@media(max-width:850px){main{grid-template-columns:1fr}nav{gap:6px}button,select{font-size:14px}}
+</style>
+<header>
+<div><h1>Крещение Руси</h1><p>Киев · 988 год по летописи · 06:30</p></div>
+<a href="put.mp4">Последняя минута со звуком</a><a href="../istochniki.md">Источники</a>
+</header>
+<nav aria-label="Выбор кадра">
+<button id="prev">Назад</button><select aria-label="Кадр"></select><button id="next">Дальше</button>
+<button id="switch" aria-pressed="false">Совместить</button><span id="count"></span>
+</nav>
+<main>
+<figure><figcaption></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+<figure><figcaption></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+<div id="line" hidden></div>
+</main>
+<input id="scrub" aria-label="Граница сравнения" type="range" min="0" max="100" value="50" hidden>
+<footer>Нажмите на снимок, чтобы открыть 1920 × 1080. Клавиши ← и → меняют пару. В режиме совмещения потяните ползунок под кадром.</footer>
+<script>
+const pairs=[
+ [
+  "mother",
+  "Мать с ребёнком в воде"
+ ],
+ [
+  "elder",
+  "Старик у поворота"
+ ],
+ [
+  "potter",
+  "Гончар"
+ ],
+ [
+  "little-son",
+  "Мальчик"
+ ],
+ [
+  "priest-1",
+  "Священник"
+ ],
+ [
+  "woman",
+  "Мать на дороге"
+ ],
+ [
+  "grandfather",
+  "Старик в воде"
+ ],
+ [
+  "wide",
+  "Общий вид на берег"
+ ],
+ [
+  "water",
+  "Рука под водой"
+ ],
+ [
+  "linen",
+  "Мокрое полотно"
+ ],
+ [
+  "touch",
+  "Первое касание"
+ ],
+ [
+  "hand",
+  "Капли на пальцах"
+ ],
+ [
+  "reveal",
+  "Первый взгляд на реку"
+ ],
+ [
+  "rail",
+  "У перил"
+ ],
+ [
+  "slope",
+  "На склоне"
+ ],
+ [
+  "forest",
+  "Между берёзами"
+ ],
+ [
+  "branch",
+  "Отвести ветку"
+ ],
+ [
+  "trunk",
+  "Поворот тропы"
+ ],
+ [
+  "roof0",
+  "Солома"
+ ],
+ [
+  "roof1",
+  "Тёс"
+ ],
+ [
+  "roof2",
+  "Дёрн"
+ ],
+ [
+  "enter",
+  "Вход в реку"
+ ],
+ [
+  "turn",
+  "Взгляд на берег"
+ ]
+];
+const menu=document.querySelector('select'),main=document.querySelector('main');
+const switcher=document.querySelector('#switch'),scrub=document.querySelector('#scrub');
+for(const [id,label] of pairs)menu.add(new Option(label,id));
+function frame(){
+  const [id,label]=pairs[menu.selectedIndex];
+  document.querySelectorAll('figure').forEach((el,i)=>{
+    const url=(i?'after/':'before/')+id+'.jpg',caption=(i?'Шаг 4':'Шаг 3')+' · '+label;
+    el.querySelector('figcaption').textContent=caption;
+    const img=el.querySelector('img');
+    img.alt=caption;img.src=el.querySelector('a').href=url;
+  });
+  document.querySelector('#count').textContent=(menu.selectedIndex+1)+' / '+pairs.length;
+  history.replaceState(null,'','#'+id);
+}
+function step(by){menu.selectedIndex=(menu.selectedIndex+by+pairs.length)%pairs.length;frame()}
+menu.onchange=frame;
+switcher.onclick=()=>{
+  const on=main.classList.toggle('wipe');
+  scrub.hidden=document.querySelector('#line').hidden=!on;
+  switcher.textContent=on?'Показать рядом':'Совместить';
+  switcher.setAttribute('aria-pressed',String(on));
+};
+scrub.oninput=()=>main.style.setProperty('--cut',scrub.value+'%');
+document.querySelector('#prev').onclick=()=>step(-1);
+document.querySelector('#next').onclick=()=>step(1);
+document.onkeydown=e=>{
+  if(e.target===menu||e.target===scrub)return;
+  if(e.key==='ArrowLeft')step(-1);
+  if(e.key==='ArrowRight')step(1);
+};
+menu.selectedIndex=Math.max(0,pairs.findIndex(([id])=>id===location.hash.slice(1)));
+scrub.oninput();frame();
+</script>
+</html>
