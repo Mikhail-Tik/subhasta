@@ -199,7 +199,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const remeasure = (): void => {
     if (measureQueued) return;
     measureQueued = true;
-    if (ground && fieldLayout) fieldLayout.observe(document.documentElement);
+    // Opening the ground also refreshes the plan before FieldView exists.
+    if ((ground || stage.battle) && fieldLayout) fieldLayout.observe(document.documentElement);
     else requestAnimationFrame(readInsets);
   };
   // A resize can also start the strip's bottom transition. Use its
