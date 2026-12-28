@@ -1464,7 +1464,7 @@
 - owner: codex-opus · 2026-12-28 UTC
 - branch: `codex-opus/L-93-centre` (от `codex-opus/L-81-withdrawal`)
 - evidence: `chrono/src/data/eras/1812/battles.generated.json`, `borodino.units`: из русских корпусов есть 2-й, 3-й, 7-й и части 8-го; 4-го (Остермана-Толстого), 6-го (Дохтурова), 5-го (кроме одной записи гвардейской пехоты), 2-го, 3-го и 4-го кавалерийских нет. Между Горками и батареей Раевского на земле 1:1 русских войск не видно, батарею после полудня защищать некому.
-- files: `data/research/v40/raw/battles.json`, сгенерированные `chrono/src/data/eras/1812/{battles,depth.sources}.generated.json`, новый `chrono/tests/borodino-centre.test.ts`, `chrono/src/field3d/army.ts` (если понадобится), `audit/2026-12-28/l93-*`
+- files: `data/research/v40/raw/battles.json`, сгенерированные `chrono/src/data/eras/1812/{battles,depth.sources}.generated.json`, новый `chrono/tests/borodino-centre.test.ts`, `chrono/src/field3d/army.ts`, `chrono/src/core/battle.ts` (`holds`: резерв ждёт вызова), `chrono/tests/borodino-withdrawal.test.ts`, `audit/2026-12-28/l93-*`
 - accept: каждый корпус — с местом и часом по печатному источнику (Военная энциклопедия, т. 5, с. 19–31; Богданович, т. 2; рапорты), отметка S или V; численность — только с источником; бюджет кадра прежний.
 
 ### L-82 P1 Батарея Раевского. Колёса передка входят в склон
