@@ -8,6 +8,7 @@ import type { City } from '../city';
 import { gateResidents } from '../life';
 import { Workshop } from './workshop';
 import { petersburg, moscow, moscowShops, approach } from './streets';
+import { parisCourt } from './paris';
 import { winterSquare } from './winter';
 import { dnieperGate, roadside, smolensk } from './smolensk';
 
@@ -48,6 +49,7 @@ export function buildCapitals(scene: THREE.Scene, g: Ground, id: string, m?: Mas
   const shopKit = new Workshop(g), shopsAt = m && id === 'moscow' ? moscowShops(shopKit, m) : [];
   const shopsBurn = shopsAt.length ? Math.min(...shopsAt.map((s) => blazes.filter((q) => Math.hypot(q.x - s.x, q.z - s.z) < q.r).reduce((a, q) => Math.min(a, q.from), Infinity))) : Infinity;
   const unpave = id === 'petersburg' ? approach(scene) :
+    id === 'paris-1812' ? parisCourt(scene) :
     id === 'smolensk' && m ? smolensk(scene, kit, m) : null;
   const gate = id === 'smolensk' && m ? dnieperGate(m) : undefined;
   if (gate) roadside(kit,gate);
