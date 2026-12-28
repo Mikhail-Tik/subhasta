@@ -28,6 +28,7 @@ import { asideOfBrooks, onDryGround, wetAt } from './shared/dryground';
 import { type Bend, type Block, block as groundBlock, blockOf, goRound, MOST_ASIDE, onBend, standAside, Taking, touch, turnsOf } from './shared/elbowroom';
 import { both, type Cut as Through, cutOf as wayCut, type Goer, openFor, type Standing, type Way as Opening } from './shared/passage';
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
+import { marksOf, powderAfter, roadIn } from './shared/worn';
 import { EDGE } from './river';
 import type { Ground } from './ground';
 import { NIGHTS } from './night';
@@ -140,6 +141,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Живой строй — реконструкция: шеренга гнётся под огнём, хвост колонны растягивается, отбитый батальон отходит толпой, двое из ряда идут к перевязке и возвращаются. Кто именно, когда и сколько — наше допущение.',
   'Проход линий — реконструкция: батальон или эскадрон на месте пропускает своих сквозь строй — ряды на пути отходят за соседей или раздвигаются — и смыкается за ними. Где и когда — следует из путей в записях, кто именно и как — наше допущение.',
   'Волны атаки — реконструкция. Об атаке на флеши источник говорит: головные части французских колонн, поражаемые картечью и огнём егерей, «были опрокинуты в лес несколько раз» (М. И. Богданович. История Отечественной войны 1812 года. Т. 2. СПб., 1859, с. 178). Поэтому батальон первой линии наступающей части идёт вперёд, останавливается под огнём, подаётся назад, откатывается толпой и снова строится на своём месте. Который, когда, сколько раз и на сколько шагов — наше допущение; место и минута записи не меняются.',
+  'Следы похода и боя — реконструкция: у каждого своя мера пыли, выгоревшего сукна и пороховой копоти, у немногих нет кивера или видна повязка; цвета формы — по источнику. О пыли под Смоленском пишет очевидец, художник Х. В. Фабер дю Фор: колонны на дальних холмах поднимали «вихри пыли» (изд. 1895 г., с. 85, перевод редакции). Кто именно и сколько — наше допущение.',
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
   'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, залп каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
@@ -218,6 +220,8 @@ export class Army {
   readonly ledger: SideLedger[] = [];
   /* minute by minute: whether a unit stands engaged (its skirmishers out); the field's minutes */
   private engagedGrid: Uint8Array[] = [];
+  /* L-90: the minutes each unit has been in the fire so far, minute by minute */
+  private firedGrid: Uint16Array[] = [];
   private lastSec = 0;
   /** the nearest enemy of every unit, minute by minute, m (1500: farther) */
   private nearGrid: Float32Array[] = [];
@@ -234,6 +238,7 @@ export class Army {
     private readonly works: Seat[] = []) {
     const plates = [...ix.uniforms.values()];
     const day0 = isoToJdn(b.date.start), day1 = isoToJdn(b.date.end ?? b.date.start);
+    (crowd.uniforms.uRoad!.value as THREE.Vector4).set(...roadIn(Number(b.date.start.slice(5, 7))));   // the ground they have marched over
     const rows = new Map<string, number>();
     let paletteRow = firstRow;
     const rowOf = (p: UniformPlate | null): number => {
@@ -1257,6 +1262,12 @@ export class Army {
       : { ...still, x: to.x, z: to.z, yaw, form, formTo: 'open', blend: out.k, yawTo: lay, toX: ax - to.x, toZ: az - to.z, span: OUT, gait: 'halt' };
   }
 
+  /* L-90: how much of the day's fire a part has behind it, 0…1: its unit's minutes in the fire; those who stood behind the first line, a quarter of them */
+  private fought(a: ArmyUnit, p: Part, sec: number): number {
+    const grid = this.firedGrid[this.index.get(a) ?? -1]; if (!grid) return 0;
+    return powderAfter(grid[Math.min(grid.length - 1, Math.max(0, Math.floor(sec / 60) - this.gridFrom))]! * (p.first ? 1 : 0.25));
+  }
+
   /* how far out a unit's skirmishers are at a second: 0 with the battalion, 1 out; two minutes to go out or to come back: the
      share of the last two minutes the unit has stood engaged */
   private skirmishOut(a: ArmyUnit, sec: number): { k: number; back: boolean } {
@@ -1313,6 +1324,7 @@ export class Army {
       if (m - from < 5) grid.fill(0, from, Math.min(m, minutes));
       from = m + 1;
     }
+    this.firedGrid = this.engagedGrid.map((grid) => { const out = new Uint16Array(grid.length); for (let m = 0, n = 0; m < grid.length; m++) out[m] = n += grid[m]!; return out; });
     /* the ceilings, and each unit's curve under them */
     const drawn = new Map<FactionId, number>();
     for (const a of this.units) drawn.set(a.u.side, (drawn.get(a.u.side) ?? 0) + a.men + a.gunners);
@@ -1404,6 +1416,7 @@ export class Army {
         const { pose, engaged, home } = poses[k]!, foot = p.kind === 'foot';
         const volley = !engaged || (foot && this.away(p, sec)) ? undefined : foot ? this.fired(p, sec) : this.beat(p, sec);
         if (volley !== undefined) pose.volley = volley;
+        pose.fought = this.fought(a, p, sec);
         this.crowd.set(p.row, pose);
         if (!near) return;
         const x = pose.x, z = pose.z;
@@ -1532,6 +1545,7 @@ export class Army {
       const lx = near ? c * (near.x - pose.x - ox) + sn * (near.z - pose.z - oz) : 0;
       const men = want === 'gun' ? Array.from({ length: alive }, (_, k) => k) : near ? frontMen(form, alive, lines, lx) : [0];
       for (const m of men) {
+        if (men.length > 1 && marksOf(seedOf(part.row, m), pose.fought ?? 0).hatless) continue;   // L-90: he has no headgear to lend
         const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
         const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seedOf(part.row, m), spec.kind === 'horse'), ax = sx + w.x, az = sl.z + w.z;
         const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * ax - sn * az, z = on ? on.z : pose.z + oz + sn * ax + c * az;
