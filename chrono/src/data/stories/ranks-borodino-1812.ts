@@ -31,8 +31,8 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   const spot = (right: number, behind: number): [number, number] => [right * c - behind * s, right * s + behind * c];
   const ahead = spot(0, -160), id = (m: Around): string => `r${m.row}m${m.man}`;
   const wait = (text: string, secs?: number): Doing => ({ act: 'wait', note: ours(text, OURS, BOG), ...(secs ? { for: secs } : {}) });
-  const left = mateAt(mates, -0.62, 0), right = mateAt(mates, 0.62, 0), frontL = mateAt(mates, -0.62, -0.66), front = mateAt(mates, 0, -0.66);
-  const cast = new Set([left, right, frontL, front].filter((m): m is Around => !!m));
+  const left = mateAt(mates, -0.62, 0), right = mateAt(mates, 0.62, 0), frontL = mateAt(mates, -0.62, -0.66), frontR = mateAt(mates, 0.62, -0.66), front = mateAt(mates, 0, -0.66);
+  const cast = new Set([left, right, frontL, frontR, front].filter((m): m is Around => !!m));
   const people: Figure[] = mates.map((m): Figure => {
     const tall = 1.7 + 0.14 * own01(m.row, m.man, 1), years = 21 + Math.floor(25 * own01(m.row, m.man, 2));
     const f: Figure = { id: id(m), space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [m.x - me.x, m.z - me.z], turn, height: +tall.toFixed(2), years,
@@ -57,22 +57,29 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
       { t: 21, face: [0, 0], does: wait('Глянул на вас.') },
       { t: 28, face: ahead, does: { act: 'look-out', at: ahead, note: ours('Снова смотрит вперёд, на дым.', OURS, BOG) } },
       { t: 44, does: 0 }] } } });
+  /* the man before the neighbour crosses himself a little after him: from behind it is his bowed head and his hand at the shoulder that are seen */
+  if (frontL) stories.push({ id: 'cross-too', round: 58,
+    tells: ours('Глядя на соседа, крестится и гренадер первой шеренги.', 'Любенков, с. 37: «солдаты перекрестились» — о других солдатах того же боя. Место и жест — наши.', LYU),
+    cast: { [id(frontL)]: { steps: [
+      { t: 0, face: ahead, does: wait('Ждёт.') },
+      { t: 30, does: { act: 'cross-self', note: ours('Крестится.', 'Любенков, с. 37, — о других солдатах того же боя. Место и жест — наши.', LYU) } },
+      { t: 41, face: ahead, does: 0 }] } } });
   if (right) stories.push({ id: 'smoke', round: 47,
     tells: ours('Сосед справа всматривается в дым над флешами.', OURS, BOG),
     cast: { [id(right)]: { steps: [
       { t: 0, face: ahead, does: { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) } },
       { t: 15, face: spot(6, -6), does: wait('Повернул голову на звук справа.') },
       { t: 24, face: ahead, does: wait('Ждёт.') }] } } });
-  if (frontL && front) stories.push({ id: 'word', round: 66,
+  if (frontR && front) stories.push({ id: 'word', round: 66,
     tells: ours('Двое в первой шеренге переговариваются вполголоса.', 'Слова не записаны. Место и жест — наши.', BOG),
     cast: {
-      [id(frontL)]: { steps: [
+      [id(frontR)]: { steps: [
         { t: 0, face: ahead, does: wait('Ждёт.') },
         { t: 12, face: id(front), does: { act: 'talk', with: id(front), note: ours('Говорит соседу. Слова не записаны.', OURS, BOG) } },
         { t: 24, face: ahead, does: 0 }] },
       [id(front)]: { steps: [
         { t: 0, face: ahead, does: wait('Ждёт.') },
-        { t: 13, face: id(frontL), does: wait('Слушает, не поворачиваясь всем телом.') },
+        { t: 13, face: id(frontR), does: wait('Слушает, не поворачиваясь всем телом.') },
         { t: 25, face: ahead, does: 0 }] },
     } });
   stories.push({ id: 'unter', round: 84,

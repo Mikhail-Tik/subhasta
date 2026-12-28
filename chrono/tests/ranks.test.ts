@@ -94,7 +94,7 @@ describe('the men about him at Borodino', () => {
     expect(unter.note.basis).toMatch(/не записано/);
     /* his way lies before the front rank and behind nothing: between the rank and whatever stands before it */
     for (const s of walk.steps) for (const [x, z] of s.by ?? []) expect(frameOf({ x: 0, z: 0, yaw: place.me.yaw }, { x, z }).behind).toBeCloseTo(-RANK - 1.35, 5);
-    expect(c.v.tales.stories.map((s) => s.id)).toEqual(['cross', 'smoke', 'word', 'unter']);
+    expect(c.v.tales.stories.map((s) => s.id)).toEqual(['cross', 'cross-too', 'smoke', 'word', 'unter']);
   });
 
   it('his own: the infantry musket of 1808 and the coat\'s own cloth and cuff', () => {

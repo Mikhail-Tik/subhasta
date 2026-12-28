@@ -925,6 +925,8 @@ export class FieldView {
     this.layer.classList.add('cg-g-ready');
     this.projection.relief = g;
     this.ready = true;
+    /* F-44, until there is a button for it: «?ranks» in the address puts the viewer into the ranks of the nearest post as the ground opens */
+    if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('ranks')) void this.standAtPost();
     this.last = 0;
     this.descentAsk = !!this.o.descent;
   }
