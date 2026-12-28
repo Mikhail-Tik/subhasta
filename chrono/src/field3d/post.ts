@@ -160,15 +160,30 @@ export class Post {
     await Promise.all(passes);
   }
 
-  render(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, time: number): void {
-    r.getDrawingBufferSize(this.size);
-    const w = Math.max(2, Math.round(this.size.x * this.scale)), h = Math.max(2, Math.round(this.size.y * this.scale));
+  // Allocate the real first targets during preparation, without resizing
+  // the shared canvas while it still shows the plan.
+  reserve(r: THREE.WebGLRenderer, width: number, height: number): void {
+    this.fit(width, height);
+    r.initRenderTarget(this.scene);
+    r.initRenderTarget(this.a);
+    r.initRenderTarget(this.b);
+    if (this.raysOn) r.initRenderTarget(this.r);
+  }
+
+  private fit(width: number, height: number): void {
+    const w = Math.max(2, Math.round(width * this.scale)), h = Math.max(2, Math.round(height * this.scale));
     if (this.scene.width !== w || this.scene.height !== h) {
       this.scene.setSize(w, h);
       this.a.setSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
       this.b.setSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
       this.r.setSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
     }
+  }
+
+  render(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, time: number): void {
+    r.getDrawingBufferSize(this.size);
+    this.fit(this.size.x, this.size.y);
+    const { width: w, height: h } = this.scene;
     const was = r.getRenderTarget();
     r.setRenderTarget(this.scene);
     r.clear();

@@ -72,7 +72,11 @@ import { buildRoads, buildWorks, castleCut, prepareWorks, roadMaterial, workGrou
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
 /** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
-const breathe = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
+const breathe = (): Promise<void> => new Promise((resume) => {
+  // Build between paints rather than stacking all tasks on the next input.
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(() => resume(), { timeout: 32 });
+  else setTimeout(resume, 0);
+});
 
 /** a line of speech in rows of about `n` letters */
 const wrapWords = (text: string, n: number): string[] => text.split(' ').reduce<string[]>((rows, w) => { const last = rows[rows.length - 1]; if (last !== undefined && last.length + w.length < n) rows[rows.length - 1] = `${last} ${w}`; else rows.push(w); return rows; }, []);
@@ -824,6 +828,22 @@ export class FieldView {
        is warmed with the rest and not on the frame it is first drawn in */
     await this.furnish();
     if (this.dead) return;
+    // These maps are complete. Submit them before shader linking and
+    // ground shadows, never on the first walking frame.
+    const renderer = this.o.renderer;
+    renderer.initTexture(g.heightTex);
+    renderer.initTexture(g.coverTex);
+    renderer.initTexture(g.poolTex);
+    renderer.initTexture(cover.tex);
+    await breathe(); if (this.dead) return;
+    const size = renderer.getSize(this.size);
+    const ratio = this.resolution.ratio(size.x, size.y, window.devicePixelRatio);
+    this.post.scale = this.resolution.scale;
+    this.post.reserve(renderer, Math.floor(size.x * ratio), Math.floor(size.y * ratio));
+    // Prime the same cell cache that follows the camera on foot. A changed
+    // arrival point is re-evaluated normally in frame().
+    this.trees.update(this.camera.position);
+    await breathe(); if (this.dead) return;
     // The terrain shadow and the full-screen passes have their own scenes.
     // Compile them with their real targets before the first step on the ground.
     try {
