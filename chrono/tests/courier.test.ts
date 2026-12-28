@@ -10,7 +10,10 @@ import { meadow } from '../src/field3d/courier/meadow';
 import { course } from '../src/field3d/courier/course';
 import { column } from '../src/field3d/courier/formation';
 import { Journey } from '../src/field3d/courier/journey';
-import { surfaceHeight } from '../src/field3d/courier/land';
+import { fires } from '../src/field3d/courier/camp';
+import { team } from '../src/field3d/courier/team';
+import { middle } from '../src/field3d/courier/middle';
+import { floorAt, land, surfaceHeight } from '../src/field3d/courier/land';
 import { legs } from '../src/field3d/courier/legs';
 import { canStand, headings, mountTime, origin, pass, Ride, tick, type Obstacle, type Gait } from '../src/field3d/courier/ride';
 
@@ -302,5 +305,30 @@ describe('G-1 · bridle and hair buffers', () => {
     const normal = new T.Vector3().fromBufferAttribute(g.attributes.normal, n + 8 * 8);
     expect(normal.length()).toBeCloseTo(1, 6);
     expect(tangent.dot(normal)).toBeCloseTo(0, 6);
+  });
+});
+
+describe('G-1 · the road edge', () => {
+  it('seats the centre and perimeter of every fire on the rendered triangles', () => {
+    const ground = land(morning({ value: 0 }), {});
+    const cast = new T.Raycaster();
+    const start = new T.Vector3(), down = new T.Vector3(0, -1, 0);
+    expect(fires).toHaveLength(7);
+    for (const [x, z] of fires) for (const [dx, dz] of [[0, 0], [.83, 0], [-.83, 0], [0, .83], [0, -.83]]) {
+      cast.set(start.set(x + dx, 10, z + dz), down);
+      const hit = cast.intersectObject(ground)[0];
+      expect(floorAt(x + dx, z + dz)).toBeCloseTo(hit.point.y, 5);
+    }
+  });
+
+  it('refines the horse and driver without moving the original silhouette at range', () => {
+    const base = middle(true), near = team();
+    expect(near.index!.count).toBe(4 * base.index!.count);
+    const original = base.attributes.position;
+    expect(near.attributes.position.array.slice(0, original.array.length)).toEqual(original.array);
+    const delta = near.attributes.bend;
+    expect(delta.array.every(Number.isFinite)).toBe(true);
+    expect(delta.array.some(x => Math.abs(x) > .003)).toBe(true);
+    expect(delta.array.slice(0, original.array.length).every(x => x === 0)).toBe(true);
   });
 });

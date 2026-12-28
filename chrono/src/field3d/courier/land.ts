@@ -15,11 +15,26 @@ export function surfaceHeight(x: number, z: number) {
   return rise(x, z) + y;
 }
 
+const divisions = 244;
+const ground = (v: number) => v * (.013 + .987 * (v / 250) ** 2);
+const grid = Array.from({ length: divisions + 1 }, (_, i) => ground((i / divisions - .5) * 500));
+
+// Match the two triangles of the rendered plane, even on the coarse
+// downhill cells beyond the camp. Only used while placing scenery.
+export function floorAt(x: number, z: number) {
+  const cell = (v: number) => T.MathUtils.clamp(grid.findIndex(p => p >= v) - 1, 0, divisions - 1);
+  const i = cell(x), j = cell(z), a = grid[i], b = grid[i + 1], c = grid[j], d = grid[j + 1];
+  const u = (x - a) / (b - a), v = (z - c) / (d - c);
+  const l = surfaceHeight(a, d), r = surfaceHeight(b, c);
+  return u + v < 1
+    ? (1 - u - v) * surfaceHeight(a, c) + u * r + v * l
+    : (u + v - 1) * surfaceHeight(b, d) + (1 - u) * l + (1 - v) * r;
+}
+
 export function land(u: Air, maps: Wardrobe['maps']) {
-  const g = new T.PlaneGeometry(500, 500, 244, 244).rotateX(-Math.PI / 2);
+  const g = new T.PlaneGeometry(500, 500, divisions, divisions).rotateX(-Math.PI / 2);
   const p = g.getAttribute('position');
   // Concentrate the grid at the hooves. Only the far hills need metre cells.
-  const ground = (v: number) => v * (.013 + .987 * (v / 250) ** 2);
   for (let i = 0; i < p.count; i++) {
     const x = ground(p.getX(i)), z = ground(p.getZ(i));
     p.setXYZ(i, x, surfaceHeight(x, z), z);
@@ -188,7 +203,19 @@ export const woodland = forest();
 
 export function wood(u: Air) {
   const vertices: number[] = [], uv: number[] = [], idx: number[] = [], radii: number[] = [];
+  // Nearby silhouettes need a trunk with real thickness. A narrow strip
+  // on the crown's plane disappeared edge-on, especially against the fog.
+  const trunks: number[] = [], rings: number[] = [];
   for (const {x, y, z, w, h} of woodland) {
+    if (Math.hypot(x - 9, z + 11) < 62) {
+      for (const t of [0, .18, .46, .73]) for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4, r = (.064 + .051 * w) * (1.3 - 1.28 * t);
+        trunks.push(x + .145 * t * Math.sin(x) + r * Math.cos(a), y + h * t, z + r * Math.sin(a));
+        if (t === .73) continue;
+        const p = trunks.length / 3 - 1, q = i === 7 ? p - 7 : p + 1;
+        rings.push(p, p + 8, q, q, p + 8, q + 8);
+      }
+    }
     const j = vertices.length / 3;
     vertices.push(x - w, y, z, x + w, y, z, x - w, y + h, z, x + w, y + h, z);
     uv.push(-1, 0, 1, 0, -1, 1, 1, 1);
@@ -199,7 +226,7 @@ export function wood(u: Air) {
   geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
   geo.setAttribute('extent', new T.Float32BufferAttribute(radii, 1));
   geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
-  return new T.Mesh(geo, new T.ShaderMaterial({
+  const wood = new T.Mesh(geo, new T.ShaderMaterial({
     uniforms: u, side: T.DoubleSide,
     // Keep the seed in grove space. An oblique look down the road
     // must not turn the distant trees into a row of thin edge-on strips.
@@ -226,4 +253,14 @@ export function wood(u: Air) {
       if(r+.77*shade>1.26 && abs(coord.x)>.06*(1.-coord.y))discard;
       paint(air(vec3(.048,.074,.085)+shade*.107,pos));
     }`}));
+  const stems = new T.BufferGeometry();
+  stems.setAttribute('position', new T.Float32BufferAttribute(trunks, 3)); stems.setIndex(rings);
+  wood.add(new T.Mesh(stems, new T.ShaderMaterial({
+    uniforms: u, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
+      void main(){
+        float furrow=n(vec2(dot(pos.xz,vec2(25.,18.)),pos.y*2.4));
+        paint(air(vec3(.08,.069,.061)*(.57+.65*furrow),pos));
+      }`,
+  })));
+  return wood;
 }

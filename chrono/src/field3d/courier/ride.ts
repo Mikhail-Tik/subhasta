@@ -23,7 +23,7 @@ export const smooth = (x: number) => {
 const mix = (a: number, b: number, f: number) => a + (b - a) * f;
 const approach = (v: number, x: number, d: number) => v + Math.min(d, Math.max(-d, x - v));
 
-const trunks: Obstacle[] = woodland.map(({ x, z, w }) => [x, z, .06 * w, true]);
+const trunks: Obstacle[] = woodland.map(({ x, z, w }) => [x, z, .13 + .067 * w, true]);
 const byBank = new Map<number, Obstacle[]>();
 for (const tree of trunks) {
   const ix = Math.floor(tree[0] / 8), iz = Math.floor(tree[1] / 8);

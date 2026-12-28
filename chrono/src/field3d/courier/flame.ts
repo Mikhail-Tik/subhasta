@@ -1,4 +1,4 @@
-import { rise } from './land';
+import { floorAt } from './land';
 import * as T from 'three';
 import { atmosphere, type Air } from './air';
 
@@ -46,6 +46,6 @@ export function firesAt(u: Air, beds: number[][]) {
         #include <colorspace_fragment>
       }`});
   const fire = new T.InstancedMesh(geo, material, beds.length);
-  beds.forEach(([x, z], i) => fire.setMatrixAt(i, new T.Matrix4().makeTranslation(x, rise(x, z), z)));
+  beds.forEach(([x, z], i) => fire.setMatrixAt(i, new T.Matrix4().makeTranslation(x, floorAt(x, z), z)));
   return fire;
 }

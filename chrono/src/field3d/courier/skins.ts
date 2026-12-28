@@ -50,16 +50,16 @@ export function dress(man: T.Object3D, colours: Record<string, Fabric>, maps: Wa
           const w = leg ? .074 + h * .022 : .055 + .015 * h;
           const d = leg ? .088 + .034 * h : .062 + .011 * h;
           const radius = Math.hypot(dx / w, dz / d);
-          const relief = .54 + .25 * Math.sin(2 * angle + 17 * y + side);
+          const relief = leg ? .9 + .062 * Math.sin(3 * angle - 15 * y) : .54 + .25 * Math.sin(2 * angle + 17 * y + side);
           const relax = T.MathUtils.smoothstep(y, leg ? .45 : .88, leg ? .49 : .93)
             * (1 - T.MathUtils.smoothstep(y, leg ? .78 : 1.12, leg ? .89 : 1.22));
           const f = 1 + relief * relax * (1 / Math.max(.62, radius) - 1);
-          const slant = relax * (.012 * Math.sin(angle + side * 13 * y) + .008 * Math.cos(2 * angle - 9 * y));
+          const slant = leg ? 0 : relax * (.012 * Math.sin(angle + side * 13 * y) + .008 * Math.cos(2 * angle - 9 * y));
           p.setXYZ(i, x + side * dx * (f - 1), y + slant, z + dz * (f - 1));
-          const light = .35 * relax * ((leg ? .7 : .83) - colour.getX(i));
+          const light = (leg ? .8 : .35) * relax * ((leg ? .7 : .83) - colour.getX(i));
           colour.setXYZ(i, colour.getX(i) + light, colour.getY(i) + light, colour.getZ(i) + light);
         }
-        for (let i = 0; i < p.count; i++) {
+        for (let i = 0; i < legs; i++) {
           const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
           if (y < .794 || y > .94 || Math.abs(x) < .17 || Math.abs(z - .012) > .083) continue;
           const axis = Math.sign(x) * .233;
@@ -67,6 +67,17 @@ export function dress(man: T.Object3D, colours: Record<string, Fabric>, maps: Wa
           p.setXYZ(i, axis + f * (x - axis), y, .012 + f * (z - .012));
         }
         g.computeVertexNormals();
+        // A UV cut must not split the highlights along the thigh.
+        // The halves keep their own texture coordinates and bone weights.
+        const seams = new Map<number, number>(), n = g.getAttribute('normal');
+        const v = new T.Vector3(), other = new T.Vector3();
+        for (let i = legs; i < p.count; i++) {
+          const key = Math.round(1e4 * p.getX(i)) + 1e4 * (Math.round(1e4 * p.getZ(i)) + 1e4 * Math.round(1e4 * p.getY(i)));
+          const a = seams.get(key);
+          if (a === undefined) { seams.set(key, i); continue }
+          v.fromBufferAttribute(n, a).add(other.fromBufferAttribute(n, i)).normalize();
+          n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(i, v.x, v.y, v.z);
+        }
       }
       const panel = new Uint8Array(g.getAttribute('position').count);
       let offset = 0;

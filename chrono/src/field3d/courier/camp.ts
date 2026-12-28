@@ -5,11 +5,11 @@ import type { Wardrobe } from './skins';
 import * as T from 'three';
 import type { Figure } from '../../types/sandbox';
 import { Kit } from '../room/props';
-import { hearth } from '../room/hearth';
+import { ashes } from './ashes';
 import { SHAPES_FIELD1812 } from '../room/shapes/field1812';
 import { firesAt } from './flame';
 import { rise, surfaceHeight } from './land';
-import { atmosphere, dice, type Air } from './air';
+import { dice, type Air } from './air';
 
 const note: Figure['note'] = {
   text: 'У костра', evidence: 'reconstruction', provenance: [],
@@ -35,36 +35,9 @@ const figures: Record<'asleep' | 'warm' | 'watch', Figure> = {
 export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera) {
   const rest = company(scene, assets, figures, u, camera);
   const moving = withdrawal(scene, u, assets.maps, camera);
-  const kit = new Kit();
-  hearth(kit);
-  const bed = kit.done(), seat = new Kit();
+  const seat = new Kit();
   scene.add(firesAt(u, fires));
-  const coals = new Kit();
-  for (const [x, z] of fires) {
-    // Conform the underside to the slope. A flat disk pokes out downhill.
-    const ground = bed.clone().translate(x, 0, z);
-    const p = ground.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + surfaceHeight(p.getX(i), p.getZ(i)));
-    coals.painted(ground);
-  }
-  const embers = new T.ShaderMaterial({
-    uniforms: u, vertexColors: true, side: T.DoubleSide,
-    vertexShader: /* glsl */ `
-      varying vec3 pos, ash;
-      void main(){
-        pos=position;
-        ash=pow(color,vec3(.4545));
-        gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
-      }`,
-    fragmentShader: atmosphere + /* glsl */ `
-      varying vec3 ash;
-      void main(){
-        vec3 c=ash*vec3(.69,.51,.39);
-        c.r+=max(.0,ash.r-ash.g*1.6)*(.83+.15*sin(11.*time));
-        paint(air(c,pos));
-      }`,
-  });
-  scene.add(new T.Mesh(coals.done(), embers));
+  ashes(scene, u, fires);
   const light = new T.PointLight(0xff8126, 5, 6);
   light.position.set(2.8, .5, -2);
   scene.add(light);
@@ -88,7 +61,7 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
     shader.uniforms.wood = { value: assets.maps.bark };
     shader.uniforms.woodNR = { value: assets.maps['bark-NR'] };
     shader.vertexShader = 'varying vec3 logPos;\n' + shader.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\nlogPos=position-vec3(1.68,.218,-2.55);');
+      '#include <begin_vertex>\nlogPos=position;');
     shader.fragmentShader = 'varying vec3 logPos; uniform sampler2D wood,woodNR;\n' + shader.fragmentShader
       .replace('#include <color_fragment>', /* glsl */ `
         #include <color_fragment>
@@ -106,8 +79,14 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
       `)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=.49+.5*pores.b;');
   };
-  scene.add(new T.Mesh(log.done(), bark));
-  bed.dispose();
+  const trunk = new T.Mesh(log.done().translate(-1.68, -.218, 2.55), bark);
+  trunk.position.set(1.68, .218, -2.55);
+  const second = trunk.clone();
+  second.position.set(3.67, surfaceHeight(3.67, -13.16) + .209, -13.16);
+  second.rotation.y = -1.31;
+  second.rotation.z = Math.atan2(surfaceHeight(4.23, -12.72) - surfaceHeight(3.67, -13.16), .54);
+  second.scale.setScalar(1.07);
+  scene.add(trunk, second);
   for (let i = 0; i < 156; i++) {
     const x = rnd() * 5 - 1.5, z = rnd() * 5 - 2.64, r = .011 + rnd() ** 3 * .049;
     if (Math.hypot(x - 2.8, z + 2) < 1.) continue;

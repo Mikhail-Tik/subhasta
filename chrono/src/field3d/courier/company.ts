@@ -1,3 +1,4 @@
+import { repair } from './repair';
 import { places, type Job } from './places';
 import type { Reactions } from './reactions';
 import type { Air } from './air';
@@ -32,7 +33,7 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
           .028, buff, LEATHER, 1, 48, [1, .36 * s, 0]);
         strap.painted(band.finish().deleteAttribute('kind'));
       }
-      strap.painted(SHAPES_FIELD1812['field-pouch'](0).rotateX(-1.55).translate(.09, .97, -.15));
+      strap.painted(SHAPES_FIELD1812['field-pouch'](0).rotateX(-Math.PI / 2).rotateZ(Math.PI).translate(0, .982, -.155));
       if (carry) strap.painted(SHAPES_FIELD1812['field-musket'](1).rotateZ(1.22).rotateY(.24).translate(-.25, 1.24, -.098));
       if (carry) strap.bevel(.31, .334, .144, .018, 0x4d3929, [0, 1.23, -.211]);
       attach('chest', new T.Mesh(strap.done(), new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide })));
@@ -47,14 +48,7 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
       attach('handR', grip);
       man.add(musket);
     }
-    if (job === 'mend') {
-      const seat = new Kit();
-      seat.stick([x - .28, rise(x, z) + .215, z - .22], [x + .28, rise(x, z) + .215, z + .22], .221, .228, 0x483b31, 12);
-      scene.add(new T.Mesh(seat.done(), new T.MeshStandardMaterial({ vertexColors: true })));
-      const belt = new Carving();
-      belt.line([[-.14, .715, .406], [0, .719, .428], [.13, .705, .393], [.089, .582, .516], [.033, .602, .524], [.05, .70, .458]], .019, 0x432714, LEATHER, 1, 36, [1, 0, 0]);
-      man.add(new T.Mesh(belt.finish(), new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide })));
-    }
+    const mend = job === 'mend' ? repair(man, bones) : undefined;
     const heavy = id % 2 ? -1 : 1;
     for (const sd of ['L', 'R']) {
       const s = sd === 'L' ? 1 : -1, free = s === heavy;
@@ -68,7 +62,7 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
         turn('shin' + sd, free ? .305 : .025);
         turn('foot' + sd, -f - (free ? .305 : .025), .083 * s, free ? -s * .18 : s * .06);
       }
-      for (let i = 1; i <= 5; i++)for (let j = 1; j <= 3; j++)turn('d' + i + j + sd, 0, 0, -s * (i === 1 ? .072 : (watch ? .61 : .19) + .05 * i));
+      for (let i = 1; i <= 5; i++)for (let j = 1; j <= 3; j++)turn('d' + i + j + sd, 0, 0, -s * (i === 1 ? .072 : (job === 'mend' ? (s < 0 ? .79 : .64) : watch ? .61 : .19) + .05 * i));
     }
     man.position.set(x, rise(x, z), z); man.rotation.y = yaw; man.scale.set(scale * width, scale, scale);
     plantBoots(man, bones);
@@ -97,17 +91,25 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
           spread = .27 - .24 * notice;
           across = .14 + .3 * notice;
         }
-        if (job === 'mend') { a = -.18; b = -1.12 + .18 * breath; across = .77 }
+        if (job === 'mend') {
+          // Elbows clear the knees. Move the awl through the leather,
+          // stopping the stroke when the mender looks up at a rider.
+          const press = Math.sin(4.25 * t + .5 * shift) * (1 - notice);
+          a = -.59;
+          b = s < 0 ? -1.595 + .058 * press : -1.34;
+          across = s < 0 ? .49 : .42;
+        }
         if (job === 'call' && s === -1) { a = -1.12; b = -1.51 + shift * .12; across = .54 }
         if (carry && s === -1) { a = -.08; b = -1.76; across = .34 }
         if (job === 'stoop') { a = -1.04 + .94 * notice; b = -.56 + .105 * notice; across = .37 }
-        if (job === 'mend') b -= .18 * breath * notice;
+        if (job === 'mend') b += .08 * notice;
         if (job === 'warm') { a += .25 * notice; spread -= .115 * notice }
         if (job === 'call' && s === -1) { a += .67 * notice; b += .61 * notice }
         if (job === 'shoulder' && s === 1) { b -= .59 * notice; spread += .16 * notice }
         turn('upper' + sd, a + .025 * breath, s * .065, s * spread);
         turn('arm' + sd, b, -s * across); turn('hand' + sd, .11, -s * .16, -s * .12);
       }
+      mend?.();
       if (musket) {
         grip.getWorldPosition(musket.position);
         man.worldToLocal(musket.position);

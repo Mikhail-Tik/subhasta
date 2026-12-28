@@ -97,6 +97,9 @@ export function meadow(u: Air) {
         vec2 e=pos.xz-vec2(-6.,-12.), f=pos.xz-vec2(5.4,-14.);
         float r2=min(dot(e,e),dot(f,f));
         col+=vec3(.55,.23,.049)*min(1.,stem.y*7.)*(1.-smoothstep(8.,14.,r2))/(.7+r2);
+        float burnt=1.-smoothstep(.39,1.32,min(dot(d,d),r2)+.15*sin(pos.x*33.));
+        pos.y-=.87*stem.y*burnt;
+        col=mix(col,vec3(.111,.065,.033),burnt);
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
     fragmentShader: atmosphere + /* glsl */ `

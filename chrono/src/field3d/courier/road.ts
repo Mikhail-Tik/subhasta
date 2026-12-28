@@ -1,6 +1,7 @@
 import { aftermath } from './aftermath';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { team } from './team';
 import { middle } from './middle';
 import { B, P } from '../geometry';
 import { Kit } from '../room/props';
@@ -93,7 +94,12 @@ function wagon() {
   for (let i = 0; i < 6; i++) {
     body.stick([-.312, .98 + i * .057, -.45], [.31, 1.01 + i * .037, -.35], .161, .163, 0x5e5142, 8);
   }
-  body.put(new RoundedBoxGeometry(.874, .8, .81, 2, .077), 0x6e6454, [0, 1.17, .37]);
+  for (const s of [-1, 1]) {
+    body.box(.035, .813, .68, strap, [s * .274, 1.17, .37]);
+    body.box(.035, .691, .824, strap, [s * .274, 1.17, .37]);
+    for (const z of [-.78, .73]) body.ball(.024, iron, [s * .589, 1.018, z]);
+  }
+  body.put(new RoundedBoxGeometry(.874, .8, .81, 4, .095), 0x6e6454, [0, 1.17, .37]);
   return body.done();
 }
 
@@ -107,7 +113,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   function line(source: T.BufferGeometry, count: number, mode: number) {
     const g = new T.InstancedBufferGeometry();
     g.setAttribute('position', source.getAttribute('position'));
+    if (mode === 1) for (const name of ['normal', 'bend', 'tint']) g.setAttribute(name, source.getAttribute(name));
     if (source.index) g.setIndex(source.index);
+    if (mode === 2) g.setAttribute('color', source.getAttribute('color'));
     g.setAttribute('bone', source.getAttribute('bone') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     g.setAttribute('part', source.getAttribute('part') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     // Keep each marcher's phase when an earlier one leaves the frame.
@@ -116,9 +124,15 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     g.setAttribute('bearing', new T.InterleavedBufferAttribute(rows, 3, 4));
     g.setAttribute('grade', new T.InterleavedBufferAttribute(rows, 2, 7));
     const material = new T.ShaderMaterial({
-      uniforms: { ...u, time: columnTime }, side: T.DoubleSide,
+      uniforms: { ...u, time: columnTime }, side: T.DoubleSide, vertexColors: mode === 2,
       vertexShader:/* glsl */`
         uniform float time;
+        #if KIND == 1
+          attribute vec3 bend;
+          attribute vec2 tint;
+          varying vec3 slopeNormal, local;
+          varying float detail;
+        #endif
         attribute float bone, part;
         attribute vec4 anchor;
         attribute vec3 bearing;
@@ -160,6 +174,25 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             p.y-=.024*abs(sin(t))*smoothstep(.1,.81,p.y);
             p.z-=(.096+.053*sin(phase))*max(.0,p.y-.95);
           #elif KIND == 1
+            detail=1.-smoothstep(4.8,13.,distance(cameraPosition,anchor.xyz));
+            p+=detail*bend;
+            local=p;
+            slopeNormal=normal;
+            slopeNormal.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*normal.xz;
+            // Dye, dark leg points and the hollows under the cloth and harness.
+            dye*=mix(1.,clamp(.57+.56*tint.x,.51,1.08),detail);
+            if(fabric==${P.hide}) dye*=1.-.51*tint.y;
+            if(fabric==${P.coat}){
+              // Draw in the waist. Keep the inset seam on each back panel.
+              float cut=smoothstep(1.71,1.85,p.y)*(1.-smoothstep(2.05,2.16,p.y));
+              float seam=abs(abs(p.x)-(.068+.09*(p.y-1.65)));
+              p.x*=1.-.046*cut*detail;
+              dye*=1.-.26*detail*cut*(1.-smoothstep(.002,.022,seam));
+              float pleat=sin(73.*p.y+3.*sin(13.*p.z+7.*p.x)+6.*p.x);
+              p+=normal*.003*pleat*detail;
+              dye*=1.+.085*pleat*detail;
+            }
+            if(b==${B.tail}) p.x+=.083*sin(2.1*time+phase+3.*p.y)*max(0.,1.38-p.y);
             if((b>=14&&b<=21)||(b>=29&&b<=32)){
               float d=(p.x>0.?3.14:.0)+(p.z>.0?1.71:.0);
               float swing=1.-smoothstep(.13,.96,p.y);
@@ -172,6 +205,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
               float a=.95*(1.-smoothstep(1.83,1.98,p.y));
               p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*(p.yz-vec2(1.89,.05))+vec2(1.89,.05);
             }
+          #elif KIND == 2
+            dye=pow(color,vec3(.4545));
           #elif KIND == 3
             float a=-time*.83/.55;
             p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
@@ -192,12 +227,27 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       fragmentShader: atmosphere +/* glsl */`
         varying float opacity;
         varying vec3 dye;
+        #if KIND == 1
+          varying vec3 slopeNormal, local;
+          varying float detail;
+        #endif
         void main(){
           float farFog=smoothstep(4.,23.,length(pos-cameraPosition));
           vec3 normal=normalize(cross(dFdx(pos),dFdy(pos)));
+          #if KIND == 1
+            vec3 curved=slopeNormal/max(.001,length(slopeNormal));
+            normal=normalize(mix(normal,faceforward(curved,pos-cameraPosition,curved),.96*detail));
+          #endif
           float edge=max(.0,dot(normal,normalize(vec3(-.3,.68,-.7))));
           vec3 cloth=dye*(.51+.74*edge);
-          #if KIND >= 2
+          #if KIND == 1
+            float nap=n(vec2(local.x+local.z*.47,local.y)*vec2(141.,74.));
+            float rim=pow(1.-abs(dot(normal,normalize(pos-cameraPosition))),3.);
+            cloth+=detail*(cloth*.35*(nap-.5)+vec3(.14,.12,.093)*rim*(.36+edge));
+          #endif
+          #if KIND == 2
+            cloth*=.65*(.78+.44*n(pos.xz*32.));
+          #elif KIND == 3
             cloth=vec3(.104,.079,.052)+vec3(.13,.103,.081)*edge;
           #endif
           vec3 fog=air(cloth,pos);
@@ -214,7 +264,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     return { mesh, rows, count: 0 };
   }
   const train = line(wagon(), 4, 2), wheels = line(wheel(false).rotateY(Math.PI / 2), 16, 3);
-  const draught = line(middle(true), 4, 1);
+  const draught = line(team(), 4, 1);
   const walking = line(middle(false), order.length, 0);
   // A single box around the entire procession also submitted all the
   // wagons behind the camera in a close-up of the hand.

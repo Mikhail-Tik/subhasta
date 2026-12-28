@@ -27,7 +27,7 @@ function bindTrim(officer: ReturnType<typeof person>, material: T.MeshStandardMa
         indices.setX(i, bone);
         weights.setX(i, 1);
         const cuff = key.startsWith('arm') && g.getAttribute('kind').getX(i) === LEATHER;
-        finish.setXYZ(i, cuff ? .83 : item.material.roughness, cuff ? 0 : item.material.metalness, key === 'pelvis' ? 1 : 0);
+        finish.setXYZ(i, g.getAttribute('kind').getX(i) === LINEN ? 1 : cuff ? .83 : item.material.roughness, cuff ? 0 : item.material.metalness, key === 'pelvis' ? 1 : 0);
       }
       g.setAttribute('skinIndex', indices);
       g.setAttribute('skinWeight', weights);
@@ -55,13 +55,18 @@ export function officer(f: Figure, assets: Wardrobe) {
   // Overlapping tails, silver sash, hip straps and scabbard, following
   // the officer cut in field3d/geometry.ts in the axes of this skeleton.
   for (const sign of [-1, 1]) {
-    sash.rows(24, 28, false, (j, i) => {
-      const t = j / 23, a = sign * (.81 + i / 27 * 2.45);
-      const r = .187 + .041 * t + .009 * Math.sin(12 * a + 5 * t) + .005 * Math.sin(5 * a);
-      const y = .971 - t * (.385 - .174 * Math.cos(a));
-      sash.vertex([Math.sin(a) * r, y, Math.cos(a) * r * (.74 + .24 * t) - .018 * t],
-        [Math.sin(a), -.04, Math.cos(a)], i === 0 ? 0x672a23 : 0x233328, LINEN, .55 + .22 * Math.cos(a * 8 + t));
+    // Viskovatov XVI, 2190 (profile). Two short rear panels, split
+    // below the waist. Both have their outside facing the same way.
+    sash.rows(26, 41, false, (j, i) => {
+      const t = j / 25, f = (sign > 0 ? 40 - i : i) / 40;
+      const a = sign * (Math.PI - .11 * t * t - f * (1.96 - 1.18 * t));
+      const r = .187 + .025 * t + .006 * Math.sin(15 * a + t);
+      const y = .978 - t * (.265 - .065 * f);
+      const edge = i === 0 || i === 40 || j === 25;
+      sash.vertex([Math.sin(a) * r, y, Math.cos(a) * r * .793 - .045 * t],
+        [Math.sin(a), -.15, Math.cos(a)], edge ? 0x58221e : 0x14241d, LINEN, .56 + .19 * Math.sin(a * 14));
     });
+    sash.oval([.056 * sign, .952, -.15], [.009, .009, .005], 0x876238, METAL);
   }
   sash.rows(24, 70, true, (j, i) => {
     const t = j / 23, a = i / 70 * Math.PI * 2, r = .203 - .02 * t + .0018 * Math.cos(t * 37 + 2.8 * Math.sin(3 * a));
@@ -86,6 +91,10 @@ export function officer(f: Figure, assets: Wardrobe) {
     `);
     shader.fragmentShader = 'varying vec2 surfaceFinish;\n' + shader.fragmentShader
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=surfaceFinish.x;')
+      .replace('#include <lights_physical_fragment>', /* glsl */ `
+        #include <lights_physical_fragment>
+        if(surfaceFinish.x>.99) material.specularColor*=.072;
+      `)
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=surfaceFinish.y;');
   };
   attach('pelvis', new T.Mesh(sash.finish(), coat));
