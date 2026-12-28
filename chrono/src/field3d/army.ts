@@ -1760,9 +1760,14 @@ export class Army {
     const { a, part } = best, u = a.u, ix = this.ix;
     /* the card says the story in short lines; the editions, pages and marks, and what of it is ours, are behind «Источник»
        (решение автора проекта 8 декабря 2026 г.) */
-    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (part.loose || part.wears?.plate.arm === 'cossacks' ? 'казак' : 'всадник') : u.arm === 'militia' ? 'ратник ополчения' : 'пехотинец';
+    const empty = part.kind === 'horse' && this.crowd.emptySaddle(part.row, best.man);
+    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия' : part.kind === 'skirm' ? 'стрелок' : empty ? 'лошадь без всадника' : part.kind === 'horse' ? (part.loose || part.wears?.plate.arm === 'cossacks' ? 'казак' : 'всадник') : u.arm === 'militia' ? 'ратник ополчения' : 'пехотинец';
     const lines: { label: string; text: string }[] = [], provenance: Provenance[] = [], notes: string[] = [];
     lines.push({ label: 'Кто', text: `${what} · ${a.parts.indexOf(part) + 1}-я из ${a.parts.length} частей на земле` });
+    if (empty) {
+      lines.push({ label: 'Седло пусто', text: 'всадник выбыл, а лошадь держит своё место в строю' });
+      notes.push('Лошадь без всадника — реконструкция по свидетельству очевидца Бородина: лошади «ещё долго проделывали в строю все движения, когда их всадники были убиты» (L. Roth von Schreckenstein. Die Kavallerie in der Schlacht an der Moskwa. Münster, 1855, с. 101, прим. 71, перевод редакции).');
+    }
     if (part.kind === 'team') notes.push('Упряжка: четыре лошади, ездовой на левой лошади каждой пары — реконструкция.');
     if (a.source) { lines.push({ label: 'Численность', text: `${a.source.men.toLocaleString('ru-RU')} — ${a.source.what}` }); provenance.push(a.source.provenance); }
     else { lines.push({ label: 'Численность', text: `около ${a.men.toLocaleString('ru-RU')} — по уровню части` }); notes.push('Численность: записи этой части в пакете нет — условная схема по уровню части (корпус — 16 батальонов по 500, дивизия — 8…).'); }
@@ -1806,8 +1811,9 @@ export class Army {
     const rec: Fallen = found ?? { x: at.x, z: at.z, yaw: at.yaw, t: sec, row, variant: 1, seed: hash11(row * 1.37 + j * 0.917 + 0.7) };
     this.brought.push({ part, j, t, rec, was: found ? { ...found } : null });
     part.falls[j] = sec;
-    if (found) Object.assign(found, { x: at.x, z: at.z, yaw: at.yaw, t: sec, from: 0 });
+    if (found) Object.assign(found, { x: at.x, z: at.z, yaw: at.yaw, t: sec });
     else this.fallen.push(rec);
+    if (found?.from) found.from = 0;   // he falls where he was hit, not on his way from another place (L-96)
     this.crowd.setFallen(this.fallen);
     return true;
   }

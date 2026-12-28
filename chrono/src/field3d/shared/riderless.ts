@@ -151,3 +151,19 @@ bool downed(inout vec3 p, inout vec3 n, int b, float part, vec3 rest, float seed
   return true;
 }
 `;
+
+/** The soft dark under those who lie, on the ground they lie on: one quad for the man on foot, one for the horse and one for its rider (position.z 0 and 1). `q` — a corner,
+ *  −1…1; `p` — where it comes, m, before his facing is taken; the places are downed()'s. False when there is nobody there. */
+export const LAIN_GLSL = /* glsl */ `
+bool lain(vec3 q, vec4 who, float age, out vec2 p) {
+  float seed = who.z, lies = mod(who.y, 2.0), dir = lies > 0.5 ? -1.0 : 1.0, on = smoothstep(0.35, 1.0, age);
+  bool second = q.z > 0.5;
+  p = vec2(0.0);
+  if (who.w < 0.5) { p = vec2(q.x * 0.6, dir * 0.86 + q.y * 1.15) * on; return !second; }
+  float side = hash11(seed * 5.9) < 0.5 ? -1.0 : 1.0, h1 = hash11(seed * 3.3), h2 = hash11(seed * 7.9), h3 = hash11(seed * 12.7), h4 = hash11(seed * 17.3);
+  if (!second) { p = vec2(-side * 0.3 + q.x * 1.15, -0.15 + q.y * 1.65) * on; return who.w < 1.5; }
+  p = vec2(q.x * 0.62, dir * 0.05 + q.y * 1.15) * on;
+  if (who.w < 1.5) p = r2(p, (h1 - 0.5) * 1.3 + (h4 < 0.3 ? PI : 0.0)) + vec2(-side * (2.0 + 0.7 * h2), (h3 - 0.5) * 1.8);
+  return true;
+}
+`;

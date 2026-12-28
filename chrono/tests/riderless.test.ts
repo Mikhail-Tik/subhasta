@@ -85,6 +85,14 @@ describe('horses without riders', () => {
     }
     expect(seen).toBeGreaterThan(80);
   });
+  it('who lies near the eye has the ground dark under him, all in one call', { timeout: 60000 }, () => {
+    const { army, crowd, horse, fallen } = field('borodino'), row = new Set(horse.map((p) => p.row)), f = fallen.filter((q) => row.has(q.row) && !q.alone && q.t < 59000).at(-1)!, eye = new THREE.PerspectiveCamera();
+    eye.position.set(f.x + 3, 2, f.z); army.update(60000, eye.position); crowd.update(eye, 60000);
+    const g = (crowd as unknown as { lain: THREE.Mesh<THREE.InstancedBufferGeometry> }).lain.geometry, body = g.getAttribute('aBody').array as Float32Array, near = fallen.filter((q) => q.t <= 60000 && Math.hypot(q.x - eye.position.x, q.z - eye.position.z) < 105);
+    expect(near.length).toBeGreaterThan(0); expect(g.instanceCount).toBeGreaterThanOrEqual(near.length); expect(g.instanceCount).toBeLessThanOrEqual(crowd.drawn.fallen);
+    const lie = new Set(Array.from({ length: g.instanceCount }, (_, i) => `${body[i * 4]!.toFixed(1)},${body[i * 4 + 1]!.toFixed(1)}`));
+    for (const q of near) expect(lie.has(`${Math.fround(q.x).toFixed(1)},${Math.fround(q.z).toFixed(1)}`)).toBe(true);
+  });
   it('a way in one number', () => {
     for (const [x, z] of [[2.6, 0], [-3.1, 4.2], [0.4, -5.9], [0, 0]] as const) { const o = packFrom(x, z), a = Math.floor(o / 100) * 0.09817477, r = (o % 100) * 0.1; expect(Math.hypot(r * Math.cos(a) - x, r * Math.sin(a) - z)).toBeLessThan(0.36); }
   });

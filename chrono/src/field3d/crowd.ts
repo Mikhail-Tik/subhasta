@@ -32,7 +32,7 @@ import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type He
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
-import { ASTRIDE, DOWNED_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
+import { ASTRIDE, DOWNED_GLSL, LAIN_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
 import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
@@ -1167,8 +1167,9 @@ void main() {
   }
   p *= 0.95 + 0.09 * hash11(seed * 23.7);
   vec3 w = ry(p, aBody.z);
+  if (air > 0.0) { float o = floor(aWho.y * 0.5), a = floor(o / 100.0) * 0.09817477; w.xz += vec2(cos(a), sin(a)) * (o - 100.0 * floor(o / 100.0)) * 0.1 * air; }
+  if (aWho.w > 0.5) w.y += ground(aBody.xy + w.xz) - ground(aBody.xy);
   vec2 xz = aBody.xy + w.xz;
-  if (air > 0.0) { float o = floor(aWho.y * 0.5), a = floor(o / 100.0) * 0.09817477; xz += vec2(cos(a), sin(a)) * (o - 100.0 * floor(o / 100.0)) * 0.1 * air; }
   w = vec3(xz.x, ground(aBody.xy) + w.y, xz.y);
   vN = ry(n, aBody.z);
   vW = w;
@@ -1289,6 +1290,21 @@ void main() {
   vUv = position.xy;
   vW = w;
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
+}`;
+const LAIN_VS = /* glsl */ `
+${COMMON}
+${LAIN_GLSL}
+attribute vec4 aBody;
+attribute vec4 aWho;
+varying vec2 vUv;
+varying vec3 vW;
+void main() {
+  vec2 p; float age = uTime - aBody.w;
+  if (age < 0.35 || !lain(position, aWho, age, p)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  vec2 xz = aBody.xy + r2(p, aBody.z);
+  vUv = position.xy;
+  vW = vec3(xz.x, ground(xz) + 0.04, xz.y);
+  gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.0);
 }`;
 const BLOB_FS = /* glsl */ `
 varying vec2 vUv;
@@ -1528,6 +1544,8 @@ export class Crowd {
   private readonly fallenMaterial: THREE.ShaderMaterial;
   private readonly spriteGeometry: THREE.InstancedBufferGeometry;
   private readonly blobMaterial: THREE.ShaderMaterial;
+  private readonly lainMaterial: THREE.ShaderMaterial;
+  private readonly lain: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.ShaderMaterial>;
   private readonly blockMesh: THREE.Mesh;
   private readonly blockRows: THREE.InstancedBufferAttribute;
   private dirty = true;
@@ -1581,6 +1599,12 @@ export class Crowd {
     this.spriteGeometry.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
     this.spriteGeometry.setIndex([0, 1, 2, 0, 2, 3]);
     this.blobMaterial = new THREE.ShaderMaterial({ vertexShader: BLOB_VS, fragmentShader: BLOB_FS, uniforms: this.uniforms, transparent: true, depthWrite: false });
+    this.lainMaterial = new THREE.ShaderMaterial({ vertexShader: LAIN_VS, fragmentShader: BLOB_FS, uniforms: this.uniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+    this.lain = new THREE.Mesh(new THREE.InstancedBufferGeometry(), this.lainMaterial);
+    this.lain.geometry.setAttribute('position', new THREE.Float32BufferAttribute([0, 1].flatMap((k) => [-1, -1, k, 1, -1, k, 1, 1, k, -1, 1, k]), 3));
+    this.lain.geometry.setIndex([0, 2, 1, 0, 3, 2, 4, 6, 5, 4, 7, 6]);
+    this.lain.geometry.instanceCount = 0; this.lain.frustumCulled = false; this.lain.renderOrder = -1; this.lain.visible = false;
+    this.group.add(this.lain);
     /* the far blocks: a box without its floor */
     const box = new THREE.BoxGeometry(1, 1, 1);
     const quad = new THREE.InstancedBufferGeometry();
@@ -1614,6 +1638,7 @@ export class Crowd {
     for (const [model, m] of Object.entries(this.materials)) add(m, ['aSlot'], model !== 'sprite');
     add(this.blobMaterial, ['aSlot'], false);
     add(this.fallenMaterial, ['aBody', 'aWho'], true);
+    add(this.lainMaterial, ['aBody', 'aWho'], false);
     return out;
   }
 
@@ -2106,6 +2131,23 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       fb.geometry.instanceCount = l.items.length;
     }
     this.drawn.fallen = count;
+    /* the ground under them: of those in full detail, in one call */
+    const near = [...lists.values()].filter((l) => l.lod === 0).flatMap((l) => l.items), g = this.lain.geometry;
+    this.lain.visible = near.length > 0;
+    if (((g.getAttribute('aBody') as THREE.InstancedBufferAttribute | undefined)?.count ?? 0) < near.length) {
+      const n = Math.ceil(near.length * 1.5);
+      g.dispose();
+      for (const a of ['aBody', 'aWho']) { const q = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); q.setUsage(THREE.DynamicDrawUsage); g.setAttribute(a, q); }
+    }
+    let at = 0;
+    for (const fb of this.fallenBuckets.values()) {
+      const n = fb.geometry.instanceCount;
+      if (!n || !fb.key.endsWith('|0')) continue;
+      for (const a of ['aBody', 'aWho'] as const) ((g.getAttribute(a) as THREE.InstancedBufferAttribute).array as Float32Array).set(((a === 'aBody' ? fb.body : fb.who).array as Float32Array).subarray(0, n * 4), at * 4);
+      at += n;
+    }
+    g.instanceCount = at;
+    if (at) for (const a of ['aBody', 'aWho']) g.getAttribute(a).needsUpdate = true;
   }
 
   /** The terrain's shadow map (one texel per height point; red = sunlit), and the earth's curve (1 / 2R; 0 on a flat ground). */
@@ -2134,7 +2176,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     for (const fb of this.fallenBuckets.values()) fb.geometry.dispose();
     this.around?.dispose(); this.noHouses.dispose();
     for (const m of Object.values(this.materials)) m.dispose();
-    this.fallenMaterial.dispose();
+    this.fallenMaterial.dispose(); this.lainMaterial.dispose(); this.lain.geometry.dispose();
     this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();
     this.tex.dispose(); this.palTex.dispose(); this.emptyAir.dispose(); (this.uniforms.uWays!.value as THREE.Texture).dispose();
   }
