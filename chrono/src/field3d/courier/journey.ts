@@ -26,6 +26,7 @@ export class Journey {
   private focusPoint = new T.Vector3();
   private direction = new T.Vector3();
   private up = new T.Vector3(0, 1, 0);
+  private right = new T.Vector3(1, 0, 0);
   constructor(readonly obstacles: Obstacle[]) {
     this.ride = new Ride(obstacles);
   }
@@ -146,12 +147,16 @@ export class Journey {
     const retreat = smooth((this.back - .25) / .75);
     const high = smooth(this.back * 2.5);
     const yaw = r.yaw + this.look;
-    const pitch = .437 - .174 * turn + this.tilt + .15 * r.pitch;
+    // The coat follows the saddle down the bank. Apply the same grade to
+    // the eye socket, keeping the gait's nod damped and the horizon level.
+    const grade = (horse.rotation.x - r.pitch) * (1 - turn) * smooth(t);
+    const pitch = .437 - .174 * turn + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
     const gaze = this.direction.set(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     const peek = Math.sin(this.look) * .22;
-    point.set(-peek, 2.297 + r.seat - r.lean * .096 + high * .576 + retreat * .213,
+    point.set(-peek, 2.297 + r.seat - r.lean * .096,
       -.115 - .68 * r.lean - .21 * Math.sin(this.look) ** 2);
-    point.applyAxisAngle(this.up, r.yaw).add(horse.position);
+    point.applyAxisAngle(this.right, grade).applyAxisAngle(this.up, r.yaw).add(horse.position);
+    point.y += high * .576 + retreat * .213;
     point.x += 4.09 * retreat * Math.sin(yaw);
     point.z += 4.09 * retreat * Math.cos(yaw);
     target.copy(point).addScaledVector(gaze, 4.6);

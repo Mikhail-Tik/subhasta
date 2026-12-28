@@ -122,6 +122,23 @@ describe('G-1 · courier', () => {
     expect(journey.ride.gait).toBe(headings[gait]);
   });
 
+  it('keeps the eye ahead of the collar on both sides of the hollow', () => {
+    const j = new Journey(items), camera = new T.PerspectiveCamera(), horse = new T.Mesh();
+    j.start('trot', .64);
+    const { x, z, yaw, pitch } = j.ride;
+    horse.position.set(x, -1.08, z);
+    const localEye = (slope: number) => {
+      horse.rotation.set(slope + pitch, yaw, 0, 'YXZ');
+      j.frame(camera, horse);
+      return horse.worldToLocal(camera.position.clone());
+    };
+    const flat = localEye(0);
+    expect(flat.z).toBeLessThan(-.1);
+    for (const slope of [-.25, -.16, .14, .22]) {
+      expect(localEye(slope).distanceTo(flat)).toBeLessThan(1e-6);
+    }
+  });
+
   it('clears the hat before retreating and changes view without changing pace', () => {
     const a = new Journey(items), b = new Journey(items);
     const camera = new T.PerspectiveCamera(), horse = new T.Mesh();
