@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { surface } from '../figure';
 import { rng } from '../wind';
 import { Batch, colour, solid, tau, type Point } from './batch';
+import {roofs} from './roof';
 import { at } from './walk';
 
 const {sin,cos}=Math;
@@ -58,7 +59,7 @@ function goat(b:Batch,coat:number){
 export function yards(group:THREE.Group,clock:THREE.IUniform<number>){
   const g=new THREE.Group();group.add(g);
   const b=new Batch(), r=rng(1296), smoke=new Batch();
-  const roots:THREE.Vector3[]=[];
+  const roots:THREE.Vector3[]=[], covers=roofs();
   for(const [i,t] of [60,65,71.8,76.5,82,87.4,97,101,106.7,113,119,126,132].entries()){
     const side=i%2?1:-1,lane=t<87 && side<0?'birches':'road', off=side*(8.7+2.6*r());
     const p=at(t,lane,off),yaw=(side<0?Math.PI:0)-.48+.35*r();
@@ -75,19 +76,13 @@ export function yards(group:THREE.Group,clock:THREE.IUniform<number>){
     b.box(door+.61,.868,-d-.288,.875,1.74,.08,0x674128);
     b.box(door,.166,-d-.37,1.293,.271,.458,wall);
     const top=r()>.63?0x765137:0x997442;
-    for(const k of [-1,1]){
-      b.box(0,height+.684,k*d*.56,2*half+.82,.25,d*1.37,top,k*.62);
-      for(let j=0;j<26;j++){
-        const x=(j/25-.5)*(2*half+.68);
-        b.rod([x,height+1.58,0],[x+.04*r(),height-.016,k*(1.18*d+.21*r())],.053,.102,colour(top,.68+.54*r()),4);
-      }
-      b.rod([half*k,height+.01,0],[half*k,height+1.4,0],d,0,wall,4);
+    covers.roof(b,i,half,d,height,r,wall,top,k=>{
       for(let j=0;j<11;j++){
         const z=-d-.33-j*.343;
         b.rod([k*(half+.91),0,z],[k*(half+.94),.89+r()*.51,z+.042*r()],.054,.038,0x735135,4);
       }
       for(let j=0;j<4;j++)b.rod([k*(half+.9),.34+.207*j,-d-.28],[k*(half+.9),.37+.202*j,-d-3.79],.034,.029,wall,5);
-    }
+    });
     for(let j=0;j<9;j++)b.rod([-half,.181+j*.066,-d-.48-.25*sin(j*3)],[-half+1.22*r(),.208+j*.066,-d-.431-.25*sin(j*3)],.073,.063,wall);
     vessel(b,1.44,.145,-d-.76,.41,0x975934);
     vessel(b,1.82,.145,-d-.631,.295,0xb27452);
@@ -98,6 +93,7 @@ export function yards(group:THREE.Group,clock:THREE.IUniform<number>){
     }
     if(i%3!==1)roots.push(new THREE.Vector3(p.x-.7,p.y+height+1.25,p.z));
   }
+  covers.finish(g);
   solid(g,b.geometry(),'Дворы у дороги, поленницы, посуда и козы');
   for(const p of roots)for(let n=0;n<13;n++) {
     smoke.oval([p.x,p.y+n*.319,p.z],[.287+n*.052,.56,.248+n*.073],0xf5deb8,0,0,5);

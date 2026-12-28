@@ -66,7 +66,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   b.eye=0;b.fold=0;b.fabric=STUFF.skin;
   head.shut.forEach(g=>b.add(g,tone));
   b.fabric=STUFF.hair;
-  brows(face,seed).forEach(g=>b.add(head.onFace(g),hair.clone().lerp(tone,.097).multiplyScalar(.84-.42*old)));
+  brows({...face,browThick:(face.browThick??1)*(woman?.65:young?.74:.96)},seed).forEach(g=>b.add(head.onFace(g),hair.clone().lerp(tone,woman?.189:.097).multiplyScalar(.84-.42*old)));
   if(!woman) {
     const mix=(x:number,y:number)=>Math.min(30,x/Math.max(.004,y));
     const tint:Point=[mix(tone.r,hair.r),mix(tone.g,hair.g),mix(tone.b,hair.b)];
@@ -88,6 +88,23 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
     if(Number.isInteger(count) && count>2){
       for(let j=0;j<count;j++)ring.push(new THREE.Vector3().fromBufferAttribute(edge,3*count+j));
       b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ring,true),count*2,.0016,4,true),colour(scarf,1.2));
+    }
+    // Fold the two side pieces into the brow seam. At a grazing angle
+    // the free corner would otherwise cut across the forehead in a step.
+    for(const k of [-1,1]){
+      const piece=wrap[k>0?2:1]!,p=piece.getAttribute('position');
+      const hem:THREE.Vector3[]=[];
+      for(let j=0;j<p.count;j++){
+        const x=p.getX(j),y=p.getY(j),z=p.getZ(j);
+        const upper=smooth(-.023,.035,y),edge=smooth(-.011,-.05,z);
+        const fall=smooth(.046,.018,y)*smooth(-.098,-.036,y);
+        const shift=.003*upper+.004*fall;
+        p.setXYZ(j,x+k*shift,y+.011*upper*edge,z-(.004+.005*fall)*edge);
+        if(j<17)hem.push(new THREE.Vector3().fromBufferAttribute(p,j));
+      }
+      piece.computeVertexNormals();
+      const path=new THREE.CatmullRomCurve3(hem);
+      b.add(new THREE.TubeGeometry(path,31,.0021,5,false),colour(scarf,1.34));
     }
     wrap.forEach(g=>b.add(g,scarf));
     const side=seedOf(f.id)%2?1:-1;
