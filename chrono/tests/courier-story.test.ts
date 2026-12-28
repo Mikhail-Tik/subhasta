@@ -10,7 +10,7 @@ import { ASKING_BASIS, answer, rumours, TORZHOK, turn } from '../src/story/couri
 import { EXAM, factOf, FACTS } from '../src/story/courier/facts';
 import { decode, encode, errand, fresh, has, saw, sawAt, tell, unseen } from '../src/story/courier/memory';
 import { compare, REAL, STANDING } from '../src/story/courier/report';
-import { asking, forget, fromAddress, recall, withMemory } from '../src/story/courier/station';
+import { asking, deskOf, forget, fromAddress, recall, withMemory } from '../src/story/courier/station';
 import { torzhok1812 } from '../src/data/eras/timemachine/torzhok-1812';
 import type { SynchronyCartridge } from '../src/types/chronoglobe';
 
@@ -73,7 +73,9 @@ describe('the courier is asked', () => {
     expect(t.kind).toBe('ask');
     if (t.kind !== 'ask') return;
     expect(t.line).toBe(master.questions[0]!.ask);
-    expect(t.options.map((o) => o.fact)).toEqual([...FACTS.filter((f) => m.seen.includes(f.id)).map((f) => f.id), null]);
+    /* his lines are this question's own, and only those whose fact he has seen */
+    expect(t.options.map((o) => o.fact)).toEqual(['commander', 'first-army', 'sealed', null]);
+    expect(t.options.map((o) => o.label)).toEqual(['От главнокомандующего, князя Кутузова.', 'Из армии. Первой армией командует Барклай-де-Толли.', 'Государю. А что в нём — не знаю: запечатан.', 'Промолчать']);
     expect(t.options.some((o) => o.fact === 'left-wing')).toBe(false);
     expect(answer(master, m, 'left-wing')).toBeNull();
   });
@@ -114,7 +116,12 @@ describe('the courier is asked', () => {
     const ids = new Set(FACTS.map((f) => f.id));
     for (const a of TORZHOK) for (const q of a.questions) {
       for (const w of q.wants) { expect(ids.has(w), `${a.id}/${q.id}`).toBe(true); expect(q.takes[w], `${a.id}/${q.id}/${w}`).toBeTruthy(); }
-      for (const line of [q.ask, q.again, q.silent, q.mis.heard, q.mis.rumour, ...Object.values(q.takes)]) { expect(line.length, line).toBeLessThanOrEqual(110); expect(line, line).not.toMatch(/\d{2,}/); }
+      for (const line of [q.ask, q.again, q.silent, q.mis.heard, q.mis.rumour, ...Object.values(q.takes), ...q.replies.map((r) => r.say)]) { expect(line.length, line).toBeLessThanOrEqual(110); expect(line, line).not.toMatch(/\d{2,}/); }
+      /* the rider's lines to this question: each made of a fact of the list; every fact that answers it has its line; at least one line is beside the point */
+      for (const r of q.replies) expect(ids.has(r.fact), `${a.id}/${q.id}/${r.fact}`).toBe(true);
+      for (const w of q.wants) expect(q.replies.some((r) => r.fact === w), `${a.id}/${q.id}/${w}`).toBe(true);
+      expect(q.replies.some((r) => !q.wants.includes(r.fact)), `${a.id}/${q.id}`).toBe(true);
+      expect(new Set(q.replies.map((r) => r.fact)).size).toBe(q.replies.length);
     }
     expect(new Set(TORZHOK.map((a) => a.id)).size).toBe(3);
   });
@@ -237,7 +244,7 @@ describe('the talk in the scene (no card, no test)', () => {
     const index = src('field3d/room/index.ts'), ui = src('field3d/room/ui.ts'), css = src('field3d/room/room.css');
     expect(index).toMatch(/if \(asking\(data\.id, who\.id, \(\) => undefined\)\) \{ ui\.hideFigure\(\); talkWith = who; left\.delete\(who\.id\); talkView\(\); return; \}/);
     expect(index).toContain('heed?.address(who.id);');
-    expect(index).toContain('ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => { talkWith = null; ui.talk(null); showCard(who, false); } });');
+    expect(index).toContain('ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => openDesk(who) });');
     /* he speaks first when the rider comes up on foot; the talk ends when the rider walks off */
     expect(index).toMatch(/else if \(far < \(held \? 2\.6 : 2\.3\) && turned && \(!held \|\| before\(p\.x, p\.z, far\) > 0\.7\) && !left\.has\(f\.id\) && !mute\.has\(f\.id\)\) \{\s+const a = asking\(data\.id, f\.id, \(\) => undefined\);\s+if \(a\?\.question \|\| a\?\.report\) \{ talkWith = f; talkView\(\); break; \}\s+mute\.add\(f\.id\);/);
     /* the talk passes on only when the rider has turned from the one he speaks with */
@@ -251,5 +258,47 @@ describe('the talk in the scene (no card, no test)', () => {
     expect(css).toMatch(/\.rm-talk-opt\{pointer-events:auto;text-align:left;min-height:32px;padding:5px 0;border:0;background:none;/);
     expect(css).toMatch(/\.rm-talk-opts\{[^}]*border-left:1px solid rgba\(255,255,255,\.14\)\}/);
     expect(ui).toMatch(/button\('rm-talk-src', 'Источник', 'Источник: на чём стоят ответы и чьи это слова', on\.source\)/);
+  });
+});
+
+describe('each asks about his own, and the rider answers that very question', () => {
+  it('no two questions offer the same lines; a line is the rider\'s only when he has seen its fact', () => {
+    const all = TORZHOK.flatMap((a) => a.questions);
+    const sets = all.map((q) => q.replies.map((r) => r.say).join('|'));
+    expect(new Set(sets).size).toBe(all.length);
+    /* no line of the rider's is said to two different questions */
+    const lines = all.flatMap((q) => q.replies.map((r) => r.say));
+    expect(new Set(lines).size).toBe(lines.length);
+    /* the traveller's question: a first pass has no answer to the point — the road was not looked at */
+    const first = turn(traveller, errand());
+    expect(first.kind === 'ask' && first.options.map((o) => o.fact)).toEqual(['commander', 'all-day', null]);
+    const seenRoad = turn(traveller, sawAt(errand(), 'road'));
+    expect(seenRoad.kind === 'ask' && seenRoad.options[0]).toEqual({ fact: 'retreat', label: 'Отходит за Можайск.' });
+    /* a line that is not this question's cannot be given to it */
+    expect(answer(traveller, sawAt(errand(), 'field'), 'losses')).toBeNull();
+  });
+
+  it('the report is written on the table: the scene names the thing it lies by, and the real report\'s edition is among the sources', () => {
+    forget();
+    expect(deskOf('torzhok-1812')).toBe('book'); expect(deskOf('fili-1812')).toBe('');
+    expect(torzhok1812.items.some((i) => i.id === 'book' && i.space === 'room')).toBe(true);
+    const c0 = asking('torzhok-1812', 'torzhok-master', () => undefined)!;
+    c0.pick('commander'); asking('torzhok-1812', 'torzhok-master', () => undefined)!.pick('all-day');
+    const done = asking('torzhok-1812', 'torzhok-master', () => undefined)!;
+    expect(done.question).toBeNull(); expect(done.report).not.toBeNull();
+    expect(done.sources.at(-1)!.provenance[0]).toMatchObject({ sourceId: 'c10-bogdanovich-t2-1859-doc' });
+    const index = readFileSync(join(__dirname, '..', 'src', 'field3d', 'room', 'index.ts'), 'utf8'), ui = readFileSync(join(__dirname, '..', 'src', 'field3d', 'room', 'ui.ts'), 'utf8'), css = readFileSync(join(__dirname, '..', 'src', 'field3d', 'room', 'room.css'), 'utf8');
+    expect(index).toContain('report: () => openDesk(who) });');
+    expect(index).toMatch(/eye\.enter\(boundsOf\(sp\.id\), deskStand\.clone\(\), deskPoint\.clone\(\), 58, false\);/);
+    expect(index).toMatch(/if \(eye\.flying \|\| inHand \|\| deskWith\.space !== state\.space \|\| \(!eye\.arriving && Math\.hypot\(deskStand\.x - x, deskStand\.z - z\) > 1\.1\)\) closeDesk\(\);/);
+    /* two sheets of the package's parchment, ink on them; the real one is laid only when asked for */
+    expect(css).toMatch(/\.rm-paper\{[^}]*background:#F2ECE1;color:#2b2622;/);
+    expect(ui).toContain("deskBox.replaceChildren(own, ...(rep.compared ? [real] : []), say);");
+    /* while one is spoken with or the sheet is written, the bar, the titles and the page's switch are put away — and come back after */
+    expect(css).toMatch(/\[data-talk\] \.rm-coach,\[data-talk\] \.rm-toast,\[data-talk\] \.rm-head,\[data-talk\] \.rm-quest,\[data-talk\] \.rm-bar,\[data-talk\] \.rm-marks\{opacity:0;pointer-events:none;/);
+    expect(ui).toMatch(/if \(!a \|\| !on\) \{ talkBox\.replaceChildren\(\); if \(deskBox\.hidden\) away\(false\); return; \}/);
+    /* the lines stand on a soft dusk of their own: readable on a window as on dark logs */
+    expect(css).toMatch(/\.rm-talk::before\{content:'';position:absolute;inset:-34px -52px -30px -46px;z-index:-1;/);
+    forget();
   });
 });

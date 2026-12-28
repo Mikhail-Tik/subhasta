@@ -49,7 +49,7 @@ import { FEEL } from './props';
 import { planArrival } from './arrival';
 import { borrow, placeBuildError } from '../shared/borrow';
 import { PRODUCT_NAME } from '../../brand';
-import { asking } from '../../story/courier/station';
+import { asking, deskOf } from '../../story/courier/station';
 import { placeAt } from './gait';
 import { TALK } from './heed';
 
@@ -565,11 +565,34 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     const who = talkWith, a = who ? asking(data.id, who.id, () => talkView()) : null;
     if (!who || !a) { talkWith = null; ui.talk(null); heed?.address(null); dirty = true; return; }
     heed?.address(who.id);
-    /* (the report is a sheet of its own: the talk's lines give way to it, and he still looks at the rider) */
-    ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => { talkWith = null; ui.talk(null); showCard(who, false); } });
+    ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => openDesk(who) });
     dirty = true;
   };
   const endTalk = (): void => { if (talkWith) { left.add(talkWith.id); talkWith = null; talkView(); } };
+  /* the rider's own report (F-45): he steps to the table and looks down at it; his sheet lies there, the lines he may write
+     beside it, and — when he asks — the real report is laid by its side. The one at the table still looks at him. */
+  let deskWith: Figure | null = null;
+  const deskPoint = new THREE.Vector3(), deskStand = new THREE.Vector3();
+  const deskView = (): void => {
+    const who = deskWith, rep = who ? asking(data.id, who.id, () => deskView())?.report ?? null : null;
+    if (!who || !rep) { deskWith = null; ui.desk(null); heed?.address(null); dirty = true; return; }
+    heed?.address(who.id);
+    ui.desk(rep, { source: () => showCard(who, true), close: () => closeDesk() });
+    dirty = true;
+  };
+  const closeDesk = (): void => { if (deskWith) { left.add(deskWith.id); deskWith = null; deskView(); } };
+  const openDesk = (who: Figure): void => {
+    const table = things.get(deskOf(data.id));
+    talkWith = null; ui.talk(null);
+    if (!table) { showCard(who, false); return; }
+    /* a step from the table, on the side away from the one who sits at it; the eye looks down at the sheet */
+    const p = placeAt(who, seconds), dx = table.centre.x - p.x, dz = table.centre.z - p.z, d = Math.hypot(dx, dz) || 1, sp = spaceOf(who.space);
+    deskPoint.set(table.centre.x + (dx / d) * 0.28, table.centre.y, table.centre.z + (dz / d) * 0.28);
+    deskStand.set(table.centre.x + (dx / d) * 1.2, (sp.floor ?? 0) + EYE, table.centre.z + (dz / d) * 1.2);
+    eye.enter(boundsOf(sp.id), deskStand.clone(), deskPoint.clone(), 58, false);
+    deskWith = who;
+    deskView();
+  };
   const showWho = (who: Figure): void => {
     if (asking(data.id, who.id, () => undefined)) { ui.hideFigure(); talkWith = who; left.delete(who.id); talkView(); return; }
     endTalk();
@@ -757,7 +780,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (proof || (e.target as Element)?.closest?.('input,select,textarea,dialog,[contenteditable]')) return;
     if (e.key === 'Escape' && inHand) { putBack(); ui.show(state, holding, inHand); return; }
     if (e.key === 'Escape' && holding) { holding = ''; eye.release(); commit(state, false); }
-    else if (e.key === 'Escape') { ui.hideFigure(); endTalk(); }
+    else if (e.key === 'Escape') { ui.hideFigure(); endTalk(); closeDesk(); }
     if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !holding) { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; }
     /* E: the thing one looks at goes into the hand, and back (the author's choice of 22 Dec; H is the projector's key everywhere) */
     if (e.code === 'KeyE' && !e.ctrlKey && !e.metaKey && holding) { if (inHand) putBack(); else toHand(); ui.show(state, holding, inHand); }
@@ -911,6 +934,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (data.people) {
       const x = camera.position.x, z = camera.position.z, afoot = !eye.flying && !eye.arriving && !inHand;
       if (talkWith) { const p = placeAt(talkWith, seconds); if (!afoot || talkWith.space !== state.space || Math.hypot(p.x - x, p.z - z) > TALK) endTalk(); }
+      /* the sheet stays while the rider stands at the table: a step away, a flight or a thing in the hand puts it by */
+      if (deskWith) {
+        if (eye.flying || inHand || deskWith.space !== state.space || (!eye.arriving && Math.hypot(deskStand.x - x, deskStand.z - z) > 1.1)) closeDesk();
+        else { headAt.copy(deskPoint).project(camera); ui.deskAt((headAt.x * 0.5 + 0.5) * host.clientWidth, (-headAt.y * 0.5 + 0.5) * host.clientHeight, headAt.z < 1); }
+      }
       /* (the rider who turns from the one he speaks with and walks up to another who has something to say is spoken to by
          that other: the talk passes on) */
       const held = talkWith ? placeAt(talkWith, seconds) : null, heldFar = held ? Math.hypot(held.x - x, held.z - z) : Infinity;
@@ -918,7 +946,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       const fl = Math.hypot(headAt.x, headAt.z) || 1, fx = headAt.x / fl, fz = headAt.z / fl;
       const before = (px: number, pz: number, far: number): number => ((px - x) * fx + (pz - z) * fz) / (far || 1);
       const turned = !held || before(held.x, held.z, heldFar) < 0.3;
-      if (afoot) for (const f of data.people) {
+      if (afoot && !deskWith) for (const f of data.people) {
         if (f.space !== state.space || f === talkWith) continue;
         const p = placeAt(f, seconds), far = Math.hypot(p.x - x, p.z - z);
         if (far > 4) left.delete(f.id);
