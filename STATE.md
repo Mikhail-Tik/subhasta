@@ -18,6 +18,18 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v343 (28 Dec 2026): ChronoGlobe — P-15, the person near by: one set for any scene of any era** (lane «Портреты», Claude;
+  branch `claude/P-15-near`; the coordinator looked at the shots twice and said merge). Near by, every grown man and woman has a
+  living head from the MakeHuman traits (CC0): women their own head, beards and moustaches laid on the new face, under a kerchief
+  the face goes under the cloth. The new neck reaches our neck's foot by itself (a strip from its cut), ours gives way: no teeth, gaps
+  or second skin at an open collar, a tall man's too (the strip's foot had been divided by the figure's height). A soft shadow under
+  the jaw instead of a black rim; the nape is no longer tinted as the mouth's inside at the same height (in `faces.ts` and in the four
+  baked heads, rebuilt by `tools/gen_heads.py`); the brow goes under a hat; our hair shows behind the ear, and a woman's ears go under
+  her hair. Four calm looks and each head carried its own way. Wet cloth (`room/wet.ts`, only with `buildPeople(…, { wet: true })`):
+  twice as dark, a matt sheen, an uneven line, clinging to the legs. A head is built in 27 ms (was 51), in two halves, only when the
+  browser is idle. Without a GPU: walking at Fili p95 8.1 ms (main 6.8), at Tarutino 9.0–9.2 ms (main 9.6). Tests 3232 of 3232.
+  Shots: `shots/portraits/p15-r3-*.jpg`. Left: hard hair edge at the temples, Kutuzov's grey hair a cap from behind (L-62's hair),
+  a faint dark line along some women's jaws. Next: P-16, skin maps like the courier's, soft hair, different features.
 - **v342 (28 Dec 2026): ChronoGlobe — D-74, a field's first frame drawn unseen behind the haze** (lane «Скорость и код», Claude;
   code `a9978f30`, docs `a4d17bf9`). Post.dry draws one frame into the pass's own target before the field is ready; the rings of finds
   wait for their program (GroundWorld.warm); the showcase waits for Moscow's ground itself (it had counted the way in as the walk).
