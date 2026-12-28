@@ -58,7 +58,7 @@ function current() {
 const surface = /* glsl */ `
   uniform float uT, uSunK, uDay, uMirrorK, uLevel, morning;
   uniform vec3 uTop, uHorizon, uSun;
-  uniform vec4 uMoon;
+  uniform vec4 uMoon, foot;
   uniform sampler2D uMirror, ripples, walkers;
   varying vec3 vWorld, vFlow, vTint;
   varying vec4 vMirror, vBox;
@@ -80,6 +80,20 @@ const surface = /* glsl */ `
     float rings=dot(wave,vec2(.8,.6));
     float broken=smoothstep(.24,.68,chop.g+.33*a.b);
     g+=wave*(.014+.049*broken)+vec2(.022,.008)*(chop.gb-.5);
+    if(foot.w>0.) {
+      // Two successive footfalls, drifted downriver. The train decays after
+      // the last stride rather than following the clock forever.
+      vec2 q=p-foot.xy;
+      for(int j=0;j<2;j++){
+        float t=fract(foot.z*1.31)*.76+float(j)*.76;
+        vec2 offset=q+vec2(.66*t,.08*t+.11*cos(3.14159*(floor(foot.z*1.31)-float(j))));
+        float dist=length(offset)+.0001;
+        float front=dist-.13-.92*t+.044*(chop.g-.5);
+        float ripple=foot.w*exp(-66.*front*front-1.31*t)*sin(35.*front+1.1);
+        g+=.153*ripple*offset/dist;
+        rings+=.79*ripple;
+      }
+    }
     vec3 N=normalize(vec3(-g.x,1.,-g.y));
     vec3 R=reflect(-V,N);
     float ndv=max(dot(N,V),0.);
@@ -115,6 +129,7 @@ const surface = /* glsl */ `
 `;
 
 export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<number>){
+  const foot=new THREE.Vector4(0,0,0,0);
   const noise=current(), wake=wakes(data), morning={value:0}, day={value:0};
   // Broken veils at different distances leave the foreground crisp. The low edge
   // disappears into the ground and the top dissolves before it reaches the skyline.
@@ -145,11 +160,12 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
     group.add(band);
   }
   return {
+    foot,
     connect(g:THREE.Group) {
       const water=g.getObjectByName('Вода');
       if(!(water instanceof THREE.Mesh && water.material instanceof THREE.ShaderMaterial)) throw Error('Missing river surface');
       const m=water.material;
-      Object.assign(m.uniforms,{ripples:{value:noise},walkers:{value:wake},morning});
+      Object.assign(m.uniforms,{ripples:{value:noise},walkers:{value:wake},morning,foot:{value:foot}});
       m.fragmentShader=surface;
     },
     light(k:number,dawn:number){day.value=k; morning.value=dawn;},

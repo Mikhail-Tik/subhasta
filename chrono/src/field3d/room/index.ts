@@ -247,6 +247,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   if (rays) scene.add(rays.group);
 
   const eye = roomCamera(canvas, signal), camera = eye.camera;
+  const journey = river?.journey(host,signal,camera,fog,sun);
   const software = softwareRenderer(renderer.getContext());
   const touch = matchMedia('(pointer: coarse)').matches;
   let resolution = new Resolution(preference(), software, touch);
@@ -811,6 +812,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     previous = now;
     if (!paused && !held) seconds += dt;
     const { walking, moving } = eye.update(now, dt);
+    const travelling = journey?.draw(now, state.space==='shore' && !holding && !eye.flying && !eye.arriving);
     clearHaze(now);
     /* the eye is in the doorway: the scene takes the next space — its light, its things, its address — and the eye begins to
        meet that light; the door it came in by keeps quiet until it has walked away from it */
@@ -902,7 +904,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (eye.flying !== flyingShown) { flyingShown = eye.flying; ui.setFlying(flyingShown); }
     /* in flight the eye is high above the roofs: the near plane moves out with the height, so floors laid a few millimetres apart
        (layers.ts) and the roofs' ridges keep their depth from a hundred metres up */
-    const near = eye.flying || eye.arriving ? THREE.MathUtils.clamp(camera.position.y * 0.008, groundNear, 1.5) : groundNear;
+    const near = travelling ? camera.near : eye.flying || eye.arriving ? THREE.MathUtils.clamp(camera.position.y * 0.008, groundNear, 1.5) : groundNear;
     if (Math.abs(camera.near - near) > 1e-3) { camera.near = near; camera.updateProjectionMatrix(); }
     if (sound && audible) {
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
@@ -927,10 +929,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       if (spin !== was) { disc.group.rotation.y = spin; dirty = true; if (spin === spinTo) renderer.shadowMap.needsUpdate = true; }
     }
     const outdoorsLive = outdoors?.update(seconds, camera.position, aheadOf()) ?? false;
-    if (!moving && !walking && !dirty && !pass && !adapt && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
+    if (!travelling && !moving && !walking && !dirty && !pass && !adapt && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();
-    project();
+    if (!travelling) project();
     renderer.info.autoReset = false;
     renderer.info.reset();
     const { toneMapping, toneMappingExposure } = renderer;

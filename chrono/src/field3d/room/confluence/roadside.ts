@@ -1,0 +1,159 @@
+import * as THREE from 'three';
+import type { Figure, RoomScene } from '../../../types/sandbox';
+import { atDetail, surface } from '../figure';
+import { rng, smooth } from '../wind';
+import { Batch, colour, solid, tau, type Point } from './batch';
+import { bathers, baby } from './bathers';
+import { at, footing, meetings, pathAt, type Walk } from './walk';
+
+const {cos,sin}=Math;
+
+/** A strip of worn earth, including the little path through the trees. Edges
+ * sink below the terrain. Seeded grass lies along the shoulders of the trail. */
+function trail(group:THREE.Group){
+  const b=new Batch(), r=rng(4908);
+  for(const route of ['road','birches'] as const){
+    const fork=route==='birches', lo=fork?50:0, hi=fork?88:143;
+    const steps=(hi-lo)*5;
+    b.add(surface(6,steps,(u,v)=>{
+      const t=lo+v*(hi-lo), side=(u-.5)*(fork?2.1:4.63)*(.96+.067*sin(t)+.07*r());
+      const q=at(t,route,side);
+      return [q.x,q.y+.026-.095*(2*u-1)**8,q.z];
+    },(u,v)=>.62+.36*r()+.14*sin(u*15+v*5),{open:true}),fork?0x9b7e5a:0xaa875f);
+    for(let j=0;j<steps*2;j++){
+      const s=lo+(hi-lo)*r(),side=(r()-.5)*4.1,q=at(s,route,side);
+      const size=.013+r()*.071;
+      b.oval([q.x,q.y,q.z],[1.26*size,size*.37,size],colour(r()<.67?0x866c56:0xad916b,.72+.45*r()),0,0,3);
+      if(j%2)continue;
+      const edge=at(s,route,(r()<.5?1:-1)*(1.47+1.7*r()));
+      for(let k=0;k<10;k++){
+        const a=tau*r(), w=.014+.031*r(), h=.095+.36*r();
+        b.add(surface(1,2,(u,v)=>{
+          const bend=.23*v*v, dx=(u-.5)*w*(1-v);
+          return [edge.x+cos(a)*bend+sin(a)*dx,edge.y-.046+v*h,edge.z+sin(a)*bend-cos(a)*dx];
+        },(_,v)=>.37+.67*v,{open:true}),colour(0x788143,.47+.68*r()));
+      }
+    }
+  }
+  // The quieter track passes under birch boughs. Patches of exposed bark
+  // and uneven clusters break the straight edge where the paths separate.
+  for(let i=0;i<23;i++){
+    const t=52+31*r(), off=(i%2?1:-1)*(1.9+2.8*r());
+    const root=at(t,'birches',off);
+    b.place(root.x,root.y-.22,root.z,6.28*r());
+    const h=4+r()*6.8, bend=.17+r()*.49;
+    b.rod([0,0,0],[bend,h,0],.102,.018,0xaa9c82,6);
+    for(let j=0;j<17;j++){
+      const y=r()*.72, w=.102-.084*y;
+      b.rod([bend*y,h*y,0],[bend*y,h*y+.019+r()*.055,0],w+.002,w,0x564538,5);
+    }
+    for(let j=0;j<9;j++){
+      const a=2.4*j,t=.4+.56*r(), span=1.82*(1.3-t);
+      const tip:Point=[bend*t+cos(a)*span,t*h,sin(a)*span];
+      b.rod([bend*(t-.12),(t-.12)*h,0],tip,.034,.007,0x564534,4);
+      for(let n=0;n<18;n++){
+        const x=tip[0]+(r()-.5), y=tip[1]+r()-.4,z=tip[2]+(r()-.5);
+        b.add(surface(1,1,(u,v)=>[x+.43*u,y+.24*v+.32*u,z+.47*v],()=>1,{open:true}),colour(0x617339,.46+.69*r()));
+      }
+    }
+  }
+  b.place(0,0,0);
+  // A weathered rail marks the exposed bends without blocking a side path.
+  for(const [a,z,side] of [[1,6,1],[14,20,-1],[28,34,1],[45,48,1],[60,64,1]] as const){
+    let prev:Point|undefined;
+    for(let i=0;i<=9;i++){
+      const p=at(a+(z-a)*i/9,'road',side*(2.51+.23*r()));
+      const top:Point=[p.x+.08*r(),p.y+.83+.17*r(),p.z+.084*r()];
+      b.rod([p.x,p.y-.26,p.z],top,.063,.04,0x5e422b);
+      if(prev)b.rod(prev,top,.055,.044,0x8b6341);
+      prev=top;
+    }
+  }
+  const mesh=solid(group,b.geometry(),'Земля и следы на спуске',true);
+  mesh.material.onBeforeCompile=s=>{
+    s.vertexShader='varying vec3 dirt;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ndirt=position;');
+    s.fragmentShader='varying vec3 dirt;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      vec2 p=dirt.xz;
+      float grit=fract(732.2*sin(dot(floor(p*137.),vec2(.64,73.12))));
+      float grain=fract(881.7*sin(dot(floor(p*12.),vec2(32.6,27.14))));
+      diffuseColor.rgb*=.75+.32*grit+.15*grain;
+    `);
+  };
+  return mesh;
+}
+
+function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.IUniform<number>){
+  const m=meetings[index]!, site=new THREE.Group(),family=m.id==='anxious';
+  const p=at(m.at),fwd=pathAt(m.at+.4).sub(pathAt(m.at-.4)).normalize();
+  const side=new THREE.Vector3(-fwd.z,0,fwd.x);
+  const spot=p.clone().addScaledVector(fwd,1.49).addScaledVector(side,index%2?.66:-.72);
+  spot.y=footing(spot.x,spot.z)+.045;
+  site.position.copy(spot);
+  site.rotation.y=Math.atan2(spot.x-p.x,spot.z-p.z);
+  site.name=m.who;
+  group.add(site);
+  const palette=[0x685440,0x69382b,0x97734b,0xa79977][index]!;
+  const figure:Figure={id:m.id,space:'shore',at:[0,0],turn:0,pose:family?'carry':'stand',
+    years:[71,33,43,26][index],height:[1.63,1.8,1.69,1.59][index],palette:[palette,0x624230,0xcead65],
+    dress:family?'rus-woman':'rus-man',...(family?{holds:'infant' as const}:{}),
+    note:{text:m.who,evidence:'reconstruction',basis:'Собирательный образ',provenance:data.lede.provenance}};
+  bathers([figure],site,clock,true);
+  const b=new Batch();
+  if(m.id==='guard'){
+    b.add(surface(28,14,(u,v)=>{
+      const a=tau*u, width=.09+.18*Math.sin(v*1.94);
+      return [cos(a)*width,1.562-.327*v-.087*v*sin(a*3),sin(a)*(.74*width+.014)];
+    },(u,v)=>.8+.146*sin(u*tau*7+v)),0x524231);
+    b.oval([.077,1.419,-.155],[.033,.034,.012],0x9f7647);
+    b.rod([-.277,0,-.135],[-.277,2.07,-.179],.018,.016,0x735234,9);
+    b.rod([-.277,2.06,-.179],[-.277,2.272,-.183],.037,.001,0x64645d,5);
+    b.add(new THREE.CylinderGeometry(.385,.38,.047,32).rotateX(Math.PI/2).translate(.227,.878,-.224),0x633226);
+    b.add(new THREE.TorusGeometry(.38,.016,5,37).translate(.227,.878,-.224),0x805834);
+    b.oval([.227,.878,-.25],[.115,.115,.076],0x474644);
+    for(let j=0;j<12;j++) b.oval([.227+.336*cos(tau*j/12),.878+.336*sin(tau*j/12),-.253],[.011,.011,.007],0x9e8a68,0,0,5);
+    for(let i=0;i<3;i++)b.oval([.31,.005,-.3-.22*i],[.054,.007,.119],0x513b27,.1,0,7);
+  }else if(m.id==='memory'){
+    b.rod([-.212,.012,-.19],[-.267,1.034,-.125],.022,.034,0x765437);
+    b.rod([-.259,1,-.114],[-.201,1.054,-.188],.033,.02,0x755135);
+    for(let j=0;j<7;j++) b.box(.2+.12*sin(j),.012,-.41-.032*j,.052,.012,.141,0xcda574,.06*j);
+  }else if(m.id==='joy'){
+    b.add(surface(24,16,(u,v)=>{
+      const a=tau*u,w=.091+.093*sin(v**.8*3.56)+.061*smooth(.84,1,v);
+      return [.44+w*cos(a),.375*v,-.18+w*sin(a)];
+    },(_,v)=>.65+.3*sin(2.1*v)+.032*sin(v*77)),0xb87746);
+    b.oval([.44,.35,-.18],[.09,.01,.09],0x362419);
+  }else{
+    b.oval([-.09,.037,-.471],[.075,.03,.142],0x673f28);
+    b.oval([-.09,.063,-.439],[.044,.008,.05],0x2b211c);
+  }
+  solid(site,b.geometry(),'У поворота',true);
+  let bundle:THREE.Mesh|undefined;
+  if(family){
+    const wrap=new Batch();
+    atDetail(.68,()=>baby(wrap,356.71));
+    bundle=solid(site,wrap.geometry(),'Ребёнок в пелёнках',true);
+    bundle.scale.setScalar(1.59/1.7);
+  }
+  const shade=new THREE.Mesh(new THREE.CircleGeometry(.38,22),new THREE.MeshBasicMaterial({
+    color:0x21140d,transparent:true,opacity:.36,depthWrite:false,side:THREE.DoubleSide
+  }));
+  shade.rotation.x=-Math.PI/2;shade.position.y=.013;site.add(shade);
+  return {
+    spot,
+    update(w:Walk) {
+      site.visible=Math.abs(w.time-m.at)<19;
+      if(bundle) {
+        const h=w.gesture;
+        bundle.position.set(.017*h,.174*h,-.638*h);
+        bundle.rotation.x=-.081*h;
+      }
+    }
+  };
+}
+
+export function roadside(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<number>){
+  const track=trail(group);
+  const sites=meetings.map((_,i)=>encounter(group,data,i,clock));
+  return {track,sites};
+}

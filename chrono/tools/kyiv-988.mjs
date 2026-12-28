@@ -9,10 +9,11 @@ mkdirSync(root,{recursive:true});
 const browser = await chromium.launch({ executablePath:process.env.CHROME_PATH,
   args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'] });
 try {
-  const page = await browser.newPage({viewport:{width:1920,height:1080},reducedMotion:'reduce'});
+  const width=Number(process.env.WIDTH||1920);
+  const page = await browser.newPage({viewport:{width,height:Math.round(width*9/16)},reducedMotion:'reduce'});
   page.setDefaultTimeout(260000);
   const errors=[];
-  page.on('pageerror',e=>errors.push(String(e)));
+  page.on('pageerror',e=>{console.error(e);errors.push(String(e));});
   page.on('console',m=>{if(m.type()==='error' && !m.text().includes('404')) errors.push(m.text());});
   await page.routeWebSocket('**/*',()=>{});
   await page.addInitScript(()=>{
@@ -81,6 +82,75 @@ try {
     for(const id of ['after','water','little-son','grandfather','mother','cold','sister','uncle']) {
       if(!process.env.ONLY || process.env.ONLY.split(',').includes(id)) await close(id,['mother','little-son','grandfather','cold','sister','uncle'].indexOf(id));
     }
+  }
+  if(process.argv.includes('--journey')){
+    const control=async(key)=>{
+      const locator=page.locator('[data-journey="'+key+'"]');
+      await locator.waitFor({state:'visible',timeout:5000});
+      await locator.click({force:true});
+    };
+    let clock=await page.evaluate(()=>performance.now());
+    async function frame(seconds,name){
+      clock+=seconds*1000;
+      const record=await page.evaluate(async now=>{
+        const room=window.__chrono.standalone, canvas=document.querySelector('.rm-host canvas');
+        const was=canvas.dataset.frame;
+        for(let i=0;i<3500;i++){
+          room.wait(false);
+          try{room.draw(now,false);}finally{room.wait(true);}
+          if(canvas.dataset.frame!==was)break;
+          await new Promise(r=>setTimeout(r,30));
+        }
+        if(canvas.dataset.frame===was)throw Error('No frame');
+        const {mode,meeting,end,lane,view}=document.querySelector('.river-view').dataset;
+        return [mode,meeting,end,lane,view,+canvas.dataset.triangles,+canvas.dataset.calls];
+      },clock);
+      console.log(name||'step',record.join(' '));
+      if(record[5]>3e6||record[6]>200) errors.push('budget '+name+': '+record[5]+' / '+record[6]);
+      if(name==='descent' && record[4]!=='back')errors.push('Camera did not switch');
+      if(name==='bank'||name==='river')if(record[2]!==name)errors.push('Missing ending');
+      if(name)await shot(name);
+      return record[0];
+    }
+    await shot('title');
+    await control('begin');
+    await frame(0,'start');
+    await control('camera');
+    await frame(5,'descent');
+    await control('camera');
+    await frame(8);
+    await control('talk');
+    await frame(1.1,'elder');
+    await control('act');
+    await frame(1.4,'perun');
+    await control('next');
+    await frame(36);
+    await control('talk');
+    await frame(1.1,'guard');
+    await control('act');await control('birches');
+    await frame(20,'birches');
+    await frame(28);
+    await control('talk');
+    await frame(1,'potter');
+    await control('act');
+    await frame(1.4,'find');
+    await control('next');
+    await frame(52);
+    await control('talk');
+    await frame(1.1,'woman');
+    await control('act');
+    await frame(1.31,'help');
+    await control('next');
+    await frame(13,'foreshore');
+    await control('shoes');await frame(1.2,'shoes');
+    await control('touch');await frame(1.6,'touch');
+    await control('river');await frame(4.6,'enter');
+    await frame(3,'river');
+    await control('again');await frame(0);
+    for(let j=0;j<4;j++){await frame(65);await control('next');}
+    await frame(30);
+    await control('bank');await frame(7.5,'bank');
+    await control('return');await frame(.1);
   }
   if(errors.length) throw Error(errors.join('\n'));
 } finally {await browser.close();}

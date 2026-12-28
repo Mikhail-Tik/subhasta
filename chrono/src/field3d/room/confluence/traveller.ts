@@ -1,0 +1,178 @@
+import * as THREE from 'three';
+import { atDetail, bareFoot, hand, hairOf, head, surface, trunk } from '../figure';
+import { smooth } from '../wind';
+import { Batch, colour, solid, tau } from './batch';
+import { faceFor } from './bathers';
+import type { Walk } from './walk';
+import { footing } from './walk';
+
+const {sin,cos}=Math;
+const skin=0xc38561, shirt=0xa28c69;
+const up=new THREE.Vector3(0,1,0);
+
+function arm(body:THREE.Group,k:number){
+  const segments=Array.from({length:2},(_,i)=>{
+    const b=new Batch();
+    b.add(surface(14,15,(u,v)=>{
+      const a=u*tau, r=(i?.062:.073)-v*(i?.024:.014)+.002*sin(4*a+v*2+k)
+        +.004*sin(6*a+v*5)+.005*sin(24*v+sin(3*a))*smooth(.44,.93,i?1-v:v);
+      return [cos(a)*r,v,sin(a)*r];
+    },(u,v)=>.91+.092*sin(u*25+v*2)),shirt);
+    if(i){
+      b.rod([0,.89,0],[0,.995,0],.044,.042,0x6a3925,14);
+      b.rod([0,.926,0],[0,.947,0],.045,.044,0xd4b78f,14);
+    }
+    return solid(body,b.geometry(),'Льняной рукав');
+  });
+  const b=new Batch();
+  hand([0,0,0],k,.31).forEach(g=>b.add(g,skin));
+  const palm=solid(body,b.geometry(),'Ладонь');
+  const elbowBatch=new Batch();
+  elbowBatch.oval([0,0,0],[.059,.06,.061],shirt);
+  const elbow=solid(body,elbowBatch.geometry(),'Локоть');
+  function fit(i:number,a:THREE.Vector3,b:THREE.Vector3){
+    const mesh=segments[i]!, axis=b.clone().sub(a);
+    mesh.position.copy(a);
+    mesh.scale.y=axis.length();
+    mesh.quaternion.setFromUnitVectors(up,axis.normalize());
+  }
+  return (swing:number,near:boolean,reach:number,grip:number,wrap:number,cold:number,bend:number,wet:number)=>{
+    const point=new THREE.Vector3(.179*k,1.35,0);
+    const joint=new THREE.Vector3(.224*k,1.095,-.046+swing*.118);
+    const end=new THREE.Vector3(.214*k,.864,-.137+swing*.207);
+    if(near){
+      joint.set(.27*k,1.19,-.204+swing*.055);
+      end.set(.244*k,1.284+swing*.061,-.435+swing*.056);
+    }
+    const lift=k===1?reach:Math.max(reach*.52,wrap);
+    joint.lerp(new THREE.Vector3(.267*k,1.17,-.262),lift);
+    end.lerp(new THREE.Vector3((wrap>.1?.118:.147)*k,1.351,-.574),lift);
+    end.lerp(new THREE.Vector3(.237*k,1.432,-.53),grip);
+    joint.lerp(new THREE.Vector3(.278*k,1.066,-.19),bend+wet);
+    end.lerp(new THREE.Vector3(.139*k,.792,-.315),bend);
+    end.lerp(new THREE.Vector3(.151*k,k===1?.861:1.14,-.473),wet);
+    end.y+=.017*sin(29*swing+4*k)*cold;
+    fit(0,point,joint);fit(1,joint,end);
+    elbow.position.copy(joint);
+    palm.position.copy(end);
+    palm.rotation.set((near?1.22:.2)+.45*lift+.23*grip,.54*k*lift,-k*(.16+lift*.76),'YXZ');
+    if(bend+wet>0)palm.rotation.set(.68,-.19*k,-k*.24);
+    return new THREE.Vector3(-.021*k,-.065,.002).applyQuaternion(palm.quaternion).add(end);
+  };
+}
+
+function leg(body:THREE.Group,k:number) {
+  const pivot=new THREE.Group();pivot.position.set(k*.094,.86,0);body.add(pivot);
+  const b=new Batch();
+  b.rod([0,0,0],[0,-.412,0],.091,.061,0x5b4637,10);
+  b.rod([0,-.399,0],[0,-.787,0],.064,.042,0x564739,10);
+  for(let j=0;j<6;j++){
+    const y=-.703+j*.041,r=.048+j*.003;
+    b.rod([0,y,0],[0,y+.051,0],r,r+.003,colour(0x826449,1+.08*sin(j+k)),10);
+  }
+  bareFoot(0,k).forEach(g=>b.add(g.translate(0,-.854,0),skin));
+  solid(pivot,b.geometry(),'Нога');
+  const footwear=new Batch();
+  footwear.oval([0,-.803,-.055],[.064,.063,.149],0x5d3822,0,0,12);
+  footwear.oval([0,-.839,-.058],[.067,.017,.156],0x402919,0,0,12);
+  footwear.rod([0,-.779,0],[0,-.718,0],.065,.059,0x754932,12);
+  const boot=solid(pivot,footwear.geometry(),'Обувь');
+  return (gait:number,bare:boolean,stoop=0)=>{
+    pivot.position.y=.86+.31*stoop;
+    pivot.rotation.x=.317*gait;
+    boot.visible=!bare;
+  };
+}
+
+function shadow(parent:THREE.Group) {
+  // One articulated silhouette projected downhill onto the sampled path.
+  const p:number[]=[],ix:number[]=[], uv:number[]=[];
+  for(let i=0;i<=25;i++){
+    const k=i*2;
+    for(const sign of [-1,1]){p.push(0,0,0);uv.push(sign,i/25);}
+    if(i)ix.push(k-2,k-1,k,k-1,k,k+1);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);
+  const m=new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,forceSinglePass:true,depthWrite:false,
+    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`varying vec2 v;
+      void main(){float f=1.-smoothstep(.67,1.,abs(v.x));f*=smoothstep(.06,.27,abs(v.x))+.96*smoothstep(.34,.5,v.y);
+      gl_FragColor=vec4(.058,.052,.081,.42*min(f,1.)*(1.-smoothstep(.93,1.,v.y)));}`});
+  const mesh=new THREE.Mesh(g,m);
+  mesh.frustumCulled=false;mesh.name='Моя тень';parent.add(mesh);
+  return (p:THREE.Vector3,gait:number,light:THREE.Vector3)=>{
+    const dst=g.getAttribute('position');
+    mesh.visible=p.x<.45 && light.y>.07;
+    if(!mesh.visible)return;
+    for(let i=0;i<=25;i++)for(const [j,k] of [-1,1].entries()){
+      const v=i/25, reach=v*1.7/Math.max(.19,light.y);
+      const w=(.216+.144*smooth(.4,.65,v)-.235*smooth(.78,.86,v))*k+.059*gait*(1-v);
+      const x=p.x-light.x*reach+light.z*w,z=p.z-light.z*reach-light.x*w;
+      dst.setXYZ(i*2+j,x,footing(x,z)+.067,z);
+    }
+    dst.needsUpdate=true;
+  };
+}
+
+export function traveller(world:THREE.Group) {
+  const body=new THREE.Group();
+  body.name='Горожанин';world.add(body);
+  const b=new Batch();
+  b.add(trunk(.82,1.45,43,false,.016),shirt);
+  b.rod([0,.661,0],[0,.97,0],.204,.167,shirt,16);
+  b.rod([0,.967,0],[0,1.015,0],.175,.167,0x4f3323,18);
+  b.rod([0,1.385,0],[0,1.551,0],.067,.048,skin,12);
+  solid(body,b.geometry(),'Рубаха');
+  const h=new Batch(),{face,seed}=faceFor('resident-988',27);
+  h.place(0,1.574,-.017);
+  h.add(head(face,colour(skin),colour(0x513529)),0xffffff);
+  hairOf('long',face,seed,{curl:.54,nape:.61,volume:.32}).forEach(g=>h.add(g,0x50372b));
+  const skull=solid(body,h.geometry(),'Затылок');
+  const limbs=atDetail(1,()=>[-1,1].map(k=>({k,arm:arm(body,k),leg:leg(body,k)})));
+  const leftBehind=new Batch();
+  for(const k of [-1,1]){
+    leftBehind.oval([.49,.043,5.58+k*.091],[.148,.058,.062],0x644027,0,0,12);
+    leftBehind.oval([.428,.087,5.58+k*.091],[.051,.027,.043],0x271d18);
+  }
+  const pair=solid(world,leftBehind.geometry(),'Снятая обувь');
+  const mark=shadow(world);
+  const spindle=new Batch();
+  spindle.add(new THREE.TorusGeometry(.019,.009,9,24).rotateX(.56),0xab715b);
+  const stone=solid(body,spindle.geometry(),'Пряслице');
+  const wood=new Batch();
+  wood.rod([-.03,0,0],[.014,.01,-.11],.019,.003,0xb28253,4);
+  const chip=solid(body,wood.geometry(),'Щепка');
+  const fabric=new Batch();
+  fabric.add(surface(34,17,(u,v)=>[(u-.5)*(.482+.21*v),-.49*v-.08*sin(u*Math.PI),
+    .047*sin(27*u+v*2)+.013*sin(u*51)-.06*v],(u,v)=>.84+.12*sin(u*27+v*2),{open:true}),0xbdb195);
+  const cloth=solid(body,fabric.geometry(),'Сухая рубаха');
+  cloth.position.set(0,1.45,-.527);
+  return (w:Walk,p:THREE.Vector3,yaw:number,back:boolean,sun:THREE.Vector3,clock:number,bend:number,wet:number)=>{
+    const cold=w.immersion/1.27, step=w.time*5.1;
+    const gait=w.movingNow?sin(step):cold*.27*sin(7*clock);
+    const grip=w.ending==='bank'?smooth(1,3,w.elapsed):0;
+    pair.visible=w.barefoot;
+    const reach=Math.max(w.gesture,wet,cold*(.7+.12*sin(4*clock)));
+    body.position.copy(p);
+    if(bend>0) for(const limb of limbs){
+      // Bring a foot up toward each hand while stooping over the ties.
+      limb.leg((limb.k>0?1.96:1.34)*bend,w.barefoot,bend);
+    }
+    body.rotation.y=yaw;skull.visible=back;
+    mark(p,gait,sun);
+    cloth.visible=grip>.01;cloth.scale.y=grip;cloth.position.y=1.439-.36*(1-grip);
+    for(const limb of limbs){
+      if(!bend)limb.leg(gait*limb.k,w.barefoot);
+      const end=limb.arm(limb.k*(gait+.06*cos(clock*2.7)+cold*sin(9*clock)),!back,reach,grip,
+        w.person?.id==='anxious'?w.gesture:0,cold,bend,wet);
+      if(limb.k===1){
+        stone.visible=w.gesture>.28 && w.person?.keepsake==='spindle';
+        chip.visible=w.gesture>.28 && w.person?.keepsake==='chip';
+        stone.position.copy(end);
+        chip.position.copy(stone.position);
+      }
+    }
+  };
+}

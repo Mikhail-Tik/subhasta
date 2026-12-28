@@ -106,7 +106,7 @@ function portrait(b:Batch, f: Figure, skin:THREE.Color, fine:boolean) {
   b.fabric=STUFF.linen;
   const covered=woman && age>18 && f.id!=='cold';
   if (covered) {
-    const ker=f.id==='mother'?0x9c4630:r()>.46?0xbeaf8c:0x5b5652;
+    const ker=f.id==='anxious'?0x725944:f.id==='mother'?0x9c4630:r()>.46?0xbeaf8c:0x5b5652;
     if(fine) {
       b.fabric=STUFF.hair;
       hairOf('short',face,seed,{fringe:.44,volume:.05},false).forEach(g=>b.add(g,hair));
@@ -205,7 +205,7 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
   }
 }
 
-function baby(b:Batch, seed:number) {
+export function baby(b:Batch, seed:number) {
   const pose=b.frame.clone(), skin=colour(0xd89371);
   b.frame.multiply(new THREE.Matrix4().makeTranslation(.005,1.239,-.207)).multiply(new THREE.Matrix4().makeRotationZ(-.36));
   b.add(surface(27,28,(u,v)=>{
@@ -239,7 +239,7 @@ function person(b:Batch, f:Figure, fine:boolean) {
   const skin=colour(age<12?0xd49779:woman?0xc58b70:0xb37556,.78+r()*.43);
   b.place(x,-depth,z,(f.turn??0)*Math.PI/180,h);
   b.sway=[r()*tau,depth?.018:.011,depth];
-  const pose=f.holds?'carry':f.id==='grandfather'?'heart':f.id==='cold'||f.id==='waiting'?'cold':f.pose;
+  const pose=f.holds?'carry':f.id==='grandfather'||f.id==='memory'?'heart':f.id==='cold'||f.id==='waiting'?'cold':f.pose;
   b.fold=FOLD.body;
   b.add(surface(38,31,(u,v)=>{
     const a=tau*u, y=.84+v*.62, k=smooth(.98,1.25,y);
@@ -268,13 +268,13 @@ function person(b:Batch, f:Figure, fine:boolean) {
   }
   for(const k of [-1,1]) sleeve(b,k,pose,cloth,skin,seed);
   portrait(b,f,skin,fine);
-  if(f.holds) baby(b,r()*819);
+  if(f.holds && f.id!=="anxious") baby(b,r()*819);
 }
 
-export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<number>){
+export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<number>,portraitDistance=false){
   const b = new Batch();
   for(const f of figures) {
-    const fine = ['grandfather','mother','little-son','cold','uncle','sister','waiting'].includes(f.id);
+    const fine = portraitDistance || ['grandfather','mother','little-son','cold','uncle','sister','waiting'].includes(f.id);
     atDetail(fine?1:.46,()=>person(b,f,fine));
   }
   const mesh=solid(group,b.geometry(),'Семьи у воды',true);

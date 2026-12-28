@@ -50,9 +50,15 @@ export function ridge(group: THREE.Group) {
       float d=-earth.x, z=earth.z, t=smoothstep(300.,466.,d);
       float way=abs(z-150.-sin(3.14159*t)*(32.*sin(6.*t)-23.));
       float fork=min(abs(z-21.-37.*sin((d-310.)/39.))*1.9,abs(z+130.-22.*sin(d/24.))*2.8);
-      float dust=fract(sin(dot(floor(earth.xz*1.7),vec2(.392,8.82)))*331.6);
+      vec2 soil=earth.xz;
+      float detail=1.-smoothstep(28.,105.,length(vViewPosition));
+      float fine=fract(sin(dot(floor(soil*93.),vec2(.392,8.82)))*331.6);
+      float sand=fract(sin(dot(floor(soil*21.),vec2(.715,7.24)))*645.6);
+      float patch=sin(soil.x*3.7+cos(soil.y*8.3)+sin(soil.x*1.03))*sin(soil.y*4.35+.8*cos(soil.x*9.2));
+      float dust=mix(.5,.5*fine+.37*sand+.13*patch,detail);
       float worn=(1.-smoothstep(1.8,4.8+dust,min(way,fork)))*smoothstep(295.,308.,d)*(1.-smoothstep(461.,467.,d));
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.43,.278,.134),worn)*(.83+.29*dust);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.43,.278,.134),worn)*(.71+.58*dust);
+      diffuseColor.rgb*=1.-.31*detail*(.5+.5*sin(soil.x*.64+sin(soil.y*2.4)+patch*.48));
     `);
   };
 

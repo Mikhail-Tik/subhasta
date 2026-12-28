@@ -7,6 +7,7 @@ import { ridge } from './ridge';
 import { bathers, staged, witnesses } from './bathers';
 import { contacts, longShadows } from './ground';
 import { river } from './river';
+import { journey } from './journey';
 import { bank } from './bank';
 
 const morning = (altitude:number,hour:number) =>
@@ -34,13 +35,25 @@ export function confluence(data: RoomScene) {
   for(const f of data.people!) {
     if(!f.path && !f.depth && f.at[0] < 1.5) { shade.mark(...f.at,.64); penumbra.mark(...f.at,f.height??1.69); }
   }
-  bank(data,group,shade.mark);
+  const landing=new THREE.Group();
+  group.add(landing);
+  bank(data,landing,shade.mark);
   shade.finish(group); penumbra.finish();
   const water = river(data,group,clock);
+  let walkCamera:THREE.Camera|undefined, mist:THREE.Fog|undefined;
   return {
     group, rest,
+    journey(host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,fog:THREE.Fog,sun:THREE.DirectionalLight) {
+      walkCamera=camera;mist=fog;
+      return journey(group,data,clock,water.foot,host,signal,camera,fog,sun);
+    },
     connect(outside: THREE.Group) { water.connect(outside); },
-    update(t:number, outside:boolean) { clock.value=t; crowd.visible=outside; },
+    update(t:number, outside:boolean) {
+      clock.value=t;
+      const hidden=walkCamera && mist && walkCamera.position.x+mist.far < -75;
+      crowd.visible=outside && !hidden;
+      landing.visible=!hidden;
+    },
     sky(top:THREE.Color, horizon:THREE.Color, west:THREE.Color, altitude:number, hour:number) {
       const k=morning(altitude,hour);
       top.lerp(new THREE.Color(0x344568),.87*k);
