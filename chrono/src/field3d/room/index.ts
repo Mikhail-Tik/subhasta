@@ -1014,40 +1014,43 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       went.x = x; went.z = z;
       heed.see({ x, z, space: state.space, open: drawn, afoot, vx: went.vx, vz: went.vz });
     }
-    /* F-45: one who has a question for the rider speaks when the rider comes up to him on foot; the talk ends when the rider
-       walks off, flies up or takes a thing in hand. His words stand by his head. */
-    if (data.people && !trip) {
-      const x = camera.position.x, z = camera.position.z, afoot = !eye.flying && !eye.arriving && !inHand;
-      if (talkWith) { const p = placeAt(talkWith, seconds); if (!afoot || talkWith.space !== state.space || Math.hypot(p.x - x, p.z - z) > TALK) endTalk(); }
-      /* the sheet stays while the rider stands at the table: a step away, a flight or a thing in the hand puts it by */
-      if (deskWith) {
-        if (eye.flying || inHand || deskWith.space !== state.space || (!eye.arriving && Math.hypot(deskStand.x - x, deskStand.z - z) > 1.1)) closeDesk();
-        else { headAt.copy(deskPoint).project(camera); ui.deskAt((headAt.x * 0.5 + 0.5) * host.clientWidth, (-headAt.y * 0.5 + 0.5) * host.clientHeight, headAt.z < 1); }
-      }
-      /* (the rider who turns from the one he speaks with and walks up to another who has something to say is spoken to by
-         that other: the talk passes on) */
-      const held = talkWith ? placeAt(talkWith, seconds) : null, heldFar = held ? Math.hypot(held.x - x, held.z - z) : Infinity;
-      camera.getWorldDirection(headAt);
-      const fl = Math.hypot(headAt.x, headAt.z) || 1, fx = headAt.x / fl, fz = headAt.z / fl;
-      const before = (px: number, pz: number, far: number): number => ((px - x) * fx + (pz - z) * fz) / (far || 1);
-      const turned = !held || before(held.x, held.z, heldFar) < 0.3;
-      if (afoot && !deskWith) for (const f of data.people) {
-        if (f.space !== state.space || f === talkWith) continue;
-        const p = placeAt(f, seconds), far = Math.hypot(p.x - x, p.z - z);
-        if (far > 4) left.delete(f.id);
-        else if (far < (held ? 2.6 : 2.3) && turned && (!held || before(p.x, p.z, far) > 0.7) && !left.has(f.id) && !mute.has(f.id)) {
-          const a = asking(data.id, f.id, () => undefined);
-          if (a?.question || a?.report) { talkWith = f; talkView(); break; }
-          mute.add(f.id);
+    // During the ride, the moving figures use their own poses and speak only on touch.
+    if (!trip) {
+      /* F-45: one who has a question for the rider speaks when the rider comes up to him on foot; the talk ends when the rider
+         walks off, flies up or takes a thing in hand. His words stand by his head. */
+      if (data.people) {
+        const x = camera.position.x, z = camera.position.z, afoot = !eye.flying && !eye.arriving && !inHand;
+        if (talkWith) { const p = placeAt(talkWith, seconds); if (!afoot || talkWith.space !== state.space || Math.hypot(p.x - x, p.z - z) > TALK) endTalk(); }
+        /* the sheet stays while the rider stands at the table: a step away, a flight or a thing in the hand puts it by */
+        if (deskWith) {
+          if (eye.flying || inHand || deskWith.space !== state.space || (!eye.arriving && Math.hypot(deskStand.x - x, deskStand.z - z) > 1.1)) closeDesk();
+          else { headAt.copy(deskPoint).project(camera); ui.deskAt((headAt.x * 0.5 + 0.5) * host.clientWidth, (-headAt.y * 0.5 + 0.5) * host.clientHeight, headAt.z < 1); }
+        }
+        /* (the rider who turns from the one he speaks with and walks up to another who has something to say is spoken to by
+           that other: the talk passes on) */
+        const held = talkWith ? placeAt(talkWith, seconds) : null, heldFar = held ? Math.hypot(held.x - x, held.z - z) : Infinity;
+        camera.getWorldDirection(headAt);
+        const fl = Math.hypot(headAt.x, headAt.z) || 1, fx = headAt.x / fl, fz = headAt.z / fl;
+        const before = (px: number, pz: number, far: number): number => ((px - x) * fx + (pz - z) * fz) / (far || 1);
+        const turned = !held || before(held.x, held.z, heldFar) < 0.3;
+        if (afoot && !deskWith) for (const f of data.people) {
+          if (f.space !== state.space || f === talkWith) continue;
+          const p = placeAt(f, seconds), far = Math.hypot(p.x - x, p.z - z);
+          if (far > 4) left.delete(f.id);
+          else if (far < (held ? 2.6 : 2.3) && turned && (!held || before(p.x, p.z, far) > 0.7) && !left.has(f.id) && !mute.has(f.id)) {
+            const a = asking(data.id, f.id, () => undefined);
+            if (a?.question || a?.report) { talkWith = f; talkView(); break; }
+            mute.add(f.id);
+          }
+        }
+        if (talkWith) {
+          const p = placeAt(talkWith, seconds);
+          headAt.set(p.x, (spaceOf(talkWith.space).floor ?? 0) + (talkWith.height ?? 1.7) - 0.05, p.z).project(camera);
+          ui.talkAt((headAt.x * 0.5 + 0.5) * host.clientWidth, (-headAt.y * 0.5 + 0.5) * host.clientHeight, headAt.z < 1 && Math.abs(headAt.x) < 1.1 && Math.abs(headAt.y) < 1.1);
         }
       }
-      if (talkWith) {
-        const p = placeAt(talkWith, seconds);
-        headAt.set(p.x, (spaceOf(talkWith.space).floor ?? 0) + (talkWith.height ?? 1.7) - 0.05, p.z).project(camera);
-        ui.talkAt((headAt.x * 0.5 + 0.5) * host.clientWidth, (-headAt.y * 0.5 + 0.5) * host.clientHeight, headAt.z < 1 && Math.abs(headAt.x) < 1.1 && Math.abs(headAt.y) < 1.1);
-      }
+      if (people) people.update(seconds, state.space, drawn);
     }
-    if (people && !trip) people.update(seconds, state.space, drawn);
     /* H-25: what is said near by, and what is going on there; quiet in flight, with a thing in hand and while a song is sung */
     if (seconds - heardAt > 0.25 || seconds < heardAt) {
       heardAt = seconds;
