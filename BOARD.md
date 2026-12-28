@@ -7107,6 +7107,7 @@
 - files (Смоленск): `chrono/src/field3d/capitals/smolensk.ts`, `chrono/src/field3d/city.ts`, `chrono/src/field3d/works.ts`, `chrono/tests/polish-smolensk.test.ts`.
 - files (Бородино): `chrono/src/field3d/cover.ts`, `chrono/src/field3d/neartrees.ts`, `chrono/src/field3d/trees.ts`, `chrono/src/field3d/ground.ts`, `chrono/src/field3d/view.ts`, `chrono/src/field3d/post.ts`, `chrono/tests/polish-edge.test.ts`, `chrono/tests/polish-upload.test.ts`.
 - files (Тарутино): `chrono/src/field3d/room/ui.ts`, `chrono/tests/polish-event.test.ts`.
+- files (передача текстур при входе на поле): `chrono/src/globe/earth.ts`. Трассировка WebGL на main 892dafa0 показала 27 плиток скрытого глобуса (544×1088), 134,2 мс из 134,9 мс. Проверить также возврат к плану.
 - evidence: журнал Z-5, кадры обхода 03–06 и 09, передача текстур при входе в Бородино по медиане выросла со 141,8 до 179,0 мс.
 - note (Claude, 28 дек 15:40 UTC): D-72 (деревья вокруг пешехода собираются до прогрева поля) строится поверх этой ветки; по решению координатора, если PR 46 к готовности D-72 не в main, вливаю его вместе с D-72 после обычных проверок.
 - accept: дорога от ворот до улицы на плане, цоколь под окнами и кладка у портала, переход от пашни к лесу, час события и осмотра раздельно, полный спуск в Тарутине. Три успешных сравнения smooth подряд на Бородине. Проверить места с моделями L-85, L-84, L-82 и L-86. Без L-83, движения войск и сцены гонца.
