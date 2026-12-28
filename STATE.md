@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v338 (28 Dec 2026): ChronoGlobe — D-66, the walk goes onto the grounds of Petersburg, Smolensk, Paris and Austerlitz**
+  (lane «Скорость и код», Claude; code `03bb7667`, docs `29cce997`). `tools/demo-walk.mjs` opens each ground by its address, waits for
+  it to be ready and draw, goes back to the globe and checks the GPU memory; a shader that does not compile fails the step (on 24 Dec
+  the Petersburg ground drew white with a shader error for a day and the walk stayed green). All three parts clean without a GPU.
 - **v337 (28 Dec 2026): ChronoGlobe — L-88, an attack comes in waves** (codex-opus; code `13dfb7c4`…`65bae7da`, docs `eb31d4f7`; the author: «многие бегут в рассыпную, близкий бой, штыки и прочее. Это не роботы а реальные люди»). A battalion of the first line of a unit that the record has attacking goes on, stops under fire, gives ground, fires, falls back in a crowd and forms again where the record puts it; where its own, a brook or a wall stand before it, it is thrown back 60–150 m and comes up again. `drill.ts waveOf()` — the steps of one wave from its seed; `army.ts attacks()` — which battalion and when (pairs in turn, about every 26 minutes, never through a standing body, `RoadNet.walled()`), `waved()` — the pose at a second. Fire comes in bouts (`fires()`), each battalion's own; the smoke stays where it was fired. Borodino 42 battalions and 305 waves, Smolensk 21 and 209. Places and minutes of the records are unchanged. Bogdanovich, vol. 2, p. 178, says of the flèches that the heads of the columns were thrown back into the wood several times; the rest is ours, and the field's notes say so. `tests/waves.test.ts`, `audit/2026-12-28/l88-waves.*`.
 - **v336 (28 Dec 2026): ChronoGlobe — D-71 step 2, the dive from the globe on slow frames** (lane «Скорость и код», Claude; code
   `c987378b`, docs `b2295f8a`). From the third frame in a row later than 0.25 s the dive went by the clock at most 0.5 s a frame; now
