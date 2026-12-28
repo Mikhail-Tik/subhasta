@@ -19,12 +19,13 @@ import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing,
 import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
-import { BATTALION_INTERVAL, depthOf, extentOf, mirror, slotOf } from './drill';
+import { BATTALION_INTERVAL, behind, depthOf, extentOf, GATE, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { lapped, strapOf } from './shared/nap';
 import { asideOfBrooks, onDryGround, wetAt } from './shared/dryground';
 import { type Bend, type Block, block as groundBlock, blockOf, goRound, MOST_ASIDE, onBend, standAside, Taking, touch, turnsOf } from './shared/elbowroom';
+import { both, type Cut as Through, cutOf as wayCut, type Goer, openFor, type Standing, type Way as Opening } from './shared/passage';
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import { EDGE } from './river';
 import type { Ground } from './ground';
@@ -301,6 +302,7 @@ export class Army {
     }
     this.wayRound();
     this.assaults();
+    this.passages();
     /* the columns that go over a bridge: their ways are the figures' shader's too (L-69) */
     for (const a of this.units) if (this.plans.get(a.u.id)!.legs.some((l) => l.over)) this.track(a);
     if (this.ways.lines.length) crowd.setWays(this.ways);
@@ -637,6 +639,97 @@ export class Army {
     else { pose.gait = 'back'; pose.free = true; pose.volley = q.at + q.out + CLASH; pose.scatter = 0.6 * ease(away / 40) * ease((BACK_FOR - away) / 45); }
   }
 
+  /* L-87: the passage of lines (shared/passage.ts): where one of its own side goes through a standing body all the same, the body lets it through. Which rows open,
+     where and when; nobody opens in the middle of a hand-to-hand, and nobody for the enemy */
+  private readonly goes = new Map<string, { times: number[]; share: number[]; half: number; deep: number }>();
+  private readonly gates = new Map<number, { open: number; shut: number; gate: Opening }[]>();
+  private passages(): void {
+    interface Row extends Standing { a: ArmyUnit; part: Part; group: Part }
+    this.gates.clear();
+    const rows = new Taking(), wanted = new Map<Part, { cut: Through; row: Row }[]>();
+    for (const a of this.units) {
+      const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, { ways } = this.track(a);
+      a.parts.forEach((part, k) => {
+        if (part.kind === 'crew' || part.kind === 'team') return;
+        p.recs.forEach((r, i) => {
+          const w = ways[i - 1]?.[k], next = p.legs[i], from = (p.legs[i - 1] && p.legs[i - 1]!.D > 1 ? w?.over?.came ?? p.legs[i - 1]!.go1 : r.m * 60) + (w?.arrive ?? 0), f = next ? next.stages.findIndex((q) => q !== 'wait') : -1;
+          const to = !next ? Infinity : next.D > 1 ? Math.min(next.go0, r.m * 60 + (next.starts[f] ?? Infinity)) : p.recs[i + 1]!.m * 60, q = laid[i]![k]!;
+          if (to - from < 30) return;
+          const lines = { ...part.spec, crewPerGun: 8 }, bat = part.bat, state = r.state, form = part.kind === 'skirm' ? 'column' : this.halted(part, state), home = bat ? homeOf(bat, this.halted(bat, state)) : { left: 0, back: 0 };
+          if (form === 'open') return;
+          const c = Math.cos(q.yaw), s = Math.sin(q.yaw), x = q.x - c * home.left - s * home.back, z = q.z - s * home.left + c * home.back, box = part.kind === 'gun' ? this.ground(a, k, state) : extentOf(form, part.men, lines);
+          /* a horse is longer than its place in the rank */
+          if (part.kind === 'horse') { box[2] -= 1.3; box[3] += 1.3; }
+          const row: Row = { a, part, group: bat ?? part, dense: form === 'column', x, z, yaw: q.yaw, box, behind: behind(form, part.men, lines), horse: part.kind === 'horse', from, to };
+          rows.add(blockOf(row, box), from, to, row);
+        });
+      });
+    }
+    for (const a of this.units) {
+      const p = this.plans.get(a.u.id)!, { ways } = this.track(a);
+      p.legs.forEach((leg, i) => {
+        if (!(leg.D > 1)) return;
+        a.parts.forEach((part, k) => {
+          if (part.kind !== 'foot' && part.kind !== 'gun' && part.kind !== 'horse') return;
+          const w = ways[i]![k]!, gun = part.kind === 'gun', company = a.parts[k + 1]?.bat === part ? a.parts[k + 1]! : null, lines = { ...part.spec, crewPerGun: 8 };
+          let g: Goer;
+          /* the column formed for the road stands behind the point its head starts from, and behind the one it comes to until it has fallen in */
+          const next = p.recs[i + 1]!.m * 60, tail = (path: Goer['path'], long: number, v: number, since: number): Goer['path'] => { const q = path[0]!, r = path.find((e) => Math.hypot(e.x - q.x, e.z - q.z) > 1) ?? q, L = Math.hypot(r.x - q.x, r.z - q.z) || 1; return [{ x: q.x - ((r.x - q.x) / L) * long, z: q.z - ((r.z - q.z) / L) * long, t: q.t - long / v, from: since }, { ...q, from: since }, ...path.slice(1)]; };
+          if (w.over) {
+            const l = this.ways.lines[w.over.way]!, o = w.over, n = Math.max(2, Math.ceil(l.length / 10));
+            const long = lengthOnWay(part.spec, 'march', depthOf('march', part.men, lines)) + (company ? depthOf('march', company.men, { ...company.spec, crewPerGun: 8 }) + 2 : 0);
+            const path = Array.from({ length: n + 1 }, (_, j) => { const s = (l.length * j) / n, q = l.at(s); return { x: q.x, z: q.z, t: o.off + s / o.v }; });
+            g = { path: tail(path, long, o.v, Math.min(o.off, o.form + w.depart * 0.4)), half: gun ? 1.9 : 3.6, lag: long / o.v, long, stays: o.came + w.arrive * 0.7 };
+          } else {
+            const go = this.goes.get(`${this.index.get(a)}:${i}:${k}`);
+            if (!go) return;
+            const v = Math.max(0.5, w.L / Math.max(1, leg.going)), path = go.share.map((h, j) => { const r = w.bend ? onBend(w.bend, h) : null, off = r ? r.v / w.L : 0; return { x: w.x + h * w.dx - off * w.dz, z: w.z + h * w.dz + off * w.dx, t: go.times[j]! }; });
+            g = { path: tail(path, go.deep, v, leg.move0 + w.depart * 0.4), half: gun ? 1.9 : go.half + 0.3, lag: go.deep / v, long: go.deep, stays: Math.min(next, leg.go1) + w.arrive * 0.7, ...(gun ? { guns: part.men, every: part.spacing ?? 18 } : {}) };
+          }
+          const met = new Set<Row>();
+          for (let j = 1; j < g.path.length; j++) {
+            const A = g.path[j - 1]!, B = g.path[j]!, b = groundBlock((A.x + B.x) / 2, (A.z + B.z) / 2, Math.atan2(B.x - A.x, A.z - B.z), g.guns ? part.front / 2 : g.half, Math.hypot(B.x - A.x, B.z - A.z) / 2 + 1);
+            for (const t of rows.near(b, A.t, B.t + g.lag)) if (touch(b, t)) met.add((t as Block & { own: Row }).own);
+          }
+          for (const row of met) {
+            if (row.a.u.side !== a.u.side || row.group === part || row.part.kind === 'gun') continue;
+            const cut = wayCut(g, row);
+            if (cut && cut.to > row.from && cut.from < row.to) (wanted.get(row.part) ?? wanted.set(row.part, []).get(row.part)!).push({ cut, row });
+          }
+        });
+      });
+    }
+    for (const [part, list] of wanted) {
+      const out: { open: number; shut: number; gate: Opening }[] = [], strikes = this.strikes.get(part) ?? [];
+      /* it opens in time, and is closed again before it has anything else to do */
+      const plan = (cut: Through, row: Row): { open: number; shut: number; gate: Opening } | null => {
+        const way = openFor(cut, row, (b) => rows.free(b, Math.max(row.from, cut.from - 40), Math.min(row.to, cut.to + 40), 0.2, row));
+        if (!way) return null;
+        const need = GATE.late + way.far / (row.horse ? GATE.horse : GATE.foot) + 1, open = Math.max(row.from, cut.from - need), shut = Math.min(row.to, Math.max(cut.to, open + need) + need);
+        return shut - open < need * 1.6 || strikes.some((e) => e.at - 20 < shut && e.at + e.out + CLASH + BACK_FOR + 20 > open) ? null : { open, shut, gate: way.gate };
+      };
+      let held: { cut: Through; row: Row } | null = null;
+      for (const { cut, row } of list.sort((x, y) => x.cut.from - y.cut.from)) {
+        const q = plan(cut, row), last = out.at(-1);
+        if (q && (!last || q.open >= last.shut)) { out.push(q); held = { cut, row }; continue; }
+        /* two at one time: one way for both */
+        const two: Through | null = last && held && held.row === row && cut.from < last.shut ? both(held.cut, cut) : null, r = two && plan(two, row);
+        if (r && (out.length < 2 || r.open >= out.at(-2)!.shut)) { out[out.length - 1] = r; held = { cut: two!, row }; }
+      }
+      if (out.length) this.gates.set(part.row, out);
+    }
+  }
+  /* the way open through a standing body at this second */
+  private opened(part: Part, pose: UnitPose, sec: number): boolean {
+    const q = this.gates.get(part.row)?.find((e) => sec > e.open && sec < e.shut);
+    if (!q || pose.formTo || pose.on || pose.cycle || pose.form === 'march') return false;
+    const t = sec - q.open, left = q.shut - sec;
+    pose.gate = { ...q.gate, t: Math.min(t, left), closing: left < t };
+    /* nobody fires with his own before him, and nobody is led away through them */
+    pose.gait = part.kind === 'horse' ? 'halt' : 'order'; pose.leave = 0;
+    return true;
+  }
+
   /* the ground of a unit's columns on the road, and from when to when */
   private roadOf(a: ArmyUnit): { b: Block; from: number; to: number; own: ArmyUnit }[] {
     const out: { b: Block; from: number; to: number; own: ArmyUnit }[] = [];
@@ -690,6 +783,7 @@ export class Army {
         if (bend) { let v = 0; for (let j = 1; j < n - 1; j++) { const q = onBend(bend, share[j]!), o = onBend(bend, share[j - 1]!); v = Math.max(v, (q.gone - o.gone + (part.kind === 'foot' ? Math.abs(q.turn - o.turn) * box[1] * 1.5 : 0)) / dt); } if (v > (part.kind === 'horse' ? 11 : 3.1)) bend = null; }
         if (bend && part.kind === 'foot') { const line = new WayLine(turnsOf(bend, A.x, A.z, dx, dz)), by = line.length / bend.len; bend = { ...bend, s: bend.s.map((q) => q * by), len: line.length, way: this.ways.add(line) }; }
         for (const j of own) this.bends.get(a)![i]![j] = bend;
+        this.goes.set(`${this.index.get(a)}:${i}:${k}`, { times: [leg.go0, ...times, leg.go1], share: [0, ...share, 1], half: Math.max(-box[0], box[1]), deep: box[3] });
         for (let j = 0; j < n - 1; j++) { const r = bend ? onBend(bend, share[j]!) : null; moving.add(block(j, r?.v ?? 0, r?.turn ?? 0), times[j]! - dt / 2, times[j]! + dt / 2); }
       });
     }
@@ -965,6 +1059,7 @@ export class Army {
       if (onFoot && part.kind !== 'crew' || part.kind === 'horse') this.living(a, part, pose, p, i, sec, this.enemyNear(a, sec), at);
       if (part.kind === 'foot' && pose.form === 'line' && !pose.formTo && !pose.scatter && !under && !now) { this.leave(a, pose, p, i, sec); this.struck(part, pose, sec); }
       if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, lay, this.ahead.get(a)![under || now ? i : k0 + 1]![k]!, skirm.k <= 0 && !!pose.formTo && this.skirmishOut(a, sec - pose.blend! * pose.span!).k > 0);
+      if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
       return { pose, engaged };
     });
   }
