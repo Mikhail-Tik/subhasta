@@ -777,7 +777,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if (!spuskTimed) { spuskTimed = true; fieldBar.setMinutes(SPUSK.minute); }
       const man = ground?.world.local(SPUSK.man.lat, SPUSK.man.lng);
       if (stop === 'field') {
-        if (man) ground?.orbitAt(man.x - 380, man.z, 1650, 38, 270);
+        if (man) ground?.orbitAt(man.x - 320, man.z, 1200, 30, 270);
         /* up from the man: the eye rises out of the lunette through the guns' smoke, never past one puff seen at its edge */
         if (last === 'person') spuskCloud(true, () => { const p = ground?.pose; return !p || p.y - p.ly > 250; }, 7000);
       }
