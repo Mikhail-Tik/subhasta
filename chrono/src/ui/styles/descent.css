@@ -67,6 +67,7 @@
 :root.cg-spusk-man .cg-g-tale{left:auto;right:var(--side,4.1rem);bottom:auto;top:24%;transform:none;max-width:min(40ch,32vw);text-align:right}
 /* a scene's ladder (ui/ladders.ts): the rail in a layer of its own, over the scene once it is open; inside the scene the scene's own
    title and words speak, the rail alone stays, dimmed, at the left edge under the title */
+.cg-lab-host{position:fixed;inset:0;z-index:30}
 .cg-ds-float{position:fixed;inset:0;z-index:40;pointer-events:none}
 .cg-ds-float .cg-ds{transition:top .9s ease,opacity .9s ease}
 .cg-ds-float.cg-ds-in-scene .cg-ds{top:58%}

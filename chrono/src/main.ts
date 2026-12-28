@@ -864,6 +864,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* ───── the same descent for any 1:1 scene of the time machine (ui/ladders.ts): #spusk-<scene>; the globe flies the heights
      above, the last rung opens the scene the page's own way (the dive, the haze) and goes back up its own way out ───── */
   let ladder: { spec: LadderSpec; scene: RoomScene | null } | null = null, spuskHost: HTMLElement | null = null;
+  /* the laboratory of the last rung (src/lomonosov): a place with its own renderer over the page; while it is open the page draws nothing */
+  let lab: { leave(): void } | null = null, labAsk = 0, labShown = false;
+  let labHost: HTMLElement | null = null;
+  const labLeave = (): void => { labAsk++; labShown = false; if (lab) { lab.leave(); lab = null; dirty = true; } labHost?.remove(); labHost = null; };
   const ladderSay = (stop: Stop): void => {
     const L = ladder;
     if (!descent || !L) return;
@@ -880,25 +884,45 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!d || !L) return;
     const rung = ladderRungs(L.spec).find((r) => r.id === stop), route = routes.find((r) => r.id === L.spec.route);
     if (!rung || !route) return;
-    const pose = rung.fly, inScene = !!paris && standaloneId === route.id;
+    const pose = rung.fly, inScene = !!paris && standaloneId === route.id, inLab = !!lab, out = inScene || inLab;
     spuskHost?.classList.toggle('cg-ds-in-scene', !pose);
     document.documentElement.classList.toggle('cg-spusk-man', !pose);
     if (pose) {
-      let left = !inScene;
+      let left = !out;
       /* up out of the scene through the same cloud, as up off the field: the cloud is on the screen before the scene is let go */
-      if (inScene) spuskCloud(true, () => left && (stage.freeHeight ?? 0) > Math.min(600, pose[2] * 0.5), 6000, 160);
+      if (out) spuskCloud(true, () => left && (stage.freeHeight ?? 0) > Math.min(600, pose[2] * 0.5), 6000, 160);
       const fly = (): void => { stage.flyFree(pose[0], pose[1], pose[2], pose[3], pose[4]); dirty = true; };
       const up = (): void => {
         if (descent?.stop !== stop) return;
-        if (inScene) { const from = placeOf(route); unmountParis(); if (from && !still()) stage.riseFrom(from[0], from[1]); left = true; relink('#spusk-' + route.id); }
+        if (out) { const from = placeOf(route); labLeave(); if (inScene) unmountParis(); if (from && !still()) stage.riseFrom(from[0], from[1]); left = true; relink('#spusk-' + route.id); }
         stage.release(); stage.minard = false; fly();
-        if (inScene) setTimeout(() => { if (descent?.stop === stop) fly(); }, 1400);
+        if (out) setTimeout(() => { if (descent?.stop === stop) fly(); }, 1400);
         ladderSay(stop);
       };
       ladderSay(stop);
-      if (inScene) window.setTimeout(up, 260); else up();
+      if (out) window.setTimeout(up, 260); else up();
       return;
     }
+    /* the laboratory: down through the cloud, which stays until its first frame is drawn (the promise of `laboratory` keeps it) */
+    if (!rung.sight && L.spec.lab) {
+      ladderSay(stop);
+      if (inLab) return;
+      /* a layer of its own over the page's canvases and under the rail (descent.css `.cg-lab-host`) */
+      const ask = ++labAsk, host = document.createElement('div');
+      labHost?.remove(); labHost = host; host.className = 'cg-lab-host'; document.body.append(host);
+      spuskCloud(false, () => labShown || ask !== labAsk, 20000, 420);
+      d.wait(true);
+      window.setTimeout(() => {
+        if (ask !== labAsk || descent?.stop !== stop) return;
+        if (inScene) unmountParis();
+        void import('./lomonosov').then((m) => m.laboratory(host, L.spec.lab!)).then((h) => {
+          if (ask !== labAsk || descent?.stop !== stop) { h.leave(); return; }
+          lab = h; labShown = true;
+        }).catch((e: unknown) => { console.error(e); labShown = true; }).finally(() => { if (ask === labAsk) descent?.wait(false); });
+      }, 260);
+      return;
+    }
+    if (inLab) labLeave();
     /* inside the scene: its own air over the yard (the quarter), or its opening view (the last rung); into the scene first, the way
        the page goes into it from the globe, in the space the rung looks from */
     ladderSay(stop);
@@ -957,7 +981,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     spuskVeil?.remove(); spuskVeil = null; spuskWarOff();
     if (!descent) return;
     clearInterval(spuskWait);
-    descent.dispose(); descent = null; ladder = null; spuskHost?.remove(); spuskHost = null; stage.minard = false; stage.descent = false;
+    labLeave(); descent.dispose(); descent = null; ladder = null; spuskHost?.remove(); spuskHost = null; stage.minard = false; stage.descent = false;
     shell.element.classList.remove('cg-spusk', 'cg-spusk-ground'); document.documentElement.classList.remove('cg-spusk-on', 'cg-spusk-man'); spuskDim?.remove(); spuskDim = null;
     if (/^#spusk(?:-|$)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     dirty = true;
@@ -1540,6 +1564,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     // The globe and both ground engines borrow this single animation loop.
     // Even a direct #read link needs one completed frame under the sheet.
     const reading = guide.reading && !pending && !!rail.dataset.ready;
+    if (lab) return;
     if (paris) { paris.draw(now, reading); return; }
     if (ground) {
       if (!reading) shotTick(dt);

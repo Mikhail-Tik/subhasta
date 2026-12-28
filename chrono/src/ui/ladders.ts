@@ -27,6 +27,11 @@ export interface LadderSpec {
   last: string;
   /** words that mark a «В это же время» place as the scene's own (its lines go to the last rung) */
   here: string[];
+  /** the ladder's own year, where the last rung is not the room scene's own (the experiment of 1756 under a room of 1752): the Earth says
+   *  it, and no line after it is taken; only the year, as the source names it, no season */
+  year?: number;
+  /** the last rung opens a place of its own and not the room (src/lomonosov: `laboratory(host, arrival)`), where the eyes come in */
+  lab?: { from: { x: number; y: number; z: number; yaw: number; pitch: number }; seconds: number };
   /** where the Earth is seen from: the part of the world the place is in */
   earth: Pose;
 }
@@ -39,8 +44,13 @@ export const LADDERS: Record<string, LadderSpec> = {
     town: { name: 'Петербург', fly: [59.94, 30.3, 70, 38, 0] },
     /* at a few kilometres the globe's ground is a blur: the island is seen from the scene's own air, over the yard on the 2-я линия */
     quarter: { name: 'Васильевский остров', sight: { space: 'yard', x: -30, y: 12, z: 10, bearing: 65, tilt: -17, lens: 55 } },
-    last: 'Стол',
+    /* the last rung is the experiment with copper and fire (src/lomonosov, board LAB-2): the eyes come in under the ceiling at the hall's
+       door and sit down at the table by themselves in 2.6 s (the point the LAB lane gave on the board, 28 Dec); the report that records
+       such experiments is of 1756, so the whole ladder is of 1756 (the coordinator, 28 Dec) */
+    last: 'Лаборатория',
     here: ['лаборатория'],
+    year: 1756,
+    lab: { from: { x: 2.6, y: 3.6, z: 1.2, yaw: 0.94, pitch: -0.7 }, seconds: 2.6 },
   },
 };
 
@@ -79,16 +89,17 @@ export function ladderWords(l: LadderSpec, rung: string, scene: RoomScene): Stop
   const line = (s: Sourced): { text: string; source?: string } => ({ text: s.text, source: sourceOf(s, scene) });
   const town = l.town.name;
   /* only what had already happened by the scene's day: a line of the year after would read as a mistake on the way down into this one */
-  const same = (scene.sametime ?? []).filter((q) => !scene.date || q.date.slice(0, scene.date.length) <= scene.date);
+  const until = l.year ? String(l.year) : scene.date;
+  const same = (scene.sametime ?? []).filter((q) => !until || q.date.slice(0, until.length) <= until);
   const own = (q: (typeof same)[number]): boolean => l.here.some((w) => q.place?.includes(w));
   const inTown = (q: (typeof same)[number]): boolean => q.place === town || !!q.place?.startsWith(town + ',');
   const inside = same.filter(own), ofTown = same.filter((q) => !own(q) && inTown(q)), beyond = same.filter((q) => !own(q) && !inTown(q));
   const dated = (q: (typeof same)[number]): { text: string; source?: string } => ({ ...line(q.line), text: `${q.place}, ${dayWords(q.date)}: ${q.line.text}` });
   switch (rung) {
     case 'earth':
-      return { big: String(scene.year), small: [{ text: `${up(scene.dateLine ?? String(scene.year))}. ${scene.place}.` }] };
+      return { big: String(l.year ?? scene.year), small: [{ text: l.year ? `${scene.place}, ${l.year} год.` : `${up(scene.dateLine ?? String(scene.year))}. ${scene.place}.` }] };
     case 'country':
-      return { big: l.country.name, small: beyond.length ? beyond.slice(0, 2).map(dated) : [{ text: `${up(scene.dateLine ?? String(scene.year))}.` }] };
+      return { big: l.country.name, small: beyond.length ? beyond.slice(0, 2).map(dated) : [{ text: l.year ? `${l.year} год.` : `${up(scene.dateLine ?? String(scene.year))}.` }] };
     case 'town':
       return { big: town, small: ofTown.slice(0, 2).map(dated) };
     case 'quarter':

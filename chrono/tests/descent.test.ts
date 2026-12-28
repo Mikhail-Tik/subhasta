@@ -41,16 +41,20 @@ describe('the descent «от большого к малому»', () => {
     const { LADDERS, ladderRungs, ladderWords, dayWords } = await import('../src/ui/ladders');
     const { lomonosov1752 } = await import('../src/data/eras/timemachine/lomonosov-1752');
     const spec = LADDERS['lomonosov-lab-1752']!;
-    expect(ladderRungs(spec).map((r) => r.name)).toEqual(['Земля', 'Россия', 'Петербург', 'Васильевский остров', 'Стол']);
+    expect(ladderRungs(spec).map((r) => r.name)).toEqual(['Земля', 'Россия', 'Петербург', 'Васильевский остров', 'Лаборатория']);
     expect(ladderRungs(spec).at(-1)!.fly).toBeUndefined();
     const all = ladderRungs(spec).map((r) => ladderWords(spec, r.id, lomonosov1752));
-    expect(all[0]!.big).toBe('1752');
+    expect(all[0]!.big).toBe('1756');
+    /* the year alone, as the report names it: no season */
+    expect(all[0]!.small[0]!.text).toBe('Петербург, 1756 год.');
     /* every small line but the date and the person carries its source (a rung with no line of its own says the date) */
-    const dateOnly = (x: string): boolean => x.toLowerCase().startsWith(lomonosov1752.dateLine.toLowerCase());
+    const dateOnly = (x: string): boolean => /^(Петербург, )?1756 год\.$/.test(x);
     for (const w of all.slice(1)) for (const l of w.small) if (!/^Михаил Васильевич/.test(l.text) && !dateOnly(l.text)) expect(l.source).toBeTruthy();
     expect(all[2]!.small[0]!.text).toMatch(/^Петербург, Академия наук, 6 сентября 1751/);
-    /* nothing after the scene's day: the factory of March 1753 is not on the way down into February 1752 */
-    expect(all.flatMap((w) => w.small.map((l) => l.text)).some((x) => /1753/.test(x.split(':')[0]!))).toBe(false);
+    /* nothing after the ladder's year */
+    expect(all.flatMap((w) => w.small.map((l) => l.text)).some((x) => /175[7-9]|17[6-9]\d/.test(x.split(':')[0]!))).toBe(false);
+    expect(spec.lab?.seconds).toBe(2.6);
+    expect(main).toMatch(/m\.laboratory\(host, L\.spec\.lab!\)/);
     expect(dayWords('1752-08')).toBe('август 1752');
     expect(main).toMatch(/'#spusk-' \+ route\.id/);
   });
