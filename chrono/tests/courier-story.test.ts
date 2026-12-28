@@ -6,7 +6,7 @@ import { ASKING_BASIS, answer, rumours, TORZHOK, turn } from '../src/story/couri
 import { EXAM, factOf, FACTS } from '../src/story/courier/facts';
 import { decode, encode, errand, fresh, has, saw, sawAt, tell, unseen } from '../src/story/courier/memory';
 import { compare, REAL, STANDING } from '../src/story/courier/report';
-import { asking, forget, recall } from '../src/story/courier/station';
+import { asking, forget, fromAddress, recall, withMemory } from '../src/story/courier/station';
 import { torzhok1812 } from '../src/data/eras/timemachine/torzhok-1812';
 import type { SynchronyCartridge } from '../src/types/chronoglobe';
 
@@ -172,5 +172,21 @@ describe('at the station of the scene', () => {
     expect(laid.real.text).toBe(REAL.text); expect(laid.real.source.provenance[0]).toMatchObject({ sourceId: 'c10-bogdanovich-t2-1859-doc', certainty: 'S' });
     forget();
     expect(card().reply).toBe(''); expect(card().question!.line).toMatch(/От кого пакет/);
+  });
+});
+
+describe('the rider in the page\'s address', () => {
+  it('the memory rides in the address beside the scene\'s route, and a link gives it back', () => {
+    const m = tell(sawAt(errand(), 'field'), 'torzhok-driver', 'bagration', 'left-wing'), code = encode(m);
+    const href = withMemory('https://example.org/chrono/index.html?lang=ru#ground-torzhok-1812', code);
+    const u = new URL(href);
+    /* the path, the other parameters and the scene's route are as they were */
+    expect(u.pathname).toBe('/chrono/index.html'); expect(u.searchParams.get('lang')).toBe('ru'); expect(u.hash).toBe('#ground-torzhok-1812');
+    /* (the code keeps what was seen, not the order it was seen in) */
+    const back = decode(fromAddress(u.search));
+    expect([...back.seen].sort()).toEqual([...m.seen].sort()); expect(back.told).toEqual(m.told);
+    expect(fromAddress('')).toBe(''); expect(fromAddress('?other=1')).toBe('');
+    /* set again, it is replaced, not doubled */
+    expect(new URL(withMemory(href, encode(errand()))).searchParams.getAll('courier')).toHaveLength(1);
   });
 });

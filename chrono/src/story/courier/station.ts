@@ -3,8 +3,9 @@
    and, when the stationmaster has no more questions, the rider's own report beside the real one. The scene's engine
    (field3d/room) only shows what this gives it and tells it which answer was touched.
 
-   The memory lives in the page's session under one key, as its short code (memory.ts): the ride (lane G) writes the same key.
-   Nothing here changes the scene or its history. */
+   The memory is its short code (memory.ts) in the page's address — `?courier=…`, beside the scene's own route — so a link gives
+   the same rider with the same things seen and said; the page's session keeps a copy under one key, which the ride (lane G)
+   writes too. Nothing here changes the scene or its history. */
 import type { Sourced } from '../../types/sandbox';
 import { type Asker, ASKING_BASIS, answer, type Option, rumours, TORZHOK, turn } from './asking';
 import { EXAM, FACTS } from './facts';
@@ -20,15 +21,30 @@ let memory: Memory | null = null;
 const replies = new Map<string, string>();
 let picked: string[] = [], compared: Compared | null = null;
 
+const PARAM = 'courier';
 function store(): Storage | null { try { return typeof sessionStorage === 'undefined' ? null : sessionStorage; } catch { return null; } }
+/** the code the page's address carries (a link to this very rider), or '' */
+export function fromAddress(search: string): string { return new URLSearchParams(search).get(PARAM) ?? ''; }
+/** the address with the rider's memory in it: the path, the scene's route and every other part are left as they are */
+export function withMemory(href: string, code: string): string {
+  const u = new URL(href);
+  u.searchParams.set(PARAM, code);
+  return u.toString();
+}
 export function recall(): Memory {
   if (memory) return memory;
-  const code = store()?.getItem(KEY);
+  const code = (typeof location === 'undefined' ? '' : fromAddress(location.search)) || store()?.getItem(KEY);
   memory = code ? decode(code) : errand();
   if (!memory.seen.length) memory = errand();
   return memory;
 }
-function keep(m: Memory): void { memory = m; try { store()?.setItem(KEY, encode(m)); } catch { /* a full or closed store: the memory lives as long as the page */ } }
+function keep(m: Memory): void {
+  memory = m;
+  const code = encode(m);
+  try { store()?.setItem(KEY, code); } catch { /* a full or closed store: the memory lives as long as the page */ }
+  /* into the address, without a step of history: the link now gives this rider */
+  try { if (typeof history !== 'undefined' && typeof location !== 'undefined') history.replaceState(history.state, '', withMemory(location.href, code)); } catch { /* an address that cannot be written (a file opened from disk): the session copy stays */ }
+}
 /** begin the errand anew (a test, a new rider) */
 export function forget(m: Memory = errand()): void { replies.clear(); picked = []; compared = null; keep(m); }
 
