@@ -19,6 +19,7 @@ import { declination } from '../../core/sun';
 import { openAir } from '../shared/daylight';
 import { FrameGate, softwareRenderer } from '../shared/frameGate';
 import { preference, remember, Resolution, tiers, type Quality } from '../shared/quality';
+import { confluence } from './confluence';
 import { buildFabric } from './fabric';
 import { SHAPES, readingFace } from './props';
 import { pictureCanvas, pictureGeometry } from './pictures';
@@ -155,7 +156,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   scene.add(hemi, sun, sun.target, fire, lamp, ...gas, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
-  const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
+  const river = confluence(data), kit = river?.rest ?? data;
+  if (river) scene.add(river.group);
+  const fabric = buildFabric(kit.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
   scene.add(fabric.group);
   /* 2.20: a turning stage: what is built on the disc is a fabric of its own that comes round (RoomScene.turntable) */
   const disc = data.turntable ? buildFabric({ parts: data.turntable.parts, measure: data.turntable.note, reconstructed: [] }, true, data.view ?? 'city') : null;
@@ -163,7 +166,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const turned = () => (disc && (state.acts[data.turntable!.item] ?? 0) === 1 ? Math.PI : 0);
   let spin = 0, spinFrom = 0, spinTo = 0, spinAt = -1;
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
-  const outdoors = buildOutdoors(data, weather);
+  const outdoors = buildOutdoors(kit, weather);
+  if (outdoors) river?.connect(outdoors.group);
   if (outdoors) scene.add(outdoors.group);
   /* a palace and its garden are larger than a yard: the sun's shadow covers what casts it, the air thins with the scene's size */
   const shade = fabric.shadowBox, reach = shade ? Math.min(200, Math.max(40, Math.hypot(shade.max.x - shade.min.x, shade.max.z - shade.min.z) / 2 + 4)) : 40;
@@ -176,7 +180,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const panes = panesOf(data.fabric.parts);
   const skyline = buildSkyline(data.skyline ?? []);
   if (skyline) scene.add(skyline.mesh);
-  const people = buildPeople(data.people ?? [], { scene: data.id, year: data.year, cold: weather.snow });
+  const people = buildPeople(kit.people ?? [], { scene: data.id, year: data.year, cold: weather.snow });
   if (people) scene.add(people.mesh);
   /* F-34: the people notice the one who walks among them — each in their own way (heed.ts); their look goes out through regard.ts */
   const hears = createOverheard(inScene(data.id, data.people ?? []));
@@ -384,6 +388,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       /* 2.33: the lamps of an open space (a platform under its roof) burn after dark as those of a room do */
       const own = spaceOf(state.space).lamps, k = own ? 1 - THREE.MathUtils.smoothstep(altitude, -9, 0) : 0;
       gas.forEach((g, i) => { const p = own?.at[i]; g.intensity = p ? 9 * own!.level * k : 0; if (p) { g.position.set(...p); g.color.set(own!.color); } });
+      river?.light(fog, sun, hemi, altitude, hour);
       scene.environmentIntensity = air.shine; opened = air.eye; dusk = 1 - THREE.MathUtils.smoothstep(day, 0.15, 0.6);
     }
     sun.shadow.camera.updateProjectionMatrix();
@@ -847,6 +852,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       went.x = x; went.z = z;
       heed.see({ x, z, space: state.space, open: drawn, afoot, vx: went.vx, vz: went.vz });
     }
+    river?.update(seconds, spaceOf(state.space).kind !== 'interior');
     if (people) people.update(seconds, state.space, drawn);
     /* H-25: what is said near by, and what is going on there; quiet in flight, with a thing in hand and while a song is sung */
     if (seconds - heardAt > 0.25 || seconds < heardAt) {
@@ -991,7 +997,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
-    fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose();
+    river?.dispose(); fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose();
     heedIn(null);
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); rays?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();

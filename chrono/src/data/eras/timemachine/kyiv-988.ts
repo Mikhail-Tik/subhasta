@@ -23,6 +23,7 @@
 
    K-1: рельеф, дворы, кроны и постановка у воды — см. briefs/kyiv-988/istochniki.md. Вода — на уровне −0,08 м под берегом. */
 
+import { riverPlans } from '../../../field3d/room/confluence/register';
 import type { FabricPart, RoomScene, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
 
@@ -105,23 +106,23 @@ const fabric: FabricPart[] = [
 
 // Personal details are staging, including who carries a child and who waits on dry land.
 const neighbours: NonNullable<RoomScene['people']> = ([
-  ['grandfather', 7.63, 3.94, -148, 1.76, 1.13, 68, false, 'Старик прижал руки к груди.'],
-  ['little-son', 7.95, 5.86, -52, 1.14, 0.67, 7, false, 'Мальчик обернулся на плач малыша.'],
-  ['sister', 6.34, 7.15, 128, 1.58, 1.18, 17, true, 'Девушка подняла подбородок над водой.'],
+  ['grandfather', 8.12, 4.24, -127, 1.76, 1.13, 68, false, 'Старик прижал руки к груди.'],
+  ['little-son', 8.22, 5.43, -89, 1.14, 0.67, 7, false, 'Мальчик обернулся на плач малыша.'],
+  ['sister', 6.34, 7.15, -14, 1.58, 1.18, 17, true, 'Девушка подняла подбородок над водой.'],
   ['waiting', -0.63, 3.24, -102, 1.62, 0, 41, true, 'Уже разулась. Стоит у воды и всё не решается.'],
   ['watcher', -1.45, 2.63, -117, 1.75, 0, 52, false, 'Смотрит с берега, как другие входят в воду.'],
   ['small', -0.42, 3.62, -64, 1.16, 0, 6, false, 'Ребёнок держится рядом со старшими.'],
-  ['uncle', 5.44, 3.43, 122, 1.71, 1.17, 40, false, 'Держит ребёнка над водой.'],
-  ['cold', 7.19, 2.94, -135, 1.57, 1.04, 33, true, 'Зябко обхватила себя за плечи.'],
-  ['aunt', 3.38, 6.43, 68, 1.66, 0.91, 54, true, 'Повернулась к священнику.'],
+  ['uncle', 5.44, 3.43, 145, 1.71, 1.17, 40, false, 'Держит ребёнка над водой.'],
+  ['cold', 7.38, 2.79, -141, 1.57, 1.04, 33, true, 'Зябко обхватила себя за плечи.'],
+  ['aunt', 3.38, 6.87, 35, 1.66, 0.91, 54, true, 'Повернулась к священнику.'],
   ['father', 6.54, 4.33, 105, 1.72, 1.4, 29, false, 'Зашёл по шею.'],
-  ['listener', 4.28, 5.5, 66, 1.58, 1.01, 25, true, 'Вслушивается в молитву.'],
-  ['young', 4.05, 2.26, 88, 1.54, 1.03, 14, false, 'Вода дошла ему до груди.'],
+  ['listener', 4.28, 5.36, 22, 1.58, 1.01, 25, true, 'Вслушивается в молитву.'],
+  ['young', 4.05, 2.26, 26, 1.54, 1.03, 14, false, 'Вода дошла ему до груди.'],
   ['friends', 5.82, 1.68, 100, 1.7, 1.3, 26, false, 'Поднял лицо над водой.'],
   ['neighbour', 5.21, 7.93, -21, 1.65, 1.15, 43, false, 'Смотрит вдоль берега.'],
   ['knees', 2.87, 8.67, 71, 1.61, 0.6, 29, true, 'Остановилась на мелководье.'],
   ['kin', 4.32, 8.25, 70, 1.71, 1.09, 38, false, 'Зашёл следом за родными.'],
-  ['guest', 5.38, 5.69, 122, 1.72, 1.15, 23, false, 'Встал лицом к берегу.'],
+  ['guest', 5.38, 5.92, 154, 1.72, 1.15, 23, false, 'Встал лицом к берегу.'],
   ['bank', -2.2, 7.96, -94, 1.59, 0, 38, true, 'Ждёт на берегу.'],
   ['bank-son', -2.15, 8.64, -74, 1.31, 0, 10, false, 'Смотрит на лодку.'],
 ] as const).map(([id, x, z, turn, height, depth, years, woman, text]) => ({
@@ -150,7 +151,7 @@ export const kyiv988: RoomScene = {
     { id: 'shore', name: 'Берег Днепра', kind: 'street', bounds: [-150, 60, -110, 110], ceiling: 160,
       blocks: [[TENT.x0 - 0.2, TENT.x1 + 0.2, TENT.z0 - 0.2, TENT.z1 + 0.2], [-100.5, -89.5, -115, -105], [-100, -92, -166, -154],
         [-114, -106, -78, -72], [-9.6, -8.4, 17.75, 18.25], [-6.7, -5.3, -6.2, -5.8]],
-      eye: [10.6, 1.7, 5.15], aim: [-9.4, -0.52, 5.15], fov: 38,
+      eye: [12.53, 1.7, 5.15], aim: [-7.47, -0.88, 5.15], fov: 42,
       doors: [{ to: 'tent', at: [-16.8, 8], label: 'В шатёр князя' }] },
     { id: 'tent', name: 'Шатёр князя', kind: 'interior', bounds: [TENT.x0 + 0.4, TENT.x1 - 0.4, TENT.z0 + 0.4, TENT.z1 - 0.4], ceiling: 2.3,
       blocks: [[-24.2, -23.6, 6.45, 7.55], [-20.8, -19.2, 10.0, 10.4]],
@@ -344,17 +345,17 @@ export const kyiv988: RoomScene = {
       note: ours('Дружинник князя.', 'Летопись называет дружину Владимира в Корсуни (там крестились многие); на Днепре дружина не названа. Облик — допущение.', at('pvl', Y6496)) },
     { id: 'guard-2', space: 'shore', dress: 'rus-warrior', pose: 'stand', at: [-8, 17], turn: -70, palette: [0x55503f, 0xa0906c, 0x5a3520],
       note: ours('Дружинник у сундука с серебром.', 'Облик и место — допущение.') },
-    { id: 'priest-1', space: 'shore', dress: 'byzantine-clergy', pose: 'pray', at: [0.6, 2], turn: -90, palette: [0xeee6d2, 0xc9a64a, 0x8c2a22],
+    { id: 'priest-1', space: 'shore', dress: 'byzantine-clergy', pose: 'pray', at: [0.6, 1.83], turn: -127, years: 52, palette: [0xd6c7ad, 0x907048, 0x783a2d],
       note: said('Священник читает молитву у воды.', 'Летопись: князь вышел со священниками царицы и корсунскими, священники стояли и читали молитвы; облачение — реконструкция по более поздней аналогии.', at('pvl', Y6496), at('vest1896', 'С. 178, 183–184, 186', 'S')) },
-    { id: 'priest-2', space: 'shore', dress: 'byzantine-clergy', pose: 'pray', at: [1.4, 6.5], turn: -90, palette: [0xe8dcc0, 0xb5934a, 0x3a4a6a],
+    { id: 'priest-2', space: 'shore', dress: 'byzantine-clergy', pose: 'pray', at: [1.4, 6.32], turn: -64, years: 37, palette: [0xc4b79b, 0x9c7955, 0x454758],
       note: said('Священник, приехавший с царевной Анной.', 'Летопись называет священников царицы; облачение — допущение.', at('pvl', Y6496)) },
-    { id: 'priest-3', space: 'shore', dress: 'byzantine-clergy', pose: 'stand', at: [0.4, -3], turn: -90, palette: [0xddd3bd, 0xb5934a, 0x2e2b28],
+    { id: 'priest-3', space: 'shore', dress: 'byzantine-clergy', pose: 'stand', at: [0.4, -3], turn: -110, years: 63, palette: [0xddd3bd, 0xb5934a, 0x2e2b28],
       note: said('Корсунский священник.', 'Летопись называет корсунских священников; облачение — допущение.', at('pvl', Y6496)) },
     { id: 'man-1', space: 'shore', dress: 'rus-man', pose: 'pray', at: [6, 2.5], turn: 71, depth: 0.8, palette: [0xd6ccb4, 0x9a8a6a, 0x6b4a2c],
       note: said('Киевлянин стоит в воде.', 'Летопись: люди вошли в воду и стояли; одежда — допущение.', at('pvl', Y6496)) },
     { id: 'man-2', space: 'shore', dress: 'rus-man', pose: 'stand', at: [10, -2], turn: 95, depth: 1.05, palette: [0xcfc4a8, 0x8a7a5a, 0x5a3520],
       note: said('Горожанин вошёл в воду по грудь.', 'Летопись: другие стояли по грудь; одежда — допущение.', at('pvl', Y6496)) },
-    { id: 'mother', space: 'shore', dress: 'rus-woman', pose: 'carry', holds: 'infant', at: [8.24, 6.17], turn: -42, depth: 0.86, height: 1.62, years: 26, palette: [0xe0d6c0, 0x8c2a22, 0xc9a64a],
+    { id: 'mother', space: 'shore', dress: 'rus-woman', pose: 'carry', holds: 'infant', at: [8.39, 6.34], turn: -42, depth: 0.86, height: 1.62, years: 26, palette: [0xe0d6c0, 0x8c2a22, 0xc9a64a],
       note: said('Мать держит младенца.', 'Летопись: иные держали младенцев; одежда — допущение.', at('pvl', Y6496)) },
     { id: 'woman-1', space: 'shore', dress: 'rus-woman', pose: 'pray', at: [12, 4], turn: 90, depth: 1.1, height: 1.62, palette: [0xd8cdb0, 0x5a6a4a, 0xb5934a],
       note: said('Киевлянка в воде по грудь.', 'Летопись: другие стояли по грудь; одежда — допущение.', at('pvl', Y6496)) },
@@ -526,3 +527,5 @@ export const kyiv988: RoomScene = {
     'План «города Владимира», высота горы и ширина Днепра — реконструкция: обмерные и археологические планы Киева при проверке не прочитаны.',
   ],
 };
+
+riverPlans.add(kyiv988.fabric);
