@@ -16,6 +16,11 @@ it('presses the stems along the same bend as the soil and restores both shaders 
   const restore = smolensk(scene,new Workshop({heightAt:()=>0} as unknown as Ground),plan)!;
   const mask = soil.fragmentShader.match(/float yardWear = [^;]+;/)![0];
   expect(grass.vertexShader).toContain(mask);
+  const shoulder = soil.fragmentShader.match(/float shoulder = 0\.;[^}]+}/)![0];
+  expect(shoulder).toContain('q.y < 0.');
+  expect(shoulder).toContain('smoothstep(-93.,-75.,q.y)');
+  expect(grass.vertexShader).toContain(shoulder);
+  expect(mask).toContain('max(shoulder,');
   expect(grass.vertexShader).toContain('h *= 1.-.985*yardWear');
   expect(soil.fragmentShader).toContain('mix(grass,soil,bareSoil)');
   restore();

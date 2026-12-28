@@ -24,8 +24,17 @@ const axis = (z: string) => {
 const apron = (at: string, x: number, z: number) => /* glsl */ `
         vec2 q = ${at} - vec2(${x.toFixed(3)},${z.toFixed(3)});
         float verge = abs(q.x+${axis('q.y')});
-        float yardWear = smoothstep(3.,8.,q.y)*(1.-smoothstep(32.,43.,q.y))
-                       * (1.-smoothstep(7.,15.,verge));`;
+        // A narrower shoulder from the bridge, spreading as the carts
+        // approach the wall. Keep the turf between the worn patches.
+        float shoulder = 0.;
+        if (q.y < 0. && q.y > -93. && verge < 14.) {
+          float splay = 3.7*smoothstep(-26.,-8.,q.y) + 1.4*(1.-smoothstep(-77.,-59.,q.y));
+          float widthM = 3.95+splay+.56*sin(.27*q.y+.92*q.x)+.45*sin(.61*q.y-.32*q.x);
+          shoulder = (1.-smoothstep(widthM-.9,widthM+2.45,verge))
+                     * smoothstep(-93.,-75.,q.y)*(1.-smoothstep(-8.,0.,q.y));
+        }
+        float yardWear = max(shoulder, smoothstep(3.,8.,q.y)*(1.-smoothstep(32.,43.,q.y))
+                       * (1.-smoothstep(7.,15.,verge)));`;
 
 /* Допущение. Сбитый ящик, доски, солома и бой кирпича на обочинах.
  * Off the cart track, each loose item sits on its own patch of ground. */
@@ -166,6 +175,13 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
           soil *= .92+.18*(n2(q*8.+scuff)-.5)+.46*grit+.47*dust+.15*stepPath;
           float stone = smoothstep(.68,.8,scuff+.39*dust);
           soil = mix(soil,vec3(.55,.49,.423),stone*detail*.53);
+          if (shoulder > 0.) {
+            float scuffed = abs(verge-3.7-.41*sin(q.y*.4)-.46*(grain.y-.5));
+            float printK = smoothstep(.27,.65,grain.x+.23*grit);
+            soil = mix(soil, vec3(.57,.47,.34), .33+.13*grain.y);
+            soil *= 1.-.18*(1.-smoothstep(.045,.31,scuffed))*closeUp*printK;
+            bareSoil *= smoothstep(.055,.51,shoulder+.47*grit);
+          }
           grass = mix(grass,soil,bareSoil);
         }`)
       .replace('vec3 earth =', 'cob *= 1.-.24*rut; vec3 earth = (1.-.24*rut)*');
