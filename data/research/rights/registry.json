@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 362,
-  "open": 362,
+  "pictures": 363,
+  "open": 363,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 131,
-  "original_at_least_2000px": 209
+  "at_least_2000px": 132,
+  "original_at_least_2000px": 210
  },
  "pictures": [
   {
@@ -464,6 +464,24 @@
    "w": 760,
    "h": 966,
    "kb": 211,
+   "status": "open"
+  },
+  {
+   "key": "kyiv-988-skin",
+   "file": "chrono/src/field3d/room/confluence/skin.webp",
+   "used": [
+    "chrono/src/field3d/room/confluence/portrait.ts (ChronoGlobe, Крещение Руси)"
+   ],
+   "inst": "MakeHuman Community",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "rights": "CC0 1.0, MakeHuman Community, Skins 02. Условия по каждой карте приведены в chrono/src/field3d/room/confluence/heads.md",
+   "original": "https://github.com/Mikhail-Tik/subhasta/blob/f08206570b626dc997a4d8450f89a8ddb0ea0e59/chrono/src/field3d/courier/camp.glb",
+   "title": "MakeHuman Skins 02. Aksel, Light Skin Male Freckles, Middleage Slavic Male. Цвет и нормали",
+   "author": "Mindfront, MargaretToigo, jartur69",
+   "use": "chronoglobe",
+   "w": 1536,
+   "h": 3456,
+   "kb": 681,
    "status": "open"
   },
   {

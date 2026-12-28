@@ -1,0 +1,17 @@
+{
+ "asof": "2026-12-28",
+ "items": [
+  {
+   "key": "kyiv-988-skin",
+   "file": "chrono/src/field3d/room/confluence/skin.webp",
+   "title": "MakeHuman Skins 02. Aksel, Light Skin Male Freckles, Middleage Slavic Male. Цвет и нормали",
+   "author": "Mindfront, MargaretToigo, jartur69",
+   "inst": "MakeHuman Community",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "original": "https://github.com/Mikhail-Tik/subhasta/blob/f08206570b626dc997a4d8450f89a8ddb0ea0e59/chrono/src/field3d/courier/camp.glb",
+   "rights": "CC0 1.0, MakeHuman Community, Skins 02. Условия по каждой карте приведены в chrono/src/field3d/room/confluence/heads.md",
+   "used": "chrono/src/field3d/room/confluence/portrait.ts (ChronoGlobe, Крещение Руси)",
+   "read": "2026-12-28"
+  }
+ ]
+}

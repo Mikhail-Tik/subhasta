@@ -48,3 +48,7 @@
 ## Только для сборки и проверки (в страницу не попадают)
 
 Vite 8.3.8 (MIT), TypeScript 7.0.2 (Apache-2.0), Vitest 5.1.0 (MIT), Zod 4.6.7 (MIT), `@types/three` 0.187.0 (MIT).
+
+### Крещение Руси
+
+В [локальных копиях модели и текстур](src/field3d/room/confluence/heads.md) использованы сетка MakeHuman HM08 и карты MakeHuman Community Skins 02, CC0 1.0. Сетка и участки карт взяты из `camp.glb` в ревизии `f08206570b626dc997a4d8450f89a8ddb0ea0e59`. Авторы карт — Mindfront, MargaretToigo и jartur69. В реестре изображений запись `kyiv-988-skin` относится к `skin.webp`.
