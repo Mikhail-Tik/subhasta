@@ -102,7 +102,7 @@ describe('the sealed vessel', () => {
     expect(t.level()).toBe(0); expect(t.note()).toMatchObject({ grains: 0, vessel: 'fired' });
   });
   test('the copper stops turning when the oxygen within is gone: some of it stays red', () => {
-    const t = set(); fire(t);
+    const t = set(); fire(t, 19);
     /* reckoned apart: .49 l of air at 16 degrees C holds .49 × 1.2217 × .2314 g of oxygen; twenty grains of copper want five */
     expect(t.vessel.oxygen).toBeCloseTo(.49 * 1.2217 * .2314 / .062209, 2);
     expect(t.vessel.burnt).toBeGreaterThan(.4); expect(t.vessel.burnt).toBeLessThan(.5); expect(t.vessel.pressure).toBeCloseTo(.79, 1);
