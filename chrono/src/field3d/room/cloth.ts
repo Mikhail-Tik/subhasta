@@ -135,8 +135,8 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
   float s = floor(vCloth.x + .5), px = length(fwidth(vRest));
   clNear = 1. - smoothstep(${(NEAR * 0.6).toFixed(1)}, ${(NEAR * 0.97).toFixed(2)}, length(vViewPosition));
   /* L-62: hair ends in strands: where it grows thin a strand is there or not, and between two the skin is seen; a brow's hairs lie aslant */
-  /* P-16: a moustache or a beard, on the face in front below the eyes: its hairs fan out from under the nose */
-  float fh = s > .5 && s < 1.5 && vCloth.y < 1.5 ? step(vRest.z, -.035) * step(vRest.y, 1.565) * step(abs(vRest.x), .07) : 0.;
+  /* P-16: a moustache or a beard, on the face in front below the eyes (not the hair at a woman's throat): its hairs fan out from under the nose */
+  float fh = s > .5 && s < 1.5 && vCloth.y < 1.5 ? step(vRest.z, -.065) * step(vRest.y, 1.565) * step(abs(vRest.x), .06) : 0.;
   if (clNear > 0. && s > .5 && s < 1.5 && (vCloth.y > .004 || fh > .5)) {
     float brow = step(1.5, vCloth.y), thin = clamp(vCloth.y - 2. * brow, 0., 1.), g = vCloth.z * 2.4, st, base, hairA = 1.;
     /* P-16: a brow and a moustache are of hairs all through, not a strip with a ragged edge: hairs apart in the thick of it too, each a

@@ -33,21 +33,36 @@ export function skinUniforms(): NonNullable<typeof maps> {
 }
 
 export const SKIN_VERTEX = {
-  pars: 'attribute vec2 skinUv; attribute float skinW; varying vec2 vSkinUv; varying float vSkinW;',
+  /* (skinW: how much of the painting a point takes, and the person's years, 0 … 1, by which the marks of age are laid on) */
+  pars: 'attribute vec2 skinUv; attribute vec2 skinW; varying vec2 vSkinUv; varying vec2 vSkinW;',
   main: 'vSkinUv = skinUv; vSkinW = skinW;',
   /* (uSkinK.w: 1 on, 0 off, the stand's skin=0 to show the head without the painting beside it) */
 };
 
 export const SKIN_FRAGMENT = {
-  pars: 'uniform sampler2D uSkinTone; uniform sampler2D uSkinBump; uniform vec4 uSkinK; varying vec2 vSkinUv; varying float vSkinW;',
+  pars: 'uniform sampler2D uSkinTone; uniform sampler2D uSkinBump; uniform vec4 uSkinK; varying vec2 vSkinUv; varying vec2 vSkinW;',
   /* the slopes of the sheet are taken before the branch: inside it they are not the same for the four points of a pixel's block */
-  color: `float skW = vSkinW * uSkinK.w; vec2 skDx = dFdx(vSkinUv), skDy = dFdy(vSkinUv); vec3 skQ0 = dFdx(-vViewPosition), skQ1 = dFdy(-vViewPosition);
-  if (skW > .001) diffuseColor.rgb *= mix(vec3(1.), textureGrad(uSkinTone, vSkinUv, skDx, skDy).rgb * 2., skW * uSkinK.x);`,
+  /* P-16: the years (tools/gen_skin.py, `years`): the lines and folds are a relief in the tone's alpha, a little darker in their furrows;
+     the brown spots and the temple's vein are in the relief's alpha (below a half a spot, above it a vein); none on a young face, and
+     only the faint first lines at forty */
+  color: `float skW = vSkinW.x * uSkinK.w, skAge = smoothstep(.3, .95, vSkinW.y); vec2 skDx = dFdx(vSkinUv), skDy = dFdy(vSkinUv); vec3 skQ0 = dFdx(-vViewPosition), skQ1 = dFdy(-vViewPosition);
+  if (skW > .001) {
+    vec4 skT4 = textureGrad(uSkinTone, vSkinUv, skDx, skDy); float skA = textureGrad(uSkinBump, vSkinUv, skDx, skDy).a;
+    diffuseColor.rgb *= mix(vec3(1.), skT4.rgb * 2., skW * uSkinK.x);
+    float skE = skW * skAge, skSpot = clamp(1. - 2. * skA, 0., 1.), skVein = clamp(2. * skA - 1., 0., 1.);
+    diffuseColor.rgb *= mix(vec3(1.), vec3(.8, .68, .58), skSpot * skE) * mix(vec3(1.), vec3(.84, .87, .98), .8 * skVein * skE) * (1. + .3 * min(0., skT4.a * 2. - 1.) * skE);
+  }`,
   /* skin has a soft sheen where it is drawn tight (the brow, the nose, the cheekbones): a little less rough than the matt cloth */
   rough: 'if (skW > .001) roughnessFactor = mix(roughnessFactor, uSkinK.z, skW);',
   /* the relief on the sheet's own directions, found from how the sheet runs across the pixel (as three.js does without tangents) */
   normal: `if (skW > .001) {
     vec3 skN = textureGrad(uSkinBump, vSkinUv, skDx, skDy).xyz * 2. - 1.; skN.xy *= uSkinK.y * skW;
+    /* (the lines of the years: their relief's slope on the sheet, a texel each way) */
+    if (skAge > .001) {
+      vec2 skPx = 1. / vec2(textureSize(uSkinTone, 0)); float skH = textureGrad(uSkinTone, vSkinUv, skDx, skDy).a;
+      vec2 skG = vec2(textureGrad(uSkinTone, vSkinUv + vec2(skPx.x, 0.), skDx, skDy).a - skH, textureGrad(uSkinTone, vSkinUv + vec2(0., skPx.y), skDx, skDy).a - skH);
+      skN.xy -= skG * 3.5 * skW * skAge;
+    }
     vec3 q1p = cross(skQ1, normal), q0p = cross(normal, skQ0);
     vec3 skT = q1p * skDx.x + q0p * skDy.x, skB = q1p * skDx.y + q0p * skDy.y;
     float skDet = max(dot(skT, skT), dot(skB, skB)), skS = skDet == 0. ? 0. : inversesqrt(skDet);

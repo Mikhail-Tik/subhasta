@@ -51,6 +51,96 @@ def blur(a, sigma):
         out = acc
     return out
 
+FACES = os.path.join(HERE, '..', 'chrono', 'src', 'field3d', 'room', 'faces.generated.json')
+
+def places(P, T, seam, cw, ch):
+    """each pixel of the island: the point of the head at rest it shows (m, from the middle between the eyes, the face towards -z), or nan"""
+    import base64
+    d = json.load(open(FACES)); b = base64.b64decode(d['pos'])
+    Q = np.array(struct.unpack('<%dh' % (len(b) // 2), b), np.float32).reshape(-1, 3) / 20000
+    out = np.full((ch, cw, 3), np.nan, np.float32)
+    for t in range(0, len(T), 3):
+        uv = []
+        for k in range(3):
+            q = seam.get(t + k, (P[2 * T[t + k]], P[2 * T[t + k] + 1]))
+            if q[0] == 65535: break
+            uv.append((q[0] / 65534 * cw, (1 - q[1] / 65534) * ch))
+        if len(uv) < 3: continue
+        (ax, ay), (bx, by), (cx, cy) = uv
+        x0, x1 = int(max(0, np.floor(min(ax, bx, cx)))), int(min(cw - 1, np.ceil(max(ax, bx, cx))))
+        y0, y1 = int(max(0, np.floor(min(ay, by, cy)))), int(min(ch - 1, np.ceil(max(ay, by, cy))))
+        if x1 < x0 or y1 < y0: continue
+        det = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+        if abs(det) < 1e-9: continue
+        X, Y = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+        l0 = ((by - cy) * (X - cx) + (cx - bx) * (Y - cy)) / det; l1 = ((cy - ay) * (X - cx) + (ax - cx) * (Y - cy)) / det; l2 = 1 - l0 - l1
+        inside = (l0 >= -0.02) & (l1 >= -0.02) & (l2 >= -0.02)
+        A, B, C = Q[T[t]], Q[T[t + 1]], Q[T[t + 2]]
+        pos = l0[..., None] * A + l1[..., None] * B + l2[..., None] * C
+        sub = out[y0:y1 + 1, x0:x1 + 1]; sub[inside] = pos[inside]
+    return out
+
+def years(heads, P, T, seam, cw, ch):
+    """the lines, folds, spots and veins of an old face, drawn where they are on a face at rest: the brow's lines across, the frown's two
+    between the brows, the crow's feet, the folds under the eyes, from the nose to the mouth and from the mouth down, the fine lines of the
+    cheeks, the neck's rings; brown spots on the temples, the brow and the cheekbones, the vein at the temple. Our own
+    reconstruction from how faces age, not a painting of one man; none of it on a young face (skin.ts lays it on by age)."""
+    X = places(P, T, seam, cw, ch); ok = ~np.isnan(X[..., 0])
+    mx, my, mz = np.nan_to_num(X[..., 0]), np.nan_to_num(X[..., 1]), np.nan_to_num(X[..., 2]); ax = np.abs(mx)
+    S = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
+    rng = np.random.default_rng(1812)
+    def noise1(x, f, seed):
+        k = np.arange(1, 4); ph = np.random.default_rng(seed).uniform(0, 6.28, 6)
+        return 0.5 + 0.5 * (np.sin(x * f + ph[0]) * 0.5 + np.sin(x * f * 2.3 + ph[1]) * 0.3 + np.sin(x * f * 5.1 + ph[2]) * 0.2)
+    def groove(d, w): return np.exp(-(d / w) ** 2)
+    front = 1 - S(mz, 0.0, 0.03)
+    h = np.zeros_like(mx)
+    # the brow's lines across: four, wavy, broken, deepest in the middle of the brow
+    for k, (y, dep) in enumerate([(0.034, 0.6), (0.044, 1.0), (0.054, 0.9), (0.064, 0.6)]):
+        yk = y + 0.0012 * np.sin(mx * 38 + k * 1.7) + 0.0004 * np.sin(mx * 95 + k * 3.1)
+        on = S(noise1(mx, 30, 10 + k), 0.2, 0.5) * (1 - S(ax, 0.03 + 0.006 * k, 0.05 + 0.006 * k))
+        h -= dep * groove(my - yk, 0.0013) * on * front
+    # the frown's two lines between the brows, up and down
+    h -= 0.6 * groove(ax - 0.006 - 0.0015 * (my - 0.02) / 0.01, 0.001) * np.exp(-((my - 0.02) / 0.005) ** 2) * front
+    # the crow's feet: four lines fanning out from the eye's outer corner
+    cx_, cy_ = 0.046, 0.002; r = np.hypot(ax - cx_, my - cy_)
+    for k, a in enumerate([-0.55, -0.22, 0.08, 0.38]):
+        dx, dy = np.cos(a), np.sin(a); along = (ax - cx_) * dx + (my - cy_) * dy; across = -(ax - cx_) * dy + (my - cy_) * dx
+        h -= (0.7 - 0.1 * k) * groove(across, 0.0009) * S(along, 0.003, 0.006) * (1 - S(along, 0.01 + 0.002 * k, 0.017 + 0.002 * k)) * (along > 0)
+    # under the eyes: the lid's fold and the bag's lower edge, two arcs
+    for y, dep, w in [(-0.011, 0.5, 0.0011), (-0.019, 0.4, 0.0017)]:
+        yk = y + 7 * (ax - 0.032) ** 2
+        h -= dep * groove(my - yk, w) * S(ax, 0.014, 0.022) * (1 - S(ax, 0.044, 0.054)) * front
+    # from the nose's wing down to the mouth's corner, and from the corner down to the chin
+    def seg(px, py, qx, qy):
+        vx, vy = qx - px, qy - py; t = np.clip(((ax - px) * vx + (my - py) * vy) / (vx * vx + vy * vy), 0, 1)
+        return np.hypot(ax - px - t * vx, my - py - t * vy), t
+    d, t = seg(0.019, -0.02, 0.031, -0.05); h -= 0.7 * groove(d, 0.002) * (0.6 + 0.4 * np.sin(np.pi * t)) * front
+    d, t = seg(0.028, -0.05, 0.031, -0.07); h -= 0.45 * groove(d, 0.0016) * np.sin(np.pi * t) * front
+    # the cheeks' fine lines, mostly up and down, broken
+    cheek = S(ax, 0.034, 0.042) * (1 - S(ax, 0.062, 0.07)) * S(my, -0.06, -0.05) * (1 - S(my, -0.012, -0.004)) * front
+    lines = groove(np.sin((ax * 2 + my * 0.35) * 1500 + 2 * np.sin(my * 120)), 0.3) * S(noise1(my * 3 + ax, 90, 21), 0.45, 0.7)
+    h -= 0.25 * lines * cheek
+    # the neck's rings
+    for k, y in enumerate([-0.083, -0.097, -0.11]):
+        yk = y + 0.002 * np.sin(mx * 60 + k)
+        h -= 0.6 * groove(my - yk, 0.0012) * (1 - S(ax, 0.03, 0.05)) * (1 - S(mz, 0.03, 0.06)) * S(noise1(mx, 40, 30 + k), 0.2, 0.45)
+    # (a crêpe all over is left to the painting's own relief: drawn as noise it weighed ten times the rest of the picture)
+    h = blur(h[..., None], 0.6)[..., 0] * ok
+    # brown spots: on the temples, the brow and the cheekbones, of a few millimetres, a few faint
+    c = np.zeros_like(mx)
+    zones = [(0.055, 0.03, 0.012, 0.02, 7), (0.0, 0.06, 0.035, 0.012, 6), (0.048, -0.015, 0.012, 0.012, 5), (0.062, 0.06, 0.01, 0.015, 4)]
+    for zx, zy, sx, sy, count in zones:
+        for _ in range(count):
+            px = (zx + rng.uniform(-sx, sx)) * (1 if zx == 0 else 1); py = zy + rng.uniform(-sy, sy); rad = rng.uniform(0.0012, 0.0035); s = rng.uniform(0.35, 0.8)
+            c -= s * np.exp(-(((ax - abs(px)) ** 2 + (my - py) ** 2) / (rad * rad)) ** 1.4)
+    # the vein at the temple: a blue line winding up from before the ear, with a branch
+    for k, (x0, y0, y1) in enumerate([(0.063, 0.0, 0.055), (0.06, 0.03, 0.06)]):
+        yy = np.clip((my - y0) / (y1 - y0), 0, 1); vx = x0 + 0.003 * np.sin(yy * 5 + k) + (0.006 * yy if k else 0)
+        c += 0.45 * groove(ax - vx, 0.0014) * (my > y0) * (my < y1) * np.sin(np.pi * yy) * S(mz, -0.02, 0.0)
+    c = np.clip(blur(c[..., None], 0.8)[..., 0], -1, 1) * ok
+    return np.clip(h, -1, 1), c
+
 def main():
     glb = glb_bytes(sys.argv[1] if len(sys.argv) > 1 else GLB)
     paint = image_of(glb, PAINT)
@@ -95,9 +185,14 @@ def main():
     l = np.sqrt(nx * nx + ny * ny + nz * nz)
     nrm = np.stack([nx / l, ny / l, nz / l], -1)
     bump = Image.fromarray(np.clip((nrm * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8))
+    # P-16: the marks of the years, laid on by a person's age (skin.ts): the relief of the lines (the alpha of `tone`: 128 none, lower a
+    # furrow) and their spots and veins (the alpha of `bump`: 128 none, lower a brown spot, higher a vein's blue)
+    age_h, age_c = years(heads, P, T, seam, cw, ch)
+    tone = Image.fromarray(np.dstack([np.asarray(tone), np.clip(age_h * 127 + 128, 0, 255).astype(np.uint8)]), 'RGBA')
+    bump = Image.fromarray(np.dstack([np.asarray(bump), np.clip(age_c * 127 + 128, 0, 255).astype(np.uint8)]), 'RGBA')
     os.makedirs(OUT, exist_ok=True)
-    tone.save(os.path.join(OUT, 'tone.webp'), quality=84, method=6)
-    bump.save(os.path.join(OUT, 'bump.webp'), quality=88, method=6)
+    tone.save(os.path.join(OUT, 'tone.webp'), quality=84, alpha_quality=70, method=6)
+    bump.save(os.path.join(OUT, 'bump.webp'), quality=88, alpha_quality=70, method=6)
     print('skin: %d×%d · tone %d KB, bump %d KB' % (cw, ch, os.path.getsize(os.path.join(OUT, 'tone.webp')) // 1024, os.path.getsize(os.path.join(OUT, 'bump.webp')) // 1024))
 
 if __name__ == '__main__':

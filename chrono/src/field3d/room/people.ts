@@ -1126,11 +1126,11 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   const into = { position: new Float32Array(3 * points), normal: new Float32Array(3 * points), color: new Float32Array(3 * points), aBone: new Float32Array(points), aFig: new Float32Array(points).fill(index), aSkin: new Float32Array(3 * points), aStuff: new Float32Array(3 * points), aFace: new Uint8Array(points) };
   const idx = new Uint32Array(corners), c = new THREE.Color();
   /* P-16: a detailed head's place on the painted skin's sheet and how much of it each point takes (heads.ts, skin.ts); none elsewhere */
-  const sheet = pieces.some((p) => p.g.userData.skinUv) ? { skinUv: new Float32Array(2 * points), skinW: new Float32Array(points) } : null;
+  const sheet = pieces.some((p) => p.g.userData.skinUv) ? { skinUv: new Float32Array(2 * points), skinW: new Float32Array(2 * points) } : null;
   let o = 0, e = 0;
   for (const p of pieces) {
     const g = p.g, tint = g.getAttribute('tint') as THREE.BufferAttribute | undefined, at = g.getAttribute('position') as THREE.BufferAttribute, n = at.count;
-    if (sheet && g.userData.skinUv) { sheet.skinUv.set((g.getAttribute('skinUv') as THREE.BufferAttribute).array as Float32Array, 2 * o); sheet.skinW.set((g.getAttribute('skinW') as THREE.BufferAttribute).array as Float32Array, o); }
+    if (sheet && g.userData.skinUv) { sheet.skinUv.set((g.getAttribute('skinUv') as THREE.BufferAttribute).array as Float32Array, 2 * o); sheet.skinW.set((g.getAttribute('skinW') as THREE.BufferAttribute).array as Float32Array, 2 * o); }
     const thin = g.getAttribute('thin') as THREE.BufferAttribute | undefined;
     const kind = (g.userData.kind as number | undefined) ?? 0, lid = (g.userData.lid as number | undefined) ?? 0, slot = (g.userData.slot as number | undefined) ?? 0, hatted = !!g.userData.hat, lip = g.userData.lip as Float32Array | undefined, off = p.bone === SKIRT ? ((g.userData.off as number | undefined) ?? 0) * s : 0;
     c.set(p.color);

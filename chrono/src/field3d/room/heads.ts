@@ -134,7 +134,7 @@ export function headSourceFor(id: string, face: Face, mixed?: { seed: number; ol
 export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null, earsHidden = false, hairAt?: (c: number, s: number) => number): DetailedHead | null {
   const src: HeadSource | null = made !== undefined ? made : headSourceFor(id, face, mixed);
   if (!src) return null;
-  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden, hairAt);
+  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden, hairAt, mixed?.old ?? face.old ?? 0);
 }
 /** a head baked for a key person (heads.generated.json) as a source */
 function bakedOf(b: Baked): HeadSource {
@@ -142,7 +142,7 @@ function bakedOf(b: Baked): HeadSource {
   return { q: Float32Array.from(q16, (v) => v / 20000), tint: Float32Array.from(tintB, (v) => v / 127.5), eyes: b.eyes, eyeR: b.eyeR, mouth: b.mouth };
 }
 /** a head (of a key person, or mixed from the traits) laid where our own head is, its vault on our skull, its neck in the collar */
-function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, _scale = 1, hatAt?: number, earsHidden = false, hairAt?: (c: number, s: number) => number): DetailedHead {
+function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, _scale = 1, hatAt?: number, earsHidden = false, hairAt?: (c: number, s: number) => number, age = 0): DetailedHead {
   const n = b.q.length / 3;
   /* P-15: how far along the skin each point lies from the neck's cut edge (on the cage at rest, the same for every head: made once) */
   const fromCut = cutDistances();
@@ -184,7 +184,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     /* P-16: under our hair this head's skin lies on our skull, on which the hair is laid: where its temples or the skin by the ears stood out
        of ours, they came through the hair in teeth, and a cut edge of hair stood on the skin like a knife's; an ear's top under the hair goes
        under it too, a little above the line, as hair lies over an ear */
-    if (hairAt) { const [hc, hs] = headDir(x, y, z, face), l = hairAt(hc, hs); cover = Math.max(cover, isEar[i] ? S(y, l + 0.003, l + 0.014) : S(y, l - 0.003, l + 0.008)); }
+    /* (never the jaw and the neck under it: hair is laid there only behind, at the nape, where our skull is this head's already) */
+    if (hairAt && my > -0.06) { const [hc, hs] = headDir(x, y, z, face), l = hairAt(hc, hs); cover = Math.max(cover, S(my, -0.06, -0.045) * (isEar[i] ? S(y, l + 0.003, l + 0.014) : S(y, l - 0.003, l + 0.008))); }
     if (cover > 0) {
       /* where the ray from the head's middle through the point leaves our skull */
       const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
@@ -222,7 +223,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       /* lines across the brow and at the eyes' outer corners; a paler, thinner skin */
       const lines = front * face.old * (Math.exp(-(((my - 0.046) / 0.0022) ** 2)) + 0.8 * Math.exp(-(((my - 0.058) / 0.0022) ** 2))) * (1 - S(ax, 0.03, 0.055));
       const crow = front * face.old * Math.exp(-(((ax - 0.05) / 0.005) ** 2)) * Math.exp(-((my / 0.008) ** 2)) * (0.6 + 0.4 * Math.cos(my * 900));
-      const m = 1 - 0.14 * lines - 0.16 * crow; r *= m; g *= m * 0.97; bl *= m * 0.97;
+      /* (P-16: lighter, now that the skin's painting lays the lines of the years on by age, skin.ts: drawn twice they read as cuts) */
+      const m = 1 - 0.06 * lines - 0.07 * crow; r *= m; g *= m * 0.97; bl *= m * 0.97;
     }
     if (face.scar) {
       /* the bullet's marks: by the right eye's outer corner and at the left temple */
@@ -335,15 +337,16 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       index[j] = id;
     }
     const g = new THREE.BufferGeometry(), N = whole.getAttribute('normal').array as Float32Array, m = at.length, pos = new Float32Array(3 * m), nor = new Float32Array(3 * m), ti = new Float32Array(3 * m);
-    const uv = new Float32Array(2 * m), w = new Float32Array(m);
+    const uv = new Float32Array(2 * m), w = new Float32Array(2 * m);
     for (let j = 0; j < m; j++) {
       for (let c = 0; c < 3; c++) { const o = 3 * at[j]! + c; pos[3 * j + c] = P2[o]!; nor[3 * j + c] = N[o]!; ti[3 * j + c] = tint2[o]!; }
       const q = where[j]!, u = Math.floor(q / 65536), vv = q % 65536;
       /* (the skirt's points lie on the sheet as the cut point above them does, and take none of the painting) */
-      if (u !== 65535) { uv[2 * j] = u / 65534; uv[2 * j + 1] = vv / 65534; w[j] = at[j]! < n ? skinW[at[j]!]! : 0; } else { uv[2 * j] = uv[2 * j + 1] = 0.5; }
+      if (u !== 65535) { uv[2 * j] = u / 65534; uv[2 * j + 1] = vv / 65534; w[2 * j] = at[j]! < n ? skinW[at[j]!]! : 0; } else { uv[2 * j] = uv[2 * j + 1] = 0.5; }
+      w[2 * j + 1] = age;
     }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('tint', new THREE.BufferAttribute(ti, 3));
-    g.setAttribute('skinUv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('skinW', new THREE.BufferAttribute(w, 1)); g.userData.skinUv = true;
+    g.setAttribute('skinUv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('skinW', new THREE.BufferAttribute(w, 2)); g.userData.skinUv = true;
     g.setIndex(new THREE.BufferAttribute(index, 1));
     return { g, at };
   };
