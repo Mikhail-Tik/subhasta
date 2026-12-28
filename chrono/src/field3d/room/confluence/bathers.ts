@@ -1,3 +1,4 @@
+import {littleOne} from './infant';
 import * as THREE from 'three';
 import type { Figure } from '../../../types/sandbox';
 import { atDetail, beardOf, brows, ear, eyes, hairOf, hand, head, kerchief, lids, mouth, surface, traitsOf, trunkAt, veilOf } from '../figure';
@@ -165,7 +166,7 @@ function portrait(b:Batch, f: Figure, skin:THREE.Color, fine:boolean) {
  * axis follows the wrist so that the folded fingers touch the other arm or the bundle. */
 function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE.Color, seed:number) {
   const reach = pose==='carry', folded=pose==='cold'||pose==='heart', high=pose==='pray';
-  const shoulder:Point=[side*.161,1.334,0];
+  const shoulder:Point=[side*.161,1.334+.008*sin(seed+side),0];
   const elbow:Point=[side*(reach?.24:.204),reach?1.085:1.064,-(reach?.145:folded?.14:high?.142:.05)];
   const wrist:Point=pose==='heart'?(side===1?[.045,1.19,-.169]:[-.26,.89,-.125])
     : reach?[side*.075,1.176-side*.055,-.302]
@@ -181,7 +182,8 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
     const bend=Math.exp(-(((v-.5)/.17)**2)), wrist=smooth(.87,1,v);
     const splash=smooth(.32,.04,c.y-b.sway[2]);
     const fold=.0034*sin(a*3+v*3+seed)+.002*sin(a*6-v*4)+bend*.004*cos(v*33+3*sin(a)+seed);
-    const w=.073-.032*v+.01*sin(Math.PI*v)-.009*splash-.006*wrist+fold;
+    const buoyancy=.024*Math.exp(-(((c.y-b.sway[2]+.08)/.089)**2))*(.7+.3*cos(3*a+seed));
+    const w=.073-.032*v+.01*sin(Math.PI*v)-.009*splash-.006*wrist+fold+buoyancy;
     return c.addScaledVector(right,w*cos(a)).addScaledVector(front,w*sin(a)).toArray();
   },(u,v)=>.94+.053*sin(u*tau*3+v*3+seed)),paint);
   b.oval(shoulder,[.074,.074,.08],paint);
@@ -205,32 +207,12 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
   }
 }
 
-export function baby(b:Batch, seed:number) {
-  const pose=b.frame.clone(), skin=colour(0xd89371);
-  b.frame.multiply(new THREE.Matrix4().makeTranslation(.005,1.239,-.207)).multiply(new THREE.Matrix4().makeRotationZ(-.36));
-  b.add(surface(27,28,(u,v)=>{
-    const a=u*tau, w=(.092+.005*sin(v*36+3*sin(a))+.003*sin(7*a+seed))*smooth(0,.15,v)**.4*smooth(1,.84,v)**.38;
-    return [v*.387-.166,cos(a)*w,sin(a)*w];
-  },(u,v)=>.78+.16*sin(v*36+3*sin(u*tau))),0xd4c09a);
-  b.oval([-.109,.043,.002],[.1,.095,.09],0xe7d8bf);
-  b.frame.multiply(new THREE.Matrix4().makeTranslation(-.149,.065,-.041)).multiply(new THREE.Matrix4().makeRotationX(.56))
-    .multiply(new THREE.Matrix4().makeScale(.79,.663,.72));
-  const face=traitsOf(seed,0,.84);
-  Object.assign(face,{nose:.52,noseLen:.72,cheek:.9,jaw:.87,forehead:1,chin:-.7});
-  b.add(head(face,skin,colour(0x80503a)),0xffffff);
-  for (const k of [-1,1]) {
-    b.add(ear(k,face),skin);
-    b.oval([k*.029,.004,-.085],[.013,.0017,.003],0x58342b,k*.11);
-  }
-  mouth(face).forEach(g=>b.add(g,0x9a4d42));
-  b.add(veilOf(face,.006,.056,-.049,-.104,seed),0xc9ae88);
-  b.frame=pose;
-}
+export {littleOne as baby} from './infant';
 
 function person(b:Batch, f:Figure, fine:boolean) {
   const age=f.years??32, woman=f.dress==='rus-woman', h=(f.height??1.68)/1.7, seed=seedOf(f.id), r=rng(seed);
   const x=f.at[0],z=f.at[1], depth=f.depth??0;
-  const cloth=colour(f.palette?.[0]??linen[Math.floor(r()*linen.length)]!,depth?.68:1);
+  const cloth=colour(f.palette?.[0]??linen[Math.floor(r()*linen.length)]!,depth?.83:1);
   if(f.id==='sister') cloth.setHex(0x414955);
   if(f.id==='neighbour') cloth.setHex(0x6b412f);
   if(f.id==='father') cloth.setHex(0xa99e82);
@@ -239,36 +221,60 @@ function person(b:Batch, f:Figure, fine:boolean) {
   const skin=colour(age<12?0xd49779:woman?0xc58b70:0xb37556,.78+r()*.43);
   b.place(x,-depth,z,(f.turn??0)*Math.PI/180,h);
   b.sway=[r()*tau,depth?.018:.011,depth];
-  const pose=f.holds?'carry':f.id==='grandfather'||f.id==='memory'?'heart':f.id==='cold'||f.id==='waiting'?'cold':f.pose;
+  const pose=f.holds?'carry':['grandfather','memory','neighbour'].includes(f.id)?'heart':
+    ['cold','waiting','aunt','listener','guest'].includes(f.id)?'cold':f.pose;
   b.fold=FOLD.body;
   b.add(surface(38,31,(u,v)=>{
     const a=tau*u, y=.84+v*.62, k=smooth(.98,1.25,y);
     const dry=smooth(-.02,.31+.07*sin(3*a+seed),y*h-depth);
     const upper=(.002+.011*dry)*(1-smooth(1.38,1.46,y));
+    const buoyancy=.017*Math.exp(-(((y*h-depth+.08)/.056)**2))*(.72+.28*cos(4*a+seed));
     const fold=(.32+.68*dry)*(.004*sin(6*a+v*4+seed)+.0026*cos(9*a-v*3+seed)
       +.0039*sin(y*46+3*sin(a*3+v*4))*(1-k));
-    const [px,pz]=trunkAt(y,cos(a),sin(a),upper+fold*(1-smooth(1.36,1.45,y)),woman);
+    const [px,pz]=trunkAt(y,cos(a),sin(a),upper+buoyancy+fold*(1-smooth(1.36,1.45,y)),woman);
     return [px,y,pz];
   },(u,v)=>.951+.043*sin(u*tau*6+v*4+seed)),cloth);
   b.fabric=STUFF.skin; b.fold=0;
   b.rod([0,1.395,0],[0,1.55,.003],.051,.041,skin.clone().multiplyScalar(.64),16);
   b.fabric=STUFF.linen;
-  b.add(new THREE.TorusGeometry(.061,.007,7,31).rotateX(Math.PI/2).scale(1,1.57,.96).translate(0,1.452,0),edge);
-  b.oval([0,1.433,-.069],[.009,.009,.007],0xbd9251);
-  if(depth<1){
-    b.add(surface(22,13,(u,v)=>{
-      const a=tau*u, w=.159+.01*sin(11*a+v*3)+.064*(1-v);
-      return [cos(a)*w,(woman?.13:.66)+(woman?.84:.31)*v,sin(a)*w*.75];
-    },(u,v)=>.82+.2*sin(11*u*tau+v*3)),cloth);
-    b.rod([0,.97,0],[0,1.01,0],.163,.161,0x4c3021,18);
-    for(const k of [-1,1]){
-      b.rod([k*.107,.05,-.04*k],[k*.08,.85,0],.045,.081,0x654938,9);
-      b.oval([k*.107,.051,-.055-.04*k],[.05,.05,.114],skin);
-    }
+  // Split neck, round neck and side ties. A button is exceptional.
+  const cut=seed%5, band=colour(edge).lerp(cloth,.41+.12*cos(seed));
+  b.add(surface(26,3,(u,v)=>{
+    const a=tau*u, slit=(cut===1||cut===3)?.024*Math.exp(-((sin(a+1.54)**2)*31)):0;
+    const w=.054+.002*cut+.005*v;
+    return [w*cos(a),1.462-.014*v-slit*(1+sin(a))-.004*cos(a*2+seed),w*sin(a)];
+  }),cut%2===0?band:cloth);
+  if(cut===1||cut===3)for(const k of [-1,1]){
+    b.rod([k*.009,1.448,-.058],[.009*(cut-2),1.348,-.126],.004,.002,band,5);
+  }
+  if(cut===2)b.oval([.022,1.43,-.064],[.007,.007,.004],0xbd9251);
+  if(cut===0){
+    b.add(surface(8,6,(u,v)=>{
+      const y=1.129+.069*v-.01*u,x=-.115+.061*u+.007*v;
+      const z=trunkAt(y,x/.16,-Math.sqrt(1-(x/.16)**2),.014,woman)[1];
+      return [x,y,z-.004];
+    },(u,v)=>.86+.09*cos(u*11+v),{open:true}),cloth.clone().lerp(colour(0xd4ba96),.31));
+  }
+  // Keep the whole body below the surface, even at neck depth.
+  const deep=depth>1.03;
+  b.add(surface(deep?10:22,deep?4:13,(u,v)=>{
+    const a=tau*u, w=.159+.01*sin(11*a+v*3)+(.042+.024*cos(seed))*(1-v);
+    const y=(woman?.13:.62)+(woman?.84:.35)*v-.062*sin(seed)*(1-v);
+    return [cos(a)*w,y+.018*sin(a*3+seed)*(1-v),sin(a)*w*.75];
+  },(u,v)=>.82+.2*sin(11*u*tau+v*3)),cloth);
+  if(seed%4!==1){
+    const width=seed%3===1?.019:.039;
+    b.rod([0,.965,0],[0,.965+width,0],.163,.161,seed%3===1?band:0x4c3021,15);
+  }
+  for(const k of [-1,1]){
+    b.rod([k*.107,.05,-.04*k],[k*.08,.85,0],.045,.081,0x654938,deep?5:8);
+    b.oval([k*.107,.049,-.055-.04*k],[.05,.05,.114],depth?skin:0x533922,0,0,deep?5:8);
   }
   for(const k of [-1,1]) sleeve(b,k,pose,cloth,skin,seed);
   portrait(b,f,skin,fine);
-  if(f.holds && f.id!=="anxious") baby(b,r()*819);
+  if(f.holds && f.id!=="anxious"){
+    b.fold=8; littleOne(b,r()*819); b.fold=0;
+  }
 }
 
 export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<number>,portraitDistance=false){
@@ -303,6 +309,12 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
       if(thread.x>9.5) {
         float drop=fract(clock*.67+sway.x+thread.y);
         transformed.y-=6.*drop*drop;
+      }
+      if(thread.x>1.5 && thread.x<3.5){
+        if(thread.y>7.5)transformed.y+=.005*sin(3.8*clock+sway.x);
+        float afloat=1.-smoothstep(.017,.17,abs(position.y+.08));
+        transformed.y+=afloat*(.013*sin(3.1*clock+position.x*12.)+.006*cos(clock*5.+position.z*24.));
+        transformed.z+=afloat*(.01+.008*sin(2.*clock+position.x*16.));
       }
       bankP=transformed;
     `);

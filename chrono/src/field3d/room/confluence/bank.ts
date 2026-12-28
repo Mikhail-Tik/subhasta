@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
 import { timber } from './timber';
-import { silt, type Contact } from './ground';
+import { riverBed, silt, type Contact } from './ground';
 import { surface } from '../figure';
 import { noise2, rng, smooth } from '../wind';
 import { Batch, colour, solid, tau, type Point } from './batch';
@@ -12,19 +12,20 @@ const {sin,cos,abs} = Math;
  *  thwarts, tholes and an oar. The shape of the dugout is conjectural. */
 function dugout(b: Batch, length: number, width: number, near: boolean) {
   // Allocate the finest cross sections to the three boats in the foreground.
-  const steps = near ? 16 : 8;
+  const steps = near ? 16 : 5;
   const hull = (u:number,v:number):Point => {
     const z=2*u-1, a=v*Math.PI, beam=width*(1-abs(z)**2.3)**.65+.014;
     return [beam*cos(a),.41+.28*z*z-.67*sin(a),z*length*(1-.21*sin(a)*z*z)];
   };
-  b.add(surface(near?42:24,near?28:14,hull,(u,v)=> (.57+.38*abs(cos(v*Math.PI)))*(.82+.23*noise2(16*u,62*v)+.12*sin(153*v+2*sin(8*u))),{open:true}),0x69452e);
-  b.add(surface(near?28:20,near?13:10,(u,v)=>{
+  b.add(surface(near?42:14,near?28:8,hull,(u,v)=> (.57+.38*abs(cos(v*Math.PI)))*(.82+.23*noise2(16*u,62*v)+.12*sin(153*v+2*sin(8*u))),{open:true}),0x69452e);
+  b.add(surface(near?28:12,near?13:6,(u,v)=>{
     const [x,y,z]=hull(u,v);
     return [x*.88,y+.115*sin(v*Math.PI),z*.99];
   },()=>1,{open:true}),0x432919);
   for(const side of [0,1]) {
-    for(let j=0;j<21;j++) {
-      const a=hull(j/21,side), c=hull((j+1)/21,side);
+    const planks=near?21:8;
+    for(let j=0;j<planks;j++) {
+      const a=hull(j/planks,side), c=hull((j+1)/planks,side);
       b.rod(a,c,.042,.042,0x896347);
       const [x,y,z]=a, [p,q,l]=c;
       b.rod([x*.97,y-.123,z*.962],[p*.97,q-.123,l*.962],.018,.018,0x49311f,4);
@@ -70,11 +71,12 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   }
   b.place(0,0,0);
   // A low shelf visible under the first metres of clear water. Dark silt, lighter dry sand.
-  const shelf = new THREE.PlaneGeometry(12,39,64,168).rotateX(-Math.PI/2).translate(-2,0,5);
+  const bed=riverBed(data.people!);
+  const shelf = new THREE.PlaneGeometry(30,39,126,148).rotateX(-Math.PI/2).translate(7,0,5);
   const p=shelf.getAttribute('position'),colors=[];
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),z=p.getZ(i), grain=noise2(x*7,z*7), edge=noise2(x,z*.66);
-    p.setY(i,silt(x,z));
+    p.setY(i,bed(x,z));
     const c=colour(0x644430).lerp(colour(0xb79b70),smooth(-1,4,-x+edge)).multiplyScalar(.62+.37*r()+.25*grain);
     colors.push(c.r,c.g,c.b);
   }
@@ -88,7 +90,7 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   const shoal=rng(139);
   for(let i=0;i<156;i++){
     const x=.34+shoal()*2.4,z=-2+15*shoal(),w=.017+.041*shoal();
-    b.oval([x,silt(x,z),z],[w,w*.43,w*1.31],colour(0x655441,.72+shoal()),0,0,4);
+    b.oval([x,bed(x,z),z],[w,w*.43,w*1.31],colour(0x655441,.72+shoal()),0,0,4);
   }
   for (const start of [-4,.4,2.9,4,6.1,9.1,13]){
     for(let i=0;i<10;i++){

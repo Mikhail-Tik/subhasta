@@ -84,13 +84,14 @@ function arm(body:THREE.Group,k:number){
     mesh.scale.y=axis.length();
     mesh.quaternion.setFromUnitVectors(up,axis.normalize());
   }
-  return (swing:number,near:boolean,reach:number,grip:number,wrap:number,cold:number,bend:number,wet:number)=>{
+  return (swing:number,near:boolean,reach:number,grip:number,wrap:number,cold:number,bend:number,wet:number,guide:number)=>{
     const point=new THREE.Vector3(.179*k,1.35,0);
     const joint=new THREE.Vector3(.224*k,1.095,-.046+swing*.118);
     const end=new THREE.Vector3(.214*k,.864,-.137+swing*.207);
     if(near){
-      joint.set(.27*k,1.19,-.204+swing*.055);
-      end.set(.244*k,1.284+swing*.061,-.435+swing*.056);
+      const show=Math.max(reach,grip,bend,wet,guide);
+      joint.lerp(new THREE.Vector3(.27*k,1.19,-.204+swing*.055),show);
+      end.lerp(new THREE.Vector3(.244*k,1.284+swing*.061,-.435+swing*.056),show);
     }
     const lift=k===1?reach:Math.max(reach*.52,wrap);
     joint.lerp(new THREE.Vector3(.267*k,1.17,-.262),lift);
@@ -100,7 +101,11 @@ function arm(body:THREE.Group,k:number){
     end.lerp(new THREE.Vector3(.237*k,1.432,-.53),grip);
     joint.lerp(new THREE.Vector3(.278*k,1.066,-.19),bend+wet);
     end.lerp(new THREE.Vector3(.139*k,.792,-.315),bend);
-    end.lerp(new THREE.Vector3(.151*k,k===1?.861:1.14,-.473),wet);
+    end.lerp(new THREE.Vector3(.151*k,k===1?.863:1.109,-.556),wet);
+    if(guide>0){
+      joint.lerp(new THREE.Vector3(.29*k,1.31,-.192),guide);
+      end.lerp(new THREE.Vector3(.247*k,1.549,-.478),guide);
+    }
     end.y+=.017*sin(29*swing+4*k)*cold;
     fit(0,point,joint);fit(1,joint,end);
     elbow.position.copy(joint);
@@ -109,6 +114,7 @@ function arm(body:THREE.Group,k:number){
     if(lift>0)palm.quaternion.slerp(cupped,lift*(1-cold));
     if(wrap>0)palm.quaternion.slerp(support,wrap);
     if(bend+wet>0)palm.rotation.set(.68,-.19*k,-k*.24);
+    if(guide>0)palm.rotation.set(1.34,.34*k,-k*.76);
     return palm;
   };
 }
@@ -190,6 +196,10 @@ export function traveller(world:THREE.Group) {
   }
   const pair=solid(world,leftBehind.geometry(),'Снятая обувь');
   const mark=shadow(world);
+  const beads=new Batch();
+  for(let i=0;i<6;i++)beads.oval([.011*sin(i*8),.008*i,.017*cos(i*6.8)],[.003,.007,.003],0xedede0,0,0,4);
+  const drops=solid(body,beads.geometry(),'Капли с пальцев');
+  const interval=(t:number,start:number,duration:number)=>smooth(start,start+.62,t)*smooth(start+duration,start+duration-.75,t);
   const spindle=new Batch();
   spindle.add(new THREE.TorusGeometry(.019,.009,9,24).rotateY(-Math.PI/2),0xab715b);
   const stone=solid(body,spindle.geometry(),'Пряслице');
@@ -217,9 +227,16 @@ export function traveller(world:THREE.Group) {
     cloth.visible=grip>.01;cloth.scale.y=grip;cloth.position.y=1.439-.36*(1-grip);
     for(const limb of limbs){
       if(!bend)limb.leg(gait*limb.k,w.barefoot);
+      const guide=w.movingNow&&limb.k===1?Math.max(interval(w.time,28,2.9),w.lane==='birches'?interval(w.time,63,2.3):0):0;
       const palm=limb.arm(limb.k*(gait+.06*cos(clock*2.7)+cold*sin(9*clock)),!back,reach,grip,
-        w.person?.id==='anxious'?w.gesture:0,cold,bend,wet);
+        w.person?.id==='anxious'?w.gesture:0,cold,bend,wet,guide);
       if(limb.k===1){
+        drops.visible=w.mode==='choice' && w.elapsed>2.31 && wet>.22;
+        if(drops.visible){
+          const fall=(w.elapsed*4)%1;
+          drops.position.set(-.038,-.112,-.008).applyQuaternion(palm.quaternion).add(palm.position);
+          drops.position.y-=.06+.22*fall*fall;
+        }
         stone.visible=w.gesture>.28 && w.person?.keepsake==='spindle';
         chip.visible=w.gesture>.28 && w.person?.keepsake==='chip';
         for(const item of [stone,chip])if(item.visible){

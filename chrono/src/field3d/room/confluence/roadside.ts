@@ -177,7 +177,7 @@ function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.I
   let bundle:THREE.Mesh|undefined;
   if(family){
     const wrap=new Batch();
-    atDetail(.68,()=>baby(wrap,356.71));
+    atDetail(1,()=>baby(wrap,356.71));
     bundle=solid(site,wrap.geometry(),'Ребёнок в пелёнках',true);
     bundle.scale.setScalar(1.59/1.7);
   }
@@ -191,7 +191,10 @@ function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.I
       site.visible=Math.abs(w.time-m.at)<19;
       if(bundle) {
         const h=w.gesture;
-        bundle.position.set(.017*h,.174*h,-.638*h);
+        const breath=Math.sin(w.elapsed*3.95+.38);
+        bundle.position.set(.017*h,.174*h+.004*breath,-.638*h-.004*breath);
+        bundle.rotation.y=.042*Math.sin(1.75*w.elapsed);
+        bundle.rotation.z=.014*Math.sin(2.8*w.elapsed+.37);
         bundle.rotation.x=-.081*h;
       }
     }

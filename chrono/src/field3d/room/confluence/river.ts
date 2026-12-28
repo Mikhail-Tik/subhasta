@@ -59,7 +59,7 @@ const surface = /* glsl */ `
   uniform float uT, uSunK, uDay, uMirrorK, uLevel, morning;
   uniform vec3 uTop, uHorizon, uSun;
   uniform vec4 uMoon, foot;
-  uniform sampler2D uMirror, ripples, walkers;
+  uniform sampler2D uMirror, ripples, walkers, contactMap;
   varying vec3 vWorld, vFlow, vTint;
   varying vec4 vMirror, vBox;
   #include <fog_pars_fragment>
@@ -80,6 +80,14 @@ const surface = /* glsl */ `
     float rings=dot(wave,vec2(.8,.6));
     float broken=smoothstep(.24,.68,chop.g+.33*a.b);
     g+=wave*(.014+.049*broken)+vec2(.022,.008)*(chop.gb-.5);
+    if(foot.w<0.){
+      vec2 off=p-foot.xy-vec2(0.,.14*fract(foot.z*1.93));
+      float d0=length(off)+.001;
+      float t=fract(foot.z*1.93);
+      float ripple=(-foot.w)*exp(-82.*pow(abs(d0-.09-.32*t),2.)-1.3*t)*sin(56.*d0-22.*t+1.98*b.r+2.*chop.g);
+      g+=.087*ripple*off/d0;
+      rings+=ripple;
+    }
     if(foot.w>0.) {
       // Two successive footfalls, drifted downriver. The train decays after
       // the last stride rather than following the clock forever.
@@ -121,16 +129,44 @@ const surface = /* glsl */ `
     float crest=max(0.,rings+.33*chop.a-.13);
     c+=uDay*vec3(.22,.186,.128)*smoothstep(.33,.88,crest)*broken*(.04+.33*b.b)*smoothstep(.2,.62,chop.a);
     c+=uDay*vec3(.155,.138,.109)*smoothstep(.54,.79,b.a)*smoothstep(.43,.81,chop.g)*(.3+f);
-    gl_FragColor=vec4(c,.986-.62*shallow-.04*shadow);
+    float meniscus=texture2D(contactMap,st+.0024*(a.rg-.5)).r;
+    // Where a body interrupts the glitter path, see a short length of wet
+    // fabric through the surface, and its dark reflection downstream.
+    float cast=texture2D(contactMap,st+vec2(.008,.001)*(1.+.6*b.a)).r;
+    c=mix(c,bed,.78*cast);
+    c=mix(c,bed,.66*meniscus);
+    c*=1.-.63*meniscus;
+    c+=meniscus*(.02+.13*smoothstep(.47,.69,b.b))*vec3(.83,.82,.62);
+    if(foot.w<0.){
+      float hand=length(p-foot.xy);
+      c+=(-foot.w)*(.15+.18*a.b)*exp(-6.*hand)*smoothstep(.18,.5,rings);
+      c*=1.+.45*foot.w*(1.-smoothstep(.05,.21,hand));
+    }
+    gl_FragColor=vec4(c,clamp(.959-.55*shallow-.48*meniscus-.12*cast-.07*shadow,.34,.963));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
   }
 `;
 
+// Contact shadows and the raised lip of water travel with the current.
+function contacts(data:RoomScene){
+  const n=512, pixels=new Uint8Array(n*n);
+  for(const f of data.people!)if(f.depth&&!f.path){
+    const x=f.at[0]*n/24,z=(f.at[1]+10)*n/24;
+    for(let i=Math.max(0,Math.floor(x-16));i<Math.min(n,x+16);i++)
+      for(let j=Math.max(0,Math.floor(z-16));j<Math.min(n,z+16);j++){
+        const k=j*n+i, d=Math.hypot(i+.5-x,(j+.5-z)*.83);
+        pixels[k]=Math.max(pixels[k]!,Math.round(255*smooth(13,3,d)));
+      }
+  }
+  const t=new THREE.DataTexture(pixels,n,n,THREE.RedFormat);
+  t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;
+}
+
 export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<number>){
   const foot=new THREE.Vector4(0,0,0,0);
-  const noise=current(), wake=wakes(data), morning={value:0}, day={value:0};
+  const contactMap=contacts(data),noise=current(), wake=wakes(data), morning={value:0}, day={value:0};
   // Broken veils at different distances leave the foreground crisp. The low edge
   // disappears into the ground and the top dissolves before it reaches the skyline.
   const fog=new THREE.ShaderMaterial({
@@ -176,10 +212,10 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
       const water=g.getObjectByName('Вода');
       if(!(water instanceof THREE.Mesh && water.material instanceof THREE.ShaderMaterial)) throw Error('Missing river surface');
       const m=water.material;
-      Object.assign(m.uniforms,{ripples:{value:noise},walkers:{value:wake},morning,foot:{value:foot}});
+      Object.assign(m.uniforms,{contactMap:{value:contactMap},ripples:{value:noise},walkers:{value:wake},morning,foot:{value:foot}});
       m.fragmentShader=surface;
     },
     light(k:number,dawn:number){day.value=k; morning.value=dawn;},
-    dispose(){wake.dispose();noise.dispose();}
+    dispose(){wake.dispose();noise.dispose();contactMap.dispose();}
   };
 }

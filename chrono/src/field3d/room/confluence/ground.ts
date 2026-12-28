@@ -95,3 +95,31 @@ export function longShadows(group:THREE.Group){
   };
   return {mark,finish,light};
 }
+
+// A continuous bed under the landing. Flat pockets reach right under the
+// feet of each standing person. The river surface remains at its recorded level.
+export function riverBed(people:readonly {at:readonly number[],depth?:number,path?:unknown}[]){
+  const anchors=people.filter(p=>p.depth && !p.path);
+  return (x:number,z:number)=>{
+    const sand=silt(x,z);
+    let bed=-.08-Math.min(2.94,.16*x+.04*noise2(x,z));
+    let nearest=9;
+    for(const a of anchors){
+      const d=Math.hypot(x-a.at[0]!,z-a.at[1]!);
+      if(d<nearest)nearest=d;
+    }
+    let sum=0,weight=0;
+    for(const a of anchors) {
+      const d=Math.hypot(x-a.at[0]!,z-a.at[1]!);
+      const w=smooth(nearest+.72,nearest+.025,d);
+      weight+=w;sum-=a.depth!*w;
+    }
+    if(weight)bed+=(sum/weight-bed)*smooth(2,.45,nearest);
+    // The moving elder follows the channel between the three waypoints.
+    if(z>=-6.5 && z<=14.5){
+      const line=z<5?14+(z+6)*2/11:16-(z-5)*2/9;
+      bed+=(-1-bed)*smooth(.92,.39,Math.abs(line-x));
+    }
+    return sand+(bed-sand)*smooth(1.72,2.5,x);
+  };
+}

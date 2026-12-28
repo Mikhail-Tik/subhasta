@@ -78,8 +78,11 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
   gate.innerHTML=button('begin','Прожить · 3 мин',true);
   gate.firstElementChild!.classList.add('enter');
   overlay.append(css,gate);host.append(overlay);
-  let world:ReturnType<typeof buildWorld>|undefined,audio:ReturnType<typeof listening>|undefined,w:Walk|undefined;
+  const world=buildWorld(parent,data,clock);
+  world.root.visible=false;
+  let audio:ReturnType<typeof listening>|undefined,w:Walk|undefined;
   let back=false, yaw=0,pitch=0, previous=-1, phase=0, breath=-1, shoeTime=-5;
+  const initialFog=fog.color.clone();
   let cache='',barCache='', baseFog=fog.far, baseFov=camera.fov, baseNear=camera.near;
   let drag:{id:number,x:number,y:number,held:boolean}|null=null;
   const keys=new Set<string>();
@@ -101,9 +104,9 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
   };
   function leave(){
     if(!w)return;
-    if(world)world.root.visible=false;
+    world.root.visible=false;
     w=undefined;keys.clear();audio?.enable(false);
-    fog.far=baseFog;camera.fov=baseFov;camera.near=baseNear;camera.updateProjectionMatrix();
+    fog.color.copy(initialFog);fog.far=baseFog;camera.fov=baseFov;camera.near=baseNear;camera.updateProjectionMatrix();
     host.classList.remove('river-active');
     overlay.classList.remove('chill');
     overlay.replaceChildren(css,gate);overlay.dataset.mode='';
@@ -111,9 +114,8 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
   }
   function action(a:string){
     if(a==='begin'||a==='again'){
-      if(!w){baseFog=fog.far;baseFov=camera.fov;baseNear=camera.near;}
+      if(!w){initialFog.copy(fog.color);baseFog=fog.far;baseFov=camera.fov;baseNear=camera.near;}
       audio??=listening();audio.enable(a==='begin'||audio.on);
-      world??=buildWorld(parent,data,clock);
       world.root.visible=true;
       w=new Walk(); resetLook(); previous=-1;back=false;phase=0;breath=-1;shoeTime=-5;
       overlay.replaceChildren(css,bar,view);host.classList.add('river-active');
@@ -175,7 +177,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
   document.addEventListener('visibilitychange',()=>{previous=-1;},{signal});
   signal.addEventListener('abort',()=>{leave();audio?.dispose();overlay.remove();},{once:true});
   function draw(now:number,allowed:boolean){
-    if(!w || !world) {gate.hidden=!allowed;return false;}
+    if(!w) {gate.hidden=!allowed;return false;}
     const dt=previous<0?0:Math.max(0,(now-previous)/1000);
     previous=now;phase+=dt;
     const before=w.mode;
@@ -195,17 +197,18 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
       const spot=world.sites[w.stopping]!.spot;
       forward.lerp(spot.clone().sub(pos).setY(0).normalize(),w.mode==='meet'?smooth(0,.65,w.elapsed):1).normalize();
     }
-    const wet=w.mode==='choice'?smooth(0,1.1,w.elapsed)*smooth(3.1,1.9,w.elapsed):0;
+    const wet=w.mode==='choice'?smooth(0,1.1,w.elapsed)*smooth(3.5,2.16,w.elapsed):0;
     const shoes=smooth(0,.74,phase-shoeTime)*smooth(2.74,1.38,phase-shoeTime);
     if(s>=shore){
       forward.set(1,0,.075-.31*enter).normalize();
-      pos.x+=4.04*enter+.51*wet;
+      pos.x+=4.04*enter+1.055*wet;
       pos.z+=1.49*enter;
-      pos.y=.021-w.immersion-.046*wet;
+      pos.y=.021-w.immersion-.079*wet;
       if(onSand)pos.z-=.29*smooth(0,4,w.elapsed);
     }
     const waveTime=ending?Math.min(w.elapsed,7):wet>0?w.elapsed:0;
-    wave.set(pos.x+.57,pos.z+.113,waveTime,ending?1-smooth(7,11,w.elapsed):wet);
+    wave.set(pos.x+.57,pos.z+.113,waveTime,ending?1-smooth(7,11,w.elapsed):0);
+    if(wet>0)wave.set(1.986,5.471,w.elapsed,-smooth(.91,1.22,w.elapsed)*smooth(3.4,2.15,w.elapsed));
     const footstep=ending?Math.floor(waveTime*1.31):Math.floor(s*1.65);
     audio?.update(s,footstep,ending,looking);
     const inhale=Math.floor((w.elapsed-1)/3.1);
@@ -213,7 +216,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     const bounce=(w.movingNow?.038*sin(s*10.2):0)+.012*sin(phase*1.94)+enter*.021*sin(phase*3.57);
     const turn=Math.atan2(-forward.x,-forward.z);
     const strap=w.person?.id==='guard'?w.gesture:0;
-    const bends=wet*.839+(shoes+strap)*.47;
+    const bends=wet*.895+(shoes+strap)*.47;
     const base=pos.clone();base.y-=bends;
     const sunDir=sun.position.clone().sub(sun.target.position).normalize();
     world.drawBody(w,base,turn,back,sunDir,phase,shoes+strap,wet);
@@ -238,7 +241,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     if(w.mode==='hand')aimPitch-=w.gesture*(w.person?.id==='anxious'?.092:.268);
     if(w.person?.id==='memory' && looking)aimPitch-=.085;
     if(ending)aimPitch=-.133+.053*enter;
-    const tilt=aimPitch+pitch-.717*wet-(shoes+strap)*1.072-(back?.16:0);
+    const tilt=aimPitch+pitch-.615*wet-(shoes+strap)*1.072-(back?.16:0);
     camera.rotation.set(THREE.MathUtils.clamp(tilt,-1.47,1.32),turn+yaw+(back?.134:0),.003*cos(4.8*s),'YXZ');
     camera.fov=back?57:near && !strap?48:64;
     camera.near=.034;camera.updateProjectionMatrix();
