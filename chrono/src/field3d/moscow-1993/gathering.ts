@@ -7,7 +7,7 @@ export interface Person {
   id:number; x:number; z:number; height:number; body:number; gaze:number;
   coat:Coat; cloth:number; hair:number; woman?:boolean; cap?:boolean; age?:number;
   pose?:'duck'|'hurry'|'shade'|'hold'|'still'|'turn'|'listen';
-  bag?:boolean; ledge?:boolean; family?:'parent'|'child';
+  bag?:boolean; ledge?:boolean; leaning?:boolean; family?:'parent'|'child';
 }
 
 export const loosePaper={x:.22,z:-1.08};
@@ -67,6 +67,10 @@ export function people():Person[] {
         cap:rand()<.19,woman:rand()<.34,age:rand(),pose:poses[Math.floor(rand()*poses.length)],bag:id%9===0,ledge});
     }
   }
+  // The nearest watcher rests his forearms on the iron rail. He stays
+  // to one side of the free place where the visitor can do the same.
+  const watcher=all.find(p=>p.id===100)!;
+  Object.assign(watcher,toWorld(1.26,1.452),{leaning:true,height:1.693,body:bearing+Math.PI,gaze:bearing+Math.PI+.52});
   // An invented family seen from behind, no reference to a named person.
   all.push({id:all.length+1,x:-.58,z:-5.48,height:1.69,body:0,gaze:-.48,
     coat:'wool',cloth:0x835442,hair:0x584333,woman:true,pose:'hold',family:'parent'});

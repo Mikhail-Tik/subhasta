@@ -15,6 +15,40 @@ export { identity,people } from './gathering';
 // A few stationary spectators are only a metre away on the return walk.
 // Give them the same mixed heads without another set of skeletons.
 const atCorner=(id:number)=>id>=59&&id<=64||id>=84&&id<=86||id>=97&&id<=100||id===90||id===92;
+// The shared neck contracts into a high collar. The October jackets open
+// lower in front, exposing its very steep last ring. Soften just the join
+// on that mesh and keep the original shared normals along the lip split.
+function collarJoin(g:T.BufferGeometry){
+  const {position:p,normal:n}=g.attributes;
+  const neighbours=new Map<number,Set<number>>();
+  const index=g.index!;
+  for(let i=0;i<index.count;i++){
+    const id=index.getX(i);
+    if(p.getY(id)>-.084)continue;
+    let links=neighbours.get(id);
+    if(!links){links=new Set();neighbours.set(id,links);}
+    const first=i-i%3;
+    links.add(index.getX(first+(i+1)%3));
+    links.add(index.getX(first+(i+2)%3));
+  }
+  const copy=new Float32Array(p.count*3);
+  for(let j=0;j<6;j++){
+    copy.set(p.array);
+    for(const [id,links] of neighbours){
+      const k=.59*ramp(-p.getY(id),.084,.105);
+      let x=0,y=0,z=0;
+      for(const v of links){x+=copy[3*v];y+=copy[3*v+1];z+=copy[3*v+2];}
+      const w=k/links.size;
+      p.setXYZ(id,p.getX(id)*(1-k)+w*x,p.getY(id)*(1-k)+w*y,p.getZ(id)*(1-k)+w*z);
+    }
+  }
+  copy.set(n.array);
+  g.computeVertexNormals();
+  for(let i=0;i<n.count;i++){
+    if(!neighbours.has(i))n.setXYZ(i,copy[3*i],copy[3*i+1],copy[3*i+2]);
+  }
+}
+
 function features(p:Person,skin:number,close:boolean,rig?:Rig) {
   const b=new Batch(),seed=p.id*391+93,face=identity(p);
   const detail=close||atCorner(p.id) ? detailedHead('',face,0,{seed,old:face.old!,heavy:face.full!}) : null;
@@ -50,6 +84,7 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
         }
       }
     }
+    collarJoin(detail.skin);
     b.cloth(detail.skin,skin,STUFF.skin,faceCode(1.585+detail.lidY,p.age??.2,p.woman?0:.33));
     const jaw=new Batch();
     jaw.cloth(detail.jaw,skin,STUFF.skin,faceCode(1.585+detail.lidY,p.age??.2,p.woman?0:.33));
@@ -77,7 +112,7 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
     }
     if(p.id===6||p.id===5){
       const tuft=detail.onFace(moustacheOf(face,.945,seed,{thick:1.08,droop:.31}));
-      tuft.translate(0,-.0024,-.00048);
+      tuft.translate(0,-.0065,-.00031);
       const a=tuft.attributes.thin;
       for(let i=0;i<a.count;i++)a.setX(i,Math.min(1,a.getX(i)*1.08+.14));
       b.cloth(tuft,tint(p.hair,1.16),STUFF.hair);
@@ -105,6 +140,13 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
     nape:covered?.16:p.woman?.79:.38,curl:p.woman?.61:.46,temple:p.age??.13,burn:.31,ears:p.woman&&!covered?.68:.1,
     fringe:p.id===3?.64:p.id===6?.12:.36,centre:p.id===7?.95:0},close,[1.62,1.5,1.43]);
   for(const g of cut) {
+    if(close){
+      const a=g.attributes.position;
+      for(let j=0;j<a.count;j++){
+        const tuck=1-.13*ramp(-a.getY(j),.038,.086)*ramp(a.getZ(j),-.027,.014);
+        a.setX(j,a.getX(j)*tuck);
+      }
+    }
     // Hair is tucked under the scarf, with only the fringe out in front.
     if(scarf||hood){
       const a=g.attributes.position;
@@ -350,36 +392,44 @@ function distant(persons:Person[],scene:T.Scene){
     jacket(b,p,skin,false);
     const linked=p.family==='child'?-1:p.family==='parent'?1:0;
     const atRail=p.id>=80&&!linked;
-    const glance=atRail&&p.id%3===1?-2.54:p.gaze;
-    const facing=atRail&&p.id%3===1?-2.19:p.body;
+    const glance=atRail&&!p.leaning&&p.id%3===1?-2.54:p.gaze;
+    const facing=atRail&&!p.leaning&&p.id%3===1?-2.19:p.body;
     const yaw=glance-facing;
-    const weight=linked?0:.048*Math.sin(2.21*p.id);
+    const weight=linked||p.leaning?0:.048*Math.sin(2.21*p.id);
     const child=p.family==='child',headScale=child?1.19:1;
     const head=atDetail(atCorner(p.id)?2.19:1,()=>features(p,skin,false).geometry());
     b.add(head,0xffffff,[0,1.583,-.022],[headScale,headScale,headScale],
-      [.054+.13*Math.sin(p.id),yaw,.11*Math.cos(p.id*3.7)]);
+      [p.leaning?-.34:.054+.13*Math.sin(p.id),yaw,.11*Math.cos(p.id*3.7)]);
     for(const s of [-1,1]) {
       const handInHand=linked===s;
       const pocket=!linked&&(p.id+s)%4===0, chin=p.pose==='shade'&&s===1, folded=p.pose==='hold';
-      const gesture=chin?.92+.18*Math.sin(p.id):folded?.21:pocket?-.42:-.1+.27*Math.sin(p.id*s);
+      const gesture=p.leaning?.41:chin?.92+.18*Math.sin(p.id):folded?.21:pocket?-.42:-.1+.27*Math.sin(p.id*s);
       const a=sleeve(p,s,skin,false);
       const sleevePos=a.attributes.position;
-      const fold=p.bag&&s===1?.06:chin?1.99:folded?1.41:pocket?1.16:
+      const fold=p.leaning?1.19:p.bag&&s===1?.06:chin?1.99:folded?1.41:pocket?1.16:
         (p.id+s)%3===0?1.12:.21+.28*Math.sin(p.id*s);
       for(let i=0;i<sleevePos.count;i++){
         const y=sleevePos.getY(i)-1.075,z=sleevePos.getZ(i);
         if(handInHand){
           const k=ramp(-y,-.27,.29);
           sleevePos.setX(i,sleevePos.getX(i)+s*k*(child?.134:.091));
-          sleevePos.setY(i,1.075+y+k*(child?.357:.013));
-          sleevePos.setZ(i,z-.084*k-Math.sin(Math.PI*k)*(child?.18:.067));
+          if(child){
+            const along=Math.max(0,.279-y);
+            // Short forearm bends towards the camera. The cuff is above
+            // the held hand, with its mitten seated inside the sleeve.
+            sleevePos.setY(i,1.075+y+.322*Math.min(1.07,(along/.559)**2.74));
+            sleevePos.setZ(i,z-.089*k+.173*Math.sin(Math.PI*k));
+          }else{
+            sleevePos.setY(i,1.075+y+.013*k);
+            sleevePos.setZ(i,z-.084*k-.067*Math.sin(Math.PI*k));
+          }
           continue;
         }
         if(y>=0)continue;
         const theta=fold*ramp(-y,0,.086);
         sleevePos.setY(i,1.075+y*Math.cos(theta)-z*Math.sin(theta));
         sleevePos.setZ(i,y*Math.sin(theta)+z*Math.cos(theta));
-        if(fold>.64)sleevePos.setX(i,sleevePos.getX(i)-(folded?.285:pocket?.093:.144)*s*ramp(-y,0,.32));
+        if(fold>.64&&!p.leaning)sleevePos.setX(i,sleevePos.getX(i)-(folded?.285:pocket?.093:.144)*s*ramp(-y,0,.32));
       }
       a.computeVertexNormals();
       if(!handInHand){
@@ -401,14 +451,15 @@ function distant(persons:Person[],scene:T.Scene){
     // child's sleeve. Parent and child share the same response transform.
     if(child){
       b.oval([-.323,1.098,-.077],[.043,.067,.051],0x7f332c,14,[.023,.163,-.36]);
-      b.rod([-.306,1.069,-.082],[-.248,1.044,-.089],.043,0x813a2b,.045);
+      b.rod([-.327,1.101,-.048],[-.32,1.106,.017],.043,0x813a2b,.045);
     }
     const body=b.geometry(),v=body.attributes.position;
     const lean=atRail?.094*Math.sin(p.id):.039+.047*Math.cos(p.id);
     for(let i=0;i<v.count;i++){
       const y=v.getY(i);
       v.setX(i,v.getX(i)+weight*(ramp(y,.12,.92)+ramp(y,.97,1.63)));
-      if(!linked)v.setZ(i,v.getZ(i)-lean*ramp(y,.83,1.68));
+      if(p.leaning)v.setZ(i,v.getZ(i)-.185*ramp(y,.63,1.163)-.128*ramp(y,1.18,1.68));
+      else if(!linked)v.setZ(i,v.getZ(i)-lean*ramp(y,.83,1.68));
     }
     const y=p.ledge?.53:ground(p.x,p.z),k=p.height/1.71;
     const group=knots[linked?0:p.id%knots.length];
