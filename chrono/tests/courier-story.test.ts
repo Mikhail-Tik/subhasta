@@ -154,7 +154,7 @@ describe('at the station of the scene', () => {
     expect(c.basis).toMatch(/реконструкция/); expect(c.basis).toMatch(/ОГЭ, история, 4\.2/);
     c.pick('commander'); expect(shown).toBe(1);
     c = card(); expect(c.reply).toMatch(/князя Кутузова/); expect(c.question!.line).toMatch(/большое дело/);
-    c.pick('sealed'); c = card(); expect(c.question!.line).toMatch(/Само дело — было/);
+    c.pick('sealed'); c = card(); expect(c.question!.line).toMatch(/Само дело — было/); expect(c.reply).toBe('');
     c.pick('sealed'); c = card();
     expect(c.question).toBeNull(); expect(c.reply).toMatch(/наша взяла/);
     /* the rumour is heard from the others, not from the man who made it */

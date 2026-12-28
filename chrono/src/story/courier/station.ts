@@ -72,7 +72,8 @@ export function asking(scene: string, figure: string, changed: () => void): Aske
     pick(fact) {
       const r = answer(a, recall(), fact);
       if (!r) return;
-      keep(r.memory); replies.set(a.id, r.line); changed();
+      /* an answer beside the point is met by the question asked once more: that is his whole reply */
+      keep(r.memory); replies.set(a.id, r.exact || r.mis || fact === null ? r.line : ''); changed();
     },
     rumours: rumours(askers, m).filter((r) => r.from !== a.id).map((r) => r.text),
     left: gone.length ? `Вы не видели: ${gone.map((g) => PLACE[g.at]).join(', ')}. О чём не видел — не скажешь; это для другого проезда.` : '',
