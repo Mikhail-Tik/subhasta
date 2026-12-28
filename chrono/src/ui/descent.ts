@@ -7,8 +7,10 @@
    - the man: the eyes of one who stood there.
    The chapters, the film and the buttons stay where they were, a step back (the shell's class `cg-spusk`): nothing is taken away. */
 
-export type Stop = 'earth' | 'country' | 'field' | 'person';
-export const STOPS: { id: Stop; name: string }[] = [
+/** A stop's id: Borodino's four, or the rungs of another scene's ladder (ui/ladders.ts). */
+export type Stop = string;
+export interface StopMark { id: Stop; name: string }
+export const STOPS: StopMark[] = [
   { id: 'earth', name: 'Земля' },
   { id: 'country', name: 'Россия' },
   { id: 'field', name: 'Поле' },
@@ -39,14 +41,15 @@ export class Descent {
   private readonly big = el('p', 'cg-ds-big');
   private readonly small = el('ul', 'cg-ds-small');
   private readonly hint = el('p', 'cg-ds-hint');
-  private here: Stop = 'earth';
+  private here: Stop;
   private busy = false;
 
-  constructor(host: HTMLElement, private readonly act: DescentActions) {
+  constructor(host: HTMLElement, private readonly act: DescentActions, private readonly stops: readonly StopMark[] = STOPS) {
+    this.here = stops[0]!.id;
     this.element.setAttribute('aria-label', 'Спуск: от Земли к человеку');
     this.element.setAttribute('data-keepout', '');
     const rail = el('ol', 'cg-ds-rail');
-    for (const s of STOPS) {
+    for (const s of this.stops) {
       const li = el('li'), b = el('button', 'cg-ds-stop');
       b.type = 'button';
       b.append(el('i', 'cg-ds-dot'), el('span', 'cg-ds-name', s.name));
@@ -69,11 +72,13 @@ export class Descent {
   }
 
   get stop(): Stop { return this.here; }
+  /** the last stop (the man, the table): the one where the eyes are a person's */
+  get last(): Stop { return this.stops[this.stops.length - 1]!.id; }
 
   /** Down or up one stop (PageDown, PageUp: the arrows walk on the ground) */
   step(dir: 1 | -1): void {
-    const i = STOPS.findIndex((s) => s.id === this.here) + dir;
-    const s = STOPS[i];
+    const i = this.stops.findIndex((s) => s.id === this.here) + dir;
+    const s = this.stops[i];
     if (s) this.go(s.id);
   }
 
@@ -111,14 +116,14 @@ export class Descent {
   }
 
   private mark(): void {
-    const i = STOPS.findIndex((s) => s.id === this.here);
-    STOPS.forEach((s, k) => {
+    const i = this.stops.findIndex((s) => s.id === this.here);
+    this.stops.forEach((s, k) => {
       const b = this.marks.get(s.id)!;
       b.classList.toggle('cg-ds-on', k === i);
       b.classList.toggle('cg-ds-past', k < i);
       b.setAttribute('aria-current', k === i ? 'step' : 'false');
     });
-    const next = STOPS[i + 1], prev = STOPS[i - 1];
+    const next = this.stops[i + 1], prev = this.stops[i - 1];
     this.hint.textContent = [next ? `ниже — ${next.name.toLowerCase()} (PgDn)` : '', prev ? `выше — ${prev.name.toLowerCase()} (PgUp)` : ''].filter(Boolean).join(' · ');
   }
 
