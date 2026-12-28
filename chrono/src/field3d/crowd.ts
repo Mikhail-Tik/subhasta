@@ -565,6 +565,10 @@ void fadeOf(vec4 s, vec3 at) {
 `;
 
 /* ───────── the foot soldier and the gunner ───────── */
+const JOINT_GLSL = /* glsl */ `void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
+void limbZ(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rz(p - pivot, a) + pivot; n = rz(n, a); }
+void limbY(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = ry(p - pivot, a) + pivot; n = ry(n, a); }`;
+
 const FOOT_VS = /* glsl */ `
 ${COMMON}
 ${FADE}
@@ -584,9 +588,7 @@ varying float vTone;
 varying vec4 vWorn;
 varying vec4 vNap;
 
-void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
-void limbZ(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rz(p - pivot, a) + pivot; n = rz(n, a); }
-void limbY(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = ry(p - pivot, a) + pivot; n = ry(n, a); }
+${JOINT_GLSL}
 /* the arm that brings a hand to a point (from the shoulder): the swing forward, the bend of the elbow, which stays behind, and the turn of the
    whole arm — about the line of sight while it hangs (low), about the upright when it reaches forward */
 vec3 armTo(vec3 d, float side, bool low) {
@@ -1083,6 +1085,7 @@ void main() {
 /* ───────── the fallen: where each man went down, falling in under a second, then lying there ───────── */
 const FALLEN_VS = /* glsl */ `
 ${COMMON}
+${JOINT_GLSL}
 varying float vFade;
 varying float vFadeMode;
 attribute float bone;
@@ -1120,21 +1123,59 @@ void main() {
     if (b == ${B.rammer}) { p = vec3(-.43+p.x, .045-p.z, p.y-.65); n = vec3(n.x,-n.z,n.y); }
     /* the musket falls from his hands and lies beside him */
     else if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
-    else if (b == ${B.musket}) { float dir = aWho.y > 0.5 ? -1.0 : 1.0; p = vec3(0.4 + p.x, 0.03 + p.z * 0.4, dir * (p.y - 0.25)); n = vec3(n.x, n.z, n.y); }
+    else if (b == ${B.musket}) {
+      float dir = aWho.y > 0.5 ? -1.0 : 1.0; float slip = .09 + .16*hash11(seed*14.);
+      p = vec3(.53, .024, 0.) + ry(vec3(p.x, p.z*.4, dir * (p.y - .25)), -dir*slip);
+      n = ry(vec3(n.x, n.z, n.y), -dir*slip);
+    }
     else {
-      float spread = (hash11(seed * 3.3) - 0.2) * fall;
-      if (b == ${B.upperArmL} || b == ${B.foreArmL}) { p = rz(p - vec3(${JOINT.shoulderL[0]}, ${JOINT.shoulderL[1]}, 0.0), -spread * 1.4) + vec3(${JOINT.shoulderL[0]}, ${JOINT.shoulderL[1]}, 0.0); n = rz(n, -spread * 1.4); }
-      if (b == ${B.upperArmR} || b == ${B.foreArmR}) { p = rz(p - vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0), spread * 1.1) + vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0); n = rz(n, spread * 1.1); }
-      if (b == ${B.thighL} || b == ${B.shinL} || b == ${B.footL}) { p = rz(p - vec3(${JOINT.hipL[0]}, ${JOINT.hipL[1]}, 0.0), -0.15 * fall) + vec3(${JOINT.hipL[0]}, ${JOINT.hipL[1]}, 0.0); }
-      float sgn = aWho.y > 0.5 ? -1.0 : 1.0, a = sgn * 1.5707963 * fall;
-      p = rx(p, a); n = rx(n, a);
-      p.y += (aWho.y > 0.5 ? 0.12 : 0.14) * fall;
+      /* Z-7. Settle on one side, independently of the direction of the fall.
+         Rotate the child at the knee/elbow before moving the whole chain.
+         Never re-seed on a change of distance or on a replay. */
+      bool prone = aWho.y > .5;
+      float side = hash11(seed*7.1) < .5 ? -1. : 1.;
+      float give = .38 + .32*hash11(seed*3.3);
+      bool legL = b == ${B.thighL} || b == ${B.shinL} || b == ${B.footL};
+      bool legR = b == ${B.thighR} || b == ${B.shinR} || b == ${B.footR};
+      bool armL = b == ${B.upperArmL} || b == ${B.foreArmL};
+      bool armR = b == ${B.upperArmR} || b == ${B.foreArmR};
+      if (legL || legR) {
+        float signX = legL ? -1. : 1.;
+        float bend = (signX == side ? give : .09)*fall;
+        vec3 hip = vec3(signX*${JOINT.hipR[0]}, ${JOINT.hipR[1]},0.);
+        vec3 knee = vec3(hip.x, ${JOINT.kneeR[1]},0.);
+        if (b == ${B.footL} || b == ${B.footR})
+          limbY(p,n,vec3(hip.x,${JOINT.ankleR[1]},0.),signX*(prone ? 1.13 : .56)*fall);
+        if (b != ${B.thighL} && b != ${B.thighR}) {
+          limb(p,n,knee,prone ? 0. : -1.96*bend);
+          limbZ(p,n,knee,-signX*bend*(prone ? 1.65 : .75));
+        }
+        limb(p,n,hip,prone ? 0. : bend);
+        limbZ(p,n,hip,signX*(.07*fall + bend*(prone ? 1.19 : .62)));
+      } else if (armL || armR) {
+        float signX = armL ? -1. : 1.;
+        if (b == ${B.foreArmL} || b == ${B.foreArmR}) {
+          vec3 elbow = vec3(signX*${JOINT.elbowR[0]},${JOINT.elbowR[1]},0.);
+          limbZ(p,n,elbow,signX*(signX == side ? .82 : -.35)*fall);
+        }
+        vec3 shoulder = vec3(signX*${JOINT.shoulderR[0]},${JOINT.shoulderR[1]},0.);
+        limbZ(p,n,shoulder,signX*(signX == side ? give : .49)*fall);
+      } else if (b == ${B.head}) {
+        limbY(p,n,vec3(0.,${JOINT.neck[1]},0.),-side*(prone ? 1.19 : .77)*fall);
+      }
+      float lie = (prone ? -1. : 1.) * 1.5707963 * fall;
+      float support = mix(.051,prone ? .12 : .15,smoothstep(.13,.96,p.y));
+      if (armL || armR) support = mix(.065,support,smoothstep(.88,1.41,position.y));
+      p = rx(p,lie); n = rx(n,lie);
+      p.y += support*fall;
     }
   }
   p *= 0.95 + 0.09 * hash11(seed * 23.7);
   vec3 w = ry(p, aBody.z);
   vec2 xz = aBody.xy + w.xz;
-  w = vec3(xz.x, ground(aBody.xy) + w.y, xz.y);
+  // The raised knee keeps its height, heel and sleeve follow the slope.
+  vec2 contact = aWho.w > .5 ? aBody.xy : mix(aBody.xy, xz, fall);
+  w = vec3(xz.x, ground(contact) + w.y, xz.y);
   vN = ry(n, aBody.z);
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = aWho.w < 0.5 || b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
