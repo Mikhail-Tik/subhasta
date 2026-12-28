@@ -1,0 +1,1001 @@
+{
+ "sentry": {
+  "video": "free-sentry.mp4",
+  "fps": 12,
+  "frames": [
+   {
+    "view": "sentry",
+    "t": 1.5,
+    "info": [
+     1189277,
+     30,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 1.5833333333333333,
+    "info": [
+     1191905,
+     30,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 1.6666666666666667,
+    "info": [
+     1191905,
+     30,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 1.75,
+    "info": [
+     1359511,
+     31,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 1.8333333333333333,
+    "info": [
+     1503173,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 1.9166666666666667,
+    "info": [
+     1503173,
+     32,
+     25
+    ],
+    "file": "free-sentry-1.jpg"
+   },
+   {
+    "view": "sentry",
+    "t": 2,
+    "info": [
+     1503173,
+     32,
+     25
+    ],
+    "file": "free-sentry-2.jpg"
+   },
+   {
+    "view": "sentry",
+    "t": 2.0833333333333335,
+    "info": [
+     1544477,
+     33,
+     25
+    ],
+    "file": "free-sentry-3.jpg"
+   },
+   {
+    "view": "sentry",
+    "t": 2.1666666666666665,
+    "info": [
+     1543737,
+     33,
+     25
+    ],
+    "file": "free-sentry-4.jpg"
+   },
+   {
+    "view": "sentry",
+    "t": 2.25,
+    "info": [
+     1543737,
+     33,
+     25
+    ],
+    "file": "free-sentry-5.jpg"
+   },
+   {
+    "view": "sentry",
+    "t": 2.3333333333333335,
+    "info": [
+     1703561,
+     37,
+     25
+    ],
+    "file": "free-sentry-6.jpg"
+   },
+   {
+    "view": "sentry",
+    "t": 2.4166666666666665,
+    "info": [
+     1543737,
+     33,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 2.5,
+    "info": [
+     1543737,
+     33,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 2.583333333333333,
+    "info": [
+     1543737,
+     33,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 2.666666666666667,
+    "info": [
+     1543737,
+     33,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 2.75,
+    "info": [
+     1543737,
+     33,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 2.833333333333333,
+    "info": [
+     1543737,
+     33,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 2.916666666666667,
+    "info": [
+     1543737,
+     33,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 3,
+    "info": [
+     1547105,
+     33,
+     25
+    ]
+   },
+   {
+    "view": "sentry",
+    "t": 3.083333333333333,
+    "info": [
+     1550473,
+     33,
+     25
+    ]
+   }
+  ],
+  "repeatFrame6ByteMatch": true
+ },
+ "listen": {
+  "video": "free-listen.mp4",
+  "fps": 12,
+  "frames": [
+   {
+    "view": "listen",
+    "t": 2.8333333333333335,
+    "info": [
+     789859,
+     24,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 2.916666666666667,
+    "info": [
+     795855,
+     24,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 3,
+    "info": [
+     795855,
+     24,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 3.0833333333333335,
+    "info": [
+     795855,
+     24,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 3.166666666666667,
+    "info": [
+     795857,
+     25,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 3.25,
+    "info": [
+     795857,
+     25,
+     25
+    ],
+    "file": "free-listen-1.jpg"
+   },
+   {
+    "view": "listen",
+    "t": 3.3333333333333335,
+    "info": [
+     798485,
+     25,
+     25
+    ],
+    "file": "free-listen-2.jpg"
+   },
+   {
+    "view": "listen",
+    "t": 3.416666666666667,
+    "info": [
+     798485,
+     25,
+     25
+    ],
+    "file": "free-listen-3.jpg"
+   },
+   {
+    "view": "listen",
+    "t": 3.5,
+    "info": [
+     1157793,
+     28,
+     25
+    ],
+    "file": "free-listen-4.jpg"
+   },
+   {
+    "view": "listen",
+    "t": 3.5833333333333335,
+    "info": [
+     1317617,
+     32,
+     25
+    ],
+    "file": "free-listen-5.jpg"
+   },
+   {
+    "view": "listen",
+    "t": 3.666666666666667,
+    "info": [
+     1317617,
+     32,
+     25
+    ],
+    "file": "free-listen-6.jpg"
+   },
+   {
+    "view": "listen",
+    "t": 3.75,
+    "info": [
+     1317617,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 3.8333333333333335,
+    "info": [
+     1314249,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 3.916666666666667,
+    "info": [
+     1314249,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 4,
+    "info": [
+     1314249,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 4.083333333333334,
+    "info": [
+     1310881,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 4.166666666666667,
+    "info": [
+     1310881,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 4.25,
+    "info": [
+     1310881,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 4.333333333333334,
+    "info": [
+     1310881,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "listen",
+    "t": 4.416666666666667,
+    "info": [
+     1310881,
+     32,
+     25
+    ]
+   }
+  ],
+  "repeatFrame6ByteMatch": true
+ },
+ "sleep": {
+  "video": "free-sleep.mp4",
+  "fps": 12,
+  "frames": [
+   {
+    "view": "sleep",
+    "t": 1.6833333333333333,
+    "info": [
+     1551003,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 1.7666666666666666,
+    "info": [
+     1550217,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 1.85,
+    "info": [
+     1550217,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 1.9333333333333333,
+    "info": [
+     1550217,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 2.0166666666666666,
+    "info": [
+     1553585,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 2.1,
+    "info": [
+     1553585,
+     35,
+     25
+    ],
+    "file": "free-sleep-1.jpg"
+   },
+   {
+    "view": "sleep",
+    "t": 2.1833333333333336,
+    "info": [
+     1553585,
+     35,
+     25
+    ],
+    "file": "free-sleep-2.jpg"
+   },
+   {
+    "view": "sleep",
+    "t": 2.2666666666666666,
+    "info": [
+     1553585,
+     35,
+     25
+    ],
+    "file": "free-sleep-3.jpg"
+   },
+   {
+    "view": "sleep",
+    "t": 2.35,
+    "info": [
+     1553585,
+     35,
+     25
+    ],
+    "file": "free-sleep-4.jpg"
+   },
+   {
+    "view": "sleep",
+    "t": 2.4333333333333336,
+    "info": [
+     1553585,
+     35,
+     25
+    ],
+    "file": "free-sleep-5.jpg"
+   },
+   {
+    "view": "sleep",
+    "t": 2.5166666666666666,
+    "info": [
+     1553585,
+     35,
+     25
+    ],
+    "file": "free-sleep-6.jpg"
+   },
+   {
+    "view": "sleep",
+    "t": 2.6,
+    "info": [
+     1553585,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 2.6833333333333336,
+    "info": [
+     1553585,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 2.7666666666666666,
+    "info": [
+     1553585,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 2.85,
+    "info": [
+     1553585,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 2.9333333333333336,
+    "info": [
+     1553585,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 3.0166666666666666,
+    "info": [
+     1553585,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 3.1,
+    "info": [
+     1553585,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 3.1833333333333336,
+    "info": [
+     1553585,
+     35,
+     25
+    ]
+   },
+   {
+    "view": "sleep",
+    "t": 3.2666666666666666,
+    "info": [
+     1550217,
+     35,
+     25
+    ]
+   }
+  ],
+  "repeatFrame6ByteMatch": true
+ },
+ "warm": {
+  "video": "free-warm.mp4",
+  "fps": 8,
+  "frames": [
+   {
+    "view": "gallop-warm",
+    "t": 0,
+    "info": [
+     945471,
+     19,
+     25
+    ],
+    "file": "free-warm-1.jpg"
+   },
+   {
+    "view": "gallop-warm",
+    "t": 0.125,
+    "info": [
+     945471,
+     19,
+     25
+    ],
+    "file": "free-warm-2.jpg"
+   },
+   {
+    "view": "gallop-warm",
+    "t": 0.25,
+    "info": [
+     945471,
+     19,
+     25
+    ],
+    "file": "free-warm-3.jpg"
+   },
+   {
+    "view": "gallop-warm",
+    "t": 0.375,
+    "info": [
+     945471,
+     19,
+     25
+    ],
+    "file": "free-warm-4.jpg"
+   },
+   {
+    "view": "gallop-warm",
+    "t": 0.5,
+    "info": [
+     945471,
+     19,
+     25
+    ],
+    "file": "free-warm-5.jpg"
+   },
+   {
+    "view": "gallop-warm",
+    "t": 0.625,
+    "info": [
+     945471,
+     19,
+     25
+    ],
+    "file": "free-warm-6.jpg"
+   },
+   {
+    "view": "gallop-warm",
+    "t": 0.75,
+    "info": [
+     945471,
+     19,
+     25
+    ]
+   },
+   {
+    "view": "gallop-warm",
+    "t": 0.875,
+    "info": [
+     945471,
+     19,
+     25
+    ]
+   }
+  ]
+ },
+ "call": {
+  "video": "free-call.mp4",
+  "fps": 8,
+  "frames": [
+   {
+    "view": "gallop-call",
+    "t": 0,
+    "info": [
+     751839,
+     22,
+     25
+    ],
+    "file": "free-call-1.jpg"
+   },
+   {
+    "view": "gallop-call",
+    "t": 0.125,
+    "info": [
+     735015,
+     21,
+     25
+    ],
+    "file": "free-call-2.jpg"
+   },
+   {
+    "view": "gallop-call",
+    "t": 0.25,
+    "info": [
+     735015,
+     21,
+     25
+    ],
+    "file": "free-call-3.jpg"
+   },
+   {
+    "view": "gallop-call",
+    "t": 0.375,
+    "info": [
+     735015,
+     21,
+     25
+    ],
+    "file": "free-call-4.jpg"
+   },
+   {
+    "view": "gallop-call",
+    "t": 0.5,
+    "info": [
+     735015,
+     21,
+     25
+    ],
+    "file": "free-call-5.jpg"
+   },
+   {
+    "view": "gallop-call",
+    "t": 0.625,
+    "info": [
+     735017,
+     22,
+     25
+    ],
+    "file": "free-call-6.jpg"
+   },
+   {
+    "view": "gallop-call",
+    "t": 0.75,
+    "info": [
+     1049653,
+     24,
+     25
+    ]
+   },
+   {
+    "view": "gallop-call",
+    "t": 0.875,
+    "info": [
+     1250781,
+     29,
+     25
+    ]
+   }
+  ]
+ },
+ "belt": {
+  "video": "free-belt.mp4",
+  "fps": 8,
+  "frames": [
+   {
+    "view": "gallop-belt",
+    "t": 1.15,
+    "info": [
+     1244317,
+     33,
+     25
+    ],
+    "file": "free-belt-1.jpg"
+   },
+   {
+    "view": "gallop-belt",
+    "t": 1.275,
+    "info": [
+     1244317,
+     33,
+     25
+    ],
+    "file": "free-belt-2.jpg"
+   },
+   {
+    "view": "gallop-belt",
+    "t": 1.4,
+    "info": [
+     1244317,
+     33,
+     25
+    ],
+    "file": "free-belt-3.jpg"
+   },
+   {
+    "view": "gallop-belt",
+    "t": 1.525,
+    "info": [
+     1244317,
+     33,
+     25
+    ],
+    "file": "free-belt-4.jpg"
+   },
+   {
+    "view": "gallop-belt",
+    "t": 1.65,
+    "info": [
+     1244317,
+     33,
+     25
+    ],
+    "file": "free-belt-5.jpg"
+   },
+   {
+    "view": "gallop-belt",
+    "t": 1.775,
+    "info": [
+     1240947,
+     32,
+     25
+    ],
+    "file": "free-belt-6.jpg"
+   },
+   {
+    "view": "gallop-belt",
+    "t": 1.9,
+    "info": [
+     1240947,
+     32,
+     25
+    ]
+   },
+   {
+    "view": "gallop-belt",
+    "t": 2.025,
+    "info": [
+     1039819,
+     27,
+     25
+    ]
+   }
+  ]
+ },
+ "shoulder": {
+  "video": "free-shoulder.mp4",
+  "fps": 8,
+  "frames": [
+   {
+    "view": "road-shoulder",
+    "t": 1.66,
+    "info": [
+     947063,
+     23,
+     25
+    ],
+    "file": "free-shoulder-1.jpg"
+   },
+   {
+    "view": "road-shoulder",
+    "t": 1.785,
+    "info": [
+     1148191,
+     28,
+     25
+    ],
+    "file": "free-shoulder-2.jpg"
+   },
+   {
+    "view": "road-shoulder",
+    "t": 1.91,
+    "info": [
+     1148191,
+     28,
+     25
+    ],
+    "file": "free-shoulder-3.jpg"
+   },
+   {
+    "view": "road-shoulder",
+    "t": 2.035,
+    "info": [
+     1148191,
+     28,
+     25
+    ],
+    "file": "free-shoulder-4.jpg"
+   },
+   {
+    "view": "road-shoulder",
+    "t": 2.16,
+    "info": [
+     1194239,
+     29,
+     25
+    ],
+    "file": "free-shoulder-5.jpg"
+   },
+   {
+    "view": "road-shoulder",
+    "t": 2.285,
+    "info": [
+     1194239,
+     29,
+     25
+    ],
+    "file": "free-shoulder-6.jpg"
+   },
+   {
+    "view": "road-shoulder",
+    "t": 2.41,
+    "info": [
+     1194239,
+     29,
+     25
+    ]
+   },
+   {
+    "view": "road-shoulder",
+    "t": 2.535,
+    "info": [
+     1194239,
+     29,
+     25
+    ]
+   }
+  ]
+ },
+ "hear": {
+  "video": "free-hear.mp4",
+  "fps": 8,
+  "frames": [
+   {
+    "view": "road-hear",
+    "t": 1.32,
+    "info": [
+     1236304,
+     39,
+     25
+    ],
+    "file": "free-hear-1.jpg"
+   },
+   {
+    "view": "road-hear",
+    "t": 1.445,
+    "info": [
+     1236304,
+     39,
+     25
+    ],
+    "file": "free-hear-2.jpg"
+   },
+   {
+    "view": "road-hear",
+    "t": 1.57,
+    "info": [
+     1239672,
+     39,
+     25
+    ],
+    "file": "free-hear-3.jpg"
+   },
+   {
+    "view": "road-hear",
+    "t": 1.695,
+    "info": [
+     1239672,
+     39,
+     25
+    ],
+    "file": "free-hear-4.jpg"
+   },
+   {
+    "view": "road-hear",
+    "t": 1.82,
+    "info": [
+     1239672,
+     39,
+     25
+    ],
+    "file": "free-hear-5.jpg"
+   },
+   {
+    "view": "road-hear",
+    "t": 1.945,
+    "info": [
+     1239670,
+     38,
+     25
+    ],
+    "file": "free-hear-6.jpg"
+   },
+   {
+    "view": "road-hear",
+    "t": 2.0700000000000003,
+    "info": [
+     1193622,
+     37,
+     25
+    ]
+   },
+   {
+    "view": "road-hear",
+    "t": 2.1950000000000003,
+    "info": [
+     1193622,
+     37,
+     25
+    ]
+   }
+  ]
+ }
+}
