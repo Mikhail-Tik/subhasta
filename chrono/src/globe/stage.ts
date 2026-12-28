@@ -722,6 +722,13 @@ export class Stage {
     const want = scale ?? this.pacer.scale;   // let go: back to what the device's pace asks
     if (want !== this.renderScale) { this.renderScale = want; this.sizeLater.ask(); this.owed = true; }
   }
+  /** The pace measured anew from the full picture (A-37: once a heavy scene has been built under a cloud and the cloud is gone,
+   *  the drop it caused is not left standing for the climb back to undo slowly); a held scale stays held. */
+  freshPace(): void {
+    if (this.held !== null) return;
+    this.pacer.reset();
+    if (this.renderScale !== 1) { this.renderScale = 1; this.sizeLater.ask(); this.owed = true; }
+  }
   private held: number | null = null;
   private readonly sizeLater = new SizeLater();
   /* judged against the display's own refresh (field3d/shared/quality.ts, Pace): a 30 or 50 Hz projector is not a slow machine */

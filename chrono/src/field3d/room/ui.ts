@@ -61,6 +61,17 @@ const EVIDENCE: Record<Sourced['evidence'], string> = { confirmed: 'подтве
 const yearOf = (y: number) => (y < 0 ? `${-y} до н. э.` : String(y));
 const fmtHour = (h: number) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
 
+// In Tarutino the evening belongs to the event. Moving the sun only
+// changes the hour of the visit, including when entering the hut.
+export function roomTimes(scene: Pick<RoomScene, 'id' | 'dateLine'>, hour: number) {
+  const event = scene.id === 'tarutino-1812';
+  return {
+    date: event ? `Событие · ${scene.dateLine}` : scene.dateLine,
+    clock: event ? `Осмотр ${fmtHour(hour)}` : fmtHour(hour),
+    label: event ? 'Время осмотра' : 'Час дня',
+  };
+}
+
 /** The «Источник +» reading of a line: its evidence label, its places in the editions, and for a reconstruction its basis. */
 function sourcesOf(scene: RoomScene, line: Sourced): HTMLElement {
   const box = el('div', 'rm-src');
@@ -146,7 +157,8 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   /* A-28: the small lines carry their words in a span, so each line of them gets its own soft shade (room.css): legible over a white
      sky or sunlit leaves with no cloud over the picture */
   const lined = <E extends HTMLElement>(e: E, text: string): E => { e.replaceChildren(el('span', 'rm-ink', text)); return e; };
-  const kick = lined(el('p', 'rm-kick'), `${scene.place} · ${scene.dateLine}`);
+  const times = roomTimes(scene, scene.hour);
+  const kick = lined(el('p', 'rm-kick'), `${scene.place} · ${times.date}`);
   const title = el('h1', 'rm-title', scene.title);
   const lede = lined(el('p', 'rm-lede'), scene.lede.text);
   head.append(kick, title, lede);
@@ -157,7 +169,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     const own = scene.spaces.find((s) => s.id === space)?.about;
     if (head.dataset.of === (own ? space : '')) return;
     head.dataset.of = own ? space : '';
-    lined(kick, tie(`${own?.place ?? scene.place} · ${own?.when ?? scene.dateLine}`));
+    lined(kick, tie(`${own?.place ?? scene.place} · ${own?.when ?? times.date}`));
     person(own?.person ?? scene.person);
     title.textContent = tie(own?.title ?? scene.title);
     lined(lede, tie(own?.lede.text ?? scene.lede.text));
@@ -192,10 +204,10 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     return b;
   });
   const clock = el('label', 'rm-clock');
-  const clockText = el('span', 'rm-mono', fmtHour(scene.hour));
+  const clockText = el('span', 'rm-mono', times.clock);
   const slider = el('input');
   slider.type = 'range'; slider.min = '0'; slider.max = '23.75'; slider.step = '0.25'; slider.value = String(scene.hour);
-  slider.setAttribute('aria-label', 'Час дня');
+  slider.setAttribute('aria-label', times.label);
   slider.addEventListener('input', () => ops.hour(Number(slider.value)), { signal });
   clock.append(clockText, slider);
   const lenses = el('div', 'rm-seg rm-lenses');
@@ -534,7 +546,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       for (const b of doorButtons) b.setAttribute('aria-pressed', String(b.dataset.space === state.space));
       headOf(state.space);
       const h = state.hour ?? hourAt(scene, state.space);
-      clockText.textContent = fmtHour(h);
+      clockText.textContent = roomTimes(scene, h).clock;
       if (Number(slider.value) !== h) slider.value = String(h);
       root.dataset.lens = state.lens;
       const n = questStep(scene, state);

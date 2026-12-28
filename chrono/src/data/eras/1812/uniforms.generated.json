@@ -945,6 +945,15 @@
      "citationDetail": "с. 196",
      "certainty": "V"
     }
+   },
+   {
+    "part": "plume",
+    "text": "Султан чёрный, волосяной. С 4 февраля 1811 г. — новый, узкий и высокий: 9½ вершка, около 42 см.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 214, 216; «такіе же черные, волосяные султаны, какіе были у рядовыхъ» (с. 214); «вышиною — въ 9½, а шириною: вверху — въ 3¼, внизу — въ 1 вершокъ» (с. 216); пересчёт в сантиметры наш",
+     "certainty": "V"
+    }
    }
   ],
   "drawing": {
@@ -959,7 +968,8 @@
    "metal": "gold",
    "weapon": "musket",
    "collar": "#b22b2b",
-   "cuffs": "#b22b2b"
+   "cuffs": "#b22b2b",
+   "plume": "#1b1a18"
   },
   "provenance": {
    "sourceId": "a-v-viskovatov-e1832d",

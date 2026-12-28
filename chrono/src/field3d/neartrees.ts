@@ -163,7 +163,6 @@ export class NearTrees {
   private season: Season | null = null;
   private built: Season | null = null;
   private dead = false;
-  private busy = false;
   private failed = false;
   /** trees listed at the last crossing, for the tests */
   count = 0;
@@ -175,11 +174,24 @@ export class NearTrees {
     this.mesh.name = 'Деревья вокруг зрителя'; this.mesh.frustumCulled = false;
   }
 
-  /** The leaves of the day: the shapes are built for it (again, when a clock runs from winter into summer). */
-  async dress(season: Season): Promise<void> {
+  /** D-72: the build under way, so that whoever asks while it runs waits for the same one */
+  private pending: Promise<void> | null = null;
+  /** The leaves of the day: the shapes are built for it (again, when a clock runs from winter into summer). The promise settles
+   *  when the shapes of the season last asked for stand (or the build failed, or the trees were given back): the field waits for it
+   *  before it makes its programs, so that the trees round the walker are made behind the haze and not in a step's frame (D-72:
+   *  2.6 s in Moscow without a graphics card). */
+  dress(season: Season): Promise<void> {
     this.season = season;
-    if (this.busy || this.dead || this.failed || this.built === season) return;
-    this.busy = true;
+    if (this.dead || this.failed || this.built === season) return this.pending ?? Promise.resolve();
+    return this.pending ??= (async () => {
+      try { while (!this.dead && !this.failed && this.season !== null && this.built !== this.season) await this.once(); }
+      finally { this.pending = null; }
+    })();
+  }
+  /** the build under way, or none */
+  ready(): Promise<void> { return this.pending ?? Promise.resolve(); }
+
+  private async once(): Promise<void> {
     try {
       const [{ LEAF, SWAY, treeGeometry, TREE_HEIGHT }, { leafSheet, TILES }] = await Promise.all([import('./room/treekit'), import('./room/leaves')]);
       if (this.dead) return;
@@ -200,8 +212,7 @@ export class NearTrees {
       if (this.dead) { for (const g of fresh) g.dispose(); return; }
       this.kinds.forEach((m, i) => { if (m) { this.mesh.remove(m); m.geometry.dispose(); } this.kinds[i] = first[i]!; this.mesh.add(first[i]!); });
       this.built = want; this.at.z = -1;
-    } catch { this.failed = true; /* the flat trees stand alone */ } finally { this.busy = false; }
-    if (!this.failed && this.season !== this.built) void this.dress(this.season);
+    } catch { this.failed = true; /* the flat trees stand alone */ }
   }
 
   /** How far from the eye the trees stand in the round, metres (by the tier of the picture); 0 — nowhere. */

@@ -157,6 +157,9 @@ export default defineConfig({
           /* …the shapes of the trees (treekit, leaves, wind) in a small part of their own: a battlefield plants the same trees round a man on
              foot (L-60, field3d/neartrees.ts) without reading the 1:1 scenes' engine */
           { name: 'timetrees', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/](treekit|leaves|wind)\.ts$/ },
+          /* …the skin of the near people's heads (P-16, field3d/room/skin.ts, its two pictures beside it as files) in a small part of its own:
+             the globe sends the pictures to the GPU while it waits (main.ts), before a scene opens, without reading the engine */
+          { name: 'timeskin', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/]skin\.ts$/ },
           /* …the detailed heads of the key people (P-11, field3d/room/heads.generated.json) in a part of their own, read with the engine:
              with four heads the engine was 1206 KB on 24 Dec */
           { name: 'timeheads', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/](heads|faces)\.generated\.json$/ },

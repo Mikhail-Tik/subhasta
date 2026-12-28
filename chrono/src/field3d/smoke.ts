@@ -75,7 +75,8 @@ uniform vec3 uEye;
 ${PUFF_GLSL}
 void main() {
   vec4 b = puffBody(vUv, vSeed, vAge * 0.5, vAge * 1.6 * (vSeed - 0.5), vAge * 2.4);
-  float a = min(0.96, vAlpha * 1.35) * b.w * smoothstep(0.0, 1.0, vFoot);
+  /* A-37: the foot thins through the billows' own body, so the cloud's lower edge is ragged like the rest, never a straight cut */
+  float a = min(0.96, vAlpha * 1.35) * b.w * smoothstep(0.0, 1.0, vFoot + (b.w - 0.5) * 0.9);
   if (a < 0.01) discard;
   /* saltpetre smoke is white: dazzling on the sun's side, blue-grey in its own shade */
   vec3 sky = uSky * 0.72 + vec3(0.12);

@@ -83,10 +83,9 @@ export const SEES: Readonly<Record<string, Readonly<Record<string, readonly stri
   "seni": ["izba", "street"]
  },
  "nikolskoe-1885": {
-  "kamorka": ["kazarma"],
   "kazarma": ["kamorka"],
   "dvor": ["kazarma"],
-  "lavka": ["dvor"]
+  "lavka": ["kazarma", "dvor"]
  },
  "nikolskoe-1885-01-11": {
   "kazarma": ["kamorka"]
