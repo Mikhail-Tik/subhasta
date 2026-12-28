@@ -1,9 +1,22 @@
-// Seconds within a short reconstruction. Not an asserted historical timecode.
+// Times inside the reconstruction, not time codes of a recording.
 export const length = 6;
 export const fire = 2;
+export const duration = 180;
+export const reportAt = 8.65;
+export const air = 336;
+export const flight = .31;
+export const moments = [0,.024,.14,.38,1.28] as const;
 export function moment(t:number) {
   const seconds=clamp(t)*length;
   const elapsed=seconds-fire;
   return {seconds, elapsed, sound:elapsed-.07};
 }
 function clamp(v:number) {return Math.min(1,Math.max(0,Number.isFinite(v)?v:0));}
+export const ramp = (t:number,a:number,b:number) => {
+  const x=clamp((t-a)/(b-a));
+  return x*x*(3-2*x);
+};
+export function shock(elapsed:number,lag=0) {
+  const t=Math.max(0,elapsed-lag);
+  return (1-Math.exp(-t*20))*Math.exp(-t*2.6);
+}

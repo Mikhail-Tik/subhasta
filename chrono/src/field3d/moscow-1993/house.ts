@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { char, openings } from './windows';
 import { Batch, random, tau, paint, tint } from './forms';
 
 // River elevation. Photo keys Ф1 (1243783, 9310041372) and Ф2 (17).
@@ -14,12 +15,12 @@ export function house(parent: T.Object3D) {
     b.box([x,61,z-5.5],[6.8,64,10],0xded9d2);
     for (let row=0; row<12; row++) {
       const y = 33.65+row*4.38;
-      const scorch = Math.max(0,Math.min(1, (y-57+rand()*5)/12)) *
-        T.MathUtils.smoothstep(19-Math.abs(x-3*Math.sin(row)),0,11);
+      const scorch=char(x,y);
       for (const sx of [-1,1]) {
-        const px = x+sx*1.53, burnt = rand() < scorch;
+        const px=x+sx*1.53, trace=char(px,y);
+        const burnt=rand()<trace;
         const broken = burnt || rand() < (y>52 && Math.abs(x)<42 ? .19 : .027);
-        const wall = tint(stone,(.9+.1*rand())*(1-.95*scorch));
+        const wall = tint(stone,(.9+.1*rand())*(1-.69*trace));
         b.box([px,y,z-.22],[3.3,4.38,.66],wall);
         b.box([px,y,z+.12],[2.86,2.97,.15],burnt ? 0x282325 : 0x747678);
         b.box([px,y,z+.21],[2.59,2.7,.1],broken ? tint(0x28262a,.3+rand()) :
@@ -29,8 +30,16 @@ export function house(parent: T.Object3D) {
           b.box([px,y+.53,z+.29],[2.76,.11,.12],wall);
         }
         b.box([px,y-1.5,z+.38],[2.97,.21,.64],tint(wall,.85));
-        if (burnt) for (let i=0; i<6; i++) {
-          b.box([px-1.23+i*.47,y+1.55,z+.41],[.5,.5+rand()*1.95,.12],tint(dark,.45+rand()));
+        if (broken) {
+          // A bent rail, the lining of a blind, small slivers at the sill.
+          const off=rand()-.5;
+          b.rod([px-1.3,y+1,z+.31],[px-1.03+off,y-.73,z+.56],.057,0x675f57);
+          if(rand()<.43) for(let k=0;k<4;k++){
+            b.box([px+.47+k*.166,y+.72-.38*rand(),z+.36],[.17,1.44+rand()*.66,.09],
+              tint(burnt?0x564b42:0xd2b8a0,.4+rand()*.56),[.1,0,off*.33]);
+          }
+          for(let i=0;i<5;i++) b.box([px+rand()*2.3-1.15,y-1.25,z+.48],
+            [.08+rand()*.42,.08+rand()*.23,.12],tint(0x908c83,rand()),[.18,rand(),rand()]);
         }
       }
       b.box([x,y,z+.34],[.38,4.38,.6],tint(stone,1-.93*scorch));
@@ -53,6 +62,10 @@ export function house(parent: T.Object3D) {
     b.box([3.38*Math.sin(a),99+3.38*Math.cos(a),3],[.26,.76,.18],0x624d38,[0,0,-a]);
   }
   b.rod([0,99,3],[0,99,3.1],1.54,0xa67a39,1.54,24);
+  // AP 9310041372. Suggest the visible strokes, without claiming a minute.
+  b.rod([0,99,3.21],[-3.31,101.02,3.21],.25,0x342c20,.125);
+  b.rod([0,99,3.2],[-2.65,98.04,3.2],.25,0x46382a,.17);
+  b.rod([0,99,3.21],[0,99,3.35],.37,0xcaa66b);
   b.rod([0,104,-1],[0,125,-1],.23,0x767371,.14);
   for(let k=0;k<3;k++) for(let j=0;j<8;j++) {
     b.box([j*.79+.42,123-1.28*k-.14*j,Math.sin(j)-1],[.88,1.37,.33],[0xffffff,0x26518c,0xc04031][k]);
@@ -107,6 +120,26 @@ export function house(parent: T.Object3D) {
       float dirt=fract(sin(floor(local.x*5.)*8.4)*345.457);
       diffuseColor.rgb*=.895+.123*lum+.067*dirt;
       diffuseColor.rgb*=1.-.32*exp(-abs(local.y-84.)*.33);
+    `);
+  };
+  // A separate ragged trail on the lintel over each fire. Hot gas widens
+  // upwards. Darkening is evaluated on masonry, never across intact glass.
+  const scarring=stonework.onBeforeCompile;
+  stonework.onBeforeCompile=(shader,r)=>{
+    scarring(shader,r);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <alphatest_fragment>',`
+      #include <alphatest_fragment>
+      if(local.y>50. && abs(local.x)<26. && local.z>0. && local.z<2.3){
+        float burn=0.;
+        float edge=sin(local.x*4.2+1.5*sin(local.y*.95))+sin(local.x*2.5+local.y*.71);
+        ${openings.map(([x,y],i)=>`{
+          float h=local.y-${(y+8).toFixed(3)};
+          float w=local.x-(${(x+14).toFixed(3)})-.095*h+.39*edge;
+          float width=1.72+max(h,0.)*.096;
+          burn=max(burn,${i===0?'.23':'.97'}*smoothstep(-2.,1.,h)*(1.-smoothstep(.42*width,width+1.7,abs(w))));
+        }`).join('\n')}
+        diffuseColor.rgb*=1.-burn*(.94-.04*sin(14.*local.x));
+      }
     `);
   };
   b.mesh(parent,false,stonework).position.copy(facade);

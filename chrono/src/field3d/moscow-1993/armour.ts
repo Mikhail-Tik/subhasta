@@ -1,13 +1,15 @@
 // T-80 family silhouette, after Ф1 (AP 9310041372) and Ф2 (Огонёк).
 // No unit badges or reconstructed crew identities.
 import * as T from 'three';
+import { shock } from './moment';
+import { openings } from './windows';
 import { armourFinish, Batch, type Point, tau, tint, random } from './forms';
 
 export const line = [
-  { x:4.58, z:-19.1, hull:.91 },
-  { x:-8.66, z:-25.2, hull:.35 },
-  { x:7.74, z:-28.6, hull:.80 },
-  { x:-3.78, z:-32.4, hull:-1.12 },
+  { x:6.78, z:-28.9, hull:-1.07 },
+  { x:-8.55, z:-30, hull:-.74 },
+  { x:11.65, z:-36.3, hull:-1.17 },
+  { x:-1.28, z:-36.5, hull:-1.04 },
 ];
 const iron=0x433f39, tyre=0x252422, shadow=0x18191a, dust=0x957e5b;
 function chassis(paint:number,seed:number){
@@ -125,16 +127,20 @@ function turret(p:number,seed:number) {
   return b;
 }
 export function armour(scene:T.Scene) {
-  const recoil:T.Object3D[]=[];
+  const groups:T.Group[]=[];
+  const recoil:T.Mesh[]=[];
   const muzzle=new T.Vector3();
   line.forEach(({x,z,hull},i)=>{
     const color=[0x93905b,0x797951,0x767852,0x77704b][i];
-    const base=chassis(color,i+21).mesh(scene,true,armourFinish);
-    base.position.set(x,-.15,z);
+    const group=new T.Group();
+    group.position.set(x,-.15,z);
+    groups.push(group);
+    scene.add(group);
+    const base=chassis(color,i+21).mesh(group,true,armourFinish);
     base.rotation.y=hull;
-    const cupola=turret(color,30+i).mesh(scene,true,armourFinish);
-    cupola.position.copy(base.position);
-    cupola.rotation.y=[.138,-.127,.206,-.143][i];
+    const cupola=turret(color,30+i).mesh(group,true,armourFinish);
+    const sight=new T.Vector3(...openings[i]).sub(new T.Vector3(x,1.78-.15,z)).normalize();
+    cupola.rotation.y=Math.atan2(-sight.x,-sight.z);
     const tube=new Batch();
     tube.rod([0,0,-1.4],[0,0,-6.47],.135,color,.091,18);
     for(const [d,r,l] of [[2,.205,.31],[3.11,.15,.09],[3.76,.182,.71],[4.55,.132,.08],[5.75,.115,.1],[6.37,.106,.136]]){
@@ -143,13 +149,21 @@ export function armour(scene:T.Scene) {
     const gun=tube.mesh(cupola,true,armourFinish);
     gun.name="barrel";
     gun.position.y=1.78;
-    gun.rotation.x=.193+i*.016;
+    gun.rotation.x=Math.asin(sight.y);
     if(!i){
       gun.localToWorld(muzzle.set(0,0,-6.5));
       recoil.push(gun);
     }
   });
   return {muzzle:muzzle.toArray() as Point, update:(elapsed:number)=>{
-    recoil[0].position.z=elapsed<0?0:.38*(1-Math.exp(-elapsed*95))*Math.exp(-elapsed*4);
+    const t=Math.max(elapsed,0), q=shock(t)*Math.sin(22*t);
+    const slide=.51*(1-Math.exp(-t*105))*Math.exp(-t*3.6);
+    const gun=recoil[0];
+    gun.position.set(0,1.78-slide*Math.sin(gun.rotation.x),slide*Math.cos(gun.rotation.x));
+    const g=groups[0];
+    g.position.z=line[0].z+.096*q;
+    g.position.y=-.15-.031*Math.abs(q);
+    g.rotation.x=.028*q;
+    g.rotation.z=.007*q;
   }};
 }

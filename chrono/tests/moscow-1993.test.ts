@@ -36,3 +36,24 @@ describe('M-1 · Новоарбатский мост', () => {
     expect(sound.slice(fire*rate,fire*rate+2500)).toEqual(bridgeSound(rate).slice(fire*rate,fire*rate+2500));
   });
 });
+
+import { openings } from '../src/field3d/moscow-1993/windows';
+
+it('keeps the four visible barrel axes on the scarred window lights in the river elevation',()=>{
+  const scene=new T.Scene();
+  const vehicles=armour(scene);
+  vehicles.update(-1);
+  scene.updateMatrixWorld(true);
+  const barrels=scene.getObjectsByProperty('name','barrel');
+  expect(barrels).toHaveLength(openings.length);
+  barrels.forEach((barrel,i)=>{
+    const end=new T.Vector3(...openings[i]);
+    const start=barrel.getWorldPosition(new T.Vector3());
+    const ray=new T.Ray(start,new T.Vector3(0,0,-1).transformDirection(barrel.matrixWorld));
+    const at=ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),-end.z),new T.Vector3());
+    expect(at?.distanceTo(end)).toBeLessThan(.01);
+    expect(Math.abs(end.x+14)).toBeLessThan(14);
+    expect(end.y).toBeGreaterThan(49);
+    expect(end.y).toBeLessThan(75);
+  });
+});

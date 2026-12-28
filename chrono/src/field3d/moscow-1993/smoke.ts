@@ -1,9 +1,9 @@
 import * as T from 'three';
-import { noise, paint, random, tau, type Point } from './forms';
+import { Batch, noise, paint, random, tau, type Point } from './forms';
 
 // A stack of lit eddies. Shared texture, sorted back to front at construction.
 // Motion is analytic, so seeking does not require a particle warm-up.
-function plumeTexture() {
+export function plumeTexture() {
   const f=noise(240);
   return paint(256,ctx=>{
     const p=ctx.createImageData(256,256);
@@ -19,76 +19,116 @@ function plumeTexture() {
     ctx.putImageData(p,0,0);
   });
 }
+import { openings } from './windows';
+import { flight, ramp } from './moment';
+
+// Instanced billboards use local directions of drift, not screen coordinates.
+// Place the old smoke first, the new wisps at the windows last.
 export function smoke(scene:T.Scene) {
-  const texture=plumeTexture();
-  const rand=random(8128), dummy=new T.Object3D();
-  const smoke=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({
-    transparent:true,map:texture,depthWrite:false,opacity:.61,fog:false,
-  }),145);
-  smoke.frustumCulled=false;
-  smoke.renderOrder=1;
-  scene.add(smoke);
-  const eddies=Array.from({length:smoke.count},(_,i)=>{
-    const up=i/smoke.count, side=i%4===0;
-    const x=(side?-8:-19)+up*48+(rand()-.5)*(8+36*up);
-    const y=55+up*102+(rand()-.5)*11;
-    const z=-328+rand()*9;
-    const size=(13+up*49)*(.6+rand()*.74);
-    const col=new T.Color(0x2f2b32).lerp(new T.Color(0xa3a4aa),up*.71+rand()*.24);
-    smoke.setColorAt(i,col);
-    return {x,y,z,size,a:rand()*tau,up};
-  });
-  return (seconds:number)=>{
-    eddies.forEach(({x,y,z,size,a,up},i)=>{
-      dummy.position.set(x+seconds*(.18+.75*up)+Math.sin(a+seconds*.52),y+seconds*(.41+up*.72),z);
-      dummy.rotation.z=a+.19*seconds*Math.cos(a);
-      dummy.scale.setScalar(size*(1+.08*Math.sin(a+seconds)));
-      dummy.updateMatrix();
-      smoke.setMatrixAt(i,dummy.matrix);
+  const map=plumeTexture(), rand=random(8128), pose=new T.Object3D();
+  const count=204, particles=new T.InstancedMesh(new T.PlaneGeometry(),
+    new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,opacity:.87,fog:false}),count);
+  particles.frustumCulled=false;particles.renderOrder=1;
+  scene.add(particles);
+  const params=Array.from({length:count},(_,i)=>({
+    id:1+i%3, seed:rand()*tau,drift:rand()-.5, offset:rand(), spin:rand()-.5, size:.54+rand()*.68,
+  }));
+  const soot=new T.Color(0x231f21),ash=new T.Color(0x9e9ba0),tone=new T.Color();
+  particles.setColorAt(0,soot);
+  return (s:number)=>{
+    params.forEach(({id,seed,drift,offset,spin,size},i)=>{
+      const [x,y,z]=openings[id];
+      const layer=Math.floor(i/3);
+      const t=(1-(layer+offset)/68+s*.018)%1;
+      particles.setColorAt(i,tone.copy(soot).lerp(ash,t*.48+offset*.1));
+      const h=74*t**1.42, w=size*(3.45+37*t**1.13);
+      const bend=Math.sin(6*t+seed+s*.27);
+      pose.position.set(x+1.5*t+26*t*t+drift*w*.69+.25*bend*w,y+h-.3+drift*w*.36,
+        z+1.35+Math.min(4,h*.4)+offset*(1+7*t));
+      pose.rotation.z=seed+spin*s*.41;
+      pose.scale.set(w,w*(1.16+.18*bend),1);
+      pose.updateMatrix();particles.setMatrixAt(i,pose.matrix);
     });
-    smoke.instanceMatrix.needsUpdate=true;
+    particles.instanceMatrix.needsUpdate=true;particles.instanceColor!.needsUpdate=true;
   };
 }
 
-export function discharge(scene:T.Scene, muzzle:Point) {
-  const light=new T.PointLight(0xffb060,0,10);
-  light.position.set(...muzzle);scene.add(light);
-  const flash=new T.Sprite(new T.SpriteMaterial({map:paint(128,ctx=>{
-    const g=ctx.createRadialGradient(64,64,0,64,64,64);
-    g.addColorStop(0,'#fffae3');g.addColorStop(.22,'#ffd083ed');g.addColorStop(1,'#ff913000');
-    ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
-  }),blending:T.AdditiveBlending,depthWrite:false}));
-  flash.position.copy(light.position);flash.renderOrder=4;scene.add(flash);
-  const map=plumeTexture();
-  const vapour=[false,true].map(floor=>{
-    const cloud=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({
-      map,transparent:true,depthWrite:false,color:floor?0x958a7c:0xd0c6ac,
-    }),floor?4:6);
-    cloud.renderOrder=floor?3:2;
-    cloud.frustumCulled=false;
-    scene.add(cloud);
-    return cloud;
+export function discharge(scene:T.Scene,muzzle:Point) {
+  const map=plumeTexture(), rand=random(697);
+  const flashLight=new T.PointLight(0xffbc79,0,13);
+  flashLight.position.set(...muzzle);scene.add(flashLight);
+  // Irregular short tongues at the muzzle. A bright core, no sky-sized halo.
+  const flame=new Batch();
+  for(let j=0;j<25;j++){
+    const a=j*tau/25,r=.15+rand()**2*.92;
+    flame.rod([0,0,0],[Math.cos(a)*r,Math.sin(a)*r,-.18-rand()*1.7],
+      .12+rand()*.14,j%3?0xffc465:0xffffff,.005,6);
+  }
+  const shine=new T.MeshBasicMaterial({vertexColors:true,blending:T.AdditiveBlending,
+    transparent:true,depthWrite:false});
+  const flash=flame.mesh(scene,false,shine);
+  flash.position.copy(flashLight.position); flash.renderOrder=5;
+  const impact=new T.Vector3(...openings[0]);
+  const hole=new Batch();
+  hole.box([0,0,0],[2.56,2.6,.12],0x191617);
+  for(let i=0;i<33;i++){
+    const a=i*tau/33;
+    hole.box([1.25*Math.cos(a),1.36*Math.sin(a),.19],[.3+rand()*.56,.2+rand()*.62,.2],i%4?0x373435:0x83796b,[.2,0,rand()]);
+  }
+  const scar=hole.mesh(scene);
+  scar.position.copy(impact);scar.position.z+=.17;
+  const chips=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshLambertMaterial({color:0xac9884}),48);
+  chips.frustumCulled=false;scene.add(chips);
+  const fragments=Array.from({length:48},()=>({vx:rand()*14-7,vy:rand()*7-2,vz:rand()*9+1,r:.08+rand()*.25}));
+  // Separate bursts at the facade, around the track, over the deck and out
+  // of the muzzle. Age controls diameter and dissipation independently.
+  const bursts=[
+    {at:impact,lag:flight,base:2,grow:16,c:0xc5b9a8,decay:.54,n:21},
+    {at:new T.Vector3(6.78,.07,-28.9),lag:.029,base:.38,grow:4.9,c:0xaa9c86,decay:1.1,n:23},
+    {at:new T.Vector3(6.78,1.54,-28.9),lag:.016,base:.43,grow:2.2,c:0xb6ab98,decay:1.85,n:14},
+    {at:flashLight.position,lag:0,base:.68,grow:6.6,c:0xbebdb4,decay:.67,n:21},
+    {at:impact,lag:flight+.2,base:1,grow:6.2,c:0x302e30,decay:.077,n:18},
+  ].map((b,i)=>{
+    const m=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({
+      map,transparent:true,depthWrite:false,color:b.c,fog:false,
+    }),b.n);
+    m.renderOrder=2+i*.3; m.frustumCulled=false;scene.add(m);
+    const p=Array.from({length:b.n},(_,j)=>({a:j*tau/b.n,w:.65+rand()*.85,r:rand(),speed:rand()+.4}));
+    return {...b,m,p};
   });
   const puff=new T.Object3D();
-  return (elapsed:number)=>{
-    const t=Math.max(0,elapsed), pulse=elapsed>=0?Math.exp(-t*20):0;
-    light.intensity=120*pulse;
-    flash.material.opacity=pulse;
-    flash.scale.setScalar(3+t);
-    vapour.forEach((cloud,layer)=>{
-      const floor=layer===1;
-      cloud.material.opacity=(floor ? .43 : .76)*(1-Math.exp(-32*t))*Math.exp(-.67*t);
-      for(let j=0;j<cloud.count;j++){
-        const i=j+6*layer;
-        puff.position.set(muzzle[0]+Math.cos(i*17)*(.64+t*.7)+.64*t,
-          floor ? .21 : muzzle[1]+.53*t+.61*Math.sin(i*8),
-          muzzle[2]+(floor ? 3 : -1-t)+Math.cos(i));
-        puff.scale.setScalar(1+Math.sqrt(t)*(3.8+i*.29));
-        puff.rotation.z=i+t*.39;
-        puff.updateMatrix();
-        cloud.setMatrixAt(j,puff.matrix);
-      }
-      cloud.instanceMatrix.needsUpdate=true;
+  return (dt:number)=>{
+    const t=Math.max(dt,0);
+    const pulse=dt<0?0:Math.exp(-t*29);
+    flashLight.intensity=475*pulse;
+    flash.visible=pulse>.02;
+    flash.scale.setScalar(.61+.75*ramp(t,0,.021));shine.opacity=Math.min(1,1.9*pulse);
+    const e=dt-flight;
+    scar.visible=e>=0;
+    chips.visible=e>=0 && e<3;
+    if(chips.visible) {
+      fragments.forEach(({vx,vy,vz,r},j)=>{
+        puff.position.set(impact.x+vx*e,impact.y+vy*e-4.9*e*e,impact.z+.5+vz*e);
+        puff.scale.set(r,.62*r,r*(1-ramp(e,1.6,3)));
+        puff.rotation.set(e*vx,e*vy,e*vz*2);puff.updateMatrix();chips.setMatrixAt(j,puff.matrix);
+      }); chips.instanceMatrix.needsUpdate=true;
+    }
+    bursts.forEach(({m,lag,base,grow,decay,p,at},layer)=>{
+      const age=dt-lag;
+      m.visible=age>=0 && age<6/decay;
+      if(!m.visible)return;
+      const ground=layer===1, deck=layer===2, dust=ground||deck;
+      m.material.opacity=(dust?.53:.96)*Math.exp(-age*decay)*ramp(age,0,.048);
+      p.forEach(({a,w,r,speed},i)=>{
+        const u=age*speed, v=Math.sqrt(Math.min(u,3)), dx=Math.cos(a),dy=Math.sin(a);
+        const size=w*(base+v*grow);
+        const radius=r*(ground?2.1+v*3.8:deck?2.1:size*.48);
+        puff.position.set(at.x+dx*radius+age*.91, at.y+(dust?.23+v*r*.5:dy*radius+.93*age),
+          at.z+(dust?dy*radius:layer===3?-v*5*r:2+v*5*r));
+        puff.scale.set(size,dust?.42*size:size,1);
+        puff.rotation.set(0,0,dust?.04:a+age*(.5-r));puff.updateMatrix();m.setMatrixAt(i,puff.matrix);
+      });
+      m.instanceMatrix.needsUpdate=true;
     });
   };
 }
