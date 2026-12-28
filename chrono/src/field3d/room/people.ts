@@ -953,7 +953,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* P-15: made in two halves (its source, then the rest), each in a spare moment of its own (buildPeople) */
   let sourced: ReturnType<typeof headSourceFor> | undefined;
   const fineLater = canFine ? Object.assign((): THREE.BufferGeometry | null => atDetail(1, () => {
-    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixedOf, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s, hatFoot(), sourced));
+    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixedOf, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s, hatFoot(), sourced, /* (the head's ears go under the hair exactly where our hair is laid over them, as below) */ ((like ? like.hair.ears : woman && d.hat !== 'wig' ? putUp(fig, year, childOf(fig)).ears : 0) ?? 0) >= 0.5));
     if (!fine) return null;
     const list: Piece[] = [], was = [into0, faceMark, now] as const;
     into0 = list; faceMark = 2;

@@ -39,5 +39,5 @@ export const WET_FRAGMENT = {
     float st = vCloth.x, dark = st < .5 ? .94 : st < 1.5 ? .6 : st > 8.5 ? 1. : st > 4.5 && st < 5.5 ? .9 : .5;
     diffuseColor.rgb *= mix(1., dark, vWet) * mix(1., .9, vDamp * (1. - vWet));
   }`,
-  rough: 'float vWetR = 0.; if (vWetLine > 0.) { vWetR = 1. - smoothstep(vWetLine - .012, vWetLine + .012, vRest.y); } if (vWetLine > 0. && vCloth.x < 8.5) roughnessFactor = mix(roughnessFactor, vCloth.x > 4.5 && vCloth.x < 5.5 ? roughnessFactor : .22, vWetR);',
+  rough: 'float vWetR = 0.; if (vWetLine > 0.) { vWetR = 1. - smoothstep(vWetLine - .012, vWetLine + .012, vRest.y); } if (vWetLine > 0. && vCloth.x < 8.5) roughnessFactor = mix(roughnessFactor, vCloth.x > 4.5 && vCloth.x < 5.5 ? roughnessFactor : .52, vWetR);',
 };

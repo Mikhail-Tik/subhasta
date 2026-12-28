@@ -102,10 +102,10 @@ export function headSourceFor(id: string, face: Face, mixed?: { seed: number; ol
   const b = on ? PEOPLE[id] : undefined;
   return b ? bakedOf(b) : on && mixed ? faceSource(face, mixed.seed, mixed.old, mixed.heavy, mixed.woman, mixed.mood) : null;
 }
-export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null): DetailedHead | null {
+export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null, earsHidden = false): DetailedHead | null {
   const src: HeadSource | null = made !== undefined ? made : headSourceFor(id, face, mixed);
   if (!src) return null;
-  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt);
+  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden);
 }
 /** a head baked for a key person (heads.generated.json) as a source */
 function bakedOf(b: Baked): HeadSource {
@@ -113,7 +113,7 @@ function bakedOf(b: Baked): HeadSource {
   return { q: Float32Array.from(q16, (v) => v / 20000), tint: Float32Array.from(tintB, (v) => v / 127.5), eyes: b.eyes, eyeR: b.eyeR, mouth: b.mouth };
 }
 /** a head (of a key person, or mixed from the traits) laid where our own head is, its vault on our skull, its neck in the collar */
-function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, scale = 1, hatAt?: number): DetailedHead {
+function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, scale = 1, hatAt?: number, earsHidden = false): DetailedHead {
   const n = b.q.length / 3;
   /* P-15: how far along the skin each point lies from the neck's cut edge (on the cage at rest, the same for every head: made once) */
   const fromCut = cutDistances();
@@ -150,7 +150,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     /* (and behind the ears, down to the nape: there the new skull stands out of ours and hid our hair under its bare skin, cut off along a
        straight line; laid on our skull, it lets our hair be seen as it grows, behind the ear and down to the nape's line) */
     const behindEar = S(mz, 0.028, 0.05) * S(Math.abs(mx), 0.038, 0.052) * S(my, -0.085, -0.06) * (1 - S(my, 0.02, 0.035));
-    const cover = Math.max(underHat, behindEar, S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045), framed) * (1 - (hooded ? 0 : ear));
+    /* (where the hair is laid over the ears, a woman's mostly, the ears go under it: on our skull) */
+    const cover = Math.max(underHat, behindEar, earsHidden ? Math.min(1, ear * 1.6) : 0, S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045), framed) * (1 - (hooded || earsHidden ? 0 : ear));
     if (cover > 0) {
       /* where the ray from the head's middle through the point leaves our skull */
       const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
@@ -196,9 +197,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
        dark red patch under the hair */
     { const nape = S(mz, 0.03, 0.06) * S(my, -0.11, -0.085) * (1 - S(my, -0.05, -0.03)); const up = 1 + 0.22 * nape; r *= up; g *= up; bl *= up; }
     /* P-15: toward the cut edge the skin takes our own neck's shade (people.ts: the skin's colour × 0.9), so the one runs into the other */
-    /* (the face's skin is drawn redder than our neck's, people.ts and cloth.ts: toward the cut it pales as ours is, so the throat runs
-       into the neck in one tone; measured on the stand, the neck's red, green and blue over the face's at the seam) */
-    const toNeck = 1 - S(fromCut[i]!, 0.006, 0.04); r *= 1 + 0.12 * toNeck; g *= 1 + 0.28 * toNeck; bl *= 1 + 0.38 * toNeck;
+    /* (toward the cut and down its skirt, a shade darker, as a neck under the jaw is) */
+    const toNeck = 1 - S(fromCut[i]!, 0.006, 0.04); r *= 1 - 0.05 * toNeck; g *= 1 - 0.05 * toNeck; bl *= 1 - 0.05 * toNeck;
     tint[3 * i] = r; tint[3 * i + 1] = g; tint[3 * i + 2] = bl;
   }
   /* P-15: the neck's skirt. MakeHuman's neck is cut just under the chin in front; where a collar is open (a gown, a peasant's shirt)
@@ -214,7 +214,7 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       if (seen.get(Math.min(a, c) * 65536 + Math.max(a, c)) === 1 && b.q[3 * a + 1]! < -0.07 && b.q[3 * c + 1]! < -0.07) cutEdges.push([a, c]);
     }
   }
-  const ROWS = [0.3, 0.62, 1], cutPts = [...new Set(cutEdges.flat())], rowOf = new Map<number, number>();
+  const ROWS = [0.22, 0.45, 0.7, 1], cutPts = [...new Set(cutEdges.flat())], rowOf = new Map<number, number>();
   const n2 = n + cutPts.length * ROWS.length, P2 = new Float32Array(3 * n2), tint2 = new Float32Array(3 * n2);
   P2.set(P); tint2.set(tint);
   {
@@ -224,7 +224,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       const x0 = P[3 * v]!, y0 = P[3 * v + 1]!, z0 = P[3 * v + 2]!, [rx, rz, cz0] = neckAt(FOOT);
       const th = Math.atan2((z0 - c5 - cz0) / rz, x0 / rx), xf = rx * Math.cos(th), zf = c5 + cz0 + rz * Math.sin(th), yf = FOOT - HEAD_Y / scale;
       ROWS.forEach((t, r) => {
-        const o = 3 * (n + k * ROWS.length + r), ease = t * t * (3 - 2 * t);
+        /* (down as a neck goes, near upright from the cut, and drawn in to ours only toward its foot) */
+        const o = 3 * (n + k * ROWS.length + r), ease = t * t;
         P2[o] = x0 + (xf - x0) * ease; P2[o + 1] = y0 + (yf - y0) * t; P2[o + 2] = z0 + (zf - z0) * ease;
         tint2[o] = tint[3 * v]!; tint2[o + 1] = tint[3 * v + 1]!; tint2[o + 2] = tint[3 * v + 2]!;
       });
