@@ -116,7 +116,9 @@ const tarutino: Tales = { people: [guest], stories: [
 const MD2 = (pages: string): Provenance => at('md-1840', `ч. 2, с. ${pages}`);
 const NOBODY = 'Фигура эпохи, не портрет: лицо ни с кого не списано. ';
 const FILI = 'Источник говорит о чувствах всей армии; эти люди, место и минута — наши.';
-const adjutant: Figure = { id: 'adjutant', space: 'street', dress: 'general-1812', pose: 'stand', at: [5.35, -9.75], turn: -90, height: 1.75, years: 27, palette: [0x2f4a34, 0xe6e0d2, 0x8a2a22],
+/* beside the porch's post, not in the doorway: whoever comes in from the globe walks through it (L-94) */
+const PORCH: [number, number] = [5.75, -8.65];
+const adjutant: Figure = { id: 'adjutant', space: 'street', dress: 'general-1812', pose: 'stand', at: PORCH, turn: -90, height: 1.75, years: 27, palette: [0x2f4a34, 0xe6e0d2, 0x8a2a22],
   note: ours('Офицер при Кутузове вышел на крыльцо из сеней.', NOBODY + 'Михайловский-Данилевский говорит об одном офицере, который состоял при Кутузове «20 лет безотлучно» (ч. 2, с. 291—292); этот — не он, а ещё один из тех, кто мог стоять у дверей: его имени в источнике нет. Мундир — по общему типу листа Висковатова.', MD2('291–292')) };
 const driver: Figure = { id: 'driver', space: 'street', dress: 'peasant-19c', pose: 'stand', at: [15.6, 13.5], turn: -80, height: 1.7, years: 44, palette: [0x7a6a52, 0x5a5048, 0x6a3a26], wears: { feet: 'boots' },
   note: ours('Погонщик обозной телеги.', NOBODY + 'Первыми из-под Москвы той ночью пошли обозы: «Обозам тотчас идти на Рязанскую дорогу» — Михайловский-Данилевский, ч. 2, с. 292. Этот человек и его телега — наши.', MD2('292')) };
@@ -167,9 +169,9 @@ const fili: Tales = { people: [adjutant, driver], stories: [
     tells: ours('Гренадеры ждут, что решат в избе. Офицер выходит на улицу, но сказать ему пока нечего.', '«Неописанно было любопытство узнать об его решении»; потом весть разошлась «шёпотом» — ч. 2, с. 290—291. ' + FILI, MD2('290–291')),
     cast: {
       adjutant: { steps: [
-        { t: 0, does: { act: 'wait', note: ours('Переводит дух на крыльце.', FILI, MD2('290')) } },
-        { t: 6, by: [[7.0, -8.9], [7.1, -4.4], [6.3, -1.4], [4.68, 0.0], [4.68, 1.3], [5.05, 4.35]], face: [3.65, 4.5], does: { act: 'talk', with: 'pair-1', goal: 'Найти свою лошадь: с приказом пошлют его.', note: ours('Отвечает коротко: ещё спорят.', 'Совет «продолжался долго» — с. 290; его ответ наш.', MD2('290')) } },
-        { t: 40, by: [[4.68, 1.3], [4.68, 0.0], [6.3, -1.4], [7.1, -4.4], [7.0, -8.9], [5.35, -9.75]], face: [12, -9.75], does: { act: 'wait', note: ours('Снова ждёт у дверей.', FILI, MD2('290')) } }] },
+        { t: 0, does: { act: 'wait', note: ours('Переводит дух у крыльца.', FILI, MD2('290')) } },
+        { t: 6, by: [[7.0, -8.65], [7.1, -4.4], [6.3, -1.4], [4.68, 0.0], [4.68, 1.3], [5.05, 4.35]], face: [3.65, 4.5], does: { act: 'talk', with: 'pair-1', goal: 'Найти свою лошадь: с приказом пошлют его.', note: ours('Отвечает коротко: ещё спорят.', 'Совет «продолжался долго» — с. 290; его ответ наш.', MD2('290')) } },
+        { t: 40, by: [[4.68, 1.3], [4.68, 0.0], [6.3, -1.4], [7.1, -4.4], [7.0, -8.65], PORCH], face: [12, -9.75], does: { act: 'wait', note: ours('Снова ждёт у дверей.', FILI, MD2('290')) } }] },
       'pair-1': { pose: 'talk', steps: [
         { t: 0, does: 0 },
         { t: 20, face: 'adjutant', does: { act: 'argue', with: 'adjutant', note: ours('Допытывается: отдадут Москву или нет?', FILI, MD2('290–291')) } },
