@@ -15,7 +15,7 @@ const server = createServer((req, res) => {
     res.writeHead(404).end();
     return;
   }
-  const mime = {'.js':'text/javascript', '.css':'text/css', '.html':'text/html', '.woff2':'font/woff2', '.json':'application/json', '.jpg':'image/jpeg'};
+  const mime = {'.js':'text/javascript', '.css':'text/css', '.html':'text/html', '.woff2':'font/woff2', '.json':'application/json', '.jpg':'image/jpeg', '.png':'image/png'};
   res.setHeader('Content-Type', mime[extname(path)] || 'application/octet-stream');
   createReadStream(path).pipe(res);
 }).listen(0, '127.0.0.1');
@@ -49,7 +49,7 @@ try {
     if (new URL(route.request().url()).origin!==origin) return route.abort();
     return route.continue();
   });
-  await page.goto(origin+'/chrono/index.html#gagarin-1961');
+  await page.goto(origin+'/chrono/index.html?view=cabin#gagarin-1961');
   await page.waitForFunction(()=>window.__vostok?.frame.triangles>0);
   const capture = async seconds => {
     await page.evaluate(t=>window.__vostok.seek(t),seconds);

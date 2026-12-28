@@ -9,6 +9,8 @@ import { hull } from './hull';
 import { lights } from './light';
 export async function cabin(host:HTMLElement) {
   document.title='«Восток» · 12 апреля 1961 года';
+  const view=new URLSearchParams(location.search).get('view');
+  if(view!=='cabin')return (await import('./play')).flight(host,view);
   const renderer=new T.WebGLRenderer({antialias:true});
   renderer.info.autoReset=false;
   renderer.shadowMap.enabled=true;

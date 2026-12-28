@@ -192,7 +192,7 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky){
       black.position.copy(transition.position);black.quaternion.copy(transition.quaternion);black.scale.setScalar(distance);
       black.material.opacity=1-ease(t,124.3,125.95);
     }
-    if(t>=107.8||focus===4){
+    if(t>=107.8){
       const s=Math.min(elapsed(t),3888);
       const roll=Math.min(10,Math.max(0,t-184))*Math.PI/6;
       sky.draw(s,bridge?1-ease(t,118.4,123.5):0,roll,track(Math.min(t,184)));
