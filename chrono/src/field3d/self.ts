@@ -79,7 +79,7 @@ export class Self {
   constructor(private readonly o: SelfOptions) {
     this.group.name = 'Свои руки и ружьё';
     this.hands = createHands(o.hands, { light: o.light, cloth: o.cloth, cuff: o.cuff });
-    this.wood = inPlaceLight(o.light, { colours: true, key: 'cloth' });
+    this.wood = inPlaceLight(o.light, { colours: true, key: 'arms', gleam: true });
     /* the shape's colours are those the things of a ground are drawn by (things.ts: the colour itself, a quarter brighter, is what the light
        falls on); the people's material takes a colour through the screen's curve first — so they are put through it the other way here */
     const col = o.musket.getAttribute('color');

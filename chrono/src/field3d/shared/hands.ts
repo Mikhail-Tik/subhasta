@@ -19,7 +19,7 @@ export interface HandsData {
   colour: string; relief: string;
 }
 /** The place's light, as the people of a field take it (room/people.ts). */
-export interface PlaceLight { uniforms: Record<string, THREE.IUniform>; pars: string; main: string }
+export interface PlaceLight { uniforms: Record<string, THREE.IUniform>; pars: string; main: string; /** what is laid after `main` on polished iron, where the place has it */ gleam?: string }
 
 type V3 = readonly [number, number, number];
 /** How a hand lies: the wrist; the way the straight fingers would point; the way the palm faces; where the elbow is; how far the
@@ -94,14 +94,15 @@ export function handGeometry(data: HandsData): THREE.BufferGeometry {
 
 /** A matte material in the place's light: what the people of a field are drawn with, for a hand's skin (a picture) or for cloth, wood and
  *  iron (the vertices' own colours). */
-export function inPlaceLight(light: PlaceLight, o: { map?: THREE.Texture; relief?: THREE.Texture; colours?: boolean; key: string }): THREE.MeshStandardMaterial {
+export function inPlaceLight(light: PlaceLight, o: { map?: THREE.Texture; relief?: THREE.Texture; colours?: boolean; key: string; gleam?: boolean }): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0, side: THREE.DoubleSide, vertexColors: !!o.colours, ...(o.map ? { map: o.map } : {}), ...(o.relief ? { normalMap: o.relief, normalScale: new THREE.Vector2(0.9, 0.9) } : {}) });
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, light.uniforms);
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOnField;').replace('#include <project_vertex>', '#include <project_vertex>\nvOnField = (modelMatrix * vec4(transformed, 1.)).xyz;');
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOnField;\n' + light.pars)
       .replace('#include <opaque_fragment>', `{ vec3 base = pow(clamp(diffuseColor.rgb, 0., 1.), vec3(1. / 2.2)), n = inverseTransformDirection(normal, viewMatrix), w = vOnField;
-        ${light.main} }`).replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '');
+        ${light.main}
+        ${o.gleam ? light.gleam ?? '' : ''} }`).replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '');
   };
   m.customProgramCacheKey = () => `own-hands-${o.key}`;
   m.fog = false;

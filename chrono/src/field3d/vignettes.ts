@@ -58,7 +58,13 @@ const MAIN = /* glsl */ `
   gl_FragColor = vec4(inAir(matt(base * 1.08, n, w, lit), w, far), 1.);`;
 
 /** F-44: the ground's light as the people of the 1:1 scenes take it — for whatever else stands among them (the viewer's own hands, field3d/self.ts) */
-export const ON_FIELD = { pars: PARS, main: MAIN } as const;
+export const ON_FIELD = { pars: PARS, main: MAIN,
+  /* polished iron in that light (a musket's barrel, its bayonet): what is grey and bright in the thing's own colours gives back the sky over it and the
+     ground under it, and the sun in a narrow streak; wood and brass are left as they are. Laid after `main`. */
+  gleam: /* glsl */ `{ float grey = 1. - smoothstep(.03, .1, max(max(base.r, base.g), base.b) - min(min(base.r, base.g), base.b)), iron = grey * smoothstep(.3, .5, base.g);
+    vec3 e = normalize(uEye - w), r = reflect(-e, n), around = mix(uGround * .55, uSky * 1.05, smoothstep(-.25, .55, r.y));
+    float streak = pow(max(dot(n, normalize(uSun + e)), 0.), 46.);
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, around * (.35 + .5 * base) + uSunColour * streak * .7 * lit, iron * .72); }` } as const;
 
 /** the paint of a Russian field gun of 1805: a green carriage bound with black iron, a barrel of gun metal */
 const PAINT: Partial<Record<number, number>> = { [P.wood]: 0x3b4a33, [P.steel]: 0x222327, [P.metal]: 0x9c7a3c, [P.boots]: 0x141312 }, IRON = 4, WOOD = 3;
