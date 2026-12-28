@@ -774,6 +774,12 @@ export class FieldView {
       }
       /* A-37: more trodden ground asked from outside (a man's place in the descent), laid by the same strips as the works' floors */
       this.treadAsk = (trodden, shots) => {
+        /* no grass on the beaten floor either: the lanes the grass keeps off (as off a road) learn these strips too */
+        const lanes = g.lanes;
+        if (lanes && trodden.length) {
+          const mine = new BrookMap(trodden.map((r) => ({ pts: r.pts, half: r.pts.map(() => r.width / 2) }))), was = lanes.near.bind(lanes);
+          lanes.near = (x: number, z: number): number => Math.min(was(x, z), mine.near(x, z));
+        }
         const mat = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
         this.owned.push(mat);
         for (const [list, worn] of [[trodden, 0], [shots, 'shot']] as const) {
