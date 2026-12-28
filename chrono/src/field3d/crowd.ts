@@ -654,7 +654,8 @@ void main() {
   if (gBack > 1.5 && gait > 3.5 && gait < 4.5) gait = 6.0;   // L-75: with a house before him he does not fire
   int b = int(bone + 0.5);
   /* men are not of one height: 1.61 to 1.76 m to the crown */
-  float tall = 0.95 + 0.09 * hash11(seed * 23.7);
+  float build = hash11(seed * 23.7);
+  float tall = 0.95 + 0.09 * smoothstep(0., 1., build);
   vec3 n = normal, p = shaven(position, n, tint.y, seed);
 
   /* the gait: whether he walks (with his unit, or by himself to a new place), and how */
@@ -751,6 +752,27 @@ void main() {
   if (melee && mp > 0.5 && mp < 1.5) {
     mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); mq.x += 0.12 * thrust; mq.y = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust);
     if (rank > 0.5) { mq.x += 0.5; mt.y += 0.06; }   // who stands behind holds it up, over his comrades
+  }
+  /* Z-7. Rest and the shoulder carry while dressing a halted line. One stable attitude per man in all three meshes.
+     The arm and the stock keep their common grip. Never change a drill,
+     a shot, the pace or the position of either foot. */
+  bool waiting = !goes && (gait < .5 || idle > .5) && !off && gLed < .5;
+  bool carrying = goes && gait < .5 && mp < .5 && !off && gLed < .5;
+  float tired = 0., list = 0.;
+  if (waiting || carrying) {
+    tired = smoothstep(.21, .90, hash11(seed * 32.17));
+    list = (hash11(seed * 39.73)-.5) * .135;
+    if (mp < .5 && !turns) {
+      mq.x += .185*(carry-.5) + .09*tired;
+      mq.y += .115*(build-.5) + .04*list;
+    }
+    if (b == ${B.head}) {
+      vec3 pivot = vec3(0., ${JOINT.neck[1]}, 0.);
+      limb(p,n,pivot,.043 - .226*tired);
+      limbY(p,n,pivot,(hash11(seed * 13.6)-.5)*.41);
+      limbZ(p,n,pivot,(carry-.5)*.17);
+    }
+    lean += .118*tired;
   }
   float ma = mq.x, mr = mq.y, twist = mq.w;
   /* arms, by what the hands are doing: the swing, the bend, the turn aside */
@@ -867,6 +889,7 @@ void main() {
   bool upper = implement || b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
     if (upper) {
+      if (waiting || carrying) limbZ(p,n,vec3(0.,.95,0.),list);
       /* the breath: the chest fills and the shoulders rise a few millimetres */
       if (b == ${B.torso} && p.y > 1.05) p.z *= 1.0 + 0.018 * breath * smoothstep(1.05, 1.3, p.y);
       p.y += 0.0035 * breath * smoothstep(1.0, 1.4, p.y);
@@ -1170,7 +1193,8 @@ void main() {
       p.y += support*fall;
     }
   }
-  p *= 0.95 + 0.09 * hash11(seed * 23.7);
+  float build = hash11(seed * 23.7);
+  p *= 0.95 + 0.09 * (aWho.w > .5 ? build : smoothstep(0.,1.,build));
   vec3 w = ry(p, aBody.z);
   vec2 xz = aBody.xy + w.xz;
   // The raised knee keeps its height, heel and sleeve follow the slope.
