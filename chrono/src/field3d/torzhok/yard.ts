@@ -9,7 +9,7 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
   const rnd = dice(101), maps = assets.maps;
   const g = new T.PlaneGeometry(28, 20, 180, 120).rotateX(-Math.PI/2).translate(-2, .009, 4.4);
   const ground = new T.MeshStandardMaterial({
-    map:maps.earth, normalMap:maps['earth-NR'], roughness:.88, normalScale:new T.Vector2(.41, .41)
+    map:maps.earth, normalMap:maps['earth-NR'], roughness:.88, normalScale:new T.Vector2(.165, .165)
   });
   ground.onBeforeCompile = s => {
     Object.assign(s.uniforms, {feet:{value:feet}, mud:{value:maps['earth-H']}, grain:air.grain});
@@ -52,8 +52,8 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
           +.42*spot(p,vec2(-1.01,-.55),vec2(1.25,.86))+.4*spot(p,vec2(-3.4,-3.1),vec2(.95,1.73));
         float level=low+.49*n+.13*rut-.28*silt-.043;
         float wet=smoothstep(.095,.34,level);
-        float pool=smoothstep(.39,.43,level);
-        float shade=1.-.64*spot(p,vec2(-1.42,-.93),vec2(.4,.38))-.75*spot(p,vec2(-4.91,-.76),vec2(.39,.5))
+        float pool=smoothstep(.307,.51,level+.043*(n-.5));
+        float shade=1.-.64*spot(p,(feet[2].xz+feet[3].xz)*.5,vec2(.4,.38))-.75*spot(p,(feet[0].xz+feet[1].xz)*.5,vec2(.39,.5))
           -.55*spot(p,vec2(-7.33,-2.07),vec2(1.4,.72));
         shade*=.52+.48*smoothstep(-5.62,-4.51,p.y);
         shade*=1.-.31*spot(p,vec2(.1,-3.65),vec2(1.16,.36));
@@ -70,18 +70,18 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
         vec3 dirt=diffuseColor.rgb*vec3(.27,.215,.174)*(.36+.84*n);
         diffuseColor.rgb=dirt*(1.-.45*rut)*(1.-.72*print)*mix(1.24,.34,wet)*shade;
       `).replace('#include <roughnessmap_fragment>', `
-        float roughnessFactor=mix(.93,.42,wet)-.26*pool;
+        float roughnessFactor=mix(.96,.69,wet)-.14*pool;
       `).replace('#include <normal_fragment_maps>', `
         #include <normal_fragment_maps>
         normal=normalize(mix(normal,mat3(viewMatrix)*normalize(vec3(.03*(n-.5),1.,.045*(silt-.5))),pool));
       `).replace('#include <opaque_fragment>', /* glsl */ `
         vec3 r=reflect(normalize(vec3(p.x,.0,p.y)-cameraPosition),vec3(0.,1.,0.));
         vec2 q=cameraPosition.xy+(cameraPosition.z+5.5)*r.xy/max(.01,-r.z);
-        q+=vec2(.24*(silt-.45),.47*(n-.5));
-        float glow=spot(q,vec2(2.11,3.98),vec2(.37,1.63));
+        q+=vec2(.11*(silt-.45),.27*(n-.5));
+        float glow=spot(q,vec2(2.11,3.98),vec2(.63,1.88));
         vec3 reflected=mix(vec3(.045,.036,.024),vec3(.12,.13,.145),smoothstep(3.6,4.6,-q.x+.5*n));
-        reflected+=vec3(1.45,.68,.133)*(glow+.31*spot(q,vec2(-2.2,1.64),vec2(.4,.75)));
-        outgoingLight=contact*mix(outgoingLight,reflected*(.54+.53*n)*shade,pool*.74);
+        reflected+=vec3(1.01,.49,.118)*(glow+.31*spot(q,vec2(-2.2,1.64),vec2(.63,1.01)));
+        outgoingLight=contact*mix(outgoingLight,reflected*(.54+.53*n)*shade,pool*.78);
         #include <opaque_fragment>
       `);
   };

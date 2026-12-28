@@ -1,3 +1,4 @@
+import { lamplight, tailor } from './cloth';
 import * as T from 'three';
 import { person } from '../courier/portrait';
 import type { Wardrobe } from '../courier/skins';
@@ -38,6 +39,13 @@ function skirt(rig: Walker, coat: boolean) {
     cloth.line([[x, 1, .15], [x+.04, .91, .215], [x+.018, .835, .253], [x+.058, .762, .24]], .012, 0x793920);
   }
   const mesh = cloth.finish(new T.Group(), new T.MeshStandardMaterial({vertexColors:true, side: T.DoubleSide, roughness:.94}));
+  const {position:pos,color:col}=mesh.geometry.attributes;
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+    const soil=1-T.MathUtils.smoothstep(y+.036*Math.sin(x*179+z*65)+.019*Math.cos(y*233+x*143),coat?.5:.74,coat?.66:.86);
+    const d=1-.69*soil;
+    col.setXYZ(i,d*col.getX(i)+.041*soil,d*col.getY(i)+.022*soil,d*col.getZ(i)+.012*soil);
+  }
   rig.attach('pelvis', mesh);
 }
 
@@ -101,23 +109,13 @@ export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
     const { man, turn } = r;
     // Reuse the rig, but give the keeper greying temples, a darker collar
     // and turned-back cuffs. The stitched shirts have their own trim.
-    const coat = man.getObjectByName('Coat') as T.SkinnedMesh<T.BufferGeometry, T.MeshStandardMaterial>;
+    lamplight(r,master);
+    const coat = tailor(r,master);
     const compile = coat.material.onBeforeCompile;
     coat.material.onBeforeCompile = function(shader, renderer) {
       compile.call(this, shader, renderer);
       shader.uniforms.dyes.value[1].set(master ? 0x563e28 : 0x903822);
     };
-    if (master) {
-      for (const item of r.bones.skull.children) if (item instanceof T.Mesh) {
-        const {position, color} = item.geometry.attributes;
-        for (let i = 0; i<position.count; i++) {
-          const y = position.getY(i), x = Math.abs(position.getX(i));
-          if (y<1.677 && x<.064) continue;
-          const k = .066+.061*Math.cos(position.getZ(i)*245+x*153);
-          color.setXYZ(i, color.getX(i)+k, color.getY(i)+k, color.getZ(i)+k);
-        }
-      }
-    }
     skirt(r, master);
     const harness = master ? null : collar(r);
     if (master) {

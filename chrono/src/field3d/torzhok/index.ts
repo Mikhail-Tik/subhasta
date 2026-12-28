@@ -1,3 +1,4 @@
+import { bay } from './cloth';
 import { dusk } from './dusk';
 import { waiting } from './stable';
 import * as T from 'three';
@@ -56,8 +57,9 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   if (after) {
     sky.visible = false;
     scene.fog = new T.FogExp2(0x999a9d, .0135);
-    straps.mesh.material.color.setRGB(2.85, 2.32, 1.87);
-    straps.mesh.material.roughness = .32;
+    bay(horse.mesh.material);
+    straps.mesh.material.color.setRGB(1.41, 1.16, .97);
+    straps.mesh.material.roughness = .89;
     scene.environmentIntensity = .1;
     ambient.color.set(0xc6d4eb);
     ambient.groundColor.set(0x776351);
