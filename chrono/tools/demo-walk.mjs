@@ -347,6 +347,14 @@ await inGroup(async () => {
 });
 await inGroup(async () => {
   for (const plan of [false, true]) await step('courier from Borodino’s ' + (plan ? 'plan' : 'chapter') + ' and back', async () => {
+    // If the previous step failed inside the teacher's window, leave that
+    // route through its own close button before testing the chapter door.
+    // Its failure and all the page's errors remain in the report.
+    if (!plan && await page.evaluate(() => !!document.querySelector('.cg-ls'))) {
+      await page.evaluate(() => [...document.querySelectorAll('.cg-ls button')].find(b => b.textContent === '×')?.click());
+      await until(() => !document.querySelector('.cg-ls') && !document.body.classList.contains('cg-ls-on'));
+      await toGlobe();
+    }
     await page.evaluate(plan => {
       const c = window.__chrono;
       if (plan) c.field('borodino', '11:30');
@@ -354,6 +362,10 @@ await inGroup(async () => {
     }, plan);
     const door = page.locator(plan ? '.cg-in-field > [data-courier]' : '.cg-entry [data-courier]');
     await door.waitFor();
+    // field() starts easing the film clock to the requested hour. Take
+    // the reference at 11:30, not partway through that motion.
+    await until(plan => !window.__chrono.clock.busy
+      && (!plan || document.querySelector('.cg-fb-range')?.value === '690'), plan);
     if (!plan && reads.some(r => /\/(courier-[^/]+[.]js|[^/]+[.]glb)$/.test(r.url)))
       throw new Error('courier code or models loaded before opening the door');
     const place = () => page.evaluate(() => [location.hash, window.__chrono.clock.t, document.querySelector('.cg-fb-range')?.value]);
@@ -367,7 +379,9 @@ await inGroup(async () => {
     else await page.keyboard.press('Escape');
     await until(() => !document.querySelector('dialog iframe'));
     await door.waitFor();
-    if (JSON.stringify(before) !== JSON.stringify(await place())) throw new Error('the location or hour changed');
+    const after = await place();
+    if (JSON.stringify(before) !== JSON.stringify(after))
+      throw new Error(`the location or hour changed from ${JSON.stringify(before)} to ${JSON.stringify(after)}`);
     if (page.frames().some(f => f.url().endsWith('#courier'))) throw new Error('the riding frame was retained');
     if (plan) await toGlobe();
     await leftClean('the courier');

@@ -42,7 +42,9 @@ export function courierDoor(host: HTMLElement, entry: HTMLElement) {
     };
     if (!forward) {
       origin = location.href;
-      history.pushState({ courier: true }, '', '#courier');
+      // A lesson has a separate hash listener. Returning to its link
+      // would restart the route. Keep that address on both entries.
+      history.pushState({ courier: true }, '', location.hash.startsWith('#lesson-') ? origin : '#courier');
     }
     addEventListener('popstate', pop);
     frame.addEventListener('return', back);
@@ -65,7 +67,7 @@ export function courierDoor(host: HTMLElement, entry: HTMLElement) {
   }
   open.onclick = () => enter();
   addEventListener('popstate', e => {
-    if (e.state?.courier && location.hash === '#courier') enter(true);
+    if (e.state?.courier && (location.hash === '#courier' || location.href === origin)) enter(true);
   });
   return {
     // Window dispatches hashchange to the router before a later capture
