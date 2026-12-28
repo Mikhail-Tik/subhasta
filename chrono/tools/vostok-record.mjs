@@ -26,11 +26,16 @@ export async function record(page, dir, opts) {
     const path=join(dir,String(i).padStart(5,'0')+'.jpg');
     if(existsSync(path)&&!opts.RETAKE)continue;
     const t=i/fps;
-    await page.evaluate(t=>window.__flight.seek(t,true),t);
-    if(i===from*fps||i%fps===0||t===118||t===126) {
+    const outside=!!opts.EXTERIOR&&t>=100&&t<105;
+    await page.evaluate(([t,side])=>{
+      window.__flight.seek(t,true);
+      if(side)document.querySelector('#side').click();
+    },[t,outside]);
+    if(outside||i===from*fps||i%fps===0||t===118||t===126) {
       await page.waitForFunction(()=>window.__flight.settled);
     }
     const data=await page.screenshot({type:'jpeg',quality:94});
+    assert.equal(await page.locator('.cg-newbuild').count(),0,'build changed during take at '+t);
     assert.ok(data.length>6000,'empty frame at '+t);
     writeFileSync(path,data);
     if(i%fps===0)console.log('second',t,'bytes',data.length,new Date().toISOString());

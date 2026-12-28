@@ -86,7 +86,7 @@ export function fromSpace(sky:Awaited<ReturnType<typeof makeSky>>){
 // Open vent, 24 sewn gores, separate suspension lines and webbing.
 function canopy(scene:T.Scene,color:number,span:number){
   const g=group(scene),cloth=steel(color,0), rope=steel(0xf6dfb9,0),riser=steel(0x695039,0);
-  cloth.side=T.DoubleSide;
+  cloth.side=T.DoubleSide;cloth.roughness=.91;
   const geo=new T.SphereGeometry(span,192,36,0,tau,.093,1.34);
   const p=geo.attributes.position;
   for(let j=0;j<p.count;j++){
@@ -133,7 +133,28 @@ function canopy(scene:T.Scene,color:number,span:number){
         transformed.y+=tension*fold;
         transformed.x+=tension*(.035+.29*spill)*sin(b+gust*2.);
         transformed.z+=spill*tension*.62*cos(a*.49+gust*1.2);
+        if(spill>.48){
+          // Follow the same slope as level() in the landing zone. Creases
+          // catch the wind unevenly. A slack hem stays down on the soil.
+          vec2 at=(modelMatrix*vec4(transformed,1.)).xz;
+          float ground=-3.24*smoothstep(0.,69.,22.-at.y)-2.77*smoothstep(25.,137.,-at.y);
+          float wavefront=sin(1.17*a+.64*b-2.1*gust+.81*sin(b*2.5))*.5+.5;
+          float pocket=smoothstep(.12,.99,wavefront)*(.43+.3*sin(a*.58-b+.86*gust));
+          float crease=abs(sin(5.42*a+2.66*b+wave+.45*gust));
+          float lay=ground+.057+tension*(.106*crease+pocket+.086*billow);
+          float local=(lay-modelMatrix[3].y)/max(.025,modelMatrix[1].y);
+          transformed.y=mix(transformed.y,local,smoothstep(.48,1.,spill));
+        }
       `);
+      if(m===cloth){
+        shader.fragmentShader='uniform float spill;\n'+shader.fragmentShader.replace('#include <normal_fragment_begin>',`
+          #include <normal_fragment_begin>
+          if(spill>.48){
+            vec3 creaseNormal=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
+            normal=normalize(mix(normal,creaseNormal,smoothstep(.48,1.,spill)*.87));
+          }
+        `);
+      }
     };
   }
   return Object.assign(g,{wind(t:number,amount:number){time.value=t+span;spill.value=amount;}});
@@ -151,12 +172,13 @@ export function landing(assets:Wardrobe) {
   for(const x of [-.15,.15])box(harness,steel(0x302921),x,-.31,.19,.066,.96,.061);
   batch(harness);
   const ball=group(scene);descentBall(ball,true);batch(ball);
-  const white=canopy(scene,0xe8e5d7,7),main=canopy(scene,0xff5a13,4.86),reserve=canopy(scene,0xe45b1c,3.29);
+  const white=canopy(scene,0xe8e5d7,7),main=canopy(scene,0xf25418,4.86),reserve=canopy(scene,0xd9521f,3.29);
   return (renderer:T.WebGLRenderer,t:number,look:Look)=>{
     const altitude=1.58+level(3.8,-9)+114*(1-ease(t,206,228));
     const landed=ease(t,217,220),deployed=ease(t,208.65,210);
     const ground=t>=220;
-    witnesses(t);furrows(altitude);
+    const settle=ease(t,227.55,230.4);
+    witnesses(t);furrows(altitude,landed,settle);
     main.visible=t>208.65;reserve.visible=t>216.8;
     white.visible=t>206.38;
     ball.position.set(-9,1.11+level(-9,-25)+108*(1-ease(t,206,217)),-25);
@@ -177,7 +199,6 @@ export function landing(assets:Wardrobe) {
     reserve.scale.setScalar(Math.max(.001,ease(t,216.8,220.5)));
     harness.position.copy(main.position);
     harness.visible=ground||look.side;
-    const settle=ease(t,227.55,230.4);
     harness.visible=harness.visible&&t<228.8;
     for(const q of [main,reserve]){
       q.scale.y*=1-.943*settle;

@@ -76,10 +76,6 @@ try {
     return peak;
   };
   await goto();
-  if(flag('record')){
-    const {record}=await import('./vostok-record.mjs');
-    await record(page,process.env.RECORD_DIR||'/tmp/vostok-frames',process.env);
-  }
   if(flag('shots')){
     const frames=[];
     const cuts=[...Array.from({length:25},(_,i)=>i*10),37,65,75,94,107.7,108.15,109,118,122,124,126,135,156,167,187,199,203,208,211,217,226,235];
@@ -101,7 +97,7 @@ try {
   if(flag('descent')){
     // After revising the curtains or suspension, preserve all earlier takes.
     const manifest=JSON.parse(readFileSync(join(dir,'frames.json'),'utf8'));
-    for (const f of manifest.frames.filter(f=>f.t>=199&&f.t<230)){
+    for (const f of manifest.frames.filter(f=>f.t>=199)){
       await seek(f.t);
       await shot(f.image.replace('.jpg',''));
       Object.assign(f,await page.evaluate(()=>window.__flight.frame));
@@ -111,6 +107,15 @@ try {
     for(const k of ['calls','triangles'])manifest.peak[k]=Math.max(peak[k],manifest.peak[k]);
     report('frames',manifest);
   }
+  if(flag('record')){
+    const {record}=await import('./vostok-record.mjs');
+    await record(page,process.env.RECORD_DIR||'/tmp/vostok-frames',process.env);
+  }
+  if(flag('takeoff')){
+    const {record}=await import('./vostok-record.mjs');
+    await record(page,process.env.TAKEOFF_DIR||'/tmp/vostok-launch',{FROM:94,TO:105,EXTERIOR:true});
+  }
+  if(flag('record')||flag('takeoff'))await page.setViewportSize({width:1920,height:1080});
   if(flag('controls')){
     clean=false;
     const turn=async()=>{

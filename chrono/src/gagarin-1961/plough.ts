@@ -15,11 +15,13 @@ const row=(x:number,z:number)=>z*9.67+x*2.01+.63*Math.sin(.41*x+.18*z)+1.18*Math
   +.76*Math.sin(z*1.3+x*.49)+.55*Math.cos(x*.97+z*.67);
 export function ploughland(scene:T.Scene,assets:Wardrobe){
   const rand=randomSequence(302);
+  const shade={value:new T.Vector2()};
   const soil=new T.MeshStandardMaterial({map:assets.maps.earth,roughness:.97,side:T.DoubleSide});
   soil.onBeforeCompile=shader=>{
+    shader.uniforms.clothShadow=shade;
     shader.vertexShader='varying vec3 fieldPos;\n'+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nfieldPos=position;');
-    shader.fragmentShader=`varying vec3 fieldPos;
+    shader.fragmentShader=`varying vec3 fieldPos;uniform vec2 clothShadow;
       float hash(vec2 s){vec3 p=fract(s.xyx*vec3(.1031,.103,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
       float plotNoise(vec2 p){
         vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -46,11 +48,22 @@ export function ploughland(scene:T.Scene,assets:Wardrobe){
       float track=abs(p.x-3.68)+abs(p.y-22.);
       loam*=.74+.26*smoothstep(.0,1.35,track);
       float distant=smoothstep(37.,98.,length(p));
-      float plot=hash(floor(vec2(.016*p.x+.003*p.y,.03*p.y+.01*p.x+.11*g)));
-      loam+=distant*mix(vec3(.074,.049,.022),vec3(.32,.31,.125),plot)*(.4+.68*g);
+      // Vary the direction of the long strips at each bend in the floodplain.
+      // No floor() on the acres: their boundaries disappear into wet ground.
+      vec2 bank=p+vec2(33.*plotNoise(p*.009),17.*plotNoise(p*.022+.56*g));
+      float land=plotNoise(bank*mat2(.011,-.014,.005,.028));
+      float fallow=smoothstep(.34,.59,land+.11*g-.08*grain);
+      float strip=.5+.5*sin(bank.y*.18+bank.x*.072+3.*land);
+      float plot=clamp(.08+.68*fallow+.16*strip+.18*plotNoise(p*.19),0.,1.);
+      loam+=distant*mix(vec3(.04,.023,.011),vec3(.20,.205,.079),plot)*(.61+.43*g);
       float bend=p.y+102.+29.*sin(.024*p.x)+19.*sin(.039*p.x);
-      float water=1.-smoothstep(3.,10.,abs(bend+2.2*grain));
-      diffuseColor.rgb=mix(loam,vec3(.23,.40,.56)*(.94+.22*grain),water);
+      float reach=abs(bend+1.7*grain);
+      loam*=.62+.38*smoothstep(3.,26.,reach+6.*g);
+      float water=1.-smoothstep(3.9,6.8+2.*g,reach);
+      float contact=clothShadow.x*(1.-smoothstep(4.2,7.65,length(p-vec2(-15.9,-25.))))+
+        clothShadow.y*(2.-smoothstep(2.,5.4,length((p-vec2(5.16,-14.44))*vec2(1.,1.32)))-
+                          smoothstep(1.5,3.7,length((p-vec2(14.35,-10.8))*vec2(1.,1.35))));
+      diffuseColor.rgb=mix(loam*(1.-.5*contact),vec3(.118,.23,.29)*(.78+.36*g+.17*grain),water);
     `);
   };
   const terrain=new T.PlaneGeometry(1,1,486,516).rotateX(-Math.PI/2);
@@ -102,13 +115,13 @@ export function ploughland(scene:T.Scene,assets:Wardrobe){
   // one depth plane per crown. Holes between twigs let the sky through.
   const bud=painted(192,256,c=>{
     const rnd=randomSequence(3802);
-    for(let i=0;i<47;i++){
-      const u=rnd(),v=rnd(),x=96+85*(v*2-1)*(.52+Math.sin(u*2.84)*.48),y=6+204*u;
-      c.strokeStyle='#6c664ecc';c.lineWidth=1.07;c.beginPath();
+    for(let i=0;i<36;i++){
+      const u=rnd(),v=rnd(),x=96+72*(v*2-1)*(.22+Math.sin(u*2.84)*.78),y=27+181*u;
+      c.strokeStyle='#45382de6';c.lineWidth=1.72;c.beginPath();
       c.moveTo(96,256);c.quadraticCurveTo(88+.4*(x-96),y+33,x,y);c.stroke();
-      for(let n=0;n<81;n++){
-        const a=rnd()*tau,r=Math.sqrt(rnd())*28;
-        c.fillStyle=['#c6bd8a','#787249','#a39d63','#74664f'][n%4];
+      for(let n=0;n<25;n++){
+        const a=rnd()*tau,r=Math.sqrt(rnd())*22;
+        c.fillStyle=['#b8ad80','#7b835a','#859564','#6b644c'][n%4];
         c.beginPath();c.ellipse(x+r*Math.sin(a),y+r*Math.cos(a),1+rnd()*1.9,2.8+rnd()*3,a,0,tau);c.fill();
       }
     }
@@ -136,18 +149,19 @@ export function ploughland(scene:T.Scene,assets:Wardrobe){
       const top=base.clone().add(new T.Vector3(rand()-.5,h,rand()-.5));
       const bark=rand()<.23?0xab9580:0x433c32;
       branch(base,top,.021*h,bark);
-      const width=.16+rand()*.25;
+      const width=.13+rand()*.43;
+      const budding=.28+.72*rand();
       for(let j=0;j<13;j++){
         const a=rand()*tau,k=.18+.77*rand(),r=h*width*(1.16-k);
         const root=base.clone().lerp(top,k);
         const b=root.clone().add(new T.Vector3(Math.cos(a)*r,h*(1-k)*(.22+rand()*.55),Math.sin(a)*r));
         branch(root,b,h*.008,bark);
         if(shoots<twigs.instanceMatrix.count){
-          const w=.092+rand()*.135;
-          obj.position.copy(b);obj.scale.set(h*w,h*(w+.093),h*w);
+          const w=(.084+rand()*.124)*budding;
+          obj.position.copy(b);obj.scale.set(h*w,h*(w+.068),h*w);
           obj.rotation.set(rand()-.5,a,rand()-.5);obj.updateMatrix();
           twigs.setMatrixAt(shoots,obj.matrix);
-          twigs.setColorAt(shoots++,colour.setHex([0xe7cfa6,0xedd389,0xe0ca8a,0xffdebd,0xc9bda5][i%5]));
+          twigs.setColorAt(shoots++,colour.setHex([0xf4d3b9,0xa6ae8b,0xdcea99,0xbaa48b,0xe0d9c3][i%5]));
         }
         for(let l=0;l<3;l++){
           const c=b.clone().add(new T.Vector3((rand()-.5)*r,h*(.02+rand()*.18),(rand()-.5)*r));
@@ -157,7 +171,8 @@ export function ploughland(scene:T.Scene,assets:Wardrobe){
     }
   }
   tree.count=count;twigs.count=shoots;brush.add(tree,twigs);
-  return (height:number)=>{
+  return (height:number,white:number,pair:number)=>{
+    shade.value.set(sm(white,.65,1),sm(pair,.65,1));
     brush.visible=true;clods.visible=straw.visible=height<69;
   };
 }
