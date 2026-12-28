@@ -1,17 +1,33 @@
 import * as T from 'three';
 import { Batch, plain, type Point } from './forms';
 import { ramp } from './moment';
-import { CLOTH_VERTEX, CLOTH_EDGE, CLOTH_ROUGH, clothPars, clothColor, clothNormal, STUFF } from '../room/cloth';
+import { CLOTH_VERTEX, CLOTH_EDGE, CLOTH_ROUGH, clothPars, clothColor, STUFF } from '../room/cloth';
 
 // L-62/P-14 use the actual hairline, material falloff and rest positions
 // from room/figure. Put them on our existing articulated bodies.
 const wool=plain.clone();
+wool.alphaToCoverage=true;
 wool.onBeforeCompile=shader=>{
+  // Use the four coverage samples of the plate for individual brow hairs.
+  // Reuse the room shader's height sample to light the slope. No second
+  // and third full evaluations of the same procedural noise per fragment.
+  const dye=clothColor(true,5)
+    .replace('if (diffuseColor.a < .06) discard;', '')
+    .replace('float h = clHeight(vRest, s, floor(vCloth.y + .5), vCloth.z, 0.);',
+      'float h = clHeight(vRest, s, floor(vCloth.y + .5), vCloth.z, 1. - smoothstep(.0012,.0026,px)); clothHeight = h * clNear;');
+  const relief=`
+    vec3 rx=dFdx(-vViewPosition), ry=dFdy(-vViewPosition);
+    vec3 ax=cross(ry,normal), ay=cross(normal,rx);
+    float area=dot(rx,ax);
+    vec2 slope=vec2(dFdx(clothHeight),dFdy(clothHeight));
+    if (abs(area)>1.e-12 && clNear>0.)
+      normal=normalize(abs(area)*normal-.76*sign(area)*(slope.x*ax+slope.y*ay));
+  `;
   shader.vertexShader=CLOTH_VERTEX.pars+' attribute float aFig;\n'+shader.vertexShader.replace(
     '#include <begin_vertex>', '#include <begin_vertex>\n'+CLOTH_VERTEX.main);
-  shader.fragmentShader=clothPars(true)+shader.fragmentShader
-    .replace('#include <color_fragment>', '#include <color_fragment>\n'+clothColor(true,7)+'\nif(diffuseColor.a<.48)discard;')
-    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n'+clothNormal(true))
+  shader.fragmentShader=clothPars(true)+'float clothHeight=0.;\n'+shader.fragmentShader
+    .replace('#include <color_fragment>', '#include <color_fragment>\n'+dye)
+    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n'+relief)
     .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n'+CLOTH_EDGE)
     .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n'+CLOTH_ROUGH);
 };

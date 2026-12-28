@@ -7,7 +7,7 @@ export interface Person {
   id:number; x:number; z:number; height:number; body:number; gaze:number;
   coat:Coat; cloth:number; hair:number; woman?:boolean; cap?:boolean; age?:number;
   pose?:'duck'|'hurry'|'shade'|'hold'|'still'|'turn'|'listen';
-  bag?:boolean; ledge?:boolean;
+  bag?:boolean; ledge?:boolean; family?:'parent'|'child';
 }
 
 export const toWorld=(u:number,v:number)=>({
@@ -43,6 +43,8 @@ export function people():Person[] {
     [-6.4,-7.14,8],[-7.27,-1.64,4],[-3.41,-2.33,4],[-10.4,-5.23,8],
     [-14.8,-2.25,6],[-19.4,-4.26,3],[8.87,-1.92,5],[13.68,-3.76,7],
     [2.65,1.14,2],[-3.46,1.52,2],[-13.47,1.21,2],[-22.4,1.5,1],
+    [5.56,1.24,3],[-9.87,1.22,3],[10.17,1.31,4],[-16.22,1.28,2],
+    [-.99,1.35,1],[1.16,1.3,1],
   ];
   for(const [u,v,n] of groups){
     for(let j=0;j<n;j++){
@@ -64,6 +66,11 @@ export function people():Person[] {
         cap:rand()<.19,woman:rand()<.34,age:rand(),pose:poses[Math.floor(rand()*poses.length)],bag:id%9===0,ledge});
     }
   }
+  // An invented family seen from behind, no reference to a named person.
+  all.push({id:all.length+1,x:-.58,z:-5.48,height:1.69,body:0,gaze:-.48,
+    coat:'wool',cloth:0x835442,hair:0x584333,woman:true,pose:'hold',family:'parent'});
+  all.push({id:all.length+1,x:-.011,z:-5.48,height:1.17,body:0,gaze:.36,
+    coat:'parka',cloth:0xb6823b,hair:0x93582c,pose:'listen',family:'child',cap:true,age:0});
   return all;
 }
 export const identity = ({id,age,woman}:Person)=>{
