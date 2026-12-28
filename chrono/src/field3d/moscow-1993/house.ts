@@ -1,11 +1,11 @@
 import * as T from 'three';
 import { Batch, random, tau, paint, tint } from './forms';
 
-// River elevation. Photo keys Ф1 (1243783, 9310041372) and Ф2 (17).
+// River elevation. Photo keys Ф1 (1243783, 9147041372) and Ф2 (17).
 // Proportions estimated from the bays and the storeys. No survey drawing.
 export const facade = { x: -14, y: -8, z: -345 };
 export function house(parent: T.Object3D) {
-  const b = new Batch(), rand = random(19931004);
+  const b = new Batch(), rand = random(19914704);
   const stone = 0xf0efeb, recess = 0xa29f99, cool = 0xc0c0b9, dark = 0x484543;
   // Short returns of the high block, projecting piers, two lights per bay.
   b.box([0,61,-19], [119,63,36], cool);
@@ -154,11 +154,11 @@ export function bank(scene: T.Scene) {
   // Crowns break up at the edge, in rusty yellows, muted green, bare tips.
   const leaves=new Batch();
   const crown=paint(128,ctx=>{
-    for(let i=0;i<3100;i++) {
+    for(let i=0;i<1470;i++) {
       const a=rand()*tau,r=Math.sqrt(rand())*58;
       const x=64+r*Math.cos(a),y=64+r*Math.sin(a);
       ctx.fillStyle='rgba(255,255,255,'+(1-r/64)+')';
-      ctx.fillRect(x,y,2+rand()*6,4);
+      ctx.fillRect(x,y,1+rand()*5,3);
     }
   });
   for(let i=0;i<75;i++){
@@ -175,7 +175,7 @@ export function bank(scene: T.Scene) {
       if(j%10===0) city.rod([x,y-4,z],[x+Math.cos(a)*r,y+h,z+Math.sin(a)*r],.07,0x372f2a,.024,4);
     }
   }
-  const trees=leaves.mesh(scene,false,new T.MeshBasicMaterial({map:crown,alphaTest:.44,vertexColors:true}));
+  const trees=leaves.mesh(scene,false,new T.MeshBasicMaterial({map:crown,alphaTest:.63,vertexColors:true}));
   const uv=new Float32Array(trees.geometry.attributes.position.count*2);
   for (let i=0;i<uv.length;i+=8) uv.set([0,1,1,1,0,0,1,0],i);
   trees.geometry.setAttribute('uv',new T.BufferAttribute(uv,2));

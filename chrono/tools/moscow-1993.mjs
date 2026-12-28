@@ -20,6 +20,7 @@ try {
   const address=server.resolvedUrls.local[0];
   page.on('request',r=>{ if(!r.url().startsWith(address) && !/^(data|blob):/.test(r.url())) errors.push(r.url()); });
   await page.goto(address+'moscow-1993.html');
+  await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok()))));
   await page.screenshot({path:process.argv[2] || 'briefs/moscow-1993/most.png',timeout:90000});
   assert.deepEqual(errors,[]);
 } finally { await browser.close(); await server.close(); }
