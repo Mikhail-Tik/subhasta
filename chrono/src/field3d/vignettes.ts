@@ -185,8 +185,12 @@ export class Vignettes {
    *  ranks leave for them (they stand in the very places of the men it takes away). Null puts them away. One such set at a time. */
   put(own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[] } | null): void {
     if (this.own && this.own.v.id !== own?.v.id) { const s = this.stands.get(this.own.v.id); if (s) { this.group.remove(s.mesh); s.dispose(); this.stands.delete(this.own.v.id); } this.building.delete(this.own.v.id); }
-    this.own = own;
+    this.own = own; this.ownFrom = null;
   }
+  private ownFrom: number | null = null;
+  private clockOf(v: Vignette, t: number): number { return this.own?.v === v && this.ownFrom !== null ? t - this.ownFrom : t; }
+  /** F-44: the seconds of the set that was put, counted from when it first stood (−1 before that) */
+  ownClock(t: number): number { return this.own && this.ownFrom !== null && this.stands.has(this.own.v.id) ? t - this.ownFrom : -1; }
   /** F-44: the set that was put is built and stands */
   get ownReady(): boolean { return !!this.own && this.stands.has(this.own.v.id); }
 
@@ -197,7 +201,8 @@ export class Vignettes {
     if (this.own) {
       const { v, p, room, books } = this.own, s = this.stands.get(v.id);
       for (const b of books) this.books.set(b.id, b);
-      if (!s) void this.build(v, p); else { s.mesh.visible = true; s.update(t); }
+      /* their doings begin when they first stand: whenever the viewer steps in, he sees them from their first second */
+      if (!s) void this.build(v, p); else { this.ownFrom ??= t; s.mesh.visible = true; s.update(t - this.ownFrom); }
       /* their spot is kept free before they are built, so that no man of the ranks is seen fading at the viewer's elbow */
       this.room.set(room.x, room.z, room.r); nearest = -1;
     }
@@ -212,7 +217,7 @@ export class Vignettes {
   /** the words being said within hearing of the eye, the nearest first */
   said(t: number, eye: THREE.Vector3): Said[] {
     const out: (Said & { d: number })[] = [];
-    for (const s of this.stands.values()) if (s.mesh.visible) for (const { f, d, x, z } of s.now(t)) {
+    for (const s of this.stands.values()) if (s.mesh.visible) for (const { f, d, x, z } of s.now(this.clockOf(s.v, t))) {
       if (!d.says) continue;
       const far = Math.hypot(x - eye.x, z - eye.z);
       if (far < HEARD) out.push({ who: f.id, text: d.says, x, y: this.o.heightAt(x, z) + (f.height ?? 1.7) + (f.wears?.hat === 'bare' ? 0.12 : 0.36), z, d: far });
@@ -224,8 +229,8 @@ export class Vignettes {
   near(t: number, eye: THREE.Vector3): Near[] {
     const out: Near[] = [];
     for (const s of this.stands.values()) if (s.mesh.visible) for (const f of s.people) {
-      const q = this.placeAt!(f, t), x = s.x + q.x, z = s.z + q.z, d = Math.hypot(x - eye.x, z - eye.z);
-      if (d < HEARD) out.push({ id: f.id, note: f.note!, at: s.now(t).find((n) => n.f === f)?.d ?? null, x, y: this.o.heightAt(x, z), z, tall: f.height ?? 1.7, d });
+      const u = this.clockOf(s.v, t), q = this.placeAt!(f, u), x = s.x + q.x, z = s.z + q.z, d = Math.hypot(x - eye.x, z - eye.z);
+      if (d < HEARD) out.push({ id: f.id, note: f.note!, at: s.now(u).find((n) => n.f === f)?.d ?? null, x, y: this.o.heightAt(x, z), z, tall: f.height ?? 1.7, d });
     }
     return out;
   }

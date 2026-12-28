@@ -298,3 +298,19 @@
    aside (the words said at his elbow stay) and come back while the pointer is at the picture's edge. Nothing is removed. */
 .cg-ranks :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-sheet,.cg-chip,.cg-switch,.eu-bar,.cg-fb,.cg-g-verse,.cg-g-caption,.cg-g-credit),.cg-ranks .cg-g-marks>:not(.cg-g-said){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
 .cg-ranks.cg-ranks-edge :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-sheet,.cg-chip,.cg-switch,.eu-bar,.cg-fb){opacity:1!important;pointer-events:auto!important;transition:opacity .25s}
+
+/* F-44, the words of the ranks (field3d/ranklife.ts). A line by the speaker's head is set as the scene's own said words are; a line said out of
+   sight stands at the edge it comes from. His own turn: lines of speech, no panel. Under them, one touch to whose words these are. */
+.cg-g-rank{position:absolute;inset:0;pointer-events:none;z-index:4}
+.cg-g-rank-line{position:absolute;margin:0;max-width:22rem;translate:-50% -100%;text-align:center;font:600 max(16px,2.1vh)/1.24 var(--serif,'Cormorant Garamond',Georgia,serif);color:#f8f1e0;text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95),0 0 12px rgba(7,9,13,.7)}
+.cg-g-rank-line[hidden]{display:none}
+.cg-g-rank-line[data-side=left]{translate:0 -50%;text-align:left;padding-left:1.1rem;border-left:1px solid rgba(212,175,55,.75)}
+.cg-g-rank-line[data-side=right]{translate:-100% -50%;text-align:right;padding-right:1.1rem;border-right:1px solid rgba(212,175,55,.75)}
+.cg-g-rank-line[data-side=behind]{translate:-50% 0;padding-bottom:.35rem;border-bottom:1px solid rgba(212,175,55,.75)}
+.cg-g-rank-choice{position:absolute;display:flex;flex-direction:column;gap:2px;width:20rem;pointer-events:auto}
+.cg-g-rank-choice[hidden]{display:none}
+.cg-g-rank-say{all:unset;cursor:pointer;padding:.32rem .1rem .32rem .9rem;border-left:1px solid rgba(255,255,255,.14);font:500 max(15px,1.9vh)/1.3 var(--sans,Manrope,system-ui,sans-serif);color:#F2ECE1;text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95),0 0 12px rgba(7,9,13,.75)}
+.cg-g-rank-say:hover,.cg-g-rank-say:focus-visible{border-left-color:#D4AF37;color:#fff}
+.cg-g-rank-tag{all:unset;position:absolute;left:50%;bottom:calc(var(--bottom) + var(--ts-h) + 4.3rem);translate:-50% 0;pointer-events:auto;cursor:pointer;font:500 10.5px/1.3 var(--mono,'JetBrains Mono',ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase;color:rgba(242,236,225,.72);text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95);border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:1px}
+.cg-g-rank-tag[hidden]{display:none}
+.cg-g-rank-tag:hover,.cg-g-rank-tag:focus-visible{color:#F2ECE1;border-bottom-color:#D4AF37}

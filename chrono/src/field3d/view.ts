@@ -70,6 +70,7 @@ import { batteryFloorMaterial, batteryStrips } from './battery-floor';
 import { Vignettes } from './vignettes';
 import { COMPANIES, type Place, placeIn, postPlace } from './ranks';
 import type { Self } from './self';
+import type { RankLife } from './ranklife';
 import type { HandsData } from './shared/hands';
 /** F-44: the eye of a man who stands in the ranks, m over the ground */
 const RANKS_EYE = 1.64, RANKS_NEAR = 0.12;
@@ -2788,12 +2789,17 @@ export class FieldView {
       const c = m.company(place, o);
       this.vignettes?.put({ v: c.v, books: c.books, p: { x: place.me.x, z: place.me.z }, room: place.room });
       /* his own hands and musket: read when he first stands in the ranks */
-      const [hands, { Self }, { SHAPES }, { ON_FIELD }] = await Promise.all([import('./shared/hands.generated.json'), import('./self'), import('./room/props'), import('./vignettes')]);
+      const [hands, { Self }, { SHAPES }, { ON_FIELD }, { RankLife }] = await Promise.all([import('./shared/hands.generated.json'), import('./self'), import('./room/props'), import('./vignettes'), import('./ranklife')]);
       const piece = FIREARMS[c.own.piece], shape = SHAPES[c.own.piece];
       if (this.ranks?.place !== place || this.dead || !piece || !shape || !this.light) return;
       this.self?.dispose();
       this.self = new Self({ hands: hands.default as unknown as HandsData, light: { uniforms: this.light, ...ON_FIELD }, musket: shape(1), piece, cloth: c.own.cloth, cuff: c.own.cuff, eye: RANKS_EYE });
       this.self.group.visible = false; this.scene.add(this.self.group);
+      /* what is said in the ranks as it reaches him, and what he does with it */
+      this.rankLife?.dispose();
+      this.rankLife = new RankLife({ layer: this.layer, host: this.o.host, camera: this.camera, life: c.life, mine: new Set(c.v.people.map((f) => f.id)),
+        said: () => this.vignettes?.said(this.told, this.camera.position) ?? [], near: () => this.vignettes?.near(this.told, this.camera.position) ?? [],
+        open: (id) => { this.picked = { kind: 'near', id }; this.drawPick(); } });
     });
     document.documentElement.classList.add('cg-ranks');
     this.o.host.addEventListener('pointermove', this.ranksEdge);
@@ -2804,6 +2810,7 @@ export class FieldView {
     if (!this.ranks) return;
     this.ranks = null; this.vignettes?.put(null);
     this.self?.dispose(); this.self = null;
+    this.rankLife?.dispose(); this.rankLife = null;
     document.documentElement.classList.remove('cg-ranks', 'cg-ranks-edge');
     this.o.host.removeEventListener('pointermove', this.ranksEdge);
   }
@@ -2817,8 +2824,9 @@ export class FieldView {
     const gone = r.row < 0 ? minute < r.from || minute >= r.to : !pose || !(pose.alive > 0) || pose.form !== r.form || Math.hypot(pose.x - r.x, pose.z - r.z) > 0.3;
     if (gone || this.rig.mode !== 'walk' || (r.there && far > 0.9)) { this.leaveRanks(); return; }
     if (this.self) { this.self.group.visible = r.there; if (r.there) this.self.update(c, r.place.bearing, this.ground!.heightAt(c.x, c.z), this.told); }
+    this.rankLife?.update(r.there && this.vignettes ? this.vignettes.ownClock(this.told) : -1);
   }
-  private self: Self | null = null;
+  private self: Self | null = null; private rankLife: RankLife | null = null;
   /** The clock was moved (F-40): the viewer's hits are undone — the men he brought down stand in their ranks again, the falls
    *  his shots brought forward come at their own seconds — and the day runs as its records have it. */
   private undoShots(): void {

@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AHEAD, CLEAR, COMPANIES, FILE, frameOf, type Mate, mateAt, own01, placeIn, postPlace, RANK, REACH } from '../src/field3d/ranks';
-import { company, POSTS } from '../src/data/stories/ranks-borodino-1812';
+import { company, POSTS, TOLSTOY } from '../src/data/stories/ranks-borodino-1812';
+import { VIGNETTES } from '../src/data/stories/borodino-1812';
 import { SOURCES } from '../src/data/stories/borodino-1812';
 import { withStories } from '../src/core/stories';
 import { MAX_PEOPLE } from '../src/types/sandbox';
@@ -61,8 +62,9 @@ describe('the men about him at Borodino', () => {
     expect(Object.keys(COMPANIES)).toEqual(['borodino']);
   });
 
-  it('every man is ours and says so; no two are alike; nobody speaks words no source has', () => {
-    const { people } = c.v, ids = new Set(people.map((f) => f.id)), books = new Set<string>(SOURCES.map((s) => s.id));
+  it('every man is ours and says so; no two are alike; every word is either composed and called so, or the novel\'s and called so', () => {
+    const { people } = c.v, ids = new Set(people.map((f) => f.id)), books = new Set<string>(c.books.map((s) => s.id));
+    expect(c.books).toEqual([...SOURCES, TOLSTOY]);
     expect(ids.size).toBe(people.length); expect(people.length).toBe(place.mates.length + 1); expect(people.length).toBeLessThanOrEqual(MAX_PEOPLE);
     for (const f of people) {
       expect(f.dress).toBe('grenadier-coat-1812'); expect(f.note.evidence).toBe('reconstruction'); expect(f.note.basis, f.id).toMatch(/наш/);
@@ -78,14 +80,29 @@ describe('the men about him at Borodino', () => {
     expect(told.length).toBe(people.length);
     const doings = told.flatMap((f) => f.does ?? []);
     expect(doings.length).toBeGreaterThan(30);
-    for (const d of doings) { expect(d.says, d.note.text).toBeUndefined(); expect(d.note.evidence).toBe('reconstruction'); expect(d.note.provenance.length).toBeGreaterThan(0); }
+    const spoken = doings.filter((d) => d.says);
+    expect(spoken.length).toBeGreaterThanOrEqual(9);
+    for (const d of doings) {
+      expect(d.note.provenance.length).toBeGreaterThan(0);
+      if (!d.says) { if (d.note.evidence !== 'reconstruction') expect(d.note.basis).toMatch(/Слова из романа/); continue; }
+      /* short and plain: a phrase, no figure, in «ёлочки» */
+      expect(d.says, d.says).toMatch(/^«[^»]{3,40}»$/); expect(d.says).not.toMatch(/\d/);
+      if (c.life.novel.includes(d.says)) {
+        expect(d.note.evidence).toBe('mentioned'); expect(d.note.basis).toMatch(/Слова из романа: [^.]*Л\. Н\. Толстого \(«Война и мир», т\. 3, ч\. 2, гл\. XXXI; ПСС, т\. 11, с\. 234\)\. Роман, не свидетельство; сюда перенесено нами\./);
+        expect(d.note.provenance[0]).toMatchObject({ sourceId: 'tolstoy-pss-11', citationDetail: 'с. 234', certainty: 'V' });
+      } else { expect(d.note.evidence).toBe('reconstruction'); expect(d.note.basis, d.says).toMatch(/Слова сочинены нами: что говорили в этой шеренге, никто не записал\./); }
+    }
+    /* both of the novel's lines are said, and nothing else is called the novel's */
+    expect(spoken.filter((d) => c.life.novel.includes(d.says!)).map((d) => d.says).sort()).toEqual([...c.life.novel].sort());
+    expect(c.life.novel).toEqual(['«Что, знакомая?»', '«Своё дело гляди.»']);
+    expect(TOLSTOY.url).toMatch(/^https:\/\/tolstoy\.ru\//);
     /* each of the men who have no part in a story waits his own time and then does a thing of his own */
     const idle = told.filter((f) => !f.part);
     expect(new Set(idle.map((f) => f.does![0]!.for)).size).toBe(idle.length);
   });
 
   it('the neighbour on the left crosses himself, as Любенков saw soldiers do that day; a non-commissioned officer walks before the front', () => {
-    const left = mateAt(place.mates, -FILE, 0)!, cross = c.v.tales.stories.find((s) => s.id === 'cross')!, role = cross.cast[`r${left.row}m${left.man}`]!;
+    const left = mateAt(place.mates, -FILE, 0)!, cross = c.v.tales.stories.find((s) => s.id === 'rank')!, role = cross.cast[`r${left.row}m${left.man}`]!;
     expect(role.steps.some((s) => typeof s.does === 'object' && s.does.act === 'cross-self')).toBe(true);
     expect(cross.tells.provenance[0]).toMatchObject({ sourceId: 'lyubenkov1837', citationDetail: 'с. 37' }); expect(cross.tells.basis).toContain('«солдаты перекрестились»');
     /* he looks at the viewer once */
@@ -94,7 +111,36 @@ describe('the men about him at Borodino', () => {
     expect(unter.note.basis).toMatch(/не записано/);
     /* his way lies before the front rank and behind nothing: between the rank and whatever stands before it */
     for (const s of walk.steps) for (const [x, z] of s.by ?? []) expect(frameOf({ x: 0, z: 0, yaw: place.me.yaw }, { x, z }).behind).toBeCloseTo(-RANK - 1.35, 5);
-    expect(c.v.tales.stories.map((s) => s.id)).toEqual(['cross', 'cross-too', 'smoke', 'word', 'unter']);
+    expect(c.v.tales.stories.map((s) => s.id)).toEqual(['rank', 'cross-too', 'rusk', 'duck', 'unter']);
+    /* nobody has two parts: a figure is in one small story */
+    const cast = c.v.tales.stories.flatMap((s) => Object.keys(s.cast));
+    expect(new Set(cast).size).toBe(cast.length);
+  });
+
+  it('a rumour comes along the rank from the left, is said to the viewer, and he is asked about it: only what he has seen or heard is his to say', () => {
+    const r = c.life.rumour!, ids = new Set(c.v.people.map((f) => f.id)), M = (f: number, k: number): string => { const m = mateAt(place.mates, f * FILE, k * RANK)!; return `r${m.row}m${m.man}`; };
+    expect(r).toMatchObject({ id: 'count', fact: 'count', round: 600 });
+    expect(r.pass.who).toBe(M(1, 0)); expect(r.ask.who).toBe(M(1, 0)); expect(r.after.map((a) => a.who)).toEqual([M(1, 0), M(2, 0)]);
+    for (const who of [r.pass.who, r.ask.who, ...r.after.map((a) => a.who)]) expect(ids.has(who)).toBe(true);
+    /* the scene's own script says it along the rank before it is his: third from him, second, the neighbour — to him */
+    const rank = c.v.tales.stories.find((s) => s.id === 'rank')!, at = (who: string, text: string): number => rank.cast[who]!.steps.find((s) => typeof s.does === 'object' && s.does.says === text)!.t;
+    expect(at(M(-3, 0), '«Слышь, граф по рядам идёт.»')).toBe(40); expect(at(M(-2, 0), '«Граф идёт. Передай.»')).toBe(44); expect(at(M(-1, 0), '«Граф обходит. Передай дальше.»')).toBe(48);
+    expect(r.heard).toBeGreaterThan(48); expect(r.pass.from).toBeGreaterThan(r.heard); expect(r.pass.to).toBeLessThanOrEqual(r.after[0]!.from);
+    expect(r.after[0]!.from).toBeLessThan(r.after[1]!.from); expect(r.after[1]!.to).toBeLessThan(r.ask.from); expect(r.ask.to).toBeLessThan(96);
+    /* the men on his right turn their heads the same way whatever he did: only their words are his doing */
+    const right = rank.cast[M(1, 0)]!.steps, turns = (t: number) => right.find((s) => s.t === t)!;
+    expect(turns(50).face).toEqual([0, 0]); expect(turns(60).face).toBe(M(2, 0)); expect(turns(70).face).toEqual([0, 0]);
+    for (const t of [60, 70]) expect((turns(t).does as { says?: string }).says).toBeUndefined();
+    /* the lines that are his doing: short, plain, no figure */
+    const lines = [r.pass.say, ...r.after.flatMap((a) => [a.passed, a.kept]), r.ask.line, ...r.ask.answers.flatMap((a) => [a.say, a.reply]), r.ask.silent.reply];
+    for (const l of lines) { expect(l.length, l).toBeLessThanOrEqual(48); expect(l).not.toMatch(/\d/); }
+    expect(r.ask.answers.map((a) => a.needs)).toEqual(['seen', 'heard']);
+    /* the one he must have looked at stands in the small scene at the flèches, in the same hours */
+    const scene = VIGNETTES.find((v) => v.id === 'borodino-fleches')!;
+    expect(scene.people.some((f) => f.id === r.sight.who)).toBe(true); expect(scene.from).toBeLessThanOrEqual(POSTS[0]!.from); expect(scene.to).toBeGreaterThanOrEqual(POSTS[0]!.to);
+    /* a place with no room for the rumour has none, and the men still stand */
+    const few = company({ ...place, mates: place.mates.filter((m) => Math.abs(m.right) < 0.3) }, { unit: 'u', files: 1, ranks: 3 });
+    expect(few.life.rumour).toBeNull(); expect(few.v.people.length).toBeGreaterThan(1);
   });
 
   it('his own: the infantry musket of 1808 and the coat\'s own cloth and cuff', () => {

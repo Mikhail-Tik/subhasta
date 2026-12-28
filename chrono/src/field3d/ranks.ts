@@ -9,6 +9,7 @@
    Here: which man the viewer is, who stands about him, and the spot. Pure reckoning (tests/ranks.test.ts). Who they are, what they
    do and what it rests on is the battle's own data (data/stories/ranks-<battle>.ts). */
 import type { Vignette } from './vignettes';
+import type { Rumour } from '../story/ranks/rumour';
 
 /** A man of the ranks where the army has him (field3d/hit.ts `menNear`): the unit's row, his number in it, his place on the ground
  *  (m, x to the east, z to the south), the compass bearing he faces (radians) and his rank, 0 the front one. */
@@ -101,6 +102,9 @@ export interface Company {
   v: Vignette; books: readonly { id: string; title: string; url: string }[];
   /** the viewer's own: the shape of the piece he leans on (field3d/musket.ts FIREARMS), the cloth of his sleeve and the facing of his cuff */
   own: { piece: string; cloth: number; cuff: number };
+  /** what is said among them that depends on the viewer (story/ranks/rumour.ts), which of the lines are a novel's own words, and how the two kinds
+   *  of words are named on the screen */
+  life: { rumour: Rumour | null; novel: readonly string[]; composed: string; quoted: string };
 }
 export interface CompanyOf { company(place: Place, o: { unit: string; files: number; ranks: number }): Company; POSTS: readonly Post[] }
 /** the battles whose ranks have such people */
