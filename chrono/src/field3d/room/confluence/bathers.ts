@@ -279,12 +279,13 @@ function person(b:Batch, f:Figure, fine:boolean) {
   }
   // Keep the whole body below the surface, even at neck depth.
   const deep=depth>1.03;
-  if(walking)b.stride=-5;
+  if(walking)b.stride=woman?-6:-5;
   b.add(surface(deep?10:22,deep?4:13,(u,v)=>{
     const a=tau*u, w=.159+.01*sin(11*a+v*3)+(.042+.024*cos(seed))*(1-v);
     const y=(woman?.13:.62)+(woman?.84:.35)*v-.062*sin(seed)*(1-v);
-    return [cos(a)*w,y+.018*sin(a*3+seed)*(1-v),sin(a)*w*.75];
-  },(u,v)=>.82+.2*sin(11*u*tau+v*3)),cloth);
+    const ease=walking&&woman?.052*(1-v):0;
+    return [cos(a)*(w+ease),y+.018*sin(a*3+seed)*(1-v),sin(a)*(w*.75+ease)];
+  },(u,v)=>.82+.2*sin(11*u*tau+v*3),walking&&woman?{around:15,least:9}:{}),cloth);
   b.stride=0;
   if(seed%4!==1){
     const width=seed%3===1?.019:.039;
@@ -380,6 +381,14 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           float swing=(tag<3.5?1.:-1.)*stride;
           transformed.z+=swing*(1.-smoothstep(.77,1.31,rest.y))*.78;
           transformed.y+=swing*swing*.32*(1.-smoothstep(.77,1.31,rest.y));
+        } else if(tag>5.5) {
+          // Let the long hem wrap both shins and follow the leading knee.
+          // Pulling the entire hem forward exposes the trailing calf.
+          float reach=abs(stride)*lower;
+          transformed.z-=stride*lower*clamp(7.*position.x,-1.,1.)*.75;
+          transformed.z+=clamp(10.*position.z,-1.,1.)*(.61*reach+.043*lower);
+          transformed.z-=.39*lower*(1.-lower);
+          transformed.y+=.097*reach;
         } else if(tag>4.5) {
           transformed.z+=stride*lower*clamp(-position.x*11.,-1.,1.)-.097*lower;
           transformed.y+=lower*abs(stride)*.17;
