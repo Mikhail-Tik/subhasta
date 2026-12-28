@@ -217,6 +217,19 @@ describe('G-1 · hooves at the fires', () => {
     expect(sentry.since).toBe(-1);
   });
 
+  it('reaches the five other listeners on the field and beside the wagons', () => {
+    const j = new Journey(items);
+    for (const [job, start] of [['warm', 0], ['call', 0], ['mend', 1.15], ['shoulder', 1.66], ['listen', 1.32]] as const) {
+      const pose = (t: number) => {
+        if (job === 'shoulder' || job === 'listen') visit(j, 'road', t);
+        else j.start('gallop', t);
+        return j.ride.reactions.people.find(p => p.job === job)!.value;
+      };
+      expect(pose(start)).toBeLessThan(.25);
+      expect(pose(start + .75)).toBeGreaterThan(.8);
+    }
+  });
+
   it('plays the gestures through real approaches and restores the recording marks on seek', () => {
     const j = new Journey(items);
     visit(j, 'sentry', 1.8);

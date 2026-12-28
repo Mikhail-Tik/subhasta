@@ -29,6 +29,11 @@ const marks = {
   sentry: [1.026, 1.39, -2.99, 3.39, 1.076, -4.61, 44],
   listen: [-7.43, .79, -11.01, -5.21, .834, -12.42, 39],
   sleep: [3.49, 1.23, -2.684, 1.94, 1.008, -2.748, 39],
+  warm: [2.39, 1.316, -3.23, 3.76, 1.21, -2.17, 40],
+  call: [1.31, 1.26, -10.82, 3.08, 1.27, -9.36, 38],
+  belt: [5.6, .74, -13.46, 4.09, .347, -13.09, 39],
+  shoulder: [5.62, .753, -13.11, 7.51, .613, -14.81, 42],
+  hear: [6.85, 1.13, -9.06, 5.48, .99, -10.58, 39],
 };
 type Mark = keyof typeof marks;
 
@@ -107,8 +112,11 @@ export async function startCourier(host: HTMLElement) {
     const [mode, angle] = view.split('-');
     journey.reset();
     paused = true;
-    observer = mode === 'sentry' || mode === 'listen' || mode === 'sleep' ? mode : undefined;
     riding = isGait(mode) || isVisit(mode) || mode === 'mount';
+    // Optional bystander mark on the same ride, e.g. gallop-belt.
+    // No separate animation or contact clock for a close-up.
+    const mark = angle || mode;
+    observer = riding && Object.hasOwn(marks, mark) ? mark as Mark : undefined;
     if (isGait(mode)) journey.start(mode, t, angle);
     else if (isVisit(mode)) visit(journey, mode, t);
     else if (mode === 'mount') journey.advance(t);
