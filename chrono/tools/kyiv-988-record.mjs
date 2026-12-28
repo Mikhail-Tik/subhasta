@@ -19,6 +19,10 @@ export async function record(page,root) {
   action('birches',48.5);action('talk',6);action('act',4.5);
   action('next',52.5);action('talk',6);action('act',4.5);
   action('next',14);action('shoes',3);action('touch',4);action(end,19);
+  // Traverse the unchanged path before the cut. Keep both sides of each
+  // button press so a meeting is reached before its controls are used.
+  const offset=process.argv.includes('--last-minute')?length-60*fps:0;
+  if(offset<0)throw Error('Path is shorter than one minute');
   const start=await page.evaluate(()=>{
     // Keep the two audio loops and the Web Audio Foley in step with slow
     // offscreen rendering. Capture the game's actual buffer envelopes offline.
@@ -41,6 +45,7 @@ export async function record(page,root) {
   const rows=[];
   let maxCalls=0,maxTris=0;
   for(let i=0;i<length;i++) {
+    if(i<offset && !marks.has(i) && !marks.has(i+1))continue;
     const row=await page.evaluate(async({i,now,cmd})=>{
       window.tick=i;
       if(cmd){
@@ -59,23 +64,27 @@ export async function record(page,root) {
       if(canvas.dataset.frame===old)throw Error('Missed frame '+i);
       const {mode,meeting,end}=document.querySelector('.river-view').dataset;
       return {mode,meeting,end,triangles:+canvas.dataset.triangles,calls:+canvas.dataset.calls,volume:window.sound.tracks.map(a=>a.volume)};
-    },{i,now:start+i*1000/fps,cmd:marks.get(i)});
+    },{i:i-offset,now:start+i*1000/fps,cmd:marks.get(i)});
+    if(i<offset)continue;
     const frame=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:94,fromSurface:true});
-    writeFileSync(join(dir,String(i).padStart(5,'0')+'.jpg'),Buffer.from(frame.data,'base64'));
+    writeFileSync(join(dir,String(i-offset).padStart(5,'0')+'.jpg'),Buffer.from(frame.data,'base64'));
     maxCalls=Math.max(maxCalls,row.calls);maxTris=Math.max(maxTris,row.triangles);
     if(i%(fps*5)===0||marks.has(i)||row.calls>200||row.triangles>3000000)
       console.log(new Date().toISOString().slice(11,23),i,i/fps,row.mode,row.meeting,row.end,row.calls,row.triangles);
     rows.push(row);
   }
-  const report={length,fps,seconds:length/fps,maxCalls,maxTris,actions:[...marks],rows};
+  length-=offset;
+  const actions=[...marks].filter(([frame])=>frame>=offset).map(([frame,name])=>[frame-offset,name]);
+  if(actions[0][0]>0)actions.unshift([0,'continuation']);
+  const report={length,fps,seconds:length/fps,maxCalls,maxTris,actions,rows};
   writeFileSync(join(dir,'frames.json'),JSON.stringify(report));
   if(rows.at(-1).end!==end)throw Error('Missed ending');
   if(fps>1){
-    const audio=await page.evaluate(async({fps,length,volumes})=>{
+    const audio=await page.evaluate(async({fps,length,volumes,offset})=>{
       // Disconnect the live tap before rendering the captured one-shots.
       // Replaying a buffer must never append it back to this same queue.
       window.sound.stop();
-      const tracks=window.sound.tracks,events=window.sound.events.slice();
+      const tracks=window.sound.tracks,events=window.sound.events.filter(e=>e.frame>=0);
       if(tracks.length!==2)throw Error('Missing layers');
       if(!events.length||events.length>length)throw Error('Check captured audio events: '+events.length);
       const ctx=new OfflineAudioContext(1,Math.round(24000*length/fps),24000);
@@ -84,7 +93,7 @@ export async function record(page,root) {
         const s=ctx.createBufferSource(),gain=ctx.createGain();
         s.buffer=await ctx.decodeAudioData(data);s.loop=true;
         for(let i=0;i<length;i++)gain.gain.linearRampToValueAtTime(volumes[i][index],i/fps);
-        s.connect(gain).connect(ctx.destination);s.start(0);
+        s.connect(gain).connect(ctx.destination);s.start(0,(offset/fps)%s.buffer.duration);
       }
       for(const {frame,buffer} of events){
         const d=buffer.duration,t=frame/fps;
@@ -100,7 +109,7 @@ export async function record(page,root) {
       const samples=Int16Array.from(out,v=>Math.max(-32767,Math.min(32767,Math.round(v*30000))));
       window.mixBytes=new Uint8Array(samples.buffer);
       return {bytes:window.mixBytes.length,events:events.length,rate:ctx.sampleRate};
-    },{fps,length,volumes:rows.map(r=>r.volume)});
+    },{fps,length,offset,volumes:rows.map(r=>r.volume)});
     const pcm=[];
     for(let start=0;start<audio.bytes;start+=245760){
       const part=await page.evaluate(start=>{
@@ -115,7 +124,7 @@ export async function record(page,root) {
     writeFileSync(join(dir,'track.pcm'),wav);
     const out=spawnSync('ffmpeg',['-loglevel','error','-y','-framerate',String(fps),'-i',join(dir,'%05d.jpg'),
       '-f','s16le','-ar','24000','-ac','1','-i',join(dir,'track.pcm'),'-threads','3','-c:v','libx264','-preset','fast',
-      '-crf','19','-maxrate','2950k','-bufsize','5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','96k',join(root,'put.mp4')],{stdio:'inherit'});
+      '-crf',offset?'16':'19','-maxrate',offset?'6100k':'2950k','-bufsize',offset?'12200k':'5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','96k',join(root,'put.mp4')],{stdio:'inherit'});
     if(out.status!==0)throw Error('ffmpeg failed');
     // Preserve the start of every action and the peaks across its entire
     // interval. The raw per-frame table stays in FRAMES for close inspection.
