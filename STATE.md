@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v354 (28 Dec 2026): ChronoGlobe — LAB-5, the laboratory's winter yard after review** (lane LAB, Claude). Drifts along the fence and banks thrown off the
+  paths instead of round heaps; the roof has thawed round the chimney (ours); far bare trees keep their twigs instead of closing into brown "leaves"
+  (`LEAF_CUT_GLSL`, every winter scene); a mound under 30 m has no creases to its middle. The experiment is dated "1756" only (the report names no month),
+  and the laboratory's window shows the same yard. Descent rung «Стол»: «Лаборатория, 1756». Not checked: a real graphics card.
 - **v353 (28 Dec 2026): ChronoGlobe — L-96, horses without riders** (codex-opus; code `c3980267`, `def384b5`, docs `cd5e27b4`; the author: «передать реальное поле боя»). After L. Roth von Schreckenstein, an eyewitness (Münster, 1855, p. 101, note 71): about every third rider who falls falls alone, and his horse keeps its place in the squadron with the saddle empty. A horse that is hit falls on its side with its legs bent, the rider beside it, and there is a soft shadow under all the fallen. How many and which is marked as our reconstruction. Not shown: horses loose between the lines. Next: the horse at a stand (L-97).
 - **v352 (28 Dec 2026): ChronoGlobe — LAB-2, the sealed vessel of 1756 with an exam task done by hand, and LAB-4, the quarter round the
   laboratory's yard** (lane LAB, Claude). `#lomonosov`: copper sealed in glass against lead of its weight; after the fire the scales stand as they stood,
