@@ -236,7 +236,9 @@ if step == 'live':
         bm.free()
         o.parent = None
         o.matrix_world = Matrix()
-    K = {'handL': 1.5, 'handR': 1.5, 'sleeveL': .55, 'sleeveR': .55, 'dish': 1.6, 'tare': 1.2, 'pan': 1.2, 'spoon': 1.6, 'beam': 1.3, 'tongs': .8}
+    clears = [o for o in objs if o.data.materials[0].name == 'clear']      # glass carries no map
+    objs = [o for o in objs if o not in clears]
+    K = {'handL': 1.5, 'handR': 1.5, 'sleeveL': .55, 'sleeveR': .55, 'dish': 1.6, 'tare': 1.2, 'pan': 1.2, 'spoon': 1.6, 'beam': 1.3, 'tongsA': .8, 'tongsB': .8, 'lead': 1.4}
     unwrap(objs, lambda o: K.get(o['item'], 1.8) * (1.6 if o['item'].startswith('sleeve') and len(o.data.polygons) < 9000 else 1), .0012)
     blob = Blob()
     names = sorted({o['item'] for o in objs})
@@ -264,6 +266,10 @@ if step == 'live':
             some = [o for o in mine if (o.data.materials[0]['metal'] > .5) == (kind == 'metal')]
             if some:
                 write(blob, {'item': n, 'kind': kind}, [arrays(o, origin, w) for o in some], w is not None)
+    for n in sorted({o['item'] for o in clears}):
+        write(blob, {'item': n, 'kind': 'glass', 'mat': 'clear', 'tint': '%06x' % int(bpy.data.materials['clear']['tint'])}, [arrays(o, info['items'][n]['origin']) for o in clears if o['item'] == n])
+    for o in clears:
+        bpy.data.objects.remove(o)
     json.dump({'parts': blob.parts, 'items': info['items'], 'rig': rigged}, open(f'{W}/live.json', 'w'))
     open(f'{W}/live.bin', 'wb').write(blob.b)
     print(len(blob.parts), 'parts', len(blob.b) // 1024, 'KB', sum(p['indices'] for p in blob.parts) // 3, 'triangles', names)

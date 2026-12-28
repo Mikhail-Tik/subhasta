@@ -21,6 +21,7 @@ export function sound() {
   };
   return {
     wake,
+    stop(): void { void ac?.close(); ac = null; },
     clink(loud: number, freq: number): void {
       if (!ac || !out) return;
       const t = ac.currentTime;
@@ -35,6 +36,12 @@ export function sound() {
     scrape: (loud: number): void => burst(.16, 2600, 1.4, loud * .5),
     scratch: (): void => burst(.05 + Math.random() * .05, 4200, 1.2, .05),
     pour(dt: number): void { if (Math.random() < dt * 40) burst(.04, 5200 + Math.random() * 1800, 2.2, .10); },
+    /** air through a narrow neck: a whistle in the rush, falling as it spends itself */
+    hiss(dt: number, loud: number): void {
+      if (Math.random() < dt * 60) { burst(.09, 2300 + 2600 * loud, 9, .20 * loud); burst(.07, 6200, .9, .16 * loud); }
+    },
+    /** the vessel goes: «with a noise like the report of a gun» (Boyle) */
+    crack(): void { burst(.05, 1400, .5, 1.6, 'highpass'); burst(.35, 320, .7, 1.2, 'lowpass'); for (let i = 0; i < 6; i++) setTimeout(() => burst(.05, 5200 + Math.random() * 3000, 6, .22), 60 + Math.random() * 480); },
     /** now and then a coal cracks, louder nearer to it */
     step(t: number, near: number): void { if (t > next) { next = t + .08 + Math.random() * .8; burst(.02 + Math.random() * .03, 900 + Math.random() * 2600, 1.6, (.05 + .16 * Math.random() ** 3) * near); } },
   };

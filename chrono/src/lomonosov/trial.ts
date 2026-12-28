@@ -1,5 +1,6 @@
 import { AR } from './chemistry';
 import { COPPER, type Experiment } from './experiments';
+import { LEAD, TIP, Vessel } from './vessel';
 
 /* The experiment itself, apart from the picture: what is where, how hot, how much has burnt, what the scales feel. Nothing here
    knows what the viewer ought to do. Masses in grains, temperatures in degrees C, time in seconds of the viewer's own clock. */
@@ -15,7 +16,9 @@ export const HASTE = 90;
 export const SPOONFUL = 36;
 const DISH = 88;                      // the two dishes are a pair
 
-export interface Entry { grains: number; burnt: boolean; hot: boolean }
+/** what an honest reading was made of, for whoever wants to take it apart: metal weighed at first, oxygen come to it, what fell, what the heat hid */
+export interface Sum { metal: number; came: number; fell: number; hid: number }
+export interface Entry { grains: number; burnt: boolean; hot: boolean; vessel?: 'sealed' | 'fired' | 'open'; sum?: Sum }
 
 export class Trial {
   cup = 420; spoon = 0; copper = 0; oxygen = 0; spilt = 0;
@@ -25,10 +28,15 @@ export class Trial {
   tilt = 0; swing = 0;                // the beam: radians, the right-hand pan down is positive
   private still = 0;                  // how long the beam has stood level, so that swinging past does not count
   notes: Entry[] = [];
+  vessel: Vessel; lead: 'table' | 'left' | 'hand' = 'table';
+  /** the tip lies in the right pan */
+  tip = false;
+  private came = 0; private fell = 0;
 
   /** the oxygen that so much metal takes when it burns through */
   private needs(metal: number): number { const m = this.of.matter; return metal / m.ar * m.takes * AR.O; }
   constructor(readonly of: Experiment = COPPER) {
+    this.vessel = new Vessel(of);
     this.spots = Object.fromEntries(Object.keys(WEIGHTS).map((k) => [k, 'box'])) as Record<Weight, Spot>;
     for (const k of of.start) this.spots[k] = 'left';
   }
@@ -41,7 +49,9 @@ export class Trial {
   lift(t: number): number { return this.place === 'pan' ? Math.max(0, this.heat - 45) / 780 * (1.1 + .5 * Math.sin(t * 2.3) + .3 * Math.sin(t * 5.1 + 1)) : 0; }
   /** right pan less left pan, grains */
   odds(t = 0): number {
-    return (this.place === 'pan' ? DISH + this.load - this.lift(t) : 0) + this.on('right') - DISH - this.on('left');
+    const v = this.vessel;
+    return (this.place === 'pan' ? DISH + this.load - this.lift(t) : 0) + (v.place === 'pan' ? LEAD + v.gain - (v.sealed ? 0 : TIP) - v.lift(t) : 0) + (this.tip ? TIP : 0) + this.on('right')
+      - DISH - this.on('left') - (this.lead === 'left' ? LEAD - DISH : 0);
   }
 
   scoop(): boolean {
@@ -67,23 +77,44 @@ export class Trial {
   jolt(what: 'spoon' | 'dish', n: number): number {
     if (what === 'spoon') { const k = Math.min(this.spoon, n); this.spoon -= k; this.spilt += k; return k; }
     const k = Math.min(1, n / Math.max(this.load, 1e-9)), gone = this.load * k;
-    this.copper *= 1 - k; this.oxygen *= 1 - k; this.spilt += gone;
+    this.copper *= 1 - k; this.oxygen *= 1 - k; this.spilt += gone; this.fell += gone;
     return gone;
   }
   /** the crust is broken and fresh copper meets the air */
   stir(): void { this.crust *= .25; }
   put(place: Place): void { this.place = place; }
   /** what the weights in the left pan say, if the scales stand level: to half a grain, the least weight in the box being one */
-  level(): number | null { return this.place === 'pan' && this.still > .35 ? this.on('left') - this.on('right') : null; }
+  level(): number | null { return this.loaded && this.still > .35 ? this.on('left') - this.on('right') : null; }
+  /** something stands on the right pan to be weighed */
+  get loaded(): boolean { return this.place === 'pan' || this.vessel.place === 'pan'; }
+  /** nothing hinders setting a thing there */
+  get free(): boolean { return !this.loaded; }
+  /** the tip is broken off over the pan and stays in it: Lavoisier too kept his «as part of the weight» */
+  snap(): void { this.vessel.open(); this.tip = true; this.swing += .05; }
+  /** another vessel stands sealed on the straw */
+  renew(): void { this.vessel = new Vessel(this.of); this.tip = false; }
   /** written down only when the scales agree */
   note(): Entry | null {
     const g = this.level();
-    if (g === null || g <= 0) return null;
-    const e = { grains: g, burnt: this.oxygen > .5, hot: this.heat > 60 }, last = this.notes[this.notes.length - 1];
-    if (last && last.grains === e.grains && last.burnt === e.burnt && last.hot === e.hot) return last;
+    if (g === null) return null;
+    const v = this.vessel, last = this.notes[this.notes.length - 1];
+    let e: Entry;
+    if (v.place === 'pan') e = { grains: g, burnt: v.oxygen > .2, hot: v.heat > 60, vessel: v.sealed ? v.oxygen > .2 ? 'fired' : 'sealed' : 'open' };
+    else {
+      if (g <= 0) return null;
+      e = { grains: g, burnt: this.oxygen > .5, hot: this.heat > 60 };
+      const first = this.notes.find((n) => !n.vessel && !n.burnt);
+      if (!first) this.came = this.fell = 0;
+      else if (e.burnt) e.sum = { metal: first.grains, came: this.came, fell: this.fell, hid: this.lift(0) };
+    }
+    if (last && last.grains === e.grains && last.burnt === e.burnt && last.hot === e.hot && last.vessel === e.vessel) return last;
     this.notes.push(e);
     return e;
   }
+  first(): Entry | undefined { return this.notes.find((n) => !n.vessel && !n.burnt); }
+  /** the last cool weighing of the burnt metal in the open dish */
+  after(): Entry | undefined { return [...this.notes].reverse().find((n) => !n.vessel && n.burnt && !n.hot); }
+  of1756(what: Entry['vessel']): Entry | undefined { return [...this.notes].reverse().find((n) => n.vessel === what && !n.hot); }
 
   step(dt: number, t: number): void {
     const n = Math.max(1, Math.ceil(dt / .008)), h = dt / n;
@@ -100,9 +131,10 @@ export class Trial {
       const need = this.needs(this.copper), left = Math.max(0, 1 - this.oxygen / need);
       const k = ((this.heat - kindle) / (FIRE - kindle)) ** 2 * rate * (left > 0 ? left ** .45 : 0) / (1 + 2.4 * this.crust);
       const got = Math.min(need - this.oxygen, need * k * h);
-      if (got > 0) { this.oxygen += got; this.crust = Math.min(1, this.crust + got / need * 1.9); }
+      if (got > 0) { this.oxygen += got; this.came += got; this.crust = Math.min(1, this.crust + got / need * 1.9); }
       if (need - this.oxygen < need * 5e-4) this.oxygen = need;
     }
+    this.vessel.tick(h);
     /* the beam: heavier to one side it swings down there; a quarter of a grain is seen; the stops are at six degrees and a half */
     const STOP = .113, w = 3.3, still = Math.max(-STOP * 1.6, Math.min(STOP * 1.6, this.odds(t) * .026));
     this.swing += (w * w * (still - this.tilt) - 2 * .27 * w * this.swing) * h;

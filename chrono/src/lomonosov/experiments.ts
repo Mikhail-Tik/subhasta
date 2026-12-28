@@ -15,9 +15,12 @@ export interface Experiment {
     look: [[number, number, number], [number, number, number], [number, number, number]];
     name: string; filings: string; dish: string;
   };
+  /** the metal in the sealed vessel, grains, and how fast its thin layer turns */
+  vessel: { metal: number; pace: number };
   /** the weights that stand on the left pan at the start */
   start: Weight[];
-  say: Record<'start' | 'pour' | 'level' | 'fire' | 'turned' | 'unwritten' | 'same' | 'other' | 'again' | 'more' | 'less' | 'even', string>;
+  say: Record<'start' | 'pour' | 'level' | 'fire' | 'turned' | 'unwritten' | 'same' | 'other' | 'again' | 'more' | 'less' | 'even'
+    | 'beside' | 'closed' | 'scales' | 'heating' | 'partly' | 'cool' | 'steady' | 'tip' | 'rush' | 'gained' | 'burst' | 'another', string>;
 }
 
 export const COPPER: Experiment = {
@@ -27,6 +30,7 @@ export const COPPER: Experiment = {
     look: [[.72, .27, .13], [.20, .055, .035], [.018, .016, .017]],
     name: 'медь', filings: 'медные опилки', dish: 'чашка с медью',
   },
+  vessel: { metal: 20, pace: 1.15 },
   start: ['g60', 'g40'],
   say: {
     start: 'На левой чаше сто гран. Сколько меди их уравновесит?',
@@ -41,5 +45,17 @@ export const COPPER: Experiment = {
     more: 'Была медь, стал чёрный порошок. И он тяжелее. Откуда лишнее?',
     less: 'Стало меньше, чем было. Куда делось?',
     even: 'Сколько было, столько и стало.',
+    beside: 'Рядом та же медь, запаянная в стекле.',
+    closed: 'Та же медь, но горлышко заплавлено. Войти сюда нечему.',
+    scales: 'Свинец отлит под вес сосуда. Стоят ровно.',
+    heating: 'Огонь снаружи. Медь внутри.',
+    partly: 'Часть меди почернела. Дальше не идёт.',
+    cool: 'Медь горела. Стал ли сосуд тяжелее?',
+    steady: 'Медь почернела, а весы стоят, как стояли.',
+    tip: 'Горлышко можно надломить.',
+    rush: 'Что-то вошло со свистом.',
+    gained: 'Прибыло только сейчас, у открытого горлышка. Так откуда лишнее?',
+    burst: 'Сосуд разорвало.',
+    another: 'Клементьев заплавил другой.',
   },
 };

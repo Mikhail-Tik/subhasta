@@ -195,7 +195,33 @@ lathe('athanor', [(.27, 0), (.28, .5), (.24, .95), (.16, 1.12), (.13, 1.3), (.0,
 for z in (1.1, 1.55):
     lathe('hoop', [(.283, 0), (.296, 0), (.296, .04), (.283, .04), (.283, 0)], iron, (3.6, 3.2, z))
 lathe('bath', [(.0, 0), (.24, 0), (.27, .2), (.25, .2), (.22, .16), (0, .17)], iron, (2.75, 3.25, .88))
-place(heap('fire', .3, .1, embers, (0, 0, 0), 'fire', 5, .05), (2.72, 1.95, .885))
+# the forge fire: a bed of ash, dark dead coals heaped in the middle, live ones round them, ash and cinders at the rim
+CX, CY, CZ = 2.72, 1.95, .885
+lots = R.getstate()                         # what is added later does not reshuffle the rest of the room
+place(heap('forgeash', .33, .045, ash, (0, 0, 0), 'still', 5, .03), (CX, CY, CZ - .004))
+for i in range(210):
+    a, q = R.random() * math.tau, R.random() ** .62 * .30
+    s = .020 + R.random() ** 2 * .034
+    live = (.055 < q < .185 and R.random() < .74) or (q < .055 and R.random() < .16)
+    high = .078 * max(0, 1 - (q / .27) ** 1.6)
+    o = box('lump', (s * (1.2 + R.random() * .7), s, s * (.7 + R.random() * .4)), (0, 0, 0), embers if live else (ash if q > .22 and R.random() < .35 else char), bevel=s * .15, wear=s * .26, cuts=1, kind='fire' if live else 'still', seg=1)
+    place(o, (CX + math.cos(a) * q, CY + math.sin(a) * q, CZ + high + R.random() * .016), (R.random() * 180, R.gauss(0, 25), R.random() * 180))
+scatter('cinder', 420, lambda: (CX + R.gauss(0, .21), CY + R.gauss(0, .21), CZ + .003), .010, ash)
+scatter('soot', 200, lambda: (CX + R.gauss(0, .24), CY + R.gauss(0, .24), CZ + .003), .007, char)
+# Klementyev's place at the hearth, autumn 1756: he looks for a green fire for the fireworks (Lomonosov's own report, vol. 10, p. 393).
+# What lay before him is ours: copper salt ground on a tile, rolled stars drying on a paper, a long iron spoon, a mortar
+KLEM = Vector((1.93, 2.62, 0))
+box('tile', (.24, .24, .02), (2.40, 2.66, .892), stone, (0, 0, 8), .003, .001, 4)
+place(heap('verdi', .062, .024, green, (0, 0, 0), 'still', 11, .008), (2.41, 2.67, .902))
+scatter('verdis', 90, lambda: (2.40 + R.gauss(0, .05), 2.66 + R.gauss(0, .05), .902), .0016, green)
+sheet_ = mesh('starpaper', [((i / 12 - .5) * .30, (j / 12 - .5) * .21, .003 + .004 * noise.noise(Vector((i * .4, j * .4, 2))) + .012 * abs(i / 6 - 1) ** 5) for j in range(13) for i in range(13)], [(j * 13 + i, j * 13 + i + 1, j * 13 + i + 14, j * 13 + i + 13) for j in range(12) for i in range(12)], vellum)
+place(sheet_, (2.37, 2.36, .882), (0, 0, 96))
+for i in range(11):
+    lathe('star', rounded([(0, 0), (.009, .001), (.0125, .009), (.009, .017), (0, .0185)]), R.choice((green, green, char)), (2.37 + ((i % 3) - 1) * .045 + R.gauss(0, .006), 2.29 + (i // 3) * .042 + R.gauss(0, .006), .885), (R.gauss(0, 12), R.gauss(0, 12), 0), 22, .0012)
+tube('firespoon', [(2.27, 2.52, .895), (2.44, 2.50, .892), (2.62, 2.47, .897)], .005, iron, 'metal', 8)
+lathe('firespoon', rounded([(0, 0), (.02, .002), (.028, .012), (.026, .013), (.018, .005), (0, .003)]), iron, (2.645, 2.465, .884), kind='metal', seg=28)
+lathe('mortar2', rounded([(0, 0), (.045, 0), (.047, .01), (.036, .02), (.058, .085), (.053, .088), (.036, .035), (0, .028)]), iron, (2.44, 2.93, .882), seg=40, wear=.0012, kind='metal')
+R.setstate(lots)
 # shelves of glass along the far wall, a door
 for z in (1.25, 1.75, 2.25):
     box('shelf', (2.7, .3, .035), (.95, YB - .16, z), plankX, bevel=.006, cuts=4, wear=.006)
@@ -389,15 +415,15 @@ for s in (-1, 1):                           # the shears that hold the knife
     tube('shear', [PIV + Vector((s * .011, 0, -.004)), PIV + Vector((s * .012, 0, .03)), PIV + Vector((s * .010, 0, .062)), PIV + Vector((0, 0, .078))], .0017, brass, 'metal', 8)
 lathe('forkring', [(.0115 + .0016 * math.cos(a), .0016 * math.sin(a)) for a in [i * math.tau / 10 for i in range(11)]], brass, PIV + Vector((0, 0, -.004)), (0, 0, 0), 28, kind='metal')
 # one pan with its hook and three cords, told from the hook: it hangs plumb wherever the beam's end goes
-PANZ = .215
+PANZ = .250
 H0 = PIV + Vector((-ARM, 0, 0))
 c = H0 + Vector((0, 0, -PANZ))
 pan = [tube('swan', [H0 + Vector((.0006, 0, .0022)), H0 + Vector((-.0042, 0, .0012)), H0 + Vector((-.0036, 0, -.0066)), H0 + Vector((.0004, 0, -.0100)), H0 + Vector((0, 0, -.0150))], .0010, steel, 'metal', 8),
-       lathe('pan', [(0, 0), (.02, .0002), (.036, .0022), (.043, .0068), (.0445, .0088), (.0438, .0092), (.0424, .0074), (.0352, .0032), (.02, .0012), (0, .001)], brass, c, (0, 0, 0), 64, kind='metal', scale=1.2),
+       lathe('pan', [(0, 0), (.02, .0002), (.036, .0022), (.043, .0068), (.0445, .0088), (.0438, .0092), (.0424, .0074), (.0352, .0032), (.02, .0012), (0, .001)], brass, c, (0, 0, 0), 64, kind='metal', scale=1.483),
        lathe('ring', [(.0024 + .0006 * math.cos(a), .0006 * math.sin(a)) for a in [i * math.tau / 8 for i in range(9)]], brass, H0 + Vector((0, 0, -.0172)), (90, 0, 0), 18, kind='metal')]
 for a in (20, 140, 260):
     a = math.radians(a)
-    p = c + Vector((math.cos(a) * .0523, math.sin(a) * .0523, .0108))
+    p = c + Vector((math.cos(a) * .0646, math.sin(a) * .0646, .0133))
     pan.append(tube('cord', [H0 + Vector((0, 0, -.0195)), (H0 + Vector((0, 0, -.0195))).lerp(p, .5) + Vector((0, 0, -.0006)), p], .00055, linen, 'still', 6))
 item('pan', H0, *pan)
 # the front light runs up in its grooves; a cord over two pulleys and a lead hold it there
@@ -544,13 +570,38 @@ drop((.206, .352, TOP + .0122), .0118, ruby, seed=4)
 drop((.212, .388, TOP + .0122), .0090, crystal, seed=5)
 drop((.03, .345, TOP), .0085, seaglass, seed=6)
 
-# the sealed vessel: copper inside, its neck drawn out in the flame and closed, on a ring of plaited straw
-FX, FY, FZ = .290, .700, TOP + .068
-r = .056
-prof = [(0, -r)] + [(r * math.sin(k * math.pi / 26), -r * math.cos(k * math.pi / 26)) for k in range(1, 23)]
-body = prof + [(.0155, r * 1.02), (.0125, r * 1.25), (.0098, r * 1.6), (.006, r * 1.95), (.0032, r * 2.15), (.0036, r * 2.2), (0, r * 2.25)]
-lathe('sealed', body, clear, (FX, FY, FZ), (7, 9, 0), 64, .0008, 'glass')
-heap('inflask', .031, .008, filings, (FX + .004, FY - .003, FZ - r * .91), 'metal', 7, .003)
+# the sealed vessel: its neck drawn out in the flame and closed. It stands on a ring of plaited straw; the viewer takes it, so it is
+# told from the middle of its round body. Its tip is a piece of its own: it can be broken off
+FLASK = Vector((.290, .700, TOP + .0675))
+FR = .050
+lots = R.getstate()
+P1 = FAR + Vector((9, 0, 0))
+neck = [(.0142, FR * 1.02), (.0112, FR * 1.22), (.0088, FR * 1.50), (.0062, FR * 1.74), (.0044, FR * 1.86)]
+prof = [(0, -FR)] + [(FR * math.sin(k * math.pi / 26), -FR * math.cos(k * math.pi / 26)) for k in range(1, 23)] + neck
+item('flask', P1, lathe('flask', prof, clear, P1, (0, 0, 0), 64, .0006, 'glass'), n=FR)
+P1 = FAR + Vector((9.5, 0, 0))
+item('tip', P1, lathe('tip', [(.0044, FR * 1.86), (.0032, FR * 1.98), (.0024, FR * 2.12), (.0031, FR * 2.17), (.0026, FR * 2.21), (0, FR * 2.225)], clear, P1, (0, 0, 0), 32, 0, 'glass'))
+# lead cast to the weight of the sealed vessel, with a knob to take it by: 80 g of it
+P1 = FAR + Vector((10, 0, 0))
+item('lead', P1, lathe('lead', rounded([(0, 0), (.0150, 0), (.0156, .0012), (.0152, .0088), (.0140, .0102), (.0040, .0108), (.0026, .0128), (.0044, .0160), (.0040, .0182), (.0014, .0192), (0, .0194)]), lead, P1, (0, 0, 0), 44, .0005, 'metal'), r=.0085)
+LEAD = Vector((.118, .485, TOP))
+# what is left of it when the fire bursts it: curved bits on the coals' edge, on the table and on the floor
+P1 = FAR + Vector((11, 0, 0))
+bits = []
+for i in range(17):
+    a0, h0, wd, hg = R.random() * 6, R.random() * 1.2 + .5, .25 + R.random() * .5, .2 + R.random() * .4
+    v = [(FR * math.sin(h) * math.cos(a), FR * math.sin(h) * math.sin(a), FR * math.cos(h)) for h, a in ((h0, a0), (h0 + hg * .3, a0 + wd), (h0 + hg, a0 + wd * (.4 + R.random() * .5)), (h0 + hg * .7, a0 - wd * .2), (h0 + hg * .4, a0 + wd * .4))]
+    m0 = sum((Vector(q) for q in v), Vector()) / 5
+    o = mesh('shards', [Vector(q) - m0 for q in v], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], clear, 'glass', False)
+    x, y = R.gauss(0, .13), R.gauss(0, .12)
+    on = Vector((.485 + x, .735 + y, 0))
+    z = TOP + .004 if on.x < .27 else .80 + .012 if math.hypot(x, y) < .11 else .004
+    place(o, P1 + Vector((x, y, z - .80)), (R.gauss(180, 14), R.gauss(0, 14), R.random() * 360))
+    bits.append(o)
+item('shards', P1, *bits)
+R.setstate(lots)
+R.random()
+FX, FY = FLASK.x, FLASK.y
 for k in range(3):
     lathe('straw', [(.034 + .006 * math.cos(a), .006 * math.sin(a)) for a in [i * math.tau / 10 for i in range(11)]], cork, (FX, FY, TOP + .006 + .0085 * k), (0, 0, k * 30), 40, .0016)
 
@@ -678,7 +729,8 @@ solid(bowl)
 item('spoon', P0, bowl, tube('spoon', [ax(0, .0125, -.0006), ax(0, .030, .004), ax(0, .085, .0085), ax(0, .165, .0095)], .0021, iron, 'metal', 10, taper=lambda t: 1.15 - .25 * t + (.55 if t > .93 else 0)))
 P0 = FAR + Vector((0, 2, 0))
 arm = lambda s: [ax(0, .352), ax(s * .008, .335), ax(s * .013, .25), ax(s * .015, .14), ax(s * .019, .058, .002), ax(s * .040, .026, .004), ax(s * .0415, -.004, .002)]
-item('tongs', P0, *[tube('tongs', arm(s), .0036, iron, 'metal', 10, taper=lambda t: 1.15 - .35 * t, flat=.75) for s in (-1, 1)])
+for s, n in ((-1, 'tongsA'), (1, 'tongsB')):
+    item(n, P0 + Vector((0, .352, 0)), tube('tongs', arm(s), .0036, iron, 'metal', 10, taper=lambda t: 1.15 - .35 * t, flat=.75))
 P0 = FAR + Vector((0, 4, 0))
 have = set(bpy.data.objects)
 feather('pen', ax(0, 0), ax(0, .235, .006), (0, 0, .010), white)
@@ -751,7 +803,7 @@ if os.environ.get('FAST'):                  # only the hands and what they hold
             bpy.data.objects.remove(o)
     scene.world.node_tree.nodes['Background'].inputs[0].default_value = (.35, .35, .35, 1)
 
-scene['items'] = json.dumps({'items': ITEMS, 'beds': {k: [round(c, 5) for c in q] for k, q in BEDS.items()}, 'cup': list(CUP), 'slab': list(SLAB), 'piv': list(PIV), 'arm': ARM, 'panz': PANZ, 'coals': [GX, GY, GZ], 'journal': [JX, JY, TOP, JA]})
+scene['items'] = json.dumps({'items': ITEMS, 'beds': {k: [round(c, 5) for c in q] for k, q in BEDS.items()}, 'cup': list(CUP), 'slab': list(SLAB), 'piv': list(PIV), 'arm': ARM, 'panz': PANZ, 'coals': [GX, GY, GZ], 'flask': list(FLASK), 'lead': list(LEAD), 'klementyev': list(KLEM), 'journal': [JX, JY, TOP, JA]})
 if sys.argv[2] == 'look':
     w = int(sys.argv[3]) if len(sys.argv) > 3 else 960
     scene.render.resolution_x, scene.render.resolution_y = w, w * 9 // 16

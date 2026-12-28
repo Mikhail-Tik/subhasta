@@ -2,8 +2,8 @@ import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/600-italic.css';
 import * as T from 'three';
 import { air } from './air';
-import { card, page } from './card';
-import { finishes } from './finish';
+import { card, page, parts } from './card';
+import { FILLS, finishes } from './finish';
 import { laboratoryFiles } from './load';
 import { optics } from './optics';
 import { sound } from './sound';
@@ -14,7 +14,11 @@ import { Walk } from './walk';
    takes the weights, the spoon and the tongs in his own hands, and the copper answers (trial.ts). */
 declare global { interface Window { __lab?: { bench: Bench; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number): void; run(seconds: number): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
 
-export async function laboratory(host: HTMLElement): Promise<void> {
+/** `from`: where the eyes are when the room opens (page axes: x from the window wall, y up, −z down the hall); they come to the table by
+ *  themselves. `leave` stops everything and gives the page back. */
+export interface Arrival { from?: { x: number; y: number; z: number; yaw: number; pitch: number }; seconds?: number }
+export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Promise<{ leave(): void }> {
+  const off = new AbortController(), signal = off.signal;
   const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
   renderer.toneMapping = T.NoToneMapping;
   const canvas = renderer.domElement;
@@ -34,12 +38,12 @@ export async function laboratory(host: HTMLElement): Promise<void> {
     if ((p.kind === 'solid' || p.kind === 'metal') && p.set === 'a') f.reach(m);
     /* depth first: what a board hides is then never lit */
     if (p.kind !== 'glass' && p.kind !== 'sheet' && p.kind !== 'write') { const d = new T.Mesh(p.geometry, two[1]); d.renderOrder = -9; scene.add(d); }
-    if (p.kind === 'glass' || p.kind === 'sheet') glass.add(m); else scene.add(m);
+    if ((p.kind === 'glass' && !FILLS.has(p.mat)) || p.kind === 'sheet') glass.add(m); else scene.add(m);
     m.renderOrder = p.kind === 'sheet' ? 5 : p.kind === 'write' ? 2 : p.set === 'b' ? 1 : 0;
   }
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
 
-  const walk = new Walk(), words = card(host), noise = sound(), bench = new Bench(files, f, scene, walk, words, sheet, noise);
+  const walk = new Walk(), words = card(host, signal, () => parts(bench.trial.notes)), noise = sound(), bench: Bench = new Bench(files, f, scene, glass, walk, words, sheet, noise);
   host.prepend(canvas);
   let ratio = Math.min(devicePixelRatio, 2);
   const resize = (): void => {
@@ -55,7 +59,7 @@ export async function laboratory(host: HTMLElement): Promise<void> {
     ((bench.grains.points.material as T.ShaderMaterial).uniforms.tall!).value = h;
   };
   resize();
-  addEventListener('resize', resize);
+  addEventListener('resize', resize, { signal });
 
   /* pointer: a press on a thing takes it, a pull on anything else turns the head, a press on the floor walks there */
   const at = new T.Vector2(0, -.2), ray = new T.Raycaster(), v = new T.Vector3();
@@ -106,23 +110,31 @@ export async function laboratory(host: HTMLElement): Promise<void> {
     if (e.repeat) return;
     if (e.code === 'Escape' || e.code === 'KeyQ') bench.drop();
     if (e.code === 'KeyE' || e.code === 'Space') { e.preventDefault(); find(); if (bench.over) bench.press(bench.over); }
-  });
-  addEventListener('keyup', (e) => { walk.keys.delete(e.code); if (e.code === 'KeyE' || e.code === 'Space') bench.release(); });
-  addEventListener('blur', () => { walk.keys.clear(); bench.release(); });
+  }, { signal });
+  addEventListener('keyup', (e) => { walk.keys.delete(e.code); if (e.code === 'KeyE' || e.code === 'Space') bench.release(); }, { signal });
+  addEventListener('blur', () => { walk.keys.clear(); bench.release(); }, { signal });
 
   const onPage = (p: T.Vector3): [number, number] => { v.copy(p).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; };
   let time = 0, still = false, focus = 1;
+  /* down from the globe: the eyes come in from where the descent left them */
+  const start = arrival.from, whole = start ? arrival.seconds ?? 2.6 : 0;
+  let coming = 0;
   function tick(dt: number): void {
     time += dt;
     lens.time.value = time;
     /* coals breathe slowly, the forge behind quicker */
-    f.flicker.value = 1 + .055 * Math.sin(time * 2.1) + .04 * Math.sin(time * 5.3 + 1) + .03 * Math.sin(time * 11.7 + 2);
+    f.flicker.value = 1 + .055 * Math.sin(time * 2.1) + .04 * Math.sin(time * 5.3 + 1) + .03 * Math.sin(time * 11.7 + 2) + bench.flash * 1.3;
     walk.step(dt, time, still);
     walk.place(camera);
     camera.updateMatrixWorld();
     if (!bench.pressed) find(); else ray.setFromCamera(at, camera);
     bench.step(dt, time, ray.ray);
     walk.place(camera);
+    if (start && coming > 0) {
+      coming = Math.max(0, coming - dt);
+      const u = 1 - coming / Math.max(whole, .001), k = u * u * u * (u * (u * 6 - 15) + 10), q = new T.Quaternion().setFromEuler(new T.Euler(start.pitch, start.yaw, 0, 'YXZ'));
+      camera.position.lerpVectors(v.set(start.x, start.y, start.z), camera.position.clone(), k); camera.quaternion.slerpQuaternions(q, camera.quaternion.clone(), k);
+    }
     camera.updateMatrixWorld();
     if (sheet.step(dt)) ink.needsUpdate = true;
     noise.step(time, Math.max(.12, Math.min(1, 1.1 / walk.eye.distanceTo(coals))));
@@ -145,6 +157,7 @@ export async function laboratory(host: HTMLElement): Promise<void> {
   const o3 = (b: Bench): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
 
   for (let i = 0; i < 40; i++) tick(1 / 60);
+  coming = whole;
   draw(0);
   /* the room comes up out of the dark, never at a jump */
   const params = new URLSearchParams(location.search);
@@ -171,4 +184,5 @@ export async function laboratory(host: HTMLElement): Promise<void> {
     if (dt > 0) { slow += dt; count++; }
     if (count === 45) { const ms = slow / count * 1000; count = slow = 0; if (ms > 24 && ratio > .62) { ratio *= .84; resize(); } }
   });
+  return { leave() { off.abort(); renderer.setAnimationLoop(null); noise.stop(); renderer.dispose(); canvas.remove(); words.remove(); delete window.__lab; } };
 }
