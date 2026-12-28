@@ -80,6 +80,24 @@ export async function flight(host:HTMLElement,view:string|null){
   const gantry=assets&&pad(assets),fieldView=assets&&landing(assets);
   const cabin=fromChair(renderer,sky),space=fromSpace(sky);
   const peak={triangles:0,calls:0};
+  // Compile the different lighting, optics, shadow and skinned-material
+  // variants before liftoff. Keep the real render target formats and normal
+  // draw budgets. Do not put a shader compilation in the middle of a cue.
+  const preparedAt=performance.now();
+  canvas.style.visibility='hidden';
+  const views=clip?[120,126]:[61,135,167,120,187,211,226];
+  for(const [i,at] of views.entries()) {
+    begin.textContent='Подготовка · '+(i+1)+' / '+views.length;
+    renderer.info.reset();
+    if(at===187)space(renderer,at,look);
+    else if(at>206)fieldView!(renderer,at,look);
+    else cabin(at,look,-1,false);
+    const {triangles,calls}=renderer.info.render;
+    peak.triangles=Math.max(peak.triangles,triangles);
+    peak.calls=Math.max(peak.calls,calls);
+    await new Promise(requestAnimationFrame);
+  }
+  const preparationMs=Math.round(performance.now()-preparedAt);
   let pen=new T.Vector3(), message='',lastCaption='',lastPicture=-2;
   const seat=()=>t>=60&&t<206;
   const portraitOn=()=>t>=37&&t<46;
@@ -262,7 +280,7 @@ export async function flight(host:HTMLElement,view:string|null){
   addEventListener('blur',()=>keys.clear());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlay(false);});
   Object.assign(window,{__flight:{
-    peak,seek(value:number){setPlay(false);seek(value);paint();},
+    peak,preparationMs,seek(value:number){setPlay(false);seek(value);paint();},
     play(){setPlay(true);},pause(){setPlay(false);},
     get settled(){return settled();},get time(){return t;},get caught(){return caught;},
     get looking(){return {sight,...look};},get pen(){return {x:pen.x,y:pen.y};},

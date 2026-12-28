@@ -27,19 +27,20 @@ try {
   // with one timestamp, including WebGL calls. Keep frame gaps separate.
   await page.addInitScript(()=>{
     const request=window.requestAnimationFrame.bind(window);
-    const frames=new Map(), active=new Set();
+    const frames=new Map(), active=new Set(), times=new Map();
     window.requestAnimationFrame=callback=>request(now=>{
       const start=performance.now();
       try { callback(now); }
       finally {
         if(window.recording) {
           const cost=performance.now()-start;
+          times.set(now,window.__flight?.time);
           frames.set(now,(frames.get(now)??0)+cost);
           if(document.querySelector('#e2 canvas')?.style.visibility==='visible')active.add(now);
         }
       }
     });
-    window.liveFrames=frames;window.drawnFrames=active;
+    window.liveFrames=frames;window.drawnFrames=active;window.playhead=times;
   });
   const errors = [], reads = [];
   page.on('pageerror',e=>errors.push(String(e)));
@@ -143,7 +144,7 @@ try {
     await page.waitForFunction(()=>window.__flight.time>=240,null,{timeout:600000,polling:1000});
     const frames=await page.evaluate(()=>{
       window.recording=false;
-      return [...window.liveFrames].map(([n,cost])=>[n,cost,window.drawnFrames.has(n)]);
+      return [...window.liveFrames].map(([n,cost])=>[n,cost,window.drawnFrames.has(n),window.playhead.get(n)]);
     });
     const peak=await limit();
     const stats=xs=>{
@@ -155,7 +156,9 @@ try {
     const gaps=stats(frames.slice(1).map(([t],i)=>t-frames[i][0]));
     const active=frames.filter(f=>f[2]);
     const activeCode=stats(active.map(([,ms])=>ms));
-    const data={width:1920,height:1080,frames:frames.length,code,gaps,peak,rendered:active.length,activeCode};
+    const slow=active.filter(f=>f[1]>16.7).map(f=>({second:+f[3].toFixed(2),ms:+f[1].toFixed(2)}));
+    const preparationMs=await page.evaluate(()=>window.__flight.preparationMs);
+    const data={width:1920,height:1080,preparationMs,frames:frames.length,code,gaps,peak,rendered:active.length,activeCode,slow};
     console.log(data);
     report('flight',data);
     assert.ok(frames.length>40);
