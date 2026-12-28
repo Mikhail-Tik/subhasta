@@ -652,7 +652,7 @@ export class Army {
   private readonly waves = new Map<Part, Wave[]>();
   private attacks(): void {
     interface Foe { side: FactionId; from: number; to: number; x: number; z: number }
-    const foes: Foe[] = [], mine: { a: ArmyUnit; part: Part; from: number; to: number; x: number; z: number; yaw: number; at: number }[] = [];
+    const foes: Foe[] = [], mine: { a: ArmyUnit; part: Part; from: number; to: number; x: number; z: number; yaw: number; at: number; i: number }[] = [];
     for (const a of this.units) {
       const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, { ways } = this.track(a);
       a.parts.forEach((part, k) => {
@@ -661,7 +661,7 @@ export class Army {
           if (r.state !== 'attacking' && r.state !== 'defending' && r.state !== 'deployed') return;
           const { from, to } = this.stays(p, ways[i - 1]?.[k], i), q = laid[i]![k]!;
           foes.push({ side: a.u.side, from, to, x: q.x, z: q.z });
-          if (part.kind === 'foot' && r.state === 'attacking') mine.push({ a, part, from, to, ...q, at: a.parts.filter((e, j) => j < k && e.kind === 'foot').length });
+          if (part.kind === 'foot' && r.state === 'attacking') mine.push({ a, part, from, to, ...q, at: a.parts.filter((e, j) => j < k && e.kind === 'foot' && e.first).length, i });
         });
       });
     }
@@ -676,8 +676,11 @@ export class Army {
       }
       if (near > STORM) continue;
       /* the pair it goes with, and its own delay in it */
-      const pair = hash11(this.index.get(l.a)! * 7.7 + (l.at >> 1) * 3.31 + l.from * 1e-4), late = (l.at & 1) * (8 + 14 * hash11(l.part.seed * 6.1)), taken = [...(this.strikes.get(l.part) ?? []).map((q) => [q.at, q.at + q.out + CLASH + BACK_FOR]), ...(this.gates.get(l.part.row) ?? []).map((q) => [q.open, q.shut])];
-      for (let at = l.from + 120 + pair * 420 + late, n = 0; at < l.to; n++, at += AGAIN * (0.75 + 0.5 * hash11(pair * 5.3 + n * 0.37))) {
+      const pair = hash11(this.index.get(l.a)! * 7.7 + (l.at >> 1) * 3.31 + l.i * 0.77), late = (l.at & 1) * (8 + 14 * hash11(l.part.seed * 6.1)), taken = [...(this.strikes.get(l.part) ?? []).map((q) => [q.at, q.at + q.out + CLASH + BACK_FOR]), ...(this.gates.get(l.part.row) ?? []).map((q) => [q.open, q.shut])];
+      /* the pairs of a unit take turns, so that while one is thrown back the others hold the line */
+      const line = mine.filter((q) => q.a === l.a && q.i === l.i), pairs = Math.ceil(line.length / 2), turn = ((l.at >> 1) + Math.floor(hash11(this.index.get(l.a)! * 3.3 + l.i * 1.7) * pairs)) % pairs;
+      const first = Math.max(...line.map((q) => q.from)) + 120 + ((turn + 0.3 * pair) / pairs) * AGAIN + late;
+      for (let at = first, n = 0; at < l.to; n++, at = first + AGAIN * (n + (0.4 * hash11(pair * 5.3 + n * 0.37)) / pairs)) {
         const seed = hash11(l.part.seed * 4.1 + n * 0.61 + l.from * 1.3e-3), back = -(90 + 60 * seed), on = Math.min(BACK_MOST, near - SHORT);
         /* on, if there is where to go; else he is thrown back and comes again */
         for (const f of [...(on > 100 ? [on, on * 0.6] : []), back, back * 0.6]) {
