@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 368,
-  "open": 368,
+  "pictures": 375,
+  "open": 375,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 135,
-  "original_at_least_2000px": 213
+  "at_least_2000px": 142,
+  "original_at_least_2000px": 220
  },
  "pictures": [
   {
@@ -467,51 +467,131 @@
    "status": "open"
   },
   {
-   "key": "lab-colour",
-   "file": "chrono/src/lomonosov/lab-colour.webp",
+   "key": "lab-colour-a",
+   "file": "chrono/src/lomonosov/lab-colour-a.webp",
    "used": [
     "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
    ],
    "inst": "ChronoGlobe",
    "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
-   "title": "Лаборатория Ломоносова: цвет вещей",
+   "title": "Лаборатория Ломоносова: цвет вещей у стола",
    "year": "2026",
    "use": "chronoglobe",
    "w": 4096,
    "h": 4096,
-   "kb": 1308,
+   "kb": 833,
    "status": "open"
   },
   {
-   "key": "lab-day",
-   "file": "chrono/src/lomonosov/lab-day.webp",
+   "key": "lab-colour-b",
+   "file": "chrono/src/lomonosov/lab-colour-b.webp",
    "used": [
     "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
    ],
    "inst": "ChronoGlobe",
    "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
-   "title": "Лаборатория Ломоносова: свет окон",
+   "title": "Лаборатория Ломоносова: цвет зала",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 4096,
+   "h": 4096,
+   "kb": 1068,
+   "status": "open"
+  },
+  {
+   "key": "lab-colour-own",
+   "file": "chrono/src/lomonosov/lab-colour-own.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Лаборатория Ломоносова: цвет рук, рубахи и вещей, которые берут",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 4096,
+   "h": 4096,
+   "kb": 442,
+   "status": "open"
+  },
+  {
+   "key": "lab-day-a",
+   "file": "chrono/src/lomonosov/lab-day-a.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Лаборатория Ломоносова: свет окон у стола",
    "year": "2026",
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 252,
+   "kb": 225,
    "status": "open"
   },
   {
-   "key": "lab-fire",
-   "file": "chrono/src/lomonosov/lab-fire.webp",
+   "key": "lab-day-b",
+   "file": "chrono/src/lomonosov/lab-day-b.webp",
    "used": [
     "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
    ],
    "inst": "ChronoGlobe",
    "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
-   "title": "Лаборатория Ломоносова: свет огня",
+   "title": "Лаборатория Ломоносова: свет окон в зале",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 135,
+   "status": "open"
+  },
+  {
+   "key": "lab-fire-a",
+   "file": "chrono/src/lomonosov/lab-fire-a.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Лаборатория Ломоносова: свет огня у стола",
    "year": "2026",
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
    "kb": 128,
+   "status": "open"
+  },
+  {
+   "key": "lab-fire-b",
+   "file": "chrono/src/lomonosov/lab-fire-b.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Лаборатория Ломоносова: свет огня в зале",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 71,
+   "status": "open"
+  },
+  {
+   "key": "lab-normal-own",
+   "file": "chrono/src/lomonosov/lab-normal-own.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Лаборатория Ломоносова: рельеф рук, рубахи и вещей",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 324,
    "status": "open"
   },
   {
@@ -522,28 +602,60 @@
    ],
    "inst": "ChronoGlobe",
    "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
-   "title": "Лаборатория Ломоносова: комната в отражениях",
+   "title": "Лаборатория Ломоносова: отражение комнаты",
    "year": "2026",
    "use": "chronoglobe",
    "w": 1024,
    "h": 512,
-   "kb": 16,
+   "kb": 15,
    "status": "open"
   },
   {
-   "key": "lab-rough",
-   "file": "chrono/src/lomonosov/lab-rough.webp",
+   "key": "lab-rough-a",
+   "file": "chrono/src/lomonosov/lab-rough-a.webp",
    "used": [
     "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
    ],
    "inst": "ChronoGlobe",
    "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
-   "title": "Лаборатория Ломоносова: блеск вещей",
+   "title": "Лаборатория Ломоносова: блеск вещей у стола",
    "year": "2026",
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 176,
+   "kb": 167,
+   "status": "open"
+  },
+  {
+   "key": "lab-rough-b",
+   "file": "chrono/src/lomonosov/lab-rough-b.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Лаборатория Ломоносова: блеск зала",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 109,
+   "status": "open"
+  },
+  {
+   "key": "lab-rough-own",
+   "file": "chrono/src/lomonosov/lab-rough-own.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Лаборатория Ломоносова: блеск и тени рук, рубахи и вещей",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 242,
    "status": "open"
   },
   {
@@ -553,8 +665,8 @@
     "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
    ],
    "inst": "ChronoGlobe",
-   "rights": "Made in this project (chrono/tools/lomonosov, Blender). Nothing from outside in it.",
-   "title": "Лаборатория Ломоносова: двор за окном, рисунок программы",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Лаборатория Ломоносова: двор за окном",
    "year": "2026",
    "use": "chronoglobe",
    "w": 1024,

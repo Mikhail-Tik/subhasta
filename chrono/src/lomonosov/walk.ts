@@ -13,7 +13,7 @@ const SOLID: Box[] = [
 const ROUND: [number, number, number][] = [[.485, -.735, .23], [1.55, -3.1, .27], [2.35, 1.95, .33], [.18, 1.75, .30], [-.5, 2.0, .2]];
 const BODY = .19, TALL = 1.62;
 /** where one stands to work, and how high the head is, bent over the table */
-export const DESK = { x: .02, z: .13, yaw: 0, pitch: -.47 };
+export const DESK = { x: .02, z: .20, yaw: 0, pitch: -.585 };
 
 export class Walk {
   readonly eye = new T.Vector3(DESK.x, 1.42, DESK.z);
@@ -31,12 +31,24 @@ export class Walk {
   readonly pull = new T.Vector3();
   moving = 0;
 
-  look(dx: number, dy: number): void { this.yaw -= dx; this.pitch = Math.max(-1.12, Math.min(.72, this.pitch - dy)); }
+  look(dx: number, dy: number): void { this.face = null; this.yaw -= dx; this.pitch = Math.max(-1.12, Math.min(.72, this.pitch - dy)); }
   glance(x: number, y: number): void { this.tx = x; this.ty = y; }
   lean(d: number): void { this.nearTo = Math.max(0, Math.min(1, this.nearTo + d)); }
   get leaning(): number { return this.near; }
   get going(): boolean { return this.goal !== null; }
-  walkTo(x: number, z: number): void { this.goal = new T.Vector2(x, z); this.stuck = 0; }
+  /** goes there and turns to what it went for */
+  walkTo(x: number, z: number, face: T.Vector3 | 'desk' | null = null): void { this.stuck = 0; this.reached = false;
+    /* the table with the brazier beside it is walked round by its open side, a step from the hearth */
+    const b = this.body, near = b.y > -.3 && b.x < .75, there = z > -.3 && x < .75;
+    this.way = near === there ? [] : near ? [new T.Vector2(1.02, .08)] : [new T.Vector2(1.06, Math.max(-2.25, Math.min(b.y, -.5))), new T.Vector2(1.02, .08)];
+    if (near && !there && z < -2.3) this.way.push(new T.Vector2(1.06, -2.25));
+    this.way.push(new T.Vector2(x, z));
+    this.goal = this.way.shift()!;
+    this.face = face === 'desk' ? face : face?.clone() ?? null; }
+  private way: T.Vector2[] = [];
+  /** whether the last walk came to its end, and did not stop against something */
+  reached = false;
+  private face: T.Vector3 | 'desk' | null = null;
   atTable(): boolean { return this.body.x < .75 && this.body.y > -2.3 && this.body.y < .55; }
   free(p: T.Vector2): void {
     p.x = Math.max(HALL[0] + BODY, Math.min(HALL[2] - BODY, p.x)); p.y = Math.max(HALL[1] + BODY, Math.min(HALL[3] - BODY, p.y));
@@ -53,11 +65,23 @@ export class Walk {
     let f = on('KeyW', 'ArrowUp') - on('KeyS', 'ArrowDown'), s = on('KeyD') - on('KeyA');
     this.yaw += (on('ArrowLeft') - on('ArrowRight')) * dt * 1.7;
     if (f || s) this.goal = null;
+    if (f || s) this.face = null;
+    /* leaving the table one lifts the eyes from it */
+    if ((f || s) && this.pitch < -.16 && this.body.y - DESK.z > -.6 && Math.hypot(this.body.x - DESK.x, this.body.y - DESK.z) < 2) this.pitch += (-.14 - this.pitch) * (1 - Math.exp(-dt * 1.6));
+    if (this.face && (this.way.length < 1 || this.face !== 'desk')) {
+      const d = this.face === 'desk' ? null : this.face, yaw = d ? Math.atan2(this.body.x - d.x, this.body.y - d.z) : DESK.yaw;
+      const pitch = d ? Math.max(-1, Math.min(.5, Math.atan2(d.y - this.high, Math.hypot(d.x - this.body.x, d.z - this.body.y)))) * .85 : DESK.pitch;
+      const turn = Math.atan2(Math.sin(yaw - this.yaw), Math.cos(yaw - this.yaw)), e = 1 - Math.exp(-dt * 3.2);
+      this.yaw += Math.max(-2.2 * dt, Math.min(2.2 * dt, turn * e)); this.pitch += Math.max(-1.4 * dt, Math.min(1.4 * dt, (pitch - this.pitch) * e));
+      if (!this.goal && Math.abs(turn) < .01 && Math.abs(pitch - this.pitch) < .01) this.face = null;
+    }
     const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
     let wx = 0, wz = 0;
     if (this.goal) {
       const dx = this.goal.x - this.body.x, dz = this.goal.y - this.body.y, l = Math.hypot(dx, dz);
-      if (l < .05 || this.stuck > .5) this.goal = null; else { const q = Math.min(1, l / .45); wx = dx / l * q; wz = dz / l * q; }
+      if (this.stuck > .5) { this.goal = null; this.way = []; this.reached = l < .35; }
+      else if (l < (this.way.length ? .30 : .05)) { this.goal = this.way.shift() ?? null; this.reached = !this.goal; wx = dx / Math.max(l, .1); wz = dz / Math.max(l, .1); }
+      else { const q = this.way.length ? 1 : Math.min(1, l / .45); wx = dx / l * q; wz = dz / l * q; }
     } else { const l = Math.hypot(f, s) || 1; f /= l; s /= l; wx = -sin * f + cos * s; wz = -cos * f - sin * s; }
     const pace = on('ShiftLeft', 'ShiftRight') ? 2.1 : 1.15, a = 1 - Math.exp(-dt * 7);
     this.v.x += (wx * pace - this.v.x) * a; this.v.y += (wz * pace - this.v.y) * a;
@@ -77,7 +101,7 @@ export class Walk {
     this.gx += (this.tx - this.gx) * g; this.gy += (this.ty - this.gy) * g;
     const breath = still ? 0 : .0017 * Math.sin(t * 1.35);
     this.eye.set(this.body.x + Math.cos(this.yaw) * Math.sin(this.bob * .5) * .010 * this.moving, this.high + breath + Math.abs(Math.sin(this.bob * .5)) * .018 * this.moving, this.body.y);
-    this.eye.addScaledVector(this.pull, .55);
+    this.eye.addScaledVector(this.pull, .34);
   }
   /** the view, with the eyes' own small turn and the lean towards `aim` */
   place(camera: T.PerspectiveCamera): void {

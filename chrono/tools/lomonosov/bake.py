@@ -321,7 +321,7 @@ def only(kind):
         if o.get('kind') in ('glass', 'sheet'):
             o.visible_shadow = False
             o.visible_diffuse = False
-        o.hide_render = o.hide_render if o.type == 'LIGHT' else kind == 'day' and o.get('kind') == 'fire' or kind == 'fire' and o.get('kind') == 'yard'
+        o.hide_render = o.hide_render if o.type == 'LIGHT' else o.get('kind') == 'write' or kind == 'day' and o.get('kind') == 'fire' or kind == 'fire' and o.get('kind') == 'yard'
 
 
 def matte():

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { HEAP_COLOUR, NOISE } from './finish';
+import { CHANCE, HEAP_COLOUR, NOISE } from './finish';
 
 /* Single filings: the thread that runs off the spoon, and what is spilt and stays where it fell. */
 const MOST = 1400;
@@ -9,15 +9,15 @@ export class Grains {
   private n = 0; private live = 0;
   private readonly pa: T.BufferAttribute; private readonly la: T.BufferAttribute;
   readonly points: T.Points;
-  constructor(light: { value: number }) {
+  constructor(light: { value: number }, look: { value: T.Vector3[] }) {
     const g = new T.BufferGeometry();
     this.at.fill(-9);
     this.pa = new T.BufferAttribute(this.at, 3); this.la = new T.BufferAttribute(this.look, 3);
-    g.setAttribute('position', this.pa); g.setAttribute('look', this.la);
+    g.setAttribute('position', this.pa); g.setAttribute('state', this.la);
     this.points = new T.Points(g, new T.ShaderMaterial({
-      uniforms: { flicker: light, tall: { value: 1080 } },
-      vertexShader: /* glsl */ `attribute vec3 look; uniform float tall; varying vec3 vK;
-        void main() { vK = look; vec4 q = viewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * q; gl_PointSize = clamp(.00085 * tall * projectionMatrix[1][1] * .5 / max(-q.z, .05), 1.25, 6.); }`,
+      uniforms: { chance: CHANCE, look, flicker: light, tall: { value: 1080 } },
+      vertexShader: /* glsl */ `attribute vec3 state; uniform float tall; varying vec3 vK;
+        void main() { vK = state; vec4 q = viewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * q; gl_PointSize = clamp(.00085 * tall * projectionMatrix[1][1] * .5 / max(-q.z, .05), 1.25, 6.); }`,
       fragmentShader: /* glsl */ `varying vec3 vK; uniform float flicker; ${NOISE} ${HEAP_COLOUR}
         void main() { vec2 p = gl_PointCoord - .5; if (abs(p.x) + abs(p.y) > .58) discard;
           float s; vec3 c = heapBase(vK.y, vK.x, s); gl_FragColor = vec4(c * (.55 + 1.5 * vK.y * s + .3 * (1. - p.y)) + glow(vK.z), 1.); }`,

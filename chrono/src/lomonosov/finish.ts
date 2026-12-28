@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { COPPER } from './experiments';
 import type { Air, Files, Part } from './load';
 
 /* Light of the maps is stored as the root of light over its range; tools/lomonosov/pack.py writes the same numbers. */
@@ -13,6 +14,7 @@ varying vec3 vP, vL;
 centroid varying vec3 vN;
 varying float vG;
 varying vec2 vUv2;
+invariant gl_Position;
 #ifdef SKIN
 attribute vec4 joint, weight;
 uniform mat4 bones[17];
@@ -49,7 +51,7 @@ uniform vec4 balls[SHADES];
 uniform vec2 mine;
 uniform vec3 coals;
 float block(vec3 l, float cone, vec3 v, float a) {
-  float between = acos(clamp(dot(l, v), -1., 1.));
+  float between = sqrt(max(0., 2. - 2. * dot(l, v)));
   float o = 1. - smoothstep(abs(cone - a), cone + a, between);
   return o * min(1., (a * a) / (cone * cone));
 }
@@ -60,9 +62,9 @@ vec3 shade(vec3 p, vec3 n) {
     vec4 b = balls[i];
     if (b.w <= 0. || (float(i) >= mine.x && float(i) < mine.y)) continue;
     vec3 v = b.xyz - p; float d2 = dot(v, v), r2 = b.w * b.w;
-    if (d2 > r2 * 150.) continue;
-    float d = sqrt(d2), a = asin(min(b.w / max(d, 1e-4), .999));
-    v /= max(d, 1e-4);
+    if (d2 > r2 * 110.) continue;
+    float id = inversesqrt(max(d2, 1e-8)), a = min(b.w * id * 1.05, 1.5);
+    v *= id;
     s.x *= 1. - clamp(dot(n, v) * .8 + .2, 0., 1.) * min(1., r2 / d2) * .85;
     s.y *= 1. - .80 * block(w, .46, v, a);
     s.z *= 1. - .85 * block(c, .22, v, a);
@@ -109,17 +111,21 @@ vec3 around(vec3 p, vec3 d, float blur) {
 }
 `;
 
+/* smooth noise out of a small block of chance numbers, one look-up a time */
 export const NOISE = /* glsl */ `
-float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
-float n3(vec3 p) {
-  vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
-             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
-}
+uniform lowp sampler3D chance;
+float n3(vec3 p) { vec3 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return texture(chance, (i + f + .5) / 32.).r; }
 float fbm(vec3 p) { float a = 0., k = .5; for (int i = 0; i < 4; i++) { a += k * n3(p); p = p * 2.03 + 7.1; k *= .5; } return a; }
 `;
 
 const TOOTH = /* glsl */ `
+/* the same noise reckoned out in full: a look-up is too coarse for grain drawn out along a board */
+float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float e3(vec3 p) {
+  vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
 /* finer than the map can hold: the pores of a board, threads, the tooth of clay and paper. Gone before it would shimmer. */
 float shown(vec3 w) { return smoothstep(.95, .35, length(fwidth(w))); }
 float tooth(vec3 p) {
@@ -128,17 +134,17 @@ float tooth(vec3 p) {
   if (g < 4) {
     /* long along the board, fine across it */
     vec3 w = p * (g == 1 ? vec3(.022, 1., 1.) : g == 2 ? vec3(1., 1., .022) : vec3(1., .022, 1.)) * 190., v = w * 2.7 + 9., u = w * 6.9 + 4.;
-    float a = (n3(w) - .5) * .42 * shown(w), b = n3(v), c = shown(v);
+    float a = (e3(w) - .5) * .42 * shown(w), b = e3(v), c = shown(v);
     a += ((b - .5) * .66 - smoothstep(.56, .80, b) * .52) * c;
-    float d = n3(u);
+    float d = e3(u);
     return a + ((d - .5) * .55 - smoothstep(.62, .80, d) * .5) * shown(u);
   }
   if (g == 4) {
     vec3 u = p * vec3(2600., 330., 2600.), v = p * vec3(330., 2600., 330.) + 5., w = p * 420.;
-    return ((n3(u) - .5) * shown(u) + (n3(v) - .5) * shown(v)) * .24 + (n3(w) - .5) * .10 * shown(w);
+    return ((e3(u) - .5) * shown(u) + (e3(v) - .5) * shown(v)) * .24 + (e3(w) - .5) * .10 * shown(w);
   }
   vec3 u = p * 330., v = p * 900. + 3., w = p * 2300.;
-  float a = (n3(u) - .5) * shown(u) + (n3(v) - .5) * shown(v) + (n3(w) - .5) * shown(w) * .8;
+  float a = (e3(u) - .5) * shown(u) + (e3(v) - .5) * shown(v) + (e3(w) - .5) * shown(w) * .8;
   return a * (g == 5 ? .34 : g == 6 ? .09 : g == 8 ? .07 : .40);
 }
 `;
@@ -167,7 +173,11 @@ ${SHADE}
 void main() {
   vec3 base = texture2D(colour, vUv2).rgb;
   vec3 v = normalize(cameraPosition - vP), n = normalize(gl_FrontFacing ? vN : -vN);
+  #ifdef HALL
+  vec3 s = vec3(1.);
+  #else
   vec3 s = shade(vP, n);
+  #endif
   vec3 d = texture2D(day, vUv2).rgb, f = texture2D(fire, vUv2).rgb;
   f *= f * ${RANGE.fire.toFixed(1)} * flicker * s.x * s.z;
   /* the eye soon takes some of the red out of firelight */
@@ -175,12 +185,25 @@ void main() {
   vec3 light = d * d * ${RANGE.day.toFixed(1)} * s.x * s.y + f;
   float r = texture2D(rough, vUv2).r;
   float fine = tooth(vL);
+  #ifdef HALL
+  /* the floor: square clay flags laid in sand, no two alike, worn and swept with ash */
+  if (vP.y < .02 && n.y > .8) {
+    vec2 q = vP.xz / .27 + .035 * vec2(n3(vP.xzy * 3.), n3(vP.zxy * 3. + 5.));
+    q.x += .5 * mod(floor(q.y), 2.);
+    vec2 id = floor(q), e = abs(fract(q) - .5);
+    float one = h3(vec3(id, 3.)), two = h3(vec3(id, 9.)), w = length(fwidth(vP.xz)) / .27;
+    float gap = smoothstep(.482 - w - .010 * two, .490 + w * .4, max(e.x, e.y) + .012 * (n3(vec3(vP.xz * 46., one)) - .5)) * (1. - smoothstep(.12, .4, w));
+    base = mix(base, vec3(dot(base, vec3(.33))) * vec3(1.22, 1., .84), .6) * (.72 + .62 * one) * mix(1., .30, gap);
+    fine += (n3(vP.xzz * 85.) - .5) * .30 * (1. - gap) - gap * .5;
+    r = mix(r, .62, .5) + .2 * gap;
+  }
+  #endif
   n = sloped(n, vP, dot(base, vec3(.33)) * (metal > .5 ? .0004 : .0012) + fine * .00030);
   base *= max(.25, 1. + fine);
   r = clamp(r - fine * .35, .05, 1.);
   float nv = clamp(dot(n, v), 0., 1.);
   vec3 f0 = mix(vec3(.04), base, metal);
-  vec3 F = f0 + (max(vec3(1. - r), f0) - f0) * pow(1. - nv, 5.);
+  vec3 F = f0 + (max(vec3(1. - r), f0) - f0) * pow(1. - nv, 5.) * .45;
   float seen = clamp(dot(light, vec3(.33)) * (metal > .5 ? 2.6 : 1.5) + (metal > .5 ? .38 : .0), 0., 1.);
   vec3 spec = around(vP, reflect(-v, n), 1.2 + r * 6.4) * F * seen;
   gl_FragColor = vec4(base * light * (1. - metal) + spec + base * light * metal * .18, 1.);
@@ -215,7 +238,9 @@ void main() {
   vec3 s = shade(vP + g * .002, g);
   /* skin lets light in: it turns the corner, reddened */
   vec4 a = airAt(vP + g * .01, normalize(mix(n, g, skin * .35)));
-  vec3 day = a.rgb * s.y, fire = vec3(1.9, .86, .30) * a.a * s.z * flicker;
+  /* the window is the one strong side of this light: the lattice alone is too even */
+  float turned = dot(n, normalize(vec3(-.80, 2., -1.) - vP));
+  vec3 day = a.rgb * s.y * mix(.30, 1.36, smoothstep(-.70, .95, turned)), fire = vec3(1.9, .86, .30) * a.a * s.z * flicker;
   fire = mix(vec3(dot(fire, vec3(.45, .45, .1))), fire, .74);
   vec3 light = (day + fire) * s.x * mix(ra.g, 1., .12) * lit;
   if (skin > .5) {
@@ -224,7 +249,7 @@ void main() {
   }
   float nv = clamp(dot(n, v), 0., 1.);
   vec3 f0 = mix(vec3(skin > .5 ? .028 : .04), base, metal);
-  vec3 F = f0 + (max(vec3(1. - r), f0) - f0) * pow(1. - nv, 5.);
+  vec3 F = f0 + (max(vec3(1. - r), f0) - f0) * pow(1. - nv, 5.) * .45;
   float seen = clamp(dot(light, vec3(.33)) * (metal > .5 ? 2.4 : 1.5) + (metal > .5 ? .30 : .0), 0., 1.) * ra.g;
   vec3 spec = around(vP, reflect(-v, n), 1.2 + r * 6.4) * F * seen;
   gl_FragColor = vec4(base * light * (1. - metal) + spec + base * light * metal * .18, 1.);
@@ -232,16 +257,17 @@ void main() {
 
 /* Filings and what the fire makes of them: a small hill, grain by grain. `burnt` 0 to 1, `heat` in degrees. */
 export const HEAP_COLOUR = /* glsl */ `
+uniform vec3 look[3];                      // fresh, half turned, burnt through (experiments.ts)
 vec3 heapBase(float at, float burnt, out float shine) {
   /* bright copper dulls to brown-red first (copper(I) oxide), then to black */
   float b = clamp(burnt * 1.55 - .55 * at, 0., 1.);
   shine = 1. - smoothstep(.0, .22, b);
-  vec3 c = mix(vec3(.72, .27, .13), vec3(.20, .055, .035), smoothstep(.02, .30, b));
-  return mix(c, vec3(.018, .016, .017), smoothstep(.34, .82, b));
+  vec3 c = mix(look[0], look[1], smoothstep(.02, .30, b));
+  return mix(c, look[2], smoothstep(.34, .82, b));
 }
 vec3 glow(float heat) {
   float h = clamp((heat - 480.) / 420., 0., 1.);
-  return vec3(1., .10 + .42 * h, .008 + .11 * h * h) * h * h * 5.2;
+  return vec3(1., .085 + .20 * h, .004 + .022 * h * h) * h * h * 2.1;
 }
 `;
 const HEAP_V = /* glsl */ `
@@ -349,7 +375,7 @@ varying vec2 vUv2;
 ${NOISE}
 void main() {
   vec3 n = normalize(vN), v = normalize(cameraPosition - vP);
-  float veins = fbm(vP * mix(62., 260., crust));
+  float veins = fbm(vP * mix(vP.x > 1.5 ? 21. : 62., 260., crust));
   float breath = fbm(vec3(vP.x * 9., vP.y * 9. - time * .11, vP.z * 9. + time * .07));
   float heat = smoothstep(.72, .30, veins + (breath - .5) * -.55 + crust * .06);
   heat *= .72 + .28 * clamp(1. - n.y, 0., 1.) + .25 * (1. - abs(dot(n, v)));
@@ -359,6 +385,16 @@ void main() {
   c = mix(c, mix(mix(vec3(.030, .020, .016), vec3(.15, .115, .10), ash), vec3(.02, .012, .011), crust), max(ash * .7, smoothstep(.32, .12, heat)) * mix(1., .8, crust));
   gl_FragColor = vec4(c, 1.);
 }`;
+
+const chance = (() => {
+  const d = new Uint8Array(32 ** 3);
+  let x = 20260;
+  for (let i = 0; i < d.length; i++) { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; d[i] = x >>> 24; }
+  const t = new T.Data3DTexture(d, 32, 32, 32);
+  t.format = T.RedFormat; t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true;
+  return t;
+})();
+export const CHANCE = { value: chance };
 
 export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.Texture) {
   const time = { value: 0 }, flicker = { value: 1 }, pixel = { value: new T.Vector2(1, 1) };
@@ -370,12 +406,12 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     airStep: { value: new T.Vector2(A.step, B.step) },
   };
   const nobody = { value: new T.Vector2(-1, -1) };
-  const box = (p: Part) => ({ lo: { value: p.geometry.userData.lo as T.Vector3 }, span: { value: p.geometry.userData.span as T.Vector3 } });
+  const box = (p: Part) => ({ chance: CHANCE, lo: { value: p.geometry.userData.lo as T.Vector3 }, span: { value: p.geometry.userData.span as T.Vector3 } });
   function material(p: Part): T.Material {
     if (p.kind === 'solid' || p.kind === 'metal') {
       const m = p.set === 'b' ? b.b : b.a;
       return new T.ShaderMaterial({
-        vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide,
+        vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide, defines: p.set === 'b' ? { HALL: '' } : {},
         uniforms: { ...box(p), probe, flicker, balls, coals: coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
       });
     }
@@ -404,12 +440,14 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
       uniforms: { ...box(p), probe, flicker, room: { value: room }, pixel, tint: { value: new T.Color(parseInt(p.tint ?? 'ffffff', 16)) }, depth: { value: full ? 1.15 : .8 }, own: { value: full ? 1 : 0 } },
     });
   }
+  const depth = (p: Part): T.Material => new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'void main() { gl_FragColor = vec4(0.); }', side: T.DoubleSide, colorWrite: false, uniforms: box(p) });
+  const look = { value: COPPER.matter.look.map((c) => new T.Vector3(...c)) };
   const mirror = { probe, flicker, balls, coals: coal, ...air };
   /** `mine`: the balls that tell this very thing, which must not shade it */
   function live(p: Part, mine: T.Vector2, more: Record<string, T.IUniform> = {}, defines: Record<string, string> = {}): T.ShaderMaterial {
     return new T.ShaderMaterial({
       vertexShader: VERT, fragmentShader: LIVE, side: T.DoubleSide, defines,
-      uniforms: { ...box(p), ...mirror, mine: { value: mine }, metal: { value: p.kind === 'metal' ? 1 : 0 }, skin: { value: defines.SKIN ? 1 : 0 }, lit: { value: 1 },
+      uniforms: { ...box(p), ...mirror, mine: { value: mine }, metal: { value: p.kind === 'metal' ? 1 : 0 }, skin: { value: defines.SKIN ? 1 : 0 }, lit: { value: p.item.startsWith('sleeve') && p.kind === 'solid' ? .72 : 1 },
         colour: { value: b.own.colour }, rough: { value: b.own.rough }, relief: { value: b.own.normal }, ...more },
     });
   }
@@ -423,10 +461,10 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
   })();
   /** a hill of filings; set radius, height, burnt and heat as it changes */
   function heap(seed: number, mine: T.Vector2) {
-    const u = { ...mirror, time, mine: { value: mine }, seed: { value: seed }, radius: { value: .02 }, height: { value: .005 }, rim: { value: 0 }, burnt: { value: 0 }, heat: { value: 16 } };
+    const u = { ...mirror, look, chance: CHANCE, time, mine: { value: mine }, seed: { value: seed }, radius: { value: .02 }, height: { value: .005 }, rim: { value: 0 }, burnt: { value: 0 }, heat: { value: 16 } };
     const m = new T.Mesh(disc, new T.ShaderMaterial({ vertexShader: HEAP_V, fragmentShader: HEAP_F, uniforms: u }));
     m.frustumCulled = false;
     return { mesh: m, u };
   }
-  return { material, live, heap, time, flicker, pixel, balls };
+  return { material, depth, live, heap, look, time, flicker, pixel, balls };
 }

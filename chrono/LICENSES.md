@@ -19,7 +19,7 @@
 
 | Что | Откуда | Условия |
 | --- | --- | --- |
-| `src/lomonosov/bench.bin`, кисти рук | [MakeHuman, HM08](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data), `3dobjs/base.obj`. Manuel Bastioni, Data Collection AB, Joel Palmius, Jonas Hauquier. Взяты из `courier/camp.glb` ветки `codex/astra-g1`, поставлены заново | CC0 1.0, графические данные; код MakeHuman не включён |
+| `src/lomonosov/live.bin`, кисти рук | [MakeHuman, HM08](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data), `3dobjs/base.obj`. Manuel Bastioni, Data Collection AB, Joel Palmius, Jonas Hauquier. Взяты из `courier/camp.glb` ветки `codex/astra-g1`, поставлены заново | CC0 1.0, графические данные; код MakeHuman не включён |
 | `src/lomonosov/lab-*.webp`, кожа кистей | [MakeHuman Skins 02](https://static.makehumancommunity.org/assets/assetpacks/skins02.html): MargaretToigo (Light Skin Male Freckles, цвет), Mindfront (Aksel, нормали) | CC0 1.0 |
 | Остальное в `src/lomonosov/`: стол, весы, стекло, комната, ткань, свет | сделано в проекте, `tools/lomonosov/` (Blender) | — |
 | Рельеф и крупные плитки (`docs/img/relief/`, и нарезанная из них пирамида глобуса `globe/`, `tools/globe_tiles.py`) | Natural Earth II и серый рельеф Natural Earth | общественное достояние |

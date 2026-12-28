@@ -1,4 +1,5 @@
-import { oxygenFor } from './chemistry';
+import { AR } from './chemistry';
+import { COPPER, type Experiment } from './experiments';
 
 /* The experiment itself, apart from the picture: what is where, how hot, how much has burnt, what the scales feel. Nothing here
    knows what the viewer ought to do. Masses in grains, temperatures in degrees C, time in seconds of the viewer's own clock. */
@@ -11,9 +12,8 @@ export type Spot = 'box' | 'left' | 'right' | 'hand';
 export const AIR = 16, FIRE = 830;
 /** by the fire time runs faster than on the wall clock: a second of the viewer is a minute and a half there */
 export const HASTE = 90;
-export const SPOONFUL = 24;
+export const SPOONFUL = 36;
 const DISH = 88;                      // the two dishes are a pair
-const KINDLE = 330;                   // copper filings blacken in the air from about here
 
 export interface Entry { grains: number; burnt: boolean; hot: boolean }
 
@@ -23,15 +23,18 @@ export class Trial {
   fired = 0;                          // seconds in the fire, for the glass
   spots: Record<Weight, Spot>;
   tilt = 0; swing = 0;                // the beam: radians, the right-hand pan down is positive
+  private still = 0;                  // how long the beam has stood level, so that swinging past does not count
   notes: Entry[] = [];
 
-  constructor() {
+  /** the oxygen that so much metal takes when it burns through */
+  private needs(metal: number): number { const m = this.of.matter; return metal / m.ar * m.takes * AR.O; }
+  constructor(readonly of: Experiment = COPPER) {
     this.spots = Object.fromEntries(Object.keys(WEIGHTS).map((k) => [k, 'box'])) as Record<Weight, Spot>;
-    this.spots.g60 = this.spots.g40 = 'left';
+    for (const k of of.start) this.spots[k] = 'left';
   }
 
   /** how much of the copper in the dish has turned, 0 to 1 */
-  get burnt(): number { return this.copper > 1e-9 ? Math.min(1, this.oxygen / oxygenFor(this.copper)) : 0; }
+  get burnt(): number { return this.copper > 1e-9 ? Math.min(1, this.oxygen / this.needs(this.copper)) : 0; }
   get load(): number { return this.copper + this.oxygen; }
   on(spot: Spot): number { return (Object.keys(WEIGHTS) as Weight[]).reduce((s, k) => s + (this.spots[k] === spot ? WEIGHTS[k] : 0), 0); }
   /** over a hot dish the air streams up and bears it a little: it seems lighter than it is, and never quite rests (the amount is our estimate) */
@@ -51,7 +54,7 @@ export class Trial {
   empty(): void { this.cup += this.spoon; this.spoon = 0; }
   /** the spoon is tipped for `dt` seconds; over the dish the filings go in, elsewhere they are lost on the table */
   pour(dt: number, over: 'dish' | 'cup' | 'table'): number {
-    const n = Math.min(this.spoon, dt * (3 + 9 * this.spoon / SPOONFUL));
+    const n = Math.min(this.spoon, dt * (4 + 13 * this.spoon / SPOONFUL));
     this.spoon -= n;
     if (over === 'dish') {
       /* cold filings cool what they fall on */
@@ -70,8 +73,8 @@ export class Trial {
   /** the crust is broken and fresh copper meets the air */
   stir(): void { this.crust *= .25; }
   put(place: Place): void { this.place = place; }
-  /** what the weights in the left pan say, if the scales stand level */
-  level(): number | null { return this.place === 'pan' && Math.abs(this.tilt) < .008 && Math.abs(this.swing) < .012 ? this.on('left') - this.on('right') : null; }
+  /** what the weights in the left pan say, if the scales stand level: to half a grain, the least weight in the box being one */
+  level(): number | null { return this.place === 'pan' && this.still > .35 ? this.on('left') - this.on('right') : null; }
   /** written down only when the scales agree */
   note(): Entry | null {
     const g = this.level();
@@ -92,17 +95,19 @@ export class Trial {
     const pace = inFire ? 1 / 5.5 : (this.heat > 400 ? .34 : .15) * (this.place === 'slab' ? 1.5 : 1);
     this.heat += (goal - this.heat) * (1 - Math.exp(-h * pace));
     if (inFire) this.fired += h;
-    if (this.copper > 0 && this.heat > KINDLE) {
-      const need = oxygenFor(this.copper), left = Math.max(0, 1 - this.oxygen / need);
-      const k = ((this.heat - KINDLE) / (FIRE - KINDLE)) ** 2 * .13 * (left > 0 ? left ** .45 : 0) / (1 + 2.4 * this.crust);
+    const { kindle, pace: rate } = this.of.matter;
+    if (this.copper > 0 && this.heat > kindle) {
+      const need = this.needs(this.copper), left = Math.max(0, 1 - this.oxygen / need);
+      const k = ((this.heat - kindle) / (FIRE - kindle)) ** 2 * rate * (left > 0 ? left ** .45 : 0) / (1 + 2.4 * this.crust);
       const got = Math.min(need - this.oxygen, need * k * h);
       if (got > 0) { this.oxygen += got; this.crust = Math.min(1, this.crust + got / need * 1.9); }
       if (need - this.oxygen < need * 5e-4) this.oxygen = need;
     }
     /* the beam: heavier to one side it swings down there; a quarter of a grain is seen; the stops are at six degrees and a half */
     const STOP = .113, w = 3.3, still = Math.max(-STOP * 1.6, Math.min(STOP * 1.6, this.odds(t) * .026));
-    this.swing += (w * w * (still - this.tilt) - 2 * .17 * w * this.swing) * h;
+    this.swing += (w * w * (still - this.tilt) - 2 * .27 * w * this.swing) * h;
     this.tilt += this.swing * h;
+    this.still = Math.abs(this.tilt) < .0136 && Math.abs(this.swing) < .012 ? this.still + h : 0;
     if (Math.abs(this.tilt) > STOP) { this.tilt = Math.sign(this.tilt) * STOP; this.swing *= -.22; }
   }
 }

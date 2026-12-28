@@ -1,14 +1,14 @@
 import * as T from 'three';
 import { both } from './card';
 import type { card, page } from './card';
-import { drachms } from './chemistry';
+import { drachms, grains } from './chemistry';
 import type { finishes } from './finish';
 import { Grains } from './grains';
 import { Arm, Way, type Aim } from './hands';
 import type { Files } from './load';
 import type { sound } from './sound';
 import { HASTE, SPOONFUL, Trial, WEIGHTS, type Weight } from './trial';
-import type { Walk } from './walk';
+import { DESK, type Walk } from './walk';
 
 /* What lies on the table, what the two hands do with it. The viewer points and presses; the hand goes there, and the experiment
    (trial.ts) answers. Nobody is told that he is wrong. */
@@ -18,7 +18,7 @@ const from = (b: number[]): T.Vector3 => V(b[0]!, b[2]!, -b[1]!);
 const fit = (x: T.Vector3, y: T.Vector3, z: T.Vector3, at: T.Vector3): T.Matrix4 => new T.Matrix4().makeBasis(x, y, z).setPosition(at);
 const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), neg = (v: T.Vector3): T.Vector3 => v.clone().negate();
 type RightTool = 'spoon' | 'tongs' | 'dish' | 'pen' | null;
-interface Target { id: string; at: () => T.Vector3; r: number; say: () => [string, string] | null; act: () => void; hold?: boolean; far?: boolean }
+interface Target { id: string; at: () => T.Vector3; /** where its name is written, if not over the thing itself */ mark?: () => T.Vector3; r: number; say: () => [string, string] | null; act: () => void; hold?: boolean; far?: boolean }
 
 export class Bench {
   readonly trial = new Trial();
@@ -40,7 +40,7 @@ export class Bench {
   private readonly spoonM = new T.Matrix4(); private readonly tongsM = new T.Matrix4(); private readonly penM = new T.Matrix4(); private readonly dishM = new T.Matrix4();
   private readonly m = new T.Matrix4(); private readonly q = new T.Quaternion();
   private readonly tip = V(0, 0, 0); private readonly was = V(0, 0, 0); private speed = 0;
-  private wrote = 0; private pending: (() => void) | null = null; private told = 0;
+  private wrote = 0; private pending: (() => void) | null = null;
   private lookLine = ''; private lookFor = 0;
   time = 0;
 
@@ -69,7 +69,7 @@ export class Bench {
     this.hill.mesh.position.y = .0049; this.spoonful.mesh.position.set(0, -.0046, 0); this.spoonful.mesh.scale.set(.86, 1, 1.32);
     this.bowl.mesh.position.copy(this.cup);
     scene.add(this.bowl.mesh);
-    this.grains = new Grains(f.flicker);
+    this.grains = new Grains(f.flicker, f.look);
     scene.add(this.grains.points);
     this.lay();
     this.list();
@@ -108,11 +108,12 @@ export class Bench {
     tweezers: { hold: 'pinch', along: .092, fit: fit(X, Z, neg(Y), V(0, -.092, 0)) },
     dish: { hold: 'rim', along: 0, fit: fit(neg(Z), X, neg(Y), V(-.0125, -.0345, 0)) },
   };
+  /** over the case the handle lies low and comes from the right, so that the hand never hides the dish */
   private aimSpoon(tip: T.Vector3, out: Aim, steep = 0): void {
-    const back = this.turned(V(.30, .34 + steep, .88)), x = V(0, -1, 0).applyAxisAngle(back.clone().normalize(), -this.roll);
+    const far = T.MathUtils.smoothstep(-tip.z, .40, .62), back = this.turned(V(.30 + .20 * far, (.34 + steep) * (1 - far) + .04 * far, .88)), x = V(0, -1, 0).applyAxisAngle(back.clone().normalize(), -this.roll);
     this.tool(this.R, 'pinch', tip, back, x, Bench.SIT.spoon.along, out);
   }
-  private aimTongs(tip: T.Vector3, out: Aim): void { this.tool(this.R, 'tongs', tip, this.turned(V(-.10, .27, .95)), this.turned(V(.95, .20, .10)), Bench.SIT.tongs.along, out); }
+  private aimTongs(tip: T.Vector3, out: Aim): void { this.tool(this.R, 'tongs', tip, this.turned(V(.26, .10, .95)), this.turned(V(.95, .16, -.24)), Bench.SIT.tongs.along, out); }
   private aimDish(at: T.Vector3, out: Aim): void { this.tool(this.R, 'rim', at.clone().add(this.turned(V(.42, 0, .90).normalize().multiplyScalar(.0345))).add(V(0, .0125, 0)), this.turned(V(.42, .10, .90)), V(0, 1, 0), 0, out); }
   private aimWeight(k: Weight, at: T.Vector3, out: Aim): void {
     const r = this.files.items[k]!.r ?? .004;
@@ -127,7 +128,7 @@ export class Bench {
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z));
     out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
-    out.at.copy(desk ? V(side * .235, 0, -.135) : V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, desk ? TOP + .062 : w.eye.y - .74, w.body.y));
+    out.at.copy(desk ? V(side < 0 ? -.285 : .275, side < 0 ? .034 : 0, side < 0 ? -.285 : -.265) : V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, desk ? TOP + .052 : w.eye.y - .74, w.body.y));
     out.at.y += .012 * Math.sin(this.time * 1.35 + side);
   }
 
@@ -215,14 +216,20 @@ export class Bench {
       this.L.pose('rest'); this.wl.go((o) => this.restAim(-1, o), .6, .02);
     });
   }
+  /** the scales say something that is not in the journal yet */
+  private news(): boolean { const t = this.trial, g = t.level(), e = t.notes[t.notes.length - 1]; return g !== null && g > 0 && !(e && e.grains === g && e.burnt === t.oxygen > .5); }
+  /** the pen waits a little for the beam to come to rest */
+  private patience = 0;
   private write(): void {
     const t = this.trial;
-    if (t.level() === null || t.level()! <= 0) { this.look('Весы ещё не стоят ровно.'); return; }
+    if (t.level() === null || t.level()! <= 0) { this.patience = 3; return; }
+    this.patience = 0;
     this.freeRight(() => {
       this.R.pose('pinch');
       this.goRight((o) => this.aimPen(this.penRest.tip, o, true), .7, .05, () => {
         this.right = 'pen';
         const before = t.notes.length, e = t.note();
+        if (!e) this.look('Весы снова качаются.');
         if (e && t.notes.length > before) this.sheet.write(e, t.notes.find((n) => !n.burnt));
         this.wrote = .4; this.rightBusy = true;
       });
@@ -236,7 +243,7 @@ export class Bench {
     const t = this.trial, add = (x: Target): void => { this.targets.push(x); };
     add({ id: 'dish', r: .044, hold: true, at: () => this.dishPlace().add(V(0, .010, 0)), say: () => {
       if (t.place === 'hand') return null;
-      const what = t.load < .5 ? 'пустая чашка' : t.burnt < .03 ? 'чашка с медью' : 'та же чашка';
+      const what = t.load < .5 ? 'пустая чашка' : t.burnt < .03 ? t.of.matter.dish : 'та же чашка';
       if (this.right === 'spoon' && t.spoon > .3) return [what, 'держите, чтобы сыпать'];
       if (this.right === 'spoon' && t.place === 'coals') return [what, 'помешать'];
       return [what, this.right === 'tongs' ? 'взять щипцами' : 'взять рукой'];
@@ -247,11 +254,11 @@ export class Bench {
     add({ id: 'slab', r: .062, at: () => this.slab.clone(), say: () => carrying() ? ['каменная плитка', 'поставить остывать'] : null, act: () => this.placeDish('slab', () => this.slab.clone()) });
     add({ id: 'spoon', r: .045, at: () => this.spoonRest.tip.clone().addScaledVector(this.spoonRest.back, .07), say: () => this.right === 'spoon' ? ['', 'положить ложку'] : carrying() || this.right === 'pen' ? null : ['железная ложка', 'взять'], act: () => { if (this.right === 'spoon') this.putSpoon(); else this.freeRight(() => this.grab('spoon')); } });
     add({ id: 'tongs', r: .055, at: () => this.tongsRest.tip.clone().addScaledVector(this.tongsRest.back, .27), say: () => this.right === 'tongs' ? (carrying() ? null : ['', 'положить щипцы']) : carrying() || this.right === 'pen' ? null : ['щипцы', 'взять'], act: () => { if (this.right === 'tongs') this.putTongs(); else this.freeRight(() => this.grab('tongs')); } });
-    add({ id: 'cup', r: .040, hold: true, at: () => this.cup.clone().add(V(0, .018, 0)), say: () => this.right === 'spoon' ? ['медные опилки', t.spoon < SPOONFUL * .55 ? 'зачерпнуть' : 'держите, чтобы ссыпать назад'] : ['медные опилки', carrying() ? '' : 'взять ложку'], act: () => { if (this.right === 'spoon') { if (t.spoon < SPOONFUL * .55) this.scoop(); } else if (!carrying()) this.freeRight(() => this.grab('spoon')); } });
+    add({ id: 'cup', r: .040, hold: true, at: () => this.cup.clone().add(V(0, .018, 0)), say: () => this.right === 'spoon' ? [t.of.matter.filings, t.spoon < SPOONFUL * .55 ? 'зачерпнуть' : 'держите, чтобы ссыпать назад'] : [t.of.matter.filings, carrying() ? '' : 'взять ложку'], act: () => { if (this.right === 'spoon') { if (t.spoon < SPOONFUL * .55) this.scoop(); } else if (!carrying()) this.freeRight(() => this.grab('spoon')); } });
     for (const k of Object.keys(WEIGHTS) as Weight[]) add({ id: k, r: WEIGHTS[k] >= 10 ? .0125 : .011, at: () => this.weightPlace(k).add(V(0, .006, 0)), say: () => t.spots[k] === 'hand' ? null : this.left ? null : [drachms(WEIGHTS[k]), t.spots[k] === 'box' ? 'взять' : 'снять'], act: () => this.takeWeight(k) });
     add({ id: 'panL', r: .058, at: () => this.pan(-1), say: () => this.left ? ['левая чаша весов', 'положить гирю'] : null, act: () => this.putWeight('left') });
     add({ id: 'box', r: .085, at: () => this.beds.g40!.clone().add(V(.01, 0, .01)), say: () => this.left ? ['ящик с гирями', 'вернуть'] : null, act: () => this.putWeight('box') });
-    add({ id: 'book', r: .105, at: () => V(-.155, TOP + .02, -.215), say: () => carrying() ? null : ['лабораторный журнал', t.level() !== null && t.level()! > 0 ? 'записать вес' : ''], act: () => { if (!carrying()) this.write(); } });
+    add({ id: 'book', r: .105, mark: () => V(-.24, TOP + .05, -.375), at: () => V(-.155, TOP + .02, -.215), say: () => carrying() ? null : ['лабораторный журнал', this.news() ? 'записать вес' : ''], act: () => { if (!carrying()) this.write(); } });
     const see = (id: string, x: number, y: number, z: number, r: number, what: string, line: string): void => add({ id, r, far: true, at: () => V(x, y, -z), say: () => this.right || this.left ? null : [what, line ? 'рассмотреть' : ''], act: () => { if (line) this.look(line); } });
     see('sealed', .29, .84, .70, .060, 'запаянный сосуд', 'Горлышко заплавлено в огне. Медь внутри, и воздух тот же.');
     see('drops', .155, .775, .375, .075, 'капли цветного стекла', 'Осадки металлов сплавляли с белым стеклом. От меди выходило зелёное, голубое и бурое.');
@@ -282,8 +289,8 @@ export class Bench {
     const p = V(0, 0, 0);
     for (const x of this.targets) {
       const c = x.at(), along = c.clone().sub(ray.origin).dot(ray.direction);
-      if (along < .05 || (!x.far && along > 2.6)) continue;
-      const d = ray.closestPointToPoint(c, p).distanceTo(c), s = d / x.r + (x.r > .3 ? .35 : 0) + along * .02;
+      if (along < .05 || (!x.far && along > 7)) continue;
+      const d = ray.closestPointToPoint(c, p).distanceTo(c), s = d / (x.r * Math.max(1, along / 1.3)) * (x === this.over ? .6 : 1) + (x.r > .3 ? .35 : 0) + along * .02;
       if (s < score && x.say()) { score = s; best = x; }
     }
     return best;
@@ -296,7 +303,7 @@ export class Bench {
     if (x.far && !w.atTable() && d < 3.2) { x.act(); return; }
     if (x.far && d < 2.2) { x.act(); return; }
     if (!x.far && w.atTable() && w.body.y > 0 && d < 1.25) { x.act(); return; }
-    if (x.far) { const k = Math.max(0, 1 - 1.5 / d); w.walkTo(w.body.x + (c.x - w.body.x) * k, w.body.y + (c.z - w.body.y) * k); } else w.walkTo(Math.max(-.2, Math.min(.2, c.x - .15)), .13);
+    if (x.far) { const k = Math.max(0, 1 - 1.5 / d); w.walkTo(w.body.x + (c.x - w.body.x) * k, w.body.y + (c.z - w.body.y) * k, c); } else w.walkTo(Math.max(-.2, Math.min(.2, c.x - .15)), DESK.z, 'desk');
     this.pending = () => x.act();
   }
   release(): void { this.pressed = false; }
@@ -314,6 +321,7 @@ export class Bench {
     let t = d.y < -.02 ? (TOP + high - o.y) / d.y : 9;
     const p = o.clone().addScaledVector(d, Math.min(t, max));
     if (!w.atTable()) p.copy(V(.13, -.36, -.52).applyAxisAngle(Y, w.yaw)).add(w.eye);
+    this.aimed.copy(p);
     if (this.over && !this.over.far && w.atTable()) p.lerp(this.over.at().add(V(0, high * .85, 0)), .8);
     /* not through the case: its top and back stay in the way */
     if (p.z < -.60 && p.x > -.36 && p.x < .25) p.y = Math.min(p.y, 1.18);
@@ -323,7 +331,8 @@ export class Bench {
   step(dt: number, t: number, ray: T.Ray): void {
     this.time = t; this.ray.copy(ray);
     const tr = this.trial, w = this.walk;
-    if (this.pending && w.moving < .12 && !w.going) { const p = this.pending; this.pending = null; p(); }
+    if (this.patience > 0) { this.patience -= dt; if ((tr.level() ?? 0) > 0) this.write(); else if (this.patience <= 0) this.look('Весы ещё не стоят ровно.'); }
+    if (this.pending && w.moving < .12 && !w.going) { const p = this.pending; this.pending = null; if (w.reached) p(); }
     tr.step(dt, t);
     /* what the right hand holds follows the pointer */
     if (!this.rightBusy) {
@@ -359,16 +368,21 @@ export class Bench {
       if (this.wrote <= 0) this.goRight((o) => this.aimPen(this.penRest.tip, o, true), .6, .03, () => { this.right = null; this.lay(); this.rest(); });
     }
     if (this.left && !this.leftBusy) { const k = this.left; this.wl.follow((o) => this.aimWeight(k, this.carry(.9, .09).add(V(-.01, 0, 0)), o)); }
+    /* the hand keeps an even pace by itself; only a viewer who jerks the pointer jerks what he carries */
+    this.rush += (Math.min(9, this.aimed.distanceTo(this.aimedWas) / Math.max(dt, 1e-3)) - this.rush) * Math.min(1, dt * 14); this.aimedWas.copy(this.aimed);
+    this.wr.most = this.wl.most = Math.min(2.7, 1.3 + Math.max(0, this.rush - 1.7) * .8);
     this.wr.step(dt); this.wl.step(dt);
     this.shy = Math.max(0, this.shy - dt * 2);
     this.arms(dt);
     this.place(t);
     /* a jerk scatters what is carried loose */
+    const whose = `${this.right}${tr.place === 'hand'}`;
+    if (whose !== this.whose) { this.whose = whose; this.was.copy(this.tip); this.speed = 0; }
     this.speed += (this.was.distanceTo(this.tip) / Math.max(dt, 1e-3) - this.speed) * Math.min(1, dt * 18);
     this.was.copy(this.tip);
     const open = this.right === 'spoon' && tr.spoon > .2 && this.roll < .3 ? 'spoon' : tr.place === 'hand' && tr.load > .2 ? 'dish' : null;
-    if (open && this.speed > 1.35 && dt < .09) {
-      const n = tr.jolt(open, (this.speed - 1.35) * dt * (open === 'spoon' ? 60 : 85));
+    if (open && !this.wr.busy && this.speed > 1.45 && dt < .09) {
+      const n = tr.jolt(open, (this.speed - 1.45) * dt * (open === 'spoon' ? 26 : 150));
       this.crumbs += n * 3;
       const push = this.wr.now.at.clone().sub(this.last).multiplyScalar(.6 / Math.max(dt, 1e-3)).clampLength(0, .9);
       for (; this.crumbs > 1; this.crumbs--) this.grains.drop(this.tip, .012, open === 'dish' ? tr.burnt : 0, open === 'dish' ? tr.heat : 16, 0, true, push);
@@ -378,7 +392,7 @@ export class Bench {
     this.grains.step(dt, (x, z, y) => y > TOP - .01 && x > -.56 && x < .335 && z > -1.86 && z < 0 ? (Math.abs(x - this.slab.x) < .065 && Math.abs(z - this.slab.z) < .065 ? this.slab.y : TOP) : 0);
     this.story(dt);
   }
-  private readonly last = V(0, 0, 0);
+  private readonly last = V(0, 0, 0); private readonly aimed = V(0, 0, 0); private readonly aimedWas = V(0, 0, 0); private rush = 0; private whose = '';
   /** where the pen's nib is on the page */
   private lineAt(): T.Vector3 {
     const [jx, jy, , ja] = this.files.places.journal as [number, number, number, number], a = ja * Math.PI / 180, u = .30 + .42 * ((this.time * .55) % 1), v = .5 - (.52 + .054 * Math.min(8, Math.max(0, this.trial.notes.length * 1.6 - 1)));
@@ -386,12 +400,14 @@ export class Bench {
     return V(bx, TOP + .032 + .0012 * Math.abs(Math.sin(this.time * 14)), -by);
   }
   private arms(dt: number): void {
-    const w = this.walk, side = (s: 1 | -1): T.Vector3 => V(s * .185, -.245, .055).applyAxisAngle(Y, w.yaw).add(w.eye);
-    this.R.set(this.wr.now, side(1), V(.80, -.62, .12).applyAxisAngle(Y, w.yaw), dt);
-    this.L.set(this.wl.now, side(-1), V(-.80, -.62, .12).applyAxisAngle(Y, w.yaw), dt);
+    const w = this.walk, side = (s: 1 | -1): T.Vector3 => V(s * .235, -.31, .10).applyAxisAngle(Y, w.yaw).add(w.eye);
+    /* reaching into the case the arm goes straight in by the open front, the elbow under it */
+    const pole = (s: 1 | -1, at: T.Vector3): T.Vector3 => { const inn = T.MathUtils.smoothstep(-at.z, .30, .55) * (at.x < .3 ? 1 : 0); return V(s * (.62 - .55 * inn), -.90, .10).applyAxisAngle(Y, w.yaw); };
+    this.R.set(this.wr.now, side(1), pole(1, this.wr.now.at), dt);
+    this.L.set(this.wl.now, side(-1), pole(-1, this.wl.now.at), dt);
     /* the body leans after the arm that reaches */
     const k = 1 - Math.exp(-dt * 6), l = this.R.lean.lengthSq() > this.L.lean.lengthSq() ? this.R.lean : this.L.lean;
-    w.pull.lerp(V(w.pull.x * .55 * .9 + l.x, Math.min(0, l.y) * .4, w.pull.z * .55 * .9 + l.z).clampLength(0, .34), k);
+    w.pull.lerp(V(w.pull.x * .34 * .9 + l.x, Math.min(0, l.y) * .4, w.pull.z * .34 * .9 + l.z).clampLength(0, .34), k);
   }
   private readonly balls = (i: number, p: T.Vector3 | null, r = 0): void => { this.f.balls.value[i]!.set(p?.x ?? 0, p?.y ?? 0, p?.z ?? 0, p ? r : 0); };
   private place(t: number): void {
@@ -423,7 +439,7 @@ export class Bench {
     }
     /* the hills of filings: a cubic centimetre holds about 42 grains of copper filings */
     const hillOf = (h: typeof this.hill, grains: number, flat: number, most: number): void => { const v = grains / 42, r = Math.min(most, Math.cbrt(v / flat) / 100); h.u.radius.value = r; h.u.height.value = v / 1e6 / (1.45 * r * r + 1e-9); h.mesh.visible = grains > .15; };
-    hillOf(this.hill, tr.load, .62, .0265); hillOf(this.spoonful, tr.spoon, .5, .0094);
+    hillOf(this.hill, tr.load, .62, .0265); hillOf(this.spoonful, tr.spoon, .5, .0104);
     this.hill.u.burnt.value = tr.burnt; this.hill.u.heat.value = tr.heat;
     const full = tr.cup / 420;
     this.bowl.u.radius.value = .0215 + .0125 * full; this.bowl.u.height.value = .004; this.bowl.mesh.position.y = this.cup.y + .0075 + .0145 * full; this.bowl.mesh.visible = tr.cup > 1;
@@ -437,7 +453,7 @@ export class Bench {
     this.balls(15, along(this.spoonM, 0), .0095); this.balls(16, along(this.tongsM, -.12), .014); this.balls(17, along(this.tongsM, -.24), .014);
     this.balls(18, this.left ? V(0, 0, 0).setFromMatrixPosition(th[this.left]!.matrix) : null, .007);
     for (let i = 0; i < 6; i++) { const k = (['g120', 'g60', 'g40', 'g30', 'g20', 'g10'] as const)[i]!; this.balls(19 + i, tr.spots[k] === 'hand' ? null : this.weightPlace(k).add(V(0, .005, 0)), .0055); }
-    this.balls(25, along(this.penM, -.12).add(V(0, .004, 0)), .010);
+    this.balls(25, null);
     this.f.time.value = t;
   }
   private pinching = false;
@@ -447,15 +463,14 @@ export class Bench {
     const t = this.trial, w = this.words, n = t.notes, first = n.find((e) => !e.burnt), last = [...n].reverse().find((e) => e.burnt && !e.hot);
     this.lookFor -= dt;
     if (this.lookFor > 0) { w.say(this.lookLine); return; }
-    let s = 'На левой чаше сто гран. Сколько меди их уравновесит?';
-    if (t.copper > 1) s = 'Сыпьте, пока весы не станут ровно.';
-    if (t.copper > 1 && t.level() !== null && !first) s = 'Стоят ровно. Запишите вес в журнал.';
-    if (first) s = 'А что будет с медью в огне?';
-    if (first && t.place === 'coals') s = t.burnt > .25 ? 'Блеска больше нет.' : '';
-    if (first && t.burnt > .02 && t.place !== 'coals') s = t.place === 'pan' ? 'Та же медь. Весы стоят не так, как раньше.' : 'Та же медь. Тот же ли вес?';
-    if (first && t.burnt > .02 && t.place === 'pan' && t.level() !== null) s = 'Снова ровно. Запишите и это.';
-    if (first && last) s = last.grains > first.grains ? 'Была медь, стал чёрный порошок. И он тяжелее. Откуда лишнее?' : last.grains < first.grains ? 'Стало меньше, чем было. Куда делось?' : 'Сколько было, столько и стало.';
-    if (this.told !== n.length) this.told = n.length;
+    const l = t.of.say, here = t.place === 'pan';
+    let s = l.start;
+    if (t.copper > 1 && here && !first) s = t.level() !== null ? l.level : l.pour;
+    if (!first && t.burnt > .02) s = l.unwritten;
+    if (first) s = l.fire;
+    if (first && t.place === 'coals') s = t.burnt > .25 ? l.turned : '';
+    if (first && t.burnt > .02 && t.place !== 'coals') s = here ? (t.level() !== null ? l.again : l.other) : l.same;
+    if (first && last) s = last.grains > first.grains ? l.more : last.grains < first.grains ? l.less : l.even;
     w.say(s);
   }
   /** the figures by the pans, for the page to place: only what the viewer himself has laid there */
@@ -463,7 +478,8 @@ export class Bench {
     const t = this.trial, w = this.words, near = this.walk.atTable() && !this.sheet.writing;
     const g = t.on('left'), level = t.level();
     w.left(near && g > 0 ? on(this.pan(-1).add(V(0, -.010, .055))) : null, 'гири', both(g));
-    const what = t.load < .5 ? '' : t.burnt < .02 ? 'медь' : 'та же медь из огня';
+    const beside = t.on('right');
+    const what = t.load < .5 ? '' : (t.burnt < .02 ? t.of.matter.name : `та же ${t.of.matter.name} из огня`) + (beside > 0 ? ` и гиря ${grains(beside)}` : '');
     const odds = t.odds(this.time);
     w.right(near && what && t.place === 'pan' ? on(this.pan(1).add(V(0, -.010, .055))) : null, what, level !== null ? `столько же` : odds > 0 ? 'тяжелее' : 'легче');
     const mins = Math.round(t.fired * HASTE / 60);

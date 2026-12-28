@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { NOISE } from './finish';
+import { CHANCE, NOISE } from './finish';
 
 /* Small flames over the charcoal, the breath of the hot copper, sparks, and the dust that shows where the window's light falls. */
 export function air(scene: T.Scene, time: { value: number }, flicker: { value: number }, coals: T.Vector3, dish: T.Vector3) {
@@ -13,7 +13,7 @@ export function air(scene: T.Scene, time: { value: number }, flicker: { value: n
     g.setAttribute('size', new T.InstancedBufferAttribute(size, 3));
     g.instanceCount = count;
     const m = new T.Mesh(g, new T.ShaderMaterial({
-      transparent: true, depthWrite: false, blending, uniforms: { time, flicker },
+      transparent: true, depthWrite: false, blending, uniforms: { chance: CHANCE, time, flicker },
       vertexShader: /* glsl */ `
         attribute vec3 at, size; varying vec2 u; varying float seed;
         void main() {

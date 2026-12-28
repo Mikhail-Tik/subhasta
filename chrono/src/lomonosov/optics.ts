@@ -2,12 +2,12 @@ import * as T from 'three';
 
 const QUAD = /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 
-/* The room is drawn once without glass (what the glass will show), then whole. A little glow round the fire, the far wall and the
+/* The room is drawn without glass; a copy of it is what the glass will show, and the glass goes over the same picture. A little glow round the fire, the far wall and the
    nearest linen a touch soft, heat over the coals, and the picture's tone. */
 export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
   const hdr = { type: T.HalfFloatType, format: T.RGBAFormat } as const;
-  const room = new T.WebGLRenderTarget(1, 1, { ...hdr, samples: 4, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, depthTexture: new T.DepthTexture(1, 1) });
-  const whole = new T.WebGLRenderTarget(1, 1, { ...hdr, samples: 4 });
+  const room = new T.WebGLRenderTarget(1, 1, { ...hdr, depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
+  const whole = new T.WebGLRenderTarget(1, 1, { ...hdr, samples: new URLSearchParams(location.search).has('plain') ? 2 : 4, depthTexture: new T.DepthTexture(1, 1) });
   const small = [0, 1, 2].flatMap(() => [new T.WebGLRenderTarget(1, 1, { ...hdr, depthBuffer: false }), new T.WebGLRenderTarget(1, 1, { ...hdr, depthBuffer: false })]);
   const screen = new T.Scene(), flat = new T.Camera(), quad = new T.Mesh(new T.PlaneGeometry(2, 2));
   quad.frustumCulled = false;
@@ -61,22 +61,25 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       gl_FragColor = vec4(c, 1.);
       #include <colorspace_fragment>
       gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy + mod(time, 7.), vec2(12.99, 78.23))) * 43758.5) - .5) * .018;
-    }`, { map: { value: whole.texture }, depth: { value: room.depthTexture }, b0: { value: small[0]!.texture }, b1: { value: small[2]!.texture }, b2: { value: small[4]!.texture },
+    }`, { map: { value: whole.texture }, depth: { value: whole.depthTexture }, b0: { value: small[0]!.texture }, b1: { value: small[2]!.texture }, b2: { value: small[4]!.texture },
     pixel: { value: new T.Vector2() }, heat, time, focus, soft, near: { value: camera.near }, far: { value: camera.far } });
   develop.toneMapped = false;
+  const copy = pass('uniform sampler2D map; varying vec2 vUv; void main() { gl_FragColor = vec4(min(texture2D(map, vUv).rgb, vec3(40.)), 1.); }', { map: { value: whole.texture } });
+  copy.blending = T.NoBlending;
   function run(m: T.ShaderMaterial, to: T.WebGLRenderTarget | null): void { quad.material = m; renderer.setRenderTarget(to); renderer.render(screen, flat); }
   return {
     room: room.texture, heat, time, focus, soft,
     resize(w: number, h: number) {
-      room.setSize(w, h); whole.setSize(w, h);
+      room.setSize(Math.ceil(w * .7), Math.ceil(h * .7)); whole.setSize(w, h);
       small.forEach((t, i) => { const k = 4 << (i >> 1); t.setSize(Math.max(2, Math.round(w / k)), Math.max(2, Math.round(h / k))); });
       (develop.uniforms.pixel!.value as T.Vector2).set(1 / w, 1 / h);
     },
-    draw(scene: T.Scene, glass: T.Object3D) {
-      glass.visible = false;
-      renderer.setRenderTarget(room); renderer.render(scene, camera);
-      glass.visible = true;
+    draw(scene: T.Scene, glass: T.Scene) {
       renderer.setRenderTarget(whole); renderer.render(scene, camera);
+      run(copy, room);
+      renderer.autoClear = false;
+      renderer.setRenderTarget(whole); renderer.render(glass, camera);
+      renderer.autoClear = true;
       let from = whole.texture;
       for (let i = 0; i < 3; i++) {
         const a = small[i * 2]!, b = small[i * 2 + 1]!;
