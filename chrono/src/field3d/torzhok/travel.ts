@@ -1,3 +1,4 @@
+import { arrows, Stroll } from './walk';
 import { sound } from './sound';
 import * as T from 'three';
 import { duration, ease, sight, stop } from './route';
@@ -6,11 +7,12 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const host=canvas.parentElement!, params=new URLSearchParams(location.search);
   const taking=params.get('take')==='1';
   const dialogue=!taking||params.get('dialogue')==='1';
+  const stroll=new Stroll();
   const track=taking?null:sound(signal);
   let release=()=>{}, speaker='', reading=false, focus=0, paper=0, voiceUntil=0;
   let select:(e:PointerEvent)=>boolean=()=>false;
   const hint=document.createElement('button');
-  hint.textContent='Ехать / ждать — пробел  ·  Оглядеться — мышь  ·  Вид — V  ·  Погладить коня — E';
+  hint.textContent='Путь / пауза — пробел  ·  По двору — WASD  ·  Взгляд — мышь  ·  Вид — V  ·  Погладить коня — E';
   hint.style.cssText='position:absolute;z-index:105;left:50%;bottom:6%;transform:translateX(-50%);width:max-content;max-width:93%;font:17px/1.5 Georgia,serif;color:#fff0cd;text-shadow:0 1px 4px black;border:1px solid #efdcb366;background:#1c140ed9;border-radius:5px;padding:9px 20px;cursor:pointer';
   if(!taking)host.append(hint);
   const style=document.createElement('style');
@@ -30,9 +32,10 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const life={signal};
   let running=false, started=false, played=0, clock=0, previous=-1, stroking=-1, autoStop=true;
   let back:boolean|undefined, returning=false, shift=0, az=0, el=0, dragging=false, x=0, y=0, delta=0;
-  let page=0, handover=0;
+  let page=0, handover=0, free=0, eyeView=0;
   const begin=()=>{
     if(played>=duration)return;
+    if(stroll.active&&!stroll.porch){stroll.resume();return;}
     hint.hidden=true;
     started=true;
     running=!running;
@@ -41,26 +44,40 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     canvas.focus({preventScroll:true});
   };
   const stroke=()=>{
-    if(played>=29.6&&played<34.4) {
+    if(!stroll.active&&played>=29.6&&played<34.4) {
       running=false;stroking=clock;autoStop=false;
     }
   };
   hint.addEventListener('click',begin,life);
   function key(e:KeyboardEvent){
-    if(e.target instanceof HTMLElement && e.target.closest('button,input,textarea,[contenteditable]'))return;
+    const step=arrows[e.code];
+    if(e.target instanceof HTMLElement && e.target.closest(step?'input,textarea,[contenteditable]':'button,input,textarea,[contenteditable]'))return;
     if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||reading||host.querySelector('.rm-sheet:not([hidden])'))return;
+    if(step&&played>=stop&&played<45.5&&!stroll.porch&&!taking){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(speaker)release();
+      running=false;
+      returning=false;
+      stroll.start(played);
+      stroll.keys.add(step);
+      canvas.focus({preventScroll:true});
+      return;
+    }
     if(speaker&&e.code==='Space'&&played<duration)release();
     if(speaker&&e.code!=='KeyE'&&e.code!=='KeyV')return;
     if(!['Space','KeyV','KeyE','KeyR','ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.code))return;
     e.preventDefault();
     e.stopImmediatePropagation();
     if(e.code==='Space')begin();
-    if(e.code==='KeyV')back=!(back??shift>.5);
+    if(e.code==='KeyV'&&!stroll.active)back=!(back??eyeView>.5);
     if(e.code==='KeyE')stroke();
     if(e.code==='KeyR'){back=undefined;returning=true;}
     if(e.code==='ArrowRight'||e.code==='ArrowLeft')az+=e.code==='ArrowRight'?-.17:.17;
     if(e.code==='ArrowDown'||e.code==='ArrowUp')el+=e.code==='ArrowDown'?-.12:.12;
   }
+  window.addEventListener('keyup',e=>stroll.keys.delete(arrows[e.code]),life);
+  const reset=()=>{stroll.keys.clear();previous=-1;dragging=false;};
+  window.addEventListener('blur',reset,life);
   canvas.addEventListener('pointerdown',e=>{
     x=e.clientX;y=e.clientY;dragging=true;delta=0;canvas.setPointerCapture(e.pointerId);
   },life);
@@ -75,19 +92,20 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     dragging=false;
     if(delta>6)return;
     if(!started){begin();return;}
-    if(select(e)){running=false;return;}
+    if(select(e)){running=false;stroll.keys.clear();return;}
+    if(stroll.active){stroll.resume();return;}
     const at=canvas.getBoundingClientRect();
     const u=(e.clientX-at.left)/at.width;
     if(!running&&played>=29.6&&played<34.4&&u>.51&&stroking<0){stroke();return;}
     if(played<duration)begin();
   },life);
-  document.addEventListener('visibilitychange',()=>{previous=-1;},life);
-  signal.addEventListener('abort',()=>{hint.remove();style.remove();delete host.dataset.road;},{once:true});
+  document.addEventListener('visibilitychange',reset,life);
+  signal.addEventListener('abort',()=>{hint.remove();style.remove();delete host.dataset.road;delete canvas.dataset.walk;},{once:true});
   return {
     key,
     select(action:typeof select,leave:()=>void){select=action;release=leave;},
     get greet(){
-      if(!dialogue||speaker||reading||running)return '';
+      if(!dialogue||speaker||reading||running||stroll.active)return '';
       return played===stop?'torzhok-driver':played===duration?'torzhok-master':'';
     },
     get speaking(){return speaker;},
@@ -128,32 +146,52 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         az*=Math.exp(-3*dt);
         el*=Math.exp(-3*dt);
       }
+      if(stroll.active){
+        stroll.go(elapsed,sight(played).look+az);
+        if(stroll.porch||!stroll.active){
+          running=true;
+          if(!stroll.active)returning=true;
+        }
+      }
+      const offset=stroll.place(played);
+      if(offset)canvas.dataset.walk=stroll.x.toFixed(2)+','+stroll.z.toFixed(2);
+      else if(canvas.dataset.walk)delete canvas.dataset.walk;
+      free=mixView(free,Number(stroll.active),elapsed);
       track?.update(played,running);
       const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
       const over=sight(played).over;
       if(returning){
         az*=Math.exp(-3*elapsed);
         el*=Math.exp(-3*elapsed);
-        if(Math.abs(shift-over)+Math.abs(az)+Math.abs(el)<.001)returning=false;
+        if(Math.abs(shift-over*(1-handover))+Math.abs(az)+Math.abs(el)<.001)returning=false;
       }
-      shift=back===undefined&&!returning ? over : mixView(shift,back===undefined?over:Number(back),elapsed);
       // Arrive at the driver's eye *before* the first words appear, then
       // hold the frame for as long as the rider considers an answer.
-      handover=ease(28.99,31,played)*(1-ease(31.54,34.72,played));
-      const third=shift*(1-ease(45,48,played))*(1-(back===undefined?handover:0));
+      const pass=ease(28.99,31,played)*(1-ease(31.54,34.72,played));
+      const preset=over*(1-pass);
+      shift=back===undefined&&!returning ? preset : mixView(shift,back===undefined?preset:Number(back),elapsed);
+      const third=shift*(1-ease(45,48,played))*(1-free);
+      eyeView=third;
+      handover=pass*(1-free)*(back===undefined?1:1-shift);
       canvas.dataset.time=played.toFixed(4);
       canvas.dataset.paused=String(!running);
-      return {t:played,clock,third,pat,focus,voice:clock<voiceUntil?speaker:''};
+      return {t:played,clock,third,pat,focus,offset,voice:clock<voiceUntil?speaker:''};
     },
     aim(camera:T.PerspectiveCamera) {
       camera.rotation.y+=az;
       camera.rotation.x=T.MathUtils.clamp(camera.rotation.x+el,-1.39,1.39);
-      if(handover>0&&back===undefined) {
+      if(handover>.0001) {
         camera.fov-=18*handover;
         const angle=Math.atan2(camera.position.x+3.63,camera.position.z-.49);
         const w=Math.min(1,handover*3);
         camera.rotation.y+=(angle-.22-(camera.rotation.y-az))*w;
         camera.updateProjectionMatrix();
+      }
+      if(stroll.porch){
+        const joint=ease(45.51,47.5,played);
+        const angle=Math.atan2(stroll.x-.04,stroll.z+5.42);
+        const yaw=camera.rotation.y;
+        camera.rotation.y+=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw))*(1-joint);
       }
       if(played===duration&&focus+paper>.0001) {
         // The listener leans over the ledger. Leave the keeper's face clear

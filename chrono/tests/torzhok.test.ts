@@ -63,3 +63,66 @@ describe('G-3. Дорога, спешивание и стол в метрах F-
     expect(prev.cz).toBeCloseTo(-7.57);
   });
 });
+
+import { Stroll, yardLimit } from '../src/field3d/torzhok/walk';
+import { headGeometry, roles } from '../src/field3d/torzhok/portraits';
+import { barrel } from '../src/field3d/torzhok/brass';
+import { Scene, Mesh, MeshStandardMaterial, Vector3 } from 'three';
+
+describe('G-3 · остановка во дворе',()=>{
+  it('сохраняет проход от гнедого к колодцу, не ведёт сквозь телегу или лошадь',()=>{
+    const can=yardLimit(stop), at=sight(stop);
+    expect(can(at.cx,at.cz)).toBe(true);
+    for(const [x,z] of [[-3.05,2.33],[-9,3.5],[-7,-2],[5,3],[4,6],[.2,-4]])expect(can(x,z)).toBe(false);
+    const walk=new Stroll();
+    walk.start(stop);
+    walk.keys.add('back');walk.go(1.5,0);walk.keys.clear();
+    walk.keys.add('right');walk.go(3,0);
+    expect(walk.x).toBeGreaterThan(0);
+    expect(walk.z).toBeGreaterThan(3);
+    walk.resume();
+    for(let i=0;i<700&&walk.active;i++){
+      const {x,z}=walk;
+      walk.go(1/60,0);
+      expect(can(walk.x,walk.z)).toBe(true);
+      expect(Math.hypot(walk.x-x,walk.z-z)).toBeLessThan(.032);
+    }
+    expect(walk.active).toBe(false);
+    expect(walk.x).toBeCloseTo(at.cx,5);
+    expect(walk.z).toBeCloseTo(at.cz,5);
+  });
+  it('даёт самому дойти до крыльца и подхватывает тот же взгляд до ступеней',()=>{
+    const walk=new Stroll();
+    walk.start(40);
+    walk.keys.add('right');// Pass on the keeper's right. At 40 s he is coming up the middle.
+    walk.go(3.14,0);walk.keys.clear();
+    walk.keys.add('forward');walk.go(4.2,0);
+    expect(walk.porch).toBe(true);
+    expect(walk.place(47.49)?.z).toBeCloseTo(0,3);
+    expect(walk.place(47.5)).toBeUndefined();
+  });
+  it('для каждого из пяти жителей берёт детальную голову с картой кожи P-16',()=>{
+    const yard=roles.slice(0,5);
+    expect(new Set(yard.map(r=>r.years)).size).toBe(5);
+    expect(new Set(yard.map(r=>r.width)).size).toBe(5);
+    yard.forEach((role,i)=>{
+      const {g,fig}=headGeometry(role,i);
+      expect(fig.id).toBe(role.id);
+      expect(g.index!.count).toBeGreaterThan(3000);
+      expect(g.attributes.skinUv.count).toBe(g.attributes.position.count);
+      expect(g.attributes.skinW.array.some(x=>x>0)).toBe(true);
+      g.dispose();
+    });
+  });
+  it('узнаёт предмет F-45 и сохраняет музейный габарит бочонка',()=>{
+    const scene=new Scene(),item=new Mesh(undefined,new MeshStandardMaterial());
+    item.name='samovar';scene.add(item);barrel(scene);
+    const g=item.geometry.clone().rotateY(.34-Math.PI);
+    g.computeBoundingBox();
+    const size=g.boundingBox!.getSize(new Vector3());
+    expect(size.x).toBeCloseTo(.4,2);
+    expect(size.y).toBeCloseTo(.4,2);
+    expect(size.z).toBeCloseTo(.23,2);
+    expect(scene.getObjectByName('samovar')).toBe(item);
+  });
+});

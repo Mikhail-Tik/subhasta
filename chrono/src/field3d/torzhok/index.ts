@@ -142,10 +142,11 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     get exposure(){return trip ? .908+.122*ease(3,12,trip.time)+.09*ease(48,54,trip.time) : after ? 1.03 : 1.2;},
     frame(camera: T.PerspectiveCamera, now:number) {
       if(trip&&town&&gate&&meet&&move){
-        const {t,clock,third,pat,focus,voice}=trip.tick(now);
+        const {t,clock,third,pat,focus,offset,voice}=trip.tick(now);
         air.time.value=clock;
         const visitor=sight(t);
         eye.set(visitor.cx,visitor.cy,visitor.cz);
+        if(offset)eye.set(eye.x+offset.x,eye.y+offset.bob,eye.z+offset.z);
         if(t<52.8){
           mare?.(clock,t);
           dog?.(t,clock);
@@ -162,6 +163,11 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
           mist.material.uniforms.power.value=.056+.263*ease(20,26,t);
         }
         trip.aim(camera);
+        if(offset){
+          const pos=camera.position;
+          pos.set(pos.x+offset.x,pos.y+offset.bob,pos.z+offset.z);
+          if(third<.07)rider.mesh.visible=false;
+        }
         const enter=ease(48.67,54.81,t);
         office?.(t,clock,camera.position,town.lamps);
         outside.visible=t<threshold;
