@@ -157,9 +157,31 @@ function moundGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
 const shapes = new Map<string, { pos: Float32Array; nor: Float32Array }>();
 /** a block of turf or earth many metres high and wide is a hill of the country, not a thing with walls */
 const isLand = (p: FabricPart): boolean => p.kind === 'box' && (p.material === 'grass' || p.material === 'earth') && p.size[1] > 8 && Math.min(p.size[0], p.size[2]) > 60;
+/* Березина, Богданович, т. 3, с. 254 (berezina-1812.ts). Допущение — изломы кромок.
+   The loose pieces are individually turned, unlike the continuous sheets of frozen ground. */
+const isFloe = (p: FabricPart) => p.kind === 'box' && p.material === 'ice' && p.turn !== undefined;
+function floeGeometry(w: number, h: number, d: number): THREE.BufferGeometry {
+  const p: number[] = [], n = 11;
+  const edge = Array.from({ length: n }, (_, i) => {
+    const a = (i + 0.4 * grain(w, i, d)) * 2 * Math.PI / n;
+    const r = 0.34 + 0.16 * grain(d, i, w);
+    const x = w * r * Math.cos(a), z = d * r * Math.sin(a);
+    const chip = 0.82 + 0.16 * grain(x, 1, z);
+    return { foot: [x, -h / 2, z], rim: [x, h * (0.05 + 0.18 * grain(x, 2, z)), z],
+      top: [x * chip, h * (0.32 + 0.18 * grain(x, 3, z)), z * chip] };
+  });
+  for (let i = 0; i < n; i++) {
+    const a = edge[i]!, b = edge[(i + 1) % n]!;
+    p.push(0, h / 2, 0, ...a.top, ...b.top, 0, -h / 2, 0, ...b.foot, ...a.foot);
+    p.push(...a.top, ...b.top, ...b.rim, ...b.rim, ...a.rim, ...a.top);
+    p.push(...a.rim, ...b.rim, ...b.foot, ...b.foot, ...a.foot, ...a.rim);
+  }
+  return convex(p, 0, 0, 0);
+}
+
 function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
   const pc = part as Piece, [w, h, d] = part.size;
-  const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}|${isLand(part) ? 'land' : ''}|${part.words ?? ''}|${part.bold ?? ''}|${part.soiled ? 1 : ''}`;
+  const key = `${part.kind}|${w}|${h}|${d}|${pc.seg ?? ''}|${pc.taper ?? ''}|${pc.half ? 1 : ''}|${pc.open ? 1 : ''}|${pc.hip ? 1 : ''}|${pc.pitch ?? ''}|${pc.roll ?? ''}|${isLand(part) ? 'land' : isFloe(part) ? 'floe' : ''}|${part.words ?? ''}|${part.bold ?? ''}|${part.soiled ? 1 : ''}`;
   const hit = shapes.get(key);
   if (hit) return hit;
   /* a broad thin disc (a turning stage) is looked at along its rim: it gets a round one */
@@ -173,7 +195,7 @@ function shapeOf(part: FabricPart): { pos: Float32Array; nor: Float32Array } {
     case 'dome': g = new THREE.SphereGeometry(w / 2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, (2 * h) / w, d / w).translate(0, -h / 2, 0); break;
     case 'lettering': { const { pos, nor } = brushed(part.words ?? '', w, h, part.bold, w + h); g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.translate(0, -h / 2, 0); break; }
     case 'mound': g = moundGeometry(w, h, d).translate(0, -h / 2, 0); break;
-    default: g = isLand(part) ? plateauGeometry(w, h, d) : part.soiled ? new THREE.BoxGeometry(w, h, d, ...([w, h, d].map((l) => Math.max(1, Math.min(48, Math.ceil(l / 0.16)))) as [number, number, number])) : new THREE.BoxGeometry(w, h, d);
+    default: g = isFloe(part) ? floeGeometry(w, h, d) : isLand(part) ? plateauGeometry(w, h, d) : part.soiled ? new THREE.BoxGeometry(w, h, d, ...([w, h, d].map((l) => Math.max(1, Math.min(48, Math.ceil(l / 0.16)))) as [number, number, number])) : new THREE.BoxGeometry(w, h, d);
   }
   const flat = g.index ? g.toNonIndexed() : g;
   if (pc.pitch) flat.rotateX((pc.pitch * Math.PI) / 180);
@@ -318,6 +340,7 @@ export function partGeometry(part: FabricPart, faces?: Rect[][]): THREE.BufferGe
      darker where the earth meets it (a contact shadow and the splash of the ground). The colour of the material itself is the
      material's (its plain colour or its painted texture): the vertex carries only this modulation. */
   const m = MATERIALS[part.material], colors = new Float32Array(n * 3), wash = washOf(part);
+  const floe = isFloe(part);
   const grounded = oy < 0.5 && part.kind !== 'mound' && h > 0.25 && !UNSHADED.has(part.material);
   for (let i = 0; i < n * 3; i += 3) {
     const x = pos[i]!, y = pos[i + 1]!, z = pos[i + 2]!;
@@ -328,7 +351,9 @@ export function partGeometry(part: FabricPart, faces?: Rect[][]): THREE.BufferGe
     }
     const k = 1 - m.grain * 0.6 * grain(Math.floor(x * 1.3), Math.floor(y * 1.3), Math.floor(z * 1.3));
     const t = grounded ? Math.min(1, Math.max(0, (y - oy) / 0.6)) : 1;
-    const v = k * (grounded ? 0.7 + 0.3 * t * t * (3 - 2 * t) : 1);
+    /* The thinner, wet edge lets the darker river show through. */
+    const wet = floe ? 0.58 + 0.42 * Math.min(1, (y - oy) / h) : 1;
+    const v = wet * k * (grounded ? 0.7 + 0.3 * t * t * (3 - 2 * t) : 1);
     colors[i] = v * wash[0]; colors[i + 1] = v * wash[1]; colors[i + 2] = v * wash[2];
   }
   g.setAttribute('color', new THREE.BufferAttribute(colors, 3));

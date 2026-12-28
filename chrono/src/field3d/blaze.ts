@@ -18,7 +18,10 @@ import { PUFF_GLSL, puffTile } from './shared/puffs';
 /** A roof that burns: its middle, the floor it stands on and its height over it (m), the way it runs, its length and depth, and its
  *  own hours (minutes): `burn` the minute it catches; `long` — a building that burns as long as its seat's record says, its roof
  *  gathered to a middle that stands `rise` over its eaves; `quad` its four corners, when the plan gives them. */
-export interface Roof { x: number; z: number; y: number; top: number; ux: number; uz: number; w: number; d: number; wood: boolean; burn: number; seat: BlazeSeat; long?: boolean; rise?: number; quad?: readonly { x: number; z: number }[] }
+export interface Roof { x: number; z: number; y: number; top: number; ux: number; uz: number; w: number; d: number; wood: boolean; burn: number; seat: BlazeSeat; long?: boolean; shops?: boolean; rise?: number; quad?: readonly { x: number; z: number }[] }
+// Shared with arcadeBlock. The sill is measured down from the wall top.
+export const shopBays = (length: number) => Math.max(1, Math.floor(length / 3.8));
+export const SHOP_SILL = 3.3;
 const ROOF_CARDS = 9000;
 /** the lights a frame carries (common.ts AIR_GLSL, uBlazeAt) */
 export const LIGHTS = 4;
@@ -40,7 +43,7 @@ export class Blaze {
   private roofs: readonly Roof[] = [];
   private built = 0;
 
-  constructor(private readonly g: Ground, seats: BlazeSeat[]) {
+  constructor(private readonly g: Pick<Ground, 'heightAt'>, seats: BlazeSeat[]) {
     this.seats = seats.slice(0, 96);
     this.floors = this.seats.map((s) => g.heightAt(s.x, s.z));
     const geo = this.cards();
@@ -63,6 +66,27 @@ export class Blaze {
           vec3 p = aPlace.xyz, side = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]), up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
           vec2 size;
           if (kind < .5) { p.y += 30. + r * .3; size = vec2(r * (1.2 + 1.3 * uNight)); }
+          else if (kind > 5.5) {
+            // 6: smoke rising from a burning bay, 7: light on the wall,
+            // 8: a tongue rooted at the sill. Each follows the same fire.
+            float pulse = .82 + .12*sin(uAnim*3.7+seed*53.) + .06*sin(uAnim*7.+seed*13.);
+            if (kind < 6.5) {
+              float t = fract(uAnim / (7. + 4.*seed) + aOwn.y);
+              vKind = 2.; vAge = .08 + .19*t;
+              size = vec2(2.5 + 8.*t);
+              p.y += r + 1.3 + 16.*t;
+              p.xz += aWhen.zw * (4.*t*t);
+              on *= .78 * smoothstep(0.,.21,t) * (1.-smoothstep(.48,1.,t));
+            } else {
+              side = vec3(aWhen.z,0.,aWhen.w); up = vec3(0.,1.,0.);
+              vKind = kind < 7.5 ? 3. : 1.;
+              float h = (1.65 + 2.4*seed) * pulse;
+              size = kind < 7.5 ? vec2(2.45,2.25) : vec2(.62+.3*seed,h*.5);
+              p.y += r + (kind < 7.5 ? 1. : size.y-.22);
+              if (kind > 7.5) vQ.x += .28*(vQ.y+1.)*sin(seed*77.+uAnim*2.3+vQ.y*2.);
+              on *= pulse;
+            }
+          }
           else if (kind < 1.5) {
             /* a tongue stands on the roofs, breathing; the fire's own strength and the seat's spread give its height */
             float h = (9. + 19. * seed) * (.5 + .7 * aOwn.w) * (.88 + .12 * sin(uAnim * 1.9 + seed * 40.));
@@ -84,7 +108,17 @@ export class Blaze {
               p.y += r * fall + 2. + 44. * t; p.xz += aWhen.zw * life * t * .7;
             } else {
             float h = (6. + 9. * seed) * (.35 + .65 * s) * (.9 + .1 * sin(uAnim * 1.9 + seed * 40.));
-            if (kind > 3.5) h *= 1.3;      /* a great building's flames are taller */
+            if (kind > 3.5) h *= aWhen.z > .5 ? .71 : 1.3;
+            // The rows lose their roofs (cityMaterial). Let the flame emerge
+            // from below the parapet, including its transparent lower skirt.
+            if (kind > 3.5 && aWhen.z > .5) {
+              // Face along the eaves, so a wide tongue cannot cross the
+              // facade when the viewer looks obliquely down a row.
+              side = vec3(aWhen.z-2.,0.,aWhen.w);
+              r -= 2.6;
+              h *= 1. + .16*sin(seed*39. + 4.2*uAnim);
+              vKind = 4.;
+            }
             size = vec2(aOwn.y * (.7 + .3 * s), h * .5); p.y += r * fall - (kind > 3.5 ? -.5 : .9) + size.y; up = vec3(0., 1., 0.);
             on *= min(1., s * 1.7);
             }
@@ -112,8 +146,21 @@ export class Blaze {
         void main() {
           float air = clamp(1. - exp(-uFogDensity * uFogDensity * vFar * vFar), 0., 1.);
           if (vKind < .5) { float d = max(0., 1. - dot(vQ, vQ)); gl_FragColor = vec4(vec3(1., .36, .1) * d * d * vOn * (.03 + .11 * uNight), 0.); return; }
-          if (vKind < 1.5) {
-            vec4 f = flameTongue(vec2(vQ.x, vQ.y * .5 + .5), vSeed, uAnim);
+          if (vKind > 2.5 && vKind < 3.5) {
+            float rim = max(0.,1.-dot(vQ,vQ));
+            gl_FragColor = vec4(vec3(1.,.265,.038) * rim*rim * vOn * (.44+.28*uNight) * (1.-air),0.);
+            return;
+          }
+          if (vKind < 1.5 || vKind > 3.5) {
+            vec2 q = vec2(vQ.x,vQ.y*.5+.5);
+            if (vKind > 3.5) {
+              // Several narrow, unequal tongues share a roof card.
+              float lane = floor((q.x+1.)*1.5);
+              q.x = fract((q.x+1.)*1.5)*2.-1.;
+              q.y *= 1.26 + .26*sin(lane*9.+vSeed*47.+uAnim*2.);
+              q.x += .24*q.y*sin(q.y*5.-uAnim*3.+lane);
+            }
+            vec4 f = flameTongue(q, vSeed, uAnim);
             float a = f.a * min(1., vOn * 1.5) * .95;
             gl_FragColor = vec4(mix(f.rgb * (1.15 + .5 * uNight), uFog, air * .5) * a, a); return;
           }
@@ -169,15 +216,41 @@ export class Blaze {
       const c = of((k * 41 + i) * 39.425);
       card([r.x + r.ux * (c - 0.5) * r.w * 0.6, r.y, r.z + r.uz * (c - 0.5) * r.w * 0.6, 5], [c + (r.wood ? 2 : 0), of(k * 5.17) + i * 0.5, r.top, r.seat.strength], [r.burn * 60, r.seat.to * 60, r.seat.drift[0], r.seat.drift[1]]);
     }
+    // B-71. Допущение — какие именно лавки в горящих рядах занялись.
+    // Keep the original roof allocation, filling only spare cards with smoke,
+    // reflected light and flames at the real second-storey openings.
+    const count = (r: Roof) => r.long ? Math.max(3, Math.min(72, Math.round((r.w * r.d) / 210))) : Math.max(2, Math.min(4, Math.round(r.w / 4.5)));
+    let spare = ROOF_CARDS - (place.length / 4 - first) - this.roofs.reduce((n, r) => n + count(r), 0);
     for (const [k, r] of this.roofs.entries()) {
-      const n = r.long ? Math.max(3, Math.min(72, Math.round((r.w * r.d) / 210))) : Math.max(2, Math.min(4, Math.round(r.w / 4.5)));
+      if (!r.shops || !r.quad) continue;
+      const [a, b, , d] = r.quad, dx = d!.x-a!.x, dz = d!.z-a!.z;
+      const length = Math.hypot(b!.x-a!.x,b!.z-a!.z), depth = Math.hypot(dx,dz);
+      const bays = shopBays(length), sill = r.top - .6 - SHOP_SILL;
+      const when = [r.burn*60,r.seat.to*60];
+      for (let i = 0; i < bays && spare >= 6; i++) {
+        const seed = of((k*89+i+7)*38.623);
+        if (seed < .54 && i !== Math.floor(bays/2)) continue;
+        const t = (i+.5)/bays, x = a!.x + t*(b!.x-a!.x), z = a!.z + t*(b!.z-a!.z);
+        for (const phase of [0,.5]) {
+          card([x+dx*.5,r.y,z+dz*.5,6],[seed,seed+phase,r.top-.6,r.seat.strength],
+            [...when,r.seat.drift[0],r.seat.drift[1]]);
+        }
+        for (const side of [-.09/depth,1+.09/depth]) {
+          for (const kind of [7,8]) card([x+dx*side,r.y,z+dz*side,kind],
+            [seed,0,sill,r.seat.strength],[...when,r.ux,r.uz]);
+        }
+        spare -= 6;
+      }
+    }
+    for (const [k, r] of this.roofs.entries()) {
+      const n = count(r);
       if (place.length / 4 - first + n > ROOF_CARDS) break;
       for (let i = 0; i < n; i++) {
         const a = of((k * 37 + i) * 12.9898), b = of((k * 37 + i) * 78.233), c = of((k * 37 + i) * 39.425);
-        const u = (r.long ? a : (i + 0.25 + 0.5 * a) / n) - 0.5, v = (b - 0.5) * (r.long ? 1 : 0.55);
+        const u = (r.long ? a : (i + 0.25 + 0.5 * a) / n) - 0.5, v = (b - 0.5) * (r.shops ? .68 : r.long ? 1 : .55);
         const q = r.quad, s = 0.5 + u * 0.92, t = 0.5 + v * 0.92, at = (e: 'x' | 'z'): number => (q![0]![e] * (1 - s) + q![1]![e] * s) * (1 - t) + (q![3]![e] * (1 - s) + q![2]![e] * s) * t;
         card([q ? at('x') : r.x + r.ux * u * r.w - r.uz * v * r.d, r.y, q ? at('z') : r.z + r.uz * u * r.w + r.ux * v * r.d, r.long ? 4 : 3],
-          [c + (r.wood ? 2 : 0), r.long ? 5 + 6 * b : (r.w / n) * (0.7 + 0.5 * b), r.top + (r.rise ?? 0) * (1 - 2 * Math.max(Math.abs(u), Math.abs(v))), r.seat.strength], [r.burn * 60, r.seat.to * 60, 0, 0]);
+          [c + (r.wood ? 2 : 0), r.shops ? 2.2 + 2.8 * b : r.long ? 5 + 6 * b : (r.w / n) * (0.7 + 0.5 * b), r.shops ? r.top : r.top + (r.rise ?? 0) * (1 - 2 * Math.max(Math.abs(u), Math.abs(v))), r.seat.strength], [r.burn * 60, r.seat.to * 60, r.shops ? 2 + r.ux : 0, r.shops ? r.uz : 0]);
       }
     }
     this.built = this.roofs.length;

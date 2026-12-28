@@ -15,7 +15,7 @@ import { plannedMinutes, readRoute, stopsWord, type LessonRoute, type StopLook }
 
 import { NOW_KEY } from './wake';
 import { readHand, readView, viewsApart, type StopView } from './view';
-import { Presenter, type PresenterControl } from './presenter';
+import { afterTeacherPaint, Presenter, type PresenterControl } from './presenter';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e;
@@ -43,6 +43,9 @@ export class LessonPlayer {
   private readonly foldB = button('cg-ls-fold', '▾');
   private readonly presentB = button('cg-ls-tool', 'Окно учителя', 'Второе окно для ноутбука учителя: заметки, следующая остановка, время, кнопки. На проекторе остаётся одна картина');
   private presenter: Presenter | null = null;
+  private cancelPaint: (() => void) | null = null;
+  get teacherOpen(): boolean { return !!this.presenter?.open; }
+  get openingTeacher(): boolean { return this.cancelPaint !== null; }
   private readonly kick = el('p', 'cg-ls-kick');
   private readonly title = el('h2', 'cg-ls-title');
   private readonly say = el('p', 'cg-ls-say');
@@ -212,6 +215,7 @@ export class LessonPlayer {
   end(): void {
     clearInterval(this.tick);
     this.sized?.disconnect(); this.sized = null;
+    this.cancelPaint?.(); this.cancelPaint = null;
     const p = this.presenter; this.presenter = null; p?.close();
     document.body.classList.remove('cg-ls-presenting');
     document.documentElement.style.removeProperty('--ls-h');
@@ -279,12 +283,17 @@ export class LessonPlayer {
     };
     this.presenter = new Presenter(w, ctl);
     this.presenting(true);
+    this.cancelPaint = afterTeacherPaint(w, () => {
+      this.cancelPaint = null;
+      if (this.presenter?.open) dispatchEvent(new Event('resize'));
+    });
   }
   private presenting(on: boolean): void {
     document.body.classList.toggle('cg-ls-presenting', on);
     this.presentB.textContent = on ? 'Окно учителя ↗' : 'Окно учителя';
     this.presentB.setAttribute('aria-pressed', String(on));
-    if (on) { document.documentElement.style.setProperty('--ls-h', '0px'); dispatchEvent(new Event('resize')); } else this.measure();
+    if (on) document.documentElement.style.setProperty('--ls-h', '0px');
+    else { this.cancelPaint?.(); this.cancelPaint = null; this.measure(); }
   }
 
   /** A few times a second: the wish to hold given to a place once it has come, the world's button and the lesson's clock. */
