@@ -176,7 +176,7 @@ const drag = async (dx, dy, steps, ms) => {
 
 const loadFrom = Date.now();
 const gait = arg('--gait', '');
-if (gait && (set !== 'courier' || !['walk', 'trot', 'gallop'].includes(gait))) throw Error('Use --set courier --gait walk|trot|gallop');
+if (gait && (set !== 'courier' || !['walk', 'trot', 'gallop', 'camp', 'road'].includes(gait))) throw Error('Use --set courier --gait walk|trot|gallop|camp|road');
 await page.goto(set === 'courier' ? url + (gait ? '?gait=' + gait : '') + '#courier' : url, { waitUntil: 'load' });
 await until(() => !!window.__chrono?.firstFrame);
 const loadedIn = (Date.now() - loadFrom) / 1000, loadProblems = problems.slice();

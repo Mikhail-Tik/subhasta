@@ -2,13 +2,14 @@
 // and c10-bogdanovich-t2-1859-doc editions. No quotation or invented name.
 const lines = [
   'Бородино  ·  27 августа (8 сентября) 1812 года',
-  'E · в седло     W / S · ход     A / D · поворот     Пробел · стой     V · вид',
+  'E · сесть или спешиться     W / S · ход     A / D · поворот     Пробел · стой     V · вид',
   'Мышь · оглянуться     C · прямо     R · к началу     I · дальше',
   'На рассвете Кутузов продиктовал донесение государю. Пакет у вас.',
   'О победе в донесении нет ни слова. Армия отходит к Можайску.',
   'Имя гонца неизвестно. Молодой офицер, его одежда и конь — допущение.',
   'Место диктовки, расположение лагеря, дорога и погода — допущение.',
   'Люди у огня, брошенные вещи, маршрут колонны и повозки — допущение.',
+  'Жесты, голоса, посадка и путь гонца — допущение.',
   'А. И. Михайловский-Данилевский. Описание Отечественной войны 1812 года. Ч. 2, 1840, с. 253.',
   'М. И. Богданович. История Отечественной войны 1812 года. Т. 2, 1859, с. 229–230.',
   'Образцы формы в проекте — А. В. Висковатов, ч. 16, рис. 2190 и ч. 10, рис. 1314.',
@@ -25,10 +26,10 @@ export function card(host: HTMLElement) {
     letter-spacing:.024em; text-shadow:0 1px 4px #0a0b12,0 2px 12px #020208;
     background:none; border:0; padding: .38em; white-space:nowrap; cursor:pointer;
   `;
-  let index = 0;
+  let index = 0, hint = '';
   function show(i: number) {
     index = i % lines.length;
-    line.textContent = lines[index];
+    line.textContent = index === 0 && hint ? hint : lines[index];
     line.style.fontSize = 'clamp(15px,1.16vw,30px)';
     if (line.offsetWidth > innerWidth * .94)
       line.style.fontSize = (parseFloat(getComputedStyle(line).fontSize) * innerWidth * .94 / line.offsetWidth) + 'px';
@@ -42,7 +43,9 @@ export function card(host: HTMLElement) {
   host.appendChild(line);
   show(0);
   let raised = false;
-  return (inSaddle: boolean) => {
+  return (inSaddle: boolean, blocked = false, standing = false) => {
+    const next = blocked ? 'Тесно. Для спуска нужно место сбоку.' : standing ? 'E · снова в седло' : '';
+    if (next !== hint) { hint = next; show(index) }
     if (raised === inSaddle) return;
     raised = inSaddle;
     line.style.top = inSaddle ? '2.5vh' : '';

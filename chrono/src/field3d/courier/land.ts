@@ -101,7 +101,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       c+=vec3(.78,.32,.093)*(1.+(dry-.18)*.45)/(1.+1.76*dot(p-vec2(2.8,-2.),p-vec2(2.8,-2.)));
       c*=1.-.73*shadow(p,vec2(2.,-2.6),vec2(.55,.45))-.8*shadow(p,vec2(3.85,-2.15),vec2(.41,.3));
       c*=1.-.74*shadow(p,vec2(1.91,.57),vec2(.25,.34))-.36*shadow(p,vec2(1.88,.94),vec2(.2,.17));
-      if(riderFrame.z<=0.){
+      if(riderFrame.z<=0. && distance(mountFrame.xy,vec2(-1.15,.0))<.001){
         c*=1.-.71*shadow(p,vec2(-1.15,0.),vec2(1.06,.56));
         c*=1.-.73*shadow(p,vec2(-.75,.72),vec2(.45,.35));
         c*=1.-.72*shadow(p,vec2(-1.78,-.12),vec2(.19,.34))-.82*shadow(p,vec2(-.60,.14),vec2(.19,.37));

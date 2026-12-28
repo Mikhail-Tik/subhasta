@@ -1,4 +1,5 @@
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { surfaceHeight } from './land';
 import { seat } from './seat';
 import { smooth, type Ride } from './ride';
 import * as T from 'three';
@@ -97,6 +98,7 @@ export function officer(f: Figure, assets: Wardrobe) {
   plantBoots(mesh, officer.bones);
   boots.remember();
   const start = mesh.position.clone(), facing = mesh.quaternion.clone();
+  const landing = new T.Vector3(), footFacing = new T.Quaternion();
   const up = new T.Vector3(0, 1, 0), reverse = new T.Quaternion().setFromAxisAngle(up, Math.PI);
   const target = new T.Vector3(), orientation = new T.Quaternion();
   const poseLeft = (s: number) => palm.left(s);
@@ -106,12 +108,21 @@ export function officer(f: Figure, assets: Wardrobe) {
     const height = ride?.seat ?? 0;
     head.visible = cap.visible = !eyes;
     seated.value = lift;
-    if (progress > 0) {
-      boots.pose(progress, height);
-      target.set(.55 * (1 - smooth((progress - .26) / .51)), .668 + height, .008).applyMatrix4(horse.matrixWorld);
+    const side = ride?.beside.side || 1;
+    if (progress > 0 || ride?.beside.side) {
+      boots.pose(progress, height, side);
+      target.set(side * .55 * (1 - smooth((progress - .26) / .51)), .668 + height, .008).applyMatrix4(horse.matrixWorld);
       target.y += .168 * Math.sin(Math.PI * smooth((progress - .17) / .83));
-      mesh.position.lerpVectors(start, target, lift);
-      mesh.quaternion.slerpQuaternions(facing, orientation.multiplyQuaternions(horse.quaternion, reverse), smooth(progress / .77));
+      if (ride?.beside.side) {
+        const { x, z } = ride.beside;
+        landing.set(x, surfaceHeight(x, z), z);
+        footFacing.setFromAxisAngle(up, ride.yaw + Math.PI + side * .82);
+      } else {
+        landing.copy(start);
+        footFacing.copy(facing);
+      }
+      mesh.position.lerpVectors(landing, target, lift);
+      mesh.quaternion.slerpQuaternions(footFacing, orientation.multiplyQuaternions(horse.quaternion, reverse), smooth(progress / .77));
       raised = true;
     } else if (raised) {
       boots.pose(0, 0);
@@ -133,6 +144,16 @@ export function officer(f: Figure, assets: Wardrobe) {
     turn('neck', .045 - .27 * lean, .08 * resting);
     turn('skull', -.15 * resting - .095 * Math.sin(.85 * t) * resting - .47 * lean,
       .16 * resting + .135 * Math.sin(.57 * t) * resting, .028 * bias);
+    if (ride?.beside.side === -1 && split < 1) {
+      // On the other flank the left hand keeps both reins until seated.
+      turn('upperL', -.68 + w * .055 - lean + hands, -.01, .065);
+      turn('armL', -1.13 - .272 * w + .76 * hands, -.11 - .26 * w);
+      turn('handL', .11 - .137 * w, -.067 - .103 * w, .014 + .087 * w);
+      turn('upperR', .14 + split * (-.762 - lean + hands), -.25 * (1 - split), -.13 + split * .065);
+      turn('armR', -.49 + split * (-.912 + .62 * hands), -.13 + split * .502);
+      turn('handR', -.11 + .09 * split, .173 * split, -.106 * split);
+      return { right: palm.right(split), left: poseLeft(1), split, reverse: true };
+    }
     turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands - reach, .01, -.056 - .009 * w);
     turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach, .11 + .262 * w);
     turn('handR', .11 - .13 * w, .067 + .106 * w, -.014 - .092 * w);

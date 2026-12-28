@@ -24,9 +24,10 @@ export function seat(bones: Record<string, T.Bone>) {
         position[j].copy(chain[j].position);
       }
     }
-    function pose(t: number, rise: number) {
-      const lift = smooth((t - (index ? .02 : .29)) / (index ? .39 : .48));
-      const swing = index ? 0 : Math.sin(Math.PI * smooth((t - .22) / .64));
+    function pose(t: number, rise: number, side: number) {
+      const inside = side < 0 ? !index : !!index;
+      const lift = smooth((t - (inside ? .02 : .29)) / (inside ? .39 : .48));
+      const swing = inside ? 0 : Math.sin(Math.PI * smooth((t - .22) / .64));
       targets[1].set(sign * (.335 + .157 * swing), .645 + .15 * rise, .233 + .57 * rise - .3 * swing);
       targets[2].set(sign * (.34 + .15 * swing), .274 - rise + .56 * swing, -.034 - .52 * swing);
       for (let j = 0; j < 3; j++) {
@@ -51,6 +52,6 @@ export function seat(bones: Record<string, T.Bone>) {
   });
   return {
     remember() { for (const side of sides) side.remember() },
-    pose(t: number, rise: number) { for (const side of sides) side.pose(t, rise) },
+    pose(t: number, rise: number, from = 1) { for (const side of sides) side.pose(t, rise, from) },
   };
 }

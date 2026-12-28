@@ -1,3 +1,4 @@
+import { visit } from '../src/field3d/courier/visits';
 import { readFileSync } from 'node:fs';
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -9,7 +10,7 @@ import { column } from '../src/field3d/courier/formation';
 import { Journey } from '../src/field3d/courier/journey';
 import { surfaceHeight } from '../src/field3d/courier/land';
 import { legs } from '../src/field3d/courier/legs';
-import { canStand, headings, mountTime, origin, pass, Ride, tick, type Gait } from '../src/field3d/courier/ride';
+import { canStand, headings, mountTime, origin, pass, Ride, tick, type Obstacle, type Gait } from '../src/field3d/courier/ride';
 
 const items = course();
 const gaits = Object.keys(headings) as Gait[];
@@ -155,5 +156,42 @@ describe('G-1 · courier', () => {
       }
       if (!angle) expect(ride.blocked).toBe(true);
     }
+  });
+});
+
+describe('G-1 · returning to the saddle', () => {
+  it.each([['camp', 2.91], ['hollow', 3.17]] as const)('stops before getting down, then mounts in place · %s', (place, time) => {
+    const j = new Journey(items);
+    visit(j, place, time);
+    expect(j.ride.speed).toBeGreaterThan(1);
+    j.changeSeat();
+    for (let i = 0; i < 380; i++) {
+      j.advance(tick);
+      if (!j.inSaddle) expect(j.ride.speed).toBe(0);
+    }
+    expect(j.standing).toBe(true);
+    const { x, z, yaw, beside, columnTime } = j.ride;
+    expect(Math.hypot(beside.x - x, beside.z - z)).toBeGreaterThan(.7);
+    for (const [a, b, size] of items) expect(Math.hypot(beside.x - a, beside.z - b)).toBeGreaterThan(size + .33);
+    j.advance(1, -1);
+    expect(j.ride.columnTime).toBeGreaterThan(columnTime);
+    j.changeSeat();
+    j.advance(mountTime + .03);
+    expect(j.inSaddle).toBe(true);
+    expect([j.ride.x, j.ride.z, j.ride.yaw]).toEqual([x, z, yaw]);
+    expect(beside.side).toBe(0);
+  });
+
+  it('checks both sides and refuses an occupied landing', () => {
+    const r = new Ride([]);
+    expect(r.landing()).toBe(true);
+    const right: Obstacle = [r.beside.x, r.beside.z, .21];
+    const second = new Ride([right]);
+    expect(second.landing()).toBe(true);
+    expect(second.beside.side).toBe(-1);
+    const { x, z } = second.beside;
+    const trapped = new Ride([right, [x, z, .21]]);
+    expect(trapped.landing()).toBe(false);
+    expect(trapped.beside.side).toBe(0);
   });
 });

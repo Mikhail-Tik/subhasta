@@ -32,12 +32,13 @@ export function reins() {
   const tangent = new T.Vector3(), previous = new T.Vector3(), next = new T.Vector3();
   const direction = new T.Vector3();
   const hang = new T.Vector3(), flank = new T.Vector3();
-  function update(bit: T.Matrix4, grip: Grip, t: number, other: Grip = grip, split = 0) {
+  function update(bit: T.Matrix4, grip: Grip, t: number, other: Grip = grip, split = 0, reverse = false) {
     flank.setFromMatrixColumn(bit, 0).normalize();
-    hang.copy(grip.exit).lerp(other.exit, .5 * split).addScaledVector(flank, .066 * Math.sin(t * 1.6) * (1 - split));
+    const blend = reverse ? 1 - .5 * split : .5 * split;
+    hang.copy(grip.exit).lerp(other.exit, blend).addScaledVector(flank, .066 * Math.sin(t * 1.6) * (1 - split));
     hang.y -= .39 - split * .232;
     for (let j = 0; j < 2; j++) {
-      const sign = j * 2 - 1, share = j ? 0 : split;
+      const sign = j * 2 - 1, share = j ? (reverse ? 1 - split : 0) : (reverse ? 1 : split);
       end.set(sign * .081, 1.462, -1.318).applyMatrix4(bit);
       thumb.copy(grip.top).lerp(other.top, share);
       palm.copy(grip.palm).lerp(other.palm, share);

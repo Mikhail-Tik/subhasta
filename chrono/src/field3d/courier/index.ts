@@ -1,3 +1,4 @@
+import { isVisit, visit } from './visits';
 import { Journey, isGait } from './journey';
 import { mountTime } from './ride';
 import { course } from './course';
@@ -65,7 +66,7 @@ export async function startCourier(host: HTMLElement) {
   let riding = false;
   function pose(s: number) {
     clock.value = s;
-    const ride = riding && journey.inSaddle ? journey.ride : undefined;
+    const ride = riding && (journey.inSaddle || journey.ride.beside.side) ? journey.ride : undefined;
     const bit = horse.pose(s, ride);
     if (riding) optics.focus(journey.frame(camera, horse.mesh), journey.side ? .38 : .026 + .15 * journey.back);
     const grip = man.pose(s, horse.mesh, ride, journey.progress, journey.eyes);
@@ -76,12 +77,12 @@ export async function startCourier(host: HTMLElement) {
       const f = journey.ride.feet[i];
       u.prints.value[i].set(f.x, f.z, f.lift);
     }
-    leather.update(bit, grip.right, s, grip.left, grip.split);
+    leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
     mist.update(bit);
     atFire(s, ride?.columnTime);
   }
   function draw(seconds: number) {
-    caption?.(riding);
+    caption?.(riding, journey.noRoom, journey.standing);
     pose(seconds);
     optics.draw(scene);
   }
@@ -99,8 +100,9 @@ export async function startCourier(host: HTMLElement) {
     const [mode, angle] = view.split('-');
     journey.reset();
     paused = true;
-    riding = isGait(mode) || mode === 'mount';
+    riding = isGait(mode) || isVisit(mode) || mode === 'mount';
     if (isGait(mode)) journey.start(mode, t, angle);
+    else if (isVisit(mode)) visit(journey, mode, t);
     else if (mode === 'mount') journey.advance(t);
     else frame(view as Mark);
     seconds = riding ? 2 + journey.time : t;
@@ -114,8 +116,8 @@ export async function startCourier(host: HTMLElement) {
   await optics.prepare(scene);
   atFire(2);
   draw(2);
-  if (isGait(gait)) {
-    shoot(.04, gait);
+  if (isGait(gait) || gait === 'camp' || gait === 'road') {
+    shoot(gait === 'camp' ? 1.33 : .04, gait);
     paused = params.has('still');
   }
   host.appendChild(renderer.domElement);

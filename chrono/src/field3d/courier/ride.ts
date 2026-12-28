@@ -27,7 +27,7 @@ export function canStand(x: number, z: number, yaw: number, items: readonly Obst
   const sx = Math.sin(yaw), sz = Math.cos(yaw);
   for (let i = 0; i < items.length; i++) {
     const item = items[i], dx = x - item[0], dz = z - item[1];
-    if (Math.abs(dx) > 2.6 || Math.abs(dz) > 2.6) continue;
+    if (Math.abs(dx) > 1.7 + item[2] || Math.abs(dz) > 1.7 + item[2]) continue;
     const u = Math.max(-.685, Math.min(item[3] ? 1.245 : .71, dx * sx + dz * sz));
     if ((dx - u * sx) ** 2 + (dz - u * sz) ** 2 < (.347 + item[2]) ** 2) return false;
   }
@@ -66,6 +66,9 @@ export class Ride {
   hands = 0;
   blocked = false;
   readonly feet = [foot(0), foot(1), foot(2), foot(3)];
+  // When the reins change hands the horse and the man keep separate
+  // footprints. A passing cart also has to leave room for the dismount.
+  readonly beside = { x: 0, z: 0, side: 0 };
   private readonly convoy = column();
   private traffic: readonly Obstacle[] = [];
   constructor(readonly obstacles: readonly Obstacle[], public columnTime = 2 + mountTime) {}
@@ -74,16 +77,39 @@ export class Ride {
       && (z > -22 || canStand(x, z, yaw, trunks));
   }
 
+  private clearance(x: number, z: number, items: readonly Obstacle[]) {
+    for (const [a, b, radius] of items) {
+      if ((x - a) ** 2 + (z - b) ** 2 < (radius + .335) ** 2) return false;
+    }
+    return true;
+  }
+
+  landing() {
+    if (this.speed || this.turn || this.feet.some(f => !f.planted)) return false;
+    const dx = Math.cos(this.yaw), dz = -Math.sin(this.yaw);
+    for (const side of [1, -1]) {
+      const x = this.x + .73 * side * dx + .42 * dz;
+      const z = this.z + .73 * side * dz - .42 * dx;
+      if (!this.clearance(x, z, this.obstacles) || !this.clearance(x, z, this.traffic)
+        || !this.clearance(x, z, trunks)) continue;
+      this.beside.x = x; this.beside.z = z; this.beside.side = side;
+      return true;
+    }
+    return false;
+  }
+
   step(target: number, steer: number) {
     this.elapsed += tick;
     if (this.z < -7 && this.z > -29 && Math.abs(this.x) < 33) {
       this.traffic = this.convoy(this.columnTime + tick);
-      if (canStand(this.x, this.z, this.yaw, this.traffic)) this.columnTime += tick;
+      if (canStand(this.x, this.z, this.yaw, this.traffic)
+        && (!this.beside.side || this.clearance(this.beside.x, this.beside.z, this.traffic))) this.columnTime += tick;
       else this.traffic = this.convoy(this.columnTime);
     } else {
       this.columnTime += tick;
       if (this.traffic.length) this.traffic = [];
     }
+    if (this.beside.side) return;
     this.speed = approach(this.speed, pace[target], (target === 0 ? 7.8 : 4.6) * tick);
     this.turn = steer * 1.52 / (1 + .14 * this.speed);
     const angle = this.yaw + this.turn * tick;

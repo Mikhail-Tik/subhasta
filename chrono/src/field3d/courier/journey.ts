@@ -16,6 +16,9 @@ export class Journey {
   side = false;
   look = 0;
   tilt = 0;
+  private directionOfMount = 1;
+  private stopping = false;
+  noRoom = false;
   private accumulator = 0;
   private buttons = new Set<string>();
   private elapsed = 0;
@@ -29,7 +32,8 @@ export class Journey {
   reset() {
     this.target = this.progress = this.accumulator = this.elapsed = 0;
     this.back = this.look = this.tilt = 0;
-    this.third = this.side = false;
+    this.third = this.side = this.stopping = this.noRoom = false;
+    this.directionOfMount = 1;
     this.buttons.clear();
     this.ride = new Ride(this.obstacles);
   }
@@ -45,46 +49,78 @@ export class Journey {
   }
   get inSaddle() { return this.progress >= 1 }
   get eyes() { return this.progress > .775 && this.back < .31 && !this.side }
+  get standing() { return this.progress === 0 && this.ride.beside.side !== 0 }
+  changeSeat() {
+    if (this.standing) {
+      this.directionOfMount = 1;
+    } else if (this.inSaddle) {
+      this.stopping = true;
+      this.target = 0;
+    }
+  }
   get time() { return this.elapsed }
   bind(canvas: HTMLCanvasElement, begin: () => void, reset: () => void) {
     addEventListener('keydown', e => {
       const k = e.code;
       if (k === 'KeyR') { this.reset(); reset(); return }
-      if (k === 'KeyE' || k === 'KeyW' || k === 'ArrowUp') begin();
-      if (!this.progress) return;
+      const go = k === 'KeyW' || k === 'ArrowUp';
+      if ((k === 'KeyE' || go) && !e.repeat) {
+        if (this.standing || (k === 'KeyE' && this.inSaddle)) this.changeSeat();
+        else begin();
+      }
+      if (!this.progress && !this.standing) return;
       if (k.startsWith('Arrow') || k === 'Space') e.preventDefault();
       this.buttons.add(k);
       if (e.repeat) return;
+      if (k === 'KeyC') { this.look = this.tilt = 0 }
+      if (this.standing || this.stopping || this.directionOfMount < 0) return;
       if (k === 'KeyW' || k === 'ArrowUp') this.target = Math.min(3, this.target + 1);
       if (k === 'KeyS' || k === 'ArrowDown') this.target = Math.max(0, this.target - 1);
       if (k === 'Space') this.target = 0;
       if (/^Digit[123]$/.test(k)) this.target = Number(k.slice(-1));
       if (k === 'KeyV') this.third = !this.third;
-      if (k === 'KeyC') { this.look = this.tilt = 0 }
     });
     addEventListener('keyup', e => this.buttons.delete(e.code));
     addEventListener('blur', () => { this.buttons.clear(); this.target = 0 });
     canvas.addEventListener('pointerdown', e => canvas.setPointerCapture(e.pointerId));
     canvas.addEventListener('pointermove', e => {
-      if (this.inSaddle && canvas.hasPointerCapture(e.pointerId)) {
+      if ((this.inSaddle || this.standing) && canvas.hasPointerCapture(e.pointerId)) {
         this.look = T.MathUtils.clamp(this.look - e.movementX * .006, -2.95, 2.95);
         this.tilt = T.MathUtils.clamp(this.tilt + e.movementY * .004, -.83, .54);
       }
     });
     canvas.addEventListener('dblclick', () => { this.look = this.tilt = 0 });
   }
-  advance(seconds: number) {
+  advance(seconds: number, steering?: number) {
     this.accumulator += seconds;
     const left = this.buttons.has('KeyA') || this.buttons.has('ArrowLeft');
     const right = this.buttons.has('KeyD') || this.buttons.has('ArrowRight');
     while (this.accumulator >= tick) {
       this.accumulator -= tick;
       this.elapsed += tick;
-      this.progress = Math.min(1, this.elapsed / mountTime);
-      if (this.inSaddle) {
-        this.ride.step(this.target, Number(left) - Number(right));
-        if (this.ride.blocked) this.target = 0;
-        this.back = T.MathUtils.clamp(this.back + (this.third ? 1 : -1) * tick / .81, 0, 1);
+      const r = this.ride;
+      if (r.beside.side) {
+        // The column keeps its own clock while the rider is on the ground.
+        r.step(0, 0);
+        this.progress = T.MathUtils.clamp(this.progress + this.directionOfMount * tick / mountTime, 0, 1);
+        if (this.progress === 0) this.directionOfMount = 0;
+        if (this.inSaddle) r.beside.side = 0;
+      } else {
+        this.progress = Math.min(1, this.elapsed / mountTime);
+        if (this.inSaddle) {
+          const steer = this.stopping ? 0 : steering ?? (Number(left) - Number(right));
+          r.step(this.target, steer);
+          if (r.blocked) this.target = 0;
+          if (r.speed || steer) this.noRoom = false;
+          this.back = T.MathUtils.clamp(this.back + (this.third ? 1 : -1) * tick / .81, 0, 1);
+          if (this.stopping && !r.speed && !r.blend && r.feet.every(f => f.planted)) {
+            this.stopping = false;
+            this.noRoom = !r.landing();
+            if (!this.noRoom) this.directionOfMount = -1;
+          }
+        }
+      }
+      if (this.inSaddle || this.standing) {
         if (this.buttons.has('KeyQ')) this.look = Math.min(2.84, this.look + tick * 3.5);
         if (this.buttons.has('KeyF')) this.look = Math.max(-2.84, this.look - tick * 3.5);
       }
@@ -119,7 +155,20 @@ export class Journey {
     point.x += 4.09 * retreat * Math.sin(yaw);
     point.z += 4.09 * retreat * Math.cos(yaw);
     target.copy(point).addScaledVector(gaze, 4.6);
-    if (t < 1) {
+    if (t < 1 && r.beside.side) {
+      // Arc over the cap, visiting a point outside the shoulder before
+      // lowering the camera to the standing man's height. Never return
+      // to the original camp mark during a dismount.
+      const side = r.beside.side;
+      const swing = smooth((1 - t) / .74);
+      const orbit = r.yaw + side * 1.24 + this.look;
+      const distance = 3.98;
+      gaze.set(r.x + distance * Math.sin(orbit), horse.position.y + 1.49 + this.tilt * 2.2,
+        r.z + distance * Math.cos(orbit));
+      point.lerp(gaze, swing);
+      point.y += 1.4 * Math.sin(swing * Math.PI);
+      target.lerp(gaze.set(r.x, horse.position.y + 1.22, r.z), swing);
+    } else if (t < 1) {
       const approach = smooth(t / .71), settle = smooth((t - .56) / .44);
       const offset = 1 - settle;
       point.x += offset * (.87 - .48 * t);
@@ -129,7 +178,7 @@ export class Journey {
       target.lerp(gaze.set(-.92, 1.52, 0), 1 - smooth((t - .19) / .81));
       target.lerp(gaze.set(.12, 1.04, 0), 1 - smooth(t / .31));
     }
-    camera.fov = 34 + smooth(t) * (36 - 15 * turn);
+    camera.fov = 34 + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
     camera.position.copy(point);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
