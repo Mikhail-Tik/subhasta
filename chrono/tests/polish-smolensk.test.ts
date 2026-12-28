@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { expect, it } from 'vitest';
 import { GROUNDS } from '../src/data/eras';
-import { dnieperGate, gateLane } from '../src/field3d/capitals/smolensk';
+import { dnieperGate, gateLane, smolensk as pave } from '../src/field3d/capitals/smolensk';
+import { Workshop } from '../src/field3d/capitals/workshop';
+import { Grass } from '../src/field3d/trees';
 import { City } from '../src/field3d/city';
-import { Ground, readGrounds } from '../src/field3d/ground';
+import { Ground, readGrounds, TERRAIN_FS } from '../src/field3d/ground';
 import { readPlan } from '../src/field3d/plan1812';
 import { buildWorks } from '../src/field3d/works';
 import { groundOf, planOf, relief } from './relief';
@@ -65,4 +67,31 @@ it('Smolensk — one brick reveal and vault from the portal through the tower', 
       expect(cap.point.y - y).toBeCloseTo(8.9, 3);
     }
   } finally { geo.dispose(); wall.material.dispose(); city.dispose(); }
+});
+
+it('Smolensk — grass follows the same bend as the road, and unloading the town restores both materials', async () => {
+  const { g, city, plan, gate } = await smolensk();
+  const land = new THREE.Texture();
+  const town = { uCity: { value: land }, uCityOn: { value: 1 }, uCover: { value: land }, uCityRect: { value: new THREE.Vector4() } };
+  const grass = new Grass({}, land, g.grid, town);
+  const blades = grass.mesh.material as THREE.ShaderMaterial;
+  const lane = blades.uniforms.uLane!.value as THREE.Vector4;
+  const ground = new THREE.ShaderMaterial({ uniforms: town, fragmentShader: TERRAIN_FS });
+  const floor = new THREE.Mesh(new THREE.BufferGeometry(), ground);
+  const scene = new THREE.Scene();
+  scene.add(grass.mesh, floor);
+  const straight = blades.vertexShader, before = lane.clone();
+  try {
+    const restore = pave(scene, new Workshop(g), plan.masonry!)!;
+    const { start, end, west, finish } = gateLane;
+    const bend = `${west.toFixed(2)}*smoothstep(${start}.,${end}.,`;
+    expect(straight).toContain('abs(xz.x - uLane.x)');
+    expect(blades.vertexShader).toContain(bend + `(xz.y - (${gate.z.toFixed(3)}))`);
+    expect(ground.fragmentShader).toContain(bend + 'q.y');
+    expect(lane.toArray()).toEqual([gate.x, gate.z - 103, gate.z + finish, 3.6]);
+    restore();
+    expect(lane).toEqual(before);
+    expect(blades.vertexShader).toBe(straight);
+    expect(ground.fragmentShader).toBe(TERRAIN_FS);
+  } finally { grass.dispose(); floor.geometry.dispose(); ground.dispose(); land.dispose(); city.dispose(); }
 });

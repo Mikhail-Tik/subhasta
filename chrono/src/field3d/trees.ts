@@ -326,7 +326,8 @@ export class Trees {
 }
 
 /* ───────── grass ───────── */
-const GRASS_VS = /* glsl */ `
+/** A city may draw its own bend in the approach to a gate, measured from the straight centreline. */
+export const grassVertexShader = (laneOffset = ''): string => /* glsl */ `
 ${GROUND_GLSL}
 uniform vec2 uFoliage;   /* the leaves of the day (core/season.ts): y 1 when they are down, and the corn is in long since */
 uniform vec3 uEye; uniform float uTime; uniform vec2 uOrigin; uniform float uSpacing; uniform float uN; uniform vec4 uGrid;
@@ -373,7 +374,7 @@ void main() {
       float clump = mn2(xz * .083 - 2.), mid = mn2(xz * .31 + 9.);
       h = (1.0 - smoothstep(.12, .4, max(m.r, max(m.g, m.b)))) * mix(.07, .4, smoothstep(.3, .72, clump * .6 + mid * .4)) * (1.0 - .95 * min(openPath(xz), 1.0));
       c = mix(openTone(xz, clump, mid), vec3(.38, .49, .23), .4) * 1.08; stiff = .3;
-      if (abs(xz.x - uLane.x) < uLane.w && xz.y > uLane.y && xz.y < uLane.z) h = 0.0;
+      if (abs(xz.x - uLane.x${laneOffset ? ` + ${laneOffset}` : ''}) < uLane.w && xz.y > uLane.y && xz.y < uLane.z) h = 0.0;
     }
     h *= 1.0 - smoothstep(.004, .02, textureLod(uCover, ((xz - uGrid.xy) / uGrid.zw + 0.5) / vec2(textureSize(uCover, 0)), 0.0).g);
   }
@@ -435,7 +436,7 @@ export class Grass {
     this.uniforms = { ...shared, uLand: { value: land }, uGrid: { value: grid }, uOrigin: { value: new THREE.Vector2() }, uSpacing: { value: spacing }, uN: { value: n },
       uCity: town.uCity, uCityRect: town.uCityRect, uCityOn: town.uCityOn, uCover: town.uCover, uLane: { value: new THREE.Vector4() },
       uBrook: { value: this.brook.tex }, uBrookRect: { value: this.brook.rect } };
-    this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({ vertexShader: GRASS_VS, fragmentShader: GRASS_FS, uniforms: this.uniforms, side: THREE.DoubleSide }));
+    this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({ vertexShader: grassVertexShader(), fragmentShader: GRASS_FS, uniforms: this.uniforms, side: THREE.DoubleSide }));
     this.mesh.frustumCulled = false;
   }
 
