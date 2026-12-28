@@ -893,8 +893,25 @@ void main() {
     vec3 c = vec3(0.0, r, low ? ${LIMBER.toFixed(2)} : 0.0);
     p = rx(p - c, a) + c; n = rx(n, a);
   }
-  /* the recoil moves the gun, not its limber and team standing behind it */
-  if (position.z < 4.5) p.z += back;
+  /* The axle behind the gun rests on a different slope. Fit one rigid frame to
+     the two contact patches and the ground along the pole, after wheel spin. */
+  if (position.z < 4.5) {
+    p.z += back;
+  } else {
+    const float axle = ${LIMBER.toFixed(2)}, track = ${GUN.track.toFixed(3)};
+    vec2 side = vec2(cos(yaw), sin(yaw)), behind = vec2(-side.y, side.x);
+    vec2 base = at.xz + axle * behind;
+    float left = ground(base - track * side), right = ground(base + track * side);
+    at.y = (left + right) * 0.5;
+    float roll = (right - left) / (2.0 * track);
+    float slope = (ground(base + 3.9 * behind) - at.y) / 3.9;
+    vec3 across = normalize(vec3(1.0, roll, 0.0));
+    vec3 up = normalize(vec3(-roll, 1.0, -slope));
+    mat3 frame = mat3(across, up, cross(across, up));
+    vec3 pivot = vec3(0.0, 0.0, axle);
+    p = pivot + frame * (p - pivot);
+    n = frame * n;
+  }
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
