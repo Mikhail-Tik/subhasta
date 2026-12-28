@@ -34,8 +34,10 @@
 `chrono/index.html`, `chrono/src/brand.ts`.
 
 ### A-36 P1 Подписи глобуса в четверти фильма перекрывают 15,6 % экрана
-- status: open
-- owner: — · завёл Codex, 2026-12-28 UTC
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-titles.test.ts`, журнал и кадры Z-6
 - files: `chrono/src/ui/styles/film.css`, `chrono/src/ui/styles/knowledge.css`
 - evidence: `chrono/tools/measure.mjs:210`, `--part 1/100`, Chromium 1920×1080. На чистом main `8ca33f4d` и с PR №45 по 15,6 % при t = 0,25. Наибольшая доля по 41 положению шкалы.
 - accept: ≤ 15 % без потери текста и переходов, все пять кадров глобуса совпадают.
@@ -1381,8 +1383,10 @@
 - accept: час и место отхода каждой части по печатному источнику (Богданович, т. 2; рапорты) с отметкой V или S; без источника записи не ставить.
 
 ### L-82 P1 Батарея Раевского. Колёса передка входят в склон
-- status: open
-- owner: — · завёл Codex, 2026-12-27 UTC
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-limber.test.ts`, журнал и кадры Z-6
 - files: `chrono/src/field3d/crowd.ts` (опора орудия), `chrono/src/field3d/geometry.ts` (передок)
 - evidence: Z-5, 12:13, [слева](chrono/briefs/polish-1812/walk-01.jpg) и [ещё один проход](chrono/briefs/polish-1812/walk-01b.jpg). У ближнего колеса обод и нижние концы спиц обрезаны поверхностью. L-38 касалась толщины обода.
 - accept: при обходе с обеих сторон обода касаются склона, дышло соединено с осью, откат орудия сохранён.
@@ -1395,22 +1399,28 @@
 - accept: проверять вблизи в течение цикла. Различить работу с предметом и ожидание, сохранить все номера расчёта. Действия по номерам сверить с источником.
 
 ### L-84 P1 Аустерлиц. Между ружьями и штыками виден просвет
-- status: open
-- owner: — · завёл Codex, 2026-12-27 UTC
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-musket.test.ts`, журнал и кадры Z-6
 - files: `chrono/src/field3d/geometry.ts` (`musket`), `chrono/src/field3d/crowd.ts` (выбор детализации)
 - evidence: Z-5, 09:00, [подход к строю](chrono/briefs/polish-1812/walk-08.jpg). У упрощённого ружья дерево заканчивается на 1,30 м, металл начинается на 1,43 м. Детали также смещены по глубине.
 - accept: от тыльника до острия непрерывный силуэт при каждом уровне детализации и при переходе между ними.
 
 ### L-85 P1 Аустерлиц. Вблизи у солдат видна земля между головой и воротником
-- status: open
-- owner: — · завёл Codex, 2026-12-27 UTC
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-silhouette.test.ts`, журнал и кадры Z-6
 - files: `chrono/src/field3d/geometry.ts` (`manHead`, `manTrunk`), `chrono/src/field3d/crowd.ts`
 - evidence: Z-5, 09:00, [у двух бойцов со спины](chrono/briefs/polish-1812/walk-07.jpg). В ветви `far` построение заканчивается после головы, до шеи.
 - accept: голова связана с воротом во всех позах, в том числе при переходе между уровнями детализации на слабом устройстве.
 
 ### L-86 P2 Тарутино. Вода у солдата скрыта сплошными крышками вёдер
-- status: open
-- owner: — · завёл Codex, 2026-12-27 UTC
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-buckets.test.ts`, журнал и кадры Z-6
 - files: `chrono/src/field3d/room/people.ts` (совместно с полосой H, только предмет `buckets`)
 - evidence: Z-5, улица, 13:00, [ведро на коромысле справа](chrono/briefs/polish-1812/walk-10.jpg). Верх закрытого цилиндра ведра выше поверхности воды. Верёвка входит в середину светлого диска.
 - accept: при ходьбе видны открытая кромка, вода и крепление подвеса. Сверить также другие сцены с этим предметом.
@@ -6792,3 +6802,15 @@
 - accept: учитывать поверхность вала при ходьбе, не путать первый день с соседними датами, сохранить вечернее описание Москвы и показать выбранный час, различить кромки льдин.
 - files (второй проход): `chrono/src/field3d/post.ts`, `chrono/src/field3d/ground.ts`, `chrono/src/field3d/trees.ts`, `chrono/src/field3d/cover.ts`, `chrono/src/field3d/materials.ts`, `chrono/tests/polish-preparation.test.ts` и файлы первого прохода.
 - accept: подготовка вала и опоры до первого кадра, прогрев программ, контроль медиан на 1920×1080, фактура земли и кромка следов, проверка зубцов. Затем пешком от люнета до батареи, через Днепровские ворота, по Тарутину и Аустерлицу. Войска и гонца не править.
+
+
+### Z-6 P1 Третий проход 1812 года, продолжение Z-5
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files: `chrono/briefs/polish-journal.md`, снимки и результаты в `chrono/briefs/polish-1812-b/`.
+- files (Смоленск): `chrono/src/field3d/capitals/smolensk.ts`, `chrono/src/field3d/city.ts`, `chrono/src/field3d/works.ts`, `chrono/tests/polish-smolensk.test.ts`.
+- files (Бородино): `chrono/src/field3d/cover.ts`, `chrono/src/field3d/neartrees.ts`, `chrono/src/field3d/trees.ts`, `chrono/src/field3d/ground.ts`, `chrono/src/field3d/view.ts`, `chrono/src/field3d/post.ts`, `chrono/tests/polish-edge.test.ts`, `chrono/tests/polish-upload.test.ts`.
+- files (Тарутино): `chrono/src/field3d/room/ui.ts`, `chrono/tests/polish-event.test.ts`.
+- evidence: журнал Z-5, кадры обхода 03–06 и 09, передача текстур при входе в Бородино по медиане выросла со 141,8 до 179,0 мс.
+- accept: дорога от ворот до улицы на плане, цоколь под окнами и кладка у портала, переход от пашни к лесу, час события и осмотра раздельно, полный спуск в Тарутине. Три успешных сравнения smooth подряд на Бородине. Проверить места с моделями L-85, L-84, L-82 и L-86. Без L-83, движения войск и сцены гонца.
