@@ -4,6 +4,8 @@ import { atDetail, surface } from '../figure';
 import { rng, smooth } from '../wind';
 import { Batch, colour, solid, tau, type Point } from './batch';
 import { yards, workshop } from './yards';
+import {shoulders} from './loam';
+import {loam} from './soils';
 import { bathers, baby } from './bathers';
 import { at, footing, meetings, pathAt, type Walk } from './walk';
 
@@ -39,7 +41,7 @@ function straw(b:Batch,data:RoomScene){
 /** A strip of worn earth, including the little path through the trees. Edges
  * sink below the terrain. Seeded grass lies along the shoulders of the trail. */
 function trail(group:THREE.Group,data:RoomScene){
-  const b=new Batch(), r=rng(4908);
+  const b=new Batch(true), r=rng(4908);
   for(const route of ['road','birches'] as const){
     const fork=route==='birches', lo=fork?50:0, hi=fork?88:143;
     const steps=(hi-lo)*5;
@@ -113,15 +115,33 @@ function trail(group:THREE.Group,data:RoomScene){
     }
   }
   const twig=at(64.42,'birches',.22);
+  const sapling=new Batch(true);
   b.place(0,0,0);
   const origin=at(64.48,'birches',1.94);
-  b.rod([origin.x,origin.y-.21,origin.z],[twig.x,twig.y+1.611,twig.z],.049,.007,0x4b3422);
+  const fork=origin.clone().add(new THREE.Vector3(0,1.49,0));
+  const tip=twig.add(new THREE.Vector3(-.12,1.599,.042));
+  b.rod([origin.x,origin.y-.21,origin.z],fork.toArray(),.049,.033,0x4b3422);
+  b.rod(fork.toArray(),[origin.x+.26,fork.y+1.44,origin.z+.28],.033,.005,0x513e26);
+  sapling.rod([0,0,0],tip.clone().sub(fork).toArray(),.018,.003,0x594728);
+  // Each leaf has a stalk, a folded blade and a tapering tip. All move with
+  // their parent bough as the hand brushes past it.
   for(let j=0;j<56;j++){
-    const d=r(),x=twig.x+.16*sin(j),y=twig.y+1.58-.49*d+.131*cos(41*j),z=twig.z+d*.91;
-    b.oval([x,y,z],[.021,.069,.035],colour(0x6c833b,.65+.82*r()),j*.69,.65,4);
+    const v=.31+.69*r(), c=colour(0x879348,.53+.78*r());
+    const start=tip.clone().sub(fork).multiplyScalar(v);
+    const stem=start.clone().add(new THREE.Vector3(.054*sin(j*2.404),.044*cos(j*13),-.015));
+    sapling.rod(start.toArray(),stem.toArray(),.00145,.00089,0x6e6239,3);
+    const a=2.38*j,len=.052+.035*cos(j)**2;
+    sapling.add(surface(4,4,(u,q)=>{
+      const arch=sin(Math.PI*q**.84),dx=(u-.5)*arch*len*.69;
+      return [stem.x+sin(a)*dx+.04*q*cos(a),stem.y-len*q+.014*arch*(1-Math.abs(2*u-1)),stem.z+cos(a)*dx-.028*q];
+    },(u,q)=>.68+.32*q+.27*(u===.5?1:u),{open:true}),c);
   }
   const crowns=group.parent?.getObjectByName('Листва на ветвях');
   const wood=new THREE.Group();group.add(wood);
+  const shoot=solid(wood,sapling.geometry(),'Ветка над тропой');
+  shoot.position.copy(fork);
+  wood.userData.shoot=shoot;
+  shoulders(wood);
   if(crowns instanceof THREE.Mesh){
     const leavesMesh=new THREE.BufferGeometry();
     leavesMesh.setAttribute('position',new THREE.Float32BufferAttribute(leaves,3));
@@ -144,13 +164,14 @@ function trail(group:THREE.Group,data:RoomScene){
   straw(b,data);
   const mesh=solid(wood,b.geometry(),'Земля и следы на спуске',true);
   mesh.material.onBeforeCompile=s=>{
-    s.vertexShader='varying vec3 dirt;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ndirt=position;');
-    s.fragmentShader='varying vec3 dirt;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+    s.vertexShader='varying vec4 dirt;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ndirt=vec4(position,abs(normal.y));');
+    s.fragmentShader=loam+'varying vec4 dirt;\n'+s.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       vec2 p=dirt.xz;
       float grit=fract(732.2*sin(dot(floor(p*137.),vec2(.64,73.12))));
       float grain=fract(881.7*sin(dot(floor(p*12.),vec2(32.6,27.14))));
-      diffuseColor.rgb*=.75+.32*grit+.15*grain;
+      diffuseColor.rgb*=.7+.29*grit+.15*grain;
+      diffuseColor.rgb=deposits(p,diffuseColor.rgb,(1.-smoothstep(14.,42.,length(vViewPosition)))*smoothstep(.41,.88,dirt.w),1.);
     `);
   };
   return wood;

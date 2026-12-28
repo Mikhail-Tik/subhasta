@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { noise2, rng, smooth } from '../wind';
+import {loam} from './soils';
 import { Batch, colour, solid } from './batch';
 
 const { sin, cos, abs, exp, hypot } = Math;
@@ -45,7 +46,7 @@ export function ridge(group: THREE.Group) {
   const hill = solid(group,ground,'Отроги и овраги');
   hill.material.onBeforeCompile = s => {
     s.vertexShader = 'varying vec3 earth;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nearth=position;');
-    s.fragmentShader = 'varying vec3 earth;\n' + s.fragmentShader.replace('#include <color_fragment>', /* glsl */ `
+    s.fragmentShader = loam+'varying vec3 earth;\n' + s.fragmentShader.replace('#include <color_fragment>', /* glsl */ `
       #include <color_fragment>
       float d=-earth.x, z=earth.z, t=smoothstep(300.,466.,d);
       float way=abs(z-150.-sin(3.14159*t)*(32.*sin(6.*t)-23.));
@@ -54,11 +55,11 @@ export function ridge(group: THREE.Group) {
       float detail=1.-smoothstep(28.,105.,length(vViewPosition));
       float fine=fract(sin(dot(floor(soil*93.),vec2(.392,8.82)))*331.6);
       float sand=fract(sin(dot(floor(soil*21.),vec2(.715,7.24)))*645.6);
-      float soilPatch=sin(soil.x*3.7+cos(soil.y*8.3)+sin(soil.x*1.03))*sin(soil.y*4.35+.8*cos(soil.x*9.2));
+      float soilPatch=earthNoise(soil*6.1);
       float dust=mix(.5,.5*fine+.37*sand+.13*soilPatch,detail);
-      float worn=(1.-smoothstep(1.8,4.8+dust,min(way,fork)))*smoothstep(295.,308.,d)*(1.-smoothstep(461.,467.,d));
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.43,.278,.134),worn)*(.71+.58*dust);
-      diffuseColor.rgb*=1.-.31*detail*(.5+.5*sin(soil.x*.64+sin(soil.y*2.4)+soilPatch*.48));
+      float worn=(1.-smoothstep(1.01,2.94+dust+soilPatch,min(way,fork)))*smoothstep(295.,308.,d)*(1.-smoothstep(461.,467.,d));
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.333,.191,.091),worn)*(.71+.58*dust);
+      diffuseColor.rgb=deposits(soil,diffuseColor.rgb,detail,1.-smoothstep(.87,2.69,way));
     `);
   };
 

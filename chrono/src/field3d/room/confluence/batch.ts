@@ -8,6 +8,8 @@ export type Paint = THREE.Color | number;
 /** Join indexed parts without flattening the normals of cloth, limbs or foliage into one another.
  *  A batch is built once. Its frame is the local coordinate system of a person, boat or building. */
 export class Batch {
+  // End caps of joined twigs and branches are buried inside the next fork.
+  constructor(private readonly openJoints=false) {}
   frame = new THREE.Matrix4();
   private readonly p: number[] = [];
   private readonly n: number[] = [];
@@ -66,7 +68,7 @@ export class Batch {
   }
   rod(a: Point, b: Point, r: number, end: number, paint: Paint, sides = 6) {
     const delta = new THREE.Vector3(...b).sub(new THREE.Vector3(...a));
-    const g = new THREE.CylinderGeometry(end, r, delta.length(), sides);
+    const g = new THREE.CylinderGeometry(end, r, delta.length(), sides, 1, this.openJoints);
     g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize()));
     this.add(g.translate((a[0]+b[0])/2, (a[1]+b[1])/2, (a[2]+b[2])/2), paint);
   }

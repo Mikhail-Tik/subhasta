@@ -233,6 +233,8 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     const base=pos.clone();base.y-=bends;
     const sunDir=sun.position.clone().sub(sun.target.position).normalize();
     world.drawBody(w,base,turn,back,sunDir,phase,shoes+strap,wet);
+    const brush=w.lane==='birches'?smooth(63.91,64.41,s)*smooth(65.12,64.52,s):0;
+    world.track.userData.shoot.rotation.set(.079*brush,-.182*brush,0);
     world.track.visible=s<148.3 || Math.abs(yaw)>1.23 || back;
     world.yard.visible=s>34&&s<140;
     world.company(w,sunDir);

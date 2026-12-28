@@ -125,7 +125,7 @@ const surface = /* glsl */ `
     // Wide glints are visible through the morning veil from the ridge.
     float overlook=smoothstep(3.,27.,cameraPosition.y);
     float ribbon=exp(-pow(abs(p.y+.29*p.x-6.+19.*(a.x-.5))/(13.+.068*abs(p.x)),2.));
-    c=mix(c,c*.16+vec3(.076,.096,.095)+ribbon*vec3(.32,.21,.098)*(.17+.86*broken),overlook*morning);
+    c=mix(c,c*.31+vec3(.031,.045,.044)+ribbon*vec3(.28,.17,.075)*(.12+.73*broken),overlook*morning);
     float moon=pow(max(0.,dot(R,uMoon.xyz)),320.);
     c+=vec3(1.,.72,.36)*(flash*uSunK+uDay*broken*(.046*pow(clamp(rings,0.,1.),7.)+.009*max(0.,rings)));
     c+=vec3(.72,.83,1.)*moon*uMoon.w;
@@ -161,6 +161,28 @@ const surface = /* glsl */ `
     float glitter=fract(sin(dot(floor(px*vec2(.17,1.)),vec2(42.21,26.974)))*48124.);
     float shaft=exp(-pow(abs(p.y+.26*p.x+7.+.011*p.x*sin(p.x*4.))/(3.1+abs(p.x)*.022),2.));
     c+=overlook*morning*shaft*vec3(.83,.53,.237)*(.061+3.2*pow(glitter,8.));
+    if(p.x>155. && p.x<270.){
+      float farEdge=215.+19.*sin(.025*p.y)+18.*a.r-p.x;
+      float reflected=1.-smoothstep(-4.,24.,farEdge+9.*(chop.b-.5));
+      c*=1.-.41*reflected*(.45+.6*broken);
+    }
+    // Ripples break the hull's reflected edge and carry the broken
+    // colours of the striped sail towards the viewer.
+    if(overlook>0. && p.x>94. && p.x<136.){
+      vec2 keel=p-vec2(130.,-70.);
+      vec2 hull=vec2(.985*keel.x+.174*keel.y,-.174*keel.x+.985*keel.y);
+      hull+=vec2(.95*a.r+.51*b.g-.77,.93*chop.g-.45);
+      float shade=1.-smoothstep(.73,1.15,length(hull/vec2(2.21,10.27)));
+      float down=-hull.x;
+      float spread=abs(hull.y+.071*down+down*.31*(chop.r-.5));
+      float hullEnd=1.-smoothstep(8.,10.82,spread);
+      float skirt=hullEnd*(1.-smoothstep(1.17,7.1,down))*smoothstep(-1.35,1.,down);
+      float brokenSail=smoothstep(2.,4.,down)*(1.-smoothstep(4.8,15.,down))*(1.-smoothstep(2.9,5.8,spread));
+      vec3 stripe=mix(vec3(.062,.008,.004),vec3(.49,.31,.14),smoothstep(-.35,.41,sin(2.61*spread+2.*a.b)));
+      c=mix(c,c*.13+vec3(.014,.013,.007),overlook*max(shade,.86*skirt)*(.55+.41*broken));
+      c=mix(c,stripe,overlook*morning*brokenSail*(.12+.48*broken));
+      c+=overlook*uDay*vec3(.49,.35,.21)*hullEnd*exp(-2.8*abs(down-2.03))*smoothstep(.41,.77,b.g);
+    }
     // Transmission is strongest when looking down. It is the submerged
     // surface itself that fades with its depth, in the linen shader.
     float windows=smoothstep(.043,.37,ndv);
@@ -193,6 +215,8 @@ function contacts(data:RoomScene){
   t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;
 }
 
+export const spit=(z:number)=>213+19*Math.sin(.025*z)+42*noise2(z*.019,1)+4*noise2(z*.14,11);
+
 export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<number>){
   // Layered crowns and sandbanks on the far side dissolve into the sky.
   const edge=new THREE.BufferGeometry(), points:number[]=[], shades:number[]=[], triangles:number[]=[];
@@ -214,6 +238,28 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
         triangles.push(i-2,i-1,i,i,i-1,i+1);
       }
     }
+  }
+  // A low island cuts across the high view before the more distant
+  // floodplain vanishes in mist. Sand, willows and the shaded waterline
+  // share the same bends. The banks taper into the current at both ends.
+  for(let i=0;i<=1224;i++){
+    const z=-365+i*.457, base=points.length/3;
+    const reach=smooth(0,146,i)*smooth(1224,1012,i);
+    const x=spit(z);
+    const gap=noise2(z*.039,5), trees=(1.26+1.81*gap**2+.81*noise2(z*.291,5)+.47*noise2(z*1.247,43)**2)*reach;
+    const fleck=noise2(z*.49,8);
+    const row=(dx:number,h:number,hex:number,k:number)=>{
+      points.push(x+dx,h-(1-reach)*2,z);
+      const a=new THREE.Color(hex).multiplyScalar(k);
+      shades.push(a.r,a.g,a.b);
+    };
+    row(-8,-.51,0x323c32,.76);
+    row(-6,.08+.17*fleck,0x493e25,.79+.44*fleck);
+    row(0,.19+.24*gap,0x947758,.61+.66*fleck);
+    row(2,.76+.33*gap,0x4f5635,.5+.51*fleck);
+    row(7,trees+.49,0x525b39,.39+.95*fleck);
+    row(19,trees*.55,0x4e5c37,.7+.22*fleck);
+    if(i>0)for(let j=base;j<base+5;j++)triangles.push(j-6,j,j+1,j-6,j+1,j-5);
   }
   edge.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
   edge.setAttribute('color',new THREE.Float32BufferAttribute(shades,3));edge.setIndex(triangles);
