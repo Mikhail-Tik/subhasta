@@ -682,21 +682,69 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     ] };
   };
   const spuskSay = (stop: Stop): void => { descent?.say(spuskText(stop)); };
+  /** The descent's passes between two heights go through the same smoke and cloud as the fall: on the way up its billows draw away
+   *  from the eye; it thins as soon as the camera is high enough (`until`), or after `max` ms at most. */
+  let spuskLast: Stop | null = null;
+  let spuskVeil: HTMLDivElement | null = null;
+  const spuskCloud = (up: boolean, until: () => boolean, max: number, fade = 420): void => {
+    if (still()) return;
+    /* its own cloud, not the page's haze: the page thins its haze when a place draws, and that must not cut this pass short */
+    spuskVeil?.remove();
+    const c = spuskVeil = document.createElement('div');
+    c.className = 'cg-cloud cg-ds-veil' + (up ? ' cg-cloud-up' : '');
+    c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0';
+    document.body.append(c);
+    c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fade, easing: 'ease-in', fill: 'forwards' });
+    const t0 = performance.now();
+    const tick = (): void => {
+      if (spuskVeil !== c) return;
+      if (performance.now() - t0 > 700 && (until() || performance.now() - t0 > max)) {
+        spuskVeil = null;
+        c.getAnimations().forEach((x) => x.cancel());
+        c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1300, easing: 'ease-out', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove());
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  /** While the ground is still coming in under the cloud of the fall, the cloud is the battle's: far flashes of the guns in it. */
+  const spuskFlashes = (): void => {
+    const c = cloud;
+    if (!c || still() || c.querySelector('.cg-ds-flash')) return;
+    for (let i = 0; i < 5; i++) {
+      const f = document.createElement('i');
+      f.className = 'cg-ds-flash';
+      f.style.cssText = `left:${12 + ((i * 37) % 76)}%;top:${30 + ((i * 53) % 50)}%;animation-delay:${(i * 1.37) % 4.1}s`;
+      c.append(f);
+    }
+  };
   const spuskGo = (stop: Stop): void => {
     if (!descent) return;
     clearInterval(spuskWait); descent.wait(false);
+    const last = spuskLast; spuskLast = stop;
     shell.element.classList.toggle('cg-spusk-ground', stop === 'field' || stop === 'person');
     document.documentElement.classList.toggle('cg-spusk-man', stop === 'person');
     if (stop === 'earth' || stop === 'country') {
       const was = !!(ground || stage.battle);
-      if (was) leaveField();
-      spuskDay(); stage.release();
-      stage.minard = stop === 'country';
-      const fly = (): void => { if (stop === 'earth') stage.flyFree(47, 12, 9800, 0, 0); else stage.flyFree(56.6, 31.8, 1600, 28, 0); dirty = true; };
-      fly();
-      /* off the ground the page's own rise takes the camera for a moment: the stop's height is asked again once it has */
-      if (was) setTimeout(() => { if (descent?.stop === stop) fly(); }, 1400);
-      spuskSay(stop); dirty = true;
+      /* up from the field: through the same cloud, until the globe is high over Russia; the cloud is on the screen before the
+         ground is let go (letting it go is a moment's work that holds the page), so no bare frame is seen between */
+      let left = false;
+      if (was) spuskCloud(true, () => left && (stage.freeHeight ?? 0) > 650, 6000, 160);
+      const up = (): void => {
+        if (descent?.stop !== stop) return;
+        if (was) { leaveField(); left = true; }
+        spuskDay(); stage.release();
+        stage.minard = stop === 'country';
+        const fly = (): void => { if (stop === 'earth') stage.flyFree(47, 12, 9800, 0, 0); else stage.flyFree(56.6, 31.8, 1600, 28, 0); dirty = true; };
+        fly();
+        /* off the ground the page's own rise takes the camera for a moment: the stop's height is asked again once it has */
+        if (was) setTimeout(() => { if (descent?.stop === stop) fly(); }, 1400);
+        spuskSay(stop); dirty = true;
+      };
+      spuskSay(stop);
+      if (was) window.setTimeout(up, 260); else up();
       return;
     }
     stage.minard = false;
@@ -708,13 +756,16 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if (stop === 'field') {
         const door = routes.find((r) => r.id === SPUSK.battle)?.eye;
         if (door) { const b = door.bearing * Math.PI / 180; ground?.orbitAt(door.x + Math.sin(b) * 320, door.z - Math.cos(b) * 320, 1250, 27, door.bearing); }
+        /* up from the man: the eye rises out of the lunette through the guns' smoke, never past one puff seen at its edge */
+        if (last === 'person') spuskCloud(true, () => { const p = ground?.pose; return !p || p.y - p.ly > 250; }, 7000);
       }
-      else ground?.returnToStreet();
+      else { if (last === 'field') spuskCloud(false, () => false, 1500); ground?.returnToStreet(); }
       spuskSay(stop); dirty = true;
     };
     if (groundReady()) { onGround(); return; }
     descent.wait(true); spuskSay(stop);
     if (!(ground && stage.battle?.id === SPUSK.battle)) enterField(SPUSK.battle, undefined, { ground: true, minute: SPUSK.minute });
+    window.setTimeout(spuskFlashes, 1600);
     spuskWait = window.setInterval(() => { if (groundReady()) { clearInterval(spuskWait); descent?.wait(false); onGround(); } }, 400);
   };
   const startSpusk = (): void => {
@@ -733,6 +784,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     spuskGo('earth');
   };
   const stopSpusk = (): void => {
+    spuskVeil?.remove(); spuskVeil = null;
     if (!descent) return;
     clearInterval(spuskWait);
     descent.dispose(); descent = null; stage.minard = false; stage.descent = false;

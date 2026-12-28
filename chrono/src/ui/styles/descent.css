@@ -31,12 +31,16 @@
 :root.cg-spusk-on :is(.cg-switch,.cg-path,.cg-dtabs,.cg-tools,.eu-bar,.cg-ts,.cg-fb){opacity:.12!important;transition:opacity .4s}
 :root.cg-spusk-on :is(.cg-switch,.cg-path,.cg-dtabs,.cg-tools,.eu-bar,.cg-ts,.cg-fb):is(:hover,:focus-within){opacity:1!important}
 
-/* on the ground the words keep a soft dusk under them, so that no standard or map plate reads through them (no box: a blur) */
-.cg-ds-words{position:relative;isolation:isolate}
-.cg-spusk-ground .cg-ds-words::before{content:'';position:absolute;inset:-2.4rem -4rem -2rem -5rem;z-index:-1;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(7,9,13,.66),rgba(7,9,13,.4) 55%,rgba(7,9,13,0));filter:blur(6px)}
+/* on the ground the words keep a dusk that comes in from the left edge of the screen, so that no standard or map plate reads through
+   them: no box and no patch, a band that fades out toward the middle */
+.cg-ds-dusk{position:fixed;left:0;top:0;bottom:0;width:min(54vw,56rem);z-index:5;pointer-events:none;opacity:0;transition:opacity .9s ease;
+  background:linear-gradient(90deg,rgba(7,9,13,.62) 0%,rgba(7,9,13,.44) 38%,rgba(7,9,13,.15) 70%,rgba(7,9,13,0) 100%)}
+.cg-spusk-ground .cg-ds-dusk{opacity:1}
+.cg-spusk-ground .cg-ds-words{text-shadow:0 0 .3rem rgba(7,9,13,.95),0 0 1rem rgba(7,9,13,.85),0 0 2.2rem rgba(7,9,13,.6)}
 /* the man's own eyes: the map's plates, the divisions' flags and the names step back until the eye goes up again */
 :root.cg-spusk-man :is(.cg-g-marks,.cg-g-labels,.cg-lab-field){opacity:0!important;pointer-events:none!important;transition:opacity .8s}
+/* in the man's eyes the page's own bars go away altogether until the pointer comes to the top or the bottom edge (cg-spusk-edge) */
+:root.cg-spusk-man:not(.cg-spusk-edge) :is(.cg-switch,.cg-path,.cg-dtabs,.cg-tools,.eu-bar,.cg-ts,.cg-fb):not(:focus-within){opacity:0!important}
 :root.cg-spusk-on .cg-g-marks{transition:opacity .8s}
 
 /* the fall from the globe onto the field goes through the smoke of the battle and the cloud over it, not a white card: billows drawn
@@ -45,6 +49,12 @@
 :root.cg-spusk-on .cg-cloud::before,:root.cg-spusk-on .cg-cloud::after{content:'';position:absolute;inset:-25%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.0055' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.83 0 0 0 0 0.78 0 0 0 2.2 -0.7'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") center/cover;
   animation:cg-ds-fall 2.6s cubic-bezier(.45,0,.75,1) infinite;will-change:transform,opacity}
 :root.cg-spusk-on .cg-cloud::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.008' numOctaves='5' seed='19'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.39 0 0 0 0 0.36 0 0 0 2.0 -0.6'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") center/cover;animation-delay:-1.3s;rotate:170deg}
+:root.cg-spusk-on .cg-cloud.cg-cloud-up::before,:root.cg-spusk-on .cg-cloud.cg-cloud-up::after{animation-direction:reverse}
+/* the guns' far flashes in the cloud while the ground comes in: warm, short, now here, now there */
+.cg-ds-flash{position:absolute;width:22vmin;height:14vmin;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:1;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,214,150,.55),rgba(240,170,90,.22) 45%,rgba(240,170,90,0));animation:cg-ds-flash 4.1s ease-out infinite}
+@keyframes cg-ds-flash{0%,100%{opacity:0}3%{opacity:1}14%{opacity:.25}26%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cg-ds-flash{animation:none;opacity:0}}
 @keyframes cg-ds-fall{from{transform:scale(.8);opacity:0}35%{opacity:1}to{transform:scale(2.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){:root.cg-spusk-on .cg-cloud::before,:root.cg-spusk-on .cg-cloud::after{animation:none;opacity:.8}}
 :root.cg-spusk-on .cg-cloud p{color:rgba(242,236,225,.92)!important;text-shadow:0 0 .6rem rgba(40,36,32,.7);z-index:2}

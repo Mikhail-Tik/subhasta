@@ -285,6 +285,8 @@ export class Stage {
 
   /* ───────── «Облёт»: the free camera ───────── */
   get freeFlight(): boolean { return this.free !== null; }
+  /** How high the free camera is now, km (null off free flight): the descent's cloud thins once the rise is high enough (A-37). */
+  get freeHeight(): number | null { return this.free ? this.free.now.distance : null; }
   /** The camera becomes the viewer's, from exactly where it is (the nudge of the hand and a glance included). */
   enterFree(): void {
     if (this.free || this.battle) return;

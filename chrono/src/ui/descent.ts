@@ -33,6 +33,8 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
 
 export class Descent {
   readonly element = el('nav', 'cg-ds');
+  /** On the ground: a dusk from the left edge of the screen under the words (no patch under each line). */
+  private readonly dusk = el('div', 'cg-ds-dusk');
   private readonly marks = new Map<Stop, HTMLButtonElement>();
   private readonly big = el('p', 'cg-ds-big');
   private readonly small = el('ul', 'cg-ds-small');
@@ -59,8 +61,10 @@ export class Descent {
     words.setAttribute('aria-live', 'polite');
     words.append(this.big, this.small);
     this.element.append(rail, words, this.hint, out);
-    host.append(this.element);
+    this.dusk.setAttribute('aria-hidden', 'true');
+    host.append(this.dusk, this.element);
     addEventListener('keydown', this.keys);
+    addEventListener('pointermove', this.edge, { passive: true });
     this.mark();
   }
 
@@ -96,7 +100,15 @@ export class Descent {
   /** a stop on its way in (its ground loading): the mark breathes */
   wait(on: boolean): void { this.busy = on; this.element.classList.toggle('cg-ds-wait', on); }
 
-  dispose(): void { removeEventListener('keydown', this.keys); this.element.remove(); }
+  /** The pointer near the top or the bottom edge of the screen: the page's bars, hidden in the man's eyes, may come back. */
+  private readonly edge = (e: PointerEvent): void => {
+    const near = e.clientY < 120 || e.clientY > innerHeight - 120;
+    document.documentElement.classList.toggle('cg-spusk-edge', near);
+  };
+  dispose(): void {
+    removeEventListener('keydown', this.keys); removeEventListener('pointermove', this.edge);
+    document.documentElement.classList.remove('cg-spusk-edge'); this.dusk.remove(); this.element.remove();
+  }
 
   private mark(): void {
     const i = STOPS.findIndex((s) => s.id === this.here);

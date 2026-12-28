@@ -11,7 +11,7 @@ describe('the descent «от большого к малому»', () => {
   });
   it('opens at #spusk and goes back the same way', () => {
     expect(main).toMatch(/location\.hash === '#spusk'/);
-    expect(main).toMatch(/if \(was\) leaveField\(\);/);
+    expect(main).toMatch(/if \(was\) \{ leaveField\(\); left = true; \}/);
     /* the man stands at the route's own door (B-67), the field is seen from above it */
     expect(main).toMatch(/ground\?\.returnToStreet\(\)/);
     expect(main).toMatch(/routes\.find\(\(r\) => r\.id === SPUSK\.battle\)\?\.eye/);
