@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v334 (28 Dec 2026): ChronoGlobe — L-87, the passage of lines** (codex-opus; code `b9c2727f`…`39a4dc46`, docs `00517eea`; the author: «фаланги солдат не естественно сталкиваются… Они наслаиваются»). Who stands opens for his own side coming through and closes up behind them. `field3d/shared/passage.ts`: where a way cuts a standing body and how it may open without treading on anybody (`fold` — the files on the way fall back behind their neighbours; `part` — a column parts to both sides; `wheel` — a squadron's halves wheel back); `army.ts passages()/opened()`: which body, from when to when; `drill.ts gateOf()` and its twin in the figures' shader: each man's steps, at 1.25 m/s on foot and 1.8 on horse. Places and minutes of the records are unchanged. Men of a moving unit inside a standing one of their own side, man-minutes a day: Borodino 1919 → 187, Smolensk 218 → 84, Moscow 313 → 4. A reconstruction, and the field's notes say so. Test `tests/passage.test.ts`; `audit/2026-12-28/l87-passage.md`.
 - **v333 (28 Dec 2026): ChronoGlobe — the authentic plan of 1812 in the hand and on the land of Borodino**
   (board F-42, lane «Свобода действий и общий каркас мест», Claude; code `44a39ccb`…`260db1eb`, docs `1a70206c`; the author, 25 Dec:
   «Да, ищем план 1812 года»). The search (log: `data/research/v97/plans_1812_search.json`): the authentic plan of 1812 already served
