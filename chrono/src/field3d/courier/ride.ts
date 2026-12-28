@@ -122,10 +122,10 @@ export class Ride {
       this.columnTime += tick;
       if (this.traffic.length) this.traffic = [];
     }
-    if (this.beside.side) {
-      this.reactions.step(this.elapsed, this.x, this.z, 0);
-      return;
-    }
+    // The rider may no longer steer, but the horse must finish settling.
+    // Freezing the last braking roll here carried it all the way through
+    // a dismount, only releasing it when the rider was back in the saddle.
+    if (this.beside.side) target = steer = 0;
     this.speed = approach(this.speed, pace[target], (target === 0 ? 7.8 : 4.6) * tick);
     this.turn = steer * 1.52 / (1 + .14 * this.speed);
     const angle = this.yaw + this.turn * tick;

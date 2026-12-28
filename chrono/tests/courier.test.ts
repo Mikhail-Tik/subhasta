@@ -172,6 +172,8 @@ describe('G-1 · returning to the saddle', () => {
       if (!j.inSaddle) expect(j.ride.speed).toBe(0);
     }
     expect(j.standing).toBe(true);
+    for (const v of [j.ride.pitch, j.ride.roll, j.ride.lift, j.ride.seat, j.ride.lean, j.ride.hands])
+      expect(Math.abs(v)).toBeLessThan(1e-6);
     const { x, z, yaw, beside, columnTime } = j.ride;
     expect(Math.hypot(beside.x - x, beside.z - z)).toBeGreaterThan(.7);
     for (const [a, b, size] of items) expect(Math.hypot(beside.x - a, beside.z - b)).toBeGreaterThan(size + .33);
