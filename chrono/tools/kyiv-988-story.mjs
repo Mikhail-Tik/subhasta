@@ -83,12 +83,17 @@ try {
     writeFileSync(file,Buffer.from(data,'base64'));
     console.log(new Date().toISOString().slice(11,23),file);
   };
+  const study=process.argv.includes('--detail');
+  if(study){
+    const {studyViews}=await import('./kyiv-988-study.mjs');
+    await studyViews(page,root);
+  }
   const film=process.argv.includes('--film');
   if(film){
     const {record}=await import('./kyiv-988-record.mjs');
     await record(page,root);
-  }else await shot('title');
-  if(!film && (!process.argv.includes('--journey')||process.argv.includes('--all'))){
+  }else if(!study)await shot('title');
+  if(!study && !film && (!process.argv.includes('--journey')||process.argv.includes('--all'))){
     for(const id of ['after','water','little-son','grandfather','mother','cold','sister','uncle']) {
       if(!process.env.ONLY || process.env.ONLY.split(',').includes(id)) await close(id,['mother','little-son','grandfather','cold','sister','uncle'].indexOf(id));
     }
