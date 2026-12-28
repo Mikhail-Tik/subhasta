@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import { AR, drachms, GRAIN, grains, grams, massOf, oxygenFor } from '../src/lomonosov/chemistry';
 import { AIR, Trial } from '../src/lomonosov/trial';
-import { LINES } from '../src/lomonosov/card';
+import { LINES, parts } from '../src/lomonosov/card';
+import { BURST } from '../src/lomonosov/vessel';
 import { COPPER, type Experiment } from '../src/lomonosov/experiments';
 import { DESK, Walk } from '../src/lomonosov/walk';
 
@@ -89,6 +90,58 @@ describe('the experiment', () => {
   });
 });
 
+describe('the sealed vessel', () => {
+  /** lead against it, twenty minutes and more over the coals, cooled on the stone, back on the pan */
+  const fire = (t: Trial, secs = 18): void => { t.vessel.place = 'coals'; run(t, secs); t.vessel.place = 'slab'; run(t, 60); t.vessel.place = 'pan'; run(t, 12); };
+  const set = (): Trial => { const t = new Trial(); t.put('slab'); for (const k of t.of.start) t.spots[k] = 'box'; t.lead = 'left'; t.vessel.place = 'pan'; run(t, 12); return t; };
+  test('sealed, it weighs after the fire what it weighed before, to the last digit', () => {
+    const t = set();
+    expect(t.level()).toBe(0); expect(t.note()).toMatchObject({ grains: 0, vessel: 'sealed' });
+    fire(t);
+    expect(t.vessel.oxygen).toBeGreaterThan(2); expect(t.vessel.gain).toBeCloseTo(0, 9);
+    expect(t.level()).toBe(0); expect(t.note()).toMatchObject({ grains: 0, vessel: 'fired' });
+  });
+  test('the copper stops turning when the oxygen within is gone: some of it stays red', () => {
+    const t = set(); fire(t);
+    /* reckoned apart: .49 l of air at 16 degrees C holds .49 × 1.2217 × .2314 g of oxygen; twenty grains of copper want five */
+    expect(t.vessel.oxygen).toBeCloseTo(.49 * 1.2217 * .2314 / .062209, 2);
+    expect(t.vessel.burnt).toBeGreaterThan(.4); expect(t.vessel.burnt).toBeLessThan(.5); expect(t.vessel.pressure).toBeCloseTo(.79, 1);
+  });
+  test('the tip broken off, the air rushes in and only then it is heavier', () => {
+    const t = set(); fire(t); t.snap();
+    let rush = 0; for (let i = 0; i < 60 * 6; i++) { t.step(1 / 60, i / 60); rush = Math.max(rush, t.vessel.flow); }
+    expect(rush).toBeGreaterThan(.8); expect(t.vessel.pressure).toBeGreaterThan(.98);
+    run(t, 20); expect(t.vessel.gain).toBeCloseTo(.49 * .2095 * 1.2217 / .062209, 1);
+    expect(t.level()).toBeNull(); t.spots.g2 = 'left'; run(t, 12);
+    expect(t.level()).toBe(2); expect(t.note()).toMatchObject({ grains: 2, vessel: 'open' });
+  });
+  test('opened before the fire it draws nothing in; heated open it takes all it wants', () => {
+    const t = set(); t.snap(); run(t, 10);
+    expect(Math.abs(t.vessel.gain)).toBeLessThan(1e-6); expect(t.level()).toBe(0);
+    t.vessel.place = 'coals'; run(t, 90); t.vessel.place = 'pan'; run(t, 90);
+    expect(t.vessel.oxygen).toBeCloseTo(5, 2); expect(t.vessel.gain).toBeCloseTo(5, 1);
+  });
+  test('left too long it bursts, and another may be sealed', () => {
+    const t = set(); t.vessel.place = 'coals';
+    let secs = 0; while (t.vessel.place === 'coals' && secs < 60) { t.step(1 / 60, secs); secs += 1 / 60; }
+    expect(t.vessel.place).toBe('gone'); expect(secs).toBeGreaterThan(19); expect(secs).toBeLessThan(26); expect(t.vessel.heat).toBeGreaterThanOrEqual(BURST - 1);
+    t.renew(); expect(t.vessel.sealed).toBe(true); expect(t.vessel.place).toBe('ring');
+  });
+  test('hot from the fire it seems lighter', () => { const t = set(); t.vessel.place = 'coals'; run(t, 16); t.vessel.place = 'pan'; expect(t.odds(0)).toBeLessThan(-.8); });
+});
+
+test('a mistaken number can be taken apart, and its parts make it up', () => {
+  const t = new Trial(); charge(t); run(t, 10); t.note();
+  t.put('coals'); run(t, 14); t.jolt('dish', 8); t.put('pan'); run(t, 9);
+  const near = Math.round(t.load - t.lift(0)); t.spots.g60 = 'box'; t.spots.g40 = 'box';
+  let left = near; for (const [k, w] of [['g60', 60], ['g40', 40], ['g30', 30], ['g20', 20], ['g10', 10], ['g5', 5], ['g4', 4], ['g3', 3], ['g2', 2], ['g1', 1]] as const) if (left >= w) { t.spots[k] = 'left'; left -= w; }
+  for (let i = 0; i < 60 * 20 && t.level() === null; i++) t.step(1 / 60, i / 60);
+  const e = t.note()!, s = e.sum!;
+  expect(s.metal + s.came - s.fell - s.hid).toBeGreaterThan(e.grains - 1.2); expect(s.metal + s.came - s.fell - s.hid).toBeLessThan(e.grains + 1.2);
+  expect(parts(t.notes)[0]).toMatch(/меди было 100, в огне прибыло .*просыпалось 8,0/);
+  expect(parts([])).toEqual([]);
+});
+
 describe('the table is one, the experiments are data', () => {
   test('another metal is another object, not another program', () => {
     /* tin takes two atoms of oxygen: Sn + O₂ = SnO₂, 119 becomes 151 */
@@ -130,4 +183,5 @@ test('what is ours is called ours, and nobody is said to have discovered the law
   const all = LINES.join(' ');
   expect(all).toMatch(/реконструкция/); expect(all).toMatch(/Т\. 10, с\. 392/); expect(all).toMatch(/Медь взяли мы/);
   expect(all).not.toMatch(/закон сохранения|открыл/i);
+  expect(all).toMatch(/Вскрывал ли он их, в отчёте не сказано/); expect(all).toMatch(/Свист описали другие/);
 });
