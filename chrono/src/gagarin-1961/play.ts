@@ -5,7 +5,7 @@ import { wardrobe } from './skins';
 import { ease, pad, type Look } from './outdoors';
 import { fromChair, sights } from './seat';
 import { fromSpace, landing } from './return';
-import { engine } from './sound';
+import { engine, soundtrack } from './sound';
 import { chapter, length, lineAt, load, stamp } from './time';
 import { cards, locationLabel, paper, where } from './journal';
 import { diveStep, SLOW_FRAME } from '../globe/flight';
@@ -90,11 +90,12 @@ export async function flight(host:HTMLElement,view:string|null){
   // draw budgets. Do not put a shader compilation in the middle of a cue.
   const preparedAt=performance.now();
   canvas.style.visibility='hidden';
-  const views=clip?[120,126]:[61,135,167,120,187,211,226];
+  const views=clip?[120,126]:[61,135,167,120,187,211,226,235,38,98];
   for(const [i,at] of views.entries()) {
     begin.textContent='Подготовка · '+(i+1)+' / '+views.length;
     renderer.info.reset();
-    if(at===187)space(renderer,at,look);
+    if(at===38||at===98)gantry!(renderer,at,look);
+    else if(at===187)space(renderer,at,look);
     else if(at>206)fieldView!(renderer,at,look);
     else cabin(at,look,-1,false);
     const {triangles,calls}=renderer.info.render;
@@ -105,15 +106,18 @@ export async function flight(host:HTMLElement,view:string|null){
   const preparationMs=Math.round(performance.now()-preparedAt);
   canvas.style.visibility='visible';
   let pen=new T.Vector3(), message='',lastCaption='',slow=0;
-  let lastAction=performance.now();
-  const reveal=()=>{lastAction=performance.now();stage.classList.remove('quiet');};
+  let lastAction=performance.now(),quietPose=false;
+  const reveal=()=>{quietPose=false;lastAction=performance.now();stage.classList.remove('quiet');};
   for(const event of ['pointermove','pointerdown','wheel','keydown','focusin'])
     addEventListener(event,reveal,{passive:true});
   function controls(now:number){
-    const hide=playing&&!hold&&aside.hidden&&article.hidden&&now-lastAction>2100;
+    const hide=quietPose||playing&&!hold&&aside.hidden&&article.hidden&&now-lastAction>2100;
     if(hide!==stage.classList.contains('quiet'))stage.classList.toggle('quiet',hide);
+    if(quietPose)for(const effect of stage.getAnimations({subtree:true}))effect.finish();
   }
-  const seat=()=>t>=60&&t<206;
+  let remote:boolean|null=null;
+  const outside=()=>t>=94&&t<105&&(remote??t<100);
+  const seat=()=>t>=60&&t<206&&!outside();
 
   const pageOf=(at:number)=>cards.reduce((n,[from],i)=>at>=from?i:n,0);
   function setPlay(next:boolean){
@@ -127,7 +131,7 @@ export async function flight(host:HTMLElement,view:string|null){
     sound?.update(t,playing&&!muted);
   }
   function resetLook(){
-    look=fresh();sight=-1;manual=false;dirty=true;
+    look=fresh();remote=null;sight=-1;manual=false;dirty=true;
   }
   function seek(value:number){
     t=clamp(value,start,end);article.hidden=true;aside.hidden=true;
@@ -139,7 +143,7 @@ export async function flight(host:HTMLElement,view:string|null){
     wasPlaying=false;dirty=true;
   }
   function choose(which:number){
-    resetLook();sight=which;manual=true;
+    resetLook();if(t>=94&&t<105)remote=false;sight=which;manual=true;
     if(!aside.hidden)backward();
   }
   function book(i=pageOf(t)){
@@ -162,22 +166,23 @@ export async function flight(host:HTMLElement,view:string|null){
     find('.close').focus({preventScroll:true});
   }
   function toggleSide(){
-    const external=!look.side;resetLook();look.side=external;manual=true;
+    const external=!(look.side||outside());resetLook();look.side=external;manual=true;
+    if(t>=94&&t<105)remote=external;
   }
   function hand(){
     if(t>=151&&t<180){caught=!caught;choose(0);sound?.knock(690);}
   }
   function paint(){
     renderer.info.reset();
-    if(t<60)gantry!(renderer,t,look);
+    if(t<60||outside())gantry!(renderer,t,look);
     else if(t>=206)fieldView!(renderer,t,look);
     else if((look.side&&t>=117)||(t>=184&&t<191&&!manual))space(renderer,t,look);
     else pen=cabin(t,look,sight,caught);
-    const shake=load(t);
+    const shake=load(t)*(outside()?.14:1);
     canvas.style.transform=shake?`scale(1.018) translate(${shake*Math.sin(113*t)*2.8}px,${shake*Math.cos(85*t)*3.5}px)`:'';
     const flare=Math.exp(-(((t-108.14)/.28)**2))*.78+Math.exp(-(((t-206)/.19)**2))*.77;
     const heat=ease(t,194,198)-ease(t,202,205),shade=ease(t,143,150)-ease(t,166,169);
-    const dark=t>=60&&t<108?.28:t>=196&&t<=205?.09:shade*.37;
+    const dark=outside()?0:t>=60&&t<108?.30-.17*shake:t>=196&&t<=205?.09:shade*.37;
     const close=shake*.57;
     lid.style.background=`radial-gradient(ellipse,transparent 26%,rgba(0,0,4,${close+.08}) 85%),linear-gradient(rgba(255,247,224,${flare}) 0 0),linear-gradient(rgba(78,6,0,${heat*.24}) 0 0),linear-gradient(rgba(0,4,14,${dark}) 0 0)`;
     const text=lineAt(t);
@@ -193,8 +198,8 @@ export async function flight(host:HTMLElement,view:string|null){
     range.value=String(t);clock.textContent=stamp(t-start)+' / '+stamp(end-start);
     const label=(el:HTMLElement,str:string)=>{if(el.textContent!==str)el.textContent=str;};
     label(notes,where(t)+' · Источники');
-    label(side,look.side?'Из глаз':'Со стороны');
-    side.hidden=clip||(seat()&&t<117);
+    label(side,(look.side||outside())?'Из глаз':'Со стороны');
+    side.hidden=clip||(seat()&&t<117&&(t<94||t>=105));
     focus.hidden=clip||!seat();label(focus,sight<0?'Взгляд':sights[sight]);
     label(run,playing?'Пауза':t>=end?'Сначала':t===start?'Начать':'Продолжить');
     label(speaker,muted?'Включить звук':'Без звука');
@@ -214,7 +219,7 @@ export async function flight(host:HTMLElement,view:string|null){
       // 01:58 must not jump over the whole globe either.
       const step=t<126&&t+dt>=118?Math.max(118-t,diveStep(dt,dt,slow)):dt;
       t=Math.min(end,t+step);
-      if(old<60&&t>=60||chapter(t)===3&&chapter(old)<3||old<206&&t>=206)resetLook();
+      if(old<60&&t>=60||old<100&&t>=100||chapter(t)===3&&chapter(old)<3||old<206&&t>=206)resetLook();
       if(t>=end)playing=false;
       dirty=true;
     }
@@ -266,7 +271,7 @@ export async function flight(host:HTMLElement,view:string|null){
       if(hit===4){book(pageOf(60));return;}
       if(hit===5){book(pageOf(150));return;}
     }
-    book(t<60?(v<.55?1:0):pageOf(t));
+    book(t<36?(v<.55?1:0):pageOf(t));
   };
   canvas.onwheel=e=>{look.zoom=clamp(look.zoom*Math.exp(-e.deltaY*.001),.74,2.7);dirty=true;};
   canvas.ondblclick=()=>{if(!aside.hidden)backward();resetLook();};
@@ -289,7 +294,10 @@ export async function flight(host:HTMLElement,view:string|null){
   addEventListener('blur',()=>keys.clear());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlay(false);});
   Object.assign(window,{__flight:{
-    peak,preparationMs,seek(value:number){setPlay(false);seek(value);paint();},
+    peak,preparationMs,soundtrack,
+    seek(value:number,clean=false){
+      setPlay(false);seek(value);quietPose=clean;controls(performance.now());paint();
+    },
     play(){setPlay(true);},pause(){setPlay(false);},
     get settled(){return settled();},get time(){return t;},get caught(){return caught;},
     get looking(){return {sight,...look};},get pen(){return {x:pen.x,y:pen.y};},

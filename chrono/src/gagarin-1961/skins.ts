@@ -160,6 +160,11 @@ function surface(maps: Wardrobe['maps'], fabric: Fabric[], seed: number) {
             float creases=sin(409.*vRest.y+51.*vRest.z+1.6*sin(83.*vRest.z));
             diffuseColor.rgb*=.93+stress*(.12*creases-.22*pow(max(.0,-creases),4.));
           }
+          if(wear.y<5.){
+            float weave=texture2D(nap,tc*4.2).r;
+            float wrinkle=.5+.5*sin(128.*vRest.y+41.*vRest.x+5.*sin(28.*vRest.z+vRest.y*7.));
+            diffuseColor.rgb*=.69+.52*weave+.21*wrinkle;
+          }
           float grime=(1.-smoothstep(.34,1.22,vRest.y))*.74+.26;
           diffuseColor.rgb *= clamp(.22+base*1.42+.33*napShade,.32,1.36);
           if(wear.y>9.) diffuseColor.rgb *= clamp(.38+.91*napShade+.7*(smut-.34),.4,1.13);
@@ -184,7 +189,12 @@ function surface(maps: Wardrobe['maps'], fabric: Fabric[], seed: number) {
       shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', /* glsl */ `
         vec2 eyeDist=vec2(abs(vRest.x)-.0294,vRest.y-1.635)*vec2(39.,62.);
         float bounce=exp(-dot(eyeDist,eyeDist))*smoothstep(.10,.14,vRest.z);
-        outgoingLight+=vec3(.109,.043,.021)*bounce;
+        vec3 soft=diffuseColor.rgb*vec3(.92,.87,.81)+vec3(.046,.026,.019);
+        outgoingLight=mix(outgoingLight,max(soft,outgoingLight),.82*bounce);
+        vec2 orbit=vec2((abs(vRest.x)-.029)*38.,(vRest.y-1.633)*52.);
+        float lowerLid=exp(-dot(orbit,orbit))*smoothstep(.10,.125,vRest.z);
+        outgoingLight=mix(outgoingLight,vec3(.312,.198,.136),min(.94,1.14*lowerLid));
+        outgoingLight+=vec3(.046,.026,.015)*bounce;
         #include <opaque_fragment>
       `);
     };

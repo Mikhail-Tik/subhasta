@@ -19,7 +19,8 @@ const server = createServer((req, res) => {
 await new Promise(done => server.once('listening',done));
 const origin = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH,
-  args:['--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--no-sandbox']});
+  args:['--enable-webgl','--ignore-gpu-blocklist','--no-sandbox',
+    ...(process.env.MESA?['--disable-vulkan','--disable-software-rasterizer','--use-gl=angle','--use-angle=gl-egl']:['--enable-unsafe-swiftshader'])]});
 try {
   const page = await browser.newPage({viewport:{width:1920,height:1080}});
   page.setDefaultTimeout(180000);
@@ -51,7 +52,7 @@ try {
     if (new URL(route.request().url()).origin!==origin) return route.abort();
     return route.continue();
   });
-  const dir=resolve(import.meta.dirname,'../briefs/gagarin-1961/shag-2');
+  const dir=resolve(import.meta.dirname,'../briefs/gagarin-1961/shag-3');
   const report=(name,data)=>writeFileSync(join(dir,name+'.json'),JSON.stringify(data,null,2)+'\n');
   const flag=key=>process.argv.includes('--'+key);
   const goto=async (query='')=>{
@@ -59,9 +60,11 @@ try {
     await page.waitForFunction(()=>window.__flight);
   };
   const ready=()=>page.waitForFunction(()=>window.__flight.settled);
-  const seek=async t=>{await page.evaluate(t=>window.__flight.seek(t),t);await ready();};
+  let clean=true;
+  const seek=async t=>{await page.evaluate(([t,c])=>window.__flight.seek(t,c),[t,clean]);await ready();};
   const shot=async name=>{
-    await page.waitForFunction(()=>Array.from(document.querySelectorAll('#e2 img')).every(img=>img.hidden||img.complete&&img.naturalWidth>0));
+    assert.equal(await page.locator('#e2 img').count(),0);
+    assert.ok(await page.evaluate(()=>window.__flight.frame.triangles>0));
     await page.screenshot({path:join(dir,name+'.jpg'),type:'jpeg',quality:94});
   };
   const limit=async()=>{
@@ -73,9 +76,14 @@ try {
     return peak;
   };
   await goto();
+  if(flag('record')){
+    const {record}=await import('./vostok-record.mjs');
+    await record(page,process.env.RECORD_DIR||'/tmp/vostok-frames',process.env);
+  }
   if(flag('shots')){
     const frames=[];
     const cuts=[...Array.from({length:25},(_,i)=>i*10),37,65,75,94,107.7,108.15,109,118,122,124,126,135,156,167,187,199,203,208,211,217,226,235];
+    cuts.push(9.8,33,39,42,45,48,59.92,93.9,95,96,97,98,99,99.92,100.1,101,107.92,117.92,125.92,135.7,184,191,205.95,206,207,215,219.9,222,228,232,239);
     cuts.sort((a,b)=>a-b);
     for(const t of cuts){
       await seek(t);
@@ -104,6 +112,7 @@ try {
     report('frames',manifest);
   }
   if(flag('controls')){
+    clean=false;
     await seek(10);
     await page.keyboard.down('KeyD');
     await page.waitForFunction(()=>window.__flight.looking.strafe>.01);
@@ -138,6 +147,7 @@ try {
     console.log('Controls and standalone transition passed');
   }
   if(flag('motion')){
+    clean=false;
     await seek(0);
     await page.evaluate(()=>{window.recording=true;});
     await page.click('#run');
