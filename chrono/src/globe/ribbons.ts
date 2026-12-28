@@ -35,6 +35,8 @@ const HEAD_TINT = new THREE.Color(0xfff0d0);
 
 export class Ribbons {
   readonly group = new THREE.Group();
+  /** the descent's country: the counted ribbons forward, at their readable width (Minard's own device) */
+  minard = false;
   private readonly lines: Line[] = [];
   private readonly tmp = new THREE.Color();
 
@@ -115,11 +117,13 @@ export class Ribbons {
        200 km and nearer a line of a pixel or two, never gone: `pad` keeps under a pixel of width); the proportion between
        ribbons stays. The dashes keep the length of the height alone. */
     const dashScale = clamp(distanceKm / 1500, 0.006, 1.4);
-    const hair = 1 - 0.95 * smoothstep(700, 120, distanceKm);
+    /* the descent's country (ui/descent.ts): Minard's ribbons stand forward at their full readable width, the single units'
+       columns stay back — the width is still the count of men, scaled alike for every ribbon */
+    const hair = this.minard ? 1 : 1 - 0.95 * smoothstep(700, 120, distanceKm);
     const scale = clamp(distanceKm / 1500, 0.0004, 1.4) * hair;
     const px = ((distanceKm / 6371) * 0.00091) * 0.8;
     /* near the ground the columns of single units come up and the whole army's ribbon steps back behind them */
-    const near = clamp((1800 - distanceKm) / 900);
+    const near = this.minard ? 0 : clamp((1800 - distanceKm) / 900);
     this.lines.forEach((line, i) => {
       const progress = frame.lines[i]?.progress ?? -1;
       /* a single unit's column is drawn only while it is on its road: once it has arrived it gives the picture back */

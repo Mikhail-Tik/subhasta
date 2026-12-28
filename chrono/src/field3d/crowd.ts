@@ -29,6 +29,7 @@ import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
+import { HOLD_GLSL } from './shared/hold';
 import { extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
@@ -577,6 +578,49 @@ vec3 armTo(vec3 d, float side, bool low) {
   float bend = PI - acos(clamp((U * U + F * F - D * D) / (2.0 * U * F), -1.0, 1.0));
   return vec3(atan(-to.y, -to.x) - acos(clamp((U * U + D * D - F * F) / (2.0 * U * D), -1.0, 1.0)), bend, atan(q, d.x) - atan(-h, x0));
 }
+${HOLD_GLSL}
+/* where the butt is, how the musket leans forward, aside, and is turned about its barrel, how the chest turns; how far up the hands hold it */
+void holdOf(float m, float seed, out vec3 mt, out vec4 q, out vec2 g) {
+  q = vec4(0.0); g = vec2(0.0);
+  float a = hash11(seed * 7.7) - 0.5, b = hash11(seed * 8.8) - 0.5;
+  if (m < 0.5) { mt = vec3(-0.25, 0.8, -0.04); q = vec4(0.16 + a * 0.07, -0.08 + b * 0.05, 0.0, 0.0); }
+  else if (m < 1.5) { mt = vec3(0.13, 1.0, 0.2); q = vec4(-1.33, 0.0, PI, 0.4); g = vec2(0.72, 0.39); }
+  else if (m < 2.5) { mt = vec3(0.115, 1.41, 0.0); q = vec4(-1.53, 0.0, PI, 0.62); g = vec2(0.66, 0.39); }
+  else if (m < 3.5) { mt = vec3(0.0, 0.02, -0.26); q.x = -0.07; g.x = 1.02; }
+  else if (m < 4.5) { mt = vec3(0.275 + 0.03 * b, 0.02, -0.06 + 0.05 * a); q.x = 0.04 + (hash11(seed * 6.6) - 0.5) * 0.08; g.y = 0.92 + 0.12 * a; }
+  else if (m < 6.5) { mt = vec3(0.21, 0.98, -0.22); q.xy = vec2(0.62 + 0.12 * a, 0.1); g.y = 0.05; }
+  else if (m < 8.5) { mt = vec3(0.3, 0.5, 0.06); q.xy = vec2(0.08, -0.06); g.y = m < 7.5 ? 0.42 : 0.0; }
+  else if (m < 9.5) { mt = vec3(0.03 + 0.08 * b, 0.02, -0.3 + 0.04 * a); q.xy = vec2(-0.02, 0.05 * a); g = vec2(1.17, 1.24) + 0.04 * a; }
+  else if (m < 10.5) { mt = vec3(-0.165, 0.74, -0.13); q.xy = vec2(0.1 + 0.05 * a, -0.05 + 0.04 * b); }
+  else { mt = vec3(0.19, 0.93, 0.14); q = vec4(-1.12 + 0.12 * a, 0.12, PI, 0.45); g = vec2(0.72, 0.0); }
+}
+/* what the arms do in a hold m, the musket being where it is: the swing, the bend, the turn aside of each */
+void armsOf(float m, vec2 g, vec3 mt, float ma, float mr, float ram, float swing, float work, vec3 toL, vec3 toR, out vec3 aL, out vec3 aR, out bool lowL, out bool lowR) {
+  aL = vec3(-swing * 0.4, 0.15, 0.0); aR = vec3(-swing * 0.45, 0.2 + abs(swing) * 0.2, 0.0); lowL = lowR = true;
+  if (m < 0.5) aL = armTo(vec3(-0.262, 0.835, -0.045) - toL, -1.0, true);
+  else if (m > 4.5 && m < 5.5) { aL.xy = vec2(0.75 + work * 0.25, 0.6); aR.xy = vec2(0.75 - work * 0.25, 0.6); }
+  else if (m > 9.5 && m < 10.5) { lowL = false; aL = armTo(vec3(0.0, 1.14, -0.215) - toL, -1.0, false); }
+  if (g.x > 0.0) { lowL = false; aL = armTo(rz(rx(vec3(0.0, g.x, 0.0), ma), mr) + mt + (m > 2.5 && m < 10.5 ? vec3(-0.03, 0.0, 0.01) : vec3(-0.012, -0.034, 0.0)) - toL, -1.0, false); }
+  if (g.y > 0.0) { lowR = m > 3.5 && m < 8.5; aR = armTo(rz(rx(vec3(0.0, g.y, 0.0), ma), mr) + mt + vec3(0.028, -0.008, 0.0) - toR, 1.0, lowR); }
+  /* loading: the powder goes in, the right hand drives the charge down the barrel and comes up again */
+  if (m > 2.5 && m < 3.5) {
+    float r = 0.03 + smoothstep(9.0, 9.6, ram) * (1.0 - smoothstep(14.6, 15.2, ram)) * (0.1 * sin(ram * 3.4) + 0.03);
+    lowR = false; aR = armTo(rz(rx(vec3(0.0, 1.47 + r, 0.0), ma), mr) + mt + vec3(0.026, 0.0, 0.0) - toR, 1.0, false);
+  }
+  /* the cartridge from the pouch behind the right hip, to the teeth, to the pan */
+  if (m > 10.5) {
+    vec3 h = mix(vec3(0.27, 0.98, 0.1), vec3(0.03, 1.55, -0.13), smoothstep(3.9, 4.5, ram));
+    h = mix(h, rz(rx(vec3(0.0, 0.4, 0.0), ma), mr) + mt + vec3(0.03, 0.05, 0.0), smoothstep(5.0, 5.6, ram));
+    lowR = false; aR = armTo(h - toR, 1.0, false);
+  }
+}
+/* a vertex of the arm: bent at the elbow, swung from the shoulder, turned aside (hanging) or about the upright (reaching), carried with the chest */
+void arm(inout vec3 p, inout vec3 n, bool fore, bool left, vec3 from, vec3 to, vec3 turn, bool low) {
+  if (fore) limb(p, n, left ? vec3(${JOINT.elbowL[0]}, ${JOINT.elbowL[1]}, 0.0) : vec3(${JOINT.elbowR[0]}, ${JOINT.elbowR[1]}, 0.0), turn.y);
+  limb(p, n, from, turn.x);
+  if (low) limbZ(p, n, from, turn.z); else limbY(p, n, from, turn.z);
+  p += to - from;
+}
 
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
@@ -627,34 +671,34 @@ void main() {
   if (!goes) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
   float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
 
-  /* what the musket does: 0 shoulder, 1 levelled for the charge, 2 raised to fire, 3 loading, 4 ordered (butt on the ground),
-     5 none (a gunner), 6 on the right shoulder (the route step), 7 slung at the trail */
-  float carry = hash11(seed * 2.9);
-  float mp = run || melee ? 1.0 : gait > 5.5 && gait < 6.5 ? 4.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0;
-  if (u4.w > 0.5 && unitWalks && !run) mp = carry < 0.55 ? 0.0 : carry < 0.85 ? 6.0 : 7.0;
-  float flash = 0.0, ram = 0.0;
-  if (gait > 3.5 && gait < 4.5) {
+  /* what the musket does (shared/hold.ts): from which hold he brings it to which, and how far along he is — 0 shoulder, 1 levelled for the charge,
+     2 raised to fire, 3 loading, 4 ordered (butt on the ground), 5 none (a gunner), 6 on the right shoulder (the route step), 7 slung at the trail,
+     8 none (the viewer has it), 9 both hands on the muzzle, 10 in the crook of the arm, 11 at the hip, priming; ram — the second of the drill he is at */
+  float carry = hash11(seed * 2.9), flash = 0.0, ram = 0.0;
+  vec3 hd = vec3(run || melee ? 1.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0); hd.z = 1.0;
+  if (gait > 5.5 && gait < 6.5) hd = restAt(uTime, seed, false);
+  else if (u4.w > 0.5 && unitWalks && !run) hd = restAt(uTime, seed, true);
+  else if (gait > 3.5 && gait < 4.5) {
     float tau = uTime - u3.w - hash11(seed * 3.1) * 0.35 - rank * 0.08;
-    if (tau < 0.0 || tau > 17.0) mp = 0.0;
-    else if (tau < 2.4) { mp = 2.0; flash = smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.36, tau)); }
-    else { mp = 3.0; ram = sin(tau * 3.4); }
-  }
-  if (gait > 6.5 && gait < 7.5) {
+    hd = volleyAt(tau, seed);
+    flash = smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.36, tau)); ram = paceOf(tau, seed);
+  } else if (gait > 6.5 && gait < 7.5) {
     /* a skirmisher's round: aim and fire, load, stand ready, move on */
     float P = max(u6.x, 10.0), c = mod(uTime + hash11(seed * 4.7) * P, P);
-    if (walking > 0.5) mp = 7.0;
-    else if (c < 2.4) { mp = 2.0; flash = smoothstep(1.2, 1.24, c) * (1.0 - smoothstep(1.24, 1.36, c)); }
-    else if (c < 20.0) { mp = 3.0; ram = sin(c * 3.4); }
-    else mp = carry < 0.5 ? 0.0 : 6.0;
+    hd = roundAt(c, P, seed);
+    flash = smoothstep(1.2, 1.24, c) * (1.0 - smoothstep(1.24, 1.36, c)); ram = c;
   }
   /* who runs for himself does not level his musket: he has it in his hand (L-77); a wounded man trails his, who leads him has it on his shoulder */
-  if (gAlone > 0.35 && unitWalks) mp = mp > 0.5 && mp < 1.5 ? 7.0 : mp;
-  if (gait > 2.1 && gait < 2.4) mp = carry < 0.7 ? 7.0 : 6.0;
-  if (gLed > 0.5) { mp = gLed < 1.5 ? 7.0 : gLed < 2.5 ? 0.0 : 7.0; flash = 0.0; ram = 0.0; }
+  float one = -1.0;
+  if (gAlone > 0.35 && unitWalks && run) one = 7.0;
+  if (gait > 2.1 && gait < 2.4) one = carry < 0.7 ? 7.0 : 6.0;
+  if (gLed > 0.5) one = gLed < 1.5 ? 7.0 : gLed < 2.5 ? 0.0 : 7.0;
   /* a sergeant in the rank of file closers carries his musket in the right arm and does not fire (1791, p. 9) */
-  if (slotKind(aSlot) > 3.5 && !run) { mp = 6.0; flash = 0.0; ram = 0.0; }
+  if (slotKind(aSlot) > 3.5 && !run) one = 6.0;
   /* his musket is in the viewer's hand: his own hang free */
-  if (bare && abs(uBare.z - ${WORN.carried.toFixed(1)}) < 0.5) { mp = 8.0; flash = 0.0; ram = 0.0; }
+  if (bare && abs(uBare.z - ${WORN.carried.toFixed(1)}) < 0.5) one = 8.0;
+  if (one >= 0.0) { hd = vec3(one, one, 1.0); flash = 0.0; ram = 0.0; }
+  float mp = hd.y;
   /* a gunner at work: arms forward, swinging with the loading */
   float work = gait > 4.5 && gait < 5.5 ? sin((uTime - u3.w) * 2.2 + seed * 6.0) : 0.0;
 
@@ -678,31 +722,27 @@ void main() {
   /* The musket, modelled upright with its butt at the origin: where the butt is (mt), how it leans forward (ma) and aside (mr); the hands go
      to it, at gL and gR along it. The chest turns half right (twist) where the drill has a man bring his left hand far forward. */
   bool off = slotKind(aSlot) > 2.5 && slotKind(aSlot) < 3.5;
-  vec3 mt; float ma, mr = 0.0, twist = 0.0, gL = 0.0, gR = 0.0;
-  if (mp < 0.5) { ma = 0.16 + (hash11(seed * 7.7) - 0.5) * 0.07; mt = vec3(-0.25, 0.8, -0.04); mr = -0.08 + (hash11(seed * 8.8) - 0.5) * 0.05; }
-  else if (mp < 1.5) { ma = -1.33; mt = vec3(0.13, 1.0, 0.2); twist = 0.4; gL = 0.72; gR = 0.39; if (melee) { mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); ma += 0.12 * thrust; mr = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust); /* who stands behind holds it up, over his comrades */ if (rank > 0.5) { ma += 0.5; mt.y += 0.06; } } }
-  else if (mp < 2.5) { ma = -1.53; mt = vec3(0.115, 1.41, 0.0); twist = 0.62; gL = 0.66; gR = 0.39; }
-  else if (mp < 3.5) { ma = -0.07; mt = vec3(0.0, 0.02, -0.26); gL = 1.02; }
-  else if (mp < 4.5) { ma = 0.04 + (hash11(seed * 6.6) - 0.5) * 0.08; mt = vec3(0.275, 0.02, -0.06); gR = 0.92; }
-  else if (mp < 6.5) { ma = 0.62; mt = vec3(0.21, 0.98, -0.22); mr = 0.1; gR = 0.05; }
-  else { ma = 0.08; mt = vec3(0.3, 0.5, 0.06); mr = -0.06; gR = mp < 7.5 ? 0.42 : 0.0; }
+  vec3 mt; vec4 mq; vec2 grip; holdOf(hd.y, seed, mt, mq, grip);
+  bool turns = hd.z < 1.0 && hd.x != hd.y && !off; vec2 gripA = grip;
+  if (turns) { vec3 t0; vec4 q0; holdOf(hd.x, seed, t0, q0, gripA); mt = mix(t0, mt, hd.z); mq = mix(q0, mq, hd.z); }
+  if (melee && mp > 0.5 && mp < 1.5) {
+    mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); mq.x += 0.12 * thrust; mq.y = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust);
+    if (rank > 0.5) { mq.x += 0.5; mt.y += 0.06; }   // who stands behind holds it up, over his comrades
+  }
+  float ma = mq.x, mr = mq.y, twist = mq.w;
   /* arms, by what the hands are doing: the swing, the bend, the turn aside */
   float swing = goes ? (fR.x - fL.x) / max(d, 0.1) : 0.0;
-  vec3 aL = vec3(-swing * 0.4, 0.15, 0.0), aR = vec3(-swing * 0.45, 0.2 + abs(swing) * 0.2, 0.0);
+  vec3 aL, aR, aL0, aR0;
   vec3 sL = vec3(${JOINT.shoulderL[0]}, ${JOINT.shoulderL[1]}, 0.0), sR = vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0);
   /* (as if the shoulders had turned already) */
   vec3 toL = ry(sL, twist), toR = ry(sR, twist);
-  bool lowL = true, lowR = true;
-  if (mp < 0.5) aL = armTo(vec3(-0.262, 0.835, -0.045) - toL, -1.0, true);
-  else if (mp > 4.5 && mp < 5.5) { aL.xy = vec2(0.75 + work * 0.25, 0.6); aR.xy = vec2(0.75 - work * 0.25, 0.6); }
-  if (gL > 0.0) { lowL = false; aL = armTo(rz(rx(vec3(0.0, gL, 0.0), ma), mr) + mt + (mp > 2.5 ? vec3(-0.03, 0.0, 0.01) : vec3(-0.012, -0.034, 0.0)) - toL, -1.0, false); }
-  if (gR > 0.0) { lowR = mp > 3.5; aR = armTo(rz(rx(vec3(0.0, gR, 0.0), ma), mr) + mt + vec3(0.028, -0.008, 0.0) - toR, 1.0, lowR); }
+  bool lowL = true, lowR = true, lowL0 = true, lowR0 = true;
+  armsOf(hd.y, grip, mt, ma, mr, ram, swing, work, toL, toR, aL, aR, lowL, lowR);
+  if (turns) armsOf(hd.x, gripA, mt, ma, mr, ram, swing, work, toL, toR, aL0, aR0, lowL0, lowR0);
   /* the first man of a gun's crew works the rammer with both hands */
   bool rams = mp > 4.5 && mp < 5.5 && !off && mod(aSlot.y, max(u4.y, 1.0)) < 0.5;
   vec3 rt = vec3(0.1, 0.24, -0.06); float ra = 0.22 + 0.14 * work;
   if (rams) { lowL = lowR = false; aR = armTo(rx(vec3(0.0, 0.8, 0.0), -ra) + rt + vec3(0.02, 0.0, 0.0) - toR, 1.0, false); aL = armTo(rx(vec3(0.0, 1.02, 0.0), -ra) + rt - vec3(0.024, 0.0, 0.0) - toL, -1.0, false); }
-  /* loading: the right hand drives the charge down the barrel and comes up again */
-  if (mp > 2.5 && mp < 3.5) { lowR = false; aR = armTo(rz(rx(vec3(0.0, 1.5 + 0.11 * ram, 0.0), ma), mr) + mt + vec3(0.026, 0.0, 0.0) - toR, 1.0, false); }
   /* an officer: the sword at the carry, its blade against the right shoulder; raised and pointed forward at the charge; the left
      hand by the scabbard (the carriage is ours: the plates and the regulation's pages we hold do not draw it) */
   float sw = 0.36;
@@ -715,15 +755,14 @@ void main() {
   if (gLed > 0.5 && gLed < 1.5) { lowL = false; aL = armTo(vec3(-0.42, 1.47, 0.05) - toL, -1.0, false); }
   else if (gLed > 1.5 && gLed < 2.5) { lowR = true; aR = armTo(vec3(0.34, 1.05, 0.12) - toR, 1.0, true); }
   bool armL = b == ${B.upperArmL} || b == ${B.foreArmL}, armR = b == ${B.upperArmR} || b == ${B.foreArmR};
-  if (b == ${B.foreArmL}) limb(p, n, vec3(${JOINT.elbowL[0]}, ${JOINT.elbowL[1]}, 0.0), aL.y);
-  if (b == ${B.foreArmR}) limb(p, n, vec3(${JOINT.elbowR[0]}, ${JOINT.elbowR[1]}, 0.0), aR.y);
   if (armL || armR) {
-    vec3 from = armL ? sL : sR, turn = armL ? aL : aR;
-    limb(p, n, from, turn.x);
-    if (armL ? lowL : lowR) limbZ(p, n, from, turn.z); else limbY(p, n, from, turn.z);
-    p += (armL ? toL : toR) - from;
+    vec3 from = armL ? sL : sR, to = armL ? toL : toR, p0 = p, n0 = n; bool fore = b == ${B.foreArmL} || b == ${B.foreArmR};
+    arm(p, n, fore, armL, from, to, armL ? aL : aR, armL ? lowL : lowR);
+    /* between two holds the arm goes from the one to the other, both on the musket where it is now */
+    if (turns) { arm(p0, n0, fore, armL, from, to, armL ? aL0 : aR0, armL ? lowL0 : lowR0); p = mix(p0, p, hd.z); n = normalize(mix(n0, n, hd.z) + 1e-5); }
   }
-  if (b == ${B.torso}) { p = ry(p, twist); n = ry(n, twist); }
+  /* the chest turns, the waist stays with the hips: the coat's hem does not cut into the trousers */
+  if (b == ${B.torso}) { float turn = twist * smoothstep(0.96, 1.12, p.y); p = ry(p, turn); n = ry(n, turn); }
   if (b == ${B.musket} && off) {
     vec3 e = vec3(${JOINT.elbowR[0]}, ${JOINT.elbowR[1]}, 0.0), sh = vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0);
     vec3 hand = rx(rx(vec3(${JOINT.elbowR[0]}, 0.83, -0.035) - e, aR.y) + e - sh, aR.x) + sh;
@@ -732,9 +771,14 @@ void main() {
     if (mp > 4.5 && mp < 5.5) { p *= 0.0; }
     else {
       bool fl = part > ${P.flash - 0.5} && part < ${P.flash + 0.5};
-      if (fl) p = vec3(0.0, 1.5, -0.036) + (p - vec3(0.0, 1.5, -0.036)) * vec3(1.4, 2.6, 1.4) * flash;
+      if (fl) {
+        /* the flame: narrow at the muzzle, torn open at the end, no two alike (the fragment thins it out) */
+        vec3 q = (p - vec3(0.0, 1.5, -0.036)) / 0.08; float far_ = q.y * 0.5 + 0.5, torn = hash11(dot(sign(q.xz), vec2(3.7, 7.9)) + seed * 90.0);
+        q.xz = r2(q.xz, seed * 40.0) * mix(0.022, 0.05 + 0.07 * torn, far_);
+        p = vec3(0.0, 1.5, -0.036) + vec3(q.x, far_ * (0.24 + 0.26 * torn), q.z) * flash;
+      }
       /* levelled, the barrel lies above the stock */
-      if (mp > 0.5 && mp < 2.5) { p.xz = -p.xz; n.xz = -n.xz; }
+      if (mq.z != 0.0) { p = ry(p, mq.z); n = ry(n, mq.z); }
       p = rz(rx(p, ma), mr) + mt; n = rz(rx(n, ma), mr);
     }
   }
@@ -769,6 +813,10 @@ void main() {
     p.y += bob;
     p.x += shift * 0.25 * (p.y > 0.8 ? 1.0 : 0.0);
   }
+  /* nor of one build: lean and stout, across the shoulders and through the body */
+  float stout = hash11(seed * 45.3) - 0.5;
+  p.x *= 1.0 + 0.1 * stout;
+  if (upper || b == ${B.root}) p.z *= 1.0 + 0.09 * stout;
   p *= tall;
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
@@ -917,7 +965,12 @@ void main() {
   float firing = u2.x > 3.5 && u2.x < 4.5 && tau >= 0.0 ? 1.0 : 0.0;
   float flash = firing * (1.0 - smoothstep(0.0, 0.16, tau));
   float back = firing * (tau < 0.5 ? 1.15 * (1.0 - exp(-tau * 14.0)) : 1.15 * (1.0 - smoothstep(6.0, 11.0, tau)));
-  if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) { vec3 m = vec3(0.0, ${GUN.axis.toFixed(2)}, ${GUN.flash.toFixed(2)}); p = m + (p - m) * flash * 1.6; }
+  if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) {
+    /* the blast: as narrow as the bore at the muzzle, torn open a metre and more ahead, no two alike */
+    vec3 m = vec3(0.0, ${GUN.axis.toFixed(2)}, ${GUN.flash.toFixed(2)}), q = (p - m) / vec3(0.35, 0.35, 0.9); float ahead = -q.z, torn = hash11(dot(sign(q.xy), vec2(3.7, 7.9)) + aSlot.z * 90.0);
+    q.xy = r2(q.xy, aSlot.z * 40.0) * mix(0.07, 0.24 + 0.3 * torn, ahead);
+    p = m + vec3(q.xy, -ahead * (1.0 + 0.7 * torn)) * flash;
+  }
   /* the wheels roll with the way the gun has gone, and back with the recoil */
   /* limbered (trail first, the row's free flag): the wheels roll the other way */
   float dir = U(4, row).w > 0.5 ? -1.0 : 1.0, went = (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) + own;
@@ -1078,7 +1131,15 @@ ${napMain(B, P)}  float sun = max(dot(n, uSun), 0.0);
       col += wet * open * (light * pow(h, 120.0) * 0.9 + uSky * 0.35 * smoothstep(0.35, 0.9, reflect(-v, n).y));
     }
   }
-  if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
+  if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) {
+#ifdef NAP_GUN
+    float along = clamp((${GUN.flash.toFixed(2)} - vNap.z) / 0.9, 0.0, 1.0), grain = 5.0;
+#else
+    float along = clamp((vNap.y - 1.42) / 0.16, 0.0, 1.0), grain = 26.0;
+#endif
+    if (bayer4(gl_FragCoord.xy) > (1.25 - 1.15 * along) * (0.35 + 1.1 * npNoise(vW * grain))) discard;
+    col = mix(vec3(1.0, 0.92, 0.72) * 2.0, vec3(1.0, 0.5, 0.16) * 1.5, smoothstep(0.1, 0.8, along));
+  }
   col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);
 }`;

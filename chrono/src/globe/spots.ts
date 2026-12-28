@@ -45,6 +45,9 @@ export class Spots {
     this.marks = spots.map((spot) => {
       const el = document.createElement('button');
       el.type = 'button'; el.className = 'cg-spot';
+      /* A-37: the descent dims what is not of its year (a chapter's index, a battle's id): the marks stay, a step back */
+      if (spot.chapter !== undefined) el.dataset.chapter = String(spot.chapter);
+      if (spot.battleId) el.dataset.battle = spot.battleId;
       el.setAttribute('aria-label', `${spot.name}: что здесь есть`);
       const name = document.createElement('span'); name.textContent = spot.name;
       el.append(document.createElement('i'), name);
