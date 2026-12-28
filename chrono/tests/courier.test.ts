@@ -1,3 +1,4 @@
+import { Reactions, voices } from '../src/field3d/courier/reactions';
 import { visit } from '../src/field3d/courier/visits';
 import { readFileSync } from 'node:fs';
 import * as T from 'three';
@@ -193,5 +194,47 @@ describe('G-1 · returning to the saddle', () => {
     const trapped = new Ride([right, [x, z, .21]]);
     expect(trapped.landing()).toBe(false);
     expect(trapped.beside.side).toBe(0);
+  });
+});
+
+describe('G-1 · hooves at the fires', () => {
+  it('hears a faster horse from further away, lets the sleeper breathe and forgets the pass', () => {
+    const quiet = new Reactions(), fast = new Reactions();
+    const sentry = fast.people[2];
+    for (let i = 0; i < 120; i++) {
+      quiet.step(i * tick, sentry.x - 5.6, sentry.z, 1.42);
+      fast.step(i * tick, sentry.x - 5.6, sentry.z, 5.84);
+    }
+    expect(quiet.people[2].value).toBe(0);
+    expect(sentry.value).toBeGreaterThan(.8);
+    expect(sentry.voiceAt).toBeCloseTo(.67);
+    for (let i = 120; i < 180; i++) fast.step(i * tick, 1.2, -2.76, 5.84);
+    expect(fast.people[0].value).toBe(0);
+    expect(fast.people[0].voiceAt).toBe(-1);
+    fast.step(5, 10, 0, 0);
+    expect(sentry.value).toBe(0);
+    expect(sentry.since).toBe(-1);
+  });
+
+  it('plays the gestures through real approaches and restores the recording marks on seek', () => {
+    const j = new Journey(items);
+    visit(j, 'sentry', 1.8);
+    expect(j.ride.reactions.people[2].value).toBe(0);
+    visit(j, 'sentry', 2.5);
+    const after = JSON.stringify(j.ride.reactions);
+    expect(j.ride.reactions.people[2].value).toBeGreaterThan(.66);
+    expect(j.ride.reactions.people[0].value).toBe(0);
+    visit(j, 'listen', 2.9);
+    expect(j.ride.reactions.people[7].value).toBe(0);
+    visit(j, 'listen', 3.6);
+    expect(j.ride.reactions.people[7].value).toBeGreaterThan(.9);
+    visit(j, 'sentry', 2.5);
+    expect(JSON.stringify(j.ride.reactions)).toEqual(after);
+    expect(new Set(voices.map(v => v.id)).size).toBe(3);
+    for (const v of voices) {
+      const person = j.ride.reactions.people.find(p => p.job === v.who)!;
+      expect([v.at[0], v.at[2]]).toEqual([person.x, person.z]);
+      expect(v.at[1]).toBeGreaterThan(surfaceHeight(person.x, person.z) + 1.43);
+    }
   });
 });

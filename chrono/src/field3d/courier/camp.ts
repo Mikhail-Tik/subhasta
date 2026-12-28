@@ -1,3 +1,4 @@
+import type { Reactions } from './reactions';
 import { withdrawal } from './road';
 import { company } from './company';
 import type { Wardrobe } from './skins';
@@ -7,7 +8,7 @@ import { Kit } from '../room/props';
 import { hearth } from '../room/hearth';
 import { SHAPES_FIELD1812 } from '../room/shapes/field1812';
 import { firesAt } from './flame';
-import { surfaceHeight } from './land';
+import { rise, surfaceHeight } from './land';
 import { atmosphere, dice, type Air } from './air';
 
 const note: Figure['note'] = {
@@ -67,6 +68,12 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
   const light = new T.PointLight(0xff8126, 5, 6);
   light.position.set(2.8, .5, -2);
   scene.add(light);
+  const lowFires = [fires[3], fires[1]].map(([x, z]) => {
+    const glow = new T.PointLight(0xff893e, 5, 4.65);
+    glow.position.set(x, rise(x, z) + .5, z);
+    scene.add(glow);
+    return glow;
+  });
   const log = new Kit();
   log.stick([1.68, .218, -2.55], [2.20, .218, -2.94], .23, .237, 0x503d30, 14);
   log.stick([1.68, .218, -2.55], [1.669, .218, -2.543], .203, .203, 0x997555, 14);
@@ -113,8 +120,10 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
   seat.painted(SHAPES_FIELD1812['field-musket'](0).rotateY(.91).translate(1.91, .009, .57));
   seat.painted(SHAPES_FIELD1812['field-pouch'](0).rotateY(-.72).translate(1.88, .002, .94));
   scene.add(new T.Mesh(seat.done(), new T.MeshStandardMaterial({ vertexColors: true })));
-  return (s: number, columnTime = s, warm = false) => {
+  return (s: number, columnTime = s, warm = false, reactions?: Reactions) => {
     light.intensity = 5.4 + .62 * Math.sin(11 * s) + .32 * Math.sin(19.8 * s + .47);
-    rest(s, moving(columnTime), warm);
+    lowFires[0].intensity = 5.6 + .65 * Math.cos(9.3 * s);
+    lowFires[1].intensity = 6.6 + .72 * Math.sin(8.7 * s);
+    rest(s, moving(columnTime), warm, reactions);
   };
 }

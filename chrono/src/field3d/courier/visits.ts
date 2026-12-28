@@ -19,7 +19,7 @@ export function visit(j: Journey, view: Visit, time: number) {
   run(Math.ceil(mountTime / tick), 0);
   const left = view === 'hollow' || view === 'listen';
   const road = view === 'road' || view === 'field';
-  run(road ? 130 : left ? 167 : 115, 0, 1);
+  run(road ? 130 : view === 'hollow' ? 152 : left ? 167 : 115, 0, 1);
   const ticks = Math.round(time / tick);
   if (road) {
     run(574, 2);
@@ -29,6 +29,7 @@ export function visit(j: Journey, view: Visit, time: number) {
     j.tilt = view === 'field' ? -.266 : -.24;
     run(ticks, 2);
   } else if (view === 'halt') {
+    j.look = -.87;
     run(346, 1);
     j.changeSeat();
     run(Math.min(ticks, 424), 0);
@@ -37,8 +38,8 @@ export function visit(j: Journey, view: Visit, time: number) {
       run(ticks - 424, 0);
     }
   } else {
-    j.look = left ? -.36 : -.837;
-    j.tilt = left ? -.125 : -.047;
+    j.look = left ? .266 : -.933;
+    j.tilt = left ? -.074 : -.084;
     run(ticks, left ? 2 : 1);
   }
 }

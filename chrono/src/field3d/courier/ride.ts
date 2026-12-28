@@ -1,3 +1,4 @@
+import { Reactions } from './reactions';
 import { column } from './formation';
 import { surfaceHeight, woodland } from './land';
 
@@ -65,6 +66,7 @@ export class Ride {
   lean = 0;
   hands = 0;
   blocked = false;
+  readonly reactions = new Reactions();
   readonly feet = [foot(0), foot(1), foot(2), foot(3)];
   // When the reins change hands the horse and the man keep separate
   // footprints. A passing cart also has to leave room for the dismount.
@@ -109,7 +111,10 @@ export class Ride {
       this.columnTime += tick;
       if (this.traffic.length) this.traffic = [];
     }
-    if (this.beside.side) return;
+    if (this.beside.side) {
+      this.reactions.step(this.elapsed, this.x, this.z, 0);
+      return;
+    }
     this.speed = approach(this.speed, pace[target], (target === 0 ? 7.8 : 4.6) * tick);
     this.turn = steer * 1.52 / (1 + .14 * this.speed);
     const angle = this.yaw + this.turn * tick;
@@ -166,6 +171,7 @@ export class Ride {
       if (f.arc >= 1) { f.planted = true; f.lift = 0 }
     }
     this.gait = mode;
+    this.reactions.step(this.elapsed, this.x, this.z, this.speed);
   }
 }
 

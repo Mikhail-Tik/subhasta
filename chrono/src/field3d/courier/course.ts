@@ -1,6 +1,6 @@
 import { treeSites } from './boughs';
 import { fires } from './camp';
-import { places } from './company';
+import { places } from './places';
 import { debris } from './road';
 import type { Obstacle } from './ride';
 

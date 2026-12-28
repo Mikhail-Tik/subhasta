@@ -26,6 +26,9 @@ const marks = {
   face: [2.62, 1.139, -1.78, 2.11, 1.19, -2.61, 30],
   fire: [2.05, 1.14, .78, 2.95, .91, -2.69, 38],
   horse: [-.01, 1.14, -4.84, -1, 1.01, .0, 28],
+  sentry: [1.026, 1.39, -2.99, 3.39, 1.076, -4.61, 44],
+  listen: [-6.91, .79, -10.16, -5.36, .814, -11.755, 42],
+  sleep: [3.49, 1.23, -2.684, 1.94, 1.008, -2.748, 39],
 };
 type Mark = keyof typeof marks;
 
@@ -63,13 +66,14 @@ export async function startCourier(host: HTMLElement) {
   scene.add(new T.HemisphereLight(0xb3d1ff, 0x686976, .64), rim, near);
 
   const journey = new Journey(course());
-  let riding = false;
+  let riding = false, observer: Mark | undefined;
   function pose(s: number) {
     clock.value = s;
     const ride = riding && (journey.inSaddle || journey.ride.beside.side) ? journey.ride : undefined;
     const bit = horse.pose(s, ride);
-    if (riding) optics.focus(journey.frame(camera, horse.mesh), journey.side ? .38 : .026 + .15 * journey.back);
-    const grip = man.pose(s, horse.mesh, ride, journey.progress, journey.eyes);
+    if (observer) frame(observer);
+    else if (riding) optics.focus(journey.frame(camera, horse.mesh), journey.side ? .38 : .026 + .15 * journey.back);
+    const grip = man.pose(s, horse.mesh, ride, journey.progress, !observer && journey.eyes);
     u.mountFrame.value.set(horse.mesh.position.x, horse.mesh.position.z,
       Math.sin(horse.mesh.rotation.y), Math.cos(horse.mesh.rotation.y));
     u.riderFrame.value.set(man.mesh.position.x, man.mesh.position.z, journey.progress, journey.ride.lean);
@@ -79,7 +83,7 @@ export async function startCourier(host: HTMLElement) {
     }
     leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
     mist.update(bit);
-    atFire(s, ride?.columnTime);
+    atFire(s, ride?.columnTime, false, ride?.reactions);
   }
   function draw(seconds: number) {
     caption?.(riding, journey.noRoom, journey.standing);
@@ -91,6 +95,7 @@ export async function startCourier(host: HTMLElement) {
   const gait = params.get('gait') ?? '';
   let seconds = 2, last = 0;
   function reset() {
+    observer = undefined;
     riding = false;
     paused = false;
     frame('main');
@@ -100,6 +105,7 @@ export async function startCourier(host: HTMLElement) {
     const [mode, angle] = view.split('-');
     journey.reset();
     paused = true;
+    observer = mode === 'sentry' || mode === 'listen' || mode === 'sleep' ? mode : undefined;
     riding = isGait(mode) || isVisit(mode) || mode === 'mount';
     if (isGait(mode)) journey.start(mode, t, angle);
     else if (isVisit(mode)) visit(journey, mode, t);

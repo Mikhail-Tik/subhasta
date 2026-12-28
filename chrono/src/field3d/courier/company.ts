@@ -1,3 +1,5 @@
+import { places, type Job } from './places';
+import type { Reactions } from './reactions';
 import type { Air } from './air';
 import { distant, farGroup } from './distance';
 import * as T from 'three';
@@ -6,23 +8,8 @@ import { Kit } from '../room/props';
 import { SHAPES_FIELD1812 } from '../room/shapes/field1812';
 import { Carving, LEATHER } from './carving';
 import { rise } from './land';
-import { person, plantBoots, type Hat } from './portrait';
+import { person, plantBoots } from './portrait';
 import type { Wardrobe } from './skins';
-
-type Job = 'asleep' | 'warm' | 'watch' | 'mend' | 'call' | 'shoulder' | 'listen' | 'stoop';
-type Place = [Job, number, number, number, number, number, Hat, number, number];
-// The known direction of withdrawal doesn't identify the people, their unit
-// or the layout of a camp. These are local metre marks for the reconstruction.
-export const places: Place[] = [
-  ['asleep', 1.98, -2.76, .76, 1.69, .99, 'cap', 0x655b50, 0x998970],
-  ['warm', 3.85, -2.15, -1.39, 1.725, .93, 'bare', 0x294033, 0xb09f81],
-  ['watch', 3.53, -4.63, -.35, 1.81, 1.06, 'shako', 0x63584b, 0x827665],
-  ['mend', 3.95, -12.94, 2.36, 1.63, .97, 'cap', 0x594f42, 0x91816c],
-  ['call', 3.08, -9.3, -1.94, 1.784, 1.03, 'bare', 0x293e34, 0xaf9e82],
-  ['shoulder', 7.52, -14.81, -1.45, 1.67, 1.09, 'shako', 0x594c3e, 0x97866c],
-  ['listen', 5.48, -10.58, .28, 1.742, .95, 'shako', 0x233b30, 0x998d77],
-  ['stoop', -5.22, -11.84, -1.77, 1.701, 1.07, 'cap', 0x554d41, 0x9d8e72],
-];
 
 export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Record<Job, Figure>>, u: Air, camera: T.Camera) {
   const parts: T.BufferGeometry[] = [];
@@ -46,9 +33,19 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
         strap.painted(band.finish().deleteAttribute('kind'));
       }
       strap.painted(SHAPES_FIELD1812['field-pouch'](0).rotateX(-1.55).translate(.09, .97, -.15));
-      strap.painted(SHAPES_FIELD1812['field-musket'](1).rotateZ(watch ? 1.55 : 1.22).rotateY(.24).translate(watch ? .296 : -.25, watch ? .76 : 1.24, watch ? .17 : -.098));
+      if (carry) strap.painted(SHAPES_FIELD1812['field-musket'](1).rotateZ(1.22).rotateY(.24).translate(-.25, 1.24, -.098));
       if (carry) strap.bevel(.31, .334, .144, .018, 0x4d3929, [0, 1.23, -.211]);
       attach('chest', new T.Mesh(strap.done(), new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide })));
+    }
+    // The grip belongs to the hand. Keep the stock rigid as the wrist
+    // folds the barrel back towards the shoulder, clear of the track.
+    const grip = new T.Object3D();
+    const musket = watch ? new T.Mesh(SHAPES_FIELD1812['field-musket'](1).translate(.057, -.022, -.017),
+      new T.MeshStandardMaterial({ vertexColors: true })) : undefined;
+    if (musket) {
+      grip.position.set(-.214, .716, .039);
+      attach('handR', grip);
+      man.add(musket);
     }
     if (job === 'mend') {
       const seat = new Kit();
@@ -75,13 +72,18 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
     }
     man.position.set(x, rise(x, z), z); man.rotation.y = yaw; man.scale.set(scale * width, scale, scale);
     plantBoots(man, bones);
-    function animate(t: number) {
+    function animate(t: number, reactions?: Reactions) {
+      const person = reactions?.people[id];
+      const notice = person?.value ?? 0;
+      const toward = (person?.turn ?? 0) * notice;
+      const lift = job === 'stoop' ? .73 * notice : job === 'mend' ? .15 * notice : 0;
+      const listen = job === 'listen' ? notice : 0;
       const breath = Math.sin((1.67 + id * .065) * t + id * 2.41), shift = Math.sin(t * .52 + id);
-      turn('spine', bend * .55, 0, seated ? 0 : .064 * heavy);
-      turn('chest', bend * .45 + .013 * breath, .015 + id * .007, seated ? .02 : -.028 * heavy);
-      turn('neck', id === 1 ? .19 : .074, 0, .03);
+      turn('spine', (bend - lift) * .55, .16 * toward, seated ? 0 : .064 * heavy);
+      turn('chest', (bend - lift) * .45 + .013 * breath, .015 + id * .007 + .206 * toward, seated ? .02 : -.028 * heavy);
+      turn('neck', (id === 1 ? .19 : .074) - .132 * notice, .147 * toward, .03 + .12 * listen);
       const turnBack = job === 'call' || watch ? .52 * Math.sin(t * .78 + id) : .13 * shift;
-      turn('skull', id === 0 ? .084 + Math.sin(t * .6) * .032 : [0, -.021, -.11, .195, -.22, -.065, -.17, .01][id] + .017 * breath, id === 0 ? .17 : turnBack, id === 0 ? .128 : shift * .065);
+      turn('skull', id === 0 ? .084 + Math.sin(t * .6) * .032 : [0, -.021, -.11, .195, -.22, -.065, -.17, .01][id] + .017 * breath - notice * (watch ? .09 : .164), id === 0 ? .17 : turnBack * (1 - notice) + .54 * toward, id === 0 ? .128 : shift * .065);
       const closed = id === 0 ? 1 : T.MathUtils.smoothstep(Math.sin(t * 1.27 + id * 7), .993, 1);
       for (const sd of ['L', 'R']) {
         const s = sd === 'L' ? 1 : -1;
@@ -89,13 +91,27 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
         let a = .1, b = -.31, spread = .025, across = .07;
         if (seated) { a = -.37; b = -1.28; spread = .055; across = .54 }
         if (job === 'warm') { a = -.47 + s * .038; b = -.92 + .14 * breath; spread = .06; across = .38 }
-        if (watch && s === 1) { a = -.121; b = -.51; spread = .13; across = .14 }
+        if (watch && s === -1) {
+          a = -.23 + .27 * notice;
+          b = -.516 - .86 * notice;
+          spread = .27 - .24 * notice;
+          across = .14 + .3 * notice;
+        }
         if (job === 'mend') { a = -.18; b = -1.12 + .18 * breath; across = .77 }
         if (job === 'call' && s === -1) { a = -1.12; b = -1.51 + shift * .12; across = .54 }
         if (carry && s === -1) { a = -.08; b = -1.76; across = .34 }
-        if (job === 'stoop') { a = .63; b = -.22; across = .37 }
+        if (job === 'stoop') { a = -1.04 + .94 * notice; b = -.56 + .105 * notice; across = .37 }
+        if (job === 'mend') b -= .18 * breath * notice;
+        if (job === 'warm') { a += .25 * notice; spread -= .115 * notice }
+        if (job === 'call' && s === -1) { a += .67 * notice; b += .61 * notice }
+        if (job === 'shoulder' && s === 1) { b -= .59 * notice; spread += .16 * notice }
         turn('upper' + sd, a + .025 * breath, s * .065, s * spread);
         turn('arm' + sd, b, -s * across); turn('hand' + sd, .11, -s * .16, -s * .12);
+      }
+      if (musket) {
+        grip.getWorldPosition(musket.position);
+        man.worldToLocal(musket.position);
+        musket.rotation.set(-.04 - .16 * notice, .18, 2.07 - .55 * notice, 'YXZ');
       }
     }
     animate(2);
@@ -103,23 +119,24 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
     pose.computeBoundingBox();
     const bounds = pose.boundingBox!.clone().expandByScalar(carry || watch ? .46 : .2);
     parts.push(pose);
-    return (t: number, view: T.Frustum, warm: boolean) => {
+    return (t: number, view: T.Frustum, warm: boolean, reactions?: Reactions) => {
       // Switch on projected stature. At a 70° riding lens the same man
       // occupies less than half his height at the 34° standing mark.
-      const range = Math.min(6.65, 1.55 * height * camera.projectionMatrix.elements[5]);
+      const range = Math.min(6.65, 1.55 * height * camera.projectionMatrix.elements[5]
+        + (reactions?.people[id].value ?? 0) * 3.4);
       const close = warm || camera.position.distanceToSquared(man.position) < range * range;
       const seen = warm || view.intersectsBox(bounds);
       if (close && seen) {
         if (!man.parent) scene.add(man);
-        animate(t);
+        animate(t, reactions);
       } else if (man.parent) man.removeFromParent();
       crowd.show(id, warm || (seen && !close));
     };
   });
   const crowd = farGroup(scene, u, parts);
   parts.length = 0;
-  return (t: number, view: T.Frustum, warm = false) => {
-    for (const update of updates) update(t, view, warm);
+  return (t: number, view: T.Frustum, warm = false, reactions?: Reactions) => {
+    for (const update of updates) update(t, view, warm, reactions);
     crowd.update();
   };
 }
