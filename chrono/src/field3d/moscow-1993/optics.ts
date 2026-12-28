@@ -84,13 +84,24 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
   }));
   quad.frustumCulled=false;
   renderer.info.autoReset=false;
+  let cold=true;
   return (camera:T.Camera,focus=0)=>{
     quad.material.uniforms.focus.value=focus;
     const {width,height}=renderer.domElement;
     view.setSize(width,height);
     pixel.set(1/width,1/height);
     renderer.info.reset();
-    renderer.setRenderTarget(view); renderer.render(scene,camera);
+    renderer.setRenderTarget(view);
+    // Include invisible flash / impact materials at startup. No shader compilation
+    // or traversal of the static position buffers on the first pressure wave.
+    if(cold){
+      scene.traverse(o=>{
+        if(o instanceof T.Mesh && !o.isSkinnedMesh && !o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
+      });
+      renderer.compile(scene,camera);
+      cold=false;
+    }
+    renderer.render(scene,camera);
     renderer.setRenderTarget(null); renderer.render(quad,camera);
   };
 }

@@ -44,6 +44,17 @@ export class Batch {
   private norms: number[] = [];
   private rgb: number[] = [];
   private index: number[] = [];
+  // Keep the shared room material tags across the two batching steps of
+  // a skinned figure. Buildings and vehicles don't pay for this channel.
+  private stuff?:number[];
+  cloth(g:T.BufferGeometry,colour:number,kind:number,code=0) {
+    const a=new Float32Array(g.attributes.position.count*3);
+    for(let i=0;i<a.length/3;i++){
+      a[3*i]=kind;a[3*i+1]=g.attributes.thin?.getX(i)??code;a[3*i+2]=1;
+    }
+    g.setAttribute('aStuff',new T.BufferAttribute(a,3));
+    this.add(g,colour);
+  }
   add(g: T.BufferGeometry, color: number, at = origin, scale = unit, rotation: Point | T.Quaternion = origin) {
     const d = this.xyz.length / 3;
     const rot = rotation instanceof T.Quaternion ? rotation : new T.Quaternion().setFromEuler(new T.Euler(...rotation));
@@ -51,6 +62,12 @@ export class Batch {
     const n = new T.Matrix3().getNormalMatrix(m), v = new T.Vector3(), c = new T.Color(color);
     const { position, normal, tint, color: col } = g.attributes;
     const shade = tint ?? col;
+    const stuff=g.attributes.aStuff;
+    if(stuff&&!this.stuff){
+      this.stuff=[];
+      for(let i=0;i<d;i++)this.stuff.push(8,0,1);
+    }
+    if(this.stuff)for(let i=0;i<position.count;i++)this.stuff.push(stuff?.getX(i)??8,stuff?.getY(i)??0,1);
     for (let i = 0; i < position.count; i++) {
       v.fromBufferAttribute(position, i).applyMatrix4(m);
       this.xyz.push(v.x, v.y, v.z);
@@ -80,6 +97,7 @@ export class Batch {
     g.setAttribute('position', new T.Float32BufferAttribute(this.xyz, 3));
     g.setAttribute('normal', new T.Float32BufferAttribute(this.norms, 3));
     g.setAttribute('color', new T.Float32BufferAttribute(this.rgb, 3));
+    if(this.stuff)g.setAttribute('aStuff',new T.Float32BufferAttribute(this.stuff,3));
     return g.setIndex(this.index);
   }
   mesh(parent: T.Object3D, close = false, material: T.Material = close ? plain : matte) {

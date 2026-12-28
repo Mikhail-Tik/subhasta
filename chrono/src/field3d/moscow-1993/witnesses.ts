@@ -3,7 +3,8 @@
 import * as T from 'three';
 import { atDetail, brows, ear, hand, hairOf, head, legOf, armOf, moustacheOf, eyes, shoe, surface, trunkAt } from '../room/figure';
 import { detailedHead } from '../room/heads';
-import { Batch, random, tau, tint, type Point } from './forms';
+import { STUFF,faceCode,FOLD } from '../room/cloth';
+import { Batch, tau, tint, type Point } from './forms';
 
 import { identity, people, ground, type Person } from './gathering';
 import { posture, type Rig } from './posture';
@@ -24,9 +25,9 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
         const x=Math.abs(v.getX(i)),y=v.getY(i)-detail.lidY;
         const spot=(a:number,h:number,w:number,d:number)=>Math.exp(-(((x-a)/w)**2+((y-h)/d)**2));
         if(v.getZ(i)>-.036) continue;
-        const lip=spot(0,-.076,.021,.006)*(p.woman?.59:.28),red=spot(.041,-.023,.018,.017);
+        const lip=spot(0,-.076,.021,.006)*(p.woman?.39:.24),red=spot(.041,-.023,.018,.017);
         const shade=1-.25*spot(.03,.004,.023,.016)-.23*ramp(-y,.074,.102)-.16*ramp(y,.025,.06);
-        c.setXYZ(i,c.getX(i)*shade*(1-.24*lip),c.getY(i)*shade*(1-lip-.27*red),c.getZ(i)*shade*(1-lip*.61-.13*red));
+        c.setXYZ(i,c.getX(i)*shade*(1-.24*lip),c.getY(i)*shade*(1-lip-.052*red),c.getZ(i)*shade*(1-lip*.61-.032*red));
         if(p.id===3||p.id===4){
           const lid=spot(.031,.005,.012,.005);
           v.setY(i,v.getY(i)+lid*(p.id===3?.00245:.0013));
@@ -37,38 +38,16 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
         }
       }
     }
-    b.add(detail.skin,skin);
+    b.cloth(detail.skin,skin,STUFF.skin,faceCode(1.585+detail.lidY,p.age??.2,p.woman?0:.33));
     rig.part(detail.jaw,skin,rig.head,rig.mouth,(_,i)=>detail.lip[i],centre);
     for(const g of detail.shut) b.add(g,skin);
     for(const g of detail.white) rig.part(g,0xede1ce,rig.eyes,undefined,undefined,centre);
     for(const g of detail.iris) rig.part(g,p.id===3?0x405e58:0x513525,rig.eyes,undefined,undefined,centre);
-    const grow=random(seed);
     for(const patch of brows(face,seed)){
-      const v=detail.onFace(patch).attributes.position;
-      // Follow the arched surface of each socket, taper to isolated hairs.
-      function at(u:number,f:number){
-        const col=Math.min(13.999,u*14), k=Math.floor(col);
-        const row=(j:number)=>new T.Vector3().fromBufferAttribute(v,k+j*15)
-          .lerp(new T.Vector3().fromBufferAttribute(v,k+j*15+1),col-k);
-        return row(1).lerp(row(3),f).toArray();
-      }
-      for(let j=0;j<226;j++){
-        const u=.922*grow(), f=grow()*.8-.14;
-        b.rod(at(u,f),at(u+.032+.058*u,f+.26+grow()*.37),p.woman?.00027:.00036,
-          tint(p.hair,.27+grow()*.64),.00011,3);
-      }
+      b.cloth(detail.onFace(patch),tint(p.hair,p.woman?.95:.73),STUFF.hair);
     }
     if(p.id===6||p.id===5){
-      const g=detail.onFace(moustacheOf(face,1,seed,{thick:1.27,droop:.42})), v=g.attributes.position;
-      b.add(g,p.hair);
-      for(let j=0;j<620;j++){
-        const index=grow()*19.99,k=Math.floor(index)+21*(2+Math.floor(grow()*4));
-        const pt=new T.Vector3().fromBufferAttribute(v,k)
-          .lerp(new T.Vector3().fromBufferAttribute(v,k+1),index%1);
-        const arc=.003+grow()*.009;
-        b.rod(pt.toArray(),[pt.x+Math.sign(pt.x)*arc*.5,pt.y-arc,pt.z+.001],.00049,
-          tint(p.hair,.35+grow()**4*1.88),.0001,3);
-      }
+      b.cloth(detail.onFace(moustacheOf(face,1,seed,{thick:1.27,droop:.42})),p.hair,STUFF.hair);
     }
     for(const g of detail.white){
       g.computeBoundingSphere();
@@ -83,62 +62,14 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
     for(const g of balls.iris)b.add(g,0x322420);
     for(const g of brows(face,seed)) b.add(g,p.hair);
   }
-  const curls=p.woman?.78:.18;
-  const cut=hairOf(p.woman?'long':'short',face,seed,{volume:p.woman?.92:.43,part:p.id%2?.94:-.93,
-    nape:p.woman?.97:.32,curl:curls,temple:p.age??.13,burn:.48,fringe:.62,centre:p.id===7?.95:0},close);
+  const cut=hairOf(p.woman?'long':'short',face,seed,{volume:p.woman?.65:.33,part:p.id%2?.82:-.63,
+    nape:p.woman?.79:.32,curl:p.woman?.61:.18,temple:p.age??.13,burn:.31,ears:p.woman?.78:.12,
+    fringe:p.id===3?.96:.45,centre:p.id===7?.95:0},close,[1.62,1.5,1.43]);
   for(const g of cut) {
-    const c=g.attributes.tint;
-    for(let i=0;i<c.count;i++) {
-      const a=i%60;
-      const k=.91+.22*Math.sin(a*3.7+p.id)+.125*Math.cos(a*8.2);
-      c.setXYZ(i,k*c.getX(i),k*c.getY(i),k*c.getZ(i));
-    }
-    b.add(g,p.hair);
+    if(close)b.cloth(g,p.hair,STUFF.hair);
+    else b.add(g,p.hair);
   }
-  if(close) {
-    // Lay locks along the rings of the actual scalp. A warm parting is
-    // glimpsed between the two directions of growth. Fine tips leave the
-    // silhouette at the temples, crown and nape.
-    const rand=random(seed),g=cut[0],pos=g.attributes.position,n=g.attributes.normal;
-    const sample=(col:number,row:number,rise:number):Point=>{
-      const k=(Math.floor(col)+60)%60,j=Math.min(15,Math.max(0,Math.floor(row))),v=Math.max(0,row-j);
-      const at=(c:number)=>{
-        const a=j*60+c;
-        const p=new T.Vector3().fromBufferAttribute(pos,a).lerp(new T.Vector3().fromBufferAttribute(pos,a+60),v);
-        const norm=new T.Vector3().fromBufferAttribute(n,a);
-        return p.addScaledVector(norm,rise);
-      };
-      return at(k).lerp(at((k+1)%60),col-Math.floor(col)).toArray();
-    };
-    const part=p.id%2?19.4:10.6;
-    if(!p.cap) b.wire([sample(part,4,.001),sample(part,7,.0015),sample(part,12,.002),sample(part,15,.001)],.00133,tint(skin,.33),14,3);
-    for(let i=0;i<(p.id<=6?890:315);i++){
-      const col=rand()*60;
-      const row=rand()*10.7+4.6, side=col<part?-1:1;
-      const lean=col<30?side*(p.woman?2:3.6):Math.sin(col*.48+p.id)*1.47;
-      const h=(p.woman?.005:.0027)*rand();
-      const path:Point[]=[];
-      const len=Math.min(row,rand()*8+4);
-      for(let j=0;j<=5;j++){
-        const f=j/5;
-        const point=sample(col+lean*Math.sin(f*1.54)+.16*Math.sin(9*f+col),row-f*len,.00086+h*Math.sin(f*2.8));
-        if(j===5 && row===len) point[1]-=.002+rand()*(p.woman?.028:.013);
-        path.push(point);
-      }
-      const hue=tint(i%21===0 && (p.age??0)>.52?0x998677:p.hair,.36+rand()**2*1.97);
-      b.wire(path,i%4===0?.00092:.00032,hue,5,3);
-    }
-    if(p.woman){
-      for (const s of [-1,1]){
-        for(let k=0;k<38;k++) {
-          const x=(.076+rand()*.019)*s,z=rand()*.082-.022;
-          b.wire([[x,.053,z],[x*1.06,.002,z-.014],[x*1.03,-.05,z+.014],[x*1.13,-.109-rand()*.046,z+.008]],
-             .00068+rand()*.003,tint(p.hair,.53+rand()),8,4);
-        }
-        b.oval([s*.079,-.032,.006],[.005,.009,.005],0xc59951,10);
-      }
-    }
-  }
+  if(p.woman&&close)for(const s of [-1,1])b.oval([s*.079,-.032,.006],[.005,.009,.005],0xc59951,10);
   if(p.cap) {
     b.oval([0,.082,-.011],[.107,.052,.136],0x49433b,28,[-.156,0,.028]);
     for(const a of [.25,1.12,1.99,2.87,3.77,4.71,5.56]){
@@ -238,7 +169,8 @@ function sleeve(p:Person,s:number,skin:number,close:boolean) {
     pos.setXYZ(j,pos.getX(j)+fold*Math.cos(a),y,z+fold*Math.sin(a));
   }
   sleeve.computeVertexNormals();
-  b.add(sleeve,p.cloth);
+  if(close)b.cloth(sleeve,p.cloth,STUFF.wool,FOLD.sleeve);
+  else b.add(sleeve,p.cloth);
   const wrist:Point=[handX,.834,-.005];
   b.rod([handX,.812,-.005],[handX,.861,-.005],.049,tint(p.cloth,.51),.056,14);
   if(p.coat==='sport') b.rod([handX,1.22,.01],[handX,1.28,.01],.082,0xe4dfd5,.084,12);
@@ -262,11 +194,11 @@ function legs(p:Person,s:number) {
   return leg.geometry();
 }
 export function skinTone(p:Person){
-  return [0xbc8264,0xd49d7e,0xdca886,0xe4ac91,0xcea083][p.id%5];
+  return [0xb78368,0xc79778,0xd5ac91,0xd5aa91,0xcda287][p.id%5];
 }
 
 function make(p:Person,parent:T.Object3D){
-  const rig=posture(),skin=skinTone(p),b=new Batch();
+  const rig=posture(p.id),skin=skinTone(p),b=new Batch();
   jacket(b,p,skin,true);
   rig.coat(b);
   rig.part(features(p,skin,true,rig).geometry(),0xffffff,rig.head,rig.chest,y=>1-ramp(y,-.15,-.087),[0,1.585,-.022]);

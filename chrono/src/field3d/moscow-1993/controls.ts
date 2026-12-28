@@ -30,21 +30,24 @@ export function end(w:Walk,immediate=false){
   el('show').hidden=single.hidden=true;
   if(!immediate)setTimeout(()=>el('counts').hidden=false,3800);
 }
+function hide(node:HTMLElement,value:boolean){
+  if(node.hidden!==value)node.hidden=value;
+}
 export function captions(w?:Walk,silent=false){
   const live=!!w;
-  footer.hidden=live;
-  el('mark').hidden=el('controls').hidden=!live;
-  el('caption').hidden=!w?.words;
+  hide(footer,live);
+  hide(el('mark'),!live);
+  hide(el('controls'),!w||w.time<7.75||w.last);
+  hide(el('caption'),!w?.words);
   if(!w)return;
-  el('controls').hidden=w.time<7.75||w.last;
   if(w.words){
     say('speaker',w.title+(w.speaker>=3?' · составленная реплика':''));
     say('words',w.words);
   }
   const near=byRail(w.u,w.v);
   say('things',w.item?'Убрать':el('inventory').hidden?'Вещи':'Закрыть');
-  el('brace').hidden=!near||!!w.item;
-  el('duck').hidden=!!w.item;
+  hide(el('brace'),!near||!!w.item);
+  hide(el('duck'),!!w.item);
   say('hint',w.item?labels[w.item]:near?'Пробел · опереться':w.time<16?'WASD · идти     C · пригнуться     Мышь · оглядеться':
     silent?'Без звука':'');
 }
