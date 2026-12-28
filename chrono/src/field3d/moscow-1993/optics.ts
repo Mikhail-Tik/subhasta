@@ -90,7 +90,6 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
   quad.frustumCulled=false;
   renderer.info.autoReset=false;
   let cold=true;
-  let cold=true;
   function prime(camera:T.Camera){
     const changed:T.Object3D[]=[];
     // Upload small, initially hidden effects before the viewer presses play.
