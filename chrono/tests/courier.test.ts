@@ -467,7 +467,7 @@ describe('G-4 · an obstruction across the column', () => {
     let warned = false, slowed = false, passing = false, margin = Infinity;
     const motion = r.passage.motion;
     const first = (i: number) => i < order.length ? i : order.length + (i - order.length) * 4;
-    for (let n = 0; n < 12 * 120; n++) {
+    for (let n = 0; n < 30 * 120; n++) {
       j.advance(tick);
       const who = traffic(r.columnTime, r.x, motion);
       expect(canStand(r.x, r.z, r.yaw, who)).toBe(true);
@@ -476,7 +476,8 @@ describe('G-4 · an obstruction across the column', () => {
         if (m.signal > .75) warned = true;
         if (dx < -1.5 && m.pace < .85) slowed = true;
         if (dx > .4 && dx < 1 && Math.abs(m.side) > .25 && m.pace > .55) passing = true;
-        if (Math.abs(dx) > 11) continue;
+        // The tail can reach the distant repeat after a long wait.
+        // Test it too, including the last axle of each cart.
         for (let a = first(i); a < first(i + 1); a++) {
           const [x, z, radius] = who[a];
           for (let b = first(i + 1); b < who.length; b++) {
@@ -487,7 +488,7 @@ describe('G-4 · an obstruction across the column', () => {
         }
       }
     }
-    expect(r.columnTime - start).toBeCloseTo(12, 5);
+    expect(r.columnTime - start).toBeCloseTo(30, 5);
     expect(margin).toBeGreaterThanOrEqual(-1e-8);
     expect([warned, slowed, passing]).toEqual([true, true, true]);
   });

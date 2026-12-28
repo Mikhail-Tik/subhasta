@@ -36,16 +36,16 @@ function portrait(seed: number, hat: Hat, near: boolean) {
     for (let j = 0; j < locks; j++) {
       const t = (j + rand()) / locks;
       const z = .075 + .033 * t, x = .076 - .006 * t * t;
-      const drop = .025 + .021 * (1 - t) + rand() * .012;
+      const drop = .013 + .023 * (1 - t) + .006 * Math.sin(8 * t) + rand() * .016;
       for (let f = 0; f < (near ? 9 : 4); f++) {
-        const offset = (rand() - .5) * .004, h = drop + .013 * rand();
-        const sweep = .012 + .008 * t + .004 * rand();
+        const offset = (rand() - .5) * .006, h = drop + .017 * rand();
+        const sweep = .009 + .009 * t + .011 * rand();
         k.line([[(x - .006) * s, 1.684, z + offset],
           [(x + offset) * s, 1.661, z + .006],
           [(x + .003 + offset) * s, 1.665 - h * .55, z + .002 + offset],
-          [(x + .002) * s, 1.661 - h * .86, z - sweep * .54 + offset],
+          [(x + offset) * s, 1.661 - h * .86, z - sweep * .54 + offset],
           [(x - .006) * s, 1.663 - h, z - sweep + offset]],
-          .00059 + .00058 * rand(), f % 3 ? dark : 0x5a4030, MANE, .035, 7);
+          .00044 + .00052 * rand(), f % 3 ? dark : 0x77543e, MANE, .035, 7);
       }
     }
     for (let j = 0; j < (near ? 94 : 26); j++) {

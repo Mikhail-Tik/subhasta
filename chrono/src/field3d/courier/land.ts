@@ -226,19 +226,23 @@ function crowns(u: Air) {
   const mesh = new T.Mesh(g, new T.ShaderMaterial({
     uniforms: u, vertexShader: /* glsl */ `
       attribute vec3 origin, spread;
-      varying vec3 pos, branch;
+      varying vec3 pos, branch, toward;
       void main(){
         branch=position;
         pos=origin+position*spread;
+        toward=(cameraPosition-pos)/spread;
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
     fragmentShader: atmosphere + /* glsl */ `
-      varying vec3 branch;
+      varying vec3 branch, toward;
       void main(){
         vec2 p=pos.xy+pos.z*vec2(.71,-.43);
-        float leaves=.45*n(p*3.)+.32*n(p*12.)+.23*n(p*39.);
-        float sun=dot(normalize(branch),vec3(-.48,.57,-.66));
-        if(leaves<.30+.17*smoothstep(.78,.94,length(branch)))discard;
+        float leaves=.42*n(p*2.7)+.36*n(p*9.)+.22*textureLod(grain,p*31./256.,0.).g;
+        vec3 outward=normalize(branch);
+        float sun=dot(outward,vec3(-.48,.57,-.66));
+        // Thin out twigs at a grazing angle, before the polygon edge.
+        float rim=1.-smoothstep(.21,.77,dot(outward,normalize(toward)));
+        if(leaves<.285+.48*rim)discard;
         vec3 green=mix(vec3(.033,.05,.063),vec3(.148,.181,.151),
           clamp(.23+.42*sun+.34*leaves+.17*branch.y,0.,1.));
         paint(air(green,pos));

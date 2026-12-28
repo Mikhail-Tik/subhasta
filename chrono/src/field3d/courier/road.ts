@@ -114,7 +114,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     g.setAttribute('position', source.getAttribute('position'));
     if (mode === 1) for (const name of ['normal', 'bend', 'tint']) g.setAttribute(name, source.getAttribute(name));
     if (source.index) g.setIndex(source.index);
-    if (mode === 2) g.setAttribute('color', source.getAttribute('color'));
+    if (mode === 2) for (const name of ['normal', 'color']) g.setAttribute(name, source.getAttribute(name));
     g.setAttribute('bone', source.getAttribute('bone') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     g.setAttribute('part', source.getAttribute('part') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     // Keep each marcher's phase when an earlier one leaves the frame.
@@ -142,7 +142,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
         varying float opacity;
         varying vec3 dye;
         #if KIND == 2
-          varying vec3 canvas;
+          varying vec3 canvas, yarnNormal;
         #endif
         void main(){
           int b=int(bone+.5);
@@ -225,6 +225,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             }
           #elif KIND == 2
             canvas=p;
+            yarnNormal=normal;
+            yarnNormal.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*normal.xz;
             p.x+=.037*sin(phase)*smoothstep(1.06,1.64,p.y);
             dye=pow(color,vec3(.4545))*(1.+.12*sin(phase+3.*p.x));
           #elif KIND == 3
@@ -248,7 +250,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
         varying float opacity;
         varying vec3 dye;
         #if KIND == 2
-          varying vec3 canvas;
+          varying vec3 canvas, yarnNormal;
         #endif
         #if KIND == 1
           varying vec3 slopeNormal, local;
@@ -260,6 +262,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           #if KIND == 1
             vec3 curved=slopeNormal/max(.001,length(slopeNormal));
             normal=normalize(mix(normal,faceforward(curved,pos-cameraPosition,curved),.96*detail));
+          #elif KIND == 2
+            vec3 rolled=yarnNormal/max(.001,length(yarnNormal));
+            normal=normalize(mix(normal,faceforward(rolled,pos-cameraPosition,rolled),.85));
           #endif
           float edge=max(.0,dot(normal,normalize(vec3(-.3,.68,-.7))));
           vec3 cloth=dye*(.51+.74*edge);

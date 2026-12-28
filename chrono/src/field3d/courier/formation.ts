@@ -18,6 +18,10 @@ const straight = { lag: 0, side: 0, angle: 0, pace: 1, signal: 0 };
 const index = (i: number) => i < file ? i : file + 4 * (i - file);
 const along = (i: number) => i < file ? order[i].x : -.32 + (i - file) * 13;
 const lane = (i: number) => i < file ? -3.24 + order[i].z : 0;
+const ramp = (d: number) => {
+  const t = Math.max(0, Math.min(1, d));
+  return t * t * (3 - 2 * t);
+};
 const clamp = (v: number, max: number) => Math.min(max, Math.max(-max, v));
 
 // The horse, the shafts and the wheels turn together. These two basis
@@ -101,17 +105,26 @@ export class Passage {
       const m = this.motion[i], cart = i >= file;
       const x = loop(along(i) + step * (r.columnTime + m.lag), r.x);
       const ahead = r.x - x;
-      const far = ahead > 12 || ahead < -8;
-      if (far && !m.side && !m.lag && !m.angle && !m.signal) {
-        place(items, i, x + step * dt, 0, 0);
-        m.pace = 1;
-        continue;
+      // The outside file opens first and straightens last. A gradual
+      // bend leaves the second file a corridor even between close ranks.
+      const span = cart ? 10.5 : i < 28 ? 8.7 : 6.7;
+      const near = ahead > -span && ahead < span;
+      // At a gallop there is no time to step aside before contact.
+      // Hold the line and let the horse brake, then open a way through.
+      const conflict = r.speed < 4.12 && (cart ? low < .78 && high > -.98 : low < -1.14 && high > -3.75);
+      const blend = cart ? ramp((span - ahead) / 5.4) * ramp((6.9 + ahead) / 4.7)
+        : ramp((span - Math.abs(ahead)) / (span - 2));
+      let target = conflict ? blend * (cart ? high + 1.03 : Math.min(0, low + 1.13)) : 0;
+      if (cart && target > 0) {
+        // Do not swing the shafts into a tree or fire before the bend.
+        // Wait until the rear axle has also cleared the narrow point.
+        for (const o of this.roadside) {
+          const bank = roadOffset(o[0], o[1]);
+          if (bank <= 0 || bank > 6) continue;
+          const distance = Math.max(o[0] - x - 3.72, x - o[0] - 1.12);
+          target = Math.min(target, Math.max(0, bank - o[2] - 1.13) + .65 * Math.max(0, distance));
+        }
       }
-      const reach = cart ? 3.15 : .35;
-      const near = ahead > -2.2 && ahead < reach + 6.1;
-      const conflict = cart ? low < .98 && high > -.98 : low < -1.14 && high > -3.75;
-      const width = cart ? high + 1.03 : Math.min(0, low + 1.13);
-      const target = near && conflict ? width : 0;
       const drift = clamp(target - m.side, (cart ? .45 : .97) * dt);
       const steering = cart ? .43 : .71;
       const turn = clamp(-Math.atan2(drift, step * dt), steering);
@@ -123,13 +136,23 @@ export class Passage {
       let pace = speed, side = m.side + drift, bearing = angle;
       place(items, i, x + step * dt * pace, side, bearing);
       if (!this.clear(r, items, i)) {
-        pace = 0;
-        bearing = m.angle;
-        if (cart) side = m.side;
-        place(items, i, x, side, bearing);
+        // If a turn would clip the verge, straighten first. This allows
+        // the wagon to roll past the last trunk before turning out.
+        bearing = m.angle + clamp(-m.angle, .58 * dt);
+        side = m.side;
+        place(items, i, x + step * dt * pace, side, bearing);
         if (!this.clear(r, items, i)) {
-          side = m.side;
-          place(items, i, x, side, bearing);
+          // The back axle can be the last point touching the horse's
+          // clearance. Creep forward at full lock until it is past.
+          pace = cart ? .42 : 0;
+          bearing = m.angle;
+          side += cart ? (conflict && Math.abs(ahead) < 2.2 ? 1 : -1) * .22 * dt : drift;
+          place(items, i, x + step * dt * pace, side, bearing);
+          if (!this.clear(r, items, i)) {
+            pace = 0;
+            side = m.side;
+            place(items, i, x, side, bearing);
+          }
         }
       }
       const warn = !cart && i >= 28 && conflict && ahead > 1.05 && ahead < 2.16;

@@ -56,7 +56,10 @@ export function dress(man: T.Object3D, colours: Record<string, Fabric>, maps: Wa
             * (1 - T.MathUtils.smoothstep(y, 1.385, 1.44)) * (fold * chest + crease * sleeve);
           p.setZ(i, z + .0065 * tension);
           const shade = 1 + .19 * tension;
-          colour.setXYZ(i, colour.getX(i) * shade, colour.getY(i) * shade, colour.getZ(i) * shade);
+          // The exported dye is normalized Uint16. A highlight above
+          // unity would wrap around to black when written back.
+          colour.setXYZ(i, Math.min(1, colour.getX(i) * shade),
+            Math.min(1, colour.getY(i) * shade), Math.min(1, colour.getZ(i) * shade));
         }
         // Relax the all-around compression toward the pattern of the
         // sleeve / breeches. Keep shorter oblique folds on the inside.
@@ -239,8 +242,11 @@ export function skeleton(model: T.Object3D) {
       // Its vertices follow the bones. The transform inside the rig is fixed.
       o.matrixAutoUpdate = false;
     }
-    if (!(o instanceof T.Bone)) return;
-    bones[o.name] = o;
+    // A GLTFLoader can come from a second copy of Three (e.g. Node ESM
+    // and the test runner). Use Three's own cross-module type flag.
+    const joint = o as T.Bone;
+    if (!joint.isBone) return;
+    bones[o.name] = joint;
     // A finger's local matrix changes only when taking or releasing the
     // reins. Its world matrix continues to follow the moving hand.
     if (/^d[1-5][1-3][LR]$/.test(o.name)) o.matrixAutoUpdate = false;
