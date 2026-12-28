@@ -1,13 +1,12 @@
 // Independent M-1 entry. Leave the globe and the pack file count untouched.
-import { build } from 'vite';
+import { build, preview } from 'vite';
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { strict as assert } from 'node:assert';
 
 const outDir = 'dist/moscow-1993';
-const config = { configFile: false, base: './', logLevel: 'error',
+const config = { configFile: false, base: './', logLevel: 'error', preview:{host:'127.0.0.1',port:4203},
   build: { outDir, rolldownOptions: {input:resolve('moscow-1993.html')} } };
 await build(config);
 // Keep the Three.js notice in both the served and the single-file versions.
@@ -21,6 +20,7 @@ const script=readFileSync(resolve(outDir,tag[1]),'utf8').replace(/<\/script/gi,'
 writeFileSync(entry,html);
 writeFileSync(offline,html.replace(tag[0],()=>'<script type="module">'+script+'</script>'));
 if(process.argv.includes('--build')) process.exit(0);
+const server=await preview(config);
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,
   args:['--enable-unsafe-swiftshader','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--no-sandbox']});
 try {
@@ -31,7 +31,7 @@ try {
     if(m.type()==='error') {errors.push(m.text()); console.error(m.text())}
     else if(m.text().startsWith('M-1:')) console.log(m.text());
   });
-  const address=pathToFileURL(offline).href+'?capture';
+  const address=server.resolvedUrls.local[0]+'moscow-1993-offline.html?capture';
   page.on('request',r=>{ if(r.url()!==address && !/^(data|blob):/.test(r.url())) errors.push(r.url()); });
   page.setDefaultTimeout(150000);
   await page.goto(address);
@@ -77,4 +77,4 @@ try {
     assert.ok(code<=16.7,'M-1: p95 code above 16.7 ms');
   }
   assert.deepEqual(errors,[]);
-} finally { await browser.close(); }
+} finally { await browser.close(); await server.close(); }
