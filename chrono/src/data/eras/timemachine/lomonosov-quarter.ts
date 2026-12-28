@@ -5,6 +5,9 @@
    a street, so before the house runs the street of the 2-я and 3-я линии, and behind the garden that of the 1-я and the Cadet line; the
    Kunstkamera had burnt in December 1747 and the Senate gave the money to mend it only in 1753–1754 (Н. П. Копанева, с. 9–11), so its
    tower stands here without its top. Far things stand at their bearings by today's map, drawn nearer in the same angle.
+   The laboratory's experiment is of 1756 (the report of October and November 1756 names the year alone, ПСС т. 10, с. 392–393), and the globe comes
+   down to that year: this winter yard serves it as well. In January to April 1756 the spire still stood (it burnt in the night to 30 April), and the
+   Observatory over the Kunstkamera was not mended even by the winter of 1760 (Копанева, с. 11).
    Ours: every neighbour's house, shed, fence, tree and smoke. No plan of these plots has been read. */
 import type { FabricPart, Grove, Road } from '../../../types/sandbox';
 
@@ -113,7 +116,7 @@ far(108, 1270, 392, (p) => {             // the Kunstkamera: the tower burnt out
 });
 far(112, 1000, 384, (p) => { for (let i = 0; i < 12; i++) { p('box', [(i - 5.5) * 32, 0, 0], [31, 14.5, 17], 'plaster', i % 2 ? 0xb98f7c : 0xc29a86); p('gable', [(i - 5.5) * 32, 14.5, 0], [18, 8, 31], 'snow', undefined, 90); } });
 far(135, 1050, 372, (p) => { p('box', [0, 0, 0], [34, 14, 70], 'plaster', 0xcdb98a); p('gable', [0, 14, 0], [35, 10, 71], 'snow'); for (const z of [-26, 26]) { p('box', [0, 0, z], [37, 17, 14], 'plaster', 0xcdb98a); p('pyramid', [0, 17, z], [37, 8, 14], 'snow'); } });
-far(73, 1950, 410, (p) => {              // the bell tower of Peter and Paul: the spire of 1733, before the lightning of 1756
+far(73, 1950, 410, (p) => {              // the bell tower of Peter and Paul: the spire of 1733, before the lightning of 30 April 1756
   p('box', [0, 0, 0], [60, 17, 28], 'plaster', 0xd2c7a6); p('box', [-26, 0, 0], [17, 30, 17], 'plaster', 0xd2c7a6); p('box', [-26, 30, 0], [13, 14, 13], 'plaster', 0xd2c7a6); p('box', [-26, 44, 0], [9, 12, 9], 'plaster', 0xcfc09a);
   p('dome', [-26, 56, 0], [9, 5, 9], 'copper', 0xd9b65c); p('cone', [-26, 60, 0], [5, 46, 5], 'copper', 0xe0bd62);
 });
@@ -145,10 +148,36 @@ const curve = (a: [number, number], b: [number, number], c: [number, number], n 
 runners(curve([-34, 36], [-33, 12], [-15.5, 11.6]), 0xc9d1da); runners(curve([-35.2, 36], [-37, 8], [-13, 12.6]), 0xccd4dc);
 for (let i = 0; i < 7; i++) { const z = 37 + i * 1.15 + R(); runners(Array.from({ length: 15 }, (_, k): [number, number] => [-210 + k * 30, z + 0.8 * Math.sin(k * 0.9 + i)]), i % 3 ? 0xc3cbd3 : 0xb9bfc4); }
 /* what the wind and the shovel have heaped: along the fences, by the house, on the garden's beds */
-const heap = (x: number, z: number, w: number, h: number, d: number, turn = 0): void => put('mound', [x, -0.1, z], [w, h, d], 'snow', undefined, turn);
-for (let i = 0; i < 13; i++) heap(-44 + i * 7.3 + 3 * R(), -29.2 + 0.5 * R(), 7 + 5 * R(), 0.5 + 0.55 * R(), 2.6 + 1.4 * R());
+const heap = (x: number, z: number, w: number, h: number, d: number, turn = 0): void => put('mound', [x, -0.022, z], [w, h, d], 'snow', undefined, turn);
+for (let i = 0; i < 22; i++) heap(-45 + i * 4.3 + 2.6 * R(), -29.5 + 0.8 * R(), 5 + 9 * R(), 0.25 + 0.65 * R() ** 1.5, 2.4 + 2.8 * R(), (R() - 0.5) * 14);
 for (let i = 0; i < 6; i++) { heap(47 - 0.4 * R(), -26 + i * 8.5 + 2 * R(), 2.4 + R(), 0.45 + 0.5 * R(), 7 + 4 * R()); heap(-47 + 0.4 * R(), -24 + i * 8 + 2 * R(), 2.4 + R(), 0.4 + 0.6 * R(), 7 + 4 * R()); }
-heap(-0.6, 7.6, 5.4, 0.42, 2.4); heap(-6.8, 7.3, 3.8, 0.36, 2.2); heap(9.4, 3, 3, 0.45, 8); heap(-20.6, 13, 6, 0.4, 1.5); heap(6, 12.4, 9, 0.5, 1.6);
+/* what was thrown off the paths with a shovel lies in lumps along them, none of one size */
+const bank = (pts: [number, number][], thick: number): void => {
+  for (let i = 1; i < pts.length; i++) { const [ax, az] = pts[i - 1]!, [bx, bz] = pts[i]!, L = Math.hypot(bx - ax, bz - az), n = Math.round(L * 1.7);
+    for (let k = 0; k < n; k++) { const u = (k + R()) / n, w = (1.3 + 1.2 * R()) * thick; put('mound', [ax + (bx - ax) * u + (R() - 0.5) * 0.7 * thick, -0.022, az + (bz - az) * u + (R() - 0.5) * 0.7 * thick], [w, (0.1 + 0.17 * R()) * thick, w * (0.55 + 0.45 * R())], 'snow', undefined, R() * 180); } }
+};
+bank([[-1.9, 6.5], [-2.6, 8.7], [-4.6, 11.2]], 1); bank([[-5.1, 6.6], [-6.2, 8.4], [-12, 9.6], [-22, 10.4]], 0.9); bank([[-8.6, 12.6], [-15, 12.9], [-25.4, 13]], 1.05);
+/* the roof of the laboratory: the hearth burns under it every day, so round the chimney and down from it the snow has thawed to the iron, and
+   elsewhere it lies thin and ragged (ours: that the roof thawed over the fire no source tells) */
+{
+  const half = 7.42, rise = 2.4, tilt = Math.atan2(rise, half), run = Math.hypot(half, rise), step = 0.13;
+  const slab = (side: 1 | -1, z: number, s0: number, s1: number, t: number): void => {      // s: metres down the slope from the ridge
+    const L = s1 - s0, m = (s0 + s1) / 2; if (L < 0.12) return;
+    const x = side * m * Math.cos(tilt), y = 5.4 + rise - m * Math.sin(tilt);                  // the slope under the slab's middle
+    parts.push({ kind: 'box', at: [x, y - 0.02, z], size: [L, t, step], material: 'snow', roll: -side * tilt * 180 / Math.PI });
+  };
+  let a = 0, b = 0;
+  for (let z = -5.62; z < 5.62; z += step) {
+    a = a * 0.86 + (R() - 0.5) * 0.34; b = b * 0.9 + (R() - 0.5) * 0.28;
+    const t = 0.13 + 0.04 * Math.sin(z * 0.9), eave = run - 0.12 - 0.35 * Math.abs(b) - 0.05 * R(), up = 1.98 / Math.cos(tilt);
+    const ring = 1.9 + 0.5 * a, near = ring * ring - z * z, r = near > 0 ? Math.sqrt(near) : 0, w = (z + 0.25) / (0.75 + 0.35 * Math.abs(a));
+    /* the thaw water runs down to the eave: a tongue of bare iron, narrower the lower it goes */
+    const down = up + r * 1.15 + 5.6 * Math.exp(-w * w) + 0.7 * Math.abs(b);
+    /* over the ridge the bare place shows a little on the far slope too */
+    slab(1, z, Math.max(0, r - up), eave, t);
+    if (!r) slab(-1, z, 0, eave, t); else { slab(-1, z, 0, up - r, t); slab(-1, z, down, eave, t); }
+  }
+}
 for (let i = 0; i < 6; i++) put('box', [16 + (i % 3) * 5.2, 0.28, -14 + Math.floor(i / 3) * 6], [3.45 - 0.2 * R(), 0.1 + 0.08 * R(), 4.05 - 0.25 * R()], 'snow', undefined, (R() - 0.5) * 2);
 for (let i = 0; i < 26; i++) { const b = Math.floor(R() * 6); put('box', [16 + (b % 3) * 5.2 + (R() - 0.5) * 3, 0.2, -14 + Math.floor(b / 3) * 6 + (R() - 0.5) * 3.6], [0.035, 0.7 + 0.5 * R(), 0.035], 'board', 0x5e5144, 40 * R()); }
 path([[-10, -9], [10, -10.4], [16, -10.8], [33, -11]], 0.2, 2.6); path([[-15, 10.8], [-30, 2], [-41, -12]], 0.15, 2.4);

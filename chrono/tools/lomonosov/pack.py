@@ -26,7 +26,7 @@ r, ao = load('rough-own')[:, :, :1], load('ao-own')[:, :, :1]
 save(np.concatenate([r, ao, r], 2), 'rough-own', 76)
 save(load('normal-own'), 'normal-own', 90)
 save(light(load('probe'), RANGE['probe']), 'probe', 90)
-Image.open(f'{W}/yard.png').convert('RGB').save(f'{OUT}/lab-yard.webp', quality=82)
+# lab-yard.webp is not made here: it is a picture of our own winter yard (scene lomonosov-1752) seen from this window, 1.6 m up, looking over the garden
 for n in ('bench.bin', 'bench.json', 'live.bin', 'live.json'):
     open(f'{OUT}/{n}', 'wb').write(open(f'{W}/{n}', 'rb').read())
 grids = json.load(open(f'{W}/air.json'))

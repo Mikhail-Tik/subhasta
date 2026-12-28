@@ -23,7 +23,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   renderer.toneMapping = T.NoToneMapping;
   const canvas = renderer.domElement;
   Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', background: '#17110c', cursor: 'grab', touchAction: 'none', outline: 'none' });
-  canvas.setAttribute('aria-label', 'Реконструкция. Лаборатория, осень 1756 года, глазами Ломоносова: весы, медь, угли, окно слева.');
+  canvas.setAttribute('aria-label', 'Реконструкция. Лаборатория, 1756 год, глазами Ломоносова: весы, медь, угли, окно слева.');
   canvas.tabIndex = 0;
   const camera = new T.PerspectiveCamera(58, 16 / 9, .045, 26), scene = new T.Scene(), lens = optics(renderer, camera);
   const files = await laboratoryFiles(renderer);
