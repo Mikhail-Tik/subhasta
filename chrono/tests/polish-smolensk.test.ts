@@ -5,6 +5,7 @@ import { dnieperGate, gateLane } from '../src/field3d/capitals/smolensk';
 import { City } from '../src/field3d/city';
 import { Ground, readGrounds } from '../src/field3d/ground';
 import { readPlan } from '../src/field3d/plan1812';
+import { buildWorks } from '../src/field3d/works';
 import { groundOf, planOf, relief } from './relief';
 
 async function smolensk() {
@@ -45,4 +46,23 @@ it('Smolensk — the windowed rear wall opposite the gate stands above the slope
     expect(bottoms).toHaveLength(4);
     expect(bottoms.sort((a, b) => a - b)[0]).toBeCloseTo(bottoms[1]!, 4);
   } finally { city.dispose(); }
+});
+
+it('Smolensk — one brick reveal and vault from the portal through the tower', async () => {
+  const { g, gate, plan, city } = await smolensk();
+  const geo = buildWorks(g, [], [], plan.masonry!);
+  const wall = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+  try {
+    const y = g.heightAt(gate.x, gate.z);
+    for (const z of [-8.3, -6.5, -5.51, -5.49, 0, 5.3]) {
+      const eye = new THREE.Vector3(gate.x, y + 1.7, gate.z + z);
+      for (const x of [-1, 1]) {
+        const hit = new THREE.Raycaster(eye, new THREE.Vector3(x, 0, 0)).intersectObject(wall)[0]!;
+        expect(hit.distance).toBeCloseTo(2.3, 3);
+        expect(geo.getAttribute('aKind').getX(hit.face!.a)).toBe(5.25);
+      }
+      const cap = new THREE.Raycaster(eye, new THREE.Vector3(0, 1, 0)).intersectObject(wall)[0]!;
+      expect(cap.point.y - y).toBeCloseTo(8.9, 3);
+    }
+  } finally { geo.dispose(); wall.material.dispose(); city.dispose(); }
 });
