@@ -17,10 +17,13 @@ export interface Experiment {
   };
   /** the metal in the sealed vessel, grains, and how fast its thin layer turns */
   vessel: { metal: number; pace: number };
+  /** dishes of copper and sand, a hundred grains each: grains of copper in them, one after another */
+  mixed: number[];
   /** the weights that stand on the left pan at the start */
   start: Weight[];
   say: Record<'start' | 'pour' | 'level' | 'fire' | 'turned' | 'unwritten' | 'same' | 'other' | 'again' | 'more' | 'less' | 'even'
-    | 'beside' | 'closed' | 'scales' | 'heating' | 'partly' | 'cool' | 'steady' | 'tip' | 'rush' | 'gained' | 'burst' | 'another', string>;
+    | 'beside' | 'closed' | 'scales' | 'heating' | 'partly' | 'cool' | 'steady' | 'tip' | 'rush' | 'gained' | 'burst' | 'another'
+    | 'calls' | 'mixed' | 'sand' | 'now' | 'ask' | 'right' | 'wrong' | 'exam', string>;
 }
 
 export const COPPER: Experiment = {
@@ -31,6 +34,7 @@ export const COPPER: Experiment = {
     name: 'медь', filings: 'медные опилки', dish: 'чашка с медью',
   },
   vessel: { metal: 20, pace: 1.15 },
+  mixed: [72, 84, 60, 76, 88, 64],
   start: ['g60', 'g40'],
   say: {
     start: 'На левой чаше сто гран. Сколько меди их уравновесит?',
@@ -57,5 +61,13 @@ export const COPPER: Experiment = {
     gained: 'Прибыло только сейчас, у открытого горлышка. Так откуда лишнее?',
     burst: 'Сосуд разорвало.',
     another: 'Клементьев заплавил другой.',
+    calls: 'Клементьев у очага что-то смешивает.',
+    mixed: 'Клементьев смешал медь с песком и не говорит, чего сколько.',
+    sand: 'Песок не горит. Медь горит.',
+    now: 'Сколько в чашке теперь?',
+    ask: 'Сколько же здесь было меди? Положите столько гирь на левую чашу и запишите.',
+    right: 'Сошлось. Песок вы не отделяли: медь выдал вес.',
+    wrong: 'У Клементьева записано другое число.',
+    exam: 'Так звучит и задача на экзамене. Разбор: «Что здесь известно».',
   },
 };

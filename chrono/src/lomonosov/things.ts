@@ -288,7 +288,7 @@ export class Bench {
   private patience = 0;
   private write(): void {
     const t = this.trial;
-    if (!this.ready()) { this.patience = 3; return; }
+    if (!this.ready() && t.answer === null) { this.patience = 3; return; }
     this.patience = 0;
     this.freeRight(() => {
       this.R.pose('pinch');
@@ -296,7 +296,7 @@ export class Bench {
         this.right = 'pen';
         const before = t.notes.length, e = t.note();
         if (!e) this.look('Весы снова качаются.');
-        if (e && t.notes.length > before) this.sheet.write(e, t.first());
+        if (e && t.notes.length > before) this.sheet.write(e, t.first(), t.given);
         this.wrote = .4; this.rightBusy = true;
       });
     });
@@ -309,7 +309,7 @@ export class Bench {
     const t = this.trial, add = (x: Target): void => { this.targets.push(x); };
     add({ id: 'dish', r: .044, hold: true, at: () => this.dishPlace().add(V(0, .010, 0)), say: () => {
       if (t.place === 'hand') return null;
-      const what = t.load < .5 ? 'пустая чашка' : t.burnt < .03 ? t.of.matter.dish : 'та же чашка';
+      const what = t.load < .5 ? 'пустая чашка' : t.sand > .1 && t.burnt < .03 ? 'чашка: медь с песком' : t.burnt < .03 ? t.of.matter.dish : 'та же чашка';
       if (this.right === 'spoon' && t.spoon > .3) return [what, 'держите, чтобы сыпать'];
       if (this.right === 'spoon' && t.place === 'coals') return [what, 'помешать'];
       return [what, this.right === 'tongs' ? 'взять щипцами' : 'взять рукой'];
@@ -342,7 +342,7 @@ export class Bench {
     } });
     add({ id: 'box', r: .085, at: () => this.beds.g40!.clone().add(V(.01, 0, .01)), say: () => this.left && this.left !== 'lead' ? ['ящик с гирями', 'вернуть'] : null, act: () => this.putWeight('box') });
     add({ id: 'ingot', r: .030, at: () => this.ingot.clone(), say: () => this.left === 'lead' ? ['стол', 'положить свинец'] : null, act: () => this.putWeight('box') });
-    add({ id: 'book', r: .105, mark: () => V(-.24, TOP + .05, -.375), at: () => V(-.155, TOP + .02, -.215), say: () => carrying() ? null : ['лабораторный журнал', this.news() ? 'записать вес' : ''], act: () => { if (!carrying()) this.write(); } });
+    add({ id: 'book', r: .105, mark: () => V(-.24, TOP + .05, -.375), at: () => V(-.155, TOP + .02, -.215), say: () => carrying() ? null : ['лабораторный журнал', t.answer !== null ? `записать: меди было ${grains(t.answer)}` : this.news() ? 'записать вес' : ''], act: () => { if (!carrying()) this.write(); } });
     const see = (id: string, x: number, y: number, z: number, r: number, what: string, line: string): void => add({ id, r, far: true, at: () => V(x, y, -z), say: () => this.right || this.left ? null : [what, line ? 'рассмотреть' : ''], act: () => { if (line) this.look(line); } });
     see('drops', .155, .775, .375, .075, 'капли цветного стекла', 'Осадки металлов сплавляли с белым стеклом. От меди выходило зелёное, голубое и бурое.');
     see('conical', 0, .87, 1.13, .06, 'осадок в рюмке', 'Муть оседает вниз, сверху остаётся чистая вода.');
@@ -452,7 +452,7 @@ export class Bench {
       if (v.flow > .12 && Math.random() < dt * 60 * v.flow) { const c = this.flaskPlace(); this.grains.drop(c.clone().add(V(0, .012 * Math.random(), 0)), .022, v.burnt * 1.4, v.heat, c.y - BALL + .006, false); }
     }
     if (v.place === 'gone' && this.broke < 0) this.shatter(t);
-    this.another(dt, t);
+    this.another(dt, t); this.mixes(dt);
     if (this.stirring > 0) {
       this.stirring -= dt;
       const a = t * 9;
@@ -526,6 +526,15 @@ export class Bench {
     if (away > 1.0) this.unseen += dt; else if (this.unseen < 2) this.unseen = 0;
     if (this.unseen > 2 && t - this.broke > 8) { this.trial.renew(); this.unseen = 0; this.broke = -1; this.rushed = -9; this.look(this.trial.of.say.another); }
   }
+  /** he mixes copper with sand and sets the dish on the stone while the viewer is elsewhere; after an answer, another one */
+  private mixes(dt: number): void {
+    const t = this.trial, busy = t.place !== 'slab' || this.rightBusy || this.right !== null;
+    if (busy || !(t.given ? t.ofMix('answer') : t.of1756('open'))) { this.gone = 0; return; }
+    const c = this.walk, d = this.slab.clone().sub(c.eye), a = Math.atan2(-d.x, -d.z) - c.yaw, away = Math.abs(Math.atan2(Math.sin(a), Math.cos(a)));
+    this.gone = away > 1.0 ? this.gone + dt : 0;
+    if (this.gone > 1.6) { const all = t.of.mixed; t.bring(all[this.mixed++ % all.length]!); this.gone = 0; this.asked = 0; }
+  }
+  private gone = 0; private mixed = 0;
   private readonly balls = (i: number, p: T.Vector3 | null, r = 0): void => { this.f.balls.value[i]!.set(p?.x ?? 0, p?.y ?? 0, p?.z ?? 0, p ? r : 0); };
   private place(t: number): void {
     const tr = this.trial, th = this.things, set = (g: T.Group, m: T.Matrix4): void => { g.matrix.copy(m); g.matrixWorldNeedsUpdate = true; };
@@ -574,7 +583,7 @@ export class Bench {
     /* the hills of filings: a cubic centimetre holds about 42 grains of copper filings */
     const hillOf = (h: typeof this.hill, grains: number, flat: number, most: number): void => { const v = grains / 42, r = Math.min(most, Math.cbrt(v / flat) / 100); h.u.radius.value = r; h.u.height.value = v / 1e6 / (1.45 * r * r + 1e-9); h.mesh.visible = grains > .15; };
     hillOf(this.hill, tr.load, .62, .0265); hillOf(this.spoonful, tr.spoon, .5, .0104);
-    this.hill.u.burnt.value = tr.burnt; this.hill.u.heat.value = tr.heat;
+    this.hill.u.sand.value = tr.load > .1 ? tr.sand / tr.load : 0; this.hill.u.burnt.value = tr.burnt; this.hill.u.heat.value = tr.heat;
     const full = tr.cup / 420;
     this.bowl.u.radius.value = .0215 + .0125 * full; this.bowl.u.height.value = .004; this.bowl.mesh.position.y = this.cup.y + .0075 + .0145 * full; this.bowl.mesh.visible = tr.cup > 1;
     this.tip.setFromMatrixPosition(this.right === 'spoon' ? this.spoonM : tr.place === 'hand' ? this.dishM : this.right === 'tongs' ? this.tongsM : this.R.hand.matrix);
@@ -599,10 +608,18 @@ export class Bench {
     if (this.lookFor > 0) { w.say(this.lookLine); return; }
     const l = t.of.say, here = t.place === 'pan', v = t.vessel, cool = v.heat < 60;
     if (v.place === 'gone') { w.say(l.burst); return; }
+    if (t.given && v.place !== 'hand' && v.place !== 'coals' && v.place !== 'pan') {
+      const raw = t.ofMix('raw'), fired = t.ofMix('fired'), mine = t.ofMix('answer');
+      if (mine) { this.asked += dt; w.say(this.asked > 8 ? l.exam : mine.grains === t.given.copper ? l.right : l.wrong); return; }
+      this.asked = 0;
+      w.say(fired && raw ? l.ask : t.place === 'coals' ? t.burnt > .25 ? l.turned : raw ? '' : l.unwritten
+        : t.burnt > .02 ? here && t.level() !== null ? l.again : l.now : raw ? l.sand : here && t.level() !== null ? l.level : l.mixed);
+      return;
+    }
     if (v.place !== 'ring' || n.some((e) => e.vessel)) {
       const on = v.place === 'pan', noted = (what: 'sealed' | 'fired' | 'open'): boolean => !!t.of1756(what);
-      const open = t.of1756('open');
-      w.say(!v.sealed ? this.time - this.rushed < 7 ? l.rush : open ? open.grains > 0 ? l.gained : open.grains < 0 ? l.less : l.even : on && t.level() !== null ? l.again : on ? Math.abs(t.odds(this.time)) > .45 ? l.other : '' : l.cool
+      const open = t.of1756('open'); this.asked = open ? this.asked + dt : 0;
+      w.say(!v.sealed ? this.time - this.rushed < 7 ? l.rush : open ? this.asked > 12 ? l.calls : open.grains > 0 ? l.gained : open.grains < 0 ? l.less : l.even : on && t.level() !== null ? l.again : on ? Math.abs(t.odds(this.time)) > .45 ? l.other : '' : l.cool
         : v.place === 'coals' ? v.o2 <= 0 ? l.partly : l.heating
         : v.oxygen > .2 ? on && cool && noted('fired') ? l.tip : on && cool && t.level() !== null ? l.steady : l.cool
         : on && t.level() !== null ? l.scales : l.closed);
@@ -624,7 +641,7 @@ export class Bench {
     const lead = t.lead === 'left';
     w.left(near && (g > 0 || lead) ? on(this.pan(-1).add(V(0, -.010, .068))) : null, lead ? 'свинец' : 'гири', lead ? g > 0 ? `и ${grains(g)}` : 'под вес сосуда' : both(g));
     const beside = t.on('right'), v = t.vessel, glassy = v.place === 'pan';
-    const what = glassy ? (v.sealed ? 'запаянный сосуд' : 'вскрытый сосуд') + (beside > 0 ? ` и гиря ${grains(beside)}` : '') : t.load < .5 ? '' : (t.burnt < .02 ? t.of.matter.name : `та же ${t.of.matter.name} из огня`) + (beside > 0 ? ` и гиря ${grains(beside)}` : '');
+    const what = glassy ? (v.sealed ? 'запаянный сосуд' : 'вскрытый сосуд') + (beside > 0 ? ` и гиря ${grains(beside)}` : '') : t.load < .5 ? '' : (t.sand > .1 ? t.burnt < .02 ? 'медь с песком' : 'медь с песком из огня' : t.burnt < .02 ? t.of.matter.name : `та же ${t.of.matter.name} из огня`) + (beside > 0 ? ` и гиря ${grains(beside)}` : '');
     const odds = t.odds(this.time);
     w.right(near && what && t.loaded ? on(this.pan(1).add(V(0, -.010, .068))) : null, what, level !== null ? 'столько же' : Math.abs(odds) < .45 ? 'качаются' : odds > 0 ? 'тяжелее' : 'легче');
     const inside = v.place === 'coals', mins = Math.round((inside ? v.fired : t.fired) * HASTE / 60);
