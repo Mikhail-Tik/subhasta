@@ -16,6 +16,8 @@ import * as THREE from 'three';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { isLandmark } from './landmarks';
+import { dnieperGate, portal } from './capitals/smolensk';
+import type { Footing } from './footing';
 import { deckOf } from './crossing';
 import type { Ground } from './ground';
 import type { Building, Masonry } from './plan1812';
@@ -39,7 +41,17 @@ const BLUE: [number, number, number] = [0.5, 0.65, 0.79], TILE: [number, number,
 
 class Mesh {
   readonly pos: number[] = []; readonly nor: number[] = []; readonly col: number[] = []; readonly kind: number[] = [];
-  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 6 brick under limewash (the Kremlin of 1812, A-33) */
+  // The two faces of a bank already have smooth vertex normals. Do not
+  // calculate two flat normals, allocate their vectors and overwrite them.
+  bank(p: THREE.Vector3, n: THREE.Vector3, rgb: [number, number, number]): void {
+    this.pos.push(p.x, p.y, p.z);
+    this.nor.push(n.x, n.y, n.z);
+    this.col.push(rgb[0], rgb[1], rgb[2]);
+    this.kind.push(0);
+  }
+
+  /* kind: -1 flattened sod, 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick, 6 brick under limewash (the Kremlin of 1812, A-33),
+     10 + yaw (radians, always > 6.5) the top of a plank deck. */
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, rgb: [number, number, number], k: number): void {
     const n = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
     for (const p of [a, b, c]) { this.pos.push(p.x, p.y, p.z); this.nor.push(n.x, n.y, n.z); this.col.push(...rgb); this.kind.push(k); }
@@ -47,7 +59,29 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], plan: Masonry | null = null, crossings: { x: number; z: number; to: { x: number; z: number }; w: number; logs?: Building['logs'] }[] = []): THREE.BufferGeometry {
+/** A single producer for the synchronous survey tools and the view. The view
+ *  yields between works before submitting any part of the scene for drawing. */
+export function buildWorks(...args: Parameters<typeof stages>): THREE.BufferGeometry {
+  const build = stages(...args);
+  for (;;) {
+    const step = build.next();
+    if (step.done) return step.value;
+  }
+}
+
+export async function prepareWorks(pause: () => Promise<void>, signal: AbortSignal,
+  ...args: Parameters<typeof stages>): Promise<THREE.BufferGeometry | null> {
+  const build = stages(...args);
+  while (!signal.aborted) {
+    await pause();
+    if (signal.aborted) break;
+    const step = build.next();
+    if (step.done) return step.value;
+  }
+  return null;
+}
+
+function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>, works: Work[], villages: Village[], plan: Masonry | null = null, crossings: { x: number; z: number; to: { x: number; z: number }; w: number; logs?: Building['logs'] }[] = [], floor?: Footing, until = Infinity): Generator<void, THREE.BufferGeometry> {
   /* the log bridges of the plan's roads (field3d/brook.ts) stand among its buildings */
   const masonry: Masonry | null = crossings.length ? { ...(plan ?? { walls: [], towers: [], buildings: [] }), buildings: [...(plan?.buildings ?? []), ...crossings.map((c) => ({ kind: 'bridge' as const, name: '', yaw: 0, l: 0, h: 0, logs: 'whole' as const, ...c }))] } : plan;
   const m = new Mesh();
@@ -79,25 +113,64 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
        band before it (fresh-dug earth lighter on the crest, darker at the foot and in the ditch) */
     const prof: [number, number][] = [[-3.4, 0.03], [-2.4, 0.95], [-1.2, 1.85], [-0.3, 2.2], [0.7, 2.25], [1.8, 1.75], [3.0, 0.9], [4.0, 0.25], [4.6, 0.06], [7.6, 0.06], [8.4, 0.03]];
     const tint = (q: number): [number, number, number] => {
-      const k = q === 8 ? 1 : q === 3 || q === 4 ? 1.13 : q <= 2 ? 0.95 : q === 9 ? 0.9 : 1.0;
+      const k = q === 8 ? 1 : q === 3 || q === 4 ? 1.06 : q <= 2 ? 0.99 : q === 9 ? 0.9 : 1.0;
       const b = q === 8 ? DITCH : EARTH;
       return [b[0] * k, b[1] * k, b[2] * k];
     };
     const at = (x: number, z: number, nx: number, nz: number, off: number, up: number): THREE.Vector3 => {
-      const px = x + nx * off, pz = z + nz * off;
-      return V(px, g.heightAt(px, pz) + up, pz);
+      /* Допущение: местные неровности насыпи. Sample the same point at a joint from both sides.
+         Keep the surveyed trace, the feet and the bottom of the ditch in place. */
+      const weight = Math.min(1, Math.max(0, (up - 0.06) / 0.8));
+      const spread = off + weight * (0.2 * Math.sin(x * 1.7 + z * 0.9) + 0.12 * Math.cos(z * 2.9 - x + off));
+      const px = x + nx * spread, pz = z + nz * spread;
+      const rise = 0.09 * Math.sin(2.4 * px + 1.9 * pz) + 0.07 * Math.cos(3.7 * pz - px * 1.35);
+      return V(px, g.heightAt(px, pz) + up + rise * weight, pz);
     };
+    /* Adjacent faces share a section and its lighting. A flat normal per triangle
+       makes a small change of height look like a sharp crease in raking light. */
+    const sections: THREE.Vector3[][] = [];
     for (let k = 0; k < nSeg; k++) {
       const [ax, az] = W[k]!, [bx, bz] = W[(k + 1) % n]!, na = VN[k]!, nb = VN[(k + 1) % n]!;
-      const steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 6));
+      const steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 1.1));
       for (let st = 0; st < steps; st++) {
-        const t0 = st / steps, t1 = (st + 1) / steps;
-        const x0 = ax + (bx - ax) * t0, z0 = az + (bz - az) * t0, x1 = ax + (bx - ax) * t1, z1 = az + (bz - az) * t1;
-        const n0 = [na[0] + (nb[0] - na[0]) * t0, na[1] + (nb[1] - na[1]) * t0], n1 = [na[0] + (nb[0] - na[0]) * t1, na[1] + (nb[1] - na[1]) * t1];
-        for (let q = 0; q < prof.length - 1; q++) {
-          const [o0, h0] = prof[q]!, [o1, h1] = prof[q + 1]!;
-          m.quad(at(x0, z0, n0[0]!, n0[1]!, o0, h0), at(x1, z1, n1[0]!, n1[1]!, o0, h0), at(x1, z1, n1[0]!, n1[1]!, o1, h1), at(x0, z0, n0[0]!, n0[1]!, o1, h1), tint(q), 0);
-        }
+        const t = st / steps, x = ax + (bx - ax) * t, z = az + (bz - az) * t;
+        const nx = na[0] + (nb[0] - na[0]) * t, nz = na[1] + (nb[1] - na[1]) * t;
+        sections.push(prof.map(([o, h]) => at(x, z, nx, nz, o, h)));
+      }
+    }
+    if (!closed) {
+      const [x, z] = W[n - 1]!, [nx, nz] = VN[n - 1]!;
+      sections.push(prof.map(([o, h]) => at(x, z, nx, nz, o, h)));
+    }
+    // Допущение: вынутая земля придавила траву вдоль внутренней подошвы.
+    // Lay the outer fringe on the actual survey, sharing the inner edge with the
+    // bank. Its irregular edge is visual only, never a step for the walker.
+    const fringe = sections.map(([base, next]) => {
+      const dx = base!.x - next!.x, dz = base!.z - next!.z;
+      const k = (.51 + .19 * Math.sin(base!.x * 4.6 + base!.z * 2.1)) / Math.max(1e-6, Math.hypot(dx, dz));
+      const x = base!.x + dx * k, z = base!.z + dz * k;
+      return V(x, g.heightAt(x, z) + .035, z);
+    });
+    const colours = prof.map((_, q) => tint(q));
+    const count = sections.length;
+    const normals = sections.map((row, i) => {
+      const prev = sections[i - 1] ?? (closed ? sections[count - 1]! : row);
+      const next = sections[i + 1] ?? (closed ? sections[0]! : row);
+      return row.map((p, j) => {
+        const along = new THREE.Vector3().subVectors(next[j]!, prev[j]!);
+        const across = new THREE.Vector3().subVectors(row[j + 1] ?? p, row[j - 1] ?? p);
+        const normal = along.cross(across).normalize();
+        return normal.y < 0 ? normal.negate() : normal;
+      });
+    });
+    for (let i = 0; i < (closed ? count : count - 1); i++) {
+      const j = (i + 1) % count, a = sections[i]!, b = sections[j]!, u = normals[i]!, v = normals[j]!;
+      m.quad(fringe[i]!, fringe[j]!, b[0]!, a[0]!, EARTH, -1);
+      for (let q = 0; q < prof.length - 1; q++) {
+        floor?.quad(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!);
+        const c = colours[q]!;
+        m.bank(a[q]!, u[q]!, c); m.bank(b[q]!, v[q]!, c); m.bank(b[q + 1]!, v[q + 1]!, c);
+        m.bank(a[q]!, u[q]!, c); m.bank(b[q + 1]!, v[q + 1]!, c); m.bank(a[q + 1]!, u[q + 1]!, c);
       }
     }
     /* an open work's two ends: the section closed down to the ground */
@@ -134,6 +207,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       const cx = T.reduce((q, p) => q + p[0], 0) / T.length, cz = T.reduce((q, p) => q + p[1], 0) / T.length;
       raise(T, closed, cx, cz);
       if (w.palisade && !closed) palisade(T[0]!, T[T.length - 1]!, cx, cz);
+      yield;
       continue;
     }
     if (w.kind === 'fleche') {
@@ -148,6 +222,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; pts.push([Math.sin(a) * 26, Math.cos(a) * 26]); }
       rampart(pts, true, w.x, w.z, w.yaw);
     }
+    yield;
   }
   /* a town's stone house: plastered walls under a hipped iron roof, one or two storeys (a scheme, not a surveyed house) */
   const stoneHouse = (x: number, z: number, yaw: number, l: number, w: number, h: number): void => {
@@ -173,6 +248,7 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
      measured ground point by point, its top stepping with the slope; a walk behind the teeth, the teeth every 2.4 m (a scheme);
      a tower is a round or a four-sided shaft with a plank tent roof. Heights and thickness are the file's. */
   if (masonry) {
+    const passage = dnieperGate(masonry);
     for (const w of masonry.walls) {
       /* A-33: the Kremlin's walls were limewashed in 1812: «указал город Кремль выбелить известью» (1680), and again in 1782—1783
          from the Spasskaya to the Beklemishevskaya tower, the Petrine bastions and the spans by the river (Bartenev, «Московский
@@ -199,13 +275,52 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         const o0 = V(a.x + sa.ox * half, ya - 1, a.z + sa.oz * half), o1 = V(b.x + sb.ox * half, yb - 1, b.z + sb.oz * half);
         const i0 = V(a.x - sa.ox * half, ya - 1, a.z - sa.oz * half), i1 = V(b.x - sb.ox * half, yb - 1, b.z - sb.oz * half);
         const O0 = V(o0.x, top, o0.z), O1 = V(o1.x, top, o1.z), I0 = V(i0.x, top, i0.z), I1 = V(i1.x, top, i1.z);
-        m.quad(o1, o0, O0, O1, BRICK, KW); m.quad(i0, i1, I1, I0, BRICK, KW); m.quad(O0, I0, I1, O1, BRICK, KW);
-        /* the teeth on the outer edge: every other stretch of the segment */
-        if (k % 2 === 0) {
-          const t0 = V(o0.x - sa.ox * 0.9, top, o0.z - sa.oz * 0.9), t1 = V(o1.x - sb.ox * 0.9, top, o1.z - sb.oz * 0.9);
-          const up = (q: THREE.Vector3): THREE.Vector3 => V(q.x, q.y + tooth, q.z);
-          m.quad(O1, O0, up(O0), up(O1), BRICK, KW); m.quad(t0, t1, up(t1), up(t0), BRICK, KW); m.quad(up(O0), up(t0), up(t1), up(O1), BRICK, KW);
-          m.quad(O0, t0, up(t0), up(O0), BRICK, KW); m.quad(t1, O1, up(O1), up(t1), BRICK, KW);
+        // Cut the curtain only inside the shaft. Splitting the faces keeps the original parapet and teeth.
+        const wallFace = (a: THREE.Vector3, b: THREE.Vector3, A: THREE.Vector3, B: THREE.Vector3): void => {
+          if (passage && Math.abs(a.z - passage.z) < portal.half && Math.abs(b.z - passage.z) < portal.half && a.x !== b.x) {
+            const f = (x: number) => (x - a.x) / (b.x - a.x);
+            const cut = portal.radius + 0.7, l = f(passage.x - cut), r = f(passage.x + cut);
+            const start = Math.max(0, Math.min(l, r)), end = Math.min(1, Math.max(l, r));
+            if (start < end) {
+              if (start > 0) m.quad(a, a.clone().lerp(b, start), A.clone().lerp(B, start), A, BRICK, KW);
+              if (end < 1) m.quad(a.clone().lerp(b, end), b, B, A.clone().lerp(B, end), BRICK, KW);
+              return;
+            }
+          }
+          m.quad(a, b, B, A, BRICK, KW);
+        };
+        wallFace(o1, o0, O1, O0); wallFace(i0, i1, I0, I1); m.quad(O0, I0, I1, O1, BRICK, KW);
+        /* In Smolensk sample the parapet independently of the survey's 12 m
+           steps. Допущение — шаг зубцов около 2,4 м, как в схеме выше. */
+        const count = passage ? Math.max(1, Math.round(O0.distanceTo(O1) / 2.4)) : k % 2 === 0 ? 1 : 0;
+        const inner0 = V(o0.x - sa.ox * 0.9, top, o0.z - sa.oz * 0.9), inner1 = V(o1.x - sb.ox * 0.9, top, o1.z - sb.oz * 0.9);
+        const up = (q: THREE.Vector3): THREE.Vector3 => V(q.x, q.y + tooth, q.z);
+        for (let i = 0; i < count; i++) {
+          const left = passage ? (i + 0.18) / count : 0, right = passage ? (i + 0.82) / count : 1;
+          const l = O0.clone().lerp(O1, left), r = O0.clone().lerp(O1, right);
+          const t0 = inner0.clone().lerp(inner1, left), t1 = inner0.clone().lerp(inner1, right);
+          const L = up(l), R = up(r), T0 = up(t0), T1 = up(t1);
+          if (w.id === 'smolensk-wall') {
+            // И. Э. Варыхалова. Смоленская крепость как источник эмоций.
+            // Научный сборник Государственного музея «Смоленская крепость».
+            // Смоленск, Свиток, 2025, с. 161. Допущение — пропорции выреза.
+            const crown = [0, .16, .5, .84, 1];
+            const lip = (a: THREE.Vector3, b: THREE.Vector3, t: number) => {
+              const p = a.clone().lerp(b, t);
+              p.y += tooth * (t === .5 ? .57 : 1);
+              return p;
+            };
+            for (let j = 1; j < crown.length; j++) {
+              const a = crown[j - 1]!, b = crown[j]!;
+              const A = lip(l, r, a), B = lip(l, r, b), C = lip(t0, t1, a), D = lip(t0, t1, b);
+              m.quad(l.clone().lerp(r, b), l.clone().lerp(r, a), A, B, BRICK, KW);
+              m.quad(t0.clone().lerp(t1, a), t0.clone().lerp(t1, b), D, C, BRICK, KW);
+              m.quad(A, C, D, B, BRICK, KW);
+            }
+          } else {
+            m.quad(r, l, L, R, BRICK, KW); m.quad(t0, t1, T1, T0, BRICK, KW); m.quad(L, T0, T1, R, BRICK, KW);
+          }
+          m.quad(l, t0, T0, L, BRICK, KW); m.quad(t1, r, R, T1, BRICK, KW);
         }
       }
     }
@@ -224,12 +339,12 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       lathe(cx, cz, y, [[r * 0.78, 0], [r * 0.78, drum]], 10, WHITE, 3);
       lathe(cx, cz, y + drum, [[r * 0.8, 0], [r * 1.08, r * 0.45], [r * 0.95, r * 0.95], [r * 0.5, r * 1.45], [r * 0.12, r * 1.95], [0, r * 2.5]], 10, rgb, 4);
     };
-    const boxOn = (x: number, z: number, yaw: number, a0: number, a1: number, b0: number, b1: number, y0: number, h0: number, h1: number, rgb: [number, number, number], k: number, roof: [number, number, number] | null = null): void => {
+    const boxOn = (x: number, z: number, yaw: number, a0: number, a1: number, b0: number, b1: number, y0: number, h0: number, h1: number, rgb: [number, number, number], k: number, roof: [number, number, number] | null = null, lid = k): void => {
       const c = Math.cos(yaw), sn = Math.sin(yaw);
       const P = (a: number, b: number, hh: number): THREE.Vector3 => V(x + c * a - sn * b, y0 + hh, z + sn * a + c * b);
       const q = [P(a0, b0, h0), P(a1, b0, h0), P(a1, b1, h0), P(a0, b1, h0)], Q = [P(a0, b0, h1), P(a1, b0, h1), P(a1, b1, h1), P(a0, b1, h1)];
       for (let i = 0; i < 4; i++) { m.quad(q[i]!, q[(i + 1) % 4]!, Q[(i + 1) % 4]!, Q[i]!, rgb, k); m.quad(q[(i + 1) % 4]!, q[i]!, Q[i]!, Q[(i + 1) % 4]!, rgb, k); }
-      if (!roof) { m.quad(Q[0]!, Q[1]!, Q[2]!, Q[3]!, rgb, k); m.quad(Q[3]!, Q[2]!, Q[1]!, Q[0]!, rgb, k); return; }
+      if (!roof) { m.quad(Q[0]!, Q[1]!, Q[2]!, Q[3]!, rgb, lid); m.quad(Q[3]!, Q[2]!, Q[1]!, Q[0]!, rgb, lid); return; }
       const wd = Math.min(a1 - a0, b1 - b0), along = a1 - a0 >= b1 - b0, rise = wd * 0.3;
       const r0 = along ? P(a0 + wd / 2, (b0 + b1) / 2, h1 + rise) : P((a0 + a1) / 2, b0 + wd / 2, h1 + rise), r1 = along ? P(a1 - wd / 2, (b0 + b1) / 2, h1 + rise) : P((a0 + a1) / 2, b1 - wd / 2, h1 + rise);
       const two = (a: THREE.Vector3, b: THREE.Vector3, c2: THREE.Vector3, d?: THREE.Vector3): void => { if (d) { m.quad(a, b, c2, d, roof, 4); m.quad(d, c2, b, a, roof, 4); } else { m.tri(a, b, c2, roof, 4); m.tri(c2, b, a, roof, 4); } };
@@ -363,7 +478,12 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
         const { a: e0, b: e1, ux, uz, len, top } = deckOf(g, b), dxx = e1.x - e0.x, dzz = e1.z - e0.z, yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
         const low = Math.min(g.heightAt(e0.x + dxx / 2, e0.z + dzz / 2), top - 6) - 2;
         const stone = b.h > 0, thick = len < 45 ? 0.4 : 1.6, deck = b.logs !== 'left', rest = b.logs !== 'taken';
-        if (deck) boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - thick, top, stone ? WHITE : PLANK, stone ? 3 : 1);
+        const boards = 10 + yaw;
+        if (deck) boxOn(e0.x + dxx / 2, e0.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - thick, top, stone ? WHITE : PLANK, stone ? 3 : 1, null, stone ? 3 : boards);
+        if (deck && floor) {
+          const corner = (e: typeof e0, side: number) => V(e.x - uz * side * b.w / 2, top, e.z + ux * side * b.w / 2);
+          floor.quad(corner(e0, -1), corner(e0, 1), corner(e1, 1), corner(e1, -1), until);
+        }
         if (b.logs) {
           /* L-74: rows of four piles under a beam, a row to every five metres or so (a scheme). Their heads end in the deck, each at a
              height of its own: they show when the deck is taken up, and the beams go with it */
@@ -386,7 +506,8 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
           const Q = (d: number, side: number, y: number): THREE.Vector3 => V(e.x + ux * s * d - uz * side * hw, y, e.z + uz * s * d + ux * side * hw);
           const foot = (side: number): number => g.heightAt(e.x + ux * s * run - uz * side * hw, e.z + uz * s * run + ux * side * hw) - 0.1;
           const a = Q(0, -1, top), c = Q(0, 1, top), p = Q(run, -1, foot(-1)), q = Q(run, 1, foot(1)), a1 = Q(0, -1, low), c1 = Q(0, 1, low);
-          m.quad(a, c, q, p, PLANK, 1); m.quad(p, q, c, a, PLANK, 1);
+          floor?.quad(a, c, q, p);
+          m.quad(a, c, q, p, PLANK, stone ? 1 : boards); m.quad(p, q, c, a, PLANK, stone ? 1 : boards);
           if (b.logs) { m.quad(a, a1, c1, c, rgb, 1); m.quad(c, c1, a1, a, rgb, 1); }       // the wall of the bank under the deck's end
           for (const [u, v, w] of [[a, p, a1], [c, q, c1]] as const) { m.tri(u, v, w, rgb, stone ? 3 : 1); m.tri(w, v, u, rgb, stone ? 3 : 1); }
         }
@@ -583,11 +704,28 @@ export function buildWorks(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'w
       }
       const y0 = g.heightAt(t.x, t.z) - 1.5, r = t.shape === 'round' ? 6.5 : 5.5, n = t.shape === 'round' ? 16 : 4, turn = t.shape === 'round' ? 0 : Math.PI / 4;
       const ring = (h: number, rr: number): THREE.Vector3[] => Array.from({ length: n }, (_, i) => { const a = turn + (i / n) * Math.PI * 2; return V(t.x + Math.cos(a) * rr, y0 + h, t.z + Math.sin(a) * rr); });
+      if (t === passage) {
+        // A barrel vault instead of a black silhouette over solid brick. The roof is still the tower's own.
+        const { radius, half, spring } = portal, floor = y0 + 1.5, top = t.height - 1.5;
+        const shade: [number, number, number] = [0.31, 0.18, 0.14];
+        for (const side of [-1, 1]) {
+          const x = side * radius;
+          boxOn(t.x, t.z, 0, Math.min(x, side * half), Math.max(x, side * half), -half, half, floor, -2, top, BRICK, KT);
+        }
+        const at = (i: number, z: number, cap = false) => {
+          const angle = Math.PI * i / 16;
+          return V(t.x + radius * Math.cos(angle), floor + (cap ? top : spring + radius * Math.sin(angle)), t.z + z);
+        };
+        for (let i = 0; i < 16; i++) {
+          for (const z of [-half, half]) m.quad(at(i, z), at(i + 1, z), at(i + 1, z, true), at(i, z, true), BRICK, KT);
+          m.quad(at(i, -half), at(i + 1, -half), at(i + 1, half), at(i, half), shade, KT);
+        }
+      }
       const R0 = ring(0, r * (t.shape === 'round' ? 1 : 1.414)), R1 = ring(t.height, r * (t.shape === 'round' ? 1 : 1.414)), R2 = ring(t.height, r * (t.shape === 'round' ? 1.12 : 1.58));
       const apex = V(t.x, y0 + t.height + r * 1.25, t.z);
       for (let i = 0; i < n; i++) {
         const j = (i + 1) % n;
-        m.quad(R0[j]!, R0[i]!, R1[i]!, R1[j]!, BRICK, KT);
+        if (t !== passage) m.quad(R0[j]!, R0[i]!, R1[i]!, R1[j]!, BRICK, KT);
         m.tri(R2[j]!, R2[i]!, apex, PLANK, 1);
       }
     }
@@ -645,11 +783,71 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         vec3 n = normalize(vN), c = vC;
         if (dot(n, uEye - vW) < 0.0) n = -n;
         float d = length(vW - uEye), near_ = 1.0 - smoothstep(30.0, 400.0, d);
-        if (vK < 0.5) c *= 0.85 + 0.3 * n2(vW.xz * 0.7) * near_ + 0.1 * n2(vW.xz * 0.08);                  /* clods of earth */
+        if (vK < 0.5) {
+          c *= 0.85 + 0.3 * n2(vW.xz * 0.7) * near_ + 0.1 * n2(vW.xz * 0.08);
+          // Допущение: комья, осыпь, отпечатки лопаты и примятая трава.
+          // World-space cells hold a fractured lump or a scoop. Change the
+          // normal as well as the albedo so the cut faces follow the sun.
+          if (d < 85.) {
+            vec2 p = mat2(.8,.6,-.6,.8) * vW.xz;
+            float up = vW.y - groundUnder(vW.xz);
+            float foot = 1. - smoothstep(.05,.72,up);
+            float grain = n2(p * 23.) - .5;
+            float lump = n2(p * 4.6 + n2(p * 2.1)) - .5;
+            float clay = n2(p * 1.63);
+            float fine = 1. - smoothstep(.011,.05,length(fwidth(p)));
+            float relief = 1. - smoothstep(30.,85.,d);
+            // Erode the boundaries at three scales. No regularly spaced
+            // centres: some of the turned soil lies in broad unbroken slabs.
+            float bed = n2(p*2.7 + .61*lump);
+            float rough = n2(p*10.4 + bed*1.8);
+            float fracture = .55*lump + .37*(rough-.5) + .24*grain;
+            float broken = smoothstep(.27,.65,clay + .38*foot);
+            float stone = smoothstep(-.07,.19,fracture) * broken;
+            float rim = smoothstep(-.19,-.08,fracture) * (1.-smoothstep(-.08,.01,fracture));
+            vec2 cut = p * vec2(2.5,1.68) + vec2(clay*.53,.32*lump);
+            float tool = h1(floor(cut)+13.);
+            vec2 blade = fract(cut) - .5;
+            blade.x += (.5-tool)*blade.y*.83;
+            float edge = max(abs(blade.x)*1.24, abs(blade.y) + .9*blade.x*blade.x);
+            float scoop = smoothstep(.63,.94,tool) * (1.-smoothstep(.23,.39,edge)) * (1.-foot);
+            // Take the slope of the height field in metres, so a cut catches
+            // sunlight differently on opposite faces of the earthwork.
+            float h = .034*bed + .023*lump + .012*rough + .004*grain
+                    + .018*stone - .032*scoop;
+            vec3 dx = dFdx(vW), dy = dFdy(vW);
+            vec3 rx = cross(dy,n), ry = cross(n,dx);
+            float area = dot(dx,rx);
+            vec3 grad = (rx*dFdx(h) + ry*dFdy(h))*sign(area)/max(1e-8,abs(area));
+            n = normalize(n - clamp(grad,vec3(-.52),vec3(.52))*(.58*relief));
+            c *= 1. + relief * (.34*lump + .23*(bed-.5) + .15*stone - .16*rim*broken
+                    + scoop*(.04 - .96*blade.y)) + .25 * grain * fine;
+            // Crumbs between the larger clods, and streaks of bent straw
+            // pressed into the foot. Fade subpixel stems before they shimmer.
+            float crumbs = smoothstep(.16,.35,grain+.23*lump);
+            c *= 1. + fine * (.23 + .31*foot) * (crumbs-.24);
+            float stalk = n2(vec2(p.x*46.,p.y*5.) + clay*3.);
+            float sod = vK < -.5 ? .74 : .58 * (1.-smoothstep(.03,.19,up));
+            c = mix(c, vec3(.43,.415,.195) * (.91+.55*clay+1.05*fine*(stalk-.5)),
+                    sod * smoothstep(.18,.64,clay + .25*stalk - .29*stone) * relief);
+          }
+        }
         else if (vK < 1.5) c *= 1.0 - 0.28 * near_ * smoothstep(0.35, 0.5, abs(fract(vW.y / 0.24) - 0.5));  /* log courses */
         else if (vK < 2.5) c *= 0.82 + 0.3 * n2(vec2(vW.x + vW.z, vW.y * 6.0) * 3.0) * near_;                /* thatch */
         else if (vK > 3.5 && vK < 4.5) c *= 0.9 + 0.35 * pow(max(dot(n, normalize(uSun + normalize(uEye - vW))), 0.0), 12.0);     /* metal and glaze catch the sun */
         else if (vK > 2.5 && vK < 3.5) c *= 0.93 + 0.1 * n2(vW.xz * 0.2 + vW.y * 0.3);                                         /* limewash */
+        else if (vK > 6.5) {
+          /* Допущение: ширина досок, оттенки и рисунок волокон. The joints
+             run across the bridge. Fade the subpixel ones towards the far bank. */
+          vec2 axis = vec2(cos(vK - 10.0), sin(vK - 10.0));
+          float along = dot(vW.xz, axis), across = dot(vW.xz, vec2(-axis.y, axis.x));
+          float row = along / 0.29, board = floor(row), px = max(0.001, fwidth(row));
+          float edge = abs(fract(row) - 0.5);
+          float seam = smoothstep(0.478 - px, 0.495 + px, edge);
+          float grain = n2(vec2(across * 1.8, row * 12.0 + 1.2 * sin(across * 1.6)));
+          float timber = 0.17 * (h1(vec2(board, 2.0)) - 0.5) + 0.18 * (grain - 0.5) * (1.0 - smoothstep(0.03, 0.14, px));
+          c *= 1.0 + (timber - 0.49 * seam) * (1.0 - smoothstep(0.12, 0.62, px));
+        }
         else if (vK > 5.5) {                                                       /* A-33: brick under a limewash thirty years old */
           vec3 brick = c * (0.8 + 0.25 * n2(vec2(vW.x + vW.z, vW.y) * 0.35)) * (1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5)));
           vec3 lime = vec3(0.86, 0.84, 0.78) * (0.92 + 0.08 * n2(vec2(vW.x - vW.z, vW.y) * 0.8));
@@ -666,7 +864,7 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
           c *= 1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5));
           c = mix(c, vec3(0.62, 0.6, 0.54), 0.35 * smoothstep(0.55, 0.8, n2(vW.xz * 0.05 + vW.y * 0.11)));     /* lime wash left in patches */
         }
-        c = weathered(c, n, vW, vK, d);
+        c = weathered(c, n, vW, vK > 6.5 ? 1.0 : vK, d);
         float lit = 1.0;
         if (uShadeOn > 0.5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / s).r; }
         vec3 col = matt(c, n, vW, lit);
@@ -722,7 +920,10 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
     const ax = sx - gx, az = sz - gz, aL = Math.hypot(ax, az) || 1, ux = ax / aL, uz = az / aL;
     if (aL > 8) {
       trodden.push({ pts: [{ x: gx - ux * 6, z: gz - uz * 6 }, { x: sx - ux * 6, z: sz - uz * 6 }], width: Math.max(6, Math.min(40, gw * 0.7)) });
-      trodden.push({ pts: [{ x: gx - ux * 40, z: gz - uz * 40 }, { x: gx - ux * 4, z: gz - uz * 4 }], width: 6 });
+      /* Run the last wheel marks into the beaten floor so the two soft ends overlap. */
+      const into = Math.min(6, aL - 7);
+      trodden.push({ pts: [{ x: gx - ux * 40, z: gz - uz * 40 }, { x: gx - ux * 4, z: gz - uz * 4 },
+        { x: gx + ux * into, z: gz + uz * into }], width: 6 });
     }
   } else {
     let r = Infinity;
@@ -755,9 +956,12 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
 }
 
 /* ───────── roads: packed earth with the ruts of the carts, laid on the ground ───────── */
-export function buildRoads(g: Ground, roads: { pts: { x: number; z: number }[]; width: number }[]): THREE.BufferGeometry {
-  const pos: number[] = [], side: number[] = [];
-  for (const r of roads) {
+export function buildRoads(g: Pick<Ground, 'heightAt'>, roads: GroundStrip[], firstWorn: number | 'shot' = roads.length): THREE.BufferGeometry {
+  const pos: number[] = [], side: number[] = [], wear: number[] = [];
+  for (const [index, r] of roads.entries()) {
+    // One coordinate per complete trace. -1 for surveyed roads, 0..1 for an
+    // approach, 2..3 for a shell pit and 4..5 for the longer furrow of a ball.
+    const offset = firstWorn === 'shot' ? (r.width < 1 ? 4 : 2) : index >= firstWorn ? 0 : -1;
     const pts: { x: number; z: number }[] = [];
     for (let k = 0; k < r.pts.length - 1; k++) {
       const a = r.pts[k]!, b = r.pts[k + 1]!, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 6));
@@ -775,11 +979,15 @@ export function buildRoads(g: Ground, roads: { pts: { x: number; z: number }[]; 
       const quad: [number, number, number, number][] = [];
       for (const [p, s] of [[a, -1], [b, 1], [b, -1], [a, -1], [a, 1], [b, 1]] as [{ x: number; z: number }, number][]) { const q = v(p, s); quad.push([q[0], q[1], q[2], s]); }
       for (const q of quad) { pos.push(q[0], q[1], q[2]); side.push(q[3]); }
+      const start = offset < 0 ? -1 : offset + k / (pts.length - 1);
+      const end = offset < 0 ? -1 : offset + (k + 1) / (pts.length - 1);
+      wear.push(start, end, end, start, start, end);
     }
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 1));
+  geo.setAttribute('aWear', new THREE.Float32BufferAttribute(wear, 1));
   geo.computeBoundingSphere();
   return geo;
 }
@@ -787,13 +995,13 @@ export function buildRoads(g: Ground, roads: { pts: { x: number; z: number }[]; 
 export function roadMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: shared, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-    vertexShader: /* glsl */ `attribute float aSide; varying float vS; varying vec3 vW;
-      void main() { vS = aSide; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    vertexShader: /* glsl */ `attribute float aSide; attribute float aWear; varying float vWear; varying float vS; varying vec3 vW;
+      void main() { vWear = aWear; vS = aSide; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
       uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect; uniform float uRainFilm;
       ${AIR_GLSL}
-      varying float vS; varying vec3 vW;
+      varying float vWear; varying float vS; varying vec3 vW;
       float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
       void main() {
@@ -813,6 +1021,29 @@ export function roadMaterial(shared: Record<string, THREE.IUniform>): THREE.Shad
         c = mix(c,vec3(.26,.195,.135),rut*(.51+.34*wet));
         c = mix(c, vec3(0.44, 0.47, 0.30), (1.0 - smoothstep(0.0, 0.14, s)) * 0.35);
         float a = 1.0 - smoothstep(0.7, 1.0, s + (n2(vW.xz * 0.35) - 0.5) * 0.25);
+        if (vWear > 1.5) {
+          // Допущение: у воронки рваная кромка, за ударом ядра остаётся
+          // мелеющая борозда. Ни колеи, ни прямого среза в конце следа.
+          bool furrow = vWear > 3.5;
+          float t = vWear - (furrow ? 4. : 2.);
+          float chip = n2(p * 3.7 + hollow) - .5;
+          float side = vS + .37 * (hollow - .5) + .19 * chip;
+          float r = length(vec2(side * (furrow ? .94 + 1.35*t : 1.08), 2.*t - 1.));
+          float rim = r + (.29 * chip + .21 * grains) * smoothstep(.0, .82, r);
+          a = (1. - smoothstep(.55, 1., rim)) * (1. - smoothstep(.88, 1., s))
+              * smoothstep(.0,.13,t) * (1. - smoothstep(.76,1.,t));
+          a *= (.75 + .42 * chip) * (furrow ? 1. - .42 * t : 1.);
+          c = mix(vec3(.255,.185,.123), vec3(.59,.49,.32), smoothstep(.23,.74,rim)) * (1. + .45 * chip);
+          pool = 0.;
+        } else if (vWear >= 0.0) {
+          /* Допущение: пятна вытоптанной травы и расходящиеся следы у входа. */
+          float bend = 0.68 * (n2(p * .12) - .5);
+          float edge = abs(vS + bend) + .25 * (hollow - .5);
+          float path = smoothstep(0., .58, vWear);
+          a *= (1. - smoothstep(.36 + .18 * path, .78 + .22 * path, edge))
+             * smoothstep(0., .45, vWear) * (1. - smoothstep(.72, 1., vWear))
+             * (.4 + .6 * hollow);
+        }
         float lit = 1.0;
         if (uShadeOn > 0.5) { vec2 sz = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / sz).r; }
         lit *= sunShadow(vW+vec3(0.,.15,0.));

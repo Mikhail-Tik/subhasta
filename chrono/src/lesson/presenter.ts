@@ -29,6 +29,26 @@ export interface PresenterControl {
   back(): void;
 }
 
+// The two windows share the page thread. A WebGL draw on the projector can
+// block the popup's first layout. Yield through its first paint, not through a
+// timer on the projector. A hidden or closed popup may never get a frame.
+export function afterTeacherPaint(win: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>, ready: () => void): () => void {
+  let finished = false, frame = 0;
+  const cancel = () => {
+    finished = true;
+    clearTimeout(limit);
+    win.cancelAnimationFrame(frame);
+  };
+  const done = () => {
+    if (finished) return;
+    cancel();
+    ready();
+  };
+  const limit = setTimeout(done, 1000);
+  frame = win.requestAnimationFrame(() => { if (!finished) frame = win.requestAnimationFrame(done); });
+  return cancel;
+}
+
 const CSS = `
 :root{color-scheme:dark;--gold:#d4af37;--parchment:#f2ece1;--hair:rgba(242,236,225,.16)}
 *{box-sizing:border-box}
@@ -76,7 +96,11 @@ export class Presenter {
 
   constructor(private readonly win: Window, private readonly ctl: PresenterControl) {
     const d = win.document;
-    d.open(); d.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><title></title></head><body></body></html>'); d.close();
+    // Use the popup's initial same-origin document. Reopening it would
+    // restart its loader and copy the projector URL into the new window.
+    d.documentElement.lang = 'ru';
+    d.head.replaceChildren();
+    d.body.replaceChildren();
     d.title = `Окно учителя · ${ctl.route.title}`;
     const style = d.createElement('style'); style.textContent = CSS; d.head.append(style);
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => {

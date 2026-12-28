@@ -33,6 +33,15 @@
 `chrono/src/**`, `chrono/src/globe/labels.ts`, `chrono/src/globe/personcard.*`, `chrono/src/globe/pins.ts`,
 `chrono/index.html`, `chrono/src/brand.ts`.
 
+### A-36 P1 Подписи глобуса в четверти фильма перекрывают 15,6 % экрана
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-titles.test.ts`, журнал и кадры Z-6
+- files: `chrono/src/ui/styles/film.css`, `chrono/src/ui/styles/knowledge.css`
+- evidence: `chrono/tools/measure.mjs:210`, `--part 1/100`, Chromium 1920×1080. На чистом main `8ca33f4d` и с PR №45 по 15,6 % при t = 0,25. Наибольшая доля по 41 положению шкалы.
+- accept: ≤ 15 % без потери текста и переходов, все пять кадров глобуса совпадают.
+
 ### A-34 P1 Подписи на листе плана сражения лежат друг на друге и на значках (просьба из B-60)
 - status: done · `4736c549` · docs `0aee86b1` · Claude, полоса A · 2026-12-24 UTC · размер и место листа в кадре (Бородино, Смоленск мелкие и не в середине) — за ядром B-60, не трогал
 - done: одно правило в `globe/field.ts` для всех листов: подписи мест ставятся после флажков ставок и прямоугольников частей, обходят их, значки других мест (мост, церковь, дома деревни, укрепление) и друг друга, пробуют справа, слева, снизу и сверху и не выходят за край листа; подписи частей обходят значки мест и тоже не выходят за лист; длинное имя части без места пробует голову имени («Резервная кавалерия Мурата»). Подпись без места не пишется — нажатие по месту её показывает. Проверка по снимкам и подсчёту пересечений: Малоярославец 13:00 и 16:00, Бородино 10:00, Смоленск 12:00 — ни одного наложения. Тест `sheet-names`. Снимки `chronoglobe-look/sheet-names-a34-*`. Плавность: рисование листа ~2 мс до и после.
@@ -291,6 +300,15 @@
 `persons.ts`, `lesson.ts`, `narrator.ts`, `works.ts`, `when.ts`, `manifest.ts`), `chrono/src/types/sandbox.ts`
 (схема — только с одобрения автора), исследования сцен `data/research/*-1812/`.
 
+
+### B-71 P1 Москва, Красная площадь. Очаги над лавками отрываются от крыш
+- status: done · PR №45, `52413f3b`, сборка `8b2f3396`
+- note: Лавки `7c01b11a`. Проверены 07:00 и 22:10, снимки 15 в журнале. На сборке после слияния повторно открыта Красная площадь 16 сентября в 07:00.
+- owner: Codex · 2026-12-27 UTC
+- branch: `codex/polish-1812` · PR №45
+- files: `chrono/src/field3d/blaze.ts`, `chrono/src/field3d/city.ts`, `chrono/src/field3d/common.ts`, `chrono/tests/polish-blaze.test.ts`
+- evidence: 16 сентября 07:00, со стороны площади видны два ярких сгустка. B-37 и L-29 закрыты, разбивку рядов и часы возгорания сохраняем.
+- accept: у пламени видны основания в окнах и на крышах, от очага идёт дым, рядом виден отсвет на стене.
 
 ### B-68 P2 Листы Петербурга, Парижа и Москвы почти пусты: ни рек, ни кварталов
 - status: in progress · Москва done (STATE v302, код `5f585905`, сайт `f67f7145`, ветка `claude/B-68-moscow-sheet`): 665 кварталов и 5 улиц по плану 1830 г., подпись о пожаре и отстройке; Петербург и Париж — после 28 дек (лимит) · поток «Ядро 1812 и параллели»
@@ -1363,6 +1381,49 @@
 - evidence: `chrono/src/data/eras/1812/battles.generated.json`: 2-я кирасирская дивизия, 2-я сводно-гренадерская и 2-я гренадерская дивизии, 3-я пехотная дивизия, 3-й и 7-й корпуса стоят на последней записи (07:00—12:00) до конца дня; 8-й корпус Жюно и дивизия Фриана записаны в 10:00 на тех же точках. С L-80 атака останавливается перед стоящими, и флеши на поле остаются за русскими до вечера.
 - files: `tools/gen_depth_1812.py`, `data/research/`
 - accept: час и место отхода каждой части по печатному источнику (Богданович, т. 2; рапорты) с отметкой V или S; без источника записи не ставить.
+
+### L-82 P1 Батарея Раевского. Колёса передка входят в склон
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-limber.test.ts`, журнал и кадры Z-6
+- files: `chrono/src/field3d/crowd.ts` (опора орудия), `chrono/src/field3d/geometry.ts` (передок)
+- evidence: Z-5, 12:13, [слева](chrono/briefs/polish-1812/walk-01.jpg) и [ещё один проход](chrono/briefs/polish-1812/walk-01b.jpg). У ближнего колеса обод и нижние концы спиц обрезаны поверхностью. L-38 касалась толщины обода.
+- accept: при обходе с обеих сторон обода касаются склона, дышло соединено с осью, откат орудия сохранён.
+
+### L-83 P2 Батарея Раевского. Расчёт повторяет работу пустыми руками
+- status: open
+- owner: — · завёл Codex, 2026-12-27 UTC
+- files: `chrono/src/field3d/crowd.ts` (поза расчёта), `chrono/src/field3d/geometry.ts`
+- evidence: Z-5, 12:13, [три орудия в глубину](chrono/briefs/polish-1812/walk-02.jpg). Движение заряжания достаётся и тем, у кого нет банника. Перед солдатами пусто.
+- accept: проверять вблизи в течение цикла. Различить работу с предметом и ожидание, сохранить все номера расчёта. Действия по номерам сверить с источником.
+
+### L-84 P1 Аустерлиц. Между ружьями и штыками виден просвет
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-musket.test.ts`, журнал и кадры Z-6
+- files: `chrono/src/field3d/geometry.ts` (`musket`), `chrono/src/field3d/crowd.ts` (выбор детализации)
+- evidence: Z-5, 09:00, [подход к строю](chrono/briefs/polish-1812/walk-08.jpg). У упрощённого ружья дерево заканчивается на 1,30 м, металл начинается на 1,43 м. Детали также смещены по глубине.
+- accept: от тыльника до острия непрерывный силуэт при каждом уровне детализации и при переходе между ними.
+
+### L-85 P1 Аустерлиц. Вблизи у солдат видна земля между головой и воротником
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-silhouette.test.ts`, журнал и кадры Z-6
+- files: `chrono/src/field3d/geometry.ts` (`manHead`, `manTrunk`), `chrono/src/field3d/crowd.ts`
+- evidence: Z-5, 09:00, [у двух бойцов со спины](chrono/briefs/polish-1812/walk-07.jpg). В ветви `far` построение заканчивается после головы, до шеи.
+- accept: голова связана с воротом во всех позах, в том числе при переходе между уровнями детализации на слабом устройстве.
+
+### L-86 P2 Тарутино. Вода у солдата скрыта сплошными крышками вёдер
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files (проверка): `chrono/tests/polish-buckets.test.ts`, журнал и кадры Z-6
+- files: `chrono/src/field3d/room/people.ts` (совместно с полосой H, только предмет `buckets`)
+- evidence: Z-5, улица, 13:00, [ведро на коромысле справа](chrono/briefs/polish-1812/walk-10.jpg). Верх закрытого цилиндра ведра выше поверхности воды. Верёвка входит в середину светлого диска.
+- accept: при ходьбе видны открытая кромка, вода и крепление подвеса. Сверить также другие сцены с этим предметом.
 
 ### L-69 P2 Переправы: на марше полк идёт через Днепр по дну (мост Бородина — L-74)
 - status: done · код `99a7e72e`, `9caa9ad7`, docs `54947dae`; STATE v327
@@ -4687,6 +4748,34 @@
 `chrono/src/core/pictures.ts`. Подробности находок — `audit/2026-12-22/code.md`.
 Не трогать парольный доступ (`.github/workflows/`, `tools/lock_site.js`) и видимость репозитория без слова автора.
 
+### D-67 P1 Таврический дворец, Первая Дума 1906 года. Превышен лимит вызовов отрисовки
+- status: open
+- owner: — · завёл Codex, 2026-12-28 UTC
+- files: `chrono/src/field3d/room/index.ts`, `chrono/src/data/eras/timemachine/tauride-duma-1906.ts`
+- evidence: `chrono/src/field3d/room/index.ts:975`, `node tools/measure.mjs --part` 11/100 и 50/100 в Chromium. Максимум на чистом main `8ca33f4d` — 123 и 119, с PR №45 — 121 и 119. Сцена `tauride-duma-1906` проверяется дважды в каталоге.
+- accept: в обоих прогонах ≤ 115 вызовов, все помещения, люди, предметы и действия сохранены. Перед правкой определить источник лишних вызовов.
+
+### D-68 P1 Таврический дворец, февраль 1917 года. Превышен лимит вызовов отрисовки
+- status: open
+- owner: — · завёл Codex, 2026-12-28 UTC
+- files: `chrono/src/field3d/room/index.ts`, `chrono/src/data/eras/timemachine/tauride-february-1917.ts`
+- evidence: `chrono/src/field3d/room/index.ts:975`, `node tools/measure.mjs --part` 26/100 и 60/100 в Chromium. Максимум на чистом main `8ca33f4d` — 188 и 189, с PR №45 — 188 и 188. Сцена `tauride-february-1917` проверяется дважды в каталоге.
+- accept: в обоих прогонах ≤ 115 вызовов, все помещения, люди, предметы и действия сохранены. Перед правкой определить источник лишних вызовов.
+
+### D-69 P1 Учредительное собрание 1918 года. Превышен лимит вызовов отрисовки
+- status: open
+- owner: — · завёл Codex, 2026-12-28 UTC
+- files: `chrono/src/field3d/room/index.ts`, `chrono/src/data/eras/timemachine/constituent-1918.ts`
+- evidence: `chrono/src/field3d/room/index.ts:975`, `node tools/measure.mjs --part` 28/100 и 67/100 в Chromium. Максимум на чистом main `8ca33f4d` — 129 и 129, с PR №45 — 129 и 129. Сцена `constituent-1918` проверяется дважды в каталоге.
+- accept: в обоих прогонах ≤ 115 вызовов, все помещения, люди, предметы и действия сохранены. Перед правкой определить источник лишних вызовов.
+
+### D-70 P1 Дом Ипатьева 1918 года. Превышен лимит вызовов отрисовки
+- status: open
+- owner: — · завёл Codex, 2026-12-28 UTC
+- files: `chrono/src/field3d/room/index.ts`, `chrono/src/data/eras/timemachine/ipatiev-1918.ts`
+- evidence: `chrono/src/field3d/room/index.ts:975`, `node tools/measure.mjs --part` 30/100 и 69/100 в Chromium. Максимум на чистом main `8ca33f4d` — 239 и 240, с PR №45 — 239 и 240. Сцена `ipatiev-1918` проверяется дважды в каталоге.
+- accept: в обоих прогонах ≤ 115 вызовов, все помещения, люди, предметы и действия сохранены. Перед правкой определить источник лишних вызовов.
+
 ### D-58 P2 Вход в сцену 1:1 с неба: ровная голубая дымка без земли, людей и панели, пока готовятся первые кадры
 - status: open
 - evidence: U-19, 24 дек (`/mnt/project-files/shots/investor-walk/after-poklonnaya-hill-0.jpg`): при каждом входе с неба дымка
@@ -5539,6 +5628,18 @@
 и вкладка «Урок»), `field3d/room/index.ts` (пауза мира в сцене 1:1), `globe/stage.ts` (поза облёта для остановки).
 
 - note: 23 дек: файл `field/scenes-revolution-1917.json` (сцены по картинам; пока пустой) пишет `tools/wire_pics_revolution.py` — запрос фильма больше не даёт 404 (cbda8021).
+
+### U-20 P1 Окно учителя после полного обхода 1812 года
+- status: done · PR №45, `52413f3b`, сборка `8b2f3396`
+- note: `9bdde446` и `cab50037`. Полный walk прошёл после Бастилии. После слияния в сборке ещё раз проверены окно учителя, PageDown, возврат через PageUp и выход из урока.
+- owner: Codex · 2026-12-27 UTC
+- branch: `codex/polish-1812` · PR №45
+- files (проверка): `chrono/tests/polish-presenter.test.ts`
+- files: `chrono/src/lesson/player.ts`, `chrono/src/lesson/presenter.ts`, проверка в `chrono/tools/demo-walk.mjs` (U-12).
+- evidence: Z-5, 27 дек, Chromium 1920×1080 с программной отрисовкой. В ветке `codex/polish-1812` два полных `npm run walk`
+  дошли до урока Бородина после Бастилии и не дождались `.pr-title` во втором окне (`TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.`).
+  На исходном `7bb2a1a6` полный обход упал на той же строке. Отдельный `--part 7/7` с пультом прошёл на обеих сборках. См. `chrono/briefs/polish-journal.md`.
+- accept: в полном обходе появляется заголовок окна учителя и работают оба перехода между остановками, проверка U-12 остаётся в силе.
 
 ### U-19 P1 Витрина 1812 глазами инвестора на большом экране
 - status: done · merge `854f6720`, docs `38cd5904` · Claude · поток «Режим урока» · 2026-12-24 UTC
@@ -6702,3 +6803,44 @@
   «C-14 P2 Шлифовка текстов», а блок «C-18 P2 Схема 2.6 по решению автора» остался `claimed` (владелец — поток «Тексты,
   источники и права»). По коду и `STATE.md` схема 2.6 слита (`c936881`). На доске два блока с номером C-18.
 - accept: владелец ставит `done` в блоке схемы 2.6 и возвращает блоку C-14 его отметку; второй блок C-18 получает свой номер.
+
+### Z-5 P1 Обход 1812 года на 1920×1080 и шлифовка свободных мест
+- status: done · PR №45, `52413f3b`, сборка `8b2f3396`
+- note: Второй проход [в журнале](chrono/briefs/polish-journal.md). Закрыты 11 — прогрев поля `0445d489`, 12 — следы попаданий `54c84bc3`, 13 — земля на валу `e02ee410`, 14 — зубцы `a7d77ffa`, 15 — лавки `7c01b11a`, 16–17 — урок `9bdde446` и `cab50037`, 18 — вход с плана `67dabfe9`, 19 — деревья `aa8f5d38`. Находки L-82–L-86 учитываются отдельно.
+- owner: Codex · 2026-12-27 UTC
+- branch: `codex/polish-1812` · по поручению автора, только PR
+- files: `chrono/briefs/polish-journal.md`, снимки в `chrono/briefs/polish-1812/`. Файлы исправлений вписываются до работы над ними.
+- accept: Бородино, Смоленск, Москва, Тарутино, Березина и Аустерлиц с земли и издали в разные часы. Новые находки со снимками, повторная съёмка исправлений и замер плавности. Без сцены гонца.
+- files (первый проход): `chrono/src/field3d/works.ts`, `chrono/src/field3d/city.ts`, `chrono/src/field3d/capitals/smolensk.ts`, `chrono/src/field3d/view.ts`, новый `chrono/src/field3d/footing.ts`, `chrono/tests/polish-gate.test.ts`, `chrono/tests/polish-footing.test.ts`, `chrono/tests/polish-rampart.test.ts`.
+- evidence: Смоленск 09:30, в Днепровских воротах сплошная кладка (`city.ts`, `works.ts`), на мосту пешеход под настилом (`view.ts:1276`). Бородино 12:00, в северном люнете ровные полосы на валу (`works.ts:79–105`).
+- accept: видеть сквозь проезд с обеих сторон, пройти поверх моста до схода, на земле видеть неровный гребень насыпи. Проверить в тех же точках.
+- files (продолжение): `chrono/src/main.ts` (показания часов для карточки), `chrono/src/ui/europe.ts`, `chrono/src/ui/fieldbar.ts`, `chrono/src/ui/street.ts`, `chrono/tests/polish-clock.test.ts`, `chrono/src/field3d/room/fabric.ts` (только льдины), `chrono/tests/polish-ice.test.ts`.
+- evidence: изнанка люнета (снимок 04 в журнале), в Москве после перемотки на 07:00 в карточке остаётся «Вечер», в Смоленске в 09:30 нет дня возле часов, над Березиной в 14:00 видны прямоугольные льдины.
+- accept: учитывать поверхность вала при ходьбе, не путать первый день с соседними датами, сохранить вечернее описание Москвы и показать выбранный час, различить кромки льдин.
+- files (второй проход): `chrono/src/field3d/post.ts`, `chrono/src/field3d/ground.ts`, `chrono/src/field3d/trees.ts`, `chrono/src/field3d/cover.ts`, `chrono/src/field3d/materials.ts`, `chrono/tests/polish-preparation.test.ts` и файлы первого прохода.
+- accept: подготовка вала и опоры до первого кадра, прогрев программ, контроль медиан на 1920×1080, фактура земли и кромка следов, проверка зубцов. Затем пешком от люнета до батареи, через Днепровские ворота, по Тарутину и Аустерлицу. Войска и гонца не править.
+
+
+### Z-6 P1 Третий проход 1812 года, продолжение Z-5
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: `codex/polish-1812-b` · по поручению автора, в main только по отдельному слову
+- files: `chrono/briefs/polish-journal.md`, снимки и результаты в `chrono/briefs/polish-1812-b/`.
+- files (Смоленск): `chrono/src/field3d/capitals/smolensk.ts`, `chrono/src/field3d/city.ts`, `chrono/src/field3d/works.ts`, `chrono/tests/polish-smolensk.test.ts`.
+- files (Бородино): `chrono/src/field3d/cover.ts`, `chrono/src/field3d/neartrees.ts`, `chrono/src/field3d/trees.ts`, `chrono/src/field3d/ground.ts`, `chrono/src/field3d/view.ts`, `chrono/src/field3d/post.ts`, `chrono/tests/polish-edge.test.ts`, `chrono/tests/polish-upload.test.ts`.
+- files (Тарутино): `chrono/src/field3d/room/ui.ts`, `chrono/tests/polish-event.test.ts`.
+- evidence: журнал Z-5, кадры обхода 03–06 и 09, передача текстур при входе в Бородино по медиане выросла со 141,8 до 179,0 мс.
+- accept: дорога от ворот до улицы на плане, цоколь под окнами и кладка у портала, переход от пашни к лесу, час события и осмотра раздельно, полный спуск в Тарутине. Три успешных сравнения smooth подряд на Бородине. Проверить места с моделями L-85, L-84, L-82 и L-86. Без L-83, движения войск и сцены гонца.
+
+## Полоса M — Москва, 3–4 октября 1993 года
+Владелец: Codex. Отдельная сцена по поручению автора от 28 декабря 2026 года, исключение из фокуса 1789–1815.
+
+### M-1 P1 Белый дом утром 4 октября с места зрителей
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: codex/moscow-1993
+- files: `chrono/briefs/moscow-1993/**`, `chrono/src/field3d/moscow-1993/**`, `chrono/moscow-1993.html`,
+  `chrono/tests/moscow-1993.test.ts`, `chrono/tools/moscow-1993.mjs`
+- accept: сначала сверка источников и план, затем один вид 1920×1080 с техникой, дымом и разными прохожими.
+  tsc, полный vitest, pack, walk, smooth, p95 кода ≤ 16,7 мс, ≤ 3 млн треугольников и 200 вызовов.
+- note: без изменений гонца. Остановка после кадра, без слияния сцены. Роли и ползунок ждут решения автора.

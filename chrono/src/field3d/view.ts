@@ -66,7 +66,8 @@ import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
 import { FieldThings, glassLine, glassOf, isMap, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
 import { settle, type Village } from './village';
-import { buildRoads, buildWorks, castleCut, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
+import { Footing } from './footing';
+import { buildRoads, buildWorks, castleCut, prepareWorks, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
 /** a macrotask's pause: the page draws and answers between the stages of a long build (D-8) */
@@ -281,6 +282,7 @@ export class FieldView {
   /** what the works drew (walls, towers, houses): a town's film finds its streets and walls' walks in it */
   private worksGeo: THREE.BufferGeometry | null = null;
   /** the decks of bridges the records take up at an hour (L-74) */
+  private readonly footing = new Footing();
   private readonly decks: { mesh: THREE.Mesh; until: number }[] = [];
   private heroGeo: THREE.BufferGeometry | null = null;
   /** the sun's shadow map of buildings and trees (field3d/sunshadow.ts): the top tier only */
@@ -636,10 +638,12 @@ export class FieldView {
       /* L-74: a crossing the records have as a bridge taken up at an hour (schema 2.9): its deck is a mesh of its own, there till then */
       const hour = battleClock(this.o.battle), taken = this.o.battle.features.filter((f) => f.kind === 'bridge' && f.gone && f.point).map((f) => ({ ...g.toLocal(f.point!.lat, f.point!.lng), until: hour(f.gone!.time, f.gone!.date) }));
       const over = crossings(brooks, roads).map((c) => ({ c, until: taken.find((t) => Math.hypot((c.x + c.to.x) / 2 - t.x, (c.z + c.to.z) / 2 - t.z) < 40)?.until }));
-      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null, over.map(({ c, until }) => (until === undefined ? c : { ...c, logs: 'left' as const }))), wm = worksMaterial(lightShared);
+      const wg = await prepareWorks(breathe, this.lifetime.signal, g, works, villages, this.plan?.masonry ?? null, over.map(({ c, until }) => (until === undefined ? c : { ...c, logs: 'left' as const })), this.footing);
+      if (!wg || this.dead) { wg?.dispose(); return; }
+      const wm = worksMaterial(lightShared);
       for (const { c, until } of over) {
         if (until === undefined) continue;
-        const deck = new THREE.Mesh(buildWorks(g, [], [], null, [{ ...c, logs: 'taken' }]), wm);
+        const deck = new THREE.Mesh(buildWorks(g, [], [], null, [{ ...c, logs: 'taken' }], this.footing, until), wm);
         deck.layers.enable(CASTS);
         this.scene.add(deck); this.owned.push(deck.geometry); this.decks.push({ mesh: deck, until });
       }
@@ -723,9 +727,10 @@ export class FieldView {
       /* B-67: the floors of the works trodden bare, and the pits and furrows of the fire round them from the hour each work was
          first under fire: an hour before the first record of an attack that ends within 400 m of it (field3d/works.ts) */
       const at = battleClock(this.o.battle), worn = works.map((w, k) => ({ w, on: workGround(w, k + 1) }));
+      const firstWorn = ways.length;
       for (const q of worn) if (q.on) ways.push(...q.on.trodden);
       if (ways.length) {
-        const rg = buildRoads(g, ways), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
+        const rg = buildRoads(g, ways, firstWorn), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
         const road = new THREE.Mesh(rg, rm);
         road.renderOrder = 1;
         this.scene.add(road);
@@ -739,7 +744,7 @@ export class FieldView {
             if (Math.hypot(l.x - w.x, l.z - w.z) < 400) first = Math.min(first, at(p.time, p.date) - 60);
           }
           if (!Number.isFinite(first)) continue;
-          const mg = buildRoads(g, on.marks as GroundStrip[]), mark = new THREE.Mesh(mg, rm);
+          const mg = buildRoads(g, on.marks as GroundStrip[], 'shot'), mark = new THREE.Mesh(mg, rm);
           mark.renderOrder = 1;
           mark.visible = this.minutes >= first;
           this.scene.add(mark);
@@ -816,7 +821,14 @@ export class FieldView {
        is warmed with the rest and not on the frame it is first drawn in */
     await this.furnish();
     if (this.dead) return;
-    try { await this.post.warm(this.o.renderer, this.scene, this.camera); } catch { /* compiled on the first frame instead */ }
+    // The terrain shadow and the full-screen passes have their own scenes.
+    // Compile them with their real targets before the first step on the ground.
+    try {
+      await Promise.all([this.post.warmPasses(this.o.renderer), this.post.warm(this.o.renderer, this.scene, this.camera)]);
+    } catch { /* a driver without precompilation will link on first use */ }
+    if (this.dead) return;
+    this.shadow.bake(this.o.renderer, this.sunNow);
+    await breathe();
     if (this.dead) return;
     this.layer.classList.add('cg-g-ready');
     this.projection.relief = g;
@@ -1235,12 +1247,12 @@ export class FieldView {
    *  the camera is; the rig then reads back what the eye did, so that the rest of the view (the way up, the lesson's line of
    *  sight, the address) goes on from it. */
   private stride(dt: number): void {
-    const g = this.ground!, rig = this.rig, was = this.walkerAt;
+    const rig = this.rig, was = this.walkerAt;
     const eye = (this.walker ??= this.makeWalker());
     if (!this.walkerOn || was.wx !== rig.wx || was.wz !== rig.wz || was.wb !== rig.wb || was.wt !== rig.wt || was.eye !== rig.eye || (dt >= SNAP && eye.arriving)) {
       const land = this.walkerLand(rig.eye);
       const b = rig.wb * D2R, t = rig.wt * D2R;
-      const to = this.want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + rig.eye, rig.wz);
+      const to = this.want.set(rig.wx, land.ground(rig.wx, rig.wz) + rig.eye, rig.wz);
       const aim = this.at.set(to.x + Math.sin(b) * Math.cos(t) * 60, to.y + Math.sin(t) * 60, to.z - Math.cos(b) * Math.cos(t) * 60);
       /* the view sets a picture at once by steering ten seconds in one call (the ground's opening, a lesson's first eyes): the
          walker then stands there; otherwise it flies there on its curve from where the camera is */
@@ -1273,7 +1285,7 @@ export class FieldView {
     const g = this.ground!, [w0, n0, e0, s0] = g.bounds, city = this.city;
     return {
       aboveGround: true, eye, ceiling: 400,
-      ground: (x, z) => g.heightAt(x, z),
+      ground: (x, z) => this.footing.height(x, z, g.heightAt(x, z), this.sec / 60),
       hold: (x, z, _height, reach, solid = true) => {
         let hx = Math.min(e0, Math.max(w0, x)), hz = Math.min(s0, Math.max(n0, z));
         if (solid && reach === 'walk' && city) { const q = city.collide(hx, hz, 0.45); hx = q.x; hz = q.z; }

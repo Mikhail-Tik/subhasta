@@ -2,7 +2,7 @@
 
 Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
 
-**358 pictures**: 358 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 209 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**362 pictures**: 362 open, 0 to check, 0 without a file; 131 web copies of 2000 px or more, 209 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -215,6 +215,10 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 | [The Malakoff Tower](https://www.artic.edu/artworks/47865) · James Robertson | Art Institute of Chicago | CC0 Public Domain Designation (Art Institute of Chicago open access) | 1600×1273, 303 KB | data/research/v35/stories_c.json |
 | [View of Sebastopol taken from the Malakoff](https://www.artic.edu/artworks/47871) · James Robertson | Art Institute of Chicago | CC0 Public Domain Designation (Art Institute of Chicago open access) | 1600×1291, 308 KB | data/research/v35/stories_c.json |
 | [L.N. Tolstoĭ. V I︠A︡snoĭ poli︠a︡ni︠e︡](https://www.loc.gov/item/2018679016/) · Prokudin-Gorskiĭ, Sergeĭ Mikhaĭlovich, 1 | Library of Congress | No known restrictions on publication. | 839×1024, 166 KB | data/research/v35/stories_c.json |
+| [Adm. Kolchak](https://www.loc.gov/item/2014708806/) · Bain News Service, publisher | Library of Congress | No known restrictions on publication. | 1160×1600, 234 KB | data/research/v35/stories_c.json |
+| [[Omsk, front of Kolchak headquarters; Alexander Kolchak]](https://www.loc.gov/item/2018661570/) | Library of Congress | No known restrictions on publication. | 1536×1014, 172 KB | data/research/v35/stories_c.json |
+| [[General Baron Peter Wrangel]](https://www.loc.gov/item/2018661718/) | Library of Congress | No known restrictions on publication. | 1121×1536, 192 KB | data/research/v35/stories_c.json |
+| [[Wrangel's anti-Soviet poster]](https://www.loc.gov/item/2018661590/) | Library of Congress | No known restrictions on publication. | 1229×1536, 270 KB | data/research/v35/stories_c.json |
 | [The Defeat of the Austrian Army Near L'viv.](https://www.loc.gov/item/2021669148/) | Library of Congress | The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collect | 1600×1182, 472 KB | data/research/v35/stories_c.json |
 | [Days of revolution - barricades on the Liteinyi Prospect, Petrograd](https://www.loc.gov/item/2009631816/) | Library of Congress | No known restrictions on publication in the U.S. | 640×417, 65 KB | data/research/v35/stories_c.json |
 | [Gen. Rennenkamp](https://www.loc.gov/item/2014697128/) · Bain News Service, publisher | Library of Congress | No known restrictions on publication. | 753×1024, 102 KB | data/research/v35/stories_c.json |
