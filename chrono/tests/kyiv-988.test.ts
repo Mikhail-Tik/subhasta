@@ -5,6 +5,7 @@ import { faceFor as sharedFace } from '../src/field3d/room/people';
 import { bathers, faceFor, staged, witnesses } from '../src/field3d/room/confluence/bathers';
 import { heightAt, descent, offRoad } from '../src/field3d/room/confluence/ridge';
 import { wakes } from '../src/field3d/room/confluence/river';
+import { contacts, silt } from '../src/field3d/room/confluence/ground';
 import { bank } from '../src/field3d/room/confluence/bank';
 import { riverPlans } from '../src/field3d/room/confluence/register';
 
@@ -63,6 +64,26 @@ describe('K-1, the view from the Dnieper', () => {
       expect(offRoad(-d, descent(d))).toBe(false);
       expect(Math.abs(heightAt(-d,descent(d))-heightAt(-d-1,descent(d+1)))).toBeLessThan(3);
     }
+  });
+
+  it('places contact shadows on the same silt that descends below the waterline', () => {
+    const shade=contacts(), group=new THREE.Group();
+    for(let z=-4;z<12;z++) {
+      expect(silt(-1,z)).toBeGreaterThan(water.level);
+      expect(silt(3,z)).toBeLessThan(water.level);
+      shade.mark(-1,z,.4);
+    }
+    shade.finish(group);
+    expect(group.children).toHaveLength(1);
+    const mesh=group.children[0] as THREE.Mesh<THREE.BufferGeometry,THREE.ShaderMaterial>;
+    const p=mesh.geometry.getAttribute('position');
+    for(let i=0;i<p.count;i++) {
+      const above=p.getY(i)-silt(p.getX(i),p.getZ(i));
+      expect(above).toBeGreaterThan(0);
+      expect(above).toBeLessThan(.02);
+    }
+    mesh.geometry.dispose();
+    mesh.material.dispose();
   });
 
   it('batches the families, the crowd and the foreshore into three finite indexed meshes', () => {

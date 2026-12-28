@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Figure } from '../../../types/sandbox';
 import { atDetail, beardOf, brows, ear, eyes, hairOf, hand, head, kerchief, lids, mouth, surface, traitsOf, trunkAt, veilOf } from '../figure';
+import type { Contact } from './ground';
 import { detailedHead } from '../heads';
 import { rng, seedOf, smooth } from '../wind';
 import { Batch, colour, solid, tau, type Point } from './batch';
@@ -220,17 +221,17 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
 
 /** Small groups behind the first ranks. Narrow enough for the open footpath between
  *  the two guards and the door. No borrowed hats or uniforms from a later era. */
-export function witnesses(group:THREE.Group) {
+export function witnesses(group:THREE.Group, contact?:Contact) {
   const b=new Batch(), r=rng(1067);
   const knots=[
-    [-6, 1.6, 5], [-7, 5, 4], [-11, 10, 7], [-3.7, 12, 5], [-8, -4, 4],
+    [-6, 1.6, 5], [-7, 4.58, 4], [-11, 10, 7], [-5.7, 12.1, 5], [-8, -4, 4],
     [-14, -1, 7], [-16, 14, 8], [-2, -7, 8], [-9, 20, 9], [-15, -9, 11],
     [-34, 4, 6], [-39, 11, 8], [-47, 15, 12], [-58, 19, 10],
   ] as const;
   atDetail(.24,()=>{
     for(const [x,z,n] of knots) for(let i=0;i<n;i++) {
       const id='bank/'+x+'/'+z+'/'+i;
-      const angle=i*2.4, d=.68*Math.sqrt(i), young=r()<.18;
+      const angle=i*2.4, d=.78*Math.sqrt(i), young=r()<.18;
       const size=young?.63+.18*r():.895+.182*r(), age=young?9:17+r()*52;
       const {face,seed,old}=faceFor(id,age);
       const cloth=colour(linen[Math.floor(r()*linen.length)]!, .73+.59*r());
@@ -238,10 +239,18 @@ export function witnesses(group:THREE.Group) {
       const skin=colour(0xae775b,.78+.5*r());
       const covered=r()<.43 && !young;
       const floor=covered?.15:.57+.21*r(), w=.156+.036*r();
-      b.place(x+d*cos(angle),.014,z+d*sin(angle),-1.5+(r()-.5)*2.62,size);
-      b.rod([0,floor,0],[0,.961,0],w+.074,w*.87,cloth,10);
-      b.rod([0,.96,0],[0,1.38,0],w*.85,w,cloth,10);
-      b.rod([0,.948,0],[0,.991,0],w*.93,w*.94,0x513623,10);
+      const px=x+d*cos(angle), pz=z+d*sin(angle);
+      contact?.(px,pz,size*.61);
+      b.place(px,0,pz,-1.5+(r()-.5)*2.62,size);
+      // Fold the hem at the belt and round both shoulders into the neck.
+      const profile=[[floor,w+.06],[.87,w+.016],[.963,w*.86],[1.02,w*.87],[1.17,w*.92],
+        [1.32,w],[1.37,w*.95],[1.409,.123],[1.443,.073],[1.447,.035]] as const;
+      b.add(surface(10,9,(u,v)=>{
+        const [y,width]=profile[Math.round(v*9)]!, a=u*tau;
+        const fold=.009*sin(a*4+v*5+seed)+.006*cos(a*3-v*2+seed);
+        return [cos(a)*(width+fold),y+.017*fold*50*(1-v),sin(a)*(width*.67+fold)];
+      },(u,v)=>.78+.15*cos(u*tau*4+seed+v*5)+.12*v,{least:9,around:10}),cloth);
+      b.add(new THREE.CylinderGeometry(w*.97,w*.98,.038,10,1,true).scale(1,1,.74).translate(0,.967,0),0x513623);
       b.rod([0,1.374,0],[0,1.557,0],.079,.047,skin);
       const folded=r()<.45;
       for(const k of [-1,1]) {
@@ -250,7 +259,8 @@ export function witnesses(group:THREE.Group) {
         b.oval(foot,[.051,.057,.123],0x473023,0,0,5);
         const elbow:Point=[k*(w+.05),1.047,-.083*r()];
         const wrist:Point=folded?[k*.045,1.19+.11*r(),-.21]:[k*(w+.045),.83,-.16*r()];
-        b.rod([k*w*.79,1.362,0],elbow,.081,.058,cloth);
+        b.rod([k*w*.545,1.386,0],[k*w*.933,1.319,0],.056,.071,cloth,5);
+        b.rod([k*w*.93,1.336,0],elbow,.074,.058,cloth);
         b.rod(elbow,wrist,.064,.039,cloth);
         b.oval(wrist,[.038,.063,.043],skin,0,0,5);
       }

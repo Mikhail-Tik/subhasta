@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
+import { silt, type Contact } from './ground';
 import { surface } from '../figure';
 import { noise2, rng, smooth } from '../wind';
 import { Batch, colour, solid, tau, type Point } from './batch';
@@ -25,7 +26,7 @@ function dugout(b: Batch, length: number, width: number, near: boolean) {
       const a=hull(j/21,side), c=hull((j+1)/21,side);
       b.rod(a,c,.042,.042,0x896347);
       const [x,y,z]=a, [p,q,l]=c;
-      b.rod([x*.97,y-.123,z],[p*.97,q-.123,l],.018,.018,0x49311f,4);
+      b.rod([x*.97,y-.123,z*.962],[p*.97,q-.123,l*.962],.018,.018,0x49311f,4);
     }
     for(let j=0;j<3;j++){
       const v=side===0?.083+j*.063:1-(.083+j*.063);
@@ -54,7 +55,7 @@ function dugout(b: Batch, length: number, width: number, near: boolean) {
   b.oval([-.29,.505,-1.59],[.093,.029,.38],0x926641);
 }
 
-export function bank(data:RoomScene, group:THREE.Group) {
+export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   const b = new Batch(), r = rng(6496);
   const boats = data.clutter!.find(c=>c.kind==='boat')!;
   const [eyeX,,eyeZ] = data.spaces[0]!.eye;
@@ -64,12 +65,11 @@ export function bank(data:RoomScene, group:THREE.Group) {
   }
   b.place(0,0,0);
   // A low shelf visible under the first metres of clear water. Dark silt, lighter dry sand.
-  const shelf = new THREE.PlaneGeometry(12,39,76,196).rotateX(-Math.PI/2).translate(-2,0,5);
+  const shelf = new THREE.PlaneGeometry(12,39,64,168).rotateX(-Math.PI/2).translate(-2,0,5);
   const p=shelf.getAttribute('position'),colors=[];
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),z=p.getZ(i), grain=noise2(x*7,z*7), edge=noise2(x,z*.66);
-    const y=.011+.018*grain+.021*edge-.13*Math.max(0,x+.24-edge)**1.7;
-    p.setY(i,y-.08*smooth(5,8,-x)-.08*smooth(17,19,abs(z-5)));
+    p.setY(i,silt(x,z));
     const c=colour(0x644430).lerp(colour(0xb79b70),smooth(-1,4,-x+edge)).multiplyScalar(.62+.37*r()+.25*grain);
     colors.push(c.r,c.g,c.b);
   }
@@ -83,7 +83,8 @@ export function bank(data:RoomScene, group:THREE.Group) {
   for (const start of [-4,.4,2.9,4,6.1,9.1,13]){
     for(let i=0;i<10;i++){
       const z=start+.21*sin(i*.5+start)+(i%2)*.2;
-      b.place(.11-i*.49,.049,z,1.57+.19*sin(i*.7));
+      const x=.11-i*.49;
+      b.place(x,silt(x,z)+.006,z,1.57+.19*sin(i*.7));
       b.oval([0,0,.047],[.036,.006,.048],0x574633);
       b.oval([0,0,-.062],[.047,.006,.082],0x584632);
       for(let j=0;j<4;j++) b.oval([.035-.023*j,0,-.146+j*.005],[.011,.004,.016],0x49392d,0,0,6);
@@ -91,7 +92,8 @@ export function bank(data:RoomScene, group:THREE.Group) {
   }
   // Tunics laid across one another, dropped belts, pairs of leather shoes.
   for (const [x,z] of [[-1.2,1.9],[-.56,4.13],[-1.1,6.86],[-2.4,9.43],[-.47,-3],[-3.5,.12]] as const) {
-    b.place(x,.048,z,r()*3);
+    contact?.(x,z,.71);
+    b.place(x,silt(x,z),z,r()*3);
     for(let layer=0;layer<3;layer++){
       const shade=[0x533826,0x997054,0xbfb29b,0x49505b,0x87382b][Math.floor(r()*5)]!;
       b.add(surface(31,15,(u,v)=>{

@@ -5,6 +5,7 @@ import { riverPlans } from './register';
 import { woodlands } from './trees';
 import { ridge } from './ridge';
 import { bathers, staged, witnesses } from './bathers';
+import { contacts } from './ground';
 import { river } from './river';
 import { bank } from './bank';
 
@@ -26,8 +27,13 @@ export function confluence(data: RoomScene) {
   const crowd = new THREE.Group();
   group.add(crowd);
   bathers(separate,crowd,clock);
-  witnesses(crowd);
-  bank(data,group);
+  const shade=contacts();
+  witnesses(crowd,shade.mark);
+  for(const f of data.people!) {
+    if(!f.path && !f.depth && f.at[0] < 1.5) shade.mark(f.at[0],f.at[1],.64);
+  }
+  bank(data,group,shade.mark);
+  shade.finish(group);
   const water = river(data,group,clock);
   return {
     group, rest,

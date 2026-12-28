@@ -67,7 +67,7 @@ export function ridge(group: THREE.Group) {
       wood.box(0,h+a*.164,sign*a*.265,w+.75,.25,a*.72,top,sign*.618);
       wood.box(sign*w*.51,h*.55,0,.23,h*.6,a*.29,0x291d19);
     }
-    wood.add(new THREE.CylinderGeometry(a*.53,a*.53,w,3).rotateZ(Math.PI/2).translate(0,h,0),0x604530);
+    wood.add(new THREE.CylinderGeometry(a*.55,a*.55,w,3).rotateY(Math.PI/2).rotateZ(Math.PI/2).scale(1,.46,1).translate(0,h+.115*a,0),0x604530);
     if (fence) {
       wood.box(w*.8,.85,0,.15,1.7,a*1.95,0x584124);
       for(let j=-4;j<=4;j++) wood.box(w*.8,1,a*.23*j,.22,2,.16,0x46311f);
@@ -75,7 +75,8 @@ export function ridge(group: THREE.Group) {
   }
   for(let i=0;i<66;i++) {
     const z = -245 + i*9.2, x = -477-r()*30;
-    if (abs(z-150)>12) house(x,z,4+r()**2*7,6+r()*6,r()*.8-.4,false);
+    const court=abs(z)<40 || abs(z+86)<17 || abs(z-117)<15;
+    if (abs(z-150)>12) house(x,z,court?8.4+r()*2.2:4+r()**2*6,court?11+r()*3:6+r()*6,r()*.8-.4,false);
   }
   for (let i=0;i<76;i++) {
     const x = -84-r()*159, z = -204+r()*450;
