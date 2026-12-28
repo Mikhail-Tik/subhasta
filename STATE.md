@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v340 (28 Dec 2026): ChronoGlobe — D-72, the Moscow walk without a hitch; with Z-6, the inspector's third pass (PR 46)**
+  (lane «Скорость и код», Claude; code `7fabc4bd`, Z-6's commits up to `b19b0ccf`, docs `9011a41b`; the author: «Да, вливаем PR 46»).
+  The field now waits for the trees round the walker before it makes its programs, hands every loaded picture of its materials to the
+  GPU before it is ready, and compiles an empty draw of each kind the crowd and the streets' life make later. Without a GPU, Moscow
+  1812: the longest walking frame 2578 ms → 261 ms (the field's first frame, 3 s → 0.35 s), the longest entry frame 2.2–2.6 s → 30–35 ms.
 - **v339 (28 Dec 2026): ChronoGlobe — L-89, the musket in the soldier's hands** (codex-opus; code `aa59112e`…`34ecf5f0`, docs `b749b725`; the author: «Это не роботы а реальные люди»). `field3d/shared/hold.ts` says for a second and a man which hold his musket is in, from which it comes and how far along (`restAt`, `volleyAt`, `roundAt`; the same in the shader, `HOLD_GLSL`); `crowd.ts` moves the arms and the musket between the two. Those who wait hold it four ways and each shifts it in his own minute; a battalion shoulders arms before a bout of fire (`army.ts fired()`), then levels, fires, primes at the hip, bites the cartridge, rams, each at his own pace. The flash of a musket and of a gun is a torn flame, not a box; the chest turns over the hips. The holds at rest and the seconds of each step are ours, and the field's notes say so. `tests/hold.test.ts` (no swap between two frames, the shader and the page agree), `audit/2026-12-28/l89-hands.*`.
 - **v338 (28 Dec 2026): ChronoGlobe — D-66, the walk goes onto the grounds of Petersburg, Smolensk, Paris and Austerlitz**
   (lane «Скорость и код», Claude; code `03bb7667`, docs `29cce997`). `tools/demo-walk.mjs` opens each ground by its address, waits for
