@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { roadOffset } from './formation';
 import { headings, mountTime, pass, Ride, smooth, tick, type Gait, type Obstacle } from './ride';
 
 export function isGait(name: string): name is Gait {
@@ -170,6 +171,15 @@ export class Journey {
       const distance = 3.98;
       gaze.set(r.x + distance * Math.sin(orbit), horse.position.y + 1.49 + this.tilt * 2.2,
         r.z + distance * Math.cos(orbit));
+      // If the dismount looks through the column, clear the load and
+      // the driver. Use the whole lane so the camera does not bob with
+      // every passing wagon. A free line of sight keeps the low orbit.
+      const near = roadOffset(r.x, r.z), far = roadOffset(gaze.x, gaze.z);
+      const start = near + .28 * (far - near);
+      const lo = Math.min(start, far), hi = Math.max(start, far);
+      const crosses = (a: number, b: number) => smooth((b - lo) / .78) * smooth((hi - a) / .78);
+      const cover = Math.max(crosses(-1.37, 1.37), crosses(-4.05, -1.13));
+      gaze.y += cover * (2.92 - Math.min(0, this.tilt * 2.2));
       point.lerp(gaze, swing);
       point.y += 1.4 * Math.sin(swing * Math.PI);
       target.lerp(gaze.set(r.x, horse.position.y + 1.22, r.z), swing);

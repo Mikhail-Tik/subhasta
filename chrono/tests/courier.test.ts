@@ -207,6 +207,39 @@ describe('G-1 · returning to the saddle', () => {
     expect(beside.side).toBe(0);
   });
 
+  it('clears the wagon on dismount, without raising the view on the open bank', () => {
+    const j = new Journey(items), camera = new T.PerspectiveCamera(), horse = new T.Mesh();
+    visit(j, 'road', .8);
+    j.look -= 364 * .006;
+    j.changeSeat();
+    const previous = new T.Vector3();
+    for (let i = 0; i < 350; i++) {
+      j.advance(tick);
+      const r = j.ride;
+      horse.position.set(r.x, surfaceHeight(r.x, r.z), r.z);
+      j.frame(camera, horse);
+      if (i) expect(camera.position.distanceTo(previous)).toBeLessThan(.1);
+      previous.copy(camera.position);
+    }
+    expect(j.standing).toBe(true);
+    const r = j.ride;
+    const toEye = new T.Vector3().subVectors(camera.position, horse.position);
+    const wagons = column()(r.columnTime, r.x).filter(o => o[2] === .86);
+    const hits = wagons.filter(([x, z, radius]) => {
+      const d = ((x - r.x) * toEye.x + (z - r.z) * toEye.z) / (toEye.x ** 2 + toEye.z ** 2);
+      return d > 0 && d < 1 && Math.hypot(x - r.x - d * toEye.x, z - r.z - d * toEye.z) < radius;
+    });
+    expect(hits.length).toBeGreaterThan(0);
+    expect(toEye.y).toBeGreaterThan(4);
+    j.look = j.tilt = 0;
+    j.frame(camera, horse);
+    expect(camera.position.y - horse.position.y).toBeCloseTo(1.49, 6);
+    visit(j, 'halt', 3.4);
+    horse.position.set(j.ride.x, 0, j.ride.z);
+    j.frame(camera, horse);
+    expect(camera.position.y).toBeCloseTo(1.49, 6);
+  });
+
   it('checks both sides and refuses an occupied landing', () => {
     const r = new Ride([]);
     expect(r.landing()).toBe(true);
