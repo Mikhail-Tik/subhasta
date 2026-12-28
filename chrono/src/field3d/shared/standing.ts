@@ -18,8 +18,8 @@ export const SETTLE = { after: 1.5, spread: 12, takes: 5, before: 2, gather: 7 }
 export const HIND = { from: 45, more: 75, left: 0.4, right: 0.8, up: 0.035, fore: 0.07, toe: 0.62, croup: 0.036, over: 0.022, takes: 1.1 } as const;
 /** how far from square a hoof may stand, m, and how high it is lifted to be set elsewhere, m; s for one foot */
 export const SHIFT = { by: 0.075, lift: 0.055, takes: 0.7 } as const;
-/** the horse that paws: how many of a hundred do; every how many s, strokes, s for one */
-export const PAWS = { of: 0.1, from: 28, more: 40, strokes: 3, beat: 1.1, up: 0.24, fore: 0.26 } as const;
+/** the horse that paws: how many of a hundred do; every how many s, strokes, s for one; s it takes to put its slack leg down first */
+export const PAWS = { of: 0.1, from: 28, more: 40, strokes: 3, beat: 1.1, first: 0.8, up: 0.24, fore: 0.26 } as const;
 /** the neck: down (−) or up, rad: the horse's own, and from spell to spell; aside; the toss of the head */
 export const NECK = { low: -0.3, high: 0.06, by: 0.11, down: -0.44, up: 0.15, aside: 0.42, from: 9, more: 17, takes: 1.8 } as const;
 export const TOSS = { from: 40, more: 90, lasts: 1.9, beat: 1.7, by: 0.15 } as const;
@@ -43,13 +43,15 @@ export function settled(time: number, from: number, to: number, seed: number): n
 
 export interface Legs { /** fore left, fore right, hind left, hind right: the hoof's way from its square place — forward, aside, up, m — and how far on its toe, 0…1 */ feet: { fore: number; aside: number; up: number; toe: number }[]; /** the slack of the hind legs, 0…1: left, right */ slack: [number, number] }
 const side = (seed: number, n: number): number => { const h = lot(seed, 29.3, n); return h < HIND.left ? 0 : h < HIND.right ? 1 : 2; };
+const digs = (seed: number): boolean => hash11(seed * 67.1) < PAWS.of;
 /** The four feet at rest, `rest` far settled. */
 export function legsAt(time: number, seed: number, rest: number): Legs {
   const S = HIND, q = spell(time, seed, 17.3, S.from, S.more), was = side(seed, q.n - 1), now = side(seed, q.n);
   /* the slack foot comes down, the feet are set elsewhere one after another, then the other goes slack */
+  const P = PAWS, p = spell(time, seed, 71.1, P.from, P.more), all = P.first + P.strokes * P.beat, stands = digs(seed) ? 1 - smooth(p.t / P.first) * (1 - smooth((p.t - all) / P.first)) : 1;
   const slackOf = (k: number): number => {
     const goes = was === k ? 1 - smooth(q.t / S.takes) : 0, comes = now === k ? smooth((q.t - S.takes - 4 * SHIFT.takes) / S.takes) : 0;
-    return Math.max(goes, comes) * smooth(rest * 2 - 1);
+    return Math.max(goes, comes) * smooth(rest * 2 - 1) * stands;
   };
   const slack: [number, number] = [slackOf(0), slackOf(1)];
   const feet = [0, 1, 2, 3].map((i) => {
@@ -57,13 +59,10 @@ export function legsAt(time: number, seed: number, rest: number): Legs {
     /* off its square place in the first half of the settling, foot after foot, and back in the last */
     const set = clamp(rest * 8 - i), w = smooth(set), lift = Math.max(Math.sin(Math.PI * k) * w, Math.sin(Math.PI * set)) * SHIFT.lift, z = i > 1 ? slack[i - 2]! : 0;
     let fore = mix(h(q.n - 1, 43.7), h(q.n, 43.7), e) * w + S.fore * z, aside = mix(h(q.n - 1, 61.3), h(q.n, 61.3), e) * 0.45 * w, up = Math.max(lift, z * S.up), toe = z;
-    if (i < 2) {
-      const P = PAWS, p = spell(time, seed, 71.1, P.from, P.more);
-      if (hash11(seed * 67.1) < P.of && (hash11(seed * 83.3) < 0.5 ? 0 : 1) === i && p.t < P.strokes * P.beat) {
-        const s = p.t / P.beat - Math.floor(p.t / P.beat), r = smooth(rest * 4 - 3);
-        up = Math.max(up, P.up * smooth(s / 0.32) * (1 - smooth((s - 0.4) / 0.2)) * r);
-        fore += P.fore * smooth((s - 0.1) / 0.4) * (1 - smooth((s - 0.6) / 0.36)) * r; toe = Math.max(toe, smooth(s / 0.3) * (1 - smooth((s - 0.4) / 0.2)) * r);
-      }
+    if (i < 2 && digs(seed) && (hash11(seed * 83.3) < 0.5 ? 0 : 1) === i && p.t > P.first && p.t < all) {
+      const u = (p.t - P.first) / P.beat, s = u - Math.floor(u), r = smooth(rest * 4 - 3), down = 1 - smooth((s - 0.4) / 0.2);
+      up = Math.max(up, P.up * smooth(s / 0.32) * down * r);
+      fore += P.fore * smooth((s - 0.1) / 0.4) * (1 - smooth((s - 0.6) / 0.36)) * r; toe = Math.max(toe, smooth(s / 0.3) * down * r);
     }
     return { fore, aside, up, toe };
   });
@@ -107,7 +106,9 @@ float stSide(float seed, float n) { float h = stLot(seed, 29.3, n); return h < $
 vec2 slackAt(float seed, float rest) {
   vec2 q = stSpell(seed, 17.3, ${f(S.from)}, ${f(S.more)}); float was = stSide(seed, q.x - 1.0), now = stSide(seed, q.x);
   float goes = 1.0 - stSmooth(q.y / ${f(S.takes)}), comes = stSmooth((q.y - ${f(S.takes + 4 * H.takes)}) / ${f(S.takes)});
-  return max(vec2(was < 0.5 ? goes : 0.0, was > 0.5 && was < 1.5 ? goes : 0.0), vec2(now < 0.5 ? comes : 0.0, now > 0.5 && now < 1.5 ? comes : 0.0)) * stSmooth(rest * 2.0 - 1.0);
+  float stands = 1.0;
+  if (hash11(seed * 67.1) < ${f(W.of)}) { float t = stSpell(seed, 71.1, ${f(W.from)}, ${f(W.more)}).y; stands = 1.0 - stSmooth(t / ${f(W.first)}) * (1.0 - stSmooth((t - ${f(W.first + W.strokes * W.beat)}) / ${f(W.first)})); }
+  return stands * max(vec2(was < 0.5 ? goes : 0.0, was > 0.5 && was < 1.5 ? goes : 0.0), vec2(now < 0.5 ? comes : 0.0, now > 0.5 && now < 1.5 ? comes : 0.0)) * stSmooth(rest * 2.0 - 1.0);
 }
 /* a foot at rest: forward, aside, up, on its toe */
 vec4 hoofAt(int leg, float seed, float rest, vec2 slack) {
@@ -117,8 +118,8 @@ vec4 hoofAt(int leg, float seed, float rest, vec2 slack) {
   vec4 r = vec4((mix(stLot(seed, ka, q.x - 1.0), stLot(seed, ka, q.x), e) * 2.0 - 1.0) * ${f(H.by)} * w + ${f(S.fore)} * z, (mix(stLot(seed, kb, q.x - 1.0), stLot(seed, kb, q.x), e) * 2.0 - 1.0) * ${f(H.by * 0.45)} * w, max(lift, z * ${f(S.up)}), z);
   if (leg < 2 && hash11(seed * 67.1) < ${f(W.of)} && (hash11(seed * 83.3) < 0.5 ? 0 : 1) == leg) {
     vec2 p = stSpell(seed, 71.1, ${f(W.from)}, ${f(W.more)});
-    if (p.y < ${f(W.strokes * W.beat)}) {
-      float s = fract(p.y / ${f(W.beat)}), g = stSmooth(rest * 4.0 - 3.0), down = 1.0 - stSmooth((s - 0.4) / 0.2);
+    if (p.y > ${f(W.first)} && p.y < ${f(W.first + W.strokes * W.beat)}) {
+      float s = fract((p.y - ${f(W.first)}) / ${f(W.beat)}), g = stSmooth(rest * 4.0 - 3.0), down = 1.0 - stSmooth((s - 0.4) / 0.2);
       r.z = max(r.z, ${f(W.up)} * stSmooth(s / 0.32) * down * g);
       r.x += ${f(W.fore)} * stSmooth((s - 0.1) / 0.4) * (1.0 - stSmooth((s - 0.6) / 0.36)) * g; r.w = max(r.w, stSmooth(s / 0.3) * down * g);
     }
