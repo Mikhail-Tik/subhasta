@@ -868,12 +868,22 @@ export function kerchief(face: Face, seed: number, pad = 0): THREE.BufferGeometr
   }, (u, v) => 0.84 + 0.12 * ply(v * 12 + (side > 0 ? u : 1 - u) * 5) + 0.06 * smooth(0, 0.2, v), { open: true }));
   const back = [[-0.01, 0.119], [-0.07, 0.112], [-0.12, 0.105], [-0.155, 0.112 + 0.6 * pad], [-0.19, 0.134 + pad], [-0.25, 0.163 + pad], [-0.32, 0.179 + pad], [-0.4, 0.183 + pad]] as const;
   const lies = (y: number): number => { let i = 1; while (i < back.length - 1 && back[i]![0]! > y) i++; const [y0, z0] = back[i - 1]!, [y1, z1] = back[i]!; return z0! + (z1! - z0!) * smooth(0, 1, (y0! - y) / (y0! - y1!)); };
-  out.push(surface(10, 10, (u, v) => {
+  /* P-17: the cloth's folds on the back, fanning from where the two sides are drawn round the neck to the knot: a ridge and a hollow
+     each, deepest a hand below the nape, gone at the point; a soft roll where the cloth turns from the head onto the back; and the
+     hem, a rolled edge a little thicker and darker, along the triangle's two sides (smooth, it read as plaster from behind) */
+  const fold = (x: number, v: number): number => Math.sin(Math.atan2(x * (1.1 - 0.6 * v), v + 0.32) * 9 + 1.3 * ply(v * 5) + seed) * smooth(0.06, 0.4, v) * (1 - smooth(0.7, 0.98, v));
+  out.push(surface(18, 22, (u, v) => {
     /* round the back of the head and the neck between the two sides, then flat on the back */
     const x = u * 2 - 1, half = 0.15 * (1 - smooth(0.5, 1, v) ** 1.15) + 0.002, flat = smooth(0.34, 0.6, v), a = x * 1.42, y = -0.02 - 0.35 * v - 0.03 * x * x * (1 - v), z = lies(y);
-    const ring = 0.92 + 0.08 * smooth(0, 0.16, v), wide = (0.09 - 0.012 * smooth(0, 0.35, v)) * ring, ripple = 0.004 * ply(x * 7 + v * 3) * smooth(0.05, 0.4, v);
-    return [wide * Math.sin(a) + (x * half - wide * Math.sin(a)) * flat, y, (0.012 + (z * ring - 0.012) * Math.cos(a)) * (1 - flat) + (z - 0.014 * x * x) * flat + ripple];
-  }, (u, v) => 0.86 + 0.16 * ply((u * 2 - 1) * 7 + v * 3), { open: true }));
+    /* (P-17: and up to the nape it lies under the cloth of the crown, coming out from under its edge: round the neck there it stood
+       off the head, and from behind the corner's top read as a collar on the head) */
+    /* (round the neck it is drawn in to the neck, the sides pulled forward to the knot: as wide as the head there, it stood on the
+       shoulders as a column) */
+    const under = 1 - smooth(0.14, 0.34, v), ring = (0.92 + 0.08 * smooth(0, 0.16, v)) * (1 - 0.1 * under), neck = 1 - 0.2 * bell(v, 0.22, 0.13);
+    const wide = (0.09 - 0.012 * smooth(0, 0.35, v)) * ring * neck, ripple = 0.0015 * ply(x * 13 + v * 7);
+    const drape = 0.008 * fold(x, v) + 0.0035 * bell(v, 0.12, 0.05) * (1 - 0.5 * x * x) + 0.0025 * smooth(0.86, 0.97, Math.abs(x)) * smooth(0.25, 0.4, v) + ripple;
+    return [wide * Math.sin(a) + (x * half - wide * Math.sin(a)) * flat, y, (0.012 + (z * ring - 0.012) * Math.cos(a)) * (1 - flat) + (z - 0.014 * x * x) * flat + drape];
+  }, (u, v) => { const x = u * 2 - 1; return (0.88 + 0.13 * fold(x, v) + 0.03 * ply(x * 13 + v * 7)) * (1 - 0.18 * smooth(0.88, 0.97, Math.abs(x)) * smooth(0.25, 0.4, v)); }, { open: true }));
   /* the corner on the back goes with the shoulders, not with the head */
   out[out.length - 1]!.userData.falls = true;
   /* the knot and its ends */
