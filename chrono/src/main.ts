@@ -13,11 +13,11 @@ import { openingWords } from './core/opening';
 import './ui/styles/fonts.css';
 import './ui/styles/film.css';
 import './ui/styles/depth.css';
-import { formatDual, isoToJdn, jdnToGregorian, jdnToIso } from './core/calendar';
+import { formatDual, formatDualDay, isoToJdn, jdnToGregorian, jdnToIso } from './core/calendar';
 import type { DayStory } from './data/eras/1812/daystory';
 import { Clock } from './core/clock';
 import { type Frame, sampleFrame } from './core/frame';
-import { dayOfDate, type EraIndex } from './core/era';
+import { dayOfDate, menAt, progressAt, type EraIndex } from './core/era';
 import { openEra } from './core/load';
 import { type EraCore, joinShelf, SHELF_NAMES, type Shelf, type ShelfName } from './core/shelves';
 import { FINDS } from './data/eras/page';
@@ -49,6 +49,8 @@ import { FrameGate } from './field3d/shared/frameGate';
 import { PALETTE } from './globe/tokens';
 import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
+import { Descent, type Stop, type StopText } from './ui/descent';
+import { rulesOn } from './core/shelves';
 import type { Contents } from './ui/contents';
 import { loadScenes, type SceneRecord } from './core/scenes';
 import { loadPictures, picturesOf, titleOf } from './core/pictures';
@@ -75,6 +77,7 @@ import type { TacticsPanel } from './ui/tactics';
 import { Timeline } from './ui/timeline';
 import './ui/styles/dock.css';
 import './ui/styles/knowledge.css';
+import './ui/styles/descent.css';
 import { fetchRetry } from './core/retry';
 import { drawNow } from './field3d/shared/quality';
 import { lessonWanted } from './lesson/wake';
@@ -620,6 +623,176 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     ...(grounds.length ? { ground: () => enterField(grounds[0]!.battleId, undefined, { ground: true }) } : {}),
   });
 
+  /* ───── A-37, a trial: the descent «от большого к малому» (ui/descent.ts) — one way down from the Earth of 1812 to a man at
+     Borodino, and back up the same way, on the page's own flights: the globe's free camera, the dive onto the measured ground, the
+     ground lesson's eyes. Opened by #spusk; the chapters and the film step back behind it (nothing closes) ───── */
+  /* the day; the globe's hour mid-morning, so that Europe and Russia lie in daylight with no glint of the sun on the sea (the field keeps
+     its own door: B-67, half past seven, the northern lunette behind Boguslavsky's guns) */
+  const SPUSK = { battle: 'borodino', jdn: 2383129, hour: 0.4, minute: 450 } as const;
+  let spuskDim: HTMLStyleElement | null = null;
+  let descent: Descent | null = null, spuskWait = 0;
+  const spuskDay = (): void => { wantPlay = false; clock.pause(); clock.scrubTo(ix.tOfDay(SPUSK.jdn + SPUSK.hour)); for (let i = 0; i < 200; i++) clock.update(0.05); };
+  const groundReady = (): boolean => !!ground && stage.battle?.id === SPUSK.battle && !!(ground as unknown as { ready?: boolean }).ready;
+  /* the stop's words: only what has a meaning at its height, each with where it comes from */
+  const spuskText = (stop: Stop): StopText => {
+    const day = SPUSK.jdn, iso = jdnToIso(day);
+    /* a source as a reader knows it: who wrote it and what it is (a diary, a letter), never the year of its modern edition */
+    const FORM: Record<string, string> = { diary: 'дневник', letter: 'письмо', memoir: 'воспоминания', record: 'указ', newspaper: 'газета', bulletin: 'бюллетень', report: 'донесение', print: 'гравюра', broadsheet: 'афиша', order: 'приказ' };
+    const whose = (id?: string, form?: string): string | undefined => {
+      const r = id ? ix.source(id) : undefined;
+      if (!r) return form ? FORM[form] : undefined;
+      const name = (r.authorOrInstitution || r.title).split(/[;(]/)[0]!.trim().slice(0, 48);
+      return form && FORM[form] ? `${name}, ${FORM[form]}` : name;
+    };
+    const dayOf = (d: string): string => formatDualDay(d, '').replace(/\s*1812\s*$/, '');
+    if (stop === 'earth') {
+      const rulers = [...ix.roster.values()].filter((p) => rulesOn(p, day, isoToJdn)).map((p) => p.short);
+      const nodes = ix.pkg.synchrony ?? [];
+      /* that day in Moscow, in the words written on it; and what people wrote elsewhere in the days just before, each with its own date */
+      const moscow = nodes.find((n) => n.date.start === iso && n.regionId === 'moscow' && (n.form === 'diary' || n.form === 'letter'));
+      const near = nodes.filter((n) => !['army', 'moscow', 'province'].includes(n.regionId) && n.kind === 'witness' && ['letter', 'diary', 'memoir'].includes(n.form ?? '')
+        && isoToJdn(n.date.start) <= day && isoToJdn(n.date.start) >= day - 10).sort((x, y) => isoToJdn(y.date.start) - isoToJdn(x.date.start));
+      const others = near.filter((n, i) => near.findIndex((m) => m.regionId === n.regionId) === i).slice(0, 2);
+      const place = (n: (typeof nodes)[number]): string => ix.pkg.regions.find((r) => r.id === n.regionId)?.name ?? '';
+      return { big: '1812', small: [
+        { text: '26 августа (7 сентября). У Бородина начинается сражение.' },
+        ...(rulers.length ? [{ text: `Правят: ${rulers.slice(0, 5).join(', ')}.` }] : []),
+        ...(moscow ? [{ text: `Москва, в тот же день: ${moscow.headline}`, source: whose(moscow.provenance?.sourceId, moscow.form) }] : []),
+        ...others.map((n) => ({ text: `${place(n)}, ${dayOf(n.date.start)}: ${n.headline}`, source: whose(n.provenance?.sourceId, n.form) })),
+      ] };
+    }
+    if (stop === 'country') {
+      const ga = ix.tracks.find((t) => t.id === 'grande-armee-1-in'), p = ga ? progressAt(ga, day) : -1;
+      const men = ga && p >= 0 && p <= 1 ? Math.round(menAt(ga, p) / 1000) * 1000 : 0, first = ga?.strength?.[0]?.men ?? 0;
+      const ru = ix.pkg.forces?.find((f) => f.id === 'ru-main')?.strength?.[0];
+      return { big: 'Россия', small: [
+        { text: 'Ширина ленты — число людей.' },
+        ...(men && first ? [{ text: `Армия Наполеона: у Немана ${first.toLocaleString('ru-RU')}, у Бородина около ${men.toLocaleString('ru-RU')}.`, source: 'Ш. Ж. Минар, карта похода, 1869' }] : []),
+        ...(ru?.men ? [{ text: `У Кутузова — около ${ru.men.toLocaleString('ru-RU')}.`, source: whose(ru.provenance.sourceId) }] : []),
+        /* the town the armies walk to, as one who saw it before the fire put it (a witness's round figure, not a count) */
+        { text: 'Москва впереди: «в ней было триста тысяч населения».', source: 'Л.-Ф.-Ж. де Боссе, префект двора Наполеона; приведено: «История русской архитектуры», т. 14, с. 90' },
+      ] };
+    }
+    const b = ix.battles.get(SPUSK.battle);
+    if (stop === 'field') return { big: 'Бородино', small: [{ text: `${b?.name ?? 'Бородинское сражение'}. Рельеф — по съёмке, войска — по часам боя.` }] };
+    /* B-67: the ground's own door on foot (data/eras/index.ts): inside the northern lunette, behind the guns, at half past seven */
+    return { big: 'Человек', small: [
+      { text: 'Северный люнет флешей, 07:30. За орудиями полковника Богуславского, рядом гренадеры Воронцова.', source: 'по записи поля: М. И. Богданович, т. 2, с. 178; Н. А. Новицкий, 1902' },
+      { text: 'Дальше — пешком, куда захотите.' },
+    ] };
+  };
+  const spuskSay = (stop: Stop): void => { descent?.say(spuskText(stop)); };
+  /** The descent's passes between two heights go through the same smoke and cloud as the fall: on the way up its billows draw away
+   *  from the eye; it thins as soon as the camera is high enough (`until`), or after `max` ms at most. */
+  let spuskLast: Stop | null = null;
+  let spuskVeil: HTMLDivElement | null = null;
+  const spuskCloud = (up: boolean, until: () => boolean, max: number, fade = 420): void => {
+    if (still()) return;
+    /* its own cloud, not the page's haze: the page thins its haze when a place draws, and that must not cut this pass short */
+    spuskVeil?.remove();
+    const c = spuskVeil = document.createElement('div');
+    c.className = 'cg-cloud cg-ds-veil' + (up ? ' cg-cloud-up' : '');
+    c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0';
+    document.body.append(c);
+    c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fade, easing: 'ease-in', fill: 'forwards' });
+    const t0 = performance.now();
+    const tick = (): void => {
+      if (spuskVeil !== c) return;
+      if (performance.now() - t0 > 700 && (until() || performance.now() - t0 > max)) {
+        spuskVeil = null;
+        c.getAnimations().forEach((x) => x.cancel());
+        c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1300, easing: 'ease-out', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove());
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  /** While the ground is still coming in under the cloud of the fall, the cloud is the battle's: far flashes of the guns in it. */
+  const spuskFlashes = (): void => {
+    const c = cloud;
+    if (!c || still() || c.querySelector('.cg-ds-flash')) return;
+    for (let i = 0; i < 5; i++) {
+      const f = document.createElement('i');
+      f.className = 'cg-ds-flash';
+      f.style.cssText = `left:${12 + ((i * 37) % 76)}%;top:${30 + ((i * 53) % 50)}%;animation-delay:${(i * 1.37) % 4.1}s`;
+      c.append(f);
+    }
+  };
+  const spuskGo = (stop: Stop): void => {
+    if (!descent) return;
+    clearInterval(spuskWait); descent.wait(false);
+    const last = spuskLast; spuskLast = stop;
+    shell.element.classList.toggle('cg-spusk-ground', stop === 'field' || stop === 'person');
+    document.documentElement.classList.toggle('cg-spusk-man', stop === 'person');
+    if (stop === 'earth' || stop === 'country') {
+      const was = !!(ground || stage.battle);
+      /* up from the field: through the same cloud, until the globe is high over Russia; the cloud is on the screen before the
+         ground is let go (letting it go is a moment's work that holds the page), so no bare frame is seen between */
+      let left = false;
+      if (was) spuskCloud(true, () => left && (stage.freeHeight ?? 0) > 650, 6000, 160);
+      const up = (): void => {
+        if (descent?.stop !== stop) return;
+        if (was) { leaveField(); left = true; }
+        spuskDay(); stage.release();
+        stage.minard = stop === 'country';
+        const fly = (): void => { if (stop === 'earth') stage.flyFree(47, 12, 9800, 0, 0); else stage.flyFree(56.6, 31.8, 1600, 28, 0); dirty = true; };
+        fly();
+        /* off the ground the page's own rise takes the camera for a moment: the stop's height is asked again once it has */
+        if (was) setTimeout(() => { if (descent?.stop === stop) fly(); }, 1400);
+        spuskSay(stop); dirty = true;
+      };
+      spuskSay(stop);
+      if (was) window.setTimeout(up, 260); else up();
+      return;
+    }
+    stage.minard = false;
+    /* the field and the man wait on the ground: it comes in once, then the eyes go up and down on it */
+    const onGround = (): void => {
+      if (!descent || descent.stop !== stop) return;
+      /* the field: above the flèches, looking from the northern lunette the way its gunners look, toward Shevardino and the French;
+         the man: on foot in the lunette itself (the route's own door). Up and down between them by the ground's own curve. */
+      if (stop === 'field') {
+        const door = routes.find((r) => r.id === SPUSK.battle)?.eye;
+        if (door) { const b = door.bearing * Math.PI / 180; ground?.orbitAt(door.x + Math.sin(b) * 320, door.z - Math.cos(b) * 320, 1250, 27, door.bearing); }
+        /* up from the man: the eye rises out of the lunette through the guns' smoke, never past one puff seen at its edge */
+        if (last === 'person') spuskCloud(true, () => { const p = ground?.pose; return !p || p.y - p.ly > 250; }, 7000);
+      }
+      else { if (last === 'field') spuskCloud(false, () => false, 1500); ground?.returnToStreet(); }
+      spuskSay(stop); dirty = true;
+    };
+    if (groundReady()) { onGround(); return; }
+    descent.wait(true); spuskSay(stop);
+    if (!(ground && stage.battle?.id === SPUSK.battle)) enterField(SPUSK.battle, undefined, { ground: true, minute: SPUSK.minute });
+    window.setTimeout(spuskFlashes, 1600);
+    spuskWait = window.setInterval(() => { if (groundReady()) { clearInterval(spuskWait); descent?.wait(false); onGround(); } }, 400);
+  };
+  const startSpusk = (): void => {
+    if (descent) { spuskGo(descent.stop); return; }
+    descent = new Descent(shell.element, { go: spuskGo, leave: () => stopSpusk() });
+    shell.element.classList.add('cg-spusk'); document.documentElement.classList.add('cg-spusk-on'); stage.descent = true; arcs.set(null, []);
+    /* only what is of the year stands forward: the chapters and battles of other years, and doors to other years, a step back */
+    const year = (iso?: string): number => Number((iso ?? '').slice(0, 4));
+    const far = ix.chapters.map((c, i) => ({ c, i })).filter(({ c }) => !(year(c.date.start) <= 1812 && year(c.date.end ?? c.date.start) >= 1812 && isoToJdn(c.date.start) <= SPUSK.jdn));
+    const farBattles = [...ix.fields.values()].filter((b) => year(b.date.start) !== 1812 || isoToJdn(b.date.start) > SPUSK.jdn);
+    spuskDim = document.createElement('style');
+    spuskDim.textContent = [...far.map(({ i }) => `.cg-spot[data-chapter="${i}"]`), ...farBattles.map((b) => `.cg-spot[data-battle="${b.id}"]`), '.cg-pin[data-year]:not([data-year="1812"])', '.cg-fig-scene'].map((q) => `${q}:is(.cg-spot-on,.cg-pin-on,.cg-fig-on)`)
+      .map((q) => `:root.cg-spusk-on ${q}`).join(',') + '{opacity:.16!important;transition:opacity .6s}';
+    document.head.append(spuskDim);
+    void ix.need(...SHELF_NAMES).then(() => { if (descent) spuskSay(descent.stop); });
+    spuskGo('earth');
+  };
+  const stopSpusk = (): void => {
+    spuskVeil?.remove(); spuskVeil = null;
+    if (!descent) return;
+    clearInterval(spuskWait);
+    descent.dispose(); descent = null; stage.minard = false; stage.descent = false;
+    shell.element.classList.remove('cg-spusk', 'cg-spusk-ground'); document.documentElement.classList.remove('cg-spusk-on', 'cg-spusk-man'); spuskDim?.remove(); spuskDim = null;
+    if (location.hash === '#spusk') history.replaceState(null, '', location.pathname + location.search);
+    dirty = true;
+  };
+
   /* ───── «Связи» and the questions between the scenes (ui/links.ts, ui/pause.ts, globe/arcs.ts): everything they need of the page
      is here — the tab in the dock is the coordinator's to wire (links.show / links.toggle / pauses.enabled) ───── */
   const arcs = new Arcs();
@@ -1121,7 +1294,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const door = shell.element.querySelector<HTMLElement>('.cg-entry'), camTab = shell.element.querySelector<HTMLElement>('.cg-chip-alt');
     /* C-32: the story's own panel over the globe: no flag or name under it */
     const film = shell.element.querySelector<HTMLElement>('.cg-story-film .cg-sf');
-    for (const el of [film, altimeter.element, fieldBar.strip, links?.element, pauses?.element, globeRibbon.shown ? globeRibbon.element : null, door, camTab]) {
+    /* A-37: the descent's rail and its words */
+    for (const el of [descent?.element ?? null, film, altimeter.element, fieldBar.strip, links?.element, pauses?.element, globeRibbon.shown ? globeRibbon.element : null, door, camTab]) {
       if (!el || el.hidden) continue;
       const b = el.getBoundingClientRect();
       if (b.width) boxes.push({ x: b.left - 8, y: b.top - 6, w: b.width + 16, h: b.height + 12 });
@@ -1764,12 +1938,14 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     });
   }
   window.addEventListener('hashchange', () => {
+    if (location.hash === '#spusk') { void ensureGlobe().then(startSpusk); return; }
     if (routeAt(location.hash) || /^#(ground|scene|plan|film|read|day)-/.test(location.hash)) {
       cancelSwitch();
       openAddress();
     } else if (paris || pending) showGlobe();
   });
-  openAddress();
+  if (location.hash === '#spusk') void ensureGlobe().then(() => { const go = (): void => { if (firstFrame) startSpusk(); else setTimeout(go, 300); }; go(); });
+  else openAddress();
 
   /* ───────── the lesson mode (lesson/host.ts): what a route asks of the page, each the page's own act ───────── */
   const hhmmOf = (m: number): string => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}${String(Math.floor(m) % 60).padStart(2, '0')}`;
