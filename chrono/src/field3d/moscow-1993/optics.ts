@@ -35,9 +35,9 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
   const view=new T.WebGLRenderTarget(1,1,{samples:4,colorSpace:T.SRGBColorSpace,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)});
   const pixel=new T.Vector2();
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    uniforms:{plate:{value:view.texture},depthMap:{value:view.depthTexture},pixel:{value:pixel}},
+    uniforms:{focus:{value:0},plate:{value:view.texture},depthMap:{value:view.depthTexture},pixel:{value:pixel}},
     vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-    fragmentShader:`uniform sampler2D plate,depthMap;uniform vec2 pixel;varying vec2 v;
+    fragmentShader:`uniform float focus; uniform sampler2D plate,depthMap;uniform vec2 pixel;varying vec2 v;
       float metres(vec2 uv){return .13/(1.-.99989167*texture2D(depthMap,uv).r);}
       void main(){
         vec3 c=texture2D(plate,v).rgb;
@@ -56,6 +56,19 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
         }
         c=mix(c,soft/6.,.54*(1.-smoothstep(1.,3.2,z)));
         c*=1.-.12*shade;
+        if(focus>0. && z>focus*1.19){
+          float blur=1.-focus/z;
+          vec3 pool=vec3(0.);
+          float total=0.;
+          for(int j=0;j<24;j++){
+            float angle=2.4*float(j)+grain*.42;
+            vec2 offset=vec2(sin(angle),cos(angle))*vec2(pixel.x/pixel.y,1.)*sqrt(float(j)+.5)*.004*blur;
+            float weight=step(focus*1.15,metres(v+offset));
+            pool+=texture2D(plate,v+offset).rgb*weight;
+            total+=weight;
+          }
+          c=mix(c,pool/max(1.,total),smoothstep(.19,.43,blur)*step(1.,total));
+        }
         c+=halo*.021;
         // Fine exhaust haze over the road, with warm light from the east.
         float mist=.095*smoothstep(8.,39.,z)*(1.-smoothstep(40.,158.,z));
@@ -71,7 +84,8 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
   }));
   quad.frustumCulled=false;
   renderer.info.autoReset=false;
-  return (camera:T.Camera)=>{
+  return (camera:T.Camera,focus=0)=>{
+    quad.material.uniforms.focus.value=focus;
     const {width,height}=renderer.domElement;
     view.setSize(width,height);
     pixel.set(1/width,1/height);
@@ -79,4 +93,17 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
     renderer.setRenderTarget(view); renderer.render(scene,camera);
     renderer.setRenderTarget(null); renderer.render(quad,camera);
   };
+}
+
+// Photographic details use the same camera and faces as the main view.
+export function lookAtFace(scene:T.Scene,camera:T.PerspectiveCamera,id:number){
+  const joint=scene.getObjectByName('witness-'+id)!;
+  const target=joint.localToWorld(new T.Vector3(0,.098,-.035));
+  const direction=new T.Vector3(0,.04,-1).applyQuaternion(joint.getWorldQuaternion(new T.Quaternion()));
+  direction.y=.064;
+  direction.applyAxisAngle(new T.Vector3(0,1,0),id===3?-.39:id===4?.4:.38);
+  camera.position.copy(target).addScaledVector(direction,.83);
+  camera.lookAt(target.x,target.y-.027,target.z);
+  camera.fov=28;
+  camera.updateProjectionMatrix();
 }

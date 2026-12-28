@@ -8,7 +8,7 @@ export function random(seed: number) {
 }
 export const tint = (color: number, light: number) => new T.Color(color).multiplyScalar(light).getHex();
 const cube = new T.BoxGeometry(), origin: Point = [0, 0, 0], unit: Point = [1, 1, 1];
-const plain = new T.MeshStandardMaterial({ vertexColors: true, roughness: .82, side: T.DoubleSide });
+export const plain = new T.MeshStandardMaterial({ vertexColors: true, roughness: .82, side: T.DoubleSide });
 // A coarse grain fixed in object space keeps cloth and dusty armour from
 // looking like polished plastic and stays attached when a person turns.
 plain.onBeforeCompile=shader=>{

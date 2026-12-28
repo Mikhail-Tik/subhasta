@@ -3,7 +3,7 @@ import { PRODUCT_NAME } from '../../brand';
 import { armour } from './armour';
 import { bank, house } from './house';
 import { bridge } from './bridge';
-import { daylight } from './optics';
+import { daylight, lookAtFace } from './optics';
 import { smoke, discharge } from './smoke';
 import { witnesses } from './witnesses';
 import { bridgeSound } from './sound';
@@ -15,7 +15,7 @@ const play=document.querySelector<HTMLButtonElement>('#play')!;
 const about=document.querySelector('dialog')!;
 document.querySelector<HTMLButtonElement>('#about')!.onclick=()=>about.showModal();
 const renderer=new T.WebGLRenderer({canvas,alpha:false});
-const camera=new T.PerspectiveCamera(28.8,16/9,.13,1200);
+const camera=new T.PerspectiveCamera(34,16/9,.13,1200);
 const scene=new T.Scene();
 const draw=daylight(scene,renderer);
 house(scene); bank(scene); bridge(scene);
@@ -24,22 +24,24 @@ const move=witnesses(scene);
 const tanks=armour(scene), shot=discharge(scene,tanks.muzzle);
 let position=0;
 
-function render(t:number){
+function render(t:number,id=0){
   position=t;
   const {seconds,elapsed}=moment(t);
+  camera.fov=34; camera.updateProjectionMatrix();
   camera.position.set(0,1.65,0);
-  camera.rotation.x=.082;
+  camera.rotation.set(.066,0,0);
   billow(seconds);
   move(seconds);
   tanks.update(elapsed);
   shot(elapsed);
-  draw(camera);
+  if(id)lookAtFace(scene,camera,id);
+  draw(camera,id?.83:0);
   const {calls,triangles}=renderer.info.render;
   return {calls,triangles};
 }
 function resize(){
   camera.aspect=innerWidth/innerHeight;
-  camera.fov=2*Math.atan(Math.tan(14.4*Math.PI/180)*Math.max(1,1.52/camera.aspect))*180/Math.PI;
+  camera.fov=2*Math.atan(Math.tan(17*Math.PI/180)*Math.max(1,1.52/camera.aspect))*180/Math.PI;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth,innerHeight,false);
   render(position);
