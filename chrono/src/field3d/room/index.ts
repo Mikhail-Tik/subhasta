@@ -585,8 +585,14 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     const road=arrivalShot?.trip;
     if (!who || !a) { road?.address(''); talkWith = null; ui.talk(null); heed?.address(null); dirty = true; return; }
     heed?.address(who.id);
-    road?.address(who.id,a.reply.length+(a.question?.line.length??0));
-    ui.talk(road?{...a,who:a.who+' · реконструкция'}:a, { source: () => showCard(who, true), close: () => {endTalk();road?.depart();}, report: () => openDesk(who) });
+    if (road) {
+      road.address(who.id, a.reply.length + (a.question?.line.length ?? 0));
+      ui.talk({ ...a, who: a.who + ' · реконструкция' }, {
+        source: () => showCard(who, true),
+        close: () => { endTalk(); road.depart(); },
+        report: () => openDesk(who),
+      });
+    } else ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => openDesk(who) });
     dirty = true;
   };
   const endTalk = (): void => { if (talkWith) { left.add(talkWith.id); talkWith = null; talkView(); } };
