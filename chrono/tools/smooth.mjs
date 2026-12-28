@@ -13,6 +13,7 @@
 
    Usage, after `npm run pack`:
      CHROME_PATH=/path/to/chromium node tools/smooth.mjs [--set 1|2|3|halls] [--size 1920x1080 | --phone] [--out now.json] [--against before.json]
+     CHROME_PATH=/path/to/chromium node tools/smooth.mjs --set frame --scene kyiv-988 [--shot view.jpg]
      npm run showing   (= --set showing, D-63): the 1812 showcase before a showing — the first load, Borodino's plan and ground,
                        Moscow's ground and the five 1812 scenes, each entered and walked, with errors; a table, green or red
    The WebGL calls that hold the page's thread on any GPU are timed one by one as well: sending pictures and buffers (upload,
@@ -86,6 +87,10 @@ await page.addInitScript(() => {
     read(from) { return { frames: [...frames.values()].filter((f) => f.ts >= from).sort((a, b) => a.ts - b.ts), longs: longs.filter((l) => l[0] >= from), calls: calls.filter((c) => c[0] >= from) }; },
   };
   try { new PerformanceObserver((l) => { for (const e of l.getEntries()) longs.push([e.startTime, e.duration]); }).observe({ type: 'longtask', buffered: true }); } catch { /* none here */ }
+});
+if (set === 'frame') await page.addInitScript(() => {
+  localStorage.setItem('cg-ground-quality', 'high');
+  localStorage.setItem('cg-fixed-resolution', '1');
 });
 const problems = [];
 page.on('pageerror', (e) => problems.push(`page error: ${String(e).slice(0, 200)}`));
@@ -211,7 +216,22 @@ const battle = async (id) => {
     await page.keyboard.press('KeyF'); await settle(1000);
   });
 };
-if (set === '1') {
+if (set === 'frame') {
+  page.setDefaultTimeout(900000); // software rendering of the fixed 1080p frame can take seconds per draw
+  // Time entry separately. Count actual draws, including the expensive ones, even on a software renderer.
+  const id = arg('--scene', ''), shot = arg('--shot', ''), key = `1:1 ${id}: frame`;
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('--scene <id> is required');
+  await inScene(id);
+  await until(() => document.querySelector('.rm-host canvas')?.dataset.arriving === 'false');
+  if (shot) await page.screenshot({ path: shot, quality: 96, type: 'jpeg' });
+  await path(key, async () => {
+    const start = await page.evaluate(() => Number(document.querySelector('.rm-host canvas').dataset.frame));
+    await until((n) => Number(document.querySelector('.rm-host canvas')?.dataset.frame) >= n, start + 40);
+  });
+  const r = results[key], d = r?.drawn, why = overBudget(d);
+  console.log('frame', d, why);
+  if (!d || why.length || problems.length || results[`1:1 ${id}: in`]?.error || r.error || r.frames < 40 || r.code.p95 > 16.7) process.exitCode = 1;
+} else if (set === '1') {
 await path('globe, still', () => settle(4000));
 await path('globe, spun', async () => { await drag(size[0] * 0.3, 0, 30, 3000); await drag(-size[0] * 0.3, size[1] * 0.05, 30, 3000); await settle(800); });
 await path('globe, zoomed in and out', async () => {
