@@ -562,7 +562,7 @@ export class Bench {
     else { const p = V(0, 0, 0).setFromMatrixPosition(this.R.held('rim', this.m)); this.flaskM.makeTranslation(p.x, p.y - NECK, p.z); }
     set(th.flask!, this.flaskM); th.flask!.visible = v.place !== 'gone';
     /* the tip: on the neck, then lying in the pan by the ball */
-    if (v.sealed) set(th.tip!, this.flaskM); else set(th.tip!, this.m.makeRotationZ(1.45).setPosition(this.pan(1).add(V(BREAK, .0045, .050))));
+    if (v.sealed) set(th.tip!, this.flaskM); else { /* wherever the vessel goes, its tip goes too: beside it, or in the same fingers */ const c = V(0, 0, 0).setFromMatrixPosition(this.flaskM); set(th.tip!, v.place === 'hand' ? this.m.makeRotationZ(.35).setPosition(c.add(V(.030, -.012, .006))) : this.m.makeRotationZ(1.45).setPosition(c.add(V(BREAK, .0045 - BALL, .050)))); }
     th.tip!.visible = v.place !== 'gone' || tr.tip;
     th.shards!.visible = this.broke >= 0; set(th.shards!, this.m.makeTranslation(this.coals.x, this.coals.y, this.coals.z));
     const c = V(0, 0, 0).setFromMatrixPosition(this.flaskM);
@@ -610,7 +610,7 @@ export class Bench {
     if (v.place === 'gone') { w.say(l.burst); return; }
     if (t.given && v.place !== 'hand' && v.place !== 'coals' && v.place !== 'pan') {
       const raw = t.ofMix('raw'), fired = t.ofMix('fired'), mine = t.ofMix('answer');
-      if (mine) { this.asked += dt; w.say(this.asked > 8 ? l.exam : mine.grains === t.given.copper ? l.right : l.wrong.replace('{n}', grains(t.given.copper))); return; }
+      if (mine) { this.asked += dt; w.say(this.asked > 8 ? l.exam : mine.touched ? l[mine.touched].replace('{n}', grains(t.given.copper)) : mine.grains === t.given.copper ? l.right : l.wrong.replace('{n}', grains(t.given.copper))); return; }
       this.asked = 0;
       w.say(fired && raw ? l.ask : t.place === 'coals' ? t.burnt > .25 ? l.turned : raw ? '' : l.unwritten
         : t.burnt > .02 ? here && t.level() !== null ? l.again : l.now : raw ? l.sand : here && t.level() !== null ? l.level : l.mixed);
@@ -631,7 +631,7 @@ export class Bench {
     if (first) s = l.fire;
     if (first && t.place === 'coals') s = t.burnt > .25 ? l.turned : '';
     if (first && t.burnt > .02 && t.place !== 'coals') s = here ? (t.level() !== null ? l.again : l.other) : l.same;
-    if (first && last) { this.asked += dt; s = last.grains > first.grains ? this.asked > 9 ? l.beside : l.more : last.grains < first.grains ? l.less : l.even; }
+    if (first && last) { this.asked += dt; s = last.grains > first.grains ? this.asked > 9 ? l.beside : t.burnt < .9 ? l.dull : l.more : last.grains < first.grains ? l.less : l.even; }
     w.say(s);
   }
   /** the figures by the pans, for the page to place: only what the viewer himself has laid there */

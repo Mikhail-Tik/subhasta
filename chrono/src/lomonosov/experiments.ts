@@ -21,9 +21,9 @@ export interface Experiment {
   mixed: number[];
   /** the weights that stand on the left pan at the start */
   start: Weight[];
-  say: Record<'start' | 'pour' | 'level' | 'fire' | 'turned' | 'unwritten' | 'same' | 'other' | 'again' | 'more' | 'less' | 'even'
+  say: Record<'start' | 'pour' | 'level' | 'fire' | 'turned' | 'unwritten' | 'same' | 'other' | 'again' | 'more' | 'dull' | 'less' | 'even'
     | 'beside' | 'closed' | 'scales' | 'heating' | 'partly' | 'cool' | 'steady' | 'tip' | 'rush' | 'gained' | 'burst' | 'another'
-    | 'calls' | 'mixed' | 'sand' | 'now' | 'ask' | 'right' | 'wrong' | 'exam', string>;
+    | 'calls' | 'mixed' | 'sand' | 'now' | 'ask' | 'right' | 'wrong' | 'added' | 'spilt' | 'exam', string>;
 }
 
 export const COPPER: Experiment = {
@@ -47,6 +47,7 @@ export const COPPER: Experiment = {
     other: 'Та же медь. Весы стоят не так, как раньше.',
     again: 'Снова ровно. Запишите и это.',
     more: 'Была медь, стал чёрный порошок. И он тяжелее. Откуда лишнее?',
+    dull: 'Медь потемнела. И она тяжелее. Откуда лишнее?',
     less: 'Стало меньше, чем было. Куда делось?',
     even: 'Сколько было, столько и стало.',
     beside: 'Рядом та же медь, запаянная в стекле.',
@@ -63,11 +64,13 @@ export const COPPER: Experiment = {
     another: 'Клементьев заплавил другой.',
     calls: 'Клементьев у очага что-то смешивает.',
     mixed: 'Клементьев смешал медь с песком и не говорит, чего сколько.',
-    sand: 'Песок не горит. Медь горит.',
+    sand: 'Песок в огне не изменится. А медь?',
     now: 'Сколько в чашке теперь?',
     ask: 'Сколько же здесь было меди? Положите столько гирь на левую чашу и запишите.',
     right: 'У Клементьева записано столько же. Песок вы не отделяли, медь выдал вес.',
     wrong: 'У Клементьева записано {n}.',
-    exam: 'Так звучит и задача на экзамене. Разбор: «Что здесь известно».',
+    added: 'У Клементьева записано {n}, но вы подсыпали меди из плошки.',
+    spilt: 'У Клементьева записано {n}, но часть просыпалась.',
+    exam: 'Похожие задачи бывают на экзамене. Разбор: «Что здесь известно».',
   },
 };

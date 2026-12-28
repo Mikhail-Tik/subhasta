@@ -215,8 +215,27 @@ describe('copper and sand: how much copper was there', () => {
     const t = new Trial(); round(t, 72, 14);
     expect(t.ofMix('fired')!.grains).toBeLessThan(118);
   });
-  test('the vessel of the exam: 12.8 g of copper, 1.12 l of oxygen', () => {
-    const cu = 12.8 / 64, o2 = 1.12 / 22.4, oxide = 2 * o2 * 80, left = (cu - 2 * o2) * 64;
-    expect(oxide).toBeCloseTo(8, 9); expect(left).toBeCloseTo(6.4, 9); expect(oxide + left).toBeCloseTo(12.8 + o2 * 32, 9);
+  test('the vessel of the exam: 6.4 g of copper, 2.24 l of oxygen, which is more than it needs', () => {
+    const cu = 6.4 / 64, o2 = 2.24 / 22.4, oxide = cu * 80, left = (o2 - cu / 2) * 32;
+    expect(left).toBeGreaterThan(0);                                  // short of oxygen, hot copper would make red Cu₂O of the black
+    expect(oxide).toBeCloseTo(8, 9); expect(left).toBeCloseTo(1.6, 9); expect(oxide + left).toBeCloseTo(6.4 + o2 * 32, 9);
+  });
+  test('copper added or spilt: the number is not blamed on the viewer', () => {
+    for (const how of ['added', 'spilt'] as const) {
+      const t = new Trial(); t.bring(72); if (how === 'added') { t.scoop(); t.pour(5, 'dish'); } else t.jolt('dish', 20);
+      const w = Math.round(t.load); t.put('pan'); weigh(t, w); run(t, 14); expect(t.note()).toMatchObject({ mix: 'raw' });
+      t.put('coals'); run(t, 90); t.put('slab'); run(t, 60); t.put('pan'); weigh(t, Math.round(t.load)); run(t, 14);
+      expect(t.note()).toMatchObject({ mix: 'fired' });
+      t.put('slab'); weigh(t, 72); expect(t.note()).toMatchObject({ touched: how, of: 72 });
+      expect(solved(t.notes)[0]).toMatch(how === 'added' ? /подсыпали/ : /просыпалась/); expect(solved(t.notes).join()).toContain('72 %');
+    }
+  });
+  test('the opened vessel takes its tip along: the next thing on the pan weighs only itself', () => {
+    const t = new Trial(); t.put('slab'); t.vessel.place = 'pan'; t.snap(); t.vessel.place = 'ring'; t.bring(72); t.put('pan'); weigh(t, 100); run(t, 14);
+    expect(t.level()).toBe(100);
+  });
+  test('topped up before the fire, the gain is counted from the last weighing', () => {
+    const t = new Trial(); charge(t, 60); weigh(t, 60); run(t, 12); t.note(); charge(t, 100); weigh(t, 100); run(t, 12); t.note();
+    expect(t.first()!.grains).toBe(100);
   });
 });
