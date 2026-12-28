@@ -103,6 +103,17 @@ export async function record(page,root) {
       '-f','s16le','-ar','24000','-ac','1','-i',join(dir,'track.pcm'),'-threads','3','-c:v','libx264','-preset','fast',
       '-crf','19','-maxrate','2950k','-bufsize','5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','96k',join(root,'put.mp4')],{stdio:'inherit'});
     if(out.status!==0)throw Error('ffmpeg failed');
+    // Preserve the start of every action and the peaks across its entire
+    // interval. The raw per-frame table stays in FRAMES for close inspection.
+    const intervals=report.actions.map(([i,action],index)=>{
+      const stop=report.actions[index+1]?.[0]??length;
+      const segment=rows.slice(i,stop);
+      return {at:i/fps,action,meeting:rows[i].meeting,frames:stop-i,
+        calls:Math.max(...segment.map(r=>r.calls)),triangles:Math.max(...segment.map(r=>r.triangles))};
+    });
+    const summary={fps,seconds:report.seconds,frames:length,maxCalls,maxTris,
+      peakCallsAt:rows.findIndex(r=>r.calls===maxCalls)/fps,peakTrisAt:rows.findIndex(r=>r.triangles===maxTris)/fps,intervals};
+    writeFileSync(join(root,'put.json'),JSON.stringify(summary,null,2)+'\n');
   }
   console.log({fps,length,maxCalls,maxTris});
   if(maxCalls>200||maxTris>3e6)throw Error('Journey budget exceeded');

@@ -235,7 +235,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     world.drawBody(w,base,turn,back,sunDir,phase,shoes+strap,wet);
     world.track.visible=s<148.3 || Math.abs(yaw)>1.23 || back;
     world.yard.visible=s>34&&s<140;
-    world.company(w);
+    world.company(w,sunDir);
     for(const site of world.sites)site.update(w);
     const opening=smooth(11.6,14.84,s);
     fog.far=332+(baseFog-332)*opening+618*sight;

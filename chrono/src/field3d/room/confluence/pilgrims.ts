@@ -54,16 +54,41 @@ export function pilgrims(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     const mesh=bathers(actors,frame,clock);
     mesh.castShadow=false;mesh.receiveShadow=false;
     const step=mesh.userData.step.value as THREE.Vector4;
-    const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1.21,.84),new THREE.ShaderMaterial({
-      vertexShader:'varying vec2 a;void main(){a=2.*uv-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:'varying vec2 a;void main(){gl_FragColor=vec4(.092,.053,.022,.61*(1.-smoothstep(.04,1.,dot(a,a))));}',
+    // The detailed directional shadow map ends at the bank. Up the hill use
+    // one decal with two contacts and a diffuse shadow in the sun direction.
+    const groundPlane=new THREE.Vector2(), shadowDir=new THREE.Vector2(), shoes=new THREE.Vector4();
+    const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.68,3.68).rotateX(-Math.PI/2),new THREE.ShaderMaterial({
+      uniforms:{groundPlane:{value:groundPlane},shadowDir:{value:shadowDir},shoes:{value:shoes}},
+      vertexShader:`
+        varying vec2 a;
+        uniform vec2 groundPlane,shadowDir;
+        void main(){
+          a=position.xz+.67*shadowDir;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(a.x,dot(a,groundPlane),a.y,1.);
+        }`,
+      fragmentShader:`
+        varying vec2 a;
+        uniform vec2 shadowDir;
+        uniform vec4 shoes;
+        float spot(vec2 d){return 1.-smoothstep(.025,1.,dot(d,d));}
+        void main(){
+          vec2 d=vec2(dot(a,shadowDir),dot(a,vec2(-shadowDir.y,shadowDir.x)));
+          float shade=.32*spot((d-vec2(.86,0.))/vec2(1.46,.42));
+          shade+=.29*spot(a/vec2(.44,.63));
+          shade+=.38*shoes.z*spot((a-vec2(shoes.x,shoes.y))/vec2(.19,.32));
+          shade+=.38*shoes.w*spot((a+vec2(shoes.x,shoes.y))/vec2(.19,.32));
+          gl_FragColor=vec4(.081,.047,.023,min(.76,shade));
+        }`,
       transparent:true,depthWrite:false,side:THREE.DoubleSide
     }));
-    shadow.rotation.x=-Math.PI/2;
     frame.add(shadow);
-    const offset=rand()*6.28, speed=(role==='race'?12.55:role==='rail'?5.63:8.61+.94*rand())*Math.sign(pace);
-    return (w:Walk)=>{
+    const offset=rand()*6.28, speed=(role==='race'?12.55:role==='rail'?5.63:8.61+.94*rand());
+    let last=0, activity=1;
+    return (w:Walk,sun:THREE.Vector3)=>{
       const t=w.time, ahead=Math.max(0,start-t-7);
+      const elapsed=Math.min(.25,Math.max(0,clock.value-last));
+      last=clock.value;
+      activity+=Math.min(1,elapsed*6)*((w.movingNow?1:0)-activity);
       const point=start+lead+(t-start)*pace+(pace>.4&&pace<1?ahead*.67:0);
       frame.visible=point>.08&&point<154.6&&Math.abs(point-t)<14&&t<151 &&
         (pace>0 || Math.abs(t-start)<12);
@@ -86,8 +111,13 @@ export function pilgrims(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
       const m=role==='whisper'?-.38:role==='answer'?.32:0;
       const tilt=footing(pos.x+.35*dir.x,pos.z+.35*dir.z)-footing(pos.x-.35*dir.x,pos.z-.35*dir.z);
       frame.rotation.y=angle+.38*m;
-      frame.position.copy(pos);frame.position.y+=.013;
-      const phase=t*speed+offset;
+      frame.position.copy(pos);
+      const verge=smooth(route==='birches'?.58:1.41,route==='birches'?1.22:2.42,Math.abs(lane));
+      const onTrail=(1-verge)*smooth(143,142,point);
+      frame.position.y+=onTrail*(.026+.019*smooth(58,64,point))-.022*(1-onTrail);
+      // Accumulate gait along the road, including backwards travellers. Move
+      // the feet slowly to rest while the walker stops to talk or listen.
+      const phase=(point-start)*speed/Math.max(.7,Math.abs(pace))+offset;
       mesh.rotation.x=role==='race'?-.187:role==='rail'?-.112:role==='quiet'?-.067:-.024;
       mesh.position.z=-Math.sin(mesh.rotation.x)*.56;
       if(role==='rail'&&point<6.34){
@@ -98,11 +128,15 @@ export function pilgrims(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
         frame.position.y=footing(frame.position.x,frame.position.z)+.059;
         mesh.rotation.z=Math.max(-.39,Math.min(.31,-along.y*1.28));
       }
-      step.set(phase,(role==='race'?.428:role==='rail'?.225:.36)*height/1.7,tilt/.7,m);
-      shadow.position.set(0,.027,.019);
-      shadow.rotation.x=-Math.PI/2+Math.atan(tilt/.7);
-      shadow.rotation.y=(footing(pos.x-.25*dir.z,pos.z+.25*dir.x)-footing(pos.x+.25*dir.z,pos.z-.25*dir.x))/.5;
+      const resting=phase+Math.atan2(Math.cos(phase),Math.sin(phase))*(1-activity);
+      step.set(resting,(role==='race'?.468:role==='rail'?.225:.396)*height/1.7*(.23+.77*activity),tilt/.7,m);
+      const c=Math.cos(frame.rotation.y),s=Math.sin(frame.rotation.y);
+      groundPlane.set((footing(pos.x+.25*c,pos.z-.25*s)-footing(pos.x-.25*c,pos.z+.25*s))/.5,-tilt/.7);
+      shadowDir.set(-sun.x*c+sun.z*s,-sun.x*s-sun.z*c).normalize();
+      shoes.set(.099*height/1.7,-Math.asin(.97*Math.sin(step.x))*.76*step.y,
+        1-Math.max(0,Math.cos(step.x)),1+Math.min(0,Math.cos(step.x)));
+      shadow.position.set(0,.031+.041*verge,0);
     };
   });
-  return (w:Walk)=>{for(const move of crowd)move(w);};
+  return (w:Walk,sun:THREE.Vector3)=>{for(const move of crowd)move(w,sun);};
 }

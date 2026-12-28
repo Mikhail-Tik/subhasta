@@ -21,9 +21,9 @@ const levels=[decode(middle),decode(near)] as const;
 export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>,skin:THREE.Color,hair:THREE.Color,old:number,body:THREE.Matrix4,fine:boolean){
   const age=f.years??31, youth=smooth(20,6,age), woman=f.dress==='rus-woman', delicate=woman?1:youth;
   const seed=seedOf(f.id), r=rng(seed), phase=r()*tau;
-  const width=.949+.128*r()-.012*delicate+.175*youth, length=.955+.097*r()-.083*delicate-.084*youth;
-  const cheek=.017+.053*r()+.054*delicate, chin=.91+.181*r()-.042*delicate;
-  const nose=.005*r()-.002+.007*delicate, depth=.97+.06*r();
+  const width=.949+.128*r()-.012*delicate+.092*youth, length=.955+.097*r()-.068*delicate-.061*youth;
+  const cheek=.017+.053*r()+.033*delicate, chin=.91+.181*r()-.024*delicate+.057*youth;
+  const nose=.005*r()-.002+.007*delicate+.005*youth, depth=.97+.06*r();
   const rest=b.frame.clone().invert().multiply(body).multiply(new THREE.Matrix4().makeTranslation(0,1.585,-.012));
   const {count,raw,vertex,indices}=levels[fine?1:0];
   const p=new Float32Array(3*count),n=new Float32Array(3*count),uv=new Float32Array(3*count);
@@ -32,12 +32,19 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
   for(let i=0;i<count;i++){
     const j=1+i*8, x=vertex[j]!/10000,y=vertex[j+1]!/10000,z=vertex[j+2]!/10000;
     const jaw=smooth(-.017,-.102,y),toward=smooth(-.036,-.081,z);
-    const jawline=1+(chin-1)*jaw+cheek*bell(y+.011,.023)*smooth(.022,.056,abs(x));
+    const jawline=1+(chin-1)*jaw+cheek*bell(y+.026,.033)*smooth(.022,.056,abs(x));
     const bridge=bell(x,.014)*bell(y+.016,.029)*toward;
-    t.set(x*jawline*width+.0012*toward*sin(phase+44*y),
-      y*length+.00155*sin(phase)*x/.076+.014*jaw*delicate*toward+.003*youth*smooth(.04,.11,y),
-      z*depth+bridge*nose+.006*jaw*delicate*toward-.0025*delicate*bell(y-.019,.022)*toward-.0027*bell(y+.047,.009)*toward*delicate);
-    const neck=smooth(-.054,-.109,y)*smooth(-.096,-.05,z);
+    const chinTip=bell(y+.09,.026)*bell(x,.035)*toward;
+    const babyFat=youth*bell(abs(x)-.039,.018)*bell(y+.031,.022)*toward;
+    const smile=.0022*(.32+cos(phase))*smooth(.007,.023,abs(x))*bell(y+.045,.009)*toward;
+    const eyelid=delicate*bell(abs(x)-.029,.013)*bell(y-.018,.004)*toward;
+    t.set(x*(jawline*width-.095*youth*bell(y+.043,.013)*toward)+.0012*toward*sin(phase+44*y),
+      y*length+.00155*sin(phase)*x/.076+.009*jaw*delicate*toward+.003*youth*smooth(.04,.11,y)
+        +.0065*chinTip*youth+.0013*eyelid+smile,
+      z*depth+bridge*nose+.006*jaw*delicate*toward-.0025*delicate*bell(y-.019,.022)*toward
+        -.0027*bell(y+.047,.009)*toward*delicate-.007*babyFat+.004*chinTip*youth);
+    // Do not drag the chin round with the neck when somebody looks back.
+    const neck=smooth(-.067,-.125,y)*smooth(-.071,-.02,z);
     // Keep the nape inside a high collar when the mother inclines her head.
     if(neck>0)t.lerp(new THREE.Vector3(x*.82,y,.004+z*.77).applyMatrix4(rest),neck);
     t.toArray(p,3*i);
@@ -79,11 +86,11 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
     b.oval([ex,ey,sz-.0152],[.003,.003,.00051],0x201b17,0,0,9);
     b.oval([ex-.0016,ey+.0012,sz-.01574],[.00079,.00071,.00019],colour(0xf2fcff,1.48),0,0,5);
     b.eye=0;b.fabric=STUFF.hair;b.fold=2.09;
-    const shade=hair.clone().lerp(skin,.089).multiplyScalar(.94-.4*old);
+    const shade=hair.clone().lerp(skin,.1+.12*youth).multiplyScalar(.94-.4*old);
     for(let j=0;j<(fine?86:6);j++){
       const u=r(),x=.009+.039*u,y=.028+.0049*sin(3.5*u)+r()*(.0053-.0028*delicate)+.002*delicate+.0008*k;
-      const z=-.0928+.018*u**3-.002*delicate;
-      wisp(t=>[k*(x+.007*t),y+.0016*sin(3.3*t)-.0015*u*t,z+.002*cos(5*t)+.004*u*t],.00073,shade, false,3);
+      const z=-.0937+.015*u**3-.002*delicate;
+      wisp(t=>[k*(x+.007*t),y+.0016*sin(3.3*t)-.0015*u*t,z+.001*cos(5*t)+.004*u*t],.00086,shade, false,3);
     }
     b.fold=.19;
     if(fine)for(let j=0;j<18;j++){
@@ -93,17 +100,17 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
   }
   // The edge crosses the temples higher on the receding side.
   const hairline=(a:number)=>1.998-.63*cos(a)-old*.22*Math.max(0,cos(a))+
-    .041*cos(5*a+phase)+.019*sin(17*a)+.055*youth;
+    .061*cos(5*a+phase)+.039*sin(17*a)+.021*cos(41*a+phase)+.059*youth+.062*sin(3*a+phase);
   const scalp=(a:number,u:number,puff:number):Point=>{
     const h=hairline(a)*u;
-    const r=1.034+.033*youth+puff+.023*cos(14*a+3*h+phase)+.018*sin(22*a-4*h);
+    const r=1.034+.018*youth+puff+sin(h)*(.027*cos(14*a+3*h+phase)+.019*sin(22*a-4*h));
     return [.083*sin(h)*sin(a)*r,.045+.096*cos(h)*r,.015-.107*sin(h)*cos(a)*r];
   };
   b.fold=0;
   b.add(surface(26,10,(u,v)=>scalp(tau*u,v*.992,-.006),undefined,{around:23,least:8}),hair.clone().multiplyScalar(.73));
   b.fold=.34;
   b.add(surface(fine?38:21,fine?12:6,(u,v)=>scalp(tau*u,v,0),(u,v)=>.79+.17*cos(u*tau*14+2*v)+.12*v,
-    {thin:(_u,v)=>.09+.51*smooth(.8,1,v)}),hair);
+    {thin:(_u,v)=>.088+.61*smooth(.74,1,v)}),hair);
   b.fold=.29;
   for(let j=0;j<(fine?(woman?77:147):14);j++){
     const a=r()*tau, dx=.11+r()*.23,end=.92+.18*r(), curl=phase+7*a;
@@ -113,7 +120,7 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
   }
   for(const k of [-1,1]){
     for(let j=0;j<(fine?44:6);j++){
-      const x=.006+.052*r(),long=.009+.021*r()+.009*youth,offset=.002*r(), a=Math.asin(x/.081);
+      const x=.002+.062*r(),long=.007+.018*r()+.005*youth,offset=.002*r(), a=Math.asin(x/.081);
       const root=scalp(k*a,1,.014);
       wisp(t=>[root[0]-.007*t*sin(phase+k*8)+.006*t*t+.006*t*sin(a*13+phase),root[1]+.009-t*long,
         root[2]+.006*(1-t)-.002-offset-.001*sin(5*t)],.00051+r()*.00067,hair.clone().multiplyScalar(.76+r()*.77),false,5);
@@ -123,7 +130,15 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
       wisp(v=>[k*(.071+.007*sin(3*v)+off),.062-drop*v,z+.021*v*v],.0011+off*.19,hair,true,5);
     }
     if(!woman && age>24){
-      const beard=.004+.009*(.55+.45*sin(phase))+old*.027;
+      const beard=.006+.009*(.55+.45*sin(phase))+old*.027;
+      // A softer, broken undercoat anchored below the cheek. Individual
+      // tapering hairs cross it, with their roots tucked into the skin.
+      if(fine)b.add(surface(27,9,(u,v)=>{
+        const a=u*1.35, x=.066*sin(a), y=-.074+.053*u*u;
+        return [k*x*(1-.12*v),y-v*(.018+.74*beard)+.003*cos(33*a+phase),
+          -.088+.069*(1-cos(a))-.011*sin(3*v)-.003*cos(a*19+phase)];
+      },(u,v)=>.65+.16*sin(u*36+v*4+phase)+.23*v,{open:true,thin:(_u,v)=>.22+.57*(2*v-1)**4}),
+      hair.clone().lerp(skin,.18));
       b.fold=.21;
       for(let j=0;j<(fine?109:12);j++){
         const u=r(),x=.0005+.024*u, y=-.035-.014*u*u-.006*r(), z=-.096+.013*u*u;
@@ -131,10 +146,10 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
         wisp(v=>[k*(x+.008*v),y-len*v,z-.003*sin(4*v)+.012*u*v*v],.00048+.0007*r(),hair.clone().multiplyScalar(.45+1.06*r()));
       }
       for(let j=0;j<(fine?217:15);j++){
-        const a=r()*1.4,x=.066*sin(a), y=-.071+.05*(a/1.4)**2-.023*r(),len=beard*(.68+r()*.84);
-        const z=-.095+.063*(1-cos(a))+.008*r();
-        wisp(v=>[k*x*(1-.21*v),y-v*len,z+.003-.014*sin(2.7*v)+v*.018],
-          .00066+r()*.00137,hair.clone().multiplyScalar(.45+1.18*r()),a>1,5);
+        const a=r()*1.4,x=.065*sin(a), y=-.068+.051*(a/1.4)**2-.022*r(),len=beard*(.81+r()*.74);
+        const z=-.095+.069*(1-cos(a))+.007*r();
+        wisp(v=>[k*x*(1-.17*v),y-v*len,z+.008-.016*sin(2.7*v)+v*.009],
+          .00071+r()*.00138,hair.clone().lerp(skin,.059).multiplyScalar(.58+.97*r()),a>1,5);
       }
     }
   }

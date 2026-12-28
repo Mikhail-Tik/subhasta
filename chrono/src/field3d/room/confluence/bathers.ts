@@ -173,7 +173,7 @@ function portrait(b:Batch, f: Figure, skin:THREE.Color, fine:boolean) {
 function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE.Color, seed:number) {
   const reach = pose==='carry', folded=pose==='cold'||pose==='heart', high=pose==='pray';
   const shoulder:Point=[side*.161,1.334+.008*sin(seed+side),0];
-  const elbow:Point=[side*(reach?.24:.204),reach?1.085:1.064,-(reach?.145:folded?.14:high?.142:.05)];
+  const elbow:Point=[side*(reach?.24:.219)+.009*sin(seed),reach?1.085:1.064,-(reach?.145:folded?.14:high?.142:pose==='race'?-.058:.025)];
   const wrist:Point=pose==='ride'?[side*.147,1.28,-.183]
     :pose==='rail'&&side===1?[.56,1.075,-.179]
     :pose==='race'?[side*.19,1.13,-.264]
@@ -183,7 +183,7 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
     :pose==='heart'?(side===1?[.045,1.19,-.169]:[-.26,.89,-.125])
     : reach?[side*.075,1.176-side*.055,-.302]
     : folded?[-side*.087,1.242-side*.051,-.148]
-    : high?[side*.047,1.256,-.261]:[side*.18,.805,-.111];
+    : high?[side*.047,1.256,-.261]:[side*(.179+.018*cos(seed+side)),.813+.012*sin(seed+side),-.107+.046*sin(seed+side)];
   if(pose==='rail' && side===1){
     wrist[0]=.517;wrist[1]=1.002;wrist[2]=-.114;
     elbow[0]=.315;elbow[1]=1.115;
@@ -202,8 +202,8 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
     const buoyancy=.024*Math.exp(-(((c.y-b.sway[2]+.08)/.089)**2))*(.7+.3*cos(3*a+seed));
     const w=.073-.032*v+.01*sin(Math.PI*v)-.009*splash-.006*wrist+fold+buoyancy;
     return c.addScaledVector(right,w*cos(a)).addScaledVector(front,w*sin(a)).toArray();
-  },(u,v)=>.94+.053*sin(u*tau*3+v*3+seed)),paint);
-  b.oval(shoulder,[.074,.074,.08],paint);
+  },(u,v)=>.91+.067*sin(u*tau*3+v*3+seed)+.034*sin(7*tau*u+v*9+seed),{least:6,around:7}),paint);
+  b.oval(shoulder,[.073,.069,.077],paint);
   const dir = verts[2]!.clone().sub(verts[1]!).normalize();
   const q = new THREE.Quaternion().setFromUnitVectors(down,dir);
   b.add(new THREE.CylinderGeometry(.043,.042,.027,12).applyQuaternion(q).translate(...wrist),paint.clone().multiplyScalar(.6));
@@ -251,11 +251,11 @@ function person(b:Batch, f:Figure, fine:boolean) {
     const dry=smooth(-.02,.31+.07*sin(3*a+seed),y*h-depth);
     const upper=(.002+.011*dry)*(1-smooth(1.38,1.46,y));
     const buoyancy=.017*Math.exp(-(((y*h-depth+.08)/.056)**2))*(.72+.28*cos(4*a+seed));
-    const fold=(.32+.68*dry)*(.004*sin(6*a+v*4+seed)+.0026*cos(9*a-v*3+seed)
+    const fold=(.32+.68*dry)*(.006*sin(6*a+v*4+seed)+.0032*cos(9*a-v*3+seed)
       +.0039*sin(y*46+3*sin(a*3+v*4))*(1-k));
     const [px,pz]=trunkAt(y,cos(a),sin(a),upper+buoyancy+fold*(1-smooth(1.36,1.45,y)),woman);
     return [px,y,pz];
-  },(u,v)=>.951+.043*sin(u*tau*6+v*4+seed)),cloth);
+  },(u,v)=>.921+.083*sin(u*tau*6+v*4+seed)+.043*cos(u*tau*9-v*3+seed),{around:16,least:10}),cloth);
   b.fabric=STUFF.skin; b.fold=0;
   b.rod([0,1.385,.004],[0,1.494,.01],woman?.041:.046,.037,skin.clone().multiplyScalar(.78),16);
   b.fabric=STUFF.linen;
@@ -298,9 +298,26 @@ function person(b:Batch, f:Figure, fine:boolean) {
       b.oval([k*.35,.44,-.49],[.057,.061,.112],0x593723);
       continue;
     }
-    if(walking)b.stride=k===1?-1:-2;
-    b.rod([k*.107,.05,-.04*k],[k*.08,.85,0],.045,.081,0x654938,deep?5:8);
-    b.oval([k*.107,.049,-.055-.04*k],[.05,.05,.114],depth?skin:0x533922,0,0,deep?5:8);
+    if(walking){
+      b.stride=k===1?-1:-2;
+      // Rings at the calf and kneecap let the swinging leg bend independently
+      // of the planted foot. Keep the heel and ankle in a single bend group.
+      b.fold=FOLD.leg;
+      b.add(surface(9,12,(u,v)=>{
+        const a=tau*u,y=.054+.817*v;
+        const w=.049+.038*v+.012*sin(2*Math.PI*v)**2+.005*cos(a*4+y*14+seed);
+        return [k*(.099-.022*v)+cos(a)*w,y,.018*sin(v*6.2)+sin(a)*w*1.12];
+      },(u,v)=>.85+.131*sin(4*u*tau+10*v+seed)+.1*cos(47*v+2*sin(u*tau)),{around:8,least:11}),
+      cloth.clone().lerp(colour(0x594638),.72).multiplyScalar(.65+.28*cos(seed)));
+      b.fabric=STUFF.leather;b.fold=0;
+      b.rod([k*.099,.043,0],[k*.099,.146,.009],.057,.054,0x533922,9);
+      b.oval([k*.099,.046,-.053],[.058,.056,.131],0x543b29,0,0,10);
+      b.oval([k*.099,.014,-.054],[.059,.018,.132],0x34261a,0,0,10);
+      b.fabric=STUFF.linen;
+    }else{
+      b.rod([k*.107,.05,-.04*k],[k*.08,.85,0],.045,.081,0x654938,deep?5:8);
+      b.oval([k*.107,.049,-.055-.04*k],[.05,.05,.114],depth?skin:0x533922,0,0,deep?5:8);
+    }
   }
   b.stride=0;
   for(const k of [-1,1]){
@@ -350,24 +367,26 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
       }
       if(stepPose.y>0.){
         float stride=asin(.97*sin(stepPose.x))*.76*stepPose.y;
-        float lower=1.-smoothstep(.02,.86,rest.y);
+        float lower=1.-smoothstep(.105,.86,rest.y);
         float tag=-atlas.z;
         if(tag>.5 && tag<2.5){
           float k=tag<1.5?1.:-1.;
           float air=max(0.,k*cos(stepPose.x));
-          float knee=air*(1.-abs(2.*lower-1.));
-          transformed.z-=lower*stride*k+.136*knee;
-          transformed.y+=lower*(air*.134+stepPose.z*stride*k);
+          float knee=4.*lower*(1.-lower);
+          transformed.z-=lower*stride*k+(.041+.118*air)*knee;
+          transformed.y+=lower*(air*(.101+.124*stepPose.y)+stepPose.z*(stride*k-position.z));
+          transformed.y+=air*position.z*.34*lower;
         } else if(tag>2.5 && tag<4.5){
           float swing=(tag<3.5?1.:-1.)*stride;
-          transformed.z+=swing*(1.-smoothstep(.77,1.31,rest.y));
+          transformed.z+=swing*(1.-smoothstep(.77,1.31,rest.y))*.78;
           transformed.y+=swing*swing*.32*(1.-smoothstep(.77,1.31,rest.y));
         } else if(tag>4.5) {
-          transformed.z+=stride*lower*clamp(-position.x*11.,-1.,1.);
+          transformed.z+=stride*lower*clamp(-position.x*11.,-1.,1.)-.097*lower;
           transformed.y+=lower*abs(stride)*.17;
         }
         transformed.y+=.029*abs(cos(stepPose.x))*smoothstep(.15,1.,position.y);
         transformed.x+=.027*sin(stepPose.x)*smoothstep(.32,1.37,position.y);
+        transformed.xz+=vec2(-position.z,position.x)*sin(stepPose.x)*.139*smoothstep(.84,1.31,position.y);
         if(joint.y>0.){
           transformed.xz+=vec2(position.z-joint.z,joint.x-position.x)*stepPose.w;
         }
@@ -420,6 +439,8 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           float wick=.09*clNoise(vRest*11.)+.021*clNoise(vRest*57.)+.036*sin(vRest.z*31.+vRest.x*19.);
           wet=smoothstep(.1,.9,bankP.x)*(1.-smoothstep(.024+wick,.195+wick,bankP.y));
           diffuseColor.rgb*=mix(vec3(1.),vec3(.27,.32,.34),wet);
+          float lip=(1.-smoothstep(.002,.012,abs(bankP.y+.078-.004*sin(bankP.z*53.+bankP.x*41.))));
+          diffuseColor.rgb+=vec3(.114,.102,.068)*lip*wet*(.38+.62*clNoise(bankP*66.));
         }
       `)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n'+clothNormal(true)+ /* glsl */ `
@@ -468,8 +489,13 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
       const floor=covered?.15:.57+.21*r(), w=.156+.036*r();
       const px=pair?x+(i===1?(child?-.126:.118):0):x+d*cos(angle);
       let pz=pair?z+(i===1?(child?.55:.79):0):z+d*sin(angle);
+      // Leave the last curved stretch past the cross clear as well. This
+      // pair stand hand in hand, so displace both by exactly the same amount.
+      if(n===2)pz+=1.87;
       if(px>-27&&px<-3){
-        const centre=5.51-.543*px;
+        // Match the last three bends through the dwellings. A straight
+        // extrapolation from the water misses the track by a metre here.
+        const centre=px< -11?12.4-.48*(px+11):px< -5.4?8.83-.6375*(px+5.4):5.53-.7692*(px+1.11);
         const gap=1.31;
         if(Math.abs(pz-centre)<gap)pz=centre+(pz>centre?1:-1)*(gap+.51*Math.abs(pz-centre));
       }
@@ -478,14 +504,16 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
       b.place(px,sitting?.245-.79*size:0,pz,yaw,size);
       if(leaving) b.frame.multiply(new THREE.Matrix4().makeRotationX(-.098));
       // Fold the hem at the belt and round both shoulders into the neck.
+      const nearRoad=px>-19 && Math.abs(pz-(5.51-.543*px))<3.1;
+      const nearby=nearRoad || (px>-9 && Math.abs(pz-5.5)<9);
       const profile=[[floor,w+.06],[.87,w+.016],[.963,w*.86],[1.02,w*.87],[1.17,w*.92],
         [1.32,w],[1.37,w*.95],[1.409,.123],[1.443,.073],[1.447,.035]] as const;
       b.add(surface(10,9,(u,v)=>{
         const [y,width]=profile[Math.round(v*9)]!, a=u*tau;
         const fold=.009*sin(a*4+v*5+seed)+.006*cos(a*3-v*2+seed);
         return [cos(a)*(width+fold),y+.017*fold*50*(1-v),sin(a)*(width*.67+fold)];
-      },(u,v)=>.78+.15*cos(u*tau*4+seed+v*5)+.12*v,{least:9,around:10}),cloth);
-      b.add(new THREE.CylinderGeometry(w*.97,w*.98,.038,10,1,true).scale(1,1,.74).translate(0,.967,0),0x513623);
+      },(u,v)=>.78+.15*cos(u*tau*4+seed+v*5)+.12*v,{least:nearby?9:6,around:nearby?10:6}),cloth);
+      b.add(new THREE.CylinderGeometry(w*.97,w*.98,.038,nearby?10:6,1,true).scale(1,1,.74).translate(0,.967,0),0x513623);
       b.rod([0,1.374,0],[0,1.557,0],.079,.047,skin);
       const folded=!leaving && r()<.44;
       for(const k of [-1,1]) {
@@ -515,7 +543,11 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
       const root=b.frame.clone();
       b.frame.multiply(new THREE.Matrix4().makeTranslation(0,1.548,-.024))
         .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(child?(i?.35:-.48):r()*.45-.28,child?(i?.49:-.62):arguing?.08:r()*1.54-.72,r()*.22-.11)));
-      if(px>=-18 && px<-3.2 && Math.abs(pz-(5.51-.543*px))<2.79){
+      if(n===2 || px>=-18 && px<-3.2 && Math.abs(pz-(5.51-.543*px))<2.79){
+        if(n===2){
+          // Preserve the sequence used to dress the following groups.
+          r();r();if(covered)r();else if(!young && age>24)r();
+        }
         campPortrait(b,{id,years:age,dress:covered?'rus-woman':'rus-man'},skin,hair,old,root,false);
         b.eye=0;b.fold=0;b.fabric=STUFF.linen;
         continue;

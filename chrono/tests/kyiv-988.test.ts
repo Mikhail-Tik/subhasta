@@ -8,6 +8,7 @@ import { wakes } from '../src/field3d/room/confluence/river';
 import { contacts, riverBed, silt } from '../src/field3d/room/confluence/ground';
 import { bank } from '../src/field3d/room/confluence/bank';
 import { riverPlans } from '../src/field3d/room/confluence/register';
+import { pathAt, shore as endOfTrail } from '../src/field3d/room/confluence/walk';
 
 const people = scene.people!;
 const shore = scene.spaces.find(s => s.id === 'shore')!;
@@ -145,6 +146,19 @@ describe('K-1, the second view',()=>{
 
 
 describe('K-1, descent and arrival',()=>{
+  it('leaves the last bend at the cross free of faces in the first-person view',()=>{
+    const group=new THREE.Group();
+    const route=Array.from({length:241},(_,i)=>pathAt(endOfTrail-12+i/20));
+    let closest=Infinity;
+    witnesses(group,(x,z)=>{
+      for(const p of route)closest=Math.min(closest,Math.hypot(p.x-x,p.z-z));
+    });
+    expect(closest).toBeGreaterThan(.72);
+    expect(closest).toBeLessThan(3);
+    for(const child of group.children)if(child instanceof THREE.Mesh){
+      child.geometry.dispose();child.material.dispose();
+    }
+  });
   it('supports the complete body of every bather on the silt, including the moving elder',()=>{
     const bed=riverBed(people);
     for(const f of swimmers) {

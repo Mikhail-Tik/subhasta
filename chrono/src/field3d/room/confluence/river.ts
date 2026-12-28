@@ -141,6 +141,19 @@ const surface = /* glsl */ `
     c=mix(c,bed,.66*meniscus);
     c*=1.-.38*meniscus;
     c+=meniscus*(.02+.13*smoothstep(.47,.69,b.b))*vec3(.83,.82,.62);
+    // From close up the virtual image can fall outside the mirror's near
+    // plane. Carry a broken patch of shade out from each torso towards the
+    // eye, and catch the light on just the upstream lip of the displacement.
+    if(d<5.7 && p.x<24. && abs(p.y-2.)<12.){
+      vec2 along=normalize(V.xz+vec2(.0001))*(.009+.002*chop.a);
+      float nearBody=texture2D(contactMap,st-along).r;
+      float farther=texture2D(contactMap,st-2.18*along+g*.023).r;
+      float contact=(1.-smoothstep(3.4,5.7,d));
+      float shade=max(.86*meniscus,max(.74*nearBody,.49*farther*(.55+.45*broken)));
+      c=mix(c,bed*.29,contact*shade);
+      float lip=smoothstep(.09,.36,meniscus)*(1.-smoothstep(.38,.69,meniscus));
+      c+=vec3(.31,.25,.16)*lip*contact*uDay*smoothstep(.31,.7,b.g+.33*rings);
+    }
     if(foot.w<0.){
       float hand=length(p-foot.xy);
       c+=(-foot.w)*(.072+.181*a.b*broken)*exp(-6.*hand)*smoothstep(.18,.5,rings);
@@ -187,7 +200,9 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
       const x=448+93*row+32*distant+14*clumps;
       const high=3+row*5.6+(13+3*row)*distant**2+7*clumps*clumps+1.31*Math.sin(z*.291)+1.89*noise2(z*.148,row);
       for(const v of [0,1]){
-        points.push(x,-1+high*v,z);
+        // In a view nearly parallel to the river the end of each belt of
+        // trees is visible. Let it dwindle to a spit below the waterline.
+        points.push(x,-1+high*v*smooth(1477,1080+row*96,Math.abs(z)),z);
         const tone=new THREE.Color([0x777658,0x908771,0xb09c80][row]!).multiplyScalar(.69+.28*v+.24*clumps);
         shades.push(tone.r,tone.g,tone.b);
       }

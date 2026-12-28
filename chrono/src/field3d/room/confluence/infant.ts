@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { surface } from '../figure';
-import { smooth } from '../wind';
+import { rng, smooth } from '../wind';
 import { Batch, colour, tau } from './batch';
 
 const {sin,cos,exp,sqrt,abs}=Math;
@@ -30,14 +30,17 @@ export function littleOne(b:Batch,seed:number){
   b.frame.multiply(new THREE.Matrix4().makeTranslation(-.122,.059,-.049)).multiply(new THREE.Matrix4().makeRotationX(.37+.09*cos(seed)))
     .multiply(new THREE.Matrix4().makeRotationY(-.18+.16*sin(seed)));
   const skin=colour(0xe2b196).lerp(colour(0xd3a78c),.3+.3*cos(seed));
-  const sx=.073+.0025*sin(seed), sy=.08+.002*sin(seed*.76);
+  const sx=.073+.0025*sin(seed), sy=.078+.002*sin(seed*.76);
+  const fuzz=rng(Math.round(seed*717));
   const cheek=(x:number,y:number)=>bulb(abs(x)-.032,.017)*bulb(y+.028,.018);
   function profile(x:number,y:number){
     const a=abs(x);
     const dome=.071*sqrt(Math.max(0,1-(x/sx)**2-(y/sy)**2));
-    return -dome-.0075*cheek(x,y)-.005*bulb(x,.027)*bulb(y+.046,.023)
-      +.0021*bulb(a-.024,.016)*bulb(y+.012,.007)
-      -.0096*bulb(x,.0089)*bulb(y+.027,.0077)-.0037*bulb(x,.0064)*bulb(y+.019,.012)
+    return -dome-.0105*cheek(x,y)-.0061*bulb(x,.027)*bulb(y+.046,.023)
+      +.002*bulb(a-.022,.015)*bulb(y+.012,.009)-.003*bulb(a-.024,.02)*bulb(y-.001,.011)
+      -.0111*bulb(x,.0097)*bulb(y+.027,.0087)-.0047*bulb(x,.0064)*bulb(y+.019,.012)
+      -.0013*bulb(a-.0068,.0031)*bulb(y+.03,.003)
+      +.0011*bulb(x,.002)*bulb(y+.037,.005)
       -.0021*bulb(x,.012)*bulb(y+.043,.006);
   }
   function skull(u:number,v:number){
@@ -50,33 +53,64 @@ export function littleOne(b:Batch,seed:number){
   }),skin);
   for(const k of [-1,1]){
     b.oval([k*.061,-.017,.001],[.011,.015,.008],skin);
-    // Rounded fold of the eyelid, a hairline shadow only along its middle.
-    for(const seam of [false,true]){
-      b.add(surface(16,5,(u,v)=>{
-        const x=k*(.012+.024*u), w=sin(Math.PI*u), y=-.013-.003*w+.0017*u+w*(v-.14)*(seam?.00085:.0065);
-        return [x,y,profile(x,y)-.00034-w*(seam?.00193:.0023*sin(.37+2.6*v))];
-      },(_u,v)=>.84+.14*v,{open:true}),seam?0xa26350:skin);
+    // A sleepy upward glance, with the lower lid pressing up over the iris.
+    // The four surfaces meet at the canthi. Keep the whites in half shadow.
+    const eye=(u:number,v:number)=>{
+      const x=k*(.0112+.020*u),w=sin(Math.PI*u)**.75;
+      const y=-.0148+.0005*u+w*((.00375+.0004*k)*v-.0021);
+      return [x,y,profile(x,y)-.00032-.00091*w*(.89+.19*sin(Math.PI*v))] as [number,number,number];
+    };
+    b.add(surface(24,8,eye,(u,v)=>{
+      const pupil=bulb((u-.506)*.02+.0012*k,.0056)*bulb((v-.74)*.004,.0054);
+      const iris=1-smooth(.19,.56,pupil), light=bulb(u-.429,.035)*bulb(v-.61,.14);
+      return [.135+iris*.47+.88*light,.077+iris*.42+.91*light,.057+iris*.38+.96*light];
+    },{open:true}),0xdcd2c1);
+    for(const top of [0,1]){
+      const lid=surface(21,6,(u,v)=>{
+        const [x,edge,z]=eye(u,top),w=sin(Math.PI*u);
+        const y=edge+(top?1:-1)*v*w*(top?.0078:.0053);
+        return [x,y,profile(x,y)+(1-v)**2*(z-.000087-profile(x,edge))-.0009*sin(3.14*v)*w+.0004*v*v];
+      },(_u,v)=>.89+.11*v,{open:true});
+      // Blend the lid into the same normals as the adjacent cheek. A hard
+      // lighting seam here is very visible when the player lifts the baby.
+      const pos=lid.getAttribute('position'),norm=lid.getAttribute('normal');
+      const n=new THREE.Vector3(), tangent=new THREE.Vector3();
+      for(let i=0;i<pos.count;i++){
+        const x=pos.getX(i),y=pos.getY(i),e=.001;
+        tangent.set(profile(x+e,y)-profile(x-e,y),profile(x,y+e)-profile(x,y-e),-2*e).normalize();
+        n.fromBufferAttribute(norm,i);
+        if(n.dot(tangent)<0)n.negate();
+        n.lerp(tangent,.59+.41*smooth(0,pos.count*.53,i)).normalize();
+        norm.setXYZ(i,n.x,n.y,n.z);
+      }
+      b.add(lid,skin);
     }
-    // A sliver of dark iris between the lids as the baby stirs.
-    b.add(surface(14,4,(u,v)=>{
-      const x=k*(.015+.018*u),w=sin(Math.PI*u),y=-.0138-.0018*w+.001*u-v*w*.0024;
-      return [x,y,profile(x,y)-.0004-w*.00145];
-    },(u)=>.55+.65*Math.abs(u-.54),{open:true}),0x774934);
-    b.oval([k*.0047,-.0307,profile(k*.0047,-.0307)-.0001],[.00145,.00083,.0005],0x965b4c);
+    b.add(surface(19,1,(u,v)=>{
+      const [x,y,z]=eye(u,1);
+      return [x,y+.00049*v*sin(Math.PI*u),z-.00016];
+    },undefined,{open:true}),0x855745);
+    for(let j=0;j<35;j++){
+      const start=.011+.022*fuzz(),dy=.0021*fuzz();
+      b.add(surface(1,3,(u,v)=>{
+        const x=k*(start+.0038*v),y=dy-.0006+.0039*sin(76*Math.abs(x))+.00029*u;
+        return [x,y,profile(x,y)-.00023];
+      },undefined,{open:true}),0xd09e83);
+    }
+    b.oval([k*.0047,-.0307,profile(k*.0047,-.0307)-.0001],[.00126,.00072,.0005],0xb17864);
   }
   for(const k of [-1,1]){
     b.add(surface(18,6,(u,v)=>{
-      const x=(u-.5)*.025, w=sin(Math.PI*u);
-      const y=-.043-.0011*w+k*v*w*(k<0?.0034:.0021+.0013*bulb(abs(x)-.003,.002));
+      const x=(u-.5)*.021, w=sin(Math.PI*u);
+      const y=-.043+.00071*w+k*v*w*(k<0?.0036:.0023+.0009*bulb(abs(x)-.003,.002));
       return [x,y,profile(x,y)-.00012-w*.0018*sin(v*2.91)];
-    },(_u,v)=>.66+.34*sin(v*2.37),{open:true}),k>0?0xcb7968:0xd88a76);
+    },(_u,v)=>.73+.27*sin(v*2.37),{open:true}),k>0?0xcb8975:0xd89a83);
   }
-  for(let i=0;i<46;i++){
-    const s=sin(i*41+seed),y0=.063+.004*cos(seed+i);
-    b.add(surface(1,6,(u,v)=>{
-      const y=y0-.009*v+.004*v*s,x=(.026+.01*v)*s+.008*v*v+u*.00056;
-      return [x,y,profile(x,y)-.0004];
-    },undefined,{open:true}),0xaf8062);
+  for(let i=0;i<124;i++){
+    const s=2*fuzz()-1,y0=(.061+.012*fuzz())*sqrt(1-.78*s*s),length=.003+.013*fuzz();
+    b.add(surface(1,5,(u,v)=>{
+      const y=y0-length*v,x=(.052+.006*v)*s+.007*v*v+u*.00039;
+      return [x,y,profile(x,y)-.00036];
+    },undefined,{open:true}),colour(0xc99e81,.87+fuzz()*.24));
   }
   // The inner edge cradles the cheeks, leaving the nose and mouth uncovered.
   b.add(surface(48,14,(u,v)=>{
@@ -88,5 +122,14 @@ export function littleOne(b:Batch,seed:number){
     const x=(u-.5)*.155,y=-.055-.021*v+.032*(2*u-1)**2+.012*(u-.5);
     return [x,y,Math.min(profile(x,y)-.002,-.049+.011*v)-.009*sin(Math.PI*v)];
   },(_u,v)=>.82+.15*sin(v*3),{open:true}),linen);
+  // Roll the edge over the crown and back along the baby's far cheek.
+  b.add(surface(54,12,(u,v)=>{
+    const a=-.69+u*4.31, t=v*Math.PI*.85;
+    const d=.061+.007*sin(a*2+seed)+.002*sin(6*a)+.023*sin(t);
+    const x=d*cos(a), y=d*sin(a)*1.06;
+    return [x,y,Math.min(profile(x,y),-.026)-.004-.006*sin(t)+.057*v*v];
+  },(u,v)=>.81+.14*sin(4*v)+.057*cos(u*17+v*2),{open:true}),linen);
+  const head=b.frame.clone();
   b.frame=pose;b.fabric=role;b.fold=fold;
+  return head;
 }

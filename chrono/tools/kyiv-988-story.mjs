@@ -146,13 +146,15 @@ try {
     await control('act');
     await frame(1.4,'find');
     await control('next');
-    await frame(52);
+    await frame(43.1,'companions');
+    await frame(8.9);
     await control('talk');
     await frame(1.1,'woman');
     await control('act');
     await frame(1.31,'help');
     await control('next');
-    await frame(13,'foreshore');
+    await frame(8.8,'passage');
+    await frame(4.2,'foreshore');
     await control('shoes');await frame(1.2,'shoes');
     await control('touch');await frame(1.6,'touch');
     await control('river');await frame(4.6,'enter');

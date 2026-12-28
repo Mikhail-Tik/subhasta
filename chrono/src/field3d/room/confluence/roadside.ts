@@ -205,8 +205,30 @@ function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.I
   let bundle:THREE.Mesh|undefined;
   if(family){
     const wrap=new Batch();
-    atDetail(1,()=>baby(wrap,356.71));
+    const head=atDetail(1,()=>baby(wrap,356.71));
     bundle=solid(site,wrap.geometry(),'Ребёнок в пелёнках',true);
+    // Close from above along the curve of the cheek. Only vertices within
+    // the palpebral fissure and the fold just above it take part in a blink.
+    const inverse=head.clone().invert(), local=new THREE.Vector3();
+    const pos=bundle.geometry.getAttribute('position'), weights=new Float32Array(pos.count);
+    for(let i=0;i<pos.count;i++){
+      local.fromBufferAttribute(pos,i).applyMatrix4(inverse);
+      const u=(Math.abs(local.x)-.0112)/.02;
+      if(u<0||u>1||local.z>-.055)continue;
+      const w=sin(Math.PI*u)**.75,y=local.y+.0148-.0005*u+w*.0021;
+      weights[i]=Math.max(0,Math.min(w*.00375,y))*smooth(.011,.00375,y);
+    }
+    bundle.geometry.setAttribute('lid',new THREE.BufferAttribute(weights,1));
+    const direction=new THREE.Vector3(0,-1,.26).transformDirection(head);
+    (bundle.material as THREE.MeshLambertMaterial).onBeforeCompile=s=>{
+      s.uniforms.stir=clock;
+      s.uniforms.down={value:direction};
+      s.vertexShader='attribute float lid; uniform float stir; uniform vec3 down;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+        #include <begin_vertex>
+        float sleep=1.-smoothstep(.018,.067,abs(fract(stir*.267)-.39));
+        transformed+=lid*down*(.14+.13*sin(stir*2.5)+.79*sleep);
+      `);
+    };
     bundle.scale.setScalar(1.59/1.7);
   }
   const shade=new THREE.Mesh(new THREE.CircleGeometry(.38,22),new THREE.MeshBasicMaterial({
