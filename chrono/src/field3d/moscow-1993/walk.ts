@@ -63,7 +63,8 @@ export class Walk {
   get nearby():Item{
     if(this.last||this.time<reportAt+5.03||this.item)return 0;
     const {x,z}=this.point;
-    if(this.pitch<-.56&&Math.hypot(x-loosePaper.x,z-loosePaper.z)<1.67)return 3;
+    const dx=loosePaper.x-x,dz=loosePaper.z-z;
+    if(this.pitch<-.56&&Math.hypot(dx,dz)<1.67&&(-Math.sin(this.yaw)*dx-Math.cos(this.yaw)*dz)>.18)return 3;
     if(this.beside(5,1.52))return 2;
     if(this.beside(4,1.71))return 1;
     return 0;

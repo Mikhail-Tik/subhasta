@@ -12,15 +12,18 @@ import { crossing } from './walk';
 import { ramp,shock,fire } from './moment';
 export { identity,people } from './gathering';
 
+// A few stationary spectators are only a metre away on the return walk.
+// Give them the same mixed heads without another set of skeletons.
+const atCorner=(id:number)=>id>=59&&id<=64||id>=84&&id<=86||id>=97&&id<=100||id===90||id===92;
 function features(p:Person,skin:number,close:boolean,rig?:Rig) {
   const b=new Batch(),seed=p.id*391+93,face=identity(p);
-  const detail=close ? detailedHead('',face,0,{seed,old:face.old!,heavy:face.full!}) : null;
+  const detail=close||atCorner(p.id) ? detailedHead('',face,0,{seed,old:face.old!,heavy:face.full!}) : null;
   const centre:Point=[0,1.585,-.022];
   const scarf=p.id===3||p.woman&&p.id%3===2&&!p.cap;
   const hood=!scarf&&!p.cap&&(p.id===2||p.coat==='parka'&&p.id%3===0&&p.id>6);
   const knit=!scarf&&!hood&&!p.cap&&(p.id===4||p.id===7||p.id>9&&p.id%4===1);
   const covered=scarf||hood||knit||p.cap;
-  if(detail && rig) {
+  if(detail) {
     // Windswept cheeks, cold lips, shade in the sockets. Paint across the
     // seam of the moving lower lip in the same head coordinates.
     for(const g of [detail.skin,detail.jaw]){
@@ -30,7 +33,9 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
         const spot=(a:number,h:number,w:number,d:number)=>Math.exp(-(((x-a)/w)**2+((y-h)/d)**2));
         if(v.getZ(i)>-.036) continue;
         const lip=spot(0,-.076,.021,.006)*(p.woman?.39:.24),red=spot(.041,-.023,.018,.017);
-        const shade=1-.34*spot(.03,.004,.023,.016)-.105*spot(.032,-.01,.019,.004)-.23*ramp(-y,.074,.102)-.16*ramp(y,.025,.06);
+        const brow=.017+.004*(face.browH??0)+.0032*Math.sin((x-.013)*97);
+        const shade=1-.26*spot(.03,.004,.023,.016)-.097*spot(.032,-.01,.019,.004)
+          -(p.woman?.11:.19)*ramp(-y,.074,.102)-.16*ramp(y,.025,.06)-.18*spot(.032,brow,.02,.0049);
         c.setXYZ(i,c.getX(i)*shade*(1-.17*lip),c.getY(i)*shade*(1-lip-.052*red),c.getZ(i)*shade*(1-lip*.61-.032*red));
         if(p.id===3||p.id===4){
           const lid=spot(.031,.005,.012,.005);
@@ -48,17 +53,34 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
     b.cloth(detail.skin,skin,STUFF.skin,faceCode(1.585+detail.lidY,p.age??.2,p.woman?0:.33));
     const jaw=new Batch();
     jaw.cloth(detail.jaw,skin,STUFF.skin,faceCode(1.585+detail.lidY,p.age??.2,p.woman?0:.33));
-    rig.part(jaw.geometry(),0xffffff,rig.head,rig.mouth,(_,i)=>detail.lip[i],centre);
+    if(rig)rig.part(jaw.geometry(),0xffffff,rig.head,rig.mouth,(_,i)=>detail.lip[i],centre);
+    else b.add(jaw.geometry(),0xffffff);
     for(const g of detail.shut) b.add(g,skin);
-    for(const g of detail.white) rig.part(g,0xede1ce,rig.eyes,undefined,undefined,centre);
-    for(const g of detail.iris) rig.part(g,p.id===3?0x405e58:0x513525,rig.eyes,undefined,undefined,centre);
+    function eye(g:T.BufferGeometry,c:number){
+      if(rig)rig.part(g,c,rig.eyes,undefined,undefined,centre);
+      else b.add(g,c);
+    }
+    for(const g of detail.white)eye(g,0xd1c4b5);
+    for(const g of detail.iris)eye(g,p.id===3?0x405e58:0x513525);
     for(const patch of brows(face,seed)){
       const g=detail.onFace(patch);
-      const tone=new T.Color(p.hair).lerp(new T.Color(skin),p.woman?.196:.124);
+      // Keep the hairline just clear of the modified brow ridge. Thin
+      // sections would otherwise be lost where the eyelids were raised.
+      g.translate(0,0,-.00086);
+      const t=g.attributes.tint;
+      for(let j=0;j<t.count;j++){
+        const v=.67+.33*t.getX(j);
+        t.setXYZ(j,v,v,v);
+      }
+      const tone=new T.Color(p.hair).lerp(new T.Color(skin),p.woman?.2:.15);
       b.cloth(g,tone.getHex(),STUFF.hair);
     }
     if(p.id===6||p.id===5){
-      b.cloth(detail.onFace(moustacheOf(face,1,seed,{thick:1.27,droop:.42})),p.hair,STUFF.hair);
+      const tuft=detail.onFace(moustacheOf(face,.945,seed,{thick:1.08,droop:.31}));
+      tuft.translate(0,-.0024,-.00048);
+      const a=tuft.attributes.thin;
+      for(let i=0;i<a.count;i++)a.setX(i,Math.min(1,a.getX(i)*1.08+.14));
+      b.cloth(tuft,tint(p.hair,1.16),STUFF.hair);
     }
     for(const g of detail.white){
       g.computeBoundingSphere();
@@ -66,7 +88,9 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
       const highlights=new Batch();
       highlights.oval([v.x-.0019,v.y+.00167,v.z-r-.00014],[.00099,.00073,.00062],0xfff6dd,9);
       highlights.oval([v.x+.0027,v.y-.0016,v.z-r+.00005],[.00039,.00031,.00033],0xcdddf2,6);
-      rig.part(highlights.geometry(),0xffffff,rig.eyes,undefined,undefined,centre);
+      const catchlight=new Batch();
+      catchlight.cloth(highlights.geometry(),0xffffff,STUFF.eye);
+      eye(catchlight.geometry(),0xffffff);
     }
   } else {
     b.add(head(face,new T.Color(skin),new T.Color(p.hair)),0xffffff);
@@ -81,14 +105,22 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
     nape:covered?.16:p.woman?.79:.38,curl:p.woman?.61:.46,temple:p.age??.13,burn:.31,ears:p.woman&&!covered?.68:.1,
     fringe:p.id===3?.64:p.id===6?.12:.36,centre:p.id===7?.95:0},close,[1.62,1.5,1.43]);
   for(const g of cut) {
+    // Hair is tucked under the scarf, with only the fringe out in front.
+    if(scarf||hood){
+      const a=g.attributes.position;
+      for(let i=0;i<a.count;i++){
+        const t=ramp(a.getZ(i),-.098,-.061),k=1-.19*t;
+        a.setXYZ(i,a.getX(i)*k,a.getY(i)*k,a.getZ(i)*k);
+      }
+    }
     if(close)b.cloth(g,p.hair,STUFF.hair);
     else b.add(g,p.hair);
   }
   if(p.woman&&close)for(const s of [-1,1])b.oval([s*.079,-.032,.006],[.005,.009,.005],0xc59951,10);
   if(scarf){
     const colour=p.id===3?0x874842:p.id%2?0x8b6b54:0xb3a594;
-    for(const g of kerchief(face,seed,.022)){
-      g.scale(1.05,1.03,1.04);
+    for(const g of atDetail(close?1:2.22,()=>kerchief(face,seed,.042))){
+      g.scale(1.05,1.03,1.067);
       const {position,tint:shade}=g.attributes;
       // Small woven sprigs and an uneven edge follow the headscarf's folds.
       if(close&&shade)for(let i=0;i<position.count;i++){
@@ -133,13 +165,23 @@ function features(p:Person,skin:number,close:boolean,rig?:Rig) {
     b.oval([0,.049,-.089],[.085,.005,.068],0x322d26,20,[.095,0,0]);
     b.oval([0,.134,-.011],[.009,.007,.009],0x322d26);
   }
-  if(p.id===1 || p.id===5) {
-    for(const s of [-1,1]) {
-      const eye=s*.034;
-      b.add(new T.TorusGeometry(.028,.00176,6,28),0x3a3129,[eye,-.01,-.086],[1.04,.82,1],[0,-s*.19,0]);
-      b.wire([[s*.063,-.009,-.08],[s*.075,.001,-.063],[s*.082,.007,.005],[s*.08,-.012,.02]],.0019,0x594737);
+  if((p.id===1 || p.id===5)&&detail) {
+    // The old pair was placed relative to the generic head. Each mixed
+    // face has a different bridge and the lenses must clear the eyeballs.
+    const rims:Point[]=[];
+    for(const ball of detail.white){
+      ball.computeBoundingSphere();
+      const {center:c,radius}=ball.boundingSphere!;
+      const side=Math.sign(c.x),z=c.z-radius-.018;
+      const frameY=c.y-.003;
+      const x=c.x+side*.001;
+      b.add(new T.TorusGeometry(.025,.00135,7,42),0x504237,[x,frameY,z],[1.039,.81,1],[0,side*-.13,0]);
+      b.wire([[x+side*.025,frameY+.004,z+.003],[side*.073,c.y+.003,z+.014],
+        [side*.079,c.y+.004,-.042],[side*.082,c.y+.012,.002],[side*.081,c.y-.007,.021]],.00156,0x48372b);
+      rims.push([x-side*.024,frameY+.007,z-.003]);
     }
-    b.rod([-.01,-.006,-.094],[.01,-.006,-.094],.0018,0x372f23);
+    const [l,r]=rims;
+    b.wire([l,[0,l[1]+.003,l[2]-.005],r],.00151,0x534334);
   }
   return b;
 }
@@ -243,7 +285,17 @@ function sleeve(p:Person,s:number,skin:number,close:boolean) {
   if(close) {
     for(const g of hand(wrist,s,p.bag?.93:.34))b.add(g,skin);
     b.wire([[x*s,1.4,.003],[(x+.097)*s,1.31,.005],[(x+.105)*s,1.105,.015],[(x+.1)*s,.854,.002]],.002,tint(p.cloth,.64),20);
-  } else b.oval([handX,.77,-.005],[.038,.079,.049],skin,8);
+  } else if(p.family==='parent'&&s>0){
+    b.oval([handX,.779,-.005],[.036,.049,.035],skin,11);
+    for(let j=0;j<4;j++){
+      const z=.022-.014*j;
+      b.rod([handX-.01,.764,z],[handX+.009,.723,z],.009,skin,.008);
+      b.rod([handX+.009,.723,z],[handX+.032,.723,z],.008,skin,.0065);
+    }
+    b.rod([handX+.011,.79,.023],[handX+.036,.75,.024],.011,skin,.009);
+  } else if(atCorner(p.id)){
+    for(const g of hand(wrist,s,p.pose==='shade'?.89:.52))b.add(g,skin);
+  } else b.oval([handX,.77,-.005],[.038,.072,.048],skin,9);
   if(p.id===1&&s===1){
     b.rod([handX,.761,-.017],[handX+.053,.726,-.064],.0044,0xecd8bc,.0042);
     b.rod([handX+.053,.726,-.064],[handX+.057,.722,-.068],.0042,0xc55729);
@@ -303,15 +355,16 @@ function distant(persons:Person[],scene:T.Scene){
     const yaw=glance-facing;
     const weight=linked?0:.048*Math.sin(2.21*p.id);
     const child=p.family==='child',headScale=child?1.19:1;
-    b.add(features(p,skin,false).geometry(),0xffffff,[0,1.583,-.022],[headScale,headScale,headScale],
+    const head=atDetail(atCorner(p.id)?2.19:1,()=>features(p,skin,false).geometry());
+    b.add(head,0xffffff,[0,1.583,-.022],[headScale,headScale,headScale],
       [.054+.13*Math.sin(p.id),yaw,.11*Math.cos(p.id*3.7)]);
     for(const s of [-1,1]) {
       const handInHand=linked===s;
       const pocket=!linked&&(p.id+s)%4===0, chin=p.pose==='shade'&&s===1, folded=p.pose==='hold';
-      const gesture=chin?.77:folded?.21:pocket?-.42:-.1+.27*Math.sin(p.id*s);
+      const gesture=chin?.92+.18*Math.sin(p.id):folded?.21:pocket?-.42:-.1+.27*Math.sin(p.id*s);
       const a=sleeve(p,s,skin,false);
       const sleevePos=a.attributes.position;
-      const fold=p.bag&&s===1?.06:chin?1.76:folded?1.41:pocket?1.16:
+      const fold=p.bag&&s===1?.06:chin?1.99:folded?1.41:pocket?1.16:
         (p.id+s)%3===0?1.12:.21+.28*Math.sin(p.id*s);
       for(let i=0;i<sleevePos.count;i++){
         const y=sleevePos.getY(i)-1.075,z=sleevePos.getZ(i);
@@ -343,6 +396,12 @@ function distant(persons:Person[],scene:T.Scene){
       }
       g.computeVertexNormals();
       b.add(g,0xffffff);
+    }
+    // A mitten between the fingers, with the cuff continuing up the
+    // child's sleeve. Parent and child share the same response transform.
+    if(child){
+      b.oval([-.323,1.098,-.077],[.043,.067,.051],0x7f332c,14,[.023,.163,-.36]);
+      b.rod([-.306,1.069,-.082],[-.248,1.044,-.089],.043,0x813a2b,.045);
     }
     const body=b.geometry(),v=body.attributes.position;
     const lean=atRail?.094*Math.sin(p.id):.039+.047*Math.cos(p.id);
@@ -411,14 +470,23 @@ export function witnesses(scene:T.Scene){
       const silentLook=ramp(t,.91+.17*(id%4),1.88+.14*(id%5))*(1-ramp(t,3.85,5.4));
       glance+=silentLook*([0,.14,-.74,-.57,-.8,.67,.49,-.63,.8,.52,-.84,.62][id]??0);
       const listening=live.speaker===1&&live.listener&&Math.hypot(live.listener.x-1.44,live.listener.z+3.92)<2.7;
-      const tune=listening?ramp(live.speakingFor??0,0,.84):0;
+      const tune=listening?ramp(live.speakingFor??0,0,.84)*(1-ramp(live.speakingFor??0,11.8,13.91)):0;
       if(id===4)glance-=.36*tune;
-      if(id===6)glance-=.63*tune;
+      if(id===6){
+        glance-=.23*tune;
+        rig.chest.rotation.y+=.19*tune;
+        rig.chest.rotation.x-=.087*tune;
+      }
       if(id===3&&!follow)glance+=.74*tune;
       if(live.speaker===id&&live.listener&&!follow){
         const target=Math.atan2(x-live.listener.x,z-live.listener.z)-actor.rotation.y;
         const delta=Math.atan2(Math.sin(target-glance),Math.cos(target-glance));
-        glance+=Math.max(-.7,Math.min(.7,delta))*.79*ramp(live.speakingFor??0,0,.92);
+        const reach=Math.max(-1.32,Math.min(1.32,delta))*ramp(live.speakingFor??0,0,.88);
+        rig.chest.rotation.y+=reach*.44;
+        rig.waist.rotation.y+=reach*.12;
+        glance+=reach*.44;
+        // Look up from his paper, still holding the briefcase.
+        if(id===5)rig.chest.rotation.x+=.117;
       }
       const blink=shock(((seconds+id*.41)%3.61+3.61)%3.61*3)*1.6;
       rig.eyes.scale.y=Math.max(.018,1-Math.max(blink,jolt*1.32));

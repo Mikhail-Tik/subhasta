@@ -12,9 +12,16 @@ wool.onBeforeCompile=shader=>{
   // Reuse the room shader's height sample to light the slope. No second
   // and third full evaluations of the same procedural noise per fragment.
   const dye=clothColor(true,5)
-    .replace('if (diffuseColor.a < .06) discard;', '')
+    .replace('if (diffuseColor.a < .06) discard;', `
+      // A soft base between brow hairs, tapering to skin on both edges.
+      if(brow>.5){
+        float root=1.-smoothstep(.10,.92,thin);
+        diffuseColor.a=mix(diffuseColor.a,root,.63);
+        diffuseColor.rgb*=.88+.32*st;
+      }
+    `)
     .replace('float h = clHeight(vRest, s, floor(vCloth.y + .5), vCloth.z, 0.);',
-      'float h = clHeight(vRest, s, floor(vCloth.y + .5), vCloth.z, 1. - smoothstep(.0012,.0026,px)); clothHeight = h * clNear;');
+      'float h = clHeight(vRest, s, floor(vCloth.y + .5), vCloth.z, 1. - smoothstep(.0012,.0026,px)); clothHeight = h * clNear * (s==1.? .33 : 1.);');
   const relief=`
     vec3 rx=dFdx(-vViewPosition), ry=dFdy(-vViewPosition);
     vec3 ax=cross(ry,normal), ay=cross(normal,rx);
@@ -28,8 +35,10 @@ wool.onBeforeCompile=shader=>{
   shader.fragmentShader=clothPars(true)+'float clothHeight=0.;\n'+shader.fragmentShader
     .replace('#include <color_fragment>', '#include <color_fragment>\n'+dye)
     .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n'+relief)
-    .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n'+CLOTH_EDGE)
-    .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n'+CLOTH_ROUGH);
+    .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n'+CLOTH_EDGE+`
+      if(vCloth.x>8.5)reflectedLight.indirectSpecular+=.74*diffuseColor.rgb;
+    `)
+    .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n'+CLOTH_ROUGH+'\nroughnessFactor=max(.57,roughnessFactor);');
 };
 
 // The waist and the shoulder girdle bend at different rates. Sleeves and

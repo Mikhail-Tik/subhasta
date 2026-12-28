@@ -22,6 +22,15 @@ export function approach(span:T.Group) {
   rail.box([-14,1.086,1.91],[.93,.076,.89],0xb5a398);
   rail.mesh(span,true);
   city.box([0,-14.34,5],[1300,.4,1120],0x637a85);
+  // Return of the quay beyond the far end of the rail. It meets the
+  // downstream wall and blocks a gap of sky at the waterline.
+  city.box([58,-7.56,235],[182,14.4,5],0x897e70);
+  city.box([58,-.34,235],[182,.46,5.4],0xa59986);
+  for(let j=0;j<78;j++){
+    const x=-31+j*2.35;
+    city.box([x,-.93,232.51],[2.29,.65,.47],tint(0xa59a8b,.72+.32*details()));
+    if(j%6===0)city.box([x,-7.1,232.5],[.61,12.6,.86],0x786f64);
+  }
   city.box([278,-8.05,50],[270,14.1,460],0x877769);
   city.box([281,-.76,50],[272,.83,459],0x998574);
   city.box([-273,-7.15,-92],[297,13.5,197],0x776356);
@@ -53,6 +62,12 @@ export function approach(span:T.Group) {
     const sun=details();
     city.box([u,-13.62,v],[.12+details()*1.14,.012,.021+details()*.063],
       tint(sun<.41?0x485c68:0x97aebc,.51+details()*.65),[0,.32*details()-.16,0]);
+  }
+  for(let j=0;j<45;j++){
+    const x=144.76,z=2+j*5.08;
+    city.box([x,-.94,z],[.35,1.02,4.98],tint(0xaa9b88,.69+details()*.26));
+    city.box([x,-7.88,z],[.59,12.63,.29],0x6a6059);
+    for(let k=0;k<4;k++)city.box([x,-2.4-2.5*k,z],[.432,.069,5.07],0x645e59);
   }
   // Raked stone courses along the turn back into the street.
   for(let i=0;i<22;i++){
@@ -128,6 +143,21 @@ export function approach(span:T.Group) {
   block(-153,-42,24,44,29,0xb6a28a);
   block(-139,20,28,37,17,0xbcab93);
   block(-196,-6,31,61,21,0xa99483);
+  // Setbacks in the street beyond the parked cars.
+  for(let i=0;i<5;i++)block(-222,-63-i*36,28,34,19+4*(i%3),i%2?0xae987c:0xccb69b);
+  for(let i=0;i<38;i++){
+    const x=-75-i*3.3,z=5.86+details()*2.12,h=4.4+details()*3.51;
+    city.rod([x,0,z],[x,h,z],.14,0x44372d,.061,6);
+    for(let k=0;k<6;k++){
+      const p:Point=[x+3*(details()-.5),h+2*details(),z+details()*2.2-1];
+      city.rod([x,h*.62,z],p,.065,0x4e4036,.024,4);
+      for(let j=0;j<6;j++){
+        const d=.14+details()*.66;
+        city.oval([p[0]+details()*1.8-1,p[1]+details(),p[2]+details()-.5],[d,.73*d,d],
+          tint(k%2?0xab7528:0x6a6b30,.41+details()*.72),4);
+      }
+    }
+  }
   block(-76,-137,67,34,57,0xc4baa8);
   block(-23,-103,38,37,25,0xac9082);
   // The wording is visible in Ф2 № 19. The shop on the way back is
@@ -234,6 +264,16 @@ export function approach(span:T.Group) {
   }
   // Parked saloons away from the crossing.
   for(const [u,v,c] of [[-36,3.5,0x738d91],[-43,4.1,0xb6a482],[-51,3.8,0x792f21]]){
+    for(const s of [-1,1]){
+      for(const side of [-1,1]){
+        yard.box([u+2.18*s,.785,v+side*.51],[.066,.168,.27],s>0?0xe3dab7:0x803434);
+        yard.box([u+2.19*s,.781,v+side*.71],[.056,.152,.119],0xa8642e);
+        yard.box([u+.898*s,.822,v+.865*side],[.19,.048,.029],0x343534);
+        yard.box([u+1.21*s,.552,v+.86*side],[.029,.48,.024],0x3e4241);
+      }
+      yard.box([u+1.19,1.04,v+s*.899],[.201,.119,.108],0x3c3e3e);
+      yard.box([u+.004,.968,v+s*.839],[4.21,.027,.029],0xb3aba1);
+    }
     yard.box([u,.027,v],[4.55,.032,1.84],0x383434);
     yard.box([u,.63,v],[4.32,.65,1.68],c);
     yard.box([u+.21,1.18,v],[2.33,.49,1.49],0x313e48);
