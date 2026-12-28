@@ -194,6 +194,20 @@ void main(){
                    max(texture2D(relief,tile+dx*vec2(0,1)).b,texture2D(relief,tile-dx*vec2(0,1)).b));
     vec3 valley=mix(snow,vec3(.90,1.02,1.13),smoothstep(.035,.52,max(bed.b,lena*.59)));
     col = mix(col,(valley*.9+ground*.13)*(.99-.69*shade)*vec3(.88,.94,1.),land);
+    if(orbitMode>1.5&&land<.5){
+      // Sub-atlas relief is an illustration, locked to Earth in km. The
+      // observed clear patch below the shroud is from report 127 p.477.
+      float mound=grain(xy*.41)*.32+grain(xy*1.05)*.19+grain(xy*2.3)*.12+grain(xy*9.4)*.056;
+      float slope=(grain(xy*1.05+.18*light)-grain(xy*1.05))*1.41;
+      float cut=abs(grain(xy*.181)+.053*grain(xy*.8)+.02*grain(xy*4.)-.057);
+      vec3 steppe=mix(vec3(.113,.094,.065),vec3(.42,.37,.24),smoothstep(-.17,.17,mound));
+      steppe=mix(steppe,vec3(.04,.09,.12),1.-smoothstep(.005,.024,cut));
+      steppe+=slope*.19;
+      float frost=smoothstep(51.,63.,ll.y);
+      steppe=mix(steppe,vec3(.55,.64,.71),frost*smoothstep(-.13,.14,mound));
+      col=mix(col,steppe*(.74+.28*irradiance)*(1.-.64*shade),scope>.5&&radius<.63?.79:.36);
+      if(scope>.5&&radius<.63)c*=smoothstep(47.,48.,ll.y);
+    }
     col += vec3(.009,.036,.065);
     col = mix(col,top*(.43+.64*irradiance),smoothstep(.0,1.,c));
     col = mix(col,vec3(.88,.94,1.),cirrus*.29);

@@ -65,7 +65,7 @@ function fabric(colour:number) {
   return mat;
 }
 
-export function gloves(parent:T.Group,f:Finishes) {
+export function gloves(parent:T.Group,f:Finishes,extended=false) {
   const cloth=fabric(0xcecab0),guard=fabric(0xa4a495),thread=enamel(0xb4ae97),suit=fabric(0xff5510);
   const {steel,black,blue,copper}=f;
   function hand(side:number,x:number,y:number,z:number,turn:number,tilt:number) {
@@ -73,8 +73,9 @@ export function gloves(parent:T.Group,f:Finishes) {
     const g=new T.Group();
     pivot.rotation.order='ZXY';
     pivot.rotation.set(tilt,-side*.24,turn);
-    const cuff=shell(g,suit,[[0,-192,15,66,69],[0,-145,13,64,65],[0,-100,4,60,60],
-      [0,-72,0,63,59],[0,-54,0,52,54],[0,-41,0,49,46],[0,-26,0,44,41]],9,side+2);
+    const sleeve:Section[]=extended?[[side*18,-593,131,97,81],[side*15,-401,80,88,76],[side*6,-257,34,75,72]]:[];
+    const cuff=shell(g,suit,[...sleeve,[0,-192,15,66,69],[0,-145,13,64,65],[0,-100,4,60,60],
+      [0,-72,0,63,59],[0,-54,0,52,54],[0,-41,0,49,46],[0,-26,0,44,41]],extended?18:9,side+2);
     for(const u of [1.04,1.14,2.65]) cable(g,guard,1.4,Array.from({length:16},(_,i)=>cuff(u,i/15)));
     for(const [h,r,w,mat] of [[-34,53,18,black],[-28,52,6,steel],[-19,50,12,blue],[-12,50,3,copper],
       [-9,49,5,steel],[-5,47,11,black]] as const){

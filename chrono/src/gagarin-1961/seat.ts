@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { optics } from './optics';
 import { gloves } from './gloves';
-import { instruments } from './instruments';
+import { instruments, type PanelHook } from './instruments';
 import { batch, box, cable, disc, enamel, finishes, group, painted, part, ring, tau } from './workshop';
 import { makeSky } from './sky';
 import { hull } from './hull';
@@ -94,7 +94,20 @@ function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>){
     return point.copy(pen.position).project(camera);
   };
 }
-function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky){
+// Optional second route supplies its own mission clock and physical controls.
+// All six sights and the original short showing keep their own timing.
+export type ChairState={
+  time:number, seconds:number, lat:number, lng:number, temp:number|null, km:number, dip:number,
+  shake:number, load:number, light:number, free:number, gap:number, released:boolean,
+  right:number, scope:number, filter:boolean, roll:number, head:number[],
+};
+export type ChairRig={
+  panel:PanelHook,
+  mount:(live:T.Scene,hands:T.Group,right:T.Group,vz:T.Group,f:ReturnType<typeof finishes>)=>void,
+  pose:(camera:T.Camera,frame:ChairState)=>void,
+  state:ChairState,
+};
+function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
   const f=finishes(),rigid=group(still);
   const right=hull(rigid,f,sky.material,true);
   const pad=enamel(0x504b40);
@@ -141,8 +154,9 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky){
   for(const [r,d,m] of [[198,22,f.black],[178,11,f.ivory],[165,8,f.blue],[153,7,f.rubber],[102,8,f.black]] as const)ring(vz,m,0,0,0,r,d);
   for(let i=0;i<16;i++)f.screw(vz,180*Math.cos(tau*i/16),180*Math.sin(tau*i/16),11,4.5,i);
   part(vz,sky.port(1),new T.CircleGeometry(154,168),0,0,-7);
-  const panel=instruments(rigid,live,f,sky.earth.uniforms.baked.value);
-  const move=gloves(group(live),f);
+  const panel=instruments(rigid,live,f,sky.earth.uniforms.baked.value,rig?.panel);
+  const hands=group(live),move=gloves(hands,f,!!rig);
+  rig?.mount(live,hands,right,vz,f);
   const write=notebook(rigid,live,f);
   const shade=(p:T.Group,r:number)=>{
     const q=group(live);q.position.copy(p.position);q.quaternion.copy(p.quaternion);
@@ -156,6 +170,17 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky){
   batch(rigid);
   for(const m of [...rigid.children])if(m instanceof T.Mesh&&(m.material.transparent||m.material.isShaderMaterial))live.add(m);
   return (t:number,camera:T.Camera,caught:boolean,focus:number)=>{
+    if(rig){
+      const r=rig.state;
+      cover.visible=true;
+      hatch.position.set(744*r.gap,0,-45*r.gap);
+      panel(r.seconds,r.released?117:90+r.time*.08,r.shake,r);
+      move(r.time,r.load);
+      rig.pose(camera,r);
+      curtainR(r.time,r.right*r.light,0);
+      curtainV(r.time,r.scope*r.light,0);
+      return write(r.free>0?117:90,false,camera);
+    }
     const seconds=elapsed(t), pressure=load(t), heat=ease(t,193.5,197)-ease(t,202,205);
     cover.visible=t<108;
     hatch.position.set(744*hatchGap(t),0,-45*hatchGap(t));
@@ -165,14 +190,14 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky){
     return write(t,caught,camera);
   };
 }
-export function fromChair(renderer:T.WebGLRenderer,sky:Sky){
+export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
   const still=new T.Scene(), live=new T.Scene(), camera=new T.PerspectiveCamera(46,16/9,70,1800);
   lights(still);
   live.environment=still.environment;live.environmentIntensity=.42;
   const key=new T.DirectionalLight(0x91d8ff,2.19);key.position.set(-.38,.6,-1);
   live.add(new T.HemisphereLight(0xe7eefc,0x764321,.59),key);
   const glass=optics(renderer,still,live,camera);
-  const parts=instrumentsAndPorts(still,live,sky);
+  const parts=instrumentsAndPorts(still,live,sky,rig);
   let last='',width=0,height=0;
   const aim=new T.Vector3();
   const transition=part(live,sky.material,new T.CircleGeometry(1,168),0,0,0);
@@ -199,12 +224,12 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky){
     const bridge=t>=118&&t<126;
     const auto=t<80||t>=204?4:t<102?1:t<132?2:t<160?0:t<201?3:2;
     const focus=sight<0?auto:sight;
-    const axis=axes[focus];
+    const axis=rig?.state.head??axes[focus];
     if(width!==renderer.domElement.width||height!==renderer.domElement.height){
       width=renderer.domElement.width;height=renderer.domElement.height;
       glass.resize(width,height);
     }
-    const hash=[focus,width,height,look.yaw,look.pitch,look.zoom].join('/');
+    const hash=[...axis,width,height,look.yaw,look.pitch,look.zoom].join('/');
     if(last!==hash){
       last=hash;
       camera.aspect=width/height;
@@ -214,6 +239,14 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky){
       camera.updateMatrixWorld();glass.invalidate();
     }
     const pt=parts(t,camera,caught,focus);
+    if(rig){
+      const r=rig.state;
+      transition.visible=black.visible=false;
+      if(r.light>0)sky.draw(r.seconds,0,r.roll,r,2);
+      key.intensity=1.53+1.76*r.light+.49*r.gap;
+      glass.draw(r.time-257,r.free>0);
+      return pt;
+    }
     transition.visible=bridge&&sight<0&&look.yaw===0&&look.pitch===0;
     black.visible=transition.visible&&t<125.95;
     if(transition.visible){

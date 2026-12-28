@@ -66,7 +66,7 @@ function paving(){
   map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(6,6);
   return new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.062,roughness:.93});
 }
-function machine(g:T.Group,scene:T.Scene) {
+function machine(g:T.Group,scene:T.Scene,occupied=false) {
   const body=new T.Group(),wings:T.Group[]=[],arms:T.Group[]=[];
   const cold=plating(true),skin=plating(),nose=plating();
   nose.color.setHex(0xc6cecb);
@@ -90,7 +90,7 @@ function machine(g:T.Group,scene:T.Scene) {
     for(let j=0;j<4;j++)box(p,paint,.15*j-.21,.093,5.77,.05,.034,.88);
   }
   // Service bus at the edge of the apron, silhouette only.
-  const service=new T.Group(),van=group(service,14.9,0,-5.8);van.rotation.y=-.41;
+  const service=new T.Group(),van=group(occupied?new T.Group():service,14.9,0,-5.8);van.rotation.y=-.41;
   box(van,paint,0,1.22,0,6.65,1.59,2.23,.19);
   box(van,silver,0,2.19,0,6.66,1.23,2.25,.22);
   for(let j=0;j<7;j++)box(van,dark,-2.78+.92*j,2.16,0,.81,.88,2.27,.076);
@@ -280,7 +280,7 @@ function machine(g:T.Group,scene:T.Scene) {
     return rise;
   };
 }
-export function pad(assets:Wardrobe){
+export function pad(assets:Wardrobe,ride?:(camera:T.PerspectiveCamera,scene:T.Scene)=>((s:number,side:boolean)=>void)){
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(57,1,.05,900);
   const sky=daylight(scene);
   const ground=part(scene,paving(),new T.PlaneGeometry(70,70),0,-.008,0);
@@ -295,13 +295,14 @@ export function pad(assets:Wardrobe){
   }
   ridge.computeVertexNormals();
   const steppe=part(scene,steel(0xb9a97b,0),ridge,0,9,-250);
-  const launch=machine(rigid,scene);batch(rigid);
+  const launch=machine(rigid,scene,!!ride);batch(rigid);
   const exhaust=plume(scene);
   const fog=scene.fog as T.FogExp2;
   const sun=scene.children.find((child):child is T.DirectionalLight=>child instanceof T.DirectionalLight)!;
   const people=new T.Scene();
   scene.add(people);
-  const crew=shift(people,assets);
+  const crew=shift(people,assets,!!ride);
+  const lift=ride?.(camera,scene);
   const rope=new T.Vector3();
   return (renderer:T.WebGLRenderer,t:number,look:Look)=>{
     const lifting=ease(t,48,60), upward=ease(t,10,19)-ease(t,23,31);
@@ -318,7 +319,7 @@ export function pad(assets:Wardrobe){
       .lerp(rope,look.side?0:focus).lerp(rope.set(-6.73,1.85,6.91),look.side?0:second));
     const distant=t>=93;
     const rise=launch(t);
-    people.visible=!distant;
+    people.visible=!distant&&!(ride&&look.side);
     plain.position.y=distant?-14:-.35;
     steppe.position.y=distant?2.6:10;
     ground.visible=!distant;
@@ -331,11 +332,12 @@ export function pad(assets:Wardrobe){
       eye.set(-103,4.8,418);camera.far=1250;
       camera.lookAt(0,12+rise*.64,0);
     }
+    lift?.(t,look.side);
     camera.rotateY(-look.yaw*(distant?.072:1));camera.rotateX(look.pitch*(distant?.072:1));
     sky.position.copy(eye);
     sky.scale.setScalar(distant?1.7:1);
     camera.aspect=renderer.domElement.width/renderer.domElement.height;
-    camera.fov=(distant?6.9:look.side?62:60-focus*21-30*second)/look.zoom;
+    camera.fov=(lift?(look.side?24:62):distant?6.9:look.side?62:60-focus*21-30*second)/look.zoom;
     camera.updateProjectionMatrix();
     exhaust(t,camera,rise);
     if(!distant)for(const move of crew)move(t);

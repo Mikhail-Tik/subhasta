@@ -147,7 +147,8 @@ export function alignGlobe(rotation:T.Euler, seconds:number) {
   rotation.set(p.lat*D2R,-Math.PI/2-p.lng*D2R,0,'XYZ');
 }
 
-export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Texture) {
+export type PanelHook=(live:T.Group,bank:T.Group,f:Finishes)=>void;
+export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Texture,hook?:PanelHook) {
   const {ivory,black,blue,steel,copper,red,rubber,screw}=f;
   const fixed=group(root,-250,-24,-874);
   fixed.rotation.set(-.08,.41,-.065);
@@ -204,6 +205,7 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
   lights(125,-80,83,20,[['ПОСАДКА']]);
   for(const [px,py,r] of [[3,108,15],[7,10,9]]){
     disc(fixed,steel,px,py,3,r+4,6);
+    if(hook)continue;
     disc(fixed,black,px,py,15,r,22,18);
     ring(fixed,blue,px,py,24,r-1,1.3);
     for(let i=0;i<16;i++){
@@ -263,13 +265,17 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
   for(let j=0;j<4;j++) for(let k=0;k<3;k++){
     const u=-42-61*k,v=56-j*77;
     disc(bank,blue,u,v,13,12,9,6); disc(bank,copper,u,v,18,8,4);
-    disc(bank,steel,u,v+(k===1?-7:6),26,4,26).rotation.x=k===1?.55:-.53;
+    if(!hook)disc(bank,steel,u,v+(k===1?-7:6),26,4,26).rotation.x=k===1?.55:-.53;
   }
-  disc(bank,rubber,-72,141,22,26,31,24);
-  box(bank,ivory,-67,152,38,3,18,1).rotation.z=-.35;
+  if(hook)hook(live,bank,f);
+  else {
+    disc(bank,rubber,-72,141,22,26,31,24);
+    box(bank,ivory,-67,152,38,3,18,1).rotation.z=-.35;
+  }
   for(const v of [-153,124])disc(fixed,steel,-193,v,1,7,52).rotation.x=Math.PI/2;
-  return (seconds:number,t=126,shake=0)=>{
+  return (seconds:number,t=126,shake=0,reading?:{lat:number,lng:number,temp:number|null})=>{
     alignGlobe(ball.rotation,Math.max(-152,Math.min(3888,seconds)));
+    if(reading)ball.rotation.set(reading.lat*D2R,-Math.PI/2-reading.lng*D2R,0,'XYZ');
     for(const [i,mat] of onLamps.entries()) {
       const bright=t>=117&&t<194 && (i===1||t<184||t>=185);
       mat.emissiveIntensity=bright?.88:0;
@@ -281,6 +287,7 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
       if(j>=4)a.rotation.z=a.userData.rest+shake*.046*Math.sin(t*89+j)+
         (j===10?2.44*.8*T.MathUtils.smoothstep(t,180,184):j===11?4.4*155/300*T.MathUtils.smoothstep(t,183.8,184):0);
     });
+    if(reading?.temp!=null)hands[4].rotation.z+=(20-reading.temp)/40*2.44;
     const time=(9*60+21)*60+seconds;
     hands[0].rotation.z=-tau*time/43200;
     hands[1].rotation.z=-tau*time/3600;

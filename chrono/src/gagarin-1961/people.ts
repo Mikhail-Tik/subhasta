@@ -148,7 +148,7 @@ export function person(assets: Wardrobe, id: number, hat: Hat, coat: number, tro
 
 // The mechanic checks his wrist, the fitter steadies the pipes, the
 // attendant watches the cage. Independent skeletons, lids and breathing.
-export function shift(scene:T.Scene,assets:Wardrobe) {
+export function shift(scene:T.Scene,assets:Wardrobe,occupied=false) {
   return [
     [-1.17,11.3,.86,0x34485b], [-6.63,8.44,-.96,0x615744],
     [-4.13,8.72,-1.75,0x333639], [4.15,6.1,2.48,0x47576b],
@@ -156,6 +156,7 @@ export function shift(scene:T.Scene,assets:Wardrobe) {
     [7.7,1.35,-1.24,0x5a574a],
   ].map(([x,z,yaw,coat],id)=>{
     const {man,turn}=person(assets,id,id%3===1?'bare':'cap',coat,id%2?0x393833:0x293544);
+    if(occupied&&(id===2||id===4))return ()=>{};
     scene.add(man);
     man.position.set(x,id===4?1.46:0,z);man.rotation.y=yaw;
     man.scale.set(1+.07*Math.sin(id*6.7),.98+.05*Math.sin(id*3.7),1);

@@ -33,3 +33,16 @@ describe('E-4 · показания одного полёта',()=>{
     }
   });
 });
+
+import { contact, frame, length, log, mission } from '../src/gagarin-zhizn/route';
+it('не меняет местами команду, ответ, свет, отсечку и отделение',()=>{
+  expect(frame(contact-.01).words?.[4]).toBe('Подъем!');
+  expect(frame(contact).words?.[4]).toBe('Поехали!..');
+  expect([contact,175,182,211,257,266].map(mission)).toEqual([0,B,150,core,cutoff,release]);
+  expect([52,60,69,77].map(t=>frame(t).gap)).toEqual([1,0,1,0]);
+  expect(frame(181.9).cover).toBe(0);
+  expect(frame(184).cover).toBe(1);
+  expect(frame(259).power).toBe(0);
+  for(let i=1;i<=length*10;i++)expect(mission(i/10)).toBeGreaterThan(mission((i-1)/10));
+  for(const [i,l] of log.entries())expect(l[1]).toBeLessThanOrEqual(log[i+1]?.[0]??length);
+});
