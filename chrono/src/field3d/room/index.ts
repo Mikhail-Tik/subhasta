@@ -840,7 +840,15 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         return;
       }
       arrivalShot = stage(scene, sky.mesh, hemi, sun, assets, mode !== 'before', mode==='ride'?{canvas,signal}:undefined);
-      if(mode==='ride'&&people)people.mesh.visible=false;
+      if(mode==='ride'){
+        if(people)people.mesh.visible=false;
+        // D-71. Keep moonlight in the light list when the yard disappears
+        // beyond the threshold. A different count relinks every shader.
+        const moon:THREE.DirectionalLight[]=[];
+        outdoors?.group.traverse(o=>{ if(o instanceof THREE.DirectionalLight)moon.push(o); });
+        for(const light of moon)scene.add(light,light.target);
+        for(const studio of [handLight,handRim,...gas])studio.layers.set(1);
+      }
       await arrivalShot.upload(renderer, signal);
       if (signal.aborted) return;
       canvas.style.zIndex = '100';

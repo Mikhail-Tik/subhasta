@@ -1,3 +1,5 @@
+import { contact, neighbours, yardDog } from './neighbours';
+import { steam } from './steam';
 import { approach } from './approach';
 import { meeting } from './meet';
 import { riding } from './riding';
@@ -5,7 +7,7 @@ import { travel } from './travel';
 import { ease } from './route';
 import { bay } from './cloth';
 import { dusk } from './dusk';
-import { waiting } from './stable';
+import { waiting, led } from './stable';
 import * as T from 'three';
 import { morning } from '../courier/air';
 import { mount } from '../courier/horse';
@@ -51,7 +53,9 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   const root = new T.Group(), pair = new T.Group();
   const outside=new T.Group();
   root.add(outside);
-  if (after) waiting(outside, assets, air);
+  outside.name="Torzhok • двор";
+  const mare=after?waiting(outside,assets,air):null;
+  const lead=live?led(outside,assets,air):null;
   const horse = mount(air, assets), rider = officer(courier, assets), straps = reins();
   const bit = horse.pose(sceneTime, ride);
   const grip = rider.pose(sceneTime, horse.mesh, ride, 1, true);
@@ -83,6 +87,10 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   }
   const town=after ? welcome(outside, assets, air, eye) : null;
   const trip=live&&town?travel(live.canvas,live.signal):null;
+  const workers=trip?neighbours(outside,assets):null;
+  const dog=trip?yardDog(outside):null;
+  const shadow=trip?contact(outside):null;
+  const mist=trip?steam(outside,air,true):null;
   const gate=trip?approach(outside,assets):null;
   const meet=trip&&town?meeting(town):null;
   const move=trip&&town?riding(pair,horse,rider,straps,ride,town):null;
@@ -104,14 +112,25 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
       const maps = assets.maps;
       return uploadMaps(scene, renderer, signal, [maps.earth, maps['wool-H'], maps['hide-H'], maps['earth-H']]);
     },
-    exposure: after ? 1.03 : 1.2,
+    get exposure(){return trip ? .654+.376*ease(3,12,trip.time) : after ? 1.03 : 1.2;},
     frame(camera: T.PerspectiveCamera, now:number) {
       if(trip&&town&&gate&&meet&&move){
         const {t,clock,third,pat}=trip.tick(now);
         air.time.value=clock;
+        if(t<52.8){
+          mare?.(clock,t);
+          dog?.(t,clock);
+          shadow?.(t);
+          if(lead&&workers)lead(clock,bit=>workers(t,clock,camera.position,bit));
+        }
         gate(t);
         meet(t,clock,camera.position);
         move(t,clock,pat,camera,third);
+        if(mist) {
+          mist.position.set(0,1.44,-1.376).applyMatrix4(horse.mesh.material.uniforms.neck.value).applyMatrix4(horse.mesh.matrixWorld);
+          mist.quaternion.copy(pair.quaternion);
+          mist.material.uniforms.power.value=.056+.263*ease(20,26,t);
+        }
         trip.aim(camera);
         const enter=ease(48,54,t);
         outside.visible=t<52.8;

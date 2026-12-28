@@ -1,3 +1,7 @@
+import { bay } from './cloth';
+import { steps } from './riding';
+import { surfaceHeight } from '../courier/land';
+import { ease } from './route';
 import * as T from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { mount } from '../courier/horse';
@@ -34,5 +38,44 @@ export function waiting(root: T.Group, assets: Wardrobe, air: Air) {
     const mid: Point = [-6.31, .64, -2.35+s*.19];
     ties.line([start.toArray(), mid, [-6.8, .79, -2.54+s*.22], [-7.37, 1.13, -2.6]], .01, 0x462e21);
   }
-  ties.finish(root);
+  const slack=ties.finish(root,undefined,false);
+  return (clock:number,t:number)=>{
+    const strain=.5+.5*Math.sin(clock*1.713);
+    slack.scale.y=.68+.31*strain;
+    slack.position.y=.37*(1-strain);
+    const attention=ease(10,16,t)*(1-ease(22,27,t));
+    r.hands=-.334+.064*strain+.143*attention;
+    r.turn=-.51+.24*Math.sin(clock*.78)+.5*attention;
+    other.pose(clock,r);
+    mare.position.set(-7.33,.012,-2.07);mare.rotation.set(0,-1.92,0);
+  };
+}
+
+export function led(root:T.Group,assets:Wardrobe,air:Air) {
+  const horse=mount(air,{...assets,horse:clone(assets.horse) as T.Group});
+  const rig=new Ride([]), mesh=horse.mesh;
+  const group=new T.Group();
+  group.add(mesh);root.add(group);
+  bay(mesh.material);
+  const lead=new Batch();
+  lead.line([[0,0,0],[0,-.16,.46],[0,0,1]],.011,0x6e4426);
+  const loop=lead.finish(root,undefined,false);
+  const muzzle=new T.Vector3(), tip=muzzle.clone();
+  const rest=surfaceHeight(rig.x,0);
+  return (clock:number,workers:(bit:T.Vector3)=>T.Vector3)=>{
+    group.position.set(0,0,0);group.quaternion.identity();
+    const angle=clock*.127;
+    const x=-10.27+1.32*Math.sin(angle),z=6.2-4.42*Math.cos(angle);
+    const yaw=Math.atan2(-1.32*Math.cos(angle),-4.42*Math.sin(angle));
+    steps(rig,clock*.797,.749,.66);
+    rig.hands=-.135+.05*Math.sin(clock*2);
+    const nose=horse.pose(clock,rig);
+    muzzle.set(.062,1.452,-1.316).applyMatrix4(nose);
+    group.position.set(x-rig.x*Math.cos(yaw),.018-rest,z+rig.x*Math.sin(yaw));
+    group.rotation.y=yaw;
+    group.localToWorld(muzzle);
+    tip.copy(workers(muzzle));
+    loop.position.copy(muzzle);loop.lookAt(tip);
+    loop.scale.z=muzzle.distanceTo(tip);
+  };
 }

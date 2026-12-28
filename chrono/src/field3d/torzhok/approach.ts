@@ -50,6 +50,25 @@ export function approach(root:T.Group, assets:Wardrobe) {
   }
   board.box([0,3.209,14.75],[5.47,.237,.42],0x583c2a);
   board.box([0,3.48,14.74],[5.98,.18,1.14],0x412d20,[.18,0,0]);
+  // Close the lane behind the stable with roofs descending to the river.
+  for(let i=0;i<10;i++){
+    const z=-19+6.41*i,x=21+3*rnd(),h=3.4+2.2*rnd();
+    board.box([x,h*.5,z],[7,h,6.1],dye());
+    for(const s of [-1,1])board.box([x+1.83*s,h+.59,z],[4.38,.21,6.74],0x433a31,[0,0,-.39*s]);
+    for(let j=-1;j<2;j++)iron.box([x-3.52,h-1.38,z+j*1.52],[.085,1.21,.81],j===0?0xd78341:0x29232a);
+  }
+  for(let i=0;i<6;i++) {
+    const x=9.49+i*1.21;
+    for(let j=0;j<11;j++) board.stick([x,2.45,-3.21+j*.64],[x+1.21,2.45,-3.21+j*.64],.088,dye());
+    board.box([x,2.82,.1],[1.25,.156,7.69],dye(),[.073,0,0]);
+    board.box([x,2.53,3.57],[1.26,.234,.179],0x4b3524);
+  }
+  for(let j=0;j<14;j++)board.stick([14.4,.184*j,-3.11],[14.4,.184*j,3.73],.108,dye());
+  for(let j=0;j<4;j++){
+    const x=9.27+2.09*j;
+    board.stick([x,0,3.41],[x,2.611,3.41],.113,0x513723);
+    board.stick([x,1.677,3.41],[x+.55,2.55,3.41],.064,dye());
+  }
   const leaves=[-1,1].map(s=>{
     const b=new Batch(true);
     for(let i=0;i<14;i++){

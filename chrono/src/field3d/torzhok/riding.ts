@@ -64,7 +64,7 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     r.turn=.63*Math.sin(wave*.785)*pace+.66*ease(26,30,t);
     r.lean=.056*pace+.17*ease(26,28,t)*(1-ease(29,32,t));
     const bit=horse.pose(clock,r);
-    const grip=rider.pose(clock,horse.mesh,r,progress,over<.32);
+    const grip=rider.pose(clock,horse.mesh,r,progress,over<.165);
     const altitude=.015+.083*ease(4.2,4.71,t)*(1-ease(7.93,8.46,t));
     local.makeRotationY(yaw).setPosition(x-r.x*Math.cos(yaw),altitude-base,z+r.x*Math.sin(yaw));
     inverse.copy(local).invert();
@@ -100,10 +100,10 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     }
     // Fade round the near shoulder on a curved path, never through the face.
     const backX=track(t,[[0,-.92],[21,-1.27],[25,-2.58],[28,-1.69],[32,-1.81],[36,-.29],[39,1.23],[42.5,-1.96],[46,-1.56]]);
-    const backZ=track(t,[[0,3.1],[22,3.3],[26,2.61],[30,2.56],[35,2.83],[40,3.44],[45,2.33]]);
+    const backZ=track(t,[[0,3.1],[22,3.3],[26,2.61],[30,2.41],[32,1.61],[35,2.83],[40,3.44],[45,2.33]]);
     const arc=Math.sin(Math.PI*over);
     camera.position.set(cx+backX*over-.49*arc,cy+.42*over+.25*arc,cz+backZ*over*.5*(1+over));
-    const pan=track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.72],[34,-.74],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
+    const pan=track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
     camera.rotation.set(mix(pitch,-.226,over)+bob*.18,mix(look,pan,over)-.12*arc,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
     camera.fov=74-12*over-9*ease(45,51,t)-16*settled;
     camera.near=.034;
@@ -112,6 +112,6 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     reach(rig,'L',v.set(-3.32,1.493+.052*Math.cos(wave*1.8),1.67+.104*Math.sin(wave*1.8)),pat);
     // In first person the courier's torso is below the eye, never in its path.
     ghost.copy(camera.position).applyMatrix4(inverse);
-    body.visible=t<49 && (over>.24 || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
+    body.visible=t<49 && (over>.159 || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
   };
 }

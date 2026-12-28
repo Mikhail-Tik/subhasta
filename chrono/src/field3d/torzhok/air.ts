@@ -57,13 +57,14 @@ export function vapours(root: T.Group, air: Air) {
   const o = new T.Mesh(g, new T.ShaderMaterial({
     transparent:true, depthWrite:false, uniforms:{...air},
     vertexShader:`
+      uniform float time;
       attribute vec3 centre,tone; attribute vec4 size;
       varying vec4 hue; varying vec2 drift; varying vec3 pos;
       void main(){
         vec4 q=modelViewMatrix*vec4(centre,1.);
         q.xy+=position.xy*size.xy;
         pos=vec3(position.xy,size.w);
-        drift=centre.xy*2.93;
+        drift=centre.xy*2.93+vec2(.25,-.47)*time;
         hue=vec4(tone,size.z);
         gl_Position=projectionMatrix*q;
       }`,
