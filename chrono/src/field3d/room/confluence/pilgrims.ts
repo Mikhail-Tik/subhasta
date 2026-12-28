@@ -73,6 +73,9 @@ export function pilgrims(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
       let lane=side+Math.sign(side)*smooth(142,153,point)*11+.097*Math.sin(point*.71+offset);
       if(pass>0 && Math.abs(lane-w.side)<.97) lane+=pass*Math.sign(side)*(.97-Math.abs(lane-w.side));
       if(role==='rail')lane=2.117;
+      if(start===0 && (role==='answer'||role==='whisper')){
+        lane-=2.31*smooth(38,45,t)*smooth(54,49,t);
+      }
       const pos=at(point,route,lane);
       if(Math.abs(point-t)<1.43&&pos.distanceToSquared(at(t,w.lane,w.side))<.52){
         const escape=at(point,route,lane+Math.sign(side)*.8);

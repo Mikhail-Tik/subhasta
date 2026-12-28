@@ -85,7 +85,7 @@ const surface = /* glsl */ `
       float d0=length(off)+.001;
       float t=fract(foot.z*1.93);
       float ripple=(-foot.w)*exp(-82.*pow(abs(d0-.09-.32*t),2.)-1.3*t)*sin(56.*d0-22.*t+1.98*b.r+2.*chop.g);
-      g+=.087*ripple*off/d0;
+      g+=.071*ripple*off/d0;
       rings+=ripple;
     }
     if(foot.w>0.) {
@@ -143,9 +143,15 @@ const surface = /* glsl */ `
     c+=meniscus*(.02+.13*smoothstep(.47,.69,b.b))*vec3(.83,.82,.62);
     if(foot.w<0.){
       float hand=length(p-foot.xy);
-      c+=(-foot.w)*(.15+.18*a.b)*exp(-6.*hand)*smoothstep(.18,.5,rings);
+      c+=(-foot.w)*(.072+.181*a.b*broken)*exp(-6.*hand)*smoothstep(.18,.5,rings);
       c*=1.+.45*foot.w*(1.-smoothstep(.05,.21,hand));
     }
+    // A long, broken ray across the low river. Individual facets catch
+    // the light even when the distant capillary waves are below pixel size.
+    vec2 px=gl_FragCoord.xy;
+    float glitter=fract(sin(dot(floor(px*vec2(.17,1.)),vec2(42.21,26.974)))*48124.);
+    float shaft=exp(-pow(abs(p.y+.26*p.x+7.+.011*p.x*sin(p.x*4.))/(3.1+abs(p.x)*.022),2.));
+    c+=overlook*morning*shaft*vec3(.83,.53,.237)*(.061+3.2*pow(glitter,8.));
     gl_FragColor=vec4(c,clamp(.959-.55*shallow-.22*meniscus-.06*gloom-.07*shadow,.34,.963));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

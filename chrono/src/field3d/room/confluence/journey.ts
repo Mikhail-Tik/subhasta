@@ -262,7 +262,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     if(sight>0)aimPitch+=(Math.atan2(3.17-camera.position.y,Math.hypot(pos.x-3,pos.z-5))-aimPitch)*sight;
     const tilt=aimPitch+pitch-.615*wet-(shoes+strap)*1.072-(back?.16:0);
     camera.rotation.set(THREE.MathUtils.clamp(tilt,-1.47,1.32),turn+yaw+(back?.134:0),.003*cos(4.8*s),'YXZ');
-    camera.fov=back?57:near && !strap?48:64-57.42*sight-53*staying+12*glance;
+    camera.fov=back?57:near && !strap?48:64-57.42*sight-54.9*staying+12*glance;
     camera.near=.034;camera.updateProjectionMatrix();
     return true;
   }

@@ -21,7 +21,7 @@ const levels=[decode(middle),decode(near)] as const;
 export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>,skin:THREE.Color,hair:THREE.Color,old:number,body:THREE.Matrix4,fine:boolean){
   const age=f.years??31, youth=smooth(20,6,age), woman=f.dress==='rus-woman', delicate=woman?1:youth;
   const seed=seedOf(f.id), r=rng(seed), phase=r()*tau;
-  const width=.96+.116*r()-.012*delicate+.175*youth, length=.955+.097*r()-.083*delicate-.084*youth;
+  const width=.949+.128*r()-.012*delicate+.175*youth, length=.955+.097*r()-.083*delicate-.084*youth;
   const cheek=.017+.053*r()+.054*delicate, chin=.91+.181*r()-.042*delicate;
   const nose=.005*r()-.002+.007*delicate, depth=.97+.06*r();
   const rest=b.frame.clone().invert().multiply(body).multiply(new THREE.Matrix4().makeTranslation(0,1.585,-.012));
@@ -92,15 +92,15 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
     }
   }
   // The edge crosses the temples higher on the receding side.
-  const hairline=(a:number)=>1.9-.59*cos(a)-old*.22*Math.max(0,cos(a))+
-    .067*cos(5*a+phase)+.037*sin(17*a)+.055*youth;
+  const hairline=(a:number)=>1.998-.63*cos(a)-old*.22*Math.max(0,cos(a))+
+    .041*cos(5*a+phase)+.019*sin(17*a)+.055*youth;
   const scalp=(a:number,u:number,puff:number):Point=>{
     const h=hairline(a)*u;
     const r=1.034+.033*youth+puff+.023*cos(14*a+3*h+phase)+.018*sin(22*a-4*h);
     return [.083*sin(h)*sin(a)*r,.045+.096*cos(h)*r,.015-.107*sin(h)*cos(a)*r];
   };
   b.fold=0;
-  b.add(surface(26,10,(u,v)=>scalp(tau*u,v*.992,-.006)),hair.clone().multiplyScalar(.73));
+  b.add(surface(26,10,(u,v)=>scalp(tau*u,v*.992,-.006),undefined,{around:23,least:8}),hair.clone().multiplyScalar(.73));
   b.fold=.34;
   b.add(surface(fine?38:21,fine?12:6,(u,v)=>scalp(tau*u,v,0),(u,v)=>.79+.17*cos(u*tau*14+2*v)+.12*v,
     {thin:(_u,v)=>.09+.51*smooth(.8,1,v)}),hair);
@@ -123,7 +123,7 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
       wisp(v=>[k*(.071+.007*sin(3*v)+off),.062-drop*v,z+.021*v*v],.0011+off*.19,hair,true,5);
     }
     if(!woman && age>24){
-      const beard=.003+.008*(.55+.45*sin(phase))+old*.027;
+      const beard=.004+.009*(.55+.45*sin(phase))+old*.027;
       b.fold=.21;
       for(let j=0;j<(fine?109:12);j++){
         const u=r(),x=.0005+.024*u, y=-.035-.014*u*u-.006*r(), z=-.096+.013*u*u;
@@ -134,7 +134,7 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
         const a=r()*1.4,x=.066*sin(a), y=-.071+.05*(a/1.4)**2-.023*r(),len=beard*(.68+r()*.84);
         const z=-.095+.063*(1-cos(a))+.008*r();
         wisp(v=>[k*x*(1-.21*v),y-v*len,z+.003-.014*sin(2.7*v)+v*.018],
-          .00076+r()*.0012,hair.clone().multiplyScalar(.45+1.18*r()),a>1,5);
+          .00066+r()*.00137,hair.clone().multiplyScalar(.45+1.18*r()),a>1,5);
       }
     }
   }

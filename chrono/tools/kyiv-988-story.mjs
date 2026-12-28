@@ -83,8 +83,12 @@ try {
     writeFileSync(file,Buffer.from(data,'base64'));
     console.log(new Date().toISOString().slice(11,23),file);
   };
-  await shot('title');
-  if(!process.argv.includes('--journey')||process.argv.includes('--all')){
+  const film=process.argv.includes('--film');
+  if(film){
+    const {record}=await import('./kyiv-988-record.mjs');
+    await record(page,root);
+  }else await shot('title');
+  if(!film && (!process.argv.includes('--journey')||process.argv.includes('--all'))){
     for(const id of ['after','water','little-son','grandfather','mother','cold','sister','uncle']) {
       if(!process.env.ONLY || process.env.ONLY.split(',').includes(id)) await close(id,['mother','little-son','grandfather','cold','sister','uncle'].indexOf(id));
     }
@@ -129,7 +133,9 @@ try {
     await control('act');
     await frame(1.4,'perun');
     await control('next');
-    await frame(36);
+    await frame(3,'reveal');
+    await frame(15,'bend');
+    await frame(18);
     await control('talk');
     await frame(1.1,'guard');
     await control('act');await control('birches');
@@ -150,11 +156,11 @@ try {
     await control('shoes');await frame(1.2,'shoes');
     await control('touch');await frame(1.6,'touch');
     await control('river');await frame(4.6,'enter');
-    await frame(3,'river');
+    await frame(3,'before-turn');await frame(6.6,'river');
     await control('again');await frame(0);
     for(let j=0;j<4;j++){await frame(65);await control('next');}
     await frame(30);
-    await control('bank');await frame(7.5,'bank');
+    await control('bank');await frame(14,'bank');
     await control('return');await frame(.1);
     console.log('Звук',...streams);
     if(streams.size!==2)errors.push('Failed to load both soundscapes');

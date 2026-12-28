@@ -1,0 +1,109 @@
+// Normal-time deterministic capture. Every advancing tick is drawn and saved.
+// FRAMES is the scratch directory. An independent browser starts each take.
+// FPS=1 is useful for scouting and checking counts, FPS=10 for the master.
+import {mkdirSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+
+export async function record(page,root) {
+  const dir=process.env.FRAMES;
+  if(!dir)throw Error('Set FRAMES to a scratch directory');
+  mkdirSync(dir,{recursive:true});
+  const fps=Number(process.env.FPS||10), end=process.env.ENDING||'river';
+  const cdp=await page.context().newCDPSession(page);
+  const marks=new Map();
+  let length=0;
+  function action(name,sec){marks.set(length,name);length+=Math.round(sec*fps);}
+  action('begin',2.5);action('camera',5.5);action('camera',5.5);action('talk',6);action('act',4.5);
+  action('next',36.5);action('talk',5);action('act',4);
+  action('birches',48.5);action('talk',6);action('act',4.5);
+  action('next',52.5);action('talk',6);action('act',4.5);
+  action('next',14);action('shoes',3);action('touch',4);action(end,19);
+  const start=await page.evaluate(()=>{
+    // Keep the two audio loops and the Web Audio Foley in step with slow
+    // offscreen rendering. Capture the game's actual buffer envelopes offline.
+    const tracks=[],events=[];
+    const audio=window.Audio;
+    window.Audio=class extends audio{
+      constructor(url){super(url);if(url.match(/(hum|valley)/))tracks.push(this);}
+    };
+    const proto=AudioBufferSourceNode.prototype,play=proto.start;
+    proto.start=function(...args){
+      if(this.buffer && !this.loop && this.buffer.duration<2){
+        const buffer=this.buffer;
+        events.push({frame:window.tick,buffer});
+      }
+      return play.apply(this,args);
+    };
+    window.sound={tracks,events};window.tick=0;
+    return performance.now();
+  });
+  const rows=[];
+  let maxCalls=0,maxTris=0;
+  for(let i=0;i<length;i++) {
+    const row=await page.evaluate(async({i,now,cmd})=>{
+      window.tick=i;
+      if(cmd){
+        const btn=document.querySelector('[data-journey="'+cmd+'"]');
+        if(!btn)throw Error('Missing '+cmd+' at '+i);
+        btn.click();
+      }
+      const room=window.__chrono.standalone, canvas=document.querySelector('.rm-host canvas');
+      const old=canvas.dataset.frame;
+      for(let count=0;count<4500;count++){
+        room.wait(false);
+        try{room.draw(now,false);}finally{room.wait(true);}
+        if(canvas.dataset.frame!==old)break;
+        await new Promise(r=>setTimeout(r,24));
+      }
+      if(canvas.dataset.frame===old)throw Error('Missed frame '+i);
+      const {mode,meeting,end}=document.querySelector('.river-view').dataset;
+      return {mode,meeting,end,triangles:+canvas.dataset.triangles,calls:+canvas.dataset.calls,volume:window.sound.tracks.map(a=>a.volume)};
+    },{i,now:start+i*1000/fps,cmd:marks.get(i)});
+    const frame=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:94,fromSurface:true});
+    writeFileSync(join(dir,String(i).padStart(5,'0')+'.jpg'),Buffer.from(frame.data,'base64'));
+    maxCalls=Math.max(maxCalls,row.calls);maxTris=Math.max(maxTris,row.triangles);
+    if(i%(fps*5)===0||marks.has(i)||row.calls>200||row.triangles>3000000)
+      console.log(new Date().toISOString().slice(11,23),i,i/fps,row.mode,row.meeting,row.end,row.calls,row.triangles);
+    rows.push(row);
+  }
+  const report={length,fps,seconds:length/fps,maxCalls,maxTris,actions:[...marks],rows};
+  writeFileSync(join(dir,'frames.json'),JSON.stringify(report));
+  if(rows.at(-1).end!==end)throw Error('Missed ending');
+  if(fps>1){
+    const wav=await page.evaluate(async({fps,length,volumes})=>{
+      const {events,tracks}=window.sound;
+      if(tracks.length!==2)throw Error('Missing layers');
+      const ctx=new OfflineAudioContext(1,Math.round(24000*length/fps),24000);
+      for(const [index,track] of tracks.entries()){
+        const data=await (await fetch(track.src)).arrayBuffer();
+        const s=ctx.createBufferSource(),gain=ctx.createGain();
+        s.buffer=await ctx.decodeAudioData(data);s.loop=true;
+        for(let i=0;i<length;i++)gain.gain.linearRampToValueAtTime(volumes[i][index],i/fps);
+        s.connect(gain).connect(ctx.destination);s.start(0);
+      }
+      for(const {frame,buffer} of events){
+        const d=buffer.duration,t=frame/fps;
+        const [hz,level,attack]=d>1?[621,.38,.24]:d>.7?[950,.39,.14]:d>.5?[1230,.22,.08]:[357,.11,.019];
+        const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+        source.buffer=buffer;filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=.8;
+        gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+attack);
+        gain.gain.exponentialRampToValueAtTime(.0001,t+d);
+        source.connect(filter).connect(gain).connect(ctx.destination);
+        source.start(t);
+      }
+      const out=(await ctx.startRendering()).getChannelData(0);
+      const samples=Int16Array.from(out,v=>Math.max(-32767,Math.min(32767,Math.round(v*30000))));
+      const bytes=new Uint8Array(samples.buffer),pieces=[];
+      for(let i=0;i<bytes.length;i+=24576)pieces.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))));
+      return pieces.join('');
+    },{fps,length,volumes:rows.map(r=>r.volume)});
+    writeFileSync(join(dir,'track.pcm'),Buffer.from(wav,'base64'));
+    const out=spawnSync('ffmpeg',['-loglevel','error','-y','-framerate',String(fps),'-i',join(dir,'%05d.jpg'),
+      '-f','s16le','-ar','24000','-ac','1','-i',join(dir,'track.pcm'),'-threads','3','-c:v','libx264','-preset','fast',
+      '-crf','19','-maxrate','2950k','-bufsize','5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','96k',join(root,'put.mp4')],{stdio:'inherit'});
+    if(out.status!==0)throw Error('ffmpeg failed');
+  }
+  console.log({fps,length,maxCalls,maxTris});
+  if(maxCalls>200||maxTris>3e6)throw Error('Journey budget exceeded');
+}

@@ -288,7 +288,8 @@ function person(b:Batch, f:Figure, fine:boolean) {
   b.stride=0;
   if(seed%4!==1){
     const width=seed%3===1?.019:.039;
-    b.rod([0,.965,0],[0,.965+width,0],.163,.161,seed%3===1?band:0x4c3021,15);
+    b.add(new THREE.CylinderGeometry(.158,.16,width,19).scale(woman?.932:1,1,.76)
+      .translate(0,.965+width/2,0),seed%3===1?band:0x513727);
   }
   for(const k of [-1,1]){
     if(rider){

@@ -85,21 +85,24 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   b.add(shelf,0xffffff);
   for(let i=0;i<448;i++){
     const x=r()*6-4.5,z=r()*21-5,size=.008+.042*r()**3;
-    b.oval([x,silt(x,z),z],[size,.39*size,1.3*size],colour(0x77634d,r()+.56),0,0,4);
+    b.add(new THREE.OctahedronGeometry(size).scale(1,.39,1.3).translate(x,silt(x,z),z),colour(0x77634d,r()+.56));
   }
   const shoal=rng(139);
   for(let i=0;i<156;i++){
     const x=.34+shoal()*2.4,z=-2+15*shoal(),w=.017+.041*shoal();
-    b.oval([x,bed(x,z),z],[w,w*.43,w*1.31],colour(0x655441,.72+shoal()),0,0,4);
+    b.add(new THREE.OctahedronGeometry(w).scale(1,.43,1.31).translate(x,bed(x,z),z),colour(0x655441,.72+shoal()));
   }
   for (const start of [-4,.4,2.9,4,6.1,9.1,13]){
     for(let i=0;i<10;i++){
       const z=start+.21*sin(i*.5+start)+(i%2)*.2;
       const x=.11-i*.49;
       b.place(x,silt(x,z)+.006,z,1.57+.19*sin(i*.7));
-      b.oval([0,0,.047],[.036,.006,.048],0x574633);
-      b.oval([0,0,-.062],[.047,.006,.082],0x584632);
-      for(let j=0;j<4;j++) b.oval([.035-.023*j,0,-.146+j*.005],[.011,.004,.016],0x49392d,0,0,6);
+      const print=(x:number,z:number,w:number,l:number,paint:number)=>{
+        b.add(new THREE.CircleGeometry(1,w<.025?6:11).rotateX(-Math.PI/2).scale(w,1,l).translate(x,0,z),paint);
+      };
+      print(0,.047,.036,.048,0x574633);
+      print(0,-.062,.047,.082,0x584632);
+      for(let j=0;j<4;j++) print(.035-.023*j,-.146+j*.005,.011,.016,0x49392d);
     }
   }
   // Tunics laid across one another, dropped belts, pairs of leather shoes.
