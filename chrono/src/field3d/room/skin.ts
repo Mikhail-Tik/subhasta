@@ -23,13 +23,27 @@ export function skinUniforms(): NonNullable<typeof maps> {
   const m = { uSkinTone: { value: still(128, 128, 128) as THREE.Texture }, uSkinBump: { value: still(128, 128, 255) as THREE.Texture }, uSkinK: { value: new THREE.Vector4(TONE, RELIEF, GLOSS, 1) } };
   maps = m;
   if (typeof document !== 'undefined') {
-    const loader = new THREE.TextureLoader();
+    /* (P-16: decoded off the page's thread where the browser can, as a bitmap flipped as a picture's texture is, its alpha kept as it is
+       (the marks of age are there); a picture decoded at its upload held the frame it was sent in: 24 and 42 ms on the software stand) */
+    const own = (t: THREE.Texture): THREE.Texture => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; };
+    const bitmaps = typeof createImageBitmap === 'function' ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) : null;
+    const pictures = new THREE.TextureLoader();
     const take = (url: string, key: 'uSkinTone' | 'uSkinBump'): Promise<void> => new Promise((done) => {
-      loader.load(url, (t) => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; m[key].value = t; done(); }, undefined, () => done());
+      if (bitmaps) bitmaps.load(url, (b) => { const t = own(new THREE.Texture(b as ImageBitmap)); t.flipY = false; t.needsUpdate = true; m[key].value = t; done(); }, undefined, () => done());
+      else pictures.load(url, (t) => { m[key].value = own(t); done(); }, undefined, () => done());
     });
     loaded = Promise.all([take(toneUrl, 'uSkinTone'), take(bumpUrl, 'uSkinBump')]).then(() => undefined);
   }
   return m;
+}
+
+/** P-16: the skin's pictures sent to the GPU while the page is on the globe, as soon as they are in, each in a task of its own, before any
+    scene needs them: sent in the frame a scene's first near head was drawn in, they held its way in (Fili: 138 ms of uploads against 4
+    on the software stand); sent at the next rest after they came in, they came 10 s after the page, and a scene entered at once still
+    sent them */
+export function warmSkin(renderer: THREE.WebGLRenderer): void {
+  const m = skinUniforms();
+  void loaded.then(() => { renderer.initTexture(m.uSkinTone.value); setTimeout(() => renderer.initTexture(m.uSkinBump.value), 0); });
 }
 
 export const SKIN_VERTEX = {

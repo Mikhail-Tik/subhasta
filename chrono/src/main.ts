@@ -1185,6 +1185,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const idle = (f: () => void): number => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 3000 }) : window.setTimeout(f, 1500));
     /* and the synchrony grid's shelf: the ribbon «В это же время» reads its headlines */
     idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); ix.need('synchrony').catch(() => {}); void loadScenes(tex, ix.pkg.eraId).then(() => { dirty = true; }); warmPictures(); readyGuide().catch(() => {}); });   /* the scenes' marks and the chapters' pictures come after the first frame */
+    /* P-16: the near people's skin (a 3 KB part and two pictures) at once after the first frame, not at a rest, which on a page that
+       draws without pause comes late: sent to the GPU then, and not in the frame a scene's first near head is drawn in */
+    import('./field3d/room/skin').then((s) => s.warmSkin(stage.renderer)).catch(() => {});
   };
   /** Something asks the room for a page: at once when it is in, when it comes otherwise. */
   function withRoom(fn: (r: Room) => void): void {
