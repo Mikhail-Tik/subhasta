@@ -113,8 +113,9 @@ describe('the set «a person near by» (P-15)', () => {
     (p.mesh.material as THREE.Material).onBeforeCompile(sh as never, null as never);
     const w = sh.uniforms.uWet!.value as THREE.Vector4[];
     expect([w[0]!.x, w[0]!.y]).toEqual([0, 1.1]);
-    expect(sh.vertexShader).toContain('vWet =');
-    expect(sh.fragmentShader).toContain('vWet > 0.');
+    expect(sh.vertexShader).toContain('vWetLine = wetLineOf(aFig)');
+    expect(sh.vertexShader).toContain('deform(wetCling(position, aFig, aStuff.x)');
+    expect(sh.fragmentShader).toContain('vWetLine > 0.');
     p.dispose();
   });
 });

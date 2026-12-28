@@ -1321,8 +1321,8 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
           vec4 turnQ = vec4(0., 0., 0., 1.); vec3 posed = vec3(0.);
           vCamNear = distance(cameraPosition.xz, (modelMatrix * vec4(uPlace[int(aFig + .5)].x, 0., uPlace[int(aFig + .5)].y, 1.)).xz);
           ${near ? `/* P-13: our own face (aFace 1) gives way to the detailed head (aFace 2) while that is drawn (own.y below zero, set in update) */
-          if (vCamNear < ${NEAR.toFixed(1)} && (aFace < .5 || (aFace > 1.5) == (boneAt(int(aFig + .5), ${3 * BONES}).y < 0.))) posed = deform(position, turnQ);`
-            : `if (vCamNear >= ${NEAR.toFixed(1)}) posed = deform(position, turnQ);`}
+          if (vCamNear < ${NEAR.toFixed(1)} && (aFace < .5 || (aFace > 1.5) == (boneAt(int(aFig + .5), ${3 * BONES}).y < 0.))) posed = deform(wetCling(position, aFig, aStuff.x), turnQ);`
+            : `if (vCamNear >= ${NEAR.toFixed(1)}) posed = deform(wetCling(position, aFig, aStuff.x), turnQ);`}
           /* one who goes out of the door thins out as one too near the eye does (2.33) */
           float shownK = uMove[int(aFig + .5)].w; if (shownK < 1.) vCamNear = min(vCamNear, ${CAM_CLEAR.toFixed(2)} * (.4 + .6 * shownK));
           objectNormal = qTurn(turnQ, objectNormal);`)
@@ -1339,7 +1339,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
             if (n > keep * 1.1 - 0.1) discard;
           }`)
         /* (the field draws its own last line, whose alpha is not the coverage: there a strand is whole or none) */
-        .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR) + (near && o.field ? '\nif (diffuseColor.a < .5) discard;' : '') + '\n' + WET_FRAGMENT.color)
+        .replace('#include <color_fragment>', '#include <color_fragment>\n' + clothColor(near, NEAR) + (near && o.field ? '\nif (diffuseColor.a < .5) discard;' : '') + '\n' + WET_FRAGMENT.color(near))
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + CLOTH_ROUGH + '\n' + WET_FRAGMENT.rough)
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + CLOTH_METAL)
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + clothNormal(near))
