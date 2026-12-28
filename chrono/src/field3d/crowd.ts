@@ -1473,6 +1473,27 @@ export class Crowd {
     this.group.add(this.blockMesh);
   }
 
+  /** D-72: one empty draw of each kind the crowd's buckets are made of later (feet, horses, guns, the far figures, their shadows on the
+   *  ground, the fallen), for the field to make their programs with its own before its first frame: a bucket is made when a unit
+   *  first comes into that detail, and its program was made in that frame (Moscow without a GPU: about a second at the first step).
+   *  The meshes draw nothing (no instances) and are taken away again; the caller disposes of their geometries. */
+  warmables(): THREE.Group {
+    const out = new THREE.Group();
+    /* a program is told whether its geometry has normals (three.js `vertexNormals`): the bodies have them, a sprite and a blob not */
+    const add = (m: THREE.Material, attrs: string[], normals: boolean): void => {
+      const g = new THREE.InstancedBufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3));
+      if (normals) g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+      for (const a of attrs) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(4), 4));
+      g.instanceCount = 0;
+      const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; out.add(mesh);
+    };
+    for (const [model, m] of Object.entries(this.materials)) add(m, ['aSlot'], model !== 'sprite');
+    add(this.blobMaterial, ['aSlot'], false);
+    add(this.fallenMaterial, ['aBody', 'aWho'], true);
+    return out;
+  }
+
   /** A palette row: one colour a part (P), or null where the source names no colour — then the part takes a neutral tone of its
    *  material (common.ts NEUTRAL; alpha 128 marks it a reconstruction). */
   palette(row: number, colours: Partial<Record<keyof typeof P, string | null>>): void {

@@ -19,6 +19,7 @@ import { FrameGate, softwareRenderer } from './shared/frameGate';
    It draws with the globe's renderer (one WebGL context for the page) while the globe waits. */
 import type { Pose } from './sceneshot';
 import * as THREE from 'three';
+import { texturesOf } from './shared/textures';
 import { airAt, type AirNow } from '../core/air';
 import { battleClock, goneLine, standsAt, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
@@ -262,6 +263,8 @@ export class FieldView {
   private dead = false;
   /** the streets' life read with the ground's companions (fielddata.ts), used when the town is up */
   private lifeRaw: unknown = null;
+  /** D-72: the streets' life on its way into the scene (warmed and added), waited for before the field's own programs are made */
+  private lifeOn: Promise<unknown> = Promise.resolve();
   private last = performance.now();
   private minutes: number;
   private units: UnitAt[] = [];
@@ -607,7 +610,12 @@ export class FieldView {
     this.scene.add(this.trees.mesh, this.grass.mesh);
     this.trees.mesh.layers.enable(CASTS);
     /* L-60: round a man on foot the same trees in the round; their shadows stay the flat trees' (turned to the sun) */
-    this.wood = new NearTrees(this.trees, lightShared, (o) => this.post.warm(this.o.renderer, o, this.camera, this.scene));
+    /* D-72: its leaves' sheet is handed to the GPU with its programs, not in the first frame the trees are seen in (0.46 s) */
+    this.wood = new NearTrees(this.trees, lightShared, (o) => {
+      o.traverse((m) => { const u = (m as THREE.Mesh).material instanceof THREE.ShaderMaterial ? ((m as THREE.Mesh).material as THREE.ShaderMaterial).uniforms : null;
+        if (u) for (const k in u) { const v = u[k]!.value; if (v instanceof THREE.Texture && v.image) this.o.renderer.initTexture(v); } });
+      return this.post.warm(this.o.renderer, o, this.camera, this.scene);
+    });
     this.scene.add(this.wood.mesh); this.owned.push(this.wood);
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
     this.scene.add(this.persons.group);
@@ -697,13 +705,16 @@ export class FieldView {
         this.owned.push(city);
         /* the streets' life: a file beside the page when the ground's manifest names one, read when the town is up (none — the
            streets stay as they are, and nothing is asked for) */
-        if (f.life) void Promise.resolve(this.lifeRaw).then((raw: unknown) => {
+        if (f.life) this.lifeOn = Promise.resolve(this.lifeRaw).then((raw: unknown) => {
           if (!raw || this.dead || !this.plan?.city) return;
           const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z), city.manors);
           /* D-64: the streets' people come after the scene was warmed: their programs are made and linked behind the frame, as
              the vignettes' are, not on the first frame they are drawn in (a frame of some 80 ms in the first steps of a walk); they
              join the scene once that is done */
+          const later = life.warmables(); life.group.add(later);
+          const gone = (): void => { life.group.remove(later); later.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); };
           return this.post.warm(this.o.renderer, life.group, this.camera, this.scene).catch(() => undefined).then(() => {
+            gone();
             if (this.dead) { life.dispose(); return; }
             this.life = life; this.scene.add(life.group); this.owned.push(life);
           });
@@ -828,6 +839,11 @@ export class FieldView {
        is warmed with the rest and not on the frame it is first drawn in */
     await this.furnish();
     if (this.dead) return;
+    /* D-72: the trees round the walker, built between the browser's pauses since the clock was set, stand before the field's
+       programs are made, so that theirs is made with the rest behind the haze and not in a step's frame (Moscow, no GPU: 2.6 s) */
+    await this.wood?.ready();
+    await this.lifeOn;
+    if (this.dead) return;
     // These maps are complete. Submit them before shader linking and
     // ground shadows, never on the first walking frame.
     const renderer = this.o.renderer;
@@ -847,11 +863,23 @@ export class FieldView {
     // The terrain shadow and the full-screen passes have their own scenes.
     // Compile them with their real targets before the first step on the ground.
     try {
-      await Promise.all([this.post.warmPasses(this.o.renderer), this.post.warm(this.o.renderer, this.scene, this.camera)]);
+      /* D-72: and the kinds of the crowd's draws not made yet, so that none is made in a frame */
+      const later = this.crowd?.warmables();
+      if (later) this.scene.add(later);
+      try { await Promise.all([this.post.warmPasses(this.o.renderer), this.post.warm(this.o.renderer, this.scene, this.camera)]); }
+      finally { if (later) { this.scene.remove(later); later.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); } }
     } catch { /* a driver without precompilation will link on first use */ }
     if (this.dead) return;
     this.shadow.bake(this.o.renderer, this.sunNow);
     await breathe();
+    if (this.dead) return;
+    /* D-72: every picture the field's materials hold is handed to the GPU here, one a task, behind the haze — not in the first frame
+       (Moscow without a GPU: a sheet of 2048 × 2048 took 0.6 s of a first frame of 3 s). A picture still loading is left to its frame. */
+    for (const t of texturesOf(this.scene)) {
+      if (this.dead) return;
+      this.o.renderer.initTexture(t);
+      await breathe();
+    }
     if (this.dead) return;
     this.layer.classList.add('cg-g-ready');
     this.projection.relief = g;

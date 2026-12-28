@@ -608,6 +608,24 @@ export class Life {
   /** the phases' streets with only those the town's record names */
   private readonly street: typeof STREET;
 
+  /** D-72: one empty draw of each material its people and carts are drawn with (their draws are made when a kind first comes near),
+   *  for the field to make their programs behind the haze and not in a frame of the walk; the caller takes it away and disposes of its
+   *  geometries. */
+  warmables(): THREE.Group {
+    const out = new THREE.Group(), drawn = new Set<THREE.Material>();
+    this.group.traverse((o) => { const mm = (o as THREE.Mesh).material; if (mm && !Array.isArray(mm)) drawn.add(mm); });
+    for (const m of this.materials) {
+      if (drawn.has(m)) continue;
+      const g = new THREE.InstancedBufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3));
+      /* the people's and carts' shapes have normals, and a program is made for that (three.js `vertexNormals`) */
+      g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+      g.instanceCount = 0;
+      const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; out.add(mesh);
+    }
+    return out;
+  }
+
   constructor(private readonly g: Ground, city: CityLayer, private readonly data: LifeFile, shared: Record<string, THREE.IUniform>, dateStart: string,
     chimneys: { x: number; z: number; y: number; burn: number }[], private readonly solid: (x: number, z: number) => boolean = () => false,
     private readonly manors: readonly { x: number; z: number; ux: number; uz: number; nx: number; nz: number }[] = []) {
