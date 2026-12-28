@@ -69,16 +69,23 @@ varying float vWood; varying float vOn; varying vec3 vW;
 void main() {
   if (vOn < 0.02) discard;
   float d = length(vW - uEye);
-  /* the sheet's wood in its green ink: hatched nine metres apart; far off the hatch runs together into a wash */
-  float hatch = 1.0 - smoothstep(0.26, 0.4, abs(fract((vW.x + vW.z) / 9.0) - 0.5));
-  float far = smoothstep(350.0, 1200.0, d);
-  float ink = smoothstep(0.3, 0.6, vWood) * mix(0.3 + 0.7 * hatch, 0.6, far);
-  /* the edge of the land the sheet surveyed: a line of brown ink */
-  float edge = smoothstep(0.02, 0.14, vOn) * (1.0 - smoothstep(0.34, 0.56, vOn));
-  vec3 col = mix(vec3(0.93, 0.9, 0.82), vec3(0.12, 0.3, 0.12), smoothstep(0.0, 0.25, ink));
-  float a = max(ink * 0.62, 0.07);
-  col = mix(col, vec3(0.4, 0.2, 0.09), edge); a = max(a, edge * 0.8);
-  col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * d * d), 0.0, 1.0));
+  float far = smoothstep(350.0, 1300.0, d);
+  /* the land the sheet covers takes the tone of its paper: the sheet is seen to lie there */
+  vec3 col = vec3(0.93, 0.88, 0.76);
+  float a = 0.36;
+  /* the sheet's wood: a wash of its green, hatched in dark ink nine metres apart (far off the hatch runs together), and an
+     inked line round each wood — the land's own woods are green on green, a drawn sign is not */
+  float w = smoothstep(0.3, 0.58, vWood);
+  float hatch = 1.0 - smoothstep(0.2, 0.34, abs(fract((vW.x + vW.z) / 9.0) - 0.5));
+  col = mix(col, vec3(0.5, 0.63, 0.4), w * 0.9);
+  col = mix(col, vec3(0.07, 0.15, 0.07), w * mix(hatch, 0.42, far));
+  a = max(a, w * mix(0.5 + 0.4 * hatch, 0.74, far));
+  float rim = (1.0 - smoothstep(0.0, 0.14, abs(vWood - 0.44))) * step(0.04, vWood);
+  col = mix(col, vec3(0.06, 0.12, 0.06), rim * 0.85); a = max(a, rim * 0.85);
+  /* the edge of the land the sheet surveyed: a broad line of red-brown ink */
+  float edge = smoothstep(0.02, 0.16, vOn) * (1.0 - smoothstep(0.42, 0.66, vOn));
+  col = mix(col, vec3(0.46, 0.16, 0.08), edge); a = max(a, edge * 0.92);
+  col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * d * d), 0.0, 1.0) * 0.8);
   gl_FragColor = vec4(col, a * uK);
 }`;
 
