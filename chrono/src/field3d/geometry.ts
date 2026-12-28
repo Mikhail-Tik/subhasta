@@ -38,6 +38,7 @@ export const B = {
   rammer: 34,
   /* the driver's seat on a team horse: his saddle and his legs (shown on the near horse of a pair only); a limber's wheels */
   seat: 35, lwheel: 36,
+  linstock: 37, pouch: 38, charge: 39,
 } as const;
 
 /* parts: the columns of a palette row */
@@ -363,7 +364,7 @@ export class Builder {
 }
 
 /* what is carried is drawn at the origin of its bone, not where it is held: it neither shades the figure nor is shaded by it */
-const LOOSE = new Set<number>([B.musket, B.rammer]);
+const LOOSE = new Set<number>([B.musket, B.rammer, B.linstock, B.pouch, B.charge]);
 const CELL = 0.045;
 /** How open each vertex of a figure is, 0…1: the figure is laid into cells of 4.5 cm, and ten rays from the point count the cells they
  *  meet within 35 cm and the ground. An arm shades the side of the coat, a rider his saddle, the horse its own belly. A thing of a layer is
@@ -756,6 +757,33 @@ export function rammer(b: Builder): void {
   b.cap([0, 2.85, 0], [0, 3.05, 0], 0.045, 0.045, B.rammer, P.pack, 6, 1);
 }
 
+/** L-83 · data/research/v37/material.json, ru-gunners. Размеры, хват,
+ *  обвязка заряда и форма пальника — допущение. Местное начало у ладоней. */
+function gunnerTools(b: Builder, detail: Detail): void {
+  if (detail === 'far') {
+    // Open joints on the small shafts. The distant sprites are unchanged.
+    b.lathe([[.02,.018,.018],[2.85,.016,.016]], 0, B.rammer, P.wood, 3, false, false);
+    b.lathe([[2.85,.045,.045],[3.05,.045,.045]], 0, B.rammer, P.pack, 3, true, false);
+    b.lathe([[-.46,.019,.019],[.97,.015,.015]], 0, B.linstock, P.wood, 3, false, false);
+    b.lathe([[.96,.017,.017],[1.04,.011,.011,-.11]], 0, B.linstock, P.belts, 3, true, false);
+    b.box(.29,.23,.14, [0,-.10,0], B.pouch, P.pack, [.86,.81]);
+    b.lathe([[-.15,.06,.06],[.16,.056,.056]], 0, B.charge, P.belts, 3);
+    return;
+  }
+  const n = 6;
+  rammer(b);
+  b.cap([0, -.46, 0], [0, .97, 0], .018, .013, B.linstock, P.wood, n, 0);
+  b.cap([0, .96, .02], [0, 1.04, -.11], .016, .011, B.linstock, P.belts, n, 0);
+  b.cap([0, .90, 0], [0, .99, 0], .021, .019, B.linstock, P.steel, n, 1);
+  b.cap([0, 1.04, -.11], [0, 1.01, -.16], .012, .008, B.linstock, P.pack, 5, 1);
+  b.box(.29, .23, .14, [0, -.10, 0], B.pouch, P.pack, [.86, .81]);
+  b.box(.285, .10, .018, [0, -.04, -.068], B.pouch, P.boots);
+  b.box(.035, .043, .02, [0, -.09, -.08], B.pouch, P.metal);
+  // A cloth packet, pinched and tied just short of the mouth.
+  b.lathe([[-.147,.05,.05],[-.127,.062,.06],[.113,.06,.059],[.14,.023,.023],[.173,.043,.037]], 0, B.charge, P.belts, 8);
+  b.lathe([[.132,.038,.038],[.144,.029,.029]], 0, B.charge, P.pack, 8, false, false);
+}
+
 /** A sword, modelled upright with the grip at the origin of its bone: grip, pommel, a guard with its knuckle bow, the blade
  *  (0.82 m). The shader puts it in the right hand: at the carry against the shoulder, or pointed forward at the charge. */
 export function sword(b: Builder, detail: Detail, bone: number = B.musket): void {
@@ -800,7 +828,7 @@ export function infantryman(detail: Detail | 0 | 1, hat: Headgear, opts: { pack?
   b.as('headgear', () => headgear(b, hat, 1.695, d, B.head, 0, cut));
   if (hat !== 'none') under(b, d);
   b.as('carried', () => { if (opts.pike) pike(b, d); else musket(b, d); });
-  if (opts.crew && d !== 'far') rammer(b);
+  if (opts.crew) gunnerTools(b, d);
   return b.geometry();
 }
 

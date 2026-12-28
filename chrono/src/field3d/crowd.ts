@@ -760,10 +760,53 @@ void main() {
   bool lowL = true, lowR = true, lowL0 = true, lowR0 = true;
   armsOf(hd.y, grip, mt, ma, mr, ram, swing, work, toL, toR, aL, aR, lowL, lowR);
   if (turns) armsOf(hd.x, gripA, mt, ma, mr, ram, swing, work, toL, toR, aL0, aR0, lowL0, lowR0);
-  /* the first man of a gun's crew works the rammer with both hands */
-  bool rams = mp > 4.5 && mp < 5.5 && !off && mod(aSlot.y, max(u4.y, 1.0)) < 0.5;
-  vec3 rt = vec3(0.1, 0.24, -0.06); float ra = 0.22 + 0.14 * work;
-  if (rams) { lowL = lowR = false; aR = armTo(rx(vec3(0.0, 0.8, 0.0), -ra) + rt + vec3(0.02, 0.0, 0.0) - toR, 1.0, false); aL = armTo(rx(vec3(0.0, 1.02, 0.0), -ra) + rt - vec3(0.024, 0.0, 0.0) - toL, -1.0, false); }
+  /* L-83. At the gun, a handhold drives both the tool and the two arms.
+     The four posts follow ru-gunners. Which assistants have arrived with
+     charges is a reconstruction. The men waiting do not mime ramming. */
+  bool serving = mp > 4.5 && mp < 5.5 && !off;
+  float post = serving ? mod(aSlot.y, max(u4.y, 1.0)) : -1.;
+  int tool = -1;
+  vec3 anchor = vec3(0.);
+  float angle = 0., size = 1.;
+  if (serving) {
+    vec3 l, r;
+    if (post < .5) {
+      tool = ${B.rammer}; angle = -.24 - .13*work;
+      anchor = vec3(.06, .27, -.07);
+      l = anchor + rx(vec3(-.02,1.02,0.),angle);
+      r = anchor + rx(vec3(.02,.8,0.),angle);
+    } else if (post < 1.5 || (post > 2.5 && post < 3.5)) {
+      tool = ${B.pouch}; size = post < 1.5 ? 1. : .71;
+      anchor = vec3(.055, 1.08 + .035*work, -.25);
+      l = anchor + size*vec3(-.12,-.01,.0);
+      r = anchor + size*vec3(.12,.0,-.02);
+    } else if (post < 2.5) {
+      tool = ${B.linstock}; angle = -.47 - .17*work;
+      anchor = vec3(.06,1.12,-.30);
+      l = anchor + rx(vec3(-.02,.15,0.),angle);
+      r = anchor + rx(vec3(.02,-.11,0.),angle);
+    } else if (post == 5. || post == 7.) {
+      tool = ${B.charge};
+      anchor = vec3(0.,1.10+.042*work,-.258);
+      l = anchor + vec3(-.154,-.036,-.018);
+      r = anchor + vec3(.109,-.061,-.028);
+    } else {
+      aL = vec3(.06,.18,0.);
+      aR = vec3(.08,.23+.26*carry,0.);
+      if (post == 4.) aL = armTo(vec3(-.21,1.,-.13) - toL, -1., true);
+    }
+    if (tool >= 0) {
+      lowL = lowR = false;
+      aL = armTo(l - toL, -1., false);
+      aR = armTo(r - toR,  1., false);
+    }
+  }
+  bool implement = b == ${B.rammer} || b == ${B.pouch} || b == ${B.linstock} || b == ${B.charge};
+  if (implement) {
+    if (tool != b) { gl_Position = vec4(2.,2.,2.,1.); return; }
+    if (tool == ${B.charge}) { p = rz(p,-1.5707963); n = rz(n,-1.5707963); }
+    p = anchor + rx(size*p,angle); n = rx(n,angle);
+  }
   /* an officer: the sword at the carry, its blade against the right shoulder; raised and pointed forward at the charge; the left
      hand by the scabbard (the carriage is ours: the plates and the regulation's pages we hold do not draw it) */
   float sw = 0.36;
@@ -803,10 +846,6 @@ void main() {
       p = rz(rx(p, ma), mr) + mt; n = rz(rx(n, ma), mr);
     }
   }
-  /* the rammer: in the hands of the first man of each crew, working with the loading; nobody else carries one */
-  if (b == ${B.rammer}) {
-    if (!rams) p *= 0.0; else { p = rx(p, -ra) + rt; n = rx(n, -ra); }
-  }
   /* the coat's tails swing with the stride */
   if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0));
   /* A glance settles for a moment before the eyes return to the front.
@@ -823,7 +862,7 @@ void main() {
   if (b == ${B.head} && gAlone > 0.35 && goes) limbY(p, n, vec3(0., 1.47, 0.), (hash11(seed * 9.1) < 0.5 ? 1.0 : -1.0) * smoothstep(0.55, 0.85, sin(uTime * 0.5 + seed * 50.0)) * 1.1);
   if (b == ${B.head} && gLed > 0.5 && gLed < 1.5) limb(p, n, vec3(0., 1.47, 0.), -0.3);
   /* the upper body leans over the hips: forward at the run; it rides on the hips */
-  bool upper = b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
+  bool upper = implement || b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
     if (upper) {
       /* the breath: the chest fills and the shoulders rise a few millimetres */
@@ -1076,8 +1115,11 @@ void main() {
     p = rz(p, a); n = rz(n, a);
     p.y += 0.3 * fall; p.x += sgn * 0.0;
   } else {
+    /* No working hands here. Lay the existing staff beside the fallen gunner. */
+    if (b == ${B.pouch} || b == ${B.charge} || b == ${B.linstock}) { gl_Position = vec4(2.,2.,2.,1.); return; }
+    if (b == ${B.rammer}) { p = vec3(-.43+p.x, .045-p.z, p.y-.65); n = vec3(n.x,-n.z,n.y); }
     /* the musket falls from his hands and lies beside him */
-    if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
+    else if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
     else if (b == ${B.musket}) { float dir = aWho.y > 0.5 ? -1.0 : 1.0; p = vec3(0.4 + p.x, 0.03 + p.z * 0.4, dir * (p.y - 0.25)); n = vec3(n.x, n.z, n.y); }
     else {
       float spread = (hash11(seed * 3.3) - 0.2) * fall;
