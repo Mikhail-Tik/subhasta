@@ -32,3 +32,28 @@ it('Borodino at 12:04 — the arable strips stop before the outer trunks, even a
     expect(cover.at(cover.wood, eye.x + 100, eye.z) + 0.5 * woodMargin.noise).toBeLessThan(woodMargin.start);
   } finally { trees.dispose(); cover.dispose(); }
 });
+
+it('uploads only live stems after crossing a clearing and returning to the original wood', () => {
+  const cols = 128, rows = 72, wood = new Float32Array(cols * rows);
+  for (let k = 0; k < wood.length; k++) if (k % cols < 55) wood[k] = 1;
+  const empty = new Float32Array(wood.length);
+  const cover = { wood, shrub: empty, yard: empty, meadow: empty } as unknown as Cover;
+  const g = { cols, rows, x0: 0, z0: 0, dx: 20, dz: 20, waterAt: () => 0 } as unknown as Ground;
+  const trees = new Trees(g, cover, {}, 350);
+  const move = (x: number) => {
+    trees.update(new THREE.Vector3(x, 2, 700));
+    const a = trees.mesh.geometry.getAttribute('aTree') as THREE.InstancedBufferAttribute;
+    expect(a.updateRanges).toEqual(trees.count ? [{ start: 0, count: trees.count * 4 }] : []);
+    return trees.list.slice(0, trees.count * 4);
+  };
+  try {
+    const full = move(560);
+    expect(full.length).toBeGreaterThan(4 * 4096);
+    const edge = move(1120);
+    expect(edge.length).toBeGreaterThan(0);
+    expect(edge.length).toBeLessThan(full.length);
+    expect(move(1820)).toHaveLength(0);
+    expect(move(1120)).toEqual(edge);
+    expect(move(560)).toEqual(full);
+  } finally { trees.dispose(); }
+});
