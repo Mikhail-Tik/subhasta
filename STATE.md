@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v353 (28 Dec 2026): ChronoGlobe — L-96, horses without riders** (codex-opus; code `c3980267`, `def384b5`, docs `cd5e27b4`; the author: «передать реальное поле боя»). After L. Roth von Schreckenstein, an eyewitness (Münster, 1855, p. 101, note 71): about every third rider who falls falls alone, and his horse keeps its place in the squadron with the saddle empty. A horse that is hit falls on its side with its legs bent, the rider beside it, and there is a soft shadow under all the fallen. How many and which is marked as our reconstruction. Not shown: horses loose between the lines. Next: the horse at a stand (L-97).
 - **v352 (28 Dec 2026): ChronoGlobe — LAB-2, the sealed vessel of 1756 with an exam task done by hand, and LAB-4, the quarter round the
   laboratory's yard** (lane LAB, Claude). `#lomonosov`: copper sealed in glass against lead of its weight; after the fire the scales stand as they stood,
   the tip nipped off, the air rushes in and only then it is heavier (`vessel.ts`: 0.49 l of air, 2.23 grains of oxygen); overheated it bursts.
