@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
+import { KIND } from '../skeleton';
+import { skinReady } from '../skin';
 import { smooth } from '../wind';
 import { riverPlans } from './register';
 import { woodlands } from './trees';
@@ -49,12 +51,30 @@ export function confluence(data: RoomScene) {
   let walkCamera:THREE.Camera|undefined, mist:THREE.Fog|undefined;
   return {
     group, rest,
+    dress(mesh:THREE.Mesh) {
+      // The local clergy wear the short cloth cap of the room kit. Leave
+      // clearance over the crown during the bowed prayer, on both levels.
+      const clerics=new Set(rest.people.flatMap((f,i)=>f.dress==='byzantine-clergy'?[i]:[]));
+      mesh.traverse(o=>{
+        if(!(o instanceof THREE.Mesh))return;
+        const g=o.geometry,fig=g.getAttribute('aFig'),skin=g.getAttribute('aSkin'),stuff=g.getAttribute('aStuff'),p=g.getAttribute('position');
+        if(!fig || !skin || !stuff)return;
+        for(let i=0;i<p.count;i++){
+          if(!clerics.has(fig.getX(i)) || (skin.getX(i)>>8)!==KIND.hat)continue;
+          const size=stuff.getZ(i);
+          if(p.getY(i)>size*1.64){
+            p.setXYZ(i,p.getX(i)*.94,p.getY(i)+size*.042,p.getZ(i)*.94);
+          }
+        }
+      });
+    },
     // First use of a material can otherwise wait for all the previous draws
     // before the driver accepts its images. Prepare just the visible maps,
     // while the view is still loading. Never upload a mirror or shadow target.
     async prime(scene:THREE.Scene,renderer:THREE.WebGLRenderer,signal:AbortSignal){
       if(signal.aborted)return;
       const maps=new Set<THREE.Texture>();
+      await skinReady();
       if(await decoded)maps.add(texture);
       function collect(t:unknown){
         if(!(t instanceof THREE.Texture) || t.isRenderTargetTexture)return;

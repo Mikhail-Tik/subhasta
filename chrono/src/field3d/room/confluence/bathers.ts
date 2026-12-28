@@ -1,3 +1,5 @@
+import { nearHead } from './near';
+import { skinUniforms,SKIN_FRAGMENT } from '../skin';
 import { campPortrait } from './portrait';
 import {littleOne} from './infant';
 import * as THREE from 'three';
@@ -37,7 +39,7 @@ function portrait(b:Batch, f: Figure, skin:THREE.Color, fine:boolean) {
     .multiply(new THREE.Matrix4().makeScale(small,small,small));
   b.neck = new THREE.Vector3(0,-.062,0).applyMatrix4(b.frame);
   if(fine || f.depth || f.years){
-    campPortrait(b,f,skin,hair,old,skull,fine);
+    if(!fine || !nearHead(b,f,skull,skin,hair))campPortrait(b,f,skin,hair,old,skull,fine);
     b.eye=0;b.fabric=STUFF.linen;b.fold=0;b.neck=null;b.frame=skull;
     return;
   }
@@ -340,16 +342,18 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
     atDetail(fine?1:.31,()=>person(b,f,fine));
   }
   const mesh=solid(group,b.geometry(),'Семьи у воды',true);
+  mesh.material.alphaToCoverage=true;
   mesh.userData.clock=clock;
   mesh.userData.look={value:0};
   mesh.userData.step={value:new THREE.Vector4()};
   mesh.userData.complexion={value:null};
   mesh.material.onBeforeCompile = s=>{
+    Object.assign(s.uniforms,skinUniforms());
     s.uniforms.clock=clock;
     s.uniforms.sonTurn=mesh.userData.look;
     s.uniforms.stepPose=mesh.userData.step;
     s.uniforms.complexion=mesh.userData.complexion;
-    s.vertexShader='uniform float sonTurn; uniform vec4 stepPose; attribute vec3 atlas,rest,thread; varying vec3 vAtlas; varying vec3 vRest; varying vec4 vCloth; attribute vec3 sway; attribute vec4 joint; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
+    s.vertexShader='varying vec2 vSkinUv, vSkinW; uniform float sonTurn; uniform vec4 stepPose; attribute vec3 atlas,rest,thread; varying vec3 vAtlas; varying vec3 vRest; varying vec4 vCloth; attribute vec3 sway; attribute vec4 joint; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
       #include <begin_vertex>
       float phase=clock*(1.4+.11*sway.x)+sway.x;
       float chest=smoothstep(.75,1.42,position.y+sway.z);
@@ -362,8 +366,14 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         transformed.xz+=vec2(q.z,-q.x)*glance;
         transformed.yz+=vec2(-q.z,q.y)*nod;
         if(joint.w>.0) {
+          // The iris is a spherical cap. Move it about the centre of the
+          // eye, never through the white, even in a profile view.
+          if(thread.x==9. && thread.y==1.){
+            vec3 swivel=vec3(.036*sin(.41*phase),.079*tanh(3.*sin(.83*phase+.73)),0.);
+            transformed+=.012*cross(swivel,normal);
+          }
           float blink=1.-smoothstep(.002,.021,abs(fract(phase*.153)-.5));
-          transformed.y-=blink*(q.y-joint.w);
+          transformed.y-=blink*(q.y-joint.w+.0038);
         }
       }
       if(stepPose.y>0.){
@@ -401,6 +411,8 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         }
       }
       vAtlas=atlas;vRest=rest;
+      vSkinUv=atlas.xy;
+      vSkinW=vec2(max(0.,atlas.z-2.),floor(mod(thread.y+.5,100.)*.1)/9.);
       vCloth=vec4(thread,thread.x<.5?.52:thread.x>1.5?.43:1.);
       if(thread.x>9.5) {
         float drop=fract(clock*.67+sway.x+thread.y);
@@ -427,10 +439,13 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
       }`);
     // Use the same filament, skin and weave functions as the shared portraits.
     s.fragmentShader=s.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 bankP,vAtlas; uniform sampler2D complexion;\n'+clothPars(true))
+      .replace('#include <common>', '#include <common>\nvarying vec3 bankP,vAtlas; uniform sampler2D complexion;\n'+clothPars(true)+SKIN_FRAGMENT.pars)
       .replace('#include <color_fragment>', '#include <color_fragment>\n'+clothColor(true,10)+ /* glsl */ `
+        // Coverage for sub-pixel hair on a single-sampled target.
+        if(vCloth.x>.5 && vCloth.x<1.5 && diffuseColor.a<(vCloth.y>1.5?.42:.19))discard;
         if(vCloth.x>9.5 && bankP.y<-.073) discard;
-        if(vAtlas.z>.02){
+        ${SKIN_FRAGMENT.color}
+        if(vAtlas.z>.02 && vAtlas.z<1.5){
           vec3 texel=texture2D(complexion,vAtlas.xy).rgb;
           vec3 face=pow(texel,vec3(2.2))*vec3(.92,.813,.735);
           float weight=smoothstep(.02,.83,vAtlas.z)*step(.01,texel.r);
@@ -453,14 +468,15 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         }
       `)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n'+clothNormal(true)+ /* glsl */ `
-        if(vAtlas.z>.02 && clNear>0.){
+        ${SKIN_FRAGMENT.normal}
+        if(vAtlas.z>.02 && vAtlas.z<1.5 && clNear>0.){
           vec3 pores=texture2D(complexion,mod(vAtlas.xy,.5)+.5).rgb-.5;
           normal=normalize(normal+vec3(pores.xy*.34,0.)*clNear*vAtlas.z);
         }
       `)
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n'+CLOTH_EDGE+ /* glsl */ `
         reflectedLight.directDiffuse+=reflectedLight.directSpecular;
-        if(vAtlas.z>.02) reflectedLight.indirectDiffuse+=.038*diffuseColor.rgb;
+        if(vAtlas.z>.02) reflectedLight.indirectDiffuse+=.042*diffuseColor.rgb;
         #if NUM_DIR_LIGHTS > 0
         float sheen=vCloth.x>8.5?.09:(vCloth.x<.5?.021:.027*wet);
         vec3 halfWay=normalize(directionalLights[0].direction+geometryViewDir);

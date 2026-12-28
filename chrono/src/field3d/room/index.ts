@@ -183,7 +183,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const skyline = buildSkyline(data.skyline ?? []);
   if (skyline) scene.add(skyline.mesh);
   const people = buildPeople(kit.people ?? [], { scene: data.id, year: data.year, cold: weather.snow });
-  if (people) scene.add(people.mesh);
+  if (people) {
+    river?.dress(people.mesh);
+    scene.add(people.mesh);
+  }
   /* F-34: the people notice the one who walks among them — each in their own way (heed.ts); their look goes out through regard.ts */
   const hears = createOverheard(inScene(data.id, data.people ?? []));
   let heardAt = -1;

@@ -140,6 +140,11 @@ describe('K-1, the second view',()=>{
     expect(eyes.size).toBe(6);
     expect(drops.size).toBeGreaterThan(0);
     expect(g.getAttribute('rest').count).toBe(thread.count);
+    // P-16's skin weights occupy 2..3 in the existing batch, so older
+    // middle-distance maps alone must not satisfy a close-up test.
+    const sheet=g.getAttribute('atlas'), painted=new Set<number>();
+    for(let i=0;i<sheet.count;i++)if(sheet.getZ(i)>2.5)painted.add(thread.getZ(i));
+    expect(painted.size).toBe(near.length);
     m.material.dispose();g.dispose();
   });
 });

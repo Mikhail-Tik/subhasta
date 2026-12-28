@@ -31,9 +31,13 @@ export class Batch {
     const base = this.p.length / 3, c = typeof paint === 'number' ? colour(paint) : paint;
     if(this.sway[1]) {
       // Rest coordinates in metres, before the head turns or its wearer moves.
+      const uv=g.getAttribute('skinUv'), weight=g.getAttribute('skinW');
       const pos=g.getAttribute('position'), thin=g.getAttribute('thin'), patch=g.getAttribute('atlas');
       for(let i=0;i<pos.count;i++) {
-        this.patches.push(patch?.getX(i)??0,patch?.getY(i)??0,patch?.getZ(i)??this.stride);
+        // Keep the P-16 UV seams in the existing three-component slot. The
+        // lower range belongs to the middle-distance atlas and walking limbs.
+        if(uv && weight)this.patches.push(uv.getX(i),uv.getY(i),2+weight.getX(i));
+        else this.patches.push(patch?.getX(i)??0,patch?.getY(i)??0,patch?.getZ(i)??this.stride);
         this.rest.push(pos.getX(i),pos.getY(i)+(this.neck?1.585:0),pos.getZ(i));
         this.thread.push(this.fabric,thin?.getX(i)??this.fold,this.sway[0]);
       }
