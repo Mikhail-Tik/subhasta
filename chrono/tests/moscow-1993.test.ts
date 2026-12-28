@@ -71,3 +71,64 @@ it('keeps the onlookers apart from the armour and delays the second report acros
   const energy=(t:number)=>s.slice((fire+t)*f,(fire+t+.06)*f).reduce((a,x)=>a+x*x,0);
   expect(energy(ear.hit)).toBeGreaterThan(energy(ear.hit-.1)*2);
 });
+
+import { Walk, quiet, storySecond, type Motion } from '../src/field3d/moscow-1993/walk';
+import { toBridge,toWorld } from '../src/field3d/moscow-1993/gathering';
+import { bearing } from '../src/field3d/moscow-1993/bridge';
+import { duration,reportAt } from '../src/field3d/moscow-1993/moment';
+
+describe('M-1 · прохожий',()=>{
+  const go=(w:Walk,sec:number,keys:Partial<Motion>={})=>w.advance(w.time+sec,{...quiet,...keys});
+  it('starts on foot, can stop at any time, returns to the exact firing mark at normal pace',()=>{
+    const w=new Walk(),halt=new Walk();
+    go(w,reportAt);go(halt,1);halt.look(.13,0);
+    const u=halt.u;
+    go(halt,8);
+    expect(halt.u).toBeCloseTo(u);
+    expect(w.u).toBeCloseTo(0);
+    expect(w.v).toBeCloseTo(0);
+    expect(storySecond(w.time)).toBeCloseTo(fire);
+  });
+  it('crouches, braces on the rail, and holds each object without changing history',()=>{
+    const w=new Walk();go(w,22);
+    go(w,1,{low:true});expect(w.low).toBeGreaterThan(.99);
+    w.yaw=bearing+Math.PI;go(w,.85,{forward:1});go(w,1,{lean:true});
+    expect(w.watched).toBe(true);
+    expect(w.lean).toBeGreaterThan(.98);
+    for(const i of [1,2,3,4] as const){
+      w.take(i);expect(w.item).toBe(i);go(w,3);
+      if(i===1)expect(w.words).toContain('Останкине');
+      w.take(i);expect(w.item).toBe(0);
+    }
+    w.advance(duration,quiet);expect(w.ending).toContain('парапета');
+  });
+  it('can leave the bridge and reach shelter by walking, without having to escort anyone',()=>{
+    const w=new Walk();go(w,19);
+    w.yaw=bearing+Math.PI/2;go(w,19,{forward:1});
+    w.yaw=bearing+Math.PI;go(w,5,{forward:1});
+    expect(w.turned).toBe(true);
+    expect(w.companion).toBeUndefined();
+    w.advance(duration,quiet);expect(w.ending).toContain('За углом');
+  });
+  it('matches both coordinate systems and keeps the legs on the approach',()=>{
+    const {x,z}=toWorld(-14.5,1.83),at=toBridge(x,z);
+    expect(at.u).toBeCloseTo(-14.5);expect(at.v).toBeCloseTo(1.83);
+    const w=new Walk();
+    for(let i=0;i<80;i++){
+      go(w,.1);
+      const closest=Math.min(...people().map(p=>Math.hypot(w.point.x-p.x,w.point.z-p.z)));
+      expect(closest).toBeGreaterThan(.46);
+    }
+  });
+  it('lets a companion join, walk the distance, and stop at the corner',()=>{
+    const w=new Walk();go(w,22);
+    w.yaw=.16;go(w,1.93,{forward:1});go(w,2.5);
+    expect(w.speaker).toBe(3);expect(w.asked).toBe(true);
+    w.yaw=Math.PI+.16;go(w,1.93,{forward:1});
+    expect(w.companion).toBeDefined();
+    w.yaw=bearing+Math.PI/2;go(w,13.4,{forward:1});
+    expect(w.helped).toBe(true);
+    expect(w.companion?.walk).toBe(false);
+    w.advance(duration,quiet);expect(w.ending).toContain('вдвоём');
+  });
+});

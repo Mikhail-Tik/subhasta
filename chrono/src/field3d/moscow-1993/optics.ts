@@ -54,7 +54,7 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
           halo+=max(vec3(0.),nearby-.56);
           soft+=nearby;
         }
-        c=mix(c,soft/6.,.54*(1.-smoothstep(1.,3.2,z)));
+        c=mix(c,soft/6.,(focus==.75?.08:.43)*(1.-smoothstep(1.,3.2,z)));
         c*=1.-.12*shade;
         if(focus>0. && z>focus*1.19){
           float blur=1.-focus/z;

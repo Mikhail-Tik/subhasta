@@ -7,6 +7,7 @@ import { Batch, random, tau, tint, type Point } from './forms';
 
 import { identity, people, ground, type Person } from './gathering';
 import { posture, type Rig } from './posture';
+import { crossing } from './walk';
 import { ramp,shock,fire } from './moment';
 export { identity,people } from './gathering';
 
@@ -329,7 +330,7 @@ export function witnesses(scene:T.Scene){
       const step=walk?Math.sin(time*3.55):0;
       const stride=step*.32;
       const down=protect*.72+.18*jolt;
-      const dx=pose==='hurry'?Math.min(5.6,Math.max(-1.6,seconds)*.755):0;
+      const dx=pose==='hurry'?crossing(seconds):0;
       const x=follow?.x??p.x+dx,z=follow?.z??p.z-.1*dx;
       actor.position.set(x,ground(x,z),z);
       actor.rotation.y=follow?.yaw??p.body;

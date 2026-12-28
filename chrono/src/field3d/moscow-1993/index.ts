@@ -6,89 +6,170 @@ import { bridge } from './bridge';
 import { daylight, lookAtFace } from './optics';
 import { smoke, discharge } from './smoke';
 import { witnesses } from './witnesses';
-import { bridgeSound, arrivals } from './sound';
-import { fire, length, moment } from './moment';
+import { StreetSound } from './sound';
+import { duration, fire, length, moment, ramp, reportAt } from './moment';
+import { approach } from './approach';
+import { Walk, quiet, storySecond, type Motion, type Item } from './walk';
+import { body } from './body';
+import { pockets } from './pockets';
+import { about, canvas, captions, controls, end, el, play, silent, single } from './controls';
 
 document.title = `Москва · 4 октября 1993 года | ${PRODUCT_NAME}`;
-const canvas=document.querySelector('canvas')!;
-const play=document.querySelector<HTMLButtonElement>('#play')!;
-const about=document.querySelector('dialog')!;
-document.querySelector<HTMLButtonElement>('#about')!.onclick=()=>about.showModal();
 const renderer=new T.WebGLRenderer({canvas,alpha:false});
 const camera=new T.PerspectiveCamera(34,16/9,.13,1200);
 const scene=new T.Scene();
+scene.add(camera);
 const draw=daylight(scene,renderer);
-house(scene); bank(scene); bridge(scene);
+house(scene); bank(scene); approach(bridge(scene));
 const billow=smoke(scene);
 const move=witnesses(scene);
 const tanks=armour(scene), shot=discharge(scene,tanks.muzzle);
-let position=0;
+const person=body(scene,camera), hold=pockets(camera);
+let visitor:Walk|undefined,sound:StreetSound|undefined;
+const motion=controls(()=>visitor);
+let voice='',running=false,frozen=false,solo=false,position=0;
+const framing=(fov:number)=>{
+  camera.fov=2*Math.atan(Math.tan(fov*Math.PI/360)*Math.max(1,1.52/camera.aspect))*180/Math.PI;
+  camera.updateProjectionMatrix();
+};
 
-function render(t:number,id=0){
-  position=t;
-  const {seconds,elapsed}=moment(t);
-  camera.fov=34; camera.updateProjectionMatrix();
-  camera.position.set(0,1.65,0);
-  camera.rotation.set(.066,0,0);
+function world(seconds:number,w?:Walk){
+  const dt=seconds-fire;
   billow(seconds);
-  move(seconds);
-  tanks.update(elapsed);
-  shot(elapsed);
-  if(id)lookAtFace(scene,camera,id);
-  draw(camera,id?.83:0);
+  move(seconds,{speaker:w?.speaker,escort:w?.companion});
+  tanks.update(dt);shot(dt);
+  person(w);hold(w);
+}
+function stats(){
   const {calls,triangles}=renderer.info.render;
   return {calls,triangles};
 }
+// The same six seconds as in the first review, from the identical eye point.
+function frame(t:number,id=0){
+  position=t;
+  framing(34);
+  camera.position.set(0,1.65,0);
+  camera.rotation.set(.066,0,0,'YXZ');
+  world(moment(t).seconds);
+  if(id)lookAtFace(scene,camera,id);
+  draw(camera,id?.83:0);
+  captions();
+  return stats();
+}
+function visit(w:Walk,cover=false) {
+  const {at,yaw,pitch,roll}=w.lens(tanks.muzzle);
+  camera.position.set(...at);
+  camera.rotation.set(pitch,yaw,roll,'YXZ');
+  framing(w.item?37:34+13*(1-ramp(w.time,3.77,7.4))+11*ramp(w.time,11,17));
+  world(storySecond(w.time),w);
+  if(sound){
+    sound.update(at,yaw,tanks.muzzle,w.distance,w.item===1);
+    if(w.words!==voice){
+      voice=w.words;
+      sound.say(w.speaker,w.words,.3+.7*ramp(w.time,reportAt+3.1,reportAt+6.15));
+    }
+  }
+  draw(camera,w.item?.75:0);
+  captions(cover?undefined:w,!sound);
+  return stats();
+}
 function resize(){
   camera.aspect=innerWidth/innerHeight;
-  camera.fov=2*Math.atan(Math.tan(17*Math.PI/180)*Math.max(1,1.52/camera.aspect))*180/Math.PI;
-  camera.updateProjectionMatrix();
   renderer.setSize(innerWidth,innerHeight,false);
-  render(position);
+  if(visitor)visit(visitor);
+  else if(solo)frame(position);
+  else visit(new Walk(),true);
 }
 window.addEventListener('resize',resize);
 resize();
-play.disabled=false;
+play.disabled=silent.disabled=false;
 
-// A gesture, with a warning, starts the single report. No automatic replay.
-let audio:AudioContext|undefined,buffer:AudioBuffer|undefined;
-play.onclick=async()=>{
-  play.disabled=true;
-  try {
-    audio??=new AudioContext();
-    await audio.resume();
-    if(!buffer){
-      const samples=bridgeSound(audio.sampleRate,arrivals([0,1.65,0],tanks.muzzle));
-      buffer=audio.createBuffer(1,samples.length,audio.sampleRate);
-      buffer.copyToChannel(samples,0);
+let mark=0,shown=0;
+function pause(){
+  if(!running)return;
+  const stop=about.open||document.hidden;
+  if(frozen===stop)return;
+  frozen=stop;sound?.pause(frozen);
+  if(!stop)mark=performance.now()*.001-shown;
+}
+document.addEventListener('visibilitychange',pause);
+about.addEventListener('close',()=>{pause();if(visitor)canvas.focus();});
+new MutationObserver(pause).observe(about,{attributes:true,attributeFilter:['open']});
+
+function tick(){
+  if(frozen){requestAnimationFrame(tick);return;}
+  const total=solo?length:duration;
+  const flash=solo?fire:reportAt;
+  const now=Math.min(total,sound?.time??(performance.now()*.001-mark));
+  // Preserve the flash, the airborne dust and the human response when
+  // a software renderer skips over the whole interval.
+  for(const offset of [.021,.175,.58]){
+    const at=flash+offset;
+    if(shown<at && now>=at){
+      shown=at;
+      if(visitor){visitor.advance(shown,motion());visit(visitor);}
+      else frame(shown/length);
+      requestAnimationFrame(tick);return;
     }
-    const source=audio.createBufferSource();
-    source.buffer=buffer;
-    source.connect(audio.destination);
-    const start=audio.currentTime;
-    source.start(start);
-    play.textContent='Один выстрел…';
-    let shown=0;
-    const tick=()=>{
-      const now=Math.min(length,audio!.currentTime-start);
-      // Slow renderers can jump across the whole flash or the reaction.
-      // Always present each once, then catch up to the audio clock.
-      if(shown<fire && now>=fire) shown=Math.min(now,fire+.025);
-      else if(shown<fire+.28 && now>=fire+.28) shown=Math.min(now,fire+.34);
-      else shown=now;
-      render(shown/length);
-      if(shown<length) requestAnimationFrame(tick);
-      else {
-        play.textContent='Повторить со звуком';
-        play.disabled=false;
-      }
-    };
-    requestAnimationFrame(tick);
-  } catch {
-    play.textContent='Звук недоступен · повторить';
-    play.disabled=false;
   }
-};
+  shown=now;
+  if(visitor){visitor.advance(shown,motion());visit(visitor);}
+  else frame(shown/length);
+  if(now<total)requestAnimationFrame(tick);
+  else{
+    running=false;
+    void sound?.close();sound=undefined;
+    if(visitor){end(visitor);visitor=undefined;}
+    else{
+      play.disabled=silent.disabled=false;
+      single.hidden=false;single.textContent='Повторить со звуком';
+    }
+  }
+}
+async function enter(muted:boolean,short=false){
+  if(running)return;
+  play.disabled=silent.disabled=true;
+  running=true;solo=short;frozen=false;shown=0;voice='';
+  single.hidden=true;about.close();
+  if(!muted){
+    try{
+      sound=new StreetSound();
+      await sound.start(short,tanks.muzzle);
+    }catch{
+      void sound?.close();sound=undefined;
+      el('mark').textContent+=' · Звук недоступен';
+    }
+  }
+  visitor=short?undefined:new Walk();
+  canvas.focus();mark=performance.now()*.001;pause();
+  tick();
+}
+play.onclick=()=>enter(false);
+silent.onclick=()=>enter(true);
+single.onclick=()=>enter(false,true);
+el('again').onclick=()=>location.reload();
 
-// Expose the same renderer for photographic marks and the independent budget run.
-if(new URLSearchParams(location.search).has('capture')) Object.assign(window,{moscowFrame:render});
+// Reproduce camera marks and recorded inputs on the very same path as play.
+// Exposed only to the screenshot and budget tool.
+if(new URLSearchParams(location.search).has('capture')){
+  let walk=new Walk();
+  const reset=()=>{walk=new Walk();el('ending').hidden=true;};
+  Object.assign(window,{
+    moscowFrame:frame,
+    moscowReset:reset,
+    moscowStep:(t:number,keys:Partial<Motion>={},item?:Item,look?:[number,number])=>{
+      if(look)walk.look(...look);
+      if(item!==undefined)walk.take(item);
+      walk.advance(t,{...quiet,...keys});
+      return {u:walk.u,v:walk.v,yaw:walk.yaw,pitch:walk.pitch,speaker:walk.speaker,helped:walk.helped,
+        asked:walk.asked,turned:walk.turned,lean:walk.lean,auto:walk.auto};
+    },
+    moscowVisit:(t:number)=>{
+      if(t<walk.time)reset();
+      walk.advance(t,quiet);
+      const info=visit(walk);
+      if(t>=duration)end(walk,true);
+      return info;
+    },
+  });
+}

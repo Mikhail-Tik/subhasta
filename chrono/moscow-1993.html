@@ -25,21 +25,97 @@
     dialog h1 { font-size:1.4rem; font-weight:normal; margin:0 }
     dialog section { color:#d2cdc4; font: .88rem/1.5 system-ui,sans-serif; margin-bottom:1.5em }
     a { color:#f3d59c }
-    @media(max-width:650px){ footer { gap:10px } }
+    [hidden] {display:none!important}
+    canvas {touch-action:none;outline:none}
+    body {overflow:hidden;background:#101217}
+    footer {pointer-events:none; padding-top:11vh}
+    button,dialog {pointer-events:auto}
+    #entrance {display:flex;align-items:center;gap:.8em}
+    #play {background:#efdfc2;color:#241e1b;text-shadow:none;border:none;padding:.7em 1.1em}
+    #play:hover {background:#fff8ec}
+    .simple {border:0;background:none;font:.8em system-ui,sans-serif}
+    #caption {position:absolute;bottom:13%;left:50%;transform:translateX(-50%);text-align:center;
+      pointer-events:none;width:min(88vw,41em);font-size:clamp(18px,1.5vw,28px);line-height:1.35}
+    #caption div {display:inline;background:#101115c9;box-shadow:.36em 0 #101115c9,-.36em 0 #101115c9;
+      box-decoration-break:clone;-webkit-box-decoration-break:clone}
+    #speaker {text-shadow:0 1px 4px #000,0 0 9px #000;font:.64em system-ui,sans-serif;color:#fff1d4;margin-bottom:.48em}
+    #mark {position:absolute;top:3vh;left:2.5vw;font:clamp(12px,.92vw,18px) system-ui,sans-serif;
+      color:#fff7ebdf;text-shadow:0 1px 3px #14171a,0 0 8px #16181d;pointer-events:none}
+    #controls {position:absolute;inset:auto 0 0;padding:9vh 2.5vw 2.15vh;display:flex;gap:1.2em;
+      font:clamp(12px,.9vw,18px) system-ui,sans-serif;align-items:center;background:linear-gradient(transparent,#101117b0);pointer-events:none}
+    #controls button {background:#17171a66;border-color:#fff3}
+    #inventory {display:flex;gap:1vw}
+    #hint {flex:1;color:#fff4db;text-shadow:1px 1px 2px #121212}
+    #ending {position:absolute;inset:0;background:linear-gradient(#141516fc,#131417f9);overflow:auto;padding:8vh 6vw 11vh}
+    article {margin:auto;max-width:58em}
+    #later {font-weight:normal;font-size:clamp(23px,2.22vw,44px);line-height:1.23;letter-spacing:-.01em;margin:.52em 0 1.3em}
+    .kicker {font:clamp(11px,.82vw,16px) system-ui,sans-serif;letter-spacing:.114em;text-transform:uppercase;color:#d5b991}
+    #counts p,#memory {font:1em/1.57 system-ui,sans-serif;color:#d2cfc8}
+    #counts h2 {font:1.7em Georgia;margin:2em 0 0}
+    #counts dl {margin:2.3em 0 1em}
+    #counts dl div {display:grid;grid-template-columns:24% 1fr;gap:2em;border-top:1px solid #baa4854d;padding:1.23em 0 1.6em}
+    dt {font-size:1.39em;color:#e2c393} dd {margin:0;font:1em/1.44 system-ui,sans-serif}
+    dd small {font-size:.84em;margin-top:.65em;color:#d0bda4}
+    #counts button {margin:1em 1em 0 0}
+    #archive {white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 system-ui,sans-serif}
+    details {font:14px system-ui,sans-serif;margin:1.1em 0}
+    summary {cursor:pointer}
+    @media(max-width:780px){
+      footer,#entrance {flex-wrap:wrap;gap:.52em}
+      #controls {flex-wrap:wrap;gap:.4em}
+      #inventory {flex-wrap:wrap}
+      #caption {bottom:22%}
+      #counts dl div {display:block}
+      dd {margin-top:.64em}
+    }
   </style>
 </head>
 <body>
-  <canvas aria-label="С Новоарбатского моста виден дым на фасаде Дома Советов. Рядом с танками остановились прохожие."></canvas>
+  <canvas tabindex="0" aria-label="С Новоарбатского моста виден дым на фасаде Дома Советов. У подхода к мосту остановились прохожие."></canvas>
   <footer data-basis="reconstruction">
     <div>Москва · 4 октября 1993 года · около 11:30
       <small>Новоарбатский мост · Реконструкция · Прохожие — собирательные образы
         <button id="about" aria-haspopup="dialog">О кадре</button>
       </small>
+      <small>Вспышка и резкий звук · уменьшите громкость перед началом</small>
     </div>
-    <button id="play" disabled>Со звуком · один выстрел</button>
+    <div id="entrance">
+      <button id="silent" class="simple" disabled>Без звука</button>
+      <button id="play" disabled>Идти со звуком · 3 минуты</button>
+    </div>
   </footer>
+  <div id="mark" hidden>Москва · 4 октября 1993 · Реконструкция</div>
+  <aside id="caption" hidden aria-live="polite"><p id="speaker"></p><div id="words"></div></aside>
+  <nav id="controls" hidden>
+    <div id="inventory" hidden>
+      <button data-item="1">Приёмник</button><button data-item="2">Газета</button>
+      <button data-item="3">Листовка</button><button data-item="4">Деньги</button>
+    </div>
+    <span id="hint"></span>
+    <button id="things">Вещи</button>
+    <button id="help">О кадре</button>
+  </nav>
+  <section id="ending" hidden>
+    <article>
+      <div class="kicker">Москва · 4 октября 1993 года</div>
+      <h1 id="later">Около 16:45 из Дома Советов начали массово выходить люди.</h1>
+      <div id="counts" hidden>
+        <div id="memory"></div>
+        <h2>Сколько людей погибло</h2>
+        <p>Одни считали только гражданских, другие включали военных и милиционеров. Различаются и дни, и места, и сведения об умерших от ран. Складывать строки нельзя.</p>
+        <dl></dl>
+        <p>Время выхода из здания приводится по сводке ПОСТФАКТУМ за 4 октября, 16:45. Обозначения публикаций раскрыты в источниках.</p>
+        <button id="notes">Источники и оговорки</button><button id="again">К началу</button>
+      </div>
+    </article>
+  </section>
   <dialog aria-labelledby="heading">
-    <h1 id="heading">Почему люди на мосту?</h1>
+    <h1 id="heading">Прохожий у «Украины»</h1>
+    <p>Вы пришли посмотреть. Это безымянный собирательный москвич. Путь В. Дрогаева и судьбы реальных людей здесь не воспроизводятся. Время около половины двенадцатого.</p>
+    <p>Первые шаги сделаны за вас. Коснитесь кадра, чтобы остановиться. Ведите мышью с нажатой кнопкой, чтобы оглядеться. Идите клавишами WASD. На сенсорном экране ведите слева для движения, справа для взгляда.</p>
+    <p>Удерживайте C, чтобы пригнуться, или пробел у перил, чтобы опереться. Цифры 1–4 поднимают вещи. Повернуть их можно мышью, приблизить колесом, отложить клавишей E. Здесь можно задержаться рядом с людьми и услышать их.</p>
+    <p>В кадре вспышка и резкий громкий звук. Сделайте громкость ниже перед началом. Реплики составлены для сцены. При наличии местного русского голоса их читает устройство. На мосту можно сделать паузу, снова открыв этот текст.</p>
+    <h2>Почему люди на мосту?</h2>
     <p>К половине двенадцатого на мосту стоят четыре танка. Корреспонденты замечают, что людей становится
       всё больше. Одни пришли из любопытства. Что привело сюда остальных, мы не знаем.</p>
     <p>21 сентября президент подписал указ о прекращении работы парламента. Ельцин говорил о необходимости
@@ -58,7 +134,10 @@
         У фотографий нет точной минуты. Расстановка людей и машин, следы огня и момент выстрела восстановлены приблизительно.
         Звук синтезирован.</p>
     </section>
-    <form method="dialog"><button>Вернуться на мост</button></form>
+    <p>Новостной выпуск пересказан. Газетные цены относятся к еде в здании до штурма. Предметы в карманах и проход за угол условны. Стрелки на часах показаны приблизительно по фотографии, остановка в 10:03 не подтверждена.</p>
+    <details><summary>Источники, документы и границы реконструкции</summary><p id="archive"></p></details>
+    <button id="single">Со звуком · один выстрел</button>
+    <form method="dialog" style="display:inline-block;margin-top:1em"><button>Вернуться на мост</button></form>
   </dialog>
   <script type="module" src="./src/field3d/moscow-1993/index.ts"></script>
 </body>

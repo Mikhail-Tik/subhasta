@@ -1,0 +1,147 @@
+import * as T from 'three';
+import { Batch, tint, random, type Point } from './forms';
+
+// Reverse view in coordinates of the span. The geography beyond the
+// photographed approach is compressed. No shop names or dated posters.
+export function approach(span:T.Group) {
+  const rand=random(3957), rail=new Batch(), city=new Batch(),yard=new Batch();
+  const granite=0x897d72,iron=0x4c4941;
+  for(let u=-13;u<88;u+=2) {
+    rail.box([u,.23,1.916],[1.987,.46,.568],tint(granite,.97+rand()*.34));
+    rail.box([u,.49,1.905],[1.989,.08,.69],0xb9aa9c);
+    rail.box([u,1.053,2.076],[2,.069,.102],iron);
+    rail.box([u,.61,2.076],[2,.038,.059],iron);
+    for(let i=0;i<12;i++){
+      const x=u-1+i/6;
+      rail.box([x,.81,2.076],[i?.023:.068,.513,i?.042:.064],iron);
+      if(i%3===0)rail.box([x,.84,2.076],[.089,.089,.059],0x756955,[0,0,.785]);
+    }
+  }
+  rail.box([-14,.524,1.91],[.88,1.048,.81],granite);
+  rail.box([-14,1.086,1.91],[.93,.076,.89],0xb5a398);
+  rail.mesh(span,true);
+  city.box([0,-14.34,5],[1300,.4,1120],0x637a85);
+  city.box([278,-8.05,50],[270,14.1,460],0x877769);
+  city.box([281,-.76,50],[272,.83,459],0x998574);
+  city.box([-273,-7.15,-92],[297,13.5,197],0x776356);
+  city.box([-74,-7.29,-94],[151,13.5,116],0x736255);
+  city.box([38,-1.26,-17],[259,2,37.7],0x6a6867);
+  city.box([-100,-7.03,50],[171.7,13.88,98],0x8d7961);
+  const pavement=span.children[1].clone() as T.Mesh;
+  pavement.position.set(-100,-.004,50);
+  pavement.scale.set(.51,2.42,1);
+  span.add(pavement);
+  // Raked stone courses along the turn back into the street.
+  for(let i=0;i<22;i++){
+    const u=-15-i*1.85;
+    yard.box([u,.046,1.57],[1.842,.12,.21],0xa29285);
+    for(let k=0;k<8;k++){
+      const x=u+rand()*1.8,z=.42+rand()*1.08;
+      yard.oval([x,.008,z],[.027+rand()*.051,.004,.036],tint(0xad6d27,.52+rand()),6,[0,rand()*3,0]);
+    }
+  }
+  function block(x:number,z:number,w:number,d:number,h:number,paint:number,close=false){
+    const b=close?yard:city;
+    b.box([x,h/2,z],[w,h,d],paint);
+    b.box([x,h,z],[w+.81,.72,d+.81],tint(paint,1.26));
+    b.box([x,h-.84,z],[w+.38,.34,d+.38],0x846e56);
+    const window=(u:number,v:number,y:number,k:number,s:number)=>{
+      const frame=(dx:number,dy:number,depth:number,wide:number,tall:number,r:number,c:number)=>
+        b.box([u+(k?dx:depth*s),y+dy,v+(k?depth*s:dx)],k?[wide,tall,r]:[r,tall,wide],c);
+      frame(0,0,.03,1.47,2.21,.12,tint(0x4c5152,.53+rand()));
+      if(close){
+        frame(0,0,.12,.078,2.14,.1,0xa7a299);
+        frame(0,.42,.12,1.43,.093,.1,0xa7a299);
+        frame(0,-1.11,.14,1.69,.12,.28,0xd4c1ae);
+        frame(0,1.21,.15,1.75,.19,.23,0xc2b09d);
+        for(const side of [-1,1])frame(side*.794,.04,.06,.14,2.35,.16,0xbda58e);
+      }
+    };
+    for(let y=2.6;y<h-1.32;y+=3.57){
+      for(let u=-w/2+1.7;u<w/2-.72;u+=3.08)window(x+u,z+Math.sign(-z)*d/2,y,1,Math.sign(-z));
+      for(let v=-d/2+1.7;v<d/2-.72;v+=3.08) {
+        window(x+Math.sign(-x)*w/2,z+v,y,0,Math.sign(-x));
+        if(close)window(x-w/2,z+v,y,0,-1);
+      }
+    }
+    if(close){
+      for(let j=0;j<=23;j++){
+        b.box([x,j*.58+.26,z],[w+.024,.555,d+.035],tint(paint,.9+rand()*.13));
+      }
+      b.box([x,.436,z],[w+.14,.872,d+.14],0x766253);
+      for(const s of [-1,1])b.rod([x+s*(w/2-.4),0,z-d/2-.185],[x+s*(w/2-.4),h,z-d/2-.185],.123,0x655c50);
+    }
+  }
+  block(-21.7,12.95,7.2,18.9,14.6,0xbcaa91,true);
+  block(-55,26,26,32,32,0xa98b70);
+  block(-54,-67,73,24,34,0xb0987f);
+  block(-153,-42,24,44,29,0xb6a28a);
+  block(-139,20,28,37,17,0xbcab93);
+  block(-196,-6,31,61,21,0xa99483);
+  block(-76,-137,67,34,57,0xc4baa8);
+  block(-23,-103,38,37,25,0xac9082);
+  // Stepped central mass and pinnacles in the direction of the hotel.
+  const cream=0xd4bf9f;
+  block(-102,79,112,38,46,cream);
+  block(-102,79,58,39,82,cream);
+  block(-102,79,33,32,111,cream);
+  for(let j=0;j<5;j++) {
+    const w=28-j*5;
+    city.box([-102,114+7*j,79],[w,7,w],cream);
+    city.box([-102,117+7*j,79],[w+1,.82,w+1],0xb4a187);
+    for(const s of [-1,1])city.rod([-102+s*w/2,117+7*j,79-w/2],[-102+s*w/2,127+7*j,79-w/2],1.5,cream,.16);
+  }
+  city.rod([-102,145,79],[-102,190,79],3.3,0xa9926a,.35);
+  for(let j=0;j<12;j++) block(-337+j*63,255+rand()*49,58,34,20+rand()*34,tint(cream,.54+rand()*.39));
+  for(const [x,z,w,d,h,c] of [[214,-62,41,46,28,0xccb39f],[249,-15,31,44,38,0xc4b9a8],
+    [183,31,25,29,13,0xb88973],[208,58,22,19,28,0xcbba93],[224,102,48,54,36,0xb3acaa],
+    [273,171,19,108,41,0xa69788],[303,61,36,96,36,0xd3c0ae]])block(x,z,w,d,h,c);
+  for(let j=0;j<94;j++){
+    const z=rand()*253-97,h=rand()*6.1+4.7,u=146+rand()*8;
+    city.rod([u,-1,z],[u,5,z],.25,iron,.137);
+    for(let i=0;i<7;i++)city.oval([u+rand()*3,h+rand()*4-1,z+rand()*5],[1.59,2.46,2.04],
+      tint(j%4?0x706e3b:0xb27535,.45+rand()*.84),6);
+  }
+  // October crowns and bare branches beyond the parapet.
+  for(const [x,z] of [[-15.5,5.2],[-15.2,12],[-35,7.2],[-39,15],[-28,24],[-40,32],[-59,-38],[-71,-42]]){
+    const trunk:Point=[x,3.1,z];
+    yard.rod([x,0,z],trunk,.194,0x49372b,.132);
+    for(let j=0;j<15;j++){
+      const a=rand()*6.28,r=.87+rand()*2.13;
+      const tip:Point=[x+r*Math.sin(a),6+rand()*5,z+Math.cos(a)*r];
+      yard.rod(trunk,tip,.071,0x5d4432,.008,6);
+      for(let i=0;i<76;i++) {
+        const u=(rand()-.5)*2.75,v=(rand()-.5)*2.75;
+        yard.oval([tip[0]+u,tip[1]+rand()*2,tip[2]+v],[.133,.22,.17],
+          tint(j%2?0xaf863f:0x887935,.32+rand()),4,[rand()*3,rand()*2,rand()*4]);
+      }
+    }
+  }
+  // Parked saloons away from the crossing.
+  for(const [u,v,c] of [[-36,3.5,0x738d91],[-43,4.1,0xb6a482],[-51,3.8,0x792f21]]){
+    yard.box([u,.027,v],[4.55,.032,1.84],0x383434);
+    yard.box([u,.63,v],[4.32,.65,1.68],c);
+    yard.box([u+.21,1.18,v],[2.33,.49,1.49],0x313e48);
+    yard.box([u+.21,1.463,v],[2.39,.094,1.62],c);
+    for(const k of [-1,1]){
+      yard.box([u+k*2.171,.777,v],[.044,.205,.583],0x242527);
+      for(let y=0;y<5;y++)yard.box([u+k*2.202,.708+.032*y,v],[.013,.009,.578],0x979085);
+      yard.box([u+k*2.213,.557,v],[.019,.108,.432],0xafa893);
+      yard.box([u+k*1.234+.216,1.184,v],[.054,.52,1.433],0x526474,[0,0,.447*k]);
+    }
+    for(const side of [-1,1]){
+      const a=v+side*.753;
+      for(const x of [-.94,.22,1.36]) yard.box([u+x,1.18,a],[.057,.53,.034],c);
+      yard.box([u+.08,.68,v+side*.852],[4.03,.037,.026],0xc9c1b1);
+      for(const k of [-1,1]) {
+        const x=u+1.35*k;
+        yard.rod([x,.346,a],[x,.346,a+side*.119],.338,0x211e1b,.338,20);
+        yard.rod([x,.346,a+side*.119],[x,.346,a+side*.13],.176,0x8b8882,.167,12);
+        yard.box([u+k*2.177,.79,v+side*.51],[.065,.159,.411],k>0?0xdcd6c0:0x841a14);
+        yard.box([u+k*2.198,.46,v],[.13,.129,1.75],0x888680);
+      }
+    }
+  }
+  city.mesh(span);
+  yard.mesh(span).receiveShadow=true;
+}

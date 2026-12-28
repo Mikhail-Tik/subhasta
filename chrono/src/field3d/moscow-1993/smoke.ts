@@ -39,7 +39,7 @@ export function smoke(scene:T.Scene) {
     params.forEach(({id,seed,drift,offset,spin,size},i)=>{
       const [x,y,z]=openings[id];
       const layer=Math.floor(i/3);
-      const t=(1-(layer+offset)/68+s*.018)%1;
+      const t=(1-(layer+offset)/68+s*.018+1)%1;
       particles.setColorAt(i,tone.copy(soot).lerp(ash,t*.48+offset*.1));
       const h=74*t**1.42, w=size*(3.45+37*t**1.13);
       const bend=Math.sin(6*t+seed+s*.27);
