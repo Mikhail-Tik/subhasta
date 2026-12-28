@@ -57,17 +57,24 @@ export function discharge(scene:T.Scene,muzzle:Point) {
   const map=plumeTexture(), rand=random(697);
   const flashLight=new T.PointLight(0xffbc79,0,13);
   flashLight.position.set(...muzzle);scene.add(flashLight);
-  // Irregular short tongues at the muzzle. A bright core, no sky-sized halo.
-  const flame=new Batch();
-  for(let j=0;j<25;j++){
-    const a=j*tau/25,r=.15+rand()**2*.92;
-    flame.rod([0,0,0],[Math.cos(a)*r,Math.sin(a)*r,-.18-rand()*1.7],
-      .12+rand()*.14,j%3?0xffc465:0xffffff,.005,6);
+  // The incandescent core breaks up at the boundary of several
+  // overlapping gas lobes. Cut the edge with the same turbulent field
+  // used in the first cold billow. Keep the silhouette of the muzzle.
+  const shine=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,
+    blending:T.AdditiveBlending,fog:false});
+  const flash=new T.InstancedMesh(new T.PlaneGeometry(),shine,32);
+  flash.position.copy(flashLight.position);flash.renderOrder=5;
+  const gas=new T.Object3D(),flame=random(1593);
+  for(let i=0;i<32;i++){
+    const turn=tau*flame(),span=i<8?.059:flame()**.75*.72;
+    const width=.58+flame()*.85;
+    gas.position.set(Math.sin(turn)*span-.047,.11+Math.cos(turn)*span,-.11-flame()*.86);
+    gas.scale.set(width,width*(.66+flame()*.56),1);
+    gas.rotation.z=tau*flame();gas.updateMatrix();
+    flash.setMatrixAt(i,gas.matrix);
+    flash.setColorAt(i,new T.Color(i<8?0xffeed4:i%4?0xffaf4a:0xb25b24));
   }
-  const shine=new T.MeshBasicMaterial({vertexColors:true,blending:T.AdditiveBlending,
-    transparent:true,depthWrite:false});
-  const flash=flame.mesh(scene,false,shine);
-  flash.position.copy(flashLight.position); flash.renderOrder=5;
+  scene.add(flash);
   const impact=new T.Vector3(...openings[0]);
   const hole=new Batch();
   hole.box([0,0,0],[2.56,2.6,.12],0x191617);
@@ -102,7 +109,7 @@ export function discharge(scene:T.Scene,muzzle:Point) {
     const pulse=dt<0?0:Math.exp(-t*29);
     flashLight.intensity=475*pulse;
     flash.visible=pulse>.02;
-    flash.scale.setScalar(.61+.75*ramp(t,0,.021));shine.opacity=Math.min(1,1.9*pulse);
+    flash.scale.setScalar(.46+.86*ramp(t,0,.032));shine.opacity=Math.min(1,1.63*pulse);
     const e=dt-flight;
     scar.visible=e>=0;
     chips.visible=e>=0 && e<3;
@@ -118,7 +125,7 @@ export function discharge(scene:T.Scene,muzzle:Point) {
       m.visible=age>=0 && age<6/decay;
       if(!m.visible)return;
       const ground=layer===1, deck=layer===2, dust=ground||deck;
-      m.material.opacity=(dust?.53:.96)*Math.exp(-age*decay)*ramp(age,0,.048);
+      m.material.opacity=(dust?.62:.99)*Math.exp(-age*decay)*ramp(age,0,.048);
       p.forEach(({a,w,r,speed},i)=>{
         const u=age*speed, v=Math.sqrt(Math.min(u,3)), dx=Math.cos(a),dy=Math.sin(a);
         const size=w*(base+v*grow);

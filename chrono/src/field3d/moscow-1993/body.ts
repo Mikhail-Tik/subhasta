@@ -1,6 +1,6 @@
 import * as T from 'three';
-import { Batch, tint } from './forms';
-import { hand, legOf, shoe } from '../room/figure';
+import { Batch, tint, tau } from './forms';
+import { hand, legOf, shoe, surface } from '../room/figure';
 import { plumeTexture } from './smoke';
 import { ground } from './gathering';
 import { coat, flesh } from './pockets';
@@ -24,8 +24,13 @@ export function body(scene:T.Scene,camera:T.Camera){
     leg.geometry.translate(0,-.9,0);
     sleeve.rod([0,0,0],[0,-.29,0],.085,coat,.072,18);
     sleeve.oval([0,-.27,0],[.076,.084,.073],coat);
-    sleeve.rod([0,-.26,0],[0,-.529,-.083],.072,coat,.058,18);
-    sleeve.rod([0,-.52,-.081],[0,-.565,-.095],.059,tint(coat,.61),.052,18);
+    sleeve.add(surface(28,34,(u,v)=>{
+      const a=tau*u,y=-.26-.267*v;
+      const r=.071-.018*v+.005*Math.cos(17*v+2*a)*Math.exp(-v*2)+.003*Math.sin(6*a+2*v);
+      return [r*Math.cos(a),y,r*Math.sin(a)-.083*v];
+    },(u,v)=>.91+.11*Math.sin(u*25+v*3)),coat);
+    sleeve.rod([0,-.52,-.081],[0,-.565,-.095],.053,tint(coat,.61),.044,18);
+    sleeve.oval([0,-.535,-.043],[.009,.008,.004],0x82705d,10);
     const fingers=new Batch();
     for(const g of hand([0,0,0],s,.24))fingers.add(g,flesh);
     const arm=sleeve.mesh(root,true);
@@ -49,9 +54,9 @@ export function body(scene:T.Scene,camera:T.Camera){
       leg.rotation.x=.24*s*pace+.52*w.low;
       leg.scale.y=1-.37*w.low;
       arm.visible=!w.item;
-      arm.position.set(s*.23,1.33-low,-.026-.13*w.lean);
+      arm.position.set(s*.23,1.33-low+.019*w.lean,-.026-.138*w.lean);
       palm.rotation.y=s*1.41*w.lean;
-      arm.rotation.set(.1-.31*pace*s+1.306*w.lean+.51*w.low,0,s*.074);
+      arm.rotation.set(.1-.31*pace*s+1.306*w.lean+.51*w.low,s*.197*w.lean,s*.074,'YXZ');
     });
     const phase=t%4.17;
     mist.visible=!w.item&&phase<2.56;

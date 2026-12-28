@@ -292,8 +292,21 @@ function distant(persons:Person[],scene:T.Scene){
     const yaw=p.gaze-p.body;
     b.add(features(p,skin,false).geometry(),0xffffff,[0,1.583,-.022],[1,1,1],[.07+.08*Math.sin(p.id),yaw,0]);
     for(const s of [-1,1]) {
-      const gesture=p.pose==='shade'&&s===1 ? 1.14:p.pose==='hold'?.78:.07+.14*Math.sin(p.id*s);
+      const gesture=p.pose==='shade'&&s===1 ? 1.03:p.pose==='hold'?.42:.04+.17*Math.sin(p.id*s);
       const a=sleeve(p,s,skin,false);
+      // Compress cloth inside a bent elbow, including in the farther knots.
+      const sleevePos=a.attributes.position;
+      const fold=p.bag&&s===1?.04:p.pose==='shade'&&s===1?1.12:p.pose==='hold'?.86:
+        p.id%4===0&&s<0?1.35:.12+.23*Math.sin(p.id*s);
+      for(let i=0;i<sleevePos.count;i++){
+        const y=sleevePos.getY(i)-1.075,z=sleevePos.getZ(i);
+        if(y>=0)continue;
+        const theta=fold*ramp(-y,0,.066);
+        sleevePos.setY(i,1.075+y*Math.cos(theta)-z*Math.sin(theta));
+        sleevePos.setZ(i,y*Math.sin(theta)+z*Math.cos(theta));
+        if(fold>.64)sleevePos.setX(i,sleevePos.getX(i)-.12*s*ramp(-y,0,.36));
+      }
+      a.computeVertexNormals();
       a.translate(-s*.19,-1.35,0);a.rotateX(gesture);a.rotateZ(s*(.016+.064*Math.sin(p.id)));a.translate(s*.19,1.35,0);
       b.add(a,0xffffff);
       const g=legs(p,s);g.translate(0,-.89,0);g.rotateX(s*.126*Math.cos(p.id));g.translate(0,.89,0);
@@ -364,8 +377,8 @@ export function witnesses(scene:T.Scene){
         glance+.12*Math.sin(.96*time)+turn*(id%2?-.49:.46),.032*Math.cos(time)+jolt*.101,'YXZ');
       rig.pairs.forEach(({arm,fore,thigh,shin,foot},j)=>{
         const s=j?1:-1,raise=pose==='shade'&&s===1?.58:pose==='hold'&&s<0?.29:protect;
-        arm.rotation.set(-.09-s*stride+raise*1.56+jolt*.11,0,s*(.035+raise*.38+.04*Math.sin(time+s)));
-        fore.rotation.set(.21+raise*2.36+(talk?.24:.025)*Math.sin(time*2.3+s),0,-s*.43*raise);
+        arm.rotation.set(-.09-s*stride+raise*1.64+jolt*.11,0,s*(.035+raise*.38+.04*Math.sin(time+s)));
+        fore.rotation.set(.21+raise*2.06+(talk?.24:.025)*Math.sin(time*2.3+s),0,-s*.43*raise);
         thigh.rotation.x=down+s*stride+.02*Math.sin(id)*s;
         shin.rotation.x=-2*down-Math.max(0,-s*step)*.21;
         foot.rotation.x=-thigh.rotation.x-shin.rotation.x;
