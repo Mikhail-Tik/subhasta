@@ -646,7 +646,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
      borodino-1812.ts, «borodino-battery», 10:40–12:40, from his own record); the man stands in the crew itself, by the right wheel
      behind the trail, some three metres off the muzzle, looking past the wheel to where the charge is rammed home */
   const SPUSK = { battle: 'borodino', jdn: 2383129, hour: 11 / 24, minute: 11 * 60,
-    man: { lat: 55.50905, lng: 35.82985, from: [0.6, 2.9] as const, bearing: 322, tilt: -5 } } as const;
+    man: { lat: 55.50905, lng: 35.82985, from: [0.6, 2.9] as const, bearing: 318, tilt: -8 } } as const;
   let spuskDim: HTMLStyleElement | null = null;
   let descent: Descent | null = null, spuskWait = 0, spuskTimed = false;
   const spuskDay = (): void => { wantPlay = false; clock.pause(); clock.scrubTo(ix.tOfDay(SPUSK.jdn + SPUSK.hour)); for (let i = 0; i < 200; i++) clock.update(0.05); };
@@ -722,7 +722,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         spuskVeil = null;
         const from = getComputedStyle(c).opacity;
         c.getAnimations().forEach((x) => x.cancel());
-        c.animate([{ opacity: from }, { opacity: 0 }], { duration: 1300, easing: 'ease-out', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove());
+        c.animate([{ opacity: from }, { opacity: 0 }], { duration: 1300, easing: 'ease-out', fill: 'forwards' }).finished.then(() => { c.remove(); stage.freshPace(); }, () => c.remove());
         return;
       }
       requestAnimationFrame(tick);
@@ -777,6 +777,21 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     fire();
     spuskWar = window.setInterval(fire, 1200);
   };
+  /** The ground about the gun, as the works' floors are laid (field3d/works.ts, B-67), a reconstruction: beaten bare round the gun
+   *  and its crew, the ruts of its recoil, the ways to the ammunition chest and the limber, and before it the pits and furrows of
+   *  the enemy's fire. Laid once on each ground. */
+  const spuskTrod = new WeakSet<object>();
+  const spuskTread = (at: { x: number; z: number }): void => {
+    const g = ground;
+    if (!g || spuskTrod.has(g)) return;
+    spuskTrod.add(g);
+    const s = (x0: number, z0: number, x1: number, z1: number, width: number) => ({ pts: [{ x: at.x + x0, z: at.z + z0 }, { x: at.x + x1, z: at.z + z1 }], width });
+    g.tread(
+      [s(10, 0.4, -22, 1.2, 26), s(5, 0.2, 24, 1.5, 4.5), s(3.6, 2.6, 0, 1.3, 2.6), s(0.4, -0.8, 5.5, -0.85, 0.4), s(0.4, 0.8, 5.5, 0.85, 0.4), s(-16, -7, 6, -12, 3.2)],
+      [s(-18, 6, -16.6, 6.3, 1.9), s(-31, -12, -29.5, -11.4, 2.1), s(-9, -14, -7.8, -13.8, 1.7), s(12, 17, 13.4, 17.5, 1.8), s(-46, 3, -44.4, 3.4, 2.2),
+       s(-62, 9, -41, 9.6, 0.6), s(-38, -21, -24, -20.2, 0.55)],
+    );
+  };
   const spuskGo = (stop: Stop): void => {
     if (!descent) return;
     if (stop !== 'person') spuskWarOff();
@@ -825,10 +840,12 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       else {
         if (last === 'field') spuskCloud(false, () => false, 1500);
         const m = SPUSK.man;
-        if (man) { ground?.see({ mode: 'walk', x: man.x + m.from[0], z: man.z + m.from[1], bearing: m.bearing, tilt: m.tilt, eye: 1.7, lens: 50 }); spuskWarOn(); }
+        if (man) { ground?.see({ mode: 'walk', x: man.x + m.from[0], z: man.z + m.from[1], bearing: m.bearing, tilt: m.tilt, eye: 1.7, lens: 50 }); spuskTread(man); spuskWarOn(); }
         else ground?.returnToStreet();
       }
       spuskSay(stop); dirty = true;
+      /* the picture back to its full sharpness once the cloud is gone (the drop came from building the ground, not from it) */
+      window.setTimeout(() => { if (descent?.stop === stop) stage.freshPace(); }, 2600);
     };
     if (groundReady()) { onGround(); return; }
     descent.wait(true); spuskSay(stop);
