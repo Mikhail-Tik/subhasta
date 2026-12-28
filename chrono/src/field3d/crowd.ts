@@ -1699,6 +1699,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     if (heroCut < 2 * BAND_H + 1) heroCut = 0;
     let nacc = 0, nearCut = heroCut;
     for (let i = Math.floor(heroCut * 2); i < bins.length; i++) { const edge = (i + 1) / 2; if (edge > NEAR_MAX || nacc + bins[i]! > this.budget.near) break; nacc += bins[i]!; nearCut = edge; }
+    const nearLimit = nearCut;
     if (nearCut - heroCut < 2 * BAND_N + 1) nearCut = heroCut;
     // A dense row inside the transition band used to submit hundreds of
     // full meshes on top of the profile budget. Include the overlap in
@@ -1715,8 +1716,17 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       nearCut = Math.min(nearCut, midCut) - BAND_N - SLACK;
       if (nearCut < heroCut + BAND_N * 2 + 1) nearCut = heroCut;
     }
-    (this.uniforms.uCuts!.value as THREE.Vector4).set(heroCut, BAND_H, nearCut, BAND_N);
-    const h0 = heroCut - BAND_H - SLACK, h1 = heroCut + BAND_H + SLACK, n0 = nearCut - BAND_N - SLACK, n1 = nearCut + BAND_N + SLACK;
+    // In a dense line a small profile cannot fit a 16 m transition. If both
+    // detailed tiers collapsed, use a short dissolve just around the eye.
+    // The overlap, including the pose allowance, stays inside the counted bins.
+    let nearBand = BAND_N;
+    if (heroCut === 0 && nearCut === 0 && nacc > 0) {
+      nearBand = 1;
+      const available = Math.min(nearLimit, midCut) - SLACK - nearBand;
+      if (available > 2 * nearBand) nearCut = Math.min(6, available);
+    }
+    (this.uniforms.uCuts!.value as THREE.Vector4).set(heroCut, BAND_H, nearCut, nearBand);
+    const h0 = heroCut - BAND_H - SLACK, h1 = heroCut + BAND_H + SLACK, n0 = nearCut - nearBand - SLACK, n1 = nearCut + nearBand + SLACK;
     /* each man to his bucket(s) */
     const fill = this.fill;
     for (const bk of this.buckets.values()) if (bk.dyn) fill.set(bk, 0);
@@ -1736,7 +1746,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (heroCut > 0 && dd < h0) put(keyOf(r, kind, -1), i, 0);
       else if (heroCut > 0 && dd <= h1) { put(keyOf(r, kind, -1), i, 1); put(keyOf(r, kind, 0), i, nearCut > heroCut ? 2 : 0); }
       else if (nearCut > heroCut && dd < n0) put(keyOf(r, kind, 0), i, 0);
-      else if (nearCut > heroCut && dd <= n1) { put(keyOf(r, kind, 0), i, 3); put(keyOf(r, kind, 1), i, 4); }
+      else if (nearCut > heroCut && dd <= n1 && (nearBand === BAND_N || dd < nearLimit)) { put(keyOf(r, kind, 0), i, 3); put(keyOf(r, kind, 1), i, 4); }
       else if (dd < midCut || kind >= 3) put(keyOf(r, kind, 1), i, 0);
       else put(this.bucket('sprite', 2, this.units[r]!, true), i, 0);
     }
