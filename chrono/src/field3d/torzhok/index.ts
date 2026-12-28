@@ -12,6 +12,31 @@ import { welcome } from './welcome';
 
 export { load };
 
+// SwiftShader can block for a second when the first rider, walls and yard
+// all send their maps in the first draw. Send one image per task while the
+// room is being prepared. Leave render targets and dynamic skeletons alone.
+async function uploadMaps(scene: T.Scene, renderer: T.WebGLRenderer, signal: AbortSignal, extra: T.Texture[]) {
+  const images = new Set(extra);
+  const collect = (value: unknown) => {
+    if (value instanceof T.Texture && value.image && !value.isRenderTargetTexture) images.add(value);
+  };
+  scene.traverseVisible(object => {
+    if (!(object instanceof T.Mesh || object instanceof T.Sprite)) return;
+    const materials: T.Material[] = Array.isArray(object.material) ? object.material : [object.material];
+    for (const material of materials) {
+      Object.values(material).forEach(collect);
+      if (material instanceof T.ShaderMaterial) {
+        for (const uniform of Object.values(material.uniforms)) collect(uniform.value);
+      }
+    }
+  });
+  for (const map of images) {
+    if (signal.aborted) return;
+    renderer.initTexture(map);
+    await new Promise(resolve => setTimeout(resolve, 0));
+  }
+}
+
 // One instant part-way across the yard. Horse, rider and bit share the local
 // frame of G-1. Move the complete assembly once the soles and grips are solved.
 const position = new T.Vector3(-3.05, 0, 2.33);
@@ -51,6 +76,11 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   const finish = after ? dusk() : null;
   return {
     finish,
+    upload(renderer: T.WebGLRenderer, signal: AbortSignal) {
+      // These maps are uniforms added only when Three compiles the materials.
+      const maps = assets.maps;
+      return uploadMaps(scene, renderer, signal, [maps.earth, maps['wool-H'], maps['hide-H'], maps['earth-H']]);
+    },
     exposure: after ? 1.03 : 1.2,
     frame(camera: T.PerspectiveCamera) {
       camera.position.copy(eye);

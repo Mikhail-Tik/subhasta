@@ -834,6 +834,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         return;
       }
       arrivalShot = stage(scene, sky.mesh, hemi, sun, assets, mode === 'saddle');
+      await arrivalShot.upload(renderer, signal);
+      if (signal.aborted) return;
       canvas.style.zIndex = '100';
       canvas.dataset.torzhok = mode;
       renderer.shadowMap.needsUpdate = dirty = true;
