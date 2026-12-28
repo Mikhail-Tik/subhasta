@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { PRODUCT_NAME } from '../../brand';
 import { armour } from './armour';
 import { bank, house } from './house';
 import { bridge } from './bridge';
@@ -6,10 +7,13 @@ import { daylight } from './optics';
 import { smoke, discharge } from './smoke';
 import { witnesses } from './witnesses';
 import { bridgeSound } from './sound';
-import { length, moment } from './moment';
+import { fire, length, moment } from './moment';
 
+document.title = `Москва · 4 октября 1993 года | ${PRODUCT_NAME}`;
 const canvas=document.querySelector('canvas')!;
-const play=document.querySelector('button')!;
+const play=document.querySelector<HTMLButtonElement>('#play')!;
+const about=document.querySelector('dialog')!;
+document.querySelector<HTMLButtonElement>('#about')!.onclick=()=>about.showModal();
 const renderer=new T.WebGLRenderer({canvas,alpha:false});
 const camera=new T.PerspectiveCamera(28.8,16/9,.13,1200);
 const scene=new T.Scene();
@@ -62,10 +66,16 @@ play.onclick=async()=>{
     const start=audio.currentTime;
     source.start(start);
     play.textContent='Один выстрел…';
+    let shown=0;
     const tick=()=>{
-      const t=Math.min(1,(audio!.currentTime-start)/length);
-      render(t);
-      if(t<1) requestAnimationFrame(tick);
+      const now=Math.min(length,audio!.currentTime-start);
+      // Slow renderers can jump across the whole flash or the reaction.
+      // Always present each once, then catch up to the audio clock.
+      if(shown<fire && now>=fire) shown=Math.min(now,fire+.025);
+      else if(shown<fire+.28 && now>=fire+.28) shown=Math.min(now,fire+.34);
+      else shown=now;
+      render(shown/length);
+      if(shown<length) requestAnimationFrame(tick);
       else {
         play.textContent='Повторить со звуком';
         play.disabled=false;

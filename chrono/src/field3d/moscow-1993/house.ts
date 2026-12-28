@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { Batch, random, tau, paint, tint } from './forms';
 
-// River elevation. Photo keys Ф1 (1243783, 9147041372) and Ф2 (17).
+// River elevation. Photo keys Ф1 (1243783, 9310041372) and Ф2 (17).
 // Proportions estimated from the bays and the storeys. No survey drawing.
 export const facade = { x: -14, y: -8, z: -345 };
 export function house(parent: T.Object3D) {
@@ -135,7 +135,18 @@ export function bank(scene: T.Scene) {
   }
   block(154,-397,72,48,0xbe846e);
   for(let j=0;j<4;j++) block(117,-676+j,78-j*15,72+j*19,0xb8a796);
-  city.rod([117,115,-684],[117,177,-684],9,0x87786a,.34);
+  city.rod([117,123,-684],[117,173,-684],7,0x87786a,.24,8);
+  for(let i=0;i<6;i++) {
+    const y=125+i*5, w=7-.66*i;
+    city.rod([117,y,-684],[117,y+.88,-684],w,0xb59d7d,w,8);
+  }
+  for(const s of [-1,1]) {
+    for(let i=0;i<4;i++) {
+      const x=117+s*(14+i*6),h=110-i*6;
+      city.box([x,h-7,-672],[4.3,19,7],0x968074);
+      city.rod([x,h,-672],[x,h+12,-672],1.26,0x9c8267,.24,5);
+    }
+  }
   for(let i=-7;i<=7;i++) city.box([117+2*i,104,-672],[.96,29,4],0xc6b49e);
   for(let j=0;j<3;j++) {
     city.box([117,119+6*j,-682],[26-j*6,6,22-j*5],0xb5a396);
@@ -148,7 +159,7 @@ export function bank(scene: T.Scene) {
     for(let j=0;j<30;j++) wing.box([0,j*3.19,7],[45,.71,.4],0x9eaaaf);
     for(const s of [-1,1]) wing.box([s*22,44,.1],[3,98,15],0xc8c9c6);
     const m=wing.mesh(scene);
-    m.position.set(156+42*i,0,-304);
+    m.position.set(144+42*i,0,-304);
     m.rotation.y=i===0 ? -.48:.48;
   }
   // Crowns break up at the edge, in rusty yellows, muted green, bare tips.

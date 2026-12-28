@@ -1,5 +1,5 @@
 // No sitters. The same CC0 MakeHuman basis and trait sampler as the unnamed
-// people in ChronoGlobe, dressed here for the October photographs Ф1 and Ф2.
+// people in the other scenes, dressed here for the October photographs Ф1 and Ф2.
 import * as T from 'three';
 import { atDetail, brows, ear, hand, hairOf, head, legOf, limbOf, shoe, surface, traitsOf, trunkAt } from '../room/figure';
 import { detailedHead } from '../room/heads';
@@ -16,10 +16,10 @@ const near: Person[]=[
   {id:2,x:-.64,z:-2.33,height:1.73,body:-.34,gaze:-.28,coat:'sport',cloth:0x923037,hair:0x503120,pose:'duck'},
   {id:3,x:.565,z:-1.36,height:1.74,body:.54,gaze:.86,coat:'wool',cloth:0x70513d,hair:0x743f25,woman:true,kerb:true},
   {id:4,x:1.29,z:-4.78,height:1.82,body:.12,gaze:.2,coat:'denim',cloth:0x43617a,hair:0x302926,pose:'shade'},
-  {id:5,x:-.51,z:-7.41,height:1.76,body:-1.47,gaze:-1.78,coat:'wool',cloth:0x454755,hair:0x696162,age:.73,pose:'hurry',cap:true},
+  {id:5,x:-.34,z:-7.41,height:1.76,body:-1.47,gaze:-1.78,coat:'wool',cloth:0x454755,hair:0x696162,age:.73,pose:'hurry',cap:true},
   {id:6,x:1.94,z:-4.5,height:1.68,body:1.28,gaze:.45,coat:'parka',cloth:0x374946,hair:0x433128,age:.53},
   {id:7,x:-1.84,z:-5.69,height:1.68,body:-.24,gaze:-.1,coat:'denim',cloth:0x5d7182,hair:0x905b33,woman:true},
-  {id:8,x:1.82,z:-9.54,height:1.73,body:.6,gaze:.09,coat:'leather',cloth:0x211e20,hair:0x83604a,cap:true,age:.69,pose:'hold'},
+  {id:8,x:1.63,z:-9.54,height:1.73,body:.6,gaze:.09,coat:'leather',cloth:0x211e20,hair:0x83604a,cap:true,age:.69,pose:'hold'},
 ];
 
 export function people():Person[] {

@@ -1,12 +1,12 @@
 // T-80 family silhouette, after Ф1 (AP 9310041372) and Ф2 (Огонёк).
 // No unit badges or reconstructed crew identities.
 import * as T from 'three';
-import { Batch, type Point, tau, tint, random } from './forms';
+import { armourFinish, Batch, type Point, tau, tint, random } from './forms';
 
 export const line = [
   { x:4.58, z:-19.1, hull:.91 },
   { x:-8.66, z:-25.2, hull:.35 },
-  { x:12.95, z:-29, hull:.76 },
+  { x:10.24, z:-26.7, hull:.80 },
   { x:-3.78, z:-32.4, hull:-1.12 },
 ];
 const iron=0x433f39, tyre=0x252422, shadow=0x18191a, dust=0x957e5b;
@@ -52,9 +52,15 @@ function chassis(paint:number,seed:number){
     b.box([s*1.43,1.37,3.34],[.73,.13,.18],paint);
     for(let j=0;j<8;j++) {
       const z=2.82-j*.805;
+      b.box([s*1.793,1.23,z],[.009,.039,.74],tint(paint,.55));
+      b.box([s*1.794,.661,z],[.008,.019,.74],trim);
       b.box([s*1.75,1,z],[.081,.75,.79],tint(paint,.6+.4*rand()));
       b.box([s*1.78,1.32,z],[.105,.069,.78],trim);
-      if(j>=4) b.box([s*1.815,1.11,z],[.146,.56,.78],panel(),[0,0,s*.093]);
+      if(j>=4) {
+        b.box([s*1.815,1.11,z],[.146,.56,.78],panel(),[0,0,s*.093]);
+        b.box([s*1.883,.92,z],[.047,.026,.74],tint(paint,.5));
+        for(const dz of [-.27,.27]) b.rod([s*1.86,1.16,z+dz],[s*1.91,1.16,z+dz],.025,trim);
+      }
       b.box([s*1.47,1.445,z],[.61,.142,.79],panel());
       for(const dz of [-.29,0,.29]) b.oval([s*1.843,1.31,z+dz],[.03,.021,.023],iron,5);
     }
@@ -108,7 +114,7 @@ function turret(p:number,seed:number) {
   }
   for(const x of [-1.06,-.26,.51]) b.rod([x,2.13,1.61],[x+.07,2.13,1.61],.199,iron,.199,16);
   b.rod([-.98,2.04,.94],[-.98,2.46,.94],.052,iron,.031);
-  b.wire([[-.98,2.43,.94],[-.99,3.44,.98],[-1.12,5.3,1.21]],.011,iron);
+  b.wire([[-.98,2.43,.94],[-.99,3.44,.98],[-.94+(seed%3-1)*.21,4.79+seed%3*.33,1.24]],.011,iron);
   b.rod([.66,2.28,.04],[.66,2.74,.04],.099,iron);
   b.box([.64,2.75,.05],[.18,.18,.72],iron);
   b.rod([.66,2.76,-.27],[.97,2.78,-1.36],.031,shadow);
@@ -123,18 +129,18 @@ export function armour(scene:T.Scene) {
   const muzzle=new T.Vector3();
   line.forEach(({x,z,hull},i)=>{
     const color=[0x93905b,0x797951,0x767852,0x77704b][i];
-    const base=chassis(color,i+21).mesh(scene,true);
+    const base=chassis(color,i+21).mesh(scene,true,armourFinish);
     base.position.set(x,-.15,z);
     base.rotation.y=hull;
-    const cupola=turret(color,30+i).mesh(scene,true);
+    const cupola=turret(color,30+i).mesh(scene,true,armourFinish);
     cupola.position.copy(base.position);
-    cupola.rotation.y=[.138,-.127,.24,-.31][i];
+    cupola.rotation.y=[.138,-.127,.206,-.143][i];
     const tube=new Batch();
     tube.rod([0,0,-1.4],[0,0,-6.47],.135,color,.091,18);
     for(const [d,r,l] of [[2,.205,.31],[3.11,.15,.09],[3.76,.182,.71],[4.55,.132,.08],[5.75,.115,.1],[6.37,.106,.136]]){
       tube.rod([0,0,-d],[0,0,-d-l],r,tint(color,.83),r,20);
     }
-    const gun=tube.mesh(cupola,true);
+    const gun=tube.mesh(cupola,true,armourFinish);
     gun.name="barrel";
     gun.position.y=1.78;
     gun.rotation.x=.193+i*.016;

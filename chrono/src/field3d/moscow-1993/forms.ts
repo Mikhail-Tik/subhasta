@@ -24,6 +24,21 @@ plain.onBeforeCompile=shader=>{
 };
 const matte = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
 
+// The pale, broken paint visible on the skirts in Ф2, frame 17. Sample in
+// object space so it follows the moving parts. Rubber and dark iron stay dark.
+export const armourFinish = plain.clone();
+armourFinish.onBeforeCompile = (shader, renderer) => {
+  plain.onBeforeCompile(shader, renderer);
+  shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `
+    vec3 spot=p*vec3(4.8,2.1,3.6)+sin(19.*p.yzx)*.18;
+    float mask=sin(spot.x+spot.y*.8+cos(spot.z*1.3))+.8*cos(spot.z+spot.x*.6-.4*spot.y);
+    float enamel=smoothstep(.087,.153,diffuseColor.g);
+    diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.53,.61,.58),vec3(1.67,1.54,1.56),smoothstep(-.68,-.51,mask)),enamel);
+    diffuseColor.rgb+=enamel*smoothstep(.88,1.,mask)*vec3(.19,.148,.115);
+    #include <roughnessmap_fragment>
+  `);
+};
+
 export class Batch {
   private xyz: number[] = [];
   private norms: number[] = [];

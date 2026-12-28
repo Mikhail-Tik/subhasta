@@ -41,7 +41,7 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
       float metres(vec2 uv){return .13/(1.-.99989167*texture2D(depthMap,uv).r);}
       void main(){
         vec3 c=texture2D(plate,v).rgb;
-        vec3 halo=vec3(0.);
+        vec3 halo=vec3(0.), soft=vec3(0.);
         float z=metres(v), shade=0.;
         // Contact shade between nearby surfaces, fading out at depth breaks.
         float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
@@ -50,8 +50,11 @@ export function daylight(scene:T.Scene,renderer:T.WebGLRenderer) {
           vec2 dir=vec2(cos(a),sin(a))*pixel;
           float dz=(z-metres(v+dir*(3.+float(i)*1.7)))/z;
           shade+=smoothstep(.001,.029,dz)*(1.-smoothstep(.03,.23,dz));
-          halo+=max(vec3(0.),texture2D(plate,v+vec2(cos(a),sin(a))*pixel*4.).rgb-.56);
+          vec3 nearby=texture2D(plate,v+dir*mix(2.1,4.,smoothstep(1.,6.,z))).rgb;
+          halo+=max(vec3(0.),nearby-.56);
+          soft+=nearby;
         }
+        c=mix(c,soft/6.,.54*(1.-smoothstep(1.,3.2,z)));
         c*=1.-.12*shade;
         c+=halo*.021;
         // Fine exhaust haze over the road, with warm light from the east.

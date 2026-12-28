@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Москва · 4 октября 1993 года — ChronoGlobe</title>
+  <title>Москва · 4 октября 1993 года</title>
   <style>
     * { box-sizing:border-box }
     body { background:#17181c; color:#fff5e7; margin:0; font:16px Georgia,serif; }
@@ -17,17 +17,49 @@
     button:hover,button:focus-visible { background:#151b29cd; border-color:#fffb }
     button:disabled { opacity:.65; cursor:default }
     small { display:block; opacity:.8; font: .7em system-ui,sans-serif; margin-top:.4em }
+    #about { padding:0; margin-left:.6em; border:0; background:none; text-decoration:underline; text-underline-offset:3px }
+    #about:hover { color:white }
+    dialog { width:min(92vw,37rem); max-height:90dvh; background:#191b20; color:inherit;
+      padding:clamp(1rem,4vw,2.25rem); border:1px solid #fff3; line-height:1.5 }
+    dialog::backdrop { background:#080a1099 }
+    dialog h1 { font-size:1.4rem; font-weight:normal; margin:0 }
+    dialog section { color:#d2cdc4; font: .88rem/1.5 system-ui,sans-serif; margin-bottom:1.5em }
+    a { color:#f3d59c }
     @media(max-width:650px){ footer { gap:10px } }
   </style>
 </head>
 <body>
   <canvas aria-label="С Новоарбатского моста виден дым на фасаде Дома Советов. Рядом с танками остановились прохожие."></canvas>
-  <footer>
+  <footer data-basis="reconstruction">
     <div>Москва · 4 октября 1993 года · около 11:30
-      <small>Новоарбатский мост · Реконструкция · Прохожие — собирательные образы</small>
+      <small>Новоарбатский мост · Реконструкция · Прохожие — собирательные образы
+        <button id="about" aria-haspopup="dialog">О кадре</button>
+      </small>
     </div>
-    <button disabled>Со звуком · один выстрел</button>
+    <button id="play" disabled>Со звуком · один выстрел</button>
   </footer>
+  <dialog aria-labelledby="heading">
+    <h1 id="heading">Почему люди на мосту?</h1>
+    <p>К половине двенадцатого на мосту стоят четыре танка. Корреспонденты замечают, что людей становится
+      всё больше. Одни пришли из любопытства. Что привело сюда остальных, мы не знаем.</p>
+    <p>21 сентября президент подписал указ о прекращении работы парламента. Ельцин говорил о необходимости
+      продолжать реформы. Руководство Верховного Совета считало, что защищает Конституцию. Вчера сторонники
+      парламента прорвали оцепление, заняли мэрию и потребовали эфира в «Останкино». У телецентра погибли люди.
+      Сегодня огонь ведут по Дому Советов.</p>
+    <section>
+      <p>Время и место — агентство ПОСТФАКТУМ, «Октябрь 1993», ред. Г. Павловский, 1994.
+        Сводки за <a href="http://1993.sovnarkom.ru/KNIGI/PAVLOVSK/chron1-3.htm" target="_blank" rel="noreferrer">21 сентября, 20:00–22:00</a>,
+        <a href="http://1993.sovnarkom.ru/KNIGI/PAVLOVSK/chron13-3.htm" target="_blank" rel="noreferrer">3 октября, 15:25–19:30</a>
+        и <a href="http://1993.sovnarkom.ru/KNIGI/PAVLOVSK/chron142-3.htm" target="_blank" rel="noreferrer">4 октября, 11:30</a>.
+        <a href="http://1993.sovnarkom.ru/KNIGI/Astrahankina/doclad-1993.doc" target="_blank" rel="noreferrer">Доклад комиссии Госдумы (Word)</a>,
+        под председательством Т. Астраханкиной, 2000. Эпизод В. Дрогаева около 11 часов и выводы об «Останкино».</p>
+      <p>Вид с моста сверяли по снимкам Игоря Зотина (ТАСС, № 1243783), Дитера Эндлихера (AP, № 9310041372)
+        и <a href="https://www.kommersant.ru/gallery/2824868" target="_blank" rel="noreferrer">архива «Огонька», кадр 17</a>.
+        У фотографий нет точной минуты. Расстановка людей и машин, следы огня и момент выстрела восстановлены приблизительно.
+        Звук синтезирован.</p>
+    </section>
+    <form method="dialog"><button>Вернуться на мост</button></form>
+  </dialog>
   <script type="module" src="./src/field3d/moscow-1993/index.ts"></script>
 </body>
 </html>
