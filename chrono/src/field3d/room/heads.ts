@@ -5,7 +5,7 @@
    (figure.ts) sit on it as before. Far off, and in the shadows, the figure keeps its own head. */
 import * as THREE from 'three';
 import data from './heads.generated.json';
-import { eyeAt, type Face, frontZ, headAt } from './figure';
+import { eyeAt, type Face, frontZ, headAt, headDir } from './figure';
 import { faceBase, faceSource, type HeadSource } from './faces';
 
 interface Baked { pos: string; tint: string; eyes: number[][]; eyeR: number; mouth: number; nose: number[]; basis: string }
@@ -131,10 +131,10 @@ export function headSourceFor(id: string, face: Face, mixed?: { seed: number; ol
   const b = on ? PEOPLE[id] : undefined;
   return b ? bakedOf(b) : on && mixed ? faceSource(face, mixed.seed, mixed.old, mixed.heavy, mixed.woman, mixed.mood) : null;
 }
-export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null, earsHidden = false): DetailedHead | null {
+export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null, earsHidden = false, hairAt?: (c: number, s: number) => number): DetailedHead | null {
   const src: HeadSource | null = made !== undefined ? made : headSourceFor(id, face, mixed);
   if (!src) return null;
-  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden);
+  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden, hairAt);
 }
 /** a head baked for a key person (heads.generated.json) as a source */
 function bakedOf(b: Baked): HeadSource {
@@ -142,7 +142,7 @@ function bakedOf(b: Baked): HeadSource {
   return { q: Float32Array.from(q16, (v) => v / 20000), tint: Float32Array.from(tintB, (v) => v / 127.5), eyes: b.eyes, eyeR: b.eyeR, mouth: b.mouth };
 }
 /** a head (of a key person, or mixed from the traits) laid where our own head is, its vault on our skull, its neck in the collar */
-function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, _scale = 1, hatAt?: number, earsHidden = false): DetailedHead {
+function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, _scale = 1, hatAt?: number, earsHidden = false, hairAt?: (c: number, s: number) => number): DetailedHead {
   const n = b.q.length / 3;
   /* P-15: how far along the skin each point lies from the neck's cut edge (on the cage at rest, the same for every head: made once) */
   const fromCut = cutDistances();
@@ -180,7 +180,11 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
        straight line; laid on our skull, it lets our hair be seen as it grows, behind the ear and down to the nape's line) */
     const behindEar = S(mz, 0.028, 0.05) * S(Math.abs(mx), 0.038, 0.052) * S(my, -0.085, -0.06) * (1 - S(my, 0.02, 0.035));
     /* (where the hair is laid over the ears, a woman's mostly, the ears go under it: on our skull) */
-    const cover = Math.max(underHat, behindEar, earsHidden ? Math.min(1, ear * 1.6) : 0, S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045), framed) * (1 - (hooded || earsHidden ? 0 : ear));
+    let cover = Math.max(underHat, behindEar, earsHidden ? Math.min(1, ear * 1.6) : 0, S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045), framed) * (1 - (hooded || earsHidden ? 0 : ear));
+    /* P-16: under our hair this head's skin lies on our skull, on which the hair is laid: where its temples or the skin by the ears stood out
+       of ours, they came through the hair in teeth, and a cut edge of hair stood on the skin like a knife's; an ear's top under the hair goes
+       under it too, a little above the line, as hair lies over an ear */
+    if (hairAt) { const [hc, hs] = headDir(x, y, z, face), l = hairAt(hc, hs); cover = Math.max(cover, isEar[i] ? S(y, l + 0.003, l + 0.014) : S(y, l - 0.003, l + 0.008)); }
     if (cover > 0) {
       /* where the ray from the head's middle through the point leaves our skull */
       const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
@@ -200,8 +204,11 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     /* as thin there as our own neck is (people.ts), which keeps inside a collar when the figure stoops and the head bows: all round below
        the collar's top, and at the sides and the back a little above it; in front the chin and its fold rest on the collar */
     /* (the chin and the double chin rest on it; the cut edge of the neck under them is drawn down into the collar above) */
-    const ahead = S(-dz / Math.max(rn, 1e-4), 0.35, 0.75) * S(my, mouthY - 0.062, mouthY - 0.045), tuck = Math.max(1 - S(down, COLLAR_TOP - 0.006, COLLAR_TOP + 0.004), (1 - S(down, COLLAR_TOP + 0.004, COLLAR_TOP + 0.02)) * (1 - ahead));
-    if (tuck > 0) { const most = 0.048; if (rn > most) { const k2 = 1 + (most / rn - 1) * tuck; x *= k2; z = 0.012 + dz * k2; } }
+    /* (P-16: the skin goes into the collar from 1.2 cm above its top and lies a little inside it, and the throat under the chin from 3.4 cm:
+       crossing the collar's edge at once it stood out over the cloth in teeth, with the light between them; in front, under a chin that
+       rests on the collar, from 2 cm above its edge, so that the chin's lower edge hangs over none of it) */
+    const ahead = S(-dz / Math.max(rn, 1e-4), 0.35, 0.75) * S(my, mouthY - 0.062, mouthY - 0.045), tuck = Math.max(1 - S(down, COLLAR_TOP - 0.004 + 0.004 * ahead, COLLAR_TOP + 0.012 + 0.008 * ahead), (1 - S(down, COLLAR_TOP + 0.004, COLLAR_TOP + 0.02)) * (1 - ahead), neckOnly * (1 - S(down, COLLAR_TOP - 0.012, COLLAR_TOP + 0.034)));
+    if (tuck > 0) { const most = 0.046; if (rn > most) { const k2 = 1 + (most / rn - 1) * tuck; x *= k2; z = 0.012 + dz * k2; } }
     P[3 * i] = x; P[3 * i + 1] = y; P[3 * i + 2] = z;
     /* the jaw's part goes down with the lower lip: most at the lip's middle, less to the chin, none at the corners of the jaw nor down the neck */
     const below = mouthY - my;
@@ -256,8 +263,10 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       const x0 = P[3 * v]!, y0 = P[3 * v + 1]!, z0 = P[3 * v + 2]!, [rx0, rz0, cz00] = neckAt(FOOT), rx = rx0 / inner, rz = rz0 / inner, cz0 = cz00 / inner;
       const th = Math.atan2((z0 - c5 - cz0) / rz, x0 / rx), xf = rx * Math.cos(th), zf = c5 + cz0 + rz * Math.sin(th), yf = (FOOT - HEAD_Y) / inner;
       ROWS.forEach((t, r) => {
-        /* (down as a neck goes, near upright from the cut, and drawn in to ours only toward its foot) */
-        const o = 3 * (n + k * ROWS.length + r), ease = t * t;
+        /* (down as a neck goes, near upright from the cut, and drawn in to ours only toward its foot; P-16: under the chin, in front, drawn in
+           sooner, so that the throat does not stand out over the collar's edge between the cut and the foot) */
+        const front = S(-(z0 - c5 - cz0) / Math.max(1e-4, Math.hypot(x0, z0 - c5 - cz0)), 0.3, 0.75);
+        const o = 3 * (n + k * ROWS.length + r), ease = t * t + (Math.sqrt(t) - t * t) * front;
         P2[o] = x0 + (xf - x0) * ease; P2[o + 1] = y0 + (yf - y0) * t; P2[o + 2] = z0 + (zf - z0) * ease;
         tint2[o] = tint[3 * v]!; tint2[o + 1] = tint[3 * v + 1]!; tint2[o + 2] = tint[3 * v + 2]!;
       });

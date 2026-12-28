@@ -135,16 +135,33 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
   float s = floor(vCloth.x + .5), px = length(fwidth(vRest));
   clNear = 1. - smoothstep(${(NEAR * 0.6).toFixed(1)}, ${(NEAR * 0.97).toFixed(2)}, length(vViewPosition));
   /* L-62: hair ends in strands: where it grows thin a strand is there or not, and between two the skin is seen; a brow's hairs lie aslant */
-  if (clNear > 0. && s > .5 && s < 1.5 && vCloth.y > .004) {
-    float brow = step(1.5, vCloth.y), thin = clamp(vCloth.y - 2. * brow, 0., 1.), g = vCloth.z * 2.4, st;
-    if (brow > .5) { float x = abs(vRest.x); st = .65 * clNoise(vec3(vRest.y * 1500. - x * 850., (x + vRest.y) * 110., g)) + .35 * clNoise(vec3(vRest.y * 700. - x * 390., x * 80., g + 7.)); }
-    else {
+  /* P-16: a moustache or a beard, on the face in front below the eyes: its hairs fan out from under the nose */
+  float fh = s > .5 && s < 1.5 && vCloth.y < 1.5 ? step(vRest.z, -.035) * step(vRest.y, 1.565) * step(abs(vRest.x), .07) : 0.;
+  if (clNear > 0. && s > .5 && s < 1.5 && (vCloth.y > .004 || fh > .5)) {
+    float brow = step(1.5, vCloth.y), thin = clamp(vCloth.y - 2. * brow, 0., 1.), g = vCloth.z * 2.4, st, base, hairA = 1.;
+    /* P-16: a brow and a moustache are of hairs all through, not a strip with a ragged edge: hairs apart in the thick of it too, each a
+       little darker or lighter than the next, and the skin under them shaded by those too fine to be seen one by one (in fine hairs too:
+       of one tone, that shade stood out as a strip with an edge) */
+    if (brow > .5) {
+      float x = abs(vRest.x);
+      st = .6 * clNoise(vec3(vRest.y * 2400. - x * 1350., (x + vRest.y) * 160., g)) + .4 * clNoise(vec3(vRest.y * 1100. - x * 620., x * 90., g + 7.));
+      diffuseColor.rgb *= .78 + .44 * clNoise(vec3(vRest.y * 2400. - x * 1350., 5., g + 3.));
+      base = .42 * (1. - smoothstep(.12, .95, thin)) * 2. * clNoise(vec3(vRest.y * 4200. - x * 2400., (x + vRest.y) * 260., g + 11.)); thin = max(thin, .42); hairA = .85;
+    } else if (fh > .5) {
+      vec2 q = vec2(vRest.x, 1.572 - vRest.y); float a = atan(q.x, q.y), d = length(q);
+      st = .55 * clNoise(vec3(a * 70., d * 220., g)) + .45 * clNoise(vec3(a * 150., d * 420., g + 4.));
+      diffuseColor.rgb *= .82 + .36 * clNoise(vec3(a * 70., 3., g + 9.));
+      base = .45 * (1. - smoothstep(0., .9, thin)) * 2. * clNoise(vec3(a * 260., d * 700., g + 13.)); thin = max(thin, .3); hairA = .9;
+    } else {
       float a = atan(vRest.z - .02, vRest.x) + 1.6 * smoothstep(1.655, 1.715, vRest.y) + .12 * sin(vRest.y * 42. + g); vec2 r = vec2(cos(a), sin(a));
-      st = .34 * clNoise(vec3(r * 27., vRest.y * 17. + g)) + .33 * clNoise(vec3(r * 88., vRest.y * 26. + g)) + .33 * clNoise(vec3(r * 170., vRest.y * 32. + g));
+      /* P-16: at the very line the locks give way to single hairs, short and apart, not teeth of a comb */
+      float n88 = clNoise(vec3(r * 88., vRest.y * 26. + g)), n170 = clNoise(vec3(r * 170., vRest.y * 32. + g));
+      st = mix(.34 * clNoise(vec3(r * 27., vRest.y * 17. + g)) + .33 * n88 + .33 * n170, .3 * n88 + .7 * clNoise(vec3(r * 170., vRest.y * 90. + g + 2.)), smoothstep(.2, .8, thin));
+      base = .45 * (1. - thin) * 2. * clNoise(vec3(r * 340., vRest.y * 140. + g + 5.));
     }
     st = clamp((st - .5) * 1.7 + .5, 0., 1.);
     float w = mix(.1, .55, smoothstep(.0006, .0035, px)), t = mix(-w, 1. + w, thin);
-    diffuseColor.a *= mix(1., smoothstep(t - w, t + w, st), clNear);
+    diffuseColor.a *= mix(1., max(hairA * smoothstep(t - w, t + w, st), base), clNear);
     if (diffuseColor.a < .06) discard;
   }
   /* skin is never of one tone: it is redder here and paler there; the furrows are darker; a shaven jaw is blue with what grows under the skin */

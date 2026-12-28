@@ -26,9 +26,13 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x4a4540);
 /* light=evening: an autumn dusk with a fire to one side, as on the street of Tarutino at evening (P-11), not the even light of the stand */
 const evening = q.get('light') === 'evening';
-scene.add(evening ? new THREE.HemisphereLight(0x52608a, 0x2a2018, 0.9) : new THREE.HemisphereLight(0xdfe6ee, 0x5a4a3a, 1.3));
-const sun = evening ? new THREE.DirectionalLight(0xffa860, 2.4) : new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(evening ? -3 : -2, evening ? 1.2 : 4, -3); scene.add(sun);
-const fill = new THREE.DirectionalLight(evening ? 0x8090c0 : 0xc8d4e8, evening ? 0.45 : 0.7); fill.position.set(3, 2, -2); scene.add(fill);
+/* light=fili (P-16): inside a peasant's izba by day, as at Fili: the light of a small window from one side, warm logs all round, a
+   little of the sky's blue in the shadows */
+const izba = q.get('light') === 'fili';
+scene.add(izba ? new THREE.HemisphereLight(0xb8b4ac, 0x5a4232, 0.75) : evening ? new THREE.HemisphereLight(0x52608a, 0x2a2018, 0.9) : new THREE.HemisphereLight(0xdfe6ee, 0x5a4a3a, 1.3));
+const sun = izba ? new THREE.DirectionalLight(0xfff0dc, 2.2) : evening ? new THREE.DirectionalLight(0xffa860, 2.4) : new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(izba ? -3 : evening ? -3 : -2, izba ? 1.6 : evening ? 1.2 : 4, -3); scene.add(sun);
+const fill = new THREE.DirectionalLight(izba ? 0xd89a62 : evening ? 0x8090c0 : 0xc8d4e8, izba ? 0.5 : evening ? 0.45 : 0.7); fill.position.set(3, 2, -2); scene.add(fill);
+if (izba) scene.background = new THREE.Color(0x3a2a1e);
 const GAP = 12;
 const figures: Figure[] = who.map((w, i) => ({ id: w.id, space, dress: w.dress, pose: 'stand', at: [i * GAP, 0], turn: 0, ...(w.height ? { height: w.height } : {}), note: { text: w.id } as never } as Figure));
 const people = buildPeople(figures, { year, wet: !!q.get('wet') })!;

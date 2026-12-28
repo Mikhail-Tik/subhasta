@@ -226,14 +226,14 @@ def skin_tint(Q, tris):
         r = g = b = shade
         x, y, z = q
         if z < -0.02:
-            lip = math.exp(-((x / 0.026) ** 2 + ((y - mouth_y) / 0.009) ** 2))
+            lip = math.exp(-((x / 0.026) ** 2 + ((y - mouth_y) / 0.0072) ** 4))
             cheek = math.exp(-(((abs(x) - 0.045) / 0.022) ** 2 + ((y + 0.03) / 0.02) ** 2))
             nosey = math.exp(-((x / 0.012) ** 2 + ((y - nose[1]) / 0.012) ** 2))
             bags = math.exp(-(((abs(x) - 0.032) / 0.014) ** 2 + ((y + 0.016) / 0.006) ** 2))
             r *= 1 + 0.08 * cheek + 0.09 * nosey - 0.05 * bags; g *= 1 - 0.2 * lip - 0.1 * cheek - 0.08 * nosey - 0.12 * bags; b *= 1 - 0.14 * lip - 0.08 * cheek - 0.06 * nosey - 0.02 * bags
         deep = q[2] - front_at(x, y)
         # (only in the face's front half: behind it, at the mouth's height, lies the nape, darkened as a mouth's inside, P-15)
-        if abs(x) < 0.03 and abs(y - mouth_y) < 0.014 and deep > 0.003 and q[2] < 0.01:
+        if abs(x) < 0.03 and abs(y - mouth_y) < 0.009 and deep > 0.003 and q[2] < 0.01:
             k = min(1, (deep - 0.003) / 0.005); r *= 1 - 0.62 * k; g *= 1 - 0.74 * k; b *= 1 - 0.72 * k
         elif abs(y) < 0.016 and 0.012 < abs(x) < 0.05 and deep > 0.004 and nn[2] > -0.2 and q[2] < 0.01:
             k = min(1, (deep - 0.004) / 0.006); r *= 1 - 0.25 * k; g *= 1 - 0.32 * k; b *= 1 - 0.3 * k
