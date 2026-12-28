@@ -1,0 +1,285 @@
+import type { Wardrobe } from './skins';
+import * as T from 'three';
+import { atmosphere, dice, world, type Air } from './air';
+
+export function rise(x: number, z: number) {
+  const d = Math.hypot(x, z);
+  return T.MathUtils.smoothstep(d, 6, 39) * (1.5 * Math.sin(.181 * x + .02 * z) + .86 * Math.sin(z * .125) - 3.4)
+    + T.MathUtils.smoothstep(d, 52, 190) * (4 + 3 * Math.sin(x * .04 + z * .083));
+}
+export function surfaceHeight(x: number, z: number) {
+  const track = Math.abs(x - .8 - .5 * Math.sin(.64 * z) + .08 * z + .032 * Math.sin(z * 2));
+  const cut = Math.exp(-(((track - .455) * 11) ** 2));
+  const lip = Math.exp(-(((track - .552) * 16) ** 2));
+  const y = (.009 * lip - .018 * cut) * (1 - T.MathUtils.smoothstep(Math.abs(z), 6, 21));
+  return rise(x, z) + y;
+}
+
+const divisions = 244;
+const ground = (v: number) => v * (.013 + .987 * (v / 250) ** 2);
+const grid = Array.from({ length: divisions + 1 }, (_, i) => ground((i / divisions - .5) * 500));
+
+// Match the two triangles of the rendered plane, even on the coarse
+// downhill cells beyond the camp. Only used while placing scenery.
+export function floorAt(x: number, z: number) {
+  const cell = (v: number) => T.MathUtils.clamp(grid.findIndex(p => p >= v) - 1, 0, divisions - 1);
+  const i = cell(x), j = cell(z), a = grid[i], b = grid[i + 1], c = grid[j], d = grid[j + 1];
+  const u = (x - a) / (b - a), v = (z - c) / (d - c);
+  const l = surfaceHeight(a, d), r = surfaceHeight(b, c);
+  return u + v < 1
+    ? (1 - u - v) * surfaceHeight(a, c) + u * r + v * l
+    : (u + v - 1) * surfaceHeight(b, d) + (1 - u) * l + (1 - v) * r;
+}
+
+export function land(u: Air, maps: Wardrobe['maps']) {
+  const g = new T.PlaneGeometry(500, 500, divisions, divisions).rotateX(-Math.PI / 2);
+  const p = g.getAttribute('position');
+  // Concentrate the grid at the hooves. Only the far hills need metre cells.
+  for (let i = 0; i < p.count; i++) {
+    const x = ground(p.getX(i)), z = ground(p.getZ(i));
+    p.setXYZ(i, x, surfaceHeight(x, z), z);
+  }
+  return new T.Mesh(g, new T.ShaderMaterial({
+    uniforms: {
+      ...u, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
+      straw: { value: maps.thatch }, strawNR: { value: maps['thatch-NR'] }, strawHeight: { value: maps['thatch-H'] }
+    }, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
+    uniform vec4 mountFrame, riderFrame;
+    uniform vec3 prints[4];
+    // Soft projection onto the actual ground. The four contacts stay under
+    // the feet, even when the saddle rises or pivots above a planted hoof.
+    float segment(vec2 p,vec2 a,vec2 b,float width){
+      vec2 d=b-a;
+      float h=clamp(dot(p-a,d)/max(dot(d,d),.00001),0.,1.);
+      return 1.-smoothstep(.34*width,width+.115,length(p-a-d*h));
+    }
+    float shadow(vec2 p, vec2 at, vec2 size){
+      vec2 d=(p-at)/size;
+      return exp(-dot(d,d));
+    }
+    uniform sampler2D soil, soilNR, soilHeight, straw, strawNR, strawHeight;
+    float square(float x){ return x*x; }
+    float hoof(vec2 at,float offset) {
+      float row=floor(at.y/.86+offset);
+      vec2 p=vec2(at.x-.124*sign(offset)-.055*sin(row*1.72+2.*offset),
+                  .86*(fract(at.y/.86+offset)-.5));
+      p.x+=p.y*.18;
+      float d=length(p/vec2(.059,.068));
+      float shoe=exp(-square((d-.88)*5.))*(1.-smoothstep(.022,.05,p.y));
+      return (.13*exp(-d*d)+.6*shoe-.19*exp(-square((d-1.18)*4.)));
+    }
+    void main(){
+      vec2 p=pos.xz;
+      float a=billow(p*.97);
+      float path=p.x-.8-.50*sin(p.y*.64)+.08*p.y;
+      // The small track empties onto a much wider, trodden surface.
+      // Use the same bearing as the axles and both files of foot.
+      float crossRoad=p.y+.19*p.x+16.28;
+      float broad=abs(crossRoad+1.13+.32*(a-.5));
+      float crossing=1.-smoothstep(3.15,3.84,broad);
+      float road=min(abs(path+.46*(a-.5)),max(0.,broad-2.54));
+      float gritMask=billow(p*vec2(5.3,3.4));
+      float rut=abs(abs(path+.032*sin(p.y*2.)+.085*(a-.5)+.047*(gritMask-.5))-.455-.021*sin(p.y*5.));
+      float wheel=abs(abs(crossRoad+.09*(a-.5)+.031*sin(p.x*3.))-.67);
+      rut=min(rut,wheel);
+      float broken=.39+.61*smoothstep(.22,.71,billow(p*2.1));
+      float furrow=exp(-square(rut*(11.+7.*gritMask)))*broken;
+      float verge=smoothstep(.62,1.27,road+.07*billow(6.*p));
+      vec2 uv=p*vec2(.56,.51)+a*.067;
+      vec2 lush=p*.69-a*.041;
+      vec3 field=texture2D(straw,lush).rgb;
+      vec3 banked=texture2D(strawNR,lush).rgb;
+      float turf=texture2D(strawHeight,lush).r;
+      vec3 dirt=texture2D(soil,uv).rgb;
+      float h=texture2D(soilHeight,uv).r;
+      vec3 map=texture2D(soilNR,uv).rgb;
+      float grit=texture2D(soilHeight,p*2.27).r;
+      float dry=.8*(h-.5)+.19*(grit-.5);
+      float stamp=(hoof(vec2(path,p.y),.28)+hoof(vec2(path,p.y),-.16))*(1.-verge);
+      if(crossing>.01)stamp+=crossing*(hoof(vec2(crossRoad,-p.x),.19)+hoof(vec2(crossRoad,-p.x),-.23));
+      vec3 v=normalize(pos-cameraPosition);
+      vec3 mixed=mix(map,banked,verge);
+      vec3 N=normalize(vec3((mixed.x-.5)*.84,1.,(mixed.y-.5)*.84));
+      vec3 c=mix((dirt*vec3(.38,.388,.405)+vec3(.04,.042,.045))*(.87+.26*h),
+                 field*vec3(.25,.29,.221)*(.65+.52*turf)+vec3(.034,.044,.041),verge);
+      c*=(.52+.57*a+.41*dot(N,normalize(vec3(-.1,.46,-1.))))*(1.-.26*furrow-.77*stamp);
+      float edge=exp(-square((rut-.083)*42.));
+      c+=.015*edge*(.7+dry);
+      // The cut banks slope into the tracks. Pool boundaries are level,
+      // the clumps of soil at the waterline break up the reflected sky.
+      float hollow=.605*furrow+1.03*shadow(p,vec2(.618,-.28),vec2(.41,.79))+
+        1.02*shadow(p,vec2(1.31,1.62),vec2(.54,.93))+.99*shadow(p,vec2(.55,-2.74),vec2(.37,.79));
+      float basin=hollow-.54*dry+.47*billow(p*vec2(2.2,1.2))+.23*gritMask+.21*a-.42*stamp;
+      float wet=smoothstep(.65,.91,basin)*(1.-verge);
+      float pool=smoothstep(.964,1.121,basin)*(1.-verge);
+      c*=1.-.32*wet;
+      if (road<1.05){
+        vec3 ray=reflect(v,normalize(mix(N,vec3(0.,1.,0.),.978)));
+        float grazing=pow(1.-max(0.,-v.y),2.4);
+        vec3 sky=overcast(ray);
+        c+=vec3(.026,.043,.063)*(1.-mixed.b*.68)*(.4+wet)*max(0.,1.+v.y);
+        c=mix(c,sky*(.59+grazing*.34)+vec3(.012,.004,.0),pool*.91);
+        c+=vec3(.43,.17,.033)*pow(max(0.,dot(normalize(vec3(2.8,.36,-2.)-pos),ray)),72.)*wet;
+      }
+      c+=vec3(.78,.32,.093)*(1.+(dry-.18)*.45)/(1.+1.76*dot(p-vec2(2.8,-2.),p-vec2(2.8,-2.)));
+      if(p.y < -7.){
+        vec2 d=p-vec2(-6.,-12.);
+        vec2 e=p-vec2(5.4,-14.);
+        float r2=min(dot(d,d),dot(e,e));
+        c+=vec3(.697,.282,.058)*(.73+.53*h)/(1.+1.91*r2)*(1.-smoothstep(6.,20.,r2));
+        c*=1.-.82*shadow(p,vec2(-5.14,-12.55),vec2(.46,.39))-.76*shadow(p,vec2(3.95,-12.94),vec2(.52,.48));
+      }
+      c*=1.-.73*shadow(p,vec2(2.,-2.6),vec2(.55,.45))-.8*shadow(p,vec2(3.85,-2.15),vec2(.41,.3));
+      c*=1.-.74*shadow(p,vec2(1.91,.57),vec2(.25,.34))-.36*shadow(p,vec2(1.88,.94),vec2(.2,.17));
+      if(riderFrame.z<=0. && distance(mountFrame.xy,vec2(-1.15,.0))<.001){
+        c*=1.-.71*shadow(p,vec2(-1.15,0.),vec2(1.06,.56));
+        c*=1.-.73*shadow(p,vec2(-.75,.72),vec2(.45,.35));
+        c*=1.-.72*shadow(p,vec2(-1.78,-.12),vec2(.19,.34))-.82*shadow(p,vec2(-.60,.14),vec2(.19,.37));
+        c*=1.-.76*shadow(p,vec2(-1.92,.01),vec2(.165,.22))-.75*shadow(p,vec2(-1.55,-.22),vec2(.18,.19));
+        c*=1.-.83*shadow(p,vec2(-.49,.274),vec2(.164,.164))-.82*shadow(p,vec2(-.68,-.058),vec2(.17,.17));
+      }else{
+        vec2 q=p-mountFrame.xy;
+        if(dot(q,q)<36.){
+          vec2 front=-mountFrame.zw;
+          vec2 side=vec2(-front.y,front.x);
+          vec2 local=vec2(dot(q,side),dot(q,front));
+          c*=1.-.67*shadow(local,vec2(0.),vec2(.51,1.06));
+          c*=1.-.73*(1.-riderFrame.z)*shadow(p,riderFrame.xy,vec2(.42,.34));
+          vec2 projection=vec2(.83,-1.36);
+          float shade=segment(q,projection-.67*front,projection+.7*front,.43);
+          shade=max(shade,segment(q,projection+.5*front,projection*1.64+1.23*front,.235));
+          for(int i=0;i<4;i++){
+            vec2 foot=prints[i].xy;
+            c*=1.-.83*(1.-prints[i].z)*shadow(p,foot,vec2(.15,.17));
+            shade=max(shade,segment(q,foot-mountFrame.xy,projection+(i<2?.53:-.62)*front,.086)*(1.-prints[i].z*.6));
+          }
+          vec2 seat=riderFrame.xy-mountFrame.xy;
+          vec2 shoulder=seat+projection*(1.43+.61*riderFrame.z)+riderFrame.w*front;
+          shade=max(shade,segment(q,seat+projection*(.7+.74*riderFrame.z),shoulder,.245));
+          shade=max(shade,segment(q,shoulder,shoulder+.32*projection,.148));
+          shade=max(shade,segment(q,shoulder,shoulder+.51*front-.28*projection,.095));
+          c*=1.-.55*shade;
+        }
+      }
+      if(p.y > -10.){
+        float charred=shadow(p,vec2(3.27,-7.12),vec2(1.53,1.23))
+          +shadow(p,vec2(-5.84,-4.),vec2(1.81,1.52))
+          +shadow(p,vec2(5.91,7.9),vec2(1.58,1.29));
+        c*=1.-charred*(.43+.54*gritMask);
+      }
+      c*=1.-.61*shadow(p,vec2(3.51,-4.6),vec2(.48,.33))-.7*shadow(p,vec2(2.39,-2.4),vec2(.38,.32));
+      c*=1.-.79*shadow(p,vec2(2.46,-.43),vec2(.55,.48))-.64*shadow(p,vec2(1.78,.11),vec2(.39,.36));
+      c*=1.-.74*shadow(p,vec2(1.405,.375),vec2(.27,.23))-.61*shadow(p,vec2(-.164,-1.14),vec2(.22,.23));
+      paint(air(c,pos));
+    }`}));
+}
+
+// Staggered wood edges. Each crown is cut through by gaps of several sizes.
+function forest() {
+  const rnd = dice(37);
+  const trees = [];
+  for (let i = 0; i < 1750; i++) {
+    const z = -25 - rnd() * 160, x = (rnd() - .5) * (-z * 2 + 25);
+    if (Math.abs(x + z * .31) < 18 && z > -80 || Math.sin(x * .085 + z * .07) > .24) continue;
+    const h = (2 + 6 * rnd()) * (1 + .28 * Math.sin(x * .5)), w = h * (.22 + rnd() * .27), y = rise(x, z) - .5;
+    trees.push({ x, y, z, h, w });
+  }
+  for (let i = 0; i < 640; i++) {
+    const a = -2.09 + 4.18 * rnd(), d = 19 + 85 * rnd() ** 1.7;
+    const x = d * Math.sin(a), z = d * Math.cos(a);
+    if (Math.cos(a * 11) > .41 && d < 36) continue;
+    const h = 3 + 6 * rnd(), w = h * (.19 + .16 * rnd());
+    trees.push({ x, y: rise(x, z) - .5, z, h, w });
+  }
+  for (const tree of trees) {
+    if (Math.abs(tree.z + .19 * tree.x + 17.5) < 4.85) {
+      tree.z -= 10;
+      tree.y = rise(tree.x, tree.z) - .5;
+    }
+  }
+  return trees;
+}
+export const woodland = forest();
+
+export function wood(u: Air) {
+  const vertices: number[] = [], uv: number[] = [], idx: number[] = [], radii: number[] = [];
+  // Nearby silhouettes need a trunk with real thickness. A narrow strip
+  // on the crown's plane disappeared edge-on, especially against the fog.
+  const trunks: number[] = [], rings: number[] = [];
+  for (const {x, y, z, w, h} of woodland) {
+    if (Math.hypot(x - 9, z + 11) < 62) {
+      // Taper into the crown. Short forks split below it at different
+      // heights, so the visible side of the trunk never ends in a cut.
+      const width = .064 + .051 * w;
+      const ring = (t: number, radius: number, dx = 0, dz = 0, start = false) => {
+        const base = trunks.length / 3;
+        for (let i = 0; i < 6; i++) {
+          const a = i * Math.PI / 3;
+          trunks.push(x + .145 * t * Math.sin(x) + dx + radius * Math.cos(a),
+            y + h * t, z + dz + radius * Math.sin(a));
+          if (start) continue;
+          const p = base + i, q = base + (i + 1) % 6;
+          rings.push(p - 6, p, q - 6, q - 6, p, q);
+        }
+      };
+      ring(0, width * 1.3, 0, 0, true);
+      ring(.18, width);
+      ring(.4, width * .63);
+      ring(.58, width * .32);
+      ring(.77, .003);
+      for (let i = 0; i < 3; i++) {
+        const a = z + i * 2.4, t = .32 + i * .061 + .041 * Math.sin(x + i);
+        const dx = w * .45 * Math.cos(a), dz = w * .45 * Math.sin(a);
+        ring(t, width * .38, 0, 0, true);
+        ring(t + .106, width * .22, dx * .62, dz * .62);
+        ring(t + .269, .003, dx, dz);
+      }
+    }
+    const j = vertices.length / 3;
+    vertices.push(x - w, y, z, x + w, y, z, x - w, y + h, z, x + w, y + h, z);
+    uv.push(-1, 0, 1, 0, -1, 1, 1, 1);
+    radii.push(w, w, w, w);
+    idx.push(j, j + 1, j + 2, j + 2, j + 1, j + 3);
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+  geo.setAttribute('extent', new T.Float32BufferAttribute(radii, 1));
+  geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+  const wood = new T.Mesh(geo, new T.ShaderMaterial({
+    uniforms: u, side: T.DoubleSide,
+    // Keep the seed in grove space. An oblique look down the road
+    // must not turn the distant trees into a row of thin edge-on strips.
+    vertexShader: /* glsl */ `
+      attribute float extent;
+      varying vec3 pos, seed;
+      varying vec2 coord;
+      void main(){
+        coord=uv;
+        seed=position;
+        pos=position;
+        pos.x-=extent*uv.x;
+        vec2 toEye=cameraPosition.xz-pos.xz;
+        vec2 right=vec2(toEye.y,-toEye.x)/max(.01,length(toEye));
+        pos.xz+=right*extent*uv.x;
+        gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
+      }`,
+    fragmentShader: atmosphere + /* glsl */ `
+    varying vec2 coord;
+    varying vec3 seed;
+    void main(){
+      float shade=billow(seed.xy*2.+seed.z);
+      float r=length(vec2(coord.x*1.12,(coord.y-.59)*2.4));
+      if(r+.77*shade>1.26 && abs(coord.x)>.06*(1.-coord.y))discard;
+      paint(air(vec3(.048,.074,.085)+shade*.107,pos));
+    }`}));
+  const stems = new T.BufferGeometry();
+  stems.setAttribute('position', new T.Float32BufferAttribute(trunks, 3)); stems.setIndex(rings);
+  wood.add(new T.Mesh(stems, new T.ShaderMaterial({
+    uniforms: u, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
+      void main(){
+        float furrow=n(vec2(dot(pos.xz,vec2(25.,18.)),pos.y*2.4));
+        paint(air(vec3(.08,.069,.061)*(.57+.65*furrow),pos));
+      }`,
+  })));
+  return wood;
+}
