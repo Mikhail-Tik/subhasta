@@ -84,7 +84,16 @@ function canopy(scene:T.Scene,color:number,span:number){
       rod(k,rope,[Math.sin(u)*span*.956,span*(1.89+.7*Math.cos(u)),0],[Math.sin(v)*span*.956,span*(1.89+.7*Math.cos(v)),0],.014,4);
     }
   }
-  for(const s of [-1,1])box(g,riser,s*.34,.45,0,.086,1.13,.19);
+  const tape=steel(0x948264,0);
+  for(const s of [-1,1]){
+    box(g,riser,s*.34,.45,0,.059,1.13,.022,.006);
+    for(const k of [-1,1]){
+      box(g,tape,s*.34+.022*k,.45,.012,.0016,1.13,.001);
+      rod(g,tape,[s*.34,.94,0],[s*.34,1,k*.055],.007);
+    }
+    ring(g,tape,s*.34,.935,0,.042,.006).rotation.y=Math.PI/2;
+    box(g,tape,s*.34,.86,0,.062,.011,.025);
+  }
   batch(g);
   return g;
 }
@@ -96,7 +105,7 @@ function ploughland(scene:T.Scene,assets:Wardrobe) {
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),z=p.getZ(i);
     p.setY(i,Math.min(1,Math.max(0,Math.hypot(x,z)-38)*.01)*(1.1*Math.sin(z*.077+x*.03)+.7*Math.sin(x*.124)));
-    const row=Math.floor((z+x*.265)/39),v=(row%3===0?1.91:1.48)+rand()*.17;
+    const row=Math.floor((z+x*.265)/39),v=(row%3===0?2.22:1.77)+rand()*.24;
     colors.push(v,v*(row%3===1?.85:.69),v*.52);
   }
   mesh.computeVertexNormals();
@@ -112,15 +121,17 @@ function ploughland(scene:T.Scene,assets:Wardrobe) {
   for(let j=0;j<v.count;j++){
     const x=v.getX(j),z=v.getZ(j);
     const ridge=Math.sin(10*x-3.7*z+.15*Math.sin(z*4));
-    const fade=Math.min(1,(33.5-Math.abs(x))*.095,(41-Math.abs(z))*.093);
-    nearColors.push(1,.94,.8,fade);
+    const edge=Math.hypot(x*.02985,z*.02439)+.045*Math.sin(x*.52+z*.36)+.036*Math.cos(z*.74);
+    const fade=1-ease(edge,.28,.97);
+    nearColors.push(.95,.84,.79,fade);
     v.setY(j,.007+.074*ridge+rand()*.064);
   }
   near.computeVertexNormals();
   near.setAttribute('color',new T.Float32BufferAttribute(nearColors,4));
   const texture=tiling('earth'),nm=tiling('earth-NR');
   texture.repeat.set(18,18);nm.repeat.set(18,18);
-  part(ground,new T.MeshStandardMaterial({map:texture,normalMap:nm,color:0xffd3ac,transparent:true,vertexColors:true}),near,0,0,0);
+  const detail=new T.MeshStandardMaterial({map:texture,normalMap:nm,color:0xffd3ac,transparent:true,vertexColors:true});
+  part(ground,detail,near,0,0,0);
   const straw=steel(0xab8e54,0),leaf=steel(0x757033,0);
   for(let j=0;j<3900;j++){
     const x=rand()*50-25,z=rand()*34-27,h=.04+.19*rand();
@@ -140,11 +151,12 @@ function ploughland(scene:T.Scene,assets:Wardrobe) {
     }
   }
   batch(ground);
+  return detail;
 }
 export function landing(assets:Wardrobe) {
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.08,900);
   const sky=daylight(scene,true);
-  ploughland(scene,assets);
+  const furrows=ploughland(scene,assets);
   scene.fog=new T.FogExp2(0xe9dfcd,.006);
   const harness=group(scene);
   const khaki=steel(0x54432d);
@@ -158,6 +170,9 @@ export function landing(assets:Wardrobe) {
     const altitude=1.58+114*(1-ease(t,206,228));
     const landed=ease(t,217,220),deployed=ease(t,208.65,210);
     const ground=t>=220;
+    furrows.opacity=ground?1:ease(t,217,220);
+    main.visible=t>208.65;reserve.visible=t>216.8;
+    white.visible=t>206.38;
     ball.position.set(-9,1.19+108*(1-ease(t,206,217)),-25);
     ball.rotation.y=1.41+Math.min(217,t)*.048;
     white.position.copy(ball.position);
@@ -195,7 +210,7 @@ export function landing(assets:Wardrobe) {
     if(!ground&&!look.side&&t>=213)eye.z+=ease(t,213,214)*2.1;
     sky.position.copy(eye);
     camera.rotateY(-look.yaw);camera.rotateX(look.pitch);
-    camera.fov=(ground?47:65)/look.zoom;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+    camera.fov=(ground?47:t<210?72-7*ease(t,208,210):65)/look.zoom;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate=true;
     renderer.render(scene,camera);
   };

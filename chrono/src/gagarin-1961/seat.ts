@@ -30,7 +30,7 @@ function curtain(parent:T.Group,r:number) {
       float a=.62+.21*sin(14.*angle-time*17.)+.17*cos(21.*angle+13.*time);
       vec3 col=vec3(.037,.042,.041)*(.82-.66*r+.065*sin(69.*p.y));
       float rim=hole>.0?.04:1.;
-      col+=heat*(vec3(1.95,.041,.008)*(.2+a)*rim*exp((r-1.)*10.)+vec3(1.62,.038,.009)*a*exp(-r*15.));
+      col+=heat*(vec3(1.95,.041,.008)*(.2+a)*rim*exp((r-1.)*10.)+vec3(1.62,.038,.009)*(.53+.14*sin(time*17.))*step(.01,hole)*exp(-r*15.));
       gl_FragColor=vec4(col,1.);
       #include <colorspace_fragment>
     }`,

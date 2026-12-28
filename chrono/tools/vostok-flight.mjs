@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { createReadStream, statSync, writeFileSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
@@ -88,6 +88,19 @@ try {
     assert.ok(reads.some(path=>path.includes('globe/1/')));
     const peak=await limit();
     report('frames',{width:1920,height:1080,peak,frames});
+  }
+  if(flag('descent')){
+    // After revising the curtains or suspension, preserve all earlier takes.
+    const manifest=JSON.parse(readFileSync(join(dir,'frames.json'),'utf8'));
+    for (const f of manifest.frames.filter(f=>f.t>=199&&f.t<230)){
+      await seek(f.t);
+      await shot(f.image.replace('.jpg',''));
+      Object.assign(f,await page.evaluate(()=>window.__flight.frame));
+      console.log(f);
+    }
+    const peak=await limit();
+    for(const k of ['calls','triangles'])manifest.peak[k]=Math.max(peak[k],manifest.peak[k]);
+    report('frames',manifest);
   }
   if(flag('controls')){
     await seek(10);
