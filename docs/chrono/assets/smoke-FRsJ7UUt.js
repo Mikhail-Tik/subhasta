@@ -1,4 +1,4 @@
-import{O as e}from"./three-BpwbHlpt.js";import{B as t,Ft as n,I as r,Ot as i,Vt as a,X as o,Y as s,gt as c,j as l,kt as u,lt as d,rt as f,ut as p,xt as m,yt as h}from"./index-PjM_Y4tN.js";import{A as g,Ct as _,E as v,O as y,St as b}from"./timemachine-CgPVvfG-.js";import{E as x,O as S,a as C,c as w,d as T,f as E,g as D,i as O,k,l as A,m as ee,n as te,o as j,s as M,t as N,u as P,v as ne,w as re}from"./geometry-BSQq0Dq2.js";import{c as ie,d as ae,f as oe,l as se,p as F,t as ce}from"./walk-D_TpY9nk.js";var I=e=>e-Math.floor(e),L=e=>{let t=I(e*.1031);return t*=t+33.33,t*=t+t,I(t)},le=15.592,R=3*.65;function z(e,t,n,r,i){let a=Math.max(i.ranks,1),o=i.fileSpacing,s=i.rankSpacing,c=L(n*91.7)-.5,l=L(n*37.3)-.5;if(e===`line`){let e=Math.ceil(r/a),n=Math.floor(t/a),i=t%a;return{x:(n-(e-1)*.5)*o+c*.14,z:i*s+l*.13,turn:0,rank:i}}if(e===`column`){let e=Math.max(i.columnFiles,1),n=t%e,r=Math.floor(t/e);return{x:(n-(e-1)*.5)*o+c*.15,z:r*s+Math.floor(r/a)*R+l*.14,turn:0,rank:r%a}}if(e===`open`){let e=o/.62,n=Math.floor(t/2),i=t%2;return{x:(n-(Math.ceil(r/2)-1)*.5)*9*e+(i-.5)*1.3*e+c*2.5*e,z:n%2*6*e+l*3*e,turn:c*.4,rank:i}}if(e===`march`){let e=t%8,n=Math.floor(t/8);return{x:(e-3.5)*Math.max(o,.7)+c*.22,z:n*Math.max(s*2,1.3)+l*.3,turn:c*.12,rank:n}}if(e===`team`){let e=Math.floor(t/4),n=t%4,r=Math.floor(n/2),a=n%2;return{x:(e-(i.files-1)*.5)*o+(a===0?.62:-.62)+c*.04,z:(r===0?P[0]:P[1])+l*.06,turn:Math.PI+c*.04,rank:0}}if(e===`crew`||e===`escort`){let n=Math.max(i.crewPerGun,1),r=Math.floor(t/n),a=t%n,s=(r-(i.files-1)*.5)*o;if(e===`escort`)return{x:s+(a%2==0?-1.55:1.55)+c*.25,z:-.6-Math.floor(a/2)*1.5+l*.3,turn:c*.1,rank:0};let u=[[-.85,-2.3],[.85,-2.3],[-1.15,.3],[1.15,.3],[0,3.3],[-1.3,3.1],[1.3,3.1]][a]??[a%2==0?-1.45:1.45,6.9+Math.floor((a-7)/2)*.9];return{x:s+u[0]+c*.2,z:u[1]+l*.2,turn:0,rank:0}}return{x:0,z:0,turn:0,rank:0}}function B(e,t,n){let r=Math.max(n.ranks,1),i=n.fileSpacing,a=n.rankSpacing,o=(e,t,n)=>[-e,e,t,n];if(e===`line`)return o((Math.ceil(t/r)-1)*.5*i+.1,-.1,(r-1)*a+.1);if(e===`column`)return o((Math.max(n.columnFiles,1)-1)*.5*i+.1,-.1,H(e,t,n)+.1);if(e===`march`)return o(3.5*Math.max(i,.7)+.15,-.2,H(e,t,n)+.2);if(e===`open`){let e=i/.62;return o(((Math.ceil(t/2)-1)*4.5+1.95)*e,-1.5*e,7.5*e)}if(e===`square`){let e=Math.ceil(Math.ceil(n.men/4)/Math.max(r,2))*i*.5+Math.max(r,2)*a;return o(e,-e,e)}let s=(n.files-1)*.5*i;if(e===`team`)return o(s+.7,Math.min(...P)-.1,Math.max(...P)+.1);let c=Math.floor(Math.max(0,Math.max(n.crewPerGun,1)-1-(e===`crew`?7:0))/2);return e===`escort`?o(s+1.7,-.8-c*1.5,-.4):o(s+1.6,-2.5,M+c*.9)}function V(e,t,n,r){let i=e===`team`?4:e===`crew`||e===`escort`?Math.max(r.crewPerGun,1):0;return i?n-(2*Math.floor(t/i)-(r.files-1))*r.fileSpacing:-n}function ue(e,t,n,r,i){let a=Math.max(i.ranks,1),o=i.fileSpacing,s=i.rankSpacing,c=Math.max(1,Math.floor(n/6+.01)),l=Math.min(Math.floor(t/6),c-1),u=t-6*Math.floor(t/6),d=[0,.75,.25,.5,1,.5][u],f=u<3?0:u===3?.5:-.5;if(e===`line`){let e=Math.ceil(r/a)*o,t=e/c,n=e*.5-l*t;return u===0?{x:n-.5*o,z:-.62,turn:0,rank:0}:{x:n-d*t-f*o,z:(a-1)*s+1.3,turn:0,rank:a}}if(e===`column`){let e=Math.max(i.columnFiles,1),t=e*o,n=Math.ceil(r/e),c=Math.max(1,Math.ceil(n/a)),p=Math.min(Math.floor(l/2),c-1),m=l%2,h=p*(a*s+R),g=t*.5-m*t*.5;return u===0?{x:g+(m===0?.75:-.5*o),z:m===0?h:h-.62,turn:0,rank:0}:{x:g-d*t*.5-f*o,z:h+(a-1)*s+.65,turn:0,rank:a}}if(e===`march`){let e=Math.ceil(r/8)*Math.max(s*2,1.3)/c;return{x:(u===0||u===3?1:-1)*(3.5*Math.max(o,.7)+1.1),z:l*e+(u===0?.4:u/6*e),turn:0,rank:0}}return null}function H(e,t,n){if(e===`line`)return Math.max(n.ranks,1)*n.rankSpacing;if(e===`column`){let e=Math.ceil(t/Math.max(n.columnFiles,1));return e*n.rankSpacing+Math.floor(e/Math.max(n.ranks,1))*R}return e===`march`?Math.ceil(t/8)*Math.max(n.rankSpacing*2,1.3):e===`team`?P[1]+1.5:8}var U={line:0,column:1,square:2,open:3,march:4,crew:5,team:6,escort:7},de={halt:0,march:1,quick:2,charge:3,fire:4,crew:5,order:6,skirmish:7},W=(e,t,n,r)=>{let i=Math.cos(n),a=Math.sin(n),o=e*i+t*a,s=t*i-e*a;return Math.hypot(Math.max(r[0]-o,0,o-r[1]),Math.max(r[2]-s,0,s-r[3]))},G=e=>e.kind===`gun`||!!e.team,K=8,fe=110,pe=260,me=2800,he=90,ge=26,_e=95,q=3,J=8,Y=2.5,X=105.5,ve=300,ye=`
+import{O as e}from"./three-DpTbtdLJ.js";import{At as t,Ct as n,H as r,Lt as i,N as a,Q as o,R as s,Ut as c,Z as l,at as u,dt as d,ft as f,jt as p,vt as m,xt as h}from"./index-Bca0TC1A.js";import{A as g,E as _,O as v,bt as y,xt as b}from"./timemachine-DGN4R4aJ.js";import{E as x,O as S,a as C,c as w,d as T,f as E,g as D,i as O,k,l as A,m as j,n as ee,o as M,s as N,t as P,u as F,v as te,w as ne}from"./geometry-CXeYK2ta.js";import{c as re,f as ie,m as I,p as ae,t as oe,u as se}from"./walk-BtBonnSE.js";var ce=e=>e-Math.floor(e),L=e=>{let t=ce(e*.1031);return t*=t+33.33,t*=t+t,ce(t)},le=15.592,R=3*.65;function z(e,t,n,r,i){let a=Math.max(i.ranks,1),o=i.fileSpacing,s=i.rankSpacing,c=L(n*91.7)-.5,l=L(n*37.3)-.5;if(e===`line`){let e=Math.ceil(r/a),n=Math.floor(t/a),i=t%a;return{x:(n-(e-1)*.5)*o+c*.14,z:i*s+l*.13,turn:0,rank:i}}if(e===`column`){let e=Math.max(i.columnFiles,1),n=t%e,r=Math.floor(t/e);return{x:(n-(e-1)*.5)*o+c*.15,z:r*s+Math.floor(r/a)*R+l*.14,turn:0,rank:r%a}}if(e===`open`){let e=o/.62,n=Math.floor(t/2),i=t%2;return{x:(n-(Math.ceil(r/2)-1)*.5)*9*e+(i-.5)*1.3*e+c*2.5*e,z:n%2*6*e+l*3*e,turn:c*.4,rank:i}}if(e===`march`){let e=t%8,n=Math.floor(t/8);return{x:(e-3.5)*Math.max(o,.7)+c*.22,z:n*Math.max(s*2,1.3)+l*.3,turn:c*.12,rank:n}}if(e===`team`){let e=Math.floor(t/4),n=t%4,r=Math.floor(n/2),a=n%2;return{x:(e-(i.files-1)*.5)*o+(a===0?.62:-.62)+c*.04,z:(r===0?F[0]:F[1])+l*.06,turn:Math.PI+c*.04,rank:0}}if(e===`crew`||e===`escort`){let n=Math.max(i.crewPerGun,1),r=Math.floor(t/n),a=t%n,s=(r-(i.files-1)*.5)*o;if(e===`escort`)return{x:s+(a%2==0?-1.55:1.55)+c*.25,z:-.6-Math.floor(a/2)*1.5+l*.3,turn:c*.1,rank:0};let u=[[-.85,-2.3],[.85,-2.3],[-1.15,.3],[1.15,.3],[0,3.3],[-1.3,3.1],[1.3,3.1]][a]??[a%2==0?-1.45:1.45,6.9+Math.floor((a-7)/2)*.9];return{x:s+u[0]+c*.2,z:u[1]+l*.2,turn:0,rank:0}}return{x:0,z:0,turn:0,rank:0}}function ue(e,t,n,r,i,a,o,s,c){let l=L(r*53.9)-.5,u=L(r*67.3),d=L(r*79.1),f=0,p=0,m=0,h=0;if(e===`line`||e===`column`)p=o*(.42*Math.sin(a*.09+i*1.7+c*.011)+.2*Math.sin(a*.27+i*.9))+(u-.5)*.42*o,f=o*(l*.24+.05*Math.sin(c*(.15+.2*d)+r*9)),m=o*l*.22;else if(e===`march`){let e=Math.max(0,(t+1)/Math.max(n,1)-.88)/.12;p=o*(e*e*(6+34*u)+(u-.5)*.5),f=o*l*.5}return s>0&&(e===`line`||e===`column`||e===`march`)&&(h=Math.min(1,Math.max(0,s*1.5-d*.75)),f+=h*l*30,p+=h*(u*u*40-7),m+=h*l*.5),{x:f,z:p,turn:m,alone:h}}function de(e,t,n){let r=L(e*83.9),i=L(e*97.1);return{x:.34*Math.sin(n*(.22+.3*r)+i*40),z:.4+.42*Math.sin(n*(.3+.35*i)+r*40)+t*(.25+1.5*r*i)}}var fe=[`fold`,`part`,`wheel`],B={foot:1.25,horse:1.8,late:2.5},pe=e=>2+fe.indexOf(e.mode)+3*Math.round((e.split+1)*8)+60*Math.round(e.every*4);function me(e,t,n){let r=Math.max(1,n.ranks);if(e!==`column`)return r*n.rankSpacing+1;let i=Math.ceil(t/Math.max(1,n.columnFiles))-1;return i*n.rankSpacing+Math.floor(i/r)*1.95+1.6}function he(e,t,n,r,i,a,o,s){let c=Math.cos(e.lean),l=Math.sin(e.lean),u=i*c-a*l-e.off,d,f,p=0;e.every>0&&(u-=e.every*Math.floor(u/e.every+.5));let m=e.split*e.half,h=u<m?-(m+e.half):e.half-m;if(e.mode===`fold`){if(Math.abs(u)>=e.half)return null;f=me(t,n,r),d=(h+f*l)/c}else if(e.mode===`part`)d=h*c,f=-h*l;else{let t=(Math.ceil(n/Math.max(1,r.ranks))-1)*.5*r.fileSpacing,o=i<e.split*t?-1:1;d=o*(t+a)-i,f=t-o*i-a,p=-o*Math.PI/2}let g=Math.hypot(d,f);return{x:d,z:f,far:g,turn:p,gone:Math.min(1,Math.max(0,(e.t-L(o*23.7)*B.late)*(s?B.horse:B.foot)/Math.max(g,.05)))}}function ge(e,t,n,r,i,a,o,s){let c=e&&he(e,t,n,r,i,a,o,s);return c?{x:c.x*c.gone,z:c.z*c.gone}:{x:0,z:0}}var _e=(e,t,n=0,r=!1)=>{let i=Math.round(Math.min(1,Math.max(0,e))*100),a=e=>Math.min(1,Math.max(0,e));return t<=0&&n>.001?-(i+(r?.5:0)+a(n)*.49):i+a(t)*.99},ve=e=>{let t=Math.abs(e),n=t-Math.floor(t),r=e<0&&n>.4999;return{loose:Math.floor(t)*.01,scatter:e>0?n/.99:0,leave:e<0?(r?n-.5:n)/.49:0,last:r}},V={every:520,go:120,rest:50,back:90,far:84,of:1021,lots:36};function ye(e,t,n,r,i,a,o,s){if(a<=0||t<3||n<.5||n>2.5)return null;let c=Math.floor(e/t),l=(c*c*7+c*73+r*151)%V.of;if(l>=V.lots)return null;let u=(i+l*V.every/V.lots)%V.every,d=u<V.go,f=V.go+V.rest;if(u>=f+V.back)return null;let p=d?u/V.go:Math.min(1,Math.max(0,(u-f)/V.back)),m=p*p*(3-2*p),h=6*p*(1-p)*V.far/(d?V.go:-V.back),g=(d?m:1-m)*a,_=Math.min(1,g*14),v=(e,t,n)=>{let r=Math.min(1,Math.max(0,(n-e)/(t-e)));return r*r*(3-2*r)},y=Math.PI*v(.05,.3,h)*(o?v(.8,1,a):1);return{x:(n<1.5?-.2:.2)*_,z:V.far*g-(n-1)*s*_,turn:y,s:(y>1.6?1:-1)*V.far*g,part:d&&!o?n<1.5?1:2:3}}function H(e,t,n){let r=Math.max(n.ranks,1),i=n.fileSpacing,a=n.rankSpacing,o=(e,t,n)=>[-e,e,t,n];if(e===`line`)return o((Math.ceil(t/r)-1)*.5*i+.1,-.1,(r-1)*a+.1);if(e===`column`)return o((Math.max(n.columnFiles,1)-1)*.5*i+.1,-.1,W(e,t,n)+.1);if(e===`march`)return o(3.5*Math.max(i,.7)+.15,-.2,W(e,t,n)+.2);if(e===`open`){let e=i/.62;return o(((Math.ceil(t/2)-1)*4.5+1.95)*e,-1.5*e,7.5*e)}if(e===`square`){let e=Math.ceil(Math.ceil(n.men/4)/Math.max(r,2))*i*.5+Math.max(r,2)*a;return o(e,-e,e)}let s=(n.files-1)*.5*i;if(e===`team`)return o(s+.7,Math.min(...F)-.1,Math.max(...F)+.1);let c=Math.floor(Math.max(0,Math.max(n.crewPerGun,1)-1-(e===`crew`?7:0))/2);return e===`escort`?o(s+1.7,-.8-c*1.5,-.4):o(s+1.6,-2.5,N+c*.9)}function U(e,t,n,r){let i=e===`team`?4:e===`crew`||e===`escort`?Math.max(r.crewPerGun,1):0;return i?n-(2*Math.floor(t/i)-(r.files-1))*r.fileSpacing:-n}function be(e,t,n,r,i){let a=Math.max(i.ranks,1),o=i.fileSpacing,s=i.rankSpacing,c=Math.max(1,Math.floor(n/6+.01)),l=Math.min(Math.floor(t/6),c-1),u=t-6*Math.floor(t/6),d=[0,.75,.25,.5,1,.5][u],f=u<3?0:u===3?.5:-.5;if(e===`line`){let e=Math.ceil(r/a)*o,t=e/c,n=e*.5-l*t;return u===0?{x:n-.5*o,z:-.62,turn:0,rank:0}:{x:n-d*t-f*o,z:(a-1)*s+1.3,turn:0,rank:a}}if(e===`column`){let e=Math.max(i.columnFiles,1),t=e*o,n=Math.ceil(r/e),c=Math.max(1,Math.ceil(n/a)),p=Math.min(Math.floor(l/2),c-1),m=l%2,h=p*(a*s+R),g=t*.5-m*t*.5;return u===0?{x:g+(m===0?.75:-.5*o),z:m===0?h:h-.62,turn:0,rank:0}:{x:g-d*t*.5-f*o,z:h+(a-1)*s+.65,turn:0,rank:a}}if(e===`march`){let e=Math.ceil(r/8)*Math.max(s*2,1.3)/c;return{x:(u===0||u===3?1:-1)*(3.5*Math.max(o,.7)+1.1),z:l*e+(u===0?.4:u/6*e),turn:0,rank:0}}return null}function W(e,t,n){if(e===`line`)return Math.max(n.ranks,1)*n.rankSpacing;if(e===`column`){let e=Math.ceil(t/Math.max(n.columnFiles,1));return e*n.rankSpacing+Math.floor(e/Math.max(n.ranks,1))*R}return e===`march`?Math.ceil(t/8)*Math.max(n.rankSpacing*2,1.3):e===`team`?F[1]+1.5:8}var G={line:0,column:1,square:2,open:3,march:4,crew:5,team:6,escort:7},xe={halt:0,march:1,quick:2,charge:3,fire:4,crew:5,order:6,skirmish:7,melee:8,back:2.25},Se=(e,t,n,r)=>{let i=Math.cos(n),a=Math.sin(n),o=e*i+t*a,s=t*i-e*a;return Math.hypot(Math.max(r[0]-o,0,o-r[1]),Math.max(r[2]-s,0,s-r[3]))},Ce=e=>e.kind===`gun`||!!e.team,K=8,we=110,Te=260,Ee=2800,De=90,Oe=26,ke=95,q=3,J=8,Y=2.5,X=105.5,Ae=300,je=`
 attribute float worn;
 uniform vec4 uBare;
 bool isBare(vec4 s) { return uBare.w > 0.5 && abs(s.x - uBare.x) < 0.5 && abs(s.y - uBare.y) < 0.5; }
@@ -41,7 +41,7 @@ vec4 manOf(float seed, float part, vec2 tint) {
  float h = hash11(seed * 73.7), t = 0.85 + 0.3 * hash11(seed * 11.9);
  return vec4((h < 0.3 ? vec3(0.13, 0.095, 0.075) : h < 0.62 ? vec3(0.23, 0.155, 0.105) : h < 0.82 ? vec3(0.36, 0.25, 0.16) : h < 0.94 ? vec3(0.52, 0.4, 0.26) : vec3(0.47, 0.45, 0.43)) * t, 1.0);
 }
-vec3 shaven(vec3 p, vec3 n, float mark, float seed) { return abs(mark - ${3 .toFixed(1)}) < 0.5 && hash11(seed * 19.7) > ${te.toFixed(2)} ? p - n * 0.05 : p; }
+vec3 shaven(vec3 p, vec3 n, float mark, float seed) { return abs(mark - ${3 .toFixed(1)}) < 0.5 && hash11(seed * 19.7) > ${ee.toFixed(2)} ? p - n * 0.05 : p; }
 vec3 rx(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x, c * v.y - s * v.z, s * v.y + c * v.z); }
 vec3 ry(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.z, v.y, s * v.x + c * v.z); }
 vec3 rz(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.y, s * v.x + c * v.y, v.z); }
@@ -91,7 +91,7 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
  if (form > 5.5 && form < 6.5) {
  float gi = floor(n / 4.0), k = mod(n, 4.0), pr = floor(k / 2.0), sd = mod(k, 2.0);
  float gx = (gi - (g.x - 1.0) * 0.5) * sf;
- return vec4(gx + (sd < 0.5 ? 0.62 : -0.62) + j1 * 0.04, (pr < 0.5 ? ${P[0].toFixed(2)} : ${P[1].toFixed(2)}) + j2 * 0.06, PI + j1 * 0.04, 0.0);
+ return vec4(gx + (sd < 0.5 ? 0.62 : -0.62) + j1 * 0.04, (pr < 0.5 ? ${F[0].toFixed(2)} : ${F[1].toFixed(2)}) + j2 * 0.06, PI + j1 * 0.04, 0.0);
  }
  float crew = max(h.y, 1.0);
  float gi = floor(n / crew), m = mod(n, crew);
@@ -100,7 +100,7 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
  return vec4(gx + (mod(m, 2.0) < 0.5 ? -1.55 : 1.55) + j1 * 0.25, -0.6 - floor(m / 2.0) * 1.5 + j2 * 0.3, j1 * 0.1, 0.0);
  }
  vec2 o = m < 0.5 ? vec2(-0.85, -2.3) : m < 1.5 ? vec2(0.85, -2.3) : m < 2.5 ? vec2(-1.15, 0.3) : m < 3.5 ? vec2(1.15, 0.3)
- : m < 4.5 ? vec2(0.0, 3.3) : m < 5.5 ? vec2(-1.3, 3.1) : m < 6.5 ? vec2(1.3, 3.1) : vec2(mod(m, 2.0) < 0.5 ? -1.45 : 1.45, ${M.toFixed(2)} - 0.6 + floor((m - 7.0) / 2.0) * 0.9);
+ : m < 4.5 ? vec2(0.0, 3.3) : m < 5.5 ? vec2(-1.3, 3.1) : m < 6.5 ? vec2(1.3, 3.1) : vec2(mod(m, 2.0) < 0.5 ? -1.45 : 1.45, ${N.toFixed(2)} - 0.6 + floor((m - 7.0) / 2.0) * 0.9);
  return vec4(gx + o.x + j1 * 0.2, o.y + j2 * 0.2, 0.0, 0.0);
 }
 vec4 oslot(float form, float k, float K, float alive, vec4 g, vec4 h) {
@@ -124,12 +124,48 @@ vec4 oslot(float form, float k, float K, float alive, vec4 g, vec4 h) {
  }
  return vec4(0.0, 0.0, 0.0, -1.0);
 }
+vec4 stray(float form, float n, float alive, float seed, float row, vec2 a, float both) {
+ float loose = floor(abs(both)) * 0.01, scatter = both > 0.0 ? fract(both) / 0.99 : 0.0;
+ float h1 = hash11(seed * 53.9) - 0.5, h2 = hash11(seed * 67.3), h3 = hash11(seed * 79.1);
+ vec4 q = vec4(0.0);
+ if (form < 1.5) {
+ q.y = loose * (0.42 * sin(a.x * 0.09 + row * 1.7 + uTime * 0.011) + 0.2 * sin(a.x * 0.27 + row * 0.9)) + (h2 - 0.5) * 0.42 * loose;
+ q.x = loose * (h1 * 0.24 + 0.05 * sin(uTime * (0.15 + 0.2 * h3) + seed * 9.0));
+ q.z = loose * h1 * 0.22;
+ } else if (form > 3.5 && form < 4.5) {
+ float last = max(0.0, (n + 1.0) / max(alive, 1.0) - 0.88) / 0.12;
+ q.y = loose * (last * last * (6.0 + 34.0 * h2) + (h2 - 0.5) * 0.5); q.x = loose * h1 * 0.5;
+ }
+ if (scatter > 0.0 && (form < 1.5 || form > 3.5 && form < 4.5)) {
+ q.w = clamp(scatter * 1.5 - h3 * 0.75, 0.0, 1.0);
+ q.x += q.w * h1 * 30.0; q.y += q.w * (h2 * h2 * 40.0 - 7.0); q.z += q.w * h1 * 0.5;
+ }
+ return q;
+}
+float gAlone = 0.0, gLed = 0.0;
 vec2 spot(float seed, float k) { return vec2(hash11(seed * 13.7 + k * 7.31) - 0.5, hash11(seed * 5.9 + k * 3.17) - 0.5) * vec2(7.0, 6.0); }
 float mirrored(float form, float n, float x, vec4 g, vec4 h) {
  float per = form > 5.5 && form < 6.5 ? 4.0 : form > 4.5 ? max(h.y, 1.0) : 0.0;
  return per > 0.5 ? x - (2.0 * floor(n / per) - (g.x - 1.0)) * g.z : -x;
 }
-${ie}
+float gTurn = 0.0;
+vec4 gateOf(vec4 w, float code, vec2 a, float form, float alive, float seed, bool horse, vec4 g, vec4 h) {
+ float c = code - 2.0, every = floor(c / 60.0), r = c - every * 60.0, split = floor(r / 3.0 + 0.01) * 0.125 - 1.0, mode = r - 3.0 * floor(r / 3.0 + 0.01);
+ every *= 0.25;
+ float C = cos(w.z), S = sin(w.z), u = a.x * C - a.y * S - w.x, R = max(g.y, 1.0), k = split * w.y;
+ if (every > 0.0) u -= every * floor(u / every + 0.5);
+ float m = u < k ? -(k + w.y) : w.y - k;
+ vec2 d;
+ if (mode < 0.5) {
+ if (abs(u) >= w.y) return vec4(0.0);
+ float last = ceil(alive / max(h.x, 1.0)) - 1.0;
+ d.y = form > 0.5 && form < 1.5 ? last * g.w + floor(last / R) * 1.95 + 1.6 : R * g.w + 1.0; d.x = (m + d.y * S) / C;
+ } else if (mode < 1.5) d = vec2(m * C, -m * S);
+ else { float X = (ceil(alive / R) - 1.0) * 0.5 * g.z, side = a.x < split * X ? -1.0 : 1.0; d = vec2(side * (X + a.y) - a.x, X - side * a.x - a.y); gTurn = -side * PI * 0.5; }
+ float far = length(d);
+ return vec4(d, far, clamp((abs(w.w) - hash11(seed * 23.7) * ${B.late.toFixed(2)}) * (horse ? ${B.horse.toFixed(2)} : ${B.foot.toFixed(2)}) / max(far, 0.05), 0.0, 1.0));
+}
+${re}
 vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out float y) {
  float per = form > 5.5 && form < 6.5 ? 4.0 : form > 6.5 ? max(h.y, 1.0) : rigid ? 1.0 : 0.0, s = u7.y - a.y, side = a.x, turn = a.z;
  if (per > 0.5) {
@@ -150,21 +186,40 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
  if (off ? -n - 1.0 > u6.y - 0.5 || u3.z < 0.5 : n > u3.z - 0.5) return false;
  vec4 a = off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u0.w, n, seed, u3.z, u1, u4);
  if (a.w < -0.5) return false;
+ float both = U(7, row).w;
+ vec4 st = both != 0.0 ? stray(u0.w, off ? 0.0 : n, u3.z, seed, u0.w > 3.5 ? 0.0 : float(row), a.xy, both) : vec4(0.0);
+ gAlone = st.w;
  bool flipA = mod(u6.z, 2.0) > 0.5, flipB = u6.w > 0.5, rigid = mod(floor(u6.z * 0.5), 2.0) > 0.5;
  vec4 u7 = U(7, row);
  bool onA = mod(u7.z, 2.0) > 0.5, onB = u7.z > 1.5;
  float deck = -1e4, none;
+ if (onA) a.xyz += st.xyz;
  vec3 wa = onA ? onWay(u7, u0.w, n, a, u1, u4, rigid, deck) : vec3(0.0);
  if (flipA && !off) a.x = mirrored(u0.w, n, a.x, u1, u4);
+ vec4 gate = u3.y <= 0.0 && u6.w > 1.5 && !onA ? gateOf(u5, u6.w, a.xy, u0.w, u3.z, seed, u6.z > 3.5, u1, u4) : vec4(0.0);
+ if (!onA) a.xyz += st.xyz;
  vec2 pa = onA ? wa.xy - u0.xy : r2(a.xy, u0.z);
  float ya = onA ? wa.z : u0.z + a.z;
  vec2 p = pa;
  yaw = ya; rank = a.w;
+ if (gate.w > 0.0) {
+ vec2 d = r2(gate.xy, u0.z);
+ p += d * gate.w; yaw += gTurn * gate.w;
+ if (gate.w < 1.0 && gate.z > 0.3) {
+ float gone = gate.w * gate.z, left = gate.z - gone, wheel = u6.z > 3.5 ? min(4.0, gate.z * 0.4) : min(0.7, gate.z * 0.4), way = u5.w < 0.0 ? atan(-d.x, d.y) : atan(d.x, -d.y);
+ own = u5.w < 0.0 ? left : gone; moving = 1.0;
+ yaw = gone < wheel ? mixA(ya, way, gone / wheel) : left < wheel ? mixA(ya + gTurn, way, left / wheel) : way;
+ }
+ }
  if (u3.y > 0.0) {
  vec4 b = off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u3.x, n, seed, u3.z, u1, u4);
  if (b.w < -0.5) return false;
+ vec4 sb = both != 0.0 ? stray(u3.x, off ? 0.0 : n, u3.z, seed, u3.x > 3.5 ? 0.0 : float(row), b.xy, both) : vec4(0.0);
+ gAlone = mix(gAlone, sb.w, u3.y);
+ if (onB) b.xyz += sb.xyz;
  vec3 wb = onB ? onWay(u7, u3.x, n, b, u1, u4, rigid, none) : vec3(0.0);
  if (flipB && !off) b.x = mirrored(u3.x, n, b.x, u1, u4);
+ if (!onB) b.xyz += sb.xyz;
  vec2 pb = onB ? wb.xy - u0.xy : u5.yz + r2(b.xy, u5.x);
  float yb = onB ? wb.z : u5.x + b.z;
  if (rigid) {
@@ -195,8 +250,34 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
  } else yaw = mixA(ya, yb, smoothstep(delay, delay + (u6.z > 3.5 ? 7.0 : 1.6), tau));
  if (pr > 0.5) rank = b.w;
  }
+ if (!off && both < 0.0 && u3.y <= 0.0 && u0.w < 0.5 && u1.y > 2.5 && a.w > 0.5 && a.w < 2.5) {
+ float file = floor(n / u1.y), lot = mod(file * file * 7.0 + file * 73.0 + float(row) * 151.0, ${V.of}.0);
+ if (lot < ${V.lots}.0) {
+ const float GO = ${V.go}.0, HOME = ${V.go+V.rest}.0, BACK = ${V.back}.0, FAR = ${V.far}.0;
+ float c = mod(uTime + lot * ${(V.every/V.lots).toFixed(6)}, ${V.every}.0);
+ if (c < HOME + BACK) {
+ float fr = fract(-both); bool last = fr > 0.4999, goesOut = c < GO;
+ float leave = (last ? fr - 0.5 : fr) / 0.49, w = goesOut ? c / GO : clamp((c - HOME) / BACK, 0.0, 1.0), e = w * w * (3.0 - 2.0 * w);
+ float v = 6.0 * w * (1.0 - w) * FAR / (goesOut ? GO : -BACK);
+ e = (goesOut ? e : 1.0 - e) * leave;
+ float by = min(1.0, e * 14.0), tr = PI * smoothstep(0.05, 0.3, v) * (last ? smoothstep(0.8, 1.0, leave) : 1.0);
+ p += r2(vec2((a.w < 1.5 ? -0.2 : 0.2) * by, FAR * e - (a.w - 1.0) * u1.w * by), u0.z);
+ yaw += tr; own += (tr > 1.6 ? 1.0 : -1.0) * FAR * e; moving = abs(v) > 0.08 && e > 0.001 ? 1.0 : 0.0;
+ if (by > 0.3) gLed = goesOut && !last ? (a.w < 1.5 ? 1.0 : 2.0) : 3.0;
+ }
+ }
+ }
+ if (!off && u2.x > 7.5) {
+ float h1 = hash11(seed * 83.9), h2 = hash11(seed * 97.1);
+ p += r2(vec2(0.34 * sin(uTime * (0.22 + 0.3 * h1) + h2 * 40.0), 0.4 + 0.42 * sin(uTime * (0.3 + 0.35 * h2) + h1 * 40.0) + a.w * (0.25 + 1.5 * h1 * h2)) * smoothstep(0.0, 6.0, uTime - u3.w) * (1.0 - smoothstep(${57 .toFixed(1)}, ${65 .toFixed(1)}, uTime - u3.w)), u0.z);
+ }
+ if (u2.x > 2.1 && u2.x < 2.4) {
+ float since = uTime - u3.w - hash11(seed * 61.7) * 2.5;
+ yaw += (hash11(seed * 47.9) < 0.5 ? 1.0 : -1.0) * PI * (smoothstep(0.0, 1.4, since) - smoothstep(${130 .toFixed(1)}, ${131.4.toFixed(1)}, since));
+ moving = since > ${130 .toFixed(1)} ? 0.0 : 1.0;
+ }
  if (u6.x > 1.0) {
- bool out_ = u2.x > 6.5;
+ bool out_ = u2.x > 6.5 && u2.x < 7.5;
  float amp = out_ ? 1.0 : abs(u0.w - 3.0) < 0.5 ? 1.0 - u3.y : u3.y;
  float P = u6.x, t = uTime + hash11(seed * 4.7) * P, k = floor(t / P), c = t - k * P;
  vec2 s0 = spot(seed, k), s1 = spot(seed, k + 1.0);
@@ -216,8 +297,8 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
  yaw += (hash11(seed * 13.1) - 0.5) * 0.05;
  return true;
 }
-${ce}
-`,be=`
+${oe}
+`,Me=`
 uniform vec3 uEye;
 uniform vec3 uLod;
 uniform vec4 uCuts;
@@ -234,16 +315,16 @@ void fadeOf(vec4 s, vec3 at) {
  vFade = smoothstep(T - W, T + W, length(at - uLod));
  vFadeMode = mod(code, 2.0) > 0.5 ? 1.0 : 2.0;
 }
-`,xe=`
+`,Ne=`
 ${Z}
-${be}
+${Me}
 attribute float bone;
 attribute float part;
 attribute vec2 tint;
 varying float vOpen;
 varying vec4 vOwn;
 attribute vec4 aSlot;
-${ye}
+${je}
 varying vec3 vN;
 varying vec3 vW;
 varying float vPart;
@@ -276,7 +357,7 @@ void main() {
  bool run = gait > 2.5 && gait < 3.5;
  bool goes = unitWalks || walking > 0.5;
  float step = max(u2.z, 0.3);
- float dist = (unitWalks ? u2.y : 0.0) + own;
+ float dist = (unitWalks ? (gait > 2.1 && gait < 2.4 ? -u2.y : u2.y) : 0.0) + own;
  float lag = u4.w > 0.5 || !unitWalks ? hash11(seed * 5.3) : hash11(seed * 5.3) * 0.03;
  float ph = dist / (2.0 * step) + lag;
  float beta = run ? 0.38 : 0.62, lift = run ? 0.2 : 0.09;
@@ -286,19 +367,24 @@ void main() {
  float idle = gait > 5.5 && gait < 6.5 ? 1.0 : 0.0;
  float shift = idle * (hash11(seed * 8.1) - 0.5) * 0.16;
  if (!goes) { fL = vec2(-max(0.0, shift), 0.0); fR = vec2(-max(0.0, -shift), 0.0); }
- float L1 = ${j.hipL[1]-j.kneeL[1]}, L2 = ${j.kneeL[1]-j.ankleL[1]}, reach = (L1 + L2) * 0.985;
- float hipY = ${j.hipL[1]};
- if (goes) {
+ bool melee = gait > 7.5 && gait < 8.5 && walking < 0.5;
+ float turnOf = fract(uTime / (1.7 + 1.1 * hash11(seed * 33.1)) + hash11(seed * 71.3));
+ float thrust = melee ? smoothstep(0.0, 0.16, turnOf) * (1.0 - smoothstep(0.3, 0.62, turnOf)) * (rank < 0.5 ? 1.0 : 0.3) : 0.0;
+ if (melee) { fL = vec2(-0.24 - 0.14 * thrust, 0.0); fR = vec2(0.26, 0.0); }
+ float L1 = ${M.hipL[1]-M.kneeL[1]}, L2 = ${M.kneeL[1]-M.ankleL[1]}, reach = (L1 + L2) * 0.985;
+ float hipY = ${M.hipL[1]};
+ if (goes || melee) {
  float hL = fL.y < 1e-4 ? sqrt(max(0.0, reach * reach - fL.x * fL.x)) : 9.0, hR = fR.y < 1e-4 ? sqrt(max(0.0, reach * reach - fR.x * fR.x)) : 9.0;
  float h = min(hL, hR);
- hipY = ${j.ankleL[1]} + (h > 8.0 ? reach * 0.995 : h);
- } else hipY = ${j.ankleL[1]} + reach;
- float bob = hipY - ${j.hipL[1]};
- float lean = run ? 0.28 : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
+ hipY = ${M.ankleL[1]} + (h > 8.0 ? reach * 0.995 : h);
+ } else hipY = ${M.ankleL[1]} + reach;
+ float bob = hipY - ${M.hipL[1]};
+ float lean = gLed > 0.5 && gLed < 1.5 ? 0.24 : run ? 0.28 : melee ? 0.1 + 0.22 * thrust : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
+ if (melee) yaw += 0.3 * (hash11(seed * 55.7) - 0.5) + 0.12 * sin(uTime * 0.9 + seed * 40.0);
  if (!goes) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
  float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
  float carry = hash11(seed * 2.9);
- float mp = run ? 1.0 : gait > 5.5 && gait < 6.5 ? 4.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0;
+ float mp = run || melee ? 1.0 : gait > 5.5 && gait < 6.5 ? 4.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0;
  if (u4.w > 0.5 && unitWalks && !run) mp = carry < 0.55 ? 0.0 : carry < 0.85 ? 6.0 : 7.0;
  float flash = 0.0, ram = 0.0;
  if (gait > 3.5 && gait < 4.5) {
@@ -307,35 +393,38 @@ void main() {
  else if (tau < 2.4) { mp = 2.0; flash = smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.36, tau)); }
  else { mp = 3.0; ram = sin(tau * 3.4); }
  }
- if (gait > 6.5) {
+ if (gait > 6.5 && gait < 7.5) {
  float P = max(u6.x, 10.0), c = mod(uTime + hash11(seed * 4.7) * P, P);
  if (walking > 0.5) mp = 7.0;
  else if (c < 2.4) { mp = 2.0; flash = smoothstep(1.2, 1.24, c) * (1.0 - smoothstep(1.24, 1.36, c)); }
  else if (c < 20.0) { mp = 3.0; ram = sin(c * 3.4); }
  else mp = carry < 0.5 ? 0.0 : 6.0;
  }
+ if (gAlone > 0.35 && unitWalks) mp = mp > 0.5 && mp < 1.5 ? 7.0 : mp;
+ if (gait > 2.1 && gait < 2.4) mp = carry < 0.7 ? 7.0 : 6.0;
+ if (gLed > 0.5) { mp = gLed < 1.5 ? 7.0 : gLed < 2.5 ? 0.0 : 7.0; flash = 0.0; ram = 0.0; }
  if (slotKind(aSlot) > 3.5 && !run) { mp = 6.0; flash = 0.0; ram = 0.0; }
  if (bare && abs(uBare.z - ${T.carried.toFixed(1)}) < 0.5) { mp = 8.0; flash = 0.0; ram = 0.0; }
  float work = gait > 4.5 && gait < 5.5 ? sin((uTime - u3.w) * 2.2 + seed * 6.0) : 0.0;
  for (int side = 0; side < 2; side++) {
  bool left = side == 0;
- if (!(b == (left ? ${N.thighL} : ${N.thighR}) || b == (left ? ${N.shinL} : ${N.shinR}) || b == (left ? ${N.footL} : ${N.footR}))) continue;
+ if (!(b == (left ? ${P.thighL} : ${P.thighR}) || b == (left ? ${P.shinL} : ${P.shinR}) || b == (left ? ${P.footL} : ${P.footR}))) continue;
  vec2 f = left ? fL : fR;
- vec2 a = ik2(vec2(hipY, 0.0), vec2(${j.ankleL[1]} + f.y, f.x), L1, L2, false);
- float x = left ? ${j.hipL[0]} : ${j.hipR[0]};
- vec3 hip = vec3(x, ${j.hipL[1]}, 0.0), knee = vec3(x, ${j.kneeL[1]}, 0.0), ankle = vec3(x, ${j.ankleL[1]}, 0.0);
- if (b == (left ? ${N.footL} : ${N.footR})) {
+ vec2 a = ik2(vec2(hipY, 0.0), vec2(${M.ankleL[1]} + f.y, f.x), L1, L2, false);
+ float x = left ? ${M.hipL[0]} : ${M.hipR[0]};
+ vec3 hip = vec3(x, ${M.hipL[1]}, 0.0), knee = vec3(x, ${M.kneeL[1]}, 0.0), ankle = vec3(x, ${M.ankleL[1]}, 0.0);
+ if (b == (left ? ${P.footL} : ${P.footR})) {
  float s = fract(left ? ph : ph + 0.5), u = goes && s >= beta ? (s - beta) / (1.0 - beta) : 0.0;
  limb(p, n, ankle, -a.y + (goes ? -0.5 * sin(PI * u) * (1.0 - u) : 0.0));
  }
- if (b != (left ? ${N.thighL} : ${N.thighR})) limb(p, n, knee, a.y - a.x);
+ if (b != (left ? ${P.thighL} : ${P.thighR})) limb(p, n, knee, a.y - a.x);
  limb(p, n, hip, a.x);
  p.y += bob;
  }
  bool off = slotKind(aSlot) > 2.5 && slotKind(aSlot) < 3.5;
  vec3 mt; float ma, mr = 0.0, twist = 0.0, gL = 0.0, gR = 0.0;
  if (mp < 0.5) { ma = 0.16 + (hash11(seed * 7.7) - 0.5) * 0.07; mt = vec3(-0.25, 0.8, -0.04); mr = -0.08 + (hash11(seed * 8.8) - 0.5) * 0.05; }
- else if (mp < 1.5) { ma = -1.33; mt = vec3(0.13, 1.0, 0.2); twist = 0.4; gL = 0.72; gR = 0.39; }
+ else if (mp < 1.5) { ma = -1.33; mt = vec3(0.13, 1.0, 0.2); twist = 0.4; gL = 0.72; gR = 0.39; if (melee) { mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); ma += 0.12 * thrust; mr = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust); if (rank > 0.5) { ma += 0.5; mt.y += 0.06; } } }
  else if (mp < 2.5) { ma = -1.53; mt = vec3(0.115, 1.41, 0.0); twist = 0.62; gL = 0.66; gR = 0.39; }
  else if (mp < 3.5) { ma = -0.07; mt = vec3(0.0, 0.02, -0.26); gL = 1.02; }
  else if (mp < 4.5) { ma = 0.04 + (hash11(seed * 6.6) - 0.5) * 0.08; mt = vec3(0.275, 0.02, -0.06); gR = 0.92; }
@@ -343,7 +432,7 @@ void main() {
  else { ma = 0.08; mt = vec3(0.3, 0.5, 0.06); mr = -0.06; gR = mp < 7.5 ? 0.42 : 0.0; }
  float swing = goes ? (fR.x - fL.x) / max(d, 0.1) : 0.0;
  vec3 aL = vec3(-swing * 0.4, 0.15, 0.0), aR = vec3(-swing * 0.45, 0.2 + abs(swing) * 0.2, 0.0);
- vec3 sL = vec3(${j.shoulderL[0]}, ${j.shoulderL[1]}, 0.0), sR = vec3(${j.shoulderR[0]}, ${j.shoulderR[1]}, 0.0);
+ vec3 sL = vec3(${M.shoulderL[0]}, ${M.shoulderL[1]}, 0.0), sR = vec3(${M.shoulderR[0]}, ${M.shoulderR[1]}, 0.0);
  vec3 toL = ry(sL, twist), toR = ry(sR, twist);
  bool lowL = true, lowR = true;
  if (mp < 0.5) aL = armTo(vec3(-0.262, 0.835, -0.045) - toL, -1.0, true);
@@ -360,21 +449,23 @@ void main() {
  if (run) { aR = vec3(2.05 + 0.12 * sin(ph * 6.2831853), 0.25, 0.0); sw = aR.x + aR.y - PI; } else aR = vec3(0.2, 1.25, 0.0);
  flash = 0.0;
  }
- bool armL = b == ${N.upperArmL} || b == ${N.foreArmL}, armR = b == ${N.upperArmR} || b == ${N.foreArmR};
- if (b == ${N.foreArmL}) limb(p, n, vec3(${j.elbowL[0]}, ${j.elbowL[1]}, 0.0), aL.y);
- if (b == ${N.foreArmR}) limb(p, n, vec3(${j.elbowR[0]}, ${j.elbowR[1]}, 0.0), aR.y);
+ if (gLed > 0.5 && gLed < 1.5) { lowL = false; aL = armTo(vec3(-0.42, 1.47, 0.05) - toL, -1.0, false); }
+ else if (gLed > 1.5 && gLed < 2.5) { lowR = true; aR = armTo(vec3(0.34, 1.05, 0.12) - toR, 1.0, true); }
+ bool armL = b == ${P.upperArmL} || b == ${P.foreArmL}, armR = b == ${P.upperArmR} || b == ${P.foreArmR};
+ if (b == ${P.foreArmL}) limb(p, n, vec3(${M.elbowL[0]}, ${M.elbowL[1]}, 0.0), aL.y);
+ if (b == ${P.foreArmR}) limb(p, n, vec3(${M.elbowR[0]}, ${M.elbowR[1]}, 0.0), aR.y);
  if (armL || armR) {
  vec3 from = armL ? sL : sR, turn = armL ? aL : aR;
  limb(p, n, from, turn.x);
  if (armL ? lowL : lowR) limbZ(p, n, from, turn.z); else limbY(p, n, from, turn.z);
  p += (armL ? toL : toR) - from;
  }
- if (b == ${N.torso}) { p = ry(p, twist); n = ry(n, twist); }
- if (b == ${N.musket} && off) {
- vec3 e = vec3(${j.elbowR[0]}, ${j.elbowR[1]}, 0.0), sh = vec3(${j.shoulderR[0]}, ${j.shoulderR[1]}, 0.0);
- vec3 hand = rx(rx(vec3(${j.elbowR[0]}, 0.83, -0.035) - e, aR.y) + e - sh, aR.x) + sh;
+ if (b == ${P.torso}) { p = ry(p, twist); n = ry(n, twist); }
+ if (b == ${P.musket} && off) {
+ vec3 e = vec3(${M.elbowR[0]}, ${M.elbowR[1]}, 0.0), sh = vec3(${M.shoulderR[0]}, ${M.shoulderR[1]}, 0.0);
+ vec3 hand = rx(rx(vec3(${M.elbowR[0]}, 0.83, -0.035) - e, aR.y) + e - sh, aR.x) + sh;
  p = rx(p, sw) + hand; n = rx(n, sw);
- } else if (b == ${N.musket}) {
+ } else if (b == ${P.musket}) {
  if (mp > 4.5 && mp < 5.5) { p *= 0.0; }
  else {
  bool fl = part > ${w.flash-.5} && part < ${w.flash+.5};
@@ -383,11 +474,11 @@ void main() {
  p = rz(rx(p, ma), mr) + mt; n = rz(rx(n, ma), mr);
  }
  }
- if (b == ${N.rammer}) {
+ if (b == ${P.rammer}) {
  if (!rams) p *= 0.0; else { p = rx(p, -ra) + rt; n = rx(n, -ra); }
  }
- if (b == ${N.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0));
- if (b == ${N.head} && !goes && (gait < .5 || idle > .5) && distance(at, uEye) < 60.) {
+ if (b == ${P.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0));
+ if (b == ${P.head} && !goes && (gait < .5 || idle > .5) && distance(at, uEye) < 60.) {
  float pace = hash11(seed * 3.3);
  float look = sin(uTime * (.26 + .19 * pace) + seed * 40.);
  float turn = look * smoothstep(.76, .94, abs(look));
@@ -395,10 +486,12 @@ void main() {
  limbY(p, n, neck, turn * (.17 + .22 * idle));
  limb(p, n, neck, .009 * breath - .045 * abs(turn));
  }
- bool upper = b == ${N.torso} || b == ${N.head} || b == ${N.tails} || (b >= ${N.upperArmL} && b <= ${N.musket});
- if (upper || b == ${N.root}) {
+ if (b == ${P.head} && gAlone > 0.35 && goes) limbY(p, n, vec3(0., 1.47, 0.), (hash11(seed * 9.1) < 0.5 ? 1.0 : -1.0) * smoothstep(0.55, 0.85, sin(uTime * 0.5 + seed * 50.0)) * 1.1);
+ if (b == ${P.head} && gLed > 0.5 && gLed < 1.5) limb(p, n, vec3(0., 1.47, 0.), -0.3);
+ bool upper = b == ${P.torso} || b == ${P.head} || b == ${P.tails} || (b >= ${P.upperArmL} && b <= ${P.musket});
+ if (upper || b == ${P.root}) {
  if (upper) {
- if (b == ${N.torso} && p.y > 1.05) p.z *= 1.0 + 0.018 * breath * smoothstep(1.05, 1.3, p.y);
+ if (b == ${P.torso} && p.y > 1.05) p.z *= 1.0 + 0.018 * breath * smoothstep(1.05, 1.3, p.y);
  p.y += 0.0035 * breath * smoothstep(1.0, 1.4, p.y);
  p = rx(p - vec3(0.0, 0.95, 0.0), -lean) + vec3(0.0, 0.95, 0.0); n = rx(n, -lean);
  }
@@ -416,16 +509,16 @@ void main() {
  vTone = 0.9 + 0.2 * hash11(seed * 31.7);
  fadeOf(aSlot, at);
  gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
-}`,Se=`
+}`,Pe=`
 ${Z}
-${be}
+${Me}
 attribute float bone;
 attribute float part;
 attribute vec2 tint;
 varying float vOpen;
 varying vec4 vOwn;
 attribute vec4 aSlot;
-${ye}
+${je}
 varying vec3 vN;
 varying vec3 vW;
 varying float vPart;
@@ -443,7 +536,7 @@ void main() {
  int b = int(bone + 0.5);
  vec3 n = normal, p = shaven(position, n, tint.y, seed);
  bool team = abs(U(0, row).w - 6.0) < 0.5;
- if (team && mod(aSlot.y, 2.0) > 0.5 && (b == ${N.seat} || b == ${N.torso} || b == ${N.head} || (b >= ${N.upperArmL} && b <= ${N.musket}))) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+ if (team && mod(aSlot.y, 2.0) > 0.5 && (b == ${P.seat} || b == ${P.torso} || b == ${P.head} || (b >= ${P.upperArmL} && b <= ${P.musket}))) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
  bool goes = (gait > 0.5 && gait < 3.5) || walking > 0.5;
  float g = walking > 0.5 && gait < 0.5 ? 1.0 : gait;
  float beta = g < 1.5 ? 0.62 : g < 2.5 ? 0.45 : g < 3.5 ? 0.3 : 0.6;
@@ -456,9 +549,9 @@ void main() {
  float bob = goes ? (g > 2.5 ? 0.05 * sin(6.2831853 * (ph - 0.35)) : g > 1.5 ? 0.03 * abs(sin(6.2831853 * ph)) : 0.012 * sin(12.566 * ph)) : 0.0;
  float nod = goes ? (g < 1.5 ? 0.06 * sin(12.566 * ph) : g > 2.5 ? 0.09 * sin(6.2831853 * (ph + 0.1)) : 0.02 * sin(12.566 * ph)) : 0.04 * sin(uTime * 0.3 + seed * 20.0) - 0.03;
  vec3 piv = vec3(0.0, 1.25, 0.0);
- if (b >= ${N.legFL} && b <= ${N.legHRlow} || b >= ${N.hoofFL} && b <= ${N.hoofHR}) {
- int leg = b >= ${N.hoofFL} ? b - ${N.hoofFL} : (b - ${N.legFL}) / 2;
- bool low = b < ${N.hoofFL} && ((b - ${N.legFL}) - leg * 2) == 1, hoof = b >= ${N.hoofFL};
+ if (b >= ${P.legFL} && b <= ${P.legHRlow} || b >= ${P.hoofFL} && b <= ${P.hoofHR}) {
+ int leg = b >= ${P.hoofFL} ? b - ${P.hoofFL} : (b - ${P.legFL}) / 2;
+ bool low = b < ${P.hoofFL} && ((b - ${P.legFL}) - leg * 2) == 1, hoof = b >= ${P.hoofFL};
  bool fore = leg < 2;
  float o = leg == 0 ? off.x : leg == 1 ? off.y : leg == 2 ? off.z : off.w;
  float s = fract(ph - o);
@@ -479,34 +572,34 @@ void main() {
  limb(p, n, P0, tu);
  p += P1 - P0;
  } else {
- if (b == ${N.hhead}) limb(p, n, vec3(0.0, 1.8, -1.0), nod * 0.6);
- if (b == ${N.neck} || b == ${N.hhead}) limb(p, n, vec3(0.0, 1.36, -0.58), nod);
- if (b == ${N.tail}) limb(p, n, vec3(0.0, 1.36, 0.86), -0.35 * (g > 1.5 && goes ? 1.0 : 0.2) + 0.08 * sin(uTime * 0.8 + seed * 9.0));
+ if (b == ${P.hhead}) limb(p, n, vec3(0.0, 1.8, -1.0), nod * 0.6);
+ if (b == ${P.neck} || b == ${P.hhead}) limb(p, n, vec3(0.0, 1.36, -0.58), nod);
+ if (b == ${P.tail}) limb(p, n, vec3(0.0, 1.36, 0.86), -0.35 * (g > 1.5 && goes ? 1.0 : 0.2) + 0.08 * sin(uTime * 0.8 + seed * 9.0));
  float charge = goes && g > 2.5 ? 1.0 : 0.0;
- if (b == ${N.foreArmR}) limb(p, n, vec3(0.22, 1.88, 0.05), 0.9 + charge * 0.4);
- if (b == ${N.upperArmR} || b == ${N.foreArmR}) limb(p, n, vec3(0.2, 2.15, 0.05), 0.3 + charge * 1.0);
- if (b == ${N.foreArmL}) limb(p, n, vec3(-0.22, 1.88, 0.05), 1.25 + charge * 0.2);
- if (b == ${N.upperArmL} || b == ${N.foreArmL}) limb(p, n, vec3(-0.2, 2.15, 0.05), 0.12 + charge * 0.3);
- if (b == ${N.musket}) {
+ if (b == ${P.foreArmR}) limb(p, n, vec3(0.22, 1.88, 0.05), 0.9 + charge * 0.4);
+ if (b == ${P.upperArmR} || b == ${P.foreArmR}) limb(p, n, vec3(0.2, 2.15, 0.05), 0.3 + charge * 1.0);
+ if (b == ${P.foreArmL}) limb(p, n, vec3(-0.22, 1.88, 0.05), 1.25 + charge * 0.2);
+ if (b == ${P.upperArmL} || b == ${P.foreArmL}) limb(p, n, vec3(-0.2, 2.15, 0.05), 0.12 + charge * 0.3);
+ if (b == ${P.musket}) {
  vec3 e = vec3(0.22, 1.88, 0.05), sh = vec3(0.2, 2.15, 0.05), t = rx(rx(vec3(0.225, 1.6, 0.03) - e, 0.9 + charge * 0.4) + e - sh, 0.3 + charge) + sh;
  float a = charge > 0.5 ? -1.4 : -0.1;
  p = rx(p, a) + t; n = rx(n, a);
  }
- if (b == ${N.torso} || b == ${N.head} || (b >= ${N.upperArmL} && b <= ${N.musket})) { p = rx(p - vec3(0.0, 1.7, 0.05), -0.16 * charge) + vec3(0.0, 1.7, 0.05); n = rx(n, -0.16 * charge); }
+ if (b == ${P.torso} || b == ${P.head} || (b >= ${P.upperArmL} && b <= ${P.musket})) { p = rx(p - vec3(0.0, 1.7, 0.05), -0.16 * charge) + vec3(0.0, 1.7, 0.05); n = rx(n, -0.16 * charge); }
  p = rx(p - piv, pitch) + piv; n = rx(n, pitch);
  p.y += bob;
  }
  vec3 w = ry(p, yaw) + at;
  vN = ry(n, yaw);
  vW = w;
- vPart = part; vOpen = tint.x; vOwn = b == ${N.head} || (part > ${w.skin-.5} && part < ${w.skin+.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
+ vPart = part; vOpen = tint.x; vOwn = b == ${P.head} || (part > ${w.skin-.5} && part < ${w.skin+.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
  vRow = u2.w;
- vNap = b == ${N.torso} || b == ${N.head} || b >= ${N.upperArmL} && b <= ${N.foreArmR} ? vec4(position - vec3(0.0, 0.76, 0.05), float(b)) : vec4(position, float(b));
+ vNap = b == ${P.torso} || b == ${P.head} || b >= ${P.upperArmL} && b <= ${P.foreArmR} ? vec4(position - vec3(0.0, 0.76, 0.05), float(b)) : vec4(position, float(b));
  vFlash = 0.0;
  vTone = 0.85 + 0.3 * hash11(seed * 31.7);
  fadeOf(aSlot, at);
  gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
-}`,Ce=`
+}`,Fe=`
 ${Z}
 varying float vFade;
 varying float vFadeMode;
@@ -536,10 +629,10 @@ void main() {
  float back = firing * (tau < 0.5 ? 1.15 * (1.0 - exp(-tau * 14.0)) : 1.15 * (1.0 - smoothstep(6.0, 11.0, tau)));
  if (part > ${w.flash-.5} && part < ${w.flash+.5}) { vec3 m = vec3(0.0, ${O.axis.toFixed(2)}, ${O.flash.toFixed(2)}); p = m + (p - m) * flash * 1.6; }
  float dir = U(4, row).w > 0.5 ? -1.0 : 1.0, went = (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) + own;
- bool low = b == ${N.lwheel};
- if (low || b == ${N.wheel}) {
+ bool low = b == ${P.lwheel};
+ if (low || b == ${P.wheel}) {
  float r = low ? ${O.low.toFixed(3)} : ${O.wheel.toFixed(3)}, a = ((low ? 0.0 : back) - dir * went) / r;
- vec3 c = vec3(0.0, r, low ? ${M.toFixed(2)} : 0.0);
+ vec3 c = vec3(0.0, r, low ? ${N.toFixed(2)} : 0.0);
  p = rx(p - c, a) + c; n = rx(n, a);
  }
  if (position.z < 4.5) p.z += back;
@@ -547,14 +640,14 @@ void main() {
  vN = ry(n, yaw);
  vW = w;
  vPart = part; vOpen = tint.x;
- vOwn = b == ${N.barrel} && part > ${w.metal-.5} && part < ${w.metal+.5} ? vec4(0.62, 0.44, 0.2, 0.75) : vec4(0.0);
+ vOwn = b == ${P.barrel} && part > ${w.metal-.5} && part < ${w.metal+.5} ? vec4(0.62, 0.44, 0.2, 0.75) : vec4(0.0);
  vRow = u2.w;
  vNap = vec4(position, float(b));
  vFlash = flash;
  vTone = 1.0;
  vFade = 0.0; vFadeMode = 0.0;
  gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
-}`,we=`
+}`,Ie=`
 ${Z}
 varying float vFade;
 varying float vFadeMode;
@@ -587,12 +680,12 @@ void main() {
  p.y += 0.3 * fall; p.x += sgn * 0.0;
  } else {
  if (part > ${w.flash-.5} && part < ${w.flash+.5}) p *= 0.0;
- else if (b == ${N.musket}) { float dir = aWho.y > 0.5 ? -1.0 : 1.0; p = vec3(0.4 + p.x, 0.03 + p.z * 0.4, dir * (p.y - 0.25)); n = vec3(n.x, n.z, n.y); }
+ else if (b == ${P.musket}) { float dir = aWho.y > 0.5 ? -1.0 : 1.0; p = vec3(0.4 + p.x, 0.03 + p.z * 0.4, dir * (p.y - 0.25)); n = vec3(n.x, n.z, n.y); }
  else {
  float spread = (hash11(seed * 3.3) - 0.2) * fall;
- if (b == ${N.upperArmL} || b == ${N.foreArmL}) { p = rz(p - vec3(${j.shoulderL[0]}, ${j.shoulderL[1]}, 0.0), -spread * 1.4) + vec3(${j.shoulderL[0]}, ${j.shoulderL[1]}, 0.0); n = rz(n, -spread * 1.4); }
- if (b == ${N.upperArmR} || b == ${N.foreArmR}) { p = rz(p - vec3(${j.shoulderR[0]}, ${j.shoulderR[1]}, 0.0), spread * 1.1) + vec3(${j.shoulderR[0]}, ${j.shoulderR[1]}, 0.0); n = rz(n, spread * 1.1); }
- if (b == ${N.thighL} || b == ${N.shinL} || b == ${N.footL}) { p = rz(p - vec3(${j.hipL[0]}, ${j.hipL[1]}, 0.0), -0.15 * fall) + vec3(${j.hipL[0]}, ${j.hipL[1]}, 0.0); }
+ if (b == ${P.upperArmL} || b == ${P.foreArmL}) { p = rz(p - vec3(${M.shoulderL[0]}, ${M.shoulderL[1]}, 0.0), -spread * 1.4) + vec3(${M.shoulderL[0]}, ${M.shoulderL[1]}, 0.0); n = rz(n, -spread * 1.4); }
+ if (b == ${P.upperArmR} || b == ${P.foreArmR}) { p = rz(p - vec3(${M.shoulderR[0]}, ${M.shoulderR[1]}, 0.0), spread * 1.1) + vec3(${M.shoulderR[0]}, ${M.shoulderR[1]}, 0.0); n = rz(n, spread * 1.1); }
+ if (b == ${P.thighL} || b == ${P.shinL} || b == ${P.footL}) { p = rz(p - vec3(${M.hipL[0]}, ${M.hipL[1]}, 0.0), -0.15 * fall) + vec3(${M.hipL[0]}, ${M.hipL[1]}, 0.0); }
  float sgn = aWho.y > 0.5 ? -1.0 : 1.0, a = sgn * 1.5707963 * fall;
  p = rx(p, a); n = rx(n, a);
  p.y += (aWho.y > 0.5 ? 0.12 : 0.14) * fall;
@@ -604,14 +697,14 @@ void main() {
  w = vec3(xz.x, ground(aBody.xy) + w.y, xz.y);
  vN = ry(n, aBody.z);
  vW = w;
- vPart = part; vOpen = tint.x; vOwn = aWho.w < 0.5 || b == ${N.head} || (part > ${w.skin-.5} && part < ${w.skin+.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
+ vPart = part; vOpen = tint.x; vOwn = aWho.w < 0.5 || b == ${P.head} || (part > ${w.skin-.5} && part < ${w.skin+.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
  vRow = aWho.x;
  vNap = vec4(position, float(b) + (tint.y > 4.5 ? floor(tint.y + 0.5) * 100.0 : 0.0));
  vFlash = 0.0;
  vTone = 0.82 + 0.15 * hash11(seed * 31.7);
  vFade = 0.0; vFadeMode = 0.0;
  gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
-}`,Te=`
+}`,Le=`
 uniform sampler2D uPalette;
 uniform vec3 uSun;
 uniform vec3 uSunColour;
@@ -620,7 +713,7 @@ uniform vec3 uGround;
 uniform vec3 uFog;
 uniform float uFogDensity;
 uniform vec3 uEye;
-${v}
+${_}
 uniform sampler2D uShade;
 uniform vec4 uHRect;
 uniform float uShadeOn;
@@ -634,7 +727,7 @@ varying float vFlash;
 varying float vTone;
 varying float vFade;
 varying float vFadeMode;
-${S(N,w)}
+${S(P,w)}
 float bayer4(vec2 p) {
  int x = int(mod(p.x, 4.0)), y = int(mod(p.y, 4.0)), i = x + y * 4;
  float m[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
@@ -651,10 +744,10 @@ void main() {
  vec3 base = pc.rgb;
  if (pc.a < 0.25) base = vec3(0.44, 0.42, 0.39);
  if (vOwn.w > 0.5) base = vOwn.rgb;
- if (vNap.w > ${N.barrel-.5} && vNap.w < ${N.wheel+.5} && vPart > ${w.steel-.5} && vPart < ${w.steel+.5}) base *= 0.55;
+ if (vNap.w > ${P.barrel-.5} && vNap.w < ${P.wheel+.5} && vPart > ${w.steel-.5} && vPart < ${w.steel+.5}) base *= 0.55;
  base *= vTone;
  vec3 n = normalize(vN);
-${k(N,w)} float sun = max(dot(n, uSun), 0.0);
+${k(P,w)} float sun = max(dot(n, uSun), 0.0);
  vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
  float open = 0.3 + 0.7 * vOpen, d = length(vW - uEye);
  vec3 v = (uEye - vW) / max(d, 1e-3), light = uSunColour * sunShadow(vW + vN * 0.08) * sunlit(vW.xz);
@@ -668,7 +761,7 @@ ${k(N,w)} float sun = max(dot(n, uSun), 0.0);
  vec3 r = reflect(-v, n);
  vec3 sky = mix(uGround * 0.4, uSky * (0.85 + 0.6 * max(r.y, 0.0)), smoothstep(-0.12, 0.22, r.y));
  vec3 bright = base * (0.25 * amb + 1.15 * sky) * open + light * (pow(h, 60.0) * (0.35 + base) * 1.4 + 0.25 * sun * base);
- col = mix(col, bright, (worsted ? 0.35 : brass > 0.01 ? 0.85 * brass : part == ${w.steel} && vNap.w > ${N.barrel-.5} && vNap.w < ${N.wheel+.5} ? 0.4 : 0.85) * near); 
+ col = mix(col, bright, (worsted ? 0.35 : brass > 0.01 ? 0.85 * brass : part == ${w.steel} && vNap.w > ${P.barrel-.5} && vNap.w < ${P.wheel+.5} ? 0.4 : 0.85) * near); 
  } else {
  bool hide = vOwn.w > 0.5, leather = part == ${w.boots} && !hide;
  col += near * open * (light * (hide ? 0.13 * pow(h, 18.0) : leather ? 0.2 * pow(h, 34.0) : 0.0) + uSky * edge * (hide ? 0.12 : leather ? 0.14 : 0.07));
@@ -678,7 +771,7 @@ ${k(N,w)} float sun = max(dot(n, uSun), 0.0);
  if (vPart > ${w.flash-.5} && vPart < ${w.flash+.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
  col = inAir(col, vW, d);
  gl_FragColor = vec4(col, 1.0);
-}`,Ee=`
+}`,Re=`
 ${Z}
 attribute vec4 aSlot;
 uniform float uSize;
@@ -696,7 +789,7 @@ void main() {
  vUv = position.xy;
  vW = w;
  gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
-}`,De=`
+}`,ze=`
 varying vec2 vUv;
 varying vec3 vW;
 uniform float uOpacity;
@@ -708,7 +801,7 @@ void main() {
  if (uShadeOn > 0.5) { vec2 size = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / size).r; }
  float r = length(vUv);
  gl_FragColor = vec4(0.05, 0.05, 0.04, uOpacity * (0.35 + 0.65 * lit) * (1.0 - smoothstep(0.35, 1.0, r)));
-}`,Oe=`
+}`,Be=`
 ${Z}
 attribute vec4 aSlot;
 uniform vec3 uEye;
@@ -740,10 +833,10 @@ void main() {
  vCoat = coatOf(aSlot.z).rgb * 0.7;
  vUv = position.xy; vKind = kind; vRow = u2.w; vW = p;
  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
-}`,ke=`
+}`,Ve=`
 uniform sampler2D uPalette;
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
-${v}
+${_}
 uniform sampler2D uShade; uniform vec4 uHRect; uniform float uShadeOn;
 varying vec2 vUv; varying float vKind; varying float vRow; varying vec3 vW; varying float vCov; varying float vSide; varying float vPhase; varying float vGait; varying float vFlash; varying float vTone; varying float vPx; varying vec3 vCoat;
 vec3 pal(int part, vec3 none) { vec4 c = texelFetch(uPalette, ivec2(part, int(vRow + 0.5)), 0); return c.a < 0.25 ? none : c.rgb; }
@@ -805,7 +898,7 @@ void main() {
  vec3 c = col * (amb * 0.95 + uSunColour * sun * 0.8 * lit);
  c = inAir(c, vW, length(vW - uEye));
  gl_FragColor = vec4(c, clamp(vCov, 0.0, 1.0));
-}`,Ae=`
+}`,He=`
 ${Z}
 attribute float aRow;
 varying vec3 vLocal;
@@ -836,13 +929,13 @@ void main() {
  vN = ry(normal, u0.z);
  vNl = normal;
  gl_Position = projectionMatrix * viewMatrix * vec4(q, 1.0);
-}`,je=`
+}`,Ue=`
 uniform sampler2D uPalette;
 uniform vec3 uFog;
 uniform float uFogDensity;
 uniform vec3 uEye;
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround;
-${v}
+${_}
 varying vec3 vLocal;
 varying vec4 vDims;
 varying float vRowId;
@@ -867,7 +960,7 @@ void main() {
  float dd = length(vW - uEye);
  col = inAir(col, vW, dd);
  gl_FragColor = vec4(col, 1.0);
-}`,Me=e=>{let t=parseInt(e.slice(1),16);return[t>>16&255,t>>8&255,t&255]},Ne=class{capacity;group=new p;units=[];poses=[];lines=[];data;tex;emptyAir;pal;palTex;buckets=new Map;lodOf=[];shown=[];alive=[];dist=[];order=[];splitRows=[];fill=new Map;byDistance=(e,t)=>this.dist[e]-this.dist[t]||e-t;materials;fallenMaterial;spriteGeometry;blobMaterial;blockMesh;blockRows;dirty=!0;fallen=[];cells=new Map;fallenBuckets=new Map;fallenKey=``;uniforms;drawn={hero:0,near:0,mid:0,far:0,blocks:0,fallen:0};budget={hero:450,near:1600,mid:6e3,far:16e4};drawnStatic={near:0,mid:0,far:0};drawnSplit={hero:0,near:0,mid:0,far:0};hadSplit=!1;sRow=new Int32Array;sNum=new Int32Array;sKind=new Int8Array;sDist=new Float32Array;xz=new Float64Array(2);ways=new se;setWays(e){this.uniforms.uWays.value.dispose(),this.ways=e,this.uniforms.uWays.value=e.texture()}bins=new Uint32Array(Math.ceil(X*2)+1);constructor(i,p,m=512,_=64){this.capacity=m,this.data=new Float32Array(m*K*4),this.tex=new s(this.data,K,m,n,u),this.tex.needsUpdate=!0,this.pal=new Uint8Array(21*_*4),this.palTex=new s(this.pal,21,_,n,a),this.palTex.needsUpdate=!0,this.uniforms={uUnits:{value:this.tex},uWays:{value:this.ways.texture()},uHeight:{value:i},uHRect:{value:p},uCurve:{value:0},uTime:{value:0},uBare:{value:new c(0,0,0,0)},uShade:{value:null},uShadeOn:{value:0},uPalette:{value:this.palTex},uSun:{value:new h(.6,.4,.5).normalize()},uSunColour:{value:new d(1,.93,.82)},uSky:{value:new d(.62,.68,.78)},uGround:{value:new d(.36,.32,.25)},uSkyHour:{value:new d},uGroundHour:{value:new d},uFog:{value:new d(.72,.75,.78)},uFogDensity:{value:22e-5},uEye:{value:new h},uLod:{value:new h},uCuts:{value:new c(0,q,0,J)},uSize:{value:.55},uAway:{value:new h},uOpacity:{value:.32},uView:{value:new c(800,0,0,0)},...g()},this.emptyAir=this.uniforms.uPool.value;let v=(e,t={})=>new r({defines:t,vertexShader:e,fragmentShader:Te,uniforms:this.uniforms,side:2});this.materials={foot:v(xe),horse:v(Se,{NAP_HORSE:``}),gun:v(Ce,{NAP_GUN:``}),sprite:new r({vertexShader:Oe,fragmentShader:ke,uniforms:this.uniforms,side:2,alphaToCoverage:!0})},this.fallenMaterial=v(we,{NAP_HORSE:``}),this.spriteGeometry=new l,this.spriteGeometry.setAttribute(`position`,new f([-.5,0,0,.5,0,0,.5,1,0,-.5,1,0],3)),this.spriteGeometry.setIndex([0,1,2,0,2,3]),this.blobMaterial=new r({vertexShader:Ee,fragmentShader:De,uniforms:this.uniforms,transparent:!0,depthWrite:!1});let y=new t(1,1,1),b=new l;b.setAttribute(`position`,y.getAttribute(`position`)),b.setAttribute(`normal`,y.getAttribute(`normal`)),b.setIndex(y.getIndex()),y.dispose(),this.blockRows=new e(new Float32Array(m),1),b.setAttribute(`aRow`,this.blockRows),b.instanceCount=0,this.blockMesh=new o(b,new r({vertexShader:Ae,fragmentShader:je,uniforms:this.uniforms,side:2})),this.blockMesh.frustumCulled=!1,this.group.add(this.blockMesh)}palette(e,t){for(let[n,r]of Object.entries(w)){let i=t[n],a=(e*21+r)*4,o=y[n]??`#6f6b64`;if(i){let[e,t,n]=Me(i);this.pal.set([e,t,n,255],a)}else{let[e,t,n]=Me(o);this.pal.set([e,t,n,128],a)}}this.palTex.needsUpdate=!0}add(e){let t=this.units.length;if(t>=this.capacity)throw Error(`crowd: no room for another unit`);return this.units.push(e),this.lines.push({...e,crewPerGun:e.crewPerGun??8}),this.poses.push({x:0,z:0,yaw:0,form:`line`,gait:`halt`,odometer:0,alive:1}),this.lodOf.push(3),this.shown.push(!0),this.alive.push(e.men),this.dist.push(0),this.dirty=!0,t}set(e,t){this.poses[e]=t}pose(e){return this.poses[e]}lodFrom=null;take(e){this.uniforms.uBare.value.set(e?.row??0,e?.man??0,e?T[e.what]:0,+!!e)}setFallen(e){this.fallen=e,this.cells.clear(),e.forEach((e,t)=>{let n=Fe(e.x,e.z),r=this.cells.get(n);r||this.cells.set(n,r=[]),r.push(t)}),this.fallenKey=``}model(e){let t=E(e.cut??A);return e.team?`team:${e.headgear}`:e.kind===`gun`?`gun:${e.calibre??`heavy`}`:e.kind===`horse`?`horse:${e.headgear}:${+!!e.cuirass}:${+!!e.lance}:${t}`:`foot:${e.headgear}:${t}:${+!!e.crewPerGun}${+!!e.pike}`}geometryOf(e,t,n=!1){let r=t===-1?`hero`:t===0?`near`:`far`,i=e.cut??A;return n?re(r,e.headgear,{cut:i}):e.team?x(r,e.headgear):e.kind===`gun`?ee(e.calibre??`heavy`,t===1):e.kind===`horse`?D(r,e.headgear,{cuirass:e.cuirass,lance:e.lance,cut:i}):ne(r,e.headgear,{cut:i,crew:!!e.crewPerGun,pike:e.pike})}bucket(t,n,r,a=!1){let s=n===2?a?`sprite|d`:`sprite`:`${t}|${n}${a?`|d`:``}`,c=this.buckets.get(s);if(c)return c;let u=n===2?`sprite`:r.kind===`gun`?`gun`:r.kind===`horse`?`horse`:`foot`,d=u===`sprite`?this.spriteGeometry.clone():this.geometryOf(r,n,t.startsWith(`officer:`)),p=new e(new Float32Array(4096),4);p.setUsage(i),d.setAttribute(`aSlot`,p),d.instanceCount=0;let m=new o(d,this.materials[u]);if(m.frustumCulled=!1,this.group.add(m),c={key:s,model:u,lod:n,dyn:a,geometry:d,slots:p,mesh:m},u===`foot`||u===`horse`){let t=new l;t.setAttribute(`position`,new f([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3)),t.setIndex([0,2,1,0,3,2]);let n=new e(new Float32Array(4096),4);t.setAttribute(`aSlot`,n),t.instanceCount=0;let r=new o(t,this.blobMaterial);r.frustumCulled=!1,r.renderOrder=-1,this.group.add(r),c.blob=r,c.blobSlots=n}return this.buckets.set(s,c),c}fallenBucket(t,n,r){let a=`${t}|${r}`,s=this.fallenBuckets.get(a);if(s)return s;let c=this.geometryOf(n,r),l=new e(new Float32Array(1024),4),u=new e(new Float32Array(1024),4);l.setUsage(i),u.setUsage(i),c.setAttribute(`aBody`,l),c.setAttribute(`aWho`,u),c.instanceCount=0;let d=new o(c,this.fallenMaterial);return d.frustumCulled=!1,this.group.add(d),s={key:a,geometry:c,body:l,who:u,mesh:d},this.fallenBuckets.set(a,s),s}groundAt(e,t){let n=this.uniforms.uHeight.value,r=this.uniforms.uHRect.value,i=n?.image,a=this.uniforms.uCurve.value*(e*e+t*t);if(!i?.data||!i.width)return-a;let o=i.width,s=i.height,c=i.data,l=Math.min(Math.max((e-r.x)/r.z,0),o-1.001),u=Math.min(Math.max((t-r.y)/r.w,0),s-1.001),d=Math.floor(l),f=Math.floor(u),p=l-d,m=u-f,h=f*o+d,g=c[h],_=c[h+1],v=c[h+o],y=c[h+o+1];return(p+m<1?g+(_-g)*p+(v-g)*m:y+(v-y)*(1-p)+(_-y)*(1-m))-a}manAt(e,t,n){let r=this.units[e],i=this.poses[e],a=this.alive[e],o=this.lines[e],s=Math.fround($(e,t<0?7001+(-1-t):t)),c=e=>t<0?ue(e,-1-t,r.officers??0,a,o):z(e,t,s,a,o),l=c(i.form);if(!l)return!1;let u=i.way===void 0?void 0:this.ways.lines[i.way],d=u&&i.on?F(u,i.s,r,i.form,t,l):null,f=Math.cos(i.yaw),p=Math.sin(i.yaw),m=i.flip&&t>=0?V(i.form,t,l.x,o):l.x,h=d?d.x:i.x+f*m-p*l.z,g=d?d.z:i.z+p*m+f*l.z,_=i.formTo?i.blend??0:0;if(_>0){let e=c(i.formTo);if(!e)return!1;let a=i.yawTo??i.yaw,v=Math.cos(a),y=Math.sin(a);if(G(r)){let o=(Math.floor(t/(i.form===`team`?4:1))-(r.files-1)*.5)*r.fileSpacing,s=i.flip?-o:o,c=i.flipTo?-o:o,h=u&&(i.on||i.onTo)?ae(u,i.s,r,i.form,t):null,g=h&&i.on?h.yaw:i.yaw,b=h&&!i.on?h.yaw:a,x=h&&i.on?h.x:i.x+f*s,S=h&&i.on?h.z:i.z+p*s,C=h&&!i.on?h.x:i.x+(i.toX??0)+v*c,w=h&&!i.on?h.z:i.z+(i.toZ??0)+y*c,T=_*_*(3-2*_),E=b-g,D=g+(E-2*Math.PI*Math.floor((E+Math.PI)/(2*Math.PI)))*T,O=Math.cos(D),k=Math.sin(D),A=m-s;if(n[0]=x*(1-T)+C*T+O*A-k*l.z,n[1]=S*(1-T)+w*T+k*A+O*l.z,h){let a=i.on?d:F(u,i.s,r,i.formTo,t,e),o=i.on?1-T:T,s=Math.cos(h.yaw),c=Math.sin(h.yaw);n[0]+=(a.x-h.x-s*A+c*l.z)*o,n[1]+=(a.z-h.z-c*A-s*l.z)*o}return!0}let b=i.flipTo&&t>=0?V(i.formTo,t,e.x,o):e.x,x=u&&i.onTo?F(u,i.s,r,i.formTo,t,e):null,S=x?x.x:i.x+(i.toX??0)+v*b-y*e.z,C=x?x.z:i.z+(i.toZ??0)+y*b+v*e.z,w=Math.hypot(S-h,C-g),T=Math.max(i.span??6,1),E=_*T,D=L(s*19.3)*Math.min(20,.25*T),O=Math.max(.85,w/Math.max(1,T-D-4)),k=w<.05?_:Math.min(1,Math.max(0,(E-D)*O/w));h+=(S-h)*k,g+=(C-g)*k}return n[0]=h,n[1]=g,!0}update(e,t){this.uniforms.uTime.value=t,this.uniforms.uEye.value.copy(e.position);let n=this.data,r=this.lodFrom??e.position;this.uniforms.uLod.value.copy(r);for(let e=0;e<this.units.length;e++){let t=this.units[e],i=this.poses[e],a=e*K*4,o=Math.max(0,Math.min(t.men,Math.round(i.alive*t.men)));n[a]=i.x,n[a+1]=i.z,n[a+2]=i.yaw,n[a+3]=U[i.form],n[a+4]=t.files,n[a+5]=t.ranks,n[a+6]=t.fileSpacing,n[a+7]=t.rankSpacing,n[a+8]=de[i.gait],n[a+9]=i.odometer,n[a+10]=i.stride??t.stride,n[a+11]=t.palette,n[a+12]=U[i.formTo??i.form],n[a+13]=i.formTo?i.blend??0:0,n[a+14]=o,n[a+15]=i.volley??-1e6,n[a+16]=t.columnFiles,n[a+17]=t.crewPerGun??8,n[a+18]=t.men,n[a+19]=+!!i.free,n[a+20]=i.yawTo??i.yaw,n[a+21]=i.toX??0,n[a+22]=i.toZ??0,n[a+23]=i.span??6,n[a+24]=i.cycle??0,n[a+25]=t.officers??0,n[a+26]=+!!i.flip+(G(t)?2:0)+(t.kind===`horse`?4:0),n[a+27]=+!!i.flipTo;let s=i.way!==void 0&&(i.on||i.onTo)?this.ways.lines[i.way]:void 0;n[a+28]=s?i.way+1:0,n[a+29]=i.s??0,n[a+30]=s?+!!i.on+(i.onTo?2:0):0;let c=B(i.form,o,this.lines[e]),l=r.y-this.groundAt(i.x,i.z),u=W(r.x-i.x,r.z-i.z,i.yaw,c);if(i.formTo){let t=B(i.formTo,o,this.lines[e]),n=(i.yawTo??i.yaw)-i.yaw,a=n-2*Math.PI*Math.floor((n+Math.PI)/(2*Math.PI));for(let e=1;e<=4;e++){let n=e/4;u=Math.min(u,W(r.x-i.x-(i.toX??0)*n,r.z-i.z-(i.toZ??0)*n,i.yaw+a*n,c.map((e,r)=>e+(t[r]-e)*n)))}}if(s){i.on&&!i.formTo&&(u=1/0);let e=oe(t,i.on?i.form:i.formTo,c[3]-c[2]);for(let t=0,n=Math.max(1,Math.ceil(e/10));t<=n;t++){let a=s.at((i.s??0)-e*t/n);u=Math.min(u,Math.max(0,Math.hypot(r.x-a.x,r.z-a.z)-8))}}this.dist[e]=Math.hypot(u,l);let d=o>0;d!==this.shown[e]&&(this.shown[e]=d,this.dirty=!0),this.alive[e]=o}let i=this.order;i.length=0;for(let e=0;e<this.units.length;e++)this.shown[e]&&i.push(e);i.sort(this.byDistance);let a=0,o=0;for(let e of i){let t=this.lodOf[e],n=this.dist[e],r=this.units[e],i=r.men,s=r.kind===`gun`?n<he?0:n<pe?1:n<me?2:3:n<X?-2:n<pe?1:n<me?2:3;s===1&&r.kind!==`gun`&&a+i>this.budget.mid&&(s=2),s===2&&o+i>this.budget.far&&(s=3),s===1?a+=i:s===2&&(o+=i),s!==t&&(this.lodOf[e]=s,this.dirty=!0)}this.tex.needsUpdate=!0,this.dirty&&this.refill(),this.split(r),this.drawn.hero=this.drawnSplit.hero,this.drawn.near=this.drawnSplit.near+this.drawnStatic.near,this.drawn.mid=this.drawnSplit.mid+this.drawnStatic.mid,this.drawn.far=this.drawnStatic.far+this.drawnSplit.far,this.gatherFallen(e.position,t)}room(t,n){let r=t.slots.array;if(r.length<n*4){let a=r;r=new Float32Array(Math.ceil(n*1.5+16)*4),r.set(a),t.slots=new e(r,4),t.slots.setUsage(i),t.geometry.dispose(),t.geometry.setAttribute(`aSlot`,t.slots),t.blob&&(t.blobSlots=new e(new Float32Array(r.length),4),t.blobSlots.setUsage(i),t.blob.geometry.dispose(),t.blob.geometry.setAttribute(`aSlot`,t.blobSlots))}return r}close(e,t){e.geometry.instanceCount=t,e.slots.needsUpdate=!0,e.blob&&e.blobSlots&&(e.blobSlots.array.set(e.slots.array.subarray(0,t*4)),e.blobSlots.needsUpdate=!0,e.blob.geometry.instanceCount=e.lod<=0?t:0)}refill(){this.dirty=!1;let e=new Map,t=[];for(let n=0;n<this.units.length;n++){let r=this.units[n],i=this.lodOf[n];if(!this.shown[n]||i===-2)continue;if(i===3){t.push(n);continue}let a=this.bucket(this.model(r),i,r),o=e.get(a);o||e.set(a,o=[]),o.push(n)}this.drawnStatic.near=0,this.drawnStatic.mid=0,this.drawnStatic.far=0;for(let t of this.buckets.values()){if(t.dyn)continue;let n=e.get(t)??[],r=t.lod===1&&t.model===`foot`,i=this.room(t,n.reduce((e,t)=>e+this.units[t].men+(r?this.units[t].officers??0:0),0)),a=0;for(let e of n){let t=this.units[e],n=t.kind===`horse`?1:t.kind===`gun`?2:0;for(let r=0;r<t.men;r++)i[a*4]=e,i[a*4+1]=r,i[a*4+2]=$(e,r),i[a*4+3]=n,a++;if(r)for(let n=0;n<(t.officers??0);n++)i[a*4]=e,i[a*4+1]=-1-n,i[a*4+2]=$(e,7001+n),i[a*4+3]=n%6<3?3:4,a++}this.close(t,a),t.lod===0?this.drawnStatic.near+=a:t.lod===1?this.drawnStatic.mid+=a:this.drawnStatic.far+=a}let n=this.blockRows.array;t.forEach((e,t)=>{n[t]=e}),this.blockRows.needsUpdate=!0,this.blockMesh.geometry.instanceCount=t.length,this.drawn.blocks=t.reduce((e,t)=>e+this.units[t].men,0)}split(e){let t=this.splitRows;t.length=0;for(let e=0;e<this.units.length;e++)this.shown[e]&&this.lodOf[e]===-2&&t.push(e);if(!t.length&&!this.hadSplit)return;this.hadSplit=t.length>0;let n=0;for(let e of t)n+=this.alive[e]+(this.units[e].kind===`foot`?this.units[e].officers??0:0);if(this.sRow.length<n){let e=Math.ceil(n*1.5);this.sRow=new Int32Array(e),this.sNum=new Int32Array(e),this.sKind=new Int8Array(e),this.sDist=new Float32Array(e)}let r=this.xz,i=this.bins;i.fill(0);let a=0;for(let n of t){let t=this.units[n],o=+(t.kind===`horse`),s=this.alive[n],c=t.kind===`foot`?t.officers??0:0;for(let t=-c;t<s;t++){let s=t<0?-1-(c+t):t;if(!this.manAt(n,s,r))continue;let l=Math.hypot(r[0]-e.x,this.groundAt(r[0],r[1])-e.y,r[1]-e.z);this.sRow[a]=n,this.sNum[a]=s,this.sKind[a]=s<0?(-1-s)%6<3?3:4:o,this.sDist[a]=l;let u=Math.floor(l*2);u<i.length&&i[u]++,a++}}let o=Math.min(this.budget.hero,Math.round(this.budget.near*.3)),s=0,c=0;for(let e=0;e<i.length;e++){let t=(e+1)/2;if(t>ge||s+i[e]>o)break;s+=i[e],c=t}c<7&&(c=0);let l=0,u=c;for(let e=Math.floor(c*2);e<i.length;e++){let t=(e+1)/2;if(t>_e||l+i[e]>this.budget.near)break;l+=i[e],u=t}u-c<17&&(u=c);let d=1/0;if(a>this.budget.mid){let e=0;for(let t=0;t<i.length;t++)if(e+=i[t],e>this.budget.mid){d=t/2;break}d=Math.min(d,X),u=Math.min(u,d)-J-Y,u<c+16+1&&(u=c)}this.uniforms.uCuts.value.set(c,q,u,J);let f=c-q-Y,p=c+q+Y,m=u-J-Y,h=u+J+Y,g=this.fill;for(let e of this.buckets.values())e.dyn&&g.set(e,0);let _=(e,t,n)=>{let r=g.get(e)??0,i=this.room(e,r+1),a=this.sRow[t],o=this.sNum[t];i[r*4]=a,i[r*4+1]=o,i[r*4+2]=$(a,o<0?7001+(-1-o):o),i[r*4+3]=this.sKind[t]+10*n,g.set(e,r+1)},v=(e,t,n)=>{let r=this.units[e];return t===3&&n<1?this.bucket(`officer:${r.headgear}:${E(r.cut??A)}`,n,r,!0):this.bucket(this.model(r),n,r,!0)};for(let e=0;e<a;e++){let t=this.sRow[e],n=this.sKind[e],r=this.sDist[e];c>0&&r<f?_(v(t,n,-1),e,0):c>0&&r<=p?(_(v(t,n,-1),e,1),_(v(t,n,0),e,u>c?2:0)):u>c&&r<m?_(v(t,n,0),e,0):u>c&&r<=h?(_(v(t,n,0),e,3),_(v(t,n,1),e,4)):_(r<d||n>=3?v(t,n,1):this.bucket(`sprite`,2,this.units[t],!0),e,0)}this.drawnSplit.hero=0,this.drawnSplit.near=0,this.drawnSplit.mid=0,this.drawnSplit.far=0;for(let[e,t]of g)this.close(e,t),e.lod===-1?this.drawnSplit.hero+=t:e.lod===0?this.drawnSplit.near+=t:e.lod===1?this.drawnSplit.mid+=t:this.drawnSplit.far+=t}gatherFallen(t,n){if(!this.fallen.length)return;let r=Math.floor(n/30),a=`${Math.round(t.x/12)},${Math.round(t.z/12)},${r}`;if(a===this.fallenKey)return;this.fallenKey=a;let o=new Map,s=(r+1)*30,c=ve,l=Math.floor((t.x-c)/Q),u=Math.floor((t.x+c)/Q),d=Math.floor((t.z-c)/Q),f=Math.floor((t.z+c)/Q),p=0;for(let e=l;e<=u;e++)for(let n=d;n<=f;n++)for(let r of this.cells.get(Pe(e,n))??[]){let e=this.fallen[r];if(e.t>s)continue;let n=Math.hypot(e.x-t.x,e.z-t.z);if(n>c)continue;let i=this.units[e.row],a=n<fe?0:1,l=`${this.model(i)}|${a}`,u=o.get(l);u||o.set(l,u={spec:i,lod:a,items:[]}),u.items.push(e),p++}for(let e of this.fallenBuckets.values())e.geometry.instanceCount=0;for(let[t,n]of o){let r=this.fallenBucket(t.slice(0,t.lastIndexOf(`|`)),n.spec,n.lod);if(r.body.array.length<n.items.length*4){let t=Math.ceil(n.items.length*1.5)*4;r.body=new e(new Float32Array(t),4),r.who=new e(new Float32Array(t),4),r.body.setUsage(i),r.who.setUsage(i),r.geometry.dispose(),r.geometry.setAttribute(`aBody`,r.body),r.geometry.setAttribute(`aWho`,r.who)}let a=r.body.array,o=r.who.array;n.items.forEach((e,t)=>{a.set([e.x,e.z,e.yaw,e.t],t*4),o.set([this.units[e.row].palette,e.variant&1,e.seed,+(n.spec.kind===`horse`)],t*4)}),r.body.needsUpdate=!0,r.who.needsUpdate=!0,r.geometry.instanceCount=n.items.length}this.drawn.fallen=p}terrain(e,t){this.uniforms.uShade.value=e,this.uniforms.uShadeOn.value=+!!e,this.uniforms.uCurve.value=t}light(e,t,n,r,i){this.uniforms.uSun.value.copy(e).normalize();let a=Math.min(1,Math.max(0,(-.03-this.uniforms.uSun.value.y)/.2)),o=a*a*(3-2*a),s=this.uniforms.uSky.value,c=this.uniforms.uGround.value;s.copy(t),s.r*=1+1.75*o,s.g*=1+1.85*o,s.b*=1+1.15*o,c.copy(n),c.r*=1+1.75*o,c.g*=1+1.85*o,c.b*=1+1.15*o,this.uniforms.uSkyHour.value.copy(s),this.uniforms.uGroundHour.value.copy(c),this.uniforms.uFog.value.copy(r),this.uniforms.uFogDensity.value=i}dispose(){for(let e of this.buckets.values())e.geometry.dispose(),e.blob?.geometry.dispose();for(let e of this.fallenBuckets.values())e.geometry.dispose();for(let e of Object.values(this.materials))e.dispose();this.fallenMaterial.dispose(),this.blobMaterial.dispose(),this.blockMesh.geometry.dispose(),this.spriteGeometry.dispose(),this.blockMesh.material.dispose(),this.tex.dispose(),this.palTex.dispose(),this.emptyAir.dispose(),this.uniforms.uWays.value.dispose()}},Q=64,Pe=(e,t)=>(e+4096)*8192+(t+4096),Fe=(e,t)=>Pe(Math.floor(e/Q),Math.floor(t/Q)),Ie=e=>e-Math.floor(e),$=(e,t)=>Ie(Math.sin((e*7919+t*104729)*1e-4)*43758.5453),Le=`
+}`,We=e=>{let t=parseInt(e.slice(1),16);return[t>>16&255,t>>8&255,t&255]},Ge=class{capacity;group=new f;units=[];poses=[];lines=[];data;tex;emptyAir;pal;palTex;buckets=new Map;lodOf=[];shown=[];alive=[];dist=[];order=[];splitRows=[];fill=new Map;byDistance=(e,t)=>this.dist[e]-this.dist[t]||e-t;materials;fallenMaterial;spriteGeometry;blobMaterial;blockMesh;blockRows;dirty=!0;fallen=[];cells=new Map;fallenBuckets=new Map;fallenKey=``;uniforms;drawn={hero:0,near:0,mid:0,far:0,blocks:0,fallen:0};budget={hero:450,near:1600,mid:6e3,far:16e4};drawnStatic={near:0,mid:0,far:0};drawnSplit={hero:0,near:0,mid:0,far:0};hadSplit=!1;sRow=new Int32Array;sNum=new Int32Array;sKind=new Int8Array;sDist=new Float32Array;xz=new Float64Array(2);ways=new se;setWays(e){this.uniforms.uWays.value.dispose(),this.ways=e,this.uniforms.uWays.value=e.texture()}bins=new Uint32Array(Math.ceil(X*2)+1);constructor(t,n,f=512,_=64){this.capacity=f,this.data=new Float32Array(f*K*4),this.tex=new l(this.data,K,f,i,p),this.tex.needsUpdate=!0,this.pal=new Uint8Array(21*_*4),this.palTex=new l(this.pal,21,_,i,c),this.palTex.needsUpdate=!0,this.uniforms={uUnits:{value:this.tex},uWays:{value:this.ways.texture()},uHeight:{value:t},uHRect:{value:n},uCurve:{value:0},uTime:{value:0},uBare:{value:new m(0,0,0,0)},uShade:{value:null},uShadeOn:{value:0},uPalette:{value:this.palTex},uSun:{value:new h(.6,.4,.5).normalize()},uSunColour:{value:new d(1,.93,.82)},uSky:{value:new d(.62,.68,.78)},uGround:{value:new d(.36,.32,.25)},uSkyHour:{value:new d},uGroundHour:{value:new d},uFog:{value:new d(.72,.75,.78)},uFogDensity:{value:22e-5},uEye:{value:new h},uLod:{value:new h},uCuts:{value:new m(0,q,0,J)},uSize:{value:.55},uAway:{value:new h},uOpacity:{value:.32},uView:{value:new m(800,0,0,0)},...g()},this.emptyAir=this.uniforms.uPool.value;let v=(e,t={})=>new s({defines:t,vertexShader:e,fragmentShader:Le,uniforms:this.uniforms,side:2});this.materials={foot:v(Ne),horse:v(Pe,{NAP_HORSE:``}),gun:v(Fe,{NAP_GUN:``}),sprite:new s({vertexShader:Be,fragmentShader:Ve,uniforms:this.uniforms,side:2,alphaToCoverage:!0})},this.fallenMaterial=v(Ie,{NAP_HORSE:``}),this.spriteGeometry=new a,this.spriteGeometry.setAttribute(`position`,new u([-.5,0,0,.5,0,0,.5,1,0,-.5,1,0],3)),this.spriteGeometry.setIndex([0,1,2,0,2,3]),this.blobMaterial=new s({vertexShader:Re,fragmentShader:ze,uniforms:this.uniforms,transparent:!0,depthWrite:!1});let y=new r(1,1,1),b=new a;b.setAttribute(`position`,y.getAttribute(`position`)),b.setAttribute(`normal`,y.getAttribute(`normal`)),b.setIndex(y.getIndex()),y.dispose(),this.blockRows=new e(new Float32Array(f),1),b.setAttribute(`aRow`,this.blockRows),b.instanceCount=0,this.blockMesh=new o(b,new s({vertexShader:He,fragmentShader:Ue,uniforms:this.uniforms,side:2})),this.blockMesh.frustumCulled=!1,this.group.add(this.blockMesh)}palette(e,t){for(let[n,r]of Object.entries(w)){let i=t[n],a=(e*21+r)*4,o=v[n]??`#6f6b64`;if(i){let[e,t,n]=We(i);this.pal.set([e,t,n,255],a)}else{let[e,t,n]=We(o);this.pal.set([e,t,n,128],a)}}this.palTex.needsUpdate=!0}add(e){let t=this.units.length;if(t>=this.capacity)throw Error(`crowd: no room for another unit`);return this.units.push(e),this.lines.push({...e,crewPerGun:e.crewPerGun??8}),this.poses.push({x:0,z:0,yaw:0,form:`line`,gait:`halt`,odometer:0,alive:1}),this.lodOf.push(3),this.shown.push(!0),this.alive.push(e.men),this.dist.push(0),this.dirty=!0,t}set(e,t){this.poses[e]=t}pose(e){return this.poses[e]}lodFrom=null;take(e){this.uniforms.uBare.value.set(e?.row??0,e?.man??0,e?T[e.what]:0,+!!e)}setFallen(e){this.fallen=e,this.cells.clear(),e.forEach((e,t)=>{let n=qe(e.x,e.z),r=this.cells.get(n);r||this.cells.set(n,r=[]),r.push(t)}),this.fallenKey=``}model(e){let t=E(e.cut??A);return e.team?`team:${e.headgear}`:e.kind===`gun`?`gun:${e.calibre??`heavy`}`:e.kind===`horse`?`horse:${e.headgear}:${+!!e.cuirass}:${+!!e.lance}:${t}`:`foot:${e.headgear}:${t}:${+!!e.crewPerGun}${+!!e.pike}`}geometryOf(e,t,n=!1){let r=t===-1?`hero`:t===0?`near`:`far`,i=e.cut??A;return n?ne(r,e.headgear,{cut:i}):e.team?x(r,e.headgear):e.kind===`gun`?j(e.calibre??`heavy`,t===1):e.kind===`horse`?D(r,e.headgear,{cuirass:e.cuirass,lance:e.lance,cut:i}):te(r,e.headgear,{cut:i,crew:!!e.crewPerGun,pike:e.pike})}bucket(n,r,i,s=!1){let c=r===2?s?`sprite|d`:`sprite`:`${n}|${r}${s?`|d`:``}`,l=this.buckets.get(c);if(l)return l;let d=r===2?`sprite`:i.kind===`gun`?`gun`:i.kind===`horse`?`horse`:`foot`,f=d===`sprite`?this.spriteGeometry.clone():this.geometryOf(i,r,n.startsWith(`officer:`)),p=new e(new Float32Array(4096),4);p.setUsage(t),f.setAttribute(`aSlot`,p),f.instanceCount=0;let m=new o(f,this.materials[d]);if(m.frustumCulled=!1,this.group.add(m),l={key:c,model:d,lod:r,dyn:s,geometry:f,slots:p,mesh:m},d===`foot`||d===`horse`){let t=new a;t.setAttribute(`position`,new u([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3)),t.setIndex([0,2,1,0,3,2]);let n=new e(new Float32Array(4096),4);t.setAttribute(`aSlot`,n),t.instanceCount=0;let r=new o(t,this.blobMaterial);r.frustumCulled=!1,r.renderOrder=-1,this.group.add(r),l.blob=r,l.blobSlots=n}return this.buckets.set(c,l),l}fallenBucket(n,r,i){let a=`${n}|${i}`,s=this.fallenBuckets.get(a);if(s)return s;let c=this.geometryOf(r,i),l=new e(new Float32Array(1024),4),u=new e(new Float32Array(1024),4);l.setUsage(t),u.setUsage(t),c.setAttribute(`aBody`,l),c.setAttribute(`aWho`,u),c.instanceCount=0;let d=new o(c,this.fallenMaterial);return d.frustumCulled=!1,this.group.add(d),s={key:a,geometry:c,body:l,who:u,mesh:d},this.fallenBuckets.set(a,s),s}groundAt(e,t){let n=this.uniforms.uHeight.value,r=this.uniforms.uHRect.value,i=n?.image,a=this.uniforms.uCurve.value*(e*e+t*t);if(!i?.data||!i.width)return-a;let o=i.width,s=i.height,c=i.data,l=Math.min(Math.max((e-r.x)/r.z,0),o-1.001),u=Math.min(Math.max((t-r.y)/r.w,0),s-1.001),d=Math.floor(l),f=Math.floor(u),p=l-d,m=u-f,h=f*o+d,g=c[h],_=c[h+1],v=c[h+o],y=c[h+o+1];return(p+m<1?g+(_-g)*p+(v-g)*m:y+(v-y)*(1-p)+(_-y)*(1-m))-a}manAt(e,t,n){let r=this.units[e],i=this.poses[e],a=this.alive[e],o=this.lines[e],s=Math.fround($(e,t<0?7001+(-1-t):t)),c=e=>t<0?be(e,-1-t,r.officers??0,a,o):z(e,t,s,a,o),l=c(i.form);if(!l)return!1;let u=Math.fround(_e(i.loose??0,i.scatter??0,i.leave,i.last)),{loose:d,scatter:f,leave:p,last:m}=ve(u),h=this.uniforms.uTime.value,g=(n,r)=>u===0?Ye:ue(n,t<0?0:t,a,s,G[n]>3.5?0:e,r.x,d,f,h),_=i.way===void 0?void 0:this.ways.lines[i.way],v=g(i.form,l),y=_&&i.on?I(_,i.s,r,i.form,t,{x:l.x+v.x,z:l.z+v.z}):null,b=Math.cos(i.yaw),x=Math.sin(i.yaw),S=i.flip&&t>=0?U(i.form,t,l.x,o):l.x,C=i.formTo?i.blend??0:0,w=i.gate&&!i.formTo&&!y?he(i.gate,i.form,a,o,S,l.z,s,r.kind===`horse`):null,T=S+v.x+(w?w.x*w.gone:0),E=l.z+v.z+(w?w.z*w.gone:0),D=y?y.x:i.x+b*T-x*E,O=y?y.z:i.z+x*T+b*E;if(C>0){let e=c(i.formTo);if(!e)return!1;let a=i.yawTo??i.yaw,u=Math.cos(a),d=Math.sin(a);if(Ce(r)){let o=(Math.floor(t/(i.form===`team`?4:1))-(r.files-1)*.5)*r.fileSpacing,s=i.flip?-o:o,c=i.flipTo?-o:o,f=_&&(i.on||i.onTo)?ie(_,i.s,r,i.form,t):null,p=f&&i.on?f.yaw:i.yaw,m=f&&!i.on?f.yaw:a,h=f&&i.on?f.x:i.x+b*s,g=f&&i.on?f.z:i.z+x*s,v=f&&!i.on?f.x:i.x+(i.toX??0)+u*c,w=f&&!i.on?f.z:i.z+(i.toZ??0)+d*c,T=C*C*(3-2*C),E=m-p,D=p+(E-2*Math.PI*Math.floor((E+Math.PI)/(2*Math.PI)))*T,O=Math.cos(D),k=Math.sin(D),A=S-s;if(n[0]=h*(1-T)+v*T+O*A-k*l.z,n[1]=g*(1-T)+w*T+k*A+O*l.z,f){let a=i.on?y:I(_,i.s,r,i.formTo,t,e),o=i.on?1-T:T,s=Math.cos(f.yaw),c=Math.sin(f.yaw);n[0]+=(a.x-f.x-s*A+c*l.z)*o,n[1]+=(a.z-f.z-c*A-s*l.z)*o}return!0}let f=i.flipTo&&t>=0?U(i.formTo,t,e.x,o):e.x,p=g(i.formTo,e),m=_&&i.onTo?I(_,i.s,r,i.formTo,t,{x:e.x+p.x,z:e.z+p.z}):null,h=m?m.x:i.x+(i.toX??0)+u*(f+p.x)-d*(e.z+p.z),v=m?m.z:i.z+(i.toZ??0)+d*(f+p.x)+u*(e.z+p.z),w=Math.hypot(h-D,v-O),T=Math.max(i.span??6,1),E=C*T,k=L(s*19.3)*Math.min(20,.25*T),A=Math.max(.85,w/Math.max(1,T-k-4)),j=w<.05?C:Math.min(1,Math.max(0,(E-k)*A/w));D+=(h-D)*j,O+=(v-O)*j}if(p>0&&t>=0&&C<=0&&i.form===`line`){let n=ye(t,r.ranks,t%r.ranks,e,h,p,m,r.rankSpacing);n&&(D+=b*n.x-x*n.z,O+=x*n.x+b*n.z)}if(i.gait===`melee`&&t>=0){let e=de(s,t%r.ranks,h),n=h-(i.volley??0),a=e=>{let t=Math.min(1,Math.max(0,e));return t*t*(3-2*t)},o=a(n/6)*(1-a((n-65+8)/8));D+=(b*e.x-x*e.z)*o,O+=(x*e.x+b*e.z)*o}return n[0]=D,n[1]=O,!0}update(e,t){this.uniforms.uTime.value=t,this.uniforms.uEye.value.copy(e.position);let n=this.data,r=this.lodFrom??e.position;this.uniforms.uLod.value.copy(r);for(let e=0;e<this.units.length;e++){let t=this.units[e],i=this.poses[e],a=e*K*4,o=Math.max(0,Math.min(t.men,Math.round(i.alive*t.men)));n[a]=i.x,n[a+1]=i.z,n[a+2]=i.yaw,n[a+3]=G[i.form],n[a+4]=t.files,n[a+5]=t.ranks,n[a+6]=t.fileSpacing,n[a+7]=t.rankSpacing,n[a+8]=xe[i.gait],n[a+9]=i.odometer,n[a+10]=i.stride??t.stride,n[a+11]=t.palette,n[a+12]=G[i.formTo??i.form],n[a+13]=i.formTo?i.blend??0:0,n[a+14]=o,n[a+15]=i.volley??-1e6,n[a+16]=t.columnFiles,n[a+17]=t.crewPerGun??8,n[a+18]=t.men,n[a+19]=+!!i.free,n[a+20]=i.yawTo??i.yaw,n[a+21]=i.toX??0,n[a+22]=i.toZ??0,n[a+23]=i.span??6,n[a+24]=i.cycle??0,n[a+25]=t.officers??0,n[a+26]=+!!i.flip+(Ce(t)?2:0)+(t.kind===`horse`?4:0),n[a+27]=+!!i.flipTo;let s=i.way!==void 0&&(i.on||i.onTo)?this.ways.lines[i.way]:void 0;if(n[a+28]=s?i.way+1:0,n[a+29]=i.s??0,n[a+30]=s?+!!i.on+(i.onTo?2:0):0,n[a+31]=_e(i.loose??0,i.scatter??0,i.leave,i.last),i.gate&&!i.formTo){let e=i.gate;n[a+20]=e.off,n[a+21]=e.half,n[a+22]=e.lean,n[a+23]=e.closing?-Math.max(e.t,.001):e.t,n[a+27]=pe(e)}let c=H(i.form,o,this.lines[e]),l=r.y-this.groundAt(i.x,i.z),u=Se(r.x-i.x,r.z-i.z,i.yaw,c);if(i.formTo){let t=H(i.formTo,o,this.lines[e]),n=(i.yawTo??i.yaw)-i.yaw,a=n-2*Math.PI*Math.floor((n+Math.PI)/(2*Math.PI));for(let e=1;e<=4;e++){let n=e/4;u=Math.min(u,Se(r.x-i.x-(i.toX??0)*n,r.z-i.z-(i.toZ??0)*n,i.yaw+a*n,c.map((e,r)=>e+(t[r]-e)*n)))}}if(s){i.on&&!i.formTo&&(u=1/0);let e=ae(t,i.on?i.form:i.formTo,c[3]-c[2]);for(let t=0,n=Math.max(1,Math.ceil(e/10));t<=n;t++){let a=s.at((i.s??0)-e*t/n);u=Math.min(u,Math.max(0,Math.hypot(r.x-a.x,r.z-a.z)-8))}}this.dist[e]=Math.hypot(u,l);let d=o>0;d!==this.shown[e]&&(this.shown[e]=d,this.dirty=!0),this.alive[e]=o}let i=this.order;i.length=0;for(let e=0;e<this.units.length;e++)this.shown[e]&&i.push(e);i.sort(this.byDistance);let a=0,o=0;for(let e of i){let t=this.lodOf[e],n=this.dist[e],r=this.units[e],i=r.men,s=r.kind===`gun`?n<De?0:n<Te?1:n<Ee?2:3:n<X?-2:n<Te?1:n<Ee?2:3;s===1&&r.kind!==`gun`&&a+i>this.budget.mid&&(s=2),s===2&&o+i>this.budget.far&&(s=3),s===1?a+=i:s===2&&(o+=i),s!==t&&(this.lodOf[e]=s,this.dirty=!0)}this.tex.needsUpdate=!0,this.dirty&&this.refill(),this.split(r),this.drawn.hero=this.drawnSplit.hero,this.drawn.near=this.drawnSplit.near+this.drawnStatic.near,this.drawn.mid=this.drawnSplit.mid+this.drawnStatic.mid,this.drawn.far=this.drawnStatic.far+this.drawnSplit.far,this.gatherFallen(e.position,t)}room(n,r){let i=n.slots.array;if(i.length<r*4){let a=i;i=new Float32Array(Math.ceil(r*1.5+16)*4),i.set(a),n.slots=new e(i,4),n.slots.setUsage(t),n.geometry.dispose(),n.geometry.setAttribute(`aSlot`,n.slots),n.blob&&(n.blobSlots=new e(new Float32Array(i.length),4),n.blobSlots.setUsage(t),n.blob.geometry.dispose(),n.blob.geometry.setAttribute(`aSlot`,n.blobSlots))}return i}close(e,t){e.geometry.instanceCount=t,e.slots.needsUpdate=!0,e.blob&&e.blobSlots&&(e.blobSlots.array.set(e.slots.array.subarray(0,t*4)),e.blobSlots.needsUpdate=!0,e.blob.geometry.instanceCount=e.lod<=0?t:0)}refill(){this.dirty=!1;let e=new Map,t=[];for(let n=0;n<this.units.length;n++){let r=this.units[n],i=this.lodOf[n];if(!this.shown[n]||i===-2)continue;if(i===3){t.push(n);continue}let a=this.bucket(this.model(r),i,r),o=e.get(a);o||e.set(a,o=[]),o.push(n)}this.drawnStatic.near=0,this.drawnStatic.mid=0,this.drawnStatic.far=0;for(let t of this.buckets.values()){if(t.dyn)continue;let n=e.get(t)??[],r=t.lod===1&&t.model===`foot`,i=this.room(t,n.reduce((e,t)=>e+this.units[t].men+(r?this.units[t].officers??0:0),0)),a=0;for(let e of n){let t=this.units[e],n=t.kind===`horse`?1:t.kind===`gun`?2:0;for(let r=0;r<t.men;r++)i[a*4]=e,i[a*4+1]=r,i[a*4+2]=$(e,r),i[a*4+3]=n,a++;if(r)for(let n=0;n<(t.officers??0);n++)i[a*4]=e,i[a*4+1]=-1-n,i[a*4+2]=$(e,7001+n),i[a*4+3]=n%6<3?3:4,a++}this.close(t,a),t.lod===0?this.drawnStatic.near+=a:t.lod===1?this.drawnStatic.mid+=a:this.drawnStatic.far+=a}let n=this.blockRows.array;t.forEach((e,t)=>{n[t]=e}),this.blockRows.needsUpdate=!0,this.blockMesh.geometry.instanceCount=t.length,this.drawn.blocks=t.reduce((e,t)=>e+this.units[t].men,0)}split(e){let t=this.splitRows;t.length=0;for(let e=0;e<this.units.length;e++)this.shown[e]&&this.lodOf[e]===-2&&t.push(e);if(!t.length&&!this.hadSplit)return;this.hadSplit=t.length>0;let n=0;for(let e of t)n+=this.alive[e]+(this.units[e].kind===`foot`?this.units[e].officers??0:0);if(this.sRow.length<n){let e=Math.ceil(n*1.5);this.sRow=new Int32Array(e),this.sNum=new Int32Array(e),this.sKind=new Int8Array(e),this.sDist=new Float32Array(e)}let r=this.xz,i=this.bins;i.fill(0);let a=0;for(let n of t){let t=this.units[n],o=+(t.kind===`horse`),s=this.alive[n],c=t.kind===`foot`?t.officers??0:0;for(let t=-c;t<s;t++){let s=t<0?-1-(c+t):t;if(!this.manAt(n,s,r))continue;let l=Math.hypot(r[0]-e.x,this.groundAt(r[0],r[1])-e.y,r[1]-e.z);this.sRow[a]=n,this.sNum[a]=s,this.sKind[a]=s<0?(-1-s)%6<3?3:4:o,this.sDist[a]=l;let u=Math.floor(l*2);u<i.length&&i[u]++,a++}}let o=Math.min(this.budget.hero,Math.round(this.budget.near*.3)),s=0,c=0;for(let e=0;e<i.length;e++){let t=(e+1)/2;if(t>Oe||s+i[e]>o)break;s+=i[e],c=t}c<7&&(c=0);let l=0,u=c;for(let e=Math.floor(c*2);e<i.length;e++){let t=(e+1)/2;if(t>ke||l+i[e]>this.budget.near)break;l+=i[e],u=t}u-c<17&&(u=c);let d=1/0;if(a>this.budget.mid){let e=0;for(let t=0;t<i.length;t++)if(e+=i[t],e>this.budget.mid){d=t/2;break}d=Math.min(d,X),u=Math.min(u,d)-J-Y,u<c+16+1&&(u=c)}this.uniforms.uCuts.value.set(c,q,u,J);let f=c-q-Y,p=c+q+Y,m=u-J-Y,h=u+J+Y,g=this.fill;for(let e of this.buckets.values())e.dyn&&g.set(e,0);let _=(e,t,n)=>{let r=g.get(e)??0,i=this.room(e,r+1),a=this.sRow[t],o=this.sNum[t];i[r*4]=a,i[r*4+1]=o,i[r*4+2]=$(a,o<0?7001+(-1-o):o),i[r*4+3]=this.sKind[t]+10*n,g.set(e,r+1)},v=(e,t,n)=>{let r=this.units[e];return t===3&&n<1?this.bucket(`officer:${r.headgear}:${E(r.cut??A)}`,n,r,!0):this.bucket(this.model(r),n,r,!0)};for(let e=0;e<a;e++){let t=this.sRow[e],n=this.sKind[e],r=this.sDist[e];c>0&&r<f?_(v(t,n,-1),e,0):c>0&&r<=p?(_(v(t,n,-1),e,1),_(v(t,n,0),e,u>c?2:0)):u>c&&r<m?_(v(t,n,0),e,0):u>c&&r<=h?(_(v(t,n,0),e,3),_(v(t,n,1),e,4)):_(r<d||n>=3?v(t,n,1):this.bucket(`sprite`,2,this.units[t],!0),e,0)}this.drawnSplit.hero=0,this.drawnSplit.near=0,this.drawnSplit.mid=0,this.drawnSplit.far=0;for(let[e,t]of g)this.close(e,t),e.lod===-1?this.drawnSplit.hero+=t:e.lod===0?this.drawnSplit.near+=t:e.lod===1?this.drawnSplit.mid+=t:this.drawnSplit.far+=t}gatherFallen(n,r){if(!this.fallen.length)return;let i=Math.floor(r/30),a=`${Math.round(n.x/12)},${Math.round(n.z/12)},${i}`;if(a===this.fallenKey)return;this.fallenKey=a;let o=new Map,s=(i+1)*30,c=Ae,l=Math.floor((n.x-c)/Q),u=Math.floor((n.x+c)/Q),d=Math.floor((n.z-c)/Q),f=Math.floor((n.z+c)/Q),p=0;for(let e=l;e<=u;e++)for(let t=d;t<=f;t++)for(let r of this.cells.get(Ke(e,t))??[]){let e=this.fallen[r];if(e.t>s)continue;let t=Math.hypot(e.x-n.x,e.z-n.z);if(t>c)continue;let i=this.units[e.row],a=t<we?0:1,l=`${this.model(i)}|${a}`,u=o.get(l);u||o.set(l,u={spec:i,lod:a,items:[]}),u.items.push(e),p++}for(let e of this.fallenBuckets.values())e.geometry.instanceCount=0;for(let[n,r]of o){let i=this.fallenBucket(n.slice(0,n.lastIndexOf(`|`)),r.spec,r.lod);if(i.body.array.length<r.items.length*4){let n=Math.ceil(r.items.length*1.5)*4;i.body=new e(new Float32Array(n),4),i.who=new e(new Float32Array(n),4),i.body.setUsage(t),i.who.setUsage(t),i.geometry.dispose(),i.geometry.setAttribute(`aBody`,i.body),i.geometry.setAttribute(`aWho`,i.who)}let a=i.body.array,o=i.who.array;r.items.forEach((e,t)=>{a.set([e.x,e.z,e.yaw,e.t],t*4),o.set([this.units[e.row].palette,e.variant&1,e.seed,+(r.spec.kind===`horse`)],t*4)}),i.body.needsUpdate=!0,i.who.needsUpdate=!0,i.geometry.instanceCount=r.items.length}this.drawn.fallen=p}terrain(e,t){this.uniforms.uShade.value=e,this.uniforms.uShadeOn.value=+!!e,this.uniforms.uCurve.value=t}light(e,t,n,r,i){this.uniforms.uSun.value.copy(e).normalize();let a=Math.min(1,Math.max(0,(-.03-this.uniforms.uSun.value.y)/.2)),o=a*a*(3-2*a),s=this.uniforms.uSky.value,c=this.uniforms.uGround.value;s.copy(t),s.r*=1+1.75*o,s.g*=1+1.85*o,s.b*=1+1.15*o,c.copy(n),c.r*=1+1.75*o,c.g*=1+1.85*o,c.b*=1+1.15*o,this.uniforms.uSkyHour.value.copy(s),this.uniforms.uGroundHour.value.copy(c),this.uniforms.uFog.value.copy(r),this.uniforms.uFogDensity.value=i}dispose(){for(let e of this.buckets.values())e.geometry.dispose(),e.blob?.geometry.dispose();for(let e of this.fallenBuckets.values())e.geometry.dispose();for(let e of Object.values(this.materials))e.dispose();this.fallenMaterial.dispose(),this.blobMaterial.dispose(),this.blockMesh.geometry.dispose(),this.spriteGeometry.dispose(),this.blockMesh.material.dispose(),this.tex.dispose(),this.palTex.dispose(),this.emptyAir.dispose(),this.uniforms.uWays.value.dispose()}},Q=64,Ke=(e,t)=>(e+4096)*8192+(t+4096),qe=(e,t)=>Ke(Math.floor(e/Q),Math.floor(t/Q)),Je=e=>e-Math.floor(e),Ye={x:0,z:0},$=(e,t)=>Je(Math.sin((e*7919+t*104729)*1e-4)*43758.5453),Xe=`
 attribute vec4 aOrigin;
 attribute vec4 aPuff;
 attribute vec2 aDir;
@@ -901,7 +994,7 @@ void main() {
  vW = c;
  vSunV = normalize((viewMatrix * vec4(uSun, 0.0)).xyz);
  gl_Position = projectionMatrix * mv;
-}`,Re=`
+}`,Ze=`
 varying vec2 vUv;
 varying float vAlpha;
 varying float vSeed;
@@ -915,7 +1008,7 @@ uniform vec3 uSky;
 uniform vec3 uFog;
 uniform float uFogDensity;
 uniform vec3 uEye;
-${b}
+${y}
 void main() {
  vec4 b = puffBody(vUv, vSeed, vAge * 0.5, vAge * 1.6 * (vSeed - 0.5), vAge * 2.4);
  float a = min(0.96, vAlpha * 1.35) * b.w * smoothstep(0.0, 1.0, vFoot);
@@ -925,4 +1018,4 @@ void main() {
  float d = length(vW - uEye);
  col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * d * d), 0.0, 1.0));
  gl_FragColor = vec4(col, a);
-}`,ze=class{max;mesh;origin;puff;dir;geometry=new l;shown=``;uniforms;constructor(t,n=8e3){this.max=n;let i=this.geometry;i.setAttribute(`position`,new f([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3)),i.setIndex([0,1,2,0,2,3]),this.origin=new e(new Float32Array(n*4),4),this.puff=new e(new Float32Array(n*4),4),this.dir=new e(new Float32Array(n*2),2),i.setAttribute(`aOrigin`,this.origin),i.setAttribute(`aPuff`,this.puff),i.setAttribute(`aDir`,this.dir),i.instanceCount=0,this.uniforms={uTime:t.uTime,uSun:t.uSun,uSunColour:t.uSunColour,uSky:t.uSky,uFog:t.uFog,uFogDensity:t.uFogDensity,uEye:t.uEye,uPuffs:{value:_()},uWind:{value:new m(0,0)}},this.mesh=new o(i,new r({vertexShader:Le,fragmentShader:Re,uniforms:this.uniforms,transparent:!0,depthWrite:!1})),this.mesh.name=`Пороховой дым`,this.mesh.frustumCulled=!1,this.mesh.renderOrder=5}update(e,t){let n=t.filter(t=>e>=t.t&&e-t.t<=t.life),r=n.map(e=>e.t.toFixed(2)+e.x.toFixed(0)).join(`|`);if(r===this.shown)return;this.shown=r;let i=this.origin.array,a=this.puff.array,o=this.dir.array,s=0;for(let e of n){let t=Math.sin(e.yaw),n=-Math.cos(e.yaw),r=Math.cos(e.yaw),c=Math.sin(e.yaw);for(let l=0;l<e.count&&s<this.max;l++,s++){let u=e.count>1?(l/(e.count-1)-.5)*e.width:0,d=Math.sin(e.t*12.9898+l*78.233+e.x)*43758.5453%1;i.set([e.x+r*u+t*1.5,e.y,e.z+c*u+n*1.5,e.t+Math.abs(d)*.4],s*4),a.set([Math.abs(d)*97,e.size,e.life,e.push],s*4),o.set([t,n],s*2)}}this.geometry.instanceCount=s,this.origin.needsUpdate=!0,this.puff.needsUpdate=!0,this.dir.needsUpdate=!0}dispose(){this.geometry.dispose(),this.mesh.material.dispose(),_().dispose()}};export{H as a,z as c,le as i,Ne as n,L as o,$ as r,V as s,ze as t};
+}`,Qe=class{max;mesh;origin;puff;dir;geometry=new a;shown=``;uniforms;constructor(t,r=8e3){this.max=r;let i=this.geometry;i.setAttribute(`position`,new u([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3)),i.setIndex([0,1,2,0,2,3]),this.origin=new e(new Float32Array(r*4),4),this.puff=new e(new Float32Array(r*4),4),this.dir=new e(new Float32Array(r*2),2),i.setAttribute(`aOrigin`,this.origin),i.setAttribute(`aPuff`,this.puff),i.setAttribute(`aDir`,this.dir),i.instanceCount=0,this.uniforms={uTime:t.uTime,uSun:t.uSun,uSunColour:t.uSunColour,uSky:t.uSky,uFog:t.uFog,uFogDensity:t.uFogDensity,uEye:t.uEye,uPuffs:{value:b()},uWind:{value:new n(0,0)}},this.mesh=new o(i,new s({vertexShader:Xe,fragmentShader:Ze,uniforms:this.uniforms,transparent:!0,depthWrite:!1})),this.mesh.name=`Пороховой дым`,this.mesh.frustumCulled=!1,this.mesh.renderOrder=5}update(e,t){let n=t.filter(t=>e>=t.t&&e-t.t<=t.life),r=n.map(e=>e.t.toFixed(2)+e.x.toFixed(0)).join(`|`);if(r===this.shown)return;this.shown=r;let i=this.origin.array,a=this.puff.array,o=this.dir.array,s=0;for(let e of n){let t=Math.sin(e.yaw),n=-Math.cos(e.yaw),r=Math.cos(e.yaw),c=Math.sin(e.yaw);for(let l=0;l<e.count&&s<this.max;l++,s++){let u=e.count>1?(l/(e.count-1)-.5)*e.width:0,d=Math.sin(e.t*12.9898+l*78.233+e.x)*43758.5453%1;i.set([e.x+r*u+t*1.5,e.y,e.z+c*u+n*1.5,e.t+Math.abs(d)*.4],s*4),a.set([Math.abs(d)*97,e.size,e.life,e.push],s*4),o.set([t,n],s*2)}}this.geometry.instanceCount=s,this.origin.needsUpdate=!0,this.puff.needsUpdate=!0,this.dir.needsUpdate=!0}dispose(){this.geometry.dispose(),this.mesh.material.dispose(),b().dispose()}};export{B as a,W as c,U as d,z as f,le as i,H as l,Ge as n,ge as o,$ as r,me as s,Qe as t,L as u};
