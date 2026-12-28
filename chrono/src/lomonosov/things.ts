@@ -610,7 +610,7 @@ export class Bench {
     if (v.place === 'gone') { w.say(l.burst); return; }
     if (t.given && v.place !== 'hand' && v.place !== 'coals' && v.place !== 'pan') {
       const raw = t.ofMix('raw'), fired = t.ofMix('fired'), mine = t.ofMix('answer');
-      if (mine) { this.asked += dt; w.say(this.asked > 8 ? l.exam : mine.grains === t.given.copper ? l.right : l.wrong); return; }
+      if (mine) { this.asked += dt; w.say(this.asked > 8 ? l.exam : mine.grains === t.given.copper ? l.right : l.wrong.replace('{n}', grains(t.given.copper))); return; }
       this.asked = 0;
       w.say(fired && raw ? l.ask : t.place === 'coals' ? t.burnt > .25 ? l.turned : raw ? '' : l.unwritten
         : t.burnt > .02 ? here && t.level() !== null ? l.again : l.now : raw ? l.sand : here && t.level() !== null ? l.level : l.mixed);
