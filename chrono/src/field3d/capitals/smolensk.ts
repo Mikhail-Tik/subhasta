@@ -52,14 +52,15 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
   // Match the vault's spring line and width. The portal projects three
   // metres from the shaft, leaving the existing passage and pick intact.
   for (const s of [-1, 1]) {
-    k.box(brick, 4.01*s, 4.82, -7, 3.42, 11.62, 3.05, 0, 'ashlar');
+    // Leave the reveal to the brick lining of the vault in works.ts.
+    k.box(brick, 4.06*s, 4.82, -7, 3.32, 11.62, 3.05, 0, 'ashlar');
     k.box(0x957d67, 4.15*s, .22, -7.1, 3.42, 2.26, 3.27, 0, 'ashlar');
     k.box(lime, 2.55*s, 3.17, -8.66, .66, 6.89, .72, 0, 'ashlar');
     for (const y of [1.2,6.57]) k.box(lime, 2.65*s, y, -8.72, 1.16, .38, .91);
     k.box(0xb37859, 5.1*s, h - 7.84, -5.48, .68, 13.95, .47, 0, 'ashlar');
   }
   for (let i = -9; i <= 9; i++) {
-    const x = i * .24, bottom = portal.spring + Math.sqrt(portal.radius ** 2 - x*x);
+    const x = i * .24, bottom = portal.spring + Math.sqrt(portal.radius ** 2 - Math.max(0, Math.abs(x) - .12) ** 2);
     k.box(brick, x, (10.6 + bottom)/2, -6.98, .24, 10.6 - bottom, 3.06);
   }
   arch(0, 6.6, -8.67, 2.55, .69);
