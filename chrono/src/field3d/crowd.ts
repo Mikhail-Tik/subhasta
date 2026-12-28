@@ -965,7 +965,12 @@ void main() {
   float firing = u2.x > 3.5 && u2.x < 4.5 && tau >= 0.0 ? 1.0 : 0.0;
   float flash = firing * (1.0 - smoothstep(0.0, 0.16, tau));
   float back = firing * (tau < 0.5 ? 1.15 * (1.0 - exp(-tau * 14.0)) : 1.15 * (1.0 - smoothstep(6.0, 11.0, tau)));
-  if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) { vec3 m = vec3(0.0, ${GUN.axis.toFixed(2)}, ${GUN.flash.toFixed(2)}); p = m + (p - m) * flash * 1.6; }
+  if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) {
+    /* the blast: as narrow as the bore at the muzzle, torn open a metre and more ahead, no two alike */
+    vec3 m = vec3(0.0, ${GUN.axis.toFixed(2)}, ${GUN.flash.toFixed(2)}), q = (p - m) / vec3(0.35, 0.35, 0.9); float ahead = -q.z, torn = hash11(dot(sign(q.xy), vec2(3.7, 7.9)) + aSlot.z * 90.0);
+    q.xy = r2(q.xy, aSlot.z * 40.0) * mix(0.07, 0.24 + 0.3 * torn, ahead);
+    p = m + vec3(q.xy, -ahead * (1.0 + 0.7 * torn)) * flash;
+  }
   /* the wheels roll with the way the gun has gone, and back with the recoil */
   /* limbered (trail first, the row's free flag): the wheels roll the other way */
   float dir = U(4, row).w > 0.5 ? -1.0 : 1.0, went = (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) + own;
