@@ -10,6 +10,7 @@
    map for metal and glass, the sky of the hour, shafts of sun with dust from the windows, the fire's and the candles' light,
    people of the time at work (people.ts), the far mountains (atmosphere.ts). Budget: ≤ 115 draws, DPR ≤ 1.5. */
 
+import { saddleProof } from '../torzhok/review';
 import { linked } from '../shared/linked';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -251,6 +252,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   let resolution = new Resolution(preference(), software, touch);
   const gate = new FrameGate(renderer.getContext() as WebGL2RenderingContext, onFrame);
   let state: SandboxState = readState(data, location.hash), holding = '', hover = '';
+  let proof = saddleProof(data.id, state.space, location.search);
   /* the thing in hand: its turn (a quaternion with an angular velocity that settles), its distance before the eye, how far it has
      come up from its place (0..1 on a spring) */
   let inHand = false, handK = 0, handDist = 0.62;
@@ -613,7 +615,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     /* DPR held at 1.5 at most by the tiers (shared/quality.ts), lowered by the frame's own pace */
-    renderer.setPixelRatio(resolution.ratio(w, h, window.devicePixelRatio) * resolution.scale);
+    renderer.setPixelRatio(proof ? 1 : resolution.ratio(w, h, window.devicePixelRatio) * resolution.scale);
     renderer.setSize(w, h, false);
     dirty = true;
   }
@@ -624,7 +626,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
   /* the arrival from the globe: out of the haze at a bird's height, down onto the place one stands on; a scene that opens in a room
      comes down before its door and walks in (field3d/room/arrival.ts). The address keeps the space the scene opens in. */
-  const plan = planArrival(data, state.space, paused);
+  const plan = proof ? null : planArrival(data, state.space, paused);
   const haze = document.createElement('div');
   haze.className = 'rm-haze';
   host.append(haze);
@@ -715,7 +717,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   let hoverWho = false;
   let flyingShown = false;
   canvas.addEventListener('pointermove', (e) => {
-    if (e.buttons) return;
+    if (proof || e.buttons) return;
     const id = pick(e), who = !id && !holding && !!whoAt(e, false);
     if (id !== hover || who !== hoverWho) { const was = hover; hover = id; hoverWho = who; canvas.style.cursor = id || who ? 'pointer' : ''; if (id !== was) applyThings(); }
   }, { signal });
@@ -735,7 +737,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   /* two fingers apart bring the thing in hand nearer; together, further */
   eye.pinch((k) => { if (inHand) { handDist = THREE.MathUtils.clamp(handDist * k, 0.38, 1.1); dirty = true; } });
   canvas.addEventListener('pointerup', (e) => {
-    if (eye.dragged > 6 || inHand) return;
+    if (proof || eye.dragged > 6 || inHand) return;
     const id = pick(e);
     if (id && id !== holding) take(id);
     else if (!id && holding) { holding = ''; eye.release(); commit(state, false); }
@@ -747,7 +749,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     }
   }, { signal });
   window.addEventListener('keydown', (e) => {
-    if ((e.target as Element)?.closest?.('input,select,textarea,dialog,[contenteditable]')) return;
+    if (proof || (e.target as Element)?.closest?.('input,select,textarea,dialog,[contenteditable]')) return;
     if (e.key === 'Escape' && inHand) { putBack(); ui.show(state, holding, inHand); return; }
     if (e.key === 'Escape' && holding) { holding = ''; eye.release(); commit(state, false); }
     else if (e.key === 'Escape') { ui.hideFigure(); endTalk(); }
@@ -792,6 +794,27 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     }
   }
 
+  // G-3. Review the same instant with and without the new staging, in the real yard.
+  let arrivalShot: ReturnType<typeof import('../torzhok').stage> | undefined;
+  if (proof) {
+    const mode = proof;
+    void import('../torzhok').then(async ({ stage, load }) => {
+      const assets = await load();
+      if (signal.aborted) {
+        for (const map of Object.values(assets.maps)) map.dispose();
+        return;
+      }
+      arrivalShot = stage(scene, sky.mesh, hemi, sun, assets, mode === 'saddle');
+      canvas.style.zIndex = '100';
+      canvas.dataset.torzhok = mode;
+      renderer.shadowMap.needsUpdate = dirty = true;
+    }).catch(error => {
+      if (signal.aborted) return;
+      console.error('Торжок. Не удалось открыть вид из седла', error);
+      proof = null;
+      resize();
+    });
+  }
   let warm = false;
   /** Through a door (F-32). A threshold whose two sides stand together is walked: the eye goes on at a man's pace and stands a
    *  pace inside, looking where it was going; the scene takes the next space when the eye is half-way. A staircase or a passage
@@ -829,11 +852,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   };
   function draw(now: number, covered: boolean) {
     if (signal.aborted || switching || document.hidden || covered) { previous = 0; return; }
-    if (!gate.ready() || !warm) return;
+    if (!gate.ready() || !warm || (proof && !arrivalShot)) return;
     const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
     previous = now;
-    if (!paused && !held) seconds += dt;
-    const { walking, moving } = eye.update(now, dt);
+    if (proof) seconds = 2;
+    else if (!paused && !held) seconds += dt;
+    const { walking, moving } = arrivalShot ? { walking: false, moving: false } : eye.update(now, dt);
+    arrivalShot?.frame(camera);
     clearHaze(now);
     /* the eye is in the doorway: the scene takes the next space — its light, its things, its address — and the eye begins to
        meet that light; the door it came in by keeps quiet until it has walked away from it */
@@ -942,7 +967,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     /* in flight the eye is high above the roofs: the near plane moves out with the height, so floors laid a few millimetres apart
        (layers.ts) and the roofs' ridges keep their depth from a hundred metres up */
     const near = eye.flying || eye.arriving ? THREE.MathUtils.clamp(camera.position.y * 0.008, groundNear, 1.5) : groundNear;
-    if (Math.abs(camera.near - near) > 1e-3) { camera.near = near; camera.updateProjectionMatrix(); }
+    if (!arrivalShot && Math.abs(camera.near - near) > 1e-3) { camera.near = near; camera.updateProjectionMatrix(); }
     if (sound && audible) {
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
       sound.listen(camera.position, fwd, { fire: fire.position });
@@ -953,7 +978,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     falls?.update(camera.position, seconds, daylight);
     rays?.update(seconds);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');
-    if (resolution.sample(dt * 1000)) resize();
+    if (!proof && resolution.sample(dt * 1000)) resize();
     if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds, halted });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
@@ -982,6 +1007,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       renderer.toneMappingExposure = 1.2 * (1 + (opened - 1) * (1 - handK)) * meets;
       /* the thing in hand is drawn last over a cleared depth: a wall or a table nearer than the hand never cuts it */
       const held = holding && handK > 0.01 ? things.get(holding)?.mesh : undefined;
+      if (arrivalShot) renderer.toneMappingExposure = arrivalShot.exposure;
       if (held) {
         held.layers.set(1);
         /* the room behind the thing goes soft as the thing comes up (a lens focused at half a metre): the room is drawn into a
@@ -1011,7 +1037,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         scene.background = background;
         renderer.autoClear = autoClear;
         held.layers.set(0);
-      } else renderer.render(scene, camera);
+      } else if (arrivalShot?.finish) arrivalShot.finish.paint(renderer, scene, camera);
+      else renderer.render(scene, camera);
     } finally {
       renderer.toneMapping = toneMapping;
       renderer.toneMappingExposure = toneMappingExposure;
@@ -1034,6 +1061,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   function dispose() {
     if (signal.aborted) return;
     lifetime.abort();
+    arrivalShot?.dispose();
+    delete canvas.dataset.torzhok;
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
