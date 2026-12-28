@@ -49,21 +49,54 @@ const clamp = (x: number): number => Math.max(0, Math.min(1, x));
 function weightsOf(face: Face, seed: number, mood?: number): [string, number][] {
   const w: [string, number][] = [], two = (name: string, x: number): void => { if (x > 0) w.push([name + '-incr', clamp(x)]); else if (x < 0) w.push([name + '-decr', clamp(-x)]); };
   const own = (k: number): number => { const v = Math.sin((seed + k) * 12.9898) * 43758.5453; return v - Math.floor(v); };
-  two('nose/nose-scale-vert', ((face.noseLen ?? 1) - 1) / 0.3);
-  two('nose/nose-hump', (face.hook ?? 0) * 0.8);
-  two('nose/nose-width1', ((face.noseW ?? 1) - 1) / 0.3);
-  two('nose/nose-point-width', (face.bulb ?? 0) - 0.15);
-  two('nose/nose-scale-depth', (face.nose - 1) / 0.35);
-  two('mouth/mouth-scale-horiz', ((face.mouth ?? 1) - 1) / 0.2);
-  two('mouth/mouth-upperlip-volume', ((face.lips ?? 1) - 1) / 0.45);
-  two('mouth/mouth-lowerlip-volume', ((face.lips ?? 1) - 1) / 0.4);
-  two('chin/chin-prominent', (face.chin ?? 0) * 0.8);
-  two('chin/chin-width', (face.jaw - 1) / 0.15);
-  two('chin/chin-height', ((face.long ?? 1) - 1) / 0.08);
+  /* P-17: each face's traits go further from MakeHuman's one face than its numbers alone took them, and where a face's numbers leave a
+     trait near the cage's, each person takes it a little their own way, by the seed: drawn at 1, the noses, jaws and skulls stayed near
+     the cage, and the council at Fili (all with portraits) and six men of a crowd side by side read as brothers. A portrait's goes less
+     far and varies less than one without (mood is drawn for them alone), and a trait its portrait gives strongly varies not at all, so
+     that it stays the face of its portrait (a reconstruction: which way an unnamed trait goes is ours) */
+  const far = mood !== undefined ? 1.8 : 1.6, give = mood !== undefined ? 0.8 : 0.55;
+  const vary = (x: number, k: number): number => far * x + give * (1 - Math.min(1, 2 * Math.abs(x))) * 2 * (own(k) - 0.5);
+  two('nose/nose-scale-vert', vary(((face.noseLen ?? 1) - 1) / 0.3, 81));
+  two('nose/nose-hump', vary((face.hook ?? 0) * 0.8, 82));
+  two('nose/nose-width1', vary(((face.noseW ?? 1) - 1) / 0.3, 83));
+  two('nose/nose-point-width', vary((face.bulb ?? 0) - 0.15, 84));
+  two('nose/nose-scale-depth', vary((face.nose - 1) / 0.35, 85));
+  two('mouth/mouth-scale-horiz', vary(((face.mouth ?? 1) - 1) / 0.2, 86));
+  const lips = vary(((face.lips ?? 1) - 1) / 0.42, 87);
+  two('mouth/mouth-upperlip-volume', lips * (0.8 + 0.4 * own(88))); two('mouth/mouth-lowerlip-volume', lips * (0.8 + 0.4 * own(89)));
+  two('chin/chin-prominent', vary((face.chin ?? 0) * 0.8, 90));
+  two('chin/chin-width', vary((face.jaw - 1) / 0.15, 91));
+  two('chin/chin-height', vary(((face.long ?? 1) - 1) / 0.08, 92));
   two('head/head-fat', ((face.full ?? 0) - 0.3) / 1.4);
-  if ((face.wide ?? 1) > 1) w.push(['head/head-square', clamp(((face.wide ?? 1) - 1) / 0.15)]); else w.push(['head/head-oval', clamp((1 - (face.wide ?? 1)) / 0.1)]);
+  const wide = vary(((face.wide ?? 1) - 1) / 0.12, 93);
+  if (wide > 0) w.push(['head/head-square', clamp(wide)]); else w.push(['head/head-oval', clamp(-wide)]);
+  /* (and some skulls round, high or short behind, as a street shows them) */
+  if (own(71) > 0.55) w.push(['head/head-round', (mood !== undefined ? 0.25 + 0.5 * own(72) : 0.3 * own(72))]);
+  /* P-17: the traits MakeHuman has and our faces did not take (data/research/heads/spec.json): the skull's outline (one of four, by the
+     seed), its height and the back of it; the forehead's height and slope and the temples; the nose's line, nostrils, tip and bulk; the
+     lips' bow and the lines beside the mouth; the jaw's angle and bones, the chin's thrust and a cleft; the ears' size and how they
+     stand; the eyes' size and slant. Each from a face's number where it has one, else its own way by the seed */
+  const shape = ['head/head-rectangular', 'head/head-triangular', 'head/head-invertedtriangular', 'head/head-diamond'][Math.floor(own(101) * 4)]!;
+  w.push([shape, (mood !== undefined ? 0.2 : 0.12) + (mood !== undefined ? 0.35 : 0.2) * own(102)]);
+  two('head/head-scale-vert', vary(0, 103) * 0.6); two('head/head-back-scale-depth', vary(0, 104));
+  two('forehead/forehead-scale-vert', vary(2 * ((face.forehead ?? 0.35) - 0.35), 105));
+  const slope = vary(0, 106); if (slope > 0) w.push(['forehead/forehead-trans-backward', clamp(slope)]); else w.push(['forehead/forehead-trans-forward', clamp(-slope)]);
+  two('forehead/forehead-temple', vary(0, 107) * 0.7);
+  const curve = vary(-(face.hook ?? 0) * 0.4, 108); if (curve > 0) w.push(['nose/nose-curve-concave', clamp(curve)]); else w.push(['nose/nose-curve-convex', clamp(-curve)]);
+  two('nose/nose-nostrils-width', vary(((face.noseW ?? 1) - 1) / 0.35, 109));
+  const tip = vary(0, 110) * 0.7; if (tip > 0) w.push(['nose/nose-point-up', clamp(tip)]); else w.push(['nose/nose-point-down', clamp(-tip)]);
+  two('nose/nose-volume', vary((face.bulb ?? 0.15) - 0.15, 111));
+  two('mouth/mouth-cupidsbow', vary(0, 112));
+  const laugh = clamp(0.6 * (face.old ?? 0)) + 0.25 * own(113); w.push(['mouth/mouth-laugh-lines-in', laugh]);
+  two('chin/chin-jaw-drop', vary(0, 114)); two('chin/chin-bones', vary((face.jaw - 1) / 0.2, 115)); two('chin/chin-prognathism', vary(0, 116) * 0.6);
+  if (own(117) > 0.8) w.push(['chin/chin-cleft-incr', 0.3 + 0.5 * own(118)]);
+  for (const side of ['r', 'l'] as const) {
+    two(`eyes/${side}-eye-scale`, vary(((face.eyeSize ?? 1) - 1) / 0.15, 125) * 0.8);
+    const slant = vary(0, 126) * 0.6; if (slant > 0) w.push([`eyes/${side}-eye-corner1-up`, clamp(slant)]); else w.push([`eyes/${side}-eye-corner1-down`, clamp(-slant)]);
+  }
   w.push(['head/head-age-incr', clamp(face.old ?? 0)], ['neck/neck-double-incr', clamp((face.chin2 ?? 0) + 0.5 * (face.jowl ?? 0))]);
-  if ((face.browH ?? 0) > 0) w.push(['eyebrows/eyebrows-trans-up', clamp(face.browH ?? 0)]); else w.push(['eyebrows/eyebrows-trans-down', clamp(-(face.browH ?? 0))]);
+  const browH = vary(face.browH ?? 0, 95), gap = vary(((face.eyeGap ?? 1) - 1) / 0.08, 94);
+  if (browH > 0) w.push(['eyebrows/eyebrows-trans-up', clamp(browH)]); else w.push(['eyebrows/eyebrows-trans-down', clamp(-browH)]);
   if ((face.browSlant ?? 0) > 0) w.push(['eyebrows/eyebrows-angle-up', clamp(face.browSlant ?? 0)]); else w.push(['eyebrows/eyebrows-angle-down', clamp(-(face.browSlant ?? 0))]);
   /* P-15: a calm look of one's own, by the seed (MakeHuman's cage at rest has its brows low, and a crowd of it looks alike and sullen):
      at ease, kindly (the corners up, the cheeks lifted, the eyes a little narrowed), attentive (the brows up, the eyes open), thoughtful (the
@@ -78,17 +111,20 @@ function weightsOf(face: Face, seed: number, mood?: number): [string, number][] 
     w.push(...(M[mood] ?? []));
   }
   /* the mouth's corners: a little up or down, by the seed; most mouths at rest are level */
-  const corner = mood !== undefined ? (own(41) - 0.35) * 0.36 : (own(41) - 0.5) * 0.5;
+  /* (P-17: a portrait's too a little more often up than down: the cage's mouth falls at its corners, and a council of men all a little sad
+     at their mouths read as one family) */
+  const corner = mood !== undefined ? (own(41) - 0.35) * 0.36 : (own(41) - 0.32) * 0.45;
   w.push([corner > 0 ? 'mouth/mouth-angles-up' : 'mouth/mouth-angles-down', Math.abs(corner)]);
   for (const [side, k] of [['r', 0], ['l', 1]] as const) {
-    two(`cheek/${side}-cheek-bones`, (face.cheek ?? 0) - 0.2);
+    /* (P-16: no face quite the same on both sides: a cheekbone a little higher or fuller on one) */
+    two(`cheek/${side}-cheek-bones`, far * ((face.cheek ?? 0) - 0.2) + (mood !== undefined ? 0.3 * (own(73 + k) - 0.5) : 0));
     two(`cheek/${side}-cheek-volume`, ((face.full ?? 0) - 0.3) * 0.6);
     w.push([`eyes/${side}-eye-bag-incr`, clamp(0.7 * (face.old ?? 0))], [`eyes/${side}-eye-eyefold-down`, clamp(0.8 * (face.lid ?? 0))]);
     /* P-16: at rest the upper lid covers the iris's top edge, each one's lid by its own measure and the two a little unlike: the cage's
        eyes open to the whites all round, and a crowd of them looked frightened */
     const lidDown = 0.24 + 0.3 * own(61) + 0.07 * (own(62 + k) - 0.5);
     w.push([`eyes/${side}-eye-height2-decr`, clamp(lidDown + 1.2 * (face.squint?.[k] ?? 0))], [`eyes/${side}-eye-eyefold-down`, clamp(0.25 * own(64))]);
-    if ((face.eyeGap ?? 1) > 1) w.push([`eyes/${side}-eye-trans-out`, clamp(((face.eyeGap ?? 1) - 1) / 0.08)]); else w.push([`eyes/${side}-eye-trans-in`, clamp((1 - (face.eyeGap ?? 1)) / 0.08)]);
+    if (gap > 0) w.push([`eyes/${side}-eye-trans-out`, clamp(gap)]); else w.push([`eyes/${side}-eye-trans-in`, clamp(-gap)]);
   }
   return w.filter(([n, x]) => x > 0.01 && n.length > 0);
 }
