@@ -116,6 +116,12 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
     }
     animate(2);
     const pose = distant(man);
+    // Boots and knees are planted throughout each gesture. Leave the
+    // moving wrist, musket, shoulders, face and eyelids live.
+    man.matrixAutoUpdate = false;
+    for (const side of ['L', 'R']) {
+      for (const part of ['thigh', 'shin', 'foot']) bones[part + side].matrixAutoUpdate = false;
+    }
     pose.computeBoundingBox();
     const bounds = pose.boundingBox!.clone().expandByScalar(carry || watch ? .46 : .2);
     parts.push(pose);

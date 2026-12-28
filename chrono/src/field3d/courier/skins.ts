@@ -195,16 +195,23 @@ export function skeleton(model: T.Object3D) {
     if (o instanceof T.SkinnedMesh) {
       binding ??= o.skeleton;
       o.skeleton = binding;
+      // Its vertices follow the bones. The transform inside the rig is fixed.
+      o.matrixAutoUpdate = false;
     }
     if (!(o instanceof T.Bone)) return;
     bones[o.name] = o;
+    // A finger's local matrix changes only when taking or releasing the
+    // reins. Its world matrix continues to follow the moving hand.
+    if (/^d[1-5][1-3][LR]$/.test(o.name)) o.matrixAutoUpdate = false;
     rest[o.name] = o.getWorldQuaternion(new T.Quaternion());
     parent[o.name] = o.parent!.getWorldQuaternion(new T.Quaternion()).invert();
   });
   const e = new T.Euler(), q = new T.Quaternion();
   function turn(key: string, x: number, y = 0, z = 0) {
     q.setFromEuler(e.set(x, y, z, 'YXZ'));
-    bones[key].quaternion.copy(parent[key]).multiply(q).multiply(rest[key]);
+    const joint = bones[key];
+    joint.quaternion.copy(parent[key]).multiply(q).multiply(rest[key]);
+    if (!joint.matrixAutoUpdate) joint.updateMatrix();
   }
   function attach(key: string, item: T.Object3D) {
     bones[key].attach(item);

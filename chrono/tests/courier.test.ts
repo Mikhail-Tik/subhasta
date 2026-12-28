@@ -1,3 +1,4 @@
+import { Carving, LEATHER, MANE } from '../src/field3d/courier/carving';
 import { Reactions, voices } from '../src/field3d/courier/reactions';
 import { visit } from '../src/field3d/courier/visits';
 import { readFileSync } from 'node:fs';
@@ -161,7 +162,7 @@ describe('G-1 · courier', () => {
 });
 
 describe('G-1 · returning to the saddle', () => {
-  it.each([['camp', 2.91], ['hollow', 3.17]] as const)('stops before getting down, then mounts in place · %s', (place, time) => {
+  it.each([['camp', 2.91], ['hollow', 3.17], ['road', 1.5]] as const)('stops before getting down, then mounts in place · %s', (place, time) => {
     const j = new Journey(items);
     visit(j, place, time);
     expect(j.ride.speed).toBeGreaterThan(1);
@@ -263,5 +264,28 @@ describe('G-1 · road to Mozhaisk', () => {
     expect(j.ride.yaw).not.toBe(yaw);
     j.advance(1.5);
     expect(j.ride.arrival).toBe(0);
+  });
+});
+
+describe('G-1 · bridle and hair buffers', () => {
+  it('resamples a new strand of the same length and preserves earlier strips when buffers grow', () => {
+    const k = new Carving();
+    k.line([[0, 0, 0], [0, 1, 0], [1, 1, 0]], .003, 0x331100, MANE, .15, 8);
+    const first = k.finish();
+    k.line([[0, 0, 0], [0, 1, 1], [1, 1, 6]], .01, 0x604425, LEATHER, 1, 16, [1, 0, 0]);
+    const g = k.finish(), n = first.attributes.position.count;
+    expect(n).toBe(9 * 4);
+    for (const name in first.attributes) {
+      const a = first.attributes[name], b = g.attributes[name];
+      expect(b.count).toBe(n + 17 * 8);
+      expect(b.array.slice(0, a.array.length)).toEqual(a.array);
+    }
+    expect(g.index!.count).toBe((8 * 4 + 16 * 8) * 6);
+    expect(g.index!.getX(first.index!.count)).toBe(n);
+    const ref = new T.CatmullRomCurve3([new T.Vector3(), new T.Vector3(0, 1, 1), new T.Vector3(1, 1, 6)]);
+    const tangent = ref.getTangentAt(.5);
+    const normal = new T.Vector3().fromBufferAttribute(g.attributes.normal, n + 8 * 8);
+    expect(normal.length()).toBeCloseTo(1, 6);
+    expect(tangent.dot(normal)).toBeCloseTo(0, 6);
   });
 });
