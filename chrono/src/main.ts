@@ -13,7 +13,7 @@ import { openingWords } from './core/opening';
 import './ui/styles/fonts.css';
 import './ui/styles/film.css';
 import './ui/styles/depth.css';
-import { formatDual, isoToJdn, jdnToGregorian, jdnToIso } from './core/calendar';
+import { formatDual, formatDualDay, isoToJdn, jdnToGregorian, jdnToIso } from './core/calendar';
 import type { DayStory } from './data/eras/1812/daystory';
 import { Clock } from './core/clock';
 import { type Frame, sampleFrame } from './core/frame';
@@ -626,21 +626,39 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* ───── A-37, a trial: the descent «от большого к малому» (ui/descent.ts) — one way down from the Earth of 1812 to a man at
      Borodino, and back up the same way, on the page's own flights: the globe's free camera, the dive onto the measured ground, the
      ground lesson's eyes. Opened by #spusk; the chapters and the film step back behind it (nothing closes) ───── */
-  const SPUSK = { battle: 'borodino', jdn: 2383129, time: '10:00', minute: 600, eyes: 'soldier' } as const;
-  let descent: Descent | null = null, spuskSight: FieldView['sight'] | null = null, spuskWait = 0;
-  const spuskDay = (): void => { wantPlay = false; clock.pause(); clock.scrubTo(ix.tOfDay(SPUSK.jdn + 0.5)); for (let i = 0; i < 200; i++) clock.update(0.05); };
+  /* the day; the globe's hour mid-morning, so that Europe and Russia lie in daylight with no glint of the sun on the sea (the field keeps
+     its own door: B-67, half past seven, the northern lunette behind Boguslavsky's guns) */
+  const SPUSK = { battle: 'borodino', jdn: 2383129, hour: 0.4, minute: 450 } as const;
+  let spuskDim: HTMLStyleElement | null = null;
+  let descent: Descent | null = null, spuskWait = 0;
+  const spuskDay = (): void => { wantPlay = false; clock.pause(); clock.scrubTo(ix.tOfDay(SPUSK.jdn + SPUSK.hour)); for (let i = 0; i < 200; i++) clock.update(0.05); };
   const groundReady = (): boolean => !!ground && stage.battle?.id === SPUSK.battle && !!(ground as unknown as { ready?: boolean }).ready;
   /* the stop's words: only what has a meaning at its height, each with where it comes from */
   const spuskText = (stop: Stop): StopText => {
     const day = SPUSK.jdn, iso = jdnToIso(day);
-    const src = (id?: string): string | undefined => { if (!id) return undefined; const r = ix.source(id); return r ? (r.authorOrInstitution || r.title).split(/[;(]/)[0]!.trim().slice(0, 60) + (r.year ? `, ${r.year}` : '') : undefined; };
+    /* a source as a reader knows it: who wrote it and what it is (a diary, a letter), never the year of its modern edition */
+    const FORM: Record<string, string> = { diary: 'дневник', letter: 'письмо', memoir: 'воспоминания', record: 'указ', newspaper: 'газета', bulletin: 'бюллетень', report: 'донесение', print: 'гравюра', broadsheet: 'афиша', order: 'приказ' };
+    const whose = (id?: string, form?: string): string | undefined => {
+      const r = id ? ix.source(id) : undefined;
+      if (!r) return form ? FORM[form] : undefined;
+      const name = (r.authorOrInstitution || r.title).split(/[;(]/)[0]!.trim().slice(0, 48);
+      return form && FORM[form] ? `${name}, ${FORM[form]}` : name;
+    };
+    const dayOf = (d: string): string => formatDualDay(d, '').replace(/\s*1812\s*$/, '');
     if (stop === 'earth') {
       const rulers = [...ix.roster.values()].filter((p) => rulesOn(p, day, isoToJdn)).map((p) => p.short);
-      const same = (ix.pkg.synchrony ?? []).filter((n) => n.date.start === iso && n.regionId !== 'army').slice(0, 2);
+      const nodes = ix.pkg.synchrony ?? [];
+      /* that day in Moscow, in the words written on it; and what people wrote elsewhere in the days just before, each with its own date */
+      const moscow = nodes.find((n) => n.date.start === iso && n.regionId === 'moscow' && (n.form === 'diary' || n.form === 'letter'));
+      const near = nodes.filter((n) => !['army', 'moscow', 'province'].includes(n.regionId) && n.kind === 'witness' && ['letter', 'diary', 'memoir'].includes(n.form ?? '')
+        && isoToJdn(n.date.start) <= day && isoToJdn(n.date.start) >= day - 10).sort((x, y) => isoToJdn(y.date.start) - isoToJdn(x.date.start));
+      const others = near.filter((n, i) => near.findIndex((m) => m.regionId === n.regionId) === i).slice(0, 2);
+      const place = (n: (typeof nodes)[number]): string => ix.pkg.regions.find((r) => r.id === n.regionId)?.name ?? '';
       return { big: '1812', small: [
-        { text: '7 сентября. У Бородина начинается сражение.' },
+        { text: '26 августа (7 сентября). У Бородина начинается сражение.' },
         ...(rulers.length ? [{ text: `Правят: ${rulers.slice(0, 5).join(', ')}.` }] : []),
-        ...same.map((n) => ({ text: `${ix.pkg.regions.find((r) => r.id === n.regionId)?.name ?? ''}: ${n.headline}`, source: src(n.provenance?.sourceId) })),
+        ...(moscow ? [{ text: `Москва, в тот же день: ${moscow.headline}`, source: whose(moscow.provenance?.sourceId, moscow.form) }] : []),
+        ...others.map((n) => ({ text: `${place(n)}, ${dayOf(n.date.start)}: ${n.headline}`, source: whose(n.provenance?.sourceId, n.form) })),
       ] };
     }
     if (stop === 'country') {
@@ -649,26 +667,32 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       const ru = ix.pkg.forces?.find((f) => f.id === 'ru-main')?.strength?.[0];
       return { big: 'Россия', small: [
         { text: 'Ширина ленты — число людей.' },
-        ...(men && first ? [{ text: `Армия Наполеона: у Немана ${first.toLocaleString('ru-RU')}, у Бородина около ${men.toLocaleString('ru-RU')}.`, source: 'Ш. Ж. Минар, 1869' }] : []),
-        ...(ru?.men ? [{ text: `У Кутузова — около ${ru.men.toLocaleString('ru-RU')}.`, source: src(ru.provenance.sourceId) }] : []),
+        ...(men && first ? [{ text: `Армия Наполеона: у Немана ${first.toLocaleString('ru-RU')}, у Бородина около ${men.toLocaleString('ru-RU')}.`, source: 'Ш. Ж. Минар, карта похода, 1869' }] : []),
+        ...(ru?.men ? [{ text: `У Кутузова — около ${ru.men.toLocaleString('ru-RU')}.`, source: whose(ru.provenance.sourceId) }] : []),
+        /* the town the armies walk to, as one who saw it before the fire put it (a witness's round figure, not a count) */
+        { text: 'Москва впереди: «в ней было триста тысяч населения».', source: 'Л.-Ф.-Ж. де Боссе, префект двора Наполеона; приведено: «История русской архитектуры», т. 14, с. 90' },
       ] };
     }
     const b = ix.battles.get(SPUSK.battle);
     if (stop === 'field') return { big: 'Бородино', small: [{ text: `${b?.name ?? 'Бородинское сражение'}. Рельеф — по съёмке, войска — по часам боя.` }] };
-    const who = ix.pkg.lessons?.find((l) => l.battleId === SPUSK.battle && l.kind === 'ground')?.perspectives?.find((x) => x.id === SPUSK.eyes);
-    return { big: 'Человек', small: [{ text: `${who?.label ?? 'Пехотинец у флешей'} — его глазами.` }] };
+    /* B-67: the ground's own door on foot (data/eras/index.ts): inside the northern lunette, behind the guns, at half past seven */
+    return { big: 'Человек', small: [
+      { text: 'Северный люнет флешей, 07:30. За орудиями полковника Богуславского, рядом гренадеры Воронцова.', source: 'по записи поля: М. И. Богданович, т. 2, с. 178; Н. А. Новицкий, 1902' },
+      { text: 'Дальше — пешком, куда захотите.' },
+    ] };
   };
   const spuskSay = (stop: Stop): void => { descent?.say(spuskText(stop)); };
   const spuskGo = (stop: Stop): void => {
     if (!descent) return;
     clearInterval(spuskWait); descent.wait(false);
     shell.element.classList.toggle('cg-spusk-ground', stop === 'field' || stop === 'person');
+    document.documentElement.classList.toggle('cg-spusk-man', stop === 'person');
     if (stop === 'earth' || stop === 'country') {
       const was = !!(ground || stage.battle);
-      if (was) { spuskSight = null; leaveField(); }
+      if (was) leaveField();
       spuskDay(); stage.release();
       stage.minard = stop === 'country';
-      const fly = (): void => { if (stop === 'earth') stage.flyFree(50, 28, 9800, 0, 0); else stage.flyFree(55.1, 30.4, 1150, 34, 0); dirty = true; };
+      const fly = (): void => { if (stop === 'earth') stage.flyFree(47, 12, 9800, 0, 0); else stage.flyFree(56.6, 31.8, 1600, 28, 0); dirty = true; };
       fly();
       /* off the ground the page's own rise takes the camera for a moment: the stop's height is asked again once it has */
       if (was) setTimeout(() => { if (descent?.stop === stop) fly(); }, 1400);
@@ -679,8 +703,13 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     /* the field and the man wait on the ground: it comes in once, then the eyes go up and down on it */
     const onGround = (): void => {
       if (!descent || descent.stop !== stop) return;
-      if (stop === 'field') { if (spuskSight && ground) ground.see(spuskSight); spuskSight = null; }
-      else if (ground) { spuskSight ??= ground.sight; ground.eyesOf(SPUSK.eyes); }
+      /* the field: above the flèches, looking from the northern lunette the way its gunners look, toward Shevardino and the French;
+         the man: on foot in the lunette itself (the route's own door). Up and down between them by the ground's own curve. */
+      if (stop === 'field') {
+        const door = routes.find((r) => r.id === SPUSK.battle)?.eye;
+        if (door) { const b = door.bearing * Math.PI / 180; ground?.orbitAt(door.x + Math.sin(b) * 320, door.z - Math.cos(b) * 320, 1250, 27, door.bearing); }
+      }
+      else ground?.returnToStreet();
       spuskSay(stop); dirty = true;
     };
     if (groundReady()) { onGround(); return; }
@@ -691,15 +720,23 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const startSpusk = (): void => {
     if (descent) { spuskGo(descent.stop); return; }
     descent = new Descent(shell.element, { go: spuskGo, leave: () => stopSpusk() });
-    shell.element.classList.add('cg-spusk'); document.documentElement.classList.add('cg-spusk-on');
+    shell.element.classList.add('cg-spusk'); document.documentElement.classList.add('cg-spusk-on'); stage.descent = true; arcs.set(null, []);
+    /* only what is of the year stands forward: the chapters and battles of other years, and doors to other years, a step back */
+    const year = (iso?: string): number => Number((iso ?? '').slice(0, 4));
+    const far = ix.chapters.map((c, i) => ({ c, i })).filter(({ c }) => !(year(c.date.start) <= 1812 && year(c.date.end ?? c.date.start) >= 1812 && isoToJdn(c.date.start) <= SPUSK.jdn));
+    const farBattles = [...ix.fields.values()].filter((b) => year(b.date.start) !== 1812 || isoToJdn(b.date.start) > SPUSK.jdn);
+    spuskDim = document.createElement('style');
+    spuskDim.textContent = [...far.map(({ i }) => `.cg-spot[data-chapter="${i}"]`), ...farBattles.map((b) => `.cg-spot[data-battle="${b.id}"]`), '.cg-pin[data-year]:not([data-year="1812"])', '.cg-fig-scene'].map((q) => `${q}:is(.cg-spot-on,.cg-pin-on,.cg-fig-on)`)
+      .map((q) => `:root.cg-spusk-on ${q}`).join(',') + '{opacity:.16!important;transition:opacity .6s}';
+    document.head.append(spuskDim);
     void ix.need(...SHELF_NAMES).then(() => { if (descent) spuskSay(descent.stop); });
     spuskGo('earth');
   };
   const stopSpusk = (): void => {
     if (!descent) return;
     clearInterval(spuskWait);
-    descent.dispose(); descent = null; stage.minard = false;
-    shell.element.classList.remove('cg-spusk', 'cg-spusk-ground'); document.documentElement.classList.remove('cg-spusk-on');
+    descent.dispose(); descent = null; stage.minard = false; stage.descent = false;
+    shell.element.classList.remove('cg-spusk', 'cg-spusk-ground'); document.documentElement.classList.remove('cg-spusk-on', 'cg-spusk-man'); spuskDim?.remove(); spuskDim = null;
     if (location.hash === '#spusk') history.replaceState(null, '', location.pathname + location.search);
     dirty = true;
   };

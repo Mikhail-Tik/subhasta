@@ -30,3 +30,23 @@
 :root.cg-spusk-on :is(.cg-title,.cg-film,.cg-tl,.cg-alt,.cg-entry,.cg-free-hint,.cg-hud){opacity:0!important;pointer-events:none!important;transition:opacity .6s}
 :root.cg-spusk-on :is(.cg-switch,.cg-path,.cg-dtabs,.cg-tools,.eu-bar,.cg-ts,.cg-fb){opacity:.12!important;transition:opacity .4s}
 :root.cg-spusk-on :is(.cg-switch,.cg-path,.cg-dtabs,.cg-tools,.eu-bar,.cg-ts,.cg-fb):is(:hover,:focus-within){opacity:1!important}
+
+/* on the ground the words keep a soft dusk under them, so that no standard or map plate reads through them (no box: a blur) */
+.cg-ds-words{position:relative;isolation:isolate}
+.cg-spusk-ground .cg-ds-words::before{content:'';position:absolute;inset:-2.4rem -4rem -2rem -5rem;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(7,9,13,.66),rgba(7,9,13,.4) 55%,rgba(7,9,13,0));filter:blur(6px)}
+/* the man's own eyes: the map's plates, the divisions' flags and the names step back until the eye goes up again */
+:root.cg-spusk-man :is(.cg-g-marks,.cg-g-labels,.cg-lab-field){opacity:0!important;pointer-events:none!important;transition:opacity .8s}
+:root.cg-spusk-on .cg-g-marks{transition:opacity .8s}
+
+/* the fall from the globe onto the field goes through the smoke of the battle and the cloud over it, not a white card: billows drawn
+   once by the browser (an SVG of fractal noise), then only scaled toward the eye, as if one falls through them */
+:root.cg-spusk-on .cg-cloud{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.006' numOctaves='5' seed='31'/%3E%3CfeColorMatrix values='0 0 0 0 0.66 0 0 0 0 0.62 0 0 0 0 0.58 0 0 0 2.1 -0.65'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") center/cover,radial-gradient(ellipse at 50% 46%,#bdb5aa 0%,#8f877e 52%,#4f4a45 100%)!important;overflow:hidden}
+:root.cg-spusk-on .cg-cloud::before,:root.cg-spusk-on .cg-cloud::after{content:'';position:absolute;inset:-25%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.0055' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.83 0 0 0 0 0.78 0 0 0 2.2 -0.7'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") center/cover;
+  animation:cg-ds-fall 2.6s cubic-bezier(.45,0,.75,1) infinite;will-change:transform,opacity}
+:root.cg-spusk-on .cg-cloud::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.008' numOctaves='5' seed='19'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.39 0 0 0 0 0.36 0 0 0 2.0 -0.6'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") center/cover;animation-delay:-1.3s;rotate:170deg}
+@keyframes cg-ds-fall{from{transform:scale(.8);opacity:0}35%{opacity:1}to{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){:root.cg-spusk-on .cg-cloud::before,:root.cg-spusk-on .cg-cloud::after{animation:none;opacity:.8}}
+:root.cg-spusk-on .cg-cloud p{color:rgba(242,236,225,.92)!important;text-shadow:0 0 .6rem rgba(40,36,32,.7);z-index:2}
+:root.cg-spusk-on .cg-cloud p span{color:rgba(242,236,225,.9)!important}
+:root.cg-spusk-on .cg-cloud p span:nth-child(2){background:rgba(242,236,225,.5)!important}
