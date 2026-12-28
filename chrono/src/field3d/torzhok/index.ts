@@ -1,3 +1,8 @@
+import { approach } from './approach';
+import { meeting } from './meet';
+import { riding } from './riding';
+import { travel } from './travel';
+import { ease } from './route';
 import { bay } from './cloth';
 import { dusk } from './dusk';
 import { waiting } from './stable';
@@ -41,10 +46,12 @@ async function uploadMaps(scene: T.Scene, renderer: T.WebGLRenderer, signal: Abo
 // One instant part-way across the yard. Horse, rider and bit share the local
 // frame of G-1. Move the complete assembly once the soles and grips are solved.
 const position = new T.Vector3(-3.05, 0, 2.33);
-export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLight, sun: T.DirectionalLight, assets: Wardrobe, after: boolean) {
+export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLight, sun: T.DirectionalLight, assets: Wardrobe, after: boolean, live?: { canvas: HTMLCanvasElement; signal: AbortSignal }) {
   const sceneTime = 2, air = morning({ value: sceneTime }), ride = new Ride([]);
   const root = new T.Group(), pair = new T.Group();
-  if (after) waiting(root, assets, air);
+  const outside=new T.Group();
+  root.add(outside);
+  if (after) waiting(outside, assets, air);
   const horse = mount(air, assets), rider = officer(courier, assets), straps = reins();
   const bit = horse.pose(sceneTime, ride);
   const grip = rider.pose(sceneTime, horse.mesh, ride, 1, true);
@@ -72,19 +79,49 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, far: 60 });
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = .018;
-    welcome(root, assets, air, eye);
+
+  }
+  const town=after ? welcome(outside, assets, air, eye) : null;
+  const trip=live&&town?travel(live.canvas,live.signal):null;
+  const gate=trip?approach(outside,assets):null;
+  const meet=trip&&town?meeting(town):null;
+  const move=trip&&town?riding(pair,horse,rider,straps,ride,town):null;
+  if(town)for(const lamp of town.lamps)root.add(lamp);
+  if(trip&&town){
+    // Only the house, beams and fixed objects cast into the baked shadow.
+    for(const actor of [town.master,town.driver])actor.body.man.traverse(o=>{o.castShadow=false;});
+    rider.mesh.traverse(o=>{o.castShadow=false;});
+    for(const obj of [rider.mesh,horse.mesh, town.master.body.man,town.driver.body.man]){
+      obj.traverse(o=>{if(o instanceof T.Mesh)o.receiveShadow=false;});
+    }
   }
   scene.add(root);
   const finish = after ? dusk() : null;
   return {
-    finish,
+    finish, trip, town,
     upload(renderer: T.WebGLRenderer, signal: AbortSignal) {
       // These maps are uniforms added only when Three compiles the materials.
       const maps = assets.maps;
       return uploadMaps(scene, renderer, signal, [maps.earth, maps['wool-H'], maps['hide-H'], maps['earth-H']]);
     },
     exposure: after ? 1.03 : 1.2,
-    frame(camera: T.PerspectiveCamera) {
+    frame(camera: T.PerspectiveCamera, now:number) {
+      if(trip&&town&&gate&&meet&&move){
+        const {t,clock,third,pat}=trip.tick(now);
+        air.time.value=clock;
+        gate(t);
+        meet(t,clock,camera.position);
+        move(t,clock,pat,camera,third);
+        trip.aim(camera);
+        const enter=ease(48,54,t);
+        outside.visible=t<52.8;
+        if(!outside.visible&&town.master.body.man.parent!==root)root.add(town.master.body.man);
+        else if(outside.visible&&town.master.body.man.parent!==outside)outside.add(town.master.body.man);
+        pair.visible=t<49;
+        ambient.intensity=.78-.32*enter;
+        sun.intensity=1.5-1.42*enter;
+        return;
+      }
       camera.position.copy(eye);
       camera.rotation.set(-.20, -.065, 0, 'YXZ');
       camera.fov = 74;

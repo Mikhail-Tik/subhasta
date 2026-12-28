@@ -1,0 +1,109 @@
+import * as T from 'three';
+import { duration, ease, sight, stop } from './route';
+
+export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
+  const host=canvas.parentElement!, params=new URLSearchParams(location.search);
+  const taking=params.get('take')==='1';
+  const hint=document.createElement('button');
+  hint.textContent='Ехать / ждать — пробел  ·  Оглядеться — мышь  ·  Вид — V  ·  Погладить коня — E';
+  hint.style.cssText='position:absolute;z-index:105;left:50%;bottom:6%;transform:translateX(-50%);width:max-content;max-width:93%;font:17px/1.5 Georgia,serif;color:#fff0cd;text-shadow:0 1px 4px black;border:1px solid #efdcb366;background:#1c140ed9;border-radius:5px;padding:9px 20px;cursor:pointer';
+  if(!taking)host.append(hint);
+  const style=document.createElement('style');
+  // The regular room toolbar and item markers remain available in F-45.
+  style.textContent='.rm-host[data-road] .rm{z-index:102!important;pointer-events:none}.rm-host[data-road] .rm>:not(.rm-talk,.rm-desk,.rm-sheet){visibility:hidden!important}.rm-host[data-road] .rm :is(.rm-talk,.rm-desk,.rm-sheet){pointer-events:auto}';
+  host.dataset.road='';
+  host.append(style);
+  const life={signal};
+  let running=false, started=false, played=0, clock=0, previous=-1, stroking=-1, autoStop=true;
+  let back:boolean|undefined, shift=0, az=0, el=0, dragging=false, x=0, y=0, delta=0;
+  let page=0;
+  const begin=()=>{
+    if(played>=duration)return;
+    hint.hidden=true;
+    started=true;
+    running=!running;
+    previous=-1;
+    canvas.focus({preventScroll:true});
+  };
+  const stroke=()=>{
+    if(played>=29.6&&played<34.4) {
+      running=false;stroking=clock;autoStop=false;
+    }
+  };
+  hint.addEventListener('click',begin,life);
+  window.addEventListener('keydown',e=>{
+    if(e.target instanceof HTMLElement && e.target.closest('button,input,textarea,[contenteditable]'))return;
+    if(e.repeat||e.metaKey||e.ctrlKey)return;
+    if(e.code==='Space'){e.preventDefault();begin();}
+    if(e.code==='KeyV')back=!(back??shift>.5);
+    if(e.code==='KeyE')stroke();
+    if(e.code==='KeyR'){back=undefined;az=el=0;}
+    if(e.code==='ArrowRight'||e.code==='ArrowLeft')az+=e.code==='ArrowRight'?-.17:.17;
+    if(e.code==='ArrowDown'||e.code==='ArrowUp')el+=e.code==='ArrowDown'?-.12:.12;
+  },life);
+  canvas.addEventListener('pointerdown',e=>{
+    x=e.clientX;y=e.clientY;dragging=true;delta=0;canvas.setPointerCapture(e.pointerId);
+  },life);
+  canvas.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const dx=e.clientX-x,dy=e.clientY-y;
+    delta+=Math.abs(dx)+Math.abs(dy);x=e.clientX;y=e.clientY;
+    az-=dx*.004;el=T.MathUtils.clamp(el-dy*.003,-.82,.9);
+  },life);
+  canvas.addEventListener('pointercancel',()=>{dragging=false;},life);
+  canvas.addEventListener('pointerup',e=>{
+    dragging=false;
+    if(delta>6)return;
+    if(!started){begin();return;}
+    const at=canvas.getBoundingClientRect();
+    const u=(e.clientX-at.left)/at.width;
+    if(!running&&played>=29.6&&played<34.4&&u>.45&&stroking<0){stroke();return;}
+    if(played<duration)begin();
+  },life);
+  document.addEventListener('visibilitychange',()=>{previous=-1;},life);
+  signal.addEventListener('abort',()=>{hint.remove();style.remove();delete host.dataset.road;},{once:true});
+  return {
+    get time(){return played;},
+    get dragged(){return delta>6;},
+    tick(now:number){
+      const elapsed=previous<0?0:Math.min(1.5,Math.max(0,now-previous)/1000);
+      previous=now;
+      clock+=elapsed;
+      if(taking){
+        const at=Number(canvas.dataset.seek??params.get('at')??0);
+        played=clock=T.MathUtils.clamp(at,0,duration);
+        stroking=30.94;
+      }else if(running){
+        played=Math.min(duration,played+elapsed);
+        if(autoStop&&played>=stop){autoStop=false;running=false;played=stop;}
+        if(played===duration)running=false;
+        if(!dragging){az*=Math.exp(-2.1*elapsed);el*=Math.exp(-2.1*elapsed);}
+      }
+      const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
+      const over=sight(played).over;
+      shift=back===undefined?over:mixView(shift,Number(back),elapsed);
+      const third=shift*(1-ease(45,48,played));
+      canvas.dataset.time=played.toFixed(4);
+      canvas.dataset.paused=String(!running);
+      return {t:played,clock,third,pat};
+    },
+    aim(camera:T.PerspectiveCamera) {
+      camera.rotation.y+=az;
+      camera.rotation.x=T.MathUtils.clamp(camera.rotation.x+el,-1.39,1.39);
+      const shot=taking?canvas.dataset.shot:'';
+      if(shot==='master'||shot==='driver'){
+        const keeper=shot==='master', a=keeper?-.455:.554;
+        const target=new T.Vector3(keeper?-1.42:-4.91,keeper?1.64:1.47,keeper?-.93:-.76);
+        camera.position.copy(target).add(new T.Vector3(2*Math.sin(a),.34,2*Math.cos(a)));
+        camera.lookAt(target);
+        camera.fov=32;camera.updateProjectionMatrix();
+      }else if(shot==='face'){
+        camera.position.set(-1.243,1.675,-7.56);
+        camera.lookAt(-2.29,1.55,-7.48);
+        camera.fov=32;camera.updateProjectionMatrix();
+      }
+      canvas.dataset.pose=String(++page);
+    }
+  };
+}
+function mixView(a:number,b:number,elapsed:number){ return a+(b-a)*(1-Math.exp(-3*elapsed)); }

@@ -3,5 +3,5 @@
 export function saddleProof(scene: string, space: string, search: string) {
   if (scene !== 'torzhok-1812' || space !== 'yard') return null;
   const view = new URLSearchParams(search).get('torzhok');
-  return view === 'before' || view === 'saddle' ? view : null;
+  return view === 'before' || view === 'saddle' || view === 'ride' ? view : null;
 }

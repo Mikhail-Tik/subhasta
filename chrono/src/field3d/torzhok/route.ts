@@ -1,0 +1,52 @@
+// Metres on the F-45 floor plan. The road runs south, the stove is north,
+// and the postmaster's book lies at (-1.72, 1.083, -7.50).
+export const duration = 64;
+export const saddle = 22;
+export const stop = 31;
+export const ease = (a: number, b: number, t: number) => {
+  const u=Math.min(1,Math.max(0,(t-a)/(b-a)));
+  return u*u*(3-2*u);
+};
+export const mix = (a:number,b:number,u:number) => a+(b-a)*u;
+export type Track = readonly (readonly [number, number])[];
+// Piecewise cubic Hermite with monotone tangents. Repeated values are
+// genuine rests. No drift through the gateposts, past the desk or off a stair.
+export function track(t:number, path:Track) {
+  if(t<=path[0][0]) return path[0][1];
+  const n=path.length-1;
+  if(t>=path[n][0]) return path[n][1];
+  let i=0;
+  while(t>path[i+1][0]) i++;
+  const slope=(j:number)=>(path[j+1][1]-path[j][1])/(path[j+1][0]-path[j][0]);
+  function tangent(j:number) {
+    const a=slope(Math.max(0,j-1)), b=slope(Math.min(n-1,j));
+    return a*b<=0?0:2*a*b/(a+b);
+  }
+  const [a,x]=path[i], [b,y]=path[i+1], u=(t-a)/(b-a);
+  return mix(x,y,u*u*(3-2*u))+(b-a)*u*(1-u)*((1-u)*tangent(i)-u*tangent(i+1));
+}
+
+export function route(t:number) {
+  const x=track(t,[[0,3.9],[5,1.05],[8,.25],[12,-.3],[17,-2.68],[20,-3.05],[34.6,-3.05],[36,-3.1],[37,-3.7],[40,-7.79],[43,-11.2],[49,-13.42],[62,-13.42]]);
+  const z=track(t,[[0,34],[5,24.4],[8.5,17.75],[10.4,14.53],[14,9.98],[18,5.53],[21,2.55],[22,2.33],[34.6,2.33],[36,.82],[37,-.04],[39,-.38],[41,.31],[45,3.81],[49,6.8],[64,6.8]]);
+  const yaw=track(t,[[0,.31],[5,.22],[9.5,.08],[11.3,.23],[15,.53],[18,.21],[20,0],[34.6,0],[36,.36],[37,.96],[39,1.51],[41,1.81],[45,2.61],[49,2.89]]);
+  const walking=ease(40.25,42.13,t)*(1-ease(54.3,55.7,t))+.31*ease(56,57,t)*(1-ease(59,60,t));
+  const px=track(t,[[28,-3.85],[33,-3.86],[36,-4.32],[39.9,-4.32],[42.3,-3.1],[45.8,-.45],[47.5,.01],[52,.101],[54.5,.12],[56,.072],[59,-.156],[63,-.17]]);
+  const pz=track(t,[[28,1.91],[32,1.76],[36,2.57],[39.9,2.57],[42.3,.46],[46,-2.45],[48,-3.84],[50.7,-5.09],[52,-5.75],[54,-6.86],[56,-7.5],[59,-7.57]]);
+  const floor=.108*(ease(-3.43,-3.72,pz)+ease(-3.73,-4.01,pz)+ease(-4.01,-4.32,pz));
+  return {x,z,yaw,px,pz,floor,walking,progress:1-ease(24.5,29.92,t),pace:1-ease(20.34,22,t)+ease(34.63,36.8,t)*(1-ease(47,49,t))};
+}
+
+export function sight(t:number) {
+  const {x,z,yaw,px,pz,floor,walking,pace,progress}=route(t);
+  const k=ease(22.64,27.65,t), turn=ease(50.5,56.65,t), settled=ease(56,60.9,t);
+  const over=ease(22,25.68,t)*(1-ease(40.8,45.1,t));
+  const phase=t*6.72, breath=Math.sin(t*1.93);
+  const bob=(1-k)*pace*.031*Math.sin(phase*2)+walking*.029*Math.sin(phase*1.91)+.006*breath;
+  const cx=mix(x,px,k)+walking*.027*Math.sin(phase*.956);
+  const cy=mix(1.595+floor-.214*settled,2.297,progress)+bob-.124*(ease(27.6,28.9,t)-ease(29,31,t));
+  const cz=mix(z-.067,pz,k);
+  const pitch=track(t,[[0,-.077],[6,-.09],[10,-.044],[16,-.158],[22,-.20],[25,-.228],[30,-.145],[33,-.09],[38,-.129],[42,-.17],[47,-.19],[51,-.083],[54,-.154],[56,-.165],[60,-.081],[64,-.084]]);
+  const look=track(t,[[0,.173],[5,.06],[10,-.02],[14,.198],[17,.232],[22,-.065],[25,-.48],[28,-.39],[31,-.529],[33,-.61],[36,-.33],[39,.074],[40,.16],[43,-.52],[45,-.55],[47,-.217],[49,-.02],[52,.024],[53.6,.637],[56,1.47],[59,1.57],[64,1.54]]);
+  return {cx,cy,cz,over,pitch,look,yaw,turn,settled,bob};
+}

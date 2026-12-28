@@ -1,0 +1,117 @@
+import { reach } from './reach';
+import * as T from 'three';
+import type { officer } from '../courier/officer';
+import type { mount } from '../courier/horse';
+import type { reins } from '../courier/rein';
+import type { Ride } from '../courier/ride';
+import { skeleton } from '../courier/skins';
+import { surfaceHeight } from '../courier/land';
+import { ease, mix, route, sight, track } from './route';
+import type { Cast } from './meet';
+
+const tau=2*Math.PI;
+const phase=[.0,.5,.75,.25];
+
+// A straight, local hoof solve using G-1's joint chains. In stance the foot
+// travels backwards at road speed. During recovery its toe describes an arc.
+export function steps(r:Ride, turns:number, stride:number, strength:number) {
+  const base=surfaceHeight(r.x,r.z);
+  r.yaw=0;
+  r.lift=strength*.021*Math.sin(2*tau*turns);
+  r.pitch=strength*.017*Math.cos(tau*turns);
+  r.roll=strength*.018*Math.sin(tau*turns);
+  r.seat=strength*.014*Math.sin(2*tau*turns-.46);
+  for(let i=0;i<4;i++){
+    const f=r.feet[i], u=(turns+phase[i])%1, contact=.639;
+    const lift=u<contact?0:(u-contact)/(1-contact);
+    const d=u-contact*.5-ease(0,1,lift);
+    f.lift=Math.sin(lift*Math.PI)*strength;
+    f.x=r.x+f.side+.019*f.lift*Math.sign(f.side);
+    f.y=base+.134*f.lift;
+    f.z=mix(f.rest,(i<2?-.56:.624)+stride*d,strength);
+  }
+}
+
+export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:ReturnType<typeof officer>,
+  straps:ReturnType<typeof reins>, r:Ride, cast:Cast) {
+  const local=new T.Matrix4(), gait=new T.Quaternion(), stepAxis=new T.Vector3(1,0,0);
+  const hand=new T.Vector3(), guide=cast.driver.body.bones.handR;
+  const rig=skeleton(rider.mesh), ghost=new T.Vector3();
+  const body=rider.mesh;
+  const inverse=new T.Matrix4(), q=new T.Quaternion(), v=new T.Vector3();
+  // Tilt a limb in the current character plane, keeping the export's bone rolls.
+  function bend(name:string,angle:number,x=1,y=0,z=0){
+    const bone=rig.bones[name];
+    bone.parent!.getWorldQuaternion(q).invert();
+    const axis=stepAxis.set(x,y,z).normalize().applyQuaternion(body.quaternion).applyQuaternion(q);
+    bone.quaternion.premultiply(gait.setFromAxisAngle(axis,angle));
+  }
+  const base=surfaceHeight(r.x,0);
+  r.beside.x=r.x-.80;
+  r.beside.z=-.42;
+  r.beside.side=-1;
+
+  return (t:number,clock:number,pat:number,camera:T.PerspectiveCamera,over:number)=>{
+    const {x,z,yaw,pace,px,pz,walking,floor,progress}=route(t);
+    const {cx,cy,cz,look,pitch,bob,settled}=sight(t);
+    const wave=clock*1.91, turns=22+t*1.071;
+    // Solve in horse space, as in the approved still.
+    pair.position.set(0,0,0);
+    pair.quaternion.identity();
+    pair.updateMatrixWorld(true);
+    steps(r,turns,t<10?1.63:1.14,pace);
+    r.hands=.039*pace*Math.sin(turns*tau-.62)-.156*ease(22,24.71,t)+.039*ease(32,37,t)+.014*Math.cos(wave);
+    r.turn=.63*Math.sin(wave*.785)*pace+.66*ease(26,30,t);
+    r.lean=.056*pace+.17*ease(26,28,t)*(1-ease(29,32,t));
+    const bit=horse.pose(clock,r);
+    const grip=rider.pose(clock,horse.mesh,r,progress,over<.32);
+    const altitude=.015+.083*ease(4.2,4.71,t)*(1-ease(7.93,8.46,t));
+    local.makeRotationY(yaw).setPosition(x-r.x*Math.cos(yaw),altitude-base,z+r.x*Math.sin(yaw));
+    inverse.copy(local).invert();
+    const transfer=ease(28.77,30.93,t);
+    guide.getWorldPosition(hand).applyMatrix4(inverse);
+    for(const g of [grip.left,grip.right]) {
+      g.palm.lerp(hand,transfer);
+      g.exit.lerp(v.copy(hand).addScalar(-.023),transfer);
+      g.top.lerp(v.copy(hand).addScalar(.024),transfer);
+    }
+    straps.update(bit,grip.right,clock,grip.left,grip.split,grip.reverse);
+    pair.position.setFromMatrixPosition(local);
+    pair.quaternion.setFromRotationMatrix(local);
+    const free=ease(28.36,30.06,t);
+    const limp=ease(27.8,29.5,t)*(1-ease(29.75,31.34,t));
+    if(free>0){
+      body.position.lerp(v.set(px,.012+floor+.014*walking-.108*limp+.88*bob,pz).applyMatrix4(inverse),free);
+      const face=track(t,[[28,.82],[31,1.55],[34,1.38],[37,.105],[40,-.16],[43,.81],[47,.13],[50,.014],[54,-.26],[57,-1.53]]);
+      body.quaternion.slerp(q.setFromAxisAngle(v.set(0,1,0),Math.PI-face-yaw),free);
+      const stride=Math.sin(6.42*t)*walking;
+      for(const s of [-1,1]){
+        const key=s===1?'L':'R';
+        const bendK=Math.max(0,s*Math.cos(t*6.42))*walking;
+        bend('thigh'+key,free*(-.47*s*stride-.15*bendK-.34*limp+s*.09));
+        bend('shin'+key,free*(.42*bendK+.65*limp-.096*s));
+        bend('upper'+key,free*(s*.42*stride+(s===1?-.21*pat:.03)-.32*limp));
+        bend('arm'+key,free*(s===1?.11*pat:.18));
+      }
+      bend('chest',free*(.31*limp+.12*pat));
+      bend('skull',free*(.29*limp-.09*pat+.04*Math.sin(wave)));
+      bend('upperL',pat*.175,0,0,1);
+      bend('handL',pat*.26*Math.cos(wave*1.8));
+    }
+    // Fade round the near shoulder on a curved path, never through the face.
+    const backX=track(t,[[0,-.92],[21,-1.27],[25,-2.58],[28,-1.69],[32,-1.81],[36,-.29],[39,1.23],[42.5,-1.96],[46,-1.56]]);
+    const backZ=track(t,[[0,3.1],[22,3.3],[26,2.61],[30,2.56],[35,2.83],[40,3.44],[45,2.33]]);
+    const arc=Math.sin(Math.PI*over);
+    camera.position.set(cx+backX*over-.49*arc,cy+.42*over+.25*arc,cz+backZ*over*.5*(1+over));
+    const pan=track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.72],[34,-.74],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
+    camera.rotation.set(mix(pitch,-.226,over)+bob*.18,mix(look,pan,over)-.12*arc,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
+    camera.fov=74-12*over-9*ease(45,51,t)-16*settled;
+    camera.near=.034;
+    camera.updateProjectionMatrix();
+    pair.updateMatrixWorld(true);
+    reach(rig,'L',v.set(-3.32,1.493+.052*Math.cos(wave*1.8),1.67+.104*Math.sin(wave*1.8)),pat);
+    // In first person the courier's torso is below the eye, never in its path.
+    ghost.copy(camera.position).applyMatrix4(inverse);
+    body.visible=t<49 && (over>.24 || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
+  };
+}

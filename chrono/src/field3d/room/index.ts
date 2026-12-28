@@ -167,7 +167,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const turned = () => (disc && (state.acts[data.turntable!.item] ?? 0) === 1 ? Math.PI : 0);
   let spin = 0, spinFrom = 0, spinTo = 0, spinAt = -1;
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
-  const outdoors = buildOutdoors(data, weather);
+  // The visiting carriage and its three horses are to one side of the
+  // through lane. Keep the original scene data and every member of the team.
+  const mounted = saddleProof(data.id, data.spaces[0].id,location.search)==='ride';
+  const outdoors = buildOutdoors(mounted ? {
+    ...data, clutter:data.clutter?.map(c=>c.kind==='cart'?{...c,at:[[5.1,3.35,155]]}:
+      c.kind==='horse'&&c.at.some(([x])=>x===0)?{...c,at:[[3.29,5.65,161],[4.76,6.12,174],[8.6,4.96,214]]}:c)
+  } : data, weather);
   if (outdoors) scene.add(outdoors.group);
   /* a palace and its garden are larger than a yard: the sun's shadow covers what casts it, the air thins with the scene's size */
   const shade = fabric.shadowBox, reach = shade ? Math.min(200, Math.max(40, Math.hypot(shade.max.x - shade.min.x, shade.max.z - shade.min.z) / 2 + 4)) : 40;
@@ -833,7 +839,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         for (const map of Object.values(assets.maps)) map.dispose();
         return;
       }
-      arrivalShot = stage(scene, sky.mesh, hemi, sun, assets, mode === 'saddle');
+      arrivalShot = stage(scene, sky.mesh, hemi, sun, assets, mode !== 'before', mode==='ride'?{canvas,signal}:undefined);
+      if(mode==='ride'&&people)people.mesh.visible=false;
       await arrivalShot.upload(renderer, signal);
       if (signal.aborted) return;
       canvas.style.zIndex = '100';
@@ -889,7 +896,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (proof) seconds = 2;
     else if (!paused && !held) seconds += dt;
     const { walking, moving } = arrivalShot ? { walking: false, moving: false } : eye.update(now, dt);
-    arrivalShot?.frame(camera);
+    arrivalShot?.frame(camera,now);
+    const trip=arrivalShot?.trip;
+    if(trip){
+      seconds=trip.time;
+      if(outdoors)outdoors.group.visible=seconds<52.8;
+      for(const [id,thing] of things)thing.mesh.visible=id==='bell'?seconds<52.8:seconds>=52.8;
+    }
     clearHaze(now);
     /* the eye is in the doorway: the scene takes the next space — its light, its things, its address — and the eye begins to
        meet that light; the door it came in by keeps quiet until it has walked away from it */
@@ -934,7 +947,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     }
     /* F-45: one who has a question for the rider speaks when the rider comes up to him on foot; the talk ends when the rider
        walks off, flies up or takes a thing in hand. His words stand by his head. */
-    if (data.people) {
+    if (data.people && !trip) {
       const x = camera.position.x, z = camera.position.z, afoot = !eye.flying && !eye.arriving && !inHand;
       if (talkWith) { const p = placeAt(talkWith, seconds); if (!afoot || talkWith.space !== state.space || Math.hypot(p.x - x, p.z - z) > TALK) endTalk(); }
       /* the sheet stays while the rider stands at the table: a step away, a flight or a thing in the hand puts it by */
@@ -965,7 +978,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         ui.talkAt((headAt.x * 0.5 + 0.5) * host.clientWidth, (-headAt.y * 0.5 + 0.5) * host.clientHeight, headAt.z < 1 && Math.abs(headAt.x) < 1.1 && Math.abs(headAt.y) < 1.1);
       }
     }
-    if (people) people.update(seconds, state.space, drawn);
+    if (people && !trip) people.update(seconds, state.space, drawn);
     /* H-25: what is said near by, and what is going on there; quiet in flight, with a thing in hand and while a song is sung */
     if (seconds - heardAt > 0.25 || seconds < heardAt) {
       heardAt = seconds;
@@ -1041,7 +1054,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (!moving && !walking && !dirty && !pass && !adapt && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();
-    project();
+    if(!trip)project();
     renderer.info.autoReset = false;
     renderer.info.reset();
     const { toneMapping, toneMappingExposure } = renderer;

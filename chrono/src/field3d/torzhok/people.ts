@@ -5,7 +5,7 @@ import type { Wardrobe } from '../courier/skins';
 import { dice } from '../courier/air';
 import { Batch, type Point } from './work';
 
-type Walker = ReturnType<typeof person>;
+export type Walker = ReturnType<typeof person>;
 const tau = Math.PI * 2;
 
 // A shirt gathered under the cord, or the two fronts of a long coat.
@@ -47,6 +47,7 @@ function skirt(rig: Walker, coat: boolean) {
     col.setXYZ(i,d*col.getX(i)+.041*soil,d*col.getY(i)+.022*soil,d*col.getZ(i)+.012*soil);
   }
   rig.attach('pelvis', mesh);
+  return mesh;
 }
 
 function grip(rig: Walker, side: 'L'|'R', k: number) {
@@ -102,8 +103,18 @@ function beard(rig: Walker) {
 }
 
 // Hem, neck and gaze are independent of the direction of travel.
+export interface Actor {
+  body: Walker;
+  harness: T.Mesh | null;
+  paper: T.Object3D | null;
+  hem: T.Mesh;
+  rest: Record<string,T.Quaternion>;
+  at: T.Vector3;
+  yaw: number;
+  handle: T.Vector3;
+}
 export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
-  const feet: T.Vector3[] = [];
+  const feet: T.Vector3[] = [], cast: Actor[] = [];
   for (const master of [false, true]) {
     const r = master ? person(assets, 2, 'bare', 0x284432, 0x392d28) : person(assets, 0, 'cap', 0x90301c, 0x37425c);
     const { man, turn } = r;
@@ -116,7 +127,8 @@ export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
       compile.call(this, shader, renderer);
       shader.uniforms.dyes.value[1].set(master ? 0x563e28 : 0x903822);
     };
-    skirt(r, master);
+    const hem=skirt(r, master);
+    let paper:T.Object3D|null=null;
     const harness = master ? null : collar(r);
     if (master) {
       // A folded sheaf under his thumb. Pages have different exposed edges.
@@ -127,7 +139,8 @@ export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
       papers.box([.204, .685, .032], [.009, .211, .296], 0x653720, [.126, 0, 0]);
       papers.box([.228, .685, .032], [.009, .211, .296], 0x583322, [.126, 0, 0]);
       papers.stick([.216, .562, .164], [.216, .599, -.128], .018, 0x552c1a);
-      r.attach('handL', papers.finish(new T.Group()));
+      paper=papers.finish(new T.Group());
+      r.attach('handL',paper);
     } else {
       beard(r);
       const wrap = new Batch();
@@ -173,6 +186,10 @@ export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
     man.traverse(o=> {if (o instanceof T.Mesh) o.castShadow = true;});
     man.name = master?'torzhok-master':'torzhok-driver';
     root.add(man);
+    const handle = harness ? r.bones.handL.worldToLocal(harness.getWorldPosition(new T.Vector3())) : new T.Vector3();
+    const rest:Record<string,T.Quaternion>={};
+    for(const [name,bone] of Object.entries(r.bones)) rest[name]=bone.quaternion.clone();
+    cast.push({body:r, harness, paper, hem, rest, at:man.position.clone(), yaw, handle});
     if (harness) {
       root.attach(harness);
       harness.rotation.set(-.19, -.34, .276);
@@ -183,5 +200,5 @@ export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
       feet.push(sole);
     }
   }
-  return feet;
+  return {feet, driver:cast[0], master:cast[1]};
 }
