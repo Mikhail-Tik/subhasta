@@ -19,7 +19,7 @@ import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing,
 import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
-import { aside, BATTALION_INTERVAL, behind, depthOf, extentOf, GATE, mirror, slotOf } from './drill';
+import { aside, BATTALION_INTERVAL, behind, depthOf, evenly, extentOf, GATE, mirror, slotOf, waveOf, type WaveStep } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { lapped, strapOf } from './shared/nap';
@@ -75,7 +75,8 @@ interface Leg {
   stages: Stage[]; starts: number[]; times: number[]; forms: boolean; deploys: boolean; firstLen: number; going: number;
 }
 interface Plan { recs: Rec[]; facing: number[]; legs: Leg[] }
-interface PartPose { pose: UnitPose; engaged: boolean }
+/** `home` — where a battalion of the line has its place while it is away from it, in an attack */
+interface PartPose { pose: UnitPose; engaged: boolean; home?: { x: number; z: number; yaw: number } }
 /* how a part is drawn up: its formation, its front, and whether its files are counted from the left (a battery that turns about
    does not carry its right-hand gun over to the left) */
 interface Stand { form: Formation; yaw: number; flip: boolean }
@@ -88,6 +89,8 @@ interface Look { palette: number; head: Headgear; cuirass: boolean; lance: boole
 interface Way { x: number; z: number; dx: number; dz: number; L: number; head: number; from: Stand; go: { yaw: number; flip: boolean }; to: Stand; depart: number; arrive: number; walked: number; still: boolean; over?: Over; bend?: Bend }
 /* L-69: the same leg over a bridge: its way (a row of Army.ways, `L` metres of it), the second it begins to form for the road, the
    second it sets off, how fast it goes, m/s, and the second it comes */
+/* L-88: a wave of an attack: from when to when, and its steps (drill.ts waveOf()) */
+interface Wave { at: number; to: number; steps: WaveStep[] }
 interface Over { way: number; form: number; off: number; v: number; came: number }
 interface Track { start: { x: number; z: number; at: Stand; lay: number }[]; lay: number[]; ways: Way[][] }
 
@@ -104,6 +107,8 @@ const NOBACK = { x: 0, z: 0 };
 /* L-78: how far a battalion goes for the enemy's line, how near the points come, how long they fight, and how often it is tried, m and s (ours) */
 const REACH = 340, POINT = 2.3, EVERY = 1100;
 const SHORT = 110, HELD = 900, APART = 200;
+/* L-88: how near the enemy must stand for a battalion to go at him, the most it goes, m, and how often, s (ours) */
+const STORM = 700, BACK_MOST = 190, AGAIN = 2100;
 const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d);
@@ -304,6 +309,7 @@ export class Army {
     this.wayRound();
     this.assaults();
     this.passages();
+    this.attacks();
     /* the columns that go over a bridge: their ways are the figures' shader's too (L-69) */
     for (const a of this.units) if (this.plans.get(a.u.id)!.legs.some((l) => l.over)) this.track(a);
     if (this.ways.lines.length) crowd.setWays(this.ways);
@@ -630,14 +636,92 @@ export class Army {
     const t = sec - q.at, met = t - q.out, away = met - CLASH, ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
     if (!q.mine) { if (met >= -2 && away < 3) { pose.gait = 'melee'; pose.volley = q.at + q.out; pose.loose = 0.8; } return; }
     /* out at a run, evenly but for the first and the last steps; back at a walk, each for himself */
-    const run = (v: number): number => { const k = Math.min(1, Math.max(0, v)), e = 0.12; return k < e ? (k * k) / (2 * e * (1 - e)) : k > 1 - e ? 1 - ((1 - k) * (1 - k)) / (2 * e * (1 - e)) : (k - e / 2) / (1 - e); };
-    const f = away < 0 ? run(t / q.out) : 1 - run(away / BACK_FOR);
+    const f = away < 0 ? evenly(t / q.out) : 1 - evenly(away / BACK_FOR);
     pose.x += (q.x - pose.x) * f; pose.z += (q.z - pose.z) * f; pose.yaw += (q.yaw - pose.yaw) * f;
     /* (the way is counted down again: the shader steps him by it) */
     pose.odometer += f * q.gone; pose.loose = 0.8;
     if (met < 0) { pose.gait = 'charge'; pose.free = true; pose.stride = 1; pose.scatter = 0.34 * ease(t / 25) * ease(-met / 20); }
     else if (away < 0) { pose.gait = 'melee'; pose.volley = q.at + q.out; }
     else { pose.gait = 'back'; pose.free = true; pose.volley = q.at + q.out + CLASH; pose.scatter = 0.6 * ease(away / 40) * ease((BACK_FOR - away) / 45); }
+  }
+
+  /* L-88: an attack comes in waves. A battalion of the first line of a unit that attacks and stands before the enemy goes on at him, stops under his canister, gives
+     ground, goes on, fires, and falls back to its place; one that stands close to him already is thrown back and comes up again. Two neighbours go together, one
+     a little after the other; never through anybody who stands, over a brook or a wall, nor when it lets its own through or fights hand to hand. A general rule */
+  private readonly waves = new Map<Part, Wave[]>();
+  private attacks(): void {
+    interface Foe { side: FactionId; from: number; to: number; x: number; z: number }
+    const foes: Foe[] = [], mine: { a: ArmyUnit; part: Part; from: number; to: number; x: number; z: number; yaw: number; at: number }[] = [];
+    for (const a of this.units) {
+      const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, { ways } = this.track(a);
+      a.parts.forEach((part, k) => {
+        if ((part.kind !== 'foot' && part.kind !== 'gun') || !part.first) return;
+        p.recs.forEach((r, i) => {
+          if (r.state !== 'attacking' && r.state !== 'defending' && r.state !== 'deployed') return;
+          const { from, to } = this.stays(p, ways[i - 1]?.[k], i), q = laid[i]![k]!;
+          foes.push({ side: a.u.side, from, to, x: q.x, z: q.z });
+          if (part.kind === 'foot' && r.state === 'attacking') mine.push({ a, part, from, to, ...q, at: a.parts.filter((e, j) => j < k && e.kind === 'foot').length });
+        });
+      });
+    }
+    for (const l of mine) {
+      if (l.to - l.from < 700) continue;
+      const s = Math.sin(l.yaw), c = Math.cos(l.yaw), hx = l.part.front / 2 + 1, home = groundBlock(l.x - s * 0.5, l.z + c * 0.5, l.yaw, 1, 0.3);
+      let near = Infinity;
+      for (const e of foes) {
+        if (e.side === l.a.u.side || Math.min(e.to, l.to) - Math.max(e.from, l.from) < 600) continue;
+        const dx = e.x - l.x, dz = e.z - l.z, ahead = s * dx - c * dz, wide = Math.abs(c * dx + s * dz);
+        if (ahead > 40 && wide < 60 + ahead * 0.6) near = Math.min(near, Math.hypot(dx, dz));
+      }
+      if (near > STORM) continue;
+      /* the pair it goes with, and its own delay in it */
+      const pair = hash11(this.index.get(l.a)! * 7.7 + (l.at >> 1) * 3.31 + l.from * 1e-4), late = (l.at & 1) * (8 + 14 * hash11(l.part.seed * 6.1)), taken = [...(this.strikes.get(l.part) ?? []).map((q) => [q.at, q.at + q.out + CLASH + BACK_FOR]), ...(this.gates.get(l.part.row) ?? []).map((q) => [q.open, q.shut])];
+      for (let at = l.from + 120 + pair * 420 + late, n = 0; at < l.to; n++, at += AGAIN * (0.75 + 0.5 * hash11(pair * 5.3 + n * 0.37))) {
+        const seed = hash11(l.part.seed * 4.1 + n * 0.61 + l.from * 1.3e-3), back = -(90 + 60 * seed), on = Math.min(BACK_MOST, near - SHORT);
+        /* on, if there is where to go; else he is thrown back and comes again */
+        for (const f of [...(on > 100 ? [on, on * 0.6] : []), back, back * 0.6]) {
+          const steps = waveOf(f, seed, BACK_FOR), whole = steps.reduce((t, q) => t + q.t, 0), lane = groundBlock(l.x + s * f / 2, l.z - c * f / 2, l.yaw, hx, Math.abs(f) / 2 + 4);
+          if (at + whole + 60 > l.to || taken.some(([x, y]) => at - 60 < y! && at + whole + 60 > x!)) continue;
+          if (this.standing.near(lane, at, at + whole).some((t) => touch(lane, t) && !touch(t, home)) || !this.open(l, f, hx)) continue;
+          (this.waves.get(l.part) ?? this.waves.set(l.part, []).get(l.part)!).push({ at, to: at + whole, steps }); break;
+        }
+      }
+    }
+  }
+  /* from when to when a part stands at a record */
+  private stays(p: Plan, w: Way | undefined, i: number): { from: number; to: number } {
+    const r = p.recs[i]!, came = p.legs[i - 1], next = p.legs[i], f = next ? next.stages.findIndex((q) => q !== 'wait') : -1;
+    return { from: (came && came.D > 1 ? came.go1 : r.m * 60) + (w?.arrive ?? 0), to: !next ? (r.m + STALE_MINUTES / 4) * 60 : next.D > 1 ? Math.min(next.go0, r.m * 60 + (next.starts[f] ?? Infinity)) : p.recs[i + 1]!.m * 60 };
+  }
+  /* no brook, water or wall on the way of a front `hx` wide to either side, `far` m ahead or behind */
+  private open(l: { x: number; z: number; yaw: number }, far: number, hx: number): boolean {
+    const s = Math.sin(l.yaw), c = Math.cos(l.yaw), brooks = this.g.brooks, n = Math.ceil(Math.abs(far) / 12);
+    for (let u = -hx; u <= hx; u += hx / 3) {
+      const at = (v: number): { x: number; z: number } => ({ x: l.x + c * u + s * v, z: l.z + s * u - c * v });
+      if (this.g.roads?.walled(at(0), at(far))) return false;
+      for (let k = 1; k <= n; k++) { const q = at((far * k) / n); if ((brooks && brooks.near(q.x, q.z) < BROOK + 1) || (this.g.river && this.g.waterAt(q.x, q.z) > EDGE * 0.6)) return false; }
+    }
+    return true;
+  }
+  /* the wave a battalion is in at this second */
+  private waved(part: Part, pose: UnitPose, sec: number): boolean {
+    const q = this.waves.get(part)?.find((e) => sec >= e.at && sec < e.to);
+    if (!q) return false;
+    let t = sec - q.at, k = 0;
+    while (k < q.steps.length - 1 && t >= q.steps[k]!.t) t -= q.steps[k++]!.t;
+    const e = q.steps[k]!, ease = (v: number): number => { const w = Math.min(1, Math.max(0, v)); return w * w * (3 - 2 * w); }, f = e.from + (e.to - e.from) * evenly(t / e.t), s = Math.sin(pose.yaw), c = Math.cos(pose.yaw);
+    pose.x += s * f; pose.z -= c * f; pose.odometer += f; pose.leave = 0;
+    /* its ranks come loose as it goes, and it falls in again at the end */
+    const held = pose.loose ?? 0, all = q.to - q.at, been = sec - q.at;
+    pose.loose = held + (Math.max(held, 0.85) - held) * ease(been / 40) * ease((all - been) / 40);
+    const apart = (j: number): number => { const w = q.steps[j]; return !w ? 0 : w.do === 'back' ? 0.62 : w.do === 'rally' ? 0 : w.do === 'fire' ? 0.2 : 0.16; };
+    pose.scatter = apart(k - 1) + (apart(k) - apart(k - 1)) * ease(t / (e.do === 'rally' ? Math.min(50, e.t) : e.do === 'back' ? 40 : 15));
+    if (k === q.steps.length - 1) pose.scatter *= ease((e.t - t) / 20);
+    if (e.do === 'go' || e.do === 'give') { pose.gait = 'quick'; pose.free = true; pose.stride = DRILL.pace * (e.do === 'go' ? 1.05 : 0.6); }
+    else if (e.do === 'back') { pose.gait = 'back'; pose.free = true; pose.volley = sec - t; }
+    else if (e.do === 'fire') { pose.gait = 'fire'; pose.volley = sec - t + 4 + VOLLEY * Math.max(-1, Math.floor((t - 4) / VOLLEY)); }
+    else pose.gait = 'fire';
+    return true;
   }
 
   /* L-87: the passage of lines (shared/passage.ts): where one of its own side goes through a standing body all the same, the body lets it through. Which rows open,
@@ -1011,7 +1095,7 @@ export class Army {
       const fallen = countBy(part.falls, sec), alive = part.men > 0 ? (part.men - fallen) / part.men : 0;
       const base = { alive: at.stale ? alive * 0.85 : alive, odometer: 0 };
       const onFoot = part.kind === 'foot' || part.kind === 'crew' || part.kind === 'skirm';
-      let pose: UnitPose, engaged = false, lay: number;
+      let pose: UnitPose, engaged = false, lay: number, home: PartPose['home'];
       const on = leg ? T.ways[i]![k]! : null, now = on?.over && (under || (sec >= on.over.form && sec < on.over.came + on.arrive)) ? on : null, was = !under && k0 >= 0 ? T.ways[k0]![k]! : null;
       if (now) { base.odometer = now.walked + part.seed * 0.37; lay = p.facing[i]!; pose = this.onBridge(part, now, at, sec, base); }
       else if (was?.over && sec < was.over.came + was.arrive) { base.odometer = was.walked + part.seed * 0.37; lay = p.facing[k0 + 1]!; pose = this.onBridge(part, was, at, sec, base); }
@@ -1064,10 +1148,10 @@ export class Army {
         }
       }
       if (onFoot && part.kind !== 'crew' || part.kind === 'horse') this.living(a, part, pose, p, i, sec, this.enemyNear(a, sec), at);
-      if (part.kind === 'foot' && pose.form === 'line' && !pose.formTo && !pose.scatter && !under && !now) { this.leave(a, pose, p, i, sec); this.struck(part, pose, sec); }
+      if (part.kind === 'foot' && pose.form === 'line' && !pose.formTo && !pose.scatter && !under && !now) { this.leave(a, part, pose, p, i, sec); home = { x: pose.x, z: pose.z, yaw: pose.yaw }; if (!this.waved(part, pose, sec)) this.struck(part, pose, sec); }
       if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, lay, this.ahead.get(a)![under || now ? i : k0 + 1]![k]!, skirm.k <= 0 && !!pose.formTo && this.skirmishOut(a, sec - pose.blend! * pose.span!).k > 0);
       if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
-      return { pose, engaged };
+      return { pose, engaged, ...(home ? { home } : {}) };
     });
   }
 
@@ -1079,7 +1163,7 @@ export class Army {
 
   /* L-77: how far the wounded of a standing line may be on their way to the rear: from when it has come under fire, and all are back when it
      is to move or the fire is over */
-  private leave(a: ArmyUnit, pose: UnitPose, p: Plan, i: number, sec: number): void {
+  private leave(a: ArmyUnit, part: Part, pose: UnitPose, p: Plan, i: number, sec: number): void {
     const g = this.index.get(a) ?? -1, grid = this.engagedGrid[g], near = this.nearGrid[g], m = Math.floor(sec / 60) - this.gridFrom;
     const hot = (k: number): boolean => !!grid?.[k] && near![k]! < VOLLEY_RANGE;
     if (!hot(m)) return;
@@ -1089,7 +1173,9 @@ export class Army {
     const came = p.legs[i - 1] && p.legs[i - 1]!.D > 1 ? p.legs[i - 1]!.go1 : p.recs[i]!.m * 60, leg = p.legs[i], here = leg && leg.D > 1 && sec >= leg.go1;
     const f = leg ? leg.stages.findIndex((q) => q !== 'wait') : -1;
     const goes = !leg ? Infinity : leg.D > 1 && !here ? Math.min(leg.go0, p.recs[i]!.m * 60 + (leg.starts[f] ?? Infinity)) : p.recs[i + 1]!.m * 60;
-    const since = Math.min(sec - (from + this.gridFrom) * 60, sec - (here ? leg.go1 : came) - 80), till = Math.min((to + this.gridFrom) * 60 - sec, goes - sec), s = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
+    /* and before the battalion goes on, or is thrown back (L-88) */
+    const waves = this.waves.get(part), past = waves?.filter((q) => q.to <= sec).at(-1)?.to ?? -Infinity, soon = waves?.find((q) => q.to > sec)?.at ?? Infinity;
+    const since = Math.min(sec - (from + this.gridFrom) * 60, sec - (here ? leg.go1 : came) - 80, sec - past), till = Math.min((to + this.gridFrom) * 60 - sec, goes - sec, soon - sec), s = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
     pose.leave = s(since / 240) * s(till / 60); pose.last = till < 60;
   }
 
@@ -1309,24 +1395,43 @@ export class Army {
       const near = Math.hypot(c.x - eye.x, c.z - eye.z) < reach + 1500;
       const poses = this.posesOf(a, at, sec, enemy);
       a.parts.forEach((p, k) => {
-        const { pose, engaged } = poses[k]!;
-        const volley = engaged ? this.beat(p, sec) : undefined;
+        const { pose, engaged, home } = poses[k]!, foot = p.kind === 'foot';
+        const volley = !engaged || (foot && this.away(p, sec)) ? undefined : foot ? this.fired(p, sec) : this.beat(p, sec);
         if (volley !== undefined) pose.volley = volley;
         this.crowd.set(p.row, pose);
         if (!near) return;
         const x = pose.x, z = pose.z;
         if (Math.hypot(x - eye.x, z - eye.z) > reach) return;
         if (p.kind === 'skirm' && pose.gait === 'skirmish' && Math.hypot(x - eye.x, z - eye.z) < 900) { this.skirmSmoke(p, pose, sec, out); return; }
-        if (volley === undefined || pose.gait !== 'fire') return;
-        if (p.kind === 'gun') { this.guns(p, x, z, pose.yaw, pose.flip ? -1 : 1, volley, sec, Math.max(120, enemy - Math.abs(p.oz)), out); return; }
-        if (p.kind !== 'foot') return;
-        /* the battalion's volley: one cloud along its front */
-        const life = 48, y = g.heightAt(x, z) + 1.5, fx = Math.sin(pose.yaw), fz = -Math.cos(pose.yaw);
-        for (let t = volley; t > sec - life && t > volley - life - VOLLEY; t -= VOLLEY)
-          out.push({ t, x: x + fx * 1.5, y, z: z + fz * 1.5, yaw: pose.yaw, width: p.front, count: 14, size: 4.5, life, push: 2.5 });
+        if (foot) { if (engaged && home) this.volleys(p, home, sec, out); return; }
+        if (volley === undefined || pose.gait !== 'fire' || p.kind !== 'gun') return;
+        this.guns(p, x, z, pose.yaw, pose.flip ? -1 : 1, volley, sec, Math.max(120, enemy - Math.abs(p.oz)), out);
       });
     }
     return out;
+  }
+
+  /* L-88: nobody fires all day long. A battalion fires for some minutes, then stands with its muskets at the shoulder, closes its ranks and waits: whether it
+     fires at its n-th beat (ours: a little over half of the time, each in minutes of its own) */
+  private fires(p: Part, n: number): boolean { const round = 20 + Math.floor(p.seed * 997) % 14; return (((n + Math.floor(p.seed * 7919)) % round) + round) % round < round * 0.55; }
+  private away(p: Part, sec: number): boolean { return !!this.waves.get(p)?.some((q) => sec >= q.at && sec < q.to) || !!this.strikes.get(p)?.some((q) => (q.mine ? sec >= q.at && sec < q.at + q.out + CLASH + BACK_FOR + 5 : sec >= q.at + q.out - 2 && sec < q.at + q.out + CLASH + 3)); }
+  /* its last volley: undefined — more than a round ago */
+  private fired(p: Part, sec: number): number | undefined {
+    for (let t = this.beat(p, sec), n = Math.round((t - p.seed * VOLLEY) / VOLLEY); t > sec - 34 * VOLLEY; t -= VOLLEY, n--) if (this.fires(p, n)) return t;
+    return undefined;
+  }
+  /* the battalion's volleys whose smoke still hangs: one cloud along its front for each, where it stood then */
+  private volleys(p: Part, home: { x: number; z: number; yaw: number }, sec: number, out: Emission[]): void {
+    const life = 48, cloud = (t: number, x: number, z: number, yaw: number): void => {
+      const fx = Math.sin(yaw), fz = -Math.cos(yaw);
+      out.push({ t, x: x + fx * 1.5, y: this.g.heightAt(x, z) + 1.5, z: z + fz * 1.5, yaw, width: p.front, count: 14, size: 4.5, life, push: 2.5 });
+    };
+    for (let t = this.beat(p, sec); t > sec - life; t -= VOLLEY) if (this.fires(p, Math.round((t - p.seed * VOLLEY) / VOLLEY)) && !this.away(p, t)) cloud(t, home.x, home.z, home.yaw);
+    for (const q of this.waves.get(p) ?? []) {
+      if (sec < q.at || sec > q.to + life) continue;
+      let from = q.at;
+      for (const e of q.steps) { if (e.do === 'fire') for (let t = from + 4; t < from + e.t && t <= sec; t += VOLLEY) if (t > sec - life) cloud(t, home.x + Math.sin(home.yaw) * e.from, home.z - Math.cos(home.yaw) * e.from, home.yaw); from += e.t; }
+    }
   }
 
   /* the last volley or shot: on this part's own beat (whole beats since the battle's midnight) */

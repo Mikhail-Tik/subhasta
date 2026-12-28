@@ -87,6 +87,35 @@ export function press(seed: number, rank: number, t: number): { x: number; z: nu
   const a = hash11(seed * 83.9), b = hash11(seed * 97.1);
   return { x: 0.34 * Math.sin(t * (0.22 + 0.3 * a) + b * 40), z: 0.4 + 0.42 * Math.sin(t * (0.3 + 0.35 * b) + a * 40) + rank * (0.25 + 1.5 * a * b) };
 }
+/** An even walk or run from 0 to 1, but for the first and the last steps (an eighth of the time each) */
+export const evenly = (v: number): number => { const k = Math.min(1, Math.max(0, v)), e = 0.12; return k < e ? (k * k) / (2 * e * (1 - e)) : k > 1 - e ? 1 - ((1 - k) * (1 - k)) / (2 * e * (1 - e)) : (k - e / 2) / (1 - e); };
+/** L-88: an attack is not one even march. Under canister a battalion stops, gives some steps, goes on; is thrown back, falls in and comes again. A wave of it: step
+ *  by step along the way straight ahead of the battalion's place, m from it (behind it below zero), each `t` seconds long. `go` — on, `check` — it stops, `give` — it
+ *  gives ground with its face to the enemy, `fire` — it stands and fires, `back` — each for himself to the rear, `rally` — it falls in again.
+ *  How many steps and how far is ours, a reconstruction; that attacks were thrown back and came again, the sources say (army.ts ARMY_NOTES). */
+export interface WaveStep { do: 'go' | 'check' | 'give' | 'fire' | 'back' | 'rally'; t: number; from: number; to: number }
+/** (ours) the pace of an advance, m/s — a hundred and fifteen steps a minute — and of giving ground */
+export const WAVE = { pace: 1.25, give: 0.6 } as const;
+const advance = (from: number, to: number, seed: number): WaveStep[] => {
+  const D = to - from, checks = D > 110 ? [0.3 + 0.2 * hash11(seed * 3.7), 0.68 + 0.18 * hash11(seed * 5.1)] : D > 50 ? [0.4 + 0.3 * hash11(seed * 3.7)] : [], out: WaveStep[] = [];
+  let at = from;
+  const go = (z: number): void => { out.push({ do: 'go', t: (z - at) / WAVE.pace, from: at, to: z }); at = z; };
+  checks.forEach((c, i) => {
+    const h = (k: number): number => hash11(seed * 11.3 + i * 2.9 + k), less = 5 + 9 * h(0.2);
+    go(from + D * c);
+    out.push({ do: 'check', t: 6 + 10 * h(0.4), from: at, to: at }, { do: 'give', t: less / WAVE.give, from: at, to: at - less }, { do: 'check', t: 5 + 8 * h(0.6), from: at - less, to: at - less });
+    at -= less;
+  });
+  go(to);
+  return out;
+};
+/** `far` over zero: on by so much, a fire, and back; under zero: thrown back by so much, and up to its place again. `back` — how long the way back is walked, s */
+export function waveOf(far: number, seed: number, back: number): WaveStep[] {
+  const h = (k: number): number => hash11(seed * 17.9 + k);
+  return far > 0 ? [...advance(0, far, seed), { do: 'fire', t: 50 + 24 * h(0.1), from: far, to: far }, { do: 'back', t: back, from: far, to: 0 }, { do: 'rally', t: 45 + 30 * h(0.3), from: 0, to: 0 }]
+    : [{ do: 'back', t: back, from: 0, to: far }, { do: 'rally', t: 60 + 45 * h(0.3), from: far, to: far }, ...advance(far, 0, seed)];
+}
+
 /** L-87, the passage of lines: a way opened through a standing body for its own side to go through (shared/passage.ts). The way leans `lean` radians from straight back to
  *  the body's right, passes `off` m to the right of its centre and is `half` wide to either side. `fold`: who stands in it falls back behind his neighbours; `part`: the
  *  body parts to both sides of it; `wheel`: its halves wheel back on their flanks. `split` (-1…1) of the half-width parts those who go left from those who go right.
