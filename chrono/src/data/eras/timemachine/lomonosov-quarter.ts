@@ -135,7 +135,7 @@ const px = ax + (bx - ax) * u + Math.cos(dir) * (side + wob), pz = az + (bz - az
     }
   }
 }
-path([[-3.4, 6.2], [-4.4, 9.6], [-7.4, 13.0]], 0.55, 12); path([[-4.4, 9.6], [-15, 10.8], [-28, 17], [-34.5, 30]], 0.6, 9); path([[-3.4, 6.2], [-9.6, 5.6], [-10.4, -6], [-9, -16]], 0.2, 3.2);
+path([[-3.4, 6.2], [-4.4, 9.6], [-7.4, 13.0]], 0.55, 12); path([[-4.4, 9.6], [-15, 10.6], [-26.4, 11.6], [-31, 18], [-34.5, 30]], 0.6, 9); path([[-3.4, 6.2], [-9.6, 5.6], [-10.4, -6], [-9, -16]], 0.2, 3.2);
 /* the sledge that brings the wood: two runners from the gate to the door and out again, and along the street many of them */
 function runners(pts: [number, number][], tint: number): void {
   for (let i = 1; i < pts.length; i++) { const [ax, az] = pts[i - 1]!, [bx, bz] = pts[i]!, L = Math.hypot(bx - ax, bz - az), d = Math.atan2(bx - ax, bz - az);
@@ -148,7 +148,7 @@ for (let i = 0; i < 7; i++) { const z = 37 + i * 1.15 + R(); runners(Array.from(
 const heap = (x: number, z: number, w: number, h: number, d: number, turn = 0): void => put('mound', [x, -0.1, z], [w, h, d], 'snow', undefined, turn);
 for (let i = 0; i < 13; i++) heap(-44 + i * 7.3 + 3 * R(), -29.2 + 0.5 * R(), 7 + 5 * R(), 0.5 + 0.55 * R(), 2.6 + 1.4 * R());
 for (let i = 0; i < 6; i++) { heap(47 - 0.4 * R(), -26 + i * 8.5 + 2 * R(), 2.4 + R(), 0.45 + 0.5 * R(), 7 + 4 * R()); heap(-47 + 0.4 * R(), -24 + i * 8 + 2 * R(), 2.4 + R(), 0.4 + 0.6 * R(), 7 + 4 * R()); }
-heap(-0.6, 7.6, 5.4, 0.42, 2.4); heap(-6.8, 7.3, 3.8, 0.36, 2.2); heap(9.4, 3, 3, 0.45, 8); heap(-19, 12.2, 8, 0.45, 2.4); heap(6, 12.4, 9, 0.5, 1.6);
+heap(-0.6, 7.6, 5.4, 0.42, 2.4); heap(-6.8, 7.3, 3.8, 0.36, 2.2); heap(9.4, 3, 3, 0.45, 8); heap(-20.6, 13, 6, 0.4, 1.5); heap(6, 12.4, 9, 0.5, 1.6);
 for (let i = 0; i < 6; i++) put('box', [16 + (i % 3) * 5.2, 0.28, -14 + Math.floor(i / 3) * 6], [3.45 - 0.2 * R(), 0.1 + 0.08 * R(), 4.05 - 0.25 * R()], 'snow', undefined, (R() - 0.5) * 2);
 for (let i = 0; i < 26; i++) { const b = Math.floor(R() * 6); put('box', [16 + (b % 3) * 5.2 + (R() - 0.5) * 3, 0.2, -14 + Math.floor(b / 3) * 6 + (R() - 0.5) * 3.6], [0.035, 0.7 + 0.5 * R(), 0.035], 'board', 0x5e5144, 40 * R()); }
 path([[-10, -9], [10, -10.4], [16, -10.8], [33, -11]], 0.2, 2.6); path([[-15, 10.8], [-30, 2], [-41, -12]], 0.15, 2.4);
