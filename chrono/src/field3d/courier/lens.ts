@@ -1,3 +1,4 @@
+import { linked } from '../shared/linked';
 import * as T from 'three';
 
 // The pupil follows the subject. Mip levels of the scene double as wide,
@@ -51,6 +52,9 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     async prepare(scene: T.Scene) {
       renderer.setRenderTarget(target);
       await renderer.compileAsync(scene, camera);
+      renderer.setRenderTarget(null);
+      await renderer.compileAsync(quad, camera);
+      await linked(renderer);
       // Initialize the skinned meshes, including near variants that start
       // behind the camera. Never upload a new uniform map on approaching a fire.
       const warm = new T.PerspectiveCamera(96, 1, .1, 120);

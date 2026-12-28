@@ -1,3 +1,4 @@
+import { baggage } from './baggage';
 import { aftermath } from './aftermath';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -95,11 +96,9 @@ function wagon() {
     body.stick([-.312, .98 + i * .057, -.45], [.31, 1.01 + i * .037, -.35], .161, .163, 0x5e5142, 8);
   }
   for (const s of [-1, 1]) {
-    body.box(.035, .813, .68, strap, [s * .274, 1.17, .37]);
-    body.box(.035, .691, .824, strap, [s * .274, 1.17, .37]);
     for (const z of [-.78, .73]) body.ball(.024, iron, [s * .589, 1.018, z]);
   }
-  body.put(new RoundedBoxGeometry(.874, .8, .81, 4, .095), 0x6e6454, [0, 1.17, .37]);
+  baggage(body, new RoundedBoxGeometry(.874, .8, .81, 8, .12), strap);
   return body.done();
 }
 
@@ -140,6 +139,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
         varying vec3 pos;
         varying float opacity;
         varying vec3 dye;
+        #if KIND == 2
+          varying vec3 canvas;
+        #endif
         void main(){
           int b=int(bone+.5);
           float phase=anchor.w*8.33;
@@ -206,7 +208,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
               p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*(p.yz-vec2(1.89,.05))+vec2(1.89,.05);
             }
           #elif KIND == 2
-            dye=pow(color,vec3(.4545));
+            canvas=p;
+            p.x+=.037*sin(phase)*smoothstep(1.06,1.64,p.y);
+            dye=pow(color,vec3(.4545))*(1.+.12*sin(phase+3.*p.x));
           #elif KIND == 3
             float a=-time*.83/.55;
             p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
@@ -227,6 +231,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       fragmentShader: atmosphere +/* glsl */`
         varying float opacity;
         varying vec3 dye;
+        #if KIND == 2
+          varying vec3 canvas;
+        #endif
         #if KIND == 1
           varying vec3 slopeNormal, local;
           varying float detail;
@@ -246,7 +253,10 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             cloth+=detail*(cloth*.35*(nap-.5)+vec3(.14,.12,.093)*rim*(.36+edge));
           #endif
           #if KIND == 2
-            cloth*=.65*(.78+.44*n(pos.xz*32.));
+            vec2 uv=vec2(canvas.x+canvas.z*.63,canvas.y-.75*canvas.z);
+            vec2 weave=sin(uv*1170.)*(1.-smoothstep(vec2(.001),vec2(.006),fwidth(uv)));
+            float thread=.10*(weave.x+weave.y)+.48*(n(uv*144.)-.5);
+            cloth*=.65*(.78+.44*n(uv*26.)+thread*smoothstep(.92,1.19,canvas.y));
           #elif KIND == 3
             cloth=vec3(.104,.079,.052)+vec3(.13,.103,.081)*edge;
           #endif

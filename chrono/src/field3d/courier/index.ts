@@ -156,6 +156,9 @@ export async function startCourier(host: HTMLElement) {
     const mark = (Object.keys(marks) as Mark[])[Number(e.key) - 1];
     if (mark) { frame(mark); draw(seconds) }
   });
+  // Give the first complete render a paint opportunity before the parent
+  // starts exposing this canvas. A slow GPU keeps the globe in view.
+  if (window.frameElement) await new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done())));
   window.__chrono = {
     stage: { renderer }, firstFrame: true,
     seek(t: number, view = 'main') { shoot(60 * t, view) },

@@ -201,6 +201,53 @@ function forest() {
 }
 export const woodland = forest();
 
+// Solid groups of leaves around the forks, with space between them.
+// Keep their noise in world space when the viewer turns in the saddle.
+function crowns(u: Air) {
+  const rnd = dice(271812), clumps: number[] = [];
+  for (const { x, y, z, w, h } of woodland) {
+    const near = Math.hypot(x - 9, z + 11) < 62;
+    const count = near ? 13 : 4;
+    for (let i = 0; i < count; i++) {
+      const a = z + i * 2.4 + (rnd() - .5) * .53;
+      const t = (i + rnd()) / count;
+      const r = w * (.28 + .33 * rnd()) * (1 - .71 * t * t);
+      const width = w * (.24 + .207 * rnd()) * (near ? 1 : 1.16);
+      clumps.push(x + r * Math.cos(a), y + h * (.44 + .46 * t), z + r * Math.sin(a),
+        width, h * (.087 + .098 * rnd()), width * (.76 + rnd() * .51));
+    }
+  }
+  const g = new T.InstancedBufferGeometry();
+  g.setAttribute('position', new T.IcosahedronGeometry(1).attributes.position);
+  const data = new T.InstancedInterleavedBuffer(new Float32Array(clumps), 6);
+  g.setAttribute('origin', new T.InterleavedBufferAttribute(data, 3, 0));
+  g.setAttribute('spread', new T.InterleavedBufferAttribute(data, 3, 3));
+  g.instanceCount = clumps.length / 6;
+  const mesh = new T.Mesh(g, new T.ShaderMaterial({
+    uniforms: u, vertexShader: /* glsl */ `
+      attribute vec3 origin, spread;
+      varying vec3 pos, branch;
+      void main(){
+        branch=position;
+        pos=origin+position*spread;
+        gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
+      }`,
+    fragmentShader: atmosphere + /* glsl */ `
+      varying vec3 branch;
+      void main(){
+        vec2 p=pos.xy+pos.z*vec2(.71,-.43);
+        float leaves=.45*n(p*3.)+.32*n(p*12.)+.23*n(p*39.);
+        float sun=dot(normalize(branch),vec3(-.48,.57,-.66));
+        if(leaves<.30+.17*smoothstep(.78,.94,length(branch)))discard;
+        vec3 green=mix(vec3(.033,.05,.063),vec3(.148,.181,.151),
+          clamp(.23+.42*sun+.34*leaves+.17*branch.y,0.,1.));
+        paint(air(green,pos));
+      }`,
+  }));
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
 export function wood(u: Air) {
   const vertices: number[] = [], uv: number[] = [], idx: number[] = [], radii: number[] = [];
   // Nearby silhouettes need a trunk with real thickness. A narrow strip
@@ -269,7 +316,8 @@ export function wood(u: Air) {
     void main(){
       float shade=billow(seed.xy*2.+seed.z);
       float r=length(vec2(coord.x*1.12,(coord.y-.59)*2.4));
-      if(r+.77*shade>1.26 && abs(coord.x)>.06*(1.-coord.y))discard;
+      bool trunk=abs(coord.x)<.06*(1.-coord.y);
+      if(!trunk && (r+1.19*shade>1.25 || shade>.63))discard;
       paint(air(vec3(.048,.074,.085)+shade*.107,pos));
     }`}));
   const stems = new T.BufferGeometry();
@@ -281,5 +329,6 @@ export function wood(u: Air) {
         paint(air(vec3(.08,.069,.061)*(.57+.65*furrow),pos));
       }`,
   })));
+  wood.add(crowns(u));
   return wood;
 }
