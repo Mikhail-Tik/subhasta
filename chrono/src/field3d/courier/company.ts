@@ -108,11 +108,12 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
       // occupies less than half his height at the 34° standing mark.
       const range = Math.min(6.65, 1.55 * height * camera.projectionMatrix.elements[5]);
       const close = warm || camera.position.distanceToSquared(man.position) < range * range;
-      if (warm || (close && view.intersectsBox(bounds))) {
+      const seen = warm || view.intersectsBox(bounds);
+      if (close && seen) {
         if (!man.parent) scene.add(man);
         animate(t);
       } else if (man.parent) man.removeFromParent();
-      crowd.show(id, !close);
+      crowd.show(id, warm || (seen && !close));
     };
   });
   const crowd = farGroup(scene, u, parts);

@@ -21,7 +21,17 @@ function distantMaterial(u: Air) {
 export function distant(man: T.Object3D) {
   const geometry = new T.BufferGeometry();
   man.updateMatrixWorld(true);
-  const points: number[] = [], colours: number[] = [], indices: number[] = [];
+  // Reserve an upper bound in typed scratch storage. The welded geometry
+  // receives a compact slice. In particular, no JS array grows per vertex.
+  let vertices = 0, faces = 0;
+  man.traverse(o => {
+    if (!(o instanceof T.Mesh)) return;
+    vertices += o.geometry.attributes.position.count;
+    faces += o.geometry.index?.count ?? o.geometry.attributes.position.count;
+  });
+  const points = new Float32Array(vertices * 3), colours = new Float32Array(points.length);
+  const indices = new Uint32Array(faces);
+  let used = 0, end = 0;
   const p = new T.Vector3(), local = new T.Matrix4(), inverse = man.matrixWorld.clone().invert();
   const skin = new T.Color(0xb78469);
   man.traverse(o => {
@@ -43,27 +53,28 @@ export function distant(man: T.Object3D) {
         + 2048 * (Math.round(p.z * scale) + 2048 * part));
       const known = cells.get(key);
       if (known !== undefined) { index[i] = known; continue }
-      const v = points.length / 3;
+      const v = used / 3;
       cells.set(key, v);
       index[i] = v;
       const dye = o.name === 'Face' ? skin : dyes?.[part] ?? fallback;
       const dirt = dyes ? .52 + .22 * Math.min(1, p.y) : 1;
-      points.push(p.x, p.y, p.z);
-      colours.push(dye.r * dirt * (tint?.getX(i) ?? 1), dye.g * dirt * (tint?.getY(i) ?? .85),
-        dye.b * dirt * (tint?.getZ(i) ?? .76));
+      points[used] = p.x; points[used + 1] = p.y; points[used + 2] = p.z;
+      colours[used++] = dye.r * dirt * (tint?.getX(i) ?? 1);
+      colours[used++] = dye.g * dirt * (tint?.getY(i) ?? .85);
+      colours[used++] = dye.b * dirt * (tint?.getZ(i) ?? .76);
     }
     const size = g.index?.count ?? n;
     const at = (i: number) => index[g.index?.getX(i) ?? i];
     for (let i = 0; i < size; i += 3) {
       const a = at(i), b = at(i + 1), c = at(i + 2);
-      if (a !== b && a !== c && b !== c) indices.push(a, b, c);
+      if (a !== b && a !== c && b !== c) { indices[end++] = a; indices[end++] = b; indices[end++] = c }
     }
   });
-  geometry.setAttribute('position', new T.Float32BufferAttribute(points, 3));
-  geometry.setAttribute('color', new T.Float32BufferAttribute(colours, 3));
-  geometry.setIndex(indices);
+  geometry.setAttribute('position', new T.BufferAttribute(points.slice(0, used), 3));
+  geometry.setAttribute('color', new T.BufferAttribute(colours.slice(0, used), 3));
+  geometry.setIndex(new T.BufferAttribute(indices.slice(0, end), 1));
   geometry.computeVertexNormals();
-  const breath = new T.BufferAttribute(new Float32Array(points.length / 3 * 2), 2);
+  const breath = new T.BufferAttribute(new Float32Array(used / 3 * 2), 2);
   const phase = man.position.x * 1.4 + man.position.z * .8;
   for (let i = 0; i < breath.count; i++) breath.setXY(i, Math.max(0, points[i * 3 + 1] - .73), phase);
   geometry.setAttribute('breath', breath);

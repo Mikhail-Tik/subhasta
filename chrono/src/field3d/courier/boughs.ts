@@ -11,12 +11,23 @@ export const treeSites = [
 
 // Separate hanging sprays break the outline of the nearer trees.
 export function boughs(u: Air, maps: Record<string, T.Texture>) {
-  const rnd = dice(94), v: number[] = [], marks: number[] = [], idx: number[] = [];
+  // 16 trunk segments, then 12 levels each with three sprays, five
+  // branching tips and three hanging twigs per tip. Fill the final buffers
+  // directly. No JS arrays of boxed coordinates remain for V8 to evacuate.
+  const strips = 16 + 12 * 3 * (7 + 5 * 3 * 9 * 3);
+  const rnd = dice(94);
+  const v = new T.BufferAttribute(new Float32Array(strips * 12), 3);
+  const marks = new T.BufferAttribute(new Float32Array(strips * 4), 1);
+  const idx = new T.BufferAttribute(new Uint16Array(strips * 6), 1);
+  let cursor = 0;
   function limb(a: T.Vector3, b: T.Vector3, r: number, s: number, leaf = 0) {
-    const j = v.length / 3;
-    v.push(a.x - r, a.y, a.z, a.x + r, a.y, a.z, b.x - s, b.y, b.z, b.x + s, b.y, b.z);
-    marks.push(leaf, leaf, leaf, leaf);
-    idx.push(j, j + 1, j + 2, j + 1, j + 3, j + 2);
+    const j = cursor * 4;
+    v.setXYZ(j, a.x - r, a.y, a.z);
+    v.setXYZ(j + 1, a.x + r, a.y, a.z);
+    v.setXYZ(j + 2, b.x - s, b.y, b.z);
+    v.setXYZ(j + 3, b.x + s, b.y, b.z);
+    marks.array.fill(leaf, j, j + 4);
+    cursor++;
   }
   function tree(x: number, z: number, k: number, lean: number) {
     const o = new T.Vector3(x, rise(x, z) - .1, z);
@@ -58,12 +69,12 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
       }
     }
   }
-  for (const [x, z, k, lean] of treeSites) tree(x, z, k, lean);
-  const geo = new T.BufferGeometry();
-  geo.setAttribute('position', new T.Float32BufferAttribute(v, 3));
-  geo.setAttribute('leaf', new T.Float32BufferAttribute(marks, 1));
-  geo.setIndex(idx);
-  return new T.Mesh(geo, new T.ShaderMaterial({
+  for (let i = 0; i < strips; i++) {
+    const j = i * 4;
+    idx.setXYZ(i * 6, j, j + 1, j + 2);
+    idx.setXYZ(i * 6 + 3, j + 1, j + 3, j + 2);
+  }
+  const barkAndLeaves = new T.ShaderMaterial({
     uniforms: { ...u, barkColor: { value: maps.bark }, barkRelief: { value: maps['bark-H'] }, barkNR: { value: maps['bark-NR'] } }, side: T.DoubleSide,
     vertexShader: /* glsl */ `
       uniform float time;
@@ -87,5 +98,19 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
         vec3 colour=vec3(.117,.137,.157)*(.28+h*1.35+.3*rough.x-.15*rough.z)+bark*.205;
         vec3 c=mix(colour,vec3(.032,.048,.05)+vec3(.12,.14,.087)*green,step(.01,green));
         paint(air(c,pos));
-      }`}));
+      }`});
+  // A tree behind the rider no longer submits all its leaves.
+  const grove = new T.Group();
+  for (const [x, z, k, lean] of treeSites) {
+    cursor = 0;
+    tree(x, z, k, lean);
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', v.clone());
+    geo.setAttribute('leaf', marks.clone());
+    geo.setIndex(idx);
+    geo.computeBoundingSphere();
+    geo.boundingSphere!.radius += .02;
+    grove.add(new T.Mesh(geo, barkAndLeaves));
+  }
+  return grove;
 }
