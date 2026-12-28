@@ -6835,3 +6835,7 @@
   (`chrono/tests/army-walk.test.ts:24`). На ветке при общей нагрузке тот же тайм-аут, 105 121 мс.
   В песочнице на обеих версиях `chrono/tests/doings.test.ts:13` даёт `spawnSync python3 EPERM`.
   С доступом к Python на исходном main проходят все 4 проверки doings. Тесты и лимиты не менялись.
+- На исходном main `892dafa0` у общего глобуса p95 кода при масштабировании 102,2 мс
+  (`smooth.mjs --only 'globe, zoomed'`, 1920×1080, Chromium 156, SwiftShader). На ветке в полном наборе 201,7 мс.
+  В обоих прогонах превышены 16,7 мс, фоновые нагрузки разные. [Контроль](chrono/briefs/gagarin-1961/smooth-main-zoom.json)
+  и [все 12 участков ветки](chrono/briefs/gagarin-1961/smooth.json). В общем фильме модуль кабины не загружается.
