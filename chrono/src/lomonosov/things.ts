@@ -383,7 +383,7 @@ export class Bench {
     const open = this.right === 'spoon' && tr.spoon > .2 && this.roll < .3 ? 'spoon' : tr.place === 'hand' && tr.load > .2 ? 'dish' : null;
     if (open && !this.wr.busy && this.speed > 1.45 && dt < .09) {
       const n = tr.jolt(open, (this.speed - 1.45) * dt * (open === 'spoon' ? 26 : 150));
-      this.crumbs += n * 3;
+      this.crumbs += n * 11;
       const push = this.wr.now.at.clone().sub(this.last).multiplyScalar(.6 / Math.max(dt, 1e-3)).clampLength(0, .9);
       for (; this.crumbs > 1; this.crumbs--) this.grains.drop(this.tip, .012, open === 'dish' ? tr.burnt : 0, open === 'dish' ? tr.heat : 16, 0, true, push);
       if (n > .05) this.noise.pour(dt);
