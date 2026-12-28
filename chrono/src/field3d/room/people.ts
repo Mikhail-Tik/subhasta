@@ -25,7 +25,7 @@ import { handThing, propOf } from './handthings';
 import { BONES, BONES_GLSL, bonesOf, CURL, gripOf, GROUND, hatOf, JOINT, jointsOf, KIND, KNEEL, layOut, leaning, led, ROW, SHOULDER, skinCode, type Seat } from './skeleton';
 import { CLOTH_EDGE, CLOTH_METAL, CLOTH_ROUGH, CLOTH_VERTEX, clothColor, clothNormal, clothPars, FOLD, STUFF, stuffOf, faceCode, type Fold, type Stuff } from './cloth';
 import { openCoat, bareFoot, armOf, atDetail, detailNow, band, bandage, bowler, wideHat, topHat, beardOf, type BeardStyle, type Face, type HairStyle, type TashStyle, bicorne, brows, bootTop, ear, eyes, frontAt, furCap, hairOf, hand, head, lambCap, legOf, lids, limbOf, mantle, moustacheOf, mouth, LIP_DROP, neckband, panel, peaked, pinceNez, shoe, skirt, softBox, strapOn, shoulderStrap, strip, toga, traitsOf, trunk, veilOf, kerchief, wimple, clothCap, wraps } from './figure';
-import { detailedHead, hasDetailedHead } from './heads';
+import { detailedHead, hasDetailedHead, headSourceFor } from './heads';
 import { ageOf, likenessOf, type Likeness } from './likeness';
 import { cutOf } from './tailor';
 
@@ -949,8 +949,11 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   faceMark = 0;
   /* the detailed head, to be made when it is first wanted: its skin and lower lip, the eyes in its sockets, the shut lids, our brows laid
      on its front; one geometry of its own, laid out as the figure is (formOf) */
-  const fineLater = canFine ? (): THREE.BufferGeometry | null => atDetail(1, () => {
-    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixable ? { seed, old: looks?.old ?? face.old ?? 0, heavy: looks?.stout ?? 0, woman: woman0 } : undefined, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s, hatFoot()));
+  const mixedOf = mixable ? { seed, old: looks?.old ?? face.old ?? 0, heavy: looks?.stout ?? 0, woman: woman0, mood: like ? undefined : Math.floor(habit(fig.id, 57) * 4) } : undefined;
+  /* P-15: made in two halves (its source, then the rest), each in a spare moment of its own (buildPeople) */
+  let sourced: ReturnType<typeof headSourceFor> | undefined;
+  const fineLater = canFine ? Object.assign((): THREE.BufferGeometry | null => atDetail(1, () => {
+    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixedOf, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s, hatFoot(), sourced));
     if (!fine) return null;
     const list: Piece[] = [], was = [into0, faceMark, now] as const;
     into0 = list; faceMark = 2;
@@ -967,7 +970,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     beards(fine.onJaw);
     [into0, faceMark, now] = was;
     return formOf(list);
-  }) : null;
+  }), { prepare: (): void => { if (sourced === undefined) sourced = atDetail(1, () => headSourceFor(fig.id, face, mixedOf)); }, prepared: (): boolean => sourced !== undefined }) : null;
   if (like?.pinceNez) { now = STUFF.metal; pinceNez(face).forEach((g) => on(top(g), 0x8a8478)); }
   now = STUFF.hair;
   if (d.hat !== 'hood' && d.hat !== 'kerchief' && d.hat !== 'bonnet' && d.hat !== 'bigshawl') {
@@ -1245,6 +1248,10 @@ export function mouthAt(f: Figure, t: number, now: Now | null, me: number): numb
 /** how near a figure is drawn in full (m) */
 const NEAR = 9;
 /** P-15: head cloths that frame the face (a detailed head's sides go under them) */
+/** P-15: a detailed head to be made: in one go, or its source first (`prepare`) and the rest when called */
+type Later = (() => THREE.BufferGeometry | null) & { prepare?: () => void; prepared?: () => boolean };
+/** the browser's spare time, where it offers it */
+const IDLE = (globalThis as { requestIdleCallback?: (f: (d: IdleDeadline) => void, o?: { timeout: number }) => number }).requestIdleCallback?.bind(globalThis);
 const HOODS: ReadonlySet<string> = new Set(['hood', 'kerchief', 'bonnet', 'bigshawl', 'shawl', 'ubrus']);
 /** P-13: how near (m) the detailed head is drawn, and for how many at most: at 7 m a head is some forty pixels high on a full-HD screen */
 export const FINE = 7, FINE_MOST = 6;
@@ -1283,7 +1290,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   /* two of each: the full figure near by, a light one farther off and for the shadows */
   const bodies = [1, 0.5].map((share, k) => o.bodies?.[k] ?? atDetail(share, () => list.map((f, i) => buildFigure(f, i, twins[i]!, sits[i]!, o.year))));
   /* P-13: the detailed heads, each made when first wanted (figureIn `fineLater`) */
-  const later = bodies[0]!.map((g) => { const f = (g.userData.fineLater as (() => THREE.BufferGeometry | null) | undefined) ?? null; delete g.userData.fineLater; return f; });
+  const later = bodies[0]!.map((g) => { const f = (g.userData.fineLater as Later | undefined) ?? null; delete g.userData.fineLater; return f; });
   const [geometry, light] = bodies.map((b) => mergeGeometries(b, false)!) as [THREE.BufferGeometry, THREE.BufferGeometry];
   const place = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 0));
   const move = Array.from({ length: MAX_FIGURES }, () => new THREE.Vector4(0, 0, 0, 1));
@@ -1371,7 +1378,10 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
      browser's spare time. The eye is read as the people are drawn, and the choice is made at the next update, for every pass of that frame. */
   const finer: (THREE.Mesh | null)[] = list.map(() => null), eye = new THREE.Vector3(), look = new THREE.Vector3(), at0 = new THREE.Vector3();
   let seenEye = false, spare = false, gone = false;
-  const makeFine = (i: number): THREE.Mesh | null => {
+  /* the first half of a head (its source) in one moment, the rest in another; `whole`: both at once */
+  const makeFine = (i: number, whole = true): THREE.Mesh | null => {
+    const half = later[i] as (Later | null);
+    if (!whole && half?.prepare && half.prepared && !half.prepared()) { half.prepare(); return null; }
     const make = later[i]; later[i] = null;
     const g = make ? make() : null;
     if (!g || gone) { g?.dispose(); return null; }
@@ -1393,21 +1403,24 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
     if (!seenEye) return;
     const by = list.map((_, i) => [fineDistance(i, !!finer[i]?.visible), i] as const).filter(([d]) => d < Infinity).sort((a, b) => a[0] - b[0]).slice(0, FINE_MOST);
     const want = new Set(by.map(([, i]) => i));
-    /* at most one made in a frame, the nearest first */
+    /* at most one made in a frame, the nearest first; P-15: in a browser none in a frame at all, all in its spare time (below), each in two
+       halves, so that walking up to a group never costs a frame of 50 ms (the plain head is seen for those few frames) */
     const next = by.find(([, i]) => !finer[i]);
-    if (next) makeFine(next[1]);
+    if (next && !IDLE) makeFine(next[1]);
     finer.forEach((m, i) => { const on = !!m && want.has(i), k = 4 * (ROW * i + 3 * BONES) + 1; if (m) m.visible = on; rows[k] = on ? -Math.abs(rows[k]!) : Math.abs(rows[k]!); });
     if (!spare) { spare = true; aheadOfTime(); }
   };
   /* the rest made in the browser's spare time, the nearest to the eye first */
   const aheadOfTime = (): void => {
-    const idle = (globalThis as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 60));
-    const one = (): void => {
+    const idle = IDLE ? (f: (d?: IdleDeadline) => void) => IDLE(f, { timeout: 160 }) : (f: () => void) => setTimeout(f, 60);
+    const one = (deadline?: IdleDeadline): void => {
       if (gone) return;
+      /* (a half takes some 12 ms: begun only with that much spare time left, or when the browser has had none for a while) */
+      if (deadline && !deadline.didTimeout && deadline.timeRemaining() < 11) { idle(one); return; }
       let best = -1, bd = Infinity;
       later.forEach((f, i) => { if (!f) return; const p = placeOf(i), d = Math.hypot(p.x - eye.x, p.z - eye.z); if (d < bd) { bd = d; best = i; } });
       if (best < 0) return;
-      makeFine(best);
+      makeFine(best, false);
       idle(one);
     };
     idle(one);

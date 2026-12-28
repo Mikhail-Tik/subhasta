@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import data from './heads.generated.json';
 import { eyeAt, type Face, frontZ, headAt } from './figure';
-import { faceSource, type HeadSource } from './faces';
+import { faceBase, faceSource, type HeadSource } from './faces';
 
 interface Baked { pos: string; tint: string; eyes: number[][]; eyeR: number; mouth: number; nose: number[]; basis: string }
 const PEOPLE = data.people as Record<string, Baked>;
@@ -20,6 +20,25 @@ const rimOf = (): Int32Array => {
   const out = new Set<number>();
   for (const [key, c] of count) if (c === 1) { out.add(Math.floor(key / 65536)); out.add(key % 65536); }
   return (rimPoints = Int32Array.from(out));
+};
+/** P-15: how far along the skin of the cage at rest (faces.ts) each point lies from the neck's cut edge (the sockets' rims left out), up to
+ *  4 cm: made once, and the same for every head, so that no head depends on which was made before it */
+let cutDist: Float32Array | null = null;
+const cutDistances = (): Float32Array => {
+  if (cutDist) return cutDist;
+  const q = faceBase(), n = q.length / 3, d = new Float32Array(n).fill(0.04), T0 = trisOf();
+  for (const i of rimOf()) if (q[3 * i + 1]! < -0.07) d[i] = 0;
+  for (let pass = 0; pass < 60; pass++) {
+    let moved = false;
+    for (let t = 0; t < T0.length; t += 3) for (let e = 0; e < 3; e++) {
+      const a = T0[t + e]!, c = T0[t + ((e + 1) % 3)]!, da = d[a]!, dc = d[c]!;
+      if (Math.abs(da - dc) < 1e-5) continue;
+      const len = Math.hypot(q[3 * a]! - q[3 * c]!, q[3 * a + 1]! - q[3 * c + 1]!, q[3 * a + 2]! - q[3 * c + 2]!);
+      if (da + len < dc - 1e-6) { d[c] = da + len; moved = true; } else if (dc + len < da - 1e-6) { d[a] = dc + len; moved = true; }
+    }
+    if (!moved) break;
+  }
+  return (cutDist = d);
 };
 const trisOf = (): Uint16Array => { if (!tris) { const b = raw(data.tris); tris = new Uint16Array(b.buffer, b.byteOffset, b.byteLength / 2); } return tris; };
 
@@ -77,9 +96,14 @@ export interface DetailedHead {
 }
 
 /** The detailed head of a person (about the head's middle, as figure.ts makes its own), or null for one who has none. */
-export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean }, hooded = false, scale = 1, hatAt?: number): DetailedHead | null {
+/** P-15: the first half of a head's making (its source: a key person's baked head, or one mixed from the traits), which may be done in one
+ *  spare moment of the browser and the rest in another, so that no frame waits for a whole head */
+export function headSourceFor(id: string, face: Face, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }): HeadSource | null {
   const b = on ? PEOPLE[id] : undefined;
-  const src: HeadSource | null = b ? bakedOf(b) : on && mixed ? faceSource(face, mixed.seed, mixed.old, mixed.heavy, mixed.woman) : null;
+  return b ? bakedOf(b) : on && mixed ? faceSource(face, mixed.seed, mixed.old, mixed.heavy, mixed.woman, mixed.mood) : null;
+}
+export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null): DetailedHead | null {
+  const src: HeadSource | null = made !== undefined ? made : headSourceFor(id, face, mixed);
   if (!src) return null;
   return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt);
 }
@@ -91,19 +115,8 @@ function bakedOf(b: Baked): HeadSource {
 /** a head (of a key person, or mixed from the traits) laid where our own head is, its vault on our skull, its neck in the collar */
 function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, scale = 1, hatAt?: number): DetailedHead {
   const n = b.q.length / 3;
-  /* P-15: how far along the skin each point lies from the neck's cut edge (the sockets' rims left out), up to 4 cm */
-  const fromCut = new Float32Array(n).fill(0.04), cutOf = new Int32Array(n).fill(-1), T0 = trisOf();
-  for (const i of rimOf()) if (b.q[3 * i + 1]! < -0.07) { fromCut[i] = 0; cutOf[i] = i; }
-  for (let pass = 0; pass < 40; pass++) {
-    let moved = false;
-    for (let t = 0; t < T0.length; t += 3) for (let e = 0; e < 3; e++) {
-      const a = T0[t + e]!, c = T0[t + ((e + 1) % 3)]!, da = fromCut[a]!, dc = fromCut[c]!;
-      if (Math.abs(da - dc) < 1e-5) continue;
-      const len = Math.hypot(b.q[3 * a]! - b.q[3 * c]!, b.q[3 * a + 1]! - b.q[3 * c + 1]!, b.q[3 * a + 2]! - b.q[3 * c + 2]!);
-      if (da + len < dc - 1e-6) { fromCut[c] = da + len; cutOf[c] = cutOf[a]!; moved = true; } else if (dc + len < da - 1e-6) { fromCut[a] = dc + len; cutOf[a] = cutOf[c]!; moved = true; }
-    }
-    if (!moved) break;
-  }
+  /* P-15: how far along the skin each point lies from the neck's cut edge (on the cage at rest, the same for every head: made once) */
+  const fromCut = cutDistances();
   /* our own neck (people.ts): its half-widths across and from front to back, from its top (1.545) down */
   const NECK = woman ? [[0, 0.036, 0.04], [0.3, 0.041, 0.045], [0.55, 0.04, 0.044], [0.8, 0.045, 0.046], [1, 0.06, 0.052]] : [[0, 0.042, 0.046], [0.3, 0.05, 0.053], [0.55, 0.047, 0.05], [0.8, 0.053, 0.052], [1, 0.068, 0.058]];
   const neckAt = (abs: number): [number, number, number] => {
@@ -237,9 +250,12 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
        reads near by as a dark stubble on any face, a woman's too (three passes of the mean of each point's neighbours) */
     const N = whole.getAttribute('normal') as THREE.BufferAttribute, T1 = trisOf(), low = new Float32Array(n);
     for (let i = 0; i < n; i++) low[i] = 1 - S(b.q[3 * i + 1]!, mouthY - 0.012, mouthY + 0.004);
+    const lowTris: number[] = [];
+    for (let t = 0; t < T1.length; t += 3) if (low[T1[t]!]! > 0 || low[T1[t + 1]!]! > 0 || low[T1[t + 2]!]! > 0) lowTris.push(T1[t]!, T1[t + 1]!, T1[t + 2]!);
+    const acc = new Float32Array(3 * n);
     for (let pass = 0; pass < 3; pass++) {
-      const acc = new Float32Array(3 * n);
-      for (let t = 0; t < T1.length; t += 3) for (let e = 0; e < 3; e++) { const a = T1[t + e]!; for (let f = 0; f < 3; f++) { const c = T1[t + f]!; acc[3 * a] += N.getX(c); acc[3 * a + 1] += N.getY(c); acc[3 * a + 2] += N.getZ(c); } }
+      acc.fill(0);
+      for (let t = 0; t < lowTris.length; t += 3) for (let e = 0; e < 3; e++) { const a = lowTris[t + e]!; for (let f = 0; f < 3; f++) { const c = lowTris[t + f]!; acc[3 * a] += N.getX(c); acc[3 * a + 1] += N.getY(c); acc[3 * a + 2] += N.getZ(c); } }
       for (let i = 0; i < n; i++) {
         const k = low[i]!; if (!(k > 0)) continue;
         const l = Math.hypot(acc[3 * i]!, acc[3 * i + 1]!, acc[3 * i + 2]!) || 1;
@@ -331,33 +347,41 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
   };
   /* P-15: this head's reach from the head's axis by height and bearing (rows of 4 mm), and ours from the skull's table: a beard is moved
      out or in by the difference at its height and bearing (below the chin, by the chin's) */
-  const RY0 = -0.24, RY1 = 0.13, RN = 93, RA = 96, rad = new Float32Array(RN * RA), got = new Uint8Array(RN * RA);
+  const RY0 = -0.24, RY1 = 0.13, RN = 93, RA = 96;
   const cellOf = (y: number, f: number): [number, number] => [((y - RY0) / (RY1 - RY0)) * (RN - 1), (((f + Math.PI) / (2 * Math.PI)) * RA) % RA];
-  for (let i = 0; i < n; i++) {
-    const x = Q[3 * i]!, y = Q[3 * i + 1]!, z = Q[3 * i + 2]!, [a, c] = cellOf(y, Math.atan2(z, x)), k = Math.round(a) * RA + (Math.round(c) % RA);
-    /* (not the ears: a beard's sideburn by the ear lies on the cheek, not out at the ear's rim) */
-    if (a < 0 || a > RN - 1 || isEar[i]) continue;
-    rad[k] = Math.max(rad[k]!, Math.sqrt(x * x + z * z)); got[k] = 1;
-  }
-  for (let pass = 0; pass < 8; pass++) for (let r = 0; r < RN; r++) for (let c = 0; c < RA; c++) {
-    const k = r * RA + c; if (got[k]) continue;
-    let sum = 0, m = 0;
-    for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const rr = r + dr, cc = (c + dc + RA) % RA; if (rr < 0 || rr >= RN) continue; const kk = rr * RA + cc; if (got[kk] === 1) { sum += rad[kk]!; m++; } }
-    if (m) { rad[k] = sum / m; got[k] = 2; }
-  }
-  for (let k = 0; k < got.length; k++) if (got[k] === 2) got[k] = 1;
-  /* (smoothed over a cell and a half each way: a beard's neighbouring points are moved alike, and it lies on the cheek in one piece) */
-  for (let pass = 0; pass < 3; pass++) {
-    const was = rad.slice();
-    for (let r = 0; r < RN; r++) for (let c = 0; c < RA; c++) {
-      let sum = 0, m = 0;
-      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr; if (rr < 0 || rr >= RN) continue; const v = was[rr * RA + ((c + dc + RA) % RA)]!; if (v > 0) { sum += v; m++; } }
-      if (m) rad[r * RA + c] = Math.max(was[r * RA + c]!, sum / m);
+  let rad: Float32Array | null = null;
+  /* (made only for one who wears a beard or a moustache, when it is first laid on: most heads never need it) */
+  const radOf = (): Float32Array => {
+    if (rad) return rad;
+    rad = new Float32Array(RN * RA);
+    const got = new Uint8Array(RN * RA);
+    for (let i = 0; i < n; i++) {
+      const x = Q[3 * i]!, y = Q[3 * i + 1]!, z = Q[3 * i + 2]!, [a, c] = cellOf(y, Math.atan2(z, x)), k = Math.round(a) * RA + (Math.round(c) % RA);
+      /* (not the ears: a beard's sideburn by the ear lies on the cheek, not out at the ear's rim) */
+      if (a < 0 || a > RN - 1 || isEar[i]) continue;
+      rad[k] = Math.max(rad[k]!, Math.sqrt(x * x + z * z)); got[k] = 1;
     }
-  }
+    for (let pass = 0; pass < 8; pass++) for (let r = 0; r < RN; r++) for (let c = 0; c < RA; c++) {
+      const k = r * RA + c; if (got[k]) continue;
+      let sum = 0, m = 0;
+      for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const rr = r + dr, cc = (c + dc + RA) % RA; if (rr < 0 || rr >= RN) continue; const kk = rr * RA + cc; if (got[kk] === 1) { sum += rad[kk]!; m++; } }
+      if (m) { rad[k] = sum / m; got[k] = 2; }
+    }
+    for (let k = 0; k < got.length; k++) if (got[k] === 2) got[k] = 1;
+    /* (smoothed over a cell and a half each way: a beard's neighbouring points are moved alike, and it lies on the cheek in one piece) */
+    for (let pass = 0; pass < 3; pass++) {
+      const was = rad.slice();
+      for (let r = 0; r < RN; r++) for (let c = 0; c < RA; c++) {
+        let sum = 0, m = 0;
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr; if (rr < 0 || rr >= RN) continue; const v = was[rr * RA + ((c + dc + RA) % RA)]!; if (v > 0) { sum += v; m++; } }
+        if (m) rad[r * RA + c] = Math.max(was[r * RA + c]!, sum / m);
+      }
+    }
+    return rad;
+  };
   const reachHere = (y: number, f: number): number => {
     const [a, c] = cellOf(y, f), r0 = Math.max(0, Math.min(RN - 2, Math.floor(a))), ka = Math.max(0, Math.min(1, a - r0)), c0 = Math.floor(c), kc = c - c0, c1 = (c0 + 1) % RA;
-    const at = (r: number, cc: number): number => rad[r * RA + cc]!;
+    const R = radOf(), at = (r: number, cc: number): number => R[r * RA + cc]!;
     return (at(r0, c0) * (1 - kc) + at(r0, c1) * kc) * (1 - ka) + (at(r0 + 1, c0) * (1 - kc) + at(r0 + 1, c1) * kc) * ka;
   };
   const chinY = mid.y + mouthY - 0.035;

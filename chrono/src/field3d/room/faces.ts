@@ -12,6 +12,8 @@ export interface HeadSource { q: Float32Array; tint: Float32Array; eyes: number[
 const bytes = (b64: string): Uint8Array => { const t = atob(b64), out = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) out[i] = t.charCodeAt(i); return out; };
 interface Trait { i: Uint16Array; d: Int8Array; scale: number; eyes: number[] }
 let made: { base: Float32Array; age: Float32Array; heavy: Float32Array; woman: Float32Array; traits: Map<string, Trait>; tris: Uint16Array; nb: Int32Array[] } | null = null;
+/** the cage at rest (no trait, no age): one shape for every head, for what depends on the mesh's lay alone (heads.ts) */
+export const faceBase = (): Float32Array => tables().base;
 function tables(): NonNullable<typeof made> {
   if (made) return made;
   const p = bytes(data.pos), q = new Int16Array(p.buffer, p.byteOffset, p.byteLength / 2), base = Float32Array.from(q, (v) => v / 20000);
@@ -44,7 +46,7 @@ function tables(): NonNullable<typeof made> {
 
 const clamp = (x: number): number => Math.max(0, Math.min(1, x));
 /** how far each target goes for a face of ours: each trait of figure.ts's Face turned into the targets that make it (a reconstruction) */
-function weightsOf(face: Face, seed: number): [string, number][] {
+function weightsOf(face: Face, seed: number, mood?: number): [string, number][] {
   const w: [string, number][] = [], two = (name: string, x: number): void => { if (x > 0) w.push([name + '-incr', clamp(x)]); else if (x < 0) w.push([name + '-decr', clamp(-x)]); };
   const own = (k: number): number => { const v = Math.sin((seed + k) * 12.9898) * 43758.5453; return v - Math.floor(v); };
   two('nose/nose-scale-vert', ((face.noseLen ?? 1) - 1) / 0.3);
@@ -63,8 +65,20 @@ function weightsOf(face: Face, seed: number): [string, number][] {
   w.push(['head/head-age-incr', clamp(face.old ?? 0)], ['neck/neck-double-incr', clamp((face.chin2 ?? 0) + 0.5 * (face.jowl ?? 0))]);
   if ((face.browH ?? 0) > 0) w.push(['eyebrows/eyebrows-trans-up', clamp(face.browH ?? 0)]); else w.push(['eyebrows/eyebrows-trans-down', clamp(-(face.browH ?? 0))]);
   if ((face.browSlant ?? 0) > 0) w.push(['eyebrows/eyebrows-angle-up', clamp(face.browSlant ?? 0)]); else w.push(['eyebrows/eyebrows-angle-down', clamp(-(face.browSlant ?? 0))]);
+  /* P-15: a calm look of one's own, by the seed (MakeHuman's cage at rest has its brows low, and a crowd of it looks alike and sullen):
+     at ease, kindly (the corners up, the cheeks lifted, the eyes a little narrowed), attentive (the brows up, the eyes open), thoughtful (the
+     brows' inner ends up, the corners a little down), or as the cage is */
+  if (mood !== undefined) {
+    const M: Record<number, [string, number][]> = {
+      0: [['eyebrows/eyebrows-trans-up', 0.2], ['mouth/mouth-angles-up', 0.18], ['eyes/l-eye-height2-incr', 0.12], ['eyes/r-eye-height2-incr', 0.12]],
+      1: [['mouth/mouth-angles-up', 0.5], ['cheek/l-cheek-bones-incr', 0.18], ['cheek/r-cheek-bones-incr', 0.18], ['eyes/l-eye-height2-decr', 0.16], ['eyes/r-eye-height2-decr', 0.16], ['eyebrows/eyebrows-trans-up', 0.12]],
+      2: [['eyebrows/eyebrows-trans-up', 0.45], ['eyebrows/eyebrows-angle-up', 0.12], ['eyes/l-eye-height2-incr', 0.32], ['eyes/r-eye-height2-incr', 0.32]],
+      3: [['eyebrows/eyebrows-angle-up', 0.3], ['mouth/mouth-angles-down', 0.05], ['eyes/l-eye-height2-decr', 0.14], ['eyes/r-eye-height2-decr', 0.14]],
+    };
+    w.push(...(M[mood] ?? []));
+  }
   /* the mouth's corners: a little up or down, by the seed; most mouths at rest are level */
-  const corner = (own(41) - 0.5) * 0.5;
+  const corner = mood !== undefined ? (own(41) - 0.35) * 0.36 : (own(41) - 0.5) * 0.5;
   w.push([corner > 0 ? 'mouth/mouth-angles-up' : 'mouth/mouth-angles-down', Math.abs(corner)]);
   for (const [side, k] of [['r', 0], ['l', 1]] as const) {
     two(`cheek/${side}-cheek-bones`, (face.cheek ?? 0) - 0.2);
@@ -77,13 +91,13 @@ function weightsOf(face: Face, seed: number): [string, number][] {
 }
 
 /** The head of a face (in the frame of heads.generated.json: metres from the eyes' middle, facing −z), mixed from the traits. */
-export function faceSource(face: Face, seed: number, old: number, heavy: number, woman = false): HeadSource {
+export function faceSource(face: Face, seed: number, old: number, heavy: number, woman = false, mood?: number): HeadSource {
   /* P-15: a woman's head is MakeHuman's female one at the same age and weight */
   const T = tables(), n = T.base.length / 3, q = T.base.slice(), wf = woman ? 1 : 0;
   for (let i = 0; i < q.length; i++) q[i]! += T.age[i]! * (old - 0.3) + T.heavy[i]! * (heavy - 0.3) + T.woman[i]! * wf;
   const eyes = data.eyes.map((e) => e.slice());
   for (let s = 0; s < 2; s++) for (let k = 0; k < 3; k++) eyes[s]![k]! += data.age.eyes[3 * s + k]! * (old - 0.3) + data.heavy.eyes[3 * s + k]! * (heavy - 0.3) + data.woman.eyes[3 * s + k]! * wf;
-  for (const [name, x] of weightsOf(face, seed)) {
+  for (const [name, x] of weightsOf(face, seed, mood)) {
     const t = T.traits.get(name);
     if (!t) continue;
     for (let j = 0; j < t.i.length; j++) { const o = 3 * t.i[j]!; q[o] += x * t.d[3 * j]! * t.scale; q[o + 1] += x * t.d[3 * j + 1]! * t.scale; q[o + 2] += x * t.d[3 * j + 2]! * t.scale; }
