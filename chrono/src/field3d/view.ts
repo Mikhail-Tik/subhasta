@@ -2732,6 +2732,24 @@ export class FieldView {
     this.drawThing();
   }
   private lowerGun(): void { if (this.gun) this.things?.level(this.gun, false); }
+  /** F-44, the first picture of a private's day (on its branch, for the author's eye): the viewer takes the place of a man of the
+   *  front rank of a battalion — a third of the way along it, at a man's height, his comrades shoulder to shoulder on either hand —
+   *  and looks along the front, `turn` degrees to the right of the way the battalion faces. False when the unit has no men on
+   *  foot on the ground at this hour. */
+  standInRanks(unitId: string, turn = 0): boolean {
+    const g = this.ground, army = this.army, crowd = this.crowd;
+    const part = army?.units.find((a) => a.u.id === unitId)?.parts.find((p) => p.kind === 'foot');
+    if (!g || !army || !crowd || !part) return false;
+    const pose = crowd.pose(part.row);
+    if (!pose || !(pose.alive > 0)) return false;
+    const rx = Math.cos(pose.yaw), rz = Math.sin(pose.yaw);
+    const front = menNear(army, crowd, (x, z) => g.heightAt(x, z), pose, part.front + 60).filter((m) => m.row === part.row && m.rank === 0)
+      .sort((a, b) => (a.x - b.x) * rx + (a.z - b.z) * rz);
+    const m = front[Math.floor(front.length / 3)];
+    if (!m) return false;
+    this.lookFrom(m.x, m.z, ((m.yaw * 180) / Math.PI + turn + 360) % 360, -1, 1.62, 55);
+    return true;
+  }
   /** The clock was moved (F-40): the viewer's hits are undone — the men he brought down stand in their ranks again, the falls
    *  his shots brought forward come at their own seconds — and the day runs as its records have it. */
   private undoShots(): void {
