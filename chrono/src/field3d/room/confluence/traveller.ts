@@ -73,6 +73,11 @@ function arm(body:THREE.Group,k:number){
   const wrist=new THREE.Vector3(k*.54,-.118,.81).projectOnPlane(across).normalize();
   const cupped=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(
     across,wrist,across.clone().cross(wrist)));
+  // Fingers go underneath the swaddling, curving back up beyond the wrist.
+  const under=new THREE.Vector3(.17,-.85*k,.53*k).normalize();
+  const along=new THREE.Vector3(.15*k,.53,.85).projectOnPlane(under).normalize();
+  const support=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(
+    under,along,under.clone().cross(along)));
   function fit(i:number,a:THREE.Vector3,b:THREE.Vector3){
     const mesh=segments[i]!, axis=b.clone().sub(a);
     mesh.position.copy(a);
@@ -89,7 +94,9 @@ function arm(body:THREE.Group,k:number){
     }
     const lift=k===1?reach:Math.max(reach*.52,wrap);
     joint.lerp(new THREE.Vector3(.267*k,1.17,-.262),lift);
-    end.lerp(new THREE.Vector3((wrap>.1?.118:.147)*k,1.351,-.574),lift);
+    end.lerp(new THREE.Vector3(.147*k,1.351,-.574),lift);
+    // The head rests higher than the feet, at the right side of the walker.
+    end.lerp(new THREE.Vector3(.12*k-.02,1.272+.043*k,-.578),wrap);
     end.lerp(new THREE.Vector3(.237*k,1.432,-.53),grip);
     joint.lerp(new THREE.Vector3(.278*k,1.066,-.19),bend+wet);
     end.lerp(new THREE.Vector3(.139*k,.792,-.315),bend);
@@ -100,8 +107,9 @@ function arm(body:THREE.Group,k:number){
     palm.position.copy(end);
     palm.rotation.set((near?1.22:.2)+.45*lift+.23*grip,.54*k*lift,-k*(.16+lift*.76),'YXZ');
     if(lift>0)palm.quaternion.slerp(cupped,lift*(1-cold));
+    if(wrap>0)palm.quaternion.slerp(support,wrap);
     if(bend+wet>0)palm.rotation.set(.68,-.19*k,-k*.24);
-    return new THREE.Vector3(-.026*k,-.065,.002).applyQuaternion(palm.quaternion).add(end);
+    return palm;
   };
 }
 
@@ -183,10 +191,10 @@ export function traveller(world:THREE.Group) {
   const pair=solid(world,leftBehind.geometry(),'Снятая обувь');
   const mark=shadow(world);
   const spindle=new Batch();
-  spindle.add(new THREE.TorusGeometry(.019,.009,9,24).rotateX(.56),0xab715b);
+  spindle.add(new THREE.TorusGeometry(.019,.009,9,24).rotateY(-Math.PI/2),0xab715b);
   const stone=solid(body,spindle.geometry(),'Пряслице');
   const wood=new Batch();
-  wood.rod([-.03,0,0],[.014,.01,-.11],.019,.003,0xb28253,4);
+  wood.rod([0,.048,-.004],[.004,-.057,.014],.012,.003,0xb28253,4);
   const chip=solid(body,wood.geometry(),'Щепка');
   const fabric=new Batch();
   fabric.add(surface(34,17,(u,v)=>[(u-.5)*(.482+.21*v),-.49*v-.08*sin(u*Math.PI),
@@ -209,13 +217,15 @@ export function traveller(world:THREE.Group) {
     cloth.visible=grip>.01;cloth.scale.y=grip;cloth.position.y=1.439-.36*(1-grip);
     for(const limb of limbs){
       if(!bend)limb.leg(gait*limb.k,w.barefoot);
-      const end=limb.arm(limb.k*(gait+.06*cos(clock*2.7)+cold*sin(9*clock)),!back,reach,grip,
+      const palm=limb.arm(limb.k*(gait+.06*cos(clock*2.7)+cold*sin(9*clock)),!back,reach,grip,
         w.person?.id==='anxious'?w.gesture:0,cold,bend,wet);
       if(limb.k===1){
         stone.visible=w.gesture>.28 && w.person?.keepsake==='spindle';
         chip.visible=w.gesture>.28 && w.person?.keepsake==='chip';
-        stone.position.copy(end);
-        chip.position.copy(stone.position);
+        for(const item of [stone,chip])if(item.visible){
+          item.quaternion.copy(palm.quaternion);
+          item.position.set(-.029,-.066,.004).applyQuaternion(palm.quaternion).add(palm.position);
+        }
       }
     }
   };
