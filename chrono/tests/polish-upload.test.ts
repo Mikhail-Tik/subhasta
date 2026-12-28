@@ -60,3 +60,20 @@ it('the return camera can reject stale tiles without uploading them', async () =
   expect(close).toHaveBeenCalledTimes(8);
   expect(render).not.toHaveBeenCalled();
 });
+
+it('preallocates the first full-size scene, glow and optional ray targets without changing the canvas', async () => {
+  const { Post } = await import('../src/field3d/post');
+  const post = new Post(), sizes: number[][] = [];
+  const renderer = {
+    initRenderTarget(t: THREE.WebGLRenderTarget) { sizes.push([t.width, t.height]); },
+  } as unknown as THREE.WebGLRenderer;
+  try {
+    post.reserve(renderer, 1920, 1080);
+    expect(sizes).toEqual([[1920, 1080], [480, 270], [480, 270]]);
+    sizes.length = 0;
+    post.raysOn = true;
+    post.scale = 0.75;
+    post.reserve(renderer, 1280, 800);
+    expect(sizes).toEqual([[960, 600], [240, 150], [240, 150], [240, 150]]);
+  } finally { post.dispose(); }
+});
