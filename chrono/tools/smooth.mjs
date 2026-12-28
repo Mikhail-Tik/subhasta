@@ -405,7 +405,8 @@ await path('back to the globe again', async () => { await toGlobe(); await until
   await path('back to the globe (Borodino)', () => toGlobe());
   await path('the ground of Moscow: in', async () => {
     await page.evaluate(() => { location.hash = '#ground-moscow'; });
-    await until(() => !!document.querySelector('.cg-g-ready') || !!document.querySelector('.eu-bar:not([hidden])')); await settle(4000);
+    /* D-74: the ground itself, ready (the Europe bar of the globe stood after Borodino, and the way in was counted as the walk) */
+    await until(() => document.querySelector('.cg-switch')?.dataset.ready === 'moscow' && !!document.querySelector('.cg-g-ready')); await settle(4000);
   });
   await path('the ground of Moscow: walked', async () => {
     await page.mouse.move(mid[0], mid[1]);

@@ -1,3 +1,4 @@
+import { BONES } from './skeleton';
 /* field3d/room/shade.ts — the shadows of the people of a 1:1 scene (people.ts). The buildings' shadow map is drawn once for the
    hour and kept; every frame it is copied back and the people alone are drawn into it, by the same pose as they are seen in: one
    draw, and their shadows fall on steps and walls and merge with the shade of a house. Where the sun does not reach — indoors, at
@@ -52,7 +53,12 @@ export function buildShade(geometry: THREE.BufferGeometry, uniforms: Record<stri
   const depth = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, fog: false });
   depth.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\n' + pose).replace('#include <begin_vertex>', 'vec4 turnQ; vec3 transformed = deform(position, turnQ);');
+    /* P-15: while a figure's detailed head is drawn (own row's height below zero, people.ts), our own face, which gives way to it there
+       (aFace 1), casts its shade drawn in toward the head's middle: it lies inside the new head then, and never darkens its chin and neck
+       in a ragged patch, as a face a little bigger than the head it stands for would; the shade of the head on the ground stays */
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\n' + pose + '\nattribute float aFace;').replace('#include <begin_vertex>', `vec4 turnQ; vec3 rest0 = position;
+      if (aFace > .5 && aFace < 1.5 && boneAt(int(aFig + .5), ${3 * BONES}).y < 0.) rest0 = vec3(0., 1.585, -.005) + (position - vec3(0., 1.585, -.005)) * .84;
+      vec3 transformed = deform(rest0, turnQ);`);
   };
   depth.customProgramCacheKey = () => 'room-people-shade';
   const caster = new THREE.Mesh(geometry, depth);

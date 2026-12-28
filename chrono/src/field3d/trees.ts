@@ -200,6 +200,15 @@ export class Trees {
   readonly mesh: THREE.Mesh;
   private readonly geometry = new THREE.InstancedBufferGeometry();
   private attr: THREE.InstancedBufferAttribute;
+  // Keep the previous disc readable in aTree while building its successor.
+  // Reuse the staging space on subsequent crossings, including rewinds.
+  private staging = new Float32Array(4 * 4096);
+  private spareSpans?: Int32Array;
+  private grow(min: number): Float32Array<ArrayBuffer> {
+    const next = new Float32Array(Math.max(min, 2 * this.staging.length));
+    next.set(this.staging);
+    return this.staging = next;
+  }
   private readonly at = new THREE.Vector2(1e9, 1e9);
   // Offsets in the current instance attribute, including the cells that yielded
   // no trees. Only the last window is retained, regardless of the trip length.
@@ -234,12 +243,14 @@ export class Trees {
     if (ax === this.at.x && az === this.at.y) return;
     this.at.set(ax, az);
     const at = { x: ax, z: az };
-    const out: number[] = [];
+    let out = this.staging, used = 0;
     const i0 = Math.max(1, Math.floor((at.x - R - g.x0) / g.dx)), i1 = Math.min(g.cols - 2, Math.ceil((at.x + R - g.x0) / g.dx));
     const j0 = Math.max(1, Math.floor((at.z - R - g.z0) / g.dz)), j1 = Math.min(g.rows - 2, Math.ceil((at.z + R - g.z0) / g.dz));
     const old = this.cells, list = this.list;
     const width = Math.max(0, i1 - i0 + 1);
-    const spans = new Int32Array(2 * width * Math.max(0, j1 - j0 + 1));
+    const need = 2 * width * Math.max(0, j1 - j0 + 1);
+    const spans = this.spareSpans && this.spareSpans.length >= need ? this.spareSpans.fill(0, 0, need) : new Int32Array(need);
+    this.spareSpans = old?.spans;
     const cell = g.dx * g.dz;
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const k = j * g.cols + i, cx = g.x0 + i * g.dx, cz = g.z0 + j * g.dz;
@@ -247,13 +258,14 @@ export class Trees {
       // Reuse the intersection of the two discs in exactly the original
       // row and cell order. Zero means outside the disc, hence start + 1.
       const slot = 2 * ((j - j0) * width + i - i0);
-      spans[slot] = out.length + 1;
+      spans[slot] = used + 1;
       if (old && i >= old.i0 && i <= old.i1 && j >= old.j0 && j <= old.j1) {
         const prev = 2 * ((j - old.j0) * (old.i1 - old.i0 + 1) + i - old.i0);
         const start = old.spans[prev]! - 1;
         if (start >= 0) {
           const length = old.spans[prev + 1]!;
-          for (let p = start; p < start + length; p += 4) out.push(list[p]!, list[p + 1]!, list[p + 2]!, list[p + 3]!);
+          if (used + length > out.length) out = this.grow(used + length);
+          for (let p = start; p < start + length; p++) out[used++] = list[p]!;
           spans[slot + 1] = length;
           continue;
         }
@@ -286,20 +298,26 @@ export class Trees {
         else if (t >= total - nGarden) { if (!c.inOrchard(x, z)) continue; kind = 4; height = 5 + 3 * r3; }
         else { kind = r3 < 0.6 ? 2 : 5; height = kind === 2 ? 12 + 8 * r3 : 5 + 4 * r3; }
         if (g.waterAt(x, z) > 0.4 || (g.brooks && g.brooks.near(x, z) < 0.8) || (g.lanes && g.lanes.near(x, z) < 1.2)) continue;   /* a town's river (field3d/river.ts), a field's brook (field3d/brook.ts), a road */
-        out.push(x, z, height, kind + 0.01 + hash(k * 3.3, t) * 0.98);
+        if (used + 4 > out.length) out = this.grow(used + 4);
+        out[used++] = x; out[used++] = z; out[used++] = height;
+        out[used++] = kind + 0.01 + hash(k * 3.3, t) * 0.98;
       }
-      spans[slot + 1] = out.length - (spans[slot]! - 1);
+      spans[slot + 1] = used - (spans[slot]! - 1);
     }
     this.cells = { i0, j0, i1, j1, spans };
-    const n = out.length / 4;
-    if (this.attr.array.length < out.length) {
+    const n = used / 4;
+    if (this.attr.array.length < used) {
       // Retire the old GPU buffer and instance limit before replacing the attribute.
       this.geometry.dispose();
       this.attr = new THREE.InstancedBufferAttribute(new Float32Array(Math.ceil(n * 1.3) * 4), 4);
       this.geometry.setAttribute('aTree', this.attr);
     }
-    (this.attr.array as Float32Array).set(out);
-    this.attr.needsUpdate = true;
+    this.attr.clearUpdateRanges();
+    if (used) {
+      this.list.set(out.subarray(0, used));
+      this.attr.addUpdateRange(0, used);
+      this.attr.needsUpdate = true;
+    }
     this.geometry.instanceCount = n;
     this.count = n; this.listed++;
   }
@@ -308,7 +326,8 @@ export class Trees {
 }
 
 /* ───────── grass ───────── */
-const GRASS_VS = /* glsl */ `
+/** A city may draw its own bend in the approach to a gate, measured from the straight centreline. */
+export const grassVertexShader = (laneOffset = ''): string => /* glsl */ `
 ${GROUND_GLSL}
 uniform vec2 uFoliage;   /* the leaves of the day (core/season.ts): y 1 when they are down, and the corn is in long since */
 uniform vec3 uEye; uniform float uTime; uniform vec2 uOrigin; uniform float uSpacing; uniform float uN; uniform vec4 uGrid;
@@ -355,7 +374,7 @@ void main() {
       float clump = mn2(xz * .083 - 2.), mid = mn2(xz * .31 + 9.);
       h = (1.0 - smoothstep(.12, .4, max(m.r, max(m.g, m.b)))) * mix(.07, .4, smoothstep(.3, .72, clump * .6 + mid * .4)) * (1.0 - .95 * min(openPath(xz), 1.0));
       c = mix(openTone(xz, clump, mid), vec3(.38, .49, .23), .4) * 1.08; stiff = .3;
-      if (abs(xz.x - uLane.x) < uLane.w && xz.y > uLane.y && xz.y < uLane.z) h = 0.0;
+      if (abs(xz.x - uLane.x${laneOffset ? ` + ${laneOffset}` : ''}) < uLane.w && xz.y > uLane.y && xz.y < uLane.z) h = 0.0;
     }
     h *= 1.0 - smoothstep(.004, .02, textureLod(uCover, ((xz - uGrid.xy) / uGrid.zw + 0.5) / vec2(textureSize(uCover, 0)), 0.0).g);
   }
@@ -417,7 +436,7 @@ export class Grass {
     this.uniforms = { ...shared, uLand: { value: land }, uGrid: { value: grid }, uOrigin: { value: new THREE.Vector2() }, uSpacing: { value: spacing }, uN: { value: n },
       uCity: town.uCity, uCityRect: town.uCityRect, uCityOn: town.uCityOn, uCover: town.uCover, uLane: { value: new THREE.Vector4() },
       uBrook: { value: this.brook.tex }, uBrookRect: { value: this.brook.rect } };
-    this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({ vertexShader: GRASS_VS, fragmentShader: GRASS_FS, uniforms: this.uniforms, side: THREE.DoubleSide }));
+    this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({ vertexShader: grassVertexShader(), fragmentShader: GRASS_FS, uniforms: this.uniforms, side: THREE.DoubleSide }));
     this.mesh.frustumCulled = false;
   }
 

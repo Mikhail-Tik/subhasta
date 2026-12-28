@@ -79,8 +79,13 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
     float k;
     if (lies > .5 && lies < 1.5) {
       /* a sleeve: gathered at the elbow, most on its inner side, and under the arm */
-      k = .12 + clBell(p.y, 1.085, .075) * (1. - 9. * clamp(p.z, -.05, .05)) + .5 * clBell(p.y, 1.31, .05);
-      h = .0058 * k * clFold(p.y * 58. + 2.1 * sin(p.x * 27. + p.y * 9. + g) + 1.7 * sin(p.z * 31. - p.y * 13. + g * 1.7));
+      /* P-15: not rings round a pipe: about the elbow the folds run aslant, from above and from below towards its inner side (a V), in
+         groups and not all alike; along the forearm and the upper arm only a few soft ones; under the arm they run aslant to the armpit */
+      float ang = atan(p.z - .005, abs(p.x) - .205), up = sign(p.y - 1.085);
+      float bunch = .45 + .55 * smoothstep(.35, .7, clNoise(vec3(p.y * 11. + g, ang * 1.3, g * .7)));
+      k = .045 + clBell(p.y, 1.085, .07) * (1. - 9. * clamp(p.z, -.05, .05)) * bunch;
+      h = .0058 * k * clFold(p.y * 52. + up * 2.6 * ang + 1.6 * sin(ang * 3. + p.y * 17. + g) + 1.1 * sin(p.z * 31. - p.y * 13. + g * 1.7));
+      h += .0058 * .45 * clBell(p.y, 1.31, .05) * clFold(p.y * 40. - 3.2 * ang + 1.4 * sin(ang * 2. + g));
     } else if (lies > 1.5 && lies < 2.5) {
       k = .16 + clBell(p.y, .5, .07) + .8 * clBell(p.y, .13, .08) + .55 * clBell(p.y, .86, .06);
       h = .0046 * k * clFold(p.y * 50. + 1.9 * sin(p.x * 26. + p.y * 7. + g) + 2. * sin(p.z * 25. - p.y * 9. + g));

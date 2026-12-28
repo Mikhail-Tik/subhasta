@@ -213,7 +213,7 @@ export class Shell {
       this.shownKey = key.index;
       /* the chapter's weather is the weather of its own place: a scene elsewhere does not carry it */
       this.air.hidden = !chapter.sensorySummary.weather || frame.where.name !== chapter.place.name;
-      this.caption(frame.caption);
+      this.caption(frame.caption ?? '');   /* a scene whose words are still on their shelf (story) waits with an empty caption */
       this.set(this.what, frame.what);
       this.set(this.whereName, frame.where.modernName ? `${frame.where.name} · ныне ${frame.where.modernName}` : frame.where.name);
       this.setQuote(frame.quote);

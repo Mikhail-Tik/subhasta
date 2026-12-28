@@ -44,6 +44,7 @@ export class Pins {
       this.pins = specs.map((spec) => {
         const el = document.createElement('button');
         el.type = 'button'; el.className = spec.kind === 'time' ? 'cg-pin cg-pin-time' : spec.kind ? `cg-pin cg-pin-${spec.kind}` : 'cg-pin';
+        if (spec.kind === 'time' && spec.badge) el.setAttribute?.('data-year', spec.badge);   /* A-37: the descent dims doors of other years */
         el.setAttribute('aria-label', spec.kind === 'time' ? `Машина времени: ${spec.name}, ${spec.badge}` : spec.kind === 'story' ? `Рассказ дня, ${spec.badge}: ${spec.name}`
           : spec.kind === 'path' ? spec.name : `${spec.name}: в это же время, записей — ${spec.count}`);
         const name = document.createElement('span'); name.textContent = spec.name;

@@ -22,11 +22,13 @@ import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import { aside, BATTALION_INTERVAL, behind, depthOf, evenly, extentOf, GATE, mirror, slotOf, waveOf, type WaveStep } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
+import { ALL_LOADED, VOLLEY_AT } from './shared/hold';
 import { lapped, strapOf } from './shared/nap';
 import { asideOfBrooks, onDryGround, wetAt } from './shared/dryground';
 import { type Bend, type Block, block as groundBlock, blockOf, goRound, MOST_ASIDE, onBend, standAside, Taking, touch, turnsOf } from './shared/elbowroom';
 import { both, type Cut as Through, cutOf as wayCut, type Goer, openFor, type Standing, type Way as Opening } from './shared/passage';
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
+import { marksOf, powderAfter, roadIn } from './shared/worn';
 import { EDGE } from './river';
 import type { Ground } from './ground';
 import { NIGHTS } from './night';
@@ -139,8 +141,10 @@ export const ARMY_NOTES: readonly string[] = [
   'Живой строй — реконструкция: шеренга гнётся под огнём, хвост колонны растягивается, отбитый батальон отходит толпой, двое из ряда идут к перевязке и возвращаются. Кто именно, когда и сколько — наше допущение.',
   'Проход линий — реконструкция: батальон или эскадрон на месте пропускает своих сквозь строй — ряды на пути отходят за соседей или раздвигаются — и смыкается за ними. Где и когда — следует из путей в записях, кто именно и как — наше допущение.',
   'Волны атаки — реконструкция. Об атаке на флеши источник говорит: головные части французских колонн, поражаемые картечью и огнём егерей, «были опрокинуты в лес несколько раз» (М. И. Богданович. История Отечественной войны 1812 года. Т. 2. СПб., 1859, с. 178). Поэтому батальон первой линии наступающей части идёт вперёд, останавливается под огнём, подаётся назад, откатывается толпой и снова строится на своём месте. Который, когда, сколько раз и на сколько шагов — наше допущение; место и минута записи не меняются.',
+  'Следы похода и боя — реконструкция: у каждого своя мера пыли (в холодные месяцы — грязи), выгоревшего сукна и пороховой копоти, у немногих нет кивера или видна повязка; цвета формы — по источнику. О пыли под Смоленском пишет очевидец, художник Х. В. Фабер дю Фор: колонны на дальних холмах поднимали «вихри пыли» (изд. 1895 г., с. 85, перевод редакции). Кто именно и сколько — наше допущение.',
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
-  'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, залп каждые 24 с, а между этим стоит с ружьями у плеча, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
+  'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
+  'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, залп каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
   'Павшие — реконструкция под документом: лежат там, где упали, и остаются до конца дня; строй смыкается. Сколько — не больше нижней из документированных цифр потерь стороны за сражение, в доле нарисованных людей (цифры меньше 15 % численности — только убитые, только пленные, один день — не берутся). Когда и кто — наше допущение: потери идут, пока противник ближе 1,5 км, втрое чаще ближе 600 м, вшестеро — ближе 150 м; первая линия, стрелки и прислуга орудий теряют больше второй линии; часть не теряет больше 60 %.',
   'Ночь. Подтверждено расчётом: звёзды стоят на небе по дате, часу и месту, луна — там, где она была, и освещена настолько, насколько была. Реконструкция: костры биваков — примерно один на сто человек, рядами позади тех мест, куда части ставит план; часть, которую план впервые застаёт в атаке, ночует дальше от противника. Где горел каждый костёр, источники пакета не говорят.',
 ];
@@ -216,6 +220,8 @@ export class Army {
   readonly ledger: SideLedger[] = [];
   /* minute by minute: whether a unit stands engaged (its skirmishers out); the field's minutes */
   private engagedGrid: Uint8Array[] = [];
+  /* L-90: the minutes each unit has been in the fire so far, minute by minute */
+  private firedGrid: Uint16Array[] = [];
   private lastSec = 0;
   /** the nearest enemy of every unit, minute by minute, m (1500: farther) */
   private nearGrid: Float32Array[] = [];
@@ -232,6 +238,7 @@ export class Army {
     private readonly works: Seat[] = []) {
     const plates = [...ix.uniforms.values()];
     const day0 = isoToJdn(b.date.start), day1 = isoToJdn(b.date.end ?? b.date.start);
+    (crowd.uniforms.uRoad!.value as THREE.Vector4).set(...roadIn(Number(b.date.start.slice(5, 7))));   // the ground they have marched over
     const rows = new Map<string, number>();
     let paletteRow = firstRow;
     const rowOf = (p: UniformPlate | null): number => {
@@ -724,7 +731,7 @@ export class Army {
     if (e.do === 'go' || e.do === 'give') { pose.gait = 'quick'; pose.free = true; pose.stride = DRILL.pace * (e.do === 'go' ? 1.05 : 0.6); }
     else if (e.do === 'back') { pose.gait = 'back'; pose.free = true; pose.volley = sec - t; }
     else if (e.do === 'fire') { pose.gait = 'fire'; pose.volley = sec - t + 4 + VOLLEY * Math.max(-1, Math.floor((t - 4) / VOLLEY)); }
-    else pose.gait = 'fire';
+    else { pose.gait = 'fire'; pose.volley = e.do === 'rally' ? sec - t - ALL_LOADED : sec - ALL_LOADED; }
     return true;
   }
 
@@ -1255,6 +1262,12 @@ export class Army {
       : { ...still, x: to.x, z: to.z, yaw, form, formTo: 'open', blend: out.k, yawTo: lay, toX: ax - to.x, toZ: az - to.z, span: OUT, gait: 'halt' };
   }
 
+  /* L-90: how much of the day's fire a part has behind it, 0…1: its unit's minutes in the fire; those who stood behind the first line, a quarter of them */
+  private fought(a: ArmyUnit, p: Part, sec: number): number {
+    const grid = this.firedGrid[this.index.get(a) ?? -1]; if (!grid) return 0;
+    return powderAfter(grid[Math.min(grid.length - 1, Math.max(0, Math.floor(sec / 60) - this.gridFrom))]! * (p.first ? 1 : 0.25));
+  }
+
   /* how far out a unit's skirmishers are at a second: 0 with the battalion, 1 out; two minutes to go out or to come back: the
      share of the last two minutes the unit has stood engaged */
   private skirmishOut(a: ArmyUnit, sec: number): { k: number; back: boolean } {
@@ -1311,6 +1324,7 @@ export class Army {
       if (m - from < 5) grid.fill(0, from, Math.min(m, minutes));
       from = m + 1;
     }
+    this.firedGrid = this.engagedGrid.map((grid) => { const out = new Uint16Array(grid.length); for (let m = 0, n = 0; m < grid.length; m++) out[m] = n += grid[m]!; return out; });
     /* the ceilings, and each unit's curve under them */
     const drawn = new Map<FactionId, number>();
     for (const a of this.units) drawn.set(a.u.side, (drawn.get(a.u.side) ?? 0) + a.men + a.gunners);
@@ -1402,6 +1416,7 @@ export class Army {
         const { pose, engaged, home } = poses[k]!, foot = p.kind === 'foot';
         const volley = !engaged || (foot && this.away(p, sec)) ? undefined : foot ? this.fired(p, sec) : this.beat(p, sec);
         if (volley !== undefined) pose.volley = volley;
+        pose.fought = this.fought(a, p, sec);
         this.crowd.set(p.row, pose);
         if (!near) return;
         const x = pose.x, z = pose.z;
@@ -1419,10 +1434,15 @@ export class Army {
      fires at its n-th beat (ours: a little over half of the time, each in minutes of its own) */
   private fires(p: Part, n: number): boolean { const round = 20 + Math.floor(p.seed * 997) % 14; return (((n + Math.floor(p.seed * 7919)) % round) + round) % round < round * 0.55; }
   private away(p: Part, sec: number): boolean { return !!this.waves.get(p)?.some((q) => sec >= q.at && sec < q.to) || !!this.strikes.get(p)?.some((q) => (q.mine ? sec >= q.at && sec < q.at + q.out + CLASH + BACK_FOR + 5 : sec >= q.at + q.out - 2 && sec < q.at + q.out + CLASH + 3)); }
-  /* its last volley: undefined — more than a round ago */
+  /* whether it fires at its beat `t`: in a bout, on its place, and with the time to load before it goes at the enemy */
+  private shot(p: Part, t: number): boolean { return this.fires(p, Math.round((t - p.seed * VOLLEY) / VOLLEY)) && !this.away(p, t) && !this.away(p, t + ALL_LOADED); }
+  /* the volley its muskets are at (shared/hold.ts): the last one, or from a little before it the first of a bout or the start of an attack, for which
+     the ranks shoulder arms; undefined — nothing for long */
   private fired(p: Part, sec: number): number | undefined {
-    for (let t = this.beat(p, sec), n = Math.round((t - p.seed * VOLLEY) / VOLLEY); t > sec - 34 * VOLLEY; t -= VOLLEY, n--) if (this.fires(p, n)) return t;
-    return undefined;
+    const now = this.beat(p, sec), before = 1 - VOLLEY_AT.ready;
+    for (let t = now; t > sec - VOLLEY_AT.over - VOLLEY_AT.late - 2; t -= VOLLEY) if (this.shot(p, t)) return t;
+    if (now + VOLLEY - sec < before && this.shot(p, now + VOLLEY)) return now + VOLLEY;
+    return this.waves.get(p)?.find((q) => q.at > sec && q.at - sec < before)?.at ?? this.strikes.get(p)?.find((q) => q.at > sec && q.at - sec < before)?.at;
   }
   /* the battalion's volleys whose smoke still hangs: one cloud along its front for each, where it stood then */
   private volleys(p: Part, home: { x: number; z: number; yaw: number }, sec: number, out: Emission[]): void {
@@ -1430,7 +1450,7 @@ export class Army {
       const fx = Math.sin(yaw), fz = -Math.cos(yaw);
       out.push({ t, x: x + fx * 1.5, y: this.g.heightAt(x, z) + 1.5, z: z + fz * 1.5, yaw, width: p.front, count: 14, size: 4.5, life, push: 2.5 });
     };
-    for (let t = this.beat(p, sec); t > sec - life; t -= VOLLEY) if (this.fires(p, Math.round((t - p.seed * VOLLEY) / VOLLEY)) && !this.away(p, t)) cloud(t, home.x, home.z, home.yaw);
+    for (let t = this.beat(p, sec); t > sec - life; t -= VOLLEY) if (this.shot(p, t)) cloud(t, home.x, home.z, home.yaw);
     for (const q of this.waves.get(p) ?? []) {
       if (sec < q.at || sec > q.to + life) continue;
       let from = q.at;
@@ -1524,7 +1544,9 @@ export class Army {
          its flank man: the flank company's skirmishers stand loose about him, and one must be able to walk up to the man (F-36) */
       const lx = near ? c * (near.x - pose.x - ox) + sn * (near.z - pose.z - oz) : 0;
       const men = want === 'gun' ? Array.from({ length: alive }, (_, k) => k) : near ? frontMen(form, alive, lines, lx) : [0];
-      for (const m of men) {
+      for (const k of men) {
+        /* L-90: one who has lost his headgear has none to lend: the man after him */
+        let m = k; if (want !== 'gun') while (m + 1 < alive && marksOf(seedOf(part.row, m), pose.fought ?? 0).hatless) m++;
         const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
         const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seedOf(part.row, m), spec.kind === 'horse'), ax = sx + w.x, az = sl.z + w.z;
         const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * ax - sn * az, z = on ? on.z : pose.z + oz + sn * ax + c * az;

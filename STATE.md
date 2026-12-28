@@ -18,6 +18,29 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v343 (28 Dec 2026): ChronoGlobe — P-15, the person near by: one set for any scene of any era** (lane «Портреты», Claude;
+  branch `claude/P-15-near`; the coordinator looked at the shots twice and said merge). Near by, every grown man and woman has a
+  living head from the MakeHuman traits (CC0): women their own head, beards and moustaches laid on the new face, under a kerchief
+  the face goes under the cloth. The new neck reaches our neck's foot by itself (a strip from its cut), ours gives way: no teeth, gaps
+  or second skin at an open collar, a tall man's too (the strip's foot had been divided by the figure's height). A soft shadow under
+  the jaw instead of a black rim; the nape is no longer tinted as the mouth's inside at the same height (in `faces.ts` and in the four
+  baked heads, rebuilt by `tools/gen_heads.py`); the brow goes under a hat; our hair shows behind the ear, and a woman's ears go under
+  her hair. Four calm looks and each head carried its own way. Wet cloth (`room/wet.ts`, only with `buildPeople(…, { wet: true })`):
+  twice as dark, a matt sheen, an uneven line, clinging to the legs. A head is built in 27 ms (was 51), in two halves, only when the
+  browser is idle. Without a GPU: walking at Fili p95 8.1 ms (main 6.8), at Tarutino 9.0–9.2 ms (main 9.6). Tests 3232 of 3232.
+  Shots: `shots/portraits/p15-r3-*.jpg`. Left: hard hair edge at the temples, Kutuzov's grey hair a cap from behind (L-62's hair),
+  a faint dark line along some women's jaws. Next: P-16, skin maps like the courier's, soft hair, different features.
+- **v342 (28 Dec 2026): ChronoGlobe — D-74, a field's first frame drawn unseen behind the haze** (lane «Скорость и код», Claude;
+  code `a9978f30`, docs `a4d17bf9`). Post.dry draws one frame into the pass's own target before the field is ready; the rings of finds
+  wait for their program (GroundWorld.warm); the showcase waits for Moscow's ground itself (it had counted the way in as the walk).
+  Without a GPU: Borodino on foot, the longest entry frame 1668 → 55 ms; Moscow 1812, 2194 → 1356 ms, the longest walking frame 79 → 27 ms.
+- **v341 (28 Dec 2026): ChronoGlobe — L-90, the marks of the road and the fight on a man** (codex-opus; code `94ca7b3d`…`73ce0159`, docs `d025f9b8`; the author: «Это не роботы а реальные люди»). `field3d/shared/worn.ts marksOf()` gives each man his own dust (mud from November to March), bleached cloth, whitening gone grey and powder on the mouth, the hands and the cuffs; a few have lost their headgear, a few wear a bandage. Powder comes with the minutes his unit has been in the fire (`army.ts fought()`) and never goes. The dress keeps the plate's colours under it, near and far. A bare head has hair of its own, also when the viewer has taken the shako. Who and how many is ours, and the field's notes say so; the dust at Smolensk has its witness (Faber du Faur, 1895, p. 85). `tests/worn.test.ts`, `audit/2026-12-28/l90-road.*`. The shore test takes a scene at a time (one long test ran out of its minute beside a build).
+- **v340 (28 Dec 2026): ChronoGlobe — D-72, the Moscow walk without a hitch; with Z-6, the inspector's third pass (PR 46)**
+  (lane «Скорость и код», Claude; code `7fabc4bd`, Z-6's commits up to `b19b0ccf`, docs `9011a41b`; the author: «Да, вливаем PR 46»).
+  The field now waits for the trees round the walker before it makes its programs, hands every loaded picture of its materials to the
+  GPU before it is ready, and compiles an empty draw of each kind the crowd and the streets' life make later. Without a GPU, Moscow
+  1812: the longest walking frame 2578 ms → 261 ms (the field's first frame, 3 s → 0.35 s), the longest entry frame 2.2–2.6 s → 30–35 ms.
+- **v339 (28 Dec 2026): ChronoGlobe — L-89, the musket in the soldier's hands** (codex-opus; code `aa59112e`…`34ecf5f0`, docs `b749b725`; the author: «Это не роботы а реальные люди»). `field3d/shared/hold.ts` says for a second and a man which hold his musket is in, from which it comes and how far along (`restAt`, `volleyAt`, `roundAt`; the same in the shader, `HOLD_GLSL`); `crowd.ts` moves the arms and the musket between the two. Those who wait hold it four ways and each shifts it in his own minute; a battalion shoulders arms before a bout of fire (`army.ts fired()`), then levels, fires, primes at the hip, bites the cartridge, rams, each at his own pace. The flash of a musket and of a gun is a torn flame, not a box; the chest turns over the hips. The holds at rest and the seconds of each step are ours, and the field's notes say so. `tests/hold.test.ts` (no swap between two frames, the shader and the page agree), `audit/2026-12-28/l89-hands.*`.
 - **v338 (28 Dec 2026): ChronoGlobe — D-66, the walk goes onto the grounds of Petersburg, Smolensk, Paris and Austerlitz**
   (lane «Скорость и код», Claude; code `03bb7667`, docs `29cce997`). `tools/demo-walk.mjs` opens each ground by its address, waits for
   it to be ready and draw, goes back to the globe and checks the GPU memory; a shader that does not compile fails the step (on 24 Dec

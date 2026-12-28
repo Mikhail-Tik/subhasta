@@ -17,6 +17,9 @@ import { Later, fetchRetry } from '../core/retry';
 const L1 = { cols: 8, rows: 4, px: 512 };   // level 1: 45° tiles of the 4096 × 2048 earth
 const MARGIN = 16;              // px of a tile's own level round each tile of levels 1 to 6
 const FADE_S = 0.45;
+// At most four decoded tiles (9 MiB) between globe frames, even while
+// the 1:1 view borrows the WebGL context and stops drawing the globe.
+const READ_AHEAD = 4;
 /** Under this distance of the camera (km) level 1's detail tells on the screen. */
 const NEAR_KM = { high: 20000 };
 /** Levels 2–6: 45° / 2^k a tile, 512 px; the places for them in one picture (desktop, light device). */
@@ -105,6 +108,7 @@ export class Earth {
   private readonly tiles = new Map<string, Tile>();
   private last = 0;
   private changed = false;
+  private reading = 0;
   private readonly v = new THREE.Vector3();
   private readonly d = new THREE.Vector3();
 
@@ -201,6 +205,7 @@ export class Earth {
     for (const t of this.tiles.values()) {
       if (t.level !== 1 || t.px.w === 0) continue;   /* the fine tiles below; a hillshade-only tile is never drawn */
       t.want = seen.has(t.key) && distanceKm < NEAR_KM.high;
+      if (!t.want && t.src) this.drop(t);
       if (t.want && !t.baked && this.open(t)) this.read(t);
       const goal = t.want && t.baked ? 1 : 0;
       if (t.fade !== goal) {
@@ -241,6 +246,7 @@ export class Earth {
     }
     for (const t of this.slots) {
       if (!t) continue;
+      if (!t.want && t.src) this.drop(t);
       if (t.want && !t.baked && this.open(t)) this.read(t);
       const goal = t.want && t.baked ? 1 : 0;
       if (t.fade !== goal) {
@@ -338,24 +344,29 @@ export class Earth {
     }, () => { this.fineAsked = false; this.listLater.failed(performance.now()); });   /* asked again later, not left at levels 0–1 */
   }
 
-  /** A wanted tile's picture is asked for, after the frame that wanted it is drawn (the first screen is weighed up to its first
-   *  frame); it is baked when it is in. */
+  /** Network completions never touch GL. Only a globe frame can bake a decoded
+   *  tile, after revisiting the camera's demand and the tile's atlas slot. */
   private read(t: Tile): void {
     if (t.src) { this.tryBake(t); return; }
-    if (t.reading || !this.open(t)) return;
+    if (t.reading || this.reading >= READ_AHEAD || !this.open(t)) return;
+    this.reading++;
     t.failed = false;
     t.reading = true;
     const url = t.level === 1 ? `${this.base}globe/1/${t.c}_${t.r}.jpg` : `${this.base}globe/fine/${t.level}/${t.c}_${t.r}.jpg`;
     void Promise.resolve().then(() => load(url)).then((tex) => {
+      this.reading--;
       t.reading = false;
-      if (t.level >= 2 && !this.tiles.has(t.key)) { free(tex); return; }   /* forgotten on the way */
-      t.src = tex;
-      if (t.want && !t.baked) this.tryBake(t);
-      if (!t.baked) this.release(t);
+      if (this.tiles.get(t.key) !== t) { free(tex); return; }
+      if (t.want && !t.baked) t.src = tex;
+      else free(tex);
       this.changed = true;
       t.later?.done();
     }, (e: unknown) => {
-      t.reading = false; t.failed = true;
+      this.reading--;
+      t.reading = false;
+      if (this.tiles.get(t.key) !== t) return;
+      this.changed = true;
+      t.failed = true;
       (t.later ??= new Later()).failed(performance.now());   /* a dropped connection: tried again later, never given up for the session */
       if (t.later.tries === 1) console.warn(`Плитка рельефа ${t.key} не загрузилась, пробую ещё раз.`, e);
     });
@@ -370,12 +381,9 @@ export class Earth {
     const step: [number, number] = t.level === 1 ? [1 / 4096, 1 / 2048] : [1 / cols, 1 / rows];
     this.bake(target, t.px, t.src, t.src, [m, 0.5 + mh, 1 - m, 1 - mh], t.world, ext(t.world), [0, 0, 1, 0.5], [1 / w, 1 / h], 2.2, step);
     t.baked = true;
-    this.release(t);
+    this.drop(t);
     this.changed = true;
     if (t.level >= 2) this.writeSlots();
-  }
-  private release(t: Tile): void {
-    if (t.src) { free(t.src); t.src = null; }
   }
   private clear(t: Tile): void {
     if (this.high) this.draw(this.high, t.px, this.clearMat);
@@ -437,7 +445,7 @@ export class Earth {
   dispose(): void {
     for (const t of this.targets) t.dispose();
     this.targets = [];
-    for (const t of this.tiles.values()) t.src?.dispose();
+    for (const t of this.tiles.values()) this.drop(t);
     this.tiles.clear();
     this.fadeHigh.dispose();
     this.slots = [];

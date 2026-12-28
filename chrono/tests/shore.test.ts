@@ -85,11 +85,10 @@ describe('a river on the face of a meadow', () => {
 });
 
 describe('the scenes', () => {
-  it('the banks and seams are drawn with the ground they belong to: not one draw call more in any scene', async () => {
-    for (const [id, load] of Object.entries(ROOM_SCENES)) {
-      const s: RoomScene = await load(), count = (scene?: RoomScene): number => { const f = buildFabric(s.fabric, false, s.view ?? 'city', undefined, scene); let n = 0; f.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) n++; }); f.dispose(); return n; };
-      expect(count(s), id).toBe(count());
-    }
+  /* a scene to a test: each has its own time (all in one took 42 s of its 60 alone, and more than 60 beside a build) */
+  it.each(Object.keys(ROOM_SCENES))('%s: the banks and seams are drawn with the ground they belong to: not one draw call more', async (id) => {
+    const s: RoomScene = await ROOM_SCENES[id as keyof typeof ROOM_SCENES](), count = (scene?: RoomScene): number => { const f = buildFabric(s.fabric, false, s.view ?? 'city', undefined, scene); let n = 0; f.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) n++; }); f.dispose(); return n; };
+    expect(count(s), id).toBe(count());
   }, 60000);
   it('no palace garden, harbour or embankment is changed; the open banks stay within their weight', async () => {
     for (const [id, load] of Object.entries(ROOM_SCENES)) {

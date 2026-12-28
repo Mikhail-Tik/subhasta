@@ -29,6 +29,8 @@ import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
+import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
+import { HOLD_GLSL } from './shared/hold';
 import { extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
@@ -105,6 +107,8 @@ export interface UnitPose {
   volley?: number;
   /** the length of a step at this gait, when it is not the unit's usual pace (a horse at the trot, at the gallop) */
   stride?: number;
+  /** L-90: how much of the day's fire it has behind it, 0…1 (shared/worn.ts powderAfter()) */
+  fought?: number;
   /** each man in his own step (the route step), not in the cadence of the ranks */
   free?: boolean;
   /** L-77: how far the ranks have lost their dressing, and how far the body has come apart, 0…1 (drill.ts stray()) */
@@ -160,7 +164,7 @@ const BARE = /* glsl */ `
 attribute float worn;
 uniform vec4 uBare;
 bool isBare(vec4 s) { return uBare.w > 0.5 && abs(s.x - uBare.x) < 0.5 && abs(s.y - uBare.y) < 0.5; }
-bool goneFrom(bool bare) { return worn < -0.5 ? !(bare && uBare.z < 1.5) : bare && worn > 0.5 && (abs(worn - uBare.z) < 0.5 || (abs(uBare.z - ${WORN.carried.toFixed(1)}) < 0.5 && abs(worn - ${WORN.bayonet.toFixed(1)}) < 0.5)); }
+bool goneFrom(bool bare, bool lost) { return worn < -0.5 ? !(lost || bare && uBare.z < 1.5) : lost && abs(worn - ${WORN.headgear.toFixed(1)}) < 0.5 || bare && worn > 0.5 && (abs(worn - uBare.z) < 0.5 || (abs(uBare.z - ${WORN.carried.toFixed(1)}) < 0.5 && abs(worn - ${WORN.bayonet.toFixed(1)}) < 0.5)); }
 `;
 
 /* ───────── the shared GLSL: a unit's row, a man's place in it, the ground under him ───────── */
@@ -179,7 +183,9 @@ float slotCode(vec4 s) { return floor(s.w / 10.0 + 0.01); }
    coat goes by the horse (its seed) alone and is one at every distance, alive and fallen; w — how dark its legs are */
 vec4 coatOf(float seed);
 float hash11(float p) { p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
-vec4 coatOf(float seed) {
+/* L-90: how long the unit has been in the fire, 0…1 (it shares a number with the free step); what the road and the fight have left on a man (shared/worn.ts) */
+float foughtOf(int row) { float w = U(4, row).w; return (w > 0.5 ? w - 1.0 : w) * 2.5; }
+${HAIR_GLSL}${WORN_GLSL}vec4 coatOf(float seed) {
   float h = hash11(seed * 43.1), t = 0.88 + 0.24 * hash11(seed * 17.9);
   if (h < 0.4) return vec4(vec3(0.3, 0.185, 0.12) * t, 0.92);
   if (h < 0.62) return vec4(vec3(0.19, 0.13, 0.095) * t, 0.9);
@@ -207,7 +213,7 @@ vec4 manOf(float seed, float part, vec2 tint) {
   if (tint.y > ${(OWN_SASH - 0.5).toFixed(1)} && tint.y < ${(OWN_SASH + 0.5).toFixed(1)}) { float h = hash11(seed * 43.7); return vec4((h < 0.3 ? vec3(0.36, 0.13, 0.1) : h < 0.46 ? vec3(0.17, 0.2, 0.27) : h < 0.68 ? vec3(0.31, 0.24, 0.17) : h < 0.78 ? vec3(0.2, 0.25, 0.18) : vec3(0.52, 0.47, 0.39)) * (0.85 + 0.3 * hash11(seed * 11.9)), 1.0); }
   if (part < ${P.hide - 0.5} || part > ${P.hide + 0.5}) return vec4(0.0);
   float h = hash11(seed * 73.7), t = 0.85 + 0.3 * hash11(seed * 11.9);
-  return vec4((h < 0.3 ? vec3(0.13, 0.095, 0.075) : h < 0.62 ? vec3(0.23, 0.155, 0.105) : h < 0.82 ? vec3(0.36, 0.25, 0.16) : h < 0.94 ? vec3(0.52, 0.4, 0.26) : vec3(0.47, 0.45, 0.43)) * t, 1.0);
+  return vec4(hairOf(h) * t, 1.0);
 }
 /* the beard's sheet, sunk under the skin of a man who has none */
 vec3 shaven(vec3 p, vec3 n, float mark, float seed) { return abs(mark - ${BEARD.toFixed(1)}) < 0.5 && hash11(seed * 19.7) > ${BEARDED.toFixed(2)} ? p - n * 0.05 : p; }
@@ -562,6 +568,7 @@ varying float vPart;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
+varying vec4 vWorn;
 varying vec4 vNap;
 
 void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
@@ -577,11 +584,55 @@ vec3 armTo(vec3 d, float side, bool low) {
   float bend = PI - acos(clamp((U * U + F * F - D * D) / (2.0 * U * F), -1.0, 1.0));
   return vec3(atan(-to.y, -to.x) - acos(clamp((U * U + D * D - F * F) / (2.0 * U * D), -1.0, 1.0)), bend, atan(q, d.x) - atan(-h, x0));
 }
+${HOLD_GLSL}
+/* where the butt is, how the musket leans forward, aside, and is turned about its barrel, how the chest turns; how far up the hands hold it */
+void holdOf(float m, float seed, out vec3 mt, out vec4 q, out vec2 g) {
+  q = vec4(0.0); g = vec2(0.0);
+  float a = hash11(seed * 7.7) - 0.5, b = hash11(seed * 8.8) - 0.5;
+  if (m < 0.5) { mt = vec3(-0.25, 0.8, -0.04); q = vec4(0.16 + a * 0.07, -0.08 + b * 0.05, 0.0, 0.0); }
+  else if (m < 1.5) { mt = vec3(0.13, 1.0, 0.2); q = vec4(-1.33, 0.0, PI, 0.4); g = vec2(0.72, 0.39); }
+  else if (m < 2.5) { mt = vec3(0.115, 1.41, 0.0); q = vec4(-1.53, 0.0, PI, 0.62); g = vec2(0.66, 0.39); }
+  else if (m < 3.5) { mt = vec3(0.0, 0.02, -0.26); q.x = -0.07; g.x = 1.02; }
+  else if (m < 4.5) { mt = vec3(0.275 + 0.03 * b, 0.02, -0.06 + 0.05 * a); q.x = 0.04 + (hash11(seed * 6.6) - 0.5) * 0.08; g.y = 0.92 + 0.12 * a; }
+  else if (m < 6.5) { mt = vec3(0.21, 0.98, -0.22); q.xy = vec2(0.62 + 0.12 * a, 0.1); g.y = 0.05; }
+  else if (m < 8.5) { mt = vec3(0.3, 0.5, 0.06); q.xy = vec2(0.08, -0.06); g.y = m < 7.5 ? 0.42 : 0.0; }
+  else if (m < 9.5) { mt = vec3(0.03 + 0.08 * b, 0.02, -0.3 + 0.04 * a); q.xy = vec2(-0.02, 0.05 * a); g = vec2(1.17, 1.24) + 0.04 * a; }
+  else if (m < 10.5) { mt = vec3(-0.165, 0.74, -0.13); q.xy = vec2(0.1 + 0.05 * a, -0.05 + 0.04 * b); }
+  else { mt = vec3(0.19, 0.93, 0.14); q = vec4(-1.12 + 0.12 * a, 0.12, PI, 0.45); g = vec2(0.72, 0.0); }
+}
+/* what the arms do in a hold m, the musket being where it is: the swing, the bend, the turn aside of each */
+void armsOf(float m, vec2 g, vec3 mt, float ma, float mr, float ram, float swing, float work, vec3 toL, vec3 toR, out vec3 aL, out vec3 aR, out bool lowL, out bool lowR) {
+  aL = vec3(-swing * 0.4, 0.15, 0.0); aR = vec3(-swing * 0.45, 0.2 + abs(swing) * 0.2, 0.0); lowL = lowR = true;
+  if (m < 0.5) aL = armTo(vec3(-0.262, 0.835, -0.045) - toL, -1.0, true);
+  else if (m > 4.5 && m < 5.5) { aL.xy = vec2(0.75 + work * 0.25, 0.6); aR.xy = vec2(0.75 - work * 0.25, 0.6); }
+  else if (m > 9.5 && m < 10.5) { lowL = false; aL = armTo(vec3(0.0, 1.14, -0.215) - toL, -1.0, false); }
+  if (g.x > 0.0) { lowL = false; aL = armTo(rz(rx(vec3(0.0, g.x, 0.0), ma), mr) + mt + (m > 2.5 && m < 10.5 ? vec3(-0.03, 0.0, 0.01) : vec3(-0.012, -0.034, 0.0)) - toL, -1.0, false); }
+  if (g.y > 0.0) { lowR = m > 3.5 && m < 8.5; aR = armTo(rz(rx(vec3(0.0, g.y, 0.0), ma), mr) + mt + vec3(0.028, -0.008, 0.0) - toR, 1.0, lowR); }
+  /* loading: the powder goes in, the right hand drives the charge down the barrel and comes up again */
+  if (m > 2.5 && m < 3.5) {
+    float r = 0.03 + smoothstep(9.0, 9.6, ram) * (1.0 - smoothstep(14.6, 15.2, ram)) * (0.1 * sin(ram * 3.4) + 0.03);
+    lowR = false; aR = armTo(rz(rx(vec3(0.0, 1.47 + r, 0.0), ma), mr) + mt + vec3(0.026, 0.0, 0.0) - toR, 1.0, false);
+  }
+  /* the cartridge from the pouch behind the right hip, to the teeth, to the pan */
+  if (m > 10.5) {
+    vec3 h = mix(vec3(0.27, 0.98, 0.1), vec3(0.03, 1.55, -0.13), smoothstep(3.9, 4.5, ram));
+    h = mix(h, rz(rx(vec3(0.0, 0.4, 0.0), ma), mr) + mt + vec3(0.03, 0.05, 0.0), smoothstep(5.0, 5.6, ram));
+    lowR = false; aR = armTo(h - toR, 1.0, false);
+  }
+}
+/* a vertex of the arm: bent at the elbow, swung from the shoulder, turned aside (hanging) or about the upright (reaching), carried with the chest */
+void arm(inout vec3 p, inout vec3 n, bool fore, bool left, vec3 from, vec3 to, vec3 turn, bool low) {
+  if (fore) limb(p, n, left ? vec3(${JOINT.elbowL[0]}, ${JOINT.elbowL[1]}, 0.0) : vec3(${JOINT.elbowR[0]}, ${JOINT.elbowR[1]}, 0.0), turn.y);
+  limb(p, n, from, turn.x);
+  if (low) limbZ(p, n, from, turn.z); else limbY(p, n, from, turn.z);
+  p += to - from;
+}
 
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
   bool bare = isBare(aSlot);
-  if (goneFrom(bare) || !place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  vec4 marks = marksOf(aSlot.z, foughtOf(int(aSlot.x + 0.5)));
+  if (goneFrom(bare, marks.w > 9.5) || !place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int row = int(aSlot.x + 0.5);
   vec4 u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u6 = U(6, row);
   float gait = u2.x, seed = aSlot.z;
@@ -627,34 +678,34 @@ void main() {
   if (!goes) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
   float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
 
-  /* what the musket does: 0 shoulder, 1 levelled for the charge, 2 raised to fire, 3 loading, 4 ordered (butt on the ground),
-     5 none (a gunner), 6 on the right shoulder (the route step), 7 slung at the trail */
-  float carry = hash11(seed * 2.9);
-  float mp = run || melee ? 1.0 : gait > 5.5 && gait < 6.5 ? 4.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0;
-  if (u4.w > 0.5 && unitWalks && !run) mp = carry < 0.55 ? 0.0 : carry < 0.85 ? 6.0 : 7.0;
-  float flash = 0.0, ram = 0.0;
-  if (gait > 3.5 && gait < 4.5) {
+  /* what the musket does (shared/hold.ts): from which hold he brings it to which, and how far along he is — 0 shoulder, 1 levelled for the charge,
+     2 raised to fire, 3 loading, 4 ordered (butt on the ground), 5 none (a gunner), 6 on the right shoulder (the route step), 7 slung at the trail,
+     8 none (the viewer has it), 9 both hands on the muzzle, 10 in the crook of the arm, 11 at the hip, priming; ram — the second of the drill he is at */
+  float carry = hash11(seed * 2.9), flash = 0.0, ram = 0.0;
+  vec3 hd = vec3(run || melee ? 1.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0); hd.z = 1.0;
+  if (gait > 5.5 && gait < 6.5) hd = restAt(uTime, seed, false);
+  else if (u4.w > 0.5 && unitWalks && !run) hd = restAt(uTime, seed, true);
+  else if (gait > 3.5 && gait < 4.5) {
     float tau = uTime - u3.w - hash11(seed * 3.1) * 0.35 - rank * 0.08;
-    if (tau < 0.0 || tau > 17.0) mp = 0.0;
-    else if (tau < 2.4) { mp = 2.0; flash = smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.36, tau)); }
-    else { mp = 3.0; ram = sin(tau * 3.4); }
-  }
-  if (gait > 6.5 && gait < 7.5) {
+    hd = volleyAt(tau, seed);
+    flash = smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.36, tau)); ram = paceOf(tau, seed);
+  } else if (gait > 6.5 && gait < 7.5) {
     /* a skirmisher's round: aim and fire, load, stand ready, move on */
     float P = max(u6.x, 10.0), c = mod(uTime + hash11(seed * 4.7) * P, P);
-    if (walking > 0.5) mp = 7.0;
-    else if (c < 2.4) { mp = 2.0; flash = smoothstep(1.2, 1.24, c) * (1.0 - smoothstep(1.24, 1.36, c)); }
-    else if (c < 20.0) { mp = 3.0; ram = sin(c * 3.4); }
-    else mp = carry < 0.5 ? 0.0 : 6.0;
+    hd = roundAt(c, P, seed);
+    flash = smoothstep(1.2, 1.24, c) * (1.0 - smoothstep(1.24, 1.36, c)); ram = c;
   }
   /* who runs for himself does not level his musket: he has it in his hand (L-77); a wounded man trails his, who leads him has it on his shoulder */
-  if (gAlone > 0.35 && unitWalks) mp = mp > 0.5 && mp < 1.5 ? 7.0 : mp;
-  if (gait > 2.1 && gait < 2.4) mp = carry < 0.7 ? 7.0 : 6.0;
-  if (gLed > 0.5) { mp = gLed < 1.5 ? 7.0 : gLed < 2.5 ? 0.0 : 7.0; flash = 0.0; ram = 0.0; }
+  float one = -1.0;
+  if (gAlone > 0.35 && unitWalks && run) one = 7.0;
+  if (gait > 2.1 && gait < 2.4) one = carry < 0.7 ? 7.0 : 6.0;
+  if (gLed > 0.5) one = gLed < 1.5 ? 7.0 : gLed < 2.5 ? 0.0 : 7.0;
   /* a sergeant in the rank of file closers carries his musket in the right arm and does not fire (1791, p. 9) */
-  if (slotKind(aSlot) > 3.5 && !run) { mp = 6.0; flash = 0.0; ram = 0.0; }
+  if (slotKind(aSlot) > 3.5 && !run) one = 6.0;
   /* his musket is in the viewer's hand: his own hang free */
-  if (bare && abs(uBare.z - ${WORN.carried.toFixed(1)}) < 0.5) { mp = 8.0; flash = 0.0; ram = 0.0; }
+  if (bare && abs(uBare.z - ${WORN.carried.toFixed(1)}) < 0.5) one = 8.0;
+  if (one >= 0.0) { hd = vec3(one, one, 1.0); flash = 0.0; ram = 0.0; }
+  float mp = hd.y;
   /* a gunner at work: arms forward, swinging with the loading */
   float work = gait > 4.5 && gait < 5.5 ? sin((uTime - u3.w) * 2.2 + seed * 6.0) : 0.0;
 
@@ -678,31 +729,27 @@ void main() {
   /* The musket, modelled upright with its butt at the origin: where the butt is (mt), how it leans forward (ma) and aside (mr); the hands go
      to it, at gL and gR along it. The chest turns half right (twist) where the drill has a man bring his left hand far forward. */
   bool off = slotKind(aSlot) > 2.5 && slotKind(aSlot) < 3.5;
-  vec3 mt; float ma, mr = 0.0, twist = 0.0, gL = 0.0, gR = 0.0;
-  if (mp < 0.5) { ma = 0.16 + (hash11(seed * 7.7) - 0.5) * 0.07; mt = vec3(-0.25, 0.8, -0.04); mr = -0.08 + (hash11(seed * 8.8) - 0.5) * 0.05; }
-  else if (mp < 1.5) { ma = -1.33; mt = vec3(0.13, 1.0, 0.2); twist = 0.4; gL = 0.72; gR = 0.39; if (melee) { mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); ma += 0.12 * thrust; mr = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust); /* who stands behind holds it up, over his comrades */ if (rank > 0.5) { ma += 0.5; mt.y += 0.06; } } }
-  else if (mp < 2.5) { ma = -1.53; mt = vec3(0.115, 1.41, 0.0); twist = 0.62; gL = 0.66; gR = 0.39; }
-  else if (mp < 3.5) { ma = -0.07; mt = vec3(0.0, 0.02, -0.26); gL = 1.02; }
-  else if (mp < 4.5) { ma = 0.04 + (hash11(seed * 6.6) - 0.5) * 0.08; mt = vec3(0.275, 0.02, -0.06); gR = 0.92; }
-  else if (mp < 6.5) { ma = 0.62; mt = vec3(0.21, 0.98, -0.22); mr = 0.1; gR = 0.05; }
-  else { ma = 0.08; mt = vec3(0.3, 0.5, 0.06); mr = -0.06; gR = mp < 7.5 ? 0.42 : 0.0; }
+  vec3 mt; vec4 mq; vec2 grip; holdOf(hd.y, seed, mt, mq, grip);
+  bool turns = hd.z < 1.0 && hd.x != hd.y && !off; vec2 gripA = grip;
+  if (turns) { vec3 t0; vec4 q0; holdOf(hd.x, seed, t0, q0, gripA); mt = mix(t0, mt, hd.z); mq = mix(q0, mq, hd.z); }
+  if (melee && mp > 0.5 && mp < 1.5) {
+    mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); mq.x += 0.12 * thrust; mq.y = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust);
+    if (rank > 0.5) { mq.x += 0.5; mt.y += 0.06; }   // who stands behind holds it up, over his comrades
+  }
+  float ma = mq.x, mr = mq.y, twist = mq.w;
   /* arms, by what the hands are doing: the swing, the bend, the turn aside */
   float swing = goes ? (fR.x - fL.x) / max(d, 0.1) : 0.0;
-  vec3 aL = vec3(-swing * 0.4, 0.15, 0.0), aR = vec3(-swing * 0.45, 0.2 + abs(swing) * 0.2, 0.0);
+  vec3 aL, aR, aL0, aR0;
   vec3 sL = vec3(${JOINT.shoulderL[0]}, ${JOINT.shoulderL[1]}, 0.0), sR = vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0);
   /* (as if the shoulders had turned already) */
   vec3 toL = ry(sL, twist), toR = ry(sR, twist);
-  bool lowL = true, lowR = true;
-  if (mp < 0.5) aL = armTo(vec3(-0.262, 0.835, -0.045) - toL, -1.0, true);
-  else if (mp > 4.5 && mp < 5.5) { aL.xy = vec2(0.75 + work * 0.25, 0.6); aR.xy = vec2(0.75 - work * 0.25, 0.6); }
-  if (gL > 0.0) { lowL = false; aL = armTo(rz(rx(vec3(0.0, gL, 0.0), ma), mr) + mt + (mp > 2.5 ? vec3(-0.03, 0.0, 0.01) : vec3(-0.012, -0.034, 0.0)) - toL, -1.0, false); }
-  if (gR > 0.0) { lowR = mp > 3.5; aR = armTo(rz(rx(vec3(0.0, gR, 0.0), ma), mr) + mt + vec3(0.028, -0.008, 0.0) - toR, 1.0, lowR); }
+  bool lowL = true, lowR = true, lowL0 = true, lowR0 = true;
+  armsOf(hd.y, grip, mt, ma, mr, ram, swing, work, toL, toR, aL, aR, lowL, lowR);
+  if (turns) armsOf(hd.x, gripA, mt, ma, mr, ram, swing, work, toL, toR, aL0, aR0, lowL0, lowR0);
   /* the first man of a gun's crew works the rammer with both hands */
   bool rams = mp > 4.5 && mp < 5.5 && !off && mod(aSlot.y, max(u4.y, 1.0)) < 0.5;
   vec3 rt = vec3(0.1, 0.24, -0.06); float ra = 0.22 + 0.14 * work;
   if (rams) { lowL = lowR = false; aR = armTo(rx(vec3(0.0, 0.8, 0.0), -ra) + rt + vec3(0.02, 0.0, 0.0) - toR, 1.0, false); aL = armTo(rx(vec3(0.0, 1.02, 0.0), -ra) + rt - vec3(0.024, 0.0, 0.0) - toL, -1.0, false); }
-  /* loading: the right hand drives the charge down the barrel and comes up again */
-  if (mp > 2.5 && mp < 3.5) { lowR = false; aR = armTo(rz(rx(vec3(0.0, 1.5 + 0.11 * ram, 0.0), ma), mr) + mt + vec3(0.026, 0.0, 0.0) - toR, 1.0, false); }
   /* an officer: the sword at the carry, its blade against the right shoulder; raised and pointed forward at the charge; the left
      hand by the scabbard (the carriage is ours: the plates and the regulation's pages we hold do not draw it) */
   float sw = 0.36;
@@ -715,15 +762,14 @@ void main() {
   if (gLed > 0.5 && gLed < 1.5) { lowL = false; aL = armTo(vec3(-0.42, 1.47, 0.05) - toL, -1.0, false); }
   else if (gLed > 1.5 && gLed < 2.5) { lowR = true; aR = armTo(vec3(0.34, 1.05, 0.12) - toR, 1.0, true); }
   bool armL = b == ${B.upperArmL} || b == ${B.foreArmL}, armR = b == ${B.upperArmR} || b == ${B.foreArmR};
-  if (b == ${B.foreArmL}) limb(p, n, vec3(${JOINT.elbowL[0]}, ${JOINT.elbowL[1]}, 0.0), aL.y);
-  if (b == ${B.foreArmR}) limb(p, n, vec3(${JOINT.elbowR[0]}, ${JOINT.elbowR[1]}, 0.0), aR.y);
   if (armL || armR) {
-    vec3 from = armL ? sL : sR, turn = armL ? aL : aR;
-    limb(p, n, from, turn.x);
-    if (armL ? lowL : lowR) limbZ(p, n, from, turn.z); else limbY(p, n, from, turn.z);
-    p += (armL ? toL : toR) - from;
+    vec3 from = armL ? sL : sR, to = armL ? toL : toR, p0 = p, n0 = n; bool fore = b == ${B.foreArmL} || b == ${B.foreArmR};
+    arm(p, n, fore, armL, from, to, armL ? aL : aR, armL ? lowL : lowR);
+    /* between two holds the arm goes from the one to the other, both on the musket where it is now */
+    if (turns) { arm(p0, n0, fore, armL, from, to, armL ? aL0 : aR0, armL ? lowL0 : lowR0); p = mix(p0, p, hd.z); n = normalize(mix(n0, n, hd.z) + 1e-5); }
   }
-  if (b == ${B.torso}) { p = ry(p, twist); n = ry(n, twist); }
+  /* the chest turns, the waist stays with the hips: the coat's hem does not cut into the trousers */
+  if (b == ${B.torso}) { float turn = twist * smoothstep(0.96, 1.12, p.y); p = ry(p, turn); n = ry(n, turn); }
   if (b == ${B.musket} && off) {
     vec3 e = vec3(${JOINT.elbowR[0]}, ${JOINT.elbowR[1]}, 0.0), sh = vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0);
     vec3 hand = rx(rx(vec3(${JOINT.elbowR[0]}, 0.83, -0.035) - e, aR.y) + e - sh, aR.x) + sh;
@@ -732,9 +778,14 @@ void main() {
     if (mp > 4.5 && mp < 5.5) { p *= 0.0; }
     else {
       bool fl = part > ${P.flash - 0.5} && part < ${P.flash + 0.5};
-      if (fl) p = vec3(0.0, 1.5, -0.036) + (p - vec3(0.0, 1.5, -0.036)) * vec3(1.4, 2.6, 1.4) * flash;
+      if (fl) {
+        /* the flame: narrow at the muzzle, torn open at the end, no two alike (the fragment thins it out) */
+        vec3 q = (p - vec3(0.0, 1.5, -0.036)) / 0.08; float far_ = q.y * 0.5 + 0.5, torn = hash11(dot(sign(q.xz), vec2(3.7, 7.9)) + seed * 90.0);
+        q.xz = r2(q.xz, seed * 40.0) * mix(0.022, 0.05 + 0.07 * torn, far_);
+        p = vec3(0.0, 1.5, -0.036) + vec3(q.x, far_ * (0.24 + 0.26 * torn), q.z) * flash;
+      }
       /* levelled, the barrel lies above the stock */
-      if (mp > 0.5 && mp < 2.5) { p.xz = -p.xz; n.xz = -n.xz; }
+      if (mq.z != 0.0) { p = ry(p, mq.z); n = ry(n, mq.z); }
       p = rz(rx(p, ma), mr) + mt; n = rz(rx(n, ma), mr);
     }
   }
@@ -769,6 +820,10 @@ void main() {
     p.y += bob;
     p.x += shift * 0.25 * (p.y > 0.8 ? 1.0 : 0.0);
   }
+  /* nor of one build: lean and stout, across the shoulders and through the body */
+  float stout = hash11(seed * 45.3) - 0.5;
+  p.x *= 1.0 + 0.1 * stout;
+  if (upper || b == ${B.root}) p.z *= 1.0 + 0.09 * stout;
   p *= tall;
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
@@ -778,6 +833,9 @@ void main() {
   vNap = vec4(position, float(b) + (tint.y > 4.5 ? floor(tint.y + 0.5) * 100.0 : 0.0));
   vFlash = flash;
   vTone = 0.9 + 0.2 * hash11(seed * 31.7);
+  vWorn = marks; if (gLed > 0.5 && gLed < 1.5 && marks.w < 0.5) vWorn.w = 3.0;
+  if (bare && uBare.z < 1.5 && marks.w < 9.5) vWorn.w += 10.0;
+  if (vWorn.w > 9.5 && b == ${B.head}) vWorn.z = hash11(seed * 73.7);   // on a bare head: which hair is his
   fadeOf(aSlot, at);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
@@ -799,11 +857,13 @@ varying float vPart;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
+varying vec4 vWorn;
 varying vec4 vNap;
 void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
-  if (goneFrom(isBare(aSlot)) || !place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  vec4 marks = marksOf(aSlot.z, foughtOf(int(aSlot.x + 0.5)));
+  if (goneFrom(isBare(aSlot), marks.w > 9.5) || !place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int row = int(aSlot.x + 0.5);
   vec4 u2 = U(2, row);
   float gait = u2.x, seed = aSlot.z;
@@ -883,6 +943,7 @@ void main() {
   vNap = b == ${B.torso} || b == ${B.head} || b >= ${B.upperArmL} && b <= ${B.foreArmR} ? vec4(position - vec3(0.0, 0.76, 0.05), float(b)) : vec4(position, float(b));
   vFlash = 0.0;
   vTone = 0.85 + 0.3 * hash11(seed * 31.7);
+  vWorn = marks; if (marks.w > 9.5 && b == ${B.head}) vWorn.z = hash11(seed * 73.7);
   fadeOf(aSlot, at);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
@@ -904,6 +965,7 @@ varying float vPart;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
+varying vec4 vWorn;
 varying vec4 vNap;
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
@@ -917,7 +979,12 @@ void main() {
   float firing = u2.x > 3.5 && u2.x < 4.5 && tau >= 0.0 ? 1.0 : 0.0;
   float flash = firing * (1.0 - smoothstep(0.0, 0.16, tau));
   float back = firing * (tau < 0.5 ? 1.15 * (1.0 - exp(-tau * 14.0)) : 1.15 * (1.0 - smoothstep(6.0, 11.0, tau)));
-  if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) { vec3 m = vec3(0.0, ${GUN.axis.toFixed(2)}, ${GUN.flash.toFixed(2)}); p = m + (p - m) * flash * 1.6; }
+  if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) {
+    /* the blast: as narrow as the bore at the muzzle, torn open a metre and more ahead, no two alike */
+    vec3 m = vec3(0.0, ${GUN.axis.toFixed(2)}, ${GUN.flash.toFixed(2)}), q = (p - m) / vec3(0.35, 0.35, 0.9); float ahead = -q.z, torn = hash11(dot(sign(q.xy), vec2(3.7, 7.9)) + aSlot.z * 90.0);
+    q.xy = r2(q.xy, aSlot.z * 40.0) * mix(0.07, 0.24 + 0.3 * torn, ahead);
+    p = m + vec3(q.xy, -ahead * (1.0 + 0.7 * torn)) * flash;
+  }
   /* the wheels roll with the way the gun has gone, and back with the recoil */
   /* limbered (trail first, the row's free flag): the wheels roll the other way */
   float dir = U(4, row).w > 0.5 ? -1.0 : 1.0, went = (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) + own;
@@ -927,8 +994,25 @@ void main() {
     vec3 c = vec3(0.0, r, low ? ${LIMBER.toFixed(2)} : 0.0);
     p = rx(p - c, a) + c; n = rx(n, a);
   }
-  /* the recoil moves the gun, not its limber and team standing behind it */
-  if (position.z < 4.5) p.z += back;
+  /* The axle behind the gun rests on a different slope. Fit one rigid frame to
+     the two contact patches and the ground along the pole, after wheel spin. */
+  if (position.z < 4.5) {
+    p.z += back;
+  } else {
+    const float axle = ${LIMBER.toFixed(2)}, track = ${GUN.track.toFixed(3)};
+    vec2 side = vec2(cos(yaw), sin(yaw)), behind = vec2(-side.y, side.x);
+    vec2 base = at.xz + axle * behind;
+    float left = ground(base - track * side), right = ground(base + track * side);
+    at.y = (left + right) * 0.5;
+    float roll = (right - left) / (2.0 * track);
+    float slope = (ground(base + 3.9 * behind) - at.y) / 3.9;
+    vec3 across = normalize(vec3(1.0, roll, 0.0));
+    vec3 up = normalize(vec3(-roll, 1.0, -slope));
+    mat3 frame = mat3(across, up, cross(across, up));
+    vec3 pivot = vec3(0.0, 0.0, axle);
+    p = pivot + frame * (p - pivot);
+    n = frame * n;
+  }
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
@@ -938,7 +1022,7 @@ void main() {
   vRow = u2.w;
   vNap = vec4(position, float(b));
   vFlash = flash;
-  vTone = 1.0;
+  vTone = 1.0; vWorn = vec4(0.0);
   vFade = 0.0; vFadeMode = 0.0;
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
@@ -962,6 +1046,7 @@ varying float vPart;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
+varying vec4 vWorn;
 varying vec4 vNap;
 void main() {
   if (worn < -0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // what the hat hides
@@ -1001,6 +1086,7 @@ void main() {
   vNap = vec4(position, float(b) + (tint.y > 4.5 ? floor(tint.y + 0.5) * 100.0 : 0.0));
   vFlash = 0.0;
   vTone = 0.82 + 0.15 * hash11(seed * 31.7);
+  vWorn = vec4(marksOf(seed, 0.5).xyz, 0.0);
   vFade = 0.0; vFadeMode = 0.0;
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
@@ -1008,7 +1094,9 @@ void main() {
 /* ───────── one surface for all of them ───────── */
 const FIGURE_FS = /* glsl */ `
 uniform sampler2D uPalette;
-uniform vec3 uSun;
+uniform vec4 uRoad;
+varying vec4 vWorn;
+${HAIR_GLSL}uniform vec3 uSun;
 uniform vec3 uSunColour;
 uniform vec3 uSky;
 uniform vec3 uGround;
@@ -1053,7 +1141,7 @@ void main() {
   /* cloth is not new: a little wear and dust from man to man */
   base *= vTone;
   vec3 n = normalize(vN);
-${napMain(B, P)}  float sun = max(dot(n, uSun), 0.0);
+${napMain(B, P)}${wornMain(B, P)}  float sun = max(dot(n, uSun), 0.0);
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
   /* sky light all round, the low sun on one side, a little light back from the ground on the shaded side; a soft dark at the
      feet, where the ground and the man's own body shade him */
@@ -1078,7 +1166,15 @@ ${napMain(B, P)}  float sun = max(dot(n, uSun), 0.0);
       col += wet * open * (light * pow(h, 120.0) * 0.9 + uSky * 0.35 * smoothstep(0.35, 0.9, reflect(-v, n).y));
     }
   }
-  if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
+  if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) {
+#ifdef NAP_GUN
+    float along = clamp((${GUN.flash.toFixed(2)} - vNap.z) / 0.9, 0.0, 1.0), grain = 5.0;
+#else
+    float along = clamp((vNap.y - 1.42) / 0.16, 0.0, 1.0), grain = 26.0;
+#endif
+    if (bayer4(gl_FragCoord.xy) > (1.25 - 1.15 * along) * (0.35 + 1.1 * npNoise(vW * grain))) discard;
+    col = mix(vec3(1.0, 0.92, 0.72) * 2.0, vec3(1.0, 0.5, 0.16) * 1.5, smoothstep(0.1, 0.8, along));
+  }
   col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -1156,6 +1252,7 @@ void main() {
 }`;
 const SPRITE_FS = /* glsl */ `
 uniform sampler2D uPalette;
+uniform vec4 uRoad;
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
 ${AIR_GLSL}
 uniform sampler2D uShade; uniform vec4 uHRect; uniform float uShadeOn;
@@ -1216,6 +1313,11 @@ void main() {
   }
   if (d > 0.0) discard;
   col *= vTone;
+  /* the dust of the road on him, as near the eye (shared/worn.ts): most below the knee, a little on the whole man */
+  if (vFlash <= 0.0) {
+    if (vKind < 0.5 && p.y < 0.47) col *= mix(1.0, 0.9, fract(vTone * 53.1));
+    col = mix(col, uRoad.rgb, uRoad.a * (0.3 + 0.7 * fract(vTone * 91.7)) * (0.08 + (vKind < 0.5 ? 0.6 * (1.0 - smoothstep(0.05, 0.36, p.y)) : 0.25 * (1.0 - smoothstep(0.05, 0.4, p.y)))));
+  }
   float lit = 1.0;
   if (uShadeOn > 0.5) { vec2 size = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / size).r; }
   vec3 amb = mix(uGround, uSky, 0.6);
@@ -1365,7 +1467,7 @@ export class Crowd {
     this.palTex.needsUpdate = true;
     this.uniforms = {
       uUnits: { value: this.tex }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
-      uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
+      uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
       uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uLod: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uAway: { value: new THREE.Vector3() }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
@@ -1393,6 +1495,27 @@ export class Crowd {
     this.blockMesh = new THREE.Mesh(quad, new THREE.ShaderMaterial({ vertexShader: BLOCK_VS, fragmentShader: BLOCK_FS, uniforms: this.uniforms, side: THREE.DoubleSide }));
     this.blockMesh.frustumCulled = false;
     this.group.add(this.blockMesh);
+  }
+
+  /** D-72: one empty draw of each kind the crowd's buckets are made of later (feet, horses, guns, the far figures, their shadows on the
+   *  ground, the fallen), for the field to make their programs with its own before its first frame: a bucket is made when a unit
+   *  first comes into that detail, and its program was made in that frame (Moscow without a GPU: about a second at the first step).
+   *  The meshes draw nothing (no instances) and are taken away again; the caller disposes of their geometries. */
+  warmables(): THREE.Group {
+    const out = new THREE.Group();
+    /* a program is told whether its geometry has normals (three.js `vertexNormals`): the bodies have them, a sprite and a blob not */
+    const add = (m: THREE.Material, attrs: string[], normals: boolean): void => {
+      const g = new THREE.InstancedBufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3));
+      if (normals) g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+      for (const a of attrs) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(4), 4));
+      g.instanceCount = 0;
+      const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; out.add(mesh);
+    };
+    for (const [model, m] of Object.entries(this.materials)) add(m, ['aSlot'], model !== 'sprite');
+    add(this.blobMaterial, ['aSlot'], false);
+    add(this.fallenMaterial, ['aBody', 'aWho'], true);
+    return out;
   }
 
   /** A palette row: one colour a part (P), or null where the source names no colour — then the part takes a neutral tone of its
@@ -1584,7 +1707,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 4] = s.files; d[o + 5] = s.ranks; d[o + 6] = s.fileSpacing; d[o + 7] = s.rankSpacing;
       d[o + 8] = GAIT[p.gait]; d[o + 9] = p.odometer; d[o + 10] = p.stride ?? s.stride; d[o + 11] = s.palette;
       d[o + 12] = FORM[p.formTo ?? p.form]; d[o + 13] = p.formTo ? p.blend ?? 0 : 0; d[o + 14] = alive; d[o + 15] = p.volley ?? -1e6;
-      d[o + 16] = s.columnFiles; d[o + 17] = s.crewPerGun ?? 8; d[o + 18] = s.men; d[o + 19] = p.free ? 1 : 0;
+      d[o + 16] = s.columnFiles; d[o + 17] = s.crewPerGun ?? 8; d[o + 18] = s.men; d[o + 19] = (p.free ? 1 : 0) + 0.4 * Math.min(1, Math.max(0, p.fought ?? 0));
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
       d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;
@@ -1735,6 +1858,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     if (heroCut < 2 * BAND_H + 1) heroCut = 0;
     let nacc = 0, nearCut = heroCut;
     for (let i = Math.floor(heroCut * 2); i < bins.length; i++) { const edge = (i + 1) / 2; if (edge > NEAR_MAX || nacc + bins[i]! > this.budget.near) break; nacc += bins[i]!; nearCut = edge; }
+    const nearLimit = nearCut;
     if (nearCut - heroCut < 2 * BAND_N + 1) nearCut = heroCut;
     // A dense row inside the transition band used to submit hundreds of
     // full meshes on top of the profile budget. Include the overlap in
@@ -1751,8 +1875,17 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       nearCut = Math.min(nearCut, midCut) - BAND_N - SLACK;
       if (nearCut < heroCut + BAND_N * 2 + 1) nearCut = heroCut;
     }
-    (this.uniforms.uCuts!.value as THREE.Vector4).set(heroCut, BAND_H, nearCut, BAND_N);
-    const h0 = heroCut - BAND_H - SLACK, h1 = heroCut + BAND_H + SLACK, n0 = nearCut - BAND_N - SLACK, n1 = nearCut + BAND_N + SLACK;
+    // In a dense line a small profile cannot fit a 16 m transition. If both
+    // detailed tiers collapsed, use a short dissolve just around the eye.
+    // The overlap, including the pose allowance, stays inside the counted bins.
+    let nearBand = BAND_N;
+    if (heroCut === 0 && nearCut === 0 && nacc > 0) {
+      nearBand = 1;
+      const available = Math.min(nearLimit, midCut) - SLACK - nearBand;
+      if (available > 2 * nearBand) nearCut = Math.min(6, available);
+    }
+    (this.uniforms.uCuts!.value as THREE.Vector4).set(heroCut, BAND_H, nearCut, nearBand);
+    const h0 = heroCut - BAND_H - SLACK, h1 = heroCut + BAND_H + SLACK, n0 = nearCut - nearBand - SLACK, n1 = nearCut + nearBand + SLACK;
     /* each man to his bucket(s) */
     const fill = this.fill;
     for (const bk of this.buckets.values()) if (bk.dyn) fill.set(bk, 0);
@@ -1772,7 +1905,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (heroCut > 0 && dd < h0) put(keyOf(r, kind, -1), i, 0);
       else if (heroCut > 0 && dd <= h1) { put(keyOf(r, kind, -1), i, 1); put(keyOf(r, kind, 0), i, nearCut > heroCut ? 2 : 0); }
       else if (nearCut > heroCut && dd < n0) put(keyOf(r, kind, 0), i, 0);
-      else if (nearCut > heroCut && dd <= n1) { put(keyOf(r, kind, 0), i, 3); put(keyOf(r, kind, 1), i, 4); }
+      else if (nearCut > heroCut && dd <= n1 && (nearBand === BAND_N || dd < nearLimit)) { put(keyOf(r, kind, 0), i, 3); put(keyOf(r, kind, 1), i, 4); }
       else if (dd < midCut || kind >= 3) put(keyOf(r, kind, 1), i, 0);
       else put(this.bucket('sprite', 2, this.units[r]!, true), i, 0);
     }

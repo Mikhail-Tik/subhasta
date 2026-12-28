@@ -11,7 +11,9 @@ export interface HeadSource { q: Float32Array; tint: Float32Array; eyes: number[
 
 const bytes = (b64: string): Uint8Array => { const t = atob(b64), out = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) out[i] = t.charCodeAt(i); return out; };
 interface Trait { i: Uint16Array; d: Int8Array; scale: number; eyes: number[] }
-let made: { base: Float32Array; age: Float32Array; heavy: Float32Array; traits: Map<string, Trait>; tris: Uint16Array; nb: Int32Array[] } | null = null;
+let made: { base: Float32Array; age: Float32Array; heavy: Float32Array; woman: Float32Array; traits: Map<string, Trait>; tris: Uint16Array; nb: Int32Array[] } | null = null;
+/** the cage at rest (no trait, no age): one shape for every head, for what depends on the mesh's lay alone (heads.ts) */
+export const faceBase = (): Float32Array => tables().base;
 function tables(): NonNullable<typeof made> {
   if (made) return made;
   const p = bytes(data.pos), q = new Int16Array(p.buffer, p.byteOffset, p.byteLength / 2), base = Float32Array.from(q, (v) => v / 20000);
@@ -38,13 +40,13 @@ function tables(): NonNullable<typeof made> {
   const flat = new Int32Array(deg[n]!), fill = deg.slice(0, n);
   for (let e = 0; e < once.length; e += 2) { const a = once[e]!, b = once[e + 1]!; flat[fill[a]!++] = b; flat[fill[b]!++] = a; }
   const none = new Int32Array(0), nb = Array.from({ length: n }, (_, i) => (rim[i] ? none : flat.subarray(deg[i]!, deg[i + 1]!)));
-  made = { base, age: dense(data.age), heavy: dense(data.heavy), traits, tris, nb };
+  made = { base, age: dense(data.age), heavy: dense(data.heavy), woman: dense(data.woman), traits, tris, nb };
   return made;
 }
 
 const clamp = (x: number): number => Math.max(0, Math.min(1, x));
 /** how far each target goes for a face of ours: each trait of figure.ts's Face turned into the targets that make it (a reconstruction) */
-function weightsOf(face: Face, seed: number): [string, number][] {
+function weightsOf(face: Face, seed: number, mood?: number): [string, number][] {
   const w: [string, number][] = [], two = (name: string, x: number): void => { if (x > 0) w.push([name + '-incr', clamp(x)]); else if (x < 0) w.push([name + '-decr', clamp(-x)]); };
   const own = (k: number): number => { const v = Math.sin((seed + k) * 12.9898) * 43758.5453; return v - Math.floor(v); };
   two('nose/nose-scale-vert', ((face.noseLen ?? 1) - 1) / 0.3);
@@ -63,8 +65,20 @@ function weightsOf(face: Face, seed: number): [string, number][] {
   w.push(['head/head-age-incr', clamp(face.old ?? 0)], ['neck/neck-double-incr', clamp((face.chin2 ?? 0) + 0.5 * (face.jowl ?? 0))]);
   if ((face.browH ?? 0) > 0) w.push(['eyebrows/eyebrows-trans-up', clamp(face.browH ?? 0)]); else w.push(['eyebrows/eyebrows-trans-down', clamp(-(face.browH ?? 0))]);
   if ((face.browSlant ?? 0) > 0) w.push(['eyebrows/eyebrows-angle-up', clamp(face.browSlant ?? 0)]); else w.push(['eyebrows/eyebrows-angle-down', clamp(-(face.browSlant ?? 0))]);
+  /* P-15: a calm look of one's own, by the seed (MakeHuman's cage at rest has its brows low, and a crowd of it looks alike and sullen):
+     at ease, kindly (the corners up, the cheeks lifted, the eyes a little narrowed), attentive (the brows up, the eyes open), thoughtful (the
+     brows' inner ends up, the corners a little down), or as the cage is */
+  if (mood !== undefined) {
+    const M: Record<number, [string, number][]> = {
+      0: [['eyebrows/eyebrows-trans-up', 0.2], ['mouth/mouth-angles-up', 0.18], ['eyes/l-eye-height2-incr', 0.12], ['eyes/r-eye-height2-incr', 0.12]],
+      1: [['mouth/mouth-angles-up', 0.5], ['cheek/l-cheek-bones-incr', 0.18], ['cheek/r-cheek-bones-incr', 0.18], ['eyes/l-eye-height2-decr', 0.16], ['eyes/r-eye-height2-decr', 0.16], ['eyebrows/eyebrows-trans-up', 0.12]],
+      2: [['eyebrows/eyebrows-trans-up', 0.45], ['eyebrows/eyebrows-angle-up', 0.12], ['eyes/l-eye-height2-incr', 0.32], ['eyes/r-eye-height2-incr', 0.32]],
+      3: [['eyebrows/eyebrows-angle-up', 0.3], ['mouth/mouth-angles-down', 0.05], ['eyes/l-eye-height2-decr', 0.14], ['eyes/r-eye-height2-decr', 0.14]],
+    };
+    w.push(...(M[mood] ?? []));
+  }
   /* the mouth's corners: a little up or down, by the seed; most mouths at rest are level */
-  const corner = (own(41) - 0.5) * 0.5;
+  const corner = mood !== undefined ? (own(41) - 0.35) * 0.36 : (own(41) - 0.5) * 0.5;
   w.push([corner > 0 ? 'mouth/mouth-angles-up' : 'mouth/mouth-angles-down', Math.abs(corner)]);
   for (const [side, k] of [['r', 0], ['l', 1]] as const) {
     two(`cheek/${side}-cheek-bones`, (face.cheek ?? 0) - 0.2);
@@ -77,17 +91,22 @@ function weightsOf(face: Face, seed: number): [string, number][] {
 }
 
 /** The head of a face (in the frame of heads.generated.json: metres from the eyes' middle, facing −z), mixed from the traits. */
-export function faceSource(face: Face, seed: number, old: number, heavy: number): HeadSource {
-  const T = tables(), n = T.base.length / 3, q = T.base.slice();
-  for (let i = 0; i < q.length; i++) q[i]! += T.age[i]! * (old - 0.3) + T.heavy[i]! * (heavy - 0.3);
+export function faceSource(face: Face, seed: number, old: number, heavy: number, woman = false, mood?: number): HeadSource {
+  /* P-15: a woman's head is MakeHuman's female one at the same age and weight */
+  const T = tables(), n = T.base.length / 3, q = T.base.slice(), wf = woman ? 1 : 0;
+  for (let i = 0; i < q.length; i++) q[i]! += T.age[i]! * (old - 0.3) + T.heavy[i]! * (heavy - 0.3) + T.woman[i]! * wf;
   const eyes = data.eyes.map((e) => e.slice());
-  for (let s = 0; s < 2; s++) for (let k = 0; k < 3; k++) eyes[s]![k]! += data.age.eyes[3 * s + k]! * (old - 0.3) + data.heavy.eyes[3 * s + k]! * (heavy - 0.3);
-  for (const [name, x] of weightsOf(face, seed)) {
+  for (let s = 0; s < 2; s++) for (let k = 0; k < 3; k++) eyes[s]![k]! += data.age.eyes[3 * s + k]! * (old - 0.3) + data.heavy.eyes[3 * s + k]! * (heavy - 0.3) + data.woman.eyes[3 * s + k]! * wf;
+  for (const [name, x] of weightsOf(face, seed, mood)) {
     const t = T.traits.get(name);
     if (!t) continue;
     for (let j = 0; j < t.i.length; j++) { const o = 3 * t.i[j]!; q[o] += x * t.d[3 * j]! * t.scale; q[o + 1] += x * t.d[3 * j + 1]! * t.scale; q[o + 2] += x * t.d[3 * j + 2]! * t.scale; }
     for (let s = 0; s < 2; s++) for (let k = 0; k < 3; k++) eyes[s]![k]! += x * t.eyes[3 * s + k]!;
   }
+  /* P-15: the points stay measured from the eyes' middle as it has moved (a woman's head of MakeHuman stands some ten centimetres lower) */
+  const em = [0, 1, 2].map((k) => (eyes[0]![k]! + eyes[1]![k]!) / 2 - (data.eyes[0]![k]! + data.eyes[1]![k]!) / 2);
+  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) q[3 * i + k]! -= em[k]!;
+  for (const e of eyes) for (let k = 0; k < 3; k++) e[k]! -= em[k]!;
   /* the face's length below the eyes (figure.ts: 0.93…1.06) */
   const long = face.long ?? 1;
   for (let i = 0; i < n; i++) if (q[3 * i + 1]! < 0) q[3 * i + 1]! *= long;
@@ -145,7 +164,9 @@ function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: nu
       const m = 1 / list.length;
       concave = ((mx * m - x) * N[3 * i]! + (my * m - y) * N[3 * i + 1]! + (mz * m - z) * N[3 * i + 2]!) / nl / Math.max(1e-4, el * m);
     }
-    const shade = Math.max(0.55, Math.min(1.06, 1 - 1.5 * concave));
+    /* P-15: under the jaw the cage's own folds are not darkened as creases: there they read as a dark stubble, on a woman too */
+    const under = Math.max(0, Math.min(1, (mouthY - 0.03 - y) / 0.02));
+    const shade = Math.max(0.55, Math.min(1.06, 1 - 1.5 * concave * (1 - 0.8 * under)));
     let r = shade, g = shade, b = shade;
     if (z < -0.02) {
       const ax = Math.abs(x), lip = Math.exp(-((x / 0.026) ** 2 + ((y - mouthY) / 0.009) ** 2)), cheek = Math.exp(-(((ax - 0.045) / 0.022) ** 2 + ((y + 0.03) / 0.02) ** 2));
@@ -153,8 +174,10 @@ function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: nu
       r *= 1 + 0.08 * cheek + 0.09 * nose - 0.05 * bags; g *= 1 - 0.2 * lip - 0.1 * cheek - 0.08 * nose - 0.12 * bags; b *= 1 - 0.14 * lip - 0.08 * cheek - 0.06 * nose - 0.02 * bags;
     }
     const deep = z - frontAt(x, y);
-    if (Math.abs(x) < 0.03 && Math.abs(y - mouthY) < 0.014 && deep > 0.003) { const k = Math.min(1, (deep - 0.003) / 0.005); r *= 1 - 0.62 * k; g *= 1 - 0.74 * k; b *= 1 - 0.72 * k; }
-    else if (Math.abs(y) < 0.016 && Math.abs(x) > 0.012 && Math.abs(x) < 0.05 && deep > 0.004 && nz > -0.2) { const k = Math.min(1, (deep - 0.004) / 0.006); r *= 1 - 0.25 * k; g *= 1 - 0.32 * k; b *= 1 - 0.3 * k; }
+    /* (only in the face's front half: behind it, at the mouth's height, lies the nape, which was darkened as a mouth's inside: a dark red
+       notch with straight edges under the hair, P-15) */
+    if (Math.abs(x) < 0.03 && Math.abs(y - mouthY) < 0.014 && deep > 0.003 && z < 0.01) { const k = Math.min(1, (deep - 0.003) / 0.005); r *= 1 - 0.62 * k; g *= 1 - 0.74 * k; b *= 1 - 0.72 * k; }
+    else if (Math.abs(y) < 0.016 && Math.abs(x) > 0.012 && Math.abs(x) < 0.05 && deep > 0.004 && nz > -0.2 && z < 0.01) { const k = Math.min(1, (deep - 0.004) / 0.006); r *= 1 - 0.25 * k; g *= 1 - 0.32 * k; b *= 1 - 0.3 * k; }
     const mot = Math.sin(x * 97 + 1.3) * Math.sin(y * 83 + 0.7) * Math.sin(z * 71 + 2.1) + 0.5 * Math.sin(x * 211 + y * 173 + z * 157);
     r *= 1 + 0.04 * mot; g *= 1 - 0.03 * mot; b *= 1 - 0.035 * mot;
     const spot = old * Math.max(0, Math.sin(x * 173 + 0.4) * Math.sin(y * 151 + 1.9) * Math.sin(z * 137 + 0.8)) ** 3 * (y > 0.02 || Math.abs(x) > 0.05 ? 1 : 0.3);

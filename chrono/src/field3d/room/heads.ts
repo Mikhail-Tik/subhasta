@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import data from './heads.generated.json';
 import { eyeAt, type Face, frontZ, headAt } from './figure';
-import { faceSource, type HeadSource } from './faces';
+import { faceBase, faceSource, type HeadSource } from './faces';
 
 interface Baked { pos: string; tint: string; eyes: number[][]; eyeR: number; mouth: number; nose: number[]; basis: string }
 const PEOPLE = data.people as Record<string, Baked>;
@@ -20,6 +20,25 @@ const rimOf = (): Int32Array => {
   const out = new Set<number>();
   for (const [key, c] of count) if (c === 1) { out.add(Math.floor(key / 65536)); out.add(key % 65536); }
   return (rimPoints = Int32Array.from(out));
+};
+/** P-15: how far along the skin of the cage at rest (faces.ts) each point lies from the neck's cut edge (the sockets' rims left out), up to
+ *  4 cm: made once, and the same for every head, so that no head depends on which was made before it */
+let cutDist: Float32Array | null = null;
+const cutDistances = (): Float32Array => {
+  if (cutDist) return cutDist;
+  const q = faceBase(), n = q.length / 3, d = new Float32Array(n).fill(0.04), T0 = trisOf();
+  for (const i of rimOf()) if (q[3 * i + 1]! < -0.07) d[i] = 0;
+  for (let pass = 0; pass < 60; pass++) {
+    let moved = false;
+    for (let t = 0; t < T0.length; t += 3) for (let e = 0; e < 3; e++) {
+      const a = T0[t + e]!, c = T0[t + ((e + 1) % 3)]!, da = d[a]!, dc = d[c]!;
+      if (Math.abs(da - dc) < 1e-5) continue;
+      const len = Math.hypot(q[3 * a]! - q[3 * c]!, q[3 * a + 1]! - q[3 * c + 1]!, q[3 * a + 2]! - q[3 * c + 2]!);
+      if (da + len < dc - 1e-6) { d[c] = da + len; moved = true; } else if (dc + len < da - 1e-6) { d[a] = dc + len; moved = true; }
+    }
+    if (!moved) break;
+  }
+  return (cutDist = d);
 };
 const trisOf = (): Uint16Array => { if (!tris) { const b = raw(data.tris); tris = new Uint16Array(b.buffer, b.byteOffset, b.byteLength / 2); } return tris; };
 
@@ -72,14 +91,21 @@ export interface DetailedHead {
   shut: THREE.BufferGeometry[];
   /** puts a point laid on our skin's front (the brows) on the front of this head instead */
   onFace: (g: THREE.BufferGeometry) => THREE.BufferGeometry;
+  /** P-15: puts what is laid on our jaw, chin, cheeks and lip (a beard, a moustache) as far off this head's skin as it was off ours */
+  onJaw: (g: THREE.BufferGeometry) => THREE.BufferGeometry;
 }
 
 /** The detailed head of a person (about the head's middle, as figure.ts makes its own), or null for one who has none. */
-export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number }): DetailedHead | null {
+/** P-15: the first half of a head's making (its source: a key person's baked head, or one mixed from the traits), which may be done in one
+ *  spare moment of the browser and the rest in another, so that no frame waits for a whole head */
+export function headSourceFor(id: string, face: Face, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }): HeadSource | null {
   const b = on ? PEOPLE[id] : undefined;
-  const src: HeadSource | null = b ? bakedOf(b) : on && mixed ? faceSource(face, mixed.seed, mixed.old, mixed.heavy) : null;
+  return b ? bakedOf(b) : on && mixed ? faceSource(face, mixed.seed, mixed.old, mixed.heavy, mixed.woman, mixed.mood) : null;
+}
+export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null, earsHidden = false): DetailedHead | null {
+  const src: HeadSource | null = made !== undefined ? made : headSourceFor(id, face, mixed);
   if (!src) return null;
-  return laid(src, face, drop);
+  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden);
 }
 /** a head baked for a key person (heads.generated.json) as a source */
 function bakedOf(b: Baked): HeadSource {
@@ -87,12 +113,22 @@ function bakedOf(b: Baked): HeadSource {
   return { q: Float32Array.from(q16, (v) => v / 20000), tint: Float32Array.from(tintB, (v) => v / 127.5), eyes: b.eyes, eyeR: b.eyeR, mouth: b.mouth };
 }
 /** a head (of a key person, or mixed from the traits) laid where our own head is, its vault on our skull, its neck in the collar */
-function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
+function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, _scale = 1, hatAt?: number, earsHidden = false): DetailedHead {
   const n = b.q.length / 3;
+  /* P-15: how far along the skin each point lies from the neck's cut edge (on the cage at rest, the same for every head: made once) */
+  const fromCut = cutDistances();
+  /* our own neck (people.ts): its half-widths across and from front to back, from its top (1.545) down */
+  const NECK = woman ? [[0, 0.036, 0.04], [0.3, 0.041, 0.045], [0.55, 0.04, 0.044], [0.8, 0.045, 0.046], [1, 0.06, 0.052]] : [[0, 0.042, 0.046], [0.3, 0.05, 0.053], [0.55, 0.047, 0.05], [0.8, 0.053, 0.052], [1, 0.068, 0.058]];
+  const neckAt = (abs: number): [number, number, number] => {
+    const v = Math.max(0, Math.min(1, (1.545 - abs) / 0.145));
+    let j = 0; while (j < NECK.length - 2 && NECK[j + 1]![0]! < v) j++;
+    const A = NECK[j]!, B = NECK[j + 1]!, f = (v - A[0]!) / (B[0]! - A[0]!);
+    return [A[1]! + (B[1]! - A[1]!) * f, A[2]! + (B[2]! - A[2]!) * f, 0.018 - 0.014 * v];
+  };
   /* its eyes on ours: the same middle between them; as broad as the face is broad */
   const L = eyeAt(face, -1), R = eyeAt(face, 1), mid = new THREE.Vector3().addVectors(L, R).multiplyScalar(0.5);
   const k = 1, kx = 1 + 0.3 * ((face.wide ?? 1) - 1), sk = skullOf(face), long = face.long;
-  const P = new Float32Array(3 * n), tint = new Float32Array(3 * n), lip = new Float32Array(n), lipZ = new Float32Array(n);
+  const isEar = new Uint8Array(n), P = new Float32Array(3 * n), tint = new Float32Array(3 * n), lip = new Float32Array(n), lipZ = new Float32Array(n);
   const mouthY = b.mouth, cx = 0, cy = 0.012, cz = 0.002;
   /* P-13: the neck's cut edge: on one who stands straight it ends just above the collar's top, in teeth; the neck under the jaw is drawn
      down so that its whole edge is inside the collar (the lowest 3 cm above the collar stretched) */
@@ -105,7 +141,17 @@ function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
     let x = mid.x + mx * k * kx, y = mid.y + my * k, z = mid.z + mz * k;
     /* the vault under the hair and the cap: the crown, the temples behind the eyes, the back of the head; never the ears */
     const ear = S(Math.abs(mx), 0.066, 0.074) * (1 - S(Math.abs(my - 0.002), 0.03, 0.042)) * S(mz, 0.06, 0.07) * (1 - S(mz, 0.118, 0.128));
-    const cover = Math.max(S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045)) * (1 - ear);
+    if (ear > 0.3 || S(Math.abs(mx), 0.062, 0.07) * (1 - S(Math.abs(my - 0.002), 0.034, 0.046)) > 0.3) isEar[i] = 1;
+    /* P-15: under a kerchief or a hood the cloth frames the face: the sides of the head behind the cheekbones go under it too */
+    const framed = hooded ? S(Math.abs(mx), 0.046, 0.058) * S(mz, -0.012, 0.012) * S(my, -0.07, -0.04) : 0;
+    /* P-15: under a hat (a kiver, a cap, a hat with a brim) all above the hat's foot goes under our skull, on which the hat is made: the
+       new brow never comes out over the peak */
+    const underHat = hatAt === undefined ? 0 : S(mid.y + my * k, hatAt - 0.006, hatAt + 0.002);
+    /* (and behind the ears, down to the nape: there the new skull stands out of ours and hid our hair under its bare skin, cut off along a
+       straight line; laid on our skull, it lets our hair be seen as it grows, behind the ear and down to the nape's line) */
+    const behindEar = S(mz, 0.028, 0.05) * S(Math.abs(mx), 0.038, 0.052) * S(my, -0.085, -0.06) * (1 - S(my, 0.02, 0.035));
+    /* (where the hair is laid over the ears, a woman's mostly, the ears go under it: on our skull) */
+    const cover = Math.max(underHat, behindEar, earsHidden ? Math.min(1, ear * 1.6) : 0, S(my, 0.034, 0.062), S(my, -0.004, 0.018) * S(mz, 0.035, 0.06) * S(Math.abs(mx), 0.05, 0.064), S(mz, 0.112, 0.13) * S(my, -0.075, -0.045), framed) * (1 - (hooded || earsHidden ? 0 : ear));
     if (cover > 0) {
       /* where the ray from the head's middle through the point leaves our skull */
       const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
@@ -117,7 +163,9 @@ function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
       const t = lo - 0.0004;
       x += (cx + ux * t - x) * cover; y += (cy + uy * t - y) * cover; z += (cz + uz * t - z) * cover;
     }
-    if (stretch > 1 && HEAD_Y + y < STRETCH_TOP) y = STRETCH_TOP - HEAD_Y - (STRETCH_TOP - HEAD_Y - y) * stretch;
+    /* (the neck only, below the chin: a smaller face, a woman's, has its chin within those 3 cm, and drawn down it folded into a dark beard) */
+    const neckOnly = 1 - S(my, mouthY - 0.068, mouthY - 0.05) * S(-mz, -0.01, 0.03);
+    if (stretch > 1 && neckOnly > 0 && HEAD_Y + y < STRETCH_TOP) y += (STRETCH_TOP - HEAD_Y - (STRETCH_TOP - HEAD_Y - y) * stretch - y) * neckOnly;
     /* the neck goes into the collar: below the collar's top (after the head is let down into it, people.ts) inside its ring */
     const abs = HEAD_Y + y, down = abs - drop * S(abs, 1.43, 1.51), dz = z - 0.012, rn = Math.hypot(x, dz / 0.92);
     /* as thin there as our own neck is (people.ts), which keeps inside a collar when the figure stoops and the head bows: all round below
@@ -145,22 +193,91 @@ function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
       const sc = face.scar * (Math.exp(-(((mx - 0.046) / 0.005) ** 2) - ((my / 0.005) ** 2)) + 0.8 * Math.exp(-(((mx + 0.064) / 0.006) ** 2) - (((my - 0.02) / 0.007) ** 2)));
       r *= 1 + 0.05 * sc; g *= 1 - 0.14 * sc; bl *= 1 - 0.12 * sc;
     }
+    /* P-15: the nape under the hair's line faces down, out of the light from above: a little lighter, as the skin there is in life, not a
+       dark red patch under the hair */
+    { const nape = S(mz, 0.03, 0.06) * S(my, -0.11, -0.085) * (1 - S(my, -0.05, -0.03)); const up = 1 + 0.22 * nape; r *= up; g *= up; bl *= up; }
+    /* P-15: toward the cut edge the skin takes our own neck's shade (people.ts: the skin's colour × 0.9), so the one runs into the other */
+    /* (toward the cut and down its skirt, a shade darker, as a neck under the jaw is) */
+    const toNeck = 1 - S(fromCut[i]!, 0.006, 0.04); r *= 1 - 0.05 * toNeck; g *= 1 - 0.05 * toNeck; bl *= 1 - 0.05 * toNeck;
     tint[3 * i] = r; tint[3 * i + 1] = g; tint[3 * i + 2] = bl;
   }
+  /* P-15: the neck's skirt. MakeHuman's neck is cut just under the chin in front; where a collar is open (a gown, a peasant's shirt)
+     its cut showed above it, in teeth, or in a second skin over ours. Now the new neck goes on by itself: from each point of its cut a
+     strip runs straight down to our own neck's foot (1.405, inside the clothes), where it is as wide as ours; ours gives way to it as
+     the rest of our head does (people.ts). One skin, the cut's own tone, no seam. */
+  const cutEdges: [number, number][] = [];
+  {
+    const T2 = trisOf(), seen = new Map<number, number>();
+    for (let t = 0; t < T2.length; t += 3) for (let e = 0; e < 3; e++) { const a = T2[t + e]!, c = T2[t + ((e + 1) % 3)]!, key = Math.min(a, c) * 65536 + Math.max(a, c); seen.set(key, (seen.get(key) ?? 0) + 1); }
+    for (let t = 0; t < T2.length; t += 3) for (let e = 0; e < 3; e++) {
+      const a = T2[t + e]!, c = T2[t + ((e + 1) % 3)]!;
+      if (seen.get(Math.min(a, c) * 65536 + Math.max(a, c)) === 1 && b.q[3 * a + 1]! < -0.07 && b.q[3 * c + 1]! < -0.07) cutEdges.push([a, c]);
+    }
+  }
+  const ROWS = [0.22, 0.45, 0.7, 1], cutPts = [...new Set(cutEdges.flat())], rowOf = new Map<number, number>();
+  const n2 = n + cutPts.length * ROWS.length, P2 = new Float32Array(3 * n2), tint2 = new Float32Array(3 * n2);
+  P2.set(P); tint2.set(tint);
+  {
+    /* (the head is put on the figure as the rest of it is, scaled with it from the floor (people.ts, put), and a woman's by 0.95 more
+       about its middle (top): so the foot, in our own units, is divided by that 0.95 only; divided by the figure's scale it stood up
+       to 9 cm too high on a tall man, a funnel of skin over his collar, and too low on a short one) */
+    const inner = woman ? 0.95 : 1, c5 = 0.005 / inner, FOOT = 1.405;
+    cutPts.forEach((v, k) => {
+      rowOf.set(v, n + k * ROWS.length);
+      const x0 = P[3 * v]!, y0 = P[3 * v + 1]!, z0 = P[3 * v + 2]!, [rx0, rz0, cz00] = neckAt(FOOT), rx = rx0 / inner, rz = rz0 / inner, cz0 = cz00 / inner;
+      const th = Math.atan2((z0 - c5 - cz0) / rz, x0 / rx), xf = rx * Math.cos(th), zf = c5 + cz0 + rz * Math.sin(th), yf = (FOOT - HEAD_Y) / inner;
+      ROWS.forEach((t, r) => {
+        /* (down as a neck goes, near upright from the cut, and drawn in to ours only toward its foot) */
+        const o = 3 * (n + k * ROWS.length + r), ease = t * t;
+        P2[o] = x0 + (xf - x0) * ease; P2[o + 1] = y0 + (yf - y0) * t; P2[o + 2] = z0 + (zf - z0) * ease;
+        tint2[o] = tint[3 * v]!; tint2[o + 1] = tint[3 * v + 1]!; tint2[o + 2] = tint[3 * v + 2]!;
+      });
+    });
+  }
+  const skirt: number[] = [];
+  for (const [a, c] of cutEdges) {
+    /* (the head's triangle runs a → c along its cut; the strip below it runs c → a, so that it faces out as the skin does) */
+    let ua = a, uc = c;
+    for (let r = 0; r < ROWS.length; r++) {
+      const la = rowOf.get(a)! + r, lc = rowOf.get(c)! + r;
+      skirt.push(uc, ua, la, uc, la, lc);
+      ua = la; uc = lc;
+    }
+  }
   const whole = new THREE.BufferGeometry();
-  whole.setAttribute('position', new THREE.BufferAttribute(P, 3));
-  whole.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
-  whole.setIndex(new THREE.BufferAttribute(Uint32Array.from(trisOf()), 1));
+  whole.setAttribute('position', new THREE.BufferAttribute(P2, 3));
+  whole.setAttribute('tint', new THREE.BufferAttribute(tint2, 3));
+  whole.setIndex(new THREE.BufferAttribute(Uint32Array.from([...trisOf(), ...skirt]), 1));
   whole.computeVertexNormals();
+  {
+    /* P-15: the chin, the jaw and the throat smoothed in their light: the traits mixed into the cage leave a fine crumple there, which
+       reads near by as a dark stubble on any face, a woman's too (three passes of the mean of each point's neighbours) */
+    const N = whole.getAttribute('normal') as THREE.BufferAttribute, T1 = trisOf(), low = new Float32Array(n);
+    for (let i = 0; i < n; i++) low[i] = 1 - S(b.q[3 * i + 1]!, mouthY - 0.012, mouthY + 0.004);
+    const lowTris: number[] = [];
+    for (let t = 0; t < T1.length; t += 3) if (low[T1[t]!]! > 0 || low[T1[t + 1]!]! > 0 || low[T1[t + 2]!]! > 0) lowTris.push(T1[t]!, T1[t + 1]!, T1[t + 2]!);
+    const acc = new Float32Array(3 * n);
+    for (let pass = 0; pass < 3; pass++) {
+      acc.fill(0);
+      for (let t = 0; t < lowTris.length; t += 3) for (let e = 0; e < 3; e++) { const a = lowTris[t + e]!; for (let f = 0; f < 3; f++) { const c = lowTris[t + f]!; acc[3 * a] += N.getX(c); acc[3 * a + 1] += N.getY(c); acc[3 * a + 2] += N.getZ(c); } }
+      for (let i = 0; i < n; i++) {
+        const k = low[i]!; if (!(k > 0)) continue;
+        const l = Math.hypot(acc[3 * i]!, acc[3 * i + 1]!, acc[3 * i + 2]!) || 1;
+        const nx = N.getX(i) + (acc[3 * i]! / l - N.getX(i)) * k, ny = N.getY(i) + (acc[3 * i + 1]! / l - N.getY(i)) * k, nz = N.getZ(i) + (acc[3 * i + 2]! / l - N.getZ(i)) * k, m = Math.hypot(nx, ny, nz) || 1;
+        N.setXYZ(i, nx / m, ny / m, nz / m);
+      }
+    }
+  }
   /* two pieces: the lower lip, which opens in speech (people.ts marks its points as a lip's), and the rest of the skin, skinned as our
      own head is (its neck half to the chest, so that it stays in the collar when the head bows) */
   const TT = trisOf(), lipTris: number[] = [], restTris: number[] = [];
   for (let t = 0; t < TT.length; t += 3) (lip[TT[t]!]! > 0 || lip[TT[t + 1]!]! > 0 || lip[TT[t + 2]!]! > 0 ? lipTris : restTris).push(TT[t]!, TT[t + 1]!, TT[t + 2]!);
+  restTris.push(...skirt);
   const pieceOf = (list: number[]): { g: THREE.BufferGeometry; at: number[] } => {
-    const map = new Int32Array(n).fill(-1), at: number[] = [];
+    const map = new Int32Array(n2).fill(-1), at: number[] = [];
     for (const v of list) if (map[v]! < 0) { map[v] = at.length; at.push(v); }
     const g = new THREE.BufferGeometry(), N = whole.getAttribute('normal').array as Float32Array, m = at.length, pos = new Float32Array(3 * m), nor = new Float32Array(3 * m), ti = new Float32Array(3 * m);
-    for (let j = 0; j < m; j++) for (let c = 0; c < 3; c++) { const o = 3 * at[j]! + c; pos[3 * j + c] = P[o]!; nor[3 * j + c] = N[o]!; ti[3 * j + c] = tint[o]!; }
+    for (let j = 0; j < m; j++) for (let c = 0; c < 3; c++) { const o = 3 * at[j]! + c; pos[3 * j + c] = P2[o]!; nor[3 * j + c] = N[o]!; ti[3 * j + c] = tint2[o]!; }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('tint', new THREE.BufferAttribute(ti, 3));
     g.setIndex(new THREE.BufferAttribute(Uint32Array.from(list, (v) => map[v]!), 1));
     return { g, at };
@@ -232,5 +349,58 @@ function laid(b: HeadSource, face: Face, drop: number): DetailedHead {
     g.computeVertexNormals();
     return g;
   };
-  return { skin, jaw, lip: lipOf, lipZ: lipZOf, white, iris, lidY: mid.y, shut, onFace };
+  /* P-15: this head's reach from the head's axis by height and bearing (rows of 4 mm), and ours from the skull's table: a beard is moved
+     out or in by the difference at its height and bearing (below the chin, by the chin's) */
+  const RY0 = -0.24, RY1 = 0.13, RN = 93, RA = 96;
+  const cellOf = (y: number, f: number): [number, number] => [((y - RY0) / (RY1 - RY0)) * (RN - 1), (((f + Math.PI) / (2 * Math.PI)) * RA) % RA];
+  let rad: Float32Array | null = null;
+  /* (made only for one who wears a beard or a moustache, when it is first laid on: most heads never need it) */
+  const radOf = (): Float32Array => {
+    if (rad) return rad;
+    rad = new Float32Array(RN * RA);
+    const got = new Uint8Array(RN * RA);
+    for (let i = 0; i < n; i++) {
+      const x = Q[3 * i]!, y = Q[3 * i + 1]!, z = Q[3 * i + 2]!, [a, c] = cellOf(y, Math.atan2(z, x)), k = Math.round(a) * RA + (Math.round(c) % RA);
+      /* (not the ears: a beard's sideburn by the ear lies on the cheek, not out at the ear's rim) */
+      if (a < 0 || a > RN - 1 || isEar[i]) continue;
+      rad[k] = Math.max(rad[k]!, Math.sqrt(x * x + z * z)); got[k] = 1;
+    }
+    for (let pass = 0; pass < 8; pass++) for (let r = 0; r < RN; r++) for (let c = 0; c < RA; c++) {
+      const k = r * RA + c; if (got[k]) continue;
+      let sum = 0, m = 0;
+      for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const rr = r + dr, cc = (c + dc + RA) % RA; if (rr < 0 || rr >= RN) continue; const kk = rr * RA + cc; if (got[kk] === 1) { sum += rad[kk]!; m++; } }
+      if (m) { rad[k] = sum / m; got[k] = 2; }
+    }
+    for (let k = 0; k < got.length; k++) if (got[k] === 2) got[k] = 1;
+    /* (smoothed over a cell and a half each way: a beard's neighbouring points are moved alike, and it lies on the cheek in one piece) */
+    for (let pass = 0; pass < 3; pass++) {
+      const was = rad.slice();
+      for (let r = 0; r < RN; r++) for (let c = 0; c < RA; c++) {
+        let sum = 0, m = 0;
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr; if (rr < 0 || rr >= RN) continue; const v = was[rr * RA + ((c + dc + RA) % RA)]!; if (v > 0) { sum += v; m++; } }
+        if (m) rad[r * RA + c] = Math.max(was[r * RA + c]!, sum / m);
+      }
+    }
+    return rad;
+  };
+  const reachHere = (y: number, f: number): number => {
+    const [a, c] = cellOf(y, f), r0 = Math.max(0, Math.min(RN - 2, Math.floor(a))), ka = Math.max(0, Math.min(1, a - r0)), c0 = Math.floor(c), kc = c - c0, c1 = (c0 + 1) % RA;
+    const R = radOf(), at = (r: number, cc: number): number => R[r * RA + cc]!;
+    return (at(r0, c0) * (1 - kc) + at(r0, c1) * kc) * (1 - ka) + (at(r0 + 1, c0) * (1 - kc) + at(r0 + 1, c1) * kc) * ka;
+  };
+  const chinY = mid.y + mouthY - 0.035;
+  const onJaw = (g: THREE.BufferGeometry): THREE.BufferGeometry => {
+    const at = g.getAttribute('position') as THREE.BufferAttribute;
+    for (let j = 0; j < at.count; j++) {
+      const x = at.getX(j), y = at.getY(j), z = at.getZ(j), f = Math.atan2(z, x), r = Math.sqrt(x * x + z * z), ye = Math.max(y, chinY);
+      const ours = reach(sk, ye / long, f), here = reachHere(ye, f);
+      if (!ours || !here) continue;
+      /* never under this head's skin: where the table misreads the skin by a few millimetres the beard still lies on it, not in it */
+      const r2 = Math.max(0.004, r + Math.max(-0.025, Math.min(0.025, here - ours)), here + 0.0035 + Math.max(0, Math.min(0.03, r - ours)) * 0.6);
+      at.setX(j, (x / Math.max(r, 1e-6)) * r2); at.setZ(j, (z / Math.max(r, 1e-6)) * r2);
+    }
+    g.computeVertexNormals();
+    return g;
+  };
+  return { skin, jaw, lip: lipOf, lipZ: lipZOf, white, iris, lidY: mid.y, shut, onFace, onJaw };
 }
