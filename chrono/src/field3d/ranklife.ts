@@ -52,13 +52,15 @@ export class RankLife {
     this.memory = m;
     try { sessionStorage.setItem(KEY, encode(m)); } catch { /* as above */ }
   }
-  /** where a point of the ground is on the picture: its pixel, or the edge it lies beyond */
+  /** where a point of the ground is on the picture: its pixel, or the edge it lies beyond. A point counts as on the picture by the rule the field's
+   *  own said words are written by (view.ts: before the eye, and no farther than 40 px beyond either side), so that a line is written once. */
   private where(x: number, y: number, z: number): { on: true; x: number; y: number } | { on: false; side: 'left' | 'right' | 'behind' } {
     const cam = this.o.camera, w = this.o.host.clientWidth, h = this.o.host.clientHeight;
     this.v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse);
     const cx = this.v.x, cz = this.v.z;
     this.v.set(x, y, z).project(cam);
-    if (cz < -0.05 && Math.abs(this.v.x) < 0.9 && this.v.y < 1.25 && this.v.y > -0.9) return { on: true, x: (this.v.x * 0.5 + 0.5) * w, y: (-this.v.y * 0.5 + 0.5) * h };
+    const px = (this.v.x * 0.5 + 0.5) * w;
+    if (this.v.z <= 1 && this.v.z >= -1 && px >= -40 && px <= w + 40) return { on: true, x: px, y: (-this.v.y * 0.5 + 0.5) * h };
     return { on: false, side: cz > 0 && Math.abs(cx) < Math.abs(cz) * 0.45 ? 'behind' : cx < 0 ? 'left' : 'right' };
   }
   private last = 0;
@@ -82,10 +84,11 @@ export class RankLife {
     /* what is written: the lines that are his doing, by the speaker's head or at the edge; and the scene's own lines said out of his sight */
     const out: { text: string; who: string; at: ReturnType<RankLife['where']> }[] = [];
     for (const l of now.lines) { const p = by.get(l.who); if (p) out.push({ text: l.text, who: l.who, at: this.where(p.x, p.y + p.tall + 0.36, p.z) }); }
-    let seen: { text: string; who: string } | null = null;
+    /* (the scene's own lines that the field writes by the speaker's head: his own men's among them are named by the tag too) */
+    const seen: { text: string; who: string }[] = [];
     for (const s of this.o.said()) {
       const at = this.where(s.x, s.y, s.z);
-      if (at.on) { if (this.o.mine.has(s.who)) seen ??= s; continue; }
+      if (at.on) { if (this.o.mine.has(s.who)) seen.push(s); continue; }
       if (Math.hypot(s.x - eye.x, s.z - eye.z) <= EARSHOT) out.push({ text: s.text, who: s.who, at });
     }
     const w = this.o.host.clientWidth, h = this.o.host.clientHeight;
@@ -95,8 +98,11 @@ export class RankLife {
       if (!l) return;
       if (p.textContent !== l.text) p.textContent = l.text;
       p.dataset.side = l.at.on ? 'on' : l.at.side;
-      if (l.at.on) { p.style.left = `${Math.round(Math.min(w - 190, Math.max(190, l.at.x)))}px`; p.style.top = `${Math.round(Math.min(h * 0.55, Math.max(84, l.at.y - 34)))}px`; }
-      else { p.style.left = l.at.side === 'left' ? '28px' : l.at.side === 'right' ? `${w - 28}px` : `${Math.round(w / 2)}px`; p.style.top = l.at.side === 'behind' ? `${Math.round(h - 150 - 34 * i)}px` : `${Math.round(h * 0.4 + 34 * i)}px`; }
+      /* by the head (kept inside the picture) — or at the edge it comes from, one under another */
+      p.style.right = '';
+      if (l.at.on) { p.style.left = `${Math.round(Math.min(w - 200, Math.max(200, l.at.x)))}px`; p.style.top = `${Math.round(Math.min(h * 0.55, Math.max(96, l.at.y)))}px`; }
+      else if (l.at.side === 'right') { p.style.left = 'auto'; p.style.right = '28px'; p.style.top = `${Math.round(h * 0.4 + 40 * i)}px`; }
+      else { p.style.left = l.at.side === 'left' ? '28px' : `${Math.round(w / 2)}px`; p.style.top = l.at.side === 'behind' ? `${Math.round(h - 190 - 40 * i)}px` : `${Math.round(h * 0.4 + 40 * i)}px`; }
     });
     /* his turn */
     const c = now.choice, key = c ? `${c.kind}:${c.options.map((o) => o.id).join('|')}` : '';
@@ -115,10 +121,12 @@ export class RankLife {
       else { const side = at && !at.on ? at.side : 'right'; this.choice.style.left = side === 'left' ? '28px' : `${w - 348}px`; this.choice.style.top = `${Math.round(h * 0.5)}px`; }
     }
     /* whose words these are, one touch from the source: the first line on the screen names it */
-    const first = out.find((l) => this.o.mine.has(l.who)) ?? seen, shown = first ?? (c ? { text: '', who: c.who } : null);
+    const words = [...out.filter((l) => this.o.mine.has(l.who)), ...seen.slice(0, 2)], novel = words.find((l) => this.o.life.novel.includes(l.text)), ours = words.find((l) => !this.o.life.novel.includes(l.text));
+    const shown = novel ?? ours ?? (c ? { text: '', who: c.who } : null);
     this.tag.hidden = !shown;
     if (shown) {
-      const label = `${first && this.o.life.novel.includes(first.text) ? this.o.life.quoted : this.o.life.composed} · источник`;
+      /* composed, the novel's, or both on the screen at once: the touch goes to the novel's line when there is one */
+      const label = `${novel && ours ? `${this.o.life.composed}; ${this.o.life.quoted}` : novel ? this.o.life.quoted : this.o.life.composed} · источник`;
       if (this.tag.textContent !== label) this.tag.textContent = label;
       this.tagFor = shown.who;
     }

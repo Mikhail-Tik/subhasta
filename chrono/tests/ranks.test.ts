@@ -169,7 +169,7 @@ describe('the seams', () => {
   });
 
   it('a private has no menu, no list and no flags: they step aside and come back at the picture\'s edge; the words said at his elbow stay', () => {
-    expect(css).toMatch(/\.cg-ranks :is\(\.cg-path,\.cg-dtabs,\.cg-tools,\.cg-ts,\.cg-sheet,\.cg-chip,\.cg-switch,\.eu-bar,\.cg-fb,\.cg-g-verse,\.cg-g-caption,\.cg-g-credit\),\.cg-ranks \.cg-g-marks>:not\(\.cg-g-said\)\{opacity:0!important;pointer-events:none!important;/);
+    expect(css).toMatch(/\.cg-ranks :is\(\.cg-path,\.cg-dtabs,\.cg-tools,\.cg-ts,\.cg-chip,\.cg-switch,\.eu-bar,\.cg-fb,\.cg-g-verse,\.cg-g-caption,\.cg-g-credit\),\.cg-ranks \.cg-g-marks>:not\(\.cg-g-said\)\{opacity:0!important;pointer-events:none!important;/);
     expect(css).toMatch(/\.cg-ranks\.cg-ranks-edge :is\([^)]*\)\{opacity:1!important;pointer-events:auto!important;/);
     expect(css).not.toMatch(/\.cg-ranks[^{]*\{[^}]*display:none/);
     expect(view).toMatch(/document\.documentElement\.classList\.toggle\('cg-ranks-edge', y < 104 \|\| y > r\.height - 124 \|\| x < 72 \|\| x > r\.width - 24\);/);

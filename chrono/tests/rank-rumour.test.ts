@@ -70,6 +70,9 @@ describe('on the screen', () => {
     expect(life).toMatch(/if \(Math\.hypot\(s\.x - eye\.x, s\.z - eye\.z\) <= EARSHOT\) out\.push\(\{ text: s\.text, who: s\.who, at \}\);/);
     expect(life).toMatch(/side: cz > 0 && Math\.abs\(cx\) < Math\.abs\(cz\) \* 0\.45 \? 'behind' : cx < 0 \? 'left' : 'right'/);
     expect(css).toMatch(/\.cg-g-rank-line\[data-side=left\]\{translate:0 -50%;text-align:left;/);
+    /* written once: a point is on the picture by the same rule as the field's own said words */
+    expect(life).toMatch(/if \(this\.v\.z <= 1 && this\.v\.z >= -1 && px >= -40 && px <= w \+ 40\) return \{ on: true, x: px, y: \(-this\.v\.y \* 0\.5 \+ 0\.5\) \* h \};/);
+    expect(view).toMatch(/if \(v\.z > 1 \|\| v\.z < -1\) return null;/); expect(view).toMatch(/if \(s\[0\] < -40 \|\| s\[0\] > w \+ 40 \|\| !free\(/);
     expect(css).toMatch(/\.cg-g-rank-say\{all:unset;cursor:pointer;/);
     expect(css).not.toMatch(/\.cg-g-rank-choice\{[^}]*background/);
   });
@@ -80,7 +83,7 @@ describe('on the screen', () => {
   });
 
   it('under the words, one touch to whose they are: composed, or the novel\'s', () => {
-    expect(life).toMatch(/const label = `\$\{first && this\.o\.life\.novel\.includes\(first\.text\) \? this\.o\.life\.quoted : this\.o\.life\.composed\} · источник`;/);
+    expect(life).toContain("const label = `${novel && ours ? `${this.o.life.composed}; ${this.o.life.quoted}` : novel ? this.o.life.quoted : this.o.life.composed} · источник`;");
     expect(life).toMatch(/this\.tag\.addEventListener\('click', \(\) => \{ if \(this\.tagFor\) this\.o\.open\(this\.tagFor\); \}\);/);
     expect(view).toMatch(/open: \(id\) => \{ this\.picked = \{ kind: 'near', id \}; this\.drawPick\(\); \} \}\);/);
   });

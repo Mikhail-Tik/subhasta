@@ -295,9 +295,10 @@
 .cg-g-thing-more p{margin:.5rem 0 0;font:400 max(.84rem,13px)/1.5 var(--sans);color:rgba(242,236,225,.82)}
 
 /* F-44, in the ranks: a private has no menu, no list and no flags over the divisions. The page's strips and the names over the field step
-   aside (the words said at his elbow stay) and come back while the pointer is at the picture's edge. Nothing is removed. */
-.cg-ranks :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-sheet,.cg-chip,.cg-switch,.eu-bar,.cg-fb,.cg-g-verse,.cg-g-caption,.cg-g-credit),.cg-ranks .cg-g-marks>:not(.cg-g-said){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
-.cg-ranks.cg-ranks-edge :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-sheet,.cg-chip,.cg-switch,.eu-bar,.cg-fb){opacity:1!important;pointer-events:auto!important;transition:opacity .25s}
+   aside (the words said at his elbow stay) and come back while the pointer is at the picture's edge. Nothing is removed. The sheet is not put away:
+   it is there only when he asks whose words he hears. */
+.cg-ranks :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-chip,.cg-switch,.eu-bar,.cg-fb,.cg-g-verse,.cg-g-caption,.cg-g-credit),.cg-ranks .cg-g-marks>:not(.cg-g-said){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
+.cg-ranks.cg-ranks-edge :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-chip,.cg-switch,.eu-bar,.cg-fb){opacity:1!important;pointer-events:auto!important;transition:opacity .25s}
 
 /* F-44, the words of the ranks (field3d/ranklife.ts). A line by the speaker's head is set as the scene's own said words are; a line said out of
    sight stands at the edge it comes from. His own turn: lines of speech, no panel. Under them, one touch to whose words these are. */
@@ -305,7 +306,7 @@
 .cg-g-rank-line{position:absolute;margin:0;max-width:22rem;translate:-50% -100%;text-align:center;font:600 max(16px,2.1vh)/1.24 var(--serif,'Cormorant Garamond',Georgia,serif);color:#f8f1e0;text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95),0 0 12px rgba(7,9,13,.7)}
 .cg-g-rank-line[hidden]{display:none}
 .cg-g-rank-line[data-side=left]{translate:0 -50%;text-align:left;padding-left:1.1rem;border-left:1px solid rgba(212,175,55,.75)}
-.cg-g-rank-line[data-side=right]{translate:-100% -50%;text-align:right;padding-right:1.1rem;border-right:1px solid rgba(212,175,55,.75)}
+.cg-g-rank-line[data-side=right]{translate:0 -50%;text-align:right;padding-right:1.1rem;border-right:1px solid rgba(212,175,55,.75)}
 .cg-g-rank-line[data-side=behind]{translate:-50% 0;padding-bottom:.35rem;border-bottom:1px solid rgba(212,175,55,.75)}
 .cg-g-rank-choice{position:absolute;display:flex;flex-direction:column;gap:2px;width:20rem;pointer-events:auto}
 .cg-g-rank-choice[hidden]{display:none}
