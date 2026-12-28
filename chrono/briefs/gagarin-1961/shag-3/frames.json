@@ -3,7 +3,7 @@
   "height": 1080,
   "peak": {
     "triangles": 2238076,
-    "calls": 149
+    "calls": 177
   },
   "frames": [
     {
@@ -93,8 +93,8 @@
     {
       "t": 60,
       "image": "060.jpg",
-      "triangles": 617266,
-      "calls": 42
+      "triangles": 26364,
+      "calls": 11
     },
     {
       "t": 65,
