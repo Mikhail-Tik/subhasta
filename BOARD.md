@@ -32,14 +32,14 @@
 `data/research/rights/lomonosov_maps.json`. Замысел: `/mnt/project-files/briefs/lomonosov-himiya.md`, `laboratoriya.md`.
 
 ### LAB-1 P1 Первый опыт Ломоносова: медь, огонь, второе взвешивание (адрес `#lomonosov`)
-- status: claimed · принят координатором 28 дек 18:17 UTC, сливается в main отдельным входом, первый экран не меняется
+- status: done · 28 дек 2026, STATE v347 · принят координатором 28 дек 18:17 UTC; отдельный вход `#lomonosov`, первый экран не менялся
 - owner: Claude, поток «Ломоносов» · 2026-12-28 UTC · branch: `claude/lomonosov-1`
 - files: полоса LAB; `chrono/src/main.ts` — только одно ветвление адреса внизу файла; `chrono/LICENSES.md`, `tools/rights_registry.py`,
   `data/research/rights/REGISTRY.md`, `registry.json` — строки 13 карт лаборатории
 - evidence: записи `/mnt/project-files/shots/lomonosov/`
-- **полосе A, вход из спуска:** `import('./lomonosov').then((m) => m.laboratory(host, { from: { x, y, z, yaw, pitch }, seconds: 2.6 }))`.
+- **полосе A, вход из спуска (`from` и `leave` приходят с LAB-2; сейчас в main только `laboratory(host)`):** `import('./lomonosov').then((m) => m.laboratory(host, { from: { x, y, z, yaw, pitch }, seconds: 2.6 }))`.
   Обещание выполняется, когда первый кадр уже нарисован: под облаком спуска ждать его. Глаз плавно приходит с `from` к столу и сразу
-  свободен. Удобная точка входа: у окна под потолком, `{ x: 2.6, y: 3.6, z: 1.2, yaw: .5, pitch: -.62 }` (оси страницы: x от стены с окнами
+  свободен. Удобная точка входа: у окна под потолком, `{ x: 2.6, y: 3.6, z: 1.2, yaw: .94, pitch: -.70 }` (оси страницы: x от стены с окнами
   в зал, y вверх, −z вдоль зала; стол у окна около нуля, стена x = −0,64). Подъём назад: `leave()` из ответа снимает сцену и отдаёт страницу.
   Последняя ступень по карте: Васильевский остров, Ботанический сад, 2-я линия. Час: осень 1756 года, не 1752.
 
