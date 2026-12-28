@@ -6813,5 +6813,6 @@
 - files (Бородино): `chrono/src/field3d/cover.ts`, `chrono/src/field3d/neartrees.ts`, `chrono/src/field3d/trees.ts`, `chrono/src/field3d/ground.ts`, `chrono/src/field3d/view.ts`, `chrono/src/field3d/post.ts`, `chrono/tests/polish-edge.test.ts`, `chrono/tests/polish-upload.test.ts`.
 - files (Тарутино): `chrono/src/field3d/room/ui.ts`, `chrono/tests/polish-event.test.ts`.
 - files (передача текстур при входе на поле): `chrono/src/globe/earth.ts`. Трассировка WebGL на main 892dafa0 показала 27 плиток скрытого глобуса (544×1088), 134,2 мс из 134,9 мс. Проверить также возврат к плану.
+- files (расположение панелей при входе): `chrono/src/main.ts` только `remeasure`. При входе на поле чтение границ панелей заставило браузер заново рассчитать страницу за 11,9 мс. Сверить размер и отступы при открытии и изменении окна.
 - evidence: журнал Z-5, кадры обхода 03–06 и 09, передача текстур при входе в Бородино по медиане выросла со 141,8 до 179,0 мс.
 - accept: дорога от ворот до улицы на плане, цоколь под окнами и кладка у портала, переход от пашни к лесу, час события и осмотра раздельно, полный спуск в Тарутине. Три успешных сравнения smooth подряд на Бородине. Проверить места с моделями L-85, L-84, L-82 и L-86. Без L-83, движения войск и сцены гонца.
