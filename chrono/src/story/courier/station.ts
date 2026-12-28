@@ -14,8 +14,11 @@ import { compare, type Compared, REAL } from './report';
 
 const KEY = 'cg-courier';
 const STATIONS: Readonly<Record<string, readonly Asker[]>> = { 'torzhok-1812': TORZHOK };
-/** the person the rider's own report is put together with, by scene */
+/** the person the rider's own report is put together with, by scene, and the thing on whose table the sheet is laid */
 const CLERK: Readonly<Record<string, string>> = { 'torzhok-1812': 'torzhok-master' };
+const DESK: Readonly<Record<string, string>> = { 'torzhok-1812': 'book' };
+/** the thing of the scene the report is written beside (the stationmaster's book on his table); '' — the scene has no such table */
+export const deskOf = (scene: string): string => DESK[scene] ?? '';
 
 let memory: Memory | null = null;
 const replies = new Map<string, string>();
@@ -94,7 +97,7 @@ export function asking(scene: string, figure: string, changed: () => void): Aske
     rumours: rumours(askers, m).filter((r) => r.from !== a.id).map((r) => r.text),
     left: gone.length ? `Вы не видели: ${gone.map((g) => PLACE[g.at]).join(', ')}. О чём не видел — не скажешь; это для другого проезда.` : '',
     basis: `${ASKING_BASIS} Тема экзамена: ${EXAM.exam}, ${EXAM.subject}, ${EXAM.code} — «${EXAM.wording}».`,
-    sources,
+    sources: done && clerk ? [...sources, { text: `${REAL.by}. ${REAL.after}`, provenance: [REAL.provenance], evidence: 'confirmed' }] : sources,
     report: done && clerk ? {
       facts: FACTS.filter((f) => m.seen.includes(f.id)).map((f) => ({ id: f.id, label: f.said, on: picked.includes(f.id) })),
       toggle(id) { picked = picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]; compared = null; changed(); },
