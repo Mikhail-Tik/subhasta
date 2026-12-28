@@ -510,7 +510,7 @@ export class FieldView {
       clear: plan?.city?.paving?.rect,
       ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
     }, plan);
-    this.cover = cover;
+    this.cover = cover; this.army.woods(cover);   // L-95: horse doesn't ride through a wood
     this.owned.push(cover);
     {
       const how = this.card.querySelector('.cg-g-how'), sh = this.cover.shares, pc = (v: number): string => `${Math.round(v * 100)} %`;

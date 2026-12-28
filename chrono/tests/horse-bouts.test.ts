@@ -1,5 +1,5 @@
 /* The horse in the fight on the 1:1 fields (BOARD L-95): a squadron of the first line that stands before the enemy rides at him; two squadrons mix rider by rider, one gives way
-   and the other goes after it, both fall in again; before foot a squadron wheels off short of the bayonets. A function of the second like the rest: nobody jumps, and
+   and the other goes after it, both fall in again; before foot a squadron wheels off short of the bayonets; never through a wood or a chain of skirmishers. A function of the second like the rest: nobody jumps, and
    nobody rides through his neighbour. */
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
@@ -72,5 +72,25 @@ describe('the horse in the fight', () => {
   it('one who has turned about rides home with his back to the enemy, and faces him again', () => {
     const q: Bout = { count: 120, clash: 40, turn: 40, face: 70 };
     for (let n = 0; n < 120; n += 7) for (const [t, back] of [[58, true], [90, false]] as const) expect(Math.cos(bouted(q, 3, n, false, (n * 0.618) % 1, 0, 0, t).turn), `${n} ${t}`).toBeCloseTo(back ? -1 : 1, 3);
+  });
+  it('rides neither through a wood nor through a chain of skirmishers, and wins by turns', { timeout: 120000 }, () => {
+    const { army, crowd, men, fights } = field('borodino'), wide = 260, wooded = (x: number, z: number): number => (Math.abs(((x + z) % wide + wide) % wide - wide / 2) < 30 ? 1 : 0);
+    const met = [...fights.values()].flat().filter((q) => q.bout.clash > 0), won = [...fights].filter(([p]) => army.units.some((a) => a.u.side === 'russia' && a.parts.includes(p))).flatMap(([, l]) => l).filter((q) => q.bout.clash > 0 && q.bout.turn > q.bout.clash).length;
+    expect((2 * won) / met.length).toBeGreaterThan(0.3); expect((2 * won) / met.length).toBeLessThan(0.7);
+    const chains = army.units.flatMap((a) => a.parts.filter((p) => p.kind === 'skirm')), hit: string[] = [];
+    const all = [...fights].flatMap(([part, l]) => l.map((q) => ({ part, q })));
+    for (const { part, q } of all.filter((_, i) => i % 9 === 0)) for (let t = q.at; t < q.to; t += 7) {
+      army.update(t, far); men.uniforms.uTime.value = t; const P = { ...crowd.pose(part.row) };
+      const near: [number, number][] = [];
+      for (const c of chains) { const C = crowd.pose(c.row); if (Math.hypot(C.x - P.x, C.z - P.z) > 260 || !(C.alive > 0)) continue; const n = (men.alive[c.row] = Math.round(C.alive * c.men)); for (let i = 0; i < n; i++) { men.manAt(c.row, i, out); near.push([out[0]!, out[1]!]); } }
+      if (!near.length) continue;
+      const n = (men.alive[part.row] = Math.round(P.alive * part.men));
+      for (let i = 0; i < n; i++) { men.manAt(part.row, i, out); if (near.some((p) => Math.hypot(p[0] - out[0]!, p[1] - out[1]!) < 0.8)) hit.push(`${part.row} ${Math.round(t - q.halt)}`); }
+    }
+    expect(hit).toEqual([]);
+    const some = new Float32Array(1); army.woods({ wood: some, yard: some, at: (_, x, z) => wooded(x, z) });
+    let through = 0, rides = 0;
+    for (const [part, l] of fights) for (const q of l) { rides++; army.update(q.at - 1, far); const P = { ...crowd.pose(part.row) }; for (let t = q.at; t <= q.halt; t += 2) { army.update(t, far); const R = crowd.pose(part.row); if (wooded(R.x, R.z)) through++; } if (wooded(P.x, P.z)) through++; }
+    expect(rides).toBeGreaterThan(0); expect(through).toBe(0);
   });
 });

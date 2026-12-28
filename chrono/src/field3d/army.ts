@@ -115,7 +115,7 @@ const SHORT = 110, HELD = 900, HELD_HORSE = 1300, APART = 200;
 const STORM = 700, BACK_MOST = 190, AGAIN = 1560;
 /* L-95 (ours): how far a squadron rides for an enemy squadron and for foot, how near the foot it comes, how often it is tried, m and s; how far the beaten side goes behind
    its place and how far it is ridden after, m */
-const RIDE = { horse: 460, foot: 560, short: 62, least: 58, again: 1080, behind: 85, after: 80 } as const;
+const RIDE = { horse: 460, foot: 560, short: 62, chain: 30, least: 58, again: 660, behind: 85, after: 80 } as const;
 const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d);
@@ -148,7 +148,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Волны атаки — реконструкция. Об атаке на флеши источник говорит: головные части французских колонн, поражаемые картечью и огнём егерей, «были опрокинуты в лес несколько раз» (М. И. Богданович. История Отечественной войны 1812 года. Т. 2. СПб., 1859, с. 178). Поэтому батальон первой линии наступающей части идёт вперёд, останавливается под огнём, подаётся назад, откатывается толпой и снова строится на своём месте. Который, когда, сколько раз и на сколько шагов — наше допущение; место и минута записи не меняются.',
   'Следы похода и боя — реконструкция: у каждого своя мера пыли (в холодные месяцы — грязи), выгоревшего сукна и пороховой копоти, у немногих нет кивера или видна повязка; цвета формы — по источнику. О пыли под Смоленском пишет очевидец, художник Х. В. Фабер дю Фор: колонны на дальних холмах поднимали «вихри пыли» (изд. 1895 г., с. 85, перевод редакции). Кто именно и сколько — наше допущение.',
   'Войска в городе — реконструкция: запись даёт место части, а не каждого человека, и ряды обходят дома. Ряд, перед которым стоит дом, продолжается за ним; стрелок в цепи у стены держится своего места.',
-  'Конный бой — реконструкция. О бое у кургана 26 августа (7 сентября) 1812 года источник говорит: «атаки следовали за атаками» (Военная энциклопедия. Т. 5. СПб., 1911, статья «Бородино», с. 19–31). Поэтому эскадрон первой линии идёт на стоящего перед ним противника рысью, потом галопом. С конницей он сходится, всадники рубятся один на один, около минуты спустя одна сторона уходит, другая её преследует, и обе собираются снова. Перед пехотой он поворачивает, не доходя до штыков. Который эскадрон, когда, сколько раз и кто взял верх — наше допущение.',
+  'Конный бой — реконструкция. О бое у кургана 26 августа (7 сентября) 1812 года источник говорит: «атаки следовали за атаками» (Военная энциклопедия. Т. 5. СПб., 1911, статья «Бородино», с. 19–31). Поэтому эскадрон первой линии идёт на конницу, стоящую перед ним, рысью, потом галопом. Всадники рубятся один на один, меньше чем через минуту одна сторона уходит, другая её преследует, и обе собираются снова. Через лес, ручей и цепь стрелков эскадрон не атакует. Который эскадрон, когда, сколько раз и кто взял верх — наше допущение.',
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
   'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, залп каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
@@ -215,6 +215,7 @@ export class Army {
   private readonly ahead = new Map<ArmyUnit, number[][]>();
   /** L-76: the ground taken by those who stand, and how each part goes round them on each leg */
   private standing = new Taking();
+  private chains = new Taking();   // the skirmishers' ground, the same way
   private readonly bends = new Map<ArmyUnit, (Bend | null)[][]>();
   /** … and the parts that wind their way between the others as a column */
   private readonly files = new Map<ArmyUnit, Over[][]>();
@@ -500,7 +501,7 @@ export class Army {
       for (const q of s.at) taking.add(q.b, q.from, q.to);
     }
     /* the chains of skirmishers: ahead of the battalion, where no body stands and no other chain is out */
-    const chains = new Taking();
+    const chains = (this.chains = new Taking());
     for (const a of this.units) this.ahead.set(a, this.laid.get(a)!.map((r) => r.map(() => AHEAD)));
     for (const s of stands) for (const k of s.own) {
       const part = s.a.parts[k]!, plan = this.plans.get(s.a.u.id)!, box = extentOf('open', part.men, { ...part.spec, crewPerGun: 8 });
@@ -514,7 +515,7 @@ export class Army {
         if (n < least) { least = n; best = d; }
         if (!n) break;
       }
-      for (const q of at(best)) chains.add(q.b, q.from, q.to);
+      for (const q of at(best)) chains.add(q.b, q.from, q.to, s.a);
       for (const q of s.at) this.ahead.get(s.a)![q.i]![k] = best;
     }
   }
@@ -719,6 +720,17 @@ export class Army {
      other after it; at foot it wheels off short of the bayonets. Then it falls in behind its place and comes up again. Never through anybody who stands, over a brook or a
      wall, nor while it lets its own through. A general rule */
   private readonly fights = new Map<Part, Ride[]>();
+  private grown: ((x: number, z: number) => number) | null = null;
+  /** Where the place has woods and yards, 0..1 (field3d/cover.ts), known only after the army stands: horse doesn't ride through them. */
+  woods(cover: { wood: Float32Array; yard: Float32Array; at(ch: Float32Array, x: number, z: number): number }): void {
+    this.grown = (x, z) => Math.max(cover.at(cover.wood, x, z), cover.at(cover.yard, x, z));
+    this.rides();
+  }
+  private clear(l: { x: number; z: number; yaw: number }, lo: number, hi: number, hx: number): boolean {
+    const f = this.grown, s = Math.sin(l.yaw), c = Math.cos(l.yaw), n = Math.ceil((hi - lo) / 10);
+    if (f) for (let u = -hx; u <= hx; u += hx / 3) for (let k = 0; k <= n; k++) { const v = lo + ((hi - lo) * k) / n; if (f(l.x + c * u + s * v, l.z + s * u - c * v) > 0.25) return false; }
+    return true;
+  }
   private rides(): void {
     interface Stands { a: ArmyUnit; part: Part; from: number; to: number; x: number; z: number; yaw: number; attacks: boolean; i: number; at: number }
     const all: Stands[] = [], taken = new Map<Part, [number, number][]>(), ground = new Taking();
@@ -752,38 +764,46 @@ export class Army {
       const line = horse.filter((q) => q.a === l.a && q.i === l.i), turn = ((l.at * 5 + Math.floor(hash11(this.index.get(l.a)! * 3.3 + l.i * 1.7) * line.length)) % line.length) / line.length;
       for (let n = 0, at = l.from + 40 + turn * RIDE.again; at < l.to; n++, at += RIDE.again * (0.8 + 0.4 * hash11(l.part.seed * 5.3 + n * 0.37))) {
         const h = (k: number): number => hash11(l.part.seed * 4.1 + n * 0.61 + k + l.from * 1.3e-3);
-        for (const { e, d, yaw } of near) {
-          const on = e.part.kind === 'horse', clash = on ? Math.round(320 + 180 * h(0.7)) / 10 : 0, wins = h(0.3) < 0.5;
+        tries: for (const { e, d, yaw } of near) for (const back of e.part.kind === 'horse' ? [RIDE.behind, 50] : [RIDE.behind]) {
+          const on = e.part.kind === 'horse', clash = on ? Math.round(320 + 180 * h(0.7)) / 10 : 0, wins = ((this.fights.get(l.part)?.length ?? 0) + (hash11(l.part.seed * 4.1 + 0.3) < 0.5 ? 1 : 0)) % 2 === 0;   // «с переменным успехом»: by turns
           /* who attacks rides the longer way; the two halt on both sides of one point, `gap` from it each */
-          const all_ = d - 2 * MIX.gap, mine = on ? Math.max(12, all_ * (0.5 + 0.12 * h(0.9))) : d - RIDE.short, theirs = all_ - mine;
-          const me = this.rideFor(l, at, yaw, mine, clash, wins, on ? theirs : 0), foe = on ? this.rideFor(e, 0, yaw + Math.PI, theirs, clash, !wins, mine) : null;
+          const all_ = d - 2 * MIX.gap, mine = on ? Math.max(12, all_ * (0.5 + 0.12 * h(0.9))) : Math.min(d - RIDE.short, this.toChain(l, d, at) - RIDE.chain), theirs = all_ - mine;
+          if (!on && mine < RIDE.least * 0.75) continue;
+          const me = this.rideFor(l, at, yaw, mine, clash, wins, on ? theirs : 0, back), foe = on ? this.rideFor(e, 0, yaw + Math.PI, theirs, clash, !wins, mine, back) : null;
           if (foe) { const by = me.halt - foe.halt; foe.at += by; foe.halt += by; foe.to += by; if (foe.at < e.from + 20 || foe.to > e.to - 20 || !idle(e.part, foe.at - 40, foe.to + 30)) continue; }
           if (me.to > l.to - 20 || !idle(l.part, me.at - 40, me.to + 30)) continue;
           /* the ground of it all is free but for the two themselves: the ground between them, and each one's behind its own place */
           const from = Math.min(me.at, foe?.at ?? Infinity), to = Math.max(me.to, foe?.to ?? 0), wide = Math.max(l.part.front, on ? e.part.front : 0) / 2 + 5, own = [l, ...(foe ? [e] : [])].map((q) => groundBlock(q.x, q.z, q.yaw, 1, 0.3));
           const way = (q: { x: number; z: number }, w: number, lo: number, hi: number, hx: number): { b: Block; q: { x: number; z: number; yaw: number }; lo: number; hi: number; hx: number } => ({ b: groundBlock(q.x + (Math.sin(w) * (lo + hi)) / 2, q.z - (Math.cos(w) * (lo + hi)) / 2, w, hx, (hi - lo) / 2), q: { ...q, yaw: w }, lo, hi, hx });
           const ways = [way(l, yaw, 0, foe ? d : mine + 14, wide), way(l, l.yaw, -me.behind, 0, l.part.front / 2 + 4), ...(foe ? [way(e, e.yaw, -foe.behind, 0, e.part.front / 2 + 4)] : [])];
-          if (ways.some(({ b, q, lo, hi, hx }) => this.standing.near(b, from, to).some((t) => touch(b, t) && !own.some((o) => touch(t, o))) || !ground.free(b, from, to, 0) || !this.open(q, lo || hi, hx))) continue;
+          if (ways.some(({ b, q, lo, hi, hx }) => this.standing.near(b, from, to).some((t) => touch(b, t) && !own.some((o) => touch(t, o))) || !ground.free(b, from, to, 0) || !this.chains.free(b, from, to, 0) || !this.open(q, lo || hi, hx) || !this.clear(q, lo, hi, hx))) continue;
           for (const w of ways) ground.add(w.b, from, to);
           for (const [q, r] of [[l.part, me], ...(foe ? [[e.part, foe]] : [])] as [Part, Ride][]) { taken.get(q)!.push([r.at, r.to]); (this.fights.get(q) ?? this.fights.set(q, []).get(q)!).push(r); }
-          break;
+          break tries;
         }
       }
     }
     for (const list of this.fights.values()) list.sort((p, q) => p.at - q.at);
   }
+  /* how far ahead of a squadron, up to `far` m, the enemy's chain of skirmishers is out in those minutes */
+  private toChain(l: { a: ArmyUnit; part: Part; x: number; z: number; yaw: number }, far: number, at: number): number {
+    const s = Math.sin(l.yaw), c = Math.cos(l.yaw), lane = groundBlock(l.x + (s * far) / 2, l.z - (c * far) / 2, l.yaw, l.part.front / 2 + 5, far / 2);
+    let least = far;
+    for (const t of this.chains.near(lane, at, at + 120)) if (touch(lane, t) && (t as Block & { own: ArmyUnit }).own.u.side !== l.a.u.side) least = Math.min(least, s * (t.x - l.x) - c * (t.z - l.z) - t.hz * Math.abs(Math.cos(t.yaw - l.yaw)) - t.hx * Math.abs(Math.sin(t.yaw - l.yaw)));
+    return least;
+  }
   /* one squadron's part in it: out at a growing pace to its halt, `out` m from its place; then after the enemy and home, or back behind its place, and up to it when it has fallen in */
-  private rideFor(l: { part: Part; x: number; z: number; yaw: number }, at: number, yaw: number, out: number, clash: number, wins: boolean, theirs: number): Ride {
+  private rideFor(l: { part: Part; x: number; z: number; yaw: number }, at: number, yaw: number, out: number, clash: number, wins: boolean, theirs: number, back: number): Ride {
     const go = rideOf(out, 8, 130), legs: Ride['legs'] = [], h = hash11(l.part.seed * 8.7 + at * 1e-3), met = clash > 0;
     let t = go.t, s = out;
     const ride = (gone: number, top: number): void => { const r = rideOf(Math.abs(gone), top); legs.push({ t, for: r.t, from: s, way: gone, at: r.at }); t += r.t; s += gone; }, halt = go.t;
     legs.push({ t: 0, for: go.t, from: 0, way: out, at: go.at });
     let turn: number, face: number, behind: number;
     if (met && wins) {
-      behind = 26; t += clash + 3; ride(Math.min(RIDE.after, theirs + 2 * MIX.gap + 40), 5); turn = t - halt; t += 2; ride(-s, 4.6); face = t - halt; t += 20;
+      behind = 26; t += clash + 3; ride(Math.min(RIDE.after, theirs + 2 * MIX.gap + back - 45), 5); turn = t - halt; t += 2; ride(-s, 4.6); face = t - halt; t += 20;
     } else {
       /* thrown back, or off from before the bayonets: behind its place, there it falls in, and at a walk to its place again */
-      behind = met ? RIDE.behind : 45 + 40 * h; turn = met ? clash : -0.5; t += met ? clash + 1.5 : 2.2; ride(-s - behind, met ? 7 : 6); face = t - halt; t += 40 + 40 * h; ride(behind, 1.6); t += 4; behind += 26;
+      behind = met ? back : 45 + 40 * h; turn = met ? clash : -0.5; t += met ? clash + 1.5 : 2.2; ride(-s - behind, met ? 7 : 6); face = t - halt; t += 40 + 40 * h; ride(behind, 1.6); t += 4; behind += 26;
     }
     return { at, halt: at + halt, to: at + t, yaw, legs, behind, bout: { count: 0, clash, turn, face } };
   }
