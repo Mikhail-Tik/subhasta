@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { atDetail, bareFoot, hand, hairOf, head, surface, trunk } from '../figure';
+import { atDetail, bareFoot, hand, hairOf, head, surface, trunk, trunkAt } from '../figure';
 import { smooth } from '../wind';
 import { type Point, Batch, colour, solid, tau } from './batch';
 import { faceFor } from './bathers';
@@ -115,30 +115,52 @@ function arm(body:THREE.Group,k:number){
     if(wrap>0)palm.quaternion.slerp(support,wrap);
     if(bend+wet>0)palm.rotation.set(.68,-.19*k,-k*.24);
     if(guide>0)palm.rotation.set(2.29,.36,-.43);
-    if(guide>0)palm.rotation.set(1.34,.34*k,-k*.76);
+    if(guide>0 && k<0)palm.rotation.set(1.34,.34*k,-k*.76);
     return palm;
   };
 }
 
 function leg(body:THREE.Group,k:number) {
   const pivot=new THREE.Group();pivot.position.set(k*.094,.86,0);body.add(pivot);
+  const thigh=new Batch();
+  thigh.rod([0,0,0],[0,-.412,0],.091,.061,0x5b4637,10);
+  thigh.oval([0,-.403,0],[.063,.071,.063],0x584636,0,0,9);
+  solid(pivot,thigh.geometry(),'Бедро');
+  const knee=new THREE.Group();
+  pivot.add(knee);knee.position.y=-.408;
+  const shin=new THREE.Group();knee.add(shin);shin.position.y=.408;
   const b=new Batch();
-  b.rod([0,0,0],[0,-.412,0],.091,.061,0x5b4637,10);
   b.rod([0,-.399,0],[0,-.787,0],.064,.042,0x564739,10);
   for(let j=0;j<6;j++){
     const y=-.703+j*.041,r=.048+j*.003;
     b.rod([0,y,0],[0,y+.051,0],r,r+.003,colour(0x826449,1+.08*sin(j+k)),10);
   }
   bareFoot(0,k).forEach(g=>b.add(g.translate(0,-.854,0),skin));
-  solid(pivot,b.geometry(),'Нога');
+  solid(shin,b.geometry(),'Нога');
   const footwear=new Batch();
   footwear.oval([0,-.803,-.055],[.064,.063,.149],0x5d3822,0,0,12);
   footwear.oval([0,-.839,-.058],[.067,.017,.156],0x402919,0,0,12);
   footwear.rod([0,-.779,0],[0,-.718,0],.065,.059,0x754932,12);
-  const boot=solid(pivot,footwear.geometry(),'Обувь');
-  return (gait:number,bare:boolean,stoop=0)=>{
+  const boot=solid(shin,footwear.geometry(),'Обувь');
+  return (gait:number,bare:boolean,stoop=0,advance?:number)=>{
     pivot.position.y=.839+.31*stoop-.027*Math.abs(gait);
     pivot.rotation.x=.317*gait;
+    knee.rotation.x=0;pivot.scale.y=1;
+    if(advance!==undefined){
+      const lift=Math.max(0,advance);
+      const bend=.097+.87*lift*lift;
+      pivot.rotation.x=.362*gait+.48*bend;
+      knee.rotation.x=-bend;
+      const a=pivot.rotation.x+body.rotation.x;
+      const reach=.408*cos(a)+.448*cos(a-bend);
+      const z=.86*sin(body.rotation.x)-.408*sin(a)-.448*sin(a-bend);
+      const x=pivot.position.x;
+      const angle=body.rotation.y;
+      const target=footing(body.position.x+x*cos(angle)+z*sin(angle),body.position.z+z*cos(angle)-x*sin(angle));
+      const length=body.position.y+.86-target-.057-.142*lift;
+      pivot.position.y=.86;
+      pivot.scale.y=Math.max(.81,Math.min(1.16,length/reach));
+    }
     boot.visible=!bare;
   };
 }
@@ -189,6 +211,31 @@ export function traveller(world:THREE.Group) {
   h.add(head(face,colour(skin),colour(0x513529)),0xffffff);
   hairOf('long',face,seed,{curl:.54,nape:.61,volume:.32}).forEach(g=>h.add(g,0x50372b));
   const skull=solid(body,h.geometry(),'Затылок');
+  // A second surface across the shoulder seam and loose, overlapping shirt
+  // panels. Only seen over the shoulder, never between the eyes and a hand.
+  const linen=new Batch();
+  for(const k of [-1,1]){
+    linen.oval([k*.168,1.339,.002],[.088,.082,.081],colour(shirt,.93),0,.13*k,14);
+  }
+  linen.add(surface(54,37,(u,v)=>{
+    const y=1.001+.436*v,a=tau*u;
+    const folds=.006*cos(6*a+3*v)+.0037*sin(9*a-v*9)+.0047*sin((v+sin(2*a+v)*.26)*26)*(1-v);
+    const [x,z]=trunkAt(y,cos(a),sin(a),(.023+folds)*smooth(1.474,1.383,y));
+    return [x,y,z];
+  },(u,v)=>.8+.11*cos(6*tau*u+3*v)+.066*sin(tau*9*u-9*v)+.13*v),shirt);
+  linen.add(surface(54,17,(u,v)=>{
+    const a=u*tau,w=.18+(.044+.012*cos(6*a+v*1.4)+.009*sin(9*a-v*4))*(1-v);
+    return [cos(a)*w,.61+v*.362+.023*sin(3*a+1.7)*(1-v),sin(a)*w*(.94+.076*cos(a-v))];
+  },(u,v)=>.86+.13*cos(6*u*tau+v*1.4)+.053*sin(9*u*tau-4*v)),shirt);
+  linen.add(surface(45,5,(u,v)=>{
+    const a=tau*u,w=.181+.014*sin(v*3.1);
+    return [cos(a)*w,.962+.051*v+.013*sin(a+.6),sin(a)*w*.962];
+  },(_u,v)=>.72+.19*sin(3.12*v)),0x664936);
+  linen.oval([-.162,.897,.14],[.084,.101,.051],0x64402c,-.17,0,13);
+  linen.oval([-.162,.941,.169],[.081,.046,.034],0x79573a,-.17,0,13);
+  linen.rod([-.16,.917,.201],[-.141,.847,.178],.006,.003,0x473022);
+  linen.rod([-.192,.977,.102],[-.131,.997,.16],.013,.011,0x765133);
+  const reverse=solid(body,linen.geometry(),'Полотнища рубахи и поясная сумка');
   const limbs=atDetail(1,()=>[-1,1].map(k=>({k,arm:arm(body,k),leg:leg(body,k)})));
   const leftBehind=new Batch();
   for(const k of [-1,1]){
@@ -233,11 +280,11 @@ export function traveller(world:THREE.Group) {
       // Bring a foot up toward each hand while stooping over the ties.
       limb.leg((limb.k>0?1.96:1.34)*bend,w.barefoot,bend);
     }
-    body.rotation.y=yaw;skull.visible=back;
+    body.rotation.y=yaw;skull.visible=back;reverse.visible=back;
     mark(p,gait,sun);
     cloth.visible=grip>.01;cloth.scale.y=grip;cloth.position.y=1.439-.36*(1-grip);
     for(const limb of limbs){
-      if(!bend)limb.leg(gait*limb.k,w.barefoot);
+      if(!bend)limb.leg(gait*limb.k,w.barefoot,0,back && w.movingNow?cos(step)*limb.k:undefined);
       const guide=w.movingNow&&limb.k===1?Math.max(interval(w.time,28,2.9),w.lane==='birches'?interval(w.time,63,2.3):0):0;
       const palm=limb.arm(limb.k*(gait+.06*cos(clock*2.7)+cold*sin(9*clock)),!back,reach,grip,
         w.person?.id==='anxious'?w.gesture:0,cold,bend,wet,guide);
