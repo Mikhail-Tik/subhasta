@@ -7165,3 +7165,16 @@
   [main 892dafa0](chrono/briefs/gagarin-1961/shag-2/still-main.json) и
   [ветке E-2](chrono/briefs/gagarin-1961/shag-2/still-e2.json), 76,3 и 26,7 мс соответственно.
   В самом полёте p95 интервала кадров 1 583,2 мс. Пороги сохранены. Без слияния, ждём решения автора.
+
+### E-3 P1 «Восток» · перед просмотром автора
+- status: claimed
+- owner: Codex · 2026-12-28 UTC
+- branch: codex/gagarin-1961 · влит origin/main d1f64d43. Только PR, без слияния.
+- files: `chrono/src/gagarin-1961/**`, `chrono/briefs/gagarin-1961/shag-3/**`,
+  `chrono/tools/vostok-*.mjs`, `chrono/tests/vostok-flight.test.ts`.
+  Два эскиза по указанию автора переезжают из src в briefs с сохранением происхождения.
+  До переноса заявлены `tools/rights_registry.py`, `data/research/rights/gagarin_1961.json`,
+  `data/research/rights/registry.json`, `data/research/rights/REGISTRY.md`, `chrono/LICENSES.md`.
+- Площадка, пуск снаружи, жесты и свет, спуск и пашня в 3D. Сохранить принятые приборы, Землю, часы.
+  Применить D-71 без правок глобуса. Проверки tsc, полный Vitest, pack, walk, smooth, 240 с полёта
+  отдельно, парные кадры и запись с шумами. Гонца не менять.
