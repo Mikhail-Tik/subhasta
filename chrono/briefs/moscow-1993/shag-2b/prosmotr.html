@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 октября 1993 · Новоарбатский мост · Кадры реконструкции</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#141617; color:#faf1dc; font:15px/1.35 system-ui,sans-serif;
+    display:grid; grid-template-rows:auto minmax(0,1fr) auto; height:100vh; height:100dvh }
+  header,footer,nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap }
+  header,footer { padding:12px max(14px,3vw); justify-content:space-between }
+  h1 { font:normal 1.35rem Georgia,serif; margin:0 }
+  small { color:#c7c3b7; display:block; letter-spacing:.035em }
+  button,a { background:transparent; border:1px solid #585953; padding:7px 12px; border-radius:3px;
+    text-decoration:none; white-space:nowrap; cursor:pointer; font:inherit; color:inherit }
+  [aria-pressed=true] { color:#1b1d1e; background:#eddab5; border-color:#eddab5 }
+  :focus-visible, button:hover,a:hover { outline:1px solid #fff5e5; outline-offset:1px }
+  main { min-height:0; background:#08090a; display:flex; justify-content:center; align-items:center }
+  img { display:block; max-width:100%; max-height:100%; object-fit:contain }
+  #rail { width:100%; flex-wrap:nowrap }
+  input { flex:1; min-width:0; accent-color:#eddab5; cursor:pointer }
+  output { font-variant-numeric:tabular-nums }
+  @media(max-width:850px), (max-height:570px){
+    body {font-size:13px} header,footer {padding:6px 9px} h1 {font-size:1rem}
+    button,a {padding:5px 7px} small {display:none} nav {gap:4px}
+  }
+  @media(max-height:470px){ header div,footer small { display:none } }
+</style>
+<header>
+  <div><h1>Новоарбатский мост</h1><small>4 октября 1993 · Реконструкция</small></div>
+  <nav id="groups" aria-label="Серия"></nav>
+</header>
+<main><img id="frame" alt="" src="posle.png"></main>
+<footer>
+  <nav id="rail" aria-label="Листать кадры">
+    <button type="button" id="prev" aria-label="Предыдущий кадр">←</button>
+    <input type="range" min="0" max="1" step="1" value="1" aria-label="Номер кадра">
+    <button type="button" id="next" aria-label="Следующий кадр">→</button>
+  </nav>
+  <output aria-live="polite"></output>
+  <small>Клавиши ← → листают серию. При выборе «Выстрел» откроется светлый кадр.</small>
+  <a href="posle.png" target="_blank" rel="noopener">1920 × 1080 ↗</a>
+</footer>
+<script>
+  const padded = (n, len=2) => String(n).padStart(len,'0')
+  const groups = [
+    ['Общий план', [['do.png','До · шаг 2'],['posle.png','После · шаг 2б']]],
+    ['Выстрел', Array.from({length:8}, (_,i) => {
+      const ms=18+200*i
+      return [padded(i+1)+'-'+padded(ms,4)+'ms.png', '+'+ms+' мс']
+    })],
+    ['Лица', [['lico-sharf.png','Женщина в шарфе'],['lico-sinyaya-kurtka.png','Сосед с приёмником'],['lico-razgovor.png','Мужчина в зелёном']]],
+    ['В руках', [['priemnik.png','Приёмник'],['gazeta.png','Газета'],['listovka.png','Листовка'],['dengi.png','Деньги на дорогу']]],
+    ['Парапет', [['parapet.png','У перил']]],
+    ['Проход', Array.from({length:19}, (_,i) => ['prohod/'+padded(i*10,3)+'.jpg', Math.floor(i/6)+':'+padded(i*10%60)])]
+  ]
+  const get = sel => document.querySelector(sel)
+  const bar=get('input'), rail=get('#rail'), frame=get('img')
+  let active=0, index=1
+  const tabs=groups.map(([name], i) => {
+    const btn=document.createElement('button')
+    btn.textContent=name
+    btn.onclick=()=>{active=i; show(i===0 ? 1 : 0)}
+    get('#groups').appendChild(btn)
+    return btn
+  })
+  function show(i) {
+    const [name,items]=groups[active], n=items.length
+    index=(i+n)%n
+    const [path,caption]=items[index]
+    tabs.forEach((tab,k)=>tab.setAttribute('aria-pressed', String(k===active)))
+    rail.style.display=n===1 ? 'none' : 'flex'
+    bar.max=n-1
+    bar.value=index
+    bar.setAttribute('aria-valuetext',caption)
+    get('output').textContent=(n===1?'':(index+1)+' / '+n+'　')+caption
+    frame.alt=name+' · '+caption
+    frame.src=get('a').href=path
+  }
+  get('#prev').onclick=()=>show(index-1)
+  get('#next').onclick=()=>show(index+1)
+  bar.oninput=()=>show(Number(bar.value))
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey) return
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault()
+      show(index+(e.key==='ArrowLeft'?-1:1))
+    }
+  })
+  show(1)
+</script>
+</html>
