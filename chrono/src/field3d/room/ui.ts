@@ -756,7 +756,8 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     deskAt(x: number, y: number, on: boolean) {
       deskBox.style.visibility = on ? 'visible' : 'hidden';
       const w = root.clientWidth || 1, h = root.clientHeight || 1;
-      deskBox.style.left = `${Math.round(Math.max(w * 0.3, Math.min(x, w * 0.7)))}px`; deskBox.style.top = `${Math.round(Math.max(h * 0.2, Math.min(y, h * 0.5)))}px`;
+      deskBox.style.left = `${Math.round(Math.max(w * 0.3, Math.min(x, w * 0.7)))}px`; /* on the table where it is seen — and never so low that the last line and the way out leave the picture */
+      deskBox.style.top = `${Math.round(Math.max(h * 0.08, Math.min(y - 40, h - deskBox.offsetHeight - 18)))}px`;
     },
     /** where his head is on the screen now (pixels of the scene's host); `on` false — he is out of the picture */
     talkAt(x: number, y: number, on: boolean) {
