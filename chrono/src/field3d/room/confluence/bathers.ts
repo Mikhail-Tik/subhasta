@@ -184,7 +184,10 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
     : reach?[side*.075,1.176-side*.055,-.302]
     : folded?[-side*.087,1.242-side*.051,-.148]
     : high?[side*.047,1.256,-.261]:[side*.18,.805,-.111];
-  if(pose==='rail' && side===1)elbow[0]=.343;
+  if(pose==='rail' && side===1){
+    wrist[0]=.517;wrist[1]=1.002;wrist[2]=-.114;
+    elbow[0]=.315;elbow[1]=1.115;
+  }
   if(pose==='whisper' && side===1){elbow[1]=1.214;elbow[2]=-.196;}
   const verts=[shoulder,elbow,wrist].map(p=>new THREE.Vector3(...p));
   const curve=new THREE.CatmullRomCurve3(verts,false,'catmullrom',.44);
@@ -204,7 +207,8 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
   const dir = verts[2]!.clone().sub(verts[1]!).normalize();
   const q = new THREE.Quaternion().setFromUnitVectors(down,dir);
   b.add(new THREE.CylinderGeometry(.043,.042,.027,12).applyQuaternion(q).translate(...wrist),paint.clone().multiplyScalar(.6));
-  if(pose==='whisper' && side===1) dir.set(-.48,.69,.33).normalize();
+  if(pose==='rail' && side===1)dir.set(.38,-.64,-.22).normalize();
+  else if(pose==='whisper' && side===1) dir.set(-.48,.69,.33).normalize();
   else if(reach) dir.set(-side,.54,.12).normalize();
   else if(pose==='heart') dir.set(-.41,side,.32).normalize();
   else if(folded) dir.set(-side,.44,.45).normalize();
@@ -237,7 +241,7 @@ function person(b:Batch, f:Figure, fine:boolean) {
   const edge=dye[Math.floor(r()*dye.length)]!;
   const skin=colour(age<12?0xd49779:woman?0xd1a38b:0xbd8d70,.78+r()*.43);
   b.place(x,-depth,z,(f.turn??0)*Math.PI/180,h);
-  if(rider)b.frame.setPosition(0,1.008,.051);
+  if(rider)b.frame.setPosition(0,1.031,.068);
   b.sway=[r()*tau,depth?.018:.011,depth];
   const pose=rider?'seat':walking?role!:f.holds?'carry':['grandfather','memory','neighbour'].includes(f.id)?'heart':
     ['cold','waiting','aunt','listener','guest'].includes(f.id)?'cold':f.pose;
@@ -344,7 +348,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         }
       }
       if(stepPose.y>0.){
-        float stride=sin(stepPose.x)*stepPose.y;
+        float stride=asin(.97*sin(stepPose.x))*.76*stepPose.y;
         float lower=1.-smoothstep(.02,.86,rest.y);
         float tag=-atlas.z;
         if(tag>.5 && tag<2.5){
@@ -462,7 +466,12 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
       const covered=!sitting && !young && (child || r()<.43);
       const floor=covered?.15:.57+.21*r(), w=.156+.036*r();
       const px=pair?x+(i===1?(child?-.126:.118):0):x+d*cos(angle);
-      const pz=pair?z+(i===1?(child?.55:.79):0):z+d*sin(angle);
+      let pz=pair?z+(i===1?(child?.55:.79):0):z+d*sin(angle);
+      if(px>-27&&px<-3){
+        const centre=5.51-.543*px;
+        const gap=1.31;
+        if(Math.abs(pz-centre)<gap)pz=centre+(pz>centre?1:-1)*(gap+.51*Math.abs(pz-centre));
+      }
       const yaw=child?-Math.PI/2:arguing?(i===0?-2.93:.14):leaving?1.04+.71*r():sitting?.87:-1.5+(r()-.5)*3.56;
       contact?.(px,pz,size*.61);
       b.place(px,sitting?.245-.79*size:0,pz,yaw,size);
@@ -502,8 +511,14 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
         b.rod(elbow,wrist,.064,.039,cloth,4);
         b.oval(wrist,[.038,.063,.043],skin,0,0,5);
       }
+      const root=b.frame.clone();
       b.frame.multiply(new THREE.Matrix4().makeTranslation(0,1.548,-.024))
         .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(child?(i?.35:-.48):r()*.45-.28,child?(i?.49:-.62):arguing?.08:r()*1.54-.72,r()*.22-.11)));
+      if(px>=-18 && px<-3.2 && Math.abs(pz-(5.51-.543*px))<2.79){
+        campPortrait(b,{id,years:age,dress:covered?'rus-woman':'rus-man'},skin,hair,old,root,false);
+        b.eye=0;b.fold=0;b.fabric=STUFF.linen;
+        continue;
+      }
       b.add(head(face,skin,hair),0xffffff);
       b.add(veilOf(face,.012,.05+r()*.024,-.05,-.082-r()*.071,seed),covered?(r()>.7?0x853d2a:0xc1ad8e):hair);
       for(const k of [-1,1]) b.oval([.032*k,.005,-.081],[.012,.005,.011],0x342318,0,0,4);

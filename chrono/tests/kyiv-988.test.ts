@@ -5,7 +5,7 @@ import { faceFor as sharedFace } from '../src/field3d/room/people';
 import { bathers, faceFor, staged, witnesses } from '../src/field3d/room/confluence/bathers';
 import { heightAt, descent, offRoad } from '../src/field3d/room/confluence/ridge';
 import { wakes } from '../src/field3d/room/confluence/river';
-import { contacts, silt } from '../src/field3d/room/confluence/ground';
+import { contacts, riverBed, silt } from '../src/field3d/room/confluence/ground';
 import { bank } from '../src/field3d/room/confluence/bank';
 import { riverPlans } from '../src/field3d/room/confluence/register';
 
@@ -140,5 +140,32 @@ describe('K-1, the second view',()=>{
     expect(drops.size).toBeGreaterThan(0);
     expect(g.getAttribute('rest').count).toBe(thread.count);
     m.material.dispose();g.dispose();
+  });
+});
+
+
+describe('K-1, descent and arrival',()=>{
+  it('supports the complete body of every bather on the silt, including the moving elder',()=>{
+    const bed=riverBed(people);
+    for(const f of swimmers) {
+      expect(Math.abs(bed(...f.at)+f.depth!), f.id).toBeLessThan(.01);
+      if(!staged(f))continue;
+      const group=new THREE.Group();
+      const mesh=bathers([f],group,{value:.01});
+      const p=mesh.geometry.getAttribute('position');
+      const atlas=mesh.geometry.getAttribute('atlas');
+      let bottom=Infinity,texels=0;
+      for(let j=0;j<p.count;j++){
+        bottom=Math.min(bottom,p.getY(j));
+        if(atlas.getZ(j)>.9)texels++;
+      }
+      expect(texels, f.id).toBeGreaterThan(200);
+      expect(Math.abs(bottom+f.depth!),f.id).toBeLessThan(.02);
+      mesh.geometry.dispose();mesh.material.dispose();
+    }
+    for(let z=-6;z<=14;z+=.2){
+      const x=z<5?14+(z+6)*2/11:16-(z-5)*2/9;
+      expect(bed(x,z)).toBeCloseTo(-1,3);
+    }
   });
 });

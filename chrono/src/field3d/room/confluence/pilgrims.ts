@@ -61,7 +61,7 @@ export function pilgrims(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     }));
     shadow.rotation.x=-Math.PI/2;
     frame.add(shadow);
-    const offset=rand()*6.28, speed=(role==='race'?9.85:7.14+.83*rand())*Math.sign(pace);
+    const offset=rand()*6.28, speed=(role==='race'?12.55:role==='rail'?5.63:8.61+.94*rand())*Math.sign(pace);
     return (w:Walk)=>{
       const t=w.time, ahead=Math.max(0,start-t-7);
       const point=start+lead+(t-start)*pace+(pace>.4&&pace<1?ahead*.67:0);
@@ -72,6 +72,7 @@ export function pilgrims(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
       const pass=smooth(2,.46,Math.abs(point-t));
       let lane=side+Math.sign(side)*smooth(142,153,point)*11+.097*Math.sin(point*.71+offset);
       if(pass>0 && Math.abs(lane-w.side)<.97) lane+=pass*Math.sign(side)*(.97-Math.abs(lane-w.side));
+      if(role==='rail')lane=2.117;
       const pos=at(point,route,lane);
       if(Math.abs(point-t)<1.43&&pos.distanceToSquared(at(t,w.lane,w.side))<.52){
         const escape=at(point,route,lane+Math.sign(side)*.8);
@@ -82,9 +83,19 @@ export function pilgrims(group:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
       const m=role==='whisper'?-.38:role==='answer'?.32:0;
       const tilt=footing(pos.x+.35*dir.x,pos.z+.35*dir.z)-footing(pos.x-.35*dir.x,pos.z-.35*dir.z);
       frame.rotation.y=angle+.38*m;
-      frame.position.copy(pos);frame.position.y+=.026;
+      frame.position.copy(pos);frame.position.y+=.013;
       const phase=t*speed+offset;
-      step.set(phase,(role==='race'?.418:role==='rail'?.137:.278)*height/1.7,tilt/.7,m);
+      mesh.rotation.x=role==='race'?-.187:role==='rail'?-.112:role==='quiet'?-.067:-.024;
+      mesh.position.z=-Math.sin(mesh.rotation.x)*.56;
+      if(role==='rail'&&point<6.34){
+        const grip=at(point+.028,'road',2.619);
+        const along=pos.clone().sub(grip);
+        frame.position.x=grip.x-.444*(-dir.z)-.11*dir.x;
+        frame.position.z=grip.z-.444*dir.x-.11*dir.z;
+        frame.position.y=footing(frame.position.x,frame.position.z)+.059;
+        mesh.rotation.z=Math.max(-.39,Math.min(.31,-along.y*1.28));
+      }
+      step.set(phase,(role==='race'?.428:role==='rail'?.225:.36)*height/1.7,tilt/.7,m);
       shadow.position.set(0,.027,.019);
       shadow.rotation.x=-Math.PI/2+Math.atan(tilt/.7);
       shadow.rotation.y=(footing(pos.x-.25*dir.z,pos.z+.25*dir.x)-footing(pos.x+.25*dir.z,pos.z-.25*dir.x))/.5;

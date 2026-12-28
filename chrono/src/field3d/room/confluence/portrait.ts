@@ -18,7 +18,7 @@ const levels=[decode(middle),decode(near)] as const;
 
 /** The HM08 head in camp.glb has a continuous neck. Preserve the UV seams and
  * authored normals. Blend below the chin to the torso's frame before batching. */
-export function campPortrait(b:Batch,f:Figure,skin:THREE.Color,hair:THREE.Color,old:number,body:THREE.Matrix4,fine:boolean){
+export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>,skin:THREE.Color,hair:THREE.Color,old:number,body:THREE.Matrix4,fine:boolean){
   const age=f.years??31, youth=smooth(20,6,age), woman=f.dress==='rus-woman', delicate=woman?1:youth;
   const seed=seedOf(f.id), r=rng(seed), phase=r()*tau;
   const width=.96+.116*r()-.012*delicate+.175*youth, length=.955+.097*r()-.083*delicate-.084*youth;
@@ -66,7 +66,7 @@ export function campPortrait(b:Batch,f:Figure,skin:THREE.Color,hair:THREE.Color,
       return a;
     },(_u,v)=>.72+.48*v,{open:true}),paint);
   };
-  const eyeLevel=new THREE.Vector3(0,.014,-.078).applyMatrix4(b.frame).y-b.neck!.y;
+  const eyeLevel=new THREE.Vector3(0,.014,-.078).applyMatrix4(b.frame).y-(b.neck?.y??0);
   const iris=[0x484833,0x3e2a1c,0x3e565c,0x5d4532,0x49402a][seed%5]!;
   const gaze=(f.holds?.0016:(r()-.5)*.0033), look=f.holds?-.0021:.001*(r()-.5);
   for(const k of [-1,1]){

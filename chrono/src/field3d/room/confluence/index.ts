@@ -88,7 +88,7 @@ export function confluence(data: RoomScene) {
     update(t:number, outside:boolean) {
       clock.value=t;
       const hidden=walkCamera && mist && walkCamera.position.x+mist.far < -75;
-      const far=!!walkCamera&&walkCamera.position.x<-68;
+      const far=!!walkCamera&&walkCamera.position.x<-24;
       silhouettes.visible=far;
       families.visible=!far;
       crowd.visible=outside && !hidden;

@@ -121,11 +121,11 @@ const surface = /* glsl */ `
     vec3 bed=mix(vec3(.054,.068,.039),vec3(.042,.068,.052),a.r)*(.052+.948*uDay)*(.76+.44*a.g);
     bed=mix(bed,vec3(.149,.12,.065)*(.075+.925*uDay),shallow);
     vec3 c=mix(bed,refl,f)*(1.-.53*shadow);
-    float flash=pow(max(0.,dot(R,uSun)),230.);
+    float flash=pow(max(0.,dot(R,uSun)),230.)*(1.-.91*smoothstep(5.,32.,cameraPosition.y));
     // Wide glints are visible through the morning veil from the ridge.
     float overlook=smoothstep(3.,27.,cameraPosition.y);
     float ribbon=exp(-pow(abs(p.y+.29*p.x-6.+19.*(a.x-.5))/(13.+.068*abs(p.x)),2.));
-    c+=overlook*morning*(vec3(.169,.13,.081)+ribbon*vec3(1.29,.87,.44)*(.24+1.21*broken));
+    c=mix(c,c*.16+vec3(.076,.096,.095)+ribbon*vec3(.32,.21,.098)*(.17+.86*broken),overlook*morning);
     float moon=pow(max(0.,dot(R,uMoon.xyz)),320.);
     c+=vec3(1.,.72,.36)*(flash*uSunK+uDay*broken*(.046*pow(clamp(rings,0.,1.),7.)+.009*max(0.,rings)));
     c+=vec3(.72,.83,1.)*moon*uMoon.w;

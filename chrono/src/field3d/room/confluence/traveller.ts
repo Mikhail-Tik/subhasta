@@ -114,6 +114,7 @@ function arm(body:THREE.Group,k:number){
     if(lift>0)palm.quaternion.slerp(cupped,lift*(1-cold));
     if(wrap>0)palm.quaternion.slerp(support,wrap);
     if(bend+wet>0)palm.rotation.set(.68,-.19*k,-k*.24);
+    if(guide>0)palm.rotation.set(2.29,.36,-.43);
     if(guide>0)palm.rotation.set(1.34,.34*k,-k*.76);
     return palm;
   };
@@ -136,7 +137,7 @@ function leg(body:THREE.Group,k:number) {
   footwear.rod([0,-.779,0],[0,-.718,0],.065,.059,0x754932,12);
   const boot=solid(pivot,footwear.geometry(),'Обувь');
   return (gait:number,bare:boolean,stoop=0)=>{
-    pivot.position.y=.86+.31*stoop;
+    pivot.position.y=.839+.31*stoop-.027*Math.abs(gait);
     pivot.rotation.x=.317*gait;
     boot.visible=!bare;
   };
@@ -225,7 +226,7 @@ export function traveller(world:THREE.Group) {
     pair.visible=w.barefoot;
     const reach=Math.max(w.gesture,wet,cold*(.7+.12*sin(4*clock)));
     body.position.copy(p);
-    if(back && w.movingNow)body.position.y+=.014*cos(step*2)-.041;
+    if(back && w.movingNow)body.position.y+=.014*cos(step*2)-.028;
     body.rotation.z=back?.032*gait:0;
     body.rotation.x=back && w.movingNow?-.079:0;
     if(bend>0) for(const limb of limbs){

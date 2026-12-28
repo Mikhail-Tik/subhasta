@@ -3,7 +3,9 @@ import type { RoomScene } from '../../../types/sandbox';
 import { placeGrove } from '../nature';
 import { noise2, rng, seedOf } from '../wind';
 import { Batch, colour, solid, tau, type Point } from './batch';
+import { footing } from './walk';
 import { heightAt, offRoad } from './ridge';
+const {sin,cos}=Math;
 
 /** Draw twigs and individual leaves into two masks, once. Layers are placed in the round,
  *  one bunch at each branch tip. Willow shoots hang down below their parent branches. */
@@ -73,13 +75,13 @@ export function woodlands(data: RoomScene, group: THREE.Group, clock: THREE.IUni
   });
   const light = {value:new THREE.Color()};
   function tree(x:number,z:number,h:number,kind:string) {
-    const y = heightAt(x,z), willow = kind==='willow', pine=kind==='pine', near = Math.hypot(x,z)<50;
+    const y = Math.min(footing(x,z),heightAt(x,z)), willow = kind==='willow', pine=kind==='pine', near = Math.hypot(x,z)<50;
     const birch=kind==='birch', slim=birch||pine, slope=x<-180 && x>-451;
     const slant=r()-.5, side=r()-.5, broad=.61+.73*r();
     const lift = willow ? .32 : slim?.27+.23*r():.14+.25*r(), lean=(willow?.14:.34)*slant;
     const broken=!near && !pine && r()<.11;
     if(slope) h*=.62+.91*r();
-    const base:Point=[x,y-.45,z], fork:Point=[x+h*lean,y+h*lift,z+side*.13*h];
+    const base:Point=[x,y-.64,z], fork:Point=[x+h*lean,y+h*lift,z+side*.13*h];
     bark.rod(base,fork,h*(willow?.033:slim?.012:.024),h*.011,kind==='birch'?0xbab099:0x49392a,near?9:3);
     if(slope || near){
       const end:Point=[fork[0]+h*lean*.58,y+h*(broken?.56:.74),fork[2]+.1*side*h];
@@ -91,6 +93,15 @@ export function woodlands(data: RoomScene, group: THREE.Group, clock: THREE.IUni
       }
     }
     const tint = colour(pine?0x344130:willow?0x738450:birch?0x889656:0x657637).lerp(colour(0x314538),r()*.67);
+    const bankward=z>45&&z<186&&x<-85&&x>-450;
+    if(bankward){
+      const foot=footing(x,z);
+      for(let j=0;j<5;j++){
+        const a=j*2.4+side,span=h*(.074+.037*cos(j*7+x));
+        const u=x+span*sin(a), v=z+span*cos(a);
+        bark.rod([x,foot+.21,z],[u,footing(u,v)-.062,v],.013*h,.018,0x4b3929,4);
+      }
+    }
     const count = near?28:broken?4:pine?6:slope?7:6;
     const gap=tau*r();
     for(let i=0;i<count;i++){
@@ -107,6 +118,14 @@ export function woodlands(data: RoomScene, group: THREE.Group, clock: THREE.IUni
       const s=h*(pine?.34-.21*u:near?.266:slim?.19+.112*r():.241+.169*r())*(.87+.29*r());
       const c = tint.clone().multiplyScalar((.47+u*.63)*(.8+.33*r())*(1+.23*Math.cos(a)));
       for(let j=0;j<2;j++) shapes[0]!.tuft(tip[0],tip[1]-.39*s,tip[2],s*broad,s*(slim?1.37:.66+.42*r()),a+j*1.57,c);
+      if(bankward && !pine && i%2){
+        for(let j=0;j<3;j++){
+          const angle=a+j*2.39+gap;
+          const width=.31+.33*Math.abs(sin(j*9+a));
+          shapes[0]!.tuft(tip[0]+.35*s*Math.cos(angle),tip[1]-.4*s+.24*s*Math.sin(j*5+gap),
+            tip[2]+.4*s*Math.sin(angle),s*width*broad,s*(slim?.99:.68),angle,c.clone().multiplyScalar(.82+.37*Math.sin(j+a)));
+        }
+      }
       if(willow){
         const len = h*(.15+r()*.31);
         for(let j=0;j<2;j++) shapes[1]!.tuft(tip[0]+.08*h*Math.cos(a+j),tip[1]-len,tip[2]+.08*h*Math.sin(a+j),.5*s,len*1.16,a+j,c);
@@ -133,6 +152,9 @@ export function woodlands(data: RoomScene, group: THREE.Group, clock: THREE.IUni
       const xx=x+r()*17, zz=z+r()*21;
       if(offRoad(xx,zz)) tree(xx,zz,2.6+r()*5.4,'oak');
     }
+  }
+  for(const [x,z,h] of [[-443,151,4.3],[-440,153,7.9],[-442,149,5.7],[-424,136,8.7],[-423,134,4.8],[-418,130,5.9],[-402,119,3.4],[-351,164,7.2]] as const){
+    tree(x,z,h,h>6?'birch':'oak');
   }
   solid(group,bark.geometry(),'Стволы и развилки',true);
   const maps = shapes.map(s=>s.finish());

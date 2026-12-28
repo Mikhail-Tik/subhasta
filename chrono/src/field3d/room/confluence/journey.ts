@@ -213,7 +213,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     son.value=onSand?smooth(5.2,8.7,w.elapsed):0;
     const sight=w.mode==='walk' && !back && w.stopping>0 ?
       smooth(12,14.61,s)*smooth(17.9,15.63,s):0;
-    if(sight>0)forward.lerp(new THREE.Vector3(3-pos.x,0,5-pos.z).normalize(),sight).normalize();
+    if(sight>0)forward.lerp(new THREE.Vector3(3-pos.x,0,-1-pos.z).normalize(),sight).normalize();
     if(staying>0)forward.lerp(new THREE.Vector3(8.61-pos.x,0,5.45-pos.z).normalize(),staying).normalize();
     if(glance>0){
       const angle=-1.34+glance*2.59;
@@ -233,8 +233,8 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     const base=pos.clone();base.y-=bends;
     const sunDir=sun.position.clone().sub(sun.target.position).normalize();
     world.drawBody(w,base,turn,back,sunDir,phase,shoes+strap,wet);
-    world.track.visible=s<151 || Math.abs(yaw)>1.23 || back;
-    world.yard.visible=s>34&&s<144;
+    world.track.visible=s<148.3 || Math.abs(yaw)>1.23 || back;
+    world.yard.visible=s>34&&s<140;
     world.company(w);
     for(const site of world.sites)site.update(w);
     const opening=smooth(11.6,14.84,s);
@@ -259,10 +259,10 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     if(w.person?.id==='memory' && looking)aimPitch-=.085;
     if(ending)aimPitch=-.133+.053*enter+.206*glance;
     if(onSand)aimPitch+=.003*staying;
-    if(sight>0)aimPitch+=(Math.atan2(1.58-camera.position.y,Math.hypot(pos.x-3,pos.z-5))-aimPitch)*sight;
+    if(sight>0)aimPitch+=(Math.atan2(3.17-camera.position.y,Math.hypot(pos.x-3,pos.z-5))-aimPitch)*sight;
     const tilt=aimPitch+pitch-.615*wet-(shoes+strap)*1.072-(back?.16:0);
     camera.rotation.set(THREE.MathUtils.clamp(tilt,-1.47,1.32),turn+yaw+(back?.134:0),.003*cos(4.8*s),'YXZ');
-    camera.fov=back?57:near && !strap?48:64-58.4*sight-50*staying+12*glance;
+    camera.fov=back?57:near && !strap?48:64-57.42*sight-53*staying+12*glance;
     camera.near=.034;camera.updateProjectionMatrix();
     return true;
   }
