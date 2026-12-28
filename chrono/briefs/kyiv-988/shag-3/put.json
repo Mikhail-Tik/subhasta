@@ -1,0 +1,160 @@
+{
+  "fps": 10,
+  "seconds": 231.5,
+  "frames": 2315,
+  "maxCalls": 152,
+  "maxTris": 2910667,
+  "audio": {
+    "bytes": 11112000,
+    "events": 276,
+    "rate": 24000
+  },
+  "peakCallsAt": 160.6,
+  "peakTrisAt": 191.7,
+  "intervals": [
+    {
+      "at": 0,
+      "action": "begin",
+      "meeting": "memory",
+      "frames": 25,
+      "calls": 121,
+      "triangles": 2181242
+    },
+    {
+      "at": 2.5,
+      "action": "camera",
+      "meeting": "memory",
+      "frames": 55,
+      "calls": 139,
+      "triangles": 2211356
+    },
+    {
+      "at": 8,
+      "action": "camera",
+      "meeting": "memory",
+      "frames": 55,
+      "calls": 134,
+      "triangles": 2650681
+    },
+    {
+      "at": 13.5,
+      "action": "talk",
+      "meeting": "memory",
+      "frames": 60,
+      "calls": 88,
+      "triangles": 2094457
+    },
+    {
+      "at": 19.5,
+      "action": "act",
+      "meeting": "memory",
+      "frames": 45,
+      "calls": 90,
+      "triangles": 2099991
+    },
+    {
+      "at": 24,
+      "action": "next",
+      "meeting": "guard",
+      "frames": 365,
+      "calls": 134,
+      "triangles": 2650681
+    },
+    {
+      "at": 60.5,
+      "action": "talk",
+      "meeting": "guard",
+      "frames": 50,
+      "calls": 50,
+      "triangles": 1240854
+    },
+    {
+      "at": 65.5,
+      "action": "act",
+      "meeting": "guard",
+      "frames": 40,
+      "calls": 71,
+      "triangles": 1410524
+    },
+    {
+      "at": 69.5,
+      "action": "birches",
+      "meeting": "joy",
+      "frames": 485,
+      "calls": 85,
+      "triangles": 1475135
+    },
+    {
+      "at": 118,
+      "action": "talk",
+      "meeting": "joy",
+      "frames": 60,
+      "calls": 77,
+      "triangles": 1460485
+    },
+    {
+      "at": 124,
+      "action": "act",
+      "meeting": "joy",
+      "frames": 45,
+      "calls": 83,
+      "triangles": 1468503
+    },
+    {
+      "at": 128.5,
+      "action": "next",
+      "meeting": "anxious",
+      "frames": 525,
+      "calls": 152,
+      "triangles": 2837880
+    },
+    {
+      "at": 181,
+      "action": "talk",
+      "meeting": "anxious",
+      "frames": 60,
+      "calls": 94,
+      "triangles": 2523549
+    },
+    {
+      "at": 187,
+      "action": "act",
+      "meeting": "anxious",
+      "frames": 45,
+      "calls": 101,
+      "triangles": 2536106
+    },
+    {
+      "at": 191.5,
+      "action": "next",
+      "meeting": "",
+      "frames": 140,
+      "calls": 101,
+      "triangles": 2910667
+    },
+    {
+      "at": 205.5,
+      "action": "shoes",
+      "meeting": "",
+      "frames": 30,
+      "calls": 88,
+      "triangles": 2700018
+    },
+    {
+      "at": 208.5,
+      "action": "touch",
+      "meeting": "",
+      "frames": 40,
+      "calls": 72,
+      "triangles": 2679894
+    },
+    {
+      "at": 212.5,
+      "action": "river",
+      "meeting": "",
+      "frames": 190,
+      "calls": 123,
+      "triangles": 2831986
+    }
+  ]
+}
