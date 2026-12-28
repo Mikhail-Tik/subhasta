@@ -12,7 +12,7 @@ export function courierDoor(host: HTMLElement, entry: HTMLElement) {
     node.animate([{ opacity: from }, { opacity: to }], {
       duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 720, easing: 'ease-in-out', fill: 'both',
     }).finished;
-  let plan = false, closing = false;
+  let plan = false, closing = false, origin = '';
   function enter(forward = false) {
     if (dialog.open) return;
     const frame = document.createElement('iframe');
@@ -38,11 +38,12 @@ export function courierDoor(host: HTMLElement, entry: HTMLElement) {
     waiting.onclick = back;
     const pop = () => {
       removeEventListener('popstate', pop);
-      // Do not re-open the plan at its default hour on the way back.
-      addEventListener('hashchange', e => e.stopImmediatePropagation(), { once: true, capture: true });
       void exit();
     };
-    if (!forward) history.pushState({ courier: true }, '', '#courier');
+    if (!forward) {
+      origin = location.href;
+      history.pushState({ courier: true }, '', '#courier');
+    }
     addEventListener('popstate', pop);
     frame.addEventListener('return', back);
     frame.addEventListener('ready', () => {
@@ -67,6 +68,11 @@ export function courierDoor(host: HTMLElement, entry: HTMLElement) {
     if (e.state?.courier && location.hash === '#courier') enter(true);
   });
   return {
+    // Window dispatches hashchange to the router before a later capture
+    // listener. The plan is already open at its exact minute and camera.
+    restored(event: HashChangeEvent) {
+      return event.oldURL.endsWith('#courier') && event.newURL === origin;
+    },
     get active() { return dialog.open },
     place(show: boolean, onPlan: boolean) {
       if (!show) { if (open.isConnected) open.remove(); return }

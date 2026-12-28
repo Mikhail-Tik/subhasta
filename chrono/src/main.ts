@@ -1740,7 +1740,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       dirty = true;
     });
   }
-  window.addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', event => {
+    if (rider?.restored(event)) return;
     if (routeAt(location.hash) || /^#(ground|scene|plan|film|read|day)-/.test(location.hash)) {
       cancelSwitch();
       openAddress();
