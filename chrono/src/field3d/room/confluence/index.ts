@@ -15,6 +15,11 @@ const morning = (altitude:number,hour:number) =>
 
 export function confluence(data: RoomScene) {
   if (!riverPlans.has(data.fabric)) return;
+  const image=new Image();
+  image.src=new URL('./skin.webp',import.meta.url).href;
+  const texture=new THREE.Texture(image);
+  texture.flipY=false;
+  const decoded=image.decode().then(()=>{texture.needsUpdate=true;return true;},()=>false);
   const group = new THREE.Group(), clock = {value:0};
   group.name = 'Утро на реке';
   // Only one representation of each element: shape the entire plateau and its three
@@ -49,6 +54,7 @@ export function confluence(data: RoomScene) {
     async prime(scene:THREE.Scene,renderer:THREE.WebGLRenderer,signal:AbortSignal){
       if(signal.aborted)return;
       const maps=new Set<THREE.Texture>();
+      if(await decoded)maps.add(texture);
       function collect(t:unknown){
         if(!(t instanceof THREE.Texture) || t.isRenderTargetTexture)return;
         const image=t.image;
@@ -73,7 +79,9 @@ export function confluence(data: RoomScene) {
     },
     journey(host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,fog:THREE.Fog,sun:THREE.DirectionalLight) {
       walkCamera=camera;mist=fog;
-      return journey(group,data,clock,water.foot,host,signal,camera,fog,sun);
+      const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun);
+      group.traverse(o=>{if(o.userData.complexion)o.userData.complexion.value=texture;});
+      return path;
     },
     connect(outside: THREE.Group) { water.connect(outside); },
     update(t:number, outside:boolean) {
@@ -112,7 +120,7 @@ export function confluence(data: RoomScene) {
       water.light(day,dawn);
     },
     dispose() {
-      trees.dispose(); water.dispose();
+      texture.dispose(); trees.dispose(); water.dispose();
       const materials=new Set<THREE.Material>();
       group.traverse(o=>{
         if(o instanceof THREE.Mesh) { o.geometry.dispose(); materials.add(o.material); }

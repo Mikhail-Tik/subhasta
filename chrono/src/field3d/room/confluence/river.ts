@@ -132,17 +132,17 @@ const surface = /* glsl */ `
     float meniscus=texture2D(contactMap,st+.0024*(a.rg-.5)).r;
     // Where a body interrupts the glitter path, see a short length of wet
     // fabric through the surface, and its dark reflection downstream.
-    float cast=texture2D(contactMap,st+vec2(.008,.001)*(1.+.6*b.a)).r;
-    c=mix(c,bed,.78*cast);
+    float gloom=texture2D(contactMap,st+vec2(.008,.001)*(1.+.6*b.a)).r;
+    c=mix(c,bed,.53*gloom);
     c=mix(c,bed,.66*meniscus);
-    c*=1.-.63*meniscus;
+    c*=1.-.38*meniscus;
     c+=meniscus*(.02+.13*smoothstep(.47,.69,b.b))*vec3(.83,.82,.62);
     if(foot.w<0.){
       float hand=length(p-foot.xy);
       c+=(-foot.w)*(.15+.18*a.b)*exp(-6.*hand)*smoothstep(.18,.5,rings);
       c*=1.+.45*foot.w*(1.-smoothstep(.05,.21,hand));
     }
-    gl_FragColor=vec4(c,clamp(.959-.55*shallow-.48*meniscus-.12*cast-.07*shadow,.34,.963));
+    gl_FragColor=vec4(c,clamp(.959-.55*shallow-.22*meniscus-.06*gloom-.07*shadow,.34,.963));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
@@ -157,7 +157,7 @@ function contacts(data:RoomScene){
     for(let i=Math.max(0,Math.floor(x-16));i<Math.min(n,x+16);i++)
       for(let j=Math.max(0,Math.floor(z-16));j<Math.min(n,z+16);j++){
         const k=j*n+i, d=Math.hypot(i+.5-x,(j+.5-z)*.83);
-        pixels[k]=Math.max(pixels[k]!,Math.round(255*smooth(13,3,d)));
+        pixels[k]=Math.max(pixels[k]!,Math.round(255*smooth(10,3,d)));
       }
   }
   const t=new THREE.DataTexture(pixels,n,n,THREE.RedFormat);

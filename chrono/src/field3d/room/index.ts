@@ -19,6 +19,7 @@ import { declination } from '../../core/sun';
 import { openAir } from '../shared/daylight';
 import { FrameGate, softwareRenderer } from '../shared/frameGate';
 import { preference, remember, Resolution, tiers, type Quality } from '../shared/quality';
+import { riverPlans } from './confluence/register';
 import { confluence } from './confluence';
 import { buildFabric } from './fabric';
 import { SHAPES, readingFace } from './props';
@@ -156,6 +157,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   scene.add(hemi, sun, sun.target, fire, lamp, ...gas, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
+  if (riverPlans.has(data.fabric)) performance.mark('k988-build');
   const river = confluence(data), kit = river?.rest ?? data;
   if (river) scene.add(river.group);
   const fabric = buildFabric(kit.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
@@ -984,6 +986,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     maxCalls = Math.max(maxCalls, calls);
     const ds = canvas.dataset;
     ds.frame = String(++frame);
+    if (river && frame === 1) performance.mark('k988-first');
     ds.calls = String(calls);
     ds.maxCalls = String(maxCalls);
     ds.triangles = String(triangles);
@@ -1037,6 +1040,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
      were all made twice, here and again on the first frame */
   const curve = renderer.toneMapping;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  if (river) performance.mark('k988-compile');
   let compiled: Promise<unknown>;
   try {
     // The river also draws to a linear half-float mirror. Its shaders differ
@@ -1058,9 +1062,18 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   } finally { renderer.toneMapping = curve; }
   /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
   void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))])
-    .then(() => linked(renderer, () => !signal.aborted))
-    .then(() => river?.prime(scene, renderer, signal))
-    .then(() => { warm = true; });
+    .then(() => {
+      if (river) performance.mark('k988-link');
+      return linked(renderer, () => !signal.aborted);
+    })
+    .then(() => {
+      if (river) performance.mark('k988-prime');
+      return river?.prime(scene, renderer, signal);
+    })
+    .then(() => {
+      if (river) performance.mark('k988-ready');
+      warm = true;
+    });
   return {
     kind: 'room' as const,
     draw, dispose,

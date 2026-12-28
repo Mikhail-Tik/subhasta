@@ -12,18 +12,18 @@ const {sin,cos,abs} = Math;
  *  thwarts, tholes and an oar. The shape of the dugout is conjectural. */
 function dugout(b: Batch, length: number, width: number, near: boolean) {
   // Allocate the finest cross sections to the three boats in the foreground.
-  const steps = near ? 16 : 5;
+  const steps = near ? 13 : 4;
   const hull = (u:number,v:number):Point => {
     const z=2*u-1, a=v*Math.PI, beam=width*(1-abs(z)**2.3)**.65+.014;
     return [beam*cos(a),.41+.28*z*z-.67*sin(a),z*length*(1-.21*sin(a)*z*z)];
   };
-  b.add(surface(near?42:14,near?28:8,hull,(u,v)=> (.57+.38*abs(cos(v*Math.PI)))*(.82+.23*noise2(16*u,62*v)+.12*sin(153*v+2*sin(8*u))),{open:true}),0x69452e);
+  b.add(surface(near?36:14,near?20:7,hull,(u,v)=> (.57+.38*abs(cos(v*Math.PI)))*(.82+.23*noise2(16*u,62*v)+.12*sin(153*v+2*sin(8*u))),{open:true}),0x69452e);
   b.add(surface(near?28:12,near?13:6,(u,v)=>{
     const [x,y,z]=hull(u,v);
     return [x*.88,y+.115*sin(v*Math.PI),z*.99];
   },()=>1,{open:true}),0x432919);
   for(const side of [0,1]) {
-    const planks=near?21:8;
+    const planks=near?18:7;
     for(let j=0;j<planks;j++) {
       const a=hull(j/planks,side), c=hull((j+1)/planks,side);
       b.rod(a,c,.042,.042,0x896347);
@@ -50,7 +50,7 @@ function dugout(b: Batch, length: number, width: number, near: boolean) {
       const p=hull(.049+.005*i,side), q:Point=[p[0]*.64,p[1]-.27,p[2]+.061];
       b.rod(p,q,.015,.015,0x947343);
     }
-    b.add(new THREE.TorusGeometry(.16+.016*i,.014,5,26).rotateX(1.5+i*.03).translate(-.12,.35+i*.015,-length*.4),0x9d7e54);
+    b.add(new THREE.TorusGeometry(.16+.016*i,.014,near?5:3,near?19:9).rotateX(1.5+i*.03).translate(-.12,.35+i*.015,-length*.4),0x9d7e54);
   }
   for(let j=-1;j<=1;j++) b.box(0,.29,j*.4*length,width*(j?1.78:1.91),.053,.23,0x9d7852);
   b.rod([-.32,.51,-1.85],[.47,.46,1.77],.036,.029,0xbe9058);
@@ -72,7 +72,7 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   b.place(0,0,0);
   // A low shelf visible under the first metres of clear water. Dark silt, lighter dry sand.
   const bed=riverBed(data.people!);
-  const shelf = new THREE.PlaneGeometry(30,39,126,148).rotateX(-Math.PI/2).translate(7,0,5);
+  const shelf = new THREE.PlaneGeometry(30,39,92,112).rotateX(-Math.PI/2).translate(7,0,5);
   const p=shelf.getAttribute('position'),colors=[];
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),z=p.getZ(i), grain=noise2(x*7,z*7), edge=noise2(x,z*.66);

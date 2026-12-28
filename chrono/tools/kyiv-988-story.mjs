@@ -20,7 +20,7 @@ try {
     if(track)streams.add(track[1]);
   });
   page.on('pageerror',e=>{console.error(e);errors.push(String(e));});
-  page.on('console',m=>{if(m.type()==='error' && !m.text().includes('404')) errors.push(m.text());});
+  page.on('console',m=>{if(m.type()==='error' && !m.text().includes('404')){console.error(m.text().slice(0,960)); errors.push(m.text().slice(0,500));}});
   await page.routeWebSocket('**/*',()=>{});
   await page.addInitScript(()=>{
     localStorage.setItem('cg-ground-quality','high');
