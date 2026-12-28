@@ -8,7 +8,7 @@ export function repair(man: T.Object3D, bones: Record<string, T.Bone>) {
   const awl = new Carving(), hide = new Carving();
   awl.oval([0, .023, 0], [.013, .062, .013], 0x774127, LEATHER);
   awl.line([[0, -.023, 0], [0, -.041, 0]], .011, 0xc89251, METAL, .77);
-  awl.line([[0, -.04, 0], [0, -.118, 0]], .0032, 0xcac6ad, METAL, .12);
+  awl.line([[0, -.04, 0], [0, -.091, 0]], .0032, 0xcac6ad, METAL, .12);
   // Local x is measured along the taut section. The loose end curls
   // back under the left fist. A thin welt follows each cut edge.
   for (const z of [0, -.018, .018]) {
@@ -26,8 +26,11 @@ export function repair(man: T.Object3D, bones: Record<string, T.Bone>) {
   man.add(tool, belt);
   const left = new T.Vector3(), right = new T.Vector3(), q = new T.Vector3(), axis = new T.Vector3(1, 0, 0);
   function palm(point: T.Vector3, side: string) {
-    bones['d31' + side].getWorldPosition(point);
-    point.lerp(bones['d23' + side].getWorldPosition(q), .52);
+    // The fingers keep fixed local matrices. Update the chain from
+    // the moving wrist *before* sampling, including on a backward seek.
+    bones['hand' + side].updateWorldMatrix(true, true);
+    point.setFromMatrixPosition(bones['d31' + side].matrixWorld);
+    point.lerp(q.setFromMatrixPosition(bones['d23' + side].matrixWorld), .52);
     man.worldToLocal(point);
     point.z -= side === 'R' ? .031 : .024;
     if (side === 'R') point.x += .027;

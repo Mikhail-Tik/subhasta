@@ -11,6 +11,7 @@ import { course } from '../src/field3d/courier/course';
 import { column } from '../src/field3d/courier/formation';
 import { Journey } from '../src/field3d/courier/journey';
 import { fires } from '../src/field3d/courier/camp';
+import { repair } from '../src/field3d/courier/repair';
 import { team } from '../src/field3d/courier/team';
 import { middle } from '../src/field3d/courier/middle';
 import { floorAt, land, surfaceHeight } from '../src/field3d/courier/land';
@@ -309,6 +310,30 @@ describe('G-1 · bridle and hair buffers', () => {
 });
 
 describe('G-1 · the road edge', () => {
+  it('grips the awl on the current frame even before the renderer updates the fingers', () => {
+    const man = new T.Group(), bones: Record<string, T.Bone> = {};
+    for (const side of ['L', 'R']) {
+      const wrist = bones['hand' + side] = new T.Bone();
+      wrist.position.x = side === 'L' ? .1 : -.1;
+      man.add(wrist);
+      for (const finger of ['d31', 'd23']) {
+        const joint = bones[finger + side] = new T.Bone();
+        joint.matrixAutoUpdate = false;
+        wrist.add(joint);
+      }
+    }
+    const pose = repair(man, bones);
+    man.updateMatrixWorld(true);
+    const at = (y: number) => {
+      bones.handR.position.y = y;
+      pose();
+      return man.children[2].position.y;
+    };
+    const first = at(.81);
+    expect(at(.77)).toBeCloseTo(first - .04, 6);
+    expect(at(.81)).toBe(first);
+  });
+
   it('seats the centre and perimeter of every fire on the rendered triangles', () => {
     const ground = land(morning({ value: 0 }), {});
     const cast = new T.Raycaster();
