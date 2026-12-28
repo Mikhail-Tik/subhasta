@@ -3136,7 +3136,7 @@
 Находки: `audit/codex-fable.md` (F-01 … F-23) и `audit/2026-12-22/content.md`. Задачи C-2 … C-10 — по предложению codex-fable.
 
 ### C-35 P0 Четыре изображения v35 отсутствуют в реестре прав
-- status: open
+- status: done · реестр обновлён в main `d60a3e20`, проверка 3/3 на чистом `58df2fa5` и после объединения в `a6c0ae81`
 - files: `data/research/rights/registry.json`, `tools/rights_registry.py`
 - note: 28 дек, из G-1. На чистом `main` (`8ca33f4d`) и в `codex/astra-g1` полный Vitest и отдельный `npx vitest run tests/rights-registry.test.ts` указывают на те же четыре файла из `docs/img/v35/`. Это `cw-kolchak-omsk.jpg`, `cw-kolchak.jpg`, `cw-wrangel-poster.jpg`, `cw-wrangel.jpg`.
 - acceptance: сверить первоисточники и условия использования каждого изображения, обновить реестр генератором. Все три теста реестра проходят с прежними требованиями.
