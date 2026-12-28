@@ -92,11 +92,13 @@ export function gloves(parent:T.Group,f:Finishes) {
       const points=Array.from({length:14},(_,i)=>palm(u+(idx-1)*(.024*i-.22),.29+.029*i,.13));
       cable(g,guard,1.35,points);cable(g,thread,.48,points.map(([x,y,z])=>[x,y,z+1.1]));
     }
+    // The glove is sealed. Move the sewn fingers around their actual
+    // knuckles as units so that their seams cannot slide off the fabric.
+    const flex:((t:number,float:number,grasp:number)=>void)[]=[];
+    const knuckles=new T.Group();
     for(let j=0;j<4;j++) {
       const dx=side*[-36,-11,14,37][j];
-      const digit=group(g,dx,[75,80,77,68][j],0);
-      digit.rotation.z=-side*[-.18,-.04,.10,.22][j];
-      digit.rotation.x=-.058*j-(side<0?.065:0);
+      const digit=group(knuckles);
       const r=[13.3,14.6,12.6,10.9][j];
       const k=[1,1.06,.93,.8][j], curl=1+j*.11;
       const skin=shell(digit,cloth,[[0,-10,-4,r*.89,16],[0,6,2,r,18],[0,23*k,3,r,16],
@@ -104,8 +106,16 @@ export function gloves(parent:T.Group,f:Finishes) {
         [0,79*k,-29*curl,r*.82,10],[0,82*k,-36*curl,6,6],[0,83*k,-38*curl,.08,.08]],6,7*j);
       for(const u of [.67,2.47]) cable(digit,thread,.51,Array.from({length:42},(_,i)=>skin(u,.16+i*.018,-.12)));
       for(const t of [.49,.67]) cable(digit,guard,.37,Array.from({length:14},(_,i)=>skin(.62+i*.146,t,.04)));
+      batch(digit);
+      digit.position.set(dx,[75,80,77,68][j],0);
+      const root=-.058*j-(side<0?.065:0);
+      flex.push((t,float,grasp)=>{
+        const wave=.53+.35*Math.sin(t*1.46-side-j*.62)+.12*Math.cos(t*.63+side);
+        digit.rotation.x=root-(.075+float*.16)*wave-(.23+.034*j)*grasp;
+        digit.rotation.z=-side*[-.18,-.04,.10,.22][j]+side*.049*wave*float;
+      });
     }
-    const thumb=group(g,side*-36,29,-9);
+    const thumb=group(knuckles,side*-36,29,-9);
     thumb.rotation.z=side*.92;
     thumb.rotation.y=side*.12;
     const skin=shell(thumb,cloth,[[0,-12,-1,15,16],[0,6,-1,22,21],[0,24,-6,19,18],
@@ -113,11 +123,18 @@ export function gloves(parent:T.Group,f:Finishes) {
       [side*11,80,-21,8,8],[side*12,83,-23,.1,.1]],4,side);
     cable(thumb,guard,1.15,Array.from({length:16},(_,i)=>skin(1.35,.05+i*.061,.1)));
     batch(g);
-    pivot.add(g);
+    pivot.add(g,knuckles);
     return (t:number,load:number,reach:number,apart:number)=>{
       const drift=Math.sin(t*.79+side)+.24*Math.sin(t*2.21);
-      pivot.position.set(x+2*drift-69*reach+side*apart,y+3*drift-load*16+63*reach,z+4*drift+53*reach);
-      pivot.rotation.z=turn+side*.026*drift-.17*reach;
+      const float=T.MathUtils.smoothstep(t,116,122)*(1-T.MathUtils.smoothstep(t,178,182));
+      const sway=float*Math.sin(.57*t+side*1.6);
+      const grasp=reach+.38*load;
+      for(const bend of flex)bend(t,float,grasp);
+      thumb.rotation.z=side*(.92-.22*grasp+.062*sway);
+      pivot.position.set(x+3*drift-69*reach+side*apart+11*sway,
+        y+3*drift-load*16+63*reach+(39*float+19*sway)*(1-reach),z+4*drift+53*reach-17*sway);
+      pivot.rotation.z=turn+side*.026*drift-.17*reach+side*.084*sway;
+      pivot.rotation.x=tilt+.09*sway-.03*load;
     };
   }
   const right=hand(1,253,-165,-658,.72,-.61);

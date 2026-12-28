@@ -53,7 +53,7 @@ Vite 8.3.8 (MIT), TypeScript 7.0.2 (Apache-2.0), Vitest 5.1.0 (MIT), Zod 4.6.7 (
 
 В [карточке материалов](briefs/gagarin-1961/shag-2/licences.md) перечислены модели и карты
 поверхностей CC0, происхождение облачности и две статичные иллюстрации, созданные для проекта
-с OpenAI ImageGen. Для этих двух файлов в [реестре](../data/research/rights/REGISTRY.md) отмечено
+с OpenAI ImageGen. Начиная с E-3 обе иллюстрации сохранены только как [эскизы](briefs/gagarin-1961/shag-3/sketches/README.md) вне сборки. Для этих двух файлов в [реестре](../data/research/rights/REGISTRY.md) отмечено
 право проекта пользоваться результатом согласно [Ownership of content](https://openai.com/policies/terms-of-use/).
 Их включение в реестр не устанавливает публичной лицензии. Снимки людей для сверки в сборку не включены.
 [Числовая карта рельефа и русел](briefs/gagarin-1961/shag-2/kabina.md) собрана из ETOPO1 и Natural Earth,

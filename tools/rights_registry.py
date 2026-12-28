@@ -84,7 +84,7 @@ def main():
             if img.is_file() and hashlib.sha256(img.read_bytes()).hexdigest() != q['sha256']:
                 raise ValueError(f"Recheck rights for changed file {img}")
             if (q['origin'] == 'project-output' and q['original'] == q['file']
-                    and img.parent == ROOT / 'chrono' / 'src' / 'gagarin-1961'
+                    and img.parent == ROOT / 'chrono/briefs/gagarin-1961/shag-3/sketches'
                     and img.name in {'portrait.png', 'field.png'}
                     and q['key'] == 'vostok-' + img.stem
                     and q['page'] == 'https://openai.com/policies/terms-of-use/'
@@ -93,7 +93,7 @@ def main():
                     and q['author'] == 'Project illustration · OpenAI ImageGen'
                     and q['key'] not in rows):
                 originals.add(q['key'])
-            add(q['key'], img if img.is_file() else None, q['used'], use='chronoglobe',
+            add(q['key'], img if img.is_file() else None, q['used'], use='reference' if q['key'] in originals else 'chronoglobe',
                 **{k: q[k] for k in ('inst', 'page', 'rights', 'original', 'title', 'author', 'origin', 'sha256')})
     # 3. the 1812 reference pack
     m = R / 'refs' / '1812' / 'manifest.json'

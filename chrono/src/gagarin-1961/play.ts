@@ -7,20 +7,23 @@ import { fromChair, sights } from './seat';
 import { fromSpace, landing } from './return';
 import { engine } from './sound';
 import { chapter, length, lineAt, load, stamp } from './time';
-import { cards, frameLink, locationLabel, paper, where } from './journal';
-import portrait from './portrait.png?url&no-inline';
-import field from './field.png?url&no-inline';
+import { cards, locationLabel, paper, where } from './journal';
+import { diveStep, SLOW_FRAME } from '../globe/flight';
 
 const style=`
 #e2{position:fixed;inset:0;background:#05080c;color:#f7f0e0;font:15px/1.5 Manrope,system-ui,sans-serif;isolation:isolate;overflow:hidden;user-select:none}
 #e2 *{box-sizing:border-box}
-#e2 canvas,#e2 .still,#e2 .eyelid{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#e2 canvas,#e2 .eyelid{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #e2 canvas{cursor:grab}#e2 canvas:active{cursor:grabbing}
-#e2 .eyelid{pointer-events:none}#e2 .still{object-fit:cover}
+#e2 .eyelid{pointer-events:none}
 #e2 button,#e2 a{border:0;background:transparent;cursor:pointer;color:inherit;font:inherit;text-decoration:none;padding:7px 12px;border-radius:4px;white-space:nowrap}
 #e2 button:hover,#e2 a:hover,#e2 button:focus-visible{background:#e7cba41e;color:white}
 #e2 [hidden]{display:none!important}
-#e2 footer{position:absolute;inset:auto 0 0;background:rgba(7,12,16,.93);border-top:1px solid #f5e2bc38;font-size:14px;letter-spacing:.02em}
+#e2 footer{position:absolute;inset:auto 0 0;font-size:14px;letter-spacing:.02em}
+#e2 footer>nav{background:#080c10eb;max-height:108px;transition:opacity .36s,max-height .36s,padding .36s}
+#e2.quiet footer>nav{opacity:0;max-height:0;padding-block:0;pointer-events:none;overflow:hidden}
+#e2.quiet canvas{cursor:none}
+#e2 .line{background:linear-gradient(transparent,#040910d9);padding-bottom:12px!important;text-shadow:0 1px 4px #000}
 #e2 nav{display:flex;align-items:center;gap:6px;margin:0 auto;padding:6px 1.8vw;max-width:1820px}
 #e2 .time{font:13px monospace;letter-spacing:.06em;color:#d6d9d4;white-space:nowrap}
 #e2 input{min-width:60px;flex:1;accent-color:#f5b86b;height:3px;cursor:pointer}
@@ -38,7 +41,11 @@ const style=`
 #e2 aside a{display:block;text-decoration:underline;color:#f1c687;white-space:normal;padding:4px 0}
 #e2 aside .close{float:right}#e2 aside nav{padding:15px 0 0;flex-wrap:wrap}
 #e2 aside nav button{font-size:14px;background:#e7cba411}
-@media(max-width:880px){#e2 footer{font-size:12px}#e2 nav{gap:2px;flex-wrap:wrap}#e2 nav button{padding:4px}#e2 .line a{font-size:11px}#e2 .time{font-size:11px}#e2 article{padding:14px;max-height:79%;overflow:auto}}
+@media(max-width:880px){#e2 footer{font-size:12px}#e2 footer>nav{background:#080c10eb;max-height:108px;transition:opacity .36s,max-height .36s,padding .36s}
+#e2.quiet footer>nav{opacity:0;max-height:0;padding-block:0;pointer-events:none;overflow:hidden}
+#e2.quiet canvas{cursor:none}
+#e2 .line{background:linear-gradient(transparent,#040910d9);padding-bottom:12px!important;text-shadow:0 1px 4px #000}
+#e2 nav{gap:2px;flex-wrap:wrap}#e2 nav button{padding:4px}#e2 .line a{font-size:11px}#e2 .time{font-size:11px}#e2 article{padding:14px;max-height:79%;overflow:auto}}
 `;
 const fresh=():Look=>({yaw:0,pitch:0,walk:0,strafe:0,side:false,zoom:1});
 const clamp=T.MathUtils.clamp;
@@ -49,7 +56,7 @@ export async function flight(host:HTMLElement,view:string|null){
   let sound:ReturnType<typeof engine>|undefined, muted=false;
   let last=0,hold=false,dirty=true,passes=0,wasPlaying=false,selected=0,manual=false;
   const stage=document.createElement('div');stage.id='e2';
-  stage.innerHTML=`<style>${style}</style><img class="still" alt="Художественная реконструкция" hidden>
+  stage.innerHTML=`<style>${style}</style>
     <div class="eyelid"></div>
     <footer><div class="line" hidden></div><nav>
       <button id="run">Начать</button><span class="time"></span>
@@ -66,7 +73,7 @@ export async function flight(host:HTMLElement,view:string|null){
   const find=<E extends HTMLElement=HTMLButtonElement>(selector:string)=>stage.querySelector<E>(selector)!;
   const run=find('#run'),begin=find('#begin'),side=find('#side'),focus=find('#focus'),notes=find('#notes'),speaker=find('#speaker');
   const range=find<HTMLInputElement>('input'), clock=find('span'),article=find('article'),aside=find('aside');
-  const still=find<HTMLImageElement>('img'), caption=find('.line'), lid=find('.eyelid');
+  const caption=find('.line'), lid=find('.eyelid');
   const renderer=new T.WebGLRenderer({antialias:true});
   renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;
   const canvas=renderer.domElement;
@@ -74,9 +81,7 @@ export async function flight(host:HTMLElement,view:string|null){
   stage.prepend(canvas);
   const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);dirty=true;};
   resize();addEventListener('resize',resize);
-  const loadStill=async(src:string)=>{const img=new Image();img.src=src;await img.decode();return img;};
-  const [sky,assets,pictures]=await Promise.all([makeSky(renderer,window.__CHRONO_TEX??'tex/'),
-    clip?null:wardrobe(),clip?[]:Promise.all([loadStill(portrait),loadStill(field)])]);
+  const [sky,assets]=await Promise.all([makeSky(renderer,window.__CHRONO_TEX??'tex/'),clip?null:wardrobe()]);
   const gantry=assets&&pad(assets),fieldView=assets&&landing(assets);
   const cabin=fromChair(renderer,sky),space=fromSpace(sky);
   const peak={triangles:0,calls:0};
@@ -98,9 +103,18 @@ export async function flight(host:HTMLElement,view:string|null){
     await new Promise(requestAnimationFrame);
   }
   const preparationMs=Math.round(performance.now()-preparedAt);
-  let pen=new T.Vector3(), message='',lastCaption='',lastPicture=-2;
+  canvas.style.visibility='visible';
+  let pen=new T.Vector3(), message='',lastCaption='',slow=0;
+  let lastAction=performance.now();
+  const reveal=()=>{lastAction=performance.now();stage.classList.remove('quiet');};
+  for(const event of ['pointermove','pointerdown','wheel','keydown','focusin'])
+    addEventListener(event,reveal,{passive:true});
+  function controls(now:number){
+    const hide=playing&&!hold&&aside.hidden&&article.hidden&&now-lastAction>2100;
+    if(hide!==stage.classList.contains('quiet'))stage.classList.toggle('quiet',hide);
+  }
   const seat=()=>t>=60&&t<206;
-  const portraitOn=()=>t>=37&&t<46;
+
   const pageOf=(at:number)=>cards.reduce((n,[from],i)=>at>=from?i:n,0);
   function setPlay(next:boolean){
     if(next){
@@ -109,7 +123,7 @@ export async function flight(host:HTMLElement,view:string|null){
       if(!sound&&!muted&&typeof AudioContext!=='undefined')sound=engine();
       if(!muted)void sound?.start();
     }
-    playing=next;last=performance.now();dirty=true;
+    playing=next;last=performance.now();dirty=true;slow=0;reveal();
     sound?.update(t,playing&&!muted);
   }
   function resetLook(){
@@ -155,18 +169,10 @@ export async function flight(host:HTMLElement,view:string|null){
   }
   function paint(){
     renderer.info.reset();
-    const pic=portraitOn()?0:t>=230?1:-1;
-    if(pic!==lastPicture){
-      lastPicture=pic;
-      still.hidden=pic<0;canvas.style.visibility=pic<0?'visible':'hidden';
-      if(pic>=0)still.src=pictures[pic].src;
-    }
-    if(pic<0){
-      if(t<60)gantry!(renderer,t,look);
-      else if(t>=206)fieldView!(renderer,t,look);
-      else if((look.side&&t>=117)||(t>=184&&t<191&&!manual))space(renderer,t,look);
-      else pen=cabin(t,look,sight,caught);
-    }
+    if(t<60)gantry!(renderer,t,look);
+    else if(t>=206)fieldView!(renderer,t,look);
+    else if((look.side&&t>=117)||(t>=184&&t<191&&!manual))space(renderer,t,look);
+    else pen=cabin(t,look,sight,caught);
     const shake=load(t);
     canvas.style.transform=shake?`scale(1.018) translate(${shake*Math.sin(113*t)*2.8}px,${shake*Math.cos(85*t)*3.5}px)`:'';
     const flare=Math.exp(-(((t-108.14)/.28)**2))*.78+Math.exp(-(((t-206)/.19)**2))*.77;
@@ -176,13 +182,11 @@ export async function flight(host:HTMLElement,view:string|null){
     lid.style.background=`radial-gradient(ellipse,transparent 26%,rgba(0,0,4,${close+.08}) 85%),linear-gradient(rgba(255,247,224,${flare}) 0 0),linear-gradient(rgba(78,6,0,${heat*.24}) 0 0),linear-gradient(rgba(0,4,14,${dark}) 0 0)`;
     const text=lineAt(t);
     message=text?`<a target="_blank" rel="noopener" href="${paper(443)}">${text[3]} · с. ${text[2]}</a> «${text[4]}»`:
-      portraitOn()?`Юрий Гагарин · портрет-реконструкция <a target="_blank" rel="noopener" href="${frameLink}">Снимок № 90</a>`:
       t<5?'Тюра-Там · Взгляд техника, собирательный образ':
       t>=206&&t<213?'Около 7 км · Штатная катапульта. Под белым куполом спускается шар.':
-      t>=214&&t<220?'Акт помещал пилота в корабль. Связь умолчания с правилами рекордов остаётся версией.':
+      t>=214&&t<220?'Гагарин приземлился отдельно от корабля, на своём парашюте':
       t>=220&&t<225?'Смеловка · Взгляд работника полевого стана, собирательный образ':
-      t>=225&&t<230?'Шар сел раньше. По внутреннему отчёту пилот приземлился в 10:53, по официальной версии в 10:55.':
-      t>=230?'Гагарин вспоминал разговор с женщиной. По позднему рассказу Гасиева разговора не было.':'';
+      '';
     if(clip)message='';
     if(message!==lastCaption){caption.innerHTML=message;lastCaption=message;}
     caption.hidden=!message||!article.hidden;
@@ -190,7 +194,7 @@ export async function flight(host:HTMLElement,view:string|null){
     const label=(el:HTMLElement,str:string)=>{if(el.textContent!==str)el.textContent=str;};
     label(notes,where(t)+' · Источники');
     label(side,look.side?'Из глаз':'Со стороны');
-    side.hidden=clip||pic>=0||(seat()&&t<117);
+    side.hidden=clip||(seat()&&t<117);
     focus.hidden=clip||!seat();label(focus,sight<0?'Взгляд':sights[sight]);
     label(run,playing?'Пауза':t>=end?'Сначала':t===start?'Начать':'Продолжить');
     label(speaker,muted?'Включить звук':'Без звука');
@@ -204,11 +208,17 @@ export async function flight(host:HTMLElement,view:string|null){
   function frame(now:number) {
     const dt=Math.max(0,now-last)*.001;last=now;
     if(playing&&!hold){
-      const old=t;t=Math.min(end,t+dt);
+      const old=t;
+      slow=dt>SLOW_FRAME?slow+1:0;
+      // D-71 applies to the descent only. A late frame just before
+      // 01:58 must not jump over the whole globe either.
+      const step=t<126&&t+dt>=118?Math.max(118-t,diveStep(dt,dt,slow)):dt;
+      t=Math.min(end,t+step);
       if(old<60&&t>=60||chapter(t)===3&&chapter(old)<3||old<206&&t>=206)resetLook();
       if(t>=end)playing=false;
       dirty=true;
     }
+    controls(now);
     if(keys.size){
       const dx=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
       const dz=Number(keys.has('KeyW'))-Number(keys.has('KeyS'));
@@ -260,7 +270,6 @@ export async function flight(host:HTMLElement,view:string|null){
   };
   canvas.onwheel=e=>{look.zoom=clamp(look.zoom*Math.exp(-e.deltaY*.001),.74,2.7);dirty=true;};
   canvas.ondblclick=()=>{if(!aside.hidden)backward();resetLook();};
-  still.onclick=()=>book();
   begin.onclick=()=>setPlay(true);run.onclick=()=>setPlay(!playing);
   notes.onclick=()=>aside.hidden?book():backward();side.onclick=toggleSide;
   focus.onclick=()=>choose((sight+1)%sights.length);
