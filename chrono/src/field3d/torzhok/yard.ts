@@ -18,6 +18,8 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
       yard=position.xz;
       vMapUv=yard*.47;
       vNormalMapUv=vMapUv;`);
+    // Pack strips blank GLSL lines. Keep the separator outside the shader
+    // literal so Three’s #define STANDARD still starts on its own line.
     s.fragmentShader = /* glsl */ `
       varying vec2 yard;
       uniform sampler2D grain, mud;
@@ -37,7 +39,7 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
         p.y=.76*(fract(p.y/.76)-.5);
         float d=length(p*vec2(15.,12.));
         return (.59*exp(-d*d)+.47*exp(-pow(5.*abs(d-.8),2.)))*(1.-smoothstep(.05,.086,p.y));
-      }`+s.fragmentShader.replace('#include <map_fragment>', /* glsl */ `
+      }` + '\n' + s.fragmentShader.replace('#include <map_fragment>', /* glsl */ `
         #include <map_fragment>
         vec2 p=yard;
         float silt=texture2D(mud,vMapUv).r;

@@ -824,9 +824,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
 
   // G-3. Review the same instant with and without the new staging, in the real yard.
   let arrivalShot: ReturnType<typeof import('../torzhok').stage> | undefined;
+  let staging: Promise<void> | undefined;
   if (proof) {
     const mode = proof;
-    void import('../torzhok').then(async ({ stage, load }) => {
+    staging = import('../torzhok').then(async ({ stage, load }) => {
       const assets = await load();
       if (signal.aborted) {
         for (const map of Object.values(assets.maps)) map.dispose();
@@ -1144,12 +1145,21 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
      (KHR_parallel_shader_compile); until then the host's dark ground stands, and the first frame does not stop the page */
   /* D-57: the programs are made with the curve the frame draws with (ACES, set in draw): made with the globe's flat curve they
      were all made twice, here and again on the first frame */
-  const curve = renderer.toneMapping;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  let compiled: Promise<unknown>;
-  try { compiled = renderer.compileAsync(scene, camera).catch(() => undefined); } finally { renderer.toneMapping = curve; }
-  /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
-  void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; });   // made within 4 s
+  function prepare() {
+    if (signal.aborted) return;
+    const curve = renderer.toneMapping;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    let compiled: Promise<unknown>;
+    try {
+      compiled = (arrivalShot?.finish?.compile(renderer, scene, camera) ?? renderer.compileAsync(scene, camera)).catch(() => undefined);
+    } finally { renderer.toneMapping = curve; }
+    /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
+    void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; });
+  }
+  // The opt-in view adds lights and an offscreen target. Compile the actual
+  // programs for that view once, after its models have arrived.
+  if (staging) void staging.then(prepare);
+  else prepare();
   return {
     kind: 'room' as const,
     draw, dispose,

@@ -42,6 +42,16 @@ export function dusk() {
   const plane = new T.PlaneGeometry(2, 2);
   screen.add(new T.Mesh(plane, material));
   return {
+    compile(renderer: T.WebGLRenderer, scene: T.Scene, camera: T.Camera) {
+      renderer.getDrawingBufferSize(dim);
+      target.setSize(dim.x, dim.y);
+      const previous = renderer.getRenderTarget();
+      let yard: Promise<unknown>;
+      renderer.setRenderTarget(target);
+      try { yard = renderer.compileAsync(scene, camera); }
+      finally { renderer.setRenderTarget(previous); }
+      return Promise.all([yard, renderer.compileAsync(screen, ortho)]);
+    },
     paint(renderer: T.WebGLRenderer, scene: T.Scene, camera: T.Camera) {
       renderer.getDrawingBufferSize(dim);
       target.setSize(dim.x, dim.y);
