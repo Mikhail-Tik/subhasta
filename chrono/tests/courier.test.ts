@@ -1,3 +1,8 @@
+import { stand } from '../src/field3d/courier/company';
+import { skeleton } from '../src/field3d/courier/skins';
+import { plantBoots } from '../src/field3d/courier/portrait';
+import { places } from '../src/field3d/courier/places';
+import { rise } from '../src/field3d/courier/land';
 import { Carving, LEATHER, MANE } from '../src/field3d/courier/carving';
 import { Reactions, voices } from '../src/field3d/courier/reactions';
 import { visit } from '../src/field3d/courier/visits';
@@ -405,5 +410,48 @@ describe('G-1 · the road edge', () => {
     expect(delta.array.every(Number.isFinite)).toBe(true);
     expect(delta.array.some(x => Math.abs(x) > .003)).toBe(true);
     expect(delta.array.slice(0, original.array.length).every(x => x === 0)).toBe(true);
+  });
+});
+
+describe('G-4 · saddle lens and ground contact', () => {
+  it('plants both skinned soles of the sentry on the bank', async () => {
+    const buf = readFileSync('src/field3d/courier/camp.glb');
+    const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(buf).buffer, '');
+    const { bones, turn } = skeleton(scene);
+    const id = places.findIndex(([job]) => job === 'watch');
+    const [, x, z, yaw, h, w] = places[id], scale = h / 1.745;
+    for (const side of ['L', 'R'] as const) stand(turn, side, id % 2 ? -1 : 1);
+    scene.position.set(x, rise(x, z), z);
+    scene.rotation.y = yaw;
+    scene.scale.set(scale * w, scale, scale);
+    plantBoots(scene, bones);
+    scene.updateMatrixWorld(true);
+    const boots = scene.getObjectByName('Boots') as T.SkinnedMesh;
+    const p = boots.geometry.attributes.position, vertex = new T.Vector3();
+    const gap = [Infinity, Infinity];
+    for (let i = 0; i < p.count; i++) {
+      if (p.getY(i) > .08) continue;
+      boots.getVertexPosition(i, vertex).applyMatrix4(boots.matrixWorld);
+      const k = Number(p.getX(i) < 0);
+      gap[k] = Math.min(gap[k], vertex.y - surfaceHeight(vertex.x, vertex.z));
+    }
+    for (const clearance of gap) expect(Math.abs(clearance)).toBeLessThan(.005);
+  });
+
+  it('keeps the vertical field while standing trunks stay upright at the edges', () => {
+    const j = new Journey(items), camera = new T.PerspectiveCamera(70, 16 / 9);
+    j.start('walk', .4);
+    j.ride.pitch = 0;
+    j.ride.yaw = 0;
+    j.frame(camera, new T.Mesh());
+    camera.updateMatrixWorld();
+    for (const side of [-1, 1]) {
+      const ray = new T.Vector3(0, side, 0).unproject(camera).sub(camera.position);
+      expect(Math.atan2(ray.y, -ray.z)).toBeCloseTo(-.437 + side * T.MathUtils.degToRad(35), 6);
+      const project = (height: number) => new T.Vector3(3.8 * side, height, -4).add(camera.position).project(camera);
+      const low = project(-2.25), high = project(-.44);
+      expect(Math.abs(high.x)).toBeGreaterThan(.55);
+      expect(Math.abs((high.x - low.x) * camera.aspect / (high.y - low.y))).toBeLessThan(.1);
+    }
   });
 });

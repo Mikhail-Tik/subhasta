@@ -197,6 +197,20 @@ export class Journey {
     camera.position.copy(point);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
+    // Shift the lens down instead of tipping it all the way down. Keep
+    // the two boundary rays, including the one through the rider's hands.
+    // This keeps a standing person upright even near a wide frame edge.
+    const shift = T.MathUtils.clamp(pitch * .8, -.29, .35) * smooth(t) * (1 - turn);
+    if (shift) {
+      camera.rotateX(shift);
+      const half = T.MathUtils.degToRad(camera.fov * .5);
+      const top = Math.tan(half - shift), bottom = Math.tan(half + shift);
+      const e = camera.projectionMatrix.elements;
+      e[5] = 2 / (top + bottom);
+      e[0] = e[5] / camera.aspect;
+      e[9] = (top - bottom) / (top + bottom);
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    }
     return 5.08 - smooth(t) * (3.81 - 3.46 * turn);
   }
 }

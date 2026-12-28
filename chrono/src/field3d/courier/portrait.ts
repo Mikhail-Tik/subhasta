@@ -30,9 +30,23 @@ function portrait(seed: number, hat: Hat, near: boolean) {
       const t = rand(), x = .017 + .027 * t, y = 1.631 + .0015 * Math.cos(t * 6.28) - t * .0006, z = .1447 - .004 * (t - .5) ** 2;
       k.line([[x * s, y, z - .002], [(x + .0008) * s, y - .0008, z + .0008], [(x + .002) * s, y - .002 - rand() * .001, z + .002]], .00016, 0x694338, MANE, .045, 2);
     }
-    for (let j = 0; j < (near ? 77 : 17); j++) {
-      const x = .065 + rand() * .009, y = 1.676 + rand() * .011, z = .082 + rand() * .027;
-      k.line([[x * s, y, z], [(x + .002) * s, 1.655, z + .005 + .009 * rand()], [(x + .004) * s, 1.626, z - .01 + .016 * rand()], [(x + .002) * s, 1.602 + .026 * rand(), z - .018 + .016 * rand()]], .0011 + rand() * .0016, j % 4 ? dark : 0x634a35, MANE, .04, 6);
+    // Combed back over the ear. Fine strands share a root, fan at the
+    // bend, then curl back into the head at different heights.
+    const locks = near ? 18 : 9;
+    for (let j = 0; j < locks; j++) {
+      const t = (j + rand()) / locks;
+      const z = .075 + .033 * t, x = .076 - .006 * t * t;
+      const drop = .025 + .021 * (1 - t) + rand() * .012;
+      for (let f = 0; f < (near ? 9 : 4); f++) {
+        const offset = (rand() - .5) * .004, h = drop + .013 * rand();
+        const sweep = .012 + .008 * t + .004 * rand();
+        k.line([[(x - .006) * s, 1.684, z + offset],
+          [(x + offset) * s, 1.661, z + .006],
+          [(x + .003 + offset) * s, 1.665 - h * .55, z + .002 + offset],
+          [(x + .002) * s, 1.661 - h * .86, z - sweep * .54 + offset],
+          [(x - .006) * s, 1.663 - h, z - sweep + offset]],
+          .00059 + .00058 * rand(), f % 3 ? dark : 0x5a4030, MANE, .035, 7);
+      }
     }
     for (let j = 0; j < (near ? 94 : 26); j++) {
       const t = rand(), x = .009 + t * .039;
@@ -98,7 +112,7 @@ export function shako() {
 }
 
 export function person(assets: Wardrobe, id: number, hat: Hat, coat: number, trousers: number) {
-  const near = id < 3 || id === 8, officer = id === 8, face = officer ? 'light' : ['aksel', 'light', 'beard'][id % 3];
+  const near = id <= 3 || id === 8, officer = id === 8, face = officer ? 'light' : ['aksel', 'light', 'beard'][id % 3];
   const man = assets.person(near), rig = skeleton(man), { attach } = rig;
   const colours: Record<string, Fabric> = {
     Face: [0xffeaea, face, 1, .78], Hands: officer ? [0x945e36, 'hide', 14, .28] : [0xf1dacc, face, 1, .93],

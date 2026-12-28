@@ -332,7 +332,13 @@ const coatShader = /* glsl */ `
         c=mix(c,vec3(.54,.436,.32),blaze*(1.-smoothstep(-1.19,-1.08,rest.z))*smoothstep(1.495,1.66,rest.y)*(1.-smoothstep(1.812,1.865,rest.y)));
       }
       c*=.8+.27*lay+.11*skin+.19*fleck;
-      shine=rest.z<-.97?.11+.036*lay:.055+.031*lay;
+      // Dark guard hair runs out from the mane across the poll. A broad
+      // pale reflection here used to overwhelm the bay, especially at dawn.
+      float crest=smoothstep(1.16,1.52,rest.y)*(1.-smoothstep(-.79,-.32,rest.z));
+      float nap=noise2(vec2(rest.z-.41*rest.y,rest.x+.32*rest.y)*vec2(64.,782.));
+      c=mix(c,c*vec3(.63,.425,.245)*(.69+.58*nap),crest);
+      shine=mix(.055+.031*lay,.009+.013*nap,crest);
+      polish+=57.*crest;
       n=normalize(n+.052*vec3(lay,skin,fleck));
     }else if(surface==1){
       // Use the direction of the whole lock for its sheen.
@@ -369,7 +375,8 @@ const coatShader = /* glsl */ `
     vec3 r=reflect(-eye,n);
     vec3 gloss=vec3(.58,.72,1.)*pow(max(0.,r.y),3.)*(.42+.23*fleck);
     gloss+=vec3(1.,.8,.69)*pow(max(0.,dot(r,sky)),polish*.3)*1.4+amber*pow(max(0.,dot(r,fire)),polish);
-    vec3 rgb=c*light+gloss*shine+vec3(.7,.79,.94)*rim*(.024+.17*shine)*max(0.,n.y+.32);
+    vec3 edge=surface==0?vec3(.53,.32,.18):vec3(.7,.79,.94);
+    vec3 rgb=c*light+gloss*shine+edge*rim*(.024+.17*shine)*max(0.,n.y+.32);
     if(surface==7)rgb=c;
     gl_FragColor=vec4(rgb*(.56+.44*smoothstep(.0,.23,rest.y)),1.);
     #include <colorspace_fragment>

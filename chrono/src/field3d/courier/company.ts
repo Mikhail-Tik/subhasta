@@ -12,6 +12,14 @@ import { rise } from './land';
 import { person, plantBoots } from './portrait';
 import type { Wardrobe } from './skins';
 
+export function stand(turn: ReturnType<typeof person>['turn'], sd: 'L' | 'R', heavy: number) {
+  const s = sd === 'L' ? 1 : -1, free = s === heavy;
+  const f = free ? -.227 : .064;
+  turn('thigh' + sd, f, s * .16, free ? s * .18 : -s * .06);
+  turn('shin' + sd, free ? .305 : .025);
+  turn('foot' + sd, -f - (free ? .305 : .025), .083 * s, free ? -s * .18 : s * .06);
+}
+
 export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Record<Job, Figure>>, u: Air, camera: T.Camera) {
   const parts: T.BufferGeometry[] = [];
   const updates = places.map(([job, x, z, yaw, height, width, hat, coat, pants], id) => {
@@ -50,18 +58,13 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
     }
     const mend = job === 'mend' ? repair(man, bones) : undefined;
     const heavy = id % 2 ? -1 : 1;
-    for (const sd of ['L', 'R']) {
-      const s = sd === 'L' ? 1 : -1, free = s === heavy;
+    for (const sd of ['L', 'R'] as const) {
+      const s = sd === 'L' ? 1 : -1;
       if (seated) {
         turn('thigh' + sd, -1.49, s * (.16 + id * .026));
         turn('shin' + sd, 1.51 + s * .094, 0, s * .04);
         turn('foot' + sd, -.02 - s * .094);
-      } else {
-        const f = free ? -.227 : .064;
-        turn('thigh' + sd, f, s * .16, free ? s * .18 : -s * .06);
-        turn('shin' + sd, free ? .305 : .025);
-        turn('foot' + sd, -f - (free ? .305 : .025), .083 * s, free ? -s * .18 : s * .06);
-      }
+      } else stand(turn, sd, heavy);
       for (let i = 1; i <= 5; i++)for (let j = 1; j <= 3; j++)turn('d' + i + j + sd, 0, 0, -s * (i === 1 ? .072 : (job === 'mend' ? (s < 0 ? .79 : .64) : watch ? .61 : .19) + .05 * i));
     }
     man.position.set(x, rise(x, z), z); man.rotation.y = yaw; man.scale.set(scale * width, scale, scale);
@@ -73,8 +76,8 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
       const lift = job === 'stoop' ? .73 * notice : job === 'mend' ? .15 * notice : 0;
       const listen = job === 'listen' ? notice : 0;
       const breath = Math.sin((1.67 + id * .065) * t + id * 2.41), shift = Math.sin(t * .52 + id);
-      turn('spine', (bend - lift) * .55, .16 * toward, seated ? 0 : .064 * heavy);
-      turn('chest', (bend - lift) * .45 + .013 * breath, .015 + id * .007 + .206 * toward, seated ? .02 : -.028 * heavy);
+      turn('spine', (bend - lift) * .55, .16 * toward, seated ? 0 : (watch ? .016 : .064) * heavy);
+      turn('chest', (bend - lift) * .45 + .013 * breath, .015 + id * .007 + .206 * toward, seated ? .02 : (watch ? -.004 : -.028) * heavy);
       turn('neck', (id === 1 ? .19 : .074) - .132 * notice, .147 * toward, .03 + .12 * listen);
       const turnBack = job === 'call' || watch ? .52 * Math.sin(t * .78 + id) : .13 * shift;
       turn('skull', id === 0 ? .084 + Math.sin(t * .6) * .032 : [0, -.021, -.11, .195, -.22, -.065, -.17, .01][id] + .017 * breath - notice * (watch ? .09 : .164), id === 0 ? .17 : turnBack * (1 - notice) + .54 * toward, id === 0 ? .128 : shift * .065);
