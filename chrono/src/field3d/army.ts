@@ -19,7 +19,7 @@ import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing,
 import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
-import { BATTALION_INTERVAL, behind, depthOf, extentOf, GATE, mirror, slotOf } from './drill';
+import { aside, BATTALION_INTERVAL, behind, depthOf, extentOf, GATE, mirror, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { lapped, strapOf } from './shared/nap';
@@ -132,6 +132,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой, и к минуте записи часть всегда на месте. Шаг — по уставу, где устав называет число: шаг в два фута (0,65 м), походом по дороге 85–90 шагов в минуту, скорым шагом 100 (французский устав 1 августа 1791 г., с. 22, 65, 130, 189–190); конь шагом 50–55, рысью 100–110, галопом 160–170 туазов в минуту (французский устав конницы 1788 г., с. 120); в атаку — рысью, после 500–600 шагов галопом, за 80–100 шагов «марш! марш!» (русский устав кавалерии 1797 г., с. 40). Реконструкция: последние 120 м атаки бегом (3 м/с), колонна к атаке строится в 600 м от цели, перестроение — 2,5 минуты, рысь — с 600 м, карьер — 8 м/с; один устав для обеих армий (русский пехотный устав 1797 г. даёт шаг не более ¾ аршина и 75 шагов в минуту — для церемониального марша).',
   'Строй: три шеренги, фут от груди до спины переднего (1791, с. 7); в колонне к атаке — дивизии по три шеренги, три шага между ними (с. 169); в походной колонне шеренги разомкнуты до трёх футов (с. 129), и солдаты идут не в ногу; между развёрнутыми батальонами 8 туазов (с. 330). Реконструкция: ширина ряда 0,62 м, восемь человек в ряд на походе, вторая линия в 230 м за первой. Офицеры и унтер-офицеры — у своих рот: капитан на правом фланге у первой шеренги, поручики и трое сержантов — в двух шагах за третьей (с. 8–9); одна рота на 120 человек, шпага и шарф — реконструкция. Цвета, которых лист формы не называет (ранец, чепрак, этишкет), — нейтральный тон: реконструкция. Каждое перестроение проходит пешком: человек идёт со своего места на новое, поворачиваясь туда, куда идёт; нога ставится на землю и не скользит.',
   'Живой строй — реконструкция: шеренга гнётся под огнём, хвост колонны растягивается, отбитый батальон отходит толпой, двое из ряда идут к перевязке и возвращаются. Кто именно, когда и сколько — наше допущение.',
+  'Проход линий — реконструкция: батальон или эскадрон на месте пропускает своих сквозь строй — ряды на пути отходят за соседей или раздвигаются — и смыкается за ними. Где и когда — следует из путей в записях, кто именно и как — наше допущение.',
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Бой — реконструкция: батальон первой линии даёт залп каждые 24 с, пока противник ближе 600 м; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
   'Павшие — реконструкция под документом: лежат там, где упали, и остаются до конца дня; строй смыкается. Сколько — не больше нижней из документированных цифр потерь стороны за сражение, в доле нарисованных людей (цифры меньше 15 % численности — только убитые, только пленные, один день — не берутся). Когда и кто — наше допущение: потери идут, пока противник ближе 1,5 км, втрое чаще ближе 600 м, вшестеро — ближе 150 м; первая линия, стрелки и прислуга орудий теряют больше второй линии; часть не теряет больше 60 %.',
@@ -1416,8 +1417,8 @@ export class Army {
       const men = want === 'gun' ? Array.from({ length: alive }, (_, k) => k) : near ? frontMen(form, alive, lines, lx) : [0];
       for (const m of men) {
         const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
-        const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x;
-        const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * sx - sn * sl.z, z = on ? on.z : pose.z + oz + sn * sx + c * sl.z;
+        const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seedOf(part.row, m), spec.kind === 'horse'), ax = sx + w.x, az = sl.z + w.z;
+        const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * ax - sn * az, z = on ? on.z : pose.z + oz + sn * ax + c * az;
         const d: number = near ? Math.hypot(x - near.x, z - near.z) : best ? Infinity : 0;
         if (!best || d < best.d) best = { d, x, z, yaw: on ? on.yaw : yaw, row: part.row, man: m, y: on?.y ?? -Infinity };
       }
@@ -1443,8 +1444,8 @@ export class Army {
       const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 }, road = this.onRoad(pose) ? this.ways.lines[pose.way!]! : null;
       for (let m = 0; m < alive; m++) {
         const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
-        const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x;
-        const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * sx - sn * sl.z, z = on ? on.z : pose.z + oz + sn * sx + c * sl.z;
+        const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seedOf(part.row, m), spec.kind === 'horse'), ax = sx + w.x, az = sl.z + w.z;
+        const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * ax - sn * az, z = on ? on.z : pose.z + oz + sn * ax + c * az;
         const t = ((x - origin.x) * dir.x + (z - origin.z) * dir.z) / d2;
         if (t <= 0 || (best && t >= best.t)) continue;
         const px = origin.x + dir.x * t, pz = origin.z + dir.z * t, py = origin.y + dir.y * t, y = Math.max(this.g.heightAt(x, z), on?.y ?? -Infinity);

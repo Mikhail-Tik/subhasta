@@ -121,6 +121,11 @@ export function gateOf(q: Gate, form: Formation, alive: number, g: Lines, x: num
   const far = Math.hypot(dx, dz);
   return { x: dx, z: dz, far, turn, gone: Math.min(1, Math.max(0, ((q.t - hash11(seed * 23.7) * GATE.late) * (horse ? GATE.horse : GATE.foot)) / Math.max(far, 0.05))) };
 }
+/** how far a man stands from his place by now, while the way is open: to the right and back, m (for whoever looks for him: a touch, a thing he keeps, a ball) */
+export function aside(q: Gate | undefined, form: Formation, alive: number, g: Lines, x: number, z: number, seed: number, horse: boolean): { x: number; z: number } {
+  const w = q && gateOf(q, form, alive, g, x, z, seed, horse);
+  return w ? { x: w.x * w.gone, z: w.z * w.gone } : { x: 0, z: 0 };
+}
 /** all in one number of the units' texture: hundredths of `loose`, and `scatter` in the fraction; below zero the fraction is the leave of the
  *  wounded instead (a body stands and fires, or runs): up to a half — it grows or holds, over a half — the body is about to move, all come back */
 export const packStray = (loose: number, scatter: number, leave = 0, last = false): number => {
