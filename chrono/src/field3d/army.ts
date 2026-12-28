@@ -1544,8 +1544,9 @@ export class Army {
          its flank man: the flank company's skirmishers stand loose about him, and one must be able to walk up to the man (F-36) */
       const lx = near ? c * (near.x - pose.x - ox) + sn * (near.z - pose.z - oz) : 0;
       const men = want === 'gun' ? Array.from({ length: alive }, (_, k) => k) : near ? frontMen(form, alive, lines, lx) : [0];
-      for (const m of men) {
-        if (men.length > 1 && marksOf(seedOf(part.row, m), pose.fought ?? 0).hatless) continue;   // L-90: he has no headgear to lend
+      for (const k of men) {
+        /* L-90: one who has lost his headgear has none to lend: the man after him */
+        let m = k; if (want !== 'gun') while (m + 1 < alive && marksOf(seedOf(part.row, m), pose.fought ?? 0).hatless) m++;
         const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
         const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seedOf(part.row, m), spec.kind === 'horse'), ax = sx + w.x, az = sl.z + w.z;
         const on = road ? onWay(road, pose.s!, spec, form, m, sl) : null, x = on ? on.x : pose.x + ox + c * ax - sn * az, z = on ? on.z : pose.z + oz + sn * ax + c * az;
