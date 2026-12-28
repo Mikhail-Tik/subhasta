@@ -20,6 +20,16 @@ export function bridge(scene:T.Scene) {
       ctx.fillStyle=i%2?'#0000000d':'#fff4dd0a';
       ctx.fillRect(rand()*1024,rand()*1024,rand()*252,rand()*3);
     }
+    for(let i=0;i<9;i++){
+      const x=rand()*850,y=rand()*860;
+      ctx.fillStyle=i%2?'#231e1c41':'#92887b3b';
+      ctx.strokeStyle='#261f1a58';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(x,y);
+      for(const [u,v] of [[122,2],[149,25],[156,97],[94,112],[78,108],[5,110],[-6,75]]){
+        ctx.lineTo(x+u+rand()*11,y+v+rand()*18);
+      }
+      ctx.closePath();ctx.fill();ctx.stroke();
+    }
     for(let i=0;i<21;i++){
       let x=rand()*1024,y=rand()*1024;
       ctx.strokeStyle='#1e16143c';
@@ -52,6 +62,9 @@ export function bridge(scene:T.Scene) {
   }
   const pavement=road.clone();
   pavement.material=road.material.clone();
+  pavement.material.map=surface.clone();
+  pavement.material.map.repeat.set(52,.57);
+  pavement.material.map.needsUpdate=true;
   pavement.material.color.setHex(0xc3bfc2);
   pavement.position.set(30,0,.22); pavement.scale.y=.077;
   span.add(pavement);
@@ -77,6 +90,21 @@ export function bridge(scene:T.Scene) {
     const x=rand()*21-6,z=-1.66-rand()**4*5;
     const r=rand()**4*.034+.006;
     b.oval([x,-.143,z],[r,.005,r*.7],tint(i%5 ? granite:0xba7d22,rand()+.27),5,[0,rand()*3,rand()*.4]);
+  }
+  // Slivers of newsprint, a dropped knitted glove and cigarette stubs.
+  for(let j=0;j<65;j++){
+    const x=rand()*26-14,z=rand()*2.84-1.22;
+    if(j%4===1){
+      b.box([x,.009,z],[.077,.007,.112],tint(0xcac4ac,.64+rand()*.32),[.056,rand()*3,.024]);
+    }else{
+      const t=rand()*6.28;
+      b.rod([x,.004,z],[x+.032*Math.cos(t),.005,z+.032*Math.sin(t)],.004,0xc6a46a,.005,6);
+    }
+  }
+  for(const [x,z] of [[-4.8,-.62],[1.4,.77]]){
+    b.oval([x,.018,z],[.064,.022,.092],0x423730,10);
+    for(let k=0;k<4;k++)b.rod([x+.026*k-.04,.014,z],[x+.034*k-.052,.018,z+.138-.009*k],.014,0x453831,.009,8);
+    b.rod([x+.035,.014,z],[x+.086,.016,z+.053],.022,0x493c35,.016,7);
   }
   b.mesh(span,true);
   return span;

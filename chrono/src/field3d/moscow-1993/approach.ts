@@ -2,9 +2,10 @@ import * as T from 'three';
 import { Batch, tint, random, paint, type Point } from './forms';
 
 // Reverse view in coordinates of the span. The geography beyond the
-// photographed approach is compressed. No shop names or dated posters.
+// photographed approach is compressed. Ф2 № 19 supplies the shop type only.
 export function approach(span:T.Group) {
   const rand=random(3957), rail=new Batch(), city=new Batch(),yard=new Batch();
+  const details=random(9418);
   const granite=0x897d72,iron=0x4c4941;
   for(let u=-13;u<88;u+=2) {
     rail.box([u,.23,1.916],[1.987,.46,.568],tint(granite,.97+rand()*.34));
@@ -45,6 +46,14 @@ export function approach(span:T.Group) {
   pavement.position.set(-100,-.004,50);
   pavement.scale.set(.51,2.42,1);
   span.add(pavement);
+  // At a low grazing angle the broken ribbons of reflected sky pick out
+  // the direction of the current below the iron rail.
+  for(let j=0;j<3100;j++){
+    const u=details()*85-13,v=details()**1.61*158+3;
+    const sun=details();
+    city.box([u,-13.62,v],[.12+details()*1.14,.012,.021+details()*.063],
+      tint(sun<.41?0x485c68:0x97aebc,.51+details()*.65),[0,.32*details()-.16,0]);
+  }
   // Raked stone courses along the turn back into the street.
   for(let i=0;i<22;i++){
     const u=-15-i*1.85;
@@ -62,7 +71,25 @@ export function approach(span:T.Group) {
     const window=(u:number,v:number,y:number,k:number,s:number)=>{
       const frame=(dx:number,dy:number,depth:number,wide:number,tall:number,r:number,c:number)=>
         b.box([u+(k?dx:depth*s),y+dy,v+(k?depth*s:dx)],k?[wide,tall,r]:[r,tall,wide],c);
-      frame(0,0,.03,1.47,2.21,.12,tint(0x4c5152,.53+rand()));
+      const lit=details()<.058,sun=details()>.58;
+      frame(0,0,.03,1.47,2.21,.12,tint(lit?0xdbac74:sun?0x7e898d:0x4c5152,.53+rand()));
+      if(close||z<42&&x> -66&&x<0){
+        if(details()<.54){
+          const side=details()>.5?1:-1;
+          frame(side*.487,.018,.113,.46,2.146,.034,lit?0xfce9c0:0xc8bbaa);
+          frame(side*.56,0,.137,.048,2.1,.019,0xb4aa96);
+        }
+        if(y>4&&Math.round((k?u:v)*.325)%3===0){
+          frame(0,-1.11,.48,2.55,.23,1.35,0xcab398);
+          frame(0,-.13,1.12,2.33,.082,.08,iron);
+          frame(0,-.71,1.12,2.32,.55,.089,details()<.45?0x867568:0x626661);
+          for(let j=-5;j<=5;j++)frame(j*.231,-.534,1.12,.037,.852,.046,iron);
+          for(const j of [-1,1]){
+            frame(j*1.153,-.118,.56,.058,.071,1.13,iron);
+            frame(j*1.153,-.65,.56,.058,.71,1.13,iron);
+          }
+        }
+      }
       if(close){
         frame(0,0,.12,.078,2.14,.1,0xa7a299);
         frame(0,.42,.12,1.43,.093,.1,0xa7a299);
@@ -103,6 +130,24 @@ export function approach(span:T.Group) {
   block(-196,-6,31,61,21,0xa99483);
   block(-76,-137,67,34,57,0xc4baa8);
   block(-23,-103,38,37,25,0xac9082);
+  // The wording is visible in Ф2 № 19. The shop on the way back is
+  // scenery, outside the field of view of the documented firing mark.
+  const enamel=paint(512,c=>{
+    c.fillStyle='#652922';c.fillRect(0,0,512,512);
+    c.strokeStyle='#d6bd88';c.lineWidth=5;c.strokeRect(6,18,500,476);
+    c.fillStyle='#eedcaa';c.textAlign='center';c.font='bold 306px Arial';
+    c.fillText('БУЛОЧНАЯ',256,369,472);
+  });
+  const shop=new T.Mesh(new T.PlaneGeometry(6.42,.87),new T.MeshLambertMaterial({map:enamel}));
+  shop.rotation.y=Math.PI*.5;shop.position.set(-41.68,3.99,14.15);span.add(shop);
+  yard.box([-41.85,4,14.15],[.317,1.01,6.6],0x58493c);
+  yard.box([-41.61,3.34,14.16],[.817,.11,6.4],0x847562);
+  yard.box([-41.9,1.6,14.16],[.31,3.32,6.47],0x433a32);
+  for(let i=-1;i<=1;i++){
+    yard.box([-41.69,1.82,14.16+2.03*i],[.09,2.68,1.87],i?0x545758:0x3a4751);
+    yard.box([-41.62,2.54,14.16+2.03*i],[.09,.082,1.87],0xa38b73);
+  }
+  yard.box([-41.63,.13,14.16],[1.34,.27,2.16],0x96897c);
   // Stepped central mass and pinnacles in the direction of the hotel.
   const cream=0xd4bf9f;
   block(-102,79,112,38,46,cream);
@@ -121,8 +166,9 @@ export function approach(span:T.Group) {
     [273,171,19,108,41,0xa69788],[303,61,36,96,36,0xd3c0ae]])block(x,z,w,d,h,c);
   const crowns=new Batch(),plane=new T.PlaneGeometry();
   const leaf=paint(128,ctx=>{
-    for(let i=0;i<1890;i++){
+    for(let i=0;i<1470;i++){
       const a=rand()*6.284,r=rand()**.54*58;
+      if(r>38+12*Math.sin(a*3)+9*Math.sin(a*7))continue;
       ctx.fillStyle='rgba(255,255,251,'+(1-.43*r/61)+')';
       ctx.fillRect(62+r*Math.cos(a),62+r*Math.sin(a),1.6+rand()*4.1,1.3+rand()*4);
     }
@@ -131,11 +177,11 @@ export function approach(span:T.Group) {
     const z=rand()*263-95,h=rand()*5.7+5.2,u=155+rand()*7;
     city.rod([u,-1,z],[u,h,z],.205,iron,.078);
     const hue=[0x7c7638,0xb58633,0x99672f,0x565b2c][j%4];
-    for(let i=0;i<76;i++){
+    for(let i=0;i<53;i++){
       const y=h+rand()*6-2,angle=rand()*6.28,r=rand()**.6*(3.65-Math.abs(h+2-y)*.36);
       const tip:Point=[u+r*Math.cos(angle),y,z+r*Math.sin(angle)];
       if(i%8===0)city.rod([u,h-4,z],tip,.076,0x48332a,.019,4);
-      const k=1.28+rand()*2.55;
+      const k=1.08+rand()*2.08;
       crowns.add(plane,tint(hue,.34+rand()*.77+.076*(y-h)),tip,[k,k,1],[0,-1.54+rand(),rand()*6]);
     }
   }
@@ -170,6 +216,21 @@ export function approach(span:T.Group) {
     const x=-57-i*12;
     yard.box([x,.46,-1.54],[11.6,.043,.036],0x938570);
     for(let k=0;k<4;k++)yard.box([x-4.5+3*k,.23,-1.54],[.058,.47,.058],0x4a4642);
+  }
+  // A small spill by the parked car. The rest of the carriageway stays dry.
+  const patch=new T.Shape();
+  for(let i=0;i<85;i++){
+    const a=Math.PI*2*i/84,r=.81+.12*Math.sin(5*a)+.055*Math.sin(13*a)+.031*details();
+    if(i===0)patch.moveTo(r,0);
+    else patch.lineTo(1.39*r*Math.cos(a),.57*r*Math.sin(a));
+  }
+  const waterSpot=new T.Mesh(new T.ShapeGeometry(patch),
+    new T.MeshStandardMaterial({color:0x62717d,roughness:.16,metalness:.24,side:T.DoubleSide}));
+  waterSpot.position.set(-33.14,.004,2.33);waterSpot.rotation.x=-Math.PI/2;
+  span.add(waterSpot);
+  for(let i=0;i<41;i++){
+    const d=details()**2*.099;
+    yard.oval([-32.25+details()*1.63,.007,2.17+details()*.47],[d,.002,d*.6],0x394445,6);
   }
   // Parked saloons away from the crossing.
   for(const [u,v,c] of [[-36,3.5,0x738d91],[-43,4.1,0xb6a482],[-51,3.8,0x792f21]]){

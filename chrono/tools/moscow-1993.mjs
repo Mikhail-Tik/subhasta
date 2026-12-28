@@ -35,18 +35,29 @@ try {
   page.on('request',r=>{ if(r.url()!==address && !/^(data|blob):/.test(r.url())) errors.push(r.url()); });
   page.setDefaultTimeout(150000);
   await page.goto(address);
-  const base='briefs/moscow-1993/shag-2/';
+  const base='briefs/moscow-1993/shag-2b/';
   mkdirSync(base+'prohod',{recursive:true});
   const path=process.argv.slice(2).find(arg=>!arg.startsWith('--'))||base+'posle.png';
-  const mark=async (file,t,id=0,walk=false)=>{
-    const info=await page.evaluate(([t,id,walk])=>walk?window.moscowRecord(t):window.moscowFrame(t/6,id),[t,id,walk]);
+  const mark=async (file,t,id=0,walk=false,detail=false)=>{
+    const info=await page.evaluate(([t,id,walk,detail])=>{
+      if(detail){
+        window.moscowReset();
+        if(id>0)window.moscowStep(t,{},id);
+        else{
+          const from=window.moscowStep(6.4);
+          window.moscowStep(t,{},0,[-1.32-from.yaw,-.172-from.pitch]);
+        }
+        return window.moscowVisit(t);
+      }
+      return walk?window.moscowRecord(t):window.moscowFrame(t/6,id);
+    },[t,id,walk,detail]);
     console.log(file,t,info);
     assert.ok(info.triangles>1000 && info.triangles<=3000000);
     assert.ok(info.calls>0 && info.calls<=200);
     if(walk){
-      const person=({20:4,30:6,40:5,140:3})[t], object=({50:1,70:2,80:3,90:4})[t];
+      const person=({20:4,30:6,40:5,50:1,140:3})[t];
       if(person)assert.equal(info.speaker,person);
-      if(object)assert.equal(info.object,object);
+      assert.equal(info.object,0);
       if(t===180){
         assert.ok(info.helped);
         assert.equal(await page.locator('#counts dt').count(),10);
@@ -58,19 +69,34 @@ try {
   };
   if(!process.argv.includes('--walk-only'))await mark(path,0);
   if(process.argv.includes('--series')){
-    copyFileSync('briefs/moscow-1993/most.png',base+'do.png');
+    copyFileSync('briefs/moscow-1993/shag-2/posle.png',base+'do.png');
+    assert.equal(await page.locator('#speech').isChecked(),false);
     if(!process.argv.includes('--walk-only')){
+      for(let k=0;k<8;k++){
+        const ms=18+200*k;
+        await mark(base+'0'+(k+1)+'-'+String(ms).padStart(4,'0')+'ms.png',2+ms/1000);
+      }
       for(const [t,stem,id] of [
-        [2.024,'01-vspyshka'],[2.14,'02-otkat'],[2.38,'03-popadanie'],[3.28,'04-otklik'],
         [0,'lico-sharf',3],[0,'lico-sinyaya-kurtka',4],[1,'lico-razgovor',6]
       ])await mark(base+stem+'.png',t,id);
+      for(const [id,stem] of [[1,'priemnik'],[2,'gazeta'],[3,'listovka'],[4,'dengi'],[0,'parapet']]){
+        await mark(base+stem+'.png',46,id,false,true);
+        if(id)assert.equal(await page.locator('#things').innerText(),'Убрать');
+      }
     }
     await page.evaluate(()=>window.moscowReset());
     for(let t=0;t<=180;t+=10){
       const file=base+'prohod/'+String(t).padStart(3,'0')+'.jpg';
       await mark(file,t,0,true);
-      const name=({0:'vhod',70:'gazeta',180:'konec'})[t];
+      const name=({0:'vhod',180:'konec'})[t];
       if(name)copyFileSync(file,base+name+'.jpg');
+    }
+    // Keep checking the four original object marks as well as the street route.
+    await page.evaluate(()=>window.moscowReset());
+    for(const [at,id] of [[50,1],[70,2],[80,3],[90,4]]){
+      const shot=await page.evaluate(t=>window.moscowRecord(t,true),at);
+      assert.equal(shot.object,id);
+      assert.ok(shot.triangles<=3000000&&shot.calls<=200);
     }
     await page.evaluate(()=>{window.moscowReset();window.moscowFrame(0)});
     await page.getByRole('button',{name:'О кадре',exact:true}).click();

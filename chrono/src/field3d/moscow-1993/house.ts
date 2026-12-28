@@ -148,7 +148,7 @@ export function house(parent: T.Object3D) {
 // Layered city silhouette. The Kudrinskaya Square tower is behind the house
 // to the right from this approach. The nearer bridge hides the waterline.
 export function bank(scene: T.Scene) {
-  const city=new Batch(), rand=random(59);
+  const city=new Batch(), rand=random(59), street=random(775);
   city.box([0,-10,-370],[1500,4,195],0x897d68);
   city.box([0,-11,-272],[1350,6,4],0x877971);
   city.box([0,-8,-271],[1350,.55,6],0xc9c0b1);
@@ -157,7 +157,20 @@ export function bank(scene: T.Scene) {
     city.box([x,h/2-8,z-12],[w,h,24],c);
     city.box([x,h-8,z],[w+1.5,1.15,1.76],c);
     for(let y=-4;y<h-10;y+=3.7) for(let dx=-w/2+2; dx<w/2-1; dx+=3.3) {
-      city.box([x+dx,y,z],[1.66,2.27,.54],tint(0x58616a,.42+rand()));
+      const warm=street()<.066;
+      const glass=warm?0xf2c990:street()<.35?0x838782:0x4f5a68;
+      city.box([x+dx,y,z],[1.66,2.27,.54],tint(glass,.43+rand()));
+      if(z> -430){
+        city.box([x+dx,y-1.15,z+.27],[1.86,.17,.46],tint(c,.74));
+        if(street()<.33)city.box([x+dx+.48,y,z+.285],[.54,2.1,.06],tint(0xc6bca7,.5+street()*.4));
+        const column=Math.round((dx+w*.5-2)/3.3);
+        if(column%5===1&&y>0){
+          city.box([x+dx,y-.98,z+.54],[2.82,.29,1.66],0xd5c8b5);
+          city.box([x+dx,y-.52,z+1.27],[2.67,.82,.16],street()<.31?0x61757b:0x776656);
+          city.box([x+dx,y-.06,z+1.27],[2.79,.11,.18],0xc5b69e);
+          for(const s of [-1,1])city.box([x+dx+s*1.3,y-.51,z+.71],[.13,.89,1.2],0x9a8d7f);
+        }
+      }
     }
   }
   for(let i=-6;i<=6;i++) block(i*60,-500-rand()*200,61,20+rand()*45,0xb1a79b);
@@ -197,7 +210,15 @@ export function bank(scene: T.Scene) {
   for(let i=0;i<2;i++) {
     const wing=new Batch();
     wing.box([0,44,0],[45,98,14],0x607280);
-    for(let j=0;j<30;j++) wing.box([0,j*3.19,7],[45,.71,.4],0x9eaaaf);
+    for(let j=0;j<30;j++) {
+      wing.box([0,j*3.19,7],[45,.71,.4],0x9eaaaf);
+      for(let k=-9;k<=9;k++){
+        const light=street();
+        const pane=light<.041?0xbea68a:light<.72?0x486073:0x627886;
+        wing.box([k*2.12,j*3.19+1.57,7.08],[2,2.36,.17],tint(pane,.63+street()*.61));
+      }
+    }
+    for(let k=-10;k<=10;k++)wing.box([k*2.12+1.06,44,7.25],[.116,97,.25],0xabb4b8);
     for(const s of [-1,1]) wing.box([s*22,44,.1],[3,98,15],0xc8c9c6);
     const m=wing.mesh(scene);
     m.position.set(144+42*i,0,-304);
@@ -209,6 +230,7 @@ export function bank(scene: T.Scene) {
     for(let i=0;i<1470;i++) {
       const a=rand()*tau,r=Math.sqrt(rand())*58;
       const x=64+r*Math.cos(a),y=64+r*Math.sin(a);
+      if(r>39+13*Math.sin(5*a)+9*Math.sin(11*a))continue;
       ctx.fillStyle='rgba(255,255,255,'+(1-r/64)+')';
       ctx.fillRect(x,y,1+rand()*5,3);
     }
@@ -219,9 +241,22 @@ export function bank(scene: T.Scene) {
     const z=-276-rand()*19, y=rand()*6;
     city.rod([x,-9,z],[x,y,z],.41,0x47372c,.17);
     const c=[0x707239,0x8e762d,0xad712e,0x434b29,0x67682a][i%5];
-    for(let j=0;j<98;j++) {
+    for(let k=0;k<7;k++){
+      const side=k%2?1:-1,arm=side*(1.9+street()*2.6);
+      const fork:[number,number,number]=[x+arm*.5,y+street()*5,z+street()-.5];
+      city.rod([x,y-4.7,z],fork,.14,0x493626,.06,5);
+      for(let g=0;g<3;g++){
+        const end:[number,number,number]=[fork[0]+street()*arm*.7,fork[1]+.55+street()*3,z+street()*1.7];
+        city.rod(fork,end,.06,0x4c392b,.015,4);
+        if(street()<.84){
+          const size=.7+street()*1.78;
+          leaves.add(new T.PlaneGeometry(),tint(c,.57+street()*.79),end,[size,size*1.67,1],[0,0,street()-.5]);
+        }
+      }
+    }
+    for(let j=0;j<74;j++) {
       const a=rand()*tau, r=4*rand();
-      const h=rand()*7-r*.68, w=rand()*2.5+1;
+      const h=rand()*7-r*.68, w=rand()*2.12+.66;
       leaves.add(new T.PlaneGeometry(),tint(c,.45+.1*h+rand()*.6),
         [x+Math.cos(a)*r,y+h,z+Math.sin(a)*r],[w,w,1],[0,0,a]);
       if(j%10===0) city.rod([x,y-4,z],[x+Math.cos(a)*r,y+h,z+Math.sin(a)*r],.07,0x372f2a,.024,4);
