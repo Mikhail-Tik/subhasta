@@ -235,10 +235,15 @@ describe('the talk in the scene (no card, no test)', () => {
 
   it('one who asks is spoken with in the scene: his words by his head, the answers as lines of speech, the card one touch away', () => {
     const index = src('field3d/room/index.ts'), ui = src('field3d/room/ui.ts'), css = src('field3d/room/room.css');
-    expect(index).toMatch(/if \(asking\(data\.id, who\.id, \(\) => undefined\)\) \{ ui\.hideFigure\(\); talkWith = who; greeted\.add\(who\.id\); talkView\(\); return; \}/);
-    expect(index).toMatch(/heed\?\.address\(who\.id\);\s+ui\.talk\(a, \{ source: \(\) => showCard\(who, true\), close: \(\) => endTalk\(\), report: \(\) => showCard\(who, false\) \}\);/);
+    expect(index).toMatch(/if \(asking\(data\.id, who\.id, \(\) => undefined\)\) \{ ui\.hideFigure\(\); talkWith = who; left\.delete\(who\.id\); talkView\(\); return; \}/);
+    expect(index).toContain('heed?.address(who.id);');
+    expect(index).toContain('ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => { talkWith = null; ui.talk(null); showCard(who, false); } });');
     /* he speaks first when the rider comes up on foot; the talk ends when the rider walks off */
-    expect(index).toMatch(/else if \(far < 2\.3 && !greeted\.has\(f\.id\)\) \{ greeted\.add\(f\.id\); if \(asking\(data\.id, f\.id, \(\) => undefined\)\?\.question\) \{ talkWith = f; talkView\(\); break; \} \}/);
+    expect(index).toMatch(/else if \(far < \(held \? 2\.6 : 2\.3\) && turned && \(!held \|\| before\(p\.x, p\.z, far\) > 0\.7\) && !left\.has\(f\.id\) && !mute\.has\(f\.id\)\) \{\s+const a = asking\(data\.id, f\.id, \(\) => undefined\);\s+if \(a\?\.question \|\| a\?\.report\) \{ talkWith = f; talkView\(\); break; \}\s+mute\.add\(f\.id\);/);
+    /* the talk passes on only when the rider has turned from the one he speaks with */
+    expect(index).toMatch(/const turned = !held \|\| before\(held\.x, held\.z, heldFar\) < 0\.3;/);
+    /* one the rider has walked off from, or sent away, does not speak again till the rider has been well away */
+    expect(index).toMatch(/const endTalk = \(\): void => \{ if \(talkWith\) \{ left\.add\(talkWith\.id\); talkWith = null; talkView\(\); \} \};/);
     expect(index).toMatch(/if \(!afoot \|\| talkWith\.space !== state\.space \|\| Math\.hypot\(p\.x - x, p\.z - z\) > TALK\) endTalk\(\);/);
     expect(index).toMatch(/ui\.talkAt\(\(headAt\.x \* 0\.5 \+ 0\.5\) \* host\.clientWidth/);
     /* the answers read as speech, not as boxes: a dash before each, no border but one hairline beside them */

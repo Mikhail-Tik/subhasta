@@ -339,7 +339,7 @@ describe('through regard.ts and in the scenes', () => {
     expect(src('field3d/room/people.ts')).toMatch(/const hasRifle = \(f: Figure\): boolean => f\.does\?\.\[0\]\?\.holds === 'rifle' && f\.pose !== 'sit';/);
     expect(src('field3d/room/people.ts')).toMatch(/const armed = \(f: Figure\): boolean => DRESSES\[f\.dress\]\.extras\.includes\('musket'\) \|\| hasRifle\(f\)/);
     expect(index).toMatch(/const x = camera\.position\.x, z = camera\.position\.z, afoot = !eye\.flying && !eye\.arriving && !inHand;/);
-    expect(index).toMatch(/heed\.see\(\{ x, z, space: state\.space, open: drawn, afoot, vx: went\.vx, vz: went\.vz \}\);\s+\}[\s\S]{0,1700}if \(people\) people\.update\(seconds, state\.space, drawn\);/);
+    expect(index).toMatch(/heed\.see\(\{ x, z, space: state\.space, open: drawn, afoot, vx: went\.vx, vz: went\.vz \}\);\s+\}[\s\S]{0,3600}if \(people\) people\.update\(seconds, state\.space, drawn\);/);
     expect(index).toMatch(/function dispose\(\) \{[\s\S]{0,400}heedIn\(null\);/);
     /* and anyone may ask the scene how far a figure attends — or the most attentive of them — without touching its people */
     expect(index).toMatch(/attending: \(id\?: string\) => \{\s+if \(!heed\) return 0;/);
