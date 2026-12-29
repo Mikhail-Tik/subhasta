@@ -9,12 +9,12 @@ import type { V } from './q';
 
 const wool = (color: number, more: object = {}, snow = 0): THREE.Material => shines(cloth({ color, kind: 1, dust: 0, rough: 0.96, ...more }), { nap: 0.082, snow });
 const leather = (color: number, rough: number, snow = 0): THREE.Material => shines(cloth({ color, kind: 1, dust: 0, rough }), { gloss: 0.1, snow });
-const metal = (color: number): THREE.Material => shines(new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.15 }), { gloss: color < 0x202020 ? 0.16 : 0.3 });
+const metal = (color: number): THREE.Material => shines(new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.15 }), { gloss: color < 0x202020 ? 0.05 : 0.3 });
 export type Outfit = 'frock' | 'officer' | 'greatcoat';
 export interface Suit { coat: Outfit; color: number; collar: number; trousers: number; gloves: number; buttons: number; /** the coat under the greatcoat */ }
 export const dressed = (s: Suit): Dress => (th) => [
   { part: 'trousers37', material: wool(s.trousers, s.coat === 'greatcoat' ? { hide: 0.62 } : {}, 0.52) }, { part: 'boots', material: leather(0x15120f, 0.5, 0.4) }, { part: 'stock', material: cloth({ color: 0x0f0e10, kind: 0, dust: 0, rough: 0.6 }) }, { part: 'gloves', material: leather(s.gloves, 0.7) },
-  { part: s.coat, material: wool(s.color, { under: th, collar: s.collar, front: s.coat === 'frock' ? [-0.03, 1.33, 1.05] : s.coat === 'officer' ? [-0.03, 1.46] : [-0.012, 1.46, 0.85] }, s.coat === 'greatcoat' ? 0.4 : 0.56) },
+  { part: s.coat, material: wool(s.color, { under: th, collar: s.collar, front: s.coat === 'frock' ? [-0.03, 1.33, 1.05, 1.075] : s.coat === 'officer' ? [-0.03, 1.46] : [-0.012, 1.46, 0.85] }, s.coat === 'greatcoat' ? 0.4 : 0.56) },
   { part: { frock: 'frockButtons', officer: 'officerButtons', greatcoat: 'greatButtons' }[s.coat], material: metal(s.buttons) },
   ...(s.coat === 'greatcoat' ? [{ part: 'cape', material: wool(s.color) }] : []),
 ];
@@ -66,7 +66,7 @@ function skylit(m: THREE.Material, brimAt: number, { nap = 0, gloss = 0, snow = 
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt0, vAtN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt0 = position; vAtN = normal;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vAt0, vAtN; uniform float uSkylit;\n${SKY.glsl}\nfloat grit(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }`).replace('#include <opaque_fragment>', /* glsl */ `if (uSkylit > .001) {
       vec3 a = vAt0, b = normalize(vAtN), white = reflectedLight.indirectDiffuse / max(diffuseColor.rgb, vec3(.004)); float k = 1.;
-      ${key() === 'living-flesh' ? 'if (a.y < 1.455 && abs(a.x) < .2) discard; /* (under the coat, never seen, and never through it) */' : ''}
+      ${key() === 'living-flesh' ? 'if ((a.y < 1.455 && abs(a.x) < .2) || (a.y < 1.52 && abs(a.x) > .088 && abs(a.x) < .3)) discard; /* (under the coat, never seen, and never through it) */' : ''}
       if (a.y > 1.42 && abs(a.x) < .13) { k *= 1. - .52 * smoothstep(${(brimAt - 0.13).toFixed(3)}, ${(brimAt - 0.005).toFixed(3)}, a.y) * (1. - .55 * max(0., b.z)); k *= 1. - .5 * max(0., -b.y) - .35 * smoothstep(1.56, 1.5, a.y) * step(a.z, .09); }
       float side = smoothstep(.09, .17, abs(a.x)) * smoothstep(.27, .2, abs(a.x)) * smoothstep(.78, .95, a.y) * smoothstep(1.42, 1.3, a.y); k *= 1. - .5 * side * abs(b.x); k *= 1. - .3 * smoothstep(.8, .3, a.y);
       ${folds ? 'k *= 1. - .55 * clamp(vHollow * 14., 0., 1.); k *= 1. + .35 * clamp(-vHollow * 14., 0., 1.);' : ''}
