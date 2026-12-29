@@ -177,7 +177,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const shadeCentre = shade ? shade.getCenter(new THREE.Vector3()) : new THREE.Vector3();
   const airScale = THREE.MathUtils.clamp(reach / 80, 1, 2.2);
   /* the exposure of the hour (shared/daylight.ts eye) */
-  let groundNear = 0.05, dusk = 0, opened = 1, halted = false, toned = 0;
+  let outdoorsNow = false, groundNear = 0.05, dusk = 0, opened = 1, halted = false, toned = 0;
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
@@ -346,6 +346,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     l.window *= weather.window; daylight = THREE.MathUtils.smoothstep(altitude, -9, 6);
     scene.background = l.sky;
     const inside = spaceOf(state.space).kind === 'interior';
+    outdoorsNow = !inside;
     /* the open air: one table of light with the fields (shared/daylight.ts) — the sun, the sky, the haze and the depth of a shadow */
     const day = THREE.MathUtils.smoothstep(altitude, -6, 14), air = openAir(dir, winter, weather.grey), top = air.top, horizon = air.horizon;
     sky.set(top, horizon, air.ground, dir, air.anti);
@@ -974,6 +975,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds, halted });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
+    sky.haze(fog.color, outdoorsNow ? 1 : 0);
     if (disc) {
       disc.update(camera.position, seconds, fog.color);
       /* the disc gathers way, runs and slows: half a turn in nine seconds */

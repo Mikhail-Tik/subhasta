@@ -125,3 +125,5 @@
 .cg-ds-words{grid-row:1}
 .cg-ds-hint{grid-row:2}
 .cg-ds-out{grid-row:3}
+/* in the man's eyes the words have their own panel: the dusk along the left edge only softens, so the battery does not sink in it */
+:root.cg-spusk-man .cg-spusk-ground .cg-ds-dusk,:root.cg-spusk-man.cg-spusk-ground .cg-ds-dusk{opacity:.32}
