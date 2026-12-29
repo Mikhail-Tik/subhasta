@@ -59,7 +59,7 @@ import type { PictureViewer } from './ui/pictures';
 import { sceneArtIndex, sceneIdOf } from './ui/sceneart';
 import { hereDoor, hereTitle, type HereRoute } from './ui/here';
 import { epochHref, otherEpochs } from './ui/epochs';
-import { SHOT, artistPose, lensFor, orbitPose, poseAt, sheetAt, sheetRect, type Pose } from './field3d/sceneshot';
+import type { Pose } from './field3d/sceneshot';
 import type { SceneStage } from './field3d/scene';
 import type { ScenePanel } from './ui/scene';
 import { Dock, type PathStep } from './ui/dock';
@@ -406,15 +406,15 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* «Глаз картины» (field3d/sceneshot.ts): the scene opens from the sheet itself, over the ground's view in the same frame; the sheet
      fades into the scene, the eye holds at the artist's place, then rises into the free orbit. All of it a function of the shot's
      clock u: its ends (the artist's eye, the free view) are fixed when it starts, so a jump to u draws the frame playing draws. */
-  let shot: { u: number; target: number; artist: () => Pose; free: Pose; sheet: HTMLElement | null; aspect: number } | null = null;
+  let shot: { camera: typeof import('./field3d/sceneshot'); u: number; target: number; artist: () => Pose; free: Pose; sheet: HTMLElement | null; aspect: number } | null = null;
   const shotAt = (u: number): void => {
     if (!shot || !ground) return;
     shot.u = Math.max(0, Math.min(1, u));
     const free = shot.u >= 1 && shot.target >= 1;
-    if (free) ground.shoot(shot.free, true); else ground.shoot(poseAt(shot.u, shot.artist(), shot.free));
-    const a = sheetAt(shot.u), el = shot.sheet;
+    if (free) ground.shoot(shot.free, true); else ground.shoot(shot.camera.poseAt(shot.u, shot.artist(), shot.free));
+    const a = shot.camera.sheetAt(shot.u), el = shot.sheet;
     if (el) {
-      const r = stage.renderer.domElement.getBoundingClientRect(), q = sheetRect(shot.aspect, r.width, r.height);
+      const r = stage.renderer.domElement.getBoundingClientRect(), q = shot.camera.sheetRect(shot.aspect, r.width, r.height);
       Object.assign(el.style, { left: `${r.left + q.x}px`, top: `${r.top + q.y}px`, width: `${q.w}px`, height: `${q.h}px`, opacity: a.toFixed(3) });
       el.hidden = a <= 0.001;
       el.classList.toggle('cg-sc-sheet-full', a > 0.98);
@@ -423,7 +423,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   };
   const shotTick = (dt: number): void => {
     if (!shot) return;
-    const step = dt / SHOT.seconds;
+    const step = dt / shot.camera.SHOT.seconds;
     if (shot.u !== shot.target) shotAt(shot.u < shot.target ? Math.min(shot.target, shot.u + step) : Math.max(shot.target, shot.u - step));
     else if (shot.target < 1) shotAt(shot.u);   /* held: the sheet and the lens follow a turned phone or a resized window */
   };
@@ -453,7 +453,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const ticket = sceneSeat.ask();
     if (rec.minute !== undefined) fieldBar.setMinutes(rec.minute);
     g.hold();
-    Promise.all([import('./field3d/scene'), import('./ui/scene')]).then(([{ SceneStage: Stage3 }, { ScenePanel: Panel }]) => {
+    Promise.all([import('./field3d/scene'), import('./ui/scene'), import('./field3d/sceneshot')]).then(([{ SceneStage: Stage3 }, { ScenePanel: Panel }, camera]) => {
+      const { SHOT, artistPose, lensFor, orbitPose } = camera;
       const w = g.world;
       if (!sceneSeat.holds(ticket) || ground !== g || !w.relief || !w.shared) return;
       closeScene();   /* never two scenes on one ground */
@@ -470,7 +471,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         const img = document.createElement('img'); img.src = tex + rec.painting.file; img.alt = ''; img.decoding = 'async';
         sheet.append(img); shell.element.append(sheet);
       }
-      shot = { u: 0, target: 1, artist, free, sheet, aspect: fr?.aspect ?? 1.5 };
+      shot = { camera, u: 0, target: 1, artist, free, sheet, aspect: fr?.aspect ?? 1.5 };
       const acts = {
         artist: () => { shotTo(SHOT.hold); touched(); },
         orbit: () => { shotTo(1); touched(); },
@@ -1536,6 +1537,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       touched();
     },
   });
+  let rider: ReturnType<typeof import('./field3d/courier/door').courierDoor> | undefined, asking = false;
   shell.canvas.addEventListener('pointerdown', touched);
   addEventListener('resize', () => { if (paris) return; stage.resize(); remeasure(); dirty = true; });
   /* a lost context draws nothing again: the baked relief and the ground's shadows live only on the GPU. The page says so over
@@ -1567,6 +1569,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     drawnAt = now;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
+    if (rider?.active) return;
+    if (ground || paris) rider?.place(false, false);
     // The globe and both ground engines borrow this single animation loop.
     // Even a direct #read link needs one completed frame under the sheet.
     const reading = guide.reading && !pending && !!rail.dataset.ready;
@@ -1593,6 +1597,15 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     shell.update(frame);
     globeSame(frame);
     entry.update(frame, clock.playing || wantPlay);
+    const borodino = (stage.battle?.id ?? frame.key.chapter.id) === 'borodino';
+    if (borodino && !asking) {
+      asking = true;
+      void import('./field3d/courier/door').then(m => {
+        rider = m.courierDoor(shell.element, entry.element);
+        dirty = true;
+      }, () => { asking = false; shell.stale(); });
+    }
+    rider?.place(borodino && !lesson && !dock.current && !reading && !pending && !tactics?.open, !!stage.battle);
     roomFollows(frame);
     links?.update(frame.day); pauses?.update(frame, clock.playing); findsMoment();
     if (!pausesAsk && clock.playing) readyPauses().catch(() => {});
@@ -2141,7 +2154,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       dirty = true;
     });
   }
-  window.addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', event => {
+    if (rider?.restored(event)) return;
     { const m = /^#spusk(?:-([\w-]+?))?(?:~.*)?$/.exec(location.hash); if (m) { void ensureGlobe().then(() => startSpusk(m[1])); return; } }
     if (routeAt(location.hash) || /^#(ground|scene|plan|film|read|day)-/.test(location.hash)) {
       cancelSwitch();
@@ -2285,11 +2299,13 @@ if (host && location.hash === '#lomonosov') {
   /* a broken read is tried again (core/retry.ts): the core, the rivers and every shelf; a shelf that still fails may be asked for again */
   const json = <T>(path: string): Promise<T> => fetchRetry(path).then((r) => { if (!r.ok) throw new Error(path); return r.json() as Promise<T>; });
   /* …and the world's own layers the first frame draws (the rivers), in the same breath */
-  Promise.all([json<EraCore>(files.core), json<unknown>(ERAS.world.rivers)]).then(([core, rivers]) => {
+  const boot = location.hash === '#courier' ? import('./field3d/courier').then(m => m.startCourier(host))
+    : Promise.all([json<EraCore>(files.core), json<unknown>(ERAS.world.rivers)]).then(([core, rivers]) => {
     /* a shelf too heavy for one file comes as its pieces, read side by side and put back (core/shelves.ts joinShelf, D-55) */
     const ix = openEra(core, (name) => { const f = files.shelves[name]; return !f ? Promise.resolve({}) : typeof f === 'string' ? json<Shelf>(f) : Promise.all(f.map((p) => json<Record<string, unknown>>(p))).then((ps) => joinShelf(ps) as Shelf); });
     if (location.hash === '#bench') return Promise.all([ix.need(...SHELF_NAMES), import('./field3d/bench')]).then(([, { startBench }]) => startBench(host, ix.pkg));
     start(ix, core, era, riversOf(rivers));
     return undefined;
-  }).catch((e: unknown) => { console.error(e); host.textContent = 'Данные эпохи не загрузились. Проверьте соединение и обновите страницу.'; });
+  });
+  boot.catch((e: unknown) => { console.error(e); window.frameElement?.dispatchEvent(new Event('failed')); host.textContent = 'Данные эпохи не загрузились. Проверьте соединение и обновите страницу.'; });
 }
