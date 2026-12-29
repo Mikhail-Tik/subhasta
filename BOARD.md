@@ -1966,9 +1966,11 @@
 - accept: 17 августа за зубцами стоят и стреляют люди из вторых линий дивизий, у промежутков, а не в кирпич; никто не висит и не проваливается; кто стоит за домом или за стеной внизу, не стреляет в неё; людей не убыло; плавность та же
 
 ### L-118 P1 Смоленск 1:1: в предместье дерутся как в поле — одной линией сквозь избы
-- status: open
+- status: claimed
+- owner: codex-opus · 2026-12-29 UTC
+- branch: `codex-opus/L-118-suburb`
 - evidence: арьергард Корфа 18 августа с 7:00 стоит двумя прямыми линиями через Петербургское предместье. Martens, Vor fünfzig Jahren, I, Stuttgart 1862, с. 97–99 (bsb10406566, сканы 105–107): русские обороняются «von Haus zu Haus», стоят «hinter Holzbeugen» (за поленницами), вюртембержцы рассыпаны «an der Hecke des Gartens», раненых ведут за садовый домик
-- files: `chrono/src/field3d/{army,crowd}.ts`, `chrono/src/field3d/shared/around.ts`, `chrono/src/field3d/village.ts`, новый тест, `audit/2026-12-*/l118-*`
+- files: `chrono/src/field3d/{army,crowd}.ts`, `chrono/src/field3d/shared/around.ts`, `chrono/src/field3d/{village,view}.ts`, `chrono/src/field3d/shared/posts.ts` (новый), новый тест, `audit/2026-12-*/l118-*`
 - accept: среди изб люди бьются рассыпанно: из-за угла, плетня, поленницы; остальные ждут за стеной; никто не целится в стену; где строй держит улицу, строй остаётся
 
 ### L-119 P1 Смоленск 1:1: ночью на 6 (18) августа город не очищен
