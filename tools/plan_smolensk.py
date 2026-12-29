@@ -211,11 +211,17 @@ out = {
     'city': city,
     'masonry': {
         'walls': [{'id': 'smolensk-wall', 'name': 'Крепостная стена 1595–1602 гг.', 'line': [ll(q) for q in wall_px], 'height': 12.0, 'thickness': 5.0,
-                   'measures': [{'value': x['value'], 'source': x['sources'][0]} for x in W['height'] + W['thickness']]}],
+                   'measures': [{'value': x['value'], 'source': x['sources'][0]} for x in W['height'] + W['thickness']],
+                   # L-117: whose men stand behind the teeth, and who says so
+                   'guard': W['guard']}],
         'towers': towers,
         # churches by the plan's cross signs and the bridge (the register's `buildings`): places from the sheet, shapes a reconstruction
         'buildings': [{**{k: b[k] for k in ('kind', 'name', 'w', 'l', 'h', 'evidence', 'placed') if k in b}, 'at': ll(b['px']), 'yaw': b.get('yaw', 0),
                        **({'to': ll(b['to_px'])} if 'to_px' in b else {})} for b in reg.get('buildings', [])],
+        # L-119: the boat bridges, there from an hour to an hour (minutes from the first day of the battle)
+        'floats': [{'name': b['name'], 'at': ll(b['px']), 'to': ll(b['to_px']), 'w': b['w'], 'from': mins(b['from']), 'until': mins(b['to']), 'evidence': b['evidence'], 'placed': b['placed']} for b in reg.get('floats', [])],
+        # L-122: the wounded who go from a gate through the town and over its bridge: who says so, which gate, whose men, the minutes
+        **({'exodus': {**{k: reg['exodus'][k] for k in ('gate', 'parties', 'units', 'evidence', 'placed', 'sources')}, 'from': mins(reg['exodus']['from']), 'until': mins(reg['exodus']['to'])}} if 'exodus' in reg else {}),
     },
 }
 path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'smolensk-plan1812.json')

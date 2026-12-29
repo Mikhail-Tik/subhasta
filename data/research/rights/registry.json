@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 381,
-  "open": 381,
+  "pictures": 386,
+  "open": 386,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -923,6 +923,86 @@
    "w": 737,
    "h": 1679,
    "kb": 64,
+   "status": "open"
+  },
+  {
+   "key": "subject-copper",
+   "file": "chrono/src/subjects/pictures/subject-copper.webp",
+   "used": [
+    "chrono/src/subjects (ChronoGlobe, школьные предметы)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Стол Ломоносова: медь на весах",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 900,
+   "h": 507,
+   "kb": 28,
+   "status": "open"
+  },
+  {
+   "key": "subject-desk",
+   "file": "chrono/src/subjects/pictures/subject-desk.webp",
+   "used": [
+    "chrono/src/subjects (ChronoGlobe, школьные предметы)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: grain reckoned by a program, no picture of others",
+   "title": "Парта: дерево, нарисованное программой",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1600,
+   "h": 900,
+   "kb": 12,
+   "status": "open"
+  },
+  {
+   "key": "subject-glass",
+   "file": "chrono/src/subjects/pictures/subject-glass.webp",
+   "used": [
+    "chrono/src/subjects (ChronoGlobe, школьные предметы)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Стол Ломоносова: стекло и мозаика",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 900,
+   "h": 507,
+   "kb": 31,
+   "status": "open"
+  },
+  {
+   "key": "subject-sky",
+   "file": "chrono/src/subjects/pictures/subject-sky.webp",
+   "used": [
+    "chrono/src/subjects (ChronoGlobe, школьные предметы)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/austerlitz, branch claude/AU-1-austerlitz-sky); no picture of others in it",
+   "title": "Небо Аустерлица",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1400,
+   "h": 788,
+   "kb": 16,
+   "status": "open"
+  },
+  {
+   "key": "subject-vessel",
+   "file": "chrono/src/subjects/pictures/subject-vessel.webp",
+   "used": [
+    "chrono/src/subjects (ChronoGlobe, школьные предметы)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Стол Ломоносова: запаянный сосуд",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 900,
+   "h": 507,
+   "kb": 15,
    "status": "open"
   },
   {

@@ -3,6 +3,8 @@
 
    The file names its plan, the tie and the tie's error; the page says them beside what it draws from it. Where the plan's map
    does not reach (its frame, less the cartouche and the flap), the land stays the reconstruction of field3d/cover.ts. */
+import type { FloatBridge } from './shared/floatbridge';
+import type { Exodus } from './shared/wounded';
 import type { Evidence } from '../types/chronoglobe';
 import { cityVisits } from './cityVisit';
 import type { Ground } from './ground';
@@ -20,7 +22,7 @@ export interface PlanMeta {
 /** stone walls and towers the file lays on the ground (a fortress, a kremlin): the wall's trace, its drawn height and thickness;
     a tower's place, shape and height. The file says with each where it comes from and what is reconstruction. */
 export interface Masonry {
-  walls: { id: string; name: string; pts: { x: number; z: number }[]; height: number; thickness: number }[];
+  walls: { id: string; name: string; pts: { x: number; z: number }[]; height: number; thickness: number; /** L-117: the units whose men stood behind its teeth, by the file's source */ guard?: string[] }[];
   towers: { name: string; x: number; z: number; shape: 'round' | 'square'; height: number; gate: boolean; /** a tent roof on a narrower upper tier, metres (the 17th-century tops of the Kremlin's towers) */ tent?: number; evidence?: Evidence; placed?: string; sources?: string[] }[];
   /** what stood inside and beside the walls: each a simple, rounded shape of its kind at its place, turned by `yaw` (radians from
       north), `w` across and `l` along, `h` to the eaves; `poly` — a footprint from the plan instead of a rectangle */
@@ -28,6 +30,10 @@ export interface Masonry {
   /** a castle of round towers and curtains to their height round open courts, in a dry moat inside an outer wall, a bastion
       beside it (the Bastille): its pieces in the ground's frame */
   castles?: Castle[];
+  /** L-119: bridges of boats, there from a minute of the battle to a minute of it (field3d/shared/floatbridge.ts) */
+  floats?: FloatBridge[];
+  /** L-122: the wounded who go from a gate through the town and over its bridge (field3d/shared/wounded.ts) */
+  exodus?: Exodus;
 }
 export interface Castle {
   id: string; name: string;
@@ -174,15 +180,17 @@ export function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: nu
   type RawB = Said & { kind: Building['kind']; name: string; at: number[]; yaw?: number; w?: number; l?: number; h?: number; poly?: number[][]; to?: number[]; note?: string; story?: string; what?: string; arcade?: boolean };
   type RawC = Said & { id: string; name: string; towers: { name: string; n: number; at: number[]; r: number }[]; body: number[][]; courts: number[][][]; height: number; moatDepth: number; outerWall: number;
     moat: number[][]; bastion: number[][]; garden: number[]; bridges: { a: number[]; b: number[]; width: number; up: boolean }[]; note?: string };
-  const m = raw as { walls?: (Said & { id: string; name: string; line: number[][]; height: number; thickness: number })[]; towers?: (Said & { name: string; at: number[]; shape: string; height: number; gate?: boolean; tent?: number })[]; buildings?: RawB[]; castles?: RawC[] } | undefined;
+  const m = raw as { walls?: (Said & { id: string; name: string; line: number[][]; height: number; thickness: number; guard?: { units: string[] } })[]; towers?: (Said & { name: string; at: number[]; shape: string; height: number; gate?: boolean; tent?: number })[]; buildings?: RawB[]; castles?: RawC[]; floats?: { name: string; at: number[]; to: number[]; w: number; from: number; until: number }[]; exodus?: Exodus } | undefined;
   if (!m || !Array.isArray(m.walls)) return null;
   return {
-    walls: m.walls.filter(stood).map((w) => ({ id: w.id, name: w.name, pts: w.line.map(L), height: w.height, thickness: w.thickness })),
+    walls: m.walls.filter(stood).map((w) => ({ id: w.id, name: w.name, pts: w.line.map(L), height: w.height, thickness: w.thickness, ...(w.guard ? { guard: w.guard.units } : {}) })),
     towers: (m.towers ?? []).filter(stood).map((t) => ({ name: t.name, ...L(t.at), shape: t.shape === 'round' ? 'round' : 'square', height: t.height, gate: !!t.gate, tent: t.tent, evidence: t.evidence, placed: t.placed, sources: t.sources })),
     buildings: (m.buildings ?? []).filter(stood).map((b) => ({ kind: b.kind, name: b.name, ...L(b.at), yaw: ((b.yaw ?? 0) * Math.PI) / 180, w: b.w ?? 20, l: b.l ?? 30, h: b.h ?? 12, poly: b.poly?.map(L), to: b.to ? L(b.to) : undefined, evidence: b.evidence, placed: b.placed, sources: b.sources, note: b.note, ...(b.story ? { story: b.story } : {}), ...(b.what ? { what: b.what } : {}), arcade: !!b.arcade })),
     castles: (m.castles ?? []).filter(stood).map((c) => ({ id: c.id, name: c.name, towers: c.towers.map((t) => ({ name: t.name, n: t.n, r: t.r, ...L(t.at) })), body: c.body.map(L), courts: c.courts.map((q) => q.map(L)),
       height: c.height, moatDepth: c.moatDepth, outerWall: c.outerWall, moat: c.moat.map(L), bastion: c.bastion.map(L), garden: L(c.garden),
       bridges: c.bridges.map((b) => ({ a: L(b.a), b: L(b.b), width: b.width, up: b.up })), evidence: c.evidence, placed: c.placed, sources: c.sources, note: c.note })),
+    ...(m.floats?.length ? { floats: m.floats.map((b) => ({ name: b.name, ...L(b.at), to: L(b.to), w: b.w, from: b.from, until: b.until })) } : {}),
+    ...(m.exodus ? { exodus: m.exodus } : {}),
   };
 }
 

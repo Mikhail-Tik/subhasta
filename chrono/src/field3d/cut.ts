@@ -158,7 +158,7 @@ function movesOf(b: TacticalBattle): Move[] {
 function box(s: UnitSpec, form: Formation): [number, number, number, number] {
   const sf = s.fileSpacing, sr = s.rankSpacing, files = Math.max(1, s.files), ranks = Math.max(1, s.ranks);
   switch (form) {
-    case 'line': { const w = ((files - 1) / 2) * sf; return [-w, w, 0, (ranks - 1) * sr]; }
+    case 'line': case 'posts': { const w = ((files - 1) / 2) * sf; return [-w, w, 0, (ranks - 1) * sr]; }
     case 'column': case 'march': {
       /* the attack column from its head back, three paces between divisions; the column of route eight abreast, the ranks opened */
       const cf = form === 'column' ? Math.max(1, s.columnFiles) : 8, rows = Math.ceil(s.men / cf);
@@ -182,7 +182,7 @@ export function bodiesOf(units: readonly UnitSpec[], pose: (row: number) => Unit
   const out: Body[] = [];
   for (let r = 0; r < units.length; r++) {
     const s = units[r]!, p = pose(r);
-    if (!(p.alive > 0)) continue;
+    if (!(p.alive > 0) || p.each) continue;   // (L-122: people who go one by one are no body)
     let [x0, x1, z0, z1] = box(s, p.form);
     if (p.formTo && p.formTo !== p.form && (p.blend ?? 0) > 0) {
       const q = box(s, p.formTo);
