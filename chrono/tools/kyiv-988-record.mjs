@@ -129,7 +129,10 @@ export async function record(page,root) {
         while(n<stop && Math.abs(track[n]*level)<.01)n++;
         const frameMs=1000*(time-at),attackMs=(n-from)*1000/hz;
         const round=x=>Math.round(100*x)/100;
-        cues.push({key,frame,at,frameMs:round(frameMs),attackMs:round(attackMs),lagMs:round(frameMs+attackMs)});
+        // Neighbouring splashes are attenuated under water. If the
+        // whole event stays below -40 dBFS it has no crossing time.
+        cues.push({key,frame,at,frameMs:round(frameMs),attackMs:n<stop?round(attackMs):null,
+          lagMs:n<stop?round(frameMs+attackMs):null});
       }
       const out=(await ctx.startRendering()).getChannelData(0);
       const samples=Int16Array.from(out,v=>Math.max(-32767,Math.min(32767,Math.round(v*32767))));
