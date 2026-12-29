@@ -902,10 +902,17 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const ladderMarksAt = (): void => {
     if (!ladderMarks.length) return;
     const cam = stage.camera, w = innerWidth, h = innerHeight, p = cam.position.clone();
+    /* the names come once the camera has come down to the rung (not on the way, when the town passes under the words), and none
+       stands under the words themselves */
+    const want = ladder?.spec.town.fly[2] ?? 0, settled = Math.abs((stage.distanceKm ?? 0) - want) < want * 0.1;
+    const words = (spuskHost ?? shell.element).querySelector('.cg-ds-words')?.getBoundingClientRect();
     for (const m of ladderMarks) {
       const front = m.v.dot(p.copy(cam.position).sub(m.v)) > 0;
       p.copy(m.v).project(cam);
-      const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, on = front && p.z < 1 && x > 0 && x < w && y > 0 && y < h;
+      const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, span = (m.el.lastElementChild as HTMLElement | null)?.offsetWidth ?? 200;
+      const x0 = m.side === 'right' ? x - 8 : x - span - 28, x1 = m.side === 'right' ? x + span + 28 : x + 8, y0 = y + Math.min(0, m.dy) - 14, y1 = y + Math.max(0, m.dy) + 14;
+      const under = !!words && x0 < words.right + 12 && x1 > words.left - 12 && y0 < words.bottom + 12 && y1 > words.top - 12;
+      const on = settled && !under && front && p.z < 1 && x > 0 && x < w && y > 0 && y < h;
       m.el.style.opacity = on ? '1' : '0';
       if (on) { m.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`; m.el.style.setProperty('--dy', `${m.dy}px`); }
     }
@@ -2059,7 +2066,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         else {
           const stops = routes.filter((r) => r.engine === 'room').map((r) => ({ id: r.id, title: r.title, year: r.year, place: r.place ?? '' }));
           /* where one can go on from the scene: the grounds and the scenes of its year near it (field3d/shared/doors.ts) */
-          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops, neighboursOf(route, routes, placeOf)); standaloneId = id; roomData = data;
+          /* on a ladder's rung over the scene, the eye comes down onto the rung's own view (ui/ladders.ts) */
+          const onto = ladder && descent && ladder.spec.route === id ? ladderRungs(ladder.spec).find((r) => r.id === descent!.stop)?.sight : undefined;
+          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops, neighboursOf(route, routes, placeOf), onto ? { mode: 'room', ...onto } : undefined); standaloneId = id; roomData = data;
         }
         /* the scene is under its own haze now: the globe's cloud thins away over it */
         cloudOff();

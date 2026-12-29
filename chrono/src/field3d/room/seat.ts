@@ -68,7 +68,8 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
     host.classList.add('rm-sitting'); document.documentElement.classList.add('rm-at-work');
     layer.hidden = false; layer.show();
     const opened = work ? when.then(() => { work!.show(); layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' }); }) : ask().then((d) => d.open(layer, { when, up, since: year })).then((w) => { if (signal.aborted) w.leave(); else work = w; });
-    opened.then(() => { if (!signal.aborted) setTimeout(() => { if (busy) on.seated(); }, 1300); }, (e: unknown) => {
+    /* the room stands still only when both the work has come in and the eye has sat down: stopped sooner, the eye would never arrive (LAB-8) */
+    Promise.all([opened, when]).then(() => { if (!signal.aborted) setTimeout(() => { if (busy) on.seated(); }, 1300); }, (e: unknown) => {
       console.error(e); layer.hidden = true; layer.close(); host.classList.remove('rm-sitting'); document.documentElement.classList.remove('rm-at-work'); busy = false; on.up();
     });
   };

@@ -276,6 +276,7 @@ export class Army {
   /** `works`: the earthworks' places — a defending unit within 600 m sets its batteries in the nearest */
   constructor(private readonly b: TacticalBattle, private readonly g: Ground, private readonly crowd: Crowd, private readonly ix: EraIndex, firstRow: number,
     private readonly works: Seat[] = []) {
+    crowd.trodden = (b) => this.trodden(b);
     const plates = [...ix.uniforms.values()];
     const day0 = isoToJdn(b.date.start), day1 = isoToJdn(b.date.end ?? b.date.start);
     (crowd.uniforms.uRoad!.value as THREE.Vector4).set(...roadIn(Number(b.date.start.slice(5, 7))));   // the ground they have marched over
@@ -914,6 +915,9 @@ export class Army {
      where and when; nobody opens in the middle of a hand-to-hand, and nobody for the enemy */
   private readonly goes = new Map<string, { times: number[]; share: number[]; half: number; deep: number }>();
   private readonly gates = new Map<number, { open: number; shut: number; gate: Opening }[]>();
+  /* L-107: all the ground where a body of troops stands or passes at any hour of the day: no fallen trunk lies across it */
+  private readonly trod = new Taking();
+  trodden(b: Block): boolean { return !this.trod.free(b, 0, 1, 1.5); }
   private passages(): void {
     interface Row extends Standing { a: ArmyUnit; part: Part; group: Part }
     this.gates.clear();
@@ -932,7 +936,7 @@ export class Army {
           /* a horse is longer than its place in the rank */
           if (part.kind === 'horse') { box[2] -= 1.3; box[3] += 1.3; }
           const row: Row = { a, part, group: bat ?? part, dense: form === 'column', x, z, yaw: q.yaw, box, behind: behind(form, part.men, lines), horse: part.kind === 'horse', from, to };
-          rows.add(blockOf(row, box), from, to, row);
+          const own = blockOf(row, box); rows.add(own, from, to, row); this.trod.add(own, 0, 1);
         });
       });
     }
@@ -965,6 +969,7 @@ export class Army {
             const met = new Set<Row>();
             for (let j = 1; j < g.path.length; j++) {
               const A = g.path[j - 1]!, B = g.path[j]!, b = groundBlock((A.x + B.x) / 2, (A.z + B.z) / 2, Math.atan2(B.x - A.x, A.z - B.z), g.guns ? part.front / 2 : g.half, Math.hypot(B.x - A.x, B.z - A.z) / 2 + 1);
+              this.trod.add(b, 0, 1);
               for (const t of rows.near(b, A.t, B.t + g.lag)) if (touch(b, t)) met.add((t as Block & { own: Row }).own);
             }
             for (const row of met) {
