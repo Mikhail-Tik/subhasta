@@ -15,6 +15,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(ROOT, 'docs', 'audio', 'foley')
 PD, CC0 = 'https://creativecommons.org/publicdomain/mark/1.0/', 'https://creativecommons.org/publicdomain/zero/1.0/'
 USC = 'звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)'
+NASA = 'НАСА, звукозаписывающая служба Космического центра имени Джонсона (Хьюстон)'
 # local name: (archive.org item, file on it, who recorded it, rights link on the item's page, what it is)
 SOW = 'Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017', PD
 SOURCES = {
@@ -64,6 +65,23 @@ SOURCES = {
     'u_hardware.flac': ('Red_Library_Doors', 'R30-22-Wood Door Hardware Variety.flac', USC, CC0, 'ручка, щеколда, стук в деревянную дверь'),
     'door_hut.src': ('aporee_46305_52604', 'thehutatwatertower.wav', 'alas23/sala, Утена, Литва, 18 сентября 2019', PD, 'двери старой деревянной хибары хлопают на ветру'),
     'gate_marsh.src': ('aporee_55554_63501', '14921611Westwoodmarshgatecreakstrongwindsedit.mp3', 'Peter Cusack, Уэствудское болото, Англия, 29 января 2022', PD, 'деревянная калитка скрипит на ветру'),
+    'v/n_soyuz.wav': ('NasaAudioHighlightReels', 'Launch-Sound_Soyuz-Launch.wav', NASA, PD, 'старт «Союза», снаружи'),
+    'v/n_cabin2.wav': ('NasaAudioHighlightReels', 'Launch-Sound_Shuttle-Launch-In-Cabin.wav', NASA, PD, 'старт шаттла, из кабины'),
+    'v/c_light.flac': ('SSE_Library_MECHANICAL', 'SWITCH/MECHSwtch_Footsteps; turning off several light switches_CS_USC.flac', USC, CC0, 'щёлкают выключатели света'),
+    'v/c_click.flac': ('SSE_Library_MECHANICAL', 'CLICK/MECHClik_Metal clicks; several takes_CS_USC.flac', USC, CC0, 'щелчки металла'),
+    'v/c_subair.flac': ('GOLD_TAPE_45_Submarine_Effects', 'G45-22-Submarine Air Conditioner.flac', USC, CC0, 'вентиляция подводной лодки'),
+    'v/c_mothiss.flac': ('GOLD_TAPE_40_Motors', 'G40-05-Electric Motor with Hiss.flac', USC, CC0, 'электромотор с шипением воздуха'),
+    'v/c_smallclock.flac': ('Red_Library_Machines_2', 'R28-22-Small Clock Ticking.flac', USC, CC0, 'тикают маленькие часы'),
+    'v/c_clock3.flac': ('Red_Library_Machines_2', 'R28-23-Clock Ticking.flac', USC, CC0, 'тикают часы'),
+    'v/c_manbr.flac': ('Red_Library_Voices_Mixed', 'R17-51-Man Breathing.flac', USC, CC0, 'мужчина дышит, слышен клапан'),
+    'v/l_glasspour.flac': ('Red_Library_Foley_Props_5', 'R30-23-Pour Liquid from Bottle to Glass.flac', USC, CC0, 'из бутылки наливают в стакан'),
+    'v/l_wbottle.flac': ('Red_Library_Water_1', 'R17-57-Water Bottle Pouring.flac', USC, CC0, 'льют воду из бутылки'),
+    'v/l_clink.flac': ('Red_Library_Foley_Props_1', 'R15-86-Clinking and Bottle Down.flac', USC, CC0, 'звякнуло стекло, поставили бутылку'),
+    'v/l_bell.flac': ('SSE_Library_BELLS', 'HANDBELL/BELLHand_Glass bell; medium size_CS_USC.flac', USC, CC0, 'стеклянный колокольчик'),
+    'v/l_tray.flac': ('Red_Library_Foley_Props_5', 'R29-08-Small Metal Objects on Metal Tray.flac', USC, CC0, 'мелкие металлические предметы кладут на металлический поднос'),
+    'v/l_coins.flac': ('Red_Library_Foley_Props_1', 'R15-81-Metal Clanking Coins.flac', USC, CC0, 'звякают монеты'),
+    'v/l_pages.flac': ('Red_Library_Foley_Props_2', 'R17-54-Turning Magazine Pages.flac', USC, CC0, 'листают журнал'),
+    'v/l_bubbling.flac': ('Red_Library_Water_2', 'R23-30-Water Bubbling.flac', USC, CC0, 'вода пузырится'),
     'pen.flac': ('Red_Library_Foley_Props_1', 'R09-64-Pen or Tape Scratches.flac', USC, CC0, 'царапанье пера'),
 }
 L = lambda f, t, d, rate=1., lo=60, hi=None, fade=None, soft=False: dict(f=f, t=t, d=d, rate=rate, lo=lo, hi=hi, fade=fade, soft=soft)
@@ -93,7 +111,7 @@ BEDS = {
     'pour': ('жидкость льётся в сосуд', 'thing', 'воду льют в бутыль', 'pour1.flac', 7.6, 3.6, 150, None),
     'pour-2': ('жидкость льётся в сосуд, вторая', 'thing', 'воду льют в бутыль', 'pour1.flac', 21.6, 3.4, 150, None),
     'grains': ('сыплется стеклянная крошка', 'thing', 'осколки стекла сыплются', 'shards', 0, 3.0, 1800, None),
-    'hiss': ('воздух уходит через узкое горло', 'like', 'пар или воздух под давлением', 'airhiss.flac', 8.0, 3.0, 400, None),
+    'hiss': ('воздух уходит через узкое горло', 'like', 'пар или воздух под давлением; нужен газ из узкого горла', 'airhiss.flac', 8.0, 3.0, 400, None),
 }
 SNOW = ((53.31, .54), (47.83, .60), (52.37, .40), (43.18, .41), (54.73, .60), (49.27, .60), (41.05, .60), (22.59, .49), (11.75, .52), (45.29, .58), (41.74, .57), (13.16, .52))
 CLOTH = 'cloth2.flac'
@@ -149,7 +167,42 @@ STATION_BEDS = {
     'hooves-mud': ('лошади идут по грязи', 'thing', 'лошади в грязи', 'u_mud.flac', 17.0, 13.0, 80, None),
     'bucket-pour': ('льют воду из ведра', 'like', 'воду льют в чан; нужно ведро в колоду', 'u_pourtub.flac', 5.5, 14.0, 120, None),
 }
-PACKS = {'forge': ('', KIT, BEDS), 'duel': ('duel/', DUEL, DUEL_BEDS), 'river': ('river/', RIVER, RIVER_BEDS), 'station': ('station/', STATION, STATION_BEDS)}      # folder under docs/audio/foley/, strikes, beds
+V = 'v/'
+# the cabin of the Vostok: nothing of 1961 with free rights was found, so all is marked for what it is
+CABIN = {
+    'toggle': ('щёлкнул тумблер', 'like', 'выключатели света; нужен тумблер авиационного типа', H(V + 'c_light.flac', (2.26, .16), (3.06, .17), (3.82, .11), (4.44, .1))),
+    'click': ('щелчок замка, металла', 'like', 'щелчки металла; нужен замок ремня или шлема', H(V + 'c_click.flac', (4.35, .14), (6.48, .12), (8.14, .16), (12.61, .15), (15.78, .22), (19.45, .25))),
+    'suit': ('шорох скафандра', 'like', 'тяжёлая ткань в руках; нужен скафандр или плотная куртка', DUEL['rustle'][3]),
+    'suit-move': ('рука в скафандре двинулась', 'like', 'встряхивают тяжёлую ткань; нужен скафандр или плотная куртка', DUEL['cloth'][3]),
+    'breath-in': DUEL['breath-in'], 'breath-out': DUEL['breath-out'],
+    'liftoff': ('старт снаружи: удар зажигания и рёв', 'like', 'старт «Союза», ракеты той же семьи; нужен «Восток» 1961 года', S(V + 'n_soyuz.wav', (17.55, 12.0), lo=25)),
+    'liftoff-cabin': ('старт изнутри: толчок, дрожь, рёв', 'like', 'старт шаттла из кабины; нужен «Восток» 1961 года', S(V + 'n_cabin2.wav', (22.9, 15.0), lo=25)),
+}
+CABIN_BEDS = {
+    'fan': ('вентилятор кабины', 'like', 'вентиляция подводной лодки; нужен вентилятор корабля', V + 'c_subair.flac', 10.0, 7.0, 60, None),
+    'fan-2': ('вентилятор посуше, с воздухом', 'like', 'электромотор с шипением воздуха; нужен вентилятор корабля', V + 'c_mothiss.flac', 12.0, 7.0, 60, None),
+    'watch': ('часы на приборной доске', 'like', 'маленькие часы; нужны бортовые часы', V + 'c_smallclock.flac', 5.0, 4.734, 250, None),
+    'watch-2': ('часы, ход громче', 'like', 'механические часы; нужны бортовые часы', V + 'c_clock3.flac', 5.0, 4.732, 250, None),
+    'helmet': ('дыхание с клапаном', 'like', 'мужчина дышит, слышен клапан; нужен гермошлем', V + 'c_manbr.flac', 5.2, 5.11, 200, None),
+    'roar-cabin': ('гул выведения изнутри', 'like', 'старт шаттла из кабины; нужен «Восток» 1961 года', V + 'n_cabin2.wav', 65.0, 10.0, 25, None),
+    'roar-out': ('рёв двигателей снаружи', 'like', 'старт «Союза», ракеты той же семьи; нужен «Восток» 1961 года', V + 'n_soyuz.wav', 24.0, 9.0, 25, None),
+}
+# Lomonosov's table: ink, liquid, glass, the brass balance, the journal; a sediment falls without a sound
+TABLE = {
+    'scratch': KIT['scratch'],
+    'pour-glass': ('налили в стакан', 'thing', 'из бутылки наливают в стакан', S(V + 'l_glasspour.flac', (2.0, .66), (10.55, .8), (13.36, .62), lo=250) + S(V + 'l_wbottle.flac', (6.62, 2.4), (16.1, 2.6), lo=250)),
+    'glass': KIT['glass'],
+    'glass-glass': ('стекло о стекло', 'thing', 'звякнуло стекло', H(V + 'l_clink.flac', (.16, .4), (.83, .4), (3.44, .45), (4.13, .45), fade=.12)),
+    'glass-ring': ('стекло зазвенело', 'like', 'стеклянный колокольчик; нужен тонкий стакан', H(V + 'l_bell.flac', (8.75, 2.2), (17.30, 2.2), lo=300)),
+    'weight': ('гирька на чашку весов', 'like', 'мелкий металл на металлический поднос; нужна латунная гирька', H(V + 'l_tray.flac', (6.15, .3), (7.44, .26), (12.26, .35), (13.36, .3), (10.94, .22), lo=300)),
+    'pans': ('чашки весов звякнули', 'like', 'звякают монеты; нужны латунные чашки на цепочках', H(V + 'l_coins.flac', (.32, .5), (1.36, .6), (2.9, .75), lo=600)),
+    'page': ('перевернули страницу журнала', 'like', 'листают журнал; нужна плотная тряпичная бумага', S(V + 'l_pages.flac', (.95, .55), (1.83, .32), (2.54, .32), (3.27, .22), (4.25, .62), (5.5, .45), (6.55, 1.05), lo=250)),
+}
+TABLE_BEDS = {
+    'pour': BEDS['pour'], 'pour-2': BEDS['pour-2'], 'hiss': BEDS['hiss'],
+    'bubbles': ('газ идёт пузырями через жидкость', 'like', 'вода пузырится; нужен уксус с мелом', V + 'l_bubbling.flac', 8.0, 12.0, 120, None),
+}
+PACKS = {'forge': ('', KIT, BEDS), 'duel': ('duel/', DUEL, DUEL_BEDS), 'river': ('river/', RIVER, RIVER_BEDS), 'station': ('station/', STATION, STATION_BEDS), 'cabin': ('cabin/', CABIN, CABIN_BEDS), 'table': ('table/', TABLE, TABLE_BEDS)}      # folder under docs/audio/foley/, strikes, beds
 cache = {}
 def load(src, f):
     if f not in cache:

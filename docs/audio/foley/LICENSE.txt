@@ -20,7 +20,7 @@
   звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
   https://archive.org/details/Red_Library_Foley_Props_3  «R26-10-Shaking Heavy Cloth.flac»
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
-  звучит как: тяжёлая ткань: полу отвели, шинель легла, рука в рукаве, шинель снимают
+  звучит как: тяжёлая ткань: полу отвели, шинель легла, рука в рукаве, шинель снимают, шорох скафандра (замена), рука в скафандре двинулась (замена)
 
 двери старой деревянной хибары хлопают на ветру
   alas23/sala, Утена, Литва, 18 сентября 2019
@@ -261,6 +261,108 @@
   https://archive.org/details/GOLD_TAPE_38_Horses  «G38-05-Horse Walks on Wood Floor.flac»
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
   звучит как: копыто по доскам
+
+щелчки металла
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_MECHANICAL  «CLICK/MECHClik_Metal clicks; several takes_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: щелчок замка, металла (замена)
+
+тикают часы
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Machines_2  «R28-23-Clock Ticking.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: часы, ход громче (замена)
+
+щёлкают выключатели света
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_MECHANICAL  «SWITCH/MECHSwtch_Footsteps; turning off several light switches_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: щёлкнул тумблер (замена)
+
+мужчина дышит, слышен клапан
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Mixed  «R17-51-Man Breathing.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: дыхание с клапаном (замена)
+
+электромотор с шипением воздуха
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_40_Motors  «G40-05-Electric Motor with Hiss.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: вентилятор посуше, с воздухом (замена)
+
+тикают маленькие часы
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Machines_2  «R28-22-Small Clock Ticking.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: часы на приборной доске (замена)
+
+вентиляция подводной лодки
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_45_Submarine_Effects  «G45-22-Submarine Air Conditioner.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: вентилятор кабины (замена)
+
+стеклянный колокольчик
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_BELLS  «HANDBELL/BELLHand_Glass bell; medium size_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: стекло зазвенело (замена)
+
+вода пузырится
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Water_2  «R23-30-Water Bubbling.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: газ идёт пузырями через жидкость (замена)
+
+звякнуло стекло, поставили бутылку
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_1  «R15-86-Clinking and Bottle Down.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: стекло о стекло
+
+звякают монеты
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_1  «R15-81-Metal Clanking Coins.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: чашки весов звякнули (замена)
+
+из бутылки наливают в стакан
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_5  «R30-23-Pour Liquid from Bottle to Glass.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: налили в стакан
+
+листают журнал
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_2  «R17-54-Turning Magazine Pages.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: перевернули страницу журнала (замена)
+
+мелкие металлические предметы кладут на металлический поднос
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_5  «R29-08-Small Metal Objects on Metal Tray.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: гирька на чашку весов (замена)
+
+льют воду из бутылки
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Water_1  «R17-57-Water Bottle Pouring.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: налили в стакан
+
+старт шаттла, из кабины
+  НАСА, звукозаписывающая служба Космического центра имени Джонсона (Хьюстон)
+  https://archive.org/details/NasaAudioHighlightReels  «Launch-Sound_Shuttle-Launch-In-Cabin.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: старт изнутри: толчок, дрожь, рёв (замена), гул выведения изнутри (замена)
+
+старт «Союза», снаружи
+  НАСА, звукозаписывающая служба Космического центра имени Джонсона (Хьюстон)
+  https://archive.org/details/NasaAudioHighlightReels  «Launch-Sound_Soyuz-Launch.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: старт снаружи: удар зажигания и рёв (замена), рёв двигателей снаружи (замена)
 
 метель
   alas23/sala, Грибеляй, Литва, 4 марта 2023
