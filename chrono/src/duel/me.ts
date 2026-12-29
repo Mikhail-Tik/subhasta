@@ -89,10 +89,11 @@ export class Me {
     if (this.puff > this.long) {
       this.puff = 0; this.long = 3.4 - 1.75 * this.toil - .5 * this.cold;
       const out = 1 - .12 * this.toil;
-      this.tell({ t: t + .02, voice: 'out', loud: .05 + .16 * this.toil + .10 * this.cold, pan: 0, rate: out + .25 * this.toil });
-      this.tell({ t: t + this.long * .55, voice: 'in', loud: .025 + .11 * this.toil + .06 * this.cold, pan: 0, rate: 1 + .3 * this.toil });
+      this.tell({ t: t + .02, voice: 'out', loud: .025 + .075 * this.toil + .04 * this.cold, pan: 0, rate: out + .25 * this.toil, low: 1100 + 900 * this.toil });
+      this.tell({ t: t + this.long * .55, voice: 'in', loud: .010 + .045 * this.toil + .02 * this.cold, pan: 0, rate: 1 + .3 * this.toil, low: 2200 });
     }
-    this.breath.value.set(this.puff + .05, .75 + .35 * this.toil, (.22 + .34 * this.toil + .62 * this.cold) * (look.pitch > -.75 ? 1 : .5));
+    /* the last of it has thinned out before the next one comes */
+    this.breath.value.set(this.puff + .05, .75 + .35 * this.toil, (.22 + .34 * this.toil + .62 * this.cold) * (.5 + .5 * sm(-.95, -.60, look.pitch)) * (1 - sm(this.long - .75, this.long - .04, this.puff)));
   }
 
   /** posture, hand, eyes; after all have moved */
