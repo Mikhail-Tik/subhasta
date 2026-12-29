@@ -34,6 +34,7 @@ import { type Bend, type Block, block as groundBlock, blockOf, goRound, MOST_ASI
 import { both, type Cut as Through, cutOf as wayCut, type Goer, openFor, type Standing, type Way as Opening } from './shared/passage';
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import { marksOf, powderAfter, roadIn } from './shared/worn';
+import { type Falls, Lying, ROOM } from './shared/lying';
 import { alone, packFrom, saddleOf, saddles } from './shared/riderless';
 import { EDGE } from './river';
 import type { Ground } from './ground';
@@ -180,7 +181,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
   'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, залп каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
-  'Павшие — реконструкция под документом: лежат там, где упали, и остаются до конца дня; строй смыкается. Сколько — не больше нижней из документированных цифр потерь стороны за сражение, в доле нарисованных людей (цифры меньше 15 % численности — только убитые, только пленные, один день — не берутся). Когда и кто — наше допущение: потери идут, пока противник ближе 1,5 км, втрое чаще ближе 600 м, вшестеро — ближе 150 м; первая линия, стрелки и прислуга орудий теряют больше второй линии; часть не теряет больше 60 %.',
+  'Павшие — реконструкция под документом: лежат там, где упали, и остаются до конца дня; строй смыкается. Сколько — не больше нижней из документированных цифр потерь стороны за сражение, в доле нарисованных людей (цифры меньше 15 % численности — только убитые, только пленные, один день — не берутся). Когда и кто — наше допущение: потери идут, пока противник ближе 1,5 км, втрое чаще ближе 600 м, вшестеро — ближе 150 м; первая линия, стрелки и прислуга орудий теряют больше второй линии; часть не теряет больше 60 %. Место каждого — тоже наше: каждый лежит на своём месте, и там, где потом встанут пехота, орудие или упряжка, не лежит никто; кому не нашлось места рядом с рядами, тот раненым выходит из строя сам и падает в нескольких шагах.',
   'Ночь. Подтверждено расчётом: звёзды стоят на небе по дате, часу и месту, луна — там, где она была, и освещена настолько, насколько была. Реконструкция: костры биваков — примерно один на сто человек, рядами позади тех мест, куда части ставит план; часть, которую план впервые застаёт в атаке, ночует дальше от противника. Где горел каждый костёр, источники пакета не говорят.',
   'Султаны гренадер. У рядовых гренадерских полков на кивере чёрный волосяной султан, новый — с 4 февраля 1811 года: девять с половиной вершков в высоту (А. В. Висковатов. Историческое описание одежды и вооружения российских войск, ч. 10. СПб., 1900, с. 214, 216). Что в день сражения их не сняли — реконструкция: свидетельства об этом мы не нашли.',
 ];
@@ -918,9 +919,11 @@ export class Army {
   /* L-107: all the ground where a body of troops stands or passes at any hour of the day: no fallen trunk lies across it */
   private readonly trod = new Taking();
   trodden(b: Block): boolean { return !this.trod.free(b, 0, 1, 1.5); }
+  /* L-109: and who stands where, from when to when: nobody lies under their feet */
+  private stands: { b: Block; from: number; to: number }[] = [];
   private passages(): void {
     interface Row extends Standing { a: ArmyUnit; part: Part; group: Part }
-    this.gates.clear();
+    this.gates.clear(); this.stands = [];
     const rows = new Taking(), wanted = new Map<Part, { cut: Through; row: Row }[]>();
     for (const a of this.units) {
       const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, { ways } = this.track(a);
@@ -937,6 +940,9 @@ export class Army {
           if (part.kind === 'horse') { box[2] -= 1.3; box[3] += 1.3; }
           const row: Row = { a, part, group: bat ?? part, dense: form === 'column', x, z, yaw: q.yaw, box, behind: behind(form, part.men, lines), horse: part.kind === 'horse', from, to };
           const own = blockOf(row, box); rows.add(own, from, to, row); this.trod.add(own, 0, 1);
+          /* of a battery the ground of each gun with its men, its limber and its team, not what lies between them */
+          if (part.kind !== 'gun') this.stands.push({ b: own, from, to });
+          else for (let g = 0; g < part.men; g++) { const gx = (g - (part.spec.files - 1) / 2) * part.spec.fileSpacing; this.stands.push({ b: blockOf(row, [gx - 1.9, gx + 1.9, box[2], box[3]]), from, to }); }
         });
       });
     }
@@ -1551,6 +1557,7 @@ export class Army {
     /* where they lie: the unit's poses at each second a man falls (in front of the front rank or behind the rear one; beside
        a column), computed from the same rule as the frame */
     const one = (a: ArmyUnit, sec: number): UnitAt | undefined => unitsAt({ ...b, units: [a.u] }, sec / 60)[0];
+    const down: { rec: Fallen; falls: Falls; home: { x: number; z: number } | null }[] = [];
     for (const a of this.units) {
       const cache = new Map<number, PartPose[]>();
       /* the poses at the second of a fall, by steps of 10 s while the unit moves or changes formation, of 2 min while it stands */
@@ -1595,13 +1602,28 @@ export class Army {
             while (q.y > -9000 && back < 400) q = onWay(l, pose.s! - (back += 10), part.spec, form, j, { x: lx, z: lz });
             place.x = q.x; place.z = q.z;
           }
-          const out = seat ?? { x: s.x, z: form === 'line' ? (ahead ? 0 : tail) : s.z }, from = mounted && !this.onRoad(pose) ? packFrom(pose.x + ox + c * out.x - sn * out.z - place.x, pose.z + oz + sn * out.x + c * out.z - place.z) : 0;
-          fallen.push({
-            ...place, yaw: yaw + (h(0.5) - 0.5) * 1.6 + (ahead ? 0 : Math.PI * (mounted && !lone || h(0.6) < 0.3 ? 1 : 0)),
-            t, row: part.row, variant: ahead ? 1 : 0, seed: h(0.7), ...(from ? { from } : {}), ...(lone ? { alone: true } : {}),
-          });
+          /* a man at foot comes out between two files */
+          const out = seat ?? { x: s.x + (mounted ? 0 : part.spec.fileSpacing / 2), z: (form === 'line' ? (ahead ? 0 : tail) : s.z) + (mounted ? 0 : part.spec.rankSpacing / 2) }, road = this.onRoad(pose), home = road ? null : { x: pose.x + ox + c * out.x - sn * out.z, z: pose.z + oz + sn * out.x + c * out.z };
+          const wide = mounted ? 1.6 : 2.6, rec: Fallen = {
+            ...place, yaw: yaw + (h(0.5) - 0.5) * wide + (ahead ? 0 : Math.PI * (mounted && !lone || h(0.6) < 0.3 ? 1 : 0)),
+            t, row: part.row, variant: ahead ? 1 : 0, seed: h(0.7), ...(lone ? { alone: true } : {}),
+          };
+          /* L-109: the way out of the ranks: before the front rank or behind the last, or to the side of a column */
+          const aside = mounted ? form !== 'line' && form !== 'open' : !(form === 'line' || form === 'open' || form === 'crew'), way = aside ? [c * Math.sign(lx || 1), sn * Math.sign(lx || 1)] : [-sn * Math.sign(lz || 1), c * Math.sign(lz || 1)];
+          down.push({ rec, home, falls: { x: rec.x, z: rec.z, yaw: rec.yaw, t, dir: mounted && !lone ? 0 : ahead ? 1 : -1, outX: way[0]!, outZ: way[1]!, lot: (q) => h(1.7 + q * 0.413) } });
         });
       });
+    }
+    /* L-109: in the order they fell, each on ground of his own (shared/lying.ts); who lies farther off has come there himself: a horse that broke out of the
+       ranks, a rider from his saddle (L-96), a man who left them wounded */
+    const lying = new Lying(down.length); for (const q of this.stands) lying.stands(q.b, q.from, q.to);
+    const order = Float64Array.from(down, (q, i) => Math.round(q.rec.t * 16) * 131072 + i).sort();
+    for (const n of order) {
+      const { rec, falls, home } = down[n % 131072]!;
+      Object.assign(rec, lying.lay(falls));
+      const dx = (home?.x ?? falls.x) - rec.x, dz = (home?.z ?? falls.z) - rec.z, mounted = falls.dir === 0 || rec.alone;
+      if (home && (mounted || Math.hypot(dx, dz) > ROOM.walks + 1.2)) { const from = packFrom(dx, dz); if (from) rec.from = from; }
+      fallen.push(rec);
     }
     for (const l of this.ledger) l.fallen = this.units.filter((a) => a.u.side === l.side).reduce((s, a) => s + a.parts.reduce((q, p) => q + p.falls.length, 0), 0);
     this.crowd.setFallen(fallen);

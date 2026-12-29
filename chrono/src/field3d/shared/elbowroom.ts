@@ -21,29 +21,39 @@ export function touch(a: Block, b: Block, gap = 0): boolean {
     && Math.abs(dx * cb + dz * sb) <= b.hx + a.hx * c + a.hz * s + gap && Math.abs(-dx * sb + dz * cb) <= b.hz + a.hx * s + a.hz * c + gap;
 }
 
-interface Taken extends Block { from: number; to: number; own: unknown }
-const CELL = 260, key = (i: number, j: number): number => i * 100003 + j;
+interface Taken extends Block { from: number; to: number; own: unknown; /** the last question it was an answer to */ mark: number }
+const CELL = 130, key = (i: number, j: number): number => i * 100003 + j;
 /** The ground taken, and when. */
 export class Taking {
   private readonly cells = new Map<number, Taken[]>();
+  private asked = 0;
   private cover(b: Block, gap: number, each: (k: number) => boolean | void): boolean {
     const r = b.r + gap;
     for (let i = Math.floor((b.x - r) / CELL); i <= Math.floor((b.x + r) / CELL); i++) for (let j = Math.floor((b.z - r) / CELL); j <= Math.floor((b.z + r) / CELL); j++) if (each(key(i, j))) return true;
     return false;
   }
   add(b: Block, from: number, to: number, own: unknown = null): void {
-    const t: Taken = { ...b, from, to, own };
+    const t: Taken = { x: b.x, z: b.z, yaw: b.yaw, hx: b.hx, hz: b.hz, r: b.r, c: b.c, s: b.s, from, to, own, mark: 0 };
     this.cover(b, 0, (k) => { const c = this.cells.get(k); if (c) c.push(t); else this.cells.set(k, [t]); });
   }
   /** the ground of `b` is free from one second to another (what `own` itself takes does not count) */
   free(b: Block, from: number, to: number, gap: number, own: unknown = undefined, of?: (own: unknown) => boolean): boolean {
-    return !this.cover(b, gap, (k) => { const c = this.cells.get(k); if (c) for (const t of c) if (t.from < to && t.to > from && (t.own === null || t.own !== own) && (!of || of(t.own)) && touch(b, t, gap)) return true; return false; });
+/* (asked for some millions of times while an army is laid out: no closure, the time first) */
+    const r = b.r + gap, i1 = Math.floor((b.x + r) / CELL), j0 = Math.floor((b.z - r) / CELL), j1 = Math.floor((b.z + r) / CELL);
+    for (let i = Math.floor((b.x - r) / CELL); i <= i1; i++) for (let j = j0; j <= j1; j++) {
+      const c = this.cells.get(key(i, j)); if (!c) continue;
+      for (let k = 0; k < c.length; k++) { const t = c[k]!; if (t.from < to && t.to > from && (t.own === null || t.own !== own) && (!of || of(t.own)) && touch(b, t, gap)) return false; }
+    }
+    return true;
   }
   /** what is taken near a block at any second of the time */
   near(b: Block, from: number, to: number, own: unknown = undefined): Block[] {
-    const out = new Set<Taken>();
-    this.cover(b, 0, (k) => { const c = this.cells.get(k); if (c) for (const t of c) if (t.from < to && t.to > from && t.own !== own) out.add(t); });
-    return [...out];
+    const out: Taken[] = [], mark = ++this.asked, r = b.r, i1 = Math.floor((b.x + r) / CELL), j0 = Math.floor((b.z - r) / CELL), j1 = Math.floor((b.z + r) / CELL);
+    for (let i = Math.floor((b.x - r) / CELL); i <= i1; i++) for (let j = j0; j <= j1; j++) {
+      const c = this.cells.get(key(i, j)); if (!c) continue;
+      for (let k = 0; k < c.length; k++) { const t = c[k]!; if (t.mark !== mark && t.from < to && t.to > from && t.own !== own) { t.mark = mark; out.push(t); } }
+    }
+    return out;
   }
 }
 

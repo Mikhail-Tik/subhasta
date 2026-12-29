@@ -38,6 +38,7 @@ import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
 import { type Banner, madeWay, packColours, partyOf, PARTY_GLSL } from './shared/colours';
 import { bearer, BEARER_VS, blankSheet, CLOTH_FS, clothSheet } from './shared/banner';
+import { ROOM } from './shared/lying';
 import { ASTRIDE, DOWNED_GLSL, LAIN_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
 import { HIND, STANDING_GLSL } from './shared/standing';
 import { type Down, LOOKS, NEIGHBOUR, PASSES, STARTLE_GLSL } from './shared/startle';
@@ -1325,37 +1326,69 @@ varying float vTone;
 varying vec4 vWorn;
 varying vec4 vNap;
 ${DOWNED_GLSL({ ...B, belts: P.belts, steel: P.steel }, HORSE)}
+/* L-109: a wounded man going out of the ranks: bent, one hand to his side, the other on his musket; short uneven steps. gone: how far he has still to go, m */
+void outOfRanks(inout vec3 p, inout vec3 n, int b, float seed, float gone, float much) {
+  float ph = -gone * 5.4 + seed * 20.0, h = hash11(seed * 7.7);
+  bool legL = b == ${B.thighL} || b == ${B.shinL} || b == ${B.footL}, legR = b == ${B.thighR} || b == ${B.shinR} || b == ${B.footR};
+  if (legL || legR) {
+    float x = legL ? -1.0 : 1.0, s = sin(ph + (legL ? 0.0 : PI)), c = cos(ph + (legL ? 0.0 : PI)), drag = (x > 0.0) == (h > 0.5) ? 0.55 : 1.0;
+    if (b != ${B.thighL} && b != ${B.thighR}) limb(p, n, vec3(x * ${JOINT.kneeR[0]}, ${JOINT.kneeR[1]}, 0.0), -(0.22 + 0.55 * drag * max(0.0, c)) * much);
+    limb(p, n, vec3(x * ${JOINT.hipR[0]}, ${JOINT.hipR[1]}, 0.0), (0.12 + 0.34 * drag * s) * much);
+    p.y -= 0.02 * much;
+    return;
+  }
+  if (b == ${B.musket}) {
+    /* the musket goes forward with every other step, its butt on the ground */
+    p = vec3(0.25 + p.x, p.y, p.z - 0.46 - 0.16 * sin(ph)); return;
+  }
+  if (b == ${B.upperArmR} || b == ${B.foreArmR}) {
+    if (b == ${B.foreArmR}) limb(p, n, vec3(${JOINT.elbowR[0]}, ${JOINT.elbowR[1]}, 0.0), (1.2 + 0.12 * sin(ph)) * much);
+    limb(p, n, vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0), (0.42 + 0.25 * sin(ph)) * much);
+  } else if (b == ${B.upperArmL} || b == ${B.foreArmL}) {
+    if (b == ${B.foreArmL}) { limbZ(p, n, vec3(${JOINT.elbowL[0]}, ${JOINT.elbowL[1]}, 0.0), (0.95 + 0.5 * h) * much); limb(p, n, vec3(${JOINT.elbowL[0]}, ${JOINT.elbowL[1]}, 0.0), 0.75 * much); }
+    limb(p, n, vec3(${JOINT.shoulderL[0]}, ${JOINT.shoulderL[1]}, 0.0), 0.12 * much);
+  } else if (b == ${B.head}) limb(p, n, vec3(0.0, ${JOINT.neck[1]}, 0.0), -(0.2 + 0.25 * h) * much);
+  /* and all above the belt bends forward, more at one step than at the other */
+  float lean = (0.36 + 0.24 * h + 0.05 * sin(ph)) * much * (b == ${B.body} ? smoothstep(0.82, 1.06, p.y) : 1.0);
+  limb(p, n, vec3(0.0, ${JOINT.waist[1]}, 0.0), -lean); limbZ(p, n, vec3(0.0, ${JOINT.waist[1]}, 0.0), 0.05 * sin(ph) * much);
+}
 void main() {
   if (worn < -0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // what the hat hides
   float age = uTime - aBody.w;
-  if (age < 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  /* L-109: a man hit in the ranks who falls some steps from them has come there on his feet (shared/lying.ts) */
+  float outOf = 0.0, outTo = 0.0, onFeet = 0.0;
+  if (aWho.w < 0.5) { float o = floor(aWho.y * 0.5), a = floor(o / 100.0) * 0.09817477; outOf = 0.1 * (o - 100.0 * floor(o / 100.0)); outTo = atan(-cos(a), sin(a)); }
+  if (age < -outOf / ${ROOM.pace}) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int b = int(bone + 0.5);
   vec3 n = normal, p = shaven(position, n, tint.y, aWho.z);
   /* L-102: of a man on foot w says who of his unit wears a moustache, and whether it is waxed (gatherFallen()) */
   float wax = step(0.21, aWho.w) * step(aWho.w, 0.5);
   if (abs(tint.y - ${MOUSTACHE.toFixed(1)}) < 0.1 && !moustached(aWho.z, (aWho.w - 0.22 * wax) * 5.0)) p -= n * 0.05;
-  float seed = aWho.z, k = min(1.0, age / 0.75);
+  float seed = aWho.z, k = clamp(age / 0.75, 0.0, 1.0);
   float fall = k * k, air = 0.0;
   if (aWho.w > 0.5) {
     /* a horse goes over on its side, its rider is thrown clear of it; or he alone falls (L-96) */
     if (!downed(p, n, b, part, position, seed, age, aWho.w, mod(aWho.y, 2.0), air)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     if (b == ${ASTRIDE} || reinEnd(b, part)) b = ${B.body};
   } else {
+    if (outOf > 0.0 && k < 1.0) { onFeet = 1.0 - fall; outOfRanks(p, n, b, seed, -${ROOM.pace} * min(age, 0.0), onFeet); }
     /* No working hands here. Lay the existing staff beside the fallen gunner. */
     if (b == ${B.pouch} || b == ${B.charge} || b == ${B.linstock}) { gl_Position = vec4(2.,2.,2.,1.); return; }
     if (b == ${B.rammer}) { p = vec3(-.43+p.x, .045-p.z, p.y-.65); n = vec3(n.x,-n.z,n.y); }
     /* the musket falls from his hands and lies beside him */
     else if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
     else if (b == ${B.musket}) {
-      float dir = aWho.y > 0.5 ? -1.0 : 1.0; float slip = .09 + .16*hash11(seed*14.);
+      float dir = mod(aWho.y, 2.0) > 0.5 ? -1.0 : 1.0; float slip = .09 + .16*hash11(seed*14.);
+      vec3 staff = p, staffN = n;
       p = vec3(.53, .024, 0.) + ry(vec3(p.x, p.z*.4, dir * (p.y - .25)), -dir*slip);
       n = ry(vec3(n.x, n.z, n.y), -dir*slip);
+      if (onFeet > 0.0) { p = mix(p, staff, onFeet); n = normalize(mix(n, staffN, onFeet) + 1e-4); }
     }
     else {
       /* Z-7. Settle on one side, independently of the direction of the fall.
          Rotate the child at the knee/elbow before moving the whole chain.
          Never re-seed on a change of distance or on a replay. */
-      bool prone = aWho.y > .5;
+      bool prone = mod(aWho.y, 2.0) > .5;
       float side = hash11(seed*7.1) < .5 ? -1. : 1.;
       float give = .38 + .32*hash11(seed*3.3);
       bool legL = b == ${B.thighL} || b == ${B.shinL} || b == ${B.footL};
@@ -1395,12 +1428,14 @@ void main() {
   }
   float build = hash11(seed * 23.7);
   p *= aWho.w > .5 ? 0.95 + 0.09 * build : statureOf(-1.0, seed, vec4(1.0), vec4(1.0), false, ${packHeight(HEIGHTS.privates).toFixed(3)});
-  vec3 w = ry(p, aBody.z);
+  vec3 w = ry(p, outOf > 0.0 ? mixA(outTo, aBody.z, smoothstep(-0.5, 0.75, age)) : aBody.z);
+  vec2 stood = aBody.xy;
+  if (age < 0.0) stood += vec2(-sin(outTo), cos(outTo)) * -age * ${ROOM.pace} + vec2(cos(outTo), sin(outTo)) * 0.09 * sin(age * 1.9 + seed * 40.0) * min(1.0, -age);
   if (air > 0.0) { float o = floor(aWho.y * 0.5), a = floor(o / 100.0) * 0.09817477; w.xz += vec2(cos(a), sin(a)) * (o - 100.0 * floor(o / 100.0)) * 0.1 * air; }
   if (aWho.w > 0.5) w.y += ground(aBody.xy + w.xz) - ground(aBody.xy);
-  vec2 xz = aBody.xy + w.xz;
+  vec2 xz = stood + w.xz;
   // The raised knee keeps its height, heel and sleeve follow the slope.
-  vec2 contact = aWho.w > .5 ? aBody.xy : mix(aBody.xy, xz, fall);
+  vec2 contact = aWho.w > .5 ? aBody.xy : mix(stood, xz, fall);
   w = vec3(xz.x, ground(contact) + w.y, xz.y);
   vN = ry(n, aBody.z);
   vW = w;
@@ -2389,7 +2424,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     for (let cx = c0; cx <= c1; cx++) for (let cz = r0; cz <= r1; cz++) {
       for (const i of this.cells.get(key2(cx, cz)) ?? []) {
         const f = this.fallen[i]!;
-        if (f.t > until) continue;
+        if (f.t > until + (f.from ? 12 : 0)) continue;   // a man on his way out of the ranks is on his feet before he falls (L-109)
         const dd = Math.hypot(f.x - eye.x, f.z - eye.z);
         if (dd > reach) continue;
         const spec = this.units[f.row]!;
