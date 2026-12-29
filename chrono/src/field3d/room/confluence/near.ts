@@ -9,7 +9,7 @@ import {rng,seedOf,smooth} from '../wind';
 import {Batch,colour,tau,type Point} from './batch';
 
 const {sin,cos}=Math;
-/** P-16 supplies the head itself (including the child's traits), skin coordinates,
+/** P-17 supplies the head itself (including the child's traits), skin coordinates,
  * eyes, eyelids and facial hair. Keep the pose and the two hands of the local rig.
  * Children use faceFor's age/height adjustments rather than an adult portrait. */
 export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,hair:THREE.Color){
@@ -18,11 +18,20 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   const variant=f.id==='mother'?3:f.id==='anxious'?2:f.id==='little-son'?4:f.id==='joy'?1:0;
   const face=faceFor(f,variant,988),looks=looksOf(f),r=rng(seedOf(f.id));
   const woman=f.dress==='rus-woman',young=(f.years??30)<16;
-  if(young)Object.assign(face,{nose:.66,noseLen:.71,jaw:.81,browThick:.62,eyeSize:1.16,squint:[0,0]});
+  if(young)Object.assign(face,{nose:.66,noseLen:.71,jaw:.81,browThick:.62,eyeSize:1.16,squint:[0,0],gaze:[.009,.021]});
   const old=young?0:looks?.old??smooth(22,70,f.years??30),seed=.4+60*r();
-  const cut=young||f.id==='joy'||r()<.39?'short':'long';
+  const cut=young||f.id==='joy'||f.id==='father'||f.id==='guest'?'short':'long';
+  // The bank has no recorded hair colours. Keep the same man recognisable
+  // at the waterline, in profile and on returning from below.
+  const hues:Record<string,number>={guest:0xb48a54,uncle:0x64412a,father:0x97522c,
+    friends:0x4d3226,neighbour:0x887056,kin:0x78624a,'little-son':0x966340};
+  if(hues[f.id])hair.setHex(hues[f.id]!);
   const style={temple:old*.64,bald:old*.42,volume:young?.24:.04+.14*r(),
     fringe:young?.84:.08+.36*r(),part:r()-.5,curl:.47*r(),nape:.26+.45*r(),burn:young?.01:.83};
+  if(f.id==='father')Object.assign(style,{temple:.28,volume:.11,fringe:.07,part:.41,curl:.77});
+  if(f.id==='guest')Object.assign(style,{volume:.39,fringe:.86,part:-.31,curl:.19,burn:.13});
+  if(f.id==='uncle')Object.assign(style,{volume:.27,bald:.24,temple:.4,fringe:.17,nape:.77});
+  if(f.id==='friends')Object.assign(style,{volume:.42,part:.28,curl:.92,fringe:.34,nape:.53});
   const head=detailedHead(f.id,face,0,{seed,old,woman,heavy:young?.78:looks?.stout??0,mood:f.id==='joy'||f.id==='mother'||f.id==='guest'?1:young||f.id==='listener'?2:woman?0:Math.floor(r()*4)},
     woman,1,undefined,undefined,woman,woman?undefined:hairLine(cut,seed,style));
   if(!head)return false;
@@ -48,10 +57,16 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
       return g;
     };
     pad(head.skin);pad(head.jaw);
-    for(const g of [...head.iris,...head.white,...head.shut]){
-      g.computeBoundingBox();const centre=g.boundingBox!.getCenter(new THREE.Vector3());
-      g.translate(-centre.x,-centre.y,-centre.z).scale(1.077,1.128,1.029).translate(centre.x,centre.y,centre.z);
-    }
+    // Scale a whole eye about its own globe. Using the cap's bounding
+    // box instead could put the pupil inside the sclera at grazing angles.
+    head.white.forEach((ball,i)=>{
+      ball.computeBoundingBox();
+      const centre=ball.boundingBox!.getCenter(new THREE.Vector3());
+      for(const g of [ball,head.iris[i]!,head.glint[i]!,head.shut[i]!]){
+        g.translate(-centre.x,-centre.y,-centre.z).scale(1.071,1.102,1.029)
+          .translate(centre.x,centre.y,centre.z);
+      }
+    });
   }
   // Rig the bottom edge of the shared collar to the shirt. The head and eyes turn
   // together, the very last rings of neck stay attached when looking down.
@@ -63,7 +78,13 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
       point.fromBufferAttribute(positions,i);
       const w=smooth(-.074,-.13,point.y)*smooth(-.089,-.043,point.z);
       if(w>.001){
-        const root=point.clone().applyMatrix4(rest);
+        const root=point.clone();
+        if(young){
+          const collar=smooth(-.071,-.12,point.y);
+          root.x*=1-.22*collar;root.z*=1-.21*collar;
+          root.y-=.017*collar;
+        }
+        root.applyMatrix4(rest);
         point.lerp(root,w);
         positions.setXYZ(i,point.x,point.y,point.z);
       }
@@ -84,12 +105,12 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   head.iris.forEach((g,i)=>{
     const centre=centres[i]!;
     const tilt=f.holds?-.177:young?.021:-.027;
-    g.translate(-centre.x,-centre.y,-centre.z).scale(1.022,1.022,1.022)
-      .rotateX(tilt).translate(centre.x,centre.y,centre.z);
-    g.computeBoundingBox();
-    const box=g.boundingBox!,glint=box.getCenter(new THREE.Vector3());
-    b.add(g,iris);
-    b.oval([glint.x-.0018,glint.y+.0019,box.min.z-.00013],[.00079,.00065,.00039],colour(0xfff9e4,1.52),0,0,6);
+    const radius=young?1.052:1.024;
+    const project=(part:THREE.BufferGeometry)=>part.translate(-centre.x,-centre.y,-centre.z)
+      .scale(radius,radius,radius).rotateX(tilt)
+      .translate(centre.x,centre.y,centre.z-(young?.00033:0));
+    b.add(project(g),iris);
+    b.add(project(head.glint[i]!),colour(0xfff9e4,1.49));
   });
   b.eye=0;b.fold=0;b.fabric=STUFF.skin;
   head.shut.forEach(g=>b.add(g,tone));
@@ -98,7 +119,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   if(!woman) {
     const mix=(x:number,y:number)=>Math.min(30,x/Math.max(.004,y));
     const tint:Point=[mix(tone.r,hair.r),mix(tone.g,hair.g),mix(tone.b,hair.b)];
-    const hairpieces=hairOf(cut,face,seed,style,false,tint);
+    const hairpieces=hairOf(cut,face,seed,style,true,tint);
     if(young){
       for(const g of hairpieces){
         const p=g.getAttribute('position');
@@ -108,12 +129,35 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
         }
       }
       locks(b,hairpieces[0]!,seedOf(f.id),hair,true);
+      if(f.id==='little-son'){
+        // The roots are on P-17's actual hairline. Only the wet tips
+        // descend, each lock independently, and stop above the eyes.
+        const cap=hairpieces[0]!.getAttribute('position');
+        for(let i=0;i<60;i++){
+          const x=cap.getX(i),y=cap.getY(i),z=cap.getZ(i);
+          if(z>-.064 || y<.039 || Math.abs(x)>.062)continue;
+          const fall=.014+.017*(.5+.5*sin(i*2.6));
+          const gain=colour(0x58371f,.67+.18*sin(i*2.7));
+          const lock=surface(2,8,(u,v)=>{
+            const width=(.005+.002*sin(i))*(1-v*v),s=x+.009*v+.002*sin(4*v+i);
+            return [s+width*(u-.5),y+.012-.022*v,
+              z-.006*v-.002*cos(u*3.14)-.002*sin(6*v+i)];
+          },undefined,{open:true,thin:(_,v)=>.7*v});
+          // Encode length in the existing per-vertex patch slot.
+          const count=lock.getAttribute('position').count;
+          const travel=new THREE.BufferAttribute(new Float32Array(count*3),3);
+          for(let j=0;j<count;j++)travel.setZ(j,-8-fall*(Math.floor(j/3)/8)**2);
+          lock.setAttribute('atlas',travel);b.add(lock,gain);
+        }
+      }
     }
     hairpieces.forEach(g=>b.add(g,hair));
     if(!young){
-      const len=f.id==='joy'?.017:.027+old*.038+.01*r();
-      beardOf(face,len,seed,{point:.26*r(),spread:.28+.37*r()},{droop:.11+.4*r()})
-        .forEach(g=>b.add(head.onJaw(g),hair));
+      const len=f.id==='guest'?0:f.id==='father'?.012:f.id==='friends'?.067:f.id==='joy'?.017:.027+old*.038+.01*r();
+      const thin=f.id==='guest'||f.id==='father';
+      const beard={point:f.id==='friends'?.58:.26*r(),spread:.17+.42*r(),thick:thin?.44:.71+.23*r(),span:.86+.14*r()};
+      const lip={k:.79+.28*r(),thick:thin?.61:.77+.32*r(),droop:.39*r(),fall:.003+.011*r()};
+      beardOf(face,len,seed,beard,lip).forEach(g=>b.add(head.onJaw(g),hair));
     }
   } else {
     // The hairline is inside the folded edge. The braid continues behind the ear.
@@ -128,11 +172,15 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
         point.fromBufferAttribute(p,j);
         const {x,y,z}=point;
         if(index===0){
-          const a=Math.atan2(x,-z),edge=smooth(.13,.052,y);
-          const pleat=.0047*sin(6*a+seed+15*y)+.0026*sin(9*a+seed-27*y);
-          const ease=.0047+pleat*(.36+.76*edge);
+          const a=Math.atan2(x,-z),edge=smooth(.127,.046,y),brow=smooth(.04,.089,-z);
+          // Bias-cut cloth pulled obliquely towards the knot. A fold has
+          // one broad lit side, a narrow trough and loses height at the crown.
+          const angle=a*6.3+seed+17*y+1.1*sin(3*a-23*y);
+          const pleat=.0054*sin(angle)+.0024*sin(angle*2+.83)+.0038*cos(12*a-34*y);
+          const ease=(.0054+pleat)*(.38+.79*edge)*smooth(.015,.079,Math.hypot(x,z));
           point.x+=sin(a)*ease;point.z-=cos(a)*ease;
-          point.y+=.0018*sin(55*x+seed)+.0035*edge*sin(3*a+seed)+.002*cos(a*9+seed)*edge;
+          point.y+=edge*(.004*sin(3*a+seed)+.0027*cos(a*9+seed))
+            +.0054*sin(46*x+seed)*brow-.009*brow*edge+.004*cos(a*4+seed)*smooth(.13,.08,y);
         }else if(index===3){
           const tail=point.clone();tail.z+=.009*sin(x*91+12*y+seed);
           tail.y+=.009*cos(25*x+seed);
@@ -160,7 +208,9 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
       point.fromBufferAttribute(tp,i);
       const u=smooth(-.057,-.142,point.y),front=smooth(-.007,-.062,point.z);
       const tip=point.clone();
-      tip.z-=u*front*(.065+.006*cos(162*point.y+11*point.x));
+      const fold=cos(112*point.y+23*point.x+seed);
+      tip.z-=u*front*(.056+.008*fold+.009*cos(59*point.x+31*point.y));
+      tip.y-=u*front*(.011+.011*fold);
       tip.y+=u*(.012*sin(22*point.x+.6)+.006*sin(36*point.z));
       tip.x*=1+.23*u;
       point.lerp(tip.applyMatrix4(rest),u);
@@ -174,7 +224,21 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
     const count=edge.count/17; // veilOf has sixteen rows plus the rim at full detail
     if(Number.isInteger(count) && count>2){
       for(let j=0;j<count;j++)ring.push(new THREE.Vector3().fromBufferAttribute(edge,3*count+j));
-      b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ring,true),count*2,.0016,4,true),colour(scarf,1.2));
+      const rolled=new THREE.CatmullRomCurve3(ring,true);
+      const high=ring.map((_,j)=>new THREE.Vector3().fromBufferAttribute(edge,8*count+j));
+      const crown=new THREE.CatmullRomCurve3(high,true);
+      // A second turn of the same linen. Its diagonal pull changes across
+      // the brow. The raised first fold shades the tucked edge below it.
+      b.add(surface(count*2,9,(u,v)=>{
+        const hem=rolled.getPoint(u),upper=crown.getPoint(u),a=Math.atan2(hem.x,-hem.z);
+        const fall=.57+.22*sin(a+.48*seed)+.13*sin(3*a+seed);
+        const s=v*fall;
+        const q=hem.lerp(upper,s);
+        const ridge=sin(v*9.5+.41*sin(a*5+seed));
+        const depth=.004+.006*sin(Math.PI*v)+.0039*ridge-.009*smooth(.83,1,v);
+        const slack=.0057*sin(a*3.1+seed)+.002*sin(8*a+seed);
+        return [q.x+sin(a)*depth,q.y-.0065+slack*(1-v)+.012*sin(v*1.72),q.z-cos(a)*depth];
+      },(u,v)=>.95+.15*cos(v*9.5+.41*sin(tau*5*u+seed))+.073*sin(u*tau*5+seed)),scarf);
     }
     // Fold the two side pieces into the brow seam. At a grazing angle
     // the free corner would otherwise cut across the forehead in a step.

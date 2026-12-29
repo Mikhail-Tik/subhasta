@@ -51,11 +51,12 @@ export function listening(media:BankMedia){
   }
   function sounds(time:number,enter:boolean){
     const hit=(when:number)=>last<when && time>=when;
-    const sub=enter?smooth(.18,.77,immersion(time)):0;
+    const hold=between(time,ownBreath+2.09,ownBreath+2.44,ownBreath+2.83,ownBreath+3.91);
+    const sub=enter?Math.max(smooth(.18,.77,immersion(time)),hold*.91):0;
     for(const [id,at] of Object.entries(firstDip)){
       for(let j=0;j<3;j++){
         const t=at+j*4;
-        if(hit(t+.51)||hit(t+2.56))wash((id==='grandfather'||id==='father'?.128:.066)*(1-sub*.97));
+        if(hit(t+.51)||hit(t+2.56))wash((id==='little-son'&&!enter?.189:id==='grandfather'||id==='father'?.128:.066)*(1-sub*.97));
       }
     }
     if(enter){
@@ -68,10 +69,16 @@ export function listening(media:BankMedia){
           air(1.31,254,.167,.18,.78);
         }
         if(hit(t+2.41))wash(.298);
-        if(hit(t+2.73))air(1.24,814-62*j,.351,.152,.18);
+        if(hit(t+2.73))air(j===0?.39:1.24,814-62*j,.351,.152,.18);
+        if(j===0 && hit(t+3.16))air(.51,691,.264,.094,.27);
       }
     }
-    if((!enter && (hit(1.17)||hit(5.76)||hit(32.6)||hit(57.22)))||hit(64.48)||hit(67.7)){
+    if(!enter){
+      if(hit(43.31))air(.76,438,.109,.1,.24);
+      if(hit(45.17))air(.84,812,.177,.11,.21);
+      for(let step=0;step<17;step++)if(hit(49.94+step*.53))wash(.043+.005*step);
+    }
+    if((!enter && (hit(1.17)||hit(5.76)||hit(60.11)||hit(62.72)))||hit(64.48)||hit(67.7)){
       air(.81,1698,.138,.12,.46);air(1.18,526,.15,.19,.24);
     }
     if(hit(68.3)||hit(68.92)||hit(69.23)||hit(70.13)||hit(71.22))air(.18,1800+1400*rand(),.062,.003,.82);

@@ -9,7 +9,7 @@ export function locks(b:Batch,cap:THREE.BufferGeometry,seed:number,tone:THREE.Co
   const p=cap.getAttribute('position'), r=rng(seed);
   // hairOf at full detail winds 60 points from the front round to the back.
   const cols=60;
-  if(p.count!==cols*17) return;
+  if(p.count%cols || p.count<cols*8)return;
   for(let i=0;i<62;i++){
     const start=.45+29*r(), fall=short?.003+.012*r():.003+.013*r();
     const spread=.13+.32*r(), swing=(r()-.48)*2, salt=r();

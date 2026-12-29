@@ -252,8 +252,9 @@ function person(b:Batch, f:Figure, fine:boolean) {
   b.place(x,-depth,z,(f.turn??0)*Math.PI/180,h);
   if(rider)b.frame.setPosition(0,1.031,.068);
   b.sway=[r()*tau,depth?.018:.011,depth];
+  const son=f.id==='little-son';
   const pose=rider?'seat':walking?role!:f.holds?'carry':['grandfather','memory','neighbour'].includes(f.id)?'heart':
-    ['cold','waiting','aunt'].includes(f.id)?'cold':f.id==='listener'?'heart':
+    f.id==='waiting'?'whisper':['cold','aunt'].includes(f.id)?'cold':f.id==='listener'?'heart':
     f.id==='guest'?'stand':f.pose;
   b.fold=FOLD.body;
   b.add(surface(31,23,(u,v)=>{
@@ -269,14 +270,16 @@ function person(b:Batch, f:Figure, fine:boolean) {
     return [px,y,pz];
   },(u,v)=>.921+.083*sin(u*tau*6+v*4+seed)+.043*cos(u*tau*9-v*3+seed),{around:16,least:10}),cloth);
   b.fabric=STUFF.skin; b.fold=0;
-  b.rod([0,1.385,.004],[0,1.494,.01],age<13?.061:woman?.041:.046,age<13?.048:.037,skin.clone().multiplyScalar(.78),16);
+  // P-17 includes the throat down to the collar. Leave the inner support
+  // well inside this tapered skin, including on the smaller child's body.
+  b.rod([0,1.385,.004],[0,1.494,.01],age<13?.038:woman?.041:.046,age<13?.029:.037,skin.clone().multiplyScalar(.83),16);
   b.fabric=STUFF.linen;
   // Split neck, round neck and side ties. A button is exceptional.
   const cut=seed%5, band=colour(edge).lerp(cloth,.41+.12*cos(seed));
   b.add(surface(26,3,(u,v)=>{
     const a=tau*u, slit=(cut===1||cut===3)?.024*Math.exp(-((sin(a+1.54)**2)*31)):0;
-    const w=.054+.002*cut+.005*v;
-    return [w*cos(a),1.462-.014*v-slit*(1-sin(a))-.004*cos(a*2+seed),w*sin(a)];
+    const w=(age<13?.046:.054)+.002*cut+.005*v;
+    return [w*cos(a),(age<13?1.468:1.462)-.014*v-slit*(1-sin(a))-.004*cos(a*2+seed),w*sin(a)];
   }),cut%2===0?band:cloth);
   if(cut===1||cut===3){
     // Reinforced edges follow the curve of the chest. A short flax tie
@@ -306,7 +309,7 @@ function person(b:Batch, f:Figure, fine:boolean) {
   }
   // Keep the whole body below the surface, even at neck depth.
   const deep=depth>1.03;
-  if(walking)b.stride=woman?-6:-5;
+  if(walking||son)b.stride=woman?-6:-5;
   b.add(surface(deep?10:22,deep?4:13,(u,v)=>{
     const a=tau*u, w=.159+.01*sin(11*a+v*3)+(.042+.024*cos(seed))*(1-v);
     const y=(woman?.13:.62)+(woman?.84:.35)*v-.062*sin(seed)*(1-v);
@@ -326,7 +329,7 @@ function person(b:Batch, f:Figure, fine:boolean) {
       b.oval([k*.35,.44,-.49],[.057,.061,.112],0x593723);
       continue;
     }
-    if(walking){
+    if(walking||son){
       b.stride=k===1?-1:-2;
       // Rings at the calf and kneecap let the swinging leg bend independently
       // of the planted foot. Keep the heel and ankle in a single bend group.
@@ -337,10 +340,17 @@ function person(b:Batch, f:Figure, fine:boolean) {
         return [k*(.099-.022*v)+cos(a)*w,y,.018*sin(v*6.2)+sin(a)*w*1.12];
       },(u,v)=>.85+.131*sin(4*u*tau+10*v+seed)+.1*cos(47*v+2*sin(u*tau)),{around:8,least:11}),
       cloth.clone().lerp(colour(0x594638),.72).multiplyScalar(.65+.28*cos(seed)));
-      b.fabric=STUFF.leather;b.fold=0;
+      b.fabric=son?STUFF.skin:STUFF.leather;b.fold=0;
+      if(son){
+        b.rod([k*.099,.043,0],[k*.099,.135,.01],.045,.046,skin,10);
+        b.oval([k*.099,.041,-.037],[.048,.046,.112],skin,0,0,12);
+        for(let toe=0;toe<5;toe++)b.oval([k*(.062+.018*toe),.02,-.137+toe*.005],
+          [.012-.001*toe,.016-.001*toe,.031-.002*toe],skin,0,0,6);
+      }else{
       b.rod([k*.099,.043,0],[k*.099,.146,.009],.057,.054,0x533922,9);
       b.oval([k*.099,.046,-.053],[.058,.056,.131],0x543b29,0,0,10);
       b.oval([k*.099,.014,-.054],[.059,.018,.132],0x34261a,0,0,10);
+      }
       b.fabric=STUFF.linen;
     }else{
       b.rod([k*.107,.05,-.04*k],[k*.08,.85,0],.045,.081,0x654938,deep?5:8);
@@ -350,13 +360,13 @@ function person(b:Batch, f:Figure, fine:boolean) {
   b.stride=0;
   for(const k of [-1,1]){
     const free=walking && role!=='ride' && !(k===1 && (role==='rail'||role==='whisper')) && !(role==='answer' && k===-1);
-    if(free)b.stride=k===1?-3:-4;
+    if(free||son||f.id==='waiting'||f.holds)b.stride=k===1?-3:-4;
     sleeve(b,k,pose,cloth,skin,seed);
     b.stride=0;
   }
   portrait(b,f,skin,fine);
   if(f.holds && f.id!=="anxious"){
-    b.fold=8; littleOne(b,r()*819); b.fold=0;
+    b.stride=-7;b.fold=8; littleOne(b,r()*819); b.fold=0;b.stride=0;
   }
 }
 
@@ -383,7 +393,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
   let i=0;
   for(const {f,to} of spans){
     const a=(f.turn??0)*Math.PI/180;
-    const origin=firstDip[f.id]??(f.holds?-1:f.id==='little-son'?-2:-3);
+    const origin=firstDip[f.id]??(f.id==='mother'?-1:f.holds?-2:f.id==='waiting'?-4:f.id==='watcher'?-5:-3);
     for(;i<to;i++){
       motion[i*4]=f.at[0];motion[i*4+1]=f.at[1];motion[i*4+2]=f.height??1.68;motion[i*4+3]=origin;
       facing[i*2]=-sin(a);facing[i*2+1]=-cos(a);
@@ -395,18 +405,27 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
   mesh.material.alphaToCoverage=true;
   mesh.userData.clock=clock;
   mesh.userData.look={value:0};
+  mesh.userData.child={value:new THREE.Vector4()};
   mesh.userData.step={value:new THREE.Vector4()};
   mesh.userData.complexion={value:null};
   mesh.material.onBeforeCompile = s=>{
     Object.assign(s.uniforms,skinUniforms());
     s.uniforms.clock=clock;
     s.uniforms.rite=mesh.userData.rite;
+    s.uniforms.child=mesh.userData.child;
     s.uniforms.sonTurn=mesh.userData.look;
     s.uniforms.stepPose=mesh.userData.step;
     s.uniforms.complexion=mesh.userData.complexion;
-    s.vertexShader='uniform float rite; attribute vec4 ritePose; attribute vec2 facing; varying float soaked; varying vec2 vSkinUv, vSkinW; uniform float sonTurn; uniform vec4 stepPose; attribute vec3 atlas,rest,thread; varying vec3 vAtlas; varying vec3 vRest; varying vec4 vCloth; attribute vec3 sway; attribute vec4 joint; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
+    s.vertexShader='uniform float rite; uniform vec4 child; attribute vec4 ritePose; attribute vec2 facing; varying float soaked; varying vec2 vSkinUv, vSkinW; uniform float sonTurn; uniform vec4 stepPose; attribute vec3 atlas,rest,thread; varying vec3 vAtlas; varying vec3 vRest; varying vec4 vCloth; attribute vec3 sway; attribute vec4 joint; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
       #include <begin_vertex>
+      bool boy=abs(sway.z-.67)<.001;
       float dt=rite-ritePose.w;
+      float hug=smoothstep(37.91,40.45,rite)*(1.-.41*smoothstep(46.6,50.,rite));
+      float mourn=smoothstep(41.7,45.4,rite);
+      float shake=smoothstep(44.91,45.75,rite)*(1.-smoothstep(48.,52.,rite));
+      float search=smoothstep(34.4,36.34,rite);
+      float stepT=-child.x*7.41;
+      float turn=sonTurn*(-2.48+.032*cos(clock*2.))-.14*child.w;
       float activeDip=step(.01,ritePose.w)*step(0.,dt)*(1.-step(12.,dt));
       float beat=mod(dt,4.);
       float bow=activeDip*smoothstep(0.,.92,beat)*(1.-smoothstep(2.03,2.94,beat));
@@ -423,13 +442,28 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         if(rite>=0.){
           float look=step(.01,ritePose.w)*smoothstep(10.2,12.3,dt)*(1.-smoothstep(13.1,16.9,dt));
           glance+=.43*look*sin(sway.x*3.8)+.17*inhale;
-          if(ritePose.w==-1.)glance-=.22*sin(rite*.59);
-          if(ritePose.w==-2.)glance+=sonTurn*.38-.12;
+          if(ritePose.w==-1.||ritePose.w==-2.){
+            glance-=.17*sin(rite*.59);
+            if(ritePose.w==-1.)nod-=hug*.14;
+          }
+          if(ritePose.w==-4.)nod-=mourn*.31;
+          if(boy){
+            // His eyes lead his shoulders on each return to the air.
+            float sought=.78+.24*sin(dt*2.34)*inhale+.14*sin(dt*3.4)*shake;
+            if(sonTurn<.5)sought-=.39*inhale;
+            glance=glance*(1.-.79*search)+mix(.21*sonTurn,sought,search);
+            nod-=.19*bow+.034*shake*sin(rite*32.);
+            float c=cos(glance),s=sin(glance);
+            transformed.xz+=smoothstep(1.443,1.511,rest.y)*
+              (mat2(c,-s,s,c)*q.xz-q.xz);
+            glance=0.;
+          }
           // A glance, then a quiet gasp, on the same lids and lip as at rest.
           float lip=1.-smoothstep(.0,.017,length((rest.xy-vec2(0.,1.533))*vec2(.69,1.)));
           if(thread.x<.5 && rest.z<-.071)transformed.y-=.003*inhale*lip;
           float shy=smoothstep(-6.,-3.1,dt)*(1.-smoothstep(-2.9,-.08,dt));
           float lift=.157*inhale-.146*shy+.088*look;
+          if(boy)lift+=.185*smoothstep(53.,61.54,rite)*step(1.,sonTurn);
           transformed.y+=dot(q.xz,facing)*lift;
           transformed.xz-=facing*q.y*lift;
         }
@@ -440,7 +474,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           // eye, never through the white, even in a profile view.
           if(thread.x==9. && thread.y==1.){
             vec3 swivel=vec3(.036*sin(.41*phase),.079*tanh(3.*sin(.83*phase+.73)),0.);
-            transformed+=.012*cross(swivel,normal);
+            transformed+=(boy?.002:.009)*cross(swivel,normal);
           }
           float blink=1.-smoothstep(.002,.021,abs(fract(phase*.153)-.5));
           blink=max(blink,smoothstep(.16,.53,bow));
@@ -496,14 +530,24 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         transformed.y+=afloat*(.013*sin(3.1*clock+position.x*12.)+.006*cos(clock*5.+position.z*24.));
         transformed.z+=afloat*(.01+.008*sin(2.*clock+position.x*16.));
       }
-      if(sonTurn>0. && abs(sway.z-.67)<.001){
-        vec2 centre=vec2(8.61,5.45);
-        float a=sonTurn*(-2.48+.08*cos(phase));
-        transformed.xz=centre+mat2(cos(a),-sin(a),sin(a),cos(a))*(transformed.xz-centre);
-      }
-      if(rite>=0. && ritePose.w==-1.){
+      if(rite>=0. && (ritePose.w==-1.||ritePose.w==-2.)){
         float rock=.047*sin(rite*1.87+sway.x)+.019*cos(rite*2.3);
         transformed.xz+=chest*rock*vec2(facing.y,-facing.x);
+        if(ritePose.w==-1.){
+          float cradle=atlas.z< -6.5?1.:(atlas.z< -2.5?1.-smoothstep(1.13,1.39,rest.y):0.);
+          transformed.y+=hug*.086*cradle;
+          transformed.xz+=facing*hug*(.024*chest-.034*cradle);
+        }
+      }
+      if(ritePose.w==-4. && atlas.z==-3.){
+        float wipe=(1.-smoothstep(1.28,1.42,rest.y))*.016;
+        float hand=smoothstep(1.24,1.52,rest.y);
+        transformed.xz+=vec2(.027,-.034)*hand*mourn;
+        transformed.y+=hand*(.024*mourn+.008*sin(rite*2.4))+wipe;
+      }
+      if(ritePose.w==-5.){
+        float a=smoothstep(41.6,47.,rite)*1.87*smoothstep(.1,1.14,rest.y);
+        transformed.xz=ritePose.xy+mat2(cos(a),-sin(a),sin(a),cos(a))*(transformed.xz-ritePose.xy);
       }
       if(activeDip>.5){
         // Rotate the upper body about the pelvis. Knees advance as the hips
@@ -526,6 +570,29 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           transformed.xz+=facing*(.029+.12*age);
         }
       }
+      if(boy){
+        if(atlas.z<=-8.)transformed.y+=soaked*(atlas.z+8.);
+        if(thread.x==1. && atlas.z> -8. && rest.y>1.619){
+          float fringe=(1.-smoothstep(1.63,1.705,rest.y))*smoothstep(.02,.08,-rest.z);
+          transformed.y-=soaked*fringe*smoothstep(1.619,1.631,rest.y)*(.008+.004*sin(rest.x*276.));
+        }
+        float leg=1.-smoothstep(.075,.855,rest.y);
+        float k=atlas.z==-1.||atlas.z==-3.?1.:-1.;
+        if(atlas.z==-1.||atlas.z==-2.){
+          float raise=max(0.,k*cos(stepT));
+          transformed.xz+=facing*(.157*k*sin(stepT)+.22*(1.-leg))*leg*child.w;
+          transformed.y+=leg*child.w*raise*.089;
+        }else if(atlas.z==-3.||atlas.z==-4.){
+          float arm=1.-smoothstep(.87,1.32,rest.y);
+          transformed.xz-=facing*(.102*k*sin(stepT)*child.w*arm);
+          transformed.y+=shake*.024*arm;
+        }else if(atlas.z==-5.){
+          transformed.xz+=facing*(.116*sin(stepT)*clamp(13.*rest.x,-1.,1.)+.081)*leg*child.w;
+        }
+        transformed.y+=chest*(.011*sin(38.*rite)*shake+.021*abs(cos(stepT))*child.w);
+        transformed.xz=ritePose.xy+mat2(cos(turn),-sin(turn),sin(turn),cos(turn))*(transformed.xz-ritePose.xy);
+        transformed+=child.xzy;
+      }
       float under=smoothstep(.0,.21,-.08-transformed.y);
       transformed.xz+=.019*under*vec2(sin(clock*2.+position.y*43.+position.x*8.),cos(3.*clock+position.z*16.));
       bankP=transformed;
@@ -533,7 +600,8 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
     s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>',`
       #include <beginnormal_vertex>
       if(sonTurn>0. && abs(sway.z-.67)<.001){
-        float a=-2.48*sonTurn;
+        float follow=smoothstep(34.4,36.34,rite)*smoothstep(1.443,1.511,rest.y);
+        float a=-2.48*sonTurn-.14*child.w+(joint.y> -9.?.78*follow:0.);
         objectNormal.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*objectNormal.xz;
       }`);
     // Use the same filament, skin and weave functions as the shared portraits.
@@ -557,16 +625,19 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           float brow=smoothstep(1.624,1.632,vRest.y)*(1.-smoothstep(1.656,1.665,vRest.y));
           diffuseColor.rgb*=1.-years*years*brow*clNear*smoothstep(.073,.081,-vRest.z)*.21*pow(max(0.,lines),4.);
         }
+        if(vCloth.x>.5 && vCloth.x<1.5)diffuseColor.rgb*=1.-.37*soaked;
         float wet=0.;
         if(vCloth.x>1.5 && vCloth.x<3.5){
           float wick=.056*clNoise(vRest*10.+vCloth.z)+.019*clNoise(vRest*39.)+.021*sin(vRest.z*31.+vRest.x*19.);
-          wet=smoothstep(.1,.88,bankP.x)*(1.-smoothstep(.049+wick,.162+wick,bankP.y));
+          wet=smoothstep(.1,.88,bankP.x)*(1.-smoothstep(.027+wick,.194+wick,bankP.y));
           wet=max(wet,.84*soaked);
           float fibres=clNoise(vRest*vec3(123.,18.,134.)+vCloth.z)-.5;
           diffuseColor.rgb*=1.+.21*fibres*clNear;
-          diffuseColor.rgb*=mix(vec3(1.),vec3(.43,.46,.455),wet);
-          float lip=(1.-smoothstep(.002,.012,abs(bankP.y+.078-.004*sin(bankP.z*53.+bankP.x*41.))));
-          diffuseColor.rgb+=vec3(.079,.068,.049)*lip*wet*(.38+.62*clNoise(bankP*66.));
+          diffuseColor.rgb*=mix(vec3(1.),vec3(.328,.366,.353),wet);
+          float line=abs(bankP.y+.078-.007*sin(bankP.z*53.+bankP.x*41.)-.009*clNoise(bankP*46.));
+          diffuseColor.rgb*=1.-wet*.29*(1.-smoothstep(.01,.089,line));
+          float lip=1.-smoothstep(.002,.021,line);
+          diffuseColor.rgb+=vec3(.13,.117,.081)*lip*wet*(.38+.62*clNoise(bankP*66.));
         }
       `)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n'+clothNormal(true)+ /* glsl */ `
@@ -584,14 +655,18 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         reflectedLight.directDiffuse+=reflectedLight.directSpecular;
         if(vAtlas.z>.02) reflectedLight.indirectDiffuse+=.042*diffuseColor.rgb;
         #if NUM_DIR_LIGHTS > 0
-        float sheen=vCloth.x>8.5?.09:(vCloth.x<.5?.021:.008*wet);
+        float sheen=vCloth.x>9.5?.09:vCloth.x>8.5?.011:(vCloth.x<.5?.021:.008*wet);
         vec3 halfWay=normalize(directionalLights[0].direction+geometryViewDir);
         reflectedLight.directDiffuse+=directionalLights[0].color*sheen*pow(max(dot(halfWay,normal),0.),46.);
         #endif
       `)
       .replace('#include <opaque_fragment>', `
         float below=max(0.,-.08-bankP.y);
-        if(below>0.){
+        if(cameraPosition.y<-.08){
+          float light=clNoise(bankP*vec3(6.,11.,4.));
+          float attenuate=exp(-.64*length(vViewPosition)-.83*below);
+          outgoingLight=mix(vec3(.044,.056,.031),outgoingLight*vec3(.61,.8,.65)*(.83+.33*light),attenuate);
+        }else if(below>0.){
           float path=below/max(.43,abs(cameraPosition.y+.08-bankP.y)/max(.001,length(vViewPosition)));
           // Fine coverage at depth exposes the actual bed between rays.
           float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
@@ -657,7 +732,7 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
         return [cos(a)*(width+fold),y+.017*fold*50*(1-v),sin(a)*(width*.67+fold)];
       },(u,v)=>.78+.15*cos(u*tau*4+seed+v*5)+.12*v,{least:nearby?9:6,around:nearby?10:6}),cloth);
       b.add(new THREE.CylinderGeometry(w*.97,w*.98,.038,nearby?10:6,1,true).scale(1,1,.74).translate(0,.967,0),0x513623);
-      b.rod([0,1.374,0],[0,1.557,0],.079,.047,skin);
+      b.rod([0,1.374,0],[0,1.557,0],.079,.047,skin,px< -27?4:6);
       const folded=!leaving && r()<.44;
       for(const k of [-1,1]) {
         const foot:Point=[.11*k,sitting?.49:.046,sitting?-.52:(leaving?.26:.14)*k*(.4+r())];
@@ -681,7 +756,7 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
         b.rod([k*w*.545,1.386,0],[k*w*.933,1.319,0],.056,.071,cloth,5);
         b.rod([k*w*.93,1.336,0],elbow,.074,.058,cloth,4);
         b.rod(elbow,wrist,.064,.039,cloth,4);
-        b.oval(wrist,[.038,.063,.043],skin,0,0,5);
+        b.oval(wrist,[.038,.063,.043],skin,0,0,px< -27?4:5);
       }
       const root=b.frame.clone();
       b.frame.multiply(new THREE.Matrix4().makeTranslation(0,1.548,-.024))
@@ -695,10 +770,12 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
         b.eye=0;b.fold=0;b.fabric=STUFF.linen;
         continue;
       }
-      b.add(head(face,skin,hair),0xffffff);
-      b.add(veilOf(face,.012,.05+r()*.024,-.05,-.082-r()*.071,seed),covered?(r()>.7?0x853d2a:0xc1ad8e):hair);
-      for(const k of [-1,1]) b.oval([.032*k,.005,-.081],[.012,.005,.011],0x342318,0,0,4);
-      if(!covered && !young && age>24) b.oval([0,-.072,-.067],[.062,.048+.057*r(),.038],hair,0,0,7);
+      atDetail(px< -27?.175:.24,()=>{
+        b.add(head(face,skin,hair),0xffffff);
+        b.add(veilOf(face,.012,.05+r()*.024,-.05,-.082-r()*.071,seed),covered?(r()>.7?0x853d2a:0xc1ad8e):hair);
+        for(const k of [-1,1]) b.oval([.032*k,.005,-.081],[.012,.005,.011],0x342318,0,0,4);
+        if(!covered && !young && age>24) b.oval([0,-.072,-.067],[.062,.048+.057*r(),.038],hair,0,0,px< -27?5:7);
+      });
     }
   });
   solid(group,b.geometry(),'Группы идущих к берегу',true);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { kyiv988 as scene } from '../src/data/eras/timemachine/kyiv-988';
 import { firstDip, finishAt, moment, ownBreath } from '../src/field3d/room/confluence/rite';
+import { riverBed } from '../src/field3d/room/confluence/ground';
 import { staged } from '../src/field3d/room/confluence/bathers';
 
 describe('K-1 · обе стороны реки',()=>{
@@ -51,5 +52,35 @@ describe('K-1 · обе стороны реки',()=>{
       const a=moment('bank',t),b=moment('river',t);
       expect([a.x,a.z,a.yaw]).toEqual([b.x,b.z,b.yaw]);
     }
+  });
+  it('на отмели ноги ребёнка на дне, в конце сухое полотно доходит до плеч',()=>{
+    const others=scene.people!.filter(p=>p.id!=='little-son' && !p.path);
+    const bed=riverBed(scene.people!);
+    let delta=0,nearest=99,previous=moment('bank',48).child;
+    for(let f=48*30;f<=76*30;f++){
+      const shot=moment('bank',f/30),child=shot.child;
+      delta=Math.max(delta,Math.abs(bed(child.x,child.z)-child.bed));
+      nearest=Math.min(nearest,...others.map(p=>Math.hypot(child.x-p.at[0],child.z-p.at[1])));
+      if(child.x>previous.x || previous.x-child.x>.035)throw Error('Скачок на отмели');
+      previous=child;
+    }
+    expect(delta).toBeLessThan(.012);
+    expect(nearest).toBeGreaterThan(.39);
+    expect(previous.bed).toBeGreaterThan(-.08);
+    expect(moment('bank',63).cloth).toBe(1);
+    expect(moment('bank',65).child.cover).toBe(1);
+    expect(moment('river',65).child.cover).toBe(0);
+    expect(moment('river',65).child.x).toBe(8.61);
+  });
+  it('три разных взгляда под водой, возвращение сына и решение старика',()=>{
+    const eyes=[1.32,5.32,9.32].map(t=>moment('river',ownBreath+t));
+    expect(eyes[0]!.pitch).toBeLessThan(-.5);
+    expect(eyes[1]!.y).toBeLessThan(eyes[0]!.y-.12);
+    expect(eyes[2]!.pitch).toBeGreaterThan(.25);
+    expect(firstDip.grandfather).toBeGreaterThan(ownBreath+6);
+    expect(firstDip.grandfather).toBeLessThan(ownBreath+7);
+    expect(firstDip['little-son']!+10.9).toBeLessThan(ownBreath+12);
+    expect(moment('bank',firstDip['little-son']!+10.9).child.walk).toBe(0);
+    expect(moment('bank',54).child.walk).toBeGreaterThan(.9);
   });
 });

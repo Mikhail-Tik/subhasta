@@ -31,7 +31,8 @@ export function dippedHand(parent:THREE.Group,palm:THREE.Mesh<THREE.BufferGeomet
           float sparkle=pow(max(0.,dot(normal,normalize(V+vec3(-.35,.58,.43)))),39.);
           outgoingLight+=wet*mix(1.,.093,cloth)*vec3(.93,.86,.68)*(.213*sparkle+.136*f);
           float depth=max(-.08-atHand.y,0.);
-          outgoingLight=mix(vec3(.068,.066,.032),outgoingLight,exp(-4.*depth));
+          float travel=cameraPosition.y<-.08?.36*length(vViewPosition):depth;
+          outgoingLight=mix(vec3(.068,.066,.032),outgoingLight,exp(-4.*travel));
           #include <opaque_fragment>
         `);
     };

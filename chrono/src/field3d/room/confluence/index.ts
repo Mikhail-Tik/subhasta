@@ -2,6 +2,7 @@ import { economy, recession } from './distance';
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
 import { KIND } from '../skeleton';
+import { readerHands,readerBeard } from './reader';
 import { skinReady } from '../skin';
 import { smooth } from '../wind';
 import { riverPlans } from './register';
@@ -67,17 +68,23 @@ export function confluence(data: RoomScene) {
       // inspects an older version of the cast with a cap in the room kit.
       economy(mesh,.029,p=>descending||p.x< -40||p.y>15);
       const clerics=new Set(rest.people.flatMap((f,i)=>f.dress==='byzantine-clergy'?[i]:[]));
+      const reader=rest.people.findIndex(f=>f.id==='priest-1');
       mesh.traverse(o=>{
         if(!(o instanceof THREE.Mesh))return;
         const g=o.geometry,fig=g.getAttribute('aFig'),skin=g.getAttribute('aSkin'),stuff=g.getAttribute('aStuff'),p=g.getAttribute('position');
         if(!fig || !skin || !stuff)return;
+        readerHands(g,reader);readerBeard(g,reader);
         for(let i=0;i<p.count;i++){
-          if(!clerics.has(fig.getX(i)) || (skin.getX(i)>>8)!==KIND.hat)continue;
-          const size=stuff.getZ(i);
+          if(!clerics.has(fig.getX(i)))continue;
+          const size=stuff.getZ(i),kind=skin.getX(i)>>8;
+          if(kind!==KIND.hat)continue;
           if(p.getY(i)>size*1.64){
             p.setXYZ(i,p.getX(i)*.94,p.getY(i)+size*.042,p.getZ(i)*.94);
           }
         }
+      });
+      mesh.addEventListener('childadded',({child})=>{
+        if(child instanceof THREE.Mesh && child.name==='Лицо вблизи')readerBeard(child.geometry,reader);
       });
     },
     // First use of a material can otherwise wait for all the previous draws
@@ -112,12 +119,26 @@ export function confluence(data: RoomScene) {
     },
     journey(host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,fog:THREE.Fog,sun:THREE.DirectionalLight) {
       walkCamera=camera;mist=fog;
-      const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun,families.userData.look,families.userData.rite,water.pulses,media.urls);
+      const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun,families.userData.look,families.userData.rite,water.pulses,media.urls,families.userData.child.value);
       recession(group,()=>descending);
       group.traverse(o=>{if(o.userData.complexion)o.userData.complexion.value=texture;});
       return path;
     },
-    connect(outside: THREE.Group) { water.connect(outside); },
+    connect(outside: THREE.Group) {
+      water.connect(outside);
+      // The 6 cm camber of the cart road poked through the 5.6 cm fan
+      // of clay between the awnings. Bed just this end in the fan, retaining
+      // both its wheel ruts and the original climb outside the overlap.
+      const road=outside.getObjectByName('Дороги');
+      if(road instanceof THREE.Mesh){
+        const p=road.geometry.getAttribute('position');
+        for(let i=0;i<p.count;i++){
+          const x=p.getX(i),z=p.getZ(i);
+          if(x> -39 && z>0 && z<32)p.setY(i,p.getY(i)-.042*smooth(-39,-34,x));
+        }
+        p.needsUpdate=true;
+      }
+    },
     update(t:number, outside:boolean, approach=false) {
       clock.value=t;
       descending=approach;

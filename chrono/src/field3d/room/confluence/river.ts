@@ -126,7 +126,12 @@ const surface = /* glsl */ `
       vec2 h=normalize(V.xz+vec2(.0001));
       vec2 uv=vMirror.xy/vMirror.w + vec2(dot(vec2(-h.y,h.x),g)*.13,dot(h,g)*.30);
       vec3 seen=textureLod(uMirror,clamp(uv,.002,.998),.04+smoothstep(7.,37.,d)*1.23).rgb;
-      refl=mix(sky,seen*.29,uMirrorK);
+      // Beyond the near reflection the footprint of a texel spans
+      // many wavelets. Blend out the sharp line of the mirrored horizon.
+      float farWater=smoothstep(19.,126.,d*(.85+.33*chop.g));
+      float spread=farWater*(.58+.39*smoothstep(1.,6.,cameraPosition.y));
+      refl=mix(sky,seen*.29,uMirrorK*(1.-spread));
+      refl*=1.-.34*spread;
     }
     refl=mix(refl,refl*vec3(1.06,.96,.71)+vec3(.024,.023,.008),morning);
     float shallow=1.-smoothstep(.78,3.86,p.x+(a.r-.5)*.62);
@@ -158,7 +163,10 @@ const surface = /* glsl */ `
     float wakeSide=texture2D(contactMap,st-.003*V.xz+.018*g).r;
     float shortShadow=gloom*.09+meniscus*.11+wakeSide*.05;
     c=mix(c,bed,shortShadow);
-    float rim=smoothstep(.19,.38,meniscus)*(1.-smoothstep(.42,.66,meniscus));
+    float rim=smoothstep(.09,.34,meniscus)*(1.-smoothstep(.38,.81,meniscus));
+    float lap=sin(phase-12.*meniscus+3.*b.b);
+    c+=vec3(.19,.164,.12)*rim*uDay*(.25+.75*broken)*smoothstep(-.66,.81,lap);
+    c*=1.-.23*meniscus*(1.-.4*lap);
     c+=vec3(.091,.081,.058)*rim*soften*uDay*smoothstep(.43,.69,b.g+.42*rings);
     float ridges=smoothstep(.076,.36,energy)*smoothstep(.26,.77,broken);
     c+=vec3(.092,.076,.042)*ridges*pow(max(.0,rings+.21*b.a),3.)*uDay;
@@ -174,10 +182,11 @@ const surface = /* glsl */ `
     float glitter=fract(sin(dot(floor(px*vec2(.17,1.)),vec2(42.21,26.974)))*48124.);
     float shaft=exp(-pow(abs(p.y+.26*p.x+7.+.011*p.x*sin(p.x*4.))/(3.1+abs(p.x)*.022),2.));
     c+=overlook*morning*shaft*vec3(.83,.53,.237)*(.061+3.2*pow(glitter,8.));
-    if(p.x>155. && p.x<270.){
+    if(p.x>149.){
       float farEdge=215.+19.*sin(.025*p.y)+18.*a.r-p.x;
       float reflected=1.-smoothstep(-4.,24.,farEdge+9.*(chop.b-.5));
-      c*=1.-.41*reflected*(.45+.6*broken);
+      float shade=reflected*(1.-smoothstep(221.,277.,p.x+21.*chop.r));
+      c*=1.-.31*shade*(.29+.81*broken);
     }
     // Ripples break the hull's reflected edge and carry the broken
     // colours of the striped sail towards the viewer.
@@ -199,11 +208,18 @@ const surface = /* glsl */ `
     // Transmission is strongest when looking down. It is the submerged
     // surface itself that fades with its depth, in the linen shader.
     float windows=smoothstep(.043,.37,ndv);
-    float transmission=(.051+.127*windows+.142*shallow+.24*meniscus+.064*shadow);
+    float transmission=(.051+.127*windows+.142*shallow+.34*meniscus+.085*shadow);
     if(foot.w<0.)transmission+=.285*exp(-9.*length(p-foot.xy));
     transmission*=1.-smoothstep(13.,23.,p.x);
     transmission*=1.-.7*smoothstep(.05,.54,flash);
     gl_FragColor=vec4(c,clamp(1.-transmission,.26,.992));
+    if(cameraPosition.y<-.08){
+      float windowRay=smoothstep(.59,.87,-dot(V,N)+.19*(chop.b-.5));
+      vec3 roof=mix(vec3(.043,.069,.049),sky*.68,windowRay);
+      float gleam=pow(max(0.,dot(-V,N)),8.);
+      roof+=vec3(.24,.208,.132)*broken*(chop.g+.48*gleam);
+      gl_FragColor=vec4(roof,.98-.22*windowRay);
+    }
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
@@ -351,6 +367,9 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
       if(!(water instanceof THREE.Mesh && water.material instanceof THREE.ShaderMaterial)) throw Error('Missing river surface');
       const m=water.material;
       Object.assign(m.uniforms,{contactMap:{value:contactMap},ripples:{value:noise},walkers:{value:wake},morning,foot:{value:foot},plumes:{value:plumes}});
+      // In a dive the underside is a genuine ceiling. The single draw
+      // also keeps the shore geometry from showing through the entire sky.
+      m.side=THREE.DoubleSide;m.forceSinglePass=true;
       m.fragmentShader=surface;
     },
     light(k:number,dawn:number){day.value=k; morning.value=dawn;},

@@ -11,6 +11,14 @@ export function silt(x:number,z:number) {
 
 export type Contact = (x:number,z:number,width:number) => void;
 
+// These projected shadows are unlit in both passes. A raw program has no
+// output colour-space or tone-mapping variants in the reflection.
+const projection=`precision highp float;
+  in vec3 position; in vec2 uv; out vec2 v;
+  uniform mat4 projectionMatrix,modelViewMatrix;
+  void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const ink='precision highp float;in vec2 v;out vec4 shade;';
+
 /** Attenuation of indirect light underneath groups and bundles. The sun's own
  *  shadows are cast by the meshes. Keep these soft footprints on one draw. */
 export function contacts() {
@@ -32,10 +40,10 @@ export function contacts() {
     g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
     g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     g.setIndex(ix);
-    const shadow = new THREE.Mesh(g,new THREE.ShaderMaterial({
+    const shadow = new THREE.Mesh(g,new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,
       transparent:true,depthWrite:false,
-      vertexShader:'varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:'varying vec2 v; void main(){float k=1.-smoothstep(.0,1.,dot(v,v));gl_FragColor=vec4(.039,.028,.021,.54*k*k);}',
+      vertexShader:projection,
+      fragmentShader:ink+'void main(){float k=1.-smoothstep(.0,1.,dot(v,v));shade=vec4(.039,.028,.021,.54*k*k);}',
     }));
     shadow.renderOrder=-2;
     shadow.name='Тени у земли';
@@ -49,14 +57,14 @@ export function contacts() {
  * Keep the projection out of the river and off elevated walkways. */
 export function longShadows(group:THREE.Group){
   const people:number[][]=[], p:number[]=[],uv:number[]=[],ix:number[]=[];
-  const material=new THREE.ShaderMaterial({
+  const material=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,
     uniforms:{opacity:{value:0}},
-    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`uniform float opacity; varying vec2 v;
+    vertexShader:projection,
+    fragmentShader:ink+`uniform float opacity;
       void main(){
         float width=.61+.23*smoothstep(.28,.53,v.y)-.37*smoothstep(.78,.93,v.y);
         float edge=1.-smoothstep(width-.34,width+.09,abs(v.x));
-        gl_FragColor=vec4(.048,.049,.074,opacity*edge*(1.-smoothstep(.9,1.,v.y)));
+        shade=vec4(.048,.049,.074,opacity*edge*(1.-smoothstep(.9,1.,v.y)));
       }`,
     transparent:true,side:THREE.DoubleSide,forceSinglePass:true,depthWrite:false
   });
@@ -95,6 +103,12 @@ export function longShadows(group:THREE.Group){
   };
   return {mark,finish,light};
 }
+
+// Narrow shoal behind the chest-deep adults. The curve passes between
+// the listener and the father and levels out at the boy's starting place.
+export const childLine=(x:number)=>5.14+.31*smooth(5.6,8.61,x)-.51*smooth(1.2,4.1,x)*smooth(7.7,4.12,x);
+export const childBed=(x:number,z:number)=>silt(Math.min(x,.28),z)*(1-smooth(.25,1.7,x))
+  -.67*smooth(.28,6.09,x);
 
 // A continuous bed under the landing. Flat pockets reach right under the
 // feet of each standing person. The river surface remains at its recorded level.
@@ -136,6 +150,10 @@ export function riverBed(people:readonly {at:readonly number[],depth?:number,pat
     y+=(-.131-y)*bar;
     const ledge=smooth(.92,.24,Math.abs(z-4.87))*smooth(2,.98,x);
     if(x>.16)y+=(.001-y)*ledge*smooth(.16,.56,x);
+    if(x>0 && x<8.92 && z>4 && z<6.2){
+      const width=smooth(.47,.141,Math.abs(z-childLine(x)))*smooth(8.92,8.59,x);
+      y+=(childBed(x,z)-y)*width;
+    }
     return y;
   };
 }

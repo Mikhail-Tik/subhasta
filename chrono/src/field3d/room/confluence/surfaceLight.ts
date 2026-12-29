@@ -64,44 +64,75 @@ export function shelter(parent:THREE.Group,clock:THREE.IUniform<number>){
   flame.name='Огонь у воды';flame.position.set(x,y,z);parent.add(flame);
   // The eye really goes below the moving water surface. Extinction is
   // continuous through the meniscus. Light from above breaks into caustics.
-  const water={value:0},air={value:0};
+  const water={value:0},air={value:0},breath={value:new THREE.Vector2()};
   const beneath=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.RawShaderMaterial({
     glslVersion:THREE.GLSL3,
-    transparent:true,depthTest:false,depthWrite:false,uniforms:{t:clock,water,air},
+    transparent:true,depthTest:false,depthWrite:false,uniforms:{t:clock,water,air,breath},
     vertexShader:vertex+'void main(){p=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:fragment+`uniform float t,water,air;
+    fragmentShader:fragment+`uniform float t,water,air;uniform vec2 breath;
       float hash(float f){return fract(sin(f*43.71)*635.48);}
       void main(){
         float lip=p.y-.5+.07*sin(13.*p.x+t*8.)+.026*cos(34.*p.x-t*11.)-water;
         float fog=1.-smoothstep(-.071,.064,lip);
         vec2 q=vec2(p.x*1.78,p.y);
-        vec2 d=q-vec2(.58,.89);
-        float light=.29*p.y+.7*exp(-dot(d,d)*2.7);
-        vec2 g=(q+vec2(.041*t,0.))*vec2(6.,13.)/(.42+q.y);
-        for(int j=1;j<5;j++){
+        float turn=breath.x,age=breath.y;
+        float ceiling=smoothstep(.11,.93,p.y+.15*turn-.39*(1.-smoothstep(.95,1.7,age)));
+        vec2 sun=q-vec2(.63+.284*turn,1.03-.11*turn);
+        float beam=exp(-dot(sun,sun)*5.66);
+        vec2 cell=(q+vec2(.31*sin(t*.13)+.09*turn,.27*turn))*vec2(9.,19.)/(.37+p.y);
+        for(int j=1;j<4;j++){
           float f=float(j);
-          g+=vec2(sin(g.y+t*.83+f),cos(g.x*.77-t*1.03-f))*(1.65/f);
+          cell+=vec2(sin(cell.y+t*.83+f),cos(cell.x*.77-t*1.03-f))*(1.68/f);
         }
-        float sun=abs(.47*sin(g.x)+.46*cos(g.y));
-        vec3 col=mix(vec3(.127,.153,.116),vec3(.85,.79,.59),light*(.72+.29*sun));
-        col+=light*light*vec3(.48,.52,.39)*pow(sun,4.);
-        float drops=0.;
-        for(int j=0;j<29;j++){
-          float id=float(j),h=hash(id+3.),r=.005+.019*hash(id+29.);
-          vec2 u=vec2(1.86*h,fract(hash(id-128.)+(.14+4.*r)*t)*1.19-.09);
-          u.x+=.029*sin(t*5.+id+u.y*4.);
-          vec2 s=(q-u)/r;float b=length(s*vec2(1.,1.2));
-          col+=.26*exp(-78.*(b-.91)*(b-.91))*(.68+s.y)+.44*exp(-13.*dot(s-.33,s-.33));
-          drops+=exp(-.26*dot(s,s));
+        float ray=abs(.52*sin(cell.x)+.48*cos(cell.y));
+        float light=ceiling*(.24+.68*beam)*(.57+.46*ray);
+        float caustic=ceiling*pow(ray,6.)*(.36+beam);
+        vec3 col=mix(vec3(.114,.169,.116),vec3(.86,.782,.55),light);
+        col+=vec3(.82,.8,.74)*caustic;
+        col+=vec3(.29,.244,.125)*beam*ceiling*(.52+.48*ray);
+        // Silt at two focal distances moves more slowly than the exhalation.
+        for(int layer=0;layer<2;layer++){
+          float n=float(layer);
+          vec2 xy=(q+vec2(.036*t,.024*t))*(21.+19.*n);
+          float h=hash(dot(floor(xy),vec2(11.,147.)));
+          vec2 point=fract(xy)-.19-.65*vec2(hash(752.*h),h);
+          col+=.29*exp(-195.*dot(point,point))*h*h;
         }
-        col+=.19*exp(-370.*lip*lip);
-        colourOut=vec4(col,clamp(fog+.17*air*drops,0.,1.));
+        float bubbles=0.,drops=0.;
+        for(int j=0;j<27;j++){
+          float id=float(j)+turn*37.,h=hash(id+3.),seed=hash(id+29.);
+          // The small bubbles overtake one another as the head comes up.
+          float v=(age-.38-h*1.05)*(.61+.793*seed);
+          float r=(.005+.023*seed*seed)*(.85+.31*v);
+          float spread=(.31+.44*v)*(h-.53);
+          vec2 u=vec2(.83+spread+.173*sin(turn*4.+.53)+.041*sin(t*4.+id+v*6.),v);
+          vec2 s=(q-u)/r;
+          float b=length(s*vec2(1.,1.06+.18*sin(id+t*9.)));
+          if(b<1.28){
+            float rim=exp(-52.*(b-.91)*(b-.91));
+            bubbles+=rim;
+            col+=.37*rim*(.6+s.y)+.89*exp(-21.*dot(s-.34,s-.34));
+          }
+          if(air>.001){
+            vec2 drip=vec2(1.86*h,seed*1.44+.72-.83*pow(max(.0,age-2.42),1.44));
+            vec2 drop=(q-drip)/(.012+.021*hash(id-13.));
+            drop.y*=.18+.41*seed;
+            drops+=exp(-.53*dot(drop,drop));
+          }
+        }
+        col+=.34*exp(-370.*lip*lip);
+        float film=air*(.14+.13*sin(15.*q.x+t)+.35*drops);
+        col=mix(col,vec3(.89,.813,.673),air*.81);
+        // Preserve the world behind this thin layer. Extinction along the
+        // sight line is done in metres by the camera fog and cloth shader.
+        colourOut=vec4(col,clamp(fog*(.32+.38*ceiling+.19*caustic+.4*bubbles)+film,0.,.984));
       }`
   }));
   beneath.renderOrder=2100;beneath.name='Свет под поверхностью';beneath.frustumCulled=false;
   beneath.visible=false;parent.add(beneath);
   return (height:number,t:number,inWater:boolean)=>{
     const cycle=(t-ownBreath)%4;
+    breath.value.set(Math.floor((t-ownBreath)/4),cycle);
     water.value=(-.08-height)*4.2;
     air.value=smooth(2.27,2.69,cycle)*smooth(3.96,2.85,cycle);
     beneath.visible=inWater && t>ownBreath && t<ownBreath+12 && (height<.105 || air.value>.002);
