@@ -383,13 +383,15 @@ export class Free {
   private open(): void {
     const g = this.glass, p = g.pair!, w = this.words;
     if (p.answer === 'silent') { this.stage = 'answer'; w.say(SAYS.silent); w.choose([['Почему?', () => { w.say(p.why); w.choose([['Вылить и попробовать другое', () => this.spill()]]); }], ['Вылить и попробовать другое', () => this.spill()]]); return; }
+    /* a pair without its two sources: said plainly, and the glass can be emptied */
+    if (p.answer === 'unknown') { this.stage = 'answer'; w.say(SAYS.unknown); w.choose([['Вылить и попробовать другое', () => this.spill()]]); return; }
     if (p.answer === 'hidden') { this.stage = 'test'; return; }
     if (p.no === 3 && g.look().down > .01) { this.stage = 'answer'; w.say('Мутный осадок. А если аммиака больше?'); return; }
     if (p.no === 1 && g.look().blue > .02) { this.stage = 'answer'; w.say('Осадок есть, но раствор ещё голубой: меди в нём много. Долейте щёлочь.'); return; }
     this.ask();
   }
   private ask(): void {
-    const p = this.glass.pair!, a = ASKED[p.no]!, w = this.words; this.stage = 'ask'; w.say(a.q);
+    const p = this.glass.pair!, a = ASKED[p.no]!, w = this.words; this.stage = 'ask'; /* the eye is asked, so it is brought to the glass */ this.walk.heed(this.at().add(V(-.01, .085, -.035)), .93, .43); this.stare = 12; w.say(a.q);
     w.choose(a.all.map(([text, no]) => [text, () => { if (no) { w.say(no); return; } w.choose([]); this.stage = 'write'; w.say(p.why); const seed = 3 + this.leaves.length * 11 + p.no;
       if (this.sheet.part > 0 && this.leaves.length) { this.sheet.clear(); this.leaf.needsUpdate = true; }
       this.write([...lines(WORDS[p.no]!, 70, 130, 112, 41, seed), ...this.sketch(p.no)], OLD, () => { w.say('Так записали бы тогда. А сегодня? Поставьте числа.'); w.lay(equation(p.equation!, () => { w.lay(null); w.say(''); this.write(this.modern(p.equation!, seed), TODAY, () => { this.leaves.push({ no: p.no, picture: this.sheet.canvas.toDataURL('image/jpeg', .85) }); const id = Object.keys(SHEETS).find((s) => SHEETS[s]!.no === p.no); /* the notebook of the subject hears of it (board SCI-2) */ if (id) dispatchEvent(new CustomEvent('chrono:trial', { detail: id })); this.rests = 1.9; this.free(() => undefined); }); })); }); }] as const));

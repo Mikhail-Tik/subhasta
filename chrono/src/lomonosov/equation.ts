@@ -17,9 +17,11 @@ export function equation(q: Equation, done: () => void): HTMLElement {
     });
     side(q.left, left, 'слева'); line.append(' = '); side(q.right, right, 'справа');
     const a = atoms(q.left, left), c = atoms(q.right, right), off = (Object.keys({ ...a, ...c }) as (keyof typeof EL)[]).filter((e) => a[e] !== c[e]);
-    foot.textContent = ready ? '' : off.length === 0 ? '' : off.slice(0, 2).map((e) => `${EL[e]}: слева ${a[e] ?? 0}, справа ${c[e] ?? 0}`).join('.  ');
+    foot.textContent = ready ? '' : off.length === 0 ? 'Атомы сошлись, но все числа делятся: сократите.' : (put ? 'Пока не сходится. ' : '') + off.slice(0, 2).map((e) => `${EL[e]}: слева ${a[e] ?? 0}, справа ${c[e] ?? 0}`).join('.  ');
   };
-  const check = (): void => { if (balanced(q, left, right)) { ready = true; box.classList.add('lm-done'); draw(); /* the number he has set stands a moment before the quill takes it up */ setTimeout(done, 1500); } else draw(); };
+  /* twice the numbers balance as well, but the line is written with the least ones */
+  const spare = (): boolean => [2, 3].some((n) => [...left, ...right].every((x) => x % n === 0));
+  const check = (): void => { if (balanced(q, left, right) && !spare()) { ready = true; box.classList.add('lm-done'); draw(); /* the number he has set stands a moment before the quill takes it up */ setTimeout(done, 1500); } else draw(); };
   draw();
   /* some lines need no numbers but one: they are whole as they stand */
   if (balanced(q, left, right)) { ready = true; box.classList.add('lm-done'); draw(); setTimeout(done, 900); }
