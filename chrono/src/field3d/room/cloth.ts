@@ -179,16 +179,17 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
          some lighter and some darker, and between them the cap shows through */
       vec2 rq = vSkinUv; float rn = vSkinW.y * 1.7, cap = step(29.5, vSkinW.y);
       /* (the hair waves across its way: gently on a ribbon and over the top, short and steep on the cap's sides and behind the ears,
-         where Vendramini's and Cardelli's Kutuzov is curled; the crests a little lighter, the troughs darker) */
+         where Vendramini's and Cardelli's Kutuzov is curled; the crests a little lighter, the troughs darker; the one going over into the
+         other across a wide band, else the top read as a lighter strip with an edge) */
       /* (each lock a centimetre across waves on its own, its neighbour out of step and a little longer or shorter: one wave over the
          whole side read as corrugated iron) */
       float lk = clNoise(vec3(rq.x * 95., 3.7, g + rn)), lk2 = clNoise(vec3(rq.x * 160., 7.1, g + rn));
-      float sidew = cap * smoothstep(.06, .11, abs(rq.x)), wf = mix(380., 560., sidew) * (.8 + .4 * lk2), wa = mix(.0009, .0017, sidew) * (.6 + .8 * lk);
+      float sidew = cap * smoothstep(.035, .14, abs(rq.x)), wf = mix(380., 560., sidew) * (.8 + .4 * lk2), wa = mix(.0009, .0017, sidew) * (.6 + .8 * lk);
       float wph = rq.y * wf + 9. * lk + 1.4 * sin(rq.x * 300. + g);
       rq.x += wa * sin(wph);
       float n2 = clNoise(vec3(rq.x * 1000., rq.y * 26., g + rn)), n3 = clNoise(vec3(rq.x * 1900., rq.y * 32., g + rn + 2.));
       st = .34 * clNoise(vec3(rq.x * 330., rq.y * 17., g + rn + 1.)) + .33 * n2 + .33 * n3;
-      diffuseColor.rgb *= (.8 + .3 * n3) * (.9 + .2 * clNoise(vec3(rq.x * 600., rq.y * 8., g + rn + 4.))) * (1. + mix(.05, .13, sidew) * cos(wph));
+      diffuseColor.rgb *= (.8 + .3 * n3) * (.9 + .2 * clNoise(vec3(rq.x * 600., rq.y * 8., g + rn + 4.))) * (1. + mix(.08, .13, sidew) * cos(wph));
       /* (no haze of half-seen hair under a ribbon's strands: drawn by coverage, half a hair is a scatter of dots; but the cap keeps
          its haze where its hair is thick, and its far side, else through its strands at the temple the inside of the head showed black) */
       base = cap * .45 * (1. - thin) * 2. * clNoise(vec3(rq.x * 2600., rq.y * 120., g + 5.));

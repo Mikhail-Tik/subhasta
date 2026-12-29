@@ -948,6 +948,28 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
        the ears); else on the side its strands, down, crossed the ribbons' */
     {
       const cap = out[0]!, pos = cap.getAttribute('position') as THREE.BufferAttribute, thin = cap.getAttribute('thin') as THREE.BufferAttribute | undefined, n = pos.count;
+      /* (the crown rounded where the cap's rings close: they met there in a little cone, a sharp tooth on the head's line and a star of
+         creases seen from above; a dome laid through the rings two and four centimetres out, its light falling as on a dome) */
+      const nm = cap.getAttribute('normal') as THREE.BufferAttribute | undefined;
+      let top = 0;
+      for (let i = 1; i < n; i++) if (pos.getY(i) > pos.getY(top)) top = i;
+      const px = pos.getX(top), pz = pos.getZ(top), R = 0.022, ring = (r0: number): number => {
+        let sum = 0, cnt = 0;
+        for (let i = 0; i < n; i++) { const r = Math.hypot(pos.getX(i) - px, pos.getZ(i) - pz); if (Math.abs(r - r0) < 0.15 * R && pos.getY(i) > pos.getY(top) - 0.05) { sum += pos.getY(i); cnt++; } }
+        return cnt ? sum / cnt : pos.getY(top);
+      };
+      const y1 = ring(R), y2 = ring(2 * R), bend = Math.max(0, (y1 - y2) / (3 * R * R)), apex = y1 + bend * R * R;
+      for (let i = 0; i < n; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), r = Math.hypot(x - px, z - pz), k = smooth(R, 0.3 * R, r);
+        if (k <= 0 || y < apex - 0.03) continue;
+        const yy = y + (apex - bend * r * r - y) * k;
+        pos.setY(i, yy);
+        if (nm) {
+          const d = new THREE.Vector3(2 * bend * (x - px), 1, 2 * bend * (z - pz)).normalize(), o2 = new THREE.Vector3(nm.getX(i), nm.getY(i), nm.getZ(i));
+          if (o2.y < 0) d.negate();
+          o2.lerp(d, k).normalize(); nm.setXYZ(i, o2.x, o2.y, o2.z);
+        }
+      }
       if (thin) {
         const uv = new Float32Array(2 * n), w = new Float32Array(2 * n);
         for (let i = 0; i < n; i++) {
