@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v376 (29 Dec 2026): ChronoGlobe — L-115, a wood tears the ranks** (codex-opus; code `cef50806`, docs `a720399f`). On the 1:1 fields a battalion marched and fought in the thick wood of Utitsa in three ruled lines, in step. An officer who fought in that wood wrote two days later that all went «sehr durch einander» there (F. W. von Loßberg, Briefe in die Heimath, Cassel 1844, p. 178). Now the files of a body among trees stray, some ahead, some behind, each man at his own step; where one wing alone is in the wood, that wing alone; in the open the ranks are as they were. Those who come to the bayonet close up before the enemy. The wood is reckoned before the army, so the fallen do not lie under the torn ranks. How far each strays is ours and is signed so. Note and pictures: `audit/2026-12-29/l115-torn.md`. Nothing removed.
 - **v375 (29 Dec 2026): ChronoGlobe — LAB-11, the glass of 1752 seen close** (lane LAB, Claude; the coordinator's four remarks on the film; code `2b691e5e`, docs `73220f49`). The resting hands lie
   farther on the stone, in their sleeves; the hearth's stone has a grain, pores and hair cracks of its own near the eye, the cauldron its scale (`finish.ts`, only at the hearth); the word of
   the heat waits for the opening words to go and keeps out of the corners; when the third piece is in, the tongs are laid down, the eyes go down to the mosaic and light falls on it.
