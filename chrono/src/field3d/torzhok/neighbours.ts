@@ -180,9 +180,9 @@ export function yardDog(root:T.Group){
   });
   root.add(dog);
   return (t:number,c:number)=>{
-    const run=ease(7.1,8.48,t)*(1-ease(10.2,11.83,t));
-    dog.position.set(track(t,[[7,-1.053],[11.9,-4.89],[18,-6.417]]),.014+.045*run*Math.abs(Math.sin(c*7)),track(t,[[7,11.729],[12,8.15],[18,7.8]]));
-    dog.rotation.y=-.13-2.16*ease(7,8.21,t)+.36*ease(12,14,t);
+    const run=1-ease(10.2,11.83,t);
+    dog.position.set(track(t,[[0,1.84],[3.6,.87],[6,-.764],[7,-1.053],[11.9,-4.89],[18,-6.417]]),.014+.101*(ease(.88,1.32,t)-ease(4.11,4.49,t))+.045*run*Math.abs(Math.sin(c*7)),track(t,[[0,28.36],[3.1,21.54],[5,16.32],[7,11.729],[12,8.15],[18,7.8]]));
+    dog.rotation.y=-3+.354*ease(.51,4.13,t)+.24*ease(7,8.21,t)+.59*ease(12,14,t);
     face.position.set(0,.709+.016*Math.sin(3*c),.359);
     face.rotation.set(-.18+.139*Math.sin(5.17*c),.37*Math.sin(c),.113*Math.cos(2*c));
     brush.rotation.y=.456*Math.sin(9*c);

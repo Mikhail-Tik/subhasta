@@ -14,7 +14,7 @@ export function welcome(root: T.Group, assets: Wardrobe, air: Air, eye: T.Vector
   root.add(front);
   house(front, assets);
   evening(root, air);
-  town(root, assets);
+  town(root, assets, air.time);
   vapours(root, air);
   const lamps:T.PointLight[]=[];
   for (const [x, y, z, power, radius] of [[1.18, 2.98, -3.96, 8, 6], [-2.21, 1.55, -5.08, 2, 3], [.08, 1.76, -6.5, 12, 6], [-3.12, 2.38, .47, 6, 4.3], [-.51, 1.86, -2.33, 3.75, 3.1]]) {

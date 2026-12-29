@@ -52,6 +52,11 @@ function flap(master:Actor) {
 export function meeting(c:Cast) {
   const hat=takeOff(c.driver.body.man.parent!,c.driver.body);
   const lead=new T.Vector3(), loose=flap(c.master);
+  // Lift the stirrup leather, shorten it, settle the iron and step aside.
+  const tack=new Batch();
+  tack.line([[0,0,0],[.068,-.084,.069],[.124,-.192,.013],[.026,-.331,-.081]],.012,0x4b2b1e);
+  tack.line([[.016,-.33,-.081],[.012,-.418,-.161],[.02,-.48,-.139],[.024,-.481,-.039],[.027,-.408,-.006],[.016,-.33,-.081]],.009,0x9c8557);
+  const leather=tack.finish(c.driver.body.man.parent!,undefined,false);
   const jacket=c.master.hem, skirt=jacket.geometry.attributes.position;
   const standing=skirt.array.slice();
   let lastSeat=0, driver=0, master=0;
@@ -67,7 +72,7 @@ export function meeting(c:Cast) {
     const writing=sit*(.33+.67*ease(57,59.82,t))*(1-ease(-.05,.56,news.battle))*
       (1-.86*(ease(.08,.63,news.answer)-ease(1.38,2.46,news.answer)));
     const call=(ease(-.43,.61,news.call)-ease(3.16,4.63,news.call))*(1-ease(64,66,t));
-    const run=fresh&&!keeper?ease(78.8,80.29,t)*(1-ease(82.67,84.76,t)):keeper ? .55*(ease(24.67,26.51,t)-ease(29,30.6,t)+ease(34,35.1,t)-ease(37.41,38.1,t))+ease(15.7,16.7,t)*(1-ease(20.8,22,t))+ease(38.3,40.2,t)*(1-ease(54.1,55.6,t)):
+    const run=fresh&&!keeper?ease(78.8,80.29,t)*(1-ease(82.67,84.76,t))+.647*(ease(66,69,t)-ease(72.48,74,t)):keeper ? .55*(ease(24.67,26.51,t)-ease(29,30.6,t)+ease(34,35.1,t)-ease(37.41,38.1,t))+ease(15.7,16.7,t)*(1-ease(20.8,22,t))+ease(38.3,40.2,t)*(1-ease(54.1,55.6,t)):
       ease(15.97,17.21,t)*(1-ease(21.43,22.37,t))+.63*ease(22.56,23.15,t)*(1-ease(24.6,25.7,t))+ease(34.4,36.5,t)*(1-ease(47,49.8,t));
     const phase=(t-22)*(keeper?6.33:8.3)+.8;
     const sw=Math.sin(phase)*run;
@@ -107,8 +112,8 @@ export function meeting(c:Cast) {
       man.rotation.y=track(t,[[15,2.88],[17,.6],[22,actor.yaw],[25.3,.58],[34,.58],[36,-1.15],[39,-1.57],[42,-.71],[49,-.29]]);
     }
     if(fresh&&!keeper){
-      man.position.set(track(t,[[64,-2.29],[69,-2.09],[74,-2.096],[78,-2.17],[81,-2.62],[84,-3.38]]),.023+.032*run*(1-Math.cos(phase*2)),track(t,[[64,.037],[71,.77],[74,.86],[79,.826],[84,2.64]]));
-      man.rotation.y=track(t,[[64,1.35],[72,2.14],[77,1.72],[80,1.57],[84,.41]]);
+      man.position.set(track(t,[[64,-2.29],[69,-1.89],[71,-1.24],[72.5,-.62],[74,-.461],[75.5,-.649],[78,-.695],[81,-1.14],[84,-2.61]]),.023+.032*run*(1-Math.cos(phase*2)),track(t,[[64,.037],[69,.91],[71,1.98],[72.5,1.74],[74,1.075],[75.5,.87],[79,1.37],[84,2.64]]));
+      man.rotation.y=track(t,[[64,1.35],[69,1.29],[71,1.85],[72,3.41],[73.9,4.01],[77,4.24],[80,5.67],[84,6.64]]);
     }
     const yaw=Math.atan2(eye.x-man.position.x,eye.z-man.position.z)-man.rotation.y;
     const turn=clamp(Math.atan2(Math.sin(yaw),Math.cos(yaw)),-1.37,1.37)*listening;
@@ -160,6 +165,7 @@ export function meeting(c:Cast) {
     man.updateMatrixWorld(true);
     if(keeper)signOfCross(r,news,t,lead);
     if(!keeper){
+      leather.visible=fresh&&t>72.25&&t<80.79;
       grip(r,'R',.74+.355*ease(26.4,29.4,t));
       if(hold>0){
         const settle=1-news.pause;
@@ -168,8 +174,13 @@ export function meeting(c:Cast) {
       }
       if(fresh){
         const tighten=.06*Math.cos(4.55*clock),release=1-ease(77.09,79.76,t);
-        reach(r,'R',lead.set(-1.654,1.325+tighten,.994),release);
-        reach(r,'L',lead.set(-1.698,1.177-tighten,.435),release);
+        const near=ease(72.1,73.85,t);
+        reach(r,'R',lead.set(-1.048,1.372+tighten,.986),release*near);
+        reach(r,'L',lead.set(-1.063,1.225-tighten,.579),release*near);
+        leather.position.set(-1.059,1.429,.434);
+        leather.rotation.set(-.276+tighten*release*2.9,-.212,.13*release);
+        leather.scale.set(near,near*(1-.773*ease(76.4,78.53,t)),near);
+        leather.position.x-=.42*ease(77.97,80.79,t);
       }
     }
     if(keeper&&sit>0){

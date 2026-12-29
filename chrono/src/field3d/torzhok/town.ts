@@ -6,7 +6,7 @@ import { Batch, type Point } from './work';
 
 // The two banks and receding streets are compressed into the opening of
 // the service gate. Glushkov, plate facing p. 116, not a surveyed skyline.
-export function town(root: T.Group, assets: Wardrobe) {
+export function town(root: T.Group, assets: Wardrobe, hour:{value:number}) {
   const rnd = dice(484), stone = new Batch(), lights = new Batch();
   const pale = 0xe5d8b9, tin = 0x475851, dark = 0x40342a, gold = 0xd6ae5c;
   const domes = (x: number, y: number, z: number, r: number, h: number, c: number)=> {
@@ -56,6 +56,30 @@ export function town(root: T.Group, assets: Wardrobe) {
       stone.box([x+s*(w*.5-.12), y+h*.5, z+2.5], [.23, h, .12], pale);
     }
     const brownTrim = 0x876c53;
+    // Close the gables on the return view and put windows on the
+    // street side. The lane faces south, the western row faces east.
+    if(z>0){
+      for(const side of [-1,1]){
+        for(let j=0;j<8;j++)stone.box([x+side*w*.499,y+h+.102+j*.204,z],[.111,.209,5.21-j*.63],c);
+        if(x< -17&&side===1){
+          for(let j=0;j<3;j++){
+            const a=x+.5*w;
+            stone.box([a,y+h-1.39,z+j*1.42-1.45],[.18,1.46,1.12],brownTrim);
+            (j===1?lights:stone).box([a+.097,y+h-1.37,z+j*1.42-1.45],[.092,1.16,.857],dark);
+            stone.box([a+.14,y+h-1.37,z+j*1.42-1.45],[.05,1.23,.049],pale);
+          }
+        }
+      }
+      for(let j=0;j<5;j++){
+        const a=x+(j-2)*w/5;
+        stone.box([a,y+h-1.317,z-2.52],[.974,1.294,.111],0xba965e);
+        (j%3?stone:lights).box([a,y+h-1.304,z-2.57],[.751,1.072,.108],dark);
+        stone.box([a,y+h-1.305,z-2.637],[.061,1.156,.046],pale);
+        stone.box([a,y+h-1.182,z-2.624],[.789,.065,.051],pale);
+        stone.box([a,y+h-.642,z-2.65],[1.135,.112,.32],brownTrim);
+      }
+      for(let j=0;j<3;j++)stone.box([x,y+h-.17*j,z-2.57],[w+.19,.091,.16],brownTrim);
+    }
     stone.box([x+w*.33, y+h+1.3, z], [.49, 2.7, .6], 0xab826b);
     stone.box([x+w*.33, y+h+2.54, z], [.64, .176, .76], brownTrim);
     stone.box([x, y+h-.083, z+2.52], [w+.24, .17, .24], brownTrim);
@@ -134,8 +158,36 @@ export function town(root: T.Group, assets: Wardrobe) {
     const x = -23+rnd()*10, y = 9+3*rnd(), z = -28+6*rnd();
     stone.line([[x-.3, y+.14, z], [x-.19, y+.153, z], [x, y, z], [x+.16, y+.09, z], [x+.29, y+.05, z]], .018, 0x2b2823, 8);
   }
+  // Continue the road behind the viewer on arrival. On departure we see
+  // roofs falling away towards a bend rather than the end of the set.
+  for(let i=0;i<12;i++){
+    const x=i*8.4-53;
+    house(x,0,50+3.1*Math.cos(i),7.85,3.2+3*rnd());
+    house(x-1,2,65+6*rnd(),9,5+rnd()*3);
+    house(-27.4-i*.21,0,3+i*5,6.86,3.54+1.37*Math.cos(i*1.7));
+  }
+  church(14,0,77,.81,false);
+  church(20,0,74,.72,true);
+  for(let i=0;i<6;i++){
+    const x=i%2?-5.84:8.63;
+    house(x,0,40+5.29*Math.floor(i/2),7.9,3.16+1.8*rnd());
+  }
+  stone.box([0,-.157,46],[24,.29,24],0x644330);
   stone.finish(root, new T.MeshLambertMaterial({ vertexColors:true, color:0xa6a393 }), false);
-  lights.finish(root, new T.MeshBasicMaterial({vertexColors:true, color:new T.Color(7.3, 4.9, 2.1)}), false);
+  const panes=lights.finish(root,new T.MeshBasicMaterial({vertexColors:true}),false);
+  const p=panes.geometry.attributes.position;
+  const after=new Float32Array(p.count);
+  for(let i=0;i<p.count;i+=24){
+    // Same time on both sides of one window. Leave some houses asleep.
+    after.fill(rnd()>.29?5+54*rnd():-1,i,i+24);
+  }
+  panes.geometry.setAttribute('after',new T.BufferAttribute(after,1));
+  panes.material.onBeforeCompile=s=>{
+    s.uniforms.hour=hour;
+    s.vertexShader='uniform float hour;attribute float after;\n'+s.vertexShader.replace('#include <color_vertex>',`
+      #include <color_vertex>
+      vColor.rgb=mix(vColor.rgb*.87,vec3(1.048,.498,.124),smoothstep(after,after+.71,hour));`);
+  };
   trees(root);
 }
 
@@ -168,6 +220,7 @@ function trees(root: T.Group) {
     }
   };
   for (const [x, y, z, height] of [[-13.2, 0, -7.1, 8.41], [-16.45, 0, -13, 4.32], [-4.3, 0, -9, 3.35], [5.33, 0, -8.21, 7.2], [8.32, 0, -6.1, 5.67],
+    [-21.7,0,7.9,6.39],[-17.92,0,12.13,7.82],[-19.6,0,-2.91,5.87],[-4.06,0,39.4,7.18],[6.94,0,42.33,8.61],[7.5,0,29,4.91],
     ...Array.from({length:31}, ()=>[-64+rnd()*112, 3+rnd()*6, -39-rnd()*33, 4+6*rnd()])]) {
     const view = (x+3.05)/(2.26-z);
     const h = z< -30 && view>-.84 && view<-.39 ? height*.37 : height;
@@ -185,5 +238,5 @@ function trees(root: T.Group) {
   geo.setAttribute('position', new T.Float32BufferAttribute(leaves, 3));
   geo.setAttribute('color', new T.Float32BufferAttribute(tones, 3));
   geo.setAttribute('uv', new T.Float32BufferAttribute(tex, 2));
-  root.add(new T.Mesh(geo, new T.MeshBasicMaterial({vertexColors:true, map:mask, alphaTest:.34})));
+  root.add(new T.Mesh(geo, new T.MeshBasicMaterial({vertexColors:true, map:mask, alphaTest:.34,side:T.DoubleSide})));
 }

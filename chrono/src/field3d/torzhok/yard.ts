@@ -12,7 +12,7 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
     map:maps.earth, normalMap:maps['earth-NR'], roughness:.88, normalScale:new T.Vector2(.165, .165)
   });
   ground.onBeforeCompile = s => {
-    Object.assign(s.uniforms, {feet:{value:feet}, mud:{value:maps['earth-H']}, grain:air.grain});
+    Object.assign(s.uniforms, {feet:{value:feet}, mud:{value:maps['earth-H']}, grain:air.grain, yardHour:air.time});
     s.vertexShader = 'varying vec2 yard;\n'+s.vertexShader.replace('#include <begin_vertex>', `
       #include <begin_vertex>
       yard=position.xz;
@@ -24,6 +24,7 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
       varying vec2 yard;
       uniform sampler2D grain, mud;
       uniform vec3 feet[4];
+      uniform float yardHour;
       float noiseAt(vec2 p){return texture2D(grain,p/256.).r;}
       float spot(vec2 p, vec2 centre, vec2 size){
         vec2 v=(p-centre)/size;
@@ -46,11 +47,13 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
         float n=noiseAt(2.3*p)*.49+.28*noiseAt(p*7.)+.14*noiseAt(19.*p)+.09*noiseAt(78.*p);
         float u=p.x+4.1+.12*p.y-.067*p.y*p.y+.09*(n-.5);
         float v=p.y+2.24-.32*p.x+1.4*sin(.47*p.x)+.14*n;
-        float rut=max(track(u),track(v));
+        float rut=max(max(track(u),track(v)),track(p.x-.16*p.y+1.7+.35*cos(p.y*.7)+.06*n));
         float print=max(shoe(vec2(u-.07,p.y)),shoe(vec2(p.x+1.9+.12*p.y,p.y+.18)));
         float low=.52*spot(p,vec2(-.13,-1.96),vec2(1.54,.71))+.4*spot(p,vec2(-5.4,-1.33),vec2(1.23,.86))
           +.42*spot(p,vec2(-1.01,-.55),vec2(1.25,.86))+.4*spot(p,vec2(-3.4,-3.1),vec2(.95,1.73));
-        float level=low+.49*n+.13*rut-.28*silt-.043;
+        float dust=spot(p,vec2(-.19,-3.81),vec2(3.39,.89))+.82*spot(p,vec2(2.68,-3.64),vec2(2.4,1.64));
+        low+=.44*spot(p,vec2(-2.66,-1.25),vec2(.673,1.16))+.53*spot(p,vec2(-.56,5.74),vec2(1.96,.79));
+        float level=low+.58*n+.206*rut-.244*silt-.081-.43*dust;
         float wet=smoothstep(.095,.34,level);
         float pool=smoothstep(.307,.51,level+.043*(n-.5));
         float shade=1.-.64*spot(p,(feet[2].xz+feet[3].xz)*.5,vec2(.4,.38))-.75*spot(p,(feet[0].xz+feet[1].xz)*.5,vec2(.39,.5))
@@ -67,8 +70,8 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
           contact*=1.-.99*spot(p,anchor,vec2(.125,.215)+blur*.23)*exp(-3.*max(0.,blur-.12));
           contact*=1.-.54*spot(p,anchor+vec2(.36,.11),vec2(.61,.19));
         }
-        vec3 dirt=diffuseColor.rgb*vec3(.27,.215,.174)*(.36+.84*n);
-        diffuseColor.rgb=dirt*(1.-.45*rut)*(1.-.72*print)*mix(1.24,.34,wet)*shade;
+        vec3 dirt=diffuseColor.rgb*vec3(.363,.309,.246)*(.31+.87*n)+vec3(.041,.026,.015)*max(.0,.23+1.53*dust-.57*wet);
+        diffuseColor.rgb=dirt*(1.-.55*rut)*(1.-.85*print)*mix(1.34,.46,wet)*shade;
       `).replace('#include <roughnessmap_fragment>', `
         float roughnessFactor=mix(.96,.69,wet)-.14*pool;
       `).replace('#include <normal_fragment_maps>', `
@@ -78,10 +81,14 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
         vec3 r=reflect(normalize(vec3(p.x,.0,p.y)-cameraPosition),vec3(0.,1.,0.));
         vec2 q=cameraPosition.xy+(cameraPosition.z+5.5)*r.xy/max(.01,-r.z);
         q+=vec2(.11*(silt-.45),.27*(n-.5));
-        float glow=spot(q,vec2(2.11,3.98),vec2(.63,1.88));
+        float glow=spot(q,vec2(1.19,3.34),vec2(.83,1.53));
         vec3 reflected=mix(vec3(.045,.036,.024),vec3(.12,.13,.145),smoothstep(3.6,4.6,-q.x+.5*n));
-        reflected+=vec3(1.01,.49,.118)*(glow+.31*spot(q,vec2(-2.2,1.64),vec2(.63,1.01)));
-        outgoingLight=contact*mix(outgoingLight,reflected*(.54+.53*n)*shade,pool*.78);
+        float shape=spot(q,vec2(-2.2,1.64),vec2(.86,.91));
+        float pass=1.-.74*spot(vec2(mod(yardHour+2.5,13.),0.),vec2(1.27,0.),vec2(.45,1.));
+        reflected+=vec3(1.04,.47,.118)*(glow+.96*shape*pass);
+        if(r.z>-.001)reflected=mix(vec3(.19,.202,.24),vec3(.073,.069,.058),abs(r.y));
+        outgoingLight+=vec3(.104,.041,.006)*spot(p,vec2(-2.215,-3.49),vec2(.86,2.57))*pass*(.37+.67*wet);
+        outgoingLight=contact*mix(outgoingLight,reflected*(.54+.53*n)*shade,pool*.843);
         #include <opaque_fragment>
       `);
   };
@@ -103,6 +110,20 @@ export function yard(root: T.Group, assets: Wardrobe, air: Air, feet: T.Vector3[
   for (let i = 0;i<42;i++) {
     const w = .032+.043*rnd();
     b.oval([(i%2 ? -5.9 : .89)+.45*rnd(), .019+rnd()*.035, -2.75+.37*rnd()], [w, w*.72, w*.89], i%3?0x392815:0x4c3c24);
+  }
+  for(const [x,z] of [[-4.535,-.76],[-.17,1.854],[1.637,-2.45],[-4.814,1.63]]){
+    for(let j=0;j<15;j++){
+      const w=.028+.044*rnd(), a=rnd()*6.28, r=.236*rnd();
+      b.oval([x+r*Math.cos(a),.023+.043*rnd(),z+r*Math.sin(a)],[w,.826*w,.748*w],j%3?0x463218:0x2e2315);
+    }
+  }
+  for(let i=0;i<6;i++){
+    const z=-2.56+i*.267,x=-.093-i*.13;
+    b.box([x,.034,z],[1.403-.29*rnd(),.064,.223],i%3?0x644831:0x816044,[.072*rnd(),-.274+.062*rnd(),.013]);
+    for(let j=0;j<13;j++){
+      const offset=rnd()-.48;
+      b.box([x+offset,.069,z+offset*.26+.137*(rnd()-.5)],[.123,.007,.007],j%3?0x473222:0x977657,[0,-.252,0]);
+    }
   }
   b.finish(root, undefined, false);
 }

@@ -1,8 +1,10 @@
 import * as T from 'three';
 import type { Wardrobe } from '../courier/skins';
+import { person } from '../courier/portrait';
+import { stride, follow } from './meet';
 import { dice } from '../courier/air';
 import { Batch } from './work';
-import { ease, track } from './route';
+import { ease, track, sight } from './route';
 
 // The small wooden crossing spans a drainage channel on the approach.
 // It is distinct from the town bridge seen through the service gate.
@@ -27,13 +29,16 @@ export function approach(root:T.Group, assets:Wardrobe) {
     for(let i=0;i<110;i++){
       const z=14.54+i*.211, x=s*(3.04+.004*(z-15)**2)+.086*(z-15);
       const h=1.92+.31*rnd();
-      board.box([x,h/2,z],[.106,h,.207],dye(),[.011*rnd(),.018*rnd(),.04*rnd()-.02]);
+      board.box([x,h/2,z],[.106,h,((s<0&&Math.abs(z-28.21)<.558)||(s>0&&Math.abs(z-30.05)<.603))?.175:.207],dye(),[.011*rnd(),.018*rnd(),.04*rnd()-.02]);
       if(!(i%23))board.stick([x,0,z],[x+.1,2.56,z],.141,0x423328);
     }
     for(let i=0;i<4;i++){
       const z=17.5+i*6.64, x=s*6.622+1.4,h=3.1+1.12*rnd();
       for(let j=0;j<h/.244;j++)board.stick([x,.11+j*.244,z-2.92],[x,.11+j*.244,z+2.92],.144,dye(),.133);
       board.box([x+2.76*s,h+.84,z],[6.81,.31,6.63],0x43342b,[0,0,.29*s]);
+      // Neither end of the roof should appear to hang in the air.
+      for(const k of [-1,1])board.box([x+2.86*s,h*.51,z+k*2.83],[5.42,h, .183],dye());
+      board.box([x+2.84*s,h*.524,z],[5.48,h*.98,5.62],dye());
       const a=x-.15*s;
       for(let j=0;j<3;j++){
         board.box([a,1.94,z+j-1],[.074,1.11,.87],0x39261c);
@@ -75,6 +80,16 @@ export function approach(root:T.Group, assets:Wardrobe) {
     board.stick([x,0,3.41],[x,2.611,3.41],.113,0x513723);
     board.stick([x,1.677,3.41],[x+.55,2.55,3.41],.064,dye());
   }
+  // Posts and tie-beams of the shed seen over the gate from the yard.
+  for(const s of [-1,1]){
+    for(const z of [6.03,9.74,13.32]){
+      board.stick([s*6.43,0,z],[s*6.43,2.953,z],.13,0x57331f);
+      board.stick([s*6.43,2.037,z],[s*6.983,2.801,z],.076,0x674127);
+    }
+    board.box([s*9.65,2.679,9.784],[6.93,.21,8.01],0x504033,[0,0,-s*.079]);
+    board.stick([s*6.43,2.787,5.846],[s*6.43,2.787,13.53],.137,0x52331e);
+    board.box([s*9.65,1.54,13.43],[6.41,2.24,.166],0x442f1f);
+  }
   const leaves=[-1,1].map(s=>{
     const b=new Batch(true);
     for(let i=0;i<14;i++){
@@ -91,7 +106,48 @@ export function approach(root:T.Group, assets:Wardrobe) {
     leaf.position.set(s*2.333,.02,14.742);
     return leaf;
   });
+  const street=new Batch();
+  for(const [s,z0] of [[-1,27.61],[1,29.57],[-1,19.51],[1,32.37]]){
+    const x=s*(3.04+.004*(z0-15)**2)+.086*(z0-15);
+    for(let i=0;i<6;i++){
+      const z=z0+i*.213;
+      street.box([x+s*.339,1.01,z],[.041,1.58,.194],i%2?0xf49432:0xfec062);
+    }
+    board.box([x+s*.436,1.037,z0+.63],[.065,1.96,1.57],0x524236);
+  }
+  street.finish(root,new T.MeshBasicMaterial({vertexColors:true,color:new T.Color(2.7,1.57,.74)}),false);
+  const coming=[4,7].map((id,i)=>{
+    const walker=person(assets,id,'cap',i?0x624534:0x72694f,i?0x323e46:0x493e35);
+    walker.man.scale.setScalar(i?.948:1.047);
+    for(const bone of Object.values(walker.bones))bone.castShadow=false;
+    root.add(walker.man);
+    return walker;
+  });
+  const knot=new Batch(),eye=new T.Vector3();
+  knot.oval([.198,.474,.047],[.154,.257,.141],0x806143);
+  knot.line([[.171,.636,.051],[.202,.748,.045],[.248,.628,.061]],.012,0x483225,13);
+  for(let i=0;i<12;i++){
+    const a=i*.524;
+    knot.line([[.164,.663,.041],[.195+.158*Math.sin(a),.438,.044+.146*Math.cos(a)],[.189,.238,.048]],.006,0x4c3324,7);
+  }
+  coming[0].attach('handL',knot.finish(new T.Group(),undefined,false));
   const dirt=new T.MeshStandardMaterial({vertexColors:true,map:assets.maps.earth,normalMap:assets.maps['earth-NR'],normalScale:new T.Vector2(.25,.25),roughness:.81});
+  dirt.onBeforeCompile=s=>{
+    s.vertexShader='varying vec3 road;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nroad=position;');
+    s.fragmentShader='varying vec3 road;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+      vec2 uv=road.xz;
+      float w=texture2D(map,uv*.32).r;
+      vec2 ab=(uv-vec2(-.4,29.44))*vec2(.89,.558);
+      vec2 bc=(uv-vec2(.58,16.57))*vec2(.77,1.63);
+      vec2 de=(uv-vec2(-1.64,31.23))*vec2(1.46,1.009);
+      float d=min(min(dot(ab,ab),dot(bc,bc)),dot(de,de));
+      float wet=(1.-smoothstep(.69,1.16,d+(w-.12)*1.54))*step(14.59,uv.y);
+      float ray=sin(uv.y*4.3+.2*w)*.027+sin(uv.y*7.2)*.022;
+      vec3 sky=mix(vec3(.063,.057,.046),vec3(.392,.363,.289)+ray,smoothstep(.27,.75,1.-abs(uv.x-.6)*.47+w*.2));
+      outgoingLight=mix(outgoingLight*1.29,sky*(.86+w*.165),wet*.822);
+      outgoingLight+=vec3(.29,.089,.009)*exp(-dot((uv-vec2(-2.56,28.13))*vec2(.981,1.61),(uv-vec2(-2.56,28.13))*vec2(.981,1.61)));
+      #include <opaque_fragment>`);
+  };
   const trail=earth.finish(root,dirt,false);
   const p=trail.geometry.attributes.position,uv=trail.geometry.attributes.uv;
   for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)*.44,p.getZ(i)*.44);
@@ -107,12 +163,31 @@ export function approach(root:T.Group, assets:Wardrobe) {
   silhouette.oval([0,0,0],[.08,.119,.077],0x513224);
   silhouette.oval([0,-.239,0],[.17,.198,.082],0x433b29);
   const watcher=silhouette.finish(root,undefined,false);
-  return (t:number)=>{
+  return (t:number,clock:number)=>{
+    const look=sight(t);
+    eye.set(look.cx,look.cy,look.cz);
+    coming.forEach((r,i)=>{
+      r.man.visible=t<10.9||t>81;
+      if(!r.man.visible)return;
+      const d=t>81?Math.max(0,t-81):t,u=d*6.28+i*1.64;
+      const z=t>81?35.75-d*.76+4*i:(i?21.11:26.83)+1.18*d;
+      const x=t>81?(i?-1.18:2.42):i?2.517:-1.94-.337*ease(0,3.1,d);
+      r.man.position.set(x,.021+(z>18.38&&z<25.38?.104:0)+.021*Math.abs(Math.cos(u)),z);
+      r.man.rotation.y=t>81?Math.PI+.055:.035+.119*Math.sin(u);
+      const lean=i?.208:.118;
+      stride(r,u,.87);
+      r.turn('spine',lean,.11*Math.sin(u));
+      r.turn('armL',i?-.67:-.261);r.turn('armR',-.49);
+      r.turn('upperL',i?.282*Math.sin(u):-.075,0,.22);
+      r.turn('upperR',-.32*Math.sin(u),0,-.148);
+      follow(r,eye,lean,.87*ease(1.18,4.1,Math.abs(eye.z-z)),clock);
+    });
     leaves[0].rotation.y=.537+.894*ease(5.26,8.84,t);
     leaves[1].rotation.y=-.424-.96*ease(5.94,9.41,t);
     cloth.scale.x=track(t,[[8,1],[12,.93],[14.3,.29],[16,.085],[17,.013]]);
-    watcher.position.set(-2.04-.174*ease(13,15,t),1.771,-5.425);
-    watcher.visible=t>12.91 && t<17.4;
-    watcher.scale.setScalar(ease(12.91,14.1,t)*(1-ease(16.2,17.4,t)));
+    const drift=(clock+2.5)%13;
+    watcher.position.set(t<17.4?-2.04-.174*ease(13,15,t):-2.95+.583*drift,1.772+.019*Math.sin(12*clock),-5.424);
+    watcher.visible=t>12.91 && (t<17.4||drift<2.63);
+    watcher.scale.setScalar(t<17.4?ease(12.91,14.1,t)*(1-ease(16.2,17.4,t)):ease(0,.51,drift)*(1-ease(2.05,2.63,drift)));
   };
 }

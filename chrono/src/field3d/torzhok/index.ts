@@ -155,14 +155,14 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
           if(lead&&workers)lead(reaction.work,bit=>workers.work(t,reaction.work,eye,bit));
         }
         workers?.home(t,clock,eye,reaction);
-        gate(t);
+        gate(t,clock);
         meet(t,clock,eye,trip.speaking,focus,reaction);
         faces?.(clock,voice);
         move(t,clock,pat,camera,third);
         if(mist) {
           mist.position.set(0,1.44,-1.376).applyMatrix4(horse.mesh.material.uniforms.neck.value).applyMatrix4(horse.mesh.matrixWorld);
           mist.quaternion.copy(pair.quaternion);
-          mist.material.uniforms.power.value=.056+.263*ease(20,26,t);
+          mist.material.uniforms.power.value=.091+.388*ease(20,26,t);
         }
         trip.aim(camera);
         if(offset){

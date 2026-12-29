@@ -40,7 +40,7 @@ export function vapours(root: T.Group, air: Air) {
   for (const [x, y, z] of [[-2.96, 5.68, -9.4], [-13, 5.2, -22], [-23, 8, -44], [5, 5, -15]]) {
     for (let i = 0;i<26;i++) {
       const k = i/26, r = .46+3.54*k;
-      puff([x-5*k*k+.18*Math.sin(11*k)+.26*k*Math.sin(29*k), y+3.9*k, z], r*1.35, r, 0x535059, .45*(1-k));
+      puff([x-5*k*k+.18*Math.sin(11*k)+.26*k*Math.sin(29*k), y+3.9*k, z], r*1.35, r, 0x786761, .52*(1-k));
     }
   }
   for (let j = 0;j<20;j++) puff([-16+rnd()*22, 1+rnd()*2, -23-rnd()*26], 13, 2.1, 0xc0c0ae, .052);
@@ -61,7 +61,12 @@ export function vapours(root: T.Group, air: Air) {
       attribute vec3 centre,tone; attribute vec4 size;
       varying vec4 hue; varying vec2 drift; varying vec3 pos;
       void main(){
-        vec4 q=modelViewMatrix*vec4(centre,1.);
+        vec3 at=centre;
+        if(size.w<.5 && centre.y>4.9){
+          at.x-=.36*sin(time*1.13-centre.y*2.)*smoothstep(5.64,7.47,centre.y);
+          at.y+=.16*sin(time*1.35-centre.y*.49);
+        }
+        vec4 q=modelViewMatrix*vec4(at,1.);
         q.xy+=position.xy*size.xy;
         pos=vec3(position.xy,size.w);
         drift=centre.xy*2.93+vec2(.25,-.47)*time;
