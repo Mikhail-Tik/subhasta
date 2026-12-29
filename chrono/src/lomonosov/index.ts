@@ -215,10 +215,10 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     const dt = last ? Math.min(.1, (now - last) / 1000) : 0;
     last = now;
     if (still || away) return;
-    tick(dt); draw(dt);
-    /* a weak machine draws fewer points, not fewer pictures */
+    /* a weak machine draws fewer points, not fewer pictures; the size changes before the drawing: a canvas sized after it stays empty for a frame */
     if (dt > 0) { slow += dt; count++; }
     if (count === 45) { const ms = slow / count * 1000; count = slow = 0; if (ms > 24 && ratio > .62) { ratio *= .84; resize(); } }
+    tick(dt); draw(dt);
   });
   return {
     /** the viewer has stood up: the table waits as it was left */
