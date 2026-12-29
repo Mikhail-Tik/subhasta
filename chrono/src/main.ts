@@ -1898,7 +1898,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* ───────── a school subject over the globe (src/subjects, board SCI-2): its page asks the globe to turn, comes down to a scene
      through the page's own dive and haze, and the scene stands over the page as the laboratory of a ladder does (`lab`) ───────── */
   let school: Subjects | null = null, schoolAsk: Promise<Subjects> | null = null;
-  const quietFor = (id: string): void => { if (id) { if (descent) stopSpusk(); wantPlay = false; clock.pause(); dock.close(); closeSpot(); closeScene(); } };
+  const quietFor = (id: string): void => { if (id) { if (descent) stopSpusk(); stage.descent = true; wantPlay = false; clock.pause(); dock.close(); closeSpot(); closeScene(); } };
   const readySchool = (): Promise<Subjects> => (schoolAsk ??= import('./subjects').then(({ subjects }) => (school = subjects({
     host: rail.parentElement!,
     fly: (p) => { stage.release(); stage.flyFree(...p); dirty = true; },
@@ -1914,7 +1914,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     gave: labLeave,
     rise: (at, p) => { if (!still()) stage.riseFrom(at[0], at[1]); stage.flyFree(...p); dirty = true; },
     address: relink,
-    mark: (id) => { picker.subject(id); if (!id) { stage.leaveFree(); relink('#' + ix.chapters[clock.frame.chapterIndex]!.id); dirty = true; } },
+    mark: (id) => { picker.subject(id); if (!id) { stage.descent = false; stage.leaveFree(); relink('#' + ix.chapters[clock.frame.chapterIndex]!.id); dirty = true; } },
   })), (e: unknown) => { schoolAsk = null; throw e; }));
   /** a subject's own address: `#chemistry`, or `#chemistry-copper` straight to its table; true when it was one */
   const schoolAt = (hash: string): boolean => {

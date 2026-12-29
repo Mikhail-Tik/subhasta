@@ -81,6 +81,7 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], bundles
   school.className = 'cg-switch-subjects';
   school.setAttribute('role', 'group');
   school.setAttribute('aria-label', 'Предметы');
+  school.dataset.keepout = '';
   for (const s of subjects.list) {
     const b = button(school, s.title, `${s.title}: опыты и сцены по времени и по классам`, () => { fold(false); subjects.open(s.id); });
     b.dataset.subject = s.id;

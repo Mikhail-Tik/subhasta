@@ -51,18 +51,18 @@ export function hand(line: string, seed: number, slow = 0): SVGSVGElement {
   const by = (): number => (r = (r * 16807) % 2147483647) / 2147483647 - .5;
   by(); by();
   /* the whole of a hand on a day: its slope, how it climbs, how wide it goes */
-  const lean = by() * 5, climb = by() * .035, wide = 1 + by() * .1;
+  const lean = 5 + by() * 7, climb = by() * .035, wide = 1 + by() * .1;
   const strokes: SVGPathElement[] = [];
   let x = 0;
   for (const { sign, low } of signs(line)) {
     const g = SIGNS[sign];
     if (!g) throw new Error(`the hand has no «${sign}»`);
-    const k = (low ? .56 : 1) * (1 + by() * .08), y = (low ? 56 : 0) + by() * 6 - x * climb, turn = by() * 4;
+    const k = (low ? .56 : 1) * (1 + by() * .13), y = (low ? 56 : 0) + by() * 8 - x * climb, turn = by() * 4;
     for (const d of g[1]) {
       const p = document.createElementNS(NS, 'path');
       p.setAttribute('d', d.replace(/-?\d+(\.\d+)?/g, (n) => (Number(n) + by() * 3).toFixed(1)));
       p.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${turn.toFixed(2)}) skewX(${(-lean).toFixed(2)}) scale(${(k * wide).toFixed(3)},${k.toFixed(3)})`);
-      p.setAttribute('stroke-width', ((6.4 + by() * 1.5) / Math.sqrt(k)).toFixed(2));
+      p.setAttribute('stroke-width', ((5.6 + by() * 1.9) / Math.sqrt(k)).toFixed(2));
       strokes.push(p); svg.append(p);
     }
     x += g[0] * k * wide + (sign === ' ' ? 0 : low ? 5 : 9) + by() * 4;

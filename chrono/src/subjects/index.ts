@@ -188,7 +188,7 @@ export function subjects(ops: SubjectOps): Subjects {
     const mine = ++asked, over = !!inside;
     /* the part is read while the globe comes down */
     const place = t.way === 'sky' ? sky!().then((m) => (host: HTMLElement): Promise<Place> => Promise.resolve(m.lie(host)))
-      : import('../lomonosov').then((m) => (host: HTMLElement): Promise<Place> => m.laboratory(host, { hearth: t.way === 'lab-hearth', up: () => void back(), ...(t.way === 'lab-table' ? { from: { x: 2.6, y: 3.6, z: 1.2, yaw: .94, pitch: -.7 }, seconds: 2.6 } : {}) }));
+      : import('../lomonosov').then((m) => (host: HTMLElement): Promise<Place> => m.laboratory(host, { hearth: t.way === 'lab-hearth', up: () => void back(), ...(t.way === 'lab-table' ? { from: { x: 2.2, y: 2.9, z: .6, yaw: .85, pitch: -.55 }, seconds: 3 } : {}) }));
     place.catch(() => {});
     if (panel && !panel.hidden) {
       const p = panel;

@@ -97,14 +97,18 @@ body:has(.cg-lesson) .cg-switch[data-mode=globe]{visibility:hidden}
 }
 /* the school subjects (src/subjects): beside the cities' pill, in its own glass, over the globe only */
 .cg-switch-subjects{display:none}
-.cg-switch[data-mode=globe] .cg-switch-subjects:not([hidden]){display:flex;gap:6px;position:absolute;top:0;right:calc(100% + 6px)}
+.cg-switch[data-mode=globe] .cg-switch-subjects:not([hidden]){display:flex;flex-direction:column;align-items:flex-end;gap:6px;position:absolute;top:calc(100% + 6px);right:0}
 .cg-switch[data-mode=globe] .cg-switch-subjects button{min-height:39px;padding:0 13px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(9,12,18,.72);color:rgba(242,236,225,.86);
   -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);font:500 13px/1 var(--sans);letter-spacing:0}
 .cg-switch[data-mode=globe] .cg-switch-subjects button:hover{color:#D4AF37}
 .cg-switch[data-mode=globe] .cg-switch-subjects [aria-pressed=true]{color:#D4AF37;border-color:rgba(212,175,55,.45);background:rgba(40,33,16,.8)}
 .cg-switch[data-mode=globe].expanded .cg-switch-subjects{visibility:hidden}
 @media (min-width:961px) and (min-height:551px){
-  .cg-switch[data-mode=globe] .cg-switch-subjects:not([hidden]){right:auto;left:calc(100% + .5rem);gap:.5rem}
+  .cg-switch[data-mode=globe] .cg-switch-subjects:not([hidden]){flex-direction:row;top:0;right:auto;left:calc(100% + .5rem);gap:.5rem}
   .cg-switch[data-mode=globe] .cg-switch-subjects button{height:2.35rem;min-height:0;padding:0 1rem;font-size:max(.8rem,12px)}
   .cg-switch[data-mode=globe] .cg-switch-subjects button:not([aria-pressed=true]){background:rgba(9,12,18,.58)}
+}
+/* on a phone the pills stand under the cities' one, clear of the chapter's title; with a subject open they are the page's own row */
+@media(max-width:959px),(max-height:550px){
+  :root.cg-subject .cg-switch[data-mode=globe] .cg-switch-subjects:not([hidden]){flex-direction:row;top:0;right:calc(100% + 6px)}
 }
