@@ -192,6 +192,10 @@ describe('the Guard artillery in reserve, after Норов', () => {
     const view = readFileSync(join(__dirname, '..', 'src', 'field3d', 'view.ts'), 'utf8');
     expect(view).toContain("const text = line === undefined ? whole : line || (now - this.taleCame < Math.min(10000, Math.max(5000, 2200 + 55 * whole.length)) ? whole : '');");
     expect(view).toContain("if (on) { el.classList.remove('cg-on'); this.taleOff = now; return; }");
+    /* of the stories in the look, the one with a sentence to say just now is turned to and heard out; and the whole of a story is said to a newcomer
+       once for a stay by the scene, not each time the head turns */
+    expect(view).toContain('const speaks = !!q?.line, mine = !!q && q.id === this.taleNow, far = p.d * (2 - ahead) - (mine ? (q!.line === undefined || speaks ? 1.6 : 0.4) : 0) - (speaks ? 1 : 0);');
+    expect(view).toContain('this.taleCame = this.taleMet.has(id) ? -1e9 : now; if (id) this.taleMet.add(id); else this.taleMet.clear();');
   });
 
   it('the scene sounds for one who stands by it, and its card says the sound is a reconstruction', () => {

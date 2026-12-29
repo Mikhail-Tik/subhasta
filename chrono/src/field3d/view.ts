@@ -2039,13 +2039,18 @@ export class FieldView {
     for (const p of people) {
       const ahead = ((p.x - eye.x) * dx + (p.z - eye.z) * dz) / (l * Math.max(0.3, p.d));
       if (ahead < 0.75 || p.d > 12) continue;
-      const q = v.tale(p.id, this.told), far = p.d * (2 - ahead) - (q && q.id === this.taleNow ? 1.6 : 0);
+      const q = v.tale(p.id, this.told);
+      /* the story one is with keeps the screen's foot against a neighbour a little nearer the middle of the look. F-44: of stories told a sentence at
+         a time, the one that has a sentence to say just now is heard out and is turned to before a silent one; a silent one holds on only enough
+         not to flicker */
+      const speaks = !!q?.line, mine = !!q && q.id === this.taleNow, far = p.d * (2 - ahead) - (mine ? (q!.line === undefined || speaks ? 1.6 : 0.4) : 0) - (speaks ? 1 : 0);
       if (q && far < least) { least = far; best = q; }
     }
     const id = best && !this.picked && !this.film ? best.id : '', now = performance.now();
-    if (id !== this.taleNow) { this.taleNow = id; this.taleCame = now; this.byScene(!!id); }
+    if (id !== this.taleNow) { this.taleNow = id; this.taleCame = this.taleMet.has(id) ? -1e9 : now; if (id) this.taleMet.add(id); else this.taleMet.clear(); this.byScene(!!id); }
     /* F-44: a story told a sentence at a time says each at its second and is silent between them; to one who has only just turned to it, and finds it
-       between two sentences, the whole of it is said once, for as long as it takes to read. A story without such lines keeps its whole caption. */
+       between two sentences, the whole of it is said once, for as long as it takes to read — once for each stay by the scene. A story without such
+       lines keeps its whole caption. */
     const whole = id ? best!.tells.text : '', line = id ? best!.line : '';
     const text = line === undefined ? whole : line || (now - this.taleCame < Math.min(10000, Math.max(5000, 2200 + 55 * whole.length)) ? whole : '');
     const on = el.classList.contains('cg-on');
@@ -2054,7 +2059,7 @@ export class FieldView {
     if (on) { el.classList.remove('cg-on'); this.taleOff = now; return; }
     if (text && now - this.taleOff >= 620) { el.textContent = text; this.taleSays = text; el.classList.add('cg-on'); }
   }
-  private readonly taleBox = document.createElement('p'); private taleNow = ''; private taleSays = ''; private taleCame = 0; private taleOff = -1e9;
+  private readonly taleBox = document.createElement('p'); private taleNow = ''; private taleSays = ''; private taleCame = 0; private taleOff = -1e9; private readonly taleMet = new Set<string>();
   /** F-44: what one hears standing by a small scene that sounds (field3d/ranksound.ts, vignettes.ts `sounds`): its men and horses, the steps of
    *  those who walk, a ball rolling in, the guns far off. A reconstruction, synthesised; nothing is made until «Звук» is on. Not in the ranks:
    *  there the ranks' own sound is heard. */
