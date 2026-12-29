@@ -1,0 +1,45 @@
+"""tools/austerlitz/record.py — draws the lying man's sky with the page's own shaders, without a browser: OpenGL ES 3.0 shaders in Mesa's software renderer.
+Every frame is drawn whole, whatever it costs, and the film goes at its true pace; this says nothing about the pace on a graphics card.
+python3 record.py <dump folder> <out: .mp4 or folder of png> [width height] [fps]      (moderngl, numpy, Pillow, ffmpeg)"""
+import json, subprocess, sys, time
+from pathlib import Path
+import moderngl, numpy as np
+from PIL import Image
+src, out = Path(sys.argv[1]), sys.argv[2]
+W, H = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (1920, 1080)
+fps = int(sys.argv[5]) if len(sys.argv) > 5 else 60
+plan = json.loads((src / 'plan.json').read_text()); sh = plan['shaders']
+gl = moderngl.create_context(standalone=True, backend='egl', libgl='libGL.so.1', libegl='libEGL.so.1')
+full = lambda fs: gl.program(vertex_shader=sh['FULL_VS'], fragment_shader=fs)
+tile_p, heap_p, sky_p = full(sh['TILE_FS']), full(sh['HEAP_FS']), full(sh['SKY_FS'])
+near_p = gl.program(vertex_shader=sh['NEAR_VS'], fragment_shader=sh['NEAR_FS'])
+va = {id(p): gl.vertex_array(p, []) for p in (tile_p, heap_p, sky_p)}
+def draw(p): va[id(p)].render(moderngl.TRIANGLES, 3)
+tile = gl.texture((1024, 1024), 4, dtype='f2'); gl.framebuffer([tile]).use(); draw(tile_p)
+tile.build_mipmaps(); tile.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); tile.repeat_x = tile.repeat_y = True
+hw, hh = (W + 1) // 2, (H + 1) // 2
+heaps = gl.texture((hw, hh), 4, dtype='f2'); heaps.filter = (moderngl.LINEAR, moderngl.LINEAR); heaps.repeat_x = heaps.repeat_y = False; hf = gl.framebuffer([heaps])
+pic = gl.texture((W, H), 4); pf = gl.framebuffer([pic])
+buf = gl.buffer((src / 'near.bin').read_bytes()); near = gl.vertex_array(near_p, [(buf, '3f 3f 4f 4f', 'spine', 'along', 'body', 'stuff')])
+def tell(p, u):
+    for k, v in u.items():
+        if k in p: p[k].value = tuple(v) if isinstance(v, list) else v
+film = out.endswith('.mp4')
+if film:
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-vf', 'vflip,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+        '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-aq-mode', '3', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+else: Path(out).mkdir(parents=True, exist_ok=True)
+t0 = time.time()
+for i, u in enumerate(plan['frames']):
+    u = {**u, 'grain': [1 / hw, 1 / hh], 'tall': float(H)}
+    for p in (heap_p, sky_p, near_p): tell(p, u)
+    gl.disable(moderngl.BLEND); tile.use(0); heaps.use(1)
+    heap_p['tile'].value = 0; hf.use(); draw(heap_p)
+    sky_p['tile'].value = 0; sky_p['heaps'].value = 1; pf.use(); draw(sky_p)
+    gl.enable(moderngl.BLEND); gl.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA
+    near.render(moderngl.TRIANGLES)
+    raw = pf.read(components=3)
+    if film: ff.stdin.write(raw)
+    else: Image.frombytes('RGB', (W, H), raw).transpose(Image.FLIP_TOP_BOTTOM).save(f'{out}/{i:04d}.png')
+    if i in (0, 9) or i % 300 == 299: print(i + 1, f'{(time.time() - t0) / (i + 1):.2f} s a frame', flush=True)
+if film: ff.stdin.close(); ff.wait()

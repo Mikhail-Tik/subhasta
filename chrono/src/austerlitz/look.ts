@@ -1,0 +1,95 @@
+/* austerlitz/look.ts — BOARD AU-1: what the man on his back sees at a second, as numbers. No drawing here and no memory: a second and what the viewer does with
+   his eyes give everything the shaders ask for, so the page, the tests and the recording read one and the same sky.
+
+   The hour is told as the sun's: `day` 0 is the morning of the fall, about nine; 1 is the evening, a little before four, when in the novel Napoleon rides over
+   the field. The sun's places are reckoned for 49.13° N, 16.76° E, 2 December 1805, by local mean time (austerlic-bolkonskij.md, section 2). */
+
+export type V3 = [number, number, number];
+const D = Math.PI / 180;
+export const clamp = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
+export const smooth = (a: number, b: number, x: number): number => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const mix = (a: number, b: number, k: number): number => a + (b - a) * k;
+const mix3 = (a: V3, b: V3, k: number): V3 => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
+const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
+const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const norm = (a: V3): V3 => mul(a, 1 / Math.hypot(...a));
+
+/** The sun of that day by the hour of local mean time: height and bearing from the north, degrees (the script's own table, straight between its lines). */
+const SUN: readonly [hour: number, height: number, bearing: number][] = [[7.58, 0, 123], [8, 2.6, 129], [8.5, 6.2, 134], [9, 9.5, 141], [10, 14.8, 154], [11, 18.1, 168], [12, 18.9, 182], [13, 17.2, 196], [14, 13.2, 210], [15, 7.3, 224], [15.5, 3.7, 230], [16.08, 0, 236]];
+export function sunAt(hour: number): { height: number; bearing: number; way: V3 } {
+  const i = clamp(SUN.findIndex((r) => r[0] >= hour), 1, SUN.length - 1), a = SUN[i - 1]!, b = SUN[i]!, k = clamp((hour - a[0]) / (b[0] - a[0]));
+  const height = mix(a[1], b[1], k), bearing = mix(a[2], b[2], k), c = Math.cos(height * D);
+  return { height, bearing, way: [c * Math.cos(bearing * D), Math.sin(height * D), c * Math.sin(bearing * D)] };
+}
+export const MORNING = 9.1, EVENING = 15.72;
+
+/** One breath of a man who has been running and grows quiet: seconds to a breath, longer and longer; how full the chest is, 0..1, and where in the breath he is. */
+export function breath(t: number): { full: number; out: number; at: number; n: number } {
+  /* 2.4 s a breath at the fall, 5.2 after half a minute: the breaths so far are the sum of the rate */
+  const slow = 5.2, quick = 2.4, tau = 11, n = t / slow + (1 / quick - 1 / slow) * tau * (1 - Math.exp(-Math.max(0, t) / tau));
+  const at = n - Math.floor(n), rise = 0.42;
+  const full = at < rise ? 0.5 - 0.5 * Math.cos((Math.PI * at) / rise) : 0.5 + 0.5 * Math.cos((Math.PI * Math.min(1, (at - rise) / (0.86 - rise))));
+  return { full, out: at < rise ? -1 : (at - rise) / (1 - rise), at, n: Math.floor(n) };
+}
+
+/** slow wandering without a period one could notice */
+const roam = (t: number, s: number): number => 0.5 * Math.sin(t * 0.231 + s) + 0.3 * Math.sin(t * 0.377 + 2.1 * s) + 0.2 * Math.sin(t * 0.613 + 3.7 * s);
+
+/** The stem he fell upon frees itself and swings, 0 rest … 1 pressed down: the one thing that moves near him. */
+export const SPRINGS = 19.85;
+export const stem = (t: number): number => { const s = t - SPRINGS; return s < 0 ? 1 + 0.02 * Math.sin(t * 1.3) : Math.exp(-s * 1.15) * Math.cos(s * 7.3); };
+
+export interface Gaze { /** where he turned his eyes, radians */ x: number; y: number }
+export interface Look {
+  right: V3; up: V3; ahead: V3; wide: [number, number]; nod: V3;
+  time: number; sun: V3; sunlight: V3; zenith: V3; rim: V3; dusk: V3; deck: [number, number, number, number]; share: [number, number];
+  mist: [number, number, number, number]; lids: V3; stir: [number, number, number, number]; pupil: number;
+}
+/** half the height of what he sees, radians, at a wide window */
+const HALF = 29 * D;
+
+/** `t` seconds since the blow; `day` 0 morning … 1 evening; `shut` 0 eyes open … 1 shut; `aspect` the window's width by its height; `calm` 0 for one whom moving pictures make ill. */
+export function look(t: number, day: number, shut: number, aspect: number, gaze: Gaze = { x: 0, y: 0 }, calm = 1): Look {
+  const b = breath(t), hour = mix(MORNING, EVENING, day), s = sunAt(hour), tired = smooth(0, 16, t);
+  /* the head lies on the ground and is moved by the chest; the eyes wander less and less */
+  const heave = calm * mix(0.0075, 0.0034, tired) * (b.full - 0.5), drift = calm * mix(0.016, 0.0075, tired);
+  const nx = drift * roam(t, 1.3) + 0.25 * heave, ny = drift * 0.8 * roam(t * 0.9, 4.2) + heave, roll = calm * 0.006 * roam(t * 0.6, 7.7);
+  /* the face looks up and a little towards the feet: a head on the ground does */
+  const down = 13 * D - gaze.y + ny, across = gaze.x + nx;
+  const cp = Math.cos(down), sp = Math.sin(down), cy = Math.cos(across), sy = Math.sin(across);
+  /* world: x north (his right), y up, z east (behind his brow) */
+  const straight: V3 = [0, cp, -sp], brow: V3 = [0, sp, cp];
+  const ahead = norm(add(mul(straight, cy), [sy, 0, 0])), side: V3 = norm(add([cy, 0, 0], mul(straight, -sy)));
+  const right = norm(add(mul(side, Math.cos(roll)), mul(brow, Math.sin(roll)))), up = norm(add(mul(brow, Math.cos(roll)), mul(side, -Math.sin(roll))));
+  /* a tall window sees less to the sides, and a little more up and down */
+  const v = Math.tan(aspect < 1 ? Math.min(38 * D, HALF * (1.12 + 0.2 * (1 - aspect))) : HALF), wide: [number, number] = [v * aspect, v];
+
+  /* the light: cold and pale at nine; before four the low sun comes under the cloud, from the feet's side, the colour of old brass */
+  const eve = smooth(0.35, 1, day), noon = Math.sin(Math.PI * clamp(day));
+  const sunlight = mix3(mix3([0.80, 0.70, 0.57], [0.95, 0.88, 0.78], noon), [0.80, 0.42, 0.18], eve);
+  const zenith = mix3([0.125, 0.190, 0.300], [0.060, 0.090, 0.170], eve), rim = mix3([0.395, 0.447, 0.512], [0.36, 0.315, 0.31], eve), dusk = mix3([0.165, 0.180, 0.208], [0.19, 0.145, 0.14], eve);
+  /* the novel: «с еще выше поднявшимися плывущими облаками» — by the evening they have gone up and closed */
+  const deck: Look['deck'] = [mix(980, 1500, eve), mix(1420, 2080, eve), mix(0.425, 0.36, eve), mix(0.022, 0.014, eve)];
+  const gone = Math.max(0, b.out), cold = mix(0.34, 0.20, tired);
+  return {
+    right, up, ahead, wide, nod: [-across, ny - gaze.y - 0.5 * heave, roll],
+    /* six and a half hours of drift go by behind the lids */
+    time: 140 + t + day * 2600, sun: s.way, sunlight, zenith, rim, dusk, deck, share: [mix(0.50, 0.7, eve), mix(0.70, 0.85, eve)],
+    mist: [b.out < 0 ? 0 : cold * smooth(0, 0.22, b.out) * (1 - smooth(0.45, 1, b.out)), gone * 2.3, 0.10 + 0.05 * roam(b.n * 9.1, 2), (b.n * 0.377) % 1],
+    lids: [shut, mix(0.9, 0.55, eve) + 0.25 * noon, smooth(3, 6, t)],
+    stir: [0.35 + 0.25 * roam(t * 0.7, 3), stem(t), 0.0045 * (b.full - 0.5), 0],
+    pupil: mix(0.0052, 0.0060, eve) + 0.010 * (1 - smooth(0.2, 2.4, t)),
+  };
+}
+
+/** How the eyes come open after the blow, and the one blink of the first half minute: 0 open … 1 shut. */
+export function lidsOf(t: number): number {
+  const open = 1 - smooth(0.15, 1.5, t) * 0.86 - smooth(1.7, 2.6, t) * 0.14, blink = (at: number, long: number): number => { const s = (t - at) / long; return s < 0 || s > 1 ? 0 : s < 0.38 ? smooth(0, 0.38, s) : 1 - smooth(0.42, 1, s); };
+  return clamp(Math.max(open, blink(11.6, 0.42)));
+}
+
+/** The viewer shut his eyes at `from` and opens them at `to` (seconds of the page): how far shut they are, and how far the day has gone behind them. */
+export function eyes(t: number, from: number, to = Infinity): { shut: number; day: number } {
+  const shut = smooth(from, from + 0.7, t) * (1 - smooth(to, to + 1.5, t)), day = smooth(from + 0.9, from + 6.4, Math.min(t, to));
+  return { shut, day };
+}
