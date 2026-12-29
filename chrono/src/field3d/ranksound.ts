@@ -12,7 +12,12 @@
    scene carries the same sound the page plays. Nothing is read or made until «Звук» is on.
 
    The same serves one who stands by a small scene of the field (field3d/vignettes.ts `sounds`): its men and its team horses where they
-   stand, the steps of whoever of them walks, a spent ball rolling in over the grass, the guns far off. */
+   stand, the steps of whoever of them walks, a spent ball rolling in over the grass, the guns far off.
+
+   Recorded sounds (BOARD V-10, docs/audio/foley/field: the sounds lane's set for these scenes; each is named there as the thing itself or
+   as a stand-in for it — chrono/SOUND.md). Once «Звук» is on, the set is read, and from then every sound that has a recording is the
+   recording: which take of it, and its pitch, by the sound's own number, so the same second still gives the same sound. A sound the set has
+   no recording for (a musket of a volley) stays reckoned, as all of them do until the set has come or if it does not come. */
 import * as THREE from 'three';
 
 export type SoundKind = 'gun' | 'step' | 'rustle' | 'clink' | 'snort' | 'stamp' | 'roll' | 'musket' | 'drum';
@@ -64,6 +69,35 @@ export function stirring(t0: number, t1: number, spots: readonly { x: number; z:
   }
   return out;
 }
+/* ── the recorded set ── */
+/** the set's table: each sound's takes in the one file of strikes, each lasting sound's stretch in the file of beds — [from, seconds] */
+export interface Kit { strikes: Record<string, { at: [number, number][] }>; beds: Record<string, { at: [number, number] }> }
+/** the set as it is read: the table and the two files, not yet decoded (a recording to a file decodes them for itself) */
+export interface RawKit { kit: Kit; strikes: ArrayBuffer; beds: ArrayBuffer }
+interface Recorded { kit: Kit; strikes: AudioBuffer; beds: AudioBuffer }
+/** where the field's set lies under the page's audio folder */
+export const FIELD_KIT = 'foley/field/';
+/** Which recording a sound is given, and how loud beside the recording's own level, how much duller for the distance (a low-pass, Hz) — null: the
+ *  set has none, the sound stays reckoned. A gun is one of three recordings by how far it is: they were recorded near, at some hundreds of paces and
+ *  far off, so the distance is in the recording and only its remainder is in the gain. */
+export function clipOf(e: Pick<SoundEvent, 'kind' | 'far' | 'level'>): { clip: string; gain: number; cut: number } | null {
+  const near = loudAt(e.far, 1.5), v = e.level ?? 1;
+  switch (e.kind) {
+    case 'gun': return e.far > 700 ? { clip: 'gun-far', gain: 0.9 * Math.min(1, 1100 / e.far) ** 0.6, cut: 2600 } : e.far > 150 ? { clip: 'gun-mid', gain: Math.min(1.25, (330 / e.far) ** 0.5), cut: 6000 } : { clip: 'gun-near', gain: 1.25 * loudAt(e.far, 30) ** 0.5, cut: 16000 };
+    case 'step': return { clip: 'step', gain: 0.9 * near, cut: 9000 };
+    case 'rustle': return { clip: 'rustle', gain: 0.55 * near, cut: 9000 };
+    case 'clink': return { clip: 'gear', gain: 0.6 * near, cut: 12000 };
+    case 'snort': return { clip: 'snort', gain: 1.1 * loudAt(e.far, 4), cut: 9000 };
+    case 'stamp': return { clip: 'hoof', gain: 1.1 * loudAt(e.far, 4), cut: 7000 };
+    case 'roll': return { clip: 'ball-roll', gain: 0.9 * loudAt(e.far, 3) * (0.35 + 0.65 * v), cut: 5000 };
+    case 'drum': return { clip: 'drum-beat', gain: 0.9 * loudAt(e.far, 6) * v, cut: 12000 };
+    default: return null;
+  }
+}
+/** which take of a recording a sound is given (by the sound's own number: the same sound, the same take), and its pitch beside the recording's */
+export const takeOf = (seed: number, takes: number): { take: number; rate: number } => ({ take: Math.floor(own(seed, 31) * takes) % Math.max(1, takes), rate: 0.96 + 0.08 * own(seed, 33) });
+/** how loud the whole is set: the scenes are to stand near −16 LUFS (chrono/SOUND.md) */
+export const MASTER = 2.4;
 /** how loud a thing `far` metres off is beside the same thing at `near` metres: the inverse of the distance, never over one */
 export const loudAt = (far: number, near: number): number => Math.min(1, near / Math.max(near, far));
 
@@ -74,7 +108,18 @@ function noiseOf(ctx: BaseAudioContext): AudioBuffer {
   for (let i = 0; i < w.length; i++) { seed = (Math.imul(seed, 1664525) + 1013904223) | 0; w[i] = seed / 2147483648; }
   return b;
 }
-interface Rig { ctx: BaseAudioContext; out: AudioNode; noise: AudioBuffer }
+interface Rig { ctx: BaseAudioContext; out: AudioNode; noise: AudioBuffer; rec?: Recorded | null }
+/** a recording sounded at the context's second `when` */
+function play(r: Rig, rec: Recorded, e: SoundEvent, q: { clip: string; gain: number; cut: number }, when: number): boolean {
+  const takes = rec.kit.strikes[q.clip]?.at;
+  if (!takes?.length) return false;
+  const { take, rate } = takeOf(e.seed, takes.length), [from, secs] = takes[take]!;
+  const src = r.ctx.createBufferSource(), f = r.ctx.createBiquadFilter(), g = r.ctx.createGain(), p = r.ctx.createStereoPanner();
+  src.buffer = rec.strikes; src.playbackRate.value = rate; f.type = 'lowpass'; f.frequency.value = q.cut; g.gain.value = q.gain; p.pan.value = Math.max(-1, Math.min(1, e.pan));
+  src.connect(f).connect(g).connect(p).connect(r.out);
+  src.start(when, from, secs);
+  return true;
+}
 function burst(r: Rig, when: number, o: { type: BiquadFilterType; freq: number; q?: number; gain: number; rise: number; fall: number; pan: number; from?: number; sweep?: number }): void {
   const src = r.ctx.createBufferSource(), f = r.ctx.createBiquadFilter(), g = r.ctx.createGain(), p = r.ctx.createStereoPanner();
   src.buffer = r.noise; src.loop = true;
@@ -94,6 +139,9 @@ function tone(r: Rig, when: number, o: { from: number; to: number; gain: number;
 }
 /** One event sounded at the context's second `when`. */
 export function sound(r: Rig, e: SoundEvent, when: number): void {
+  /* the recording, where the set has one and has come */
+  const q = r.rec ? clipOf(e) : null;
+  if (q && play(r, r.rec!, e, q, when)) return;
   const k = own(e.seed, 9);
   if (e.kind === 'gun') {
     /* near: a crack, the blow of the charge, a low thump, and the roll of it over the field after; far: the highs are lost in the air, the roll is left */
@@ -146,6 +194,14 @@ export function sound(r: Rig, e: SoundEvent, when: number): void {
 }
 /** The wind over an open field: a low body that swells and falls, a thin hiss over it. Begins at the context's second `when`. */
 export function wind(r: Rig, when: number, seconds: number): void {
+  /* recorded: the wind in a field of wheat, in August, going round */
+  const bed = r.rec?.kit.beds.wheat?.at;
+  if (r.rec && bed) {
+    const src = r.ctx.createBufferSource(), g = r.ctx.createGain();
+    src.buffer = r.rec.beds; src.loop = true; src.loopStart = bed[0]; src.loopEnd = bed[0] + bed[1]; g.gain.value = 0.5;
+    src.connect(g).connect(r.out); src.start(when, bed[0] + ((when * 0.37) % bed[1])); src.stop(when + seconds + 1);
+    return;
+  }
   for (const [freq, q, level, period, from] of [[310, 0.5, 0.2, 9.5, 0.2], [760, 0.7, 0.085, 6.1, 0.9], [2600, 0.8, 0.028, 4.3, 1.4]] as const) {
     const src = r.ctx.createBufferSource(), f = r.ctx.createBiquadFilter(), g = r.ctx.createGain();
     src.buffer = r.noise; src.loop = true; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
@@ -159,7 +215,7 @@ export function wind(r: Rig, when: number, seconds: number): void {
 function rigOf(ctx: BaseAudioContext): Rig {
   /* the loudest gun must not break the loudspeaker: everything goes through one soft limiter */
   const out = ctx.createGain(), limit = ctx.createDynamicsCompressor();
-  out.gain.value = 1; limit.threshold.value = -10; limit.knee.value = 10; limit.ratio.value = 9; limit.attack.value = 0.002; limit.release.value = 0.22;
+  out.gain.value = MASTER; limit.threshold.value = -10; limit.knee.value = 10; limit.ratio.value = 9; limit.attack.value = 0.002; limit.release.value = 0.22;
   out.connect(limit).connect(ctx.destination);
   return { ctx, out, noise: noiseOf(ctx) };
 }
@@ -178,9 +234,25 @@ export class RankSound {
   /** every event since the beginning, for a rendering to a file (kept only while asked for) */
   log: SoundEvent[] | null = null;
   private windTill = -1;
+  /** the page's audio folder (the set of recordings lies under it) */
+  static base = (): string => (typeof window !== 'undefined' && (window as unknown as { __CHRONO_AUDIO?: string }).__CHRONO_AUDIO) || 'audio/';
+  /** The field's set as it lies on the page: its table and two files. */
+  static async raw(base = RankSound.base()): Promise<RawKit> {
+    const get = async (f: string): Promise<Response> => { const r = await fetch(base + FIELD_KIT + f); if (!r.ok) throw new Error(`${f} ${r.status}`); return r; };
+    const [kit, strikes, beds] = await Promise.all([get('foley.json').then((r) => r.json() as Promise<Kit>), get('strikes.mp3').then((r) => r.arrayBuffer()), get('beds.mp3').then((r) => r.arrayBuffer())]);
+    return { kit, strikes, beds };
+  }
+  /** whether the recordings have come (false: the sounds are reckoned) */
+  get recorded(): boolean { return !!this.rig?.rec; }
   setOn(on: boolean): void {
     this.on = on;
-    if (on && !this.live && typeof AudioContext !== 'undefined') { this.live = new AudioContext(); this.rig = rigOf(this.live); }
+    if (on && !this.live && typeof AudioContext !== 'undefined') {
+      this.live = new AudioContext(); this.rig = rigOf(this.live);
+      /* the recordings are read only now, with «Звук» on; until they have come, and if they do not, the sounds are reckoned */
+      const ctx = this.live, rig = this.rig;
+      void RankSound.raw().then(async (raw) => { const [strikes, beds] = await Promise.all([ctx.decodeAudioData(raw.strikes), ctx.decodeAudioData(raw.beds)]); rig.rec = { kit: raw.kit, strikes, beds }; this.windTill = -1; })
+        .catch((e) => { rig.rec = null; console.warn('ranksound: the recorded set did not come', e); });
+    }
     if (this.live) void (on ? this.live.resume() : this.live.suspend()).catch(() => undefined);
   }
   /** F-44: sounds asked from outside (a volley given at an order, a drum): made when their seconds come */
@@ -231,14 +303,17 @@ export class RankSound {
     const r = this.rig, ctx = this.live;
     if (this.on && r && ctx && ctx.state === 'running') {
       const now = ctx.currentTime;
-      if (this.windTill < t + 5) { wind(r, now, 60); this.windTill = t + 55; }
+      /* (the wind waits for the recordings to have come, or not to come: it is not begun reckoned and gone on recorded) */
+      if (this.windTill < t + 5 && r.rec !== undefined) { wind(r, now, 60); this.windTill = t + 55; }
       for (const e of events.slice(0, VOICES)) sound(r, e, now + Math.max(0, e.at + e.late - t));
     }
     this.last = t;
   }
   /** The scene's seconds `from` … `to` as sound, out of the events kept in `log`: two channels of samples at `rate`. */
-  static async render(events: readonly SoundEvent[], from: number, to: number, rate = 44100): Promise<[Float32Array, Float32Array]> {
+  static async render(events: readonly SoundEvent[], from: number, to: number, rate = 44100, raw?: RawKit): Promise<[Float32Array, Float32Array]> {
     const ctx = new OfflineAudioContext(2, Math.ceil((to - from) * rate), rate), r = rigOf(ctx);
+    /* with the set given, the file carries the recordings the page plays (each file is decoded from a copy: decoding takes the bytes away) */
+    if (raw) { const [strikes, beds] = await Promise.all([ctx.decodeAudioData(raw.strikes.slice(0)), ctx.decodeAudioData(raw.beds.slice(0))]); r.rec = { kit: raw.kit, strikes, beds }; }
     wind(r, 0, to - from);
     for (const e of events) { const when = e.at + e.late - from; if (when >= 0 && when < to - from) sound(r, e, when); }
     const b = await ctx.startRendering();
