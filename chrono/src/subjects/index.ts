@@ -150,7 +150,8 @@ export function subjects(ops: SubjectOps): Subjects {
     if (first && !calm) panel.animate([{ opacity: 0, transform: upright.matches ? 'translateY(2.4rem)' : 'translateX(-2.4rem)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.7,.2,1)' });
     ops.fly(look(s)); ops.address(`#${s.id}`); ops.mark(s.id);
   };
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && panel && !panel.hidden && !inside) close(); });
+  /* before the page's own Escape, which gives the camera back to the film; a sheet on the desk is shut first, by itself */
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel && !panel.hidden && !inside && !document.querySelector('.sj-desk')) { e.stopImmediatePropagation(); close(); } }, { capture: true });
   const fold = (): void => { panel?.remove(); panel = null; for (const m of marks) m.e.remove(); marks = []; cancelAnimationFrame(frame); };
   function close(): void {
     if (inside) { leaveHere(); }
