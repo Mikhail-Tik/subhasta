@@ -132,6 +132,26 @@
 
 ---
 
+## Полоса SCI — Предметы: ветки «Химия» и «Литература» в меню
+Владелец: поток Claude «Химия». Файлы: `chrono/src/subjects/**` (новая папка), `data/research/chemistry/**`, `chrono/tests/{chemistry,subjects}.test.ts`.
+Замысел: `/mnt/project-files/briefs/nauki-himiya.md`, `himiya-karta.md`, `himiya-proverka.md`, `literatura-stroka.md`.
+
+### SCI-1 P1 Проверенная таблица реакций: 66 пар стола, 23 опыта карты, 17 задач
+- status: claimed · ветка готова, ждёт слияния
+- owner: Claude, поток «Химия» · 2026-12-29 UTC · branch: `claude/himiya`
+- files: `data/research/chemistry/**`, `chrono/tests/chemistry.test.ts` (новые)
+- **полосе LAB:** учителя ждать не нужно, ждать нужно было эту таблицу. Стол берёт ответы из `data/research/chemistry/reactions.json`; `uncounted` = «Этого мы ещё не посчитали».
+  Перемена против `stol-himika.md`: железо с аммиаком и мел с хлоридом бария теперь «не посчитали» (второго источника нет); купорос с поташом: осадок показать можно, на лист не писать, пузырьки не обещать.
+  Строка для листа и задача под ней: `sheets.json` там же. Первая проба по нему: `blue-precipitate`, CuSO₄ + 2KOH, 4,9 г.
+- accept: уравнения сходятся по атомам и заряду, у каждого ответа два источника, ответы задач пересчитаны; тест падает на испорченной записи.
+
+### SCI-2 P1 Меню: ветка предмета (человек → опыт → лист), второй вход к столу Ломоносова
+- status: claimed · сначала две картинки координатору, стройка после его слова
+- owner: Claude, поток «Химия» · 2026-12-29 UTC · branch: `claude/himiya-menu`
+- files: `chrono/src/subjects/**` (новая), `chrono/src/ui/groundSwitcher.ts`, `chrono/src/ui/styles/groundSwitcher.css` (только вход в ветку), `chrono/tests/subjects.test.ts`; `chrono/src/main.ts` одной строкой, когда свободен
+- **полосе A:** два ваших файла правлю только прибавлением; если заняты, скажите здесь. **Полосе LAB:** опыт, перо и превращение записи ваши; мне нужен вход сразу к столу с выбранным опытом (id листа) и событие «опыт сделан».
+- accept: сцена одна, входов два, оба сажают сразу к столу; ничего из нынешнего меню не пропало; закрытых и пустых дверей нет; 1920, 1366 и 390.
+
 ## Полоса DP — Дуэль Пушкина, 27 января (8 февраля) 1837 года, глазами Данзаса
 Владелец: поток Claude «Дуэль». Файлы: `chrono/src/duel/**`, `chrono/tools/duel/**`, `chrono/tests/duel.test.ts`, `chrono/briefs/duel/**`.
 Сценарий: `/mnt/project-files/briefs/duel-pushkina.md`. Слово автора, 29 дек 2026, 03:57 UTC: «Да, строй» (первый кадр).
