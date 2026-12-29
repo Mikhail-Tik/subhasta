@@ -90,11 +90,13 @@ class Frame {
 
 export interface Village { x: number; z: number; houses: number; church: boolean; /** the share of stone houses (0..1) and a town's plank roofs instead of thatch */ stone?: number; town?: boolean; /** the street's direction (radians from north), when a road gives it */ yaw?: number }
 type P = { x: number; z: number };
+/** a run of street; `open`: it ends among the grass, not at another road, and is not cut off there by a ruler (works.ts `buildRoads`) */
+export type Street = P[] & { open?: true };
 export interface Settled {
   lots: { x: number; z: number; yaw: number; seed: number; stone?: { l: number; w: number; h: number } }[];
   wells: { x: number; z: number; yaw: number }[];
   /** the street's runs, up to the churchyard and on from it */
-  streets: P[][];
+  streets: Street[];
   /** the axes of what is built, with half its breadth: no tree and no grass there */
   shells: { pts: P[]; half: number[] }[];
 }
@@ -119,7 +121,7 @@ export function settle(v: Village, height: Height): Settled {
   const wells = Math.floor(v.houses / 7);
   for (let k = 0; k < wells; k++) out.wells.push({ ...on(((k + 0.5) / wells - 0.5) * per * 24 + (v.church ? (k ? 45 : -45) : 0) + 12, 5.5), yaw: yaw - Math.PI / 2 });
   const end = ((per - 1) / 2) * 24 + (v.church ? 45 : 0) + 22;
-  if (v.houses) for (const [a, b] of v.church ? [[-end, -32], [32, end]] : [[-end, end]]) { const n = Math.ceil((b! - a!) / 12); out.streets.push(Array.from({ length: n + 1 }, (_, i) => on(a! + ((b! - a!) * i) / n, Math.sin(i * 1.7 + v.x) * 0.7))); }
+  if (v.houses) for (const [a, b] of v.church ? [[-end, -32], [32, end]] : [[-end, end]]) { const n = Math.ceil((b! - a!) / 12); const run: Street = Array.from({ length: n + 1 }, (_, i) => on(a! + ((b! - a!) * i) / n, Math.sin(i * 1.7 + v.x) * 0.7)); run.open = true; out.streets.push(run); }
   if (v.church) out.shells.push({ pts: [{ x: v.x - 21, z: v.z }, { x: v.x + 11, z: v.z }], half: [8, 8] });
   return out;
 }

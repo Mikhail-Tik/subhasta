@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { church, type Faces, lot, settle, type Village, well } from '../src/field3d/village';
+import { buildRoads } from '../src/field3d/works';
 
 const flat = (): number => 0;
 /** a sink that keeps the triangles */
@@ -65,6 +66,23 @@ describe('a village of 1812', () => {
     expect(told.size).toBeGreaterThan(11); expect(has.cabbage).toBeGreaterThan(8); expect(has.street).toBeGreaterThan(4); expect(has.street).toBeLessThan(14);
     /* and the same yard at every coming */
     const a = sink(), b = sink(); lot(a, flat, 3, 4, 0.4, 22); lot(b, flat, 3, 4, 0.4, 22); expect(b.t).toEqual(a.t);
+  });
+
+  it('L-108: a street bends in one piece and runs out into the grass at its ends', () => {
+    const s = settle(V, flat), geo = buildRoads({ heightAt: flat }, s.streets.map((pts) => ({ pts, width: 5 }))), p = geo.getAttribute('position'), wear = geo.getAttribute('aWear');
+    /* six corners a length: a−, b+, b−, a−, a+, b+; the far edge of one is the near edge of the next */
+    let bends = 0, ends = 0;
+    for (let k = 0; k + 6 < p.count; k += 6) {
+      if (wear.getX(k + 1) === -2) { ends++; continue; }
+      for (const [far, near] of [[1, 10], [2, 6]] as const) { expect(p.getX(k + far)).toBe(p.getX(k + near)); expect(p.getZ(k + far)).toBe(p.getZ(k + near)); }
+      bends++;
+    }
+    expect(bends).toBeGreaterThan(20); expect(ends).toBe(s.streets.length - 1);
+    expect(wear.getX(0)).toBe(-2); expect(wear.getX(p.count - 1)).toBe(-2); expect([...wear.array].filter((w) => w === -1).length).toBeGreaterThan(p.count / 2);
+    /* a road off the plan is drawn to its very end, and a sharp turn does not throw its corner far out */
+    const sharp = buildRoads({ heightAt: flat }, [{ pts: [{ x: 0, z: 0 }, { x: 30, z: 0 }, { x: 4, z: 9 }], width: 8 }]), q = sharp.getAttribute('position');
+    expect([...sharp.getAttribute('aWear').array].every((w) => w === -1)).toBe(true);
+    for (let k = 0; k < q.count; k++) expect(q.getX(k)).toBeLessThan(30 + 6.1);
   });
 
   it('raises a church with its altar to the east and its belfry to the west, and a well', () => {
