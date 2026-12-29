@@ -25,7 +25,7 @@ export class Doff {
   private readonly smooths: number; private readonly g: number; private readonly other: 'L' | 'R';
   constructor(private readonly rig: Rig, private readonly m: Motion, private readonly w: Manner, private readonly cap: Cap, private readonly crown: V, private readonly eyes: V) {
     this.g = w.lead === 'L' ? 1 : -1; this.other = w.lead === 'L' ? 'R' : 'L';
-    const k = w.slow, see = w.sees, tr = see + 0.62 * k, go = tr + 0.72 * k, touch = go + (w.way === 'crown' ? 0.92 : 0.72) * k, lift = touch + (w.way === 'crown' ? 0.3 : 0.24) * k, held = lift + (w.way === 'nape' ? 0.7 : 0.8) * k, join = lift + (w.way === 'nape' ? -0.1 : 0.12) * k, joined = held + 0.08 * k, up = held + w.holds, on = up + 1.12 * k, free = on + 0.85 * k, down = free + 1.2 * k, bow = held + w.bows;
+    const k = w.slow, see = w.sees, tr = see + 0.62 * k, go = tr + 0.72 * k, touch = go + (w.way === 'crown' ? 0.92 : 0.72) * k, lift = touch + (w.way === 'crown' ? 0.3 : 0.17) * k, held = lift + (w.way === 'nape' ? 0.7 : 0.8) * k, join = lift + (w.way === 'nape' ? -0.1 : 0.12) * k, joined = held + 0.08 * k, up = held + w.holds, on = up + 1.12 * k, free = on + 0.85 * k, down = free + 1.2 * k, bow = held + w.bows;
     /* the free hand puts the hair right: at once where the cap has ruffled it, else before it goes on again */
     this.smooths = w.way === 'crown' ? held + 0.35 : up - 1.9 * k;
     this.T = { see, try: tr, go, touch, lift, held, join, joined, bow, bowed: bow + 2.5 * k, up, on, free, down };
@@ -87,7 +87,7 @@ export class Doff {
     const held: CapState = { at: plus(belly, rot(yq, [wave(0) + (this.w.both ? 0 : -g * 0.07), 0.055 + low + wave(1) + 0.006 * breath, 0.285 + wave(2) - 0.015 * n.crush + (this.w.both ? 0 : -0.05)])), turn: mul(yq, basis), worn: 0, spread: 0.119 + 0.004 * wander(id, 36, t, 0.7) - 0.012 * n.crush, crush: n.crush, spin: n.spin };
     /* where a hand takes the cap's edge: by the angle from its front, the fingers outside on the crown, the thumb within */
     const take = (s: CapState, a: number, along: V, palm: V, deep: number, side: 'L' | 'R'): Hand => { const e = plus(s.at, rot(s.turn, this.cap.edge(s, a))), f = unit(rot(s.turn, along)), h = rig.hold(side, f, rot(s.turn, palm)), out = rot(h, rig.palm[side].out); return { at: plus(plus(e, f, -deep), out, -0.024), turn: h }; };
-    const onHead = (s: CapState, side: 'L' | 'R', a: number): Hand => { const q = side === 'L' ? 1 : -1; return take(s, q * a, [-q * 0.5, 0.62, -0.62], [-q * 0.35, -0.5, -0.8], 0.112, side); };
+    const onHead = (s: CapState, side: 'L' | 'R', a: number): Hand => { const q = side === 'L' ? 1 : -1; /* (by its front the hand comes from below, the thumb under the edge, and not flat like a salute) */ const f = smooth(0.9, 0.4, a), m = (x: V, y: V): V => lerp(x, y, f); return take(s, q * a, m([-q * 0.5, 0.62, -0.62], [-q * 0.42, 0.86, -0.3]), m([-q * 0.35, -0.5, -0.8], [-q * 0.25, -0.2, -0.95]), 0.112 - 0.008 * f, side); };
     const inHand = (s: CapState, side: 'L' | 'R', shift: number): Hand => { const q = side === 'L' ? 1 : -1; return take(s, q * 1.5708 + shift, [-q * 0.42, 0.72, 0.42], [-q * 0.9, -0.1, -0.28], 0.108, side); };
     const between = (a: Hand, b: Hand, u: number): Hand => ({ at: lerp(a.at, b.at, u), turn: mix(a.turn, b.turn, u) });
     /** a recorded way of the hands, with its beginning and its end moved to where they must be */
@@ -103,11 +103,11 @@ export class Doff {
     const down0 = w.way === 'crown' ? pressed : held, grab = (s: CapState): Hand => (w.way === 'edge' ? onHead(s, lead, A0) : w.way === 'crown' ? onCrown(s, lead, 0) : onNape(s, lead)), keep = (s: CapState): Hand => (w.way === 'crown' ? onCrown(s, lead, 1) : inHand(s, lead, n.lead));
     /* the cap does not fly off: the hair and the band hold it, it gives at the edge the hand pulls and turns about the far one, slowly and then at once */
     const pry = (s0: CapState, u: number): CapState => {
-      const s = 0.3 * u + 0.7 * u * u * u; if (w.way === 'crown') return { ...s0, at: plus(s0.at, rot(s0.turn, [g * 0.006 * s, 0.038 * s, -0.006 * s])), turn: mul(s0.turn, about([1, 0, 0], 0.16 * s)), worn: 1 - 0.35 * s, spread: 0.105, crush: 0.7 * smooth(0, 0.6, u) };
+      const s = 0.45 * u + 0.55 * u * u * u; if (w.way === 'crown') return { ...s0, at: plus(s0.at, rot(s0.turn, [g * 0.006 * s, 0.038 * s, -0.006 * s])), turn: mul(s0.turn, about([1, 0, 0], 0.16 * s)), worn: 1 - 0.35 * s, spread: 0.105, crush: 0.7 * smooth(0, 0.6, u) };
       const a = w.way === 'edge' ? g * A0 : g * (Math.PI - 0.5), P = this.cap.edge(s0, a), far = this.cap.edge(s0, a + Math.PI), d = unit(minus(P, far)), R = about(cross(d, [0, 1, 0]), (w.way === 'edge' ? 0.36 : 0.85) * s);
       return { ...s0, at: plus(s0.at, rot(s0.turn, plus(minus(far, rot(R, far)), d, 0.016 * s))), turn: mul(s0.turn, R), worn: 1 - 0.3 * s, spread: 0.112, crush: 0.3 * s };
     };
-    const A0 = 0.62, /* (it goes on with the hands at its sides, so that they do not shut the eyes) */ A1 = 1.2, offset = (s: CapState, h: Hand): { at: V; turn: Q } => ({ at: rot(inv(h.turn), minus(s.at, h.at)), turn: mul(inv(h.turn), s.turn) });
+    const A0 = 0.3, /* (it goes on with the hands at its sides, so that they do not shut the eyes) */ A1 = 1.2, offset = (s: CapState, h: Hand): { at: V; turn: Q } => ({ at: rot(inv(h.turn), minus(s.at, h.at)), turn: mul(inv(h.turn), s.turn) });
     let L: Hand = natural[lead], O: Hand = natural[other], kL = 0, kO = 0, cap = worn, gL = EASY, gO = EASY;
     const settle = (s: number): number => 0.006 * Math.exp(-6 * s) * Math.sin(16 * s);
     if (t < T.go) { /* the hand starts and stops: is it he? */ const u = bump(T.try, T.try + 0.3 * k, T.try + 0.38 * k, T.go, t); if (u > 0) { L = { at: plus(natural[lead].at, [-g * 0.02 * u, 0.055 * u, 0.06 * u]), turn: natural[lead].turn }; kL = 1; gL = grips(EASY, OPEN, () => 0.45 * u); } }
