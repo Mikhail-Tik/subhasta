@@ -94,13 +94,20 @@ def main():
         # our frame: metres from the eyes' middle; MakeHuman faces +z with its left at +x, we face -z with the left at -x
         Q = [[-(P[i][0] - mid[0]) * 0.1, (P[i][1] - mid[1]) * 0.1, -(P[i][2] - mid[2]) * 0.1] for i in used]
         Q = taubin(Q, tris, p.get('smooth', 4))
+        eyes_q = [[round(-(eye[s][0] - mid[0]) * 0.1, 5), round((eye[s][1] - mid[1]) * 0.1, 5), round(-(eye[s][2] - mid[2]) * 0.1, 5)] for s in 'lr']
+        eye_r = round(er * 0.1, 5)
+        # P-20: a key person with their own sculpt (data/research/heads/<id>/sculpt.json, made by tools/sculpt_head.py) keeps the shared
+        # topology but takes its points, its balls' centres and their size from there; a stale sculpt stops the bake
+        import sculpt_head
+        sc = sculpt_head.load(pid, spec)
+        if sc: Q, eyes_q, eye_r = sc
         tint, mouth_y, nose = skin_tint(Q, tris, p.get('spots', 1))
         enc = lambda xs: base64.b64encode(struct.pack('<%dh' % len(xs), *[int(round(x * 20000)) for x in xs])).decode()
         people[pid] = {
             'pos': enc([x for q in Q for x in q]),
             'tint': base64.b64encode(bytes(int(max(0, min(255, round(t * 127.5)))) for q in tint for t in q)).decode(),
-            'eyes': [[round(-(eye[s][0] - mid[0]) * 0.1, 5), round((eye[s][1] - mid[1]) * 0.1, 5), round(-(eye[s][2] - mid[2]) * 0.1, 5)] for s in 'lr'],
-            'eyeR': round(er * 0.1, 5), 'mouth': round(mouth_y, 5), 'nose': [round(x, 5) for x in nose], 'basis': p['basis'],
+            'eyes': eyes_q,
+            'eyeR': eye_r, 'mouth': round(mouth_y, 5), 'nose': [round(x, 5) for x in nose], 'basis': p['basis'],
         }
     out = {'about': 'Сгенерировано tools/gen_heads.py из data/research/heads/spec.json; руками не править.', 'source': src,
            'scale': 'pos: int16, metres × 20000, from the eyes\' middle, facing -z; tint: 0…255 for 0…2 of the skin',

@@ -573,6 +573,9 @@ export interface HairStyle { burn?: number; burnW?: number; bald?: number; templ
   /** P-20: rolled curls laid along the sides above the ears, two one over the other, as older officers wore them about 1800 (Kutuzov on
    *  Cardelli's profile), 0..1; a head of thick curls standing off it in lumps, not a smooth cap (Bagration's), 0..1 */
   rolls?: number; curly?: number;
+  /** P-20: near by, curls of their own laid on the hair at the temples, over and behind the ears and low at the back, swept back, each
+   *  a little lock rolled on itself (Vendramini's Kutuzov after Saint-Aubin, 1813), 0..1 their size */
+  curls?: number;
   /** P-20: the hair over the brow brushed up and back off it (0..1), not combed forward: the brow left bare and high, the hair standing up
    *  from its line and laid back over the crown (Kutuzov on Hopwood's and Cardelli's plates); the hair fuller over and behind the ears (0..1) */
   back?: number; sides?: number;
@@ -804,6 +807,29 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
         const w = 0.9 + 0.12 * r2, f = toSkin ? 0.5 * smooth(0.55, 1, v) : 0;
         return f ? [w + (toSkin![0] - w) * f, w + (toSkin![1] - w) * f, w + (toSkin![2] - w) * f] : w;
       }, { open: true }));
+    }
+  }
+  /* P-20: a head of curls: lumps of curled hair on the hair itself, in three rows from the temple back past the ear and lower toward the
+     nape, each turned back and a little up, as the hair is swept back; lumpy, with a groove wound round it, lighter where it faces up */
+  const curlK = o.curls ?? 0;
+  if (curlK > 0 && fine && cut !== 'wig') {
+    const sub = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], unit = (a: P3): P3 => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+    const cross = (a: P3, b: P3): P3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    for (const side of [-1, 1]) for (let row = 0; row < 4; row++) for (let j = 0; j < 12; j++) {
+      const r1 = own(seed * 2.3 + side * 5.1 + row * 3.7 + j * 1.9), r2 = own(seed * 4.1 + side * 1.3 + row * 7.3 + j * 2.7), r3 = own(seed * 0.9 + side * 3.3 + row * 1.1 + j * 5.3);
+      const a = ((54 + j * 10.5 + (row % 2) * 5 + 6 * (r1 - 0.5)) * Math.PI) / 180, c = side * Math.sin(a), s = -Math.cos(a);
+      const y = 0.014 + row * 0.0135 + 0.005 * (r2 - 0.5) - 0.01 * smooth(1.6, 2.8, a);
+      if (y < line(c, s) + 0.005 || y > top(c, s) - 0.01) continue;
+      const P = headAt(y, c, s, face, thick * 0.55), n = unit(sub(headAt(y, c, s, face, thick + 0.01), headAt(y, c, s, face, thick)));
+      const a2 = a + 0.05, fwdB = unit(sub(headAt(y, side * Math.sin(a2), -Math.cos(a2), face, thick), headAt(y, c, s, face, thick)));
+      const up0 = unit(cross(n, fwdB)), up = up0[1] < 0 ? ([-up0[0], -up0[1], -up0[2]] as P3) : up0;
+      const b = unit([fwdB[0] + 0.4 * up[0], fwdB[1] + 0.4 * up[1], fwdB[2] + 0.4 * up[2]]), u2 = unit(cross(n, b)), uu = u2[1] < 0 ? ([-u2[0], -u2[1], -u2[2]] as P3) : u2;
+      const k = curlK * (0.85 + 0.3 * r3) * (1 - 0.12 * row / 3), Rb = 0.016 * k, Ru = 0.0115 * k, Rn = 0.0085 * k, ph = r1 * TAU;
+      out.push(surface(14, 9, (u, v) => {
+        const th = v * Math.PI, fi = u * TAU, m = 1 + 0.07 * Math.sin(4 * fi + 2 * th + ph) + 0.06 * Math.sin(3 * fi + 5 * th + 2 * ph) + 0.03 * Math.sin(8 * fi - 3 * th);
+        const dx = Math.sin(th) * Math.cos(fi) * Rb * m, dy = Math.sin(th) * Math.sin(fi) * Ru * m, dz = Math.cos(th) * Rn * m;
+        return [P[0] + dx * b[0] + dy * uu[0] + dz * n[0], P[1] + dx * b[1] + dy * uu[1] + dz * n[1], P[2] + dx * b[2] + dy * uu[2] + dz * n[2]];
+      }, (u, v) => (0.82 + 0.07 * Math.sin(3 * u * TAU + 5 * v * Math.PI + ph)) * (0.85 + 0.15 * smooth(1, 0.2, v))));
     }
   }
   return out;

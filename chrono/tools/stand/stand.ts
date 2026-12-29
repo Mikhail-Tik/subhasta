@@ -15,6 +15,9 @@ if (q.get('fine') === '0') useDetailedHeads(false);
 /* skin=0: the detailed heads without the painted skin's small things (P-16, skin.ts) */
 if (q.get('skin') === '0') skinUniforms().uSkinK.value.w = 0;
 const who = (q.get('who') ?? 'kutuzov:general-1812').split(',').filter(Boolean).map((w) => { const [id, dress, hgt, act, pose] = w.split(':'); return { id: id!, dress: (dress ?? 'general-1812') as Dress, height: hgt ? Number(hgt) : undefined, act, pose }; });
+/* (same=1, P-20: a blind sheet: everyone in the dress as it is made, without their card's own way of wearing it (Kutuzov's plain coat
+   without epaulettes and his sash, another's orders), so that only the face tells who is who) */
+if (q.get('same') === '1') for (const w of who) { const L = likenessOf(w.id) as { wear?: unknown } | undefined; if (L) L.wear = undefined; }
 const view = q.get('view') ?? 'face', yaws = (q.get('turn') ?? '0').split(',').map((t) => Number(t) * Math.PI / 180);
 const tiles = who.flatMap((w, i) => yaws.map((yaw) => ({ w, i, yaw })));
 const cols = Number(q.get('cols') ?? Math.min(tiles.length, 6)), year = q.get('year') ? Number(q.get('year')) : undefined, space = q.get('space') ?? 'stand';
@@ -63,7 +66,9 @@ renderer.setScissorTest(true);
 await skinReady();
 tiles.forEach(({ w, i, yaw }, k) => {
   const c = k % cols, r = Math.floor(k / cols), s = (likenessOf(w.id)?.height ?? figures[i]!.height ?? 1.68) / 1.7, head = 1.585 * s;
-  const aim = new THREE.Vector3(i * GAP, view === 'full' ? (rank ? 0.95 : 0.9 * s) : view === 'bust' ? head - 0.12 : head - 0.005, 0);
+  /* (dy, dz: the aim moved up or down, and toward the face (-dz) or back, by so many metres, for a head that sits lower and further
+     forward than a straight man's, as Kutuzov's slumped in his shoulders; P-20) */
+  const aim = new THREE.Vector3(i * GAP, (view === 'full' ? (rank ? 0.95 : 0.9 * s) : view === 'bust' ? head - 0.12 : head - 0.005) + Number(q.get('dy') ?? 0), Number(q.get('dz') ?? 0));
   const d = view === 'full' ? 4.6 : view === 'bust' ? 1.5 : 0.95;
   /* (up: the eye raised by so many metres, to see the crown; P-16) */
   cam.position.set(aim.x - Math.sin(yaw) * d, aim.y + (view === 'face' ? 0.02 : 0.08) + Number(q.get('up') ?? 0), aim.z - Math.cos(yaw) * d);

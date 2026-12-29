@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOM_SCENES } from '../src/data/eras/timemachine';
 import { LIKENESSES, likenessOf, type Likeness } from '../src/field3d/room/likeness';
 import { buildPeople, DRESSES, faceFor, inScene, signatureOf } from '../src/field3d/room/people';
+import { STUFF } from '../src/field3d/room/cloth';
 import { lookOf as fieldLook } from '../src/field3d/persons';
 import type { Figure } from '../src/types/sandbox';
 import battles1812 from '../src/data/eras/1812/battles.generated.json';
@@ -74,12 +75,13 @@ describe('the likeness of a historical person', () => {
   it('Kutuzov wears a frock coat without epaulettes, his sash over the shoulder, and a cap out of doors only', () => {
     /* gold on the left shoulder (the epaulette's bullion: the scarf of black and orange silk crosses the right one, P-10); white over the crown (the forage cap) */
     const read = (f: Figure) => {
-      const b = buildPeople([f])!, g = b.mesh.geometry, at = g.getAttribute('position'), c = g.getAttribute('color'), s = (f.height ?? likenessOf(f.id)?.height ?? 1.68) / 1.7;
+      const b = buildPeople([f])!, g = b.mesh.geometry, at = g.getAttribute('position'), c = g.getAttribute('color'), st = g.getAttribute('aStuff'), s = (f.height ?? likenessOf(f.id)?.height ?? 1.68) / 1.7;
       let gold = 0, cap = 0;
       for (let i = 0; i < at.count; i++) {
         const y = at.getY(i) / s, x = -at.getX(i) / s, r = c.getX(i), gg = c.getY(i), bl = c.getZ(i);
         if (y > 1.33 && y < 1.46 && x > 0.15 && r > 0.25 && r > bl * 2.2 && gg > bl * 1.5) gold++;
-        if (y > 1.67 && r > 0.6 && gg > 0.6 && bl > 0.55) cap++;
+        /* (P-20: the cap's own cloth, not his hair, which Vendramini's plate of 1813 shows white over the crown) */
+        if (y > 1.67 && r > 0.6 && gg > 0.6 && bl > 0.55 && (!st || st.getX(i) !== STUFF.hair)) cap++;
       }
       b.dispose();
       return { gold, cap };

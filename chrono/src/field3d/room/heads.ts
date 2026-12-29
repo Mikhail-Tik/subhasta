@@ -206,7 +206,11 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     /* (never the jaw and the neck under it: hair is laid there only behind, at the nape, where our skull is this head's already) */
     /* (nor the ear itself, unless the hair is laid over the ears: drawn in under the hair, its top and the back of its rim were cut off,
        it stood pointed, and from behind its inside showed as an empty box; whole, it stands over the hair, which goes on behind it) */
-    if (hairAt && my > -0.06) { const [hc, hs] = headDir(x, y, z, face), l = hairAt(hc, hs); cover = Math.max(cover, S(my, -0.06, -0.045) * (isEar[i] ? (earsHidden ? S(y, l + 0.003, l + 0.014) : S(y, l - 0.004, l + 0.006) * (1 - Math.min(1, ear * 1.6))) : S(y, l - 0.003, l + 0.008))); }
+    /* (P-20: never about the eyes: seen from the head's middle, which lies about as far forward as the eyes, the skin over an upper lid
+       looks out to the temple, where the hair comes low, and was drawn in onto our skull by 2 to 5 mm; there the eye's white came out
+       through it above the lid as a flat grey lens, Kutuzov's left eye on the stand) */
+    if (hairAt && my > -0.06) { const [hc, hs] = headDir(x, y, z, face), l = hairAt(hc, hs), fromEye = Math.min(...eyeAts.map(([ex, ey, ez]) => Math.hypot(x - ex, y - ey, z - ez)));
+      cover = Math.max(cover, S(fromEye, eyeGo, eyeGo + 0.008) * S(my, -0.06, -0.045) * (isEar[i] ? (earsHidden ? S(y, l + 0.003, l + 0.014) : S(y, l - 0.004, l + 0.006) * (1 - Math.min(1, ear * 1.6))) : S(y, l - 0.003, l + 0.008))); }
     const x0 = x, y0 = y, z0 = z;
     /* P-17: just under a hat's foot the brow and the forehead never stand before our skull, on which the hat is made, by more than a
        millimetre and a half: laid back only by halves there, the forehead's bosses stood out before the kiver's foot as two pale lumps

@@ -980,7 +980,9 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
      few nearest to the eye only (buildPeople); our own face is always made, and gives way to it while it is drawn (Piece.face) */
   const mixable = canFine;
   /* (where a hat's foot lies on the head, over its middle: the hats drawn below are made on our skull from about 2.5 cm over it) */
-  const hatFoot = (): number | undefined => { const k = like?.wear?.cap && !(like.wear.cap.except ?? []).includes(fig.space) ? 'forage' : d.hat; return k && k !== 'wig' && k !== 'band' && !HOODS.has(k) ? (k === 'kiver' ? 0.027 : 0.022) : undefined; };
+  /* (P-20: no hat is no hat: 'none' counted as one, and every bare head's brow below 2.2 cm over the eyes was laid back onto our skull as
+     under a hat's foot; Kutuzov's skin over his large upper lids went in there by 2 to 6 mm and the eye's white came through it) */
+  const hatFoot = (): number | undefined => { const k = like?.wear?.cap && !(like.wear.cap.except ?? []).includes(fig.space) ? 'forage' : d.hat; return k && k !== 'none' && k !== 'wig' && k !== 'band' && !HOODS.has(k) ? (k === 'kiver' ? 0.027 : 0.022) : undefined; };
   const irisOf = like?.eyes ?? (soldier ? eyeOf(soldier.eyes, habit(fig.id, 22)) : [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!);
   const browTone = like?.browColour ?? new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.78 : 0.95).getHex();
   faceMark = canFine ? 1 : 0;
