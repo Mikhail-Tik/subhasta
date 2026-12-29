@@ -1,113 +1,141 @@
 import type { BankMedia } from './media';
-import { smooth, rng } from '../wind';
+import { smooth } from '../wind';
 import { between, firstDip, immersion, ownBreath } from './rite';
+import { landings } from './shoal';
+import { cuts } from './cuts';
 import type { Ending } from './walk';
 
-// Original, wordless atmospheres. Each has a different length. The long
-// river recording extends beyond the last shot. Start only on user input.
+// Both the live mix and the frame recorder pass through this same bus.
+// Leave headroom for inter-sample peaks when several people surface.
+export function bankBus(ctx:BaseAudioContext){
+  const bus=ctx.createWaveShaper();
+  bus.curve=Float32Array.from({length:16385},(_,i)=>.548*Math.tanh((i/8192-1)*1.948/.548));
+  bus.connect(ctx.destination);
+  return bus;
+}
+
+// Original background beds under a long recording of the Eden. Only
+// the short actions need random access. Decode them once on user input.
 export function listening(media:BankMedia){
   const stream=new Audio(media['valley.mp3']);
   const hum=new Audio(media['hum.mp3']);
   const water=new Audio(media['riverbank.mp3']);
-  const layers=[stream,hum,water];
+  const bank=new Audio(media['lapped.mp3']);
+  const layers=[stream,hum,water,bank];
   for(const a of layers){a.loop=true;a.volume=0;}
-  let active=false,ctx:AudioContext|undefined, beat=-1,last=-1;
-  const rand=rng(6496);
+  let active=false,closed=false,ctx:AudioContext|undefined,bus:WaveShaperNode|undefined;
+  let fx:AudioBuffer|undefined,beat=-1,last=-1,touch=-1;
+  const cancel=new AbortController();
   function enable(on:boolean) {
     active=on;
-    for(const a of layers) {
-      if(on) void a.play().catch(()=>{active=false;});
-      else a.pause();
-    }
     if(on && typeof AudioContext!=='undefined'){
-      ctx??=new AudioContext();
+      if(!ctx){
+        ctx=new AudioContext({latencyHint:'interactive'});
+        bus=bankBus(ctx);
+        for(const a of layers)ctx.createMediaElementSource(a).connect(bus);
+        const audio=ctx;
+        void fetch(media['shore.mp3'],{signal:cancel.signal}).then(r=>r.arrayBuffer())
+          .then(data=>audio.decodeAudioData(data)).then(buffer=>{if(!closed)fx=buffer;})
+          .catch(err=>{if(!closed)console.warn('Запись берега',err);});
+      }
       void ctx.resume();
+    }
+    for(const a of layers){
+      if(on)void a.play().catch(()=>{if(!closed && active)active=false;});
+      else a.pause();
     }
     if(!on) void ctx?.suspend();
   }
-  // Keep the envelope on the individual buffer so a slow, frame-by-frame
-  // take can reproduce the very same sound in an OfflineAudioContext.
-  function air(span:number,hz:number,level:number,attack:number,grain=0){
-    if(!ctx || !active)return;
-    const buffer=ctx.createBuffer(1,Math.round(ctx.sampleRate*span),ctx.sampleRate);
-    const samples=buffer.getChannelData(0);
-    let env=.5;
-    for(let i=0;i<samples.length;i++){
-      if(i%530===0)env=.08+.92*rand();
-      samples[i]=(rand()*2-1)*(1-grain*(1-env));
-    }
-    const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(), gain=ctx.createGain();
-    const t=ctx.currentTime;
-    source.buffer=buffer;filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=.8;
-    Object.assign(buffer,{shore:[hz,level,attack]});
-    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+attack);
-    gain.gain.exponentialRampToValueAtTime(.0001,t+span);
-    source.connect(filter).connect(gain).connect(ctx.destination);
-    source.start(t);
+  function play(key:string,level:number,at:number,time:number){
+    if(!ctx || !active || !bus || !fx)return;
+    const [offset,length]=cuts[key]!;
+    const action=key.startsWith('linen')||key.startsWith('rub');
+    level*=action?.594:key==='fire'?.75:key==='gasp'?.48:key==='air5'?.39:key.startsWith('air')?.73:1;
+    const source=ctx.createBufferSource(),gain=ctx.createGain();
+    source.buffer=fx;gain.gain.value=level;
+    // Keep the precise cue with the node, not on the shared recording.
+    Object.assign(source,{shore:{key,level,at,time,offset,length,master:bankBus}});
+    source.connect(gain).connect(bus);
+    source.start(ctx.currentTime,offset,length);
   }
-  function wash(volume:number){
-    air(.59+.39*rand(),590+290*rand(),volume,.064+.067*rand(),.66);
-    air(.26+.26*rand(),1980+850*rand(),.43*volume,.042,.87);
-  }
+  const immersions=Object.entries(firstDip);
   function sounds(time:number,enter:boolean){
-    const hit=(when:number)=>last<when && time>=when;
+    function cue(at:number,name:string,gain:number){
+      if(last<at && time>=at && time-at<.28)play(name,gain,at,time);
+    }
     const hold=between(time,ownBreath+2.09,ownBreath+2.44,ownBreath+2.83,ownBreath+3.91);
     const sub=enter?Math.max(smooth(.18,.77,immersion(time)),hold*.91):0;
-    for(const [id,at] of Object.entries(firstDip)){
-      for(let j=0;j<3;j++){
-        const t=at+j*4;
-        if(hit(t+.51)||hit(t+2.56))wash((id==='little-son'&&!enter?.189:id==='grandfather'||id==='father'?.128:.066)*(1-sub*.97));
+    let i=0;
+    for(const [id,at] of immersions){
+      if(time>=at && time<at+11.4){
+        const level=(id==='little-son'&&!enter?.577:id==='grandfather'||id==='father'?.424:.192)*(1-sub*.97);
+        const j=Math.floor((time-at)/4),t=at+4*j;
+        cue(t+.39,'lake'+((i+3*j)%5),level);
+        cue(t+2.36,'step'+((i*7+j*5)%12),level*.95);
       }
+      i++;
     }
+    cue(51.18,'air4',enter?.68:.283);
+    cue(52.17,'rub1',enter?.294:.113);
     if(enter){
       for(let j=0;j<3;j++){
         const t=ownBreath+4*j;
-        if(hit(t-.74))air(.87,744+78*rand(),.29,.256,.22);
-        if(hit(t+.28))wash(.23);
-        if(hit(t+.56)){
-          air(1.92,147+31*rand(),.68,.228,.28);
-          air(1.31,254,.167,.18,.78);
-        }
-        if(hit(t+2.41))wash(.298);
-        if(hit(t+2.73))air(j===0?.39:1.24,814-62*j,.351,.152,.18);
-        if(j===0 && hit(t+3.16))air(.51,691,.264,.094,.27);
+        cue(t-.74,'air'+j,.685);
+        cue(t+.39,'dive'+j,.677);
+        cue(t+.54,'below'+j,.837);
+        cue(t+2.36,'lake'+(4-j),.867);
+        cue(t+2.73,j===0?'gasp':j===1?'air3':'air5',.824);
+        if(j===0)cue(t+3.16,'pant1',.44);
       }
+      cue(63.26,'linen4',.657);cue(65.57,'linen5',.677);
+    }else{
+      cue(1.17,'linen1',.57);cue(5.76,'linen2',.43);
+      cue(43.31,'air1',.359);cue(45.17,'gasp',.434);
+      let n=0;
+      if(time>=48 && time<63)for(const step of landings){
+        const dry=step.y>-.08;
+        cue(step.at,dry?'rub'+(n%5):'step'+(n*7%12),dry?.27:.16+.012*n);
+        n++;
+      }
+      cue(51.01,'rub3',.231);
+      cue(54.84,'linen3',.341);
+      cue(55.42,'pant2',.231);cue(56.12,'pant1',.294);
+      cue(57.23,'pant0',.288);cue(58.08,'air2',.352);
+      cue(59.53,'linen0',.529);cue(60.4,'pant3',.347);
+      cue(61.39,'linen4',.657);cue(62.87,'linen2',.53);
+      cue(63.46,'rub1',.537);cue(63.94,'rub4',.449);
+      cue(64.21,'air3',.516);cue(64.54,'rub2',.494);
+      cue(65.13,'rub0',.451);cue(65.77,'linen3',.451);
     }
-    if(!enter){
-      if(hit(43.31))air(.76,438,.109,.1,.24);
-      if(hit(45.17))air(.84,812,.177,.11,.21);
-      for(let step=0;step<17;step++)if(hit(49.94+step*.53))wash(.043+.005*step);
-    }
-    if((!enter && (hit(1.17)||hit(5.76)||hit(60.11)||hit(62.72)))||hit(64.48)||hit(67.7)){
-      air(.81,1698,.138,.12,.46);air(1.18,526,.15,.19,.24);
-    }
-    if(hit(68.3)||hit(68.92)||hit(69.23)||hit(70.13)||hit(71.22))air(.18,1800+1400*rand(),.062,.003,.82);
+    cue(66.92,'fire',.627);
+    cue(67.7,'rub2',.324);
     last=time;
     return sub;
   }
   return {enable, get on(){return active;},
-    update(t:number,step:number,end:Ending|undefined,near:boolean,elapsed:number,clock:number,walking:number){
+    update(t:number,step:number,end:Ending|undefined,near:boolean,elapsed:number,clock:number,walking:number,choice=false){
       const river=end==='river';
       if(!end)last=-1;
+      if(choice && touch<.91 && elapsed>=.91)play('lake0',.465,.91,elapsed);
+      touch=choice?elapsed:-1;
       const sub=end?sounds(elapsed,river):0;
       const {sin,cos}=Math,quiet=end?1-smooth(58,69,elapsed):1;
-      // The hum is heard in fragments, the bird and water bed continues in
-      // the gaps. Almost all high frequencies disappear below the surface.
       const voices=quiet*(1-.979*sub);
       const crowd=.33+.12*sin(clock*.297)+.081*cos(clock*.884+1.27);
       const song=smooth(.04,.74,sin(.161*clock)+.36*cos(.59*clock-.73));
       stream.volume=(.19+.37*smooth(11.9,14.8,t)+.35*smooth(17,156,t))*voices*crowd;
       hum.volume=voices*(near?.059:.127)*song*(.26+.74*smooth(12.28,15,t));
-      water.volume=(.108+.34*smooth(109,155,t)+.086*sin(.369*clock))*(1-.995*sub)
+      water.volume=(.051+.114*smooth(109,155,t)+.04*sin(.369*clock))*(1-.995*sub)
         *(.62+.38*quiet)*(1-.38*(end?between(elapsed,65,68,70,74):0));
+      bank.volume=(.11+.524*smooth(11,156,t)+.061*sin(.297*clock))*(1-.988*sub)
+        *(.69+.31*quiet)*(1-.48*(end?between(elapsed,65,68,70,74):0));
       if(step!==beat){
         beat=step;
-        if(river&&walking>.18)wash(.11+.071*rand());
-        else if(!end&&step>0)air(.23+.08*rand(),322+150*rand(),.076,.019,.21);
+        if(river&&walking>.18 && elapsed<63)play('step'+(step*5%12),.356,step/1.31,elapsed);
+        else if(!end && !choice && step>0)play('rub'+(step*3%5),.12,t,t);
       }
     },
-    breath(){air(1.48,621,.226,.24,.22);},
-    splash(){wash(.19);},
-    dispose(){enable(false);for(const a of layers)a.removeAttribute('src');void ctx?.close();}
+    breath(time:number){play('breath',.445,1,time);},
+    dispose(){closed=true;cancel.abort();enable(false);fx=undefined;for(const a of layers)a.removeAttribute('src');void ctx?.close();}
   };
 }

@@ -144,7 +144,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     if(a==='talk')w.speak();
     if(a==='act')w.act();
     if(a==='shoes'){w.barefoot=true;shoeTime=phase;}
-    if(a==='touch'){w.touch();audio?.splash();}
+    if(a==='touch')w.touch();
     if(a==='river'||a==='bank')w.decide(a);
     if(a==='next'||a==='birches')w.resume(a==='birches'?'birches':w.lane);
     if(!['audio','camera','pace'].includes(a))resetLook();
@@ -240,9 +240,9 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     if(shot && !ending && shot.child.walk>0)wave.set(shot.child.x,shot.child.z,w.elapsed,shot.child.walk);
     if(wet>0)wave.set(1.986,5.471,w.elapsed,-smooth(.91,1.22,w.elapsed)*smooth(3.4,2.15,w.elapsed));
     const footstep=ending?Math.floor(waveTime*1.31):Math.floor(s*1.65);
-    audio?.update(s,footstep,w.ending,looking,w.elapsed,phase,shot?.walking??0);
+    audio?.update(s,footstep,w.ending,looking,w.elapsed,phase,shot?.walking??0,w.mode==='choice');
     const inhale=Math.floor((w.elapsed-1)/3.1);
-    if(ending && w.elapsed<4 && inhale>breath){audio?.breath();breath=inhale;}
+    if(ending && w.elapsed<4 && inhale>breath){audio?.breath(w.elapsed);breath=inhale;}
     const bounce=(w.movingNow?.038*sin(s*10.2):0)+.012*sin(phase*1.94);
     const turn=Math.atan2(-forward.x,-forward.z);
     const strap=w.person?.id==='guard'?w.gesture:0;

@@ -16,7 +16,7 @@ try {
   const streams=new Set();
   page.on('response',res=>{
     if(!res.ok())return;
-    const track=res.url().match(/\/(valley|hum|riverbank)(?:-[\w-]+)?\.mp3(?:\?|$)/);
+    const track=res.url().match(/\/(valley|hum|riverbank|lapped|shore)(?:-[\w-]+)?\.mp3(?:\?|$)/);
     if(track)streams.add(track[1]);
   });
   page.on('pageerror',e=>{console.error(e);errors.push(String(e));});
@@ -177,7 +177,7 @@ try {
     await samples('b',14,[17,19,21,24,27,30,34,35.5,37,39,42,43.5,45,46.1,48,51,53,55,56,57,58,59,60,61,62,62.6,63,64,65,66,67,70,76]);
     await control('return');await frame(.1);
     console.log('Звук',...streams);
-    if(streams.size!==3)errors.push('Failed to load all three soundscapes');
+    if(streams.size!==5)errors.push('Failed to load all five sound layers');
   }
   if(errors.length) throw Error(errors.join('\n'));
 } finally {await browser.close();}

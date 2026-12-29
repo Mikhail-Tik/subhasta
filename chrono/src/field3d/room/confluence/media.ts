@@ -1,7 +1,7 @@
-// In dev the four files are served directly. The build writes their exact
+// In dev the files are served directly. The build writes their exact
 // bytes once and ships the offsets in the chunk next to the payload.
 declare const __RIVER_MEDIA__: {name:string;sizes:number[]};
-const files=['skin.webp','valley.mp3','hum.mp3','riverbank.mp3'] as const;
+const files=['skin.webp','valley.mp3','hum.mp3','riverbank.mp3','lapped.mp3','shore.mp3'] as const;
 export type BankMedia=Record<typeof files[number],string>;
 function local(path:string){return new URL(/* @vite-ignore */ path,import.meta.url).href;}
 

@@ -127,11 +127,11 @@ function eras(): Plugin {
   };
 }
 
-// D-78. Keep the source images and recordings independently replaceable.
+// D-79. Keep the source images and recordings independently replaceable.
 // A single content-addressed payload, read only when this river opens.
 function riverMedia():Plugin {
   const directory='./src/field3d/room/confluence/';
-  const parts=['skin.webp','valley.mp3','hum.mp3','riverbank.mp3']
+  const parts=['skin.webp','valley.mp3','hum.mp3','riverbank.mp3','lapped.mp3','shore.mp3']
     .map(name=>readFileSync(directory+name));
   const source=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));
   let offset=0;

@@ -26,7 +26,7 @@ export async function record(page,root) {
   const offset=rite?length-85*fps:process.argv.includes('--last-minute')?length-60*fps:0;
   if(offset<0)throw Error('Path is shorter than one minute');
   const start=await page.evaluate(()=>{
-    // Keep the three audio layers and the Web Audio Foley in step with slow
+    // Keep the four audio layers and the Web Audio Foley in step with slow
     // offscreen rendering. Capture the game's actual buffer envelopes offline.
     // The room treats wait(true) during an automatic draw as a hidden
     // window and resets its previous time. Let only the capture clock call
@@ -40,13 +40,13 @@ export async function record(page,root) {
     const tracks=[],events=[];
     const audio=window.Audio;
     window.Audio=class extends audio{
-      constructor(url){super(url);if(url.match(/(hum|valley|riverbank)/))tracks.push(this);}
+      constructor(url){super(url);if(url.match(/(hum|valley|riverbank|lapped)/))tracks.push(this);}
     };
     const proto=AudioBufferSourceNode.prototype,play=proto.start;
     proto.start=function(...args){
-      if(!(this.context instanceof OfflineAudioContext) && this.buffer && !this.loop && this.buffer.duration<2){
+      if(!(this.context instanceof OfflineAudioContext) && this.buffer && !this.loop && this.shore){
         const buffer=this.buffer;
-        events.push({frame:window.tick,buffer,shore:this.buffer.shore});
+        events.push({frame:window.tick,buffer,shore:this.shore});
       }
       return play.apply(this,args);
     };
@@ -103,31 +103,41 @@ export async function record(page,root) {
       // Replaying a buffer must never append it back to this same queue.
       window.sound.stop();
       const tracks=window.sound.tracks,events=window.sound.events.filter(e=>e.frame>=0);
-      if(tracks.length!==3)throw Error('Missing layers');
+      if(tracks.length!==4)throw Error('Missing layers');
       if(!events.length||events.length>length)throw Error('Check captured audio events: '+events.length);
       const ctx=new OfflineAudioContext(1,Math.round(24000*length/fps),24000);
+      const bus=events[0].shore.master(ctx);
       for(const [index,track] of tracks.entries()){
         const data=await (await fetch(track.src)).arrayBuffer();
         const s=ctx.createBufferSource(),gain=ctx.createGain();
         s.buffer=await ctx.decodeAudioData(data);s.loop=true;
         for(let i=0;i<length;i++)gain.gain.linearRampToValueAtTime(volumes[i][index],i/fps);
-        s.connect(gain).connect(ctx.destination);s.start(0,(offset/fps)%s.buffer.duration);
+        s.connect(gain).connect(bus);s.start(0,(offset/fps)%s.buffer.duration);
       }
+      const cues=[];
       for(const {frame,buffer,shore} of events){
-        const d=buffer.duration,t=frame/fps;
-        const [hz,level,attack]=shore??(d>1?[621,.38,.24]:d>.7?[950,.39,.14]:d>.5?[1230,.22,.08]:[357,.11,.019]);
-        const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
-        source.buffer=buffer;filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=.8;
-        gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+attack);
-        gain.gain.exponentialRampToValueAtTime(.0001,t+d);
-        source.connect(filter).connect(gain).connect(ctx.destination);
-        source.start(t);
+        const {key,level,at,time,offset,length}=shore;
+        const source=ctx.createBufferSource(),gain=ctx.createGain();
+        source.buffer=buffer;gain.gain.value=level;
+        source.connect(gain).connect(bus);
+        source.start(frame/fps,offset,length);
+        // Measure the first sample over -40 dBFS at the action's level.
+        // Exclude neither the time to draw the next frame nor the recorded attack.
+        const track=buffer.getChannelData(0),hz=buffer.sampleRate;
+        const from=Math.round(offset*hz),stop=from+Math.floor(length*hz);
+        let n=from;
+        while(n<stop && Math.abs(track[n]*level)<.01)n++;
+        const frameMs=1000*(time-at),attackMs=(n-from)*1000/hz;
+        const round=x=>Math.round(100*x)/100;
+        cues.push({key,frame,at,frameMs:round(frameMs),attackMs:round(attackMs),lagMs:round(frameMs+attackMs)});
       }
       const out=(await ctx.startRendering()).getChannelData(0);
-      const samples=Int16Array.from(out,v=>Math.max(-32767,Math.min(32767,Math.round(v*30000))));
+      const samples=Int16Array.from(out,v=>Math.max(-32767,Math.min(32767,Math.round(v*32767))));
       window.mixBytes=new Uint8Array(samples.buffer);
-      return {bytes:window.mixBytes.length,events:events.length,rate:ctx.sampleRate};
+      return {bytes:window.mixBytes.length,events:events.length,rate:ctx.sampleRate,cues};
     },{fps,length,offset,volumes:rows.map(r=>r.volume)});
+    writeFileSync(join(root,end+'-cues.json'),JSON.stringify(audio.cues,null,2)+'\n');
+    Reflect.deleteProperty(audio,'cues');
     const pcm=[];
     for(let start=0;start<audio.bytes;start+=245760){
       const part=await page.evaluate(start=>{
@@ -141,8 +151,8 @@ export async function record(page,root) {
     if(wav.length!==audio.bytes)throw Error('Incomplete audio capture');
     writeFileSync(join(dir,'track.pcm'),wav);
     const out=spawnSync('ffmpeg',['-loglevel','error','-y','-framerate',String(fps),'-i',join(dir,'%05d.jpg'),
-      '-f','s16le','-ar','24000','-ac','1','-i',join(dir,'track.pcm'),'-threads','3','-c:v','libx264','-preset','fast',
-      '-crf',offset?'16':'19','-maxrate',offset?'6100k':'2950k','-bufsize',offset?'12200k':'5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','96k',join(root,rite?end+'.mp4':'put.mp4')],{stdio:'inherit'});
+      '-f','s16le','-ar','24000','-ac','1','-i',join(dir,'track.pcm'),'-threads','3','-c:v','libx264','-preset','medium',
+      '-crf',offset?'16':'19','-maxrate',offset?'2470k':'2950k','-bufsize',offset?'3800k':'5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','128k',join(root,rite?end+'.mp4':'put.mp4')],{stdio:'inherit'});
     if(out.status!==0)throw Error('ffmpeg failed');
     // Preserve the start of every action and the peaks across its entire
     // interval. The raw per-frame table stays in FRAMES for close inspection.
