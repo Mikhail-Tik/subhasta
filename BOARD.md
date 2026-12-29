@@ -2003,7 +2003,7 @@
 - branch: `codex-opus/L-122-wounded`
 - found: codex-opus · 2026-12-29 UTC (L-119)
 - evidence: Eugen von Württemberg, Memoiren, T. 2, 1862, с. 4 (bsb10068884, скан 12), 5 (17) августа, конец дня: за мостом принц едва пробился сквозь «so gedrängten Masse von Verwundeten»; толпа «von den Brücken bis zum Malachówskischen Thore die ganzen breiten Straßen anfüllte», под ядрами. В сцене в эти часы улица пуста, 4-я дивизия идёт по ней одна
-- files: `chrono/src/field3d/{army,crowd,crossing,drill}.ts`, `chrono/src/field3d/shared/wounded.ts` (новый), новый тест, `audit/2026-12-*/l122-*`
+- files: `chrono/src/field3d/{army,crowd,crossing,drill,plan1812,village,view,cut}.ts`, `chrono/src/field3d/shared/wounded.ts` (новый), `chrono/src/field3d/shared/posts.ts`, `data/research/v52/smolensk_1812.json`, `tools/plan_smolensk.py`, `docs/img/relief/field/smolensk-{plan1812,data}.json`, новый тест, `audit/2026-12-*/l122-*`
 - accept: 5 (17) августа с начала штурма до темноты от ворот к мостам идут раненые: сами, под руки, на ружьях; кто упал — лежит; навстречу им идёт 4-я дивизия, и они её пропускают; источник назван в «Источник +»; крови крупным планом нет
 
 ### L-123 P2 Смоленск 1:1: на рассвете 6 (18) августа французы в город не входят
