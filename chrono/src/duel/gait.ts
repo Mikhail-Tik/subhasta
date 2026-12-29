@@ -109,6 +109,14 @@ export class Walker {
     return { at, yaw: on.from.yaw + (on.to.yaw - on.from.yaw) * b.over, dip: b.dip * RAD * (.55 + .45 * rough), up, bed: on.from.y + (on.to.y - on.from.y) * sm(.22, 1, u) + this.sole };
   }
 
+  /** when the sole of a step touches: the snow, if it comes down from above it; its bed, if he stamps in his own hole */
+  touch(s: Step): number {
+    const high = (u: number): number => this.foot(s.left, s.at + s.long * u).at.y - this.sole - s.to.y, line = high(.58) > s.to.deep + .015 ? s.to.deep : .006;
+    let a = .58, b = .80; if (high(a) <= line) return s.at + s.long * HIT;
+    for (let i = 0; i < 12; i++) { const m = (a + b) / 2; if (high(m) > line) a = m; else b = m; }
+    return s.at + s.long * b;
+  }
+
   /** over which foot he is: −1 the right, 1 the left; and what the last stamp still does to him */
   private weight(t: number): { side: number; load: number; jolt: number; pull: number; busy: number; /** how deep it is where he goes */ deep: number } {
     let side = 0, load = 0, jolt = 0, pull = 0, busy = 0, deep_ = 0;

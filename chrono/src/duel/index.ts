@@ -149,7 +149,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
         const p = st[i]!, dx = p.to.x - camera.position.x, dz = p.to.z - camera.position.z, d = w === feet.me ? 0 : Math.hypot(dx, dz), near = 1 / (1 + d * d * .13), pan = w === feet.me ? (p.left ? -.16 : .16) : .8 * Math.sin(Math.atan2(dx, -dz) + look.yaw), low = d ? 9000 / (1 + d * .35) : undefined, k = Math.sin(p.at * 91.7) * .5 + .5;
         const deep = p.to.deep, was = p.from.deep;
         if (was > .06) air.hear({ t: p.at + p.long * .26, voice: 'pull', loud: near * .60 * Math.min(1, was / .22), pan, rate: .85 + .3 * k, ...(low ? { low } : {}) });
-        air.hear({ t: p.at + p.long * .70 - (deep > .12 ? .06 : 0), voice: deep > .12 ? 'stamp' : 'tread', loud: near * (deep > .12 ? .80 : .62) * (.75 + .4 * p.hard), pan, rate: .88 + .24 * k, ...(low ? { low } : {}) });
+        air.hear({ t: w.touch(p), voice: deep > .12 ? 'stamp' : 'tread', loud: near * (deep > .12 ? .80 : .62) * (.75 + .4 * p.hard), pan, rate: .88 + .24 * k, ...(low ? { low } : {}) });
       }
       known.set(w, st[st.length - 1]);
     }

@@ -88,9 +88,9 @@ export class Me {
     this.puff += dt;
     if (this.puff > this.long) {
       this.puff = 0; this.long = 3.4 - 1.75 * this.toil - .5 * this.cold;
-      const out = 1 - .12 * this.toil;
-      this.tell({ t: t + .02, voice: 'out', loud: .025 + .075 * this.toil + .04 * this.cold, pan: 0, rate: out + .25 * this.toil, low: 1100 + 900 * this.toil });
-      this.tell({ t: t + this.long * .55, voice: 'in', loud: .010 + .045 * this.toil + .02 * this.cold, pan: 0, rate: 1 + .3 * this.toil, low: 2200 });
+      const out = .96 + .06 * Math.sin(t * 2.7);
+      this.tell({ t: t + .02, voice: 'out', loud: .05 + .12 * this.toil + .06 * this.cold, pan: 0, rate: out + .16 * this.toil });
+      this.tell({ t: t + this.long * .55, voice: 'in', loud: .03 + .08 * this.toil + .03 * this.cold, pan: 0, rate: .97 + .10 * this.toil });
     }
     /* the last of it has thinned out before the next one comes */
     this.breath.value.set(this.puff + .05, .75 + .35 * this.toil, (.22 + .34 * this.toil + .62 * this.cold) * (.5 + .5 * sm(-.95, -.60, look.pitch)) * (1 - sm(this.long - .75, this.long - .04, this.puff)));
@@ -211,7 +211,7 @@ export class Me {
     yield* this.until(.36, (k) => {
       this.s.settled.value = k;
       this.s.laid.value = sm(.0, .55, k); g.laid = this.s.laid.value;
-      if (k > .35 && !down) { down = true; this.sound('fall', .85, 1, 0, .25); this.fell = this.stage.time; }
+      if (k > .35 && !down) { down = true; this.sound('fall', .85, 1, .12, .25); this.fell = this.stage.time; }
     });
     this.s.settled.value = 1; this.s.laid.value = 1; g.laid = 1; this.state = 'off'; this.stage.me.off = true; this.goal = null; this.shut = .15; this.twist.to = 0;
     yield* this.until(1.1);
