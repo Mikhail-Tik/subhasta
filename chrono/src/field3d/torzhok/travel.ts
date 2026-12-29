@@ -203,7 +203,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       else if(canvas.dataset.walk)delete canvas.dataset.walk;
       free=mixView(free,Number(stroll.active),elapsed);
       const reaction=news.pose(clock);
-      track?.update(played,running,reaction.pause);
+      track?.update(played,running,reaction.pause,reaction.grief,reaction.call);
       const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
       const over=sight(played).over;
       if(returning){
