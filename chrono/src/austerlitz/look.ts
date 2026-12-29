@@ -4,6 +4,8 @@
    The hour is told as the sun's: `day` 0 is the morning of the fall, about nine; 1 is the evening, a little before four, when in the novel Napoleon rides over
    the field. The sun's places are reckoned for 49.13° N, 16.76° E, 2 December 1805, by local mean time (austerlic-bolkonskij.md, section 2). */
 
+import { BREATH_CUTS } from './cuts';
+
 export type V3 = [number, number, number];
 const D = Math.PI / 180;
 export const clamp = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
@@ -23,42 +25,53 @@ export function sunAt(hour: number): { height: number; bearing: number; way: V3 
 }
 export const MORNING = 9.1, EVENING = 15.72;
 
-/** no two breaths are alike: where in it the air turns, where it has all gone out, how deep it is */
-export function shape(n: number): { turn: number; gone: number; deep: number } {
-  const h = (k: number): number => { const s = Math.sin(n * 41.31 + k * 17.7) * 24634.6345; return s - Math.floor(s); };
-  return { turn: 0.35 + 0.10 * h(1), gone: 0.78 + 0.12 * h(2), deep: 0.78 + 0.40 * h(3) };
+/** The breaths, one after another, each a breath of the recording (cuts.ts) and the rest after it, seconds. The first four go by unheard, quick, after the run; then
+ *  he hears himself. Afterwards they come in no order, never one of the last two again. The chest that moves the picture and the breath in the ear are one and the same. */
+const FIRST: readonly (readonly [cut: number, rest: number])[] = [[0, 0.12], [2, 0.05], [1, 0.10], [3, 0.95], [6, 0.85], [2, 0.75], [4, 1.35], [5, 1.10], [8, 1.55], [4, 1.40], [9, 1.70]];
+/** the first breath he hears */
+export const HEARD = 4;
+const row: { at: number; cut: number; long: number; rest: number }[] = [];
+/** the breath number `n`: when it begins, which of the recording's it is, how long it sounds and how long the chest then lies still */
+export function breathOf(n: number): (typeof row)[number] {
+  while (row.length <= n) {
+    const i = row.length, last = row[i - 1], at = last ? last.at + last.long + last.rest : 0, h = (k: number): number => { const s = Math.sin(i * 41.31 + k * 17.7) * 24634.6345; return s - Math.floor(s); };
+    let [cut, rest] = FIRST[i] ?? [3 + Math.floor(h(1) * 7), 1.2 + 1.3 * h(2)];
+    if (i >= FIRST.length) while (cut === 6 || cut === last!.cut || cut === row[i - 2]!.cut) cut = cut === 9 ? 3 : cut + 1;
+    row.push({ at, cut, long: BREATH_CUTS[cut]!.long, rest });
+  }
+  return row[n]!;
 }
-
-/** One breath of a man who has been running and grows quiet: seconds to a breath, longer and longer; how full the chest is, 0..1, and where in the breath he is. */
-export function breath(t: number): { full: number; out: number; at: number; n: number } {
-  /* 2.4 s a breath at the fall, 5.2 after half a minute: the breaths so far are the sum of the rate */
-  const slow = 5.2, quick = 2.4, tau = 11, even = t / slow + (1 / quick - 1 / slow) * tau * (1 - Math.exp(-Math.max(0, t) / tau));
-  /* no two breaths of a man are of a length: some are held, some come early */
-  const n = even + 0.050 * Math.sin(t * 0.87) + 0.034 * Math.sin(t * 0.49);
-  const at = n - Math.floor(n), { turn: rise, gone, deep } = shape(Math.floor(n));
-  const full = deep * (at < rise ? 0.5 - 0.5 * Math.cos((Math.PI * at) / rise) : 0.5 + 0.5 * Math.cos((Math.PI * Math.min(1, (at - rise) / (gone - rise)))));
-  return { full, out: at < rise ? -1 : (at - rise) / (1 - rise), at, n: Math.floor(n) };
+/** How full the chest is at a second, 0..1; `out` −1 while he draws the breath in, then 0..1 as it leaves him; and which breath it is. */
+export function breath(t: number): { full: number; out: number; n: number } {
+  let n = 0; while (t >= breathOf(n + 1).at) n++;
+  const b = breathOf(n), c = BREATH_CUTS[b.cut]!, s = Math.max(0, t - b.at), deep = 0.7 + 0.18 * (c.long - 1.5);
+  const full = deep * (s < c.out ? 0.5 - 0.5 * Math.cos(Math.PI * clamp(s / c.turn)) : 0.5 + 0.5 * Math.cos(Math.PI * clamp((s - c.out) / (c.long - c.out))));
+  return { full, out: s < c.out ? -1 : clamp((s - c.out) / 2.6), n };
 }
 
 /** slow wandering without a period one could notice */
 const roam = (t: number, s: number): number => 0.5 * Math.sin(t * 0.231 + s) + 0.3 * Math.sin(t * 0.377 + 2.1 * s) + 0.2 * Math.sin(t * 0.613 + 3.7 * s);
 
-/** Where he looks of himself. Eyes do not float: they rest on something, go over to another thing when there is a reason, and rest again, the head coming after
- *  them. In the first half minute: the edge of the great cloud, the deep gap, then the stem that has just stirred by his cheek, and back into the height.
- *  [when he begins to turn, how long it takes, across, up], radians. */
-const GLANCES: readonly (readonly [number, number, number, number])[] = [[4.6, 1.5, 0.050, -0.008], [11.95, 1.6, -0.014, 0.046], [20.25, 1.3, -0.050, -0.034], [24.1, 1.9, 0.008, 0.030]];
-export function glance(t: number): Gaze {
-  const all: (readonly [number, number, number, number])[] = [...GLANCES];
-  /* afterwards every six to ten seconds, never far and never to the same place */
-  for (let i = 0, at = 32; at < t; i++) { const h = (k: number): number => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); }; all.push([at, 1.5 + 0.8 * h(1), (h(2) - 0.5) * 0.09, (h(3) - 0.42) * 0.07]); at += 6 + 4 * h(4); }
-  let x = 0, y = 0;
-  for (const [at, long, gx, gy] of all) {
+/** Where he looks of himself. His eyes search and do not float: they rest on something, go over to another thing when there is a reason, rest again, and the head comes
+ *  after them. In the first half minute: the edge of a cloud; a rift in the grey, where they stay; the stem that has stirred by his cheek, down to the grass, and there
+ *  the eye takes hold of the near thing and the sky goes soft; then slowly back into the height, to the same rift.
+ *  [when he begins to turn, how long it takes, across, up, radians, how far the eye has taken hold of what is near]. */
+type Glance = readonly [at: number, long: number, x: number, y: number, close: number];
+const GLANCES: readonly Glance[] = [[4.4, 1.9, 0.070, 0.012, 0], [11.55, 2.1, -0.045, 0.082, 0], [20.15, 1.7, -0.150, -0.098, 1], [24.0, 2.6, -0.030, 0.090, 0]];
+export function glance(t: number, day = 0): Gaze & { close: number } {
+  const all: Glance[] = [...GLANCES];
+  /* afterwards every six to ten seconds to another place, now and then to the grass again */
+  for (let i = 0, at = 33; at < t; i++) { const h = (k: number): number => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); }, down = h(5) < 0.2; all.push([at, 1.9 + 0.8 * h(1), down ? -0.13 : (h(2) - 0.5) * 0.17, down ? -0.08 : (h(3) - 0.30) * 0.12, down ? 1 : 0]); at += 6 + 4 * h(4); }
+  let x = 0, y = 0, close = 0;
+  for (const [at, long, gx, gy, near] of all) {
     if (t <= at) break;
-    /* quickly off, slowly home: the eyes are there at once, the head settles after them */
-    const u = clamp((t - at) / long), w = 1 - (1 - u) ** 1.5, k = w * w * w * (w * (w * 6 - 15) + 10);
-    x += (gx - x) * k; y += (gy - y) * k;
+    /* sooner off than home: the eyes are there first, the head settles after them */
+    const u = clamp((t - at) / long), w = 1 - (1 - u) ** 1.45, k = w * w * w * (w * (w * 6 - 15) + 10);
+    x += (gx - x) * k; y += (gy - y) * k; close += (near - close) * smooth(0.25, 0.8, u);
   }
-  return { x, y };
+  /* in the evening he looks at nothing but the sky */
+  const up = smooth(0.35, 0.6, day);
+  return { x: x * (1 - 0.7 * up), y: mix(y, 0.030 + 0.25 * y, up), close: close * (1 - up) };
 }
 
 /** The stem he fell upon frees itself and swings, 0 rest … 1 pressed down: the one thing that moves near him. */
@@ -69,7 +82,7 @@ export interface Gaze { /** where he turned his eyes, radians */ x: number; y: n
 export interface Look {
   right: V3; up: V3; ahead: V3; wide: [number, number]; nod: V3;
   time: number; sun: V3; sunlight: V3; zenith: V3; rim: V3; dusk: V3; deck: [number, number, number, number]; share: [number, number];
-  mist: [number, number, number, number]; lids: V3; stir: [number, number, number, number]; pupil: number;
+  mist: [number, number, number, number]; lids: V3; stir: [number, number, number, number]; pupil: number; /** what the eye is focused on, 1/m: 0 the sky */ focus: number;
 }
 /** half the height of what he sees, radians, at a wide window */
 const HALF = 29 * D;
@@ -80,7 +93,7 @@ export function look(t: number, day: number, shut: number, aspect: number, gaze:
   /* the head lies on the ground and is moved by the chest; the eyes wander less and less */
   const heave = calm * mix(0.0075, 0.0034, tired) * (b.full - 0.5), drift = calm * mix(0.016, 0.0075, tired);
   /* the head has just struck the ground: it rocks once and lies still */
-  const rock = calm * Math.exp(-t * 1.7), own = glance(t), nod = 0.050 * rock * Math.cos(t * 3.4);
+  const rock = calm * Math.exp(-t * 1.7), own = glance(t, day), nod = 0.050 * rock * Math.cos(t * 3.4);
   const nx = 0.5 * drift * roam(t, 1.3) + 0.25 * heave + calm * own.x + 0.022 * rock * Math.sin(t * 2.9), ny = 0.4 * drift * roam(t * 0.9, 4.2) + heave - calm * own.y + nod;
   const roll = calm * (0.005 * roam(t * 0.6, 7.7) + 0.16 * own.x) + 0.035 * rock * Math.sin(t * 2.6 + 0.6);
   /* the face looks up and a little towards the feet: a head on the ground does */
@@ -95,26 +108,27 @@ export function look(t: number, day: number, shut: number, aspect: number, gaze:
 
   /* the light: cold and pale at nine; before four the low sun comes under the cloud, from the feet's side, the colour of old brass */
   const eve = smooth(0.35, 1, day), noon = Math.sin(Math.PI * clamp(day));
-  const sunlight = mix3(mix3([0.80, 0.70, 0.57], [0.95, 0.88, 0.78], noon), [0.80, 0.42, 0.18], eve);
-  const zenith = mix3([0.125, 0.190, 0.300], [0.060, 0.090, 0.170], eve), rim = mix3([0.395, 0.447, 0.512], [0.36, 0.315, 0.31], eve), dusk = mix3([0.165, 0.180, 0.208], [0.19, 0.145, 0.14], eve);
+  const sunlight = mix3(mix3([0.47, 0.435, 0.39], [0.70, 0.66, 0.60], noon), [0.80, 0.42, 0.18], eve);
+  const zenith = mix3([0.160, 0.200, 0.258], [0.060, 0.090, 0.170], eve), rim = mix3([0.400, 0.428, 0.462], [0.36, 0.315, 0.31], eve), dusk = mix3([0.140, 0.153, 0.178], [0.19, 0.145, 0.14], eve);
   /* the novel: «с еще выше поднявшимися плывущими облаками» — by the evening they have gone up and closed */
-  const deck: Look['deck'] = [mix(980, 1500, eve), mix(1420, 2080, eve), mix(0.425, 0.36, eve), mix(0.022, 0.014, eve)];
+  const deck: Look['deck'] = [mix(1500, 1620, eve), mix(1960, 2260, eve), mix(0.47, 0.37, eve), mix(0.0165, 0.0125, eve)];
   const gone = Math.max(0, b.out), cold = mix(0.34, 0.20, tired);
   return {
     right, up, ahead, wide, nod: [-across, ny - gaze.y - 0.5 * heave, roll],
     /* six and a half hours of drift go by behind the lids */
-    time: 140 + t + day * 2600, sun: s.way, sunlight, zenith, rim, dusk, deck, share: [mix(0.50, 0.7, eve), mix(0.70, 0.85, eve)],
+    time: 140 + t + day * 2900, sun: s.way, sunlight, zenith, rim, dusk, deck, share: [mix(0.76, 0.7, eve), mix(1.0, 0.85, eve)],
     mist: [b.out < 0 ? 0 : cold * smooth(0, 0.22, b.out) * (1 - smooth(0.45, 1, b.out)), gone * 2.3, 0.10 + 0.05 * roam(b.n * 9.1, 2), (b.n * 0.377) % 1],
     lids: [shut, mix(0.9, 0.55, eve) + 0.25 * noon, smooth(3, 6, t)],
-    stir: [0.35 + 0.25 * roam(t * 0.7, 3), stem(t), 0.0045 * (b.full - 0.5), 0],
-    pupil: mix(0.0052, 0.0060, eve) + 0.010 * (1 - smooth(0.2, 2.4, t)),
+    /* …and behind the lids the silk is gone: «знамя уже, как трофей, было взято французами» (гл. XIX); the staff lies beside him, thrown down */
+    stir: [0.35 + 0.25 * roam(t * 0.7, 3), stem(t), 0.0045 * (b.full - 0.5), smooth(0.35, 0.6, day)],
+    pupil: mix(0.0052, 0.0060, eve) + 0.010 * (1 - smooth(0.2, 2.4, t)), focus: 2.7 * own.close * calm,
   };
 }
 
 /** How the eyes come open after the blow, and the blinks of the first half minute: one as he looks away from the cloud, a shorter one as he leaves the stem: 0 open … 1 shut. */
 export function lidsOf(t: number): number {
   const open = 1 - smooth(0.15, 1.5, t) * 0.86 - smooth(1.7, 2.6, t) * 0.14, blink = (at: number, long: number): number => { const s = (t - at) / long; return s < 0 || s > 1 ? 0 : s < 0.38 ? smooth(0, 0.38, s) : 1 - smooth(0.42, 1, s); };
-  return clamp(Math.max(open, blink(11.6, 0.42), blink(24.02, 0.30)));
+  return clamp(Math.max(open, blink(11.6, 0.42), blink(24.1, 0.34)));
 }
 
 /** The viewer shut his eyes at `from` and opens them at `to` (seconds of the page): how far shut they are, and how far the day has gone behind them. */

@@ -3,12 +3,12 @@
    he can shut them; while they are shut the day goes by. No clock runs against him.
 
    It draws with WebGL 2 alone, three passes: the heaps at a part of the size, the sky over the whole of it, the grass and the staff. */
-import { clamp, eyes, lidsOf, look, SPRINGS, type Look } from './look';
+import { clamp, eyes, lidsOf, look, type Look } from './look';
 import { FLOATS, near } from './near';
 import { FULL_VS, HEAP_FS, NEAR_FS, NEAR_VS, SKY_FS, TILE_FS } from './shaders';
-import { breaths, fight, RATE, rustle, sigh, type Stereo } from './sound';
+import { lead, pieces } from './sound';
 
-declare global { interface Window { __sky?: { /** draws a second of the scene, whatever the clock says */ at(t: number, day?: number, shut?: number): void; cost(): number; scale(): number } } }
+declare global { interface Window { __CHRONO_AUDIO?: string; __sky?: { /** draws a second of the scene, whatever the clock says */ at(t: number, day?: number, shut?: number): void; cost(): number; scale(): number } } }
 const TILE = 1024;
 
 function program(gl: WebGL2RenderingContext, vs: string, fs: string): { p: WebGLProgram; at: Record<string, WebGLUniformLocation> } {
@@ -61,23 +61,33 @@ function painter(canvas: HTMLCanvasElement) {
       gl.useProgram(heapP.p); tell(heapP, u); gl.uniform1i(heapP.at.tile!, 0); into(heaps, w, h); gl.drawArrays(gl.TRIANGLES, 0, 3);
       into(null, W, H); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, heaps);
       gl.useProgram(skyP.p); tell(skyP, u); gl.uniform1i(skyP.at.tile!, 0); gl.uniform1i(skyP.at.heaps!, 1); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(hedge); gl.useProgram(nearP.p); tell(nearP, u); gl.drawArrays(gl.TRIANGLES, 0, stems.count);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(hedge); gl.useProgram(nearP.p); tell(nearP, u); gl.uniform1i(nearP.at.tile!, 0); gl.drawArrays(gl.TRIANGLES, 0, stems.count);
     },
   };
 }
 
-/** What he hears, laid on the browser's own clock from the moment the eyes open. The pieces are the recording's (sound.ts). */
+/** What he hears: the recording's own list of pieces (sound.ts) laid on the browser's clock from the moment the eyes open. The file comes with the first touch. */
 function ears() {
-  let ac: AudioContext | null = null, zero = 0, told = 0;
-  const made = (s: Stereo): AudioBuffer => { const b = ac!.createBuffer(2, s[0].length, RATE); b.copyToChannel(s[0], 0); b.copyToChannel(s[1], 1); return b; };
-  const lay = (s: Stereo, at: number, loud: number): void => { const n = ac!.createBufferSource(), g = ac!.createGain(); n.buffer = made(s); g.gain.value = loud; n.connect(g).connect(ac!.destination); n.start(Math.max(ac!.currentTime, zero + at)); };
+  let ac: AudioContext | null = null, file: AudioBuffer | null = null, zero = 0, told = 0, skip = 0, late = 0;
+  const base = window.__CHRONO_AUDIO ?? 'audio/';
   return {
-    /** the pieces are made before the first of them is due */
-    begin(): void { const first = fight(), second = rustle(); try { ac = new AudioContext({ sampleRate: RATE }); } catch { return; } void ac.resume(); zero = ac.currentTime + 0.03; lay(first, 0, 1); lay(second, SPRINGS, 1); },
-    /** the breaths of the next seconds */
-    step(t: number): void { if (!ac || t + 8 < told) return; for (const b of breaths(t + 16)) if (b.at >= told && b.at > t) { lay(sigh(b.long, b.k, b.tired), b.at, b.loud); told = b.at + 0.01; } },
+    /** in the first touch: opens the sound, fetches it and has it ready; without it the scene goes on in silence */
+    async open(): Promise<void> {
+      try { ac = new AudioContext({ latencyHint: 'interactive' }); void ac.resume(); const a = await fetch(`${base}austerlitz/lying.mp3`); if (!a.ok) throw new Error(`lying.mp3 ${a.status}`); file = await ac.decodeAudioData(await a.arrayBuffer()); skip = lead(file.getChannelData(0), file.sampleRate); }
+      catch (e) { console.warn('austerlitz: no sound', e); }
+    },
+    begin(): void { if (ac) zero = ac.currentTime + 0.04; },
+    /** the pieces of the next seconds, each once */
+    step(t: number): void {
+      if (!ac || !file || t + 6 < told) return;
+      /* what is laid down now is heard later by as much as the machine and the loudspeaker take: the picture waits for it (now) */
+      late = Math.min(0.3, (ac.outputLatency || ac.baseLatency || 0));
+      for (const p of pieces(told, t + 12)) { const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = file; g.gain.value = p.loud; n.connect(g).connect(ac.destination); n.start(Math.max(ac.currentTime, zero + p.at), skip + p.cut, p.long); }
+      told = t + 12;
+    },
     hush(on: boolean): void { void (on ? ac?.suspend() : ac?.resume()); },
-    now: (): number | null => (ac && ac.state === 'running' ? ac.currentTime - zero : null),
+    /** the second that is in his ears now */
+    now: (): number | null => (ac && file && ac.state === 'running' ? ac.currentTime - zero - late : null),
     stop(): void { void ac?.close(); ac = null; },
   };
 }
@@ -124,7 +134,12 @@ export function lie(host: HTMLElement): { leave(): void } {
     cost += (dt * 1000 - cost) * 0.05; slow = t > 2 && cost > 19.5 ? slow + dt : 0;
     if (slow > 1.2) { slow = 0; cost = 12; if (scale > 0.26) scale *= 0.75; else if (ratio > 0.7) { ratio *= 0.8; size(); } }
   };
-  const wake = (): void => { if (living) return; heard.begin(); living = true; last = performance.now(); open.remove(); canvas.focus({ preventScroll: true }); };
+  let called = false;
+  const wake = (): void => {
+    if (called) return; called = true; open.style.opacity = '0'; open.disabled = true;
+    /* the blow is heard in the very moment it falls: the scene waits for its sound, though not for ever */
+    void Promise.race([heard.open(), new Promise((r) => setTimeout(r, 6000))]).then(() => { if (signal.aborted) return; heard.begin(); living = true; last = performance.now(); open.remove(); canvas.focus({ preventScroll: true }); });
+  };
   open.addEventListener('click', wake, { signal });
   canvas.addEventListener('pointermove', (e) => { want.x = (e.clientX / innerWidth - 0.5) * 0.17; want.y = -(e.clientY / innerHeight - 0.5) * 0.12; }, { signal });
   /* a press shuts the eyes, letting go opens them */

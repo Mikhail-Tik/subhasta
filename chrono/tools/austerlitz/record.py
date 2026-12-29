@@ -37,7 +37,7 @@ for i, u in enumerate(plan['frames']):
     heap_p['tile'].value = 0; hf.use(); draw(heap_p)
     sky_p['tile'].value = 0; sky_p['heaps'].value = 1; pf.use(); draw(sky_p)
     gl.enable(moderngl.BLEND); gl.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA
-    near.render(moderngl.TRIANGLES)
+    tile.use(0); near_p['tile'].value = 0; near.render(moderngl.TRIANGLES)
     raw = pf.read(components=3)
     if film: ff.stdin.write(raw)
     else: Image.frombytes('RGB', (W, H), raw).transpose(Image.FLIP_TOP_BOTTOM).save(f'{out}/{i:04d}.png')

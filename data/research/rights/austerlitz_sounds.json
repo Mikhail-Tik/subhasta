@@ -1,0 +1,113 @@
+{
+ "checked": "2026-12-29",
+ "sounds": [
+  {
+   "file": "br52.flac",
+   "item": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "name": "R15-52-Man Breathing In and Out.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мужчина дышит",
+   "thing": true,
+   "used": [
+    "дыхание"
+   ]
+  },
+  {
+   "file": "br30.flac",
+   "item": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "name": "R15-30-Man Breathing Heavily.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мужчина тяжело дышит",
+   "thing": true,
+   "used": [
+    "дыхание"
+   ]
+  },
+  {
+   "file": "br42.flac",
+   "item": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "name": "R15-42-Man Sighing.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мужчина вздыхает",
+   "thing": true,
+   "used": [
+    "дыхание"
+   ]
+  },
+  {
+   "file": "muskbat.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "ANTIQUE/GUNAntq_Muskets firing in battle_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мушкеты в бою",
+   "thing": true,
+   "used": [
+    "бой"
+   ]
+  },
+  {
+   "file": "muskmany.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "ANTIQUE/GUNAntq_Many muskets firing_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "много мушкетов",
+   "thing": true,
+   "used": [
+    "бой"
+   ]
+  },
+  {
+   "file": "distcan.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "CANNON/GUNCano_Distant cannon fire_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "пушки вдали; каких лет орудие, не сказано",
+   "thing": false,
+   "used": [
+    "бой"
+   ]
+  },
+  {
+   "file": "men.flac",
+   "item": "https://archive.org/details/SSE_Library_CROWDS",
+   "name": "BATTLE/CRWDBatl_Group of men yelling with sword fight clicking_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мужчины кричат, звенит железо",
+   "thing": false,
+   "used": [
+    "бой"
+   ]
+  },
+  {
+   "file": "fall.flac",
+   "item": "https://archive.org/details/Red_Library_Fights",
+   "name": "R09-78-Falling with Clatter and Breathing.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "человек падает",
+   "thing": true,
+   "used": [
+    "удар о землю"
+   ]
+  },
+  {
+   "file": "straw.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "name": "R18-06-Straw or Brush Rattles and Crackles.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "шуршит солома или хворост; нужен один сухой стебель о сукно",
+   "thing": false,
+   "used": [
+    "стебель"
+   ]
+  }
+ ]
+}

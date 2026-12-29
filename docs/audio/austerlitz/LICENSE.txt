@@ -1,0 +1,58 @@
+Звуки сцены «Небо Аустерлица» ChronoGlobe (docs/audio/austerlitz/lying.mp3)
+
+Все звуки записаны микрофоном и отданы без условий (CC0 1.0); права прочитаны на странице каждой записи 29 декабря 2026.
+Нарезка, шумоочистка и громкость: chrono/tools/austerlitz/heard.py. «Замена» значит, что записан похожий предмет, а не тот самый.
+
+мужчина дышит
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-52-Man Breathing In and Out.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: дыхание
+
+мужчина тяжело дышит
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-30-Man Breathing Heavily.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: дыхание
+
+мужчина вздыхает
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-42-Man Sighing.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: дыхание
+
+мушкеты в бою
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «ANTIQUE/GUNAntq_Muskets firing in battle_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: бой
+
+много мушкетов
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «ANTIQUE/GUNAntq_Many muskets firing_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: бой
+
+пушки вдали; каких лет орудие, не сказано
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «CANNON/GUNCano_Distant cannon fire_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: бой (замена)
+
+мужчины кричат, звенит железо
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_CROWDS  «BATTLE/CRWDBatl_Group of men yelling with sword fight clicking_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: бой (замена)
+
+человек падает
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Fights  «R09-78-Falling with Clatter and Breathing.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: удар о землю
+
+шуршит солома или хворост; нужен один сухой стебель о сукно
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_2  «R18-06-Straw or Brush Rattles and Crackles.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: стебель (замена)
