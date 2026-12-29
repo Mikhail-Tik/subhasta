@@ -74,9 +74,9 @@ export class Ground {
     };
     each(R, (px, pz, k) => {
       const ex = px - x, ez = pz - z, u = (ex * fx + ez * fz) / .152, v = (ex * fz - ez * fx) / (.066 * (deep > .08 ? 1.35 : 1));
-      const a = Math.atan2(v, u), jag = 1 + .10 * Math.sin(a * 3 + wob * 5) + .06 * Math.sin(a * 5 + wob * 9);
+      const a = Math.atan2(v, u), jag = 1 + .10 * Math.sin(a * 3 + wob * 5) + .07 * Math.sin(a * 5 + wob * 9) + .05 * Math.sin(a * 11 + wob * 4) + .05 * Math.sin(px * 83 + wob) * Math.sin(pz * 71);
       const r = Math.pow(Math.pow(Math.abs(u < 0 ? u * .82 : u), 2.6) + Math.pow(Math.abs(v), 2.4), 1 / 2.5) * jag;
-      const old = d[k + 1]! / 255 - RIM, cut = deep * sm(deep > .08 ? 1.95 : 1.4, deep > .08 ? .55 : .7, r) / DEEP, rim = deep > .08 ? .050 * Math.exp(-(((r - 2.0) / .42) ** 2)) * (1 + .5 * Math.sin(a * 4 + wob * 3)) / DEEP : .010 * Math.exp(-(((r - 1.45) / .22) ** 2)) / DEEP;
+      const old = d[k + 1]! / 255 - RIM, cut = deep * sm(deep > .08 ? 1.70 : 1.4, deep > .08 ? .78 : .7, r) / DEEP, rim = deep > .08 ? .050 * Math.exp(-(((r - 1.95) / .34) ** 2)) * (1 + .5 * Math.sin(a * 4 + wob * 3)) / DEEP : .010 * Math.exp(-(((r - 1.45) / .22) ** 2)) / DEEP;
       const now = Math.max(old, cut) - rim * (old < .03 ? 1 : 0);
       d[k + 1] = Math.round(clamp(now + RIM) * 255); d[k + 2] = Math.max(d[k + 2]!, Math.round(255 * sm(2.6, .4, r)));
     });

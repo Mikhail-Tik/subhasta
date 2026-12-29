@@ -44,7 +44,7 @@ export class Man {
     for (;; yield) {
       const h = s.here, dx = x - h.x, dz = z - h.z, d = Math.hypot(dx, dz); if (d < near) return;
       const t = this.stage.time, ux = dx / d, uz = dz / d, m = this.stage.me, a = (m.x - h.x) * ux + (m.z - h.z) * uz, b = Math.abs((m.x - h.x) * uz - (m.z - h.z) * ux);
-      if (a > 0 && a < 1.75 && b < .85) { since ||= t; if (t > this.w.busyTill) this.face(m, 4); s.still(t); if (t - since > 5) return; continue; }
+      if (a > 0 && a < 1.5 && b < .72) { since ||= t; if (t > this.w.busyTill) this.face(m, 4); s.still(t); if (t - since > 5) return; continue; }
       since = 0;
       if (!s.ready(t) || (pause > 0 && t < this.w.busyTill + pause)) continue;
       if (!s.go(t, ux, uz, h.yaw + Math.max(-.7, Math.min(.7, wrap(Math.atan2(dx, dz) - h.yaw))), Math.min(long, Math.max(.45, d / .6)))) return;

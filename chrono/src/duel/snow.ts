@@ -1,8 +1,9 @@
 import * as T from 'three';
 import type { Files } from './load';
 import type { Beat } from './gait';
+import type { Ground } from './ground';
 import { TRACE, type Shared } from './matter';
-import { SKY } from './sky';
+import { BATHED, SKY } from './sky';
 
 /* Loose snow: the lumps that lie along the way and crumble in it, and what a boot throws when it is torn out or stamped in. */
 const lump = (detail: number, seed: number): T.BufferGeometry => {
@@ -48,6 +49,31 @@ export function crumbs(f: Files, s: Shared, ground: (x: number, z: number) => nu
     out.add(m);
   }
   return out;
+}
+
+/** lumps of the crust that a boot breaks out of whole snow: they stay where they fell */
+export function litter(f: Files, ground: Ground): { group: T.Group; drop(x: number, z: number, deep: number): void } {
+  const KEEP = 420, group = new T.Group(), kinds = [0, 1, 2].map((c) => {
+    const m = new T.InstancedMesh(lump(c === 2 ? 0 : 1, c * 3.3 + 5), new T.ShaderMaterial({
+      uniforms: { map: { value: f.light.bare }, range: { value: f.place.ranges.bare } },
+      vertexShader: /* glsl */ `attribute vec2 on; varying vec3 vN, vP; varying vec2 vOn;
+        void main() { vec4 p = instanceMatrix * vec4(position, 1.); vP = p.xyz; vN = normalize(mat3(instanceMatrix) * normal); vOn = on; gl_Position = projectionMatrix * viewMatrix * p; }`,
+      fragmentShader: /* glsl */ `uniform sampler2D map; uniform float range; varying vec3 vN, vP; varying vec2 vOn; ${SKY} ${BATHED}
+        void main() { vec3 n = normalize(vN), to = vP - cameraPosition; vec3 c = pow(texture2D(map, vOn).rgb, vec3(${f.place.gamma.toFixed(2)})) * range * bathed(n) / bathed(vec3(0., 1., 0.)) * (.70 + .30 * n.y);
+          gl_FragColor = vec4(aired(c, to, length(to)), 1.); }`,
+    }), KEEP);
+    m.geometry.setAttribute('on', new T.InstancedBufferAttribute(new Float32Array(KEEP * 2), 2)); m.frustumCulled = false; m.renderOrder = -4; m.count = 0; group.add(m);
+    return m;
+  });
+  let n = 0, k = 4177; const rand = (): number => { k = Math.imul(k ^ (k >>> 15), 2246822519) + 0x9e3779b9 | 0; return ((k ^ (k >>> 13)) >>> 0) / 4294967296; }, q = new T.Object3D();
+  return { group, drop(x, z, deep) {
+    if (deep < .12) return;
+    for (let i = 0; i < 13; i++) {
+      const a = rand() * 6.283, d = .13 + .20 * rand() ** 1.6, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d, r = .005 + .017 * rand() ** 3, m = kinds[n % 3]!, at = Math.floor(n / 3) % KEEP;
+      q.position.set(px, ground.height(px, pz) + r * .25, pz); q.rotation.set(rand() * 6.3, rand() * 6.3, rand() * 6.3); q.scale.set(r * (.8 + rand() * .7), r * (.55 + rand() * .4), r * (.8 + rand() * .6)); q.updateMatrix(); m.setMatrixAt(at, q.matrix); m.instanceMatrix.needsUpdate = true;
+      const on = m.geometry.getAttribute('on') as T.InstancedBufferAttribute; on.setXY(at, ...ground.lit(px, pz)); on.needsUpdate = true; m.count = Math.max(m.count, at + 1); n++;
+    }
+  } };
 }
 
 const BEATS = 10, EACH = 130;

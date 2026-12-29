@@ -45,15 +45,17 @@ export class Stride {
     this.w.step(at, long, left, { x, z, yaw, ...bed }, .065 + .015 * deep + .03 * this.rand(5), .45 + .35 * deep + .2 * this.rand(6));
     this.n++; this.taken++;
   }
-  /** stand: the hind foot is brought up, and he turns on the spot when he has twisted too far */
+  /** stand: the hind foot is brought up beside the other, and he turns on the spot when he has twisted too far */
   still(t: number, face: number | null = null): void {
     if (!this.ready(t)) return;
     const last = this.w.steps[this.w.steps.length - 1]; if (last && t < last.at + last.long + .12) return;
-    const h = this.here, want = face ?? h.yaw, turn = wrap(want - h.yaw), { L, R } = this.w.stand, yaw = h.yaw + Math.max(-.85, Math.min(.85, turn));
-    const apart = (L.x - R.x) * Math.sin(h.yaw) + (L.z - R.z) * Math.cos(h.yaw), uneven = wrap(L.yaw - R.yaw - .2);
-    if (Math.abs(turn) < .62 && Math.abs(apart) < .20 && Math.abs(uneven) < .3) return;
-    const left = Math.abs(turn) >= .62 ? turn > 0 : Math.abs(uneven) >= .3 ? Math.abs(wrap(L.yaw + this.w.way - want)) > Math.abs(wrap(R.yaw + this.w.way - want)) : apart < 0, side = left ? 1 : -1, other = left ? R : L;
-    this.set(t, left, other.x + Math.cos(yaw) * side * this.wide * 2, other.z - Math.sin(yaw) * side * this.wide * 2, yaw, .3);
+    const { L, R } = this.w.stand, left = last ? !last.left : false, on = left ? R : L, off = left ? L : R, side = left ? 1 : -1, yaw = on.yaw + this.w.way + side * .10;
+    const x = on.x + Math.cos(yaw) * side * this.wide * 2, z = on.z - Math.sin(yaw) * side * this.wide * 2;
+    if (last && (Math.hypot(off.x - x, off.z - z) > .13 || Math.abs(wrap(off.yaw + this.w.way - side * .10 - yaw)) > .30)) { this.set(t, left, x, z, yaw, .3); return; }
+    if (face === null) return;
+    const h = this.here, turn = wrap(face - h.yaw); if (Math.abs(turn) < .66) return;
+    const l = turn > 0, k = l ? 1 : -1, q = l ? R : L, to = h.yaw + Math.max(-.9, Math.min(.9, turn));
+    this.set(t, l, q.x + Math.cos(to) * k * this.wide * 2, q.z - Math.sin(to) * k * this.wide * 2, to, .3);
   }
   /** each foot back to where it was drawn */
   foot(t: number, left: boolean, to: Foot): boolean {

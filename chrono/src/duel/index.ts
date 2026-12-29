@@ -8,7 +8,7 @@ import { joining, Man, measuring, onPlace, reached, stones, treading, type Stage
 import { bump } from './motion';
 import { picture } from './picture';
 import { heaven } from './sky';
-import { crumbs, thrown } from './snow';
+import { crumbs, litter, thrown } from './snow';
 import { ear } from './sound';
 import { breath, spindrift } from './weather';
 
@@ -72,7 +72,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   const trunks = f.parts.filter((p) => p.kind === 'bark' && p.at && p.name !== 'road').map((p) => ({ x: p.at![0]!, z: p.at![2]!, r: .20 })), far = onPlace(10.2, .78);
   const fixed = stones(trunks, [2.72, -5.45], () => stage.me.off, { x: COAT.x + .06, z: COAT.y, r: .62 }, { x: far[0], z: far[1], r: .42 });
   men.dantes.stride.round = men.darchiac.stride.round = () => fixed().slice(-3);
-  me.stride.round = () => [...fixed(), ...Object.values(men).map((q) => { const h = q.stride.here; return { x: h.x, z: h.z, r: .34 }; })];
+  me.stride.round = () => [...fixed(), ...Object.values(men).map((q) => { const h = q.stride.here; return { x: h.x, z: h.z, r: .62 }; })];
   const foot = (w: Walker): void => { for (const q of [w.stand.L, w.stand.R]) { const deep = Math.max(.03, ground.height(q.x, q.z) - q.y); q.deep = deep; ground.press(q.x, q.z, q.yaw + w.way, deep, 0); } };
   const eye0 = f.place.eye as [number, number, number];
   if (still) { ground.clean(true); ground.laid = 1; s.whole.value = 1; stage.me.off = stage.marked = true; me.after(); foot(feet.darchiac); men.dantes.play(treading(men.dantes)); me.stand(eye0[0], eye0[2], Math.PI); }
@@ -86,7 +86,8 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   }
   let extra: Beat[] = [];
   const all = Object.values(feet), spray = thrown(s, (t) => [...all.flatMap((w) => w.beats(t)), ...extra]), grains = spindrift(s), carry = new T.Matrix4();
-  scene.add(crumbs(f, s, made, (x, z) => ground.lit(x, z)), grains, spray.points, breath(f, s, { carry, how: me.breath }));
+  const bits = litter(f, ground);
+  scene.add(bits.group, crumbs(f, s, made, (x, z) => ground.lit(x, z)), grains, spray.points, breath(f, s, { carry, how: me.breath }));
 
   const eye = new T.Vector3(...eye0);
   const look = { ...REST }, want = { ...REST };
@@ -157,7 +158,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     if (!still) me.tick(dt, look);
     const h = me.stride.here; stage.me.x = h.x; stage.me.z = h.z; stage.me.steps = me.steps;
     men.darchiac.tick(dt); men.dantes.tick(dt);
-    for (const w of all) w.landed(t, (b, q) => { ground.press(q.to.x, q.to.z, q.to.yaw + w.way, q.to.deep, still ? 0 : .30); void b; });
+    for (const w of all) w.landed(t, (b, q) => { ground.press(q.to.x, q.to.z, q.to.yaw + w.way, q.to.deep, still ? 0 : .30); bits.drop(b.x, b.z, q.to.deep); });
     if (me.state === 'fly') ground.lay(2.2, 5.2);
     if (me.fell > 0 && extra.length === 0) extra = [0, 1, 2].map((i) => ({ t: me.fell + i * .03, x: COAT.x + [-.25, .3, .05][i]!, y: made(COAT.x, COAT.y) + .06, z: COAT.y + [.35, .1, -.4][i]!, stamp: true, hard: .9, deep: .3, yaw: 0, wide: .55 }));
     listen(); ground.send();
@@ -185,7 +186,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     wish(dt);
     /* where his hands are busy the eyes follow, unless the viewer is looking elsewhere */
     const d = me.drawn;
-    if (d && stage.time - turned > 1.4) { const x = d.x - camera.position.x, y = d.y - camera.position.y, z = d.z - camera.position.z, k = 1 - Math.exp(-dt * d.k), to = Math.atan2(-x, -z); want.yaw += Math.atan2(Math.sin(to - want.yaw), Math.cos(to - want.yaw)) * k; want.pitch += (Math.max(-1.22, Math.atan2(y, Math.hypot(x, z))) - want.pitch) * k; }
+    if (d && stage.time - turned > 1.4) { const { x, y, z } = d.at().sub(camera.position), k = 1 - Math.exp(-dt * d.k), to = Math.atan2(-x, -z); want.yaw += Math.atan2(Math.sin(to - want.yaw), Math.cos(to - want.yaw)) * k; want.pitch += (Math.max(-1.22, Math.atan2(y, Math.hypot(x, z))) - want.pitch) * k; }
     const k = 1 - Math.exp(-dt * 7);
     look.yaw += (want.yaw - look.yaw) * k; look.pitch += (want.pitch - look.pitch) * k;
     live(dt); show();

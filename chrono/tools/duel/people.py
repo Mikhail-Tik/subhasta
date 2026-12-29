@@ -120,7 +120,7 @@ class Person:
     def fingers(self):
         P, m = self.pose, self.m
         t = dict(P['turns'])
-        bend = {'pushkin': dict(R=(48, 62, 40), L=(18, 24, 16)), 'dantes': dict(R=(16, 24, 16), L=(9, 18, 12)), 'darchiac': dict(R=(30, 48, 30), L=(20, 30, 20)), 'danzas': dict(R=(16, 22, 14), L=(30, 44, 28))}[self.who]
+        bend = {'pushkin': dict(R=(48, 62, 40), L=(18, 24, 16)), 'dantes': dict(R=(16, 24, 16), L=(9, 18, 12)), 'darchiac': dict(R=(30, 48, 30), L=(20, 30, 20)), 'danzas': dict(R=(16, 22, 14), L=(17, 25, 15))}[self.who]
         for s, (a, b, c) in bend.items():
             i, k = m.head(f'finger2-1.{s}'), m.head(f'finger5-1.{s}')
             ax = (k - i) / np.linalg.norm(k - i)

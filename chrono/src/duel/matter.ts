@@ -28,7 +28,7 @@ const ROUND_LEGS = /* glsl */ `
   uniform vec3 legs[6];
   vec3 cleared(vec3 p, vec3 n, float r) {
     for (int i = 0; i < 6; i++) { if (i == 2 || i == 5) continue;
-      vec3 a = legs[i], d = legs[i + 1] - a; float k = clamp(dot(p - a, d) / dot(d, d), 0., 1.); vec3 v = p - (a + d * k); float l = length(v), w = r * (i == 0 || i == 3 ? 1. - .15 * k : .85 - .1 * k);
+      vec3 a = legs[i], d = legs[i + 1] - a; float k = clamp(dot(p - a, d) / dot(d, d), 0., 1.); vec3 v = p - (a + d * k); float l = length(v), w = r * (i == 0 || i == 3 ? smoothstep(-.1, .55, k) * (1. - .12 * k) : .74 - .12 * k);
       if (l < w) { vec3 o = normalize(v + n * w * .9); p += o * (w - l) ; }
     }
     return p;
@@ -85,10 +85,10 @@ export function matter(f: Files, s: Shared) {
             /* it hangs by the collar, gathered at the hand and wide at the hem; thrown, the hem touches first */
             vec3 h = held.xyz * 2.; float d = clamp(h.y / 1.38, 0., 1.), side = sign(h.x), x = abs(h.x);
             /* the shoulders fall in under the collar, the skirts hang in long folds that open downwards */
-            float w = mix(.34, .60, smoothstep(.10, .8, d)), fold = h.x * 17. + 1.2 * sin(h.x * 6. + d * 2.4) + d * 1.3 * side, deep = smoothstep(.03, .5, d);
-            vec3 q = vec3(h.x * w, -h.y - .10 * x * (1. - d), h.z * (.8 + 1.5 * d) + .034 * sin(fold) * deep + .018 * sin(fold * 2.3 + 1.) * deep);
+            float w = mix(mix(.05, .34, smoothstep(0., .20, d)), .47, d), fold = h.x * 17. + 1.2 * sin(h.x * 6. + d * 2.4) + d * 1.3 * side, deep = smoothstep(.03, .5, d);
+            vec3 q = vec3(h.x * w, -h.y - .10 * x * (1. - d), h.z * (.8 + 1.5 * d) + (.030 + .035 * d) * sin(fold) * deep + .020 * sin(fold * 2.3 + 1.) * deep);
             q.xz += sway * d * d + gust * d * d * vec2(.02 * sin(time * 5. + h.x * 6.), .03 * sin(time * 4.2 + h.x * 9.));
-            vCrease = 1. - .42 * deep * (.5 - .5 * sin(fold) * (h.z < 0. ? -1. : 1.));
+            vCrease = 1. - .55 * deep * (.5 - .5 * sin(fold) * (h.z < 0. ? -1. : 1.));
             vec3 H = (hold * vec4(q, 1.)).xyz, hn = normalize(mat3(hold) * vec3(-cos(fold) * 1.1 * deep + h.x * 1.2, .15, h.z < 0. ? -1. : 1.));
             float k = clamp(fly * 1.4 - (1. - d) * .4, 0., 1.); k = k * k * (3. - 2. * k);
             p = mix(H, p, k); p.y += .30 * sin(3.1416 * k) * (.4 + .6 * d) + .05 * sin(h.x * 11. + time * 9.) * sin(3.1416 * k);
@@ -256,13 +256,13 @@ export function matter(f: Files, s: Shared) {
     });
   }
   /** his own clothes and hands: no light was reckoned for them, he turns and walks; the sky's own is taken from where each thread looks */
-  const mine = { undone: { value: 9 }, slip: { value: 0 }, at: { value: new T.Vector3() }, right: { value: new T.Vector3(-1, 0, 0) }, ahead: { value: new T.Vector3(0, 0, 1) }, shut: { value: 0 } };
+  const mine = { undone: { value: 9 }, tuck: { value: 0 }, slip: { value: 0 }, at: { value: new T.Vector3() }, right: { value: new T.Vector3(-1, 0, 0) }, ahead: { value: new T.Vector3(0, 0, 1) }, shut: { value: 0 } };
   function own(p: Part): T.Material {
     const coat = p.name === 'coat', hands = p.name === 'body-hands', frock = p.name === 'frock';
     return new T.ShaderMaterial({
       side: T.DoubleSide, uniforms: { ...box(p), ...mine, legs: s.men.me.legs, bone: s.men.me.bones, range: { value: p.range }, time: s.time, gust: s.gust },
       vertexShader: /* glsl */ `
-        attribute float extra; attribute vec4 moved, lit, bones, weights; ${hands ? 'attribute vec4 grip; uniform float' : 'uniform float'} time, gust, undone, slip${hands ? ', shut' : ''}; uniform vec3 lo, span, at, right, ahead; uniform mat4 bone[${BONES.length}];
+        attribute float extra; attribute vec4 moved, lit, bones, weights; ${hands ? 'attribute vec4 grip; uniform float' : 'uniform float'} time, gust, undone, slip, tuck${hands ? ', shut' : ''}; uniform vec3 lo, span, at, right, ahead; uniform mat4 bone[${BONES.length}];
         varying vec3 vN, vP, vR; varying vec4 vC; varying float vA;
         ${coat || frock ? ROUND_LEGS : ''}
         void main() {
@@ -272,6 +272,7 @@ export function matter(f: Files, s: Shared) {
           float s = moved.w; open_ = smoothstep(undone, undone + .15, p.y) * abs(s);
           p.x += sign(s) * open_ * (.052 + .05 * smoothstep(1.0, .4, p.y)); p.z -= open_ * (.030 + .02 * gust * sin(time * 3. + p.y * 4.));
           n = normalize(n + vec3(sign(s) * open_ * -.5, 0., 0.));` : ''}
+          ${frock ? 'p -= normalize(n + 1e-5) * tuck * mix(.012, .045, smoothstep(1.15, .85, p.y)); p.xz = mix(p.xz, vec2(p.x * .80, p.z * .80), tuck * smoothstep(1.05, .75, p.y));' : ''}
           ${hands ? 'p += grip.xyz * .1 * shut * step(p.x, 0.);' : ''}
           mat4 b = bone[int(bones.x)] * weights.x + bone[int(bones.y)] * weights.y + bone[int(bones.z)] * weights.z + bone[int(bones.w)] * weights.w;
           p = (b * vec4(p, 1.)).xyz; n = mat3(b) * n;

@@ -129,7 +129,7 @@ for coat in ('danzas', 'danzas-frock'):
         J, w = rig.weigh(dict(body), V, np.full(len(V), kind), 0.)
         if kind in ('coat', 'edge', 'b'):                              # only the sleeves go with the arms: a skirt that hangs by the hand is not the hand's
             arm = np.isin(J, [rig.B[f'{k}{q}'] for k in ('upper', 'fore', 'hand') for q in 'LR'])
-            keep = sm(.165, .235, np.abs(rest[:, 0])) if kind == 'coat' else np.zeros(len(V))
+            keep = sm(.165, .235, np.abs(rest[:, 0])) * sm(.98, 1.04, rest[:, 2]) if kind == 'coat' else np.zeros(len(V))
             f = w / 255.
             lost = (f * arm * (1 - keep[:, None])).sum(1)
             f = np.where(arm, f * keep[:, None], f)

@@ -3,7 +3,7 @@ import type { Files } from './load';
 import { axis, RAD, sm, swing, UP, Walker } from './gait';
 import { along } from './ground';
 import { MARK, type Stage } from './men';
-import { matter, type Shared } from './matter';
+import { COAT, matter, type Shared } from './matter';
 import type { Heard } from './sound';
 import { Stride, wrap } from './walk';
 
@@ -21,7 +21,7 @@ export class Me {
   /** how hard he breathes 0…1, how cold it has become */
   toil = 0; cold = 0;
   /** where the eyes would like to go if the viewer leaves them alone: yaw, pitch, how much */
-  drawn: { x: number; y: number; z: number; k: number } | null = null;
+  drawn: { at: () => T.Vector3; k: number } | null = null;
   readonly eye = new T.Vector3();
   roll = 0;
   readonly breath = { value: new T.Vector3(9, 1, 0) };
@@ -82,7 +82,7 @@ export class Me {
       this.tell({ t: t + .02, voice: 'out', loud: .05 + .16 * this.toil + .10 * this.cold, pan: 0, rate: out + .25 * this.toil });
       this.tell({ t: t + this.long * .55, voice: 'in', loud: .025 + .11 * this.toil + .06 * this.cold, pan: 0, rate: 1 + .3 * this.toil });
     }
-    this.breath.value.set(this.puff + .05, .75 + .35 * this.toil, (.30 + .45 * this.toil + .75 * this.cold) * (look.pitch > -.75 ? 1 : .5));
+    this.breath.value.set(this.puff + .05, .75 + .35 * this.toil, (.22 + .34 * this.toil + .62 * this.cold) * (look.pitch > -.75 ? 1 : .5));
   }
 
   /** posture, hand, eyes; after all have moved */
@@ -103,7 +103,7 @@ export class Me {
     /* clothes */
     const b = this.f.place.own.buttons, u = this.undone, i = Math.min(5, Math.floor(u)), y0 = i === 0 ? 1.75 : b[i - 1]![1]! - .055, y1 = i >= 5 && u >= 5 ? -1 : b[i]![1]! - .055;
     this.skin.undone.value = u <= 0 ? 9 : u >= 6 ? -1 : y0 + (y1 - y0) * Math.min(1, u - i);
-    this.skin.slip.value = this.slip; this.skin.shut.value += (this.shut - this.skin.shut.value) * (1 - Math.exp(-dt * 9));
+    this.skin.slip.value = this.slip; this.skin.tuck.value = this.state === 'undo' ? 1 : this.state === 'slip' ? 1 - sm(.05, .35, this.slip) : 0; this.skin.shut.value += (this.shut - this.skin.shut.value) * (1 - Math.exp(-dt * 9));
     this.skin.at.value.copy(this.bone('chest', w.rest.chest!)); this.skin.right.value.copy(this.S).negate(); this.skin.ahead.value.copy(this.F);
     const on = this.state === 'worn' || this.state === 'undo' || this.state === 'slip';
     this.parts.coat!.visible = on; this.parts.frock!.visible = !on || u > 0;
@@ -140,7 +140,7 @@ export class Me {
       let twist = 0;
       const finger: [number, number, number] = [.78, .42 - .10 * i, -.30], palm: [number, number, number] = [-.25, .1, -1];
       this.goal = { k: 1, quick: 11, turn: () => this.turned(finger, palm, twist), at: () => this.bone(low ? 'pelvis' : 'chest', new T.Vector3(...b as [number, number, number])).sub(new T.Vector3().addScaledVector(this.S, finger[0]).addScaledVector(UP, finger[1]).addScaledVector(this.F, finger[2]).normalize().multiplyScalar(.155)).addScaledVector(this.F, .022) };
-      const look = (): T.Vector3 => this.bone('chest', new T.Vector3(...b as [number, number, number])).addScaledVector(this.F, .10), p = look(); this.drawn = { x: p.x, y: p.y, z: p.z, k: i === 0 ? 1.6 : .8 };
+      const look = (): T.Vector3 => this.bone('chest', new T.Vector3(...b as [number, number, number])).addScaledVector(this.F, .10), k0 = i === 0 ? 1.6 : 1; this.drawn = { at: look, k: k0 };
       this.shut = .45;
       yield* this.until(i === 0 ? .95 : .34);
       /* it gives at the second try; quicker if the viewer holds on */
@@ -155,18 +155,19 @@ export class Me {
     let u = 0;
     const path = (): T.Vector3 => { const a = sm(0, .34, u), c = sm(.34, 1, u); return this.place(.10 - .18 * a - .36 * c, .27 + .05 * a - .28 * c, .22 + .10 * a * (1 - c) - .30 * c); };
     this.goal = { k: 1, quick: 9, at: path, turn: () => { const c = sm(.3, 1, u); return this.turned([.8 * (1 - c) - .2 * c, .5 - 1.1 * c, -.1 - .2 * c], [-.1 + .9 * c, 0, -1 + .8 * c]); } };
-    this.drawn = { x: .62, y: -.1, z: -4.2, k: 1.1 };
+    this.drawn = { at: () => new T.Vector3(.75, .15, -4.0), k: 1.0 };
     yield* this.until(.45);
     yield* this.until(1.45, (k) => { u = k; this.slip = sm(.12, 1, k); });
     this.state = 'held'; this.was.copy(this.fist()); this.sway.set(0, -.3);
     /* round from behind and out before him; there it hangs a moment, heavier than one thinks */
     let v = 0;
     this.goal = { k: 1, quick: 8, at: () => this.place(-.26 - .24 * Math.sin(Math.PI * v) - .02 * v, -.01 + .13 * v, -.08 + .50 * v), turn: () => this.turned([-.2 + .5 * v, -.6 - .1 * v, .2 + .6 * v], [.8, -.2, -.2]) };
+    this.drawn = { at: () => this.fist().add(new T.Vector3(0, -.28, 0)).addScaledVector(this.F, .1).lerp(new T.Vector3(.75, .15, -4.0), .35), k: 1.5 };
     this.sound('cloth', .32, .75);
     yield* this.until(1.15, (k) => { v = sm(0, 1, k); });
     const t = this.stage.time; let let_ = false; while (this.stage.time < t + 3.2 && !let_) { if (this.stage.time > t + .7 && (this.will.press || this.will.y > .3)) let_ = true; yield; }
     /* thrown: back a little, forward, and gone */
-    let q = 0; this.state = 'fly';
+    let q = 0; this.state = 'fly'; this.drawn = { at: () => new T.Vector3(COAT.x - .1, .05, COAT.y - .1), k: 2.2 };
     this.goal = { k: 1, quick: 15, at: () => this.place(-.28 - .14 * sm(0, .5, q) + .26 * sm(.5, 1, q), .12 - .10 * sm(0, .5, q) + .26 * sm(.5, 1, q), .42 - .26 * sm(0, .5, q) + .34 * sm(.5, 1, q)), turn: () => this.turned([.3, -.7 + .8 * sm(.5, 1, q), .8], [.7, -.5, 0]) };
     this.sound('cloth', .5, .7, .25);
     yield* this.until(.72, (k) => { q = k; });
