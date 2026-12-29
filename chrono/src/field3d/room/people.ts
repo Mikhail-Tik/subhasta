@@ -1019,7 +1019,8 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     made(STUFF.skin, () => { on(top(fine.skin), skin); on(top(fine.jaw), skin); });
     now = STUFF.eye;
     const lid2 = (headY + fine.lidY * small) * s;
-    fine.white.forEach((g) => on(top(g), 0xb5a897, lid2));
+    /* (P-20: the white warmer, a little lighter: grey-green, it read dull and the gaze empty) */
+    fine.white.forEach((g) => on(top(g), 0xc4b5a2, lid2));
     fine.iris.forEach((g) => on(top(g), irisOf, lid2));
     fine.glint.forEach((g) => on(top(g), 0xf4f2ec, lid2));
     now = STUFF.skin;

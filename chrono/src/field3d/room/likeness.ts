@@ -121,15 +121,17 @@ export const LIKENESSES: readonly Likeness[] = [
        Wilson saw it («vivacité dans la physionomie», «engagingly intellectual»): not the half-shut eyes of before. The brows thick and dark
        (Hopwood's), not a drawn line; the scars of 1774 and 1788 healed thirty and more years before: pale and faint, no plate shows them;
        the skin even and warm, as all three show it (a painter's kindness, perhaps: the spots of his years fainter, not gone) */
+    /* (P-20, step 6: sixty-seven in 1812, as the coordinator read the plates: lines at the eyes and the nose, slack skin under the eyes and on
+       the neck, an uneven colour, pores; the right eye more shut. A reconstruction of how far: the engravings smooth all of it) */
     face: { wide: 1.02, long: 0.99, full: 1.35, jowl: 1.4, chin2: 1.15, chin: -0.3, jaw: 1.02, noseLen: 1.04, hook: 0.05, noseW: 1.08, bulb: 0.6, lips: 0.86, mouth: 0.86,
-      eyeGap: 1.0, eyeSize: 1.04, lid: 0.15, squint: [0.5, 0], browH: 1.5, browArch: 2.4, browTail: 0.5, browThick: 2.1, browHead: 0.45, forehead: 0.85, scar: 0.35, even: 0.8, cheek: 0.35, old: 0.3 },
+      eyeGap: 1.0, eyeSize: 1.04, lid: 0.15, squint: [0.65, 0], browH: 1.5, browArch: 2.4, browTail: 0.5, browThick: 2.1, browHead: 0.45, forehead: 0.85, scar: 0.35, even: 0.45, cheek: 0.45, old: 0.8, rough: 1.25 },
     /* P-20: not bald: every lifetime image of 1812–1813 shows grey hair over the whole head — on Cardelli's profile curled and brought up
        and forward over the temple in rolls, on Hopwood's brushed up off a high forehead; the line gone back from the brow and the temples,
        short hair before the ears, no whiskers (the bald crown of before came from the 1912 plate, where a cap hides the head) */
     /* (P-20, second look: brushed up and back off the brow, not combed forward in a fringe, and fuller over the ears, in curls, as on both) */
     /* (P-20, step 5: Vendramini after Saint-Aubin, 1813, the lifetime face with shade: white hair in full curls swept back off a high brow and
        out at the temples over the ears, two rolls one over the other at the side as on Cardelli's profile; a reconstruction of their depth) */
-    hair: { colour: 0xdcd8d0, grey: 1, bald: 0.4, temple: 0.35, back: 0.9, sides: 1.15, volume: 0.3, curl: 1, curly: 1, rolls: 0.4, curls: 1, nape: 0.15, burn: 0.25, burnW: 0.12 },
+    hair: { colour: 0xdcd8d0, grey: 1, bald: 0.4, temple: 0.35, back: 0.9, sides: 1.0, volume: 0.25, curl: 0.8, curly: 0.6, rolls: 0, strands: 1, nape: 0.15, burn: 0.25, burnW: 0.12 },
     eyes: 0x4a4a42,
     /* P-14: the brows darker than the grey hair, as on the 1912 plate; a pale grey of their own read blue in the evening light of a room */
     browColour: 0x4f493f, skin: 0xd8ae92,

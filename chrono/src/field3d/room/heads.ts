@@ -481,7 +481,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     const c = new THREE.Vector3(mid.x + e[0]! * k * kx, mid.y + e[1]! * k, mid.z + e[2]! * k);
     /* (P-17: the white in the upper lid's shadow at its top, and darker toward its corners: lit evenly, the whites shone like a doll's) */
     const wg = new THREE.SphereGeometry(er, 18, 12), wa = wg.getAttribute('position'), wt = new Float32Array(3 * wa.count);
-    for (let j = 0; j < wa.count; j++) { const yy = wa.getY(j) / er, xx = Math.abs(wa.getX(j)) / er, m = (1 - 0.32 * Math.max(0, Math.min(1, (yy - 0.05) / 0.45))) * (1 - 0.22 * Math.max(0, xx - 0.45)); wt[3 * j] = m; wt[3 * j + 1] = m * 0.98; wt[3 * j + 2] = m * 0.96; }
+    /* (P-20: the upper lid's shadow deeper on the white's top, and the corners a little red, as an old man's eyes are) */
+    for (let j = 0; j < wa.count; j++) { const yy = wa.getY(j) / er, xx = Math.abs(wa.getX(j)) / er, red = Math.max(0, Math.min(1, (xx - 0.5) / 0.4)), m = (1 - 0.42 * Math.max(0, Math.min(1, (yy - 0.02) / 0.45))) * (1 - 0.2 * Math.max(0, xx - 0.45)); wt[3 * j] = m; wt[3 * j + 1] = m * (0.98 - 0.13 * red); wt[3 * j + 2] = m * (0.96 - 0.17 * red); }
     wg.setAttribute('tint', new THREE.BufferAttribute(wt, 3));
     white.push(wg.translate(c.x, c.y, c.z));
     const ri = 0.0059, cap = Math.asin(Math.min(0.95, ri / er)), g = new THREE.SphereGeometry(er * 1.004, 18, 4, 0, Math.PI * 2, 0, cap).rotateX(-Math.PI / 2);

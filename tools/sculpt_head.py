@@ -27,7 +27,7 @@ import gen_heads as G
 
 ROOT = os.path.join(HERE, '..', 'data', 'research', 'heads')
 LANDMARKS = os.path.join(ROOT, 'landmarks.json')
-VERSION = 4          # raise when the method changes what it makes from the same inputs
+VERSION = 7          # raise when the method changes what it makes from the same inputs
 BALL = 0.86          # the ball's radius as a share of the eye helper's mean radius (heads.ts draws it at eyeR · 0.74)
 
 def sculpt_path(pid): return os.path.join(ROOT, pid, 'sculpt.json')
@@ -230,24 +230,35 @@ def lids(Q, T, c, er, kball, roll=0.0012, crease=0.0007, low_roll=0.0005, bag=0.
     d *= skin
     return Q + d[:, None] * n
 
-def clear_ball(Q, c, er, k=BALL, gap=0.0013, nb=None):
-    """the skin outside the eye's opening kept a little off the ball: where the crease over the upper lid or the brow's underside went in
-    deeper than the ball's own radius, the ball's white came out through the skin there as a flat lens (P-20, seen on the stand); the
-    socket's lining inside the opening, behind the ball, is left where it is; the gap keeps it over a narrowed eye's hanging lid too, which
-    heads.ts lays 3.5 % outside the ball"""
+def margins(Q, c, er, k=BALL):
+    """the lids' margins about a ball: for each azimuth (5° bins) the lowest elevation of the upper lid's skin that meets the ball and the
+    highest of the lower lid's; None where none meets it"""
     rel = Q - c; r = np.linalg.norm(rel, axis=1)
     el = np.degrees(np.arcsin(np.clip(rel[:, 1] / np.maximum(r, 1e-9), -1, 1))); az = np.degrees(np.arctan2(rel[:, 0], -rel[:, 2]))
-    skin = (r > 0.5 * k * er) & (r < 2.4 * er) & (rel[:, 2] < 0.6 * er)
-    touch = skin & (r > k * er - 0.0004) & (r < k * er + 0.0022)
+    skin = (r > k * er + 0.0002) & (r < 2.4 * er) & (rel[:, 2] < 0.3 * er)
+    touch = skin & (r < k * er + 0.0022)
     bins = np.arange(-70, 71, 5.0); eu = np.full(len(bins), np.nan); elo = np.full(len(bins), np.nan)
     for j, a in enumerate(bins):
         sl = touch & (np.abs(az - a) < 4); up = sl & (el > -2); dn = sl & (el < 2)
         if up.any(): eu[j] = el[up].min()
         if dn.any(): elo[j] = el[dn].max()
     ok = ~np.isnan(eu) & ~np.isnan(elo) & (eu > elo)
-    a0, a1 = bins[ok].min(), bins[ok].max()
-    EU = np.interp(az, bins[ok], eu[ok]); EL = np.interp(az, bins[ok], elo[ok])
-    out = skin & ((el > EU + 1.5) | (el < EL - 1.5) | (az > a1 + 3) | (az < a0 - 3))
+    return (bins[ok], eu[ok], elo[ok]) if ok.any() else None
+
+def clear_ball(Q, c, er, M, k=BALL, gap=0.0013, nb=None):
+    """the skin outside the eye's opening kept a little off the ball: where the crease over the upper lid or the brow's underside went in
+    deeper than the ball's own radius, the ball's white came out through the skin there as a flat lens (P-20, seen on the stand); the
+    socket's lining inside the opening, behind the ball, is left where it is; the gap keeps it over a narrowed eye's hanging lid too, which
+    heads.ts lays 3.5 % outside the ball. M: the lids' margins (margins()), found before the lids' own forms thickened them"""
+    if M is None: print("clear_ball: the lids' margins not found about", np.round(c * 1000, 1)); return Q
+    rel = Q - c; r = np.linalg.norm(rel, axis=1)
+    el = np.degrees(np.arcsin(np.clip(rel[:, 1] / np.maximum(r, 1e-9), -1, 1))); az = np.degrees(np.arctan2(rel[:, 0], -rel[:, 2]))
+    skin = (r > 0.5 * k * er) & (r < 2.4 * er) & (rel[:, 2] < 0.6 * er)
+    b, eu, elo = M; a0, a1 = b.min(), b.max()
+    EU = np.interp(az, b, eu); EL = np.interp(az, b, elo)
+    # (past the corners only away from the eye's line: pushed out there, the corners folded)
+    corner = (az > a1 + 3) | (az < a0 - 3)
+    out = skin & ((el > EU + 1.5) | (el < EL - 1.5) | (corner & (np.abs(el) > 15)))
     # how far each point must come out, spread softly over its neighbours (a hard stop on the sphere left a lens of its own with a crease
     # round it), and never into the opening
     R = k * er + gap; need = np.where(out & (r < R), R - r, 0.0)
@@ -441,8 +452,9 @@ def build(pid, S=None, verbose=True):
     E2 = {s: E[s] + (Qd[sockets[s]] - Qb[sockets[s]]).mean(0) for s in 'lr'}
     E2 = {s: E2[s] + np.array([0, 0, -ball_forward(Qd, E2[s], er, gap=0.0007)]) for s in 'lr'}
     Qd = apply_ops(Qd, T, [o for o in ops if o.get('stage') == 'post'], marks, E2)
+    M = {s: margins(Qd, E2[s], er) for s in 'lr'}
     for s, p in S.get('lids', {}).items(): Qd = lids(Qd, T, E2[s], er, BALL, side=(1 if s == 'l' else -1), **p)
-    for s in 'lr': Qd = clear_ball(Qd, E2[s], er, nb=nb)
+    for s in 'lr': Qd = clear_ball(Qd, E2[s], er, M[s], nb=nb)
     pts = landmarks(Qd, Qb, marks, E, er, sockets); res = {}
     for k, vw in views.items():
         for m, t in vw.marks.items(): res[k + ':' + m] = round(float(np.hypot(*(vw.image(pts[m][None])[0] - t[:2]))) / vw.s * 1000, 1)

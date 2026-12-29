@@ -497,9 +497,11 @@ export function brows(face: Face, seed: number): THREE.BufferGeometry[] {
     const y = 0.0205 + bh + arch - 0.002 * (face.browTail ?? 1) * u ** 1.3 + 0.0024 * (face.browSlant ?? 0) * (1 - u) ** 1.5 + side * 0.0011 * (face.browAsym ?? 0) + (v - 0.5) * 2 * w * broad;
     let lo = -Math.PI / 2, hi = 0;
     for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; if (headAt(y, Math.cos(m), Math.sin(m), face)[0] < Math.abs(x)) lo = m; else hi = m; }
-    const m = (lo + hi) / 2, p = headAt(y, side * Math.cos(m), Math.sin(m), face, 0.0006 + 0.0012 * bt * Math.sin(Math.PI * v));
+    /* (P-20: a thick brow lies on the skin, not over it in a brush: it stands off by no more than a fine one's, and thins to its edges
+       sooner, its hairs ending at different lengths along them) */
+    const m = (lo + hi) / 2, p = headAt(y, side * Math.cos(m), Math.sin(m), face, 0.0006 + 0.0012 * Math.min(bt, 1.2) * Math.sin(Math.PI * v));
     return p;
-  }, (u, v) => 0.8 + 0.3 * Math.sin(u * 40 + v * 3 + seed), { open: true, thin: (u, v) => BROW + Math.min(1, Math.max(0.12 + 0.88 * Math.abs(2 * v - 1) ** 1.8, 1 - smooth(0, 0.1, u), smooth(0.8, 1, u))) }));
+  }, (u, v) => 0.8 + 0.3 * Math.sin(u * 40 + v * 3 + seed), { open: true, thin: (u, v) => BROW + Math.min(1, Math.max(0.12 + 0.88 * Math.abs(2 * v - 1) ** (bt > 1.2 ? 1.25 : 1.8) * (bt > 1.2 ? 0.85 + 0.3 * own(seed * 3.3 + side * 1.7 + Math.round(u * 40)) : 1), 1 - smooth(0, bt > 1.2 ? 0.16 : 0.1, u), smooth(bt > 1.2 ? 0.74 : 0.8, 1, u))) }));
   return out;
 }
 /** The mouth drawn, not only painted: the dark parting of the lips and the red of the upper and the lower lip, laid on the face just
@@ -576,6 +578,9 @@ export interface HairStyle { burn?: number; burnW?: number; bald?: number; templ
   /** P-20: near by, curls of their own laid on the hair at the temples, over and behind the ears and low at the back, swept back, each
    *  a little lock rolled on itself (Vendramini's Kutuzov after Saint-Aubin, 1813), 0..1 their size */
   curls?: number;
+  /** P-20: near by, locks of their own laid over the hair (0..1 their fullness): soft waves from the brow back over the crown, fuller
+   *  and tousled at the temples, swept back past the ears, down the back of the head; each a lock of round section, thin at its ends */
+  strands?: number;
   /** P-20: the hair over the brow brushed up and back off it (0..1), not combed forward: the brow left bare and high, the hair standing up
    *  from its line and laid back over the crown (Kutuzov on Hopwood's and Cardelli's plates); the hair fuller over and behind the ears (0..1) */
   back?: number; sides?: number;
@@ -830,6 +835,47 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
         const dx = Math.sin(th) * Math.cos(fi) * Rb * m, dy = Math.sin(th) * Math.sin(fi) * Ru * m, dz = Math.cos(th) * Rn * m;
         return [P[0] + dx * b[0] + dy * uu[0] + dz * n[0], P[1] + dx * b[1] + dy * uu[1] + dz * n[1], P[2] + dx * b[2] + dy * uu[2] + dz * n[2]];
       }, (u, v) => (0.82 + 0.07 * Math.sin(3 * u * TAU + 5 * v * Math.PI + ph)) * (0.85 + 0.15 * smooth(1, 0.2, v))));
+    }
+  }
+  /* P-20: locks: each a tube of hair of oval section laid on the hair along a path over the head, thin at both ends and waved along it;
+     over the crown from the brow back, at the sides from the temple back past the ear and out at its end, at the back down to the nape */
+  const lockK = o.strands ?? 0;
+  if (lockK > 0 && fine && cut !== 'wig') {
+    const ins = (y: number, c: number, s: number): number => { const lo = line(c, s); return smooth(lo - 0.002, lo + 0.03, y) ** 1.3; };
+    const lock = (k: number, a0: number, a1: number, y0: number, y1: number, hump: number, side: number, w0: number, t0: number, lift: number, curl: number) => {
+      const r1 = own(seed * 1.9 + k * 3.7), r2 = own(seed * 5.3 + k * 1.3), ph = r1 * TAU, wave = 0.0022 + 0.0014 * r2, nv = 16;
+      const mid = (v: number): [number, number] => { const e = v ** 0.9; return [a0 + (a1 - a0) * e + (wave / 0.08) * Math.sin(ph + v * 7.5), y0 + (y1 - y0) * e + hump * Math.sin(Math.PI * e) + curl * 0.004 * smooth(0.55, 1, v) * Math.sin(v * 9 + ph)]; };
+      const at = (v: number, across: number, up: number): P3 => {
+        /* the lock's breadth lies across its own way over the head, not along it (along, it was a sliver seen edge-on) */
+        const [a, y] = mid(v), [a2, y2] = mid(Math.min(1, v + 0.02)), [a3, y3] = mid(Math.max(0, v - 0.02)), da = (a2 - a3) * 0.085, dy = y2 - y3, l = Math.hypot(da, dy) || 1;
+        const aa = a - (dy / l) * across / 0.085, yy = y + (da / l) * across, c = side * Math.sin(aa), sn = -Math.cos(aa);
+        /* the end lifts off a little and turns out: tousled, not combed flat */
+        const end = smooth(0.6, 1, v), off = thick * (0.15 + 0.55 * ins(yy, c, sn) - 0.3 * smooth(0.75, 1, v) * (lift < 0.001 ? 1 : 0)) + up + lift * end ** 2 * (1 + 0.4 * Math.sin(ph * 2 + v * 9 * curl));
+        /* (a side lock's end goes back under the hair: left standing out over the ear, the ends read as spikes) */
+        return headAt(yy, c, sn, face, off);
+      };
+      out.push(surface(8, nv, (u, v) => {
+        const fi = u * TAU, taper = Math.sin(Math.PI * Math.min(1, 0.04 + v * 0.96)) ** 0.7, w = w0 * taper * (0.9 + 0.2 * Math.sin(v * 5 + ph)), t = t0 * taper;
+        return at(v, Math.cos(fi) * w, t * (0.5 + 0.5 * Math.sin(fi)));
+      }, (u, v) => (0.88 + 0.06 * Math.sin(u * TAU) + 0.04 * Math.sin(v * 13 + ph)) * (0.93 + 0.07 * r2)));
+    };
+    const D = Math.PI / 180;
+    let k = 0;
+    for (const side of [-1, 1]) {
+      /* over the crown: from just behind the brow's line back to the crown, close together */
+      for (let j = 0; j < 5; j++) { const a = (4 + j * 12 + 4 * own(seed + side * 2.1 + j)) * D, c = side * Math.sin(a), s = -Math.cos(a), lo = line(c, s), hi = top(c, s); if (lo > hi - 0.012) continue;
+        lock(k++, a, a + (8 + 6 * j) * D, lo + 0.003, Math.min(hi - 0.003, 0.107), 0.0, side, 0.0075 * lockK, 0.0028 * lockK, 0.0015, 0); }
+      /* the temples and the sides: swept back past the ear and out at the end, fuller, in three rows */
+      /* (overlapping, each row's ends not at its neighbours': laid in even rows they read as steps) */
+      for (let row = 0; row < 5; row++) for (let j = 0; j < 10; j++) {
+        const q1 = own(seed * 2 + side * 3.1 + row * 5 + j), q2 = own(seed * 7 + side * 1.9 + row * 3 + j * 2.3), q3 = own(seed * 4.4 + side * 0.7 + row * 1.7 + j * 3.1);
+        const a = (54 + j * 5.6 + row * 2.3 + 6 * q1) * D, c = side * Math.sin(a), s = -Math.cos(a), lo = line(c, s), hi = top(c, s);
+        const y0 = lo + 0.011 + row * 0.0085 + 0.006 * q2; if (y0 > hi - 0.008) continue; /* (starting under the hair, not on the skin: a tip on the temple reads as a spike) */
+        if (a > 84 * D) continue; /* (none starts over the ear, where the hair is thin and a tip stands out) */
+        lock(k++, a, Math.min(a + (26 + 22 * q3) * D, 100 * D), y0, Math.max(lo + 0.006, y0 - 0.006 - 0.008 * q2), 0.004 + 0.003 * q1, side, (0.0065 + 0.0025 * q3) * lockK, (0.0022 + 0.0009 * q1) * lockK, 0.0004 * lockK, 0.5); }
+      /* the back of the head: down to the nape, waved */
+      for (let j = 0; j < 5; j++) { const a = (118 + j * 13 + 4 * own(seed * 3 + side + j)) * D, c = side * Math.sin(a), s = -Math.cos(a), lo = line(c, s), hi = top(c, s); if (lo > hi - 0.02) continue;
+        lock(k++, a, a + 4 * D, Math.min(hi - 0.004, 0.102), lo + 0.006, 0.0, side, 0.0105 * lockK, 0.0042 * lockK, 0.003 * lockK, 0.5); }
     }
   }
   return out;
