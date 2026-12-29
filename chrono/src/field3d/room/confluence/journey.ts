@@ -268,5 +268,5 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     camera.near=.034;camera.updateProjectionMatrix();
     return true;
   }
-  return {draw};
+  return {draw,root:world.root};
 }

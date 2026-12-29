@@ -253,7 +253,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   if (rays) scene.add(rays.group);
 
   const eye = roomCamera(canvas, signal), camera = eye.camera;
-  const journey = river?.journey(host,signal,camera,fog,sun);
+  // Assemble the optional walk while the driver links the river itself.
+  // Both sets of programs must be ready before draw() opens the gate.
+  let journey:ReturnType<NonNullable<typeof river>['journey']>|undefined;
   const software = softwareRenderer(renderer.getContext());
   const touch = matchMedia('(pointer: coarse)').matches;
   let resolution = new Resolution(preference(), software, touch);
@@ -1050,18 +1052,28 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     // The river also draws to a linear half-float mirror. Its shaders differ
     // from the ACES ones even for the same materials. Link both before arrival.
     const jobs: Promise<unknown>[] = [];
-    if (river && resolution.tier !== 'low') {
+    if (river) {
       const before=renderer.getRenderTarget();
-      const target=new THREE.WebGLRenderTarget(1,1,{type: THREE.HalfFloatType});
+      const target=resolution.tier==='low'?null:new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType});
+      const prepare=(objects:THREE.Object3D)=>{
+        if(target){
+          try {
+            renderer.setRenderTarget(target);
+            jobs.push(renderer.compileAsync(objects,camera,scene));
+          } finally { renderer.setRenderTarget(before); }
+        }
+        jobs.push(renderer.compileAsync(objects,camera,scene));
+      };
       try {
-        renderer.setRenderTarget(target);
-        jobs.push(renderer.compileAsync(scene,camera));
-      } finally {
-        renderer.setRenderTarget(before);
-        target.dispose();
-      }
-    }
-    jobs.push(renderer.compileAsync(scene,camera));
+        prepare(scene);
+        // Start work on the bank, the water and the cast before generating
+        // the trail meshes. Compile the latter with the very same lights.
+        renderer.getContext().flush();
+        journey=river.journey(host,signal,camera,fog,sun);
+        performance.mark('k988-trail');
+        prepare(journey.root);
+      } finally { target?.dispose(); }
+    } else jobs.push(renderer.compileAsync(scene,camera));
     compiled=Promise.all(jobs).catch(()=>undefined);
   } finally { renderer.toneMapping = curve; }
   /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
