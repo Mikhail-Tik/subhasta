@@ -169,12 +169,12 @@ try {
         await frame(at-t,name+at);t=at;
       }
     }
-    await samples('r',14.2,[16,18,21,24,27,30,33,34.4,35,36.4,38,44,46,48,51,53,55,58,61,64,66,69,72,76]);
+    await samples('r',14.2,[16,18,21,24,27,30,33,34.4,35,35.8,36.4,37.2,38,39.1,40.6,41.4,42,43.4,44,45.5,46,48,51,53,55,58,61,64,66,69,72,74,76]);
     await control('again');await frame(0);
     for(let j=0;j<4;j++){await frame(65);await control('next');}
     await frame(30);
     await control('bank');await frame(3,'b3');await frame(6,'b9');await frame(5,'bank');
-    await samples('b',14,[17,19,21,24,27,30,34,37,39,42,45,48,53,56,59,63,67,70,76]);
+    await samples('b',14,[17,19,21,24,27,30,34,35.5,37,39,42,43.5,45,46.1,48,51,53,55,56,57,58,59,60,61,62,62.6,63,64,65,66,67,70,76]);
     await control('return');await frame(.1);
     console.log('Звук',...streams);
     if(streams.size!==3)errors.push('Failed to load all three soundscapes');

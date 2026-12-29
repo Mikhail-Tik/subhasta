@@ -3,7 +3,8 @@
 import {writeFileSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 export async function studyViews(page,root){
-  const fifth=process.argv.includes('--pairs5');
+  const sixth=process.argv.includes('--pairs6');
+  const fifth=sixth||process.argv.includes('--pairs5');
   const reference=process.env.LENSES?JSON.parse(readFileSync(process.env.LENSES,'utf8')):{};
   const liveIDs=['fog01','fog06','canopy','infant','bundle','fingers','sand','seam','haze','feet','toe','air','blue','bank-eye','ward'];
   const list={}, wanted=process.env.ONLY?process.env.ONLY.split(','):null;
@@ -54,9 +55,9 @@ export async function studyViews(page,root){
       const {scene,exposure,curve}=window.take,{kyiv988,at,current}=window.study;
       const r=window.__chrono.stage.renderer,cam=current.clone(),p=cam.position.clone();
       const people=kyiv988.people;
-      if(['mother','grandfather','little-son','priest-1'].includes(id)){
+      if(['mother','grandfather','little-son','priest-1','guest','uncle','father','friends'].includes(id)){
         const f=people.find(f=>f.id===id),h=f.height/1.7;
-        const a=f.turn*Math.PI/180+({mother:.67,grandfather:-.49,'little-son':-1.02,'priest-1':.28})[id];
+        const a=f.turn*Math.PI/180+({mother:.67,grandfather:-.49,'little-son':-1.02,'priest-1':.28,guest:-.35,uncle:.53,father:-.36,friends:.45})[id];
         const d=(id==='priest-1'?1.34:1.02)*h;
         p.set(f.at[0],1.557*h-(f.depth||0),f.at[1]);
         if(id==='priest-1')p.y-=.093;
@@ -69,6 +70,10 @@ export async function studyViews(page,root){
         const a=target.rotation.y+yaw;
         cam.position.set(p.x-.93*Math.sin(a),p.y+(id==='woman'?-.082:.022),p.z-.93*Math.cos(a));
         cam.lookAt(p);cam.fov=26;
+      } else if(id==='old-hands'){
+        cam.position.set(1.46,1.22,2.19);cam.lookAt(.806,1.09,1.984);cam.fov=29;
+      } else if(id==='reach'){
+        cam.position.set(-2.3,4.08,9.45);cam.lookAt(28,-.08,9.13);cam.fov=22;
       } else if(id==='water'){
         cam.position.set(9.54,.24,4.977);cam.lookAt(6.63,-.237,5.19);cam.fov=31;
       } else if(id==='linen'){
@@ -102,7 +107,7 @@ export async function studyViews(page,root){
   // The priest uses the shared fine head, scheduled during the preceding frames.
   await page.waitForTimeout(1900);
   await advance(0);await advance(.1);
-  for(const id of ['wide','mother','grandfather','little-son','water','linen'])await snap(id);
+  for(const id of ['wide','mother','grandfather','little-son','water','linen',...(sixth?['guest','uncle','father','friends','reach']:[])])await snap(id);
   if(!wanted||wanted.includes('priest-1')){
     // Shared head selection follows the position of the previous frame.
     for(let n=0;n<2;n++){
@@ -110,6 +115,7 @@ export async function studyViews(page,root){
     }
     await snap('priest-1');
   }
+  if(sixth)await snap('old-hands');
   if(fifth){
     await cmd('begin');await advance(0);await advance(13.5);
     await cmd('next');await advance(36.5);
