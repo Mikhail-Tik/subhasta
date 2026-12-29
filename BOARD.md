@@ -1868,7 +1868,7 @@
 - owner: codex-opus · 2026-12-29 UTC
 - branch: `codex-opus/L-115-torn`
 - evidence: Бородино, 10:05, лес у Утицы, взгляд с 1,75 м: три шеренги по линейке через всю чащу, как на плацу (`audit/2026-12-29/l115-*`). Очевидец о том же лесе: «es wie bei allen Waldaffairen … sehr durch einander ging» (F. W. von Loßberg, Briefe in die Heimath, Cassel 1844, с. 178, письмо от 9 сентября 1812 г.; bsb10783019, скан 188).
-- files: новый `chrono/src/field3d/shared/torn.ts`, `chrono/src/field3d/{crowd,army}.ts`, новый `chrono/tests/torn.test.ts`, `audit/2026-12-*/l115-*`.
+- files: новый `chrono/src/field3d/shared/torn.ts`, `chrono/src/field3d/{crowd,army}.ts`, `chrono/src/field3d/view.ts` (общий: лес считается раньше армии и отдаётся ей, чтобы упавшие не легли под ноги рассыпанного строя), новый `chrono/tests/torn.test.ts`, `audit/2026-12-*/l115-*`.
 - accept: под деревьями шеренги рвутся (одни вперёд, другие отстали), на опушке рвётся только та часть строя, что вошла в лес, в поле строй прежний; никто не стоит на соседе; переход плавный, без скачков; тот же кадр при том же времени; страница и шейдер считают одинаково; мера расстройства подписана как реконструкция; плавность до и после.
 
 ### L-116 P2 Поля 1:1: батальоны, которые часами ждут приказа, стоят, а люди в них сидели и отдыхали
@@ -5724,6 +5724,11 @@
 `validate.ts`), `chrono/src/globe/earth.ts`, `chrono/src/field3d/shared/quality.ts`, `field3d/room/{textures,surfaces,texworker}.ts`,
 `chrono/src/core/pictures.ts`. Подробности находок — `audit/2026-12-22/code.md`.
 Не трогать парольный доступ (`.github/workflows/`, `tools/lock_site.js`) и видимость репозитория без слова автора.
+
+### D-78 P1 Часть timemachine снова выше бюджета 1000 КБ
+- status: open · записал Codex, 29 дек 2026 UTC
+- evidence: `chrono/tools/measure.mjs --part 100/100` в Chromium после pack. На чистом main `4b72aa16` файл `timemachine-Dqr_vIil.js` занимает 1 044 339 байт, в пятом проходе после оптимизации выбора возраста `timemachine-XTpBr3BL.js` — 1 044 302 байта. Оба округляются до 1020 КБ. В сборке №48 `dafb901b` самая тяжёлая часть занимала 988 КБ. Отдельное превышение числа файлов превью уже записано в G-6 (теперь 221 при лимите 185).
+- accept: каждая часть ≤ 1000 КБ, тот же первый экран или легче, все сцены и предметы сохранены. При разделении учесть G-6. Старое решение — D-52.
 
 ### D-77 P1 Куча JS после walk: +41 МБ при пределе 40 на самом main
 - status: open · записала полоса A (A-39) по слову координатора, 29 дек 2026
