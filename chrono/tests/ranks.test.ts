@@ -170,7 +170,8 @@ describe('no two alike, and not by chance', () => {
   it('a shot of the battery before them: the young start at it a moment after, the old soldier does not; the men\'s clock goes with the battery\'s volleys', () => {
     const shot = c.v.tales.stories.find((s) => s.id === 'shot')!, young = [man(2, -1), man(-2, 1)], old = man(3, -1);
     expect(shot.round).toBe(EVERY); expect(c.every).toBe(EVERY);
-    expect(src('field3d', 'army.ts')).toMatch(/const VOLLEY = 24, SHOT = 40,/); expect(EVERY).toBe(40);
+    /* (the battery's round is kept with the gunners now: shared/gunners.ts) */
+    expect(src('field3d', 'army.ts')).toMatch(/const VOLLEY = 24, SHOT = ROUND,/); expect(src('field3d', 'shared', 'gunners.ts')).toMatch(/export const ROUND = 40,/); expect(EVERY).toBe(40);
     for (const [i, f] of young.entries()) {
       expect(f.years!).toBeLessThanOrEqual(22);
       const nods = shot.cast[f.id]!.steps.filter((s) => typeof s.does === 'object' && s.does.act === 'flinch');
