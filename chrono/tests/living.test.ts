@@ -6,7 +6,7 @@ import { readBody, readMotion } from '../src/field3d/living/data';
 import { Cap } from '../src/field3d/living/cap';
 import { Doff, type Moment } from '../src/field3d/living/doff';
 import { mixOf } from '../src/field3d/living/man';
-import { OLDER, OLDER_WAY, YOUNGER, YOUNGER_WAY } from '../src/field3d/living/peasants';
+import { LAD, LAD_WAY, OLDER, OLDER_WAY, YOUNGER, YOUNGER_WAY } from '../src/field3d/living/peasants';
 import { Rig } from '../src/field3d/living/rig';
 import { len, minus, type V } from '../src/field3d/living/q';
 
@@ -17,7 +17,7 @@ function man(L: typeof YOUNGER, w: typeof YOUNGER_WAY): { rig: Rig; doff: Doff; 
   const by = mixOf(body, L.shape), rig = new Rig(body, motion, by), cap = new Cap(L.felt, () => 0.1, L.id), e = rig.J[body.index.eyeL!]!;
   return { rig, cap, doff: new Doff(rig, motion, w, cap, [0, e[1] + 0.043, e[2] - 0.093], [0, e[1], e[2]]) };
 }
-const men = [{ name: 'the younger', ...man(YOUNGER, YOUNGER_WAY), way: YOUNGER_WAY }, { name: 'the older', ...man(OLDER, OLDER_WAY), way: OLDER_WAY }];
+const men = [{ name: 'the younger', ...man(YOUNGER, YOUNGER_WAY), way: YOUNGER_WAY }, { name: 'the older', ...man(OLDER, OLDER_WAY), way: OLDER_WAY }, { name: 'the lad', ...man(LAD, LAD_WAY), way: LAD_WAY }];
 
 describe('the living body', () => {
   it('is one skin and one set of clothes on one set of bones, every point fully held', () => {

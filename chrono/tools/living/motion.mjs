@@ -16,6 +16,8 @@ export const CLIPS = {
   oldWait: ['40_10', 0.3, 18.3, 'another wait for a bus', [0, 18]],
   hat: ['80_22', 0.4, 8.6, 'putting a hat on: takes it, both hands to the head, the head bows into it', [7.9, 8.2]],
   cap: ['79_28', 0.2, 3.0, 'putting a ball cap on', [0, 0.4]],
+  fix: ['81_01', 0.3, 4.0, 'one hand goes up to put the hair right: the head leans to meet it, the weight goes over', [0, 0.3]],
+  lower: ['81_18', 4.5, 6.2, 'the hand comes down from the hair', [1.3, 1.6]],
   knead: ['80_17', 1.6, 11.4, 'mixing dough by hand', [0, 9.8]],
   dough: ['79_14', 0.5, 5.5, 'making dough', [0, 5]],
   sew: ['80_04', 0.5, 9.5, 'sewing', [0, 9]],

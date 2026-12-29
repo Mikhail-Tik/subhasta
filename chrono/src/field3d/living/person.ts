@@ -52,10 +52,10 @@ export function makePerson(body: Body, motion: Motion, L: Looks): Person {
   const eyes = new THREE.BufferGeometry(); eyes.setAttribute('position', new THREE.Float32BufferAttribute(eg, 3)); eyes.setAttribute('normal', new THREE.Float32BufferAttribute(ea, 3)); eyes.setAttribute('ahead', new THREE.Float32BufferAttribute(ea, 3)); eyes.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(ei, 4)); eyes.setAttribute('skinWeight', new THREE.Float32BufferAttribute(ew, 4)); eyes.setIndex(ix); man.add(eyes, eye(L.iris));
   /* ---- the hair ---- */
   const p = body.parts.skin!, tris = p.lods[0]!, grow = new Locks(skinP, man.meshes[0]!.geometry.getAttribute('normal').array as Float32Array, tris, p, E, feels);
-  const under: Under = { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }, pal = hair(L.hair, L.tips, under), hairMeshes = [man.add(grow.head(L), pal, [1, 0.5, 0.14]), man.add(grow.beard(L), hair(L.hair, L.tips, under, mood), [1, 0.5, 0.18]), man.add(grow.brows(L), hair(L.hair, L.tips, { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }, mood), [1, 0.5, 0])];
+  const under: Under = { uBand: { value: new THREE.Vector4(99, 0, 0, 0) }, uTug: { value: new THREE.Vector4(0, 0, 0, E[1] + 0.043) } }, pal = hair(L.hair, L.tips, under), hairMeshes = [man.add(grow.head(L), pal, [1, 0.5, 0.14]), man.add(grow.beard(L), hair(L.hair, L.tips, under, mood), [1, 0.5, 0.18]), man.add(grow.brows(L), hair(L.hair, L.tips, { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }, mood), [1, 0.5, 0])];
   /* the skin the hair grows out of is dark with it: between the locks one sees roots, not bare skin */
   { const base = new THREE.Color(L.skin), dark = new THREE.Color(L.hair).multiplyScalar(0.62), t3 = [dark.r / base.r, dark.g / base.g, dark.b / base.b], near = (f: (q: V) => number, q: V): number => { let s = 0; for (const [a, b] of [[0, 0], [0.005, 0], [-0.005, 0], [0, 0.005], [0, -0.005]] as const) s += clamp(f([q[0] + a, q[1] + b, q[2]])) / 5; return s; };
-    for (let i = 0; i < p.n; i++) { const q: V = [skinP[3 * i]! - E[0], skinP[3 * i + 1]! - E[1], skinP[3 * i + 2]! - E[2]]; if (q[1] < -0.15 || Math.abs(q[0]) > 0.12) continue; const k = Math.max(0.8 * near((v) => grow.scalpAt(L, v), q), 0.62 * near((v) => grow.beardAt(v), q)); if (k > 0) for (let c = 0; c < 3; c++) tint[3 * i + c]! *= 1 + k * (t3[c]! - 1); }
+    for (let i = 0; i < p.n; i++) { const q: V = [skinP[3 * i]! - E[0], skinP[3 * i + 1]! - E[1], skinP[3 * i + 2]! - E[2]]; if (q[1] < -0.15 || Math.abs(q[0]) > 0.12) continue; const k = Math.max(0.8 * near((v) => grow.scalpAt(L, v), q), (L.beard ? 0.62 : 0) * near((v) => grow.beardAt(v), q)); if (k > 0) for (let c = 0; c < 3; c++) tint[3 * i + c]! *= 1 + k * (t3[c]! - 1); }
     (man.meshes[0]!.geometry.getAttribute('tint') as THREE.BufferAttribute).needsUpdate = true; }
   const crown: V = [0, E[1] + 0.043, E[2] - 0.093];
   /* the head's outline at the height of a hat's band */
@@ -124,7 +124,7 @@ class Locks {
       const m = x < 0.034 && q[1] > M[1] ? 1.6 * smooth(M[1] + 0.0165, M[1] + 0.012, q[1]) : smooth(0.004, -0.014, q[1] - top + 0.003 * Math.sin(q[0] * 260 + q[2] * 190)); return q[1] < -0.128 + 0.25 * Math.max(0, -q[2] - 0.03) ? 0 : m;
   }
   beard(L: Looks): THREE.BufferGeometry {
-    const M = (this.lips ??= this.mouth()), list = this.roots(L.id + 'b', Math.round(2100 * clamp(L.beard + 0.3)), (q) => this.beardAt(q)).map((r, k) => {
+    const M = (this.lips ??= this.mouth()), list = this.roots(L.id + 'b', L.beard ? Math.round(2100 * clamp(L.beard + 0.3)) : 0, (q) => this.beardAt(q)).map((r, k) => {
       const q = minus(r.p, this.E), x = Math.abs(q[0]), s = Math.sign(q[0]) || 1, tache = q[1] > M[1] + 0.002 && x < 0.036, chin = smooth(0.05, 0.0, x) * smooth(M[1], M[1] - 0.03, q[1]), wob = own(L.id, 11000 + k) - 0.5;
       const curl = 5 + 5 * own(L.id, 11500 + k), ph = 6.28 * own(L.id, 11700 + k), short = 0.45 + 0.75 * own(L.id, 13500 + k); const long = tache ? 0.03 + 0.016 * own(L.id, 12000 + k) : (0.016 + 0.058 * chin * short + 0.018 * own(L.id, 13000 + k)) * (0.6 + 0.8 * L.beard);
       const flow = (_p: V, v: number): V => (tache ? [s * (0.75 - 0.1 * v), -0.6 - 0.5 * v, 0.1 - 0.3 * v] : [-s * 0.12 * chin + 0.35 * wob + 0.42 * Math.sin(curl * v * 1.6 + ph) * (0.35 + v), -1, 0.42 * chin * (1 - v) + 0.1 + 0.25 * wob - 0.25 * smooth(0.03, 0.07, x)]);

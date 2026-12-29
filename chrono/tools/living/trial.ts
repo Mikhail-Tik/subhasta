@@ -11,10 +11,10 @@ import { looksReady } from '../../src/field3d/living/look';
 import { makePerson, type Person } from '../../src/field3d/living/person';
 import { Cap } from '../../src/field3d/living/cap';
 import { Doff } from '../../src/field3d/living/doff';
-import { OLDER, OLDER_WAY, YOUNGER, YOUNGER_WAY } from '../../src/field3d/living/peasants';
+import { LAD, LAD_WAY, OLDER, OLDER_WAY, YOUNGER, YOUNGER_WAY } from '../../src/field3d/living/peasants';
 import { own, smooth, type V } from '../../src/field3d/living/q';
 
-const q = new URLSearchParams(location.search), who = (q.get('who') ?? 'old,ivan').split(','), view = q.get('view') ?? 'full', W = innerWidth, H = innerHeight, GAP = 30, name: Record<string, string> = { old: 'прежнее тело', ivan: 'живое тело', yefim: 'другой человек, тот же жест' };
+const q = new URLSearchParams(location.search), who = (q.get('who') ?? 'old,ivan').split(','), view = q.get('view') ?? 'full', W = innerWidth, H = innerHeight, GAP = 30, name: Record<string, string> = { old: 'прежнее тело', ivan: 'живое тело', yefim: 'старик', senka: 'парень' };
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xaab3a6, 14, 90); scene.add(new THREE.HemisphereLight(0xcfdcea, 0x6b5a42, 1.05));
 const sun = new THREE.DirectionalLight(0xffe6c4, 2.9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = sun.shadow.camera.bottom = -1.6; sun.shadow.camera.right = sun.shadow.camera.top = 1.6; sun.shadow.camera.far = 12; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.012; sun.shadow.radius = 3; scene.add(sun, sun.target);
@@ -42,10 +42,10 @@ const seats: Seat[] = who.map((k, i) => {
     let now = 0; h.attention = () => (now >= see && now < see + 3.4 ? 1 : 0); heedIn(h); const people = buildPeople([f], { year: 1812 })!; scene.add(people.mesh); people.mesh.traverse((o) => { o.castShadow = true; });
     return { kind: k, root: people.mesh, draw: (t) => { now = t; people.update(t, 'stand', new Set()); }, head: () => [0, 1.58, 0] };
   }
-  const L = k === 'ivan' ? YOUNGER : OLDER, w = k === 'ivan' ? YOUNGER_WAY : OLDER_WAY, person = makePerson(body, motion, L), cap = new Cap(L.felt, person.brim, L.id), doff = new Doff(person.man.rig, motion, w, cap, person.crown, person.eyesAt), g = new THREE.Group(); g.add(person.man.group, cap.mesh); g.position.x = i * GAP; scene.add(g);
+  const L = k === 'ivan' ? YOUNGER : k === 'senka' ? LAD : OLDER, w = k === 'ivan' ? YOUNGER_WAY : k === 'senka' ? LAD_WAY : OLDER_WAY, person = makePerson(body, motion, L), cap = new Cap(L.felt, person.brim, L.id), doff = new Doff(person.man.rig, motion, w, cap, person.crown, person.eyesAt), g = new THREE.Group(); g.add(person.man.group, cap.mesh); g.position.x = i * GAP; scene.add(g);
   if (q.get('lod')) { person.man.look(Number(q.get('lod'))); } if (q.get('bare')) cap.mesh.visible = false;
   return { kind: k, person, doff, cap, head: () => person.man.rig.X[body.index.head!]!, draw: (t) => {
-    const s = doff.at(still ? 2.05 : t, still ? () => [0, 1.6, 6] : rider); cap.set(s.cap); person.under.uBand.value.set(person.crown[1] + 0.004 + s.off * 1.5, person.crown[2], 0.17, 0); person.mood.uFeel.value.set(...(fixed ?? s.feel) as [number, number, number, number]); const R = person.man.rig; (['L', 'R'] as const).forEach((d, n) => { const a = R.X[R.i['thigh' + d]!]!, b = R.X[R.i['shin' + d]!]!; person.thighs.uThigh.value[n]!.set(a[0], a[1], a[2], 0.112); person.thighs.uKnee.value[n]!.set(b[0], b[1], b[2], 0.106); });
+    const s = doff.at(still ? 2.05 : t, still ? () => [0, 1.6, 6] : rider); cap.set(s.cap); person.under.uBand.value.set(person.crown[1] + 0.004 + s.off * 1.5, person.crown[2], 0.17, 0); person.under.uTug!.value.set(s.tug[0], s.tug[1], s.tug[2], person.under.uTug!.value.w); person.mood.uFeel.value.set(...(fixed ?? s.feel) as [number, number, number, number]); const R = person.man.rig; (['L', 'R'] as const).forEach((d, n) => { const a = R.X[R.i['thigh' + d]!]!, b = R.X[R.i['shin' + d]!]!; person.thighs.uThigh.value[n]!.set(a[0], a[1], a[2], 0.112); person.thighs.uKnee.value[n]!.set(b[0], b[1], b[2], 0.106); });
   } };
 });
 await looksReady();
