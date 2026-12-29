@@ -92,7 +92,7 @@ export class Beaker {
   step(dt: number): void {
     const to = Math.min(1, this.poured);
     this.fallen += (to - this.fallen) * (1 - Math.exp(-dt * .95));
-    this.settled += ((this.poured > 0 ? 1 : 0) - this.settled) * (1 - Math.exp(-dt * .085));
+    this.settled += ((this.poured > 0 ? 1 : 0) - this.settled) * (1 - Math.exp(-dt * .11));
     this.dissolved += (smooth(1.9, 2.3, this.spirit) - this.dissolved) * (1 - Math.exp(-dt * .9));
   }
   /** the sediment that is there now, 0..1 of all the copper */
