@@ -2,15 +2,32 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import camp from './camp.glb?url&no-inline';
-import march from './march.glb?url&no-inline';
-import bay from './bay.glb?url&no-inline';
+import models from './cavalry.gz?url&no-inline';
+
+// A single request on entering the road. The GLB header already carries
+// the full byte length of each scene. See courier-road.test.ts for the
+// lossless round trip and exact packing order of the three source files.
+async function unpack(loader: GLTFLoader) {
+  const response = await fetch(models);
+  if (!response.ok || !response.body) throw new Error('Не удалось загрузить модели гонца');
+  const data = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const header = new DataView(data);
+  const loads = [];
+  for (let at = 0; at < data.byteLength;) {
+    const size = header.getUint32(at + 8, true);
+    if (header.getUint32(at, true) !== 0x46546c67 || size < 20 || at + size > data.byteLength)
+      throw new Error('Повреждена модель гонца');
+    loads.push(loader.parseAsync(data.slice(at, at + size), ''));
+    at += size;
+  }
+  return Promise.all(loads);
+}
 
 // Decode local assets once, before the first visible pose.
 export async function wardrobe() {
   const maps: Record<string, T.Texture> = {};
   const loader = new GLTFLoader();
-  const [horse, man, rear] = await Promise.all([bay, camp, march].map(file => loader.loadAsync(file)));
+  const [horse, man, rear] = await unpack(loader);
   // The three binary glTFs are local. Keep all twenty maps in the hero
   // model, including the ones shared with the terrain and the saddle.
   const textures: T.Texture[] = await man.parser.getDependencies('texture');

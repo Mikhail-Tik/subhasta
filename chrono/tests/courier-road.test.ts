@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Journey } from '../src/field3d/courier/journey';
 import { course } from '../src/field3d/courier/course';
@@ -77,4 +78,21 @@ describe('G-7. From the camp to the first houses',() => {
     expect(mud).not.toEqual(sample(true, false));
     expect(mud).not.toEqual(sample(false, true));
   });
+});
+
+// Repack from the courier directory with
+// cat bay.glb camp.glb march.glb | gzip -n -7 > cavalry.gz
+it('keeps all three original GLBs intact in the one fetch on entering the scene', async () => {
+  const asset = (name: string) => readFileSync('src/field3d/courier/' + name);
+  const response = new Response(new Uint8Array(asset('cavalry.gz')));
+  const models = new Uint8Array(await new Response(response.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  let at = 0;
+  for (const name of ['bay.glb', 'camp.glb', 'march.glb']) {
+    const size = new DataView(models.buffer).getUint32(at + 8, true);
+    const original = asset(name);
+    expect(size).toBe(original.length);
+    expect(models.subarray(at, at + size).every((v, i) => v === original[i])).toBe(true);
+    at += size;
+  }
+  expect(at).toBe(models.length);
 });
