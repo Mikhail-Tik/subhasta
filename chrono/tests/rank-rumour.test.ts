@@ -87,6 +87,10 @@ describe('on the screen', () => {
     /* a soft dusk behind the words, no panel */
     expect(css).toMatch(/\.cg-g-rank-line::before,\.cg-g-rank-choice::before\{content:'';position:absolute;inset:-14px -30px;z-index:-1;border-radius:46%;background:radial-gradient\(/);
     expect(css).toMatch(/\.cg-g-rank-say\{all:unset;cursor:pointer;/);
+    /* words come softly, and not at all for one who asked for no motion */
+    expect(css).toContain('.cg-g-rank-line,.cg-g-rank-choice{animation:cg-rank-in .26s ease-out both}');
+    expect(css).toContain('@keyframes cg-rank-in{from{opacity:0}to{opacity:1}}');
+    expect(css).toContain('@media (prefers-reduced-motion:reduce){.cg-g-rank-line,.cg-g-rank-choice{animation:none}}');
     expect(css).not.toMatch(/\.cg-g-rank-choice\{[^}]*background/);
   });
 

@@ -306,6 +306,9 @@
 .cg-g-rank-line{position:absolute;margin:0;max-width:19rem;padding:.3rem .2rem;font:600 max(19px,2.5vh)/1.22 var(--serif,'Cormorant Garamond',Georgia,serif);color:#f8f1e0;text-shadow:0 0 3px rgba(7,9,13,1),0 1px 2px rgba(7,9,13,1)}
 /* a soft dusk behind the words, with no edge to it: they read on a face's skin, on white belts and on the sky alike */
 .cg-g-rank-line::before,.cg-g-rank-choice::before{content:'';position:absolute;inset:-14px -30px;z-index:-1;border-radius:46%;background:radial-gradient(ellipse at 50% 50%,rgba(7,9,13,.82),rgba(7,9,13,.66) 52%,rgba(7,9,13,.3) 76%,rgba(7,9,13,0) 100%)}
+/* words come softly, a quarter of a second: nothing in the ranks appears at a stroke (an animation, since a hidden line is not laid out) */
+.cg-g-rank-line,.cg-g-rank-choice{animation:cg-rank-in .26s ease-out both}
+@keyframes cg-rank-in{from{opacity:0}to{opacity:1}}
 .cg-g-rank-line[hidden]{display:none}
 .cg-g-rank-line[data-side=head-right]{translate:0 -50%;text-align:left}
 .cg-g-rank-line[data-side=head-left]{translate:-100% -50%;text-align:right}
@@ -316,6 +319,7 @@
 .cg-g-rank-choice{position:absolute;display:flex;flex-direction:column;gap:2px;width:19rem;pointer-events:auto}
 .cg-g-rank-choice[data-side=head-left],.cg-g-rank-choice[data-side=right]{translate:-100% 0}
 .cg-g-rank-choice[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.cg-g-rank-line,.cg-g-rank-choice{animation:none}}
 .cg-g-rank-say{all:unset;cursor:pointer;padding:.34rem .1rem .34rem .9rem;border-left:1px solid rgba(255,255,255,.14);font:500 max(17px,2.15vh)/1.3 var(--sans,Manrope,system-ui,sans-serif);color:#F2ECE1;text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95),0 0 12px rgba(7,9,13,.75)}
 .cg-g-rank-say:hover,.cg-g-rank-say:focus-visible{border-left-color:#D4AF37;color:#fff}
 .cg-g-rank-tag{all:unset;position:absolute;left:50%;bottom:calc(var(--bottom) + var(--ts-h) + 4.3rem);translate:-50% 0;pointer-events:auto;cursor:pointer;font:500 10.5px/1.3 var(--mono,'JetBrains Mono',ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase;color:rgba(242,236,225,.72);text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95);border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:1px}
