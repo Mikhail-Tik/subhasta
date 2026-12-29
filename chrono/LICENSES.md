@@ -57,6 +57,8 @@
 - Полный текст — `docs/audio/khodynka-1896/LICENSE.txt`. Правила для следующих сцен — `chrono/SOUND.md`.
 - **Звуки сцены «Небо Аустерлица»** (`docs/audio/foley/austerlitz/`): 9 записей с микрофона с archive.org (архив USC, оцифровка Крейга Смита), все CC0: дыхание, мушкеты, пушка, крики, падение, солома.
   Страницы и права — `data/research/rights/austerlitz_sounds.json` и `docs/audio/foley/austerlitz/LICENSE.txt`; нарезка — `chrono/tools/austerlitz/heard.py`.
+- **Орёл, копьё и кисть знамени** (`src/austerlitz/field/{eagle,leaf,band}.webp`): по рисункам № 1224 и 1225 из книги А. В. Висковатова «Историческое описание одежды и вооружения российских войск», 2-е изд., ч. 9, СПб., 1900;
+  общественное достояние. Раскраска по тексту книги (с. 42–44) наша; сборка — `chrono/tools/austerlitz/emblem.py`.
 
 ## Только для сборки и проверки (в страницу не попадают)
 

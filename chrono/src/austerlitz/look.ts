@@ -60,8 +60,8 @@ type Glance = readonly [at: number, long: number, x: number, y: number, close: n
 const GLANCES: readonly Glance[] = [[4.4, 1.9, 0.070, 0.012, 0], [11.55, 2.1, -0.045, 0.082, 0], [20.15, 1.7, -0.150, -0.098, 1], [24.0, 2.6, -0.030, 0.090, 0]];
 export function glance(t: number, day = 0): Gaze & { close: number } {
   const all: Glance[] = [...GLANCES];
-  /* afterwards every six to ten seconds to another place, now and then to the grass again */
-  for (let i = 0, at = 33; at < t; i++) { const h = (k: number): number => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); }, down = h(5) < 0.2; all.push([at, 1.9 + 0.8 * h(1), down ? -0.13 : (h(2) - 0.5) * 0.17, down ? -0.08 : (h(3) - 0.30) * 0.12, down ? 1 : 0]); at += 6 + 4 * h(4); }
+  /* afterwards every six to ten seconds to another place, now and then to the grass again, never twice running */
+  for (let i = 0, at = 33; at < t; i++) { const h = (k: number): number => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); }, down = h(5) < 0.2 && !all[all.length - 1]![4]; all.push([at, 1.9 + 0.8 * h(1), down ? -0.13 : (h(2) - 0.5) * 0.17, down ? -0.08 : (h(3) - 0.30) * 0.12, down ? 1 : 0]); at += 6 + 4 * h(4); }
   let x = 0, y = 0, close = 0;
   for (const [at, long, gx, gy, near] of all) {
     if (t <= at) break;

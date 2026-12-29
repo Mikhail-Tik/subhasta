@@ -51,7 +51,7 @@ void main() {
 }`;
 
 /** what every sky shader is told; look.ts gives it */
-const SKY = /* glsl */ `
+export const SKY = /* glsl */ `
 uniform vec3 right, up, ahead;   /* the eye's own axes */
 uniform vec2 wide;               /* the tangents of half its angles */
 uniform float time;              /* seconds of cloud: the drift */
@@ -62,7 +62,7 @@ uniform sampler2D tile;
 `;
 
 /** the lids: how far a point of the view is covered; the lashes' blur goes first */
-const LIDS = /* glsl */ `
+export const LIDS = /* glsl */ `
 uniform vec3 lids;               /* how far shut, how much light falls on them, how much of it is let through */
 float shutAt(vec2 s) {
   if (lids.x <= .001) return 0.;
@@ -106,22 +106,23 @@ float stuff(vec3 p, float far, bool rough) {
 void main() {
   vec2 s = uv * 2. - 1.;
   vec3 ray = normalize(ahead + right * s.x * wide.x + up * s.y * wide.y);
-  if (ray.y < .12) { heap = vec4(0., 0., 0., 1.); return; }
+  if (ray.y < .03) { heap = vec4(0., 0., 0., 1.); return; }
   float t0 = deck.x / ray.y, t1 = deck.y / ray.y, len = (t1 - t0) / float(STEPS);
   /* where the steps begin differs from point to point by a pattern without clumps; the laying over smooths it out */
   float start = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
-  vec3 light = vec3(0.); float clear = 1.;
+  start = mix(start, .5, smoothstep(.45, .16, ray.y));
+  vec3 light = vec3(0.); float clear = 1., soft = max(0., log2(len / 34.));   /* a long step towards the horizon reads broader pieces */
   float mu = dot(ray, sun);
   /* thin cloud near the way to the sun burns; from elsewhere the light comes evenly */
   float glow = .55 + 1.5 * pow(max(mu, 0.), 6.) + .35 * mu * mu;
   for (int i = 0; i < STEPS; i++) {
     vec3 p = ray * (t0 + (float(i) + start) * len);
-    float d = stuff(p, 0., true);
+    float d = stuff(p, soft, true);
     if (d > .004) {
       float h = (p.y - deck.x) / (deck.y - deck.x);
       /* towards the sun: what stands in the way of its low light */
       float way = 0.;
-      way += 70. * stuff(p + sun * 45., 1., true);
+      way += 70. * stuff(p + sun * 45., 1. + soft, true);
       way += 150. * stuff(p + sun * 150., 1., false);
       way += 330. * stuff(p + sun * 390., 2., false);
       way *= deck.w;
@@ -137,7 +138,34 @@ void main() {
       if (clear < .012) { clear = 0.; break; }
     }
   }
-  heap = vec4(light, clear);
+  /* near the horizon they melt into the air */
+  float low = smoothstep(.035, .17, ray.y); heap = vec4(light * low, mix(1., clear, low));
+}`;
+
+/** the clear air and the two far layers, for any place of the sky; towards the horizon the layers go into the haze */
+export const BEYOND = /* glsl */ `
+vec3 beyond(vec3 ray) {
+  float mu = max(dot(ray, sun), 0.), low = 1. - clamp(ray.y, 0., 1.);
+  /* the clear air: deepest a little off the zenith on the side away from the sun, paler towards the rim and the light */
+  vec3 c = mix(zenith, rim, pow(low, .62) * .92) * (.93 + .22 * mu * mu) + sunlight * (.035 * mu * mu + .16 * pow(mu, 9.));
+  float up_ = max(ray.y, .03), far_ = smoothstep(.03, .22, ray.y);
+  /* eight kilometres up: threads, almost still */
+  vec2 q = ray.xz / up_ * 8200. + vec2(7., 3.) * time;
+  float thin = textureLod(tile, mat2(.84, .54, -.54, .84) * q / 39000., 0.).a * .66 + texture(tile, mat2(.78, .62, -.62, .78) * q / 15500. + .37).a * .34;
+  float veil = smoothstep(.56 - .34 * share.y, 1.02 - .22 * share.y, thin) * .60 * far_;
+  c = mix(c, rim * 1.02 + sunlight * (.17 + .3 * mu * mu), veil);
+  /* three kilometres: curds, with lit edges on the sun's side */
+  q = ray.xz / up_ * 3100. + vec2(3.0, 6.6) * time;
+  float where = textureLod(tile, q / 21000. + .21, 0.).r;
+  vec2 near = q / 13500. + vec2(time * .00006, 0.);
+  /* the curds: two cuts laid across each other at an odd angle and both bent, so that they stand in no rows */
+  vec4 bent = textureLod(tile, mat2(.839, .545, -.545, .839) * q / 23000. + .4, 3.);
+  near += (bent.rg - .5) * .020 + (bent.ga - .5) * .008; vec2 other = mat2(.485, .875, -.875, .485) * near * .77 + .19, lean = normalize(sun.xz) * .0045;
+  float curd = .56 * texture(tile, near).b + .44 * texture(tile, other).b, shade = .56 * texture(tile, near + lean).b + .44 * texture(tile, other + mat2(.485, .875, -.875, .485) * lean * .77).b;
+  float field = smoothstep(.74 - .5 * share.x, 1.0 - .42 * share.x, where + .10 * (curd - .4));
+  float sheet = field * smoothstep(.12, .78, curd + .30 * field) * .72 * far_;
+  c = mix(c, mix(rim * .80 + dusk * .10, rim * .98 + sunlight * .34, clamp(.42 + 1.5 * (curd - shade), 0., 1.)), sheet);
+  return c;
 }`;
 
 /** The sky behind, the two far layers, the heaps laid over, the breath in the air, the lids. */
@@ -150,6 +178,16 @@ uniform vec2 grain;              /* one point of the heaps' picture */
 uniform vec4 mist;               /* a breath in the cold: how thick, how far up it has gone, where it bends, its seed */
 uniform float sharp;             /* seconds of the frame, for the grain only */
 uniform float focus, pupil;      /* the eye that has taken hold of a near thing sees the sky soft */
+uniform sampler2D words;         /* a line of the book, white on black */
+uniform vec3 wordRight, wordUp, wordAhead; uniform vec2 word;   /* where in the sky it stands, half its size (tangents) */
+uniform vec4 told;               /* how far it has come, how far it has gone, light 0 … dark 1, its seed */
+/* the letters out of focus: rings of taps, so that no square of the picture's smaller copies is seen */
+float soft(vec2 m, float lod) {
+  if (lod < .05) return textureLod(words, m, 0.).r;
+  vec2 r = exp2(lod) / vec2(textureSize(words, 0)); float s = textureLod(words, m, lod * .8).r * 2., l = max(lod - .7, 0.);
+  for (int i = 0; i < 6; i++) { float a = float(i) * 1.0472; vec2 o = vec2(cos(a), sin(a)); s += textureLod(words, m + o * r * .75, l).r * 1.3 + textureLod(words, m + o.yx * r * 1.5, l).r * .7; }
+  return s / 14.;
+}
 /* smooth from four taps: the heaps are half the size */
 vec4 laid(vec2 p) {
   vec4 a = texture(heaps, p + grain * vec2(-.75, -.75)), b = texture(heaps, p + grain * vec2(.75, -.75));
@@ -161,31 +199,27 @@ vec4 laid(vec2 p) {
 }
 ${LIDS}
 float puff(vec2 p) { return texture(tile, p).g; }
+${BEYOND}
 void main() {
   vec2 s = uv * 2. - 1.;
   vec3 ray = normalize(ahead + right * s.x * wide.x + up * s.y * wide.y);
-  float mu = max(dot(ray, sun), 0.), low = 1. - clamp(ray.y, 0., 1.);
-  /* the clear air: deepest a little off the zenith on the side away from the sun, paler towards the rim and the light */
-  vec3 c = mix(zenith, rim, pow(low, .62) * .92) * (.93 + .22 * mu * mu) + sunlight * (.035 * mu * mu + .16 * pow(mu, 9.));
-  /* eight kilometres up: threads, almost still */
-  vec2 q = ray.xz / ray.y * 8200. + vec2(7., 3.) * time;
-  float thin = textureLod(tile, mat2(.84, .54, -.54, .84) * q / 39000., 0.).a * .66 + texture(tile, mat2(.78, .62, -.62, .78) * q / 15500. + .37).a * .34;
-  float veil = smoothstep(.56 - .34 * share.y, 1.02 - .22 * share.y, thin) * .60;
-  c = mix(c, rim * 1.02 + sunlight * (.17 + .3 * mu * mu), veil);
-  /* three kilometres: curds, with lit edges on the sun's side */
-  q = ray.xz / ray.y * 3100. + vec2(3.0, 6.6) * time;
-  float where = textureLod(tile, q / 21000. + .21, 0.).r;
-  vec2 near = q / 13500. + vec2(time * .00006, 0.);
-  /* the curds: two cuts laid across each other at an odd angle and both bent, so that they stand in no rows */
-  vec4 bent = textureLod(tile, mat2(.839, .545, -.545, .839) * q / 23000. + .4, 3.);
-  near += (bent.rg - .5) * .020 + (bent.ga - .5) * .008; vec2 other = mat2(.485, .875, -.875, .485) * near * .77 + .19, lean = normalize(sun.xz) * .0045;
-  float curd = .56 * texture(tile, near).b + .44 * texture(tile, other).b, shade = .56 * texture(tile, near + lean).b + .44 * texture(tile, other + mat2(.485, .875, -.875, .485) * lean * .77).b;
-  float field = smoothstep(.74 - .5 * share.x, 1.0 - .42 * share.x, where + .10 * (curd - .4));
-  float sheet = field * smoothstep(.12, .78, curd + .30 * field) * .72;
-  c = mix(c, mix(rim * .80 + dusk * .10, rim * .98 + sunlight * .34, clamp(.42 + 1.5 * (curd - shade), 0., 1.)), sheet);
+  vec3 c = beyond(ray);
   /* the heaps, with a little of the air between them and the eye */
   vec4 h = laid(uv);
   c = c * h.a + h.rgb + (1. - h.a) * rim * .035;
+  /* a line of the book, as high as the far clouds: it gathers out of them and is lost in them again, unevenly as they do, and the near heaps go over it */
+  if (told.x > 0. && told.y < 1.) {
+    vec2 w = vec2(dot(ray, wordRight), dot(ray, wordUp)) / max(dot(ray, wordAhead), .2) / word;
+    if (abs(w.x) < 1. && abs(w.y) < 1.) {
+      vec2 m = w * .5 + .5; float n = texture(tile, m * vec2(.55, .13) + told.w).r;
+      float come = smoothstep(0., 1., told.x * 1.7 - .7 * n), gone = smoothstep(0., 1., told.y * 1.7 - .7 * (1. - n)), there = come * (1. - gone);
+      float letters = soft(m, max(3.6 * (1. - come) + 4.2 * gone, 1.6 * focus)), haze = textureLod(words, m, 5.6).r;
+      /* round the letters the cloud is a little thinner: the deep sky helps them to be read */
+      c = mix(c, c * mix(.60, 1.16, told.z), there * smoothstep(.0, .42, haze) * .45);
+      vec3 lit = mix(rim * 1.75 + sunlight * .50, zenith * .16, told.z);
+      c = mix(c, lit, clamp(letters * 1.12, 0., 1.) * there * mix(.62, 1., h.a));
+    }
+  }
   /* his breath: it leaves the mouth below the edge of what he sees, goes up past his face and is gone */
   if (mist.x > .001) {
     vec2 m = vec2(s.x * wide.x / wide.y, s.y);
