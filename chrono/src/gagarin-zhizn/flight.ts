@@ -104,7 +104,7 @@ function position(t:number) {
 // Temperature inside, not skin temperature. Interpolate only between two reports.
 export function cabinTemp(t:number){
   const start=ms(7,29),end=ms(9,21);
-  return t<start||t>end?null:19+(t-start)/(end-start);
+  return t<start?null:t>end?(t<=ms(10,23)?20:null):19+(t-start)/(end-start);
 }
 export function flight(t:number) {
   if(t>brake)throw new RangeError('За пределами модели свободного полёта');

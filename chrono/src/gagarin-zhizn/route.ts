@@ -1,6 +1,7 @@
+import { contacts, orbitEdit } from './revolution';
 import { B, core, cutoff, fairing, flight, ignition, ms, release } from './flight';
 
-export const length=270, contact=137, seatAt=22;
+export const length=480, contact=137, seatAt=22;
 const markers=[
   [0,ms(6,50)],[11,ms(6,54)],[19,ms(6,56)],[22,ms(7,2)],[28,ms(7,10)],
   [32,ms(7,12)],[37,ms(7,18)],[42,ms(7,29)],[48,ms(7,36)],[53,ms(7,44)],
@@ -9,7 +10,7 @@ const markers=[
   [120,ms(9,3)],[123,ms(9,4)],[126,ms(9,5)],[129,ms(9,6)],[130,-7],
   [contact,0],[143,6],[158,70],[168,100],[175,B],[182,fairing],[190,180],
   [197,211],[207,305.74],[210,ignition],[211,core],[239,530],[257,cutoff],
-  [266,release],[length,release+4],
+  [266,release],...orbitEdit,
 ];
 export function mission(s:number) {
   s=Math.min(length,Math.max(0,s));
@@ -74,16 +75,37 @@ export const log:[number,number,number,string,string][]=[
   [243,247,447,'Селезнёв','Вас понял, я 22-й'],
   [250,254,447,'Кедр','В иллюминатор взора наблюдаю землю. Все нормально. Привет. Как поняли меня?'],
 ];
+log.push(...contacts);
 export const line=(s:number)=>log.find(([a,b])=>s>=a&&s<b);
+const drops=[B,core].map(at=>(flight(at-.001).g-flight(at).g)/3.9);
 export function frame(s:number){
   const p=flight(mission(s)),{t}=p;
   const rumble=wave(t,44,74,79,B), power=t<0?ease(t,-6,0)*.7:Math.sqrt(p.force/4792);
+  // Frequency follows the time history of the irregular shaking in report
+  // 127. Integrate the softened band in presentation seconds, so a change in
+  // frequency never resets the phase of a loose mechanism under a time cut.
+  const f=(x:number)=>Math.max(0,Math.min(1,x));
+  const band=(a:number,b:number)=>{
+    const u=f((s-a)/(b-a));
+    return (b-a)*u*u*u*(1-u*.5)+Math.max(0,s-b);
+  };
+  const phase=2*Math.PI*(10.4*s-6.65*(band(151.90625,159.3333)-band(161,175)));
   const impulse=(at:number)=>s<at?0:Math.exp(-(s-at)*6);
   const kick=impulse(175)+impulse(182)+impulse(211)+impulse(257)+.72*impulse(266);
   const shock=power*(.22+.5*rumble+.1*p.g)+kick;
   const gap=1-ease(s,54,58)+ease(s,64.4,67.8)-ease(s,70,73);
   const cover=ease(t,fairing,fairing+6);
   const burden=Math.max(0,(p.g-1)/4),free=ease(t,cutoff,cutoff+5);
-  return {...p,s,rumble,power,kick,shock,gap,cover,burden,free,words:line(s)};
+  const ring=(at:number,fall:number,rate:number)=>{
+    const time=s-at;
+    return time<0?0:Math.exp(-time*fall)*Math.sin(time*rate);
+  };
+  const recoil=(t>=B?ring(175,1.85,6.7)*drops[0]:0)+(t>=core?ring(211,1.89,7)*drops[1]:0);
+  const chatter=shock*(.73*Math.sin(phase)+.27*Math.cos(phase*1.28));
+  const flex=shock*(.64*Math.cos(phase*.68)+.36*Math.sin(phase*.43));
+  const beam=ease(t,fairing,fairing+6)*(1-ease(t,fairing+17,fairing+34));
+  const pass=ease(t,fairing,fairing+26);
+  return {...p,s,rumble,power,kick,shock,gap,cover,burden,free,words:line(s),chatter,flex,recoil,beam,pass};
+
 }
 export type Moment=ReturnType<typeof frame>;
