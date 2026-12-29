@@ -613,7 +613,7 @@ export const fili1812: RoomScene = {
     /* Z-9. Возраст — допущение по Целорунго, табл. 54 (data/research/armies-1812, § 1). */
     { id: 'pair-1', space: 'street', dress: 'grenadier-1812', pose: 'talk', at: [3.4, 4.9], turn: facing([3.4, 4.9], [4.37, 4.4]), height: 1.59, years: 41,
       note: ours('Двое гренадеров перед избой гадают, будет ли бой у Москвы.', GRENADIER + 'Сцена и разговор наши.', ...SOLDIER()) },
-    { id: 'pair-2', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [3.85, 4.1], turn: facing([3.85, 4.1], [3.92, 5.2]), height: 1.74,
+    { id: 'pair-2', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [3.85, 4.1], turn: facing([3.85, 4.1], [3.92, 5.2]), height: 1.74, years: 22,
       note: ours('Гренадер слушает товарища и поглядывает на окна избы, где идёт совет.', GRENADIER + 'Сцена наша.', ...SOLDIER()) },
     /* L-71: three men off duty at the nearest fire of the bivouac: their muskets stand stacked beside them */
     { id: 'camp-1', space: 'street', dress: 'grenadier-1812', pose: 'sit', at: [CAMP[0] - 0.45, CAMP[1] + 1.88], turn: -8, height: 1.71, wears: { kit: 'off', hat: 'forage' },

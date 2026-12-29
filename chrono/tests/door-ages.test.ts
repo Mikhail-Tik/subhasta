@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { fili1812 } from '../src/data/eras/timemachine/fili-1812';
 import { tarutino1812 } from '../src/data/eras/timemachine/tarutino-1812';
 import { maloyaroslavets1812 } from '../src/data/eras/timemachine/maloyaroslavets-1812';
+import { soldierOf } from '../src/field3d/room/peoples';
 import { inScene, looksOf } from '../src/field3d/room/people';
 
 for (const [scene, first, second] of [
@@ -20,3 +21,22 @@ for (const [scene, first, second] of [
     expect(age(first)).toBeLessThanOrEqual(45);
   });
 }
+
+it('uses the six ages in the scenes without rerolling the soldiers or the tilt of their shakos', () => {
+  for (const [scene, name, years] of [
+    [fili1812, 'pair-1', 41], [fili1812, 'pair-2', 22],
+    [tarutino1812, 'sentry-1', 37], [tarutino1812, 'sentry-2', 24],
+    [maloyaroslavets1812, 'bivouac-4', 42], [maloyaroslavets1812, 'bivouac-1', 25],
+  ] as const) {
+    const person = inScene(scene.id, scene.people!).find(f => f.id === `${scene.id}/${name}`)!;
+    const drawn = soldierOf({ id: person.id, dress: person.dress })!;
+    const fixed = soldierOf(person)!;
+    expect(person.years).toBe(years);
+    expect(fixed.years).toBe(years);
+    expect(20 + 50 * looksOf(person)!.old).toBeCloseTo(years);
+    for (const key of ['height', 'complexion', 'eyes', 'hair', 'nose', 'moustache', 'stubble', 'tilt'] as const) {
+      expect(fixed[key], person.id + ' ' + key).toEqual(drawn[key]);
+    }
+    expect(soldierOf({ ...person, years: undefined })).toEqual(drawn);
+  }
+});

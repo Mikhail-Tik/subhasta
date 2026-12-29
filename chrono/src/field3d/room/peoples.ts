@@ -50,13 +50,14 @@ const FR_GUARD_AGE = { bands: [[24, 28], [29, 33], [34, 38], [39, 45]], shares: 
 const FR_COMPLEXION: Shares = { fair_clear: 73, swarthy: 15, pockmarked: 12 };
 
 /** The man a figure of these dresses is, by its id; null for any other dress. */
-export function soldierOf(fig: { id: string; dress: Dress }): Soldier | null {
+export function soldierOf(fig: { id: string; dress: Dress; years?: number }): Soldier | null {
   const army = ARMY[fig.dress];
   if (!army) return null;
   const u = (k: number): number => habit(fig.id, 700 + k), ru = army.side === 'russia';
   const age = ru ? RU_AGE : { bands: FR_GUARD_AGE.bands, privates: FR_GUARD_AGE.shares };
   const band = Number(pick(Object.fromEntries(age.privates.map((x, i) => [String(i), x])), u(1))), [a, b] = age.bands[band]!;
-  const years = a! + (b! - a! + 1) * u(2);
+  // Figure.years (2.25) takes precedence over a draw from the age bands.
+  const years = fig.years ?? (a! + (b! - a! + 1) * u(2));
   /* [Р] heights: the Russian grenadier 170 ± 5, the gunner of the horse artillery 167 ± 3 (the rule 164,5–169), the Old Guard's grenadier
      176 ± 3,5 (the Guard's line infantry was to be of 1,76 m) */
   const g = R.height.generator, [mean, sd] = army.arm === 'grenadier' ? [g.grenadiers.mean, g.grenadiers.sd] : army.arm === 'gunner' ? [167, 3] : [176, 3.5];
