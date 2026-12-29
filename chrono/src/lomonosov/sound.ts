@@ -1,4 +1,4 @@
-/* The few sounds of the table, made on the spot: coals, brass on brass, filings, a pen. Silent until the viewer's first touch. */
+/* The few sounds of the table, made on the spot: coals, brass on brass, filings, a pen. Silent until the viewer's first touch, on the way here or at the table. */
 export function sound() {
   let ac: AudioContext | null = null, out: GainNode | null = null, hiss: AudioBuffer | null = null, next = 0;
   const wake = (): void => {

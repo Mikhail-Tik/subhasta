@@ -187,7 +187,8 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   draw(0);
   /* the room comes up out of the dark, never at a jump */
   const params = new URLSearchParams(location.search);
-  const up4 = (): void => { since = 0; canvas.focus({ preventScroll: true }); words.open(); };
+  /* the coals are heard at once by one who has already touched the page on the way here */
+  const up4 = (): void => { since = 0; if (navigator.userActivation?.hasBeenActive) noise.wake(); canvas.focus({ preventScroll: true }); words.open(); };
   if (over) void arrival.when!.then(() => {
     if (signal.aborted) return;
     away = false; host.style.visibility = '';
