@@ -42,8 +42,11 @@ export function confluence(data: RoomScene) {
   const kin=bathers(separate.filter(f=>byReader.has(f.id)),crowd,clock,true);
   kin.name='Семьи рядом с чтецом';
   kin.userData.rite=families.userData.rite;
-  economy(kin,.022,p=>p.x< -7||p.y>7);
-  economy(families,.024,p=>p.x< -10||p.y>9);
+  // In the moving aerial view even a face spans only a few pixels on
+  // software Auto. Reuse the reflection indices until the camera lands.
+  let descending=false;
+  economy(kin,.022,p=>descending||p.x< -7||p.y>7);
+  economy(families,.024,p=>descending||p.x< -10||p.y>9);
   const silhouettes=distant(separate,crowd);
   const shade=contacts(), penumbra=longShadows(group);
   witnesses(crowd,(x,z,r)=>{ shade.mark(x,z,r); penumbra.mark(x,z,r*2.77); });
@@ -61,7 +64,7 @@ export function confluence(data: RoomScene) {
     dress(mesh:THREE.Mesh) {
       // The actors use the open-head variant. Keep clearance if a visitor
       // inspects an older version of the cast with a cap in the room kit.
-      economy(mesh,.029,p=>p.x< -40||p.y>15);
+      economy(mesh,.029,p=>descending||p.x< -40||p.y>15);
       const clerics=new Set(rest.people.flatMap((f,i)=>f.dress==='byzantine-clergy'?[i]:[]));
       mesh.traverse(o=>{
         if(!(o instanceof THREE.Mesh))return;
@@ -109,15 +112,17 @@ export function confluence(data: RoomScene) {
     journey(host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,fog:THREE.Fog,sun:THREE.DirectionalLight) {
       walkCamera=camera;mist=fog;
       const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun,families.userData.look,families.userData.rite,water.pulses);
-      recession(group);
+      recession(group,()=>descending);
       group.traverse(o=>{if(o.userData.complexion)o.userData.complexion.value=texture;});
       return path;
     },
     connect(outside: THREE.Group) { water.connect(outside); },
-    update(t:number, outside:boolean) {
+    update(t:number, outside:boolean, approach=false) {
       clock.value=t;
+      descending=approach;
       const hidden=walkCamera && mist && walkCamera.position.x+mist.far < -75;
-      const far=!!walkCamera&&walkCamera.position.x<-24;
+      const far=!!walkCamera && (walkCamera.position.x < -24 ||
+        (descending && walkCamera.position.y>12));
       silhouettes.visible=far;
       families.visible=kin.visible=!far;
       crowd.visible=outside && !hidden;

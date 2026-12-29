@@ -1,0 +1,47 @@
+[
+  {
+    "ms": {
+      "load": 0,
+      "build": 2693,
+      "land": 24235,
+      "compile": 26510,
+      "trail": 28747,
+      "link": 28810,
+      "prime": 35704,
+      "ready": 36293,
+      "first": 37614,
+      "clear": 50610
+    },
+    "errors": []
+  },
+  {
+    "ms": {
+      "load": 0,
+      "build": 252,
+      "land": 19425,
+      "compile": 21863,
+      "trail": 24169,
+      "link": 24248,
+      "prime": 30673,
+      "ready": 31295,
+      "first": 32418,
+      "clear": 51829
+    },
+    "errors": []
+  },
+  {
+    "ms": {
+      "load": 0,
+      "build": 456,
+      "land": 21273,
+      "compile": 23921,
+      "trail": 26500,
+      "link": 26574,
+      "prime": 33595,
+      "ready": 34247,
+      "first": 35585,
+      "clear": 49563
+    },
+    "errors": []
+  }
+]

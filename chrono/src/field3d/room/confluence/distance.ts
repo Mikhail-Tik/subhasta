@@ -51,16 +51,16 @@ export function economy(mesh:THREE.Mesh,spacing:number,far:(p:THREE.Vector3)=>bo
   };
 }
 
-export function recession(group:THREE.Group){
+export function recession(group:THREE.Group,descending:()=>boolean){
   group.traverse(o=>{
     if(!(o instanceof THREE.Mesh))return;
     switch(o.name){
       case 'Отроги и овраги': economy(o,0,p=>p.x> -128);break;
       case 'Молодняк на опушке': economy(o,.19,p=>p.x> -47);break;
-      case 'Стволы и развилки': economy(o,.036,p=>p.y>36);break;
+      case 'Стволы и развилки': economy(o,.036,p=>descending()||p.y>36);break;
       case 'Жилые дворы, вал и верхний город':economy(o,.39,p=>p.x> -36);break;
       case 'Группы идущих к берегу':economy(o,.061,p=>p.x>4.8||p.x< -68||p.y>15);break;
-      case 'Урез, следы, поклажа, лодки и снасти':economy(o,.067,p=>p.x< -55||p.y>18);break;
+      case 'Урез, следы, поклажа, лодки и снасти':economy(o,.067,p=>descending()||p.x< -55||p.y>18);break;
       case 'Земля и следы на спуске':economy(o,.14,p=>p.x> -24);break;
       case 'Дворы у дороги, поленницы, посуда и козы':economy(o,.21,p=>p.x< -241);break;
       case 'Солома, тёс и дёрн под коньком':economy(o,.13,p=>p.x< -241);break;

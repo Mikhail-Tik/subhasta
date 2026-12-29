@@ -38,10 +38,18 @@ export function shelter(parent:THREE.Group,clock:THREE.IUniform<number>){
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);
-  const flame=new THREE.Mesh(g,new THREE.ShaderMaterial({
+  // These two effects write their own colours without light, tone mapping
+  // or output conversion. Use the same program on the screen and in the
+  // water's linear render target. Only their uniforms and transforms vary.
+  const vertex=`precision highp float;
+    in vec3 position; in vec2 uv; out vec2 p;
+    uniform mat4 projectionMatrix,modelViewMatrix;`;
+  const fragment=`precision highp float; in vec2 p; out vec4 colourOut;`;
+  const flame=new THREE.Mesh(g,new THREE.RawShaderMaterial({
+    glslVersion:THREE.GLSL3,
     uniforms:{t:clock},side:THREE.DoubleSide,forceSinglePass:true,depthWrite:false,transparent:true,
     blending:THREE.AdditiveBlending,
-    vertexShader:`varying vec2 p;uniform float t;void main(){
+    vertexShader:vertex+`uniform float t;void main(){
       vec3 s=position;
       float phase=sin(8.*t+23.*s.z-7.*uv.y);
       s.x+=uv.y*(.053*phase+.056*uv.y);
@@ -49,18 +57,19 @@ export function shelter(parent:THREE.Group,clock:THREE.IUniform<number>){
       s.z+=.028*sin(12.*t-5.*uv.y)*uv.y;
       p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(s,1.);
     }`,
-    fragmentShader:`varying vec2 p;void main(){
+    fragmentShader:fragment+`void main(){
       float k=(1.-p.x*p.x)*(1.-p.y);
-      gl_FragColor=vec4(1.,.34+.49*k,.09+.21*k,k*.85);
+      colourOut=vec4(1.,.34+.49*k,.09+.21*k,k*.85);
     }`}));
   flame.name='Огонь у воды';flame.position.set(x,y,z);parent.add(flame);
   // The eye really goes below the moving water surface. Extinction is
   // continuous through the meniscus. Light from above breaks into caustics.
   const water={value:0},air={value:0};
-  const beneath=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({
+  const beneath=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.RawShaderMaterial({
+    glslVersion:THREE.GLSL3,
     transparent:true,depthTest:false,depthWrite:false,uniforms:{t:clock,water,air},
-    vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader:`varying vec2 p;uniform float t,water,air;
+    vertexShader:vertex+'void main(){p=uv;gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:fragment+`uniform float t,water,air;
       float hash(float f){return fract(sin(f*43.71)*635.48);}
       void main(){
         float lip=p.y-.5+.07*sin(13.*p.x+t*8.)+.026*cos(34.*p.x-t*11.)-water;
@@ -86,7 +95,7 @@ export function shelter(parent:THREE.Group,clock:THREE.IUniform<number>){
           drops+=exp(-.26*dot(s,s));
         }
         col+=.19*exp(-370.*lip*lip);
-        gl_FragColor=vec4(col,clamp(fog+.17*air*drops,0.,1.));
+        colourOut=vec4(col,clamp(fog+.17*air*drops,0.,1.));
       }`
   }));
   beneath.renderOrder=2100;beneath.name='Свет под поверхностью';beneath.frustumCulled=false;

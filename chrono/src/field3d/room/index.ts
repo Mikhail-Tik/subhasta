@@ -604,12 +604,18 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     sun.shadow.map = null;
     renderer.shadowMap.needsUpdate = true;
   }
+  // The globe and room use different pixel budgets. On a software device
+  // the aerial pass is over before Pace can respond. Use two of its usual
+  // steps only in motion. Restore the normal ratio for the landing frame.
+  let movingBank=false;
+  const fixedBank=river && (()=>{try{return localStorage.getItem('cg-fixed-resolution')==='1';}catch{return false;}})();
   function resize() {
     const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     /* DPR held at 1.5 at most by the tiers (shared/quality.ts), lowered by the frame's own pace */
-    renderer.setPixelRatio(resolution.ratio(w, h, window.devicePixelRatio) * resolution.scale);
+    const scale = movingBank ? Math.min(.8, resolution.scale) : resolution.scale;
+    renderer.setPixelRatio(resolution.ratio(w, h, window.devicePixelRatio) * scale);
     renderer.setSize(w, h, false);
     dirty = true;
   }
@@ -874,7 +880,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       heed.see({ x, z, space: state.space, open: drawn, afoot, vx: went.vx, vz: went.vz });
     }
     if (people) people.update(seconds, state.space, drawn);
-    river?.update(seconds, spaceOf(state.space).kind !== 'interior');
+    const approach = !!river && resolution.cpu && !fixedBank && eye.arriving;
+    river?.update(seconds, spaceOf(state.space).kind !== 'interior', approach);
     /* H-25: what is said near by, and what is going on there; quiet in flight, with a thing in hand and while a song is sung */
     if (seconds - heardAt > 0.25 || seconds < heardAt) {
       heardAt = seconds;
@@ -934,7 +941,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     falls?.update(camera.position, seconds, daylight);
     rays?.update(seconds);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');
-    if (resolution.sample(dt * 1000)) resize();
+    if (resolution.sample(dt * 1000) || movingBank !== approach) {
+      movingBank = approach;
+      resize();
+    }
     if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds, halted });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
