@@ -26,7 +26,7 @@ if len(sys.argv) > 3:                                      # `forge`: the things
     for n in ('forge.bin', 'forge.json'):
         open(f'{OUT}/{n}', 'wb').write(open(f'{W}/{n}', 'rb').read())
     sys.exit()
-for s in 'ab':
+for s in 'abc':
     save(load(f'colour-{s}'), f'colour-{s}', 82)          # already sRGB: Blender writes a colour image so
     save(np.repeat(load(f'rough-{s}')[:, :, :1], 3, 2), f'rough-{s}', 66)
     for n in ('day', 'fire'):

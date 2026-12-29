@@ -12,6 +12,7 @@ import { optics } from './optics';
 import { sound } from './sound';
 import { Bench } from './things';
 import { DESK, HEARTH, Walk } from './walk';
+import { TUB, WIDE, Water } from './water';
 
 /* «Прожить опыт Ломоносова»: the laboratory from his own eyes, `#lomonosov` in place of the film. The viewer walks where he likes,
    takes the weights, the spoon and the tongs in his own hands, and the copper answers (trial.ts). */
@@ -70,9 +71,11 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     /* depth first: what a board hides is then never lit */
     if (p.kind !== 'glass' && p.kind !== 'sheet' && p.kind !== 'write') { const d = new T.Mesh(p.geometry, two[1]); d.renderOrder = -9; scene.add(d); }
     if ((p.kind === 'glass' && !FILLS.has(p.mat)) || p.kind === 'sheet') glass.add(m); else scene.add(m);
-    m.renderOrder = p.kind === 'sheet' ? 5 : p.kind === 'write' ? 2 : p.set === 'b' ? 1 : 0;
+    m.renderOrder = p.kind === 'sheet' ? 5 : p.kind === 'write' ? 2 : p.set === 'b' || p.set === 'c' ? 1 : 0;
   }
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
+  const tub = new Water(TUB, WIDE, f.air, f.time);
+  scene.add(tub.mesh);
 
   const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth }, () => bench.sums()), noise = sound();
   const bench: Bench | Smelt = wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise, arrival.on ?? ((): void => { location.hash = '#lomonosov'; location.reload(); }), lens.room) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = bench instanceof Smelt ? bench.coals : coals;
@@ -195,6 +198,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     v.copy(fire).project(camera);
     const far = camera.position.distanceTo(fire), size = 1.05 / far;
     lens.heat.value.set((v.x + 1) / 2, (v.y + 1) / 2, .085 * size * 16 / 9 / camera.aspect, v.z < 1 ? .20 * size : .0001);
+    tub.draw(renderer, scene, camera);
     lens.draw(scene, glass);
   }
   const o3 = (b: Bench | Smelt): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
@@ -242,7 +246,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     tick(dt); draw(dt);
     gate.submit(0);
   });
-  const maps = (): T.Texture[] => [files.a, files.b, files.own, ...(wares ? [wares.own] : [])].flatMap((m) => Object.values(m) as T.Texture[]).concat(files.probe, files.yard, ink, files.air.map((g) => g.map));
+  const maps = (): T.Texture[] => [files.a, files.b, files.c, files.own, ...(wares ? [wares.own] : [])].flatMap((m) => Object.values(m) as T.Texture[]).concat(files.probe, files.yard, ink, files.air.map((g) => g.map));
   return {
     /** the viewer has stood up: the table waits as it was left */
     hide() {
@@ -259,7 +263,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
       off.abort('left'); gate.dispose(); renderer.setAnimationLoop(null); noise.stop();
       for (const s of [scene, glass]) { s.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) x.dispose(); }); s.clear(); }
       for (const t of maps()) t.dispose();
-      files.still.length = files.moving.length = 0; lens.dispose();
+      files.still.length = files.moving.length = 0; tub.dispose(); lens.dispose();
       renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); words.remove(); if (window.__lab === mine) delete window.__lab;
       if (alone) delete window.__chrono;
     },

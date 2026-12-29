@@ -560,10 +560,10 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
   const box = (p: Part) => ({ chance: CHANCE, lo: { value: p.geometry.userData.lo as T.Vector3 }, span: { value: p.geometry.userData.span as T.Vector3 } });
   function material(p: Part): T.Material {
     if (p.kind === 'solid' || p.kind === 'metal') {
-      const m = p.set === 'b' ? b.b : b.a;
+      const m = p.set === 'c' ? b.c : p.set === 'b' ? b.b : b.a;
       return new T.ShaderMaterial({
-        vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide, defines: { ...(p.set === 'b' ? { HALL: '' } : {}), ...(hearth ? { PEOPLED: '' } : {}) },
-        uniforms: { ...box(p), ...(hearth ? air : {}), probe, flicker, candle, balls: { value: balls.value }, many: { value: SHADES }, coals: hearth && p.set === 'b' ? { value: hearth } : coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
+        vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide, defines: { ...(p.set !== 'a' ? { HALL: '' } : {}), ...(hearth ? { PEOPLED: '' } : {}) },
+        uniforms: { ...box(p), ...(hearth ? air : {}), probe, flicker, candle, balls: { value: balls.value }, many: { value: SHADES }, coals: hearth && p.set !== 'a' ? { value: hearth } : coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
       });
     }
     if (p.kind === 'fire') return new T.ShaderMaterial({

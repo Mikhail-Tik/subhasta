@@ -9,6 +9,10 @@ import liveBin from './live.bin?url&no-inline';
 import live from './live.json';
 import colourA from './lab-colour-a.webp?url&no-inline';
 import colourB from './lab-colour-b.webp?url&no-inline';
+import colourC from './lab-colour-c.webp?url&no-inline';
+import dayC from './lab-day-c.webp?url&no-inline';
+import fireC from './lab-fire-c.webp?url&no-inline';
+import roughC from './lab-rough-c.webp?url&no-inline';
 import colourOwn from './lab-colour-own.webp?url&no-inline';
 import dayA from './lab-day-a.webp?url&no-inline';
 import dayB from './lab-day-b.webp?url&no-inline';
@@ -73,7 +77,7 @@ function pieces(p: Part, wide: number): Part[] {
    windows' and the fires' apart; what moves takes its light from a lattice of the air (`air`). */
 /** the files read into the browser's own store while the viewer still looks about the hall: sitting down then waits for nothing */
 let ahead: Promise<void> | null = null;
-export const aheadOf = (): Promise<void> => (ahead ??= Promise.all([bin, liveBin, airBin, colourA, roughA, dayA, fireA, colourB, roughB, dayB, fireB, colourOwn, roughOwn, normalOwn, probe, yard, forgeBin, colourForge, roughForge, normalForge]
+export const aheadOf = (): Promise<void> => (ahead ??= Promise.all([bin, liveBin, airBin, colourA, roughA, dayA, fireA, colourB, roughB, dayB, fireB, colourC, roughC, dayC, fireC, colourOwn, roughOwn, normalOwn, probe, yard, forgeBin, colourForge, roughForge, normalForge]
   .map((url) => fetch(url, { priority: 'low' } as RequestInit).then((r) => r.arrayBuffer()))).then(() => undefined, () => { ahead = null; }));
 
 const reader = (renderer: T.WebGLRenderer) => ({
@@ -94,6 +98,7 @@ export async function laboratoryFiles(renderer: T.WebGLRenderer) {
     image(colourA, true), image(roughA), image(dayA), image(fireA),
     image(colourB, true), image(roughB), image(dayB), image(fireB),
     image(colourOwn, true), image(roughOwn), image(normalOwn), image(probe, false, false), image(yard, true, false),
+    image(colourC, true), image(roughC), image(dayC), image(fireC),
   ]);
   const set = (i: number): Maps => ({ colour: m[i]!, rough: m[i + 1]!, day: m[i + 2]!, fire: m[i + 3]! });
   m[11]!.wrapS = T.RepeatWrapping;
@@ -108,7 +113,7 @@ export async function laboratoryFiles(renderer: T.WebGLRenderer) {
   });
   return {
     still: (bench.parts as Raw[]).map((p) => shape(p, still)).flatMap((p) => p.kind === 'solid' || p.kind === 'metal' ? pieces(p, p.set === 'a' ? .5 : 1.25) : [p]), moving: (live.parts as Raw[]).map((p) => shape(p, moving)),
-    a: set(0), b: set(4), own: { colour: m[8]!, rough: m[9]!, normal: m[10]! }, probe: m[11]!, yard: m[12]!, air,
+    a: set(0), b: set(4), /* the study and what of wood stands in the hall */ c: set(13), own: { colour: m[8]!, rough: m[9]!, normal: m[10]! }, probe: m[11]!, yard: m[12]!, air,
     places: bench.places, items: live.items as Record<string, { origin: number[]; gran?: number; r?: number }>, rig: live.rig as Rig,
   };
 }

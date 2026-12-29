@@ -3,6 +3,8 @@ import * as T from 'three';
 /* The viewer's own feet and head. Page axes: x along the window wall's normal, −z away down the hall. */
 type Box = [number, number, number, number];           // x0, z0, x1, z1
 const HALL: Box = [-.42, -7.55, 8.74, .92];
+/** the study before the far wall, and its doorway (tools/lomonosov/study.py) */
+const STUDY: Box = [-.60, -10.70, 4.70, -8.42], DOORWAY: Box = [2.96, -9.2, 3.84, -7.0], OUT = new T.Vector2(3.4, -7.05), IN = new T.Vector2(3.4, -8.75);
 const SOLID: Box[] = [
   [-.70, -1.98, .40, -.10],                            // the table
   [2.56, -5.53, 5.76, -1.25],                          // the hearth
@@ -11,8 +13,13 @@ const SOLID: Box[] = [
   [4.00, .55, 5.70, 1.13],                             // firewood
   [7.62, -7.12, 8.60, -5.26],                          // the second table
   [8.18, -1.10, 8.96, 1.13],                           // the bench of three arshins
+  [-.62, -5.62, -.06, -4.42],                          // the black board on its easel
+  [2.36, -8.0, 2.88, -7.12],                           // the steps before the shelves
+  [.62, -10.74, 1.98, -9.98],                          // the study's desk
+  [2.96, -10.74, 4.28, -10.42],                        // its books
+  [2.62, -10.0, 2.94, -8.40],                          // the leaf of its door
 ];
-const ROUND: [number, number, number][] = [[.485, -.735, .23], [1.55, -3.1, .27], [8.52, -3.05, .33], [.98, .77, .30], [-.5, .88, .2]];
+const ROUND: [number, number, number][] = [[.485, -.735, .23], [1.55, -3.1, .27], [8.52, -3.05, .33], [.98, .77, .30], [-.5, .88, .2], [2.20, -5.02, .26], [1.22, -9.68, .27]];
 const BODY = .19, TALL = 1.62;
 /** where one stands to work, and how high the head is, bent over the table */
 export interface Place { x: number; z: number; yaw: number; pitch: number; high: number; /** the floor round it from which the hands reach: x0, z0, x1, z1 */ near: Box }
@@ -58,6 +65,9 @@ export class Walk {
     if (near && !there && z < -2.3) this.way.push(new T.Vector2(1.06, -2.25));
     /* from behind the hearth to its front: round its nearer end */
     if (this.seat === HEARTH && b.x > 2.5 && x < 2.5) { if (b.x > 5.8) this.way.push(new T.Vector2(6.05, b.y > -3.4 ? -.95 : -5.85)); this.way.push(new T.Vector2(2.2, b.y > -3.4 ? -.95 : -5.85)); }
+    /* to the study and back only by its door */
+    const DEEP = -7.9;
+    if (b.y > DEEP && z < DEEP) this.way.push(OUT.clone(), IN.clone()); else if (b.y < DEEP && z > DEEP) this.way.unshift(IN.clone(), OUT.clone());
     this.way.push(new T.Vector2(x, z));
     this.goal = this.way.shift()!;
     this.face = face === 'desk' ? face : face?.clone() ?? null; }
@@ -71,7 +81,13 @@ export class Walk {
   seated(): boolean { const s = this.seat, a = this.yaw - s.yaw; return Math.abs(this.body.x - s.x) < .45 && Math.abs(this.body.y - s.z) < .35 && Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < .85 && this.pitch < .12; }
   atTable(): boolean { const [x0, z0, x1, z1] = this.seat.near, b = this.body; return b.x > x0 && b.x < x1 && b.y > z0 && b.y < z1; }
   free(p: T.Vector2): void {
-    p.x = Math.max(HALL[0] + BODY, Math.min(HALL[2] - BODY, p.x)); p.y = Math.max(HALL[1] + BODY, Math.min(HALL[3] - BODY, p.y));
+    /* in the hall, in the doorway or in the study: whichever is nearest */
+    let far = Infinity, x = p.x, y = p.y;
+    for (const [x0, z0, x1, z1] of [HALL, DOORWAY, STUDY]) {
+      const a = Math.max(x0 + BODY, Math.min(x1 - BODY, p.x)), b = Math.max(z0 + BODY, Math.min(z1 - BODY, p.y)), d = Math.hypot(a - p.x, b - p.y);
+      if (d < far) { far = d; x = a; y = b; }
+    }
+    p.set(x, y);
     for (const [x0, z0, x1, z1] of SOLID) {
       const a = p.x - (x0 - BODY), b = x1 + BODY - p.x, c = p.y - (z0 - BODY), d = z1 + BODY - p.y;
       if (a <= 0 || b <= 0 || c <= 0 || d <= 0) continue;

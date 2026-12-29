@@ -2,7 +2,7 @@
 
   python bake.py <work dir> atlas                    the room that stands still: unwrap, group, bench.bin / bench.json, atlas.blend
   python bake.py <work dir> live                     what the hand moves, and the hands: live.bin / live.json, live.blend
-  python bake.py <work dir> map <name> [samples]     colour | rough | day | fire, each with -a (the table) or -b (the hall)
+  python bake.py <work dir> map <name> [samples]     colour | rough | day | fire, each with -a (the table), -b (the hall) or -c (the study, and what of wood stands in the hall)
   python bake.py <work dir> own <name>               colour | rough | ao | normal of the movable things
   python bake.py <work dir> probe | volume [samples] what metal and glass mirror; the light in the air, for what moves
 
@@ -136,7 +136,9 @@ if step == 'atlas':
             # all round the hearth: in 1752 one comes in from the yard and may look down from under the vault
             [(x, y, 1.6) for x in (6.6, 8.2) for y in (-.5, 1.2, 3., 4.8, 7.2)] + [(x, y, 1.6) for x in (.2, 3., 4.6) for y in (6.3, 7.3)] + [(4.6, -.4, 1.6), (.3, 2.4, 1.6), (0., 4.0, 1.6)] +
             [(x, y, 3.) for x in (.6, 8.) for y in (-.2, 3.4, 7.)]]
-    sets, out = {'a': [], 'b': []}, []
+    # in the study: at its door, before the books, at the desk; the hall's own things keep the eyes they had, and with them their maps
+    INNER = EYES + [Vector(p) for p in [(3.4, 8.2, 1.6), (3.5, 9.6, 1.6), (4.3, 9.0, 1.5), (2.2, 9.3, 1.6), (1.2, 9.4, 1.6), (0., 9.2, 1.5), (3.62, 10.05, 1.45), (1.4, 10.0, 1.3)]]
+    sets, out = {'a': [], 'b': [], 'c': []}, []
     near = {}
     for o in list(bpy.data.objects):
         if o.type != 'MESH' or not o.data.polygons:
@@ -155,9 +157,9 @@ if step == 'atlas':
         bm.from_mesh(m)
         bm.transform(mw)
         bm.normal_update()
-        n = stem(o)
+        n, eyes = stem(o), INNER if o.get('bag') == 'c' else EYES
         dead = [] if n in ('leaf', 'noteface', 'quill', 'quill2', 'brush', 'rag', 'coat') else [
-            f for f in bm.faces if all((e - f.calc_center_median()).dot(f.normal) < -.01 * (e - f.calc_center_median()).length for e in EYES)]
+            f for f in bm.faces if all((e - f.calc_center_median()).dot(f.normal) < -.01 * (e - f.calc_center_median()).length for e in eyes)]
         bmesh.ops.delete(bm, geom=dead, context='FACES')
         if n in ('quill2', 'brush', 'leaf', 'noteface'):
             bmesh.ops.reverse_faces(bm, faces=[f for f in bm.faces if f.normal.z < 0])
@@ -176,15 +178,15 @@ if step == 'atlas':
         if n not in ('loose', 'crumb', 'spilt', 'dust', 'coal', 'log'):
             x.shade_smooth()
         c = np.empty(len(x.vertices) * 3, 'f4'); x.vertices.foreach_get('co', c); c = c.reshape(-1, 3)
-        d = min(np.linalg.norm(c - np.array(e), axis=1).min() for e in EYES)
+        d = min(np.linalg.norm(c - np.array(e), axis=1).min() for e in eyes)
         close = min(np.linalg.norm(c - np.array(e), axis=1).min() for e in EYES[:4])
         o['near'] = float(max(d, .42))
-        sets['a' if close < 1.75 and c[:, 1].max() > -.45 and n not in ('floor', 'wall', 'far', 'rear', 'side', 'vault', 'coalbox', 'coalbed', 'coal', 'hearth', 'slab', 'b', 'lintel', 'stool') else 'b'].append(o)
+        sets['c' if o.get('bag') == 'c' else 'a' if close < 1.75 and c[:, 1].max() > -.45 and n not in ('floor', 'wall', 'far', 'rear', 'side', 'vault', 'coalbox', 'coalbed', 'coal', 'hearth', 'slab', 'b', 'lintel', 'stool') else 'b'].append(o)
         o['kind'] = kind
         o['mat'] = mat
         o['when'] = o.get('year', 0)
     K = {'case': 1.25, 'cover': .4, 'apron': .3, 'cup': 1.5, 'coolstone': 1.2, 'sill': .5, 'leg': .5, 'floor': .8, 'wall': .7, 'far': .55, 'vault': .35, 'rear': .5, 'side': .45, 'coalbox': .6, 'board2': .8, 'lintel': .3, 'beam': .35,
-         'hood': .35, 'hearth': .25, 'coal': .5, 'crumb': .5, 'dust': .5, 'twig': .3, 'bar': .7}
+         'hood': .35, 'front2': .5, 'side2': .45, 'ceil': .3, 'steps': .7, 'stave': .7, 'easel': .6, 'door2': .7, 'hearth': .25, 'coal': .5, 'crumb': .5, 'dust': .5, 'twig': .3, 'bar': .7}
     blob = Blob()
     for name, objs in sets.items():
         print(name, len(objs), sum(len(o.data.polygons) for o in objs))
@@ -422,7 +424,7 @@ if step == 'volume':
     json.dump(out, open(f'{W}/air.json', 'w'))
     sys.exit()
 
-size = SIZE[name]
+size = SIZE[name] // (2 if which == 'c' else 1)
 solids = [o for o in solids if o['solid'] == which]
 im = bpy.data.images.new(name, size, size, float_buffer=name in ('day', 'fire', 'ao', 'normal'), is_data=name != 'colour')
 for m in {m for o in solids for m in o.data.materials if m}:

@@ -6,6 +6,7 @@ import { Smelt } from './forge';
 import { forgeFiles, laboratoryFiles } from './load';
 import { optics } from './optics';
 import { Bench } from './things';
+import { TUB, WIDE, Water } from './water';
 
 /* The same laboratory seen from the hall of 1752 (field3d/room/seat.ts `room`, board LAB-7): the walls, the hearth, the tables and
    what stands on them are the ones the viewer sits down to, with their own light; what came into the room by 1756 is not there yet.
@@ -62,11 +63,13 @@ export async function hall(renderer: T.WebGLRenderer, gone: AbortSignal): Promis
     if (p.kind === 'write') { m.visible = false; m.renderOrder = 2; written.push(m); scene.add(m); continue; }
     if (p.kind !== 'glass' && p.kind !== 'sheet') { const d = new T.Mesh(p.geometry, two[1]); d.renderOrder = -9; scene.add(d); }
     if ((p.kind === 'glass' && !FILLS.has(p.mat)) || p.kind === 'sheet') glass.add(m); else scene.add(m);
-    m.renderOrder = p.kind === 'sheet' ? 5 : p.set === 'b' ? 1 : 0;
+    m.renderOrder = p.kind === 'sheet' ? 5 : p.set === 'b' || p.set === 'c' ? 1 : 0;
   }
   const scales = Bench.still(files, f, scene);
   Smelt.still(files, wares, f, scene, glass);
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
+  const tub = new Water(TUB, WIDE, f.air, f.time);
+  scene.add(tub.mesh);
   /* the people and the things of the scene stand in the light of this very air (load.ts `air`), not under lamps of their own */
   const here = { value: 0 };
   const light = (m: T.Material): void => {
@@ -89,7 +92,7 @@ export async function hall(renderer: T.WebGLRenderer, gone: AbortSignal): Promis
   };
   const size = new T.Vector2(), had = new T.Vector2(), balls = f.balls.value;
   /* the maps go to the card one a picture, and the programs are made ahead: the page never stops for the room */
-  const maps = [...[files.a, files.b].flatMap((m) => Object.values(m) as T.Texture[]), ...Object.values(files.own) as T.Texture[], ...Object.values(wares.own) as T.Texture[], files.probe, files.yard];
+  const maps = [...[files.a, files.b, files.c].flatMap((m) => Object.values(m) as T.Texture[]), ...Object.values(files.own) as T.Texture[], ...Object.values(wares.own) as T.Texture[], files.probe, files.yard];
   for (const t of maps) { if (gone.aborted) break; renderer.initTexture(t); await new Promise((r) => setTimeout(r, 0)); }
   if (!gone.aborted) await Promise.all([lens.ready(scene), lens.ready(glass)]);
   return {
@@ -119,15 +122,16 @@ export async function hall(renderer: T.WebGLRenderer, gone: AbortSignal): Promis
       const { toneMapping } = renderer, { background, fog, environmentIntensity } = own;
       renderer.toneMapping = T.NoToneMapping;
       own.background = null; own.fog = null; own.environmentIntensity = .12; here.value = 1;
+      tub.draw(renderer, scene, cam);
       try { lens.draw(scene, glass, () => { renderer.render(own, over); }, to); }
       finally { renderer.toneMapping = toneMapping; own.background = background; own.fog = fog; own.environmentIntensity = environmentIntensity; here.value = 0; }
     },
     rest() { for (const t of maps) t.dispose(); lens.resize(1, 1); had.set(0, 0); },
     dispose() {
       for (const s of [scene, glass]) { s.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) x.dispose(); }); s.clear(); }
-      for (const m of [files.a, files.b]) for (const t of Object.values(m)) t.dispose();
+      for (const m of [files.a, files.b, files.c]) for (const t of Object.values(m)) t.dispose();
       for (const t of [...Object.values(files.own), ...Object.values(wares.own), files.probe, files.yard, ink, ...files.air.map((g) => g.map)]) t.dispose();
-      files.still.length = files.moving.length = 0; lens.dispose();
+      files.still.length = files.moving.length = 0; tub.dispose(); lens.dispose();
     },
   };
 }

@@ -7,6 +7,7 @@ import { Grains } from './grains';
 import { Arm, Way, type Aim } from './hands';
 import type { Files } from './load';
 import type { sound } from './sound';
+import { study } from './study';
 import { HASTE, SPOONFUL, Trial, WEIGHTS, type Weight } from './trial';
 import { DESK, type Walk } from './walk';
 
@@ -389,6 +390,7 @@ export class Bench {
     see('bigmortar', .98, .7, -.77, .25, 'чугунная ступа', 'Для руды и битого стекла.');
     see('coat', -.42, 1.3, -1.08, .3, 'кафтан на колышке', 'У печей работали в рубахе.');
     see('door', 8.9, 1.1, 1.89, .55, 'дверь', 'За ней двор под снегом и Ботанический сад.');
+    study((id, at, r, what, line, when) => add({ id, r, far: true, at: () => at, say: () => this.right || this.left || when && !when() ? null : [what, 'рассмотреть'], act: () => this.look(line) }), this.walk, this.files.places.books);
   }
   find(id: string): Target | undefined { return this.targets.find((x) => x.id === id); }
   /** what the ray meets, the nearest to its line first */
