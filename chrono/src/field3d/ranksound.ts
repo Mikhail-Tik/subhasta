@@ -79,9 +79,12 @@ export function sound(r: Rig, e: SoundEvent, when: number): void {
   const k = own(e.seed, 9);
   if (e.kind === 'gun') {
     /* near: a crack, the blow of the charge, a low thump, and the roll of it over the field after; far: the highs are lost in the air, the roll is left */
-    const g = loudAt(e.far, 12), air = Math.min(1, e.far / 500), from = k * 1.7;
+    /* (to the ear a gun ten times farther is not ten times fainter: the loudness falls by a gentler law than the pressure) */
+    const g = loudAt(e.far, 12) ** 0.6, air = Math.min(1, e.far / 500), from = k * 1.7;
     if (air < 0.9) burst(r, when, { type: 'bandpass', freq: 1500 - 700 * air, q: 0.7, gain: 0.85 * g * (1 - air), rise: 0.002, fall: 0.11, pan: e.pan, from });
-    burst(r, when, { type: 'lowpass', freq: 520 - 330 * air, gain: 0.95 * g, rise: 0.004 + 0.02 * air, fall: 0.8 + 0.5 * air, pan: e.pan * (1 - 0.4 * air), from: from + 0.3, sweep: 120 });
+    burst(r, when, { type: 'lowpass', freq: 900 - 620 * air, gain: 0.95 * g, rise: 0.004 + 0.02 * air, fall: 0.8 + 0.5 * air, pan: e.pan * (1 - 0.4 * air), from: from + 0.3, sweep: 120 });
+    /* the boom a small loudspeaker can still give */
+    burst(r, when, { type: 'bandpass', freq: 430 - 150 * air, q: 0.8, gain: 0.7 * g, rise: 0.004 + 0.02 * air, fall: 0.45 + 0.35 * air, pan: e.pan * (1 - 0.4 * air), from: from + 0.6 });
     tone(r, when, { from: 105 - 35 * air, to: 36, gain: 0.8 * g, rise: 0.004 + 0.015 * air, fall: 0.55, pan: e.pan * 0.5 });
     burst(r, when + 0.32, { type: 'lowpass', freq: 230, gain: 0.26 * Math.sqrt(g), rise: 0.22, fall: 2.3, pan: -e.pan * 0.3, from: from + 0.9 });
     return;
@@ -89,23 +92,23 @@ export function sound(r: Rig, e: SoundEvent, when: number): void {
   const g = loudAt(e.far, 1.2);
   if (e.kind === 'step') {
     /* a boot on trodden earth: a soft blow and the scuff of it */
-    burst(r, when, { type: 'lowpass', freq: 170 + 60 * k, gain: 0.2 * g, rise: 0.004, fall: 0.085, pan: e.pan, from: k });
-    burst(r, when + 0.012, { type: 'bandpass', freq: 1700 + 500 * k, q: 1.2, gain: 0.035 * g, rise: 0.006, fall: 0.05, pan: e.pan, from: k + 0.5 });
+    burst(r, when, { type: 'lowpass', freq: 260 + 80 * k, gain: 0.5 * g, rise: 0.004, fall: 0.085, pan: e.pan, from: k });
+    burst(r, when + 0.012, { type: 'bandpass', freq: 1700 + 500 * k, q: 1.2, gain: 0.1 * g, rise: 0.006, fall: 0.05, pan: e.pan, from: k + 0.5 });
   } else if (e.kind === 'rustle') {
     /* cloth and leather as a man shifts his weight */
-    burst(r, when, { type: 'highpass', freq: 2400 + 1400 * k, gain: 0.05 * g, rise: 0.04 + 0.05 * k, fall: 0.16 + 0.2 * k, pan: e.pan, from: k * 1.5 });
+    burst(r, when, { type: 'highpass', freq: 2400 + 1400 * k, gain: 0.13 * g, rise: 0.04 + 0.05 * k, fall: 0.16 + 0.2 * k, pan: e.pan, from: k * 1.5 });
   } else if (e.kind === 'clink') {
     /* a buckle, a sling swivel, a bayonet's socket: two or three thin partials that die at once */
-    for (const [f, a] of [[2150 + 500 * k, 1], [3470 + 700 * k, 0.6], [5300 + 900 * k, 0.35]] as const) tone(r, when + 0.004 * a, { from: f, to: f * 0.995, gain: 0.02 * a * g, rise: 0.001, fall: 0.07 + 0.05 * a, pan: e.pan });
+    for (const [f, a] of [[2150 + 500 * k, 1], [3470 + 700 * k, 0.6], [5300 + 900 * k, 0.35]] as const) tone(r, when + 0.004 * a, { from: f, to: f * 0.995, gain: 0.05 * a * g, rise: 0.001, fall: 0.07 + 0.05 * a, pan: e.pan });
   } else {
     /* a horse of the limbers blows: breath through the lips, fluttering */
-    burst(r, when, { type: 'bandpass', freq: 620 + 200 * k, q: 0.9, gain: 0.1 * g, rise: 0.05, fall: 0.42, pan: e.pan, from: k });
-    burst(r, when + 0.09, { type: 'bandpass', freq: 1400, q: 2, gain: 0.03 * g, rise: 0.03, fall: 0.25, pan: e.pan, from: k + 1 });
+    burst(r, when, { type: 'bandpass', freq: 620 + 200 * k, q: 0.9, gain: 0.5 * g, rise: 0.05, fall: 0.42, pan: e.pan, from: k });
+    burst(r, when + 0.09, { type: 'bandpass', freq: 1400, q: 2, gain: 0.15 * g, rise: 0.03, fall: 0.25, pan: e.pan, from: k + 1 });
   }
 }
 /** The wind over an open field: a low body that swells and falls, a thin hiss over it. Begins at the context's second `when`. */
 export function wind(r: Rig, when: number, seconds: number): void {
-  for (const [freq, q, level, period, from] of [[310, 0.5, 0.055, 9.5, 0.2], [760, 0.7, 0.022, 6.1, 0.9], [2600, 0.8, 0.007, 4.3, 1.4]] as const) {
+  for (const [freq, q, level, period, from] of [[310, 0.5, 0.2, 9.5, 0.2], [760, 0.7, 0.085, 6.1, 0.9], [2600, 0.8, 0.028, 4.3, 1.4]] as const) {
     const src = r.ctx.createBufferSource(), f = r.ctx.createBiquadFilter(), g = r.ctx.createGain();
     src.buffer = r.noise; src.loop = true; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
     /* the swell: set point by point, a function of the second */
@@ -118,7 +121,7 @@ export function wind(r: Rig, when: number, seconds: number): void {
 function rigOf(ctx: BaseAudioContext): Rig {
   /* the loudest gun must not break the loudspeaker: everything goes through one soft limiter */
   const out = ctx.createGain(), limit = ctx.createDynamicsCompressor();
-  out.gain.value = 0.8; limit.threshold.value = -9; limit.knee.value = 10; limit.ratio.value = 9; limit.attack.value = 0.002; limit.release.value = 0.22;
+  out.gain.value = 1; limit.threshold.value = -10; limit.knee.value = 10; limit.ratio.value = 9; limit.attack.value = 0.002; limit.release.value = 0.22;
   out.connect(limit).connect(ctx.destination);
   return { ctx, out, noise: noiseOf(ctx) };
 }
