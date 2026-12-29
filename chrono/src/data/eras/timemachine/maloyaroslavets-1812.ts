@@ -542,10 +542,12 @@ export const maloyaroslavets1812: RoomScene = {
         note: once(COLUMN_WHO[k]!, SOLDIER + 'Чем занят каждый в колонне — наше допущение. ' + '8-й корпус Бороздина пошёл «с поручением сменить утомленные сражением войски и остаться на ночь в городе» — Михайловский-Данилевский, ч. 3, с. 290. Их путь наш.', SOLDIER_AT(), MD('290')) };
     }),
     /* soldiers at the bivouac fire */
+    /* Z-9. Возраст — допущение по Целорунго, табл. 54 (data/research/armies-1812, § 1). */
     ...[0, 1, 2, 3].map((k) => {
       const a = (k / 4) * Math.PI * 2 + 0.6, x = BIVOUAC.x + Math.cos(a) * 1.5, z = BIVOUAC.z + Math.sin(a) * 1.5;
       return { id: `bivouac-${k + 1}`, space: 'gate', dress: 'grenadier-1812' as const, pose: (k === 3 ? 'stand' : 'sit') as 'stand' | 'sit',
         at: [x, z] as [number, number], turn: facing([x, z], [BIVOUAC.x, BIVOUAC.z]), height: 1.66 + k * 0.03,
+        ...(k === 3 ? { years: 42 } : {}),
         note: ours(BIVOUAC_WHO[k]!, SOLDIER + 'Биваки «в ружейном выстреле от Малоярославца» — Михайловский-Данилевский, ч. 3, с. 292; эти люди, их огонь и дела — наши.', SOLDIER_AT(), MD('292')) };
     }),
     /* two men carry rounds from the carts to the guns */

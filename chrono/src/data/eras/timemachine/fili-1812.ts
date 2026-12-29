@@ -610,7 +610,8 @@ export const fili1812: RoomScene = {
       note: ours('Часовой у крыльца главной квартиры.', GRENADIER + 'Кто стоял у избы 1 сентября, источники не говорят.', ...SOLDIER()) },
     { id: 'patrol', space: 'street', dress: 'grenadier-1812', pose: 'walk', at: [-30, 9.1], path: [[-30, 9.1], [30, 9.3]], height: 1.68,
       note: ours('Гренадер идёт по улице, ружьё на плече.', GRENADIER + 'Войска стояли на позиции перед Москвой; кто шёл через Фили в тот вечер, не известно.', ...SOLDIER()) },
-    { id: 'pair-1', space: 'street', dress: 'grenadier-1812', pose: 'talk', at: [3.4, 4.9], turn: facing([3.4, 4.9], [4.37, 4.4]), height: 1.59,
+    /* Z-9. Возраст — допущение по Целорунго, табл. 54 (data/research/armies-1812, § 1). */
+    { id: 'pair-1', space: 'street', dress: 'grenadier-1812', pose: 'talk', at: [3.4, 4.9], turn: facing([3.4, 4.9], [4.37, 4.4]), height: 1.59, years: 41,
       note: ours('Двое гренадеров перед избой гадают, будет ли бой у Москвы.', GRENADIER + 'Сцена и разговор наши.', ...SOLDIER()) },
     { id: 'pair-2', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [3.85, 4.1], turn: facing([3.85, 4.1], [3.92, 5.2]), height: 1.74,
       note: ours('Гренадер слушает товарища и поглядывает на окна избы, где идёт совет.', GRENADIER + 'Сцена наша.', ...SOLDIER()) },
