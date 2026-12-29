@@ -96,6 +96,11 @@ export function script(text: string, x: number, y: number, size: number, seed = 
 function thick(s: Stroke, size: number, chance: () => number): void {
   const n = s.at.length, press = 1 + .25 * chance(); s.wide = s.at.map((p, i) => { const a = s.at[Math.max(0, i - 1)]!, b = s.at[Math.min(n - 1, i + 1)]!, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, down = Math.max(0, dy / l * .92 + dx / l * .30); void p; return size * press * (.030 + .074 * down ** 1.5) * Math.min(1, .55 + i * .15, .45 + (n - 1 - i) * .2); });
 }
+/** several lines of one hand, as large as the leaf lets the longest of them be */
+export function lines(all: readonly string[], x: number, y: number, step: number, size: number, seed: number, right = 965): Stroke[] {
+  const made = (k: number): Stroke[] => all.flatMap((l, i) => script(l, x, y + i * step, k, seed + i)), first = made(size), far = Math.max(...first.flatMap((s) => s.at.map((p) => p[0])));
+  return far <= right ? first : made(size * (right - x) / (far - x));
+}
 /** a line drawn, not written: the sketch of the glass beside the words */
 export function drawn(points: Way, x: number, y: number, size: number, bold = 1): Stroke { const at = rounded(points).map(([a, b]): [number, number] => [x + a * size, y - b * size]); return { at, wide: at.map((_, i) => .0062 * size * bold * (.8 + .4 * Math.sin(i * .9 + x))) }; }
 
@@ -113,6 +118,8 @@ export class Sheet {
   }
   add(strokes: readonly Stroke[], ink: string): void { for (const s of strokes) { let l = 0; for (let i = 1; i < s.at.length; i++) l += Math.hypot(s.at[i]![0] - s.at[i - 1]![0], s.at[i]![1] - s.at[i - 1]![1]); /* the pen's way through the air is a part of the time too */ const last = this.all.at(-1)?.s.at.at(-1), gap = last ? Math.min(140, Math.hypot(s.at[0]![0] - last[0], s.at[0]![1] - last[1])) * .8 : 0; this.all.push({ s, ink, from: this.total + gap, to: this.total + gap + l }); this.total += gap + l; } }
   get writing(): boolean { return this.done < this.total; }
+  /** the pen has been brought to the next stroke through the air already, by the hand itself */
+  begin(): void { const a = this.all[this.made]; if (a) this.done = Math.max(this.done, a.from); }
   /** how much of it is written, 0 to 1 */
   get part(): number { return this.total ? this.done / this.total : 1; }
   /** goes on by `d` points of the page; the nib: where, and whether it is on the paper */

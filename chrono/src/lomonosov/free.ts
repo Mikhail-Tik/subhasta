@@ -5,7 +5,7 @@ import type { card } from './card';
 import { equation } from './equation';
 import { AIR, SHADE, type finishes } from './finish';
 import { Grains } from './grains';
-import { drawn, script, Sheet, type Stroke } from './hand';
+import { drawn, lines, Sheet, type Stroke } from './hand';
 import { Arm, Way, type Aim } from './hands';
 import type { Files, ForgeFiles } from './load';
 import { Glass, NAIL, OF, problem, SAYS, SHEETS, STOCK, type Equation, type Stuff } from './pairs';
@@ -47,7 +47,7 @@ type Stage = 'pour' | 'answer' | 'test' | 'ask' | 'write' | 'ion' | 'known';
 interface Asked { q: string; all: readonly (readonly [string, string | null])[] }
 /** one question on what was seen; null: this is it */
 const ASKED: Record<number, Asked> = {
-  1: { q: 'Был прозрачный. Откуда голубое?', all: [['Cu(OH)₂', null], ['K₂SO₄', 'K₂SO₄ растворяется в воде, в осадок не выпадет.']] },
+  1: { q: 'Раствор был прозрачный, а стал мутный. Что выпало?', all: [['Cu(OH)₂', null], ['K₂SO₄', 'K₂SO₄ растворяется в воде, в осадок не выпадет.']] },
   3: { q: 'Осадок был и исчез. Где теперь медь?', all: [['в растворе, вместе с аммиаком', null], ['улетела', 'Газа не было, и стакан не стал легче. Медь осталась в нём.']] },
   4: { q: 'Что село на гвоздь?', all: [['медь', null], ['ржавчина', 'Ржавчина рыхлая и бурая. А этот налёт красный, как медная монета, и раствор бледнеет.']] },
   17: { q: 'Какой это газ?', all: [['водород', null], ['углекислый газ', 'Углероду здесь взяться неоткуда: в стакане только железо, водород, хлор и вода.']] },
@@ -60,7 +60,7 @@ export class Free {
   readonly glass = new Glass();
   right: Held = null; readonly left = null; over: Target | null = null; pressed = false; flash = 0; time = 0;
   private lefty = false; private get arm(): Arm { return this.lefty ? this.L : this.R; } private get way(): Way { return this.lefty ? this.wl : this.wr; }
-  private busy = false; private roll = 0; private turning = 0; private last = false; private running = 0; private tail = 0; private wide = 0; private lookLine = ''; private lookFor = 0; private pending: (() => void) | null = null; private stare = 0;
+  private busy = false; private roll = 0; private turning = 0; private last = false; private running = 0; private tail = 0; private wide = 0; private lookLine = ''; private lookFor = 0; private pending: (() => void) | null = null; private stare = 0; /** the line the eyes are on, in points of the leaf */ private eyeY = 300; /** the finished leaf is looked at before anything is offered */ private rests = 0;
   private stage: Stage = 'pour'; private calm = 0; private settled = 0; private fallen = 0; private sunk = 0; private struck = 0; private told: string | null = null; private danger = false; private stood: 'stone' | 'pan' = 'stone'; private weighed = 0; private level = 0; private drip = 0; private saidHidden = false;
   private readonly targets: Target[] = []; private readonly ray = new T.Ray(); private readonly m = new T.Matrix4(); private readonly q = new T.Quaternion();
   private readonly phials: Record<Pour, Vessel>; private readonly bottleM: Record<Pour, T.Matrix4>; private readonly tumbler: Vessel; private readonly glassM = new T.Matrix4(); private readonly shine; private readonly water; private readonly taper; private readonly grip = new T.Matrix4();
@@ -151,24 +151,26 @@ export class Free {
   private aimGlass(b: T.Matrix4, out: Aim): void { this.arm.aimRound('glass', V(0, .062, 0).applyMatrix4(b), V(0, 1, 0).transformDirection(b), this.lefty ? this.comes : this.comesR, out); }
   private aimPinch(tip: T.Vector3, out: Aim): void { const y = this.dir(.30, .80, .50).normalize(), x = this.dir(.62, -.62, .48); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(tip); this.R.aimFor('pinch', this.m, out); }
   /** the hand that holds the quill with its nib there; in the air it stands a little steeper */
-  private aimNib(tip: T.Vector3, out: Aim): void { const y = this.dir(.66, .68, .32).normalize(), x = this.dir(.10, -.55, .83); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(tip.clone().addScaledVector(y, NIB)); this.R.aimFor('pinch', this.m, out); }
+  private aimNib(tip: T.Vector3, out: Aim): void { const y = this.dir(.80, .57, .20).normalize(), x = this.dir(.10, -.55, .83); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(tip.clone().addScaledVector(y, NIB)); this.R.aimFor('pinch', this.m, out); }
   private aimLying(out: Aim): void { const y = QUILL.back.clone().normalize().lerp(this.dir(.5, .6, .5).normalize(), .45).normalize(), x = this.dir(.45, -.62, .5); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(QUILL.tip.clone().addScaledVector(QUILL.back, NIB)); this.R.aimFor('pinch', this.m, out); }
   /** takes the quill if it is not in the hand, dips it, writes, and then `then` */
   private write(lines: readonly Stroke[], ink: string, then: () => void): void {
-    this.sheet.add(lines, ink); this.stare = 0; const dip = (): void => { const at = INK.clone().add(V(0, .021, 0)); this.go((o) => this.aimNib(at, o), .8, .05, () => { this.wr.hold(.22); const first = this.spot(lines[0]!.at[0]![0], lines[0]!.at[0]![1], .003); this.go((o) => this.aimNib(first, o), .7, .035, () => { this.busy = true; this.penning = then; this.nib.copy(first); }); }, () => this.noise.clink(.05, 2100)); };
+    this.sheet.add(lines, ink); this.stare = 0; /* the head draws back from the arm that goes to the ink */ this.walk.lean(-.42); const dip = (): void => { const at = INK.clone().add(V(0, .021, 0)); this.go((o) => this.aimNib(at, o), .8, .05, () => { this.wr.hold(.22); const first = this.spot(lines[0]!.at[0]![0], lines[0]!.at[0]![1], .003); this.go((o) => this.aimNib(first, o), .7, .035, () => { this.busy = true; this.sheet.begin(); this.penning = then; this.nib.copy(first); }); }, () => this.noise.clink(.05, 2100)); };
     if (this.right === 'pen') { dip(); return; }
     this.free(() => { this.use(false, 'pinch'); this.go((o) => this.aimLying(o), .85, .04, () => { this.right = 'pen'; this.nib.copy(QUILL.tip); dip(); }); });
   }
   private writing(dt: number): void {
-    const then = this.penning; if (!then) return; const n = this.sheet.go(dt * (this.pressed ? 2600 : 980));
-    if (n) { this.lifted += ((n.down ? 0 : 1) - this.lifted) * (1 - Math.exp(-dt * 40)); this.nib.copy(this.spot(n.x, n.y, .0022 * this.lifted)); if (n.down && Math.random() < dt * 11) this.noise.scratch(); if ((this.inked += dt) > .045) { this.inked = 0; this.leaf.needsUpdate = true; } this.wr.follow((o) => this.aimNib(this.nib, o)); this.walk.heed(this.spot(520, 520), .92, .34); this.stare = 2.2; return; }
+    const then = this.penning; if (!then) return; /* the quill waits for the hand: from the end of a line to the next one it goes no faster than the arm */
+    const grip = V().setFromMatrixPosition(this.R.held('pinch', this.m)), late = grip.distanceTo(this.nib.clone().addScaledVector(this.dir(.80, .57, .20).normalize(), NIB)), n = this.sheet.go(dt * (this.pressed ? 2600 : 1500) * Math.max(.04, Math.min(1, 1.5 - late / .013)));
+    if (n) { this.lifted += ((n.down ? 0 : 1) - this.lifted) * (1 - Math.exp(-dt * 40)); this.nib.copy(this.spot(n.x, n.y, .0022 * this.lifted)); if (n.down && Math.random() < dt * 11) this.noise.scratch(); if ((this.inked += dt) > .045) { this.inked = 0; this.leaf.needsUpdate = true; } this.wr.follow((o) => this.aimNib(this.nib, o)); this.eyeY += (Math.max(260, n.y) - this.eyeY) * (1 - Math.exp(-dt * 1.8)); this.walk.heed(this.spot(510, this.eyeY), .97, .175); this.stare = 4.5; return; }
     this.leaf.needsUpdate = true; this.penning = null; this.busy = false; const up = this.nib.clone().add(V(-.02, .035, .05)); this.nib.copy(up); then();
   }
   private restAim(side: 1 | -1, out: Aim): void {
     const w = this.walk, by = w.atTable(), y = V(side * (by ? side < 0 ? .10 : .24 : .16), by ? .15 : .55, by ? .95 : .83).normalize(), up = V(-side * .15, 1, 0); up.addScaledVector(y, -up.dot(y)).normalize();
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z)); out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
-    if (by) out.at.copy(V(side * .350, 0, -.278)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .043, w.body.y));
+    /* while he writes and reads, the left hand holds the leaf by its very edge */ const holds = side < 0 && ['write', 'known', 'ion'].includes(this.stage);
+    if (by) out.at.copy(V(side * (holds ? .408 : .350), 0, holds ? -.252 : -.278)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .043, w.body.y));
     else out.at.copy(V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, w.eye.y - .74, w.body.y));
     out.at.y += .010 * Math.sin(this.time * 1.35 + side);
   }
@@ -273,6 +275,7 @@ export class Free {
       const k = this.pour; if (k) this.bottle(dt, k, over === 'glass0');
       else if (this.right === 'nail') this.wr.follow((o) => this.aimPinch(this.carry(.10), o)); else if (this.right === 'dropper') this.wr.follow((o) => this.aimPinch(this.carry(.16), o)); else if (this.right === 'pen') this.wr.follow((o) => this.aimNib(this.spot(900, 900, .05), o)); else if (this.right === 'glass') this.way.follow((o) => this.aimGlass(new T.Matrix4().setPosition(this.carry(.04)), o));
     }
+    if (this.rests > 0 && (this.rests -= dt) <= 0) this.known();
     this.writing(dt); if (this.tip > 0) this.spilling(dt);
     if (this.stare > 0) { this.stare -= dt; if (this.stare <= 0) w.lean(-1); }
     w.aside = this.lefty && this.roll > .2 ? .24 : 0;
@@ -383,11 +386,11 @@ export class Free {
     const p = this.glass.pair!, a = ASKED[p.no]!, w = this.words; this.stage = 'ask'; w.say(a.q);
     w.choose(a.all.map(([text, no]) => [text, () => { if (no) { w.say(no); return; } w.choose([]); this.stage = 'write'; w.say(p.why); const seed = 3 + this.leaves.length * 11 + p.no;
       if (this.sheet.part > 0 && this.leaves.length) { this.sheet.clear(); this.leaf.needsUpdate = true; }
-      this.write([...WORDS[p.no]!.flatMap((l, i) => script(l, 84, 170 + i * 98, 32, seed + i)), ...this.sketch(p.no)], OLD, () => { w.say('Так записали бы тогда. А сегодня? Поставьте числа.'); w.lay(equation(p.equation!, () => { w.lay(null); w.say(''); this.write(this.modern(p.equation!, seed), TODAY, () => { this.leaves.push({ no: p.no, picture: this.sheet.canvas.toDataURL('image/jpeg', .85) }); const id = Object.keys(SHEETS).find((s) => SHEETS[s]!.no === p.no); /* the notebook of the subject hears of it (board SCI-2) */ if (id) dispatchEvent(new CustomEvent('chrono:trial', { detail: id })); this.free(() => this.known()); }); })); }); }] as const));
+      this.write([...lines(WORDS[p.no]!, 70, 130, 112, 41, seed), ...this.sketch(p.no)], OLD, () => { w.say('Так записали бы тогда. А сегодня? Поставьте числа.'); w.lay(equation(p.equation!, () => { w.lay(null); w.say(''); this.write(this.modern(p.equation!, seed), TODAY, () => { this.leaves.push({ no: p.no, picture: this.sheet.canvas.toDataURL('image/jpeg', .85) }); const id = Object.keys(SHEETS).find((s) => SHEETS[s]!.no === p.no); /* the notebook of the subject hears of it (board SCI-2) */ if (id) dispatchEvent(new CustomEvent('chrono:trial', { detail: id })); this.rests = 1.9; this.free(() => undefined); }); })); }); }] as const));
   }
   /** the glass as it stood, drawn beside the words */
   private sketch(no: number): Stroke[] {
-    const x = 640, y = 760, s = 300, out = [drawn([[.02, .92], [.12, .02], [.12, .02], [.50, 0], [.50, 0], [.62, .92]], x, y, s, 1.2), drawn([[.02, .92], [.32, .98], [.62, .92], [.32, .86], [.02, .92]], x, y, s), drawn([[.055, .58], [.32, .62], [.585, .58], [.32, .54], [.055, .58]], x, y, s, .8)];
+    const x = 640, y = 770, s = 300, out = [drawn([[.02, .92], [.12, .02], [.12, .02], [.50, 0], [.50, 0], [.62, .92]], x, y, s, 1.2), drawn([[.02, .92], [.32, .98], [.62, .92], [.32, .86], [.02, .92]], x, y, s), drawn([[.055, .58], [.32, .62], [.585, .58], [.32, .54], [.055, .58]], x, y, s, .8)];
     if (no === 1) { out.push(drawn([[.095, .26], [.2, .30], [.3, .25], [.42, .30], [.55, .26]], x, y, s)); for (let i = 0; i < 9; i++) out.push(drawn([[.13 + i * .042, .22 - .02 * (i % 3)], [.115 + i * .042, .05 + .02 * (i % 2)]], x, y, s, .7)); }
     if (no === 3) for (let i = 0; i < 7; i++) out.push(drawn([[.10 + .012 * i, .50 - i * .066], [.32, .515 - i * .066], [.55 - .012 * i, .50 - i * .066]], x, y, s, .7));
     if (no === 4 || no === 17) { out.push(drawn([[.20, .03], [.44, .80], [.44, .80], [.38, .83], [.52, .79]], x, y, s, 1.5)); for (let i = 0; i < 8; i++) { const a = .24 + .035 * i + .05 * (i % 2 ? 1 : -1), b = .12 + .055 * i; out.push(no === 17 ? drawn([[a, b + .02], [a - .015, b], [a, b - .02], [a + .015, b], [a, b + .02]], x, y, s, .7) : drawn([[a - .02 * (i % 2 ? 2 : 0), b], [a + .02, b + .012]], x, y, s, .8)); } }
@@ -395,7 +398,7 @@ export class Free {
   }
   private modern(q: Equation, seed: number): Stroke[] {
     const side = (all: Equation['left'] | Equation['right']): string => all.map((x) => `${x[1] > 1 ? x[1] : ''}${OF[x[0]].says}${(x as readonly unknown[])[2] ?? ''}`).join(' + ');
-    return [...script(`${side(q.left)} =`, 84, 930, 34, seed + 5), ...script(`= ${side(q.right)}`, 84, 1050, 34, seed + 6)];
+    return lines([`${side(q.left)} =`, `= ${side(q.right)}`], 70, 960, 165, 62, seed + 5);
   }
   /** the line is whole: what is left of it for ions, and the exam's own problem out of this very glass */
   private known(): void {
@@ -405,7 +408,7 @@ export class Free {
   }
   tags(on: (p: T.Vector3) => [number, number]): void {
     const g = this.glass, at = this.at(), near = this.walk.atTable();
-    this.words.left(near && g.put > 0 && this.stood === 'stone' && this.right !== 'glass' && this.tip === 0 ? on(at.clone().add(V(-.02, -.012, .0))) : null, '', g.order.map((k) => k === 'iron' ? 'гвоздь' : `${OF[k].says} ${grams(g.in[k]!)}`).join(' + '));
+    this.words.left(near && g.put > 0 && !['write', 'known', 'ion'].includes(this.stage) && this.stood === 'stone' && this.right !== 'glass' && this.tip === 0 ? on(at.clone().add(V(-.02, -.012, .0))) : null, '', g.order.map((k) => k === 'iron' ? 'гвоздь' : `${OF[k].says} ${grams(g.in[k]!)}`).join(' + '));
     const still = this.stood === 'pan' && this.weighed > 3.2; this.words.right(near && still ? on(this.pivot.clone().add(V(0, .05, 0))) : null, 'в стакане', grams(g.mass)); this.words.pot(null);
   }
   sums(): string[] {
