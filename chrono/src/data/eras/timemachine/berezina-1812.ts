@@ -370,7 +370,9 @@ export const berezina1812: RoomScene = {
   spaces: [
     { id: 'bank', name: 'У моста для обозов', kind: 'yard', bounds: [-70, 90, -70, 70], ceiling: 40,
       blocks: [[-70, 1.2, -70, SOUTH - 2.2], [-70, 1.2, SOUTH + 2.2, 70], [BOX_BANK.x - 0.5, BOX_BANK.x + 0.5, BOX_BANK.z - 0.4, BOX_BANK.z + 0.4]],
-      eye: [EYE.x, 1.7, EYE.z], aim: [AIM.x, 0.6, AIM.z], fov: 54, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
+      /* Z-9. Допущение. С кромки у понтонёров виден ящик со скобами, дальше
+         идём вдоль берега. EYE и AIM выше оставлены для расстановки толпы. */
+      eye: [1.8, 1.7, -6.25], aim: [1.3, 0.42, SOUTH], fov: 54, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
     /* the Russian side: Vlastov's battery on the heights beyond the stream, its guns laid on the bridge */
     { id: 'battery', name: 'Батарея Властова', kind: 'yard', bounds: [BAT.x - 34, BAT.x + 34, BAT.z - 22, BAT.z + 22], ceiling: 40, floor: BAT.y,
       blocks: [[BOX.x - 0.55, BOX.x + 0.55, BOX.z - 0.4, BOX.z + 0.4]],
