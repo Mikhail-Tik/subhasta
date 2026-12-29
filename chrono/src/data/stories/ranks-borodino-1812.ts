@@ -22,7 +22,7 @@ import { at, once, ours } from './tell';
 import { SOURCES } from './borodino-1812';
 
 const BOG = at('bogdanovich1859', 'с. 183'), LYU = at('lyubenkov1837', 'с. 37'), TOL = at('tolstoy-pss-11', 'с. 234');
-const NOR = at('norov-1903', 'с. 45'), RAD = at('radozhitsky-1835', 'с. 153');
+const NOR = at('norov-1903', 'с. 45'), RAD = at('radozhitsky-1835', 'с. 153'), DUST = at('radozhitsky-1835', 'с. 125');
 /** The sources of the table «кто служил в армиях 1812 года» (data/research/armies-1812/demography.json, where each page is marked as read on its
  *  image or in its recognised text) that the men here stand by; tests/ranks.test.ts holds these lines and the numbers below to the table. */
 export const TABLE = [
@@ -57,6 +57,13 @@ export const TOLSTOY = { id: 'tolstoy-pss-11', title: 'Л. Н. Толстой. �
 const NOBODY = 'Лицо ни с кого не списано. ';
 const WHERE = 'Богданович, с. 183: гренадерские батальоны Воронцова стояли во флешах. Кто стоял в этой шеренге, не записано: место — по расстановке поля, человек — наш.';
 const OURS = 'Что делал и говорил рядовой этого батальона, не записано. Место и жест — наши.';
+const WORN = ' Сукно у каждого выгорело и запылилось по-своему: это наше допущение; о пыли похода пишет Радожицкий (с. 125).';
+/** the coat and the summer trousers as issued (field3d/room/people.ts, `grenadier-coat-1812`), and what a summer of marching makes of them */
+const CLOTH = { coat: 0x1f3a2a, faded: 0x44503f, linen: 0xe6e0d2, dusty: 0xb7aa8f, brass: 0xb89a4c } as const;
+const mix = (a: number, b: number, k: number): number => {
+  const ch = (sh: number): number => Math.round(((a >> sh) & 255) + (((b >> sh) & 255) - ((a >> sh) & 255)) * k);
+  return (ch(16) << 16) | (ch(8) << 8) | ch(0);
+};
 const SAID = 'Слова сочинены нами: что говорили в этой шеренге, никто не записал.';
 const NOVEL = 'Слова из романа: так говорит солдат на батарее Раевского у Л. Н. Толстого («Война и мир», т. 3, ч. 2, гл. XXXI; ПСС, т. 11, с. 234). Роман, не свидетельство; сюда перенесено нами.';
 /** a battery of the field fires a volley every so many seconds (field3d/army.ts SHOT; tests/ranks.test.ts holds the two together) */
@@ -116,8 +123,10 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   const yearsOf = (m: Around): number => years.get(m) ?? 29;
   const people: Figure[] = mates.map((m): Figure => {
     const tall = tallOf(m), years = yearsOf(m);
-    const f: Figure = { id: id(m), space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [m.x - me.x, m.z - me.z], turn, height: tall, years,
-      note: ours(m === left ? 'Сосед слева. Гренадер сводной дивизии Воронцова.' : m === right ? 'Сосед справа. Гренадер сводной дивизии Воронцова.' : 'Гренадер сводной дивизии Воронцова.', NOBODY + WHERE, BOG) };
+    /* each man's cloth has had its own summer: the coat faded a little or more, the linen trousers dusty a little or more */
+    const palette: [number, number, number] = [mix(CLOTH.coat, CLOTH.faded, 0.5 * own01(m.row, m.man, 7)), mix(CLOTH.linen, CLOTH.dusty, 0.08 + 0.5 * own01(m.row, m.man, 8)), CLOTH.brass];
+    const f: Figure = { id: id(m), space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [m.x - me.x, m.z - me.z], turn, height: tall, years, palette,
+      note: ours(m === left ? 'Сосед слева. Гренадер сводной дивизии Воронцова.' : m === right ? 'Сосед справа. Гренадер сводной дивизии Воронцова.' : 'Гренадер сводной дивизии Воронцова.', NOBODY + WHERE + WORN, BOG, DUST) };
     if (cast.has(m)) return f;
     /* a rank under fire, by the table's shares (its own reconstruction): six in ten stand still, two follow a ball with their eyes, one whispers or
        crosses himself, one looks at a neighbour or at the non-commissioned officer. Each at his own minute: no two stand alike */

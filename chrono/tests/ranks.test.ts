@@ -229,6 +229,22 @@ describe('by the table of who served in the armies of 1812 (data/research/armies
     expect(of(bows)).toBeLessThanOrEqual(21); expect(of(checks)).toBeGreaterThanOrEqual(40);
   });
 
+  it('each man\'s cloth has had its own summer: the coat stays green and the trousers light, no two alike, and the card says it is our guess', () => {
+    const men = c.v.people.filter((f) => f.id !== 'unter');
+    const seen = new Set<string>();
+    for (const f of men) {
+      const [coat, linen, brass] = f.palette!;
+      const r = (coat >> 16) & 255, g = (coat >> 8) & 255, b = coat & 255;
+      expect(g).toBeGreaterThan(r); expect(g).toBeGreaterThan(b); expect(g).toBeLessThan(80);
+      for (const sh of [16, 8, 0]) expect((linen >> sh) & 255).toBeGreaterThan(160);
+      expect(brass).toBe(0xb89a4c);
+      seen.add(`${coat}/${linen}`);
+      expect(f.note.basis).toMatch(/Сукно у каждого выгорело и запылилось по-своему: это наше допущение; о пыли похода пишет Радожицкий \(с\. 125\)\./);
+      expect(f.note.provenance.map((p) => `${p.sourceId} ${p.citationDetail}`)).toContain('radozhitsky-1835 с. 125');
+    }
+    expect(seen.size).toBe(men.length);
+  });
+
   it('a rank under fire: most stand still; nobody laughs or smiles in a rank that waits', () => {
     const acts = c.v.people.flatMap((f) => (f.does ?? []).map((d) => d.act)), told = withStories({ id: c.v.id, people: c.v.people } as Parameters<typeof withStories>[0], c.v.tales).people!.flatMap((f) => (f.does ?? []).map((d) => d.act));
     for (const a of [...acts, ...told]) expect(['laugh', 'applaud', 'sing', 'stifle']).not.toContain(a);
