@@ -171,6 +171,46 @@
    "rights": "Made in this project (chrono/tools/lomonosov/forge.py and bake.py, Blender): every shape and material is reckoned there, no outside image or model",
    "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
    "read": "2026-12-29"
+  },
+  {
+   "key": "lab-colour-c",
+   "file": "chrono/src/lomonosov/lab-colour-c.webp",
+   "title": "Лаборатория Ломоносова: цвет кабинета",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). No outside part",
+   "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "lab-rough-c",
+   "file": "chrono/src/lomonosov/lab-rough-c.webp",
+   "title": "Лаборатория Ломоносова: шероховатость кабинета",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). No outside part",
+   "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "lab-day-c",
+   "file": "chrono/src/lomonosov/lab-day-c.webp",
+   "title": "Лаборатория Ломоносова: дневной свет кабинета",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). No outside part",
+   "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "lab-fire-c",
+   "file": "chrono/src/lomonosov/lab-fire-c.webp",
+   "title": "Лаборатория Ломоносова: свет огня кабинета",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). No outside part",
+   "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
+   "read": "2026-12-29"
   }
  ]
 }

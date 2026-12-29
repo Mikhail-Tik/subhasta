@@ -106,7 +106,7 @@ export class Smelt {
   }
 
   /** the same things as they lie on the hearth with nobody at work: for the hall of that year (hall.ts) */
-  static still(files: Files, forge: ForgeFiles, f: ReturnType<typeof finishes>, scene: T.Scene, glass: T.Scene): void {
+  static still(files: Files, forge: ForgeFiles, f: ReturnType<typeof finishes>, scene: T.Scene, glass: T.Scene, room: T.Texture): (seconds: number) => void {
     const no = new T.Vector2(-1, -1), M = molten(f), put = (item: string, m: T.Matrix4, from = forge.parts, own: Pick<Files['own'], 'colour' | 'rough' | 'normal'> = forge.own): T.Group => {
       const g = new T.Group(); g.matrixAutoUpdate = false; g.matrix.copy(m); scene.add(g);
       for (const p of from) if (p.item === item && p.kind !== 'glass') g.add(new T.Mesh(p.geometry, f.live(p, no, {}, {}, own)));
@@ -114,15 +114,18 @@ export class Smelt {
     }, at = (p: T.Vector3, turn = 0, k = 1): T.Matrix4 => new T.Matrix4().makeRotationY(turn).scale(V(k, k, k)).setPosition(p);
     const heap = (p: T.Vector3, what: keyof typeof DUST, wide: number, high: number, seed: number): void => { const d = M.dome(seed, no); d.u.dust.value = what === 'frit' ? 0 : 1; d.u.dustC.value.copy(DUST[what]); d.u.size.value.setScalar(wide); d.u.high.value = high; d.mesh.position.copy(p); scene.add(d.mesh); };
     STAND.forEach((p, i) => { put('pot', at(p, i * 2.1 + 2.62, POT)); heap(p.clone().add(V(0, .028, 0)), 'frit', .0165, .003, i); });
-    for (const p of GLASSES) {
-      const w = M.fill(no); w.mesh.position.copy(p).y += .0088; w.u.level.value = .052; scene.add(w.mesh);
-      for (const q of forge.parts) if (q.item === 'tumbler') { const m = new T.Mesh(q.geometry, f.material(q)); m.position.copy(p); glass.add(m); }
-    }
+    /* the glasses, the two phials, the dust and the light of the maker's own table (constructor): one quality wherever they are seen from */
+    const blow = blower(f, room, COALS, TOP), set = (v: Vessel, turn: number, p: T.Vector3): void => { v.mesh.matrix.makeRotationY(turn).setPosition(p); v.step(1 / 60); glass.add(v.mesh); };
+    GLASSES.forEach((p, i) => { const v = blow(TUMBLER, [.20, .085, .13], BLUE, .4); v.part = v.share(.052); set(v, i * 2.3, p); const c = cast(f, COALS); c.mesh.position.copy(p).y += .0006; c.u.at.value.copy(p); scene.add(c.mesh); });
+    set(blow(BOTTLE, [.62, .22, .36], [.030, .018, .040], .74), .6, FOOT.lye); set(blow(PHIAL, [.62, .22, .36], [.010, .006, .008], .66), 2, FOOT.spirit);
+    (['lye', 'spirit'] as const).forEach((k, i) => { put('cork', new T.Matrix4().makeRotationZ(1.45).setPosition(FOOT[k].clone().add(V(-.012, .0092, i ? .062 : .068)))); });
+    const taper = candle(f, CANDLE); scene.add(taper.group);
     put('bowl', at(BOWL, 0, .82)); heap(BOWL.clone().add(V(0, .0185, 0)), 'frit', .039, .010, 41);
-    put('lye', at(FOOT.lye, .6)); put('spirit', at(FOOT.spirit, 2)); put('slab', at(SLAB, Math.PI / 2 + .05)); put('mosaic', at(MOSAIC, -Math.PI / 2));
-    (['fixed', 'volatile', 'purple'] as const).forEach((k, i) => { put('dish', at(SAUCER[k], i * 1.9), files.moving, files.own); heap(SAUCER[k].clone().add(V(0, .0046, 0)), k, k === 'purple' ? .014 : .021, k === 'purple' ? .0055 : .0085, 20 + i * 5); });
+    put('slab', at(SLAB, Math.PI / 2 + .05)); put('mosaic', at(MOSAIC, -Math.PI / 2));
+    (['fixed', 'volatile', 'purple'] as const).forEach((k, i) => { put('dish', at(SAUCER[k], i * 1.9), files.moving, files.own); const d = mound(f, DUST[k], k === 'purple' ? .0165 : .0240, k === 'purple' ? .0105 : .0155, 20 + i * 5); d.mesh.position.copy(SAUCER[k]).y += .0044; scene.add(d.mesh); });
     const yaw = at(ROOT, Math.atan2(-WAY.x, -WAY.z), BLOW);
     put('low', yaw); put('top', yaw.clone().multiply(new T.Matrix4().makeRotationX(.06))); put('hide', yaw.clone().multiply(new T.Matrix4().makeScale(1, Math.sin(.06) / Math.sin(.30), 1)));
+    return (seconds) => taper.step(seconds);
   }
 
   // ——— the hand

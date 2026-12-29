@@ -66,7 +66,7 @@ export async function hall(renderer: T.WebGLRenderer, gone: AbortSignal): Promis
     m.renderOrder = p.kind === 'sheet' ? 5 : p.set === 'b' || p.set === 'c' ? 1 : 0;
   }
   const scales = Bench.still(files, f, scene);
-  Smelt.still(files, wares, f, scene, glass);
+  const taper = Smelt.still(files, wares, f, scene, glass, lens.room);
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
   const tub = new Water(TUB, WIDE, f.air, f.time);
   scene.add(tub.mesh);
@@ -118,7 +118,7 @@ export async function hall(renderer: T.WebGLRenderer, gone: AbortSignal): Promis
       lens.focus.value = 2.4; lens.soft.value = .25; lens.open.value = how.open;
       const p = coals.clone().project(cam), far = 1.05 / cam.position.distanceTo(coals);
       lens.heat.value.set((p.x + 1) / 2, (p.y + 1) / 2, .085 * far * 16 / 9 / cam.aspect, p.z < 1 ? .20 * far : .0001);
-      scales(how.tilt); for (const m of written) m.visible = how.wrote;
+      taper(seconds); scales(how.tilt); for (const m of written) m.visible = how.wrote;
       const { toneMapping } = renderer, { background, fog, environmentIntensity } = own;
       renderer.toneMapping = T.NoToneMapping;
       own.background = null; own.fog = null; own.environmentIntensity = .12; here.value = 1;
