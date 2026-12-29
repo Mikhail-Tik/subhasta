@@ -19,6 +19,7 @@ const water = scene.water!.find(w => w.id === 'dnepr')!;
 describe('K-1, the view from the Dnieper', () => {
   it('opts in with this plan alone and keeps the bank within sight and the door accessible', () => {
     expect(riverPlans.has(scene.fabric)).toBe(true);
+    expect(typeof riverPlans.get(scene.fabric)).toBe('function');
     expect(riverPlans.has({ ...scene.fabric })).toBe(false);
     expect(shore.eye[0]).toBeGreaterThan(0);
     expect(shore.aim[0]).toBeLessThan(0);

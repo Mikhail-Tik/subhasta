@@ -18,6 +18,10 @@ import { bank } from './bank';
 const morning = (altitude:number,hour:number) =>
   smooth(-8,9,altitude)*(1-smooth(14,39,altitude))*(1-smooth(9,12,hour));
 
+export function registerBank(plan: RoomScene['fabric']){
+  riverPlans.set(plan,confluence);
+}
+
 export function confluence(data: RoomScene) {
   if (!riverPlans.has(data.fabric)) return;
   const image=new Image();

@@ -23,7 +23,7 @@
 
    K-1: рельеф, дворы, кроны и постановка у воды — см. briefs/kyiv-988/istochniki.md. Вода — на уровне −0,08 м под берегом. */
 
-import { riverPlans } from '../../../field3d/room/confluence/register';
+import { registerBank } from '../../../field3d/room/confluence';
 import type { FabricPart, RoomScene, Sourced } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
 
@@ -528,4 +528,4 @@ export const kyiv988: RoomScene = {
   ],
 };
 
-riverPlans.add(kyiv988.fabric);
+registerBank(kyiv988.fabric);

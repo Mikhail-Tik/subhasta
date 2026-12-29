@@ -177,14 +177,11 @@ export default defineConfig({
           /* …the skin of the near people's heads (P-16, field3d/room/skin.ts, its two pictures beside it as files) in a small part of its own:
              the globe sends the pictures to the GPU while it waits (main.ts), before a scene opens, without reading the engine */
           { name: 'timeskin', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/]skin\.ts$/ },
-          /* …the detailed heads of the key people (P-11, field3d/room/heads.generated.json) in a part of their own, read with the engine:
-             with four heads the engine was 1206 KB on 24 Dec */
-          { name: 'timeheads', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/](heads|faces)\.generated\.json$/ },
-          /* …the scenes' own shapes (field3d/room/shapes, one file a scene, merged into the engine's SHAPES when it loads) beside it, in a
-             part of their own: read together with the engine, so a scene opens with the same bytes, but neither part outgrows its
-             1000 KB (the engine with them was 1014 KB on 24 Dec, D-52) */
-          /* The river geometry travels with the other scenes’ shapes (D-78). */
-          { name: 'timeshapes', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/](shapes|confluence)[\\/]/ },
+          /* Once the river has its own lazy entry, the common shapes and the unmodified P-11 data fit in a single part again.
+             Both were already direct dependencies of timemachine. Keep their imports together to avoid another preview file. */
+          { name: 'timeshapes', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/](shapes[\\/]|(heads|faces)\.generated\.json$)/ },
+          /* Only the matching scene registers this builder. The tiny shared registry stays in the room engine. */
+          { name: 'timebank', priority: 2, includeDependenciesRecursively: false, test: /src[\\/](field3d[\\/]room[\\/]confluence[\\/](?!register\.ts$)|data[\\/]eras[\\/]timemachine[\\/]kyiv-988\.ts$)/ },
           /* …the scenes of the epoch on show (1789–1815, by the year in the file's name: Fili, Poklonnaya, the Petrovsky Palace,
              Kronstadt, and the next ones of 1812) in a part of their own, so opening one reads ≈ 120 KB, not every era's 480 */
           { name: 'timescenes-1812', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)[^\\/]*-(1789|179\d|180\d|181[0-5])\.ts$/ },
