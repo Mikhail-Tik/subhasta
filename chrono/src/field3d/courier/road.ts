@@ -1,0 +1,402 @@
+import { baggage } from './baggage';
+import { aftermath } from './aftermath';
+import * as T from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { team } from './team';
+import { middle } from './middle';
+import { B, P } from '../geometry';
+import { Kit } from '../room/props';
+import { order, loop, forwardX, forwardZ, type Motion } from './formation';
+import { atmosphere, type Air } from './air';
+import { rise, surfaceHeight } from './land';
+import { shako } from './portrait';
+import type { Wardrobe } from './skins';
+
+const iron = 0x352921, oak = 0x644531, strap = 0x3d281c;
+function wheel(broken: boolean) {
+  const k = new Kit(), arc = broken ? 4.65 : 2 * Math.PI;
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6, r = broken && a > 4.65 ? .26 - .13 * Math.sin(i) : .516;
+    k.stick([0, 0, 0], [r * Math.cos(a), r * Math.sin(a), 0], .022, .014, i % 2 ? oak : 0x795939, 8);
+  }
+  k.arc(.514, .04, oak, [0, 0, 0], undefined, arc, 8, 58);
+  k.arc(.55, .014, iron, [0, 0, 0], undefined, arc, 7, 58);
+  k.stick([0, 0, -.11], [0, 0, .125], .093, .083, oak, 16);
+  k.ring(.083, .009, iron, [0, 0, .105]);
+  k.stick([0, 0, .12], [0, 0, .158], .041, .044, iron, 14);
+  return k.done();
+}
+
+function pack() {
+  const k = new Kit();
+  k.put(new RoundedBoxGeometry(.338, .166, .317, 4, .026), 0x573e2c, [0, .091, 0]);
+  k.put(new RoundedBoxGeometry(.343, .051, .301, 3, .017), 0x6c523b, [0, .16, .016]);
+  k.stick([-.218, .125, -.17], [.218, .125, -.17], .068, .069, 0x80705a, 18);
+  for (const s of [-1, 1]) {
+    const x = .11 * s;
+    k.box(.032, .008, .34, strap, [x, .186, .008]);
+    k.box(.032, .145, .008, strap, [x, .113, .167]);
+    k.stick([x - .013, .125, -.17], [x + .013, .125, -.17], .071, .071, strap, 20);
+    k.box(.041, .027, .011, 0x9b7848, [x, .107, .174]);
+    k.box(.027, .016, .013, strap, [x, .107, .176]);
+    k.arc(.097, .009, strap, [x, .015, .22], [Math.PI / 2, 0, 0], Math.PI, 5, 20);
+  }
+  return k.done();
+}
+
+const packs = [[1.78, .11, -.46], [1.81, -4.02, .75], [-2.25, -.74, 1.18]];
+const hats = [[1.405, .375, .42], [2.78, -3.85, -1.06], [-.14, -1.04, -.54]];
+export const debris: [number, number, number][] = [
+  [2.46, -.43, .565],
+  ...packs.map(([x, z]): [number, number, number] => [x, z, .29]),
+  ...hats.map(([x, z]): [number, number, number] => [x, z, .15]),
+];
+
+function things(scene: T.Scene, maps: Wardrobe['maps']) {
+  const items = new Kit();
+  aftermath(items, wheel, pack);
+  const broken = wheel(true).rotateZ(.79).rotateX(-1.24).rotateY(-.64);
+  broken.computeBoundingBox();
+  items.painted(broken.translate(2.46, rise(2.46, -.43) - broken.boundingBox!.min.y - .007, -.43));
+  for (const [x, z, a] of packs) {
+    items.painted(pack().rotateY(a).translate(x, rise(x, z), z));
+  }
+  for (const [x, z, a] of hats) {
+    const hat = shako().rotateX(-1.64).rotateY(a);
+    hat.computeBoundingBox();
+    items.painted(hat.translate(x, rise(x, z) - hat.boundingBox!.min.y - .01, z));
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = 2.55 + .046 * i, z = -.097 + .038 * i;
+    items.stick([x, .006, z], [x + .044, .026, z + .084], .013, .002, oak, 5);
+  }
+  const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .83 });
+  m.onBeforeCompile = shader => {
+    shader.uniforms.mud = { value: maps.earth };
+    shader.vertexShader = 'varying vec3 vP;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;');
+    shader.fragmentShader = 'varying vec3 vP;uniform sampler2D mud;\n' + shader.fragmentShader.replace('#include <color_fragment>', /* glsl */ `
+      #include <color_fragment>
+      float soil=texture2D(mud,vP.xz*2.+vP.y).r;
+      diffuseColor.rgb*=(.54+.9*soil)*(.51+.49*smoothstep(.01,.145,vP.y));`);
+  };
+  scene.add(new T.Mesh(items.done(), m));
+}
+
+function wagon() {
+  const body = new Kit();
+  for (let i = 0; i < 5; i++)body.box(.89, .028, .385, oak, [0, .668, (i - 2) * .39]);
+  for (const s of [-1, 1]) {
+    body.box(.067, .072, 4.42, oak, [s * .34, .65, -1.29]);
+    for (let j = 0; j < 3; j++)body.box(.052, .12, 1.98, oak, [s * (.451 + j * .042), .721 + j * .147, 0]);
+    for (const z of [-.78, .73]) body.box(.072, .635, .072, strap, [s * .507, .861, z], [0, 0, -s * .28]);
+    body.stick([-.688, .55, .68 * s], [.688, .55, .68 * s], .062, .062, iron, 8);
+    body.box(1.02, .345, .04, oak, [0, .848, s * .968]);
+  }
+  for (let i = 0; i < 6; i++) {
+    body.stick([-.312, .98 + i * .057, -.45], [.31, 1.01 + i * .037, -.35], .161, .163, 0x5e5142, 8);
+  }
+  for (const s of [-1, 1]) {
+    for (const z of [-.78, .73]) body.ball(.024, iron, [s * .589, 1.018, z]);
+  }
+  baggage(body, new RoundedBoxGeometry(.874, .8, .81, 8, .12), strap);
+  return body.done();
+}
+
+// Only the distant procession uses the field models. Keep a clear gap
+// between the two paths. World positions and phases are absolute functions
+// of scene time, including after rewind.
+export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camera: T.Camera) {
+  things(scene, maps);
+  const heading = -Math.atan2(1, .19);
+  const columnTime = { value: 0 };
+  function line(source: T.BufferGeometry, count: number, mode: number) {
+    const g = new T.InstancedBufferGeometry();
+    g.setAttribute('position', source.getAttribute('position'));
+    if (mode === 1) for (const name of ['normal', 'bend', 'tint']) g.setAttribute(name, source.getAttribute(name));
+    if (source.index) g.setIndex(source.index);
+    if (mode === 2) for (const name of ['normal', 'color']) g.setAttribute(name, source.getAttribute(name));
+    g.setAttribute('bone', source.getAttribute('bone') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
+    g.setAttribute('part', source.getAttribute('part') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
+    // Keep each marcher's phase when an earlier one leaves the frame.
+    const rows = new T.InstancedInterleavedBuffer(new Float32Array(count * 2 * 12), 12).setUsage(T.StreamDrawUsage);
+    g.setAttribute('anchor', new T.InterleavedBufferAttribute(rows, 4, 0));
+    g.setAttribute('bearing', new T.InterleavedBufferAttribute(rows, 3, 4));
+    g.setAttribute('grade', new T.InterleavedBufferAttribute(rows, 2, 7));
+    g.setAttribute('march', new T.InterleavedBufferAttribute(rows, 3, 9));
+    const material = new T.ShaderMaterial({
+      uniforms: { ...u, time: columnTime }, side: T.DoubleSide, vertexColors: mode === 2,
+      vertexShader:/* glsl */`
+        uniform float time;
+        #if KIND == 1
+          attribute vec3 bend;
+          attribute vec2 tint;
+          varying vec3 slopeNormal, local;
+          varying float detail;
+        #endif
+        attribute float bone, part;
+        attribute vec4 anchor;
+        attribute vec3 bearing;
+        attribute vec2 grade;
+        attribute vec3 march;
+        varying vec3 pos;
+        varying float opacity;
+        varying vec3 dye;
+        #if KIND == 2
+          varying vec3 canvas, yarnNormal;
+        #endif
+        void main(){
+          int b=int(bone+.5);
+          float phase=anchor.w*8.33;
+          float t=(time+march.x)*4.55+phase;
+          float pace=min(1.,march.y);
+          vec3 p=position;
+          int fabric=int(part+.5);
+          dye=vec3(.138,.154,.139)*(.86+.19*sin(phase));
+          if(fabric==${P.skin})dye=vec3(.32,.209,.143);
+          if(fabric==${P.belts})dye=vec3(.324,.293,.234);
+          if(fabric==${P.cuffs}||fabric==${P.collar})dye=vec3(.261,.081,.057);
+          if(fabric==${P.trousers})dye=vec3(.207,.189,.165);
+          if(fabric==${P.headgear}||fabric==${P.boots})dye=vec3(.065,.053,.047);
+          if(fabric==${P.steel}||fabric==${P.metal})dye=vec3(.273,.245,.202);
+          if(fabric==${P.pack}||fabric==${P.wood}||fabric==${P.hide})dye=vec3(.158,.104,.076);
+          #if KIND == 0 || KIND == 1
+            if(fabric==${P.skin}) dye*=vec3(.93,.89,.85)+vec3(.17,.15,.12)*cos(phase*.77);
+            if(b==${B.head}){
+              p.x*=1.+.087*sin(1.3*phase);
+              float a=.18*sin(phase*.81+time*.36)+march.z*.54;
+              p.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*p.xz;
+            }
+          #endif
+          #if KIND == 0
+            if (fabric==${P.flash}) p=vec3(0.,1.47,-.036);
+            float sway=.018*sin(t)*pace;
+            if(b==${B.musket}){
+              float a=.238+.074*sin(phase)+.032*cos(t);
+              p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
+              p+=vec3(.214,.692,-.095);
+            }
+            if((b>=3&&b<=6)||b==26||b==27){
+              float d=(b==3||b==4||b==26)?0.:3.14159;
+              float swing=pace*(1.-smoothstep(.12,.98,p.y));
+              p.z+=.286*sin(t+d)*swing;
+              p.y+=.107*max(0.,cos(t+d))*swing;
+            }
+            if(b==7||b==8){
+              p.z+=(.18*sin(t)*pace+.047*sin(phase))*max(0.,1.43-p.y);
+              float lift=march.z*(2.17+.18*sin(time*9.+phase));
+              p.yz=mat2(cos(lift),sin(lift),-sin(lift),cos(lift))*(p.yz-vec2(1.39,0.))+vec2(1.39,0.);
+              p.x-=march.z*.12*smoothstep(.12,.53,-p.z);
+            }
+            if(b==9||b==10) p.z-=.19*max(0.,1.19-p.y);
+            p.x+=sway*smoothstep(.15,1.26,p.y);
+            p.y-=.024*abs(sin(t))*smoothstep(.1,.81,p.y);
+            p.z-=(.096+.053*sin(phase))*max(.0,p.y-.95);
+          #elif KIND == 1
+            detail=1.-smoothstep(4.8,13.,distance(cameraPosition,anchor.xyz));
+            p+=detail*bend;
+            local=p;
+            slopeNormal=normal;
+            slopeNormal.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*normal.xz;
+            // Dye, dark leg points and the hollows under the cloth and harness.
+            dye*=mix(1.,clamp(.57+.56*tint.x,.51,1.08),detail);
+            if(fabric==${P.hide}) dye*=1.-.51*tint.y;
+            if(fabric==${P.coat}){
+              // Draw in the waist. Keep the inset seam on each back panel.
+              float cut=smoothstep(1.71,1.85,p.y)*(1.-smoothstep(2.05,2.16,p.y));
+              float seam=abs(abs(p.x)-(.068+.09*(p.y-1.65)));
+              p.x*=1.-.046*cut*detail;
+              dye*=1.-.26*detail*cut*(1.-smoothstep(.002,.022,seam));
+              float pleat=sin(73.*p.y+3.*sin(13.*p.z+7.*p.x)+6.*p.x);
+              p+=normal*.003*pleat*detail;
+              dye*=1.+.085*pleat*detail;
+            }
+            if(b==${B.tail}) p.x+=.083*sin(2.1*time+phase+3.*p.y)*max(0.,1.38-p.y);
+            if((b>=14&&b<=21)||(b>=29&&b<=32)){
+              float d=(p.x>0.?3.14:.0)+(p.z>.0?1.71:.0);
+              float swing=pace*(1.-smoothstep(.13,.96,p.y));
+              p.z+=.286*sin(t+d)*swing;
+              p.y+=.12*max(.0,cos(t+d))*swing;
+            }
+            p.y+=.016*sin(t*2.)*smoothstep(.15,1.,p.y);
+            p.z-=.17*max(0.,p.y-1.72);
+            if(b>=7&&b<=10){
+              float a=.95*(1.-smoothstep(1.83,1.98,p.y));
+              p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*(p.yz-vec2(1.89,.05))+vec2(1.89,.05);
+            }
+          #elif KIND == 2
+            canvas=p;
+            yarnNormal=normal;
+            yarnNormal.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*normal.xz;
+            p.x+=.037*sin(phase)*smoothstep(1.06,1.64,p.y);
+            dye=pow(color,vec3(.4545))*(1.+.12*sin(phase+3.*p.x));
+          #elif KIND == 3
+            float a=-(time+march.x)*.83/.55;
+            p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
+          #endif
+          p.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*p.xz;
+          p.y*=bearing.z;
+          float slope=dot(p.xz,grade);
+          #if KIND == 2 || KIND == 3
+            p.y+=slope;
+          #else
+            p.y+=slope*(1.-smoothstep(.08,1.28,p.y));
+          #endif
+          pos=anchor.xyz+p;
+          opacity=.46+.13*sin(phase+.44);
+          gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
+        }`,
+      defines: { KIND: mode },
+      fragmentShader: atmosphere +/* glsl */`
+        varying float opacity;
+        varying vec3 dye;
+        #if KIND == 2
+          varying vec3 canvas, yarnNormal;
+        #endif
+        #if KIND == 1
+          varying vec3 slopeNormal, local;
+          varying float detail;
+        #endif
+        void main(){
+          float farFog=smoothstep(4.,23.,length(pos-cameraPosition));
+          vec3 normal=normalize(cross(dFdx(pos),dFdy(pos)));
+          #if KIND == 1
+            vec3 curved=slopeNormal/max(.001,length(slopeNormal));
+            normal=normalize(mix(normal,faceforward(curved,pos-cameraPosition,curved),.96*detail));
+          #elif KIND == 2
+            vec3 rolled=yarnNormal/max(.001,length(yarnNormal));
+            normal=normalize(mix(normal,faceforward(rolled,pos-cameraPosition,rolled),.85));
+          #endif
+          float edge=max(.0,dot(normal,normalize(vec3(-.3,.68,-.7))));
+          vec3 cloth=dye*(.51+.74*edge);
+          #if KIND == 1
+            float nap=n(vec2(local.x+local.z*.47,local.y)*vec2(141.,74.));
+            float rim=pow(1.-abs(dot(normal,normalize(pos-cameraPosition))),3.);
+            cloth+=detail*(cloth*.35*(nap-.5)+vec3(.14,.12,.093)*rim*(.36+edge));
+          #endif
+          #if KIND == 2
+            vec2 uv=vec2(canvas.x+canvas.z*.63,canvas.y-.75*canvas.z);
+            vec2 weave=sin(uv*1170.)*(1.-smoothstep(vec2(.001),vec2(.006),fwidth(uv)));
+            float thread=.10*(weave.x+weave.y)+.48*(n(uv*144.)-.5);
+            cloth*=.65*(.78+.44*n(uv*26.)+thread*smoothstep(.92,1.19,canvas.y));
+          #elif KIND == 3
+            cloth=vec3(.104,.079,.052)+vec3(.13,.103,.081)*edge;
+          #endif
+          vec3 fog=air(cloth,pos);
+          // A single veil across the column. Patchy *density*, not a
+          // separate blue overlay on boots at the bottom of the hollow.
+          float veil=.08+.19*billow(pos.xz*.12+vec2(time*.02,.0));
+          float end=smoothstep(24.,48.,length(pos-cameraPosition));
+          vec3 lost=bank(normalize(pos-cameraPosition))*.77;
+          paint(mix(mix(fog,vec3(.358,.409,.515),veil*farFog*(1.23-opacity)),lost,end));
+        }`});
+    const mesh = new T.Mesh(g, material);
+    mesh.frustumCulled = false;
+    scene.add(mesh);
+    return { mesh, rows, count: 0 };
+  }
+  const train = line(wagon(), 4, 2), wheels = line(wheel(false).rotateY(Math.PI / 2), 16, 3);
+  const draught = line(team(), 4, 1);
+  const walking = line(middle(false), order.length, 0);
+  // A single box around the entire procession also submitted all the
+  // wagons behind the camera in a close-up of the hand.
+  const groups = [walking, train, draught, wheels];
+  // One instanced draw for contact shadows, in the same sloping frames as
+  // the figures. They fade into the hollow together with the feet.
+  const contact = new T.InstancedBufferGeometry();
+  contact.setIndex([0, 1, 2, 2, 1, 3]);
+  contact.setAttribute('position', new T.Float32BufferAttribute([-1,0,-1, 1,0,-1, -1,0,1, 1,0,1], 3));
+  const prints = new T.InstancedInterleavedBuffer(new Float32Array((order.length + 8) * 2 * 7), 7).setUsage(T.StreamDrawUsage);
+  contact.setAttribute('where', new T.InterleavedBufferAttribute(prints, 3, 0));
+  contact.setAttribute('floorData', new T.InterleavedBufferAttribute(prints, 4, 3));
+  const shade = new T.Mesh(contact, new T.ShaderMaterial({
+    transparent: true, depthWrite: false, side: T.DoubleSide,
+    vertexShader: /* glsl */ `
+      attribute vec3 where;
+      attribute vec4 floorData;
+      varying vec2 uvShadow;
+      varying float density;
+      void main(){
+        uvShadow=position.xz;
+        vec2 d=uvShadow*floorData.zw;
+        d.y-=d.x*.19;
+        density=.61*(1.-smoothstep(6.,25.,distance(cameraPosition,where)));
+        gl_Position=projectionMatrix*viewMatrix*vec4(where+vec3(d.x,.021+dot(d,floorData.xy),d.y),1.);
+      }`,
+    fragmentShader: /* glsl */ `
+      varying vec2 uvShadow;
+      varying float density;
+      void main(){
+        gl_FragColor=vec4(.002,.001,.004,density*(1.-smoothstep(.02,1.,dot(uvShadow,uvShadow))));
+      }`,
+  }));
+  shade.material.forceSinglePass = true;
+  shade.frustumCulled = false;
+  shade.renderOrder = -2;
+  scene.add(shade);
+  const m = new T.Matrix4(), view = new T.Frustum(), bound = new T.Sphere();
+  function at(mesh: ReturnType<typeof line>, i: number, x: number, z: number, height = 1, angle = 0, lift = 0, motion?: Motion) {
+    if (Math.abs(x - camera.position.x) > 48 || Math.abs(z - camera.position.z) > 48) return;
+    const y = surfaceHeight(x, z) + lift;
+    bound.center.set(x, y + (mesh === wheels ? 0 : 1), z);
+    bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught ? 2.22 : 1.84;
+    if (!view.intersectsSphere(bound)) return;
+    const buffer = mesh.rows.array, j = mesh.count++ * 12;
+    buffer[j] = x; buffer[j + 1] = y; buffer[j + 2] = z; buffer[j + 3] = i;
+    buffer[j + 4] = Math.cos(heading + angle);
+    buffer[j + 5] = Math.sin(heading + angle);
+    buffer[j + 6] = height;
+    const sx = surfaceHeight(x + .5, z) - surfaceHeight(x - .5, z);
+    const sz = surfaceHeight(x, z + .5) - surfaceHeight(x, z - .5);
+    buffer[j + 7] = sx; buffer[j + 8] = sz;
+    buffer[j + 9] = motion?.lag ?? 0;
+    buffer[j + 10] = motion?.pace ?? 1;
+    buffer[j + 11] = motion?.signal ?? 0;
+    if (mesh !== wheels) {
+      const a = prints.array, first = 7 * contact.instanceCount++;
+      a[first] = x; a[first + 1] = y; a[first + 2] = z;
+      a[first + 3] = sx; a[first + 4] = sz;
+      a[first + 5] = mesh === walking ? .52 : 1.37;
+      a[first + 6] = mesh === train ? .95 : .43;
+    }
+  }
+  return (t: number, motion?: Motion[]) => {
+    columnTime.value = t;
+    camera.updateMatrixWorld();
+    view.setFromProjectionMatrix(m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    for (const mesh of groups) mesh.count = 0;
+    contact.instanceCount = 0;
+    // Repeat through the fog, retaining the delay, path and wheel phase
+    // of the instance used by Passage for collisions on the near road.
+    const eye = camera.position.x;
+    for (let i = 0; i < order.length; i++) {
+      const o = order[i], move = motion?.[i];
+      const first = loop(o.x + .83 * (t + (move?.lag ?? 0)), eye);
+      for (let x = first - 52; x <= first + 53; x += 52) {
+        const angle = o.turn + .087 * Math.sin(1.15 * t + i) + (move?.angle ?? 0);
+        at(walking, i, x, -19.52 - .19 * x + o.z + (move?.side ?? 0), o.h, angle, 0, move);
+      }
+    }
+    for (let i = 0; i < 4; i++) {
+      const move = motion?.[order.length + i], angle = move?.angle ?? 0;
+      const first = loop(.83 * (t + (move?.lag ?? 0)) - .32 + i * 13, eye);
+      const fx = forwardX(angle), fz = forwardZ(angle);
+      for (let x = first - 52; x <= first + 53; x += 52) {
+        const z = -16.28 - .19 * x + (move?.side ?? 0);
+        at(train, i, x, z, 1, angle, 0, move);
+        at(draught, i, x + 2.46 * fx, z + 2.46 * fz, 1, angle, 0, move);
+        for (let j = 0; j < 4; j++) {
+          const dx = j < 2 ? -.66 : .66, dz = j % 2 ? -.66 : .66;
+          at(wheels, i * 4 + j, x + fx * dx - fz * dz, z + fz * dx + fx * dz, 1, angle, .55, move);
+        }
+      }
+    }
+    shade.visible = contact.instanceCount > 0;
+    if (shade.visible) prints.needsUpdate = true;
+    for (const group of groups) {
+      group.mesh.geometry.instanceCount = group.count;
+      group.mesh.visible = group.count > 0;
+      if (group.count) group.rows.needsUpdate = true;
+    }
+    return view;
+  };
+}

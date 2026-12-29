@@ -38,6 +38,7 @@ export const B = {
   rammer: 34,
   /* the driver's seat on a team horse: his saddle and his legs (shown on the near horse of a pair only); a limber's wheels */
   seat: 35, lwheel: 36,
+  linstock: 37, pouch: 38, charge: 39,
 } as const;
 
 /* parts: the columns of a palette row */
@@ -363,7 +364,7 @@ export class Builder {
 }
 
 /* what is carried is drawn at the origin of its bone, not where it is held: it neither shades the figure nor is shaded by it */
-const LOOSE = new Set<number>([B.musket, B.rammer]);
+const LOOSE = new Set<number>([B.musket, B.rammer, B.linstock, B.pouch, B.charge]);
 const CELL = 0.045;
 /** How open each vertex of a figure is, 0…1: the figure is laid into cells of 4.5 cm, and ten rays from the point count the cells they
  *  meet within 35 cm and the ground. An arm shades the side of the coat, a rider his saddle, the horse its own belly. A thing of a layer is
@@ -544,9 +545,11 @@ export function manLegs(b: Builder, detail: Detail, boots = false): void {
       b.sheet(shoe(hero ? 7 : 6, hero ? null : [0, 2, 3, 5]), foot, P.boots, { side: s });
       if (hero && !boots) for (let i = 0; i < 3; i++) b.ell([x + s * (0.06 - 0.006 * i), 0.36 - i * 0.09, 0.008], [0.004, 0.0075, 0.0075], shin, P.metal, 4, 2);
     } else {
-      b.cap([x, 0.92, 0.005], [x, J.kneeL[1], 0.0], 0.088, 0.062, thigh, P.trousers, 4, 0);
-      b.cap([x, J.kneeL[1], 0.0], [x, J.ankleL[1], 0.0], 0.058, 0.045, shin, P.boots, 4, 0);
-      b.box(0.09, 0.08, 0.24, [x, 0.04, -0.045], foot, P.boots);
+      // The middle rank keeps the same continuous knee as the near man.
+      // Spend the caps hidden inside it on the shape of the heel and toe.
+      b.sheet(tube([[.92,.093,.007,.088,.098], TROUSER[4]!, TROUSER[6]!], 4), r => r < 2 ? thigh : shin, P.trousers, { side: s });
+      b.sheet(tube(some(GAITER, [0, 5]), 4), shin, P.boots, { side: s });
+      b.sheet(shoe(4, [0, 2, 5]), foot, P.boots, { side: s });
     }
   }
 }
@@ -572,15 +575,18 @@ const strap = (n: number): Spot[][] => {
 export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { pack?: boolean; officer?: boolean; belts?: boolean } = {}): void {
   const near = detail !== 'far', hero = detail === 'hero', officer = !!opts.officer;
   if (!near) {
-    b.lathe([[0.84, 0.165, 0.115], [1.12, 0.165, 0.118], [1.405, 0.222, 0.118], [1.475, 0.087, 0.074]], 0, B.torso, P.coat, 5);
-    if (cut.tails) b.box(0.26, 0.36, 0.03, [0, 0.8, 0.115], B.tails, P.coat, [1.2, 1], 0.12);
+    b.lathe([[.84,.171,.126,.006], [.997,.149,.11], [1.35,.197,.132,-.006], [1.475,.09,.078]], 0, B.torso, P.coat, 6, false, false);
+    if (cut.tails) for (const side of [-1, 1] as const) b.sheet(tail(2, 3), B.tails, P.coat, { closed: false, side });
     if (cut.kaftan) b.lathe([[0.52, 0.235, 0.21, 0.0], [1.0, 0.165, 0.12, 0.0]], 0, B.root, P.coat, 6, false, false);
     if (opts.pack !== false) b.as('pack', () => {
-      // Seat the pack against the five-sided coat. Each band runs over the shoulder to the breast.
-      b.box(0.3, 0.32, 0.14, [0, 1.2, 0.155], B.torso, P.pack, [0.98, 1]);
+      // The roll bridges the straps at the same height in both models.
+      const pack = tube([[1.388,0,.177,0,0], [1.37,0,.177,.146,.075,4], [1.049,0,.174,.154,.077,4]], 6);
+      for (const p of pack[0]!) p.n = [0,1,0];
+      b.sheet(pack, B.torso, P.pack);
+      b.cap([-.15,1.412,.184], [.15,1.412,.184], .059,.059, B.torso, P.cloth, 3, 0);
       const band = (x: number, y: number, z: number, n: P3): Spot[] =>
         [-0.014, 0.014].map((dx) => ({ p: [x + dx, y, z], n }));
-      const rows = [band(0.092, 1.04, 0.226, [0, 0, 1]), band(0.092, 1.36, 0.226, [0, 0.6, 0.8]),
+      const rows = [band(.092, 1.049, .251, [0, 0, 1]), band(.092, 1.37, .252, [0, .6, .8]),
         band(0.116, 1.47, -0.027, [0, 1, 0]), band(0.128, 1.14, -0.083, [0, 0, -1])];
       for (const side of [-1, 1] as const) b.sheet(rows, B.torso, P.belts, { closed: false, side });
     });
@@ -661,9 +667,11 @@ export function manArms(b: Builder, detail: Detail, seat?: { y: number; z: numbe
   const J = JOINT, near = detail !== 'far', hero = detail === 'hero', sg = hero ? (seat ? 8 : 9) : 6;
   for (const [s, upper, fore] of [[-1, B.upperArmL, B.foreArmL], [1, B.upperArmR, B.foreArmR]] as const) {
     if (!near) {
-      const sx = J.shoulderR[0] * s, ex = J.elbowR[0] * s;
-      b.cap([sx, J.shoulderR[1], 0], [ex, J.elbowR[1], 0.005], 0.055, 0.046, upper, P.coat, 4, 0);
-      b.cap([ex, J.elbowR[1], 0.005], [ex, 0.9, -0.01], 0.045, 0.037, fore, P.coat, 4, 0);
+      const sleeve: Ring[] = [[1.448,.143,0,0,0], [1.37,.19,.002,.069,.068], SLEEVE[5]!, CUFF[1]!];
+      const skin = tube(sleeve, 4);
+      for (const p of skin[0]!) p.n = [0,1,0];
+      b.sheet(skin, r => r < 3 ? upper : fore, P.coat, { side: s });
+      b.sheet(tube([PALM[0]!, [.838,.21,-.012,.03,.044], [.797,.202,-.01,0,0]], 3), fore, P.skin, { side: s });
       continue;
     }
     const lean = seat && s < 0 ? seat.inner / (J.elbowR[1] - 0.9) : 0, at = (x: number, y: number, z: number): V3 => (seat ? [x - lean * Math.min(J.elbowR[1] - 0.9, Math.max(0, J.elbowR[1] - y)), y + seat.y, z + seat.z] : [x, y, z]), out = (x: number, y: number, z: number): V3 => { const p = at(Math.abs(x), y, z); return [s * p[0], p[1], p[2]]; };
@@ -759,6 +767,33 @@ export function rammer(b: Builder): void {
   b.cap([0, 2.85, 0], [0, 3.05, 0], 0.045, 0.045, B.rammer, P.pack, 6, 1);
 }
 
+/** L-83 · data/research/v37/material.json, ru-gunners. Размеры, хват,
+ *  обвязка заряда и форма пальника — допущение. Местное начало у ладоней. */
+function gunnerTools(b: Builder, detail: Detail): void {
+  if (detail === 'far') {
+    // Open joints on the small shafts. The distant sprites are unchanged.
+    b.lathe([[.02,.018,.018],[2.85,.016,.016]], 0, B.rammer, P.wood, 3, false, false);
+    b.lathe([[2.85,.045,.045],[3.05,.045,.045]], 0, B.rammer, P.pack, 3, true, false);
+    b.lathe([[-.46,.019,.019],[.97,.015,.015]], 0, B.linstock, P.wood, 3, false, false);
+    b.lathe([[.96,.017,.017],[1.04,.011,.011,-.11]], 0, B.linstock, P.belts, 3, true, false);
+    b.box(.29,.23,.14, [0,-.10,0], B.pouch, P.pack, [.86,.81]);
+    b.lathe([[-.15,.06,.06],[.16,.056,.056]], 0, B.charge, P.belts, 3);
+    return;
+  }
+  const n = 6;
+  rammer(b);
+  b.cap([0, -.46, 0], [0, .97, 0], .018, .013, B.linstock, P.wood, n, 0);
+  b.cap([0, .96, .02], [0, 1.04, -.11], .016, .011, B.linstock, P.belts, n, 0);
+  b.cap([0, .90, 0], [0, .99, 0], .021, .019, B.linstock, P.steel, n, 1);
+  b.cap([0, 1.04, -.11], [0, 1.01, -.16], .012, .008, B.linstock, P.pack, 5, 1);
+  b.box(.29, .23, .14, [0, -.10, 0], B.pouch, P.pack, [.86, .81]);
+  b.box(.285, .10, .018, [0, -.04, -.068], B.pouch, P.boots);
+  b.box(.035, .043, .02, [0, -.09, -.08], B.pouch, P.metal);
+  // A cloth packet, pinched and tied just short of the mouth.
+  b.lathe([[-.147,.05,.05],[-.127,.062,.06],[.113,.06,.059],[.14,.023,.023],[.173,.043,.037]], 0, B.charge, P.belts, 8);
+  b.lathe([[.132,.038,.038],[.144,.029,.029]], 0, B.charge, P.pack, 8, false, false);
+}
+
 /** A sword, modelled upright with the grip at the origin of its bone: grip, pommel, a guard with its knuckle bow, the blade
  *  (0.82 m). The shader puts it in the right hand: at the carry against the shoulder, or pointed forward at the charge. */
 export function sword(b: Builder, detail: Detail, bone: number = B.musket): void {
@@ -803,7 +838,7 @@ export function infantryman(detail: Detail | 0 | 1, hat: Headgear, opts: { pack?
   b.as('headgear', () => headgear(b, hat, 1.695, d, B.head, 0, cut));
   if (hat !== 'none') under(b, d);
   b.as('carried', () => { if (opts.pike) pike(b, d); else musket(b, d); });
-  if (opts.crew && d !== 'far') rammer(b);
+  if (opts.crew) gunnerTools(b, d);
   return b.geometry();
 }
 

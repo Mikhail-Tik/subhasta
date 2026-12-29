@@ -180,7 +180,10 @@ const drag = async (dx, dy, steps, ms) => {
 };
 
 const loadFrom = Date.now();
-await page.goto(url, { waitUntil: 'load' });
+const gait = arg('--gait', '');
+if (gait && (set !== 'courier' || !['walk', 'trot', 'gallop', 'camp', 'road'].includes(gait))) throw Error('Use --set courier --gait walk|trot|gallop|camp|road');
+const approach = gait === 'road' || gait === 'camp';
+await page.goto(set === 'courier' ? url + (gait ? '?gait=' + gait + (approach ? '&hold' : '') : '') + '#courier' : url, { waitUntil: 'load' });
 await until(() => !!window.__chrono?.firstFrame);
 const loadedIn = (Date.now() - loadFrom) / 1000, loadProblems = problems.slice();
 await settle(8000);   // the first screen's parts and the globe's relief, read after the first frame, come in
@@ -233,6 +236,22 @@ if (set === 'frame') {
   const r = results[key], d = r?.drawn, why = overBudget(d);
   console.log('frame', d, why);
   if (!d || why.length || problems.length || results[`1:1 ${id}: in`]?.error || r.error || r.frames < 40 || r.code.p95 > 16.7) process.exitCode = 1;
+} else if (set === 'courier') {
+  // Count frames even on SwiftShader. --against needs at least twenty on both sides.
+  const name = gait ? 'courier: ' + gait : 'courier: at rest';
+  await path(name, () => page.evaluate(held => new Promise(resolve => {
+    if (held) window.dispatchEvent(new Event('courier-release'));
+    let left = 22;
+    const sample = () => --left ? requestAnimationFrame(sample) : resolve();
+    requestAnimationFrame(sample);
+  }), approach));
+  const measured = results[name];
+  if (measured) {
+    const why = overBudget(measured.drawn);
+    if (measured.code.p95 > 16.7) why.push('code p95 > 16.7 ms');
+    console.log('courier', measured.drawn, why);
+    if (!measured.drawn || why.length || measured.error || problems.length) process.exitCode = 1;
+  }
 } else if (set === '1') {
 await path('globe, still', () => settle(4000));
 await path('globe, spun', async () => { await drag(size[0] * 0.3, 0, 30, 3000); await drag(-size[0] * 0.3, size[1] * 0.05, 30, 3000); await settle(800); });

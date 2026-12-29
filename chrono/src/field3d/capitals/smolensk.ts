@@ -18,6 +18,60 @@ const axis = (z: string) => {
   return `(.023*min(${z},0.) + ${west.toFixed(2)}*smoothstep(${start}.,${end}.,${z}))`;
 };
 
+/* The bend and the ground worn down beside the gate — допущение.
+ * Both the grass and the earth take their distance from the same track.
+ * Keep clumps on the outskirts and the street mask from the plan. */
+const apron = (at: string, x: number, z: number) => /* glsl */ `
+        vec2 q = ${at} - vec2(${x.toFixed(3)},${z.toFixed(3)});
+        float verge = abs(q.x+${axis('q.y')});
+        // A narrower shoulder from the bridge, spreading as the carts
+        // approach the wall. Keep the turf between the worn patches.
+        float shoulder = 0.;
+        if (q.y < 0. && q.y > -93. && verge < 14.) {
+          float splay = 3.7*smoothstep(-26.,-8.,q.y) + 1.4*(1.-smoothstep(-77.,-59.,q.y));
+          float widthM = 3.95+splay+.56*sin(.27*q.y+.92*q.x)+.45*sin(.61*q.y-.32*q.x);
+          shoulder = (1.-smoothstep(widthM-.9,widthM+2.45,verge))
+                     * smoothstep(-93.,-75.,q.y)*(1.-smoothstep(-8.,0.,q.y));
+        }
+        float yardWear = max(shoulder, smoothstep(3.,8.,q.y)*(1.-smoothstep(32.,43.,q.y))
+                       * (1.-smoothstep(7.,15.,verge)));`;
+
+/* Допущение. Сбитый ящик, доски, солома и бой кирпича на обочинах.
+ * Off the cart track, each loose item sits on its own patch of ground. */
+export function roadside(k: Workshop, gate: { x: number; z: number }): void {
+  const ground = k.ground;
+  const plank = (x: number,z: number,angle: number,len: number,w: number,colour: number) => {
+    const dx = len*.5*Math.cos(angle), dz = len*.5*Math.sin(angle);
+    const a = ground.heightAt(x-dx,z-dz), b = ground.heightAt(x+dx,z+dz);
+    k.at(x,z,angle,(a+b)*.5);
+    k.box(colour,0,.015,0,len,.039,w,Math.atan2(b-a,len),'timber');
+  };
+  const x = gate.x + 2.48, z = gate.z + 18.4;
+  k.at(x,z,.46);
+  for (let i=-1; i<=1; i++) k.box(0x805433,0,.025,i*.146,.76,.062,.14,0,'timber');
+  for (const s of [-1,1]) {
+    for (const d of [-1,1]) k.box(0x5b3823,.31*s,.164,.173*d,.067,.35,.056,0,'timber');
+    for (let j=0; j<3; j++) {
+      k.box(0x9e7044,.36*s,.094+.094*j,0,.035,.081,.439,0,'timber');
+      if (j < 2 || s > 0) k.box(j===1 ? 0x83502e : 0xa97a4d,0,.094+.094*j,.214*s,.758,.081,.034,0,'timber');
+    }
+  }
+  plank(x-.55,z-.61,-.37,.81,.114,0xba905b);
+  plank(x+.68,z-.22,1.34,.95,.12,0x755038);
+  plank(gate.x-4.86,gate.z+28.7,.89,1.29,.153,0x946b43);
+  plank(gate.x-4.31,gate.z+29.2,1.69,.69,.12,0x735133);
+  for (const [u,v,r] of [[2.2,17.4,1.7],[-4.58,29.8,.73],[6.95,16.1,1.13],[-6.86,10.5,.88]] as const) {
+    for (let i=0; i<21; i++) {
+      const a = i*2.4+v, b = r*Math.sqrt((i+.5)/21);
+      const px = gate.x+u+b*Math.cos(a), pz = gate.z+v+b*Math.sin(a);
+      k.at(px,pz,3.1*Math.sin(a*8.3));
+      const s = .63+.31*Math.sin(i*71.6+v);
+      if (i%3 === 0) k.box(i%2 ? brick : 0x937156,0,.024*s,0,.211*s,.082*s,.13*s,.13,'ashlar');
+      else k.box(i%4 ? 0xb09961 : wood,0,.005,0,.276*s,.014,.027*s,.032,'timber');
+    }
+  }
+}
+
 /** The plan notes the church over the gate. Its openings and trim, and
  * the wear on the approach below, are editorial reconstructions (U). */
 export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
@@ -88,19 +142,48 @@ export function smolensk(scene: Scene, k: Workshop, m: Masonry) {
     original.set(mat, { fragment: mat.fragmentShader, vertex: mat.vertexShader, lane: lane?.clone() });
     if (lane) {
       lane.set(gate.x, gate.z - 103, gate.z + gateLane.finish, 3.6);
-      mat.vertexShader = grassVertexShader(axis(`(xz.y - (${gate.z.toFixed(3)}))`));
+      const beyond = 'vec2 buv = (xz - uBrookRect.xy) / uBrookRect.zw;';
+      mat.vertexShader = grassVertexShader(axis(`(xz.y - (${gate.z.toFixed(3)}))`))
+        .replace(beyond, `${apron('xz',gate.x,gate.z)}
+          h *= 1.-.985*yardWear;
+          ${beyond}`);
       mat.needsUpdate = true;
       return;
     }
     mat.fragmentShader = mat.fragmentShader.replace('vec3 m = texture(uCity, cuv).rgb;', /* glsl */ `
         vec3 m = texture(uCity, cuv).rgb;
-        vec2 q = p - vec2(${gate.x.toFixed(3)},${gate.z.toFixed(3)});
+        ${apron('p',gate.x,gate.z)}
         float track = abs(q.x+${axis('q.y')}+.36*(patchTone-.5)+.11*grit);
         float path = (1.-smoothstep(2.5,3.85,track+grit*1.34))
                     * smoothstep(-103.,-83.,q.y)*(1.-smoothstep(${gateLane.join}.,${gateLane.finish}.,q.y));
         float rut = (1.-smoothstep(.045,.18,abs(track-.73)))*path*closeUp;
         float wear = smoothstep(1.48,2.89,track+.92*grit);
         m.rb = mix(m.rb,vec2(.88+.31*grit-.36*wear-.23*rut,0.),path);`)
+      .replace('vec3 grass = openLand(p, span);', /* glsl */ `
+        vec3 grass = openLand(p, span);
+        if (yardWear > 0.) {
+          float bareSoil = smoothstep(.0,.84,yardWear+.65*grit);
+          float line = q.y + .21*q.x + .87*(grain.x-.5);
+          float stepPath = 1.-smoothstep(.4,1.58,abs(line-17.+.23*grain.y));
+          // Work in metres from the gate, before multiplying by grain
+          // frequency. The hash loses low bits at world coordinates.
+          vec2 dirt = mat2(.8,.6,-.6,.8)*q;
+          float scuff = n2(dirt*3.31+grain.x);
+          float damp = smoothstep(.24,.93,.57*grain.x+.43*scuff-.08);
+          vec3 soil = mix(vec3(.48,.392,.281), vec3(.32,.25,.195),damp);
+          float dust = (n2(dirt*28.+scuff)-.5)*(1.-smoothstep(.018,.06,span));
+          soil *= .92+.18*(n2(q*8.+scuff)-.5)+.46*grit+.47*dust+.15*stepPath;
+          float stone = smoothstep(.68,.8,scuff+.39*dust);
+          soil = mix(soil,vec3(.55,.49,.423),stone*detail*.53);
+          if (shoulder > 0.) {
+            float scuffed = abs(verge-3.7-.41*sin(q.y*.4)-.46*(grain.y-.5));
+            float printK = smoothstep(.27,.65,grain.x+.23*grit);
+            soil = mix(soil, vec3(.57,.47,.34), .33+.13*grain.y);
+            soil *= 1.-.18*(1.-smoothstep(.045,.31,scuffed))*closeUp*printK;
+            bareSoil *= smoothstep(.055,.51,shoulder+.47*grit);
+          }
+          grass = mix(grass,soil,bareSoil);
+        }`)
       .replace('vec3 earth =', 'cob *= 1.-.24*rut; vec3 earth = (1.-.24*rut)*');
     mat.needsUpdate = true;
   });

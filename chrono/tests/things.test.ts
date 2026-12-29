@@ -261,8 +261,8 @@ describe('the man one can walk up to: of the front rank, by the thing\'s place, 
   it('in a column: a man of its first rank, two files from its edge; other formations: their first man', () => {
     const men = frontMen('column', 417, g, 0);
     expect(men.length).toBeGreaterThan(0);
-    for (const n of men) { expect(n).toBeGreaterThanOrEqual(2); expect(n).toBeLessThan(22); expect(slotOf('column', n, 0.5, 417, g as never).rank).toBe(0); expect(slotOf('column', n, 0.5, 417, g as never).z).toBeLessThan(0.2); }
-    expect(frontMen('column', 417, g, 99)).toEqual([21, 2]);
+    for (const n of men) { /* L-101: numbered file by file, three men to a file, as in the line */ expect(n / 3).toBeGreaterThanOrEqual(2); expect(n / 3).toBeLessThan(22); expect(slotOf('column', n, 0.5, 417, g as never).rank).toBe(0); expect(slotOf('column', n, 0.5, 417, g as never).z).toBeLessThan(0.2); }
+    expect(frontMen('column', 417, g, 99)).toEqual([21 * 3, 2 * 3]);
     for (const form of ['open', 'march', 'team', 'crew', 'escort'] as const) expect(frontMen(form, 60, g, 3), form).toEqual([0]);
   });
 });

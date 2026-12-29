@@ -1,0 +1,132 @@
+[
+ {
+  "file": "free-gallop.jpg",
+  "view": "gallop",
+  "t": 0.39,
+  "info": [
+   1373274,
+   32,
+   25
+  ]
+ },
+ {
+  "file": "free-camp.jpg",
+  "view": "camp",
+  "t": 2.14,
+  "info": [
+   1891767,
+   41,
+   25
+  ]
+ },
+ {
+  "file": "free-hollow.jpg",
+  "view": "hollow",
+  "t": 3.58,
+  "info": [
+   997251,
+   26,
+   25
+  ]
+ },
+ {
+  "file": "free-field.jpg",
+  "view": "field",
+  "t": 1.55,
+  "info": [
+   1653722,
+   38,
+   25
+  ]
+ },
+ {
+  "file": "free-field-2.jpg",
+  "view": "field",
+  "t": 0.16,
+  "info": [
+   1562375,
+   35,
+   25
+  ]
+ },
+ {
+  "file": "free-road.jpg",
+  "view": "road",
+  "t": 2.71,
+  "info": [
+   1021683,
+   20,
+   25
+  ]
+ },
+ {
+  "file": "free-out.jpg",
+  "view": "road",
+  "t": 4.39,
+  "info": [
+   1007063,
+   20,
+   25
+  ]
+ },
+ {
+  "file": "free-halt.jpg",
+  "view": "halt",
+  "t": 3,
+  "info": [
+   1833463,
+   42,
+   25
+  ]
+ },
+ {
+  "file": "free-up.jpg",
+  "view": "halt",
+  "t": 5.97,
+  "info": [
+   1693964,
+   33,
+   25
+  ]
+ },
+ {
+  "file": "free-sentry.jpg",
+  "view": "sentry",
+  "t": 2.42,
+  "info": [
+   1543737,
+   33,
+   25
+  ]
+ },
+ {
+  "file": "free-listen.jpg",
+  "view": "listen",
+  "t": 3.75,
+  "info": [
+   1317617,
+   32,
+   25
+  ]
+ },
+ {
+  "file": "free-sleep.jpg",
+  "view": "sleep",
+  "t": 2.23,
+  "info": [
+   1553585,
+   35,
+   25
+  ]
+ },
+ {
+  "file": "free-main.jpg",
+  "view": "main",
+  "t": 2,
+  "info": [
+   1705072,
+   31,
+   25
+  ]
+ }
+]

@@ -1,0 +1,894 @@
+{
+ "id": "armies-1812-demography",
+ "date": "2026-12-29",
+ "note": "Доли для лиц, роста, строя и чувств людей 1812 года. Человеческая версия: briefs/demografiya-armij-1812.md в папке проекта. Доли внешности не выводятся из народности.",
+ "read_legend": {
+  "page_image": "прочитано на снимке страницы",
+  "page_text": "прочитано в распознанном тексте страницы",
+  "research": "взято из исследования или пересказа",
+  "reconstruction": "наша реконструкция, на экране так и подписывать"
+ },
+ "sources": {
+  "tselorungo-2017": {
+   "title": "Целорунго Д. Г. Офицеры и солдаты российской армии эпохи Отечественной войны 1812 года. Бородино, 2017",
+   "url": "https://www.borodino.ru/wp-content/uploads/2018/02/BORODINO-Monografiya-2017-Text_210917_print.pdf"
+  },
+  "tselorungo-db": {
+   "title": "Целорунго Д. Г. База данных «Солдаты и офицеры российской армии — участники Бородинского сражения»",
+   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/4_Celorungo.pdf"
+  },
+  "finland-1906": {
+   "title": "История лейб-гвардии Финляндского полка, ч. 1, 1906",
+   "url": "https://archive.org/details/istorijalejbgvardiifinljandskagopolka130"
+  },
+  "viskovatov-10": {
+   "title": "Историческое описание одежды и вооружения российских войск, ч. 10, 1900",
+   "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12"
+  },
+  "dvinsk": {
+   "title": "История 91-го пехотного Двинского полка",
+   "url": "https://archive.org/details/godunovviistorija91gopehotnogodvinsko72"
+  },
+  "ustav-1797": {
+   "title": "Воинский устав о полевой пехотной службе (1797), гл. 3",
+   "url": "https://archive.org/details/egoimperatorskagovelichestvavoinskijusta45"
+  },
+  "bardin-1813": {
+   "title": "Bardin, Mémorial de l'officier d'infanterie, 1813",
+   "url": "https://archive.org/details/bub_gb_BmAOAAAAQAAJ"
+  },
+  "reglement-1791": {
+   "title": "Règlement concernant l'exercice et les manœuvres de l'infanterie, 1791 (изд. 1821)",
+   "url": "https://archive.org/details/rglementconcer12fran"
+  },
+  "legislation-1812": {
+   "title": "Législation militaire, 1812",
+   "url": "https://archive.org/details/bub_gb_4yo-AAAAIAAJ"
+  },
+  "legislation-2": {
+   "title": "Législation militaire, t. 2, № 398",
+   "url": "https://archive.org/details/lgislationmilit02armgoog"
+  },
+  "morvan-1904": {
+   "title": "Morvan, Le soldat impérial, t. 1, 1904",
+   "url": "https://archive.org/details/lesoldatimpria01morvuoft"
+  },
+  "callister-2023": {
+   "title": "Callister, 24.01.2023, полковые книги дивизии 1815 года",
+   "url": "https://militaryhistorynow.com"
+  },
+  "boudin-1863": {
+   "title": "Boudin, Journal de la Société statistique de Paris, 1863"
+  },
+  "chambray-1824": {
+   "title": "Chambray, Geschichte des Feldzugs gegen Rußland 1812, 1824",
+   "url": "https://archive.org/details/10409500bsb"
+  },
+  "zemtsov-2002": {
+   "title": "Земцов В. Н. Великая армия Наполеона в Бородинском сражении, автореферат, 2002",
+   "url": "https://elar.urfu.ru/bitstream/10995/556/1/urgu0080s.pdf"
+  },
+  "butenko": {
+   "title": "Бутенко В. А. Военные силы Наполеона // Отечественная война и русское общество, т. 3",
+   "url": "http://www.museum.ru/1812/library/sitin/book3_03.html"
+  },
+  "spillmann-1979": {
+   "title": "Spillmann, Les auxiliaires de l'Armée d'Orient, Revue du Souvenir Napoléonien № 304, 1979 (по Brunon)",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/les-auxiliaires-de-larmee-dorient-1798-1801-les-egyptiens-et-les-syriens-dans-la-grande-armee/"
+  },
+  "napoleon-series": {
+   "title": "napoleon-series.org: Dutch motivation in 1812; Gärtner, 2010 (7-й неаполитанский полк)",
+   "url": "https://www.napoleon-series.org"
+  },
+  "rakhimov": {
+   "title": "Рахимов Р. Н. 1-й Башкирский полк",
+   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/23_Rahimov.pdf"
+  },
+  "artamonov": {
+   "title": "Артамонов В. А. Войско Польское и нашествие Наполеона на Россию",
+   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/23_Artamonov.pdf"
+  },
+  "radozhitsky-1835": {
+   "title": "Радожицкий И. Т. Походные записки артиллериста, ч. 1, 1835",
+   "url": "https://archive.org/details/pohodnyezapiskiartilleristas1812po1816go34",
+   "leaf_offset": 3
+  },
+  "norov-1903": {
+   "title": "Норов А. С. Война и мир (1805–1812), изд. 1903",
+   "url": "https://archive.org/details/voinaimir1805181008800",
+   "leaf_offset": 1
+  },
+  "lyubenkov-1837": {
+   "title": "Любенков Н. Рассказ артиллериста о деле Бородинском, 1837",
+   "url": "https://archive.org/details/rasskazartilleristaodeleborodinskom3",
+   "leaf_offset": 0
+  },
+  "meerheimb-1860": {
+   "title": "Meerheimb, Erlebnisse eines Veteranen der großen Armee, 1860",
+   "url": "https://archive.org/details/10406599bsb",
+   "leaf_offset": 17
+  },
+  "brandt-1877": {
+   "title": "Brandt, Souvenirs d'un officier polonais, 1877",
+   "url": "https://archive.org/details/souvenirsdunoff00brangoog",
+   "leaf_offset": 12
+  },
+  "segur-1826": {
+   "title": "Ségur, Histoire de Napoléon et de la grande-armée pendant l'année 1812, t. 1, 1826",
+   "url": "https://archive.org/details/histoiredenapol01sg"
+  },
+  "vionnet-1899": {
+   "title": "Vionnet de Maringoné, Campagnes de Russie et de Saxe, 1899",
+   "url": "https://archive.org/details/campagnesderuss00marigoog",
+   "leaf_offset": 28
+  },
+  "labaume-1814": {
+   "title": "Labaume, Relation circonstanciée de la campagne de Russie, 1814",
+   "url": "https://archive.org/details/relationcircons00laba"
+  }
+ },
+ "russia": {
+  "height": {
+   "privates": {
+    "value": [
+     {
+      "from_cm": 142,
+      "to_cm": 143,
+      "pct": 0
+     },
+     {
+      "from_cm": 144,
+      "to_cm": 155,
+      "pct": 6.3
+     },
+     {
+      "from_cm": 156,
+      "to_cm": 160,
+      "pct": 20.5
+     },
+     {
+      "from_cm": 161,
+      "to_cm": 165,
+      "pct": 30.5
+     },
+     {
+      "from_cm": 166,
+      "to_cm": 170,
+      "pct": 21.5
+     },
+     {
+      "from_cm": 171,
+      "to_cm": 175,
+      "pct": 16.9
+     },
+     {
+      "from_cm": 176,
+      "to_cm": 180,
+      "pct": 3.4
+     },
+     {
+      "from_cm": 181,
+      "to_cm": 195,
+      "pct": 0.9
+     }
+    ],
+    "source": "tselorungo-2017",
+    "pages": "176, табл. 49",
+    "read": "page_image",
+    "mean_cm": 165,
+    "n": 1022
+   },
+   "recruits": {
+    "value": [
+     {
+      "from_cm": 142,
+      "to_cm": 143,
+      "pct": 0.6
+     },
+     {
+      "from_cm": 144,
+      "to_cm": 155,
+      "pct": 22.3
+     },
+     {
+      "from_cm": 156,
+      "to_cm": 160,
+      "pct": 30.1
+     },
+     {
+      "from_cm": 161,
+      "to_cm": 165,
+      "pct": 24.8
+     },
+     {
+      "from_cm": 166,
+      "to_cm": 170,
+      "pct": 13.5
+     },
+     {
+      "from_cm": 171,
+      "to_cm": 175,
+      "pct": 6.6
+     },
+     {
+      "from_cm": 176,
+      "to_cm": 180,
+      "pct": 1.9
+     },
+     {
+      "from_cm": 181,
+      "to_cm": 195,
+      "pct": 0.2
+     }
+    ],
+    "source": "tselorungo-2017",
+    "pages": "176, табл. 49",
+    "read": "page_image",
+    "mean_cm": 162,
+    "n": 1254
+   },
+   "generator": {
+    "read": "reconstruction",
+    "privates": {
+     "mean": 164.7,
+     "sd": 6.7
+    },
+    "recruits": {
+     "mean": 160.4,
+     "sd": 7.1
+    },
+    "grenadiers": {
+     "mean": 170,
+     "sd": 5
+    },
+    "strelki": {
+     "mean": 160,
+     "sd": 4
+    },
+    "jaegers": {
+     "mean": 161,
+     "sd": 5
+    },
+    "guard_infantry": {
+     "mean": 176,
+     "sd": 5
+    }
+   },
+   "guard_rule": {
+    "value": {
+     "min_cm": 184.5,
+     "max_cm": 195.6
+    },
+    "source": "finland-1906",
+    "pages": "146",
+    "read": "page_image",
+    "note": "предписание, не замер"
+   }
+  },
+  "age": {
+   "bands": [
+    "14-18",
+    "19-20",
+    "21-25",
+    "26-30",
+    "31-35",
+    "36-40",
+    "41-45",
+    "46+"
+   ],
+   "privates_pct": [
+    7,
+    8,
+    27,
+    23,
+    14,
+    9,
+    6,
+    7.4
+   ],
+   "recruits_pct": [
+    3.9,
+    42,
+    31.7,
+    11.8,
+    5.8,
+    4.1,
+    0.6,
+    0.2
+   ],
+   "nco_pct": [
+    0.1,
+    1.2,
+    12,
+    23.8,
+    27.6,
+    21.1,
+    9.2,
+    5
+   ],
+   "mean": {
+    "privates": 29,
+    "recruits": 23,
+    "nco": 35
+   },
+   "source": "tselorungo-2017",
+   "pages": "184–185, табл. 54",
+   "read": "page_image",
+   "note": "сумма последних строк в книге округлена; одна клетка у унтер-офицеров, видимо, опечатка (0,8)"
+  },
+  "recruits_share_infantry": {
+   "value": 0.25,
+   "source": "tselorungo-db",
+   "pages": "1",
+   "read": "page_image"
+  },
+  "complexion_privates_pct": {
+   "value": {
+    "fair_clear": 63.4,
+    "swarthy": 15.2,
+    "pockmarked": 12.6,
+    "round_face": 4.1,
+    "long_face": 2.7,
+    "other": 2.0
+   },
+   "source": "tselorungo-2017",
+   "pages": "177, табл. 50",
+   "read": "page_image",
+   "n": 1147,
+   "recruits_pockmarked": 15.3
+  },
+  "eyes_privates_pct": {
+   "value": {
+    "grey": 70.2,
+    "brown": 22.9,
+    "yellowish": 3.5,
+    "blue": 0.9,
+    "black": 0.8,
+    "other": 1.6
+   },
+   "source": "tselorungo-2017",
+   "pages": "179, табл. 52",
+   "read": "page_image",
+   "n": 991,
+   "recruits_blue": 10.1
+  },
+  "hair_privates_pct": {
+   "value": {
+    "rusy": 38,
+    "dark_rusy": 27.9,
+    "light_rusy": 23.2,
+    "black": 9.5,
+    "red": 0.9,
+    "other": 0.5
+   },
+   "source": "tselorungo-2017",
+   "pages": "180, табл. 53",
+   "read": "page_image",
+   "n": 1000
+  },
+  "nose_privates_pct": {
+   "value": {
+    "medium": 53.2,
+    "sharp": 16.8,
+    "straight": 11.3,
+    "long": 9,
+    "wide": 2.5,
+    "other": 7.2
+   },
+   "source": "tselorungo-2017",
+   "pages": "178, табл. 51",
+   "read": "page_image",
+   "n": 631
+  },
+  "birthplace_pct": {
+   "value": {
+    "great_russian": [
+     78.2,
+     69,
+     47.6
+    ],
+    "little_russian_sloboda": [
+     10.2,
+     21.5,
+     24
+    ],
+    "belarusian": [
+     7.7,
+     3.3,
+     9.1
+    ],
+    "baltic": [
+     2.7,
+     0.9,
+     7.1
+    ],
+    "new_russia": [
+     0.7,
+     4.2,
+     5
+    ],
+    "vilna": [
+     0.6,
+     1,
+     3.6
+    ],
+    "abroad_caucasus": [
+     0,
+     0.3,
+     3.6
+    ]
+   },
+   "source": "tselorungo-2017",
+   "pages": "93, табл. 12",
+   "read": "page_image",
+   "columns": [
+    "privates",
+    "nco",
+    "officers"
+   ],
+   "note": "место рождения, не народность"
+  },
+  "minorities_share_privates_pct": {
+   "value": 2.0,
+   "source": "tselorungo-2017",
+   "pages": "89, табл. 10",
+   "read": "page_image"
+  },
+  "moustache_share": {
+   "read": "reconstruction",
+   "grenadiers_nco": 0.9,
+   "privates_over_22": 0.6,
+   "recruits": 0.15,
+   "infantry_officers": 0,
+   "evidence": [
+    {
+     "value": "фабра для усов в ранце с 14 июля 1808",
+     "source": "viskovatov-10",
+     "pages": "210–211",
+     "read": "page_image"
+    },
+    {
+     "value": "усы всем офицерам дозволены в июне 1832",
+     "source": "dvinsk",
+     "pages": "198",
+     "read": "page_text"
+    }
+   ]
+  },
+  "deeds_borodino": {
+   "value": {
+    "example": 604,
+    "attack": 219,
+    "saved_officer": 171,
+    "repelled_attack": 122,
+    "volunteer_skirmisher": 108,
+    "bayonet_attack": 101,
+    "rallied_comrades": 70,
+    "saved_gun": 36
+   },
+   "source": "tselorungo-2017",
+   "pages": "236, табл. 77",
+   "read": "page_image",
+   "n_soldiers": 1098
+  }
+ },
+ "france": {
+  "height": {
+   "line_mean_cm": {
+    "value": 165,
+    "source": "tselorungo-2017",
+    "pages": "177",
+    "read": "page_image"
+   },
+   "light_mean_cm": {
+    "value": 162,
+    "source": "tselorungo-2017",
+    "pages": "177",
+    "read": "page_image"
+   },
+   "check_1815": {
+    "value": {
+     "mean": 163.6,
+     "median": 164,
+     "n": 7352
+    },
+    "source": "callister-2023",
+    "pages": "",
+    "read": "research"
+   },
+   "voltigeurs_max_cm": {
+    "value": 159.8,
+    "source": "legislation-1812",
+    "pages": "л. 34, 37",
+    "read": "page_text"
+   },
+   "generator": {
+    "read": "reconstruction",
+    "fusiliers": {
+     "mean": 164.5,
+     "sd": 6
+    },
+    "grenadiers": {
+     "mean": 171,
+     "sd": 5
+    },
+    "voltigeurs": {
+     "mean": 157,
+     "sd": 4
+    }
+   }
+  },
+  "age": {
+   "privates_mean": {
+    "value": "22–23",
+    "source": "tselorungo-2017",
+    "pages": "184",
+    "read": "page_image"
+   },
+   "conscripts_mean": {
+    "value": 20.5,
+    "source": "tselorungo-2017",
+    "pages": "184",
+    "read": "page_image"
+   }
+  },
+  "service_years": {
+   "value": {
+    "infantry": 2.4,
+    "cavalry": "3,2–3,4",
+    "artillery": 3.6
+   },
+   "source": "tselorungo-2017",
+   "pages": "185",
+   "read": "page_image"
+  },
+  "appearance_pct": {
+   "read": "reconstruction",
+   "note": "сводных процентов по полковым книгам не нашли",
+   "hair": {
+    "chestnut": 60,
+    "dark": 27,
+    "fair": 12,
+    "red": 1
+   },
+   "eyes": {
+    "brown": 45,
+    "grey": 28,
+    "blue": 27
+   },
+   "pockmarked": 12,
+   "allies": "та же палитра для всех европейских частей: отличать мундиром, а не чертами"
+  },
+  "moustache_share": {
+   "read": "reconstruction",
+   "grenadiers": 0.95,
+   "voltigeurs": 0.3,
+   "fusiliers": 0.05,
+   "evidence": [
+    {
+     "value": "Les seuls grenadiers porteront des moustaches",
+     "source": "bardin-1813",
+     "pages": "156",
+     "read": "page_image"
+    },
+    {
+     "value": "правило часто нарушали",
+     "source": "morvan-1904",
+     "pages": "181–182",
+     "read": "page_text"
+    }
+   ]
+  },
+  "strength_1812_09_02": {
+   "value": {
+    "guard": [
+     13932,
+     4930
+    ],
+    "I": [
+     36402,
+     null
+    ],
+    "III": [
+     10314,
+     null
+    ],
+    "IV": [
+     20063,
+     3465
+    ],
+    "V": [
+     8430,
+     1638
+    ],
+    "VIII": [
+     7932,
+     936
+    ],
+    "reserve_cavalry_with_I_III": [
+     null,
+     18456
+    ]
+   },
+   "source": "chambray-1824",
+   "pages": "214",
+   "read": "page_image",
+   "columns": [
+    "infantry_artillery",
+    "cavalry"
+   ]
+  },
+  "non_french_share": {
+   "value": {
+    "infantry_battalions": 0.397,
+    "cavalry_squadrons": 0.513
+   },
+   "source": "zemtsov-2002",
+   "pages": "21",
+   "read": "research"
+  },
+  "corps_peoples": {
+   "source": "butenko",
+   "read": "research",
+   "III": [
+    "французы",
+    "вюртембержцы",
+    "португальцы",
+    "иллирийцы"
+   ],
+   "IV": [
+    "французы",
+    "итальянцы",
+    "хорваты",
+    "далматинцы",
+    "испанцы"
+   ],
+   "V": [
+    "поляки"
+   ],
+   "VIII": [
+    "вестфальцы"
+   ]
+  },
+  "mamelukes": {
+   "value": {
+    "number_at_borodino": null,
+    "march_1813_kept": 55,
+    "from_abyssinia_darfur_in_first_267": 17
+   },
+   "source": "spillmann-1979",
+   "pages": "",
+   "read": "research",
+   "place": "резерв гвардии у ставки Наполеона"
+  }
+ },
+ "line_order": {
+  "ranks_by_height": {
+   "value": [
+    "tallest",
+    "shortest",
+    "middle"
+   ],
+   "source": "finland-1906",
+   "pages": "154",
+   "read": "page_text",
+   "also": {
+    "source": "reglement-1791",
+    "pages": "3",
+    "read": "page_text"
+   },
+   "note": "первая, вторая, третья шеренга; рост убывает справа налево"
+  },
+  "russian_nco": {
+   "value": "рослые унтер-офицеры в первой шеренге на правых флангах взводов, один на левом фланге, прочие позади; фельдфебель на правом фланге 4-го взвода",
+   "source": "ustav-1797",
+   "pages": "гл. 3",
+   "read": "page_text"
+  },
+  "french_nco": {
+   "value": "капитан справа в первой шеренге, сержанты позади, капралы на флангах взводов",
+   "source": "reglement-1791",
+   "pages": "3",
+   "read": "page_text"
+  },
+  "after_losses": {
+   "value": "убылые ряды передних тотчас заступались задними: порядок роста ломается",
+   "source": "radozhitsky-1835",
+   "pages": "152",
+   "read": "page_text"
+  }
+ },
+ "emotions": [
+  {
+   "when": "1812-08-17 вечер, Смоленск",
+   "side": "russia",
+   "who": "солдаты",
+   "witness_says": "«печаль на лицах русских солдат»",
+   "face_and_body": "взгляд вниз, рты закрыты",
+   "face_read": "reconstruction",
+   "source": "radozhitsky-1835",
+   "pages": "114",
+   "read": "page_text"
+  },
+  {
+   "when": "начало сентября, после приезда Кутузова",
+   "side": "russia",
+   "who": "бивуаки",
+   "witness_says": "«песни и музыка, чего давно не бывало»",
+   "face_and_body": "оживление, улыбки у костров",
+   "face_read": "reconstruction",
+   "source": "radozhitsky-1835",
+   "pages": "134",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-06/07 ночь",
+   "side": "coalition",
+   "who": "польская пехота",
+   "witness_says": "не спят, ходят у костров, как блуждающие тени",
+   "face_and_body": "ссутулены, смотрят в огонь",
+   "face_read": "reconstruction",
+   "source": "brandt-1877",
+   "pages": "273",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-07 рассвет",
+   "side": "russia",
+   "who": "гвардейская артиллерия",
+   "witness_says": "водка в крышке манерки: «день долог»",
+   "face_and_body": "спокойная деловитость",
+   "face_read": "reconstruction",
+   "source": "norov-1903",
+   "pages": "45",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-07 первые ядра",
+   "side": "russia",
+   "who": "новички",
+   "witness_says": "кланяются ядрам, старые бойцы велят не кланяться",
+   "face_and_body": "голова в плечи, потом неловкая гордость",
+   "face_read": "reconstruction",
+   "source": "norov-1903",
+   "pages": "45",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-07 ожидание под огнём",
+   "side": "russia",
+   "who": "драгуны, артиллеристы",
+   "witness_says": "«почти каждый солдат провожает ядро глазами»",
+   "face_and_body": "глаза следуют за ядром, челюсть сжата",
+   "face_read": "reconstruction",
+   "source": "radozhitsky-1835",
+   "pages": "153",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-07 утро, перед Семёновским",
+   "side": "coalition",
+   "who": "саксонские кирасиры",
+   "witness_says": "безмолвно следующий занимает место упавшего",
+   "face_and_body": "неподвижное лицо, взгляд вперёд",
+   "face_read": "reconstruction",
+   "source": "meerheimb-1860",
+   "pages": "85",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-08-19 Лубино, атака",
+   "side": "russia",
+   "who": "гренадеры",
+   "witness_says": "«с бледными лицами шли скорым шагом»",
+   "face_and_body": "бледность, рот сжат, ружьё наперевес",
+   "face_read": "reconstruction",
+   "source": "radozhitsky-1835",
+   "pages": "121",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-08-19 Лубино, отход",
+   "side": "russia",
+   "who": "егеря",
+   "witness_says": "офицера не слушают, на окрик генералов встают",
+   "face_and_body": "оглядываются, пригнулись, потом стыд",
+   "face_read": "reconstruction",
+   "source": "radozhitsky-1835",
+   "pages": "121",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-07 около 14–15, штурм батареи",
+   "side": "coalition",
+   "who": "штурмующие",
+   "witness_says": "страшный крик тысяч грудей, ночь от пыли",
+   "face_and_body": "рты открыты, глаза прищурены",
+   "face_read": "reconstruction",
+   "source": "brandt-1877",
+   "pages": "276",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-07 после полудня, у орудий",
+   "side": "russia",
+   "who": "гвардейская артиллерия",
+   "witness_says": "«гораздо веселее под этим сильным огнём, чем в резерве»",
+   "face_and_body": "короткая улыбка, быстрые руки",
+   "face_read": "reconstruction",
+   "source": "norov-1903",
+   "pages": "55",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-07 весть о гибели брата",
+   "side": "coalition",
+   "who": "обер-шталмейстер Коленкур",
+   "witness_says": "слёзы молча текли по лицу",
+   "face_and_body": "лицо не морщится",
+   "face_read": "reconstruction",
+   "source": "segur-1826",
+   "pages": "398–399",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-07 вечер",
+   "side": "russia",
+   "who": "армейская артиллерия",
+   "witness_says": "«лица наши в пыли, закоптелые пороховым дымом, уста засохли»; обнялись",
+   "face_and_body": "светлые борозды от пота, сухие губы",
+   "face_read": "reconstruction",
+   "source": "lyubenkov-1837",
+   "pages": "51",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-09-08",
+   "side": "coalition",
+   "who": "французские полки",
+   "witness_says": "молчаливые бивуаки, ни песен, ни рассказов, гордый вид у знамени",
+   "face_and_body": "пустой взгляд, прямая спина",
+   "face_read": "reconstruction",
+   "source": "segur-1826",
+   "pages": "407",
+   "read": "page_image"
+  },
+  {
+   "when": "1812-12, перед Вильной",
+   "side": "coalition",
+   "who": "остатки армии",
+   "witness_says": "волосы и борода в ледышках, лица черны от дыма, смотрят пристально и молча",
+   "face_and_body": "взгляд сквозь людей, волочат ноги",
+   "face_read": "reconstruction",
+   "source": "vionnet-1899",
+   "pages": "75",
+   "read": "page_image"
+  }
+ ],
+ "line_under_fire_share": {
+  "read": "reconstruction",
+  "still": 0.6,
+  "follow_ball": 0.2,
+  "whisper_or_cross": 0.1,
+  "look_at_neighbour_or_officer": 0.1
+ },
+ "do_not_draw": [
+  "всех рослых и одинаковых",
+  "усы у русских пехотных офицеров",
+  "бороды в строю, кроме казаков, ополчения и сапёров",
+  "косы и пудру у линейных полков",
+  "7-й неаполитанский полк при Бородине (стоял в Данциге)",
+  "швейцарские полки при Бородине (шли во II корпусе)",
+  "башкир у флешей и в рейде Платова",
+  "«типы» народов и карикатуру на противника",
+  "кровь и раны на лице в уроке",
+  "обморожение и лохмотья в сентябре"
+ ],
+ "not_found": [
+  "замеры роста русских гренадер, егерей и гвардии",
+  "проценты внешности и оспин у французов и союзников",
+  "число мамлюков 7 сентября 1812",
+  "приказ, кому из русских пехотинцев носить усы",
+  "документ о людях с африканскими корнями в русском строю при Бородине"
+ ]
+}

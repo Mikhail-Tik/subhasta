@@ -4,6 +4,14 @@
 .rm button,.rm select,.rm a,.rm input,.rm summary,.rm-sheet,.rm-mark{pointer-events:auto}
 /* the arrival: the haze the eye comes down out of, over everything, letting the hand through; the titles come in as it lands */
 .rm-haze{position:absolute;inset:0;z-index:4;pointer-events:none;will-change:opacity}
+/* Z-7. Leave the loading sky opaque until the first draw. Once a view
+   exists, keep the haze behind the words and let the landscape show
+   through its edges. The existing descent still fades the whole title. */
+.rm-host[data-arrival] > canvas[data-frame] ~ .rm-haze{
+  --opening:radial-gradient(ellipse max(71vw,1050px) max(65vh,412px) at 50% 46%,
+    rgba(0,0,0,.92),rgba(0,0,0,.82) 27%,rgba(0,0,0,.48) 58%,rgba(0,0,0,.23) 88%,rgba(0,0,0,.16));
+  -webkit-mask-image:var(--opening);mask-image:var(--opening)}
+.rm-haze-card{text-shadow:0 0 .6px currentColor}
 .rm-head,.rm-quest,.rm-bar{transition:opacity .9s ease,translate .9s ease}
 .rm-host[data-arriving] .rm-head,.rm-host[data-arriving] .rm-quest{opacity:0;translate:0 8px}
 .rm-host[data-arriving] .rm-bar{opacity:0}
@@ -27,7 +35,9 @@
 .rm[data-lens=society] .rm-mark{border-color:rgba(200,62,43,.55)}
 .rm[data-lens=art] .rm-mark{border-color:rgba(242,236,225,.6)}
 .rm-quest{position:absolute;top:max(84px,calc(env(safe-area-inset-top) + 76px));right:max(22px,env(safe-area-inset-right));width:min(320px,34vw);
-  padding:10px 14px;border-left:1px solid var(--gold);background:linear-gradient(90deg,rgba(7,9,13,.5),rgba(7,9,13,0))}
+  padding:10px 14px;border-left:1px solid var(--gold);border-radius:0 6px 6px 0;
+  /* Z-7. Keep ink under the last word too, even against white midday sky. */
+  background:linear-gradient(100deg,rgba(9,12,18,.79),rgba(9,12,18,.69));text-shadow:0 1px 2px rgba(7,9,13,.85)}
 .rm-quest p{margin:0}
 .rm-quest-line{margin-top:4px!important;font:500 16px/1.3 var(--serif,Georgia,serif)}
 .rm-quest-was{margin-top:6px!important;font-size:12.5px;color:rgba(242,236,225,.7)}
@@ -220,7 +230,7 @@
 
 /* A-20: over a light wall (Цюрих 1917, Шпигельгассе) the hero's line and the date over the title read faint: a step more ink */
 .rm-head .rm-person{color:rgba(242,236,225,.86)}
-.rm-head .rm-kick{color:rgba(242,236,225,.8)}
+.rm-head .rm-kick,.rm-quest .rm-kick,.rm-quest .rm-quest-was{color:rgba(242,236,225,.95)}
 /* A-28: over a clear sky (Поклонная), an overcast one (Петровский) or evening leaves (улица Филей) the lede and the hero's line under
    the title were lost in the light: each line of the small text gets a soft shade of its own, an ellipse that fades to nothing at its
    ends, so the words stand out over any light and the picture round them is not darkened (no band, no cloud: A-4, A-9) */
@@ -228,6 +238,6 @@
    under the whole block instead, wider than its longest line and higher than its lines, fading to nothing with no edge to see */
 .rm-head .rm-ink{background:none}
 .rm-head::before{top:-70px;bottom:-64px;left:-120px;right:-150px;-webkit-mask-image:none;mask-image:none;
-  background:radial-gradient(farthest-side at 42% 50%,rgba(7,9,13,.5),rgba(7,9,13,.44) 34%,rgba(7,9,13,.3) 56%,rgba(7,9,13,.14) 76%,rgba(7,9,13,.04) 90%,rgba(7,9,13,0))}
+  background:radial-gradient(farthest-side at 42% 50%,rgba(7,9,13,.63),rgba(7,9,13,.59) 36%,rgba(7,9,13,.46) 60%,rgba(7,9,13,.2) 77%,rgba(7,9,13,.05) 90%,rgba(7,9,13,0))}
 .rm-head .rm-lede{line-height:1.42;font-weight:500;color:rgba(242,236,225,.93)}
 .rm-head .rm-person{color:rgba(242,236,225,.95);font-weight:600}
