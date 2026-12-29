@@ -4,9 +4,10 @@ import { dream } from './dream';
 import { NIGHT, LOOKS, lids, lookAt, smooth, type Look } from './hours';
 import { lens } from './lens';
 import { portions } from './load';
+import { rendered, sound } from './sound';
 
 /* «Менделеев, 1869»: the dream of the table, `#mendeleev-son`. One thought a line, over the picture. */
-declare global { interface Window { __men?: { frame(t: number): void; camera: T.PerspectiveCamera; eye: { yaw: number; pitch: number }; lens: ReturnType<typeof lens> } } }
+declare global { interface Window { __men?: { rendered: typeof rendered; frame(t: number): void; camera: T.PerspectiveCamera; eye: { yaw: number; pitch: number }; lens: ReturnType<typeof lens> } } }
 export async function mendeleev(host: HTMLElement): Promise<{ leave(): void }> {
   const off = new AbortController(), signal = off.signal, asked = new URLSearchParams(location.search);
   const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
@@ -34,11 +35,13 @@ export async function mendeleev(host: HTMLElement): Promise<{ leave(): void }> {
     lookAt(t, look); const jolt = world.step(t), tall = tallOne(), up = tall ? smooth(NIGHT.opens + 1, NIGHT.stands, t) : 0;
     camera.position.set(look.x * (1 - .5 * up), look.y + .62 * up + .010 * Math.sin(t * 1.35) + jolt, look.z + 1.0 * up); camera.rotation.set(look.pitch - .13 * up + eye.pitch + jolt * .3, look.yaw * (1 - .7 * up) + eye.yaw, look.roll, 'YXZ');
     const fov = tall ? look.fov * 1.32 : look.fov; if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); } camera.updateMatrixWorld();
-    world.cloth.uniforms.eye.value.copy(camera.position); view.time.value = t; view.focus.value = look.focus + .9 * up; view.soft.value = look.soft; view.lids.value = lids(t); view.halo.value = .10 + .9 * smooth(6.0, 8.0, t) * (1 - smooth(NIGHT.opens + .6, NIGHT.stands, t));
-    const said = smooth(NIGHT.stands - 2.0, NIGHT.stands - 1.2, t) * (1 - smooth(NIGHT.stands + 4.6, NIGHT.stands + 5.4, t)); if (Math.abs(+line.style.opacity - said) > .004) line.style.opacity = said.toFixed(3);
+    world.cloth.uniforms.eye.value.copy(camera.position); { const c = Math.cos(camera.rotation.x); world.cloth.uniforms.ahead.value.set(-Math.sin(camera.rotation.y) * c, -Math.cos(camera.rotation.y) * c); } view.time.value = t; view.focus.value = look.focus + .9 * up; view.soft.value = look.soft; view.lids.value = lids(t); view.halo.value = .10 + .9 * smooth(6.0, 8.0, t) * (1 - smooth(NIGHT.opens + .6, NIGHT.stands, t));
+    const said = smooth(NIGHT.stands - 2.0, NIGHT.stands - 1.2, t) * (1 - smooth(NIGHT.stands + 2.0, NIGHT.stands + 2.6, t)); if (Math.abs(+line.style.opacity - said) > .004) line.style.opacity = said.toFixed(3);
     view.draw(world.scene);
   };
-  window.__men = { frame(t) { still = true; draw(t); }, camera, eye, lens: view };
-  renderer.setAnimationLoop((now) => { if (still) return; t0 ||= now; draw((now - t0) / 1000); });
-  return { leave() { off.abort('left'); renderer.setAnimationLoop(null); world.dispose(); view.dispose(); renderer.dispose(); renderer.forceContextLoss(); words.remove(); canvas.remove(); delete window.__men; } };
+  window.__men = { rendered, frame(t) { still = true; draw(t); }, camera, eye, lens: view };
+  /* the picture does not wait for the sound: the first touch opens it, and it falls in */
+  const heard = sound(); let film = 0; for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => void heard.wake(() => film), { signal });
+  renderer.setAnimationLoop((now) => { if (still) return; t0 ||= now; film = (now - t0) / 1000; draw(film); });
+  return { leave() { off.abort('left'); renderer.setAnimationLoop(null); heard.stop(); world.dispose(); view.dispose(); renderer.dispose(); renderer.forceContextLoss(); words.remove(); canvas.remove(); delete window.__men; } };
 }

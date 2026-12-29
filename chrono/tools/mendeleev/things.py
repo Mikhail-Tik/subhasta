@@ -92,7 +92,7 @@ def soft(item, size, crust, crust2, fresh, seed):
     apply(o, 'SMOOTH', factor=.6, iterations=9)
     for v in o.data.vertices:
         p = v.co * 9 / max(size) + Vector((seed,) * 3)
-        v.co += v.co.normalized() * fbm(p * .5, 2) * .040 * max(size)
+        v.co += v.co.normalized() * fbm(p * .5, 2) * .020 * max(size)
     X, Y, Z = size
     front, side = (Vector((0, -Y * .27, 0)), Vector((.10, -1, .34)).normalized()), (Vector((X * .36, 0, 0)), Vector((1, -.22, .22)).normalized())
     c, c2, f = srgb(crust), srgb(crust2), srgb(fresh)
@@ -172,14 +172,17 @@ k1, k2 = srgb(0x0c0b0b), srgb(0x2a2624)
 keep('ember', lump(.055, 5, (1.4, .9, .8)), lambda p, n: (mixc(k1, k2, .5 + fbm(p * 70, 4)), .85, 0.))
 
 # ———————————————————————————————— fluor-spar: cubes grown through one another (the element itself no one has seen)
-for i, (s, at, rot, c) in enumerate([(.17, (0, 0, .085), (0, 0, 18), 0x7455c4), (.12, (.105, .035, .055), (8, 14, 40), 0x8d6cd6), (.10, (-.095, .055, .048), (-10, 6, -12), 0x3f9c8a), (.075, (.03, -.115, .036), (4, -9, 62), 0x9f86de), (.055, (-.06, -.09, .027), (0, 0, 30), 0x62ab9b)]):
+GROWN = [(.17, (0, 0, .085), (0, 0, 18), 0x4b2f96), (.12, (.105, .035, .055), (8, 14, 40), 0x5c3fae), (.10, (-.095, .055, .048), (-10, 6, -12), 0x2f7f78), (.075, (.03, -.115, .036), (4, -9, 62), 0x6a4ab8), (.055, (-.06, -.09, .027), (0, 0, 30), 0x4a8f88)]
+for k in range(16):                                    # and the small ones that sit on the large
+    a, q = k * 2.4 + .4, .06 + .10 * R.random(); GROWN.append((.022 + .030 * R.random(), (q * math.cos(a), q * math.sin(a), .012 + (.13 * R.random() if q < .10 else .02)), (R.gauss(0, 16), R.gauss(0, 16), R.random() * 90), R.choice((0x4b2f96, 0x5c3fae, 0x35807a, 0x7a62ad))))
+for i, (s, at, rot, c) in enumerate(GROWN):
     o = body(cube((s, s, s), 0)); apply(o, 'BEVEL', width=s * .014, segments=1); apply(o, 'SUBSURF', subdivision_type='SIMPLE', levels=3, render_levels=3)
     for v in o.data.vertices:
         q = v.co / s                                                    # steps of growth on the faces
         d = max(range(3), key=lambda k: abs(q[k])); t = max(abs(q[k]) for k in range(3) if k != d)
         v.co[d] *= 1 - .012 * (1 if N(Vector((q.x * 4, q.y * 4, q.z * 4 + i))) > .1 else 0)
     place(o, at, rot); col = srgb(c)
-    keep('F', o, lambda p, n, c=col: ([x * (.8 + .5 * N(p * 26)) for x in c], .10, 0.), 'crystal')
+    keep('F', o, lambda p, n, c=col: ([x * (.62 + .9 * abs(math.sin(p.z * 95 + p.x * 40 + 2 * N(p * 14)))) for x in c], .09, 0.), 'crystal')
 
 # ———————————————————————————————— magnesium: a short bar and a curl of ribbon
 o = body(cube((.42, .105, .105), 0)); apply(o, 'BEVEL', width=.014, segments=3); dense(o, .005)

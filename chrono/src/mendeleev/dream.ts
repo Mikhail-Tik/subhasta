@@ -61,8 +61,9 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     const body = new T.Group(), skin: Finish[] = [], at = placeOf(e.sign); let r = .15;
     let slab: { m: T.Object3D; low: number; far: number } | undefined;
     for (const p of all.filter((q) => q.item === e.sign)) {
-      const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 2.6 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .28 : 1), x = new T.Mesh(p.geometry, m);
-      x.castShadow = x.receiveShadow = true; skin.push(m); p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!;
+      const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 1.35 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .55 : 1), x = new T.Mesh(p.geometry, m);
+      x.castShadow = true; x.receiveShadow = e.sign !== 'Li' && e.sign !== 'Na'; skin.push(m);      // soft lumps of few corners would lie in their own shade
+       p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!;
       if (p.kind === 'slab') { const h = new T.Group(); x.position.set(0, -b.min.y, -b.max.z); h.position.set(0, b.min.y, b.max.z); h.add(x); body.add(h); slab = { m: h, low: b.min.y, far: b.max.z }; continue; }
       body.add(x); r = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
     }
@@ -75,7 +76,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const glassy = clear({ tint: 0xbfd2c4, thin: .06, edge: .80 }), stop = clear({ tint: 0xc9d8cc, thin: .16, edge: .7 });
   const bottle = lathe(eased([[0, .012], [.15, .012], [.172, .03], [.172, .30], [.15, .365], [.075, .405], [.066, .43], [.066, .475], [.088, .49], [.088, .505], [.066, .508], [.056, .49], [.056, .43], [.066, .40], [.142, .355], [.162, .30], [.162, .04], [0, .034]]));
   const stopper = lathe(eased([[0, .43], [.050, .43], [.055, .50], [.058, .512], [.088, .530], [.092, .56], [.070, .590], [0, .596]]));
-  const vessel = (sign: string, dx: number, open: boolean): T.Group => { const g = new T.Group(), b = new T.Mesh(bottle, glassy), s = new T.Mesh(stopper, stop); b.renderOrder = 5; s.renderOrder = 6; if (open) { s.rotation.set(1.5, 0, 0); s.position.set(.30, .085, -.36); } b.castShadow = true; b.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, alphaHash: true, opacity: .25, transparent: true }); g.add(b, s); g.position.set(dx, 0, 0); things[sign]!.body.add(g); things[sign]!.r = .19; things[sign]!.deep = .7; return g; };
+  const vessel = (sign: string, dx: number, open: boolean): T.Group => { const g = new T.Group(), b = new T.Mesh(bottle, glassy), s = new T.Mesh(stopper, stop); b.renderOrder = 5; s.renderOrder = 6; s.visible = !open; b.castShadow = true; b.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, alphaHash: true, opacity: .25, transparent: true }); g.add(b, s); g.position.set(dx, 0, 0); things[sign]!.body.add(g); things[sign]!.r = .19; things[sign]!.deep = .7; return g; };
   vessel('N', 0, true); vessel('O', 0, true); vessel('Cl', 0, true);
   const jar = new T.Mesh(lathe(eased([[0, .01], [.150, .01], [.165, .025], [.165, .40], [.172, .418], [.160, .425], [.152, .40], [.152, .035], [0, .028]])), clear({ tint: 0xc4d6c8, thin: .08, edge: .85 })); jar.renderOrder = 5; things.P!.body.add(jar);
   const level = new T.Mesh(new T.CircleGeometry(.152, 40).rotateX(-Math.PI / 2).translate(0, .37, 0), clear({ tint: 0x8fa89a, thin: .10, edge: .5, rough: .02 })); level.renderOrder = 4; things.P!.body.add(level);
@@ -168,7 +169,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     scene, cloth, things, tall,
     /** the night at a moment, `t` seconds from its first look; answers how the ground shakes the one who stands on it */
     step(t: number): number {
-      LIT.time.value = t; const asleep = t > NIGHT.shut + .4; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
+      LIT.time.value = t; const asleep = t > NIGHT.shut + .28; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
       const br = Math.sin(t * 1.35); breathing.value = br; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
       cloth.uniforms.grow.value = asleep ? .22 + .78 * ease(NIGHT.opens - .2, NIGHT.stands - .4, t) : .10;
       he.visible = snow.visible = pond.visible = asleep; cloth.uniforms.pond.value.z = asleep ? WET : .0005;
@@ -203,7 +204,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       const lit = be > mg ? earths[0]! : earths[1]!; flash.position.copy(lit.position).setY(.34); flash.intensity = 26 * Math.max(be, mg);
       emberSkin.own.hot.value = .60 * smooth(.2, 1, A('C')); ember.visible = A('C') > 0;
       things.Si!.skin.forEach((s) => { s.own.hot.value = .95 * (1 - smooth(.0, 1.7, A('Si'))); }); const ph = smooth(.15, 1, A('P')); things.P!.skin.forEach((s) => { s.own.self.value.setRGB(.10 * ph, .27 * ph, .115 * ph); });
-      paneGlass.frost.value = .8 * smooth(.6, 2.6, A('F'));
+      paneGlass.frost.value = .52 * smooth(.6, 2.6, A('F'));
       /* one flame is put into two bottles: in the first it dies, in the second a mere spark of it leaps up */
       for (const g of ['N', 'O'] as const) { splints[g].visible = A(g) > -.10; splints[g].position.y = .75 * (1 - ease(-.10, .62, A(g))); }
       fires.N.mesh.position.y = tip('N').y - .03 + splints.N.position.y; fires.N.u.power.value = 1 - smooth(.52, .72, A('N')); fires.N.mesh.visible = A('N') > -.10 && A('N') < .75; fires.N.mesh.scale.setScalar(1 - .6 * smooth(.45, .72, A('N')));

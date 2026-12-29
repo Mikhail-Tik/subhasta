@@ -16,7 +16,7 @@ uniform sampler2D chalk; uniform float wrote[22]; uniform vec4 shock; uniform fl
 ${NOISE}
 /* where chalk lies; the second number of the map says when the hand came there, the third whose sign it is */
 float chalkAt(vec2 p) { vec2 q = (p - vec2(${AREA.x0.toFixed(2)}, ${AREA.z0.toFixed(2)})) / vec2(${AREA.wide.toFixed(2)}, ${AREA.deep.toFixed(2)}); if (q.x < 0. || q.y < 0. || q.x > 1. || q.y > 1.) return 0.;
-  vec4 c = texture2D(chalk, vec2(q.x, 1. - q.y)); if (c.a < .02) return 0.; return c.a * smoothstep(c.g - .02, c.g, wrote[int(c.b * 255. / 12. + .5)]); }
+  vec4 c = texture2D(chalk, vec2(q.x, 1. - q.y)); if (c.a < .02 || c.r < .02) return 0.; c.gb /= c.r; return c.a * smoothstep(c.g - .02, c.g, wrote[int(c.b * 255. / 12. + .5)]); }
 /* how far it is pressed, and away from where */
 vec3 pressed(vec2 p) { vec3 o = vec3(0.); for (int i = 0; i < 20; i++) { vec4 d = dents[i]; if (d.w <= 0.) continue; vec2 v = p - d.xy; float r = length(v), k = d.w * (1. - smoothstep(d.z * .72, d.z * 1.35, r)); if (k > o.z) o = vec3(v / max(r, .001), k); } return o; }
 vec3 dye(vec2 p) { float a = f2(p * 1.3), b = f2(p * 7. + 4.); vec3 c = mix(vec3(.018, .062, .036), vec3(.040, .112, .062), a); c = mix(c, vec3(.060, .098, .044), smoothstep(.5, .8, b) * .5); return c * (.82 + .36 * b); }
@@ -26,7 +26,7 @@ export function nap(plain: boolean) {
   const group = new T.Group();
   const c = document.createElement('canvas'); c.width = 1700; c.height = 3400;
   const map = new T.CanvasTexture(c); map.minFilter = T.LinearFilter; map.generateMipmaps = false; map.colorSpace = T.NoColorSpace; map.premultiplyAlpha = false;
-  const uniforms = { chalk: { value: map }, wrote: { value: new Array<number>(22).fill(0) }, shock: { value: new T.Vector4(0, 0, 9, 0) }, grow: { value: 1 }, dents: { value: Array.from({ length: 20 }, () => new T.Vector4()) }, breath: { value: 0 }, pond: { value: new T.Vector4(0, 0, .3, 0) }, eye: { value: new T.Vector3() }, lamp: { value: new T.Vector3() }, glow: { value: new T.Color() } };
+  const uniforms = { chalk: { value: map }, wrote: { value: new Array<number>(22).fill(0) }, shock: { value: new T.Vector4(0, 0, 9, 0) }, grow: { value: 1 }, dents: { value: Array.from({ length: 20 }, () => new T.Vector4()) }, breath: { value: 0 }, pond: { value: new T.Vector4(0, 0, .3, 0) }, eye: { value: new T.Vector3() }, /** which way it looks along the cloth: fibres are kept there and not behind the back */ ahead: { value: new T.Vector2(0, -1) }, lamp: { value: new T.Vector3() }, glow: { value: new T.Color() } };
 
   const floor = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
   floor.onBeforeCompile = (s) => {
@@ -49,16 +49,16 @@ export function nap(plain: boolean) {
     const g = new T.InstancedBufferGeometry(), v: number[] = [], ix: number[] = [], N = 3;
     for (let i = 0; i <= N; i++) { const t = i / N; v.push(-1, t, 0, 1, t, 0); if (i) ix.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2); }
     g.setAttribute('position', new T.BufferAttribute(new Float32Array(v), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(v.length).map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setIndex(ix);
-    const cells: number[] = []; for (let j = -half; j < half; j++) for (let i = -half; i < half; i++) if (i * i + j * j < half * half) cells.push(i, j);
+    const far = half; half = Math.ceil(half * .64); const cells: number[] = []; for (let j = -half; j < half; j++) for (let i = -half; i < half; i++) if (i * i + j * j < half * half) cells.push(i, j);
     g.setAttribute('cell', new T.InstancedBufferAttribute(new Float32Array(cells), 2)); g.instanceCount = cells.length / 2;
     const m = new T.MeshStandardMaterial({ roughness: .95, metalness: 0, side: T.DoubleSide });
-    const own = { every: { value: step }, size: { value: new T.Vector4(high, wide, inner, step * half) }, seed: { value: seed } };
+    const own = { every: { value: step }, size: { value: new T.Vector4(high, wide, inner, step * far) }, seed: { value: seed } };
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, uniforms, own);
-      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec2 cell; uniform float every, seed; uniform vec4 size; uniform vec3 eye; varying vec3 vTone; varying float vUp, vLife; varying vec3 vAt;\n${CLOTH}`)
+      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec2 cell; uniform float every, seed; uniform vec4 size; uniform vec3 eye; uniform vec2 ahead; varying vec3 vTone; varying float vUp, vLife; varying vec3 vAt;\n${CLOTH}`)
         .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0., 1., 0.);')
         .replace('#include <begin_vertex>', `
-          vec2 id = floor(eye.xz / every) + cell; vec2 root = (id + vec2(h2(id + seed), h2(id + seed + 17.3)) * 1.4 - .2) * every;
+          vec2 id = floor((eye.xz + ahead * size.w * .55) / every) + cell; vec2 root = (id + vec2(h2(id + seed), h2(id + seed + 17.3)) * 1.4 - .2) * every;
           float a = h2(id + seed + 5.1), b = h2(id + seed + 9.7), d = distance(root, eye.xz), t = position.y;
           /* brushed: the nap lies in patches, and breath runs over it */
           float lay = f2(root * 1.1 + 3.) * 5. + 1.2 * n2(root * 6.); vec2 way = vec2(cos(lay), sin(lay)); float th = a * 6.283; way = normalize(way * 1.1 + vec2(cos(th), sin(th)) * .9);

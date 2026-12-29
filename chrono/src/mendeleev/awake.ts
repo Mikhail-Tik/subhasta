@@ -37,11 +37,12 @@ export async function awake(scene: T.Scene, placeOf: (column: number, row: numbe
     const back = v(.80, 0, .60).applyQuaternion(q), edge = v(W * .42, 0, D * .20).applyQuaternion(q).add(mid).addScaledVector(back, away), at = v(0, 0, 0), turn = new T.Quaternion();
     holds(edge, UP.clone().applyQuaternion(q), back, at, turn); return { t, at, turn, way: 'hold', card };
   };
-  const push = facing(v(-.32, -.90, -.10), v(-.72, -.42, -.80)), corner = goal.clone().add(v(W * .36, .03, D * .20));
+  const push = facing(v(-.32, -.90, -.10), v(-.72, -.14, -.80)), corner = goal.clone().add(v(W * .36, .03, D * .20));
   const pushed = (t: number, dx: number, dy: number, dz: number, way: Way = 'push'): Key => ({ t, at: pushes(corner.clone().add(v(dx, dy, dz)), push, v(0, 0, 0)), turn: push.clone(), way });
   const ease_ = facing(v(-.25, -.95, .05), v(-.62, -.16, -.76));
   const L = NIGHT.laid, H = held(0, v(1.30, .92, .35), .62, .10, -.10), H2 = held(.9, v(1.36, .96, .25), .58, .08, -.12), A = held(L - .55, goal.clone().add(v(.04, .42, .06)), .20, .02, .03), B = held(L, goal.clone().add(v(0, .05, 0)), .05, .06, .03), C = held(L + .38, goal.clone().add(v(0, .04, 0)), .03, .05, .03, .30);
-  const keys: Key[] = [H, H2, A, B, { ...C, way: 'loose' }, { ...pushed(NIGHT.nudge - .28, .06, .22, .10), arc: .10 }, pushed(NIGHT.nudge, 0, 0, 0), pushed(NIGHT.nudge + .34, -.055, -.004, -.050), pushed(NIGHT.nudge + .75, -.05, .16, .02), pushed(NIGHT.gives - .1, .02, .20, .05, 'loose'), { t: NIGHT.gives + 1.15, at: v(2.02, .34, 1.35), turn: ease_, way: 'rest', arc: .16 }, { t: 99, at: v(2.02, .33, 1.35), turn: ease_, way: 'rest' }];
+  const keys: Key[] = [H, H2, A, B, { ...C, way: 'loose' }, { ...pushed(NIGHT.nudge - .24, .06, .20, .10), arc: .06 }, pushed(NIGHT.nudge, 0, 0, 0), pushed(NIGHT.nudge + .34, -.055, -.004, -.050), /* he looks, touches it once more, and lets it be */
+    pushed(NIGHT.nudge + .66, -.05, .11, -.02), pushed(NIGHT.nudge + .98, -.055, -.002, -.05), pushed(NIGHT.nudge + 1.18, -.050, 0, -.046), pushed(NIGHT.gives - .02, .0, .17, .02, 'loose'), { t: NIGHT.gives + 1.15, at: v(2.02, .34, 1.35), turn: ease_, way: 'rest', arc: .16 }, { t: 99, at: v(2.02, .33, 1.35), turn: ease_, way: 'rest' }];
   const cards = [H.card, H2.card, A.card, B.card], at = v(0, 0, 0), turn = new T.Quaternion(), p0 = v(0, 0, 0), s0 = v(0, 0, 0), qa = new T.Quaternion(), qb = new T.Quaternion(), pb = v(0, 0, 0), from = new T.Matrix4(), rel = new T.Matrix4();
   const out = v(.85, -.62, .25), R = v(2.05, 1.95, 4.9);
   /* the left arm lies on the desk all the while: on it the head will come to rest. Told for a right hand, mirrored */
@@ -49,7 +50,7 @@ export async function awake(scene: T.Scene, placeOf: (column: number, row: numbe
   return {
     group,
     step(t: number): void {
-      const on = t < NIGHT.shut + .5; group.visible = on; hand.right.whole.visible = hand.left.whole.visible = on; if (!on) return;
+      const on = t < NIGHT.shut + .28; group.visible = on; hand.right.whole.visible = hand.left.whole.visible = on; if (!on) return;
       let i = 0; while (i < keys.length - 2 && t >= keys[i + 1]!.t) i++;
       const a = keys[i]!, b = keys[i + 1]!, u = ease(a.t, b.t, t), w = ease(a.t, a.t + (b.t - a.t) * .92, t);
       at.lerpVectors(a.at, b.at, u); at.y += (b.arc ?? .0) * 4 * u * (1 - u) + (i === 1 ? .22 * Math.sin(u * Math.PI) : 0) + .012 * Math.sin(t * 1.3); turn.slerpQuaternions(a.turn, b.turn, w);
