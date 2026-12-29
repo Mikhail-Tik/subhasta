@@ -50,15 +50,25 @@ def shape(kind, name, V, F, **k):
         e['uv'] = put(np.round(np.clip(k.pop('UV'), 0, 1) * 65535).astype('u2'))
     if 'C' in k:
         c = np.asarray(k.pop('C'), float)
-        r = float(np.quantile(c, .9995)) + 1e-6
+        r = float(np.quantile(c, k.pop('top', .9995))) + 1e-6              # a stray bright ray is not kept
         q = np.zeros((len(c), 4), 'u1')
         q[:, :3] = np.round(np.clip(c / r, 0, 1) ** (1 / GAMMA) * 255)
         q[:, 3] = np.round(np.clip(k.pop('A', np.zeros(len(c))), 0, 1) * 255)
         e['colour'], e['range'] = put(q), r
-    f = F.astype('u4' if len(P) > 65535 else 'u2')
-    e['index'], e['count'], e['wide'] = put(f), int(f.size), int(f.itemsize)
+    own = k.pop('strip', 0)
+    if own:                                                       # ribbons of `own` rungs one after another: the page lays their triangles itself
+        e['strip'], e['count'] = own, (len(P) // (2 * own)) * (own - 1) * 6
+    else:
+        f = F.astype('u4' if len(P) > 65535 else 'u2')
+        e['index'], e['count'], e['wide'] = put(f), int(f.size), int(f.itemsize)
     e.update(k)
     parts.append(e)
+
+
+def light(name):
+    """the light with its grain taken out (tools/lomonosov/calm.py), a little of the weave let back"""
+    a, c = np.load(f'{W}/light-{name}.npy').astype('f4'), f'{W}/light-{name}-calm.npy'
+    return a * .22 + np.load(c).astype('f4') * .78 if os.path.exists(c) else a
 
 
 ranges = {}
@@ -71,9 +81,9 @@ def picture(name, a, q=88):
 for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second'):
     g = np.load(f'{W}/geo-{who}.npz')
     shape('solid', who, g['V'], g['F'], N=g['N'], M=g['M'], UV=g['UV'])
-    picture(who, np.load(f'{W}/light-{who}.npy').astype('f4'), 90)
+    picture(who, light(who), 90)
 g = np.load(f'{W}/geo-ground.npz')
-picture('ground', np.load(f'{W}/light-ground.npy').astype('f4'), 90)
+picture('ground', light('ground'), 90)
 # the web of the snow, every second thread; its light was reckoned on the whole of it
 X, Y, Z = g['X'], g['Y'], g['Z'].astype(float)
 ix, iy = np.r_[0:len(X):2], np.r_[0:len(Y):2]
@@ -87,7 +97,9 @@ for who in ('pushkin', 'dantes', 'darchiac'):
     L = np.load(f'{W}/points-{who}.npz')
     for s in [q for q in d['ribbon'] if q['who'] == who]:
         n = s['name'].split('-', 1)[1]
-        shape('eye' if n.startswith('eye') else 'hair', s['name'], s['V'], s['F'], C=L[s['name']], A=s['t'], who=who, head=0. if n == 'bear' else 1.)
+        rungs = np.diff(np.r_[np.where(s['t'][::2] == 0)[0], len(s['t']) // 2]) if not n.startswith('eye') else [0, 1]
+        same = int(rungs[0]) if len(set(rungs)) == 1 else 0
+        shape('eye' if n.startswith('eye') else 'hair', s['name'], s['V'], s['F'], C=L[s['name']], A=s['t'], who=who, head=0. if n == 'bear' else 1., strip=same, top=.9995 if n.startswith('eye') else .985)
 # the wood
 L = np.load(f'{W}/points-wood.npz')
 for t in d['trees']:
@@ -104,9 +116,9 @@ for t in d['trees']:
         lit = L[k][u].astype(float)
         if part == 'f':
             lit = lit / .55
-            shape('needles', k, V[u], m[f], C=lit, A=t['snow'][u], UV=t['UV'][u], extra=sway[u], at=[x, z, -y])
+            shape('needles', k, V[u], m[f], C=lit, A=t['snow'][u], UV=t['UV'][u], extra=sway[u], at=[x, z, -y], strip=3, top=.998)
         else:
-            shape('bark', k, V[u], m[f], C=lit, extra=sway[u], at=[x, z, -y])
+            shape('bark', k, V[u], m[f], C=lit, extra=sway[u], at=[x, z, -y], top=.99)
 V, F, C, n = [], [], [], 0
 L = np.load(f'{W}/points-wood.npz')
 for k, (s, v, f) in enumerate(d['far']):

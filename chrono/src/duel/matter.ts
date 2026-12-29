@@ -57,7 +57,7 @@ export function matter(f: Files, s: Shared) {
           /* nap and skin catch the sky at a glance */
           float f = pow(1. - max(0., -dot(n, to)), 4.);
           vec3 r = reflect(to, n); r.y = abs(r.y);
-          c += dusk(r) * f * mix(.055, .10, lying) * smoothstep(-.3, .3, n.y + .25);
+          c += dusk(r) * f * mix(.055, .040, lying) * smoothstep(-.3, .3, n.y + .25);
           gl_FragColor = vec4(aired(c, vP - cameraPosition, far), 1.);
         }`,
     });
@@ -140,10 +140,10 @@ export function matter(f: Files, s: Shared) {
           vec3 v = to / far, n = normalize(vN);
           float near = smoothstep(9., 1.2, far);
           /* grains and small crumbs: they turn a little to the glow or to the blue */
-          vec2 g = vec2(0.);
+          vec2 g = vec2(0.), w3 = vP.xz + vP.y * vec2(1.9, 1.3);
           if (near > 0.) {
-            float e = .0035, h = crust(vP.xz);
-            g = vec2(crust(vP.xz + vec2(e, 0.)) - h, crust(vP.xz + vec2(0., e)) - h) / e * .010 * near;
+            float e = .0035, h = crust(w3);
+            g = vec2(crust(w3 + vec2(e, 0.)) - h, crust(w3 + vec2(0., e)) - h) / e * .0052 * near;
           }
           float warm = dot(g, vec2(-.26, .97)), blue = -length(g) * .25;
           c *= 1. + (warm + blue) * vec3(1.25, .85, .62);
@@ -178,7 +178,7 @@ export function skyline(f: Files, s: Shared, ground: (x: number, z: number) => n
   for (let i = 0; i < 2600; i++) {
     const a = (rand() * 2 - 1) * Math.PI, open = Math.abs(a - .30) < .62;
     /* towards the glow the fields run far to a low dark line; to the sides and behind the wood stands nearer */
-    const d = open ? 330 + 210 * rand() + 60 * Math.sin(a * 9) : 58 + 260 * rand() ** 1.7;
+    const d = open ? 330 + 210 * rand() + 60 * Math.sin(a * 9) : 25 + 290 * rand() ** 1.8;
     const clump = Math.sin(a * 23 + 1.3) + Math.sin(a * 41 + d * .05) + .8 * Math.sin(a * 71 + 2);
     if (clump < (open ? -.9 : -.6) + rand() * .8) continue;
     put(Math.sin(a) * d, -Math.cos(a) * d, wild[Math.floor(rand() * wild.length)]!, (open ? .55 : .75) + rand() * .6);
@@ -210,7 +210,7 @@ export function skyline(f: Files, s: Shared, ground: (x: number, z: number) => n
       void main() {
         vec4 t = texture2D(map, vUv); if (t.a < .02) discard;
         vec3 to = vP - cameraPosition;
-        gl_FragColor = vec4(aired(pow(t.rgb, vec3(${f.place.gamma.toFixed(2)})) * range * vK * .8, to, length(to)), t.a);
+        gl_FragColor = vec4(aired(pow(t.rgb, vec3(${f.place.gamma.toFixed(2)})) * range * vK * .52, to, length(to)), t.a);
       }`,
   }));
   m.frustumCulled = false; m.renderOrder = -10;

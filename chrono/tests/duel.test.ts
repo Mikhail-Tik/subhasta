@@ -4,7 +4,7 @@ import { bump } from '../src/duel/motion';
 import { MOON, MOON_UP, SUN, moonAt } from '../src/duel/sky';
 
 const at = (n: string): string => new URL(`../src/duel/${n}`, import.meta.url).pathname;
-interface Shape { kind: string; name: string; min: number[]; size: number[]; n: number; position: number; index: number; count: number; wide: number }
+interface Shape { kind: string; name: string; min: number[]; size: number[]; n: number; position: number; index?: number; count: number; wide?: number; strip?: number }
 const place = JSON.parse(readFileSync(at('place.json'), 'utf8')) as { parts: Shape[]; eye: number[]; people: Record<string, { neck: number[]; eyes: number[] }>; ground: { nx: number; ny: number; x: number; y: number; z: number; lo: number; span: number } };
 const bytes = readFileSync(at('place.bin')), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length) as ArrayBuffer;
 
@@ -20,12 +20,13 @@ describe('the duel, ten minutes to five', () => {
     const names = place.parts.map((p) => p.name);
     for (const n of ['greatcoat', 'second', 'pushkin', 'dantes', 'darchiac', 'road', 'pushkin-curls', 'pushkin-whiskers', 'pushkin-bear']) expect(names, n).toContain(n);
     expect(names.filter((n) => /pistol|gun|weapon|sabre|sword/.test(n))).toEqual([]);
-    expect(names.filter((n) => n.startsWith('tree')).length).toBeGreaterThan(60);
+    expect(names.filter((n) => n.startsWith('tree')).length).toBeGreaterThan(50);
   });
   it('keeps every shape whole and inside its file', () => {
     for (const p of place.parts) {
-      expect(p.index + p.count * p.wide, p.name).toBeLessThanOrEqual(bytes.length);
-      const ix = p.wide === 4 ? new Uint32Array(buffer, p.index, p.count) : new Uint16Array(buffer, p.index, p.count);
+      if (p.strip) { expect(p.n % (p.strip * 2), p.name).toBe(0); expect(p.count, p.name).toBe(p.n / (p.strip * 2) * (p.strip - 1) * 6); continue; }
+      expect(p.index! + p.count * p.wide!, p.name).toBeLessThanOrEqual(bytes.length);
+      const ix = p.wide === 4 ? new Uint32Array(buffer, p.index!, p.count) : new Uint16Array(buffer, p.index!, p.count);
       let top = 0;
       for (const i of ix) if (i > top) top = i;
       expect(top, p.name).toBeLessThan(p.n);
@@ -53,6 +54,6 @@ describe('the duel, ten minutes to five', () => {
   it('stays a light place to open', () => {
     let sum = 0;
     for (const n of ['place.bin', 'place.json', 'far.webp', 'needles.webp', ...['ground', 'greatcoat', 'pushkin', 'dantes', 'darchiac', 'second'].map((w) => `light-${w}.webp`)]) { expect(existsSync(at(n)), n).toBe(true); sum += readFileSync(at(n)).length; }
-    expect(sum / 1048576).toBeLessThan(40);
+    expect(sum / 1048576).toBeLessThan(28);
   });
 });

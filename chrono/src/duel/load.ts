@@ -11,7 +11,7 @@ import bin from './place.bin?url&no-inline';
 import placeUrl from './place.json?url&no-inline';
 
 export type Who = 'pushkin' | 'dantes' | 'darchiac';
-interface Raw { kind: 'solid' | 'hair' | 'eye' | 'needles' | 'bark'; name: string; min: number[]; size: number[]; n: number; position: number; normal?: number; uv?: number; colour?: number; range?: number; index: number; count: number; wide: number; who?: Who; head?: number; at?: number[] }
+interface Raw { kind: 'solid' | 'hair' | 'eye' | 'needles' | 'bark'; name: string; min: number[]; size: number[]; n: number; position: number; normal?: number; uv?: number; colour?: number; range?: number; index?: number; count: number; wide?: number; strip?: number; who?: Who; head?: number; at?: number[] }
 export interface Part extends Raw { geometry: T.BufferGeometry }
 export interface Place {
   gamma: number; parts: Raw[]; ranges: Record<string, number>; eye: number[];
@@ -20,6 +20,13 @@ export interface Place {
 }
 const vec = (a: number[]): T.Vector3 => new T.Vector3(a[0], a[1], a[2]);
 
+/** hairs and twigs of needles lie one after another, each `rungs` pairs of points long */
+function ribbons(n: number, rungs: number): Uint16Array | Uint32Array {
+  const each = rungs * 2, many = n / each, ix = new (n > 65535 ? Uint32Array : Uint16Array)(many * (rungs - 1) * 6);
+  for (let i = 0, k = 0; i < many; i++) for (let j = 0; j < rungs - 1; j++) { const a = i * each + j * 2; ix[k++] = a; ix[k++] = a + 1; ix[k++] = a + 3; ix[k++] = a; ix[k++] = a + 3; ix[k++] = a + 2; }
+  return ix;
+}
+
 function shape(p: Raw, b: ArrayBuffer): Part {
   const g = new T.BufferGeometry(), place = new T.InterleavedBuffer(new Uint16Array(b, p.position, p.n * 4), 4);
   g.setAttribute('position', new T.InterleavedBufferAttribute(place, 3, 0, true));
@@ -27,7 +34,7 @@ function shape(p: Raw, b: ArrayBuffer): Part {
   if (p.normal !== undefined) g.setAttribute('moved', new T.BufferAttribute(new Int8Array(b, p.normal, p.n * 4), 4, true));
   if (p.uv !== undefined) g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(b, p.uv, p.n * 2), 2, true));
   if (p.colour !== undefined) g.setAttribute('lit', new T.BufferAttribute(new Uint8Array(b, p.colour, p.n * 4), 4, true));
-  g.setIndex(new T.BufferAttribute(p.wide === 4 ? new Uint32Array(b, p.index, p.count) : new Uint16Array(b, p.index, p.count), 1));
+  g.setIndex(new T.BufferAttribute(p.strip ? ribbons(p.n, p.strip) : p.wide === 4 ? new Uint32Array(b, p.index, p.count) : new Uint16Array(b, p.index, p.count), 1));
   g.boundingSphere = new T.Sphere(vec(p.min).addScaledVector(vec(p.size), .5), vec(p.size).length() / 2 + .3);
   return { ...p, geometry: g };
 }

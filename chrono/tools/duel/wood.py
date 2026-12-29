@@ -96,7 +96,7 @@ def spruce(seed, H, near=1., lean=None, thin=0.):
             s = np.linspace(0, 1, 6)
             P = at(min(hh, H * .985)) + np.outer(s * L, d) + np.outer(L * (rise * s - hang * s ** 1.6 + .28 * (1 - t) * s ** 4), UP)
             P[1:] += r.normal(size=(5, 3)) * .012 * L
-            g.tube(P, np.linspace(.004 + .010 * L, .0015, 6), 3, .8, .35)
+            g.tube(P[[0, 2, 5]], np.array([.004 + .010 * L, .0025 + .006 * L, .0015]), 3, .8, .35)
             carry = r.uniform(.35, 1.) * (.55 + .5 * (1 - t))      # how much snow the last wind left here
             m = max(3, int(L * (15 if near > .6 else 7) + 2))
             u = np.sort(r.uniform(.16, 1, m))
@@ -128,16 +128,16 @@ def bush(seed, H, stems=14, spread=.55, birch=False):
     r = np.random.default_rng(seed)
     g = Grow()
     def limb(p, d, L, rad, depth, snow):
-        n = 6 if depth < 2 else 4
+        n = (10 if birch else 6) if depth < 2 else 4 if depth < 3 else 3
         s = np.linspace(0, 1, n)
         P, q, dd = [p], p, d
         for k in range(n - 1):
-            pull = np.array([0, 0, (.16 if not birch else (.10 if depth < 1 else -.17 * depth))])
-            dd = unit(dd + r.normal(size=3) * (.10 if depth < 1 and birch else .24) + pull)
+            pull = np.array([0, 0, (.16 if not birch else (.05 if depth < 1 else -.085 if depth < 2 else -.17 * depth))])
+            dd = unit(dd + r.normal(size=3) * ((.05 if depth < 1 else .12 if depth < 2 else .24) if birch else .24) + pull)
             q = q + dd * L / (n - 1)
             P.append(q)
         P = np.array(P)
-        g.tube(P, rad * (1 - s * .72), 5 if depth == 0 else 3, snow, .3 + .2 * min(depth, 3) + (2 if birch and depth == 0 else 0))
+        g.tube(P, rad * (1 - s * .72), 5 if depth == 0 else 3 if depth < 3 else 2, snow, .3 + .2 * min(depth, 3) + (2 if birch and depth == 0 else 0))
         if depth >= (4 if birch else 3) or L < .09:
             return
         kids = int(r.integers(4, 7) + (6 if birch and depth == 0 else 0) + (2 if birch and depth in (1, 2) else 0))
@@ -207,15 +207,7 @@ def layout():
             (5.6, -3.8, 4.2), (8.6, -6.5, 5.4), (-6.4, -2.6, 3.9), (-9.0, 2.4, 5.2), (-3.4, -7.8, 5.0), (2.6, -9.8, 4.5), (13.4, 4.2, 4.4), (-12.4, -5.6, 6.0)]
     for i, (x, y, h) in enumerate(near):
         out.append(('spruce', 100 + i, x, y, h, 1. if math.hypot(x, y) < 19 else .5))
-    for i in range(64):
-        for _ in range(60):
-            a, d = r.uniform(-math.pi, math.pi), r.uniform(22, 62)
-            x, y = d * math.sin(a), d * math.cos(a)
-            if -.13 < a < .95 and d < 200:              # open towards the glow and the road
-                continue
-            if all((x - q[2]) ** 2 + (y - q[3]) ** 2 > 7 for q in out):
-                break
-        out.append(('spruce', 200 + i, x, y, float(np.clip(r.normal(6.2, 2.1), 2, 11)), .3))
+    # beyond some twenty-four metres the page stands pictures of our own trees (src/duel/matter.ts skyline)
     for i, (x, y, h) in enumerate([(4.35, 7.7, 1.9), (5.3, 6.5, 1.55), (5.9, 8.9, 2.3), (3.2, 9.4, 1.25), (7.6, 7.9, 2.0), (-3.2, 7.4, 1.0), (8.9, 10.6, 2.4), (1.9, 17.2, 1.4), (-5.4, 6.3, 1.5), (6.8, 2.2, 1.8)]):
         out.append(('bush', 300 + i, x, y, h, 0))
     out.append(('birch', 400, 6.7, 10.9, 6.6, 0))

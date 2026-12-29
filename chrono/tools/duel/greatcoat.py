@@ -46,7 +46,7 @@ def waves(x, y, w, seed=0.):
     f = np.abs(np.sin(u * 7.3 + .55 * np.sin(y * 4.2 + seed) + .8 * np.sin(u * 2.1 + seed) + seed * 1.7)) ** 1.5
     f2 = np.sin(u * 17 + 1.2 * np.sin(y * 5 + seed)) * .5 + .5
     dents = np.sin(x * 11 + y * 7 + 2 * np.sin(y * 6 + seed) + seed) * .5 + .5
-    return (.066 * f + .014 * f2) * skirt + .016 * dents * (1 - skirt)
+    return (.066 * f + .014 * f2) * skirt + .026 * dents * (1 - skirt)
 
 
 def crowd(P, z, kx=.80, ky=.985, seed=0.):
@@ -251,7 +251,7 @@ for name, sd in (('cape-r', -1), ('cape-l', 1)):
     if sd < 0:
         wave = wave[:, ::-1]
     S = crowd(flat, .0, .90, .92, 4.)
-    S[..., 2] = S[..., 2] * .5 + np.abs(wave) * 2.2
+    S[..., 2] = S[..., 2] * .8 + np.abs(wave) * 2.6
     cutp = np.stack([np.cos(A) * (Rr + .03) * 1.08, np.sin(A) * (Rr + .03) * 1.08], -1)
     if sd < 0:
         cutp = cutp[:, ::-1] * [-1, 1]

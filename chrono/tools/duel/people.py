@@ -192,10 +192,10 @@ class Person:
             r_ = r * .985 * (1 + .045 * np.maximum(0, 1 - (th / math.radians(27)) ** 2))            # the cornea stands out
             V = c + (np.cos(th)[:, None, None] * f + np.sin(th)[:, None, None] * (np.cos(ph)[None, :, None] * a + np.sin(ph)[None, :, None] * b)) * r_[:, None, None]
             V, F = grid(V, True)
-            iris = {'pushkin': lin(0x5f7484), 'dantes': lin(0x5a6e86), 'darchiac': lin(0x4d3524)}[self.who]
+            iris = {'pushkin': lin(0x47565f), 'dantes': lin(0x46566a), 'darchiac': lin(0x4d3524)}[self.who]
             d = np.degrees(np.repeat(th, 28))
             streak = 1 + .35 * np.sin(np.tile(ph, len(th)) * 9 + 1) * np.sin(np.tile(ph, len(th)) * 5)
-            C = np.where((d < 9.6)[:, None], .004, np.where((d < 25)[:, None], iris * (streak * (1.15 - .7 * sm(20, 25, d)))[:, None], np.array([.56, .50, .47]) * (1 - .35 * sm(38, 70, d))[:, None]))
+            C = np.where((d < 9.6)[:, None], .004, np.where((d < 25)[:, None], iris * (streak * (1.15 - .7 * sm(20, 25, d)))[:, None], np.array([.40, .35, .33]) * (1 - .35 * sm(38, 70, d))[:, None]))
             self.ribbon.append(dict(name=f'{self.who}-eye-{s}', V=self.Hd(V), F=np.array(F), C=C, t=np.ones(len(V)), kind='eye'))
 
     def on_skin(self, x, z, front=True):
@@ -438,10 +438,10 @@ def pushkin(W):
     p = Person('pushkin', W)
     r = p.rng
     p.flesh()
-    V, F = cloth.solidify(p.CV, p.CF, .009)
+    V, F = p.CV, p.CF                                            # one skin: nobody sees the inside of a coat that is worn
     p.put('coat', V, F, 'shuba', smooth=1)
-    dark, warm = lin(0x1d1511), lin(0x4a2f1e)
-    p.brows(lin(0x42301f), .0017, 1.0, 330)
+    dark, warm = lin(0x2a1d16), lin(0x5b3c27)
+    p.brows(lin(0x4b3726), .0015, 1.05, 270)
     c, col = curls_under_hat(p, dark, warm, 37)
     p.strands('curls', [p.Hd(q) for q in c], .00075, lambda t, k: col[k] * (.45 + .75 * t)[:, None])
     c2, col2 = whiskers(p, 12, dark * 1.15, warm)
@@ -452,7 +452,7 @@ def pushkin(W):
     # the bearskin: a shawl collar round the neck and down both fronts, cuffs, and the edge of the skirts
     L, out, up, w = p.collar_loop()
     z0 = p.m.head('neck01')[2]
-    bear = [lin(0x2b1d14), lin(0x3a281b), lin(0x1d140f), lin(0x51392a)]
+    bear = [lin(0x4a3425), lin(0x5b4130), lin(0x33241a), lin(0x77573f)]
     pts, rad, ups = [], [], []
     for x in np.linspace(0, 1, 22):                                      # his right front, from the lap up
         q = p.carry.tree.ray_cast(Vector((-.055 - .02 * (1 - x), -.6, z0 - .52 + .44 * x)), Vector((0, 1, 0)))[0]
@@ -479,7 +479,7 @@ def pushkin(W):
     p.put('fur', V, F, 'undercoat', smooth=0, scale=.6)
     outer = (N * np.repeat(U / np.linalg.norm(U, axis=1)[:, None], 20, 0)).sum(1) > -.35
     fall = N * .3 + np.array([0, 0, -.8]) + D * .25
-    P1, W1, C1 = fur_on(V[outer], N[outer], fall[outer], r, 24000, .046, .00085, bear, .24)
+    P1, W1, C1 = fur_on(V[outer], N[outer], fall[outer], r, 17000, .046, .0010, bear, .24)
     # cuffs: the ends of the sleeves
     for side in (-1, 1):
         ring = [e for e in cloth.loops_of(p.CF) if side * p.CR[e][:, 0].mean() > .3]
@@ -493,14 +493,14 @@ def pushkin(W):
         o /= np.linalg.norm(o, axis=1)[:, None]
         V2, F2, N2, D2 = tube_round(E - g * .030 + o * .006, np.full(len(E), .036), 14, .55, o)
         p.put(f'cuff{side}', V2, F2, 'undercoat', smooth=0, scale=.6)
-        a, b, c_ = fur_on(V2, N2, N2 * .4 + g * .8, r, 5200, .034, .0008, bear, .24)
+        a, b, c_ = fur_on(V2, N2, N2 * .4 + g * .8, r, 3400, .034, .0010, bear, .24)
         P1 += a
         W1, C1 = np.concatenate([W1, b]), np.concatenate([C1, c_])
     hem = max(cloth.loops_of(p.CF), key=len)
     E = p.CV[hem + hem[:1]]
     V2, F2, N2, D2 = tube_round(E, np.full(len(E), .020), 8, .8, np.broadcast_to([0, 0, 1.], E.shape) + (E - E.mean(0)))
     p.put('hem', V2, F2, 'undercoat', smooth=0, scale=.5)
-    a, b, c_ = fur_on(V2, N2, N2 * .4 + [0, 0, -.7], r, 5200, .030, .0010, bear, .3)
+    a, b, c_ = fur_on(V2, N2, N2 * .4 + [0, 0, -.7], r, 3400, .030, .0012, bear, .3)
     P1 += a
     W1, C1 = np.concatenate([W1, b]), np.concatenate([C1, c_])
     p.strands('bear', P1, W1, lambda t, k: C1[k] * (.25 + .95 * t ** .8)[:, None] + lin(0x6b5140) * (.5 * np.maximum(0, t - .72))[:, None], kind='fur')
@@ -511,7 +511,7 @@ def dantes(W):
     p = Person('dantes', W)
     r = p.rng
     p.flesh()
-    V, F = cloth.solidify(p.CV, p.CF, .005)
+    V, F = p.CV, p.CF
     p.put('coat', V, F, 'greycoat', smooth=1)
     p.front_edge('greycoat', x0=-.006, x1=.050, buttons=6, bmat='silver')
     fair, warm = lin(0x4b3826), lin(0x7d5c3a)
@@ -584,7 +584,7 @@ def darchiac(W):
     p = Person('darchiac', W)
     r = p.rng
     p.flesh()
-    V, F = cloth.solidify(p.CV, p.CF, .004)
+    V, F = p.CV, p.CF
     p.put('coat', V, F, 'blackcloth', smooth=1)
     p.front_edge('blackcloth', x0=-.004, x1=.042, lift=.004, z1=.60 * p.H, buttons=4, bmat='silkbutton', spacing=.082, top=.085)
     dark, warm = lin(0x2a1d14), lin(0x5b3d26)

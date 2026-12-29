@@ -33,13 +33,14 @@ def greatcoat(W):
         P[name], N[name] = V.reshape(r, c, 3), n.reshape(r, c, 3)
         outer, inner_ = (mat, 'lining' if mat == 'greatcoat' else mat) if up == 'outer' else ('lining', mat)
         put(name, V + n * .0022, F, outer, 1, 2.2)
-        put(name + '-under', V - n * .0022, F[:, ::-1], inner_, 1, 1.4 if name.startswith('front') else .5)
+        if name.startswith('front'):
+            put(name + '-under', V - n * .0022, F[:, ::-1], inner_, 1, 1.4 if name.startswith('front') else .5)
         g = np.arange(r * c).reshape(r, c)
         edge = np.concatenate([g[0], g[1:, -1], g[-1, -2::-1], g[-2:0:-1, 0]])
         put(name + '-rim', *folk.grid(np.stack([V[edge] + n[edge] * .0026, V[edge] - n[edge] * .0026]), True), mat, 0, 1.)
         if name.startswith('sleeve'):
-            k = P[name][-9:-1] + N[name][-9:-1] * .0062
-            put(name + '-cuff', *folk.grid(k), 'velvet', 1, 1.6)
+            k = P[name][-8:-1] + N[name][-8:-1] * .0062
+            put(name + '-cuff', *folk.grid(k), 'greatcoat', 1, 1.6)
             put(name + '-piping', *place.tube(k[0], .0022, 6), 'piping', 1, 1.)
         if name == 'collar':
             put('piping', *place.tube(np.concatenate([P[name][1:, 0], P[name][-1], P[name][:0:-1, -1]]), .0026, 6), 'piping', 1, 1.)

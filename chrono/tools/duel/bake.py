@@ -19,6 +19,8 @@ from ground import sm
 
 W, what = sys.argv[1:3]
 SIZE = {'pushkin': 3072, 'greatcoat': 3072, 'dantes': 2048, 'darchiac': 1536, 'second': 512, 'ground': 3072}
+Q = float(os.environ.get('Q', 1))                              # a quick look: Q=.5
+SIZE = {k: int(v * Q) for k, v in SIZE.items()}
 T0 = time.time()
 say = lambda *a: print(*a, round(time.time() - T0, 1), flush=True)
 
@@ -57,13 +59,14 @@ def motion(name, V, d, who):
 
 
 if what == 'sets':
-    d, ob = scene.build(W)
+    d, ob = scene.build(W, cache='fresh' not in sys.argv)
     say('built')
     deps = bpy.context.evaluated_depsgraph_get()
-    for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second'):
-        members = [o for o in ob['solid'] if o['who'] == who]
+    sets = {who: [o for o in ob['solid'] if o['who'] == who] for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second')}
+    ground = ob['ground'].name
+    for who, members in sets.items():
         for o in members:
-            if who in ('dantes', 'darchiac') and o.name.split('-')[1] in ('coat', 'cape', 'edge', 'trousers', 'gloves', 'boots', 'cuff-1', 'collar'):
+            if who == 'darchiac' and o.name.split('-')[1] in ('trousers', 'gloves', 'boots'):
                 o.modifiers.clear()
             only(o)
             for m in list(o.modifiers):
@@ -81,6 +84,8 @@ if what == 'sets':
             else:
                 bpy.ops.uv.smart_project(angle_limit=math.radians(70), island_margin=.0, scale_to_bounds=False, correct_aspect=False)
             bpy.ops.object.mode_set(mode='OBJECT')
+            me = o.data
+            u = me.uv_layers['bake']
             L = np.empty(len(me.loops) * 2, 'f4')
             (me.uv_layers['art'] if o.name.endswith('-face') else u).data.foreach_get('uv', L)
             L = L.reshape(-1, 2)
@@ -132,7 +137,7 @@ if what == 'sets':
         N /= np.linalg.norm(N, axis=1)[:, None] + 1e-9
         np.savez_compressed(f'{W}/geo-{who}.npz', V=V[vi[first]], N=N, UV=uv.reshape(-1, 2)[first], F=inv[tri].reshape(-1, 3), M=mv[vi[first]])
         say(who, len(first), 'points', len(tri) // 3, 'tris')
-    g = ob['ground']
+    g = bpy.data.objects[ground]
     X, Y, Z = d['ground']
     n, m = X.shape
     u = g.data.uv_layers.new(name='bake')
@@ -141,6 +146,9 @@ if what == 'sets':
     u.data.foreach_set('uv', (np.stack([(vi % m + .5) / m, (vi // m + .5) / n], 1)).astype('f4').ravel())
     g.name = 'set-ground'
     np.savez_compressed(f'{W}/geo-ground.npz', X=X[0], Y=Y[:, 0], Z=Z.astype('f4'))
+    for im in bpy.data.images:
+        if im.name.split('.')[0] in ('sky', 'needles'):
+            im.pack()                                                # pictures made here live only in memory
     bpy.ops.wm.save_as_mainfile(filepath=f'{W}/bake.blend')
     say('saved')
 
@@ -177,17 +185,39 @@ elif what == 'points':
         m.node_tree.links.remove(l)
     b.inputs['Alpha'].default_value = .55
     pick = [o for o in bpy.data.objects if o.type == 'MESH' and (o.name.startswith(('tree', 'far')) if group == 'wood' else o.name.split('-')[0] == group and not o.name.startswith('set-'))]
+    # everything of one kind is laid in one web first: the tree of rays is then built once, not two hundred times
     out = {}
     sc.render.bake.target = 'VERTEX_COLORS'
+    kinds = {}
     for o in pick:
+        kinds.setdefault(o.name.startswith('tree') and o.name.endswith('f'), []).append(o)
+    for needles, some in kinds.items():
+        V, F, C, n, names = [], [], [], 0, []
+        for o in some:
+            me = o.data
+            v = cloth.coords(o)
+            me.calc_loop_triangles()
+            f = np.empty(len(me.loop_triangles) * 3, 'i4')
+            me.loop_triangles.foreach_get('vertices', f)
+            c = np.empty(len(v) * 4, 'f4')
+            me.color_attributes['tint'].data.foreach_get('color', c)
+            V.append(v), F.append(f.reshape(-1, 3) + n), C.append(c.reshape(-1, 4)[:, :3]), names.append((o.name, n, n + len(v)))
+            n += len(v)
+        mat = some[0].data.materials[0]
+        for o in some:
+            bpy.data.objects.remove(o)
+        o = scene.mesh_np('all', np.concatenate(V), np.concatenate(F), mat)
+        stuff.tint(o, np.concatenate(C))
         only(o)
         c = o.data.color_attributes.new('lit', 'FLOAT_COLOR', 'POINT')
         o.data.color_attributes.active_color = c
-        needles = o.name.startswith('tree') and o.name.endswith('f')
         bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'} if needles else {'DIRECT', 'INDIRECT', 'COLOR'})
-        a = np.empty(len(o.data.vertices) * 4, 'f4')
-        c.data.foreach_get('color', a)
-        out[o.name] = a.reshape(-1, 4)[:, :3].astype('f2')
+        q = np.empty(n * 4, 'f4')
+        c.data.foreach_get('color', q)
+        q = q.reshape(-1, 4)[:, :3].astype('f2')
+        for name, i, j in names:
+            out[name] = q[i:j]
+        say('needles' if needles else 'bare', n)
     np.savez_compressed(f'{W}/points-{group}.npz', **out)
     say(group, len(out), 'things', {k: v.mean().round(3) for k, v in list(out.items())[:6]})
 

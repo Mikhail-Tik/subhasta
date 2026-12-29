@@ -14,7 +14,7 @@ export function picture(renderer: T.WebGLRenderer) {
     uniform sampler2D map; uniform vec2 dir; uniform float cut; varying vec2 vUv;
     void main() { vec3 c = vec3(0.); for (int i = -5; i <= 5; i++) { float f = float(i); c += max(min(texture2D(map, vUv + dir * f * 1.4).rgb, vec3(6.)) - cut, 0.) * exp(-f * f / 9.); } gl_FragColor = vec4(c / 5.2, 1.); }`,
   { map: { value: null }, dir: { value: new T.Vector2() }, cut: { value: 0 } });
-  const time = { value: 0 }, bright = { value: 1 };
+  const time = { value: 0 }, bright = { value: .84 };
   const develop = pass(/* glsl */ `
     uniform sampler2D map, b0, b1; uniform float time, bright; varying vec2 vUv;
     /* a film's shoulder and toe (Hable's curve), so that the red strip keeps its colour */
@@ -28,6 +28,7 @@ export function picture(renderer: T.WebGLRenderer) {
       float l = dot(c, vec3(.2126, .7152, .0722));
       c = mix(vec3(l), c, 1.13);
       c = curve(max(c, 0.) * 2.05) / curve(vec3(5.2));
+      c = mix(c, c * c * (3. - 2. * c), .22);
       c = mix(c, c * vec3(.94, .985, 1.07), smoothstep(.30, .0, l));
       gl_FragColor = vec4(clamp(c, 0., 1.), 1.);
       gl_FragColor = sRGBTransferOETF(gl_FragColor);

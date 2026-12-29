@@ -7,7 +7,7 @@ TEX = os.environ.get('TEX', '/home/user/w')
 lin = lambda h: tuple((c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4) for c in (((h >> s) & 255) / 255 for s in (16, 8, 0)))
 
 #            colour      weave  bump  rough
-CLOTH = {'greatcoat': (0x8d897f, 9, .30, .95), 'lining': (0x5a4c40, 14, .15, .9), 'greycoat': (0x77756e, 9, .22, .95), 'shuba': (0x3b3732, 9, .22, .95), 'blackcloth': (0x25242a, 12, .16, .9), 'browncloth': (0x54432f, 9, .2, .95), 'trousers': (0x3a3a40, 12, .16, .9),
+CLOTH = {'greatcoat': (0x8d897f, 9, .30, .95), 'lining': (0x75675a, 14, .15, .9), 'greycoat': (0x77756e, 9, .22, .95), 'shuba': (0x3b3732, 9, .22, .95), 'blackcloth': (0x25242a, 12, .16, .9), 'browncloth': (0x54432f, 9, .2, .95), 'trousers': (0x3a3a40, 12, .16, .9),
          'redcloth': (0x7e2420, 12, .15, .9), 'whitecloth': (0xb9b4a8, 12, .15, .9), 'velvet': (0x141317, 0, 0, .8), 'silk': (0x15151a, 0, 0, .5), 'whitesilk': (0xb4b0a8, 0, 0, .6), 'felt': (0x1d1b1c, 22, .12, .7),
          'glove': (0x5d4a36, 0, .1, .6), 'boot': (0x1b1817, 0, .1, .45), 'patent': (0x121113, 0, 0, .25), 'undercoat': (0x1f1610, 20, .5, 1.), 'silver': (0xa8a69f, 0, 0, .35), 'button': (0x2a2523, 0, 0, .4), 'silkbutton': (0x17161a, 0, 0, .5),
          'piping': (0x8c2a22, 0, 0, .9), 'snow': (0xe6ebf2, 0, 0, .9)}

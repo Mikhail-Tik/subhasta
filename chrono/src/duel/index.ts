@@ -4,14 +4,15 @@ import { matter, skyline, type Shared } from './matter';
 import { bump } from './motion';
 import { picture } from './picture';
 import { heaven } from './sky';
+import { wind } from './sound';
 import { breath, spindrift } from './weather';
 
 /* «Дуэль Пушкина, глазами Данзаса», `#duel`: ten minutes to five, the greatcoat is off and lies on the snow (board DP-1: the first frame).
    Nothing is said and nothing is asked; the viewer stands and looks about. What he sees and where it is written: briefs/duel-pushkina.md. */
-export interface Duel { scene: T.Scene; camera: T.PerspectiveCamera; renderer: T.WebGLRenderer; look: { yaw: number; pitch: number }; frame(dt: number): void; seek(t: number): void; leave(): void }
+export interface Duel { scene: T.Scene; camera: T.PerspectiveCamera; renderer: T.WebGLRenderer; look: { yaw: number; pitch: number }; eye: T.Vector3; frame(dt: number): void; seek(t: number): void; leave(): void }
 declare global { interface Window { __duel?: Duel } }
 
-export const FOV = 54, REST = { yaw: 0, pitch: -1.2 * Math.PI / 180 };
+export const FOV = 58, REST = { yaw: 0, pitch: 0 };
 /** how far one may turn standing in a trodden strip an arshin wide: all the way round, up to the moon and down to one's boots */
 export const PITCH = [-1.15, .95] as const;
 
@@ -35,7 +36,6 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   const f = await files(renderer, (share) => { fill.style.width = `${share * 100}%`; });
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 16 / 9, .06, 1200), lens = picture(renderer);
   const s: Shared = { time: { value: 0 }, gust: { value: 1 } }, m = matter(f, s);
-  camera.position.set(...f.place.eye as [number, number, number]);
   camera.rotation.order = 'YXZ';
   scene.add(heaven(s.time));
   const g = f.place.ground, at = f.snow.getAttribute('position'), nearest = (n: number, get: (i: number) => number, v: number): number => {
@@ -55,6 +55,8 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   const grains = spindrift(s);
   scene.add(grains, breath(f, s));
 
+  const eye = new T.Vector3(...f.place.eye as [number, number, number]);
+  const air = wind(s, signal);
   const look = { ...REST }, want = { ...REST };
   let held: { x: number; y: number } | null = null, raf = 0, last = 0, seen = false;
   const clampLook = (): void => { want.pitch = Math.min(PITCH[1], Math.max(PITCH[0], want.pitch)); };
@@ -94,22 +96,23 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     s.gust.value = .72 + .38 * Math.sin(t * .37 + 1.1) * Math.sin(t * .83) + .22 * Math.sin(t * .19 + 2);
     for (const [w, fn] of Object.entries(own) as [Who, (t: number) => [number, number, number, number]][]) { const [a, b, c, d] = fn(t); m.heads[w].turn.value.set(a, b, c); m.heads[w].chest.value = d; }
     /* one stands and breathes */
-    camera.position.set(f.place.eye[0]! + .006 * Math.sin(t * .7), f.place.eye[1]! + .0045 * Math.sin(t * 1.7), f.place.eye[2]! + .004 * Math.sin(t * .53));
+    camera.position.set(eye.x + .006 * Math.sin(t * .7), eye.y + .0045 * Math.sin(t * 1.7), eye.z + .004 * Math.sin(t * .53));
     camera.rotation.set(look.pitch + .0018 * Math.sin(t * .9), look.yaw + .0022 * Math.sin(t * .61), .0016 * Math.sin(t * .43));
   };
   const frame = (dt: number): void => {
     const k = 1 - Math.exp(-dt * 7);
     look.yaw += (want.yaw - look.yaw) * k; look.pitch += (want.pitch - look.pitch) * k;
     pose(s.time.value + dt);
+    air.follow(look.yaw);
     lens.draw(scene, camera);
     if (!seen) { seen = true; bar.remove(); canvas.style.opacity = '1'; }
   };
   const loop = (now: number): void => { raf = requestAnimationFrame(loop); if (document.hidden) { last = now; return; } const dt = Math.min(.1, (now - last) / 1000); last = now; frame(dt); };
   host.append(canvas);
   const view: Duel = {
-    scene, camera, renderer, look: want, frame,
+    scene, camera, renderer, look: want, eye, frame,
     seek(t) { look.yaw = want.yaw; look.pitch = want.pitch; pose(t); lens.draw(scene, camera); if (!seen) { seen = true; bar.remove(); canvas.style.opacity = '1'; } },
-    leave() { cancelAnimationFrame(raf); off.abort(); scene.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.Points) { o.geometry.dispose(); (o.material as T.Material).dispose(); } }); for (const t of [f.far, f.needles, ...Object.values(f.light)]) t.dispose(); lens.dispose(); renderer.dispose(); canvas.remove(); delete window.__duel; },
+    leave() { cancelAnimationFrame(raf); off.abort(); air.stop(); scene.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.Points) { o.geometry.dispose(); (o.material as T.Material).dispose(); } }); for (const t of [f.far, f.needles, ...Object.values(f.light)]) t.dispose(); lens.dispose(); renderer.dispose(); canvas.remove(); delete window.__duel; },
   };
   window.__duel = view;
   if (still) view.seek(6);
