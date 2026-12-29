@@ -45,6 +45,7 @@ import { type Falls, Lying, ROOM } from './shared/lying';
 import { SIT } from './shared/sitting';
 import { alone, packFrom, saddleOf, saddles } from './shared/riderless';
 import { type Shade, shadeOf, thickOf, tornOf } from './shared/torn';
+import { unevenAt } from './shared/dressing';
 import { EDGE } from './river';
 import type { Ground } from './ground';
 import { NIGHTS } from './night';
@@ -162,7 +163,18 @@ const YARD = {};
 export const ASTRAY = 1000;
 /* (ours) L-116: nobody of the second line sits down with the enemy nearer than this, m; of the first, within the reach of its fire */
 const WAITS_FROM = 400;
-const VOLLEY = 24, SHOT = ROUND, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
+/* L-126: how long a body takes to dress its ranks when it has come, s; and the number that holds both: how far each man is off his place (0…1), and over it the whole body (shared/dressing.ts) */
+/** What of a front (`half` of it to either hand of `at`) the ground of `b` shuts, m along the front, as far as it lies nearer than `far`: a battery that stands aslant shuts it with its near end */
+export function nearerThan(b: Block, at: { x: number; z: number; yaw: number }, far: number, half: number): { lo: number; hi: number } {
+  const c = Math.cos(at.yaw), s = Math.sin(at.yaw), P = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => { const x = b.x + b.c * b.hx * i! - b.s * b.hz * j! - at.x, z = b.z + b.s * b.hx * i! + b.c * b.hz * j! - at.z; return { u: c * x + s * z, f: s * x - c * z }; });
+  let lo = Infinity, hi = -Infinity; const take = (u: number): void => { lo = Math.min(lo, u); hi = Math.max(hi, u); };
+  P.forEach((p, k) => { const n = P[(k + 1) % 4]!; if (p.f < far) take(p.u); if (p.f < far !== n.f < far) take(p.u + ((far - p.f) / (n.f - p.f)) * (n.u - p.u)); });
+  return { lo: Math.max(-half, lo), hi: Math.min(half, hi) };
+}
+const STRAIGHT = { ahead: 0, turn: 0 }, HOUSES_NEAR = 100, DRESSES = 45, lost = (each: number, k: number): number => each + (1 - each) * Math.min(1, k / 0.15) + k;
+/* L-120: what of its own may stand before a battalion */
+const OWN = ['foot', 'gun', 'horse'] as const, OWN_WORDS = ['свой батальон', 'своя батарея', 'своя конница'];
+const VOLLEY = 24, SHOT = ROUND, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, /* L-120 (ours): how far ahead a body of its own keeps a battalion from firing */ MASKED = 300, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d), BEYOND = [...CHAINS, 294, 318, 342];
 /* a horse's whole stride at each gait, m (ours): the walk 1.7, the trot 2.6, the gallop 3.6, the charge 4.6 */
@@ -216,6 +228,7 @@ export const ARMY_NOTES: readonly string[] = [
   WALL_NOTE,
   'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой, и к минуте записи часть всегда на месте. Шаг — по уставу, где устав называет число: шаг в два фута (0,65 м), походом по дороге 85–90 шагов в минуту, скорым шагом 100 (французский устав 1 августа 1791 г., с. 22, 65, 130, 189–190); конь шагом 50–55, рысью 100–110, галопом 160–170 туазов в минуту (французский устав конницы 1788 г., с. 120); в атаку — рысью, после 500–600 шагов галопом, за 80–100 шагов «марш! марш!» (русский устав кавалерии 1797 г., с. 40). Реконструкция: последние 120 м атаки бегом (3 м/с), колонна к атаке строится в 600 м от цели, перестроение — 2,5 минуты, рысь — с 600 м, карьер — 8 м/с; один устав для обеих армий (русский пехотный устав 1797 г. даёт шаг не более ¾ аршина и 75 шагов в минуту — для церемониального марша).',
   'Строй: три шеренги, фут от груди до спины переднего (1791, с. 7); в колонне к атаке — дивизии по три шеренги, три шага между ними (с. 169); в походной колонне шеренги разомкнуты до трёх футов (с. 129), и солдаты идут не в ногу; между развёрнутыми батальонами 8 туазов (с. 330). Реконструкция: ширина ряда 0,62 м, восемь человек в ряд на походе, вторая линия в 230 м за первой. Офицеры и унтер-офицеры — у своих рот: капитан на правом фланге у первой шеренги, поручики и трое сержантов — в двух шагах за третьей (с. 8–9); одна рота на 120 человек, шпага и шарф — реконструкция. Цвета, которых лист формы не называет (ранец, чепрак, этишкет), — нейтральный тон: реконструкция. Каждое перестроение проходит пешком: человек идёт со своего места на новое, поворачиваясь туда, куда идёт; нога ставится на землю и не скользит.',
+  'Строй не по линейке — реконструкция под уставом. Как батальон теряет равнение, сказано во французском уставе 1 августа 1791 г.: стоит знаменосцу уклониться, и одно крыло укорачивает шаг, другое удлиняет, в одной половине люди теснят друг друга, в другой между рядами открываются щели («l’alignement se perdroit; il surviendroit des poussées dans le demi-bataillon de droite, et de l’ouverture dans les files du demi-bataillon de gauche», с. 198); неверный шаг одного идёт от соседа к соседу до самого крыла (с. 49). А. А. Жомини тоже пишет о «flottement» батальона, который идёт развёрнутым (Précis de l’art de la guerre. Т. 2, 1838, с. 230). На сколько метров и в каком месте — наше допущение: у знамени равнение держится, к крыльям теряется, под огнём и на ходу больше, в резерве порядок остаётся. Батальоны корпуса тоже стоят не на одной прямой, а следуют за местностью: до двух-трёх десятков метров вперёд и назад.',
   'Живой строй — реконструкция: шеренга гнётся под огнём, хвост колонны растягивается, отбитый батальон отходит толпой, двое из ряда идут к перевязке и возвращаются. Кто именно, когда и сколько — наше допущение.',
   'В лесу строй рвётся: ряды теряют касание локтей, одни уходят вперёд, другие отстают. Командир вестфальского батальона Ф. В. фон Лоссберг о бое в лесу у Утицы, письмо от 9 сентября 1812 г.: «как во всех лесных делах, где каждый хочет командовать, всё сильно перемешалось» («wie bei allen Waldaffairen, wo ein jeder commandiren will, sehr durch einander ging». Loßberg F. W. von. Briefe in die Heimath. Cassel, 1844. S. 178; перевод редакции). На сколько шагов кто отстал — реконструкция.',
   'Кто часами ждёт приказа в лесу, садится. Лоссберг, там же, S. 178: «несколько часов мы провели там в бездействии, ожидая приказаний, и теряли от ружейных пуль солдат, которые сидели и отдыхали» («Mehrere Stunden brachten wir auch, Befehle erwartend, unthätig darin zu, wo wir manchen Soldaten sitzend und ruhend durch Flintenkugeln verloren»; перевод редакции). Сколько людей сидит и когда кто встаёт — реконструкция.',
@@ -237,7 +250,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
   'Стрельба пехоты — реконструкция по французскому уставу 1 августа 1791 г., с. 57–59 и 89–90: огонь двух шеренг. Стреляют первая и вторая, обе стоя; третья заряжает и передаёт ружьё второй. Начинает правый ряд взвода, за ним следующий, а после первого выстрела каждый «заряжает и стреляет, не равняясь на других» (перевод редакции); конец — по барабану. Три батальона из четырёх стреляют так, четвёртый — залпами; кто именно, сколько секунд занимает приём и что русские стреляли так же — наше допущение.',
-  'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, а если залпами, то каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
+  'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, а если залпами, то каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; батальон, у которого больше половины фронта закрыто своими, не стреляет; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
   'Павшие — реконструкция под документом: лежат там, где упали, и остаются до конца дня; строй смыкается. Сколько — не больше нижней из документированных цифр потерь стороны за сражение, в доле нарисованных людей (цифры меньше 15 % численности — только убитые, только пленные, один день — не берутся). Когда и кто — наше допущение: потери идут, пока противник ближе 1,5 км, втрое чаще ближе 600 м, вшестеро — ближе 150 м; первая линия, стрелки и прислуга орудий теряют больше второй линии; часть не теряет больше 60 %. Место каждого — тоже наше: каждый лежит на своём месте, и там, где потом встанут пехота, орудие или упряжка, не лежит никто; кому не нашлось места рядом с рядами, тот раненым выходит из строя сам и падает в нескольких шагах.',
   'Ночь. Подтверждено расчётом: звёзды стоят на небе по дате, часу и месту, луна — там, где она была, и освещена настолько, насколько была. Реконструкция: костры биваков — примерно один на сто человек, рядами позади тех мест, куда части ставит план; часть, которую план впервые застаёт в атаке, ночует дальше от противника. Где горел каждый костёр, источники пакета не говорят.',
   'Султаны гренадер. У рядовых гренадерских полков на кивере чёрный волосяной султан, новый — с 4 февраля 1811 года: девять с половиной вершков в высоту (А. В. Висковатов. Историческое описание одежды и вооружения российских войск, ч. 10. СПб., 1900, с. 214, 216). Что в день сражения их не сняли — реконструкция: свидетельства об этом мы не нашли.',
@@ -425,6 +438,7 @@ export class Army {
     this.garrison();
     this.carryOff();
     this.losses();
+    this.masks();
     this.watch();
   }
   private readonly walls: Masonry['walls'];
@@ -1034,12 +1048,12 @@ export class Army {
     const q = list.find((e) => sec >= e.at && sec < e.at + e.out + CLASH + BACK_FOR + 5);
     if (!q) return;
     const t = sec - q.at, met = t - q.out, away = met - CLASH, ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
-    if (!q.mine) { if (met >= -2 && away < 3) { pose.gait = 'melee'; pose.volley = q.at + q.out; pose.loose = 0.8; } return; }
+    if (!q.mine) { if (met >= -2 && away < 3) { pose.gait = 'melee'; pose.volley = q.at + q.out; pose.loose = Math.max(pose.loose ?? 0, 0.8); } return; }
     /* out at a run, evenly but for the first and the last steps; back at a walk, each for himself */
     const f = away < 0 ? evenly(t / q.out) : 1 - evenly(away / BACK_FOR);
     pose.x += (q.x - pose.x) * f; pose.z += (q.z - pose.z) * f; pose.yaw += (q.yaw - pose.yaw) * f;
     /* (the way is counted down again: the shader steps him by it) */
-    pose.odometer += f * q.gone; pose.loose = 0.8;
+    pose.odometer += f * q.gone; pose.loose = Math.max(pose.loose ?? 0, 0.8);
     if (met < 0) { pose.gait = 'charge'; pose.free = true; pose.stride = 1; pose.scatter = 0.34 * ease(t / 25) * ease(-met / 20); }
     else if (away < 0) { pose.gait = 'melee'; pose.volley = q.at + q.out; }
     else { pose.gait = 'back'; pose.free = true; pose.volley = q.at + q.out + CLASH; pose.scatter = 0.6 * ease(away / 40) * ease((BACK_FOR - away) / 45); }
@@ -1280,7 +1294,7 @@ export class Army {
     pose.x += s * f; pose.z -= c * f; pose.odometer += f; pose.leave = 0;
     /* its ranks come loose as it goes, and it falls in again at the end */
     const held = pose.loose ?? 0, all = q.to - q.at, been = sec - q.at;
-    pose.loose = held + (Math.max(held, 0.85) - held) * ease(been / 40) * ease((all - been) / 40);
+    pose.loose = held + (Math.max(held, 2.6) - held) * ease(been / 40) * ease((all - been) / 40);
     const apart = (j: number): number => { const w = q.steps[j]; return !w ? 0 : w.do === 'back' ? 0.62 : w.do === 'rally' ? 0 : w.do === 'fire' ? 0.2 : 0.16; };
     pose.scatter = apart(k - 1) + (apart(k) - apart(k - 1)) * ease(t / (e.do === 'rally' ? Math.min(50, e.t) : e.do === 'back' ? 40 : 15));
     if (k === q.steps.length - 1) pose.scatter *= ease((e.t - t) / 20);
@@ -1298,12 +1312,13 @@ export class Army {
   /* L-107: all the ground where a body of troops stands or passes at any hour of the day: no fallen trunk lies across it */
   private readonly trod = new Taking();
   trodden(b: Block): boolean { return !this.trod.free(b, 0, 1, 1.5); }
+  private rows = new Taking();
   /* L-109: and who stands where, from when to when: nobody lies under their feet */
   private stands: { b: Block; from: number; to: number }[] = [];
   private passages(): void {
     interface Row extends Standing { a: ArmyUnit; part: Part; group: Part }
     this.gates.clear(); this.stands = [];
-    const rows = new Taking(), wanted = new Map<Part, { cut: Through; row: Row }[]>();
+    const rows = this.rows = new Taking(), wanted = new Map<Part, { cut: Through; row: Row }[]>();
     for (const a of this.units) {
       const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, { ways } = this.track(a);
       a.parts.forEach((part, k) => {
@@ -1666,6 +1681,17 @@ export class Army {
 
   /* where a unit's parts stand at a record: its layout on the record's front; a work it holds has its batteries in it and its
      battalions behind the parapet (a scheme: the sources name the work, not the ground behind it) */
+  /* L-126: in a town and in a village's street the houses, the walls and the lots say where a battalion stands, not the lie of the ground */
+  private readonly built = new Set<string>();
+  private amongHouses(x: number, z: number): boolean {
+    if (!this.built.size) { this.built.add('-'); for (const h of this.houses) for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) this.built.add(`${Math.floor(h.x / HOUSES_NEAR) + i},${Math.floor(h.z / HOUSES_NEAR) + j}`); }
+    return this.built.has(`${Math.floor(x / HOUSES_NEAR)},${Math.floor(z / HOUSES_NEAR)}`) || (!!this.keepers && this.town(groundBlock(x, z, 0, HOUSES_NEAR, HOUSES_NEAR)));
+  }
+  private readonly opens = new Map<Part, number[]>();
+  private inOpen(a: ArmyUnit, part: Part, i: number): number {
+    let at = this.opens.get(part); if (!at) this.opens.set(part, (at = []));
+    return (at[i] ??= ((q) => (!q || !this.amongHouses(q.x, q.z) ? 1 : 0))(this.laid.get(a)?.[i]?.[a.parts.indexOf(part)]));
+  }
   private places(a: ArmyUnit, r: Rec, lay: number, mirrored: boolean): { x: number; z: number; yaw: number; seat?: boolean }[] {
     const fx = Math.sin(lay), fz = -Math.cos(lay), rx = Math.cos(lay), rz = Math.sin(lay);
     let work = null as Seat | null;
@@ -1676,13 +1702,15 @@ export class Army {
     const behind = work && Math.hypot(work.x - r.x, work.z - r.z) < 150, i = this.plans.get(a.u.id)!.recs.indexOf(r), mans = (k: number): { work: number; line: number } | undefined => this.manned.get(`${a.u.id}:${i}:${k}`);
     const placed = a.parts.map((part, k) => {
       const ox = mirrored ? -part.ox : part.ox;
-      let x = r.x + rx * ox - fx * part.oz, z = r.z + rz * ox - fz * part.oz;
+      /* L-126: the front of a corps is not ruled over the field either */
+      const even = part.wall || this.amongHouses(r.x + rx * ox - fx * part.oz, r.z + rz * ox - fz * part.oz) ? STRAIGHT : unevenAt(part.ox, part.oz, this.index.get(a)!), oz = part.oz + (mirrored ? even.ahead : -even.ahead);
+      let x = r.x + rx * ox - fx * oz, z = r.z + rz * ox - fz * oz;
       const post = mans(part.bat ? a.parts.indexOf(part.bat) : k);
       /* L-124: the battalion that mans a work forms behind its gorge */
       if (post) { const o = this.forts[post.work]!.lines[post.line]!, back = BEHIND + (o.closed ? Math.max(...o.pts.map((q) => -((q.x - o.c.x) * o.fx + (q.z - o.c.z) * o.fz))) : 0); return { x: o.gorge.x - o.fx * back, z: o.gorge.z - o.fz * back, yaw: Math.atan2(o.fx, -o.fz), seat: true }; }
       if (behind && (part.kind === 'foot' || part.kind === 'horse' || part.kind === 'skirm')) { const s = part.kind === 'horse' ? 260 : 140; x -= fx * s; z -= fz * s; }
       if (part.seat && r.state === 'defending' && this.holds.get(a.u.id)!.from <= r.m && this.holds.get(a.u.id)!.to > r.m) return { x: part.seat.x, z: part.seat.z, yaw: part.seat.yaw, seat: !part.seat.open };
-      return { x, z, yaw: lay };
+      return { x, z, yaw: lay + even.turn };
     });
     /* nobody stands in the river of a town (shared/dryground.ts); a unit in a work keeps to the work */
     if (work) return placed;
@@ -1867,6 +1895,39 @@ export class Army {
     return at(M) + (at(M + 1) - at(M)) * (t - M);
   }
 
+  /* L-120: a battalion does not fire into the backs of its own. By the minutes of the day: whether more than half of its front has a battalion, a squadron or a
+     battery of its own side before it, nearer than the enemy it would fire at. A battery shuts all the ground from its first gun to its last. */
+  private readonly shut = new Map<Part, Uint8Array>();   // 0 — the ground is free, else 1 + the place in OWN of what shuts the most of it
+  private masks(): void {
+    interface Row { a: ArmyUnit; part: Part; group: Part }
+    const minutes = this.gridTo - this.gridFrom + 1, of = OWN.map(() => 0);
+    for (const a of this.units) {
+      const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, near = this.nearGrid[this.index.get(a)!]!;
+      a.parts.forEach((part, k) => {
+        if (part.kind !== 'foot' || !part.first || part.wall) return;
+        p.recs.forEach((r, i) => {
+          const q = laid[i]![k]!, from = Math.max(0, Math.floor(r.m) - this.gridFrom), to = Math.min(minutes, i < p.legs.length ? Math.ceil(p.recs[i + 1]!.m) - this.gridFrom : minutes);
+          const c = Math.cos(q.yaw), s = Math.sin(q.yaw), half = part.front / 2, ahead = groundBlock(q.x + s * (MASKED / 2 + 3), q.z - c * (MASKED / 2 + 3), q.yaw, half, MASKED / 2);
+          const own = this.rows.near(ahead, r.m * 60, (to + this.gridFrom) * 60).filter((b) => { const e = (b as unknown as { own: Row }).own; return e.a.u.side === a.u.side && e.group !== part && e.part.kind !== 'skirm'; }) as (Block & { from: number; to: number })[];
+          if (!own.length) return;
+          /* how much of its front each of them shuts, and how far ahead it stands */
+          const cuts = own.map((b) => { const dx = b.x - q.x, dz = b.z - q.z, u = c * dx + s * dz, w = Math.abs(b.hx * (b.c * c + b.s * s)) + Math.abs(b.hz * (b.c * s - b.s * c)); return { lo: Math.max(-half, u - w), hi: Math.min(half, u + w), far: s * dx - c * dz, deep: Math.abs(b.hx * (b.c * s - b.s * c)) + Math.abs(b.hz * (b.c * c + b.s * s)), b, from: b.from, to: b.to, what: OWN.indexOf((b as unknown as { own: Row }).own.part.kind as typeof OWN[number]) }; }).filter((e) => e.hi > e.lo && e.far > 4).sort((x, y) => x.lo - y.lo);
+          const counts = (e: typeof cuts[number], t: number, d: number): boolean => e.from <= t && e.to > t && e.far < d;
+          for (let m = from; m < to; m++) {
+            const t = (m + this.gridFrom + 0.5) * 60; let sum = 0, end = -half; of.fill(0);
+            /* who stands across the enemy's distance shuts only what of him is nearer; they are few, and only then the order may change */
+            let there: { lo: number; hi: number; what: number }[] = cuts;
+            if (cuts.some((e) => e.from <= t && e.to > t && Math.abs(e.far - near[m]!) < e.deep)) there = cuts.filter((e) => e.from <= t && e.to > t && e.far - e.deep < near[m]!).map((e) => (e.far + e.deep <= near[m]! ? e : { what: e.what, ...nearerThan(e.b, q, near[m]!, half) })).sort((x, y) => x.lo - y.lo);
+            for (const e of there) if ((there !== cuts || counts(e as typeof cuts[number], t, near[m]!)) && e.hi > end) { const more = e.hi - Math.max(end, e.lo); sum += more; of[e.what]! += more; end = e.hi; }
+            if (sum > half) { let g = this.shut.get(part); if (!g) this.shut.set(part, (g = new Uint8Array(minutes))); g[m] = 1 + of.indexOf(Math.max(...of)); }
+          }
+        });
+      });
+    }
+  }
+  /** a battalion holds its fire: its own stand before it */
+  masked(part: Part, sec: number): boolean { return !!this.shut.get(part)?.[Math.floor(sec / 60) - this.gridFrom]; }
+
   /* how near the enemy is, m, evened out over two minutes: a record that begins does not change the ranks at once */
   private enemyNear(a: ArmyUnit, sec: number): number {
     const grid = this.nearGrid[this.index.get(a) ?? -1], t = sec / 60 - this.gridFrom, M = Math.floor(t), x = t - M, at = (m: number): number => grid?.[Math.min(grid.length - 1, Math.max(0, m))] ?? 9999;
@@ -1900,7 +1961,16 @@ export class Army {
     /* L-119: and on the road through a town and over a bridge there are houses and the water on either hand */
     const kept = a.parts[a.parts.indexOf(part) + 1]?.bat === part ? 0.12 : this.track(a).ways[i]?.[a.parts.indexOf(part)]?.over ? Math.min(stood, 0.2) : stood;
     pose.loose = stood + (kept - stood) * road;
-    let apart = 0;
+    /* L-126: and the body as a whole its dressing: under fire and after losses while it stands, and by and by as it goes; it dresses again when it has come */
+    let k = (0.55 * fire + Math.min(0.4, (1 - pose.alive) * 1.6)) * (0.3 + 0.7 * fire), apart = 0;
+    if (kept === stood) for (const j of [i - 1, i]) {
+      const leg = p.legs[j]; if (!leg || !(leg.D > 1) || leg.over || sec <= leg.go0 || sec >= leg.go1 + DRESSES) continue;
+      const s = (v: number): number => { const q = Math.min(1, Math.max(0, v)); return q * q * (3 - 2 * q); };
+      k = Math.max(k, k + (1.1 + 0.5 * fire - k) * s((sec - leg.go0) / 120) * s((leg.go1 + DRESSES - sec) / DRESSES));
+    }
+    /* among houses the streets hold a body together, and who stands by a wall has his place there (shared/around.ts): by and by as it comes in and goes out */
+    const here = this.inOpen(a, part, i), leg = p.legs[i]; k *= leg && sec > leg.go0 ? here + (this.inOpen(a, part, i + 1) - here) * Math.min(1, (sec - leg.go0) / Math.max(1, leg.go1 - leg.go0)) : here;
+    if (k > 0.01 && !at.stale) pose.loose = lost(pose.loose, k);
     for (const j of [i - 1, i]) {
       const leg = p.legs[j], to = p.recs[j + 1];
       /* (over the bridges and through the gates they go «with order» — Chambray, p. 317) */
@@ -2230,7 +2300,7 @@ export class Army {
    *  level with the third, out of the way of the muskets; six paces ahead when it goes at the enemy (Règlement 1791, the firings and p. 245) */
   private post(a: ArmyUnit, p: Part, sec: number): number {
     const g = this.index.get(a) ?? -1, grid = this.engagedGrid[g], near = this.nearGrid[g], deep = (p.spec.ranks - 1) * p.spec.rankSpacing, ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
-    const under = (m: number): number => (p.first && grid?.[m - this.gridFrom] && near![m - this.gridFrom]! < VOLLEY_RANGE ? deep : POST.rank);
+    const shut = this.shut.get(p), under = (m: number): number => (p.first && grid?.[m - this.gridFrom] && near![m - this.gridFrom]! < VOLLEY_RANGE && !shut?.[m - this.gridFrom] ? deep : POST.rank);
     /* each battalion at its own second of the minute it comes under fire in */
     const t = sec / 60 - p.seed * 0.8, M = Math.floor(t), rest = under(M - 1) + (under(M) - under(M - 1)) * ease(((t - M) * 60) / 7);
     /* it steps out before the battalion does («Bataillon en avant», then «Marche»), stays out when the attack checks or gives ground, and is back in time for the volley */
@@ -2249,8 +2319,8 @@ export class Army {
      fires at its n-th beat (ours: a little over half of the time, each in minutes of its own) */
   private fires(p: Part, n: number): boolean { const round = 20 + Math.floor(p.seed * 997) % 14; return (((n + Math.floor(p.seed * 7919)) % round) + round) % round < round * 0.55; }
   private away(p: Part, sec: number): boolean { return !!this.fights.get(p)?.some((q) => sec >= q.at && sec < q.to) || !!this.waves.get(p)?.some((q) => sec >= q.at && sec < q.to) || !!this.strikes.get(p)?.some((q) => (q.mine ? sec >= q.at && sec < q.at + q.out + CLASH + BACK_FOR + 5 : sec >= q.at + q.out - 2 && sec < q.at + q.out + CLASH + 3)); }
-  /* whether it fires at its beat `t`: in a bout, on its place, and with the time to load before it goes at the enemy */
-  private shot(p: Part, t: number): boolean { return this.fires(p, Math.round((t - p.seed * VOLLEY) / VOLLEY)) && !this.away(p, t) && !this.away(p, t + ALL_LOADED); }
+  /* whether it fires at its beat `t`: in a bout, on its place, with none of its own before it (L-120), and with the time to load before it goes at the enemy */
+  private shot(p: Part, t: number): boolean { return this.fires(p, Math.round((t - p.seed * VOLLEY) / VOLLEY)) && !this.away(p, t) && !this.away(p, t + ALL_LOADED) && !this.masked(p, t); }
   /* the volley its muskets are at (shared/hold.ts): the last one, or from a little before it the first of a bout or the start of an attack, for which
      the ranks shoulder arms; undefined — nothing for long */
   private fired(p: Part, sec: number): number | undefined {
@@ -2274,7 +2344,7 @@ export class Army {
       while (this.shot(p, to + VOLLEY)) to += VOLLEY;
       this.bouts.set(p, (run = { from, to }));
     }
-    const g = this.index.get(a) ?? -1, grid = this.engagedGrid[g]!, near = this.nearGrid[g]!, hot = (m: number): boolean => (p.wall ? p.wall.hot?.[m] === 1 && p.wall.hot[m + 1] === 1 : grid[m] === 1 && near[m]! < VOLLEY_RANGE && (near[m + 1] ?? 9999) < VOLLEY_RANGE);
+    const g = this.index.get(a) ?? -1, grid = this.engagedGrid[g]!, near = this.nearGrid[g]!, shut = this.shut.get(p), hot = (m: number): boolean => (p.wall ? p.wall.hot?.[m] === 1 && p.wall.hot[m + 1] === 1 : grid[m] === 1 && !shut?.[m] && near[m]! < VOLLEY_RANGE && (near[m + 1] ?? 9999) < VOLLEY_RANGE);
     let first = Math.floor(sec / 60) - this.gridFrom, last = first;
     if (!hot(first)) return undefined;
     const lead = 2 - VOLLEY_AT.ready, minute = (m: number): number => (m + this.gridFrom) * 60;
@@ -2593,6 +2663,8 @@ export class Army {
     if (inWork) lines.push({ label: 'Место', text: 'в укреплении, на площадке за бруствером: перед стволом он срезан ниже' });
     else if (mans) lines.push({ label: 'Место', text: this.crowd.over(best.x, best.z) > 0.4 ? 'на ступени за бруствером: отсюда стреляют поверх него' : 'в резерве укрепления, за его спиной' });
     if (inWork || mans) notes.push(WORK_NOTE);
+    const before = part.kind === 'foot' && best && this.crowd.pose(part.row)?.form === 'line' && this.enemyNear(a, this.lastSec) < VOLLEY_RANGE ? this.shut.get(part)?.[Math.floor(this.lastSec / 60) - this.gridFrom] : 0;
+    if (before) lines.push({ label: 'Огонь', text: `ждёт приказа: впереди ${OWN_WORDS[before - 1]}, стрелять некуда` });
     if (part.kind === 'foot' && part.spec.officers) {
       lines.push({ label: 'Офицеры', text: `по ${part.spec.officers / 6 * 3} офицеров и унтер-офицеров при батальоне: капитан — на правом фланге роты, поручики и сержанты — за третьей шеренгой` });
       notes.push(`Офицеры и унтер-офицеры: места в строю — по французскому уставу 1 августа 1791 г., с. 8–9 (поручик и подпоручик — в двух шагах за третьей шеренгой, фельдфебель — за правым флангом второго отделения, сержанты держат ружьё в правой руке). Реконструкция: одна рота на ${COMPANY} человек; шпага, шарф и эполеты офицера; цвет шарфа таблицы мундиров не называют — он дан нейтральным тоном.`);

@@ -11,6 +11,7 @@
        order (pairs 9 m apart, every other pair 6 m back) and the crews' places round a gun. */
 import { DRILL } from '../core/battle';
 import { partyPlace } from './shared/colours';
+import { bentLine, DRESS, woundColumn } from './shared/dressing';
 import type { Formation } from './crowd';
 import { LIMBER, TEAM } from './geometry';
 import { easeOf, gunnerAt, POSTS, READY } from './shared/gunners';
@@ -77,9 +78,11 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
    a battalion that goes back under fire, or runs with the bayonet, comes apart — some keep by their comrades, many run each for himself.
    How far and which man is ours (a reconstruction). Everything is a function of the
    second. The same reckoning stands in the figures' shader (crowd.ts stray()): keep the two in step.
-   `loose` 0…1 — how far the ranks have lost their dressing; `scatter` 0…1 — how far the body has come apart. */
-export function stray(form: Formation, n: number, alive: number, seed: number, row: number, x: number, loose: number, scatter: number, t: number): { x: number; z: number; turn: number; alone: number } {
+   `loose` 0…1 — how far the ranks have lost their dressing, each man for himself; what is over 1 — how far the body as a whole has (shared/dressing.ts);
+   `scatter` 0…1 — how far the body has come apart. x, z — his place in the formation. */
+export function stray(form: Formation, n: number, alive: number, seed: number, row: number, x: number, z: number, both: number, scatter: number, t: number): { x: number; z: number; turn: number; alone: number } {
   const h1 = hash11(seed * 53.9) - 0.5, h2 = hash11(seed * 67.3), h3 = hash11(seed * 79.1);
+  const loose = Math.min(1, both), k = both - loose;
   let dx = 0, dz = 0, turn = 0, alone = 0;
   if (form === 'line' || form === 'column') {
     dz = loose * (0.42 * Math.sin(x * 0.09 + row * 1.7 + t * 0.011) + 0.2 * Math.sin(x * 0.27 + row * 0.9)) + (h2 - 0.5) * 0.42 * loose;
@@ -90,6 +93,7 @@ export function stray(form: Formation, n: number, alive: number, seed: number, r
     const last = Math.max(0, (n + 1) / Math.max(alive, 1) - 0.88) / 0.12;
     dz = loose * (last * last * (6 + 34 * h2) + (h2 - 0.5) * 0.5); dx = loose * h1 * 0.5;
   }
+  if (k > 0) { const b = form === 'line' ? bentLine(x, row, k, t) : form === 'column' || form === 'march' ? woundColumn(z, row, k, t) : null; if (b) { dx += b.x; dz += b.z; } }
   if (scatter > 0 && (form === 'line' || form === 'column' || form === 'march')) {
     alone = Math.min(1, Math.max(0, scatter * 1.5 - h3 * 0.75));
     dx += alone * h1 * 30; dz += alone * (h2 * h2 * 40 - 7); turn += alone * h1 * 0.5;
@@ -228,10 +232,10 @@ export function aside(q: Gate | undefined, form: Formation, alive: number, g: Li
   const w = q && gateOf(q, form, alive, g, x, z, seed, horse);
   return w ? { x: w.x * w.gone, z: w.z * w.gone } : { x: 0, z: 0 };
 }
-/** all in one number of the units' texture: hundredths of `loose`, and `scatter` in the fraction; below zero the fraction is the leave of the
+/** all in one number of the units' texture: hundredths of `loose` (0…4), and `scatter` in the fraction; below zero the fraction is the leave of the
  *  wounded instead (a body stands and fires, or runs): up to a half — it grows or holds, over a half — the body is about to move, all come back */
 export const packStray = (loose: number, scatter: number, leave = 0, last = false): number => {
-  const L = Math.round(Math.min(1, Math.max(0, loose)) * 100), one = (v: number): number => Math.min(1, Math.max(0, v));
+  const L = Math.round(Math.min(1 + DRESS.most, Math.max(0, loose)) * 100), one = (v: number): number => Math.min(1, Math.max(0, v));
   return scatter <= 0 && leave > 0.001 ? -(L + (last ? 0.5 : 0) + one(leave) * 0.49) : L + one(scatter) * 0.99;
 };
 export const unpackStray = (v: number): { loose: number; scatter: number; leave: number; last: boolean } => {
