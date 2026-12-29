@@ -164,6 +164,19 @@ describe('K-1, descent and arrival',()=>{
       child.geometry.dispose();child.material.dispose();
     }
   });
+  it('carries both feet of each reader on the bank above the shallows',()=>{
+    const bed=riverBed(people), readers=people.filter(f=>f.dress==='byzantine-clergy');
+    expect(readers.length).toBe(3);
+    for(const {at:[x,z],id} of readers){
+      for(const dx of [-.16,0,.16])for(const dz of [-.16,0,.16]){
+        const y=bed(x+dx,z+dz);
+        expect(y,id).toBeGreaterThan(water.level);
+        expect(Math.abs(y),id).toBeLessThan(.012);
+      }
+    }
+    // Preserve the dip where the traveller submerges the right hand.
+    expect(bed(1.986,5.471)).toBeLessThan(water.level-.12);
+  });
   it('supports the complete body of every bather on the silt, including the moving elder',()=>{
     const bed=riverBed(people);
     for(const f of swimmers) {

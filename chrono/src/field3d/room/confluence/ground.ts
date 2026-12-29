@@ -100,6 +100,10 @@ export function longShadows(group:THREE.Group){
 // feet of each standing person. The river surface remains at its recorded level.
 export function riverBed(people:readonly {at:readonly number[],depth?:number,path?:unknown}[]){
   const anchors=people.filter(p=>p.depth && !p.path);
+  // The readers stand at ground zero, even where the natural shelf dips
+  // below the surface. Carry sand out from the bank to both feet. Derive
+  // the footprint from the cast, so it follows any change of blocking.
+  const margin=people.filter(p=>!p.depth && !p.path && p.at[0]!>0 && p.at[0]!<1.6);
   return (x:number,z:number)=>{
     const sand=silt(x,z);
     let bed=-.08-Math.min(2.94,.16*x+.04*noise2(x,z));
@@ -120,6 +124,12 @@ export function riverBed(people:readonly {at:readonly number[],depth?:number,pat
       const line=z<5?14+(z+6)*2/11:16-(z-5)*2/9;
       bed+=(-1-bed)*smooth(.92,.39,Math.abs(line-x));
     }
-    return sand+(bed-sand)*smooth(1.72,2.5,x);
+    let y=sand+(bed-sand)*smooth(1.72,2.5,x);
+    if(x>-.14 && x<2.5)for(const p of margin){
+      const dx=x-p.at[0]!,dz=z-p.at[1]!;
+      const reach=smooth(.94,.47,Math.hypot(dx>0?1.16*dx:.52*dx,dz));
+      y+=(.004-y)*reach*smooth(-.14,.22,x);
+    }
+    return y;
   };
 }
