@@ -1,8 +1,9 @@
+import { ownOf, offAt, clumpsAt, bushOf, bushTall } from '../shared/stand';
 import * as T from 'three';
 import { atmosphere, dice, type Air } from './air';
 import { rise } from './land';
 import { trees } from './scenery';
-import { centre, ease, fork, spur, stream } from './way';
+import { centre, ease, fork, spur, stream, yard } from './way';
 
 // The trunk, its two orders of forks and the leaf masses belong to one
 // tree. No billboard turns to meet the eye when looking back up the slope.
@@ -10,6 +11,7 @@ export function verges(scene: T.Scene, u: Air) {
   const rnd = dice(7149);
   const stem = new T.CylinderGeometry(1, 1, 1, 7, 1, true);
   const crown = new T.IcosahedronGeometry(1, 0);
+  const twigs=new T.IcosahedronGeometry(1,1);
   const stalks = new T.BufferGeometry();
   const blades: number[] = [];
   for (let i = 0; i < 13; i++) {
@@ -64,11 +66,13 @@ export function verges(scene: T.Scene, u: Air) {
           vec2 p=vec2(pos.x+.58*pos.z,pos.y+.72*pos.z);
           float dist=distance(pos,cameraPosition);
           float grainLeaf=textureLod(grain,(p*26.+.5)/256.,0.).b;
-          float cluster=.46*n(p*2.9)+.27*n(p*7.2)+.27*grainLeaf;
+          vec2 cut=p+vec2(seed*3.7,seed*5.8);
+          float small=textureLod(grain,(cut*7.3+.5)/256.,0.).g;
+          float cluster=.37*n(p*2.9)+.32*small+.31*grainLeaf;
           float grazing=abs(dot(normalize(leaf),normalize(pos-cameraPosition)));
-          float airspace=.306+.285*(1.-smoothstep(.08,.76,grazing))+.054*sin(seed*137.);
+          float airspace=.477+.234*(1.-smoothstep(.08,.76,grazing))+.054*sin(seed*137.);
           if(cluster<airspace-.019*smoothstep(45.,122.,dist)) discard;
-          float tip=max(.0,shade)*(.57+.63*cluster)*(.62+cluster)*(.54+.79*grainLeaf);
+          float tip=max(.0,shade+.34*(small-.5))*(.41+.63*cluster)*(.36+cluster)*(.36+1.34*grainLeaf);
           vec3 c=mix(vec3(.064,.073,.041),vec3(.257,.26,.144)+vec3(.11,.048,.023)*sin(seed*61.),tip);
           c+=vec3(.217,.13,.031)*pow(max(.0,dot(sun(),normalize(pos-cameraPosition))),6.)*tip;
         #else
@@ -98,27 +102,54 @@ export function verges(scene: T.Scene, u: Air) {
     scene.add(mesh);
     batches.push({mesh, x, range: kind === 2 ? 64 : 226});
   }
+  clumpsAt(610,-133,1220,342);
+  const young=dice(49325);
   for (let lo = 42; lo < 1202; lo += 40) {
-    const stems: number[] = [], crowns: number[] = [], tufts: number[] = [];
+    const fine:number[]=[], stems: number[] = [], crowns: number[] = [], tufts: number[] = [];
     for (const {x, z, w, h, species, r} of trees) {
       if (x < lo || x >= lo+40) continue;
-      const y = rise(x, z), dx = (rnd()-.5)*.161*h;
-      stems.push(x, y-.44, z, 1.34*r, x+dx, y+.86*h, z, rnd()*.9+species-.45);
+      const y=rise(x,z), type=ownOf(species);
+      const parts=Math.abs(z-centre(x))<45?6:2;
+      for(let j=0;j<parts;j++){
+        const t=.9*j/parts, u=.9*(j+1)/parts;
+        const [a,b]=offAt(type,t),[c,d]=offAt(type,u);
+        stems.push(x+h*a,y+h*t-(j?.027:.44),z+h*b,1.46*r*type.stout*(1-t),
+          x+h*c,y+u*h,z+h*d,species);
+      }
       for (let k = 0; k < 10; k++) {
         const a = k*2.4 + species*57, t = .39 + k*.058;
-        const edge = (.21+.53*Math.sin(t*Math.PI))*(.57+.6*rnd())*w;
-        const ex = x+t*dx+Math.cos(a)*edge, ez = z+Math.sin(a)*edge;
-        const ey = y+t*h, size = w*(.39+.27*rnd());
-        stems.push(x+dx*(t-.22), ey-.213*h, z, r*(.43-.25*t), ex, ey, ez, species);
+        const [dx,dz]=offAt(type,t-.22);
+        const edge = type.broad*(.21+.53*Math.sin(t*Math.PI))*(.57+.6*rnd())*w;
+        const ex=x+h*dx+Math.cos(a)*edge, ez=z+h*dz+Math.sin(a)*edge;
+        const ey = y+t*h, size = w*type.broad*(.34+.245*rnd());
+        stems.push(x+h*dx, ey-.22*h, z+h*dz, r*(.43-.25*t), ex, ey, ez, species);
         crowns.push(ex, ey, ez, .083*(t-.6), size, size*(.79+rnd()*.87), size*(.7+rnd()*.52), species+t);
         if (Math.abs(z - centre(x)) < 42) {
           for (let j = 0; j<3; j++) {
             const b = a+j*2.21, vx = ex+Math.cos(b)*size, vz = ez+Math.sin(b)*size;
             const vy = ey+size*(rnd()-.26);
             stems.push(ex, ey, ez, .135*r, vx, vy, vz, species+.37);
-            crowns.push(vx, vy, vz, .03, size*.48, size*.77, size*.53, species+b);
+            fine.push(vx,vy,vz,.03,size*.42,size*.66,size*.47,species+b);
+            if (Math.abs(z-centre(x))<19) {
+              const tip=vx+.44*size*Math.cos(b+.57), high=vy+size*.4, back=vz+.42*size*Math.sin(b+.57);
+              stems.push(vx,vy,vz,.051*r,tip,high,back,species+.53);
+              crowns.push(tip,high,back,.134,size*.28,size*.29,size*.26,species+b*.18);
+            }
           }
         }
+      }
+    }
+    for(let i=0;i<43;i++){
+      const x=lo+40*young(), z=centre(x)+(i%2?1:-1)*(8+young()*43);
+      const b=bushOf(lo,i,x,z), delta=b.z-centre(b.x);
+      if (Math.abs(delta)<7.8 || b.x<173 || b.x>974 || Math.abs(b.x-463)<14 ||
+        Math.abs(b.x-636)<41 && delta>0 || Math.abs(delta-spur(b.x))<4 ||
+        Math.abs(delta-fork(b.x))<6)continue;
+      const y=rise(b.x,b.z), h=.51*bushTall(b,young());
+      for(let k=0;k<4;k++){
+        const a=2.41*k+i, px=b.x+.35*h*Math.cos(a),pz=b.z+.35*h*Math.sin(a);
+        stems.push(b.x,y-.19,b.z,.056,px,y+.68*h,pz,3.21);
+        crowns.push(px,y+.58*h,pz,-.041,.52*h,.57*h,.45*h,2.4+a);
       }
     }
     for (let i = 0; i < 5300 && lo < 1042; i++) {
@@ -127,7 +158,8 @@ export function verges(scene: T.Scene, u: Air) {
       const z = centre(x)+d;
       const bank = Math.abs(d+1)-4.77;
       const trail = x>62 && x<208 ? Math.abs(d-spur(x)) : 55;
-      const space = Math.min(bank, trail-.84, Math.abs(d-fork(x))-3.68, Math.abs(stream(x, d))-5);
+      const nearYard=x>586&&x<666?Math.abs(d-yard(x))-.86:80;
+      const space = Math.min(bank,nearYard,Math.hypot(x-638,d-13)-3.4, trail-.84, Math.abs(d-fork(x))-3.68, Math.abs(stream(x, d))-5);
       if (space<-.35 || x>1000 && Math.abs(d)>5.9) continue;
       const patch = .5+.25*Math.sin(x*1.3+z*.85)+.25*Math.cos(z*.99-x*.25);
       const h = (.158+.58*patch)*(.63+.68*rnd())*ease(-.36, 1.6, space);
@@ -136,6 +168,7 @@ export function verges(scene: T.Scene, u: Air) {
     }
     batch(stem, stems, 0, lo+20);
     batch(crown, crowns, 1, lo+20);
+    batch(twigs, fine, 1, lo+20);
     batch(stalks, tufts, 2, lo+20);
   }
   return (x: number, warm: boolean) => {

@@ -56,7 +56,20 @@ export class Journey {
   get inSaddle() { return this.progress >= 1 }
   get eyes() { return this.progress > .775 && this.back < .31 && !this.side }
   get standing() { return this.progress === 0 && this.ride.beside.side !== 0 }
+  act() {
+    const r=this.ride, w=this.watch;
+    if (r.encounters.answer()) return;
+    if (r.water.here && !r.water.holding && !this.standing) {this.changeSeat();return}
+    if (r.water.here) {
+      w.read=false;
+      if(r.water.served&&!r.water.holding)this.changeSeat(); else r.water.take(this.standing);
+      return;
+    }
+    if (w.holding && !w.observing) w.eye();
+    else w.take(r);
+  }
   changeSeat() {
+    if(this.ride.water.holding || this.watch.holding) return;
     if (this.standing) {
       this.directionOfMount = 1;
     } else if (this.inSaddle) {
@@ -70,7 +83,13 @@ export class Journey {
       const k = e.code;
       if (k === 'KeyR') { this.reset(); reset(); return }
       const w = this.watch;
-      if (k === 'KeyX' && (this.standing || this.inSaddle) && !e.repeat) { w.take(this.ride); return }
+      if (k === 'KeyX' && (this.standing || this.inSaddle) && !e.repeat) { if (this.ride.water.here || this.ride.encounters.asking) this.act();
+        else w.take(this.ride);
+        return }
+      if (this.ride.water.holding) {
+        if ((k==='Space' || k==='KeyE') && !e.repeat) {e.preventDefault();this.act()}
+        return;
+      }
       if (w.holding) {
         if(k==='Space') {e.preventDefault(); if(!e.repeat)w.eye()}
         if(k==='Escape'){e.stopImmediatePropagation();if(w.observing)w.eye();else w.take(this.ride)}
@@ -107,13 +126,15 @@ export class Journey {
     canvas.addEventListener('pointerdown', e => canvas.setPointerCapture(e.pointerId));
     canvas.addEventListener('pointermove', e => {
       if ((this.inSaddle || this.standing) && canvas.hasPointerCapture(e.pointerId)) {
+        const bucket=this.ride.water;
+        if(bucket.holding){bucket.spin+=e.movementX*.009;bucket.nod=T.MathUtils.clamp(bucket.nod+e.movementY*.004,-.39,.39);return}
         if(this.watch.holding){this.watch.pan(e.movementX,e.movementY);return}
         this.look = T.MathUtils.clamp(this.look - e.movementX * .006, -2.95, 2.95);
         this.tilt = T.MathUtils.clamp(this.tilt + e.movementY * .004, -.83, .54);
       }
     });
     canvas.addEventListener('wheel', e => {
-      if(this.watch.observing){e.preventDefault();this.watch.zoom(e.deltaY)}
+      if(this.watch.observing){e.preventDefault();this.watch.zoom(e.deltaY, e.shiftKey)}
     }, {passive:false});
     canvas.addEventListener('dblclick', () => { this.look = this.tilt = 0 });
   }

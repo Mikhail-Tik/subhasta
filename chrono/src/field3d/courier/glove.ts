@@ -21,7 +21,7 @@ export function glove({ man, attach, turn }: ReturnType<typeof person>) {
     const dorsal = T.MathUtils.smoothstep(x, .233, .253);
     const knuckle = Math.exp(-(((y - .71) / .013) ** 2)) * (.6 + .4 * Math.cos((z - .012) * 283));
     const fold = Math.sin(409 * y + 51 * z + 1.6 * Math.sin(z * 83)) * Math.exp(-(((y - .78) / .02) ** 2));
-    const layer = .0021 + .004 * thumb + dorsal * (.0046 * knuckle + .0018 * fold);
+    const layer = .0021 - .00275 * (1-T.MathUtils.smoothstep(y,.708,.737)) + .0029 * thumb + dorsal * (.0046 * knuckle + .0018 * fold);
     p.setXYZ(i, p.getX(i) + layer * n.getX(i), y + layer * n.getY(i), z + layer * n.getZ(i));
   }
   hand.geometry.computeVertexNormals();

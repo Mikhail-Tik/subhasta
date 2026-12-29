@@ -99,26 +99,37 @@ function face(k: Carving) {
 
 function hair(k: Carving) {
   const rnd = dice(1773), colour = () => [0x1f1917, 0x30211b, 0x191415, 0x40271f][Math.floor(rnd() * 4)];
+  // Broken guard hairs on the ear rim pick up the light individually.
+  const tips=dice(193);
+  for (const s of [-1,1]) for (let i=0;i<93;i++) {
+    const t=.12+.84*tips(), side=i%2?-1:1, h=Math.sin(Math.PI*t);
+    const w=Math.sqrt(1-t)*(.026+.029*h);
+    const x=s*(.052+.044*t+.012*h*(t-.62)+side*w*.92), y=1.841+.15*t-.013*h*side;
+    const z=-1.026+.019*h-.021*t-.26*side*s*w;
+    k.line([[x,y,z],[x+s*side*.004,y+.007,z+.002],[x+s*side*.002,y+.012+tips()*.008,z+.005]],
+      .00073,i%4?0x403020:0x906538,EAR,.035,4);
+  }
   // A dark continuous undercoat, then overlapping, tapering locks. Sink
   // each root into the crest instead of exposing blunt ends from the saddle.
   k.rows(94, 24, false, (j, i) => {
     const t = .068 + .91 * j / 93, a = -.46 + i / 23 * 1.92;
     const { p, y, z } = along(CREST, t);
     const x = Math.sin(a), dy = -Math.cos(a) * z, dz = Math.cos(a) * y;
-    const r = reach(BODY, p, x, dy, dz, .5) + .017 + .005 * Math.sin(37 * t)
+    const r = reach(BODY, p, x, dy, dz, .5) + .009 + .007 * Math.sin(37 * t)
       - .041 * ((i / 23 - .5) * 2) ** 4 - .034 * ((j / 93 - .5) * 2) ** 8;
-    k.vertex([x * r, p[1] + dy * r, p[2] + dz * r], [x, dy, dz], 0x211913, MANE);
+    k.vertex([x * r, p[1] + dy * r, p[2] + dz * r], [x, dy, dz], 0x100d0c, MANE);
   });
   for (let i = 0; i < 562; i++) {
     const t = .12 + .88 * rnd(), length = (.65 + .56 * rnd() + .13 * Math.sin(t * 47)) * 1.85;
     const points: V3[] = [];
+    const loft=.024+.033*tips()**2+.012*Math.cos(t*39);
     for (let j = 0; j <= 8; j++) {
-      const h = j / 8, { p, y, z } = along(CREST, Math.max(.008,t - h * (.165 + .066 * Math.sin(17 * t) + .041 * Math.sin(47 * i)))), a = -.45 + .19 * Math.sin(15 * i) + h * length + .06 * Math.sin(h * 7 + t * 38);
+      const h = j / 8, { p, y, z } = along(CREST, Math.max(.008,t - h * (.165 + .066 * Math.sin(17 * t) + .041 * Math.sin(47 * i)))), a = -.45 + .19 * Math.sin(15 * i) + h * length + .137 * Math.sin(h * 6 + t * 29) + .092*Math.sin(h*11+t*76);
       const x = Math.sin(a), dy = -Math.cos(a) * z, dz = Math.cos(a) * y;
-      const r = reach(BODY, p, x, dy, dz, .5) + .019 + .004 * rnd() - .041 * (1 - step(0, .30, h));
+      const r = reach(BODY, p, x, dy, dz, .5) + .013 + .004 * rnd() + loft*Math.sin(h*4.6) - .041 * (1 - step(0, .30, h));
       points.push([x * r, p[1] + dy * r - .043 * h * h, p[2] + dz * r + .009 * Math.sin(6 * h + 33 * t)]);
     }
-    k.line(points, .0011 + rnd() * .00193, colour(), MANE, .026, 12, [0, .58, 1]);
+    k.line(points, .00088 + rnd() * .00142, colour(), MANE, .026, 12, [0, .58, 1]);
   }
   for (let i = 0; i < 99; i++) {
     const x = (rnd() - .5) * .095, w = rnd();
@@ -256,7 +267,11 @@ export function mount(u: Air, assets: Wardrobe) {
     turn.set(-.026 + .054 * Math.sin(.84 * t) + .033 * Math.sin(t * 1.93), -.082 - .057 * Math.sin(t * .78), .013 * Math.sin(1.81 * t));
     if (ride) {
       turn.x = .45 * turn.x + ride.hands * 1.56 - ride.pitch * .38 - ride.exertion * (.167 + .037 * Math.sin(ride.breath * 1.78));
-      turn.y = .35 * turn.y + ride.turn * .138;
+      turn.y = .35 * turn.y + ride.turn * .138 - ride.thirst*.255;
+      const w=ride.water;
+      turn.x-=.187*ride.thirst;
+      turn.x+=(-.607-turn.x+.018*Math.sin(ride.breath*4.3)*w.contact)*w.drink;
+      turn.y+=(-.445-turn.y)*w.drink;
     }
     neck.makeRotationFromEuler(turn).premultiply(pivot).multiply(back);
     const phase = (t + 1.5) % 12, move = step(5, 5.65, phase) - step(8.8, 9.54, phase);
@@ -294,7 +309,11 @@ const poseShader = /* glsl */ `
     }
     if(surface==1){
       if(p.z>.8) p.x+=.145*max(0.,1.24-p.y)*sin(time*1.51+p.y*1.4);
-      else p.x+=.004*sin(2.7*time+33.*p.z+3.*p.y);
+      else {
+        float lift=smoothstep(1.36,1.68,p.y);
+        p.x+=lift*(.008*sin(5.1*time+17.*p.z+3.*p.y)+.005*sin(time*3.7+p.x*56.+p.z*49.));
+        p.y+=lift*.005*sin(4.8*time+8.*p.z+p.x*17.);
+      }
     }
     if(p.z>-.44 && p.z<.5) p.x*=1.+.013*sin(time*1.79)*max(0.,1.-abs(p.y-1.15)*3.4);
     p=mix(p,(neck*vec4(p,1.)).xyz,w);
@@ -344,18 +363,30 @@ const coatShader = /* glsl */ `
       float strand=noise2(coat*vec2(357.,41.));
       c*=mix(vec3(1.),vec3(.59,.439,.245)*(.57+.84*strand),flank);
       shine*=1.-flank*.85;
+      float bay=smoothstep(1.29,1.59,rest.y)*(1.-smoothstep(-.55,-.28,rest.z));
+      vec2 brush=vec2(rest.x+.29*rest.z,rest.y+.21*rest.z);
+      float stroke=noise2(brush*vec2(114.,1014.)+.45*skin);
+      float muscle=rest.y-1.49+.42*(rest.z+.81)+.012*sin(rest.z*28.)-.056*abs(rest.x);
+      float vein=exp(-abs(muscle)*188.)-.69*exp(-abs(muscle-.005)*172.);
+      vec3 warm=vec3(.088,.037,.014)*(.51+.76*stroke+.39*fleck+.14*vein);
+      c=mix(c,warm,bay*(1.-.88*velvet)*.77*(1.-smoothstep(.27,.41,c.r)));
+      n=normalize(n+bay*vec3(.072*stroke,.073*vein,.024*lay));
+      shine=mix(shine,.006+.012*stroke,bay);
       polish+=57.*crest;
       n=normalize(n+.052*vec3(lay,skin,fleck));
     }else if(surface==1){
       // Use the direction of the whole lock for its sheen.
-      if(rest.z<-.35) n=normalize(.19*n+mat3(modelMatrix)*vec3(.6*rest.x,.66,-.21));
-      c*=.79+.24*lay+.13*fleck;
-      shine=.009;polish=12.;
+      if(rest.z<-.35) n=normalize(.63*n+mat3(modelMatrix)*vec3(.6*rest.x,.55,-.21));
+      c*=.45+.39*lay+.36*fleck;
+      shine=.0016+.001*fleck;polish=34.;
     }else if(surface==5){
       float velvet=texture2D(grain,vec2(rest.x*6.,rest.y*.87)).r;
-      c*=vec3(1.19,1.13,1.08)*(.77+.33*velvet);
+      float whorl=noise2(vec2(rest.x+.25*rest.y,rest.y)*vec2(1197.,96.));
+      c*=vec3(.89,.89,.78)*(.41+.37*velvet+.46*whorl);
+      c*=1.-.53*smoothstep(1.93,1.99,rest.y);
+      n=normalize(n+vec3(.12*whorl,.03*skin,0.));
       c+=vec3(.103,.042,.014)*pow(1.-abs(dot(n,eye)),3.);
-      shine=.019;
+      shine=.004;
     }else if(surface==2){
       c*=1.+skin*.34+fleck*.25;
       shine=.064;polish=54.;
@@ -385,6 +416,8 @@ const coatShader = /* glsl */ `
     gloss+=vec3(1.,.8,.69)*pow(max(0.,dot(r,sky)),polish*.3)*1.4+amber*pow(max(0.,dot(r,fire)),polish);
     vec3 edge=surface==0?vec3(.53,.32,.18):vec3(.7,.79,.94);
     vec3 rgb=c*light+gloss*shine+edge*rim*(.024+.17*shine)*max(0.,n.y+.32);
+    if(surface==1)rgb=c*light+gloss*shine+rim*vec3(.003,.0019,.001);
+    if(surface==5)rgb=c*light+gloss*shine+rim*vec3(.015,.012,.006);
     if(surface==7)rgb=c;
     gl_FragColor=vec4(rgb*(.56+.44*smoothstep(.0,.23,rest.y)),1.);
     #include <colorspace_fragment>

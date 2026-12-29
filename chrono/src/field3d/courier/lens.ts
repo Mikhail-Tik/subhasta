@@ -28,6 +28,10 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         float d=near*far/(far+z*(near-far));
         float coc=abs(1.-focus/d);
         float l=log2(1.+aperture*max(0.,coc-.16)*min(15.,11./focus)*(.00092/pixel.y));
+        // Focusing changes the circle of confusion in reciprocal distance.
+        // A long sight line stays readable at the selected range.
+        float defocus=abs(1./max(focus,1.)-1./max(d,1.));
+        l+=scope*log2(1.+max(0.,defocus-.0017)*.514/pixel.y);
         vec3 raw=textureLod(plate,v,0.).rgb;
         vec3 c=textureLod(plate,v,clamp(l,0.,4.)).rgb;
         vec3 spread=textureLod(plate,v,4.).rgb;
@@ -45,6 +49,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         c*=1.+daylight*vec3(.145,.078,-.015);
         float pupil=length(e*vec2(pixel.y/pixel.x,1.));
         if(scope>0.){
+          c=mix(c,max(vec3(.019),(c-vec3(.294,.318,.367))*1.41+.276),scope);
           float ring=exp(-abs(pupil-.936)*63.);
           vec3 rim=vec3(.035,.023,.018)+ring*vec3(.24,.163,.081)*(.56+.44*e.y);
           c=mix(c,rim,scope*smoothstep(.804,.918,pupil));

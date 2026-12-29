@@ -71,10 +71,12 @@ export function land(u: Air, maps: Wardrobe['maps']) {
     }
     void main(){
       float dist=distance(cameraPosition,pos);
-      if(dist>92.){
+      vec3 farCrop=vec3(0.);
+      if(dist>58.){
         vec2 rolling=pos.xz*.04;
         float crops=.48*n(rolling)+.32*n(rolling*2.)+.2*n(rolling*5.);
-        paint(air(mix(vec3(.105,.114,.077),vec3(.325,.282,.147),crops),pos));return;
+        farCrop=mix(vec3(.105,.114,.077),vec3(.325,.282,.147),crops);
+        if(dist>92.){paint(air(farCrop,pos));return;}
       }
       vec2 p=pos.xz;
       float a=billow(p*.97);
@@ -86,6 +88,9 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float drift=way*(.34*sin(p.x*.11)+.11*sin(p.x*.61));
       float branch=2.+24.15*smoothstep(67.,132.,p.x)*(1.-smoothstep(138.,203.,p.x));
       float stair=abs(crossRoad-branch)+16.*(1.-smoothstep(63.,69.,p.x)+smoothstep(202.,207.,p.x));
+      float yard=2.03+9.37*smoothstep(589.,637.,p.x)*(1.-smoothstep(640.,664.,p.x));
+      float dust=abs(crossRoad-yard)+16.*(1.-smoothstep(584.,589.,p.x)+smoothstep(664.,668.,p.x));
+      stair=min(stair,dust);
       float merge=abs(crossRoad+2.6+.48*max(0.,965.-p.x));
       float fork=min(stair+.35,merge-1.28);
       path=mix(path,crossRoad-1.88-drift,way);
@@ -215,7 +220,10 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         c*=1.-.57*exp(-dot(v,v)*2.3);
         if(abs(p.x-463.)<12.) c*=.59+.41*smoothstep(3.,11.,abs(p.x-463.));
       }
-      paint(air(c,pos));
+      vec2 yardSoil=vec2(p.x-638.,crossRoad-13.5);
+      c*=1.-.35*exp(-dot(yardSoil,yardSoil)*.15);
+      c*=1.-.69*exp(-square(yardSoil.x*.87)-square((yardSoil.y+.49)*2.1));
+      paint(air(mix(c,farCrop,smoothstep(58.,92.,dist)),pos));
     }`});
   const group = new T.Group();
   const strip = (xs: number[]) => {

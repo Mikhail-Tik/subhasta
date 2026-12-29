@@ -14,7 +14,7 @@ export type Turn = {
 export const lookout: Turn = {
   site: { x: 133, side: 28, reach: 4.25 },
   lure: 'Струя дыма и отблеск на оправе над примятой травой',
-  person: { id: 'field-watch-g7', work: 'Всматривается в поле',
+  person: { id: 'field-watch-g7', work: 'Греет руки у огня',
     first: 'Отсюда видна дорога. Взгляните.', late: 'Наши уже за низиной. Видите, кто остался?',
     returning: 'Оставьте трубу здесь. Я ещё посмотрю.' },
   action: 'Поднять трубу',
@@ -39,7 +39,7 @@ export const onDeck = (x: number, d: number) => Math.abs(x - bridge) <= span && 
 export function footing(x: number, z: number) {
   const d = roadOffset(x, z);
   if (onDeck(x, d)) return 'wood';
-  if (Math.abs(d + 1) < 4.86 || (x > 65 && x < 203 && Math.abs(d - spur(x)) < 1.45) ||
+  if ((x>589 && x<665 && Math.abs(d-yard(x))<1.31) || Math.abs(d + 1) < 4.86 || (x > 65 && x < 203 && Math.abs(d - spur(x)) < 1.45) ||
       (x > 855 && Math.abs(d - fork(x)) < 3.1)) return 'mud';
   return 'grass';
 }
@@ -60,8 +60,12 @@ export function relief(x: number, z: number) {
   const crown = .092 * ease(5.6, 2, Math.abs(d + .95));
   const cut = 1.27 * (1 - ease(3, 10, Math.abs(stream(x, d))));
   const bank = 1 - ease(15, 52, Math.abs(x - bridge));
-  return grade(x) + (slope * v + peak * ease(2, 13, d)) * (1 - bank) + crown * (1 - bank) - cut
+  slope+=ease(9,24,Math.abs(d))*mound(x-131,75)*(.55*Math.cos(x*.37+.16*z)+.33*Math.cos(x*.47-z*.4));
+  const ground=grade(x) + (slope * v + peak * ease(2, 13, d)) * (1 - bank) + crown * (1 - bank) - cut
     + .03 * Math.sin(2.35 * d + .74 * x) * (1 - bank) * ease(4, 8, Math.abs(d + .82));
+  if(x<612||x>670||d<4)return ground;
+  const flat=ease(4,12,d)*(1-ease(27,35,d))*ease(615,632,x)*(1-ease(644,670,x));
+  return ground+flat*(grade(638)+.23-ground);
 }
 export function hillDistance(x: number, z: number) {
   return Math.hypot(x - lookout.site.x, z - topZ);
@@ -83,3 +87,20 @@ export function limits(x: number, z: number) {
   return true;
 }
 export const daylight = (seconds: number) => ease(6, 282, seconds);
+
+// Wheel marks pass the yard on the right and rejoin before the fence.
+// No names for the houses or the water source survive in the accounts.
+export const well: Turn = {
+  site: {x: 638, side: 11.4, reach: 4.35},
+  lure: 'Деревянный ворот, вода в корыте, примятая трава у двора',
+  person: {id: 'yard-at-dawn', work: 'Связывает пожитки',
+    first: 'Пусть попьёт. Из колоды черпни.', late: 'К вечеру уйду. В лес, к своим.',
+    returning: 'Допил? Дай и мне ведро.'},
+  action: 'Зачерпнуть',
+  find: {name: 'Клёпаное ведро', source: '«Большая часть крестьян разбежалась по лесам» · Михайловский-Данилевский, ч. 2, с. 269'},
+  memory: {after: 28, onReturn: 'Колодец и эта встреча — реконструкция.'},
+  basis: 'reconstruction',
+};
+export const wellZ = centre(well.site.x)+well.site.side;
+export const yard = (x: number) => 2.03+9.37*ease(589,637,x)*(1-ease(640,664,x));
+export const yardDistance = (x: number, z: number) => Math.hypot(x-well.site.x,z-wellZ);

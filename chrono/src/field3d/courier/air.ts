@@ -51,6 +51,9 @@ export const atmosphere = /* glsl */ `
         float heavy=smoothstep(.23,.68,cloud*.74+deck*.26+h*.35);
         vec3 lead=vec3(.093,.136,.203)+.23*deck+.073*cloud+east*slit*vec3(.47,.22,.14);
         vec3 sky=mix(tint+day*vec3(.158,.204,.24),lead+day*vec3(.335,.32,.29),heavy*smoothstep(.02,.16,h)*.92);
+        float reach=smoothstep(393.,449.,cameraPosition.x)*(1.-smoothstep(468.,523.,cameraPosition.x));
+        float opening=reach*east*exp(-abs(h-.129)*7.8);
+        sky+=vec3(.77,.376,.112)*opening*(.84+.16*deck);
         float glow=length(ray-sun());
         sky+=vec3(1.,.661,.298)*(.43*exp(-glow*11.)+1.35*(1.-smoothstep(.018,.023,glow)))*(1.-heavy*.95);
         return sky;
@@ -64,7 +67,7 @@ export const atmosphere = /* glsl */ `
     low=mix(low,low*.27+.11,travel);
     float haze=(r*.010+max(0.,r-7.)*.026*low)*(1.-.36*day);
     c*=1.+day*vec3(.42,.345,.187);
-    haze*=1.-.34*glass;
+    haze*=1.-.831*glass;
     haze+=max(0.,r-153.)*.016;
     return mix(c,bank(normalize(d))*(.68+.31*smoothstep(0.,120.,r)),1.-exp(-haze));
   }

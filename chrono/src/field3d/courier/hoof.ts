@@ -1,7 +1,7 @@
 import { dice } from './air';
 import { loop, order, present } from './formation';
 import type { Ride } from './ride';
-import { roadOffset } from './way';
+import { roadOffset, ease, yardDistance } from './way';
 
 export const sampleRate = 24000;
 
@@ -20,9 +20,13 @@ export function ear(r: Ride, glass: boolean) {
     const x = loop(.83*t+o.x, r.x);
     if (present(i, x, t)) file = Math.min(file, Math.hypot(x-r.x, d+3.24-o.z));
   }
+  const town=ease(952,1012,r.x), w=r.water;
+  const splash=w.state==='dip'?ease(.74,1.12,w.age)*(1-ease(1.28,2.23,w.age)):0;
+  cart=Math.min(cart,Math.hypot(r.x-367,d-4.46),Math.hypot(r.x-780,d-4.46));
   return {
+    splash, yard:ease(29,5,yardDistance(r.x,r.z)), sip:w.contact,
     steps: r.impacts, speed: r.speed, wood: r.surface === 'wood', grass: r.surface === 'grass',
-    air: r.exertion, cart: 1/(1+.086*cart*cart), voices: 1/(1+.013*file*file),
+    air: r.exertion+.35*r.thirst, cart: town*.38+1/(1+.086*cart*cart), voices: .67*town+1/(1+.013*file*file),
     pan: Math.cos(r.yaw)+.1*Math.sin(r.yaw), glass,
   };
 }
@@ -90,7 +94,14 @@ export class RoadSound {
       // the fragment and do not track footsteps, wheels or the reins.
       const crowd = Math.floor(((t + 1.33) % 12.59) * sampleRate);
       const voices = this.crowd * 1.46 * (this.murmur[crowd] ?? 0);
-      const backdrop = axle + voices;
+      // A hollow bucket entering the trough, then small groups of laps.
+      // Only air and water, no attempt to synthesize human speech.
+      const lap=s.sip*Math.pow(.5+.5*Math.sin(t*11.2+.47*Math.cos(t*6.6)),4);
+      const foam=.26*this.rustle+.29*flow+.32*breeze;
+      const droplets=.014*Math.sin(5174*t+2.1*Math.cos(523*t))*(.5+.5*Math.sin(182*t));
+      const water=(lap*.8+s.splash)*(foam+droplets)+.58*s.sip*flow+
+        s.yard*(.059*this.rustle+.035*Math.sin(490*t+6*Math.sin(2.14*t))*Math.pow(.5+.5*Math.sin(2.74*t),12));
+      const backdrop = axle + voices+water;
       let l = wind + breath + click + backdrop * (1 - .59 * s.pan);
       let r = wind + breath + click + backdrop * (1 + .59 * s.pan);
       const scratch = .8 * this.harness - .67 * this.last + this.rustle;

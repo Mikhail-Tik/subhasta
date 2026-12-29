@@ -25,8 +25,8 @@ export function exhale(u: Air) {
         float pulse=smoothstep(-.14,.21,emission)*(1.-smoothstep(.74,1.37,emission));
         density=pulse*(1.-smoothstep(.14,1.44,age));
         float jet=1.-exp(-3.1*age);
-        vec3 centre=vec3(side*(.053+.14*jet)+.128*age*age,
-          1.441-.202*jet+.163*age*age,-1.463-.43*jet-.085*age);
+        vec3 centre=vec3(side*(.053+.205*jet)+.198*age*age,
+          1.441-.152*jet+.37*age*age,-1.463-.43*jet-.085*age);
         centre.xz+=.034*age*vec2(sin(seed),cos(seed*1.4));
         pos=(modelMatrix*vec4(centre,1.)).xyz;
         v=position.xy;
@@ -42,7 +42,9 @@ export function exhale(u: Air) {
         float mist=billow(p);
         float edge=1.-smoothstep(.03,1.,length(v)+.48-mist);
         float a=edge*mix(.22,.053,smoothstep(.03,.68,age))*density;
-        gl_FragColor=vec4(.55,.61,.69,a*smoothstep(.22,.69,mist));
+        float backlit=dawn(normalize(pos-cameraPosition))*smoothstep(5.,68.,cameraPosition.x);
+        vec3 colour=mix(vec3(.55,.61,.69),vec3(1.,.812,.491),backlit);
+        gl_FragColor=vec4(colour,(1.+.91*backlit)*a*smoothstep(.22,.69,mist));
         #include <colorspace_fragment>
       }`
   });

@@ -16,11 +16,13 @@ const lines = [
   'Пригорок, трубка у встречного, мост, вид домов и слова наблюдателя — реконструкция.',
   'Дороги сходились перед Можайском. А. П. Ермолов, Записки, с. 196–197.',
   'На передовой была зрительная трубка. Михайловский-Данилевский, ч. 2, с. 268.',
+  'Колодец, крестьянка, голоса и восемь встреч — реконструкция. У предмета X · взять, I · источник.',
+  'У трубы пробел · смотреть, колесо · навести резкость, Shift и колесо · приблизить, X · вернуть.',
   'Гул людей · mamuts@gma... · radio aporee 22040_25598 · Лиссабон · фрагмент, CC BY 3.0',
   'А. В. Висковатов. Ч. 16, рис. 2190 — профиль офицера. Ч. 10, рис. 1308 — сума гренадера.',
 ];
 
-export function card(host: HTMLElement, readSource: () => boolean) {
+export function card(host: HTMLElement, readSource: () => boolean, act: () => void) {
   document.title = 'Рассвет гонца · Бородино';
   const bar = document.createElement('div'), line = document.createElement('button');
   const back = document.createElement('button');
@@ -43,17 +45,24 @@ export function card(host: HTMLElement, readSource: () => boolean) {
   `;
   line.style.cssText = back.style.cssText = 'padding:0;color:inherit;background:none;border:0;font:inherit;letter-spacing:inherit;cursor:pointer;text-shadow:inherit';
   back.style.opacity = '.78';
+  const actions = new Set(['Смотреть','Напоить','Вода','Вернуть','Зачерпнуть','Придержать','Спешиться','Взять','В седло']);
+  let active=false;
   let index = 0, hint = '', fading = 0;
   function show(i: number) {
     index = i % lines.length;
     bar.style.opacity = index || hint ? '1' : String(1 - fading);
     line.textContent = index === 0 && hint ? hint : lines[index];
-    bar.style.fontSize = 'clamp(15px,1.16vw,30px)';
+    active=!index && (actions.has(hint) || hint.endsWith('Ответить'));
+    bar.style.fontSize = active ? 'clamp(23px,1.96vw,46px)' : 'clamp(17px,1.38vw,34px)';
+    line.title=active ? (hint==='Смотреть'?'Пробел':hint==='Придержать'?'Пробел':'X')+' · '+hint+'    I · источник' : 'I · о донесении и источниках';
+    back.style.display=active?'none':'';
+    bar.style.pointerEvents=bar.style.opacity==='0'?'none':'auto';
     if (bar.offsetWidth > innerWidth * .94)
       bar.style.fontSize = (parseFloat(getComputedStyle(bar).fontSize) * innerWidth * .94 / bar.offsetWidth) + 'px';
   }
   const flip = () => show(readSource() ? 0 : index + 1);
-  line.addEventListener('click', flip);
+  line.addEventListener('click', () => {if(active)act();else flip();line.blur()});
+  line.addEventListener('contextmenu',e=>{e.preventDefault();flip()});
   addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -65,19 +74,21 @@ export function card(host: HTMLElement, readSource: () => boolean) {
   addEventListener('resize', () => show(index));
   host.appendChild(bar);
   show(0);
-  let raised = false;
-  return (inSaddle: boolean, blocked = false, standing = false, arrival = 0, detail = '') => {
+
+  return (inSaddle: boolean, blocked = false, standing = false, arrival = 0, detail = '', x=50, y=81, quiet=false) => {
     if (arrival !== fading) {
       fading = arrival;
-      if (!index && !hint) bar.style.opacity = String(1 - fading);
+      if (!index && !hint) {
+        bar.style.opacity = String(1 - fading);
+        bar.style.pointerEvents=fading===1?'none':'auto';
+      }
     }
-    const next = detail || (blocked ? 'Тесно. Для спуска нужно место сбоку.' : standing ? 'E · снова в седло' : inSaddle ? '' : 'Вы — гонец. Пакет для государя у вас.   E · в седло   I · о донесении');
+    const next = detail || (quiet?'': (blocked ? 'Тесно. Для спуска нужно место сбоку.' : standing ? 'В седло' : inSaddle ? '' : 'Вы — гонец. Пакет для государя у вас.   E · в седло   I · о донесении'));
     if (next !== hint) { hint = next; show(index) }
-    if (raised === inSaddle) return;
-    raised = inSaddle;
-    bar.style.top = inSaddle ? '2.5vh' : '';
-    bar.style.bottom = inSaddle ? '' : '3.7vh';
-    bar.style.left = inSaddle ? '2.4vw' : '50%';
-    bar.style.transform = inSaddle ? 'none' : 'translateX(-50%)';
+    const nearby=active && !hint.endsWith('Ответить');
+    bar.style.top = nearby ? y+'%' : '';
+    bar.style.bottom = nearby ? '' : '5.3vh';
+    bar.style.left = (nearby ? x : 50)+'%';
+    bar.style.transform = nearby ? 'translate(-50%,-50%)' : 'translateX(-50%)';
   };
 }

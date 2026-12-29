@@ -1,4 +1,5 @@
-import { footing, limits, town, ease } from './way';
+import { Water, Crossings } from './crossings';
+import { footing, limits, town, ease, yardDistance } from './way';
 import { trees, supplies, railPosts } from './scenery';
 import { Reactions } from './reactions';
 import { Passage, roadOffset } from './formation';
@@ -86,6 +87,9 @@ export class Ride {
   surface: ReturnType<typeof footing> = 'grass';
   impacts = 0;
   stoppedAt = 0;
+  readonly encounters = new Crossings();
+  readonly water = new Water();
+  thirst = 0;
   readonly reactions = new Reactions();
   readonly feet = [foot(0), foot(1), foot(2), foot(3)];
   // When the reins change hands the horse and the man keep separate
@@ -135,6 +139,10 @@ export class Ride {
     const far = ease(34, 65, this.x);
     const fatigue = this.gait === 3 ? .0063 : this.gait === 2 ? .0006 : this.gait ? -.0038 : -.013;
     this.exertion = Math.min(1, Math.max(0, this.exertion + tick * fatigue));
+    this.water.step(this,tick);
+    this.encounters.advance(this,tick);
+    const scent = ease(30,4,yardDistance(this.x,this.z)) * ease(.26,.6,this.exertion);
+    this.thirst = approach(this.thirst, this.water.served ? 0 : scent, tick*.74);
     this.breath += tick * (1 + this.exertion * .92);
     const resistance = this.surface === 'grass' ? .114 : this.surface === 'wood' ? .28 : .012;
     const rate = 1 - far * (resistance + this.exertion * .086);

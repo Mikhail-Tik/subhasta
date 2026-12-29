@@ -1,3 +1,4 @@
+import type { Grip } from './glove';
 import * as T from 'three';
 import { Kit } from '../room/props';
 import { buildPeople } from '../room/people';
@@ -44,8 +45,8 @@ function instrument() {
 export function hill(scene: T.Scene, camera: T.PerspectiveCamera) {
   const male: Figure = {
     id : lookout.person.id, dress: 'guard-horse-officer-1812', space: 'field', pose: 'stand', years : 36,
-    at : [lookout.site.x, topZ], depth : -surfaceHeight(lookout.site.x, topZ), turn : 59, height : 1.7,
-    wears : {hat: 'forage',kit: 'off'}, does : [{act: 'look-out',note}], note,
+    at : [lookout.site.x, topZ], depth : -surfaceHeight(lookout.site.x, topZ), turn : -144, height : 1.7,
+    wears : {hat: 'forage',kit: 'off'}, does : [{act: 'warm',note}], note,
   };
   const human = buildPeople([male], {year : 1812})!;
   human.fineNow();
@@ -53,20 +54,22 @@ export function hill(scene: T.Scene, camera: T.PerspectiveCamera) {
   const glass = instrument(), rest = new T.Vector3(132.27, surfaceHeight(132.27, topZ-.86)+.878, topZ-.86);
   const table = new T.Quaternion().setFromEuler(new T.Euler(0, -.54, .17));
   const sight = new T.Vector3(), pivot = new T.Vector3(), aim = new T.Quaternion(), start = new T.Quaternion();
-  const turn = new T.Euler();
+  const turn = new T.Euler(), axial=new T.Vector3(0,0,1);
   // A small travelling highlight, local to the polished rim.
   const sparkle = new T.Mesh(new T.SphereGeometry(.006, 12, 8), new T.MeshBasicMaterial({color : 0xffe4a4}));
   sparkle.position.set(-.024, .031, .249); glass.add(sparkle);
   scene.add(human.mesh, glass);
   return {
+    at:glass.position,
     dispose() {human.dispose()},
-    update(j: Journey, palm: T.Vector3, s: number, warm = false) {
+    update(j: Journey, grip: Grip, s: number, warm = false) {
       const w = j.watch, r = j.ride, lift = w.lift, through = w.iris;
       human.mesh.visible = warm || Math.abs(camera.position.x-133)<84;
       if (human.mesh.visible) human.update(s,'field',spaces);
       glass.visible = warm || Math.abs(camera.position.x-133)<64;
       sparkle.scale.setScalar((1-lift)*(.15+Math.pow(Math.max(0, Math.sin(s*2)), 10)*5));
-      aim.setFromEuler(turn.set(-.28+w.nod*.34, r.yaw+1.83+w.spin, .07,'YXZ'));
+      const {palm,top,exit}=grip;
+      aim.setFromUnitVectors(axial,sight.subVectors(top,exit).normalize());
       glass.position.lerpVectors(rest, palm, lift);
       glass.position.y += .21*Math.sin(lift*Math.PI);
       glass.quaternion.slerpQuaternions(table, aim, lift);
@@ -74,7 +77,7 @@ export function hill(scene: T.Scene, camera: T.PerspectiveCamera) {
       const g = glass.position;
       // Look along the forearm and then over the brow. The forearm and
       // glove here are the rider's ordinary bones, including on foot.
-      pivot.set(-.167, .332, .467).applyAxisAngle(T.Object3D.DEFAULT_UP, r.yaw).add(palm);
+      pivot.set(.431, .168, .318).applyAxisAngle(T.Object3D.DEFAULT_UP, r.yaw).add(palm);
       camera.position.lerp(pivot, lift);
       start.copy(camera.quaternion);
       camera.lookAt(sight.copy(g));
@@ -87,7 +90,7 @@ export function hill(scene: T.Scene, camera: T.PerspectiveCamera) {
       camera.fov = T.MathUtils.lerp(T.MathUtils.lerp(camera.fov, 42, lift), w.field, through);
       camera.updateProjectionMatrix();
       glass.visible = through<.95;
-      return T.MathUtils.lerp(camera.position.distanceTo(g), 78, smooth(through));
+      return T.MathUtils.lerp(camera.position.distanceTo(g), w.focus, smooth(through));
     },
   };
 }

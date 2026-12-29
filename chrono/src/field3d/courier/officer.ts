@@ -1,3 +1,4 @@
+import { drawArm, rest } from './watering';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { surfaceHeight } from './land';
 import { seat } from './seat';
@@ -50,6 +51,7 @@ export function officer(f: Figure, assets: Wardrobe) {
   const palm = glove(officer);
   const seated = { value: 0 };
   const head = mesh.getObjectByName('Face')!;
+  const placeArm=drawArm(officer.bones);
   const cap = officer.bones.skull;
   const sash = new Carving();
   // Overlapping tails, silver sash, hip straps and scabbard, following
@@ -150,11 +152,22 @@ export function officer(f: Figure, assets: Wardrobe) {
       raised = false;
     }
   }
-  function pose(t: number, horse: T.Mesh, ride?: Ride, progress = 0, eyes = false, take = 0) {
+  function pose(t: number, horse: T.Mesh, ride?: Ride, progress = 0, eyes = false, take = 0, handle?:T.Vector3, spin=0, nod=0) {
     position(ride, horse, progress, eyes);
+    const water=ride?.water;
+    const dip=water?.reaching??0;
+    if (water && dip && ride) {
+      const reach=water.lift;
+      landing.set(rest.x-.15,0,rest.z-.56);
+      landing.lerp(target.set(ride.x+1.02,0,ride.z+.743),reach);
+      landing.y=surfaceHeight(landing.x,landing.z);
+      mesh.position.lerp(landing,dip);
+      footFacing.setFromAxisAngle(up,.17+2.12*reach);
+      mesh.quaternion.slerp(footFacing,dip);
+    }
     const breath = Math.sin(1.73 * t), bias = Math.sin(.73 * t);
     const w = smooth(progress), split = smooth((progress - .26) / .59);
-    const lean = (ride?.lean ?? 0) + .32 * Math.sin(Math.PI * w);
+    const lean = .236*dip + (ride?.lean ?? 0) + .32 * Math.sin(Math.PI * w);
     const hands = ride?.hands ?? 0;
     const resting = 1 - w;
     const reach = (ride?.pitch ?? 0) * lean * 3.8;
@@ -174,12 +187,14 @@ export function officer(f: Figure, assets: Wardrobe) {
       return { right: palm.right(split), left: poseLeft(1), split, reverse: true };
     }
     turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands - reach - take*.376, .01+take*.18, -.056 - .009 * w);
-    turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take, .11 + .262 * w);
-    turn('handR', .11 - .13 * w, .067 + .106 * w, -.014 - .092 * w);
+    turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take + .74*dip, .11 + .262 * w + take*(1.04+spin*.47)+1.13*dip);
+    turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w, -.014 - .092 * w+.42*spin*take);
+    const close=1-.24*take-.105*dip;
+    if (dip && handle) placeArm(handle,()=>palm.right(close),dip);
     turn('upperL', .14 + split * (-.766 - lean + hands - .65 * reach), .25 * (1 - split), .13 - split * .063);
     turn('armL', -.49 + split * (-.912 - .034 * breath + .76 * hands + .78 * reach), .13 - split * .5);
     turn('handL', -.11 + .083 * split, -.17 * split, .101 * split);
-    return { right: palm.right(1), left: poseLeft(Math.max(take,split)), split: split*(1-take), reverse: take>0 };
+    return { right: palm.right(close), left: poseLeft(Math.max(dip,take,split)), split: split*(1-take), reverse: take>0 || dip>0 };
   }
   return { mesh, pose };
 }
