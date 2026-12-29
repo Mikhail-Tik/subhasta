@@ -47,10 +47,21 @@ export function choices(a:Asked,page:number) {
   return {pages,shown:spoken.slice(page*2,page*2+2).concat(options.filter(o=>o.fact===null))};
 }
 
+// Only for this mounted departure. Exact matches let a later F-45 edit win.
+export function mountedReply(who:string,reply:string) {
+  if(who==='Ямщик'){
+    if(reply==='Ранен, тяжело… Дай ему Бог. Садитесь, ваше благородие, тройка готова.')
+      return 'Ранен, тяжело… Дай ему Бог. Свежего вам к крыльцу подведу, ваше благородие.';
+    if(reply==='Ну, не моего ума дело. Тройка готова.')
+      return 'Ну, не моего ума дело. Я вам свежего подведу.';
+  }
+  return reply;
+}
+
 export function speech(host:HTMLElement,a:Asked,show:(view:Asked)=>void,hear:(t:Told)=>void,atDesk:boolean){
   function print(page:number){
     const {pages,shown}=choices(a,page);
-    show({...a,who:a.who+' · реконструкция',question:a.question&&{...a.question,options:shown},
+    show({...a,reply:mountedReply(a.who,a.reply),who:a.who+' · реконструкция',question:a.question&&{...a.question,options:shown},
       pick(fact){
         const before=recall().told;
         a.pick(fact);
