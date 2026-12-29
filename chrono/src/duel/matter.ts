@@ -302,10 +302,11 @@ export function matter(f: Files, s: Shared) {
           gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
         }`,
       fragmentShader: /* glsl */ `
-        uniform float range, chin; varying vec3 vN, vP, vR; varying vec4 vC; varying float vA;
+        uniform float range, chin${coat ? ', slip, hang' : ''}; varying vec3 vN, vP, vR; varying vec4 vC; varying float vA;
         ${SKY} ${BATHED} ${HASH}
         void main() {
           /* he looks past his own collar */
+          ${coat ? 'if (slip > .01 && hang < .01 && vP.y > cameraPosition.y - .30) discard;' : ''}
           if (chin > .02 && vR.y > 1.505 + .045 * smoothstep(-.04, .10, -vR.z) && abs(vR.x) < .19) discard;
           vec3 c = pow(vC.rgb, vec3(${gamma})) * range, to = vP - cameraPosition; float far = length(to); to /= far;
           ${frock ? 'c = vC.a < .26 ? vec3(.010, .009, .011) : vC.a < .295 ? vec3(.30, .022, .016) : c;' : ''}

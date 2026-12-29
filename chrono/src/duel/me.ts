@@ -162,7 +162,8 @@ export class Me {
     let u = 0;
     const path = (): T.Vector3 => { const a = sm(0, .34, u), c = sm(.34, 1, u); return this.place(.10 - .18 * a - .36 * c, .27 + .05 * a - .28 * c, .22 + .10 * a * (1 - c) - .30 * c); };
     this.goal = { k: 1, quick: 9, at: path, turn: () => { const c = sm(.3, 1, u); return this.turned([.8 * (1 - c) - .2 * c, .5 - 1.1 * c, -.1 - .2 * c], [-.1 + .9 * c, 0, -1 + .8 * c]); } };
-    this.drawn = { at: () => new T.Vector3(.75, .15, -4.0), k: 1.0 };
+    /* the head comes up as the shoulders go back; what he sees is the one who waits */
+    this.drawn = { at: () => new T.Vector3(.75, 1.24, -4.0), k: 5 };
     yield* this.until(.45);
     yield* this.until(1.45, (k) => { u = k; this.slip = sm(.12, 1, k); });
     this.state = 'held'; this.was.copy(this.fist()); this.sway.set(0, -.3);
