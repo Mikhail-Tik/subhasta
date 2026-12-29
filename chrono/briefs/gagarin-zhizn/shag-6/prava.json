@@ -1,0 +1,132 @@
+{
+  "checked": "2026-12-29",
+  "sounds": [
+    {
+      "file": "br1.flac",
+      "item": "https://archive.org/details/Red_Library_Voices_Men_1",
+      "name": "R15-52-Man Breathing In and Out.flac",
+      "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "what": "мужчина вдыхает и выдыхает",
+      "used": [
+        "breath-in",
+        "breath-out"
+      ]
+    },
+    {
+      "file": "cloth2.flac",
+      "item": "https://archive.org/details/Red_Library_Foley_Props_3",
+      "name": "R26-10-Shaking Heavy Cloth.flac",
+      "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "what": "встряхивают тяжёлую ткань",
+      "used": [
+        "cloth",
+        "rustle",
+        "suit",
+        "suit-move"
+      ]
+    },
+    {
+      "file": "v/c_click.flac",
+      "item": "https://archive.org/details/SSE_Library_MECHANICAL",
+      "name": "CLICK/MECHClik_Metal clicks; several takes_CS_USC.flac",
+      "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "what": "щелчки металла",
+      "used": [
+        "click"
+      ]
+    },
+    {
+      "file": "v/c_clock3.flac",
+      "item": "https://archive.org/details/Red_Library_Machines_2",
+      "name": "R28-23-Clock Ticking.flac",
+      "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "what": "тикают часы",
+      "used": [
+        "watch-2"
+      ]
+    },
+    {
+      "file": "v/c_light.flac",
+      "item": "https://archive.org/details/SSE_Library_MECHANICAL",
+      "name": "SWITCH/MECHSwtch_Footsteps; turning off several light switches_CS_USC.flac",
+      "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "what": "щёлкают выключатели света",
+      "used": [
+        "toggle"
+      ]
+    },
+    {
+      "file": "v/c_manbr.flac",
+      "item": "https://archive.org/details/Red_Library_Voices_Mixed",
+      "name": "R17-51-Man Breathing.flac",
+      "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "what": "мужчина дышит, слышен клапан",
+      "used": [
+        "helmet"
+      ]
+    },
+    {
+      "file": "v/c_mothiss.flac",
+      "item": "https://archive.org/details/GOLD_TAPE_40_Motors",
+      "name": "G40-05-Electric Motor with Hiss.flac",
+      "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "what": "электромотор с шипением воздуха",
+      "used": [
+        "fan-2"
+      ]
+    },
+    {
+      "file": "v/c_smallclock.flac",
+      "item": "https://archive.org/details/Red_Library_Machines_2",
+      "name": "R28-22-Small Clock Ticking.flac",
+      "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "what": "тикают маленькие часы",
+      "used": [
+        "watch"
+      ]
+    },
+    {
+      "file": "v/c_subair.flac",
+      "item": "https://archive.org/details/GOLD_TAPE_45_Submarine_Effects",
+      "name": "G45-22-Submarine Air Conditioner.flac",
+      "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+      "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "what": "вентиляция подводной лодки",
+      "used": [
+        "fan"
+      ]
+    },
+    {
+      "file": "v/n_cabin2.wav",
+      "item": "https://archive.org/details/NasaAudioHighlightReels",
+      "name": "Launch-Sound_Shuttle-Launch-In-Cabin.wav",
+      "by": "НАСА, звукозаписывающая служба Космического центра имени Джонсона (Хьюстон)",
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "what": "старт шаттла, из кабины",
+      "used": [
+        "liftoff-cabin",
+        "roar-cabin"
+      ]
+    },
+    {
+      "file": "v/n_soyuz.wav",
+      "item": "https://archive.org/details/NasaAudioHighlightReels",
+      "name": "Launch-Sound_Soyuz-Launch.wav",
+      "by": "НАСА, звукозаписывающая служба Космического центра имени Джонсона (Хьюстон)",
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "what": "старт «Союза», снаружи",
+      "used": [
+        "liftoff",
+        "roar-out"
+      ]
+    }
+  ]
+}
