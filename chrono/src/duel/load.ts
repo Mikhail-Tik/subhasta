@@ -1,0 +1,67 @@
+import * as T from 'three';
+import farUrl from './far.webp?url&no-inline';
+import darchiac from './light-darchiac.webp?url&no-inline';
+import dantes from './light-dantes.webp?url&no-inline';
+import greatcoat from './light-greatcoat.webp?url&no-inline';
+import groundLight from './light-ground.webp?url&no-inline';
+import pushkin from './light-pushkin.webp?url&no-inline';
+import second from './light-second.webp?url&no-inline';
+import needlesUrl from './needles.webp?url&no-inline';
+import bin from './place.bin?url&no-inline';
+import placeUrl from './place.json?url&no-inline';
+
+export type Who = 'pushkin' | 'dantes' | 'darchiac';
+interface Raw { kind: 'solid' | 'hair' | 'eye' | 'needles' | 'bark'; name: string; min: number[]; size: number[]; n: number; position: number; normal?: number; uv?: number; colour?: number; range?: number; index: number; count: number; wide: number; who?: Who; head?: number; at?: number[] }
+export interface Part extends Raw { geometry: T.BufferGeometry }
+export interface Place {
+  gamma: number; parts: Raw[]; ranges: Record<string, number>; eye: number[];
+  ground: { nx: number; ny: number; x: number; y: number; z: number; lo: number; span: number; u: number[]; v: number[] };
+  people: Record<Who, { neck: number[]; eyes: number[]; way: number }>;
+}
+const vec = (a: number[]): T.Vector3 => new T.Vector3(a[0], a[1], a[2]);
+
+function shape(p: Raw, b: ArrayBuffer): Part {
+  const g = new T.BufferGeometry(), place = new T.InterleavedBuffer(new Uint16Array(b, p.position, p.n * 4), 4);
+  g.setAttribute('position', new T.InterleavedBufferAttribute(place, 3, 0, true));
+  g.setAttribute('extra', new T.InterleavedBufferAttribute(place, 1, 3, true));
+  if (p.normal !== undefined) g.setAttribute('moved', new T.BufferAttribute(new Int8Array(b, p.normal, p.n * 4), 4, true));
+  if (p.uv !== undefined) g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(b, p.uv, p.n * 2), 2, true));
+  if (p.colour !== undefined) g.setAttribute('lit', new T.BufferAttribute(new Uint8Array(b, p.colour, p.n * 4), 4, true));
+  g.setIndex(new T.BufferAttribute(p.wide === 4 ? new Uint32Array(b, p.index, p.count) : new Uint16Array(b, p.index, p.count), 1));
+  g.boundingSphere = new T.Sphere(vec(p.min).addScaledVector(vec(p.size), .5), vec(p.size).length() / 2 + .3);
+  return { ...p, geometry: g };
+}
+
+/** the snow as one web, fine by the viewer; its light lies in the threads' own numbers */
+function snow(p: Place, b: ArrayBuffer): T.BufferGeometry {
+  const { nx, ny, lo, span, u, v } = p.ground, x = new Float32Array(b, p.ground.x, nx), y = new Float32Array(b, p.ground.y, ny), z = new Uint16Array(b, p.ground.z, nx * ny);
+  const at = new Float32Array(nx * ny * 3), uv = new Float32Array(nx * ny * 2), ix = new Uint32Array((nx - 1) * (ny - 1) * 6);
+  for (let j = 0, k = 0; j < ny; j++) for (let i = 0; i < nx; i++, k++) {
+    at[k * 3] = x[i]!; at[k * 3 + 1] = lo + z[k]! / 65535 * span; at[k * 3 + 2] = -y[j]!;
+    uv[k * 2] = u[0]! + i * u[1]!; uv[k * 2 + 1] = v[0]! + j * v[1]!;
+  }
+  for (let j = 0, k = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    const a = j * nx + i;
+    ix[k++] = a; ix[k++] = a + 1; ix[k++] = a + nx + 1; ix[k++] = a; ix[k++] = a + nx + 1; ix[k++] = a + nx;
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(at, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(ix, 1));
+  g.computeVertexNormals();
+  return g;
+}
+
+export async function files(renderer: T.WebGLRenderer, done?: (share: number) => void) {
+  const lights = { pushkin, greatcoat, dantes, darchiac, second, ground: groundLight };
+  let n = 0;
+  const all = Object.keys(lights).length + 4, tick = <X>(x: X): X => { done?.(++n / all); return x; };
+  const get = async (url: string): Promise<Response> => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r; };
+  const image = async (url: string): Promise<T.Texture> => {
+    const t = await new T.TextureLoader().loadAsync(url);
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    return tick(t);
+  };
+  const [place, bytes, needles, far, ...maps] = await Promise.all([
+    get(placeUrl).then((r) => r.json() as Promise<Place>).then(tick), get(bin).then((r) => r.arrayBuffer()).then(tick), image(needlesUrl), image(farUrl), ...Object.values(lights).map(image)]);
+  return { place, needles, far, light: Object.fromEntries(Object.keys(lights).map((k, i) => [k, maps[i]!])) as Record<keyof typeof lights, T.Texture>, parts: place.parts.map((p) => shape(p, bytes)), snow: snow(place, bytes) };
+}
+export type Files = Awaited<ReturnType<typeof files>>;

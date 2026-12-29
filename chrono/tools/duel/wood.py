@@ -73,15 +73,15 @@ def spruce(seed, H, near=1., lean=None, thin=0.):
     axis = np.concatenate([z[:, None] * lean + wob, z[:, None]], 1)
     at = lambda h: np.array([np.interp(h, z, axis[:, k]) for k in range(3)])
     R = H * r.uniform(.19, .27) + .12
-    g.tube(axis, (.012 + .0165 * H * (1 - np.clip(z, 0, H) / H) ** .9), 7, .1, .25)
+    g.tube(axis, (.010 + .0118 * H * (1 - np.clip(z, 0, H) / H) ** .9), 7, .1, .25)
     h = r.uniform(.10, .3) + .04 * H * r.uniform(0, 1.6)
     ph = r.uniform(0, 6)
     sector = r.uniform(.72, 1.15, 7)                          # one side grew in the shade of a neighbour
     B, T, WD, UPS, SN, CO = [], [], [], [], [], []
     while h < H * .985:
         t = h / H
-        full = (1 - t) ** .78 * (1 if t > .16 else .72 + 1.7 * t)
-        n = int(r.integers(3, 6))
+        full = (1 - t) ** .86 * (1 if t > .16 else .72 + 1.7 * t)
+        n = int(r.integers(5, 8))
         step = (.085 + .021 * H * (1 - t * .6))
         ph += 2.4 + r.normal() * .3
         for k in range(n):
@@ -90,7 +90,7 @@ def spruce(seed, H, near=1., lean=None, thin=0.):
             a = ph + math.tau * k / n + r.normal() * .22
             L = R * full * r.uniform(.62, 1.14) * np.interp(a % math.tau, np.linspace(0, math.tau, 7), sector) + .05
             d = np.array([math.cos(a), math.sin(a), 0])
-            rise = .55 * t - .20 + r.normal() * .06              # young shoots go up, old boughs hang and lift their tips
+            rise = .75 * t - .16 + r.normal() * .09              # young shoots go up, old boughs hang and lift their tips
             hh = h + r.uniform(0, 1) * step
             hang = (.42 * (1 - t) + .08) * r.uniform(.7, 1.3)
             s = np.linspace(0, 1, 6)
@@ -106,9 +106,9 @@ def spruce(seed, H, near=1., lean=None, thin=0.):
                     ang = sd * r.uniform(.65, 1.15)
                     q = np.array([d[0] * math.cos(ang) - d[1] * math.sin(ang), d[0] * math.sin(ang) + d[1] * math.cos(ang), 0])
                     ln = (.10 + .42 * L * (1 - x) ** .7 + .06) * r.uniform(.6, 1.15)
-                    ln = min(ln, .46)
-                    tip = c + q * ln + UP * (-ln * r.uniform(.15, .75) * (1.15 - t))
-                    B.append(c), T.append(tip), WD.append(ln * r.uniform(.42, .62) + .035), UPS.append(UP + r.normal(size=3) * .28)
+                    ln = min(ln, .52)
+                    tip = c + q * ln + UP * (-ln * r.uniform(.25, 1.0) * (1.2 - t))
+                    B.append(c), T.append(tip), WD.append((ln * r.uniform(.5, .74) + .05) * (1 if near > .6 else 1.35)), UPS.append(UP + r.normal(size=3) * .28)
                     SN.append(carry * r.uniform(.3, 1.15)), CO.append(.30 + .70 * min(1, np.hypot(*(tip - at(h))[:2]) / (R * full + .05)))
             tip = P[-1] + unit(P[-1] - P[-2]) * .10
             B.append(P[-2]), T.append(tip), WD.append(.11 + .03 * L), UPS.append(UP.copy()), SN.append(carry), CO.append(1.)

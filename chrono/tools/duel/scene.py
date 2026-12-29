@@ -18,65 +18,45 @@ import wood
 
 
 def greatcoat(W):
-    """the coat as it fell, with its lining, collar, piping and buttons -> parts like a person's, already in the scene's metres"""
+    """the coat as it fell, piece on piece, with its lining, collar, piping and buttons -> parts like a person's, already in the scene's metres"""
     d = np.load(f'{W}/greatcoat.npz')
-    V, F, part, rest = d['V'].astype(float), d['F'].tolist(), d['part'], d['rest'].astype(float)
-    c = rest[part == 0]
-    mid = c[np.abs(c[:, 0]) < .1].mean(0)
-    out = []
-    for f in range(len(F)):                                     # every face outward on the standing coat
-        q = F[f]
-        n = np.cross(rest[q[2]] - rest[q[0]], rest[q[3 % len(q)]] - rest[q[1]])
-        p = rest[q].mean(0)
-        if part[q].max() == 1 and n[2] * 1. + n[0] * (p[0] - mid[0]) * 3 + n[1] * (p[1] - mid[1]) * 3 < 0:
-            F[f] = q[::-1]
-        if part[q].max() == 2 and n[0] * (p[0] - mid[0]) + n[1] * (p[1] - mid[1]) < 0:
-            F[f] = q[::-1]
-    solid = []
-    def put(name, V, F, mat, smooth=1, scale=1., parts=None):
-        solid.append(dict(name=f'greatcoat-{name}', V=V, F=F, mat=mat, uv=None, smooth=smooth, scale=scale))
-    N = folk.normals(V, F)
-    for name, k, mat in (('cloth', (0, 1), 'greatcoat'), ('collar', (2,), 'velvet')):
-        f = [q for q in F if part[q].max() in k]
-        v, g, u = folk.tidy(V, f)
-        n = folk.normals(v, g)
-        put(name, v + n * .0022, g, mat, 1, 2.2)
-        put(name + '-lining', v - n * .0022, [q[::-1] for q in g], 'lining' if name == 'cloth' else mat, 1, 1.5)
-        rim = cloth.loops_of(g)
-        for i, r in enumerate(rim):
-            if len(r) < 8:
-                continue
-            e = [r[j] for j in range(len(r))]
-            ring = np.stack([v[e] + n[e] * .0026, v[e] - n[e] * .0026], 0)
-            closed = r[0] in {b for q in g if r[-1] in q for b in q}
-            put(f'{name}-rim{i}', *folk.grid(ring, closed), mat, 0, 1.4)
-    # piping along the collar's upper edge
-    col = [q for q in F if part[q].max() == 2]
-    v, g, u = folk.tidy(V, col)
-    r = max(cloth.loops_of(g), key=len)
-    zz = rest[u][r][:, 2]
-    top = [k for k, z in zip(r, zz) if z > np.quantile(zz, .52)]
-    P = v[top]
-    seg = np.where(np.linalg.norm(np.diff(P, axis=0), axis=1) > .05)[0]
-    P = max(np.split(P, seg + 1), key=len)
-    put('piping', *place.tube(P, .0026, 6), 'piping', 1, 1.)
-    # buttons down his right… the left front, as it is worn; and the two that hold the half-belt
-    carry = folk.Carry(rest[part == 0] if False else rest, V, F)
-    front = rest[(part == 0)]
-    zt = front[:, 2].max()
+    solid, everything = [], []
+    def put(name, V, F, mat, smooth=1, scale=1.):
+        solid.append(dict(name=f'greatcoat-{name}', V=np.asarray(V, float), F=[list(map(int, q)) for q in F], mat=mat, uv=None, smooth=smooth, scale=scale))
+    P, N = {}, {}
+    for i in range(int(d['n'])):
+        name, V, F, mat, up, (r, c) = str(d[f'name{i}']), d[f'V{i}'].astype(float), d[f'F{i}'], str(d[f'mat{i}']), str(d[f'up{i}']), d[f'shape{i}']
+        n = folk.normals(V, F)
+        if n[:max(1, r // 4) * c, 2].mean() < 0:
+            F, n = F[:, ::-1], -n
+        everything.append(V)
+        P[name], N[name] = V.reshape(r, c, 3), n.reshape(r, c, 3)
+        outer, inner_ = (mat, 'lining' if mat == 'greatcoat' else mat) if up == 'outer' else ('lining', mat)
+        put(name, V + n * .0022, F, outer, 1, 2.2)
+        put(name + '-under', V - n * .0022, F[:, ::-1], inner_, 1, 1.4 if name.startswith('front') else .5)
+        g = np.arange(r * c).reshape(r, c)
+        edge = np.concatenate([g[0], g[1:, -1], g[-1, -2::-1], g[-2:0:-1, 0]])
+        put(name + '-rim', *folk.grid(np.stack([V[edge] + n[edge] * .0026, V[edge] - n[edge] * .0026]), True), mat, 0, 1.)
+        if name.startswith('sleeve'):
+            k = P[name][-9:-1] + N[name][-9:-1] * .0062
+            put(name + '-cuff', *folk.grid(k), 'velvet', 1, 1.6)
+            put(name + '-piping', *place.tube(k[0], .0022, 6), 'piping', 1, 1.)
+        if name == 'collar':
+            put('piping', *place.tube(np.concatenate([P[name][1:, 0], P[name][-1], P[name][:0:-1, -1]]), .0026, 6), 'piping', 1, 1.)
+    # six white buttons down the right front, the last under the open skirt; two on the cape's edge and collar are hooks and are not seen
+    f, n = P['front-r'], N['front-r']
+    rows = f.shape[0]
     for k in range(6):
-        z = zt - .09 - .118 * k
-        s = front[(np.abs(front[:, 2] - z) < .03) & (front[:, 1] < mid[1]) & (front[:, 0] > 0)]
-        q = s[np.argmin(s[:, 0])] + [.022, 0, 0]
-        i = np.argmin(np.linalg.norm(rest - q, axis=1) + 9 * (part != 0))
-        p, n = V[i] + N[i] * .003, N[i]
-        a = np.cross(n, [.3, .2, .9])
+        i = int(rows * (.055 + .092 * k))
+        p, m = f[i, -4], n[i, -4]
+        p = p + m * .003
+        a = np.cross(m, [.3, .2, .9])
         a /= np.linalg.norm(a)
-        b = np.cross(n, a)
+        b = np.cross(m, a)
         t = np.arange(18) * math.tau / 18
-        rows = [p + n * zz + (np.cos(t)[:, None] * a + np.sin(t)[:, None] * b) * .0125 * kk for kk, zz in ((.7, -.002), (1., .001), (.96, .0045), (.6, .0068), (.05, .0075))]
-        put(f'b{k}', *folk.grid(np.array(rows), True), 'silver', 1, 2.)
-    return solid, V
+        ring = [p + m * zz + (np.cos(t)[:, None] * a + np.sin(t)[:, None] * b) * .0125 * kk for kk, zz in ((.7, -.002), (1., .001), (.96, .0045), (.6, .0068), (.05, .0075))]
+        put(f'b{k}', *folk.grid(np.array(ring), True), 'silver', 1, 2.)
+    return solid, np.concatenate(everything)
 
 
 def second(solid, V):
@@ -91,7 +71,8 @@ def second(solid, V):
         return np.concatenate([w, z[:, None]], 1)
     out = []
     for q in solid:
-        if 'button' in q['name'] or q['name'].split('-')[1][0] == 'b' or 'piping' in q['name']:
+        part = q['name'].split('-')[1]
+        if (part[0] == 'b' and part != 'back') or 'piping' in q['name'] or q['name'].endswith(('-under', '-rim')) and not part == 'front':
             continue
         out.append(dict(q, name='second-' + q['name'], V=f(q['V']), F=[g[::-1] for g in q['F']], mat={'greatcoat': 'browncloth', 'velvet': 'velvet', 'lining': 'lining'}[q['mat']], scale=.35, smooth=0))
     return out, f(V)

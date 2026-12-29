@@ -1,194 +1,274 @@
-"""python greatcoat.py <work dir> [seed]: Danzas's greatcoat, thrown down as the mark: falls on the lip of the trodden way and settles.
-Heavy grey cloth, a cape to the elbows, a standing collar. -> greatcoat.npz in the scene's own metres"""
+"""python greatcoat.py <work dir>: Danzas's greatcoat, thrown down as the mark. Cut from flat pieces, as a tailor lays them, and dropped one on
+another in the order they lie: the back with its skirts, the sleeves, the right front, the left front flung open, the cape, the collar. Each is
+heavy cloth crowded by a tenth, so that it breaks into folds of its own; the skirts hang over the lip of the trodden way. -> greatcoat.npz, scene metres
+(what an officer of engineers wore: grey cloth, a cape to the elbow, a black collar with red piping, white buttons. The cut is a reconstruction)"""
 import math
 import os
 import sys
 import numpy as np
 import bpy
+from mathutils.kdtree import KDTree
+from scipy.ndimage import map_coordinates
+from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cloth
 import ground
-from body import Man
-from ground import sm
+from ground import sm, noise
+from people import grid
 
 W = sys.argv[1]
-seed = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-m = Man(age=36, weight=.15, muscle=.5, height=1.75)
-V, F, I = cloth.cut(m, ease=.034, waist=.60, hem=.13, flare=.22, sleeve=1.1, skirt_step=.024)
-V, F = cloth.subdivided(V, F, 1)
-c = V[np.abs(V[:, 0]) < .1].mean(0)
-F = [q for q in F if not (V[q, 1].mean() < c[1] - .02 and np.abs(V[q, 0]).min() < .0065)]        # the front stands open
-used = sorted({k for q in F for k in q})
-mp = {k: i for i, k in enumerate(used)}
-V, F = V[used], [[mp[k] for k in q] for q in F]
-# the neck's edge, from one front corner round the back to the other
-top = I['neck'] - .05
-e = {}
-from collections import Counter
-cnt = Counter(tuple(sorted((q[i], q[(i + 1) % len(q)]))) for q in F for i in range(len(q)))
-for (a, b), k in cnt.items():
-    if k == 1 and V[a, 2] > top and V[b, 2] > top and abs(V[a, 0]) < .12 and abs(V[b, 0]) < .12:
-        e.setdefault(a, []).append(b)
-        e.setdefault(b, []).append(a)
-start = min((k for k in e), key=lambda k: V[k, 1] + (0 if V[k, 0] > 0 else 9))
-chain, seen = [start], {start}
-while True:
-    n = [k for k in e[chain[-1]] if k not in seen]
-    if not n:
-        break
-    chain.append(n[0])
-    seen.add(n[0])
-print('neck', len(chain))
-V = list(V)
-nc = np.mean([V[i] for i in chain], 0)
-part = [0] * len(V)
-for what, rows, fn in (('cape', 20, lambda t, d: (d[0] * (1 + .34 * t / max(.06, np.hypot(*d))), d[1] * (1 + .29 * t / max(.06, np.hypot(*d))) + .012, .012 - .24 * t ** 1.9)),
-                       ('collar', 6, lambda t, d: (d[0] * (1 + .10 * t), d[1] * (1 + .12 * t), .092 * t))):
-    prev = chain
-    for j in range(1, rows + 1):
-        now = []
-        for i in chain:
-            d = (V[i] - nc)[:2]
-            dx, dy, dz = fn(j / rows, d)
-            now.append(len(V))
-            V.append(np.array([nc[0] + dx, nc[1] + dy, V[i][2] + dz + (.004 if what == 'cape' else 0)]))
-            part.append(1 if what == 'cape' else 2)
-        for a in range(len(chain) - 1):
-            F.append([prev[a], prev[a + 1], now[a + 1], now[a]])
-        prev = now
-V, part = np.array(V), np.array(part)
-rest = V.copy()
-# Laid flat first, as a coat lies: every ring of it keeps its length, the front over the back, the sleeves flat, the cape half under and half over
-H = I['height']
-X = V - [0, c[1], 0]
-zt, armpit = V[chain, 2].mean(), .745 * H
-P = np.zeros_like(X)
-body = part == 0
-sleeve = body & (np.abs(X[:, 0]) > I['arm'] * 1.02)
-trunk = body & ~sleeve
-zs = np.linspace(X[trunk, 2].min(), X[trunk, 2].max(), 40)
-def ring(q, k):
-    for r in (.03, .05, .08, .13):
-        m_ = trunk & (np.abs(X[:, 2] - q) < r)
-        if m_.sum() > 20:
-            return np.abs(X[m_, k]).max()
-rx, ry = np.array([ring(q, 0) for q in zs]), np.array([ring(q, 1) for q in zs])
-per = math.pi * (3 * (rx + ry) - np.sqrt((3 * rx + ry) * (rx + 3 * ry)))
-rx, ry, per = (np.convolve(np.pad(q, 3, 'edge'), np.ones(7) / 7, 'valid') for q in (rx, ry, per))
-z = X[:, 2]
-RX, RY, W4 = (np.interp(z, zs, q) for q in (rx, ry, per / 4 * .98))
-ang = np.arctan2(X[:, 1] / RY, X[:, 0] / RX)
-flat = W4 * (1 - 2 * np.abs(ang) / math.pi)
-k = sm(armpit + .02, armpit - .16, z)
-P[trunk, 0] = (X[:, 0] * (1 - k) + flat * k)[trunk]
-P[trunk, 2] = (-np.sign(X[:, 1]) * .024 * np.abs(np.sin(ang)) ** .5)[trunk]
-P[trunk, 1] = z[trunk]
-for sd in (-1, 1):
-    q = sleeve & (np.sign(X[:, 0]) == sd)
-    p0, p1 = np.array([sd * I['arm'], X[q & (np.abs(X[:, 0]) < I['arm'] * 1.15), 2].mean()]), X[q & (np.abs(X[:, 0]) > np.abs(X[q, 0]).max() - .03)][:, [0, 2]].mean(0)
-    L = np.linalg.norm(p1 - p0)
-    d = (p1 - p0) / L
-    n = np.array([-d[1], d[0]])
-    r = X[q][:, [0, 2]] - p0
-    u, v = r @ d, r @ n
-    # the sleeve's own axis bends a little forward: take its depth from the middle of the ring there
-    us = np.linspace(u.min(), u.max(), 16)
-    def slab(k_):
-        for r_ in (.03, .05, .09):
-            m_ = np.abs(u - k_) < r_
-            if m_.sum() > 8:
-                break
-        return m_
-    my = np.interp(u, us, [np.median(X[q, 1][slab(k_)]) for k_ in us])
-    vv = np.interp(u, us, [(v[slab(k_)].max() + v[slab(k_)].min()) / 2 for k_ in us])
-    w = np.interp(u, us, [np.ptp(v[slab(k_)]) / 2 for k_ in us])
-    a = np.arctan2(-(X[q, 1] - my), v - vv)
-    k = sm(.0, .10, u)
-    v2 = v * (1 - k) + (vv + w * 1.5 * (1 - 2 * np.abs(a) / math.pi)) * k
-    dep = .018 * np.sign(a) * np.abs(np.sin(a)) ** .5
-    bend = math.radians(-14 if sd > 0 else 58) * sd                                 # one arm lies out, the other doubles over the chest
-    t = bend * sm(.24, .40, u)
-    e = .31
-    du, dv = np.minimum(u, e) + np.maximum(u - e, 0) * np.cos(t) - v2 * np.sin(t) * (u > .24), v2 * np.where(u > .24, np.cos(t), 1) + np.maximum(u - e, 0) * np.sin(t)
-    sw = math.radians(27 if sd > 0 else 4) * sd
-    du, dv = du * math.cos(sw * 1) - dv * math.sin(sw) * k, dv * (1 - k + k * math.cos(sw)) + du * math.sin(sw)
-    P[q, 0], P[q, 1], P[q, 2] = p0[0] + d[0] * du + n[0] * dv, p0[1] + d[1] * du + n[1] * dv, dep + (0 if sd > 0 else .11 * sm(.26, .42, u))
-n = len(chain)
-for what, rows, off in (('cape', 20, 0), ('collar', 6, 0)):
-    i0 = int(body.sum()) + (0 if what == 'cape' else 20 * n)
-    nck = np.array([X[i] for i in chain])
-    th = np.arctan2(nck[:, 0], -nck[:, 1])                                       # 0 in front
-    for j in range(1, rows + 1):
-        q = slice(i0 + (j - 1) * n, i0 + j * n)
-        t = j / rows
-        if what == 'cape':
-            s_ = .40 * t
-            front = np.cos(th)
-            P[q, 0] = P[chain, 0] + s_ * np.sin(th) * 1.02
-            P[q, 1] = nck[:, 2] - s_ * np.abs(front) * 1.0 - .10 * t * np.abs(np.sin(th))
-            P[q, 2] = np.sign(front) * np.minimum(1, t * 4) * (.052 * np.abs(front) ** .35 + (.085 * (P[q, 0] < -.02) * sm(.2, .6, t) * (front > 0)))
-        else:
-            P[q, 0] = P[chain, 0] * (1 + .12 * t)
-            P[q, 1] = nck[:, 2] + .092 * t
-            P[q, 2] = P[chain, 2] * (1 + .6 * t) + .004 * np.cos(th)
-# his left skirt flung open: turned over the side seam like a page
-w = np.interp(P[:, 1], zs, per / 4 * .98)
-q = trunk & (X[:, 1] < 0) & (P[:, 0] > 0) & (P[:, 1] < .62 * H)
-fi = math.radians(172) * sm(.62 * H, .42 * H, P[:, 1])
-r_ = np.maximum(0, w - P[:, 0])
-P[q, 0], P[q, 2] = (w - r_ * np.cos(fi))[q], (P[:, 2] * np.cos(fi) + r_ * np.sin(fi) * 1.)[q]
-P[:, 1] -= .53 * H
-# it was dropped, not spread: the cloth comes down crowded, in waves
-r = np.random.default_rng(seed)
-x, y = P[:, 0].copy(), P[:, 1].copy()
-P[:, 0] = x * .93 + .035 * np.sin(y * 5.2 + 1.)
-P[:, 1] = y * .90 + .03 * np.sin(x * 6 + .4)
-P[:, 2] += .045 * np.sin(y * 13 + 2.2 * np.sin(x * 4 + seed)) + .040 * np.sin(x * 12 + 2 * y + seed * 2) + .10 * sm(.0, -.6, y) * np.sin(y * 7 + x * 5)
-turn = math.radians(-101)                                    # the collar to the right on the whole snow, the hem over the lip of the way
-R = np.array([[math.cos(turn), -math.sin(turn)], [math.sin(turn), math.cos(turn)]])
-P[:, :2] = P[:, :2] @ R.T
-P[:, :2] += ground.COAT
-ax = np.linspace(-1.35, 1.35, 136)
+TURN = math.radians(-104)                                     # the collar to the right, on the whole snow; the hem over the lip
+R = np.array([[math.cos(TURN), -math.sin(TURN)], [math.sin(TURN), math.cos(TURN)]])
+half = lambda v: np.interp(v, [-.74, -.45, -.10, .12, .34, .46, .56, .62], [.52, .43, .305, .255, .275, .262, .235, .20])
+STEP = .0135
+
+
+def sheet(x0, x1, v0, v1):
+    """rows from the top (v0(x)) to the bottom (v1), columns from the edge x0(v) to x1(v)"""
+    n = int(max(abs(v0(0.5) - v1), .1) / STEP) + 1
+    m = int(np.max([abs(x1(v) - x0(v)) for v in np.linspace(v1, v0(.5), 9)]) / STEP) + 1
+    s, t = np.linspace(0, 1, m), np.linspace(0, 1, n)
+    P = np.zeros((n, m, 2))
+    for j in range(m):
+        top = v0(s[j])
+        v = top + (v1 - top) * t
+        P[:, j, 1] = v
+        P[:, j, 0] = x0(v) + (x1(v) - x0(v)) * s[j]
+    return P
+
+
+def waves(x, y, w, seed=0.):
+    """slow folds that spring from the waist and open towards the hem, and lazy dents across the breast"""
+    u = x / w
+    skirt = sm(.22, -.25, y)
+    f = np.abs(np.sin(u * 7.3 + .55 * np.sin(y * 4.2 + seed) + .8 * np.sin(u * 2.1 + seed) + seed * 1.7)) ** 1.5
+    f2 = np.sin(u * 17 + 1.2 * np.sin(y * 5 + seed)) * .5 + .5
+    dents = np.sin(x * 11 + y * 7 + 2 * np.sin(y * 6 + seed) + seed) * .5 + .5
+    return (.066 * f + .014 * f2) * skirt + .016 * dents * (1 - skirt)
+
+
+def crowd(P, z, kx=.80, ky=.985, seed=0.):
+    """the cloth comes down crowded: closer than it is long"""
+    x, y = P[..., 0], P[..., 1]
+    q = np.stack([x * (kx + (1 - kx) * .6 * sm(-.1, .35, y)) + .022 * np.sin(y * 5.3 + 1.1), y * ky + .018 * np.sin(x * 6.2 + .4)], -1)
+    return np.concatenate([q, (z + waves(x, y, half(y), seed))[..., None]], -1)
+
+
+def world(Q, base):
+    p = Q.reshape(-1, 3).copy()
+    p[:, 1] += .02
+    p[:, :2] = p[:, :2] @ R.T + ground.COAT
+    p[:, 2] += base
+    return p
+
+
+ax = np.linspace(-1.2, 1.2, 216)
 gx, gy = np.meshgrid(ground.COAT[0] + ax, ground.COAT[1] + ax)
 g = ground.height(gx, gy)
-P[:, 2] += .20 + np.quantile(g, .8)
-# what a coat of four kilograms does to soft snow: a shallow bed with soft sides
-foot = np.zeros_like(g)
-from mathutils.kdtree import KDTree
-kd = KDTree(len(P))
-for i, p in enumerate(P):
+inner = lambda P: P.reshape(-1, 2)
+
+
+def collider(V, F, thick, friction=40):
+    for o in list(bpy.data.objects):
+        if o.name.startswith('under'):
+            bpy.data.objects.remove(o)
+    o = cloth.new('under', V, F)
+    o.modifiers.new('c', 'COLLISION')
+    o.collision.thickness_outer = thick
+    o.collision.cloth_friction = friction
+    o.collision.damping_factor = .7
+    return o
+
+
+def cover(V, reach=.0125):
+    """the top of what lies there now, with the new piece on it"""
+    global lying
+    t = cKDTree(V[:, :2])
+    q = np.stack([gx.ravel(), gy.ravel()], 1)
+    d, i = t.query(q, k=9, distance_upper_bound=reach)
+    z = np.where(np.isfinite(d), np.append(V[:, 2], -9)[i], -9).max(1).reshape(gx.shape)
+    lying = np.maximum(lying, z + .003)
+    collider(*grid(np.stack([gx, gy, lying], -1)), .007, 55)
+
+
+def top(p):
+    """height of the present top under places p (n, 2)"""
+    k = 1 / (ax[1] - ax[0])
+    return map_coordinates(lying, [(p[:, 1] - gy[0, 0]) * k, (p[:, 0] - gx[0, 0]) * k], order=1, mode='nearest')
+
+
+back = sheet(lambda v: -half(v), lambda v: half(v), lambda s: .60 + .05 * math.sin(math.pi * s), -.74)
+base = float(np.quantile(g[(gx > ground.COAT[0] - .3) & (gx < ground.COAT[0] + .6) & (np.abs(gy - ground.COAT[1]) < .4)], .7))
+foot = world(np.concatenate([back * [.93, .94], np.zeros(back.shape[:2] + (1,))], -1), 0)
+kd = KDTree(len(foot))
+for i, p in enumerate(foot):
     kd.insert((p[0], p[1], 0), i)
 kd.balance()
-dist = np.array([kd.find((x, y, 0))[2] for x, y in zip(gx.ravel(), gy.ravel())]).reshape(g.shape)
+d = np.array([kd.find((x, y, 0))[2] for x, y in zip(gx.ravel(), gy.ravel())]).reshape(g.shape)
 s, l = ground.along(gx, gy)
-bed = sm(.10, -.01, dist) * sm(.30, .46, np.abs(l))
-g2 = g - .055 * bed * (1 + .3 * ground.noise(gx * 5, gy * 5, 3))
-i = (np.arange(135)[:, None] * 136 + np.arange(135)).ravel()
-col = cloth.new('snow', np.stack([gx, gy, g2], -1).reshape(-1, 3), np.stack([i, i + 1, i + 137, i + 136], 1))
-col.modifiers.new('c', 'COLLISION')
-col.collision.thickness_outer = .010
-col.collision.cloth_friction = 45
-col.collision.damping_factor = .8
-o = cloth.new('greatcoat', P, F)
-np.savez_compressed(f'{W}/greatcoat-flat.npz', V=P, F=np.array(F), part=part, rest=rest)
-if 'flat' in sys.argv:
-    sys.exit()
-mod = o.modifiers.new('cloth', 'CLOTH')
-q = mod.settings
-q.quality, q.mass, q.air_damping = 7, 1.6, 1.
-q.tension_stiffness = q.compression_stiffness = 26
-q.shear_stiffness, q.bending_stiffness = 9, 5.5
-q.tension_damping = q.compression_damping = q.shear_damping = 14
-q.bending_damping = 2
-k = mod.collision_settings
-k.collision_quality, k.distance_min, k.use_self_collision, k.self_distance_min, k.self_friction = 3, .009, True, .0075, 12
-END = 52
-mod.point_cache.frame_end = END
-for fr in range(1, END + 1):
-    sc.frame_set(fr)
-    if fr in (12, 24, 40):
-        print(fr, cloth.coords(o, True)[:, 2].mean().round(3), flush=True)
-np.savez_compressed(f'{W}/greatcoat.npz', V=cloth.coords(o, True), F=np.array(F), part=part, rest=rest)
-print('greatcoat', len(P))
+bed = sm(.09, -.02, d) * sm(.28, .47, np.abs(l))
+lying = g - .062 * bed * (1 + .35 * noise(gx * 5, gy * 5, 3))
+collider(*grid(np.stack([gx, gy, lying], -1)), .008, 60)
+bare = lying.copy()
+
+pieces = []
+
+
+def drop(name, flat, start, mat, *, up='outer', frames=26, stiff=24, bend=6.5, mass=1.4, hold=None, seam=None):
+    """flat: the piece as cut (its own lengths); start: where it is let go"""
+    V, F = grid(np.concatenate([flat, np.zeros(flat.shape[:2] + (1,))], -1))
+    S = world(start, 0) if seam is None else start.reshape(-1, 3).copy()
+    S[:, 2] += top(S[:, :2]) + .012                                 # let go just above what lies there
+    if hold is not None:
+        S[hold.ravel(), 2] -= .008
+    o = cloth.new(name, S, F)
+    o.shape_key_add(name='Basis')
+    k = o.shape_key_add(name='cut')
+    k.value = 0
+    k.data.foreach_set('co', V.astype('f4').ravel())
+    m = o.modifiers.new('cloth', 'CLOTH')
+    s = m.settings
+    s.rest_shape_key = k
+    s.quality, s.mass, s.air_damping = 8, mass, 1.2
+    s.tension_stiffness, s.compression_stiffness = stiff, 5.
+    s.shear_stiffness, s.bending_stiffness = 9, bend
+    s.tension_damping = s.compression_damping = s.shear_damping = 14
+    s.bending_damping = 2
+    if hold is not None:
+        q = o.vertex_groups.new(name='pin')
+        for i in np.where(hold.ravel())[0]:
+            q.add([int(i)], 1., 'REPLACE')
+        s.vertex_group_mass = 'pin'
+    c = m.collision_settings
+    c.collision_quality, c.distance_min, c.use_self_collision = 4, .005, False
+    m.point_cache.frame_end = frames
+    for fr in range(1, frames + 1):
+        sc.frame_set(fr)
+    X = cloth.coords(o, True)
+    bpy.data.objects.remove(o)
+    # the last corners hang on one thread: draw them in; round what the web left sharp
+    q = X.reshape(*flat.shape[:2], 3)
+    for _ in range(3):
+        for e in (q[0], q[-1], q[:, 0], q[:, -1]):
+            e[1:-1] = (e[:-2] + 2 * e[1:-1] + e[2:]) / 4
+    if name.startswith('front'):                                     # wadded cloth over the breast does not ruffle
+        for _ in range(60):
+            m_ = q.copy()
+            m_[2:-2] = (q[:-4] + q[1:-3] + q[2:-2] + q[3:-1] + q[4:]) / 5
+            k_ = sm(-.16, .06, flat[..., 1])[..., None] * .8
+            q[:] = q * (1 - k_) + m_ * k_
+    for i, j, a_, b_ in ((0, 0, 1, 1), (0, -1, 1, -2), (-1, 0, -2, 1), (-1, -1, -2, -2)):
+        q[i, j] = (q[a_, j] + q[i, b_]) / 2
+    X = q.reshape(-1, 3)
+    X[:, 2] = np.maximum(X[:, 2], top(X[:, :2]) + .004)
+    cover(X)
+    sc.frame_set(1)
+    pieces.append(dict(name=name, V=X, F=np.array(F), mat=mat, up=up, shape=flat.shape[:2], flat=flat))
+    print(name, len(X), 'z', X[:, 2].min().round(3), X[:, 2].max().round(3), flush=True)
+    return X
+
+
+# what is folded inside gives the coat its body
+def bulk(P, r, z):
+    P = np.array(P, float)
+    n = 12
+    t = np.arange(n) * math.tau / n
+    d = np.gradient(P, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    q = np.stack([-d[:, 1], d[:, 0]], 1)
+    r = np.broadcast_to(r, len(P))
+    ring = [np.concatenate([P[i] + np.cos(t)[:, None] * q[i] * r[i], (z + np.sin(t) * r[i] * .30)[:, None]], 1) for i in range(len(P))]
+    V, F = grid(np.array(ring), True)
+    p = world(V, 0)
+    p[:, 2] += np.interp(0, [0], [0])
+    p[:, 2] += top(p[:, :2])
+    fine = np.concatenate([p[[i for f in F for i in f]].reshape(-1, 4, 3) @ np.eye(3)])
+    w = np.array([[a_ * b_, (1 - a_) * b_, (1 - a_) * (1 - b_), a_ * (1 - b_)] for a_ in (.1, .37, .63, .9) for b_ in (.1, .37, .63, .9)])
+    cover(np.einsum('kj,fjc->fkc', w, fine).reshape(-1, 3))
+
+
+B = drop('back', back, crowd(back, .0), 'greatcoat', up='lining').reshape(*back.shape[:2], 3)
+UP = np.array([math.cos(TURN), math.sin(TURN)])               # the cut's x and y on the snow
+AL = np.array([-math.sin(TURN), math.cos(TURN)])
+
+
+def sewn(flat, side, kx, seed):
+    """a front sewn to the back's edge: it starts from where that edge has come to lie"""
+    e, v = B[:, -1 if side > 0 else 0], back[:, -1 if side > 0 else 0, 1]
+    y = flat[..., 1]
+    P = np.stack([np.interp(-y, -v, e[:, k]) for k in range(2)], -1)
+    away = np.maximum(0, half(y) - side * flat[..., 0])
+    k = kx + (1 - kx) * .6 * sm(-.1, .35, y)
+    P = P - side * UP * (away * k)[..., None]
+    return P, away * k, waves(flat[..., 0], y, half(y), seed)
+
+# the sleeves: the left thrown out towards the one who took it off, the right doubled back on itself above the shoulder
+for name, axis, wide in (('sleeve-l', [(.215, .455), (.33, .41), (.45, .33), (.55, .22), (.64, .13)], (.115, .098, .092, .086, .080)),
+                         ('sleeve-r', [(-.215, .455), (-.33, .45), (-.45, .42), (-.55, .36), (-.60, .25)], (.115, .098, .092, .086, .080))):
+    A = np.array(axis)
+    t = np.linspace(0, 1, 46)
+    k = np.linspace(0, 1, 5)
+    P = np.stack([np.interp(t, k, A[:, 0]), np.interp(t, k, A[:, 1])], 1)
+    for _ in range(30):
+        P[1:-1] = (P[:-2] + P[1:-1] * 2 + P[2:]) / 4
+    wd = np.interp(t, k, wide)
+    bulk(P[2:-2] * .97, wd[2:-2] * .62, .035)
+    d_ = np.gradient(P, axis=0)
+    L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    d_ /= np.linalg.norm(d_, axis=1)[:, None]
+    q = np.stack([-d_[:, 1], d_[:, 0]], 1)
+    u = np.linspace(-1, 1, 21)
+    flat = np.stack([np.broadcast_to(L[:, None] * 1.10, (46, 21)), u[None] * wd[:, None] * 1.32], -1)
+    S = np.concatenate([P[:, None] + q[:, None] * (u[None, :, None] * wd[:, None, None] * 1.02), (.010 + .020 * np.abs(np.sin(L[:, None] * 26 + u[None] * 2)) + 0 * wd[:, None])[..., None]], -1)
+    drop(name, flat, S, 'greatcoat', bend=3., frames=24)
+bulk([(-.02, .42), (-.03, .2), (.0, .0), (.01, -.2)], (.14, .15, .14, .10), .028)
+neck = lambda x: .565 - .085 * np.exp(-(x / .075) ** 2)
+right = sheet(lambda v: -half(v) * .99, lambda v: .050 + 0 * np.asarray(v), lambda s: float(neck(-.235 + .28 * s)), -.735)
+P, aw, h = sewn(right, -1, .84, 1.3)
+hold = np.zeros(right.shape[:2], bool)
+hold[:, 0] = True
+drop('front-r', right, np.concatenate([P, (h * sm(0, .06, aw))[..., None]], -1), 'greatcoat', hold=hold, seam=1)
+left = sheet(lambda v: half(v) * .99, lambda v: -.02 + 0 * np.asarray(v), lambda s: float(neck(.235 - .25 * s)), -.735)[:, ::-1]
+P, aw, h = sewn(left, 1, .84, 2.6)
+fi = np.radians(172) * sm(.26, -.06, left[..., 1] + .30 * aw)     # flung open from the waist down; the fold runs slantwise to the breast
+P = P + UP * (aw * (1 - np.cos(fi)))[..., None]
+hold = np.zeros(left.shape[:2], bool)
+hold[:, -1] = True
+drop('front-l', left, np.concatenate([P, (h * sm(0, .06, aw) + aw * np.sin(fi) * .8)[..., None]], -1), 'greatcoat', frames=36, hold=hold, seam=1)
+# the cape: a half round each side of the breast, over the shoulders and the tops of the sleeves
+for name, sd in (('cape-r', -1), ('cape-l', 1)):
+    a = np.radians(np.linspace(-97, 78, 62))                   # from the front edge down the breast round to the shoulder and behind
+    r = np.linspace(.0, .37, 26)
+    A, Rr = np.meshgrid(a, r)
+    Rr = Rr * (1 - .52 * sm(.05, 1.36, A)) * (1 - .10 * sm(-1.50, -1.69, A))
+    cx, cy = .072, .545
+    flat = np.stack([(cx + np.cos(A) * Rr) + 0 * A + .028 * np.cos(A), cy + np.sin(A) * (Rr + .028) - .035 * (np.sin(A) < 0) * np.abs(np.sin(A))], -1)
+    if sd < 0:
+        flat = flat[:, ::-1] * [-1, 1]
+    wave = .020 * np.sin(A * 9 + (0 if sd > 0 else 1.9)) * Rr / .37
+    if sd < 0:
+        wave = wave[:, ::-1]
+    S = crowd(flat, .0, .90, .92, 4.)
+    S[..., 2] = S[..., 2] * .5 + np.abs(wave) * 2.2
+    cutp = np.stack([np.cos(A) * (Rr + .03) * 1.08, np.sin(A) * (Rr + .03) * 1.08], -1)
+    if sd < 0:
+        cutp = cutp[:, ::-1] * [-1, 1]
+    if sd > 0:
+        # a gust got under the corner before it fell
+        k = np.exp(-((A + 1.55) / .5) ** 2) * sm(.10, .37, Rr)
+        S[..., 2] += .13 * k
+        S[..., 0] += .10 * k
+    drop(name, cutp if sd > 0 else cutp, S, 'greatcoat', bend=3.0)
+# the collar lies open: its two corners on the breast, its back on the snow behind
+a = np.radians(np.linspace(236, -56, 64))
+r = np.linspace(0, .092, 9)
+A, Rr = np.meshgrid(a, r)
+flat = np.stack([np.cos(A) * (.080 + Rr), .545 + np.sin(A) * (.050 + Rr)], -1)
+S = crowd(flat, .0, .99, .99)
+S[..., 2] *= .25
+S[..., 2] += .035 * (Rr / .092) * np.sin(A * 2 + .5)
+drop('collar', np.stack([(a[None] * -1) * .118 + 0 * Rr, Rr], -1), S, 'velvet', stiff=30, bend=14)
+np.savez_compressed(f'{W}/greatcoat.npz', n=len(pieces), **{f'{k}{i}': np.array(p[k]) for i, p in enumerate(pieces) for k in ('name', 'V', 'F', 'mat', 'up', 'shape', 'flat')})
+print('greatcoat', sum(len(p['V']) for p in pieces))

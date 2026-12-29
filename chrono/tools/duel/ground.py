@@ -5,7 +5,7 @@ import numpy as np
 
 DEEP = .47
 WAY = (np.array([.62, -.35]), np.array([-1.62, 13.55]))          # the trodden strip, end to end: 14 m
-COAT = np.array([1.02, 3.12])
+COAT = np.array([.90, 3.42])
 D = (WAY[1] - WAY[0]) / np.linalg.norm(WAY[1] - WAY[0])
 N = np.array([D[1], -D[0]])
 
@@ -103,7 +103,7 @@ def _prints():
     trail([(1.9, -2.6), (1.05, -.9), (.75, -.2)], .30, .27, .62, 6)
     trail([(7.8, 9.4), (4.6, 10.6), (1.6, 11.7), (-1.0, 12.2)], .30, .31, .66, 7)                                  # from the road to the far end: two men in one track, nearly
     trail([(8.0, 9.9), (4.4, 10.9), (1.4, 12.2), (-1.25, 12.9)], .295, .29, .70, 8)
-    trail([(.42, 1.0), (.98, 1.55), (1.75, 1.95)], .30, .25, .5, 9)                                   # round the coat
+    trail([(.42, 1.0), (.98, 1.65), (1.75, 2.15)], .30, .25, .5, 9)                                   # round the coat
     trail([(-1.5, 9.9), (-2.2, 10.7), (-1.9, 11.6)], .29, .28, .55, 10)
     return out
 
