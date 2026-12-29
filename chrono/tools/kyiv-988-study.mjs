@@ -1,10 +1,22 @@
 // Same game, same route, same lenses. Captures the actual WebGL buffer.
 // Camera coordinates are in the original room's metres. Do not move objects.
-import {writeFileSync} from 'node:fs';
+import {writeFileSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 export async function studyViews(page,root){
+  const fifth=process.argv.includes('--pairs5');
+  const reference=process.env.LENSES?JSON.parse(readFileSync(process.env.LENSES,'utf8')):{};
+  const liveIDs=['fog01','fog06','canopy','infant','bundle','fingers','sand','seam','haze','feet','toe','air','blue','bank-eye','ward'];
   const list={}, wanted=process.env.ONLY?process.env.ONLY.split(','):null;
   const cmd=key=>page.locator('[data-journey="'+key+'"]').click({force:true});
+  if(fifth)console.log('Geometry',await page.evaluate(()=>{
+    const counts={};
+    window.take.scene.traverse(o=>{
+      if(!o.geometry)return;
+      const name=o.name||o.parent?.name||o.type;
+      counts[name]=(counts[name]||0)+(o.geometry.index?.count||o.geometry.attributes.position.count)/3;
+    });
+    return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,21);
+  }));
   const origin=await page.evaluate(async()=>{
     const {scene,camera}=window.take;
     const {kyiv988}=await import('/src/data/eras/timemachine/kyiv-988.ts');
@@ -36,9 +48,9 @@ export async function studyViews(page,root){
   }
   async function snap(id){
     if(wanted&&!wanted.includes(id))return;
-    const live=['forest','reveal','branch','trunk','slope','rail','hand','touch','enter','turn'].includes(id);
+    const live=liveIDs.includes(id)||['forest','reveal','branch','trunk','slope','rail','hand','touch','enter','turn'].includes(id);
     if(live)await page.screenshot({path:join(root,id+'.jpg'),quality:97});
-    const {jpg,...report}=await page.evaluate(async id=>{
+    const {jpg,...report}=await page.evaluate(async ({id,lens,live})=>{
       const {scene,exposure,curve}=window.take,{kyiv988,at,current}=window.study;
       const r=window.__chrono.stage.renderer,cam=current.clone(),p=cam.position.clone();
       const people=kyiv988.people;
@@ -66,18 +78,24 @@ export async function studyViews(page,root){
         cam.position.copy(at(t-1.48,'road',k*2.75));cam.position.y+=3.52;
         p.copy(at(t,'road',k*9.65));p.y+=2.38;cam.lookAt(p);cam.fov=37;
       }
+      // At the turn we must compare the old direction even if the journey
+      // now goes on. Replay the saved observer pose, never adjust the actors.
+      if(lens){
+        cam.position.fromArray(lens.from);cam.quaternion.fromArray(lens.q);cam.fov=lens.fov;
+      }
       cam.near=.034;cam.updateProjectionMatrix();cam.updateMatrixWorld();
-      if(['forest','reveal','branch','trunk','slope','rail','hand','touch','enter','turn'].includes(id)){
+      if(live&&!lens){
         return {jpg:null,from:cam.position.toArray(),q:cam.quaternion.toArray(),fov:cam.fov};
       }
       const clock=scene.getObjectByName('Семьи у воды').userData.clock;
       const prev=[clock.value,r.toneMappingExposure,r.toneMapping];
-      clock.value=.2;r.toneMappingExposure=exposure;r.toneMapping=curve;
+      if(!live)clock.value=.2;r.toneMappingExposure=exposure;r.toneMapping=curve;
       r.info.reset();r.render(scene,cam);
       const jpg=r.domElement.toDataURL('image/jpeg',.97).split(',')[1];
       [clock.value,r.toneMappingExposure,r.toneMapping]=prev;
       return {jpg,from:cam.position.toArray(),q:cam.quaternion.toArray(),fov:cam.fov};
-    },id);
+    },{id,lens:reference[id],live});
+    if(fifth&&live&&jpg)await page.screenshot({path:join(root,id+'.jpg'),quality:97});
     if(!live)writeFileSync(join(root,id+'.jpg'),Buffer.from(jpg,'base64'));
     list[id]=report;console.log(id,report.from);
   }
@@ -92,7 +110,22 @@ export async function studyViews(page,root){
     }
     await snap('priest-1');
   }
-  if(!wanted || wanted.some(i=>!list[i])){
+  if(fifth){
+    await cmd('begin');await advance(0);await advance(13.5);
+    await cmd('next');await advance(36.5);
+    await cmd('birches');await advance(48.5);
+    await cmd('next');await advance(44);await snap('fog01');
+    await advance(3);await snap('canopy');
+    await advance(2);await snap('fog06');
+    await advance(2);await snap('haze');
+    await advance(1.5);await cmd('talk');await advance(1.1);await snap('infant');await snap('woman');
+    await advance(4.9);await cmd('act');await advance(.9);await snap('bundle');
+    await advance(1.35);await snap('fingers');await advance(2.25);
+    await cmd('next');await advance(1);await snap('sand');await advance(1.55);await snap('seam');
+    await advance(11.45);await cmd('shoes');await advance(1);await snap('feet');await advance(.35);await snap('toe');
+    await advance(1.65);await cmd('touch');await advance(1.6);await snap('touch');await advance(.82);await snap('hand');await advance(1.58);
+    await cmd('river');await advance(7.4);await snap('air');await advance(4.4);await snap('blue');
+  }else if(!wanted || wanted.some(i=>!list[i])){
     await cmd('begin');await advance(0);await advance(13.5);await cmd('talk');await advance(1.2);await snap('elder');
     await cmd('next');await advance(3);await snap('reveal');
     await advance(14.1);await snap('rail');
