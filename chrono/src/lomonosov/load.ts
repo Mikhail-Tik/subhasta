@@ -107,17 +107,20 @@ export async function laboratoryFiles(renderer: T.WebGLRenderer) {
     return { map: t, lo: vec(g.lo), step: g.step, n: new T.Vector3(x, y, z) };
   });
   return {
-    still: (bench.parts as Raw[]).map((p) => shape(p, still)).flatMap((p) => p.kind === 'solid' || p.kind === 'metal' ? pieces(p, p.set === 'a' ? .5 : 1.25) : [p]), moving: (live.parts as Raw[]).map((p) => shape(p, moving)),
+    still: (bench.parts as Raw[]).map((p) => shape(p, still)).flatMap((p) => p.kind === 'solid' || p.kind === 'metal' ? pieces(p, p.set === 'a' ? .5 : 1.25) : [p]), moving: (live.parts as Raw[]).map((p) => rounder(shape(p, moving))),
     a: set(0), b: set(4), own: { colour: m[8]!, rough: m[9]!, normal: m[10]! }, probe: m[11]!, yard: m[12]!, air,
     places: bench.places, items: live.items as Record<string, { origin: number[]; gran?: number; r?: number }>, rig: live.rig as Rig,
   };
 }
 /** the crucibles of the Hessian kind are three-cornered at the lip, so that they pour; modelled too sharp they looked cut out of paper: here less than half of it is left */
 function rounder(p: Part): Part {
-  if (p.item !== 'pot') return p;
+  if (p.item !== 'pot' && p.item !== 'pen') return p;
   const at = p.geometry.getAttribute('position') as T.InterleavedBufferAttribute, lo = p.geometry.userData.lo as T.Vector3, span = p.geometry.userData.span as T.Vector3, v: T.Vector3[] = [], box = new T.Box3();
   for (let i = 0; i < at.count; i++) {
-    const q = new T.Vector3(at.getX(i), at.getY(i), at.getZ(i)).multiply(span).add(lo), up = Math.max(0, q.y - .030) / .055, c = up * up * Math.cos(3 * Math.atan2(q.z, q.x)), k = (1 + .048 * c) / (1 + .115 * c);
+    const q = new T.Vector3(at.getX(i), at.getY(i), at.getZ(i)).multiply(span).add(lo);
+    /* a goose quill is cut slanting to a narrow nib */
+    if (p.item === 'pen') { const k = Math.min(1, .16 + .84 * Math.max(0, -q.z / .017) ** .75); q.x *= k; q.y *= k; v.push(q); box.expandByPoint(q); continue; }
+    const up = Math.max(0, q.y - .030) / .055, c = up * up * Math.cos(3 * Math.atan2(q.z, q.x)), k = (1 + .048 * c) / (1 + .115 * c);
     q.x *= k; q.z *= k; v.push(q); box.expandByPoint(q);
   }
   lo.copy(box.min); box.getSize(span);
