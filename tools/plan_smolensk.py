@@ -218,6 +218,8 @@ out = {
         # churches by the plan's cross signs and the bridge (the register's `buildings`): places from the sheet, shapes a reconstruction
         'buildings': [{**{k: b[k] for k in ('kind', 'name', 'w', 'l', 'h', 'evidence', 'placed') if k in b}, 'at': ll(b['px']), 'yaw': b.get('yaw', 0),
                        **({'to': ll(b['to_px'])} if 'to_px' in b else {})} for b in reg.get('buildings', [])],
+        # L-119: the boat bridges, there from an hour to an hour (minutes from the first day of the battle)
+        'floats': [{'name': b['name'], 'at': ll(b['px']), 'to': ll(b['to_px']), 'w': b['w'], 'from': mins(b['from']), 'until': mins(b['to']), 'evidence': b['evidence'], 'placed': b['placed']} for b in reg.get('floats', [])],
     },
 }
 path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'smolensk-plan1812.json')

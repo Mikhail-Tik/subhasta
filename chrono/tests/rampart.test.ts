@@ -8,6 +8,7 @@ import { GROUNDS } from '../src/data/eras';
 import { loadEra } from '../src/core/load';
 import { Army, ARMY_NOTES } from '../src/field3d/army';
 import { City } from '../src/field3d/city';
+import { RoadNet } from '../src/field3d/crossing';
 import { Crowd } from '../src/field3d/crowd';
 import { Ground, readGrounds } from '../src/field3d/ground';
 import { readPlan } from '../src/field3d/plan1812';
@@ -18,7 +19,8 @@ import { groundOf, planOf, relief } from './relief';
 
 const ix = loadEra(era1812), H = 3600, D = 24 * H;
 const field = (async () => {
-  const m = readGrounds(GROUNDS['war-1812']).find((q) => q.battleId === 'smolensk')!, b = ix.battles.get('smolensk')!, { heights, marks } = await groundOf(m), g = new Ground(m, heights, marks), plan = readPlan(relief(planOf(m.files.ground)), g, b.date.start)!;
+  const m = readGrounds(GROUNDS['war-1812']).find((q) => q.battleId === 'smolensk')!, b = ix.battles.get('smolensk')!, { heights, marks } = await groundOf(m), g = new Ground(m, heights, marks), plan = (g.fitRiver(), readPlan(relief(planOf(m.files.ground)), g, b.date.start)!);
+  g.roads = RoadNet.of(g, plan.masonry, plan.city?.march);
   const crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16), army = new Army(b, g, crowd, ix, 1, [], [], undefined, plan.masonry);
   const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } }), izba = builtOn(villagesOf(plan).map((v) => settle(v, (x, z) => g.heightAt(x, z))));
   crowd.among((x, z) => city.solidAt(x, z) || izba(x, z));

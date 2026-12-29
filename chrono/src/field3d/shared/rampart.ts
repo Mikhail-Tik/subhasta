@@ -3,8 +3,8 @@
    (Histoire de l'expédition de Russie. 2e éd. T. 1. Paris, 1825, p. 312—313, the editors' translation); the guns that could not breach it were turned
    on the crenels (p. 316). On our field the wall stood empty, and the battalions behind it fired into it from the kitchen gardens.
    Here: the gaps between the teeth of the wall as field3d/works.ts draws them, which of them a unit of the garrison holds, and the line its battalion stands
-   along. Who stood at which tooth, and how many, is ours (a reconstruction). */
-import { WayLine } from '../crossing';
+   along; and how they come down when the town is left (L-119). Who stood at which tooth, and how many, is ours (a reconstruction). */
+import { WAY_POINTS, WayLine } from '../crossing';
 import type { Masonry } from '../plan1812';
 
 type Wall = Masonry['walls'][number];
@@ -70,6 +70,53 @@ export function lineOf(gaps: readonly Crenel[], from: number, many: number): Way
   return WayLine.along(p);
 }
 
+/* ───────── L-119: down from the wall ─────────
+   In the night of 17 to 18 August the town was left «with order, speed and in the greatest silence» (Chambray, p. 317—318, the editors' translation). How those on the wall came
+   down no source of ours tells: here (a reconstruction) a battalion turns to the right and goes off by threes along the walk to the first tower that is no gate, down
+   inside it and out by its door on the side of the town. */
+export interface WayDown { line: WayLine; /** where the first of them steps out on the ground */ out: XZ; tower: Masonry['towers'][number] }
+/** a tower's half width (field3d/works.ts), and how far before its door the men are clear of it, m */
+export const TOWER = { round: 6.5, square: 5.5 } as const;
+const CLEAR = 7;
+export function downFrom(gaps: readonly Crenel[], from: number, many: number, towers: Masonry['towers'], ring: readonly XZ[], heightAt: (x: number, z: number) => number): WayDown | null {
+  let e = from + many, tower: Masonry['towers'][number] | null = null;
+  for (; e <= gaps.length; e++) {
+    const g = gaps[e - 1]!;
+    tower = towers.find((t) => { const d = Math.hypot(t.x - g.x, t.z - g.z); return !t.gate && d < 13 && (t.x - g.x) * g.ux + (t.z - g.z) * g.uz > d * 0.7; }) ?? null;
+    if (tower) break;
+  }
+  if (!tower) return null;
+  const g = gaps[e - 1]!, p = lineOf(gaps, from, e - from).p.map((q) => ({ ...q })), half = TOWER[tower.shape];
+  /* into the town, square to the wall */
+  const yaw = g.yaw, ix = -Math.sin(yaw), iz = Math.cos(yaw), side = within(ring, tower.x + ix * 20, tower.z + iz * 20) ? 1 : -1, nx = ix * side, nz = iz * side;
+  const put = (x: number, z: number, y: number): void => { const was = p.at(-1)!, h = Math.atan2(x - was.x, was.z - z) - Math.PI / 2; p.push({ x, z, s: was.s + Math.hypot(x - was.x, z - was.z), y, yaw: was.yaw + wrap(h - was.yaw), narrow: 1 }); };
+  /* (a square tower's sides look along the axes of the field, field3d/works.ts) */
+  const reach = tower.shape === 'round' ? half : half / Math.max(Math.abs(nx), Math.abs(nz)), door = { x: tower.x + nx * reach, z: tower.z + nz * reach }, out = { x: tower.x + nx * (reach + CLEAR), z: tower.z + nz * (reach + CLEAR) }, low = heightAt(door.x, door.z);
+  put(tower.x, tower.z, g.y - 1);
+  put(door.x, door.z, low);
+  put(out.x, out.z, heightAt(out.x, out.z));
+  return { line: WayLine.along(p), out, tower };
+}
+/** The way down and the road from the tower's door on, as one line: its points look to the left of the march, as the men looked out of the gaps. */
+export function onward(down: WayDown, road: WayLine): WayLine {
+  const p = down.line.p.map((q) => ({ ...q })), base = p.at(-1)!;
+  base.y = road.p[0]!.y;
+  for (const q of road.p.slice(1)) { const was = p.at(-1)!; p.push({ ...q, s: base.s + q.s, yaw: was.yaw + wrap(q.yaw - Math.PI / 2 - was.yaw), narrow: 1 }); }
+  /* no more points than the texture holds: the one its neighbours tell the best goes first */
+  while (p.length > WAY_POINTS) {
+    let k = -1, least = Infinity;
+    for (let i = 1; i < p.length - 1; i++) {
+      const a = p[i - 1]!, q = p[i]!, b = p[i + 1]!, f = (q.s - a.s) / (b.s - a.s), up = (a.y > -9000 ? 1 : 0) + (q.y > -9000 ? 1 : 0) + (b.y > -9000 ? 1 : 0);
+      if (up === 1 || up === 2) continue;
+      const off = Math.hypot(a.x + (b.x - a.x) * f - q.x, a.z + (b.z - a.z) * f - q.z) + (up ? Math.abs(a.y + (b.y - a.y) * f - q.y) : 0) + Math.abs(a.yaw + (b.yaw - a.yaw) * f - q.yaw);
+      if (off < least) { least = off; k = i; }
+    }
+    if (k < 0) break;
+    p.splice(k, 1);
+  }
+  return WayLine.along(p);
+}
+
 /** One of the garrison: where it is reckoned from, the way it fronts, how many battalions it can send up, and the files of each. */
 export interface Garrison { id: string; x: number; z: number; yaw: number; battalions: number; files: number }
 export interface Post { from: number; many: number }
@@ -102,7 +149,7 @@ export function within(ring: readonly XZ[], x: number, z: number): boolean {
 /** (ours) how far from the foot of the wall the first line of those who have come up to it stands, m, and how near to it its skirmishers come */
 export const FOOT = { line: 75, near: 30 } as const;
 /** How far before their battalion the skirmishers may be, whose first line is `far` m from the wall: the farthest they would go in the field is `most`. */
-export const chainsOf = (far: number, most: number): number[] => { const d = Math.min(most, far - FOOT.near); return [0, -10, 10, -20].map((k) => d + k); };
+export const chainsOf = (far: number, most: number): number[] => { const d = Math.min(most, far - FOOT.near); return [0, -10, 10, -20, -30].map((k) => d + k); };
 /** The place of a battalion before a wall it has come up to: `along` metres to the right of the point of the wall nearest to (x, z), as one sees it who looks at
  *  the wall, `back` metres behind the first line (below zero — before it, as a battery is), its front `wide` m: it stands along the wall, the first line as far from it as (x, z) is, and nobody in it
  *  nearer than FOOT.line; `far` — how far that is. */

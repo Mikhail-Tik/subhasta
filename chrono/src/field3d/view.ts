@@ -35,6 +35,9 @@ import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from '
 import { ARMY_NOTES, Army } from './army';
 import { brookGeometry, BrookMap, brookMaterial, courses, crossings, townBrooks } from './brook';
 import { RoadNet } from './crossing';
+import { buildFloats } from './shared/floatbridge';
+import { crenelsOf } from './shared/rampart';
+import { buildDoorways, doorwaysOf } from './shared/towerdoors';
 import { builtFrom, CityCut, fireGlow } from './citycut';
 import { bodiesOf } from './cut';
 import { Director } from './director';
@@ -295,7 +298,7 @@ export class FieldView {
   private worksGeo: THREE.BufferGeometry | null = null;
   /** the decks of bridges the records take up at an hour (L-74) */
   private readonly footing = new Footing();
-  private readonly decks: { mesh: THREE.Mesh; until: number }[] = [];
+  private readonly decks: { mesh: THREE.Mesh; until: number; from?: number }[] = [];
   private heroGeo: THREE.BufferGeometry | null = null;
   /** the sun's shadow map of buildings and trees (field3d/sunshadow.ts): the top tier only */
   private sunShadow: SunShadow | null = null;
@@ -657,6 +660,18 @@ export class FieldView {
         deck.layers.enable(CASTS);
         this.scene.add(deck); this.owned.push(deck.geometry); this.decks.push({ mesh: deck, until });
       }
+      /* L-119: the plan's bridges of boats, from their hour to their hour (shared/floatbridge.ts): those of the same hours in one mesh */
+      const floats = this.plan?.masonry?.floats ?? [];
+      for (const hours of new Set(floats.map((b) => `${b.from} ${b.until}`))) {
+        const some = floats.filter((b) => `${b.from} ${b.until}` === hours), boats = new THREE.Mesh(buildFloats(g, some, this.footing), wm);
+        boats.layers.enable(CASTS);
+        this.scene.add(boats); this.owned.push(boats.geometry); this.decks.push({ mesh: boats, until: some[0]!.until, from: some[0]!.from });
+      }
+      /* L-119: the openings of the towers of a wall men stand on (shared/towerdoors.ts) */
+      for (const w of this.plan?.masonry?.walls ?? []) if (w.guard?.length) {
+        const up = (x: number, z: number): number => g.heightAt(x, z), towers = this.plan!.masonry!.towers, doors = new THREE.Mesh(buildDoorways(doorwaysOf(crenelsOf(w, towers, up), towers, w.pts, up)), wm);
+        this.scene.add(doors); this.owned.push(doors.geometry);
+      }
       this.worksGeo = wg;
       const worksMesh = new THREE.Mesh(wg, wm);
       worksMesh.layers.enable(CASTS);
@@ -985,9 +1000,18 @@ export class FieldView {
     const lines: Line[] = [];
     for (const x of this.units) {
       const col = new THREE.Color(this.colourOf(x.u.side));
-      const path = [...x.trail, { lat: x.lat, lng: x.lng }].map((p) => g.toLocal(p.lat, p.lng));
+      const road = this.army?.roads(x.u.id, Math.floor(this.sec / 60) * 60), here = g.toLocal(x.lat, x.lng), path = [...(road?.came ?? x.trail.map((p) => g.toLocal(p.lat, p.lng))), ...(road?.goes.length ? [] : [here])];
       if (path.length > 1) lines.push({ pts: this.dense(path), width: 1.2, colour: col, lift: 0.6, dash: true });
-      if (x.next) {
+      if (x.next && road?.goes.length) {
+        /* over a bridge or through a gate: along the way its men take (L-119) */
+        const all = [road.came.at(-1) ?? here, ...road.goes], n = all.at(-1)!;
+        let tip = 160;
+        while (all.length > 2 && Math.hypot(n.x - all.at(-2)!.x, n.z - all.at(-2)!.z) < tip) all.splice(-2, 1);
+        const a = all.at(-2)!, len = Math.hypot(n.x - a.x, n.z - a.z) || 1; tip = Math.min(tip, len * 0.35);
+        const neck = { x: n.x - ((n.x - a.x) / len) * tip, z: n.z - ((n.z - a.z) / len) * tip };
+        lines.push({ pts: this.dense([...all.slice(0, -1), neck]), width: 1.6, colour: col, lift: 0.8, sign: true }, { pts: this.dense([neck, n]), width: 0, colour: col, lift: 0.8, sign: true });
+      }
+      else if (x.next) {
         const a = g.toLocal(x.lat, x.lng), n = g.toLocal(x.next.lat, x.next.lng), len = Math.hypot(n.x - a.x, n.z - a.z);
         if (len > 60) {
           const ux = (n.x - a.x) / len, uz = (n.z - a.z) / len, tip = Math.min(160, len * 0.35);
@@ -1113,7 +1137,7 @@ export class FieldView {
       this.sky.fire(this.tmpV.set(dx / dd, 0, dz / dd), f.k * (0.15 + 0.85 * night) * (0.35 + 0.65 * Math.exp(-Math.max(0, dd - f.r) / 6000)));
     }
     crowd.set(this.batRow, this.battalion());
-    for (const d of this.decks) { const up = this.sec / 60 < d.until; if (d.mesh.visible !== up) { d.mesh.visible = up; this.invalidateShadow(); } }
+    for (const d of this.decks) { const up = this.sec / 60 < d.until && this.sec / 60 >= (d.from ?? -Infinity); if (d.mesh.visible !== up) { d.mesh.visible = up; this.invalidateShadow(); } }
     // Sample the timeline once. Labels need the same poses, in rank order.
     this.units = unitsAt(this.o.battle, this.sec / 60);
     const smokeNow = this.army!.update(this.sec, this.camera.position, undefined, this.units);
