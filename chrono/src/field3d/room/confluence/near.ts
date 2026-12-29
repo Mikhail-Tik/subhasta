@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type {Figure} from '../../../types/sandbox';
 import {faceFor, looksOf} from '../people';
 import {detailedHead} from '../heads';
-import {hairOf,hairLine,brows,beardOf,kerchief,surface} from '../figure';
+import {hairOf,hairLine,brows,beardOf,kerchief,wimple,surface} from '../figure';
 import {faceCode,STUFF} from '../cloth';
 import {rng,seedOf,smooth} from '../wind';
 import {Batch,colour,tau,type Point} from './batch';
@@ -112,7 +112,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
         if(index===0){
           const a=Math.atan2(x,-z),edge=smooth(.13,.052,y);
           const pleat=.0047*sin(6*a+seed+15*y)+.0026*sin(9*a+seed-27*y);
-          const ease=.002+pleat*edge;
+          const ease=.0047+pleat*(.36+.76*edge);
           point.x+=sin(a)*ease;point.z-=cos(a)*ease;
           point.y+=.0018*sin(55*x+seed)+.0035*edge*sin(3*a+seed)+.002*cos(a*9+seed)*edge;
         }else if(index===3){
@@ -122,9 +122,9 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
         }else if(index>=4){
           const t=smooth(-.124,-.206,y);
           const root=point.clone();
-          root.z=-.084-.063*t-.004*sin(x*178+y*21);
-          root.y+=.011*t;root.x+=.048*t;
-          point.lerp(root.applyMatrix4(rest),.51+.49*t);
+          root.z=-.127-.051*t-.004*sin(x*178+y*21)+.58*(z+.095);
+          root.y+=.002*t;root.x+=.022*t;
+          point.lerp(root.applyMatrix4(rest),.88+.12*t);
         }else{
           const t=smooth(-.065,-.14,y);
           point.x+=Math.sign(x)*(.0022*sin(88*z+19*y)+.0017*sin(147*y+seed));
@@ -134,6 +134,21 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
       }
       g.computeVertexNormals();
     }
+    // Fold the lower corners around the knot. The collar sits behind
+    // these folds even when the mother inclines her head.
+    const throat=wimple(seed);
+    const tp=throat.getAttribute('position');
+    for(let i=0;i<tp.count;i++){
+      point.fromBufferAttribute(tp,i);
+      const u=smooth(-.057,-.142,point.y),front=smooth(-.007,-.062,point.z);
+      const tip=point.clone();
+      tip.z-=u*front*(.066+.003*cos(162*point.y));
+      tip.x*=1+.23*u;
+      point.lerp(tip.applyMatrix4(rest),u);
+      tp.setXYZ(i,point.x,point.y,point.z);
+    }
+    throat.computeVertexNormals();
+    wrap.push(throat);
     // Hem follows the actual edge of the shared scarf.
     const edge=wrap[0]!.getAttribute('position');
     const ring:Array<THREE.Vector3>=[];

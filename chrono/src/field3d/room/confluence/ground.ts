@@ -130,6 +130,12 @@ export function riverBed(people:readonly {at:readonly number[],depth?:number,pat
       const reach=smooth(.94,.47,Math.hypot(dx>0?1.16*dx:.52*dx,dz));
       y+=(.004-y)*reach*smooth(-.14,.22,x);
     }
+    // Two shallow bars at the landing and behind the families. Keep the
+    // original level below each person, including the woman beside the bar.
+    const bar=smooth(1.25,.32,Math.hypot(x-12.53,z-5.15))*smooth(.34,.72,nearest);
+    y+=(-.131-y)*bar;
+    const ledge=smooth(.92,.24,Math.abs(z-4.87))*smooth(2,.98,x);
+    if(x>.16)y+=(.001-y)*ledge*smooth(.16,.56,x);
     return y;
   };
 }

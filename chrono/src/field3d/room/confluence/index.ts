@@ -1,3 +1,4 @@
+import { economy, recession } from './distance';
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
 import { KIND } from '../skeleton';
@@ -36,7 +37,13 @@ export function confluence(data: RoomScene) {
   const trees = woodlands(data,group,clock);
   const crowd = new THREE.Group();
   group.add(crowd);
-  const families=bathers(separate,crowd,clock);
+  const byReader=new Set(['father','listener','aunt','waiting','young','friends','boy','woman-1','knees','neighbour','kin','small']);
+  const families=bathers(separate.filter(f=>!byReader.has(f.id)),crowd,clock);
+  const kin=bathers(separate.filter(f=>byReader.has(f.id)),crowd,clock,true);
+  kin.name='Семьи рядом с чтецом';
+  kin.userData.rite=families.userData.rite;
+  economy(kin,.022,p=>p.x< -7||p.y>7);
+  economy(families,.024,p=>p.x< -10||p.y>9);
   const silhouettes=distant(separate,crowd);
   const shade=contacts(), penumbra=longShadows(group);
   witnesses(crowd,(x,z,r)=>{ shade.mark(x,z,r); penumbra.mark(x,z,r*2.77); });
@@ -52,8 +59,9 @@ export function confluence(data: RoomScene) {
   return {
     group, rest,
     dress(mesh:THREE.Mesh) {
-      // The local clergy wear the short cloth cap of the room kit. Leave
-      // clearance over the crown during the bowed prayer, on both levels.
+      // The actors use the open-head variant. Keep clearance if a visitor
+      // inspects an older version of the cast with a cap in the room kit.
+      economy(mesh,.029,p=>p.x< -40||p.y>15);
       const clerics=new Set(rest.people.flatMap((f,i)=>f.dress==='byzantine-clergy'?[i]:[]));
       mesh.traverse(o=>{
         if(!(o instanceof THREE.Mesh))return;
@@ -100,7 +108,8 @@ export function confluence(data: RoomScene) {
     },
     journey(host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,fog:THREE.Fog,sun:THREE.DirectionalLight) {
       walkCamera=camera;mist=fog;
-      const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun,families.userData.look);
+      const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun,families.userData.look,families.userData.rite,water.pulses);
+      recession(group);
       group.traverse(o=>{if(o.userData.complexion)o.userData.complexion.value=texture;});
       return path;
     },
@@ -110,7 +119,7 @@ export function confluence(data: RoomScene) {
       const hidden=walkCamera && mist && walkCamera.position.x+mist.far < -75;
       const far=!!walkCamera&&walkCamera.position.x<-24;
       silhouettes.visible=far;
-      families.visible=!far;
+      families.visible=kin.visible=!far;
       crowd.visible=outside && !hidden;
       landing.visible=!hidden;
     },

@@ -1,3 +1,4 @@
+import { firstDip,ownBreath } from './rite';
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
 import { noise2, seedOf, smooth } from '../wind';
@@ -58,7 +59,7 @@ function current() {
 const surface = /* glsl */ `
   uniform float uT, uSunK, uDay, uMirrorK, uLevel, morning;
   uniform vec3 uTop, uHorizon, uSun;
-  uniform vec4 uMoon, foot;
+  uniform vec4 uMoon, foot, plumes[5];
   uniform sampler2D uMirror, ripples, walkers, contactMap;
   varying vec3 vWorld, vFlow, vTint;
   varying vec4 vMirror, vBox;
@@ -80,6 +81,18 @@ const surface = /* glsl */ `
     float rings=dot(wave,vec2(.8,.6));
     float broken=smoothstep(.24,.68,chop.g+.33*a.b);
     g+=wave*(.014+.049*broken)+vec2(.022,.008)*(chop.gb-.5);
+    if(plumes[0].w>0. && p.x<22. && abs(p.y)<15.){
+      for(int j=0;j<5;j++){
+        vec4 center=plumes[j];
+        if(center.w<.01)break;
+        vec2 q=p-center.xy-vec2(0.,.18*center.z);
+        float d1=length(q)+.001;
+        float front=d1-.17-.64*center.z+.053*(a.r+chop.g-1.);
+        float wake=center.w*exp(-54.*front*front-1.65*center.z)*sin(36.*front+2.34*b.r);
+        g+=.164*wake*q/d1;
+        rings+=wake;
+      }
+    }
     if(foot.w<0.){
       vec2 off=p-foot.xy-vec2(0.,.14*fract(foot.z*1.93));
       float d0=length(off)+.001;
@@ -265,6 +278,14 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
   edge.setAttribute('color',new THREE.Float32BufferAttribute(shades,3));edge.setIndex(triangles);
   const opposite=new THREE.Mesh(edge,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));
   opposite.name='Пойма за рекой';group.add(opposite);
+  const plumes=Array.from({length:5},()=>new THREE.Vector4(0,0,0,0));
+  const events:Array<[number,number,number,number,boolean]>=[];
+  for(const [start,x,z,own] of data.people!.filter(p=>!!firstDip[p.id]).map(p=>
+      [firstDip[p.id]!,p.at[0],p.at[1],false] as const)){
+    for(let i=0;i<3;i++)for(const delay of [.39,2.36])events.push([start+4*i+delay,x,z,delay>2?1.1:.86,own]);
+  }
+  for(let i=0;i<3;i++)for(const delay of [.39,2.36])events.push([ownBreath+4*i+delay,10.55,5.64,1.6,true]);
+  events.sort((a,b)=>b[0]-a[0]);
   const foot=new THREE.Vector4(0,0,0,0);
   const contactMap=contacts(data),noise=current(), wake=wakes(data), morning={value:0}, day={value:0};
   // Broken veils at different distances leave the foreground crisp. The low edge
@@ -316,11 +337,20 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
   group.add(band);
   return {
     foot,
+    pulses(t:number,entered:boolean){
+      let i=0;
+      for(const [at,x,z,strength,own] of events){
+        if(t<at||(own&&!entered))continue;
+        if(t-at>1.5||i===5)break;
+        plumes[i++]!.set(x,z,t-at,strength*smooth(1.5,1,t-at));
+      }
+      if(i<5)plumes[i]!.w=0;
+    },
     connect(g:THREE.Group) {
       const water=g.getObjectByName('Вода');
       if(!(water instanceof THREE.Mesh && water.material instanceof THREE.ShaderMaterial)) throw Error('Missing river surface');
       const m=water.material;
-      Object.assign(m.uniforms,{contactMap:{value:contactMap},ripples:{value:noise},walkers:{value:wake},morning,foot:{value:foot}});
+      Object.assign(m.uniforms,{contactMap:{value:contactMap},ripples:{value:noise},walkers:{value:wake},morning,foot:{value:foot},plumes:{value:plumes}});
       m.fragmentShader=surface;
     },
     light(k:number,dawn:number){day.value=k; morning.value=dawn;},

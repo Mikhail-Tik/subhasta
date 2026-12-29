@@ -16,7 +16,7 @@ try {
   const streams=new Set();
   page.on('response',res=>{
     if(!res.ok())return;
-    const track=res.url().match(/\/(valley|hum)(?:-[\w-]+)?\.mp3(?:\?|$)/);
+    const track=res.url().match(/\/(valley|hum|riverbank)(?:-[\w-]+)?\.mp3(?:\?|$)/);
     if(track)streams.add(track[1]);
   });
   page.on('pageerror',e=>{console.error(e);errors.push(String(e));});
@@ -164,13 +164,20 @@ try {
     await control('touch');await frame(1.6,'touch');
     await control('river');await frame(4.6,'enter');
     await frame(3,'before-turn');await frame(6.6,'river');
+    async function samples(name,t,times){
+      for(const at of times){
+        await frame(at-t,name+at);t=at;
+      }
+    }
+    await samples('r',14.2,[16,18,21,24,27,30,33,34.4,35,36.4,38,44,46,48,51,53,55,58,61,64,66,69,72,76]);
     await control('again');await frame(0);
     for(let j=0;j<4;j++){await frame(65);await control('next');}
     await frame(30);
-    await control('bank');await frame(14,'bank');
+    await control('bank');await frame(3,'b3');await frame(6,'b9');await frame(5,'bank');
+    await samples('b',14,[17,19,21,24,27,30,34,37,39,42,45,48,53,56,59,63,67,70,76]);
     await control('return');await frame(.1);
     console.log('Звук',...streams);
-    if(streams.size!==2)errors.push('Failed to load both soundscapes');
+    if(streams.size!==3)errors.push('Failed to load all three soundscapes');
   }
   if(errors.length) throw Error(errors.join('\n'));
 } finally {await browser.close();}

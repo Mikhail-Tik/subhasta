@@ -1,3 +1,4 @@
+import { firstDip } from './rite';
 import { nearHead } from './near';
 import { skinUniforms,SKIN_FRAGMENT } from '../skin';
 import { campPortrait } from './portrait';
@@ -252,7 +253,8 @@ function person(b:Batch, f:Figure, fine:boolean) {
   if(rider)b.frame.setPosition(0,1.031,.068);
   b.sway=[r()*tau,depth?.018:.011,depth];
   const pose=rider?'seat':walking?role!:f.holds?'carry':['grandfather','memory','neighbour'].includes(f.id)?'heart':
-    ['cold','waiting','aunt','listener','guest'].includes(f.id)?'cold':f.pose;
+    ['cold','waiting','aunt'].includes(f.id)?'cold':f.id==='listener'?'heart':
+    f.id==='guest'?'stand':f.pose;
   b.fold=FOLD.body;
   b.add(surface(31,23,(u,v)=>{
     const a=tau*u, y=.84+v*.62, k=smooth(.98,1.25,y);
@@ -274,10 +276,25 @@ function person(b:Batch, f:Figure, fine:boolean) {
   b.add(surface(26,3,(u,v)=>{
     const a=tau*u, slit=(cut===1||cut===3)?.024*Math.exp(-((sin(a+1.54)**2)*31)):0;
     const w=.054+.002*cut+.005*v;
-    return [w*cos(a),1.462-.014*v-slit*(1+sin(a))-.004*cos(a*2+seed),w*sin(a)];
+    return [w*cos(a),1.462-.014*v-slit*(1-sin(a))-.004*cos(a*2+seed),w*sin(a)];
   }),cut%2===0?band:cloth);
-  if(cut===1||cut===3)for(const k of [-1,1]){
-    b.rod([k*.009,1.448,-.058],[.009*(cut-2),1.348,-.126],.004,.002,band,5);
+  if(cut===1||cut===3){
+    // Reinforced edges follow the curve of the chest. A short flax tie
+    // passes through both folded hems just below the collar.
+    const facing=(v:number,k:number):Point=>{
+      const y=1.451-.086*v,w=.007*(1-v);
+      const z=trunkAt(y,0,-1,.014,woman)[1];
+      return [.006*(cut-2)*v+k*w,y,z-.003];
+    };
+    for(const k of [-1,1]){
+      b.add(surface(3,10,(u,v)=>{
+        const [x,y,z]=facing(v,k);
+        return [x+k*.01*u,y,z-.0016*sin(Math.PI*u)];
+      },(u,v)=>.78+.29*sin(2.81*u)+.042*v,{open:true}),cloth.clone().lerp(band,.29));
+      const [x,y,z]=facing(.16,k);
+      b.rod([x,y,z],[0,y-.003,z-.008],.002,.0019,0xbea67c,5);
+      b.rod([0,y-.003,z-.008],[k*.013,y-.017,z-.023],.00195,.0011,0xd6bf93,5);
+    }
   }
   if(cut===2)b.oval([.022,1.43,-.064],[.007,.007,.004],0xbd9251);
   if(cut===0){
@@ -344,12 +361,37 @@ function person(b:Batch, f:Figure, fine:boolean) {
 }
 
 export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<number>,portraitDistance=false){
-  const b = new Batch();
+  const b = new Batch(true);
+  const spans:Array<{f:Figure,to:number}>=[];
   for(const f of figures) {
     const fine = portraitDistance || ['grandfather','mother','little-son','cold','uncle','sister','guest'].includes(f.id);
     atDetail(fine?1:.31,()=>person(b,f,fine));
+    if(firstDip[f.id] && f.depth){
+      b.place(f.at[0],-f.depth,f.at[1],(f.turn??0)*Math.PI/180,(f.height??1.68)/1.7);
+      b.fabric=10;
+      for(let i=0;i<9;i++){
+        const a=i*.61-2.46;
+        b.fold=3+i*.217;
+        b.oval([.079*sin(a),1.598-.079*Math.abs(sin(a)),-.112*cos(a)],[.0024,.009+.003*sin(i),.0024],0xfff7dc,0,0,4);
+      }
+      b.fabric=STUFF.linen;b.fold=0;
+    }
+    spans.push({f,to:b.count});
   }
   const mesh=solid(group,b.geometry(),'Семьи у воды',true);
+  const motion=new Float32Array(b.count*4),facing=new Float32Array(b.count*2);
+  let i=0;
+  for(const {f,to} of spans){
+    const a=(f.turn??0)*Math.PI/180;
+    const origin=firstDip[f.id]??(f.holds?-1:f.id==='little-son'?-2:-3);
+    for(;i<to;i++){
+      motion[i*4]=f.at[0];motion[i*4+1]=f.at[1];motion[i*4+2]=f.height??1.68;motion[i*4+3]=origin;
+      facing[i*2]=-sin(a);facing[i*2+1]=-cos(a);
+    }
+  }
+  mesh.geometry.setAttribute('ritePose',new THREE.BufferAttribute(motion,4));
+  mesh.geometry.setAttribute('facing',new THREE.BufferAttribute(facing,2));
+  mesh.userData.rite={value:-1};
   mesh.material.alphaToCoverage=true;
   mesh.userData.clock=clock;
   mesh.userData.look={value:0};
@@ -358,11 +400,18 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
   mesh.material.onBeforeCompile = s=>{
     Object.assign(s.uniforms,skinUniforms());
     s.uniforms.clock=clock;
+    s.uniforms.rite=mesh.userData.rite;
     s.uniforms.sonTurn=mesh.userData.look;
     s.uniforms.stepPose=mesh.userData.step;
     s.uniforms.complexion=mesh.userData.complexion;
-    s.vertexShader='varying vec2 vSkinUv, vSkinW; uniform float sonTurn; uniform vec4 stepPose; attribute vec3 atlas,rest,thread; varying vec3 vAtlas; varying vec3 vRest; varying vec4 vCloth; attribute vec3 sway; attribute vec4 joint; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
+    s.vertexShader='uniform float rite; attribute vec4 ritePose; attribute vec2 facing; varying float soaked; varying vec2 vSkinUv, vSkinW; uniform float sonTurn; uniform vec4 stepPose; attribute vec3 atlas,rest,thread; varying vec3 vAtlas; varying vec3 vRest; varying vec4 vCloth; attribute vec3 sway; attribute vec4 joint; uniform float clock; varying vec3 bankP;\n'+s.vertexShader.replace('#include <begin_vertex>', /* glsl */ `
       #include <begin_vertex>
+      float dt=rite-ritePose.w;
+      float activeDip=step(.01,ritePose.w)*step(0.,dt)*(1.-step(12.,dt));
+      float beat=mod(dt,4.);
+      float bow=activeDip*smoothstep(0.,.92,beat)*(1.-smoothstep(2.03,2.94,beat));
+      float inhale=activeDip*smoothstep(2.46,3.06,beat)*(1.-smoothstep(3.24,4.,beat));
+      soaked=step(.01,ritePose.w)*smoothstep(.24,.79,dt);
       float phase=clock*(1.4+.11*sway.x)+sway.x;
       float chest=smoothstep(.75,1.42,position.y+sway.z);
       transformed.y+=sway.y*chest*(.73*sin(phase)+.05*sin(phase*14.));
@@ -371,6 +420,16 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         vec3 q=position-joint.xyz;
         float glance=.11*sin(.39*phase)+.049*sin(phase*1.58);
         float nod=.064*cos(phase*.78);
+        if(rite>=0.){
+          float look=step(.01,ritePose.w)*smoothstep(10.2,12.3,dt)*(1.-smoothstep(13.1,16.9,dt));
+          glance+=.43*look*sin(sway.x*3.8)+.17*inhale;
+          if(ritePose.w==-1.)glance-=.22*sin(rite*.59);
+          if(ritePose.w==-2.)glance+=sonTurn*.38-.12;
+          float shy=smoothstep(-6.,-3.1,dt)*(1.-smoothstep(-2.9,-.08,dt));
+          float lift=.157*inhale-.146*shy+.088*look;
+          transformed.y+=dot(q.xz,facing)*lift;
+          transformed.xz-=facing*q.y*lift;
+        }
         transformed.xz+=vec2(q.z,-q.x)*glance;
         transformed.yz+=vec2(-q.z,q.y)*nod;
         if(joint.w>.0) {
@@ -381,6 +440,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
             transformed+=.012*cross(swivel,normal);
           }
           float blink=1.-smoothstep(.002,.021,abs(fract(phase*.153)-.5));
+          blink=max(blink,smoothstep(.16,.53,bow));
           transformed.y-=blink*(q.y-joint.w+.0038);
         }
       }
@@ -422,7 +482,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
       vSkinUv=atlas.xy;
       vSkinW=vec2(max(0.,atlas.z-2.),floor(mod(thread.y+.5,100.)*.1)/9.);
       vCloth=vec4(thread,thread.x<.5?.52:thread.x>1.5?.43:1.);
-      if(thread.x>9.5) {
+      if(thread.x>9.5 && thread.y<2.) {
         float drop=fract(clock*.73+sway.x+thread.y);
         transformed.y-=8.9*drop*drop;
         transformed.z+=.028*drop;
@@ -438,6 +498,31 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         float a=sonTurn*(-2.48+.08*cos(phase));
         transformed.xz=centre+mat2(cos(a),-sin(a),sin(a),cos(a))*(transformed.xz-centre);
       }
+      if(rite>=0. && ritePose.w==-1.){
+        float rock=.047*sin(rite*1.87+sway.x)+.019*cos(rite*2.3);
+        transformed.xz+=chest*rock*vec2(facing.y,-facing.x);
+      }
+      if(activeDip>.5){
+        // Rotate the upper body about the pelvis. Knees advance as the hips
+        // descend. Pin the soles to the bed throughout all three movements.
+        float h=ritePose.z,alt=position.y+sway.z;
+        float bend=smoothstep(.016,.49*h,alt);
+        float theta=bow*(.39+.19*clamp(h-sway.z,0.,1.));
+        float c=cos(theta),s=sin(theta);
+        float a=dot(transformed.xz-ritePose.xy,facing);
+        float b=transformed.y+sway.z-.49*h;
+        float down=max(.17,h-sway.z+.16-(1.-c)*.51*h);
+        transformed.xz+=facing*(bend*(s*b+(c-1.)*a-.146*bow)+.99*bow*bend*(1.-bend));
+        transformed.y+=bend*((c-1.)*b-s*a-down*bow)+.038*inhale*chest;
+      }
+      if(thread.x>9.5 && thread.y>2.){
+        float age=beat-2.57-.24*(thread.y-3.);
+        if(activeDip<.5||age<0.||age>.56)transformed.y=-3.;
+        else{
+          transformed.y-=4.85*age*age;
+          transformed.xz+=facing*(.029+.12*age);
+        }
+      }
       float under=smoothstep(.0,.21,-.08-transformed.y);
       transformed.xz+=.019*under*vec2(sin(clock*2.+position.y*43.+position.x*8.),cos(3.*clock+position.z*16.));
       bankP=transformed;
@@ -450,7 +535,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
       }`);
     // Use the same filament, skin and weave functions as the shared portraits.
     s.fragmentShader=s.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 bankP,vAtlas; uniform sampler2D complexion;\n'+clothPars(true)+SKIN_FRAGMENT.pars)
+      .replace('#include <common>', '#include <common>\nvarying float soaked; varying vec3 bankP,vAtlas; uniform sampler2D complexion;\n'+clothPars(true)+SKIN_FRAGMENT.pars)
       .replace('#include <color_fragment>', '#include <color_fragment>\n'+clothColor(true,10)+ /* glsl */ `
         // Coverage for sub-pixel hair on a single-sampled target.
         if(vCloth.x>.5 && vCloth.x<1.5 && diffuseColor.a<(vCloth.y>1.5?.42:.19))discard;
@@ -473,6 +558,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         if(vCloth.x>1.5 && vCloth.x<3.5){
           float wick=.056*clNoise(vRest*10.+vCloth.z)+.019*clNoise(vRest*39.)+.021*sin(vRest.z*31.+vRest.x*19.);
           wet=smoothstep(.1,.88,bankP.x)*(1.-smoothstep(.049+wick,.162+wick,bankP.y));
+          wet=max(wet,.84*soaked);
           float fibres=clNoise(vRest*vec3(123.,18.,134.)+vCloth.z)-.5;
           diffuseColor.rgb*=1.+.21*fibres*clNear;
           diffuseColor.rgb*=mix(vec3(1.),vec3(.43,.46,.455),wet);

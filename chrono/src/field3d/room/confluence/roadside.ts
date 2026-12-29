@@ -94,7 +94,8 @@ function trail(group:THREE.Group,data:RoomScene){
     const x=plane.getX(i),z=plane.getZ(i),churn=clay(x,z);
     const toSand=smooth(-24,-9,x+churn*1.7), track=smooth(3.56,.42,Math.abs(z-9+x*.36)+.44*churn);
     const hem=Math.min(x+35,-3.95-x,z+9.5,37.5-z);
-    plane.setY(i,.028+.005*churn+.008*track-.085*smooth(2.9,.3,hem+.44*churn));
+    const overlap=smooth(6.2,1.8,Math.abs(x+14.5));
+    plane.setY(i,.043+.004*churn+.009*track+.028*overlap-.112*smooth(2.9,.3,hem+.44*churn));
     const shade=colour(0x61532b).lerp(colour(0xb9996f),toSand).lerp(colour(0x90714f),track*.91)
       .multiplyScalar(.89+.142*churn);
     tints.push(shade.r,shade.g,shade.b);
@@ -184,6 +185,12 @@ function trail(group:THREE.Group,data:RoomScene){
     s.fragmentShader=loam+'varying vec4 dirt;\n'+s.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       vec2 p=dirt.xz;
+      if(p.x>-45. && p.x< -4. && dirt.y<.115){
+        float t=smoothstep(-44.,-24.,p.x);
+        float dry=smoothstep(-29.,-7.,p.x+3.*earthNoise(p*.61));
+        vec3 clay=mix(vec3(.235,.139,.067),vec3(.45,.296,.173),dry);
+        diffuseColor.rgb=mix(diffuseColor.rgb,clay*(.71+.49*earthNoise(p*1.17)),t*.65);
+      }
       float grit=fract(732.2*sin(dot(floor(p*137.),vec2(.64,73.12))));
       float grain=fract(881.7*sin(dot(floor(p*12.),vec2(32.6,27.14))));
       diffuseColor.rgb*=.7+.29*grit+.15*grain;
@@ -283,7 +290,7 @@ function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.I
       if(bundle) {
         const h=w.gesture;
         const breath=Math.sin(w.elapsed*3.95+.38);
-        bundle.position.set(.017*h,.174*h+.004*breath,-.561*h-.004*breath);
+        bundle.position.set(.017*h,.15*h+.004*breath,-.619*h-.004*breath);
         bundle.rotation.y=.042*Math.sin(1.75*w.elapsed);
         bundle.rotation.z=.014*Math.sin(2.8*w.elapsed+.37);
         bundle.rotation.x=-.081*h;

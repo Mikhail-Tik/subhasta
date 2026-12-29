@@ -1,3 +1,4 @@
+import type { moment } from './rite';
 import * as THREE from 'three';
 import { atDetail, bareFoot, hand, hairOf, head, surface, trunk, trunkAt } from '../figure';
 import { smooth } from '../wind';
@@ -54,8 +55,8 @@ function arm(body:THREE.Group,k:number){
   const segments=Array.from({length:2},(_,i)=>{
     const b=new Batch();
     b.add(surface(14,15,(u,v)=>{
-      const a=u*tau, r=(i?.062:.073)-v*(i?.024:.014)+.002*sin(4*a+v*2+k)
-        +.004*sin(6*a+v*5)+.005*sin(24*v+sin(3*a))*smooth(.44,.93,i?1-v:v);
+      const a=u*tau, r=(i?.053:.062)-v*(i?.016:.011)+.002*sin(4*a+v*2+k)
+        +.004*sin(6*a+v*5)+.006*sin(21*v+2.6*sin(3*a)+k)*smooth(.44,.93,i?1-v:v);
       return [cos(a)*r,v,sin(a)*r];
     },(u,v)=>.91+.092*sin(u*25+v*2)),shirt);
     if(i){
@@ -99,10 +100,11 @@ function arm(body:THREE.Group,k:number){
     joint.lerp(new THREE.Vector3(.267*k,1.17,-.262),lift);
     end.lerp(new THREE.Vector3(.147*k,1.351,-.574),lift);
     // The head rests higher than the feet, at the right side of the walker.
-    end.lerp(new THREE.Vector3(.12*k-.02,1.272+.043*k,-.578),wrap);
-    end.lerp(new THREE.Vector3(.237*k,1.432,-.53),grip);
+    joint.lerp(new THREE.Vector3(.256*k,1.091,-.341),wrap);
+    end.lerp(new THREE.Vector3(.12*k-.02,1.195+.041*k,-.73),wrap);
+    end.lerp(new THREE.Vector3(.237*k,1.32+.016*k,-.5),grip);
     joint.lerp(new THREE.Vector3(.278*k,1.066,-.19),bend+wet);
-    end.lerp(new THREE.Vector3(.139*k,.792,-.315),bend);
+    end.lerp(new THREE.Vector3(.152*k,.61,-.404),bend);
     end.lerp(new THREE.Vector3(.151*k,k===1?.863:1.109,-.556),wet);
     if(k===1 && drawBack>0){
       joint.lerp(new THREE.Vector3(.302,1.088,-.124),drawBack);
@@ -117,6 +119,7 @@ function arm(body:THREE.Group,k:number){
     elbow.position.copy(joint);
     palm.position.copy(end);
     palm.rotation.set((near?1.22:.2)+.45*lift+.23*grip,.54*k*lift,-k*(.16+lift*.76),'YXZ');
+    if(grip>0)palm.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(1.09,.071*k,-.89*k)),grip);
     if(lift>0)palm.quaternion.slerp(cupped,lift*(1-cold));
     if(wrap>0)palm.quaternion.slerp(support,wrap);
     if(bend+wet>0)palm.rotation.set(.68,-.19*k,-k*.24);
@@ -143,7 +146,19 @@ function leg(body:THREE.Group,k:number) {
     const y=-.703+j*.041,r=.048+j*.003;
     b.rod([0,y,0],[0,y+.051,0],r,r+.003,colour(0x826449,1+.08*sin(j+k)),10);
   }
-  bareFoot(0,k).forEach(g=>b.add(g.translate(0,-.854,0),skin));
+  // An articulated heel is visible when a foot turns out of the shoe.
+  const ankle=new THREE.Group();shin.add(ankle);ankle.position.y=-.789;
+  const foot=new Batch(true);
+  bareFoot(0,k).forEach(g=>foot.add(g.scale(1.115,1.18,1.22).translate(0,-.062,0),skin));
+  foot.oval([0,-.018,.028],[.035,.044,.046],skin,0,0,13);
+  foot.oval([.033*k,.009,.012],[.009,.012,.013],0xba7758,0,0,10);
+  foot.oval([-.031*k,.016,.006],[.008,.012,.013],0xc28562,0,0,9);
+  for(const [i,x] of [-.024,-.003,.0135,.0285,.041].entries()){
+    const z=[-.176,-.174,-.163,-.152,-.136][i]!;
+    foot.oval([x*1.115*k,i?-.045:-.037,z],[i?.0053:.008,.0028,i?.006:.008],0xdb9e84,0,0,8);
+  }
+  const toes=solid(ankle,foot.geometry(),'Стопа');
+
   solid(shin,b.geometry(),'Нога');
   const footwear=new Batch();
   footwear.oval([0,-.803,-.055],[.064,.063,.149],0x5d3822,0,0,12);
@@ -151,9 +166,16 @@ function leg(body:THREE.Group,k:number) {
   footwear.rod([0,-.779,0],[0,-.718,0],.065,.059,0x754932,12);
   const boot=solid(shin,footwear.geometry(),'Обувь');
   return (gait:number,bare:boolean,stoop=0,advance?:number)=>{
-    pivot.position.y=.839+.31*stoop-.027*Math.abs(gait);
+    pivot.position.y=.871+.168*stoop-.027*Math.abs(gait);
     pivot.rotation.x=.317*gait;
     knee.rotation.x=0;pivot.scale.y=1;
+    if(stoop>0){
+      const lifted=k>0?1:.37;
+      pivot.rotation.x=stoop*(.29+.14*lifted);
+      knee.rotation.x=stoop*.49;
+      pivot.position.y=.865+.322*stoop;
+      ankle.rotation.set(-.83*stoop,-k*.26,k*stoop*.34);
+    }else ankle.rotation.set(0,-.086*k,0);
     if(advance!==undefined){
       const lift=Math.max(0,advance);
       const bend=.097+.87*lift*lift;
@@ -170,6 +192,7 @@ function leg(body:THREE.Group,k:number) {
       pivot.scale.y=Math.max(.81,Math.min(1.16,length/reach));
     }
     boot.visible=!bare;
+    toes.visible=bare;
   };
 }
 
@@ -213,7 +236,7 @@ export function traveller(world:THREE.Group) {
   b.rod([0,.661,0],[0,.97,0],.204,.167,shirt,16);
   b.rod([0,.967,0],[0,1.015,0],.175,.167,0x4f3323,18);
   b.rod([0,1.385,0],[0,1.551,0],.067,.048,skin,12);
-  solid(body,b.geometry(),'Рубаха');
+  const shirtFront=solid(body,b.geometry(),'Рубаха');
   const h=new Batch(),{face,seed}=faceFor('resident-988',27);
   h.place(0,1.574,-.017);
   h.add(head(face,colour(skin),colour(0x513529)),0xffffff);
@@ -270,17 +293,31 @@ export function traveller(world:THREE.Group) {
   }
   const chip=solid(body,wood.geometry(),'Щепка');
   const fabric=new Batch();
-  fabric.add(surface(34,17,(u,v)=>[(u-.5)*(.482+.21*v),-.49*v-.08*sin(u*Math.PI),
-    .047*sin(27*u+v*2)+.013*sin(u*51)-.06*v],(u,v)=>.84+.12*sin(u*27+v*2),{open:true}),0xbdb195);
+  // Pinch the same two corners between thumb and forefinger as the
+  // gathered cloth sags. The lower folds open as it is lifted.
+  const hem=(u:number,v:number):Point=>{
+    const t=u*2-1,gather=sin(3.14159*u),rise=(1-v)*Math.abs(t);
+    return [t*(.195+.128*v+.009*sin(19*u+v*4)*v),.021-.542*v-.113*gather
+      +.009*sin(21*u)*gather+.019*t,.021+.053*rise-.125*rise+
+      (.022*sin(u*24+v*4)+.012*cos(38*u-4*v)+.007*sin(81*u+7*v))*(1-.88*rise)+.073*v];
+  };
+  fabric.add(surface(73,31,hem,(u,v)=>.879+.086*sin(24*u+4*v)+.069*cos(38*u-4*v)+.019*sin(210*u),{open:true}),0xd3c2a5);
+  fabric.add(surface(73,4,(u,v)=>{
+    const [x,y,z]=hem(u,v*.02);return [x,y,z+.002+.003*sin(Math.PI*v)];
+  },(_u,v)=>.86+.11*sin(Math.PI*v),{open:true}),0xe0c9a7);
+  for(const k of [-1,1]){
+    fabric.oval([.191*k,.018+k*.016,-.043],[.03,.027,.029],0xcdbda1,.42*k,0,10);
+    fabric.rod([k*.19,.022+.016*k,-.044],[k*.229,.034+.016*k,-.022],.022,.011,0xd8c9a7,9);
+  }
   const cloth=solid(body,fabric.geometry(),'Сухая рубаха');
   cloth.position.set(0,1.45,-.527);
-  return (w:Walk,p:THREE.Vector3,yaw:number,back:boolean,sun:THREE.Vector3,clock:number,bend:number,wet:number)=>{
-    const cold=w.immersion/1.27, step=w.time*5.1;
-    const gait=w.movingNow?sin(step):cold*.27*sin(7*clock);
+  return (w:Walk,p:THREE.Vector3,yaw:number,back:boolean,sun:THREE.Vector3,clock:number,bend:number,wet:number,shot?:ReturnType<typeof moment>)=>{
+    const cold=shot?.wet??0, step=w.time*5.1;
+    const gait=w.movingNow?sin(step):(shot?.walking??0)*.57*sin(3.93*w.elapsed);
     const lifted=w.mode==='choice'?smooth(1.82,2.47,w.elapsed)*smooth(3.62,2.63,w.elapsed):0;
-    const grip=w.ending==='bank'?smooth(1,3,w.elapsed)*smooth(8,4,w.elapsed):0;
+    const grip=shot?.cloth??0;
     pair.visible=w.barefoot;
-    const reach=Math.max(w.gesture,wet,cold*(.7+.12*sin(4*clock)));
+    const reach=Math.max(w.gesture,wet,cold*(.26+.09*sin(4*clock)));
     body.position.copy(p);
     if(back && w.movingNow)body.position.y+=.014*cos(step*2)-.028;
     body.rotation.z=back?.032*gait:0;
@@ -289,9 +326,14 @@ export function traveller(world:THREE.Group) {
       // Bring a foot up toward each hand while stooping over the ties.
       limb.leg((limb.k>0?1.96:1.34)*bend,w.barefoot,bend);
     }
-    body.rotation.y=yaw;skull.visible=back;reverse.visible=back;
+    body.rotation.y=yaw;skull.visible=back;
+    shirtFront.scale.z=back?1:.60;reverse.visible=true;
+    reverse.scale.set(back?1:.93,1,back?1:.69);
+    reverse.position.z=back?0:.012;
+    shirtFront.visible=back || !bend;
     mark(p,gait,sun);
-    cloth.visible=grip>.01;cloth.scale.y=grip;cloth.position.y=1.439-.36*(1-grip);
+    cloth.visible=grip>.01;cloth.scale.y=.51+.49*grip;cloth.position.y=1.315-.419*(1-grip)+.004*sin(2*clock);
+    cloth.position.z=-.51+.106*(1-grip)+.004*cos(clock*2);cloth.rotation.z=.038+.016*sin(clock*3);
     for(const limb of limbs){
       if(!bend)limb.leg(gait*limb.k,w.barefoot,0,back && w.movingNow?cos(step)*limb.k:undefined);
       const guide=w.movingNow&&limb.k===1?(w.lane==='birches'?interval(w.time,63.48,1.81):0):0;

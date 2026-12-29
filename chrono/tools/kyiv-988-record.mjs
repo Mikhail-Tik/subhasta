@@ -1,6 +1,6 @@
 // Normal-time deterministic capture. Every advancing tick is drawn and saved.
 // FRAMES is the scratch directory. An independent browser starts each take.
-// FPS=1 is useful for scouting and checking counts, FPS=10 for the master.
+// FPS=1 is useful for scouting and checking counts, use --rite for the two 30 fps masters.
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -9,7 +9,9 @@ export async function record(page,root) {
   const dir=process.env.FRAMES;
   if(!dir)throw Error('Set FRAMES to a scratch directory');
   mkdirSync(dir,{recursive:true});
-  const fps=Number(process.env.FPS||10), end=process.env.ENDING||'river';
+  const rite=process.argv.includes('--rite');
+  const fps=Number(process.env.FPS||(rite?30:10)), end=process.env.ENDING||'river';
+  if(rite && (fps!==30 || (page.viewportSize()?.width??0)<1280))throw Error('The baptism needs 30 fps and 1280 pixels or more');
   const cdp=await page.context().newCDPSession(page);
   const marks=new Map();
   let length=0;
@@ -18,24 +20,24 @@ export async function record(page,root) {
   action('next',36.5);action('talk',5);action('act',4);
   action('birches',48.5);action('talk',6);action('act',4.5);
   action('next',52.5);action('talk',6);action('act',4.5);
-  action('next',14);action('shoes',3);action('touch',4);action(end,19);
+  action('next',14);action('shoes',3);action('touch',rite?6:4);action(end,rite?79:19);
   // Traverse the unchanged path before the cut. Keep both sides of each
   // button press so a meeting is reached before its controls are used.
-  const offset=process.argv.includes('--last-minute')?length-60*fps:0;
+  const offset=rite?length-85*fps:process.argv.includes('--last-minute')?length-60*fps:0;
   if(offset<0)throw Error('Path is shorter than one minute');
   const start=await page.evaluate(()=>{
-    // Keep the two audio loops and the Web Audio Foley in step with slow
+    // Keep the three audio layers and the Web Audio Foley in step with slow
     // offscreen rendering. Capture the game's actual buffer envelopes offline.
     const tracks=[],events=[];
     const audio=window.Audio;
     window.Audio=class extends audio{
-      constructor(url){super(url);if(url.match(/(hum|valley)/))tracks.push(this);}
+      constructor(url){super(url);if(url.match(/(hum|valley|riverbank)/))tracks.push(this);}
     };
     const proto=AudioBufferSourceNode.prototype,play=proto.start;
     proto.start=function(...args){
       if(!(this.context instanceof OfflineAudioContext) && this.buffer && !this.loop && this.buffer.duration<2){
         const buffer=this.buffer;
-        events.push({frame:window.tick,buffer});
+        events.push({frame:window.tick,buffer,shore:this.buffer.shore});
       }
       return play.apply(this,args);
     };
@@ -85,7 +87,7 @@ export async function record(page,root) {
       // Replaying a buffer must never append it back to this same queue.
       window.sound.stop();
       const tracks=window.sound.tracks,events=window.sound.events.filter(e=>e.frame>=0);
-      if(tracks.length!==2)throw Error('Missing layers');
+      if(tracks.length!==3)throw Error('Missing layers');
       if(!events.length||events.length>length)throw Error('Check captured audio events: '+events.length);
       const ctx=new OfflineAudioContext(1,Math.round(24000*length/fps),24000);
       for(const [index,track] of tracks.entries()){
@@ -95,9 +97,9 @@ export async function record(page,root) {
         for(let i=0;i<length;i++)gain.gain.linearRampToValueAtTime(volumes[i][index],i/fps);
         s.connect(gain).connect(ctx.destination);s.start(0,(offset/fps)%s.buffer.duration);
       }
-      for(const {frame,buffer} of events){
+      for(const {frame,buffer,shore} of events){
         const d=buffer.duration,t=frame/fps;
-        const [hz,level,attack]=d>1?[621,.38,.24]:d>.7?[950,.39,.14]:d>.5?[1230,.22,.08]:[357,.11,.019];
+        const [hz,level,attack]=shore??(d>1?[621,.38,.24]:d>.7?[950,.39,.14]:d>.5?[1230,.22,.08]:[357,.11,.019]);
         const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
         source.buffer=buffer;filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=.8;
         gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+attack);
@@ -124,7 +126,7 @@ export async function record(page,root) {
     writeFileSync(join(dir,'track.pcm'),wav);
     const out=spawnSync('ffmpeg',['-loglevel','error','-y','-framerate',String(fps),'-i',join(dir,'%05d.jpg'),
       '-f','s16le','-ar','24000','-ac','1','-i',join(dir,'track.pcm'),'-threads','3','-c:v','libx264','-preset','fast',
-      '-crf',offset?'16':'19','-maxrate',offset?'6100k':'2950k','-bufsize',offset?'12200k':'5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','96k',join(root,'put.mp4')],{stdio:'inherit'});
+      '-crf',offset?'16':'19','-maxrate',offset?'6100k':'2950k','-bufsize',offset?'12200k':'5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','96k',join(root,rite?end+'.mp4':'put.mp4')],{stdio:'inherit'});
     if(out.status!==0)throw Error('ffmpeg failed');
     // Preserve the start of every action and the peaks across its entire
     // interval. The raw per-frame table stays in FRAMES for close inspection.
@@ -136,7 +138,7 @@ export async function record(page,root) {
     });
     const summary={fps,seconds:report.seconds,frames:length,maxCalls,maxTris,audio,
       peakCallsAt:rows.findIndex(r=>r.calls===maxCalls)/fps,peakTrisAt:rows.findIndex(r=>r.triangles===maxTris)/fps,intervals};
-    writeFileSync(join(root,'put.json'),JSON.stringify(summary,null,2)+'\n');
+    writeFileSync(join(root,rite?end+'.json':'put.json'),JSON.stringify(summary,null,2)+'\n');
   }
   console.log({fps,length,maxCalls,maxTris});
   if(maxCalls>200||maxTris>3e6)throw Error('Journey budget exceeded');
