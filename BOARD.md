@@ -7553,6 +7553,7 @@
 - status: claimed
 - owner: Codex · 2026-12-28 UTC
 - branch: `codex/polish-1812-c` · по поручению автора, только PR
+- files (29 декабря UTC, проверка слияния №48): `chrono/src/field3d/room/fabric.ts` (общий файл, только срок жизни кэша заготовок `shapes` в dispose), `chrono/tests/first-fabric-cache.test.ts`. После полного walk на 4216a351 +42 МБ, с №48 +43 МБ при пределе 40. В снимке 5,3 МБ временных pos и nor остаются при возврате на глобус. Проверить повторный вход без потери деталей. Лаборатория, стрельба и спуск остаются у владельцев.
 - files: `chrono/briefs/polish-1812-c/` (кадры, таблица и замеры), `chrono/briefs/polish-journal.md`, тесты `chrono/tests/first-*.test.ts`.
 - files (общие с L-91, L-83): `chrono/src/field3d/trees.ts`, `neartrees.ts` (силуэт и просветы), `geometry.ts` (только силуэт корпуса, конечности и снаряжение, без султана L-92), `crowd.ts` (видимые позы людей и лежащих, без движения, стрельбы, размещения войск и кода обхода домов L-75).
 - files (земля под батареей): `chrono/src/field3d/{works,ground,cover}.ts` только следы и вид покрытия.
