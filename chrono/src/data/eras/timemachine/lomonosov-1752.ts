@@ -123,7 +123,7 @@ export const lomonosov1752: RoomScene = {
     { id: 'hall', name: 'Лаборатория', kind: 'interior', bounds: [X0 + T + 0.35, PART - 0.6, Z0 + T + 0.35, Z1 - T - 0.35], ceiling: H - 0.2,
       blocks: [[hearth.x - hearth.w / 2, hearth.x + hearth.w / 2, hearth.z - hearth.d / 2, hearth.z + hearth.d / 2], [-6.45, -5.55, -2.7, -0.5],
         /* the table with the experiment, the second table, the bench, the barrel, the mortar on its stump, the bench with crucibles */
-        [-5.27, -3.43, -4.8, -3.85], [0.02, 1.8, 3.5, 4.4], [-6.42, -4.22, 4.04, 4.8], [-2.55, -1.93, 4.05, 4.8], [-6.42, -5.82, -3.42, -2.94], [-3.0, -1.48, -4.8, -4.28], [-6.42, -5.8, -0.2, 1.6]],
+        [-5.0, -3.43, -4.8, -3.85], [0.02, 1.8, 3.5, 4.4], [-6.42, -4.22, 4.04, 4.8], [-2.55, -1.93, 4.05, 4.8], [-6.42, -5.82, -3.42, -2.94], [-3.0, -1.48, -4.8, -4.28], [-6.42, -5.8, -0.2, 1.6]],
       eye: [-4.95, 1.7, -0.35], aim: [-4.25, 0.95, -4.15], fov: 62,
       /* the author's word of 28 Dec: one lost one's way here. The table by the window is before the eyes at once; the hall lies behind and beside */
       seat: { work: 'lomonosov', label: 'Сесть за стол Ломоносова', note: 'весы, медь и огонь: опыт 1756 года', mark: [-4.4, 1.62, -4.15],

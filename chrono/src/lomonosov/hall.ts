@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { softwareRenderer } from '../field3d/shared/frameGate';
 import { air } from './air';
 import { AIR, FILLS, finishes, SHADES } from './finish';
 import { laboratoryFiles } from './load';
@@ -47,7 +48,7 @@ function hand(): HTMLCanvasElement {
 export async function hall(renderer: T.WebGLRenderer, gone: AbortSignal): Promise<Hall> {
   const cam = new T.PerspectiveCamera(58, 16 / 9, .05, 30), over = cam.clone();
   over.layers.set(OVER);
-  const files = await laboratoryFiles(renderer), lens = optics(renderer, cam);
+  const files = await laboratoryFiles(renderer), lens = optics(renderer, cam, softwareRenderer(renderer.getContext()));
   const c = files.places.coals, coals = new T.Vector3(c[0], c[2], -c[1]!), leaf = hand(), ink = new T.CanvasTexture(leaf), written: T.Mesh[] = [];
   const f = finishes(files, lens.room, coals, ink, HEARTH), scene = new T.Scene(), glass = new T.Scene();
   const same = new Map<string, [T.Material, T.Material]>();

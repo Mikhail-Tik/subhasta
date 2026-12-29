@@ -205,6 +205,9 @@ ${NOISE}
 ${TOOTH}
 ${SLOPE}
 ${SHADE}
+#ifdef PEOPLED
+${AIR}
+#endif
 void main() {
   vec3 base = texture2D(colour, vUv2).rgb;
   vec3 v = normalize(cameraPosition - vP), n = normalize(gl_FrontFacing ? vN : -vN);
@@ -214,6 +217,14 @@ void main() {
   vec3 s = shade(vP, n);
   #endif
   vec3 d = texture2D(day, vUv2).rgb, f = texture2D(fire, vUv2).rgb;
+  #if defined(PEOPLED) && defined(HALL)
+  /* where Klementyev's things will lie in 1756 the maps keep their shade: until then the stone there has the light of the air over it */
+  if (vP.y > .8 && vP.y < .9) {
+    vec2 e = abs(vP.xz - vec2(2.68, -2.40)) - vec2(.19, .43);
+    float bare = 1. - smoothstep(-.02, .06, max(e.x, e.y));
+    if (bare > 0.) { vec4 a = airAt(vP + vec3(0., .05, 0.), vec3(0., 1., 0.)); d = mix(d, sqrt(a.rgb / ${RANGE.day.toFixed(1)}), bare); f = mix(f, sqrt(vec3(1.9, .86, .30) * a.a / ${RANGE.fire.toFixed(1)}), bare); }
+  }
+  #endif
   f *= f * ${RANGE.fire.toFixed(1)} * flicker * s.x * s.z;
   /* the eye soon takes some of the red out of firelight */
   f = mix(vec3(dot(f, vec3(.45, .45, .1))), f, .74);
@@ -487,7 +498,7 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
       const m = p.set === 'b' ? b.b : b.a;
       return new T.ShaderMaterial({
         vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide, defines: { ...(p.set === 'b' ? { HALL: '' } : {}), ...(hearth ? { PEOPLED: '' } : {}) },
-        uniforms: { ...box(p), probe, flicker, balls: { value: balls.value }, many: { value: SHADES }, coals: hearth && p.set === 'b' ? { value: hearth } : coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
+        uniforms: { ...box(p), ...(hearth ? air : {}), probe, flicker, balls: { value: balls.value }, many: { value: SHADES }, coals: hearth && p.set === 'b' ? { value: hearth } : coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
       });
     }
     if (p.kind === 'fire') return new T.ShaderMaterial({

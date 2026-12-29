@@ -4,9 +4,9 @@ const QUAD = /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position =
 
 /* The room is drawn without glass; a copy of it is what the glass will show, and the glass goes over the same picture. A little glow round the fire, the far wall and the
    nearest linen a touch soft, heat over the coals, and the picture's tone. */
-export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
-  /* `?plain`: for a machine with no graphics card, where four samples a point cost more than all the rest: edges are smoothed after */
-  const plain = new URLSearchParams(location.search).has('plain');
+export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera, weak = false) {
+  /* `weak` (or `?plain`; `?full` against it): a machine with no graphics card, where four samples a point cost more than all the rest: edges are smoothed after */
+  const asked = new URLSearchParams(location.search), plain = asked.has('plain') || weak && !asked.has('full');
   const hdr = { type: T.HalfFloatType, format: T.RGBAFormat } as const;
   const room = new T.WebGLRenderTarget(1, 1, { ...hdr, depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
   const whole = new T.WebGLRenderTarget(1, 1, { ...hdr, samples: plain ? 0 : 4, depthTexture: new T.DepthTexture(1, 1) });

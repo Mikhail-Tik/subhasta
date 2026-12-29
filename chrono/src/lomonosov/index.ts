@@ -1,6 +1,7 @@
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/600-italic.css';
 import * as T from 'three';
+import { FrameGate, softwareRenderer } from '../field3d/shared/frameGate';
 import { air } from './air';
 import { card, page, parts, solved } from './card';
 import { FILLS, finishes } from './finish';
@@ -42,7 +43,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', background: '#17110c', cursor: 'grab', touchAction: 'none', outline: 'none' });
   canvas.setAttribute('aria-label', 'Реконструкция. Лаборатория, 1756 год, глазами Ломоносова: весы, медь, угли, окно слева.');
   canvas.tabIndex = 0;
-  const camera = new T.PerspectiveCamera(58, 16 / 9, .045, 26), scene = new T.Scene(), lens = optics(renderer, camera);
+  const camera = new T.PerspectiveCamera(58, 16 / 9, .045, 26), scene = new T.Scene(), weak = softwareRenderer(renderer.getContext()), lens = optics(renderer, camera, weak);
   const files = await laboratoryFiles(renderer);
   const c = files.places.coals, coals = new T.Vector3(c[0], c[2], -c[1]!);
   const sheet = page(), ink = new T.CanvasTexture(sheet.canvas);
@@ -214,14 +215,18 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     on(id) { const x = bench.find(id); if (x) { const p = onPage(x.at()); at.set(p[0] / innerWidth * 2 - 1, 1 - p[1] / innerHeight * 2); } },
   };
   let last = 0, slow = 0, count = 0;
+  const gate = new FrameGate(renderer.getContext() as WebGL2RenderingContext);
   renderer.setAnimationLoop((now) => {
-    const dt = last ? Math.min(.1, (now - last) / 1000) : 0;
-    last = now;
     if (still || away) return;
+    /* the next picture is asked for when the last one is on the screen: on a weak card they never pile up behind the viewer's hand */
+    if (!gate.ready()) return;
+    const took = last ? (now - last) / 1000 : 0, dt = Math.min(.1, took);
+    last = now;
     /* a weak machine draws fewer points, not fewer pictures; the size changes before the drawing: a canvas sized after it stays empty for a frame */
-    if (dt > 0) { slow += dt; count++; }
-    if (count === 45) { const ms = slow / count * 1000; count = slow = 0; if (ms > 24 && ratio > .62) { ratio *= .84; resize(); } }
+    if (dt > 0) { slow += took; count++; }
+    if (count === 45 || slow > 1.2 && count > 3) { const ms = slow / count * 1000; count = slow = 0; if (ms > 24 && ratio > (weak ? .36 : .62)) { ratio *= ms > 120 ? .7 : .84; resize(); } }
     tick(dt); draw(dt);
+    gate.submit(0);
   });
   return {
     /** the viewer has stood up: the table waits as it was left */
@@ -230,7 +235,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     /** everything given back: the maps, the shapes and the canvas's own context */
     leave() {
       /* a plain reason: the browser's own error keeps the call's stack, and with it the whole hall this table stood in */
-      off.abort('left'); renderer.setAnimationLoop(null); noise.stop();
+      off.abort('left'); gate.dispose(); renderer.setAnimationLoop(null); noise.stop();
       for (const s of [scene, glass]) { s.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) x.dispose(); }); s.clear(); }
       for (const m of [files.a, files.b]) for (const t of Object.values(m)) t.dispose();
       for (const t of [...Object.values(files.own), files.probe, files.yard, ink, ...files.air.map((g) => g.map)]) t.dispose();
