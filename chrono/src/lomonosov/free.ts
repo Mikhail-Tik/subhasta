@@ -41,9 +41,13 @@ const MUD = { hydroxide: V(.16, .47, .80), basic: V(.24, .55, .66) };
 /** grams that fill a tumbler to its lip, and how high its liquid stands */
 const ROOM = (() => { const p = TUMBLER.inner; let v = 0; for (let i = 0; i + 1 < p.length; i++) { const [a, y0] = p[i]!, [b, y1] = p[i + 1]!; v += Math.PI * Math.abs(y0 - y1) * (a * a + a * b + b * b) / 3; } return v * 1e6; })();
 const grams = (x: number): string => `${x >= 20 ? Math.round(x) : String(+x.toFixed(1)).replace('.', ',')} г`;
+/** how the line at the foot names what to take */
+const TAKE: Record<Stuff, string> = { vitriol: 'медный купорос', potash: 'постоянную щёлочь', ammonia: 'животную щёлочь', acid: 'соляной спирт', iron: 'железный гвоздь' };
 type Held = Pour | 'pen' | 'nail' | 'dropper' | 'glass' | null;
 type Stage = 'pour' | 'answer' | 'test' | 'ask' | 'write' | 'ion' | 'known';
 
+/** how the nail leans in the glass; and the way from the glass's own centimetres to the nail's */
+const NAIL_AT = new T.Matrix4().makeRotationZ(-.32).setPosition(V(.011, .0668, 0)), NAIL_IN = new T.Matrix4().makeRotationZ(-.32).setPosition(V(1.1, 6.68, 0)).invert();
 interface Asked { q: string; all: readonly (readonly [string, string | null])[] }
 /** one question on what was seen; null: this is it */
 const ASKED: Record<number, Asked> = {
@@ -202,7 +206,7 @@ export class Free {
   }
   private takePhial(k: Pour): void { this.free(() => { this.use(true, 'phial'); const at = this.bottleM[k].clone(); this.wl.hold(.10); this.go((o) => this.aimPhial(at, o), .95, .05, () => { this.grip.copy(this.L.held('phial', this.m)).invert().multiply(at); this.right = k; this.wl.heavy = .7; this.wl.hold(.18); }, () => this.noise.clink(.12, 960)); }); }
   private takeNail(): void { this.free(() => { this.use(false, 'pinch'); const at = V().setFromMatrixPosition(this.nailM); this.go((o) => this.aimPinch(at.clone().add(V(0, .004, 0)), o), .75, .04, () => { this.right = 'nail'; this.noise.clink(.08, 3000); }); }); }
-  private dropNail(): void { const at = this.top().add(V(0, .055, 0)); this.go((o) => this.aimPinch(at, o), .75, .06, () => { this.right = null; this.falls = .0001; this.after(() => undefined); }); }
+  private dropNail(): void { const at = this.top().add(V(0, .055, 0)); this.go((o) => this.aimPinch(at, o), .75, .06, () => { this.right = null; this.falls = .0001; /* what happens to the iron happens slowly: the eyes come down to it */ this.walk.heed(this.at().add(V(-.01, .060, -.035)), .95, .29); this.stare = 11; this.after(() => undefined); }); }
   private falls = 0;
   private takeDropper(): void { this.free(() => { this.use(false, 'pinch'); this.go((o) => this.aimPinch(DROPPER.clone().add(V(0, .074, 0)), o), .8, .04, () => { this.right = 'dropper'; }, () => this.noise.clink(.10, 1700)); }); }
   private at(): T.Vector3 { return V().setFromMatrixPosition(this.glassM); }
@@ -264,10 +268,12 @@ export class Free {
   drop(): void { this.free(() => undefined); }
   private get pour(): Pour | null { return (POURS as readonly (Held)[]).includes(this.right) ? this.right as Pour : null; }
   get pours(): boolean { return (!!this.pour || !!this.penning) && this.walk.atTable(); }
+  /** what the trial he came for asks for now; nothing once it is written, or once he has gone his own way */
+  private wants(): Stuff | undefined { const of = SHEETS[this.first ?? '']?.of, had = this.glass.order; return of && !this.leaves.length && had.every((s) => of.includes(s)) ? of.find((s) => !had.includes(s)) : undefined; }
   cue(): Target | null {
     if (this.busy) return null; const g = this.glass, k = this.right;
     if (this.stage === 'test' && !g.drops) return this.find(k === 'dropper' ? 'glass0' : 'dropper') ?? null;
-    const want = SHEETS[this.first ?? '']?.of, id = (s: Stuff): string => s === 'iron' ? 'nail' : s, next = want && !this.leaves.length ? want.find((s) => !g.order.includes(s)) : g.order.length ? undefined : 'vitriol';
+    const id = (s: Stuff): string => s === 'iron' ? 'nail' : s, next = this.wants() ?? (g.order.length || this.first && !this.leaves.length ? undefined : 'vitriol');
     return next && (g.order.length < 2) ? this.find(k ? 'glass0' : id(next)) ?? null : null;
   }
 
@@ -317,11 +323,13 @@ export class Free {
     const to = on ? Math.max(-1, Math.min(1, (need - laid) / 60)) : 0; this.sway += ((to - this.level) * 26 - 5.0 * this.sway) * dt; this.level = Math.max(-1.05, Math.min(1.05, this.level + this.sway * dt));
     this.beam.rotation.x = this.level * .27; for (const [i, p] of this.pans.entries()) { const s = i ? 1 : -1, z = p.userData.z as number; p.position.set(this.pivot.x, this.pivot.y + this.dip(s as 1 | -1), this.pivot.z + z * .985); p.rotation.x = this.sway * .02; }
     if (on) this.glassM.setPosition(this.panFoot());
+    /* in the glass the nail is told by the glass itself (blown.ts), so that it is seen through the water, bent and tinted by it */
+    const bathed = !!g.in.iron && this.right !== 'nail' && this.falls === 0 && this.tip === 0; this.nail.visible = !bathed; this.tumbler.u.rods!.value = bathed ? 1 : 0; if (bathed) (this.tumbler.u.rod!.value as T.Matrix4).copy(NAIL_IN); 
     /* the glass and what is in it */
     const at = this.at(), tm = this.tumbler; tm.mesh.matrix.copy(this.glassM); tm.part = Math.min(.98, g.wet * (this.tip > 1 ? Math.max(0, (2.1 - this.tip) / 1.1) : 1) / ROOM + (g.in.iron && g.wet ? .004 : 0)); tm.step(dt);
     if (this.right === 'nail') { this.nail.matrix.copy(this.R.held('pinch', this.m)).multiply(new T.Matrix4().makeTranslation(0, -.004, 0)); }
     if (this.falls > 0) { this.falls += dt; const h = Math.max(.0668, .150 - 4.9 * this.falls ** 2 * (g.wet ? .7 : 1)), lean = .32 * (1 - (h - .0668) / .083); this.nail.matrix.makeRotationZ(-lean).setPosition(at.clone().add(V(.011 * lean / .32, h, 0))); if (h <= .0669) { this.falls = 0; g.add('iron', NAIL); this.noise.clink(.30, 2300); this.calm = 0; this.struck = .5; } }
-    else if (g.in.iron && this.right !== 'nail') this.nail.matrix.makeRotationZ(-.32).setPosition(V(.011, .0668, 0)).premultiply(this.glassM);
+    else if (g.in.iron && this.right !== 'nail') this.nail.matrix.copy(NAIL_AT).premultiply(this.glassM);
     if (this.right === 'pen') { const held = this.R.held('pinch', this.m).multiply(PEN_FIT); if (this.penning) { /* the fingers move the quill, the hand only goes along the line */ /* between the tips of thumb and forefinger, over the knuckle */ const grip = V(.0042, 0, .0035).applyMatrix4(this.R.held('pinch', new T.Matrix4())), z = this.nib.clone().sub(grip).normalize(), x = new T.Vector3().crossVectors(V().setFromMatrixColumn(held, 1), z).normalize(); this.penM.makeBasis(x, new T.Vector3().crossVectors(z, x), z).setPosition(this.nib);
       this.trace.visible = this.lifted < .5; this.trace.position.set(this.nib.x, this.spot(0, 0).y + .0004, this.nib.z); this.trace.rotation.y = Math.atan2(z.z, -z.x) + .30; this.trace.scale.set(.034, 1, .010); } else { this.penM.copy(held); this.trace.visible = false; } } else this.trace.visible = false;
     this.pen.matrix.copy(this.penM); this.pen.matrixWorldNeedsUpdate = true;
@@ -362,7 +370,7 @@ export class Free {
     this.sunk += dt * (.34 * (1 - this.settled) + .02); x.sunk!.value = this.sunk; x.fresh!.value = this.struck; x.fallen!.value = this.fallen; x.settled!.value = this.settled; (x.sediment!.value as T.Vector3).copy(g.order.includes('ammonia') ? MUD.basic : MUD.hydroxide);
     const tk = x.takes!.value as T.Vector3; this.red += (look.crimson - this.red) * (1 - Math.exp(-dt * 1.8)); for (let i = 0; i < 3; i++) tk.setComponent(i, .004 + BLUE[i]! * look.blue + DEEP[i]! * look.deep * 1.6 + GREEN[i]! * look.green + CRIMSON[i]! * this.red);
     this.shine.mesh.position.copy(at).setY(TOP + .0006); this.shine.mesh.visible = this.stood === 'stone' && this.right !== 'glass' && g.wet > 8; this.shine.u.at.value.copy(at); this.shine.u.takes.value.copy(tk); this.shine.u.cloudy.value = this.fallen;
-    const c = (this.nail.material as T.ShaderMaterial).uniforms.coat!.value as T.Vector4; c.set(.55, .20, .085, look.coat);
+    const c = (this.nail.material as T.ShaderMaterial).uniforms.coat!.value as T.Vector4; c.set(.55, .20, .085, look.coat); (x.red!.value as T.Vector4).set(.60, .115, .035, look.coat);
     const fz = (this.fizz.material as T.ShaderMaterial).uniforms; this.fizz.visible = look.gas > .02 && g.wet > 5; fz.much!.value = look.gas; fz.foot!.value = at; fz.high!.value = high; if (this.fizz.visible && Math.random() < dt * 9 * look.gas) this.noise.trickle(.02);
     if (this.drip > 0) { const was = this.drip; this.drip += dt; for (const s of [.45, .85, 1.25]) { const f0 = this.drip - s; if (f0 > 0 && f0 < .16) { this.bead.visible = true; this.bead.position.copy(this.top()).add(V(0, .055 - 4.9 * f0 * f0, 0)); } if (was < s + .16 && this.drip >= s + .16) { g.drops++; this.bead.visible = false; this.noise.trickle(1); this.struck = .6; this.calm = 0; } } if (this.drip > 1.7) { this.drip = 0; this.busy = false; } }
   }
@@ -374,7 +382,7 @@ export class Free {
     if (this.danger) { if (this.told !== 'danger') { this.told = 'danger'; w.lay(null); w.choose([['Понятно', () => { this.danger = false; this.told = null; }]]); } w.say(`${SAYS.danger} Где идёт газ, огня нет.`); return; }
     if (this.lookFor > 0) { w.say(this.lookLine); return; }
     if (this.clearing) { w.say(''); return; }
-    if (!p) { w.say(!g.put ? this.pour ? 'Держите над стаканом, чтобы лить.' : 'Ваш стол. Возьмите любую склянку.' : this.right ? '' : 'Теперь второе вещество. Любое.'); return; }
+    if (!p) { const next = this.wants(), it = next && TAKE[next]; w.say(!g.put ? this.pour ? 'Держите над стаканом, чтобы лить.' : it ? `Возьмите ${it}. Можно начать и с другого.` : 'Ваш стол. Возьмите любую склянку.' : this.right ? '' : it ? `Теперь ${it}. Или любое другое вещество.` : 'Теперь второе вещество. Любое.'); return; }
     /* the eye first: nothing is said while it pours, falls, bubbles */
     const ripe = g.slow ? g.done > .55 : this.calm > 2.6;
     if (this.stage === 'pour') { w.say(''); if (this.calm > 1.4 && ripe && !this.right) this.open(); return; }

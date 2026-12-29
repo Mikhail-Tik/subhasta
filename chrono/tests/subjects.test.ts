@@ -10,6 +10,7 @@ import { OF, pair, SHEETS, type What } from '../src/lomonosov/pairs';
 import { Trial as Copper } from '../src/lomonosov/trial';
 import { canWrite, seedOf, signs } from '../src/subjects/hand';
 import { doneNow } from '../src/subjects/kept';
+import { sheetOf, written, type Sheet } from '../src/subjects/sheet';
 import { byGrade, canOpen, openSubjects, SUBJECTS, subjectOf } from '../src/subjects/list';
 
 const src = join(__dirname, '..', 'src');
@@ -40,8 +41,8 @@ describe('the school subjects', () => {
     expect(own.map((x) => x.t.id).sort()).toEqual(Object.keys(SHEETS).sort());
     for (const { t } of own) {
       expect(t.sheet).toBe(t.id);
-      const q = pair(...SHEETS[t.id]!.of).equation!, side = (l: readonly (readonly unknown[])[]): string => l.map((x) => `${(x[1] as number) > 1 ? x[1] : ''}${OF[x[0] as What].says}`).join(' + ').replace(/[₀-₉]/g, (c) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c)));
-      const whole = (l: string): string[] => l.split(' + ').sort(), [a, b] = record.sheets.find((x) => x.id === t.id)!.equation.split(' = ') as [string, string];
+      const q = pair(...SHEETS[t.id]!.of).equation!, side = (l: readonly (readonly unknown[])[]): string => l.map((x) => `${(x[1] as number) > 1 ? x[1] : ''}${OF[x[0] as What].says}${x[2] ?? ''}`).join(' + ').replace(/[₀-₉]/g, (c) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c)));
+      const whole = (l: string): string[] => l.split(' + ').sort(), [a, b] = written(sheetOf(t.id)!).split(' = ') as [string, string];
       expect([whole(side(q.left)), whole(side(q.right))], t.id).toEqual([whole(a), whole(b)]);
     }
     /* the same scene is still reached from Petersburg, by its own place in the city's row and in the bundle */
@@ -66,7 +67,12 @@ describe('the sheets', () => {
     for (const { t } of all) if (t.sheet) { const s = record.sheets.find((x) => x.id === t.sheet); expect(s, t.id).toBeDefined(); expect(s!.grade, t.id).toBe(t.grade); expect(s!.title).toBe(t.title); }
   });
   it('are written by a hand that knows every sign of them', () => {
-    for (const s of record.sheets) expect(canWrite(s.equation), s.equation).toBe(true);
+    for (const s of record.sheets as Sheet[]) {
+      expect(canWrite(written(s)), s.equation).toBe(true);
+      /* every arrow stands by something the trial gives */
+      const gives = s.equation.split(' = ')[1]!.split(' + ').map((t) => t.replace(/^\d+/, ''));
+      for (const f of Object.keys(s.marks ?? {})) expect(gives, s.id).toContain(f);
+    }
     expect(signs('2Cu(OH)2 + C6H12O6').filter((x) => /\d/.test(x.sign)).map((x) => x.sign + (x.low ? 'v' : ''))).toEqual(['2', '2v', '6v', '1v', '2v', '6v']);
     expect(seedOf('a')).not.toBe(seedOf('b'));
   });

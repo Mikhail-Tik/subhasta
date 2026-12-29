@@ -73,6 +73,7 @@
 :root.cg-subject-in :is(.cg-switch,.sj-mark){visibility:hidden}
 /* the way down over the roofs to the window (pictures/way-*.mp4): over the haze, and gone once the room is there */
 .sj-layer{background:#17110c}
+.sj-veil{position:fixed;inset:0;z-index:62;pointer-events:none;background:#0d0a08}
 .sj-way{position:fixed;inset:0;z-index:62;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;background:none}
 .sj-way-name{position:fixed;z-index:63;left:0;right:0;bottom:9vh;text-align:center;pointer-events:none;color:#fff;font:italic 500 max(1.7rem,20px)/1.2 var(--serif);text-shadow:0 0 .5rem rgba(7,9,13,.85),0 0 1.6rem rgba(7,9,13,.8),0 1px 2px rgba(7,9,13,.7)}
 /* inside the place: the way back to the page, and the slip that has been earned */

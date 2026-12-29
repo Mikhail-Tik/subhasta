@@ -6,7 +6,7 @@ import './subjects.css';
 import { hand, seedOf } from './hand';
 import { keep, kept, watch } from './kept';
 import { byGrade, openSubjects, sky, type Stop, type Subject, type Trial } from './list';
-import { desk, el, press, sheetOf, type Leaf } from './sheet';
+import { desk, el, press, sheetOf, written, type Leaf } from './sheet';
 import blue from './pictures/subject-blue.webp?url&no-inline';
 import copper from './pictures/subject-copper.webp?url&no-inline';
 import crimson from './pictures/subject-crimson.webp?url&no-inline';
@@ -51,7 +51,7 @@ export function subjects(ops: SubjectOps): Subjects {
     const s = sheetOf(t.sheet);
     if (!s) return null;
     const open = order === 'exam' || kept().includes(s.id), p = el('span', open ? 'sj-paper sj-slip' : 'sj-paper sj-slip sj-blank');
-    if (open) p.append(hand(s.equation, seedOf(`${s.id} ${where}`)));
+    if (open) p.append(hand(written(s), seedOf(`${s.id} ${where}`)));
     else { p.setAttribute('role', 'img'); p.setAttribute('aria-label', 'Пустой листок: формулу запишешь после опыта'); }
     return p;
   };
@@ -118,7 +118,7 @@ export function subjects(ops: SubjectOps): Subjects {
     const book = leaves(), note = book.length && exam ? press('', 'sj-note', () => study(book[book.length - 1]!)) : null;
     if (note) {
       const stack = el('span', 'sj-stack'), n = book.length;
-      book.slice(-2).forEach((l, i) => { const p = el('span', 'sj-paper'); p.append(hand(l.sheet.equation, seedOf(`${l.sheet.id} in the stack ${i}`))); stack.append(p); });
+      book.slice(-2).forEach((l, i) => { const p = el('span', 'sj-paper'); p.append(hand(written(l.sheet), seedOf(`${l.sheet.id} in the stack ${i}`))); stack.append(p); });
       const words = el('span', 'sj-name'); words.append(el('b', '', 'Тетрадь'), el('small', '', `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'лист' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? 'листа' : 'листов'} · открыть`));
       note.append(stack, words);
     }
@@ -175,18 +175,24 @@ export function subjects(ops: SubjectOps): Subjects {
   }
   function leaveHere(): void { if (!inside) return; inside.off(); inside.bar.remove(); inside = null; document.documentElement.classList.remove('cg-subject-in'); ops.gave(); }
 
-  /** back from the table: the haze, and the globe rises out of it to the page one left */
-  async function back(): Promise<void> {
+  /** Back to the page one left. From the sky, through the haze it is made of; from the table, no white: the room goes dark, or the
+   *  sheet itself (`sheet`) stays, and the globe comes up from under it. */
+  async function back(sheet?: HTMLElement): Promise<void> {
     const was = inside;
-    if (!was || !subject) return;
-    const mine = ++asked;
-    await ops.mist();
+    if (!was || !subject) { sheet?.remove(); return; }
+    const mine = ++asked, sky = was.trial.way === 'sky';
+    let veil: HTMLElement | null = null;
+    if (sheet && !calm) { veil = sheet; veil.inert = true; }
+    else if (sky) await ops.mist();
+    else if (!calm) { veil = el('div', 'sj-veil'); document.body.append(veil); await veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-in' }).finished.catch(() => {}); }
+    if (calm) sheet?.remove();
+    if (veil) { const v = veil; void v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 950, delay: 260, easing: 'ease-in-out', fill: 'both' }).finished.then(() => v.remove(), () => v.remove()); }
     if (mine !== asked || !subject) return;
     leaveHere();
     ops.rise(was.stop.at, look(subject)); ops.address(`#${subject.id}`);
     /* to the very card one went in by: its slip is written now */
     if (panel) { panel.hidden = false; paint(); panel.querySelector(`[data-trial="${was.trial.id}"]`)?.scrollIntoView({ block: 'center' }); }
-    ops.clear();
+    if (sky) ops.clear();
   }
 
   /** a trial is done: its blank slip comes to the edge of the table, and the hand may take it */
@@ -211,9 +217,9 @@ export function subjects(ops: SubjectOps): Subjects {
       here.bar.querySelector('.sj-earned')?.remove();
       const b = press('', 'sj-earned sj-laid', () => {
         b.remove();
-        desk(leaves(), id, { laid: true, enter: (l) => { if (l.trial.way !== t.way || l.trial.id !== here.trial.id) void enter(l.trial, l.stop); }, close: () => {}, home: { text: 'К опытам', go: () => void back() } });
+        desk(leaves(), id, { laid: true, enter: (l) => { if (l.trial.way !== t.way || l.trial.id !== here.trial.id) void enter(l.trial, l.stop); }, close: () => {}, home: { text: 'К опытам', go: (sheet) => void back(sheet) } });
       });
-      const s = sheetOf(id)!, stack = el('span', 'sj-pile'), p = el('span', 'sj-paper sj-slip'), words = el('span'); p.append(hand(s.equation, seedOf(`${s.id} from the table`)));
+      const s = sheetOf(id)!, stack = el('span', 'sj-pile'), p = el('span', 'sj-paper sj-slip'), words = el('span'); p.append(hand(written(s), seedOf(`${s.id} from the table`)));
       stack.append(el('i', 'sj-paper'), p); words.append(el('b', '', 'Лист в тетради'), el('small', '', 'под формулой задача'));
       b.append(stack, words); here.bar.append(b);
       if (!calm) {
