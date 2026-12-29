@@ -421,7 +421,23 @@ export interface Figure {
   /** 2.22: a person out of a book, who never lived: the book, in the genitive after «герой» or «из» («романа Ф. М. Достоевского…»). The card says so
    *  before anything else, so that invention and fact are told apart at once */
   fiction?: string;
+  /** F-44 / H-53 (an addition on its branch; the version is raised at the merge): the figure's own bearing at rest. Without it the bearing is
+   *  the habit of the name, as before (field3d/room/poses.ts) */
+  bearing?: Bearing;
   note: Sourced;
+}
+/** How one carries the back, the shoulders and the head, standing: small numbers over the habit of the name. Radians, but for the shoulders. */
+export interface Bearing {
+  /** the upper back rounded (0.05 is seen, 0.3 is bowed) */
+  stoop?: number;
+  /** both shoulders raised (+) or let down (−), metres */
+  shoulders?: number;
+  /** the line of the shoulders: + the right one lower (0.025–0.05 is one to two centimetres between them) */
+  roll?: number;
+  /** the head cocked to its right (+) or its left (−); carried higher (+) or lower (−) */
+  cock?: number; nod?: number;
+  /** a soldier: how far he lets the square of the drill go, 0 (as on parade) … 1 (as anyone): the weight goes from foot to foot, the back gives */
+  ease?: number;
 }
 
 /** 2.19: outer clothes over a dress: `overcoat` a town coat with a curled-lamb collar, `poddyovka` the hooked, waisted long coat of merchants and
@@ -460,7 +476,12 @@ export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hol
   /* 2.35: holds up a card, voting */
   | 'raise-card'
   /* 2.35: holds back a laugh: the hand before the mouth, the head down, the shoulders shaking */
-  | 'stifle';
+  | 'stifle'
+  /* F-44 / H-53 (an addition on its branch; the version is raised at the merge, with the author's word): starts at a shot or at a ball
+     overhead: the head goes down between the shoulders at once and comes back slowly. A doing of a second or two (`for`) */
+  | 'flinch'
+  /* the same addition: yawns, and cannot help it: the head goes back, the shoulders come up, the free hand before the mouth */
+  | 'yawn';
 /** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
   | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none'

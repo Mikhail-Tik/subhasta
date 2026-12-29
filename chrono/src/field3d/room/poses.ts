@@ -21,12 +21,15 @@ export interface Person { id: string; woman: boolean;
   drilled: boolean; officer: boolean;
   /** a belt or a sash to put a thumb in; the season: hands go into the sleeves */
   belted: boolean; cold: boolean;
-  /** P-10: a historical person's own bearing from their card: more stoop, the shoulders let down */
-  bearing?: { stoop?: number; shoulders?: number } }
+  /** P-10: a historical person's own bearing from their card: more stoop, the shoulders let down; H-53: or the scene's own word for one of its
+   *  people (types/sandbox.ts Bearing): the line of the shoulders, the head, how far a soldier lets the drill go */
+  bearing?: { stoop?: number; shoulders?: number; roll?: number; cock?: number; nod?: number; ease?: number } }
 
 const DRILLED = /grenadier|gunner|warrior|greatcoat|chasseur/, OFFICER = /general|officer/;
-export function personOf(f: Pick<Figure, 'id' | 'dress'>, o: { old?: number; stout?: number; woman?: boolean; belted?: boolean; cold?: boolean; bearing?: Person['bearing'] } = {}): Person {
-  return { id: f.id, woman: !!o.woman, old: o.old ?? 0.3 * habit(f.id, 23), stout: o.stout ?? 0, drilled: DRILLED.test(f.dress as Dress), officer: OFFICER.test(f.dress as Dress), belted: !!o.belted, cold: !!o.cold, ...(o.bearing ? { bearing: o.bearing } : {}) };
+export function personOf(f: Pick<Figure, 'id' | 'dress'> & Pick<Partial<Figure>, 'bearing'>, o: { old?: number; stout?: number; woman?: boolean; belted?: boolean; cold?: boolean; bearing?: Person['bearing'] } = {}): Person {
+  return { id: f.id, woman: !!o.woman, old: o.old ?? 0.3 * habit(f.id, 23), stout: o.stout ?? 0, drilled: DRILLED.test(f.dress as Dress), officer: OFFICER.test(f.dress as Dress), belted: !!o.belted, cold: !!o.cold,
+    /* the scene's own word for this figure comes over the card's */
+    ...(f.bearing ? { bearing: { ...o.bearing, ...f.bearing } } : o.bearing ? { bearing: o.bearing } : {}) };
 }
 
 /** a habit of a person, 0 … 1 (gait.ts), kept once it is known: it is asked for in every frame */
@@ -132,16 +135,18 @@ const lot = (x: number): number => { const v = Math.sin(x * 12.9898) * 43758.545
 /** how a person stands when nothing is asked of them */
 function standing(p: Person, m: Moment, pose: Figure['pose']): Stance {
   const { t, gait, me } = m, h = (k: number): number => own(p, k), walk = gait.walking, sw = gait.swing, idle = 1 - walk, breath = Math.sin(t * 1.3 + me);
+  /* H-53: a soldier who has stood for hours lets the square go by as much as the scene says (`ease`); with none he stands as on parade */
+  const ease = p.bearing?.ease ?? 0;
   /* the weight lies on one foot for a while, then goes over to the other */
-  const P = 13 + 10 * h(61), W = idle * Math.tanh(2.6 * Math.sin((t / P) * Math.PI * 2 + 6.3 * h(62))) * (p.drilled ? 0.22 : 0.75 + 0.35 * h(63));
-  const old = p.old, square = p.drilled || p.officer ? 0.25 : 1;
+  const P = 13 + 10 * h(61), W = idle * Math.tanh(2.6 * Math.sin((t / P) * Math.PI * 2 + 6.3 * h(62))) * (p.drilled ? 0.22 + (0.53 + 0.35 * h(63)) * ease : 0.75 + 0.35 * h(63));
+  const old = p.old, square = p.drilled || p.officer ? 0.25 + 0.75 * ease : 1;
   const stoop = square * (0.03 + 0.1 * h(64) + 0.3 * old * old) + (p.bearing?.stoop ?? 0), swayed = pose === 'work' ? 0 : 1;
   const st = upright({
     lean: 0.035 * walk + 0.1 * old * old * square - 0.05 * p.stout, stoop, reach: square * (0.006 + 0.014 * h(65) + 0.03 * old),
-    shift: 0.036 * W * swayed, tilt: 0.075 * W * swayed, roll: 0.05 * W * swayed + 0.014 * Math.sin(t * 0.31) + 0.02 * (h(66) - 0.5) * square,
+    shift: 0.036 * W * swayed, tilt: 0.075 * W * swayed, roll: 0.05 * W * swayed + 0.014 * Math.sin(t * 0.31) + 0.02 * (h(66) - 0.5) * square + (p.bearing?.roll ?? 0),
     hips: 0.09 * sw * walk, turn: -0.12 * sw * walk + idle * 0.13 * Math.sin(t * 0.17 + me) * Math.sin(t * 0.071), shrug: 0.004 * breath + (p.drilled ? 0.004 : -0.012 * old) + (p.bearing?.shoulders ?? 0),
     /* P-15: each carries the head a little their own way: one a shade lower, one a shade higher, one cocked; the drilled hold it straight */
-    fore: 0, cock: (0.05 + 0.07 * square) * (h(67) - 0.5) - 0.04 * W * swayed, nod: square * 0.09 * (h(68) - 0.45),
+    fore: 0, cock: (0.05 + 0.07 * square) * (h(67) - 0.5) - 0.04 * W * swayed + (p.bearing?.cock ?? 0), nod: square * 0.09 * (h(68) - 0.45),
   });
   /* the arms: at a walk against the legs; at rest a little bent, the hands turned in, never alike */
   const arm = (side: -1 | 1): Arm => { const s = -side * sw, k = side > 0 ? 71 : 72, a = 0.36 * s * (s < 0 ? 0.8 : 1);
@@ -235,7 +240,7 @@ export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = nu
   if (arms) { if (arms === 'shouldered') st.left = GRIP.shouldered; else st.right = GRIP[arms]; st.shrug += arms === 'shouldered' ? 0.006 : 0; }
   const doing = !!now?.laid.length && !f.holds, free = (as === 'stand' || as === 'walk') && !f.holds && !arms && !(doing && now!.k >= 1), armed = !!arms;
   /* the eyes wander, or are held by someone (regard.ts) */
-  const wander = (armed ? 0.3 : 0.5) * Math.sin(mine * 0.23 + 1.7) * Math.sin(mine * 0.11 + me) * (1 - gait.walking), level = as === 'stand' || as === 'walk' || as === 'talk' || sit ? -0.03 + 0.04 * Math.sin(mine * 0.4) - 0.1 * p.old * st.stoop : st.nod;
+  const wander = (armed ? 0.3 : 0.5) * Math.sin(mine * 0.23 + 1.7) * Math.sin(mine * 0.11 + me) * (1 - gait.walking), level = as === 'stand' || as === 'walk' || as === 'talk' || sit ? -0.03 + 0.04 * Math.sin(mine * 0.4) - 0.1 * p.old * st.stoop + (p.bearing?.nod ?? 0) : st.nod;
   st.yaw = mix(wander, look.yaw, look.hold); st.nod = mix(level, 0.4 * level + look.pitch, look.hold); st.turn += look.chest * look.hold;
   if (now?.look) { st.yaw = mix(st.yaw, now.look.yaw * 0.8, now.k); st.turn = mix(st.turn, now.look.yaw * 0.24, now.k); st.nod = mix(st.nod, now.look.pitch, now.k); }
   if (as === 'talk' && !doing) {

@@ -129,6 +129,15 @@ WAYS.stifle = (t, p) => { const u = ((t / 3.7 + habit(p.id, 957)) % 1 + 1) % 1, 
 /* a laugh comes in bursts: the breath thrown out in quick jolts, the head back, then a rest with a hand at the belt */
 WAYS.laugh = (t, p) => { const u = ((t / 4.4 + habit(p.id, 955)) % 1 + 1) % 1, k = smooth(u / 0.1) * (1 - smooth((u - 0.5) / 0.28)), jolt = k * Math.max(0, Math.sin(t * 17));
   return [{ gesture: { right: HANDS.over, left: HANDS.under, body: { lean: 0.02 } }, k: 1 }, { gesture: { body: { nod: 0.3 - 0.05 * jolt, lean: -0.08 + 0.07 * jolt, shrug: 0.014 + 0.016 * jolt, cock: 0.07 } }, k }]; };
+/* H-53: a start at a shot or at a ball overhead. The head is down between the shoulders within a seventh of a second and comes back in the
+   best part of a second, each a little their own way; `t` from its beginning. The hands stay where they are: one may hold a musket. */
+WAYS.flinch = (t, p) => { const deep = 0.7 + 0.3 * habit(p.id, 958), k = smooth(t / 0.14) * (1 - smooth((t - 0.32) / (0.55 + 0.4 * habit(p.id, 959))));
+  return [{ gesture: { body: { nod: -0.3 * deep, shrug: 0.034 * deep, stoop: 0.09 * deep, lean: 0.05 * deep } }, k }]; };
+/* H-53: a yawn that will not be kept down: the chin drops and the head goes back, the shoulders come up, and the free hand — the left: the right
+   may hold a musket — comes before the mouth; `t` from its beginning, some five seconds in all */
+const MOUTH = to([0.03, 1.425, -0.185], [-0.5, 0.86, 0.1], [-0.12, 0.05, 0.99], { curl: 0.42, elbow: [0.6, -1, -0.2] });
+WAYS.yawn = (t) => { const open = smooth(t / 1.3) * (1 - smooth((t - 3.1) / 1.3)), hand = smooth((t - 0.45) / 0.8) * (1 - smooth((t - 3.0) / 1.1));
+  return [{ gesture: { body: { nod: 0.17, shrug: 0.022, stoop: -0.03, lean: -0.035 } }, k: open }, { gesture: { left: MOUTH }, k: hand }]; };
 /* picking, gathering: down to it with the right hand, up to the left, which keeps what is gathered */
 WAYS.pick = (t) => [{ gesture: { left: PALM_UP, right: CHEST, body: { nod: -0.25 } }, k: 1 }, { gesture: { right: to([0.12, 0.66, -0.5], [-0.1, -0.75, -0.65], [-0.75, -0.2, 0.62], { curl: 0.6 }), body: { lean: 0.5, stoop: 0.18, nod: -0.05 } }, k: sway(t, 6.5) }];
 /* arm in arm: each elbow hooked through the neighbour's */
@@ -144,7 +153,7 @@ export interface Now { doing: Doing; n: number; k: number; laid: Laid[]; look: {
 /** the seconds of a doing and of the rest after it */
 const LAST = 16, PAUSE = 4.5;
 /** the seconds a hand takes to its work and back; an arm goes overhead more slowly */
-const lead = (a: Act): number => (a === 'signal' ? 2 : 1);
+const lead = (a: Act): number => (a === 'signal' ? 2 : a === 'flinch' ? 0.08 : 1);
 
 /** The doings of the figures of a scene, one after another. `eye` gives a figure's eyes over its floor (m). */
 export function busy(list: readonly Figure[], people: readonly Person[], eye: (f: Figure) => number): (i: number, t: number) => Now | null {

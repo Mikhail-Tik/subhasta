@@ -14,7 +14,7 @@
    of data/stories/borodino-1812.ts, itself a reconstruction (Богданович, с. 183, has the count's words on his division, not that minute).
 
    The sources are those of data/stories/borodino-1812.ts, read there, and Tolstoy's volume. */
-import type { Doing, Figure } from '../../types/sandbox';
+import type { Bearing, Doing, Figure } from '../../types/sandbox';
 import type { Step, Story } from '../../core/stories';
 import type { Rumour } from '../../story/ranks/rumour';
 import { type Around, type Company, mateAt, own01, type Place, type Post } from '../../field3d/ranks';
@@ -58,6 +58,7 @@ const NOBODY = 'Лицо ни с кого не списано. ';
 const WHERE = 'Богданович, с. 183: гренадерские батальоны Воронцова стояли во флешах. Кто стоял в этой шеренге, не записано: место — по расстановке поля, человек — наш.';
 const OURS = 'Что делал и говорил рядовой этого батальона, не записано. Место и жест — наши.';
 const WORN = ' Сукно у каждого выгорело и запылилось по-своему: это наше допущение; о пыли похода пишет Радожицкий (с. 125).';
+const BORNE = ' Осанка у каждого своя — тоже наше допущение: одно плечо ниже на сантиметр-два, голова и спина по усталости.';
 /** the coat and the summer trousers as issued (field3d/room/people.ts, `grenadier-coat-1812`), and what a summer of marching makes of them */
 const CLOTH = { coat: 0x1f3a2a, faded: 0x44503f, linen: 0xe6e0d2, dusty: 0xb7aa8f, brass: 0xb89a4c } as const;
 const mix = (a: number, b: number, k: number): number => {
@@ -113,7 +114,7 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   /* ── a shot of the battery before them: two young soldiers start at it, the old one beside them does not. Who is young and who is old among these
         men is ours ── */
   const fr2 = M(2, -1), fr3 = M(3, -1), bl2 = M(-2, 1), young = new Set([fr2, bl2].filter((m): m is Around => !!m)), old = fr3;
-  const cast = new Set([left, l2, l3, right, r2, front, frontL, frontR, fl2, fl3, fr2, fr3, bl2].filter((m): m is Around => !!m));
+  const cast = new Set([left, l2, l3, right, r2, r3, front, frontL, frontR, fl2, fl3, fr2, fr3, bl2].filter((m): m is Around => !!m));
   const years = new Map<Around, number>(), rest = mates.filter((m) => !young.has(m) && m !== old && m !== fl2 && m !== fl3).sort((a, b) => own01(a.row, a.man, 2) - own01(b.row, b.man, 2));
   /* (the one who bows to a ball is young too, the one who checks him is old) */
   const pool = [...ages];
@@ -125,8 +126,20 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
     const tall = tallOf(m), years = yearsOf(m);
     /* each man's cloth has had its own summer: the coat faded a little or more, the linen trousers dusty a little or more */
     const palette: [number, number, number] = [mix(CLOTH.coat, CLOTH.faded, 0.5 * own01(m.row, m.man, 7)), mix(CLOTH.linen, CLOTH.dusty, 0.08 + 0.5 * own01(m.row, m.man, 8)), CLOTH.brass];
-    const f: Figure = { id: id(m), space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [m.x - me.x, m.z - me.z], turn, height: tall, years, palette,
-      note: ours(m === left ? 'Сосед слева. Гренадер сводной дивизии Воронцова.' : m === right ? 'Сосед справа. Гренадер сводной дивизии Воронцова.' : 'Гренадер сводной дивизии Воронцова.', NOBODY + WHERE + WORN, BOG, DUST) };
+    /* and each stands his own way after a night without sleep (the table of the armies, §3: one shoulder a centimetre or two lower, small shifts,
+       nothing misshapen — its own reconstruction). The front rank, under the non-commissioned officer's eye, keeps squarer; the young draw the
+       head in, the old soldiers carry it level; how tired a man is, is his own number */
+    const tired = own01(m.row, m.man, 9), fresh = young.has(m) || m === fl2, seasoned = m === old || m === fl3;
+    const bearing: Bearing = {
+      ease: +(rankOf(m) === 0 ? 0.2 + 0.25 * tired : 0.35 + 0.4 * tired).toFixed(3),
+      stoop: +(0.015 + 0.06 * tired + (years > 38 ? 0.025 : 0)).toFixed(3),
+      shoulders: +(fresh ? 0.007 : -0.003 - 0.01 * tired).toFixed(4),
+      roll: +((own01(m.row, m.man, 10) < 0.5 ? 1 : -1) * (0.022 + 0.026 * own01(m.row, m.man, 11))).toFixed(4),
+      cock: +(0.09 * (own01(m.row, m.man, 12) - 0.5)).toFixed(4),
+      nod: +(seasoned ? 0.01 : -0.015 - 0.07 * tired).toFixed(4),
+    };
+    const f: Figure = { id: id(m), space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [m.x - me.x, m.z - me.z], turn, height: tall, years, palette, bearing,
+      note: ours(m === left ? 'Сосед слева. Гренадер сводной дивизии Воронцова.' : m === right ? 'Сосед справа. Гренадер сводной дивизии Воронцова.' : 'Гренадер сводной дивизии Воронцова.', NOBODY + WHERE + WORN + BORNE, BOG, DUST) };
     if (cast.has(m)) return f;
     /* a rank under fire, by the table's shares (its own reconstruction): six in ten stand still, two follow a ball with their eyes, one whispers or
        crosses himself, one looks at a neighbour or at the non-commissioned officer. Each at his own minute: no two stand alike */
@@ -219,11 +232,11 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   /* the battery's shots: the men's clock is in step with its volleys (field3d/view.ts sets it so), and a volley comes every EVERY seconds */
   const starts = [...young].filter(() => o.shots.length > 0);
   if (starts.length) {
-    const first = o.shots[0]!, second = o.shots.find((q) => q > first + 1.1), flinch = (text: string): Doing => ({ act: 'nod', note: ours(text, 'Что молодые вздрагивают на выстрел своей батареи, а старые нет — наше предположение о людях этой шеренги; выстрелы — те, что видны у орудий.', BOG), for: 0.7 });
+    const first = o.shots[0]!, second = o.shots.find((q) => q > first + 1.1), flinch = (text: string): Doing => ({ act: 'flinch', note: ours(text, 'Что молодые вздрагивают на выстрел своей батареи, а старые нет — наше предположение о людях этой шеренги; выстрелы — те, что видны у орудий.', BOG), for: 0.7 });
     const parts: Story['cast'] = {};
     starts.forEach((m, i) => {
-      const lag = 0.16 + 0.09 * i, steps: Step[] = [{ t: 0, face: ahead, does: wait('Ждёт. Плечи подняты.') }, { t: first + lag, does: flinch('Вздрогнул на выстрел.') }, { t: first + lag + 0.8, face: ahead, does: 0 }];
-      if (second !== undefined && i === 0) steps.push({ t: second + lag, does: flinch('Вздрогнул снова.') }, { t: second + lag + 0.8, face: ahead, does: 0 });
+      const lag = 0.16 + 0.09 * i, steps: Step[] = [{ t: 0, face: ahead, does: wait('Ждёт. Плечи подняты.') }, { t: first + lag, does: flinch('Вздрогнул на выстрел.') }, { t: first + lag + 1.35, face: ahead, does: 0 }];
+      if (second !== undefined && i === 0) steps.push({ t: second + lag, does: flinch('Вздрогнул снова.') }, { t: second + lag + 1.35, face: ahead, does: 0 });
       steps.push({ t: 14 + 5 * i, does: { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) } }, { t: 24 + 5 * i, face: ahead, does: 0 });
       parts[id(m)] = { steps };
     });
@@ -232,6 +245,15 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
       tells: ours('Батарея бьёт. Молодой вздрагивает, старый — нет.', 'Кто из этих людей молод и кто стар, не записано; выстрелы — те, что видны у орудий. Место и жест — наши.', BOG),
       cast: parts });
   }
+  /* one yawns and cannot help it: it is the waiting, not the hour */
+  if (r3) stories.push({ id: 'yawn', round: 150,
+    tells: ours('Зевнул в кулак. Это не скука: так бывает, когда долго ждёшь.', 'Зевок перед делом — наше допущение: свидетели этого утра о нём не пишут. Человек и место — наши.', BOG),
+    cast: { [id(r3)]: { steps: [
+      { t: 0, face: ahead, does: wait('Ждёт.') },
+      { t: 21, does: { act: 'yawn', note: ours('Зевает в кулак.', 'Зевок перед делом — наше допущение: свидетели этого утра о нём не пишут.', BOG), for: 4.6 } },
+      { t: 25.8, face: ahead, does: 0 },
+      { t: 96, does: 1 },
+      { t: 100.8, face: ahead, does: 0 }] } } });
   stories.push({ id: 'unter', round: 84,
     tells: ours('Унтер-офицер проходит перед шеренгой и ровняет её.', 'Кто и как проходил перед этим батальоном, не записано. Человек, его путь и жест — наши.', BOG),
     cast: { unter: { steps: [

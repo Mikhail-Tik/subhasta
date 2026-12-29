@@ -111,7 +111,7 @@ describe('the men about him at Borodino', () => {
     expect(unter.note.basis).toMatch(/не записано/);
     /* his way lies before the front rank and behind nothing: between the rank and whatever stands before it */
     for (const s of walk.steps) for (const [x, z] of s.by ?? []) expect(frameOf({ x: 0, z: 0, yaw: place.me.yaw }, { x, z }).behind).toBeCloseTo(-RANK - 1.35, 5);
-    expect(c.v.tales.stories.map((s) => s.id)).toEqual(['rank', 'cross-too', 'rusk', 'duck', 'shot', 'unter']);
+    expect(c.v.tales.stories.map((s) => s.id)).toEqual(['rank', 'cross-too', 'rusk', 'duck', 'shot', 'yawn', 'unter']);
     /* nobody has two parts: a figure is in one small story */
     const cast = c.v.tales.stories.flatMap((s) => Object.keys(s.cast));
     expect(new Set(cast).size).toBe(cast.length);
@@ -173,13 +173,13 @@ describe('no two alike, and not by chance', () => {
     expect(src('field3d', 'army.ts')).toMatch(/const VOLLEY = 24, SHOT = 40,/); expect(EVERY).toBe(40);
     for (const [i, f] of young.entries()) {
       expect(f.years!).toBeLessThanOrEqual(22);
-      const nods = shot.cast[f.id]!.steps.filter((s) => typeof s.does === 'object' && s.does.act === 'nod');
+      const nods = shot.cast[f.id]!.steps.filter((s) => typeof s.does === 'object' && s.does.act === 'flinch');
       expect(nods.length).toBe(i === 0 ? 2 : 1);
       /* a moment after the first gun, each his own moment */
       expect(nods[0]!.t).toBeGreaterThan(0.4 + 0.1); expect(nods[0]!.t).toBeLessThan(0.4 + 0.4);
     }
     expect(shot.cast[young[0]!.id]!.steps[1]!.t).not.toBe(shot.cast[young[1]!.id]!.steps[1]!.t);
-    expect(old.years).toBeGreaterThanOrEqual(40); expect(shot.cast[old.id]!.steps.some((s) => typeof s.does === 'object' && s.does.act === 'nod')).toBe(false);
+    expect(old.years).toBeGreaterThanOrEqual(40); expect(shot.cast[old.id]!.steps.some((s) => typeof s.does === 'object' && s.does.act === 'flinch')).toBe(false);
     /* no battery near: nobody starts at a shot that is not fired */
     expect(company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3, shots: [] }).v.tales.stories.some((s) => s.id === 'shot')).toBe(false);
     const view = src('field3d', 'view.ts'), vignettes = src('field3d', 'vignettes.ts');
@@ -222,11 +222,41 @@ describe('by the table of who served in the armies of 1812 (data/research/armies
     /* those who start at a shot and the one who bows to a ball are the youngest; the old soldier and the one who checks the young are the oldest */
     const of = (id: string): number => c.v.people.find((f) => f.id === id)!.years!;
     const shot = c.v.tales.stories.find((s) => s.id === 'shot')!, duck = c.v.tales.stories.find((s) => s.id === 'duck')!;
-    const starts = Object.entries(shot.cast).filter(([, p]) => p.steps.some((k) => typeof k.does === 'object' && k.does.act === 'nod')).map(([id]) => id);
+    const starts = Object.entries(shot.cast).filter(([, p]) => p.steps.some((k) => typeof k.does === 'object' && k.does.act === 'flinch')).map(([id]) => id);
     expect(starts.length).toBe(2);
     for (const id of starts) expect(of(id)).toBeLessThanOrEqual(21);
     const [bows, checks] = Object.keys(duck.cast) as [string, string];
     expect(of(bows)).toBeLessThanOrEqual(21); expect(of(checks)).toBeGreaterThanOrEqual(40);
+  });
+
+  it('each stands his own way: one shoulder a centimetre or two lower, the back and the head by how tired he is — and the card says it is our guess', () => {
+    const men = c.v.people.filter((f) => f.id !== 'unter'), seen = new Set<string>();
+    for (const f of men) {
+      const b = f.bearing!;
+      /* the table of the armies, §3: one to two centimetres between the shoulders (0.4 m apart), small shifts, nothing misshapen */
+      expect(0.4 * Math.sin(Math.abs(b.roll!))).toBeGreaterThan(0.008); expect(0.4 * Math.sin(Math.abs(b.roll!))).toBeLessThan(0.02);
+      expect(Math.abs(b.cock!)).toBeLessThan(0.05); expect(b.stoop!).toBeGreaterThan(0); expect(b.stoop!).toBeLessThan(0.11);
+      expect(b.nod!).toBeGreaterThan(-0.09); expect(b.nod!).toBeLessThan(0.02); expect(Math.abs(b.shoulders!)).toBeLessThan(0.015);
+      expect(b.ease!).toBeGreaterThan(0.15); expect(b.ease!).toBeLessThan(0.8);
+      seen.add(JSON.stringify(b));
+      expect(f.note.basis).toMatch(/Осанка у каждого своя — тоже наше допущение/);
+    }
+    expect(seen.size).toBe(men.length);
+    /* both shoulders are found lower, not one side for all */
+    expect(men.some((f) => f.bearing!.roll! > 0)).toBe(true); expect(men.some((f) => f.bearing!.roll! < 0)).toBe(true);
+    /* the front rank, under the non-commissioned officer's eye, keeps squarer than those behind it */
+    const ease = (k: number): number => { const of = [-3, -2, -1, 0, 1, 2, 3].map((f) => mateAt(place.mates, f * FILE, k * RANK)).filter((m) => !!m).map((m) => c.v.people.find((p) => p.id === `r${m!.row}m${m!.man}`)!.bearing!.ease!); return of.reduce((a, b) => a + b, 0) / of.length; };
+    expect(ease(-1)).toBeLessThan(ease(0)); expect(ease(-1)).toBeLessThan(ease(1));
+    /* the non-commissioned officer is on his feet and at his work: as drilled */
+    expect(c.v.people.find((f) => f.id === 'unter')!.bearing).toBeUndefined();
+  });
+
+  it('one yawns, and the card says no witness wrote of it', () => {
+    const yawn = c.v.tales.stories.find((s) => s.id === 'yawn')!;
+    expect(yawn.tells.evidence).toBe('reconstruction'); expect(yawn.tells.basis).toMatch(/Зевок перед делом — наше допущение: свидетели этого утра о нём не пишут/);
+    const steps = Object.values(yawn.cast)[0]!.steps, does = steps.map((k) => (typeof k.does === 'object' ? k.does.act : k.does));
+    expect(does).toEqual(['wait', 'yawn', 0, 1, 0]);
+    expect((steps[1]!.does as { for?: number }).for).toBeCloseTo(4.6, 6);
   });
 
   it('each man\'s cloth has had its own summer: the coat stays green and the trousers light, no two alike, and the card says it is our guess', () => {
