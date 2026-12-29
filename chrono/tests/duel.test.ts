@@ -87,6 +87,17 @@ describe('the duel, ten minutes to five', () => {
     for (let t = 0; t < 14; t += 1 / 60) { s.go(t, 0, -1, Math.PI); w.landed(t, (_, q) => g.press(q.to.x, q.to.z, q.to.yaw, q.to.deep)); const now = pose(t); now.forEach((f, i) => { if (f.w < .004 && last[i]!.w < .004) slid = Math.max(slid, Math.hypot(f.x - last[i]!.x, f.z - last[i]!.z)); }); last = now; }
     expect(s.here.z).toBeLessThan(z - 5); expect(slid).toBeLessThan(.012);
   });
+  it('carries his head evenly: from the first step to a stop and a turn the eyes never jump', () => {
+    const g = field(), w = new Walker(place.own.joints, 0, place.own.sole), s = new Stride(w, g, 5), [x, z] = onWay(0, 0), foot = (k: number) => ({ x: x + k * .12, z, yaw: Math.PI, ...g.bed(x + k * .12, z, Math.PI) }); w.place(foot(-1), foot(1));
+    const neck = [] as { x: number; y: number; z: number }[]; let worst = 0;
+    for (let i = 0; i < 25 * 24; i++) {
+      const t = i / 25; if (t % 8 < 4.4) s.go(t, 0, -1, Math.PI); else s.still(t, Math.PI + (t > 13 ? 1.4 : 0));
+      w.landed(t, (_, q) => g.press(q.to.x, q.to.z, q.to.yaw, q.to.deep));
+      neck.push(w.pose(t, [0, 0, 0], { chest: 0, head: 0, up: 0 }).neck.clone());
+      if (i > 1) { const [a, b, c] = neck.slice(-3) as [typeof neck[0], typeof neck[0], typeof neck[0]]; worst = Math.max(worst, Math.hypot(a.x - 2 * b.x + c.x, a.y - 2 * b.y + c.y, a.z - 2 * b.z + c.z)); }
+    }
+    expect(worst).toBeLessThan(.03);                                 // metres, the change of pace from one frame to the next at 25 a second; it was .13
+  });
   it('is trodden without the viewer: the paces are measured and the way is made', () => {
     const g = field(), people = place.people as unknown as Record<'dantes' | 'darchiac', { joints: Joints; way: number; sole: number }>, man = (who: 'dantes' | 'darchiac'): Walker => new Walker(people[who].joints, people[who].way, people[who].sole);
     const stage: Stage = { time: 0, ground: g, me: { x: .02, z: .28, steps: 0, off: false }, marked: false }, a = new Man(man('darchiac'), stage, 23), b = new Man(man('dantes'), stage, 11);

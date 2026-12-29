@@ -193,11 +193,12 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     lens.draw(scene, camera);
   };
   const show = (): void => { draw(); if (!seen) { seen = true; bar.remove(); canvas.style.opacity = '1'; } };
+  let led: typeof me.drawn = null, since = 0;                          // a new thing to look at draws the eye gently at first
   const frame = (dt: number): void => {
     wish(dt);
     /* where his hands are busy the eyes follow, unless the viewer is looking elsewhere */
-    const d = me.drawn;
-    if (d && stage.time - turned > 1.4) { const { x, y, z } = d.at().sub(camera.position), k = 1 - Math.exp(-dt * d.k), to = Math.atan2(-x, -z); want.yaw += Math.atan2(Math.sin(to - want.yaw), Math.cos(to - want.yaw)) * k; want.pitch += (Math.max(-1.42, Math.atan2(y, Math.hypot(x, z))) - want.pitch) * k; }
+    const d = me.drawn; if (d !== led) { led = d; since = stage.time; }
+    if (d && stage.time - turned > 1.4) { const { x, y, z } = d.at().sub(camera.position), k = 1 - Math.exp(-dt * d.k * Math.min(1, .1 + (stage.time - since) * 2.6)), to = Math.atan2(-x, -z); want.yaw += Math.atan2(Math.sin(to - want.yaw), Math.cos(to - want.yaw)) * k; want.pitch += (Math.max(-1.42, Math.atan2(y, Math.hypot(x, z))) - want.pitch) * k; }
     const k = 1 - Math.exp(-dt * 7);
     look.yaw += (want.yaw - look.yaw) * k; look.pitch += (want.pitch - look.pitch) * k;
     live(dt); show();

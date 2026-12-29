@@ -42,7 +42,7 @@ export class Stride {
     const yaw = from.yaw + wrap(face - this.w.way + side * (.10 + .08 * (this.rand(3) - .5)) - from.yaw), bed = this.g.bed(x, z, yaw + this.w.way);
     const deep = Math.min(1, Math.max(from.deep, bed.deep) / .26), long = (.60 + .50 * deep) * (.94 + .12 * this.rand(4)) * (.8 + .2 * Math.min(1, len / .4));
     const at = Math.max(t, last ? last.at + last.long * (.80 + .10 * deep) : t);
-    this.w.step(at, long, left, { x, z, yaw, ...bed }, .065 + .015 * deep + .03 * this.rand(5), .45 + .35 * deep + .2 * this.rand(6));
+    this.w.step(at, long, left, { x, z, yaw, ...bed }, .065 + .015 * deep + .03 * this.rand(5), .45 + .35 * deep + .2 * this.rand(6), t);
     this.n++; this.taken++;
   }
   /** stand: the hind foot is brought up beside the other, and he turns on the spot when he has twisted too far */

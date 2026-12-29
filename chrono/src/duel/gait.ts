@@ -13,7 +13,7 @@ export const RAD = Math.PI / 180, UP = new T.Vector3(0, 1, 0);
 
 /** an ankle's place, the turn of the foot from how he was set, the height of the bed it stands on, how deep that is */
 export interface Foot { x: number; z: number; yaw: number; y: number; deep: number }
-export interface Step { at: number; long: number; left: boolean; from: Foot; to: Foot; lift: number; hard: number }
+export interface Step { /** when he made up his mind to it: nothing of it is seen before */ born: number; at: number; long: number; left: boolean; from: Foot; to: Foot; lift: number; hard: number }
 /** what the snow feels: a boot torn out or stamped in */
 export interface Beat { t: number; x: number; y: number; z: number; stamp: boolean; hard: number; deep: number; yaw: number; /** how far round it starts, metres */ wide?: number }
 /** where he looks beyond his work, degrees: the breast's turn, the head's on top of it, and up */
@@ -47,6 +47,7 @@ export const axis = (a: T.Vector3, deg: number): T.Quaternion => new T.Quaternio
 const set = (m: T.Matrix4, from: T.Vector3, to: T.Vector3, q: T.Quaternion): void => { m.makeRotationFromQuaternion(q); const o = from.clone().applyMatrix4(m); m.setPosition(to.x - o.x, to.y - o.y, to.z - o.z); };
 const put = (n: T.Vector3, from: T.Vector3, to: T.Vector3, q: T.Quaternion): T.Vector3 => n.clone().sub(from).applyQuaternion(q).add(to);
 
+const GRID = .04, SOFT = .30;
 export class Walker {
   readonly bones = BONES.map(() => new T.Matrix4());
   readonly bone = Object.fromEntries(BONES.map((n, i) => [n, this.bones[i]!])) as Record<Bone, T.Matrix4>;
@@ -79,24 +80,24 @@ export class Walker {
   /** set him down elsewhere, before any step */
   place(L: Foot, R: Foot): void { this.steps.length = 0; this.told = 0; Object.assign(this.first.L, L); Object.assign(this.first.R, R); this.stand.L = { ...L }; this.stand.R = { ...R }; }
   get busyTill(): number { const s = this.steps[this.steps.length - 1]; return s ? s.at + s.long : -9; }
-  step(at: number, long: number, left: boolean, to: Foot, lift: number, hard: number): Step {
-    const from = this.stand[left ? 'L' : 'R'], s: Step = { at, long, left, from: { ...from }, to: { ...to }, lift, hard };
-    this.steps.push(s); this.stand[left ? 'L' : 'R'] = { ...to };
+  step(at: number, long: number, left: boolean, to: Foot, lift: number, hard: number, born = at): Step {
+    const from = this.stand[left ? 'L' : 'R'], s: Step = { born: Math.min(born, at), at, long, left, from: { ...from }, to: { ...to }, lift, hard };
+    this.needs.clear(); this.steps.push(s); this.stand[left ? 'L' : 'R'] = { ...to };
     if (this.steps.length > 90) { for (const q of this.steps.splice(0, 40)) this.first[q.left ? 'L' : 'R'] = { ...q.to }; this.told = Math.max(0, this.told - 40); }
     return s;
   }
 
-  private foot(left: boolean, t: number): { at: T.Vector3; yaw: number; dip: number; up: number } {
+  private foot(left: boolean, t: number): { at: T.Vector3; yaw: number; dip: number; up: number; /** the bed he reckons with, slower than the foot */ bed: number } {
     let p = this.first[left ? 'L' : 'R'], on: Step | null = null;
     for (const s of this.steps) { if (s.left !== left) continue; if (t < s.at) break; if (t < s.at + s.long) on = s; else on = null; p = s.to; }
     const v = (q: Foot): T.Vector3 => new T.Vector3(q.x, q.y + this.sole, q.z);
-    if (!on) return { at: v(p), yaw: p.yaw, dip: 0, up: 0 };
+    if (!on) return { at: v(p), yaw: p.yaw, dip: 0, up: 0, bed: p.y + this.sole };
     const u = (t - on.at) / on.long, b = boot(u), rough = sm(.05, .25, Math.max(on.from.deep, on.to.deep)), a = v(on.from), c = v(on.to);
     const out = this.spare ? sm(.02, .30, Math.hypot(on.to.x - on.from.x, on.to.z - on.from.z)) * .75 + .25 : 1;        // to stamp again in his own hole he need not lift the boot out of it
     const top = Math.max(a.y + on.from.deep * out, c.y + on.to.deep * out) + on.lift * (1 - .35 * rough), k = b.high;
     const at = a.lerp(c, b.over); at.y = at.y * (1 - k) + Math.max(at.y, top) * k;
     const up = at.y - (on.from.y + (on.to.y - on.from.y) * b.over) - this.sole;
-    return { at, yaw: on.from.yaw + (on.to.yaw - on.from.yaw) * b.over, dip: b.dip * RAD * (.55 + .45 * rough), up };
+    return { at, yaw: on.from.yaw + (on.to.yaw - on.from.yaw) * b.over, dip: b.dip * RAD * (.55 + .45 * rough), up, bed: on.from.y + (on.to.y - on.from.y) * sm(.22, 1, u) + this.sole };
   }
 
   /** over which foot he is: −1 the right, 1 the left; and what the last stamp still does to him */
@@ -106,30 +107,40 @@ export class Walker {
     for (let i = from; i < this.steps.length; i++) {
       const s = this.steps[i]!, next = this.steps[i + 1], to = s.left ? -1 : 1, end = s.at + s.long;
       if (s.at - .4 > t) break;
-      const deep = .35 + .65 * sm(.03, .25, s.from.deep), u = (t - s.at) / s.long;
-      side += (to - side) * sm(s.at - .30, s.at + .24, t);
-      if (!next || next.at - end > 1.2) side += (0 - side) * sm(end - .1, end + .9, t);
-      load += deep * sm(-.25, .05, u) * (1 - sm(.22, .36, u)); pull += deep * sm(.08, .27, u) * (1 - sm(.28, .44, u));
-      busy = Math.max(busy, sm(-.5, .1, u) * (1 - sm(1., 1.7, u)));
+      /* a thing begins when it should, or when he decides on it if that is later; so his body never jumps */
+      const deep = .35 + .65 * sm(.03, .25, s.from.deep), u = (t - s.at) / s.long, begin = (e: number, f: number, least: number): number => { const a = Math.max(s.at + e, s.born); return sm(a, Math.max(s.at + f, a + least), t); };
+      side += (to - side) * begin(-.30, .24, .42);
+      side *= 1 - sm(end - .1, end + .9, Math.min(t, next?.born ?? t));
+      load += deep * begin(-.25 * s.long, .05 * s.long, .22) * (1 - sm(.26, .42, u)); pull += deep * sm(.08, .27, u) * (1 - sm(.28, .44, u));
+      busy = Math.max(busy, begin(-.5 * s.long, .1 * s.long, .35) * (1 - sm(1., 1.7, u)));
       const hit = t - (s.at + s.long * (HIT + .005));
-      if (hit > 0 && hit < 1.6) jolt += s.hard * Math.exp(-hit * 6.5) * Math.cos(hit * 15) * sm(0, .05, hit);
+      if (hit > 0 && hit < 1.6) jolt += s.hard * Math.exp(-hit * 6.5) * Math.cos(hit * 15) * sm(0, this.spare ? .06 : .13, hit);
     }
     return { side, load, jolt, pull, busy };
   }
 
-  private solve(t: number): { hip: [T.Vector3, T.Vector3]; knee: [T.Vector3, T.Vector3]; ankle: ReturnType<Walker['foot']>[]; pelvis: T.Vector3; yaw: number; w: ReturnType<Walker['weight']>; turn: T.Quaternion } {
+  /** a leg is only so long: he comes down rather than have it stretch, and begins to come down before the foot is there */
+  private readonly needs = new Map<number, number>();
+  private need(j: number): number {
+    let n = this.needs.get(j); if (n !== undefined) return n;
+    const { hip, ankle } = this.solve(j * GRID, true), r = this.rest; n = 0;
+    hip.forEach((h, i) => { const s = i ? 'R' : 'L', long = (r[`hip${s}`]!.distanceTo(r[`knee${s}`]!) + r[`knee${s}`]!.distanceTo(r[`ankle${s}`]!)) * .9965, at = ankle[i]!.at, flat = Math.hypot(h.x - at.x, h.z - at.z); n = Math.max(n!, h.y - at.y - Math.sqrt(Math.max(0, long * long - flat * flat))); });
+    if (this.needs.size > 400) this.needs.clear();
+    this.needs.set(j, n); return n;
+  }
+  private dropped(t: number): number { let d = 0; for (let j = Math.ceil((t - SOFT) / GRID); j * GRID < t + SOFT; j++) d = Math.max(d, this.need(j) * Math.cos((j * GRID - t) / SOFT * Math.PI / 2) ** 2); return d; }
+
+  private solve(t: number, plain = false): { hip: [T.Vector3, T.Vector3]; knee: [T.Vector3, T.Vector3]; ankle: ReturnType<Walker['foot']>[]; pelvis: T.Vector3; yaw: number; w: ReturnType<Walker['weight']>; turn: T.Quaternion } {
     const w = this.weight(t), a = [this.foot(true, t), this.foot(false, t)] as const, r = this.rest;
     const mid0 = r.ankleL!.clone().add(r.ankleR!).multiplyScalar(.5), mid = new T.Vector3(); let yaw = 0;
     for (const l of this.lags) for (const left of [true, false]) { const q = this.foot(left, t - l); mid.addScaledVector(q.at, .5 / this.lags.length); yaw += q.yaw * .5 / this.lags.length; }
     const off = r.pelvis!.clone().sub(mid0).applyAxisAngle(UP, yaw), pelvis = new T.Vector3(mid.x + off.x, 0, mid.z + off.z);
     pelvis.addScaledVector(this.S.clone().applyAxisAngle(UP, yaw), .062 * w.side);
-    const low = (q: ReturnType<Walker['foot']>): number => q.at.y - q.up, bed = Math.max(Math.min(low(a[0]), low(a[1])), (low(a[0]) + low(a[1])) / 2 - .06);
+    const bed = Math.max(Math.min(a[0].bed, a[1].bed), (a[0].bed + a[1].bed) / 2 - .06);
     pelvis.y = bed + off.y - .020 * w.load + .014 * w.pull - .026 * w.jolt + .003 * Math.sin(t * 2.33) - .010;
     const turn = new T.Quaternion().setFromAxisAngle(UP, yaw).multiply(new T.Quaternion().setFromAxisAngle(this.F, .030 * w.side));
     const hip = (['hipL', 'hipR'] as const).map((n) => r[n]!.clone().sub(r.pelvis!).applyQuaternion(turn).add(pelvis)) as [T.Vector3, T.Vector3];
-    /* a leg is only so long: he comes down rather than have it stretch */
-    let drop = 0;
-    hip.forEach((h, i) => { const n = i ? 'R' : 'L', long = (r[`hip${n}`]!.distanceTo(r[`knee${n}`]!) + r[`knee${n}`]!.distanceTo(r[`ankle${n}`]!)) * .9965, at = a[i]!.at, flat = Math.hypot(h.x - at.x, h.z - at.z); drop = Math.max(drop, h.y - at.y - Math.sqrt(Math.max(0, long * long - flat * flat))); });
+    const drop = plain ? 0 : this.dropped(t);
     pelvis.y -= drop; hip[0].y -= drop; hip[1].y -= drop;
     const knee = hip.map((h, i) => { const n = i ? 'R' : 'L'; return bend(h, a[i]!.at, r[`hip${n}`]!.distanceTo(r[`knee${n}`]!), r[`knee${n}`]!.distanceTo(r[`ankle${n}`]!), this.F.clone().applyAxisAngle(UP, a[i]!.yaw * .6 + yaw * .4).addScaledVector(this.S.clone().applyAxisAngle(UP, yaw), i ? -.10 : .10)); }) as [T.Vector3, T.Vector3];
     return { hip, knee, ankle: [...a], pelvis, yaw, w, turn };
