@@ -1,7 +1,7 @@
 import type { BankMedia } from './media';
 import { smooth } from '../wind';
 import { between, firstDip, immersion, ownBreath } from './rite';
-import { landings } from './shoal';
+import { landingPoints } from './shoal';
 import { cuts } from './cuts';
 import type { Ending } from './walk';
 
@@ -92,7 +92,7 @@ export function listening(media:BankMedia){
       cue(1.17,'linen1',.57);cue(5.76,'linen2',.43);
       cue(43.31,'air1',.359);cue(45.17,'gasp',.434);
       let n=0;
-      if(time>=48 && time<63)for(const step of landings){
+      if(time>=48 && time<63)for(const step of landingPoints()){
         const dry=step.y>-.08;
         cue(step.at,dry?'rub'+(n%5):'step'+(n*7%12),dry?.27:.16+.012*n);
         n++;

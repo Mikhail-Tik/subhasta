@@ -9,12 +9,21 @@ import {near,middle} from './faces.generated';
 const {abs,cos,exp,sin,PI}=Math;
 const bell=(x:number,w:number)=>exp(-((x/w)**2));
 const decode=(text:string)=>{
-  const bytes=Uint8Array.from(atob(text),ch=>ch.charCodeAt(0));
+  const src=atob(text),bytes=new Uint8Array(src.length);
+  for(let i=0;i<src.length;i++)bytes[i]=src.charCodeAt(i);
   const raw=new Uint16Array(bytes.buffer), vertex=new Int16Array(bytes.buffer);
   const count=raw[0]!;
   return {raw,vertex,count,indices:raw.subarray(1+count*8)};
 };
-const levels=[decode(middle),decode(near)] as const;
+// Other rooms import the same chunk. Only a batch that actually uses this
+// local portrait needs its vertices. Release both levels with the batch.
+const portraits=new WeakMap<Batch,{middle?:ReturnType<typeof decode>;near?:ReturnType<typeof decode>}>();
+function portraitFor(b:Batch,fine:boolean){
+  let pair=portraits.get(b);
+  if(!pair)portraits.set(b,pair={});
+  if(fine)return pair.near??=decode(near);
+  return pair.middle??=decode(middle);
+}
 
 /** The HM08 head in camp.glb has a continuous neck. Preserve the UV seams and
  * authored normals. Blend below the chin to the torso's frame before batching. */
@@ -25,7 +34,7 @@ export function campPortrait(b:Batch,f:Pick<Figure,'id'|'years'|'dress'|'holds'>
   const cheek=.017+.053*r()+.033*delicate, chin=.91+.181*r()-.024*delicate+.057*youth;
   const nose=.005*r()-.002+.007*delicate+.005*youth, depth=.97+.06*r();
   const rest=b.frame.clone().invert().multiply(body).multiply(new THREE.Matrix4().makeTranslation(0,1.585,-.012));
-  const {count,raw,vertex,indices}=levels[fine?1:0];
+  const {count,raw,vertex,indices}=portraitFor(b,fine);
   const p=new Float32Array(3*count),n=new Float32Array(3*count),uv=new Float32Array(3*count);
   const tile=delicate>.4?1:old>.24||seed%4===0?2:0;
   const lid=.0155*length, t=new THREE.Vector3();

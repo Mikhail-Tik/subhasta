@@ -1,4 +1,4 @@
-import { landings } from './shoal';
+import { landingPoints } from './shoal';
 import { firstDip,ownBreath } from './rite';
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
@@ -395,6 +395,7 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
         plumes[i++]!.set(x,z,t-at,strength*smooth(1.5,1,t-at));
       }
       if(!entered && t>48){
+        const landings=landingPoints();
         for(let n=landings.length-1;n>=0 && i<5;n--){
           const f=landings[n]!,age=t-f.at;
           if(age<0 || f.y>-.08)continue;

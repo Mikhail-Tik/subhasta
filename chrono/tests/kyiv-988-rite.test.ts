@@ -1,4 +1,4 @@
-import { landings,reunion } from '../src/field3d/room/confluence/shoal';
+import { landingPoints,reunion } from '../src/field3d/room/confluence/shoal';
 import { describe, expect, it } from 'vitest';
 import { kyiv988 as scene } from '../src/data/eras/timemachine/kyiv-988';
 import { firstDip, finishAt, moment, ownBreath } from '../src/field3d/room/confluence/rite';
@@ -100,6 +100,9 @@ describe('K-1 · встреча на берегу',()=>{
     }
     expect(flight).toBe(0);
     expect(slip).toBeLessThan(.0001);
+    const landings=landingPoints();
+    expect(landingPoints()).toBe(landings);
+    expect(landings).toHaveLength(26);
     expect(landings.filter(f=>f.y>-.08).length).toBeGreaterThan(2);
     for(const [i,p] of landings.entries()){
       const foot=reunion(p.at,true)[i%2===0?'left':'right'];

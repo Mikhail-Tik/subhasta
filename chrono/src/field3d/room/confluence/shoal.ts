@@ -29,7 +29,11 @@ export function stepOnBed(s:number,k:number){
     y:a.y+(b.y-a.y)*u+air*(.081+.018*cos(.77*n)),
     air,roll:air*(.34-.55*u)};
 }
-export const landings=Array.from({length:26},(_,i)=>{
+// Do not solve the footsteps while importing the room engine. The river,
+// impressions and sound all get the same table when the bank is built.
+let steps:ReturnType<typeof contacts>|undefined;
+export function landingPoints(){return steps??=contacts();}
+const contacts=()=>Array.from({length:26},(_,i)=>{
   const s=(i+.964)*pace;
   let a=48.4,b=62.4;
   for(let j=0;j<23;j++){

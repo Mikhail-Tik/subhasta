@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { childBed,silt } from './ground';
-import { landings } from './shoal';
+import { landingPoints } from './shoal';
 
 // The same contact points drive the legs, splashes and damp impressions.
 // Each mark pools around the ball of the foot and barely wets the arch.
@@ -18,7 +18,7 @@ export function wetTrail(parent:THREE.Group){
       indices.push(a,a+1,a+3,a+1,a+4,a+3);
     }
   };
-  for(const [j,f] of landings.entries()){
+  for(const [j,f] of landingPoints().entries()){
     if(f.y<-.076)continue;
     const k=j%2===0?1:-1;
     dab(f.x+.018,f.z,.052,.041);
