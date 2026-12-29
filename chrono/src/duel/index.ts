@@ -2,6 +2,7 @@ import * as T from 'three';
 import { Walker, type Beat, type Step } from './gait';
 import { Ground } from './ground';
 import { files, type Who } from './load';
+import { Living, wardrobe } from './living';
 import { COAT, matter, shared, skyline } from './matter';
 import { Me } from './me';
 import { joining, Man, measuring, onPlace, reached, stones, treading, type Stage } from './men';
@@ -40,7 +41,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   Object.assign(fill.style, { width: '0', height: '100%', background: 'rgba(224,140,96,.8)', transition: 'width .4s' });
   host.append(bar);
 
-  const f = await files(renderer, (share) => { fill.style.width = `${share * 100}%`; });
+  const [f, clothes] = await Promise.all([files(renderer, (share) => { fill.style.width = `${share * 100}%`; }), wardrobe()]);
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 16 / 9, .06, 1200), lens = picture(renderer), ground = new Ground(f), s = shared(ground.trace), P = f.place.people;
   const walker = (who: 'dantes' | 'darchiac'): Walker => new Walker(P[who].joints!, P[who].way, P[who].sole!), feet = { dantes: walker('dantes'), darchiac: walker('darchiac'), me: new Walker(f.place.own.joints, 0, f.place.own.sole) };
   for (const k of ['dantes', 'darchiac', 'me'] as const) { s.men[k].bones.value = feet[k].bones; s.men[k].legs.value = feet[k].legs; s.men[k].feet.value = feet[k].feet; s.men[k].hips.value = feet[k].hips; }
@@ -52,12 +53,12 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   for (const t of f.snow.tiles) { const o = new T.Mesh(t, web); o.renderOrder = -5; scene.add(o); }
   scene.add(skyline(f, s, made));
   let coat: T.Mesh | null = null;
-  const clad = { dantes: [] as T.Mesh[], darchiac: [] as T.Mesh[] }, seenBy = new T.Frustum(), about = new T.Sphere(new T.Vector3(), 1.45), M4 = new T.Matrix4();
+  const seenBy = new T.Frustum(), about = new T.Sphere(new T.Vector3(), 1.45), M4 = new T.Matrix4();
   for (const p of f.parts) {
-    if (p.kind === 'own') continue;
+    if (p.kind === 'own' || /^(dantes|darchiac)/.test(p.name)) continue;                                                     // the two are on the living body (living.ts)
     const o = new T.Mesh(p.geometry, p.kind === 'solid' ? m.solid(p) : p.kind === 'hair' || p.kind === 'eye' ? m.hair(p) : m.wood(p));
     o.name = p.name; o.renderOrder = p.kind === 'needles' ? 2 : p.kind === 'bark' ? 1 : 0;
-    if (p.bones !== undefined || p.who === 'dantes' || p.who === 'darchiac') { o.frustumCulled = false; const w = p.who ?? p.name; if (w === 'dantes' || w === 'darchiac') clad[w].push(o); }
+    if (p.bones !== undefined) o.frustumCulled = false;
     if (p.name === 'greatcoat') coat = o;
     scene.add(o);
   }
@@ -71,6 +72,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   men.dantes.other = men.darchiac; men.darchiac.other = men.dantes; men.darchiac.hatted = true;
   feet.dantes.manner = { swing: .85, lean: 1, seed: 3 }; feet.darchiac.manner = { swing: 1.1, lean: 1.15, seed: 8 };
   for (const w of ['dantes', 'darchiac'] as const) feet[w].eyes = new T.Vector3(...P[w].eyes as [number, number, number]);
+  const living = new Living(scene, clothes);
   /* who goes round what */
   const trunks = f.parts.filter((p) => p.kind === 'bark' && p.at && p.name !== 'road').map((p) => ({ x: p.at![0]!, z: p.at![2]!, r: .20 })), far = onPlace(10.2, .78);
   const fixed = stones(trunks, [2.72, -5.45], () => stage.me.off, { x: COAT.x + .06, z: COAT.y, r: .62 }, { x: far[0], z: far[1], r: .42 });
@@ -187,12 +189,12 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     const said = t - saidAt; line.style.opacity = String(said < 0 || said > 6.5 ? 0 : slow ? Math.min(1, said / 1.2, (6.5 - said) / 1.2) : said < 5.3 ? 1 : 0);
     air.follow(t, s.gust.value, look.yaw, me.cold);
   };
-  const coarse = f.parts.filter((p) => p.lists);
+  const coarse = f.parts.filter((p) => p.lists && !/^(dantes|darchiac)/.test(p.name));
   /** those who walk are drawn only where they can be seen */
   const draw = (): void => {
     camera.updateMatrixWorld(); seenBy.setFromProjectionMatrix(M4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-    for (const w of ['dantes', 'darchiac'] as const) { about.center.copy(feet[w].hips); const on = seenBy.intersectsSphere(about); for (const o of clad[w]) o.visible = on; }
-    for (const p of coarse) { const c = p.name === 'dantes' || p.name === 'darchiac' ? feet[p.name].hips : p.geometry.boundingSphere!.center, r = p.name === 'dantes' || p.name === 'darchiac' ? .9 : p.geometry.boundingSphere!.radius, l = p.lists![camera.position.distanceTo(c) - r > p.lowAt! ? 1 : 0]; if (p.geometry.getIndex() !== l) p.geometry.setIndex(l); }
+    living.show(men, stage.time, camera.position, (hips) => { about.center.copy(hips); return seenBy.intersectsSphere(about); });
+    for (const p of coarse) { const c = p.geometry.boundingSphere!.center, r = p.geometry.boundingSphere!.radius, l = p.lists![camera.position.distanceTo(c) - r > p.lowAt! ? 1 : 0]; if (p.geometry.getIndex() !== l) p.geometry.setIndex(l); }
     lens.draw(scene, camera);
   };
   const show = (): void => { draw(); if (!seen) { seen = true; bar.remove(); canvas.style.opacity = '1'; } };

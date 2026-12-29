@@ -87,6 +87,12 @@ describe('the duel, ten minutes to five', () => {
     for (let t = 0; t < 14; t += 1 / 60) { s.go(t, 0, -1, Math.PI); w.landed(t, (_, q) => g.press(q.to.x, q.to.z, q.to.yaw, q.to.deep)); const now = pose(t); now.forEach((f, i) => { if (f.w < .004 && last[i]!.w < .004) slid = Math.max(slid, Math.hypot(f.x - last[i]!.x, f.z - last[i]!.z)); }); last = now; }
     expect(s.here.z).toBeLessThan(z - 5); expect(slid).toBeLessThan(.012);
   });
+  it('goes through whole snow at a man\'s pace: the foot is drawn out, carried over and sinks, never flung', () => {
+    const g = field(), w = new Walker(place.own.joints, 0, place.own.sole), s = new Stride(w, g, 3), [x, z] = onWay(0, 0), foot = (k: number) => ({ x: x + k * .12, z, yaw: Math.PI, ...g.bed(x + k * .12, z, Math.PI) }); w.place(foot(-1), foot(1));
+    let last: { x: number; y: number; z: number }[] | null = null, most = 0, down = 0;
+    for (let i = 0; i < 60 * 10; i++) { const t = i / 60; s.go(t, 0, -1, Math.PI); w.landed(t, (_, q) => g.press(q.to.x, q.to.z, q.to.yaw, q.to.deep)); w.pose(t, [0, 0, 0], { chest: 0, head: 0, up: 0 }); const now = [2, 5].map((k) => w.legs[k]!.clone()); if (last) now.forEach((f, k) => { most = Math.max(most, Math.hypot(f.x - last![k]!.x, f.y - last![k]!.y, f.z - last![k]!.z) * 60); down = Math.max(down, (last![k]!.y - f.y) * 60); }); last = now; }
+    expect(most).toBeLessThan(3); expect(down).toBeLessThan(2.4); expect((z - s.here.z) / 10).toBeGreaterThan(.38);        // metres a second; it was 5.5
+  });
   it('carries his head evenly: from the first step to a stop and a turn the eyes never jump', () => {
     const g = field(), w = new Walker(place.own.joints, 0, place.own.sole), s = new Stride(w, g, 5), [x, z] = onWay(0, 0), foot = (k: number) => ({ x: x + k * .12, z, yaw: Math.PI, ...g.bed(x + k * .12, z, Math.PI) }); w.place(foot(-1), foot(1));
     const neck = [] as { x: number; y: number; z: number }[]; let worst = 0;

@@ -15,7 +15,7 @@ export class Stride {
   private rand(k: number): number { const x = Math.sin((this.n + 1) * 12.9898 + this.seed * 78.233 + k * 37.7) * 43758.5453; return x - Math.floor(x); }
   get here(): { x: number; z: number; yaw: number } { const { L, R } = this.w.stand; return { x: (L.x + R.x) / 2, z: (L.z + R.z) / 2, yaw: this.w.way + (L.yaw + R.yaw) / 2 }; }
   /** the last foot has come down, or is coming */
-  ready(t: number): boolean { const s = this.w.steps[this.w.steps.length - 1]; return !s || t >= s.at + s.long * .84; }
+  ready(t: number): boolean { const s = this.w.steps[this.w.steps.length - 1]; return !s || t >= s.at + s.long * .76; }
 
   /** go on in a direction (page, unit) while facing `face`; false when something is in the way */
   go(t: number, dx: number, dz: number, face: number, long = 1): boolean {
@@ -40,8 +40,8 @@ export class Stride {
   set(t: number, left: boolean, x: number, z: number, face: number, len = .4): void {
     const last = this.w.steps[this.w.steps.length - 1], from = this.w.stand[left ? 'L' : 'R'], side = left ? 1 : -1;
     const yaw = from.yaw + wrap(face - this.w.way + side * (.10 + .08 * (this.rand(3) - .5)) - from.yaw), bed = this.g.bed(x, z, yaw + this.w.way);
-    const deep = Math.min(1, Math.max(from.deep, bed.deep) / .26), long = (.60 + .50 * deep) * (.94 + .12 * this.rand(4)) * (.8 + .2 * Math.min(1, len / .4));
-    const at = Math.max(t, last ? last.at + last.long * (.80 + .10 * deep) : t);
+    const deep = Math.min(1, Math.max(from.deep, bed.deep) / .26), long = (.70 + .66 * deep) * (.94 + .12 * this.rand(4)) * (.8 + .2 * Math.min(1, len / .4));
+    const at = Math.max(t, last ? last.at + last.long * (.79 + .01 * deep) : t);
     this.w.step(at, long, left, { x, z, yaw, ...bed }, .065 + .015 * deep + .03 * this.rand(5), .45 + .35 * deep + .2 * this.rand(6), t);
     this.n++; this.taken++;
   }

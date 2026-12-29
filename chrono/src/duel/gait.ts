@@ -22,17 +22,20 @@ export interface Look { chest: number; head: number; up: number }
     from the pit of the throat), which way the fingers and the palm look there, how far the elbow stands out; k 0…1 how much */
 export interface Reach { of: 'head' | 'chest'; at: readonly [number, number, number]; fingers: readonly [number, number, number]; palm: readonly [number, number, number]; out: number; k: number }
 
-/** a boot in deep snow: the heel peels, it holds, comes away at once, goes over, is stamped down and sinks. u 0…1 -> how far over, how high, the toe's dip */
-export function boot(u: number): { over: number; high: number; dip: number; sink: number } {
-  const free = sm(.26, .46, u), down = u < .60 ? 0 : Math.min(1, (u - .60) / .13);
+/** a boot on its way, u 0…1 -> how far over, how high, the toe's dip. `r`: 0 on a trodden way, 1 to the knee in whole snow. There it is no swing:
+    the heel peels, the snow holds it, it is drawn out slowly, carried over at a man's pace for such snow, breaks the crust and goes on sinking,
+    slower and slower as the snow under it packs */
+export function boot(u: number, r = 1): { over: number; high: number; dip: number } {
+  const free = sm(.26 - .06 * r, .46 + .02 * r, u), x = Math.min(1, Math.max(0, (u - .60 - .02 * r) / (.13 + .13 * r))), fall = r * x ** 1.5 * (2.5 - 1.5 * x) + (1 - r) * x * x;
   return {
-    over: sm(.30, .66, u),
-    high: Math.max(0, .10 * sm(.05, .27, u) + .90 * free - down * down),
-    dip: 26 * sm(.02, .24, u) * (1 - sm(.36, .52, u)) - 9 * sm(.44, .58, u) * (1 - sm(.62, .72, u)),
-    sink: sm(.70, .82, u),
+    over: sm(.20 + .04 * r, .72, u),
+    high: Math.max(0, .10 * sm(.05, .27, u) + .90 * free - fall),
+    dip: 26 * sm(.02, .24, u) * (1 - sm(.36, .54, u)) - 9 * sm(.46, .60, u) * (1 - sm(.64, .74, u)),
   };
 }
-export const HIT = .725;                                              // when in a step the sole meets its bed
+const rough = (s: Step): number => sm(.05, .25, Math.max(s.from.deep, s.to.deep));
+/** when in a step the sole meets its bed: in whole snow it is a while before it stands */
+export const hitOf = (s: Step): number => .725 + .075 * rough(s);
 
 /** two bones from a to b with the joint bent towards `pole` */
 export function bend(a: T.Vector3, b: T.Vector3, l1: number, l2: number, pole: T.Vector3): T.Vector3 {
@@ -101,18 +104,18 @@ export class Walker {
     for (const s of this.steps) { if (s.left !== left) continue; if (t < s.at) break; if (t < s.at + s.long) on = s; else on = null; p = s.to; }
     const v = (q: Foot): T.Vector3 => new T.Vector3(q.x, q.y + this.sole, q.z);
     if (!on) return { at: v(p), yaw: p.yaw, dip: 0, up: 0, bed: p.y + this.sole };
-    const u = (t - on.at) / on.long, b = boot(u), rough = sm(.05, .25, Math.max(on.from.deep, on.to.deep)), a = v(on.from), c = v(on.to);
+    const u = (t - on.at) / on.long, r = rough(on), b = boot(u, r), a = v(on.from), c = v(on.to);
     const out = this.spare ? sm(.02, .30, Math.hypot(on.to.x - on.from.x, on.to.z - on.from.z)) * .75 + .25 : 1;        // to stamp again in his own hole he need not lift the boot out of it
-    const low = this.spare ? .80 : 1, top = Math.max(a.y + on.from.deep * out * low, c.y + on.to.deep * out * low) + on.lift * (1 - .35 * rough), k = b.high;
+    const low = this.spare ? .80 : 1, top = Math.max(a.y + on.from.deep * out * low, c.y + on.to.deep * out * low) + on.lift * (1 - .35 * r), k = b.high;
     const at = a.lerp(c, b.over); at.y = at.y * (1 - k) + Math.max(at.y, top) * k;
     const up = at.y - (on.from.y + (on.to.y - on.from.y) * b.over) - this.sole;
-    return { at, yaw: on.from.yaw + (on.to.yaw - on.from.yaw) * b.over, dip: b.dip * RAD * (.55 + .45 * rough), up, bed: on.from.y + (on.to.y - on.from.y) * sm(.22, 1, u) + this.sole };
+    return { at, yaw: on.from.yaw + (on.to.yaw - on.from.yaw) * b.over, dip: b.dip * RAD * (.55 + .45 * r), up, bed: on.from.y + (on.to.y - on.from.y) * sm(.22, 1, u) + this.sole };
   }
 
   /** when the sole of a step touches: the snow, if it comes down from above it; its bed, if he stamps in his own hole */
   touch(s: Step): number {
     const high = (u: number): number => this.foot(s.left, s.at + s.long * u).at.y - this.sole - s.to.y, line = high(.58) > s.to.deep + .015 ? s.to.deep : .006;
-    let a = .58, b = .80; if (high(a) <= line) return s.at + s.long * HIT;
+    let a = .58, b = .88; if (high(a) <= line) return s.at + s.long * hitOf(s);
     for (let i = 0; i < 12; i++) { const m = (a + b) / 2; if (high(m) > line) a = m; else b = m; }
     return s.at + s.long * b;
   }
@@ -131,7 +134,7 @@ export class Walker {
       load += deep * begin(-.25 * s.long, .05 * s.long, .22) * (1 - sm(.26, .42, u)); pull += deep * sm(.08, .27, u) * (1 - sm(.28, .44, u));
       deep_ += (Math.max(s.from.deep, s.to.deep) - deep_) * begin(-.2, .5, .6);
       busy = Math.max(busy, begin(-.5 * s.long, .1 * s.long, .35) * (1 - sm(1., 1.7, u)));
-      const hit = t - (s.at + s.long * (HIT + .005));
+      const hit = t - (s.at + s.long * (hitOf(s) + .005));
       if (hit > 0 && hit < 1.6) jolt += s.hard * Math.exp(-hit * 6.5) * Math.cos(hit * 15) * sm(0, this.spare ? .06 : .13, hit);
     }
     return { side, load, jolt, pull, busy, deep: deep_ };
@@ -236,9 +239,9 @@ export class Walker {
     return { yaw: p.yaw, neck, wrist, load: p.w.load, pull: p.w.pull, jolt: p.w.jolt, side };
   }
 
-  private beat(s: Step, stamp: boolean): Beat { const q = stamp ? s.to : s.from, yaw = q.yaw + this.way; return { t: s.at + s.long * (stamp ? HIT : .30), x: q.x + Math.sin(yaw) * .055, y: q.y + .02 + (stamp ? 0 : Math.min(.12, q.deep * .5)), z: q.z + Math.cos(yaw) * .055, stamp, hard: s.hard, deep: q.deep, yaw }; }
+  private beat(s: Step, stamp: boolean): Beat { const q = stamp ? s.to : s.from, yaw = q.yaw + this.way; return { t: s.at + s.long * (stamp ? hitOf(s) : .30), x: q.x + Math.sin(yaw) * .055, y: q.y + .02 + (stamp ? 0 : Math.min(.12, q.deep * .5)), z: q.z + Math.cos(yaw) * .055, stamp, hard: s.hard, deep: q.deep, yaw }; }
   /** the stamps and pulls of the last seconds */
   beats(time: number): Beat[] { return this.steps.filter((s) => s.at < time && s.at > time - 4.5).flatMap((s) => [this.beat(s, false), this.beat(s, true)]).filter((b) => b.t <= time && time - b.t < 2.5); }
   /** each sole that has come down since this was last asked, once */
-  landed(time: number, tell: (b: Beat, s: Step) => void): void { while (this.told < this.steps.length) { const s = this.steps[this.told]!; if (s.at + s.long * HIT > time) return; this.told++; tell(this.beat(s, true), s); } }
+  landed(time: number, tell: (b: Beat, s: Step) => void): void { while (this.told < this.steps.length) { const s = this.steps[this.told]!; if (s.at + s.long * hitOf(s) > time) return; this.told++; tell(this.beat(s, true), s); } }
 }
