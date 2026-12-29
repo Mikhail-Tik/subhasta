@@ -32,6 +32,8 @@ import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type He
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
+import { type Banner, madeWay, packColours, partyOf, PARTY_GLSL } from './shared/colours';
+import { bearer, BEARER_VS, blankSheet, CLOTH_FS, clothSheet } from './shared/banner';
 import { ASTRIDE, DOWNED_GLSL, LAIN_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
 import { HIND, STANDING_GLSL } from './shared/standing';
 import { type Down, LOOKS, NEIGHBOUR, PASSES, STARTLE_GLSL } from './shared/startle';
@@ -79,6 +81,8 @@ export interface UnitSpec {
   /** officers on foot drawn with the unit in close order (three to a company: its captain and two file closers); they are
    *  figures over the count of `men` and are shown near the eye only */
   officers?: number;
+  /** L-99: the battalion's colours (shared/colours.ts): their bearers and guards are counted after the officers, over `men` */
+  colours?: readonly Banner[];
   /** a man's step in metres (a horse's: its whole stride, all four feet) */
   stride: number;
 }
@@ -137,6 +141,8 @@ export interface UnitPose {
   bout?: Bout;
   /** L-96: how many of its horses in the ranks have lost their riders (they are counted in `alive`: shared/riderless.ts) */
   riderless?: number;
+  /** L-99: how far behind the front the colours stand (before it below zero), m, how fast they change their place, m/s, and at what pace the whole body goes */
+  colours?: { z: number; v: number; air: number };
   /** L-97: a squadron or a team that stands: the second it came and the second it goes on (shared/standing.ts) */
   stood?: { from: number; to: number };
 }
@@ -164,6 +170,11 @@ export function parted(g: THREE.InstancedBufferGeometry, d: 'hero' | 'near' | 'f
 }
 /* a gun with its limber, and its team: each turns as one body */
 const rigid = (s: UnitSpec): boolean => s.kind === 'gun' || !!s.team;
+
+/* L-99: over `men` — the officers and sergeants, six to a company, then who stands with the colours */
+const extrasOf = (s: UnitSpec): number => (s.officers ?? 0) + partyOf(s.colours);
+const extraKind = (s: UnitSpec, k: number): number => { const j = k - (s.officers ?? 0); return j < 0 ? (k % 6 < 3 ? 3 : 4) : j < s.colours!.length ? 5 : 4; };
+const FLAGS = 'colours';
 
 const COLS = 10;
 /** within this of the eye a part's place among the houses is reckoned at once, m (L-75) */
@@ -204,6 +215,7 @@ uniform float uTime;
 vec4 U(int col, int row) { return texelFetch(uUnits, ivec2(col, row), 0); }
 /* an instance's fourth number: its kind (0 a man, 1 a horse, 2 a gun, 3 an officer, 4 a sergeant) and, in tens, its share in a
    change of detail (0 none; 1 the hero fading out, 2 the near figure fading in; 3 the near fading out, 4 the simplified in) */
+/* … 5: who carries a colour (L-99) */
 float slotKind(vec4 s) { return mod(s.w + 0.01, 10.0) - 0.01; }
 float slotCode(vec4 s) { return floor(s.w / 10.0 + 0.01); }
 /* a horse's own colour: bay, dark bay, chestnut, black, a few greys — which horses stood in which regiment the sources here do not say, so the
@@ -320,15 +332,17 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
   return vec4(gx + o.x + j1 * 0.2, o.y + j2 * 0.2, 0.0, 0.0);
 }
 
-/* the places of a company's officers and sergeants (k of K, six to a company, the first company on the right), by the
+${PARTY_GLSL}/* the places of a company's officers and sergeants (k of K, six to a company, the first company on the right), by the
    Règlement of 1791, p. 8: 0 the captain at the right of his company by the front rank (drawn a short step before it, not in a
    soldier's place); in the rank of file closers, two paces behind the third rank: 1 the lieutenant behind the middle of the
    second section, 2 the sub-lieutenant behind the middle of the first, 3 the sergeant-major behind the right of the second,
    4 the second sergeant behind its left, 5 the third sergeant behind the left of the first. In the attack column the file
    closers one pace behind their division (p. 168); on the road beside the column (ours). w < 0: not shown in this formation */
-vec4 oslot(float form, float k, float K, float alive, vec4 g, vec4 h) {
+vec4 oslot(float form, float k, float K, float alive, vec4 g, vec4 h, float lead) {
   float R = max(g.y, 1.0), sf = g.z, sr = g.w;
-  float C = max(1.0, floor(K / 6.0 + 0.01)), c = min(floor(k / 6.0), C - 1.0), role = k - 6.0 * floor(k / 6.0);
+  float C = max(1.0, floor(K / 6.0 + 0.01));
+  if (k > 6.0 * C - 0.5) return partyPlace(form, k - 6.0 * C, K - 6.0 * C, C, alive, g, h, lead);
+  float c = min(floor(k / 6.0), C - 1.0), role = k - 6.0 * floor(k / 6.0);
   /* along the company from its right edge, in its widths */
   float along = role < 0.5 ? 0.0 : role < 1.5 ? 0.75 : role < 2.5 ? 0.25 : role < 3.5 ? 0.5 : role < 4.5 ? 1.0 : 0.5;
   float inward = role < 2.5 ? 0.0 : role < 3.5 ? 0.5 : -0.5;
@@ -463,8 +477,11 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   float n = aSlot.y, seed = aSlot.z;
   own = 0.0; moving = 0.0;
   bool off = slotKind(aSlot) > 2.5;
+  /* L-99: how many stand with the colours, and where */
+  vec4 u9 = U(9, row); float party = u6.y - 6.0 * floor(u6.y / 6.0 + 0.01);
+  bool withColours = off && -n - 1.0 > u6.y - party - 0.5;
   if (off ? -n - 1.0 > u6.y - 0.5 || u3.z < 0.5 : n > u3.z - 0.5) return false;
-  vec4 a = off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u0.w, n, seed, u3.z, u1, u4);
+  vec4 a = off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u0.w, n, seed, u3.z, u1, u4);
   if (a.w < -0.5) return false;
   float both = U(7, row).w;
   vec4 st = both != 0.0 ? stray(u0.w, off ? 0.0 : n, u3.z, seed, u0.w > 3.5 ? 0.0 : float(row), a.xy, both) : vec4(0.0);
@@ -476,6 +493,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (onA) a.xyz += st.xyz;
   vec3 wa = onA ? onWay(u7, u0.w, n, a, u1, u4, rigid, deck) : vec3(0.0);
   if (flipA && !off) a.x = mirrored(u0.w, n, a.x, u1, u4);
+  if (!withColours && party > 0.5 && !onA) a.x = madeWay(u0.w, a.xy, u3.z, u1, u4, party, u9.z);
   /* the passage of lines: where he goes while a way is open through his body (drill.ts gateOf(), the same reckoning) */
   vec4 gate = u3.y <= 0.0 && u6.w > 1.5 && !onA ? gateOf(u5, u6.w, a.xy, u0.w, u3.z, seed, u6.z > 3.5, u1, u4) : vec4(0.0);
   /* by his steady place: a man who sways in his rank does not change his file at the corner of a house */
@@ -503,13 +521,14 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     }
   }
   if (u3.y > 0.0) {
-    vec4 b = off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u3.x, n, seed, u3.z, u1, u4);
+    vec4 b = off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u3.x, n, seed, u3.z, u1, u4);
     if (b.w < -0.5) return false;
     vec4 sb = both != 0.0 ? stray(u3.x, off ? 0.0 : n, u3.z, seed, u3.x > 3.5 ? 0.0 : float(row), b.xy, both) : vec4(0.0);
     gAlone = mix(gAlone, sb.w, u3.y);
     if (onB) b.xyz += sb.xyz;
     vec3 wb = onB ? onWay(u7, u3.x, n, b, u1, u4, rigid, none) : vec3(0.0);
     if (flipB && !off) b.x = mirrored(u3.x, n, b.x, u1, u4);
+    if (!withColours && party > 0.5 && !onB) b.x = madeWay(u3.x, b.xy, u3.z, u1, u4, party, u9.z);
     if (!onB) { rb = aroundOf(u8.y, u3.x, b.xy); b.xyz += sb.xyz; b.y += rb.x; }
     gBack = mix(ra.x, rb.x, u3.y);
     vec2 pb = onB ? wb.xy - u0.xy : u5.yz + r2(b.xy, u5.x);
@@ -590,6 +609,8 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
       if (w > 0.0 && w < 1.0) { moving = 1.0; float yd = atan(sd.x, -sd.y); yaw = mixA(yaw, yd, min(1.0, min(w, 1.0 - w) * 8.0)); }
     }
   }
+  /* the colours go to another place in the battalion: they walk there, whatever it does */
+  if (withColours) { own -= u9.z; if (abs(u9.w) > 0.04) moving = 1.0; }
   vec2 xz = u0.xy + p;
   if (uAway.z > 0.0 && slotKind(aSlot) < 0.5 && distance(xz, uAway.xy) < uAway.z) return false;
   at = vec3(xz.x, ground(xz), xz.y);
@@ -627,6 +648,10 @@ void fadeOf(vec4 s, vec3 at) {
 `;
 
 /* ───────── the foot soldier and the gunner ───────── */
+const JOINT_GLSL = /* glsl */ `void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
+void limbZ(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rz(p - pivot, a) + pivot; n = rz(n, a); }
+void limbY(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = ry(p - pivot, a) + pivot; n = ry(n, a); }`;
+
 const FOOT_VS = /* glsl */ `
 ${COMMON}
 ${FADE}
@@ -646,9 +671,7 @@ varying float vTone;
 varying vec4 vWorn;
 varying vec4 vNap;
 
-void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
-void limbZ(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rz(p - pivot, a) + pivot; n = rz(n, a); }
-void limbY(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = ry(p - pivot, a) + pivot; n = ry(n, a); }
+${JOINT_GLSL}
 /* the arm that brings a hand to a point (from the shoulder): the swing forward, the bend of the elbow, which stays behind, and the turn of the
    whole arm — about the line of sight while it hangs (low), about the upright when it reaches forward */
 vec3 armTo(vec3 d, float side, bool low) {
@@ -703,8 +726,7 @@ void arm(inout vec3 p, inout vec3 n, bool fore, bool left, vec3 from, vec3 to, v
   p += to - from;
 }
 
-${STARTLE_GLSL}
-void main() {
+${STARTLE_GLSL}${BEARER_VS.own}void main() {
   vec3 at; float yaw; float rank; float own; float walking;
   bool bare = isBare(aSlot);
   vec4 marks = marksOf(aSlot.z, foughtOf(int(aSlot.x + 0.5)));
@@ -715,9 +737,10 @@ void main() {
   if (gBack > 1.5 && gait > 3.5 && gait < 4.5) gait = 6.0;   // L-75: with a house before him he does not fire
   int b = int(bone + 0.5);
   /* men are not of one height: 1.61 to 1.76 m to the crown */
-  float tall = 0.95 + 0.09 * hash11(seed * 23.7);
+  float build = hash11(seed * 23.7);
+  float tall = 0.95 + 0.09 * smoothstep(0., 1., build);
   vec3 n = normal, p = shaven(position, n, tint.y, seed);
-
+${BEARER_VS.start}
   /* the gait: whether he walks (with his unit, or by himself to a new place), and how */
   bool unitWalks = gait > 0.5 && gait < 3.5;
   bool run = gait > 2.5 && gait < 3.5;
@@ -817,6 +840,27 @@ void main() {
     mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); mq.x += 0.12 * thrust; mq.y = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust);
     if (rank > 0.5) { mq.x += 0.5; mt.y += 0.06; }   // who stands behind holds it up, over his comrades
   }
+  /* Z-7. Rest and the shoulder carry while dressing a halted line. One stable attitude per man in all three meshes.
+     The arm and the stock keep their common grip. Never change a drill,
+     a shot, the pace or the position of either foot. */
+  bool waiting = !goes && (gait < .5 || idle > .5) && !off && gLed < .5;
+  bool carrying = goes && gait < .5 && mp < .5 && !off && gLed < .5;
+  float tired = 0., list = 0.;
+  if (waiting || carrying) {
+    tired = smoothstep(.21, .90, hash11(seed * 32.17));
+    list = (hash11(seed * 39.73)-.5) * .135;
+    if (mp < .5 && !turns) {
+      mq.x += .185*(carry-.5) + .09*tired;
+      mq.y += .115*(build-.5) + .04*list;
+    }
+    if (b == ${B.head}) {
+      vec3 pivot = vec3(0., ${JOINT.neck[1]}, 0.);
+      limb(p,n,pivot,.043 - .226*tired);
+      limbY(p,n,pivot,(hash11(seed * 13.6)-.5)*.41);
+      limbZ(p,n,pivot,(carry-.5)*.17);
+    }
+    lean += .118*tired;
+  }
   float ma = mq.x, mr = mq.y, twist = mq.w;
   /* arms, by what the hands are doing: the swing, the bend, the turn aside */
   float swing = goes ? (fR.x - fL.x) / max(d, 0.1) : 0.0;
@@ -827,10 +871,53 @@ void main() {
   bool lowL = true, lowR = true, lowL0 = true, lowR0 = true;
   armsOf(hd.y, grip, mt, ma, mr, ram, swing, work, toL, toR, aL, aR, lowL, lowR);
   if (turns) armsOf(hd.x, gripA, mt, ma, mr, ram, swing, work, toL, toR, aL0, aR0, lowL0, lowR0);
-  /* the first man of a gun's crew works the rammer with both hands */
-  bool rams = mp > 4.5 && mp < 5.5 && !off && mod(aSlot.y, max(u4.y, 1.0)) < 0.5;
-  vec3 rt = vec3(0.1, 0.24, -0.06); float ra = 0.22 + 0.14 * work;
-  if (rams) { lowL = lowR = false; aR = armTo(rx(vec3(0.0, 0.8, 0.0), -ra) + rt + vec3(0.02, 0.0, 0.0) - toR, 1.0, false); aL = armTo(rx(vec3(0.0, 1.02, 0.0), -ra) + rt - vec3(0.024, 0.0, 0.0) - toL, -1.0, false); }
+  /* L-83. At the gun, a handhold drives both the tool and the two arms.
+     The four posts follow ru-gunners. Which assistants have arrived with
+     charges is a reconstruction. The men waiting do not mime ramming. */
+  bool serving = mp > 4.5 && mp < 5.5 && !off;
+  float post = serving ? mod(aSlot.y, max(u4.y, 1.0)) : -1.;
+  int tool = -1;
+  vec3 anchor = vec3(0.);
+  float angle = 0., size = 1.;
+  if (serving) {
+    vec3 l, r;
+    if (post < .5) {
+      tool = ${B.rammer}; angle = -.24 - .13*work;
+      anchor = vec3(.06, .27, -.07);
+      l = anchor + rx(vec3(-.02,1.02,0.),angle);
+      r = anchor + rx(vec3(.02,.8,0.),angle);
+    } else if (post < 1.5 || (post > 2.5 && post < 3.5)) {
+      tool = ${B.pouch}; size = post < 1.5 ? 1. : .71;
+      anchor = vec3(.055, 1.08 + .035*work, -.25);
+      l = anchor + size*vec3(-.12,-.01,.0);
+      r = anchor + size*vec3(.12,.0,-.02);
+    } else if (post < 2.5) {
+      tool = ${B.linstock}; angle = -.47 - .17*work;
+      anchor = vec3(.06,1.12,-.30);
+      l = anchor + rx(vec3(-.02,.15,0.),angle);
+      r = anchor + rx(vec3(.02,-.11,0.),angle);
+    } else if (post == 5. || post == 7.) {
+      tool = ${B.charge};
+      anchor = vec3(0.,1.10+.042*work,-.258);
+      l = anchor + vec3(-.154,-.036,-.018);
+      r = anchor + vec3(.109,-.061,-.028);
+    } else {
+      aL = vec3(.06,.18,0.);
+      aR = vec3(.08,.23+.26*carry,0.);
+      if (post == 4.) aL = armTo(vec3(-.21,1.,-.13) - toL, -1., true);
+    }
+    if (tool >= 0) {
+      lowL = lowR = false;
+      aL = armTo(l - toL, -1., false);
+      aR = armTo(r - toR,  1., false);
+    }
+  }
+  bool implement = b == ${B.rammer} || b == ${B.pouch} || b == ${B.linstock} || b == ${B.charge};
+  if (implement) {
+    if (tool != b) { gl_Position = vec4(2.,2.,2.,1.); return; }
+    if (tool == ${B.charge}) { p = rz(p,-1.5707963); n = rz(n,-1.5707963); }
+    p = anchor + rx(size*p,angle); n = rx(n,angle);
+  }
   /* an officer: the sword at the carry, its blade against the right shoulder; raised and pointed forward at the charge; the left
      hand by the scabbard (the carriage is ours: the plates and the regulation's pages we hold do not draw it) */
   float sw = 0.36;
@@ -839,7 +926,7 @@ void main() {
     if (run) { aR = vec3(2.05 + 0.12 * sin(ph * 6.2831853), 0.25, 0.0); sw = aR.x + aR.y - PI; } else aR = vec3(0.2, 1.25, 0.0);
     flash = 0.0;
   }
-  /* the wounded man's arm is over the shoulders of the man who leads him, that man's right arm behind his back */
+${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who leads him, that man's right arm behind his back */
   if (gLed > 0.5 && gLed < 1.5) { lowL = false; aL = armTo(vec3(-0.42, 1.47, 0.05) - toL, -1.0, false); }
   else if (gLed > 1.5 && gLed < 2.5) { lowR = true; aR = armTo(vec3(0.34, 1.05, 0.12) - toR, 1.0, true); }
   bool armL = b == ${B.upperArmL} || b == ${B.foreArmL}, armR = b == ${B.upperArmR} || b == ${B.foreArmR};
@@ -870,10 +957,6 @@ void main() {
       p = rz(rx(p, ma), mr) + mt; n = rz(rx(n, ma), mr);
     }
   }
-  /* the rammer: in the hands of the first man of each crew, working with the loading; nobody else carries one */
-  if (b == ${B.rammer}) {
-    if (!rams) p *= 0.0; else { p = rx(p, -ra) + rt; n = rx(n, -ra); }
-  }
   /* the coat's tails swing with the stride */
   if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0));
   /* A glance settles for a moment before the eyes return to the front.
@@ -891,9 +974,10 @@ void main() {
   if (b == ${B.head} && gAlone > 0.35 && goes) limbY(p, n, vec3(0., 1.47, 0.), (hash11(seed * 9.1) < 0.5 ? 1.0 : -1.0) * smoothstep(0.55, 0.85, sin(uTime * 0.5 + seed * 50.0)) * 1.1);
   if (b == ${B.head} && gLed > 0.5 && gLed < 1.5) limb(p, n, vec3(0., 1.47, 0.), -0.3);
   /* the upper body leans over the hips: forward at the run; it rides on the hips */
-  bool upper = b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
+  bool upper = implement || b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
     if (upper) {
+      if (waiting || carrying) limbZ(p,n,vec3(0.,.95,0.),list);
       /* the breath: the chest fills and the shoulders rise a few millimetres */
       if (b == ${B.torso} && p.y > 1.05) p.z *= 1.0 + 0.018 * breath * smoothstep(1.05, 1.3, p.y);
       p.y += 0.0035 * breath * smoothstep(1.0, 1.4, p.y);
@@ -923,7 +1007,7 @@ void main() {
   vWorn = marks; if (gLed > 0.5 && gLed < 1.5 && marks.w < 0.5) vWorn.w = 3.0;
   if (bare && uBare.z < 1.5 && marks.w < 9.5) vWorn.w += 10.0;
   if (vWorn.w > 9.5 && b == ${B.head}) vWorn.z = hash11(seed * 73.7);   // on a bare head: which hair is his
-  fadeOf(aSlot, at);
+${BEARER_VS.hang}  fadeOf(aSlot, at);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 
@@ -1169,6 +1253,7 @@ void main() {
 /* ───────── the fallen: where each man went down, falling in under a second, then lying there ───────── */
 const FALLEN_VS = /* glsl */ `
 ${COMMON}
+${JOINT_GLSL}
 varying float vFade;
 varying float vFadeMode;
 attribute float bone;
@@ -1201,25 +1286,67 @@ void main() {
     if (!downed(p, n, b, part, position, seed, age, aWho.w, mod(aWho.y, 2.0), air)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     if (b == ${ASTRIDE} || reinEnd(b, part)) b = ${B.body};
   } else {
+    /* No working hands here. Lay the existing staff beside the fallen gunner. */
+    if (b == ${B.pouch} || b == ${B.charge} || b == ${B.linstock}) { gl_Position = vec4(2.,2.,2.,1.); return; }
+    if (b == ${B.rammer}) { p = vec3(-.43+p.x, .045-p.z, p.y-.65); n = vec3(n.x,-n.z,n.y); }
     /* the musket falls from his hands and lies beside him */
-    if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
-    else if (b == ${B.musket}) { float dir = aWho.y > 0.5 ? -1.0 : 1.0; p = vec3(0.4 + p.x, 0.03 + p.z * 0.4, dir * (p.y - 0.25)); n = vec3(n.x, n.z, n.y); }
+    else if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
+    else if (b == ${B.musket}) {
+      float dir = aWho.y > 0.5 ? -1.0 : 1.0; float slip = .09 + .16*hash11(seed*14.);
+      p = vec3(.53, .024, 0.) + ry(vec3(p.x, p.z*.4, dir * (p.y - .25)), -dir*slip);
+      n = ry(vec3(n.x, n.z, n.y), -dir*slip);
+    }
     else {
-      float spread = (hash11(seed * 3.3) - 0.2) * fall;
-      if (b == ${B.upperArmL} || b == ${B.foreArmL}) { p = rz(p - vec3(${JOINT.shoulderL[0]}, ${JOINT.shoulderL[1]}, 0.0), -spread * 1.4) + vec3(${JOINT.shoulderL[0]}, ${JOINT.shoulderL[1]}, 0.0); n = rz(n, -spread * 1.4); }
-      if (b == ${B.upperArmR} || b == ${B.foreArmR}) { p = rz(p - vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0), spread * 1.1) + vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0); n = rz(n, spread * 1.1); }
-      if (b == ${B.thighL} || b == ${B.shinL} || b == ${B.footL}) { p = rz(p - vec3(${JOINT.hipL[0]}, ${JOINT.hipL[1]}, 0.0), -0.15 * fall) + vec3(${JOINT.hipL[0]}, ${JOINT.hipL[1]}, 0.0); }
-      float sgn = aWho.y > 0.5 ? -1.0 : 1.0, a = sgn * 1.5707963 * fall;
-      p = rx(p, a); n = rx(n, a);
-      p.y += (aWho.y > 0.5 ? 0.12 : 0.14) * fall;
+      /* Z-7. Settle on one side, independently of the direction of the fall.
+         Rotate the child at the knee/elbow before moving the whole chain.
+         Never re-seed on a change of distance or on a replay. */
+      bool prone = aWho.y > .5;
+      float side = hash11(seed*7.1) < .5 ? -1. : 1.;
+      float give = .38 + .32*hash11(seed*3.3);
+      bool legL = b == ${B.thighL} || b == ${B.shinL} || b == ${B.footL};
+      bool legR = b == ${B.thighR} || b == ${B.shinR} || b == ${B.footR};
+      bool armL = b == ${B.upperArmL} || b == ${B.foreArmL};
+      bool armR = b == ${B.upperArmR} || b == ${B.foreArmR};
+      if (legL || legR) {
+        float signX = legL ? -1. : 1.;
+        float bend = (signX == side ? give : .09)*fall;
+        vec3 hip = vec3(signX*${JOINT.hipR[0]}, ${JOINT.hipR[1]},0.);
+        vec3 knee = vec3(hip.x, ${JOINT.kneeR[1]},0.);
+        if (b == ${B.footL} || b == ${B.footR})
+          limbY(p,n,vec3(hip.x,${JOINT.ankleR[1]},0.),signX*(prone ? 1.13 : .56)*fall);
+        if (b != ${B.thighL} && b != ${B.thighR}) {
+          limb(p,n,knee,prone ? 0. : -1.96*bend);
+          limbZ(p,n,knee,-signX*bend*(prone ? 1.65 : .75));
+        }
+        limb(p,n,hip,prone ? 0. : bend);
+        limbZ(p,n,hip,signX*(.07*fall + bend*(prone ? 1.19 : .62)));
+      } else if (armL || armR) {
+        float signX = armL ? -1. : 1.;
+        if (b == ${B.foreArmL} || b == ${B.foreArmR}) {
+          vec3 elbow = vec3(signX*${JOINT.elbowR[0]},${JOINT.elbowR[1]},0.);
+          limbZ(p,n,elbow,signX*(signX == side ? .82 : -.35)*fall);
+        }
+        vec3 shoulder = vec3(signX*${JOINT.shoulderR[0]},${JOINT.shoulderR[1]},0.);
+        limbZ(p,n,shoulder,signX*(signX == side ? give : .49)*fall);
+      } else if (b == ${B.head}) {
+        limbY(p,n,vec3(0.,${JOINT.neck[1]},0.),-side*(prone ? 1.19 : .77)*fall);
+      }
+      float lie = (prone ? -1. : 1.) * 1.5707963 * fall;
+      float support = mix(.051,prone ? .12 : .15,smoothstep(.13,.96,p.y));
+      if (armL || armR) support = mix(.065,support,smoothstep(.88,1.41,position.y));
+      p = rx(p,lie); n = rx(n,lie);
+      p.y += support*fall;
     }
   }
-  p *= 0.95 + 0.09 * hash11(seed * 23.7);
+  float build = hash11(seed * 23.7);
+  p *= 0.95 + 0.09 * (aWho.w > .5 ? build : smoothstep(0.,1.,build));
   vec3 w = ry(p, aBody.z);
   if (air > 0.0) { float o = floor(aWho.y * 0.5), a = floor(o / 100.0) * 0.09817477; w.xz += vec2(cos(a), sin(a)) * (o - 100.0 * floor(o / 100.0)) * 0.1 * air; }
   if (aWho.w > 0.5) w.y += ground(aBody.xy + w.xz) - ground(aBody.xy);
   vec2 xz = aBody.xy + w.xz;
-  w = vec3(xz.x, ground(aBody.xy) + w.y, xz.y);
+  // The raised knee keeps its height, heel and sleeve follow the slope.
+  vec2 contact = aWho.w > .5 ? aBody.xy : mix(aBody.xy, xz, fall);
+  w = vec3(xz.x, ground(contact) + w.y, xz.y);
   vN = ry(n, aBody.z);
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = aWho.w < 0.5 || b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
@@ -1258,7 +1385,7 @@ varying float vFlash;
 varying float vTone;
 varying float vFade;
 varying float vFadeMode;
-${napGlsl(B, P)}/* an ordered dither, 4 × 4 */
+${CLOTH_FS.own}${napGlsl(B, P)}/* an ordered dither, 4 × 4 */
 float bayer4(vec2 p) {
   int x = int(mod(p.x, 4.0)), y = int(mod(p.y, 4.0)), i = x + y * 4;
   float m[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
@@ -1282,7 +1409,7 @@ void main() {
   /* cloth is not new: a little wear and dust from man to man */
   base *= vTone;
   vec3 n = normalize(vN);
-${napMain(B, P)}${wornMain(B, P)}  float sun = max(dot(n, uSun), 0.0);
+${napMain(B, P)}${wornMain(B, P)}${CLOTH_FS.dye}  float sun = max(dot(n, uSun), 0.0);
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
   /* sky light all round, the low sun on one side, a little light back from the ground on the shaded side; a soft dark at the
      feet, where the ground and the man's own body shade him */
@@ -1316,7 +1443,7 @@ ${napMain(B, P)}${wornMain(B, P)}  float sun = max(dot(n, uSun), 0.0);
     if (bayer4(gl_FragCoord.xy) > (1.25 - 1.15 * along) * (0.35 + 1.1 * npNoise(vW * grain))) discard;
     col = mix(vec3(1.0, 0.92, 0.72) * 2.0, vec3(1.0, 0.5, 0.16) * 1.5, smoothstep(0.1, 0.8, along));
   }
-  col = inAir(col, vW, d);
+${CLOTH_FS.glow}  col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -1591,6 +1718,7 @@ export class Crowd {
   private readonly byDistance = (a: number, b: number) => this.dist[a]! - this.dist[b]! || a - b;
   private readonly materials: Record<Model, THREE.ShaderMaterial>;
   private readonly fallenMaterial: THREE.ShaderMaterial;
+  private readonly flagMaterial: THREE.ShaderMaterial;
   private readonly spriteGeometry: THREE.InstancedBufferGeometry;
   private readonly blobMaterial: THREE.ShaderMaterial;
   private readonly lainMaterial: THREE.ShaderMaterial;
@@ -1636,7 +1764,7 @@ export class Crowd {
       uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
-      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uLod: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uAway: { value: new THREE.Vector3() },
+      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uLod: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uCloths: { value: blankSheet() }, uAway: { value: new THREE.Vector3() },
       uPass: { value: Array.from({ length: PASSES.count }, () => new THREE.Vector4()) }, uPassWay: { value: Array.from({ length: PASSES.count }, () => new THREE.Vector3()) }, uDown: { value: Array.from({ length: NEIGHBOUR.count }, () => new THREE.Vector3(0, 0, -1)) }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
       ...airUniforms(),
     };
@@ -1645,6 +1773,7 @@ export class Crowd {
     this.materials = { foot: mat(FOOT_VS), horse: mat(HORSE_VS, { NAP_HORSE: '' }), gun: mat(GUN_VS, { NAP_GUN: '' }),
       sprite: new THREE.ShaderMaterial({ vertexShader: SPRITE_VS, fragmentShader: SPRITE_FS, uniforms: this.uniforms, side: THREE.DoubleSide, alphaToCoverage: true }) };
     this.fallenMaterial = mat(FALLEN_VS, { NAP_HORSE: '' });
+    this.flagMaterial = mat(FOOT_VS, { COLOURS: '' });
     this.spriteGeometry = new THREE.InstancedBufferGeometry();
     this.spriteGeometry.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
     this.spriteGeometry.setIndex([0, 1, 2, 0, 2, 3]);
@@ -1688,6 +1817,7 @@ export class Crowd {
     for (const [model, m] of Object.entries(this.materials)) add(m, ['aSlot'], model !== 'sprite');
     add(this.blobMaterial, ['aSlot'], false);
     add(this.fallenMaterial, ['aBody', 'aWho'], true);
+    add(this.flagMaterial, ['aSlot'], true);
     add(this.lainMaterial, ['aBody', 'aWho'], false);
     return out;
   }
@@ -1708,6 +1838,8 @@ export class Crowd {
   add(spec: UnitSpec): number {
     const row = this.units.length;
     if (row >= this.capacity) throw new Error('crowd: no room for another unit');
+    /* L-99: the sheet of what is painted on the colours, for the first who carries one */
+    if (spec.colours?.length && !this.units.some((u) => u.colours?.length)) { (this.uniforms.uCloths!.value as THREE.Texture).dispose(); this.uniforms.uCloths!.value = clothSheet(); }
     this.units.push(spec);
     this.lines.push({ ...spec, crewPerGun: spec.crewPerGun ?? 8 });
     this.poses.push({ x: 0, z: 0, yaw: 0, form: 'line', gait: 'halt', odometer: 0, alive: 1 });
@@ -1758,12 +1890,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     let bk = this.buckets.get(k);
     if (bk) return bk;
     const model: Model = lod === 2 ? 'sprite' : spec.kind === 'gun' ? 'gun' : spec.kind === 'horse' ? 'horse' : 'foot';
-    const geometry = model === 'sprite' ? this.spriteGeometry.clone() as THREE.InstancedBufferGeometry : this.geometryOf(spec, lod as -1 | 0 | 1, key.startsWith('officer:'));
+    const geometry = model === 'sprite' ? this.spriteGeometry.clone() as THREE.InstancedBufferGeometry : key.startsWith(FLAGS) ? bearer(key === FLAGS ? 'mark' : lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', spec.headgear, lod === 1 ? PLAIN : spec.cut ?? PLAIN) : this.geometryOf(spec, lod as -1 | 0 | 1, key.startsWith('officer:'));
     const slots = new THREE.InstancedBufferAttribute(new Float32Array(4 * 1024), 4);
     slots.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('aSlot', slots);
     geometry.instanceCount = 0;
-    const mesh = new THREE.Mesh(geometry, this.materials[model]);
+    const mesh = new THREE.Mesh(geometry, key.startsWith(FLAGS) ? this.flagMaterial : this.materials[model]);
     mesh.frustumCulled = false;
     this.group.add(mesh);
     bk = { key: k, model, lod, dyn, geometry, slots, mesh };
@@ -1820,15 +1952,15 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   private manAt(r: number, n: number, out: Float64Array): boolean {
     const s = this.units[r]!, p = this.poses[r]!, alive = this.alive[r]!;
     const g = this.lines[r]!;
-    const seed = Math.fround(seedOf(r, n < 0 ? 7001 + (-1 - n) : n));
-    const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, s.officers ?? 0, alive, g) : slotOf(form, n, seed, alive, g));
+    const seed = Math.fround(seedOf(r, n < 0 ? 7001 + (-1 - n) : n)), lead = p.colours?.z ?? 0, party = -1 - n >= (s.officers ?? 0) ? 0 : partyOf(s.colours);
+    const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, extrasOf(s), alive, g, lead) : slotOf(form, n, seed, alive, g));
     const a = at(p.form);
     if (!a) return false;
     const w31 = Math.fround(packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last)), { loose, scatter, leave, last } = unpackStray(w31), time = this.uniforms.uTime!.value as number;
     const off = (form: Formation, q: { x: number; z: number }): { x: number; z: number } => (w31 !== 0 ? stray(form, n < 0 ? 0 : n, alive, seed, FORM[form] > 3.5 ? 0 : r, q.x, loose, scatter, time) : NOWHERE);
     const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }) : null;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
-    const ax = p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x;
+    const ax = madeWay(p.form, p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x, a.z, alive, g, wa ? 0 : party, lead);
     const blend = p.formTo ? p.blend ?? 0 : 0, gate = p.gate && !p.formTo && !wa ? gateOf(p.gate, p.form, alive, g, ax, a.z, seed, s.kind === 'horse') : null;
     const rowA = this.around ? this.aroundRow[r * 2]! : 0, rowB = this.around ? this.aroundRow[r * 2 + 1]! : 0, ra = rowA > 0 && !wa ? this.around!.back(rowA, stepOf(p.form), ax, a.z) : 0;
     const lx0 = ax + oa.x + (gate ? gate.x * gate.gone : 0), lz0 = a.z + oa.z + ra + (gate ? gate.z * gate.gone : 0);
@@ -1853,7 +1985,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
         }
         return true;
       }
-      const bX = p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x, ob = off(p.formTo!, b), wb = way && p.onTo ? onWay(way, p.s!, s, p.formTo!, n, { x: b.x + ob.x, z: b.z + ob.z }) : null;
+      const bX = madeWay(p.formTo!, p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x, b.z, alive, g, way && p.onTo ? 0 : party, lead), ob = off(p.formTo!, b), wb = way && p.onTo ? onWay(way, p.s!, s, p.formTo!, n, { x: b.x + ob.x, z: b.z + ob.z }) : null;
       const rb = rowB > 0 && !wb ? this.around!.back(rowB, stepOf(p.formTo!), bX, b.z) : 0;
       const bx = wb ? wb.x : p.x + (p.toX ?? 0) + cb * (bX + ob.x) - sb * (b.z + ob.z + rb), bz = wb ? wb.z : p.z + (p.toZ ?? 0) + sb * (bX + ob.x) + cb * (b.z + ob.z + rb);
       const L = Math.hypot(bx - x, bz - z), T = Math.max(p.span ?? 6, 1), tau = blend * T;
@@ -1921,11 +2053,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 12] = FORM[p.formTo ?? p.form]; d[o + 13] = p.formTo ? p.blend ?? 0 : 0; d[o + 14] = alive; d[o + 15] = p.volley ?? -1e6;
       d[o + 16] = s.columnFiles; d[o + 17] = s.crewPerGun ?? 8; d[o + 18] = s.men; d[o + 19] = (p.free ? 1 : 0) + 0.4 * Math.min(1, Math.max(0, p.fought ?? 0));
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
-      d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0) + (s.lance ? 8 : 0); d[o + 27] = p.flipTo ? 1 : 0;
+      d[o + 24] = p.cycle ?? 0; d[o + 25] = extrasOf(s); d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0) + (s.lance ? 8 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;
       d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
       if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
+      if (s.colours) { d[o + 34] = packColours(s.colours); d[o + 35] = p.colours?.air ?? 0; d[o + 38] = p.colours?.z ?? 0; d[o + 39] = p.colours?.v ?? 0; }
       if (s.kind === 'horse') { d[o + 34] = p.riderless ?? 0; if (p.riderless) d[o + 35] = packSaddles(this.saddlesOf(r)); d[o + 36] = Math.max(-1e6, p.stood?.from ?? 1e6); d[o + 37] = Math.min(1e6, p.stood?.to ?? 1e6); }
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
@@ -2014,9 +2147,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     this.dirty = false;
     const lists = new Map<Bucket, number[]>();
     const blocks: number[] = [];
+    const flags = new Set<Bucket>();
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, lod = this.lodOf[r]!;
       if (!this.shown[r] || lod === -2) continue;
+      /* L-99: the colours are drawn as far as the army is; far off, without the man, who is a point of his rank there */
+      if (s.colours?.length && lod > 0) { const q = this.bucket(lod === 1 ? `${FLAGS}:${s.headgear}` : FLAGS, 1, s); flags.add(q); let l = lists.get(q); if (!l) lists.set(q, (l = [])); l.push(r); }
       if (lod === 3) { blocks.push(r); continue; }
       const bk = this.bucket(this.model(s), lod as 0 | 1 | 2, s);
       let l = lists.get(bk); if (!l) lists.set(bk, (l = [])); l.push(r);
@@ -2026,14 +2162,15 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (bk.dyn) continue;
       const rows = lists.get(bk) ?? [];
       const company = bk.lod === 1 && bk.model === 'foot';
-      const arr = this.room(bk, rows.reduce((n, r) => n + this.units[r]!.men + (company ? this.units[r]!.officers ?? 0 : 0), 0));
+      const arr = this.room(bk, rows.reduce((n, r) => n + (flags.has(bk) ? 2 : this.units[r]!.men + (company ? extrasOf(this.units[r]!) : 0)), 0));
       let i = 0;
       for (const r of rows) {
         const sp = this.units[r]!, kind = sp.kind === 'horse' ? 1 : sp.kind === 'gun' ? 2 : 0;
+        if (flags.has(bk)) { sp.colours!.forEach((_, j) => { const k = (sp.officers ?? 0) + j; arr[i * 4] = r; arr[i * 4 + 1] = -1 - k; arr[i * 4 + 2] = seedOf(r, 7001 + k); arr[i * 4 + 3] = 5; i++; }); continue; }
         /* each man's number and seed: the last numbers are the first places to empty as the unit loses men */
         for (let m = 0; m < sp.men; m++) { arr[i * 4] = r; arr[i * 4 + 1] = m; arr[i * 4 + 2] = seedOf(r, m); arr[i * 4 + 3] = kind; i++; }
         /* the company's officers and sergeants (numbered −1 − k): in the simplified figure, a man's */
-        if (company) for (let k = 0; k < (sp.officers ?? 0); k++) { arr[i * 4] = r; arr[i * 4 + 1] = -1 - k; arr[i * 4 + 2] = seedOf(r, 7001 + k); arr[i * 4 + 3] = k % 6 < 3 ? 3 : 4; i++; }
+        if (company) for (let k = 0; k < extrasOf(sp); k++) { const what = extraKind(sp, k); if (what === 5) continue; arr[i * 4] = r; arr[i * 4 + 1] = -1 - k; arr[i * 4 + 2] = seedOf(r, 7001 + k); arr[i * 4 + 3] = what; i++; }
       }
       this.close(bk, i);
       if (bk.lod === 0) this.drawnStatic.near += i; else if (bk.lod === 1) this.drawnStatic.mid += i; else this.drawnStatic.far += i;
@@ -2055,18 +2192,18 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     this.hadSplit = rows.length > 0;
     /* who: row, number (negative: an officer or sergeant), kind; and how far */
     let n = 0;
-    for (const r of rows) n += this.alive[r]! + (this.units[r]!.kind === 'foot' ? this.units[r]!.officers ?? 0 : 0);
+    for (const r of rows) n += this.alive[r]! + (this.units[r]!.kind === 'foot' ? extrasOf(this.units[r]!) : 0);
     if (this.sRow.length < n) { const m = Math.ceil(n * 1.5); this.sRow = new Int32Array(m); this.sNum = new Int32Array(m); this.sKind = new Int8Array(m); this.sDist = new Float32Array(m); }
     const xz = this.xz, bins = this.bins;
     bins.fill(0);
     let c = 0;
     for (const r of rows) {
-      const s = this.units[r]!, kind = s.kind === 'horse' ? 1 : 0, alive = this.alive[r]!, K = s.kind === 'foot' ? s.officers ?? 0 : 0;
+      const s = this.units[r]!, kind = s.kind === 'horse' ? 1 : 0, alive = this.alive[r]!, K = s.kind === 'foot' ? extrasOf(s) : 0;
       for (let q = -K; q < alive; q++) {
         const num = q < 0 ? -1 - (K + q) : q;
         if (!this.manAt(r, num, xz)) continue;
         const dd = Math.hypot(xz[0]! - eye.x, this.groundAt(xz[0]!, xz[1]!) - eye.y, xz[1]! - eye.z);
-        this.sRow[c] = r; this.sNum[c] = num; this.sKind[c] = num < 0 ? ((-1 - num) % 6 < 3 ? 3 : 4) : kind; this.sDist[c] = dd;
+        this.sRow[c] = r; this.sNum[c] = num; this.sKind[c] = num < 0 ? extraKind(s, -1 - num) : kind; this.sDist[c] = dd;
         const bi = Math.floor(dd * 2); if (bi < bins.length) bins[bi]!++;
         c++;
       }
@@ -2117,6 +2254,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     };
     const keyOf = (r: number, kind: number, lod: -1 | 0 | 1): Bucket => {
       const s = this.units[r]!;
+      if (kind === 5) return this.bucket(lod < 1 ? `${FLAGS}:${s.headgear}:${cutKey(s.cut ?? PLAIN)}` : `${FLAGS}:${s.headgear}`, lod, s, true);
       if (kind === 3 && lod < 1) return this.bucket(`officer:${s.headgear}:${cutKey(s.cut ?? PLAIN)}`, lod, s, true);
       return this.bucket(this.model(s), lod, s, true);
     };
@@ -2237,7 +2375,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     for (const fb of this.fallenBuckets.values()) fb.geometry.dispose();
     this.around?.dispose(); this.noHouses.dispose();
     for (const m of Object.values(this.materials)) m.dispose();
-    this.fallenMaterial.dispose(); this.lainMaterial.dispose(); this.lain.geometry.dispose();
+    this.fallenMaterial.dispose(); this.flagMaterial.dispose(); (this.uniforms.uCloths!.value as THREE.Texture).dispose(); this.lainMaterial.dispose(); this.lain.geometry.dispose();
     this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();
     this.tex.dispose(); this.palTex.dispose(); this.emptyAir.dispose(); (this.uniforms.uWays!.value as THREE.Texture).dispose();
   }
