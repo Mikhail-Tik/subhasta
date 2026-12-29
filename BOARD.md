@@ -96,10 +96,11 @@
   Вещи, точки, действия, задание и двор остаются. Первый кадр зала: сначала только стол и слова «Сесть за стол».
 
 ### LAB-9 P1 Стекло 1752 года: опыт у горна
-- status: in_progress · сценарий утверждён 25 дек, шаги 1–8
+- status: done · в main, v371; сценарий утверждён 25 дек, все шаги
 - owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-glass`
 - files: `chrono/src/lomonosov/**`, `chrono/tools/lomonosov/**`, `chrono/src/field3d/room/{seat,index}.ts` (место `seat`, второе место у очага), `data/eras/timemachine/lomonosov-1752.ts`, `chrono/tests/lomonosov*.test.ts`, `chrono/src/main.ts` (адрес `#lomonosov-1752`)
 - что: в зале 1752 года у очага зритель сам осаждает медь, плавит её с белой фриттой, льёт каплю и видит, как один металл даёт два цвета, а золото краснеет со второго нагрева.
+- вход: `#lomonosov-1752` или «Встать к огню» в зале 1752 года. Для сцен с двумя делами: `seat.also` в `types/sandbox.ts`.
 
 ### LAB-8 P1 «Сесть за стол»: зал замирает, стол не появляется
 - status: done · 29 дек 2026 · `seat.ts`: зал замирает только после двух вещей: стол загружен и глаз сел (`Promise.all([opened, when])`); owner: Claude, поток «Ломоносов»; спасибо codex-opus за точную причину
