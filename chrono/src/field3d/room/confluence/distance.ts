@@ -14,12 +14,15 @@ function clustered(g:THREE.BufferGeometry, pitch:number, layered:boolean){
     const earlier=grid.get(cell);
     if(earlier===undefined){grid.set(cell,i);ids[i]=i;}else ids[i]=earlier;
   }
-  const out:number[]=[];
+  // At most one distant triangle per source triangle. Avoid growing a
+  // boxed JS array while the two large groups of people are being built.
+  const out=src instanceof Uint16Array?new Uint16Array(src.length):new Uint32Array(src.length);
+  let used=0;
   for(let i=0;i<src.length;i+=3){
     const a=ids[src[i]!]!,b=ids[src[i+1]!]!,c=ids[src[i+2]!]!;
-    if(a!==b && b!==c && a!==c)out.push(a,b,c);
+    if(a!==b && b!==c && a!==c){out[used++]=a;out[used++]=b;out[used++]=c;}
   }
-  return out;
+  return out.subarray(0,used);
 }
 
 function terrain(){
@@ -36,18 +39,21 @@ export function economy(mesh:THREE.Mesh,spacing:number,far:(p:THREE.Vector3)=>bo
   if(!geometry.index || geometry.groups.length || geometry.userData.lod)return;
   const full=geometry.index.array;
   const simple=spacing===0?terrain():clustered(geometry,spacing,true);
-  if(!simple.length || simple.length>full.length*.95)return;
+  // The draw callback needs only the two counts. Keeping either source
+  // array alive alongside the combined GPU index would retain a duplicate.
+  const nearCount=full.length,farCount=simple.length;
+  if(!farCount || farCount>nearCount*.95)return;
   const Type=full instanceof Uint16Array?Uint16Array:Uint32Array;
-  const all=new Type(full.length+simple.length);
-  all.set(full);all.set(simple,full.length);
+  const all=new Type(nearCount+farCount);
+  all.set(full);all.set(simple,nearCount);
   geometry.setIndex(new THREE.BufferAttribute(all,1));
-  geometry.setDrawRange(0,full.length);
-  geometry.userData.lod=[full.length/3,simple.length/3];
+  geometry.setDrawRange(0,nearCount);
+  geometry.userData.lod=[nearCount/3,farCount/3];
   const draw=mesh.onBeforeRender;
   mesh.onBeforeRender=function(renderer,scene,camera,g,material,group){
     draw.call(this,renderer,scene,camera,g,material,group);
     const cheap=!!renderer.getRenderTarget()||far(camera.position);
-    g.setDrawRange(cheap?full.length:0,cheap?simple.length:full.length);
+    g.setDrawRange(cheap?nearCount:0,cheap?farCount:nearCount);
   };
 }
 

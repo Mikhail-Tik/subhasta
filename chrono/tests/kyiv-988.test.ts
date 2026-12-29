@@ -4,6 +4,7 @@ import { kyiv988 as scene } from '../src/data/eras/timemachine/kyiv-988';
 import { faceFor as sharedFace } from '../src/field3d/room/people';
 import { bathers, faceFor, staged, witnesses } from '../src/field3d/room/confluence/bathers';
 import { heightAt, descent, offRoad } from '../src/field3d/room/confluence/ridge';
+import { economy } from '../src/field3d/room/confluence/distance';
 import { wakes } from '../src/field3d/room/confluence/river';
 import { contacts, riverBed, silt } from '../src/field3d/room/confluence/ground';
 import { bank } from '../src/field3d/room/confluence/bank';
@@ -199,5 +200,34 @@ describe('K-1, descent and arrival',()=>{
       const x=z<5?14+(z+6)*2/11:16-(z-5)*2/9;
       expect(bed(x,z)).toBeCloseTo(-1,3);
     }
+  });
+});
+
+describe('K-1, indices for the bank and its reflection',()=>{
+  it.each([4,65536])('keeps both passes and the last vertex at index %i',last=>{
+    const g=new THREE.BufferGeometry();
+    const p=new THREE.BufferAttribute(new Float32Array((last+1)*3),3);
+    p.setXYZ(1,.001,0,0); // Same distant cell as 0
+    p.setXYZ(2,0,1,0);
+    p.setXYZ(3,1,0,0);
+    p.setXYZ(last,1,1,0);
+    g.setAttribute('position',p);
+    const full=[0,1,2,1,3,2,2,3,last];
+    g.setIndex(full);
+    const mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial());
+    economy(mesh,.02,eye=>eye.z>10);
+    expect(Array.from(g.index!.array)).toEqual([...full,0,3,2,2,3,last]);
+    expect(g.drawRange).toEqual({start:0,count:9});
+    const camera=new THREE.Camera(),scene=new THREE.Scene();
+    function pass(z:number,mirror:boolean){
+      camera.position.z=z;
+      const renderer={getRenderTarget:()=>mirror?{}:null} as THREE.WebGLRenderer;
+      mesh.onBeforeRender(renderer,scene,camera,g,mesh.material,new THREE.Group());
+      return {...g.drawRange};
+    }
+    expect(pass(12,false)).toEqual({start:9,count:6});
+    expect(pass(1,true)).toEqual({start:9,count:6});
+    expect(pass(1,false)).toEqual({start:0,count:9});
+    mesh.material.dispose();g.dispose();
   });
 });

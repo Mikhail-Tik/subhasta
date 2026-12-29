@@ -107,10 +107,19 @@ export function confluence(data: RoomScene) {
           if(m instanceof THREE.ShaderMaterial)for(const u of Object.values(m.uniforms))collect(u.value);
         }
       });
+      // The first shadow, mirror and view otherwise trigger lazy scans of
+      // hundreds of thousands of positions. Compute the same Three bounds
+      // after the final tailoring, interleaved with preparation of the maps.
+      const bounds=new Set<THREE.BufferGeometry>();
+      group.traverseVisible(o=>{
+        if(o instanceof THREE.Mesh && o.frustumCulled && !o.geometry.boundingSphere &&
+          o.geometry.getAttribute('position')?.count>10000)bounds.add(o.geometry);
+      });
       let start=performance.now();
-      for(const map of maps){
+      for(const item of [...maps,...bounds]){
         if(signal.aborted)return;
-        renderer.initTexture(map);
+        if(item instanceof THREE.Texture)renderer.initTexture(item);
+        else item.computeBoundingSphere();
         if(performance.now()-start>3){
           await new Promise(resolve=>setTimeout(resolve,0));
           start=performance.now();

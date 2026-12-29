@@ -394,9 +394,10 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
   for(const {f,to} of spans){
     const a=(f.turn??0)*Math.PI/180;
     const origin=firstDip[f.id]??(f.id==='mother'?-1:f.holds?-2:f.id==='waiting'?-4:f.id==='watcher'?-5:-3);
+    const dx=-sin(a),dz=-cos(a);
     for(;i<to;i++){
       motion[i*4]=f.at[0];motion[i*4+1]=f.at[1];motion[i*4+2]=f.height??1.68;motion[i*4+3]=origin;
-      facing[i*2]=-sin(a);facing[i*2+1]=-cos(a);
+      facing[i*2]=dx;facing[i*2+1]=dz;
     }
   }
   mesh.geometry.setAttribute('ritePose',new THREE.BufferAttribute(motion,4));

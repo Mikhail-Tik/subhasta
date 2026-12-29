@@ -53,7 +53,7 @@ export class Batch {
       if (tint) this.rgb.push(c.r * tint.getX(i), c.g * tint.getY(i), c.b * tint.getZ(i));
       else this.rgb.push(c.r, c.g, c.b);
       if (this.sway[1]) {
-        this.motion.push(...this.sway);
+        this.motion.push(this.sway[0],this.sway[1],this.sway[2]);
         this.joints.push(this.neck?.x ?? 0,this.neck?.y ?? -10,this.neck?.z ?? 0,this.eye);
       }
     }
