@@ -37,7 +37,7 @@ const WORDS: Record<number, readonly string[]> = {
 const TALL = PHIAL.outer[PHIAL.outer.length - 1]![1], MOUTH = .0172, WAIST = .040, ROUND = .0346;
 const BLUE = [.60, .19, .035] as const, DEEP = [1.9, .95, .12] as const, GREEN = [.16, .03, .09] as const, CRIMSON = [.10, 1.45, .62] as const;
 /** the blue sediment of the school book; the greener one with ammonia */
-const MUD = { hydroxide: V(.36, .66, .86), basic: V(.42, .68, .74) };
+const MUD = { hydroxide: V(.16, .47, .80), basic: V(.24, .55, .66) };
 /** grams that fill a tumbler to its lip, and how high its liquid stands */
 const ROOM = (() => { const p = TUMBLER.inner; let v = 0; for (let i = 0; i + 1 < p.length; i++) { const [a, y0] = p[i]!, [b, y1] = p[i + 1]!; v += Math.PI * Math.abs(y0 - y1) * (a * a + a * b + b * b) / 3; } return v * 1e6; })();
 const grams = (x: number): string => `${x >= 20 ? Math.round(x) : String(+x.toFixed(1)).replace('.', ',')} г`;
@@ -73,7 +73,7 @@ export class Free {
     const blow = blower(f, room, COALS, TOP);
     this.phials = Object.fromEntries(POURS.map((k) => [k, blow(PHIAL, [.30, .12, .19], k === 'vitriol' ? [BLUE[0], BLUE[1], BLUE[2]] : [.010, .006, .008], .74)])) as Record<Pour, Vessel>;
     this.bottleM = Object.fromEntries(POURS.map((k) => [k, new T.Matrix4().makeRotationY(TURNED[k]).setPosition(FOOT[k])])) as Record<Pour, T.Matrix4>;
-    for (const k of POURS) { this.phials[k].mesh.name = k; glass.add(this.phials[k].mesh); this.phials[k].mesh.add(this.label(STOCK[k].then, TURNED[k])); }
+    for (const k of POURS) { this.phials[k].mesh.name = k; glass.add(this.phials[k].mesh); this.phials[k].mesh.add(this.label(STOCK[k].then, TURNED[k], false, Math.atan2(HEARTH.z - FOOT[k].z, HEARTH.x - .1 - FOOT[k].x))); }
     this.tumbler = blow(TUMBLER, [.20, .085, .13], [0, 0, 0], 0); this.tumbler.mesh.name = 'tumbler'; glass.add(this.tumbler.mesh); this.glassM.setPosition(GLASS);
     this.shine = cast(f, COALS); scene.add(this.shine.mesh); this.water = falling(f, room); glass.add(this.water.mesh);
     const put = (item: string, m: T.Matrix4, from = forge.parts, own: Pick<Files['own'], 'colour' | 'rough' | 'normal'> = forge.own): void => { for (const p of from) if (p.item === item && p.kind !== 'glass') { const x = new T.Mesh(p.geometry, f.live(p, new T.Vector2(-1, -1), {}, {}, own)); x.matrixAutoUpdate = false; x.matrix.copy(m); scene.add(x); } };
@@ -113,12 +113,12 @@ export class Free {
         void main() { vec3 n = normalize(vN); if (n.y < 0.) n = -n; vec3 s = shade(vP + n * .002, n); vec4 a = airAt(vP + n * .02, n); vec3 fire = vec3(1.9, .86, .30) * a.a * flicker * s.z; fire = mix(vec3(dot(fire, vec3(.45, .45, .1))), fire, .74); vec3 c = texture2D(map, q).rgb; gl_FragColor = vec4(c * ((a.rgb * s.y + fire) * s.x + candleAt(vP, n)) * .92, 1.); }` });
   }
   /** a strip of paper pasted round the bottle, the name of those days on it in ink */
-  private label(text: string, turn: number, modern = false): T.Mesh {
+  private label(text: string, turn: number, modern = false, to = Math.PI): T.Mesh {
     const c = document.createElement('canvas'), g = c.getContext('2d')!; c.width = 512; c.height = 224; g.fillStyle = modern ? '#f4f4f0' : '#cdbb93'; g.fillRect(0, 0, 512, 224);
     for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${modern ? '120,120,120' : '96,66,30'},${.02 + .05 * Math.random()})`; g.fillRect(Math.random() * 512, Math.random() * 224, 1 + Math.random() * 14, 1 + Math.random() * 2); }
     g.fillStyle = modern ? '#1d3a63' : 'rgba(46,26,12,.92)'; g.textAlign = 'center'; const words = text.split(' '), lines = words.length > 1 ? [words[0]!, words.slice(1).join(' ')] : [text];
     g.font = modern ? '600 62px system-ui, sans-serif' : "italic 600 76px 'Cormorant Garamond', Georgia, serif"; lines.forEach((l, i) => g.fillText(l, 256 + (i ? 6 : -4), lines.length > 1 ? 92 + i * 78 : 134, 470));
-    const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; const wide = 1.75, face = -Math.PI / 2 - turn, f = this.f;
+    const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; const wide = 1.75, /* a cylinder's own angle goes from z to x */ face = Math.PI / 2 - to - turn, f = this.f;
     const mesh = new T.Mesh(new T.CylinderGeometry(ROUND + .0003, ROUND + .0003, .031, 26, 1, true, face - wide / 2, wide).translate(0, .034, 0), new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { ...f.air, candle: f.candle, flicker: f.flicker, map: { value: map } },
       vertexShader: 'varying vec3 vP, vN; varying vec2 q; void main() { q = uv; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
       fragmentShader: `uniform sampler2D map; uniform float flicker; uniform vec4 candle; varying vec3 vP, vN; varying vec2 q; ${AIR}
@@ -151,7 +151,7 @@ export class Free {
   private aimGlass(b: T.Matrix4, out: Aim): void { this.arm.aimRound('glass', V(0, .062, 0).applyMatrix4(b), V(0, 1, 0).transformDirection(b), this.lefty ? this.comes : this.comesR, out); }
   private aimPinch(tip: T.Vector3, out: Aim): void { const y = this.dir(.30, .80, .50).normalize(), x = this.dir(.62, -.62, .48); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(tip); this.R.aimFor('pinch', this.m, out); }
   /** the hand that holds the quill with its nib there; in the air it stands a little steeper */
-  private aimNib(tip: T.Vector3, out: Aim): void { const y = this.dir(.34, .78, .52).normalize(), x = this.dir(.45, -.62, .5); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(tip.clone().addScaledVector(y, NIB)); this.R.aimFor('pinch', this.m, out); }
+  private aimNib(tip: T.Vector3, out: Aim): void { const y = this.dir(.66, .68, .32).normalize(), x = this.dir(.10, -.55, .83); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(tip.clone().addScaledVector(y, NIB)); this.R.aimFor('pinch', this.m, out); }
   private aimLying(out: Aim): void { const y = QUILL.back.clone().normalize().lerp(this.dir(.5, .6, .5).normalize(), .45).normalize(), x = this.dir(.45, -.62, .5); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(QUILL.tip.clone().addScaledVector(QUILL.back, NIB)); this.R.aimFor('pinch', this.m, out); }
   /** takes the quill if it is not in the hand, dips it, writes, and then `then` */
   private write(lines: readonly Stroke[], ink: string, then: () => void): void {
