@@ -49,7 +49,7 @@ export class Man {
     }
   }
   /** anything more that goes with these bones: the hair, the eyes */
-  add(g: THREE.BufferGeometry, material: THREE.Material): THREE.SkinnedMesh { const m = new THREE.SkinnedMesh(g, material); m.bind(this.bones, new THREE.Matrix4()); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; this.meshes.push(m); this.group.add(m); return m; }
+  add(g: THREE.BufferGeometry, material: THREE.Material): THREE.SkinnedMesh { const m = new THREE.SkinnedMesh(g, material); m.bindMode = THREE.DetachedBindMode; m.bind(this.bones, new THREE.Matrix4()); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; this.meshes.push(m); this.group.add(m); return m; }
   /** near 0, middle 1, far 2 */
   look(view: number): void { if (view === this.view) return; this.view = view; this.lods.forEach((l, i) => { this.meshes[i]!.geometry = l[Math.min(view, l.length - 1)]!; }); }
   get triangles(): number { return this.meshes.reduce((s, m) => s + (m.visible ? (m.geometry.index?.count ?? 0) / 3 : 0), 0); }

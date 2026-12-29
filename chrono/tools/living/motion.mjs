@@ -13,7 +13,7 @@ const [bvhDir, mhDir] = process.argv.slice(2), U = ((1 / 0.45) * 2.54) / 100, FP
 export const CLIPS = {
   wait: ['137_28', 0.6, 16.6, 'an ordinary wait: weight from one leg to the other', [0, 16]],
   bus: ['40_11', 0.5, 16.5, 'waiting for a bus: shifting, looking about', [0, 16]],
-  oldWait: ['137_32', 0.5, 20.5, 'an old man waiting', [0, 20]],
+  oldWait: ['40_10', 0.3, 18.3, 'another wait for a bus', [0, 18]],
   hat: ['80_22', 0.4, 8.6, 'putting a hat on: takes it, both hands to the head, the head bows into it', [7.9, 8.2]],
   cap: ['79_28', 0.2, 3.0, 'putting a ball cap on', [0, 0.4]],
   knead: ['80_17', 1.6, 11.4, 'mixing dough by hand', [0, 9.8]],

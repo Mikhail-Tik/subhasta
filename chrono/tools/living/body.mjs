@@ -100,7 +100,7 @@ const PARTS = {
     putWei(m, w);
     const p = pos(m), nr = M.normalsOf(p, M.trisOf(m.quads)), rest = Float64Array.from(p);
     for (let v = 0; v < m.n; v++) {
-      const a = Math.min(1, armW(m, v) * 1.2), [x, y, z] = p.subarray(3 * v, 3 * v + 3), e = 0.012 + 0.014 * a;
+      const a = Math.min(1, armW(m, v) * 1.2), [x, y, z] = p.subarray(3 * v, 3 * v + 3), e = 0.008 + 0.012 * a * sst(1.42, 1.3, y);
       if (y < 1.485 || a > 0.1) for (let k = 0; k < 3; k++) rest[3 * v + k] += e * nr[3 * v + k];
       if (a > 0.9) { /* the sleeve: a tube about the arm's own line, narrowing to the wrist */
         const s = x > 0 ? 'L' : 'R', E = J[bi['fore' + s]], H = J[bi['hand' + s]], A0 = J[bi['arm' + s]], q = [x, y, z], ln = (p0, p1) => { const u = M.sub(p1, p0), t = Math.max(0, Math.min(1, M.dot(M.sub(q, p0), u) / M.dot(u, u))); return [p0.map((c0, k) => c0 + u[k] * t), t]; };

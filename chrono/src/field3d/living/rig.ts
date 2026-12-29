@@ -14,15 +14,18 @@ export interface Asked { led: { L?: Led; R?: Led }; grip: { L: Grip; R: Grip }; 
 
 const SIDES = ['L', 'R'] as const;
 export class Rig {
+  /** a tall man's steps are longer, a short one's hips lower */
+  readonly size: number;
   readonly n: number; readonly J: V[]; readonly W: Q[]; readonly X: V[]; readonly out: Float32Array;
-  readonly i: Record<string, number>; private readonly from: number[]; private readonly parent: number[];
+  readonly i: Record<string, number>; private readonly parent: number[];
   /** each hand at rest: the line of its fingers, the way its palm looks */
   readonly palm: Record<'L' | 'R', { along: V; out: V }>;
   constructor(readonly body: Body, readonly motion: Motion, by: number[]) {
     this.n = body.bones.length; this.i = body.index; const i = this.i;
     this.J = body.joints.map((j, b) => [0, 1, 2].map((k) => j[k]! + by.reduce((s, w, q) => s + w * body.jointsBy[q]![b]![k]!, 0)) as V);
+    this.size = this.J[0]![1] / body.joints[0]![1]!;
     this.W = this.J.map(() => ID); this.X = this.J.map((j) => j); this.out = new Float32Array(this.n * 16);
-    this.from = motion.bones.map((b) => i[b]!); this.parent = body.bones.map(([, p]) => (p === null ? -1 : i[p]!));
+    this.parent = body.bones.map(([, p]) => (p === null ? -1 : i[p]!));
     this.palm = Object.fromEntries(SIDES.map((s) => { const J = this.J, h = J[i['hand' + s]!]!, along = unit(minus(J[i['f31' + s]!]!, h)); let out = unit(cross(minus(J[i['f51' + s]!]!, h), minus(J[i['f21' + s]!]!, h))); if (out[0] * (s === 'L' ? -1 : 1) - out[1] < 0) out = times(out, -1); return [s, { along, out }]; })) as Rig['palm'];
   }
   /** where a joint would be if it hung on that bone */
@@ -31,7 +34,7 @@ export class Rig {
   hold(s: 'L' | 'R', fingers: V, palm: V): Q { const p = this.palm[s]; return frame(p.along, p.out, fingers, palm); }
   solve(pose: Pose, ask: Asked): void {
     const { W, X, J, i } = this, m = this.motion, L = pose.loc, set = (b: number, w: Q): void => { const p = this.parent[b]!; W[b] = w; X[b] = p < 0 ? X[b]! : this.child(b, p); };
-    const mw: Q[] = []; X[0] = pose.at;
+    const mw: Q[] = []; X[0] = times(pose.at, this.size);
     m.bones.forEach((name, k) => { const p = m.parents[k]!; let w = p < 0 ? L[k]! : mul(mw[p]!, L[k]!); const e = ask.add[name]; if (e) w = mul(e, w); mw[k] = w; });
     const at = (name: string): Q => mw[m.bones.indexOf(name)]!;
     /* the trunk; the breath lifts the breast and the collarbones and draws the belly out a little */
@@ -40,7 +43,7 @@ export class Rig {
     for (const s of SIDES) {
       const g = s === 'L' ? 1 : -1;
       /* ---- the leg: the ankle on its spot ---- */
-      const o = s === 'L' ? 0 : 4, th = i['thigh' + s]!, sh = i['shin' + s]!, ft = i['foot' + s]!, to = i['toe' + s]!, lift = pose.feet[o + 1]!, goal: V = [pose.feet[o]!, J[ft]![1] + lift, pose.feet[o + 2]!];
+      const o = s === 'L' ? 0 : 4, th = i['thigh' + s]!, sh = i['shin' + s]!, ft = i['foot' + s]!, to = i['toe' + s]!, lift = pose.feet[o + 1]!, goal: V = [pose.feet[o]! * this.size, J[ft]![1] + lift, pose.feet[o + 2]! * this.size];
       set(th, at('thigh' + s)); set(sh, at('shin' + s)); set(ft, at('foot' + s));
       this.two(th, sh, ft, goal, 1);
       const flat = about([0, 1, 0], pose.feet[o + 3]!), free = smooth(0.004, 0.035, lift); set(ft, mix(flat, at('foot' + s), free)); set(to, mix(flat, at('toe' + s), 0.6 * free));
