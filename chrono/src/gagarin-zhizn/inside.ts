@@ -110,6 +110,10 @@ export function falling(live:T.Scene,tablet:T.Group,pen:T.Group,bolt:T.Group,cor
     tablet.position.set(231-107*lift+r.chatter*3,-304+lift*(266+11*Math.sin(.51*s))+12*z+3*r.flex,
       -683+91*lift-17*z).lerp(v.set(157,-122,-470),see[2]);
     tablet.rotation.set(-.43+.35*lift+.01*r.flex,.23*lift-.21+.042*z,.21-.51*lift+.13*lift*Math.sin(s*.74)+.012*r.chatter);
+    if(r.natural)tablet.rotation.set(
+      T.MathUtils.lerp(tablet.rotation.x,-.12,see[2]),
+      T.MathUtils.lerp(tablet.rotation.y,-.21,see[2]),
+      T.MathUtils.lerp(tablet.rotation.z,.093,see[2]));
     tablet.updateMatrixWorld();
     start.set(66,78,14).applyMatrix4(tablet.matrixWorld);
     pen.position.set(292+5*r.chatter-145*flight-232*freed-292*ease(s,386,417),
@@ -132,10 +136,12 @@ export function falling(live:T.Scene,tablet:T.Group,pen:T.Group,bolt:T.Group,cor
     }
     cord.attributes.position.needsUpdate=true;
     water.visible=s>344&&s<403;
-    const bounce=see[1],size=13.5*wave(s,344,351,394,403);
+    const bounce=see[1],size=(r.natural?8.15:13.5)*wave(s,344,351,394,403);
     water.position.set(28+38*Math.cos(.21*s)-34*bounce,-42+29*Math.sin(.26*s)+49*bounce,
       -388+32*Math.sin(s*.19)-38*bounce);
-    const a=1+.033*Math.sin(s*8)+.17*bounce;
+    const ripple=r.natural?.026*Math.sin(13.1*s)+.019*Math.cos(18*s)+.074*bounce*Math.sin(22.4*s):0;
+    water.position.x+=ripple*11;
+    const a=1+ripple+.033*Math.sin(s*8)+.17*bounce;
     water.scale.set(size/a,size*a,size);water.rotation.z=.34*Math.sin(s*3.4);
     return pt.copy(pen.position).project(camera);
   };

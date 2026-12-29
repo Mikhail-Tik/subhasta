@@ -1,8 +1,10 @@
+import {seatRim} from './threshold';
 import * as T from 'three';
+import { room } from './cell';
 import { padding, falling, type Drift } from './inside';
 import { sunlight } from '../gagarin-1961/orbit';
 import { llToVec } from '../core/math';
-import { box, disc, enamel, group, painted, ring, type Finishes } from '../gagarin-1961/workshop';
+import { batch, box, disc, enamel, group, painted, ring, type Finishes } from '../gagarin-1961/workshop';
 import { type ChairRig, type ChairState } from '../gagarin-1961/seat';
 import { contact, ease, frame, wave, type Moment } from './route';
 import { gaze } from './gaze';
@@ -48,7 +50,7 @@ export function description(id:number){
 
 export type Response=(id:number,sound:number)=>void;
 type Control={id:number,mesh:T.Object3D,size:number,initial:number,until:number,from:number,to:number,travel:number};
-export function controls(){
+export function controls(legacy=false){
   let p=frame(0),hands:T.Group,filter:T.Mesh,glint:T.Mesh,mirror:T.Group;
   let last=-1,pressed=-10,now=0;
   const items:Control[]=[];
@@ -145,7 +147,10 @@ export function controls(){
       box(rod,id===19?f.red:f.ivory,0,19,10,15,52,16,5);
     }
     filter=disc(scope,new T.MeshBasicMaterial({color:0x8b6029,transparent:true,opacity:.19,depthWrite:false}),0,0,3,150,1);
-    add(22,disc(live,f.steel,-619,410,526,12,14),120);
+    const latch=disc(live,f.steel,-619,410,526,12,14);
+    // Centre the hit target on the pane, never draw a peg in open space.
+    if(!legacy)latch.visible=false;
+    add(22,latch,120);
     const letter=group(live,349,-269,-591);letter.rotation.set(-.31,-.49,-.08);
     const paper=painted(384,250,c=>{
       c.fillStyle='#e7dbb9';c.fillRect(0,0,384,250);
@@ -155,7 +160,7 @@ export function controls(){
     });
     box(letter,enamel(0xffffff,0,.86,paper),0,0,0,134,89,5,2);
     add(20,letter,80);
-    // Unoccupied mounts for a future, separately supplied reflection.
+    // The wrist mount carries its own reflected view.
     mirror=group(live,-92,-154,-581);
     mirror.name='reflection-wrist';
     const silver=disc(mirror,f.steel,0,0,0,28,6,60);
@@ -177,9 +182,9 @@ export function controls(){
     ray.setFromCamera(pointer.set(2*x-1,1-2*y),current);
     let nearest=Infinity,id=-1;
     for(const key of items){
-      if(!key.mesh.visible||key.id===25&&key.mesh.scale.y<2)continue;
+      if((!key.mesh.visible&&key.id!==22)||key.id===25&&key.mesh.scale.y<2)continue;
       target.center.copy(centre(key));target.radius=key.size;
-      if(ray.ray.intersectSphere(target,point)&&point.length()<nearest){nearest=point.length();id=key.id;}
+      if(ray.ray.intersectSphere(target,point)&&point.distanceTo(current.position)<nearest){nearest=point.distanceTo(current.position);id=key.id;}
     }
     return id;
   }
@@ -261,9 +266,21 @@ export function controls(){
       }
       hand.position.x+=side*(r.load*32+Math.sin(s*1.2)*r.free*7)-check*(i?24:153);
       hand.rotation.z+=side*(.18*r.free+.21*check);
+      const grip=i===0&&!legacy?r.objects[2]:0;
+      if(grip>0){
+        hand.position.lerp(v.set(250,-169,-439),r.objects[2]);
+        hand.rotation.z=T.MathUtils.lerp(hand.rotation.z,-.046,r.objects[2]);
+        hand.rotation.x=T.MathUtils.lerp(hand.rotation.x,-.36,r.objects[2]);
+      }
       const apart=r.head[2]<0?ease(r.head[1]/r.head[2],.19,.41):0;
-      hand.position.x+=side*apart*(i?344:126);
-      if(active&&s>=29){
+      hand.position.x+=side*apart*(i?344:126)*(1-grip);
+      if(!legacy&&!active){
+        const prepare=i?wave(s,54.8,55.72,55.8,56.8)+wave(s,109.1,109.73,110,110.57):
+          wave(s,133.08,133.86,134,134.63)+wave(s,350,351.4,351.55,353);
+        hand.position.y-=prepare*13;
+        hand.rotation.z+=side*.14*prepare;
+      }
+      if(active&&s>=29&&(legacy||reach<24)){
         const goal=centre(items[reach]);
         if(reach===22)goal.multiplyScalar(.47);
         const aim=reach===16?new T.Vector3(83,-72,77):new T.Vector3(i?-18:40,-101,139);
@@ -276,6 +293,18 @@ export function controls(){
     mirror.visible=s>=98.7;
     mirror.position.copy(left.position).add(v.set(3,-18,63).applyQuaternion(left.quaternion));
     mirror.rotation.set(-.31,.27+check*.38,-.44+Math.sin(s*.97)*.046);
+    const rise=rig.eye?.mirror??0;
+    if(rise>0){
+      left.visible=true;mirror.visible=true;
+      left.position.lerp(v.set(-60,-91,-404),rise);
+      left.rotation.set(T.MathUtils.lerp(left.rotation.x,-.46,rise),T.MathUtils.lerp(left.rotation.y,-.11,rise),T.MathUtils.lerp(left.rotation.z,-1.09,rise));
+      mirror.position.lerp(v.set(-74,-95,-320),rise);
+      // Bisector of incident and reflected rays at the centre of the glass.
+      const toEye=camera.position.clone().sub(mirror.position).normalize();
+      const toHelmet=new T.Vector3(0,4,-49).sub(mirror.position).normalize();
+      mirror.quaternion.slerp(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),toHelmet.add(toEye).normalize()),rise);
+      mirror.scale.setScalar(1+.2*rise);
+    }else mirror.scale.setScalar(1);
   };
   function read(next:Moment,sight:number,wall:number,calm=false):ChairState {
     p=next;now=wall;
@@ -285,7 +314,7 @@ export function controls(){
     const scale=calm?.21:1;
     const roll=T.MathUtils.lerp(86-.155*p.t,0,ease(p.s,266,279));
     const extra=wave(p.s,299,320,335,367)*.35+wave(p.s,371,408,418,437)*.53;
-    return {time:p.s,seconds,calm,objects:[value(24),value(25),value(26)],dark,
+    return {natural:!legacy,time:p.s,seconds,calm,objects:[value(24),value(25),value(26)],dark,
       chatter:p.chatter*scale,flex:p.flex*scale,recoil:p.recoil*scale,pass:p.pass,beam:p.beam*(calm?.48:1),lat:p.lat,lng:p.lng,temp:p.temp,km:p.h,dip:p.dip,shake:p.shock,
       load:p.burden,light:p.cover,free:ease(p.s,259,264),gap:p.gap,released:p.t>=release,right:value(17),scope:value(18),
       filter:value(19)>.5,roll:roll*Math.PI/180+(.06*Math.sin(p.s*.56)+.16*p.free)*(1-ease(p.s,268,284))+extra,head:gaze(p.s,sight)};
@@ -296,7 +325,26 @@ export function controls(){
     add(26,board,81);
   }
   const rig:ChairRig={panel,mount,pose,latch,objects,padding,loose:falling,state:{} as ChairState};
-  return {rig,pick,screen,hit,reset,read,value,get busy(){return now-pressed<1.8;}};
+  if(!legacy)rig.rooms=(live,renderer)=>{
+    const cabin=room(),original=glint.material;
+    const entry=seatRim();
+    batch(entry);
+    entry.scale.setScalar(1000);
+    entry.position.set(-246,127,-290);
+    live.add(entry);
+    live.add(cabin.root);
+    cabin.root.visible=false;
+    const light=new T.PointLight(0xfbe4bf,0,1500,2);live.add(light);
+    return camera=>{
+      entry.position.x=-246+242*ease(rig.state.time,23.12,24.86);
+      entry.visible=rig.state.time>=22&&rig.state.time<24.9&&!rig.eye;
+      light.position.copy(camera.position);light.intensity=rig.eye?113000:0;
+      if(!rig.eye?.mirror)glint.material=original;
+      cabin.draw(renderer,camera,rig.eye,glint);
+    };
+  };
+  const wrist=()=>mirror;
+  return {rig,pick,screen,hit,reset,read,value,wrist,get busy(){return now-pressed<1.8;}};
 }
 function mirrorGlass(f:Finishes){
   const metal=f.steel.clone();

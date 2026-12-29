@@ -1,9 +1,11 @@
+import {recordings} from './recordings';
 import * as T from 'three';
 import { fromChair, sights } from '../gagarin-1961/seat';
 import { wardrobe } from '../gagarin-1961/skins';
 import { pad, type Look } from '../gagarin-1961/outdoors';
 import { makeSky } from '../gagarin-1961/sky';
 import { controls, description } from './controls';
+import {Freedom,keys,ports,type Eye} from './freedom';
 import { ride } from './gaze';
 import { indicators, decimal, source } from './indicators';
 import { attribution } from './revolution';
@@ -17,6 +19,9 @@ const label=(s:number)=>[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).pad
 const rest=():Look=>({yaw:0,pitch:0,zoom:1,side:false,walk:0,strafe:0});
 export async function life(host:HTMLElement){
   document.title='«Восток» · Из кресла · 12 апреля 1961 года';
+  const legacy=new URLSearchParams(location.search).has('e5');
+  const observe=new Freedom();
+  let directed:Eye|undefined;
   const preparation=performance.now();
   const root=document.createElement('section');root.id='life';
   root.innerHTML=`<div class="seal"></div><div class="focus"></div>
@@ -24,6 +29,12 @@ export async function life(host:HTMLElement){
     <nav hidden><button id="pause">Пауза</button><button id="audio">Звук</button>
     <select aria-label="Взгляд"><option>Смотреть по ходу</option>${[...sights,'Тумблеры','Руки','Часы','Глобус'].map(s=>'<option>'+s+'</option>').join('')}</select>
     <button id="calm" aria-pressed="false">Спокойнее · Z</button><button id="text" aria-pressed="true">Эфир · M</button><button id="suit">СК-1 · V</button><button id="inst">Приборы · I</button><button id="why">Почему?</button><button id="teach">Учителю · T</button><button id="help">?</button></nav>
+    <div class="voyage" hidden>
+      <button id="explore">Осмотреться</button><button id="home">В кресло</button>
+      <button id="course">По ходу полёта</button><button id="mirror">Зеркало</button>
+      <button data-port="0">Справа</button><button data-port="1">Взор</button><button data-port="2">Люк</button>
+    </div>
+    <div class="once" hidden></div>
     <div class="teacher" hidden><button data-at="0">Кресло</button><button data-at="120">Старт</button><button data-at="137">Подъём</button><button data-at="182">Свет</button><button data-at="257">Отсечка</button><button data-at="270">Виток</button><button data-at="357">Капля</button><button data-at="428">Рассвет</button>
     <input type="range" min="0" max="${length}" step=".05" aria-label="Время пути"><time></time></div>
     <button class="gate" hidden></button><button class="info" hidden></button>
@@ -44,13 +55,15 @@ export async function life(host:HTMLElement){
   const seal=get('.seal'),focus=get('.focus');
   const resize=()=>renderer.setSize(innerWidth,innerHeight,false);
   resize();
-  const [sky,people]=await Promise.all([makeSky(renderer,window.__CHRONO_TEX??'tex/',east),wardrobe()]);
-  const outside=pad(people,ride),deck=controls(),chair=fromChair(renderer,sky,deck.rig);
+  const [sky,people,bank]=await Promise.all([makeSky(renderer,window.__CHRONO_TEX??'tex/',east),wardrobe(),legacy?undefined:recordings()]);
+  const outside=pad(people,ride),deck=controls(legacy),chair=fromChair(renderer,sky,deck.rig);
   let running=false,started=false,muted=false,waiting=false,returnToRun=false,dirty=true,requested=false;
   let armed=false,s=0,previous=0,wall=0,look=rest(),sight=-1,manual=false,held=false,inspect=-1;
   let sound:ReturnType<typeof foley>|undefined,ctx:AudioContext|undefined;
+  const panel=get<HTMLElement>('.voyage'),notice=get<HTMLElement>('.once');
+  const home=get('#home'),course=get('#course'),explore=get('#explore'),wrist=get('#mirror');
   const peak={triangles:0,calls:0};
-  const full=()=>{if(!ctx){ctx=new AudioContext();sound=foley(ctx);}void ctx.resume();};
+  const full=()=>{if(!ctx){ctx=new AudioContext();sound=foley(ctx,false,bank);}void ctx.resume();};
   function explain(title:string,body:string,links:string) {
     if(modal.hidden)returnToRun=running;
     running=false;sound?.silent();
@@ -77,20 +90,42 @@ export async function life(host:HTMLElement){
     }
   }
   let lastText='',calm=matchMedia('(prefers-reduced-motion: reduce)').matches,subtitles=true;
+  // Optional, per-pass diagnostics. Measurements include submission and
+  // driver stalls. The browser test measures whole animation callbacks.
+  const profile:number[][]=[];
+  const measure=new URLSearchParams(location.search).has('profile');
+  let gpu=0;
+  if(measure){
+    const render=renderer.render.bind(renderer);
+    renderer.render=(object,camera)=>{
+      const stamp=performance.now();
+      render(object,camera);
+      gpu+=performance.now()-stamp;
+    };
+  }
   function draw(){
+    const stamp=measure?performance.now():0;
+    gpu=0;
     const p=frame(s),f=deck.rig.state=deck.read(p,sight,wall,calm);
+    const eye=deck.rig.eye=directed??observe.eye;
+    panel.hidden=legacy||!started||s<seatAt||!!directed;
+    home.hidden=!eye?.free;explore.hidden=!!eye?.free;course.hidden=!eye;
+    wrist.hidden=!!eye?.free;
+    panel.classList.toggle('away',!!eye);
     renderer.info.reset();
     get('#suit').hidden=s>=seatAt;
+    const before=measure?performance.now():0;
     if(s<seatAt)outside(renderer,look.side?10:s,look);
     else chair(90,look,sight,false);
+    const after=measure?performance.now():0;
     const {calls,triangles}=renderer.info.render;
     peak.calls=Math.max(peak.calls,calls);peak.triangles=Math.max(peak.triangles,triangles);
     const {shock,kick}=p;
     const dx=calm?0:.20*p.chatter,dy=calm?0:.23*p.flex+.34*p.recoil+.15*kick;
     canvas.style.transform=`translate(${dx}%,${dy}%) scale(${1.004+(calm?0:.016*shock+.012*Math.abs(f.recoil))})`;
-    seal.style.opacity=String(.21+.79*ease(s,105,107));
+    seal.style.opacity=String(eye?.free?0:.21+.79*ease(s,105,107));
     focus.style.opacity=String(Math.min(.61,p.burden*(calm?.25:.55)+.04+.12*kick));
-    const words=waiting||!subtitles?undefined:p.words;
+    const words=waiting||!subtitles||directed?undefined:p.words;
     if(lastText!==(words?.[4]??'')){
       lastText=words?.[4]??'';
       radio.innerHTML=words?`<small>${attribution(words)} · № 113 / ${words[2]}</small>${words[4]}`:'';
@@ -107,11 +142,12 @@ export async function life(host:HTMLElement){
     if(!teacher.hidden){range.value=String(s);get('time').textContent=label(s);}
     if(!manual)sound?.update(p,running&&!muted,.68+.32*deck.value(12),.22+.39*deck.value(7)+.39*deck.value(8),p.words?.[3]==='Кедр'?deck.value(0):deck.value(1));
     dirty=false;
+    if(measure)profile.push([s,before-stamp,after-before-gpu,gpu,performance.now()-after,calls]);
   }
   const waveOfLight=(x:number)=>Math.sin(x*Math.PI);
   function resetLook(n=-1){look=rest();get('#suit').textContent='СК-1 · V';sight=n;select.selectedIndex=n+1;}
   function seek(t:number,preview=false){
-    started=true;intro.hidden=true;nav.hidden=false;
+    observe.reset();directed=undefined;notice.hidden=true;started=true;intro.hidden=true;nav.hidden=false;
     armed=false;s=T.MathUtils.clamp(t,0,length);running=false;manual=preview;waiting=!preview&&s===contact;
     resetLook();deck.reset();info.hidden=true;modal.hidden=true;
     if(preview){wall=s;root.classList.remove('active');}
@@ -127,8 +163,9 @@ export async function life(host:HTMLElement){
       if(s===length)running=false;
       dirty=true;
     }
+    if(observe.busy){observe.advance(dt);dirty=true;}
     if(dirty||deck.busy)draw();
-    if(running||deck.busy)request(dt>.05);
+    if(running||deck.busy||observe.busy)request(dt>.05);
   }
   // On a slow device avoid queueing another full-resolution cabin while
   // the previous view is still being drawn. Do not block the input thread
@@ -152,7 +189,7 @@ export async function life(host:HTMLElement){
     };
     window.setTimeout(ready,delay);
   }
-  function wake(){dirty=true;previous=performance.now();request();}
+  function wake(){dirty=true;if(!requested)previous=performance.now();request();}
   let navTimer=0,tipTimer=0;
   function reveal(){
     root.classList.add('active');
@@ -160,6 +197,10 @@ export async function life(host:HTMLElement){
   }
   function activate(id:number){
     if(!started||!modal.hidden)return;
+    if(!legacy&&id===22&&observe.mode==='inside'){
+      observe.rear=!observe.rear;
+      detail('Окно люка','В учебном осмотре можно отвести шторку. Из кресла пилот не мог дотянуться до окна. '+source(128,487));wake();return;
+    }
     const transmit=id===15||id===16;
     const answer=waiting&&transmit;
     if(transmit&&s>=136.2&&s<contact)armed=true;
@@ -167,7 +208,8 @@ export async function life(host:HTMLElement){
     const note=deck.hit(id,(i,hz)=>{if(!muted)sound?.click(i,hz);});
     if(!answer&&!armed){
       inspect=id;info.hidden=false;
-      info.innerHTML=`<b>${note.startsWith(description(id).title)?note:description(id).title+" · "+note}</b><span>Действие и источник</span>`;
+      info.innerHTML=legacy?`<b>${note.startsWith(description(id).title)?note:description(id).title+" · "+note}</b><span>Действие и источник</span>`:
+        `<b>${description(id).title}</b><span>${note} · Подробнее</span>`;
       clearTimeout(tipTimer);
       // A paused lesson leaves time to read and open the source.
       if(running)tipTimer=window.setTimeout(()=>info.hidden=true,4300);
@@ -203,7 +245,41 @@ export async function life(host:HTMLElement){
     if(!teacher.hidden){running=false;inst.hidden=false;}
     reveal();wake();
   }
-  function view(n:number){if(s>=seatAt)resetLook(n);wake();}
+  function view(n:number){
+    if(s>=seatAt){observe.reset();resetLook(n);notice.hidden=true;info.hidden=true;}
+    wake();
+  }
+  let informed=false,readMore='';
+  function detail(title:string,more:string){
+    inspect=-2;readMore=more;info.hidden=false;
+    info.innerHTML='<b>'+title+'</b><span>Подробнее</span>';
+    clearTimeout(tipTimer);
+    if(running)tipTimer=window.setTimeout(()=>info.hidden=true,5200);
+  }
+  function take(){
+    observe.take(s,sight);
+    if(sight!==-1||look.zoom!==1||look.pitch||look.yaw)resetLook();
+  }
+  function go(i:number){
+    take();observe.focus(i);wake();
+  }
+  function toggleMirror(){
+    take();observe.lift();wake();
+    if(observe.raised)detail('Зеркало СК-1','На парашюте Гагарин с помощью зеркала достал тросик клапана дыхания. Поднять руку на витке можно для осмотра. Отражается обычное лицо из набора проекта. Портрет ещё не установлен. '+source(127,484));
+    else info.hidden=true;
+  }
+  function roam(){
+    take();observe.inspect();info.hidden=true;
+    if(!informed){
+      notice.textContent='Гагарин был пристёгнут, летаете вы.';
+      informed=true;notice.hidden=false;window.setTimeout(()=>notice.hidden=true,4800);
+    }
+    wake();reveal();
+  }
+  home.onclick=()=>{observe.board();notice.hidden=info.hidden=true;wake();reveal();};
+  course.onclick=()=>view(-1);
+  wrist.onclick=toggleMirror;explore.onclick=roam;
+  for(const b of panel.querySelectorAll<HTMLButtonElement>('[data-port]'))b.onclick=()=>go(Number(b.dataset.port));
   function readings(){inst.hidden=!inst.hidden;wake();}
   // Compile the hand at the rail, both hands at the rim, and the droplet
   // before the viewer can reach them. These views are behind the intro.
@@ -224,7 +300,7 @@ export async function life(host:HTMLElement){
   get('#teach').onclick=teaching;
   get('#why').onclick=lesson;
   get('#audio').onclick=()=>{muted=!muted;get('#audio').textContent=muted?'Без звука':'Звук';wake();};
-  get('#help').onclick=()=>explain('В кресле','Мышь или палец поворачивает голову. Колесо приближает. Цифры 1–6 меняют взгляд, 0 возвращает его к ходу полёта. Коснитесь механизма, затем откройте его карточку. K — передача, пробел — пауза, I — приборы, T — режим учителя, Z — спокойный режим, M — убрать титры. На витке 3 удерживает взгляд в окне. Коснитесь карандаша, капли или планшета. Время пути сжато. Показания между опорами рассчитаны.','Запись переговоров · '+source(113,'438–453')+'<br>Доклад · '+source(127,'476–485'));
+  get('#help').onclick=()=>explain('В кресле','Мышь или палец поворачивает голову. Колесо приближает. Цифры 1–6 меняют взгляд, 0 возвращает его к ходу полёта. Коснитесь механизма, затем откройте его карточку. K — передача, пробел — пауза, I — приборы, T — режим учителя, Z — спокойный режим, M — убрать титры. На витке 3 удерживает взгляд в окне. Коснитесь карандаша, капли или планшета. Наклон и движение — W A S D, выше и ниже — R F. На телефоне один палец поворачивает голову, два пальца перемещают взгляд, разведение приближает. O — осмотреться, B — зеркало, H — в кресло, 0 — по ходу полёта. Космонавт зафиксирован ремнями. Звуки кабины — замена из открытых записей. Время пути сжато. Показания между опорами рассчитаны.','Запись переговоров · '+source(113,'438–453')+'<br>Доклад · '+source(127,'476–485'));
   function switches(){
     get('#calm').textContent=calm?'Спокойно ✓ · Z':'Спокойнее · Z';
     get('#calm').setAttribute('aria-pressed',String(calm));
@@ -236,6 +312,7 @@ export async function life(host:HTMLElement){
   get('#text').onclick=()=>{subtitles=!subtitles;switches();wake();};
   get('#suit').onclick=study;
   info.onclick=()=>{
+    if(inspect===-2){info.hidden=true;explain(info.querySelector('b')!.textContent!,readMore,'');return;}
     if(inspect<0){
       explain('Ступени к лифту','В хронике видна рука на поручне. Жест наверху, посадка костюма, свет и положение наблюдателя реконструированы. В шлеме обычная голова из набора проекта. Герметичные перчатки пилот надел уже в кресле.',
         '<a href="https://www.kosmonavtika.com/vaisseaux/vostok/missions/vostok1/photos/vostok1-90.jpg" target="_blank" rel="noopener">Снимок № 90</a> · <a href="https://www.kosmonavtika.com/videos/vostok1-v4.mp4#t=56" target="_blank" rel="noopener">00:56–01:06</a> · '+source(113,445));return;
@@ -249,6 +326,12 @@ export async function life(host:HTMLElement){
     if(!modal.hidden){if(e.code==='Escape'||e.code==='Space'){e.preventDefault();hide();}return;}
     if(e.code==='Space'){e.preventDefault();play();return;}
     if(!started)return;
+    if(!legacy&&s>=seatAt){
+      if(keys.includes(e.code)){e.preventDefault();take();observe.held.add(e.code);wake();return;}
+      if(e.code==='KeyO')roam();
+      if(e.code==='KeyH')home.click();
+      if(e.code==='KeyB')toggleMirror();
+    }
     if(e.code==='KeyV')study();
     if(e.code==='KeyI')readings();
     if(e.code==='KeyT')teaching();
@@ -260,9 +343,18 @@ export async function life(host:HTMLElement){
     if(/^Digit[0-9]$/.test(e.code))view(Number(e.code.slice(-1))-1);
   });
   let x=0,y=0,distance=0;
+  const touch=new Map<number,T.Vector2>();
+  const pair=()=>{
+    const [a,b]=[...touch.values()];
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,r:a.distanceTo(b)};
+  };
+  addEventListener('keyup',e=>observe.held.delete(e.code));
+  const release=()=>{touch.clear();held=false;observe.held.clear();};
+  addEventListener('blur',release);
   canvas.onpointerdown=e=>{
     if(!started)return;
-    held=true;x=e.clientX;y=e.clientY;distance=0;canvas.setPointerCapture(e.pointerId);reveal();
+    touch.set(e.pointerId,new T.Vector2(e.clientX,e.clientY));
+    held=true;x=e.clientX;y=e.clientY;distance=touch.size>1?100:0;canvas.setPointerCapture(e.pointerId);reveal();
   };
   canvas.onpointermove=e=>{
     if(manual&&!held)return;
@@ -270,26 +362,72 @@ export async function life(host:HTMLElement){
     if(!held){
       canvas.style.cursor=s>=seatAt&&deck.pick(e.clientX/innerWidth,e.clientY/innerHeight)>=0?'pointer':'grab';return;
     }
-    const dx=x-e.clientX,dy=y-e.clientY;
+    const before=touch.size===2?pair():null;
+    touch.get(e.pointerId)?.set(e.clientX,e.clientY);
+    const dx=x-e.clientX,dy=e.clientY-y;
     distance+=Math.hypot(dx,dy);
     if(distance>4){
-      look.yaw+=dx*.002/ look.zoom;look.pitch=T.MathUtils.clamp(look.pitch-dy*.002/look.zoom,-1.45,1.45);
+      if(!legacy&&s>=seatAt){
+        take();
+        if(before){
+          const after=pair();observe.thrust(8*(after.x-before.x),8*(before.y-after.y),12*(after.r-before.r));
+        }else if(e.shiftKey||e.buttons===2)observe.thrust(-dx*9,-dy*9,0);
+        else observe.turn(dx*2.25/innerHeight,dy*2.25/innerHeight);
+      }else{
+        look.yaw+=dx*.002/look.zoom;look.pitch=T.MathUtils.clamp(look.pitch+dy*.002/look.zoom,-1.45,1.45);
+      }
       dirty=true;request();
     }
     x=e.clientX;y=e.clientY;
   };
-  canvas.onpointercancel=()=>{held=false;};
+  canvas.oncontextmenu=e=>e.preventDefault();
+  canvas.onpointercancel=release;
   canvas.onpointerup=e=>{
+    touch.delete(e.pointerId);
+    if(touch.size){const v=[...touch.values()][0];x=v.x;y=v.y;distance=100;return;}
     held=false;if(distance>4||s<seatAt)return;
-    const x=e.clientX/innerWidth,y=e.clientY/innerHeight,id=deck.pick(x,y);
-    if(id>=0)activate(id);else {info.hidden=true;const n=chair.pick(x,y);view(n===sight?-1:n);}
+    const u=e.clientX/innerWidth,v=e.clientY/innerHeight;
+    const hit=chair.object(u,v,deck.wrist());
+    if(!legacy&&hit===3&&observe.mode!=='inside'){toggleMirror();return;}
+    // The body, food pockets and radio are in front of the far wall.
+    const id=observe.mode==='inside'&&hit>=4?-1:deck.pick(u,v);
+    if(id>=0){activate(id);return;}
+    info.hidden=true;
+    if(!legacy){
+      if(hit>=0&&hit<ports.length){
+        go(hit);
+        detail(['Правое окно','Оптический ориентатор','Окно люка'][hit],
+          ['Издалека поле зрения мало. Попробуйте сместиться вдоль рамы.','В центре видна поверхность под кораблём, в кольце ищут горизонт.','За головой в крышке первого люка был ещё один иллюминатор.'][hit]+' '+source(127,'478–480, 482'));
+      }
+      if(observe.mode==='inside'&&hit>=4){
+        if(hit===6&&!muted)sound?.click(5,560);
+        if(hit===5&&!muted)sound?.click(26,280);
+        go(hit===4?3:hit);
+        detail(['Кресло и ремни','Укладка пищи','Блок связи'][hit-4],
+          ['Даже в невесомости ремни давили на грудь. Фигура и лицо обобщены.','Гагарин принимал пищу и пил воду. Расположение тюбиков условное.','С Землёй работали по телефону и телеграфом. Внешний вид блока условный.'][hit-4]+' '+source(127,479));
+      }
+      if(hit<0&&observe.mode!=='inside'&&chair.pick(u,v)===1)view(1);
+      return;
+    }
+    const n=chair.pick(u,v);view(n===sight?-1:n);
   };
-  canvas.onwheel=e=>{look.zoom=T.MathUtils.clamp(look.zoom*Math.exp(-e.deltaY*.001),.68,2.7);dirty=true;request();};
+  canvas.onwheel=e=>{
+    if(!legacy&&s>=seatAt){
+      take();
+      if(e.shiftKey||observe.mode==='inside')observe.thrust(0,0,-e.deltaY*1.51);
+      else observe.zoom(Math.exp(e.deltaY*.001));
+    }else look.zoom=T.MathUtils.clamp(look.zoom*Math.exp(-e.deltaY*.001),.68,2.7);
+    dirty=true;request();
+  };
   root.onpointermove=()=>{if(!manual)reveal();};
-  nav.onpointerup=()=>{if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();};
+  nav.onpointerup=panel.onpointerup=()=>{if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();};
   addEventListener('resize',()=>{resize();wake();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){running=false;sound?.silent();wake();}});
-  Object.assign(window,{__life:{preparationMs:performance.now()-preparation,seek,peak,screen:deck.screen,pick:deck.pick,view,soundtrack,
+  const direct=(t:number,eye:Eye)=>{
+    started=true;intro.hidden=nav.hidden=teacher.hidden=info.hidden=modal.hidden=notice.hidden=true;
+    manual=true;running=waiting=false;observe.reset();resetLook();s=wall=t;directed=eye;draw();
+  };
+  Object.assign(window,{__life:{direct,observe,profile,preparationMs:performance.now()-preparation,seek,peak,screen:deck.screen,pick:deck.pick,view,soundtrack:()=>soundtrack(bank),recorded:!!bank,
     get time(){return s;},get waiting(){return waiting;},get running(){return running;},
     get frame(){const {calls,triangles}=renderer.info.render;return {calls,triangles};},
     get settled(){return !dirty&&!deck.busy;}}});

@@ -56,17 +56,29 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:
   earth.uniforms.saturation.value = .86;
   earth.uniforms.exposure.value = 1.09;
   const eye = new T.Matrix3();
+  const catalogue=eastern&&!new URLSearchParams(location.search).has('e5')
+    ?await import('../gagarin-zhizn/firmament'):null;
+  const skyGrid=catalogue?.neighbourhood(),dates=new T.Matrix3();
   const material = new T.ShaderMaterial({
     uniforms: {
-      atlas:earth.uniforms.baked,scope:{value:0},globalCover:{value:grid}, orbitMode:{value:0}, atlantic:{value:0}, visor:{value:0}, sunEdge:{value:0},
+      catalogue:{value:skyGrid??grid},epoch:{value:dates},modern:{value:catalogue?1:0},
+      lean:{value:0}, glare:{value:0},atlas:earth.uniforms.baked,scope:{value:0},globalCover:{value:grid}, orbitMode:{value:0}, atlantic:{value:0}, visor:{value:0}, sunEdge:{value:0},
       eastern:{value:heights??relief}, relief: { value: relief }, earthMap: { value: target.texture }, sun: { value: sun }, eye: { value: eye },
       cam: { value: camera.position }, noiseMap: { value: turbulence() },
       weather: { value: field(Uint8Array.from(cover.flat(), x => Math.round(x * .255)), cover[0].length) },
       halfSide: { value: Math.tan(camera.fov * D2R / 2) },
     },
     vertexShader: /* glsl */ `
-      varying vec2 st;
-      void main(){st = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);}
+      varying vec2 st;varying vec2 parallax;
+      uniform float lean;
+      void main(){
+        parallax=vec2(0.);
+        if(lean>0.){
+          vec3 q=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;
+          vec3 o=inverse(modelMatrix)[3].xyz;
+          parallax=(position.xy-q.xy)/max(1.,q.z-position.z)-(position.xy-o.xy)/max(1.,o.z-position.z);
+        }
+        st = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);}
     `,
     fragmentShader: atmosphere,
   });
@@ -118,7 +130,10 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:
     // The long route samples only the whole-globe atlas baked at build().
     // Streaming the mesh LOD tiles here would upload many unused textures
     // on every change of ground track, including during the night.
-    if(mode>1.5)return;
+    if(mode>1.5){
+      catalogue?.catalogueTime(seconds,dates);
+      return;
+    }
     earth.update(camera, km);
     renderer.setRenderTarget(target);
     renderer.render(scene, camera);
@@ -136,7 +151,10 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:
 }
 
 const atmosphere = /* glsl */ `
-varying vec2 st;
+varying vec2 st;varying vec2 parallax;
+uniform float modern,glare;
+uniform sampler2D catalogue;
+uniform mat3 epoch;
 uniform sampler2D atlas,globalCover,earthMap, relief, eastern, weather, noiseMap;
 uniform vec3 cam, sun;
 uniform mat3 eye;
@@ -149,6 +167,10 @@ float cloud(vec2 p, float cover) {
     // Kilometres on a tangent plane. Fronts at 100–300 km, banks at
     // 20–60 km and only a little texture inside those banks.
     vec2 q=p*vec2(.007,.010);
+    if(modern>.5){
+      q=mat2(.915,.404,-.404,.915)*q;
+      q+=vec2(2.2*grain(q*.223),1.7*grain(.17*q+72.));
+    }
     q+=.84*vec2(grain(.47*q+54.),grain(q*.59));
     vec2 eddy=vec2(grain(q*.86),grain(q*.87+73.));
     q+=eddy*.51;
@@ -169,6 +191,19 @@ float cloud(vec2 p, float cover) {
   return smoothstep(.27,.81, cover + sum*.64 + .13*grain(p*.33));
 }
 
+vec3 knownStar(vec3 ray){
+  vec3 u=normalize(epoch*ray);
+  vec2 p=(vec2(atan(u.y,u.x)/6.2831853,asin(clamp(u.z,-1.,1.))/3.14159265)+.5)*vec2(2048.,1024.);
+  vec4 k=texture2D(catalogue,(floor(p)+.5)/vec2(2048.,1024.))*255.;
+  vec2 offset=(fract(p)-.5)*vec2(length(u.xy),1.)-(k.xy-128.)/31.;
+  float angular=max(length(dFdx(ray)),length(dFdy(ray)))*325.949;
+  float m=6.-k.z/32.;
+  float alpha=smoothstep(0.,1.5,5.3-1.17*glare-m);
+  float flux=clamp(exp2((1.8-m)*.83),.13,3.);
+  float width=max(.109,angular)*(.47+.11*flux);
+  float d=dot(offset,offset)/(width*width);
+  return mix(vec3(1.,.8,.59),vec3(.83,.92,1.),k.w/255.)*alpha*flux*(exp(-.92*d)+.032*exp(-.095*d));
+}
 float stars(vec3 ray){
   // Sparse, schematic points fixed to directions, independent of roll.
   vec3 p=normalize(ray);
@@ -183,7 +218,7 @@ float stars(vec3 ray){
 
 void main(){
   vec2 uv = st * 2. - 1.;
-  vec3 ray = eye * normalize(vec3(uv * halfSide, -1.));
+  vec3 ray = eye * normalize(vec3(uv * halfSide+parallax, -1.));
   float radius=length(uv);
   if(scope>.5){
     vec3 up=normalize(cam);
@@ -193,7 +228,7 @@ void main(){
     float dip=acos(1./length(cam));
     // О 488. Seven degrees across the central field.
     float d=radius<.63?1.570796-radius*radians(3.5)/.63:dip+(.812-radius)*.78;
-    ray=scope>1.5 ? eye*normalize(vec3(uv*halfSide,1.)) : normalize(az*cos(d)-up*sin(d));
+    ray=scope>1.5 ? eye*normalize(vec3(uv*halfSide+parallax,1.)) : normalize(az*cos(d)-up*sin(d));
   }
   float b = dot(cam,ray);
   float h = (length(cam - b*ray) - 1.)*6371.;
@@ -210,6 +245,7 @@ void main(){
     // the second atlas under the fully dark Pacific, well before dawn.
     if(atlantic>.5){ ex=vec3(0.,0.,-1.);ny=vec3(.374607,.927184,0.); }
     vec2 xy = vec2(dot(p,ex),dot(p,ny))*6371.;
+    if(modern>.5)xy+=vec2(grain(xy*.004+11.),grain(xy*.006-31.))*6.;
     vec2 light = vec2(dot(sun,ex),dot(sun,ny));
     vec2 cell = vec2((degrees(atan(-p.z,p.x))/1.875 - 42. + .5)/47.,
                      ((75.235 - degrees(asin(p.y)))/1.9046 + .5)/16.);
@@ -297,7 +333,9 @@ void main(){
     col += vec3(.46,.44,.34)*exp(-slant*37.);
     if(orbitMode>1.5){
       float local=dot(normal,sun);
-      col*=vec3(.32,.20,.19)*smoothstep(-.07,.06,local)
+      if(modern>.5)col*=vec3(.00035,.00055,.0015)+vec3(.113,.118,.17)*smoothstep(-.035,.091,local)
+          +vec3(.887,.882,.83)*smoothstep(.0,.38,local);
+      else col*=vec3(.32,.20,.19)*smoothstep(-.07,.06,local)
           +vec3(.68,.8,.81)*smoothstep(-.012,.4,local)+.0015;
     }
   }
@@ -322,13 +360,14 @@ void main(){
               +vec3(.02,.124,.63)*exp(-abs(h-27.)*.055)
               +vec3(.001,.013,.12)*exp(-abs(h-47.)*.037);
     col+=band*sunrise+vec3(.013,.042,.088)*exp(-abs(h-7.)/14.)*(1.-clear)*(.08+.62*sunward);
-    col+=stars(ray)*smoothstep(27.,65.,h)*(1.-smoothstep(-.135,-.012,sunEdge))*vec3(.96,1.07,1.45);
+    if(modern>.5)col+=knownStar(ray)*smoothstep(21.,41.,h)*(1.-smoothstep(-.18,-.025,sunEdge));
+    else col+=stars(ray)*smoothstep(27.,65.,h)*(1.-smoothstep(-.135,-.012,sunEdge))*vec3(.96,1.07,1.45);
     float horizon=smoothstep(-2.,2.,h);
     float core=smoothstep(.999981,.999993,facing);
     float emerge=smoothstep(-.009,.006,sunEdge);
     col+=horizon*emerge*(core*vec3(6.,4.,2.)+vec3(2.,1.1,.43)*pow(facing,5800.)
       +vec3(.33,.14,.048)*pow(facing,367.));
-    col+=band*amber*(.135*exp(-abs(h)/37.)+.011);
+    col+=band*amber*(modern>.5?.066*exp(-abs(h)/10.):.135*exp(-abs(h)/37.)+.011);
   }else{
   if(scope>.5&&scope<1.5&&radius>.63){
     col+=vec3(.38,.071,.006)*exp(-abs(sunEdge)*13.)*exp(-abs(h)*.081);

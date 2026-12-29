@@ -96,7 +96,7 @@ export function gloves(parent:T.Group,f:Finishes,extended=false) {
     }
     // The glove is sealed. Move the sewn fingers around their actual
     // knuckles as units so that their seams cannot slide off the fabric.
-    const flex:((t:number,float:number,grasp:number)=>void)[]=[];
+    const flex:((t:number,float:number,grasp:number,natural?:boolean)=>void)[]=[];
     const knuckles=new T.Group();
     for(let j=0;j<4;j++) {
       const dx=side*[-36,-11,14,37][j];
@@ -111,7 +111,14 @@ export function gloves(parent:T.Group,f:Finishes,extended=false) {
       batch(digit);
       digit.position.set(dx,[75,80,77,68][j],0);
       const root=-.058*j-(side<0?.065:0);
-      flex.push((t,float,grasp)=>{
+      flex.push((t,float,grasp,natural)=>{
+        if(natural){
+          const phi=t*(side<0?.86:.53)-j*.34+side;
+          const flex=.31+.053*j+.094*Math.sin(phi)+.048*Math.sin(phi*2.17);
+          digit.rotation.x=root-flex-(.42+.05*j)*grasp;
+          digit.rotation.z=-side*[-.069,-.011,.04,.088][j]*(1-grasp*.46)+side*.011*Math.cos(phi);
+          return;
+        }
         const wave=.53+.35*Math.sin(t*1.46-side-j*.62)+.12*Math.cos(t*.63+side);
         digit.rotation.x=root-(.075+float*.16)*wave-(.23+.034*j)*grasp;
         digit.rotation.z=-side*[-.18,-.04,.10,.22][j]+side*.049*wave*float;
@@ -130,9 +137,15 @@ export function gloves(parent:T.Group,f:Finishes,extended=false) {
       const drift=Math.sin(t*.79+side)+.24*Math.sin(t*2.21);
       const float=r?r.free:T.MathUtils.smoothstep(t,116,122)*(1-T.MathUtils.smoothstep(t,178,182));
       const sway=float*Math.sin(.57*t+side*1.6);
-      const grasp=r?-.71*load+1.57*Math.max(0,r.recoil)+.76*Math.sin(t*.72+side)*(.37+.4*float)+.42*r.objects[0]:reach+.38*load;
-      for(const bend of flex)bend(t,float,grasp);
+      const hold=side>0&&r?.natural?Math.max(r.objects[0],r.objects[2]):0;
+      const grasp=r?.natural?hold*.99+.47*r.load+.62*Math.max(0,r.recoil)+.31*(1+Math.sin(t*(side>0?.59:1.02)+side)):r?-.71*load+1.57*Math.max(0,r.recoil)+.76*Math.sin(t*.72+side)*(.37+.4*float)+.42*r.objects[0]:reach+.38*load;
+      for(const bend of flex)bend(t,float,grasp,r?.natural);
       thumb.rotation.z=side*(.92-.22*grasp+.062*sway);
+      if(r?.natural){
+        thumb.rotation.z=side*(.62+.28*hold-.11*grasp+.08*sway);
+        thumb.rotation.y=side*(.27+hold*.48);
+        thumb.rotation.x=-.13*grasp+.54*hold;
+      }
       pivot.position.set(x+3*drift-69*reach+side*apart+11*sway,
         y+3*drift-load*16+63*reach+(39*float+19*sway)*(1-reach),z+4*drift+53*reach-17*sway);
       pivot.rotation.z=turn+side*.026*drift-.17*reach+side*.084*sway;

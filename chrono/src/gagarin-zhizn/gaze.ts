@@ -7,7 +7,7 @@ import { threshold } from './threshold';
 import { stairsStudy } from './suit';
 
 // Same datum, turn and treads as the service stair. The cab rides along
-// the fixed posts. The view through the port is a cut on the circular rim.
+// the fixed posts. The last pose shares the harness datum with the cabin.
 export function ride(camera:T.PerspectiveCamera,scene:T.Scene) {
   const frame=group(scene,-6,0,7.05);frame.rotation.y=1.11;
   const car=new T.Group(),grey=steel(0x656d6c),milk=steel(0xc3c2a9),rust=steel(0x764932);

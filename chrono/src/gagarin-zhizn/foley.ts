@@ -1,20 +1,30 @@
+import {mixer, type recordings} from './recordings';
 import { randomSequence } from '../gagarin-1961/workshop';
 import { B, core, cutoff } from './flight';
 import { ease, frame, length, type Moment, wave } from './route';
 
 // Same foley bus for live interaction and the 48 kHz release. No voices,
-// music, samples from a recording, or separate effects on the video.
-export function foley(ac:BaseAudioContext,offline=false){
+// music or separate effects on the video. The E5 mix remains selectable.
+export function foley(ac:BaseAudioContext,offline=false,bank?:Awaited<ReturnType<typeof recordings>>){
   const out=ac.createGain();out.gain.value=0;
   const limit=ac.createDynamicsCompressor();
   limit.threshold.value=-10;limit.ratio.value=5;limit.attack.value=.003;
-  out.connect(limit).connect(ac.destination);
+  out.connect(limit);
+  if(!bank)limit.connect(ac.destination);
+  else{
+    limit.threshold.value=-5;limit.knee.value=6;limit.attack.value=.001;
+    const clip=ac.createWaveShaper();
+    clip.curve=Float32Array.from({length:4097},(_,i)=>.778*Math.tanh((i/2048-1)*1.62));
+    clip.oversample='2x';
+    limit.connect(clip).connect(ac.destination);
+  }
   const data=ac.createBuffer(1,ac.sampleRate*9,ac.sampleRate);
   const a=data.getChannelData(0),rand=randomSequence(1961);
   for(let i=0;i<a.length;i++)a[i]=2*rand()-1;
   const noise=ac.createBufferSource();noise.buffer=data;noise.loop=true;noise.start();
   let at=0,last=-1;
   const instant=()=>offline?at:ac.currentTime;
+  const tape=bank&&mixer(ac,bank,out,limit,instant);
   function layer(hz:number,q:number){
     const f=ac.createBiquadFilter(),amp=ac.createGain();
     f.type='bandpass';f.frequency.value=hz;f.Q.value=q;amp.gain.value=0;
@@ -33,6 +43,7 @@ export function foley(ac:BaseAudioContext,offline=false){
     src.start(t,rand()*4);src.stop(t+decay*7);
   }
   function click(id:number,hz:number){
+    if(tape)return tape.click(id);
     // A click remains audible when the teacher has frozen mission time.
     tap(hz,id>=17?.66:.82,.026,0,limit);tap(hz*3,.15,.016,.025+id*.003,limit);
   }
@@ -53,8 +64,10 @@ export function foley(ac:BaseAudioContext,offline=false){
     const inside=ease(s,20,23), sealed=ease(s,105,107);
     const coast=t>=cutoff;
     const sound=coast?wave(s,265.88,265.99,266.23,266.64)+ease(s,267,272):1;
-    out.gain.setTargetAtTime(sound*.72,instant(),coast?.014:.04);
+    tape?.update(p,vent,last);
+    out.gain.setTargetAtTime(sound*(tape?(coast?.677:.90):.72),instant(),coast?.014:.04);
     for(const [when,hz,size] of impacts)if(last<when&&s>=when&&s-last<2){
+      if(tape&&!size){tape.play(hz>460?'toggle':'click',.68);continue;}
       tap(hz,size??1.18,size ? .135:.066);
       tap(hz*3.86,size ? .87:.38,.025,.054);
       tap(hz*1.5,size ? .75:.48,.052,.112);
@@ -67,6 +80,11 @@ export function foley(ac:BaseAudioContext,offline=false){
     const phase=beat%1;
     const breathing=.5+.5*Math.sin(s*2*Math.PI*24/60+.3*Math.sin(s*.75));
     pulse(inside*(.35+.58*p.burden)*(.95*Math.exp(-phase*16)+.67*Math.exp(-Math.abs(phase-.26)*27)));
+    if(tape){
+      air((.53+.17*Math.sin(.6*s))*(1-inside)+.12*p.gap);
+      radio(p.words?(.22+.03*Math.cos(59*s))*v*rx:0);
+      last=s;return;
+    }
     breath((.024+sealed*.166+p.burden*.15)*breathing**2,880+271*breathing);
     air(.35*(1-inside)+.07+.27*p.gap*inside+.032*Math.sin(s*1.08));
     fan(vent*(inside*.147+.19*wave(s,12,13,19,20)),s<22?185:836+22*Math.sin(s*.84));
@@ -79,9 +97,9 @@ export function foley(ac:BaseAudioContext,offline=false){
   }
   return {update,click,silent};
 }
-export async function soundtrack(){
+export async function soundtrack(bank?:Awaited<ReturnType<typeof recordings>>){
   const sampleRate=48000,ac=new OfflineAudioContext(1,length*sampleRate,sampleRate);
-  const sound=foley(ac,true);
+  const sound=foley(ac,true,bank);
   for(let i=0;i<length*30;i++)sound.update(frame(i/30),true,i/30<112?.68:1);
   return (await ac.startRendering()).getChannelData(0);
 }

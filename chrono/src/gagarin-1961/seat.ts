@@ -1,3 +1,4 @@
+import { randomSequence } from "./workshop";
 import * as T from 'three';
 import type { Drift } from '../gagarin-zhizn/inside';
 import { optics } from './optics';
@@ -51,6 +52,22 @@ function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>,rig?:C
   box(tablet,enamel(0x443425),0,0,0,164,213,14,6);
   const sheet=painted(384,512,c=>{
     c.fillStyle='#ded6b5';c.fillRect(0,0,384,512);
+    if(rig?.rooms){
+      const rng=randomSequence(1961);
+      for(let i=0;i<38000;i++){
+        c.fillStyle=rng()>.42?'#845a2514':'#fffaeb30';c.fillRect(384*rng(),512*rng(),1+rng(),1+rng());
+      }
+      c.fillStyle='#ab6454';c.fillRect(47,31,1,456);
+      c.strokeStyle='#7f857d';c.lineWidth=.9;
+      for(let j=1;j<=19;j++){
+        c.beginPath();c.moveTo(12,31+j*23);c.lineTo(370,31+j*23);c.stroke();
+      }
+      c.fillStyle='#877451';
+      for(let j=0;j<11;j++){
+        c.beginPath();c.ellipse(13,30+j*45,3.4,6.2,.02,0,tau);c.fill();
+      }
+      return;
+    }
     c.strokeStyle='#898882';c.lineWidth=.95;
     for(let i=1;i<18;i++){c.beginPath();c.moveTo(12,i*28);c.lineTo(372,i*28);c.stroke();}
     for(const x of [12,66,208,272,372]){c.beginPath();c.moveTo(x,28);c.lineTo(x,476);c.stroke();}
@@ -106,11 +123,13 @@ function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>,rig?:C
 // All six sights and the original short showing keep their own timing.
 export type ChairState={
   time:number, seconds:number, lat:number, lng:number, temp:number|null, km:number, dip:number,
-  shake:number, load:number, light:number, free:number, gap:number, released:boolean,
+  natural?:boolean,shake:number, load:number, light:number, free:number, gap:number, released:boolean,
   recoil:number, chatter:number, flex:number, beam:number, pass:number, objects:number[], dark:number, calm:boolean,
   right:number, scope:number, filter:boolean, roll:number, head:number[],
 };
 export type ChairRig={
+  eye?:import('../gagarin-zhizn/freedom').Eye,
+  rooms?:(live:T.Scene,renderer:T.WebGLRenderer)=>((camera:T.Camera)=>void),
   panel:PanelHook,
   padding:typeof import('../gagarin-zhizn/inside').padding,
   loose:typeof import('../gagarin-zhizn/inside').falling,
@@ -189,7 +208,11 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
   return (t:number,camera:T.Camera,caught:boolean,focus:number)=>{
     if(rig){
       const r=rig.state;
-      cover.visible=true;
+      cover.visible=(rig.eye?.back??0)<.995;
+      cover.position.x=(rig.eye?.back??0)*221;
+      sky.material.uniforms.lean.value=Number(!!rig.eye);
+      sky.material.uniforms.glare.value=1-.67*r.dark;
+      hands.visible=!rig.eye?.free;
       hatch.position.set(744*r.gap,0,-45*r.gap);
       panel(r.seconds,r.released?117:90+r.time*.08,r.chatter,r);
       move(r.time,r.load,0,0,r);
@@ -221,6 +244,7 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
     still.updateMatrixWorld(true);
     still.matrixWorldAutoUpdate=false;
   }
+  const room=rig?.rooms?.(live,renderer);
   let last='',width=0,height=0;
   const aim=new T.Vector3();
   const transition=part(live,sky.material,new T.CircleGeometry(1,168),0,0,0);
@@ -255,14 +279,33 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
     const r=rig?.state;
     const entering=r&&r.time<28?1-ease(r.time,22,28):0;
     const push=r&&!r.calm?r.recoil:0;
-    const hash=[...axis,width,height,look.yaw,look.pitch,look.zoom,entering,push].join('/');
+    const view=rig?.eye;
+    const hash=view?[view.x,view.y,view.z,view.yaw,view.pitch,view.fov,width,height].join('/'):
+        [...axis,width,height,look.yaw,look.pitch,look.zoom,entering,push].join('/');
     if(last!==hash){
       last=hash;
       camera.aspect=width/height;
-      camera.fov=axis[3]/look.zoom;
+      camera.near=view?12:70;camera.far=view?2730:1800;
+      camera.fov=view?view.fov:axis[3]/look.zoom;
       camera.updateProjectionMatrix();
       if(r)camera.position.set(-226*entering,118*entering,235*entering-52*push);
       camera.lookAt(aim.fromArray(axis));camera.rotateY(-look.yaw);camera.rotateX(look.pitch);
+      if(view){
+        camera.position.set(view.x,view.y,view.z);
+        camera.rotation.set(view.pitch,-view.yaw,0,'YXZ');
+      }
+      if(r?.natural&&!view&&r.time<25){
+        // Last pose on the gantry is (.020,30.421,1.912) looking at
+        // (.040,30.410,1.780). First pose in mm relative to the same rim.
+        const u=ease(r.time,22,24.86);
+        const end=camera.quaternion.clone();
+        camera.position.lerp(new T.Vector3(-226,118,235),1-u);
+        camera.lookAt(aim.copy(camera.position).add(new T.Vector3(20,-11,-132)));
+        camera.rotateY(-look.yaw);camera.rotateX(look.pitch);
+        camera.quaternion.slerp(end,u);
+        camera.fov=T.MathUtils.lerp(62/look.zoom,camera.fov,u);
+        camera.updateProjectionMatrix();
+      }
       camera.updateMatrixWorld();glass.invalidate();
     }
     const pt=parts(t,camera,caught,focus);
@@ -271,6 +314,7 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
       transition.visible=black.visible=false;
       if(r.light>0)sky.draw(r.seconds,0,r.roll,r,2);
       key.intensity=(1.53+1.76*r.light+.49*r.gap)*(1-.68*r.dark);
+      room?.(camera);
       glass.draw(r.time-257,r.free>0||Math.abs(r.recoil)>.01,r);
       return pt;
     }
@@ -292,5 +336,17 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
     glass.draw(t-117,t>=117&&t<194);
     return pt;
   }
-  return Object.assign(draw,{pick});
+  function object(u:number,v:number,mirror:T.Group){
+    ray.setFromCamera(new T.Vector2(u*2-1,1-2*v),camera);
+    const points=[[438,42,-998,124],[-239,-490,-920,179],[-619,410,526,112],
+      [...mirror.position.toArray(),31],[0,-65,21,211],[796,-152,-340,260],[-794,-140,-355,245]];
+    let d=Infinity,id=-1;
+    for(const [j,q] of points.entries()){
+      if(j===4&&!rig?.eye?.free||j===3&&!mirror.visible)continue;
+      target.center.fromArray(q);target.radius=q[3];
+      if(ray.ray.intersectSphere(target,hit)&&hit.distanceTo(camera.position)<d){d=hit.distanceTo(camera.position);id=j;}
+    }
+    return id;
+  }
+  return Object.assign(draw,{pick,object});
 }

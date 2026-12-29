@@ -48,3 +48,13 @@
 @media(max-height:730px){#life article{padding:10px 16px}#life article button{padding:3px 0}#life article header{font-size:20px;margin:2px}
 #life article b{font-size:15px}#life article footer{font-size:11px}#life nav{font-size:13px}}
 @media(max-width:820px){#life nav{top:5px;left:5px;font-size:12px;gap:0}#life button,#life select{padding:6px 7px}#life .card{bottom:4%;left:3%;padding:18px}#life .teacher{left:4px;bottom:4px}#life .info{left:5px;bottom:4px}}
+
+#life .voyage{position:absolute;right:18px;bottom:15px;display:flex;gap:3px;max-width:96%;align-items:center;justify-content:flex-end;flex-wrap:wrap;border-radius:8px;background:#0b1319dd;border:1px solid #f6f4e122;opacity:0;pointer-events:none;transition:opacity .35s;font-size:14px;padding:4px}
+#life.class .voyage{bottom:76px}
+#life.active .voyage,#life .voyage:focus-within{opacity:1;pointer-events:auto}
+#life .voyage.away:not(:focus-within) #home,#life .voyage.away:not(:focus-within) #course{color:#f4cb9b}
+#life .voyage #explore,#life .voyage #home{background:#ded2b620;color:#ffe1bb}
+#life .once{position:absolute;top:16%;text-align:center;width:100%;pointer-events:none;font:22px Georgia,serif;text-shadow:0 0 8px #000,0 2px 3px #000}
+#life .voyage:focus-within{z-index:1}
+#life .info{z-index:2}
+@media(max-width:860px){#life .voyage{font-size:12px;right:2%;bottom:1%}#life .info{bottom:22%}#life.class .voyage{bottom:110px}}

@@ -12,7 +12,7 @@ const server = createServer((req, res) => {
     res.writeHead(404).end();
     return;
   }
-  const mime = {'.js':'text/javascript', '.css':'text/css', '.html':'text/html', '.woff2':'font/woff2', '.json':'application/json', '.jpg':'image/jpeg', '.png':'image/png','.glb':'model/gltf-binary'};
+  const mime = {'.js':'text/javascript', '.css':'text/css', '.html':'text/html', '.woff2':'font/woff2', '.json':'application/json', '.jpg':'image/jpeg', '.png':'image/png','.glb':'model/gltf-binary','.mp3':'audio/mpeg'};
   res.setHeader('Content-Type', mime[extname(path)] || 'application/octet-stream');
   createReadStream(path).pipe(res);
 }).listen(0, '127.0.0.1');
@@ -58,10 +58,12 @@ try {
     await page.waitForFunction(()=>window.__life.settled);
     await page.screenshot({type:'jpeg',quality:95,path:join(dir,name+'.jpg')});
   };
-  await page.goto(origin+'/chrono/index.html?view=zhizn#gagarin-1961');
+  await page.goto(origin+'/chrono/index.html?view=zhizn'+(process.env.PROFILE?'&profile':'')+'#gagarin-1961');
   await page.waitForFunction(()=>window.__life);
   const seek=async s=>page.evaluate(s=>window.__life.seek(s,true),s);
   const flag=n=>process.argv.includes('--'+n);
+  if(flag('six'))await (await import('./zhizn-six.mjs')).six(page,dir);
+  if(flag('roam'))await (await import('./zhizn-six.mjs')).roam(page,dir);
   if(flag('shots')||flag('preview')){
     if(flag("preview"))await page.setViewportSize({width:960,height:540});
     await seek(10);await page.keyboard.press('v');
@@ -111,6 +113,7 @@ try {
     const gaps=stats(frames.slice(1).map(([t],i)=>t-frames[i][0]));
     const active=frames.filter(f=>f[2]);
     const activeCode=stats(active.map(([,ms])=>ms));
+    if(process.env.PROFILE)writeFileSync(join(dir,'profile.json'),JSON.stringify(await page.evaluate(()=>window.__life.profile)));
     const peak=await page.evaluate(()=>window.__life.peak);
     const slow=active.filter(f=>f[1]>16.7).map(f=>({second:+f[3].toFixed(2),ms:+f[1].toFixed(2)}));
     const data={width:1920,height:1080,preparationMs,frames:frames.length,code,gaps,peak,rendered:active.length,activeCode,slow,errors};
@@ -204,6 +207,7 @@ try {
       console.log(s,await page.evaluate(()=>window.__life.frame));
     }
   }
+  if(process.env.PROFILE)writeFileSync(join(dir,'profile.json'),JSON.stringify(await page.evaluate(()=>window.__life.profile)));
   const peak=await page.evaluate(()=>window.__life.peak);
   console.log({peak,errors});
   assert.deepEqual(errors,[]);

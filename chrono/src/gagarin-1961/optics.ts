@@ -8,11 +8,11 @@ import { randomSequence } from './workshop';
 export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, camera:T.PerspectiveCamera,staticRig=false) {
   const solid=new T.WebGLRenderTarget(1,1,{samples:4,depthTexture:new T.DepthTexture(1,1),type:T.HalfFloatType});
   const contact=new T.WebGLRenderTarget(1,1,{depthBuffer:false});
-  const pixel=new T.Vector2();
+  const pixel=new T.Vector2(),range=new T.Vector2(70,1800);
   const quad=new T.PlaneGeometry(2,2);
   const shaded = new T.Mesh(quad,new T.ShaderMaterial({
     vertexShader:QUAD_VERT, fragmentShader: occlusion, depthTest:false,depthWrite:false,
-    uniforms:{ albedo:{value:solid.texture}, z:{value:solid.depthTexture}, pixel:{value:pixel} },
+    uniforms:{ range:{value:range}, albedo:{value:solid.texture}, z:{value:solid.depthTexture}, pixel:{value:pixel} },
   }));
   const shaft={value:new T.Vector4()},world={value:new T.Matrix4()};
   const cache=new T.Mesh(quad,new T.ShaderMaterial({
@@ -63,6 +63,7 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
         mote.recoil.value=r.recoil;
       }
       if(dirty){
+        range.set(camera.near,camera.far);
         // The long route has a fixed light and fixed occluders. A turn
         // changes the colour/depth plate, never the light-space depth.
         renderer.shadowMap.needsUpdate=!staticRig||!shadowReady;
@@ -124,18 +125,20 @@ function dust(scene:T.Scene) {
 
 const occlusion=/* glsl */ `
 uniform sampler2D z,albedo;
-uniform vec2 pixel;
+uniform vec2 pixel,range;
 varying vec2 vUv;
-float depth(vec2 uv){return 126000./(1800.-1730.*texture2D(z,uv).r);}
+float depth(vec2 uv){return range.x*range.y/(range.y-(range.y-range.x)*texture2D(z,uv).r);}
 void main(){
   float d=depth(vUv);
   float occ=0.;
   float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   vec3 halo=vec3(0.);
+  vec2 v=vec2(cos(grain*6.28),sin(grain*6.28));
+  const mat2 rotate=mat2(-.737368878,.675490294,-.675490294,-.737368878);
   for(int i=0;i<24;i++){
-    float a=2.39996*float(i)+grain*6.28;
     float r=(float(i)+.5)/24.;
-    vec2 offset=vec2(cos(a),sin(a))*pixel*(2.+r*r*56.);
+    vec2 offset=v*pixel*(2.+r*r*56.);
+    v=rotate*v;
     float dz=d-depth(vUv+offset);
     occ+=smoothstep(1.,6.+r*6.,dz)*(1.-smoothstep(10.,100.,dz));
     halo+=clamp(texture2D(albedo,vUv+offset).rgb-.54,0.,.7);

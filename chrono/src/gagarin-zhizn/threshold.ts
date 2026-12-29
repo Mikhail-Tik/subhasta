@@ -8,7 +8,7 @@ import { ease, wave } from './route';
 // bridge joins the two in metres. Inside the ball the instrument frame is mm.
 export function threshold(scene:T.Scene,stairs:T.Group,camera:T.Camera) {
   const surface=new T.Group(),frame=steel(0x5b655b),paint=steel(0xb09554),dark=steel(0x1a2325),
-    seat=steel(0x4b5552,.05),rubber=steel(0x242321),nickel=steel(0xaaa997,.63),web=steel(0xac996f,0),red=steel(0xb5300e);
+    nickel=steel(0xaaa997,.63);
   const y=29.17;
   const left=new T.Vector3(-8.86,y,5.25),right=new T.Vector3(-.1,y,3.36);
   const path=group(surface);path.position.lerpVectors(left,right,.5);
@@ -52,30 +52,9 @@ export function threshold(scene:T.Scene,stairs:T.Group,camera:T.Camera) {
     rod(path,frame,[-3.51,-.64,.65*k],[5.13,-.64,.65*k],.058);
   }
   // A short neck let into the fairing, an open seat and two harness straps.
-  // The looking-back view after the cut shows this opening from inside.
-  const rim=group(surface,0,30.43,1.387);
-  disc(rim,rubber,0,0,.003,.524,.025);
-  for(let j=0;j<9;j++)ring(rim,j%2?dark:seat,0,0,.027+j*.036,.444,.038);
-  for(const s of [-1,1]){
-    box(rim,seat,s*.169,-.094,.048,.129,.48,.104,.04).rotation.z=s*.12;
-    box(rim,web,s*.124,-.014,.111,.053,.429,.012,.004).rotation.z=s*-.21;
-    box(rim,nickel,s*.121,.034,.124,.068,.053,.016);
-    box(rim,seat,s*.121,.034,.134,.051,.016,.004);
-    cable(rim,dark,.026,[[s*.157,-.28,.182],[s*.23,-.192,.149],[s*.261,.012,.158],[s*.23,.19,.143]]);
-    box(rim,frame,s*.222,.009,.19,.054,.159,.062,.01);
-    disc(rim,red,s*.217,.058,.226,.02,.018);
-  }
-  box(rim,seat,0,.233,.086,.293,.178,.094,.043);
-  for(let j=0;j<6;j++)box(rim,dark,0,.176+.02*j,.14,.199,.005,.009);
-  ring(rim,nickel,0,0,.329,.457,.057);
-  ring(rim,rubber,0,0,.342,.401,.021);
-  ring(rim,frame,0,0,.371,.479,.013);
-  for(let i=0;i<30;i++){
-    const a=tau*i/30,x=.459*Math.cos(a),y=.459*Math.sin(a);
-    disc(rim,dark,x,y,.387,.016,.008,6);
-    disc(rim,nickel,x,y,.393,.012,.01,6);
-    box(rim,rubber,x,y,.398,.016,.002,.003).rotation.z=a*19;
-  }
+  // The same assembly continues into the seated view.
+  const rim=seatRim();
+  rim.position.set(0,30.43,1.387);surface.add(rim);
   box(surface,frame,0,29.277,1.966,1.18,.206,.46);
   box(surface,nickel,0,29.388,1.974,1.19,.025,.469);
   box(surface,paint,0,29.403,2.181,1.19,.017,.035);
@@ -155,4 +134,35 @@ export function threshold(scene:T.Scene,stairs:T.Group,camera:T.Camera) {
       hand.scale.y=.00102;
     }
   };
+}
+
+// The transfer pose uses the same harness on both sides of the unit
+// conversion. Place it in the chair frame until it leaves the frustum.
+export function seatRim(){
+  const frame=steel(0x5b655b),dark=steel(0x1a2325),seat=steel(0x4b5552,.05),
+    rubber=steel(0x242321),nickel=steel(0xaaa997,.63),web=steel(0xac996f,0),red=steel(0xb5300e);
+  const rim=new T.Group();
+  disc(rim,rubber,0,0,.003,.524,.025);
+  for(let j=0;j<9;j++)ring(rim,j%2?dark:seat,0,0,.027+j*.036,.444,.038);
+  for(const s of [-1,1]){
+    box(rim,seat,s*.169,-.094,.048,.129,.48,.104,.04).rotation.z=s*.12;
+    box(rim,web,s*.124,-.014,.111,.053,.429,.012,.004).rotation.z=s*-.21;
+    box(rim,nickel,s*.121,.034,.124,.068,.053,.016);
+    box(rim,seat,s*.121,.034,.134,.051,.016,.004);
+    cable(rim,dark,.026,[[s*.157,-.28,.182],[s*.23,-.192,.149],[s*.261,.012,.158],[s*.23,.19,.143]]);
+    box(rim,frame,s*.222,.009,.19,.054,.159,.062,.01);
+    disc(rim,red,s*.217,.058,.226,.02,.018);
+  }
+  box(rim,seat,0,.233,.086,.293,.178,.094,.043);
+  for(let j=0;j<6;j++)box(rim,dark,0,.176+.02*j,.14,.199,.005,.009);
+  ring(rim,nickel,0,0,.329,.457,.057);
+  ring(rim,rubber,0,0,.342,.401,.021);
+  ring(rim,frame,0,0,.371,.479,.013);
+  for(let i=0;i<30;i++){
+    const a=tau*i/30,x=.459*Math.cos(a),y=.459*Math.sin(a);
+    disc(rim,dark,x,y,.387,.016,.008,6);
+    disc(rim,nickel,x,y,.393,.012,.01,6);
+    box(rim,rubber,x,y,.398,.016,.002,.003).rotation.z=a*19;
+  }
+  return rim;
 }
