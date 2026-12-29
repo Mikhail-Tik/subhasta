@@ -114,7 +114,8 @@ export function looksOf(fig: Pick<Figure, 'id' | 'dress' | 'height' | 'years'>):
   /* P-17: the men of a dress with years (an army's) each their own hair, and the brows and the moustache with it: black, dark and
      middle brown, light brown, fair, red; most of them brown */
   const tone = Math.floor(h * TONES.length), pick = man ? HAIR[man.hair] ?? TONES[tone]! : YEARS[fig.dress] ? TONES[tone]! : null;
-  const hair = (YEARS[fig.dress] ? new THREE.Color(d.hair) : new THREE.Color(hairTone(fig, d.hair))).lerp(new THREE.Color(pick ?? 0), pick ? 0.85 : 0).lerp(new THREE.Color(0xb9b4ab), 0.9 * grey).getHex();
+  /* (and within a tone each his own shade: of eight tones, two men of eleven at Fili came out one hair) */
+  const hair = (YEARS[fig.dress] ? new THREE.Color(d.hair) : new THREE.Color(hairTone(fig, d.hair))).lerp(new THREE.Color(pick ?? 0), pick ? 0.72 + 0.2 * habit(fig.id, 43) : 0).multiplyScalar(pick ? 0.93 + 0.14 * habit(fig.id, 44) : 1).lerp(new THREE.Color(0xb9b4ab), 0.9 * grey).getHex();
   return { old, grey, bald: THREE.MathUtils.smoothstep(old, 0.35, 0.9) * (0.3 + 0.7 * habit(fig.id, SALT.bald)), hair, fair: man ? PEOPLE_FAIR[man.hair] ?? 0 : pick ? FAIR[tone]! : 0,
     burn: fig.dress.endsWith('1812') || fig.dress.startsWith('fr-') ? 0.25 + 0.75 * habit(fig.id, SALT.burn) : 0.35 * habit(fig.id, SALT.burn),
     stout: d.extras.includes('musket') ? 0 : habit(fig.id, SALT.stout) ** 1.4 * (0.3 + 0.7 * old) };
