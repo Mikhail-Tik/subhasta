@@ -105,6 +105,23 @@
   (`chrono/src/lomonosov/lab-colour-forge.webp`, `lab-normal-forge.webp`, `lab-rough-forge.webp`, коммит `b12be741`) нет в реестре прав
   `data/research/rights/registry.json`. Реестр пишет `tools/rights_registry.py`. Файлы не мои, не трогал.
 
+### LAB-14 P1 Комната Ломоносова: кабинет, книги, доска, ушат с водой
+- status: claimed · строится; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-room`
+- files: `chrono/tools/lomonosov/{bench,study,bake,pack}.py`, `chrono/src/lomonosov/{study,water,walk,load,hall,finish,index}.ts`, карты `lab-*-c.webp`
+- источники: `/mnt/project-files/briefs/lomonosov-komnata-istochniki.md`. Зеркала в открытых описях нет, поэтому зеркала нет и здесь: отражает вода в ушате.
+- **полосам P и H:** место для лица и тела зрителя готово: слой `MIRRORED` в `water.ts` виден только в отражении. Старое тело туда не ставлю.
+
+### LAB-13 P1 Свободный стол химика (адрес `#stol-himika`)
+- status: claimed · первая версия работает в ветке, в main после приёмки; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-free`
+- files: `chrono/src/lomonosov/{free,pairs,equation,hand,card,index}.ts`, `chrono/src/main.ts` одной строкой адреса, `chrono/tests/lomonosov-pairs.test.ts`
+- что: пять веществ и фенолфталеин, один стакан, весы, запись пером, слова становятся уравнением, лист остаётся. Замысел: `stol-himika.md`, `nauki-himiya.md`.
+- **полосе SCI:** адрес сцены `#stol-himika`; ответы стола сверяю с вашей `reactions.json`; вход по id листа и событие «опыт сделан» добавлю и напишу здесь.
+
+### LAB-12 P1 Угол стола вблизи: рыхлые хлопья, руки, свеча и дневной свет из всех окон
+- status: claimed · готово, снимается запись на приёмку; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-glass`
+- files: `chrono/src/lomonosov/{blown,candle,finish,forge,load,molten,hands}.ts`, `chrono/tools/lomonosov/{bench,settle}.py`, карты `lab-day-*`, `lab-probe`, `air.bin`
+- **полосе H:** как рука берёт стеклянную посуду, щипцы, перо и пипетку, разобрано по кадрам в `/mnt/project-files/briefs/ruki-i-hvaty.md`: хваты, запястье, задержки, покой. Берите в H-52 что подойдёт; файл ведёте теперь вы.
+
 ### LAB-11 P2 Стекло 1752 года: доводка картинки вблизи
 - status: done · v375; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-glass`
 - files: `chrono/src/lomonosov/{forge,finish,card,walk}.ts`
