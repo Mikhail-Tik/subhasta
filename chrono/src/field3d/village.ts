@@ -100,27 +100,60 @@ export interface Settled {
   /** the axes of what is built, with half its breadth: no tree and no grass there */
   shells: { pts: P[]; half: number[] }[];
 }
+/** what a lot takes up, m: from its front away from the street, and to the left and the right of the izba's middle; a town's has no garden */
+const LOT = { front: -1.5, deep: 43, yard: 21, left: -4.6, right: 12.4 } as const;
+/** Two quadrangles (corners in turn) that touch or cross. */
+const meet = (p: readonly P[], q: readonly P[]): boolean => ![p, q].some((o) => o.some((a, i) => {
+  const c = o[(i + 1) % 4]!, nx = c.z - a.z, nz = a.x - c.x, on = (w: readonly P[]): [number, number] => { const d = w.map((k) => k.x * nx + k.z * nz); return [Math.min(...d), Math.max(...d)]; };
+  const [p0, p1] = on(p), [q0, q1] = on(q); return p1 <= q0 || q1 <= p0;
+}));
+const spin = (x: number, z: number, yaw: number, a: number, b: number): P => ({ x: x + Math.cos(yaw) * a - Math.sin(yaw) * b, z: z + Math.sin(yaw) * a + Math.cos(yaw) * b });
 /** Where a village's houses stand: two rows along its street — the road through it when there is one, else the slope's contour. The
- *  number of the houses and their places are a scheme. */
+ *  number of the houses and their places are a scheme. L-112: a village grew house by house: its street bends, neighbours stand wall to wall or with a waste plot between
+ *  them, one nearer to the ruts and another farther, each turned a little his own way, and no house looks straight into the one across. A town's streets are as they were. */
 export function settle(v: Village, height: Height): Settled {
   const e = 12, gx = height(v.x + e, v.z) - height(v.x - e, v.z), gz = height(v.x, v.z + e) - height(v.x, v.z - e);
   const yaw = v.yaw ?? (Math.hypot(gx, gz) > 1e-3 ? Math.atan2(gx, -gz) : 0.3) + Math.PI / 2, sx = Math.sin(yaw), sz = -Math.cos(yaw);
-  const per = Math.ceil(v.houses / 2), out: Settled = { lots: [], wells: [], streets: [], shells: [] };
-  const on = (along: number, across: number): P => ({ x: v.x + sx * along - sz * across, z: v.z + sz * along + sx * across });
+  const per = Math.ceil(v.houses / 2), out: Settled = { lots: [], wells: [], streets: [], shells: [] }, town = !!v.town || !!v.stone, half = ((per - 1) / 2) * 24, gap = v.church ? 45 : 0;
+  const own = (n: number): number => rnd(v.x * 0.37 + v.z * 0.11 + 3.1, n + 0.5);
+  /* how far the street goes aside at `along`, and its turn there: less where a road of the plan gives it, none by the church */
+  const far = half + gap + 22, sway = town ? 0 : (v.yaw === undefined ? 5 : 2.6) + own(1) * (v.yaw === undefined ? 4 : 1.4), beat = (Math.PI * (0.9 + own(2) * 0.8)) / Math.max(60, far), phase = own(3) * TAU;
+  const aside = (along: number): number => { const k = v.church ? Math.min(1, Math.max(0, (Math.abs(along) - 30) / 40)) : 1; return sway * k * k * (3 - 2 * k) * (Math.sin(along * beat + phase) - (v.church ? 0 : Math.sin(phase))); };
+  const on = (along: number, across: number): P => { const w = across + aside(along); return { x: v.x + sx * along - sz * w, z: v.z + sz * along + sx * w }; };
+  /* the places along the street: as many metres as an even row would take, dealt out unevenly, a side apart from the other */
+  const places = [-1, 1].map((side) => {
+    const n = side < 0 ? per : v.houses - per, tight = 17.6, spare = Array.from({ length: Math.max(0, n - 1) }, (_, i) => { const r = own(20 + side * 7 + i * 1.9); return 0.12 + r * r * r * 2.4 + (own(60 + side * 5 + i * 2.3) < 0.15 ? 1.6 : 0); });
+    const all = spare.reduce((q, w) => q + w, 0) || 1, free = (n - 1) * (24 - tight), at: number[] = []; let along = -((n - 1) / 2) * 24 + (own(9 + side) - 0.5) * 9;
+    for (let i = 0; i < n; i++) { at.push(along); along += tight + ((spare[i] ?? 0) / all) * free; }
+    return at;
+  });
+  const boxes: P[][] = [];
   for (let k = 0; k < v.houses; k++) {
     const side = k < per ? -1 : 1, i = k < per ? k : k - per;
     const h1 = Math.sin(k * 12.9898 + v.x) * 43758.5453, r = h1 - Math.floor(h1), h2 = Math.sin(k * 78.233 + v.z) * 43758.5453, r2 = h2 - Math.floor(h2);
-    /* the houses start beyond the church's ground, when the village has one */
-    const along = (i - (per - 1) / 2) * 24 + (r - 0.5) * 6 + (v.church ? Math.sign(i - (per - 1) / 2 || 1) * 45 : 0);
-    if (r2 < (v.stone ?? 0)) { const p = on(along, side * (13 + r * 3)); out.lots.push({ ...p, yaw: yaw + Math.PI / 2 + (r - 0.5) * 0.06, seed: k, stone: { l: 13 + r * 7, w: 9 + r2 * 20, h: r > 0.45 ? 8.5 : 5.2 } }); out.shells.push({ pts: [p, { x: p.x + 0.1, z: p.z }], half: [9, 9] }); continue; }
-    const p = on(along, side * (9 + r * 1.5)), turn = Math.atan2(sx * side, -sz * side) + (r - 0.5) * 0.08, q = { x: p.x + Math.cos(turn) * 19, z: p.z + Math.sin(turn) * 19 };
-    out.lots.push({ ...p, yaw: turn, seed: k * 7.3 + v.x * 0.013 + v.z * 0.007 });
-    out.shells.push({ pts: [p, q], half: [4.4, 4.4] });
+    if (town) {
+      /* the houses start beyond the church's ground, when the village has one */
+      const along = (i - (per - 1) / 2) * 24 + (r - 0.5) * 6 + (v.church ? Math.sign(i - (per - 1) / 2 || 1) * 45 : 0);
+      if (r2 < (v.stone ?? 0)) { const p = on(along, side * (13 + r * 3)); out.lots.push({ ...p, yaw: yaw + Math.PI / 2 + (r - 0.5) * 0.06, seed: k, stone: { l: 13 + r * 7, w: 9 + r2 * 20, h: r > 0.45 ? 8.5 : 5.2 } }); out.shells.push({ pts: [p, { x: p.x + 0.1, z: p.z }], half: [9, 9] }); continue; }
+      const p = on(along, side * (9 + r * 1.5)), turn = Math.atan2(sx * side, -sz * side) + (r - 0.5) * 0.08;
+      out.lots.push({ ...p, yaw: turn, seed: k * 7.3 + v.x * 0.013 + v.z * 0.007 });
+      out.shells.push({ pts: [p, spin(p.x, p.z, turn, 19, 0)], half: [4.4, 4.4] });
+      continue;
+    }
+    const straight = Math.atan2(sx * side, -sz * side), want = places[k < per ? 0 : 1]![i]!, deep = v.houses <= 20 ? LOT.deep : LOT.yard, back = 8.8 + r * r * 4.6 + (r2 < 0.14 ? 4 : 0);
+    /* its own way about the line of the street; where it would lean on a yard that is there already, it stands straighter, then farther on */
+    for (let t = 0; ; t++) {
+      const along = want + (v.church ? Math.sign(want || 1) * 45 : 0) + Math.max(0, t - 3) * 0.7, bend = Math.atan2(aside(along + 2) - aside(along - 2), 4), turn = straight + bend * 0.5 + (r - 0.5) * 0.3 * Math.max(0, 1 - t / 3), p = on(along, side * back);
+      const box = [[LOT.front, LOT.left], [deep, LOT.left], [deep, LOT.right], [LOT.front, LOT.right]].map(([a, b]) => spin(p.x, p.z, turn, a!, b!));
+      if (t < 60 && boxes.some((q) => meet(q, box))) continue;
+      boxes.push(box); out.lots.push({ ...p, yaw: turn, seed: k * 7.3 + v.x * 0.013 + v.z * 0.007 }); out.shells.push({ pts: [p, spin(p.x, p.z, turn, 19, 0)], half: [4.4, 4.4] });
+      break;
+    }
   }
   /* a well in the street for every seven houses or so */
   const wells = Math.floor(v.houses / 7);
   for (let k = 0; k < wells; k++) out.wells.push({ ...on(((k + 0.5) / wells - 0.5) * per * 24 + (v.church ? (k ? 45 : -45) : 0) + 12, 5.5), yaw: yaw - Math.PI / 2 });
-  const end = ((per - 1) / 2) * 24 + (v.church ? 45 : 0) + 22;
+  const end = half + gap + 22;
   if (v.houses) for (const [a, b] of v.church ? [[-end, -32], [32, end]] : [[-end, end]]) { const n = Math.ceil((b! - a!) / 12); const run: Street = Array.from({ length: n + 1 }, (_, i) => on(a! + ((b! - a!) * i) / n, Math.sin(i * 1.7 + v.x) * 0.7)); run.open = true; out.streets.push(run); }
   if (v.church) out.shells.push({ pts: [{ x: v.x - 21, z: v.z }, { x: v.x + 11, z: v.z }], half: [8, 8] });
   return out;
