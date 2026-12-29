@@ -16,6 +16,8 @@ interface Trait { i: Uint16Array; d: Int8Array; scale: number; eyes: number[] }
 let made: { base: Float32Array; age: Float32Array; heavy: Float32Array; woman: Float32Array; traits: Map<string, Trait>; tris: Uint16Array; nb: Int32Array[] } | null = null;
 /** the cage at rest (no trait, no age): one shape for every head, for what depends on the mesh's lay alone (heads.ts) */
 export const faceBase = (): Float32Array => tables().base;
+/** P-17: the cage's triangles, for the bare-head stand (tools/stand/bare.ts) */
+export const faceTris = (): Uint16Array => tables().tris;
 function tables(): NonNullable<typeof made> {
   if (made) return made;
   const p = bytes(data.pos), q = new Int16Array(p.buffer, p.byteOffset, p.byteLength / 2), base = Float32Array.from(q, (v) => v / 20000);
@@ -161,7 +163,9 @@ export function weightsOf(face: Face, seed: number, mood?: number): [string, num
   /* the mouth's corners: a little up or down, by the seed; most mouths at rest are level */
   /* (P-17: a portrait's too a little more often up than down: the cage's mouth falls at its corners, and a council of men all a little sad
      at their mouths read as one family) */
-  const corner = mood !== undefined ? 0.28 + (own(41) - 0.4) * 0.7 : (own(41) - 0.32) * 0.45;
+  /* (P-17: and for those without a portrait, the more the older: MakeHuman's age pulls the corners down, and the old men of a crowd all
+     frowned alike) */
+  const corner = mood !== undefined ? 0.28 + (own(41) - 0.4) * 0.7 + 0.55 * (face.old ?? 0) : (own(41) - 0.32) * 0.45;
   w.push([corner > 0 ? 'mouth/mouth-angles-up' : 'mouth/mouth-angles-down', Math.abs(corner)]);
   for (const [side, k] of [['r', 0], ['l', 1]] as const) {
     /* (P-16: no face quite the same on both sides: a cheekbone a little higher or fuller on one) */
@@ -190,7 +194,10 @@ const CAP: Record<string, number> = { 'chin/chin-height': 0.6, 'chin/chin-promin
 /** P-17: and for a face without a portrait, the nose, the fat of the head and of the cheeks held nearer to the middle still: summed from
  *  the build, the clerk's word for the nose and the seed, a long hooked nose read as a caricature and a full face as swollen */
 const NAMELESS_CAP: Record<string, number> = { 'nose/nose-hump': 0.6, 'nose/nose-scale-vert': 0.45, 'nose/nose-scale-depth': 0.5, 'nose/nose-point': 0.4,
-  'head/head-fat': 0.55, 'cheek/r-cheek-volume': 0.45, 'cheek/l-cheek-volume': 0.45, 'nose/nose-volume': 0.5 };
+  'head/head-fat': 0.55, 'cheek/r-cheek-volume': 0.45, 'cheek/l-cheek-volume': 0.45, 'nose/nose-volume': 0.5,
+  /* (and the mouth's width and the lower jaw drawn back: summed to the full, a wide thin mouth over a jaw drawn back read as a frown over
+     no chin, on the grey heads as on the dressed) */
+  'mouth/mouth-scale-horiz': 0.45, 'chin/chin-prognathism': 0.2, 'mouth/mouth-lowerlip-volume': 0.6 };
 function net(w: [string, number][], more?: Record<string, number>): [string, number][] {
   const sum = new Map<string, number>(), order: string[] = [];
   for (const [n, x] of w) {
