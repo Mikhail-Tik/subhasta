@@ -1,0 +1,310 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "before": "02d90463",
+  "after": "70166157",
+  "captures": {
+    "01-prayer.jpg": {
+      "route": "direct",
+      "frame": 1527,
+      "seconds": 50.9,
+      "x": 208.68792,
+      "z": -53.9007,
+      "triangles": 1983505,
+      "calls": 53,
+      "programs": 44
+    },
+    "02-pack.jpg": {
+      "route": "direct",
+      "frame": 1982,
+      "seconds": 66.06667,
+      "x": 281.24535,
+      "z": -67.68662,
+      "triangles": 1939359,
+      "calls": 43,
+      "programs": 44
+    },
+    "03-drum.jpg": {
+      "route": "direct",
+      "frame": 2491,
+      "seconds": 83.03333,
+      "x": 365.24242,
+      "z": -83.64606,
+      "triangles": 1610867,
+      "calls": 52,
+      "programs": 44
+    },
+    "04-sun.jpg": {
+      "route": "direct",
+      "frame": 2748,
+      "seconds": 91.6,
+      "x": 406.67596,
+      "z": -91.51843,
+      "triangles": 1669891,
+      "calls": 43,
+      "programs": 44
+    },
+    "05-deck.jpg": {
+      "route": "direct",
+      "frame": 3138,
+      "seconds": 104.6,
+      "x": 463.09474,
+      "z": -102.238,
+      "triangles": 1492995,
+      "calls": 47,
+      "programs": 44
+    },
+    "06-hail.jpg": {
+      "route": "direct",
+      "frame": 3638,
+      "seconds": 121.26667,
+      "x": 546.61662,
+      "z": -118.10716,
+      "triangles": 1638668,
+      "calls": 50,
+      "programs": 44
+    },
+    "07-well.jpg": {
+      "route": "water",
+      "frame": 4405,
+      "seconds": 146.83333,
+      "x": 637.65943,
+      "z": -126.11437,
+      "triangles": 1768229,
+      "calls": 50,
+      "programs": 44
+    },
+    "08-sip.jpg": {
+      "route": "water",
+      "frame": 5268,
+      "seconds": 175.6,
+      "x": 637.65943,
+      "z": -126.11437,
+      "triangles": 1783955,
+      "calls": 53,
+      "programs": 44
+    },
+    "09-push.jpg": {
+      "route": "direct",
+      "frame": 5002,
+      "seconds": 166.73333,
+      "x": 777.41031,
+      "z": -161.95796,
+      "triangles": 1688602,
+      "calls": 48,
+      "programs": 44
+    },
+    "10-entry.jpg": {
+      "route": "direct",
+      "frame": 6543,
+      "seconds": 218.1,
+      "x": 1019.00906,
+      "z": -207.86172,
+      "triangles": 1218454,
+      "calls": 42,
+      "programs": 44
+    },
+    "do/01-horse.jpg": {
+      "route": "step5-direct",
+      "frame": 688,
+      "seconds": 22.93333,
+      "x": 66.49693,
+      "z": -26.88442,
+      "triangles": 1605346,
+      "calls": 56,
+      "programs": 40
+    },
+    "posle/01-horse.jpg": {
+      "route": "step5-direct",
+      "frame": 688,
+      "seconds": 22.93333,
+      "x": 66.49693,
+      "z": -26.88442,
+      "triangles": 1850010,
+      "calls": 49,
+      "programs": 44
+    },
+    "do/02-hand.jpg": {
+      "route": "step5-hill",
+      "frame": 1445,
+      "seconds": 48.16667,
+      "x": 130.39136,
+      "z": -15.08545,
+      "triangles": 1568730,
+      "calls": 55,
+      "programs": 40
+    },
+    "posle/02-hand.jpg": {
+      "route": "step5-hill",
+      "frame": 1445,
+      "seconds": 48.16667,
+      "x": 130.39136,
+      "z": -15.08545,
+      "triangles": 1209290,
+      "calls": 32,
+      "programs": 44
+    },
+    "do/03-observer.jpg": {
+      "route": "step5-hill",
+      "frame": 1211,
+      "seconds": 40.36667,
+      "x": 130.39136,
+      "z": -15.08545,
+      "triangles": 1594942,
+      "calls": 59,
+      "programs": 40
+    },
+    "posle/03-observer.jpg": {
+      "route": "step5-hill",
+      "frame": 1211,
+      "seconds": 40.36667,
+      "x": 130.39136,
+      "z": -15.08545,
+      "triangles": 1803781,
+      "calls": 47,
+      "programs": 44
+    },
+    "do/04-leaves.jpg": {
+      "route": "step5-direct",
+      "frame": 3022,
+      "seconds": 100.73333,
+      "x": 489.43487,
+      "z": -107.24263,
+      "triangles": 1516718,
+      "calls": 63,
+      "programs": 40
+    },
+    "posle/04-leaves.jpg": {
+      "route": "step5-direct",
+      "frame": 3022,
+      "seconds": 100.73333,
+      "x": 489.43487,
+      "z": -107.24263,
+      "triangles": 1635689,
+      "calls": 50,
+      "programs": 44
+    },
+    "do/05-march.jpg": {
+      "route": "step5-direct",
+      "frame": 1881,
+      "seconds": 62.7,
+      "x": 288.18852,
+      "z": -69.00582,
+      "triangles": 1750880,
+      "calls": 65,
+      "programs": 40
+    },
+    "posle/05-march.jpg": {
+      "route": "step5-direct",
+      "frame": 1881,
+      "seconds": 62.7,
+      "x": 288.18852,
+      "z": -69.00582,
+      "triangles": 2052459,
+      "calls": 50,
+      "programs": 44
+    },
+    "do/06-verge.jpg": {
+      "route": "step5-hill",
+      "frame": 960,
+      "seconds": 32.0,
+      "x": 115.23722,
+      "z": -16.0645,
+      "triangles": 1532476,
+      "calls": 57,
+      "programs": 40
+    },
+    "posle/06-verge.jpg": {
+      "route": "step5-hill",
+      "frame": 960,
+      "seconds": 32.0,
+      "x": 115.23722,
+      "z": -16.0645,
+      "triangles": 1662604,
+      "calls": 47,
+      "programs": 44
+    },
+    "do/07-hint.jpg": {
+      "route": "step5-hill",
+      "frame": 1326,
+      "seconds": 44.2,
+      "x": 130.39136,
+      "z": -15.08545,
+      "triangles": 1605853,
+      "calls": 60,
+      "programs": 40
+    },
+    "posle/07-hint.jpg": {
+      "route": "step5-hill",
+      "frame": 1326,
+      "seconds": 44.2,
+      "x": 130.39136,
+      "z": -15.08545,
+      "triangles": 1814401,
+      "calls": 48,
+      "programs": 44
+    },
+    "do/08-town.jpg": {
+      "route": "step5-direct",
+      "frame": 6021,
+      "seconds": 200.7,
+      "x": 1015.30637,
+      "z": -207.15821,
+      "triangles": 1168901,
+      "calls": 47,
+      "programs": 40
+    },
+    "posle/08-town.jpg": {
+      "route": "step5-direct",
+      "frame": 6021,
+      "seconds": 200.7,
+      "x": 1015.30637,
+      "z": -207.15821,
+      "triangles": 1209804,
+      "calls": 42,
+      "programs": 44
+    },
+    "do/09-focus.jpg": {
+      "route": "step5-hill",
+      "frame": 1838,
+      "seconds": 61.26667,
+      "x": 130.39136,
+      "z": -15.08545,
+      "triangles": 1573921,
+      "calls": 50,
+      "programs": 40
+    },
+    "posle/09-focus.jpg": {
+      "route": "step5-hill",
+      "frame": 1838,
+      "seconds": 61.26667,
+      "x": 130.39136,
+      "z": -15.08545,
+      "triangles": 1401143,
+      "calls": 35,
+      "programs": 44
+    },
+    "do/10-bridge.jpg": {
+      "route": "step5-direct",
+      "frame": 2771,
+      "seconds": 92.36667,
+      "x": 450.37301,
+      "z": -99.82087,
+      "triangles": 1557240,
+      "calls": 63,
+      "programs": 40
+    },
+    "posle/10-bridge.jpg": {
+      "route": "step5-direct",
+      "frame": 2771,
+      "seconds": 92.36667,
+      "x": 450.37301,
+      "z": -99.82087,
+      "triangles": 1647287,
+      "calls": 46,
+      "programs": 44
+    }
+  }
+}
