@@ -141,7 +141,7 @@ describe('G-3 · остановка во дворе',()=>{
   });
 });
 
-import { end, sectionTime } from '../src/field3d/torzhok/route';
+import { end, sectionTime, openingOnExit } from '../src/field3d/torzhok/route';
 import { News, choices } from '../src/field3d/torzhok/news';
 import { asking, forget } from '../src/story/courier/station';
 import { decode } from '../src/story/courier/memory';
@@ -175,6 +175,20 @@ describe('G-3 · ответ на станции и выезд',()=>{
       previous=w;
     }
     expect(news.pose(47).work-previous).toBeCloseTo(1);
+  });
+  it('поворачивается к сеням до смены двора и остаётся в стороне от створки на всём её ходу',()=>{
+    let minimum=Infinity;
+    for(let tick=0;tick<=240;tick++){
+      const t=65.8+tick/100;
+      const {cx,cz,look}=sight(t);
+      const angle=openingOnExit(t)*1.62;
+      const x=.564-cx,z=-5.636-cz;
+      const along=Math.max(0,Math.min(.9,x*Math.cos(angle)+z*Math.sin(angle)));
+      minimum=Math.min(minimum,Math.hypot(x-along*Math.cos(angle),z-along*Math.sin(angle)));
+      if(t<=66)expect(angle).toBe(0);
+      if(Math.abs(t-66)<.04)expect(Math.abs(look-Math.PI)).toBeLessThan(.09);
+    }
+    expect(minimum).toBeGreaterThan(.28);
   });
   it('выходит в ту же дверь, садится в седло и проходит в створе ворот и моста',()=>{
     let last=sight(duration),max=0,turn=0;

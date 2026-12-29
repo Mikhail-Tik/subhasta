@@ -9,7 +9,7 @@ import { lamplight } from './cloth';
 import { follow } from './meet';
 import { steam } from './steam';
 import { Batch } from './work';
-import { ease } from './route';
+import { ease, openingOnExit } from './route';
 
 // The leaf on the wall is a prop. Only the heading is set in type. The
 // broken rows of ink are not a facsimile or an invented quotation.
@@ -102,6 +102,9 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air,scene:T.Scene,maste
       wood.stick([x1,y,-5.714],[x2,y,-5.714],.112,c,.12,14);
     wood.stick([-3.62,y-.083,-11.36],[-3.62,y-.088,-5.806],.024,0x302117);
   }
+  // Keep the grain and index order of the continuous inner wall on
+  // both sides of the transition. Only these crowns extend into the hall.
+  const crowns=wood.indexCount;
   for(const z of [-6.07,-7.95,-9.75,-10.9]){
     wood.box([0,2.649,z],[7.26,.224,.178],0x553525);
     wood.stick([-3.592,2.02,z],[-3.013,2.68,z],.064,oak);
@@ -189,7 +192,7 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air,scene:T.Scene,maste
   notice(room);
   engravings(room);
   const tick=clock(room);
-  wood.finish(room,timber,false);
+  const lining=wood.finish(hall,timber,false);
   detail.finish(room,undefined,false);
   gold.finish(room,new T.MeshStandardMaterial({vertexColors:true,metalness:.56,roughness:.46}),false);
   const vapour=steam(room,air,false);
@@ -200,8 +203,11 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air,scene:T.Scene,maste
     const k=ease(48.67,54.81,t);
     room.visible=t>=48.5;
     hall.visible=t>=9;
-    // Shut behind the traveller. Only open once the courtyard has drawn.
-    door.rotation.y=-1.62*(out>64?ease(66.04,67.39,out):1-ease(53.11,55.07,t));
+    lining.visible=room.visible||out>64&&out<68;
+    lining.geometry.setDrawRange(0,room.visible?Infinity:crowns);
+    // The latch releases after the first yard frame. Finish the inward
+    // swing before the approaching eye reaches the arc of the handle.
+    door.rotation.y=-1.62*(out>64?openingOnExit(out):1-ease(53.11,55.07,t));
     tick.rotation.z=.185*Math.sin(c*Math.PI);
     follow(visitor,eye,.09,.31,c);
     visitor.turn('spine',.09+.017*Math.sin(c*1.69),.107);

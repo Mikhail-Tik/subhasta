@@ -36,6 +36,9 @@ export class Batch {
   oval(p: Point, size: Point, c: number, rot?: Point) {
     this.add(new T.SphereGeometry(1, 12, 9).scale(...size), c, p, rot);
   }
+  get indexCount() {
+    return this.parts.reduce((n,g)=>n+g.index!.count,0);
+  }
   geometry() {
     const g = mergeGeometries(this.parts);
     this.parts = [];
