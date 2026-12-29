@@ -46,7 +46,7 @@ export class FieldView extends BaseView {
     if (!relief) return;
     const { battle: { id }, study } = this.options;
     const light = shared ?? undefined;
-    if (['moscow','petersburg','senate-1825','smolensk'].includes(id)) {
+    if (['moscow','petersburg','senate-1825','smolensk','paris-1812'].includes(id)) {
       this.decor = buildCapitals(scene,relief,id,this.visit.masonry,this.visit.manors,light,this.visit.blazes ?? []);
     }
     this.streets = buildRoutine(scene,relief,study && id === 'moscow' ? 'comparison' : id,light,this.visit.blazes ?? []);

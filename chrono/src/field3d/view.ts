@@ -608,6 +608,7 @@ export class FieldView {
     /* no tree and no grass on a road, in a street, in a house */
     g.lanes = new BrookMap([...ways.map((r) => ({ pts: r.pts, half: r.pts.map(() => r.width / 2) })), ...settled.flatMap((q) => q.shells)]);
     this.trees = new Trees(g, cover, lightShared, 1100);
+    crowd.underTrees(this.trees);   // L-100: the men go round the trunks
     this.grass = new Grass(lightShared, cover.tex, g.grid, terrainUniforms, undefined, undefined, g.brooks, g.lanes);
     this.scene.add(this.trees.mesh, this.grass.mesh);
     this.trees.mesh.layers.enable(CASTS);

@@ -10,6 +10,7 @@
      · the width of a file (0.62 m, elbow to elbow: the regulation asks for «le tact des coudes» and gives no figure) is ours, and so are open
        order (pairs 9 m apart, every other pair 6 m back) and the crews' places round a gun. */
 import { DRILL } from '../core/battle';
+import { partyPlace } from './shared/colours';
 import type { Formation } from './crowd';
 import { LIMBER, TEAM } from './geometry';
 
@@ -24,6 +25,13 @@ export const DIVISION_GAP = 3 * 0.65;
 
 export interface Lines { files: number; ranks: number; fileSpacing: number; rankSpacing: number; columnFiles: number; crewPerGun: number; men: number }
 
+/** L-101: a battalion on foot has divisions, each a rank of the column wide; a company of skirmishers and a squadron fill theirs rank by rank */
+export const divided = (g: { columnFiles: number; ranks: number }): boolean => g.ranks > 2 && g.columnFiles >= 12;
+/** the files of the column's division `d`: the last one, as it thins, closes to its middle, as the line does */
+export const divisionFiles = (d: number, alive: number, cf: number, R: number): number => Math.min(cf, Math.max(1, Math.ceil((alive - d * cf * R) / R)));
+/** the ranks of a column, those of a thinned last division counted whole */
+export const columnRanks = (alive: number, g: { columnFiles: number; ranks: number }): number => { const R = divided(g) ? g.ranks : 1; return Math.ceil(alive / (Math.max(1, g.columnFiles) * R)) * R; };
+
 /** A man's place in his unit: x to the right of its centre, z behind its front, his own turn, his rank (see slot() in crowd.ts). */
 export function slotOf(form: Formation, n: number, seed: number, alive: number, g: Lines): { x: number; z: number; turn: number; rank: number } {
   const R = Math.max(g.ranks, 1), sf = g.fileSpacing, sr = g.rankSpacing;
@@ -33,8 +41,11 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
     return { x: (f - (F - 1) * 0.5) * sf + j1 * 0.14, z: r * sr + j2 * 0.13, turn: 0, rank: r };
   }
   if (form === 'column') {
-    const cf = Math.max(g.columnFiles, 1), f = n % cf, r = Math.floor(n / cf);
-    return { x: (f - (cf - 1) * 0.5) * sf + j1 * 0.15, z: r * sr + Math.floor(r / R) * DIVISION_GAP + j2 * 0.14, turn: 0, rank: r % R };
+    const cf = Math.max(g.columnFiles, 1);
+    if (!divided(g)) { const f = n % cf, r = Math.floor(n / cf); return { x: (f - (cf - 1) * 0.5) * sf + j1 * 0.15, z: r * sr + Math.floor(r / R) * DIVISION_GAP + j2 * 0.14, turn: 0, rank: r % R }; }
+    /* L-101: a division is the same men in the column as in the line, and each keeps his file and his rank in it */
+    const d = Math.floor(n / (cf * R)), m = n - d * cf * R, F = divisionFiles(d, alive, cf, R), f = Math.floor(m / R), r = m % R;
+    return { x: (f - (F - 1) * 0.5) * sf + j1 * 0.15, z: (d * R + r) * sr + d * DIVISION_GAP + j2 * 0.14, turn: 0, rank: r };
   }
   if (form === 'open') {
     const k = sf / 0.62, pr = Math.floor(n / 2), m = n % 2, Pn = Math.ceil(alive / 2);
@@ -194,7 +205,7 @@ export function unpackGate(v: number): Pick<Gate, 'split' | 'mode' | 'every'> {
 export function behind(form: Formation, alive: number, g: Lines): number {
   const R = Math.max(1, g.ranks);
   if (form !== 'column') return R * g.rankSpacing + 1;
-  const last = Math.ceil(alive / Math.max(1, g.columnFiles)) - 1;
+  const last = columnRanks(alive, g) - 1;
   return last * g.rankSpacing + Math.floor(last / R) * 1.95 + 1.6;
 }
 /** Where a man goes from his place (x, z) while the way is open: to the right and back, m, how he turns there, and how much of it he has gone, 0…1; null: he stays. */
@@ -263,10 +274,13 @@ export function mirror(form: Formation, n: number, x: number, g: Lines): number 
 }
 
 /** The place of a company's officer or sergeant k of K (six to a company), as oslot() in crowd.ts gives it; null where the
- *  formation shows none (Règlement 1791, p. 8; the column's file closers p. 168; on the road, ours). */
-export function oslotOf(form: Formation, k: number, K: number, alive: number, g: Lines): { x: number; z: number; turn: number; rank: number } | null {
+ *  formation shows none; `lead` — how far behind the front the colours stand (Règlement 1791, p. 8; the column's file closers p. 168; on the road, ours). */
+export function oslotOf(form: Formation, k: number, K: number, alive: number, g: Lines, lead = 0): { x: number; z: number; turn: number; rank: number } | null {
   const R = Math.max(g.ranks, 1), sf = g.fileSpacing, sr = g.rankSpacing;
-  const C = Math.max(1, Math.floor(K / 6 + 0.01)), c = Math.min(Math.floor(k / 6), C - 1), role = k - 6 * Math.floor(k / 6);
+  const C = Math.max(1, Math.floor(K / 6 + 0.01));
+  /* L-99: who stands with the colours comes after them */
+  if (k > 6 * C - 0.5) { const q = partyPlace(form, k - 6 * C, K - 6 * C, C, alive, g, lead); return q && { ...q, turn: 0, rank: R }; }
+  const c = Math.min(Math.floor(k / 6), C - 1), role = k - 6 * Math.floor(k / 6);
   const along = [0, 0.75, 0.25, 0.5, 1, 0.5][role]!, inward = role < 3 ? 0 : role === 3 ? 0.5 : -0.5;
   if (form === 'line') {
     const W = Math.ceil(alive / R) * sf, Wc = W / C, xr = W * 0.5 - c * Wc;
@@ -287,7 +301,7 @@ export function oslotOf(form: Formation, k: number, K: number, alive: number, g:
 /** The depth of a formation behind its front, m (for the far block and for placing a second line). */
 export function depthOf(form: Formation, alive: number, g: Lines): number {
   if (form === 'line') return Math.max(g.ranks, 1) * g.rankSpacing;
-  if (form === 'column') { const rows = Math.ceil(alive / Math.max(g.columnFiles, 1)); return rows * g.rankSpacing + Math.floor(rows / Math.max(g.ranks, 1)) * DIVISION_GAP; }
+  if (form === 'column') { const rows = columnRanks(alive, g); return rows * g.rankSpacing + Math.floor(rows / Math.max(g.ranks, 1)) * DIVISION_GAP; }
   if (form === 'march') return Math.ceil(alive / 8) * Math.max(g.rankSpacing * 2, 1.3);
   if (form === 'team') return TEAM[1] + 1.5;
   return 8;

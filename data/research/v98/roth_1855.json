@@ -1,5 +1,5 @@
 {
- "about": "Очевидец Бородина о коннице: лошади без всадников и «переменный успех» конных схваток (доска L-96, L-95).",
+ "about": "Очевидец Бородина о коннице: лошади без всадников и «переменный успех» конных схваток и о людях под огнём (доска L-96, L-95, L-98).",
  "date": "2026-12-28",
  "source": {
   "author": "Ludwig Freiherr Roth von Schreckenstein (1789–1858), Generallieutenant; в 1812 году при 4-м кавалерийском корпусе Латур-Мобура, пишет «als Augenzeuge» (с. 5)",
@@ -32,8 +32,16 @@
    "original": "Die Division Rozniecky …, focht noch rechts von uns gegen Russische Kavallerie, die mit abwechselndem Glück bis an die Artillerie heranprallte.",
    "translation": "дивизия Рожнецкого … ещё сражалась правее нас с русской конницей, которая с переменным успехом налетала до самой артиллерии",
    "translator": "перевод редакции"
+  },
+  {
+   "flag": "V",
+   "where": "с. 42, прим. 28",
+   "from": "сверено по изображению листа 28 дек 2026",
+   "original": "Später erregten solche Ereignisse kein Aufsehen mehr, und es kam sehr bald dahin, daß die Mannschaft sich nur nach Denen noch theilnehmend umsah, die ganz in der Nähe zusammengeschossen wurden. — Auffallend ist es mir indeß doch gewesen, daß auch an diesem Tage, trotzdem daß die Mannschaft äußerst ruhig im stärksten Feuer aushielt, das Bücken (wenn die Kugeln hart über die Glieder wegstrichen) nicht ganz aufhörte, und ich schließe daraus, daß es nur wenige Menschen gibt, die sich stets in dem Maße in der Gewalt haben, daß sie nicht unwillkürlich den Körper bewegen, vielleicht dem Drucke der Luft nachgeben, da ein jeder Verständige sehr bald einsehen muß, daß die Gefahr, im Augenblicke wo er sich bückt, längst vorüber ist. — Ich habe sogar wahrgenommen, daß alte Soldaten, die anscheinend in der größten Gemüthsruhe das Springen einer Granate abwarteten, sich dennoch bückten oder bewegten, wenn später eine Kugel sehr nahe an ihnen vorbeiflog. — Diese Erscheinung wiederholte sich selbst noch, nachdem wir schon Stunden lang beschossen worden waren …",
+   "translation": "Позже такие случаи уже не привлекали внимания, и очень скоро дошло до того, что люди с участием оглядывались лишь на тех, кого убивало совсем рядом. — Меня всё же удивило, что и в этот день, хотя люди чрезвычайно спокойно выдерживали сильнейший огонь, пригибание (когда ядра проносились вплотную над рядами) не прекращалось совсем; отсюда я заключаю, что лишь немногие всегда владеют собой настолько, чтобы невольно не двинуть телом, быть может, уступая напору воздуха: ведь всякий разумный человек очень скоро понимает, что в то мгновение, когда он пригибается, опасность давно миновала. — Я замечал даже, что старые солдаты, которые с виду в величайшем спокойствии ждали, пока разорвётся граната, всё-таки пригибались или двигались, когда позже ядро пролетало очень близко от них. — Это повторялось и тогда, когда нас обстреливали уже не один час …",
+   "translator": "перевод редакции"
   }
  ],
- "in_product": "справка поля «Конный бой» и «Лошади без всадников» (chrono/src/field3d/army.ts ARMY_NOTES); правило — chrono/src/field3d/shared/riderless.ts",
- "ours": "доля всадников, которые падают одни (36 %), место каждой такой лошади в строю и то, как лежат лошадь и всадник, — реконструкция"
+ "in_product": "справка поля «Конный бой» и «Лошади без всадников», «Под огнём» (chrono/src/field3d/army.ts ARMY_NOTES); правило — chrono/src/field3d/shared/riderless.ts и chrono/src/field3d/shared/startle.ts",
+ "ours": "доля всадников, которые падают одни (36 %), место каждой такой лошади в строю и то, как лежат лошадь и всадник, — реконструкция; сколько людей пригибается, как низко, как долго и на сколько секунд оборачиваются соседи — реконструкция"
 }

@@ -18,7 +18,7 @@
    the watchmen's boxes are instanced too; one draw lays a shade under all of them, one the chimneys' smoke; only the lanes within 350 m of
    the eye are walked. */
 import * as THREE from 'three';
-import { booth, DIGIT_MARK, farTownsman, farTownswoman, HANG, KIT, KIT_MARK, LOAD, loads, type Look, lookOf, POSE, shaftHorse, STRAP, townsman, townswoman, WARE } from './shared/townsfolk';
+import { bits, booth, DIGIT_MARK, farTownsman, farTownswoman, HANG, KIT, KIT_MARK, LOAD, loads, type Look, lookOf, POSE, shaftHorse, STRAP, townsman, townswoman, WARE } from './shared/townsfolk';
 import type { Spot } from './shared/form';
 import { onHead } from './shared/manform';
 import { LIMB_GLSL, SKIRT_STRIDE, STRIDE, WALK_GLSL } from './shared/walk';
@@ -1137,4 +1137,65 @@ export class Life {
     for (const m of this.materials) m.dispose();
     puffTile().dispose();
   }
+}
+
+
+/** Z-7. Фабер дю Фор, «Smolensk, 18 Aug», Brown, bdr:ufvcjhjd,
+ * data/research/v35/pictures/brown-ufvcjhjd-smolensk-18-aug.jpg.
+ * Рисунок подтверждает женщину с коромыслом. Вторая с узлом, краски,
+ * часы до пожара и путь во дворе ворот — допущение. */
+export function gateResidents(scene: THREE.Scene, g: Ground, gate: { x: number; z: number }, shared: Record<string, THREE.IUniform>) {
+  const geo = dressed(townswoman('near')), shadow = new THREE.InstancedBufferGeometry();
+  const pair = (name: string, n: number, data?: number[]) => {
+    const attr = new THREE.InstancedBufferAttribute(data ? new Float32Array(data) : new Float32Array(2*n), n);
+    geo.setAttribute(name, attr);
+    return attr;
+  };
+  const at = pair('aAt',4), act = pair('aDo',4);
+  pair('aSize',2,[.94,1.02,.975,.96]);
+  pair('aFolk',4,[.37,bits(WARE.kerchief,WARE.jacket,WARE.pails),POSE.pails,1,
+    .64,bits(WARE.cap,WARE.shawl,WARE.bundle),POSE.armful,1]);
+  pair('aC0',3,[.29,.37,.44,.57,.29,.185]);
+  pair('aC1',3,[.49,.30,.19,.30,.22,.16]);
+  pair('aC2',3,[.79,.64,.49,.26,.32,.41]);
+  const clothes = new THREE.ShaderMaterial({ uniforms: { ...shared, uFigure: { value: FOLK.woman }, uWheel: { value: new THREE.Vector2() } },
+    vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide });
+  const quad = new THREE.PlaneGeometry(2,2), shape = new THREE.InstancedBufferAttribute(new Float32Array(8),4);
+  shadow.index = quad.index;
+  shadow.setAttribute('position',quad.getAttribute('position'));
+  shadow.setAttribute('aAt',at); shadow.setAttribute('aShape',shape);
+  const fall = new THREE.ShaderMaterial({ uniforms: shared, vertexShader: SHADE_VS, fragmentShader: SHADE_FS,
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const figures = new THREE.Mesh(geo,clothes), shade = new THREE.Mesh(shadow,fall);
+  figures.frustumCulled = shade.frustumCulled = false;
+  geo.instanceCount = shadow.instanceCount = 2;
+  figures.name = 'У Днепровских ворот · допущение'; shade.renderOrder = 2;
+  scene.add(figures,shade);
+  const place = (i: number,x: number,z: number,yaw: number) => {
+    const y = g.heightAt(x,z);
+    const sun = shared.uSun!.value as THREE.Vector3, inv = -2.5/(Math.hypot(sun.x,sun.z) || 1);
+    at.setXYZW(i,x,y,z,yaw);
+    shape.setXYZW(i,.32,.30,1.57,(g.heightAt(x+sun.x*inv,z+sun.z*inv)-y)/2.5);
+  };
+  return {
+    update(seconds: number, eye: THREE.Vector3, minute: number, dayMinute: number) {
+      figures.visible = shade.visible = dayMinute >= 0 && dayMinute < 1440+17*60 && minute >= 420 && minute < 1140
+        && Math.hypot(eye.x-gate.x,eye.z-gate.z,eye.y-g.heightAt(gate.x,gate.z)) < 145;
+      if (!figures.visible) return;
+      // Hold at each end to turn. The stride is measured on this side of
+      // the road, away from the columns crossing from the bridge.
+      const t = (seconds+9)%32, back = t>=16, local = t%16;
+      const go = THREE.MathUtils.smoothstep(local,1,13), u = back ? 1-go : go;
+      const yaw = Math.atan2(-4.62,-6.65)+Math.PI*((back ? 1 : 0)+THREE.MathUtils.smoothstep(local,13,15));
+      place(0,gate.x+6.1-4.62*u,gate.z+10+6.65*u,yaw);
+      place(1,gate.x-4.56,gate.z+22.96,.32);
+      act.setXYZW(0,go*Math.hypot(4.62,6.65)/(.94*SKIRT_STRIDE),0,
+        Math.min(1,Math.max(0,(local-1)*(13-local)/23))*SKIRT_STRIDE/STRIDE,seconds+3);
+      act.setXYZW(1,0,0,0,seconds+11);
+      at.needsUpdate = act.needsUpdate = shape.needsUpdate = true;
+    },
+    dispose() {
+      scene.remove(figures,shade); geo.dispose(); shadow.dispose(); quad.dispose(); clothes.dispose(); fall.dispose();
+    },
+  };
 }

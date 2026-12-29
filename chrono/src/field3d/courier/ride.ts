@@ -1,5 +1,5 @@
 import { Reactions } from './reactions';
-import { column, roadOffset } from './formation';
+import { Passage, roadOffset } from './formation';
 import { surfaceHeight, woodland } from './land';
 
 export const headings = { walk: 1, trot: 2, gallop: 3 } as const;
@@ -81,9 +81,11 @@ export class Ride {
   // When the reins change hands the horse and the man keep separate
   // footprints. A passing cart also has to leave room for the dismount.
   readonly beside = { x: 0, z: 0, side: 0 };
-  private readonly convoy = column();
+  readonly passage: Passage;
   private traffic: readonly Obstacle[] = [];
-  constructor(readonly obstacles: readonly Obstacle[], public columnTime = 2 + mountTime) {}
+  constructor(readonly obstacles: readonly Obstacle[], public columnTime = 2 + mountTime) {
+    this.passage = new Passage(obstacles, trunks);
+  }
   private clear(x: number, z: number, yaw: number) {
     const near = byBank.get(Math.floor(x / 8) + 1024 * Math.floor(z / 8));
     return canStand(x, z, yaw, this.obstacles) && canStand(x, z, yaw, this.traffic)
@@ -113,15 +115,8 @@ export class Ride {
 
   step(target: number, steer: number) {
     this.elapsed += tick;
-    if (Math.abs(roadOffset(this.x, this.z) + 1.5) < 5.75) {
-      this.traffic = this.convoy(this.columnTime + tick, this.x);
-      if (canStand(this.x, this.z, this.yaw, this.traffic)
-        && (!this.beside.side || this.clearance(this.beside.x, this.beside.z, this.traffic))) this.columnTime += tick;
-      else this.traffic = this.convoy(this.columnTime, this.x);
-    } else {
-      this.columnTime += tick;
-      if (this.traffic.length) this.traffic = [];
-    }
+    this.traffic = this.passage.advance(this, tick);
+    this.columnTime += tick;
     // The rider may no longer steer, but the horse must finish settling.
     // Freezing the last braking roll here carried it all the way through
     // a dismount, only releasing it when the rider was back in the saddle.

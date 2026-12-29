@@ -20,13 +20,22 @@ export interface LadderSpec {
   /** the scene's route id (data/eras GroundRoute, engine 'room') */
   route: string;
   country: { name: string; fly: Pose };
-  town: { name: string; fly: Pose };
+  town: { name: string; fly: Pose;
+    /** what stood there in the ladder's year and is known where it stood: small names on the town, shown on this rung only */
+    marks?: { name: string; lat: number; lng: number; side: 'left' | 'right'; dy: number }[] };
   /** the quarter: from the globe (`fly`) where the globe is sharp enough, or from the scene's own air over its yard (`sight`) */
   quarter?: { name: string; fly?: Pose; sight?: InSight };
   /** the last rung's name: what the eyes find there (a table, a bench) */
   last: string;
   /** words that mark a «В это же время» place as the scene's own (its lines go to the last rung) */
   here: string[];
+  /** the ladder's own year, where the last rung is not the room scene's own (the experiment of 1756 under a room of 1752): the Earth says
+   *  it, and no line after it is taken; only the year, as the source names it, no season */
+  year?: number;
+  /** the last rung opens a place of its own and not the room (src/lomonosov: `laboratory(host, arrival)`), where the eyes come in */
+  lab?: { from: { x: number; y: number; z: number; yaw: number; pitch: number }; seconds: number;
+    /** what the last rung says of it, with its source (the place's own card, src/lomonosov/card.ts) */
+    words: { text: string; source: string }[] };
   /** where the Earth is seen from: the part of the world the place is in */
   earth: Pose;
 }
@@ -36,11 +45,27 @@ export const LADDERS: Record<string, LadderSpec> = {
     route: 'lomonosov-lab-1752',
     earth: [54, 26, 9800, 0, 0],
     country: { name: 'Россия', fly: [59.2, 33.5, 2300, 22, 0] },
-    town: { name: 'Петербург', fly: [59.94, 30.3, 70, 38, 0] },
-    /* at a few kilometres the globe's ground is a blur: the island is seen from the scene's own air, over the yard on the 2-я линия */
-    quarter: { name: 'Васильевский остров', sight: { space: 'yard', x: -30, y: 12, z: 10, bearing: 65, tilt: -17, lens: 55 } },
-    last: 'Стол',
+    /* the town to the right of the words, the gulf under them; low enough that the delta's islands read (fine tiles of level 6) */
+    town: { name: 'Петербург', fly: [59.95, 30.18, 48, 36, 0],
+      /* both stand where they stood in 1756 (the fortress from 1703, the Admiralty from 1704): their places are today's */
+      marks: [
+        { name: 'Петропавловская крепость', lat: 59.9500, lng: 30.3167, side: 'right', dy: -26 },
+        { name: 'Адмиралтейство', lat: 59.9375, lng: 30.3086, side: 'right', dy: 22 },
+      ] },
+    /* at a few kilometres the globe's ground is a blur: the island is seen from the scene's own air, over the yard on the 2-я линия, from
+       26 m over the neighbours' roofs, so the spires and the Kunstkamera stand over them (board LAB-4: the quarter is built round it) */
+    quarter: { name: 'Васильевский остров', sight: { space: 'yard', x: -48, y: 26, z: 17, bearing: 65, tilt: -12, lens: 55 } },
+    /* the last rung is the experiment with copper and fire (src/lomonosov, board LAB-2): the eyes come in under the ceiling at the hall's
+       door and sit down at the table by themselves in 2.6 s (the point the LAB lane gave on the board, 28 Dec); the report that records
+       such experiments is of 1756, so the whole ladder is of 1756 (the coordinator, 28 Dec) */
+    last: 'Лаборатория',
     here: ['лаборатория'],
+    year: 1756,
+    lab: {
+      from: { x: 2.6, y: 3.6, z: 1.2, yaw: 0.94, pitch: -0.7 }, seconds: 2.6,
+      /* the year alone: the report is of October and November 1756 and names no month of the experiment (board LAB-5) */
+      words: [{ text: 'Лаборатория Академии на Васильевском острове, 1756 год. В отчёте за этот год Ломоносов пишет, что нагревал металлы в запаянных сосудах: прибавляется ли вес от одного жара.', source: 'М. В. Ломоносов, Полное собрание сочинений, т. 10, с. 388, 392–393' }],
+    },
   },
 };
 
@@ -79,21 +104,23 @@ export function ladderWords(l: LadderSpec, rung: string, scene: RoomScene): Stop
   const line = (s: Sourced): { text: string; source?: string } => ({ text: s.text, source: sourceOf(s, scene) });
   const town = l.town.name;
   /* only what had already happened by the scene's day: a line of the year after would read as a mistake on the way down into this one */
-  const same = (scene.sametime ?? []).filter((q) => !scene.date || q.date.slice(0, scene.date.length) <= scene.date);
+  const until = l.year ? String(l.year) : scene.date;
+  const same = (scene.sametime ?? []).filter((q) => !until || q.date.slice(0, until.length) <= until);
   const own = (q: (typeof same)[number]): boolean => l.here.some((w) => q.place?.includes(w));
   const inTown = (q: (typeof same)[number]): boolean => q.place === town || !!q.place?.startsWith(town + ',');
   const inside = same.filter(own), ofTown = same.filter((q) => !own(q) && inTown(q)), beyond = same.filter((q) => !own(q) && !inTown(q));
   const dated = (q: (typeof same)[number]): { text: string; source?: string } => ({ ...line(q.line), text: `${q.place}, ${dayWords(q.date)}: ${q.line.text}` });
   switch (rung) {
     case 'earth':
-      return { big: String(scene.year), small: [{ text: `${up(scene.dateLine ?? String(scene.year))}. ${scene.place}.` }] };
+      return { big: String(l.year ?? scene.year), small: [{ text: l.year ? `${scene.place}, ${l.year} год.` : `${up(scene.dateLine ?? String(scene.year))}. ${scene.place}.` }] };
     case 'country':
-      return { big: l.country.name, small: beyond.length ? beyond.slice(0, 2).map(dated) : [{ text: `${up(scene.dateLine ?? String(scene.year))}.` }] };
+      return { big: l.country.name, small: beyond.length ? beyond.slice(0, 2).map(dated) : [{ text: l.year ? `${l.year} год.` : `${up(scene.dateLine ?? String(scene.year))}.` }] };
     case 'town':
       return { big: town, small: ofTown.slice(0, 2).map(dated) };
     case 'quarter':
       return { big: l.quarter?.name ?? town, small: scene.fabric?.measure ? [line(scene.fabric.measure)] : [] };
     default:
+      if (l.lab) return { big: l.last, small: [{ text: `${scene.person?.name ?? scene.title}${scene.person?.life ? `, ${scene.person.life}` : ''}.` }, ...l.lab.words] };
       return { big: l.last, small: [{ text: `${scene.person?.name ?? scene.title}${scene.person?.life ? `, ${scene.person.life}` : ''}.` }, line(scene.lede), ...inside.slice(0, 1).map(dated)] };
   }
 }

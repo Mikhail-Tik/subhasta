@@ -38,6 +38,29 @@ export function dress(man: T.Object3D, colours: Record<string, Fabric>, maps: Wa
       if (first.name === 'Coat') {
         const p = g.getAttribute('position'), colour = g.getAttribute('color');
         const legs = p.count - parts[2].geometry.attributes.position.count;
+        // Short folds pull towards the armhole and the two rows of
+        // buttons. Work on the coat alone, before the skeleton bends it.
+        const ridge = (d: number) => Math.exp(-d * d) - .66 * Math.exp(-((d + 1.36) ** 2));
+        for (let i = 0; i < original.attributes.position.count; i++) {
+          const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+          if (y < 1.135 || y > 1.44 || z < .018) continue;
+          const u = Math.abs(x), sign = Math.sign(x);
+          const h = y + .007 * sign + .017 * Math.cos(26 * x);
+          const chest = T.MathUtils.smoothstep(u, .036, .092) * (1 - T.MathUtils.smoothstep(u, .14, .189));
+          const fold = ridge((h - 1.256 - .55 * u) * 79) + .63 * ridge((h - 1.19 - .74 * u) * 104)
+            + .47 * ridge((u + .28 * y - .482) * 124);
+          const sleeve = T.MathUtils.smoothstep(u, .163, .195);
+          const crease = ridge((y + .42 * u - 1.446 - .009 * sign) * 74)
+            + .52 * ridge((y - .68 * u - 1.153) * 92);
+          const tension = T.MathUtils.smoothstep(z, .018, .071) * T.MathUtils.smoothstep(y, 1.135, 1.2)
+            * (1 - T.MathUtils.smoothstep(y, 1.385, 1.44)) * (fold * chest + crease * sleeve);
+          p.setZ(i, z + .0065 * tension);
+          const shade = 1 + .19 * tension;
+          // The exported dye is normalized Uint16. A highlight above
+          // unity would wrap around to black when written back.
+          colour.setXYZ(i, Math.min(1, colour.getX(i) * shade),
+            Math.min(1, colour.getY(i) * shade), Math.min(1, colour.getZ(i) * shade));
+        }
         // Relax the all-around compression toward the pattern of the
         // sleeve / breeches. Keep shorter oblique folds on the inside.
         for (let i = 0; i < p.count; i++) {
@@ -156,6 +179,16 @@ function surface(maps: Wardrobe['maps'], fabric: Fabric[], seed: number) {
           diffuseColor.rgb *= (1.-soot)*mix(vec3(1.),vec3(.92,.68,.62),cheek);
         ` : /* glsl */ `
           float napShade=texture2D(nap,tc).r;
+          if(wear.y==3.5 && vRest.y>1.18){
+            // The rolled seam travels around the sleeve with the cloth.
+            float join=abs(vRest.x)-.182+.018*cos((vRest.y-1.31)*14.)-.105*vRest.z;
+            float width=max(.0017,fwidth(join));
+            float seam=exp(-pow(abs(join)/width,2.));
+            float lip=exp(-pow(abs(join-.0031)/width,2.));
+            float edge=smoothstep(1.185,1.29,vRest.y);
+            float fibre=texture2D(grit,rub*1.32).r;
+            diffuseColor.rgb*=(1.+edge*(.23*lip-.47*seam))*(.75+.49*fibre);
+          }
           if(wear.y>9.){
             float stress=1.-smoothstep(.0,.025,abs(vRest.y-.778));
             float creases=sin(409.*vRest.y+51.*vRest.z+1.6*sin(83.*vRest.z));
@@ -209,8 +242,11 @@ export function skeleton(model: T.Object3D) {
       // Its vertices follow the bones. The transform inside the rig is fixed.
       o.matrixAutoUpdate = false;
     }
-    if (!(o instanceof T.Bone)) return;
-    bones[o.name] = o;
+    // A GLTFLoader can come from a second copy of Three (e.g. Node ESM
+    // and the test runner). Use Three's own cross-module type flag.
+    const joint = o as T.Bone;
+    if (!joint.isBone) return;
+    bones[o.name] = joint;
     // A finger's local matrix changes only when taking or releasing the
     // reins. Its world matrix continues to follow the moving hand.
     if (/^d[1-5][1-3][LR]$/.test(o.name)) o.matrixAutoUpdate = false;

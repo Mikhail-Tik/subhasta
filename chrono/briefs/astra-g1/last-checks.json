@@ -1,0 +1,532 @@
+{
+ "branch": "codex/astra-g1",
+ "main": "58df2fa5",
+ "merge": "a6c0ae81",
+ "dateUtc": "2026-12-28",
+ "status": "Остановлено по просьбе автора. Проверки не зелёные. PR не открыт.",
+ "browser": "Chromium 156.0.8078.79, SwiftShader. На видеокарте не измерено.",
+ "afterPR45": {
+  "tsc": 0,
+  "pack": 0,
+  "indexJSBytes": 809531,
+  "rights": {
+   "exit": 0,
+   "rows": [
+    "Test Files  1 passed (1)",
+    "Tests  3 passed (3)",
+    "Duration  302ms (transform 56%, import 23%, tests 16%, worker 5%)"
+   ]
+  },
+  "mainControl": {
+   "tsc": 0,
+   "pack": 0,
+   "indexJSBytes": 809609,
+   "rights": {
+    "exit": 0,
+    "rows": [
+     "Test Files  1 passed (1)",
+     "Tests  3 passed (3)",
+     "Duration  249ms (transform 53%, tests 22%, import 19%, worker 6%)"
+    ]
+   }
+  },
+  "measure": {
+   "command": "CHROME_PATH=/usr/bin/chromium node tools/measure.mjs --part i/100",
+   "totalSections": 72,
+   "finished": 18,
+   "passed": 15,
+   "failed": 3,
+   "interrupted": "21/100",
+   "weight": [
+    "ok each part beside the page, heaviest 970 KB (timemachine-By6YlcMs.js) ≤ 1000 KB",
+    "ok battlefield files, read on opening 6057 KB for the record",
+    "ok files of the preview artifact 185 ≤ 185",
+    "ok first screen: page, code, data, fonts 1391 KB (14 files) ≤ 1500 KB",
+    "ok first screen with the relief pictures 1656 KB (relief 265) ≤ 1800 KB"
+   ],
+   "finishedSections": [
+    {
+     "part": "3/100",
+     "exit": 0,
+     "rows": [
+      "ok view: the ground of Moscow from its link 7724 KB (40 files) for the record"
+     ]
+    },
+    {
+     "part": "4/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene vienna-belvedere-1759 56 ≤ 115"
+     ]
+    },
+    {
+     "part": "5/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene lomonosov-lab-1752 45 ≤ 115"
+     ]
+    },
+    {
+     "part": "6/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene erebuni-782bc 50 ≤ 115"
+     ]
+    },
+    {
+     "part": "7/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene rome-forum 50 ≤ 115"
+     ]
+    },
+    {
+     "part": "8/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene moscow-university-1755 61 ≤ 115"
+     ]
+    },
+    {
+     "part": "9/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene marx-london 34 ≤ 115"
+     ]
+    },
+    {
+     "part": "10/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene mendeleev-1869 42 ≤ 115"
+     ]
+    },
+    {
+     "part": "11/100",
+     "exit": 1,
+     "rows": [
+      "FAIL draw calls, 1:1 scene tauride-duma-1906 119 ≤ 115"
+     ]
+    },
+    {
+     "part": "12/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene winter-palace-1914 51 ≤ 115"
+     ]
+    },
+    {
+     "part": "13/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene nikolskoe-1885 93 ≤ 115"
+     ]
+    },
+    {
+     "part": "14/100",
+     "exit": 1,
+     "rows": [
+      "FAIL draw calls, 1:1 scene nikolskoe-1885-01-11 did not open ≤ 115"
+     ]
+    },
+    {
+     "part": "15/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene khodynka-1896 59 ≤ 115"
+     ]
+    },
+    {
+     "part": "16/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene mkht-1902 84 ≤ 115"
+     ]
+    },
+    {
+     "part": "17/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene cherry-orchard-1904 84 ≤ 115"
+     ]
+    },
+    {
+     "part": "18/100",
+     "exit": 1,
+     "rows": [
+      "FAIL draw calls, 1:1 scene petrograd-1917 did not open ≤ 115"
+     ]
+    },
+    {
+     "part": "19/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene bloody-sunday-1905 74 ≤ 115"
+     ]
+    },
+    {
+     "part": "20/100",
+     "exit": 0,
+     "rows": [
+      "ok draw calls, 1:1 scene portsmouth-1905 78 ≤ 115"
+     ]
+    }
+   ]
+  },
+  "notCompleted": [
+   "Остальные части measure и сравнение с чистым 58df2fa5",
+   "Повтор полного Vitest, walk и smooth после PR №45"
+  ]
+ },
+ "beforePR45": {
+  "main": "8ca33f4d",
+  "vitestAndWalk": {
+   "build": "af47c3d7, обход 97c57db7",
+   "vitest": {
+    "exit": 1,
+    "rows": [
+     "× каждое изображение сборки есть в реестре 93ms",
+     "× the banks and seams are drawn with the ground they belong to: not one draw call more in any scene 61686ms",
+     "FAIL  tests/rights-registry.test.ts > реестр прав > каждое изображение сборки есть в реестре",
+     "+   \"docs/img/v35/cw-kolchak-omsk.jpg\",",
+     "+   \"docs/img/v35/cw-kolchak.jpg\",",
+     "+   \"docs/img/v35/cw-wrangel-poster.jpg\",",
+     "+   \"docs/img/v35/cw-wrangel.jpg\",",
+     "FAIL  tests/shore.test.ts > the scenes > the banks and seams are drawn with the ground they belong to: not one draw call more in any scene",
+     "Error: Test timed out in 60000ms.",
+     "Test Files  2 failed | 210 passed | 1 skipped (213)",
+     "Tests  2 failed | 3122 passed | 1 skipped (3125)",
+     "Duration  480.88s (tests 79%, import 19%, transform 2%)"
+    ]
+   },
+   "mainVitest": {
+    "exit": 1,
+    "rows": [
+     "× the banks and seams are drawn with the ground they belong to: not one draw call more in any scene 60808ms",
+     "× каждое изображение сборки есть в реестре 39ms",
+     "FAIL  tests/rights-registry.test.ts > реестр прав > каждое изображение сборки есть в реестре",
+     "+   \"docs/img/v35/cw-kolchak-omsk.jpg\",",
+     "+   \"docs/img/v35/cw-kolchak.jpg\",",
+     "+   \"docs/img/v35/cw-wrangel-poster.jpg\",",
+     "+   \"docs/img/v35/cw-wrangel.jpg\",",
+     "FAIL  tests/shore.test.ts > the scenes > the banks and seams are drawn with the ground they belong to: not one draw call more in any scene",
+     "Error: Test timed out in 60000ms.",
+     "Test Files  2 failed | 209 passed | 1 skipped (212)",
+     "Tests  2 failed | 3100 passed | 1 skipped (3103)",
+     "Duration  1344.38s (tests 76%, import 22%, transform 2%)"
+    ]
+   },
+   "walk": {
+    "1920x1080": {
+     "exit": 1,
+     "rows": [
+      "first screen: 1390 KB in 14 files (budget 1500 KB)",
+      "ok the globe from the page’s address 8.6 s",
+      "GPU memory now 140 MB (textures 53, renderbuffers 0, the rest the canvases' own)",
+      "the globe alone: 7 textures, 4 framebuffers, 1 canvases, 13 MB of JS heap",
+      "ok every chapter by its start 112.8 s",
+      "longest task while the film played: 3096 ms (software drawing: not held to 400 ms)",
+      "ok the film plays (space) for five seconds 38.3 s",
+      "ok «В это же время» (S) opens and closes 14.4 s",
+      "ok the library opens on the textbook 7.2 s",
+      "ok «Связи» of Kutuzov 9.2 s",
+      "ok a question between the scenes 6.2 s",
+      "GPU memory in the scene after a painting: at most 172 MB, now 172 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok a scene after a painting 60.1 s",
+      "ok Borodino’s plan by the hour 10.2 s",
+      "GPU memory in Borodino’s ground: at most 172 MB, now 172 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok Borodino’s ground at 1:1, and its film 30.8 s",
+      "GPU memory in the 1:1 scene: at most 172 MB, now 172 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok a 1:1 scene: Lomonosov’s laboratory, walked and flown 86.1 s",
+      "GPU memory in the Paris pilot: at most 172 MB, now 172 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok the Paris pilot (Bastille, 1789) 56.7 s",
+      "FAIL a lesson: a ready route, the clicker, the teacher’s window 73.7 s",
+      "TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.",
+      "GPU memory in the courier: at most 172 MB, now 172 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok courier from Borodino’s chapter and back 170.1 s",
+      "GPU memory in the courier: at most 172 MB, now 172 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok courier from Borodino’s plan and back 208.5 s",
+      "ok back on the globe, still drawing 9.1 s",
+      "48 MB now, 13 MB with the globe alone",
+      "ok the JS heap is back near the globe’s own 20.9 s",
+      "1 step(s) failed"
+     ]
+    },
+    "2560x1440": {
+     "exit": 0,
+     "rows": [
+      "first screen: 1390 KB in 14 files (budget 1500 KB)",
+      "ok the globe from the page’s address 10.2 s",
+      "GPU memory now 208 MB (textures 53, renderbuffers 0, the rest the canvases' own)",
+      "the globe alone: 7 textures, 4 framebuffers, 1 canvases, 10 MB of JS heap",
+      "ok every chapter by its start 159.5 s",
+      "longest task while the film played: 3315 ms (software drawing: not held to 400 ms)",
+      "ok the film plays (space) for five seconds 34.7 s",
+      "ok «В это же время» (S) opens and closes 34.4 s",
+      "ok the library opens on the textbook 10.5 s",
+      "ok «Связи» of Kutuzov 9.0 s",
+      "ok a question between the scenes 7.4 s",
+      "GPU memory in the scene after a painting: at most 240 MB, now 240 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok a scene after a painting 52.8 s",
+      "ok Borodino’s plan by the hour 14.1 s",
+      "GPU memory in Borodino’s ground: at most 240 MB, now 240 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok Borodino’s ground at 1:1, and its film 40.9 s",
+      "GPU memory in the 1:1 scene: at most 240 MB, now 240 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok a 1:1 scene: Lomonosov’s laboratory, walked and flown 105.9 s",
+      "GPU memory in the Paris pilot: at most 240 MB, now 240 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok the Paris pilot (Bastille, 1789) 63.8 s",
+      "GPU memory in the lesson: at most 240 MB, now 240 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok a lesson: a ready route, the clicker, the teacher’s window 100.7 s",
+      "GPU memory in the courier: at most 240 MB, now 240 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok courier from Borodino’s chapter and back 267.4 s",
+      "GPU memory in the courier: at most 240 MB, now 240 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok courier from Borodino’s plan and back 417.7 s",
+      "ok back on the globe, still drawing 18.1 s",
+      "48 MB now, 10 MB with the globe alone",
+      "ok the JS heap is back near the globe’s own 26.9 s",
+      "the walk is clean"
+     ]
+    },
+    "1366x768": {
+     "exit": 0,
+     "rows": [
+      "first screen: 1390 KB in 14 files (budget 1500 KB)",
+      "ok the globe from the page’s address 8.5 s",
+      "GPU memory now 97 MB (textures 53, renderbuffers 0, the rest the canvases' own)",
+      "the globe alone: 7 textures, 4 framebuffers, 1 canvases, 13 MB of JS heap",
+      "ok every chapter by its start 92.1 s",
+      "longest task while the film played: 2200 ms (software drawing: not held to 400 ms)",
+      "ok the film plays (space) for five seconds 34.5 s",
+      "ok «В это же время» (S) opens and closes 11.0 s",
+      "ok the library opens on the textbook 7.7 s",
+      "ok «Связи» of Kutuzov 4.8 s",
+      "ok a question between the scenes 8.4 s",
+      "GPU memory in the scene after a painting: at most 131 MB, now 129 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok a scene after a painting 52.3 s",
+      "ok Borodino’s plan by the hour 10.0 s",
+      "GPU memory in Borodino’s ground: at most 129 MB, now 129 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok Borodino’s ground at 1:1, and its film 25.9 s",
+      "GPU memory in the 1:1 scene: at most 129 MB, now 129 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok a 1:1 scene: Lomonosov’s laboratory, walked and flown 70.9 s",
+      "GPU memory in the Paris pilot: at most 129 MB, now 129 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok the Paris pilot (Bastille, 1789) 40.0 s",
+      "GPU memory in the lesson: at most 129 MB, now 129 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok a lesson: a ready route, the clicker, the teacher’s window 87.5 s",
+      "GPU memory in the courier: at most 129 MB, now 129 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok courier from Borodino’s chapter and back 116.7 s",
+      "GPU memory in the courier: at most 129 MB, now 129 MB (textures 85, renderbuffers 0, the rest the canvases' own)",
+      "ok courier from Borodino’s plan and back 153.0 s",
+      "ok back on the globe, still drawing 5.6 s",
+      "48 MB now, 13 MB with the globe alone",
+      "ok the JS heap is back near the globe’s own 13.8 s",
+      "the walk is clean"
+     ]
+    }
+   }
+  },
+  "afterCameraChange": {
+   "build": "d5cc86c4",
+   "tsc": 0,
+   "pack": 0,
+   "courierTests": {
+    "exit": 0,
+    "rows": [
+     "Test Files  1 passed (1)",
+     "Tests  23 passed (23)",
+     "Duration  15.98s (tests 50%, transform 27%, import 23%)"
+    ]
+   }
+  },
+  "measure": {
+   "notes": "Часть 1 остановлена до завершения. Часть 2 выполнялась под нагрузкой. Части 3 и 4 и контроль 3 на чистом main завершены. Номера частей в этой группе из 4, кроме дополнительной проверки глобуса 1/90.",
+   "oneInterrupted": {
+    "exit": 1,
+    "rows": [
+     "ok each part beside the page, heaviest 970 KB (timemachine-CWJWQhTN.js) ≤ 1000 KB",
+     "ok battlefield files, read on opening 6057 KB for the record",
+     "ok files of the preview artifact 185 ≤ 185",
+     "ok first screen: page, code, data, fonts 1390 KB (14 files) ≤ 1500 KB",
+     "ok first screen with the relief pictures 1655 KB (relief 265) ≤ 1800 KB",
+     "ok draw calls, heaviest frame 92 (t = 0.775) ≤ 115",
+     "ok triangles, heaviest frame 474610 —",
+     "FAIL titles over the globe, at most 15.6 % (t = 0.25) ≤ 15 %",
+     "ok the same by the boxes of the blocks 22.3 % for the record",
+     "ok frame, median (software rendering here) 2406.8 ms measure on the device",
+     "ok the globe, its tiles in: jumped to = played to 5 of 5 frames alike all",
+     "ok draw calls, 1:1 scene lomonosov-lab-1752 45 ≤ 115",
+     "ok draw calls, 1:1 scene marx-london 34 ≤ 115",
+     "ok draw calls, 1:1 scene nikolskoe-1885 93 ≤ 115",
+     "ok draw calls, 1:1 scene cherry-orchard-1904 86 ≤ 115",
+     "ok draw calls, 1:1 scene zurich-1917 46 ≤ 115",
+     "ok draw calls, 1:1 scene vyborg-bread-1917 69 ≤ 115",
+     "ok draw calls, 1:1 scene brest-1918 72 ≤ 115",
+     "ok draw calls, 1:1 scene sukharevka-1922 97 ≤ 115",
+     "ok draw calls, 1:1 scene pushkin-mikhailovskoe-1825 81 ≤ 115",
+     "ok draw calls, 1:1 scene petrovsky-1812 91 ≤ 115",
+     "ok draw calls, 1:1 scene kronstadt-1803 69 ≤ 115",
+     "ok draw calls, 1:1 scene yasnaya-polyana-1873 75 ≤ 115",
+     "FAIL draw calls, 1:1 scene khodynka-1896 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene portsmouth-1905 did not open ≤ 115",
+     "ok draw calls, 1:1 scene zurich-1917 46 ≤ 115",
+     "ok draw calls, 1:1 scene petrograd-1917 61 ≤ 115",
+     "triggerUncaughtException(",
+     "^",
+     "page.evaluate: Target page, context or browser has been closed",
+     "log: []",
+     "}",
+     "Node.js v24.22.3"
+    ]
+   },
+   "twoConcurrent": {
+    "exit": 1,
+    "rows": [
+     "ok each part beside the page, heaviest 970 KB (timemachine-C2Ysjiya.js) ≤ 1000 KB",
+     "ok battlefield files, read on opening 6057 KB for the record",
+     "ok files of the preview artifact 185 ≤ 185",
+     "ok first screen: page, code, data, fonts 1390 KB (14 files) ≤ 1500 KB",
+     "ok first screen with the relief pictures 1655 KB (relief 265) ≤ 1800 KB",
+     "FAIL draw calls, the ground at 1:1 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene erebuni-782bc did not open ≤ 115",
+     "ok draw calls, 1:1 scene mendeleev-1869 42 ≤ 115",
+     "FAIL draw calls, 1:1 scene nikolskoe-1885-01-11 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene petrograd-1917 did not open ≤ 115",
+     "ok draw calls, 1:1 scene pskov-1917 67 ≤ 115",
+     "FAIL draw calls, 1:1 scene tauride-february-1917 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene ipatiev-1918 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene dostoevsky-1866 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene yasnaya-polyana-1873 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene tarutino-1812 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene dostoevsky-1866 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene tauride-duma-1906 did not open ≤ 115",
+     "ok draw calls, 1:1 scene mkht-1902 84 ≤ 115",
+     "FAIL draw calls, 1:1 scene winter-palace-1914 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene pskov-1917 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene winter-palace-1917 did not open ≤ 115",
+     "FAIL draw calls, 1:1 scene prechistenka-1919 did not open ≤ 115",
+     "ok requests outside the page 0 0",
+     "ok page errors 0 0",
+     "15 row(s) over budget in part 2/4"
+    ]
+   },
+   "three": {
+    "exit": 1,
+    "rows": [
+     "ok each part beside the page, heaviest 970 KB (timemachine-BanDzazX.js) ≤ 1000 KB",
+     "ok battlefield files, read on opening 6057 KB for the record",
+     "ok files of the preview artifact 185 ≤ 185",
+     "ok first screen: page, code, data, fonts 1390 KB (14 files) ≤ 1500 KB",
+     "ok first screen with the relief pictures 1655 KB (relief 265) ≤ 1800 KB",
+     "ok view: the ground of Moscow from its link 7710 KB (40 files) for the record",
+     "ok draw calls, 1:1 scene rome-forum 50 ≤ 115",
+     "FAIL draw calls, 1:1 scene tauride-duma-1906 119 ≤ 115",
+     "ok draw calls, 1:1 scene khodynka-1896 59 ≤ 115",
+     "ok draw calls, 1:1 scene bloody-sunday-1905 74 ≤ 115",
+     "ok draw calls, 1:1 scene sealed-train-1917 66 ≤ 115",
+     "ok draw calls, 1:1 scene winter-palace-1917 68 ≤ 115",
+     "ok draw calls, 1:1 scene prechistenka-1919 90 ≤ 115",
+     "ok draw calls, 1:1 scene novgorod-1270 76 ≤ 115",
+     "ok draw calls, 1:1 scene fili-1812 90 ≤ 115",
+     "ok draw calls, 1:1 scene maloyaroslavets-1812 82 ≤ 115",
+     "ok draw calls, 1:1 scene marx-london 32 ≤ 115",
+     "ok draw calls, 1:1 scene nikolskoe-1885 93 ≤ 115",
+     "ok draw calls, 1:1 scene cherry-orchard-1904 84 ≤ 115",
+     "ok draw calls, 1:1 scene vyborg-bread-1917 69 ≤ 115",
+     "ok draw calls, 1:1 scene sealed-train-1917 65 ≤ 115",
+     "FAIL draw calls, 1:1 scene constituent-1918 129 ≤ 115",
+     "ok draw calls, 1:1 scene prechistenka-1919-06 94 ≤ 115",
+     "ok requests outside the page 0 0",
+     "ok page errors 0 0",
+     "2 row(s) over budget in part 3/4"
+    ]
+   },
+   "four": {
+    "exit": 1,
+    "rows": [
+     "ok each part beside the page, heaviest 970 KB (timemachine-BanDzazX.js) ≤ 1000 KB",
+     "ok battlefield files, read on opening 6057 KB for the record",
+     "ok files of the preview artifact 185 ≤ 185",
+     "ok first screen: page, code, data, fonts 1390 KB (14 files) ≤ 1500 KB",
+     "ok first screen with the relief pictures 1655 KB (relief 265) ≤ 1800 KB",
+     "ok draw calls, 1:1 scene vienna-belvedere-1759 56 ≤ 115",
+     "ok draw calls, 1:1 scene moscow-university-1755 60 ≤ 115",
+     "ok draw calls, 1:1 scene winter-palace-1914 51 ≤ 115",
+     "ok draw calls, 1:1 scene mkht-1902 81 ≤ 115",
+     "ok draw calls, 1:1 scene portsmouth-1905 78 ≤ 115",
+     "ok draw calls, 1:1 scene finland-station-1917 71 ≤ 115",
+     "FAIL draw calls, 1:1 scene constituent-1918 129 ≤ 115",
+     "ok draw calls, 1:1 scene prechistenka-1919-06 94 ≤ 115",
+     "ok draw calls, 1:1 scene kyiv-988 74 ≤ 115",
+     "ok draw calls, 1:1 scene poklonnaya-1812 56 ≤ 115",
+     "FAIL draw calls, 1:1 scene berezina-1812 did not open ≤ 115",
+     "ok draw calls, 1:1 scene mendeleev-1869 42 ≤ 115",
+     "FAIL draw calls, 1:1 scene nikolskoe-1885-01-11 did not open ≤ 115",
+     "ok draw calls, 1:1 scene bloody-sunday-1905 74 ≤ 115",
+     "FAIL draw calls, 1:1 scene tauride-february-1917 190 ≤ 115",
+     "ok draw calls, 1:1 scene finland-station-1917 71 ≤ 115",
+     "ok draw calls, 1:1 scene brest-1918 72 ≤ 115",
+     "ok draw calls, 1:1 scene sukharevka-1922 100 ≤ 115",
+     "ok requests outside the page 0 0",
+     "ok page errors 0 0",
+     "4 row(s) over budget in part 4/4"
+    ]
+   },
+   "mainThree": {
+    "exit": 1,
+    "rows": [
+     "ok each part beside the page, heaviest 969 KB (timemachine-CH1VFIPm.js) ≤ 1000 KB",
+     "ok battlefield files, read on opening 6057 KB for the record",
+     "ok files of the preview artifact 181 ≤ 185",
+     "ok first screen: page, code, data, fonts 1390 KB (14 files) ≤ 1500 KB",
+     "ok first screen with the relief pictures 1655 KB (relief 265) ≤ 1800 KB",
+     "ok view: the ground of Moscow from its link 7672 KB (40 files) for the record",
+     "ok draw calls, 1:1 scene rome-forum 50 ≤ 115",
+     "FAIL draw calls, 1:1 scene tauride-duma-1906 119 ≤ 115",
+     "ok draw calls, 1:1 scene khodynka-1896 59 ≤ 115",
+     "ok draw calls, 1:1 scene bloody-sunday-1905 74 ≤ 115",
+     "ok draw calls, 1:1 scene sealed-train-1917 65 ≤ 115",
+     "ok draw calls, 1:1 scene winter-palace-1917 68 ≤ 115",
+     "ok draw calls, 1:1 scene prechistenka-1919 90 ≤ 115",
+     "ok draw calls, 1:1 scene novgorod-1270 76 ≤ 115",
+     "ok draw calls, 1:1 scene fili-1812 90 ≤ 115",
+     "ok draw calls, 1:1 scene maloyaroslavets-1812 83 ≤ 115",
+     "ok draw calls, 1:1 scene marx-london 34 ≤ 115",
+     "ok draw calls, 1:1 scene nikolskoe-1885 93 ≤ 115",
+     "ok draw calls, 1:1 scene cherry-orchard-1904 84 ≤ 115",
+     "ok draw calls, 1:1 scene vyborg-bread-1917 69 ≤ 115",
+     "ok draw calls, 1:1 scene sealed-train-1917 65 ≤ 115",
+     "FAIL draw calls, 1:1 scene constituent-1918 129 ≤ 115",
+     "ok draw calls, 1:1 scene prechistenka-1919-06 94 ≤ 115",
+     "ok requests outside the page 0 0",
+     "ok page errors 0 0",
+     "2 row(s) over budget in part 3/4"
+    ]
+   },
+   "mainGlobe": {
+    "exit": 1,
+    "rows": [
+     "ok each part beside the page, heaviest 969 KB (timemachine-CH1VFIPm.js) ≤ 1000 KB",
+     "ok battlefield files, read on opening 6057 KB for the record",
+     "ok files of the preview artifact 181 ≤ 185",
+     "ok first screen: page, code, data, fonts 1390 KB (14 files) ≤ 1500 KB",
+     "ok first screen with the relief pictures 1655 KB (relief 265) ≤ 1800 KB",
+     "ok draw calls, heaviest frame 92 (t = 0.775) ≤ 115",
+     "ok triangles, heaviest frame 474610 —",
+     "FAIL titles over the globe, at most 15.6 % (t = 0.25) ≤ 15 %",
+     "ok the same by the boxes of the blocks 22.3 % for the record",
+     "ok frame, median (software rendering here) 1411.2 ms measure on the device",
+     "FAIL the globe, its tiles in: jumped to = played to 4 of 5 frames alike all",
+     "ok requests outside the page 0 0",
+     "ok page errors 0 0",
+     "2 row(s) over budget in part 1/90"
+    ]
+   }
+  },
+  "otherFiles": [
+   "last-smooth.json",
+   "last-route.json",
+   "last-plan.json",
+   "last-live.json",
+   "last-frames.json"
+  ]
+ }
+}

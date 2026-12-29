@@ -20,9 +20,9 @@
 .cg-ds-big{margin:0 0 .7rem;font:400 max(3.6rem,34px)/1 var(--serif);letter-spacing:.01em;color:var(--parchment)}
 .cg-ds-small{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
 .cg-ds-small li{font:400 max(.98rem,12.5px)/1.4 var(--sans);color:rgba(242,236,225,.86);text-wrap:pretty}
-.cg-ds-src{display:block;margin-top:.15rem;font:400 max(.62rem,9px)/1.3 var(--mono);letter-spacing:.08em;color:rgba(242,236,225,.42)}
-.cg-ds-hint{grid-column:2;margin:0;font:400 max(.62rem,9px)/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,236,225,.38)}
-.cg-ds-out{grid-column:2;justify-self:start;all:unset;grid-column:2;cursor:pointer;font:500 max(.66rem,9px)/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+.cg-ds-src{display:block;margin-top:.2rem;font:400 max(.78rem,11.5px)/1.35 var(--mono);letter-spacing:.05em;color:rgba(242,236,225,.66)}
+.cg-ds-hint{grid-column:2;margin:0;font:400 max(.76rem,11px)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.62)}
+.cg-ds-out{grid-column:2;justify-self:start;all:unset;grid-column:2;cursor:pointer;font:500 max(.76rem,10.5px)/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
   color:rgba(242,236,225,.5);border-bottom:1px solid rgba(242,236,225,.2);padding-bottom:.25rem}
 .cg-ds-out:hover,.cg-ds-out:focus-visible{color:var(--gold);border-color:var(--gold)}
 
@@ -67,6 +67,7 @@
 :root.cg-spusk-man .cg-g-tale{left:auto;right:var(--side,4.1rem);bottom:auto;top:24%;transform:none;max-width:min(40ch,32vw);text-align:right}
 /* a scene's ladder (ui/ladders.ts): the rail in a layer of its own, over the scene once it is open; inside the scene the scene's own
    title and words speak, the rail alone stays, dimmed, at the left edge under the title */
+.cg-lab-host{position:fixed;inset:0;z-index:30}
 .cg-ds-float{position:fixed;inset:0;z-index:40;pointer-events:none}
 .cg-ds-float .cg-ds{transition:top .9s ease,opacity .9s ease}
 .cg-ds-float.cg-ds-in-scene .cg-ds{top:58%}
@@ -77,3 +78,16 @@
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 .4rem 1.6rem rgba(7,9,13,.25)}
 .cg-ds-float.cg-ds-in-scene .cg-ds-rail::before{left:calc(.95rem + .42rem);top:1.55rem;bottom:1.55rem}
 .cg-ds-float.cg-ds-in-scene .cg-ds-stop{color:rgba(242,236,225,.72)}
+
+/* the town's own names on the town rung (ladders.ts `town.marks`): a point, a thin leader, the name; legible over land or water */
+.cg-ds-mark{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.cg-ds-mark i{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:#efe2bd;box-shadow:0 0 0 2px rgba(12,14,18,.6),0 0 10px rgba(239,226,189,.5)}
+.cg-ds-mark::after{content:'';position:absolute;left:0;top:0;width:hypot(16px,var(--dy,0px));height:1px;background:rgba(239,226,189,.55);
+  transform-origin:0 50%;rotate:atan2(var(--dy,0px),16px)}
+.cg-ds-mark span{position:absolute;left:20px;top:var(--dy,0px);transform:translateY(-50%);white-space:nowrap;font:500 max(1.05rem,15px)/1.2 var(--serif);
+  letter-spacing:.02em;color:#f4ecd9;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6)}
+.cg-ds-mark-left span{left:auto;right:20px}
+.cg-ds-mark-left::after{rotate:atan2(var(--dy,0px),-16px)}
+/* on a ladder the rail says where and when one is: the scene's own card on its haze and its own head (the room's date, 1752 under a
+   ladder of 1756) step back on the ladder only; the scene opened by its own door keeps both */
+:root.cg-spusk-on .rm-haze-card,:root.cg-spusk-on .rm-head{opacity:0!important;pointer-events:none!important;transition:opacity .4s}

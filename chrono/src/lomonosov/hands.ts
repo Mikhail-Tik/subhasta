@@ -13,6 +13,8 @@ interface Hold { turns: T.Quaternion[]; grip: T.Matrix4 }
 export class Arm {
   readonly hand = new T.Group();
   private readonly sleeve = new T.Group();
+  /** the arm drawn or not (down from the globe: not while the eyes are still under the ceiling, board A-39) */
+  show(on: boolean): void { this.hand.visible = this.sleeve.visible = on; }
   private readonly bones = Array.from({ length: 17 }, () => new T.Matrix4());
   private readonly upper = new T.Matrix4();
   private readonly joints: T.Vector3[];
