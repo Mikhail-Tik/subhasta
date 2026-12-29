@@ -1,0 +1,154 @@
+{
+  "sha256": [
+    {
+      "rev": "b93cbda3",
+      "vertices": 377384,
+      "positionsIndices": "0a6628e7e0498a72b947d58c8afb0ddf1ebdd9300644b742badcdd12be0f4646",
+      "attributes": {
+        "position": "6ec64cd826d52bac048f6aa8a6ba6f986db3cb20ce3015c3bbde2861d4317b58",
+        "normal": "1660293261ad36de6d87c7390415ee90d68d6d9ff09db165907c56ac7ed11544",
+        "color": "73c209d9e99f83ccfc5d1d4bb2fe0d0442d9c0b6a9074d1f01671f796ceb0adf",
+        "sway": "404668c6da29801571c3d087472c2dc6fda8034879c9f0e4c476fe35f143555d",
+        "rest": "92a6b105503179cca077785445ca035726764df6c566077284943c2478cbf793",
+        "thread": "f02c9011e09259b292aad556ac1fcf3330b8fda44d63e7d283e4960d320539a5",
+        "atlas": "a38655b159d45b2264da51a509142e7b8791a998eb196b29f37bbc79c2db48d3",
+        "joint": "9df4f30fbbefc75406067b2e8a0fe282eef4d8599581ac654f1f5accc8210f64",
+        "ritePose": "e6d18b562b8e401283f4b676c8713fbd46b3f27da4596076f4c77afdfe791146",
+        "facing": "a00e75f77e4da2f9cf3c4afd55388489c71476dafef955fa98a51671491434f8",
+        "index": "777fa5131135fe75e12f57a6060394be400beb52174dd9c0cb0a4a68d2fbd360",
+        "uv": "8c6450508e8424ff1fec80c22285428d2b4ac7d3123fe2dbecba9dfc464cb36a"
+      },
+      "steps": "bf142075a90fce197c959ddb1f54fdf2c0387291d6587ef8ff3f117960ce5606",
+      "river": {
+        "checked": 2370,
+        "armAndFingerMatrices": "96f4d7d060d97208d678ae9847f195715780493a7de191265f8baf6632223bc9",
+        "feetWeightAndBreathing": "0370fcda1ebb3f3171452b4609c18f053598d8f1ff036cb2ec67bacb50e19582"
+      },
+      "bank": {
+        "checked": 2370,
+        "armAndFingerMatrices": "375c6a1f8612f4574ff731976f84a46ce89e459e0ba57c1456e7faece6240629",
+        "feetWeightAndBreathing": "e12253fc14aa49327f929cc9f63c7d007639b47a178ce09f7b0f504f9b0a52fb"
+      }
+    },
+    {
+      "rev": "3ba9f66d",
+      "vertices": 377384,
+      "positionsIndices": "0a6628e7e0498a72b947d58c8afb0ddf1ebdd9300644b742badcdd12be0f4646",
+      "attributes": {
+        "position": "6ec64cd826d52bac048f6aa8a6ba6f986db3cb20ce3015c3bbde2861d4317b58",
+        "normal": "1660293261ad36de6d87c7390415ee90d68d6d9ff09db165907c56ac7ed11544",
+        "color": "73c209d9e99f83ccfc5d1d4bb2fe0d0442d9c0b6a9074d1f01671f796ceb0adf",
+        "sway": "404668c6da29801571c3d087472c2dc6fda8034879c9f0e4c476fe35f143555d",
+        "rest": "92a6b105503179cca077785445ca035726764df6c566077284943c2478cbf793",
+        "thread": "f02c9011e09259b292aad556ac1fcf3330b8fda44d63e7d283e4960d320539a5",
+        "atlas": "405f3883383bc2305328c0a1edd233a1477f8bc44ca342a78947d1e08747b5d6",
+        "joint": "9df4f30fbbefc75406067b2e8a0fe282eef4d8599581ac654f1f5accc8210f64",
+        "ritePose": "e6d18b562b8e401283f4b676c8713fbd46b3f27da4596076f4c77afdfe791146",
+        "facing": "a00e75f77e4da2f9cf3c4afd55388489c71476dafef955fa98a51671491434f8",
+        "index": "777fa5131135fe75e12f57a6060394be400beb52174dd9c0cb0a4a68d2fbd360",
+        "uv": "8c6450508e8424ff1fec80c22285428d2b4ac7d3123fe2dbecba9dfc464cb36a"
+      },
+      "steps": "bf142075a90fce197c959ddb1f54fdf2c0387291d6587ef8ff3f117960ce5606",
+      "river": {
+        "checked": 2370,
+        "armAndFingerMatrices": "96f4d7d060d97208d678ae9847f195715780493a7de191265f8baf6632223bc9",
+        "feetWeightAndBreathing": "0370fcda1ebb3f3171452b4609c18f053598d8f1ff036cb2ec67bacb50e19582"
+      },
+      "bank": {
+        "checked": 2370,
+        "armAndFingerMatrices": "2425ee2f44d9009c8fcf8faa66ade1ee468786c6d104a3835ce546e95d62b254",
+        "feetWeightAndBreathing": "e12253fc14aa49327f929cc9f63c7d007639b47a178ce09f7b0f504f9b0a52fb"
+      }
+    },
+    {
+      "rev": "20d7069f",
+      "vertices": 377384,
+      "positionsIndices": "0a6628e7e0498a72b947d58c8afb0ddf1ebdd9300644b742badcdd12be0f4646",
+      "attributes": {
+        "position": "6ec64cd826d52bac048f6aa8a6ba6f986db3cb20ce3015c3bbde2861d4317b58",
+        "normal": "1660293261ad36de6d87c7390415ee90d68d6d9ff09db165907c56ac7ed11544",
+        "color": "73c209d9e99f83ccfc5d1d4bb2fe0d0442d9c0b6a9074d1f01671f796ceb0adf",
+        "sway": "404668c6da29801571c3d087472c2dc6fda8034879c9f0e4c476fe35f143555d",
+        "rest": "92a6b105503179cca077785445ca035726764df6c566077284943c2478cbf793",
+        "thread": "f02c9011e09259b292aad556ac1fcf3330b8fda44d63e7d283e4960d320539a5",
+        "atlas": "405f3883383bc2305328c0a1edd233a1477f8bc44ca342a78947d1e08747b5d6",
+        "joint": "9df4f30fbbefc75406067b2e8a0fe282eef4d8599581ac654f1f5accc8210f64",
+        "ritePose": "e6d18b562b8e401283f4b676c8713fbd46b3f27da4596076f4c77afdfe791146",
+        "facing": "a00e75f77e4da2f9cf3c4afd55388489c71476dafef955fa98a51671491434f8",
+        "index": "777fa5131135fe75e12f57a6060394be400beb52174dd9c0cb0a4a68d2fbd360",
+        "uv": "8c6450508e8424ff1fec80c22285428d2b4ac7d3123fe2dbecba9dfc464cb36a"
+      },
+      "steps": "bf142075a90fce197c959ddb1f54fdf2c0387291d6587ef8ff3f117960ce5606",
+      "river": {
+        "checked": 2370,
+        "armAndFingerMatrices": "96f4d7d060d97208d678ae9847f195715780493a7de191265f8baf6632223bc9",
+        "feetWeightAndBreathing": "0370fcda1ebb3f3171452b4609c18f053598d8f1ff036cb2ec67bacb50e19582"
+      },
+      "bank": {
+        "checked": 2370,
+        "armAndFingerMatrices": "2425ee2f44d9009c8fcf8faa66ade1ee468786c6d104a3835ce546e95d62b254",
+        "feetWeightAndBreathing": "e12253fc14aa49327f929cc9f63c7d007639b47a178ce09f7b0f504f9b0a52fb"
+      }
+    },
+    {
+      "rev": "aa01b11c",
+      "vertices": 377384,
+      "positionsIndices": "0a6628e7e0498a72b947d58c8afb0ddf1ebdd9300644b742badcdd12be0f4646",
+      "attributes": {
+        "position": "6ec64cd826d52bac048f6aa8a6ba6f986db3cb20ce3015c3bbde2861d4317b58",
+        "normal": "1660293261ad36de6d87c7390415ee90d68d6d9ff09db165907c56ac7ed11544",
+        "color": "73c209d9e99f83ccfc5d1d4bb2fe0d0442d9c0b6a9074d1f01671f796ceb0adf",
+        "sway": "404668c6da29801571c3d087472c2dc6fda8034879c9f0e4c476fe35f143555d",
+        "rest": "92a6b105503179cca077785445ca035726764df6c566077284943c2478cbf793",
+        "thread": "f02c9011e09259b292aad556ac1fcf3330b8fda44d63e7d283e4960d320539a5",
+        "atlas": "405f3883383bc2305328c0a1edd233a1477f8bc44ca342a78947d1e08747b5d6",
+        "joint": "9df4f30fbbefc75406067b2e8a0fe282eef4d8599581ac654f1f5accc8210f64",
+        "ritePose": "e6d18b562b8e401283f4b676c8713fbd46b3f27da4596076f4c77afdfe791146",
+        "facing": "a00e75f77e4da2f9cf3c4afd55388489c71476dafef955fa98a51671491434f8",
+        "index": "777fa5131135fe75e12f57a6060394be400beb52174dd9c0cb0a4a68d2fbd360",
+        "uv": "8c6450508e8424ff1fec80c22285428d2b4ac7d3123fe2dbecba9dfc464cb36a"
+      },
+      "steps": "bf142075a90fce197c959ddb1f54fdf2c0387291d6587ef8ff3f117960ce5606",
+      "river": {
+        "checked": 2370,
+        "armAndFingerMatrices": "96f4d7d060d97208d678ae9847f195715780493a7de191265f8baf6632223bc9",
+        "feetWeightAndBreathing": "0370fcda1ebb3f3171452b4609c18f053598d8f1ff036cb2ec67bacb50e19582"
+      },
+      "bank": {
+        "checked": 2370,
+        "armAndFingerMatrices": "2425ee2f44d9009c8fcf8faa66ade1ee468786c6d104a3835ce546e95d62b254",
+        "feetWeightAndBreathing": "e12253fc14aa49327f929cc9f63c7d007639b47a178ce09f7b0f504f9b0a52fb"
+      }
+    },
+    {
+      "rev": "24a29509",
+      "vertices": 377384,
+      "positionsIndices": "0a6628e7e0498a72b947d58c8afb0ddf1ebdd9300644b742badcdd12be0f4646",
+      "attributes": {
+        "position": "6ec64cd826d52bac048f6aa8a6ba6f986db3cb20ce3015c3bbde2861d4317b58",
+        "normal": "1660293261ad36de6d87c7390415ee90d68d6d9ff09db165907c56ac7ed11544",
+        "color": "73c209d9e99f83ccfc5d1d4bb2fe0d0442d9c0b6a9074d1f01671f796ceb0adf",
+        "sway": "404668c6da29801571c3d087472c2dc6fda8034879c9f0e4c476fe35f143555d",
+        "rest": "92a6b105503179cca077785445ca035726764df6c566077284943c2478cbf793",
+        "thread": "f02c9011e09259b292aad556ac1fcf3330b8fda44d63e7d283e4960d320539a5",
+        "atlas": "405f3883383bc2305328c0a1edd233a1477f8bc44ca342a78947d1e08747b5d6",
+        "joint": "9df4f30fbbefc75406067b2e8a0fe282eef4d8599581ac654f1f5accc8210f64",
+        "ritePose": "e6d18b562b8e401283f4b676c8713fbd46b3f27da4596076f4c77afdfe791146",
+        "facing": "a00e75f77e4da2f9cf3c4afd55388489c71476dafef955fa98a51671491434f8",
+        "index": "777fa5131135fe75e12f57a6060394be400beb52174dd9c0cb0a4a68d2fbd360",
+        "uv": "8c6450508e8424ff1fec80c22285428d2b4ac7d3123fe2dbecba9dfc464cb36a"
+      },
+      "steps": "bf142075a90fce197c959ddb1f54fdf2c0387291d6587ef8ff3f117960ce5606",
+      "river": {
+        "checked": 2370,
+        "armAndFingerMatrices": "96f4d7d060d97208d678ae9847f195715780493a7de191265f8baf6632223bc9",
+        "feetWeightAndBreathing": "0370fcda1ebb3f3171452b4609c18f053598d8f1ff036cb2ec67bacb50e19582"
+      },
+      "bank": {
+        "checked": 2370,
+        "armAndFingerMatrices": "2425ee2f44d9009c8fcf8faa66ade1ee468786c6d104a3835ce546e95d62b254",
+        "feetWeightAndBreathing": "e12253fc14aa49327f929cc9f63c7d007639b47a178ce09f7b0f504f9b0a52fb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+smoothness (set frame) at 1920×1080; the browser draws in software here
+1:1 kyiv-988: in                     133 frames  gap p50 33.2 p95 3999.9 p99 22432.5 max 24115.8 (>33: 50, >50: 37)
+                                    code p50 0.2 p95 18.5 p99 484.9 max 3446.6 (>16.7: 10, >50: 3)  long tasks 36, longest 24123 ms
+                                    GL waits: upload 4301.7 ms (45 calls, longest 2076.9); buffer 473 ms (78 calls, longest 212.6); shader 3905.1 ms (551 calls, longest 309.5)
+                                    worst frames: 3446.6 ms at +29.9 s, 484.9 ms at +54.0 s, 62.4 ms at +3.1 s

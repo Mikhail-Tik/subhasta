@@ -1,0 +1,28 @@
+RUN  v5.1.0 /workspace/subhasta/chrono
+
+ ❯ tests/doings.test.ts (4 tests | 1 failed) 1401ms
+   ❯ the doings of the records (4)
+     × are the records as they stand 98ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/doings.test.ts > the doings of the records > are the records as they stand
+Error: spawnSync python3 EPERM
+ ❯ tests/doings.test.ts:13:61
+     11|
+     12| describe('the doings of the records', () => {
+     13|   it('are the records as they stand', () => { expect(String(execFileSy…
+       |                                                             ^
+     14|   it('reach their figures, each with the source of its scene, and the …
+     15|     for (const [id, list] of Object.entries(all)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 272 passed | 2 skipped (275)
+      Tests  1 failed | 3502 passed | 5 skipped (3508)
+   Start at  15:48:35
+   Duration  1832.55s (tests 83%, import 17%, transform 1%)
+
+    Isolate  275 workers spawned · ~189ms startup each (spawn + environment, per file)
+             at least ~51.67s faster with isolate: false — reuses workers across files instead of one per file

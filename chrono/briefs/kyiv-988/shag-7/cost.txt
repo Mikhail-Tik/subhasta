@@ -1,0 +1,9 @@
+Node.js process, microseconds of CPU and peak RSS in KiB
+
+aa01b11c
+geometry { user: 5913451, system: 639525 } 827412
+pose { user: 1100582, system: 41050 } 829972
+
+24a29509
+geometry { user: 4477747, system: 258249 } 702280
+pose { user: 781508, system: 47546 } 702280

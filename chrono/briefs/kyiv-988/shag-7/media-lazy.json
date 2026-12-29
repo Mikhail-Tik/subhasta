@@ -1,0 +1,53 @@
+{
+  "files": [
+    [
+      200,
+      "river-4a02feda10.bin"
+    ]
+  ],
+  "identicalBytes": 3100494,
+  "parts": [
+    "skin.webp",
+    "valley.mp3",
+    "hum.mp3",
+    "riverbank.mp3",
+    "lapped.mp3",
+    "shore.mp3"
+  ],
+  "shore": {
+    "bytes": 575804,
+    "duration": 57.48816326530612,
+    "channels": 1,
+    "rate": 44100,
+    "context": "running"
+  },
+  "skin": {
+    "type": "image/webp",
+    "size": 697742,
+    "width": 1536,
+    "height": 3456
+  },
+  "audio": [
+    [
+      "valley.mp3",
+      26,
+      4
+    ],
+    [
+      "hum.mp3",
+      20,
+      4
+    ],
+    [
+      "riverbank.mp3",
+      88,
+      4
+    ],
+    [
+      "lapped.mp3",
+      99.753458,
+      4
+    ]
+  ],
+  "errors": []
+}
