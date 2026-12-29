@@ -103,7 +103,7 @@ export function matter(f: Files, s: Shared) {
           ${walks ? 'mat4 b = bone[int(bones.x)] * weights.x + bone[int(bones.y)] * weights.y + bone[int(bones.z)] * weights.z + bone[int(bones.w)] * weights.w; p = (b * vec4(p, 1.)).xyz; n = mat3(b) * n; if (flap > .02) p = cleared(p, normalize(n), .116); else if (m == 0. && low < hem + .22) p = tucked(p, .72 * smoothstep(hem - .035, hem + .055, low));' : ''}
           ${falls ? /* glsl */ `if (settled < 1.) {                     /* the air goes out from under it: the middle first, then the edges */
             float k = settled * settled * (3. - 2. * settled), far = length(p.xz - mid);
-            p.xz = mix(mid + (p.xz - mid) * .74, p.xz, k); p.y += (1. - k) * (.10 + .13 * smoothstep(.0, .9, far) + .05 * sin(p.x * 7. + p.z * 5. + settled * 6.));
+            p.xz = mix(mid + (p.xz - mid) * .74, p.xz, k); p.y += (1. - k) * (.30 + .07 * smoothstep(.0, .9, far) + .05 * sin(p.x * 7. + p.z * 5. + settled * 6.));
           }` : ''}
           vN = n; vP = p; vFace = w;
           gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
@@ -122,7 +122,7 @@ export function matter(f: Files, s: Shared) {
           vec3 to = vP - cameraPosition; float far = length(to); to /= far;
           vec3 n = normalize(vN); n *= -sign(dot(n, to) + 1e-5);
           if (vSkin > .5) {
-            float near = smoothstep(2.6, .7, far); vec3 k = abs(normalize(cross(dFdx(vR), dFdy(vR))));
+            float near = smoothstep(2.6, .7, far) * smoothstep(.004, .03, dot(c, vec3(.33))); vec3 k = abs(normalize(cross(dFdx(vR), dFdy(vR))));
             float h = grain(vR, k), hx = dFdx(h), hy = dFdy(h);
             vec3 px = dFdx(vP), py = dFdy(vP), rx = cross(py, n), ry = cross(n, px); float det = dot(px, rx);
             vec3 slope = sign(det) * (hx * rx + hy * ry) * .00016;
@@ -182,7 +182,7 @@ export function matter(f: Files, s: Shared) {
           vec3 c = pow(vC.rgb, vec3(${gamma})) * range, to = vP - cameraPosition; float far = length(to);
           ${eye ? '' : /* glsl */ `c += dusk(normalize(vec3(to.x, .10 * far, to.z))) * vC.a * vC.a * .010;                /* the ends of the hairs let the glow through */
           /* his breath has frozen on them, more at the tips */
-          c = mix(c, vec3(.20, .235, .32), vRime * smoothstep(.35, 1., vC.a) * (.25 + .6 * hash(floor(vC.rg * 90.))) * .85);`}
+          c = mix(c, vec3(.20, .235, .32), vRime * smoothstep(.35, 1., vC.a) * (.25 + .6 * hash(floor(vC.rg * 90.))) * .55);`}
           ${eye ? /* glsl */ `
           vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); n *= -sign(dot(n, to));
           vec3 r = reflect(to / far, n); float up = max(r.y, 0.);

@@ -140,7 +140,7 @@ export function thrown(s: Shared, beats: (time: number) => Beat[]): { points: T.
       ${SKY} ${HASH}
       void main() {
         /* powder goes in torn wisps, not in balls; a clod has a broken edge */
-        vec2 q = gl_PointCoord * 2. - 1.; float r = length(q) + (noise(q * 2.3 + vS * 31.) - .5) * .9, a = vDust > .5 ? pow(max(0., 1. - r), 1.5) * smoothstep(.25, .8, noise(q * 3.7 + vS * 57.)) * smoothstep(1., .6, length(q)) * 1.5 : smoothstep(.95, .7, r);
+        vec2 q = gl_PointCoord * 2. - 1.; float r = length(q) + (noise(q * 1.5 + vS * 31.) - .5) * .7, a = vDust > .5 ? pow(max(0., 1. - r), 1.8) * (.35 + .65 * noise(q * 2.1 + vS * 57.)) * smoothstep(1., .5, length(q)) : smoothstep(.95, .7, r);
         a *= vA; if (a < .01) discard;
         vec3 v = normalize(vP - cameraPosition);
         gl_FragColor = vec4(dusk(vec3(v.x, .32, v.z)) * (vDust > .5 ? .72 : .58) + .015, a);

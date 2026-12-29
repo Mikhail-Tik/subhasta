@@ -130,6 +130,28 @@ def opened(a, g):
         now = need & (k > .06)
         out[now] = np.maximum(a[now], fill[now] * .62)
         need = need & ~now
+    out[need] = np.median(a[m & ~dark & (y > lit * .5)], 0) * .55
+    # an elbow that opens shows the inside of its fold, a head that turns shows the throat under the collar: neither saw light enough to be more than grain
+    for part, below, share in (('coat', .38, .62), ('face', .42, .40)):
+        m2 = Image.new('1', (w, h))
+        pen = ImageDraw.Draw(m2)
+        for f in g['F'][(g['K'][g['F']] == rig.PARTS.index(part)).all(1)]:
+            pen.polygon([tuple(q) for q in uv[f]], fill=1)
+        m2 = np.asarray(m2)
+        lit = np.median(y[m2 & (y > 1e-5)])
+        soft = gaussian_filter(np.where(m2, y, 0).astype('f4'), 3) / np.maximum(gaussian_filter(m2.astype('f4'), 3), 1e-6)
+        pit = m2 & ~m & binary_dilation(m2 & (soft < lit * below), iterations=3)
+        if part == 'face':                                            # eyelids and nostrils keep their dark: only the throat, lit by nothing, is wide
+            pit &= gaussian_filter(pit.astype('f4'), 14) > .55
+        need, ok = pit.copy(), (m2 & ~pit).astype('f4')
+        for s in (8, 40):
+            k = gaussian_filter(ok, s)
+            fill = np.stack([gaussian_filter(a[..., c] * ok, s) for c in range(3)], -1) / np.maximum(k, 1e-6)[..., None]
+            now = need & (k > .05)
+            out[now] = fill[now] * share + (.25 * a[now] if part == 'coat' else 0)
+            need = need & ~now
+        out[need] = np.median(a[m2 & ~pit & (y > lit * .5)], 0) * share
+        print(part, 'pit', round(float(pit.sum() / max(1, m2.sum())), 3), 'left', int(need.sum()))
     print('opened', round(float(dark.sum() / m.sum()), 3), 'left', int(need.sum()))
     return out
 

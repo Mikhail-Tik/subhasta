@@ -49,7 +49,10 @@ def weigh(r, V, part, a):
     for name in np.unique(part):
         w = part == name
         if name in ('face', 'band', 'cap', 'peak', 'hat', 'ribbon', 'hair', 'brows', 'lashes') or name.startswith('eye'):
-            t = sm(J['neck'][2] - .03, J['neck'][2] + .05, V[w, 2]) if name == 'face' else np.ones(w.sum())
+            t = np.ones(w.sum())
+            if name == 'face':                                        # the jaw goes with the skull, however low he has bent it; only the throat stays with the breast
+                q = V[w] - J['neck']
+                t = np.maximum(sm(-.03, .05, q[:, 2]), sm(.045, .085, q @ front))
             W[w, B['head']], W[w, B['chest']] = t, 1 - t
         elif name in ('collar', 'cravat', 'sling'):
             W[w, B['chest']], W[w, B['head']] = .8, .2

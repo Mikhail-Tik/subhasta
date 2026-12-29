@@ -193,6 +193,8 @@ export class Me {
     this.sound('cloth', .5, .7, .25);
     yield* this.until(.80, (k) => { q = k; this.twist.to = k < .48 ? -15 : 17; });
     this.shut = 0; this.sound('cloth', .45, .6, .1);
+    /* empty, the arm sinks after the throw and stays half stretched while he looks where it falls */
+    this.goal = { k: 1, quick: 3.4, at: () => this.place(-.16, -.16, .40), turn: () => this.turned([.35, -.35, .85], [.5, -.85, 0]) };
     let down = false; const g = this.stage.ground, o = this.f.place.own.lie, collar = new T.Vector3(...o[0] as [number, number, number]), up = collar.clone().sub(new T.Vector3(...o[1] as [number, number, number])).setY(0).normalize();
     /* it opens in the air and comes down on its back, the hem first */
     const p0 = this.held.p.clone(), q0 = this.held.q.clone(), q1 = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(up.clone().cross(UP), up, UP)), top = collar.clone().add(new T.Vector3(0, .22, 0));
@@ -204,7 +206,7 @@ export class Me {
     this.gone = 1;
     yield* this.until(.36, (k) => {
       this.s.settled.value = k;
-      this.s.laid.value = sm(.30, .95, k); g.laid = this.s.laid.value;
+      this.s.laid.value = sm(.0, .55, k); g.laid = this.s.laid.value;
       if (k > .35 && !down) { down = true; this.sound('fall', .85, 1, 0, .25); this.fell = this.stage.time; }
     });
     this.s.settled.value = 1; this.s.laid.value = 1; g.laid = 1; this.state = 'off'; this.stage.me.off = true; this.goal = null; this.shut = .15; this.twist.to = 0;
