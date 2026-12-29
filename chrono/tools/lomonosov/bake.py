@@ -285,7 +285,7 @@ if step == 'live':
     for i, n in enumerate(names):            # apart from one another, so that none shades its neighbour
         for o in objs:
             if o['item'] == n:
-                o.data.transform(Matrix.Translation((i * 3., 0, 0)))
+                o.data.transform(Matrix.Translation((i * (3. if bag == "live" else 20.), 0, 0)))
     fuse(objs, 'own' if bag == 'live' else bag)
     bpy.ops.wm.save_as_mainfile(filepath=f'{W}/{bag if bag == "live" else bag + "-live"}.blend', compress=True)
     sys.exit()

@@ -40,7 +40,7 @@ import { buildLamplight, pixels, roomNight } from './lamplight';
 import { surfaceSize } from './surfaces';
 import { buildOutdoors, seasonOf } from './nature';
 import type { Hall } from '../../lomonosov/hall';
-import { seatIn } from './seat';
+import { seatIn, type Seat } from './seat';
 import type { Ahead } from './throng';
 import { seenAcross } from './sightline';
 import { openingWords } from '../../core/opening';
@@ -198,7 +198,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const shadeCentre = shade ? shade.getCenter(new THREE.Vector3()) : new THREE.Vector3();
   const airScale = THREE.MathUtils.clamp(reach / 80, 1, 2.2);
   /* the exposure of the hour (shared/daylight.ts eye) */
-  let groundNear = 0.05, dusk = 0, opened = 1, halted = false, toned = 0;
+  let outdoorsNow = false, groundNear = 0.05, dusk = 0, opened = 1, halted = false, toned = 0;
   const shafts = buildShafts();
   scene.add(shafts.mesh, shafts.dust);
   const panes = panesOf(data.fabric.parts);
@@ -370,6 +370,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     l.window *= weather.window; daylight = THREE.MathUtils.smoothstep(altitude, -9, 6);
     scene.background = l.sky;
     const inside = spaceOf(state.space).kind === 'interior';
+    outdoorsNow = !inside;
     /* the open air: one table of light with the fields (shared/daylight.ts) — the sun, the sky, the haze and the depth of a shadow */
     const day = THREE.MathUtils.smoothstep(altitude, -6, 14), air = openAir(dir, winter, weather.grey), top = air.top, horizon = air.horizon;
     sky.set(top, horizon, air.ground, dir, air.anti);
@@ -669,9 +670,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     go: (id) => { location.hash = '#ground-' + id; },
   }, stops, heavy, near);
   /* LAB-6: the seat of a work (seat.ts): the eye sits down, the work comes in over the picture, and this picture stands still under it */
-  const seat = seatOf?.seat, at4 = seat ? v3(seat.eye) : null;
+  const seat = seatOf?.seat;
   let still4 = false;
-  const seating = seat ? seatIn(host, seat, data.year, signal, {
+  const place4 = (at: Seat, over: () => void) => ({ at: v3(at.eye), in: seatIn(host, at, data.year, signal, {
     sit() {
       if (inHand) putBack();
       if (holding) { holding = ''; eye.release(); }
@@ -681,12 +682,17 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         commit({ ...state, space: seatOf!.id }, false);
         eye.start(boundsOf(seatOf!.id), v3(seatOf!.eye), v3(seatOf!.aim), seatOf!.fov);
       }
-      eye.enter(boundsOf(seatOf!.id), at4!.clone(), v3(seat.aim), seat.fov, true);
+      eye.enter(boundsOf(seatOf!.id), v3(at.eye), v3(at.aim), at.fov, true);
       dirty = true;
     },
     seated() { still4 = true; made?.rest(); },
     up() { still4 = false; eye.enter(boundsOf(seatOf!.id), v3(seatOf!.eye), v3(seatOf!.aim), seatOf!.fov); dirty = true; },
-  }) : null;
+    over,
+  }) });
+  /* one stands up from the one work, and sits down to the other when the room is back */
+  const goOver = (from: 0 | 1): void => { places4[from]!.in.rise(); setTimeout(() => { if (!signal.aborted) places4[1 - from]?.in.sit(); }, paused ? 60 : 1100); };
+  const places4 = seat ? [place4(seat, () => goOver(0)), ...(seat.also ? [place4(seat.also, () => goOver(1))] : [])] : [];
+  const seating = places4[0]?.in ?? null;
   /* LAB-7: the room as the work of its seat has it (WorkDoor.room): drawn in place of the fabric's walls while the eye is in that
      space; the people and the things of the scene are drawn into it. The fabric stays: for the yard, for the feet, for the touch. */
   let made: Hall | null = null;
@@ -895,9 +901,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       /* from the yard the words stand at the door that leads there */
       const here = spaceOf(state.space), way = here === seatOf ? undefined : here.doors.find((d) => d.to === seatOf!.id);
       if (way) p.set(way.at[0], (here.floor ?? 0) + 2.3, way.at[1]); else p.set(...seat!.mark);
-      const front = p.clone().sub(camera.position).dot(camera.getWorldDirection(new THREE.Vector3())) > 0;
-      p.project(camera);
-      seating.place(p.x, p.y, front, !holding && !eye.arriving && (here === seatOf || !!way));
+      const ahead4 = camera.getWorldDirection(new THREE.Vector3()), before = (): boolean => p.clone().sub(camera.position).dot(ahead4) > 0, busy4 = places4.some((s) => s.in.sitting), shown4 = !holding && !eye.arriving && !busy4;
+      let front = before(); p.project(camera);
+      const edge = seating.place(p.x, p.y, front, shown4 && (here === seatOf || !!way));
+      if (seat!.also) { p.set(...seat!.also.mark); front = before(); p.project(camera); places4[1]!.in.place(p.x, p.y, front, shown4 && here === seatOf && seating.looked, edge); }
     }
     /* the neighbours on the horizon: each in its true direction from here (the scene's x is east, its z south), at the eye's own
        height — under the open sky only, and not while a thing is held or the eye is still on its way down */
@@ -1017,7 +1024,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (proof) seconds = 2;
     else if (!paused && !held) seconds += dt;
     const { walking, moving } = arrivalShot ? { walking: false, moving: false } : eye.update(now, dt);
-    if (seating?.sitting && at4 && camera.position.distanceTo(at4) < 0.05) seating.arrived();
+    for (const s of places4) if (s.in.sitting && camera.position.distanceTo(s.at) < 0.05) s.in.arrived();
     arrivalShot?.frame(camera,now);
     const trip=arrivalShot?.trip;
     if(trip){
@@ -1198,6 +1205,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds, halted });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
+    sky.haze(fog.color, outdoorsNow ? 1 : 0);
     if (disc) {
       disc.update(camera.position, seconds, fog.color);
       /* the disc gathers way, runs and slows: half a turn in nine seconds */
@@ -1382,7 +1390,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     /** the scene's clock held (the lesson's «Мир»), or let run; a scene opened with less motion asked for holds always */
     hold: (on: boolean) => { held = on; },
     /** LAB-6: sits down to the work of the scene's seat, as a touch on its words does; false where the scene has none */
-    sit: (): boolean => { seating?.sit(); return !!seating; },
+    sit: (other = false): boolean => { const s = places4[other ? 1 : 0]; s?.in.sit(); return !!s; },
     get held() { return paused || held; },
     /** how far a figure of the scene attends to the viewer now, 0..1 — with no name, the most attentive of them; 0 where the
      *  scene's people do not notice (F-34) */
@@ -1403,7 +1411,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
      *  the scene does not have is not gone to. */
     see(s: RoomSight): boolean {
       if (!data.spaces.some((x) => x.id === s.space)) return false;
-      seating?.rise();
+      for (const s of places4) s.in.rise();
       if (inHand) putBack();
       if (holding) { holding = ''; eye.release(); }
       if (s.space !== state.space) commit({ ...state, space: s.space }, false);

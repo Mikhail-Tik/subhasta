@@ -39,6 +39,10 @@ describe('the glass of 1752', () => {
     for (let i = 0; i < 60 * 14; i++) c.step(1 / 60, 820, 3);
     expect(cooled(c).tint(8)).toEqual(was);
   });
+  test('seven grains of the purple are too many: no ruby, a glass the colour of liver (VIII, 1)', () => {
+    const g = cooled(made({ purple: 7 })), t = g.tint(8);
+    expect(name(g)).toBe('dark'); expect(t[0]).toBeGreaterThan(t[1] * 2); expect(t[1]).toBeGreaterThan(t[2]);
+  });
   test('without the bellows the frit only bakes: it does not run, and it is no glass', () => {
     const g = made({ fixed: PINCH }, 720);
     expect(g.runs).toBe(false); expect(name(g)).toBe('raw');
@@ -55,7 +59,12 @@ describe('the glass of 1752', () => {
     expect(b.fallen).toBeCloseTo(.5, 2); expect(b.blue).toBeCloseTo(.5, 2);
     b.pour('fixed', .6); for (let i = 0; i < 1200; i++) b.step(1 / 60);
     expect(b.blue).toBeLessThan(.01); expect(b.settled).toBeGreaterThan(.95);
-    const n = new Beaker(); for (let i = 0; i < 20; i++) n.pour('volatile', .1);
-    n.step(5); expect(n.blue).toBeGreaterThan(1);
+    const full = (k: ('fixed' | 'volatile')[]): Beaker => { const n = new Beaker(); for (const x of k) for (let i = 0; i < 60; i++) { n.pour(x, .05); n.step(.1); } for (let i = 0; i < 80; i++) n.step(.1); return n; };
+    expect(full(['volatile']).blue).toBeGreaterThan(1.2); expect(full(['volatile']).mud).toBeLessThan(.05);
+    /* lye alone never does it, a drop of spirit before it neither; the spirit's excess does so after a little lye as well */
+    expect(full(['fixed']).blue).toBeLessThan(.02);
+    const d = new Beaker(); d.pour('volatile', .05); d.pour('fixed', 1.2); for (let i = 0; i < 100; i++) d.step(.1); expect(d.dissolved).toBe(0);
+    const w = new Beaker(); w.pour('volatile', 1); for (let i = 0; i < 100; i++) w.step(.1); expect(w.mud).toBeGreaterThan(.95);
+    const both = new Beaker(); both.pour('fixed', .4); both.pour('volatile', 2.35); for (let i = 0; i < 100; i++) both.step(.1); expect(both.blue).toBeGreaterThan(1.2);
   });
 });

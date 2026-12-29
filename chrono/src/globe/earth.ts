@@ -139,7 +139,7 @@ export class Earth {
     const v4 = (): { value: THREE.Vector4 } => ({ value: new THREE.Vector4(0, 0, 1, 1) });
     this.bakeMat = new THREE.ShaderMaterial({
       vertexShader: QUAD_VERT, fragmentShader: BAKE_FRAG, depthTest: false, depthWrite: false,
-      uniforms: { map: { value: null }, shade: { value: null }, texel: { value: new THREE.Vector2() }, spread: { value: 2.2 }, rect: v4(), mapRect: v4(), shadeWorld: v4(), shadeTex: v4(),
+      uniforms: { map: { value: null }, shade: { value: null }, texel: { value: new THREE.Vector2() }, spread: { value: 2.2 }, coastK: { value: 1 }, rect: v4(), mapRect: v4(), shadeWorld: v4(), shadeTex: v4(),
         shadeStep: { value: new THREE.Vector2(1 / 4096, 1 / 2048) } },
     });
     this.clearMat = new THREE.ShaderMaterial({ vertexShader: QUAD_VERT, fragmentShader: CLEAR_FRAG, depthTest: false, depthWrite: false });
@@ -384,7 +384,13 @@ export class Earth {
     /* the relief's 512 px and its margins over its hillshade's: 544 × 1088 */
     const w = FINE.px + 2 * MARGIN, h = 2 * w, m = MARGIN / w, mh = MARGIN / h;
     const step: [number, number] = t.level === 1 ? [1 / 4096, 1 / 2048] : [1 / cols, 1 / rows];
-    this.bake(target, t.px, t.src, t.src, [m, 0.5 + mh, 1 - m, 1 - mh], t.world, ext(t.world), [0, 0, 1, 0.5], [1 / w, 1 / h], 2.2, step);
+    /* the deep level (7, a town's delta at some 80 m a pixel, its water already laid from the land cover by tools/globe_water.py): a
+       look-round of 2.2 pixels made the shores a wide pale rim stepped by the picture's own pixels; there the look-round is tight and
+       the coast a hint (board A-39) */
+    const deep = t.level >= 7;
+    this.bakeMat.uniforms.coastK!.value = deep ? 0.3 : 1;
+    this.bake(target, t.px, t.src, t.src, [m, 0.5 + mh, 1 - m, 1 - mh], t.world, ext(t.world), [0, 0, 1, 0.5], [1 / w, 1 / h], deep ? 1.1 : 2.2, step);
+    this.bakeMat.uniforms.coastK!.value = 1;
     t.baked = true;
     this.drop(t);
     this.changed = true;
