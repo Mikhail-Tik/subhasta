@@ -70,7 +70,7 @@ function player(ctx: BaseAudioContext, to: AudioNode, l: Loaded): (h: Heard, at:
 function wind(ctx: BaseAudioContext, to: AudioNode, l: Loaded, off = Math.random()): (t: number, gust: number, yaw: number, cold: number) => void {
   const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(), [a, d] = l.kit.beds.wind.at;
   s.buffer = l.two; s.loop = true; s.loopStart = a; s.loopEnd = a + d; g.gain.value = 0; s.connect(g).connect(p).connect(to); s.start(0, a + off * d);
-  return (t, gust, yaw, cold) => { g.gain.setTargetAtTime((.10 + .42 * gust * gust) * .85 * (1 + .4 * cold), t, .45); p.pan.setTargetAtTime(-.35 * Math.cos(yaw - .6), t, .2); };
+  return (t, gust, yaw, cold) => { g.gain.setTargetAtTime((.09 + .21 * gust * gust) * (1 + .25 * cold), t, .45); p.pan.setTargetAtTime(-.35 * Math.cos(yaw - .6), t, .2); };
 }
 
 interface Live { ctx: AudioContext; play?: (h: Heard, at: number) => void; air?: ReturnType<typeof wind> }
