@@ -596,7 +596,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       eye.enter(boundsOf(seatOf!.id), at4!.clone(), v3(seat.aim), seat.fov, true);
       dirty = true;
     },
-    seated() { still4 = true; },
+    seated() { still4 = true; made?.rest(); },
     up() { still4 = false; eye.enter(boundsOf(seatOf!.id), v3(seatOf!.eye), v3(seatOf!.aim), seatOf!.fov); dirty = true; },
   }) : null;
   /* LAB-7: the room as the work of its seat has it (WorkDoor.room): drawn in place of the fabric's walls while the eye is in that

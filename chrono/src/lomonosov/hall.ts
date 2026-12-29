@@ -27,6 +27,8 @@ export interface Hall {
   stand(who: readonly (readonly [number, number, number])[]): void;
   /** `fire` 0..1: the hearth from embers to a full fire; `tilt`: the scales with a weight in the pan; `wrote`: the trial is in the journal; `open`: the eye not yet used to the light */
   draw(scene: T.Scene, camera: T.PerspectiveCamera, seconds: number, how: { fire: number; tilt: number; open: number; wrote: boolean }, to?: T.WebGLRenderTarget | null): void;
+  /** the viewer has sat down: the card's memory is given to the table, which has the same maps; the next picture takes it back */
+  rest(): void;
   dispose(): void;
 }
 
@@ -106,7 +108,7 @@ export async function hall(renderer: T.WebGLRenderer, gone: AbortSignal): Promis
       lens.time.value = f.time.value = seconds;
       /* the embers never go out; a fire made up is as bright as the maps have it, and a little more */
       const breath = 1 + .055 * Math.sin(seconds * 2.1) + .04 * Math.sin(seconds * 5.3 + 1) + .03 * Math.sin(seconds * 11.7 + 2);
-      f.flicker.value = (.72 + .5 * how.fire) * breath;
+      f.flicker.value = (.9 + .45 * how.fire) * breath;
       lens.focus.value = 2.4; lens.soft.value = .25; lens.open.value = how.open;
       const p = coals.clone().project(cam), far = 1.05 / cam.position.distanceTo(coals);
       lens.heat.value.set((p.x + 1) / 2, (p.y + 1) / 2, .085 * far * 16 / 9 / cam.aspect, p.z < 1 ? .20 * far : .0001);
@@ -117,6 +119,7 @@ export async function hall(renderer: T.WebGLRenderer, gone: AbortSignal): Promis
       try { lens.draw(scene, glass, () => { renderer.render(own, over); }, to); }
       finally { renderer.toneMapping = toneMapping; own.background = background; own.fog = fog; own.environmentIntensity = environmentIntensity; here.value = 0; }
     },
+    rest() { for (const t of maps) t.dispose(); lens.resize(1, 1); had.set(0, 0); },
     dispose() {
       for (const s of [scene, glass]) { s.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) x.dispose(); }); s.clear(); }
       for (const m of [files.a, files.b]) for (const t of Object.values(m)) t.dispose();
