@@ -1,6 +1,8 @@
 import * as T from 'three';
 import { person } from '../courier/portrait';
 import type { Wardrobe } from '../courier/skins';
+import { hearth } from './household';
+import { grip } from './people';
 import { lamplight } from './cloth';
 import { Batch } from './work';
 import { follow, stride } from './meet';
@@ -32,7 +34,7 @@ function kerchief(r:Walker) {
   const shawl=new Batch();
   for(const s of [-1,1])for(let j=0;j<11;j++){
     const d=j*.012;
-    shawl.line([[s*(.081+d),1.469,.016],[s*(.081+d),1.36,.116],[s*.013,1.25-d,.154]],.018,j%4?0x895032:0xc7985a,9);
+    shawl.line([[s*(.081+d),1.469,.016],[s*(.081+d),1.36,.116],[s*.013,1.25-d,.154]],.018,j%4?0x40536b:0xd0a967,9);
   }
   r.attach('chest',shawl.finish(new T.Group(),undefined,false));
 }
@@ -46,7 +48,7 @@ function pail(parent:T.Group){
   return bucket.finish(parent,undefined,false);
 }
 
-export function neighbours(root:T.Group,assets:Wardrobe){
+export function neighbours(root:T.Group,assets:Wardrobe,shared:T.Group){
   function make(id:number,coat:number,name:string){
     const r=person(assets,id,id===4?'bare':'cap',coat,id===6?0x3a3230:0x3d3f46);
     lamplight(r);
@@ -54,7 +56,7 @@ export function neighbours(root:T.Group,assets:Wardrobe){
     root.add(r.man);
     return r;
   }
-  const wife=make(4,0x754838,'keeper-wife'), kid=make(7,0x617350,'torzhok-groom');
+  const wife=make(4,0xddd0b2,'keeper-wife'), kid=make(7,0x617350,'torzhok-groom');
   const smith=make(6,0x706855,'wheelwright'), ostler=make(3,0x825133,'ostler');
   const leader=make(9,0x583624,'teamster');
   kerchief(wife);
@@ -72,20 +74,22 @@ export function neighbours(root:T.Group,assets:Wardrobe){
   tie.line([[0,0,0],[-.1,-.12,.04],[-.12,-.45,.046],[.122,-.386,.13],[0,0,0]],.019,0x603621);
   const loop=tie.finish(root,undefined,false);
   const goal=new T.Vector3();
-  return (t:number,clock:number,eye:T.Vector3,bit:T.Vector3) => {
+  const log=new Batch(true);
+  log.stick([2.836,0,-4.054],[2.795,.564,-4.117],.283,0x56361f,.249,26);
+  log.stick([2.795,.564,-4.117],[2.795,.579,-4.117],.241,0xbb8752,.238,28);
+  for(let i=0;i<29;i++){
+    const a=i*2*Math.PI/29;
+    log.stick([2.836+.271*Math.cos(a),.026,-4.054+.271*Math.sin(a)],[2.795+.241*Math.cos(a),.558,-4.117+.241*Math.sin(a)],.024,i%3?0x3d271c:0x684734,.019,5);
+  }
+  for(let i=1;i<7;i++)log.add(new T.TorusGeometry(.034*i,.002,4,27),0x61381d,[2.795,.58,-4.117],[1.57,0,0]);
+  log.finish(root,undefined,false);
+  grip(smith,'R',1);grip(kid,'L',.96);
+  const home=hearth(shared,wife);
+  const work=(t:number,clock:number,eye:T.Vector3,bit:T.Vector3) => {
     // Faces follow the traveller. The hands finish the job even when the
     // traveller stops for a long time between the well and the porch.
     const s=Math.sin(clock*1.55), look=ease(12,19,t)*(1-ease(46,51,t));
     const breath=.012*Math.cos(2*clock), attentive=look*(.76+.21*Math.sin(clock*.81));
-    wife.man.position.set(.692+.10*ease(42,46,t),.33,-4.932+.348*ease(18,24,t)-.25*ease(43,46.8,t));
-    wife.man.rotation.y=-.39;
-    wife.turn('spine',.102+breath,-.12,.064);
-    wife.turn('upperL',-.67+.038*s,.03,.36);
-    wife.turn('armL',-1.17,-.54);
-    wife.turn('upperR',-.34-.52*ease(22,26,t),.14,-.31);
-    wife.turn('armR',-.67-.57*look,.28);
-    stride(wife,2,0);
-    follow(wife,eye,.104,.06,clock,1.63);
     // The boy carries the bucket by the bail. A slower pendulum follows his hand.
     const wave=clock*.36-.82, across=Math.sin(wave), h=Math.cos(wave);
     const speed=Math.abs(h), beat=clock*6.38;
@@ -101,9 +105,10 @@ export function neighbours(root:T.Group,assets:Wardrobe){
     kid.bones.d31L.getWorldPosition(water.position);
     water.rotation.set(.126*Math.sin(beat-.5),wave,.06*Math.sin(2*wave));
     const pause=ease(38.6,42,t)*(1-ease(46.51,48.2,t));
-    smith.man.position.set(2.805,-.275,-4.159);
+    smith.man.position.set(2.805,-.333,-4.159);
     smith.man.rotation.y=-2.29;
-    const stoop=.703+breath-.32*pause;
+    const strike=.5-.5*Math.cos(6.53*clock);
+    const stoop=.691+breath-.13*strike-.16*pause;
     smith.turn('spine',stoop*.46,.061);
     smith.turn('chest',stoop*.54,.03,.092);
     smith.turn('thighR',-.88);smith.turn('shinR',1.51);
@@ -113,6 +118,9 @@ export function neighbours(root:T.Group,assets:Wardrobe){
     smith.turn('upperL',-.11,-.21,.39);
     smith.turn('armL',-1.29);
     follow(smith,eye,stoop,.85-.77*pause,clock);
+    reach(smith,'R',goal.set(2.417,1.001+.326*strike,-4.563+.126*strike),1);
+    reach(smith,'L',goal.set(2.613,.826,-4.766),1);
+    smith.turn('handR',-.59+.41*strike,.23);
     ostler.man.position.set(-7.69,.018,-1.382);
     ostler.man.rotation.y=2.76;
     const pull=Math.cos(clock*1.713);
@@ -142,6 +150,7 @@ export function neighbours(root:T.Group,assets:Wardrobe){
     reach(leader,'R',goal.copy(bit),.9);
     return leader.bones.d31R.getWorldPosition(goal);
   };
+  return {home,work};
 }
 
 // The dog checks at the hoofbeats, then slips out between the rail and the gate.

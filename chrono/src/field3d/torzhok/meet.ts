@@ -82,9 +82,9 @@ export function meeting(c:Cast) {
       // Step closer while the rider dismounts, into the gap between
       // the driver and the jamb. The sign of the cross stays in view.
       const nearer=ease(24.7,30.6,t)-ease(34,38.1,t);
-      man.position.x-=1.715*nearer;
+      man.position.x-=1.105*nearer;
       man.position.z-=.377*nearer;
-      man.rotation.y+=.362*nearer-.43*call;
+      man.rotation.y+=.284*nearer-.43*call;
       loose(coat);
       if(actor.paper){
         const put=ease(54.45,56.81,t);
@@ -138,6 +138,7 @@ export function meeting(c:Cast) {
       r.turn('upperR',-.11-.54*sw-.63*on-.77*sit-beckon,-.32*on,-.16-.88*on-.45*beckon-.22*sit);
       r.turn('armR',-.37-1.47*on-.47*sit-.42*beckon,.47*on-.18*sit);
       r.turn('handR',.06+.07*breath,-.4*on+.08);
+      grip(r,'R',.14+.08*call);
       r.turn('upperL',.17+.39*sw-.33*on-.99*sit,-.29,.33);
       r.turn('armL',-.91-.66*on-.12*sit,-.23);
       r.turn('handL',.24,-.3);

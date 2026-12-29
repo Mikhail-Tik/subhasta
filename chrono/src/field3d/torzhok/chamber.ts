@@ -1,3 +1,6 @@
+import { register } from './register';
+import type { Reaction } from './news';
+import type { Walker } from './people';
 import * as T from 'three';
 import type { Wardrobe } from '../courier/skins';
 import { person } from '../courier/portrait';
@@ -61,7 +64,7 @@ function clock(parent:T.Group) {
   return tick;
 }
 
-export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
+export function chamber(root:T.Group,assets:Wardrobe,air:Air,scene:T.Scene,master:Walker) {
   const room=new T.Group(), hall=new T.Group(), rnd=dice(97);
   room.name='Torzhok • контора';
   root.add(room,hall);
@@ -138,11 +141,13 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
     gold.stick([x,1.15,z],[x,1.172,z],.041,0xad884a,.032,14);
     detail.stick([x,1.171,z],[x,1.175,z],.024,0x190f0b);
   }
-  detail.stick([-1.704,1.166,-7.921],[-1.659,1.434,-8.084],.0035,0xbb905d,.0017);
+  const quill=new Batch();
+  quill.stick([-1.704,1.166,-7.921],[-1.659,1.434,-8.084],.0035,0xbb905d,.0017);
   for(let i=0;i<32;i++) {
     const t=i/32,x=-1.69+.032*t,y=1.257+.169*t,z=-7.975-.107*t;
-    for(const s of [-1,1])detail.stick([x,y,z],[x+.008,y+.021,z+s*.024*Math.sin(Math.PI*t)],.0031,0xd8c097,.0011,4);
+    for(const s of [-1,1])quill.stick([x,y,z],[x+.008,y+.021,z+s*.024*Math.sin(Math.PI*t)],.0031,0xd8c097,.0011,4);
   }
+  const write=register(room,scene,master,quill.finish(room,undefined,false));
   detail.stick([-1.821,1.089,-7.24],[-1.713,1.089,-7.176],.008,0x973726);
   for(let i=0;i<5;i++) detail.box([-1.575,1.083+i*.0019,-7.082],[.308,.0018,.202],i%2?0xdbb77e:0xe1c99f,[0,i*.024-.155,0]);
   for(let i=0;i<9;i++) detail.box([-1.477-.024*i,1.092,-7.067],[.001,.001,.07+.056*rnd()],0x78543e,[0,-.05,0]);
@@ -190,7 +195,8 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
   const vapour=steam(room,air,false);
   vapour.position.set(-1.05,1.438,-10.95);
   const point=new T.Vector3(),emberColor=new T.Color(0xff7126);
-  return (t:number,c:number,eye:T.Vector3,lamps:T.PointLight[],out:number)=>{
+  return (t:number,c:number,eye:T.Vector3,lamps:T.PointLight[],out:number,reaction:Reaction)=>{
+    write(out,reaction);
     const k=ease(48.67,54.81,t);
     room.visible=t>=48.5;
     hall.visible=t>=9;
@@ -207,7 +213,7 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
     // A constant light list. At the door the same two sources that lit the
     // windows outside are progressively screened by the porch and shutters.
     lamps[0].intensity=8*(1-.96*k);
-    lamps[1].intensity=5.2-3.07*k;
+    lamps[1].intensity=5.2-4.32*k-3.86*(1-k)*ease(64,65,out)*(1-ease(68,71,out));
     lamps[1].distance=6.7;
     candle.position.set(.08-1.15*ease(27,42,t),1.76,-6.5).lerp(point.set(-1.357,1.496,-7.77),k);
     candle.intensity=(12-8.63*ease(26,43,t)-2.04*k)*honey;

@@ -145,6 +145,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       if(!taking&&!running&&(played===stop||played===duration))begin();
     },
     get time(){return sectionTime(played);},
+    get clock(){return clock;},
     get dragged(){return delta>6;},
     tick(now:number){
       const lastClock=clock;
@@ -222,11 +223,12 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       if(played>=duration&&focus+paper>.0001) {
         // The listener leans over the ledger. Leave the keeper's face clear
         // on the left and make room for his words in the shadows by the stove.
-        camera.rotation.y-=.111*focus+.11*paper;
+        const watch=ease(0,1.51,clock-news.book)-ease(3.97,5.34,clock-news.book);
+        camera.rotation.y-=(.112-.107*watch)*focus+.11*paper;
         camera.rotation.x+=.021*focus-.52*paper+.085*focus*news.pose(clock).rise;
-        camera.position.x-=.19*focus+.39*paper;
+        camera.position.x+=.047*focus-.39*paper;
         camera.position.y+=.31*paper;
-        camera.fov+=4*focus+9*paper;
+        camera.fov+=1.4*focus+9*paper;
         camera.updateProjectionMatrix();
       }
       const shot=taking?canvas.dataset.shot:'';

@@ -27,18 +27,19 @@ export function takeOff(parent:T.Object3D,r:Walker){
   const bind=base.boneInverses[base.bones.indexOf(r.bones.skull)];
   const matrix=new T.Matrix4();
   return (news:Reaction,t:number)=>{
-    const elapsed=news.grief, lower=ease(1.44,2.54,elapsed),take=ease(.18,1.04,elapsed)*(1-ease(32.07,33.97,t));
+    const elapsed=Math.min(news.grief,(34.67-t)*1.463);
+    const lower=ease(1.44,2.54,elapsed),take=ease(.18,1.04,elapsed);
     const lift=ease(1.05,1.47,elapsed)*(1-ease(1.53,2.28,elapsed));
-    const away=ease(1.02,1.14,elapsed)*(1-ease(32.8,33.31,t));
-    const rise=lift*.152;
+    const away=ease(.962,1.22,elapsed);
+    const rise=lift*.109;
     const worn=head(v,0,1.686,.035);
     hat.position.copy(worn);
     hat.quaternion.setFromRotationMatrix(matrix.multiplyMatrices(r.bones.skull.matrixWorld,bind).extractRotation(matrix));
     if(take>0){
-      head(goal,.154,1.619,.106);
+      head(goal,.118,1.613,.055);
       goal.y+=rise;
       goal.lerp(r.man.localToWorld(v.set(.142,1.215,.256)),lower);
-      goal.z+=.206*lift;
+      goal.z+=.14*lift;
       grip(r,'L',1-.44*take);
       reach(r,'L',goal,take);
       hand(goal,.204,.716,.01);

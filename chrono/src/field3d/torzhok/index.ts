@@ -98,11 +98,11 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   }
   const town=after ? welcome(outside, assets, air, eye) : null;
   const trip=live&&town?travel(live.canvas,live.signal):null;
-  const workers=trip?neighbours(outside,assets):null;
+  const workers=trip?neighbours(outside,assets,root):null;
   const dog=trip?yardDog(outside):null;
   const shadow=trip?contact(outside):null;
   const mist=trip?steam(outside,air,true):null;
-  const office=trip?chamber(root,assets,air):null;
+  const office=trip&&town?chamber(root,assets,air,scene,town.master.body):null;
   const gate=trip?approach(outside,assets):null;
   const meet=trip&&town?meeting(town):null;
   const move=trip&&town?riding(pair,horse,rider,straps,ride,town):null;
@@ -112,7 +112,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     ballast(outside,scene,assets);
     root.add(town.master.body.man,town.front);
     const hostess=outside.getObjectByName('keeper-wife');
-    if(hostess)town.front.add(hostess);
+    if(hostess)root.add(hostess);
     // Only the house, beams and fixed objects cast into the baked shadow.
     for(const actor of [town.master,town.driver])actor.body.man.traverse(o=>{o.castShadow=false;});
     rider.mesh.traverse(o=>{o.castShadow=false;});
@@ -152,8 +152,9 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
           mare?.(clock,t);
           dog?.(t,clock);
           shadow?.(t);
-          if(lead&&workers)lead(reaction.work,bit=>workers(t,reaction.work,eye,bit));
+          if(lead&&workers)lead(reaction.work,bit=>workers.work(t,reaction.work,eye,bit));
         }
+        workers?.home(t,clock,eye,reaction);
         gate(t);
         meet(t,clock,eye,trip.speaking,focus,reaction);
         faces?.(clock,voice);
@@ -170,7 +171,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
           if(third<.07)rider.mesh.visible=false;
         }
         const enter=ease(48.67,54.81,section);
-        office?.(section,clock,camera.position,town.lamps,t);
+        office?.(section,clock,camera.position,town.lamps,t,reaction);
         outside.visible=section<threshold;
         town.front.visible=section<52.8;
         pair.visible=section<threshold;

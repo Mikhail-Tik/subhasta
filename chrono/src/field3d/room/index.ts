@@ -1020,7 +1020,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
     if(trip) {
       lamp.intensity=0;
-      glowOf.get('candles')!.value=3.6+.37*Math.sin(13*seconds);
+      glowOf.get('candles')!.value=(3.6+.37*Math.sin(13*trip.clock))*(1-.71*Math.exp(-(((seconds-58.93)*6)**2)));
       glowOf.get('icons')!.value=1.3;
     }
     shafts.tick(seconds);
