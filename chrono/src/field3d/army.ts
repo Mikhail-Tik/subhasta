@@ -20,6 +20,7 @@ import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, evenly, extentOf, GATE, mirror, MIX, rideOf, slotOf, type Bout, waveOf, type WaveStep } from './drill';
+import { coloursOf, madeWay, partyOf, POST } from './shared/colours';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
 import { ALL_LOADED, VOLLEY_AT } from './shared/hold';
@@ -207,6 +208,9 @@ const turnOf = (part: Part, turn: number): number => turn * Math.min(0.5, 14 / M
 /* where a company of skirmishers stands with its battalion: in the interval at the left of the line, behind the column */
 const homeOf = (B: Part, form: Formation): { left: number; back: number } => (form === 'line' ? { left: B.front / 2 + 4 + (8 * B.spec.fileSpacing) / 2, back: 0 } : { left: 0, back: depthOf(form, B.men, { ...B.spec, crewPerGun: 8 }) + 2 });
 
+/** within this of the eye a colour's cloth is hung by the way its bearer has gone, m (L-99) */
+const FLAG_NEAR = 300;
+
 export class Army {
   readonly units: ArmyUnit[] = [];
   /** the guns' shots of the last update still followed in the air (field3d/fire.ts) */
@@ -369,6 +373,9 @@ export class Army {
       const spec: Omit<UnitSpec, 'id' | 'name'> = kind === 'foot'
         ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, ...(lance ? { pike: true } : {}), stride: DRILL.pace, officers: 6 * Math.max(1, Math.min(6, Math.round(own / COMPANY))), cut }
         : { kind: 'horse', men: own, files: Math.ceil(own / 2), ranks: 2, fileSpacing: 1.0, rankSpacing: 3.2, columnFiles: 12, headgear: head, palette, stride: HORSE_STRIDE.walk, cuirass, lance, cut };
+      /* L-99: the colours of the battalion (shared/colours.ts) */
+      const flags = kind === 'foot' ? coloursOf(a.u, Number(this.b.date.start.slice(0, 4)), k, [...a.u.id].reduce((q, c) => (q * 31 + c.charCodeAt(0)) % 9973, 7) / 9973) : [];
+      if (flags.length) spec.colours = flags;
       const { row, spec: full } = this.add(spec, a, a.parts.length);
       const part: Part = { row, kind, ox, oz, men: own, first, seed: hash11(row * 7.31 + 0.5), front, spec: full, weight: own * (first ? 1.4 : 0.6), falls: [], ...(wears ? { wears } : {}), ...(loose ? { loose } : {}) };
       a.parts.push(part);
@@ -1584,6 +1591,7 @@ export class Army {
     for (const x of now) here.set(x.u.id, x);
     const pts = now.map((x) => ({ x, p: g.toLocal(x.lat, x.lng) }));
     const out: Emission[] = [];
+    let then: Map<string, UnitAt> | undefined;
     this.shots.length = 0;
     for (const a of this.units) {
       const at = here.get(a.u.id);
@@ -1593,11 +1601,19 @@ export class Army {
       for (const q of pts) if (q.x.u.side !== a.u.side) enemy = Math.min(enemy, Math.hypot(q.p.x - c.x, q.p.z - c.z));
       const near = Math.hypot(c.x - eye.x, c.z - eye.z) < reach + 1500;
       const poses = this.posesOf(a, at, sec, enemy);
+      /* L-99: how fast the colours near the eye have gone these four seconds: the cloth opens as they set off, and sinks when they stop */
+      const flags = a.parts.some((p, k) => p.spec.colours && Math.hypot(poses[k]!.pose.x - eye.x, poses[k]!.pose.z - eye.z) < FLAG_NEAR);
+      if (flags) then ??= new Map(unitsAt(this.b, (sec - 4) / 60).map((x) => [x.u.id, x]));
+      const old = flags ? then?.get(a.u.id) : undefined, was = old ? this.posesOf(a, old, sec - 4, enemy) : null;
       a.parts.forEach((p, k) => {
         const { pose, engaged, home } = poses[k]!, foot = p.kind === 'foot';
         const volley = !engaged || (foot && this.away(p, sec)) ? undefined : foot ? this.fired(p, sec) : this.beat(p, sec);
         if (volley !== undefined) pose.volley = volley;
         pose.fought = this.fought(a, p, sec);
+        if (p.spec.colours) {
+          const q = then && !!was && Math.hypot(pose.x - eye.x, pose.z - eye.z) < FLAG_NEAR ? was[k]!.pose : null, moves = pose.gait !== 'halt' && pose.gait !== 'fire' && pose.gait !== 'order' && pose.gait !== 'melee';
+          pose.colours = { z: this.post(a, p, sec), v: (this.post(a, p, sec + 0.2) - this.post(a, p, sec - 0.2)) / 0.4, air: q ? Math.min(3, Math.hypot(pose.x - q.x, pose.z - q.z) / 4) : moves ? 1.2 : 0 };
+        }
         this.crowd.set(p.row, pose);
         if (!near) return;
         const x = pose.x, z = pose.z;
@@ -1609,6 +1625,24 @@ export class Army {
       });
     }
     return out;
+  }
+
+  /** L-99: where the colours of a battalion stand, m behind its front: in the front rank; under fire back
+   *  level with the third, out of the way of the muskets; six paces ahead when it goes at the enemy (Règlement 1791, the firings and p. 245) */
+  private post(a: ArmyUnit, p: Part, sec: number): number {
+    const g = this.index.get(a) ?? -1, grid = this.engagedGrid[g], near = this.nearGrid[g], deep = (p.spec.ranks - 1) * p.spec.rankSpacing, ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
+    const under = (m: number): number => (p.first && grid?.[m - this.gridFrom] && near![m - this.gridFrom]! < VOLLEY_RANGE ? deep : POST.rank);
+    /* each battalion at its own second of the minute it comes under fire in */
+    const t = sec / 60 - p.seed * 0.8, M = Math.floor(t), rest = under(M - 1) + (under(M) - under(M - 1)) * ease(((t - M) * 60) / 7);
+    const w = this.waves.get(p)?.find((e) => sec >= e.at && sec < e.to);
+    if (w) {
+      let s = sec - w.at, k = 0;
+      while (k < w.steps.length - 1 && s >= w.steps[k]!.t) s -= w.steps[k++]!.t;
+      const to = (j: number): number => (w.steps[j]?.do === 'go' ? POST.ahead : rest);
+      return rest + (to(k - 1) - rest + (to(k) - to(k - 1)) * ease(s / 9)) * ease((w.to - sec) / 9);
+    }
+    const q = this.strikes.get(p)?.find((e) => e.mine && sec >= e.at && sec < e.at + e.out);
+    return q ? rest - 2.2 * ease((sec - q.at) / 5) * ease((q.at + q.out - sec) / 5) : rest;
   }
 
   /* L-88: nobody fires all day long. A battalion fires for some minutes, then stands with its muskets at the shoulder, closes its ranks and waits: whether it
@@ -1713,11 +1747,11 @@ export class Army {
     const alive = Math.max(1, Math.round(pose.alive * part.men)), late = (pose.blend ?? 0) > 0.5 && !!pose.formTo;
     const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
     const ox = pose.x + (late ? pose.toX ?? 0 : 0), oz = pose.z + (late ? pose.toZ ?? 0 : 0), c = Math.cos(yaw), sn = Math.sin(yaw);
-    const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 }, road = this.onRoad(pose) ? this.ways.lines[pose.way!]! : null, gun = form === 'line' && spec.kind === 'gun';
+    const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 }, road = this.onRoad(pose) ? this.ways.lines[pose.way!]! : null, gun = form === 'line' && spec.kind === 'gun', party = partyOf(spec.colours);
     const at = (m: number): { x: number; z: number; y: number; yaw: number; rank: number } => {
       const seed = seedOf(part.row, m), sl = gun ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0, rank: 0 } : slotOf(form, m, seed, alive, lines);
       if (road) { const on = onWay(road, pose.s!, spec, form, m, sl); return { x: on.x, z: on.z, y: on.y, yaw: on.yaw, rank: sl.rank }; }
-      const sx = (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seed, spec.kind === 'horse');
+      const sx = madeWay(form, (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, sl.z, alive, lines, party, pose.colours?.z ?? 0), w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seed, spec.kind === 'horse');
       const ax = sx + w.x, az = sl.z + w.z + this.crowd.behind(part.row, late, form, sx, sl.z);
       return { x: ox + c * ax - sn * az, z: oz + sn * ax + c * az, y: -Infinity, yaw, rank: sl.rank };
     };

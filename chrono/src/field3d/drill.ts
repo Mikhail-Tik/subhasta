@@ -10,6 +10,7 @@
      · the width of a file (0.62 m, elbow to elbow: the regulation asks for «le tact des coudes» and gives no figure) is ours, and so are open
        order (pairs 9 m apart, every other pair 6 m back) and the crews' places round a gun. */
 import { DRILL } from '../core/battle';
+import { partyPlace } from './shared/colours';
 import type { Formation } from './crowd';
 import { LIMBER, TEAM } from './geometry';
 
@@ -263,10 +264,13 @@ export function mirror(form: Formation, n: number, x: number, g: Lines): number 
 }
 
 /** The place of a company's officer or sergeant k of K (six to a company), as oslot() in crowd.ts gives it; null where the
- *  formation shows none (Règlement 1791, p. 8; the column's file closers p. 168; on the road, ours). */
-export function oslotOf(form: Formation, k: number, K: number, alive: number, g: Lines): { x: number; z: number; turn: number; rank: number } | null {
+ *  formation shows none; `lead` — how far behind the front the colours stand (Règlement 1791, p. 8; the column's file closers p. 168; on the road, ours). */
+export function oslotOf(form: Formation, k: number, K: number, alive: number, g: Lines, lead = 0): { x: number; z: number; turn: number; rank: number } | null {
   const R = Math.max(g.ranks, 1), sf = g.fileSpacing, sr = g.rankSpacing;
-  const C = Math.max(1, Math.floor(K / 6 + 0.01)), c = Math.min(Math.floor(k / 6), C - 1), role = k - 6 * Math.floor(k / 6);
+  const C = Math.max(1, Math.floor(K / 6 + 0.01));
+  /* L-99: who stands with the colours comes after them */
+  if (k > 6 * C - 0.5) { const q = partyPlace(form, k - 6 * C, K - 6 * C, C, alive, g, lead); return q && { ...q, turn: 0, rank: R }; }
+  const c = Math.min(Math.floor(k / 6), C - 1), role = k - 6 * Math.floor(k / 6);
   const along = [0, 0.75, 0.25, 0.5, 1, 0.5][role]!, inward = role < 3 ? 0 : role === 3 ? 0.5 : -0.5;
   if (form === 'line') {
     const W = Math.ceil(alive / R) * sf, Wc = W / C, xr = W * 0.5 - c * Wc;
