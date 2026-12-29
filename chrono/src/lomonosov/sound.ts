@@ -4,12 +4,15 @@ export function sound() {
   const wake = (): void => {
     if (ac) { void ac.resume(); return; }
     try { ac = new AudioContext(); } catch { return; }
-    out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
+    out = ac.createGain(); out.gain.value = 2;
+    /* the coals are to be heard from a laptop, and the burst vessel is not to hurt: a limiter keeps the loud end where it was */
+    const lid = ac.createDynamicsCompressor(); lid.threshold.value = -14; lid.knee.value = 6; lid.ratio.value = 16; lid.attack.value = .002; lid.release.value = .12;
+    out.connect(lid).connect(ac.destination);
     hiss = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
     const d = hiss.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const bed = ac.createBufferSource(), low = ac.createBiquadFilter(), g = ac.createGain();
-    bed.buffer = hiss; bed.loop = true; low.type = 'lowpass'; low.frequency.value = 240; g.gain.value = .05;
+    bed.buffer = hiss; bed.loop = true; low.type = 'lowpass'; low.frequency.value = 420; g.gain.value = .05;
     bed.connect(low).connect(g).connect(out); bed.start();
   };
   const burst = (secs: number, freq: number, q: number, loud: number, type: BiquadFilterType = 'bandpass'): void => {
