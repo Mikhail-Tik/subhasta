@@ -65,6 +65,9 @@ try{
   await p.waitForTimeout(1000);
   await look('source');
   await shot('source');
+  const sheet=p.locator('.rm-sheet[data-figure="torzhok-driver"]');
+  assert.match(await sheet.locator('.rm-cap').first().innerText(),/свежего\s+коня/);
+  assert.match(await sheet.innerText(),/другой\s+станции/);
   assert.ok(await p.locator('.rm-sheet[data-figure] details[open]').count()>=2);
   assert.equal(await talk.isVisible(),false);
   await p.keyboard.press('Escape');

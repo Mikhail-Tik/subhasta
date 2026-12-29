@@ -16,7 +16,7 @@ describe('G-3: сравнение у крыльца', () => {
   });
 });
 
-import { entrance, section, threshold } from '../src/field3d/torzhok/review';
+import { entrance, mountedFigure, section, threshold } from '../src/field3d/torzhok/review';
 import { duration, route, saddle, shoulder, sight, stop, track } from '../src/field3d/torzhok/route';
 
 describe('G-3. Дорога, спешивание и стол в метрах F-45', () => {
@@ -245,6 +245,17 @@ describe('G-3 · смена на крыльце',()=>{
     expect(mountedReply('Ямщик',s)).toMatch(/свежего/);
     expect(mountedReply('Смотритель',s)).toBe(s);
     expect(mountedReply('Ямщик','Пора, сударь.')).toBe('Пора, сударь.');
+  });
+  it('согласует источник с конным путём и сохраняет ссылку и исходную карточку',()=>{
+    const driver=torzhok1812.people!.find(w=>w.id==='torzhok-driver')!;
+    const before=structuredClone(driver);
+    const card=mountedFigure(driver);
+    expect(card.note.text).toContain('свежего коня');
+    expect(card.note.evidence).toBe('reconstruction');
+    expect(card.note.basis).toContain('другой станции');
+    expect(card.note.provenance).toEqual(before.note.provenance);
+    expect(driver).toEqual(before);
+    expect(mountedFigure(card)).toBe(card);
   });
   it('приседает перед толчком и переносит правый сапог над скаткой',()=>{
     expect(mountPose(75.77).y).toBeLessThan(mountPose(75.11).y);

@@ -10,7 +10,7 @@
    map for metal and glass, the sky of the hour, shafts of sun with dust from the windows, the fire's and the candles' light,
    people of the time at work (people.ts), the far mountains (atmosphere.ts). Budget: ≤ 115 draws, DPR ≤ 1.5. */
 
-import { entrance, section, threshold } from '../torzhok/review';
+import { entrance, mountedFigure, section, threshold } from '../torzhok/review';
 import { linked } from '../shared/linked';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -586,7 +586,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const showCard = (who: Figure, sources: boolean): void => {
     mute.clear();
     const a = asking(data.id, who.id, () => showCard(who, sources));
-    ui.showFigure(who, heedOf(who), a ? { ...a, reply: '', question: null, ...(sources ? { report: null, rumours: [], left: '' } : {}) } : null);
+    ui.showFigure(mounted ? mountedFigure(who) : who, heedOf(who), a ? { ...a, reply: '', question: null, ...(sources ? { report: null, rumours: [], left: '' } : {}) } : null);
     if(sources)arrivalShot?.trip?.sources();
     dirty = true;
   };
@@ -635,7 +635,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const showWho = (who: Figure): void => {
     if (asking(data.id, who.id, () => undefined)) { ui.hideFigure(); talkWith = who; left.delete(who.id); talkView(); return; }
     endTalk();
-    ui.showFigure(who, heedOf(who), null);
+    ui.showFigure(mounted ? mountedFigure(who) : who, heedOf(who), null);
     dirty = true;
   };
   const ui = roomUi(host, data, signal, {
