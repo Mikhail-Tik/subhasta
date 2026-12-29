@@ -120,7 +120,7 @@ export const LIKENESSES: readonly Likeness[] = [
     /* P-20: not bald: every lifetime image of 1812–1813 shows grey hair over the whole head — on Cardelli's profile curled and brought up
        and forward over the temple in rolls, on Hopwood's brushed up off a high forehead; the line gone back from the brow and the temples,
        short hair before the ears, no whiskers (the bald crown of before came from the 1912 plate, where a cap hides the head) */
-    hair: { colour: 0xc8c3b8, grey: 1, bald: 0.3, temple: 0.3, volume: 0, curl: 0.6, rolls: 2, curly: 0.9, nape: 0.15, burn: 0.25, burnW: 0.12 },
+    hair: { colour: 0xc8c3b8, grey: 1, bald: 0.4, temple: 0.35, fringe: 0.2, volume: 0.1, curl: 0.6, curly: 0.5, nape: 0.15, burn: 0.25, burnW: 0.12 },
     eyes: 0x4a4a42,
     /* P-14: the brows darker than the grey hair, as on the 1912 plate; a pale grey of their own read blue in the evening light of a room */
     browColour: 0x5c554c,

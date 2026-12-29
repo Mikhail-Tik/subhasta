@@ -43,7 +43,7 @@
         "neck/neck-double-incr": 1,
         "head/head-age-incr": 0.35,
         "head/head-round": 0.4,
-        "forehead/forehead-scale-vert-incr": 0.6,
+        "forehead/forehead-scale-vert-incr": 0.3,
         "forehead/forehead-trans-backward": 0.6,
         "eyebrows/eyebrows-trans-up": 1,
         "nose/nose-width1-incr": 0.3,
@@ -72,7 +72,9 @@
         "cheek/l-cheek-inner-decr": 0.3,
         "cheek/r-cheek-inner-decr": 0.3,
         "mouth/mouth-laugh-lines-out": 0.3,
-        "nose/nose-scale-depth-incr": 0.3
+        "nose/nose-scale-depth-incr": 0.3,
+        "cheek/l-cheek-trans-down": 0.4,
+        "cheek/r-cheek-trans-down": 0.4
       }
     },
     "napoleon": {
