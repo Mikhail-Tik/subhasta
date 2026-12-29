@@ -13,6 +13,10 @@ describe('the street by the chain bridge', () => {
     const names = place.parts.map((p) => p.name);
     for (const n of ['bridge', 'town', 'land', 'ground', 'quay', 'trees', 'sleigh', 'horse', 'driver', 'pushkin', 'me', 'glass']) expect(names).toContain(n);
   });
+  it('leads the eye down the street to the cathedral at its end, higher than the houses before it', () => {
+    const town = place.parts.find((p) => p.name === 'town')!, land = place.parts.find((p) => p.name === 'land')!;
+    expect(town.min[2]).toBeLessThan(-750); expect(town.min[1]! + town.size[1]!).toBeGreaterThan(41); expect(land.min[2]).toBeLessThan(-740);
+  });
   it('lets him over the bridge and holds him off posts, horse, chains and the water', () => {
     expect(held(1.9, -20, 1.9, -20)).toEqual([1.9, -20]);                                     // on the roadway
     for (const [x, z] of [[0, 0], [1.6, 6], [3.96, 4.75], [1.75, 8.5]] as const) { const [a, b] = held(x + .05, z, x + 2, z); expect(Math.hypot(a - x, b - z)).toBeGreaterThan(.3); }

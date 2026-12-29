@@ -12,6 +12,8 @@ import { airs, dust } from './weather';
    Что здесь видно и откуда это известно: briefs/duel-ulica-istochniki.md. Люди в санях и на мосту временные, до живого тела. */
 export interface Street { scene: T.Scene; camera: T.PerspectiveCamera; look: { yaw: number; pitch: number }; will: { x: number; y: number }; here: T.Vector3; frame(dt: number): void; seek(t: number): void; redraw(): void; leave(): void; score(from: number, to: number): Promise<ArrayBuffer>; bright: T.IUniform<number> }
 declare global { interface Window { __street?: Street } }
+/** how much stands behind the words, 0 the open sky … 1: from where he comes out the sky is clear over the river and the street, to his right hand and behind him are trees, and on the bridge its portals and chains */
+const clutter = (look: { yaw: number; pitch: number }, fov: number, aspect: number, z: number): number => { const left = look.yaw + Math.atan(Math.tan(fov * Math.PI / 360) * aspect * .62), a = Math.abs(Math.atan2(Math.sin(left - .55), Math.cos(left - .55))), up = look.pitch + fov * Math.PI / 180 * .28; return Math.max(.18, z < -.5 && a < 1.2 ? .8 : 0, Math.min(1, (a - .35) / .4), Math.min(1, Math.max(0, (.30 - up) / .16))) * (up > 1.0 ? .3 : 1); };
 const FOV = 54, START = { yaw: 20 * Math.PI / 180, pitch: 2.5 * Math.PI / 180 };
 /** the last word is his, the rest is told by the one who sat down beside him: А. Аммосов, «Последние дни жизни и кончина А. С. Пушкина», 1863 (изд. 1985, т. 2, с. 370) */
 const CALL = ['Данзас, я ехал к тебе, садись со мной в сани', 'и поедем во французское посольство, где ты будешь свидетелем одного разговора.'];
@@ -39,7 +41,7 @@ export async function street(host: HTMLElement): Promise<Street> {
     if (p.name.startsWith('go-')) continue;
     const o = new T.Mesh(p.geometry, p.name === 'glass' ? m.glass : m.solid); o.name = p.name; if (p.name === 'glass') o.renderOrder = 10; if (p.name === 'horse') o.frustumCulled = false; if (p.name === 'me') { o.visible = false; self = o; } solids.push(o); scene.add(o);
   }
-  const busy = passers(f.parts, shade, time, m.going), about = new Set<T.Object3D>(busy.meshes); scene.add(...busy.meshes);
+  const busy = passers(f.parts, shade, time, m.going), about = new Set<T.Object3D>(busy.meshes); scene.add(...busy.meshes, ...busy.under);
   const u = { ...m.uniforms, gust }, how = { value: new T.Vector3(9, 1.2, 0) }, carry = { value: new T.Matrix4() };
   const roof = (x: number, y: number, z: number): number[] => [x, z, -y];
   scene.add(airs(u, [
@@ -57,6 +59,9 @@ export async function street(host: HTMLElement): Promise<Street> {
   Object.assign(line.style, { position: 'fixed', left: 'max(4.5vw, 1.25rem)', top: 'max(8vh, 3.4rem)', margin: '0', maxWidth: 'min(26ch, calc(100vw - 2.5rem))', textAlign: 'left', textWrap: 'balance', font: '500 clamp(1.7rem, 2.9vw, 3.4rem)/1.16 "Cormorant Garamond", "PT Serif", Georgia, serif', color: '#fffdf8', textShadow: '0 0 2px rgba(14,30,58,.55), 0 1px 10px rgba(14,30,58,.55), 0 0 42px rgba(14,30,58,.75)', opacity: '0', pointerEvents: 'none' });
   Object.assign(whence.style, { display: 'block', marginTop: '.55em', font: '500 clamp(.95rem, 1.15vw, 1.3rem)/1.3 "Cormorant Garamond", "PT Serif", Georgia, serif', letterSpacing: '.01em', opacity: '.92', maxWidth: '30ch', textWrap: 'balance' });
   whence.textContent = WHENCE;
+  /* over boughs, chains and house fronts thin letters are lost: there a soft dusk lies behind them and what is under it runs together; before the open sky it is not needed */
+  const veil = document.createElement('span'); veil.setAttribute('aria-hidden', 'true'); line.prepend(veil); Object.assign(line.style, { isolation: 'isolate' });
+  const fade = 'radial-gradient(closest-side, #000 48%, transparent 100%)'; Object.assign(veil.style, { position: 'absolute', inset: '-3.8rem -1rem -3.6rem -5rem', zIndex: '-1', background: 'rgba(20,34,58,.50)', backdropFilter: 'blur(11px)', maskImage: fade, opacity: '0' }); veil.style.setProperty('-webkit-backdrop-filter', 'blur(11px)'); veil.style.setProperty('-webkit-mask-image', fade);
 
   const from = { ...START, yaw: START.yaw + (innerWidth < innerHeight ? .19 : 0) }, look = { ...from }, want = { ...from }, will = { x: 0, y: 0 }, go = new T.Vector2(), keys = new Set<string>();
   let hold: { x: number; y: number; at: number; far: number; go: boolean } | null = null, raf = 0, last = 0, seen = false, now = 0, walked = 0, foot = 0, breathAt = 0, calledAt = 2.5;
@@ -91,7 +96,7 @@ export async function street(host: HTMLElement): Promise<Street> {
     camera.position.set(here.x + c * .016 * Math.sin(p) * w + .005 * Math.sin(now * .7), here.y + eyeUp - .024 * Math.abs(Math.sin(p)) * w + .004 * Math.sin(now * 1.7), here.z - d * .016 * Math.sin(p) * w);
     camera.rotation.set(look.pitch + .0016 * Math.sin(now * .9), look.yaw + .002 * Math.sin(now * .61), -.004 * Math.sin(p) * w); camera.updateMatrixWorld(); carry.value.copy(camera.matrixWorld);
     if (self) { facing += Math.atan2(Math.sin(look.yaw - facing), Math.cos(look.yaw - facing)) * (1 - Math.exp(-dt * (w > .2 ? 5 : 1.6))); self.position.set(here.x + c * .02 * Math.sin(p) * w, here.y - .02 * Math.abs(Math.sin(p)) * w, here.z); self.rotation.set(0, facing, -.012 * Math.sin(p) * w); self.updateMatrixWorld(); }
-    const said = now - calledAt, part = said < 5.4 ? 0 : 1, t = said - part * 5.4; if (words.textContent !== CALL[part]) words.textContent = CALL[part]!; line.style.opacity = String(t < 0 || t > 5 + part ? 0 : Math.min(1, t / .9, (5 + part - t) / .9));
+    const said = now - calledAt, part = said < 5.4 ? 0 : 1, t = said - part * 5.4; if (words.textContent !== CALL[part]) words.textContent = CALL[part]!; veil.style.opacity = String(clutter(look, camera.fov, camera.aspect, here.z)); line.style.opacity = String(t < 0 || t > 5 + part ? 0 : Math.min(1, t / .9, (5 + part - t) / .9));
     air.follow(now, gust.value * .62, look.yaw, 0);
   };
   const draw = (): void => { shade.draw(renderer, scene, 'passing', (o) => about.has(o)); shade.about(new T.Vector3(Math.min(here.x - 2.2, 3.4), 0, Math.max(-60, here.z > 0 && here.z < 16 ? here.z * .5 + 3.4 : here.z)), sun); shade.draw(renderer, scene, 'moving', (o) => MOVING.has(o.name)); lens.draw(scene, camera); };
@@ -107,7 +112,7 @@ export async function street(host: HTMLElement): Promise<Street> {
   host.append(canvas, line);
   const view: Street = {
     scene, camera, look: want, will, here, frame, bright: lens.bright, redraw: draw, score: (a, b) => air.score(a, b),
-    seek(t) { Object.assign(look, want); while (now < t - 1e-6) live(Math.min(1 / 30, t - now)); live(0); show(); },
+    seek(t) { Object.assign(look, want); here.y = floor(here.x, here.z); while (now < t - 1e-6) live(Math.min(1 / 30, t - now)); live(0); show(); },
     leave() { cancelAnimationFrame(raf); off.abort(); air.stop(); scene.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.Points) { o.geometry.dispose(); (o.material as T.Material).dispose(); } }); f.sky.dispose(); m.noise.dispose(); shade.dispose(); lens.dispose(); renderer.dispose(); canvas.remove(); line.remove(); delete window.__street; },
   };
   window.__street = view;

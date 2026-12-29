@@ -166,6 +166,8 @@ elif what == 'pack':
                 V[0::2], V[1::2] = m_ + (V[0::2] - m_) * 1.7, m_ + (V[1::2] - m_) * 1.7
         g = 'glass' if 'glass' in n else group(n)
         s = sets.setdefault(g, dict(V=[], F=[], N=[], C=[], K=[], Q=[], n=0))
+        if Q is None and '-far-' in n or n in ('ground-street', 'ground-square'):  # half a verst off: the light of the open sky by the way each side looks, not reckoned in rays
+            Q = C * np.array([.21, .29, .45]) * (.62 + .42 * N[:, 2:])
         if Q is None:
             Q = np.concatenate(sets['pushkin']['Q'])[cKDTree(np.concatenate(sets['pushkin']['V'])).query(V)[1]] if g == 'pushkin' and sets['pushkin']['Q'] else np.array([.17, .23, .33]) * (.8 + .3 * N[:, 2:])
         for k, v in (('V', V), ('F', F + s['n']), ('N', N), ('C', C), ('K', K), ('Q', Q)):

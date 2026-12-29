@@ -7,6 +7,7 @@ import type { Files } from '../src/duel/load';
 import { Man, MARK, FAR, joining, measuring, reached, type Stage } from '../src/duel/men';
 import { Stride } from '../src/duel/walk';
 import { bump } from '../src/duel/motion';
+import { viewAt } from '../src/duel/living';
 import { MOON, MOON_UP, SUN, moonAt } from '../src/duel/sky';
 
 const at = (n: string): string => new URL(`../src/duel/${n}`, import.meta.url).pathname;
@@ -92,6 +93,10 @@ describe('the duel, ten minutes to five', () => {
     let last: { x: number; y: number; z: number }[] | null = null, most = 0, down = 0;
     for (let i = 0; i < 60 * 10; i++) { const t = i / 60; s.go(t, 0, -1, Math.PI); w.landed(t, (_, q) => g.press(q.to.x, q.to.z, q.to.yaw, q.to.deep)); w.pose(t, [0, 0, 0], { chest: 0, head: 0, up: 0 }); const now = [2, 5].map((k) => w.legs[k]!.clone()); if (last) now.forEach((f, k) => { most = Math.max(most, Math.hypot(f.x - last![k]!.x, f.y - last![k]!.y, f.z - last![k]!.z) * 60); down = Math.max(down, (last![k]!.y - f.y) * 60); }); last = now; }
     expect(most).toBeLessThan(3); expect(down).toBeLessThan(2.4); expect((z - s.here.z) / 10).toBeGreaterThan(.38);        // metres a second; it was 5.5
+  });
+  it('draws a man no finer than his distance asks, and does not flicker at the border', () => {
+    expect([1.8, 6, 13].map((d) => viewAt(d, 0))).toEqual([0, 1, 2]);
+    let was: number = 0, turns = 0; for (let i = 0; i < 200; i++) { const now = viewAt(4 + .3 * Math.sin(i), was); if (now !== was) turns++; was = now; } expect(turns).toBeLessThanOrEqual(1);
   });
   it('carries his head evenly: from the first step to a stop and a turn the eyes never jump', () => {
     const g = field(), w = new Walker(place.own.joints, 0, place.own.sole), s = new Stride(w, g, 5), [x, z] = onWay(0, 0), foot = (k: number) => ({ x: x + k * .12, z, yaw: Math.PI, ...g.bed(x + k * .12, z, Math.PI) }); w.place(foot(-1), foot(1));

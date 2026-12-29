@@ -28,7 +28,7 @@ export interface Reach { of: 'head' | 'chest'; at: readonly [number, number, num
 export function boot(u: number, r = 1): { over: number; high: number; dip: number } {
   const free = sm(.26 - .06 * r, .46 + .02 * r, u), x = Math.min(1, Math.max(0, (u - .60 - .02 * r) / (.13 + .13 * r))), fall = r * x ** 1.5 * (2.5 - 1.5 * x) + (1 - r) * x * x;
   return {
-    over: sm(.20 + .04 * r, .72, u),
+    over: sm(.20 - .05 * r, .72, u),
     high: Math.max(0, .10 * sm(.05, .27, u) + .90 * free - fall),
     dip: 26 * sm(.02, .24, u) * (1 - sm(.36, .54, u)) - 9 * sm(.46, .60, u) * (1 - sm(.64, .74, u)),
   };

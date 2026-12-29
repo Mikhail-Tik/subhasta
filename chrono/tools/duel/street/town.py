@@ -374,6 +374,7 @@ def lamp(iron, glass, snow, x, y):
     snow.lathe((x, y, z), [(.31, .44), (.20, .57), (.07, .67)], 8)
 
 
+import far
 from west import west
 
 
@@ -390,11 +391,12 @@ def build(add):
     for i, (w, fl, c) in enumerate(((22, 3, 0xcdbb93), (17, 2, 0xc99f8a), (26, 3, 0xd6cdb4), (20, 3, 0xb9b89a), (30, 3, 0xd3bd85))):
         house(add, f'right{i}', (13.8, k + w), -math.pi / 2, w, 13, fl, c, seed=10 + i, arch=(1,), fine=i < 2)
         k += w + (.0 if i % 2 else 3.4)
-    k = Y0 + 17 + 74 + 40
+    right, k = k + 2, Y0 + 17 + 74 + 40
     for i, (w, fl, c) in enumerate(((24, 3, 0xcfc3a6), (28, 3, 0xc7a878))):
         house(add, f'left{i}', (-19, k), math.pi / 2, w, 13, fl, c, seed=20 + i, fine=False)
         k += w
-    house(add, 'end', (-9, 330), 0, 26, 14, 3, 0xd8cfb8, seed=30, fine=False)
+    house(add, 'end', (-19, k), math.pi / 2, 26, 14, 3, 0xd8cfb8, seed=30, fine=False)                              # (it stood across the street, where the cathedral is seen)
+    far.build(add, (right, k + 26))
     for i, (x, w, fl, c) in enumerate(((-112, 29, 3, 0xcfbf9c), (-146, 32, 3, 0xb7b9a8), (-190, 42, 2, 0xd3b06a), (96, 26, 3, 0xd8c79a), (124, 34, 3, 0xc4a68c), (160, 30, 2, 0xd9ccb0))):
         house(add, f'bank{i}', (x, Y0 + (i % 3) * .5), 0, w, 14, fl, c, seed=40 + i, arch=(2,), fine=False)
     church(add, -25.5, Y0 + 17 + 74 + 9)

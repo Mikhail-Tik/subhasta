@@ -4,10 +4,10 @@ import type { Files } from './load';
 
 /** how the horse lives: 1 goes with its head, -1 with its tail, in place of a skeleton; its pivot is where the neck leaves the breast */
 export const MOVED = /* glsl */ `
-  uniform vec3 gait;                                                      /* x: 0 a thing of the place, 1 one who walks, 2 a bird; y: his step in radians; z: how wide */
+  uniform vec3 gait;                                                      /* x: 0 a thing of the place, 1 one who walks, 2 a bird; y: his step in radians; z: how wide. Legs apart are not so high as legs together: he comes down with each step, or he would hang over the snow */
   vec3 moved(vec3 p, float w) {
     if (gait.x > .5) {
-      if (gait.x < 1.5) { p.y += .018 * abs(cos(gait.y)) * step(.02, gait.z); float a = gait.z * sin(gait.y + (w > 0. ? 0. : 3.14159)) * abs(w); vec2 q = p.zy - vec2(0., .88); q = mat2(cos(a), -sin(a), sin(a), cos(a)) * q; if (abs(w) > .004) { p.z = q.x; p.y = q.y + .88 + max(0., -a) * .10; } p.x += .012 * sin(gait.y) * step(.02, gait.z); return p; }
+      if (gait.x < 1.5) { float f = gait.y + (w > 0. ? 0. : 3.14159), a = gait.z * sin(f) * abs(w); vec2 q = p.zy - vec2(0., .88); q = mat2(cos(a), -sin(a), sin(a), cos(a)) * q; if (abs(w) > .004) { p.z = q.x; p.y = q.y + .88 + .22 * gait.z * max(0., cos(f)) * abs(w); } p.y -= .86 * (1. - cos(gait.z * sin(gait.y))); p.x += .012 * sin(gait.y) * step(.02, gait.z); return p; }
       float a = gait.z * sin(gait.y) * abs(w); p.y += sin(a) * abs(p.x); p.x *= mix(1., cos(a), abs(w)); return p;
     }
     if (abs(w) < .004) return p;
