@@ -914,12 +914,6 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
   /* the front: the way the work is turned (Work.yaw, to the enemy), x east and z south */
   const fx = Math.sin(w.yaw), fz = -Math.cos(w.yaw);
   const trodden: GroundStrip[] = [], marks: GroundStrip[] = [];
-  /* L-124: along the foot of the step, where the men go to and fro behind the guns, the grass is gone */
-  for (let k = 0; k < faces; k++) {
-    const a = T[k]!, b = T[(k + 1) % n]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1, ux = (b.x - a.x) / L, uz = (b.z - a.z) / L; let nx = -uz, nz = ux;
-    if (nx * ((a.x + b.x) / 2 - cx) + nz * ((a.z + b.z) / 2 - cz) < 0) { nx = -nx; nz = -nz; }
-    if (L > 10) trodden.push({ pts: [{ x: a.x + ux * 1.5 - nx * 5.8, z: a.z + uz * 1.5 - nz * 5.8 }, { x: b.x - ux * 1.5 - nx * 5.8, z: b.z - uz * 1.5 - nz * 5.8 }], width: 6.5 });
-  }
   const strip = (x: number, z: number, dx: number, dz: number, len: number, width: number, into: GroundStrip[]): void => {
     const l = Math.hypot(dx, dz) || 1;
     into.push({ pts: [{ x: x - (dx / l) * len / 2, z: z - (dz / l) * len / 2 }, { x: x + (dx / l) * len / 2, z: z + (dz / l) * len / 2 }], width });
@@ -942,6 +936,12 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
     let r = Infinity;
     for (let k = 0; k < 24; k++) { const q = (k / 24) * Math.PI * 2; let d = 1; while (d < 400 && inside(cx + Math.cos(q) * d, cz + Math.sin(q) * d)) d += 1; r = Math.min(r, d); }
     if (r > 6 && r < 400) strip(cx, cz, fx, fz, r * 1.6, Math.min(60, r * 1.4), trodden);
+  }
+  /* L-124: along the foot of the step, where the men go to and fro behind the guns, the grass is gone */
+  for (let k = 0; k < faces; k++) {
+    const a = T[k]!, b = T[(k + 1) % n]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1, ux = (b.x - a.x) / L, uz = (b.z - a.z) / L; let nx = -uz, nz = ux;
+    if (nx * ((a.x + b.x) / 2 - cx) + nz * ((a.z + b.z) / 2 - cz) < 0) { nx = -nx; nz = -nz; }
+    if (L > 10) trodden.push({ pts: [{ x: a.x + ux * 1.5 - nx * 5.8, z: a.z + uz * 1.5 - nz * 5.8 }, { x: b.x - ux * 1.5 - nx * 5.8, z: b.z - uz * 1.5 - nz * 5.8 }], width: 6.5 });
   }
   /* the shell pits: two inside, clear of the rampart's inner slope, and six before the faces */
   for (let k = 0, tries = 0; k < 2 && tries < 80; tries++) {

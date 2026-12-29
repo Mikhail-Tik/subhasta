@@ -4,7 +4,7 @@
    The section of a field work of the time: J. J. B. de Gassendi, Aide-mémoire à l'usage des officiers d'artillerie de France, t. 2 (1798), p. 658: «La largeur de la
    Banquette qui est au pied du parapet, doit avoir 4 pi. 6 po. et 10 à 12 pi., si on y met des pièces de campagne»; of two to three feet high, its slope is twice its
    height. The top of the parapet falls outwards a foot to the toise, and over the step it stands 4 feet 2 inches (1.35 m): over one of 4½ feet a man of 5 feet
-   6 inches fires «avec gêne» (p. 659). The men of 1812 were on an average three inches shorter still, so here it is 1.28 m. That the Russian works were built by the
+   6 inches fires «avec gêne» (p. 659). The men of 1812 were on an average three inches shorter still, so here it is 1.32 m, more or less. That the Russian works were built by the
    same measures, the cuts before the guns, the planks under their wheels, and who stood where are ours, a reconstruction.
    One outline serves the mesh (works.ts), the places of the guns and of the men (army.ts) and the ground the figures stand on (crowd.ts). */
 import * as THREE from 'three';
@@ -28,13 +28,16 @@ export const STEP = 0.82, RANK = [1.4, 2.04] as const, AXLE = 2.4;
 /** half the platform of a gun along the face, m; the least room between two guns, and the most (ours) */
 const PLATFORM = 2.3, CLOSE = 4.05, WIDE = 12;
 /** The section across, from the inner foot to beyond the ditch: m out from the crest, m over the ground, and how much of the earth's unevenness it has */
-const SECTION: readonly (readonly [number, number, number])[] = [[-4.05, 0.03, 0], [-2.35, STEP, 0.12], [-0.85, STEP, 0.12], [-0.38, 2.1, 0.3], [0.7, 1.92, 0.6], [1.8, 1.62, 1], [3.0, 0.88, 1], [4.0, 0.25, 1], [4.6, 0.06, 1], [7.6, 0.06, 1], [8.4, 0.03, 1]];
+const SECTION: readonly (readonly [number, number, number])[] = [[-4.05, 0.03, 0], [-2.35, STEP, 0.12], [-0.85, STEP, 0.12], [-0.38, 2.14, 0.85], [0.7, 1.98, 0.6], [1.8, 1.62, 1], [3.0, 0.88, 1], [4.0, 0.25, 1], [4.6, 0.06, 1], [7.6, 0.06, 1], [8.4, 0.03, 1]];
 /** … behind a gun the step is twelve feet deep; and before its muzzle the crest is cut down: to what height, and how wide on either hand */
 const DEEP: readonly number[] = [-6.45, -4.75], CUT: Readonly<Record<number, readonly [number, number]>> = { 3: [1.5, 0.4], 4: [1.45, 0.8], 5: [1.3, 1.2] };
 /** the open ends run down to the ground over so many metres, and draw in towards the crest, the ditch with them */
 const END = 2.6, DRAWN = 0.35, MIDDLE = 0.4;
 
 const smooth = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
+
+/** where the inner foot of the step lies, m from the crest's line */
+export const INNER = SECTION[0]![0];
 
 function outline(pts: Spot[], closed: boolean, yaw: number, palisade: boolean): Outline {
   const n = pts.length, k = closed ? n : n - 1, c = { x: pts.reduce((q, p) => q + p.x, 0) / n, z: pts.reduce((q, p) => q + p.z, 0) / n };
@@ -129,10 +132,10 @@ export function stationsOf(o: Outline, guns = Infinity): Station[] {
   }
   return on.flatMap((q) => along(q, q.lo, q.hi).map((u) => ({ x: q.f.a.x + q.f.ux * u - q.f.nx * AXLE, z: q.f.a.z + q.f.uz * u - q.f.nz * AXLE, yaw: Math.atan2(q.f.nx, -q.f.nz), face: q.k, s: q.f.from + u })));
 }
-/** … of each of its crests (an old drawing of flèches has three), as many as the record gives */
+/** … of each of its crests (an old drawing of flèches has three), as many as the record gives; where nothing says a work had guns, its crest is whole */
 export function gunsOf(w: Fort, lines = outlinesOf(w)): Station[][] {
-  const all = lines.map((o) => stationsOf(o, w.guns === undefined ? Infinity : Math.ceil(w.guns / lines.length)));
-  let left = w.guns ?? Infinity;
+  let left = w.guns ?? 0;
+  const all = lines.map((o) => stationsOf(o, Math.ceil(left / lines.length)));
   return all.map((q) => { const some = q.slice(0, left); left -= some.length; return some; });
 }
 /** How many guns the record says a work held: as many as its plan shows, else by its size («8 орудий по размеру (на плане — 7)») */
@@ -162,9 +165,9 @@ export function sectionAt(o: Outline, guns: readonly Station[], s: number): [num
 export function cutsOf(o: Outline, guns: readonly Station[], k: number): number[] {
   const f = o.faces[k]!, at = [0], all: number[] = [];
   const steps = Math.max(1, Math.ceil(f.len / 1.1));
-  for (let i = 1; i < steps; i++) all.push((f.len * i) / steps);
+  for (let i = 1; i < steps; i++) { const u = (f.len * i) / steps; if (o.closed || ((f.t0 >= 0 || u > END) && (f.t1 >= 0 || f.len - u > END))) all.push(u); }
   for (const g of guns) if (g.face === k) for (const d of [0.38, 0.72, 1.12, 1.5, PLATFORM - 0.2, PLATFORM + 0.4, PLATFORM + 1]) all.push(g.s - f.from - d, g.s - f.from + d);
-  if (!o.closed) for (const d of [0.25, 0.7, 1.3, 1.95, END]) { if (f.t0 < 0) all.push(d); if (f.t1 < 0) all.push(f.len - d); }
+  if (!o.closed) for (const d of [0.3, 0.9, 1.7, END]) { if (f.t0 < 0) all.push(d); if (f.t1 < 0) all.push(f.len - d); }
   for (const u of all.sort((a, b) => a - b)) if (u - at[at.length - 1]! > 0.16 && f.len - u > 0.16) at.push(u);
   return at;
 }
@@ -201,6 +204,9 @@ export function garrisonOf(o: Outline, guns: readonly Station[], at: Spot & { ya
     });
   });
   if (fires.length < 8) return null;
+  /* a work too long for them: they stand farther apart, all along it */
+  const thin = (q: P[], n: number): void => { if (q.length > n) { const some = Array.from({ length: n }, (_, i) => q[Math.floor(((i + 0.5) * q.length) / n)]!); q.length = 0; q.push(...some); } };
+  thin(fires, men); thin(back, men - fires.length);
   /* the platoons of the reserve, twelve files in three ranks, in lines across the gorge: within the work where it is deep enough, the others behind it */
   const F = 12, file = 0.62, rank = 0.75, wide = F * file + 1.1, free = (x: number, z: number): boolean => {
     for (const f of o.faces) { const along = (x - f.a.x) * f.ux + (z - f.a.z) * f.uz, off = (x - f.a.x) * f.nx + (z - f.a.z) * f.nz; if (along > -8.6 && along < f.len + 8.6 && off > -4.4 && off < 8.8 && !(along < 0 && f.t0 < 0) && !(along > f.len && f.t1 < 0)) return false; }
@@ -219,7 +225,7 @@ export function garrisonOf(o: Outline, guns: readonly Station[], at: Spot & { ya
     if (!spots.every((q) => free(q.x, q.z))) continue;
     for (const q of spots) if (reserve.length < need) { const j = k * 41 + q.r * 12 + q.f; reserve.push({ p: own(q.x + (rnd(j + 211) - 0.5) * 0.13, q.z + (rnd(j + 733) - 0.5) * 0.13, front + (rnd(j + 1211) - 0.5) * 0.12, POST_KIND.wait), k, f: q.f, r: q.r }); }
     /* the officer of a platoon at its right, his sergeant in the interval behind him */
-    const e = i * wide + ((F - 1) / 2) * file + 0.86; for (const w of [v, v + 1.4]) heads.push(own(o.gorge.x + rx * e - o.fx * w, o.gorge.z + rz * e - o.fz * w, front, POST_KIND.wait));
+    const e = i * wide + ((F - 1) / 2) * file + 0.86; for (const w of [v, v + 1.4]) { const x = o.gorge.x + rx * e - o.fx * w, z = o.gorge.z + rz * e - o.fz * w; if (free(x, z)) heads.push(own(x, z, front, POST_KIND.wait)); }
     k++;
   }
   const all = [...fires, ...back, ...reserve.map((q) => q.p)];
