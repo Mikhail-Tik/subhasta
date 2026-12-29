@@ -163,7 +163,7 @@ try {
     await control('shoes');await frame(1.2,'shoes');
     await control('touch');await frame(1.6,'touch');
     await control('river');await frame(4.6,'enter');
-    await frame(3,'before-turn');await frame(6.6,'river');
+    await frame(3,'before-turn');await frame(6.1,'crown');await frame(.5,'river');
     async function samples(name,t,times){
       for(const at of times){
         await frame(at-t,name+at);t=at;

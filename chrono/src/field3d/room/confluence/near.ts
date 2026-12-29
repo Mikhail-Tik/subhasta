@@ -27,7 +27,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
     woman,1,undefined,undefined,woman,woman?undefined:hairLine(cut,seed,style));
   if(!head)return false;
 
-  // Keep the shared eye centres and the scalp. Shorten the lower face and
+  // Keep the shared eye centres. Shorten the lower face and
   // give the cheek pad its own volume on the scene copy, including the lip.
   if(young){
     const pad=(g:THREE.BufferGeometry)=>{
@@ -39,7 +39,11 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
         const nose=Math.exp(-((x/.016)**2+((y+.029)/.018)**2))*smooth(-.084,-.099,z);
         const dy=y-head.lidY;
         const socket=Math.exp(-(((Math.abs(x)-.029)/.016)**2+(dy/.011)**2))*smooth(-.036,-.067,z);
-        p.setXYZ(i,x*(1+.136*mid),y+.0146*low+.58*dy*socket,z-.0068*mid+.006*nose);
+        // With the lowered child's hair line the dome of the scalp touched
+        // the inner whorl when viewed from above. Allow for the full nod.
+        const crown=smooth(.071,.107,y);
+        p.setXYZ(i,x*(1+.136*mid-.05*crown),y+.0146*low+.58*dy*socket-.006*crown,
+          z*(1-.048*crown)-.0068*mid+.006*nose);
       }
       return g;
     };
@@ -95,7 +99,16 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
     const mix=(x:number,y:number)=>Math.min(30,x/Math.max(.004,y));
     const tint:Point=[mix(tone.r,hair.r),mix(tone.g,hair.g),mix(tone.b,hair.b)];
     const hairpieces=hairOf(cut,face,seed,style,false,tint);
-    if(young)locks(b,hairpieces[0]!,seedOf(f.id),hair,true);
+    if(young){
+      for(const g of hairpieces){
+        const p=g.getAttribute('position');
+        for(let j=0;j<p.count;j++){
+          const y=p.getY(j);
+          p.setY(j,y+.0043*smooth(.068,.113,y));
+        }
+      }
+      locks(b,hairpieces[0]!,seedOf(f.id),hair,true);
+    }
     hairpieces.forEach(g=>b.add(g,hair));
     if(!young){
       const len=f.id==='joy'?.017:.027+old*.038+.01*r();

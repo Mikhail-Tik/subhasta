@@ -269,7 +269,7 @@ function person(b:Batch, f:Figure, fine:boolean) {
     return [px,y,pz];
   },(u,v)=>.921+.083*sin(u*tau*6+v*4+seed)+.043*cos(u*tau*9-v*3+seed),{around:16,least:10}),cloth);
   b.fabric=STUFF.skin; b.fold=0;
-  b.rod([0,1.385,.004],[0,1.494,.01],woman?.041:.046,.037,skin.clone().multiplyScalar(.78),16);
+  b.rod([0,1.385,.004],[0,1.494,.01],age<13?.061:woman?.041:.046,age<13?.048:.037,skin.clone().multiplyScalar(.78),16);
   b.fabric=STUFF.linen;
   // Split neck, round neck and side ties. A button is exceptional.
   const cut=seed%5, band=colour(edge).lerp(cloth,.41+.12*cos(seed));
