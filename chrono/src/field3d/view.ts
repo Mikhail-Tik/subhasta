@@ -35,6 +35,9 @@ import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from '
 import { ARMY_NOTES, Army } from './army';
 import { brookGeometry, BrookMap, brookMaterial, courses, crossings, townBrooks } from './brook';
 import { RoadNet } from './crossing';
+import { buildFloats } from './shared/floatbridge';
+import { crenelsOf } from './shared/rampart';
+import { buildDoorways, doorwaysOf } from './shared/towerdoors';
 import { builtFrom, CityCut, fireGlow } from './citycut';
 import { bodiesOf } from './cut';
 import { Director } from './director';
@@ -295,7 +298,7 @@ export class FieldView {
   private worksGeo: THREE.BufferGeometry | null = null;
   /** the decks of bridges the records take up at an hour (L-74) */
   private readonly footing = new Footing();
-  private readonly decks: { mesh: THREE.Mesh; until: number }[] = [];
+  private readonly decks: { mesh: THREE.Mesh; until: number; from?: number }[] = [];
   private heroGeo: THREE.BufferGeometry | null = null;
   /** the sun's shadow map of buildings and trees (field3d/sunshadow.ts): the top tier only */
   private sunShadow: SunShadow | null = null;
@@ -656,6 +659,18 @@ export class FieldView {
         const deck = new THREE.Mesh(buildWorks(g, [], [], null, [{ ...c, logs: 'taken' }], this.footing, until), wm);
         deck.layers.enable(CASTS);
         this.scene.add(deck); this.owned.push(deck.geometry); this.decks.push({ mesh: deck, until });
+      }
+      /* L-119: the plan's bridges of boats, from their hour to their hour (shared/floatbridge.ts): those of the same hours in one mesh */
+      const floats = this.plan?.masonry?.floats ?? [];
+      for (const hours of new Set(floats.map((b) => `${b.from} ${b.until}`))) {
+        const some = floats.filter((b) => `${b.from} ${b.until}` === hours), boats = new THREE.Mesh(buildFloats(g, some, this.footing), wm);
+        boats.layers.enable(CASTS);
+        this.scene.add(boats); this.owned.push(boats.geometry); this.decks.push({ mesh: boats, until: some[0]!.until, from: some[0]!.from });
+      }
+      /* L-119: the openings of the towers of a wall men stand on (shared/towerdoors.ts) */
+      for (const w of this.plan?.masonry?.walls ?? []) if (w.guard?.length) {
+        const up = (x: number, z: number): number => g.heightAt(x, z), towers = this.plan!.masonry!.towers, doors = new THREE.Mesh(buildDoorways(doorwaysOf(crenelsOf(w, towers, up), towers, w.pts, up)), wm);
+        this.scene.add(doors); this.owned.push(doors.geometry);
       }
       this.worksGeo = wg;
       const worksMesh = new THREE.Mesh(wg, wm);
@@ -1113,7 +1128,7 @@ export class FieldView {
       this.sky.fire(this.tmpV.set(dx / dd, 0, dz / dd), f.k * (0.15 + 0.85 * night) * (0.35 + 0.65 * Math.exp(-Math.max(0, dd - f.r) / 6000)));
     }
     crowd.set(this.batRow, this.battalion());
-    for (const d of this.decks) { const up = this.sec / 60 < d.until; if (d.mesh.visible !== up) { d.mesh.visible = up; this.invalidateShadow(); } }
+    for (const d of this.decks) { const up = this.sec / 60 < d.until && this.sec / 60 >= (d.from ?? -Infinity); if (d.mesh.visible !== up) { d.mesh.visible = up; this.invalidateShadow(); } }
     // Sample the timeline once. Labels need the same poses, in rank order.
     this.units = unitsAt(this.o.battle, this.sec / 60);
     const smokeNow = this.army!.update(this.sec, this.camera.position, undefined, this.units);

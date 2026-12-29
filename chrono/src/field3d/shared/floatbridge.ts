@@ -33,9 +33,17 @@ export function floatDeck(g: Land, b: FloatBridge): Deck {
 const PLANK = [0.4, 0.34, 0.27] as const, BEAM = [0.36, 0.29, 0.21] as const, HULL = [0.17, 0.145, 0.12] as const, INSIDE = [0.3, 0.25, 0.19] as const, ROPE = [0.42, 0.37, 0.28] as const;
 type RGB = readonly [number, number, number];
 
-/** The bridge as one mesh in the works' own material (field3d/works.ts): position, normal, col, kind. `floor` — what a visitor walks on. */
-export function buildFloat(g: Land, b: FloatBridge, floor?: Footing): THREE.BufferGeometry {
-  const pos: number[] = [], nor: number[] = [], col: number[] = [], kind: number[] = [], V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
+/** The bridges as one mesh in the works' own material (field3d/works.ts): position, normal, color, aKind. `floor` — what a visitor walks on. */
+export function buildFloats(g: Land, all: readonly FloatBridge[], floor?: Footing): THREE.BufferGeometry {
+  const pos: number[] = [], nor: number[] = [], col: number[] = [], kind: number[] = [];
+  for (const b of all) float(g, b, pos, nor, col, kind, floor);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setAttribute('aKind', new THREE.Float32BufferAttribute(kind, 1));
+  geo.computeBoundingSphere();
+  return geo;
+}
+function float(g: Land, b: FloatBridge, pos: number[], nor: number[], col: number[], kind: number[], floor?: Footing): void {
+  const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
   const d = floatDeck(g, b), { ux, uz, top, len, half } = d, level = top - FREE, yaw = Math.atan2(uz, ux), boards = 10 + yaw;
   /* along the bridge, to its right, up */
   const P = (s: number, r: number, y: number): THREE.Vector3 => V(d.a.x + ux * s - uz * r, y, d.a.z + uz * s + ux * r);
@@ -84,11 +92,7 @@ export function buildFloat(g: Land, b: FloatBridge, floor?: Footing): THREE.Buff
     const low = (r: number): THREE.Vector3 => { const q = P(e + sg * f, r, 0); return V(q.x, g.heightAt(q.x, q.z) + 0.04, q.z); }, a = P(e, -half, top), c = P(e, half, top), p = low(-half), q = low(half);
     face(a, c, q, p, P(e, 0, top - 9), PLANK, boards);
     for (const [u, v] of [[a, p], [c, q]] as const) face(u, v, V(v.x, v.y - 0.5, v.z), V(u.x, u.y - 0.9, u.z), P(e + (sg * f) / 2, 0, top), BEAM, 1);
-    floor?.quad(a, c, q, p, b.until);
+    floor?.quad(a, c, q, p, b.until, b.from);
   }
-  floor?.quad(P(0, -half, top), P(0, half, top), P(len, half, top), P(len, -half, top), b.until);
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setAttribute('aKind', new THREE.Float32BufferAttribute(kind, 1));
-  geo.computeBoundingSphere();
-  return geo;
+  floor?.quad(P(0, -half, top), P(0, half, top), P(len, half, top), P(len, -half, top), b.until, b.from);
 }

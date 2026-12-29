@@ -1060,7 +1060,7 @@
      },
      {
       "date_ns": "1812-08-17",
-      "time": "03:55",
+      "time": "04:05",
       "px": [
        1410,
        1562
@@ -1137,10 +1137,10 @@
      },
      {
       "date_ns": "1812-08-17",
-      "time": "03:50",
+      "time": "04:05",
       "px": [
-       1160,
-       1950
+       1129,
+       1943
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -1160,8 +1160,8 @@
       "date_ns": "1812-08-18",
       "time": "01:50",
       "px": [
-       1160,
-       1950
+       1129,
+       1943
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -1267,7 +1267,7 @@
       "time": "02:50",
       "px": [
        1112,
-       2100
+       2151
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -1365,10 +1365,10 @@
      },
      {
       "date_ns": "1812-08-17",
-      "time": "03:50",
+      "time": "04:00",
       "px": [
-       1205,
-       1862
+       1110,
+       1915
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -1388,8 +1388,8 @@
       "date_ns": "1812-08-18",
       "time": "02:00",
       "px": [
-       1205,
-       1862
+       1110,
+       1915
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -1495,7 +1495,7 @@
      },
      {
       "date_ns": "1812-08-17",
-      "time": "03:45",
+      "time": "03:05",
       "px": [
        1590,
        1520
@@ -1656,7 +1656,7 @@
      },
      {
       "date_ns": "1812-08-17",
-      "time": "04:05",
+      "time": "04:15",
       "px": [
        1490,
        1540
@@ -1740,6 +1740,47 @@
       "time_label": "против Красненского и Мстиславльского предместий"
      },
      {
+      "date_ns": "1812-08-16",
+      "time": "20:45",
+      "px": [
+       630,
+       2324
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "Раевский держался перед Смоленском «jusqu’à la nuit»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-16",
+      "time": "21:15",
+      "px": [
+       612,
+       2340
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "Раевский держался перед Смоленском «jusqu’à la nuit»"
+       }
+      ],
+      "time_label": "к ночи бой стихает",
+      "note": "час и место ночлега — допущение"
+     },
+     {
       "date_ns": "1812-08-17",
       "time": "05:00",
       "px": [
@@ -1781,6 +1822,47 @@
        }
       ],
       "time_label": "овладевает Красненским предместьем; дивизия Маршана против Королевского бастиона"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "20:45",
+      "px": [
+       538,
+       2092
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       455,
+       2065
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "ночь на 6 (18) августа: бивак вокруг города",
+      "note": "ночевали там же, где дрались; час и отход из-под стены на 300–400 метров — допущение"
      }
     ],
     "commander": "М. Ней",
@@ -1830,6 +1912,27 @@
        }
       ],
       "time_label": "утро 5 августа: три кавалерийских корпуса на крайнем правом фланге"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       1842,
+       2085
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "ночь на 6 (18) августа: бивак вокруг города",
+      "note": "час — допущение"
      }
     ],
     "commander": "И. Мюрат",
@@ -1860,6 +1963,47 @@
        }
       ],
       "time_label": "с девяти часов подходят войска Даву"
+     },
+     {
+      "date_ns": "1812-08-16",
+      "time": "20:45",
+      "px": [
+       1020,
+       2472
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "Раевский держался перед Смоленском «jusqu’à la nuit»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-16",
+      "time": "21:15",
+      "px": [
+       1016,
+       2494
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "Раевский держался перед Смоленском «jusqu’à la nuit»"
+       }
+      ],
+      "time_label": "к ночи бой стихает",
+      "note": "час и место ночлега — допущение"
      },
      {
       "date_ns": "1812-08-17",
@@ -1951,6 +2095,47 @@
        }
       ],
       "time_label": "в семь часов — новый штурм, отбит"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "20:45",
+      "px": [
+       900,
+       2230
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       890,
+       2320
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "ночь на 6 (18) августа: бивак вокруг города",
+      "note": "ночевали там же, где дрались; час и отход из-под стены на 300–400 метров — допущение"
      }
     ],
     "commander": "Л. Н. Даву",
@@ -2019,6 +2204,47 @@
        }
       ],
       "time_label": "у подошвы стен; без лестниц отбиты"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "20:45",
+      "px": [
+       1130,
+       2070
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       1230,
+       2060
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "ночь на 6 (18) августа: бивак вокруг города",
+      "note": "ночевали там же, где дрались; час и отход из-под стены на 300–400 метров — допущение"
      }
     ],
     "commander": "Ю. Понятовский",
@@ -2198,7 +2424,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "02:40",
+      "time": "02:25",
       "px": [
        700,
        1400
@@ -2298,7 +2524,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "02:50",
+      "time": "03:00",
       "px": [
        860,
        1310
@@ -2380,7 +2606,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "02:55",
+      "time": "03:05",
       "px": [
        1480,
        1545
@@ -2486,7 +2712,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "02:35",
+      "time": "02:00",
       "px": [
        1000,
        1330
@@ -2567,8 +2793,8 @@
       "date_ns": "1812-08-17",
       "time": "21:00",
       "px": [
-       928,
-       2150
+       945,
+       2170
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -2580,15 +2806,14 @@
         "flag": "S"
        }
       ],
-      "time_label": "канонада смолкает; войска за стеной",
-      "note": "место за стеной — допущение"
+      "time_label": "канонада смолкает; дивизия остаётся у Малаховских ворот до приказа"
      },
      {
       "date_ns": "1812-08-18",
       "time": "02:20",
       "px": [
-       928,
-       2150
+       945,
+       2170
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -2611,7 +2836,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "03:45",
+      "time": "03:55",
       "px": [
        950,
        1400
@@ -2695,7 +2920,7 @@
       "time": "21:00",
       "px": [
        945,
-       2130
+       2165
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -2707,15 +2932,14 @@
         "flag": "S"
        }
       ],
-      "time_label": "канонада смолкает; войска за стеной",
-      "note": "место за стеной — допущение"
+      "time_label": "канонада смолкает; дивизия остаётся у Малаховских ворот до приказа"
      },
      {
       "date_ns": "1812-08-18",
       "time": "03:10",
       "px": [
        945,
-       2130
+       2165
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -2743,7 +2967,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "04:30",
+      "time": "04:45",
       "px": [
        880,
        1500

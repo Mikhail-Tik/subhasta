@@ -49,7 +49,7 @@ import { SIT_GLSL } from './shared/sitting';
 import { UNDERFIRE_GLSL, WAITS_GLSL } from './shared/underfire';
 import { easeOf, gunnerAt, GUNNERS_GLSL, crewSheet, gunSeed, packRounds, POSTS, readyAt, roundAt, type Rounds, SERVE_GLSL, withTrail } from './shared/gunners';
 import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
-import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
+import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, FILING_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
 export { hash11 };
@@ -156,6 +156,8 @@ export interface UnitPose {
    *  is, m, and which of the two formations goes on it (`form`, `formTo`); that one's place is the way's, not x, z and yaw */
   way?: number;
   s?: number;
+  /** L-119: how far those who stand along a way side by side have turned to go down it, 0 to 1 */
+  turned?: number;
   on?: boolean;
   onTo?: boolean;
   /** L-87: a way open through the body for its own side (drill.ts gateOf()); a standing body only */
@@ -489,11 +491,11 @@ vec4 gateOf(vec4 w, float code, vec2 a, float form, float alive, float seed, boo
   return vec4(d, far, clamp((abs(w.w) - hash11(seed * 23.7) * ${GATE.late.toFixed(2)}) * (horse ? ${GATE.horse.toFixed(2)} : ${GATE.foot.toFixed(2)}) / max(far, 0.05), 0.0, 1.0));
 }
 
-${WAY_GLSL}
+${WAY_GLSL}${FILING_GLSL}
 /* his place in a column on its way (crossing.ts onWay(), the same reckoning): on the ground, and his facing; u7 — the way's row and one,
    how far along it the column's head is */
 vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out float y) {
-  if (u7.z > 3.5) { vec4 w = wayAt(u7.x - 1.0, u7.y + a.x, y); return vec3(w.xy + r2(vec2(0.0, max(a.y, 0.0)), w.z), w.z + a.z); }   // L-117: along a wall, side by side
+  if (u7.z > 3.5) { vec4 w = wayAt(u7.x - 1.0, u7.y + a.x, y); return vec3(w.xy + r2(vec2(0.0, max(a.y, 0.0)), w.z), w.z + a.z + filing(n, fract(u7.z) * 2.5)); }   // L-117: along a wall, side by side; L-119: and down it by threes
   float per = form > 5.5 && form < 6.5 ? 4.0 : form > 6.5 ? max(h.y, 1.0) : rigid ? 1.0 : 0.0, s = u7.y - a.y, side = a.x, turn = a.z;
   if (per > 0.5) {
     float gi = floor(n / per), dir = form > 6.5 ? 1.0 : -1.0;
@@ -2105,7 +2107,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     if (!a) return false;
     const w31 = Math.fround(packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last)), { loose, scatter, leave, last } = unpackStray(w31), time = this.uniforms.uTime!.value as number;
     const off = (form: Formation, q: { x: number; z: number }): { x: number; z: number } => (w31 !== 0 ? stray(form, n < 0 ? 0 : n, alive, seed, FORM[form] > 3.5 ? 0 : r, q.x, loose, scatter, time) : NOWHERE);
-    const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }) : null;
+    const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }, p.turned) : null;
     if (wa && !(p.formTo && (p.blend ?? 0) > 0)) this.deckAt = wa.y;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
     const ax0 = madeWay(p.form, p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x, a.z, alive, g, wa ? 0 : party, lead);
@@ -2258,7 +2260,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
       d[o + 24] = p.cycle ?? 0; d[o + 25] = extrasOf(s); d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0) + (s.lance ? 8 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;
-      d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) + (goes.across ? 4 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
+      d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) + (goes.across ? 4 + 0.4 * (p.turned ?? 0) : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
       if (p.sits && !p.formTo && !p.gate && !p.bout) { d[o + 21] = p.sits.since; d[o + 22] = p.sits.till; d[o + 23] = -1; }
       if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }

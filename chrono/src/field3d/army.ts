@@ -20,7 +20,7 @@ import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import type { Masonry } from './plan1812';
-import { chainsOf, type Crenel, crenelsOf, FIRST, GAP, footOf, type Garrison, lineOf, type Post, postsOf, within } from './shared/rampart';
+import { chainsOf, type Crenel, crenelsOf, downFrom, FIRST, GAP, footOf, type Garrison, lineOf, onward, type Post, postsOf, type WayDown, within } from './shared/rampart';
 import { FIGURE, heightOf, HEIGHTS, statureOf } from './shared/stature';
 import { type Aim, LAY, laying, type Mark, markOf } from './shared/laying';
 import { gunSeed, LATE, lateOf, READY, ROUND, type Rounds } from './shared/gunners';
@@ -67,7 +67,7 @@ interface Part {
   empty?: Uint16Array;
   /** L-117: a battalion on the fortress wall: the line it stands along (a row of Army.ways) and the middle of it, m; where that is and the way out of it; the
    *  gaps it holds; from when, s, and minute by minute whether the enemy is before it */
-  wall?: { way: number; s: number; x: number; z: number; yaw: number; gaps: Crenel[]; from: number; hot?: Uint8Array };
+  wall?: { way: number; s: number; x: number; z: number; yaw: number; gaps: Crenel[]; from: number; hot?: Uint8Array; /** L-119: how it comes down, and its march when the town is left; which gap of the wall is its first */ down: WayDown | null; first: number; leaves?: Over };
 }
 export interface ArmyUnit {
   u: BattleUnit;
@@ -88,8 +88,8 @@ export interface ArmyUnit {
 /* a unit's records in order, in the field's metres, the front it takes at each, and each leg's moving time */
 interface Rec { m: number; x: number; z: number; state: State }
 interface Leg {
-  /** L-69: the bridge the leg goes over, and which end of it comes first */
-  over: { deck: Deck; first: { x: number; z: number } } | null;
+  /** L-69: the bridge the leg goes over, and which end of it comes first; L-119: no bridge — it goes through a gate of the town's wall */
+  over: { bridge: { deck: Deck; first: { x: number; z: number } } | null } | null;
   /** L-77: after an attack it leads away from an enemy who stands near: beaten off, whatever the record calls it */
   away?: boolean;
   travel: number; D: number; attack: boolean; move0: number; move1: number;
@@ -117,7 +117,7 @@ interface Way { x: number; z: number; dx: number; dz: number; L: number; head: n
 interface Wave { at: number; to: number; steps: WaveStep[] }
 /* L-95: a squadron's part in a fight: when it sets off, halts and is back; along `yaw` from its place, leg after leg (`way` m from `from`, `for` s from `t`); how far behind its place it needs clear ground */
 interface Ride { at: number; halt: number; to: number; yaw: number; behind: number; bout: Bout; legs: { t: number; for: number; from: number; way: number; at(sec: number): { s: number; v: number } }[] }
-interface Over { way: number; form: number; off: number; v: number; came: number }
+interface Over { way: number; form: number; off: number; v: number; came: number; /** L-119: how far along it its head (on the wall: its middle) is as it sets off, m */ at?: number }
 interface Track { start: { x: number; z: number; at: Stand; lay: number }[]; lay: number[]; ways: Way[][] }
 
 const SCHEME_BATTALIONS: Record<BattleUnit['level'], number> = { army: 24, corps: 16, division: 8, detachment: 4, brigade: 4, regiment: 2, battery: 0 };
@@ -192,6 +192,9 @@ const WAIT_NOTE = 'Ожидание под огнём — реконструкц
 const HEIGHT_NOTE = 'Рост солдат — реконструкция по измеренным долям. Средний рост 1022 русских рядовых 1812 г. — 165 см, у французской линейной пехоты — столько же, у лёгкой — 162 (Д. Г. Целорунго, «Офицеры и солдаты российской армии эпохи Отечественной войны 1812 года», Бородино, 2017, с. 176–177). Насколько выше были гренадеры и ниже стрелки — наше допущение. Рота строилась по росту справа налево: самая рослая треть — первая шеренга, самая малорослая — вторая, остальные — третья (Règlement concernant l’exercice et les manœuvres de l’infanterie, 1 августа 1791 г., изд. 1793, с. 7). К дню боя порядок нарушен: место павшего занимал тот, кто стоял сзади, поэтому почти треть людей стоит не по росту — это допущение.';
 /** L-117: of the men behind the teeth of a fortress wall */
 const WALL_NOTE = 'Люди на крепостной стене — реконструкция по свидетельству участника похода. Капитан конной артиллерии императорской гвардии Ж. де Шамбре о Смоленске 5 (17) августа 1812 г.: Дохтуров разместил войска «в предместьях, в наружных укреплениях, в прикрытых путях и за зубцами на верху стены» («dans les faubourgs, les ouvrages extérieurs, dans les chemins couverts et derrière les créneaux du sommet de la muraille»; G. de Chambray. Histoire de l’expédition de Russie. 2e éd. T. 1. Paris, 1825, p. 312–313; перевод редакции). Какие батальоны стояли наверху, у каких зубцов и сколько людей — наше допущение: по ряду в три человека на промежуток между зубцами. Потери стоявших на стене отдельно не показаны: они в общем числе части.';
+/** L-119: how long the men on the wall take to turn to the right before they go off, s (ours) */
+const FACING = 3;
+const DOWN_NOTE = 'Уход со стены — реконструкция. Капитан конной артиллерии императорской гвардии Ж. де Шамбре пишет о ночи на 6 (18) августа 1812 г., что город оставили «в порядке, быстро и в глубочайшей тишине» (Histoire de l’expédition de Russie. 2e éd. T. 1. Paris, 1825, с. 317–318; перевод редакции). Как сходили со стены, источник не говорит: через ближайшую башню, по трое в ряд — наше допущение.';
 export const ARMY_NOTES: readonly string[] = [
   WALL_NOTE,
   'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой, и к минуте записи часть всегда на месте. Шаг — по уставу, где устав называет число: шаг в два фута (0,65 м), походом по дороге 85–90 шагов в минуту, скорым шагом 100 (французский устав 1 августа 1791 г., с. 22, 65, 130, 189–190); конь шагом 50–55, рысью 100–110, галопом 160–170 туазов в минуту (французский устав конницы 1788 г., с. 120); в атаку — рысью, после 500–600 шагов галопом, за 80–100 шагов «марш! марш!» (русский устав кавалерии 1797 г., с. 40). Реконструкция: последние 120 м атаки бегом (3 м/с), колонна к атаке строится в 600 м от цели, перестроение — 2,5 минуты, рысь — с 600 м, карьер — 8 м/с; один устав для обеих армий (русский пехотный устав 1797 г. даёт шаг не более ¾ аршина и 75 шагов в минуту — для церемониального марша).',
@@ -334,9 +337,10 @@ export class Army {
     this.walls = stone?.walls ?? [];
     const fort = this.walls.find((w) => w.guard?.length), gaps = fort ? crenelsOf(fort, stone!.towers, (x, z) => g.heightAt(x, z)) : [];
     const posts = postsOf(gaps, b.units.filter((u) => fort?.guard!.includes(u.id) && u.arm !== 'artillery' && u.positions.length).map((u): Garrison => {
-      const p = this.plan(u), r = p.recs.at(-1)!;
+      /* (from the last record it holds the town by: after it the unit is over the river) */
+      const p = this.plan(u), i = p.recs.reduce((q, x, k) => (x.state === 'defending' ? k : q), 0), r = p.recs[i]!;
       this.keepers = { side: u.side, to: Math.max(r.m, this.keepers?.to ?? 0), ring: fort!.pts };
-      return { id: u.id, x: r.x, z: r.z, yaw: p.facing.at(-1)!, battalions: Math.floor(SCHEME_BATTALIONS[u.level] / 2) - 1, files: Math.ceil(500 / 3) };
+      return { id: u.id, x: r.x, z: r.z, yaw: p.facing[i]!, battalions: Math.floor(SCHEME_BATTALIONS[u.level] / 2) - 1, files: Math.ceil(500 / 3) };
     }));
     for (const u of b.units) {
       /* the strength: the unit's own record, at the battle */
@@ -367,7 +371,7 @@ export class Army {
       } else {
         const n = source ? Math.max(1, Math.min(40, Math.round(source.men / 520))) : SCHEME_BATTALIONS[u.level];
         const men = source ? Math.round(source.men / n) : 500;
-        this.lines(a, n, men, 'foot', 230, [{ palette, head, cuirass: false, lance: plate?.drawing.weapon === 'lance', cut }], u.arm === 'infantry' || u.arm === 'guard', posts.get(u.id)?.slice(0, Math.max(0, Math.floor(n / 2) - 1)).map((q) => ({ ...q, gaps })));
+        this.lines(a, n, men, 'foot', 230, [{ palette, head, cuirass: false, lance: plate?.drawing.weapon === 'lance', cut }], u.arm === 'infantry' || u.arm === 'guard', posts.get(u.id)?.slice(0, Math.max(0, Math.floor(n / 2) - 1)).map((q) => ({ ...q, gaps, down: downFrom(gaps, q.from, q.many, stone!.towers, fort!.pts, (x, z) => g.heightAt(x, z)) })));
         /* the unit's guns: a battery ahead of a division, two ahead of a corps (a scheme: the order of battle is not in the package) */
         const guns = u.level === 'corps' || u.level === 'army' ? 2 : u.level === 'division' ? 1 : 0;
         for (let k = 0; k < guns; k++) this.battery(a, 12, (k - (guns - 1) / 2) * 260, -110, rowOf(crew), u.side === 'russia' ? 'kiver' : 'shako');
@@ -383,7 +387,7 @@ export class Army {
       this.plans.set(u.id, this.plan(u));
     }
     this.total = total;
-    NIGHTS.set(g, { b, men: new Map(this.units.map((a) => [a.u.id, a.source?.men ?? a.men + a.gunners])) });
+    NIGHTS.set(g, { b, men: new Map(this.units.map((a) => [a.u.id, a.source?.men ?? a.men + a.gunners])), walls: this.walls });
     const taken = this.works.map(() => 0);
     for (const a of this.units) {
       const guns = a.parts.filter((p) => p.kind === 'gun').length;
@@ -435,7 +439,7 @@ export class Army {
 
   /** n battalions (squadrons) of `men` in two lines, eight toises apart along the front, `depth` between the lines; a company
    *  of skirmishers from each first-line battalion where `skirmish` */
-  private lines(a: ArmyUnit, n: number, men: number, kind: 'foot' | 'horse', depth: number, looks: readonly Look[], skirmish = false, up: readonly (Post & { gaps: readonly Crenel[] })[] = []): void {
+  private lines(a: ArmyUnit, n: number, men: number, kind: 'foot' | 'horse', depth: number, looks: readonly Look[], skirmish = false, up: readonly (Post & { gaps: readonly Crenel[]; down: WayDown | null })[] = []): void {
     const n1 = Math.ceil(n / 2), n2 = n - n1 - up.length;
     const ranks = kind === 'foot' ? 3 : 2, fs = kind === 'foot' ? 0.62 : 1.0;
     for (let k = 0; k < n; k++) {
@@ -456,7 +460,7 @@ export class Army {
       const part: Part = { row, kind, ox, oz, men: own, first, seed: hash11(row * 7.31 + 0.5), front, spec: full, weight: own * (first ? 1.4 : 0.6), falls: [], ...(wears ? { wears } : {}), ...(loose ? { loose } : {}) };
       if (post) {
         const line = lineOf(post.gaps, post.from, post.many), s = FIRST + ((post.many - 1) * GAP) / 2, m = line.at(s);
-        Object.assign(part, { weight: 0, front: post.many * GAP, wall: { way: this.ways.add(line), s, x: m.x, z: m.z, yaw: m.yaw, gaps: post.gaps.slice(post.from, post.from + post.many), from: Math.min(...a.u.positions.map((q) => this.clock(q.time, q.date))) * 60 } });
+        Object.assign(part, { weight: 0, front: post.many * GAP, wall: { way: this.ways.add(line), s, x: m.x, z: m.z, yaw: m.yaw, gaps: post.gaps.slice(post.from, post.from + post.many), from: Math.min(...a.u.positions.map((q) => this.clock(q.time, q.date))) * 60, down: post.down, first: post.from } });
       }
       a.parts.push(part);
       if (sk > 0) {
@@ -497,7 +501,9 @@ export class Army {
         if (MOVING.has(l.stage)) go1 = t;
       }
       const stages = st.map((l) => l.stage), times = st.map((l) => l.t), starts = times.map((_, k) => times.slice(0, k).reduce((n, q) => n + q, 0)), going = Math.max(1, st.reduce((n, l) => n + (MOVING.has(l.stage) ? l.t : 0), 0)), end = c.m * 60;
-      legs.push({ over: deck ? { deck, first: ends![0]! } : null, travel: D > 1 ? Math.atan2(c.x - a.x, -(c.z - a.z)) : NaN, D, attack, move0: Math.min(move0, end), move1, go0: Math.min(go0, end), go1, stages, starts, times, going, forms: stages.includes('form'), deploys: stages.includes('deploy'), firstLen });
+      /* L-119: and between two places the town's wall stands between one goes by a gate */
+      const gate = !deck && D > 1 && !attack && !!g.roads?.walled(a, c);
+      legs.push({ over: deck ? { bridge: { deck, first: ends![0]! } } : gate ? { bridge: null } : null, travel: D > 1 ? Math.atan2(c.x - a.x, -(c.z - a.z)) : NaN, D, attack, move0: Math.min(move0, end), move1, go0: Math.min(go0, end), go1, stages, starts, times, going, forms: stages.includes('form'), deploys: stages.includes('deploy'), firstLen });
     }
     /* the front at each record: towards the enemy near it over the next two and a half hours (nearer enemies count more);
        with no enemy on the field yet, towards where the enemy is first placed */
@@ -534,12 +540,13 @@ export class Army {
       return Math.atan2(vx, -vz);
     });
     /* an attack over a step of a hundred metres or two (within the error of the records) does not turn the front */
-    for (let i = 1; i < recs.length; i++) if (legs[i - 1]!.attack && legs[i - 1]!.D < 300) facing[i] = facing[i - 1]!;
+    /* L-119: nor does who draws off a few hundred metres to lie down for the night: he backs away from the enemy as he stood */
+    for (let i = 1; i < recs.length; i++) { const leg = legs[i - 1]!; if ((leg.attack && leg.D < 300) || (leg.D > 1 && leg.D < 600 && recs[i]!.state === 'reserve' && recs[i - 1]!.state === 'attacking')) facing[i] = facing[i - 1]!; }
     /* B-67: a unit that stood where it stood and leaves straight from this record (no room to wheel in place first) keeps its
        front until it moves: the turn is walked as the leg's departure, not jumped at the record (the flèche batteries at 9:45) */
     for (let i = 1; i < recs.length; i++) {
       const stood = legs[i - 1]!, goes = legs[i];
-      if (!(stood.D > 1) && goes && goes.D > 1 && goes.move0 - recs[i]!.m * 60 < 40) facing[i] = facing[i - 1]!;
+      if (!(stood.D > 1) && goes && goes.D > 1 && (legWays(this.b, u)[i]!.via || goes.move0 - recs[i]!.m * 60 < 40)) facing[i] = facing[i - 1]!;   // (L-119: and those who go off to a bridge)
       /* B-60: and one that stands to its last record keeps the front it stood with: the screen of skirmishers before Claparède's
          division in Krasnoe would otherwise jump round with a front turned at the end of the day */
       if (!(stood.D > 1) && !goes) facing[i] = facing[i - 1]!;
@@ -1087,7 +1094,7 @@ export class Army {
           if (w.over) {
             const l = this.ways.lines[w.over.way]!, o = w.over, n = Math.max(2, Math.ceil(l.length / 10));
             const long = lengthOnWay(part.spec, 'march', depthOf('march', part.men, lines)) + (company ? depthOf('march', company.men, { ...company.spec, crewPerGun: 8 }) + 2 : 0);
-            const path = Array.from({ length: n + 1 }, (_, j) => { const s = (l.length * j) / n, q = l.at(s); return { x: q.x, z: q.z, t: o.off + s / o.v }; });
+            const path = Array.from({ length: n + 1 }, (_, j) => { const s = (l.length * j) / n, q = l.at(s); return { x: q.x, z: q.z, t: o.off + (s - (o.at ?? 0)) / o.v }; });
             gs.push({ path: tail(path, long, o.v, Math.min(o.off, o.form + w.depart * 0.4)), half: gun ? 1.9 : 3.6, lag: long / o.v, long, stays: o.came + w.arrive * 0.7 });
           } else {
             const go = this.goes.get(`${this.index.get(a)}:${i}:${k}`);
@@ -1151,8 +1158,10 @@ export class Army {
     const out: { b: Block; from: number; to: number; own: ArmyUnit }[] = [];
     for (const row of this.track(a).ways) a.parts.forEach((part, k) => {
       const o = row[k]!.over; if (!o || (part.kind !== 'foot' && part.kind !== 'gun')) return;
-      const l = this.ways.lines[o.way]!, long = lengthOnWay(part.spec, 'march', depthOf('march', part.men, { ...part.spec, crewPerGun: 8 }));
-      for (let s = 10; s < l.length; s += 20) { const q = l.at(s); out.push({ b: groundBlock(q.x, q.z, q.yaw, 3.4, 11), from: o.off + (s - 10) / o.v, to: Math.min(o.came, o.off + (s + long) / o.v), own: a }); }
+      const l = this.ways.lines[o.way]!, w = part.wall, long = w ? part.front : lengthOnWay(part.spec, 'march', depthOf('march', part.men, { ...part.spec, crewPerGun: 8 }));
+      /* (those from the wall: from the tower's door on, their first man ahead of the middle of them) */
+      const s0 = w ? w.down!.line.length : 0, ahead = w ? w.s + long / 2 : o.at ?? 0;
+      for (let s = s0 + 10; s < l.length; s += 20) { const q = l.at(s); out.push({ b: groundBlock(q.x, q.z, w ? q.yaw + Math.PI / 2 : q.yaw, w ? 1.6 : 3.4, 11), from: o.off + (s - ahead - 10) / o.v, to: Math.min(o.came, o.off + (s - ahead + long) / o.v), own: a }); }
     });
     return out;
   }
@@ -1303,7 +1312,7 @@ export class Army {
   /* L-119: the columns of all the units that cross the river, in the order they set off: a bridge is free for the next battalion as the last man of the one
      before it has left the foot of its ramp */
   private overs: Map<ArmyUnit, Over[][]> | null = null;
-  private readonly queue = new Map<Deck, number>();
+  private readonly queue = new Map<unknown, number>();
   private crossed(): Map<ArmyUnit, Over[][]> {
     if (this.overs) return this.overs;
     this.overs = new Map(); this.queue.clear();
@@ -1317,41 +1326,61 @@ export class Army {
      one before it leaves the ramp's foot behind. All go at one pace: the route step, or as fast as it must be for the last of them to
      come by the next record. */
   private crossing(a: ArmyUnit, leg: Leg, r0: Rec, r1: Rec, from: { x: number; z: number }[], to: { x: number; z: number }[]): Over[] {
-    const net = this.g.roads!, { deck, first } = leg.over!, far = (k: number): number => Math.hypot(from[k]!.x - first.x, from[k]!.z - first.z);
+    const net = this.g.roads!, bridge = leg.over!.bridge, near0 = bridge?.first ?? r1, far = (k: number): number => (a.parts[k]!.wall ? -a.parts[k]!.wall!.first : Math.hypot(from[k]!.x - near0.x, from[k]!.z - near0.z));
+    const down = (k: number): WayDown | null => a.parts[k]!.wall?.down ?? null;
     const guns = (k: number): boolean => a.parts[k]!.kind !== 'foot' && a.parts[k]!.kind !== 'skirm';
     /* the order of the march: the first line, the guns, the second line; in each the nearest to the bridge first (ours) */
-    const rank = (k: number): number => (guns(k) ? 1 : a.parts[k]!.first ? 0 : 2);
+    /* and those on the wall last of all, the right-hand battalion first: the others come after it by the same tower */
+    const rank = (k: number): number => (a.parts[k]!.wall ? 3 : guns(k) ? 1 : a.parts[k]!.first ? 0 : 2);
     const heads = a.parts.map((_, k) => k).filter((k) => a.parts[k]!.kind === 'foot' || a.parts[k]!.kind === 'gun' || a.parts[k]!.kind === 'horse').sort((i, k) => rank(i) - rank(k) || far(i) - far(k));
     const t0 = r0.m * 60, ready = t0 + DRILL.form, out: Over[] = [];
-    /* L-119: every bridge that stands then, and each battalion's way over each of them */
-    const there = net.decks.filter((d) => d.until === undefined || (r0.m < d.until && r1.m > d.from!)), ways = heads.map((k) => {
-      const part = a.parts[k]!, gun = part.kind === 'gun';
-      return there.map((d) => {
-        /* a battery that stands by the bridge forms its file on the road itself, behind the foot of the ramp: its place there is where the way begins */
-        const near = net.nearEnd(d, deck, first), s = Math.hypot(d.a.x - near.x, d.a.z - near.z) < 0.1 ? -1 : 1, foot = s < 0 ? d.fa : d.fb, by = gun && Math.hypot(from[k]!.x - foot.x, from[k]!.z - foot.z) < 120;
-        return { d, ...net.over(by ? { x: foot.x + d.ux * s * 24, z: foot.z + d.uz * s * 24 } : from[k]!, d, near, to[k]!, this.g) };
+    /* L-119: each battalion's way, by every bridge that stands then or, where no river is between, by the gates; `marks` — the places on it only one column can pass at a time, and how far its
+       head has gone when it has them behind it; `long` — how far it goes in all */
+    interface Road { d: Deck | null; line: WayLine; at: number; foot: number; long: number; marks: { key: unknown; at: number }[] }
+    const columns = heads.map((k) => { const part = a.parts[k]!, next = a.parts[k + 1]; return part.wall ? part.front : lengthOnWay(part.spec, 'march', depthOf('march', part.men, { ...part.spec, crewPerGun: 8 })) + (next?.kind === 'skirm' ? depthOf('march', next.men, { ...next.spec, crewPerGun: 8 }) + 2 : 0); });
+    const stands = net.decks.filter((d) => d.until === undefined || (r0.m < d.until && r1.m > d.from!)), ways = heads.map((k, j) => {
+      const part = a.parts[k]!, gun = part.kind === 'gun', begin = down(k)?.out ?? from[k]!, wall = down(k) ? down(k)!.line.length - part.wall!.s - part.front / 2 : 0;
+      /* (a battalion that stands with its unit's others over the river from them goes over a bridge all the same) */
+      const dry = bridge ? null : net.through(begin, to[k]!);
+      return (dry ? [null] : stands).map((d): Road => {
+        let line: WayLine, foot = 0;
+        if (d) {
+          /* a battery that stands by the bridge forms its file on the road itself, behind the foot of the ramp: its place there is where the way begins */
+          const near = bridge ? net.nearEnd(d, bridge.deck, bridge.first) : Math.hypot(d.a.x - begin.x, d.a.z - begin.z) < Math.hypot(d.b.x - begin.x, d.b.z - begin.z) ? d.a : d.b, s = Math.hypot(d.a.x - near.x, d.a.z - near.z) < 0.1 ? -1 : 1, foot0 = s < 0 ? d.fa : d.fb, by = gun && Math.hypot(from[k]!.x - foot0.x, from[k]!.z - foot0.z) < 120;
+          ({ line, foot } = net.over(by ? { x: foot0.x + d.ux * s * 24, z: foot0.z + d.uz * s * 24 } : begin, d, near, to[k]!, this.g));
+        } else line = dry!;
+        const marks = [...(d ? [{ key: d as unknown, at: foot }] : []), ...net.gatesOn(line).map((q) => ({ key: q.gate as unknown, at: q.at }))];
+        /* among the houses there is no room to form behind the place where the way begins: the column forms on the way itself, its last man there */
+        const at = down(k) || !net.inTown(begin) ? 0 : Math.max(0, Math.min(columns[j]!, line.length / 2, ...marks.map((q) => q.at - 20))), more = wall - at;
+        return { d, line, at, foot: foot + more, long: line.length + more, marks: marks.map((q) => ({ key: q.key, at: q.at + more })) };
       });
     });
-    let v = ROUTE_SPEED, plan: { k: number; line: WayLine; off: number; came: number; gun: boolean; d: Deck; free: number }[] = [];
+    /* (horsemen who go by themselves go at their walk) */
+    let v = heads.every((k) => a.parts[k]!.kind === 'horse') ? DRILL.walk : ROUTE_SPEED, plan: { k: number; way: Road; off: number; came: number; gun: boolean; free: [unknown, number][] }[] = [];
     for (let tries = 0; tries < 3; tries++) {
-      const busy = new Map(this.queue);
+      const busy = new Map(this.queue), stairs = new Map<object, number>();
       plan = heads.map((k, j) => {
-        const part = a.parts[k]!, lines = { ...part.spec, crewPerGun: 8 }, tail = a.parts[k + 1]?.kind === 'skirm' ? depthOf('march', a.parts[k + 1]!.men, { ...a.parts[k + 1]!.spec, crewPerGun: 8 }) + 2 : 0;
-        const long = lengthOnWay(part.spec, 'march', depthOf('march', part.men, lines)) + tail + BATTALION_INTERVAL / 2;
-        /* he comes over soonest there; a bridge that will be taken up before his last man is over is no way */
-        const best = ways[j]!.map((w) => { const at = Math.max(ready + w.foot / v, busy.get(w.d) ?? -Infinity); return { w, at, came: at + (w.line.length - w.foot) / v, free: at + long / v }; })
-          .filter((q) => q.w.d.until === undefined || (q.at >= q.w.d.from! * 60 && q.free + (q.w.d.len + 60) / v <= q.w.d.until * 60)).sort((p, q) => p.came - q.came)[0]!;
-        busy.set(best.w.d, best.free);
-        return { k, line: best.w.line, off: best.at - best.w.foot / v, came: best.came, gun: part.kind === 'gun', d: best.w.d, free: best.free };
+        const part = a.parts[k]!, long = columns[j]! + BATTALION_INTERVAL / 2, t = down(k)?.tower;
+        /* he comes soonest there; a bridge that will be taken up before his last man is over is no way */
+        const all = ways[j]!.map((way) => { const off = Math.max(ready, (t && stairs.get(t)) ?? -Infinity, ...way.marks.map((q) => (busy.get(q.key) ?? -Infinity) - q.at / v)); return { way, off, came: off + way.long / v }; });
+        const best = all.filter(({ way: { d, foot }, off }) => d?.until === undefined || (off + foot / v >= d.from! * 60 && off + (foot + long + d.len + 60) / v <= d.until * 60)).sort((p, q) => p.came - q.came)[0] ?? all[0]!;
+        const free = best.way.marks.map((q): [unknown, number] => [q.key, best.off + (q.at + long) / v]);
+        for (const [key, sec] of free) busy.set(key, sec);
+        if (t) stairs.set(t, best.off);
+        return { k, ...best, gun: part.kind === 'gun', free };
       });
       const last = Math.max(...plan.map((q) => q.came)), left = r1.m * 60 - ready;
       if (!leg.attack || last <= r1.m * 60 + 1 || left <= 0) break;
       v *= (last - ready) / left;
     }
+    /* who holds his place till he must go (core/battle.ts holds()) goes to the gate as late as that */
+    const late = !bridge && leg.stages[0] === 'wait' ? Math.max(0, r1.m * 60 - Math.max(...plan.map((q) => q.came))) : 0;
+    if (late) plan = plan.map((q) => ({ ...q, off: q.off + late, came: q.came + late, free: q.free.map(([key, sec]) => [key, sec + late]) }));
     for (const q of plan) {
-      this.queue.set(q.d, Math.max(q.free, this.queue.get(q.d) ?? -Infinity));
-      const o: Over = { way: this.ways.add(q.line), form: q.gun ? Math.max(t0, q.off - 100) : t0, off: q.off, v, came: q.came };
+      for (const [key, sec] of q.free) this.queue.set(key, Math.max(sec, this.queue.get(key) ?? -Infinity));
+      const w = a.parts[q.k]!.wall, o: Over = { way: this.ways.add(w?.down ? onward(w.down, q.way.line) : q.way.line), ...(w ? { at: w.s } : q.way.at ? { at: q.way.at } : {}), form: Math.max(t0 + late, q.off - (q.gun ? 100 : DRILL.form)), off: q.off, v, came: q.came };
       out[q.k] = o;
+      if (w) w.leaves = o;
       for (let k = q.k + 1; k < a.parts.length && a.parts[k]!.kind !== 'foot' && a.parts[k]!.kind !== 'gun' && a.parts[k]!.kind !== 'horse'; k++) out[k] = o;
     }
     return out;
@@ -1363,7 +1392,7 @@ export class Army {
   /* a part on its leg over a bridge at a second: it stands, forms for the road, waits for its turn, goes, and falls in at its place */
   private onBridge(part: Part, w: Way, at: UnitAt, sec: number, base: { alive: number; odometer: number }): UnitPose {
     const o = w.over!, l = this.ways.lines[o.way]!, onFoot = part.kind === 'foot' || part.kind === 'crew' || part.kind === 'skirm', still = onFoot ? 'order' : 'halt';
-    const s = Math.min(w.L, Math.max(0, (sec - o.off) * o.v)), q = l.at(s), form = part.kind === 'horse' ? 'march' : this.marching(part, 'route', false), go = { way: o.way, s, odometer: base.odometer + s };
+    const s = Math.min(w.L, (o.at ?? 0) + Math.max(0, (sec - o.off) * o.v)), q = l.at(s), form = part.kind === 'horse' ? 'march' : this.marching(part, 'route', false), go = { way: o.way, s, odometer: base.odometer + s };
     /* seen from far off the column is one box: along the road from its head to its tail */
     const tail = l.at(s - 60), yaw = Math.atan2(q.x - tail.x, -(q.z - tail.z)) + (part.kind === 'gun' || part.kind === 'team' ? Math.PI : 0);
     const A = { x: w.x, z: w.z, yaw: w.from.yaw };
@@ -1447,7 +1476,7 @@ export class Army {
     const hot = (standingAt(at) === 'attacking' || standingAt(at) === 'defending' || standingAt(at) === 'deployed') && !at.stale;
     const skirm = this.skirmishOut(a, sec);
     return a.parts.map((part, k): PartPose => {
-      if (part.wall) return this.onGuard(part, part.wall, sec);
+      if (part.wall) return part.wall.leaves && sec > part.wall.leaves.off - FACING ? this.offWall(part, part.wall, part.wall.leaves, at, sec) : this.onGuard(part, part.wall, sec);
       const fallen = countBy(part.falls, sec), riderless = part.empty?.[fallen] ?? 0, alive = part.men > 0 ? (part.men - fallen + riderless) / part.men : 0;
       const base = { alive: at.stale ? alive * 0.85 : alive, odometer: 0, ...(riderless ? { riderless } : {}) };
       const onFoot = part.kind === 'foot' || part.kind === 'crew' || part.kind === 'skirm';
@@ -1521,9 +1550,23 @@ export class Army {
   }
 
   /* ───────── L-117: the men behind the teeth of a fortress wall (shared/rampart.ts) ───────── */
+  /* L-119: the town is left: they turn to the right and go off by threes along the walk, down inside the tower and by the streets over the river; there the battalion stands on its road */
+  private offWall(part: Part, w: NonNullable<Part['wall']>, o: Over, at: UnitAt, sec: number): PartPose {
+    const l = this.ways.lines[o.way]!, gone = Math.min(o.came - o.off, Math.max(0, sec - o.off)) * o.v, s = w.s + gone, q = l.at(s), goes = sec > o.off && sec < o.came;
+    const gait = goes ? this.gaitOf(part, { ...at, stage: 'route', pace: 'march' }, o.v, true) : { gait: (sec < o.off ? 'order' : 'halt') as 'order' | 'halt' };
+    return { pose: { x: q.x, z: q.z, yaw: q.yaw, form: 'line', ...gait, odometer: part.seed * 0.37 + gone, alive: 1, loose: 0.3, way: o.way, s, on: true, turned: Math.min(1, (sec - o.off + FACING) / FACING), free: true }, engaged: false };
+  }
   private onGuard(part: Part, w: NonNullable<Part['wall']>, sec: number): PartPose {
     const engaged = w.hot?.[Math.floor(sec / 60) - this.gridFrom] === 1, at = { x: w.x, z: w.z, yaw: w.yaw };
     return { pose: { ...at, form: 'line', gait: engaged ? 'fire' : 'order', odometer: part.seed * 0.37, alive: 1, loose: 0.3, way: w.way, s: w.s, on: true }, engaged, ...(engaged ? { home: { ...at, stays: { from: w.from, to: Infinity } } } : {}) };
+  }
+  /* whether one sees to aim at this minute of the clock */
+  private readonly days = new Map<number, { rise: number; set: number }>();
+  private light(m: number): boolean {
+    const d = Math.floor(m / 1440), t = m - d * 1440;
+    let q = this.days.get(d);
+    if (!q) this.days.set(d, (q = sunriseSunset(dayOfYear(this.b.date.start) + d, this.b.centre.lat)));
+    return t > q.rise * 60 - DUSK / 2 && t < q.set * 60 + DUSK;
   }
   /* minute by minute, whether there is somebody to fire at from it: a battalion of the enemy before a part of the stretch, nearer than any battalion of its own */
   private watch(): void {
@@ -1546,10 +1589,9 @@ export class Army {
       });
     }
     /* and in the light: by dark the fire dies down */
-    const day0 = dayOfYear(this.b.date.start), light = (m: number): boolean => { const d = Math.floor(m / 1440), t = m - d * 1440, q = sunriseSunset(day0 + d, this.b.centre.lat); return t > q.rise * 60 - DUSK / 2 && t < q.set * 60 + DUSK; };
     posts.forEach(({ w }, j) => {
       const hot = new Uint8Array(n), mine = eyes.slice(j * EYES, (j + 1) * EYES);
-      for (let m = 0; m < n; m++) hot[m] = (m + this.gridFrom) * 60 >= w.from && m + this.gridFrom < this.keepers!.to && light(m + this.gridFrom) && mine.filter((e) => e.foe[m]! < e.own[m]!).length > 1 ? 1 : 0;
+      for (let m = 0; m < n; m++) hot[m] = (m + this.gridFrom) * 60 >= w.from && m + this.gridFrom < this.keepers!.to && this.light(m + this.gridFrom) && mine.filter((e) => e.foe[m]! < e.own[m]!).length > 1 ? 1 : 0;
       for (let m = 0, from = 0; m <= n; m++) if (hot[m] !== 1) { if (m - from < 5) hot.fill(0, from, Math.min(m, n)); from = m + 1; }
       w.hot = hot;
     });
@@ -1611,11 +1653,14 @@ export class Army {
     const fire = Math.min(1, Math.max(0, (1000 - enemy) / 500)), turned = pose.blend ?? 0, road = pose.form === 'march' ? (pose.formTo && pose.formTo !== 'march' ? 1 - turned : 1) : pose.formTo === 'march' ? turned : 0;
     /* a battalion with its company behind it keeps closed up on the road: the company is the tail. It closes up as it forms for the road, not at the first step (L-93) */
     const stood = Math.min(1, 0.22 + 0.42 * fire + Math.min(0.36, (1 - pose.alive) * 1.5));
-    pose.loose = a.parts[a.parts.indexOf(part) + 1]?.bat === part ? stood + (0.12 - stood) * road : stood;
+    /* L-119: and on the road through a town and over a bridge there are houses and the water on either hand */
+    const kept = a.parts[a.parts.indexOf(part) + 1]?.bat === part ? 0.12 : this.track(a).ways[i]?.[a.parts.indexOf(part)]?.over ? Math.min(stood, 0.2) : stood;
+    pose.loose = stood + (kept - stood) * road;
     let apart = 0;
     for (const j of [i - 1, i]) {
       const leg = p.legs[j], to = p.recs[j + 1];
-      if (!leg || !to || !(leg.D > 1)) continue;
+      /* (over the bridges and through the gates they go «with order» — Chambray, p. 317) */
+      if (!leg || !to || !(leg.D > 1) || (leg.over && !leg.attack)) continue;
       const back = to.state === 'withdrawing' || leg.away === true, run = leg.attack ? leg.stages.indexOf('run') : -1, from = back ? leg.go0 : run >= 0 ? p.recs[j]!.m * 60 + leg.starts[run]! : Infinity;
       if (sec <= from || sec >= leg.go1 + 75) continue;
       const k = Math.min(1, (sec - from) / (back ? 50 : 25)) * Math.min(1, (leg.go1 + 75 - sec) / 75);
@@ -1712,15 +1757,16 @@ export class Army {
     this.gridFrom = first; this.gridTo = last;
     const idx = new Map(this.units.map((a, k) => [a.u.id, k]));
     for (let m = first; m <= last; m++) {
-      const now = unitsAt(b, m);
+      const now = unitsAt(b, m), lit = this.light(m);
       const pts = now.map((x) => ({ x, p: this.g.toLocal(x.lat, x.lng) }));
       for (const q of pts) {
         const k = idx.get(q.x.u.id)!;
         if (q.x.stale) continue;
         let d = Infinity;
-        for (const e of pts) if (e.x.u.side !== q.x.u.side) d = Math.min(d, Math.hypot(e.p.x - q.p.x, e.p.z - q.p.z));
-        this.nearGrid[k]![m - first] = Math.min(1500, d);
         const st = standingAt(q.x);
+        /* (L-119: in the dark those who lie by their fires are left alone, and leave the others alone) */
+        for (const e of pts) if (e.x.u.side !== q.x.u.side && (lit || (st !== 'reserve' && standingAt(e.x) !== 'reserve'))) d = Math.min(d, Math.hypot(e.p.x - q.p.x, e.p.z - q.p.z));
+        this.nearGrid[k]![m - first] = Math.min(1500, d);
         const zone = d < 150 ? 6 : d < 600 ? 3 : d < 1500 ? 1 : 0;
         const move = q.x.stage === 'approach' || q.x.stage === 'run' || q.x.stage === 'even' ? 1.5 : 1;
         exposure.of[k]![m - first] = zone * move * (st === 'reserve' ? 0.4 : 1);
@@ -2250,7 +2296,7 @@ export class Army {
     if (a.source) { lines.push({ label: 'Численность', text: `${a.source.men.toLocaleString('ru-RU')} — ${a.source.what}` }); provenance.push(a.source.provenance); }
     else { lines.push({ label: 'Численность', text: `около ${a.men.toLocaleString('ru-RU')} — по уровню части` }); notes.push('Численность: записи этой части в пакете нет — условная схема по уровню части (корпус — 16 батальонов по 500, дивизия — 8…).'); }
     if (a.whole) { lines.push({ label: 'В составе', text: `${a.whole.name}: ${a.whole.men.toLocaleString('ru-RU')} — ${a.whole.what}` }); provenance.push(a.whole.provenance); }
-    if (part.wall) { lines.push({ label: 'Место', text: 'на стене, у промежутка между зубцами' }); notes.push(WALL_NOTE); }
+    if (part.wall) { const o = part.wall.leaves, off = !!o && this.lastSec > o.off; lines.push({ label: 'Место', text: off ? (this.lastSec < o.came ? 'сошёл со стены, идёт за Днепр' : 'за Днепром, на дороге') : 'на стене, у промежутка между зубцами' }); notes.push(off ? DOWN_NOTE : WALL_NOTE); }
     if (part.kind === 'foot' && part.spec.officers) {
       lines.push({ label: 'Офицеры', text: `по ${part.spec.officers / 6 * 3} офицеров и унтер-офицеров при батальоне: капитан — на правом фланге роты, поручики и сержанты — за третьей шеренгой` });
       notes.push(`Офицеры и унтер-офицеры: места в строю — по французскому уставу 1 августа 1791 г., с. 8–9 (поручик и подпоручик — в двух шагах за третьей шеренгой, фельдфебель — за правым флангом второго отделения, сержанты держат ружьё в правой руке). Реконструкция: одна рота на ${COMPANY} человек; шпага, шарф и эполеты офицера; цвет шарфа таблицы мундиров не называют — он дан нейтральным тоном.`);
