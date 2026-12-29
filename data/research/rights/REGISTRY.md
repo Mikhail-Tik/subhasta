@@ -2,7 +2,7 @@
 
 Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
 
-**392 pictures**: 392 open, 0 to check, 0 without a file; 153 web copies of 2000 px or more, 231 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**394 pictures**: 394 open, 0 to check, 0 without a file; 153 web copies of 2000 px or more, 231 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -56,6 +56,8 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 | Дуэль Пушкина: свет на Пушкине | ChronoGlobe | Made in this project (chrono/tools/duel, Blender). Outside parts, all CC0 1.0: MakeHuman HM08 and Skins 02 (Ma | 3072×3072, 661 KB | chrono/src/duel (ChronoGlobe, дуэль Пушкина) |
 | Дуэль Пушкина: свет на второй шинели | ChronoGlobe | Made in this project (chrono/tools/duel, Blender) | 512×512, 55 KB | chrono/src/duel (ChronoGlobe, дуэль Пушкина) |
 | Дуэль Пушкина: свет на снегу, когда тропа готова | ChronoGlobe | Made in this project (chrono/tools/duel, Blender) | 3072×3072, 204 KB | chrono/src/duel (ChronoGlobe, дуэль Пушкина) |
+| [Light Skin Male Freckles: the island of the hands, colour](https://static.makehumancommunity.org/assets/assetpacks/skins02.html) · MargaretToigo | MakeHuman Community, asset pack Skins 02 | CC0 1.0 (given at the pack's item) | 860×430, 19 KB | chrono/src/field3d/living/look.ts (ChronoGlobe, the hands of the living body; tools/living |
+| [Aksel: the island of the hands, normal map](https://static.makehumancommunity.org/assets/assetpacks/skins02.html) · Mindfront | MakeHuman Community, asset pack Skins 02 | CC0 1.0 (given at the pack's item) | 860×430, 15 KB | chrono/src/field3d/living/look.ts (ChronoGlobe, the hands of the living body; tools/living |
 | Дуэль Пушкина: еловая лапа | ChronoGlobe | Made in this project (chrono/tools/duel, Blender) | 1024×1024, 410 KB | chrono/src/duel (ChronoGlobe, дуэль Пушкина) |
 | [Gefängnishof. Sammlung Morosoff, Moskau](https://archive.org/details/entwickl03meie) · Vincent van Gogh | J. Meier-Graefe, Entwicklungsgeschichte der modernen Kunst,  | archive.org: a plate printed in Munich in 1920 after a painting by Vincent van Gogh (1853–1890) — public domai | 720×896, 139 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | [Александр I (с портрета Дж. Доу) — «Александр I и двенадцатый год», М., 1911, т.](https://www.loc.gov/item/2021666639/) · Джордж Доу | Library of Congress, World Digital Library, WDL 17158 | The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collect | 444×680, 59 KB | chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения) |
