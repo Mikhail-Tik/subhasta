@@ -77,7 +77,7 @@ export function tailor(r: Body, frock: boolean) {
   }
   linen.computeVertexNormals();
   neck.add(linen,0xa69572);
-  if(frock)neck.line([[-.071,1.463,.051],[-.04,1.456,.105],[.002,1.446,.119],[.051,1.457,.102],[.062,1.463,.06]],.012,0x594536,24);
+  if(frock)neck.line([[-.065,1.451,.04],[-.045,1.433,.093],[.002,1.407,.108],[.045,1.43,.095],[.062,1.45,.05]],.009,0x685440,24);
   r.attach('chest',neck.finish(new T.Group()));
   return coat;
 }

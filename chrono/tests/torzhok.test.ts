@@ -115,7 +115,7 @@ describe('G-3 · остановка во дворе',()=>{
     expect(walk.place(47.49)?.z).toBeCloseTo(0,3);
     expect(walk.place(47.5)).toBeUndefined();
   });
-  it('для каждого из пяти жителей берёт детальную голову с картой кожи P-16',()=>{
+  it('для каждого из пяти жителей берёт детальную голову с картой кожи P-17',()=>{
     const yard=roles.slice(0,5);
     expect(new Set(yard.map(r=>r.years)).size).toBe(5);
     expect(new Set(yard.map(r=>r.width)).size).toBe(5);

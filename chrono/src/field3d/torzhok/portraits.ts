@@ -1,11 +1,11 @@
-// P-16 supplies the skin, features, expression, hair and headwear. The neck
+// P-17 supplies the skin, features, expression, hair and headwear. The neck
 // joint belongs to G-1 so the same hands can still reach a bucket or reins.
 import * as T from 'three';
 import { Batch, type Point } from './work';
 import { buildFigure, mouthAt, type DressSpec } from '../room/people';
 import { STUFF, CLOTH_VERTEX, clothPars, clothColor, clothNormal, CLOTH_ROUGH, CLOTH_METAL, CLOTH_EDGE } from '../room/cloth';
 import { skinUniforms, SKIN_VERTEX, SKIN_FRAGMENT } from '../room/skin';
-import { KIND } from '../room/skeleton';
+import { KIND, skinCode } from '../room/skeleton';
 import { LIP_DROP } from '../room/figure';
 import type { Figure } from '../../types/sandbox';
 
@@ -37,17 +37,32 @@ export function headGeometry(role: Part, index: number) {
   const base=buildFigure(fig,index,0,null,1812,{hat:role.hat,beard:!!role.beard,
     extras:role.moustache?['moustache']:[]});
   const fine=base.userData.fineLater?.() as T.BufferGeometry | undefined;
-  if(!fine)throw Error('P-16: '+role.id);
+  if(!fine)throw Error('P-17: '+role.id);
   const g=new T.BufferGeometry();
   const parts=[base,fine], indices:number[]=[];
   let points=0;
   const keep=parts.map((geo,j)=>{
     const a=geo.attributes, src=geo.index!;
     const map=new Map<number,number>();
+    // The low end of a P-17 kerchief has the torso bone. Keep the
+    // connected cloth all the way down the back, including that end.
+    const cloth=new Set<number>();
+    if(!j&&role.hat==='kerchief'){
+      const edges=new Map<number,number[]>();
+      for(let i=0;i<src.count;i+=3){
+        const tri=[src.getX(i),src.getX(i+1),src.getX(i+2)];
+        for(const v of tri){
+          if((a.aSkin.getX(v)>>8)===KIND.hat)cloth.add(v);
+          if(!edges.has(v))edges.set(v,[]);
+          edges.get(v)!.push(...tri);
+        }
+      }
+      for(const v of cloth)for(const w of edges.get(v)!)cloth.add(w);
+    }
     const start=points;
     for(let i=0;i<src.count;i+=3){
       const v=src.getX(i);
-      if(!j && (a.aBone.getX(v)!==1||a.aFace.getX(v)===1))continue;
+      if(!j&&!cloth.has(v)&&(a.aBone.getX(v)!==1||a.aFace.getX(v)===1))continue;
       for(let k=0;k<3;k++){
         const source=src.getX(i+k);
         if(!map.has(source))map.set(source,start+map.size);
@@ -97,14 +112,20 @@ function gazeOf(g:T.BufferGeometry){
   }};
 }
 
-function surface(expression:T.Vector2,gaze:T.Vector3) {
+function surface(expression:T.Vector2,gaze:T.Vector3,chestFromHead:T.Matrix4) {
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.86,side:T.DoubleSide,envMapIntensity:.3});
   mat.onBeforeCompile=s=>{
-    Object.assign(s.uniforms,skinUniforms(),{expression:{value:expression},gaze:{value:gaze}});
+    Object.assign(s.uniforms,skinUniforms(),{expression:{value:expression},gaze:{value:gaze},chestFromHead:{value:chestFromHead}});
     s.vertexShader=s.vertexShader
       .replace('#include <common>','#include <common>\n'+CLOTH_VERTEX.pars+'\n'+SKIN_VERTEX.pars+
-        '\nattribute float aFig; attribute vec3 aSkin; uniform vec2 expression; uniform vec3 gaze;')
+        '\nuniform mat4 chestFromHead; attribute float aFig; attribute vec3 aSkin; uniform vec2 expression; uniform vec3 gaze;')
       .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
+        // P-17's neck is weighted between torso and head. Bring
+        // the torso into skull coordinates using the G-1 bind pose.
+        int code=int(aSkin.x+.5);
+        float low=code==${skinCode(1,2)}?1.-aSkin.y:0.;
+        if((code&15)==1 && code!=${skinCode(1,2)})low=1.;
+        objectNormal=mix(objectNormal,mat3(chestFromHead)*objectNormal,low);
         vec3 arc=vec3(0.);
         if(aStuff.x>8.5 && color.r<.3){
           vec3 pole=normalize(vec3(gaze.xy,-1.));
@@ -116,7 +137,8 @@ function surface(expression:T.Vector2,gaze:T.Vector3) {
       .replace('#include <begin_vertex>',`#include <begin_vertex>
         ${CLOTH_VERTEX.main}
         ${SKIN_VERTEX.main}
-        int kind=int(aSkin.x+.5)>>8;
+        transformed=mix(transformed,(chestFromHead*vec4(transformed,1.)).xyz,low);
+        int kind=code>>8;
         if(kind==${KIND.lid}){
           transformed+=arc*gaze.z;
           transformed.y=mix(transformed.y,aSkin.z-.0045,expression.x*.94);
@@ -131,6 +153,13 @@ function surface(expression:T.Vector2,gaze:T.Vector3) {
       .replace('#include <color_fragment>','#include <color_fragment>\n'+clothColor(true,9)+'\nif(diffuseColor.a<.49)discard;\n'+SKIN_FRAGMENT.color)
       .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+CLOTH_ROUGH+'\n'+SKIN_FRAGMENT.rough)
       .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n'+CLOTH_METAL)
+      .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
+        // At the narrow inside fold, P-17 supplies the outward skin
+        // normal on both sides. Three inverts it for a two-sided cloth.
+        if(vCloth.x<.5 && !gl_FrontFacing && vRest.y<1.53 && vRest.y>1.4){
+          normal=-normal;
+          diffuseColor.rgb*=1.56;
+        }`)
       .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+clothNormal(true)+'\n'+SKIN_FRAGMENT.normal)
       .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n'+CLOTH_EDGE)
       .replace('#include <opaque_fragment>',`
@@ -213,7 +242,8 @@ export function portraits(root:T.Group) {
     const {g,fig}=headGeometry(role,i);
     const expression=new T.Vector2();
     const eyes=gazeOf(g);
-    const mesh=new T.Mesh(g,surface(expression,eyes.gaze));
+    const chestFromHead=new T.Matrix4();
+    const mesh=new T.Mesh(g,surface(expression,eyes.gaze,chestFromHead));
     // The shared figure looks down -Z. G-1 looks down +Z. Set the rigid
     // bind transform once and let the actual neck carry it on every step.
     const size=i===3?1.125:1.089;
@@ -222,18 +252,24 @@ export function portraits(root:T.Group) {
     mesh.matrix.scale(new T.Vector3(size/role.width,size,size));
     mesh.matrix.setPosition(0,1.587-1.585*size,.033);
     mesh.matrix.premultiply(bind);
-    mesh.name='P-16 '+role.id;
+    mesh.name='P-17 '+role.id;
     bone.add(mesh);
     const chest=man.getObjectByName('chest') as T.Bone;
-    stock(chest,skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(chest)],i);
+    const shirt=skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(chest)];
+    const base=shirt.clone().multiply(bind.clone().invert()).multiply(mesh.matrix);
+    stock(chest,shirt,i);
     if(role.scale)man.scale.setScalar(role.scale);
     man.scale.x*=role.width;
-    return {expression,fig,eyes,mesh,man};
+    return {expression,fig,eyes,mesh,man,chest,base,chestFromHead};
   });
   return (clock:number,speaking:string,outside:boolean)=>{
-    cast.forEach(({expression,fig,eyes,mesh,man},i)=>{
+    cast.forEach(({expression,fig,eyes,mesh,man,chest,base,chestFromHead},i)=>{
       if(!outside&&i!==0&&i!==2&&i!==5)return;
+      // This rigid attachment has matrixAutoUpdate off. Synchronise it
+      // to the current skull before testing eye and neck directions.
+      mesh.updateWorldMatrix(true,false,true);
       eyes.aim(mesh,man.userData.gaze);
+      chestFromHead.copy(mesh.matrixWorld).invert().multiply(chest.matrixWorld).multiply(base);
       const dt=(clock+i*1.43+(i===1?.41:0))%(3.45+i*.32);
       const shut=1-T.MathUtils.smoothstep(Math.abs(dt-.47),.017,.103);
       expression.set(shut,speaking===fig.id?mouthAt(fig,clock,null,i):0);
