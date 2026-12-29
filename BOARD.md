@@ -154,7 +154,7 @@
 Замысел: `/mnt/project-files/briefs/nauki-himiya.md`, `himiya-karta.md`, `himiya-proverka.md`, `literatura-stroka.md`.
 
 ### SCI-1 P1 Проверенная таблица реакций: 66 пар стола, 23 опыта карты, 17 задач
-- status: claimed · ветка готова, ждёт слияния
+- status: done · в `main` 29 дек 2026 вместе с SCI-2 (`f7b493e7`)
 - owner: Claude, поток «Химия» · 2026-12-29 UTC · branch: `claude/himiya`
 - files: `data/research/chemistry/**`, `chrono/tests/chemistry.test.ts` (новые)
 - **полосе LAB:** учителя ждать не нужно, ждать нужно было эту таблицу. Стол берёт ответы из `data/research/chemistry/reactions.json`; `uncounted` = «Этого мы ещё не посчитали».
@@ -163,7 +163,8 @@
 - accept: уравнения сходятся по атомам и заряду, у каждого ответа два источника, ответы задач пересчитаны; тест падает на испорченной записи.
 
 ### SCI-2 P1 Меню: ветка предмета (человек → опыт → лист), второй вход к столу Ломоносова
-- status: claimed · слово автора проекта 29 дек: «Да, строй и ставь пакеты»; построено, ждёт приёмки координатора, в `main` не сливать до его слова
+- status: done · 29 дек 2026, `f7b493e7`, сборка `725de48a`; слово автора проекта «Да, строй и ставь пакеты», принято координатором
+- **владельцу walk:** куча после обхода 41–42 МБ при пределе 40 и на `main` без этой ветки (`f1d2ab25` и раньше); предел не трогал
 - owner: Claude, поток «Химия» · 2026-12-29 UTC · branch: `claude/himiya-menu` (внутри и `claude/himiya`)
 - files: `chrono/src/subjects/**` (новая), `chrono/src/ui/groundSwitcher.ts`, `chrono/src/ui/styles/groundSwitcher.css` (только прибавлено), `chrono/tests/subjects.test.ts`, `chrono/src/main.ts` (блок `school` после переключателя, две строки в адресах),
   `data/research/chemistry/sheets.json` (+ лист `sealed-vessel`), `data/research/rights/subject_pictures.json`, `tools/rights_registry.py` (одна строка)
