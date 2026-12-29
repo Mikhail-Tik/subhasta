@@ -38,5 +38,5 @@ float lipOf(float n, float kind, vec4 g, vec4 h, float lip) {
   return onRight(n, g, h, lip) ? ${LIPS.frGrenadiers.toFixed(2)} : share;
 }
 bool moustached(float seed, float share) { return hash11(seed * 47.3) < share; }
-vec3 waxed(vec3 hair, float wax) { return mix(hair, vec3(0.055, 0.046, 0.042), 0.8 * wax); }
+vec3 waxed(vec3 hair, float wax) { return mix(hair, vec3(0.085, 0.066, 0.055), 0.55 * wax); }
 `;
