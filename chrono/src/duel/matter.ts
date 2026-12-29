@@ -40,10 +40,11 @@ export function matter(f: Files, s: Shared) {
           vec3 p = lo + position * span, n = moved.xyz; float m = moved.w;
           vUv = uv;
           float w = max(0., m), flap = max(0., -m);
-          p += n * chest * (1. - w) * smoothstep(.55, .25, distance(p.y, neck.y - .22)) * .0045;
+          /* every layer goes out from the spine together, or the lining would come through the cape */
+          p += normalize(vec3(p.x - neck.x, .001, p.z - neck.z)) * (chest * .5 + .5) * (1. - w) * smoothstep(.55, .25, distance(p.y, neck.y - .22)) * .0045;
           p = headed(p, w);
           float ph = p.y * 7. + p.x * 5. - time * 5.2;
-          p.xz += vec2(${WIND.x}, ${WIND.y}) * flap * flap * gust * (.030 * sin(ph) + .022 * sin(ph * 2.3 + p.z * 9.) + .034);
+          p.xz += vec2(${WIND.x}, ${WIND.y}) * flap * flap * gust * (.013 * sin(ph) + .009 * sin(ph * 2.3 + p.z * 9.) + .014);
           vN = n; vP = p; vFace = w;
           gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
         }`,

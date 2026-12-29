@@ -76,7 +76,7 @@ export function breath(f: Files, s: Shared): T.Mesh {
         p.xz += vec2(${WIND.x}, ${WIND.y}) * gust * (t * t * .30 + t * .10);
         p.y += t * .05 + turn * .13 * t; p.x += sin(at.w * 143.) * .10 * t; p.z += cos(at.w * 77.) * .08 * t;
         float r = .016 + .15 * sqrt(max(t, 0.)) * (1. + .3 * turn);
-        vA = life < 1. ? smoothstep(0., .06, life) * pow(1. - life, 1.5) * .135 : 0.;
+        vA = life < 1. ? smoothstep(0., .06, life) * pow(1. - life, 1.5) * .11 : 0.;
         vS = at.w * 37.; q = position.xy; vP = p;
         vec4 e = viewMatrix * vec4(p, 1.); e.xy += position.xy * r;
         gl_Position = projectionMatrix * e;
