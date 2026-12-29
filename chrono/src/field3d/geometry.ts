@@ -20,7 +20,7 @@
 import * as THREE from 'three';
 import type { UniformDrawing } from '../types/chronoglobe';
 import { field, along, loop, reach, rings, slope, step, type Spot, type V3 as P3 } from './shared/form';
-import { ASTRIDE, beard, blush, CALF, crown, CUFF, face, GAITER, hair, JACKBOOT, MAN, onHead, PALM, scales, SEAT, SHAROVARY, shoe, SKIRT, SLEEVE, some, sweep, tail, TROUSER, tube, type Ring } from './shared/manform';
+import { ASTRIDE, beard, eyebrow, moustache, blush, CALF, crown, CUFF, face, GAITER, hair, JACKBOOT, MAN, onHead, PALM, scales, SEAT, SHAROVARY, shoe, SKIRT, SLEEVE, some, sweep, tail, TROUSER, tube, type Ring } from './shared/manform';
 import { COAT, plateEdge } from './shared/nap';
 import { BACK, BIT, BODY, CREST, EYE, FACE, FORE, FORELEG, FRONT, HEAD, HINDLEG, HOOFS, LEG, NAPE, SPINE, TAIL, WHOLE } from './shared/horseform';
 
@@ -71,6 +71,8 @@ export const HORSE = {
 export const HAIR = 1, LEATHER = 2;
 /** the mark of a beard: the shader draws it on BEARDED of the men and sinks it under the skin of the rest */
 export const BEARD = 3, BEARDED = 0.7;
+/** the mark of a moustache: shown on those of the unit who wear one (shared/whiskers.ts), sunk under the skin of the rest */
+export const MOUSTACHE = 2.4;
 /** the mark of a militiaman's own sash: «кушакъ имѣть какой кто можетъ» (Viskovatov), so the shader gives each man one of the common dyes */
 export const OWN_SASH = 4;
 
@@ -690,8 +692,9 @@ export function manArms(b: Builder, detail: Detail, seat?: { y: number; z: numbe
 
 /** The head and the neck, the crown at y0 + 1.695: one skin over the skull, the brow, the nose, the cheekbones, the lips and the chin
  *  (shared/manform.ts); the ears, the eyes in their sockets, level brows; short hair with whiskers. `hat`: what a hat hides is left out;
- *  `bearded`: a full beard, shown by the shader on most of the men (peasants and cossacks by the prints of 1812–1814: a reconstruction). */
-export function manHead(b: Builder, detail: Detail, z = 0, y0 = 0, hat = false, bearded = false): void {
+ *  `bearded`: a full beard, shown by the shader on most of the men (peasants and cossacks by the prints of 1812–1814: a reconstruction);
+ *  `lip`: a moustache, shown on those who wear one (shared/whiskers.ts). */
+export function manHead(b: Builder, detail: Detail, z = 0, y0 = 0, hat = false, bearded = false, lip = false): void {
   if (detail === 'far') {
     // Crown, temples, jaw and neck share a single 20-triangle skin. The last ring
     // is inside the standing collar even on horseback, with the seat offset applied.
@@ -706,12 +709,13 @@ export function manHead(b: Builder, detail: Detail, z = 0, y0 = 0, hat = false, 
   b.sheet(put(face(detail, hat)), B.head, P.skin, { mark: (p) => blush(p[0], p[1] - y0, p[2] - z) });
   b.sheet(put(hair(detail, hat)), B.head, P.hide, { closed: false });
   if (bearded) b.sheet(put(beard(detail)), B.head, P.hide, { closed: false, mark: BEARD });
+  if (lip) b.sheet(put(moustache(detail)), B.head, P.hide, { closed: false, mark: MOUSTACHE });
   for (const s of [-1, 1]) {
     const from = b.bone.length; b.ell([s * 0.079, y0 + 1.583, z + 0.008], [0.009, 0.029, 0.018], B.head, P.skin, hero ? 5 : 4, 2); b.marked(from, 0.35);
     if (!hero) continue;
-    const eye = onHead(5.5, 19.5, -0.0012).p, brow = onHead(14, 21, 0.001).p;
+    const eye = onHead(5.5, 19.5, -0.0012).p;
     b.ell([s * eye[0], y0 + eye[1], z + eye[2]], [0.0115, 0.0052, 0.004], B.head, P.boots, 5, 2);
-    b.box(0.03, 0.006, 0.007, [s * brow[0], y0 + brow[1], z + brow[2]], B.head, P.hide, [1, 1], 0.2, s * 0.34, s * -0.08);
+    b.sheet(put(eyebrow(s)), B.head, P.hide, { closed: false });
   }
 }
 
@@ -818,7 +822,7 @@ export function officer(detail: Detail | 0 | 1, hat: Headgear, opts: { cut?: Cut
   manLegs(b, d, cut.kaftan);
   manTrunk(b, d, cut, { pack: false, officer: true }); told(b, cut, false);
   manArms(b, d);
-  manHead(b, d, 0, 0, hat !== 'none');
+  manHead(b, d, 0, 0, hat !== 'none', false, true);
   headgear(b, hat, 1.695, d, B.head, 0, cut);
   sword(b, d);
   return b.geometry();
@@ -833,7 +837,7 @@ export function infantryman(detail: Detail | 0 | 1, hat: Headgear, opts: { pack?
   manLegs(b, d, cut.kaftan);
   manTrunk(b, d, cut, { pack: opts.pack }); told(b, cut, !cut.kaftan);
   manArms(b, d);
-  manHead(b, d, 0, 0, hat !== 'none', cut.kaftan);
+  manHead(b, d, 0, 0, hat !== 'none', cut.kaftan, !cut.kaftan);
   b.takes = true;
   b.as('headgear', () => headgear(b, hat, 1.695, d, B.head, 0, cut));
   if (hat !== 'none') under(b, d);

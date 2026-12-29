@@ -35,10 +35,11 @@ export function batteryFloorMaterial(shared: Record<string, THREE.IUniform>): TH
         if (r > busy) return 0.;
         float a = 6.2832 * h1(cell + 7.7), c = cos(a), s = sin(a);
         vec2 q = mat2(c, -s, s, c) * (f + (vec2(h1(cell + 1.3), h1(cell + 5.9)) - .5) * .5) * .42;
-        /* the edge of a print softened by the pixel's own size, so that far off it does not break into steps */
-        float e = .25 + 18. * length(fwidth(p));
-        float sole = 1. - smoothstep(1. - e, 1., length(vec2(q.x / .05, (q.y - .035) / .1)));
-        float heel = 1. - smoothstep(1. - e, 1., length(vec2(q.x / .042, (q.y + .1) / .045)));
+        /* a print in wet earth has no cut edge: its wall slopes over most of its width, and its outline is torn by the clay pushed
+           out of it (near, the coordinator's look of 28 Dec: «щепки с резким краем»); far off the pixel's own size softens it more */
+        float e = .62 + 18. * length(fwidth(p)), torn = 1. + .22 * (n2(q * 55. + cell * 3.7) - .5);
+        float sole = 1. - smoothstep(1. - e, 1., length(vec2(q.x / .05, (q.y - .035) / .1)) * torn);
+        float heel = 1. - smoothstep(1. - e, 1., length(vec2(q.x / .042, (q.y + .1) / .045)) * torn);
         return max(sole, heel) * (.55 + .45 * h1(cell + 9.2));
       }
       void main() {
@@ -49,6 +50,9 @@ export function batteryFloorMaterial(shared: Record<string, THREE.IUniform>): TH
         /* the trodden floor: bare earth with the grass crushed into it, damp and dark where it is beaten hardest */
         vec3 c = mix(vec3(.37, .31, .23), vec3(.31, .29, .19), smoothstep(.3, .8, clay)) * (.86 + .26 * clay);
         float h = .022 * lump + .009 * rough * fine + .003 * grain * fine, a = 1.;
+        /* the prints' slope is taken in the world, not from the screen's 2×2 differences: those are one value over four pixels, and
+           a dent of a few pixels came out as a square chip with a hard dark edge (the coordinator's look, 28 Dec) */
+        vec2 printSlope = vec2(0.);
         float w = vWear;
         if (w < 1.5) {
           /* the edge where the floor meets the grass is torn, not drawn: three scales of it, and tufts of grass standing into the bare */
@@ -62,11 +66,15 @@ export function batteryFloorMaterial(shared: Record<string, THREE.IUniform>): TH
           a *= smoothstep(.0, .24, w + ends) * (1. - smoothstep(.76, 1., w - ends));
           /* the prints of the boots: many where the crew works (the middle of the floor), few out towards the grass */
           float trod = (.85 - .6 * smoothstep(.15, .75, s)) * (.3 + .7 * smoothstep(.3, .7, n2(p * .33 + 7.)));
-          float prints = boot(vW.xz, trod) * near_ * fine;
-          h -= .02 * prints; c *= 1. - .24 * prints;
+          float k = near_ * fine, b0 = boot(vW.xz, trod), prints = b0 * k;
+          printSlope = -.02 * k * vec2(boot(vW.xz + vec2(.008, 0.), trod) - b0, boot(vW.xz + vec2(0., .008), trod) - b0) / .008;
+          c *= 1. - .2 * prints;
           /* clods kicked loose, a little lighter on top where they dry */
-          float clod = smoothstep(.73, .86, n2(p * 7.4 + 11.)) * near_;
-          h += .03 * clod; c *= 1. + .26 * clod;
+          /* (a round lump: its edge eased over most of its width, its slope taken in the world as the prints' is) */
+          float c0 = n2(p * 7.4 + 11.), clod = smoothstep(.7, .93, c0) * near_;
+          vec2 pe = mat2(.8, .6, -.6, .8) * vec2(.008, 0.), pn = mat2(.8, .6, -.6, .8) * vec2(0., .008);
+          printSlope += .03 * near_ * vec2(smoothstep(.7, .93, n2((p + pe) * 7.4 + 11.)) - smoothstep(.7, .93, c0), smoothstep(.7, .93, n2((p + pn) * 7.4 + 11.)) - smoothstep(.7, .93, c0)) / .008;
+          c *= 1. + .2 * clod;
         } else if (w > 5.5) {
           /* a wheel's rut: an iron tyre cut it, the earth pressed up and dried pale at its lips, the groove polished dark by the tyre */
           float t = w - 6., x = vS + .1 * (n2(p * 2.) - .5);
@@ -97,6 +105,7 @@ export function batteryFloorMaterial(shared: Record<string, THREE.IUniform>): TH
         vec3 rx = cross(dy, n), ry = cross(n, dx);
         float area = dot(dx, rx);
         vec3 grad = (rx * dFdx(h) + ry * dFdy(h)) * sign(area) / max(1e-8, abs(area));
+        grad.xz += printSlope;
         n = normalize(n - clamp(grad, vec3(-.9), vec3(.9)));
         float lit = 1.;
         if (uShadeOn > .5) { vec2 sz = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + .5) / sz).r; }

@@ -19,10 +19,10 @@ import roughB from './lab-rough-b.webp?url&no-inline';
 import roughOwn from './lab-rough-own.webp?url&no-inline';
 import yard from './lab-yard.webp?url&no-inline';
 
-export interface Part { kind: string; set: string; item: string; mat: string; tint?: string; geometry: T.BufferGeometry }
+export interface Part { kind: string; set: string; item: string; mat: string; tint?: string; /** the year it came into the room, if later than 1752 */ year?: number; geometry: T.BufferGeometry }
 export interface Maps { colour: T.Texture; rough: T.Texture; day: T.Texture; fire: T.Texture }
 export interface Air { map: T.Data3DTexture; lo: T.Vector3; step: number; n: T.Vector3 }
-interface Raw { kind: string; set?: string; item?: string; mat?: string; tint?: string; min: number[]; size: number[]; vertices: number; indices: number; position: number; normal: number; uv: number; index: number; joints?: number; weights?: number }
+interface Raw { kind: string; year?: number; set?: string; item?: string; mat?: string; tint?: string; min: number[]; size: number[]; vertices: number; indices: number; position: number; normal: number; uv: number; index: number; joints?: number; weights?: number }
 
 const vec = (a: number[]): T.Vector3 => new T.Vector3(a[0], a[1], a[2]);
 
@@ -42,7 +42,7 @@ function shape(p: Raw, buffer: ArrayBuffer): Part {
   /* the box the positions are counted in goes to the shader (finish.ts `lo`, `span`) */
   g.userData = { lo: vec(p.min), span: vec(p.size) };
   g.boundingSphere = new T.Sphere(vec(p.min).addScaledVector(vec(p.size), .5), vec(p.size).length() / 2);
-  return { kind: p.kind, set: p.set ?? '', item: p.item ?? '', mat: p.mat ?? '', ...(p.tint ? { tint: p.tint } : {}), geometry: g };
+  return { kind: p.kind, set: p.set ?? '', item: p.item ?? '', mat: p.mat ?? '', ...(p.tint ? { tint: p.tint } : {}), ...(p.year ? { year: p.year } : {}), geometry: g };
 }
 
 /* one great shape cut into pieces a metre or so wide, so that what is behind the viewer or beyond the frame is not drawn */
@@ -66,6 +66,11 @@ function pieces(p: Part, wide: number): Part[] {
 
 /* The laboratory is modelled and its light reckoned in Blender (tools/lomonosov/). What stands still carries its light in maps, the
    windows' and the fires' apart; what moves takes its light from a lattice of the air (`air`). */
+/** the files read into the browser's own store while the viewer still looks about the hall: sitting down then waits for nothing */
+let ahead: Promise<void> | null = null;
+export const aheadOf = (): Promise<void> => (ahead ??= Promise.all([bin, liveBin, airBin, colourA, roughA, dayA, fireA, colourB, roughB, dayB, fireB, colourOwn, roughOwn, normalOwn, probe, yard]
+  .map((url) => fetch(url, { priority: 'low' } as RequestInit).then((r) => r.arrayBuffer()))).then(() => undefined, () => { ahead = null; }));
+
 export async function laboratoryFiles(renderer: T.WebGLRenderer) {
   const image = async (url: string, srgb = false, up = true): Promise<T.Texture> => {
     const t = await new T.TextureLoader().loadAsync(url);

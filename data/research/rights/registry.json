@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 381,
-  "open": 381,
+  "pictures": 382,
+  "open": 382,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -555,7 +555,7 @@
    "use": "chronoglobe",
    "w": 4096,
    "h": 4096,
-   "kb": 833,
+   "kb": 839,
    "status": "open"
   },
   {
@@ -571,7 +571,7 @@
    "use": "chronoglobe",
    "w": 4096,
    "h": 4096,
-   "kb": 1068,
+   "kb": 1152,
    "status": "open"
   },
   {
@@ -587,7 +587,7 @@
    "use": "chronoglobe",
    "w": 4096,
    "h": 4096,
-   "kb": 442,
+   "kb": 456,
    "status": "open"
   },
   {
@@ -603,7 +603,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 208,
+   "kb": 216,
    "status": "open"
   },
   {
@@ -619,7 +619,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 135,
+   "kb": 169,
    "status": "open"
   },
   {
@@ -635,7 +635,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 126,
+   "kb": 127,
    "status": "open"
   },
   {
@@ -651,7 +651,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 70,
+   "kb": 139,
    "status": "open"
   },
   {
@@ -667,7 +667,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 324,
+   "kb": 313,
    "status": "open"
   },
   {
@@ -715,7 +715,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 109,
+   "kb": 134,
    "status": "open"
   },
   {
@@ -731,7 +731,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 242,
+   "kb": 252,
    "status": "open"
   },
   {
@@ -747,7 +747,23 @@
    "use": "chronoglobe",
    "w": 1024,
    "h": 1024,
-   "kb": 24,
+   "kb": 18,
+   "status": "open"
+  },
+  {
+   "key": "ladder-haze-lomonosov",
+   "file": "chrono/src/ui/styles/ladder-haze-lomonosov.webp",
+   "used": [
+    "chrono/src/ui/styles/descent.css (ChronoGlobe, лестница спуска, полоса A)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of the scene «Химическая лаборатория Ломоносова» drawn by ChronoGlobe, blurred (no outside picture in it)",
+   "title": "Лестница спуска «Лаборатория Ломоносова»: двор с 26 м, размытый, в облаке перехода на ступень «Васильевский остров»",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 540,
+   "kb": 2,
    "status": "open"
   },
   {

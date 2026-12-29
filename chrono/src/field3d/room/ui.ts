@@ -259,7 +259,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   const toast = el('p', 'rm-toast');
   /* the first seconds: one line that says what to do; it goes once the first thing is taken */
   const coarse = finger;
-  const coach = el('p', 'rm-coach', coarse ? 'Коснитесь золотой точки — вещь можно взять в руки' : 'Нажмите на золотую точку — вещь можно взять в руки');
+  const coach = el('p', 'rm-coach', scene.spaces.some((s) => s.seat) ? 'Сядьте за стол у окна: там весы, медь и огонь' : coarse ? 'Коснитесь золотой точки — вещь можно взять в руки' : 'Нажмите на золотую точку — вещь можно взять в руки');
   coach.setAttribute('aria-live', 'polite');
   toast.hidden = true;
   /* 2.9: a field glass raised to the eye: the round field of the lens, what it is laid on, and the hand that lowers it */
