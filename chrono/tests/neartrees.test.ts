@@ -13,9 +13,11 @@ const doy = (m: number, d: number): number => [0, 31, 59, 90, 120, 151, 181, 212
 function wood(): Trees {
   const out: number[] = [];
   for (let i = -28; i <= 28; i++) for (let j = -28; j <= 28; j++) { const k = Math.abs(i * 31 + j * 17) % 6; out.push(i * 7 + (j % 3), j * 7 + (i % 2), k === 5 ? 3 + (i & 3) : k === 4 && j % 5 === 0 ? 6 : 18, k + 0.01 + 0.98 * Math.abs(Math.sin(i * 12.9 + j * 78.2))); }
-  return { list: new Float32Array(out), count: out.length / 4, listed: 1, uniforms: { uNear: { value: new THREE.Vector2() }, uFoliage: { value: new THREE.Vector2() } } } as unknown as Trees;
+  return { fallenRound: () => [], list: new Float32Array(out), count: out.length / 4, listed: 1, uniforms: { uNear: { value: new THREE.Vector2() }, uFoliage: { value: new THREE.Vector2() } } } as unknown as Trees;
 }
-const drawn = (n: NearTrees): number[][] => (n.mesh.children as THREE.Mesh[]).map((m) => { const g = m.geometry as THREE.InstancedBufferGeometry, a = g.getAttribute('aTree'); return a ? Array.from(a.array).slice(0, g.instanceCount * 4) : []; });
+/** the kinds' meshes, one draw a kind; beside them stands the one draw of what has fallen (L-107, tests/deadwood.test.ts) */
+const kinds = (n: NearTrees): THREE.Mesh[] => (n.mesh.children as THREE.Mesh[]).filter((m) => m !== n.fallen.mesh);
+const drawn = (n: NearTrees): number[][] => kinds(n).map((m) => { const g = m.geometry as THREE.InstancedBufferGeometry, a = g.getAttribute('aTree'); return a ? Array.from(a.array).slice(0, g.instanceCount * 4) : []; });
 
 describe('the trees round a man on foot', () => {
   it('stand only when their shapes are read; until then the flat trees stand alone', () => {
@@ -39,7 +41,7 @@ describe('the trees round a man on foot', () => {
     for (const k of near) expect(have).toContain(k);
     expect(new Set(have).size).toBe(have.length); expect(a.count).toBe(have.length);
     /* one draw a kind */
-    expect(a.mesh.children.length).toBe(SHAPES.length); expect(SHAPES.length).toBeLessThanOrEqual(8);
+    expect(kinds(a).length).toBe(SHAPES.length); expect(SHAPES.length).toBeLessThanOrEqual(8);
     /* from the air none are needed, and the flat ones have the whole wood again */
     a.update(eye, 200); expect((t.uniforms.uNear!.value as THREE.Vector2).y).toBe(0); expect(a.mesh.visible).toBe(false);
     a.dispose(); b.dispose();
@@ -50,12 +52,12 @@ describe('the trees round a man on foot', () => {
     const n = new NearTrees(t, {}, async () => { warmed++; });
     const a = n.dress('leaf'), b = n.dress('leaf');
     await n.ready();
-    expect(n.mesh.children.length).toBe(SHAPES.length);
+    expect(kinds(n).length).toBe(SHAPES.length);
     await a; await b;
     expect(warmed).toBe(1);
     /* another season asked mid-build: the promise settles once that one stands */
     const c = n.dress('bare'); n.dress('leaf'); await c; await n.ready();
-    expect(n.mesh.children.length).toBe(SHAPES.length);
+    expect(kinds(n).length).toBe(SHAPES.length);
     n.dispose();
   });
   it('have a shape for every kind of the list, a unit tall, light enough for a wood of them', () => {

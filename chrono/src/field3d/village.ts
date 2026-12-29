@@ -16,8 +16,12 @@ type Height = (x: number, z: number) => number;
 
 const LOG: RGB = [0.42, 0.35, 0.27], OLD: RGB = [0.37, 0.33, 0.28], PLANK: RGB = [0.4, 0.33, 0.25], TRIM: RGB = [0.56, 0.47, 0.34], DARK: RGB = [0.13, 0.11, 0.09];
 const THATCH: RGB = [0.5, 0.44, 0.31], EAVE: RGB = [0.36, 0.31, 0.21], HAY: RGB = [0.62, 0.54, 0.33], GLASS: RGB = [0.1, 0.12, 0.14], WATTLE: RGB = [0.36, 0.3, 0.22];
+const SOIL: RGB = [0.385, 0.315, 0.235], BANK: RGB = [0.45, 0.39, 0.3], CUT: RGB = [0.66, 0.53, 0.36], TOPS: RGB = [0.36, 0.43, 0.2], CABBAGE: RGB = [0.5, 0.59, 0.44], TYRE: RGB = [0.24, 0.21, 0.18];
+/** woven rods (field3d/works.ts reads the kind) */
+const WOVEN = 1.25;
 const LIME: RGB = [0.87, 0.85, 0.79], SHADE: RGB = [0.78, 0.76, 0.7], IRON: RGB = [0.27, 0.35, 0.29], GILT: RGB = [0.8, 0.65, 0.24];
 
+const TAU = Math.PI * 2;
 const rnd = (a: number, b: number): number => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); };
 const tone = (c: RGB, k: number): RGB => [c[0] * k, c[1] * k, c[2] * k];
 
@@ -32,16 +36,18 @@ class Frame {
     for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; this.m.quad(q[j]!, q[i]!, Q[i]!, Q[j]!, rgb, k); }
     if (top) this.m.quad(Q[3]!, Q[2]!, Q[1]!, Q[0]!, rgb, k);
   }
-  /** a gable roof along `a` over a0…a1, b0…b1: slopes of a given thickness, overhanging by `out` at the eaves and `front` at the ends */
-  roof(a0: number, a1: number, b0: number, b1: number, h: number, rise: number, out: number, front: number, thick: number, rgb: RGB, k: number, edge: RGB): void {
-    const mid = (b0 + b1) / 2, half = (b1 - b0) / 2, drop = (rise * out) / half;
-    for (const s of [-1, 1]) {
-      const e = mid + s * (half + out), lo = h - drop, hi = h + rise, A = a0 - front, B = a1 + front, P = (a: number, up: number, eave: boolean): THREE.Vector3 => this.at(a, eave ? e : mid, (eave ? lo : hi) + up);
+  /** a gable roof along `a` over a0…a1, b0…b1: slopes of a given thickness, overhanging by `out` at the eaves and `front` at the ends; an old
+   *  one has sunk in its middle by `sag` */
+  roof(a0: number, a1: number, b0: number, b1: number, h: number, rise: number, out: number, front: number, thick: number, rgb: RGB, k: number, edge: RGB, sag = 0): void {
+    const mid = (b0 + b1) / 2, half = (b1 - b0) / 2, drop = (rise * out) / half, C = (a0 + a1) / 2;
+    for (const [A, B] of sag ? [[a0 - front, C], [C, a1 + front]] as const : [[a0 - front, a1 + front]] as const) for (const s of [-1, 1]) {
+      const e = mid + s * (half + out), lo = h - drop, hi = h + rise, P = (a: number, up: number, eave: boolean): THREE.Vector3 => this.at(a, eave ? e : mid, (eave ? lo : hi) + up - (sag && a === C ? sag * (eave ? 0.35 : 1) : 0));
       const f = (p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3, t: THREE.Vector3, c: RGB, kk: number): void => { if (s < 0) this.m.quad(p, q, r, t, c, kk); else this.m.quad(t, r, q, p, c, kk); };
       f(P(A, thick, true), P(A, thick, false), P(B, thick, false), P(B, thick, true), rgb, k);     /* the slope */
       f(P(A, 0, true), P(B, 0, true), P(B, 0, false), P(A, 0, false), edge, k);                     /* its underside */
       f(P(A, 0, true), P(A, thick, true), P(B, thick, true), P(B, 0, true), edge, k);               /* the eave */
       for (const [a, turn] of [[A, 1], [B, -1]] as const) {
+        if (sag && a === C) continue;
         const q = [P(a, 0, true), P(a, 0, false), P(a, thick, false), P(a, thick, true)] as const;
         if (turn * s < 0) this.m.quad(q[0], q[1], q[2], q[3], edge, k); else this.m.quad(q[3], q[2], q[1], q[0], edge, k);
       }
@@ -62,6 +68,13 @@ class Frame {
       was = now;
     }
   }
+  /** a pole or a log from p to q (each `a`, `b`, `h`), `t` its half-breadth, with four or more sides */
+  beam(p: readonly [number, number, number], q: readonly [number, number, number], t: number, rgb: RGB, k: number, sides = 4, end = rgb): void {
+    const A = this.at(...p), B = this.at(...q), ax = new THREE.Vector3().subVectors(B, A).normalize(), u = new THREE.Vector3(0, 1, 0).cross(ax); if (u.lengthSq() < 1e-4) u.set(1, 0, 0); u.normalize();
+    const v = new THREE.Vector3().crossVectors(ax, u), on = (c: THREE.Vector3, i: number): THREE.Vector3 => { const g = ((i + 0.5) / sides) * Math.PI * 2; return c.clone().addScaledVector(u, Math.cos(g) * t).addScaledVector(v, Math.sin(g) * t); };
+    for (let i = 0; i < sides; i++) this.m.quad(on(A, i), on(A, i + 1), on(B, i + 1), on(B, i), rgb, k);
+    if (t > 0.06) for (let i = 1; i + 1 < sides; i++) { this.m.tri(on(A, 0), on(A, i + 1), on(A, i), end, k); this.m.tri(on(B, 0), on(B, i), on(B, i + 1), end, k); }
+  }
   /** a window on the wall b = `b` (side ±1) or, with `end`, on the wall a = `b`: the pane, its casing, a board over it */
   window(at: number, b: number, side: number, h: number, w: number, tall: number, casing: RGB, k: number, end = false): void {
     const put = (u0: number, u1: number, d: number, h0: number, h1: number, c: RGB, kk: number): void => {
@@ -77,11 +90,13 @@ class Frame {
 
 export interface Village { x: number; z: number; houses: number; church: boolean; /** the share of stone houses (0..1) and a town's plank roofs instead of thatch */ stone?: number; town?: boolean; /** the street's direction (radians from north), when a road gives it */ yaw?: number }
 type P = { x: number; z: number };
+/** a run of street; `open`: it ends among the grass, not at another road, and is not cut off there by a ruler (works.ts `buildRoads`) */
+export type Street = P[] & { open?: true };
 export interface Settled {
   lots: { x: number; z: number; yaw: number; seed: number; stone?: { l: number; w: number; h: number } }[];
   wells: { x: number; z: number; yaw: number }[];
   /** the street's runs, up to the churchyard and on from it */
-  streets: P[][];
+  streets: Street[];
   /** the axes of what is built, with half its breadth: no tree and no grass there */
   shells: { pts: P[]; half: number[] }[];
 }
@@ -106,7 +121,7 @@ export function settle(v: Village, height: Height): Settled {
   const wells = Math.floor(v.houses / 7);
   for (let k = 0; k < wells; k++) out.wells.push({ ...on(((k + 0.5) / wells - 0.5) * per * 24 + (v.church ? (k ? 45 : -45) : 0) + 12, 5.5), yaw: yaw - Math.PI / 2 });
   const end = ((per - 1) / 2) * 24 + (v.church ? 45 : 0) + 22;
-  if (v.houses) for (const [a, b] of v.church ? [[-end, -32], [32, end]] : [[-end, end]]) { const n = Math.ceil((b! - a!) / 12); out.streets.push(Array.from({ length: n + 1 }, (_, i) => on(a! + ((b! - a!) * i) / n, Math.sin(i * 1.7 + v.x) * 0.7))); }
+  if (v.houses) for (const [a, b] of v.church ? [[-end, -32], [32, end]] : [[-end, end]]) { const n = Math.ceil((b! - a!) / 12); const run: Street = Array.from({ length: n + 1 }, (_, i) => on(a! + ((b! - a!) * i) / n, Math.sin(i * 1.7 + v.x) * 0.7)); run.open = true; out.streets.push(run); }
   if (v.church) out.shells.push({ pts: [{ x: v.x - 21, z: v.z }, { x: v.x + 11, z: v.z }], half: [8, 8] });
   return out;
 }
@@ -124,8 +139,10 @@ export function lot(m: Faces, height: Height, x: number, z: number, yaw: number,
   for (const a of [0.16, L - 0.16]) for (const b of [-1, 1]) f.box(a - 0.13, a + 0.13, b * w, b * (w + 0.24), foot, H - 0.05, tone(log, 0.94), 1);
   for (const b of [-w + 0.16, w - 0.16]) f.box(-0.24, 0, b - 0.13, b + 0.13, foot, H - 0.05, tone(log, 0.94), 1);
   f.gable(0, -w, w, H, rise, -1, tone(log, 1.06), 1); f.gable(L, -w, w, H, rise, 1, log, 1);
-  f.roof(0, L, -w, w, H, rise, 0.55, 0.6, thick, top, tk, eave);
-  f.box(-0.7, L + 0.6, -0.12, 0.12, H + rise + thick - 0.08, H + rise + thick + 0.14, tone(OLD, 0.9), 1);       /* the ridge log */
+  /* L-108: no ridge of an old roof is a ruler's line */
+  const sag = 0.05 + 0.2 * r(40) ** 2, ridge = H + rise + thick + 0.03;
+  f.roof(0, L, -w, w, H, rise, 0.55, 0.6, thick, top, tk, eave, sag);
+  for (const [a, b] of [[-0.7, L / 2], [L / 2, L + 0.6]] as const) f.beam([a, 0, ridge - (a > 0 ? sag : 0)], [b, 0, ridge - (a > 0 ? 0 : sag)], 0.12, tone(OLD, 0.9), 1, 5);       /* the ridge log */
   /* three windows to the street: the poorer house has two sliding slits and one framed window, the better one three framed */
   const good = r(9) > 0.45, casing = tone(TRIM, 0.85 + r(10) * 0.3);
   for (const b of [-1, 0, 1]) {
@@ -148,7 +165,7 @@ export function lot(m: Faces, height: Height, x: number, z: number, yaw: number,
   f.box(e, deep, -yw, yw, foot, yh, tone(OLD, aged * 0.95), 1, false);
   f.gable(e, -yw, yw, yh, yw * 0.72, -1, tone(OLD, aged * 0.9), 1); f.gable(deep, -yw, yw, yh, yw * 0.72, 1, tone(OLD, aged * 0.9), 1);
   f.roof(L - 0.1, e, -w, w, H - 0.35, rise * 0.94, 0.45, 0.02, thick * 0.9, tone(top, 0.95), tk, eave);
-  f.roof(e, deep, -yw, yw, yh, yw * 0.72, 0.5, 0.35, thick, tone(top, 0.92), tk, eave);
+  f.roof(e, deep, -yw, yw, yh, yw * 0.72, 0.5, 0.35, thick, tone(top, 0.92), tk, eave, 0.08 + 0.3 * r(41) ** 2);
   f.box(e + 2.6, e + 5.2, yw, yw + 0.07, foot, 2.1, tone(PLANK, 0.72), 1);
   /* the lot's gate and fence along the street, on the side the porch looks to */
   const on = (a: number, b: number): [number, number, number] => { const px = x + c * a - s * b, pz = z + s * a + c * b; return [px, height(px, pz), pz]; };
@@ -164,15 +181,102 @@ export function lot(m: Faces, height: Height, x: number, z: number, yaw: number,
     }
   };
   const gate = w + 1.1, far = 11.2;
+  /* L-108: a fence of rods woven round stakes: the stakes lean and stand at their own heights, the rods have settled between them; here and
+     there a length of it has given way */
+  const wattle = (pts: [number, number][], tall: number, from: number): void => {
+    let n = from;
+    for (let k = 0; k < pts.length - 1; k++) {
+      const [a0, b0] = pts[k]!, [a1, b1] = pts[k + 1]!, l = Math.hypot(a1 - a0, b1 - b0), many = Math.max(1, Math.round(l / 1.45)), ca = -(b1 - b0) / l, cb = (a1 - a0) / l;
+      const stake = (i: number): { p: [number, number, number]; h: number; out: number } => {
+        const u = Math.min(1, Math.max(0, (i + (i && i < many ? (r(n + i) - 0.5) * 0.5 : 0)) / many)), slow = Math.sin(i * 0.42 + seed * 1.7 + k) * 0.13, down = i && i < many && r(n + i + 0.31) < 0.055 ? 0.85 : 0;
+        return { p: on(a0 + (a1 - a0) * u, b0 + (b1 - b0) * u), h: tall * (0.82 + 0.3 * r(n + i + 0.7)) * (down ? 0.55 : 1), out: slow + down * (r(n + i + 0.9) < 0.5 ? -1 : 1) };
+      };
+      const top = (q: { p: [number, number, number]; h: number; out: number }, h: number): THREE.Vector3 => { const lean = (q.out * h) / tall; return new THREE.Vector3(q.p[0] + (c * ca - s * cb) * lean, q.p[1] + h, q.p[2] + (s * ca + c * cb) * lean); };
+      let was = stake(0);
+      for (let i = 1; i <= many; i++) {
+        const now = stake(i), mid = { p: on(a0 + ((a1 - a0) * (i - 0.5)) / many, b0 + ((b1 - b0) * (i - 0.5)) / many), h: Math.min(was.h, now.h) * (0.86 + 0.12 * r(n + i + 0.5)), out: (was.out + now.out) / 2 + (r(n + i + 0.2) - 0.5) * 0.12 }, col = tone(WATTLE, 0.84 + 0.36 * r(n + i + 0.13));
+        m.quad(top(was, -0.12), top(mid, -0.12), top(mid, mid.h), top(was, was.h * 0.93), col, WOVEN); m.quad(top(mid, -0.12), top(now, -0.12), top(now, now.h * 0.93), top(mid, mid.h), col, WOVEN);
+        was = now;
+      }
+      for (let i = 0; i < many + (k === pts.length - 2 ? 1 : 0); i++) {
+        const q = stake(i), H1 = q.h + 0.1 + 0.3 * r(n + i + 0.41), P = top(q, -0.2), Q = top(q, H1), t = 0.028, col = tone(WATTLE, 0.8 + 0.3 * r(n + i));
+        for (let g = 0; g < 3; g++) { const o = (e: number): [number, number] => [Math.cos((e * TAU) / 3) * t, Math.sin((e * TAU) / 3) * t], [x0, z0] = o(g), [x1, z1] = o(g + 1); m.quad(new THREE.Vector3(P.x + x0, P.y, P.z + z0), new THREE.Vector3(P.x + x1, P.y, P.z + z1), new THREE.Vector3(Q.x + x1 * 0.6, Q.y, Q.z + z1 * 0.6), new THREE.Vector3(Q.x + x0 * 0.6, Q.y, Q.z + z0 * 0.6), col, 3); }
+      }
+      n += many + 3;
+    }
+  };
+  /* L-108: what stands about a house, its own set to each */
+  const things = (): void => {
+    /* the bank of earth round the foot of the walls, that keeps the frost from under the floor and serves for a bench */
+    const bank = (a0: number, a1: number, b0: number, b1: number, up: number): void => f.box(a0, a1, b0, b1, foot, up, tone(BANK, 0.85 + 0.25 * r(42)), 3);
+    const up = 0.34 + 0.16 * r(43);
+    bank(-0.46, 0.03, -w - 0.42, w + 0.05, up); bank(0.03, L - 0.3, -w - 0.42, -w + 0.02, up * 0.94);
+    /* firewood for the winter, split and stacked under the eave of the yard */
+    if (r(44) < 0.8) {
+      const a0 = e + 0.5 + r(45) * 1.5, n = 3 + Math.floor(r(46) * 3);
+      for (let i = 0; i < n; i++) f.box(a0 + i * 1.02, a0 + (i + 1) * 1.02 - 0.03, -yw - 0.52 - 0.06 * r(47 + i), -yw - 0.02, foot, 0.75 + 0.75 * r(52 + i) * (i === n - 1 ? 0.5 : 1), tone(CUT, 0.7 + 0.3 * r(57 + i)), 1);
+    }
+    /* a ladder on the slope of the yard's roof */
+    if (r(62) < 0.4) {
+      const a = e + 1.2 + r(63) * 2.2, foot4 = [a, yw + 1.25, 0.05] as const, head = [a + 0.15, yw + 0.12, yh + 0.55] as const, at4 = (t: number, d: number): [number, number, number] => [foot4[0] + (head[0] - foot4[0]) * t + d, foot4[1] + (head[1] - foot4[1]) * t, foot4[2] + (head[2] - foot4[2]) * t];
+      for (const d of [-0.2, 0.2]) f.beam(at4(0, d), at4(1, d * 0.85), 0.035, tone(OLD, 1.1), 1, 3);
+      for (let i = 1; i < 8; i++) f.beam(at4(i / 8, -0.22), at4(i / 8, 0.22), 0.02, tone(OLD, 1.2), 1, 3);
+    }
+    /* logs for a new wall, brought in winter and lying by the fence */
+    if (r(64) < 0.38) {
+      const p = on(-1.5, gate + 5.4), g = new Frame(m, p[0], p[2], yaw + Math.PI / 2 + (r(65) - 0.5) * 0.12, p[1]), col = tone(LOG, 1.15);
+      for (const [i, [b, h]] of ([[-0.5, 0.13], [-0.22, 0.12], [0.07, 0.14], [0.36, 0.13], [-0.35, 0.36], [-0.06, 0.37], [0.22, 0.35]] as const).slice(0, 4 + Math.floor(r(66) * 4)).entries()) g.beam([-2.1 + 0.5 * r(67 + i), b, h], [2 + 0.6 * r(75 + i), b + 0.05 * (r(83 + i) - 0.5), h], 0.125 + 0.02 * r(90 + i), tone(col, 0.85 + 0.3 * r(97 + i)), 1, 6, CUT);
+    } else if (r(64) < 0.68) {
+      const p = on(-2.1 - r(105) * 0.5, gate + 4.6 + r(106)), g = new Frame(m, p[0], p[2], yaw + Math.PI / 2 + (r(107) - 0.5) * 0.5, p[1]); cart(g, r(108));
+    }
+  };
   for (const b of [gate, gate + 2.7]) { const p = on(0.4, b); new Frame(m, p[0], p[2], yaw, p[1]).box(-0.14, 0.14, -0.14, 0.14, -0.3, 2.7, tone(PLANK, 0.8), 1); }
   { const p = on(0.4, gate + 1.35), g = new Frame(m, p[0], p[2], yaw, p[1]); g.box(-0.05, 0.05, -1.2, 1.2, 0.15, 2.05, tone(PLANK, 0.9), 1); g.box(-0.16, 0.16, -1.65, 1.65, 2.45, 2.62, TRIM, 1); g.box(-0.42, 0.42, -1.75, 1.75, 2.62, 2.72, tone(PLANK, 0.7), 1); }
   run([[0.4, gate + 2.7], [0.4, far]], 1.35, tone(PLANK, 0.85), 2.2);
+  things();
   if (o.garden === false) return;
   /* the kitchen garden behind: a wattle fence, a barn or a bath-house at its far end, a hayrick */
   const back = deep + 14 + r(13) * 6;
-  run([[0.4, far], [back, far]], 0.85, WATTLE, 2.6); run([[deep - 0.5, -yw - 0.4], [back, -yw - 0.4], [back, far]], 0.85, WATTLE, 2.6);
+for (const [k, side] of ([[[0.4, far], [back, far]], [[deep - 0.5, -yw - 0.4], [back, -yw - 0.4], [back, far]]] as [number, number][][]).entries()) wattle(side, 0.95, 50 + k * 170);
   { const p = on(back - 4.5, far - 4), g = new Frame(m, p[0], p[2], yaw + (r(14) - 0.5) * 0.2, p[1]); g.box(-2, 2, -1.7, 1.7, -1, 2, tone(OLD, 0.95), 1, false); g.gable(-2, -1.7, 1.7, 2, 1.3, -1, OLD, 1); g.gable(2, -1.7, 1.7, 2, 1.3, 1, OLD, 1); g.roof(-2, 2, -1.7, 1.7, 2, 1.3, 0.4, 0.4, 0.26, THATCH, 2, EAVE); g.box(-2.06, -2, -0.45, 0.45, 0, 1.55, DARK, 1); }
   if (r(15) > 0.4) { const p = on(deep + 3 + r(16) * 3, far - 2.4); new Frame(m, p[0], p[2], 0, p[1]).turn(0, 0, [[1.25, -0.3], [1.6, 0.9], [1.45, 1.9], [0.7, 3.1], [0, 3.7]], 9, HAY, 2); }
+  /* L-108: the beds, raised with a spade, their length away from the house; cabbages on some, the tops of roots on others, one dug over */
+  const rick = r(15) > 0.4, a0 = deep + 1.3, a1 = back - 7.4;
+  for (let i = 0, b = -yw + 0.5; b < far - 1.3; i++, b += 1.55 + 0.25 * r(200 + i)) {
+    const from = rick && b > far - 5.2 ? Math.max(a0, deep + 8.2) : a0 + r(210 + i) * 0.6, to = a1 - r(220 + i) * 0.8, n = Math.max(1, Math.round((to - from) / 2.4)), what = r(230 + i);
+    if (to - from < 2) continue;
+    const V = (u: number, d: number, h: number): THREE.Vector3 => { const p = on(from + (to - from) * u, b + d * (1 + 0.16 * Math.sin(u * 23 + i * 2.1)) + 0.07 * Math.sin(u * 5 + i)); return new THREE.Vector3(p[0], p[1] + h, p[2]); };
+    const soil = tone(SOIL, 0.85 + 0.35 * r(240 + i)), green = what > 0.42 && what < 0.85;
+    for (let k = 0; k < n; k++) {
+      const u = k / n, v = (k + 1) / n;
+      for (const [d0, h0, d1, h1, col] of [[-0.56, -0.05, -0.36, 0.16, soil], [-0.36, 0.16, 0.36, 0.16, green ? tone(TOPS, (0.8 + 0.4 * r(250 + i)) * (0.86 + 0.28 * r(800 + i * 17 + k))) : tone(soil, 1.04)], [0.36, 0.16, 0.56, -0.05, soil]] as const) m.quad(V(u, d0, h0), V(v, d0, h0), V(v, d1, h1), V(u, d1, h1), col, green && col !== soil ? 2 : 3);
+    }
+    if (what <= 0.42) for (let k = 0, c4 = Math.floor((to - from) / 0.62); k < c4; k++) {
+      if (r(260 + i * 31 + k) < 0.12) continue;   // cut already, or eaten
+      const p = V((k + 0.5 + 0.3 * (r(300 + i * 31 + k) - 0.5)) / c4, (k % 2 ? 0.17 : -0.17), 0.1), R = 0.13 + 0.07 * r(500 + i * 31 + k), col = tone(CABBAGE, 0.8 + 0.35 * r(700 + i * 31 + k));
+      new Frame(m, p.x, p.z, r(900 + k) * 6, p.y).turn(0, 0, [[R * 1.45, 0.03], [R * 0.92, R * 1.05], [0, R * 1.65]], 5, col, 4);
+    }
+  }
+}
+
+/** A peasant's four-wheeled cart, its shafts on the ground. `a` — the way it goes. */
+export function cart(f: Frame, lot: number): void {
+  const wood = tone(OLD, 0.95 + 0.25 * lot);
+  const wheel = (a: number, b: number, R: number): void => {
+    const n = 10, at = (i: number, k: number, d: number): THREE.Vector3 => f.at(a + Math.cos((i / n) * TAU) * R * k, b + d, R + Math.sin((i / n) * TAU) * R * k);
+    for (let i = 0; i < n; i++) {
+      f.m.quad(at(i, 0.86, 0.03), at(i + 1, 0.86, 0.03), at(i + 1, 1, 0.03), at(i, 1, 0.03), wood, 1); f.m.quad(at(i, 1, -0.03), at(i + 1, 1, -0.03), at(i + 1, 0.86, -0.03), at(i, 0.86, -0.03), wood, 1);
+      f.m.quad(at(i, 1, 0.03), at(i + 1, 1, 0.03), at(i + 1, 1, -0.03), at(i, 1, -0.03), TYRE, 1);
+    }
+    for (let i = 0; i < 4; i++) { const g = (i / 4) * Math.PI + lot * 3, x = Math.cos(g) * R * 0.88, y = Math.sin(g) * R * 0.88; f.beam([a - x, b, R - y], [a + x, b, R + y], 0.022, wood, 1, 3); }
+    f.beam([a, b - 0.13, R], [a, b + 0.13, R], 0.07, tone(wood, 0.8), 1, 6);
+  };
+  for (const s of [-0.62, 0.62]) { wheel(0.75, s, 0.36); wheel(-0.8, s, 0.43); }
+  f.beam([0.75, -0.6, 0.36], [0.75, 0.6, 0.36], 0.05, wood, 1); f.beam([-0.8, -0.6, 0.43], [-0.8, 0.6, 0.43], 0.05, wood, 1); f.beam([-1.1, 0, 0.5], [1, 0, 0.45], 0.05, wood, 1);
+  /* the body: a floor, low slanting sides of poles */
+  f.box(-1.25, 1.1, -0.42, 0.42, 0.52, 0.6, tone(wood, 1.05), 1);
+  for (const s of [-1, 1]) { for (const h of [0.72, 0.9]) f.beam([-1.3, s * (0.44 + (h - 0.6) * 0.4), h], [1.15, s * (0.44 + (h - 0.6) * 0.3), h - 0.02], 0.026, wood, 1, 3); for (const a of [-1.15, -0.4, 0.35, 1]) f.beam([a, s * 0.41, 0.56], [a, s * 0.57, 0.96], 0.024, wood, 1, 3); }
+  for (const s of [-1, 1]) f.beam([0.75, s * 0.42, 0.4], [3.05, s * 0.33, 0.06], 0.032, wood, 1, 4);
 }
 
 /** A well by the street with its sweep: a log crib, a forked post, a pole weighted at its butt, the bucket's rod. */

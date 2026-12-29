@@ -822,6 +822,8 @@ ${GROUND_NOISE}`);
       extra.forEach((m) => m.dispose());
       instanced.forEach((i) => i.mesh.dispose());
       textures.forEach((t) => t.dispose());
+      /* …and let go of: whatever still points at this scene keeps no shapes with it */
+      geometries.length = instanced.length = textures.length = extra.length = 0; materials.clear(); group.clear();
     },
   };
 }

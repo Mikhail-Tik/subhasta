@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'vitest';
+import * as T from 'three';
 import { AR, drachms, GRAIN, grains, grams, massOf, oxygenFor } from '../src/lomonosov/chemistry';
 import { AIR, Trial, WEIGHTS } from '../src/lomonosov/trial';
 import { LINES, parts, solved } from '../src/lomonosov/card';
 import { BURST } from '../src/lomonosov/vessel';
 import { COPPER, type Experiment } from '../src/lomonosov/experiments';
-import { DESK, Walk } from '../src/lomonosov/walk';
+import { DESK, HEARTH, Walk } from '../src/lomonosov/walk';
 
 const run = (t: Trial, s: number): void => { for (let i = 0; i < s * 60; i++) t.step(1 / 60, i / 60); };
 /** what a careful hand does: a hundred grains into the dish */
@@ -174,7 +175,7 @@ describe('walking about', () => {
     for (let i = 0; i < 60 * 60; i++) {
       if (i % 45 === 0) { w.keys.clear(); n = n * 48271 % 2147483647; w.keys.add(keys[n % 4]!); w.look((n % 100 - 50) / 40, 0); }
       w.step(1 / 60, i / 60);
-      expect(inside(w)).toBe(false); expect(w.body.x).toBeGreaterThan(-.42); expect(w.body.x).toBeLessThan(7.7); expect(w.body.y).toBeGreaterThan(-6.72); expect(w.body.y).toBeLessThan(2.02);
+      expect(inside(w)).toBe(false); expect(w.body.x).toBeGreaterThan(-.42); expect(w.body.x).toBeLessThan(8.74); expect(w.body.y).toBeGreaterThan(-7.55); expect(w.body.y).toBeLessThan(.92);
     }
   });
 });
@@ -237,5 +238,72 @@ describe('copper and sand: how much copper was there', () => {
   test('topped up before the fire, the gain is counted from the last weighing', () => {
     const t = new Trial(); charge(t, 60); weigh(t, 60); run(t, 12); t.note(); charge(t, 100); weigh(t, 100); run(t, 12); t.note();
     expect(t.first()!.grains).toBe(100);
+  });
+});
+
+describe('the way to the table', () => {
+  test('words over a seat stay in the picture: over it when it is seen, else at the edge on its side', async () => {
+    const { wordsAt } = await import('../src/field3d/room/seat');
+    expect(wordsAt(0, 0, true)).toEqual({ x: .5, y: .5, aside: false });
+    expect(wordsAt(1.6, .1, true)).toMatchObject({ x: .9, aside: true });
+    expect(wordsAt(-3, 0, true)).toMatchObject({ x: .1, aside: true });
+    /* behind the back the projection is turned over */
+    expect(wordsAt(.4, 0, false)).toMatchObject({ x: .1, aside: true });
+    for (const x of [-9, -.5, 0, .9, 9]) for (const y of [-9, 0, 9]) for (const f of [true, false]) { const p = wordsAt(x, y, f); expect(Math.min(p.x, 1 - p.x)).toBeGreaterThan(.05); expect(Math.min(p.y, 1 - p.y)).toBeGreaterThan(.1); }
+  });
+  test('the hall of 1752 opens before its table, nothing between, and the seat is at the table', async () => {
+    const { lomonosov1752: s } = await import('../src/data/eras/timemachine/lomonosov-1752');
+    const hall = s.spaces[0]!, seat = hall.seat!, table = s.items.find((i) => i.id === 'table')!;
+    expect(seat.work).toBe('lomonosov');
+    const d = Math.hypot(hall.eye[0] - table.at[0], hall.eye[2] - table.at[2]);
+    expect(d).toBeGreaterThan(2.5); expect(d).toBeLessThan(4.5);
+    /* nobody of the hall stands on the line of the first view */
+    for (const p of s.people!.filter((q) => q.space === 'hall')) {
+      const ax = table.at[0] - hall.eye[0], az = table.at[2] - hall.eye[2], u = Math.max(0, Math.min(1, ((p.at[0] - hall.eye[0]) * ax + (p.at[1] - hall.eye[2]) * az) / (d * d)));
+      expect(Math.hypot(p.at[0] - hall.eye[0] - ax * u, p.at[1] - hall.eye[2] - az * u)).toBeGreaterThan(.7);
+    }
+    expect(Math.hypot(seat.eye[0] - table.at[0], seat.eye[2] - table.at[2])).toBeLessThan(1.4);
+    const [x0, x1, z0, z1] = hall.bounds;
+    for (const e of [hall.eye, seat.eye]) { expect(e[0]).toBeGreaterThan(x0); expect(e[0]).toBeLessThan(x1); expect(e[2]).toBeGreaterThan(z0); expect(e[2]).toBeLessThan(z1); }
+  });
+  test('the hall of 1752 and the room of the table are one room: what stands in the way in the one stands there in the other', async () => {
+    const { lomonosov1752: s } = await import('../src/data/eras/timemachine/lomonosov-1752'), { toLab } = await import('../src/lomonosov/hall');
+    const hall = s.spaces[0]!, w = new Walk(), V = T.Vector3;
+    for (const [x0, x1, z0, z1] of hall.blocks!) {
+      const c = toLab(new V((x0! + x1!) / 2, 0, (z0! + z1!) / 2)), p = new T.Vector2(c.x, c.z);
+      w.free(p);
+      expect(Math.hypot(p.x - c.x, p.y - c.z)).toBeGreaterThan(.05);
+    }
+    /* nobody of 1752 stands in the furniture of the common room, and what the room shows itself is one of the scene's own things */
+    for (const f of s.people!.filter((q) => q.space === 'hall')) { const c = toLab(new V(f.at[0], 0, f.at[1])), p = new T.Vector2(c.x, c.z); w.free(p); expect(Math.hypot(p.x - c.x, p.y - c.z)).toBeLessThan(.25); }
+    /* the eyes of the seat are the eyes at the table, turned with the room */
+    const e = toLab(new V(...hall.seat!.eye)), a = toLab(new V(...hall.seat!.aim)).sub(e);
+    expect(Math.hypot(e.x - DESK.x, e.z - DESK.z)).toBeLessThan(.2);
+    expect(Math.abs(Math.atan2(-a.x, -a.z))).toBeLessThan(.1);
+  });
+  test('the hearth of 1752: its eyes are the eyes of the forge, and the hall lets them stand there', async () => {
+    const { lomonosov1752: s } = await import('../src/data/eras/timemachine/lomonosov-1752'), { toLab } = await import('../src/lomonosov/hall'), { pushOut } = await import('../src/field3d/room/camera');
+    const hall = s.spaces[0]!, at = hall.seat!.also!, V = T.Vector3, e = toLab(new V(...at.eye)), a = toLab(new V(...at.aim)).sub(e);
+    expect(e.distanceTo(new V(HEARTH.x, HEARTH.high, HEARTH.z))).toBeLessThan(.02);
+    expect(Math.abs(Math.atan2(-a.x, -a.z) - HEARTH.yaw)).toBeLessThan(.02); expect(Math.abs(Math.asin(a.y / a.length()) - HEARTH.pitch)).toBeLessThan(.03);
+    expect(pushOut(at.eye[0], at.eye[2], hall.blocks)).toEqual([at.eye[0], at.eye[2]]);
+    const w = new Walk(HEARTH), p = w.body.clone(); w.free(p); expect(p.distanceTo(w.body)).toBeLessThan(.02);
+    expect(w.seated() && w.atTable()).toBe(true);
+    /* from behind the hearth one word brings the viewer back to the fire */
+    for (const [x, z] of [[7.2, -3], [4.2, -6.4], [1.2, -5.5], [6.5, .4]] as const) {
+      const q = new Walk(HEARTH); q.body.set(x, z); q.yaw = 1; q.walkTo(HEARTH.x, HEARTH.z, 'desk');
+      for (let i = 0; i < 60 * 22; i++) q.step(1 / 60, i / 60, true);
+      expect(q.seated(), `${x} ${z}`).toBe(true);
+    }
+  });
+  test('from the far end of the hall one word brings the eyes back to the table', () => {
+    const w = new Walk();
+    expect(w.seated()).toBe(true);
+    w.body.set(1.2, -5.5); w.yaw = 2.6;
+    expect(w.seated()).toBe(false);
+    w.walkTo(DESK.x, DESK.z, 'desk');
+    expect(w.homing).toBe(true);
+    for (let i = 0; i < 60 * 14; i++) w.step(1 / 60, i / 60, true);
+    expect(w.seated()).toBe(true); expect(w.homing).toBe(false);
   });
 });

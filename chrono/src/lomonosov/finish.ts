@@ -16,7 +16,7 @@ float e3(vec3 p) {
 `;
 
 /** corners in a part's own box; `where` is the world matrix of the thing (three's own modelMatrix unless a hand bends it) */
-const VERT = /* glsl */ `
+export const VERT = /* glsl */ `
 uniform vec3 lo, span;
 attribute float grain;
 varying vec3 vP, vL;
@@ -77,7 +77,7 @@ void main() {
 
 /* What moves throws a soft shade on what stands and on what else moves: each thing is told as a few balls, and the window as a wide
    cone of light. `shade` gives x: the open sky of the surface, y: the window's light, z: the coals'. */
-const SHADE = /* glsl */ `
+export const SHADE = /* glsl */ `
 #define SHADES ${SHADES}
 uniform vec4 balls[SHADES];
 uniform int many;
@@ -109,7 +109,7 @@ vec3 shade(vec3 p, vec3 n) {
 `;
 
 /* the light of the air at a point, on a surface that looks towards n: six sides of the lattice, the finer one over the table */
-const AIR = /* glsl */ `
+export const AIR = /* glsl */ `
 uniform highp sampler3D airA, airB;
 uniform vec3 airLoA, airLoB, airNA, airNB;
 uniform vec2 airStep;
@@ -129,11 +129,11 @@ vec4 airAt(vec3 p, vec3 n) {
 `;
 
 /* what stands round the scales, seen from a point of the room: the ray is carried to the walls first */
-const PROBE = /* glsl */ `
+export const PROBE = /* glsl */ `
 uniform sampler2D probe;
 uniform float flicker;
 vec3 around(vec3 p, vec3 d, float blur) {
-  vec3 lo = vec3(-.64, 0., -7.2), hi = vec3(8., 4.6, 2.4);
+  vec3 lo = vec3(-.64, 0., -7.995), hi = vec3(8.96, 4.4, 1.13);
   vec3 t = max((lo - p) / d, (hi - p) / d);
   vec3 q = p + d * min(min(t.x, t.y), t.z) - vec3(-.02, 1.06, -.52);
   q = normalize(mix(d * 3., q, .7));
@@ -182,7 +182,7 @@ float tooth(vec3 p) {
 `;
 
 /* the grain catches the light: a slope read from what changes across the surface */
-const SLOPE = /* glsl */ `
+export const SLOPE = /* glsl */ `
 vec3 sloped(vec3 n, vec3 p, float h) {
   vec3 px = dFdx(p), py = dFdy(p), r1 = cross(py, n), r2 = cross(n, px);
   float det = dot(px, r1);
@@ -205,15 +205,26 @@ ${NOISE}
 ${TOOTH}
 ${SLOPE}
 ${SHADE}
+#ifdef PEOPLED
+${AIR}
+#endif
 void main() {
   vec3 base = texture2D(colour, vUv2).rgb;
   vec3 v = normalize(cameraPosition - vP), n = normalize(gl_FrontFacing ? vN : -vN);
-  #ifdef HALL
+  #if defined(HALL) && !defined(PEOPLED)
   vec3 s = vec3(1.);
   #else
   vec3 s = shade(vP, n);
   #endif
   vec3 d = texture2D(day, vUv2).rgb, f = texture2D(fire, vUv2).rgb;
+  #if defined(PEOPLED) && defined(HALL)
+  /* where Klementyev's things will lie in 1756 the maps keep their shade: until then the stone there has the light of the air over it */
+  if (vP.y > .8 && vP.y < .9) {
+    vec2 e = abs(vP.xz - vec2(2.68, -2.40)) - vec2(.19, .43);
+    float bare = 1. - smoothstep(-.02, .06, max(e.x, e.y));
+    if (bare > 0.) { vec4 a = airAt(vP + vec3(0., .05, 0.), vec3(0., 1., 0.)); d = mix(d, sqrt(a.rgb / ${RANGE.day.toFixed(1)}), bare); f = mix(f, sqrt(vec3(1.9, .86, .30) * a.a / ${RANGE.fire.toFixed(1)}), bare); }
+  }
+  #endif
   f *= f * ${RANGE.fire.toFixed(1)} * flicker * s.x * s.z;
   /* the eye soon takes some of the red out of firelight */
   f = mix(vec3(dot(f, vec3(.45, .45, .1))), f, .74);
@@ -256,10 +267,21 @@ void main() {
   gl_FragColor = vec4(base * light * (1. - metal) + spec + base * light * metal * .18, 1.);
 }`;
 
+/* what glows of itself, by its heat in degrees: a dark red first, then orange, then nearly white */
+export const EMBER = /* glsl */ `
+vec3 ember(float t) {
+  float h = clamp((t - 500.) / 760., 0., 1.), k = h * h;
+  return vec3(1., .055 + .50 * h * h, .004 + .30 * k * k) * k * (1.1 + 5.2 * h);
+}
+`;
 /* what the hand moves, and the hand: its colour, relief and hollows from maps, its light from the air where it is */
 const LIVE = /* glsl */ `
 uniform sampler2D colour, rough, relief;
 uniform float metal, skin, lit;
+#ifdef HOT
+uniform float hot, seat;
+${EMBER}
+#endif
 #ifdef CLOTH
 varying float vFold;
 #endif
@@ -306,6 +328,10 @@ void main() {
   float seen = clamp(dot(light, vec3(.33)) * (metal > .5 ? 2.4 : 1.5) + (metal > .5 ? .30 : .0), 0., 1.) * ra.g;
   vec3 spec = around(vP, reflect(-v, n), 1.2 + r * 6.4) * F * seen;
   gl_FragColor = vec4(base * light * (1. - metal) + spec + base * light * metal * .18, 1.);
+  #ifdef HOT
+  /* clay out of the fire glows from its foot, where the coals held it */
+  gl_FragColor.rgb += ember(hot * (1. - seat * clamp(vL.y * 11., 0., 1.)) + 60. * (n3(vL * 90.) - .5)) * (.45 + .55 * ra.g);
+  #endif
 }`;
 
 /* Filings and what the fire makes of them: a small hill, grain by grain. `burnt` 0 to 1, `heat` in degrees. */
@@ -432,7 +458,7 @@ void main() {
 export const FILLS = new Set(['vitriol', 'pale']);
 
 const COAL = /* glsl */ `
-uniform float time, crust;
+uniform float time, crust, blow;
 varying vec3 vP;
 centroid varying vec3 vN;
 varying vec2 vUv2;
@@ -447,6 +473,11 @@ void main() {
   /* white ash on the coals' upper faces, black scale on the copper */
   float ash = smoothstep(.35, .85, n.y) * smoothstep(.40, .66, fbm(vP * 210.));
   c = mix(c, mix(mix(vec3(.030, .020, .016), vec3(.15, .115, .10), ash), vec3(.02, .012, .011), crust), max(ash * .7, smoothstep(.32, .12, heat)) * mix(1., .8, crust));
+  /* the forge under the bellows: the red goes over to yellow and nearly white, from the middle outwards */
+  if (blow > 0.) {
+    float b = blow * smoothstep(.34, .05, distance(vP.xz, vec2(2.98, -1.75)) - .10 * blow);
+    c = mix(c, c * 1.5 + vec3(2.6, 1.55, .72) * smoothstep(.12, .62, heat + .30 * b), b);
+  }
   gl_FragColor = vec4(c, 1.);
 }`;
 
@@ -460,8 +491,8 @@ const chance = (() => {
 })();
 export const CHANCE = { value: chance };
 
-export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.Texture) {
-  const time = { value: 0 }, flicker = { value: 1 }, pixel = { value: new T.Vector2(1, 1) }, wide = { value: .0006 };
+export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.Texture, hearth?: T.Vector3) {
+  const time = { value: 0 }, flicker = { value: 1 }, pixel = { value: new T.Vector2(1, 1) }, wide = { value: .0006 }, blow = { value: 0 };
   const probe = { value: b.probe }, coal = { value: coals };
   const balls = { value: Array.from({ length: SHADES }, () => new T.Vector4(0, 0, 0, 0)) };
   const [A, B] = b.air as [Air, Air];
@@ -486,12 +517,12 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     if (p.kind === 'solid' || p.kind === 'metal') {
       const m = p.set === 'b' ? b.b : b.a;
       return new T.ShaderMaterial({
-        vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide, defines: p.set === 'b' ? { HALL: '' } : {},
-        uniforms: { ...box(p), probe, flicker, balls: { value: balls.value }, many: { value: SHADES }, coals: coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
+        vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide, defines: { ...(p.set === 'b' ? { HALL: '' } : {}), ...(hearth ? { PEOPLED: '' } : {}) },
+        uniforms: { ...box(p), ...(hearth ? air : {}), probe, flicker, balls: { value: balls.value }, many: { value: SHADES }, coals: hearth && p.set === 'b' ? { value: hearth } : coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
       });
     }
     if (p.kind === 'fire') return new T.ShaderMaterial({
-      vertexShader: VERT, fragmentShader: COAL, side: T.DoubleSide, uniforms: { ...box(p), time, crust: { value: 0 } },
+      vertexShader: VERT, fragmentShader: COAL, side: T.DoubleSide, uniforms: { ...box(p), time, blow, crust: { value: 0 } },
     });
     if (p.kind === 'write') return new T.ShaderMaterial({
       vertexShader: VERT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
@@ -519,11 +550,11 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
   const look = { value: COPPER.matter.look.map((c) => new T.Vector3(...c)) };
   const mirror = { probe, flicker, balls, many: all, coals: coal, ...air };
   /** `mine`: the balls that tell this very thing, which must not shade it */
-  function live(p: Part, mine: T.Vector2, more: Record<string, T.IUniform> = {}, defines: Record<string, string> = {}): T.ShaderMaterial {
+  function live(p: Part, mine: T.Vector2, more: Record<string, T.IUniform> = {}, defines: Record<string, string> = {}, own: Pick<Files['own'], 'colour' | 'rough' | 'normal'> = b.own): T.ShaderMaterial {
     return new T.ShaderMaterial({
       vertexShader: VERT, fragmentShader: LIVE, side: T.DoubleSide, defines: p.item.startsWith('sleeve') && p.kind === 'solid' ? { ...defines, CLOTH: '' } : p.item === 'pan' && p.kind === 'solid' ? { ...defines, THREAD: '' } : defines,
       uniforms: { ...box(p), ...mirror, mine: { value: mine }, wide, metal: { value: p.kind === 'metal' ? 1 : 0 }, skin: { value: defines.SKIN ? 1 : 0 }, lit: { value: p.item.startsWith('sleeve') && p.kind === 'solid' ? .72 : 1 },
-        colour: { value: b.own.colour }, rough: { value: b.own.rough }, relief: { value: b.own.normal }, ...more },
+        colour: { value: own.colour }, rough: { value: own.rough }, relief: { value: own.normal }, ...more },
     });
   }
   const disc = (() => {                      // rings of a flat round, for the hills
@@ -541,5 +572,5 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     m.frustumCulled = false;
     return { mesh: m, u };
   }
-  return { material, reach, depth, live, heap, look, time, flicker, pixel, wide, balls };
+  return { material, reach, depth, live, heap, air, blow, mirror, disc, look, time, flicker, pixel, wide, balls };
 }
