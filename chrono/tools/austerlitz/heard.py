@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """tools/austerlitz/heard.py — what the man on his back hears, cut out of microphone recordings that were given away without conditions (CC0): a man's breath,
-muskets, a gun, men shouting, a body falling, dry straw. Nothing here is computed as a sound. Writes docs/audio/austerlitz/ (lying.mp3, LICENSE.txt),
+muskets, a gun, men shouting, a body falling, dry straw. Nothing here is computed as a sound. Writes docs/audio/foley/austerlitz/ (lying.mp3, LICENSE.txt),
 data/research/rights/austerlitz_sounds.json and chrono/src/austerlitz/cuts.ts, where every piece stands in the file.
 
     python3 chrono/tools/austerlitz/heard.py <folder with the recordings, named as in SOURCES>          (numpy, ffmpeg)"""
 import json, subprocess, sys
 from pathlib import Path
 import numpy as np
-SR = 48000; SRC = Path(sys.argv[1]); ROOT = Path(__file__).resolve().parents[3]; OUT = ROOT / 'docs/audio/austerlitz'
+SR = 48000; SRC = Path(sys.argv[1]); ROOT = Path(__file__).resolve().parents[3]; OUT = ROOT / 'docs/audio/foley/austerlitz'
 CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/'; USC = 'звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)'
 SOURCES = {   # name here: (archive.org item, file on it, what it is, whether it is the very thing)
     'br52': ('Red_Library_Voices_Men_1', 'R15-52-Man Breathing In and Out.flac', 'мужчина дышит', True),
@@ -104,14 +104,14 @@ def main():
     for b in BREATHS: x, i, o = breath(*b); rows.append((put(np.stack([x, x * .96])), round(len(x) / SR, 4), round(i, 3), round(o, 3)))
     y = np.concatenate(parts, 1); raw = y.T.astype('<f4').tobytes()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '128k', '-map_metadata', '-1', str(OUT / 'lying.mp3')], input=raw, check=True)
-    ts = ['/* austerlitz/cuts.ts — written by tools/austerlitz/heard.py: where each piece of docs/audio/austerlitz/lying.mp3 begins and how long it is, in seconds. */',
+    ts = ['/* austerlitz/cuts.ts — written by tools/austerlitz/heard.py: where each piece of docs/audio/foley/austerlitz/lying.mp3 begins and how long it is, in seconds. */',
           '/** the click at the head of the file, by which the page finds what the decoder has put before it */', 'export const CLICK = 0;',
           f"export const FIGHT_CUT = {{ at: {marks['fight'][0]}, long: {marks['fight'][1]} }}, STEM_CUT = {{ at: {marks['stem'][0]}, long: {marks['stem'][1]} }};",
           '/** each a whole breath of the recording: `turn` where the breath in ends, `out` where the breath out begins */', 'export const BREATH_CUTS = ['] + [f'  {{ at: {a}, long: {l}, turn: {i}, out: {o} }},' for a, l, i, o in rows] + ['] as const;', '']
     (ROOT / 'chrono/src/austerlitz/cuts.ts').write_text('\n'.join(ts))
     use = {'br52': 'дыхание', 'br30': 'дыхание', 'br42': 'дыхание', 'muskbat': 'бой', 'muskmany': 'бой', 'distcan': 'бой', 'men': 'бой', 'fall': 'удар о землю', 'straw': 'стебель'}
     (ROOT / 'data/research/rights/austerlitz_sounds.json').write_text(json.dumps({'checked': '2026-12-29', 'sounds': [{'file': k + '.flac', 'item': 'https://archive.org/details/' + i, 'name': n, 'by': USC, 'rights': CC0, 'what': w, 'thing': t, 'used': [use[k]]} for k, (i, n, w, t) in SOURCES.items()]}, ensure_ascii=False, indent=1) + '\n')
-    lic = ['Звуки сцены «Небо Аустерлица» ChronoGlobe (docs/audio/austerlitz/lying.mp3)', '', 'Все звуки записаны микрофоном и отданы без условий (CC0 1.0); права прочитаны на странице каждой записи 29 декабря 2026.', 'Нарезка, шумоочистка и громкость: chrono/tools/austerlitz/heard.py. «Замена» значит, что записан похожий предмет, а не тот самый.', '']
+    lic = ['Звуки сцены «Небо Аустерлица» ChronoGlobe (docs/audio/foley/austerlitz/lying.mp3)', '', 'Все звуки записаны микрофоном и отданы без условий (CC0 1.0); права прочитаны на странице каждой записи 29 декабря 2026.', 'Нарезка, шумоочистка и громкость: chrono/tools/austerlitz/heard.py. «Замена» значит, что записан похожий предмет, а не тот самый.', '']
     for k, (i, n, w, t) in SOURCES.items(): lic += [w, f'  {USC}', f'  https://archive.org/details/{i}  «{n}»', f'  CC0 1.0  {CC0}', f'  звучит как: {use[k]}' + ('' if t else ' (замена)'), '']
     (OUT / 'LICENSE.txt').write_text('\n'.join(lic))
     print(f'{at / SR:.1f} s, {(OUT / "lying.mp3").stat().st_size // 1024} KB, peak {abs(y).max():.2f}'); print('\n'.join(ts[3:]))

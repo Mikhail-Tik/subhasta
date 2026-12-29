@@ -55,8 +55,8 @@
   RHVoice 1.8 (О. Яковлева), «Aleksandr», «Anna», «Elena», «Irina», LGPL-2.1+; пение — WORLD (pyworld, MIT); гармонь и гул синтезированы нами.
 - **«Последний нынешний денёчек»**, Нью-Йорк, 18 мая 1922 г., Victor 73532: Library of Congress, National Jukebox; общественное достояние в США по сроку.
 - Полный текст — `docs/audio/khodynka-1896/LICENSE.txt`. Правила для следующих сцен — `chrono/SOUND.md`.
-- **Звуки сцены «Небо Аустерлица»** (`docs/audio/austerlitz/`): 9 записей с микрофона с archive.org (архив USC, оцифровка Крейга Смита), все CC0: дыхание, мушкеты, пушка, крики, падение, солома.
-  Страницы и права — `data/research/rights/austerlitz_sounds.json` и `docs/audio/austerlitz/LICENSE.txt`; нарезка — `chrono/tools/austerlitz/heard.py`.
+- **Звуки сцены «Небо Аустерлица»** (`docs/audio/foley/austerlitz/`): 9 записей с микрофона с archive.org (архив USC, оцифровка Крейга Смита), все CC0: дыхание, мушкеты, пушка, крики, падение, солома.
+  Страницы и права — `data/research/rights/austerlitz_sounds.json` и `docs/audio/foley/austerlitz/LICENSE.txt`; нарезка — `chrono/tools/austerlitz/heard.py`.
 
 ## Только для сборки и проверки (в страницу не попадают)
 

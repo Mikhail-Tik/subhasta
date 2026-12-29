@@ -73,7 +73,7 @@ function ears() {
   return {
     /** in the first touch: opens the sound, fetches it and has it ready; without it the scene goes on in silence */
     async open(): Promise<void> {
-      try { ac = new AudioContext({ latencyHint: 'interactive' }); void ac.resume(); const a = await fetch(`${base}austerlitz/lying.mp3`); if (!a.ok) throw new Error(`lying.mp3 ${a.status}`); file = await ac.decodeAudioData(await a.arrayBuffer()); skip = lead(file.getChannelData(0), file.sampleRate); }
+      try { ac = new AudioContext({ latencyHint: 'interactive' }); void ac.resume(); const a = await fetch(`${base}foley/austerlitz/lying.mp3`); if (!a.ok) throw new Error(`lying.mp3 ${a.status}`); file = await ac.decodeAudioData(await a.arrayBuffer()); skip = lead(file.getChannelData(0), file.sampleRate); }
       catch (e) { console.warn('austerlitz: no sound', e); }
     },
     begin(): void { if (ac) zero = ac.currentTime + 0.04; },

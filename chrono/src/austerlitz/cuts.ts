@@ -1,4 +1,4 @@
-/* austerlitz/cuts.ts — written by tools/austerlitz/heard.py: where each piece of docs/audio/austerlitz/lying.mp3 begins and how long it is, in seconds. */
+/* austerlitz/cuts.ts — written by tools/austerlitz/heard.py: where each piece of docs/audio/foley/austerlitz/lying.mp3 begins and how long it is, in seconds. */
 /** the click at the head of the file, by which the page finds what the decoder has put before it */
 export const CLICK = 0;
 export const FIGHT_CUT = { at: 0.22, long: 4.0 }, STEM_CUT = { at: 4.34, long: 2.6 };

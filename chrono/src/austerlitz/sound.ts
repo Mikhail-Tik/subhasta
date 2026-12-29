@@ -1,4 +1,4 @@
-/* austerlitz/sound.ts — BOARD AU-1: what he hears, and when. Every sound is a recording (docs/audio/austerlitz/lying.mp3, cut by tools/austerlitz/heard.py; rights in
+/* austerlitz/sound.ts — BOARD AU-1: what he hears, and when. Every sound is a recording (docs/audio/foley/austerlitz/lying.mp3, cut by tools/austerlitz/heard.py; rights in
    data/research/rights/austerlitz_sounds.json): muskets, a gun, men, a fall; a man's breath; dry straw. No word and no voice that speaks.
    The fight does not break off: within three seconds and a half it goes away as water comes into the ears, the high sounds first. Then there is nothing. Then he hears
    himself breathe; at twenty seconds one dry stem frees itself from under his shoulder. The rest is silence, and the places where a living voice will one day speak.

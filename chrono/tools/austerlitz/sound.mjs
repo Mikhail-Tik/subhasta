@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { RATE, tape } from '../../src/austerlitz/sound.ts';
 const [, , out, seconds, from = '0'] = process.argv;
-const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', new URL('../../../docs/audio/austerlitz/lying.mp3', import.meta.url).pathname, '-ar', String(RATE), '-ac', '2', '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
+const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', new URL('../../../docs/audio/foley/austerlitz/lying.mp3', import.meta.url).pathname, '-ar', String(RATE), '-ac', '2', '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
 const all = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)), side = (k) => Float32Array.from({ length: all.length / 2 }, (_, i) => all[2 * i + k]);
 const [l, r] = tape([side(0), side(1)], Number(from), Number(seconds)), n = l.length, b = Buffer.alloc(44 + n * 4), soft = Number(from) > 0 ? 0.4 * RATE : 0;
 b.write('RIFF', 0); b.writeUInt32LE(36 + n * 4, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(2, 22); b.writeUInt32LE(RATE, 24); b.writeUInt32LE(RATE * 4, 28); b.writeUInt16LE(4, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 4, 40);
