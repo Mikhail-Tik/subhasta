@@ -808,6 +808,9 @@ ${GROUND_NOISE}`);
     },
     dispose() {
       disposed = true;
+      // Each placed part owns its transformed arrays. The unplaced templates only
+      // save work while assembling the room and need not follow us back to the globe.
+      shapes.clear();
       skyfire?.dispose();
       group.removeFromParent();
       geometries.forEach((g) => g.dispose());
