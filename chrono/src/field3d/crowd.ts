@@ -851,7 +851,7 @@ ${BEARER_VS.start}
   bool rams = mp > 4.5 && mp < 5.5 && !off && mod(aSlot.y, max(u4.y, 1.0)) < 0.5;
   vec3 rt = vec3(0.1, 0.24, -0.06); float ra = 0.22 + 0.14 * work;
   if (rams) { lowL = lowR = false; aR = armTo(rx(vec3(0.0, 0.8, 0.0), -ra) + rt + vec3(0.02, 0.0, 0.0) - toR, 1.0, false); aL = armTo(rx(vec3(0.0, 1.02, 0.0), -ra) + rt - vec3(0.024, 0.0, 0.0) - toL, -1.0, false); }
-${BEARER_VS.hold}  /* an officer: the sword at the carry, its blade against the right shoulder; raised and pointed forward at the charge; the left
+  /* an officer: the sword at the carry, its blade against the right shoulder; raised and pointed forward at the charge; the left
      hand by the scabbard (the carriage is ours: the plates and the regulation's pages we hold do not draw it) */
   float sw = 0.36;
   if (off) {
@@ -859,7 +859,7 @@ ${BEARER_VS.hold}  /* an officer: the sword at the carry, its blade against the 
     if (run) { aR = vec3(2.05 + 0.12 * sin(ph * 6.2831853), 0.25, 0.0); sw = aR.x + aR.y - PI; } else aR = vec3(0.2, 1.25, 0.0);
     flash = 0.0;
   }
-  /* the wounded man's arm is over the shoulders of the man who leads him, that man's right arm behind his back */
+${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who leads him, that man's right arm behind his back */
   if (gLed > 0.5 && gLed < 1.5) { lowL = false; aL = armTo(vec3(-0.42, 1.47, 0.05) - toL, -1.0, false); }
   else if (gLed > 1.5 && gLed < 2.5) { lowR = true; aR = armTo(vec3(0.34, 1.05, 0.12) - toR, 1.0, true); }
   bool armL = b == ${B.upperArmL} || b == ${B.foreArmL}, armR = b == ${B.upperArmR} || b == ${B.foreArmR};
