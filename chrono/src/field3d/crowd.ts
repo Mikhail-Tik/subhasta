@@ -493,7 +493,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (onA) a.xyz += st.xyz;
   vec3 wa = onA ? onWay(u7, u0.w, n, a, u1, u4, rigid, deck) : vec3(0.0);
   if (flipA && !off) a.x = mirrored(u0.w, n, a.x, u1, u4);
-  if (!off && party > 0.5 && !onA) a.x = madeWay(u0.w, a.xy, u3.z, u1, u4, party, u9.z);
+  if (!withColours && party > 0.5 && !onA) a.x = madeWay(u0.w, a.xy, u3.z, u1, u4, party, u9.z);
   /* the passage of lines: where he goes while a way is open through his body (drill.ts gateOf(), the same reckoning) */
   vec4 gate = u3.y <= 0.0 && u6.w > 1.5 && !onA ? gateOf(u5, u6.w, a.xy, u0.w, u3.z, seed, u6.z > 3.5, u1, u4) : vec4(0.0);
   /* by his steady place: a man who sways in his rank does not change his file at the corner of a house */
@@ -528,7 +528,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     if (onB) b.xyz += sb.xyz;
     vec3 wb = onB ? onWay(u7, u3.x, n, b, u1, u4, rigid, none) : vec3(0.0);
     if (flipB && !off) b.x = mirrored(u3.x, n, b.x, u1, u4);
-    if (!off && party > 0.5 && !onB) b.x = madeWay(u3.x, b.xy, u3.z, u1, u4, party, u9.z);
+    if (!withColours && party > 0.5 && !onB) b.x = madeWay(u3.x, b.xy, u3.z, u1, u4, party, u9.z);
     if (!onB) { rb = aroundOf(u8.y, u3.x, b.xy); b.xyz += sb.xyz; b.y += rb.x; }
     gBack = mix(ra.x, rb.x, u3.y);
     vec2 pb = onB ? wb.xy - u0.xy : u5.yz + r2(b.xy, u5.x);
@@ -1845,7 +1845,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   private manAt(r: number, n: number, out: Float64Array): boolean {
     const s = this.units[r]!, p = this.poses[r]!, alive = this.alive[r]!;
     const g = this.lines[r]!;
-    const seed = Math.fround(seedOf(r, n < 0 ? 7001 + (-1 - n) : n)), lead = p.colours?.z ?? 0, party = n < 0 ? 0 : partyOf(s.colours);
+    const seed = Math.fround(seedOf(r, n < 0 ? 7001 + (-1 - n) : n)), lead = p.colours?.z ?? 0, party = -1 - n >= (s.officers ?? 0) ? 0 : partyOf(s.colours);
     const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, extrasOf(s), alive, g, lead) : slotOf(form, n, seed, alive, g));
     const a = at(p.form);
     if (!a) return false;
