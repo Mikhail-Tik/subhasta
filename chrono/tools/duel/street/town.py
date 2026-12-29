@@ -66,9 +66,15 @@ def ground(add):
     bank = np.exp(-((np.abs(X) - 3.55 - .22 * noise(Y * .5, X * 0 + np.sign(X) * 3, 21)) / .33) ** 2) * sm(-11.5, -8., Y) * sm(-.6, -2.6, Y)
     Z = Z + bank * (.17 + .13 * noise(Y * .9, X * .9, 22) + .05 * noise(Y * 3.1, X * 3.1, 23)) + d * (1 - .7 * walk) - t * .022
     # stones that come out where runners and hoofs have worn the snow away
-    row = np.floor(Y / .17)
-    cx, cy = (X / .19 + .5 * (row % 2) + .28 * noise(row * 3.7, np.floor(X / .19) * 1.3, 31)) % 1 - .5, (Y / .17) % 1 - .5
-    stone = 1 - sm(.62, 1.0, np.hypot(cx, cy) * 2.05)
+    from scipy.spatial import cKDTree
+    gx_, gy_ = np.meshgrid(np.arange(-9.4, 10.6, .185), np.arange(-19.4, 2, .165))
+    seeds = np.stack([gx_ + .09 * (np.arange(gx_.shape[0])[:, None] % 2) + rng.normal(0, .034, gx_.shape), gy_ + rng.normal(0, .030, gx_.shape)], -1).reshape(-1, 2)
+    seeds = seeds[rng.random(len(seeds)) > .05]                                      # here and there a big one took two places
+    dist, who = cKDTree(seeds).query(np.stack([X, Y], -1).reshape(-1, 2), k=2)
+    near_ = (dist[:, 1] - dist[:, 0]).reshape(X.shape)
+    who = who[:, 0].reshape(X.shape)
+    high, sunk = rng.uniform(.55, 1.25, len(seeds))[who], rng.random(len(seeds))[who] < .10
+    stone = sm(.012, .075, near_) * np.where(sunk, .25, high)
     bare = sm(.34, .62, fbm(X * .42 + 3, Y * .30, 33) + .45 * t - .1 - .5 * walk) * sm(-1.2, -3.2, Y) * (1 - bank)
     bare = np.clip(bare + .9 * sm(.22, .5, fbm(X * 1.1, Y * .7, 36)) * np.exp(-((Y + 3.0) / .8) ** 2) * (np.abs(X) < 3.6), 0, 1)
     Z = Z * (1 - bare) + bare * (.004 + .022 * stone + .008 * fbm(X * 3, Y * 3, 38))
@@ -103,8 +109,9 @@ def ground(add):
     holes(X, Y, Z, [P[i] for i in keep], [A[i] for i in keep], [S[i] for i in keep], [H[i] for i in keep], 'foot')
     dirty = np.clip(.55 * t * (.55 + .6 * fbm(X * 1.2, Y * .35, 41)) + .25 * sm(.1, .7, fbm(X * 2, Y * 2, 43)) * t, 0, 1)
     C = SNOW + (TRODDEN - SNOW) * np.clip(t + .55 * walk, 0, 1)[..., None] + (DIRT - TRODDEN) * dirty[..., None] * .75
-    pebble = np.stack([noise(np.floor(X / .19) * 2.1, row * 1.7, 50 + k) for k in range(3)], -1)
-    G = lin(0x6d6660) * (1 + .22 * pebble[..., :1] + .06 * pebble)
+    pebble = (rng.normal(0, 1, (len(seeds), 1)) * .22 + rng.normal(0, .07, (len(seeds), 3)))[who]
+    G = lin(0x6d6660) * np.clip(1 + pebble, .5, 1.6) * (1 + .12 * fbm(X * 14, Y * 14, 55))[..., None]
+    stone = np.clip(stone, 0, 1)
     C = C * (1 - (bare * stone)[..., None]) + G * (bare * stone)[..., None]
     C = C * (1 - .28 * (bare * (1 - stone))[..., None] * np.array([1, 1.05, 1.15]))
     w = Web('snow')
@@ -141,8 +148,8 @@ def ground(add):
             Z, C = Z - r * .05, C + (TRODDEN - C) * r[..., None] + (DIRT - TRODDEN) * r[..., None] * .18
         w.grid(np.stack([X, Y, Z], -1), c=C.reshape(-1, 3))
     sheet(MOIKA[1], -8.1, -30, .0, .6, .05, 71, .3, True), sheet(9.1, 60, -30, .0, .6, .05, 73, .3, True), sheet(-9.4, 10.4, -60, -18.2, .45, .040, 74, .4, True, True)
-    sheet(MOIKA[1], -8.2, -230, -28.6, 1.8, .045, 81, .5), sheet(-9.4, 10.4, -200, -59.0, 1.2, .040, 88, .4, False, True), sheet(-9.3, 230, -230, -58.6, 2.6, .045, 82, .4), sheet(9.0, 230, -60, -28.6, 1.8, .045, 83, .4), sheet(58.6, 230, -30, .0, 1.8, .045, 84, .3)
-    sheet(-230, MOIKA[0], -230, .0, 2.0, .12, 85, .0), sheet(MOIKA[0], MOIKA[1], -230, 1.4, 1.2, ICE + .05, 86, .0, True)
+    sheet(MOIKA[1], -8.2, -300, -28.6, 1.8, .045, 81, .5), sheet(-9.4, 10.4, -300, -59.0, 1.2, .040, 88, .4, False, True), sheet(-9.3, 230, -300, -58.6, 2.6, .045, 82, .4), sheet(9.0, 230, -60, -28.6, 1.8, .045, 83, .4), sheet(58.6, 230, -30, .0, 1.8, .045, 84, .3)
+    sheet(-230, MOIKA[0], -300, .0, 2.4, .12, 85, .0), sheet(MOIKA[0], MOIKA[1], -300, 1.4, 1.2, ICE + .05, 86, .0, True)
     sheet(-190, 190, 1.2, SPAN - 1.2, .8, ICE + .05, 75, .0, True)
     sheet(-190, 190, SPAN + .3, SPAN + YARD + 3, 1.0, .05, 77, .45, True), sheet(-19, 13.8, SPAN + YARD, 330, 1.6, .05, 79, .55)
     add('ground-far', w)
@@ -171,15 +178,26 @@ def ground(add):
             bits.rod((px, py, z), (px + math.cos(a) * l, py + math.sin(a) * l, z + rng.uniform(-.002, .012)), .0018, 4, c=lin(0x9c7f3e) * rng.uniform(.6, 1.2))
     add('ground-straw', bits)
     dung = Web('straw', 0x4a3a22)
-    for cx, cy in ((-2.1, -7.4), (2.1, -15.0)):
-        for _ in range(11):
-            px, py = cx + rng.normal(0, .09), cy + rng.normal(0, .12)
-            dung.ball((px, py, f(px, py) + .022), rng.uniform(.022, .036) * np.array([1, 1.1, .85]), 8, c=lin(0x4a3a22) * rng.uniform(.7, 1.3))
+    for cx, cy, n in ((-2.1, -7.4, 15), (2.1, -15.0, 11), (-1.4, -13.1, 6)):          # dropped by a horse on the move, then run over
+        for i in range(n):
+            q = i / n
+            px, py = cx + rng.normal(0, .10) + .05 * q, cy + (q - .5) * .75 + rng.normal(0, .07)
+            r = rng.uniform(.020, .040) * np.array([1, rng.uniform(.8, 1.4), rng.uniform(.45, .85)])
+            if rng.random() < .30:
+                r = r * [1.7, 1.6, .28]                                              # flattened by a runner
+            u, v = np.meshgrid(np.linspace(0, math.tau, 13), np.linspace(-1.45, 1.45, 8))
+            k = 1 + .30 * fbm(np.cos(u) * 1.7 + i * 3.1, np.sin(u) * 1.7 + v * 1.4 + cx, 44)
+            P = np.stack([np.cos(v) * np.cos(u) * r[0] * k, np.cos(v) * np.sin(u) * r[1] * k, np.sin(v) * r[2] * k], -1) @ rot(rng.uniform(0, 3)).T
+            dung.grid(P + [px, py, f(px, py) + r[2] * .55], c=lin(0x4a3a22) * rng.uniform(.6, 1.25) * [1, rng.uniform(.92, 1.05), .9])
+            for _ in range(5):
+                a = rng.uniform(0, math.pi)
+                x_, y_ = px + rng.normal(0, .06), py + rng.normal(0, .06)
+                dung.rod((x_, y_, f(x_, y_) + .005), (x_ + math.cos(a) * .04, y_ + math.sin(a) * .04, f(x_, y_) + .012), .0014, 3, c=lin(0x86703c) * rng.uniform(.6, 1.1))
     add('ground-dung', dung)
     return f
 
 
-def house(add, name, at, turn, w, d, floors, colour, trim=0xe8e4d8, roof=0x5a3f36, axes=None, ground_h=3.4, h=3.3, attic=0., arch=(), gable=False, seed=0, fine=True, portico=False):
+def house(add, name, at, turn, w, d, floors, colour, trim=0xe8e4d8, roof=0x5a3f36, axes=None, ground_h=3.4, h=3.3, attic=0., arch=(), gable=False, seed=0, fine=True, portico=False, sign=0):
     """a house of Alexander's and Nicholas's Petersburg, its face along local x (0…w) looking to -y; at: its left near corner"""
     R = rot(turn)
     at = np.array([at[0], at[1], 0.])
@@ -225,7 +243,12 @@ def house(add, name, at, turn, w, d, floors, colour, trim=0xe8e4d8, roof=0x5a3f3
                     b(white, (a0, .185, t1 - wh * rng.uniform(.2, .7)), (a1, .199, t1), lin(rng.choice((0xd9d2bd, 0x8f9d86, 0xb98f6d))))
                 elif q < .56:
                     b(white, (a0 - .55, -.03, t0), (a0 - .02, .0, t1), lin(0x5d6b58)), b(white, (a1 + .02, -.03, t0), (a1 + .55, .0, t1), lin(0x5d6b58))
+                if fine and f == 1 and floors > 2 and i % 2 == 0 and side == 0:      # every other window of the best floor under a little gable
+                    m_ = (a0 + a1) / 2
+                    for q_ in range(5):
+                        b(white, (m_ - .72 + q_ * .144, -.14, t1 + .26 + q_ * .055), (m_ + .72 - q_ * .144, .05, t1 + .26 + (q_ + 1) * .055))
                 if fine:
+                    b(white, ((a0 + a1) / 2 - .09, -.05, t1 - .02), ((a0 + a1) / 2 + .09, .05, t1 + .20))
                     fr = lin(0xd8d3c4)
                     for u in (a0, a1 - .07, (a0 + a1) / 2 - .025):
                         b(white, (u, .13, t0), (u + (.07 if u != (a0 + a1) / 2 - .025 else .05), .20, t1), fr)
@@ -237,13 +260,54 @@ def house(add, name, at, turn, w, d, floors, colour, trim=0xe8e4d8, roof=0x5a3f3
                         b(white, (a0 - .16, -.16, t1 + .16), (a1 + .16, .05, t1 + .26)), b(snow, (a0 - .14, -.15, t1 + .26), (a1 + .14, .05, t1 + .32))
         b(white, (-.05, -.06, ground_h - .16), (L + .05, .02, ground_h - .02)) if floors > 1 else None
         b(wall, (0, -.05, 0), (L, .0, .62), lin(0x8e867c))
+        if fine:
+            for z in np.arange(.95, ground_h - .3, .42):                            # the ground floor laid in courses
+                b(white, (0, -.018, z), (L, .006, z + .34), lin(colour) * 1.04) if False else b(wall, (0, -.004, z), (L, .012, z + .035), lin(colour) * .52)
+            for x in (0, L - .5):                                                   # corner stones
+                for k_, z in enumerate(np.arange(.62, H - .5, .46)):
+                    b(white, (x if x else 0, -.045, z), (x + (.5 if k_ % 2 else .34) if x == 0 else L, .02, z + .42)) if x == 0 else b(white, (L - (.5 if k_ % 2 else .34), -.045, z), (L, .02, z + .42))
+            for i in range(int(L / .42)):                                           # teeth under the cornice
+                b(white, (i * .42 + .1, -.20, H - .02), (i * .42 + .30, .0, H + .10))
         for z, o_ in ((H - .16, .10), (H, .24), (H + .12, .40)):
             b(white, (-o_, -o_, z), (L + o_, .05, z + .13))
-        for x in np.linspace(.3, L - .3, max(2, int(L / 9) + 1)):                   # spouts
+        for x in np.linspace(.3, L - .3, 2 if portico and side == 0 else max(2, int(L / 9) + 1)):                   # spouts
             e = at + R @ (o + S @ np.array([x, -.12, 0]))
             iron.tube([e + [0, 0, H - .05], e + [0, 0, .35]], .055, 7)
             iron.tube([e + [0, 0, .35], e + (R @ S) @ np.array([0, -.22, .12])], .06, 7)
     b = lambda web, lo, hi, col=None: web.box(lo, hi, col, R=R, at=at)
+    if portico:                                                                     # four pilasters and a gable in the middle of the face
+        c0 = (n // 2 - 1) * cell - .0
+        for i in range(4):
+            x = c0 + i * cell
+            b(white, (x - .24, -.16, ground_h), (x + .24, .02, H - .1)), b(white, (x - .32, -.22, ground_h), (x + .32, .02, ground_h + .22)), b(white, (x - .32, -.22, H - .42), (x + .32, .02, H - .1))
+        a_, b_, t_ = (c0 - .6, H + .25), (c0 + 3 * cell + .6, H + .25), (c0 + 1.5 * cell, H + 2.0)
+        for y0_, k_ in ((-.22, .82), (-.36, 1.)):                                    # its field, and the frame that stands out round it
+            g = lambda q: np.array([(t_[0] + (q[0] - t_[0]) * k_, y_, H + .25 + (q[1] - H - .25) * k_) for y_ in (y0_, .6)])
+            A_, B_, C_ = g(a_), g(b_), g(t_)
+            (wall if k_ < 1 else white).add(np.concatenate([A_, B_, C_]) @ R.T + at, [[0, 2, 4, 4], [0, 1, 5, 4], [3, 2, 4, 5]] if k_ < 1 else [[0, 1, 5, 4], [3, 2, 4, 5], [1, 0, 2, 3]])
+        for u_, v_ in ((a_, t_), (t_, b_), (a_, b_)):
+            white.tube(np.array([(u_[0], -.36, u_[1]), (v_[0], -.36, v_[1])]) @ R.T + at, .13, 6)
+        snow.tube(np.array([(a_[0], -.1, a_[1] + .16), (t_[0], -.1, t_[1] + .16), (b_[0], -.1, b_[1] + .16)]) @ R.T + at, [.10, .16, .10], 7)
+    for i in arch if fine else ():                                                  # a porch: steps, an iron roof on brackets, a lamp
+        m_ = (i + .5) * cell
+        for k_ in range(2):
+            b(white, (m_ - 1.5 + .12 * k_, -1.1 + .4 * k_, 0), (m_ + 1.5 - .12 * k_, 0, .14 * (k_ + 1)), lin(0x9a8f86))
+        b(tin, (m_ - 1.75, -1.35, ground_h - .02), (m_ + 1.75, .0, ground_h + .05)), b(snow, (m_ - 1.72, -1.32, ground_h + .05), (m_ + 1.72, -.02, ground_h + .15))
+        for sx in (-1, 1):
+            P_ = np.array([(m_ + sx * 1.6, 0, ground_h - .9), (m_ + sx * 1.6, -.5, ground_h - .35), (m_ + sx * 1.6, -1.2, ground_h - .04)])
+            iron.tube(P_ @ R.T + at, .028, 6)
+    if sign:                                                                        # a baker lives here: a gilt pretzel, as bakers hung it, and a board under the window
+        x, z = (sign + .5) * cell - cell / 2, ground_h - .55
+        gold = Web('gilt', 0xc08a30)
+        t_ = np.linspace(0, math.tau, 60)
+        P_ = np.stack([x + .30 * np.sin(t_) * (1 + .0 * t_), np.full(60, -.75), z - .42 + .30 * np.cos(t_)], 1)
+        gold.tube(P_ @ R.T + at, .045, 8, True)
+        for sx in (-1, 1):
+            q_ = np.array([(x + sx * .27, -.75, z - .30), (x + sx * .02, -.71, z - .50), (x - sx * .16, -.75, z - .67)])
+            gold.tube(q_ @ R.T + at, .038, 8)
+        iron.tube(np.array([(x, 0, z + .12), (x, -.75, z + .12), (x, -.75, z - .12)]) @ R.T + at, .018, 6)
+        b(white, (x - 1.25, -.06, ground_h - .52), (x + 1.25 - .0, -.01, ground_h - .20), lin(0x2f4a3c))
+        add(f'house-{name}-sign', gold)
     b(wall, (.31, .31, 0), (w - .31, d - .31, H))
     e, rise = .42, min(w, d) * .24
     ridge = [(d / 2 + .0, d / 2), (w - d / 2, d / 2)] if w > d else [(w / 2, w / 2), (w / 2, d - w / 2)]
@@ -319,8 +383,8 @@ def build(add):
     Y0 = SPAN + YARD
     house(add, 'salt', (-19 - 62, Y0), 0, 62, 17, 2, 0xd8b45f, ground_h=3.2, h=2.9, axes=23, seed=1, arch=(6, 17))        # the Salt Town's stores: long, low, yellow
     house(add, 'salt-b', (-19, Y0 + 17), math.pi / 2, 74, 16, 2, 0xd2ae5c, ground_h=3.2, h=2.9, axes=27, seed=2)
-    house(add, 'blue', (13.8, Y0), 0, 21, 14, 3, 0xa9b9bd, axes=7, seed=3, arch=(3,))
-    house(add, 'yellow', (36.5, Y0 + .4), 0, 24, 13, 2, 0xd9c07a, axes=8, seed=4, arch=(1,))
+    house(add, 'blue', (13.8, Y0), 0, 21, 14, 3, 0xa9b9bd, axes=7, seed=3, arch=(3,), portico=True)
+    house(add, 'yellow', (36.5, Y0 + .4), 0, 24, 13, 2, 0xd9c07a, axes=8, seed=4, arch=(5,), sign=2)
     house(add, 'grey', (62.5, Y0), 0, 30, 14, 3, 0xc7bba4, axes=10, seed=5, arch=(4,))
     k = Y0 + 14
     for i, (w, fl, c) in enumerate(((22, 3, 0xcdbb93), (17, 2, 0xc99f8a), (26, 3, 0xd6cdb4), (20, 3, 0xb9b89a), (30, 3, 0xd3bd85))):

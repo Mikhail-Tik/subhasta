@@ -82,19 +82,35 @@ def west(add, house, moika, ICE):
     bark, high = Web('wood', 0x3a332c), Web('snow', 0xdfe4ec)
     rng = np.random.default_rng(1704)
     k = 0
-    for i, x in enumerate(np.arange(-70, -150, -8.5)):
-        for j, y in enumerate(np.arange(-6, -112, -9.)):
-            if rng.random() < .16 + .02 * j:
+    for i, x in enumerate(np.arange(-68, -150, -6.2)):
+        for j, y in enumerate(np.arange(-5, -118, -6.8)):
+            if rng.random() < .13:
                 continue
             far = math.hypot(x, y)
-            lime(bark, high, (x + rng.normal(0, .8), y + rng.normal(0, .9)), rng.uniform(14, 21), 1000 + k, 3)
+            lime(bark, high, (x + rng.normal(0, .8), y + rng.normal(0, .9)), rng.uniform(14, 22), 1000 + k, 3 if far < 84 else 2)
             k += 1
     for x, y, h in ((-14.5, -9.5, 9.5), (-24, -11.2, 11), (-35.5, -10.3, 8.2)):       # a few by the road, younger
         lime(bark, high, (x, y), h, int(-x * 10), 4)
-    for i in range(74):                                                             # the gardens to the west and before the castle
-        a = rng.uniform(0, 1)
-        x, y = (rng.uniform(-40, 62), rng.uniform(-170, -88)) if i < 44 else (rng.uniform(62, 128), rng.uniform(-96, -14))
-        lime(bark, high, (x, y), rng.uniform(10, 18), 3000 + i, 3)
+    # south of the road the garden of the Mikhailovsky palace, behind it and before the castle: closed ranks, so that no bare field shows between them
+    n = 0
+    for x in np.arange(17.5, 150, 6.6):
+        for y in np.arange(-33, -186, -8.2):
+            if rng.random() < .22 or (x > 118 and y > -128):
+                continue
+            far = math.hypot(x, y)
+            lime(bark, high, (x + rng.normal(0, 1.4), y + rng.normal(0, 1.7)), rng.uniform(11, 20), 3000 + n, 3 if far < 62 else 2)
+            n += 1
+    for i in range(34):                                                             # single trees by the road and before the castle
+        x, y = (rng.uniform(44, 122), rng.uniform(-32, -12)) if i < 24 else (rng.uniform(-40, -14), rng.uniform(-190, -40))
+        lime(bark, high, (x, y), rng.uniform(9, 16), 4000 + i, 3 if math.hypot(x, y) < 60 else 2)
+    fence = Web('iron', 0x1c2226)                                                   # its railing along the road
+    for i, y in enumerate(np.arange(-28, -188, -6.)):
+        fence.box((13.8, y - .2, 0), (14.2, y + .2, 2.1), c=0x8d8078), cap(white, 13.75, 14.25, y - .25, y + .25, 2.1, .14, seed=i, cell=.12)
+        for z in (.35, 1.75):
+            fence.rod((14, y, z), (14, y - 6, z), .022, 4)
+        for j in range(1, 20):
+            fence.rod((14, y - j * .3, .2), (14, y - j * .3, 1.95), .013, 3)
+    add('quay-garden-rail', fence)
     # the road to the Field of Mars: low posts on both sides, lamps, heaps of shovelled snow
     post = Web('wood', 0x55504a)
     for sx in (-1, 1):
@@ -119,8 +135,11 @@ def west(add, house, moika, ICE):
     spire = Web('gilt', 0xb8842c)
     wall.lathe((190, -78, 0), [(4.5, 18), (4.5, 27), (3, 28)], 8), spire.lathe((190, -78, 0), [(3.1, 28), (1.6, 32), (.6, 38), (.12, 49), (0, 50)], 8)
     add('house-castle-tower', wall), add('house-castle-spire', spire)
-    for i, (x, w, fl, c) in enumerate(((-38, 34, 3, 0xcfc09d), (-2, 40, 3, 0xc9b48c), (41, 30, 2, 0xd7c7a0))):                         # what closes the view to the west
-        house(add, f'west{i}', (x + w, -205), math.pi, w, 14, fl, c, seed=70 + i, fine=False)
-    for n, w in (('quay-moika-iron', iron), ('ground-moika', stone), ('quay-moika-snow', white), ('quay-moika-gilt', gilt), ('trees-bark', bark), ('trees-snow', high)):
-        add(n, w)
-    print('limes', k, bark.n, high.n)
+    # what closes the view: across the Field of Mars the long barracks of the Pavlovsky regiment (V. Stasov, 1817-19), roofs over the garden to the north and west
+    house(add, 'barracks', (62, -262), math.pi, 118, 18, 3, 0xd8b667, axes=39, ground_h=4.2, h=4.2, attic=1.2, seed=70, fine=False, portico=True)
+    for i, (x, y, w, fl, c, t) in enumerate(((-66, -222, 44, 3, 0xcfc09d, math.pi), (-112, -176, 40, 3, 0xc9b48c, math.pi - .5), (-160, -112, 46, 4, 0xbfb8a6, math.pi / 2), (-168, -56, 44, 3, 0xd7c7a0, math.pi / 2), (-172, -4, 40, 3, 0xc9a98d, math.pi / 2),
+                                             (112, -238, 40, 3, 0xd3c39b, math.pi), (160, -214, 40, 3, 0xc7b092, math.pi))):
+        house(add, f'west{i}', (x, y), t, w, 14, fl, c, seed=80 + i, fine=False)
+    for name_, w in (('quay-moika-iron', iron), ('ground-moika', stone), ('quay-moika-snow', white), ('quay-moika-gilt', gilt), ('trees-bark', bark), ('trees-snow', high)):
+        add(name_, w)
+    print('limes', k + n + 34, bark.n, high.n)

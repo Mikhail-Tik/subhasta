@@ -4,7 +4,12 @@ import type { Files } from './load';
 
 /** how the horse lives: 1 goes with its head, -1 with its tail, in place of a skeleton; its pivot is where the neck leaves the breast */
 export const MOVED = /* glsl */ `
+  uniform vec3 gait;                                                      /* x: 0 a thing of the place, 1 one who walks, 2 a bird; y: his step in radians; z: how wide */
   vec3 moved(vec3 p, float w) {
+    if (gait.x > .5) {
+      if (gait.x < 1.5) { p.y += .018 * abs(cos(gait.y)) * step(.02, gait.z); float a = gait.z * sin(gait.y + (w > 0. ? 0. : 3.14159)) * abs(w); vec2 q = p.zy - vec2(0., .88); q = mat2(cos(a), -sin(a), sin(a), cos(a)) * q; if (abs(w) > .004) { p.z = q.x; p.y = q.y + .88 + max(0., -a) * .10; } p.x += .012 * sin(gait.y) * step(.02, gait.z); return p; }
+      float a = gait.z * sin(gait.y) * abs(w); p.y += sin(a) * abs(p.x); p.x *= mix(1., cos(a), abs(w)); return p;
+    }
     if (abs(w) < .004) return p;
     if (w > 0.) {
       const vec3 at = vec3(1.53, 1.30, 4.72);
@@ -53,7 +58,7 @@ export const SUNLIGHT = new T.Vector3(1, .80, .58).multiplyScalar(4.6 / Math.PI)
 
 export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
   const noise = grain();
-  const uniforms: Record<string, T.IUniform> = { ...shade.uniforms, time, sky: { value: f.sky }, skyTop: { value: f.place.sky.range }, sun: { value: new T.Vector3(...(f.place.sun as [number, number, number])) }, top: { value: f.place.light }, noise: { value: noise }, beam: { value: SUNLIGHT } };
+  const uniforms: Record<string, T.IUniform> = { ...shade.uniforms, time, gait: { value: new T.Vector3() }, sky: { value: f.sky }, skyTop: { value: f.place.sky.range }, sun: { value: new T.Vector3(...(f.place.sun as [number, number, number])) }, top: { value: f.place.light }, noise: { value: noise }, beam: { value: SUNLIGHT } };
   const vertexShader = /* glsl */ `
     attribute float kind; attribute vec4 facing, tint, lit; uniform float time;
     varying vec3 P, N, C, L, R; flat varying int K;
@@ -91,6 +96,10 @@ export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
         vec2 lay = vec2(R.z + R.y * .55, R.y * 1.0 - R.z * .35 + R.x * .6); float hair1 = texture2D(noise, lay * vec2(1.6, 26.) + h.r * .12).a, hair2 = texture2D(noise, lay * vec2(.7, 9.) + .3).b;
         c = mix(vec3(dot(c, vec3(.4, .45, .15))), c, .74) * (.60 + .50 * hair1 * mix(.5, 1., near) + .34 * hair2); n = normalize(n + (hair1 - .5) * vec3(.0, .34, .12) * near + (h.b - .5) * .22 * near);
       }
+      if (K == 5) {                                                                                  /* what weather does to stucco: damp at the foot, runs under ledges, patches of a later wash */
+        float along = R.x + R.z, foot = exp(-max(R.y, 0.) * .9), run = texture2D(noise, vec2(along * .23, R.y * .012)).g, patch1 = texture2D(noise, vec2(along * .021, R.y * .034)).r;
+        c *= 1. - .30 * foot * (.4 + 1.1 * h.r) - .17 * smoothstep(.50, .78, run) - .16 * smoothstep(.54, .62, patch1); c = mix(c, vec3(dot(c, vec3(.33))) * vec3(.96, .98, 1.02), .22 * foot);
+      }
       if (bump > 0.) {
         vec3 t1 = normalize(abs(n.y) < .9 ? cross(n, vec3(0., 1., 0.)) : cross(n, vec3(1., 0., 0.))), t2 = cross(n, t1); float e = .010 / scale;
         vec3 q = R * scale * 5.3 + .37; float h0 = h.b, h1 = tri(q + t1 * e * scale * 5.3, w).b, h2 = tri(q + t2 * e * scale * 5.3, w).b;
@@ -119,7 +128,8 @@ export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
     ${HEAD}
     void main() { vec3 n = normalize(N), v = normalize(cameraPosition - P); if (dot(n, v) < 0.) n = -n; vec3 r = reflect(-v, n); float f = .06 + .94 * pow(1. - max(dot(n, v), 0.), 5.);
       float s = ggx(max(dot(n, normalize(v + sun)), 0.), .02) * .05; gl_FragColor = vec4(heaven(vec3(r.x, abs(r.y), r.z), 1.) + beam * s, clamp(f + .10 + s, 0., 1.)); }` });
-  return { solid, glass, uniforms, noise };
+  const going = (gait: T.Vector3): T.ShaderMaterial => { const m = solid.clone(); m.uniforms = { ...uniforms, gait: { value: gait } }; return m; };
+  return { solid, glass, uniforms, noise, going };
 }
 
 export function dome(uniforms: Record<string, T.IUniform>): T.Mesh {

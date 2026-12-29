@@ -42,8 +42,8 @@ function puffs(u: U, rows: { at: number[]; own: number[]; big: number[]; count: 
 export function airs(u: U, breathing: { at: number[]; out: number[]; beat: number; off: number; size?: number }[], chimneys: number[][], mine: T.IUniform<T.Vector3>, carry: T.IUniform<T.Matrix4>): T.Mesh {
   return puffs(u, [
     ...breathing.map((b) => ({ at: b.at, own: [b.beat, b.off, b.out[0]!, b.out[1]!], big: [.10 * (b.size ?? 1), b.size ?? 1, 1.4, .045], count: 22 })),
-    ...chimneys.map((c, i) => ({ at: c, own: [1, i * 3.7, 0, 0], big: [1.0 + .3 * Math.sin(i * 5), 1, 15 + 3 * Math.sin(i * 2.3), .16 + .08 * Math.sin(i * 7.1)], count: 24 })),
-    { at: [0, -.085, -.10], own: [-1, 0, 0, 0], big: [.13, 1, 1.6, .07], count: 26 },
+    ...chimneys.map((c, i) => ({ at: c, own: [1, i * 3.7, 0, 0], big: [1.35 + .35 * Math.sin(i * 5), 1, 17 + 3 * Math.sin(i * 2.3), .62 + .2 * Math.sin(i * 7.1)], count: 40 })),
+    { at: [0, -.085, -.10], own: [-1, 0, 0, 0], big: [.10, 1, 1.15, .045], count: 26 },
   ], mine, carry);
 }
 

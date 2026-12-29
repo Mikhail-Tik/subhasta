@@ -41,6 +41,12 @@ def normals(V, F):
 
 bpy.ops.wm.open_mainfile(filepath=f'{W}/street.blend')
 things = [o for o in bpy.data.objects if o.type == 'MESH']
+def me_tint(o):
+    c = np.empty(len(o.data.vertices) * 4, 'f4')
+    o.data.color_attributes['tint'].data.foreach_get('color', c)
+    return c.reshape(-1, 4)[:, :3].astype(float)
+
+
 strand = lambda o: o.name.startswith('pushkin-') and 'eye' not in o.name
 
 if what == 'light':
@@ -134,12 +140,16 @@ elif what == 'pack':
             Q = L[n].astype(float)
         else:
             Q = None
-        if n.startswith(('house', 'church')) and Q is not None:                     # corners buried in the next wall saw no sky: they take from their own side
+        if n.startswith(('house', 'church')) and Q is not None:                     # corners buried in the next wall saw no sky: each takes the middle of its neighbours that look the same way
+            T0_ = np.maximum(C0 := np.asarray(me_tint(o)), .02)
+            E = Q / T0_
             key = np.round(N * 2).astype(int) @ np.array([25, 5, 1])
             for k in np.unique(key):
-                w = key == k
-                md = np.median(Q[w], 0)
-                Q[w] = np.maximum(Q[w], md * .55)
+                w = np.where(key == k)[0]
+                kk = min(40, len(w))
+                ix = cKDTree(V[w] * [1, 1, 1.6]).query(V[w] * [1, 1, 1.6], k=kk)[1].reshape(len(w), -1)
+                E[w] = np.quantile(E[w][ix], .62, axis=1)
+            Q = E * T0_
         if strand(o):                                                               # every third hair, a little wider: he sits still and is not for long
             from scipy.sparse import coo_matrix
             from scipy.sparse.csgraph import connected_components
@@ -176,6 +186,19 @@ elif what == 'pack':
     if ax.OWN_BACK:
         V = V * [-1, -1, 1]
     sets['me'] = dict(V=[V], F=[F], N=[normals(V, F)], C=[C], K=[np.full(len(V), 6)], Q=[np.full((len(V), 3), .1)], n=len(V))
+    import passers
+    for name, webs in passers.all_of(W).items():
+        d = [w.data() for w in webs]
+        V, C = np.concatenate([q[0] for q in d]), np.concatenate([q[2] for q in d])
+        K = np.concatenate([np.full(len(q[0]), MATS.index(w.mat)) for w, q in zip(webs, d)])
+        F, m = [], 0
+        for q in d:
+            f_ = q[1]
+            F.append(np.concatenate([f_[:, [0, 1, 2]], f_[:, [0, 2, 3]][f_[:, 2] != f_[:, 3]]]) + m)
+            m += len(q[0])
+        F = np.concatenate(F)
+        N = normals(V, F)
+        sets['go-' + name] = dict(V=[V], F=[F], N=[N], C=[C], K=[K], Q=[np.array([.17, .23, .33]) * (.8 + .3 * N[:, 2:])], n=len(V), w=passers.swings(name, V))
     buf, at, parts = [], 0, []
     def put(a):
         global at
@@ -195,7 +218,7 @@ elif what == 'pack':
         q[:, 3] = K
         n = np.zeros((len(P), 4), 'i1')
         n[:, :3] = np.round(page(N) * 127)
-        n[:, 3] = np.round(np.clip(ax.moves(g, V, K), -1, 1) * 127)
+        n[:, 3] = np.round(np.clip(s.get('w', ax.moves(g, V, K)), -1, 1) * 127)
         c = np.zeros((len(P), 4), 'u1')
         c[:, :3] = np.round(np.clip(C, 0, 1) ** (1 / 2.4) * 255)
         l = np.zeros((len(P), 4), 'u1')
