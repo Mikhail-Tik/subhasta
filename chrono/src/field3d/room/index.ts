@@ -586,7 +586,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const showCard = (who: Figure, sources: boolean): void => {
     mute.clear();
     const a = asking(data.id, who.id, () => showCard(who, sources));
-    ui.showFigure(mounted ? mountedFigure(who) : who, heedOf(who), a ? { ...a, reply: '', question: null, ...(sources ? { report: null, rumours: [], left: '' } : {}) } : null);
+    ui.showFigure(who, heedOf(who), a ? { ...a, reply: '', question: null, ...(sources ? { report: null, rumours: [], left: '' } : {}) } : null);
     if(sources)arrivalShot?.trip?.sources();
     dirty = true;
   };
@@ -632,10 +632,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     deskWith = who;
     deskView();
   };
-  const showWho = (who: Figure): void => {
+  const showWho = (person: Figure): void => {
+    const who = mounted ? mountedFigure(person) : person;
     if (asking(data.id, who.id, () => undefined)) { ui.hideFigure(); talkWith = who; left.delete(who.id); talkView(); return; }
     endTalk();
-    ui.showFigure(mounted ? mountedFigure(who) : who, heedOf(who), null);
+    ui.showFigure(who, heedOf(who), null);
     dirty = true;
   };
   const ui = roomUi(host, data, signal, {
