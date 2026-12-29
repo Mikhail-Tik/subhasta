@@ -108,7 +108,7 @@ type P = { x: number; z: number };
 /** a run of street; `open`: it ends among the grass, not at another road, and is not cut off there by a ruler (works.ts `buildRoads`) */
 export type Street = P[] & { open?: true };
 export interface Settled {
-  lots: { x: number; z: number; yaw: number; seed: number; stone?: { l: number; w: number; h: number }; /** L-118: a suburb's yard with a garden behind it (`garden`) and a stack of firewood by its side */ garden?: boolean; stack?: boolean }[];
+  lots: { x: number; z: number; yaw: number; seed: number; stone?: { l: number; w: number; h: number }; /** L-118: a suburb's yard with a garden behind it (`garden`) and a stack of firewood by its side */ garden?: boolean; stack?: boolean; /** L-122: the street it stands on */ street?: readonly P[] }[];
   wells: { x: number; z: number; yaw: number }[];
   /** the street's runs, up to the churchyard and on from it */
   streets: Street[];
@@ -215,6 +215,7 @@ export function settle(v: Village, height: Height): Settled {
   const end = half + gap + 22;
   /* the road through it is its street: no other is drawn */
   if (v.houses && !way) for (const [a, b] of v.church ? [[-end, -32], [32, end]] : [[-end, end]]) { const n = Math.ceil((b! - a!) / 12); const run: Street = Array.from({ length: n + 1 }, (_, i) => on(a! + ((b! - a!) * i) / n, Math.sin(i * 1.7 + v.x) * 0.7)); run.open = true; out.streets.push(run); }
+  for (const q of out.lots) { const near = (l: readonly P[]): number => l.reduce((m, p) => Math.min(m, Math.hypot(p.x - q.x, p.z - q.z)), Infinity), own_ = [...out.streets].sort((a, b) => near(a) - near(b))[0] ?? v.road; if (own_) q.street = own_; }
   if (v.church) out.shells.push({ pts: [{ x: v.x - 21, z: v.z }, { x: v.x + 11, z: v.z }], half: [8, 8] });
   if (v.church) out.yards.push(block(v.x - 5.5, v.z, 0, 25, 17.5));
   return out;
@@ -247,6 +248,8 @@ export function layOut(vs: readonly Village[], height: Height, roads: readonly {
 /** the stack of split wood in a suburb's yard, in the lot's frame: from `a`, `b` along the yard, its lengths of a metre */
 const stackOf = (seed: number): { a: number; b: number; n: number } => { const p = lotPlan(seed); return { a: p.L + 1.6 + rnd(seed, 120.5) * 4.5, b: p.far - 1 - rnd(seed, 121.5) * 1.1, n: 3 + Math.floor(rnd(seed, 122.5) * 3) }; };
 
+/** L-122: whose yard gate stands open, its leaf swung in (ours) */
+const OPEN = 0.42, opened = (seed: number): boolean => rnd(seed, 123.5) < OPEN;
 /** The measures of a lot by its own number, m: the izba's length and half-breadth, where the yard ends and its half-breadth, the gate, the far fence, the garden's end. */
 export function lotPlan(seed: number): { L: number; w: number; e: number; deep: number; yw: number; gate: number; far: number; back: number } {
   const r = (n: number): number => rnd(seed, n + 0.5), L = 6.4 + r(1) * 1.6, w = 2.7 + r(2) * 0.4, deep = L + 3 + 8.5 + r(6) * 2;
@@ -254,10 +257,10 @@ export function lotPlan(seed: number): { L: number; w: number; e: number; deep: 
 }
 /** L-118: what of a lot stands in a man's way or gives him cover, in the lot's own frame (a: away from the street, b: to its right), as lot() builds it:
  *  walls a ball does not pass and nobody sees over, and what a man fires over (fences, stacks of firewood, a cart). */
-export function shelterOf(q: { x: number; z: number; yaw: number; seed: number; stone?: { l: number; w: number }; garden?: boolean; stack?: boolean }, garden = q.garden === true): House {
+export function shelterOf(q: { x: number; z: number; yaw: number; seed: number; stone?: { l: number; w: number }; garden?: boolean; stack?: boolean; street?: readonly P[] }, garden = q.garden === true): House {
   if (q.stone) return { x: q.x, z: q.z, yaw: q.yaw, walls: [[-q.stone.l / 2, q.stone.l / 2, -q.stone.w / 2, q.stone.w / 2]], rails: [] };
   const r = (n: number): number => rnd(q.seed, n + 0.5), { L, w, e, deep, yw, gate, far, back } = lotPlan(q.seed);
-  const walls: House['walls'] = [[-0.46, e, -w - 0.42, w], [L + 0.4, L + 2.4, w, w + 1.95], [e, deep, -yw, yw], [0.2, 0.6, gate - 0.2, gate + 2.9]], rails: House['rails'] = [[0.4, gate + 2.9, 0.4, far]];
+  const walls: House['walls'] = [[-0.46, e, -w - 0.42, w], [L + 0.4, L + 2.4, w, w + 1.95], [e, deep, -yw, yw], opened(q.seed) ? [0.2, 2.9, gate - 0.2, gate + 0.3] : [0.2, 0.6, gate - 0.2, gate + 2.9]], rails: House['rails'] = [[0.4, gate + 2.9, 0.4, far]];
   if (r(44) < 0.8) { const a0 = e + 0.5 + r(45) * 1.5; rails.push([a0, -yw - 0.3, a0 + 3 + Math.floor(r(46) * 3), -yw - 0.3]); }
   if (r(64) >= 0.38 && r(64) < 0.68) { const a = -2.1 - r(105) * 0.5, b = gate + 4.6 + r(106), t = Math.PI / 2 + (r(107) - 0.5) * 0.5; rails.push([a - Math.cos(t) * 1.3, b - Math.sin(t) * 1.3, a + Math.cos(t) * 1.2, b + Math.sin(t) * 1.2]); }
   if (q.stack) { const k = stackOf(q.seed); rails.push([k.a, k.b, k.a + k.n * 1.02, k.b]); }
@@ -265,7 +268,7 @@ export function shelterOf(q: { x: number; z: number; yaw: number; seed: number; 
     rails.push([0.4, far, back, far], [deep - 0.5, -yw - 0.4, back, -yw - 0.4], [back, -yw - 0.4, back, far]); walls.push([back - 6.9, back - 2.2, far - 6, far - 2]);
     if (r(15) > 0.4) { const a = deep + 3 + r(16) * 3; walls.push([a - 1.5, a + 1.5, far - 3.9, far - 0.9]); }
   }
-  return { x: q.x, z: q.z, yaw: q.yaw, walls, rails };
+  return { x: q.x, z: q.z, yaw: q.yaw, walls, rails, ...(opened(q.seed) ? { home: [[-2.6, gate + 1.5], [0.4, gate + 1.5], [3.2, gate + 1.3], [L + 1.4, w + 2.3], [L + 1.4, w + 0.1]] as const } : {}), ...(q.street ? { street: q.street } : {}) };
 }
 
 /** One peasant's lot. (x, z): the middle of the izba's front; `yaw`: away from the street; `seed`: the lot's own number. */
@@ -372,7 +375,9 @@ export function lot(m: Faces, height: Height, x: number, z: number, yaw: number,
     }
   };
   for (const b of [gate, gate + 2.7]) { const p = on(0.4, b); new Frame(m, p[0], p[2], yaw, p[1]).box(-0.14, 0.14, -0.14, 0.14, -0.3, 2.7, tone(PLANK, 0.8), 1); }
-  { const p = on(0.4, gate + 1.35), g = new Frame(m, p[0], p[2], yaw, p[1]); g.box(-0.05, 0.05, -1.2, 1.2, 0.15, 2.05, tone(PLANK, 0.9), 1); g.box(-0.16, 0.16, -1.65, 1.65, 2.45, 2.62, TRIM, 1); g.box(-0.42, 0.42, -1.75, 1.75, 2.62, 2.72, tone(PLANK, 0.7), 1); }
+  /* the leaf is shut, or it has been swung into the yard (L-122) */
+  if (opened(seed)) { const p = on(0.4, gate + 0.17); new Frame(m, p[0], p[2], yaw + 0.02 + 0.12 * r(124), p[1]).box(0.04, 2.44, -0.05, 0.05, 0.15, 2.05, tone(PLANK, 0.9), 1); }
+  { const p = on(0.4, gate + 1.35), g = new Frame(m, p[0], p[2], yaw, p[1]); if (!opened(seed)) g.box(-0.05, 0.05, -1.2, 1.2, 0.15, 2.05, tone(PLANK, 0.9), 1); g.box(-0.16, 0.16, -1.65, 1.65, 2.45, 2.62, TRIM, 1); g.box(-0.42, 0.42, -1.75, 1.75, 2.62, 2.72, tone(PLANK, 0.7), 1); }
   run([[0.4, gate + 2.7], [0.4, far]], 1.35, tone(PLANK, 0.85), 2.2);
   things();
   /* L-118: a stack of split wood by the side of the yard, breast-high, a stake at either end */

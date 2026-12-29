@@ -32,6 +32,7 @@ import { B, BEARD, BEARDED, MOUSTACHE, OWN_SASH, WORN, type Worn, type Cut, cutK
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import type { Block } from './shared/elbowroom';
 import { BEND, HIDE, hidden, POST_FROM, POST_KIND, postAt, type Posted, PostRows, POSTS_GLSL } from './shared/posts';
+import { EACH_GLSL, type Wounded } from './shared/wounded';
 import { packShade, type Shade, TORN, TORN_BACK, TORN_GLSL, TORN_MOST, tornOf } from './shared/torn';
 import { type TreeList, Woods, WOODS_GLSL } from './shared/woods';
 import { type Height, HEIGHTS, packHeight, STATURE_GLSL } from './shared/stature';
@@ -143,6 +144,8 @@ export interface UnitPose {
   rest?: Rest; restTo?: Rest;
   /** L-118: in the form 'posts': the post of each man among the houses (shared/posts.ts), in `form` and in `formTo` */
   post?: Posted; postTo?: Posted;
+  /** L-122: each of its men goes by himself (shared/wounded.ts): whose hours they are, and which of its rows; the crowd must have been told of them (follow()) */
+  each?: { of: Wounded; row: number };
   /** L-115: how much wood there is about it, at the left end of its front and at the right, 0…1 (shared/torn.ts) */
   wood?: Shade;
   /** each man in his own step (the route step), not in the cadence of the ranks */
@@ -204,6 +207,8 @@ export function parted(g: THREE.InstancedBufferGeometry, d: 'hero' | 'near' | 'f
 const rigid = (s: UnitSpec): boolean => s.kind === 'gun' || !!s.team;
 
 /* L-99: over `men` — the officers and sergeants, six to a company, then who stands with the colours */
+/** L-122: the number that stands in the place of a formation where each goes by himself */
+const EACH_FORM = 8;
 const extrasOf = (s: UnitSpec): number => (s.officers ?? 0) + partyOf(s.colours);
 const extraKind = (s: UnitSpec, k: number): number => { const j = k - (s.officers ?? 0); return j < 0 ? (k % 6 < 3 ? 3 : 4) : j < s.colours!.length ? 5 : 4; };
 const FLAGS = 'colours';
@@ -512,7 +517,7 @@ vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
 /* H-38: where people of the field's small scenes stand, the men of the ranks leave them room (x, z, how wide; 0: nowhere) */
 uniform vec3 uAway;
-${AROUND_GLSL}${POSTS_GLSL}${WOODS_GLSL}${TORN_GLSL}${STATURE_GLSL}${WHISKERS_GLSL}
+${AROUND_GLSL}${POSTS_GLSL}${EACH_GLSL}${WOODS_GLSL}${TORN_GLSL}${STATURE_GLSL}${WHISKERS_GLSL}
 /* L-75: how much farther back this man stands than his place in the ranks, for a house across his file */
 float gBack = 0.0;
 /* L-115: how much wood there is about his body: nobody keeps step there */
@@ -529,6 +534,15 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   vec4 u9 = U(9, row); float party = u6.y - 6.0 * floor(u6.y / 6.0 + 0.01);
   bool withColours = off && -n - 1.0 > u6.y - party - 0.5;
   if (off ? -n - 1.0 > u6.y - 0.5 || u3.z < 0.5 : n > u3.z - 0.5) return false;
+  /* L-122: he goes by himself, and the page has reckoned where he is (shared/wounded.ts) */
+  if (u0.w > 7.5) {
+    vec4 e0 = eachAt(u2.y, n, 0), e1 = eachAt(u2.y, n, 1);
+    if (e1.y < 0.5) return false;
+    vec2 q = e0.xy;
+    at = vec3(q.x, e0.w > -9000.0 ? max(ground(q), e0.w - uCurve * dot(q, q)) : ground(q), q.y);
+    yaw = e0.z; own = e1.x; moving = e1.w; rank = 0.0; gLed = e1.y; gSat = e1.z; gShort = e1.y > 6.5 ? 0.85 : 0.68;
+    return true;
+  }
   /* L-118: among the houses he has a post of his own (shared/posts.ts) */
   vec4 u8 = U(8, row); bool postA = posted(floor(u8.x)), postB = u3.y > 0.0 && posted(floor(u8.y)); vec4 pA_ = postA ? postOf(floor(u8.x), n) : vec4(0.0), pB_ = postB ? postOf(floor(u8.y), n) : vec4(0.0);
   if (pA_.y > 5e4 || pB_.y > 5e4) return false;
@@ -815,6 +829,8 @@ ${SERVE_GLSL(B)}${STARTLE_GLSL}${UNDERFIRE_GLSL}${WAITS_GLSL}${SIT_GLSL}${BEARER
   vec3 at; float yaw; float rank; float own; float walking;
   bool bare = isBare(aSlot);
   vec4 marks = marksOf(aSlot.z, foughtOf(int(aSlot.x + 0.5)));
+  /* L-122: who goes away hurt has a bandage, on the head or on an arm; who is carried has lost his shako */
+  { vec4 u0 = U(0, int(aSlot.x + 0.5)); if (u0.w > 7.5) { float what = eachAt(U(2, int(aSlot.x + 0.5)).y, aSlot.y, 1).y, h = hash11(aSlot.z * 23.9); if (what < 1.5 || what > 3.5 && what < 6.5) marks.w = what > 4.5 && what < 5.5 ? (h < 0.6 ? 2.0 : 3.0) + (h > 0.8 ? 10.0 : 0.0) : h < 0.42 ? 11.0 : (h < 0.7 ? 3.0 : h < 0.9 ? 2.0 : 0.0) + (what > 5.5 || h > 0.8 ? 10.0 : 0.0); } }
   if (goneFrom(bare, marks.w > 9.5) || !place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int row = int(aSlot.x + 0.5);
   vec4 u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u6 = U(6, row);
@@ -842,7 +858,7 @@ ${BEARER_VS.start}
   bool unitWalks = gait > 0.5 && gait < 3.5;
   bool run = gait > 2.5 && gait < 3.5;
   bool goes = unitWalks || walking > 0.5;
-  float step = serving ? 0.55 : max(u2.z, 0.3), pace_ = serving ? smoothstep(0.0, 0.7, gGoes) : 1.0;
+  float step = (serving ? 0.55 : max(u2.z, 0.3)) * gShort, pace_ = serving ? smoothstep(0.0, 0.7, gGoes) : 1.0;
   float dist = (unitWalks ? (gait > 2.1 && gait < 2.4 ? -u2.y : u2.y) : 0.0) + own;
   /* in close order the ranks keep step; on the road and by himself each man walks his own */
   float lag = u4.w > 0.5 || !unitWalks ? hash11(seed * 5.3) : hash11(seed * 5.3) * max(0.03, gWild);
@@ -875,13 +891,16 @@ ${BEARER_VS.start}
     float far_ = 0.36 + (rank < 0.5 ? 0.3 : 0.1) * hash11(seed * 19.9), tuck = 0.03 + 0.1 * hash11(seed * 21.7), up = 0.05 * sin(PI * sit);
     fL = mix(fL, vec2(-far_, up), sit); fR = mix(fR, vec2(-far_ + tuck, up), sit); hipY = mix(hipY, 0.17, sit);
   }
+  /* L-122: he has sat down by the wall */
+  if (gSat > 0.0) { sit = gSat; fL = mix(fL, vec2(-0.62 - 0.12 * hash11(seed * 19.9), 0.05 * sin(PI * sit)), sit); fR = mix(fR, vec2(-0.36 - 0.2 * hash11(seed * 21.7), 0.05 * sin(PI * sit)), sit); hipY = mix(hipY, 0.17, sit); }
+  bool hurt = gLed > 3.5 && gLed < 5.5, borne = gLed > 5.5 && gLed < 6.5, bears = gLed > 6.5;
   /* L-98: a ball has gone close by, a man has fallen near (shared/startle.ts): the knees give, the trunk and the head go down, the head turns; the feet stay */
   vec3 st = startled(at.xz, yaw, seed);
   float low = gNook > 3.5 && gNook < 4.5 ? gHide * (0.55 + 0.6 * hash11(seed * 61.3)) : 0.0;   // L-118: he loads bent down behind the fence, each as low as he cares to
   hipY -= 0.085 * st.x * (1.0 - sit) + bent.y + ${BEND.toFixed(2)} * low;
   float bob = hipY - ${JOINT.hipL[1]};
   /* the living rank: standing, no man is quite square to the front nor quite upright, and each breathes in his own rhythm */
-  float lean = gLed > 0.5 && gLed < 1.5 ? 0.24 : run ? 0.28 : melee ? 0.1 + 0.22 * thrust : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
+  float lean = gLed > 0.5 && gLed < 1.5 ? 0.24 : hurt ? (gLed < 4.5 ? 0.2 + 0.26 * hash11(seed * 7.7) : 0.1 + 0.12 * hash11(seed * 7.7)) * (goes ? 1.0 : 0.7) + (goes ? 0.05 * sin(6.2831853 * ph) : 0.0) : bears ? 0.07 : borne ? 0.0 : run ? 0.28 : melee ? 0.1 + 0.22 * thrust : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
   if (melee) yaw += 0.3 * (hash11(seed * 55.7) - 0.5) + 0.12 * sin(uTime * 0.9 + seed * 40.0);
   if (!goes && !serving) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
   lean += bent.x + st.x * (0.14 + 0.36 * hash11(seed * 87.1));
@@ -914,7 +933,7 @@ ${BEARER_VS.start}
   float one = -1.0;
   if (gAlone > 0.35 && unitWalks && run) one = 7.0;
   if (gait > 2.1 && gait < 2.4) one = carry < 0.7 ? 7.0 : 6.0;
-  if (gLed > 0.5) one = gLed < 1.5 ? 7.0 : gLed < 2.5 ? 0.0 : 7.0;
+  if (gLed > 0.5) one = gLed < 1.5 ? 7.0 : gLed < 2.5 ? 0.0 : gLed < 3.5 ? 7.0 : gLed < 4.5 ? 4.0 : gLed < 5.5 ? (hash11(seed * 77.1) < 0.45 ? 5.0 : 7.0) : borne ? 5.0 : 4.0;
   /* a sergeant in the rank of file closers carries his musket in the right arm and does not fire (1791, p. 9) */
   if (slotKind(aSlot) > 3.5 && !run) one = 6.0;
   /* his musket is in the viewer's hand: his own hang free */
@@ -945,6 +964,9 @@ ${BEARER_VS.start}
      to it, at gL and gR along it. The chest turns half right (twist) where the drill has a man bring his left hand far forward. */
   bool off = slotKind(aSlot) > 2.5 && slotKind(aSlot) < 3.5;
   vec3 mt; vec4 mq; vec2 grip; holdOf(hd.y, seed, mt, mq, grip);
+  /* L-122: a musket for a staff goes before him with every other step; under the man who is carried go two poles, one in the right hand of him who goes first, one in the left of the second */
+  if (hurt && gLed < 4.5 && goes) { float c_ = cos(6.2831853 * ph); mt += vec3(0.05, 0.07 * max(0.0, -sin(6.2831853 * ph)), -0.2 - 0.17 * c_); mq.x += 0.1 * c_; }
+  if (bears) { float x_ = gLed < 7.5 ? 0.2 : -0.2; mt = vec3(x_, 0.76 - bob, gLed < 7.5 ? -0.2 : 0.2); mq = vec4(gLed < 7.5 ? 0.5 * PI : -0.5 * PI, 0.0, 0.0, 0.0); }
   bool turns = hd.z < 1.0 && hd.x != hd.y && !off; vec2 gripA = grip;
   if (turns) { vec3 t0; vec4 q0; holdOf(hd.x, seed, t0, q0, gripA); mt = mix(t0, mt, hd.z); mq = mix(q0, mq, hd.z); }
   if (melee && mp > 0.5 && mp < 1.5) {
@@ -1035,6 +1057,14 @@ ${BEARER_VS.start}
 ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who leads him, that man's right arm behind his back */
   if (gLed > 0.5 && gLed < 1.5) { lowL = false; aL = armTo(vec3(-0.42, 1.47, 0.05) - toL, -1.0, false); }
   else if (gLed > 1.5 && gLed < 2.5) { lowR = true; aR = armTo(vec3(0.34, 1.05, 0.12) - toR, 1.0, true); }
+  /* L-122: a hand pressed to his side; the hurt arm held against the breast; both hands on the poles; a hand on his breast, the other hanging */
+  else if (hurt && sit < 0.5) {
+    float h_ = hash11(seed * 7.7); lowL = true;
+    aL = armTo(gLed < 4.5 ? vec3(-0.13 - 0.05 * h_, 1.02 + 0.22 * h_, -0.15) - toL : vec3(0.09, 1.16 + 0.1 * h_, -0.19) - toL, -1.0, true);
+    if (mp < 5.5 && gLed > 4.5) { lowR = true; aR = armTo(vec3(-0.05, 1.1 + 0.1 * h_, -0.22) - toR, 1.0, true); }
+  }
+  else if (bears) { float z_ = gLed < 7.5 ? 0.07 : -0.09; lowL = lowR = true; aL = armTo(vec3(-0.21, 0.79, z_) - toL, -1.0, true); aR = armTo(vec3(0.21, 0.79, z_) - toR, 1.0, true); }
+  else if (borne) { lowL = true; aL = armTo(vec3(0.05, 1.12, -0.17) - toL, -1.0, true); aR = hash11(seed * 7.7) < 0.5 ? vec3(0.05, 0.25, 0.0) : aR; }
   if (wait.z >= 0.0 && !off) { vec4 sign_ = crossing(wait.z); aR = mix(aR, armTo(sign_.xyz - toR, 1.0, false), sign_.w * hot); lowR = false; }
   bool armL = b == ${B.upperArmL} || b == ${B.foreArmL}, armR = b == ${B.upperArmR} || b == ${B.foreArmR};
   if (armL || armR) {
@@ -1059,6 +1089,7 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
         q.xz = r2(q.xz, seed * 40.0) * mix(0.022, 0.05 + 0.07 * torn, far_);
         p = vec3(0.0, 1.5, -0.036) + vec3(q.x, far_ * (0.24 + 0.26 * torn), q.z) * flash;
       }
+      if (bears) p.y *= 1.5;
       /* levelled, the barrel lies above the stock */
       if (mq.z != 0.0) { p = ry(p, mq.z); n = ry(n, mq.z); }
       p = rz(rx(p, ma), mr) + mt; n = rz(rx(n, ma), mr);
@@ -1084,6 +1115,8 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
   /* some of those who run look back */
   if (b == ${B.head} && gAlone > 0.35 && goes) limbY(p, n, vec3(0., 1.47, 0.), (hash11(seed * 9.1) < 0.5 ? 1.0 : -1.0) * smoothstep(0.55, 0.85, sin(uTime * 0.5 + seed * 50.0)) * 1.1);
   if (b == ${B.head} && gLed > 0.5 && gLed < 1.5) limb(p, n, vec3(0., 1.47, 0.), -0.3);
+  if (b == ${B.head} && hurt) { limb(p, n, vec3(0., 1.47, 0.), -0.12 - 0.34 * hash11(seed * 9.1)); limbZ(p, n, vec3(0., 1.47, 0.), 0.4 * (hash11(seed * 5.9) - 0.5)); }
+  if (b == ${B.head} && borne) limbY(p, n, vec3(0., 1.47, 0.), 1.5 * (hash11(seed * 9.1) - 0.5));
   /* the upper body leans over the hips: forward at the run; it rides on the hips */
   bool upper = implement && !handed || b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
@@ -1108,6 +1141,7 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
   /* L-101: his own height, by the lists of 1812 and by his place in the company (shared/stature.ts) */
   if (!handed) p *= tall;
   p.z += 0.08 * sit;
+  if (borne) { p = vec3(p.x, 0.9 - p.z, p.y - 0.95 * tall); n = vec3(n.x, -n.z, n.y); }   // L-122: on his back, feet first
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
@@ -1917,7 +1951,7 @@ export class Crowd {
     this.palTex = new THREE.DataTexture(this.pal, PARTS, paletteRows, THREE.RGBAFormat, THREE.UnsignedByteType);
     this.palTex.needsUpdate = true;
     this.uniforms = {
-      uUnits: { value: this.tex }, uCrew: { value: this.crews }, uAround: { value: this.noHouses }, uPosts: { value: this.posts.texture }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
+      uUnits: { value: this.tex }, uCrew: { value: this.crews }, uAround: { value: this.noHouses }, uPosts: { value: this.posts.texture }, uEach: { value: this.noHouses }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
       uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
@@ -2114,6 +2148,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     this.deckAt = NONE_UP;
     const served = this.serving(r, n); if (served) { out[0] = served.x; out[1] = served.z; return true; }
     const s = this.units[r]!, p = this.poses[r]!, alive = this.alive[r]!;
+    if (p.each) { const y = p.each.of.man(p.each.row, n, out); if (y === null) return false; if (y > NONE_UP) this.deckAt = y; return true; }
     const g = this.lines[r]!;
     const seed = Math.fround(n < 0 ? seedOf(r, 7001 + (-1 - n)) : slotSeed(s, r, n)), lead = p.colours?.z ?? 0, party = -1 - n >= (s.officers ?? 0) ? 0 : partyOf(s.colours);
     const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, extrasOf(s), alive, g, lead) : slotOf(form, n, seed, alive, g));
@@ -2237,6 +2272,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     }
     return q;
   }
+  /** L-122: people who go each by himself: their places are read by the figures' shader from now on */
+  follow(w: Wounded): void { this.uniforms.uEach!.value = w.texture; }
   /** what is built on the field, once it is known */
   built: ((x: number, z: number) => boolean) | null = null;
   /** L-75: a town stands on the field: nobody at rest stands inside what is built (a predicate: a point, m, is built over). */
@@ -2280,7 +2317,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, p = this.poses[r]!, o = r * COLS * 4;
       const alive = Math.max(0, Math.min(s.men, Math.round(p.alive * s.men)));
-      d[o] = p.x; d[o + 1] = p.z; d[o + 2] = p.yaw; d[o + 3] = FORM[p.form];
+      d[o] = p.x; d[o + 1] = p.z; d[o + 2] = p.yaw; d[o + 3] = p.each ? EACH_FORM : FORM[p.form];
       d[o + 4] = s.files; d[o + 5] = s.ranks; d[o + 6] = s.fileSpacing; d[o + 7] = s.rankSpacing;
       d[o + 8] = GAIT[p.gait]; d[o + 9] = p.odometer; d[o + 10] = p.stride ?? s.stride; d[o + 11] = s.palette;
       d[o + 12] = FORM[p.formTo ?? p.form]; d[o + 13] = p.formTo ? p.blend ?? 0 : 0; d[o + 14] = alive; d[o + 15] = p.volley ?? -1e6;
@@ -2320,6 +2357,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
         if (goes.across) up = eye.y - Math.max(this.groundAt(p.x, p.z), goes.at(p.s ?? 0).y);
         for (let q = 0, n = Math.max(1, Math.ceil(long / 10)); q <= n; q++) { const w = goes.at(head - (long * q) / n); near = Math.min(near, Math.max(0, Math.hypot(eye.x - w.x, eye.z - w.z) - 8)); }
       }
+      if (p.each) { d[o + 9] = p.each.row; near = alive ? p.each.of.near(p.each.row, eye.x, eye.z) : Infinity; }
       this.dist[r] = Math.hypot(near, up);
       const on = alive > 0;
       if (on !== this.shown[r]) { this.shown[r] = on; this.dirty = true; }
@@ -2338,6 +2376,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       let lod: Lod = s.kind === 'gun' ? (dist < GUN_NEAR ? 0 : dist < MID ? 1 : dist < FAR ? 2 : 3) : dist < SPLIT ? -2 : dist < MID ? 1 : dist < FAR ? 2 : 3;
       if (lod === 1 && s.kind !== 'gun' && mid + men > this.budget.mid) lod = 2;
       if (lod === 2 && far + men > this.budget.far) lod = 3;
+      if (lod === 3 && this.poses[r]!.each) lod = 2;   // L-122: no box stands for people who go one by one
       if (lod === 1) mid += men; else if (lod === 2) far += men;
       if (lod !== was) { this.lodOf[r] = lod; this.dirty = true; }
     }

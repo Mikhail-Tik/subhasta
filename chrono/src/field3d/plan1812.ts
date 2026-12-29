@@ -4,6 +4,7 @@
    The file names its plan, the tie and the tie's error; the page says them beside what it draws from it. Where the plan's map
    does not reach (its frame, less the cartouche and the flap), the land stays the reconstruction of field3d/cover.ts. */
 import type { FloatBridge } from './shared/floatbridge';
+import type { Exodus } from './shared/wounded';
 import type { Evidence } from '../types/chronoglobe';
 import { cityVisits } from './cityVisit';
 import type { Ground } from './ground';
@@ -31,6 +32,8 @@ export interface Masonry {
   castles?: Castle[];
   /** L-119: bridges of boats, there from a minute of the battle to a minute of it (field3d/shared/floatbridge.ts) */
   floats?: FloatBridge[];
+  /** L-122: the wounded who go from a gate through the town and over its bridge (field3d/shared/wounded.ts) */
+  exodus?: Exodus;
 }
 export interface Castle {
   id: string; name: string;
@@ -177,7 +180,7 @@ export function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: nu
   type RawB = Said & { kind: Building['kind']; name: string; at: number[]; yaw?: number; w?: number; l?: number; h?: number; poly?: number[][]; to?: number[]; note?: string; story?: string; what?: string; arcade?: boolean };
   type RawC = Said & { id: string; name: string; towers: { name: string; n: number; at: number[]; r: number }[]; body: number[][]; courts: number[][][]; height: number; moatDepth: number; outerWall: number;
     moat: number[][]; bastion: number[][]; garden: number[]; bridges: { a: number[]; b: number[]; width: number; up: boolean }[]; note?: string };
-  const m = raw as { walls?: (Said & { id: string; name: string; line: number[][]; height: number; thickness: number; guard?: { units: string[] } })[]; towers?: (Said & { name: string; at: number[]; shape: string; height: number; gate?: boolean; tent?: number })[]; buildings?: RawB[]; castles?: RawC[]; floats?: { name: string; at: number[]; to: number[]; w: number; from: number; until: number }[] } | undefined;
+  const m = raw as { walls?: (Said & { id: string; name: string; line: number[][]; height: number; thickness: number; guard?: { units: string[] } })[]; towers?: (Said & { name: string; at: number[]; shape: string; height: number; gate?: boolean; tent?: number })[]; buildings?: RawB[]; castles?: RawC[]; floats?: { name: string; at: number[]; to: number[]; w: number; from: number; until: number }[]; exodus?: Exodus } | undefined;
   if (!m || !Array.isArray(m.walls)) return null;
   return {
     walls: m.walls.filter(stood).map((w) => ({ id: w.id, name: w.name, pts: w.line.map(L), height: w.height, thickness: w.thickness, ...(w.guard ? { guard: w.guard.units } : {}) })),
@@ -187,6 +190,7 @@ export function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: nu
       height: c.height, moatDepth: c.moatDepth, outerWall: c.outerWall, moat: c.moat.map(L), bastion: c.bastion.map(L), garden: L(c.garden),
       bridges: c.bridges.map((b) => ({ a: L(b.a), b: L(b.b), width: b.width, up: b.up })), evidence: c.evidence, placed: c.placed, sources: c.sources, note: c.note })),
     ...(m.floats?.length ? { floats: m.floats.map((b) => ({ name: b.name, ...L(b.at), to: L(b.to), w: b.w, from: b.from, until: b.until })) } : {}),
+    ...(m.exodus ? { exodus: m.exodus } : {}),
   };
 }
 
