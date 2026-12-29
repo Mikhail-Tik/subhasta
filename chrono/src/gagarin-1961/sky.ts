@@ -115,9 +115,11 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:
     camera.updateMatrixWorld();
     eye.setFromMatrix4(camera.matrixWorld);
     altitude=km;
-    earth.update(camera, km);
-    // For the long ride all rays sample this globe’s baked atlas directly.
+    // The long route samples only the whole-globe atlas baked at build().
+    // Streaming the mesh LOD tiles here would upload many unused textures
+    // on every change of ground track, including during the night.
     if(mode>1.5)return;
+    earth.update(camera, km);
     renderer.setRenderTarget(target);
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);

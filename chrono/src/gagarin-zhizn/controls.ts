@@ -91,6 +91,7 @@ export function controls(){
   }
   const rods:T.InstancedMesh[]=[];
   const local=new T.Matrix4();
+  const previousThrow=Array<number>(12).fill(NaN);
   const latch:ChairRig['latch']=(live,mount,lever)=>{
     const seat=group(live);
     seat.position.copy(mount.position);seat.quaternion.copy(mount.quaternion);seat.scale.copy(mount.scale);
@@ -103,7 +104,9 @@ export function controls(){
       const r=k?4.75:4;
       const shape=new T.CylinderGeometry(r,r,k?7:26,k?18:24).rotateX(Math.PI/2).translate(0,0,k?22:10);
       const row=new T.InstancedMesh(shape,material,[12,10,2][k]);
-      row.frustumCulled=false;b.add(row);rods.push(row);
+      // Enclose every throw, including both end positions, in bank coordinates.
+      row.boundingSphere=new T.Sphere(new T.Vector3(-103,-59,19),174);
+      b.add(row);rods.push(row);
     }
     for(let i=0;i<12;i++){
       const x=-42-61*(i%3), y=56-77*Math.floor(i/3);
@@ -187,14 +190,18 @@ export function controls(){
   const pose:ChairRig['pose']=(camera,r)=>{
     current=camera;
     let red=0,white=0;
+    let moved=false;
     for(const {id,mesh} of items){
       const d=value(id);
       if(id<12){
+        const isRed=id===2||id===10,slot=isRed?red++:white++;
+        if(previousThrow[id]===d)continue;
+        previousThrow[id]=d;
+        moved=true;
         mesh.rotation.x=.58-1.16*d;
         local.makeRotationX(mesh.rotation.x).setPosition(mesh.position);
         rods[0].setMatrixAt(id,local);
-        if(id===2||id===10)rods[2].setMatrixAt(red++,local);
-        else rods[1].setMatrixAt(white++,local);
+        rods[isRed?2:1].setMatrixAt(slot,local);
       }
       else if(id<=14)mesh.rotation.z=.91-(id===12?2.76:1.41)*d;
       else if(id<=16)mesh.position.z=23-11*d;
@@ -207,7 +214,7 @@ export function controls(){
         mesh.position.y=-47+47*(Math.cos(.15)-Math.cos(mesh.rotation.z));
       }
     }
-    for(const rod of rods)rod.instanceMatrix.needsUpdate=true;
+    if(moved)for(const rod of rods)rod.instanceMatrix.needsUpdate=true;
     filter.visible=r.filter;
     const s=r.time;
     const check=wave(s,97.2,99.2,101,103.5);

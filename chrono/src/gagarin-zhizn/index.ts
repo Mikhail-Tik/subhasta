@@ -34,6 +34,7 @@ export async function life(host:HTMLElement){
   host.append(root);
   const get=<E extends HTMLElement=HTMLButtonElement>(q:string)=>root.querySelector<E>(q)!;
   const renderer=new T.WebGLRenderer({antialias:true});
+  const gl=renderer.getContext() as WebGL2RenderingContext;
   renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;
   const canvas=renderer.domElement;
   canvas.setAttribute('aria-label','Реконструкция. Пробел — пауза, К — связь, I — приборы, Т — учителю.');
@@ -127,9 +128,30 @@ export async function life(host:HTMLElement){
       dirty=true;
     }
     if(dirty||deck.busy)draw();
-    if(running||deck.busy)request();
+    if(running||deck.busy)request(dt>.05);
   }
-  function request(){if(!requested){requested=true;requestAnimationFrame(tick);}}
+  // On a slow device avoid queueing another full-resolution cabin while
+  // the previous view is still being drawn. Do not block the input thread
+  // with finish() or a synchronous readback. The clock still advances by
+  // elapsed time and every animation frame still renders the current view.
+  function request(congested=false){
+    if(requested)return;
+    requested=true;
+    const fence=congested&&gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+    if(!fence){requestAnimationFrame(tick);return;}
+    gl.flush();
+    let delay=4;
+    const ready=()=>{
+      if(gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED){
+        delay=Math.min(32,delay*2);
+        window.setTimeout(ready,delay);
+        return;
+      }
+      gl.deleteSync(fence);
+      requestAnimationFrame(tick);
+    };
+    window.setTimeout(ready,delay);
+  }
   function wake(){dirty=true;previous=performance.now();request();}
   let navTimer=0,tipTimer=0;
   function reveal(){
@@ -147,7 +169,8 @@ export async function life(host:HTMLElement){
       inspect=id;info.hidden=false;
       info.innerHTML=`<b>${note.startsWith(description(id).title)?note:description(id).title+" · "+note}</b><span>Действие и источник</span>`;
       clearTimeout(tipTimer);
-      tipTimer=window.setTimeout(()=>info.hidden=true,4300);
+      // A paused lesson leaves time to read and open the source.
+      if(running)tipTimer=window.setTimeout(()=>info.hidden=true,4300);
     }
     wake();
   }
@@ -170,7 +193,10 @@ export async function life(host:HTMLElement){
     manual=false;full();
     if(s===length)seek(0);
     if(!started){started=true;nav.hidden=false;intro.hidden=true;reveal();}
-    running=!running;wake();
+    running=!running;
+    if(running)info.hidden=true;
+    else clearTimeout(tipTimer);
+    wake();
   }
   function teaching(){
     teacher.hidden=!teacher.hidden;root.classList.toggle('class',!teacher.hidden);
@@ -249,7 +275,7 @@ export async function life(host:HTMLElement){
   canvas.onpointerup=e=>{
     held=false;if(distance>4||s<seatAt)return;
     const x=e.clientX/innerWidth,y=e.clientY/innerHeight,id=deck.pick(x,y);
-    if(id>=0)activate(id);else {const n=chair.pick(x,y);view(n===sight?-1:n);}
+    if(id>=0)activate(id);else {info.hidden=true;const n=chair.pick(x,y);view(n===sight?-1:n);}
   };
   canvas.onwheel=e=>{look.zoom=T.MathUtils.clamp(look.zoom*Math.exp(-e.deltaY*.001),.68,2.7);dirty=true;request();};
   root.onpointermove=()=>{if(!manual)reveal();};
