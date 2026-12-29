@@ -46,7 +46,7 @@ export function hung(body: Body, J: readonly V[], P: Float32Array, part: Part): 
 export interface Worn { part: string; material: THREE.Material; change?: (P: Float32Array, part: Part) => void; more?: (g: THREE.BufferGeometry, part: Part) => void }
 export class Man {
   readonly group = new THREE.Group(); readonly rig: Rig; readonly bones: Bones; readonly meshes: THREE.SkinnedMesh[] = [];
-  private readonly lods: THREE.BufferGeometry[][] = []; view = 0;
+  private readonly lods: THREE.BufferGeometry[][] = []; private readonly thin: { mesh: THREE.SkinnedMesh; keep: [number, number, number] }[] = []; view = 0;
   constructor(body: Body, motion: Motion, readonly by: number[], worn: Worn[]) {
     this.rig = new Rig(body, motion, by); this.bones = new Bones(this.rig);
     for (const w of worn) {
@@ -56,9 +56,10 @@ export class Man {
       this.lods.push(p.lods.map((l) => { const c = new THREE.BufferGeometry(); for (const [k, a] of Object.entries(g.attributes)) c.setAttribute(k, a); c.setIndex(new THREE.BufferAttribute(l, 1)); return c; })); this.add(this.lods.at(-1)![0]!, w.material);
     }
   }
-  /** anything more that goes with these bones: the hair, the eyes */
-  add(g: THREE.BufferGeometry, material: THREE.Material): THREE.SkinnedMesh { const m = new THREE.SkinnedMesh(g, material); m.bindMode = THREE.DetachedBindMode; m.bind(this.bones, new THREE.Matrix4()); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; this.meshes.push(m); this.group.add(m); return m; }
+  /** anything more that goes with these bones: the hair, the eyes; how much of it is drawn near, at a middle distance and far off (the
+      locks lie in no order, so a part of them is a thinner head of hair, over a scalp of its colour) */
+  add(g: THREE.BufferGeometry, material: THREE.Material, keep?: [number, number, number]): THREE.SkinnedMesh { const m = new THREE.SkinnedMesh(g, material); m.bindMode = THREE.DetachedBindMode; m.bind(this.bones, new THREE.Matrix4()); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; this.meshes.push(m); this.group.add(m); if (keep) this.thin.push({ mesh: m, keep }); return m; }
   /** near 0, middle 1, far 2 */
-  look(view: number): void { if (view === this.view) return; this.view = view; this.lods.forEach((l, i) => { this.meshes[i]!.geometry = l[Math.min(view, l.length - 1)]!; }); }
-  get triangles(): number { return this.meshes.reduce((s, m) => s + (m.visible ? (m.geometry.index?.count ?? 0) / 3 : 0), 0); }
+  look(view: number): void { if (view === this.view) return; this.view = view; this.lods.forEach((l, i) => { this.meshes[i]!.geometry = l[Math.min(view, l.length - 1)]!; }); for (const { mesh, keep } of this.thin) { const k = keep[Math.min(2, view)]!, n = mesh.geometry.index!.count; mesh.visible = k > 0; mesh.geometry.setDrawRange(0, 6 * Math.round((n * k) / 6)); } }
+  get triangles(): number { return this.meshes.reduce((s, m) => s + (m.visible ? Math.min(m.geometry.index?.count ?? 0, m.geometry.drawRange.count) / 3 : 0), 0); }
 }

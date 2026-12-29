@@ -33,16 +33,16 @@ const sun = new THREE.DirectionalLight(0xffe6c4, 2.9); sun.castShadow = true; su
 /** the rider's head, from the man's own place: comes along the road from his right, checks the horse for a moment, goes on */
 const rider = (t: number): V => { const s = -15 + 2.6 * Math.min(t, 4) + (t > 4 ? 4.2 * (1 - Math.exp(-(t - 4) * 0.62)) : 0) + (t > 9 ? 0.5 * 2.2 * Math.min(t - 9, 1.6) ** 2 / 1.6 + (t > 10.6 ? 2.2 * (t - 10.6) : 0) : 0); return [s, 2.25, 3.6]; };
 const { body, motion } = await loadLiving(); await skinReady();
-interface Seat { kind: string; /** the cameraman goes with the man, late and softly */ path?: V[]; person?: Person; doff?: Doff; cap?: Cap; draw: (t: number) => void; head: () => V }
+interface Seat { kind: string; root?: THREE.Object3D; /** the cameraman goes with the man, late and softly */ path?: V[]; person?: Person; doff?: Doff; cap?: Cap; draw: (t: number) => void; head: () => V }
 const seats: Seat[] = who.map((k, i) => {
   if (k === 'old') {
     const id = q.get('oldid') ?? 'peasant-host', f = { id, space: 'stand', dress: 'peasant-19c', pose: 'stand', at: [i * GAP, 0], turn: 180, height: 1.7, note: { text: id } } as unknown as Figure, see = YOUNGER_WAY.sees;
     const h = { attention: () => 1, way: () => ({ manner: 'idle' }), look: (_f: Figure, o: Parameters<typeof blend>[0], t: number) => { const r = rider(t), k1 = smooth(see, see + 0.6, t); return blend(o, { yaw: -Math.atan2(r[0], r[2]) * 0.75, pitch: 0.05, chest: -Math.atan2(r[0], r[2]) * 0.2 }, k1); } } as unknown as Heed;
     let now = 0; h.attention = () => (now >= see && now < see + 3.4 ? 1 : 0); heedIn(h); const people = buildPeople([f], { year: 1812 })!; scene.add(people.mesh); people.mesh.traverse((o) => { o.castShadow = true; });
-    return { kind: k, draw: (t) => { now = t; people.update(t, 'stand', new Set()); }, head: () => [0, 1.58, 0] };
+    return { kind: k, root: people.mesh, draw: (t) => { now = t; people.update(t, 'stand', new Set()); }, head: () => [0, 1.58, 0] };
   }
   const L = k === 'ivan' ? YOUNGER : OLDER, w = k === 'ivan' ? YOUNGER_WAY : OLDER_WAY, person = makePerson(body, motion, L), cap = new Cap(L.felt, person.brim, L.id), doff = new Doff(person.man.rig, motion, w, cap, person.crown, person.eyesAt), g = new THREE.Group(); g.add(person.man.group, cap.mesh); g.position.x = i * GAP; scene.add(g);
-  if (q.get('lod')) { person.man.look(Number(q.get('lod'))); if (Number(q.get('lod')) > 1) person.hairMeshes[2]!.visible = false; } if (q.get('bare')) cap.mesh.visible = false;
+  if (q.get('lod')) { person.man.look(Number(q.get('lod'))); } if (q.get('bare')) cap.mesh.visible = false;
   return { kind: k, person, doff, cap, head: () => person.man.rig.X[body.index.head!]!, draw: (t) => {
     const s = doff.at(t, rider); cap.set(s.cap); person.under.uBand.value.set(person.crown[1] + 0.004 + s.off * 1.5, person.crown[2], 0.17, 0); person.mood.uFeel.value.set(s.feel[0], s.feel[1], 0, 0); const R = person.man.rig; (['L', 'R'] as const).forEach((d, n) => { const a = R.X[R.i['thigh' + d]!]!, b = R.X[R.i['shin' + d]!]!; person.thighs.uThigh.value[n]!.set(a[0], a[1], a[2], 0.112); person.thighs.uKnee.value[n]!.set(b[0], b[1], b[2], 0.106); });
   } };
