@@ -1010,6 +1010,8 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   let sourced: ReturnType<typeof headSourceFor> | undefined;
   /* P-16: the line of our hair, known below once the cut is: the detailed head's skin under it lies on our skull (heads.ts) */
   let hairAt: ((c: number, s: number) => number) | undefined;
+  /* P-20: the combed hair, made with the detailed head (figure.ts hairOf `combed`) */
+  let combedHair: (() => THREE.BufferGeometry[]) | undefined;
   const fineLater = canFine ? Object.assign((): THREE.BufferGeometry | null => atDetail(1, () => {
     const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixedOf, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s, hatFoot(), sourced, /* (the head's ears go under the hair exactly where our hair is laid over them, as below) */ ((like ? like.hair.ears : woman && d.hat !== 'wig' ? putUp(fig, year, childOf(fig)).ears : 0) ?? 0) >= 0.5, hairAt, collarLowOf(d)));
     if (!fine) return null;
@@ -1027,6 +1029,8 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     fine.shut.forEach((g) => on(top(g), skin));
     now = STUFF.hair;
     brows(face, seed).forEach((g) => on(top(fine.onFace(g)), browTone));
+    /* P-20: a key person's combed hair, with the detailed head (its plain hair gives way to it while it is drawn) */
+    if (combedHair) combedHair().forEach((g) => on(top(g), hair));
     beards(fine.onJaw);
     [into0, faceMark, now] = was;
     return formOf(list);
@@ -1040,7 +1044,12 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     now = STUFF.hair;
     const cut = like?.hair.cut ?? (d.hat === 'wig' ? 'wig' : woman ? 'bun' : d.beard && d.hem !== 'hip' && fig.dress !== 'frockcoat-19c' ? 'long' : 'short');
     const hc3 = new THREE.Color(hair), sc = new THREE.Color(skin), over = (a: number, b: number): number => Math.min(30, a / Math.max(0.004, b));
-    hairOf(cut, face, seed, style, !!like, [over(sc.r, hc3.r), over(sc.g, hc3.g), over(sc.b, hc3.b)]).forEach((g) => on(top(g), hair));
+    const toHairSkin: [number, number, number] = [over(sc.r, hc3.r), over(sc.g, hc3.g), over(sc.b, hc3.b)];
+    /* (P-20: where the detailed head brings its combed hair, this plain hair gives way to it, as our face does) */
+    const combs = canFine && !!like && (style.strands ?? 0) > 0;
+    if (combs) { faceMark = 1; combedHair = () => hairOf(cut, face, seed, style, true, toHairSkin, true); }
+    hairOf(cut, face, seed, style, !!like, toHairSkin).forEach((g) => on(top(g), hair));
+    faceMark = 0;
     hairAt = hairLine(cut, seed, style);
   }
   /* the beard and the moustache, laid on our face; P-15: on the detailed head too (laid by `lay`), and ours give way to it there */
@@ -1418,7 +1427,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
       /* a figure the eye is about to pass through (a walker crossing the way in, board A-22) thins out in a fine stipple and comes back
          as the eye moves on: nobody is taken out of the scene, the eye just never sees the inside of a head */
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\n' + clothPars(near) + '\nvarying float vCamNear;\n' + (o.wet ? WET_FRAGMENT.pars : '') + (near ? '\n' + SKIN_FRAGMENT.pars : ''))
+        .replace('#include <common>', '#include <common>\n' + (near ? '#define CL_RIBBONS\n' : '') + clothPars(near) + '\nvarying float vCamNear;\n' + (o.wet ? WET_FRAGMENT.pars : '') + (near ? '\n' + SKIN_FRAGMENT.pars : ''))
         .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
           if (vCamNear < ${CAM_CLEAR.toFixed(2)}) {
             float keep = smoothstep(${(CAM_CLEAR * 0.4).toFixed(2)}, ${CAM_CLEAR.toFixed(2)}, vCamNear);

@@ -653,7 +653,10 @@ export function hairLine(cut: HairCut, seed: number, o: HairStyle = {}): (c: num
 /** The hair over the skull: thick on the crown, thinning to nothing at its line — the brow, the temples, before the ears, the nape. */
 /** P-11: the locks at the line of a known face's hair (see the end of hairOf) */
 const LOCKS = false;
-export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}, fine = false, toSkin?: P3): THREE.BufferGeometry[] {
+/** (P-20, combed: the combed hair of a key person's own: its ribbons of strands, and the cap's strands combed the same way; made only for
+ *  the detailed head (people.ts fineLater), which is a mesh of its own: their own coordinates on the painted skin's sheet would not merge
+ *  with the crowd's bodies, which have none) */
+export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}, fine = false, toSkin?: P3, combed = false): THREE.BufferGeometry[] {
   const vol = o.volume ?? 0, curl = o.curl ?? 0, crown = o.crown ?? 0, fringe = (o.fringe ?? 0) * (1 - 0.6 * (o.bald ?? 0));
   const thick = ((cut === 'wig' ? 0.017 : cut === 'short' ? 0.0105 : 0.013) + 0.014 * vol) * (1 - 0.45 * crown);
   /* the line of the hair by the direction about the head: high over the brow, down past the ears, low at the nape */
@@ -853,7 +856,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
      line over the crown, fuller at the temples and behind the ears, never over the ear (Kutuzov on Vendramini's, Hopwood's and Cardelli's
      plates). They take the place of round locks, which near by read as cut paper and broken stone */
   const ribK = o.strands ?? 0;
-  if (ribK > 0 && fine && strands) {
+  if (ribK > 0 && fine && strands && combed) {
     /* the cap's own height over the skin at (c, s, y), as sheetAt lays it (without its parting and curls), for a ribbon laid on it */
     const capOff = (c: number, s: number, y: number): number => {
       const low = line(c, s), hi = top(c, s);

@@ -169,7 +169,10 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
       st = .55 * clNoise(vec3(acr * 5200., alo * 300., g)) + .45 * clNoise(vec3(acr * 2600., alo * 150., g + 7.));
       diffuseColor.rgb *= .88 + .24 * clNoise(vec3(acr * 5200., 5., g + 3.));
       base = max(.46 * (1. - smoothstep(.12, .95, thin)) * 2. * clNoise(vec3(acr * 6400., alo * 360., g + 11.)), .46 * (1. - smoothstep(.3, .95, thin))); thin = max(thin, .34 + .1 * smoothstep(.04, .058, x) + .08 * (1. - smoothstep(.01, .02, x))); hairA = .84;
-    } else if (rib > .5) {
+    }
+#ifdef CL_RIBBONS
+    /* (P-20: only where the painted skin's sheet is drawn, which carries a ribbon's own place: the people near by, not a throng) */
+    else if (rib > .5) {
       /* P-20: a ribbon of combed hair: its strands run along it (vSkinUv: across it and along it, in metres; vSkinW.y: which ribbon),
          some lighter and some darker, and between them the cap shows through */
       vec2 rq = vSkinUv; float rn = vSkinW.y * 1.7, cap = step(29.5, vSkinW.y);
@@ -189,7 +192,9 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
       base = cap * .45 * (1. - thin) * 2. * clNoise(vec3(rq.x * 2600., rq.y * 120., g + 5.));
       if (!gl_FrontFacing && cap < .5) discard;
       if (!gl_FrontFacing) diffuseColor.rgb *= .55;
-    } else if (fh > .5) {
+    }
+#endif
+    else if (fh > .5) {
       vec2 q = vec2(vRest.x, 1.572 - vRest.y); float a = atan(q.x, q.y), d = length(q);
       /* (P-17: and a moustache the same: finer hairs over a soft shade of their colour) */
       /* (P-17: finer and closer still: up close its hairs stood apart as strokes) */
