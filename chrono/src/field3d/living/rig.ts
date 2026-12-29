@@ -6,7 +6,7 @@ import { about, aim, clamp, cross, dot, frame, ID, inv, len, lerp, minus, mix, m
 
 export interface Pose { at: V; loc: Q[]; feet: number[] }
 /** what a hand is led to: the wrist's place and turn in the man's own frame, and how much (0 … 1) */
-export interface Led { at: V; turn: Q; k: number; /** how much the elbow is drawn down and a little out, where a tired arm keeps it */ low?: number }
+export interface Led { at: V; turn: Q; k: number; /** how much the elbow is drawn down and a little out, where a tired arm keeps it */ low?: number; /** how much it is held out to the side, away from the face */ wide?: number }
 /** how far each finger is closed (0 open … 1 a fist), forefinger to little finger; the thumb across and bent; the fingers apart */
 export interface Grip { f: [number, number, number, number]; tip?: number; thumb: [across: number, bent: number]; apart: number }
 export interface Face { lids: number; squint: number; brow: number; jaw: number; eyes: [yaw: number, pitch: number] }
@@ -58,7 +58,7 @@ export class Rig {
         /* (a reach the arm is too short for is helped by the collarbone, as a man helps himself) */
         const near = lerp(X[ha]!, led.at, led.k), reach = len(minus(J[fo]!, J[ar]!)) + len(minus(J[ha]!, J[fo]!)), far = len(minus(near, X[ar]!)), easy = Math.max(0.93 * reach, len(minus(X[ha]!, X[ar]!)));
         if (far > easy) { const e = part(aim(minus(X[ar]!, X[cl]!), plus(minus(X[ar]!, X[cl]!), times(unit(minus(near, X[ar]!)), Math.min(0.06, far - easy)))), 1); set(cl, mul(e, W[cl]!)); set(so, W[cl]!); const wa = W[ar]!, wf = W[fo]!; set(ar, wa); set(fo, wf); set(ha, W[ha]!); }
-        this.two(ar, fo, ha, near, 1, times([g * 0.35, -1, -0.15], 0.09 * (led.low ?? 0))); set(ha, mix(at('hand' + s), led.turn, led.k));
+        this.two(ar, fo, ha, near, 1, plus(times([g * 0.35, -1, -0.15], 0.09 * (led.low ?? 0)), rot(W[i.sp4!]!, times([g, 0.05, -0.55], 0.32 * (led.wide ?? 0))))); set(ha, mix(at('hand' + s), led.turn, led.k));
       }
       /* the turn about the arm's own line comes on gradually down it; the roll of the hand is shared by the forearm */
       const a0 = unit(minus(J[fo]!, J[ar]!)), b0 = unit(minus(J[ha]!, J[fo]!)), wa = W[ar]!, wf = W[fo]!, wh = W[ha]!, tw = twist(mul(inv(W[cl]!), wa), a0), roll = twist(mul(inv(wa), wf), b0), hand = twist(mul(inv(wf), wh), b0);

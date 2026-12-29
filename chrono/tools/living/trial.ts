@@ -32,6 +32,7 @@ const sun = new THREE.DirectionalLight(0xffe6c4, 2.9); sun.castShadow = true; su
 }
 /** the rider's head, from the man's own place: comes along the road from his right, checks the horse for a moment, goes on */
 const rider = (t: number): V => { const s = -15 + 2.6 * Math.min(t, 4) + (t > 4 ? 4.2 * (1 - Math.exp(-(t - 4) * 0.62)) : 0) + (t > 9 ? 0.5 * 2.2 * Math.min(t - 9, 1.6) ** 2 / 1.6 + (t > 10.6 ? 2.2 * (t - 10.6) : 0) : 0); return [s, 2.25, 3.6]; };
+const fixed = q.get('feel')?.split(',').map(Number) ?? null, still = q.get('still') !== null;
 const { body, motion } = await loadLiving(); await skinReady();
 interface Seat { kind: string; root?: THREE.Object3D; /** the cameraman goes with the man, late and softly */ path?: V[]; person?: Person; doff?: Doff; cap?: Cap; draw: (t: number) => void; head: () => V }
 const seats: Seat[] = who.map((k, i) => {
@@ -44,7 +45,7 @@ const seats: Seat[] = who.map((k, i) => {
   const L = k === 'ivan' ? YOUNGER : OLDER, w = k === 'ivan' ? YOUNGER_WAY : OLDER_WAY, person = makePerson(body, motion, L), cap = new Cap(L.felt, person.brim, L.id), doff = new Doff(person.man.rig, motion, w, cap, person.crown, person.eyesAt), g = new THREE.Group(); g.add(person.man.group, cap.mesh); g.position.x = i * GAP; scene.add(g);
   if (q.get('lod')) { person.man.look(Number(q.get('lod'))); } if (q.get('bare')) cap.mesh.visible = false;
   return { kind: k, person, doff, cap, head: () => person.man.rig.X[body.index.head!]!, draw: (t) => {
-    const s = doff.at(t, rider); cap.set(s.cap); person.under.uBand.value.set(person.crown[1] + 0.004 + s.off * 1.5, person.crown[2], 0.17, 0); person.mood.uFeel.value.set(s.feel[0], s.feel[1], 0, 0); const R = person.man.rig; (['L', 'R'] as const).forEach((d, n) => { const a = R.X[R.i['thigh' + d]!]!, b = R.X[R.i['shin' + d]!]!; person.thighs.uThigh.value[n]!.set(a[0], a[1], a[2], 0.112); person.thighs.uKnee.value[n]!.set(b[0], b[1], b[2], 0.106); });
+    const s = doff.at(still ? 2.05 : t, still ? () => [0, 1.6, 6] : rider); cap.set(s.cap); person.under.uBand.value.set(person.crown[1] + 0.004 + s.off * 1.5, person.crown[2], 0.17, 0); person.mood.uFeel.value.set(...(fixed ?? s.feel) as [number, number, number, number]); const R = person.man.rig; (['L', 'R'] as const).forEach((d, n) => { const a = R.X[R.i['thigh' + d]!]!, b = R.X[R.i['shin' + d]!]!; person.thighs.uThigh.value[n]!.set(a[0], a[1], a[2], 0.112); person.thighs.uKnee.value[n]!.set(b[0], b[1], b[2], 0.106); });
   } };
 });
 await looksReady();
@@ -55,7 +56,7 @@ if (q.get('labels') !== '0') document.getElementById('labels')!.innerHTML = who.
 const yaw0 = q.get('yaw') ? (Number(q.get('yaw')) * Math.PI) / 180 : view === 'back' ? Math.PI - 0.55 : view === 'full' ? 0.32 : view === 'face' ? 0.1 : view === 'close' ? 0.06 : -0.3;
 function frame(t: number): void {
   seats.forEach((s, i) => {
-    s.draw(t); const go = along(s, t), soft = view === 'full' || view === 'back' ? 0.6 : 1, x = i * GAP + go[0] * soft, z = go[2] * soft, c = cams[i]!, tall = s.kind === 'yefim' ? 0.94 : 1, aim: V = view === 'full' || view === 'back' ? [0, 0.93 * tall, 0] : view === 'face' ? [0, 1.6 * tall, 0.05] : view === 'hands' ? [0, 1.12 * tall, 0.25] : [0, 1.4 * tall, 0.08], d = view === 'full' || view === 'back' ? 5.0 : view === 'face' ? 2.2 : view === 'hands' ? 2.0 : 2.7;
+    s.draw(t); const go = along(s, t), soft = view === 'full' || view === 'back' ? 0.6 : 1, x = i * GAP + go[0] * soft, z = go[2] * soft, c = cams[i]!, tall = s.kind === 'yefim' ? 0.94 : 1, aim: V = view === 'full' || view === 'back' ? [0, 0.93 * tall, 0] : view === 'face' ? (() => { const h = s.head(), e = s.path ? go : [0, 0, 0]; return [h[0] - e[0]!, h[1] + 0.07, h[2] - e[2]!] as V; })() : view === 'hands' ? [0, 1.12 * tall, 0.25] : [0, 1.4 * tall, 0.08], d = view === 'full' || view === 'back' ? 5.0 : view === 'face' ? 1.9 : view === 'hands' ? 2.0 : 2.7;
     c.position.set(x + aim[0] + Math.sin(yaw0) * d, aim[1] + (view === 'full' ? 0.35 : view === 'back' ? 0.45 : 0.12), z + aim[2] + Math.cos(yaw0) * d); c.lookAt(x + aim[0], aim[1], z + aim[2]);
     sun.target.position.set(x, 0.9, z); sun.position.set(x - 2.6, 4.2, z + 3.1); (scene.getObjectByName('sky') as THREE.Object3D).position.copy(c.position);
     renderer.setViewport(i * tw, 0, tw, H); renderer.setScissor(i * tw, 0, tw, H); renderer.render(scene, c);
