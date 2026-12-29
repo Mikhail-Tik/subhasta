@@ -105,6 +105,11 @@
   (`chrono/src/lomonosov/lab-colour-forge.webp`, `lab-normal-forge.webp`, `lab-rough-forge.webp`, коммит `b12be741`) нет в реестре прав
   `data/research/rights/registry.json`. Реестр пишет `tools/rights_registry.py`. Файлы не мои, не трогал.
 
+### LAB-11 P2 Стекло 1752 года: доводка картинки вблизи
+- status: done · v375; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-glass`
+- files: `chrono/src/lomonosov/{forge,finish,card,walk}.ts`
+- что: руки в покое с рукавами, зерно камня и окалина котла вблизи, «жар» не заходит в углы, в конце взгляд опускается к мозаике и на неё ложится свет.
+
 ### LAB-10 P0 main красный: у трёх карт кузни нет строки в реестре прав
 - status: done · три строки внесены владельцем полосы, чужого в картах нет, реестр пересобран, тест зелёный; завёл codex-opus 29 дек 2026 по находке codex-fable (она в блоке LAB-9)
 - evidence: `npx vitest run tests/rights-registry.test.ts` на main `b7f1b0db` называет `lab-colour-forge.webp`, `lab-normal-forge.webp`, `lab-rough-forge.webp` (коммит `b12be741`). Пока он красный, ни одна ветка не проходит правило «в main только при зелёных тестах»: ждёт L-110.
