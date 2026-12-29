@@ -3,7 +3,7 @@
 import * as T from 'three';
 import { Batch, type Point } from './work';
 import { buildFigure, mouthAt, type DressSpec } from '../room/people';
-import { CLOTH_VERTEX, clothPars, clothColor, clothNormal, CLOTH_ROUGH, CLOTH_METAL, CLOTH_EDGE } from '../room/cloth';
+import { STUFF, CLOTH_VERTEX, clothPars, clothColor, clothNormal, CLOTH_ROUGH, CLOTH_METAL, CLOTH_EDGE } from '../room/cloth';
 import { skinUniforms, SKIN_VERTEX, SKIN_FRAGMENT } from '../room/skin';
 import { KIND } from '../room/skeleton';
 import { LIP_DROP } from '../room/figure';
@@ -74,18 +74,51 @@ export function headGeometry(role: Part, index: number) {
   return {g,fig};
 }
 
-function surface(expression:T.Vector2) {
+// The common head already contains a sphere and a coloured cap in each
+// socket. Turn those caps on the spheres. Keep the eyelids, skin, highlights
+// and eyebrows on the head, including while the driver looks down at the bit.
+function gazeOf(g:T.BufferGeometry){
+  const {position:p,aStuff,color}=g.attributes;
+  const bounds=new T.Box3(),one=new T.Box3(),pt=new T.Vector3(),centre=pt.clone(),local=pt.clone();
+  for(let j=0;j<p.count;j++)if(aStuff.getX(j)===STUFF.eye&&color.getX(j)>.3){
+    bounds.expandByPoint(pt.fromBufferAttribute(p,j));
+    if(pt.x>0)one.expandByPoint(pt);
+  }
+  bounds.getCenter(centre);
+  const gaze=new T.Vector3(0,0,one.isEmpty()?0:.502*(one.max.y-one.min.y));
+  return {gaze,aim(mesh:T.Mesh,goal:T.Vector3|undefined){
+    if(!goal)return;
+    mesh.worldToLocal(local.copy(goal)).sub(centre);
+    // In the head's bind pose the eyes face -Z. Only the last few degrees
+    // of a turn belong to the eyes, the rest belongs to the neck.
+    const z=Math.max(.14,-local.z);
+    gaze.x=T.MathUtils.clamp(local.x/z,-.245,.245);
+    gaze.y=T.MathUtils.clamp(local.y/z,-.226,.157);
+  }};
+}
+
+function surface(expression:T.Vector2,gaze:T.Vector3) {
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.86,side:T.DoubleSide,envMapIntensity:.3});
   mat.onBeforeCompile=s=>{
-    Object.assign(s.uniforms,skinUniforms(),{expression:{value:expression}});
+    Object.assign(s.uniforms,skinUniforms(),{expression:{value:expression},gaze:{value:gaze}});
     s.vertexShader=s.vertexShader
       .replace('#include <common>','#include <common>\n'+CLOTH_VERTEX.pars+'\n'+SKIN_VERTEX.pars+
-        '\nattribute float aFig; attribute vec3 aSkin; uniform vec2 expression;')
+        '\nattribute float aFig; attribute vec3 aSkin; uniform vec2 expression; uniform vec3 gaze;')
+      .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
+        vec3 arc=vec3(0.);
+        if(aStuff.x>8.5 && color.r<.3){
+          vec3 pole=normalize(vec3(gaze.xy,-1.));
+          vec3 spin=vec3(pole.y,-pole.x,0.);
+          arc=cross(spin,normal);
+          arc+=cross(spin,arc)/(1.-pole.z);
+          objectNormal+=arc;
+        }`)
       .replace('#include <begin_vertex>',`#include <begin_vertex>
         ${CLOTH_VERTEX.main}
         ${SKIN_VERTEX.main}
         int kind=int(aSkin.x+.5)>>8;
         if(kind==${KIND.lid}){
+          transformed+=arc*gaze.z;
           transformed.y=mix(transformed.y,aSkin.z-.0045,expression.x*.94);
           transformed.z+=.0035*expression.x;
         }
@@ -179,7 +212,8 @@ export function portraits(root:T.Group) {
     for(const part of bone.children)if(part instanceof T.Mesh)part.visible=false;
     const {g,fig}=headGeometry(role,i);
     const expression=new T.Vector2();
-    const mesh=new T.Mesh(g,surface(expression));
+    const eyes=gazeOf(g);
+    const mesh=new T.Mesh(g,surface(expression,eyes.gaze));
     // The shared figure looks down -Z. G-1 looks down +Z. Set the rigid
     // bind transform once and let the actual neck carry it on every step.
     const size=i===3?1.125:1.089;
@@ -194,11 +228,12 @@ export function portraits(root:T.Group) {
     stock(chest,skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(chest)],i);
     if(role.scale)man.scale.setScalar(role.scale);
     man.scale.x*=role.width;
-    return {expression,fig};
+    return {expression,fig,eyes,mesh,man};
   });
   return (clock:number,speaking:string)=>{
-    cast.forEach(({expression,fig},i)=>{
-      const dt=(clock+i*1.43)%(3.45+i*.32);
+    cast.forEach(({expression,fig,eyes,mesh,man},i)=>{
+      eyes.aim(mesh,man.userData.gaze);
+      const dt=(clock+i*1.43+(i===1?.41:0))%(3.45+i*.32);
       const shut=1-T.MathUtils.smoothstep(Math.abs(dt-.47),.017,.103);
       expression.set(shut,speaking===fig.id?mouthAt(fig,clock,null,i):0);
     });

@@ -13,6 +13,8 @@ const clamp = T.MathUtils.clamp;
 
 export function follow(r: Walker, eye: T.Vector3, lean: number, busy: number, t:number, height=1.62) {
   const v=r.man.position;
+  const gaze=(r.man.userData.gaze??=new T.Vector3()) as T.Vector3;
+  gaze.copy(eye);
   const d=Math.atan2(eye.x-v.x,eye.z-v.z)-r.man.rotation.y;
   const angle=clamp(Math.atan2(Math.sin(d),Math.cos(d)),-1.16,1.16)*(1-busy);
   const pitch=-Math.atan2(eye.y-v.y-height,Math.hypot(eye.x-v.x,eye.z-v.z));
@@ -125,7 +127,7 @@ export function meeting(c:Cast) {
     stride(r,phase,run,sit);
     if(crouch){ for(const key of ['L','R']){r.turn('thigh'+key,-.1-crouch*2.6);r.turn('shin'+key,.17+crouch*4.8);}}
     const busy=keeper ? ease(37.3,40,t)*(1-ease(53.42,56,t)) : 1-ease(13.8,15.9,t)+ease(35,38,t)*.86;
-    const glance=hold*(.25+.615*Math.pow(.5+.5*Math.cos(1.28*clock-1.86),3)+attend);
+    const glance=hold*(.045+.84*Math.pow(.5+.5*Math.cos(1.28*clock-1.86),3)+attend);
     lead.copy(eye);
     if(keeper){
       lead.lerp(new T.Vector3(-1.665,1.106,-7.329+.081*Math.sin(clock)),writing);
@@ -135,6 +137,7 @@ export function meeting(c:Cast) {
     }else{
       lead.lerp(new T.Vector3(-3.018,1.481,1.146),Math.min(1,glance));
       lead.y-=bow*.591;
+      lead.x+=.172*attend;
     }
     follow(r,lead,lean+.036*sit-.034*listening,fresh?0:busy*(1-listening),clock,keeper?1.705:1.62);
     if(fresh&&!keeper&&t>78){
