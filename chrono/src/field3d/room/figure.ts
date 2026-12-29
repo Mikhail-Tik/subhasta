@@ -568,6 +568,9 @@ export type HairCut = 'short' | 'long' | 'bun' | 'wig';
  *  (`crown`, 1 — bare to above the ears); a lock combed forward over the brow (`fringe`); curls (`curl`) and a full head (`volume`);
  *  the hair over the ears and down the nape to the collar (`nape`, 0..1); the parting on the left (+) or the right (−) (`part`). */
 export interface HairStyle { burn?: number; burnW?: number; bald?: number; temple?: number; crown?: number; fringe?: number; curl?: number; volume?: number; nape?: number; part?: number;
+  /** P-20: rolled curls laid along the sides above the ears, two one over the other, as older officers wore them about 1800 (Kutuzov on
+   *  Cardelli's profile), 0..1; a head of thick curls standing off it in lumps, not a smooth cap (Bagration's), 0..1 */
+  rolls?: number; curly?: number;
   /** a woman's way: the hair laid smooth over the ears (0..1), parted in the middle (0..1) */
   ears?: number; centre?: number;
   /** S-9: how a woman's hair is put up: a knot at the nape (as before), brushed up into a knot on the crown, a coil at the back of the head,
@@ -658,6 +661,11 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
   const rise = (v: number): number => Math.sin((Math.PI / 2) * v ** 1.3);
   const strand = (a: number, y: number): number => Math.sin(a * 7 + seed * 5 + 1.6 * Math.sin(y * 34 + a * 2)) * 0.6 + Math.sin(a * 13 - y * 26 + seed) * 0.4;
   const curls = (a: number, y: number): number => Math.sin(a * 11 + seed * 3 + Math.sin(y * 70 + a * 5) * 2.2) * Math.sin(y * 95 + a * 4 + seed);
+  /* P-20: the rolls over the ears, and the lumps of a curly head (each in the hair's own thickness, so that the hair's line stays where it is) */
+  const rolls = o.rolls ?? 0, curly = o.curly ?? 0;
+  const rollAt = (c: number, s: number, y: number): number => rolls === 0 ? 0 : rolls * 0.0085 * smooth(0.5, 0.8, Math.abs(c)) * smooth(-0.6, -0.25, s) * smooth(0.75, 0.45, s)
+    * Math.abs(Math.sin(Math.PI * (y - 0.012 - 0.004 * s) / 0.019)) ** 0.7 * smooth(0.01, 0.016, y) * smooth(0.054, 0.047, y);
+  const lumpAt = (a: number, y: number): number => curly === 0 ? 0 : curly * 0.0055 * Math.max(0, 0.4 + 0.6 * Math.sin(a * 7 + seed * 2 + 1.5 * Math.sin(y * 45 + a)) * Math.sin(y * 85 + a * 2 + seed)) ** 1.3;
   /* a known face gets a finer line of hair, so that its brow and temples read without steps */
   /* P-8: more columns round the head, and twice as many over the face as over the back (as the head's own skin has them), so that
      the line at the brow, the temples and before the ears runs without steps */
@@ -694,7 +702,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     /* (P-16: about and behind an ear that is shown the hair lies close to the skull, below a finger over the ear's top, so that the ear
        stands whole over it and the hair goes on behind it, as short hair lies there) */
     const flat = (o.ears ?? 0) < 0.5 ? 1 - 0.7 * aroundEar(c, s) * smooth(0.036, 0.014, y) : 1;
-    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k * flat + (thick * k * (1 + 0.06 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.0045 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted * flat);
+    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k * flat + (thick * k * (1 + 0.06 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.0045 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y) + k * (rollAt(c, s, y) + lumpAt(t * TAU, y) * smooth(low + 0.005, low + 0.02, y))) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted * flat);
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
     /* S-9: over a whole crown the last ring draws together into a point, else a coin of bare skin is seen from above */

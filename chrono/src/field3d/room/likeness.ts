@@ -103,22 +103,36 @@ export const LIKENESSES: readonly Likeness[] = [
   {
     id: 'kutuzov', name: 'М. И. Кутузов', born: 1747, seen: 1812, died: 1813, height: 1.68, stout: 1,
     /* P-9: «so very corpulent and unwieldy» (Wilson); on the 1912 plate the head sits low on a heavy trunk, the neck hardly seen */
-    build: { neck: 0.02, chest: 0.35, belly: 0.75, stoop: 0.16, shoulders: -0.018 },
+    /* P-20: a big head on that trunk, as every lifetime type shows it (Hopwood's and Orłowski's heads are a fifth of the shoulders' breadth
+       and more): a reconstruction of the measure */
+    build: { head: 1.06, neck: 0.02, chest: 0.35, belly: 0.75, stoop: 0.16, shoulders: -0.018 },
     /* the stoop and the let-down shoulders are ours (a reconstruction): a heavy man of 65 «unwieldy» (Wilson), bent forward on the 1912 plate */
     /* a broad fleshy face, heavy jowls and a double chin, a small mouth, a short round nose; the right eye narrowed since the wounds */
     /* P-10: rounder and puffier, as on the 1912 plate — heavy cheeks hanging over the jaw, the double chin, bags under the eyes; a fleshy nose,
        not a sharp one; the right eye nearly shut */
-    face: { wide: 1.12, long: 0.92, full: 2, jowl: 2.2, chin2: 1.4, chin: -0.35, jaw: 1.04, noseLen: 0.9, hook: -0.2, noseW: 1.18, bulb: 0.85, lips: 0.9, mouth: 0.9,
-      eyeGap: 1.02, eyeSize: 0.92, lid: 0.65, squint: [0.9, 0.06], browH: -0.2, browThick: 0.7, forehead: 0.6, scar: 1, cheek: 1, old: 1 },
-    /* bald over the crown; the grey hair left at the sides is brushed forward over the temples */
-    hair: { colour: 0xb5b0a6, grey: 1, crown: 0.95, burn: 0.35, burnW: 0.2, volume: 0.15 },
+    /* P-20, by the three lifetime types of Rovinsky (cols. 573–576): Cardelli's profile, «самый лучший и похожий», a high forehead
+       sloping back, brows in a high arch, a straight nose with a fleshy round tip, a small mouth with the upper lip forward, soft cheeks
+       and a soft double chin with no edge; Hopwood after Saint-Aubin (London, 1813): a round heavy face, the brows raised, both eyes open,
+       the right one smaller; Orłowski–Cardelli (1812): the right eye's slit narrower and lower. The face lively, as Mme de Staël and
+       Wilson saw it («vivacité dans la physionomie», «engagingly intellectual»): not the half-shut eyes of before */
+    face: { wide: 1.02, long: 0.99, full: 1.35, jowl: 1.4, chin2: 1.15, chin: -0.3, jaw: 1.02, noseLen: 1.04, hook: 0.05, noseW: 1.08, bulb: 0.6, lips: 0.86, mouth: 0.86,
+      eyeGap: 1.0, eyeSize: 1.04, lid: 0.15, squint: [0.5, 0], browH: 1.5, browArch: 2.4, browTail: 0.5, browThick: 0.75, forehead: 0.85, scar: 1, cheek: 0.35, old: 0.3 },
+    /* P-20: not bald: every lifetime image of 1812–1813 shows grey hair over the whole head — on Cardelli's profile curled and brought up
+       and forward over the temple in rolls, on Hopwood's brushed up off a high forehead; the line gone back from the brow and the temples,
+       short hair before the ears, no whiskers (the bald crown of before came from the 1912 plate, where a cap hides the head) */
+    hair: { colour: 0xc8c3b8, grey: 1, bald: 0.3, temple: 0.3, volume: 0, curl: 0.6, rolls: 2, curly: 0.9, nape: 0.15, burn: 0.25, burnW: 0.12 },
     eyes: 0x4a4a42,
     /* P-14: the brows darker than the grey hair, as on the 1912 plate; a pale grey of their own read blue in the evening light of a room */
     browColour: 0x5c554c,
     wear: { plain: true, sashOver: true, surtout: true, cap: { kind: 'forage', colour: 0xeeebe3, except: ['izba'] } },
-    basis: 'По портрету в издании 1912 г. (с портрета у Н. К. Шильдера), запискам К. Ф. Толя и Русскому биографическому словарю: грузный, лысый, правый глаз прищурен после пули через висок.',
+    basis: 'По трём прижизненным типам портретов у Ровинского (профиль Кардели, Орловский — Кардели 1812, Гопвуд 1813), запискам К. Ф. Толя, словам Вильсона и изданию 1813 г.: грузный, седые волосы надо лбом и у висков, правый глаз сужен после двух пуль; повязки на глазу ни одно прижизненное изображение не показывает.',
     sources: [
       { kind: 'portrait', text: `Фельдмаршал князь М. И. Кутузов-Смоленский, с портрета из «Императора Александра I» Н. К. Шильдера; ${VORONOVSKY}, ил. 28 к с. 168`, url: plate(245), grade: 'V' },
+      { kind: 'portrait', text: 'Кн. М. И. Кутузов, профиль, грав. Кардели (по Ровинскому — «самый лучший и похожий» тип, прототип медалей): Отечественная война и русское общество. 1812–1912. Т. 4. М.: Т-во И. Д. Сытина, 1912, с. 3', url: 'https://archive.org/details/otechestvennajavojnairusskoeobschestvo172/page/n12/mode/1up', grade: 'V' },
+      { kind: 'portrait', text: '«Prince Koutousoff», engraved by Hopwood, from an original drawing; London, Longman & Co., 2 Aug. 1813 (тип Сент-Обена): Н. К. Шильдер. Император Александр Первый. Т. 3. СПб.: изд. А. С. Суворина, 1905, лист к с. 38', url: 'https://archive.org/details/imperatoraleksandrpervyjt317/page/n48/mode/1up', grade: 'V' },
+      { kind: 'portrait', text: 'Кутузов на коне, рис. А. Орловский, грав. Кардели, 1812 (по Ровинскому «очень схож»): Н. К. Шильдер. Император Александр Первый. Т. 3. СПб.: изд. А. С. Суворина, 1905, лист к с. 177', url: 'https://archive.org/details/imperatoraleksandrpervyjt317/page/n230/mode/1up', grade: 'V' },
+      { kind: 'words', text: 'Типы портретов и их сходство: Д. А. Ровинский. Подробный словарь русских гравированных портретов. Т. 1. СПб., 1886, стб. 573–576', url: 'https://archive.org/details/rovinskijdapodrobnyjslovarrusskihgrav4/page/n304/mode/1up', grade: 'S' },
+      { kind: 'words', text: 'Рана 1774 г.: пуля «вошла в левый висок и вышла у правого глаза» (с. 17); рана 1788 г.: «пуля вошла в щоку, и прошла насквозь в затылок» (с. 362, примеч.). Жизнь и военные подвиги генерал-фельдмаршала светлейшего князя М. И. Голенищева-Кутузова-Смоленского. СПб.: Военная тип., 1813', url: 'https://archive.org/details/Zhiznivoennyepodvigigeneralfeldmarsha8/page/n17/mode/1up', grade: 'V' },
       { kind: 'words', text: `«в сюртуке без эполет, в белой фуражке без козырька, в шарфе через плечо и с нагайкой в руке»: ${TOLL}`, grade: 'S' },
       { kind: 'words', text: '«so very corpulent and unwieldy that he was obliged to move about, even when in the field, in a little four-wheeled carriage with a head, called a droska» — «так тучен и неповоротлив, что даже в поле передвигался в маленьких четырёхколёсных дрожках с верхом» (перевод редакции; лет ему Уилсон даёт 74, на деле 67): Sir Robert Wilson. Narrative of Events during the Invasion of Russia by Napoleon Bonaparte. London, 1860, с. 131', url: 'https://archive.org/details/narrativeofevent00wils/page/n162/mode/1up', grade: 'V' },
       { kind: 'words', text: 'Рана 1774 г.: «пуля ударила его в левый висок и вылетела у правого глаза»; рана 1788 г. «не оставила других последствий, как только, что один глаз несколько искосило». Русский биографический словарь. Т. 9. СПб., 1903, с. 631–633 (по распознанному тексту, страница не сверена)', url: 'https://archive.org/details/russkijbiograficheskijslovart9knap39', grade: 'S' },

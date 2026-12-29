@@ -172,10 +172,12 @@ describe('the commanders on the field (P-7)', () => {
       expect(look.beard, id).toBe(like.beard?.len ?? 0);
       expect(look.colours.get(22), id).toBe(`#${like.hair.colour.toString(16).padStart(6, '0')}`);
     }
-    /* Kutuzov is stout and bald, Barclay tall and lean: not one figure twice */
+    /* Kutuzov is stout, Barclay tall and lean and bald to the crown: not one figure twice (P-20: Kutuzov's lifetime portraits — Cardelli's
+       profile, Orłowski's of 1812, Hopwood's of 1813 — show grey hair over the whole head, gone back from a high forehead, not a bald crown) */
     const k = fieldLook(undefined, 'kutuzov'), b = fieldLook(undefined, 'barclay');
     expect(k.girth).toBeGreaterThan(b.girth);
-    expect(k.bald).toBeGreaterThan(0.5);
+    expect(k.bald).toBeGreaterThan(0.2);
+    expect(b.bald - k.bald).toBeGreaterThan(0.5);
   });
   it('a man without a record keeps the look of his package', () => {
     const look = fieldLook(undefined, 'someone-unknown');
