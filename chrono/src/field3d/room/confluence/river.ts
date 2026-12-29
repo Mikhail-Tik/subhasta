@@ -1,3 +1,4 @@
+import { landings } from './shoal';
 import { firstDip,ownBreath } from './rite';
 import * as THREE from 'three';
 import type { RoomScene } from '../../../types/sandbox';
@@ -59,7 +60,8 @@ function current() {
 const surface = /* glsl */ `
   uniform float uT, uSunK, uDay, uMirrorK, uLevel, morning;
   uniform vec3 uTop, uHorizon, uSun;
-  uniform vec4 uMoon, foot, plumes[5];
+  uniform vec4 uMoon, foot, plumes[5], currents[5];
+  uniform float departed;
   uniform sampler2D uMirror, ripples, walkers, contactMap;
   varying vec3 vWorld, vFlow, vTint;
   varying vec4 vMirror, vBox;
@@ -75,6 +77,8 @@ const surface = /* glsl */ `
     vec2 g=(a.gb-.5)*.093+(b.rg-.5)*.053+(b.ba-.5)*.058+(chop.ba-.5)*.071;
     vec2 st=(p+vec2(0.,10.)+.088*(b.rg-.5)+.048*(chop.gb-.5))/24.;
     vec4 wake=(texture2D(walkers,st)-128./255.)*3.;
+    float remain=1.-departed*(1.-smoothstep(.28,.98,length(p-vec2(8.61,5.45))));
+    wake*=remain;
     float phase=uT*2.64+2.9*chop.r+.7*b.g;
     vec2 wave=wake.rg*cos(phase)+wake.ba*sin(phase);
     float energy=min(1.,dot(wake,wake));
@@ -91,6 +95,31 @@ const surface = /* glsl */ `
         float wake=center.w*exp(-54.*front*front-1.65*center.z)*sin(36.*front+2.34*b.r);
         g+=.164*wake*q/d1;
         rings+=wake;
+      }
+    }
+    // A broken silhouette follows the head forward and down. Cells drift
+    // downstream and burst at different ages, after the head has passed.
+    float body=0.,foam=0.;
+    if(currents[0].w>0. && p.x<22. && abs(p.y)<15.){
+      for(int j=0;j<5;j++){
+        vec4 at=currents[j];
+        if(at.w<.001)break;
+        vec2 q=p-at.xy;
+        if(dot(q,q)>.93)continue;
+        q+=.143*(b.rg-.5)+.051*(a.rg-.5);
+        float depth=smoothstep(0.,.54,at.z)*(1.-smoothstep(1.58,2.31,at.z));
+        vec2 stretch=q*vec2(2.55,3.93)+vec2(.21,.12)*depth;
+        body+=depth*exp(-dot(stretch,stretch))*(.51+.56*chop.b);
+        q.y-=.112*at.z;
+        float air=at.w*exp(-12.*dot(q,q))*(.53+.36*sin(at.z*6.21+.41));
+        vec2 cells=q*vec2(14.,12.);
+        vec2 cell=floor(cells);
+        float r=fract(sin(dot(cell,vec2(27.,51.7)))*5421.);
+        vec2 dp=fract(cells)-vec2(.28+.41*r,.31+.39*fract(7.*r));
+        float radius=(.036+.16*fract(3.68*r))*sin(3.14159*fract(at.z*.93+r));
+        float edge=length(dp)-radius;
+        foam+=air*(.51+.49*chop.r)*exp(-184.*edge*edge)*(1.-smoothstep(-.021,.109,dp.y));
+        g+=air*(chop.ba-.5)*.14;
       }
     }
     if(foot.w<0.){
@@ -128,10 +157,11 @@ const surface = /* glsl */ `
       vec3 seen=textureLod(uMirror,clamp(uv,.002,.998),.04+smoothstep(7.,37.,d)*1.23).rgb;
       // Beyond the near reflection the footprint of a texel spans
       // many wavelets. Blend out the sharp line of the mirrored horizon.
-      float farWater=smoothstep(19.,126.,d*(.85+.33*chop.g));
-      float spread=farWater*(.58+.39*smoothstep(1.,6.,cameraPosition.y));
-      refl=mix(sky,seen*.29,uMirrorK*(1.-spread));
-      refl*=1.-.34*spread;
+      float ridge=smoothstep(2.,11.,cameraPosition.y);
+      float farWater=smoothstep(7.+12.*ridge,24.+102.*ridge,d*(.93+.14*chop.g));
+      float spread=farWater*(.96+.01*ridge);
+      vec3 farSky=mix(sky*.41,sky*.66,ridge);
+      refl=mix(mix(sky,farSky,spread),mix(seen*.29,farSky,spread),uMirrorK);
     }
     refl=mix(refl,refl*vec3(1.06,.96,.71)+vec3(.024,.023,.008),morning);
     float shallow=1.-smoothstep(.78,3.86,p.x+(a.r-.5)*.62);
@@ -153,7 +183,7 @@ const surface = /* glsl */ `
     float crest=max(0.,rings+.33*chop.a-.13);
     c+=uDay*vec3(.22,.186,.128)*smoothstep(.33,.88,crest)*broken*(.03+.17*b.b)*smoothstep(.2,.62,chop.a);
     c+=uDay*vec3(.063,.056,.048)*smoothstep(.54,.79,b.a)*smoothstep(.43,.81,chop.g)*(.3+f);
-    float meniscus=texture2D(contactMap,st+.0024*(a.rg-.5)).r;
+    float meniscus=remain*texture2D(contactMap,st+.0024*(a.rg-.5)).r;
     // Where a body interrupts the glitter path, see a short length of wet
     // fabric through the surface, and its dark reflection downstream.
     float gloom=texture2D(contactMap,st+vec2(.008,.001)*(1.+.6*b.a)).r;
@@ -161,13 +191,15 @@ const surface = /* glsl */ `
     // patches obscured sleeves and made flat discs around standing figures.
     float soften=1.-smoothstep(3.,11.,d);
     float wakeSide=texture2D(contactMap,st-.003*V.xz+.018*g).r;
-    float shortShadow=gloom*.09+meniscus*.11+wakeSide*.05;
+    float shortShadow=remain*(gloom*.021+meniscus*.029+wakeSide*.017);
     c=mix(c,bed,shortShadow);
-    float rim=smoothstep(.09,.34,meniscus)*(1.-smoothstep(.38,.81,meniscus));
+    float rim=smoothstep(.09,.37,meniscus)*(1.-smoothstep(.38,.81,meniscus))*(.55+.39*b.g)*(1.-smoothstep(.04,.45,body));
     float lap=sin(phase-12.*meniscus+3.*b.b);
     c+=vec3(.19,.164,.12)*rim*uDay*(.25+.75*broken)*smoothstep(-.66,.81,lap);
-    c*=1.-.23*meniscus*(1.-.4*lap);
+    c*=1.-.041*meniscus*(1.-.4*lap);
     c+=vec3(.091,.081,.058)*rim*soften*uDay*smoothstep(.43,.69,b.g+.42*rings);
+    c=mix(c,bed*vec3(.84,.96,.78),min(.53,body*.54));
+    c+=foam*uDay*vec3(.81,.72,.57);
     float ridges=smoothstep(.076,.36,energy)*smoothstep(.26,.77,broken);
     c+=vec3(.092,.076,.042)*ridges*pow(max(.0,rings+.21*b.a),3.)*uDay;
     if(foot.w<0.){
@@ -208,7 +240,7 @@ const surface = /* glsl */ `
     // Transmission is strongest when looking down. It is the submerged
     // surface itself that fades with its depth, in the linen shader.
     float windows=smoothstep(.043,.37,ndv);
-    float transmission=(.051+.127*windows+.142*shallow+.34*meniscus+.085*shadow);
+    float transmission=(.051+.127*windows+.142*shallow+.071*meniscus+.034*shadow+.14*body);
     if(foot.w<0.)transmission+=.285*exp(-9.*length(p-foot.xy));
     transmission*=1.-smoothstep(13.,23.,p.x);
     transmission*=1.-.7*smoothstep(.05,.54,flash);
@@ -295,6 +327,8 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
   const opposite=new THREE.Mesh(edge,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));
   opposite.name='Пойма за рекой';group.add(opposite);
   const plumes=Array.from({length:5},()=>new THREE.Vector4(0,0,0,0));
+  const currents=Array.from({length:5},()=>new THREE.Vector4());
+  const departed={value:0};
   const events:Array<[number,number,number,number,boolean]>=[];
   for(const [start,x,z,own] of data.people!.filter(p=>!!firstDip[p.id]).map(p=>
       [firstDip[p.id]!,p.at[0],p.at[1],false] as const)){
@@ -360,13 +394,30 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
         if(t-at>1.5||i===5)break;
         plumes[i++]!.set(x,z,t-at,strength*smooth(1.5,1,t-at));
       }
-      if(i<5)plumes[i]!.w=0;
+      if(!entered && t>48){
+        for(let n=landings.length-1;n>=0 && i<5;n--){
+          const f=landings[n]!,age=t-f.at;
+          if(age<0 || f.y>-.08)continue;
+          if(age>1.5)break;
+          plumes[i++]!.set(f.x,f.z,age,.47*smooth(1.5,.83,age));
+        }
+      }
+      for(;i<5;i++)plumes[i]!.w=0;
+      departed.value=entered?0:smooth(48.4,51,t);
+      i=0;
+      for(const [at,x,z,strength,own] of events){
+        if(t<at||own||strength>1)continue;
+        const age=t-at;
+        if(age>2.7||i===5)break;
+        currents[i++]!.set(x,z,age,smooth(2.7,1.7,age));
+      }
+      for(;i<5;i++)currents[i]!.w=0;
     },
     connect(g:THREE.Group) {
       const water=g.getObjectByName('Вода');
       if(!(water instanceof THREE.Mesh && water.material instanceof THREE.ShaderMaterial)) throw Error('Missing river surface');
       const m=water.material;
-      Object.assign(m.uniforms,{contactMap:{value:contactMap},ripples:{value:noise},walkers:{value:wake},morning,foot:{value:foot},plumes:{value:plumes}});
+      Object.assign(m.uniforms,{contactMap:{value:contactMap},ripples:{value:noise},walkers:{value:wake},morning,foot:{value:foot},departed,currents:{value:currents},plumes:{value:plumes}});
       // In a dive the underside is a genuine ceiling. The single draw
       // also keeps the shore geometry from showing through the entire sky.
       m.side=THREE.DoubleSide;m.forceSinglePass=true;

@@ -32,7 +32,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   if(f.id==='guest')Object.assign(style,{volume:.39,fringe:.86,part:-.31,curl:.19,burn:.13});
   if(f.id==='uncle')Object.assign(style,{volume:.27,bald:.24,temple:.4,fringe:.17,nape:.77});
   if(f.id==='friends')Object.assign(style,{volume:.42,part:.28,curl:.92,fringe:.34,nape:.53});
-  const head=detailedHead(f.id,face,0,{seed,old,woman,heavy:young?.78:looks?.stout??0,mood:f.id==='joy'||f.id==='mother'||f.id==='guest'?1:young||f.id==='listener'?2:woman?0:Math.floor(r()*4)},
+  const head=detailedHead(f.id,face,0,{seed,old,woman,heavy:young?.78:looks?.stout??0,mood:f.id==='joy'||f.id==='mother'||f.id==='guest'?1:young||f.id==='listener'||f.id==='sister'?2:woman?0:Math.floor(r()*4)},
     woman,1,undefined,undefined,woman,woman?undefined:hairLine(cut,seed,style));
   if(!head)return false;
 
@@ -176,7 +176,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
           // Bias-cut cloth pulled obliquely towards the knot. A fold has
           // one broad lit side, a narrow trough and loses height at the crown.
           const angle=a*6.3+seed+17*y+1.1*sin(3*a-23*y);
-          const pleat=.0054*sin(angle)+.0024*sin(angle*2+.83)+.0038*cos(12*a-34*y);
+          const pleat=.0072*sin(angle)+.0034*sin(angle*2+.83)+.0047*cos(12*a-34*y);
           const ease=(.0054+pleat)*(.38+.79*edge)*smooth(.015,.079,Math.hypot(x,z));
           point.x+=sin(a)*ease;point.z-=cos(a)*ease;
           point.y+=edge*(.004*sin(3*a+seed)+.0027*cos(a*9+seed))
@@ -218,6 +218,15 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
     }
     throat.computeVertexNormals();
     wrap.push(throat);
+    // The lower edge doubles back under the chin. The tucked half sits
+    // higher on one cheek and opens out in an uneven fan at the collar.
+    const sideFold=sin(seed+.14)>.3?1:-1;
+    b.add(surface(41,12,(u,v)=>{
+      const s=u*2-1,fall=1-s*s, pleat=sin(v*11+1.33*s+seed);
+      const depth=.006*pleat+.009*sin(v*3.14);
+      return [s*(.084+.019*v),-.046-.073*fall-.036*v+s*.015*sideFold+.004*pleat,
+        -.023-.085*fall-.007*v-depth];
+    },(u,v)=>.96+.18*sin(11*v+2.66*u+seed-.49),{open:true}),scarf);
     // Hem follows the actual edge of the shared scarf.
     const edge=wrap[0]!.getAttribute('position');
     const ring:Array<THREE.Vector3>=[];

@@ -1,4 +1,4 @@
-import { childBed, childLine } from './ground';
+import { reunion } from './shoal';
 import { smooth } from '../wind';
 import type { Ending } from './walk';
 
@@ -19,14 +19,8 @@ export function immersion(t:number) {
   return between(cycle%4,0,.92,2.03,2.94);
 }
 
-// Only the relative of the person who kept his shirt walks out here.
-// The walker's feet, the cloth, the gaze and the wake use one position.
-export function childAt(t:number,end:Ending){
-  const returning=end==='bank'?smooth(48.4,62.4,t):0;
-  const x=8.61-8.53*returning,z=childLine(x),bed=childBed(x,z);
-  return {x,z,bed,stride:(8.61-x)*7.41,walk:smooth(.002,.05,returning)*smooth(1,.947,returning),
-    cover:end==='bank'?smooth(61.45,63.68,t):0};
-}
+// The child's own feet, the wet prints, the cloth and the hands use a common clock.
+export function childAt(t:number,end:Ending){return reunion(t,end==='bank');}
 
 // Elapsed time, bed position x/z, height of the eye, azimuth, pitch and
 // field of view in degrees. The current passes through a shallow gravel bar.
@@ -96,11 +90,12 @@ const sand:Mark[]=[
  [54,1.08,4.07,1.17,-99,-9,16],
  [56,.64,4.17,1.17,-98,-10,21],
  [58,-.14,4.47,1.32,-97,-11,31],
- [59.62,-.68,4.91,1.4,-95,-17,44],
- [61.5,-.66,5.14,1.4,-90,-24,56],
- [63.7,-.53,5.14,1.28,-90,-24,56],
- [65.1,-.67,5.1,1.18,-92,-13,46],
- [66.65,-.87,5.12,1.24,-148,-15,53],
+ [59.62,-.68,4.56,1.4,-103,-26,51],
+ [61.5,-.66,5.14,1.37,-90,-29,58],
+ [63.7,-.57,5.14,1.14,-90,-20,57],
+ [65.1,-.62,5.1,1.095,-92,-13,49],
+ [66.29,-.67,5.105,1.14,-91,-11,47],
+ [67.44,-.847,5.42,1.23,-153,-19,54],
  ...water.slice(-5)
 ];
 
@@ -132,7 +127,7 @@ export function moment(end:Ending,t:number) {
     fov:read(6)+d*25,d,walking,wet:river?between(t,.46,6,60,64.8):0,
     child:childAt(t,end),
     cloth:river?between(t,63,65.4,67.1,69.1):
-      Math.max(between(t,.5,2.7,5.2,7.2),between(t,59.45,61.8,63.61,64.98)),
+      Math.max(between(t,.5,2.7,5.2,7.2),between(t,59.45,61.62,65.36,66.37)),
     son:river?between(t,12,16,20,23)+.68*between(t,28,31,33.3,36.46)+.26*between(t,37.6,39,41.5,44.57):
       Math.max(between(t,4,7,12,15),between(t,18,22,26,28),1.18*smooth(28.1,31,t)+.08*smooth(48,61,t))};
 }

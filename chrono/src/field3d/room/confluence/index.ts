@@ -156,6 +156,7 @@ export function confluence(data: RoomScene) {
         (descending && walkCamera.position.y>12));
       silhouettes.visible=far;
       families.visible=kin.visible=!far;
+      if(!far && outside && !hidden){families.userData.move();kin.userData.move();}
       crowd.visible=outside && !hidden;
       landing.visible=!hidden;
     },

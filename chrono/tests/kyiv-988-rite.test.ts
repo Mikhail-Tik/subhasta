@@ -1,7 +1,8 @@
+import { landings,reunion } from '../src/field3d/room/confluence/shoal';
 import { describe, expect, it } from 'vitest';
 import { kyiv988 as scene } from '../src/data/eras/timemachine/kyiv-988';
 import { firstDip, finishAt, moment, ownBreath } from '../src/field3d/room/confluence/rite';
-import { riverBed } from '../src/field3d/room/confluence/ground';
+import { childBed,riverBed } from '../src/field3d/room/confluence/ground';
 import { staged } from '../src/field3d/room/confluence/bathers';
 
 describe('K-1 · обе стороны реки',()=>{
@@ -82,5 +83,36 @@ describe('K-1 · обе стороны реки',()=>{
     expect(firstDip['little-son']!+10.9).toBeLessThan(ownBreath+12);
     expect(moment('bank',firstDip['little-son']!+10.9).child.walk).toBe(0);
     expect(moment('bank',54).child.walk).toBeGreaterThan(.9);
+  });
+});
+
+describe('K-1 · встреча на берегу',()=>{
+  it('вес на опорной ноге, места шагов совпадают с дном и следами',()=>{
+    let prev=reunion(48,true),slip=0,flight=0;
+    for(let i=1;i<=16*120;i++){
+      const now=reunion(48+i/120,true);
+      flight=Math.max(flight,Math.min(now.left.air,now.right.air));
+      for(const side of ['left','right'] as const){
+        const a=prev[side],b=now[side];
+        if(a.air<.00001 && b.air<.00001)slip=Math.max(slip,Math.hypot(a.x-b.x,a.z-b.z));
+      }
+      prev=now;
+    }
+    expect(flight).toBe(0);
+    expect(slip).toBeLessThan(.0001);
+    expect(landings.filter(f=>f.y>-.08).length).toBeGreaterThan(2);
+    for(const [i,p] of landings.entries()){
+      const foot=reunion(p.at,true)[i%2===0?'left':'right'];
+      expect(foot.x).toBeCloseTo(p.x,5);expect(foot.z).toBeCloseTo(p.z,5);
+      expect(p.y).toBeCloseTo(childBed(p.x,p.z),5);
+      if(i>0)expect(p.at).toBeGreaterThan(landings[i-1]!.at);
+    }
+  });
+  it('сын пригибается, затем прижимается к родителю, руки ещё на плечах',()=>{
+    const duck=moment('bank',62.5),embrace=moment('bank',64.82);
+    expect(duck.child.duck).toBe(1);expect(duck.child.cover).toBeLessThan(1);
+    expect(embrace.child.lean).toBeGreaterThan(duck.child.lean);
+    expect(embrace.child.rub).toBe(1);expect(embrace.cloth).toBe(1);
+    expect(moment('river',64.82).child.rub).toBe(0);
   });
 });

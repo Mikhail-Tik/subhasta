@@ -27,6 +27,15 @@ export class Batch {
   neck: THREE.Vector3 | null = null;
   eye = 0;
   sway: Point = [0, 0, 0];
+  // The head and an arm never share a vertex. Reuse the joint slot,
+  // including the blend around the elbow and a delayed fingertip weight.
+  sleeve(start:number,index:number,bend:number,hand:number,tip=0,end=this.count) {
+    for(let i=start;i<end;i++){
+      const j=i*4;
+      this.joints[j]=index;this.joints[j+1]=-12-tip;
+      this.joints[j+2]=bend;this.joints[j+3]=hand;
+    }
+  }
   place(x: number, y: number, z: number, angle = 0, scale = 1) {
     this.frame.makeRotationY(angle).scale(new THREE.Vector3(scale, scale, scale)).setPosition(x, y, z);
   }
