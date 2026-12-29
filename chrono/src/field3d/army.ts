@@ -20,6 +20,7 @@ import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import { FIGURE, heightOf, HEIGHTS, statureOf } from './shared/stature';
+import { type Aim, LAY, laying, type Mark, markOf } from './shared/laying';
 import { hotOf } from './shared/underfire';
 import { lipOf, onRight } from './shared/whiskers';
 import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, divided, divisionFiles, evenly, extentOf, GATE, mirror, MIX, rideOf, slotOf, type Bout, waveOf, type WaveStep } from './drill';
@@ -123,6 +124,10 @@ const STORM = 700, BACK_MOST = 190, AGAIN = 1560;
 /* L-95 (ours): how far a squadron rides for an enemy squadron and for foot, how near the foot it comes, how often it is tried, m and s; how far the beaten side goes behind
    its place and how far it is ridden after, m */
 const RIDE = { horse: 460, foot: 560, short: 62, chain: 30, least: 58, again: 660, behind: 85, after: 80 } as const;
+/* L-105: how a battery's guns lie at a second: turned from its front, more to the flanks; how far its mark is (null — none); whether its own people mask it */
+interface Lies { turn: number; meet: number; range: number | null; masked: boolean }
+/* L-105: every so many seconds the bodies on the field are looked over for the batteries */
+const SEEN = 40;
 const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d);
@@ -149,6 +154,8 @@ export interface FigureCard { title: string; lines: { label: string; text: strin
 
 /** L-102: and of his moustache */
 const LIP_NOTE = 'Усы — реконструкция. В ранце русского солдата с 14 июля 1808 г. лежала фабра, чёрная краска для усов (А. В. Висковатов, «Историческое описание одежды и вооружения российских войск», ч. 10, 1900, с. 210–211); у гренадер и унтер-офицеров усы показаны почти у всех, у рядовых — примерно у половины, у офицеров пехоты их нет. У французов усы полагались одним гренадерам: «Les seuls grenadiers porteront des moustaches» (É.-A. Bardin, Mémorial de l’officier d’infanterie, 1813, с. 156). Их рота показана на правом фланге батальона: так устав ставит её в первом батальоне полка (Règlement 1791 г., изд. 1793, с. 6), для остальных это допущение.';
+/** L-105: at what the batteries fire */
+const LAY_NOTE = 'Наводка батарей — реконструкция: места батарей взяты из записей плана, а во что они стреляли в данную минуту, источники не говорят. Батарея выбирает часть неприятеля, которую видит перед собой в пределах поворота лафета, держит её несколько выстрелов и берёт другую; когда её заслоняют свои, она молчит. Между выстрелами прислуга поворачивает орудие за хобот.';
 /** L-104: what the men of a line do while they wait under fire */
 const WAIT_NOTE = 'Ожидание под огнём — реконструкция по свидетельствам очевидцев. И. Т. Радожицкий видел при Бородине, что «почти каждый солдат провожает ядро глазами» («Походные записки артиллериста», ч. 1, 1835, с. 153); А. С. Норов пишет, что разговоры там серьёзны («Война и мир (1805–1812)», 1903, с. 45). Поэтому люди ждущего строя смотрят вслед пролетевшему ядру, шепчут, русские крестятся, соседи поворачиваются друг к другу, а большинство стоит неподвижно. Доли — оценка редакции: из ста человек 60 неподвижны, 20 следят за ядром, 10 шепчут или крестятся, 10 смотрят на соседа. Отступающие шагом оглядываются на неприятеля: это допущение.';
 /** L-101: what the card and «Источник» say of a soldier's height */
@@ -166,6 +173,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Конница на месте — реконструкция: в долгом ожидании лошадь отдыхает то одной, то другой задней ногой, опускает шею, мотает головой, отмахивается хвостом, изредка бьёт копытом. Всадник оглядывается, опускает руку с саблей на бедро, наклоняется к шее лошади. Перед маршем и атакой все подбираются. Кто, когда и как долго — наше допущение.',
   'Под огнём — реконструкция по свидетельству очевидца. Л. Рот фон Шрекенштейн пишет, что при Бородине люди «чрезвычайно спокойно» выдерживали сильнейший огонь, и всё же «пригибание (когда ядра проносились вплотную над рядами) не прекращалось совсем» — даже у старых солдат, хотя опасность к этому мигу уже миновала; оглядывались на тех, кого убивало совсем рядом (изд. 1855 г., с. 42, прим. 28, перевод редакции). Поэтому там, где ядро летит низко, люди и всадники клонятся, каждый по-своему, и выпрямляются, а соседи оборачиваются на упавшего. Кто, насколько и как долго — наше допущение.',
   WAIT_NOTE,
+  LAY_NOTE,
   HEIGHT_NOTE,
   LIP_NOTE,
   'Знамёна — реконструкция по уставу и статье. Знаменосец стоит в первой шеренге, пятка древка у правого бедра, стража по сторонам; при наступлении они идут в шести шагах впереди, во время огня отходят на уровень третьей шеренги и не стреляют (французский устав 1 августа 1791 г., с. 10, 150, 157–158, 245). В русском батальоне два знамени, у егерей их не было («Военная энциклопедия», СПб., 1911–1915, статья «Знамя»). У какого полка какие цвета, мы не знаем; ветра в день Бородина прочитанные источники не называют, поэтому шёлк висит и раскрывается на ходу.',
@@ -233,7 +241,7 @@ export class Army {
   private readonly plans = new Map<string, Plan>();
   private readonly tracks = new Map<ArmyUnit, Track>();
   /** L-76: where every part stands at every record, each on ground of its own */
-  private readonly laid = new Map<ArmyUnit, { x: number; z: number; yaw: number }[][]>();
+  private readonly laid = new Map<ArmyUnit, { x: number; z: number; yaw: number; seat?: boolean }[][]>();
   /** L-76: how far ahead of its battalion each company's chain goes out at every record, m */
   private readonly ahead = new Map<ArmyUnit, number[][]>();
   /** L-76: the ground taken by those who stand, and how each part goes round them on each leg */
@@ -1340,7 +1348,7 @@ export class Army {
       /* L-81: just in, a company stands close; it loses its dressing over the next minute, not at the step it sets off with */
       if (part.kind === 'skirm' && skirm.k <= 0 && pose.loose) { const m = Math.floor(min) * 60, since = this.skirmishOut(a, m - 1).k > 0 ? sec - m : 60; if (since < 60) pose.loose *= since / 60; }
       if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
-      if ((part.kind === 'horse' || part.kind === 'team') && pose.gait === 'halt' && !pose.formTo && !pose.gate && !pose.bout && !under && !now) pose.stood = this.stood(a, part, k, k0 + 1, sec);
+      if (((part.kind === 'horse' || part.kind === 'team') && pose.gait === 'halt' || engaged && (part.kind === 'gun' || part.kind === 'crew')) && !pose.formTo && !pose.gate && !pose.bout && !under && !now) pose.stood = this.stood(a, part, k, k0 + 1, sec);
       return { pose, engaged, ...(home ? { home } : {}) };
     });
   }
@@ -1622,6 +1630,10 @@ export class Army {
         const { pose, engaged, home } = poses[k]!, foot = p.kind === 'foot';
         const volley = !engaged || (foot && this.away(p, sec)) ? undefined : foot ? this.fired(p, sec) : this.beat(p, sec);
         if (volley !== undefined) pose.volley = volley;
+        if (volley !== undefined && (p.kind === 'gun' || p.kind === 'crew')) {
+          const q = this.lies(a, p, pose, sec); pose.aim = { turn: q.turn, meet: q.meet };
+          for (let n = 0; n < 3 && this.lies(a, p, pose, volley - n * SHOT).masked; n++) pose.volley = volley - (n + 1) * SHOT;   // its last shot: masked by its own people it holds its fire
+        }
         pose.fought = this.fought(a, p, sec);
         if (p.spec.colours) {
           const q = then && !!was && Math.hypot(pose.x - eye.x, pose.z - eye.z) < FLAG_NEAR ? was[k]!.pose : null, moves = pose.gait !== 'halt' && pose.gait !== 'fire' && pose.gait !== 'order' && pose.gait !== 'melee';
@@ -1634,7 +1646,7 @@ export class Army {
         if (p.kind === 'skirm' && pose.gait === 'skirmish' && Math.hypot(x - eye.x, z - eye.z) < 900) { this.skirmSmoke(p, pose, sec, out); return; }
         if (foot) { if (engaged && home) this.volleys(p, home, sec, out); return; }
         if (volley === undefined || pose.gait !== 'fire' || p.kind !== 'gun') return;
-        this.guns(p, x, z, pose.yaw, pose.flip ? -1 : 1, volley, sec, Math.max(120, enemy - Math.abs(p.oz)), out);
+        this.guns(p, x, z, pose.yaw, pose.flip ? -1 : 1, volley, sec, Math.max(120, enemy - Math.abs(p.oz)), out, (t) => this.lies(a, p, pose, t));
       });
     }
     return out;
@@ -1687,6 +1699,51 @@ export class Army {
     }
   }
 
+  /* ───────── L-105: what a battery fires at (shared/laying.ts) ───────── */
+  /* the bodies on the field at every twentieth second, as a battery sees them; the last few of these are kept */
+  private readonly seen = new Map<number, Mark[]>();
+  private marks(j: number): Mark[] {
+    let out = this.seen.get(j);
+    if (out) return out;
+    out = [];
+    const sec = j * SEEN, now = unitsAt(this.b, sec / 60), pts = now.map((x) => this.g.toLocal(x.lat, x.lng));
+    now.forEach((x, i) => {
+      const a = this.byId.get(x.u.id), c = pts[i]!;
+      if (!a) return;
+      let enemy = Infinity;
+      now.forEach((q, m) => { if (q.u.side !== x.u.side) enemy = Math.min(enemy, Math.hypot(pts[m]!.x - c.x, pts[m]!.z - c.z)); });
+      this.posesOf(a, x, sec, enemy).forEach(({ pose }, k) => {
+        const p = a.parts[k]!;
+        if (p.kind === 'crew' || p.kind === 'team' || !(pose.alive > 0)) return;
+        const l = (pose.blend ?? 0) > 0.5 && pose.formTo ? pose.formTo : pose.form;
+        out!.push({ id: p.row, x: pose.x, z: pose.z, half: p.kind === 'foot' && l !== 'line' ? 15 : p.front / 2, side: a.u.side, worth: p.kind === 'skirm' ? 2.5 : p.kind === 'gun' ? 0.9 : 1 });
+      });
+    });
+    if (this.seen.size > 12) this.seen.delete(this.seen.keys().next().value!);
+    this.seen.set(j, out);
+    return out;
+  }
+  private readonly aims = new Map<string, Aim | null>();
+  /* its aim at its round `k` from where it stands now */
+  private aimAt(a: ArmyUnit, p: Part, pose: UnitPose, k: number, most: number): Aim | null {
+    const key = `${p.seed}:${k}:${Math.round(pose.x)}:${Math.round(pose.z)}:${pose.yaw.toFixed(2)}`;
+    let q = this.aims.get(key);
+    if (q === undefined) {
+      if (this.aims.size > 2400) this.aims.clear();
+      q = markOf(pose.x, pose.z, pose.yaw, a.u.side, p.seed, k, most, this.marks(Math.round(((k + p.seed) * SHOT) / SEEN)));
+      this.aims.set(key, q);
+    }
+    return q;
+  }
+  /* how its guns lie at a second of its stand, and how far its mark is: laid when it has been unlimbered, straight again before it is limbered up, and only while
+     the enemy is in reach; behind the parapet of a work a gun turns less */
+  private lies(a: ArmyUnit, p: Part, pose: UnitPose, sec: number): Lies {
+    const k = Math.floor(sec / SHOT - p.seed), since = sec - (k + p.seed) * SHOT, most = this.laid.get(a)!.some((l) => { const q = l[a.parts.indexOf(p)]!; return !!q.seat && Math.hypot(q.x - pose.x, q.z - pose.z) < 1; }) ? LAY.work : LAY.open;
+    const was = this.aimAt(a, p, pose, k, most), q = laying(was, since > LAY.from ? this.aimAt(a, p, pose, k + 1, most) : was, since), s = (v: number): number => { const u = Math.min(1, Math.max(0, v)); return u * u * (3 - 2 * u); };
+    const up = s((sec - (pose.stood?.from ?? -Infinity)) / 14) * s(((pose.stood?.to ?? Infinity) - sec) / 14) * s((GUN_RANGE - 10 - this.enemyNear(a, sec)) / 90);
+    return { turn: q.turn * up, meet: q.meet * up, range: was ? was.range : null, masked: !!was?.masked };
+  }
+
   /* the last volley or shot: on this part's own beat (whole beats since the battle's midnight) */
   private beat(p: Part, sec: number): number {
     const every = p.kind === 'gun' || p.kind === 'crew' ? SHOT : VOLLEY;
@@ -1711,7 +1768,8 @@ export class Army {
 
   /** A battery's guns one by one: each fires on the battery's beat and 0–3 s after it (the very offset its flash takes in the
    *  crowd's shader), from its own muzzle, with its own cloud of smoke; the shots still in the air go to field3d/fire.ts. */
-  private guns(p: Part, x: number, z: number, yaw: number, side: number, volley: number, sec: number, range: number, out: Emission[]): void {
+  private guns(p: Part, x: number, z: number, yaw: number, side: number, volley: number, sec: number, range: number, out: Emission[], lies: (t: number) => Lies): void {
+    const beats = [0, 1, 2].map((q) => lies(volley - q * SHOT));   // L-105: how the guns lay at each of the rounds whose smoke is still there
     const g = this.g, n = p.men, sp = p.spacing ?? 18, c = Math.cos(yaw), s = Math.sin(yaw), life = 85;
     for (let m = 0; m < n; m++) {
       /* the slot's own numbers, as the GPU reads them (a 32-bit float) */
@@ -1719,13 +1777,19 @@ export class Army {
       const off = hash11(sd * 2.3) * 3.0, j1 = hash11(sd * 91.7) - 0.5, j2 = hash11(sd * 37.3) - 0.5;
       const F = n, ox = side * (m - (F - 1) / 2) * sp + j1 * 0.1, oz = j2 * 0.08;
       const gx = x + c * ox - s * oz, gz = z + s * ox + c * oz;
-      const yw = yaw + (hash11(sd * 13.1) - 0.5) * 0.05;
-      const mx = gx + Math.sin(yw) * 1.55, mz = gz - Math.cos(yw) * 1.55, my = g.heightAt(gx, gz) + 1.05;
-      let t = volley + off;
-      if (t > sec) t -= SHOT;
-      for (; t > sec - life; t -= SHOT) {
+      let t = volley + off, q = 0;
+      if (t > sec) { t -= SHOT; q++; }
+      for (; t > sec - life; t -= SHOT, q++) {
+        const lay = beats[Math.min(q, 2)]!;
+        if (lay.masked) continue;
+        const yw = yaw + (hash11(sd * 13.1) - 0.5) * 0.05 + lay.turn + lay.meet * side * (m - (F - 1) / 2) * sp;
+        const mx = gx + Math.sin(yw) * 1.55, mz = gz - Math.cos(yw) * 1.55, my = g.heightAt(gx, gz) + 1.05;
         out.push({ t, x: mx, y: my, z: mz, yaw: yw, width: 1.5, count: 2, size: 8, life, push: 22 });
-        if (sec - t <= SHOT_LIFE) this.shots.push({ t, x: mx, y: my, z: mz, yaw: yw, range, seed: sd + t * 0.001 });
+        if (sec - t <= SHOT_LIFE) {
+          /* no two balls of one gun go the same way: windage, the lay of the hand (ours) */
+          const n = ((Math.round((t - off) / SHOT) % 64) + 64) % 64, own = hash11(sd * 57.1 + n * 0.377), far = hash11(sd * 81.3 + n * 0.377);
+          this.shots.push({ t, x: mx, y: my, z: mz, yaw: yw + (own - 0.5) * 0.024, range: (lay.range ?? range) * (0.92 + 0.16 * far), seed: sd + t * 0.001 });
+        }
       }
     }
   }
@@ -1767,7 +1831,8 @@ export class Army {
       if (road) { const on = onWay(road, pose.s!, spec, form, m, sl); return this.crowd.byTrunk(part.row, form, { x: on.x, z: on.z, y: on.y, yaw: on.yaw, rank: sl.rank }); }
       const sx = madeWay(form, (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, sl.z, alive, lines, party, pose.colours?.z ?? 0), w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seed, spec.kind === 'horse');
       const ax = sx + w.x, az = sl.z + w.z + this.crowd.behind(part.row, late, form, sx, sl.z);
-      return this.crowd.byTrunk(part.row, form, { x: ox + c * ax - sn * az, z: oz + sn * ax + c * az, y: -Infinity, yaw, rank: sl.rank });
+      const x = ox + c * ax - sn * az, z = oz + sn * ax + c * az, laid = pose.aim ? this.crowd.aimed(part.row, m, x, z, this.crowd.behind(part.row, late, form, sx, sl.z)) : null;
+      return this.crowd.byTrunk(part.row, form, { x: laid?.x ?? x, z: laid?.z ?? z, y: -Infinity, yaw: yaw + (laid?.by ?? 0), rank: sl.rank });
     };
     return { form, alive, lines, pose, at };
   }

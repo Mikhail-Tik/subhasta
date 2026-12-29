@@ -40,7 +40,8 @@ import { bearer, BEARER_VS, blankSheet, CLOTH_FS, clothSheet } from './shared/ba
 import { ASTRIDE, DOWNED_GLSL, LAIN_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
 import { HIND, STANDING_GLSL } from './shared/standing';
 import { type Down, LOOKS, NEIGHBOUR, PASSES, STARTLE_GLSL } from './shared/startle';
-import { UNDERFIRE_GLSL } from './shared/underfire';
+import { aboutGun } from './shared/laying';
+import { UNDERFIRE_GLSL, WAITS_GLSL } from './shared/underfire';
 import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
@@ -153,6 +154,8 @@ export interface UnitPose {
   colours?: { z: number; v: number; air: number };
   /** L-97: a squadron or a team that stands: the second it came and the second it goes on (shared/standing.ts) */
   stood?: { from: number; to: number };
+  /** L-105: a battery's guns lie on their mark: turned from its front, rad (+ to the right), and by so much more to a metre to the right of its middle */
+  aim?: { turn: number; meet: number };
 }
 
 /** A man (or a horse with its rider) where he fell: when, and which unit's dress and figure he wears. */
@@ -482,6 +485,8 @@ uniform vec3 uAway;
 ${AROUND_GLSL}${WOODS_GLSL}${STATURE_GLSL}${WHISKERS_GLSL}
 /* L-75: how much farther back this man stands than his place in the ranks, for a house across his file */
 float gBack = 0.0;
+/* L-105: how far the gun is turned from the front of its battery (its limber is not) */
+float gAim = 0.0;
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
   int row = int(aSlot.x + 0.5);
   vec4 u0 = U(0, row), u1 = U(1, row), u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u5 = U(5, row), u6 = U(6, row);
@@ -622,6 +627,12 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
       if (w > 0.0 && w < 1.0) { moving = 1.0; float yd = atan(sd.x, -sd.y); yaw = mixA(yaw, yd, min(1.0, min(w, 1.0 - w) * 8.0)); }
     }
   }
+  /* L-105: a gun lies on its mark, and the men who serve it stand about it as it lies; those by the limber stay (shared/laying.ts, manAt() the same) */
+  if (u3.y <= 0.0 && !onA && !off && (rigid && u0.w < 0.5 || u0.w > 4.5 && u0.w < 5.5 && mod(n, max(u4.y, 1.0)) < 6.5) && (u9.z != 0.0 || u9.w != 0.0)) {
+    float gx = (floor(n / (u0.w > 4.5 ? max(u4.y, 1.0) : 1.0) + 0.001) - (u1.x - 1.0) * 0.5) * u1.z * (flipA ? -1.0 : 1.0);
+    vec2 c = r2(vec2(gx, ra.x), u0.z);
+    gAim = u9.z + u9.w * gx; p = c + r2(p - c, gAim); yaw += gAim;
+  }
   /* the colours go to another place in the battalion: they walk there, whatever it does */
   if (withColours) { own -= u9.z; if (abs(u9.w) > 0.04) moving = 1.0; }
   vec2 xz = u0.xy + p;
@@ -740,7 +751,7 @@ void arm(inout vec3 p, inout vec3 n, bool fore, bool left, vec3 from, vec3 to, v
   p += to - from;
 }
 
-${STARTLE_GLSL}${UNDERFIRE_GLSL}${BEARER_VS.own}void main() {
+${STARTLE_GLSL}${UNDERFIRE_GLSL}${WAITS_GLSL}${BEARER_VS.own}void main() {
   vec3 at; float yaw; float rank; float own; float walking;
   bool bare = isBare(aSlot);
   vec4 marks = marksOf(aSlot.z, foughtOf(int(aSlot.x + 0.5)));
@@ -887,7 +898,7 @@ ${BEARER_VS.start}
     if (gait > 2.1 && gait < 2.4) wait.x = overShoulder(seed) * hot;
     else if (!goes && nth > -0.5 && hot > 0.0) {
       float ranks = max(U(1, row).y, 1.0), file = floor(nth / ranks);
-      wait = waits(seed, hash11(floor(file * 0.5) * 0.317 + (nth - file * ranks) * 7.13 + float(row) * 0.0719), mod(file, 2.0) < 0.5, gait < 0.5 && hd.y < 0.5 && waxOf(u9.y) > 0.5);
+      wait = waits(seed, hash11(floor(file * 0.5) * 0.317 + (nth - file * ranks) * 7.13 + float(row) * 0.0719), mod(file, 2.0) < 0.5, gait > 3.5 && gait < 6.5 && waxOf(u9.y) > 0.5);
       wait.xy *= hot;
     }
   }
@@ -1261,6 +1272,7 @@ void main() {
   if (position.z < 4.5) {
     p.z += back;
   } else {
+    yaw -= gAim;   // L-105: the trail is heaved over, the limber behind it stays
     const float axle = ${LIMBER.toFixed(2)}, track = ${GUN.track.toFixed(3)};
     vec2 side = vec2(cos(yaw), sin(yaw)), behind = vec2(-side.y, side.x);
     vec2 base = at.xz + axle * behind;
@@ -2046,8 +2058,19 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (w) { x += ca * w.x - sa * w.z; z += sa * w.x + ca * w.z; }
     }
     if (p.gait === 'melee' && n >= 0 && !p.bout) { const q = press(seed, n % s.ranks, time), t = time - (p.volley ?? 0), ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); }, e = ease(t / 6) * (1 - ease((t - CLASH + 8) / 8)); const u = (ca * q.x - sa * q.z) * e, v = (sa * q.x + ca * q.z) * e; x += u; z += v; swayX += u; swayZ += v; }
+    const laid = blend <= 0 && !wa ? this.aimed(r, n, x, z, ra) : null;
+    if (laid) { x = laid.x; z = laid.z; }
     if (this.woods && FORM[p.form] < 4.5) this.woods.round(x, z, along, s.kind === 'horse', out, false, swayX, swayZ); else { out[0] = x; out[1] = z; }
     return true;
+  }
+
+  /** L-105: where a gun that lies on its mark is, or a man who serves it, and how far it is turned; null — it lies straight, or he stands by the limber (place(), the
+   *  same reckoning). `x`, `z` — where he would be if the gun lay straight, `back` — how far the battery stands back from a house. */
+  aimed(r: number, n: number, x: number, z: number, back = 0): { x: number; z: number; by: number } | null {
+    const p = this.poses[r]!, s = this.units[r]!, q = p.aim, crew = s.crewPerGun ?? 0;
+    if (!q || n < 0 || p.formTo || !(s.kind === 'gun' && p.form === 'line' || p.form === 'crew' && n % crew < 7)) return null;
+    const gx = (Math.floor(n / (s.kind === 'gun' ? 1 : crew)) - (s.files - 1) * 0.5) * s.fileSpacing * (p.flip ? -1 : 1), by = q.turn + q.meet * gx, c = Math.cos(p.yaw), sn = Math.sin(p.yaw);
+    return { ...aboutGun(x, z, p.x + c * gx - sn * back, p.z + sn * gx + c * back, by), by };
   }
 
   /** L-96: the horse of number `n` in a unit's ranks has lost its rider by this second. */
@@ -2122,6 +2145,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
       if (s.colours) { d[o + 34] = packColours(s.colours); d[o + 35] = p.colours?.air ?? 0; d[o + 38] = p.colours?.z ?? 0; d[o + 39] = p.colours?.v ?? 0; }
+      if (s.kind === 'gun' || s.crewPerGun) { d[o + 38] = p.aim?.turn ?? 0; d[o + 39] = p.aim?.meet ?? 0; }
       if (s.kind === 'foot') { d[o + 36] = packHeight(s.height ?? HEIGHTS.privates); d[o + 37] = s.lip ? packLip(s.lip) : 0; }
       if (s.kind === 'horse') { d[o + 34] = p.riderless ?? 0; if (p.riderless) d[o + 35] = packSaddles(this.saddlesOf(r)); d[o + 36] = Math.max(-1e6, p.stood?.from ?? 1e6); d[o + 37] = Math.min(1e6, p.stood?.to ?? 1e6); }
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an

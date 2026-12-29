@@ -8,14 +8,16 @@
 
    A function of the second, of the man's own number and of his place in the rank, like everything on the field. */
 import { hash11 } from '../drill';
+import { HOLD, restAt } from './hold';
 import { type Pass, PASSES } from './startle';
 
 /** the look after a ball: how near its way a man must stand, m, and how many of a hundred look at the near end and at the far one; how long after it has passed
  *  him he turns, and up to so much more, how long the turn takes, how long he looks and up to so much more, how long he takes to turn back, s; how far down
  *  its way he looks, m; how far a head turns, rad */
 export const SEES_OFF = { near: [8, 45], of: [0.62, 0.2], after: 0.05, spread: 0.3, turns: 0.4, stay: 0.45, more: 0.75, back: 0.6, down: 40, turn: 1.15 } as const;
-/** a spell of his own: from, and up to so much more, s; how many of a hundred spells he prays, and of those crosses himself; the head bowed so far, rad */
-export const PRAYS = { from: 5.2, more: 3.4, of: 0.1, cross: 0.3, bow: 0.3 } as const;
+/** a spell of his own: from, and up to so much more, s; how many of a hundred spells he prays, and of those crosses himself if his right hand is free for it (both
+ *  hands on the muzzle, or the musket in the crook of the left arm: two men of five); the head bowed so far, rad */
+export const PRAYS = { from: 5.2, more: 3.4, of: 0.1, cross: 0.6, bow: 0.3 } as const;
 /** a pair of neighbours in the rank: their spell, s; how many of a hundred spells one turns to the other; how many of a hundred he is answered, how much later, s;
  *  how far they turn, rad */
 export const TALKS = { from: 4.4, more: 3.6, of: 0.125, answered: 0.6, late: [0.3, 1], turn: 0.98 } as const;
@@ -52,13 +54,15 @@ export function seesOff(x: number, z: number, yaw: number, seed: number, time: n
 /** the longest a man looks after a ball, s after it has passed him */
 export const SEEN_OFF = SEES_OFF.after + SEES_OFF.spread + SEES_OFF.turns + SEES_OFF.stay + SEES_OFF.more + SEES_OFF.back;
 
+/* his right hand is free from this second to the end of the sign: he holds his musket so, and does not shift it meanwhile */
+const free = (from: number, seed: number): boolean => { const a = restAt(from, seed), b = restAt(from + CROSS.down + 0.8, seed); return a.k >= 1 && b.k >= 1 && a.to === b.to && a.to >= HOLD.muzzle && a.to <= HOLD.crook; };
 export interface Waits { /** the head aside, rad, + to the right */ turn: number; /** the head bowed, rad */ bow: number; /** s into the sign of the cross, below nought — none */ cross: number }
 /** What he does of himself: `pair` — the number he shares with his neighbour, `right` — his neighbour stands to his right; `signs` — he may cross himself (a Russian
- *  whose right hand is free). */
+ *  at ease). */
 export function waits(time: number, seed: number, pair: number, right: boolean, signs: boolean): Waits {
   const P = PRAYS, T = TALKS, q = spell(time, seed, 33.7, P.from, P.more), out: Waits = { turn: 0, bow: 0, cross: -1 }; let own = 1;
   if (lot(seed, 91.3, q.n) < P.of) {
-    const sign = signs && lot(seed, 57.7, q.n) < P.cross, k = sign ? held(q.t, CROSS.down + 0.8, 0.8, 0.9) : held(q.t, q.P, 0.7, 0.8);
+    const sign = signs && lot(seed, 57.7, q.n) < P.cross && free(time - q.t, seed), k = sign ? held(q.t, CROSS.down + 0.8, 0.8, 0.9) : held(q.t, q.P, 0.7, 0.8);
     if (sign) out.cross = q.t;
     out.bow = P.bow * k * (sign ? 0.6 : 1 + 0.09 * Math.sin(7 * time + seed * 40)); own = 1 - k;
   }
@@ -98,11 +102,15 @@ vec2 seesOff(vec2 at, float yaw, float seed) {
   r.x *= r.y;
   return r;
 }
+`;
+/** And what a man on foot does of himself; `restAt` (hold.ts) is the program's too. */
+export const WAITS_GLSL = /* glsl */ `
 /* x — the head aside, y — bowed, z — s into the sign of the cross, below nought: none */
+bool handFree(float from, float seed) { vec3 a = restAt(from, seed, false), b = restAt(from + ${f(C.down + 0.8)}, seed, false); return a.z >= 1.0 && b.z >= 1.0 && abs(a.y - b.y) < 0.1 && a.y > ${f(HOLD.muzzle - 0.5)} && a.y < ${f(HOLD.crook + 0.5)}; }
 vec3 waits(float seed, float pair, bool right, bool signs) {
   vec3 q = ufSpell(seed, 33.7, ${f(P.from)}, ${f(P.more)}), r = vec3(0.0, 0.0, -1.0); float own = 1.0;
   if (ufLot(seed, 91.3, q.x) < ${f(P.of)}) {
-    if (signs && ufLot(seed, 57.7, q.x) < ${f(P.cross)}) { own = ufHeld(q.y, ${f(C.down + 0.8)}, 0.8, 0.9); r.yz = vec2(${f(P.bow * 0.6)} * own, q.y); }
+    if (signs && ufLot(seed, 57.7, q.x) < ${f(P.cross)} && handFree(uTime - q.y, seed)) { own = ufHeld(q.y, ${f(C.down + 0.8)}, 0.8, 0.9); r.yz = vec2(${f(P.bow * 0.6)} * own, q.y); }
     else { own = ufHeld(q.y, q.z, 0.7, 0.8); r.y = ${f(P.bow)} * own * (1.0 + 0.09 * sin(7.0 * uTime + seed * 40.0)); }
     own = 1.0 - own;
   }

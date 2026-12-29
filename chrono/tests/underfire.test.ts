@@ -3,9 +3,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { HOLD, restAt } from '../src/field3d/shared/hold';
 import type { Pass } from '../src/field3d/shared/startle';
 import { PASSES } from '../src/field3d/shared/startle';
-import { CROSS, hotOf, overShoulder, PRAYS, SEEN_OFF, SEES_OFF, seesOff, TALKS, UNDERFIRE_GLSL, waits } from '../src/field3d/shared/underfire';
+import { CROSS, hotOf, overShoulder, PRAYS, SEEN_OFF, SEES_OFF, seesOff, TALKS, waits, WAITS_GLSL } from '../src/field3d/shared/underfire';
 
 const table = JSON.parse(readFileSync(join(__dirname, '..', '..', 'data', 'research', 'armies-1812', 'demography.json'), 'utf8')).line_under_fire_share as Record<string, number>;
 const seeds = Array.from({ length: 400 }, (_, i) => (i * 0.6180339 + 0.013) % 1), T0 = 40_000;
@@ -54,8 +55,9 @@ describe('who waits under fire', () => {
     } }
     expect(both).toBeGreaterThan(300); expect(alone).toBeGreaterThan(300); expect(jerk).toBeLessThan(0.22); expect(TALKS.turn).toBeLessThan(1.2);
   });
-  it('a man without a free hand, or no Russian, does not sign himself; the sign is over before its spell', () => {
+  it('no Russian, or one whose right hand holds the musket, does not sign himself; nor does he shift his hold meanwhile; the sign is over before its spell', () => {
     for (let i = 0; i < 100; i++) for (let t = T0; t < T0 + 300; t += 0.9) if (at(i, t, false).cross >= 0) throw new Error('signs');
+    for (let i = 0; i < 400; i++) for (let t = T0; t < T0 + 300; t += 0.9) { const c = at(i, t).cross; if (c >= 0 && c < CROSS.down) { const h = restAt(t, seeds[i]!); if ((h.k < 1 && h.from !== h.to) || (h.to !== HOLD.muzzle && h.to !== HOLD.crook)) throw new Error('with a full hand'); } }
     expect(CROSS.down).toBeLessThan(PRAYS.from);
   });
   it('who goes back step by step looks over his shoulder now and then, not all at once', () => {
@@ -64,6 +66,6 @@ describe('who waits under fire', () => {
   });
   it('only a line under fire: a line far from the enemy stands as before', () => {
     expect(hotOf(0.22)).toBe(0); expect(hotOf(0.64)).toBe(1);
-    expect(UNDERFIRE_GLSL).toContain('vec3 waits(float seed, float pair, bool right, bool signs)');
+    expect(WAITS_GLSL).toContain('vec3 waits(float seed, float pair, bool right, bool signs)');
   });
 });
