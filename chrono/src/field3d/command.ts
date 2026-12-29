@@ -50,6 +50,9 @@ export function volleySound(fire: number, front: { x: number; z: number }[], eye
     const p = front[Math.floor(own(k, 1) * front.length)]!, dx = p.x - eye.x, dz = p.z - eye.z, far = Math.hypot(dx, dz) || 1;
     out.push({ kind: 'musket', at: fire + 0.43 * own(k, 2), late: far / 340, far, pan: (dx * rx + dz * rz) / far, seed: k, level: 0.55 + 0.45 * own(k, 3) });
   }
+  /* and the roll of the whole of it, once, from the middle of the front */
+  const mid = front[Math.floor(front.length / 2)]!, mx = mid.x - eye.x, mz = mid.z - eye.z, far = Math.hypot(mx, mz) || 1;
+  out.push({ kind: 'musket', at: fire + 0.04, late: far / 340, far, pan: (mx * rx + mz * rz) / far, seed: 1000, level: 2 });
   return out.sort((a, b) => a.at + a.late - (b.at + b.late));
 }
 

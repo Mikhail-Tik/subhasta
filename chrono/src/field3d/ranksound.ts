@@ -173,10 +173,20 @@ export function sound(r: Rig, e: SoundEvent, when: number): void {
     tone(r, when, { from: 82, to: 48, gain: 0.35 * g, rise: 0.004, fall: 0.11, pan: e.pan });
     tone(r, when + 0.05, { from: 2900 + 600 * k, to: 2880 + 600 * k, gain: 0.018 * g, rise: 0.001, fall: 0.09, pan: e.pan });
   } else if (e.kind === 'musket') {
-    /* a musket of a volley: the crack of it, the blow of the charge, and what the field gives back; a hundred of them run into one tearing sound */
-    const v = (e.level ?? 1) * loudAt(e.far, 5) ** 0.55, air = Math.min(1, e.far / 220);
-    burst(r, when, { type: 'bandpass', freq: 2300 - 900 * air + 500 * k, q: 0.8, gain: 0.55 * v * (1 - 0.6 * air), rise: 0.0015, fall: 0.05 + 0.03 * k, pan: e.pan, from: k * 1.9 });
-    burst(r, when, { type: 'lowpass', freq: 520 - 200 * air, gain: 0.5 * v, rise: 0.003, fall: 0.16 + 0.1 * air, pan: e.pan, from: k * 1.3 + 0.4, sweep: 140 });
+    const lv = e.level ?? 1;
+    if (lv > 1.5) {
+      /* the crash of a whole volley and its roll over the field: what three hundred muskets fired together are to the ear — not shots told apart
+         but one tearing blow, half a second of it, and the field giving it back (one such sound to a volley; the single muskets ride on it) */
+      const near = loudAt(e.far, 25) ** 0.5;
+      burst(r, when, { type: 'bandpass', freq: 1300, q: 0.4, gain: 2.6 * near, rise: 0.012, fall: 2.4, pan: e.pan * 0.3, from: k });
+      burst(r, when + 0.01, { type: 'lowpass', freq: 520, gain: 2.4 * near, rise: 0.02, fall: 3.2, pan: e.pan * 0.3, from: k + 1.1, sweep: 150 });
+      burst(r, when + 0.3, { type: 'lowpass', freq: 230, gain: 1.1, rise: 0.3, fall: 4.5, pan: -e.pan * 0.3, from: k + 0.7 });
+      return;
+    }
+    /* a musket of a volley: the crack of it, the blow of the charge */
+    const v = lv * loudAt(e.far, 5) ** 0.55, air = Math.min(1, e.far / 220);
+    burst(r, when, { type: 'bandpass', freq: 2300 - 900 * air + 500 * k, q: 0.8, gain: 2 * v * (1 - 0.6 * air), rise: 0.0015, fall: 0.3 + 0.1 * k, pan: e.pan, from: k * 1.9 });
+    burst(r, when, { type: 'lowpass', freq: 520 - 200 * air, gain: 1.8 * v, rise: 0.003, fall: 0.5 + 0.2 * air, pan: e.pan, from: k * 1.3 + 0.4, sweep: 140 });
   } else if (e.kind === 'drum') {
     /* a side drum's stroke: the skin and the snares under it */
     const v = e.level ?? 1;

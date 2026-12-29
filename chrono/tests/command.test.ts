@@ -165,8 +165,10 @@ describe('the count\'s first order: the reckoning', () => {
 describe('the count\'s first order: what is heard, and how one comes to it', () => {
   it('a volley is so many muskets along the front, each at its own instant, later by the distance; the same every time', () => {
     const front = Array.from({ length: 9 }, (_, k) => ({ x: 10 + k * 8, z: -5 })), a = volleySound(500, front, { x: 0, z: 0 }, 294), b = volleySound(500, front, { x: 0, z: 0 }, 294);
-    expect(b).toEqual(a); expect(a.length).toBe(24);
+    expect(b).toEqual(a); expect(a.length).toBe(25);
     for (const e of a) { expect(e.kind).toBe('musket'); expect(e.at).toBeGreaterThanOrEqual(500); expect(e.at).toBeLessThan(500.45); expect(e.late).toBeCloseTo(e.far / SOUND_SPEED, 6); expect(Math.abs(e.pan)).toBeLessThanOrEqual(1); expect(e.level!).toBeGreaterThan(0.5); }
+    /* twenty-four muskets and, once, the roll of the whole volley */
+    expect(a.filter((e) => e.level! > 1.5).length).toBe(1); expect(a.filter((e) => e.level! <= 1).length).toBe(24);
     const sound = src('field3d', 'ranksound.ts');
     expect(sound).toContain("} else if (e.kind === 'musket') {"); expect(sound).toContain('also(list: readonly SoundEvent[]): void { this.asked.push(...list); }');
     expect(sound).not.toMatch(/speechSynthesis|SpeechSynthesisUtterance/);
