@@ -86,9 +86,11 @@ export function screenAt(d: Pick<Data, 'ASKS' | 'CHAIN' | 'SAID' | 'FRIENDS' | '
   const lines = no ? [{ who: 'kombat', text: d.FRIENDS.text as string, kind: 'ours' }] : d.SAID.filter((q) => q.course === course && t >= q.t && t < q.t + q.for);
   const ask: Order[] = run < d.ASKS + 0.8 || o?.kind === 'volley' ? [] : o?.kind === 'hold' ? ['volley'] : ['volley', 'hold'];
   const way: [string, number][] = !o ? [] : o.kind === 'volley' ? [['слово графа', 0], ['батальонный', C.word], ['ружья к плечу', C.ready], ['кладьсь', C.present], ['пли', C.fire], ['заряжено', C.loaded]] : [['слово графа', 0], ['батальонный', C.word], ['батальон ждёт', C.word + 3.6]];
+  /* the draft's last line waits for what a volley has to say: its distance, and the smoke after */
+  const ends = o?.kind === 'volley' ? Math.max(d.RUNS, o.at - s.from + C.fire + 16) : d.RUNS;
   let foot = '';
   if (no) foot = d.LINES.friends;
-  else if (run >= d.RUNS && run < d.RUNS + 12) foot = d.LINES.ends;
+  else if (run >= ends && run < ends + 12) foot = d.LINES.ends;
   else if (o?.kind === 'volley' && s.farAtFire !== null) foot = since < C.fire + 8.5 ? d.volleyLine(s.farAtFire) : since < C.fire + 16 ? d.LINES.smoke : '';
   else if (o?.kind === 'hold' && s.farHeld !== null) foot = since < 18 ? d.LINES.holds(s.farHeld) : '';
   else if (!o && run >= 0.8 && run < d.ASKS) foot = d.LINES.sees;

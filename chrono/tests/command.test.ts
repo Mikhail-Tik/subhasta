@@ -155,6 +155,10 @@ describe('the count\'s first order: the reckoning', () => {
     expect(screenAt(D, s, from + 17, 268).foot).toBe('Батальон стоит. До неприятеля 270 м; верный выстрел — со ста пятидесяти.');
     expect(screenAt(D, s, from + 17, 268).steps.map((q) => q.name)).toEqual(['слово графа', 'батальонный', 'батальон ждёт']);
     expect(screenAt(D, s, from + D.RUNS + 1, 243).foot).toMatch(/^Черновик первого приказа кончается здесь\. Около восьми колонны Нея дойдут до северного люнета и будут выбиты: этого приказ не меняет\.$/);
+    /* a volley given late is heard out first: its distance, the smoke, and only then the draft's last line */
+    const late = ordersFrom(from); giveOrder(D, late, 'volley', from + 20, 0); reckon(D, late, from + 20 + D.CHAIN.fire, 245);
+    expect(screenAt(D, late, from + 41, 244).foot).toMatch(/^Залп на 245 м: огонь действительный/); expect(screenAt(D, late, from + 50, 240).foot).toBe('Дым. Колонны не видно. Батальон заряжает.');
+    expect(screenAt(D, late, from + 20 + D.CHAIN.fire + 16.5, 236).foot).toMatch(/^Черновик первого приказа кончается здесь/);
   });
 });
 
