@@ -34,7 +34,18 @@ export interface Vignette {
   park?: Stood[];
   /** F-44: what the ground bears where a company has stood and driven */
   ground?: Ground;
+  /** F-44: a story's caption a sentence at a time, each at its seconds of the story's round, in place of the whole of its `tells` held on the screen's
+   *  foot for as long as one looks. Keyed by the story's id. Between two lines the foot is empty. The words are the `tells`' own. */
+  lines?: Readonly<Record<string, readonly Line[]>>;
+  /** F-44: the scene sounds for one who stands by it (field3d/ranksound.ts) — its men and horses, those who walk, a ball that rolls, and the guns as
+   *  far off as `guns` metres. A reconstruction, synthesised; nothing is made until «Звук» is on. */
+  sounds?: { guns: number };
 }
+export interface Line { from: number; to: number; text: string }
+/** what of a sounding scene is where at a second: men and horses that stand, those who may walk (by their number in the scene), balls on their way */
+export interface Sounding { id: string; clock: number; guns: number; spots: { x: number; z: number; kind: 'man' | 'horse' }[]; walkers: { n: number; x: number; z: number }[]; rolls: { x: number; z: number; speed: number }[] }
+/** how near (m) one must be to a sounding scene to hear it */
+export const SOUNDS = 60;
 /** `tone`: a horse's coat or a man's cloth, hex (none: the kind's own) */
 export interface Stood { kind: 'gun' | 'chest' | 'horse' | 'man'; at: [number, number]; turn: number; tone?: number }
 /** `trodden`: earth worn bare — x, z, half sizes, turn in degrees; `ruts`: where wheels went, from a point to a point (a pair of them is laid, a track
@@ -218,19 +229,45 @@ const soilMaterial = (light: Record<string, THREE.IUniform>, sward: boolean): TH
     void main() {
       vec3 w = vW, n = vec3(0., 1., 0.); float r = length(vUv), far = length(w - uEye), lit = 1.;
       if (uShadeOn > .5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((w.xz - uHRect.xy) / uHRect.zw + .5) / s).r; }
+      /* how much ground a dot of the picture covers here: a pattern finer than that boils as one walks, so each is let fade before it gets so fine */
+      float px = max(length(dFdx(w.xz)), length(dFdy(w.xz)));
       ${sward ? /* glsl */ `
-      /* blades: short streaks, each patch of ground combed its own way; straws among them; nothing where the eye is too far to tell them */
+      /* the sward's own unevenness: greener and thicker here, drier and thinner there, in soft patches from a hand to a pace across; and near the eye
+         the lie of the blades, each patch of ground combed its own way. No dots: the blades themselves stand over it (the tufts, below) */
       float turn = n2(w.xz * .35) * 6.283, c = cos(turn), s = sin(turn); vec2 q = vec2(w.x * c - w.z * s, w.x * s + w.z * c);
-      float blades = n2(q * vec2(46., 7.)) * .6 + n2(q.yx * vec2(38., 9.) + 7.) * .4, straw = smoothstep(.78, .9, n2(q * vec2(9., 70.) + 3.));
-      float near = 1. - smoothstep(9., 22., far), edge = 1. - smoothstep(.72, 1., r);
-      vec3 base = mix(vec3(.13, .17, .07), vec3(.52, .47, .26), straw);
-      float a = (smoothstep(.56, .82, blades) * .5 + straw * .45) * near * edge;
+      float patchy = n2(w.xz * 1.3) * .55 + mix(.5, n2(w.xz * 4.7 + 3.), 1. - smoothstep(.05, .14, px)) * .45;
+      float lie = (n2(q * vec2(17., 3.5)) - .5) * (1. - smoothstep(.012, .04, px));
+      float v = (patchy - .5) * 1.7 + lie * .7;
+      float near = 1. - smoothstep(14., 27., far), edge = 1. - smoothstep(.72, 1., r);
+      vec3 base = v > 0. ? vec3(.5, .46, .25) : vec3(.15, .2, .08);
+      float a = min(.3, abs(v) * .5) * near * edge;
       gl_FragColor = vec4(inAir(matt(base, n, w, lit), w, far), a);` : /* glsl */ `
-      float grain = n2(w.xz * 3.1) * .55 + n2(w.xz * 13.) * .3 + n2(w.xz * 47.) * .15;
+      float grain = n2(w.xz * 3.1) * .55 + mix(.5, n2(w.xz * 13.), 1. - smoothstep(.02, .055, px)) * .3 + mix(.5, n2(w.xz * 47.), 1. - smoothstep(.005, .015, px)) * .15;
       float a = (1. - smoothstep(.3, 1., r + (grain - .5) * .7)) * (.55 + .4 * grain);
       vec3 base = mix(vec3(.2, .16, .11), vec3(.4, .33, .23), grain);
       gl_FragColor = vec4(inAir(matt(base, n, w, lit), w, far), a * .9);`}
     }`,
+});
+/** F-44: the grass left standing about a small scene: blades in clumps, lit as the field lights its own grass (field3d/trees.ts) — by the sky and the
+ *  sun, lighter to the tip, the low sun through the leaf — and bent by the same wind at the same second. Not by a surface's slope: a blade has none,
+ *  and lit so it stood out black. `aTip`: 0 at the root, 1 at the tip; `aLean`: which way the blade gives, and how much */
+const tuftMaterial = (light: Record<string, THREE.IUniform>): THREE.ShaderMaterial => new THREE.ShaderMaterial({
+  uniforms: light, side: THREE.DoubleSide,
+  vertexShader: /* glsl */ `uniform float uTime; attribute vec3 color; attribute float aTip; varying vec3 vC; varying vec3 vW; varying float vT;
+    void main() {
+      vec4 w = modelMatrix * vec4(position, 1.);
+      float sway = sin(uTime * 1.6 + dot(w.xz, vec2(.21, .13))) * .6 + sin(uTime * .47 + w.x * .09 - w.z * .05) * .4;
+      w.x += sway * aTip * aTip * .022;
+      vW = w.xyz; vC = color; vT = aTip; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: /* glsl */ `${PARS}
+    varying vec3 vC; varying vec3 vW; varying float vT;
+    void main() {
+      float lit = 1., far = length(vW - uEye);
+      if (uShadeOn > .5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + .5) / s).r; }
+      vec3 col = vC * (mix(uGround, uSky, .6) * (.5 + .5 * vT) + uSunColour * (.3 + .5 * vT) * lit);
+      float back = pow(max(dot(normalize(vW - uEye), uSun), 0.), 4.) * vT * vT;
+      col += vC * uSunColour * back * .9 * lit;
+      gl_FragColor = vec4(inAir(col, vW, far), 1.); }`,
 });
 /** the litter: two pikes and a grey greatcoat between them, sunk under a man's weight or slack without; a pike's length along z, the head end at +z */
 function litter(loaded: boolean): THREE.BufferGeometry {
@@ -250,7 +287,7 @@ function litter(loaded: boolean): THREE.BufferGeometry {
   return mergeGeometries(parts)!;
 }
 
-interface Stand { v: Vignette; x: number; z: number; mesh: THREE.Object3D; people: Figure[]; update(t: number): void; now(t: number): { f: Figure; d: Doing; x: number; z: number }[]; dispose(): void }
+interface Stand { v: Vignette; x: number; z: number; mesh: THREE.Object3D; people: Figure[]; /** F-44: the men and horses of its park, where they stand on the field */ spots: { x: number; z: number; kind: 'man' | 'horse' }[]; update(t: number): void; now(t: number): { f: Figure; d: Doing; x: number; z: number }[]; dispose(): void }
 
 export class Vignettes {
   readonly group = new THREE.Group();
@@ -318,15 +355,31 @@ export class Vignettes {
     return out;
   }
   /** what the small story about `id` tells */
-  tale(id: string): { id: string; tells: Note } | null {
-    for (const s of this.stands.values()) if (s.mesh.visible) { const q = s.v.tales.stories.find((k) => k.cast[id]); if (q) return { id: `${s.v.id}/${q.id}`, tells: q.tells }; }
+  tale(id: string, t?: number): { id: string; tells: Note; /** F-44: the story's caption at this second, where it has lines of its own ('' between two of them) */ line?: string } | null {
+    for (const s of this.stands.values()) if (s.mesh.visible) {
+      const q = s.v.tales.stories.find((k) => k.cast[id]); if (!q) continue;
+      const lines = s.v.lines?.[q.id], out = { id: `${s.v.id}/${q.id}`, tells: q.tells };
+      if (!lines || t === undefined) return out;
+      const u = this.clockOf(s.v, t), at = ((u % q.round) + q.round) % q.round;
+      return { ...out, line: lines.find((l) => at >= l.from && at < l.to)?.text ?? '' };
+    }
     return null;
+  }
+  /** F-44: the nearest scene that sounds, within SOUNDS metres of the eye, and what of it is where at the field's second `t` */
+  sounding(t: number, eye: THREE.Vector3): Sounding | null {
+    let best: Stand | null = null, least = SOUNDS;
+    for (const s of this.stands.values()) if (s.mesh.visible && s.v.sounds) { const d = Math.hypot(s.x - eye.x, s.z - eye.z); if (d < least) { least = d; best = s; } }
+    if (!best || !this.placeAt) return null;
+    const s = best, u = this.clockOf(s.v, t);
+    const walkers = s.people.map((f, n) => { const q = this.placeAt!(f, u); return { n, x: s.x + q.x, z: s.z + q.z }; });
+    const rolls = (s.v.rolls ?? []).flatMap((q) => { const a = rollAt(q, u), b = rollAt(q, u + 0.1); return a && b && !a.still ? [{ x: s.x + a.x, z: s.z + a.z, speed: (b.far - a.far) / 0.1 }] : []; });
+    return { id: s.v.id, clock: u, guns: s.v.sounds!.guns, spots: [...s.spots, ...walkers.map((w) => ({ x: w.x, z: w.z, kind: 'man' as const }))], walkers, rolls };
   }
   /** where a note is read: the book and the page, with the book's address */
   cites(n: Note): { text: string; url: string }[] { return n.provenance.flatMap((p) => { const b = this.books.get(p.sourceId); return b ? [{ text: `${b.title}. ${p.citationDetail ?? ''}`.trim(), url: b.url }] : []; }); }
   private placeAt: ((f: Figure, t: number) => { x: number; z: number }) | null = null;
   private building = new Set<string>();
-  private stuff: THREE.ShaderMaterial | null = null; private dark: THREE.ShaderMaterial | null = null; private soil: THREE.ShaderMaterial | null = null; private blades: THREE.ShaderMaterial | null = null;
+  private stuff: THREE.ShaderMaterial | null = null; private dark: THREE.ShaderMaterial | null = null; private soil: THREE.ShaderMaterial | null = null; private grassy: THREE.ShaderMaterial | null = null; private blades: THREE.ShaderMaterial | null = null;
   private async build(v: Vignette, p: { x: number; z: number }): Promise<void> {
     if (this.building.has(v.id)) return;
     this.building.add(v.id);
@@ -396,23 +449,32 @@ export class Vignettes {
       });
       if (pieces.length) { const earth = shades(pieces.length, land, this.soil); pieces.forEach((q, k) => earth.put(k, ...q)); earth.done(); earth.mesh.name = 'soil'; earth.mesh.renderOrder = -3; built.mesh.add(earth.mesh); made.push(earth.mesh); }
       if (gr.tufts && reach > 0) {
-        const pos: number[] = [], nrm: number[] = [], col: number[] = [], kind: number[] = [], c = new THREE.Color();
+        this.grassy ??= tuftMaterial(this.o.light);
+        const pos: number[] = [], col: number[] = [], tip: number[] = [], c = new THREE.Color();
         const bare = (x: number, z: number): boolean => pieces.some(([tx, tz, rx, rz, a]) => { const dx = x - tx, dz = z - tz, u = dx * Math.cos(a) - dz * Math.sin(a), w = dx * Math.sin(a) + dz * Math.cos(a); return (u / (rx + 0.15)) ** 2 + (w / (rz + 0.15)) ** 2 < 0.85; });
+        /* grass grows in patches: where the sward is thick the clumps stand close, where it is thin there are few (the same soft unevenness the sward's
+           paint has, by the same kind of number) */
+        const lump = (x: number, z: number): number => { const f = (a: number, b: number): number => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); }, ix = Math.floor(x / 2.3), iz = Math.floor(z / 2.3), fx = x / 2.3 - ix, fz = z / 2.3 - iz, sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz); return (f(ix, iz) * (1 - sx) + f(ix + 1, iz) * sx) * (1 - sz) + (f(ix, iz + 1) * (1 - sx) + f(ix + 1, iz + 1) * sx) * sz; };
         for (let i = 0; i < gr.tufts; i++) {
-          const far = reach * 0.95 * Math.pow(rnd(i, 1), 0.7), a = rnd(i, 2) * 6.2832, x = Math.cos(a) * far, z = Math.sin(a) * far;
-          if (bare(x, z)) continue;
-          const y = land(x, z), tall = 0.1 + 0.2 * rnd(i, 3), n = 4 + Math.floor(3 * rnd(i, 4));
-          for (let b = 0; b < n; b++) {
-            const d = rnd(i, 10 + b) * 6.2832, lean = 0.03 + 0.09 * rnd(i, 20 + b), h = tall * (0.6 + 0.4 * rnd(i, 30 + b)), wd = 0.01 + 0.011 * rnd(i, 40 + b), ox = Math.cos(d), oz = Math.sin(d), sx = ox * 0.03, sz = oz * 0.03;
-            c.setHex(rnd(i, 50 + b) < 0.35 ? 0x8a8245 : 0x566a2c).convertLinearToSRGB();
-            pos.push(x + sx - oz * wd, y, z + sz + ox * wd, x + sx + oz * wd, y, z + sz - ox * wd, x + sx + ox * lean, y + h, z + sz + oz * lean);
-            for (let k = 0; k < 3; k++) { const lift = k === 2 ? 1.25 : 0.8; nrm.push(ox * 0.25, 0.95, oz * 0.25); col.push(c.r * lift, c.g * lift, c.b * lift); kind.push(WOOD); }
+          const far = reach * 0.97 * Math.pow(rnd(i, 1), 0.62), a = rnd(i, 2) * 6.2832, x = Math.cos(a) * far, z = Math.sin(a) * far;
+          if (rnd(i, 5) > 0.25 + 0.95 * lump(x, z) || bare(x, z)) continue;
+          /* a clump: a dozen blades from one root, the outer ones lower and leaning out, the inner ones taller and nearly upright; now and then a
+             stalk gone to seed stands over it; farther from the scene's middle the clumps are plainer */
+          const y = land(x, z), tall = 0.07 + 0.15 * rnd(i, 3) * rnd(i, 6), n = far > reach * 0.6 ? 5 : 8 + Math.floor(6 * rnd(i, 4)), dry = rnd(i, 7), wide = 0.03 + 0.05 * rnd(i, 8);
+          for (let b = 0; b < n + (rnd(i, 9) < 0.14 ? 1 : 0); b++) {
+            const seed = b === n, d = rnd(i, 10 + b) * 6.2832, out = seed ? 0.1 : Math.sqrt(rnd(i, 60 + b)), ox = Math.cos(d), oz = Math.sin(d);
+            const h = seed ? tall * 2.1 + 0.1 : tall * (1.15 - 0.6 * out) * (0.75 + 0.5 * rnd(i, 30 + b)), lean = seed ? 0.03 : h * (0.12 + 0.75 * out), wd = seed ? 0.0025 : 0.0035 + 0.0035 * rnd(i, 40 + b);
+            const sx = x + ox * wide * out, sz = z + oz * wide * out;
+            c.setHex(seed || rnd(i, 50 + b) < 0.18 + 0.4 * dry ? 0xb09a5e : rnd(i, 51 + b) < 0.5 ? 0x66803a : 0x7a8a42).convertLinearToSRGB();
+            const v = 0.82 + 0.36 * rnd(i, 70 + b);
+            pos.push(sx - oz * wd, y - 0.01, sz + ox * wd, sx + oz * wd, y - 0.01, sz - ox * wd, sx + ox * lean, y + h, sz + oz * lean);
+            for (let k = 0; k < 3; k++) { col.push(c.r * v, c.g * v, c.b * v); tip.push(k === 2 ? 1 : 0); }
           }
         }
         if (pos.length) {
           const g = new THREE.BufferGeometry();
-          for (const [name, list, size] of [['position', pos, 3], ['normal', nrm, 3], ['color', col, 3], ['aKind', kind, 1]] as const) g.setAttribute(name, new THREE.Float32BufferAttribute(list, size));
-          const m = new THREE.Mesh(g, this.stuff); m.name = 'tufts'; built.mesh.add(m); made.push(m);
+          for (const [name, list, size] of [['position', pos, 3], ['color', col, 3], ['aTip', tip, 1]] as const) g.setAttribute(name, new THREE.Float32BufferAttribute(list, size));
+          const m = new THREE.Mesh(g, this.grassy); m.name = 'tufts'; m.frustumCulled = false; built.mesh.add(m); made.push(m);
         }
       }
     }
@@ -456,8 +518,8 @@ export class Vignettes {
     built.mesh.visible = false; this.group.add(built.mesh);
     /* (F-44: a set that was put away while it was being made is not kept) */
     if (this.own?.v !== v && !this.list?.includes(v)) { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); return; }
-    this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, update: (t) => { built.update(t, people[0]!.space, none); people.forEach((f, k) => { const q = placeAt(f, t); under.put(k, q.x, q.z, f.pose === 'sit' ? 0.66 : 0.5, f.pose === 'sit' ? 0.66 : 0.5); }); roll(t); under.done(); carry(t); }, dispose: () => { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); },
+    this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, spots: (v.park ?? []).flatMap((q) => q.kind === 'horse' || q.kind === 'man' ? [{ x: p.x + q.at[0], z: p.z + q.at[1], kind: q.kind }] : []), update: (t) => { built.update(t, people[0]!.space, none); people.forEach((f, k) => { const q = placeAt(f, t); under.put(k, q.x, q.z, f.pose === 'sit' ? 0.66 : 0.5, f.pose === 'sit' ? 0.66 : 0.5); }); roll(t); under.done(); carry(t); }, dispose: () => { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); },
       now: (t) => people.flatMap((f) => { const b = f.part ? beatAt(f, t) : null, d = b && b.since > 0.4 && b.left > 0.4 ? f.does![b.does] : undefined, q = placeAt(f, t); return d ? [{ f, d, x: p.x + q.x, z: p.z + q.z }] : []; }) });
   }
-  dispose(): void { this.dead = true; for (const s of this.stands.values()) { this.group.remove(s.mesh); s.dispose(); } this.stands.clear(); this.stuff?.dispose(); this.dark?.dispose(); this.soil?.dispose(); this.blades?.dispose(); }
+  dispose(): void { this.dead = true; for (const s of this.stands.values()) { this.group.remove(s.mesh); s.dispose(); } this.stands.clear(); this.stuff?.dispose(); this.dark?.dispose(); this.soil?.dispose(); this.grassy?.dispose(); this.blades?.dispose(); }
 }

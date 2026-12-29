@@ -30,6 +30,8 @@ const NOR = (pages: string) => at('norov-1903', `с. ${pages}`);
 const NOBODY = 'Лицо ни с кого не списано. ', COAT = 'Мундир нарисован как у гвардейской конной артиллерии: другого артиллерийского мундира у фигур пока нет. ';
 const WHERE = 'Общий резерв с гвардией стоял за Князьковом (диспозиция 24 августа, по «Военной энциклопедии» Сытина, т. 5, ст. «Бородино»). Где в нём была рота Норова и в какую минуту это было, не записано: место и минуты — наши.';
 const HERE = 'Человек, место и жест — наши.';
+/* the scene's sound (field3d/ranksound.ts) */
+const SOUND = ' Звук сценки — реконструкция: он собран из шумов (кони, шаги, сбруя, катящееся ядро, дальние пушки), записи 1812 года нет, и голосов в нём нет.';
 /* the company: how many guns Норов's had the sources of this scene do not say; a light company on foot is eight 6-pounders and four ¼-pud unicorns
    (Нилус, с. 20, as the cartridge's record of the 6-pounder has it), and the row is set by that. Limbers, teams, drivers and what the men are at — ours */
 const NIL = at('nilus-1904', 'с. 20', 'S');
@@ -69,15 +71,25 @@ const PARK: Stood[] = ROW.flatMap((k, i): Stood[] => {
    east, the sward and its tufts within thirty metres */
 const NEAR_GUNS = ROW.filter((k) => Math.abs(k) <= 3);
 const GROUND: NonNullable<Vignette['ground']> = {
-  sward: 30, tufts: 1500,
+  sward: 30, tufts: 9000,
   trodden: NEAR_GUNS.flatMap((k, i): [number, number, number, number, number][] => [[2.4, k * GAP, 4.6, 3.1, 8 * (own(i, 51) - 0.5)], [11.4, k * GAP, 3.6, 1.7, 6 * (own(i, 52) - 0.5)]]),
   ruts: NEAR_GUNS.map((k, i): [[number, number], [number, number]] => [[14.5, k * GAP], [29, k * GAP + 5 * (own(i, 53) - 0.5)]]),
+};
+
+/* ── the captions a sentence at a time, each at its seconds of its story's round: the stories' own words (their `tells`), not held on the screen for the
+      whole of the scene ── */
+const LINES: NonNullable<Vignette['lines']> = {
+  lid: [{ from: 2, to: 11, text: 'Рассвет. Перед делом в гвардейской артиллерии наливают водку в крышку манерки.' }],
+  bow: [{ from: 8.5, to: 16.5, text: 'До резерва долетают ядра. Молодой кланяется каждому.' }, { from: 18, to: 26, text: 'Старый велит не кланяться.' }],
+  ball: [{ from: 19, to: 28.5, text: 'По земле медленно катится ядро.' }, { from: 30.5, to: 37.5, text: 'Норов шагнул толкнуть его ногой — его отдёрнули.' }, { from: 39, to: 47, text: 'Такое ядро отрывает ногу.' }],
+  idle: [{ from: 30, to: 41, text: '«…гораздо веселее под этим сильным огнём, чем в резерве», — напишет Норов о своих солдатах, когда роту двинут в дело.' }, { from: 42.5, to: 51, text: 'Резерв — это здесь: стоять под ядрами и ждать.' }],
+  company: [{ from: 2, to: 12, text: 'Рота стоит в резерве: двенадцать орудий в ряд, за ними передки и упряжки.' }, { from: 13.5, to: 23.5, text: 'Люди при орудиях: кто чинит ремень, кто жуёт сухарь, кто глядит туда, где гремит.' }],
 };
 
 const reserve: Vignette = {
   id: 'borodino-reserve', at: { lat: 55.5226, lng: 35.8492 }, from: 5 * 60 + 45, to: 9 * 60,
   things: [{ kind: 'gun', at: [0, 0], turn: 90 }, { kind: 'chest', at: [4.4, -2.2], turn: 20 }, { kind: 'chest', at: [3.9, -9.2], turn: 15 }],
-  rolls: [BALL], park: PARK, ground: GROUND,
+  rolls: [BALL], park: PARK, ground: GROUND, lines: LINES, sounds: { guns: 4200 },
   people: [
     officer('norov', [1.2, 3.0], 90, 1.7, 17, once('Прапорщик гвардейской артиллерии Авраам Норов. В 1868 году он запишет это утро.', NOBODY + COAT + WHERE, NOR('45—46'))),
     officer('ofitser', [2.3, 2.1], 100, 1.75, 31, ours('Офицер гвардейской артиллерии.', NOBODY + 'Кто стоял рядом с Норовым, сцена не называет: человек — наш. ' + COAT, NOR('45—46'))),
@@ -136,20 +148,20 @@ const reserve: Vignette = {
           { t: 0, face: west, does: { act: 'look-out', at: west, note: ours('Смотрит, что впереди.', HERE, NOR('45—46')) } },
           { t: 26, face: [-2, 5.2], does: { act: 'look-out', at: [-2, 5.2], note: once('Увидел ядро: оно катится по земле совсем медленно.', 'Норов, с. 45–46.', NOR('45—46')) } },
           { t: 30.5, by: [[1.5, 4.2]], face: [1.8, 5.5], does: { act: 'wait', note: once('Шагнул к ядру: толкнуть его ногой.', 'Норов, с. 45–46.', NOR('45—46')) } },
-          { t: 33.6, by: [[1.3, 3.1]], face: [3.2, 5.6], does: { act: 'look-out', at: [3.4, 5.6], note: once('Его отдёрнули. Ядро прокатилось мимо и легло.', 'Норов, с. 45–46.', NOR('45—46')) } },
+          { t: 33.6, by: [[0.95, 3.25]], face: [3.2, 5.6], does: { act: 'look-out', at: [3.4, 5.6], note: once('Его отдёрнули. Ядро прокатилось мимо и легло.', 'Норов, с. 45–46.', NOR('45—46')) } },
           /* and what came of it: he breathes out, hears why, goes to look at the thing where it lies, and stands at his place again, looking back at it */
           { t: 38.5, does: { act: 'nod', note: ours('Перевёл дух.', HERE, NOR('45—46')) } },
           { t: 42, face: 'ofitser', does: { act: 'listen', with: 'ofitser', note: ours('Слушает. Запомнит на всю жизнь.', HERE, NOR('45—46')) } },
-          { t: 53, by: [[1.2, 4.3], [2.75, 4.95]], face: [3.4, 5.6], does: { act: 'look-out', at: [3.4, 5.6], note: ours('Подошёл и смотрит на ядро. Рукой не трогает.', HERE, NOR('45—46')) } },
-          { t: 66, by: [[1.2, 4.3], [1.2, 3.0]], face: west, does: 0 },
+          { t: 53, by: [[1.05, 4.55], [2.75, 5.0]], face: [3.4, 5.6], does: { act: 'look-out', at: [3.4, 5.6], note: ours('Подошёл и смотрит на ядро. Рукой не трогает.', HERE, NOR('45—46')) } },
+          { t: 66, by: [[1.05, 4.55], [1.2, 3.0]], face: west, does: 0 },
           { t: 88, face: [3.4, 5.6], does: { act: 'look-out', at: [3.4, 5.6], note: ours('Оглянулся на ядро ещё раз.', HERE, NOR('45—46')) } },
           { t: 95, face: west, does: 0 }] },
         ofitser: { steps: [
           { t: 0, face: west, does: { act: 'wait', note: ours('Ждёт приказа.', HERE, NOR('45—46')) } },
-          { t: 31.2, by: [[1.95, 3.5]], face: 'norov', does: { act: 'hand', holds: 'none', with: 'norov', note: once('Отдёргивает его за руку.', 'Норов, с. 45–46: его отдёрнули. Кто — сцена не называет. ' + HERE, NOR('45—46')) } },
+          { t: 31.2, by: [[2.2, 3.72]], face: 'norov', does: { act: 'hand', holds: 'none', with: 'norov', note: once('Отдёргивает его за руку.', 'Норов, с. 45–46: его отдёрнули. Кто — сцена не называет. ' + HERE, NOR('45—46')) } },
           { t: 36, face: [3.4, 5.6], does: { act: 'point', at: [3.4, 5.6], note: once('Показывает на ядро: и такое отрывает ногу.', 'Норов, с. 45–46. Слов сцена не приводит: дословно они здесь не сверены. Жест — наш.', NOR('45—46')) } },
           { t: 43, face: 'norov', does: { act: 'talk', with: 'norov', note: once('Объясняет: и такое ядро отрывает ногу.', 'Норов, с. 45–46. Слов сцена не приводит: дословно они здесь не сверены.', NOR('45—46')) } },
-          { t: 52.5, face: [2.75, 4.95], does: { act: 'wait', with: 'norov', note: ours('Смотрит, как он идёт к ядру.', HERE, NOR('45—46')) } },
+          { t: 52.5, face: [2.75, 5.0], does: { act: 'wait', with: 'norov', note: ours('Смотрит, как он идёт к ядру.', HERE, NOR('45—46')) } },
           { t: 66, by: [[2.3, 2.1]], face: west, does: 0 }] },
       } },
     /* ── what he wrote of the reserve ── */
@@ -164,7 +176,7 @@ const reserve: Vignette = {
       } },
     /* ── the company about them: the men by the neighbouring guns, each at something ── */
     { id: 'company', round: 120,
-      tells: ours('Рота стоит в резерве: двенадцать орудий в ряд, за ними передки и упряжки. Люди при орудиях: кто чинит ремень, кто жуёт сухарь, кто глядит туда, где гремит.', COMPANY + WHERE, NIL, NOR('45')),
+      tells: ours('Рота стоит в резерве: двенадцать орудий в ряд, за ними передки и упряжки. Люди при орудиях: кто чинит ремень, кто жуёт сухарь, кто глядит туда, где гремит.', COMPANY + WHERE + SOUND, NIL, NOR('45')),
       cast: {
         'kanonir-c': { pose: 'sit', steps: [
           { t: 0, does: { act: 'eat', holds: 'bread', note: ours('Жуёт сухарь.', HERE, NOR('45')) } },

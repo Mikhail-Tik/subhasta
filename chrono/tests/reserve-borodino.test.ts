@@ -70,7 +70,7 @@ describe('the Guard artillery in reserve, after Норов', () => {
     for (let t = 0; t < 600; t += 0.5) {
       const at = people.map((p) => placeAt(p, t)), next = people.map((p) => placeAt(p, t + 0.5));
       at.forEach((a, i) => { expect(Math.hypot(a.x - next[i]!.x, a.z - next[i]!.z) / 0.5, `${people[i]!.id} at ${t}`).toBeLessThan(2.2);
-        for (let j = i + 1; j < at.length; j++) expect(Math.hypot(a.x - at[j]!.x, a.z - at[j]!.z), `${people[i]!.id}, ${people[j]!.id} at ${t}`).toBeGreaterThan(0.42); });
+        for (let j = i + 1; j < at.length; j++) expect(Math.hypot(a.x - at[j]!.x, a.z - at[j]!.z), `${people[i]!.id}, ${people[j]!.id} at ${t}`).toBeGreaterThan(0.8); });
     }
   });
 
@@ -140,12 +140,66 @@ describe('the Guard artillery in reserve, after Норов', () => {
 
   it('the ground bears them: earth worn bare at the guns and the teams, ruts to the east, sward and tufts about', () => {
     const g = v.ground!;
-    expect(g.sward).toBe(30); expect(g.tufts).toBeGreaterThan(1000);
+    expect(g.sward).toBe(30); expect(g.tufts).toBeGreaterThan(5000);
     expect(g.trodden!.length).toBe(14); expect(g.ruts!.length).toBe(7);
     for (const [a, b] of g.ruts!) { expect(a[0]).toBeGreaterThan(14); expect(b[0]).toBeGreaterThan(a[0] + 10); expect(Math.abs(b[1] - a[1])).toBeLessThan(3); }
     const src = readFileSync(join(__dirname, '..', 'src', 'field3d', 'vignettes.ts'), 'utf8');
     for (const name of ["m.name = 'park'", "m.name = 'sward'", "earth.mesh.name = 'soil'", "m.name = 'tufts'"]) expect(src).toContain(name);
-    expect(src).toContain('this.soil?.dispose(); this.blades?.dispose();');
+    expect(src).toContain('this.soil?.dispose(); this.grassy?.dispose(); this.blades?.dispose();');
+    /* nothing of the ground's paint is finer than the eye can tell where it lies (a finer pattern boils as one walks), and the grass is lit as grass,
+       not as a surface with a slope */
+    expect(src).toContain('float px = max(length(dFdx(w.xz)), length(dFdy(w.xz)));');
+    expect(src).toContain("const m = new THREE.Mesh(g, this.grassy); m.name = 'tufts';");
+    expect(src).toMatch(/vec3 col = vC \* \(mix\(uGround, uSky, \.6\) \* \(\.5 \+ \.5 \* vT\) \+ uSunColour \* \(\.3 \+ \.5 \* vT\) \* lit\);/);
+  });
+
+  it('the two officers do not walk into one another: an arm\'s length when he is pulled back, and more than a pace apart after', () => {
+    const n = people.find((p) => p.id === 'norov')!, o = people.find((p) => p.id === 'ofitser')!, far = (t: number): number => { const a = placeAt(n, t), b = placeAt(o, t); return Math.hypot(a.x - b.x, a.z - b.z); };
+    let least = 9;
+    for (let t = 0; t < BALL.round; t += 0.1) least = Math.min(least, far(t));
+    /* the nearest they come is the pull itself: near enough for a hand on a sleeve, not for a shoulder in a shoulder */
+    expect(least).toBeGreaterThan(0.8); expect(least).toBeLessThan(0.95);
+    for (let t = 37; t < 52; t += 0.5) expect(far(t), `at ${t}`).toBeGreaterThan(1.2);
+    /* he is pulled away from the one who pulls, not past him */
+    expect(far(36)).toBeGreaterThan(far(34.5));
+  });
+
+  it('a story is told a sentence at a time, each at its seconds, in the story\'s own words; nothing hangs on the screen for the whole of the scene', () => {
+    const words = (s: string): string[] => s.toLowerCase().replace(/[^а-яё\s-]/g, ' ').split(/\s+/).filter((w) => w.length > 1);
+    for (const s of v.tales.stories) {
+      const lines = v.lines![s.id]!;
+      expect(lines, s.id).toBeTruthy(); expect(lines.length, s.id).toBeGreaterThan(0);
+      const told = new Set(words(s.tells.text));
+      let shown = 0;
+      lines.forEach((l, k) => {
+        expect(l.from, s.id).toBeGreaterThanOrEqual(0); expect(l.to, s.id).toBeLessThanOrEqual(s.round); expect(l.to - l.from, s.id).toBeGreaterThanOrEqual(5); expect(l.to - l.from, s.id).toBeLessThanOrEqual(11.5);
+        /* time for the one to fade before the next comes */
+        if (k) expect(l.from - lines[k - 1]!.to, s.id).toBeGreaterThanOrEqual(1.2);
+        for (const w of words(l.text)) expect(told.has(w), `${s.id}: «${w}»`).toBe(true);
+        /* long enough to be read: a fifth of a second for a word, and two seconds over */
+        expect(l.to - l.from, l.text).toBeGreaterThanOrEqual(2 + 0.2 * words(l.text).length);
+        shown += l.to - l.from;
+      });
+      /* every word of the story is said in one of its lines */
+      const said = new Set(lines.flatMap((l) => words(l.text)));
+      for (const w of told) expect(said.has(w), `${s.id}: «${w}» is not said`).toBe(true);
+      expect(shown / s.round, s.id).toBeLessThan(0.3);
+    }
+    /* the ball's three sentences come with the ball, the step and the gesture */
+    const [rolls, steps, why] = v.lines!.ball!;
+    expect(rolls!.from).toBeGreaterThan(BALL.from); expect(rolls!.to).toBeLessThan(30.5);
+    expect(steps!.from).toBe(30.5); expect(why!.from).toBeGreaterThan(BALL.stops);
+    const view = readFileSync(join(__dirname, '..', 'src', 'field3d', 'view.ts'), 'utf8');
+    expect(view).toContain("const text = line === undefined ? whole : line || (now - this.taleCame < Math.min(10000, Math.max(5000, 2200 + 55 * whole.length)) ? whole : '');");
+    expect(view).toContain("if (on) { el.classList.remove('cg-on'); this.taleOff = now; return; }");
+  });
+
+  it('the scene sounds for one who stands by it, and its card says the sound is a reconstruction', () => {
+    expect(v.sounds!.guns).toBeGreaterThan(2500);
+    expect(v.tales.stories.find((s) => s.id === 'company')!.tells.basis).toMatch(/Звук сценки — реконструкция: он собран из шумов .*записи 1812 года нет, и голосов в нём нет\./);
+    const view = readFileSync(join(__dirname, '..', 'src', 'field3d', 'view.ts'), 'utf8');
+    expect(view).toMatch(/const c = this\.camera\.position, s = this\.ranks \? null : this\.vignettes\?\.sounding\(this\.told, c\) \?\? null;/);
+    expect(view).toMatch(/const on = !!\(this as unknown as \{ audible\?: boolean \}\)\.audible;\s+if \(on !== this\.sceneSoundOn\) \{ this\.sceneSoundOn = on; this\.sceneSound!\.setOn\(on\); \}/);
   });
 
   it('the field reads this file beside the other', () => {

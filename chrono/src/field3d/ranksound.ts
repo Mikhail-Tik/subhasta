@@ -9,12 +9,15 @@
 
    Everything is a function of the scene's seconds: the same second gives the same sounds. The events are reckoned apart from the
    sounding of them, so that a stretch of the scene can be rendered to a file without a loudspeaker (`render`) — a recording of the
-   scene carries the same sound the page plays. Nothing is read or made until «Звук» is on. */
+   scene carries the same sound the page plays. Nothing is read or made until «Звук» is on.
+
+   The same serves one who stands by a small scene of the field (field3d/vignettes.ts `sounds`): its men and its team horses where they
+   stand, the steps of whoever of them walks, a spent ball rolling in over the grass, the guns far off. */
 import * as THREE from 'three';
 
-export type SoundKind = 'gun' | 'step' | 'rustle' | 'clink' | 'snort';
+export type SoundKind = 'gun' | 'step' | 'rustle' | 'clink' | 'snort' | 'stamp' | 'roll';
 /** One sound: when (the scene's seconds) it is made, how late it is heard, how far off (m) and from which side (−1 left … 1 right). */
-export interface SoundEvent { kind: SoundKind; at: number; late: number; far: number; pan: number; seed: number }
+export interface SoundEvent { kind: SoundKind; at: number; late: number; far: number; pan: number; seed: number; /** how hard (a rolling ball: by its speed), 0…1; 1 if none */ level?: number }
 /** A battery as the army has it this frame. */
 export interface Battery { row: number; guns: number; x: number; z: number; volley: number | undefined; firing: boolean }
 
@@ -43,6 +46,21 @@ export function shifting(t0: number, t1: number): SoundEvent[] {
     if (dice < 0.17) out.push({ kind: 'rustle', at, late: 0, far, pan, seed: k });
     else if (dice < 0.235) out.push({ kind: 'clink', at, late: 0, far, pan, seed: k });
     else if (dice > 0.985) out.push({ kind: 'snort', at, late: 0, far: 5 + 6 * own(k, 5), pan: own(k, 6) * 1.4 - 0.7, seed: k });
+  }
+  return out;
+}
+/** F-44: the small sounds of a scene one stands by, between two of its seconds: each half-second has its chance, and the sound comes from where a man
+ *  or a horse of it stands — cloth and a buckle from a man; a blow of breath, a hoof put down, the ring of a trace chain from a horse. The same every time. */
+export function stirring(t0: number, t1: number, spots: readonly { x: number; z: number; kind: 'man' | 'horse' }[], side: (x: number, z: number) => { far: number; pan: number }): SoundEvent[] {
+  const out: SoundEvent[] = [];
+  if (!spots.length) return out;
+  for (let k = Math.floor(t0 * 2); k <= Math.floor(t1 * 2); k++) {
+    const at = (k + own(k, 11)) / 2;
+    if (at < t0 || at >= t1 || k < 0) continue;
+    const who = spots[Math.floor(own(k, 12) * spots.length)]!, dice = own(k, 13), { far, pan } = side(who.x, who.z);
+    if (far > 45) continue;
+    const kind: SoundKind | null = who.kind === 'horse' ? (dice < 0.2 ? 'snort' : dice < 0.48 ? 'stamp' : dice < 0.62 ? 'clink' : null) : dice < 0.3 ? 'rustle' : dice < 0.38 ? 'clink' : null;
+    if (kind) out.push({ kind, at, late: far / SOUND_SPEED, far, pan, seed: k });
   }
   return out;
 }
@@ -100,6 +118,16 @@ export function sound(r: Rig, e: SoundEvent, when: number): void {
   } else if (e.kind === 'clink') {
     /* a buckle, a sling swivel, a bayonet's socket: two or three thin partials that die at once */
     for (const [f, a] of [[2150 + 500 * k, 1], [3470 + 700 * k, 0.6], [5300 + 900 * k, 0.35]] as const) tone(r, when + 0.004 * a, { from: f, to: f * 0.995, gain: 0.05 * a * g, rise: 0.001, fall: 0.07 + 0.05 * a, pan: e.pan });
+  } else if (e.kind === 'stamp') {
+    /* a horse puts a hoof down on trodden earth: a dull blow, and the harness answers */
+    burst(r, when, { type: 'lowpass', freq: 170 + 60 * k, gain: 0.75 * g, rise: 0.005, fall: 0.13, pan: e.pan, from: k * 1.3 });
+    tone(r, when, { from: 82, to: 48, gain: 0.35 * g, rise: 0.004, fall: 0.11, pan: e.pan });
+    tone(r, when + 0.05, { from: 2900 + 600 * k, to: 2880 + 600 * k, gain: 0.018 * g, rise: 0.001, fall: 0.09, pan: e.pan });
+  } else if (e.kind === 'roll') {
+    /* a ball of iron rolling over grass and clods: the brush of it through the stalks and a low knock when it takes a clod; fainter as it slows */
+    const v = e.level ?? 1;
+    burst(r, when, { type: 'bandpass', freq: 520 + 500 * v, q: 0.6, gain: 0.3 * g * v, rise: 0.05, fall: 0.3, pan: e.pan, from: k * 1.7 });
+    if (k < 0.5) burst(r, when + 0.03, { type: 'lowpass', freq: 140, gain: 0.5 * g * Math.sqrt(v), rise: 0.006, fall: 0.12, pan: e.pan, from: k });
   } else {
     /* a horse of the limbers blows: breath through the lips, fluttering */
     burst(r, when, { type: 'bandpass', freq: 620 + 200 * k, q: 0.9, gain: 0.5 * g, rise: 0.05, fall: 0.42, pan: e.pan, from: k });
@@ -126,11 +154,17 @@ function rigOf(ctx: BaseAudioContext): Rig {
   return { ctx, out, noise: noiseOf(ctx) };
 }
 
-export interface Heard { eye: THREE.Vector3; bearing: number; batteries: Battery[]; seedOf(row: number, man: number): number; /** the field's seconds */ sec: number; /** who walks near by (the non-commissioned officer): where he is now */ walker: { x: number; z: number } | null }
+export interface Heard { eye: THREE.Vector3; bearing: number; batteries: Battery[]; seedOf(row: number, man: number): number; /** the field's seconds */ sec: number; /** who walks near by (the non-commissioned officer): where he is now */ walker: { x: number; z: number } | null;
+  /** F-44: he stands by a small scene, not in the ranks: its men and horses where they stand, those of it who may walk, its balls on their way; and how
+   *  far off (m) a gun is still heard from there (GUN_HEARD if none) */
+  scene?: { spots: readonly { x: number; z: number; kind: 'man' | 'horse' }[]; walkers: readonly { n: number; x: number; z: number }[]; rolls: readonly { x: number; z: number; speed: number }[]; guns?: number } }
+/** a ball is heard rolling while it goes faster than this (m/s), and at its loudest from ROLL_FULL up */
+export const ROLL_HEARD = 0.12, ROLL_FULL = 3.5;
 /** The sound of the ranks. `update` each frame with the scene's own seconds; it sounds while `on`. */
 export class RankSound {
   private rig: Rig | null = null; private live: AudioContext | null = null; private on = false;
   private last = -1; private readonly fired = new Map<number, number>(); private walked = 0; private at: { x: number; z: number } | null = null; private steps = 0;
+  private readonly were = new Map<number, { x: number; z: number; gone: number }>(); private rolled = 0;
   /** every event since the beginning, for a rendering to a file (kept only while asked for) */
   log: SoundEvent[] | null = null;
   private windTill = -1;
@@ -142,14 +176,28 @@ export class RankSound {
   /** `t`: the scene's seconds (those of the men about him). */
   update(t: number, h: Heard): void {
     if (t < 0) return;
-    if (this.last < 0 || t < this.last || t - this.last > 2) { this.last = t; this.at = null; this.windTill = -1; }
-    const events: SoundEvent[] = shifting(this.last, t);
+    if (this.last < 0 || t < this.last || t - this.last > 2) { this.last = t; this.at = null; this.windTill = -1; this.were.clear(); this.rolled = t; }
     const yaw = (h.bearing * Math.PI) / 180, rx = Math.cos(yaw), rz = Math.sin(yaw);
     const side = (x: number, z: number): { far: number; pan: number } => { const dx = x - h.eye.x, dz = z - h.eye.z, far = Math.hypot(dx, dz) || 1; return { far, pan: (dx * rx + dz * rz) / far }; };
+    const events: SoundEvent[] = h.scene ? stirring(this.last, t, h.scene.spots, side) : shifting(this.last, t);
+    if (h.scene) {
+      /* whoever of the scene walks: a step for every 0.74 m he has gone */
+      for (const w of h.scene.walkers) {
+        const was = this.were.get(w.n);
+        if (was) { was.gone += Math.hypot(w.x - was.x, w.z - was.z); was.x = w.x; was.z = w.z; while (was.gone > 0.74) { was.gone -= 0.74; const s = side(w.x, w.z); if (s.far < 40) events.push({ kind: 'step', at: t, late: 0, far: s.far, pan: s.pan * 0.9, seed: ++this.steps }); } }
+        else this.were.set(w.n, { x: w.x, z: w.z, gone: 0 });
+      }
+      /* a ball on its way: the brush of it, four times a second while it rolls */
+      while (this.rolled + 0.25 <= t) {
+        this.rolled += 0.25;
+        for (const b of h.scene.rolls) if (b.speed > ROLL_HEARD) { const s = side(b.x, b.z); if (s.far < 60) events.push({ kind: 'roll', at: this.rolled, late: 0, far: s.far, pan: s.pan, seed: Math.round(this.rolled * 4), level: Math.min(1, b.speed / ROLL_FULL) }); }
+      }
+    }
+    const reach = h.scene?.guns ?? GUN_HEARD;
     /* the guns: a battery's new volley gives each of its guns its shot */
     for (const b of h.batteries) {
       const { far, pan } = side(b.x, b.z);
-      if (far > GUN_HEARD || b.volley === undefined || !b.firing) continue;
+      if (far > reach || b.volley === undefined || !b.firing) continue;
       const known = this.fired.get(b.row);
       if (known === b.volley) continue;
       this.fired.set(b.row, b.volley);

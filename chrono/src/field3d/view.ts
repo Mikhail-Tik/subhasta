@@ -71,7 +71,7 @@ import { Vignettes } from './vignettes';
 import { COMPANIES, type Place, placeIn, postPlace } from './ranks';
 import type { Self } from './self';
 import type { RankLife } from './ranklife';
-import { type Battery, GUN_SPREAD, hash11, type RankSound } from './ranksound';
+import { type Battery, GUN_SPREAD, hash11, RankSound } from './ranksound';
 import type { HandsData } from './shared/hands';
 /** F-44: the eye of a man who stands in the ranks, m over the ground */
 const RANKS_EYE = 1.64, RANKS_NEAR = 0.12;
@@ -1043,6 +1043,7 @@ export class FieldView {
     this.dead = true;
     this.lifetime.abort();
     this.byScene(false);
+    this.sceneSound?.dispose(); this.sceneSound = null;
     clearTimeout(this.tapTimer);
     this.film?.dispose();
     this.tactics?.dispose(); this.planLaid?.dispose(); this.planLaid = null;
@@ -1913,7 +1914,7 @@ export class FieldView {
     }
     /* a dot over the head of each near by: who it is, at a touch */
     const by = this.vignettes?.near(this.told, cam.position) ?? [];
-    if (this.vignettes) this.drawTale(lesson ? [] : by);
+    if (this.vignettes) { this.drawTale(lesson ? [] : by); this.hearScene(); }
     if (!lesson) for (const a of by) {
       const s = project(a.x, a.y + a.tall * 0.62, a.z), top = project(a.x, a.y + a.tall + 0.62, a.z);
       if (!s || !top) continue;
@@ -2034,21 +2035,40 @@ export class FieldView {
   private drawTale(people: readonly { id: string; x: number; z: number; d: number }[]): void {
     const el = this.taleBox, v = this.vignettes; if (!v) return;
     const look = this.look, eye = this.camera.position, dx = look.x - eye.x, dz = look.z - eye.z, l = Math.hypot(dx, dz) || 1;
-    let best: { id: string; tells: { text: string } } | null = null, least = 1e9;
+    let best: { id: string; tells: { text: string }; line?: string } | null = null, least = 1e9;
     for (const p of people) {
       const ahead = ((p.x - eye.x) * dx + (p.z - eye.z) * dz) / (l * Math.max(0.3, p.d));
       if (ahead < 0.75 || p.d > 12) continue;
-      const q = v.tale(p.id), far = p.d * (2 - ahead) - (q && q.id === this.taleNow ? 1.6 : 0);
+      const q = v.tale(p.id, this.told), far = p.d * (2 - ahead) - (q && q.id === this.taleNow ? 1.6 : 0);
       if (q && far < least) { least = far; best = q; }
     }
-    const id = best && !this.picked && !this.film ? best.id : '';
-    if (id === this.taleNow) return;
-    this.taleNow = id;
-    if (id) el.textContent = best!.tells.text;
-    el.classList.toggle('cg-on', !!id);
-    this.byScene(!!id);
+    const id = best && !this.picked && !this.film ? best.id : '', now = performance.now();
+    if (id !== this.taleNow) { this.taleNow = id; this.taleCame = now; this.byScene(!!id); }
+    /* F-44: a story told a sentence at a time says each at its second and is silent between them; to one who has only just turned to it, and finds it
+       between two sentences, the whole of it is said once, for as long as it takes to read. A story without such lines keeps its whole caption. */
+    const whole = id ? best!.tells.text : '', line = id ? best!.line : '';
+    const text = line === undefined ? whole : line || (now - this.taleCame < Math.min(10000, Math.max(5000, 2200 + 55 * whole.length)) ? whole : '');
+    const on = el.classList.contains('cg-on');
+    if (on && text === this.taleSays) return;
+    /* one sentence gives way to another: the first fades out with its words still in the box, and only then the next is set */
+    if (on) { el.classList.remove('cg-on'); this.taleOff = now; return; }
+    if (text && now - this.taleOff >= 620) { el.textContent = text; this.taleSays = text; el.classList.add('cg-on'); }
   }
-  private readonly taleBox = document.createElement('p'); private taleNow = '';
+  private readonly taleBox = document.createElement('p'); private taleNow = ''; private taleSays = ''; private taleCame = 0; private taleOff = -1e9;
+  /** F-44: what one hears standing by a small scene that sounds (field3d/ranksound.ts, vignettes.ts `sounds`): its men and horses, the steps of
+   *  those who walk, a ball rolling in, the guns far off. A reconstruction, synthesised; nothing is made until «Звук» is on. Not in the ranks:
+   *  there the ranks' own sound is heard. */
+  private sceneSound: RankSound | null = null; private sceneSoundOn = false; private sceneHeard = '';
+  private hearScene(): void {
+    const c = this.camera.position, s = this.ranks ? null : this.vignettes?.sounding(this.told, c) ?? null;
+    if (!s) { if (this.sceneSound) { this.sceneSound.dispose(); this.sceneSound = null; this.sceneSoundOn = false; this.sceneHeard = ''; } return; }
+    if (s.id !== this.sceneHeard) { this.sceneSound?.dispose(); this.sceneSound = new RankSound(); this.sceneSoundOn = false; this.sceneHeard = s.id; }
+    /* «Звук» is the page's switch (read as the ranks read it) */
+    const on = !!(this as unknown as { audible?: boolean }).audible;
+    if (on !== this.sceneSoundOn) { this.sceneSoundOn = on; this.sceneSound!.setOn(on); }
+    const dx = this.look.x - c.x, dz = this.look.z - c.z;
+    this.sceneSound!.update(s.clock, { eye: c, bearing: Math.atan2(dx, -dz) / D2R, batteries: this.batteries(), seedOf, sec: this.sec, walker: null, scene: { spots: s.spots, walkers: s.walkers, rolls: s.rolls, guns: s.guns } });
+  }
   /** F-44: while he stands by a small scene and looks at its people, the page's upper strips and the names over the field step aside, as they do in
    *  the ranks; they are back when he looks away from the people or brings the pointer to the picture's edge. Nothing is removed. */
   private sceneOn = false;
