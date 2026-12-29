@@ -83,7 +83,7 @@ export function breath(f: Files, s: Shared, mine: { carry: T.Matrix4; how: T.IUn
         float r = .016 + .15 * sqrt(max(t, 0.)) * (1. + .3 * turn);
         vA = (me > .5 ? how.z : 1.) * (t > 0. && life < 1. ? 1. : 0.) * (life < 1. ? smoothstep(0., .06, life) * pow(1. - life, 1.5) * .11 : 0.);
         vS = at.w * 37.; q = position.xy; vP = p;
-        vec4 e = viewMatrix * vec4(p, 1.); e.xy += position.xy * r;
+        vec4 e = viewMatrix * vec4(p, 1.); vA *= smoothstep(.06, .20, -e.z); e.xy += position.xy * r;                    /* it thins out before the eye passes through it */
         gl_Position = projectionMatrix * e;
       }`,
     fragmentShader: /* glsl */ `
