@@ -31,7 +31,9 @@ export interface LadderSpec {
    *  it, and no line after it is taken; only the year, as the source names it, no season */
   year?: number;
   /** the last rung opens a place of its own and not the room (src/lomonosov: `laboratory(host, arrival)`), where the eyes come in */
-  lab?: { from: { x: number; y: number; z: number; yaw: number; pitch: number }; seconds: number };
+  lab?: { from: { x: number; y: number; z: number; yaw: number; pitch: number }; seconds: number;
+    /** what the last rung says of it, with its source (the place's own card, src/lomonosov/card.ts) */
+    words: { text: string; source: string }[] };
   /** where the Earth is seen from: the part of the world the place is in */
   earth: Pose;
 }
@@ -50,7 +52,11 @@ export const LADDERS: Record<string, LadderSpec> = {
     last: 'Лаборатория',
     here: ['лаборатория'],
     year: 1756,
-    lab: { from: { x: 2.6, y: 3.6, z: 1.2, yaw: 0.94, pitch: -0.7 }, seconds: 2.6 },
+    lab: {
+      from: { x: 2.6, y: 3.6, z: 1.2, yaw: 0.94, pitch: -0.7 }, seconds: 2.6,
+      /* the year alone: the report is of October and November 1756 and names no month of the experiment (board LAB-5) */
+      words: [{ text: 'Лаборатория Академии на Васильевском острове, 1756 год. В отчёте за этот год Ломоносов пишет, что нагревал металлы в запаянных сосудах: прибавляется ли вес от одного жара.', source: 'М. В. Ломоносов, Полное собрание сочинений, т. 10, с. 388, 392–393' }],
+    },
   },
 };
 
@@ -105,6 +111,7 @@ export function ladderWords(l: LadderSpec, rung: string, scene: RoomScene): Stop
     case 'quarter':
       return { big: l.quarter?.name ?? town, small: scene.fabric?.measure ? [line(scene.fabric.measure)] : [] };
     default:
+      if (l.lab) return { big: l.last, small: [{ text: `${scene.person?.name ?? scene.title}${scene.person?.life ? `, ${scene.person.life}` : ''}.` }, ...l.lab.words] };
       return { big: l.last, small: [{ text: `${scene.person?.name ?? scene.title}${scene.person?.life ? `, ${scene.person.life}` : ''}.` }, line(scene.lede), ...inside.slice(0, 1).map(dated)] };
   }
 }

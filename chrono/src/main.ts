@@ -866,8 +866,13 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   let ladder: { spec: LadderSpec; scene: RoomScene | null } | null = null, spuskHost: HTMLElement | null = null;
   /* the laboratory of the last rung (src/lomonosov): a place with its own renderer over the page; while it is open the page draws nothing */
   let lab: { leave(): void } | null = null, labAsk = 0, labShown = false;
-  let labHost: HTMLElement | null = null;
-  const labLeave = (): void => { labAsk++; labShown = false; if (lab) { lab.leave(); lab = null; dirty = true; } labHost?.remove(); labHost = null; };
+  let labHost: HTMLElement | null = null, labKeep: unknown;
+  /* the laboratory sets window.__chrono for its own checks: the page's own is given back when it is left */
+  const labLeave = (): void => {
+    labAsk++; labShown = false;
+    if (lab) { lab.leave(); lab = null; dirty = true; (window as { __chrono?: unknown }).__chrono = labKeep; }
+    labHost?.remove(); labHost = null;
+  };
   const ladderSay = (stop: Stop): void => {
     const L = ladder;
     if (!descent || !L) return;
@@ -915,8 +920,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       window.setTimeout(() => {
         if (ask !== labAsk || descent?.stop !== stop) return;
         if (inScene) unmountParis();
+        labKeep = (window as { __chrono?: unknown }).__chrono;
         void import('./lomonosov').then((m) => m.laboratory(host, L.spec.lab!)).then((h) => {
-          if (ask !== labAsk || descent?.stop !== stop) { h.leave(); return; }
+          if (ask !== labAsk || descent?.stop !== stop) { h.leave(); (window as { __chrono?: unknown }).__chrono = labKeep; return; }
           lab = h; labShown = true;
         }).catch((e: unknown) => { console.error(e); labShown = true; }).finally(() => { if (ask === labAsk) descent?.wait(false); });
       }, 260);

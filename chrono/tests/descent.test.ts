@@ -54,6 +54,9 @@ describe('the descent «от большого к малому»', () => {
     /* nothing after the ladder's year */
     expect(all.flatMap((w) => w.small.map((l) => l.text)).some((x) => /175[7-9]|17[6-9]\d/.test(x.split(':')[0]!))).toBe(false);
     expect(spec.lab?.seconds).toBe(2.6);
+    /* the last rung: the year of the experiment and no month */
+    expect(all.at(-1)!.small.map((x) => x.text).join(' ')).toMatch(/1756 год/);
+    expect(all.at(-1)!.small.map((x) => x.text).join(' ')).not.toMatch(/осень|зим|1752/i);
     expect(main).toMatch(/m\.laboratory\(host, L\.spec\.lab!\)/);
     expect(dayWords('1752-08')).toBe('август 1752');
     expect(main).toMatch(/'#spusk-' \+ route\.id/);
