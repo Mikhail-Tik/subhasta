@@ -2035,6 +2035,15 @@
 - files: `chrono/src/field3d/room/{people,poses,acts}.ts` (общие, по согласованию с полосой H), новый тест, `audit/2026-12-*/l125-*`
 - accept: солдат сцены по времени поднимает ружьё к плечу, целится, стреляет и заряжает по уставным темпам; кисти лежат на ружье; приём доступен сцене одной записью в данных
 
+### L-126 P1 Поля 1812: строй стоит и идёт как по линейке
+- status: claimed
+- owner: codex-opus · 2026-12-29 UTC
+- branch: `codex-opus/L-126-dressing`
+- found: codex-opus · 2026-12-29 UTC (обзор полей; слова автора проекта 25 декабря: «Это не роботы а реальные люди»)
+- evidence: батальон в 150 м отклоняется от прямой на 10–40 см (`drill.ts`, `stray()`: 0,42 м × `loose`), расстояния между рядами одинаковые, колонна на ходу не растягивается. Устав 1 августа 1791 г., с. 198 (bsb10784725, скан 204): на ходу «l’alignement se perdroit; il surviendroit des poussées dans le demi-bataillon de droite, et de l’ouverture dans les files du demi-bataillon de gauche»; Жомини, Précis de l’art de la guerre, т. 2, 1838, с. 230 (bsb10785194, скан 296): у развёрнутого батальона на ходу больше «flottement»
+- files: `chrono/src/field3d/{drill,crowd,army}.ts`, новый `chrono/src/field3d/shared/dressing.ts`, новый `chrono/tests/dressing.test.ts`, `chrono/tests/living-ranks.test.ts`, `audit/2026-12-*/l126-*`
+- accept: под огнём и на ходу фронт батальона изгибается, между взводами открываются и закрываются щели, колонна то сжимается, то растягивается; у знамени равнение держится; в резерве, вне огня, порядок остаётся; люди не сходятся ближе плеча; плавность и вызовы отрисовки как были
+
 ### L-102 P2 Поля 1812: у пехотинца вблизи нет усов
 - status: done · код `c76df473`, `276c0bd9`, `38170de4`, docs `9d3f4fa1`; STATE v362
 - owner: codex-opus · 2026-12-29 UTC
