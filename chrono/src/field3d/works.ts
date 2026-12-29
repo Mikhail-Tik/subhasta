@@ -835,6 +835,12 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
                     sod * smoothstep(.18,.64,clay + .25*stalk - .29*stone) * relief);
           }
         }
+        else if (vK > 1.1 && vK < 1.4) {                                                                     /* L-108: rods woven round stakes: over one, under the next */
+          float along = dot(vW.xz, normalize(vec2(-n.z, n.x) + 1e-4)), h = vW.y / 0.055 + 0.6 * n2(vec2(along * 1.4, vW.y * 2.0)), row = floor(h), f = fract(h) - 0.5;
+          float over = sin(along * 6.98 + row * 3.1416 + n2(vec2(row, 3.0)) * 0.9), fine = 1.0 - smoothstep(9.0, 34.0, d);
+          c *= mix(0.82, (0.42 + 0.62 * (1.0 - 4.0 * f * f)) * (0.8 + 0.3 * over) * (0.8 + 0.42 * h1(vec2(row, floor(along * 0.9)))), fine);
+          c *= 0.86 + 0.28 * n2(vec2(along * 0.8, vW.y * 5.0));
+        }
         else if (vK < 1.5) c *= 1.0 - 0.28 * near_ * smoothstep(0.35, 0.5, abs(fract(vW.y / 0.24) - 0.5));  /* log courses */
         else if (vK < 2.5) c *= 0.82 + 0.3 * n2(vec2(vW.x + vW.z, vW.y * 6.0) * 3.0) * near_;                /* thatch */
         else if (vK > 3.5 && vK < 4.5) c *= 0.9 + 0.35 * pow(max(dot(n, normalize(uSun + normalize(uEye - vW))), 0.0), 12.0);     /* metal and glaze catch the sun */

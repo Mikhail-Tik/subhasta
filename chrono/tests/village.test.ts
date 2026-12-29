@@ -33,14 +33,38 @@ describe('a village of 1812', () => {
     for (let n = 0; n < 12; n++) {
       const m = sink(); lot(m, flat, 0, 0, 0, n * 7.3);
       const b = box(m.t);
-      expect(m.t.length).toBeLessThan(1800);
-      expect(b.min.x).toBeGreaterThan(-1.5); expect(b.max.x).toBeLessThan(44); expect(b.min.z).toBeGreaterThan(-7); expect(b.max.z).toBeLessThan(12.5);
+      /* L-108: with its beds, its woven fence, its firewood; a cart or logs may lie before the fence, well short of the ruts */
+      expect(m.t.length).toBeLessThan(3300);
+      expect(b.min.x).toBeGreaterThan(-3.6); expect(b.max.x).toBeLessThan(44); expect(b.min.z).toBeGreaterThan(-7); expect(b.max.z).toBeLessThan(12.8);
       expect(b.max.y).toBeGreaterThan(4.5); expect(b.max.y).toBeLessThan(8);
       for (const [p, q, r] of m.t) expect(new THREE.Vector3().subVectors(q, p).cross(new THREE.Vector3().subVectors(r, p)).length()).toBeGreaterThan(1e-6);
       /* the izba's street wall (x = 0) looks to the street */
       const front = m.t.filter((t) => t.every((p) => Math.abs(p.x) < 1e-6 && Math.abs(p.z) < 4)).map(([p, q, r]) => new THREE.Vector3().subVectors(q, p).cross(new THREE.Vector3().subVectors(r, p))).filter((c) => c.length() > 3).map((c) => c.x);   // the backs of the casings lie on it too
       expect(front.length).toBeGreaterThan(2); expect(front.every((x) => x < 0)).toBe(true);
     }
+  });
+
+  it('L-108: every yard has its own things: beds within the fence, a fence of woven rods with no gap, a bank under the windows', () => {
+    const told = new Set<string>(), has = { cabbage: 0, wood: 0, street: 0 };
+    for (let n = 0; n < 14; n++) {
+      const by = new Map<number, THREE.Vector3[]>(), put = (k: number, P: THREE.Vector3[]): void => { by.set(k, [...(by.get(k) ?? []), ...P]); };
+      lot({ tri: (a, b, c, _, k) => put(k, [a, b, c]), quad: (a, b, c, d, _, k) => put(k, [a, b, c, a, c, d]) }, flat, 0, 0, 0, n * 7.3);
+      const woven = by.get(1.25)!, fence = new THREE.Box3().setFromPoints(woven);
+      /* two runs of fence round the garden, woven from stake to stake */
+      expect(fence.max.x).toBeGreaterThan(28); expect(fence.max.z).toBeGreaterThan(11);
+      const far = woven.filter((p) => p.y < 0 && p.z > 11).map((p) => p.x).sort((a, b) => a - b); for (let i = 1; i < far.length; i++) expect(far[i]! - far[i - 1]!).toBeLessThan(1.3);
+      const tops = woven.filter((p) => p.y > 0.3).map((p) => p.y); expect(Math.max(...tops)).toBeLessThan(1.15); expect(Math.max(...tops) - Math.min(...tops)).toBeGreaterThan(0.15);
+      /* the beds lie behind the yard, within the fence */
+      const soil = by.get(3)!.filter((p) => p.x > 16 && p.y > 0.1 && p.y < 0.2); expect(soil.length).toBeGreaterThan(20);
+      for (const p of soil) { expect(p.x).toBeLessThan(fence.max.x - 4); expect(p.z).toBeGreaterThan(fence.min.z); expect(p.z).toBeLessThan(fence.max.z); }
+      /* the bank of earth along the street wall is lower than the window sills */
+      const bank = by.get(3)!.filter((p) => p.x < 0.1 && p.y > 0.1); expect(bank.length).toBeGreaterThan(0); for (const p of bank) expect(p.y).toBeLessThan(0.55);
+      has.cabbage += by.get(4)!.some((p) => p.x > 16) ? 1 : 0; has.street += by.get(1)!.some((p) => p.x < -1.2 && p.y < 1.2 && p.z > 5) ? 1 : 0; has.wood += by.get(1)!.length;
+      told.add(`${woven.length} ${soil.length} ${by.get(1)!.length} ${by.get(4)!.length}`);
+    }
+    expect(told.size).toBeGreaterThan(11); expect(has.cabbage).toBeGreaterThan(8); expect(has.street).toBeGreaterThan(4); expect(has.street).toBeLessThan(14);
+    /* and the same yard at every coming */
+    const a = sink(), b = sink(); lot(a, flat, 3, 4, 0.4, 22); lot(b, flat, 3, 4, 0.4, 22); expect(b.t).toEqual(a.t);
   });
 
   it('raises a church with its altar to the east and its belfry to the west, and a well', () => {
