@@ -45,6 +45,10 @@ function tables(): NonNullable<typeof made> {
   for (let e = 0; e < once.length; e += 2) { const a = once[e]!, b = once[e + 1]!; flat[fill[a]!++] = b; flat[fill[b]!++] = a; }
   const none = new Int32Array(0), nb = Array.from({ length: n }, (_, i) => (rim[i] ? none : flat.subarray(deg[i]!, deg[i + 1]!)));
   made = { base, age: dense(data.age), heavy: dense(data.heavy), woman: dense(data.woman), traits, tris, nb };
+  /* P-17: the file's text let go once it is read (its numbers stay): held by the module, the base64 of its traits, grown by half with the
+     traits of the armies' faces, kept a megabyte of the heap to the end of a walk (tools/demo-walk.mjs, 41 MB against a budget of 40) */
+  const loose = data as unknown as { pos: string; age: { d: string }; heavy: { d: string }; woman: { d: string }; traits: Record<string, { i: string; d: string }> };
+  loose.pos = ''; loose.age.d = ''; loose.heavy.d = ''; loose.woman.d = ''; for (const t of Object.values(loose.traits)) { t.i = ''; t.d = ''; }
   return made;
 }
 
