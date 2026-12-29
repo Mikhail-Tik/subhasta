@@ -7527,6 +7527,7 @@
 - owner: Codex Торжок · 2026-12-28 UTC
 - branch: `codex/torzhok` от `origin/codex-fable/F-45-torzhok` (8f8efda0), только эта ветка по поручению автора.
 - files: `BOARD.md`, `chrono/briefs/torzhok/**`, `chrono/src/field3d/torzhok/**`, `chrono/src/field3d/room/index.ts` (подключение), `chrono/tests/torzhok.test.ts`. Модели G-1 из `chrono/src/field3d/courier/` заимствуются без правок.
+- 29 дек, шаг 4. Влит `origin/main` `352aea6e` с общим Г‑1. Продолжаю в этой же полосе и ветке. Ответы F‑45 меняют движение людей, работа за столом, свежий конь, выезд. Сравнения и проход 30 кадров/с в `chrono/briefs/torzhok/shag-4/`. P‑17 на первом fetch ещё в работе. Никаких правок в `story/courier/`, `room/ui.ts` и общих головах. До слова автора без слияния в main.
 - Для шага 3 в `chrono/src/field3d/courier/horse.ts` берём файл целиком из `origin/codex/astra-g1` (`8e1fdfba`, конь `abff4edd`) без местных изменений. Модель, руки, повод и офицер уже совпадают. Приспособление к освещению станции остаётся в `torzhok/`.
 - 28 дек, автор принял направление шага 2. Шаг 3 в той же ветке. Влит `origin/main` `15ced4a4` с P‑16, F‑45 `3526876d`. Пять людей с общими головами, поворот и расспросы F‑45 во дворе и за столом, свободный обход, вещи и отражённый свет. Снимки, запись и замеры в `chrono/briefs/torzhok/shag-3/`. До слова автора без слияния в main.
 - Четыре гравюры для G-3 требуют дополнить `chrono/LICENSES.md`, `data/research/rights/torzhok_prints.json`, список входных файлов `tools/rights_registry.py` и два выхода реестра. Только строки собственных листов.
