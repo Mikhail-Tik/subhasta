@@ -164,7 +164,8 @@ export class Stage {
   /** The descent (ui/descent.ts): the people's marks first, no threads of synchrony drawn (a link is shown when asked for). */
   descent = false;
   /** a ladder's town, where the close tiles draw the measured water (tools/globe_water.py): the rivers' lines, drawn from a coarser
-   *  map, would run beside the real banks, so they are not drawn there (main.ts sets it on that rung only) */
+   *  map, would run beside the real banks, so they are not drawn there, and the earth asks for its level 7 (main.ts sets it on that
+   *  rung only) */
   riversQuiet = false;
   /** The descent's country (ui/descent.ts): the ribbons that count men stand forward at a readable width. */
   set minard(on: boolean) { this.ribbons.minard = on; this.hand.idle = 9; }
@@ -476,6 +477,7 @@ export class Stage {
     this.fieldOpacity = b ? smoothstep(b.extentKm * 9, b.extentKm * 4.2, pose.distance / this.fit) : 0;
     const onField = this.fieldOpacity > 0.5;
     this.rivers.group.visible = !onField && !this.riversQuiet; this.ribbons.group.visible = !onField;
+    this.earth.deep = this.riversQuiet;
     if (this.route) this.route.visible = !onField;
     const s = sunDirection(frame.sun.dayOfYear, frame.sun.hour, frame.sun.lng);
     const eu = this.earth.uniforms, au = this.air.uniforms;
