@@ -338,8 +338,13 @@ export interface Face { jaw: number; nose: number; brow: number; long: number;
   stubble?: number; rough?: number; nick?: number;
   /** P-17: the brows' arch (1), their length (1), how far their outer ends fall (1), and how much heavier their inner ends are (0..1) */
   browArch?: number; browLen?: number; browTail?: number; browHead?: number;
+  /** P-17: where the eyes look, turned from straight ahead: to a side and up or down (radians) */
+  gaze?: readonly [number, number];
   /** P-17: what the face shows at this minute (faces.ts `FEELINGS`): by what the person does in the scene (people.ts `feelingOf`) */
-  feel?: Feeling }
+  feel?: Feeling;
+  /** P-17 (Z-8): the face's build, one of faces.ts `BUILDS` by its index; how lean (0..1); the nose as the clerks of 1812 named it
+   *  (medium, sharp, straight, long, wide, other): peoples.ts; each drawn from the seed where left out */
+  build?: number; lean?: number; noseKind?: string }
 /** P-17: the feelings a face near by can show: waiting, fear, weariness, anger, a laugh, pain, prayer, boredom, or calm */
 export type Feeling = 'calm' | 'wait' | 'fear' | 'tired' | 'anger' | 'laugh' | 'pain' | 'prayer' | 'bored';
 /** one face among many, by a figure's seed: millimetres, no one's likeness */
@@ -357,7 +362,7 @@ export function traitsOf(seed: number, old = 0, full = 0): Face {
     browThick: 0.65 + 0.8 * r(27), forehead: r(28) * 0.75, ears: 0.88 + 0.26 * r(29), squint: [0.12 * r(30) ** 2, 0.12 * r(31) ** 2],
     browSlant: 0.9 * sym(34), browAsym: 0.6 * sym(35) * r(36),
     stubble: r(37) < 0.5 ? 0.35 + 0.6 * r(38) : 0, rough: 0.5 + 1.1 * r(39) ** 0.8, nick: r(40) > 0.86 ? 1 + Math.floor(2 * r(41)) : 0,
-    browArch: 0.3 + 1.4 * r(42), browLen: 0.86 + 0.22 * r(43), browTail: 0.4 + 1.8 * r(44), browHead: r(45) };
+    browArch: 0.3 + 1.4 * r(42), browLen: 0.86 + 0.22 * r(43), browTail: 0.4 + 1.8 * r(44), browHead: r(45), gaze: [0.28 * (r(46) - 0.5), -0.1 + 0.16 * r(47)] };
 }
 
 /** a point of the head (or `off` metres over it) at a height and a direction about it */

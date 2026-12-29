@@ -116,6 +116,8 @@ export interface DetailedHead {
   jaw: THREE.BufferGeometry; lip: Float32Array; lipZ: Float32Array;
   /** the eyes: the whites and the irises in the head's own sockets; the height of their middle (for the blink) */
   white: THREE.BufferGeometry[]; iris: THREE.BufferGeometry[]; lidY: number;
+  /** P-17: the window's gleam on each eye, a small white disc on its front */
+  glint: THREE.BufferGeometry[];
   /** the lids shut: skin just inside each eyeball, seen only while the eye closes over it (the whites and irises fold away, people.ts) */
   shut: THREE.BufferGeometry[];
   /** puts a point laid on our skin's front (the brows) on the front of this head instead */
@@ -173,8 +175,10 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     const mx = b.q[3 * i]!, my = b.q[3 * i + 1]!, mz = b.q[3 * i + 2]!;
     let x = mid.x + mx * k * kx, y = mid.y + my * k, z = mid.z + mz * k;
     /* the vault under the hair and the cap: the crown, the temples behind the eyes, the back of the head; never the ears */
-    const ear = S(Math.abs(mx), 0.066, 0.074) * (1 - S(Math.abs(my - 0.002), 0.03, 0.042)) * S(mz, 0.06, 0.07) * (1 - S(mz, 0.118, 0.128));
-    if (ear > 0.3 || S(Math.abs(mx), 0.062, 0.07) * (1 - S(Math.abs(my - 0.002), 0.034, 0.046)) > 0.3) isEar[i] = 1;
+    /* (P-17: down to the lobe's foot: taken for skin under the hair, the lobe was laid on our skull and cut off straight, with a dark notch) */
+    const ey = my < 0.002 ? (0.002 - my) * 0.78 : my - 0.002;
+    const ear = S(Math.abs(mx), 0.066, 0.074) * (1 - S(ey, 0.03, 0.042)) * S(mz, 0.06, 0.07) * (1 - S(mz, 0.118, 0.128));
+    if (ear > 0.3 || S(Math.abs(mx), 0.062, 0.07) * (1 - S(ey, 0.034, 0.046)) > 0.3) isEar[i] = 1;
     /* P-15: under a kerchief or a hood the cloth frames the face: the sides of the head behind the cheekbones go under it too */
     const framed = hooded ? S(Math.abs(mx), 0.046, 0.058) * S(mz, -0.012, 0.012) * S(my, -0.07, -0.04) : 0;
     /* P-15: under a hat (a kiver, a cap, a hat with a brim) all above the hat's foot goes under our skull, on which the hat is made: the
@@ -423,7 +427,7 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
   const lipOf = Float32Array.from(mouthPiece.at, (v) => lip[v]!), lipZOf = Float32Array.from(mouthPiece.at, (v) => lipZ[v]!);
   whole.dispose();
   /* the eyes: a white ball in each socket, as large as the lids let it be, and the iris on its front with the pupil */
-  const white: THREE.BufferGeometry[] = [], iris: THREE.BufferGeometry[] = [], shut: THREE.BufferGeometry[] = [], er = b.eyeR * k * 0.74;
+  const white: THREE.BufferGeometry[] = [], iris: THREE.BufferGeometry[] = [], glint: THREE.BufferGeometry[] = [], shut: THREE.BufferGeometry[] = [], er = b.eyeR * k * 0.74;
   for (const e of b.eyes) {
     const c = new THREE.Vector3(mid.x + e[0]! * k * kx, mid.y + e[1]! * k, mid.z + e[2]! * k);
     white.push(new THREE.SphereGeometry(er, 18, 12).translate(c.x, c.y, c.z));
@@ -434,7 +438,12 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       t[3 * j] = t[3 * j + 1] = t[3 * j + 2] = f;
     }
     g.setAttribute('tint', new THREE.BufferAttribute(t, 3));
-    iris.push(g.translate(c.x, c.y, c.z));
+    /* (P-17: each one's own gaze, a little to a side and up or down: all straight ahead, a crowd's eyes glanced alike) */
+    iris.push(g.rotateX(face.gaze?.[1] ?? 0).rotateY(-(face.gaze?.[0] ?? 0)).translate(c.x, c.y, c.z));
+    /* (P-17: and the window's gleam on the eye's wet front, up and to one side of the pupil: without it, under a soft light, a crowd's
+       eyes read as glass beads, dull and lifeless) */
+    const gx = -0.3 * ri, gy = 0.32 * ri, gz = -Math.sqrt(Math.max(0, (er * 1.012) ** 2 - gx * gx - gy * gy));
+    glint.push(new THREE.CircleGeometry(0.0017, 6).rotateY(Math.PI).translate(gx, gy, gz).rotateX(face.gaze?.[1] ?? 0).rotateY(-(face.gaze?.[0] ?? 0)).translate(c.x, c.y, c.z));
     /* the shut lid: the skin of the upper lid down to the lashes, a little darker, the lashes a dark line low on it */
     const lid = new THREE.SphereGeometry(er * 0.955, 16, 10, 0, Math.PI * 2, 0, 1.05).rotateX(-Math.PI / 2), la = lid.getAttribute('position'), lt = new Float32Array(3 * la.count);
     for (let j = 0; j < la.count; j++) { const yy = la.getY(j), lash = Math.exp(-(((yy + 0.0034) / 0.0008) ** 2)), m = 0.9 - 0.55 * lash; lt[3 * j] = m; lt[3 * j + 1] = m * 0.96; lt[3 * j + 2] = m * 0.95; }
@@ -620,5 +629,5 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     g.computeVertexNormals();
     return g;
   };
-  return { skin, jaw, lip: lipOf, lipZ: lipZOf, white, iris, lidY: mid.y, shut, onFace, onJaw };
+  return { skin, jaw, lip: lipOf, lipZ: lipZOf, white, iris, glint, lidY: mid.y, shut, onFace, onJaw };
 }

@@ -1,6 +1,7 @@
 /* tools/stand/stand.ts — the portrait stand (P-17: who=id:dress:height:act, the act giving the face its feeling): the people of the 1:1 scenes side by side under one light, a tile for each person and each
    angle, so a face can be checked against its portrait without walking into a scene. Not part of the build; for the record only.
      /tools/stand/index.html?who=kutuzov:general-1812,napoleon:fr-guard-chasseur&view=face|bust|full&turn=0,35,90&year=1812&space=izba */
+import { soldierOf } from '../../src/field3d/room/peoples';
 import { skinReady, skinUniforms } from '../../src/field3d/room/skin';
 import * as THREE from 'three';
 import type { Dress, Figure } from '../../src/types/sandbox';
@@ -34,7 +35,7 @@ const sun = izba ? new THREE.DirectionalLight(0xfff0dc, 2.2) : evening ? new THR
 const fill = new THREE.DirectionalLight(izba ? 0xd89a62 : evening ? 0x8090c0 : 0xc8d4e8, izba ? 0.5 : evening ? 0.45 : 0.7); fill.position.set(3, 2, -2); scene.add(fill);
 if (izba) scene.background = new THREE.Color(0x3a2a1e);
 const GAP = 12;
-const figures: Figure[] = who.map((w, i) => ({ id: w.id, space, dress: w.dress, pose: 'stand', at: [i * GAP, 0], turn: 0, ...(w.height ? { height: w.height } : {}), ...(w.act ? { does: [{ act: w.act, note: { text: 'stand' } }] } : {}), note: { text: w.id } as never } as Figure));
+const figures: Figure[] = who.map((w, i) => ({ id: w.id, space, dress: w.dress, pose: 'stand', at: [i * GAP, 0], turn: 0, ...(w.height ? { height: w.height } : soldierOf({ id: w.id, dress: w.dress }) ? { height: soldierOf({ id: w.id, dress: w.dress })!.height } : {}), ...(w.act ? { does: [{ act: w.act, note: { text: 'stand' } }] } : {}), note: { text: w.id } as never } as Figure));
 const people = buildPeople(figures, { year, wet: !!q.get('wet') })!;
 scene.add(people.mesh);
 people.update(2.0, space, new Set());

@@ -25,7 +25,7 @@ import { pictureCanvas, pictureGeometry } from './pictures';
 import { EYE, roomCamera, spring, type Bounds } from './camera';
 import { createRoomSound } from './sound';
 import { roomUi, type Stop } from './ui';
-import { buildPeople, DRESSES, inScene, onTheirFloors, SEAT } from './people';
+import { buildPeople, DRESSES, inScene, onTheirFloors, atTheirHeights, SEAT } from './people';
 import { createHeed, heedIn, heedLine, heeds } from './heed';
 import { createOverheard } from './overheard';
 import { likenessOf } from './likeness';
@@ -96,7 +96,7 @@ export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, da
 }
 
 function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController, near: Neighbour[] = []) {
-  const data = onTheirFloors(given);
+  const data = atTheirHeights(onTheirFloors(given));
   const title = document.title;
   document.title = `${data.title} · ${yearLabel(data.year)} | ${PRODUCT_NAME}`;
   const host = document.createElement('section');
