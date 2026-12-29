@@ -1,0 +1,2 @@
+import type { Motion } from './data'; import { at } from './motion'; import type { Asked, Pose } from './rig';
+export const raw = (m: Motion, clip: string, t: number): { pose: Pose; ask: Asked } => ({ pose: at(m, clip, t), ask: { led: {}, grip: { L: { f: [0.25, 0.28, 0.32, 0.36], thumb: [0.3, 0.2], apart: 0.5 }, R: { f: [0.25, 0.28, 0.32, 0.36], thumb: [0.3, 0.2], apart: 0.5 } }, add: {}, face: { lids: 0, squint: 0, brow: 0, jaw: 0, eyes: [0, 0] }, breath: 0 } });
