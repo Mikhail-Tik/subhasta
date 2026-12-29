@@ -48,7 +48,7 @@ import { Post } from './post';
 import { preference, remember, Resolution, tiers, type Quality } from './shared/quality';
 import { Rain } from './rain';
 import { Smoke, type Emission } from './smoke';
-import { FRIENDS_LINE, FRIENDS_NEAR, HIT_BASIS, hitLine, meets, menNear, type Met, outcomeOf, Stains, whereFallen } from './hit';
+import { FRIENDS_LINE, FRIENDS_NEAR, HIT_BASIS, hitLine, type Man, meets, menNear, type Met, outcomeOf, Stains, whereFallen } from './hit';
 import { laidGeometry, PlanLaid } from './planlaid';
 import { firearmOf, flight, GUN_BASIS, GUN_PROVENANCE, lineMeets, MISFIRE_LINE, reachLine, shotLine, stepDone, stepNow, STEPS_BASIS, stray, strayed, FIREARMS } from './musket';
 import { Fire } from './fire';
@@ -72,6 +72,7 @@ import { COMPANIES, type Place, placeIn, postPlace } from './ranks';
 import type { Self } from './self';
 import type { RankLife } from './ranklife';
 import { type Battery, GUN_SPREAD, hash11, RankSound } from './ranksound';
+import type { Command } from './command';
 import type { HandsData } from './shared/hands';
 /** F-44: the eye of a man who stands in the ranks, m over the ground */
 const RANKS_EYE = 1.64, RANKS_NEAR = 0.12;
@@ -929,6 +930,8 @@ export class FieldView {
     this.ready = true;
     /* F-44, until there is a button for it: «?ranks» in the address puts the viewer into the ranks of the nearest post as the ground opens */
     if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('ranks')) void this.standAtPost();
+    /* (F-44, a draft: the count's first order — by this address alone, not in the menus) */
+    if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('count')) void this.standAsCount();
     this.last = 0;
     this.descentAsk = !!this.o.descent;
   }
@@ -1044,6 +1047,7 @@ export class FieldView {
     this.lifetime.abort();
     this.byScene(false);
     this.sceneSound?.dispose(); this.sceneSound = null;
+    this.command?.dispose(); this.command = null;
     clearTimeout(this.tapTimer);
     this.film?.dispose();
     this.tactics?.dispose(); this.planLaid?.dispose(); this.planLaid = null;
@@ -1126,6 +1130,7 @@ export class FieldView {
     if (this.things) this.thingsFrame(dt);
     this.told += dt * Math.min(1, this.rate);
     this.keepRanks();
+    this.keepCommand();
     if (this.vignettes) { this.vignettes.update(this.told, this.sec / 60, this.camera.position); (this.crowd?.uniforms.uAway?.value as THREE.Vector3 | undefined)?.copy(this.vignettes.room); }
     (crowd.uniforms.uEye!.value as THREE.Vector3).copy(this.camera.position);
     (crowd.uniforms.uView!.value as THREE.Vector4).x = h / (2 * Math.tan((this.camera.fov * D2R) / 2));
@@ -1151,6 +1156,7 @@ export class FieldView {
       this.sky.fire(this.tmpV.set(dx / dd, 0, dz / dd), f.k * (0.15 + 0.85 * night) * (0.35 + 0.65 * Math.exp(-Math.max(0, dd - f.r) / 6000)));
     }
     crowd.set(this.batRow, this.battalion());
+    if (this.commandRow >= 0) crowd.set(this.commandRow, this.command ? this.command.pose(this.sec) : { x: 0, z: 0, yaw: 0, form: 'line', gait: 'halt', odometer: 0, alive: 0 });
     for (const d of this.decks) { const up = this.sec / 60 < d.until && this.sec / 60 >= (d.from ?? -Infinity); if (d.mesh.visible !== up) { d.mesh.visible = up; this.invalidateShadow(); } }
     // Sample the timeline once. Labels need the same poses, in rank order.
     this.units = unitsAt(this.o.battle, this.sec / 60);
@@ -2046,7 +2052,8 @@ export class FieldView {
       const speaks = !!q?.line, mine = !!q && q.id === this.taleNow, far = p.d * (2 - ahead) - (mine ? (q!.line === undefined || speaks ? 1.6 : 0.4) : 0) - (speaks ? 1 : 0);
       if (q && far < least) { least = far; best = q; }
     }
-    const id = best && !this.picked && !this.film ? best.id : '', now = performance.now();
+    /* (F-44: the count's order has its own words at the screen's foot) */
+    const id = best && !this.picked && !this.film && !this.command ? best.id : '', now = performance.now();
     if (id !== this.taleNow) { this.taleNow = id; this.taleCame = this.taleMet.has(id) ? -1e9 : now; if (id) this.taleMet.add(id); else this.taleMet.clear(); this.byScene(!!id); }
     /* F-44: a story told a sentence at a time says each at its second and is silent between them; to one who has only just turned to it, and finds it
        between two sentences, the whole of it is said once, for as long as it takes to read — once for each stay by the scene. A story without such
@@ -2826,7 +2833,7 @@ export class FieldView {
     return true;
   }
   private enterRanks(place: Place, keep: { row: number; x: number; z: number; form: string; from: number; to: number }, o: { unit: string; files: number; ranks: number; post?: string }, turn: number): void {
-    this.leaveRanks();
+    this.leaveRanks(); this.leaveCommand();
     this.ranks = { place, ...keep, there: false };
     void COMPANIES[this.o.battle.id]!().then(async (m) => {
       if (this.ranks?.place !== place) return;
@@ -2857,6 +2864,75 @@ export class FieldView {
     document.documentElement.classList.add('cg-ranks');
     this.o.host.addEventListener('pointermove', this.ranksEdge);
     this.lookFrom(place.me.x, place.me.z, (place.bearing + turn + 360) % 360, -2, RANKS_EYE, 62);
+  }
+  /* ── F-44, a draft: the viewer commands as Count Воронцов (field3d/command.ts; data/stories/command-borodino-1812.ts; chrono/briefs/voroncov.md).
+        The first order only: hold the fire or give the volley. The battalion is a unit of the crowd of its own, the two officers beside him are
+        people of the 1:1 scenes. Entered by the address `?count` (and by this call); nothing of the menus leads here yet. ── */
+  private command: Command | null = null; private commandRow = -1; private commandAt: { x: number; z: number } | null = null; private commandEye = 0; private commandThere = false;
+  async standAsCount(): Promise<boolean> {
+    const g = this.ground, of = COMPANIES[this.o.battle.id], crowd = this.crowd, army = this.army;
+    if (!g || !of || !this.vignettes || !crowd || !army) return false;
+    const [m, d, { Command, battalionOf }] = await Promise.all([of(), import('../data/stories/command-borodino-1812'), import('./command')]);
+    const post = m.POSTS.find((p) => p.id === d.FROM_POST);
+    if (!post || this.dead || !this.vignettes) return false;
+    this.leaveRanks(); this.leaveCommand();
+    /* the minute of the order */
+    this.sec = d.MINUTE * 60; this.undoShots();
+    if (this.o.onMinute) this.o.onMinute(Math.floor(d.MINUTE)); else this.setMinutes(Math.floor(d.MINUTE));
+    this.sec = d.MINUTE * 60;
+    const o = g.toLocal(post.at.lat, post.at.lng), at = { x: o.x + post.east + d.COUNT_AT[0], z: o.z + post.south + d.COUNT_AT[1] }, B = d.BATTALION;
+    /* the battalion: dressed as the field dresses the grenadiers of the 2nd army */
+    if (this.commandRow < 0) {
+      const like = army.units.find((a) => a.u.id === 'ru-2-gren-div')?.parts.find((p) => p.kind === 'foot')?.spec ?? army.units.find((a) => a.u.side === 'russia')?.parts.find((p) => p.kind === 'foot')?.spec ?? this.batSpec;
+      this.commandRow = crowd.add({ ...like, id: 'count/battalion', name: 'Батальон сводных гренадер', kind: 'foot', men: B.men, files: Math.ceil(B.men / B.ranks), ranks: B.ranks, fileSpacing: B.fileSpacing, rankSpacing: B.rankSpacing });
+    }
+    this.commandAt = at;
+    /* who stands before the battalion's front, man by man as the army has them (reckoned five times a second): the enemy's nearest, and his own */
+    let seen: { at: number; foe: number | null; own: number; foes: (Man & { ahead: number })[] } = { at: -1e9, foe: null, own: 0, foes: [] };
+    const before = (): typeof seen => {
+      if (Math.abs(this.sec - seen.at) < 0.2) return seen;
+      const b = battalionOf(d, at), fx = Math.sin(b.yaw), fz = -Math.cos(b.yaw), rx = Math.cos(b.yaw), rz = Math.sin(b.yaw), foes: (Man & { ahead: number })[] = [];
+      let own = 0;
+      for (const man of menNear(army, crowd, (x, z) => g.heightAt(x, z), b.centre, d.BEFORE + b.width / 2 + 20)) {
+        const dx = man.x - b.centre.x, dz = man.z - b.centre.z, ahead = dx * fx + dz * fz;
+        if (ahead < 2 || ahead > d.BEFORE || Math.abs(dx * rx + dz * rz) > b.width / 2 + 3) continue;
+        if (man.unit.u.side === 'russia') own++; else foes.push({ ...man, ahead });
+      }
+      foes.sort((p, q) => p.ahead - q.ahead);
+      return (seen = { at: this.sec, foe: foes[0]?.ahead ?? null, own, foes });
+    };
+    const k = this.command = new Command(d, { layer: this.layer, at, heightAt: (x, z) => g.heightAt(x, z), smoke: (list) => this.smokeNow(list),
+      course: (clock) => this.vignettes?.ownAt(clock, this.told), front: () => before(),
+      /* the enemy's nearest fall: each a fall his part was still to have this day, brought forward (army.ts `strike`) */
+      fell: (n) => { let done = 0; for (const man of before().foes) { if (done >= n) break; if (army.strike(man.row, whereFallen(man, man.man * 0.37 + done), this.sec + 0.04 * done)) done++; } seen.at = -1e9; return done; } }, this.sec);
+    this.vignettes.put({ v: d.VIGNETTE, books: d.SOURCES, p: at, room: { x: at.x, z: at.z, r: 3.2 }, lead: () => Math.max(0, this.sec - k.from) });
+    /* he is as tall as the count is */
+    this.rig.eye = this.commandEye = d.EYE;
+    document.documentElement.classList.add('cg-ranks');
+    this.o.host.addEventListener('pointermove', this.ranksEdge);
+    this.lookFrom(at.x, at.z, d.FRONT, -2, d.EYE, 62);
+    return true;
+  }
+  leaveCommand(): void {
+    if (!this.command) return;
+    this.command.dispose(); this.command = null; this.commandAt = null; this.commandThere = false;
+    this.vignettes?.put(null);
+    if (this.commandEye && Math.abs(this.rig.eye - this.commandEye) < 1e-3) this.rig.eye = RANKS_EYE;
+    this.commandEye = 0;
+    if (!this.ranks) { document.documentElement.classList.remove('cg-ranks', 'cg-ranks-edge'); this.o.host.removeEventListener('pointermove', this.ranksEdge); }
+  }
+  private keepCommand(): void {
+    const k = this.command, at = this.commandAt;
+    if (!k || !at) return;
+    const c = this.camera.position;
+    /* (the eye flies to the place first: he is there once he stands on it, and leaves when he walks off or rises) */
+    const off = Math.hypot(c.x - at.x, c.z - at.z);
+    if (off < 0.6 && this.rig.mode === 'walk') this.commandThere = true;
+    if (this.rig.mode !== 'walk' || (this.commandThere && off > 8)) { this.leaveCommand(); return; }
+    const dx = this.look.x - c.x, dz = this.look.z - c.z;
+    k.update(this.sec, { eye: c, bearing: Math.atan2(dx, -dz) / D2R, batteries: this.batteries(), seedOf, walkers: (this.vignettes?.near(this.told, c) ?? []).map((q, n) => ({ n, x: q.x, z: q.z })),
+      /* «Звук» is the page's switch (read as the ranks read it) */
+      audible: !!(this as unknown as { audible?: boolean }).audible });
   }
   /** Out of the ranks: the men about the place go back to being the army's own, the page's strips come back. */
   leaveRanks(): void {

@@ -311,6 +311,10 @@ export class Vignettes {
   private clockOf(v: Vignette, t: number): number { return this.own?.v === v && this.ownFrom !== null ? t - this.ownFrom : t; }
   /** F-44: the seconds of the set that was put, counted from when it first stood (−1 before that) */
   ownClock(t: number): number { return this.own && this.ownFrom !== null && this.stands.has(this.own.v.id) ? t - this.ownFrom : -1; }
+  /** F-44: sets the clock of the set that was put to a second of its own at the field's second `t` — an order given: its people go on from that
+   *  second of their story (a story of several courses, each from a second of its own; what is seen is a function of the time, the order and the
+   *  second it was given at) */
+  ownAt(clock: number, t: number): void { if (this.own && this.ownFrom !== null) this.ownFrom = t - clock; }
   /** F-44: the set that was put is built and stands */
   get ownReady(): boolean { return !!this.own && this.stands.has(this.own.v.id); }
 

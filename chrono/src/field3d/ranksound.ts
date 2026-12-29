@@ -15,7 +15,7 @@
    stand, the steps of whoever of them walks, a spent ball rolling in over the grass, the guns far off. */
 import * as THREE from 'three';
 
-export type SoundKind = 'gun' | 'step' | 'rustle' | 'clink' | 'snort' | 'stamp' | 'roll';
+export type SoundKind = 'gun' | 'step' | 'rustle' | 'clink' | 'snort' | 'stamp' | 'roll' | 'musket' | 'drum';
 /** One sound: when (the scene's seconds) it is made, how late it is heard, how far off (m) and from which side (−1 left … 1 right). */
 export interface SoundEvent { kind: SoundKind; at: number; late: number; far: number; pan: number; seed: number; /** how hard (a rolling ball: by its speed), 0…1; 1 if none */ level?: number }
 /** A battery as the army has it this frame. */
@@ -123,6 +123,16 @@ export function sound(r: Rig, e: SoundEvent, when: number): void {
     burst(r, when, { type: 'lowpass', freq: 170 + 60 * k, gain: 0.75 * g, rise: 0.005, fall: 0.13, pan: e.pan, from: k * 1.3 });
     tone(r, when, { from: 82, to: 48, gain: 0.35 * g, rise: 0.004, fall: 0.11, pan: e.pan });
     tone(r, when + 0.05, { from: 2900 + 600 * k, to: 2880 + 600 * k, gain: 0.018 * g, rise: 0.001, fall: 0.09, pan: e.pan });
+  } else if (e.kind === 'musket') {
+    /* a musket of a volley: the crack of it, the blow of the charge, and what the field gives back; a hundred of them run into one tearing sound */
+    const v = (e.level ?? 1) * loudAt(e.far, 5) ** 0.55, air = Math.min(1, e.far / 220);
+    burst(r, when, { type: 'bandpass', freq: 2300 - 900 * air + 500 * k, q: 0.8, gain: 0.55 * v * (1 - 0.6 * air), rise: 0.0015, fall: 0.05 + 0.03 * k, pan: e.pan, from: k * 1.9 });
+    burst(r, when, { type: 'lowpass', freq: 520 - 200 * air, gain: 0.5 * v, rise: 0.003, fall: 0.16 + 0.1 * air, pan: e.pan, from: k * 1.3 + 0.4, sweep: 140 });
+  } else if (e.kind === 'drum') {
+    /* a side drum's stroke: the skin and the snares under it */
+    const v = e.level ?? 1;
+    tone(r, when, { from: 230, to: 150, gain: 0.3 * g * v, rise: 0.001, fall: 0.07, pan: e.pan });
+    burst(r, when, { type: 'bandpass', freq: 2600 + 500 * k, q: 0.7, gain: 0.2 * g * v, rise: 0.001, fall: 0.045, pan: e.pan, from: k * 1.7 });
   } else if (e.kind === 'roll') {
     /* a ball of iron rolling over grass and clods: the brush of it through the stalks and a low knock when it takes a clod; fainter as it slows */
     const v = e.level ?? 1;
@@ -173,6 +183,9 @@ export class RankSound {
     if (on && !this.live && typeof AudioContext !== 'undefined') { this.live = new AudioContext(); this.rig = rigOf(this.live); }
     if (this.live) void (on ? this.live.resume() : this.live.suspend()).catch(() => undefined);
   }
+  /** F-44: sounds asked from outside (a volley given at an order, a drum): made when their seconds come */
+  also(list: readonly SoundEvent[]): void { this.asked.push(...list); }
+  private asked: SoundEvent[] = [];
   /** `t`: the scene's seconds (those of the men about him). */
   update(t: number, h: Heard): void {
     if (t < 0) return;
@@ -193,6 +206,7 @@ export class RankSound {
         for (const b of h.scene.rolls) if (b.speed > ROLL_HEARD) { const s = side(b.x, b.z); if (s.far < 60) events.push({ kind: 'roll', at: this.rolled, late: 0, far: s.far, pan: s.pan, seed: Math.round(this.rolled * 4), level: Math.min(1, b.speed / ROLL_FULL) }); }
       }
     }
+    if (this.asked.length) { events.push(...this.asked); this.asked = []; }
     const reach = h.scene?.guns ?? GUN_HEARD;
     /* the guns: a battery's new volley gives each of its guns its shot */
     for (const b of h.batteries) {
