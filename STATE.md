@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v360 (29 Dec 2026) · ChronoGlobe — Dawn of the Courier, G-1, G-2 and G-4** (Codex Astra, PR #49, merge `45f9876c`).
+  Both Borodino entrances in `chrono/src/main.ts` open `field3d/courier/` on demand. The courier can mount, ride at three gaits, dismount and meet the retreating column.
+  After the merge, tsc, Vitest (3,338 passed, one skipped) and pack passed. On the packed merge the ride past the fires and wagons and both returns preserved the original time and address.
+  All 18 smooth runs on `dadc2c52` passed (worst JS p95 10.0 ms, SwiftShader). Shared failures on clean main are D-67, G-5 and G-6. The preview contains four more files than its base.
+  See `chrono/briefs/astra-journal.md` and `chrono/briefs/astra-g1/finish-post.json`. The next stretch towards Mozhaisk is outside this change.
 - **v359 (29 Dec 2026): ChronoGlobe — Z-8, who served in the armies of 1812** (Claude; code `7227dae5`; the author: «Мы хотим полностью отражать реальную
   демографию каждой армии»). `data/research/armies-1812/README.md` (for builders, Russian) and `demography.json`: height, age, origin, faces, moustaches,
   places in the ranks, feelings hour by hour, what must not be drawn; every number with its source, page and how it was read; what no source gives is marked a

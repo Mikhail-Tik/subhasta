@@ -1,0 +1,196 @@
+{
+ "pr": 49,
+ "commit": "45f9876cc8703adbe691b73facc993dfd3ce989e",
+ "base": "4216a351cf67b61905f76b919a63b1e7fbe33ea1",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "renderer": "Chromium / SwiftShader",
+ "test": "Локальная сборка. Проверены адреса запросов. Ввод Playwright. Каждому шагу проезда соответствует один запрос кадра браузера с реальной меткой времени. Камера поворачивается мышью. Использованы кнопки страницы, E, A, 2, пробел, D, 2, пробел и Esc. Выход к плану кликом.",
+ "door": {
+  "trip": {
+   "before": {
+    "hash": "#borodino",
+    "t": 0.455309,
+    "hour": "50",
+    "models": 0,
+    "memory": {
+     "js": 13.42,
+     "buffers": 6.55
+    }
+   },
+   "after": {
+    "hash": "#borodino",
+    "t": 0.455309,
+    "hour": "50",
+    "models": 0,
+    "memory": {
+     "js": 13.99,
+     "buffers": 6.55
+    }
+   },
+   "errors": [],
+   "frames": 193,
+   "max": {
+    "triangles": 2129561,
+    "calls": 39,
+    "programs": 28
+   },
+   "positions": [
+    {
+     "frame": 1,
+     "xyz": [
+      -1.15,
+      0,
+      0
+     ]
+    },
+    {
+     "frame": 29,
+     "xyz": [
+      -1.15,
+      -0.0,
+      0
+     ]
+    },
+    {
+     "frame": 42,
+     "xyz": [
+      -1.0917,
+      0.0022,
+      0.0104
+     ]
+    },
+    {
+     "frame": 58,
+     "xyz": [
+      -0.6137,
+      0.004,
+      -2.9467
+     ]
+    },
+    {
+     "frame": 87,
+     "xyz": [
+      0.655,
+      -0.2235,
+      -10.2037
+     ]
+    },
+    {
+     "frame": 105,
+     "xyz": [
+      1.4436,
+      -0.7368,
+      -14.6153
+     ]
+    },
+    {
+     "frame": 115,
+     "xyz": [
+      1.4519,
+      -0.7872,
+      -14.8805
+     ]
+    },
+    {
+     "frame": 140,
+     "xyz": [
+      5.1814,
+      -0.7991,
+      -15.4862
+     ]
+    },
+    {
+     "frame": 161,
+     "xyz": [
+      10.4438,
+      -0.9492,
+      -16.4674
+     ]
+    },
+    {
+     "frame": 178,
+     "xyz": [
+      14.6968,
+      -1.4862,
+      -17.2226
+     ]
+    },
+    {
+     "frame": 193,
+     "xyz": [
+      16.809,
+      -2.0067,
+      -17.599
+     ]
+    }
+   ],
+   "wallSeconds": 976.48
+  },
+  "plan": {
+   "before": {
+    "hash": "#plan-borodino",
+    "t": 0.48917099555826415,
+    "hour": "690",
+    "models": 0,
+    "memory": {
+     "js": 17.03,
+     "buffers": 6.55
+    }
+   },
+   "after": {
+    "hash": "#plan-borodino",
+    "t": 0.48917099555826415,
+    "hour": "690",
+    "models": 0,
+    "memory": {
+     "js": 17.35,
+     "buffers": 6.55
+    }
+   },
+   "errors": [],
+   "frames": 1,
+   "max": {
+    "triangles": 2069549,
+    "calls": 34,
+    "programs": 28
+   }
+  }
+ },
+ "checks": {
+  "baseline-pack": {
+   "exit": 0,
+   "previewFiles": 212
+  },
+  "assemble-tsc": {
+   "exit": 0
+  },
+  "assemble-vitest": {
+   "exit": 0,
+   "status": [
+    "Tests  3338 passed | 1 skipped (3339)"
+   ]
+  },
+  "assemble-pack": {
+   "exit": 0,
+   "previewFiles": 216
+  },
+  "post-tsc": {
+   "exit": 0
+  },
+  "post-vitest": {
+   "exit": 0,
+   "status": [
+    "Tests  3338 passed | 1 skipped (3339)"
+   ]
+  },
+  "post-pack": {
+   "exit": 0,
+   "previewFiles": 216
+  }
+ },
+ "prTestMerge": "c513ea5a080a497300f02202630af7960d44bce4",
+ "prTestBase": "c54f5cffff65f0e8bc253a028b5c80a946f7ca6d"
+}
