@@ -23,7 +23,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   style.textContent='.rm-host[data-road] .rm{z-index:102!important;pointer-events:none}.rm-host[data-road] .rm>:not(.rm-talk,.rm-desk,.rm-sheet){visibility:hidden!important}.rm-host[data-road] .rm :is(.rm-talk,.rm-desk,.rm-sheet){pointer-events:auto}';
   style.textContent+=`
     .rm-host[data-road] .rm-sheet{z-index:14;top:7%;bottom:7%;width:min(39rem,44vw);max-height:86%;background:#190f0af5}
-    .rm-host[data-road] .rm:has(.rm-sheet:not([hidden])) :is(.rm-talk,.rm-desk){visibility:hidden}
+    .rm-host[data-road] .rm:has(.rm-sheet:not([hidden])) :is(.rm-talk,.rm-desk){display:none}
     .rm-host[data-road] .rm-sheet details{font-size:clamp(15px,1.07vw,22px);line-height:1.44}
     .rm-host[data-road] .rm-talk-foot{flex-wrap:wrap;gap:6px 14px;white-space:normal;color:#ffdc9e}
     .rm-host[data-road] .rm-talk{width:34%;left:auto!important;right:2.35%;top:49%!important;translate:0 -50%!important;transform:none!important;max-height:88%;overflow:auto;padding:2.4% 1.65%;box-sizing:border-box;border-radius:6px;background:linear-gradient(110deg,#1d150fec,#18120edb);box-shadow:0 9px 46px #100a0694;text-shadow:0 1px 2px #000}
