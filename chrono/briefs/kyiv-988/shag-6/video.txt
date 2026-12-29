@@ -1,0 +1,23 @@
+river.mp4
+sha256 aaa0055efd799404d8e5abcbbf6538cf68093d9e5bd4c562597740c1cd561256
+ffprobe
+[{"codec_name": "h264", "width": 1280, "height": 720, "r_frame_rate": "30/1", "duration": "85.000000", "nb_frames": "2550", "side_data_list": [{}]}, {"codec_name": "aac", "sample_rate": "24000", "r_frame_rate": "0/0", "duration": "85.000000", "nb_frames": "1994"}]
+ffmpeg -v error -threads 2 -i river.mp4 -an -f framemd5 -
+river n = 2550 distinct = 2550
+maxClockError 8.00540189693777e-14
+maxCalls 137
+peakCallsAt 44.2
+maxTris 2325559
+peakTrisAt 64.8
+
+bank.mp4
+sha256 646fce471a2bb3e3588acebbf1b826919b33df1b39b71626a0a61d0886b99796
+ffprobe
+[{"codec_name": "h264", "width": 1280, "height": 720, "r_frame_rate": "30/1", "duration": "85.000000", "nb_frames": "2550", "side_data_list": [{}]}, {"codec_name": "aac", "sample_rate": "24000", "r_frame_rate": "0/0", "duration": "85.000000", "nb_frames": "1994"}]
+ffmpeg -v error -threads 2 -i bank.mp4 -an -f framemd5 -
+bank n = 2550 distinct = 2550
+maxClockError 8.00540189693777e-14
+maxCalls 103
+peakCallsAt 74.83333333333333
+maxTris 2207177
+peakTrisAt 74.06666666666666

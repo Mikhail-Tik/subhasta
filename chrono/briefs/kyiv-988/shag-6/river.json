@@ -1,0 +1,33 @@
+{
+  "fps": 30,
+  "seconds": 85,
+  "frames": 2550,
+  "maxClockError": 8.00540189693777e-14,
+  "maxCalls": 137,
+  "maxTris": 2325559,
+  "audio": {
+    "bytes": 4080000,
+    "events": 349,
+    "rate": 24000
+  },
+  "peakCallsAt": 44.2,
+  "peakTrisAt": 64.8,
+  "intervals": [
+    {
+      "at": 0,
+      "action": "touch",
+      "meeting": "",
+      "frames": 180,
+      "calls": 83,
+      "triangles": 2151087
+    },
+    {
+      "at": 6,
+      "action": "river",
+      "meeting": "",
+      "frames": 2370,
+      "calls": 137,
+      "triangles": 2325559
+    }
+  ]
+}
