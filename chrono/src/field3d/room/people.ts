@@ -887,7 +887,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   if (like?.wear?.sashOver) {
     /* the sash over the right shoulder to the left hip, its tassels hanging there (Toll on Kutuzov, 17 (29) Aug 1812). P-10: an officer's
        scarf of silver with stripes of black and orange silk, and the same silk in its tassels (Viskovatov, pt. 7, p. 70; pt. 10, pp. 205–206) */
-    made(STUFF.braid, () => add(put(strapOn(1, 0.072, undefined, undefined, scarfStripes, 9)), SILVER, ROOT));
+    made(STUFF.braid, () => add(put(strapOn(1, 0.072, undefined, undefined, scarfStripes, 9, 0, true)), SILVER, ROOT));
     for (const dz of [-0.022, 0.018]) {
       const top = V(-0.158, waist - 0.035, dz - 0.02), knot = V(-0.163, waist - 0.1, dz - 0.024);
       add(limb(0.0055, 0.0055, top, knot, 5), SILVER, ROOT);

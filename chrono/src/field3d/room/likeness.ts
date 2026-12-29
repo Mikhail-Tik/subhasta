@@ -107,9 +107,10 @@ export const LIKENESSES: readonly Likeness[] = [
     /* P-9: «so very corpulent and unwieldy» (Wilson); on the 1912 plate the head sits low on a heavy trunk, the neck hardly seen */
     /* P-20: a big head on that trunk, as every lifetime type shows it (Hopwood's and Orłowski's heads are a fifth of the shoulders' breadth
        and more): a reconstruction of the measure */
-    build: { head: 1.075, neck: 0.034, chest: 0.35, belly: 0.75, stoop: 0.2, shoulders: -0.012, slump: 0.8 },
+    build: { head: 1.075, neck: 0.028, chest: 0.35, belly: 0.75, stoop: 0.08, shoulders: -0.012, slump: 0.5 },
     /* the stoop and the let-down shoulders are ours (a reconstruction): a heavy man of 65 «unwieldy» (Wilson), bent forward on the 1912 plate;
-       P-20: the neck not seen on any lifetime type, the double chin resting on the collar (Cardelli's profile, Hopwood); sunk into his chair
+       P-20: the neck short, the double chin resting on the collar (Cardelli's profile, Hopwood), but the chin and the neck under it seen
+       over the collar, as on Halliday's medal (the coordinator's second look: sunk lower, the neck was lost in it); sunk into his chair
        at Fili, the head down in the shoulders (a reconstruction of a tired, heavy man; no witness tells how he sat) */
     /* a broad fleshy face, heavy jowls and a double chin, a small mouth, a short round nose; the right eye narrowed since the wounds */
     /* P-10: rounder and puffier, as on the 1912 plate — heavy cheeks hanging over the jaw, the double chin, bags under the eyes; a fleshy nose,
@@ -124,7 +125,7 @@ export const LIKENESSES: readonly Likeness[] = [
     /* (P-20, step 6: sixty-seven in 1812, as the coordinator read the plates: lines at the eyes and the nose, slack skin under the eyes and on
        the neck, an uneven colour, pores; the right eye more shut. A reconstruction of how far: the engravings smooth all of it) */
     face: { wide: 1.02, long: 0.99, full: 1.35, jowl: 1.4, chin2: 1.15, chin: -0.3, jaw: 1.02, noseLen: 1.04, hook: 0.05, noseW: 1.08, bulb: 0.6, lips: 0.86, mouth: 0.86,
-      eyeGap: 1.0, eyeSize: 1.04, lid: 0.15, squint: [0.65, 0], browH: 1.5, browArch: 2.4, browTail: 0.5, browThick: 2.1, browHead: 0.45, forehead: 0.85, scar: 0.35, even: 0.45, cheek: 0.45, old: 0.8, rough: 1.25 },
+      eyeGap: 1.0, eyeSize: 1.04, lid: 0.15, squint: [0.65, 0], browH: 1.3, browArch: 1.2, browTail: 0.7, browThick: 1.15, browHead: 0.15, forehead: 0.85, scar: 0.35, even: 0.45, cheek: 0.45, old: 0.8, rough: 1.25 },
     /* P-20: not bald: every lifetime image of 1812–1813 shows grey hair over the whole head — on Cardelli's profile curled and brought up
        and forward over the temple in rolls, on Hopwood's brushed up off a high forehead; the line gone back from the brow and the temples,
        short hair before the ears, no whiskers (the bald crown of before came from the 1912 plate, where a cap hides the head) */
@@ -134,7 +135,9 @@ export const LIKENESSES: readonly Likeness[] = [
     hair: { colour: 0xdcd8d0, grey: 1, bald: 0.4, temple: 0.15, back: 0.55, sides: 0.8, volume: 0.1, curl: 0.4, curly: 0.2, rolls: 0, strands: 1, nape: 0.15, burn: 0.25, burnW: 0.12 },
     eyes: 0x4a4a42,
     /* P-14: the brows darker than the grey hair, as on the 1912 plate; a pale grey of their own read blue in the evening light of a room */
-    browColour: 0x4f493f, skin: 0xd8ae92,
+    /* (P-20, the coordinator's second look: thinner, lighter and evener than they were, black and heavy in a high arch, which made the face
+       plaintive: on the portraits they are grey-brown, set level, and the look calm and a little mocking) */
+    browColour: 0x7d7468, skin: 0xd8ae92,
     wear: { plain: true, sashOver: true, surtout: true, cap: { kind: 'forage', colour: 0xeeebe3, except: ['izba'] } },
     basis: 'По трём прижизненным типам портретов у Ровинского (профиль Кардели, Орловский — Кардели 1812, Гопвуд 1813), запискам К. Ф. Толя, словам Вильсона и изданию 1813 г.: грузный, седые волосы надо лбом и у висков, правый глаз сужен после двух пуль; повязки на глазу ни одно прижизненное изображение не показывает.',
     sources: [

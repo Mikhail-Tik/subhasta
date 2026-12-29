@@ -137,14 +137,16 @@ export function band(y: number, h: number, t: number, seed: number, woman = fals
 }
 
 /** A strap on the trunk: high at `side` (±1) near the neck, low at the other hip, w broad. */
-export function strapOn(side: number, w: number, yc = 1.182, tilt = 0.243, tint?: (v: number) => number | P3, rows = 1, lift = 0): THREE.BufferGeometry {
+export function strapOn(side: number, w: number, yc = 1.182, tilt = 0.243, tint?: (v: number) => number | P3, rows = 1, lift = 0, lie = false): THREE.BufferGeometry {
   const mid = (u: number): THREE.Vector3 => {
     const a = u * TAU, y = yc + tilt * Math.cos(a), [x, z] = trunkAt(y, side * Math.cos(a), Math.sin(a) * 0.8, 0.01 + lift + 0.024 * smooth(1.015, 0.96, y) + 0.008 * smooth(1.3, 1.4, y));
     return new THREE.Vector3(x, y, z);
   };
   /* P-10: a scarf of stripes along it takes rows across its width, each row its tint */
   return surface(64, rows, (u, v) => {
-    const p = mid(u), t = mid(u + 0.004).sub(mid(u - 0.004)).normalize(), out = new THREE.Vector3(p.x, 0, p.z * 2.6).normalize();
+    /* (P-20, lie: over the top of the shoulder the cloth faces up, so a broad sash lies flat across it there; its breadth set square to
+       the side of the trunk alone, it stood up off the shoulder in a horn) */
+    const p = mid(u), t = mid(u + 0.004).sub(mid(u - 0.004)).normalize(), out = new THREE.Vector3(p.x, lie ? 2.2 * smooth(1.32, 1.4, p.y) * Math.hypot(p.x, p.z * 2.6) / 0.45 : 0, p.z * 2.6).normalize();
     p.addScaledVector(new THREE.Vector3().crossVectors(t, out).normalize(), (v - 0.5) * w);
     return [p.x, p.y, p.z];
   }, tint ? (_u, v) => tint(v) : undefined, rows > 1 ? { least: rows } : {});
