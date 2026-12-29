@@ -22,6 +22,9 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   // The regular room toolbar and item markers remain available in F-45.
   style.textContent='.rm-host[data-road] .rm{z-index:102!important;pointer-events:none}.rm-host[data-road] .rm>:not(.rm-talk,.rm-desk,.rm-sheet){visibility:hidden!important}.rm-host[data-road] .rm :is(.rm-talk,.rm-desk,.rm-sheet){pointer-events:auto}';
   style.textContent+=`
+    .rm-host[data-road] .rm-sheet{z-index:14;top:7%;bottom:7%;width:min(39rem,44vw);max-height:86%;background:#190f0af5}
+    .rm-host[data-road] .rm:has(.rm-sheet:not([hidden])) :is(.rm-talk,.rm-desk){visibility:hidden}
+    .rm-host[data-road] .rm-sheet details{font-size:clamp(15px,1.07vw,22px);line-height:1.44}
     .rm-host[data-road] .rm-talk-foot{flex-wrap:wrap;gap:6px 14px;white-space:normal;color:#ffdc9e}
     .rm-host[data-road] .rm-talk{width:34%;left:auto!important;right:2.35%;top:49%!important;translate:0 -50%!important;transform:none!important;max-height:88%;overflow:auto;padding:2.4% 1.65%;box-sizing:border-box;border-radius:6px;background:linear-gradient(110deg,#1d150fec,#18120edb);box-shadow:0 9px 46px #100a0694;text-shadow:0 1px 2px #000}
     .rm-host[data-road] .rm-talk .rm-talk-foot{letter-spacing:.02em;text-transform:none}
@@ -41,6 +44,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     .rm-host[data-road] .rm-talk-says{line-height:1.4}
     .rm-host[data-road] .rm-talk::before{background:radial-gradient(ellipse,#100d0aed 16%,#100d0ac7 48%,transparent 73%);inset:-24% -13%;backdrop-filter:none;-webkit-backdrop-filter:none;mask-image:none;border-radius:22%}
     @media(max-width:820px),(max-height:480px){
+      .rm-host[data-road] .rm-sheet{width:auto;left:3%;right:3%;top:10%;bottom:4%}
       .rm-host[data-road] .rm-talk{width:94%;left:3%!important;top:auto!important;bottom:3%;translate:none!important;max-height:48%;overflow:auto;background:#160f0bd9;padding:12px;box-sizing:border-box}
       .rm-host[data-road] .rm-talk::before{display:none}
     }`;
@@ -68,6 +72,12 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   hint.addEventListener('click',begin,life);
   function key(e:KeyboardEvent){
     const step=arrows[e.code];
+    if(e.key==='Escape'&&host.querySelector('.rm-sheet[data-figure]:not([hidden])')){
+      e.preventDefault();e.stopImmediatePropagation();
+      host.querySelector<HTMLButtonElement>('.rm-sheet .rm-sheet-head button')?.click();
+      canvas.focus({preventScroll:true});
+      return;
+    }
     if(e.target instanceof HTMLElement && e.target.closest(step?'input,textarea,[contenteditable]':'button,input,textarea,[contenteditable]'))return;
     if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||reading||host.querySelector('.rm-sheet:not([hidden])'))return;
     if(step&&played>=stop&&played<45.5&&!stroll.porch&&!taking){
@@ -121,6 +131,14 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   return {
     key,
     select(action:typeof select,leave:()=>void){select=action;release=leave;},
+    sources(){
+      // F-45 nests the editions under the biography. Open both levels
+      // with the one source button and keep the current choice page.
+      const box=host.querySelector<HTMLElement>('.rm-sheet[data-figure]');
+      if(!box)return;
+      box.querySelectorAll('details').forEach(d=>{d.open=true;});
+      box.scrollTop=0;
+    },
     get greet(){
       if(!dialogue||speaker||reading||running||stroll.active)return '';
       return played===stop?'torzhok-driver':played===duration?'torzhok-master':'';

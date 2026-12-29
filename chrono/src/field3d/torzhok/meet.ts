@@ -112,7 +112,7 @@ export function meeting(c:Cast) {
       man.rotation.y=track(t,[[15,2.88],[17,.6],[22,actor.yaw],[25.3,.58],[34,.58],[36,-1.15],[39,-1.57],[42,-.71],[49,-.29]]);
     }
     if(fresh&&!keeper){
-      man.position.set(track(t,[[64,-2.29],[69,-1.89],[71,-1.24],[72.5,-.62],[74,-.461],[75.5,-.649],[78,-.695],[81,-1.14],[84,-2.61]]),.023+.032*run*(1-Math.cos(phase*2)),track(t,[[64,.037],[69,.91],[71,1.98],[72.5,1.74],[74,1.075],[75.5,.87],[79,1.37],[84,2.64]]));
+      man.position.set(track(t,[[64,-2.29],[69,-1.89],[71,-1.24],[72.5,-.62],[74,-.558],[75.5,-.649],[78,-.695],[81,-1.14],[84,-2.61]]),.023+.032*run*(1-Math.cos(phase*2)),track(t,[[64,.037],[69,.91],[71,1.98],[72.5,1.74],[74,1.268],[75.5,1.165],[79,1.37],[84,2.64]]));
       man.rotation.y=track(t,[[64,1.35],[69,1.29],[71,1.85],[72,3.41],[73.9,4.01],[77,4.24],[80,5.67],[84,6.64]]);
     }
     const yaw=Math.atan2(eye.x-man.position.x,eye.z-man.position.z)-man.rotation.y;
@@ -137,6 +137,12 @@ export function meeting(c:Cast) {
       lead.y-=bow*.591;
     }
     follow(r,lead,lean+.036*sit-.034*listening,fresh?0:busy*(1-listening),clock,keeper?1.705:1.62);
+    if(fresh&&!keeper&&t>78){
+      // The rider passes the driver's shoulder. Follow him sideways,
+      // without pitching the chin through the brim.
+      const nod=ease(78,79.53,t);
+      r.turn('skull',-.21*nod-.087,.462*Math.sin(man.rotation.y-.38)*nod,-.046);
+    }
     if(keeper){
       const on=1-coat;
       const beckon=.77*call+.6*(ease(33.5,34.6,t)-ease(36.3,37.66,t));

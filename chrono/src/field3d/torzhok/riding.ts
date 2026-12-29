@@ -76,7 +76,7 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
       r.hands=.046*pace*Math.sin(turns*tau-.62);
     }
     const bit=horse.pose(clock,r);
-    const grip=rider.pose(clock,horse.mesh,r,progress,over<.067);
+    const grip=rider.pose(clock,horse.mesh,r,progress,over<(fresh?.277:.067));
     const altitude=.015+.083*(fresh?ease(18,18.6,z)-ease(25.45,26,z):ease(4.2,4.71,t)*(1-ease(7.93,8.46,t)));
     local.makeRotationY(yaw).setPosition(x-r.x*Math.cos(yaw),altitude-base,z+r.x*Math.sin(yaw));
     inverse.copy(local).invert();
@@ -126,7 +126,7 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     ghost.copy(camera.position).applyMatrix4(inverse);
     // At a walk the shoulder has already left the frustum when the eye
     // comes level with the collar. Keep the cheek outside the near plane.
-    const pastShoulder = over > (walking > 0 ? .16 : .067);
-    body.visible=fresh?(pastShoulder||t>77.2&&t<80.8||t>=80.8&&Math.abs(look-yaw)<.78):t<49 && (pastShoulder || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
+    const pastShoulder = over > (fresh?.284:walking > 0 ? .16 : .067);
+    body.visible=fresh?(pastShoulder||t>77.2&&Math.abs(look-yaw)<.78):t<49 && (pastShoulder || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
   };
 }

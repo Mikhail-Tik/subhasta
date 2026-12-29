@@ -32,11 +32,11 @@ export function takeOff(parent:T.Object3D,r:Walker){
     const lift=ease(1.05,1.47,elapsed)*(1-ease(1.53,2.28,elapsed));
     const away=ease(.962,1.22,elapsed);
     const rise=lift*.109;
-    const worn=head(v,0,1.686,.035);
+    const worn=head(v,0,1.673,.027);
     hat.position.copy(worn);
     hat.quaternion.setFromRotationMatrix(matrix.multiplyMatrices(r.bones.skull.matrixWorld,bind).extractRotation(matrix));
     if(take>0){
-      head(goal,.118,1.613,.055);
+      head(goal,.118,1.601,.051);
       goal.y+=rise;
       goal.lerp(r.man.localToWorld(v.set(.142,1.215,.256)),lower);
       goal.z+=.14*lift;

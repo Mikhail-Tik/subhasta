@@ -116,14 +116,26 @@ function surface(expression:T.Vector2) {
 // Seat the lower neck in a folded strip of linen. The strip follows the
 // chest, so turning one's head never turns the shirt with it.
 function stock(chest:T.Bone, inverse:T.Matrix4, i:number) {
+  // The courier has a separate piece of red piping at 1.48 m, carried
+  // directly by the chest. Tuck it into the seam of this lower neckline.
+  for(const child of chest.children){
+    if(!(child instanceof T.Mesh)||!child.geometry.attributes.kind)continue;
+    const p=child.geometry.attributes.position;
+    for(let j=0;j<p.count;j++){
+      const x=p.getX(j),y=p.getY(j),z=p.getZ(j);
+      if(y>1.46)p.setXYZ(j,x*.7,y-.087,z*.665);
+      else if(y>1.416&&Math.abs(x)>.08)p.setXYZ(j,x,y-.028,z*.84);
+    }
+    p.needsUpdate=true;
+  }
   const b=new Batch();
   const colour=[0x76624e,0x324362,0xb89b74,0x596038,0x675745,0x503c2d][i];
   const strip=new T.PlaneGeometry(1,1,72,12), edge:Point[]=[];
   const pos=strip.attributes.position;
   for(let k=0;k<=12;k++)for(let j=0;j<=72;j++){
     const a=j*Math.PI/36, h=k/12;
-    const around=.109-.057*Math.pow(h,.68)+.002*Math.sin(a*3+h*4)+.0025*Math.sin(12*h+2*a);
-    const y=1.383+h*(i===2?.061:.08)+.005*Math.sin(a*2+1.3*h)+.006*Math.cos(a+1)-.013*Math.cos(a);
+    const around=.116-.056*Math.pow(h,.747)+.002*Math.sin(a*3+h*4)+.0025*Math.sin(12*h+2*a);
+    const y=1.38+h*(i===2?.082:.112)+.005*Math.sin(a*2+1.3*h)+.006*Math.cos(a+1)-.013*Math.cos(a);
     const point:Point=[around*Math.sin(a),y,.018+around*1.05*Math.cos(a)];
     pos.setXYZ(73*k+j,...point);
     if(k===12&&j<72)edge.push(point);
@@ -174,7 +186,7 @@ export function portraits(root:T.Group) {
     mesh.matrixAutoUpdate=false;
     mesh.matrix.makeRotationY(Math.PI);
     mesh.matrix.scale(new T.Vector3(size/role.width,size,size));
-    mesh.matrix.setPosition(0,1.607-1.585*size,.039);
+    mesh.matrix.setPosition(0,1.587-1.585*size,.033);
     mesh.matrix.premultiply(bind);
     mesh.name='P-16 '+role.id;
     bone.add(mesh);

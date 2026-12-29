@@ -53,7 +53,12 @@ export function register(room:T.Group,scene:T.Scene,master:Walker,quill:T.Mesh){
     paper.position.copy(home).lerp(v.set(-1.751,1.114,-7.203),across);
     paper.position.y+=.238*read;
     paper.rotation.set(-.18*read,rest-.433*across,-.78*read,'YXZ');
-    if(hold>0)reach(master,'R',v.copy(paper.position).add(reset.set(-.139,.037,-.004)),hold);
+    if(hold>0){
+      reach(master,'R',v.copy(paper.position).add(reset.set(-.139,.037,-.004)),hold);
+      grip(master,'R',.64*hold);
+      palm(v,-.206,.718,.012);
+      paper.position.lerp(v.add(reset.set(.071,-.028,-.013)),read);
+    }
     const turn=ease(61.49,63.27,t);
     page.visible=turn<1;
     const fold=leaf.attributes.position;

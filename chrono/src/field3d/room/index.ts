@@ -577,6 +577,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     mute.clear();
     const a = asking(data.id, who.id, () => showCard(who, sources));
     ui.showFigure(who, heedOf(who), a ? { ...a, reply: '', question: null, ...(sources ? { report: null, rumours: [], left: '' } : {}) } : null);
+    if(sources)arrivalShot?.trip?.sources();
     dirty = true;
   };
   const talkView = (): void => {

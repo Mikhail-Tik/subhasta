@@ -57,7 +57,9 @@ export function tailor(r: Body, frock: boolean) {
     const f=1+fold+(arm?-.212+.034*Math.sin(a*5+y*8):bag*Math.exp(-(((y-1.112)*12)**2)));
     p.setXYZ(i,x+s*dx*(f-1),y+.006*k*Math.cos(phase*.8)-(arm?0:bag*k*.22),z+dz*(f-1));
     const shade=1-.37*pinch*k+.07*k*Math.sin(phase);
-    c.setXYZ(i,c.getX(i)*shade,c.getY(i)*shade,c.getZ(i)*shade);
+    // G-1 uses normalized unsigned colours. Saturate the peaks instead
+    // of wrapping a bright fold round to black.
+    c.setXYZ(i,Math.min(1,c.getX(i)*shade),Math.min(1,c.getY(i)*shade),Math.min(1,c.getZ(i)*shade));
   }
   coat.geometry.computeVertexNormals();
   const neck=new Batch(), tone=frock?0x3d5640:0x314463;
