@@ -39,11 +39,11 @@ export interface Vignette {
   lines?: Readonly<Record<string, readonly Line[]>>;
   /** F-44: the scene sounds for one who stands by it (field3d/ranksound.ts) — its men and horses, those who walk, a ball that rolls, and the guns as
    *  far off as `guns` metres. A reconstruction, synthesised; nothing is made until «Звук» is on. */
-  sounds?: { guns: number };
+  sounds?: { guns: number; /** how much louder the whole of it is set — a quiet scene stands near −16 LUFS too (ranksound.ts; 1 if none) */ level?: number };
 }
 export interface Line { from: number; to: number; text: string }
 /** what of a sounding scene is where at a second: men and horses that stand, those who may walk (by their number in the scene), balls on their way */
-export interface Sounding { id: string; clock: number; guns: number; spots: { x: number; z: number; kind: 'man' | 'horse' }[]; walkers: { n: number; x: number; z: number }[]; rolls: { x: number; z: number; speed: number }[] }
+export interface Sounding { id: string; clock: number; guns: number; level: number; spots: { x: number; z: number; kind: 'man' | 'horse' }[]; walkers: { n: number; x: number; z: number }[]; rolls: { x: number; z: number; speed: number }[] }
 /** how near (m) one must be to a sounding scene to hear it */
 export const SOUNDS = 60;
 /** `tone`: a horse's coat or a man's cloth, hex (none: the kind's own) */
@@ -377,7 +377,7 @@ export class Vignettes {
     const s = best, u = this.clockOf(s.v, t);
     const walkers = s.people.map((f, n) => { const q = this.placeAt!(f, u); return { n, x: s.x + q.x, z: s.z + q.z }; });
     const rolls = (s.v.rolls ?? []).flatMap((q) => { const a = rollAt(q, u), b = rollAt(q, u + 0.1); return a && b && !a.still ? [{ x: s.x + a.x, z: s.z + a.z, speed: (b.far - a.far) / 0.1 }] : []; });
-    return { id: s.v.id, clock: u, guns: s.v.sounds!.guns, spots: [...s.spots, ...walkers.map((w) => ({ x: w.x, z: w.z, kind: 'man' as const }))], walkers, rolls };
+    return { id: s.v.id, clock: u, guns: s.v.sounds!.guns, level: s.v.sounds!.level ?? 1, spots: [...s.spots, ...walkers.map((w) => ({ x: w.x, z: w.z, kind: 'man' as const }))], walkers, rolls };
   }
   /** where a note is read: the book and the page, with the book's address */
   cites(n: Note): { text: string; url: string }[] { return n.provenance.flatMap((p) => { const b = this.books.get(p.sourceId); return b ? [{ text: `${b.title}. ${p.citationDetail ?? ''}`.trim(), url: b.url }] : []; }); }

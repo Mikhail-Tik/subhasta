@@ -200,6 +200,9 @@ describe('the Guard artillery in reserve, after Норов', () => {
 
   it('the scene sounds for one who stands by it, and its card says the sound is a reconstruction', () => {
     expect(v.sounds!.guns).toBeGreaterThan(2500);
+    /* a quiet scene is set louder as a whole, to the loudness the scenes are to have (chrono/SOUND.md: about −16 LUFS) */
+    expect(v.sounds!.level).toBeGreaterThan(1); expect(v.sounds!.level).toBeLessThan(3);
+    expect(view).toContain('scene: { spots: s.spots, walkers: s.walkers, rolls: s.rolls, guns: s.guns, level: s.level } });');
     expect(v.tales.stories.find((s) => s.id === 'company')!.tells.basis).toMatch(/Звук сценки — реконструкция: он собран из шумов .*записи 1812 года нет, и голосов в нём нет\./);
     const view = readFileSync(join(__dirname, '..', 'src', 'field3d', 'view.ts'), 'utf8');
     expect(view).toMatch(/const c = this\.camera\.position, s = this\.ranks \? null : this\.vignettes\?\.sounding\(this\.told, c\) \?\? null;/);

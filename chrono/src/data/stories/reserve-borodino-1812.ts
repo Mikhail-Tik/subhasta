@@ -89,7 +89,9 @@ const LINES: NonNullable<Vignette['lines']> = {
 const reserve: Vignette = {
   id: 'borodino-reserve', at: { lat: 55.5226, lng: 35.8492 }, from: 5 * 60 + 45, to: 9 * 60,
   things: [{ kind: 'gun', at: [0, 0], turn: 90 }, { kind: 'chest', at: [4.4, -2.2], turn: 20 }, { kind: 'chest', at: [3.9, -9.2], turn: 15 }],
-  rolls: [BALL], park: PARK, ground: GROUND, lines: LINES, sounds: { guns: 4200 },
+  rolls: [BALL], park: PARK, ground: GROUND, lines: LINES,
+  /* (the reserve is quiet — the guns are two kilometres off: the whole of it is set louder, to the loudness the scenes are to have; measured −15,7 LUFS) */
+  sounds: { guns: 4200, level: 1.8 },
   people: [
     officer('norov', [1.2, 3.0], 90, 1.7, 17, once('Прапорщик гвардейской артиллерии Авраам Норов. В 1868 году он запишет это утро.', NOBODY + COAT + WHERE, NOR('45—46'))),
     officer('ofitser', [2.3, 2.1], 100, 1.75, 31, ours('Офицер гвардейской артиллерии.', NOBODY + 'Кто стоял рядом с Норовым, сцена не называет: человек — наш. ' + COAT, NOR('45—46'))),

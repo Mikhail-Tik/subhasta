@@ -223,10 +223,10 @@ export function wind(r: Rig, when: number, seconds: number): void {
     src.start(when, from); src.stop(when + seconds + period);
   }
 }
-function rigOf(ctx: BaseAudioContext): Rig {
+function rigOf(ctx: BaseAudioContext, level = 1): Rig {
   /* the loudest gun must not break the loudspeaker: everything goes through one soft limiter */
   const out = ctx.createGain(), limit = ctx.createDynamicsCompressor(), after = ctx.createGain();
-  out.gain.value = MASTER; limit.threshold.value = -10; limit.knee.value = 10; limit.ratio.value = 9; limit.attack.value = 0.002; limit.release.value = 0.22; after.gain.value = AFTER;
+  out.gain.value = MASTER * level; limit.threshold.value = -10; limit.knee.value = 10; limit.ratio.value = 9; limit.attack.value = 0.002; limit.release.value = 0.22; after.gain.value = AFTER;
   out.connect(limit).connect(after).connect(ctx.destination);
   return { ctx, out, noise: noiseOf(ctx) };
 }
@@ -234,14 +234,15 @@ function rigOf(ctx: BaseAudioContext): Rig {
 export interface Heard { eye: THREE.Vector3; bearing: number; batteries: Battery[]; seedOf(row: number, man: number): number; /** the field's seconds */ sec: number; /** who walks near by (the non-commissioned officer): where he is now */ walker: { x: number; z: number } | null;
   /** F-44: he stands by a small scene, not in the ranks: its men and horses where they stand, those of it who may walk, its balls on their way; and how
    *  far off (m) a gun is still heard from there (GUN_HEARD if none) */
-  scene?: { spots: readonly { x: number; z: number; kind: 'man' | 'horse' }[]; walkers: readonly { n: number; x: number; z: number }[]; rolls: readonly { x: number; z: number; speed: number }[]; guns?: number } }
+  scene?: { spots: readonly { x: number; z: number; kind: 'man' | 'horse' }[]; walkers: readonly { n: number; x: number; z: number }[]; rolls: readonly { x: number; z: number; speed: number }[]; guns?: number;
+    /** how much louder the whole of a quiet scene is set, so that it too stands near −16 LUFS (1 if none) */ level?: number } }
 /** a ball is heard rolling while it goes faster than this (m/s), and at its loudest from ROLL_FULL up */
 export const ROLL_HEARD = 0.12, ROLL_FULL = 3.5;
 /** The sound of the ranks. `update` each frame with the scene's own seconds; it sounds while `on`. */
 export class RankSound {
   private rig: Rig | null = null; private live: AudioContext | null = null; private on = false;
   private last = -1; private readonly fired = new Map<number, number>(); private walked = 0; private at: { x: number; z: number } | null = null; private steps = 0;
-  private readonly were = new Map<number, { x: number; z: number; gone: number }>(); private rolled = 0;
+  private readonly were = new Map<number, { x: number; z: number; gone: number }>(); private rolled = 0; private level = 1;
   /** every event since the beginning, for a rendering to a file (kept only while asked for) */
   log: SoundEvent[] | null = null;
   private windTill = -1;
@@ -291,6 +292,7 @@ export class RankSound {
     }
     if (this.asked.length) { events.push(...this.asked); this.asked = []; }
     const reach = h.scene?.guns ?? GUN_HEARD;
+    if (this.rig && this.level !== (h.scene?.level ?? 1)) { this.level = h.scene?.level ?? 1; (this.rig.out as GainNode).gain.value = MASTER * this.level; }
     /* the guns: a battery's new volley gives each of its guns its shot */
     for (const b of h.batteries) {
       const { far, pan } = side(b.x, b.z);
@@ -321,8 +323,8 @@ export class RankSound {
     this.last = t;
   }
   /** The scene's seconds `from` … `to` as sound, out of the events kept in `log`: two channels of samples at `rate`. */
-  static async render(events: readonly SoundEvent[], from: number, to: number, rate = 44100, raw?: RawKit): Promise<[Float32Array, Float32Array]> {
-    const ctx = new OfflineAudioContext(2, Math.ceil((to - from) * rate), rate), r = rigOf(ctx);
+  static async render(events: readonly SoundEvent[], from: number, to: number, rate = 44100, raw?: RawKit, level = 1): Promise<[Float32Array, Float32Array]> {
+    const ctx = new OfflineAudioContext(2, Math.ceil((to - from) * rate), rate), r = rigOf(ctx, level);
     /* with the set given, the file carries the recordings the page plays (each file is decoded from a copy: decoding takes the bytes away) */
     if (raw) { const [strikes, beds] = await Promise.all([ctx.decodeAudioData(raw.strikes.slice(0)), ctx.decodeAudioData(raw.beds.slice(0))]); r.rec = { kit: raw.kit, strikes, beds }; }
     wind(r, 0, to - from);

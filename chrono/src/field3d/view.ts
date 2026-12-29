@@ -2079,7 +2079,7 @@ export class FieldView {
     const on = !!(this as unknown as { audible?: boolean }).audible;
     if (on !== this.sceneSoundOn) { this.sceneSoundOn = on; this.sceneSound!.setOn(on); }
     const dx = this.look.x - c.x, dz = this.look.z - c.z;
-    this.sceneSound!.update(s.clock, { eye: c, bearing: Math.atan2(dx, -dz) / D2R, batteries: this.batteries(), seedOf, sec: this.sec, walker: null, scene: { spots: s.spots, walkers: s.walkers, rolls: s.rolls, guns: s.guns } });
+    this.sceneSound!.update(s.clock, { eye: c, bearing: Math.atan2(dx, -dz) / D2R, batteries: this.batteries(), seedOf, sec: this.sec, walker: null, scene: { spots: s.spots, walkers: s.walkers, rolls: s.rolls, guns: s.guns, level: s.level } });
   }
   /** F-44: while he stands by a small scene and looks at its people, the page's upper strips and the names over the field step aside, as they do in
    *  the ranks; they are back when he looks away from the people or brings the pointer to the picture's edge. Nothing is removed. */

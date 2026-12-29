@@ -57,7 +57,7 @@ describe('the small sounds of the men at the elbow', () => {
     expect(view).toMatch(/const on = !!\(this as unknown as \{ audible\?: boolean \}\)\.audible;\s+if \(on !== this\.rankSoundOn\) \{ this\.rankSoundOn = on; this\.rankSound\.setOn\(on\); \}/);
     expect(src('field3d', 'atlasView.ts')).toMatch(/private audible = false;\s+sound\(on: boolean\) \{\s+this\.audible = on;/);
     /* a stretch of the scene can be rendered to a file with the same sounds */
-    expect(life).toMatch(/static async render\(events: readonly SoundEvent\[\], from: number, to: number, rate = 44100, raw\?: RawKit\): Promise<\[Float32Array, Float32Array\]> \{/);
+    expect(life).toMatch(/static async render\(events: readonly SoundEvent\[\], from: number, to: number, rate = 44100, raw\?: RawKit, level = 1\): Promise<\[Float32Array, Float32Array\]> \{/);
   });
 });
 
@@ -136,7 +136,7 @@ describe('the recorded set (BOARD V-10)', () => {
     expect(life).toMatch(/if \(on && !this\.live && typeof AudioContext !== 'undefined'\) \{\s+this\.live = new AudioContext\(\); this\.rig = rigOf\(this\.live\);[\s\S]{0,260}void RankSound\.raw\(\)\.then\(/);
     expect(life).toContain(".catch((e) => { rig.rec = null; console.warn('ranksound: the recorded set did not come', e); });");
     expect(life).toContain('const q = r.rec ? clipOf(e) : null;');
-    expect(life).toContain('static async render(events: readonly SoundEvent[], from: number, to: number, rate = 44100, raw?: RawKit): Promise<[Float32Array, Float32Array]> {');
+    expect(life).toContain('static async render(events: readonly SoundEvent[], from: number, to: number, rate = 44100, raw?: RawKit, level = 1): Promise<[Float32Array, Float32Array]> {');
     /* the whole is set louder than it was reckoned at first: the scenes are to stand near −16 LUFS (chrono/SOUND.md) */
     expect(MASTER).toBeGreaterThan(1); expect(readFileSync(join(__dirname, '..', 'SOUND.md'), 'utf8')).toMatch(/Громкость сцены:\*\* около −16 LUFS/);
     expect(life).not.toMatch(/speechSynthesis|SpeechSynthesisUtterance/);
