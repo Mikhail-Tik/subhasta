@@ -2794,7 +2794,7 @@ export class FieldView {
       const near = guns && Math.hypot(guns.x - place.me.x, guns.z - place.me.z) < 80 ? guns : null;
       const c = m.company(place, { ...o, shots: near ? Array.from({ length: near.guns }, (_, k) => hash11(seedOf(near.row, k) * 2.3) * GUN_SPREAD).sort((a, b) => a - b) : [] });
       /* he is as tall as his place in the rank has him (the shortest stand in the second rank) */
-      this.rig.eye = c.own.eye;
+      this.rig.eye = this.ranksEye = c.own.eye;
       const lead = (): number => { const b = near && this.batteries().find((q) => q.row === near.row); return b && b.volley !== undefined ? (((this.sec - b.volley) % c.every) + c.every) % c.every : 0; };
       this.vignettes?.put({ v: c.v, books: c.books, p: { x: place.me.x, z: place.me.z }, room: place.room, lead });
       /* his own hands and musket: read when he first stands in the ranks */
@@ -2802,7 +2802,7 @@ export class FieldView {
       const piece = FIREARMS[c.own.piece], shape = SHAPES[c.own.piece];
       if (this.ranks?.place !== place || this.dead || !piece || !shape || !this.light) return;
       this.self?.dispose();
-      this.self = new Self({ hands: hands.default as unknown as HandsData, light: { uniforms: this.light, ...ON_FIELD }, musket: shape(1), piece, cloth: c.own.cloth, cuff: c.own.cuff, eye: RANKS_EYE });
+      this.self = new Self({ hands: hands.default as unknown as HandsData, light: { uniforms: this.light, ...ON_FIELD }, musket: shape(1), piece, cloth: c.own.cloth, cuff: c.own.cuff, eye: c.own.eye });
       this.self.group.visible = false; this.scene.add(this.self.group);
       /* what he hears there (a reconstruction, synthesised: ranksound.ts) — while «Звук» is on */
       this.rankSound?.dispose();
@@ -2820,6 +2820,9 @@ export class FieldView {
   /** Out of the ranks: the men about the place go back to being the army's own, the page's strips come back. */
   leaveRanks(): void {
     if (!this.ranks) return;
+    /* out of the ranks he is a walker of the usual height again (unless he has already risen in flight) */
+    if (this.ranksEye && Math.abs(this.rig.eye - this.ranksEye) < 1e-3) this.rig.eye = RANKS_EYE;
+    this.ranksEye = 0;
     this.ranks = null; this.vignettes?.put(null);
     this.self?.dispose(); this.self = null;
     this.rankLife?.dispose(); this.rankLife = null;
@@ -2853,7 +2856,7 @@ export class FieldView {
     for (const a of this.army?.units ?? []) for (const p of a.parts) { if (p.kind !== 'gun') continue; const q = this.crowd?.pose(p.row); if (q && q.alive > 0) out.push({ row: p.row, guns: Math.max(1, Math.round(q.alive * p.men)), x: q.x, z: q.z, volley: q.volley, firing: q.gait === 'fire' }); }
     return out;
   }
-  private self: Self | null = null; private rankLife: RankLife | null = null; private rankSound: RankSound | null = null; private rankSoundOn = false;
+  private self: Self | null = null; private rankLife: RankLife | null = null; private rankSound: RankSound | null = null; private rankSoundOn = false; private ranksEye = 0;
   /** The clock was moved (F-40): the viewer's hits are undone — the men he brought down stand in their ranks again, the falls
    *  his shots brought forward come at their own seconds — and the day runs as its records have it. */
   private undoShots(): void {
