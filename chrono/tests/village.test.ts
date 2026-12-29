@@ -30,6 +30,30 @@ describe('a village of 1812', () => {
     expect(settle(V, flat)).toEqual(s);   // the same village every time
   });
 
+  it('L-112: stands as it grew: the street bends, yards wall to wall or with a waste plot between, none inside another, as long as before', () => {
+    const slope = (x: number, z: number): number => x * 0.01 + z * 0.02;
+    let near = 0, wide = 0, back = 0, close = 0, bent = 0; const turns: number[] = [];
+    for (let n = 0; n < 40; n++) {
+      const v: Village = { x: n * 137 - 2000, z: n * 211 - 900, houses: 8 + (n % 5) * 3, church: n % 3 === 0, ...(n % 2 ? { yaw: n * 0.37 } : {}) }, s = settle(v, slope), per = Math.ceil(v.houses / 2);
+      expect(s.lots).toHaveLength(v.houses); expect(s.wells).toHaveLength(Math.floor(v.houses / 7));
+      const deep = v.houses <= 20 ? 41 : 19, on = (l: { x: number; z: number; yaw: number }, a: number, b: number) => ({ x: l.x + Math.cos(l.yaw) * a - Math.sin(l.yaw) * b, z: l.z + Math.sin(l.yaw) * a + Math.cos(l.yaw) * b });
+      const within = (l: { x: number; z: number; yaw: number }, p: { x: number; z: number }): boolean => { const dx = p.x - l.x, dz = p.z - l.z, a = Math.cos(l.yaw) * dx + Math.sin(l.yaw) * dz, b = Math.cos(l.yaw) * dz - Math.sin(l.yaw) * dx; return a > -1 && a < deep && b > -4 && b < 12; };
+      for (const l of s.lots) for (const q of s.lots) if (l !== q) for (let a = 0; a <= deep; a += 4) for (let b = -4; b <= 12; b += 4) expect(within(q, on(l, a, b))).toBe(false);
+      /* the ruts are clear before every house, and none is far from them */
+      const run = s.streets.flat();
+      for (const l of s.lots) { const d = Math.min(...run.map((p) => Math.hypot(p.x - l.x, p.z - l.z))); expect(d).toBeGreaterThan(6.5); expect(d).toBeLessThan(24); if (d < 9.8) close++; if (d > 12.5) back++; }
+      for (const row of [s.lots.slice(0, per), s.lots.slice(per)]) for (let i = 1; i < row.length; i++) {
+        const g = Math.hypot(row[i]!.x - row[i - 1]!.x, row[i]!.z - row[i - 1]!.z); if (g < 20) near++; if (g > 30 && g < 70) wide++;
+        turns.push(Math.abs(Math.atan2(Math.sin(row[i]!.yaw - row[i - 1]!.yaw), Math.cos(row[i]!.yaw - row[i - 1]!.yaw))));
+      }
+      const far = Math.max(...s.lots.map((l) => Math.hypot(l.x - v.x, l.z - v.z))); expect(far).toBeLessThan(((per - 1) / 2) * 24 + (v.church ? 45 : 0) + 24);
+      const st = s.streets[0]!, a = st[0]!, z = st[st.length - 1]!, L = Math.hypot(z.x - a.x, z.z - a.z), off = Math.max(...st.map((p) => Math.abs((p.x - a.x) * (z.z - a.z) - (p.z - a.z) * (z.x - a.x)) / L)); if (off > 2) bent++;
+      expect(settle(v, slope)).toEqual(s);
+    }
+    expect(near).toBeGreaterThan(60); expect(wide).toBeGreaterThan(40); expect(close).toBeGreaterThan(60); expect(back).toBeGreaterThan(40); expect(bent).toBeGreaterThan(24);
+    expect(turns.filter((t) => t > 0.06).length).toBeGreaterThan(turns.length * 0.3);
+  });
+
   it('builds a house of whole faces turned outwards, within its lot and light', () => {
     for (let n = 0; n < 12; n++) {
       const m = sink(); lot(m, flat, 0, 0, 0, n * 7.3);
