@@ -235,3 +235,32 @@ describe('G-3 · разворот книги',()=>{
     g.dispose();page.material.dispose();
   });
 });
+
+import { mountPose } from '../src/field3d/torzhok/mounting';
+import { mountedReply } from '../src/field3d/torzhok/news';
+
+describe('G-3 · смена на крыльце',()=>{
+  it('бережёт другие реплики и допускает обновление слов F-45',()=>{
+    const s='Ну, не моего ума дело. Тройка готова.';
+    expect(mountedReply('Ямщик',s)).toMatch(/свежего/);
+    expect(mountedReply('Смотритель',s)).toBe(s);
+    expect(mountedReply('Ямщик','Пора, сударь.')).toBe('Пора, сударь.');
+  });
+  it('приседает перед толчком и переносит правый сапог над скаткой',()=>{
+    expect(mountPose(75.77).y).toBeLessThan(mountPose(75.11).y);
+    let over=0,prev=mountPose(75.4);
+    for(let i=1;i<=264;i++){
+      const next=mountPose(75.4+i/60);
+      if(Math.abs(next.swing)<.32){
+        expect(next.heel).toBeGreaterThan(1.69);
+        expect(next.back).toBeGreaterThan(.5);
+        over++;
+      }
+      expect(Math.abs(next.y-prev.y)).toBeLessThan(.036);
+      expect(Math.abs(next.swing-prev.swing)).toBeLessThan(.03);
+      prev=next;
+    }
+    expect(over).toBeGreaterThan(20);
+    expect(prev.y).toBeCloseTo(.668);
+  });
+});

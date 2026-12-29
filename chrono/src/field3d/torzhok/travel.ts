@@ -32,8 +32,9 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     .rm-host[data-road] .rm-talk .rm-talk-opt{font:clamp(18px,1.31vw,31px)/1.34 Georgia,serif;padding:.34em 0;text-align:left;color:#ffe4b7}
     .rm-host[data-road] .rm-talk .rm-talk-opt:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px;color:white}
     .rm-host[data-road] .rm-talk .rm-talk-hush{font-style:italic}
-    .rm-host[data-road] .rm-talk .rm-talk-foot{font:clamp(14px,.99vw,23px)/1.35 Georgia,serif;border-top:1px solid #e6bc754f;padding-top:.7em}
+    .rm-host[data-road] .rm-talk .rm-talk-foot{font:clamp(18px,1.375vw,31px)/1.35 Georgia,serif;border-top:1px solid #e6bc754f;padding-top:.7em}
     .rm-host[data-road] .rm-talk .rm-talk-who{width:100%;font:inherit}
+    .rm-host[data-road] .rm-talk .rm-talk-foot button{font:inherit;color:#ffe3ad}
     .rm-host[data-road] .rm-talk .rm-talk-src{font:inherit;letter-spacing:normal;text-transform:none;text-decoration:underline;text-underline-offset:3px}
     .rm-host[data-road] .rm-talk::before{display:none}
     @media(min-width:821px) and (max-width:1150px){

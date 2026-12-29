@@ -1,3 +1,4 @@
+import { loadSaddle, mounting } from './mounting';
 import { reach } from './reach';
 import * as T from 'three';
 import type { officer } from '../courier/officer';
@@ -40,7 +41,7 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
   const bind=skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(guide)];
   const clasp=new T.Matrix4();
   const rig=skeleton(rider.mesh), ghost=new T.Vector3();
-  const body=rider.mesh;
+  const body=rider.mesh, mountUp=mounting(rig,body);
   const inverse=new T.Matrix4(), q=new T.Quaternion(), v=new T.Vector3();
   // Tilt a limb in the current character plane, keeping the export's bone rolls.
   function bend(name:string,angle:number,x=1,y=0,z=0){
@@ -68,9 +69,9 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     const eye=shoulder(t,view,over);
     const {arc,inward}=eye;
     camera.position.set(eye.x,eye.y,eye.z);
-    const pan=fresh?track(t,[[64,2.67],[74,2.41],[77,2.47],[81,2.75]]):track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
-    camera.rotation.set(mix(pitch,-.226,over)+bob*.18-.089*inward,mix(look,pan,over)-.12*arc+.202*inward,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
-    camera.fov=74-12*over+5*inward-9*(ease(45,51,t)-ease(65,69,t))-16*settled;
+    const pan=fresh?track(t,[[64,2.67],[71.4,2.35],[74,1.86],[77,1.85],[79.55,1.88],[81.75,2.85]]):track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
+    camera.rotation.set(mix(pitch,fresh?-.077:-.226,over)+bob*.18-.089*inward,mix(look,pan,over)-.12*arc+.202*inward,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
+    camera.fov=74-(fresh?21:12)*over+5*inward-9*(ease(45,51,t)-ease(65,69,t))-16*settled;
     camera.near=.034;
     camera.updateProjectionMatrix();
     // Only the moving eye continues through the hall. The next pose is
@@ -83,15 +84,19 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     r.turn=.63*Math.sin(wave*.785)*pace+.66*ease(26,30,t);
     r.lean=.056*pace+.17*ease(26,28,t)*(1-ease(29,32,t));
     if(fresh){
+      loadSaddle(r,t);
       r.turn=.28*Math.sin(wave*.75)*pace;
       r.hands=.046*pace*Math.sin(turns*tau-.62);
     }
+    r.beside.x=r.x-(fresh?.74:.8);
+    r.beside.z=fresh?.165:-.42;
     const bit=horse.pose(clock,r);
     const grip=rider.pose(clock,horse.mesh,r,progress,over<(fresh?.277:.067));
+    mountUp(t,horse.mesh,grip);
     const altitude=.015+.083*(fresh?ease(18,18.6,z)-ease(25.45,26,z):ease(4.2,4.71,t)*(1-ease(7.93,8.46,t)));
     local.makeRotationY(yaw).setPosition(x-r.x*Math.cos(yaw),altitude-base,z+r.x*Math.sin(yaw));
     inverse.copy(local).invert();
-    const transfer=ease(28.77,30.93,t)*(1-ease(76.84,78.54,t));
+    const transfer=ease(28.77,30.93,t)*(1-ease(73.76,74.63,t));
     guide.updateWorldMatrix(true,false);
     clasp.copy(inverse).multiply(guide.matrixWorld).multiply(bind);
     for(const g of [grip.left,grip.right]) {
@@ -102,11 +107,11 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     straps.update(bit,grip.right,clock,grip.left,grip.split,grip.reverse);
     pair.position.setFromMatrixPosition(local);
     pair.quaternion.setFromRotationMatrix(local);
-    const free=ease(28.36,30.06,t)*(1-ease(74.72,76.41,t));
+    const free=ease(28.36,30.06,t)*(1-ease(73.03,73.7,t));
     const limp=ease(27.8,29.5,t)*(1-ease(29.75,31.34,t));
     if(free>0){
       body.position.lerp(v.set(px,.012+floor+.014*walking-.108*limp+.88*bob,pz).applyMatrix4(inverse),free);
-      const face=fresh?track(t,[[64,1.54],[67,3.14],[73,2.93],[74,2.18],[76,3.12]]):track(t,[[28,.82],[31,1.55],[34,1.38],[37,.105],[40,-.16],[43,.81],[47,.13],[50,.014],[54,-.26],[57,-1.53]]);
+      const face=fresh?track(t,[[64,1.54],[67,3.14],[73,3.81],[73.68,3.962]]):track(t,[[28,.82],[31,1.55],[34,1.38],[37,.105],[40,-.16],[43,.81],[47,.13],[50,.014],[54,-.26],[57,-1.53]]);
       body.quaternion.slerp(q.setFromAxisAngle(v.set(0,1,0),Math.PI-face-yaw),free);
       const stride=Math.sin(6.42*t)*walking;
       for(const s of [-1,1]){

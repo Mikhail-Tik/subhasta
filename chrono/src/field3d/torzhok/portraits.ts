@@ -20,8 +20,8 @@ interface Part {
   scale?: number;
 }
 export const roles: Part[] = [
-  {id:'torzhok-master',dress:'frockcoat-19c',years:50,hat:'none',moustache:true,width:1.06},
-  {id:'torzhok-driver',dress:'peasant-19c',years:35,hat:'none',beard:true,width:1.09},
+  {id:'torzhok-master',dress:'frockcoat-19c',years:50,hat:'none',moustache:true,width:1.035},
+  {id:'torzhok-driver',dress:'peasant-19c',years:35,hat:'none',beard:true,width:1.042},
   {id:'keeper-wife',dress:'rus-woman',years:43,hat:'kerchief',width:1.03,scale:.964},
   {id:'torzhok-groom',dress:'peasant-19c',years:17,hat:'none',width:.91,scale:.893},
   {id:'wheelwright',dress:'worker-19c',years:58,hat:'none',beard:true,width:1.17},
@@ -137,6 +137,9 @@ function surface(expression:T.Vector2,gaze:T.Vector3,chestFromHead:T.Matrix4) {
       .replace('#include <begin_vertex>',`#include <begin_vertex>
         ${CLOTH_VERTEX.main}
         ${SKIN_VERTEX.main}
+        // Leave the base of the shared neck inside the stock when the
+        // head rises. The crown, features and facial weights stay intact.
+        transformed.y-=.042*low*(1.-smoothstep(1.42,1.515,transformed.y));
         transformed=mix(transformed,(chestFromHead*vec4(transformed,1.)).xyz,low);
         int kind=code>>8;
         if(kind==${KIND.lid}){
@@ -197,7 +200,7 @@ function stock(chest:T.Bone, inverse:T.Matrix4, i:number) {
   for(let k=0;k<=12;k++)for(let j=0;j<=72;j++){
     const a=j*Math.PI/36, h=k/12;
     const around=.116-.056*Math.pow(h,.747)+.002*Math.sin(a*3+h*4)+.0025*Math.sin(12*h+2*a);
-    const y=1.38+h*(i===2?.082:.112)+.005*Math.sin(a*2+1.3*h)+.006*Math.cos(a+1)-.013*Math.cos(a);
+    const y=1.38+h*(i===2?.082:.096)+.005*Math.sin(a*2+1.3*h)+.006*Math.cos(a+1)-.013*Math.cos(a);
     const point:Point=[around*Math.sin(a),y,.018+around*1.05*Math.cos(a)];
     pos.setXYZ(73*k+j,...point);
     if(k===12&&j<72)edge.push(point);
@@ -232,6 +235,16 @@ export function portraits(root:T.Group) {
         p.setXYZ(j,x-(x-axis)*k,y,z*(1-k));
       }
     }
+    // Reduce cloth thickness about each sleeve seam. Pull the shoulder
+    // seam down towards its outer end without changing the joint centres.
+    for(let j=0;j<p.count;j++){
+      const x=p.getX(j),y=p.getY(j),z=p.getZ(j);
+      const sleeve=T.MathUtils.smoothstep(Math.abs(x),.14,.208)*T.MathUtils.smoothstep(y,.794,.956);
+      const cap=T.MathUtils.smoothstep(y,1.18,1.409);
+      const centre=Math.sign(x)*(.226-.025*cap);
+      const pinch=(i<2?.187:.11)*sleeve;
+      p.setXYZ(j,x-(x-centre)*pinch,y-.034*cap*sleeve,z-(z-.004)*pinch);
+    }
     coat.geometry.computeVertexNormals();
     const hands=skin.geometry.clone(), panel=hands.getAttribute('panel'), idx=hands.index!;
     let start=0;
@@ -250,7 +263,7 @@ export function portraits(root:T.Group) {
     mesh.matrixAutoUpdate=false;
     mesh.matrix.makeRotationY(Math.PI);
     mesh.matrix.scale(new T.Vector3(size/role.width,size,size));
-    mesh.matrix.setPosition(0,1.587-1.585*size,.033);
+    mesh.matrix.setPosition(0,1.587+(i<2?.047:.024)-1.585*size,.033);
     mesh.matrix.premultiply(bind);
     mesh.name='P-17 '+role.id;
     bone.add(mesh);

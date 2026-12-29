@@ -788,7 +788,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     rule.style.cssText = `width:3.2rem;height:1px;background:rgba(${ink},.34)`;
     note.textContent = yearLabel(data.year);
     note.style.cssText = `font:500 max(.68rem,10px)/1 var(--mono);letter-spacing:.26em;color:rgba(${ink},.58)`;
-    line.textContent = openingWords(data.lede.text);
+    line.textContent = openingWords(mounted
+      ? data.lede.text.replace('Пока закладывают свежую тройку', 'Пока седлают свежего коня')
+      : data.lede.text);
     line.style.cssText = `max-width:min(34rem,84vw);font:400 clamp(1.02rem,1.3vw,1.2rem)/1.5 var(--serif);color:rgba(${ink},.8);text-wrap:pretty`;
     card.append(name, rule, note, line);
     haze.append(card);

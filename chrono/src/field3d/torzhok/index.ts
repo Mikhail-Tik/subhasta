@@ -174,7 +174,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
         const enter=ease(48.67,54.81,section);
         office?.(section,clock,camera.position,town.lamps,t,reaction);
         town.front.visible=section<52.8;
-        ambient.intensity=.84+.51*(1-ease(4,12,t))-.085*enter;
+        ambient.intensity=.84+.51*(1-ease(4,12,t))-.085*enter+.69*(ease(64.27,65.87,t)-ease(66.98,69,t));
         ambient.groundColor.set(0x967861);
         sun.intensity=1.5-1.42*enter;
         return;

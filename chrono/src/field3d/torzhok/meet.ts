@@ -74,13 +74,14 @@ export function meeting(c:Cast) {
     const writing=sit*(.33+.67*ease(57,59.82,t))*(1-ease(-.05,.56,news.battle))*
       (1-.86*(ease(.08,.63,news.answer)-ease(1.38,2.46,news.answer)));
     const call=(ease(-.43,.61,news.call)-ease(3.16,4.63,news.call))*(1-ease(64,66,t));
-    const run=fresh&&!keeper?ease(78.8,80.29,t)*(1-ease(82.67,84.76,t))+.647*(ease(66,69,t)-ease(72.48,74,t)):keeper ? .55*(ease(24.67,26.51,t)-ease(29,30.6,t)+ease(34,35.1,t)-ease(37.41,38.1,t))+ease(15.7,16.7,t)*(1-ease(20.8,22,t))+ease(38.3,40.2,t)*(1-ease(54.1,55.6,t)):
+    const run=fresh&&!keeper? .62*(ease(76.54,77.29,t)-ease(78.34,79.58,t))
+      +.68*(ease(66,69,t)-ease(71,72.56,t))+.39*(ease(72.76,73.29,t)-ease(74.07,74.66,t)):keeper ? .55*(ease(24.67,26.51,t)-ease(29,30.6,t)+ease(34,35.1,t)-ease(37.41,38.1,t))+ease(15.7,16.7,t)*(1-ease(20.8,22,t))+ease(38.3,40.2,t)*(1-ease(54.1,55.6,t)):
       ease(15.97,17.21,t)*(1-ease(21.43,22.37,t))+.63*ease(22.56,23.15,t)*(1-ease(24.6,25.7,t))+ease(34.4,36.5,t)*(1-ease(47,49.8,t));
     const phase=(t-22)*(keeper?6.33:8.3)+.8;
     const sw=Math.sin(phase)*run;
     const breath=Math.sin(clock*2.41+(keeper?1.8:0));
     const h=keeper?.324*(1-ease(18.31,19.2,t)+ease(41.62,43.25,t)):0;
-    const crouch=keeper?0:.31*(ease(27.1,28.21,t)-ease(28.21,29.6,t));
+    const crouch=keeper?0:fresh?.114*(ease(73.61,74.47,t)-ease(75.63,76.77,t)):.31*(ease(27.1,28.21,t)-ease(28.21,29.6,t));
     if(keeper){
       const a=track(t,[[16,.104],[17.41,.101],[19,-.21],[21,-1.16],[22,at.x],[38.1,at.x],[42,.05],[45.6,.11],[48.7,.08],[50.6,-.03],[52,-.72],[54.9,-2.43],[63,-2.43]]);
       const b=track(t,[[16,-6.54],[17.4,-5.2],[19,-3.55],[21,-1.38],[22,at.z],[38.1,at.z],[42,-3.7],[45.6,-5.78],[49.7,-8.25],[51.55,-8.58],[54,-8.48],[55.6,-7.5],[64,-7.5]]);
@@ -114,14 +115,16 @@ export function meeting(c:Cast) {
       man.rotation.y=track(t,[[15,2.88],[17,.6],[22,actor.yaw],[25.3,.58],[34,.58],[36,-1.15],[39,-1.57],[42,-.71],[49,-.29]]);
     }
     if(fresh&&!keeper){
-      man.position.set(track(t,[[64,-2.29],[69,-1.89],[71,-1.24],[72.5,-.62],[74,-.558],[75.5,-.649],[78,-.695],[81,-1.14],[84,-2.61]]),.023+.032*run*(1-Math.cos(phase*2)),track(t,[[64,.037],[69,.91],[71,1.98],[72.5,1.74],[74,1.268],[75.5,1.165],[79,1.37],[84,2.64]]));
-      man.rotation.y=track(t,[[64,1.35],[69,1.29],[71,1.85],[72,3.41],[73.9,4.01],[77,4.24],[80,5.67],[84,6.64]]);
+      man.position.set(track(t,[[64,-2.29],[69,-1.89],[71,-1.16],[72.35,-.915],[73.54,-.865],[74.4,-.924],[76.6,-.94],[78.35,-.23],[79.56,-.12],[84,-.12]]),
+        .023+.027*run*(1-Math.cos(phase*2))-crouch,
+        track(t,[[64,.037],[69,.91],[71,1.88],[72.3,1.634],[73.5,1.287],[74.52,.922],[76.1,.921],[78.4,1.363],[80,1.329]]));
+      man.rotation.y=track(t,[[64,1.35],[69,1.29],[71,1.85],[72,3.99],[73.74,4.29],[74.56,3.694],[76,3.77],[78.5,4.41],[80,4.578],[84,5.65]]);
     }
     const yaw=Math.atan2(eye.x-man.position.x,eye.z-man.position.z)-man.rotation.y;
     const turn=clamp(Math.atan2(Math.sin(yaw),Math.cos(yaw)),-1.37,1.37)*listening;
     man.rotation.y+=turn*.52;
     const lean=(keeper?.092:.157)+run*(keeper?.031:.156)+.015*breath+crouch*1.31+.078*sit+.256*writing+(keeper?.047*news.pause:.158*bow)+
-      (fresh&&!keeper?.21*(1-ease(74.7,78,t)):0);
+      (fresh&&!keeper?.054+.179*(ease(73.81,74.52,t)-ease(75.76,76.83,t)):0);
     r.turn('spine',lean*.6,sw*.112,.024*breath);
     r.turn('chest',lean*.4-.045*listening,sw*.118+.12*turn,.014*breath);
     stride(r,phase,run,sit);
@@ -133,7 +136,8 @@ export function meeting(c:Cast) {
       lead.lerp(target.set(-1.665,1.106,-7.329+.081*Math.sin(clock)),writing);
       lead.lerp(target.set(.13,1.949,-5.42),call);
     }else if(fresh){
-      lead.lerp(target.set(-1.41,1.338,.51),1-ease(74,77,t));
+      const down=ease(73.46,74.25,t)-ease(75.86,76.84,t);
+      lead.lerp(target.set(-1.18,1.48-.57*down,.616-.376*down),1-ease(76.2,77.63,t));
     }else{
       lead.lerp(target.set(-3.018,1.481,1.146),Math.min(1,glance));
       lead.y-=bow*.591;
@@ -158,13 +162,13 @@ export function meeting(c:Cast) {
       r.turn('handL',.24,-.3);
     }else{
       const take=ease(26.5,30.4,t), lower=ease(34.5,37.4,t);
-      const drop=fresh?ease(77.2,80.21,t):0;
+      const drop=fresh?ease(75.12,76.89,t):0;
       const tug=.09*Math.sin(clock*2.3)*hold*(1-news.pause);
-      r.turn('upperR',-.24-.63*sw-.74*take+tug+.91*drop,-.31*take,-.21-.39*drop);
-      r.turn('armR',-.84-.35*take+.35*lower+.49*drop,.31*take);
+      r.turn('upperR',-.24-.63*sw-.74*take+tug+.91*drop,-.31*take,-.21+.042*drop);
+      r.turn('armR',-.84-.35*take+.35*lower+.382*drop,.31*take);
       r.turn('handR',-.24,.22);
-      r.turn('upperL',-.25+.26*sw+.21*take,-.034,.475);
-      r.turn('armL',-1.34+.27*take-.37*crouch,-.19);
+      r.turn('upperL',-.25+.26*sw+.21*take+.071*drop,-.034,.475-.341*drop);
+      r.turn('armL',-1.34+.27*take-.37*crouch+.547*drop,-.19);
       r.turn('handL',-.16,-.3);
     }
     if(salute>0){
@@ -182,14 +186,15 @@ export function meeting(c:Cast) {
           1.223+.064*Math.sin(clock*1.56)*settle-.169*attend,.991+.094*attend),hold);
       }
       if(fresh){
-        const tighten=.06*Math.cos(4.55*clock),release=1-ease(77.09,79.76,t);
-        const near=ease(72.1,73.85,t);
-        reach(r,'R',lead.set(-1.048,1.372+tighten,.986),release*near);
-        reach(r,'L',lead.set(-1.063,1.225-tighten,.579),release*near);
-        leather.position.set(-1.059,1.429,.434);
-        leather.rotation.set(-.276+tighten*release*2.9,-.212,.13*release);
-        leather.scale.set(near,near*(1-.773*ease(76.4,78.53,t)),near);
-        leather.position.x-=.42*ease(77.97,80.79,t);
+        const near=ease(72.1,73.98,t),release=1-ease(75.27,76.56,t);
+        const lower=ease(73.51,74.32,t);
+        reach(r,'R',lead.set(-1.158,1.294+.034*Math.cos(clock*1.49),1.381-.258*lower),
+          (1-ease(74.21,75.01,t))*ease(70.7,71.98,t));
+        reach(r,'L',lead.set(-1.103,1.315-.307*lower,.748-.347*lower),release*near);
+        grip(r,'L',.14+.736*near*release);
+        leather.position.set(-1.089,1.402,.346);
+        leather.rotation.set(-.052+.154*release,.033,.07*release);
+        leather.scale.setScalar(near*(1-ease(75.48,76.11,t)));
       }
     }
     if(keeper&&sit>0){

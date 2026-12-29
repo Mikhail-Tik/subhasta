@@ -1,3 +1,5 @@
+import { reach } from './reach';
+import { grip } from './people';
 import * as T from 'three';
 import type { Wardrobe } from '../courier/skins';
 import { person } from '../courier/portrait';
@@ -131,6 +133,13 @@ export function approach(root:T.Group, assets:Wardrobe) {
     knot.line([[.164,.663,.041],[.195+.158*Math.sin(a),.438,.044+.146*Math.cos(a)],[.189,.238,.048]],.006,0x4c3324,7);
   }
   coming[0].attach('handL',knot.finish(new T.Group(),undefined,false));
+  // A hinged leaf on the inside face of the lit gap by the gate.
+  const plank=new Batch(),latch=new T.Vector3();
+  for(let i=0;i<5;i++)plank.box([0,0,.091+i*.182],[.049,1.12,.178],dye());
+  for(const y of [-.406,.386])plank.box([.033,y,.454],[.029,.086,.88],0x745344);
+  plank.line([[.03,.03,.741],[.093,.034,.73],[.092,-.098,.732],[.03,-.1,.737]],.012,0x302826);
+  const shutter=plank.finish(root,wood,false);
+  shutter.position.set(-2.545,1.362,27.79);
   const dirt=new T.MeshStandardMaterial({vertexColors:true,map:assets.maps.earth,normalMap:assets.maps['earth-NR'],normalScale:new T.Vector2(.25,.25),roughness:.81});
   dirt.onBeforeCompile=s=>{
     s.vertexShader='varying vec3 road;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nroad=position;');
@@ -166,21 +175,44 @@ export function approach(root:T.Group, assets:Wardrobe) {
   return (t:number,clock:number)=>{
     const look=sight(t);
     eye.set(look.cx,look.cy,look.cz);
+    const leaving=t>81;
+    const shut=leaving?ease(93.44,95.37,t):ease(1.08,2.47,t);
+    shutter.rotation.y=leaving?.94*(ease(87,91,t)-shut):1.14*(1-shut);
     coming.forEach((r,i)=>{
-      r.man.visible=t<10.9||t>81;
+      r.man.visible=t<10.9||leaving;
       if(!r.man.visible)return;
-      const d=t>81?Math.max(0,t-81):t,u=d*6.28+i*1.64;
-      const z=t>81?35.75-d*.76+4*i:(i?21.11:26.83)+1.18*d;
-      const x=t>81?(i?-1.18:2.42):i?2.517:-1.94-.337*ease(0,3.1,d);
-      r.man.position.set(x,.021+(z>18.38&&z<25.38?.104:0)+.021*Math.abs(Math.cos(u)),z);
-      r.man.rotation.y=t>81?Math.PI+.055:.035+.119*Math.sin(u);
-      const lean=i?.208:.118;
-      stride(r,u,.87);
-      r.turn('spine',lean,.11*Math.sin(u));
-      r.turn('armL',i?-.67:-.261);r.turn('armR',-.49);
-      r.turn('upperL',i?.282*Math.sin(u):-.075,0,.22);
-      r.turn('upperR',-.32*Math.sin(u),0,-.148);
-      follow(r,eye,lean,.87*ease(1.18,4.1,Math.abs(eye.z-z)),clock);
+      const d=leaving?t-81:t;
+      const u=clock*(i?5.13:6.52)+i*1.389;
+      const close=i===1;
+      const aside=leaving?ease(90.57,93.47,t):ease(.17,1.81,t);
+      const pause=leaving?ease(92.66,93.92,t):ease(.42,1.41,t)-ease(2.79,4.13,t);
+      const x=close?-1.577-.443*shut-.164*aside:leaving?1.23+1.095*aside:1.015+1.342*aside;
+      const z=close?(leaving?track(t,[[81,34.7],[91,29.62],[93.55,28.88],[96,28.77]]):
+        track(t,[[0,27.59],[1.25,28.4],[2.55,28.739],[4,29.5],[10,35.8]])):
+        leaving?track(d,[[0,36.51],[10,26.27],[13.6,25.748],[15,26.216]]):track(d,[[0,25.27],[1.68,26.694],[3,26.89],[11,34.22]]);
+      const effort=close?.68*(1-pause):.918*(1-.883*aside*(leaving?1:1-ease(3,4,t)));
+      const step=.104*(ease(18.33,18.53,z)-ease(25.33,25.61,z));
+      r.man.position.set(x,.021+step+.032*effort*Math.abs(Math.cos(u)),z);
+      r.man.rotation.y=close?(leaving?Math.PI+1.58*pause:-1.296*pause-.3*aside):
+        (leaving?Math.PI+.723*aside:.09+.316*Math.sin(Math.PI*aside)-.96*(ease(1.12,2.79,t)-ease(3.24,4.63,t)));
+      const lean=(close?.199:.095)+.077*pause+.02*Math.sin(u*.38);
+      stride(r,u,effort);
+      r.turn('spine',lean,.15*effort*Math.sin(u),close?-.012:.067);
+      r.turn('armL',close?-.56:-.228-.079*Math.cos(.78*u));r.turn('armR',-.317-.212*aside);
+      r.turn('upperL',close?.282*effort*Math.sin(u):-.085+.063*Math.cos(u),0,close?.14:.273);
+      r.turn('upperR',-.43*effort*Math.sin(u),0,-.144);
+      if(close){
+        shutter.localToWorld(latch.set(.091,.014,.721));
+        const take=leaving?ease(92.69,93.43,t)-ease(95.3,95.98,t):ease(.37,1.03,t)-ease(2.45,2.96,t);
+        const glance=leaving?ease(95.23,95.87,t):ease(2.13,2.98,t);
+        follow(r,latch.lerp(eye,glance),lean,.07,clock);
+        shutter.localToWorld(latch.set(.185,.048,.695));
+        reach(r,'R',latch,take);
+        grip(r,'R',.17+.623*take);
+      }else{
+        grip(r,'L',.92);
+        follow(r,eye,lean,.83*ease(3.24,8.1,Math.abs(eye.z-z)),clock);
+      }
     });
     leaves[0].rotation.y=.537+.894*ease(5.26,8.84,t);
     leaves[1].rotation.y=-.424-.96*ease(5.94,9.41,t);
