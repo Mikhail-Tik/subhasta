@@ -205,8 +205,15 @@ export async function life(host:HTMLElement){
   }
   function view(n:number){if(s>=seatAt)resetLook(n);wake();}
   function readings(){inst.hidden=!inst.hidden;wake();}
-  // Warm every render variant, retaining the same budget as a live frame.
-  for(const t of [266,183,174,111,28,22,12,10,0]){
+  // Compile the hand at the rail, both hands at the rim, and the droplet
+  // before the viewer can reach them. These views are behind the intro.
+  // Scissor only the hidden screen, leaving the offscreen maps intact.
+  renderer.setScissor(0,0,1,1);
+  renderer.setScissorTest(true);
+  // Bake the fixed shadow map while looking out, before the close view
+  // that also draws every switch and both gloves.
+  for(const t of [266,364,183,174,111,28,22,20.55,12,10,7,0]){
+    if(t===0)renderer.setScissorTest(false);
     s=t;look.side=t===10;draw();
     await new Promise(requestAnimationFrame);
   }
