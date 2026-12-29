@@ -67,10 +67,10 @@ export class Follow {
     if (busy.length) {
       rig.solve(p, ask); const hq = rig.W[i.head!]!, cq = rig.W[i.sp4!]!, eyes = lerp(rig.X[i.eyeL!]!, rig.X[i.eyeR!]!, 0.5), pit = plus(rig.X[i.nk1!]!, rot(cq, [0, -0.02, 0.045])), hang = { L: { at: rig.X[i.handL!]!, turn: rig.W[i.handL!]! }, R: { at: rig.X[i.handR!]!, turn: rig.W[i.handR!]! } };
       for (const s of busy) {
-        const h = w.hands[s]!, g = s === 'L' ? 1 : -1, Q0 = h.of === 'head' ? hq : cq, base = h.of === 'head' ? eyes : pit, k = reach(0, 1, h.k), goal = plus(base, rot(Q0, times(h.at as unknown as V, size))), hand = rig.hold(s, rot(Q0, h.fingers as unknown as V), rot(Q0, h.palm as unknown as V)), arc = Math.sin(Math.PI * k);
+        /* (a hand at the brim: the elbow hangs before him and a little out, never behind the head) */ const h = w.hands[s]!, brim = h.of === 'head' && h.out > 0.6, /* (one who shades his eyes: the wrist bends as far as a wrist does) */ flat = brim && Math.abs(h.fingers[0]) > 0.6, g = s === 'L' ? 1 : -1, Q0 = h.of === 'head' ? hq : cq, base = h.of === 'head' ? eyes : pit, k = reach(0, 1, h.k), goal = plus(base, rot(Q0, times(h.at as unknown as V, size))), hand = rig.hold(s, rot(Q0, flat ? [h.fingers[0], h.fingers[1] + 0.5, h.fingers[2]] : (h.fingers as unknown as V)), rot(Q0, h.palm as unknown as V)), arc = Math.sin(Math.PI * k);
         /* (close before the breast on its way, the wrist behind the elbow) */
         const place = plus(lerp(hang[s].at, goal, k), rot(cq, [g * -0.03 * arc, 0, 0.1 * arc]));
-        const led: Led = { at: place, turn: mix(hang[s].turn, hand, smooth(0.15, 0.95, k)), k: smooth(0, 0.12, h.k), wide: 0.9 * h.out * k, low: (1 - h.out) * k }; ask.led[s] = led;
+        const led: Led = { at: place, turn: mix(hang[s].turn, hand, smooth(0.15, 0.95, k)), k: smooth(0, 0.12, h.k), ...(brim ? { elbow: times(flat ? [g * 0.85, -0.75, 0.3] : [g * 0.62, -0.75, 0.6], 0.75 * k) } : { wide: 0.9 * h.out * k, low: (1 - h.out) * k }) }; ask.led[s] = led;
         const to = gripOf[deed ?? ''] ?? EASY, c = smooth(0.35, 0.95, h.k), wob = (n: number): number => 0.05 * wander(id, 70 + n + (s === 'L' ? 9 : 0), t, 0.7);
         ask.grip[s] = { f: EASY.f.map((x, n) => clamp(x + (to.f[n]! - x) * smooth(0.04 * n, 0.8 + 0.05 * n, c) + wob(n))) as Grip['f'], tip: 0.55, thumb: [EASY.thumb[0] + (to.thumb[0] - EASY.thumb[0]) * c, EASY.thumb[1] + (to.thumb[1] - EASY.thumb[1]) * c], apart: EASY.apart + (to.apart - EASY.apart) * c };
       }
