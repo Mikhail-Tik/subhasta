@@ -91,8 +91,8 @@ export class Beaker {
   pour(kind: 'fixed' | 'volatile', share: number): void { if (!this.takes(kind)) return; this.kind ??= kind; if (kind === 'fixed') this.lye += share; else this.spirit += share; }
   step(dt: number): void {
     const to = Math.min(1, this.poured);
-    this.fallen += (to - this.fallen) * (1 - Math.exp(-dt * 2.2));
-    this.settled += ((this.poured > 0 ? 1 : 0) - this.settled) * (1 - Math.exp(-dt * .16));
+    this.fallen += (to - this.fallen) * (1 - Math.exp(-dt * .75));
+    this.settled += ((this.poured > 0 ? 1 : 0) - this.settled) * (1 - Math.exp(-dt * .085));
     this.dissolved += (smooth(1.9, 2.3, this.spirit) - this.dissolved) * (1 - Math.exp(-dt * .9));
   }
   /** the sediment that is there now, 0..1 of all the copper */

@@ -34,6 +34,7 @@ uniform mat4 bones[17];
 #ifdef SLEEVE
 uniform mat4 upper;
 uniform float elbow;
+uniform vec3 sway;
 varying float vFold;
 ${EXACT}
 /* the folds of a wide sleeve gathered at the wrist: long ones down the arm, shorter ones across where it bends */
@@ -61,6 +62,8 @@ void main() {
     q.xyz += m * (h - .55) * amp; m = normalize(m - g);
     vFold = mix(1., .42 + .72 * smoothstep(.15, .85, h), smoothstep(.026, .10, vL.y));
   }
+  /* loose linen hangs from the arm and swings after it, most where it is widest; its upper side lies on the arm */
+  q.xyz += sway * smoothstep(.030, .13, vL.y) * (.35 + .65 * smoothstep(-.6, .8, dot(normalize(vL.xz + 1e-5), normalize(sway.xz + 1e-5))));
   float bend = smoothstep(elbow - .075, elbow + .075, vL.y);
   q = mix(q, upper * q, bend); m = mix(m, mat3(upper) * m, bend);
   #endif

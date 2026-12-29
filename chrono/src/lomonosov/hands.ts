@@ -4,11 +4,11 @@ import type { finishes } from './finish';
 
 /* His arms. The hand is told from the wrist: the fingers hang down −y, the arm goes up +y. A pose is fifteen turns; a grip says where
    in the hand the held thing sits. The shoulder is fixed to the body, the elbow falls where two bones let it. */
-const FORE = .262, UPPER = .30, UP = new T.Vector3(0, 1, 0);
+const FORE = .262, UPPER = .30, UP = new T.Vector3(0, 1, 0), FLEX = new T.Vector3(0, 0, 1);
 const smooth = (x: number): number => { const t = Math.min(1, Math.max(0, x)); return t * t * t * (t * (t * 6 - 15) + 10); };
 
 export interface Aim { at: T.Vector3; turn: T.Quaternion }
-interface Hold { turns: T.Quaternion[]; grip: T.Matrix4 }
+interface Hold { turns: T.Quaternion[]; grip: T.Matrix4; /** the same fingers opened round the thing, before they close on it */ open?: T.Quaternion[] }
 
 export class Arm {
   readonly hand = new T.Group();
@@ -20,7 +20,16 @@ export class Arm {
   private readonly joints: T.Vector3[];
   private readonly poses: Record<string, Hold> = {};
   private readonly now: T.Quaternion[];
-  private from: T.Quaternion[]; private to: Hold; private turned = 1;
+  private from: T.Quaternion[]; private to: Hold;
+  /** each finger's own way: how far it has opened, how far it has closed; the forefinger and the thumb come first, the little finger last */
+  private readonly wide = [1, 1, 1, 1, 1]; private readonly shut = [1, 1, 1, 1, 1]; private since = 9; private letting = false;
+  /** how the hand hangs in time: the cloth swings after it */
+  private readonly was = new T.Vector3(); private readonly speed = new T.Vector3(); private readonly swing = new T.Vector3(); private readonly swung = new T.Vector3(); private clock = 0;
+  private readonly sway = { value: new T.Vector3() };
+  /** the elbow of the last picture, and where it was reached from */
+  readonly elbow = new T.Vector3();
+  /** the farthest the wrist goes from the shoulder before the body bends after it: the elbow stays bent */
+  reach = FORE + UPPER - .012;
   /** the grip in use, eased from one hold to the next */
   readonly grip = new T.Matrix4();
   private readonly a = new T.Vector3(); private readonly b = new T.Vector3(); private readonly c = new T.Vector3();
@@ -42,7 +51,7 @@ export class Arm {
     for (const p of files.moving) {
       if (p.item === 'hand' + side) this.hand.add(this.mesh(f.live(p, mine, { bones: { value: this.bones } }, { SKIN: '' }), p));
       if (p.item === 'sleeve' + side && p.kind === 'solid') this.rest = (p.geometry.userData.lo as T.Vector3).y + (p.geometry.userData.span as T.Vector3).y - FORE;
-      if (p.item === 'sleeve' + side) this.sleeve.add(this.mesh(f.live(p, mine, { upper: { value: this.upper }, elbow: { value: FORE } }, { SLEEVE: '' }), p));
+      if (p.item === 'sleeve' + side) this.sleeve.add(this.mesh(f.live(p, mine, { upper: { value: this.upper }, elbow: { value: FORE }, sway: this.sway }, { SLEEVE: '' }), p));
     }
     this.hand.matrixAutoUpdate = this.sleeve.matrixAutoUpdate = false;
     scene.add(this.hand, this.sleeve);
@@ -52,7 +61,52 @@ export class Arm {
     const grip = new T.Matrix4();
     if (p.at && p.turn) grip.compose(new T.Vector3(p.at[0], p.at[1], p.at[2]), new T.Quaternion(p.turn[0], p.turn[1], p.turn[2], p.turn[3]), new T.Vector3(1, 1, 1));
     else grip.setPosition((this.side === 'L' ? -1 : 1) * .03, -.13, .05);
-    return { turns: p.turns.map((t) => new T.Quaternion().setFromEuler(new T.Euler(t[0], t[1], t[2], 'YXZ'))), grip };
+    return { ...this.fingers(p.turns), grip, ...(p.at ? {} : { open: undefined as never }) };
+  }
+  /** the turns of the fingers, and the same hand a third open: the thumb away, the fingers longer */
+  private fingers(t: number[][]): { turns: T.Quaternion[]; open: T.Quaternion[] } {
+    const q = (x: number, y: number, z: number): T.Quaternion => new T.Quaternion().setFromEuler(new T.Euler(x, y, z, 'YXZ')), s = this.side === 'L' ? -1 : 1;
+    return {
+      turns: t.map((v) => q(v[0]!, v[1]!, v[2]!)),
+      open: t.map((v, i) => i < 3 ? q(v[0]! + (i ? -.04 : .10), v[1]!, v[2]! * .45) : q(v[0]!, v[1]!, v[2]! * [.50, .52, .55][i % 3]! + s * -.02)),
+    };
+  }
+  /** a hold of its own for a round thing of this radius, taken by its side: every finger bends until it lies on it */
+  wrap(name: string, radius: number, low = -.086): void {
+    const s = this.side === 'L' ? -1 : 1, thick = [.0125, .0105, .0095], c = new T.Vector2(s * (radius + .0165), low), turns: number[][] = [];
+    /* the thumb goes round the other side, a little lower than the forefinger */
+    const k = Math.min(1, Math.max(0, (radius - .02) / .03));
+    turns.push([.50 + .16 * k, s * -.10, s * (.62 - .30 * k)], [.10, s * .05, s * (.26 - .06 * k)], [.12, 0, s * (.24 - .06 * k)]);
+    for (let f = 1; f < 5; f++) {
+      const j = [0, 1, 2].map((i) => this.joints[f * 3 + i]!), long = [j[1]!.distanceTo(j[0]!), j[2]!.distanceTo(j[1]!), .024], rest = [j[1]!.clone().sub(j[0]!), j[2]!.clone().sub(j[1]!), j[2]!.clone().sub(j[1]!)].map((v) => Math.atan2(v.x * s, -v.y));
+      const p = new T.Vector2(j[0]!.x, j[0]!.y); let bent = 0;
+      for (let i = 0; i < 3; i++) {
+        let a = 0;
+        /* bend until the middle of the bone would sink into the thing */
+        for (; a < 1.5; a += .01) {
+          const w = rest[i]! + bent + a, q = new T.Vector2(p.x + s * Math.sin(w) * long[i]! * .62, p.y - Math.cos(w) * long[i]! * .62);
+          if (q.distanceTo(c) < radius + thick[i]!) break;
+        }
+        a = Math.max(0, a - .01); bent += a;
+        const w = rest[i]! + bent; p.x += s * Math.sin(w) * long[i]!; p.y -= Math.cos(w) * long[i]!;
+        turns.push([i ? 0 : [.05, .01, -.05, -.12][f - 1]!, 0, s * a]);
+      }
+    }
+    const y = new T.Vector3(0, 0, 1), x = new T.Vector3(-s, 0, 0), z = new T.Vector3().crossVectors(x, y);
+    this.poses[name] = { ...this.fingers(turns), grip: new T.Matrix4().makeBasis(x, y, z).setPosition(c.x, c.y, .004) };
+  }
+  /** the hand's place on a round thing: its middle, its own way up, and the arm coming from where the elbow is */
+  aimRound(name: string, at: T.Vector3, axis: T.Vector3, from: T.Vector3, out: Aim): Aim {
+    const y = axis.clone().normalize(), u = from.clone().sub(at); u.addScaledVector(y, -u.dot(y)).normalize();
+    const z = u.multiplyScalar(this.side === 'L' ? -1 : 1), x = new T.Vector3().crossVectors(y, z);
+    return this.aimFor(name, new T.Matrix4().makeBasis(x, y, z).setPosition(at), out);
+  }
+  /** where the elbow comes to for a wrist there: two bones, and the side it leans to */
+  private bend(W: T.Vector3, shoulder: T.Vector3, out: T.Vector3, E: T.Vector3): number {
+    const d = this.b.copy(W).sub(shoulder), L = Math.min(d.length(), FORE + UPPER - .012); d.normalize();
+    const x = (UPPER * UPPER - FORE * FORE + L * L) / (2 * L), h = Math.sqrt(Math.max(1e-5, UPPER * UPPER - x * x));
+    E.copy(this.c.copy(out).addScaledVector(d, -out.dot(d)).normalize()).multiplyScalar(h).addScaledVector(d, x).add(shoulder);
+    return L;
   }
   has(name: string): boolean { return name in this.poses; }
   /** the fingers go over to another hold; `at` once, without the way there */
@@ -60,29 +114,51 @@ export class Arm {
     const to = this.poses[name]!;
     if (to === this.to && !at) return;
     this.from = this.now.map((q) => q.clone());
-    this.to = to; this.turned = at ? 1 : 0;
+    /* let go: the fingers open round the thing first, and only then hang */
+    this.letting = !!this.to.open && !to.open && !at; this.last = this.to;
+    this.to = to; this.since = at ? 9 : 0; this.wide.fill(at ? 1 : 0); this.shut.fill(at ? 1 : 0);
+  }
+  private last: Hold | null = null;
+  /** the fingers at this moment: `near` 0 to 1 is the hand's way to the thing */
+  private grasp(near: number, dt: number): void {
+    this.since += dt;
+    const { to, from } = this, order = [1, 0, 2, 3, 4];
+    for (let f = 0; f < 5; f++) {
+      const late = order[f]!;
+      if (to.open) {
+        /* widest at two thirds of the way, nearly closed at the touch, and then one after another they press */
+        this.wide[f] = Math.max(this.wide[f]!, Math.min(1, near / (.58 + .03 * late)));
+        const come = Math.min(.62, Math.max(0, (near - .74 - .015 * late) / .26) * .62);
+        if (near >= 1) this.shut[f] = Math.min(1, this.shut[f]! + dt * (this.since > late * .035 ? 1 : 0) / .17); else this.shut[f] = Math.max(this.shut[f]!, come);
+        const a = smooth(this.wide[f]!), b = smooth(this.shut[f]!);
+        for (let i = f * 3; i < f * 3 + 3; i++) this.now[i]!.slerpQuaternions(from[i]!, to.open[i]!, a).slerp(to.turns[i]!, b);
+      } else {
+        const t0 = (4 - late) * .022, o = this.letting ? smooth((this.since - t0) / .17) : 0, a = smooth((this.since - t0 - (this.letting ? .13 : 0)) / .46);
+        for (let i = f * 3; i < f * 3 + 3; i++) { this.now[i]!.copy(from[i]!); if (this.letting) this.now[i]!.slerp(this.last!.open![i]!, o); this.now[i]!.slerp(to.turns[i]!, a); }
+        /* at rest they are never quite still, and never together */
+        const w = a * (.030 * Math.sin(this.clock * (.61 + f * .13) + f * 1.9) + .022 * Math.sin(this.clock * (1.07 - f * .09) + f * 4.1 + (this.side === 'L' ? 2 : 0)));
+        for (let i = f * 3 + (f ? 0 : 1); i < f * 3 + 3; i++) this.now[i]!.multiply(this.q.setFromAxisAngle(FLEX, w * (i % 3 ? .8 : 1)));
+      }
+    }
   }
   /** the grip belonging to a hold, in the hand */
   gripOf(name: string): T.Matrix4 { return this.poses[name]!.grip; }
 
+  private arrived = 1;
   /** the hand stands at `aim`, the shoulder at `shoulder`; `out` is the side the elbow leans to */
-  set(aim: Aim, shoulder: T.Vector3, out: T.Vector3, dt: number): void {
-    if (this.turned < 1) this.turned = Math.min(1, this.turned + dt / .26);
-    const t = smooth(this.turned);
-    for (let i = 0; i < 15; i++) this.now[i]!.slerpQuaternions(this.from[i]!, this.to.turns[i]!, t);
+  set(aim: Aim, shoulder: T.Vector3, out: T.Vector3, dt: number, near = 1): void {
+    this.clock += dt;
+    if (near >= 1 && this.arrived < 1) this.since = 0;
+    this.arrived = near;
+    this.grasp(near, dt);
     this.hand.matrix.compose(aim.at, aim.turn, this.one);
     this.hand.matrixWorldNeedsUpdate = true;
     /* the elbow */
-    const W = aim.at, S = this.a.copy(shoulder), d = this.b.copy(W).sub(S);
-    let L = d.length();
-    const most = FORE + UPPER - .012;
-    if (L > most) { this.lean.copy(d).multiplyScalar(1 - most / L); S.add(this.lean); d.copy(W).sub(S); L = most; } else this.lean.set(0, 0, 0);
-    d.normalize();
-    const x = (UPPER * UPPER - FORE * FORE + L * L) / (2 * L), h = Math.sqrt(Math.max(1e-5, UPPER * UPPER - x * x));
-    const pole = this.c.copy(out).addScaledVector(d, -out.dot(d)).normalize();
-    const E = pole.multiplyScalar(h).addScaledVector(d, x).add(S);
+    const W = aim.at, S = this.a.copy(shoulder), d = this.b.copy(W).sub(S), L = d.length();
+    if (L > this.reach) { this.lean.copy(d).multiplyScalar(1 - this.reach / L); S.add(this.lean); } else this.lean.set(0, 0, 0);
+    const E = new T.Vector3(); this.bend(W, S, out, E); this.elbow.copy(E);
     /* the body bends after a far reach, but the sleeve still comes from the shoulder itself, behind the eye */
-    const axis = E.clone().sub(W).normalize(), bone = shoulder.clone().sub(E), long = Math.max(1, (bone.length() + .06) / this.rest);
+    const axis = E.clone().sub(W).normalize(), bone = shoulder.clone().addScaledVector(this.lean, .5).sub(E), long = Math.max(1, (bone.length() + .06) / this.rest);
     bone.normalize();
     /* the forearm's own turn: the hand's, swung over to where the elbow is */
     const up = UP.clone().applyQuaternion(aim.turn);
@@ -108,8 +184,15 @@ export class Arm {
     const z = top.negate(), xx = new T.Vector3().crossVectors(axis, z);
     const s = this.sleeve.matrix.makeBasis(xx, axis, z).setPosition(W);
     this.sleeve.matrixWorldNeedsUpdate = true;
+    /* the cloth is heavier below the arm and comes after it when it starts and when it stops */
+    if (dt > 0) {
+      const v = this.a.copy(W).sub(this.was).divideScalar(dt); if (v.length() > 6) v.set(0, 0, 0);
+      this.was.copy(W); const pull = v.clone().sub(this.speed).multiplyScalar(-1 / Math.max(dt, .004)); this.speed.copy(v);
+      this.swung.addScaledVector(this.swing, -170 * dt).addScaledVector(pull.clampLength(0, 9), .26 * dt).multiplyScalar(Math.exp(-7 * dt)); this.swing.addScaledVector(this.swung, dt).clampLength(0, .028);
+    }
     const inv = s.clone().invert(), away = bone.clone().transformDirection(inv);
     this.q.setFromUnitVectors(UP, away);
+    this.sway.value.copy(this.swing).add(new T.Vector3(0, -.013, 0)); { const l = this.sway.value.length(); this.sway.value.transformDirection(inv).multiplyScalar(l); }
     /* stretched a little past the elbow, so that its open end stays behind the eye */
     this.upper.makeTranslation(0, FORE, 0).multiply(k.makeRotationFromQuaternion(this.q)).multiply(k.makeScale(1, long, 1)).multiply(k.makeTranslation(0, -FORE, 0));
     const b = this.balls, palm = new T.Vector3(0, -.055, 0).applyMatrix4(this.hand.matrix), tip = new T.Vector3((this.side === 'L' ? -1 : 1) * .025, -.12, .03).applyMatrix4(this.hand.matrix);
@@ -126,42 +209,64 @@ export class Arm {
   }
 }
 
-/** a way from where the hand is to where it goes: eased, and lifted over what lies between */
+/** a way from where the hand is to where it goes. A living hand gathers speed fast and spends it slowly, stops a little short and
+    corrects itself; its path is a bow, not a line, and the wrist turns on the way, not after it */
 export class Way {
-  private readonly a = new T.Vector3(); private readonly qa = new T.Quaternion();
-  private t = 1; private secs = 1; private rise = 0; private done: (() => void) | null = null;
+  private readonly a = new T.Vector3(); private readonly qa = new T.Quaternion(); private readonly v0 = new T.Vector3();
+  private t = 1; private secs = 1; private rise = 0; private done: (() => void) | null = null; private down = 0; private touch: ((speed: number) => void) | null = null; private stay = 0;
   private goal: ((out: Aim) => void) | null = null;
   readonly now: Aim = { at: new T.Vector3(), turn: new T.Quaternion() };
   private readonly g: Aim = { at: new T.Vector3(), turn: new T.Quaternion() };
-  private readonly v = new T.Vector3();
+  private readonly v = new T.Vector3(); private readonly w = new T.Vector3(); private readonly q = new T.Quaternion();
+  constructor(/** which way the elbow leans, and the bow of the path with it: −1 the left hand, 1 the right */ private readonly side = 0) {}
   get busy(): boolean { return this.t < 1; }
+  /** 0 to 1: how much of the way is behind */
+  get near(): number { return this.t; }
   /** the greatest speed of following, metres in a second */
   most = 1.3;
+  /** 0 to 1: what is held has weight; the hand starts later with it and swings past a little */
+  heavy = 0;
   /** speed of the hand, metres in a second */
   speed = 0;
-  go(goal: (out: Aim) => void, secs: number, rise = .05, done: (() => void) | null = null): void {
-    this.a.copy(this.now.at); this.qa.copy(this.now.turn);
-    this.goal = goal; this.secs = secs; this.rise = rise; this.t = 0; this.done = done;
+  /** stands so long before the next way or the next following: the fingers close, or let go */
+  hold(secs: number): void { this.stay = secs; }
+  /** `touch` is told the moment the hand comes to the thing (four millimetres from its end the skin is on it), and how fast it comes, metres in a second:
+   *  what sounds then sounds with the touch, not after it. `down`: a thing is set on the stone from so high, straight down, and meets it with a small speed of its own */
+  go(goal: (out: Aim) => void, secs: number, rise = .05, done: (() => void) | null = null, touch: ((speed: number) => void) | null = null, down = 0): void {
+    this.a.copy(this.now.at); this.qa.copy(this.now.turn); this.v0.copy(this.v).multiplyScalar(secs).clampLength(0, .25);
+    this.goal = goal; this.secs = secs; this.rise = rise; this.t = 0; this.done = done; this.touch = touch; this.down = down;
   }
   /** follow without a journey, softly */
   follow(goal: (out: Aim) => void): void { if (this.t >= 1) this.goal = goal; }
   step(dt: number, soft = 11): void {
     if (!this.goal) return;
+    const was = this.q0.copy(this.now.at);
+    if (this.stay > 0) { this.stay -= dt; this.v.multiplyScalar(Math.exp(-dt * 16)); this.now.at.addScaledVector(this.v, dt); this.a.copy(this.now.at); this.speed = this.v.length(); return; }
     this.goal(this.g);
-    this.v.copy(this.now.at);
     if (this.t < 1) {
       this.t = Math.min(1, this.t + dt / this.secs);
-      const k = smooth(this.t);
-      this.now.at.lerpVectors(this.a, this.g.at, k);
-      this.now.at.y += this.rise * 4 * k * (1 - k);
-      this.now.turn.slerpQuaternions(this.qa, this.g.turn, k);
-      if (this.t >= 1) { const d = this.done; this.done = null; d?.(); }
-    } else {
-      const k = 1 - Math.exp(-dt * soft);
-      /* a hand has weight: it gathers speed, and has a greatest one */
-      const way = this.g.at.clone().sub(this.now.at).multiplyScalar(k), step = Math.min(this.most, this.speed + 13 * dt + .05) * dt;
-      this.now.at.add(way.clampLength(0, step)); this.now.turn.slerp(this.g.turn, k);
+      const t = this.t, k = .955 * smooth(Math.pow(t / .84, .86)) + .045 * smooth((t - .60) / .40), m = 4 * k * (1 - k);
+      const way = this.b.copy(this.g.at).sub(this.a), long = Math.hypot(way.x, way.z);
+      this.now.at.copy(this.a).addScaledVector(way, k).addScaledVector(this.v0, t * Math.pow(1 - t, 3));
+      /* the bow: higher in the first half, out to the side of its own elbow */
+      this.now.at.y += this.rise * m * (1.18 - .36 * k);
+      if (this.down > 0) { const c = Math.max(0, (t - .64) / .36); this.now.at.y += this.down * smooth(t / .6) * (1 - c * c * (1.6 - .6 * c)); }
+      if (this.side && long > .05) { const o = this.side * Math.min(.045, long * .13) * m / long; this.now.at.x += -way.z * o; this.now.at.z += way.x * o; }
+      this.now.turn.slerpQuaternions(this.qa, this.g.turn, smooth((t - .04) / .82));
+      if (dt > 0) this.v.copy(this.now.at).sub(was).divideScalar(dt);
+      if (this.touch && (this.t >= 1 || t > .5 && this.now.at.distanceTo(this.g.at) < (this.down > 0 ? .0010 : .004))) { const f = this.touch; this.touch = null; f(this.v.length()); }
+      if (this.t >= 1) { this.w.set(0, 0, 0); const d = this.done; this.done = null; d?.(); }
+    } else if (dt > 0) {
+      /* a hand has weight: a spring with a greatest pull and a greatest speed */
+      const o = soft * (1 - .32 * this.heavy), z = 1 - .16 * this.heavy;
+      const pull = this.b.copy(this.g.at).sub(this.now.at).multiplyScalar(o * o).addScaledVector(this.v, -2 * z * o).clampLength(0, 26 - 10 * this.heavy);
+      this.v.addScaledVector(pull, dt).clampLength(0, this.most); this.now.at.addScaledVector(this.v, dt);
+      const q = this.q.copy(this.now.turn).invert().premultiply(this.g.turn); if (q.w < 0) q.set(-q.x, -q.y, -q.z, -q.w);
+      const l = Math.hypot(q.x, q.y, q.z), a = l > 1e-6 ? 2 * Math.atan2(l, q.w) / l : 0;
+      this.w.multiplyScalar(1 - Math.min(1, 2 * z * o * dt)).addScaledVector(this.b.set(q.x, q.y, q.z), a * o * o * dt);
+      const r = this.w.length() * dt; if (r > 1e-7) this.now.turn.premultiply(q.setFromAxisAngle(this.b.copy(this.w).normalize(), r)).normalize();
     }
-    this.speed = dt > 0 ? this.v.distanceTo(this.now.at) / dt : 0;
+    this.speed = this.v.length();
   }
+  private readonly q0 = new T.Vector3(); private readonly b = new T.Vector3();
 }

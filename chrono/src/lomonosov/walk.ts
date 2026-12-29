@@ -30,7 +30,7 @@ export class Walk {
   private readonly v = new T.Vector2(); private bob = 0; private high: number;
   readonly keys = new Set<string>();
   private goal: T.Vector2 | null = null; private stuck = 0;
-  private near = 0; private nearTo = 0;
+  private near = 0; private nearTo = 0; private nearing = 0;
   readonly aim = new T.Vector3();                      // what the wheel leans towards
   readonly body: T.Vector2;
   /** how far the shoulder of a reaching arm has pulled the body after it */
@@ -43,6 +43,8 @@ export class Walk {
   glance(x: number, y: number): void { this.tx = x; this.ty = y; }
   /** the head goes to it by itself, as far as `k`, and back with `lean(-1)` */
   heed(at: T.Vector3, k: number, stop = .40): void { this.aim.copy(at); this.stop = stop; this.nearTo = Math.max(this.nearTo, k); }
+  /** the head goes a little aside so as to see past its own arm, metres to the right */
+  aside = 0; private past = 0; private passing = 0;
   /** how near the eyes come to what is looked at */
   private stop = .40;
   lean(d: number): void { this.nearTo = Math.max(0, Math.min(1, this.nearTo + d)); }
@@ -114,13 +116,15 @@ export class Walk {
     const desk = this.atTable() ? 1 : 0, high = this.seat.high * desk + TALL * (1 - desk);
     this.shock *= Math.exp(-dt * 5);
     this.high += (high - this.high) * (1 - Math.exp(-dt * 3));
-    this.near += (this.nearTo - this.near) * (1 - Math.exp(-dt * 5));
+    /* the head too gathers speed and loses it */
+    { const o = 4.6; this.nearing += ((this.nearTo - this.near) * o * o - 2 * o * this.nearing) * Math.min(dt, .05); this.near = Math.max(0, Math.min(1, this.near + this.nearing * dt)); }
     if (this.moving > .3 && this.nearTo > 0) this.nearTo = Math.max(0, this.nearTo - dt * 1.5);
     const g = 1 - Math.exp(-dt * 4.5);
     this.gx += (this.tx - this.gx) * g; this.gy += (this.ty - this.gy) * g;
     const breath = still ? 0 : .0017 * Math.sin(t * 1.35);
     this.eye.set(this.body.x + Math.cos(this.yaw) * Math.sin(this.bob * .5) * .010 * this.moving, this.high + breath + Math.abs(Math.sin(this.bob * .5)) * .018 * this.moving, this.body.y);
-    this.eye.addScaledVector(this.pull, .34);
+    this.eye.addScaledVector(this.pull, this.seat === HEARTH ? .48 : .34);
+    { const o = 4; this.passing += ((this.aside - this.past) * o * o - 2 * o * this.passing) * Math.min(dt, .05); this.past += this.passing * dt; } this.eye.x += Math.cos(this.yaw) * this.past; this.eye.z -= Math.sin(this.yaw) * this.past;
   }
   /** the view, with the eyes' own small turn and the lean towards `aim` */
   place(camera: T.PerspectiveCamera): void {
