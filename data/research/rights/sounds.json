@@ -1,0 +1,214 @@
+{
+ "checked": "2026-12-29",
+ "sounds": [
+  {
+   "file": "airhiss.flac",
+   "item": "https://archive.org/details/SSE_Library_WATER",
+   "name": "WATRStm_Steam or air hissing_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "шипение пара или воздуха",
+   "used": [
+    "hiss"
+   ]
+  },
+  {
+   "file": "airwaves.flac",
+   "item": "https://archive.org/details/Red_Library_Air_Industry",
+   "name": "R18-50-Air Hisses in Waves.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "воздух волнами",
+   "used": [
+    "bellows"
+   ]
+  },
+  {
+   "file": "crunch.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_4",
+   "name": "R04-38-Crackling and Crunching.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "хруст",
+   "used": [
+    "pot-coals"
+   ]
+  },
+  {
+   "file": "cup.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "name": "R19-11-Set Cup Down on Table.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "чашку ставят на стол",
+   "used": [
+    "drop",
+    "grip",
+    "pot-coals",
+    "pot-stone",
+    "tongs-down"
+   ]
+  },
+  {
+   "file": "fire945.flac",
+   "item": "https://archive.org/details/aporee_60408_69386",
+   "name": null,
+   "by": "Piotrek Zyla, 1 декабря 2022",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "камин вблизи",
+   "used": [
+    "coal",
+    "coals-near"
+   ]
+  },
+  {
+   "file": "glassbreak.flac",
+   "item": "https://archive.org/details/SSE_Library_GLASS",
+   "name": "GLASCrsh_Small glass breaks_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мелкое стекло бьётся и сыплется",
+   "used": [
+    "crack",
+    "grains"
+   ]
+  },
+  {
+   "file": "glasslab.flac",
+   "item": "https://archive.org/details/aporee_70353_82019",
+   "name": null,
+   "by": "collettivocromocinque, мастерская стекла Элизы Бонифачо, Куорнье",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "работа в мастерской стекла",
+   "used": [
+    "drop",
+    "glass",
+    "pot-stone"
+   ]
+  },
+  {
+   "file": "kamin2.x",
+   "item": "https://archive.org/details/aporee_51595_58876",
+   "name": null,
+   "by": "Hoerma, Нойфен, 2020",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "камин: треск",
+   "used": [
+    "coal",
+    "coals"
+   ]
+  },
+  {
+   "file": "metalstone.wav",
+   "item": "https://archive.org/details/SSE_Library_METAL",
+   "name": "METLCrsh_Heavy metal objets crashing on stone floor;_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "тяжёлый металл на каменном полу",
+   "used": [
+    "tongs-down"
+   ]
+  },
+  {
+   "file": "miscmetal.wav",
+   "item": "https://archive.org/details/SSE_Library_METAL",
+   "name": "METLImpt_Misc metal hitting metal; good tone; bad_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "металл о металл",
+   "used": [
+    "grip",
+    "tongs-down"
+   ]
+  },
+  {
+   "file": "pen.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "name": "R09-64-Pen or Tape Scratches.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "царапанье пера",
+   "used": [
+    "scratch"
+   ]
+  },
+  {
+   "file": "pottery.wav",
+   "item": "https://archive.org/details/SSE_Library_CERAMICS",
+   "name": "CERMCrsh_Pottery fall and breaks; several takes_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "глиняная посуда",
+   "used": [
+    "pot-stone"
+   ]
+  },
+  {
+   "file": "pour1.flac",
+   "item": "https://archive.org/details/Red_Library_Water_2",
+   "name": "R29-25-Pouring Water into Bottles.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "воду льют в бутыли",
+   "used": [
+    "pour",
+    "pour-2"
+   ]
+  },
+  {
+   "file": "roar.flac",
+   "item": "https://archive.org/details/SSE_Library_FIRE",
+   "name": "FIREBurn_Fire burning with rumble; without crackle_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "ровный гул огня",
+   "used": [
+    "draught"
+   ]
+  },
+  {
+   "file": "slide.flac",
+   "item": "https://archive.org/details/SSE_Library_METAL",
+   "name": "METLFric_Sliding metal scrapes_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "металл скользит",
+   "used": [
+    "scrape"
+   ]
+  },
+  {
+   "file": "stone.flac",
+   "item": "https://archive.org/details/SSE_Library_ROCKS",
+   "name": "ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "камень падает на камень",
+   "used": [
+    "crack"
+   ]
+  },
+  {
+   "file": "tarp.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_3",
+   "name": "R24-18-Tent or Tarp Whoosh.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "полотнище набирает и отдаёт воздух",
+   "used": [
+    "bellows"
+   ]
+  },
+  {
+   "file": "tools_stone.flac",
+   "item": "https://archive.org/details/Red_Library_Tools",
+   "name": "R26-21-Metal Hand Tools on Stone.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "железный инструмент по камню",
+   "used": [
+    "tongs-up"
+   ]
+  }
+ ]
+}
