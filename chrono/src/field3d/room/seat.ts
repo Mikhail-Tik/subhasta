@@ -63,10 +63,10 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
   layer.addEventListener('cancel', (e) => e.preventDefault());
   for (const t of ['keydown', 'keyup', 'pointerdown', 'pointermove', 'pointerup', 'wheel']) layer.addEventListener(t, (e) => { if (!(e instanceof KeyboardEvent && e.code.startsWith('Page'))) e.stopPropagation(); });
   host.append(style, b, layer);
-  let door: Promise<WorkDoor> | null = null, work: Work | null = null, busy = false, came: (() => void) | null = null, title = '';
+  let door: Promise<WorkDoor> | null = null, work: Work | null = null, busy = false, turn = 0, came: (() => void) | null = null, title = '';
   const ask = (): Promise<WorkDoor> => (door ??= WORKS[seat.work]!().catch((e: unknown) => { door = null; throw e; }));
   const up = (): void => {
-    work?.hide();
+    turn++; work?.hide();
     host.classList.remove('rm-sitting'); document.documentElement.classList.remove('rm-at-work');
     document.title = title;
     on.up();
@@ -86,14 +86,15 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
   };
   const sit = (): void => {
     if (busy || signal.aborted) return;
-    busy = true; title = document.title;
+    busy = true; title = document.title; const mine = ++turn;
     const when = new Promise<void>((r) => { came = r; });
     on.sit();
     host.classList.add('rm-sitting'); document.documentElement.classList.add('rm-at-work');
     layer.hidden = false; layer.show();
     const opened = work ? when.then(() => { work!.show(); layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' }); }) : ask().then((d) => d.open(layer, { when, up, since: year, on: on.over })).then((w) => { if (signal.aborted) w.leave(); else work = w; });
-    /* the room stands still only when both the work has come in and the eye has sat down: stopped sooner, the eye would never arrive (LAB-8) */
-    Promise.all([opened, when]).then(() => { if (!signal.aborted) setTimeout(() => { if (busy) on.seated(); }, 1300); }, (e: unknown) => {
+    /* the room stands still only when both the work has come in and the eye has sat down: stopped sooner, the eye would never arrive (LAB-8);
+       and only if the viewer has not stood up meanwhile: a slow machine is still fading the work out then (LAB-9) */
+    Promise.all([opened, when]).then(() => { if (!signal.aborted) setTimeout(() => { if (mine === turn) on.seated(); }, 1300); }, (e: unknown) => {
       console.error(e); layer.hidden = true; layer.close(); host.classList.remove('rm-sitting'); document.documentElement.classList.remove('rm-at-work'); busy = false; on.up();
     });
   };
