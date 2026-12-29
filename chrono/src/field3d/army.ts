@@ -37,6 +37,7 @@ import { both, type Cut as Through, cutOf as wayCut, type Goer, openFor, type St
 import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import { marksOf, powderAfter, roadIn } from './shared/worn';
 import { type Falls, Lying, ROOM } from './shared/lying';
+import { SIT } from './shared/sitting';
 import { alone, packFrom, saddleOf, saddles } from './shared/riderless';
 import { type Shade, shadeOf, thickOf, tornOf } from './shared/torn';
 import { EDGE } from './river';
@@ -139,6 +140,8 @@ const SEEN = 40;
 const YARD = {};
 /* how far a unit's men are ever from their places by its centre, m: an attack, a way round (tests/laying.test.ts looks at every battle) */
 export const ASTRAY = 1000;
+/* (ours) L-116: nobody sits down with the enemy nearer than this, m */
+const WAITS_FROM = 400;
 const VOLLEY = 24, SHOT = ROUND, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d);
@@ -178,6 +181,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Строй: три шеренги, фут от груди до спины переднего (1791, с. 7); в колонне к атаке — дивизии по три шеренги, три шага между ними (с. 169); в походной колонне шеренги разомкнуты до трёх футов (с. 129), и солдаты идут не в ногу; между развёрнутыми батальонами 8 туазов (с. 330). Реконструкция: ширина ряда 0,62 м, восемь человек в ряд на походе, вторая линия в 230 м за первой. Офицеры и унтер-офицеры — у своих рот: капитан на правом фланге у первой шеренги, поручики и трое сержантов — в двух шагах за третьей (с. 8–9); одна рота на 120 человек, шпага и шарф — реконструкция. Цвета, которых лист формы не называет (ранец, чепрак, этишкет), — нейтральный тон: реконструкция. Каждое перестроение проходит пешком: человек идёт со своего места на новое, поворачиваясь туда, куда идёт; нога ставится на землю и не скользит.',
   'Живой строй — реконструкция: шеренга гнётся под огнём, хвост колонны растягивается, отбитый батальон отходит толпой, двое из ряда идут к перевязке и возвращаются. Кто именно, когда и сколько — наше допущение.',
   'В лесу строй рвётся: ряды теряют касание локтей, одни уходят вперёд, другие отстают. Командир вестфальского батальона Ф. В. фон Лоссберг о бое в лесу у Утицы, письмо от 9 сентября 1812 г.: «как во всех лесных делах, где каждый хочет командовать, всё сильно перемешалось» («wie bei allen Waldaffairen, wo ein jeder commandiren will, sehr durch einander ging». Loßberg F. W. von. Briefe in die Heimath. Cassel, 1844. S. 178; перевод редакции). На сколько шагов кто отстал — реконструкция.',
+  'Кто часами ждёт приказа в лесу, садится. Лоссберг, там же, S. 178: «несколько часов мы провели там в бездействии, ожидая приказаний, и теряли от ружейных пуль солдат, которые сидели и отдыхали» («Mehrere Stunden brachten wir auch, Befehle erwartend, unthätig darin zu, wo wir manchen Soldaten sitzend und ruhend durch Flintenkugeln verloren»; перевод редакции). Сколько людей сидит и когда кто встаёт — реконструкция.',
   'Проход линий — реконструкция: батальон или эскадрон на месте пропускает своих сквозь строй — ряды на пути отходят за соседей или раздвигаются — и смыкается за ними. Где и когда — следует из путей в записях, кто именно и как — наше допущение.',
   'Волны атаки — реконструкция. Об атаке на флеши источник говорит: головные части французских колонн, поражаемые картечью и огнём егерей, «были опрокинуты в лес несколько раз» (М. И. Богданович. История Отечественной войны 1812 года. Т. 2. СПб., 1859, с. 178). Поэтому батальон первой линии наступающей части идёт вперёд, останавливается под огнём, подаётся назад, откатывается толпой и снова строится на своём месте. Который, когда, сколько раз и на сколько шагов — наше допущение; место и минута записи не меняются.',
   'Следы похода и боя — реконструкция: у каждого своя мера пыли (в холодные месяцы — грязи), выгоревшего сукна и пороховой копоти, у немногих нет кивера или видна повязка; цвета формы — по источнику. О пыли под Смоленском пишет очевидец, художник Х. В. Фабер дю Фор: колонны на дальних холмах поднимали «вихри пыли» (изд. 1895 г., с. 85, перевод редакции). Кто именно и сколько — наше допущение.',
@@ -921,6 +925,19 @@ export class Army {
     for (const q of this.gates.get(part.row) ?? []) { if (q.shut <= sec) from = Math.max(from, q.shut); else to = Math.min(to, q.open); }
     return { from, to };
   }
+  /* L-116: how long a battalion has waited where nobody disturbs it — no enemy within a musket's reach, no attack, nobody let through — and how soon it must be on its feet, s */
+  private waits(a: ArmyUnit, part: Part, k: number, i: number, sec: number): { since: number; till: number } | null {
+    const near = this.nearGrid[this.index.get(a) ?? -1], m = Math.floor(sec / 60) - this.gridFrom, close = (j: number): boolean => (near?.[j] ?? 9999) < WAITS_FROM;
+    if (close(m)) return null;
+    let { from, to } = this.stood(a, part, k, i, sec);
+    for (let j = m - 1; j > m - 14; j--) if (close(j)) { from = Math.max(from, (j + 1 + this.gridFrom) * 60); break; }
+    for (let j = m + 1; j < m + 3; j++) if (close(j)) { to = Math.min(to, (j + this.gridFrom) * 60); break; }
+    const been = (at: number, gone: number): void => { if (gone <= sec) from = Math.max(from, gone); else to = Math.min(to, at); };
+    for (const q of this.waves.get(part) ?? []) been(q.at, q.to);
+    for (const q of this.strikes.get(part) ?? []) been(q.at, q.at + q.out + CLASH + BACK_FOR + 5);
+    const since = Math.min(3000, sec - from), till = Math.min(3000, to - 10 - sec);
+    return since > SIT.first && till > 0 ? { since, till } : null;
+  }
   /* from when to when a part stands at a record */
   private stays(p: Plan, w: Way | undefined, i: number): { from: number; to: number } {
     const r = p.recs[i]!, came = p.legs[i - 1], next = p.legs[i], f = next ? next.stages.findIndex((q) => q !== 'wait') : -1;
@@ -1408,6 +1425,8 @@ export class Army {
       if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
       if (((part.kind === 'horse' || part.kind === 'team') && pose.gait === 'halt' || (part.kind === 'gun' || part.kind === 'crew') && pose.gait !== 'march') && !pose.formTo && !pose.gate && !pose.bout && !under && !now) pose.stood = this.stood(a, part, k, k0 + 1, sec);
       this.shade(part, pose, sec);
+      /* L-116: a battalion that waits in a wood sits down */
+      if (part.kind === 'foot' && pose.gait === 'order' && !engaged && !pose.formTo && !pose.gate && !pose.scatter && !under && !now && pose.wood && Math.min(...pose.wood) > 0.5) { const q = this.waits(a, part, k, k0 + 1, sec); if (q) pose.sits = q; }
       return { pose, engaged, ...(home ? { home } : {}) };
     });
   }
