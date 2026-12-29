@@ -416,7 +416,7 @@ export class Free {
   }
   tags(on: (p: T.Vector3) => [number, number]): void {
     const g = this.glass, at = this.at(), near = this.walk.atTable();
-    this.words.left(near && g.put > 0 && !['write', 'known', 'ion'].includes(this.stage) && this.stood === 'stone' && this.right !== 'glass' && this.tip === 0 ? on(at.clone().add(V(-.02, -.012, .0))) : null, '', g.order.map((k) => k === 'iron' ? 'гвоздь' : `раствор ${OF[k].says}, ${grams(g.in[k]!)}`).join(' + '));
+    this.words.left(near && g.put > 0 && !['write', 'known', 'ion'].includes(this.stage) && this.stood === 'stone' && this.right !== 'glass' && this.tip === 0 ? on(at.clone().add(V(-.02, -.012, .0))) : null, '', g.order.map((k) => k === 'iron' ? 'гвоздь' : `раствор ${OF[k].says}, ${grams(g.in[k]!)}`).join('<br>+ ') /* one under the other: short enough to stay off the coals */);
     const still = this.stood === 'pan' && this.weighed > 3.2; this.words.right(near && still ? on(this.pivot.clone().add(V(0, .05, 0))) : null, 'в стакане', grams(g.mass)); this.words.pot(null);
   }
   sums(): string[] {
