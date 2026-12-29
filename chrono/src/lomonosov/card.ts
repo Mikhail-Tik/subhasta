@@ -132,12 +132,13 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
   act.keys.addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) next(); }, { signal });
   const foot = add('div', 'lm-foot'); foot.append(line, keys);
   host.append(style, box);
+  let opening = 0;
   const set = (e: HTMLElement, at: [number, number] | null, html: string, dy = '.35em'): void => {
     e.style.opacity = at && html ? '1' : '0';
     if (!at || !html) return;
     if (e.dataset.t !== html) { e.dataset.t = html; e.innerHTML = html; }
-    /* never down into the line at the foot, never off the side */
-    const w = e.offsetWidth / 2 + 12, y = Math.min(at[1], innerHeight * .885 - e.offsetHeight * 1.4), x = Math.max(w, Math.min(innerWidth - w, at[0]));
+    /* never down into the line at the foot, never up into the words in the corners, never off the side */
+    const w = e.offsetWidth / 2 + 12, y = Math.max(about.offsetTop + about.offsetHeight + (dy[0] === '-' ? e.offsetHeight * 1.6 : 0), Math.min(at[1], innerHeight * .885 - e.offsetHeight * 1.4)), x = Math.max(w, Math.min(innerWidth - w, at[0]));
     e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${dy})`;
   };
   const ask = add('div', 'lm-ask'); foot.prepend(ask);
@@ -150,7 +151,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     say(s: string): void { if (s === story) return; story = s; if (fact < 0) show(s); },
     left: (at: [number, number] | null, small = '', big = '') => set(left, at, at ? `<small>${small}</small>${big}` : ''),
     right: (at: [number, number] | null, small = '', big = '') => set(right, at, at ? `<small>${small}</small>${big}` : ''),
-    pot: (at: [number, number] | null, small = '', big = '') => set(pot, at, at ? `<small>${small}</small>${big}` : ''),
+    pot: (at: [number, number] | null, small = '', big = '') => { if (performance.now() < opening) at = null; set(pot, at, at ? `<small>${small}</small>${big}` : ''); },
     name: (at: [number, number] | null, what = '', act = '') => set(name, at, at ? `${what}${act ? ` <b>${act}</b>` : ''}` : '', '-2.1em'),
     /** the ring of light round the thing to take first */
     ring(at: [number, number] | null): void { ring.style.opacity = at ? '1' : '0'; if (at) ring.style.transform = `translate(${at[0].toFixed(1)}px,${at[1].toFixed(1)}px)`; },
@@ -162,7 +163,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
       back.style.transform = `translate(${Math.max(w, Math.min(innerWidth - w, x)).toFixed(1)}px,${Math.max(innerHeight * .12, Math.min(innerHeight * .78, y)).toFixed(1)}px) translate(-50%,-50%)`;
     },
     /** the opening words: the year, the place, who one is; then they go */
-    open(): void { open.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 4600, easing: 'ease-in-out' }); },
+    open(): void { opening = performance.now() + 4200; open.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 4600, easing: 'ease-in-out' }); },
     quiet(): void { keys.style.opacity = '0'; },
     remove(): void { clearTimeout(timer); box.remove(); style.remove(); },
   };

@@ -42,7 +42,9 @@ export class Walk {
   look(dx: number, dy: number): void { this.face = null; this.yaw -= dx; this.pitch = Math.max(-1.12, Math.min(.72, this.pitch - dy)); }
   glance(x: number, y: number): void { this.tx = x; this.ty = y; }
   /** the head goes to it by itself, as far as `k`, and back with `lean(-1)` */
-  heed(at: T.Vector3, k: number): void { this.aim.copy(at); this.nearTo = Math.max(this.nearTo, k); }
+  heed(at: T.Vector3, k: number, stop = .40): void { this.aim.copy(at); this.stop = stop; this.nearTo = Math.max(this.nearTo, k); }
+  /** how near the eyes come to what is looked at */
+  private stop = .40;
   lean(d: number): void { this.nearTo = Math.max(0, Math.min(1, this.nearTo + d)); }
   get leaning(): number { return this.near; }
   get going(): boolean { return this.goal !== null; }
@@ -128,7 +130,7 @@ export class Walk {
     camera.rotation.set(pitch + s * .035 * Math.cos(s * 9), yaw - s * .018, s * .006 * Math.sin(s * 14), 'YXZ');
     camera.position.y += s * .008; camera.position.z += s * .02;
     if (this.near > .001) {
-      const d = this.aim.clone().sub(this.eye), l = d.length(), go = Math.max(0, l - .40) * this.near;
+      const d = this.aim.clone().sub(this.eye), l = d.length(), go = Math.max(0, l - this.stop) * this.near;
       camera.position.addScaledVector(d.normalize(), go);
       const m = new T.Matrix4().lookAt(camera.position, this.aim, camera.up);
       camera.quaternion.slerp(new T.Quaternion().setFromRotationMatrix(m), this.near * .8);

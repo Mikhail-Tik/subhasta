@@ -113,6 +113,9 @@ export const AIR = /* glsl */ `
 uniform highp sampler3D airA, airB;
 uniform vec3 airLoA, airLoB, airNA, airNB;
 uniform vec2 airStep;
+/* a light held to one thing for a while: where, and how strong */
+uniform vec4 lamp;
+vec3 lampAt(vec3 p) { vec3 d = p - lamp.xyz; return vec3(1., .90, .76) * lamp.w * exp(-dot(d, d) * 34.); }
 vec4 side(highp sampler3D t, vec3 g, vec3 n, float k) { return texture(t, vec3((g.xy + .5) / n.xy, (clamp(g.z, 0., n.z - 1.) + .5 + k * n.z) / (n.z * 6.))); }
 vec4 six(highp sampler3D t, vec3 g, vec3 size, vec3 n) {
   g = clamp(g, vec3(0.), size - 1.);
@@ -124,7 +127,9 @@ vec4 airAt(vec3 p, vec3 n) {
   vec3 e = min(a, airNA - 1. - a);
   float fine = smoothstep(-.4, 1.2, min(e.x, min(e.y, e.z)));
   vec4 c = six(airB, b, airNB, n);
-  return fine > 0. ? mix(c, six(airA, a, airNA, n), fine) : c;
+  if (fine > 0.) c = mix(c, six(airA, a, airNA, n), fine);
+  c.rgb += lampAt(p) * (.35 + .65 * max(0., n.y));
+  return c;
 }
 `;
 
@@ -233,8 +238,32 @@ void main() {
   { float l = dot(d, vec3(.33)); d = mix(l * vec3(.985, 1.0, 1.015), d, smoothstep(.10, .34, l) * .6); }
   #endif
   vec3 light = d * d * ${RANGE.day.toFixed(1)} * s.x * s.y + f;
+  #ifdef PEOPLED
+  light += lampAt(vP) * max(0., n.y) * s.x;
+  #endif
   float r = texture2D(rough, vUv2).r;
   float fine = tooth(vL);
+  #ifdef PEOPLED
+  /* close to the hearth the map has a point to several millimetres: pits, chips and hair cracks of the stone, dents and scale of the iron are reckoned here */
+  { float near = 1. - smoothstep(1.1, 2.6, distance(cameraPosition, vP));
+    bool iron = metal > .5 || vG < .5;
+    if (near > 0. && (iron || vG > 4.5 && vG < 5.5)) {
+      vec3 w = vP + .004 * vec3(n3(vP * 31.), n3(vP * 37. + 4.), n3(vP * 29. + 8.));
+      float lump = n3(w * 26.) - .5, mid = (n3(w * 84. + 2.) - .5) * shown(w * 84.), small = (n3(w * 240. + 5.) - .5) * shown(w * 240.);
+      if (iron) { fine += near * (lump * .34 + mid * .50 + small * .44); base = mix(base, base * vec3(1.25, .86, .62), near * .7 * smoothstep(.05, .28, mid + lump * .5)); }
+      else {
+        float crack = (1. - smoothstep(.0, .035, abs(n3(w * 13. + 3.) - .5))) * smoothstep(.52, .70, n3(w * 7.)) * shown(w * 84.), pit = smoothstep(.13, .20, n3(w * 260. + 9.) - .5) * smoothstep(-.10, .22, mid) * shown(w * 260.);
+        float grit = (e3(vP * 620.) - .5) * shown(vP * 620.);
+        /* the smears of the map give way to grains with an edge: dark ones, pale ones, and soot lying in the hollows */
+        base = mix(base, texture2D(colour, vUv2, 3.).rgb, .62 * near);
+        float g1 = n3(vP * 390. + 11.), g2 = n3(vP * 460. + 23.), g3 = n3(vP * 170. + 31.), sharp = near * shown(vP * 390.);
+        base *= 1. - sharp * (.34 * smoothstep(.60, .68, g1) - .42 * smoothstep(.63, .70, g2)) - near * .26 * smoothstep(.70, .75, g3);
+        base *= 1. + near * (.55 * (n3(w * 9. + 1.) - .5) + .30 * lump);
+        fine += near * (lump * .20 + mid * .34 + small * .50 + grit * .60 - crack * .34 - pit * .42);
+        r += near * .10 * mid;
+      }
+    } }
+  #endif
   #ifdef HALL
   /* the floor: square clay flags laid in sand, no two alike, worn and swept with ash */
   if (vP.y < .02 && n.y > .8) {
@@ -495,10 +524,11 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
   const time = { value: 0 }, flicker = { value: 1 }, pixel = { value: new T.Vector2(1, 1) }, wide = { value: .0006 }, blow = { value: 0 };
   const probe = { value: b.probe }, coal = { value: coals };
   const balls = { value: Array.from({ length: SHADES }, () => new T.Vector4(0, 0, 0, 0)) };
+  const lamp = { value: new T.Vector4() };
   const [A, B] = b.air as [Air, Air];
   const air = {
     airA: { value: A.map }, airB: { value: B.map }, airLoA: { value: A.lo }, airLoB: { value: B.lo }, airNA: { value: A.n }, airNB: { value: B.n },
-    airStep: { value: new T.Vector2(A.step, B.step) },
+    airStep: { value: new T.Vector2(A.step, B.step) }, lamp,
   };
   const all = { value: SHADES };
   /** of all the balls only those that can reach a piece of the room are asked about there */
@@ -572,5 +602,5 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     m.frustumCulled = false;
     return { mesh: m, u };
   }
-  return { material, reach, depth, live, heap, air, blow, mirror, disc, look, time, flicker, pixel, wide, balls };
+  return { material, reach, depth, live, heap, air, lamp, blow, mirror, disc, look, time, flicker, pixel, wide, balls };
 }

@@ -157,7 +157,7 @@ export class Smelt {
     const w = this.walk, by = w.atTable(), y = V(side * .16, by ? .34 : .55, by ? .92 : .83).normalize(), up = V(-side * .15, 1, 0); up.addScaledVector(y, -up.dot(y)).normalize();
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z)); out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
-    if (by) out.at.copy(V(side * .285, 0, -.215)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .050, w.body.y));
+    if (by) out.at.copy(V(side * .345, 0, -.300)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .050, w.body.y));
     else out.at.copy(V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, w.eye.y - .74, w.body.y));
     out.at.y += .010 * Math.sin(this.time * 1.35 + side);
   }
@@ -261,7 +261,7 @@ export class Smelt {
       const d = it(); if (!d || d.at === 'hand' || this.pot || this.bit || !(bare() || tongs())) return null;
       const hot = d.glass.heat > 62; return [d.glass.heat > 420 ? 'капля стекла' : called(d), d.size < .999 && hot ? '' : tongs() || d.at === 'coals' || hot || fires(d) ? 'взять щипцами' : 'взять'];
     }, act: () => { const d = it(); if (d) this.takeDrop(d, !(tongs() || d.at === 'coals' || d.glass.heat > 62 || fires(d))); } }); }
-    add({ id: 'mosaic', r: .10, at: () => MOSAIC.clone().add(V(0, .012, 0)), say: () => this.bit ? ['мозаика', this.bit.glass.heat > 120 ? 'капля ещё горяча' : 'вставить своё стекло'] : this.right === null ? ['мозаика', m.done ? '' : `не хватает ${m.set.length === 2 ? 'одного лепестка' : m.set.length === 1 ? 'двух лепестков' : 'трёх лепестков'}`] : null, act: () => { if (this.bit && this.bit.glass.heat <= 120) this.setDrop(this.bit, 'set'); } });
+    add({ id: 'mosaic', r: .10, at: () => MOSAIC.clone().add(V(0, .012, 0)), say: () => this.shine > 0 ? null : this.bit ? ['мозаика', this.bit.glass.heat > 120 ? 'капля ещё горяча' : 'вставить своё стекло'] : this.right === null ? ['мозаика', m.done ? '' : `не хватает ${m.set.length === 2 ? 'одного лепестка' : m.set.length === 1 ? 'двух лепестков' : 'трёх лепестков'}`] : null, act: () => { if (this.bit && this.bit.glass.heat <= 120) this.setDrop(this.bit, 'set'); } });
     add({ id: 'tongs', r: .055, at: () => TONGS_AT.tip.clone().addScaledVector(TONGS_AT.back, .22), say: () => this.right === 'tongs' ? this.pot || this.bit ? null : ['', 'положить щипцы'] : bare() ? ['щипцы', 'взять'] : null, act: () => { if (this.right === 'tongs') this.free(() => undefined); else this.tongs(() => undefined); } });
     const see = (id: string, at: T.Vector3, r: number, what: string, line: string): void => add({ id, r, far: true, at: () => at, say: () => this.right && this.right !== 'bellows' ? null : [what, 'рассмотреть'], act: () => this.say(line, 5) });
     see('frit', BOWL.clone().add(V(0, .02, 0)), .05, 'белая фритта', 'Стекло из белого песка и поташа, истолчённое в порошок. Цвет ему даёт щепоть соединения металла.');
@@ -340,6 +340,9 @@ export class Smelt {
     if (this.right !== 'lye' && this.right !== 'spirit') this.thread.mesh.visible = false;
     /* the head stays over the drop while it turns from fire to glass, and comes back by itself */
     if (this.stare > 0) { const d = m.drops[m.drops.length - 1]; if (d && d.at === 'slab' && d.glass.heat > 120) this.stare = 2.4; this.stare -= dt; if (this.stare <= 0) w.lean(-1); }
+    /* the end: the eyes go down to the mosaic, and light falls on the three pieces the viewer has made */
+    if (this.shine > 0) { this.shine -= dt; this.walk.heed(MOSAIC.clone().add(V(.02, .012, 0)), 1, .27); if (this.shine <= 0) this.walk.lean(-.35); }
+    { const u = this.f.lamp.value, to = this.told ? 1.5 : 0; u.set(MOSAIC.x, MOSAIC.y + .05, MOSAIC.z, u.w + (to - u.w) * (1 - Math.exp(-dt * 1.1))); }
     this.wr.most = this.wl.most = 1.8; this.wr.step(dt); this.wl.step(dt);
     this.arms(dt); this.place(); this.grains.step(dt, (x, _z, y) => (y > TOP - .02 && x > 2.56 ? TOP : 0)); this.story(dt);
   }
@@ -401,7 +404,7 @@ export class Smelt {
     w.pull.lerp(V(w.pull.x * .306 + l.x, Math.min(0, l.y) * .4, w.pull.z * .306 + l.z).clampLength(0, .34), 1 - Math.exp(-dt * 6));
   }
   private readonly ball = (i: number, p: T.Vector3 | null, r = 0): void => { this.f.balls.value[i]!.set(p?.x ?? 0, p?.y ?? 0, p?.z ?? 0, p ? r : 0); };
-  private shut = 0; private wide = 0; private headed = 0;
+  private shut = 0; private wide = 0; private headed = 0; private shine = 0;
   private place(): void {
     const th = this.things, m = this.melt, set = (g: T.Group, x: T.Matrix4): void => { g.matrix.copy(x); g.matrixWorldNeedsUpdate = true; };
     if (this.right === 'tongs') this.R.held('tongs', this.tongsM).multiply(TONGS_FIT);
@@ -447,7 +450,7 @@ export class Smelt {
     const m = this.melt, w = this.words, b = m.beakers[0]!, hot = m.pots.find((p) => p.at === 'coals'), last = m.drops[m.drops.length - 1], ask = m.pair && m.answer !== 'oxygen';
     this.lookFor -= dt; this.replied = Math.max(0, this.replied - dt);
     if (ask !== this.asking && (ask ? this.stare <= 0 : true)) { this.asking = ask; w.choose(ask ? ANSWERS.map(([a, text]) => [text, () => { m.choose(a); this.replied = a === 'oxygen' ? 12 : 6; }] as const) : []); }
-    if (m.done && !this.told && !ask) { this.told = true; w.choose([['Дальше: стол у окна, осень 1756 года', this.on]]); }
+    if (m.done && !this.told && !ask) { this.told = true; this.shine = 9; this.free(() => undefined); w.choose([['Дальше: стол у окна, осень 1756 года', this.on]]); }
     if (this.lookFor > 0) { w.say(this.lookLine); return; }
     if (m.lost > 0) { w.say('Жар слишком силён: капля растеклась и ушла в угли. Отлейте другую.'); return; }
     if (this.replied > 0 && m.answer) { w.say(REPLY[m.answer]); return; }
@@ -472,7 +475,8 @@ export class Smelt {
   /** what the coals say of their heat, as one who works with them would */
   tags(on: (p: T.Vector3) => [number, number]): void {
     const h = this.melt.forge.heat, near = this.walk.atTable() && (this.right === 'bellows' || this.melt.pots.some((p) => p.at === 'coals'));
-    this.words.pot(near ? on(COALS.clone().add(V(.04, .13, -.02))) : null, 'жар', h < 820 ? 'тёмно-красный' : h < 940 ? 'вишнёвый' : h < 1060 ? 'оранжевый' : h < 1160 ? 'жёлтый' : 'почти белый');
+    const at = on(COALS.clone().add(V(.04, .13, -.02))), seen = near && at[0] > innerWidth * .04 && at[0] < innerWidth * .97 && at[1] > innerHeight * .02;
+    this.words.pot(seen ? at : null, 'жар', h < 820 ? 'тёмно-красный' : h < 940 ? 'вишнёвый' : h < 1060 ? 'оранжевый' : h < 1160 ? 'жёлтый' : 'почти белый');
   }
   /** the sums of what the viewer has done, for whoever asks (key I) */
   sums(): string[] {
