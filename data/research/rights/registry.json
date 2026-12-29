@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 378,
-  "open": 378,
+  "pictures": 379,
+  "open": 379,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -690,6 +690,22 @@
    "w": 1024,
    "h": 1024,
    "kb": 18,
+   "status": "open"
+  },
+  {
+   "key": "ladder-haze-lomonosov",
+   "file": "chrono/src/ui/styles/ladder-haze-lomonosov.webp",
+   "used": [
+    "chrono/src/ui/styles/descent.css (ChronoGlobe, лестница спуска, полоса A)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of the scene «Химическая лаборатория Ломоносова» drawn by ChronoGlobe, blurred (no outside picture in it)",
+   "title": "Лестница спуска «Лаборатория Ломоносова»: двор с 26 м, размытый, в облаке перехода на ступень «Васильевский остров»",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 540,
+   "kb": 2,
    "status": "open"
   },
   {

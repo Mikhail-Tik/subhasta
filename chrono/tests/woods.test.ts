@@ -36,7 +36,8 @@ describe('men among trees', () => {
   it('of those who stood inside a trunk not one in twenty is left', () => {
     const w = stand(), q = [0, 0]; let was = 0, now = 0;
     for (let s = 0; s < 40000; s++) { const x = (h(s, 2) - 0.5) * 120, z = (h(s, 3) - 0.5) * 120; if (inside(x, z)) was++; w.round(x, z, h(s, 1) * 6.28, false, q); if (inside(q[0]!, q[1]!)) now++; }
-    expect(was).toBeGreaterThan(300); expect(now).toBeLessThan(was / 20); expect(w.spilt).toBeLessThan(20);
+    /* the trunks of a wood are thinner since L-106: fewer stood inside them to begin with */
+    expect(was).toBeGreaterThan(200); expect(now).toBeLessThan(was / 20); expect(w.spilt).toBeLessThan(20);
     w.dispose();
   });
   it('a file on the march bends round the trunk and is straight again: nobody is thrown aside, neighbours keep their order', () => {

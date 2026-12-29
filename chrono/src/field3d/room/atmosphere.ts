@@ -23,11 +23,12 @@ export function buildSky() {
   const uniforms = {
     uTop: { value: new THREE.Color(0x5d7fa6) }, uHorizon: { value: new THREE.Color(0xc9d2d8) }, uAnti: { value: new THREE.Color(0xc9d2d8) }, uGround: { value: new THREE.Color(0x6a655e) },
     uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunColor: { value: new THREE.Color(0xfff1dc) }, uTime: clock, uCover: { value: FAIR }, uBurn: burn,
+    uFog: { value: new THREE.Color(0x9aa9b4) }, uFogOn: { value: 0 },
   };
   const material = new THREE.ShaderMaterial({
     uniforms, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w; }',
-    fragmentShader: `uniform vec3 uTop, uHorizon, uAnti, uGround, uSun, uSunColor; uniform float uTime, uCover; uniform vec4 uBurn; varying vec3 vDir;
+    fragmentShader: `uniform vec3 uTop, uHorizon, uAnti, uGround, uSun, uSunColor, uFog; uniform float uTime, uCover, uFogOn; uniform vec4 uBurn; varying vec3 vDir;
       ${CLOUDS_GLSL}
       void main(){
         vec3 d = normalize(vDir); float h = d.y;
@@ -49,9 +50,15 @@ export function buildSky() {
           float off = acos(clamp(dot(normalize(d.xz + 1e-5), uBurn.xy), -1., 1.)) / uBurn.z, lobe = exp(-.5 * off * off), up2 = max(h, 0.);
           c += vec3(1., .27, .055) * uBurn.w * (lobe * (.27 * exp(-up2 * 9.) + .075 * exp(-up2 * 2.6)) + cl.x * (.3 + .7 * lobe) * .15 * exp(-up2 * 2.2));
         }
+        /* the low sky goes into the air's own haze, the colour the far ground is fogged to: where the ground ends the two meet with no
+           line, and the haze thins upwards over a few degrees (a grey band with a hard top was the ground's edge against the sky) — below */
         gl_FragColor = vec4(c, 1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
+        /* mixed where three mixes the scene's own fog (after the tone and the colour space), so at the line the two are one colour */
+        /* the sun's own glow, the afterglow band once it is under, and a burning city's glare keep their low sky */
+        float keep = smoothstep(.96, .999, s) + .6 * gone + min(1., uBurn.w * 3.);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, uFog, uFogOn * (1. - smoothstep(-.01, .12, h)) * (1. - min(1., keep)));
       }`,
   });
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(850, 32, 16), material);
@@ -65,6 +72,8 @@ export function buildSky() {
       uniforms.uAnti.value.copy(anti);
       uniforms.uTop.value.copy(top); uniforms.uHorizon.value.copy(horizon); uniforms.uGround.value.copy(ground); uniforms.uSun.value.copy(sun);
     },
+    /** the air's haze the far ground is fogged to, and how far the low sky goes into it (0: not at all) */
+    haze(fog: THREE.Color, on: number) { uniforms.uFog.value.copy(fog).convertLinearToSRGB(); uniforms.uFogOn.value = on; },
     /** the share of the sky under cloud (weather.ts) */
     cover(k: number) { uniforms.uCover.value = k; },
     follow(camera: THREE.Camera) { mesh.position.copy(camera.position); },

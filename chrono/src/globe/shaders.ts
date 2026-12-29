@@ -19,6 +19,7 @@ precision highp float;
 uniform sampler2D map, shade;
 uniform vec2 texel;           /* a pixel of the relief's picture, in its uv */
 uniform float spread;         /* the step of the water's and the rivers' look-round, in those pixels: 2.2 at 4096 px the earth, as many 4k pixels at any level */
+uniform float coastK;         /* the lit coast's strength: 1, less on the deep level over a town, where a pixel is some 80 m and the rim was a pale band */
 uniform vec4 rect;            /* where this piece lies on the whole earth: u0, v0, u1, v1 */
 uniform vec4 mapRect, shadeWorld, shadeTex;
 uniform vec2 shadeStep;      /* a pixel of the hillshade's own level in the earth's uv: (1/4096, 1/2048) for levels 0–1, finer below */
@@ -91,7 +92,7 @@ void main(){
   vec3 sea = mix(vec3(.012, .022, .040), vec3(.03, .05, .085), sr);
   vec3 col = mix(land, sea, water);
   float coast = smoothstep(.36, .5, wa) * (1.0 - smoothstep(.5, .78, wa));
-  col += vec3(.10, .14, .19) * coast;
+  col += vec3(.10, .14, .19) * coast * coastK;
   gl_FragColor = vec4(col, water);
 }`;
 

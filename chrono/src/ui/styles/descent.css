@@ -91,3 +91,39 @@
 /* on a ladder the rail says where and when one is: the scene's own card on its haze and its own head (the room's date, 1752 under a
    ladder of 1756) step back on the ladder only; the scene opened by its own door keeps both */
 :root.cg-spusk-on .rm-haze-card,:root.cg-spusk-on .rm-head{opacity:0!important;pointer-events:none!important;transition:opacity .4s}
+/* in the laboratory the scales stand where the rail's panel would: its stops fold to their dots at the very edge, and the names open under
+   the pointer or the keyboard's focus (LAB-6) */
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds{left:1.2rem;top:50%}
+:root:has(.cg-lab-host) .cg-ds-float.cg-ds-in-scene .cg-ds-rail{gap:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .3s}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-stop{padding:.8rem 0;gap:0;white-space:nowrap}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-stop > :not(.cg-ds-dot){max-width:0;overflow:hidden;opacity:0;transition:opacity .3s}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-rail:is(:hover,:has(:focus-visible)){background:rgba(7,9,13,.72)}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-rail:is(:hover,:has(:focus-visible)) .cg-ds-stop{gap:.9rem}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-rail:is(:hover,:has(:focus-visible)) .cg-ds-stop > :not(.cg-ds-dot){max-width:24rem;opacity:1}
+/* inside the scene on a ladder the rail alone stands: the scene's own bar, its quest, its first hint and the gold points of things to
+   take, and the seat at the table (the rung below takes one there), are its own interface, for when one walks it (they come back the moment the scene is opened by its own door) */
+:root.cg-spusk-on.cg-spusk-man :is(.rm-bar,.rm-quest,.rm-coach,.rm-hint,.rm-marks,.rm-seat){opacity:0!important;pointer-events:none!important;transition:opacity .4s}
+/* the haze of the way into the yard on its ladder is not empty: the yard itself, blurred as through falling snow (a still of the
+   scene's own picture from the rung's point, blurred once from a frame of it, 29 Dec), shows its snow and its roofs before they come */
+:root[data-ladder="lomonosov-lab-1752"].cg-spusk-on .rm-haze::before{content:'';position:absolute;inset:0;background:url(./ladder-haze-lomonosov.webp) center/cover;
+  opacity:1;transition:opacity 1.4s ease}
+/* once the scene has drawn its own first picture the still steps back, so the two never lie one over the other */
+:root[data-ladder="lomonosov-lab-1752"].cg-spusk-on .rm-host > canvas[data-frame] ~ .rm-haze::before{opacity:0}
+/* the page's own cloud on the way down into the yard on its ladder (it stands until the scene's first picture: on a slow machine
+   many seconds) has the yard itself under its drifting grain, blurred as through falling snow */
+:root[data-ladder="lomonosov-lab-1752"].cg-spusk-man .cg-cloud{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.006' numOctaves='5' seed='31'/%3E%3CfeColorMatrix values='0 0 0 0 0.66 0 0 0 0 0.62 0 0 0 0 0.58 0 0 0 2.1 -0.65'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") center/cover,url(./ladder-haze-lomonosov.webp) center/cover!important}
+/* inside a scene on a ladder the globe is not the view: its names do not stand over the cloud of the way down */
+:root.cg-spusk-on.cg-spusk-man .cg-labels{opacity:0!important;pointer-events:none!important}
+/* in the man's eyes the words stand over the sky and the smoke: under them the same soft dark panel as under the rail and under the
+   story's own line, behind the words, the hint and the way out together (the coordinator's look, 29 Dec) */
+:root.cg-spusk-man .cg-ds{isolation:isolate}
+:root.cg-spusk-man .cg-ds::after{content:'';grid-column:2;grid-row:1 / span 3;align-self:stretch;justify-self:stretch;z-index:-1;margin:-1.05rem -1.3rem -.9rem -1.3rem;border-radius:.7rem;
+  background:rgba(7,9,13,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 .4rem 1.6rem rgba(7,9,13,.22);pointer-events:none}
+.cg-ds-float.cg-ds-in-scene .cg-ds::after{content:none}
+/* the words, the hint and the way out in their own rows: the panel under them takes the same rows, and an item placed by row is not
+   pushed below one placed by row */
+.cg-ds-words{grid-row:1}
+.cg-ds-hint{grid-row:2}
+.cg-ds-out{grid-row:3}
+/* in the man's eyes the words have their own panel: the dusk along the left edge only softens, so the battery does not sink in it */
+:root.cg-spusk-man .cg-spusk-ground .cg-ds-dusk,:root.cg-spusk-man.cg-spusk-ground .cg-ds-dusk{opacity:.32}
