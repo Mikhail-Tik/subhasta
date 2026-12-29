@@ -87,3 +87,26 @@ describe('on the field of Borodino', () => {
     army.update(30_000, O); army.update(54_000, O); army.update(46_830, O); expect(told()).toBe(one);
   });
 });
+
+describe('in every battle', () => {
+  it('a battery looks over every body it can reach, though it asks only for the units near it (army.ts ASTRAY)', { timeout: 60000 }, () => {
+    const ix = loadEra(era1812), k = 6371008.8 * Math.PI / 180, far = new THREE.Vector3(1e6, 0, 0); let looked = 0;
+    for (const b of ix.battles.values()) {
+      if (!b.units.length) continue;
+      const ground = { toLocal: (lat: number, lng: number) => ({ x: (lng - b.centre.lng) * k * Math.cos(b.centre.lat * Math.PI / 180), z: (b.centre.lat - lat) * k }), heightAt: () => 0 } as unknown as Ground;
+      const crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16);
+      const army = new Army(b, ground, crowd, ix, 1), q = army as unknown as { gridFrom: number; gridTo: number; marks(j: number, x: number, z: number): Mark[] };
+      for (let i = 1; i < 24; i++) {
+        const j = Math.round((q.gridFrom + ((q.gridTo - q.gridFrom) * i) / 24) * 1.5);
+        army.update(j * 40, far);
+        const parts = army.units.flatMap((a) => a.parts).map((p) => ({ p, pose: crowd.pose(p.row) })), bodies = parts.filter(({ p, pose }) => p.kind !== 'crew' && p.kind !== 'team' && pose.alive > 0);
+        for (const g of parts) {
+          if (g.p.kind !== 'gun') continue;
+          const seen = new Set(q.marks(j, g.pose.x, g.pose.z).map((m) => m.id));
+          for (const o of bodies) if (Math.hypot(o.pose.x - g.pose.x, o.pose.z - g.pose.z) < LAY.far) { looked++; if (!seen.has(o.p.row)) throw new Error(`${b.id}: ${o.p.row} is not seen at ${j * 40} s`); }
+        }
+      }
+    }
+    expect(looked).toBeGreaterThan(20_000);
+  });
+});
