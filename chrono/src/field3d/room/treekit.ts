@@ -296,7 +296,7 @@ function broadleaf(k: TreeKit, r: () => number, s: Season, o: {
 }) {
   const lean = o.lean ?? 0.04;
   const top: V3 = [lean * o.trunk, o.trunk, 0];
-  k.limb([0, 0, 0], top, o.radius, o.radius * 0.8, o.bark, 8);
+  k.limb([0, 0, 0], top, o.radius, o.radius * 0.8, o.bark, 10);
   if (s === 'bare') {
     const [cy, rx, ry] = o.crown;
     bareTree(k, r, { from: top, radius: o.radius * 0.8, bark: o.bark, twig: o.bark, limbs: o.limbs * 3, first: o.trunk * 0.94, rise: o.rise * 0.8, bend: o.lift * 0.9, crown: [cy, rx, ry] });
@@ -419,8 +419,8 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
     }
     case 'pine': {
       /* the Scots pine: a tall bare trunk, grey below, foxy-red above; loose flattened tiers of needles at the top */
-      k.limb([0, 0, 0], [0, 7, 0], 0.38, 0.3, 0x5d5046, 7);
-      k.limb([0, 7, 0], [0.4, 19.5, 0.2], 0.3, 0.09, 0xa0623a, 7);
+      k.limb([0, 0, 0], [0, 7, 0], 0.38, 0.3, 0x5d5046, 10);
+      k.limb([0, 7, 0], [0.4, 19.5, 0.2], 0.3, 0.09, 0xa0623a, 10);
       const tips: V3[] = [];
       for (let i = 0; i < 6; i++) {
         const y = 11 + i * 1.5, a = i * 2.4 + r();
@@ -431,7 +431,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       break;
     }
     case 'spruce': {
-      k.limb([0, 0, 0], [0, 21.5, 0], 0.32, 0.05, 0x4a3d33, 6);
+      k.limb([0, 0, 0], [0, 21.5, 0], 0.32, 0.05, 0x4a3d33, 10);
       for (let i = 0; i < 11; i++) {
         const f = i / 11, y = 0.9 + f * 18.4, rr = 3.5 * (1 - f) ** 0.9 + 0.5;
         k.tier(y, rr * (0.92 + 0.16 * r()), 4.2 - f * 1.6, i < 3 ? 0x25392a : summer, 12, i * 0.7);
