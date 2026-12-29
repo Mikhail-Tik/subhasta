@@ -353,17 +353,18 @@ export function traveller(world:THREE.Group) {
     edge.fromBufferAttribute(flat,i);
     if(i>=clothSize){
       const k=Math.sign(edge.x);
-      covered.setXYZ(i,.056*k+.61*(edge.x-.18*k),-.029-.38*edge.y,.092+.52*(edge.z+.033));
+      covered.setXYZ(i,.057*k+.56*(edge.x-.18*k),.013-.38*edge.y,.112+.52*(edge.z+.033));
       continue;
     }
     const v=weft[i]!,u=warp[i]!,a=(u*2-1)*(2.47+.31*smooth(0,.23,v));
     const yoke=smooth(0,.206,v),fold=(.011*sin(46*u-3*v)+.008*cos(79*u+sin(11*v)))*(.32+.68*yoke);
     const front=smooth(.38,1,Math.abs(u-.5)*2);
-    const width=.086+.11*yoke+.029*v;
-    const tuck=front*.017+.012*sin(Math.PI*u);
+    const width=.087+.106*yoke+.026*v;
+    const tuck=front*.014+.011*sin(Math.PI*u);
+    const shoulder=.022*sin(a)**2+.037*front;
     covered.setXYZ(i,(width+fold)*sin(a),
-      .043-tuck-.071*front-.075*yoke-.53*Math.max(0,v-.18)+.71*fold+.016*sin(17*u+v),
-      -(.073+.072*yoke+.047*v+fold)*cos(a)+.026*front);
+      .049-tuck-.065*front-.07*yoke+shoulder*(1-.54*yoke)-.56*Math.max(0,v-.18)+.57*fold+.009*sin(17*u+v),
+      -(.077+.072*yoke+.031*v+fold)*cos(a)+.046*front+.015*smooth(1.19,1.86,Math.abs(a)));
   }
   let bent=false,previousWrap=-1;
   const drift=new Batch();
@@ -440,7 +441,7 @@ export function traveller(world:THREE.Group) {
     for(const limb of limbs){
       if(!bend)limb.leg(gait*limb.k,w.barefoot,0,back && w.movingNow?cos(step)*limb.k:undefined);
       const guide=w.movingNow&&limb.k===1?(w.lane==='birches'?interval(w.time,63.48,1.81):0):0;
-      const pin=wrap>0 && grip>0?new THREE.Vector3(limb.k*(.237-.12*smooth(.29,.66,wrap)),.021-.069*smooth(.66,1,wrap),.014+.131*smooth(.29,.66,wrap))
+      const pin=wrap>0 && grip>0?new THREE.Vector3(limb.k*(.237-.12*smooth(.29,.66,wrap)),.021-.023*smooth(.66,1,wrap),.014+.131*smooth(.29,.66,wrap))
         .applyEuler(cloth.rotation).add(cloth.position):undefined;
       const palm=limb.arm(limb.k*(gait+.06*cos(clock*2.7)+cold*sin(9*clock)),!back,reach,grip,
         w.person?.id==='anxious'?w.gesture:0,cold,bend,wet,guide,w.touched?(w.mode==='choice'?smooth(.79,1.18,w.elapsed):1):cold,lifted,dive,pin);
