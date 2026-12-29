@@ -48,7 +48,7 @@ export const PAIRS: Record<string, Pair> = {
   [key('vitriol', 'ammonia')]: { no: 3, answer: 'seen', sees: 'осадок исчез, раствор ярко-синий', why: 'Сначала выпал осадок. Аммиака стало много, и медь ушла обратно в раствор вместе с ним.',
     equation: { left: [['vitriol', 1], ['ammonia', 4]], right: [['complex', 1]], ion: 'Cu²⁺ + 4NH₃ = [Cu(NH₃)₄]²⁺' } },
   [key('vitriol', 'iron')]: { no: 4, answer: 'seen', sees: 'красноватый налёт на железе', why: 'Железо активнее меди: оно уходит в раствор, а медь садится на гвоздь.',
-    equation: { left: [['iron', 1], ['vitriol', 1]], right: [['green', 1], ['copper', 1, '↓']], ion: 'Fe + Cu²⁺ = Fe²⁺ + Cu' } },
+    equation: { left: [['iron', 1], ['vitriol', 1]], right: [['green', 1], ['copper', 1]], ion: 'Fe + Cu²⁺ = Fe²⁺ + Cu' } },
   [key('iron', 'acid')]: { no: 17, answer: 'seen', sees: 'пузырьки газа на железе', why: 'Железо стоит в ряду активности до водорода и вытесняет его из кислоты.',
     equation: { left: [['iron', 1], ['acid', 2]], right: [['chloride', 1], ['hydrogen', 1, '↑']], ion: 'Fe + 2H⁺ = Fe²⁺ + H₂↑' } },
   [key('potash', 'acid')]: { no: 18, answer: 'hidden', why: 'Щёлочь и кислота дали соль и воду. И то и другое бесцветно, поэтому глаз не видит ничего.',

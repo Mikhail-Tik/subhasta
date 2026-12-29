@@ -9,10 +9,30 @@ const STICK: [number, number][] = [[0, 0], [.050, 0], [.0535, .0018], [.054, .00
 const WAX: [number, number][] = [[.0114, .0930], [.0114, .1050], [.0110, .1250], [.0106, .1440], [.0104, .1540], [.0100, .1572], [.0088, .1580], [.0070, .1562], [.0040, .1548], [0, .1545]];
 export const FLAME = .1690;
 
+/** a line of radius and height turned about its axis, metres */
+export const turned = (line: readonly (readonly [number, number])[], round = 56): T.BufferGeometry => new T.LatheGeometry(new T.SplineCurve(line.map(([r, y]) => new T.Vector2(r, y))).getPoints(line.length * 4).map((p) => p.set(Math.max(0, p.x), p.y)), round);
+/** metal worn by hands, lit by this room: bright colour, dull colour, how rough */
+export function metal(f: Finishes, bright = new T.Vector3(.80, .52, .20), dull = new T.Vector3(.34, .19, .07), rough = .22): T.ShaderMaterial {
+  return new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { ...f.mirror, mine: { value: new T.Vector2(-1, -1) }, chance: CHANCE, bright: { value: bright }, dull: { value: dull }, coat: { value: new T.Vector4(0, 0, 0, 0) }, rough: { value: rough } },
+    vertexShader: 'varying vec3 vP, vN, vL; void main() { vL = position; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: /* glsl */ `varying vec3 vP, vN, vL; uniform vec3 bright, dull; uniform vec4 coat; uniform float rough;
+      ${PROBE}
+      ${NOISE}
+      ${SHADE}
+      ${AIR}
+      void main() { vec3 v = normalize(cameraPosition - vP), n = normalize(vN); if (dot(n, v) < 0.) n = -n;
+        vec3 s = shade(vP + n * .004, n); vec4 q = airAt(vP + n * .01, n); vec3 fire = vec3(1.9, .86, .30) * q.a * flicker * s.z; fire = mix(vec3(dot(fire, vec3(.45, .45, .1))), fire, .74);
+        vec3 light = (q.rgb * s.y + fire) * s.x + candleAt(vP, n) * .6;
+        float worn = n3(vL * 70.) * .6 + n3(vL * 260.) * .4, r = rough + .30 * worn, on = coat.a * smoothstep(1. - coat.a - .15, 1.1 - coat.a, n3(vL * 420.) * .6 + n3(vL * 1100.) * .4); vec3 c0 = mix(mix(bright, dull, smoothstep(.38, .72, worn)), coat.rgb, on); r = mix(r, .85, on);
+        n = normalize(n + (.05 + .22 * on) * (vec3(n3(vL * 190.), n3(vL * 190. + 7.), n3(vL * 190. + 13.)) - .5)); float nv = clamp(dot(n, v), 0., 1.);
+        vec3 F = c0 + (1. - c0) * pow(1. - nv, 5.) * .5, c = around(vP, reflect(-v, n), 1. + r * 5.) * F * (.35 + .65 * s.x) * (1. - .6 * on) + c0 * light * (.30 + .5 * on);
+        vec3 k = candle.xyz - vP, rd = reflect(-v, n); float t = max(0., dot(k, rd)), off = length(k - rd * t); if (candle.w > 0.) c += c0 * vec3(1., .62, .27) * exp(-off * off / (.0004 + r * .0011)) * 1.5;
+        gl_FragColor = vec4(c, 1.); }` });
+}
+
 export function candle(f: Finishes, at: T.Vector3, power = .15) {
   const group = new T.Group(); group.position.copy(at);
   const u = { ...f.mirror, mine: { value: new T.Vector2(-1, -1) }, chance: CHANCE, time: f.time, gust: { value: new T.Vector2() } }, light = f.candle.value;
-  const turned = (line: [number, number][]): T.BufferGeometry => new T.LatheGeometry(new T.SplineCurve(line.map(([r, y]) => new T.Vector2(r, y))).getPoints(line.length * 4).map((p) => p.set(Math.max(0, p.x), p.y)), 56);
   const body = (wax: boolean): T.ShaderMaterial => new T.ShaderMaterial({ uniforms: u, side: T.DoubleSide, defines: wax ? { WAX: '' } : {},
     vertexShader: /* glsl */ `varying vec3 vP, vN, vL; ${NOISE}
       void main() { vec3 p = position; vN = normal;
