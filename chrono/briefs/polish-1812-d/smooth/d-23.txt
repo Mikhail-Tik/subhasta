@@ -1,0 +1,18 @@
+smoothness (set 1) at 1920×1080; the browser draws in software here
+globe to Borodino’s plan               6 frames  gap p50 1516.5 p95 1600 p99 1600 max 1600 (>33: 5, >50: 5)
+                                    code p50 100.4 p95 263.4 p99 263.4 max 263.4 (>16.7: 5, >50: 3)  long tasks 6, longest 1596 ms
+                                    GL waits: upload 0.1 ms (1 calls, longest 0.1); buffer 0.6 ms (6 calls, longest 0.1); shader 19.2 ms (17 calls, longest 6.4)
+                                    worst frames: 263.4 ms at +7.5 s, 174.3 ms at +6.1 s, 100.4 ms at +9.1 s
+Borodino’s ground at 1:1: in          67 frames  gap p50 16.7 p95 283.4 p99 1666.6 max 2549.9 (>33: 12, >50: 11)
+                                    code p50 0.1 p95 0.4 p99 2.2 max 117 (>16.7: 1, >50: 1)  long tasks 15, longest 4772 ms
+                                    GL waits: upload 33.4 ms (8 calls, longest 28.8); buffer 1679.2 ms (24 calls, longest 1621.2); shader 722.8 ms (175 calls, longest 463.2)
+                                    worst frames: 117 ms at +8.5 s, 2.2 ms at +1.5 s, 0.4 ms at +1.5 s
+Borodino’s ground: walked and flown   111 frames  gap p50 50 p95 1083.3 p99 1149.9 max 1316.5 (>33: 63, >50: 51)
+                                    code p50 0.3 p95 9.6 p99 13 max 13.1 (>16.7: 0, >50: 0)  long tasks 51, longest 1323 ms
+                                    GL waits: upload 1.9 ms (17 calls, longest 0.2); buffer 4.8 ms (46 calls, longest 0.2); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 13.1 ms at +26.3 s, 13 ms at +10.3 s, 12 ms at +39.7 s
+
+against main-23.json (code per frame, ms: p95 then the longest)
+globe to Borodino’s plan           p95 271.3 → 263.4   longest 271.3 → 263.4   upload 7.7/4.3 → 0.1/0.1   shader 20.5/6.1 → 19.2/6.4
+Borodino’s ground at 1:1: in       p95 0.7 → 0.4   longest 120.3 → 117   upload 38.6/32.9 → 33.4/28.8   shader 1160.1/725.1 → 722.8/463.2
+Borodino’s ground: walked and flown p95 11.7 → 9.6   longest 21.9 → 13.1   upload 1.9/0.2 → 1.9/0.2   shader 0/0 → 0/0

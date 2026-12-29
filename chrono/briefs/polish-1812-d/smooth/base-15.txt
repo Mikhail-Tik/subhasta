@@ -1,0 +1,18 @@
+smoothness (set 1) at 1920×1080; the browser draws in software here
+globe to Borodino’s plan               6 frames  gap p50 2983.2 p95 3449.9 p99 3449.9 max 3449.9 (>33: 5, >50: 4)
+                                    code p50 49.4 p95 388.8 p99 388.8 max 388.8 (>16.7: 3, >50: 2)  long tasks 5, longest 3410 ms
+                                    GL waits: upload 2.4 ms (2 calls, longest 1.5); buffer 0.4 ms (4 calls, longest 0.1); shader 46.9 ms (21 calls, longest 10.2)
+                                    worst frames: 388.8 ms at +12.4 s, 270.5 ms at +9.2 s, 49.4 ms at +2.8 s
+Borodino’s ground at 1:1: in          73 frames  gap p50 16.7 p95 300.1 p99 3399.9 max 3449.8 (>33: 15, >50: 12)
+                                    code p50 0.1 p95 0.4 p99 4.4 max 278.1 (>16.7: 1, >50: 1)  long tasks 15, longest 8125 ms
+                                    GL waits: upload 57.8 ms (6 calls, longest 28); buffer 3453.2 ms (24 calls, longest 3431.6); shader 1520.8 ms (182 calls, longest 997.1)
+                                    worst frames: 278.1 ms at +12.9 s, 4.4 ms at +2.4 s, 3.5 ms at +2.2 s
+Borodino’s ground: walked and flown   105 frames  gap p50 50 p95 1616.7 p99 1683.3 max 1766.6 (>33: 62, >50: 50)
+                                    code p50 1.2 p95 14.2 p99 73.5 max 74.4 (>16.7: 2, >50: 2)  long tasks 48, longest 1769 ms
+                                    GL waits: upload 2.8 ms (11 calls, longest 1.4); buffer 8.9 ms (60 calls, longest 1.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 74.4 ms at +11.2 s, 73.5 ms at +31.0 s, 15.9 ms at +44.5 s
+
+against main-15.json (code per frame, ms: p95 then the longest)
+globe to Borodino’s plan           p95 379.2 → 388.8   longest 379.2 → 388.8   upload 5.7/1.6 → 2.4/1.5   shader 34.7/8.8 → 46.9/10.2
+Borodino’s ground at 1:1: in       p95 0.7 → 0.4   longest 230.1 → 278.1   upload 18.8/11.6 → 57.8/28   shader 1187.7/817.3 → 1520.8/997.1
+Borodino’s ground: walked and flown p95 15.9 → 14.2   longest 88.8 → 74.4   upload 3.6/0.9 → 2.8/1.4   shader 0/0 → 0/0
