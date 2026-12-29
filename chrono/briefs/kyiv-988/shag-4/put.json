@@ -1,0 +1,72 @@
+{
+  "fps": 10,
+  "seconds": 60,
+  "frames": 600,
+  "maxCalls": 148,
+  "maxTris": 2860690,
+  "audio": {
+    "bytes": 2880000,
+    "events": 51,
+    "rate": 24000
+  },
+  "peakCallsAt": 0.2,
+  "peakTrisAt": 52,
+  "intervals": [
+    {
+      "at": 0,
+      "action": "continuation",
+      "meeting": "anxious",
+      "frames": 95,
+      "calls": 148,
+      "triangles": 2741320
+    },
+    {
+      "at": 9.5,
+      "action": "talk",
+      "meeting": "anxious",
+      "frames": 60,
+      "calls": 94,
+      "triangles": 2388852
+    },
+    {
+      "at": 15.5,
+      "action": "act",
+      "meeting": "anxious",
+      "frames": 45,
+      "calls": 101,
+      "triangles": 2401409
+    },
+    {
+      "at": 20,
+      "action": "next",
+      "meeting": "",
+      "frames": 140,
+      "calls": 101,
+      "triangles": 2781402
+    },
+    {
+      "at": 34,
+      "action": "shoes",
+      "meeting": "",
+      "frames": 30,
+      "calls": 94,
+      "triangles": 2653184
+    },
+    {
+      "at": 37,
+      "action": "touch",
+      "meeting": "",
+      "frames": 40,
+      "calls": 78,
+      "triangles": 2613628
+    },
+    {
+      "at": 41,
+      "action": "river",
+      "meeting": "",
+      "frames": 190,
+      "calls": 132,
+      "triangles": 2860690
+    }
+  ]
+}
