@@ -57,7 +57,7 @@ export function gentleman(body: Body, motion: Motion, g: Gentleman): Dressed {
   /* (his height: the body's own tall or short net, as much of it as it takes) */
   const base = body.joints[body.index.head!]![1]! / 0.875, want = g.high - base, tall = body.jointsBy[body.shapes.indexOf('tall')]![body.index.head!]![1]! / 0.875, short = -body.jointsBy[body.shapes.indexOf('short')]![body.index.head!]![1]! / 0.875;
   const looks: Looks = { ...g.looks, shape: { ...g.looks.shape, ...(want > 0 ? { tall: want / tall } : { short: -want / short }) } }, person = makePerson(body, motion, looks, dressed(g.suit)), h = g.hat ? hat(g.hat, person.brim) : null, head = body.index.head!, rig = person.man.rig;
-  if (h) { person.man.group.add(h); person.under.uBand.value.set(person.crown[1] + 0.012, person.crown[2], -0.12, 1); }
+  if (h) { person.man.group.add(h); person.under.uBand.value.set(person.crown[1] + 0.01, person.crown[2], 0.1, 0); }
   const J = rig.J[head]!, off: V = [person.crown[0] - J[0], person.crown[1] - J[1] + (g.hat === 'top' ? 0.012 : 0.008), person.crown[2] - J[2]], q = new THREE.Quaternion(), tip = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.1);
   return { person, hat: h, wear() { if (!h) return; const w = rig.W[head]!, x = rig.X[head]!; q.set(...w); h.position.set(...off).applyQuaternion(q).add(new THREE.Vector3(...x)); h.quaternion.copy(q).multiply(tip); } };
 }

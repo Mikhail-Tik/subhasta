@@ -10,7 +10,7 @@ const only = process.argv.slice(3), load = (n) => JSON.parse(readFileSync(join(m
 const cc = [0, 0, 0.012], wide = (x, z, y) => { const t = Math.atan2(z, x); let R = 0.066; for (let i = 0; i < fine.n; i++) if (Math.abs(bP[3 * i + 1] - y) < 0.014 && Math.abs(bP[3 * i]) < 0.1) { const e = Math.atan2(bP[3 * i + 2] - cc[2], bP[3 * i]) - t; if (Math.abs(Math.atan2(Math.sin(e), Math.cos(e))) < 0.3) R = Math.max(R, Math.hypot(bP[3 * i], bP[3 * i + 2] - cc[2])); } return R + 0.007; };
 
 /** a coat: bodice, sleeves, skirt sewn on at the waist, a collar that stands and falls over */
-function coat(name, { WAIST = 1.075, HEM, ease, gap, hemR, sleeve, open = 0, rise = 0.04, fall = 0.045, roll = 0.012, over, seconds = 4, bend = 4e-4, full = 0, rings = 14 }) {
+function coat(name, { WAIST = 1.075, HEM, ease, gap, hemR, sleeve, open = 0, rise = 0.04, fall = 0.045, roll = 0.007, over, seconds = 4, bend = 4e-4, half = false, rings = 14 }) {
   let m = M.cut(tights, (f) => { const y = mid(tights, f, 1), z = mid(tights, f, 2); return avg(tights, f, armW) > 0.5 || (y > WAIST - 0.03 && y < 1.515 - (z - 0.02) * 0.42); });
   const neck = loopAt(m, (c) => Math.abs(c[0]) < 0.05 && c[1] > 1.4);
   neck.forEach((v) => { const a = v * D, z = m.A[a + 2] - cc[2], r = Math.hypot(m.A[a], z); m.A[a + 1] = 1.497 - 0.36 * z; const R = wide(m.A[a], z, m.A[a + 1]) + 0.004; m.A[a] *= R / r; m.A[a + 2] = cc[2] + z * R / r; });
@@ -19,7 +19,7 @@ function coat(name, { WAIST = 1.075, HEM, ease, gap, hemR, sleeve, open = 0, ris
   const c0 = neck.slice(), up = 5; const n0 = m.n;
   m = letDown(m, c0, up * 2 + 1, (q, v, k, u) => {
     q.set(v); const z = v[2] - cc[2], r = Math.hypot(v[0], z) || 1, ox = v[0] / r, oz = z / r, front = Math.max(0, oz), h = rise * (1 - (open ? 0.55 : 0.1) * front * front), a = k * 2, s = Math.min(1, a), d = Math.max(0, a - 1);
-    q[1] += h * s - (h + fall * (1 + (open ? 0.5 : 0) * front)) * d; const o = (open ? 0.006 : 0.003) * s + (roll * Math.sin(Math.min(1, d * 1.8) * Math.PI / 2) * 1.5 + (0.018 + (open ? 0.03 * front : 0)) * d); q[0] += ox * o; q[2] += oz * o;
+    /* (on the shoulder it lies out, before and behind it hangs down) */ const flat = ox * ox * (oz > 0 && open ? 1 - 0.6 * oz : 1); q[1] += h * s - (h + fall * (1 + (open ? 0.5 : 0) * front) * (1 - 0.7 * flat) - 0.004) * d; const o = (open ? 0.006 : 0.003) * s + (roll * Math.sin(Math.min(1, d * 1.8) * Math.PI / 2) + (0.012 + 0.036 * flat + (open ? 0.02 * front : 0)) * d); q[0] += ox * o; q[2] += oz * o;
   });
   const waist = loopAt(m, (e) => Math.abs(e[0]) < 0.05 && e[1] < 1.2);
   m = letDown(m, waist, rings, (q, v, k) => {
@@ -46,10 +46,10 @@ function coat(name, { WAIST = 1.075, HEM, ease, gap, hemR, sleeve, open = 0, ris
     if (y < WAIST + 0.02) { const th = Math.atan2(z, x), h = sst(WAIST, HEM, y), k = sst(WAIST + 0.02, WAIST - 0.06, y) * (1 - a), W = girth.at ??= {}; void W; rest[3 * v] += k * (Math.cos(th) * (0.178 + (hemR[0] - 0.178) * h) - rest[3 * v]); rest[3 * v + 2] += k * (Math.sin(th) * (0.142 + (hemR[1] - 0.142) * h) - rest[3 * v + 2]); }
   }
   M.smooth(rest, 3, m.quads, 3, 0.4, (v) => !!collar[v]); M.smooth(rest, 3, m.quads, 24, 0.6, (v) => !!collar[v] || armW(m, v) < 0.93);
-  const R = girth(WAIST), pins = new Uint8Array(m.n), on = []; for (let v = 0; v < m.n; v++) { if (collar[v]) pins[v] = 2; if (!collar[v] && Math.abs(rest[3 * v + 1] - WAIST) < 0.014 && armW(m, v) < 0.1) on.push(v); }
+  const R = girth(WAIST), pins = new Uint8Array(m.n), on = []; for (let v = 0; v < m.n; v++) { if (collar[v]) pins[v] = 2; if (!collar[v] && Math.abs(rest[3 * v + 1] - WAIST) < 0.014 && armW(m, v) < 0.1 && (!half || rest[3 * v + 2] < 0)) on.push(v); }
   const hold = [...pins.keys()].filter((v) => pins[v] === 2), y0 = on.map((v) => rest[3 * v + 1]);
   const belt = (X, O, t) => { for (const v of hold) for (let k = 0; k < 3; k++) X[3 * v + k] = rest[3 * v + k]; const k = Math.min(1, Math.max(0, (t - 0.1) / 0.3)); if (!k) return; on.forEach((v, j) => { const i = 3 * v, r = Math.hypot(X[i], X[i + 2]), far = R(X[i], X[i + 2]) + gap + (1 - k) * 0.08; if (r > far) { X[i] *= far / r; X[i + 2] *= far / r; } X[i + 1] += 0.3 * (y0[j] - X[i + 1]); }); };
-  const start = Float64Array.from(rest); void full;
+  const start = Float64Array.from(rest); 
   const X = drape({ n: m.n, quads: m.quads, rest, start, bodyAt: overAt(over), belt, pins, seconds, bend, friction: 0.25, thick: 0.006, hull: { on: Uint8Array.from({ length: m.n }, (_, v) => (rest[3 * v + 1] < 1.0 && armW(m, v) < 0.1 ? 1 : 0)), arm: (v) => v < fine.n && armW(fine, v) > 0.05 }, log: name });
   save(name, m, M.unskin(X, M.blend(J, stand(1), wei(m), m.n)), { hang: Array.from(X, (x) => +x.toFixed(4)), collar: Array.from(collar) });
 }
@@ -65,7 +65,7 @@ const PARTS = {
     const p = pos(m), rest = Float64Array.from(p), nr = M.normalsOf(p, M.trisOf(m.quads));
     for (let v = 0; v < m.n; v++) {
       const [x, y, z] = p.subarray(3 * v, 3 * v + 3), s = x > 0 ? 'L' : 'R', a = J[bi['thigh' + s]], b = J[bi['shin' + s]], f = J[bi['foot' + s]], up = y > b[1], t = up ? (y - a[1]) / (b[1] - a[1]) : (y - b[1]) / (f[1] - b[1]), A = up ? a : b, B = up ? b : f, cx = A[0] + (B[0] - A[0]) * t, cz = A[2] + (B[2] - A[2]) * t + (y < 0.14 ? 0.02 : 0), k = sst(0.84, 0.66, y), R = 0.082 - 0.006 * sst(0.6, 0.2, y), r = Math.hypot(x - cx, z - cz);
-      for (let c = 0; c < 3; c++) rest[3 * v + c] += 0.009 * nr[3 * v + c]; rest[3 * v] += k * (cx + ((x - cx) / r) * R - rest[3 * v]); rest[3 * v + 2] += k * (cz + ((z - cz) / r) * (R + 0.012 * sst(0.2, 0.08, y)) - rest[3 * v + 2]); if (y < 0.7) rest[3 * v + 1] = 0.7 - (0.7 - y) * 1.035;
+      for (let c = 0; c < 3; c++) rest[3 * v + c] += 0.009 * nr[3 * v + c]; rest[3 * v] += k * (cx + ((x - cx) / r) * (R + 0.008 * sst(0.2, 0.08, y)) - rest[3 * v]); rest[3 * v + 2] += k * (cz + ((z - cz) / r) * (R + 0.02 * sst(0.2, 0.08, y)) - rest[3 * v + 2]); if (y < 0.7) rest[3 * v + 1] = 0.7 - (0.7 - y) * 1.035;
     }
     M.smooth(rest, 3, m.quads, 2, 0.4); const top = [], end = [], start = M.add(p, nr, 0.012), Bk = M.blend(J, stand(1), wei(m), m.n), hung = M.skin(M.add(p, nr, 0.007), Bk); for (let v = 0; v < m.n; v++) { if (p[3 * v + 1] > 1.05) top.push(v); if (p[3 * v + 1] < 0.095) end.push(v); }
     const belt = (X, O, t) => { const k = Math.min(1, t / 0.35); for (const v of top) for (let c = 0; c < 3; c++) X[3 * v + c] = start[3 * v + c] + (hung[3 * v + c] - start[3 * v + c]) * k; for (const v of end) X[3 * v + 1] = Math.max(X[3 * v + 1], 0.055); };
@@ -91,14 +91,14 @@ const PARTS = {
   },
   frock() { coat('frock', { HEM: 0.5, ease: 0.009, gap: 0.013, hemR: [0.27, 0.235], sleeve: [0.068, 0.056, 0.042], open: 0.13, rise: 0.04, fall: 0.05, over: 'trousers37' }); },
   officer() { coat('officer', { HEM: 0.47, ease: 0.01, gap: 0.014, hemR: [0.275, 0.24], sleeve: [0.068, 0.056, 0.043], rise: 0.05, fall: 0.0, roll: 0.001, over: 'trousers37' }); },
-  greatcoat() { coat('greatcoat', { WAIST: 1.06, HEM: 0.24, ease: 0.024, gap: 0.04, hemR: [0.35, 0.32], sleeve: [0.088, 0.078, 0.062], rise: 0.055, fall: 0.06, roll: 0.012, over: 'trousers37', bend: 2e-4, rings: 18 }); },
+  greatcoat() { coat('greatcoat', { WAIST: 1.06, HEM: 0.24, ease: 0.024, gap: 0.04, hemR: [0.35, 0.32], half: true, sleeve: [0.08, 0.068, 0.05], rise: 0.05, fall: 0.05, roll: 0.008, over: 'trousers37', bend: 2e-4, rings: 18 }); },
   /* the cape: a ring of cloth sewn under the collar, over the shoulders to the elbows */
   cape() {
     const g = load('greatcoat'), C = 96, L = 15, X0 = [], rest = [], quads = [], top = [];
     for (let l = 0; l <= L; l++) for (let c = 0; c < C; c++) { const a = (c / C) * 2 * Math.PI, u = l / L, x = Math.cos(a), z = Math.sin(a), R = wide(x, z, 1.47) + 0.014, y = 1.478 - 0.36 * z * 0.09, r = R + 0.36 * Math.sin(u * 1.25) / 1.25 * 1.25 * 0.92, sx = 1.12, sz = 0.8 + 0.2 * (1 - u); X0.push(x * r * (1 + (sx - 1) * u), y + 0.012 + 0.04 * Math.sin(Math.PI * u) - 0.05 * u, cc[2] + z * r * sz); rest.push(x * (R + 0.225 * u), y - 0.375 * u, cc[2] + z * (R + 0.2 * u)); if (l < 2) top.push(l * C + c); }
     for (let l = 0; l < L; l++) for (let c = 0; c < C; c++) quads.push([l * C + c, l * C + ((c + 1) % C), (l + 1) * C + ((c + 1) % C), (l + 1) * C + c]);
     let m = { n: X0.length / 3, D: 3, A: Float64Array.from(X0), quads }, r2 = { n: m.n, D: 3, A: Float64Array.from(rest), quads }; m = refine(m, 1); r2 = refine(r2, 1);
-    const B = overAt('greatcoat')(1), at0 = Float64Array.from(m.A), hold = []; for (let v = 0; v < m.n; v++) if (r2.A[3 * v + 1] > 1.478 - 0.06 && Math.hypot(at0[3 * v], at0[3 * v + 2] - cc[2]) < 0.125) hold.push(v);
+    const B = overAt('greatcoat')(1); /* (it is sewn on under the collar: that is not in its way) */ { const inC = (v) => v >= fine.n && g.collar[v - fine.n], T = []; for (let i = 0; i < B.tris.length; i += 3) if (!inC(B.tris[i]) && !inC(B.tris[i + 1]) && !inC(B.tris[i + 2])) T.push(B.tris[i], B.tris[i + 1], B.tris[i + 2]); for (let v = fine.n; v < B.P.length / 3; v++) if (inC(v)) B.P[3 * v + 1] += 9; B.tris = T; } const at0 = Float64Array.from(m.A), hold = []; for (let v = 0; v < m.n; v++) if (r2.A[3 * v + 1] > 1.478 - 0.06 && Math.hypot(at0[3 * v], at0[3 * v + 2] - cc[2]) < 0.125) hold.push(v);
     const belt = (X) => { for (const v of hold) for (let k = 0; k < 3; k++) X[3 * v + k] = at0[3 * v + k]; };
     const X = drape({ n: m.n, quads: m.quads, rest: r2.A, start: m.A, bodyAt: () => B, belt, seconds: 3, bend: 3e-4, friction: 0.4, thick: 0.009, log: 'cape' });
     const W = borrowed(g, X, 0.05), a = { ...m, D: 3 }; M.smooth(W, nB, m.quads, 30, 0.6);

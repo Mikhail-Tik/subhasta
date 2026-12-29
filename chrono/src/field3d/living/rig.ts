@@ -10,7 +10,7 @@ export interface Led { at: V; turn: Q; k: number; /** how much the elbow is draw
 /** how far each finger is closed (0 open … 1 a fist), forefinger to little finger; the thumb across and bent; the fingers apart */
 export interface Grip { f: [number, number, number, number]; tip?: number; thumb: [across: number, bent: number]; apart: number }
 export interface Face { lids: number; squint: number; brow: number; jaw: number; eyes: [yaw: number, pitch: number] }
-export interface Asked { led: { L?: Led; R?: Led }; grip: { L: Grip; R: Grip }; add: Record<string, Q>; face: Face; breath: number }
+export interface Asked { led: { L?: Led; R?: Led }; grip: { L: Grip; R: Grip }; add: Record<string, Q>; face: Face; breath: number; /** how each foot is turned, where a scene says it itself */ feet?: { L: Q; R: Q } }
 
 const SIDES = ['L', 'R'] as const;
 export class Rig {
@@ -50,7 +50,7 @@ export class Rig {
       const o = s === 'L' ? 0 : 4, th = i['thigh' + s]!, sh = i['shin' + s]!, ft = i['foot' + s]!, to = i['toe' + s]!, lift = pose.feet[o + 1]!, goal: V = [pose.feet[o]! * this.size, J[ft]![1] + lift, pose.feet[o + 2]! * this.size];
       set(th, at('thigh' + s)); set(sh, at('shin' + s)); set(ft, at('foot' + s));
       this.two(th, sh, ft, goal, 1);
-      const flat = about([0, 1, 0], pose.feet[o + 3]!), free = smooth(0.004, 0.035, lift); set(ft, mix(flat, at('foot' + s), free)); set(to, mix(flat, at('toe' + s), 0.6 * free));
+      const flat = about([0, 1, 0], pose.feet[o + 3]!), free = smooth(0.004, 0.035, lift); if (ask.feet) { set(ft, ask.feet[s]); set(to, mix(ask.feet[s], flat, 0.4)); } else { set(ft, mix(flat, at('foot' + s), free)); set(to, mix(flat, at('toe' + s), 0.6 * free)); }
       /* ---- the arm ---- */
       const cl = i['clav' + s]!, so = i['shou' + s]!, ar = i['arm' + s]!, fo = i['fore' + s]!, ha = i['hand' + s]!, led = ask.led[s];
       set(cl, mul(about([0, 0, 1], g * 0.02 * br), at('clav' + s))); set(so, W[cl]!); set(ar, at('arm' + s)); set(fo, at('fore' + s)); set(ha, at('hand' + s));
