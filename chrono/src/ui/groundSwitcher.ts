@@ -7,7 +7,8 @@ const yearOf = (y: number) => (y < 0 ? `${-y} до н. э.` : String(y));
 /** Above both screens. The URL, menu selection and timing share one route id.
  * Changes of camera within Paris do not create a second city. The full list opens as the historical bundles (data/eras GROUND_BUNDLES):
  * one panel of themed groups, wrapped to the screen's width, never a second strip of cities. */
-export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], bundles: readonly GroundBundle[], choose: (route?: GroundRoute) => void) {
+export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], bundles: readonly GroundBundle[], choose: (route?: GroundRoute) => void,
+  subjects: { list: readonly { id: string; title: string }[]; open(id: string): void } = { list: [], open: () => {} }) {
   const rail = document.createElement('div');
   rail.className = 'cg-switch';
   rail.setAttribute('role', 'group');
@@ -75,6 +76,19 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], bundles
     more.className = 'cg-switch-more';
   }
   rail.append(links, others);
+  /* the school subjects beside the cities, on the globe only (src/subjects, board SCI-2) */
+  const school = document.createElement('div');
+  school.className = 'cg-switch-subjects';
+  school.setAttribute('role', 'group');
+  school.setAttribute('aria-label', 'Предметы');
+  for (const s of subjects.list) {
+    const b = button(school, s.title, `${s.title}: опыты и сцены по времени и по классам`, () => { fold(false); subjects.open(s.id); });
+    b.dataset.subject = s.id;
+    b.setAttribute('aria-pressed', 'false');
+  }
+  school.hidden = !subjects.list.length;
+  rail.append(school);
+  const subject = (id: string) => { for (const b of school.querySelectorAll<HTMLElement>('button')) b.setAttribute('aria-pressed', String(b.dataset.subject === id)); };
   /* the time machine: the years of the city one stands in, side by side — one click from 1748 to 1812 to 1825 */
   const epochs = document.createElement('div');
   epochs.className = 'cg-switch-epochs';
@@ -115,5 +129,5 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], bundles
     }
   }
   active('');
-  return { rail, active };
+  return { rail, active, subject };
 }

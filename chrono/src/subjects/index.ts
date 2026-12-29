@@ -1,0 +1,232 @@
+/* subjects/index.ts — a school subject opened over the globe (board SCI-2): its people and works in the order of time or by the class of
+   the school, each with the picture of what is seen there; the light stands on the globe where it was; one touch comes down there and
+   seats the viewer at the very table, and standing up brings him back to the same page. A formula in the list is a blank slip until it
+   is earned at the table; for the exam all are open. Read only when a subject is asked for. */
+import './subjects.css';
+import { hand, seedOf } from './hand';
+import { keep, kept, watch } from './kept';
+import { byGrade, openSubjects, sky, type Stop, type Subject, type Trial } from './list';
+import { desk, el, press, sheetOf, type Leaf } from './sheet';
+import copper from './pictures/subject-copper.webp?url&no-inline';
+import glass from './pictures/subject-glass.webp?url&no-inline';
+import above from './pictures/subject-sky.webp?url&no-inline';
+import vessel from './pictures/subject-vessel.webp?url&no-inline';
+
+const PICTURES: Record<string, string> = { 'subject-copper': copper, 'subject-glass': glass, 'subject-sky': above, 'subject-vessel': vessel };
+type Order = 'time' | 'grade' | 'exam';
+interface Place { leave(): void }
+
+/** what a subject asks of the page (main.ts): the globe's camera, the haze, and the page's own silence while a place is open over it */
+export interface SubjectOps {
+  host: HTMLElement;
+  fly(pose: Subject['sight']): void;
+  /** a point of the globe on the screen now; null behind the Earth */ point(lat: number, lng: number): [number, number] | null;
+  /** down to a point; settles when the haze has closed */ into(at: [number, number], title: string, note: string): Promise<void>;
+  mist(): Promise<void>; clear(): void;
+  took(layer: HTMLElement, place: Place): void; gave(): void;
+  rise(at: [number, number], pose: Subject['sight']): void;
+  address(hash: string): void;
+  /** the subject that is open, for the switch at the top */ mark(id: string): void;
+}
+export interface Subjects { open(id: string): void; close(): void; enter(subject: string, trial: string): void; readonly current: string }
+
+export function subjects(ops: SubjectOps): Subjects {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, upright = matchMedia('(max-width:959px),(max-height:550px)');
+  let subject: Subject | null = null, order: Order = 'time', panel: HTMLElement | null = null, marks: { e: HTMLElement; at: [number, number] }[] = [], frame = 0, asked = 0;
+  let inside: { trial: Trial; stop: Stop; bar: HTMLElement; off: () => void } | null = null;
+  const look = (s: Subject): Subject['sight'] => (upright.matches ? s.tall : s.sight);
+  /** the sheets in the notebook, whatever subject is open: in the order they were earned */
+  const leaves = (): Leaf[] => {
+    const all = openSubjects().flatMap((s) => s.stops.flatMap((stop) => stop.trials.map((trial) => ({ trial, stop, sheet: sheetOf(trial.sheet) }))));
+    return kept().flatMap((id) => { const l = all.find((x) => x.sheet?.id === id); return l ? [l as Leaf] : []; });
+  };
+
+  const slip = (t: Trial, where: string): HTMLElement | null => {
+    const s = sheetOf(t.sheet);
+    if (!s) return null;
+    const open = order === 'exam' || kept().includes(s.id), p = el('span', open ? 'sj-paper sj-slip' : 'sj-paper sj-slip sj-blank');
+    if (open) p.append(hand(s.equation, seedOf(`${s.id} ${where}`)));
+    else { p.setAttribute('role', 'img'); p.setAttribute('aria-label', 'Пустой листок: формулу запишешь после опыта'); }
+    return p;
+  };
+  const picture = (t: Trial): HTMLElement => { const p = el('span', 'sj-picture'), i = el('img'); i.src = PICTURES[t.picture] ?? ''; i.alt = ''; i.decoding = 'async'; p.append(i); if (t.words) p.append(el('q', '', t.words)); return p; };
+  const go = (t: Trial, stop: Stop) => (): void => { void enter(t, stop); };
+
+  const tile = (t: Trial, stop: Stop): HTMLElement => {
+    const b = press('', 'sj-tile', go(t, stop)), pic = picture(t), s = slip(t, 'on the tile'), name = el('span', 'sj-name');
+    if (s) pic.append(s);
+    name.append(el('b', '', t.title), el('small', '', t.by ?? `${t.grade} класс`));
+    b.append(pic, name); b.dataset.trial = t.id;
+    return b;
+  };
+  const row = (t: Trial, stop: Stop): HTMLElement => {
+    const s = sheetOf(t.sheet), exam = order === 'exam' && s, words = el('span', 'sj-name'), note = slip(t, 'in the row');
+    const b = press('', 'sj-row', exam ? () => study({ trial: t, stop, sheet: s }) : go(t, stop));
+    words.append(el('b', '', t.title), el('small', '', exam ? s.exam.join(' · ') : `${stop.mark === stop.name ? stop.name : stop.name.replace(/^\S+ (?=\S+$)/, '')}, ${t.way === 'lab-table' ? 1756 : stop.year}`));
+    if (note) words.append(note);
+    b.append(picture(t), words); b.dataset.trial = t.id;
+    return b;
+  };
+  const person = (stop: Stop): HTMLElement => {
+    const box = el('section', 'sj-stop'), head = el('header'), name = el('div');
+    name.append(el('h3', '', stop.name), el('p', '', stop.trials.length ? stop.where : `${stop.where} · скоро`));
+    head.append(el('time', '', stop.years), name);
+    if (!stop.trials.length) { box.classList.add('sj-soon'); box.append(head); return box; }
+    if (stop.call) head.append(press(stop.call, 'sj-go', go(stop.trials[0]!, stop)));
+    const tiles = el('div', `sj-tiles${stop.trials.length % 2 ? ' sj-lead' : ''}${stop.trials.length === 1 ? ' sj-one' : ''}`);
+    tiles.append(...stop.trials.map((t) => tile(t, stop)));
+    box.append(head, tiles);
+    return box;
+  };
+
+  /** the desk of the notebook, over the globe */
+  const study = (l: Leaf): void => {
+    const mine = leaves(), all = mine.some((x) => x.sheet.id === l.sheet.id) ? mine : [l, ...mine];
+    desk(all, l.sheet.id, { enter: (x) => void enter(x.trial, x.stop), close: () => {} });
+  };
+  const body = (): HTMLElement[] => {
+    if (!subject) return [];
+    if (order === 'time') return subject.stops.map(person);
+    return byGrade(subject).flatMap(({ grade, trials }) => {
+      const some = order === 'exam' ? trials.filter((x) => sheetOf(x.trial.sheet)) : trials;
+      if (!some.length) return [];
+      const box = el('section', 'sj-grade'); box.append(el('h3', 'sj-kick', `${grade} класс`), ...some.map((x) => row(x.trial, x.stop)));
+      return [box];
+    });
+  };
+  const paint = (): void => {
+    if (!panel || !subject) return;
+    const s = subject, head = el('header', 'sj-head'), tabs = el('div', 'sj-tabs'), list = el('div', 'sj-list');
+    const exam = s.stops.some((p) => p.trials.some((t) => sheetOf(t.sheet)));
+    for (const [id, text] of [['time', 'По времени'], ['grade', 'По классам'], ...(exam ? [['exam', 'К экзамену']] : [])] as [Order, string][]) {
+      const b = press(text, '', () => { order = id; paint(); panel?.querySelector<HTMLElement>('.sj-tabs [aria-pressed=true]')?.focus({ preventScroll: true }); }); b.setAttribute('aria-pressed', String(order === id)); tabs.append(b);
+    }
+    head.append(el('h2', '', s.title), tabs);
+    list.append(...body());
+    const book = leaves(), note = book.length && exam ? press('', 'sj-note', () => study(book[book.length - 1]!)) : null;
+    if (note) {
+      const stack = el('span', 'sj-stack'), n = book.length;
+      book.slice(-2).forEach((l, i) => { const p = el('span', 'sj-paper'); p.append(hand(l.sheet.equation, seedOf(`${l.sheet.id} in the stack ${i}`))); stack.append(p); });
+      const words = el('span', 'sj-name'); words.append(el('b', '', 'Тетрадь'), el('small', '', `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'лист' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? 'листа' : 'листов'} · открыть`));
+      note.append(stack, words);
+    }
+    panel.replaceChildren(head, list, ...(note ? [note] : []));
+    if (!calm) list.animate([{ opacity: 0, transform: 'translateY(.6rem)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' });
+  };
+
+  /* the lights on the globe: where the people of the subject stood */
+  const lights = (): void => {
+    for (const m of marks) m.e.remove();
+    marks = [];
+    for (const stop of subject?.stops ?? []) if (stop.trials.length) {
+      const b = press('', 'sj-mark', go(stop.trials[0]!, stop)); b.append(el('i'), el('span', '', stop.mark), el('small', '', String(stop.year))); b.setAttribute('aria-label', `${stop.mark}, ${stop.year}: войти`);
+      ops.host.append(b); marks.push({ e: b, at: stop.at });
+    }
+    cancelAnimationFrame(frame);
+    const step = (): void => {
+      if (!marks.length) return;
+      frame = requestAnimationFrame(step);
+      const edge = panel?.getBoundingClientRect();
+      for (const m of marks) {
+        const p = ops.point(...m.at), on = !!p && !inside && !!edge && !(p[0] > edge.left - 20 && p[0] < edge.right + 20 && p[1] > edge.top - 20) && p[0] > 0 && p[0] < innerWidth && p[1] > 0;
+        m.e.classList.toggle('sj-on', on);
+        if (p) m.e.style.transform = `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0)`;
+      }
+    };
+    if (marks.length) step();
+  };
+
+  const open = (id: string): void => {
+    const s = openSubjects().find((x) => x.id === id);
+    if (!s) return;
+    if (inside) return;
+    if (subject?.id === id) { close(); return; }
+    const first = !subject;
+    subject = s; order = 'time';
+    document.documentElement.classList.add('cg-subject');
+    if (!panel) { panel = el('section', 'sj'); panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } }); ops.host.append(panel); }
+    panel.setAttribute('aria-label', s.title); panel.scrollTop = 0;
+    paint(); lights();
+    if (first && !calm) panel.animate([{ opacity: 0, transform: upright.matches ? 'translateY(2.4rem)' : 'translateX(-2.4rem)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    ops.fly(look(s)); ops.address(`#${s.id}`); ops.mark(s.id);
+  };
+  const fold = (): void => { panel?.remove(); panel = null; for (const m of marks) m.e.remove(); marks = []; cancelAnimationFrame(frame); };
+  function close(): void {
+    if (inside) { leaveHere(); }
+    if (!subject) return;
+    asked++; subject = null; fold();
+    document.documentElement.classList.remove('cg-subject');
+    ops.mark('');
+  }
+  function leaveHere(): void { if (!inside) return; inside.off(); inside.bar.remove(); inside = null; document.documentElement.classList.remove('cg-subject-in'); ops.gave(); }
+
+  /** back from the table: the haze, and the globe rises out of it to the page one left */
+  async function back(): Promise<void> {
+    const was = inside;
+    if (!was || !subject) return;
+    const mine = ++asked;
+    await ops.mist();
+    if (mine !== asked || !subject) return;
+    leaveHere();
+    ops.rise(was.stop.at, look(subject)); ops.address(`#${subject.id}`);
+    if (panel) { panel.hidden = false; paint(); }
+    ops.clear();
+  }
+
+  /** a trial is done: its blank slip comes to the edge of the table, and the hand may take it */
+  const earned = (id: string): void => {
+    const here = inside, t = here?.stop.trials.find((x) => x.id === id), s = sheetOf(t?.sheet);
+    if (!here || !t || !s || !keep(s.id)) return;
+    const b = press('', 'sj-earned', () => { b.remove(); const all = leaves(); desk(all, s.id, { fresh: true, enter: (l) => { if (l.trial.way !== here.trial.way) void enter(l.trial, l.stop); }, close: () => {} }); });
+    const p = el('span', 'sj-paper sj-slip sj-blank'); b.append(p, el('span', '', 'Записать формулой'));
+    here.bar.append(b);
+    if (!calm) b.animate([{ transform: 'translateX(calc(100% + 3rem)) rotate(5deg)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  };
+
+  /** down to the place and to the very table: one curve of the camera, the haze, and the eyes sit down by themselves */
+  async function enter(t: Trial, stop: Stop): Promise<void> {
+    const mine = ++asked, over = !!inside;
+    /* the part is read while the globe comes down */
+    const place = t.way === 'sky' ? sky!().then((m) => (host: HTMLElement): Promise<Place> => Promise.resolve(m.lie(host)))
+      : import('../lomonosov').then((m) => (host: HTMLElement): Promise<Place> => m.laboratory(host, { hearth: t.way === 'lab-hearth', up: () => void back(), ...(t.way === 'lab-table' ? { from: { x: 2.6, y: 3.6, z: 1.2, yaw: .94, pitch: -.7 }, seconds: 2.6 } : {}) }));
+    place.catch(() => {});
+    if (panel && !panel.hidden) {
+      const p = panel;
+      if (!calm) await p.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: upright.matches ? 'translateY(2rem)' : 'translateX(-2rem)' }], { duration: 320, easing: 'ease-in' }).finished.catch(() => {});
+      p.hidden = true;
+    }
+    document.documentElement.classList.add('cg-subject-in');
+    if (over) await ops.mist(); else await ops.into(stop.at, stop.mark, String(t.way === 'lab-table' ? 1756 : stop.year));
+    if (mine !== asked) return;
+    if (over) { leaveHere(); document.documentElement.classList.add('cg-subject-in'); }
+    const layer = el('div', 'cg-lab-host sj-layer'); document.body.append(layer);
+    try {
+      const h = await (await place)(layer);
+      if (mine !== asked) { h.leave(); layer.remove(); return; }
+      ops.took(layer, h);
+      /* the table has its own way to stand up; the sky has none, so it gets one */
+      const bar = el('nav', 'sj-bar'); if (t.way === 'sky') bar.append(press(subject?.title ?? '', 'sj-back', () => void back())); document.body.append(bar);
+      const seen = watch(earned);
+      const key = (e: KeyboardEvent): void => { if (e.key === 'Escape' && !e.defaultPrevented && t.way === 'sky') void back(); };
+      addEventListener('keydown', key);
+      inside = { trial: t, stop, bar, off: () => { seen(); removeEventListener('keydown', key); } };
+      ops.address(`#${subject?.id ?? 'chemistry'}-${t.id}`);
+      ops.clear();
+    } catch (e) {
+      console.error(e); layer.remove();
+      if (mine !== asked) return;
+      document.documentElement.classList.remove('cg-subject-in');
+      if (subject) { ops.rise(stop.at, look(subject)); if (panel) { panel.hidden = false; paint(); panel.prepend(el('p', 'sj-wrong', 'Сцена не открылась. Попробуйте ещё раз.')); } }
+      ops.clear();
+    }
+  }
+  return {
+    open, close, get current() { return subject?.id ?? ''; },
+    enter(id, trial) {
+      const s = openSubjects().find((x) => x.id === id), stop = s?.stops.find((p) => p.trials.some((t) => t.id === trial)), t = stop?.trials.find((x) => x.id === trial);
+      if (!s) return;
+      if (subject?.id !== id) open(id);
+      if (stop && t) void enter(t, stop);
+    },
+  };
+}
