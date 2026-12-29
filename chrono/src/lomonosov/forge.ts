@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { candle } from './candle';
 import type { card } from './card';
 import type { finishes } from './finish';
 import { FRIT, FULL, name, PINCH, type Name } from './glass';
@@ -25,6 +26,8 @@ const GLASSES = [P(-.345, 0, .575), P(-.465, 0, .56)] as const, FOOT = { lye: P(
 const SAUCER: Record<Pinch, T.Vector3> = { fixed: P(-.21, 0, .355), volatile: P(-.30, 0, .355), purple: P(-.39, 0, .36) };
 /** the bellows: the root of their pipe, and the way from there to the handle */
 const ROOT = P(.576, .034, .416), WAY = V(-.8, 0, .6), GRIP = .48 * BLOW;
+/** the candle stands behind the glasses, away from the coals' heat */
+const CANDLE = P(-.315, 0, .86);
 const TONGS_AT = { tip: P(.115, .010, .50), back: V(-.97, .012, .24) };
 type Bottle = 'lye' | 'spirit';
 /** what a centimetre of blue vitriol solution takes out of the light: red most, blue least */
@@ -57,11 +60,12 @@ export class Smelt {
   private readonly glasses; private readonly phials: Record<Bottle, Vessel>; private readonly water; private running = 0; private tail = 0; private turning = 0; private readonly skins = new Map<Drop, ReturnType<ReturnType<typeof molten>['dome']>>(); private readonly flow;
   private readonly tongsM = new T.Matrix4(); private readonly bottleM = { lye: new T.Matrix4(), spirit: new T.Matrix4() }; private readonly bowlM = new T.Matrix4(); private readonly rel = new T.Matrix4();
   private readonly m = new T.Matrix4(); private readonly q = new T.Quaternion(); private readonly dust = { value: [V(), V(), V()] };
-  private readonly want: { at: T.Vector3; turn: number }[]; private readonly M; private readonly scene: T.Scene;
+  private readonly taper: ReturnType<typeof candle>; private readonly want: { at: T.Vector3; turn: number }[]; private readonly M; private readonly scene: T.Scene;
   readonly coals = COALS;
 
   constructor(files: Files, forge: ForgeFiles, private readonly f: ReturnType<typeof finishes>, scene: T.Scene, glass: T.Scene, private readonly walk: Walk, private readonly words: ReturnType<typeof card>, private readonly noise: ReturnType<typeof sound>, private readonly on: () => void, room: T.Texture) {
     const no = new T.Vector2(-1, -1); this.scene = scene; this.M = molten(f);
+    this.taper = candle(f, CANDLE); scene.add(this.taper.group);
     const group = (key: string): T.Group => { const g = this.things[key] ??= new T.Group(); g.matrixAutoUpdate = false; if (!g.parent) scene.add(g); return g; };
     const put = (key: string, item: string, mine: T.Vector2, more: Record<string, T.IUniform> = {}, hot = false): T.Group => {
       const g = group(key);
@@ -351,7 +355,7 @@ export class Smelt {
     { const u = this.f.lamp.value, to = this.told ? 1.5 : 0; u.set(MOSAIC.x, MOSAIC.y + .05, MOSAIC.z, u.w + (to - u.w) * (1 - Math.exp(-dt * 1.1))); }
     w.aside = this.lefty && this.roll > .2 ? .17 : 0;
     this.wr.most = this.wl.most = 1.8; this.wr.step(dt); this.wl.step(dt);
-    this.arms(dt); this.place(); this.flowing(dt); this.grains.step(dt, (x, _z, y) => (y > TOP - .02 && x > 2.56 ? TOP : 0)); this.story(dt);
+    this.taper.step(this.time); this.arms(dt); this.place(); this.flowing(dt); this.grains.step(dt, (x, _z, y) => (y > TOP - .02 && x > 2.56 ? TOP : 0)); this.story(dt);
   }
   private spark(): void { this.dust.value.forEach((v) => v.set(.9, .5, .2)); const a = Math.random() * 6.28, r = .16 * Math.sqrt(Math.random()); this.grains.drop(COALS.clone().add(V(Math.cos(a) * r, .03, Math.sin(a) * r)), .004, 0, 1300, TOP, false, V((Math.random() - .5) * .4, .7 + Math.random() * .8, (Math.random() - .5) * .4)); }
   private bottle(dt: number, k: Bottle, over: string): void {

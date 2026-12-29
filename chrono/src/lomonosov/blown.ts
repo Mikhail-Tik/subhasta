@@ -54,6 +54,7 @@ vec3 mirrored(vec3 p, vec3 d, float soft) {
   float t = d.y > .004 || d.y < -.004 ? (fire.y - p.y) / d.y : -1.;
   vec3 k = fire.xyz - p; float a = max(0., dot(k, d)), off = length(k - d * a) / fire.w;
   c += vec3(3.4, 1.25, .26) * flicker * smoothstep(1.15, .35, off) * (.55 + .9 * n3((p + d * a) * 70.));
+  if (candle.w > 0.) { k = candle.xyz - p; a = max(0., dot(k, d)); k -= d * a; k.y *= .42; c += vec3(5.0, 3.0, 1.2) * smoothstep(.0072 + soft * .004, .0022, length(k)); }
   return c;
 }
 float wallAt(vec3 o, vec3 d, float from, int first, out vec3 n, out bool inside) {
@@ -149,7 +150,7 @@ void main() {
   int in1 = 0;                          // 0 air, 1 glass, 2 the liquid
   bool hold = false; float from = 1e-3;
   vec4 q = airAt(vP + vec3(0., .03, 0.), vec3(0., 1., 0.)), qs = airAt(vP, normalize(vec3(fire.x - vP.x, .1, fire.z - vP.z)));
-  vec3 sh = shade(vP, vec3(0., 1., 0.)), glow = vec3(1.9, .86, .30) * qs.a * flicker * sh.z, sky = q.rgb * sh.y;
+  vec3 sh = shade(vP, vec3(0., 1., 0.)), glow = vec3(1.9, .86, .30) * qs.a * flicker * sh.z, sky = q.rgb * sh.y + candleAt(vP, normalize(candle.xyz - vP)) * .7;
   for (int b = 0; b < ${NEAR[1]}; b++) {
     if (b >= most) break;
     /* the first meeting is told by the shape itself, as it was drawn */
@@ -337,6 +338,7 @@ export function cast(f: Finishes, coals: T.Vector3) {
         vec4 q = airAt(vP + vec3(0., .02, 0.), vec3(0., 1., 0.)); vec3 s = shade(vP, vec3(0., 1., 0.));
         float swim = .7 + .6 * n3(vec3(p * 90., 3.));
         vec3 a = q.rgb * 1.1 * lens(p, normalize(w.xz), .17) * exp(-takes * 3.2), b = vec3(1.9, .86, .30) * q.a * flicker * 1.3 * lens(p, normalize(c.xz), .13) * exp(-takes * 3.);
+        vec2 e = at.xz - candle.xz; float k2 = dot(e, e) + .02; b += vec3(1., .60, .25) * candle.w / k2 * .30 * lens(p, normalize(e), .16) * exp(-takes * 3.);
         gl_FragColor = vec4((a + b) * swim * .12 * (1. - .85 * cloudy) * smoothstep(.22, .14, length(p)), 1.); }` }));
   mesh.renderOrder = 4;
   return { mesh, u };
@@ -374,7 +376,7 @@ export function mound(f: Finishes, colour: T.Vector3, wide: number, high: number
         vec3 s = shade(vP + n * .002, n); vec4 q = airAt(vP + n * .008, n);
         vec3 fire = vec3(1.9, .86, .30) * q.a * flicker * s.z * (.25 + 1.25 * clamp(dot(n, normalize(coals - vP)), 0., 1.));
         float turned = dot(n, normalize(vec3(-.80, 2., -1.) - vP));
-        vec3 light = (q.rgb * s.y * 1.15 * mix(.30, 1.45, smoothstep(-.15, .95, turned)) + mix(vec3(dot(fire, vec3(.45, .45, .1))), fire, .72)) * s.x;
+        vec3 light = (q.rgb * s.y * 1.15 * mix(.30, 1.45, smoothstep(-.15, .95, turned)) + mix(vec3(dot(fire, vec3(.45, .45, .1))), fire, .72)) * s.x + candleAt(vP, n);
         /* between the grains it is darker and its colour is deeper; a broken face is pale */
         float pit = smoothstep(.58, .24, a * .5 + b * .5) * .55;
         vec3 k = mix(colour, vec3(dot(colour, vec3(.34))), .10) * mix(vec3(1.14), colour * .6 + .45, pit) * (.86 + .24 * c + .16 * (vC - .5));
