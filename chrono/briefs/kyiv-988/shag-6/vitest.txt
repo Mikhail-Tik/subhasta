@@ -1,0 +1,10 @@
+RUN  v5.1.0 /workspace/subhasta/chrono
+
+
+ Test Files  271 passed (271)
+      Tests  3478 passed (3478)
+   Start at  10:30:53
+   Duration  650.11s (tests 82%, import 18%, transform 1%)
+
+    Isolate  271 workers spawned · ~162ms startup each (spawn + environment, per file)
+             at least ~21.79s faster with isolate: false — reuses workers across files instead of one per file
