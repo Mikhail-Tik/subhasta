@@ -124,9 +124,19 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera) {
     look.set(r.x,surfaceHeight(r.x,r.z)+1.17,r.z).lerp(trough,.25);
     look.y+=.11;
     look.lerp(point.copy(bucket.position).add(new T.Vector3(0,-.162,0)),work*.94);
+    // On giving the bucket back the woman, her bundle and the open
+    // road behind her belong in the same view. Pass above the rim.
+    const since=r.elapsed-w.returned;
+    const reply=w.served && w.returned>=0?ease(0,1.32,since)*(1-ease(5.3,7,since)):0;
+    if(reply>0){
+      const x=639.7, z=centre(x)+13.75, y=surfaceHeight(x,z);
+      eye.lerp(point.set(x-1.35,y+1.56,z-1.53),reply);
+      eye.y+=.23*Math.sin(reply*Math.PI);
+      look.lerp(point.set(x,y+1.17,z),reply);
+    }
     camera.position.lerp(eye,k);start.copy(camera.quaternion);camera.lookAt(look);
     camera.quaternion.slerpQuaternions(start,rotation.copy(camera.quaternion),k);
-    camera.fov=T.MathUtils.lerp(camera.fov,51-6*work+5*drink,k);
+    camera.fov=T.MathUtils.lerp(camera.fov,51-6*work+5*drink-7*reply,k);
     camera.updateProjectionMatrix();
     return camera.position.distanceTo(look);
   };

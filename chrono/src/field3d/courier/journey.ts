@@ -65,7 +65,7 @@ export class Journey {
       if(r.water.served&&!r.water.holding)this.changeSeat(); else r.water.take(this.standing);
       return;
     }
-    if (w.holding && !w.observing) w.eye();
+    if (w.holding && !w.observing && w.line(r)==='Смотреть') w.eye();
     else w.take(r);
   }
   changeSeat() {

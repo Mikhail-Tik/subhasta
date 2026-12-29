@@ -184,17 +184,20 @@ export function officer(f: Figure, assets: Wardrobe) {
       turn('upperR', .14 + split * (-.762 - lean + hands), -.25 * (1 - split), -.13 + split * .065);
       turn('armR', -.49 + split * (-.912 + .62 * hands), -.13 + split * .502);
       turn('handR', -.11 + .09 * split, .173 * split, -.106 * split);
+      palm.hold(palm.right(split),0);
       return { right: palm.right(split), left: poseLeft(1), split, reverse: true };
     }
-    turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands - reach - take*.376, .01+take*.18, -.056 - .009 * w);
-    turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take + .74*dip, .11 + .262 * w + take*(1.04+spin*.47)+1.13*dip);
+    turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands - reach - take*.376, .01+take*(-.31), -.056 - .009 * w);
+    turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take + .74*dip, .11 + .262 * w + take*(-.27+spin*.47)+1.13*dip);
     turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w, -.014 - .092 * w+.42*spin*take);
-    const close=1-.24*take-.105*dip;
+    const close=1-.37*take-.105*dip;
     if (dip && handle) placeArm(handle,()=>palm.right(close),dip);
     turn('upperL', .14 + split * (-.766 - lean + hands - .65 * reach), .25 * (1 - split), .13 - split * .063);
     turn('armL', -.49 + split * (-.912 - .034 * breath + .76 * hands + .78 * reach), .13 - split * .5);
     turn('handL', -.11 + .083 * split, -.17 * split, .101 * split);
-    return { right: palm.right(close), left: poseLeft(Math.max(dip,take,split)), split: split*(1-take), reverse: take>0 || dip>0 };
+    const right=palm.right(close);
+    palm.hold(right,take);
+    return { right, left: poseLeft(Math.max(dip,take,split)), split: split*(1-take), reverse: take>0 || dip>0 };
   }
   return { mesh, pose };
 }

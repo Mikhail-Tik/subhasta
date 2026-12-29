@@ -1,3 +1,4 @@
+import { exhale } from './vapour';
 import { baggage } from './baggage';
 import { aftermath } from './aftermath';
 import * as T from 'three';
@@ -7,8 +8,8 @@ import { middle } from './middle';
 import { B, P, horseAndRider } from '../geometry';
 import { Kit } from '../room/props';
 import { rearGuard } from './scenery';
-import { fileBend } from './way';
-import { order, loop, present, forwardX, forwardZ, type Motion } from './formation';
+import { centre, fileBend } from './way';
+import { order, loop, marcherX, type Queue, present, forwardX, forwardZ, type Motion } from './formation';
 import { atmosphere, type Air } from './air';
 import { rise, surfaceHeight } from './land';
 import { shako } from './portrait';
@@ -191,7 +192,13 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           #if KIND == 0
             if (fabric==${P.flash}) p=vec3(0.,1.47,-.036);
             float sway=(.009+.022*age)*sin(t)*pace;
-            float width=.98+.065*sin(phase*7.1);
+            float width=.974+.089*sin(phase*7.1);
+            float stoop=.067+.069*sin(phase*2.41)+.08*senior;
+            float shoulder=.047*cos(phase*.93);
+            p.z-=stoop*smoothstep(1.05,1.79,p.y);
+            p.y+=p.x*shoulder*smoothstep(.8,1.36,p.y);
+            dye*=.937+.136*cos(phase*.41+5.33*p.x);
+
             float reach=smoothstep(.93,.99,sin(.82*time+phase*13.21));
             if(b!=${B.head}) p.x*=width;
             float grime=.91+.19*sin(5.44*phase)+.08*sin(p.y*11.+phase);
@@ -207,7 +214,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             if((b>=3&&b<=6)||b==26||b==27){
               float d=(b==3||b==4||b==26)?0.:3.14159;
               float swing=pace*(1.-smoothstep(.12,.98,p.y));
-              p.z+=.286*sin(t+d)*swing;
+              p.z+=(.287+.054*sin(phase*.6))*sin(t+d)*swing;
               p.y+=.107*max(0.,cos(t+d))*swing;
             }
             if(b==7||b==8){
@@ -344,29 +351,29 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           // axle loses coverage, it never turns into a bright disc.
           float spot=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
           if(spot+.0001<end)discard;
-          paint(mix(fog,vec3(.358,.409,.515),veil*farFog*(1.23-opacity)));
+          paint(mix(fog,vec3(.358,.409,.515),veil*farFog*(1.23-opacity)*(1.-.89*glass)));
         }`});
     const mesh = new T.Mesh(g, material);
     mesh.frustumCulled = false;
     scene.add(mesh);
     return { mesh, rows, count: 0 };
   }
-  const train = line(wagon(), 4, 2), wheels = line(wheel(false).rotateY(Math.PI / 2), 16, 3);
-  const draught = line(team(), 4, 1);
+  const train = line(wagon(), 14, 2), wheels = line(wheel(false).rotateY(Math.PI / 2), 56, 3);
+  const draught = line(team(), 7, 1);
   const walking = line(middle(false), order.length, 0);
   // A single box around the entire procession also submitted all the
   // wagons behind the camera in a close-up of the hand.
   const file = line(middle(false, 'near'), order.length*4, 0);
   const further = line(middle(false, 'far'), order.length * 4, 0);
-  const pulling = line(middle(true, 'near'), 4, 1);
-  const rear = line(horseAndRider('near','kiver'),rearGuard.length,1,true);
+  const pulling = line(middle(true, 'near'), 14, 1);
+  const rear = line(horseAndRider('near','kiver'),rearGuard.length+1,1,true);
   const groups = [walking, train, draught, wheels, file, further, pulling, rear];
   // One instanced draw for contact shadows, in the same sloping frames as
   // the figures. They fade into the hollow together with the feet.
   const contact = new T.InstancedBufferGeometry();
   contact.setIndex([0, 1, 2, 2, 1, 3]);
   contact.setAttribute('position', new T.Float32BufferAttribute([-1,0,-1, 1,0,-1, -1,0,1, 1,0,1], 3));
-  const prints = new T.InstancedInterleavedBuffer(new Float32Array((order.length + 12) * 2 * 7), 7).setUsage(T.StreamDrawUsage);
+  const prints = new T.InstancedInterleavedBuffer(new Float32Array((order.length + 44) * 2 * 7), 7).setUsage(T.StreamDrawUsage);
   contact.setAttribute('where', new T.InterleavedBufferAttribute(prints, 3, 0));
   contact.setAttribute('floorData', new T.InterleavedBufferAttribute(prints, 4, 3));
   const shade = new T.Mesh(contact, new T.ShaderMaterial({
@@ -379,8 +386,15 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       void main(){
         uvShadow=position.xz;
         vec2 d=uvShadow*floorData.zw;
+        float dawn=smoothstep(47.,121.,where.x)*(1.-smoothstep(710.,952.,where.x));
+        float lengthen=3.86*dawn*step(.51,floorData.z)*(1.-step(.8,floorData.z));
+        float fraction=(1.-position.x)*.5;
+        d.x-=lengthen*fraction;
+        d.y+=lengthen*fraction*.34;
+        uvShadow.x=1.-2.*fraction;
+        uvShadow.y*=1.+.78*dawn*step(floorData.z,.55);
         d.y-=d.x*.19;
-        density=.61*(1.-smoothstep(6.,25.,distance(cameraPosition,where)));
+        density=mix(.61,.43,dawn)*(1.-smoothstep(6.,25.,distance(cameraPosition,where)));
         gl_Position=projectionMatrix*viewMatrix*vec4(where+vec3(d.x,.021+dot(d,floorData.xy),d.y),1.);
       }`,
     fragmentShader: /* glsl */ `
@@ -426,7 +440,10 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       a[first + 6] = mesh === train ? .95 : .43;
     }
   }
-  return (t: number, motion?: Motion[]) => {
+  const steam=exhale(u),bridle=new T.Matrix4().makeRotationY(heading+Math.PI);
+  bridle.setPosition(466,surfaceHeight(466,centre(466)+3.55)-.06,centre(466)+3.55);
+  scene.add(steam.mesh);
+  return (t: number, motion?: Motion[],queue?:Queue) => {
     columnTime.value = t;
     camera.updateMatrixWorld();
     view.setFromProjectionMatrix(m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
@@ -435,10 +452,27 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     // Repeat through the fog, retaining the delay, path and wheel phase
     // of the instance used by Passage for collisions on the near road.
     const eye = camera.position.x;
+    steam.mesh.visible=Math.abs(eye-466)<23;
+    if (steam.mesh.visible)steam.update(bridle,t*.94);
+    if(Math.abs(eye-466)<107)at(rear,44,466,centre(466)+3.55,.983,Math.PI);
+    if(queue&&eye>536){
+      for(const [i,f] of queue.fast.entries())
+        at(walking,153+i,f.x,centre(f.x)+f.d,1.012+i*.019,.024,0,
+          {side:0,angle:0,lag:(f.x-635+i*4.7)/.83-t,pace:f.x>=943-i*4.7?0:1,signal:0});
+      if(eye>895)queue.carts.forEach(({x,d,motion:m},k)=>{
+        const z=centre(x)+d, i=k+13;
+        at(train,i,x,z,1,0,0,m);
+        at(draught,i,x+2.46,z-.4674,1,0,0,m);
+        for(let a=0;a<4;a++) {
+          const dx=a<2?-.66:.66,dz=a%2?-.66:.66;
+          at(wheels,i*4+a,x+dx+.19*dz,z+dz-.19*dx,1,0,.55,m);
+        }
+      });
+    }
     if(eye<196) rearGuard.forEach(([x,z,a],i)=>at(rear,27+i,x,z,.973+.016*i,a));
     for (let i = 0; i < order.length; i++) {
       const o = order[i], move = motion?.[i];
-      const first = loop(o.x + .83 * (t + (move?.lag ?? 0)), eye);
+      const first = marcherX(i,loop(o.x + .83 * (t + (move?.lag ?? 0)), eye),t);
       const depth = eye < 36 ? 49 : 134;
       for (let x = first - 156; x <= first + 156; x += 52) {
         if (Math.abs(x - eye) > depth || !present(i, x, t + (move?.lag ?? 0))) continue;

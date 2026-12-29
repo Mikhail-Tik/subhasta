@@ -58,13 +58,15 @@ const wave=(a:number,b:number,t:number)=>ease(a,a+.58,t)*(1-ease(b-.76,b,t));
 // Work on the shared skeleton after its breathing / looking poses. The
 // model, skin, IK, cloth and eye movements all come from the room kit.
 function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
+  const visit=p.meeting==='town'||p.meeting==='water'?1:j.ride.encounters.visits[p.meeting].count;
+  const again=visit>1?Math.sin(visit*1.89+.31*p.x):0;
   const lead=(side:-1|1,arm:Arm,k=1)=>led(b,side,arm,k,s,.185);
   const h=j.ride, watch=ease(28,6,Math.abs(h.x-p.x));
   const look=Math.atan2(p.x-h.x,centre(p.x)+p.side-h.z)-T.MathUtils.degToRad(p.turn);
   const glance=(f:number)=>{b.q[2]=qmul(turnY(f*T.MathUtils.clamp(Math.atan2(Math.sin(look),Math.cos(look)),-.94,.94)),qmul(turnX(.17*f),b.q[2]))};
   switch(p.meeting) {
     case 'aside':
-      glance(watch); lead(1,aim([.16,1.22,-.18]),wave(.8,6.3,t)); break;
+      glance(watch); lead(again>0?-1:1,aim([.16,1.22,-.18]),wave(.8,6.3,t)); break;
     case 'prayer': {
       const reach=wave(.25,8.55,t),off=wave(1,7.85,t);
       // Take the brim in the LEFT hand. The right stays free for the
@@ -81,7 +83,8 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
         rows[12*BONES+7]=1;
         q.toArray(rows,12*BONES+8);hat.toArray(rows,12*BONES+12);
       }
-      const a=wave(2.05,5.95,t);
+      const a=wave(3.61,7.85,t);
+      t-=1.8;
       const place=new T.Vector3(.045,1.536,-.188)
         .lerp(new T.Vector3(.04,1.128,-.233),ease(2.96,3.59,t))
         .lerp(new T.Vector3(.193,1.333,-.208),ease(3.84,4.33,t))
@@ -92,29 +95,51 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
     }
     case 'friends': {
       const hand=p.id==='nearest'?1:-1;
-      lead(hand,aim([.295,.98,-.099],.88)); break;
+      lead(hand,aim([.323,1.011,.214],.88)); break;
     }
     case 'drummer':
-      b.q[2]=qmul(turnX(-.34+.03*Math.sin(t)),b.q[2]);break;
+      b.q[2]=qmul(turnX(-.34+.055*Math.sin(t*1.29+again)),b.q[2]);break;
     case 'bridge':
       glance(watch);
-      lead(1,hang({at:[.43+.18*Math.sin(t*3),1.55+.21*Math.cos(t*3),-.315],fingers:[.6,.18,-.8],palm:[-.31,0,-.9],curl:.1}),wave(.22,7.18,t));break;
+      lead(1,hang({at:[.43+.18*Math.sin(t*3+again),1.55+.21*Math.cos(t*3+again),-.315],fingers:[.6,.18,-.8],palm:[-.31,0,-.9],curl:.1}),wave(.22,7.18,t));break;
     case 'hail': {
       glance(watch);
-      const held=wave(.77,5,t);
+      const held=wave(.77,6.2,t);
       lead(1,hang({at:[.153,1.438,-.18],palm:[-1,0,.08],fingers:[-.35,.69,-.71],curl:.18}),held);
       rows[12*BONES+15]=held*(.53+.36*Math.sin(18*t));
       b.q[2]=qmul(turnX((h.encounters.answered?-.31:.079)*wave(4,5.55,t)),b.q[2]);
       break;
     }
-    case 'water':glance(.85*watch*wave(1,13,t%17));break;
+    case 'water':{
+      const reply=h.water.served && h.water.returned>=0?wave(0,6,h.elapsed-h.water.returned):0;
+      glance(Math.max(reply,.85*watch*wave(1,13,t%17)));
+      lead(1,aim([.172,1.111,-.193],.61),reply);
+      b.q[2]=qmul(turnX(.13*reply*Math.sin(2.6*t)),b.q[2]);
+      rows[12*BONES+15]=reply*(.42+.31*Math.sin(t*17.2));
+      break;
+    }
     case 'push': {
-      const shove=.5+.5*Math.sin(t*2.46+(p.id==='nearWheel'?0:.64));
+      const shove=.5+.5*Math.sin(t*2.46+again+(p.id==='nearWheel'?0:.64));
       b.q[2]=qmul(turnX(-.38+.12*shove),b.q[2]);
+      b.q[1]=qmul(turnX(-.19-.05*shove),b.q[1]);
+      for(const m of [2,3,6])b.t[m][2]-=.12+.034*shove;
       for (const side of [-1,1] as const) lead(side,hang({at:[.086,1.038+.04*shove,-.416],free:true,palm:[.09,-.35,-1],fingers:[.07,.9,-.35],curl:.22}));
       break;
     }
-    case 'shoe':if(!p.sitting) glance(watch*.85);break;
+    case 'shoe':
+      if(!p.sitting) {
+        glance(watch*.85);
+        b.q[2]=qmul(turnX(.14*wave(4,7,t)),b.q[2]);
+      }
+      break;
+    case 'town': {
+      if(p.id==='arrival'){
+        lead(1,aim([.03,1.116,-.229],.68));
+        lead(-1,aim([.062,1.046,-.255],.51));
+        b.q[2]=qmul(turnX(-.179+.051*Math.sin(t*1.12)),b.q[2]);
+      }
+      break;
+    }
   }
 }
 

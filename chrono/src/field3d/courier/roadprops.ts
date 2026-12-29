@@ -7,7 +7,7 @@ import { bearing, centre, ease } from './way';
 import type { Journey } from './journey';
 
 const iron=0x36332d, oak=0x61422b, elm=0x8c6743;
-const rnd=dice(1241);
+
 type V=[number,number,number];
 const bead=(a:number,h:number,r:number):V=>[r*Math.cos(a),h,r*Math.sin(a)];
 const world=(x:number,d:number,h=0):V=>[x,surfaceHeight(x,centre(x)+d)+h,centre(x)+d];
@@ -29,7 +29,7 @@ function drum(k:Kit) {
 // The shafts, boards and bed follow the same pitched frame as the wheels.
 // A folded greatcoat and straw soften the high board at the sleeper's back.
 function cart(sleep:boolean, town:boolean) {
-  const b=new Kit();
+  const b=new Kit(),rnd=dice(1241);
   for (let i=-2;i<=2;i++)b.box(.205,.055,2.27,i%2?oak:elm,[i*.207,.65,0]);
   for(const s of [-1,1]){
     b.stick([-.77,.54,.72*s],[.77,.54,.72*s],.071,.064,iron,8);
@@ -80,7 +80,11 @@ export function roadProps(scene:T.Scene,_u:Air) {
     wagon.rotation.order='YXZ';
   }
   const bag=new Kit();
-  bag.painted(pack().rotateX(-1.57));
+  bag.painted(pack().rotateX(-1.57).scale(1.12,1.13,1.2));
+  for (const s of [-1,1]) {
+    bag.stick([s*.122,.103,-.057],[s*.196,.323,-.026],.018,.016,0x483728,9);
+    bag.stick([s*.196,.323,-.026],[s*.249,.323,-.058],.018,.016,0x745839,9);
+  }
   for (const sign of [-1,1]) bag.stick([.112*sign,.119,0],[sign*.231,.291,-.111],.017,.014,0x39241b,7);
   const carry=add(bag.done(),280,4);
   const stool=new Kit();
@@ -94,12 +98,20 @@ export function roadProps(scene:T.Scene,_u:Air) {
     const g=new T.SphereGeometry(.18,13,10);
     bundles.put(g.scale(1.4,1.09,1.1),[0x574d42,0x997553,0x67534a][i],[.08*i,.17*i+.17,.28*i],[0,i,.25]);
   }
+  // A cloth bundle knotted over the family's remaining things.
+  for(let i=0;i<4;i++){
+    const a=i*1.51;
+    bundles.stick([.15+.18*Math.cos(a),.573,.451+.18*Math.sin(a)],[.152,.747,.44],.035,.023,0xa79069,6);
+  }
+  bundles.ball(.073,0x99785a,[.152,.732,.444]);
+  for(let i=0;i<3;i++)
+    bundles.stick([.149,.766,.446],[.144+.085*Math.sin(2*i),.883,.463+.066*Math.cos(2*i)],.035,.065,0x7b5d48,6);
   bundles.cyl(.159,.156,.43,oak,[.1,.155,.29]);
   add(bundles.done(),639.6,13.21,.65);
   return {
     carry(p:T.Vector3) {
-      carry.position.copy(p);carry.position.y+=.698;carry.position.z+=.5;
-      carry.position.x+=.16;
+      carry.position.copy(p);carry.position.y+=.642;carry.position.z+=.5;
+      carry.position.x-=.243;
     },
     update(j:Journey,t:number,warm:boolean){
       const age=j.ride.encounters.visits.push.time;

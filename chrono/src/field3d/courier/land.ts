@@ -223,6 +223,11 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       vec2 yardSoil=vec2(p.x-638.,crossRoad-13.5);
       c*=1.-.35*exp(-dot(yardSoil,yardSoil)*.15);
       c*=1.-.69*exp(-square(yardSoil.x*.87)-square((yardSoil.y+.49)*2.1));
+      if (p.x>78.&&p.x<181.) {
+        float weeds=.15*billow(p*.32);
+        c*=1.-weeds;
+
+      }
       paint(air(mix(c,farCrop,smoothstep(58.,92.,dist)),pos));
     }`});
   const group = new T.Group();
@@ -333,7 +338,7 @@ function crowns(u: Air) {
         float sun=dot(outward,vec3(-.48,.57,-.66));
         // Thin out twigs at a grazing angle, before the polygon edge.
         float rim=1.-smoothstep(.21,.77,dot(outward,normalize(toward)));
-        if(leaves<.285+.48*rim)discard;
+        if(leaves<.376+.351*rim)discard;
         vec3 green=mix(vec3(.033,.05,.063),vec3(.148,.181,.151),
           clamp(.23+.42*sun+.34*leaves+.17*branch.y,0.,1.));
         paint(air(green,pos));

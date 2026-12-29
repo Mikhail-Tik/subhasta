@@ -128,7 +128,7 @@ export async function startCourier(host: HTMLElement) {
     leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
     mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0));
     folk.update(journey,s);
-    atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion);
+    atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion,ride?.queue);
   }
   const cue=new T.Vector3();
   function draw(seconds: number) {
@@ -144,7 +144,7 @@ export async function startCourier(host: HTMLElement) {
         if(cue.z>1 || cue.z< -1)cue.set(0,-.44,0);
       } else cue.set(0,-.44,0);
       const cx=T.MathUtils.clamp(50+cue.x*50,23,77);
-      const cy=T.MathUtils.clamp(61-cue.y*50,17,84);
+      const cy=T.MathUtils.clamp((w.holding?73:61)-cue.y*50,17,84);
       caption(riding,journey.noRoom,journey.standing,arrival,hint,cx,cy,r.water.holding||w.observing);
     }
   }

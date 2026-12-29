@@ -16,9 +16,9 @@ export class Watch {
   raised = 0;
   lens = 0;
   yaw = 1.09;
-  tilt = .199;
-  field = 15;
-  focus = 82;
+  tilt = .147;
+  field = 12;
+  focus = 68;
   adjusted = false;
   private wayside = false;
   spin = 0;
@@ -77,7 +77,7 @@ export class Watch {
     if (!this.here) return '';
     if (this.read) return lookout.find.source+' · эта встреча — реконструкция';
     if (this.observing) return !this.adjusted && this.through<4 ? 'Резкость · колесо' : '';
-    if (this.holding) return 'Смотреть';
+    if (this.holding) return this.through>0 ? 'Вернуть' : 'Смотреть';
     if (r.speed) return 'Придержать';
     const late = r.elapsed>lookout.memory.after;
     const speech = this.visits>1 || this.taken ? lookout.person.returning : late ? lookout.person.late : lookout.person.first;

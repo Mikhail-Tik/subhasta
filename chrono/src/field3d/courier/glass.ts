@@ -16,12 +16,12 @@ const note: Figure['note'] = {
 function instrument() {
   const k = new Kit(), brass = 0xb98140, black = 0x241a13, russet = 0x63351f;
   const belt = (lo: number, hi: number, r: number, tint: number) => k.stick([0, 0, lo], [0, 0, hi], r, r, tint, 48);
-  belt(-.07, .198, .028, russet);
+  belt(-.07, .198, .024, russet);
   belt(-.215, -.05, .0235, brass);
   belt(-.275, -.215, .019, brass);
   for (let i = 0; i<36; i++) {
     const a = i*.17453;
-    k.stick([.028*Math.cos(a), .028*Math.sin(a), -.055], [.028*Math.cos(a), .028*Math.sin(a), .191],
+    k.stick([.024*Math.cos(a), .024*Math.sin(a), -.055], [.024*Math.cos(a), .024*Math.sin(a), .191],
       .00056, .00066, i%3 ? russet : 0x6f4423, 4);
   }
   for (const [a, b, r] of [[-.281, -.254, .026], [-.224, -.204, .027], [-.071, -.048, .032], [.155, .211, .034], [.21, .254, .039]]) {
@@ -45,7 +45,7 @@ function instrument() {
 export function hill(scene: T.Scene, camera: T.PerspectiveCamera) {
   const male: Figure = {
     id : lookout.person.id, dress: 'guard-horse-officer-1812', space: 'field', pose: 'stand', years : 36,
-    at : [lookout.site.x, topZ], depth : -surfaceHeight(lookout.site.x, topZ), turn : -144, height : 1.7,
+    at : [133.46, topZ+3.12], depth : -surfaceHeight(133.46, topZ+3.12), turn : -47, height : 1.7,
     wears : {hat: 'forage',kit: 'off'}, does : [{act: 'warm',note}], note,
   };
   const human = buildPeople([male], {year : 1812})!;
@@ -77,7 +77,7 @@ export function hill(scene: T.Scene, camera: T.PerspectiveCamera) {
       const g = glass.position;
       // Look along the forearm and then over the brow. The forearm and
       // glove here are the rider's ordinary bones, including on foot.
-      pivot.set(.431, .168, .318).applyAxisAngle(T.Object3D.DEFAULT_UP, r.yaw).add(palm);
+      pivot.set(-.42, .28, .12).applyAxisAngle(T.Object3D.DEFAULT_UP, r.yaw).add(palm);
       camera.position.lerp(pivot, lift);
       start.copy(camera.quaternion);
       camera.lookAt(sight.copy(g));

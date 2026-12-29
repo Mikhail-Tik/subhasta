@@ -2,7 +2,7 @@ import * as T from 'three';
 import { Kit } from '../room/props';
 import { atmosphere, dice, world, type Air } from './air';
 import { rise, surfaceHeight } from './land';
-import { freight, huts, rails, wrecks } from './scenery';
+import { battery, freight, huts, rails, wrecks } from './scenery';
 import { bridge, centre, topZ } from './way';
 import { pack, wheel } from './road';
 import { firesAt } from './flame';
@@ -31,6 +31,10 @@ function joinery(u: Air) {
         float k=.34+.21*N.y+.43*max(0.,dot(N,normalize(sun()+vec3(.0,.44,.0))));
         vec3 planks=pow(dye,vec3(.4545))*vec3(.782,.822,.871)*k*(.72+.59*knots);
         float wet=1.-smoothstep(1.2,4.62,abs(pos.z+16.28+.19*pos.x+.97));
+        if(pos.x>598.){
+          float aged=.68+.46*billow(uv*.49)+.13*billow(uv*8.);
+          planks*=vec3(.951,1.,1.023)*aged;
+        }
         if(abs(pos.x-463.)<8.1) planks*=1.-.4*wet;
         paint(air(planks,pos));
       }`,
@@ -83,11 +87,12 @@ function span(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
 function houses(scene: T.Scene, mat: T.ShaderMaterial) {
   const k = new Kit(), r = rnd();
   for (const {x, z, a, width : w, length : l, h} of huts) {
-    const paint = r()<.36 ? 0x86654a : 0x634831;
+    const weather=Math.cos(13*x);
+    const paint = r()<.36 ? 0x86654a : weather<-.31?0x534334:0x634831;
     const roof = r()<.43 ? 0x94724b : 0x634e3b;
     const wall = (b : Kit) => {
       b.box(l, h+2, w, oak, [0, h*.5-1, 0]);
-      const boards = 9, peak = l*(.29+.096*r());
+      const boards = 9, peak = l*(.263+.117*r()+.059*weather);
       const slope = Math.atan(peak/(.5*l+.37));
       for (let row = 0; row<boards; row++) {
         const span = l*(1-row/boards);
@@ -109,6 +114,18 @@ function houses(scene: T.Scene, mat: T.ShaderMaterial) {
         for (const end of [-1, 1]) b.rod([0, h+peak-.06, w*.51*end], [sign*(l*.5+.44), h-.19, w*.51*end], .121, timber);
         const side = sign*(w*.5+.148);
         if (x<1074) {
+          // Failing eaves, split shingles and patched corners.
+          const mix=dice(Math.floor(x*973)+sign*317);
+          for(let j=0;j<39;j++){
+            const t=mix(),cx=.245*l+.46*mix()*l*.51;
+            const y=h+(1-cx/(l*.5+.37))*peak+.117;
+            b.box(.412+mix()*.73,.068,.123+.29*mix(),[0x564535,0x93775a,0x675338][j%3],
+              [sign*cx,y,w*(t-.5)],[.01+.04*mix(),.14*mix(),-sign*slope]);
+          }
+          if(weather<.5) {
+            for(let j=0;j<5;j++)b.box(.188,.99+.32*mix(),.058,j%3?0x453b2d:0x665341,
+              [-sign*l*.38+.16*(j-2),.56,side+sign*.055],[0,.021,.08*mix()]);
+          }
           const wood = r()<.5 ? 0x5b492e : 0x674737;
           for (let row = 0; row <= 20; row++) {
             const t = row*.05;
@@ -123,8 +140,8 @@ function houses(scene: T.Scene, mat: T.ShaderMaterial) {
           if (x<1074 && Math.abs(t-sign*.34)<.16)continue;
           const cx = l*t, y = h*.58;
           if (x<1074 && r()<.57) for (const dir of [-1, 1]) {
-            const rot = sign*dir*(r()*.73);
-            b.box(.392, 1.081, .06, r()<.6 ? 0x666c55 : 0x806045, [cx+.62*dir, y, side+sign*.09], [0, rot, 0]);
+            const rot = sign*dir*(r()*1.31);
+            b.box(.392, 1.081, .06, r()<.6 ? 0x666c55 : 0x806045, [cx+.62*dir, y, side+sign*.09], [0, rot, .067*weather]);
           }
           b.box(.95, 1.24, .104, 0x967c5e, [cx, y, side]);
           b.box(.737, 1.04, .105, r()<.08 ? 0xc09353 : 0x191716, [cx, y, side+sign*.032]);
@@ -188,6 +205,22 @@ function lookoutSite(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
     ruin.stick([.5, -.19, .1], [.9, 1.43, .29], .057, .036, oak);
     k.painted(ruin.done().rotateY(a).translate(x, y, z));
   }
+  for (const [x,z,a] of battery) {
+    const chassis=new Kit();
+    for(const sign of [-1,1]) {
+      const intact=sign<0&&x!==72;
+      chassis.painted(wheel(!intact).scale(1.29,1.29,1.29).rotateX(intact?-.08:-.37)
+        .translate(.06,intact?.726:.521,.934*sign));
+      chassis.stick([-.73,.89,.32*sign],[1.13,.611,.29*sign],.131,.129,0x454631,7);
+      chassis.stick([1.13,.611,.29*sign],[1.74,.18,.18*sign],.12,.085,timber,6);
+      chassis.box(.233,.35,.182,0x25231d,[-.22,.789,.32*sign],[0,0,-.139]);
+    }
+    chassis.stick([0,.69,-1.12],[0,.69,1.12],.094,.106,0x382f26);
+    chassis.box(1.05,.62,.61,0x50452f,[.17,.325,1.746],[.16,-.2,.07]);
+    chassis.box(1.09,.083,.64,0x69563b,[.16,.71,2.01],[1.16,-.19,.032]);
+    for(let i=0;i<5;i++) chassis.stick([-1.16,.03,i*.27],[-1.24,.04,i*.27+.42],.14,.11,0x40362b);
+    k.painted(chassis.done().rotateY(a).translate(x,surfaceHeight(x,z),z));
+  }
   const heat = [134.5, topZ+2.1];
   for (let i = 0; i<14; i++) {
     const a = i*2.4, xx = heat[0]+Math.sin(a)*.27, zz = heat[1]+Math.cos(a)*.32;
@@ -196,7 +229,7 @@ function lookoutSite(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
   k.cyl(.31, .41, .54, oak, [136, surfaceHeight(136, topZ+.76)+.195, topZ+.76]);
   scene.add(new T.Mesh(k.done(), mat), firesAt(u, [heat]));
   // The smoke comes from scattered embers. It widens in the crosswind.
-  const beds = [heat, [45, -6], [38, -18], [-21, -43], [7, -40], [-38, -6], [14, -28], [18, -27], [-10, 23], [-41, 19], [26, 21]];
+  const beds = [heat, [56,-51], [37,-61], [62,-21], [45, -6], [38, -18], [-21, -43], [7, -40], [-38, -6], [14, -28], [18, -27], [-10, 23], [-41, 19], [26, 21]];
   const smoke = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.ShaderMaterial({
     uniforms : u, transparent : true, depthWrite : false, side: T.DoubleSide,
     vertexShader: /* glsl */ `
@@ -219,7 +252,7 @@ function lookoutSite(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
         float wind=billow(v*5.+vec2(seed,-.13*time));
         float w=billow(v*vec2(7.,11.)+vec2(seed+wind,wind-.19*time));
         float e=abs(v.x+.44*(wind-.5));
-        float a=.53*(1.-smoothstep(.04,.14+.38*v.y,e+.25*(.5-w)));
+        float a=(.53+.18*glass)*(1.-smoothstep(.04,.14+.38*v.y,e+.25*(.5-w)));
         a*=smoothstep(.06,.21,v.y)*(1.-smoothstep(.33,1.,v.y))*(.36+w);
         gl_FragColor=vec4(pow(mix(vec3(.22,.261,.299),vec3(.78,.72,.628),w),vec3(2.2)),a);
         #include <colorspace_fragment>

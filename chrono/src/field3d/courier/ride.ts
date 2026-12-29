@@ -2,7 +2,7 @@ import { Water, Crossings } from './crossings';
 import { footing, limits, town, ease, yardDistance } from './way';
 import { trees, supplies, railPosts } from './scenery';
 import { Reactions } from './reactions';
-import { Passage, roadOffset } from './formation';
+import { Passage, Queue, roadOffset } from './formation';
 import { surfaceHeight, woodland } from './land';
 
 export const headings = { walk: 1, trot: 2, gallop: 3 } as const;
@@ -96,6 +96,7 @@ export class Ride {
   // footprints. A passing cart also has to leave room for the dismount.
   readonly beside = { x: 0, z: 0, side: 0 };
   readonly passage: Passage;
+  readonly queue=new Queue();
   private traffic: readonly Obstacle[] = [];
   constructor(readonly obstacles: readonly Obstacle[], public columnTime = 2 + mountTime) {
     this.passage = new Passage(obstacles, trunks);
@@ -103,6 +104,7 @@ export class Ride {
   private clear(x: number, z: number, yaw: number) {
     const near = byBank.get(Math.floor(x / 8) + 1024 * Math.floor(z / 8));
     return limits(x, z) && canStand(x, z, yaw, this.obstacles) && canStand(x, z, yaw, this.traffic)
+      && (x<580 || canStand(x,z,yaw,this.queue.discs))
       && (!near || canStand(x, z, yaw, near));
   }
 
@@ -120,7 +122,7 @@ export class Ride {
       const x = this.x + .73 * side * dx + .42 * dz;
       const z = this.z + .73 * side * dz - .42 * dx;
       if (!this.clearance(x, z, this.obstacles) || !this.clearance(x, z, this.traffic)
-        || !this.clearance(x, z, trunks)) continue;
+        || (x>580&&!this.clearance(x,z,this.queue.discs)) || !this.clearance(x, z, trunks)) continue;
       this.beside.x = x; this.beside.z = z; this.beside.side = side;
       return true;
     }
@@ -129,6 +131,7 @@ export class Ride {
 
   step(target: number, steer: number) {
     this.elapsed += tick;
+    this.queue.step(this,tick);
     this.traffic = this.passage.advance(this, tick);
     this.columnTime += tick;
     // The rider may no longer steer, but the horse must finish settling.

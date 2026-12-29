@@ -1,4 +1,4 @@
-import type { Motion } from './formation';
+import type { Motion, Queue } from './formation';
 import type { Reactions } from './reactions';
 import { withdrawal } from './road';
 import { company } from './company';
@@ -103,10 +103,10 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
   seat.painted(SHAPES_FIELD1812['field-musket'](0).rotateY(.91).translate(1.91, .009, .57));
   seat.painted(SHAPES_FIELD1812['field-pouch'](0).rotateY(-.72).translate(1.88, .002, .94));
   scene.add(new T.Mesh(seat.done(), new T.MeshStandardMaterial({ vertexColors: true })));
-  return (s: number, columnTime = s, warm = false, reactions?: Reactions, motion?: Motion[]) => {
+  return (s: number, columnTime = s, warm = false, reactions?: Reactions, motion?: Motion[],queue?:Queue) => {
     light.intensity = 5.4 + .62 * Math.sin(11 * s) + .32 * Math.sin(19.8 * s + .47);
     lowFires[0].intensity = 5.6 + .65 * Math.cos(9.3 * s);
     lowFires[1].intensity = 6.6 + .72 * Math.sin(8.7 * s);
-    rest(s, moving(columnTime, motion), warm, reactions);
+    rest(s, moving(columnTime, motion,queue), warm, reactions);
   };
 }

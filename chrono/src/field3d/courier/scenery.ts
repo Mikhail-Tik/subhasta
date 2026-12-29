@@ -1,16 +1,20 @@
 import { dice } from './air';
-import { bridge, centre, fork, lookout, roadside, spur, topZ } from './way';
+import { bridge, centre, fork, roadside, spur, topZ } from './way';
 import { trunkOf } from '../shared/woods';
 import type { Obstacle } from './ride';
 
 // Silhouettes of the covering force over the broken line of wheels.
 // The account does not identify individual men or their precise positions.
 export const rearGuard = [[47, -13, 2.24], [51, -11, 2.99], [46, -9, 3.24], [54, -15, 1.96]];
+// Empty battery position on the reverse slope. The serviceable guns
+// are already gone. Reconstruct only the timber, a broken trail and tyres.
+export const battery=[[67,-46,.137],[72,-43,.039],[77.5,-41,-.34]];
 export const wrecks = [[69, -12, .83], [59, -7, 2.19], [51, -18, -.57], [41, -6, 1.17]];
 export const supplies: Obstacle[] = [
   ...rearGuard.map(([x, z]) : Obstacle => [x, z, 1.16, true]),
+  ...battery.map(([x,z]):Obstacle=>[x,z,1.69,true]),
   ...wrecks.map(([x, z]) : Obstacle => [x, z, 1.15, true]),
-  [lookout.site.x, topZ, .4, true], [132.27, topZ - .86, .43],
+  [133.46, topZ+3.12, .4, true], [132.27, topZ - .86, .43],
   [134.5, topZ + 2.1, .59], [136, topZ + .76, .42],
 ];
 const rnd = dice(9071812);
@@ -52,7 +56,7 @@ for (const [lo, hi, d] of rails) {
 
 // A clear lane remains on the right of the marching column. The wider
 // footprints include the arms, the ends of the shafts and the drum.
-for(const [x,d,r] of [[63,3.05,.39],[63,3.78,.39],[63,4.64,.39],[211,3.84,.43],
+for(const [x,d,r] of [[465.29,3.55,.407],[466,3.55,.47],[466.78,3.55,.447],[63,3.05,.39],[63,3.78,.39],[63,4.64,.39],[211,3.84,.43],
   [455.2,3.64,.39],[550,3.58,.37],[778.48,4.02,.37],[778.52,4.77,.37],
   [923.85,3.71,.55],[925,4.12,.39],[639.7,13.75,.52],[640,15.65,1.22],
   [638.38,13.1,.53],[637.45,13.1,.53],[646,22,4.92],[629,23,5.47],[663,19,4.46]]) {

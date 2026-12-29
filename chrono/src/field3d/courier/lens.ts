@@ -49,7 +49,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         c*=1.+daylight*vec3(.145,.078,-.015);
         float pupil=length(e*vec2(pixel.y/pixel.x,1.));
         if(scope>0.){
-          c=mix(c,max(vec3(.019),(c-vec3(.294,.318,.367))*1.41+.276),scope);
+          c=mix(c,max(vec3(.019),(c-vec3(.244,.273,.296))*1.21+.319),scope);
           float ring=exp(-abs(pupil-.936)*63.);
           vec3 rim=vec3(.035,.023,.018)+ring*vec3(.24,.163,.081)*(.56+.44*e.y);
           c=mix(c,rim,scope*smoothstep(.804,.918,pupil));

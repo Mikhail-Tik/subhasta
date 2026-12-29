@@ -61,7 +61,7 @@ export function card(host: HTMLElement, readSource: () => boolean, act: () => vo
       bar.style.fontSize = (parseFloat(getComputedStyle(bar).fontSize) * innerWidth * .94 / bar.offsetWidth) + 'px';
   }
   const flip = () => show(readSource() ? 0 : index + 1);
-  line.addEventListener('click', () => {if(active)act();else flip();line.blur()});
+  line.addEventListener('click', () => {if(active && !index)act();else flip();line.blur()});
   line.addEventListener('contextmenu',e=>{e.preventDefault();flip()});
   addEventListener('keydown', e => {
     if (e.key === 'Escape') {

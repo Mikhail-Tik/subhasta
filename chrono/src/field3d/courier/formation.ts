@@ -63,7 +63,7 @@ export function column() {
   return (seconds: number, eye = 0, motion?: Motion[]) => {
     for (let i = 0; i < file + 4; i++) {
       const m = motion?.[i] ?? straight;
-      const x = loop(along(i) + step * (seconds + m.lag), eye);
+      const x = marcherX(i,loop(along(i) + step * (seconds + m.lag), eye),seconds);
       place(items, i, present(i, x, seconds + m.lag) ? x : -1e5, m.side, m.angle);
     }
     return items;
@@ -121,7 +121,7 @@ export class Passage {
     this.active = false;
     for (let i = 0; i < this.motion.length; i++) {
       const m = this.motion[i], cart = i >= file;
-      const x = loop(along(i) + step * (r.columnTime + m.lag), r.x);
+      const x = marcherX(i,loop(along(i) + step * (r.columnTime + m.lag), r.x),r.columnTime);
       if (!present(i, x, r.columnTime + m.lag)) {
         Object.assign(m, straight);
         continue;
@@ -190,3 +190,52 @@ export class Passage {
   }
 }
 const empty: readonly Obstacle[] = [];
+
+// The long queue in front of the first houses moves in short advances.
+// A pair on the outer verge catches up to the ranks and passes them.
+// Reuse these same positions for obstruction, sound and the wheel phase.
+export class Queue {
+  private clock=0;
+  private active=false;
+  readonly carts=Array.from({length:13},(_,i)=>({
+    x:968+i*7.65, d:-5.19-.127*Math.sin(i*17),
+    motion:{...straight},
+  }));
+  readonly fast=[{x:638,d:-5.06},{x:633,d:-5.28}];
+  readonly discs:Disc[]=Array.from({length:54},()=>[0,0,.34,true]);
+  step(r:Ride,dt:number) {
+    if(r.x<507&&!this.active)return;
+    this.active=true;
+    const t=this.clock || r.columnTime;
+    // Wait if the messenger or his dismounted body is in the narrow file.
+    const blocked=this.discs.some(([x,z,radius])=>Math.abs(x-r.x)<4 &&
+      (Math.hypot(x-r.x,z-r.z)<radius+1.64 ||
+        (r.beside.side && Math.hypot(x-r.beside.x,z-r.beside.z)<radius+.57)));
+    this.clock=t+(blocked?0:dt);
+    let k=0;
+    const put=(x:number,d:number,w:number)=>{
+      const o=this.discs[k++];
+      o[0]=x;o[1]=-16.28-.19*x+d;o[2]=w;
+    };
+    for(let i=0;i<this.carts.length;i++){
+      const c=this.carts[i], u=(t-166-(12-i)*1.4)*.128;
+      const part=Math.max(0,Math.min(12,u));
+      const distance=1.38*(Math.floor(part)+ramp((part%1)*1.65));
+      c.x=968+i*7.65+distance;
+      c.motion.lag=distance/step-r.columnTime;
+      const a=Math.min(1,(part%1)*1.65);
+      c.motion.pace=blocked?0:2.11*a*(1-a);
+      for(const offset of offsets)put(c.x+offset,c.d,offset>1?.54:.834);
+    }
+    for(let i=0;i<2;i++){
+      const f=this.fast[i];
+      f.x=635+Math.min(308,1.34*t)-i*4.7;
+      put(f.x,f.d,.34);
+    }
+  }
+}
+export function marcherX(i:number, x:number, seconds:number) {
+  if(i>=file||x<64)return x;
+  const pace=.228*Math.sin(i*1.95+.23*seconds)+.082*Math.sin(i*13+.73*seconds);
+  return x+pace*ramp((x-64)/10);
+}

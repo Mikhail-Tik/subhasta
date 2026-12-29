@@ -67,7 +67,10 @@ export const atmosphere = /* glsl */ `
     low=mix(low,low*.27+.11,travel);
     float haze=(r*.010+max(0.,r-7.)*.026*low)*(1.-.36*day);
     c*=1.+day*vec3(.42,.345,.187);
-    haze*=1.-.831*glass;
+    float lift=smoothstep(65.,106.,cameraPosition.x)*(1.-smoothstep(148.,197.,cameraPosition.x));
+    float left=1.-smoothstep(2.,16.,p.z+16.28+.19*p.x);
+    haze+=lift*left*smoothstep(6.,49.,r)*(.06+.79*n(q*.76)+.21*n(3.*q));
+    haze*=1.-.857*glass;
     haze+=max(0.,r-153.)*.016;
     return mix(c,bank(normalize(d))*(.68+.31*smoothstep(0.,120.,r)),1.-exp(-haze));
   }
