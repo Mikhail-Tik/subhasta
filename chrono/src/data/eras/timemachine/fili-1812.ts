@@ -255,13 +255,15 @@ export const fili1812: RoomScene = {
     { id: 'seni', name: 'Сени', kind: 'interior', bounds: [X0 + 0.4, X1 - 0.4, SZ + 0.4, Z0 - 0.35], ceiling: CEIL - 0.05,
       blocks: [[-2.95, -0.25, SZ, -11.0], [2.55, 3.25, -11.35, -10.65]],
       /* U-19 (25 Dec): the entry a step towards the middle of the room, so that a turn of the head does not stop at a wall an arm away (the repeat walk, shots/investor-walk/after/) */
-      eye: [0.7, 1.7, -9.8], aim: [-0.95, 1.3, -8.0], fov: 62,
+      /* Z-9. Допущение. В створе открытой двери виден совет, чуть левее печи. */
+      eye: [-1.32, 1.7, -10], aim: [-0.16, 1.02, -4.2], fov: 62,
       doors: [{ to: 'izba', at: [-0.95, -8.6], label: 'В избу' }, { to: 'street', at: [3.3, -9.7], label: 'На крыльцо, на улицу' }] },
     { id: 'street', name: 'Улица деревни Фили', kind: 'street', bounds: [-60, 60, -36, 40], ceiling: 60,
       blocks: [[X0 - 0.3, X1 + 0.3, SZ - 0.3, Z1 + 0.3],
         ...HOUSES.map((h): [number, number, number, number] => [h.x - 3.8, h.x + 3.8, h.z - 4.3, h.z + 4.3]),
         ...OUT.map((o): [number, number, number, number] => { const [hw, hd] = o.turn === 90 ? [o.d / 2, o.w / 2] : [o.w / 2, o.d / 2]; return [o.x - hw - 0.3, o.x + hw + 0.3, o.z - hd - 0.3, o.z + hd + 0.3]; })],
-      eye: [10.5, 1.7, 8.5], aim: [0.5, 2.3, -2.5], fov: 58,
+      /* Вход виден с улицы, часовой остаётся сбоку. Точка осмотра — допущение. */
+      eye: [12, 1.7, -12.9], aim: [3.95, 1.38, -9.74], fov: 58,
       doors: [{ to: 'seni', at: [4.6, -9.7], label: 'На крыльцо — в избу' }] },
   ],
   fabric: {
