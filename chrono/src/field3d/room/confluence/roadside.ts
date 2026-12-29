@@ -95,7 +95,8 @@ function trail(group:THREE.Group,data:RoomScene){
     const toSand=smooth(-24,-9,x+churn*1.7), track=smooth(3.56,.42,Math.abs(z-9+x*.36)+.44*churn);
     const hem=Math.min(x+35,-3.95-x,z+9.5,37.5-z);
     const overlap=smooth(6.2,1.8,Math.abs(x+14.5));
-    plane.setY(i,.043+.004*churn+.009*track+.028*overlap-.112*smooth(2.9,.3,hem+.44*churn));
+    const ruts=Math.cos(3.7*(z-9+.36*x)+.43*churn);
+    plane.setY(i,.056+.005*churn+.007*track*ruts+.016*overlap-.118*smooth(2.9,.3,hem+.44*churn));
     const shade=colour(0x61532b).lerp(colour(0xb9996f),toSand).lerp(colour(0x90714f),track*.91)
       .multiplyScalar(.89+.142*churn);
     tints.push(shade.r,shade.g,shade.b);
@@ -194,7 +195,9 @@ function trail(group:THREE.Group,data:RoomScene){
       float grit=fract(732.2*sin(dot(floor(p*137.),vec2(.64,73.12))));
       float grain=fract(881.7*sin(dot(floor(p*12.),vec2(32.6,27.14))));
       diffuseColor.rgb*=.7+.29*grit+.15*grain;
-      diffuseColor.rgb=deposits(p,diffuseColor.rgb,(1.-smoothstep(14.,42.,length(vViewPosition)))*smoothstep(.41,.88,dirt.w),1.);
+      float bank=smoothstep(-53.,-21.,p.x)*(1.-smoothstep(.08,.23,dirt.y));
+      vec3 soil=deposits(p,diffuseColor.rgb,(1.-smoothstep(14.,42.,length(vViewPosition)))*smoothstep(.41,.88,dirt.w),1.);
+      diffuseColor.rgb=mix(soil,diffuseColor.rgb*(.81+.27*earthNoise(p*8.)+.14*grit),bank*.66);
     `);
   };
   return wood;

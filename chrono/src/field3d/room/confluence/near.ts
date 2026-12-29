@@ -1,3 +1,4 @@
+import {locks} from './locks';
 import * as THREE from 'three';
 import type {Figure} from '../../../types/sandbox';
 import {faceFor, looksOf} from '../people';
@@ -17,12 +18,12 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   const variant=f.id==='mother'?3:f.id==='anxious'?2:f.id==='little-son'?4:f.id==='joy'?1:0;
   const face=faceFor(f,variant,988),looks=looksOf(f),r=rng(seedOf(f.id));
   const woman=f.dress==='rus-woman',young=(f.years??30)<16;
-  if(young)Object.assign(face,{nose:.66,noseLen:.71,jaw:.81,browThick:.62,eyeSize:1.16});
+  if(young)Object.assign(face,{nose:.66,noseLen:.71,jaw:.81,browThick:.62,eyeSize:1.16,squint:[0,0]});
   const old=young?0:looks?.old??smooth(22,70,f.years??30),seed=.4+60*r();
   const cut=young||f.id==='joy'||r()<.39?'short':'long';
   const style={temple:old*.64,bald:old*.42,volume:young?.24:.04+.14*r(),
     fringe:young?.84:.08+.36*r(),part:r()-.5,curl:.47*r(),nape:.26+.45*r(),burn:young?.01:.83};
-  const head=detailedHead(f.id,face,0,{seed,old,woman,heavy:young?.78:looks?.stout??0,mood:f.id==='joy'||f.id==='mother'?1:young?2:woman?0:Math.floor(r()*4)},
+  const head=detailedHead(f.id,face,0,{seed,old,woman,heavy:young?.78:looks?.stout??0,mood:f.id==='joy'||f.id==='mother'||f.id==='guest'?1:young||f.id==='listener'?2:woman?0:Math.floor(r()*4)},
     woman,1,undefined,undefined,woman,woman?undefined:hairLine(cut,seed,style));
   if(!head)return false;
 
@@ -36,7 +37,9 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
         const mid=Math.exp(-(((Math.abs(x)-.035)/.021)**2+((y+.037)/.025)**2))*smooth(-.024,-.061,z);
         const low=smooth(-.009,-.085,y)*smooth(-.137,-.104,y);
         const nose=Math.exp(-((x/.016)**2+((y+.029)/.018)**2))*smooth(-.084,-.099,z);
-        p.setXYZ(i,x*(1+.13*mid),y+.0146*low,z-.0068*mid+.006*nose);
+        const dy=y-head.lidY;
+        const socket=Math.exp(-(((Math.abs(x)-.029)/.016)**2+(dy/.011)**2))*smooth(-.036,-.067,z);
+        p.setXYZ(i,x*(1+.136*mid),y+.0146*low+.58*dy*socket,z-.0068*mid+.006*nose);
       }
       return g;
     };
@@ -91,7 +94,9 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   if(!woman) {
     const mix=(x:number,y:number)=>Math.min(30,x/Math.max(.004,y));
     const tint:Point=[mix(tone.r,hair.r),mix(tone.g,hair.g),mix(tone.b,hair.b)];
-    hairOf(cut,face,seed,style,false,tint).forEach(g=>b.add(g,hair));
+    const hairpieces=hairOf(cut,face,seed,style,false,tint);
+    if(young)locks(b,hairpieces[0]!,seedOf(f.id),hair,true);
+    hairpieces.forEach(g=>b.add(g,hair));
     if(!young){
       const len=f.id==='joy'?.017:.027+old*.038+.01*r();
       beardOf(face,len,seed,{point:.26*r(),spread:.28+.37*r()},{droop:.11+.4*r()})
@@ -142,7 +147,8 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
       point.fromBufferAttribute(tp,i);
       const u=smooth(-.057,-.142,point.y),front=smooth(-.007,-.062,point.z);
       const tip=point.clone();
-      tip.z-=u*front*(.066+.003*cos(162*point.y));
+      tip.z-=u*front*(.065+.006*cos(162*point.y+11*point.x));
+      tip.y+=u*(.012*sin(22*point.x+.6)+.006*sin(36*point.z));
       tip.x*=1+.23*u;
       point.lerp(tip.applyMatrix4(rest),u);
       tp.setXYZ(i,point.x,point.y,point.z);

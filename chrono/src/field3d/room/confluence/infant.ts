@@ -17,9 +17,9 @@ export function littleOne(b:Batch,seed:number){
   const wrap=(u:number,v:number,thick:number):[number,number,number]=>{
     const a=u*tau, w=(.089+.008*sin(5*v)+.003*sin(3*a+2*v)+.002*cos(6*a-2*v+seed)+thick)*
       smooth(0,.28,v)**.34*smooth(1,.77,v)**.38;
-    return [v*.398-.171,w*cos(a)-.017*sin(3.14*v),w*.95*sin(a)];
+    return [v*.398-.171,w*cos(a)-.017*sin(3.14*v),w*.95*sin(a)+.004*cos(6*a+9*v+seed)*sin(Math.PI*v)];
   };
-  b.add(surface(28,20,(u,v)=>wrap(u,v,0),(_,v)=>.81+.16*v),linen);
+  b.add(surface(34,20,(u,v)=>wrap(u,v,0),(_,v)=>.81+.16*v),linen);
   for(const [j,start] of [.31,.5,.66].entries()){
     b.add(surface(22,8,(u,v)=>{
       const t=start+.21*v+.087*(j%2?1:-1)*cos(u*tau+.26)+.016*sin(2*u*tau+seed);
@@ -52,7 +52,8 @@ export function littleOne(b:Batch,seed:number){
   }
   b.add(surface(66,52,skull,(u,v)=>{
     const [x,y]=skull(u,v),flush=cheek(x,y);
-    return [1+.034*flush,.981-.143*flush,.96-.084*flush];
+    const shade=.09*bulb(x,.009)*bulb(y+.035,.004)+.057*bulb(abs(x)-.021,.016)*bulb(y+.013,.011);
+    return [1+.034*flush-shade,.981-.143*flush-shade,.96-.084*flush-shade];
   }),skin);
   for(const k of [-1,1]){
     b.oval([k*.061,-.017,.001],[.011,.015,.008],skin);
@@ -64,9 +65,9 @@ export function littleOne(b:Batch,seed:number){
       return [x,y,profile(x,y)-.00032-.00137*w*(.89+.19*sin(Math.PI*v))] as [number,number,number];
     };
     b.add(surface(24,8,eye,(u,v)=>{
-      const pupil=bulb((u-.506)*.02+.0012*k,.0056)*bulb((v-.74)*.004,.0054);
+      const pupil=bulb((u-.491)*.02+.0011*k,.0048)*bulb((v-.74)*.004,.0054);
       const iris=1-smooth(.19,.56,pupil), light=bulb(u-.429,.035)*bulb(v-.61,.14);
-      return [.135+iris*.47+.88*light,.077+iris*.42+.91*light,.057+iris*.38+.96*light];
+      return [.135+iris*.565+.88*light,.077+iris*.495+.91*light,.057+iris*.448+.96*light];
     },{open:true}),0xdcd2c1);
     for(const top of [0,1]){
       const lid=surface(21,6,(u,v)=>{
@@ -104,7 +105,7 @@ export function littleOne(b:Batch,seed:number){
   for(const k of [-1,1]){
     b.add(surface(18,6,(u,v)=>{
       const x=(u-.5)*.021, w=sin(Math.PI*u);
-      const y=-.043+.00071*w+k*v*w*(k<0?.0036:.0023+.0009*bulb(abs(x)-.003,.002));
+      const y=-.043+.00121*w+k*.00065*w+k*v*w*(k<0?.0036:.0023+.0009*bulb(abs(x)-.003,.002));
       return [x,y,profile(x,y)-.00012-w*.0018*sin(v*2.91)];
     },(_u,v)=>.73+.27*sin(v*2.37),{open:true}),k>0?0xcb8975:0xd89a83);
   }
@@ -115,6 +116,11 @@ export function littleOne(b:Batch,seed:number){
       return [x,y,profile(x,y)-.00036];
     },undefined,{open:true}),colour(0xc99e81,.87+fuzz()*.24));
   }
+  // A small opening under the upper lip.
+  b.add(surface(20,3,(u,v)=>{
+    const x=(u-.5)*.02,w=sin(Math.PI*u),y=-.043+.00121*w+.00165*(v-.5)*w;
+    return [x,y,profile(x,y)-.00019];
+  },undefined,{open:true}),0x915647);
   // The inner edge cradles the cheeks, leaving the nose and mouth uncovered.
   b.add(surface(48,14,(u,v)=>{
     const a=tau*u,t=v*2.13,edge=.036*sin(a)-.006*sin(3*a)-.016;
@@ -128,9 +134,10 @@ export function littleOne(b:Batch,seed:number){
   // Roll the edge over the crown and back along the baby's far cheek.
   b.add(surface(54,12,(u,v)=>{
     const a=-.69+u*4.31, t=v*Math.PI*.85;
-    const d=.061+.007*sin(a*2+seed)+.002*sin(6*a)+.023*sin(t);
+    const dart=sin(a*5+seed+2*v);
+    const d=.057+.008*sin(a*2+seed)+.0031*sin(6*a)+.026*sin(t)+.0031*dart;
     const x=d*cos(a), y=d*sin(a)*1.06;
-    return [x,y,Math.min(profile(x,y),-.026)-.004-.006*sin(t)+.057*v*v];
+    return [x,y,Math.min(profile(x,y),-.026)-.004-.006*sin(t)+.057*v*v+.002*dart];
   },(u,v)=>.81+.14*sin(4*v)+.057*cos(u*17+v*2),{open:true}),linen);
   // The free wrist appears between the two folds. Four flexed fingers and
   // thumb meet at a single fleshy pad below the near cheek.

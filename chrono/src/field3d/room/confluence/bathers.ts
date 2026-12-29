@@ -425,6 +425,9 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           glance+=.43*look*sin(sway.x*3.8)+.17*inhale;
           if(ritePose.w==-1.)glance-=.22*sin(rite*.59);
           if(ritePose.w==-2.)glance+=sonTurn*.38-.12;
+          // A glance, then a quiet gasp, on the same lids and lip as at rest.
+          float lip=1.-smoothstep(.0,.017,length((rest.xy-vec2(0.,1.533))*vec2(.69,1.)));
+          if(thread.x<.5 && rest.z<-.071)transformed.y-=.003*inhale*lip;
           float shy=smoothstep(-6.,-3.1,dt)*(1.-smoothstep(-2.9,-.08,dt));
           float lift=.157*inhale-.146*shy+.088*look;
           transformed.y+=dot(q.xz,facing)*lift;
