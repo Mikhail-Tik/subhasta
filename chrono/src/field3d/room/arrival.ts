@@ -165,17 +165,24 @@ export function planArrival(scene: RoomScene, target: string, reduced = false): 
     for (let i = 1; i < chain.length; i++) {
       const prev = chain[i - 1]!, room = chain[i]!, d = prev.doors.find((x) => x.to === room.id)!;
       const ry = (room.floor ?? 0) + EYE;
-      /* the door point on this side (after the first hop, walk up to it first) */
-      if (i > 1) {
-        const at: P3 = [d.at[0], (prev.floor ?? 0) + EYE, d.at[1]];
-        after.push({ path: [here, mid(here, at, 1 / 3), mid(here, at, 2 / 3), at], look: [look, [d.at[0], ry - 0.1, d.at[1]]], ms: reduced ? 400 : 1300 });
-        here = at; look = [d.at[0], ry - 0.1, d.at[1]];
-      }
       /* where one stands just inside: the room's own door point back, or a step in from its wall */
       const back = room.doors.find((x) => x.to === prev.id);
       const [rx, rz] = centre(room), len = Math.hypot(rx - d.at[0], rz - d.at[1]) || 1;
       const inside: P3 = back ? [back.at[0], ry, back.at[1]]
         : [clamp(d.at[0] + ((rx - d.at[0]) / len) * 1.2, room.bounds[0] + 0.3, room.bounds[1] - 0.3), ry, clamp(d.at[1] + ((rz - d.at[1]) / len) * 1.2, room.bounds[2] + 0.3, room.bounds[3] - 0.3)];
+      /* At a second threshold the eye reaches the near door point. Look
+         through the opening to its other side. Aiming at the near point
+         itself tipped the camera vertically down onto the boards at Fili. */
+      if (i > 1) {
+        const at: P3 = [d.at[0], (prev.floor ?? 0) + EYE, d.at[1]];
+        const across: P3 = [inside[0], ry - 0.1, inside[2]];
+        if (Math.hypot(across[0] - at[0], across[2] - at[2]) < 0.3) {
+          across[0] = rx;
+          across[2] = rz;
+        }
+        after.push({ path: [here, mid(here, at, 1 / 3), mid(here, at, 2 / 3), at], look: [look, across], ms: reduced ? 400 : 1300 });
+        here = at; look = across;
+      }
       const next: P3 = i === chain.length - 1 ? [...room.aim] : [rx, ry - 0.2, rz];
       after.push({ path: [here, mid(here, inside, 1 / 3), mid(here, inside, 2 / 3), inside], look: [look, next], ms: reduced ? 400 : 1700 });
       crossings.push({ at: after.length, space: room.id });

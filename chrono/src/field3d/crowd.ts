@@ -648,6 +648,10 @@ void fadeOf(vec4 s, vec3 at) {
 `;
 
 /* ───────── the foot soldier and the gunner ───────── */
+const JOINT_GLSL = /* glsl */ `void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
+void limbZ(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rz(p - pivot, a) + pivot; n = rz(n, a); }
+void limbY(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = ry(p - pivot, a) + pivot; n = ry(n, a); }`;
+
 const FOOT_VS = /* glsl */ `
 ${COMMON}
 ${FADE}
@@ -667,9 +671,7 @@ varying float vTone;
 varying vec4 vWorn;
 varying vec4 vNap;
 
-void limb(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rx(p - pivot, a) + pivot; n = rx(n, a); }
-void limbZ(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = rz(p - pivot, a) + pivot; n = rz(n, a); }
-void limbY(inout vec3 p, inout vec3 n, vec3 pivot, float a) { p = ry(p - pivot, a) + pivot; n = ry(n, a); }
+${JOINT_GLSL}
 /* the arm that brings a hand to a point (from the shoulder): the swing forward, the bend of the elbow, which stays behind, and the turn of the
    whole arm — about the line of sight while it hangs (low), about the upright when it reaches forward */
 vec3 armTo(vec3 d, float side, bool low) {
@@ -735,7 +737,8 @@ ${STARTLE_GLSL}${BEARER_VS.own}void main() {
   if (gBack > 1.5 && gait > 3.5 && gait < 4.5) gait = 6.0;   // L-75: with a house before him he does not fire
   int b = int(bone + 0.5);
   /* men are not of one height: 1.61 to 1.76 m to the crown */
-  float tall = 0.95 + 0.09 * hash11(seed * 23.7);
+  float build = hash11(seed * 23.7);
+  float tall = 0.95 + 0.09 * smoothstep(0., 1., build);
   vec3 n = normal, p = shaven(position, n, tint.y, seed);
 ${BEARER_VS.start}
   /* the gait: whether he walks (with his unit, or by himself to a new place), and how */
@@ -837,6 +840,27 @@ ${BEARER_VS.start}
     mt += vec3(0.0, 0.1 * thrust, -0.38 * thrust); mq.x += 0.12 * thrust; mq.y = 0.22 * sin(uTime * 2.3 + seed * 50.0) * (1.0 - thrust);
     if (rank > 0.5) { mq.x += 0.5; mt.y += 0.06; }   // who stands behind holds it up, over his comrades
   }
+  /* Z-7. Rest and the shoulder carry while dressing a halted line. One stable attitude per man in all three meshes.
+     The arm and the stock keep their common grip. Never change a drill,
+     a shot, the pace or the position of either foot. */
+  bool waiting = !goes && (gait < .5 || idle > .5) && !off && gLed < .5;
+  bool carrying = goes && gait < .5 && mp < .5 && !off && gLed < .5;
+  float tired = 0., list = 0.;
+  if (waiting || carrying) {
+    tired = smoothstep(.21, .90, hash11(seed * 32.17));
+    list = (hash11(seed * 39.73)-.5) * .135;
+    if (mp < .5 && !turns) {
+      mq.x += .185*(carry-.5) + .09*tired;
+      mq.y += .115*(build-.5) + .04*list;
+    }
+    if (b == ${B.head}) {
+      vec3 pivot = vec3(0., ${JOINT.neck[1]}, 0.);
+      limb(p,n,pivot,.043 - .226*tired);
+      limbY(p,n,pivot,(hash11(seed * 13.6)-.5)*.41);
+      limbZ(p,n,pivot,(carry-.5)*.17);
+    }
+    lean += .118*tired;
+  }
   float ma = mq.x, mr = mq.y, twist = mq.w;
   /* arms, by what the hands are doing: the swing, the bend, the turn aside */
   float swing = goes ? (fR.x - fL.x) / max(d, 0.1) : 0.0;
@@ -847,10 +871,53 @@ ${BEARER_VS.start}
   bool lowL = true, lowR = true, lowL0 = true, lowR0 = true;
   armsOf(hd.y, grip, mt, ma, mr, ram, swing, work, toL, toR, aL, aR, lowL, lowR);
   if (turns) armsOf(hd.x, gripA, mt, ma, mr, ram, swing, work, toL, toR, aL0, aR0, lowL0, lowR0);
-  /* the first man of a gun's crew works the rammer with both hands */
-  bool rams = mp > 4.5 && mp < 5.5 && !off && mod(aSlot.y, max(u4.y, 1.0)) < 0.5;
-  vec3 rt = vec3(0.1, 0.24, -0.06); float ra = 0.22 + 0.14 * work;
-  if (rams) { lowL = lowR = false; aR = armTo(rx(vec3(0.0, 0.8, 0.0), -ra) + rt + vec3(0.02, 0.0, 0.0) - toR, 1.0, false); aL = armTo(rx(vec3(0.0, 1.02, 0.0), -ra) + rt - vec3(0.024, 0.0, 0.0) - toL, -1.0, false); }
+  /* L-83. At the gun, a handhold drives both the tool and the two arms.
+     The four posts follow ru-gunners. Which assistants have arrived with
+     charges is a reconstruction. The men waiting do not mime ramming. */
+  bool serving = mp > 4.5 && mp < 5.5 && !off;
+  float post = serving ? mod(aSlot.y, max(u4.y, 1.0)) : -1.;
+  int tool = -1;
+  vec3 anchor = vec3(0.);
+  float angle = 0., size = 1.;
+  if (serving) {
+    vec3 l, r;
+    if (post < .5) {
+      tool = ${B.rammer}; angle = -.24 - .13*work;
+      anchor = vec3(.06, .27, -.07);
+      l = anchor + rx(vec3(-.02,1.02,0.),angle);
+      r = anchor + rx(vec3(.02,.8,0.),angle);
+    } else if (post < 1.5 || (post > 2.5 && post < 3.5)) {
+      tool = ${B.pouch}; size = post < 1.5 ? 1. : .71;
+      anchor = vec3(.055, 1.08 + .035*work, -.25);
+      l = anchor + size*vec3(-.12,-.01,.0);
+      r = anchor + size*vec3(.12,.0,-.02);
+    } else if (post < 2.5) {
+      tool = ${B.linstock}; angle = -.47 - .17*work;
+      anchor = vec3(.06,1.12,-.30);
+      l = anchor + rx(vec3(-.02,.15,0.),angle);
+      r = anchor + rx(vec3(.02,-.11,0.),angle);
+    } else if (post == 5. || post == 7.) {
+      tool = ${B.charge};
+      anchor = vec3(0.,1.10+.042*work,-.258);
+      l = anchor + vec3(-.154,-.036,-.018);
+      r = anchor + vec3(.109,-.061,-.028);
+    } else {
+      aL = vec3(.06,.18,0.);
+      aR = vec3(.08,.23+.26*carry,0.);
+      if (post == 4.) aL = armTo(vec3(-.21,1.,-.13) - toL, -1., true);
+    }
+    if (tool >= 0) {
+      lowL = lowR = false;
+      aL = armTo(l - toL, -1., false);
+      aR = armTo(r - toR,  1., false);
+    }
+  }
+  bool implement = b == ${B.rammer} || b == ${B.pouch} || b == ${B.linstock} || b == ${B.charge};
+  if (implement) {
+    if (tool != b) { gl_Position = vec4(2.,2.,2.,1.); return; }
+    if (tool == ${B.charge}) { p = rz(p,-1.5707963); n = rz(n,-1.5707963); }
+    p = anchor + rx(size*p,angle); n = rx(n,angle);
+  }
   /* an officer: the sword at the carry, its blade against the right shoulder; raised and pointed forward at the charge; the left
      hand by the scabbard (the carriage is ours: the plates and the regulation's pages we hold do not draw it) */
   float sw = 0.36;
@@ -890,10 +957,6 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
       p = rz(rx(p, ma), mr) + mt; n = rz(rx(n, ma), mr);
     }
   }
-  /* the rammer: in the hands of the first man of each crew, working with the loading; nobody else carries one */
-  if (b == ${B.rammer}) {
-    if (!rams) p *= 0.0; else { p = rx(p, -ra) + rt; n = rx(n, -ra); }
-  }
   /* the coat's tails swing with the stride */
   if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0));
   /* A glance settles for a moment before the eyes return to the front.
@@ -911,9 +974,10 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
   if (b == ${B.head} && gAlone > 0.35 && goes) limbY(p, n, vec3(0., 1.47, 0.), (hash11(seed * 9.1) < 0.5 ? 1.0 : -1.0) * smoothstep(0.55, 0.85, sin(uTime * 0.5 + seed * 50.0)) * 1.1);
   if (b == ${B.head} && gLed > 0.5 && gLed < 1.5) limb(p, n, vec3(0., 1.47, 0.), -0.3);
   /* the upper body leans over the hips: forward at the run; it rides on the hips */
-  bool upper = b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
+  bool upper = implement || b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
     if (upper) {
+      if (waiting || carrying) limbZ(p,n,vec3(0.,.95,0.),list);
       /* the breath: the chest fills and the shoulders rise a few millimetres */
       if (b == ${B.torso} && p.y > 1.05) p.z *= 1.0 + 0.018 * breath * smoothstep(1.05, 1.3, p.y);
       p.y += 0.0035 * breath * smoothstep(1.0, 1.4, p.y);
@@ -1189,6 +1253,7 @@ void main() {
 /* ───────── the fallen: where each man went down, falling in under a second, then lying there ───────── */
 const FALLEN_VS = /* glsl */ `
 ${COMMON}
+${JOINT_GLSL}
 varying float vFade;
 varying float vFadeMode;
 attribute float bone;
@@ -1221,25 +1286,67 @@ void main() {
     if (!downed(p, n, b, part, position, seed, age, aWho.w, mod(aWho.y, 2.0), air)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     if (b == ${ASTRIDE} || reinEnd(b, part)) b = ${B.body};
   } else {
+    /* No working hands here. Lay the existing staff beside the fallen gunner. */
+    if (b == ${B.pouch} || b == ${B.charge} || b == ${B.linstock}) { gl_Position = vec4(2.,2.,2.,1.); return; }
+    if (b == ${B.rammer}) { p = vec3(-.43+p.x, .045-p.z, p.y-.65); n = vec3(n.x,-n.z,n.y); }
     /* the musket falls from his hands and lies beside him */
-    if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
-    else if (b == ${B.musket}) { float dir = aWho.y > 0.5 ? -1.0 : 1.0; p = vec3(0.4 + p.x, 0.03 + p.z * 0.4, dir * (p.y - 0.25)); n = vec3(n.x, n.z, n.y); }
+    else if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p *= 0.0;
+    else if (b == ${B.musket}) {
+      float dir = aWho.y > 0.5 ? -1.0 : 1.0; float slip = .09 + .16*hash11(seed*14.);
+      p = vec3(.53, .024, 0.) + ry(vec3(p.x, p.z*.4, dir * (p.y - .25)), -dir*slip);
+      n = ry(vec3(n.x, n.z, n.y), -dir*slip);
+    }
     else {
-      float spread = (hash11(seed * 3.3) - 0.2) * fall;
-      if (b == ${B.upperArmL} || b == ${B.foreArmL}) { p = rz(p - vec3(${JOINT.shoulderL[0]}, ${JOINT.shoulderL[1]}, 0.0), -spread * 1.4) + vec3(${JOINT.shoulderL[0]}, ${JOINT.shoulderL[1]}, 0.0); n = rz(n, -spread * 1.4); }
-      if (b == ${B.upperArmR} || b == ${B.foreArmR}) { p = rz(p - vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0), spread * 1.1) + vec3(${JOINT.shoulderR[0]}, ${JOINT.shoulderR[1]}, 0.0); n = rz(n, spread * 1.1); }
-      if (b == ${B.thighL} || b == ${B.shinL} || b == ${B.footL}) { p = rz(p - vec3(${JOINT.hipL[0]}, ${JOINT.hipL[1]}, 0.0), -0.15 * fall) + vec3(${JOINT.hipL[0]}, ${JOINT.hipL[1]}, 0.0); }
-      float sgn = aWho.y > 0.5 ? -1.0 : 1.0, a = sgn * 1.5707963 * fall;
-      p = rx(p, a); n = rx(n, a);
-      p.y += (aWho.y > 0.5 ? 0.12 : 0.14) * fall;
+      /* Z-7. Settle on one side, independently of the direction of the fall.
+         Rotate the child at the knee/elbow before moving the whole chain.
+         Never re-seed on a change of distance or on a replay. */
+      bool prone = aWho.y > .5;
+      float side = hash11(seed*7.1) < .5 ? -1. : 1.;
+      float give = .38 + .32*hash11(seed*3.3);
+      bool legL = b == ${B.thighL} || b == ${B.shinL} || b == ${B.footL};
+      bool legR = b == ${B.thighR} || b == ${B.shinR} || b == ${B.footR};
+      bool armL = b == ${B.upperArmL} || b == ${B.foreArmL};
+      bool armR = b == ${B.upperArmR} || b == ${B.foreArmR};
+      if (legL || legR) {
+        float signX = legL ? -1. : 1.;
+        float bend = (signX == side ? give : .09)*fall;
+        vec3 hip = vec3(signX*${JOINT.hipR[0]}, ${JOINT.hipR[1]},0.);
+        vec3 knee = vec3(hip.x, ${JOINT.kneeR[1]},0.);
+        if (b == ${B.footL} || b == ${B.footR})
+          limbY(p,n,vec3(hip.x,${JOINT.ankleR[1]},0.),signX*(prone ? 1.13 : .56)*fall);
+        if (b != ${B.thighL} && b != ${B.thighR}) {
+          limb(p,n,knee,prone ? 0. : -1.96*bend);
+          limbZ(p,n,knee,-signX*bend*(prone ? 1.65 : .75));
+        }
+        limb(p,n,hip,prone ? 0. : bend);
+        limbZ(p,n,hip,signX*(.07*fall + bend*(prone ? 1.19 : .62)));
+      } else if (armL || armR) {
+        float signX = armL ? -1. : 1.;
+        if (b == ${B.foreArmL} || b == ${B.foreArmR}) {
+          vec3 elbow = vec3(signX*${JOINT.elbowR[0]},${JOINT.elbowR[1]},0.);
+          limbZ(p,n,elbow,signX*(signX == side ? .82 : -.35)*fall);
+        }
+        vec3 shoulder = vec3(signX*${JOINT.shoulderR[0]},${JOINT.shoulderR[1]},0.);
+        limbZ(p,n,shoulder,signX*(signX == side ? give : .49)*fall);
+      } else if (b == ${B.head}) {
+        limbY(p,n,vec3(0.,${JOINT.neck[1]},0.),-side*(prone ? 1.19 : .77)*fall);
+      }
+      float lie = (prone ? -1. : 1.) * 1.5707963 * fall;
+      float support = mix(.051,prone ? .12 : .15,smoothstep(.13,.96,p.y));
+      if (armL || armR) support = mix(.065,support,smoothstep(.88,1.41,position.y));
+      p = rx(p,lie); n = rx(n,lie);
+      p.y += support*fall;
     }
   }
-  p *= 0.95 + 0.09 * hash11(seed * 23.7);
+  float build = hash11(seed * 23.7);
+  p *= 0.95 + 0.09 * (aWho.w > .5 ? build : smoothstep(0.,1.,build));
   vec3 w = ry(p, aBody.z);
   if (air > 0.0) { float o = floor(aWho.y * 0.5), a = floor(o / 100.0) * 0.09817477; w.xz += vec2(cos(a), sin(a)) * (o - 100.0 * floor(o / 100.0)) * 0.1 * air; }
   if (aWho.w > 0.5) w.y += ground(aBody.xy + w.xz) - ground(aBody.xy);
   vec2 xz = aBody.xy + w.xz;
-  w = vec3(xz.x, ground(aBody.xy) + w.y, xz.y);
+  // The raised knee keeps its height, heel and sleeve follow the slope.
+  vec2 contact = aWho.w > .5 ? aBody.xy : mix(aBody.xy, xz, fall);
+  w = vec3(xz.x, ground(contact) + w.y, xz.y);
   vN = ry(n, aBody.z);
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = aWho.w < 0.5 || b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
