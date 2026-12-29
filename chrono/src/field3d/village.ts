@@ -140,7 +140,7 @@ export function settle(v: Village, height: Height): Settled {
       out.shells.push({ pts: [p, spin(p.x, p.z, turn, 19, 0)], half: [4.4, 4.4] });
       continue;
     }
-    const straight = Math.atan2(sx * side, -sz * side), want = places[k < per ? 0 : 1]![i]!, deep = v.houses <= 20 ? LOT.deep : LOT.yard, back = 8.8 + r * r * 4.6 + (r2 < 0.14 ? 4 : 0);
+    const straight = Math.atan2(sx * side, -sz * side), want = places[k < per ? 0 : 1]![i]!, deep = v.houses <= 20 ? LOT.deep : LOT.yard, back = 8.8 + (v.yaw === undefined ? r * r * 4.6 + (r2 < 0.14 ? 4 : 0) : r * r * 3);
     /* its own way about the line of the street; where it would lean on a yard that is there already, it stands straighter, then farther on */
     for (let t = 0; ; t++) {
       const along = want + (v.church ? Math.sign(want || 1) * 45 : 0) + Math.max(0, t - 3) * 0.7, bend = Math.atan2(aside(along + 2) - aside(along - 2), 4), turn = straight + bend * 0.5 + (r - 0.5) * 0.3 * Math.max(0, 1 - t / 3), p = on(along, side * back);
